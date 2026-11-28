@@ -5,6 +5,7 @@ import com.qsr.customspd.QuickSlot;
 import com.qsr.customspd.actors.hero.HeroClass;
 import com.qsr.customspd.items.Item;
 import com.qsr.customspd.items.potions.PotionOfHealing;
+import com.qsr.customspd.items.potions.PotionOfStrength;
 import com.qsr.customspd.items.scrolls.ScrollOfUpgrade;
 import com.qsr.customspd.items.weapon.Weapon;
 
@@ -23,6 +24,9 @@ public class StartKit {
 			if (Cheats.fullKit()) everything(cls);
 			else themedWeapon(cls);
 			new LuckRing().collect();
+			//a armadura exige força 18; as 8 poções levam de 10 até lá
+			new AncestralArmor().collect();
+			new PotionOfStrength().identify().quantity(8).collect();
 			new PotionOfHealing().identify().quantity(3).collect();
 			new ScrollOfUpgrade().identify().quantity(3).collect();
 		}

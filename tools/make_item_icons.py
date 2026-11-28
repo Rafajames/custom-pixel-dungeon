@@ -120,10 +120,19 @@ book('elemental', (36, 90, 140, 255), (80, 150, 200, 255), # três elementos
      lambda d: (d.rectangle((7, 4, 9, 6), fill=(255, 120, 40, 255)), d.rectangle((5, 9, 7, 11), fill=(120, 220, 255, 255)),
                 d.rectangle((9, 9, 11, 11), fill=(255, 230, 60, 255))))
 
-names = ['thunder_blade', 'vampire_scythe', 'seismic_hammer', 'ice_katana', 'arrow_explosive', 'arrow_piercing',
+# armadura ancestral: peitoral dourado com chama
+im, d = new()
+d.polygon([(1, 3), (4, 1), (6, 3), (9, 3), (11, 1), (14, 3), (14, 6), (12, 7), (12, 14), (3, 14), (3, 7), (1, 6)], fill=GOLD)
+d.line((2, 3, 4, 2), fill=(255, 236, 150, 255)); d.line((11, 2, 13, 3), fill=(255, 236, 150, 255))
+d.line((4, 8, 4, 13), fill=(255, 236, 150, 255)); d.line((11, 8, 11, 13), fill=(170, 112, 30, 255))
+d.line((3, 12, 12, 12), fill=(170, 112, 30, 255))
+d.polygon([(7, 5), (10, 8), (9, 10), (6, 10), (5, 8)], fill=(224, 64, 30, 255)); d.rectangle((7, 8, 8, 10), fill=(255, 210, 60, 255))
+save('ancestral_armor', im)
+
+names = ['ancestral_armor', 'thunder_blade', 'vampire_scythe', 'seismic_hammer', 'ice_katana', 'arrow_explosive', 'arrow_piercing',
          'arrow_triple', 'arrow_homing', 'luck_ring', 'book_fighter', 'book_archer', 'book_spectral',
          'book_summoner', 'book_elemental']
-sheet = Image.new('RGBA', (7 * 160, 2 * 160), (52, 54, 62, 255))
+sheet = Image.new('RGBA', (8 * 160, 2 * 160), (52, 54, 62, 255))
 for i, n in enumerate(names):
-    sheet.alpha_composite(Image.open(D + f'james_{n}.png').resize((144, 144), Image.NEAREST), ((i % 7) * 160 + 8, (i // 7) * 160 + 8))
+    sheet.alpha_composite(Image.open(D + f'james_{n}.png').resize((144, 144), Image.NEAREST), ((i % 8) * 160 + 8, (i // 8) * 160 + 8))
 sheet.save('/home/claude/previa_itens.png')

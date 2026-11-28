@@ -205,7 +205,9 @@ public class Belongings implements Iterable<Item> {
 	public static void preview( GamesInProgress.Info info, Bundle bundle ) {
 		if (bundle.contains( ARMOR )){
 			Armor armor = ((Armor)bundle.get( ARMOR ));
-			if (armor instanceof ClassArmor){
+			if (armor instanceof com.qsr.customspd.james.AncestralArmor){
+				info.armorTier = 7;
+			} else if (armor instanceof ClassArmor){
 				info.armorTier = 6;
 			} else {
 				info.armorTier = armor.tier;

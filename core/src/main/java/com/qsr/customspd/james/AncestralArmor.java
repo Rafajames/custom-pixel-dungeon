@@ -1,0 +1,90 @@
+package com.qsr.customspd.james;
+
+import com.qsr.customspd.Dungeon;
+import com.qsr.customspd.actors.Char;
+import com.qsr.customspd.actors.buffs.Buff;
+import com.qsr.customspd.actors.buffs.Burning;
+import com.qsr.customspd.actors.hero.Hero;
+import com.qsr.customspd.assets.GeneralAsset;
+import com.qsr.customspd.effects.particles.FlameParticle;
+import com.qsr.customspd.items.armor.Armor;
+import com.qsr.customspd.sprites.ItemSprite;
+import com.watabou.utils.Random;
+
+/** Armadura dourada: força 18, bloqueia 20 a 40 e queima os inimigos ao redor. */
+public class AncestralArmor extends Armor {
+
+	{
+		image = GeneralAsset.JAMES_ANCESTRAL_ARMOR;
+		levelKnown = true;
+		cursedKnown = true;
+		unique = true;
+	}
+
+	public AncestralArmor() {
+		super(5);
+	}
+
+	@Override
+	public int DRMax(int lvl) {
+		return 40 + 4 * lvl;
+	}
+
+	@Override
+	public int DRMin(int lvl) {
+		return 20 + 2 * lvl;
+	}
+
+	@Override
+	public int STRReq(int lvl) {
+		//como nas outras armaduras, melhorias reduzem a força exigida
+		return 18 - (int) (Math.sqrt(8 * Math.max(0, lvl) + 1) - 1) / 2;
+	}
+
+	@Override
+	public void activate(Char ch) {
+		super.activate(ch);
+		Buff.affect(ch, FireAura.class);
+	}
+
+	@Override
+	public String name() {
+		String name = "Armadura Ancestral";
+		return glyph != null && (cursedKnown || !glyph.curse()) ? glyph.name(name) : name;
+	}
+
+	@Override
+	public String desc() {
+		return "Forjada em ouro antigo. Bloqueia muito dano e a aura de fogo queima os inimigos "
+				+ "que ficam ao seu lado. Não use a Coroa do Rei nela, ou o poder se perde.";
+	}
+
+	@Override
+	public ItemSprite.Glowing glowing() {
+		return glyph != null ? super.glowing() : new ItemSprite.Glowing(0xFFAA22);
+	}
+
+	/** age a cada turno enquanto a armadura está vestida */
+	public static class FireAura extends Buff {
+
+		@Override
+		public boolean act() {
+			if (!(target instanceof Hero) || !(((Hero) target).belongings.armor() instanceof AncestralArmor)) {
+				detach();
+				return true;
+			}
+			if (target.sprite != null) {
+				target.sprite.emitter().burst(FlameParticle.FACTORY, 3);
+			}
+			boolean burned = false;
+			for (Char enemy : Hit.enemiesNear(target.pos, 1)) {
+				Buff.affect(enemy, Burning.class).reignite(enemy);
+				enemy.damage(Random.NormalIntRange(3, 6 + Dungeon.depth / 2), this);
+				burned = true;
+			}
+			if (burned) Fx.ring(target.pos, 0xFF8822, 1.4f);
+			spend(TICK);
+			return true;
+		}
+	}
+}
