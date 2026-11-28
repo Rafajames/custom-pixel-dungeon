@@ -1,0 +1,115 @@
+package com.qsr.customspd.james;
+
+import com.qsr.customspd.Assets;
+import com.qsr.customspd.Dungeon;
+import com.qsr.customspd.actors.Char;
+import com.qsr.customspd.actors.buffs.Buff;
+import com.qsr.customspd.actors.buffs.Chill;
+import com.qsr.customspd.actors.buffs.Frost;
+import com.qsr.customspd.actors.buffs.Paralysis;
+import com.qsr.customspd.assets.GeneralAsset;
+import com.qsr.customspd.effects.Lightning;
+import com.qsr.customspd.items.weapon.melee.MeleeWeapon;
+import com.qsr.customspd.sprites.CharSprite;
+import com.qsr.customspd.sprites.ItemSprite;
+import com.watabou.noosa.Camera;
+import com.watabou.noosa.audio.Sample;
+import com.watabou.utils.Random;
+
+/** Armas novas. Usam desenhos existentes com um brilho próprio. */
+public class Weapons {
+
+	public static abstract class Base extends MeleeWeapon {
+		{ tier = 1; levelKnown = true; cursedKnown = true; }
+		abstract String title();
+		abstract String text();
+		abstract int color();
+
+		@Override public String name() { return enchantment != null ? enchantment.name(title()) : title(); }
+		@Override public String desc() { return text(); }
+		@Override public ItemSprite.Glowing glowing() { return new ItemSprite.Glowing(color()); }
+		@Override public int STRReq(int lvl) { return 10; }
+		@Override public int min(int lvl) { return 4 + lvl; }
+		@Override public int max(int lvl) { return 16 + 4*lvl; }
+
+		static int extra(int damage){ return Math.max(1, damage / 2); }
+	}
+
+	public static class ThunderBlade extends Base {
+		{ image = GeneralAsset.RUNIC_BLADE; hitSound = Assets.Sounds.HIT_SLASH; }
+		String title() { return "Lâmina Trovejante"; }
+		String text()  { return "Um raio salta do alvo para os inimigos próximos."; }
+		int color()    { return 0xFFFF33; }
+
+		@Override
+		public int proc(Char attacker, Char defender, int damage) {
+			for (Char ch : Hit.enemiesNear(defender.pos, 3)){
+				if (ch == defender || !Dungeon.level.heroFOV[ch.pos]) continue;
+				attacker.sprite.parent.addToFront(new Lightning(defender.pos, ch.pos, null));
+				Fx.burst(ch.pos, 0xFFFF66, 8);
+				ch.damage(extra(damage), this);
+			}
+			Sample.INSTANCE.play(Assets.Sounds.LIGHTNING);
+			return super.proc(attacker, defender, damage);
+		}
+	}
+
+	public static class VampireScythe extends Base {
+		{ image = GeneralAsset.WAR_SCYTHE; hitSound = Assets.Sounds.HIT_SLASH; hitSoundPitch = 0.8f; }
+		String title() { return "Foice Vampírica"; }
+		String text()  { return "Rouba parte do dano como vida."; }
+		int color()    { return 0xCC0033; }
+
+		@Override
+		public int proc(Char attacker, Char defender, int damage) {
+			int heal = Math.min(Math.max(1, damage / 3), attacker.HT - attacker.HP);
+			if (heal > 0){
+				attacker.HP += heal;
+				attacker.sprite.showStatus(CharSprite.POSITIVE, Integer.toString(heal));
+			}
+			Fx.vortex(attacker.pos, 0xDD1144, 1f);
+			return super.proc(attacker, defender, damage);
+		}
+	}
+
+	public static class SeismicHammer extends Base {
+		{ image = GeneralAsset.WAR_HAMMER; hitSound = Assets.Sounds.HIT_CRUSH; }
+		String title() { return "Martelo Sísmico"; }
+		String text()  { return "Abala o chão, ferindo e às vezes atordoando quem está ao redor."; }
+		int color()    { return 0xCC8833; }
+
+		@Override
+		public int proc(Char attacker, Char defender, int damage) {
+			Fx.ring(defender.pos, 0xCC9955, 1.8f);
+			Camera.main.shake(4f, 0.3f);
+			Sample.INSTANCE.play(Assets.Sounds.ROCKS);
+			for (Char ch : Hit.enemiesNear(defender.pos, 1)){
+				if (Random.Int(4) == 0) Buff.affect(ch, Paralysis.class, 2f);
+				if (ch != defender) ch.damage(extra(damage), this);
+			}
+			return super.proc(attacker, defender, damage);
+		}
+	}
+
+	public static class IceKatana extends Base {
+		{ image = GeneralAsset.KATANA; hitSound = Assets.Sounds.HIT_SLASH; hitSoundPitch = 1.3f; }
+		String title() { return "Katana de Gelo"; }
+		String text()  { return "Resfria o alvo, pode congelar e causa mais dano em congelados."; }
+		int color()    { return 0x66DDFF; }
+
+		@Override
+		public int proc(Char attacker, Char defender, int damage) {
+			Fx.slash(defender.pos, 0x99EEFF);
+			Fx.burst(defender.pos, 0xCCF4FF, 10);
+			if (defender.buff(Frost.class) != null){
+				damage *= 2;
+				Sample.INSTANCE.play(Assets.Sounds.SHATTER);
+			} else if (Random.Int(4) == 0){
+				Buff.affect(defender, Frost.class, 4f);
+			} else {
+				Buff.affect(defender, Chill.class, 3f);
+			}
+			return super.proc(attacker, defender, damage);
+		}
+	}
+}

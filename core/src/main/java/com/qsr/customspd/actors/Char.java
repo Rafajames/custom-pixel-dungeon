@@ -434,6 +434,11 @@ public abstract class Char extends Actor {
 				return true;
 			}
 
+			if (this == Dungeon.hero && com.qsr.customspd.james.Cheats.oneHit() && enemy.alignment == Alignment.ENEMY
+					&& !Char.hasProp(enemy, Property.BOSS) && !Char.hasProp(enemy, Property.MINIBOSS)) {
+				effectiveDamage = Math.max(effectiveDamage, enemy.HT * 100);
+			}
+
 			enemy.damage( effectiveDamage, this );
 
 			if (buff(FireImbue.class) != null)  buff(FireImbue.class).proc(enemy);
@@ -471,6 +476,7 @@ public abstract class Char extends Actor {
 
 			enemy.sprite.bloodBurstA( sprite.center(), effectiveDamage );
 			enemy.sprite.flash();
+			if (this == Dungeon.hero && visibleFight) com.qsr.customspd.james.Fx.impact(enemy, effectiveDamage);
 
 			if (!enemy.isAlive() && visibleFight) {
 				if (enemy == Dungeon.hero) {

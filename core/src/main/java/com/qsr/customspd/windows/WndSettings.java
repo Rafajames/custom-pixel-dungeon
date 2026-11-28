@@ -187,11 +187,27 @@ public class WndSettings extends WndTabbed {
 		};
 		add( langsTab );
 
+		final com.qsr.customspd.james.CheatsTab cheats = new com.qsr.customspd.james.CheatsTab();
+		cheats.setSize(width, 0);
+		height = Math.max(height, cheats.height());
+		add( cheats );
+
+		Image cheatsIcon = new Image(Asset.getAssetFilePath(GeneralAsset.ICON_PREFS));
+		cheatsIcon.hardlight(1.5f, 1.2f, 0.2f);
+		add( new IconTab(cheatsIcon){
+			@Override
+			protected void select(boolean value) {
+				super.select(value);
+				cheats.visible = cheats.active = value;
+				if (value) last_index = 6;
+			}
+		});
+
 		resize(width, (int)Math.ceil(height));
 
 		layoutTabs();
 
-		if (tabs.size() == 5 && last_index >= 3){
+		if (tabs.size() == 6 && last_index >= 3){
 			//input tab isn't visible
 			select(last_index-1);
 		} else {

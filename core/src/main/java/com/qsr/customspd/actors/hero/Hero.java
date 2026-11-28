@@ -739,6 +739,11 @@ public class Hero extends Char {
 	
 	@Override
 	public boolean act() {
+		if (com.qsr.customspd.james.Cheats.charges()) {
+			for (com.qsr.customspd.items.artifacts.Artifact a : belongings.getAllItems(com.qsr.customspd.items.artifacts.Artifact.class)) {
+				a.cheatRefill();
+			}
+		}
 		
 		//calls to dungeon.observe will also update hero's local FOV.
 		fieldOfView = Dungeon.level.heroFOV;
@@ -1328,6 +1333,8 @@ public class Hero extends Char {
 	
 	@Override
 	public void damage( int dmg, Object src ) {
+		if (com.qsr.customspd.james.Cheats.god()) return;
+
 		if (buff(TimekeepersHourglass.timeStasis.class) != null)
 			return;
 
@@ -1657,6 +1664,7 @@ public class Hero extends Char {
 	}
 	
 	public void earnExp( int exp, Class source ) {
+		if (com.qsr.customspd.james.Cheats.tripleXp() && source != AscensionChallenge.class) exp *= 3;
 
 		//xp granted by ascension challenge is only for on-exp gain effects
 		if (source != AscensionChallenge.class) {
@@ -1804,6 +1812,11 @@ public class Hero extends Char {
 	
 	@Override
 	public void die( Object cause ) {
+		//cobre mortes instantâneas que não passam pelo dano
+		if (com.qsr.customspd.james.Cheats.god()) {
+			HP = HT;
+			return;
+		}
 		
 		curAction = null;
 

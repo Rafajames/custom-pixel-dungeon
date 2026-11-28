@@ -243,6 +243,17 @@ public class Artifact extends KindofMisc {
 	}
 	
 	private static final String EXP = "exp";
+	public void cheatRefill(){
+		if (chargeCap > 0 && charge < chargeCap
+				&& (this instanceof CloakOfShadows || this instanceof EtherealChains
+				|| this instanceof HornOfPlenty || this instanceof TimekeepersHourglass
+				|| this instanceof TalismanOfForesight || this instanceof UnstableSpellbook
+				|| this instanceof MasterThievesArmband)) {
+			charge = chargeCap;
+			updateQuickslot();
+		}
+	}
+
 	private static final String CHARGE = "charge";
 	private static final String PARTIALCHARGE = "partialcharge";
 

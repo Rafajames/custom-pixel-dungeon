@@ -283,6 +283,7 @@ public class Dungeon {
 		Badges.reset();
 		
 		GamesInProgress.selectedClass.initHero( hero );
+		if (com.qsr.customspd.james.Cheats.startKit()) com.qsr.customspd.james.StartKit.give();
 	}
 
 	public static boolean isChallenged( int mask ) {
@@ -419,6 +420,12 @@ public class Dungeon {
 		hero.viewDistance = light == null ? level.viewDistance : Math.max( Light.DISTANCE, level.viewDistance );
 		
 		hero.curAction = hero.lastAction = null;
+
+		if (com.qsr.customspd.james.Cheats.reveal()) {
+			for (int i = 0; i < level.length(); i++) {
+				if (level.discoverable[i]) level.mapped[i] = true;
+			}
+		}
 
 		observe();
 		try {
