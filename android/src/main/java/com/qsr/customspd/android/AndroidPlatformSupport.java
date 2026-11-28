@@ -59,7 +59,7 @@ public class AndroidPlatformSupport extends PlatformSupport {
 	@Override
 	public int buildNumber(){
 		try {
-			AndroidLauncher a = AndroidLauncher.instance;
+			android.app.Activity a = AndroidLauncher.instance;
 			return a.getPackageManager().getApplicationInfo(a.getPackageName(), PackageManager.GET_META_DATA)
 					.metaData.getInt("james_build", 0);
 		} catch (Exception e) {
@@ -79,7 +79,7 @@ public class AndroidPlatformSupport extends PlatformSupport {
 			@Override
 			public void run() {
 				try {
-					final AndroidLauncher a = AndroidLauncher.instance;
+					final android.app.Activity a = AndroidLauncher.instance;
 					final DownloadManager dm = (DownloadManager) a.getSystemService(Context.DOWNLOAD_SERVICE);
 					File old = new File(a.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS), "james-update.apk");
 					if (old.exists()) old.delete();
