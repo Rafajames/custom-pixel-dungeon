@@ -92,7 +92,9 @@ public class Fists extends Item {
 				GeneralAsset.JAMES_SPELL_SHIELD_OF_LIGHT, GeneralAsset.JAMES_SPELL_SUNRAY,
 				GeneralAsset.JAMES_SPELL_CLEANSE, GeneralAsset.JAMES_SPELL_RADIANCE,
 				GeneralAsset.JAMES_SPELL_SMITE, GeneralAsset.JAMES_SPELL_LAY_ON_HANDS};
-		return power >= 15 ? holy[power - 15] : null;
+		if (power >= 15) return holy[power - 15];
+		Asset[] own = {GeneralAsset.JAMES_POWER_0, GeneralAsset.JAMES_POWER_1, GeneralAsset.JAMES_POWER_2, GeneralAsset.JAMES_POWER_3, GeneralAsset.JAMES_POWER_4, GeneralAsset.JAMES_POWER_5, GeneralAsset.JAMES_POWER_6, GeneralAsset.JAMES_POWER_7, GeneralAsset.JAMES_POWER_8, GeneralAsset.JAMES_POWER_9, GeneralAsset.JAMES_POWER_10, GeneralAsset.JAMES_POWER_11, GeneralAsset.JAMES_POWER_12, GeneralAsset.JAMES_POWER_13, GeneralAsset.JAMES_POWER_14};
+		return own[power];
 	}
 
 	{
@@ -191,7 +193,7 @@ public class Fists extends Item {
 	static String label(int power){ return NAMES[power] + (Cheats.charges() ? "" : " (" + COSTS[power] + ")"); }
 	static String title(int power){ return NAMES[power]; }
 
-	private void choose(final Hero hero, final int power){
+	void choose(final Hero hero, final int power){
 		if (!Cheats.charges() && energy < COSTS[power]){
 			GLog.w("Energia insuficiente.");
 			return;

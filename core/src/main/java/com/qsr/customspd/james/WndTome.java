@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.assets.Asset;
 import com.qsr.customspd.scenes.GameScene;
 import com.qsr.customspd.scenes.PixelScene;
@@ -12,20 +13,20 @@ import com.watabou.noosa.Image;
 /** O livro aberto: um botão por poder da classe; segurar mostra a descrição. */
 public class WndTome extends Window {
 
-	private static final int WIDTH = 120;
+	private static final int WIDTH = 132;
 
 	public WndTome(String name, int energy, int[] powers){
 		super();
 		//muitos poderes (Clérigo) vão em duas colunas com a tela deitada
 		int cols = powers.length > 5 && PixelScene.landscape() ? 2 : 1;
-		int w = cols == 2 ? 210 : WIDTH;
+		int w = cols == 2 ? 230 : WIDTH;
 
 		RenderedTextBlock title = PixelScene.renderTextBlock(name + (energy < 0 ? "" : " - " + energy + "%"), 8);
 		title.hardlight(TITLE_COLOR);
 		title.setPos((w - title.width())/2, 2);
 		add(title);
 
-		RenderedTextBlock hint = PixelScene.renderTextBlock("Segure para ver o que faz", 5);
+		RenderedTextBlock hint = PixelScene.renderTextBlock("Segure: o que faz.  +  : põe na barra", 5);
 		hint.hardlight(0xAAAAAA);
 		hint.setPos((w - hint.width())/2, title.bottom() + 2);
 		add(hint);
@@ -49,8 +50,19 @@ public class WndTome extends Window {
 			};
 			Asset icon = Fists.icon(power);
 			if (icon != null) btn.icon(new Image(Asset.getAssetFilePath(icon)));
-			btn.setRect((n % cols) * (bw + 1), top + (n / cols) * 19, bw, 18);
+			btn.setRect((n % cols) * (bw + 1), top + (n / cols) * 19, bw - 19, 18);
 			add(btn);
+
+			RedButton slot = new RedButton(PowerShortcut.find(Dungeon.hero, power) == null ? "+" : "-", 9){
+				@Override
+				protected void onClick() {
+					if (PowerShortcut.find(Dungeon.hero, power) == null) PowerShortcut.add(Dungeon.hero, power);
+					else PowerShortcut.remove(Dungeon.hero, power);
+					text(PowerShortcut.find(Dungeon.hero, power) == null ? "+" : "-");
+				}
+			};
+			slot.setRect(btn.right() + 1, btn.top(), 18, 18);
+			add(slot);
 		}
 		resize(w, (int)(top + ((powers.length + cols - 1) / cols) * 19));
 	}
