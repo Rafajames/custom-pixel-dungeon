@@ -7,11 +7,11 @@ public class Cheats {
 
 	public static final String[] KEYS = {
 			"james_god", "james_hunger", "james_charges", "james_start",
-			"james_xp", "james_onehit", "james_reveal", "james_impact"};
+			"james_xp", "james_onehit", "james_reveal", "james_impact", "james_fighter"};
 	public static final String[] LABELS = {
 			"Vida infinita", "Sem fome", "Cargas infinitas", "Kit inicial",
-			"XP x3", "Matar com 1 golpe", "Mapa revelado", "Efeitos de impacto"};
-	private static final boolean[] DEFAULTS = {true, true, true, true, false, false, false, true};
+			"XP x3", "Matar com 1 golpe", "Mapa revelado", "Efeitos de impacto", "Lutador (use Duelista)"};
+	private static final boolean[] DEFAULTS = {true, true, true, true, false, false, false, true, false};
 
 	public static boolean get(int i){
 		return GameSettings.getBoolean(KEYS[i], DEFAULTS[i]);
@@ -29,4 +29,5 @@ public class Cheats {
 	public static boolean oneHit()  { return get(5); }
 	public static boolean reveal()  { return get(6); }
 	public static boolean impact()  { return get(7); }
+	public static boolean fighter() { return get(8); }
 }

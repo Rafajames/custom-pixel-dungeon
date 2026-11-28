@@ -477,6 +477,7 @@ public abstract class Char extends Actor {
 			enemy.sprite.bloodBurstA( sprite.center(), effectiveDamage );
 			enemy.sprite.flash();
 			if (this == Dungeon.hero && visibleFight) com.qsr.customspd.james.Fx.impact(enemy, effectiveDamage);
+			if (this == Dungeon.hero) com.qsr.customspd.james.Fists.onHit(Dungeon.hero, enemy);
 
 			if (!enemy.isAlive() && visibleFight) {
 				if (enemy == Dungeon.hero) {

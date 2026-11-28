@@ -283,7 +283,7 @@ public class Dungeon {
 		Badges.reset();
 		
 		GamesInProgress.selectedClass.initHero( hero );
-		if (com.qsr.customspd.james.Cheats.startKit()) com.qsr.customspd.james.StartKit.give();
+		com.qsr.customspd.james.StartKit.give();
 	}
 
 	public static boolean isChallenged( int mask ) {

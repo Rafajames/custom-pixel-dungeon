@@ -41,7 +41,7 @@ object ModManager {
     private val MOD_ICON_PATH = "$SUMMARY_PATH${SLASH}%s.png"
     private val MOD_PREVIEW_PATH = "$SUMMARY_PATH${SLASH}%s %d.png"
 
-    private const val MARKETPLACE = "https://d5dsgaub4mu915q7vd3p.apigw.yandexcloud.net"
+    private const val MARKETPLACE = "https://raw.githubusercontent.com/Rafajames/custom-pixel-dungeon/apk/store"
 
     private val _marketplaceMods: MutableStateFlow<List<MarketplaceMod>> = MutableStateFlow(emptyList())
     val marketplaceMods: StateFlow<List<MarketplaceMod>> = _marketplaceMods
@@ -78,6 +78,7 @@ object ModManager {
 
         if (_marketplaceMods.value.isNotEmpty()) return@launch
 
+        try {
         Archiver.unzip(try {
             Network.access {
                 get(MARKETPLACE) {
@@ -109,6 +110,9 @@ object ModManager {
                 getFileHandle(SUMMARY_PATH).deleteDirectory()
                 _marketplaceMods.emit(it)
             }
+        } catch (e: Exception) {
+            Game.reportException(e)
+        }
     }
 
     private fun getFileHandle(path: String): FileHandle =
@@ -122,10 +126,11 @@ object ModManager {
                     url { appendPathSegments("$modName.zip") }
                 }.readBytes()
             }
-        } catch (e: UnknownHostException) {
+        } catch (e: Exception) {
+            Game.reportException(e)
             return@launch
         }, storage.file().absolutePath)
-        _downloadedMods.value += modName
+        if (storage.child(modName).exists()) _downloadedMods.value += modName
     }
 
     fun updateMarketplaceMods() = marketplaceMods.value.forEach {

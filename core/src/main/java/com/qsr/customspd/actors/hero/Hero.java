@@ -393,6 +393,7 @@ public class Hero extends Char {
 	}
 	
 	public String className() {
+		if (com.qsr.customspd.james.Fists.of(this) != null) return "Lutador";
 		return subClass == null || subClass == HeroSubClass.NONE ? heroClass.title() : subClass.title();
 	}
 
@@ -591,7 +592,9 @@ public class Hero extends Char {
 		KindOfWeapon wep = belongings.attackingWeapon();
 		int dmg;
 
-		if (!RingOfForce.fightingUnarmed(this)) {
+		if (belongings.attackingWeapon() == null && com.qsr.customspd.james.Fists.of(this) != null) {
+			dmg = com.qsr.customspd.james.Fists.punch(this);
+		} else if (!RingOfForce.fightingUnarmed(this)) {
 			dmg = wep.damageRoll( this );
 
 			if (!(wep instanceof MissileWeapon)) dmg += RingOfForce.armedDamageBonus(this);
