@@ -1,229 +1,128 @@
 #!/usr/bin/env python3
-"""Cria os personagens novos a partir das folhas originais: mesmo corpo e traço,
-mudando cabelo, pele e detalhes do rosto. Rodar na raiz do repositório."""
+"""Monta os personagens novos a partir das imagens em art/ (geradas pelo James).
+Rodar na raiz do repositório. O Clérigo usa os arquivos do jogo oficial e não passa por aqui."""
+import numpy as np
 from PIL import Image, ImageDraw
+from scipy import ndimage
 
-D = 'core/src/main/assets/sprites/chars/'
-W, H = 12, 15
-FRAMES, TIERS = 21, 7
-DEATH = range(8, 13)   # caveira: não muda
+D = 'core/src/main/assets/'
+FW, FH = 66, 48          # quadro em alta resolução (no jogo vale 22 x 16)
+SCALE = 0.29
+BG = np.array([58, 67, 72])
 
-def h(s):
-    return tuple(int(s[i:i+2], 16) for i in (0, 2, 4)) + (255,)
-
-# cores de cabelo de cada folha original, da mais clara para a mais escura
-HAIR = {
-    'warrior':  ['dc7937', 'c4703a', 'ad693c', 'be390c', '97310d', '752b0e'],
-    'mage':     ['f3f3f4', 'e8e8e9', 'ced1d2', 'a6abad', '6d7477'],
-    'rogue':    ['d19b3f', 'b88837', 'ab5e10', '85490c', '623709'],
-    'huntress': ['f9ed43', 'e2da5f', 'c8ba23', '9e791c'],
-    'duelist':  ['271a23', '1f131a', '190e14', '0f070b'],
-}
-LIGHT_SKIN = ['ffdabf', 'ffba8f', 'dcb497', 'b89778', 'be7f59', '855938']
-DARK_SKIN = ['734e4d', '6c4540', '5f3a34', '4e2e23', '351c15', '2c1b13']
-
-NEW = {
-    'fighter':   dict(base='rogue', hair=['4a4650', '3a363f', '2e2b33', '232028', '17151b']),
-    'archer':    dict(base='huntress', hair=['e9dcff', 'c3a4f0', '9a72d8', '6b479f']),
-    'spectral':  dict(base='duelist', hair=['f4fbff', 'd5e8f2', 'a9c6d8', '7494ab'],
-                      skin=['d9e2e8', 'cbd5dd', 'b6c2cc', '99a7b3', '7b8995', '606d79']),
-    'summoner':  dict(base='mage', hair=['5f9a68', '4b8256', '3a6a45', '2a5034', '1b3724']),
-    'elemental': dict(base='warrior', hair=['ffd23a', 'ffab1f', 'ff8c12', 'ff5a0a', 'd93606', '991f04'],
-                      skin=['e8ac80', 'e09a6e', 'c4895f', 'a8714c', '97593a', '6b3c24']),
+# recortes na folha: (x0, y0, x1, y1)
+BOX = {
+    'f_front': (21, 34, 122, 177), 'f_side': (142, 33, 230, 177),
+    'f_hit1': (22, 183, 139, 325), 'f_hit2': (136, 187, 255, 325),
+    'a_front': (384, 37, 457, 176), 'a_side': (480, 37, 551, 177),
+    'a_aim': (489, 182, 603, 328), 'a_aim2': (376, 183, 489, 328), 'a_sit': (155, 492, 221, 590),
+    's_stand': (805, 35, 883, 175), 's_idle': (25, 338, 130, 484),
+    's_run1': (379, 336, 466, 474), 's_run2': (467, 336, 586, 473),
+    's_hit1': (601, 336, 763, 473), 's_hit2': (758, 339, 964, 473),
+    'm_idle': (391, 477, 470, 594), 'm_cast': (505, 477, 607, 594), 'm_idle2': (639, 477, 741, 594),
+    'm_ghost': (770, 478, 859, 594), 'm_sit': (32, 493, 96, 589),
+    'e_front': (18, 618, 116, 761), 'e_side': (161, 618, 224, 762),
+    'e_run1': (419, 604, 589, 761), 'e_run2': (588, 597, 724, 759),
+    'e_hit1': (736, 595, 871, 762), 'e_hit2': (880, 595, 1017, 762),
 }
 
-def eyes(f):
-    for y in range(9):
-        xs = [x for x in range(W) if f.getpixel((x, y)) == (0, 0, 0, 255)]
-        if len(xs) >= 2:
-            return y, xs[0], xs[-1]
-    return None
+# quais recortes viram cada animação
+PLAN = {
+    'fighter':   dict(idle=['f_side', 'f_front'], run=['f_side'], attack=['f_side', 'f_hit1', 'f_hit2'],
+                      operate=['f_front', 'f_side'], read=['f_front', 'f_front']),
+    'archer':    dict(idle=['a_side', 'a_front'], run=['a_side'], attack=['a_side', 'a_aim2', 'a_aim'],
+                      operate=['a_front', 'a_side'], read=['a_sit', 'a_sit']),
+    'spectral':  dict(idle=['s_idle', 's_idle'], run=['s_run1', 's_run2'], attack=['s_idle', 's_hit1', 's_hit2'],
+                      operate=['s_stand', 's_idle'], read=['s_stand', 's_stand']),
+    'summoner':  dict(idle=['m_idle', 'm_idle2'], run=['m_idle2'], attack=['m_idle', 'm_cast', 'm_ghost'],
+                      operate=['m_cast', 'm_idle'], read=['m_sit', 'm_sit']),
+    'elemental': dict(idle=['e_side', 'e_front'], run=['e_run1', 'e_run2'], attack=['e_run2', 'e_hit1', 'e_hit2'],
+                      operate=['e_front', 'e_side'], read=['e_front', 'e_front']),
+}
 
-def opaque(f, x, y):
-    return 0 <= x < W and 0 <= y < H and f.getpixel((x, y))[3] > 0
+sheet_src = Image.open('art/folha_personagens.jpg').convert('RGB')
+pixels = np.array(sheet_src).astype(int)
 
-def modify(kind, frame):
-    cfg = NEW[kind]
-    f = frame.copy()
-    found = eyes(frame)
-    if found:
-        ey, ex1, ex2 = found
-    else:
-        ey, ex1, ex2 = 5, 4, 7
-    neck = ey + 3
+def cut(name):
+    """recorte sem o fundo, já reduzido"""
+    x0, y0, x1, y1 = BOX[name]
+    part = pixels[y0:y1, x0:x1]
+    mask = np.abs(part - BG).sum(2) > 34
+    mask = ndimage.binary_closing(np.pad(mask, 3), iterations=2)[3:-3, 3:-3]
+    mask = ndimage.binary_fill_holes(mask)
+    lab, n = ndimage.label(mask, structure=np.ones((3, 3)))
+    for i in range(1, n + 1):          # sujeira solta
+        piece = lab == i
+        edge = piece[0].any() or piece[-1].any() or piece[:, 0].any() or piece[:, -1].any()
+        if piece.sum() < 40 or (edge and piece.sum() < 600):
+            mask[piece] = False
+    rgb = part.astype(float) * mask[..., None]          # cor pré-multiplicada
+    size = (max(1, round((x1 - x0) * SCALE)), max(1, round((y1 - y0) * SCALE)))
+    small = np.stack([np.array(Image.fromarray(rgb[..., c].astype(np.float32), 'F').resize(size, Image.LANCZOS))
+                      for c in range(3)], 2)
+    alpha = np.array(Image.fromarray((mask * 255.0).astype(np.float32), 'F').resize(size, Image.BOX))
+    solid = alpha > 110
+    color = np.clip(small / np.maximum(alpha, 1)[..., None] * 255, 0, 255)
+    out = np.dstack([color, solid * 255]).astype(np.uint8)
+    out[~solid] = 0
+    img = Image.fromarray(out, 'RGBA')
+    return img.crop(img.getbbox())
 
-    swap = {h(o): h(n) for o, n in zip(HAIR[cfg['base']], cfg['hair'])}
-    for y in range(H):
-        for x in range(W):
-            p = f.getpixel((x, y))
-            if p in swap and y <= neck + 1:
-                f.putpixel((x, y), swap[p])
-    if 'skin' in cfg:
-        src = DARK_SKIN if cfg['base'] == 'duelist' else LIGHT_SKIN
-        skin = {h(o): h(n) for o, n in zip(src, cfg['skin'])}
-        for y in range(H):
-            for x in range(W):
-                p = frame.getpixel((x, y))
-                if p in skin:
-                    f.putpixel((x, y), skin[p])
-    if not found:
-        return f
+def body_center(img):
+    """meio dos pés, para armas e efeitos não deslocarem o corpo"""
+    a = np.array(img)[..., 3]
+    xs = np.nonzero(a[int(img.height * 0.88):])[1]
+    return int(round((xs.min() + xs.max()) / 2)) if len(xs) else img.width // 2
 
-    def put(x, y, col, only_opaque=False):
-        if 0 <= x < W and 0 <= y < H and (not only_opaque or opaque(f, x, y)):
-            f.putpixel((x, y), h(col))
-
-    top = next((y for y in range(H) if any(opaque(f, x, y) for x in range(W))), 0)
-    row = [x for x in range(W) if opaque(f, x, max(0, ey - 1))]
-    left, right = (row[0], row[-1]) if row else (3, 9)
-
-    if kind == 'fighter':          # faixa vermelha na testa com ponta solta e topete
-        for x in range(left, right + 1):
-            put(x, ey - 2, 'd42a2a' if x % 3 else 'ff5348', True)
-        put(left - 1, ey - 2, 'd42a2a'); put(left - 1, ey - 1, '9c1c1c'); put(left - 2, ey - 1, 'd42a2a')
-        for x in (ex1, ex1 + 2):
-            put(x, top - 1, '3a363f')
-        put(ex2 + 1, ey + 1, 'c96a5a', True)                       # cicatriz
-    elif kind == 'archer':         # orelha de elfo, tiara e olhos verdes
-        put(left - 1, ey, 'ffdabf'); put(left - 2, ey - 1, 'dcb497')
-        for x in range(ex1 - 1, ex2 + 2):
-            put(x, ey - 2, '3f9a5a', True)
-        put((ex1 + ex2) // 2 + 1, ey - 2, '7dffd9', True)
-        put(ex1, ey, '0f6b4f'); put(ex2, ey, '0f6b4f')
-    elif kind == 'spectral':       # olhos brilhantes e cachecol azul
-        put(ex1, ey, '28d8ff'); put(ex2, ey, '28d8ff')
-        for x in range(W):
-            if opaque(f, x, neck):
-                put(x, neck, '4a5ee8' if x % 2 else '6f86ff')
-        put(2, neck + 1, '4a5ee8'); put(1, neck + 1, '3343b0')
-    elif kind == 'summoner':       # chifres e olhos magenta
-        for x, side in ((left + 1, -1), (right - 1, 1)):
-            put(x, ey - 3, 'efe3c2'); put(x + side, ey - 4, 'efe3c2'); put(x + side, ey - 5, 'b8a884')
-        put(ex1, ey, 'd1208f'); put(ex2, ey, 'd1208f')
-    elif kind == 'elemental':      # cabelo em chamas e olhos amarelos
-        for i, x in enumerate(range(left, right + 1)):
-            if i % 2 == 0:
-                put(x, top - 1, 'ffd23a')
-                put(x, top, 'ff8c12')
-        put(left - 1, ey - 2, 'ff5a0a'); put(left - 1, ey - 3, 'ffab1f')
-        put(ex1, ey, 'ffe94a'); put(ex2, ey, 'ffe94a')
+def frame(img, dx=0, dy=0):
+    f = Image.new('RGBA', (FW, FH), (0, 0, 0, 0))
+    f.paste(img, (FW // 2 - body_center(img) + dx, FH - img.height + dy), img)
     return f
 
-TRIM = ['d8d0c0', '4f86d8', 'b98a4a', 'b8c4cc', 'e03a2a', 'a98ae0', 'ffb020']
+def fallen(img, step):
+    angle = [0, 20, 45, 70, 90][step]
+    turned = img.rotate(angle, expand=True, resample=Image.NEAREST)
+    turned = turned.crop(turned.getbbox())
+    if turned.height > FH or turned.width > FW:
+        turned.thumbnail((FW, FH), Image.NEAREST)
+    f = Image.new('RGBA', (FW, FH), (0, 0, 0, 0))
+    f.paste(turned, ((FW - turned.width) // 2, FH - turned.height), turned)
+    return f
 
-def outfit(kind, f, tier):
-    found = eyes(f)
-    if not found:
-        found = (5, 5, 8)
-    ey = found[0]
-    n = ey + 3                      # primeira linha do corpo
-    t = TRIM[tier]
-    o = f.copy()
+def row(kind):
+    p = {k: [cut(n) for n in v] for k, v in PLAN[kind].items()}
+    a, b = p['idle']
+    run = p['run']
+    frames = [frame(a), frame(b if b is not a else a, dy=0)]                                # 0-1
+    for i in range(6):                                                                       # 2-7
+        img = run[(i // 3) % len(run)] if len(run) > 1 else run[0]
+        frames.append(frame(img, dx=0 if len(run) > 1 else (-1, 0, 1, 1, 0, -1)[i], dy=(0, -1, -2, 0, -1, -2)[i]))
+    frames += [fallen(a, i) for i in range(5)]                                               # 8-12
+    frames += [frame(i) for i in p['attack']]                                                # 13-15
+    frames += [frame(i) for i in p['operate']]                                               # 16-17
+    frames.append(frame(run[0], dy=-2))                                                      # 18
+    frames += [frame(i) for i in p['read']]                                                  # 19-20
+    return frames
 
-    def put(x, y, c):
-        if 0 <= x < W and 0 <= y < H:
-            o.putpixel((x, y), h(c))
-
-    def line(y, x0, x1, c):
-        for x in range(x0, x1 + 1):
-            put(x, y, c)
-
-    def behind(x, y, c):            # só onde não há nada (capas e armas nas costas)
-        if 0 <= x < W and 0 <= y < H and f.getpixel((x, y))[3] == 0:
-            put(x, y, c)
-
-    def cover(x, y, c):             # só por cima do corpo existente
-        if opaque(f, x, y):
-            put(x, y, c)
-
-    if kind == 'fighter':           # colete aberto, braços nus, faixa e luvas grandes
-        for y in range(n, n + 3):
-            for x in range(2, 10):
-                cover(x, y, 'dcb497' if x in (5, 6, 7) else ('c9651f' if x in (4, 8) else 'e8832c'))
-        put(2, n, 'ffdabf'); put(2, n + 1, 'dcb497'); put(9, n, 'dcb497'); put(9, n + 1, 'be7f59')
-        line(n + 3, 3, 8, '1c1a22'); put(6, n + 3, t); put(3, n + 4, '1c1a22')
-        for x, y in ((0, n + 1), (1, n + 1), (0, n + 2), (1, n + 2), (10, n + 1), (10, n + 2)):
-            put(x, y, 'c42a2a')
-        put(0, n + 1, 'ff6a5a'); put(10, n + 1, 'ff6a5a')
-    elif kind == 'archer':          # capuz pontudo, capa longa e aljava
-        for y, x0, x1, c in ((ey - 5, 3, 5, '2f6b3c'), (ey - 4, 2, 8, '3f8a4c'), (ey - 3, 2, 10, '4ea25c'), (ey - 2, 2, 10, '3f8a4c')):
-            line(y, x0, x1, c)
-        put(1, ey - 4, '2f6b3c')
-        for y in range(ey - 1, n):
-            put(2, y, '3f8a4c'); put(3, y, '2f6b3c')
-        line(ey - 2, 4, 10, t)
-        for y in range(n, 14):
-            for x in (1, 2, 3):
-                put(x, y, '2f6b3c' if x == 3 or y == 13 else '3f8a4c')
-        put(0, n, '8a5a30'); put(0, n + 1, '8a5a30'); put(0, n + 2, '6b4222')
-        put(0, n - 1, 'f4f4f4'); put(0, n - 2, 'e04a3a'); put(1, n - 2, 'f4f4f4')
-        line(n + 2, 4, 8, '6b4222'); put(6, n + 2, t)
-    elif kind == 'spectral':        # chapéu de palha largo, casaco escuro e katana
-        line(ey - 4, 5, 7, 'e8cf8a'); line(ey - 3, 3, 9, 'd8b964'); line(ey - 2, 1, 11, 'c2a04a')
-        line(ey - 1, 0, 1, '8a6e2c'); put(11, ey - 1, '8a6e2c'); line(ey - 3, 5, 7, t)
-        for y in range(n + 1, 13):
-            for x in range(2, 10):
-                cover(x, y, '2b2f5e' if x not in (6,) else '454b8c')
-        for y in range(n + 2, 14):
-            behind(2, y, '2b2f5e'); put(1, y, '1c1f42')
-        line(n + 3, 3, 8, t)
-        for i in range(4):
-            put(i // 2, n - 1 - i, 'eef8ff')
-        put(1, n, 'ffb020'); put(2, n + 1, '6b4222')
-    elif kind == 'summoner':        # manto com capuz até os pés, chifres e orbe
-        line(ey - 4, 4, 8, '5b2f78'); line(ey - 3, 3, 9, '6f3c92'); line(ey - 2, 2, 10, '5b2f78')
-        for y in range(ey - 1, n):
-            put(2, y, '5b2f78'); put(3, y, '3f1f55'); put(10, y, '3f1f55')
-        put(3, ey - 4, 'efe3c2'); put(2, ey - 5, 'efe3c2'); put(9, ey - 4, 'efe3c2'); put(10, ey - 5, 'efe3c2')
-        for y in range(n, 14):
-            w = 0 if y < n + 2 else 1
-            for x in range(3 - w, 10 + w):
-                put(x, y, '3f1f55' if x in (3 - w, 9 + w) else ('6f3c92' if x == 4 else '5b2f78'))
-        for y in range(n, 14):
-            put(6, y, t)
-        line(14, 3, 8, '2a123a')
-        put(0, n + 1, '7dffa0'); put(0, n, 'e8fff0'); put(1, n + 1, '2fbf62'); put(0, n + 2, '2fbf62')
-    elif kind == 'elemental':       # ombreiras em chamas, peito com núcleo e braços largos
-        for y in range(n, n + 3):
-            for x in range(2, 10):
-                cover(x, y, '5a1f18' if x % 3 else '7a2a1c')
-        for x0, x1 in ((0, 2), (9, 11)):
-            line(n, x0, x1, 'ff8c12'); line(n + 1, x0, x1, 'b8340c')
-            put(x0 + 1, n - 1, 'ffd23a'); put(x0, n - 2, 'ff5a0a')
-        put(5, n + 1, 'ffd23a'); put(6, n + 1, 'fff3b0'); put(7, n + 1, 'ffd23a'); put(6, n + 2, 'ff8c12')
-        line(n + 3, 3, 8, t)
-        put(1, n + 2, 'c4895f'); put(10, n + 2, 'c4895f'); put(1, n + 3, 'ff8c12'); put(10, n + 3, 'ff8c12')
-    return o
-
-def sheet(kind):
-    img = Image.open(D + NEW[kind]['base'] + '.png').convert('RGBA')
-    out = img.copy()
-    for tier in range(TIERS):
-        for i in range(FRAMES):
-            if i in DEATH:
-                continue
-            box = (i * W, tier * H, (i + 1) * W, (tier + 1) * H)
-            out.paste(outfit(kind, modify(kind, img.crop(box)), tier), box)
-    return out
+def splash(kind):
+    im = Image.open(f'art/{kind}.jpg').convert('RGB')
+    k = max(800 / im.width, 450 / im.height)
+    im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
+    x, y = (im.width - 800) // 2, (im.height - 450) // 2
+    im.crop((x, y, x + 800, y + 450)).save(D + f'splashes/james_{kind}.jpg', quality=93)
 
 if __name__ == '__main__':
-    names = {'fighter': 'Lutador', 'archer': 'Arqueiro', 'spectral': 'Espadachim',
-             'summoner': 'Invocador', 'elemental': 'Elemental', 'cleric': 'Clerigo (oficial)'}
-    S = 10
-    cw, ch = W * S + 20, H * S + 24
-    prev = Image.new('RGB', (cw * 3, ch * 4), (52, 54, 62))
-    pd = ImageDraw.Draw(prev)
-    for i, kind in enumerate(names):
-        if kind == 'cleric':        # desenho do jogo oficial (GPL-3), copiado como está
-            s = Image.open(D + 'james_cleric.png').convert('RGBA')
-        else:
-            s = sheet(kind)
-            s.save(D + f'james_{kind}.png')
-        for line, frame in enumerate((0, 14)):
-            x, y = (i % 3) * cw + 10, (i // 3 * 2 + line) * ch + 18
-            fr = s.crop((frame * W, 3 * H, (frame + 1) * W, 4 * H)).resize((W * S, H * S), Image.NEAREST)
-            prev.paste(fr, (x, y), fr)
-            if line == 0:
-                pd.text((x, y - 14), names[kind], (255, 255, 255))
-    prev.save('/home/claude/previa_v3.png')
+    preview = Image.new('RGBA', (FW * 8 * 4, FH * 5 * 4), (70, 72, 82, 255))
+    for n, kind in enumerate(PLAN):
+        frames = row(kind)
+        sheet = Image.new('RGBA', (2048, 512), (0, 0, 0, 0))
+        for tier in range(7):
+            for i, f in enumerate(frames):
+                sheet.paste(f, (i * FW, tier * FH))
+        sheet.save(D + f'sprites/chars/james_{kind}.png')
+        for col, i in enumerate((0, 1, 2, 5, 13, 14, 15, 12)):
+            big = frames[i].resize((FW * 4, FH * 4), Image.NEAREST)
+            preview.alpha_composite(big, (col * FW * 4, n * FH * 4))
+        splash(kind)
+    preview.save('/home/claude/previa_hd.png')
     print('ok')

@@ -21,6 +21,7 @@
 
 package com.qsr.customspd.scenes;
 
+import com.qsr.customspd.sprites.HeroSprite;
 import com.qsr.customspd.Badges;
 import com.qsr.customspd.Chrome;
 import com.qsr.customspd.Dungeon;
@@ -509,7 +510,8 @@ public class HeroSelectScene extends PixelScene {
 
 			this.cl = cl;
 
-			icon(new Image(cl.spritesheet(), 0, 90, 12, 15));
+			icon(com.qsr.customspd.james.HD.is(cl) ? HeroSprite.avatar(cl, 6)
+					: new Image(cl.spritesheet(), 0, 90, 12, 15));
 
 		}
 

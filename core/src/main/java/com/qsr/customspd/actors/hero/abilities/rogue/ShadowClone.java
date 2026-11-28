@@ -50,6 +50,7 @@ import com.watabou.noosa.TextureFilm;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.noosa.particles.Emitter;
 import com.watabou.noosa.tweeners.Tweener;
+import com.watabou.utils.RectF;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.PathFinder;
 import com.watabou.utils.Random;
@@ -367,7 +368,9 @@ public class ShadowClone extends ArmorAbility {
 
 			texture( Dungeon.hero.heroClass.spritesheet() );
 
-			TextureFilm film = new TextureFilm( HeroSprite.tiers(), 6, 12, 15 );
+			TextureFilm film = com.qsr.customspd.james.HD.is( Dungeon.hero.heroClass )
+					? com.qsr.customspd.james.HD.film( Dungeon.hero.heroClass, 6 )
+					: new TextureFilm( HeroSprite.tiers(), 6, 12, 15 );
 
 			idle = new Animation( 1, true );
 			idle.frames( film, 0, 0, 0, 1, 0, 0, 1, 1 );
@@ -383,6 +386,17 @@ public class ShadowClone extends ArmorAbility {
 
 			idle();
 			resetColor();
+		}
+
+		@Override
+		public void frame( RectF frame ) {
+			super.frame( frame );
+			//desenhos em alta resolução ocupam o mesmo espaço no mundo
+			if (com.qsr.customspd.james.HD.is( Dungeon.hero.heroClass )) {
+				width = com.qsr.customspd.james.HD.WIDTH;
+				height = com.qsr.customspd.james.HD.HEIGHT;
+				updateVertices();
+			}
 		}
 
 		@Override

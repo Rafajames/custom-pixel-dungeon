@@ -70,9 +70,22 @@ public class HeroSprite extends CharSprite {
 		resetColor();
 	}
 	
+	@Override
+	public void frame( RectF frame ) {
+		super.frame( frame );
+		//desenhos em alta resolução ocupam o mesmo espaço no mundo
+		if (com.qsr.customspd.james.HD.is( Dungeon.hero.heroClass )) {
+			width = com.qsr.customspd.james.HD.WIDTH;
+			height = com.qsr.customspd.james.HD.HEIGHT;
+			updateVertices();
+		}
+	}
+
 	public void updateArmor() {
 
-		TextureFilm film = new TextureFilm( tiers(), Dungeon.hero.tier(), frameWidth, frameHeight );
+		TextureFilm film = com.qsr.customspd.james.HD.is( Dungeon.hero.heroClass )
+				? com.qsr.customspd.james.HD.film( Dungeon.hero.heroClass, Dungeon.hero.tier() )
+				: new TextureFilm( tiers(), Dungeon.hero.tier(), frameWidth, frameHeight );
 		
 		idle = new Animation( 1, true );
 		idle.frames( film, 0, 0, 0, 1, 0, 0, 1, 1 );
@@ -178,6 +191,7 @@ public class HeroSprite extends CharSprite {
 	}
 	
 	public static Image avatar( HeroClass cl, int armorTier ) {
+		if (com.qsr.customspd.james.HD.is( cl )) return com.qsr.customspd.james.HD.avatar( cl, armorTier );
 		
 		RectF patch = tiers().get( armorTier );
 		Image avatar = new Image( cl.spritesheet() );

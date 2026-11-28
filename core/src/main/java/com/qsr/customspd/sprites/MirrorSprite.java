@@ -26,6 +26,7 @@ import com.qsr.customspd.actors.Char;
 import com.qsr.customspd.actors.mobs.npcs.MirrorImage;
 import com.watabou.noosa.TextureFilm;
 import com.watabou.utils.PointF;
+import com.watabou.utils.RectF;
 
 public class MirrorSprite extends MobSprite {
 	
@@ -55,8 +56,21 @@ public class MirrorSprite extends MobSprite {
 		updateArmor( ((MirrorImage)ch).armTier );
 	}
 	
+	@Override
+	public void frame( RectF frame ) {
+		super.frame( frame );
+		//desenhos em alta resolução ocupam o mesmo espaço no mundo
+		if (com.qsr.customspd.james.HD.is( Dungeon.hero.heroClass )) {
+			width = com.qsr.customspd.james.HD.WIDTH;
+			height = com.qsr.customspd.james.HD.HEIGHT;
+			updateVertices();
+		}
+	}
+
 	public void updateArmor( int tier ) {
-		TextureFilm film = new TextureFilm( HeroSprite.tiers(), tier, FRAME_WIDTH, FRAME_HEIGHT );
+		TextureFilm film = com.qsr.customspd.james.HD.is( Dungeon.hero.heroClass )
+				? com.qsr.customspd.james.HD.film( Dungeon.hero.heroClass, tier )
+				: new TextureFilm( HeroSprite.tiers(), tier, FRAME_WIDTH, FRAME_HEIGHT );
 		
 		idle = new Animation( 1, true );
 		idle.frames( film, 0, 0, 0, 1, 0, 0, 1, 1 );

@@ -179,7 +179,9 @@ public class StartScene extends PixelScene {
 				}
 				
 				if (hero == null){
-					hero = new Image(info.heroClass.spritesheet(), 0, 15*info.armorTier, 12, 15);
+					hero = (com.qsr.customspd.james.HD.is(info.heroClass)
+							? com.qsr.customspd.james.HD.avatar(info.heroClass, info.armorTier)
+							: new Image(info.heroClass.spritesheet(), 0, 15*info.armorTier, 12, 15));
 					add(hero);
 					
 					steps = new Image(new Image(Asset.getAssetFilePath(GeneralAsset.ICON_STAIRS)));
@@ -192,7 +194,9 @@ public class StartScene extends PixelScene {
 					level = new BitmapText(PixelScene.pixelFont);
 					add(level);
 				} else {
-					hero.copy(new Image(info.heroClass.spritesheet(), 0, 15*info.armorTier, 12, 15));
+					hero.copy((com.qsr.customspd.james.HD.is(info.heroClass)
+							? com.qsr.customspd.james.HD.avatar(info.heroClass, info.armorTier)
+							: new Image(info.heroClass.spritesheet(), 0, 15*info.armorTier, 12, 15)));
 					
 					classIcon.copy(IconUtils.get(info.heroClass));
 				}
