@@ -266,7 +266,7 @@ public class RankingsScene extends PixelScene {
 			}
 			
 			classIcon.copy( IconUtils.get( rec.heroClass ) );
-			if (rec.heroClass == HeroClass.ROGUE){
+			if (rec.heroClass.base() == HeroClass.ROGUE){
 				//cloak of shadows needs to be brightened a bit
 				classIcon.brightness(2f);
 			}

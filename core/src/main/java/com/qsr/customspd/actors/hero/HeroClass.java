@@ -72,7 +72,88 @@ public enum HeroClass {
 	MAGE( HeroSubClass.BATTLEMAGE, HeroSubClass.WARLOCK ),
 	ROGUE( HeroSubClass.ASSASSIN, HeroSubClass.FREERUNNER ),
 	HUNTRESS( HeroSubClass.SNIPER, HeroSubClass.WARDEN ),
-	DUELIST( HeroSubClass.CHAMPION, HeroSubClass.MONK );
+	DUELIST( HeroSubClass.CHAMPION, HeroSubClass.MONK ),
+	//personagens novos: herdam talentos, visual e regras de uma classe base
+	FIGHTER( HeroSubClass.BERSERKER, HeroSubClass.GLADIATOR ),
+	ARCHER( HeroSubClass.SNIPER, HeroSubClass.WARDEN ),
+	SPECTRAL( HeroSubClass.CHAMPION, HeroSubClass.MONK ),
+	SUMMONER( HeroSubClass.BATTLEMAGE, HeroSubClass.WARLOCK ),
+	ELEMENTAL( HeroSubClass.BERSERKER, HeroSubClass.GLADIATOR );
+
+	public HeroClass base(){
+		switch (this) {
+			case FIGHTER: case ELEMENTAL: return WARRIOR;
+			case ARCHER: return HUNTRESS;
+			case SPECTRAL: return DUELIST;
+			case SUMMONER: return MAGE;
+			default: return this;
+		}
+	}
+
+	private boolean isNew(){
+		return base() != this;
+	}
+
+	/** cor aplicada sobre o desenho da classe base */
+	public float[] tint(){
+		switch (this) {
+			case FIGHTER:   return new float[]{1.3f, 0.85f, 0.4f};
+			case ARCHER:    return new float[]{0.8f, 0.7f, 1.5f};
+			case SPECTRAL:  return new float[]{0.55f, 1.2f, 1.4f};
+			case SUMMONER:  return new float[]{0.6f, 1.4f, 0.65f};
+			case ELEMENTAL: return new float[]{1.5f, 0.55f, 0.45f};
+			default:        return new float[]{1f, 1f, 1f};
+		}
+	}
+
+	private String[] texts(){
+		switch (this) {
+			case FIGHTER: return new String[]{"lutador",
+					"Luta de mãos vazias com golpes que são poderes.", "Toque em Punhos de Energia para usar os poderes."};
+			case ARCHER: return new String[]{"arqueiro arcano",
+					"Atira flechas especiais e conjura magias.", "Leva o arco espiritual, quatro flechas novas e o grimório."};
+			case SPECTRAL: return new String[]{"espadachim espectral",
+					"Katana de gelo, passos sombrios e cortes à distância.", "Toque em Alma Espectral para usar os poderes."};
+			case SUMMONER: return new String[]{"invocador",
+					"Luta com aliados que ele mesmo chama.", "Toque em Pacto do Invocador para chamar aliados."};
+			case ELEMENTAL: return new String[]{"berserker elemental",
+					"Domina fogo, gelo e raio no combate corpo a corpo.", "Toque em Núcleo Elemental para usar os poderes."};
+			default: return null;
+		}
+	}
+
+	//monta o personagem a partir da classe base
+	private void setUpNew( Hero hero ){
+		String base = base().name().toLowerCase(java.util.Locale.ENGLISH);
+		setUp(JsonConfigRetriever.INSTANCE.retrieveHeroConfig(base), hero);
+		if (this == FIGHTER || this == SPECTRAL) {
+			if (hero.belongings.weapon != null) {
+				Dungeon.quickslot.clearItem(hero.belongings.weapon);
+				hero.belongings.weapon = null;
+			}
+		}
+		if (this == SPECTRAL) {
+			com.qsr.customspd.james.Weapons.IceKatana katana = new com.qsr.customspd.james.Weapons.IceKatana();
+			hero.belongings.weapon = katana;
+			katana.activate(hero);
+		}
+		if (this == ARCHER) {
+			for (Item item : new Item[]{new com.qsr.customspd.james.Arrows.Explosive(), new com.qsr.customspd.james.Arrows.Piercing(),
+					new com.qsr.customspd.james.Arrows.Triple(), new com.qsr.customspd.james.Arrows.Homing(),
+					new com.qsr.customspd.james.Grimoire()}) {
+				item.collect();
+			}
+		} else {
+			com.qsr.customspd.james.Fists powers = new com.qsr.customspd.james.Fists();
+			powers.collect();
+			for (int slot = 0; slot < 4; slot++) {
+				if (Dungeon.quickslot.getItem(slot) == null) {
+					Dungeon.quickslot.setSlot(slot, powers);
+					break;
+				}
+			}
+		}
+	}
 
 	private HeroSubClass[] subClasses;
 
@@ -91,6 +172,11 @@ public enum HeroClass {
 
 		curQuickslot = 0;
 		setUp(any, hero);
+
+		if (isNew()) {
+			setUpNew(hero);
+			return;
+		}
 
 		switch (this) {
 			case WARRIOR:
@@ -117,7 +203,7 @@ public enum HeroClass {
 	}
 
 	public Badges.Badge masteryBadge() {
-		switch (this) {
+		switch (base()) {
 			case WARRIOR:
 				return Badges.Badge.MASTERY_WARRIOR;
 			case MAGE:
@@ -241,15 +327,15 @@ public enum HeroClass {
 	}
 
 	public String title() {
-		return Messages.get(HeroClass.class, name());
+		return isNew() ? texts()[0] : Messages.get(HeroClass.class, name());
 	}
 
 	public String desc(){
-		return Messages.get(HeroClass.class, name()+"_desc");
+		return isNew() ? texts()[1] + "\n\n" + texts()[2] : Messages.get(HeroClass.class, name()+"_desc");
 	}
 
 	public String shortDesc(){
-		return Messages.get(HeroClass.class, name()+"_desc_short");
+		return isNew() ? texts()[1] : Messages.get(HeroClass.class, name()+"_desc_short");
 	}
 
 	public HeroSubClass[] subClasses() {
@@ -257,7 +343,7 @@ public enum HeroClass {
 	}
 
 	public ArmorAbility[] armorAbilities(){
-		switch (this) {
+		switch (base()) {
 			case WARRIOR: default:
 				return new ArmorAbility[]{new HeroicLeap(), new Shockwave(), new Endure()};
 			case MAGE:
@@ -272,7 +358,7 @@ public enum HeroClass {
 	}
 
 	public String spritesheet() {
-		switch (this) {
+		switch (base()) {
 			case WARRIOR: default:
 				return Asset.getAssetFilePath(GeneralAsset.WARRIOR);
 			case MAGE:
@@ -287,7 +373,7 @@ public enum HeroClass {
 	}
 
 	public GeneralAsset asset() {
-		switch (this) {
+		switch (base()) {
 			case WARRIOR: default:
 				return GeneralAsset.WARRIOR;
 			case MAGE:
@@ -302,7 +388,7 @@ public enum HeroClass {
 	}
 
 	public String splashArt(){
-		switch (this) {
+		switch (base()) {
 			case WARRIOR: default:
 				return Asset.getAssetFilePath(GeneralAsset.WARRIOR_SPLASH);
 			case MAGE:

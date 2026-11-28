@@ -51,6 +51,17 @@ public class HeroSprite extends CharSprite {
 	private Animation fly;
 	private Animation read;
 
+	@Override
+	public void resetColor() {
+		super.resetColor();
+		if (Dungeon.hero != null) {
+			float[] tint = Dungeon.hero.heroClass.tint();
+			rm *= tint[0];
+			gm *= tint[1];
+			bm *= tint[2];
+		}
+	}
+
 	public HeroSprite() {
 		super();
 
@@ -67,6 +78,7 @@ public class HeroSprite extends CharSprite {
 			idle();
 		else
 			die();
+		resetColor();
 	}
 	
 	public void updateArmor() {
@@ -180,6 +192,10 @@ public class HeroSprite extends CharSprite {
 		
 		RectF patch = tiers().get( armorTier );
 		Image avatar = new Image( cl.spritesheet() );
+		float[] tint = cl.tint();
+		avatar.rm *= tint[0];
+		avatar.gm *= tint[1];
+		avatar.bm *= tint[2];
 		List<Integer> frameSizes = SpriteSizeConfig.getSizes(cl.asset());
 		RectF frame = avatar.texture.uvRect( 1, 0, frameSizes.get(0), frameSizes.get(1) );
 		frame.shift( patch.left, patch.top );

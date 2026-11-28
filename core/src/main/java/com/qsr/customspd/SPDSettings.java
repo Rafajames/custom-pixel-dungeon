@@ -215,7 +215,7 @@ public class SPDSettings extends GameSettings {
 	}
 	
 	public static int lastClass() {
-		return getInt( KEY_LAST_CLASS, 0, 0, 3 );
+		return getInt( KEY_LAST_CLASS, 0, 0, 9 );
 	}
 	
 	public static void challenges( int value ) {

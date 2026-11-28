@@ -230,7 +230,7 @@ public class HeroSelectScene extends PixelScene {
 			title.setPos( (leftArea - title.width())/2f, (Camera.main.height-uiHeight)/2f);
 			align(title);
 
-			int btnWidth = HeroBtn.MIN_WIDTH + 15;
+			int btnWidth = HeroBtn.MIN_WIDTH + 4;
 			int btnHeight = HeroBtn.HEIGHT;
 			if (uiHeight >= 180){
 				btnHeight += 6;
@@ -300,23 +300,18 @@ public class HeroSelectScene extends PixelScene {
 		} else {
 			background.visible = false;
 
-			int btnWidth = HeroBtn.MIN_WIDTH;
+			int perRow = (heroBtns.size() + 1) / 2;
+			int btnWidth = (int)Math.min(35, Camera.main.width / (float)perRow);
+			float left = (Camera.main.width - btnWidth * perRow) / 2f;
+			float curY = Camera.main.height - 2*HeroBtn.HEIGHT + 3;
 
-			float curX = (Camera.main.width - btnWidth * heroBtns.size()) / 2f;
-			if (curX > 0) {
-				btnWidth += Math.min(curX / (heroBtns.size() / 2f), 15);
-				curX = (Camera.main.width - btnWidth * heroBtns.size()) / 2f;
-			}
-			float curY = Camera.main.height - HeroBtn.HEIGHT + 3;
-
-			for (StyledButton button : heroBtns) {
-				button.setRect(curX, curY, btnWidth, HeroBtn.HEIGHT);
-				curX += btnWidth;
+			for (int i = 0; i < heroBtns.size(); i++) {
+				heroBtns.get(i).setRect(left + (i % perRow) * btnWidth, curY + (i / perRow) * HeroBtn.HEIGHT, btnWidth, HeroBtn.HEIGHT);
 			}
 
-			title.setPos((Camera.main.width - title.width()) / 2f, (Camera.main.height - HeroBtn.HEIGHT - title.height() - 4));
+			title.setPos((Camera.main.width - title.width()) / 2f, (Camera.main.height - 2*HeroBtn.HEIGHT - title.height() - 4));
 
-			btnOptions.setRect(heroBtns.get(0).left() + 16, Camera.main.height-HeroBtn.HEIGHT-16, 20, 21);
+			btnOptions.setRect(heroBtns.get(0).left() + 16, Camera.main.height-2*HeroBtn.HEIGHT-16, 20, 21);
 			optionsPane.setPos(heroBtns.get(0).left(), 0);
 		}
 
@@ -408,7 +403,7 @@ public class HeroSelectScene extends PixelScene {
 			startBtn.text(Messages.titleCase(cl.title()));
 			startBtn.setSize(startBtn.reqWidth() + 8, 21);
 
-			startBtn.setPos((Camera.main.width - startBtn.width())/2f, (Camera.main.height - HeroBtn.HEIGHT + 2 - startBtn.height()));
+			startBtn.setPos((Camera.main.width - startBtn.width())/2f, (Camera.main.height - 2*HeroBtn.HEIGHT + 2 - startBtn.height()));
 			PixelScene.align(startBtn);
 
 			infoButton.visible = infoButton.active = true;
@@ -530,6 +525,10 @@ public class HeroSelectScene extends PixelScene {
 			} else {
 				icon.brightness(1f);
 			}
+			float[] t = cl.tint();
+			icon.rm *= t[0];
+			icon.gm *= t[1];
+			icon.bm *= t[2];
 		}
 
 		@Override

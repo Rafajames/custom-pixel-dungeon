@@ -11,17 +11,8 @@ import com.qsr.customspd.items.weapon.Weapon;
 public class StartKit {
 
 	public static void give(){
-		boolean fighter = Cheats.fighter() && Dungeon.hero.heroClass == HeroClass.DUELIST;
-		if (fighter) {
-			//sem arma: o Lutador usa os punhos
-			if (Dungeon.hero.belongings.weapon != null) {
-				Dungeon.quickslot.clearItem(Dungeon.hero.belongings.weapon);
-				Dungeon.hero.belongings.weapon = null;
-			}
-			Fists fists = new Fists();
-			fists.collect();
-			Dungeon.quickslot.setSlot(0, fists);
-		}
+		HeroClass cls = Dungeon.hero.heroClass;
+		boolean noWeapons = cls == HeroClass.FIGHTER;
 		if (!Cheats.startKit()) return;
 		Dungeon.gold += 1000;
 
@@ -29,14 +20,17 @@ public class StartKit {
 				new Weapons.SeismicHammer(), new Weapons.IceKatana()};
 		Weapon.Enchantment[] enchants = {new Enchants.Venomous(), new Enchants.Vorpal(),
 				new Enchants.Eldritch(), new Enchants.Crystal()};
-		for (int i = 0; i < weapons.length && !fighter; i++){
+		for (int i = 0; i < weapons.length && !noWeapons; i++){
 			weapons[i].enchant(enchants[i]);
 			weapons[i].collect();
 		}
 
-		for (Item item : new Item[]{new Grimoire(), new Arrows.Explosive(), new Arrows.Piercing(),
-				new Arrows.Triple(), new Arrows.Homing()}){
-			item.collect();
+		//o Arqueiro Arcano já começa com as flechas e o grimório
+		if (cls != HeroClass.ARCHER) {
+			for (Item item : new Item[]{new Grimoire(), new Arrows.Explosive(), new Arrows.Piercing(),
+					new Arrows.Triple(), new Arrows.Homing()}){
+				item.collect();
+			}
 		}
 
 		new PotionOfHealing().identify().quantity(5).collect();

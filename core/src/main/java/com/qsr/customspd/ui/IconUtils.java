@@ -31,7 +31,7 @@ import com.watabou.noosa.Image;
 public class IconUtils {
 
 	public static Image get( HeroClass cl ) {
-		switch (cl) {
+		switch (cl.base()) {
 			case WARRIOR:
 				return new Image(Asset.getAssetFilePath(GeneralAsset.ICON_WARRIOR));
 			case MAGE:

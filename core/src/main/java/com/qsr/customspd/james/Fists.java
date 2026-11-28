@@ -9,7 +9,10 @@ import com.qsr.customspd.actors.buffs.Buff;
 import com.qsr.customspd.actors.buffs.Burning;
 import com.qsr.customspd.actors.buffs.FlavourBuff;
 import com.qsr.customspd.actors.buffs.Paralysis;
+import com.qsr.customspd.actors.buffs.Frost;
 import com.qsr.customspd.actors.hero.Hero;
+import com.qsr.customspd.actors.hero.HeroClass;
+import com.qsr.customspd.actors.mobs.npcs.MirrorImage;
 import com.qsr.customspd.assets.GeneralAsset;
 import com.qsr.customspd.effects.Lightning;
 import com.qsr.customspd.effects.Pushing;
@@ -37,11 +40,21 @@ public class Fists extends Item {
 	private static final String ENERGY = "energy";
 
 	private static final String[] NAMES = {"Punho de Fogo", "Rajada", "Palma do Trovão", "Chute Tornado",
-			"Onda de Impacto", "Passo Sombra", "Onda Ancestral", "Lâmina Esmeralda", "Aura Suprema"};
-	private static final int[] LEVELS = {1, 1, 4, 6, 8, 10, 12, 12, 15};
-	private static final int[] COSTS  = {20, 30, 30, 25, 40, 30, 60, 50, 70};
+			"Onda de Impacto", "Passo Sombra", "Onda Ancestral", "Lâmina Esmeralda", "Aura Suprema",
+			"Invocar Aliado", "Exército", "Golpe de Gelo"};
+	private static final int[] LEVELS = {1, 1, 4, 6, 8, 10, 12, 12, 15, 1, 8, 4};
+	private static final int[] COSTS  = {20, 30, 30, 25, 40, 30, 60, 50, 70, 40, 80, 25};
 
 	private int energy = 100;
+
+	/** poderes de cada personagem; o primeiro fica sempre liberado */
+	private static int[] powers(){
+		HeroClass cls = Dungeon.hero == null ? HeroClass.FIGHTER : Dungeon.hero.heroClass;
+		if (cls == HeroClass.SPECTRAL) return new int[]{5, 7, 4};
+		if (cls == HeroClass.SUMMONER) return new int[]{9, 4, 10};
+		if (cls == HeroClass.ELEMENTAL) return new int[]{0, 11, 2, 4};
+		return new int[]{0, 1, 2, 3, 4, 5, 6, 7, 8};
+	}
 
 	{
 		image = GeneralAsset.GLOVES;
@@ -69,13 +82,19 @@ public class Fists extends Item {
 		Fists f = of(hero);
 		if (f == null) return;
 		f.energy = Math.min(100, f.energy + 12);
-		if (hero.belongings.weapon() == null) Fx.burst(enemy.pos, hero.buff(Aura.class) != null ? 0xFFDD33 : 0x66CCFF, 6);
+		if (hero.heroClass == HeroClass.FIGHTER && hero.belongings.weapon() == null) Fx.burst(enemy.pos, hero.buff(Aura.class) != null ? 0xFFDD33 : 0x66CCFF, 6);
 		updateQuickslot();
 	}
 
-	@Override public String name() { return "Punhos de Energia"; }
+	@Override public String name() {
+		HeroClass cls = Dungeon.hero == null ? HeroClass.FIGHTER : Dungeon.hero.heroClass;
+		if (cls == HeroClass.SPECTRAL) return "Alma Espectral";
+		if (cls == HeroClass.SUMMONER) return "Pacto do Invocador";
+		if (cls == HeroClass.ELEMENTAL) return "Núcleo Elemental";
+		return "Punhos de Energia";
+	}
 	@Override public String desc() {
-		return "O estilo do Lutador. Energia: " + energy + "/100. Cada golpe acertado recupera energia. "
+		return "A fonte dos seus poderes. Energia: " + energy + "/100. Cada golpe acertado recupera energia. "
 				+ "Novos poderes aparecem conforme o nível (todos, se o kit inicial estiver ligado).";
 	}
 	@Override public String status() { return energy + "%"; }
@@ -100,8 +119,8 @@ public class Fists extends Item {
 
 		final ArrayList<Integer> known = new ArrayList<>();
 		ArrayList<String> labels = new ArrayList<>();
-		for (int i = 0; i < NAMES.length; i++){
-			if (Cheats.startKit() || hero.lvl >= LEVELS[i]){
+		for (int i : powers()){
+			if (Cheats.startKit() || hero.lvl >= LEVELS[i] || i == powers()[0]){
 				known.add(i);
 				labels.add(NAMES[i] + " (" + COSTS[i] + ")");
 			}
@@ -125,6 +144,8 @@ public class Fists extends Item {
 		} else if (power == 8){
 			aura(hero);
 			finish(hero, power, 1f);
+		} else if (power == 9 || power == 10){
+			if (summon(hero, power == 9 ? 1 : 3)) finish(hero, power, 1f);
 		} else {
 			GameScene.selectCell(new CellSelector.Listener() {
 				@Override
@@ -193,6 +214,11 @@ public class Fists extends Item {
 				Fx.burst(ch.pos, 0xFFFF66, 12);
 				ch.damage(punch(hero), this);
 			}
+		} else if (power == 11){
+			Fx.burst(target.pos, 0xCCF4FF, 30);
+			Sample.INSTANCE.play(Assets.Sounds.SHATTER);
+			target.damage(punch(hero) * 3 / 2, this);
+			if (target.isAlive()) Buff.affect(target, Frost.class, 5f);
 		} else if (power == 3){
 			Fx.vortex(target.pos, 0xAAEEFF, 1.5f);
 			Sample.INSTANCE.play(Assets.Sounds.HIT_CRUSH);
@@ -280,6 +306,24 @@ public class Fists extends Item {
 		for (Char ch : hit){
 			ch.damage(punch(hero) * 2, this);
 		}
+	}
+
+	private boolean summon(Hero hero, int amount){
+		int made = 0;
+		for (int n : PathFinder.NEIGHBOURS8){
+			int c = hero.pos + n;
+			if (made < amount && Dungeon.level.passable[c] && Actor.findChar(c) == null){
+				MirrorImage ally = new MirrorImage();
+				ally.duplicate(hero);
+				GameScene.add(ally);
+				ScrollOfTeleportation.appear(ally, c);
+				Dungeon.level.occupyCell(ally);
+				Fx.vortex(c, 0x66FF99, 1.2f);
+				made++;
+			}
+		}
+		if (made == 0) GLog.w("Não há espaço para invocar.");
+		return made > 0;
 	}
 
 	private void aura(Hero hero){
