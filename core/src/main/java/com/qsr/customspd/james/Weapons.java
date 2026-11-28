@@ -32,6 +32,25 @@ public class Weapons {
 		@Override public int min(int lvl) { return 4 + lvl; }
 		@Override public int max(int lvl) { return 16 + 4*lvl; }
 
+		//essas armas não têm a habilidade especial da classe Duelista
+		@Override
+		public java.util.ArrayList<String> actions(com.qsr.customspd.actors.hero.Hero hero) {
+			java.util.ArrayList<String> actions = super.actions(hero);
+			actions.remove(AC_ABILITY);
+			return actions;
+		}
+
+		@Override
+		public String defaultAction() {
+			String action = super.defaultAction();
+			return AC_ABILITY.equals(action) ? null : action;
+		}
+
+		@Override
+		public String info() {
+			return super.info().replace("\n\n" + com.qsr.customspd.messages.Messages.get(this, "ability_desc"), "");
+		}
+
 		static int extra(int damage){ return Math.max(1, damage / 2); }
 	}
 
