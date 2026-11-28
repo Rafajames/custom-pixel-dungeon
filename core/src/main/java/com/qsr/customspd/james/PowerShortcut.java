@@ -2,6 +2,9 @@ package com.qsr.customspd.james;
 
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.QuickSlot;
+import com.qsr.customspd.actors.Char;
+import com.qsr.customspd.actors.mobs.Mob;
+import com.qsr.customspd.ui.QuickSlotButton;
 import com.qsr.customspd.actors.hero.Hero;
 import com.qsr.customspd.assets.Asset;
 import com.qsr.customspd.items.Item;
@@ -69,9 +72,45 @@ public class PowerShortcut extends Item {
 			remove(hero, power);
 		} else if (AC_USE.equals(action)) {
 			Fists book = Fists.of(hero);
-			if (book != null) book.choose(hero, power);
-			else GLog.w("Você precisa do livro de poderes na mochila.");
+			//como a varinha: o primeiro toque marca o inimigo, o segundo dispara nele
+			usesTargeting = false;
+			if (book == null) {
+				GLog.w("Você precisa do livro de poderes na mochila.");
+				return;
+			}
+			if (Fists.aims(power) && book.canPay(power)) {
+				Char enemy = bestTarget(hero);
+				if (enemy != null) {
+					QuickSlotButton.target(enemy);
+					usesTargeting = true;
+				}
+			}
+			book.choose(hero, power);
 		}
+	}
+
+	/** o último alvo se ainda servir; senão o inimigo visível mais próximo */
+	private Char bestTarget(Hero hero) {
+		Char best = null;
+		int bestDistance = Integer.MAX_VALUE;
+		for (Mob mob : Dungeon.level.mobs) {
+			if (mob.alignment != Char.Alignment.ENEMY || !mob.isAlive() || mob.invisible > 0
+					|| !Dungeon.level.heroFOV[mob.pos]) continue;
+			if (Fists.melee(power) && !Dungeon.level.adjacent(hero.pos, mob.pos)) continue;
+			int distance = Dungeon.level.distance(hero.pos, mob.pos);
+			if (mob == QuickSlotButton.lastTarget) distance = -1;
+			if (distance < bestDistance) {
+				best = mob;
+				bestDistance = distance;
+			}
+		}
+		return best;
+	}
+
+	//os poderes não são projéteis: miram direto na casa do inimigo
+	@Override
+	public int targetingPos(Hero user, int dst) {
+		return dst;
 	}
 
 	public static PowerShortcut find(Hero hero, int power) {
