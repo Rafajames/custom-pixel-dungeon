@@ -91,7 +91,7 @@ public enum HeroClass {
 		}
 	}
 
-	private boolean isNew(){
+	public boolean isNew(){
 		return base() != this;
 	}
 
