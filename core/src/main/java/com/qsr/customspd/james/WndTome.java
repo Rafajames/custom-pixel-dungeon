@@ -16,9 +16,9 @@ public class WndTome extends Window {
 
 	public WndTome(String name, int energy, int[] powers){
 		super();
-		//muitos poderes (Clérigo) vão em duas colunas
-		int cols = powers.length > 5 ? 2 : 1;
-		int w = cols == 2 ? (PixelScene.landscape() ? 200 : 126) : WIDTH;
+		//muitos poderes (Clérigo) vão em duas colunas com a tela deitada
+		int cols = powers.length > 5 && PixelScene.landscape() ? 2 : 1;
+		int w = cols == 2 ? 210 : WIDTH;
 
 		RenderedTextBlock title = PixelScene.renderTextBlock(name + (energy < 0 ? "" : " - " + energy + "%"), 8);
 		title.hardlight(TITLE_COLOR);
@@ -34,7 +34,7 @@ public class WndTome extends Window {
 		float bw = (w - (cols - 1)) / (float)cols;
 		for (int n = 0; n < powers.length; n++){
 			final int power = powers[n];
-			RedButton btn = new RedButton(Fists.label(power), cols == 2 ? 5 : 7){
+			RedButton btn = new RedButton(Fists.label(power), cols == 2 ? 6 : 7){
 				@Override
 				protected void onClick() {
 					hide();
