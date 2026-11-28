@@ -5,3 +5,7 @@ Custom Pixel Dungeon is a fork of Shattered Pixel Dungeon providing the player w
 Custom Pixel Dungeon currently compiles for Android and Desktop platforms. You can find official releases of the game on:
 
 [![Github Releases](https://shatteredpixel.com/assets/images/github-badge.png)](https://github.com/QuasiStellar/custom-pixel-dungeon/releases)
+
+## Créditos (versão do James)
+
+O desenho, a arte de seleção, os ícones de magias, o Livro Sagrado e a maça do Clérigo vêm do Shattered Pixel Dungeon, de Evan Debenham e colaboradores (GPL-3.0): https://github.com/00-Evan/shattered-pixel-dungeon

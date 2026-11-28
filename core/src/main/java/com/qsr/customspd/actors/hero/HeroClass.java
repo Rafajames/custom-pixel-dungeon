@@ -98,17 +98,17 @@ public enum HeroClass {
 	private String[] texts(){
 		switch (this) {
 			case FIGHTER: return new String[]{"lutador",
-					"Luta de mãos vazias com golpes que são poderes.", "Toque em Punhos de Energia para usar os poderes."};
+					"Luta de mãos vazias com golpes que são poderes.", "Poderes: Punho de Fogo, Rajada, Chute Tornado, Onda Ancestral e Aura."};
 			case ARCHER: return new String[]{"arqueiro arcano",
-					"Atira flechas especiais e conjura magias.", "Leva o arco espiritual, quatro flechas novas e o grimório."};
+					"Atira flechas especiais e conjura magias.", "Arco, quatro flechas novas e o Grimório Arcano."};
 			case SPECTRAL: return new String[]{"espadachim espectral",
-					"Katana de gelo, passos sombrios e cortes à distância.", "Toque em Alma Espectral para usar os poderes."};
+					"Katana de gelo, passos sombrios e cortes à distância.", "Poderes: Passo Sombra, Lâmina Esmeralda e Golpe de Gelo."};
 			case SUMMONER: return new String[]{"invocador",
-					"Luta com aliados que ele mesmo chama.", "Toque em Pacto do Invocador para chamar aliados."};
+					"Luta com aliados que ele mesmo chama.", "Poderes: Invocar Aliado, Exército e Onda de Impacto."};
 			case ELEMENTAL: return new String[]{"berserker elemental",
-					"Domina fogo, gelo e raio no combate corpo a corpo.", "Toque em Núcleo Elemental para usar os poderes."};
+					"Domina fogo, gelo e raio no combate corpo a corpo.", "Poderes: Punho de Fogo, Palma do Trovão e Golpe de Gelo."};
 			case CLERIC: return new String[]{"clérigo",
-					"Abre o livro sagrado para curar, proteger e ferir com luz.", "Toque no Livro de Poderes. Os poderes sagrados aparecem em amarelo."};
+					"Servo da luz que cura, protege e castiga com o Livro Sagrado.", "Começa com maça, armadura de pano e o Livro Sagrado."};
 			default: return null;
 		}
 	}
@@ -130,19 +130,19 @@ public enum HeroClass {
 		}
 		if (this == ARCHER) {
 			for (Item item : new Item[]{new com.qsr.customspd.james.Arrows.Explosive(), new com.qsr.customspd.james.Arrows.Piercing(),
-					new com.qsr.customspd.james.Arrows.Triple(), new com.qsr.customspd.james.Arrows.Homing(),
-					new com.qsr.customspd.james.Grimoire()}) {
+					new com.qsr.customspd.james.Arrows.Triple(), new com.qsr.customspd.james.Arrows.Homing()}) {
 				item.collect();
 			}
-		} else {
-			com.qsr.customspd.james.Fists powers = new com.qsr.customspd.james.Fists();
-			powers.collect();
-			for (int slot = 0; slot < 4; slot++) {
-				if (Dungeon.quickslot.getItem(slot) == null) {
-					Dungeon.quickslot.setSlot(slot, powers);
-					break;
-				}
-			}
+		}
+		if (this == CLERIC) {
+			//maça no lugar da espada e armadura sem o selo do Guerreiro
+			if (hero.belongings.weapon != null) Dungeon.quickslot.clearItem(hero.belongings.weapon);
+			com.qsr.customspd.james.Weapons.Cudgel cudgel = new com.qsr.customspd.james.Weapons.Cudgel();
+			hero.belongings.weapon = cudgel;
+			cudgel.activate(hero);
+			if (hero.belongings.armor != null) Dungeon.quickslot.clearItem(hero.belongings.armor);
+			hero.belongings.armor = new com.qsr.customspd.items.armor.ClothArmor();
+			hero.belongings.armor.identify();
 		}
 	}
 
@@ -381,6 +381,7 @@ public enum HeroClass {
 	}
 
 	public String splashArt(){
+		if (isNew()) return "splashes/james_" + name().toLowerCase(java.util.Locale.ENGLISH) + ".jpg";
 		switch (base()) {
 			case WARRIOR: default:
 				return Asset.getAssetFilePath(GeneralAsset.WARRIOR_SPLASH);

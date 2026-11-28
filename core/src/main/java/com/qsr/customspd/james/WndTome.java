@@ -1,37 +1,40 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.assets.Asset;
 import com.qsr.customspd.scenes.GameScene;
 import com.qsr.customspd.scenes.PixelScene;
 import com.qsr.customspd.ui.RedButton;
 import com.qsr.customspd.ui.RenderedTextBlock;
 import com.qsr.customspd.ui.Window;
 import com.qsr.customspd.windows.WndMessage;
+import com.watabou.noosa.Image;
 
-import java.util.ArrayList;
-
-/** O livro aberto: um botão por poder; segurar mostra a descrição. */
+/** O livro aberto: um botão por poder da classe; segurar mostra a descrição. */
 public class WndTome extends Window {
 
-	public WndTome(int energy, ArrayList<Integer> powers){
-		super();
-		int cols = PixelScene.landscape() ? 3 : 2;
-		int w = PixelScene.landscape() ? 200 : 124;
+	private static final int WIDTH = 120;
 
-		RenderedTextBlock title = PixelScene.renderTextBlock("Livro de Poderes - energia " + energy, 7);
+	public WndTome(String name, int energy, int[] powers){
+		super();
+		//muitos poderes (Clérigo) vão em duas colunas
+		int cols = powers.length > 5 ? 2 : 1;
+		int w = cols == 2 ? (PixelScene.landscape() ? 200 : 126) : WIDTH;
+
+		RenderedTextBlock title = PixelScene.renderTextBlock(name + (energy < 0 ? "" : " - " + energy + "%"), 8);
 		title.hardlight(TITLE_COLOR);
 		title.setPos((w - title.width())/2, 2);
 		add(title);
 
-		RenderedTextBlock hint = PixelScene.renderTextBlock("Segure um poder para ver o que faz", 5);
+		RenderedTextBlock hint = PixelScene.renderTextBlock("Segure para ver o que faz", 5);
 		hint.hardlight(0xAAAAAA);
 		hint.setPos((w - hint.width())/2, title.bottom() + 2);
 		add(hint);
 
 		float top = hint.bottom() + 3;
 		float bw = (w - (cols - 1)) / (float)cols;
-		for (int n = 0; n < powers.size(); n++){
-			final int power = powers.get(n);
-			RedButton btn = new RedButton(Fists.label(power), 6){
+		for (int n = 0; n < powers.length; n++){
+			final int power = powers[n];
+			RedButton btn = new RedButton(Fists.label(power), cols == 2 ? 5 : 7){
 				@Override
 				protected void onClick() {
 					hide();
@@ -44,11 +47,12 @@ public class WndTome extends Window {
 					return true;
 				}
 			};
-			if (power >= 12) btn.textColor(0xFFEE88);
-			btn.setRect((n % cols) * (bw + 1), top + (n / cols) * 15, bw, 14);
+			Asset icon = Fists.icon(power);
+			if (icon != null) btn.icon(new Image(Asset.getAssetFilePath(icon)));
+			btn.setRect((n % cols) * (bw + 1), top + (n / cols) * 19, bw, 18);
 			add(btn);
 		}
-		resize(w, (int)(top + ((powers.size() + cols - 1) / cols) * 15));
+		resize(w, (int)(top + ((powers.length + cols - 1) / cols) * 19));
 	}
 
 	protected void onPick(int power){}

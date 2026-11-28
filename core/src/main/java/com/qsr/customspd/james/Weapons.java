@@ -131,4 +131,15 @@ public class Weapons {
 			return super.proc(attacker, defender, damage);
 		}
 	}
+
+	/** Maça do Clérigo, com os números do jogo oficial. */
+	public static class Cudgel extends Base {
+		{ image = GeneralAsset.JAMES_CUDGEL; hitSound = Assets.Sounds.HIT_CRUSH; ACC = 1.4f; }
+		String label() { return "Maça"; }
+		String text()  { return "Arma leve do Clérigo: acerta com mais facilidade."; }
+		int color()    { return 0xFFDD88; }
+		@Override public ItemSprite.Glowing glowing() { return null; }
+		@Override public int min(int lvl) { return 1 + lvl; }
+		@Override public int max(int lvl) { return 8 + 2*lvl; }
+	}
 }

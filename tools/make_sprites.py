@@ -30,7 +30,6 @@ NEW = {
     'summoner':  dict(base='mage', hair=['5f9a68', '4b8256', '3a6a45', '2a5034', '1b3724']),
     'elemental': dict(base='warrior', hair=['ffd23a', 'ffab1f', 'ff8c12', 'ff5a0a', 'd93606', '991f04'],
                       skin=['e8ac80', 'e09a6e', 'c4895f', 'a8714c', '97593a', '6b3c24']),
-    'cleric':    dict(base='mage', hair=['b98a58', 'a57545', '8c5f35', '6e4826', '4c3018']),
 }
 
 def eyes(f):
@@ -108,17 +107,93 @@ def modify(kind, frame):
                 put(x, top, 'ff8c12')
         put(left - 1, ey - 2, 'ff5a0a'); put(left - 1, ey - 3, 'ffab1f')
         put(ex1, ey, 'ffe94a'); put(ex2, ey, 'ffe94a')
-    elif kind == 'cleric':         # diadema dourado e sem a barba branca
-        for x in range(left, right + 1):
-            put(x, ey - 2, 'e8bd3a', True)
-        put((ex1 + ex2) // 2 + 1, ey - 2, 'fff3b0', True)
-        put((ex1 + ex2) // 2 + 1, ey - 3, 'e8bd3a')
-        beard = {h(c) for c in NEW['cleric']['hair']}
-        for y in range(ey + 1, neck + 1):
-            for x in range(ex1, W):
-                if f.getpixel((x, y)) in beard:
-                    put(x, y, 'dcb497')
     return f
+
+TRIM = ['d8d0c0', '4f86d8', 'b98a4a', 'b8c4cc', 'e03a2a', 'a98ae0', 'ffb020']
+
+def outfit(kind, f, tier):
+    found = eyes(f)
+    if not found:
+        found = (5, 5, 8)
+    ey = found[0]
+    n = ey + 3                      # primeira linha do corpo
+    t = TRIM[tier]
+    o = f.copy()
+
+    def put(x, y, c):
+        if 0 <= x < W and 0 <= y < H:
+            o.putpixel((x, y), h(c))
+
+    def line(y, x0, x1, c):
+        for x in range(x0, x1 + 1):
+            put(x, y, c)
+
+    def behind(x, y, c):            # só onde não há nada (capas e armas nas costas)
+        if 0 <= x < W and 0 <= y < H and f.getpixel((x, y))[3] == 0:
+            put(x, y, c)
+
+    def cover(x, y, c):             # só por cima do corpo existente
+        if opaque(f, x, y):
+            put(x, y, c)
+
+    if kind == 'fighter':           # colete aberto, braços nus, faixa e luvas grandes
+        for y in range(n, n + 3):
+            for x in range(2, 10):
+                cover(x, y, 'dcb497' if x in (5, 6, 7) else ('c9651f' if x in (4, 8) else 'e8832c'))
+        put(2, n, 'ffdabf'); put(2, n + 1, 'dcb497'); put(9, n, 'dcb497'); put(9, n + 1, 'be7f59')
+        line(n + 3, 3, 8, '1c1a22'); put(6, n + 3, t); put(3, n + 4, '1c1a22')
+        for x, y in ((0, n + 1), (1, n + 1), (0, n + 2), (1, n + 2), (10, n + 1), (10, n + 2)):
+            put(x, y, 'c42a2a')
+        put(0, n + 1, 'ff6a5a'); put(10, n + 1, 'ff6a5a')
+    elif kind == 'archer':          # capuz pontudo, capa longa e aljava
+        for y, x0, x1, c in ((ey - 5, 3, 5, '2f6b3c'), (ey - 4, 2, 8, '3f8a4c'), (ey - 3, 2, 10, '4ea25c'), (ey - 2, 2, 10, '3f8a4c')):
+            line(y, x0, x1, c)
+        put(1, ey - 4, '2f6b3c')
+        for y in range(ey - 1, n):
+            put(2, y, '3f8a4c'); put(3, y, '2f6b3c')
+        line(ey - 2, 4, 10, t)
+        for y in range(n, 14):
+            for x in (1, 2, 3):
+                put(x, y, '2f6b3c' if x == 3 or y == 13 else '3f8a4c')
+        put(0, n, '8a5a30'); put(0, n + 1, '8a5a30'); put(0, n + 2, '6b4222')
+        put(0, n - 1, 'f4f4f4'); put(0, n - 2, 'e04a3a'); put(1, n - 2, 'f4f4f4')
+        line(n + 2, 4, 8, '6b4222'); put(6, n + 2, t)
+    elif kind == 'spectral':        # chapéu de palha largo, casaco escuro e katana
+        line(ey - 4, 5, 7, 'e8cf8a'); line(ey - 3, 3, 9, 'd8b964'); line(ey - 2, 1, 11, 'c2a04a')
+        line(ey - 1, 0, 1, '8a6e2c'); put(11, ey - 1, '8a6e2c'); line(ey - 3, 5, 7, t)
+        for y in range(n + 1, 13):
+            for x in range(2, 10):
+                cover(x, y, '2b2f5e' if x not in (6,) else '454b8c')
+        for y in range(n + 2, 14):
+            behind(2, y, '2b2f5e'); put(1, y, '1c1f42')
+        line(n + 3, 3, 8, t)
+        for i in range(4):
+            put(i // 2, n - 1 - i, 'eef8ff')
+        put(1, n, 'ffb020'); put(2, n + 1, '6b4222')
+    elif kind == 'summoner':        # manto com capuz até os pés, chifres e orbe
+        line(ey - 4, 4, 8, '5b2f78'); line(ey - 3, 3, 9, '6f3c92'); line(ey - 2, 2, 10, '5b2f78')
+        for y in range(ey - 1, n):
+            put(2, y, '5b2f78'); put(3, y, '3f1f55'); put(10, y, '3f1f55')
+        put(3, ey - 4, 'efe3c2'); put(2, ey - 5, 'efe3c2'); put(9, ey - 4, 'efe3c2'); put(10, ey - 5, 'efe3c2')
+        for y in range(n, 14):
+            w = 0 if y < n + 2 else 1
+            for x in range(3 - w, 10 + w):
+                put(x, y, '3f1f55' if x in (3 - w, 9 + w) else ('6f3c92' if x == 4 else '5b2f78'))
+        for y in range(n, 14):
+            put(6, y, t)
+        line(14, 3, 8, '2a123a')
+        put(0, n + 1, '7dffa0'); put(0, n, 'e8fff0'); put(1, n + 1, '2fbf62'); put(0, n + 2, '2fbf62')
+    elif kind == 'elemental':       # ombreiras em chamas, peito com núcleo e braços largos
+        for y in range(n, n + 3):
+            for x in range(2, 10):
+                cover(x, y, '5a1f18' if x % 3 else '7a2a1c')
+        for x0, x1 in ((0, 2), (9, 11)):
+            line(n, x0, x1, 'ff8c12'); line(n + 1, x0, x1, 'b8340c')
+            put(x0 + 1, n - 1, 'ffd23a'); put(x0, n - 2, 'ff5a0a')
+        put(5, n + 1, 'ffd23a'); put(6, n + 1, 'fff3b0'); put(7, n + 1, 'ffd23a'); put(6, n + 2, 'ff8c12')
+        line(n + 3, 3, 8, t)
+        put(1, n + 2, 'c4895f'); put(10, n + 2, 'c4895f'); put(1, n + 3, 'ff8c12'); put(10, n + 3, 'ff8c12')
+    return o
 
 def sheet(kind):
     img = Image.open(D + NEW[kind]['base'] + '.png').convert('RGBA')
@@ -128,26 +203,27 @@ def sheet(kind):
             if i in DEATH:
                 continue
             box = (i * W, tier * H, (i + 1) * W, (tier + 1) * H)
-            out.paste(modify(kind, img.crop(box)), box)
+            out.paste(outfit(kind, modify(kind, img.crop(box)), tier), box)
     return out
 
 if __name__ == '__main__':
     names = {'fighter': 'Lutador', 'archer': 'Arqueiro', 'spectral': 'Espadachim',
-             'summoner': 'Invocador', 'elemental': 'Elemental', 'cleric': 'Clerigo'}
-    S = 12
-    cw, ch = W * S + 16, H * S + 28
+             'summoner': 'Invocador', 'elemental': 'Elemental', 'cleric': 'Clerigo (oficial)'}
+    S = 10
+    cw, ch = W * S + 20, H * S + 24
     prev = Image.new('RGB', (cw * 3, ch * 4), (52, 54, 62))
     pd = ImageDraw.Draw(prev)
-    for n, kind in enumerate(NEW):
-        s = sheet(kind)
-        s.save(D + f'james_{kind}.png')
-        # sem armadura e com uma armadura do jogo
-        for line, tier in enumerate((1, 3)):
-            x = (n % 3) * cw + 8
-            y = (n // 3 * 2 + line) * ch + 20
-            fr = s.crop((0, tier * H, W, (tier + 1) * H)).resize((W * S, H * S), Image.NEAREST)
+    for i, kind in enumerate(names):
+        if kind == 'cleric':        # desenho do jogo oficial (GPL-3), copiado como está
+            s = Image.open(D + 'james_cleric.png').convert('RGBA')
+        else:
+            s = sheet(kind)
+            s.save(D + f'james_{kind}.png')
+        for line, frame in enumerate((0, 14)):
+            x, y = (i % 3) * cw + 10, (i // 3 * 2 + line) * ch + 18
+            fr = s.crop((frame * W, 3 * H, (frame + 1) * W, 4 * H)).resize((W * S, H * S), Image.NEAREST)
             prev.paste(fr, (x, y), fr)
             if line == 0:
                 pd.text((x, y - 14), names[kind], (255, 255, 255))
-    prev.save('/home/claude/previa_personagens_v2.png')
+    prev.save('/home/claude/previa_v3.png')
     print('ok')

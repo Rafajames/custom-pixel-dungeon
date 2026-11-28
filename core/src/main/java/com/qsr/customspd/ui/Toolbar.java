@@ -70,6 +70,7 @@ public class Toolbar extends Component {
 	//modo James: segunda fileira com os atalhos 7 a 12
 	private static final int ROW2 = 24;
 	private static final int MAIN = 6;
+	private int extra;
 	private SlotSwapTool btnSwap;
 	
 	private PickedUpItem pickedUp;
@@ -90,7 +91,8 @@ public class Toolbar extends Component {
 
 		instance = this;
 
-		height = btnInventory.height() + ROW2;
+		extra = com.qsr.customspd.james.Cheats.row2() ? ROW2 : 0;
+		height = btnInventory.height() + extra;
 	}
 
 	@Override
@@ -492,7 +494,7 @@ public class Toolbar extends Component {
 
 		float right = width;
 		//a fileira principal fica abaixo da segunda fileira
-		float y = this.y + ROW2;
+		float y = this.y + extra;
 
 		int quickslotsToShow = 4;
 		if (PixelScene.uiCamera.width > 152) quickslotsToShow ++;
@@ -664,13 +666,13 @@ public class Toolbar extends Component {
 			btnQuick[i].base.texture(asset);
 			SmartTexture texture = new SmartTexture( getBitmap( asset ) );
 			btnQuick[i].format(texture.width, texture.height);
-			btnQuick[i].visible = true;
-			btnQuick[i].enable(lastEnabled);
+			btnQuick[i].visible = extra > 0;
+			btnQuick[i].enable(extra > 0 && lastEnabled);
 			total += btnQuick[i].width();
 		}
 		float left = SPDSettings.interfaceSize() > 0 ? x + width - total : x + (width - total)/2f;
 		for (int i = MAIN; i < btnQuick.length; i++){
-			btnQuick[i].setPos(left, y + 2);
+			btnQuick[i].setPos(left, extra > 0 ? y + 2 : PixelScene.uiCamera.height);
 			left += btnQuick[i].width();
 		}
 	}

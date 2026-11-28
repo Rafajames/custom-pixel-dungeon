@@ -18,7 +18,7 @@ public class GodButton extends RedButton {
 		super.update();
 		if (shown != Cheats.god()){
 			shown = Cheats.god();
-			text(shown ? "IMORTAL: SIM" : "IMORTAL: NAO");
+			text(shown ? "IMORTAL: SIM" : "IMORTAL: NÃO");
 			textColor(shown ? 0x44FF44 : 0xAAAAAA);
 		}
 	}
