@@ -9,7 +9,7 @@ android {
     sourceSets.main.assets.srcDirs = [new File(project(':core').projectDir, "/src/main/assets")]
 
     defaultConfig {
-        manifestPlaceholders = [appName:appName]
+        manifestPlaceholders = [appName:appName, jamesBuild: System.getenv("GITHUB_RUN_NUMBER") ?: "0"]
         applicationId appPackageName
 
         versionCode appVersionCode

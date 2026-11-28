@@ -32,6 +32,7 @@ public class Arrows {
 	}
 
 	public static class Explosive extends Base {
+		{ image = GeneralAsset.JAMES_ARROW_EXPLOSIVE; }
 		String label() { return "Flecha explosiva"; }
 		String text()  { return "Explode no alvo e fere os inimigos ao redor."; }
 		int color()    { return 0xFF6600; }
@@ -50,6 +51,7 @@ public class Arrows {
 	}
 
 	public static class Piercing extends Base {
+		{ image = GeneralAsset.JAMES_ARROW_PIERCING; }
 		String label() { return "Flecha perfurante"; }
 		String text()  { return "Atravessa o alvo e acerta quem estiver na fila."; }
 		int color()    { return 0xDDDDDD; }
@@ -69,6 +71,7 @@ public class Arrows {
 	}
 
 	public static class Triple extends Base {
+		{ image = GeneralAsset.JAMES_ARROW_TRIPLE; }
 		String label() { return "Flecha tripla"; }
 		String text()  { return "Estilhaça e acerta até mais dois inimigos próximos."; }
 		int color()    { return 0x33FF99; }
@@ -87,6 +90,7 @@ public class Arrows {
 	}
 
 	public static class Homing extends Base {
+		{ image = GeneralAsset.JAMES_ARROW_HOMING; }
 		String label() { return "Flecha teleguiada"; }
 		String text()  { return "Nunca erra o alvo."; }
 		int color()    { return 0xFF33CC; }

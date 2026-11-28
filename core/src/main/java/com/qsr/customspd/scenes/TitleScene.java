@@ -21,6 +21,8 @@
 
 package com.qsr.customspd.scenes;
 
+import com.qsr.customspd.james.UpdateButton;
+
 import com.qsr.customspd.Assets;
 import com.qsr.customspd.Chrome;
 import com.qsr.customspd.Dungeon;
@@ -220,7 +222,11 @@ public class TitleScene extends PixelScene {
 			btnAbout.setRect(btnSettings.right()+2, btnSettings.top(), btnSettings.width(), BTN_HEIGHT);
 		}
 
-		BitmapText version = new BitmapText( "v" + Game.version, pixelFont);
+		UpdateButton btnUpdate = new UpdateButton();
+		btnUpdate.setRect(4, h - 20, 76, 16);
+		add( btnUpdate );
+
+		BitmapText version = new BitmapText( "v" + Game.version + " #" + ShatteredPixelDungeon.platform.buildNumber(), pixelFont);
 		version.measure();
 		version.hardlight( 0x888888 );
 		version.x = w - version.width() - 4;
@@ -278,7 +284,6 @@ public class TitleScene extends PixelScene {
 
 		public ChangesButton( Chrome.Type type, String label ){
 			super(type, label);
-			if (SPDSettings.updates()) Updates.checkForUpdate();
 		}
 
 		boolean updateShown = false;

@@ -55,7 +55,7 @@ public class Weapons {
 	}
 
 	public static class ThunderBlade extends Base {
-		{ image = GeneralAsset.RUNIC_BLADE; hitSound = Assets.Sounds.HIT_SLASH; }
+		{ image = GeneralAsset.JAMES_THUNDER_BLADE; hitSound = Assets.Sounds.HIT_SLASH; }
 		String label() { return "Lâmina Trovejante"; }
 		String text()  { return "Um raio salta do alvo para os inimigos próximos."; }
 		int color()    { return 0xFFFF33; }
@@ -74,7 +74,7 @@ public class Weapons {
 	}
 
 	public static class VampireScythe extends Base {
-		{ image = GeneralAsset.WAR_SCYTHE; hitSound = Assets.Sounds.HIT_SLASH; hitSoundPitch = 0.8f; }
+		{ image = GeneralAsset.JAMES_VAMPIRE_SCYTHE; hitSound = Assets.Sounds.HIT_SLASH; hitSoundPitch = 0.8f; }
 		String label() { return "Foice Vampírica"; }
 		String text()  { return "Rouba parte do dano como vida."; }
 		int color()    { return 0xCC0033; }
@@ -92,7 +92,7 @@ public class Weapons {
 	}
 
 	public static class SeismicHammer extends Base {
-		{ image = GeneralAsset.WAR_HAMMER; hitSound = Assets.Sounds.HIT_CRUSH; }
+		{ image = GeneralAsset.JAMES_SEISMIC_HAMMER; hitSound = Assets.Sounds.HIT_CRUSH; }
 		String label() { return "Martelo Sísmico"; }
 		String text()  { return "Abala o chão, ferindo e às vezes atordoando quem está ao redor."; }
 		int color()    { return 0xCC8833; }
@@ -111,7 +111,7 @@ public class Weapons {
 	}
 
 	public static class IceKatana extends Base {
-		{ image = GeneralAsset.KATANA; hitSound = Assets.Sounds.HIT_SLASH; hitSoundPitch = 1.3f; }
+		{ image = GeneralAsset.JAMES_ICE_KATANA;; hitSound = Assets.Sounds.HIT_SLASH; hitSoundPitch = 1.3f; }
 		String label() { return "Katana de Gelo"; }
 		String text()  { return "Resfria o alvo, pode congelar e causa mais dano em congelados."; }
 		int color()    { return 0x66DDFF; }

@@ -22,6 +22,13 @@
 package com.qsr.customspd.android;
 
 import android.annotation.SuppressLint;
+import android.app.DownloadManager;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.database.Cursor;
+import android.net.Uri;
+import android.os.Environment;
+import java.io.File;
 import android.content.Context;
 import android.content.pm.ActivityInfo;
 import android.net.ConnectivityManager;
@@ -47,6 +54,75 @@ import java.util.regex.Pattern;
 
 public class AndroidPlatformSupport extends PlatformSupport {
 	
+	private volatile int progress = 0;
+
+	@Override
+	public int buildNumber(){
+		try {
+			AndroidLauncher a = AndroidLauncher.instance;
+			return a.getPackageManager().getApplicationInfo(a.getPackageName(), PackageManager.GET_META_DATA)
+					.metaData.getInt("james_build", 0);
+		} catch (Exception e) {
+			return 0;
+		}
+	}
+
+	@Override
+	public int updateProgress(){
+		return progress;
+	}
+
+	@Override
+	public void downloadUpdate( final String url ){
+		progress = 0;
+		new Thread(){
+			@Override
+			public void run() {
+				try {
+					final AndroidLauncher a = AndroidLauncher.instance;
+					final DownloadManager dm = (DownloadManager) a.getSystemService(Context.DOWNLOAD_SERVICE);
+					File old = new File(a.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS), "james-update.apk");
+					if (old.exists()) old.delete();
+					DownloadManager.Request r = new DownloadManager.Request(Uri.parse(url));
+					r.setTitle("Pixel Dungeon do James");
+					r.setMimeType("application/vnd.android.package-archive");
+					r.setDestinationInExternalFilesDir(a, Environment.DIRECTORY_DOWNLOADS, "james-update.apk");
+					if (Build.VERSION.SDK_INT >= 11) {
+						r.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
+					}
+					final long id = dm.enqueue(r);
+					while (true) {
+						Thread.sleep(500);
+						Cursor c = dm.query(new DownloadManager.Query().setFilterById(id));
+						if (c == null || !c.moveToFirst()) {
+							if (c != null) c.close();
+							progress = -1;
+							return;
+						}
+						int status = c.getInt(c.getColumnIndex(DownloadManager.COLUMN_STATUS));
+						long done = c.getLong(c.getColumnIndex(DownloadManager.COLUMN_BYTES_DOWNLOADED_SO_FAR));
+						long total = c.getLong(c.getColumnIndex(DownloadManager.COLUMN_TOTAL_SIZE_BYTES));
+						c.close();
+						if (status == DownloadManager.STATUS_FAILED) {
+							progress = -1;
+							return;
+						}
+						if (status == DownloadManager.STATUS_SUCCESSFUL) break;
+						if (total > 0) progress = (int) Math.min(100, done * 100 / total);
+					}
+					Intent i = new Intent(Intent.ACTION_VIEW);
+					i.setDataAndType(dm.getUriForDownloadedFile(id), "application/vnd.android.package-archive");
+					i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_GRANT_READ_URI_PERMISSION);
+					a.startActivity(i);
+					progress = 101;
+				} catch (Exception e) {
+					Game.reportException(e);
+					progress = -1;
+				}
+			}
+		}.start();
+	}
+
 	public void updateDisplaySize(){
 		if (SPDSettings.landscape() != null) {
 			AndroidLauncher.instance.setRequestedOrientation( SPDSettings.landscape() ?

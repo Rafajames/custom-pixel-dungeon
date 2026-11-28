@@ -105,7 +105,16 @@ public class Fists extends Item {
 
 	@Override
 	public Asset image() {
-		return cls() == HeroClass.CLERIC ? GeneralAsset.JAMES_TOME : image;
+		if (cls() == null) return image;
+		switch (cls()) {
+			case CLERIC:    return GeneralAsset.JAMES_TOME;
+			case FIGHTER:   return GeneralAsset.JAMES_BOOK_FIGHTER;
+			case ARCHER:    return GeneralAsset.JAMES_BOOK_ARCHER;
+			case SPECTRAL:  return GeneralAsset.JAMES_BOOK_SPECTRAL;
+			case SUMMONER:  return GeneralAsset.JAMES_BOOK_SUMMONER;
+			case ELEMENTAL: return GeneralAsset.JAMES_BOOK_ELEMENTAL;
+			default:        return image;
+		}
 	}
 
 	/** bônus de dano sagrado nos golpes */

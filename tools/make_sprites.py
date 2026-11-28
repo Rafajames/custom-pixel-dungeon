@@ -89,14 +89,41 @@ def fallen(img, step):
     f.paste(turned, ((FW - turned.width) // 2, FH - turned.height), turned)
     return f
 
+def walk(img, phase):
+    """passada a partir de uma pose parada: cada perna balança a partir do quadril"""
+    a = np.array(img)
+    h, w = a.shape[:2]
+    hip = int(h * 0.74)
+    c = body_center(img)
+    # (balanço, altura do pé) da perna da frente e da de trás
+    front, back = [((4, 0), (-4, 0)), ((2, 0), (-1, 2)), ((-1, 0), (1, 3)),
+                   ((-4, 0), (4, 0)), ((-1, 2), (2, 0)), ((1, 3), (-1, 0))][phase]
+    pad = 6
+    out = np.zeros((h, w + 2 * pad, 4), np.uint8)
+    out[:hip, pad:pad + w] = a[:hip]
+    for (swing, lift), x0, x1, shade in ((back, 0, c, 0.78), (front, c, w, 1.0)):
+        for y in range(hip, h):
+            t = (y - hip) / max(1, h - 1 - hip)
+            dx = int(round(swing * t))
+            dy = int(round(lift * t))
+            row_px = a[y, x0:x1].copy()
+            row_px[..., :3] = (row_px[..., :3] * shade).astype(np.uint8)
+            view = out[y - dy, pad + x0 + dx:pad + x1 + dx]
+            m = row_px[..., 3] > 0
+            view[m] = row_px[m]
+    res = Image.fromarray(out, 'RGBA')
+    return res.crop(res.getbbox())
+
 def row(kind):
     p = {k: [cut(n) for n in v] for k, v in PLAN[kind].items()}
     a, b = p['idle']
     run = p['run']
     frames = [frame(a), frame(b if b is not a else a, dy=0)]                                # 0-1
     for i in range(6):                                                                       # 2-7
-        img = run[(i // 3) % len(run)] if len(run) > 1 else run[0]
-        frames.append(frame(img, dx=0 if len(run) > 1 else (-1, 0, 1, 1, 0, -1)[i], dy=(0, -1, -2, 0, -1, -2)[i]))
+        if len(run) > 1:
+            frames.append(frame(run[(i // 3) % len(run)], dy=(0, -1, -2, 0, -1, -2)[i]))
+        else:
+            frames.append(frame(walk(run[0], i), dy=(0, -1, -1, 0, -1, -1)[i]))
     frames += [fallen(a, i) for i in range(5)]                                               # 8-12
     frames += [frame(i) for i in p['attack']]                                                # 13-15
     frames += [frame(i) for i in p['operate']]                                               # 16-17
@@ -125,4 +152,9 @@ if __name__ == '__main__':
             preview.alpha_composite(big, (col * FW * 4, n * FH * 4))
         splash(kind)
     preview.save('/home/claude/previa_hd.png')
+    walks = Image.new('RGBA', (FW * 6 * 4, FH * 3 * 4), (70, 72, 82, 255))
+    for n, kind in enumerate(('fighter', 'archer', 'summoner')):
+        for i, f in enumerate(row(kind)[2:8]):
+            walks.alpha_composite(f.resize((FW * 4, FH * 4), Image.NEAREST), (i * FW * 4, n * FH * 4))
+    walks.save('/home/claude/previa_walk.png')
     print('ok')

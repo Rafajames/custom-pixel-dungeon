@@ -1,0 +1,101 @@
+package com.qsr.customspd.james;
+
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Net;
+import com.qsr.customspd.ShatteredPixelDungeon;
+import com.qsr.customspd.ui.RedButton;
+import com.qsr.customspd.windows.WndMessage;
+
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+/** Title screen button: checks the GitHub release and installs a newer APK. */
+public class UpdateButton extends RedButton {
+
+	private static final String REPO = "Rafajames/custom-pixel-dungeon";
+	private static final String API = "https://api.github.com/repos/" + REPO + "/releases/tags/latest";
+	private static final String APK = "https://github.com/" + REPO + "/releases/download/latest/pixel-james.apk";
+
+	private static final int CHECKING = 0, CURRENT = 1, AVAILABLE = 2, ERROR = 3, DOWNLOADING = 4;
+
+	private volatile int state = CHECKING;
+	private volatile int remote = 0;
+	private String shown = "";
+
+	public UpdateButton() {
+		super("Procurando...", 6);
+		check();
+	}
+
+	private void check() {
+		state = CHECKING;
+		Net.HttpRequest request = new Net.HttpRequest(Net.HttpMethods.GET);
+		request.setUrl(API);
+		request.setHeader("Accept", "application/vnd.github+json");
+		request.setTimeOut(15000);
+		Gdx.net.sendHttpRequest(request, new Net.HttpResponseListener() {
+			@Override
+			public void handleHttpResponse(Net.HttpResponse response) {
+				Matcher m = Pattern.compile("build=(\\d+)").matcher(response.getResultAsString());
+				if (m.find()) {
+					remote = Integer.parseInt(m.group(1));
+					state = remote > ShatteredPixelDungeon.platform.buildNumber() ? AVAILABLE : CURRENT;
+				} else {
+					state = ERROR;
+				}
+			}
+
+			@Override
+			public void failed(Throwable t) {
+				state = ERROR;
+			}
+
+			@Override
+			public void cancelled() {
+				state = ERROR;
+			}
+		});
+	}
+
+	@Override
+	public void update() {
+		super.update();
+		String label;
+		if (state == CHECKING) {
+			label = "Procurando...";
+		} else if (state == CURRENT) {
+			label = "Jogo atualizado";
+		} else if (state == AVAILABLE) {
+			label = "ATUALIZAR #" + remote;
+		} else if (state == ERROR) {
+			label = "Tentar de novo";
+		} else {
+			int p = ShatteredPixelDungeon.platform.updateProgress();
+			if (p < 0) {
+				state = ERROR;
+				label = "Falhou";
+			} else if (p > 100) {
+				label = "Instalar de novo";
+			} else {
+				label = "Baixando " + p + "%";
+			}
+		}
+		if (!label.equals(shown)) {
+			shown = label;
+			text(label);
+		}
+	}
+
+	@Override
+	protected void onClick() {
+		int p = ShatteredPixelDungeon.platform.updateProgress();
+		if (state == AVAILABLE || (state == DOWNLOADING && p > 100)) {
+			state = DOWNLOADING;
+			ShatteredPixelDungeon.platform.downloadUpdate(APK);
+		} else if (state == CURRENT || state == ERROR) {
+			check();
+		} else if (state == DOWNLOADING) {
+			ShatteredPixelDungeon.scene().addToFront(new WndMessage("Baixando. A tela de instalação abre sozinha."));
+		}
+	}
+}

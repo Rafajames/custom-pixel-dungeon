@@ -20,7 +20,7 @@ public class LuckRing extends Item {
 	private boolean on = false;
 
 	{
-		image = GeneralAsset.RING_DIAMOND;
+		image = GeneralAsset.JAMES_LUCK_RING;
 		defaultAction = AC_TOGGLE;
 		unique = true;
 		levelKnown = true;

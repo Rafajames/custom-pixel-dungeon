@@ -47,6 +47,21 @@ public abstract class PlatformSupport {
 		//does nothing by default
 	}
 
+	//build number of the installed APK, 0 when unknown
+	public int buildNumber(){
+		return 0;
+	}
+
+	//downloads an APK and opens the system installer
+	public void downloadUpdate( String url ){
+		openURI( url );
+	}
+
+	//0-100 while downloading, 101 when done, -1 on failure
+	public int updateProgress(){
+		return 101;
+	}
+
 	public boolean openURI( String uri ){
 		return Gdx.net.openURI( uri );
 	}
