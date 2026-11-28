@@ -13,13 +13,13 @@ import com.watabou.utils.Random;
 public class Enchants {
 
 	public static abstract class Base extends Weapon.Enchantment {
-		abstract String title();
+		abstract String label();
 		abstract String text();
 		abstract int color();
 		abstract float chance();
 		abstract int apply(Char attacker, Char defender, int damage);
 
-		@Override public String name(String weaponName) { return weaponName + " " + title(); }
+		@Override public String name(String weaponName) { return weaponName + " " + label(); }
 		@Override public String name() { return name("arma"); }
 		@Override public String desc() { return text(); }
 		@Override public ItemSprite.Glowing glowing() { return new ItemSprite.Glowing(color()); }
@@ -36,7 +36,7 @@ public class Enchants {
 	}
 
 	public static class Venomous extends Base {
-		String title() { return "venenosa"; }
+		String label() { return "venenosa"; }
 		String text()  { return "Pode envenenar o alvo."; }
 		int color()    { return 0x66AA22; }
 		float chance() { return 0.5f; }
@@ -48,7 +48,7 @@ public class Enchants {
 	}
 
 	public static class Vorpal extends Base {
-		String title() { return "dilacerante"; }
+		String label() { return "dilacerante"; }
 		String text()  { return "Pode fazer o alvo sangrar."; }
 		int color()    { return 0xAA1111; }
 		float chance() { return 0.35f; }
@@ -60,7 +60,7 @@ public class Enchants {
 	}
 
 	public static class Eldritch extends Base {
-		String title() { return "sinistra"; }
+		String label() { return "sinistra"; }
 		String text()  { return "Pode assustar os inimigos ao redor, menos o alvo."; }
 		int color()    { return 0x7722AA; }
 		float chance() { return 0.25f; }
@@ -74,7 +74,7 @@ public class Enchants {
 	}
 
 	public static class Crystal extends Base {
-		String title() { return "de cristal"; }
+		String label() { return "de cristal"; }
 		String text()  { return "Causa 50% mais dano."; }
 		int color()    { return 0xEEFFFF; }
 		float chance() { return 1f; }

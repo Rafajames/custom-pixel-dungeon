@@ -17,11 +17,11 @@ public class Arrows {
 	public static abstract class Base extends MissileWeapon {
 		{ tier = 1; levelKnown = true; cursedKnown = true; quantity = 3;
 		  hitSound = Assets.Sounds.HIT_ARROW; image = GeneralAsset.THROWING_SPIKE; }
-		abstract String title();
+		abstract String label();
 		abstract String text();
 		abstract int color();
 
-		@Override public String name() { return title(); }
+		@Override public String name() { return label(); }
 		@Override public String info() { return text(); }
 		@Override public String desc() { return text(); }
 		@Override public ItemSprite.Glowing glowing() { return new ItemSprite.Glowing(color()); }
@@ -32,7 +32,7 @@ public class Arrows {
 	}
 
 	public static class Explosive extends Base {
-		String title() { return "Flecha explosiva"; }
+		String label() { return "Flecha explosiva"; }
 		String text()  { return "Explode no alvo e fere os inimigos ao redor."; }
 		int color()    { return 0xFF6600; }
 
@@ -50,7 +50,7 @@ public class Arrows {
 	}
 
 	public static class Piercing extends Base {
-		String title() { return "Flecha perfurante"; }
+		String label() { return "Flecha perfurante"; }
 		String text()  { return "Atravessa o alvo e acerta quem estiver na fila."; }
 		int color()    { return 0xDDDDDD; }
 
@@ -69,7 +69,7 @@ public class Arrows {
 	}
 
 	public static class Triple extends Base {
-		String title() { return "Flecha tripla"; }
+		String label() { return "Flecha tripla"; }
 		String text()  { return "Estilhaça e acerta até mais dois inimigos próximos."; }
 		int color()    { return 0x33FF99; }
 
@@ -87,7 +87,7 @@ public class Arrows {
 	}
 
 	public static class Homing extends Base {
-		String title() { return "Flecha teleguiada"; }
+		String label() { return "Flecha teleguiada"; }
 		String text()  { return "Nunca erra o alvo."; }
 		int color()    { return 0xFF33CC; }
 

@@ -21,11 +21,11 @@ public class Weapons {
 
 	public static abstract class Base extends MeleeWeapon {
 		{ tier = 1; levelKnown = true; cursedKnown = true; }
-		abstract String title();
+		abstract String label();
 		abstract String text();
 		abstract int color();
 
-		@Override public String name() { return enchantment != null ? enchantment.name(title()) : title(); }
+		@Override public String name() { return enchantment != null ? enchantment.name(label()) : label(); }
 		@Override public String desc() { return text(); }
 		@Override public ItemSprite.Glowing glowing() { return new ItemSprite.Glowing(color()); }
 		@Override public int STRReq(int lvl) { return 10; }
@@ -37,7 +37,7 @@ public class Weapons {
 
 	public static class ThunderBlade extends Base {
 		{ image = GeneralAsset.RUNIC_BLADE; hitSound = Assets.Sounds.HIT_SLASH; }
-		String title() { return "Lâmina Trovejante"; }
+		String label() { return "Lâmina Trovejante"; }
 		String text()  { return "Um raio salta do alvo para os inimigos próximos."; }
 		int color()    { return 0xFFFF33; }
 
@@ -56,7 +56,7 @@ public class Weapons {
 
 	public static class VampireScythe extends Base {
 		{ image = GeneralAsset.WAR_SCYTHE; hitSound = Assets.Sounds.HIT_SLASH; hitSoundPitch = 0.8f; }
-		String title() { return "Foice Vampírica"; }
+		String label() { return "Foice Vampírica"; }
 		String text()  { return "Rouba parte do dano como vida."; }
 		int color()    { return 0xCC0033; }
 
@@ -74,7 +74,7 @@ public class Weapons {
 
 	public static class SeismicHammer extends Base {
 		{ image = GeneralAsset.WAR_HAMMER; hitSound = Assets.Sounds.HIT_CRUSH; }
-		String title() { return "Martelo Sísmico"; }
+		String label() { return "Martelo Sísmico"; }
 		String text()  { return "Abala o chão, ferindo e às vezes atordoando quem está ao redor."; }
 		int color()    { return 0xCC8833; }
 
@@ -93,7 +93,7 @@ public class Weapons {
 
 	public static class IceKatana extends Base {
 		{ image = GeneralAsset.KATANA; hitSound = Assets.Sounds.HIT_SLASH; hitSoundPitch = 1.3f; }
-		String title() { return "Katana de Gelo"; }
+		String label() { return "Katana de Gelo"; }
 		String text()  { return "Resfria o alvo, pode congelar e causa mais dano em congelados."; }
 		int color()    { return 0x66DDFF; }
 
