@@ -67,6 +67,9 @@ public class Toolbar extends Component {
 	private Tool btnSearch;
 	private Tool btnInventory;
 	private QuickslotTool[] btnQuick;
+	//modo James: segunda fileira com os atalhos 7 a 12
+	private static final int ROW2 = 24;
+	private static final int MAIN = 6;
 	private SlotSwapTool btnSwap;
 	
 	private PickedUpItem pickedUp;
@@ -87,7 +90,7 @@ public class Toolbar extends Component {
 
 		instance = this;
 
-		height = btnInventory.height();
+		height = btnInventory.height() + ROW2;
 	}
 
 	@Override
@@ -488,6 +491,8 @@ public class Toolbar extends Component {
 	protected void layout() {
 
 		float right = width;
+		//a fileira principal fica abaixo da segunda fileira
+		float y = this.y + ROW2;
 
 		int quickslotsToShow = 4;
 		if (PixelScene.uiCamera.width > 152) quickslotsToShow ++;
@@ -506,7 +511,7 @@ public class Toolbar extends Component {
 		}
 		int endingSlot = startingSlot+quickslotsToShow-1;
 
-		for (int i = 0; i < btnQuick.length; i++){
+		for (int i = 0; i < MAIN; i++){
 			btnQuick[i].visible = i >= startingSlot && i <= endingSlot;
 			btnQuick[i].enable(btnQuick[i].visible && lastEnabled);
 			if (i < startingSlot || i > endingSlot){
@@ -543,6 +548,7 @@ public class Toolbar extends Component {
 
 			//swap button never appears on larger interface sizes
 
+			layoutRow2();
 			return;
 		}
 
@@ -593,8 +599,8 @@ public class Toolbar extends Component {
 			//center = group but.. well.. centered, so all we need to do is pre-emptively set the right side further in.
 			case CENTER:
 				float toolbarWidth = btnWait.width() + btnSearch.width() + btnInventory.width();
-				for(Button slot : btnQuick){
-					if (slot.visible) toolbarWidth += slot.width();
+				for(int i = startingSlot; i <= endingSlot; i++){
+					toolbarWidth += btnQuick[i].width();
 				}
 				if (btnSwap.visible) toolbarWidth += btnSwap.width()-2;
 				right = (width + toolbarWidth)/2;
@@ -646,6 +652,27 @@ public class Toolbar extends Component {
 
 		}
 
+		layoutRow2();
+	}
+
+	private void layoutRow2(){
+		float total = 0;
+		for (int i = MAIN; i < btnQuick.length; i++){
+			String asset = Asset.getAssetFilePath(i == MAIN ? GeneralAsset.QUICKSLOT_FIRST
+					: i == btnQuick.length-1 ? GeneralAsset.QUICKSLOT_LAST : GeneralAsset.QUICKSLOT_MIDDLE);
+			btnQuick[i].border(i == MAIN ? 2 : 0, i == btnQuick.length-1 ? 2 : 1);
+			btnQuick[i].base.texture(asset);
+			SmartTexture texture = new SmartTexture( getBitmap( asset ) );
+			btnQuick[i].format(texture.width, texture.height);
+			btnQuick[i].visible = true;
+			btnQuick[i].enable(lastEnabled);
+			total += btnQuick[i].width();
+		}
+		float left = SPDSettings.interfaceSize() > 0 ? x + width - total : x + (width - total)/2f;
+		for (int i = MAIN; i < btnQuick.length; i++){
+			btnQuick[i].setPos(left, y + 2);
+			left += btnQuick[i].width();
+		}
 	}
 
 	public static void updateLayout(){

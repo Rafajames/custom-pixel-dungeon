@@ -221,7 +221,8 @@ abstract public class MissileWeapon extends Weapon {
 				}
 			}
 
-			super.onThrow( cell );
+			if (comeBack()) Dungeon.level.pressCell( cell );
+			else super.onThrow( cell );
 		} else {
 			if (!curUser.shoot( enemy, this )) {
 				rangedMiss( cell );
@@ -276,7 +277,17 @@ abstract public class MissileWeapon extends Weapon {
 		return delayFactor( user );
 	}
 	
+	//modo James: o que o herói arremessa volta para a mochila, sem gastar
+	private boolean comeBack(){
+		if (curUser != Dungeon.hero || !com.qsr.customspd.james.Cheats.returns()) return false;
+		parent = null;
+		if (!collect( Dungeon.hero.belongings.backpack )) return false;
+		updateQuickslot();
+		return true;
+	}
+
 	protected void rangedHit( Char enemy, int cell ){
+		if (comeBack()) return;
 		decrementDurability();
 		if (durability > 0){
 			//attempt to stick the missile weapon to the enemy, just drop it if we can't.
@@ -293,7 +304,7 @@ abstract public class MissileWeapon extends Weapon {
 	
 	protected void rangedMiss( int cell ) {
 		parent = null;
-		super.onThrow(cell);
+		if (!comeBack()) super.onThrow(cell);
 	}
 
 	public float durabilityLeft(){

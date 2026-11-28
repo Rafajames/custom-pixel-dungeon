@@ -525,10 +525,6 @@ public class HeroSelectScene extends PixelScene {
 			} else {
 				icon.brightness(1f);
 			}
-			float[] t = cl.tint();
-			icon.rm *= t[0];
-			icon.gm *= t[1];
-			icon.bm *= t[2];
 		}
 
 		@Override

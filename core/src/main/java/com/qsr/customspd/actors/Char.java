@@ -528,6 +528,10 @@ public abstract class Char extends Actor {
 			((Hero) defender).interrupt();
 		}
 
+		//modo James: Anel da Sorte
+		if (com.qsr.customspd.james.LuckRing.active(defender)) return false;
+		if (com.qsr.customspd.james.LuckRing.active(attacker)) return true;
+
 		//invisible chars always hit (for the hero this is surprise attacking)
 		if (attacker.invisible > 0 && attacker.canSurpriseAttack()){
 			acuStat = INFINITE_ACCURACY;

@@ -718,6 +718,7 @@ public class Hero extends Char {
 
 	@Override
 	public void spend( float time ) {
+		if (com.qsr.customspd.james.AutoLoot.free) return;
 		super.spend(time);
 	}
 
@@ -734,11 +735,14 @@ public class Hero extends Char {
 	}
 
 	public void spendAndNext( float time ) {
+		if (com.qsr.customspd.james.AutoLoot.free) return;
 		busy();
 		spend( time );
 		next();
 	}
 	
+	private int lootPos = -1;
+
 	@Override
 	public boolean act() {
 		if (com.qsr.customspd.james.Cheats.charges()) {
@@ -764,6 +768,12 @@ public class Hero extends Char {
 			}
 		}
 		
+		//modo James: só ao chegar numa casa nova, para não repegar o que você largar
+		if (com.qsr.customspd.james.Cheats.loot() && pos != lootPos) {
+			lootPos = pos;
+			com.qsr.customspd.james.AutoLoot.take(this);
+		}
+
 		checkVisibleMobs();
 		BuffIndicator.refreshHero();
 		BuffIndicator.refreshBoss();

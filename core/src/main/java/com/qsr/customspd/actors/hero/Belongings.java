@@ -53,7 +53,7 @@ public class Belongings implements Iterable<Item> {
 			image = GeneralAsset.BACKPACK;
 		}
 		public int capacity(){
-			int cap = super.capacity();
+			int cap = super.capacity() + 20; //modo James: 40 espaços
 			for (Item item : items){
 				if (item instanceof Bag){
 					cap++;

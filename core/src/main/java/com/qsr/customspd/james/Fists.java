@@ -23,12 +23,13 @@ import com.qsr.customspd.scenes.CellSelector;
 import com.qsr.customspd.scenes.GameScene;
 import com.qsr.customspd.sprites.ItemSprite;
 import com.qsr.customspd.utils.GLog;
-import com.qsr.customspd.windows.WndOptions;
 import com.watabou.noosa.Camera;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.PathFinder;
 import com.watabou.utils.Random;
+import com.qsr.customspd.actors.buffs.Barrier;
+import com.qsr.customspd.actors.buffs.Blindness;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -41,23 +42,33 @@ public class Fists extends Item {
 
 	private static final String[] NAMES = {"Punho de Fogo", "Rajada", "Palma do Trovão", "Chute Tornado",
 			"Onda de Impacto", "Passo Sombra", "Onda Ancestral", "Lâmina Esmeralda", "Aura Suprema",
-			"Invocar Aliado", "Exército", "Golpe de Gelo"};
-	private static final int[] LEVELS = {1, 1, 4, 6, 8, 10, 12, 12, 15, 1, 8, 4};
-	private static final int[] COSTS  = {20, 30, 30, 25, 40, 30, 60, 50, 70, 40, 80, 25};
+			"Invocar Aliado", "Exército", "Golpe de Gelo",
+			"Teleporte", "Curar", "Luz Guia", "Escudo Sagrado", "Luz Sagrada"};
+	static final String[] INFO = {
+			"Soco em chamas num inimigo ao lado: dano dobrado e fogo.", "Cinco golpes seguidos num inimigo ao lado.",
+			"Raio que atinge o alvo e os inimigos próximos.", "Joga o inimigo ao lado para longe e paralisa.",
+			"Onda ao seu redor: empurra e machuca todos perto.", "Aparece ao lado do inimigo e ataca.",
+			"Feixe de energia em linha reta, dano enorme.", "Corte à distância que atinge tudo no caminho.",
+			"Mais dano e velocidade por 15 turnos.", "Chama um aliado.", "Chama três aliados.",
+			"Golpe que congela o inimigo ao lado.", "Vá para qualquer lugar que você já explorou.",
+			"Recupera metade da vida.", "Disparo de luz à distância que cega o inimigo.",
+			"Cria um escudo que absorve dano.", "Todos os inimigos à vista tomam dano e ficam cegos."};
+	private static final int[] LEVELS = {1, 1, 4, 6, 8, 10, 12, 12, 15, 1, 8, 4, 1, 1, 1, 1, 1};
+	private static final int[] COSTS  = {20, 30, 30, 25, 40, 30, 60, 50, 70, 40, 80, 25, 20, 35, 20, 30, 60};
 
 	private int energy = 100;
 
-	/** poderes de cada personagem; o primeiro fica sempre liberado */
-	private static int[] powers(){
+	/** poder sempre liberado de cada personagem (os outros também vêm pelo kit ou pelo nível) */
+	private static int signature(){
 		HeroClass cls = Dungeon.hero == null ? HeroClass.FIGHTER : Dungeon.hero.heroClass;
-		if (cls == HeroClass.SPECTRAL) return new int[]{5, 7, 4};
-		if (cls == HeroClass.SUMMONER) return new int[]{9, 4, 10};
-		if (cls == HeroClass.ELEMENTAL) return new int[]{0, 11, 2, 4};
-		return new int[]{0, 1, 2, 3, 4, 5, 6, 7, 8};
+		if (cls == HeroClass.SPECTRAL) return 5;
+		if (cls == HeroClass.SUMMONER) return 9;
+		if (cls == HeroClass.CLERIC) return 13;
+		return 0;
 	}
 
 	{
-		image = GeneralAsset.GLOVES;
+		image = GeneralAsset.MASTERY;
 		defaultAction = AC_USE;
 		unique = true;
 		levelKnown = true;
@@ -86,20 +97,14 @@ public class Fists extends Item {
 		updateQuickslot();
 	}
 
-	@Override public String name() {
-		HeroClass cls = Dungeon.hero == null ? HeroClass.FIGHTER : Dungeon.hero.heroClass;
-		if (cls == HeroClass.SPECTRAL) return "Alma Espectral";
-		if (cls == HeroClass.SUMMONER) return "Pacto do Invocador";
-		if (cls == HeroClass.ELEMENTAL) return "Núcleo Elemental";
-		return "Punhos de Energia";
-	}
+	@Override public String name() { return "Livro de Poderes"; }
 	@Override public String desc() {
-		return "A fonte dos seus poderes. Energia: " + energy + "/100. Cada golpe acertado recupera energia. "
-				+ "Novos poderes aparecem conforme o nível (todos, se o kit inicial estiver ligado).";
+		return "Abra para usar os poderes. Energia: " + energy + "/100. Cada golpe acertado recupera energia. "
+				+ "Com o kit inicial ligado todos já vêm liberados; sem ele, aparecem conforme o nível.";
 	}
 	@Override public String status() { return energy + "%"; }
 	@Override public String actionName(String action, Hero hero) {
-		return AC_USE.equals(action) ? "PODERES" : super.actionName(action, hero);
+		return AC_USE.equals(action) ? "ABRIR" : super.actionName(action, hero);
 	}
 	@Override public boolean isUpgradable() { return false; }
 	@Override public boolean isIdentified() { return true; }
@@ -117,28 +122,66 @@ public class Fists extends Item {
 		super.execute(hero, action);
 		if (!AC_USE.equals(action)) return;
 
-		final ArrayList<Integer> known = new ArrayList<>();
-		ArrayList<String> labels = new ArrayList<>();
-		for (int i : powers()){
-			if (Cheats.startKit() || hero.lvl >= LEVELS[i] || i == powers()[0]){
+		ArrayList<Integer> known = new ArrayList<>();
+		//teleporte, cura e os poderes sagrados primeiro
+		for (int n = 0; n < NAMES.length; n++){
+			int i = (n + 12) % NAMES.length;
+			if (Cheats.startKit() || hero.lvl >= LEVELS[i] || i == signature() || i == 12){
 				known.add(i);
-				labels.add(NAMES[i] + " (" + COSTS[i] + ")");
 			}
 		}
-		GameScene.show(new WndOptions("Poderes", "Energia: " + energy + "/100", labels.toArray(new String[0])){
+		GameScene.show(new WndTome(energy, known){
 			@Override
-			protected void onSelect(int index) {
-				choose(hero, known.get(index));
+			protected void onPick(int power) {
+				choose(hero, power);
 			}
 		});
 	}
+
+	static String label(int power){ return NAMES[power] + " " + COSTS[power]; }
+	static String title(int power){ return NAMES[power]; }
 
 	private void choose(final Hero hero, final int power){
 		if (!Cheats.charges() && energy < COSTS[power]){
 			GLog.w("Energia insuficiente.");
 			return;
 		}
-		if (power == 4){
+		if (power == 12){
+			GameScene.selectCell(new CellSelector.Listener() {
+				@Override
+				public void onSelect(Integer cell) {
+					if (cell != null) teleport(hero, cell);
+				}
+
+				@Override
+				public String prompt() {
+					return "Teleportar para onde?";
+				}
+			});
+		} else if (power == 13){
+			int heal = Math.max(1, hero.HT / 2);
+			hero.HP = Math.min(hero.HT, hero.HP + heal);
+			hero.sprite.showStatus(0x00FF00, "+" + heal);
+			Fx.ring(hero.pos, 0x66FF66, 1.2f);
+			Sample.INSTANCE.play(Assets.Sounds.DRINK);
+			finish(hero, power, 1f);
+		} else if (power == 15){
+			Buff.affect(hero, Barrier.class).setShield(10 + hero.lvl * 3);
+			Fx.ring(hero.pos, 0xFFEE88, 1.2f);
+			Sample.INSTANCE.play(Assets.Sounds.CHARGEUP);
+			finish(hero, power, 1f);
+		} else if (power == 16){
+			Camera.main.shake(4f, 0.5f);
+			Sample.INSTANCE.play(Assets.Sounds.BLAST);
+			Fx.ring(hero.pos, 0xFFFFDD, 3f);
+			for (Char ch : Dungeon.level.mobs.toArray(new Char[0])){
+				if (ch.alignment != Char.Alignment.ENEMY || !Dungeon.level.heroFOV[ch.pos]) continue;
+				Fx.burst(ch.pos, 0xFFFFAA, 20);
+				ch.damage(punch(hero) * 2, this);
+				if (ch.isAlive()) Buff.prolong(ch, Blindness.class, 5f);
+			}
+			finish(hero, power, 1f);
+		} else if (power == 4){
 			shockwave(hero);
 			finish(hero, power, 1f);
 		} else if (power == 8){
@@ -185,9 +228,18 @@ public class Fists extends Item {
 			GLog.w("Escolha um inimigo.");
 			return;
 		}
+		if (power == 14){
+			hero.sprite.zap(target.pos);
+			Fx.burst(target.pos, 0xFFFFAA, 25);
+			Sample.INSTANCE.play(Assets.Sounds.LIGHTNING);
+			target.damage(punch(hero) * 2, this);
+			if (target.isAlive()) Buff.prolong(target, Blindness.class, 5f);
+			finish(hero, power, 1f);
+			return;
+		}
 		if (power == 5){
 			if (!shadowStep(hero, target)) return;
-		} else if (power != 2 && !Dungeon.level.adjacent(hero.pos, target.pos)){
+		} else if (power != 2 && power != 14 && !Dungeon.level.adjacent(hero.pos, target.pos)){
 			GLog.w("Esse poder só alcança um inimigo ao seu lado.");
 			return;
 		}
@@ -231,6 +283,20 @@ public class Fists extends Item {
 		}
 		Camera.main.shake(3f, 0.25f);
 		finish(hero, power, 1f);
+	}
+
+	private void teleport(Hero hero, int cell){
+		boolean known = Dungeon.level.visited[cell] || Dungeon.level.mapped[cell];
+		if (!known || !Dungeon.level.passable[cell] || Actor.findChar(cell) != null){
+			GLog.w("Escolha um lugar livre que você já conheça.");
+			return;
+		}
+		Fx.vortex(hero.pos, 0x66CCFF, 1f);
+		ScrollOfTeleportation.appear(hero, cell);
+		Dungeon.level.occupyCell(hero);
+		Dungeon.observe();
+		GameScene.updateFog();
+		finish(hero, 12, 1f);
 	}
 
 	private void push(Char ch, int from, int cells){

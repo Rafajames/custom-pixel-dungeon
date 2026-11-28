@@ -78,11 +78,12 @@ public enum HeroClass {
 	ARCHER( HeroSubClass.SNIPER, HeroSubClass.WARDEN ),
 	SPECTRAL( HeroSubClass.CHAMPION, HeroSubClass.MONK ),
 	SUMMONER( HeroSubClass.BATTLEMAGE, HeroSubClass.WARLOCK ),
-	ELEMENTAL( HeroSubClass.BERSERKER, HeroSubClass.GLADIATOR );
+	ELEMENTAL( HeroSubClass.BERSERKER, HeroSubClass.GLADIATOR ),
+	CLERIC( HeroSubClass.BERSERKER, HeroSubClass.GLADIATOR );
 
 	public HeroClass base(){
 		switch (this) {
-			case FIGHTER: case ELEMENTAL: return WARRIOR;
+			case FIGHTER: case ELEMENTAL: case CLERIC: return WARRIOR;
 			case ARCHER: return HUNTRESS;
 			case SPECTRAL: return DUELIST;
 			case SUMMONER: return MAGE;
@@ -92,18 +93,6 @@ public enum HeroClass {
 
 	private boolean isNew(){
 		return base() != this;
-	}
-
-	/** cor aplicada sobre o desenho da classe base */
-	public float[] tint(){
-		switch (this) {
-			case FIGHTER:   return new float[]{1.3f, 0.85f, 0.4f};
-			case ARCHER:    return new float[]{0.8f, 0.7f, 1.5f};
-			case SPECTRAL:  return new float[]{0.55f, 1.2f, 1.4f};
-			case SUMMONER:  return new float[]{0.6f, 1.4f, 0.65f};
-			case ELEMENTAL: return new float[]{1.5f, 0.55f, 0.45f};
-			default:        return new float[]{1f, 1f, 1f};
-		}
 	}
 
 	private String[] texts(){
@@ -118,6 +107,8 @@ public enum HeroClass {
 					"Luta com aliados que ele mesmo chama.", "Toque em Pacto do Invocador para chamar aliados."};
 			case ELEMENTAL: return new String[]{"berserker elemental",
 					"Domina fogo, gelo e raio no combate corpo a corpo.", "Toque em Núcleo Elemental para usar os poderes."};
+			case CLERIC: return new String[]{"clérigo",
+					"Abre o livro sagrado para curar, proteger e ferir com luz.", "Toque no Livro de Poderes. Os poderes sagrados aparecem em amarelo."};
 			default: return null;
 		}
 	}
@@ -358,6 +349,8 @@ public enum HeroClass {
 	}
 
 	public String spritesheet() {
+		//personagens novos têm desenho próprio (tools/make_sprites.py)
+		if (isNew()) return "sprites/chars/james_" + name().toLowerCase(java.util.Locale.ENGLISH) + ".png";
 		switch (base()) {
 			case WARRIOR: default:
 				return Asset.getAssetFilePath(GeneralAsset.WARRIOR);

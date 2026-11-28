@@ -37,7 +37,7 @@ public class CheatsTab extends Component {
 		title.setPos((width - title.width())/2, y + 2);
 		float top = title.bottom() + 6;
 		for (CheckBox box : boxes){
-			box.setRect(0, top, width, 16);
+			box.setRect(0, top, width, 13);
 			top = box.bottom() + 1;
 		}
 		height = top;
