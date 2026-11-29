@@ -819,6 +819,9 @@ public abstract class Mob extends Char {
 		if (alignment == Alignment.ENEMY && cause instanceof com.qsr.customspd.james.Fists) {
 			com.qsr.customspd.james.Fists.absorb();
 		}
+		if (alignment == Alignment.ENEMY && (cause == Dungeon.hero || cause instanceof com.qsr.customspd.james.Fists)) {
+			com.qsr.customspd.james.ClassTalents.onKill();
+		}
 
 		if (alignment == Alignment.ENEMY){
 			com.qsr.customspd.james.Treasure.SoulLantern.soul(Dungeon.hero);

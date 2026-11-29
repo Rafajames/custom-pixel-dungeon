@@ -65,6 +65,7 @@ public class Servant extends DirectableAlly {
 				servant.grow(strength() + sizeBonus, servant instanceof Companion ? 30 : 12);
 				servant.pos = cell;
 				GameScene.add(servant);
+				ClassTalents.onAlly(servant);
 				ScrollOfTeleportation.appear(servant, cell);
 				Dungeon.level.occupyCell(servant);
 				Fx.vortex(cell, 0x66FFAA, 1.2f);

@@ -1293,6 +1293,7 @@ public class Hero extends Char {
 	public int attackProc( final Char enemy, int damage ) {
 		damage = super.attackProc( enemy, damage );
 		if (buff(com.qsr.customspd.james.Fists.HolyWeapon.class) != null) damage += 2 + lvl/3;
+		damage = com.qsr.customspd.james.ClassTalents.onHit(this, enemy, damage);
 		com.qsr.customspd.james.Evolution.onHit(this, enemy, damage);
 		com.qsr.customspd.james.ElementalOrb.onHit(this, enemy);
 		com.qsr.customspd.james.Treasure.ChampionBelt belt =
@@ -1343,6 +1344,7 @@ public class Hero extends Char {
 	@Override
 	public int defenseProc( Char enemy, int damage ) {
 		com.qsr.customspd.james.Evolution.onDefend(this);
+		damage = com.qsr.customspd.james.ClassTalents.onDefend(this, enemy, damage);
 		if (hasTalent(Talent.COLD_SKIN) && Dungeon.level.adjacent(pos, enemy.pos)
 				&& Random.Float() < 0.15f * pointsInTalent(Talent.COLD_SKIN)) {
 			Buff.affect(enemy, com.qsr.customspd.actors.buffs.Frost.class, 3f);
