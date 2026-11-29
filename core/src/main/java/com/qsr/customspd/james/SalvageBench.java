@@ -33,7 +33,7 @@ public class SalvageBench extends NPC {
 
 	@Override public String name() { return "Bancada de Desmonte"; }
 	@Override public String description() {
-		return "Toque para desmontar armas, armaduras, varinhas e anéis que não usa. "
+		return "Toque para desmontar itens que não usa, ou para evoluir armas, armaduras e varinhas juntando peças iguais. "
 				+ "A cada " + Fragments.PER_SCROLL + " fragmentos você ganha um Pergaminho de Melhoria.";
 	}
 	@Override public int defenseSkill( Char enemy ) { return INFINITE_EVASION; }
@@ -100,7 +100,13 @@ public class SalvageBench extends NPC {
 		com.watabou.noosa.Game.runOnRenderThread(new com.watabou.utils.Callback() {
 			@Override
 			public void call() {
-				openSelector(hero);
+				GameScene.show(new WndOptions("Bancada", "O que você quer fazer?", "Desmontar", "Evoluir") {
+					@Override
+					protected void onSelect( int index ) {
+						if (index == 0) openSelector(hero);
+						else Evolution.open(hero);
+					}
+				});
 			}
 		});
 		return true;

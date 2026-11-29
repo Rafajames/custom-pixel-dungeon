@@ -357,7 +357,7 @@ public abstract class Wand extends Item {
 	}
 
 	public void updateLevel() {
-		maxCharges = Math.min( initialCharges() + level(), 10 );
+		maxCharges = Math.min( initialCharges() + level(), 10 ) + evolution;
 		curCharges = Math.min( curCharges, maxCharges );
 	}
 	
@@ -405,7 +405,9 @@ public abstract class Wand extends Item {
 			}
 		}
 		
-		if (!com.qsr.customspd.james.Cheats.charges()) curCharges -= cursed ? 1 : chargesPerCast();
+		if (!com.qsr.customspd.james.Cheats.charges() && !com.qsr.customspd.james.Evolution.refund(this)) {
+			curCharges -= cursed ? 1 : chargesPerCast();
+		}
 
 		//remove magic charge at a higher priority, if we are benefiting from it are and not the
 		//wand that just applied it
@@ -508,6 +510,7 @@ public abstract class Wand extends Item {
 	@Override
 	public void restoreFromBundle( Bundle bundle ) {
 		super.restoreFromBundle( bundle );
+		updateLevel();
 		usesLeftToID = bundle.getInt( USES_LEFT_TO_ID );
 		availableUsesToID = bundle.getInt( AVAILABLE_USES );
 		curseInfusionBonus = bundle.getBoolean(CURSE_INFUSION_BONUS);

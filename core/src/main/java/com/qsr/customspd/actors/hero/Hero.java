@@ -571,7 +571,7 @@ public class Hero extends Char {
 			if (STR() < belongings.armor().STRReq()){
 				armDr -= 2*(belongings.armor().STRReq() - STR());
 			}
-			if (armDr > 0) dr += armDr;
+			if (armDr > 0) dr += com.qsr.customspd.james.Evolution.apply(belongings.armor(), armDr);
 		}
 		if (belongings.weapon() != null && !RingOfForce.fightingUnarmed(this))  {
 			int wepDr = Random.NormalIntRange( 0 , belongings.weapon().defenseFactor( this ) );
@@ -609,6 +609,8 @@ public class Hero extends Char {
 				dmg = ((Weapon)belongings.attackingWeapon()).augment.damageFactor(dmg);
 			}
 		}
+
+		if (wep != null) dmg = com.qsr.customspd.james.Evolution.apply((Item) wep, dmg);
 
 		PhysicalEmpower emp = buff(PhysicalEmpower.class);
 		if (emp != null){
@@ -1291,6 +1293,7 @@ public class Hero extends Char {
 	public int attackProc( final Char enemy, int damage ) {
 		damage = super.attackProc( enemy, damage );
 		if (buff(com.qsr.customspd.james.Fists.HolyWeapon.class) != null) damage += 2 + lvl/3;
+		com.qsr.customspd.james.Evolution.onHit(this, enemy, damage);
 		com.qsr.customspd.james.ElementalOrb.onHit(this, enemy);
 		com.qsr.customspd.james.Treasure.ChampionBelt belt =
 				com.qsr.customspd.james.Treasure.of(this, com.qsr.customspd.james.Treasure.ChampionBelt.class);
@@ -1339,6 +1342,7 @@ public class Hero extends Char {
 	
 	@Override
 	public int defenseProc( Char enemy, int damage ) {
+		com.qsr.customspd.james.Evolution.onDefend(this);
 		if (hasTalent(Talent.COLD_SKIN) && Dungeon.level.adjacent(pos, enemy.pos)
 				&& Random.Float() < 0.15f * pointsInTalent(Talent.COLD_SKIN)) {
 			Buff.affect(enemy, com.qsr.customspd.actors.buffs.Frost.class, 3f);
