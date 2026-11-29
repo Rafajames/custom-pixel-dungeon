@@ -400,6 +400,8 @@ public class Dungeon {
 
 		Mob.restoreAllies( level, pos );
 
+		com.qsr.customspd.james.SalvageBench.ensure(level, pos);
+
 		Actor.init();
 
 		level.addRespawner();
