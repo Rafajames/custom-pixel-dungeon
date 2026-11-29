@@ -3,7 +3,7 @@
 python3 tools/make_floors.py <clone do onyx-pixel-dungeon> <clone do Re-ARranged-Pixel-Dungeon>
 Fontes (GPL-3.0): Onyx (cenários de Combusted, Devoted, Magic Ling e Transformation PD),
 Re-ARranged PD (laboratórios) e os mods de marketplace/ (More Mobs, Exotic Dungeon, Little Dragons)."""
-import json, os, re, shutil, sys
+import glob, json, os, re, shutil, sys
 
 onyx, rearr = sys.argv[1], sys.argv[2]
 A = 'core/src/main/assets/'
@@ -62,6 +62,17 @@ public class LabsLevel extends HallsLevel {
 	public String waterTex() { return "environment/worlds/water_labs.png"; }
 }
 ''')
+
+# o desenho do abismo destes cenários parece chão: escurecer para ler como buraco
+from PIL import Image
+for f in glob.glob(A + 'environment/worlds/tiles_*.png'):
+    im = Image.open(f).convert('RGBA')
+    box = (0, 48, 80, 64)  # CHASM e as 4 bordas (DungeonTileSheet)
+    part = im.crop(box)
+    r, g, b, a = part.split()
+    r, g, b = [c.point(lambda v: v * 35 // 100) for c in (r, g, b)]
+    im.paste(Image.merge('RGBA', (r, g, b, a)), box)
+    im.save(f)
 
 # --- inimigos ---
 os.makedirs(A + 'mobs', exist_ok=True)

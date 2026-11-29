@@ -124,13 +124,24 @@ public class AutoTest {
 			GameScene.updateFog();
 			for (Mob mob : Dungeon.level.mobs) if (mob.sprite != null) mob.sprite.visible = true;
 		}
-		if (frames >= 20) {
+		if (frames >= 20 && frames < 50) {
 			float w = Dungeon.level.width() * DungeonTilemap.SIZE;
 			float h = Dungeon.level.height() * DungeonTilemap.SIZE;
 			Camera.main.zoom(Math.min(Game.width / w, Game.height / h));
 			Camera.main.snapTo(w / 2, h / 2);
 		}
 		if (frames < 50) return;
+
+		// última foto: a janela do botão "Ir para o andar"
+		if (index == floors.size() - 1) {
+			if (frames == 50) {
+				Camera.main.zoom(com.qsr.customspd.scenes.PixelScene.defaultZoom);
+				GameScene.show(new WndFloors(4));
+			}
+			if (frames < 80) return;
+			shot("janela_andares");
+			for (Gizmo g : Game.scene().snapshot()) if (g instanceof Window) ((Window) g).hide();
+		}
 
 		String name = floors.get(index);
 		shot(String.format("andar_%02d_%s", index, name));

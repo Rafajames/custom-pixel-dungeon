@@ -27,7 +27,7 @@ public class WndFloors extends Window {
 		});
 	}
 
-	private WndFloors(int region) {
+	WndFloors(int region) {
 		ArrayList<String> floors = new ArrayList<>();
 		for (String name : Dungeon.layout.getDungeon().keySet()) {
 			int depth = Dungeon.layout.getDungeon().get(name).getDepth();
