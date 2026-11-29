@@ -593,8 +593,12 @@ public class Hero extends Char {
 		KindOfWeapon wep = belongings.attackingWeapon();
 		int dmg;
 
-		if (belongings.attackingWeapon() == null && heroClass == HeroClass.FIGHTER) {
+		if (heroClass == HeroClass.FIGHTER && (belongings.attackingWeapon() == null
+				|| belongings.attackingWeapon() instanceof com.qsr.customspd.james.Weapons.CombatGloves)) {
 			dmg = com.qsr.customspd.james.Fists.punch(this);
+			if (belongings.attackingWeapon() != null) {
+				dmg += 3 * Math.max(0, ((com.qsr.customspd.james.Weapons.CombatGloves) belongings.attackingWeapon()).buffedLvl());
+			}
 		} else if (!RingOfForce.fightingUnarmed(this)) {
 			dmg = wep.damageRoll( this );
 
@@ -1288,6 +1292,9 @@ public class Hero extends Char {
 		damage = super.attackProc( enemy, damage );
 		if (buff(com.qsr.customspd.james.Fists.HolyWeapon.class) != null) damage += 2 + lvl/3;
 		com.qsr.customspd.james.ElementalOrb.onHit(this, enemy);
+		com.qsr.customspd.james.Treasure.ChampionBelt belt =
+				com.qsr.customspd.james.Treasure.of(this, com.qsr.customspd.james.Treasure.ChampionBelt.class);
+		if (belt != null) belt.charge(this, 2.5f);
 		if (hasTalent(Talent.FIRE_TOUCH) && Random.Float() < 0.15f * pointsInTalent(Talent.FIRE_TOUCH)) {
 			Buff.affect(enemy, com.qsr.customspd.actors.buffs.Burning.class).reignite(enemy);
 		}
@@ -1845,6 +1852,10 @@ public class Hero extends Char {
 		}
 		
 		curAction = null;
+
+		com.qsr.customspd.james.Treasure.Reliquary reliquary =
+				com.qsr.customspd.james.Treasure.of(this, com.qsr.customspd.james.Treasure.Reliquary.class);
+		if (reliquary != null && reliquary.save(this)) return;
 
 		Ankh ankh = null;
 

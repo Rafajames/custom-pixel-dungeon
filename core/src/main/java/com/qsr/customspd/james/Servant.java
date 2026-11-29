@@ -1,0 +1,91 @@
+package com.qsr.customspd.james;
+
+import com.qsr.customspd.Dungeon;
+import com.qsr.customspd.actors.Actor;
+import com.qsr.customspd.actors.Char;
+import com.qsr.customspd.actors.mobs.npcs.DirectableAlly;
+import com.qsr.customspd.items.scrolls.ScrollOfTeleportation;
+import com.qsr.customspd.scenes.GameScene;
+import com.qsr.customspd.sprites.GnollSprite;
+import com.qsr.customspd.sprites.SkeletonSprite;
+import com.watabou.utils.Bundle;
+import com.watabou.utils.PathFinder;
+import com.watabou.utils.Random;
+
+/** Aliados que lutam ao lado do herói: esqueletos do Necromante e o companheiro do Invocador. */
+public class Servant extends DirectableAlly {
+
+	private int power = 1;
+
+	{
+		spriteClass = SkeletonSprite.class;
+		EXP = 0;
+	}
+
+	/** força do servo: nível do herói e nível da arma equipada */
+	private static int strength() {
+		Object weapon = Dungeon.hero.belongings.weapon;
+		int bonus = weapon instanceof com.qsr.customspd.items.weapon.Weapon
+				? ((com.qsr.customspd.items.weapon.Weapon) weapon).buffedLvl() : 0;
+		return Dungeon.hero.lvl + 2 * Math.max(0, bonus);
+	}
+
+	protected void grow(int power, int baseHp) {
+		this.power = power;
+		HP = HT = baseHp + 5 * power;
+		defenseSkill = 5 + power;
+	}
+
+	@Override public String name() { return "Esqueleto Servo"; }
+	@Override public String description() { return "Um morto erguido para lutar por você."; }
+	@Override public int attackSkill(Char target) { return 10 + 2 * power; }
+	@Override public int damageRoll() { return Random.NormalIntRange(2 + power / 2, 6 + power); }
+	@Override public int drRoll() { return super.drRoll() + Random.NormalIntRange(0, power / 2); }
+
+	/** companheiro permanente do Sino dos Pactos */
+	public static class Companion extends Servant {
+		{ spriteClass = GnollSprite.class; }
+		@Override public String name() { return "Companheiro do Pacto"; }
+		@Override public String description() { return "Seu aliado fiel. Fica mais forte junto com você."; }
+	}
+
+	public static int count(Class<? extends Servant> type) {
+		int n = 0;
+		for (Object mob : Dungeon.level.mobs) {
+			if (mob.getClass() == type) n++;
+		}
+		return n;
+	}
+
+	/** chama um servo numa casa livre ao lado do herói */
+	public static boolean raise(Servant servant, int sizeBonus) {
+		for (int step : PathFinder.NEIGHBOURS8) {
+			int cell = Dungeon.hero.pos + step;
+			if (Dungeon.level.passable[cell] && Actor.findChar(cell) == null) {
+				servant.grow(strength() + sizeBonus, servant instanceof Companion ? 30 : 12);
+				servant.pos = cell;
+				GameScene.add(servant);
+				ScrollOfTeleportation.appear(servant, cell);
+				Dungeon.level.occupyCell(servant);
+				Fx.vortex(cell, 0x66FFAA, 1.2f);
+				return true;
+			}
+		}
+		return false;
+	}
+
+	private static final String POWER = "power";
+
+	@Override
+	public void storeInBundle(Bundle bundle) {
+		super.storeInBundle(bundle);
+		bundle.put(POWER, power);
+	}
+
+	@Override
+	public void restoreFromBundle(Bundle bundle) {
+		super.restoreFromBundle(bundle);
+		power = bundle.getInt(POWER);
+		defenseSkill = 5 + power;
+	}
+}

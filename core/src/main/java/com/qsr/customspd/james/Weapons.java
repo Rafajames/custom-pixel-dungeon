@@ -132,6 +132,27 @@ public class Weapons {
 		}
 	}
 
+	/** Luvas do Lutador: com ele, o dano é o dos punhos mais o nível das luvas. */
+	public static class CombatGloves extends Base {
+		{ image = GeneralAsset.JAMES_GLOVES; hitSound = Assets.Sounds.HIT; }
+		String label() { return "Luvas de Combate"; }
+		String text()  { return "Reforçam os socos do Lutador. Cada nível soma 3 de dano a ele."; }
+		int color()    { return 0xFF6644; }
+		@Override public ItemSprite.Glowing glowing() { return null; }
+		@Override public int min(int lvl) { return 2 + lvl; }
+		@Override public int max(int lvl) { return 8 + 2*lvl; }
+	}
+
+	/** Foice do Necromante. */
+	public static class SoulScythe extends Base {
+		{ image = GeneralAsset.JAMES_VAMPIRE_SCYTHE; hitSound = Assets.Sounds.HIT_SLASH; hitSoundPitch = 0.8f; }
+		String label() { return "Foice do Ceifador"; }
+		String text()  { return "Arma do Necromante. Quanto mais melhorada, mais fortes os servos."; }
+		int color()    { return 0x55FF99; }
+		@Override public int min(int lvl) { return 2 + lvl; }
+		@Override public int max(int lvl) { return 10 + 3*lvl; }
+	}
+
 	/** Maça do Clérigo, com os números do jogo oficial. */
 	public static class Cudgel extends Base {
 		{ image = GeneralAsset.JAMES_CUDGEL; hitSound = Assets.Sounds.HIT_CRUSH; ACC = 1.4f; }

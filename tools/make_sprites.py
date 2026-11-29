@@ -108,6 +108,28 @@ CHARS = {
       6: '............pP..', 5: '.............f..'},
   out={7: '.............gGg', 8: '...........ppGWW', 9: '............fgGg'},
   book='603082'),
+ 'necromancer': dict(
+  clothes='pPqn',
+  pal=pal(h='dcdcc0', H='96967c', p='2c3a34', P='1c2822', q='46584c', n='121a16', f='c8d2be', F='8c9a84',
+          e='64ff96', t='3c5a46', T='24382c', u='a0b4a0', y='b4b48c', G='dcdcc0', g='96967c', W='3cff82', k='0a0a14'),
+  body=['................',
+        '.......qq.......',
+        '......qppP......',
+        '.....qpppppP....',
+        '....qpFFFFFPP...',
+        '....qpfefffeP...',
+        '....qpuffffup...',
+        '....qpttuutpP...',
+        '...qpPTtttTPpP..',
+        '..qpPqpTtTppPpP.',
+        '..ff.qppTpppP...',
+        '....qyyyyyyyP...',
+        '....qppPnPppP...'],
+  rest={5: '.............g..', 6: '.............Gg.', 7: '............gWGg', 8: '............gGGg', 9: '.............ff.'},
+  up={0: '.............g..', 1: '............gGg.', 2: '...........gGWGg', 3: '............gGg.', 4: '.............g..',
+      6: '............pP..', 5: '.............f..'},
+  out={7: '.............gGg', 8: '...........ppGWW', 9: '............fgGg'},
+  book='1e3c2d'),
  'elemental': dict(
   clothes='Rrd',
   pal=pal(Y='fff078', y='ffb428', o='f06414', R='b4231e', r='871919', d='500f14', f='e6a06e', F='b46e46', k='0a0a14',
@@ -257,7 +279,7 @@ def splash(kind):
     im.crop((x, y, x + 800, y + 450)).save(D + f'splashes/james_{kind}.jpg', quality=93)
 
 if __name__ == '__main__':
-    order = ('fighter', 'archer', 'spectral', 'summoner', 'elemental')
+    order = ('fighter', 'archer', 'spectral', 'summoner', 'elemental', 'necromancer')
     shown = (0, 1, 2, 4, 6, 13, 14, 19)
     S = 8
     preview = Image.new('RGBA', (len(shown) * 18 * S, len(order) * 17 * S), (62, 66, 72, 255))
@@ -276,7 +298,7 @@ if __name__ == '__main__':
         splash(kind)
     preview.save('/home/claude/previa_nova.png')
     gild()
-    tiers = Image.new('RGBA', (8 * 18 * S, 11 * 17 * S), (62, 66, 72, 255))
+    tiers = Image.new('RGBA', (8 * 18 * S, 12 * 17 * S), (62, 66, 72, 255))
     for n, kind in enumerate(order + ('warrior', 'mage', 'rogue', 'huntress', 'duelist', 'cleric')):
         name = kind if kind in ('warrior', 'mage', 'rogue', 'huntress', 'duelist') else 'james_' + kind
         sheet = Image.open(D + f'sprites/chars/{name}.png').convert('RGBA')

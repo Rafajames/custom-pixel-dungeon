@@ -79,14 +79,15 @@ public enum HeroClass {
 	SPECTRAL( HeroSubClass.CHAMPION, HeroSubClass.MONK ),
 	SUMMONER( HeroSubClass.BATTLEMAGE, HeroSubClass.WARLOCK ),
 	ELEMENTAL( HeroSubClass.BERSERKER, HeroSubClass.GLADIATOR ),
-	CLERIC( HeroSubClass.BERSERKER, HeroSubClass.GLADIATOR );
+	CLERIC( HeroSubClass.BERSERKER, HeroSubClass.GLADIATOR ),
+	NECROMANCER( HeroSubClass.BATTLEMAGE, HeroSubClass.WARLOCK );
 
 	public HeroClass base(){
 		switch (this) {
 			case FIGHTER: case ELEMENTAL: case CLERIC: return WARRIOR;
 			case ARCHER: return HUNTRESS;
 			case SPECTRAL: return DUELIST;
-			case SUMMONER: return MAGE;
+			case SUMMONER: case NECROMANCER: return MAGE;
 			default: return this;
 		}
 	}
@@ -109,6 +110,8 @@ public enum HeroClass {
 					"Domina fogo, gelo e raio no combate corpo a corpo.", "Poderes: Punho de Fogo, Palma do Trovão e Golpe de Gelo."};
 			case CLERIC: return new String[]{"clérigo",
 					"Servo da luz que cura, protege e castiga com o Livro Sagrado.", "Começa com maça, armadura de pano e o Livro Sagrado."};
+			case NECROMANCER: return new String[]{"necromante",
+					"Ergue os mortos e rouba a vida dos inimigos.", "Começa com a Foice do Ceifador, o Livro dos Mortos e a Lanterna das Almas."};
 			default: return null;
 		}
 	}
@@ -128,12 +131,25 @@ public enum HeroClass {
 			hero.belongings.weapon = katana;
 			katana.activate(hero);
 		}
-		if (this == ELEMENTAL) {
-			com.qsr.customspd.james.ElementalOrb orb = new com.qsr.customspd.james.ElementalOrb();
-			orb.identify();
-			hero.belongings.artifact = orb;
-			orb.activate(hero);
-			Dungeon.quickslot.setSlot(curQuickslot++, orb);
+		if (this == FIGHTER) equipWeapon(hero, new com.qsr.customspd.james.Weapons.CombatGloves());
+		if (this == NECROMANCER) equipWeapon(hero, new com.qsr.customspd.james.Weapons.SoulScythe());
+
+		com.qsr.customspd.items.artifacts.Artifact treasure = null;
+		switch (this) {
+			case ELEMENTAL:   treasure = new com.qsr.customspd.james.ElementalOrb(); break;
+			case FIGHTER:     treasure = new com.qsr.customspd.james.Treasure.ChampionBelt(); break;
+			case ARCHER:      treasure = new com.qsr.customspd.james.Treasure.Quiver(); break;
+			case SPECTRAL:    treasure = new com.qsr.customspd.james.Treasure.SpectralMask(); break;
+			case SUMMONER:    treasure = new com.qsr.customspd.james.Treasure.PactBell(); break;
+			case CLERIC:      treasure = new com.qsr.customspd.james.Treasure.Reliquary(); break;
+			case NECROMANCER: treasure = new com.qsr.customspd.james.Treasure.SoulLantern(); break;
+			default: break;
+		}
+		if (treasure != null) {
+			treasure.identify();
+			hero.belongings.artifact = treasure;
+			treasure.activate(hero);
+			Dungeon.quickslot.setSlot(curQuickslot++, treasure);
 		}
 		if (this == ARCHER) {
 			for (Item item : new Item[]{new com.qsr.customspd.james.Arrows.Explosive(), new com.qsr.customspd.james.Arrows.Piercing(),
@@ -151,6 +167,12 @@ public enum HeroClass {
 			hero.belongings.armor = new com.qsr.customspd.items.armor.ClothArmor();
 			hero.belongings.armor.identify();
 		}
+	}
+
+	private static void equipWeapon(Hero hero, com.qsr.customspd.items.weapon.melee.MeleeWeapon weapon) {
+		if (hero.belongings.weapon != null) Dungeon.quickslot.clearItem(hero.belongings.weapon);
+		hero.belongings.weapon = weapon;
+		weapon.activate(hero);
 	}
 
 	private HeroSubClass[] subClasses;

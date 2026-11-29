@@ -51,7 +51,8 @@ public class Fists extends Item {
 			"Chuva de Meteoros", "Buraco Negro", "Nova de Gelo",
 			"Luz Guia", "Arma Sagrada", "Proteção Sagrada", "Intuição Sagrada", "Escudo de Luz",
 			"Raio de Sol", "Purificar", "Resplendor", "Golpe Divino", "Imposição das Mãos",
-			"Tempestade", "Pele de Pedra"};
+			"Tempestade", "Pele de Pedra",
+			"Erguer Mortos", "Dreno", "Explosão de Ossos", "Maldição"};
 	static final String[] INFO = {
 			"Soco em chamas num inimigo ao lado: dano dobrado e fogo.", "Cinco golpes seguidos num inimigo ao lado.",
 			"Raio que atinge o alvo e os inimigos próximos.", "Joga o inimigo ao lado para longe e paralisa.",
@@ -65,11 +66,14 @@ public class Fists extends Item {
 			"Raio de sol à distância que cega.", "Remove os efeitos ruins de você.",
 			"Todos os inimigos à vista tomam dano e ficam paralisados.", "Golpe certeiro e mais forte num inimigo ao lado.",
 			"Cura você.",
-			"Raios caem em todos os inimigos à vista.", "Sua pele endurece: menos dano por 30 turnos e um escudo."};
+			"Raios caem em todos os inimigos à vista.", "Sua pele endurece: menos dano por 30 turnos e um escudo.",
+			"Ergue um esqueleto para lutar por você.", "Rouba a vida de um inimigo à vista. O dano cresce com sua arma.",
+			"Um servo explode e fere todos em volta dele.", "O inimigo e quem está ao lado causam menos dano e sofrem mais."};
 	private static final int[] COSTS = {20, 30, 30, 25, 40, 30, 60, 50, 70, 40, 80, 25,
 			50, 45, 40,
 			15, 30, 20, 20, 25, 25, 30, 45, 30, 35,
-			60, 30};
+			60, 30,
+			35, 25, 40, 30};
 
 	private int energy = 100;
 
@@ -81,6 +85,7 @@ public class Fists extends Item {
 			case SPECTRAL:  return new int[]{5, 7, 11};
 			case SUMMONER:  return new int[]{9, 10, 4};
 			case ELEMENTAL: return new int[]{0, 2, 11, 14, 26, 12, 25, 13};
+			case NECROMANCER: return new int[]{27, 28, 30, 29};
 			case CLERIC:    return new int[]{15, 16, 17, 18, 19, 20, 21, 22, 23, 24};
 			default:        return null;
 		}
@@ -96,6 +101,10 @@ public class Fists extends Item {
 				GeneralAsset.JAMES_SPELL_SHIELD_OF_LIGHT, GeneralAsset.JAMES_SPELL_SUNRAY,
 				GeneralAsset.JAMES_SPELL_CLEANSE, GeneralAsset.JAMES_SPELL_RADIANCE,
 				GeneralAsset.JAMES_SPELL_SMITE, GeneralAsset.JAMES_SPELL_LAY_ON_HANDS};
+		if (power == 27) return GeneralAsset.JAMES_POWER_27;
+		if (power == 28) return GeneralAsset.JAMES_POWER_28;
+		if (power == 29) return GeneralAsset.JAMES_POWER_29;
+		if (power == 30) return GeneralAsset.JAMES_POWER_30;
 		if (power == 25) return GeneralAsset.JAMES_POWER_25;
 		if (power == 26) return GeneralAsset.JAMES_POWER_26;
 		if (power >= 15) return holy[power - 15];
@@ -120,6 +129,7 @@ public class Fists extends Item {
 			case ARCHER:    return GeneralAsset.JAMES_BOOK_ARCHER;
 			case SPECTRAL:  return GeneralAsset.JAMES_BOOK_SPECTRAL;
 			case SUMMONER:  return GeneralAsset.JAMES_BOOK_SUMMONER;
+			case NECROMANCER: return GeneralAsset.JAMES_BOOK_NECRO;
 			case ELEMENTAL: return GeneralAsset.JAMES_BOOK_ELEMENTAL;
 			default:        return image;
 		}
@@ -169,6 +179,12 @@ public class Fists extends Item {
 		return Math.max(0, hero.STR() - 10);
 	}
 
+	private static int weaponLevel(Hero hero){
+		Object weapon = hero.belongings.weapon;
+		return weapon instanceof com.qsr.customspd.items.weapon.Weapon
+				? Math.max(0, ((com.qsr.customspd.items.weapon.Weapon) weapon).buffedLvl()) : 0;
+	}
+
 	/** dano do soco desarmado, cresce com o nível e a força */
 	public static int punch(Hero hero){
 		int s = might(hero);
@@ -190,6 +206,7 @@ public class Fists extends Item {
 			case ARCHER:    return "Grimório Arcano";
 			case SPECTRAL:  return "Alma Espectral";
 			case SUMMONER:  return "Pacto do Invocador";
+			case NECROMANCER: return "Livro dos Mortos";
 			case ELEMENTAL: return "Núcleo Elemental";
 			case CLERIC:    return "Livro Sagrado";
 			default:        return "Punhos de Energia";
@@ -231,6 +248,8 @@ public class Fists extends Item {
 
 	/** nível do herói que libera o poder no livro (só os sagrados do Clérigo têm trava) */
 	static int unlockLevel(int power){
+		if (power == 30) return 4;
+		if (power == 29) return 7;
 		//o Elemental vai ganhando poderes; os mesmos poderes são livres para o Arqueiro
 		if (cls() == HeroClass.ELEMENTAL){
 			switch (power){
@@ -282,6 +301,8 @@ public class Fists extends Item {
 			case 24: now = "Cura: " + (10 + lvl*3); break;
 			case 25: now = "Dano: " + lo + " a " + hi + " em cada um"; break;
 			case 26: now = "Escudo: " + (10 + lvl*2); break;
+			case 28: now = "Dano: " + (3 + lvl/2 + 2*weaponLevel(hero)) + " a " + (8 + lvl + 3*weaponLevel(hero)); break;
+			case 29: now = "Dano: " + (10 + 2*lvl + 3*weaponLevel(hero)); break;
 		}
 		String text = INFO[power] + (now == null ? "" : "\n\n" + now);
 		if (!unlocked(power)) text += "\n\nLibera no nível " + unlockLevel(power) + ".";
@@ -302,7 +323,7 @@ public class Fists extends Item {
 	static boolean aims(int power){
 		switch (power){
 			case 0: case 1: case 2: case 3: case 5: case 6: case 7: case 11: case 12: case 13:
-			case 15: case 20: case 23: return true;
+			case 15: case 20: case 23: case 28: case 30: return true;
 			default: return false;
 		}
 	}
@@ -401,6 +422,27 @@ public class Fists extends Item {
 				if (ch.isAlive()) Buff.prolong(ch, Paralysis.class, 3f);
 			}
 			finish(hero, power, 1f);
+		} else if (power == 27){
+			if (Servant.count(Servant.class) >= 2 + hero.lvl / 6) GLog.w("Você já tem servos demais.");
+			else if (Servant.raise(new Servant(), 0)) finish(hero, power, 1f);
+			else GLog.w("Não há espaço ao seu lado.");
+		} else if (power == 29){
+			Servant servant = null;
+			for (Object mob : Dungeon.level.mobs){
+				if (mob.getClass() == Servant.class) servant = (Servant) mob;
+			}
+			if (servant == null){
+				GLog.w("Você não tem nenhum esqueleto.");
+				return;
+			}
+			Fx.ring(servant.pos, 0xEEEECC, 2.5f);
+			Camera.main.shake(5f, 0.4f);
+			Sample.INSTANCE.play(Assets.Sounds.BLAST);
+			for (Char ch : Hit.enemiesNear(servant.pos, 2)){
+				ch.damage(10 + 2*hero.lvl + 3*weaponLevel(hero), this);
+			}
+			servant.die(this);
+			finish(hero, power, 1f);
 		} else if (power == 25){
 			Camera.main.shake(4f, 0.5f);
 			Sample.INSTANCE.play(Assets.Sounds.LIGHTNING);
@@ -445,7 +487,7 @@ public class Fists extends Item {
 		if (!Cheats.charges()) energy -= COSTS[power];
 		//o banquete vale para um poder que causa dano
 		Feast feast = hero.buff(Feast.class);
-		if (feast != null && power != 8 && power != 9 && power != 10 && power != 26) feast.detach();
+		if (feast != null && power != 27 && power != 30 && power != 8 && power != 9 && power != 10 && power != 26) feast.detach();
 		if (points(Talent.RESILIENT_CORE) > 0){
 			Buff.affect(hero, Barrier.class).setShield(3 * points(Talent.RESILIENT_CORE) + hero.lvl / 2);
 		}
@@ -469,6 +511,27 @@ public class Fists extends Item {
 		Char target = Actor.findChar(cell);
 		if (target == null || target.alignment != Char.Alignment.ENEMY){
 			GLog.w("Escolha um inimigo.");
+			return;
+		}
+		if (power == 28){
+			hero.sprite.zap(target.pos);
+			hero.sprite.parent.addToFront(new Lightning(target.pos, hero.pos, null));
+			Fx.burst(target.pos, 0x66FF99, 20);
+			int dmg = Random.NormalIntRange(3 + hero.lvl/2 + 2*weaponLevel(hero), 8 + hero.lvl + 3*weaponLevel(hero));
+			target.damage(dmg, this);
+			hero.HP = Math.min(hero.HT, hero.HP + dmg / 2);
+			hero.sprite.showStatus(0x00FF00, "+" + dmg / 2);
+			finish(hero, power, 1f);
+			return;
+		}
+		if (power == 30){
+			hero.sprite.zap(target.pos);
+			Fx.ring(target.pos, 0x7733AA, 1.8f);
+			for (Char ch : Hit.enemiesNear(target.pos, 1)){
+				Buff.prolong(ch, com.qsr.customspd.actors.buffs.Weakness.class, 10f);
+				Buff.prolong(ch, com.qsr.customspd.actors.buffs.Vulnerable.class, 10f);
+			}
+			finish(hero, power, 1f);
 			return;
 		}
 		if (power == 15 || power == 20){

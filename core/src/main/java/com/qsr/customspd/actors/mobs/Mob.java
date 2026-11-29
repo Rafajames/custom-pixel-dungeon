@@ -821,6 +821,7 @@ public abstract class Mob extends Char {
 		}
 
 		if (alignment == Alignment.ENEMY){
+			com.qsr.customspd.james.Treasure.SoulLantern.soul(Dungeon.hero);
 			rollToDropLoot();
 
 			if (cause == Dungeon.hero || cause instanceof Weapon || cause instanceof Weapon.Enchantment){
