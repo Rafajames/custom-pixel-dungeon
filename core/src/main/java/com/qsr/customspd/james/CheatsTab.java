@@ -1,6 +1,8 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.scenes.PixelScene;
+import com.qsr.customspd.ui.RedButton;
 import com.qsr.customspd.ui.CheckBox;
 import com.qsr.customspd.ui.RenderedTextBlock;
 import com.qsr.customspd.ui.Window;
@@ -10,6 +12,7 @@ public class CheatsTab extends Component {
 
 	private RenderedTextBlock title;
 	private CheckBox[] boxes;
+	private RedButton travel;
 
 	@Override
 	protected void createChildren() {
@@ -30,6 +33,15 @@ public class CheatsTab extends Component {
 			boxes[i].checked(Cheats.get(i));
 			add(boxes[i]);
 		}
+
+		travel = new RedButton("Ir para o andar", 8){
+			@Override
+			protected void onClick() {
+				WndFloors.open();
+			}
+		};
+		travel.visible = travel.active = Dungeon.hero != null && Dungeon.level != null;
+		add(travel);
 	}
 
 	@Override
@@ -43,6 +55,10 @@ public class CheatsTab extends Component {
 			boxes[i].setRect((i % cols) * bw, top + (i / cols) * 12, bw - (cols - 1), 12);
 		}
 		top += ((boxes.length + cols - 1) / cols) * 12;
-		height = top;
+		if (travel.visible){
+			travel.setRect(0, top + 2, width, 16);
+			top += 18;
+		}
+		height = top - y;
 	}
 }

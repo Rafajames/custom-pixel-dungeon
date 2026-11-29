@@ -72,6 +72,10 @@ public class DesktopLauncher {
 			@Override
 			public void uncaughtException(Thread thread, Throwable throwable) {
 				Game.reportException(throwable);
+				if (System.getenv("JAMES_AUTOTEST") != null){
+					throwable.printStackTrace();
+					System.exit(2);
+				}
 				StringWriter sw = new StringWriter();
 				PrintWriter pw = new PrintWriter(sw);
 				throwable.printStackTrace(pw);

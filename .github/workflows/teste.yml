@@ -1,0 +1,32 @@
+name: Teste dos andares
+on:
+  push:
+    branches: [teste-andares]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  teste:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: gradle
+      - run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri
+      - name: Jogar todos os andares
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/resultado"
+          export JAMES_AUTOTEST="$GITHUB_WORKSPACE/resultado"
+          timeout 900 xvfb-run -a -s "-screen 0 1280x800x24" bash gradlew desktop:debug --no-daemon > resultado/log.txt 2>&1 || true
+          tail -40 resultado/log.txt
+      - name: Guardar resultado no ramo relatorio
+        run: |
+          cd resultado
+          git init -q -b relatorio
+          git config user.name teste && git config user.email teste@users.noreply.github.com
+          git add -A && git commit -qm "Resultado do teste de $GITHUB_SHA"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" relatorio

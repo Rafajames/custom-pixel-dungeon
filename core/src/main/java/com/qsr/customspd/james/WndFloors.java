@@ -1,0 +1,66 @@
+package com.qsr.customspd.james;
+
+import com.qsr.customspd.Dungeon;
+import com.qsr.customspd.scenes.GameScene;
+import com.qsr.customspd.scenes.InterlevelScene;
+import com.qsr.customspd.scenes.PixelScene;
+import com.qsr.customspd.ui.RedButton;
+import com.qsr.customspd.ui.RenderedTextBlock;
+import com.qsr.customspd.ui.Window;
+import com.qsr.customspd.windows.WndOptions;
+import com.watabou.noosa.Game;
+
+import java.util.ArrayList;
+
+/** Atalho de teste: escolher a região e depois o andar. */
+public class WndFloors extends Window {
+
+	private static final String[] REGIONS = {"Esgotos (1-5)", "Prisão (6-10)", "Cavernas (11-15)",
+			"Cidade (16-20)", "Salões (21-26)"};
+
+	public static void open() {
+		GameScene.show(new WndOptions("Ir para o andar", "Escolha a região:", REGIONS) {
+			@Override
+			protected void onSelect(int index) {
+				GameScene.show(new WndFloors(index));
+			}
+		});
+	}
+
+	private WndFloors(int region) {
+		ArrayList<String> floors = new ArrayList<>();
+		for (String name : Dungeon.layout.getDungeon().keySet()) {
+			int depth = Dungeon.layout.getDungeon().get(name).getDepth();
+			if (Math.min(4, (depth - 1) / 5) == region) floors.add(name);
+		}
+		floors.sort((a, b) -> {
+			int d = Dungeon.layout.getDungeon().get(a).getDepth() - Dungeon.layout.getDungeon().get(b).getDepth();
+			return d != 0 ? d : a.compareTo(b);
+		});
+
+		int width = 130;
+		RenderedTextBlock title = PixelScene.renderTextBlock(REGIONS[region], 9);
+		title.hardlight(TITLE_COLOR);
+		title.setPos((width - title.width()) / 2, 2);
+		add(title);
+
+		float top = title.bottom() + 4;
+		for (int i = 0; i < floors.size(); i++) {
+			final String name = floors.get(i);
+			String scenery = Dungeon.layout.getDungeon().get(name).getLayout();
+			scenery = scenery == null ? "" : " " + scenery.replace("Level", "");
+			RedButton button = new RedButton(name + scenery, 6) {
+				@Override
+				protected void onClick() {
+					InterlevelScene.mode = InterlevelScene.Mode.RETURN;
+					InterlevelScene.returnLevel = name;
+					InterlevelScene.returnPos = -1;
+					Game.switchScene(InterlevelScene.class);
+				}
+			};
+			button.setRect((i % 2) * (width / 2 + 1), top + (i / 2) * 15, width / 2 - 1, 14);
+			add(button);
+		}
+		resize(width, (int) (top + ((floors.size() + 1) / 2) * 15));
+	}
+}

@@ -1,0 +1,178 @@
+package com.qsr.customspd.james;
+
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.graphics.Pixmap;
+import com.badlogic.gdx.graphics.PixmapIO;
+import com.qsr.customspd.Dungeon;
+import com.qsr.customspd.GamesInProgress;
+import com.qsr.customspd.SPDSettings;
+import com.qsr.customspd.actors.hero.HeroClass;
+import com.qsr.customspd.actors.mobs.CustomMob;
+import com.qsr.customspd.actors.mobs.Mob;
+import com.qsr.customspd.items.Item;
+import com.qsr.customspd.scenes.GameScene;
+import com.qsr.customspd.scenes.InterlevelScene;
+import com.qsr.customspd.tiles.DungeonTilemap;
+import com.qsr.customspd.ui.Window;
+import com.watabou.noosa.Camera;
+import com.watabou.noosa.Game;
+import com.watabou.noosa.Gizmo;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+
+/**
+ * Teste automático (só no computador do GitHub, com a variável JAMES_AUTOTEST apontando para uma pasta):
+ * entra em todos os andares, cria os inimigos e armas novos, tira fotos e grava um relatório.
+ */
+public class AutoTest {
+
+	private static final String DIR = System.getenv("JAMES_AUTOTEST");
+
+	private static ArrayList<String> floors;
+	private static int index = -1; // -1: começando a partida
+	private static int frames, waiting;
+	private static boolean asked;
+
+	public static boolean active() {
+		return DIR != null;
+	}
+
+	private static void log(String line) {
+		System.out.println("AUTOTESTE " + line);
+		Gdx.files.absolute(DIR + "/relatorio.txt").writeString(line + "\n", true, "UTF-8");
+	}
+
+	/** chamado depois de cada quadro desenhado */
+	public static void frame() {
+		if (!active()) return;
+		try {
+			step();
+		} catch (Throwable e) {
+			fail(e);
+		}
+	}
+
+	private static void fail(Throwable e) {
+		StringBuilder text = new StringBuilder("FALHA " + current() + ": " + e);
+		for (int i = 0; i < Math.min(6, e.getStackTrace().length); i++) text.append(" | ").append(e.getStackTrace()[i]);
+		log(text.toString());
+		next();
+	}
+
+	private static String current() {
+		return index < 0 ? "inicio" : index < floors.size() ? "andar " + floors.get(index) : "armas";
+	}
+
+	private static void next() {
+		index++;
+		asked = false;
+		frames = waiting = 0;
+	}
+
+	private static void step() {
+		if (!asked) {
+			if (++waiting < 60) return;
+			if (index >= 0 && (floors == null || index >= floors.size())) {
+				finish();
+				return;
+			}
+			asked = true;
+			waiting = 0;
+			for (int i = 0; i < Cheats.KEYS.length; i++) Cheats.set(i, i == 0 || i == 1);
+			if (index < 0) {
+				SPDSettings.intro(false);
+				GamesInProgress.selectedClass = HeroClass.ARCHER;
+				GamesInProgress.curSlot = 1;
+				Dungeon.hero = null;
+				Dungeon.daily = Dungeon.dailyReplay = false;
+				InterlevelScene.mode = InterlevelScene.Mode.DESCEND;
+			} else {
+				InterlevelScene.mode = InterlevelScene.Mode.RETURN;
+				InterlevelScene.returnLevel = floors.get(index);
+				InterlevelScene.returnPos = -1;
+			}
+			Game.switchScene(InterlevelScene.class);
+			return;
+		}
+
+		boolean arrived = Game.scene() instanceof GameScene && Dungeon.level != null
+				&& (index < 0 || floors.get(index).equals(Dungeon.levelName));
+		if (!arrived) {
+			if (++waiting > 1500) {
+				log("FALHA " + current() + ": não carregou (" + Game.scene().getClass().getSimpleName() + ")");
+				next();
+			}
+			return;
+		}
+
+		frames++;
+		if (index < 0) {
+			if (frames < 30) return;
+			floors = new ArrayList<>(Dungeon.layout.getDungeon().keySet());
+			log("INICIO " + floors.size() + " andares");
+			next();
+			return;
+		}
+
+		if (frames == 20) {
+			for (Gizmo g : Game.scene().snapshot()) {
+				if (g instanceof Window) ((Window) g).hide();
+			}
+			Arrays.fill(Dungeon.level.visited, true);
+			Arrays.fill(Dungeon.level.heroFOV, true);
+			GameScene.updateFog();
+			for (Mob mob : Dungeon.level.mobs) if (mob.sprite != null) mob.sprite.visible = true;
+		}
+		if (frames >= 20) {
+			float w = Dungeon.level.width() * DungeonTilemap.SIZE;
+			float h = Dungeon.level.height() * DungeonTilemap.SIZE;
+			Camera.main.zoom(Math.min(Game.width / w, Game.height / h));
+			Camera.main.snapTo(w / 2, h / 2);
+		}
+		if (frames < 50) return;
+
+		String name = floors.get(index);
+		shot(String.format("andar_%02d_%s", index, name));
+		StringBuilder mobs = new StringBuilder();
+		for (String mob : Dungeon.layout.getDungeon().get(name).getBestiary()) {
+			if (!Gdx.files.internal("mobs/" + mob + ".json").exists()) continue;
+			CustomMob m = new CustomMob(mob);
+			m.sprite();
+			if ((m.name() + m.description()).contains("!!!")) mobs.append(" sem-texto:").append(mob);
+		}
+		log("OK andar " + name + " " + Dungeon.level.getClass().getSimpleName()
+				+ " inimigos=" + Dungeon.level.mobs.size() + mobs);
+		if (index == floors.size() - 1) items();
+		next();
+	}
+
+	private static void items() {
+		Class<?>[] all = {Staves.Meteor.class, Staves.Vampire.class, Staves.Storm.class, Staves.Void.class,
+				Bows.Short.class, Bows.Long.class, Bows.Elven.class, Bows.Dragon.class};
+		for (Class<?> type : all) {
+			try {
+				Item item = (Item) com.watabou.utils.Reflection.newInstance(type);
+				item.random();
+				item.rarity = 3;
+				item.collect();
+				item.info();
+				item.image();
+				log("OK arma " + item.title());
+			} catch (Throwable e) {
+				log("FALHA arma " + type.getSimpleName() + ": " + e);
+			}
+		}
+	}
+
+	private static void shot(String name) {
+		Pixmap pixmap = Pixmap.createFromFrameBuffer(0, 0, Gdx.graphics.getBackBufferWidth(), Gdx.graphics.getBackBufferHeight());
+		PixmapIO.writePNG(Gdx.files.absolute(DIR + "/" + name + ".png"), pixmap, -1, true);
+		pixmap.dispose();
+	}
+
+	private static void finish() {
+		log("FIM");
+		System.exit(0);
+	}
+}

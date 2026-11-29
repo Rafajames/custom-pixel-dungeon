@@ -29,6 +29,11 @@ import java.util.ArrayList;
 public class Group extends Gizmo {
 
 	protected ArrayList<Gizmo> members;
+
+	/** cópia da lista de filhos (usada pelo teste automático) */
+	public ArrayList<Gizmo> snapshot() {
+		return new ArrayList<>(members);
+	}
 	
 	// Accessing it is a little faster,
 	// than calling members.getSize()

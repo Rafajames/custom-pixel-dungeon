@@ -98,6 +98,12 @@ public class ShatteredPixelDungeon extends Game {
 	}
 	
 	@Override
+	public void render() {
+		super.render();
+		com.qsr.customspd.james.AutoTest.frame();
+	}
+
+	@Override
 	protected void switchScene() {
 		super.switchScene();
 		if (scene instanceof PixelScene){
