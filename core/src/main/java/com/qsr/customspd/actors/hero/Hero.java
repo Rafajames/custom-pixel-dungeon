@@ -1287,6 +1287,7 @@ public class Hero extends Char {
 	public int attackProc( final Char enemy, int damage ) {
 		damage = super.attackProc( enemy, damage );
 		if (buff(com.qsr.customspd.james.Fists.HolyWeapon.class) != null) damage += 2 + lvl/3;
+		com.qsr.customspd.james.ElementalOrb.onHit(this, enemy);
 		if (hasTalent(Talent.FIRE_TOUCH) && Random.Float() < 0.15f * pointsInTalent(Talent.FIRE_TOUCH)) {
 			Buff.affect(enemy, com.qsr.customspd.actors.buffs.Burning.class).reignite(enemy);
 		}

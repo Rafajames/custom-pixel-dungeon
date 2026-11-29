@@ -248,7 +248,8 @@ public class Artifact extends KindofMisc {
 				&& (this instanceof CloakOfShadows || this instanceof EtherealChains
 				|| this instanceof HornOfPlenty || this instanceof TimekeepersHourglass
 				|| this instanceof TalismanOfForesight || this instanceof UnstableSpellbook
-				|| this instanceof MasterThievesArmband)) {
+				|| this instanceof MasterThievesArmband
+				|| this instanceof com.qsr.customspd.james.ElementalOrb)) {
 			charge = chargeCap;
 			updateQuickslot();
 		}

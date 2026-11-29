@@ -128,6 +128,13 @@ public enum HeroClass {
 			hero.belongings.weapon = katana;
 			katana.activate(hero);
 		}
+		if (this == ELEMENTAL) {
+			com.qsr.customspd.james.ElementalOrb orb = new com.qsr.customspd.james.ElementalOrb();
+			orb.identify();
+			hero.belongings.artifact = orb;
+			orb.activate(hero);
+			Dungeon.quickslot.setSlot(curQuickslot++, orb);
+		}
 		if (this == ARCHER) {
 			for (Item item : new Item[]{new com.qsr.customspd.james.Arrows.Explosive(), new com.qsr.customspd.james.Arrows.Piercing(),
 					new com.qsr.customspd.james.Arrows.Triple(), new com.qsr.customspd.james.Arrows.Homing()}) {
