@@ -49,7 +49,8 @@ public class Fists extends Item {
 			"Invocar Aliado", "Exército", "Golpe de Gelo",
 			"Chuva de Meteoros", "Buraco Negro", "Nova de Gelo",
 			"Luz Guia", "Arma Sagrada", "Proteção Sagrada", "Intuição Sagrada", "Escudo de Luz",
-			"Raio de Sol", "Purificar", "Resplendor", "Golpe Divino", "Imposição das Mãos"};
+			"Raio de Sol", "Purificar", "Resplendor", "Golpe Divino", "Imposição das Mãos",
+			"Tempestade", "Pele de Pedra"};
 	static final String[] INFO = {
 			"Soco em chamas num inimigo ao lado: dano dobrado e fogo.", "Cinco golpes seguidos num inimigo ao lado.",
 			"Raio que atinge o alvo e os inimigos próximos.", "Joga o inimigo ao lado para longe e paralisa.",
@@ -62,10 +63,12 @@ public class Fists extends Item {
 			"Você recebe menos dano por 50 turnos.", "Revela se um item está amaldiçoado.", "Cria um escudo que absorve dano.",
 			"Raio de sol à distância que cega.", "Remove os efeitos ruins de você.",
 			"Todos os inimigos à vista tomam dano e ficam paralisados.", "Golpe certeiro e mais forte num inimigo ao lado.",
-			"Cura você."};
+			"Cura você.",
+			"Raios caem em todos os inimigos à vista.", "Sua pele endurece: menos dano por 30 turnos e um escudo."};
 	private static final int[] COSTS = {20, 30, 30, 25, 40, 30, 60, 50, 70, 40, 80, 25,
 			50, 45, 40,
-			15, 30, 20, 20, 25, 25, 30, 45, 30, 35};
+			15, 30, 20, 20, 25, 25, 30, 45, 30, 35,
+			60, 30};
 
 	private int energy = 100;
 
@@ -76,7 +79,7 @@ public class Fists extends Item {
 			case ARCHER:    return new int[]{12, 13, 14};
 			case SPECTRAL:  return new int[]{5, 7, 11};
 			case SUMMONER:  return new int[]{9, 10, 4};
-			case ELEMENTAL: return new int[]{0, 2, 11};
+			case ELEMENTAL: return new int[]{0, 2, 11, 14, 26, 12, 25, 13};
 			case CLERIC:    return new int[]{15, 16, 17, 18, 19, 20, 21, 22, 23, 24};
 			default:        return null;
 		}
@@ -92,6 +95,8 @@ public class Fists extends Item {
 				GeneralAsset.JAMES_SPELL_SHIELD_OF_LIGHT, GeneralAsset.JAMES_SPELL_SUNRAY,
 				GeneralAsset.JAMES_SPELL_CLEANSE, GeneralAsset.JAMES_SPELL_RADIANCE,
 				GeneralAsset.JAMES_SPELL_SMITE, GeneralAsset.JAMES_SPELL_LAY_ON_HANDS};
+		if (power == 25) return GeneralAsset.JAMES_POWER_25;
+		if (power == 26) return GeneralAsset.JAMES_POWER_26;
 		if (power >= 15) return holy[power - 15];
 		Asset[] own = {GeneralAsset.JAMES_POWER_0, GeneralAsset.JAMES_POWER_1, GeneralAsset.JAMES_POWER_2, GeneralAsset.JAMES_POWER_3, GeneralAsset.JAMES_POWER_4, GeneralAsset.JAMES_POWER_5, GeneralAsset.JAMES_POWER_6, GeneralAsset.JAMES_POWER_7, GeneralAsset.JAMES_POWER_8, GeneralAsset.JAMES_POWER_9, GeneralAsset.JAMES_POWER_10, GeneralAsset.JAMES_POWER_11, GeneralAsset.JAMES_POWER_12, GeneralAsset.JAMES_POWER_13, GeneralAsset.JAMES_POWER_14};
 		return own[power];
@@ -198,6 +203,17 @@ public class Fists extends Item {
 
 	/** nível do herói que libera o poder no livro (só os sagrados do Clérigo têm trava) */
 	static int unlockLevel(int power){
+		//o Elemental vai ganhando poderes; os mesmos poderes são livres para o Arqueiro
+		if (cls() == HeroClass.ELEMENTAL){
+			switch (power){
+				case 14: return 4;
+				case 26: return 6;
+				case 12: return 8;
+				case 25: return 11;
+				case 13: return 14;
+				default: return 1;
+			}
+		}
 		switch (power){
 			case 17: return 3;
 			case 19: return 5;
@@ -236,6 +252,8 @@ public class Fists extends Item {
 			case 22: now = "Dano: " + (lvl + 5 + s); break;
 			case 23: now = "Dano: o da arma +" + (5 + s) + " a +" + (10 + lvl + s); break;
 			case 24: now = "Cura: " + (10 + lvl*3); break;
+			case 25: now = "Dano: " + lo + " a " + hi + " em cada um"; break;
+			case 26: now = "Escudo: " + (10 + lvl*2); break;
 		}
 		String text = INFO[power] + (now == null ? "" : "\n\n" + now);
 		if (!unlocked(power)) text += "\n\nLibera no nível " + unlockLevel(power) + ".";
@@ -354,6 +372,23 @@ public class Fists extends Item {
 				ch.damage(hero.lvl + 5 + might(hero), this);
 				if (ch.isAlive()) Buff.prolong(ch, Paralysis.class, 3f);
 			}
+			finish(hero, power, 1f);
+		} else if (power == 25){
+			Camera.main.shake(4f, 0.5f);
+			Sample.INSTANCE.play(Assets.Sounds.LIGHTNING);
+			for (Char ch : Dungeon.level.mobs.toArray(new Char[0])){
+				if (ch.alignment != Char.Alignment.ENEMY || !Dungeon.level.heroFOV[ch.pos]) continue;
+				hero.sprite.parent.addToFront(new Lightning(hero.pos, ch.pos, null));
+				Fx.burst(ch.pos, 0xFFFF66, 14);
+				ch.damage(punch(hero), this);
+			}
+			finish(hero, power, 1f);
+		} else if (power == 26){
+			Buff.prolong(hero, HolyWard.class, 30f);
+			Buff.affect(hero, Barrier.class).setShield(10 + hero.lvl * 2);
+			Fx.ring(hero.pos, 0xBB9966, 1.5f);
+			Sample.INSTANCE.play(Assets.Sounds.ROCKS);
+			GLog.p("Sua pele endurece como pedra.");
 			finish(hero, power, 1f);
 		} else if (power == 4){
 			shockwave(hero);
