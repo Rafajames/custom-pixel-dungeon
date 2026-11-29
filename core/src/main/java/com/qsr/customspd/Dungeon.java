@@ -337,6 +337,8 @@ public class Dungeon {
 	public static long seedForDepth(int depth, String levelName){
 		int lookAhead = depth;
 		if (levelName.equals(String.valueOf(depth))) lookAhead += levelName.hashCode() % 100;
+		//andares extras repetem a profundidade: cada um precisa de mapa próprio
+		else lookAhead += 200 + (levelName.hashCode() & 0x7fffffff) % 5000;
 
 		Random.pushGenerator( seed );
 

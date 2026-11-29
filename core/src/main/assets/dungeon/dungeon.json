@@ -70,9 +70,9 @@
         "3"
       ],
       "exits": [
-        "5"
+        "4a"
       ],
-      "chasm": "5",
+      "chasm": "4a",
       "passage": "1",
       "bestiary": [
         "Gnoll",
@@ -89,7 +89,7 @@
       "type": "regular",
       "layout": "SewerBossLevel",
       "entrances": [
-        "4"
+        "4f"
       ],
       "exits": [
         "6"
@@ -180,9 +180,9 @@
         "8"
       ],
       "exits": [
-        "10"
+        "9a"
       ],
-      "chasm": "10",
+      "chasm": "9a",
       "passage": "6",
       "bestiary": [
         "Skeleton",
@@ -201,7 +201,7 @@
       "type": "regular",
       "layout": "PrisonBossLevel",
       "entrances": [
-        "9"
+        "9f"
       ],
       "exits": [
         "11"
@@ -294,9 +294,9 @@
         "13"
       ],
       "exits": [
-        "15"
+        "14a"
       ],
-      "chasm": "15",
+      "chasm": "14a",
       "passage": "11",
       "bestiary": [
         "Bat",
@@ -315,7 +315,7 @@
       "type": "regular",
       "layout": "CavesBossLevel",
       "entrances": [
-        "14"
+        "14f"
       ],
       "exits": [
         "16"
@@ -406,9 +406,9 @@
         "18"
       ],
       "exits": [
-        "20"
+        "19a"
       ],
-      "chasm": "20",
+      "chasm": "19a",
       "passage": "16",
       "bestiary": [
         "Elemental",
@@ -427,7 +427,7 @@
       "type": "regular",
       "layout": "CityBossLevel",
       "entrances": [
-        "19"
+        "19f"
       ],
       "exits": [
         "21"
@@ -514,9 +514,9 @@
         "23"
       ],
       "exits": [
-        "25"
+        "24a"
       ],
-      "chasm": "25",
+      "chasm": "24a",
       "passage": "21",
       "spawner_cooldown": 40,
       "bestiary": [
@@ -533,7 +533,7 @@
       "type": "regular",
       "layout": "HallsBossLevel",
       "entrances": [
-        "24"
+        "24k"
       ],
       "exits": [
         "26"
@@ -570,6 +570,813 @@
         "Scorpio",
         "Scorpio"
       ]
+    },
+    "4a": {
+      "depth": 4,
+      "type": "regular",
+      "layout": "SewerLevel",
+      "entrances": [
+        "4"
+      ],
+      "exits": [
+        "4b"
+      ],
+      "passage": "1",
+      "bestiary": [
+        "Crab",
+        "Crab",
+        "Slime",
+        "Slime",
+        "cockroach",
+        "novicescout",
+        "noob",
+        "blackmamba"
+      ],
+      "chasm": "4b"
+    },
+    "4b": {
+      "depth": 4,
+      "type": "regular",
+      "layout": "SewerLevel",
+      "entrances": [
+        "4a"
+      ],
+      "exits": [
+        "4c"
+      ],
+      "passage": "1",
+      "bestiary": [
+        "Crab",
+        "Crab",
+        "Slime",
+        "Slime",
+        "noob",
+        "blackmamba",
+        "undeadgnoll",
+        "fiddlercrab"
+      ],
+      "chasm": "4c"
+    },
+    "4c": {
+      "depth": 4,
+      "type": "regular",
+      "layout": "GardensLevel",
+      "entrances": [
+        "4b"
+      ],
+      "exits": [
+        "4d"
+      ],
+      "passage": "1",
+      "bestiary": [
+        "Crab",
+        "Crab",
+        "Slime",
+        "Slime",
+        "undeadgnoll",
+        "fiddlercrab",
+        "firefly",
+        "littledragon"
+      ],
+      "chasm": "4d"
+    },
+    "4d": {
+      "depth": 4,
+      "type": "regular",
+      "layout": "SpiderNestLevel",
+      "entrances": [
+        "4c"
+      ],
+      "exits": [
+        "4e"
+      ],
+      "passage": "1",
+      "bestiary": [
+        "Crab",
+        "Crab",
+        "Slime",
+        "Slime",
+        "firefly",
+        "littledragon",
+        "cockroach",
+        "novicescout"
+      ],
+      "chasm": "4e"
+    },
+    "4e": {
+      "depth": 4,
+      "type": "regular",
+      "layout": "LostTombLevel",
+      "entrances": [
+        "4d"
+      ],
+      "exits": [
+        "4f"
+      ],
+      "passage": "1",
+      "bestiary": [
+        "Crab",
+        "Crab",
+        "Slime",
+        "Slime",
+        "cockroach",
+        "novicescout",
+        "noob",
+        "blackmamba"
+      ],
+      "chasm": "4f"
+    },
+    "4f": {
+      "depth": 4,
+      "type": "regular",
+      "layout": "SkyAlchemyGreenhouseLevel",
+      "entrances": [
+        "4e"
+      ],
+      "exits": [
+        "5"
+      ],
+      "passage": "1",
+      "bestiary": [
+        "Crab",
+        "Crab",
+        "Slime",
+        "Slime",
+        "noob",
+        "blackmamba",
+        "undeadgnoll",
+        "fiddlercrab"
+      ],
+      "chasm": "5"
+    },
+    "9a": {
+      "depth": 9,
+      "type": "regular",
+      "layout": "PrisonLevel",
+      "entrances": [
+        "9"
+      ],
+      "exits": [
+        "9b"
+      ],
+      "passage": "6",
+      "bestiary": [
+        "Guard",
+        "Guard",
+        "Necromancer",
+        "Necromancer",
+        "paul",
+        "tengucopymobile",
+        "hauntedcorpse",
+        "ghostlyguard"
+      ],
+      "chasm": "9b"
+    },
+    "9b": {
+      "depth": 9,
+      "type": "regular",
+      "layout": "PrisonLevel",
+      "entrances": [
+        "9a"
+      ],
+      "exits": [
+        "9c"
+      ],
+      "passage": "6",
+      "bestiary": [
+        "Guard",
+        "Guard",
+        "Necromancer",
+        "Necromancer",
+        "hauntedcorpse",
+        "ghostlyguard",
+        "dm101",
+        "master"
+      ],
+      "chasm": "9c"
+    },
+    "9c": {
+      "depth": 9,
+      "type": "regular",
+      "layout": "NecropolisLevel",
+      "entrances": [
+        "9b"
+      ],
+      "exits": [
+        "9d"
+      ],
+      "passage": "6",
+      "bestiary": [
+        "Guard",
+        "Guard",
+        "Necromancer",
+        "Necromancer",
+        "dm101",
+        "master",
+        "paul",
+        "tengucopymobile"
+      ],
+      "chasm": "9d"
+    },
+    "9d": {
+      "depth": 9,
+      "type": "regular",
+      "layout": "ColdhouseLevel",
+      "entrances": [
+        "9c"
+      ],
+      "exits": [
+        "9e"
+      ],
+      "passage": "6",
+      "bestiary": [
+        "Guard",
+        "Guard",
+        "Necromancer",
+        "Necromancer",
+        "paul",
+        "tengucopymobile",
+        "hauntedcorpse",
+        "ghostlyguard"
+      ],
+      "chasm": "9e"
+    },
+    "9e": {
+      "depth": 9,
+      "type": "regular",
+      "layout": "PalePalaceLevel",
+      "entrances": [
+        "9d"
+      ],
+      "exits": [
+        "9f"
+      ],
+      "passage": "6",
+      "bestiary": [
+        "Guard",
+        "Guard",
+        "Necromancer",
+        "Necromancer",
+        "hauntedcorpse",
+        "ghostlyguard",
+        "dm101",
+        "master"
+      ],
+      "chasm": "9f"
+    },
+    "9f": {
+      "depth": 9,
+      "type": "regular",
+      "layout": "ChineseHallLevel",
+      "entrances": [
+        "9e"
+      ],
+      "exits": [
+        "10"
+      ],
+      "passage": "6",
+      "bestiary": [
+        "Guard",
+        "Guard",
+        "Necromancer",
+        "Necromancer",
+        "dm101",
+        "master",
+        "paul",
+        "tengucopymobile"
+      ],
+      "chasm": "10"
+    },
+    "14a": {
+      "depth": 14,
+      "type": "regular",
+      "layout": "CavesLevel",
+      "entrances": [
+        "14"
+      ],
+      "exits": [
+        "14b"
+      ],
+      "passage": "11",
+      "bestiary": [
+        "Spinner",
+        "Spinner",
+        "DM200",
+        "DM200",
+        "goblin",
+        "popeteer",
+        "turret",
+        "vampire"
+      ],
+      "chasm": "14b"
+    },
+    "14b": {
+      "depth": 14,
+      "type": "regular",
+      "layout": "CavesLevel",
+      "entrances": [
+        "14a"
+      ],
+      "exits": [
+        "14c"
+      ],
+      "passage": "11",
+      "bestiary": [
+        "Spinner",
+        "Spinner",
+        "DM200",
+        "DM200",
+        "turret",
+        "vampire",
+        "huntergnoll",
+        "tarantula"
+      ],
+      "chasm": "14c"
+    },
+    "14c": {
+      "depth": 14,
+      "type": "regular",
+      "layout": "IceCavesLevel",
+      "entrances": [
+        "14b"
+      ],
+      "exits": [
+        "14d"
+      ],
+      "passage": "11",
+      "bestiary": [
+        "Spinner",
+        "Spinner",
+        "DM200",
+        "DM200",
+        "huntergnoll",
+        "tarantula",
+        "lizardman",
+        "werebat"
+      ],
+      "chasm": "14d"
+    },
+    "14d": {
+      "depth": 14,
+      "type": "regular",
+      "layout": "ForgeLevel",
+      "entrances": [
+        "14c"
+      ],
+      "exits": [
+        "14e"
+      ],
+      "passage": "11",
+      "bestiary": [
+        "Spinner",
+        "Spinner",
+        "DM200",
+        "DM200",
+        "lizardman",
+        "werebat",
+        "goblin",
+        "popeteer"
+      ],
+      "chasm": "14e"
+    },
+    "14e": {
+      "depth": 14,
+      "type": "regular",
+      "layout": "DragonCaveLevel",
+      "entrances": [
+        "14d"
+      ],
+      "exits": [
+        "14f"
+      ],
+      "passage": "11",
+      "bestiary": [
+        "Spinner",
+        "Spinner",
+        "DM200",
+        "DM200",
+        "goblin",
+        "popeteer",
+        "turret",
+        "vampire"
+      ],
+      "chasm": "14f"
+    },
+    "14f": {
+      "depth": 14,
+      "type": "regular",
+      "layout": "TowerCoreGearworksLevel",
+      "entrances": [
+        "14e"
+      ],
+      "exits": [
+        "15"
+      ],
+      "passage": "11",
+      "bestiary": [
+        "Spinner",
+        "Spinner",
+        "DM200",
+        "DM200",
+        "turret",
+        "vampire",
+        "huntergnoll",
+        "tarantula"
+      ],
+      "chasm": "15"
+    },
+    "19a": {
+      "depth": 19,
+      "type": "regular",
+      "layout": "CityLevel",
+      "entrances": [
+        "19"
+      ],
+      "exits": [
+        "19b"
+      ],
+      "passage": "16",
+      "bestiary": [
+        "Monk",
+        "Golem",
+        "Golem",
+        "Golem",
+        "armordwarf",
+        "armordwarf2",
+        "taur",
+        "olddwarf"
+      ],
+      "chasm": "19b"
+    },
+    "19b": {
+      "depth": 19,
+      "type": "regular",
+      "layout": "CityLevel",
+      "entrances": [
+        "19a"
+      ],
+      "exits": [
+        "19c"
+      ],
+      "passage": "16",
+      "bestiary": [
+        "Monk",
+        "Golem",
+        "Golem",
+        "Golem",
+        "taur",
+        "olddwarf",
+        "multielemental",
+        "masterwarlock"
+      ],
+      "chasm": "19c"
+    },
+    "19c": {
+      "depth": 19,
+      "type": "regular",
+      "layout": "CitadelLevel",
+      "entrances": [
+        "19b"
+      ],
+      "exits": [
+        "19d"
+      ],
+      "passage": "16",
+      "bestiary": [
+        "Monk",
+        "Golem",
+        "Golem",
+        "Golem",
+        "multielemental",
+        "masterwarlock",
+        "pukhrajguard",
+        "armordwarf"
+      ],
+      "chasm": "19d"
+    },
+    "19d": {
+      "depth": 19,
+      "type": "regular",
+      "layout": "AncientCityLevel",
+      "entrances": [
+        "19c"
+      ],
+      "exits": [
+        "19e"
+      ],
+      "passage": "16",
+      "bestiary": [
+        "Monk",
+        "Golem",
+        "Golem",
+        "Golem",
+        "pukhrajguard",
+        "armordwarf",
+        "armordwarf2",
+        "taur"
+      ],
+      "chasm": "19e"
+    },
+    "19e": {
+      "depth": 19,
+      "type": "regular",
+      "layout": "AstralLibraryLevel",
+      "entrances": [
+        "19d"
+      ],
+      "exits": [
+        "19f"
+      ],
+      "passage": "16",
+      "bestiary": [
+        "Monk",
+        "Golem",
+        "Golem",
+        "Golem",
+        "armordwarf2",
+        "taur",
+        "olddwarf",
+        "multielemental"
+      ],
+      "chasm": "19f"
+    },
+    "19f": {
+      "depth": 19,
+      "type": "regular",
+      "layout": "GothicCastleLevel",
+      "entrances": [
+        "19e"
+      ],
+      "exits": [
+        "20"
+      ],
+      "passage": "16",
+      "bestiary": [
+        "Monk",
+        "Golem",
+        "Golem",
+        "Golem",
+        "olddwarf",
+        "multielemental",
+        "masterwarlock",
+        "pukhrajguard"
+      ],
+      "chasm": "20"
+    },
+    "24a": {
+      "depth": 24,
+      "type": "regular",
+      "layout": "HallsLevel",
+      "entrances": [
+        "24"
+      ],
+      "exits": [
+        "24b"
+      ],
+      "passage": "21",
+      "bestiary": [
+        "Eye",
+        "Scorpio",
+        "Scorpio",
+        "Scorpio",
+        "unknown",
+        "whiteeye",
+        "tentacle",
+        "darkmimic"
+      ],
+      "chasm": "24b",
+      "spawner_cooldown": 40
+    },
+    "24b": {
+      "depth": 24,
+      "type": "regular",
+      "layout": "HallsLevel",
+      "entrances": [
+        "24a"
+      ],
+      "exits": [
+        "24c"
+      ],
+      "passage": "21",
+      "bestiary": [
+        "Eye",
+        "Scorpio",
+        "Scorpio",
+        "Scorpio",
+        "tentacle",
+        "darkmimic",
+        "fdragon",
+        "unknown"
+      ],
+      "chasm": "24c",
+      "spawner_cooldown": 40
+    },
+    "24c": {
+      "depth": 24,
+      "type": "regular",
+      "layout": "VoidLevel",
+      "entrances": [
+        "24b"
+      ],
+      "exits": [
+        "24d"
+      ],
+      "passage": "21",
+      "bestiary": [
+        "Eye",
+        "Scorpio",
+        "Scorpio",
+        "Scorpio",
+        "fdragon",
+        "unknown",
+        "whiteeye",
+        "tentacle"
+      ],
+      "chasm": "24d",
+      "spawner_cooldown": 40
+    },
+    "24d": {
+      "depth": 24,
+      "type": "regular",
+      "layout": "HollowLevel",
+      "entrances": [
+        "24c"
+      ],
+      "exits": [
+        "24e"
+      ],
+      "passage": "21",
+      "bestiary": [
+        "Eye",
+        "Scorpio",
+        "Scorpio",
+        "Scorpio",
+        "whiteeye",
+        "tentacle",
+        "darkmimic",
+        "fdragon"
+      ],
+      "chasm": "24e",
+      "spawner_cooldown": 40
+    },
+    "24e": {
+      "depth": 24,
+      "type": "regular",
+      "layout": "FrostArchiveLevel",
+      "entrances": [
+        "24d"
+      ],
+      "exits": [
+        "24f"
+      ],
+      "passage": "21",
+      "bestiary": [
+        "Eye",
+        "Scorpio",
+        "Scorpio",
+        "Scorpio",
+        "darkmimic",
+        "fdragon",
+        "unknown",
+        "whiteeye"
+      ],
+      "chasm": "24f",
+      "spawner_cooldown": 40
+    },
+    "24f": {
+      "depth": 24,
+      "type": "regular",
+      "layout": "LabsLevel",
+      "entrances": [
+        "24e"
+      ],
+      "exits": [
+        "24g"
+      ],
+      "passage": "21",
+      "bestiary": [
+        "soldier",
+        "soldier",
+        "soldier",
+        "researcher"
+      ],
+      "chasm": "24g",
+      "spawner_cooldown": 40
+    },
+    "24g": {
+      "depth": 24,
+      "type": "regular",
+      "layout": "LabsLevel",
+      "entrances": [
+        "24f"
+      ],
+      "exits": [
+        "24h"
+      ],
+      "passage": "21",
+      "bestiary": [
+        "soldier",
+        "soldier",
+        "researcher",
+        "researcher",
+        "suppression"
+      ],
+      "chasm": "24h",
+      "spawner_cooldown": 40
+    },
+    "24h": {
+      "depth": 24,
+      "type": "regular",
+      "layout": "LabsLevel",
+      "entrances": [
+        "24g"
+      ],
+      "exits": [
+        "24i"
+      ],
+      "passage": "21",
+      "bestiary": [
+        "soldier",
+        "soldier",
+        "researcher",
+        "suppression",
+        "tank",
+        "medic"
+      ],
+      "chasm": "24i",
+      "spawner_cooldown": 40
+    },
+    "24i": {
+      "depth": 24,
+      "type": "regular",
+      "layout": "LabsLevel",
+      "entrances": [
+        "24h"
+      ],
+      "exits": [
+        "24j"
+      ],
+      "passage": "21",
+      "bestiary": [
+        "soldier",
+        "researcher",
+        "researcher",
+        "suppression",
+        "suppression",
+        "tank",
+        "medic",
+        "medic"
+      ],
+      "chasm": "24j",
+      "spawner_cooldown": 40
+    },
+    "24j": {
+      "depth": 24,
+      "type": "regular",
+      "layout": "LabsLevel",
+      "entrances": [
+        "24i"
+      ],
+      "exits": [
+        "24k"
+      ],
+      "passage": "21",
+      "bestiary": [
+        "soldier",
+        "researcher",
+        "researcher",
+        "suppression",
+        "suppression",
+        "tank",
+        "medic",
+        "medic"
+      ],
+      "chasm": "24k",
+      "spawner_cooldown": 40
+    },
+    "24k": {
+      "depth": 24,
+      "type": "regular",
+      "layout": "LabsLevel",
+      "entrances": [
+        "24j"
+      ],
+      "exits": [
+        "25"
+      ],
+      "passage": "21",
+      "bestiary": [
+        "soldier",
+        "researcher",
+        "researcher",
+        "suppression",
+        "suppression",
+        "tank",
+        "medic",
+        "medic"
+      ],
+      "chasm": "25",
+      "spawner_cooldown": 40
     }
   },
   "rat_king_level": "5",
@@ -663,6 +1470,51 @@
         "23",
         "24"
       ]
+    },
+    {
+      "quantity": 1,
+      "levels": [
+        "4a",
+        "4b",
+        "4c",
+        "4d"
+      ]
+    },
+    {
+      "quantity": 1,
+      "levels": [
+        "9a",
+        "9b",
+        "9c",
+        "9d"
+      ]
+    },
+    {
+      "quantity": 1,
+      "levels": [
+        "14a",
+        "14b",
+        "14c",
+        "14d"
+      ]
+    },
+    {
+      "quantity": 1,
+      "levels": [
+        "19a",
+        "19b",
+        "19c",
+        "19d"
+      ]
+    },
+    {
+      "quantity": 1,
+      "levels": [
+        "24a",
+        "24b",
+        "24c",
+        "24d"
+      ]
     }
   ],
   "sou_distribution": [
@@ -710,6 +1562,66 @@
         "23",
         "24"
       ]
+    },
+    {
+      "quantity": 2,
+      "levels": [
+        "4a",
+        "4b",
+        "4c",
+        "4d",
+        "4e",
+        "4f"
+      ]
+    },
+    {
+      "quantity": 2,
+      "levels": [
+        "9a",
+        "9b",
+        "9c",
+        "9d",
+        "9e",
+        "9f"
+      ]
+    },
+    {
+      "quantity": 2,
+      "levels": [
+        "14a",
+        "14b",
+        "14c",
+        "14d",
+        "14e",
+        "14f"
+      ]
+    },
+    {
+      "quantity": 2,
+      "levels": [
+        "19a",
+        "19b",
+        "19c",
+        "19d",
+        "19e",
+        "19f"
+      ]
+    },
+    {
+      "quantity": 2,
+      "levels": [
+        "24a",
+        "24b",
+        "24c",
+        "24d",
+        "24e",
+        "24f",
+        "24g",
+        "24h",
+        "24i",
+        "24j",
+        "24k"
+      ]
     }
   ],
   "as_distribution": [
@@ -756,6 +1668,66 @@
         "22",
         "23",
         "24"
+      ]
+    },
+    {
+      "quantity": 1,
+      "levels": [
+        "4a",
+        "4b",
+        "4c",
+        "4d",
+        "4e",
+        "4f"
+      ]
+    },
+    {
+      "quantity": 1,
+      "levels": [
+        "9a",
+        "9b",
+        "9c",
+        "9d",
+        "9e",
+        "9f"
+      ]
+    },
+    {
+      "quantity": 1,
+      "levels": [
+        "14a",
+        "14b",
+        "14c",
+        "14d",
+        "14e",
+        "14f"
+      ]
+    },
+    {
+      "quantity": 1,
+      "levels": [
+        "19a",
+        "19b",
+        "19c",
+        "19d",
+        "19e",
+        "19f"
+      ]
+    },
+    {
+      "quantity": 1,
+      "levels": [
+        "24a",
+        "24b",
+        "24c",
+        "24d",
+        "24e",
+        "24f",
+        "24g",
+        "24h",
+        "24i",
+        "24j",
+        "24k"
       ]
     }
   ]

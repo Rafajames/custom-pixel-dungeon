@@ -1,0 +1,55 @@
+{
+ "animation": {
+  "texture": "mobs/researcher.png",
+  "width": 12,
+  "height": 15,
+  "idle_fps": 2,
+  "idle_frames": [
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   1,
+   1
+  ],
+  "run_fps": 15,
+  "run_frames": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "attack_fps": 15,
+  "attack_frames": [
+   8,
+   9,
+   10,
+   0
+  ],
+  "die_fps": 20,
+  "die_frames": [
+   11,
+   12,
+   13,
+   14,
+   15,
+   14
+  ]
+ },
+ "hp": 100,
+ "exp": 14,
+ "max_lvl": 30,
+ "speed": 1,
+ "accuracy": 42,
+ "evasion": 25,
+ "min_damage": 24,
+ "max_damage": 38,
+ "min_armor": 0,
+ "max_armor": 10,
+ "ranged": true,
+ "alignment": "enemy"
+}
