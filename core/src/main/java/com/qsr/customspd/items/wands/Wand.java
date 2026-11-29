@@ -356,11 +356,6 @@ public abstract class Wand extends Item {
 		return lvl;
 	}
 
-	@Override
-	public com.qsr.customspd.sprites.ItemSprite.Glowing glowing() {
-		return com.qsr.customspd.james.Rarity.glow(this);
-	}
-
 	public void updateLevel() {
 		maxCharges = Math.min( initialCharges() + level(), 10 ) + evolution + rarity;
 		curCharges = Math.min( curCharges, maxCharges );
@@ -472,7 +467,7 @@ public abstract class Wand extends Item {
 
 	@Override
 	public ItemSprite.Glowing glowing() {
-		if (resinBonus == 0) return null;
+		if (resinBonus == 0) return com.qsr.customspd.james.Rarity.glow(this);
 
 		return new ItemSprite.Glowing(0xFFFFFF, 1f/(float)resinBonus);
 	}
