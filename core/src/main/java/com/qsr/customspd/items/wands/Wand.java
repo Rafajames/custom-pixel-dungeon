@@ -356,8 +356,13 @@ public abstract class Wand extends Item {
 		return lvl;
 	}
 
+	@Override
+	public com.qsr.customspd.sprites.ItemSprite.Glowing glowing() {
+		return com.qsr.customspd.james.Rarity.glow(this);
+	}
+
 	public void updateLevel() {
-		maxCharges = Math.min( initialCharges() + level(), 10 ) + evolution;
+		maxCharges = Math.min( initialCharges() + level(), 10 ) + evolution + rarity;
 		curCharges = Math.min( curCharges, maxCharges );
 	}
 	
@@ -405,7 +410,8 @@ public abstract class Wand extends Item {
 			}
 		}
 		
-		if (!com.qsr.customspd.james.Cheats.charges() && !com.qsr.customspd.james.Evolution.refund(this)) {
+		if (!com.qsr.customspd.james.Cheats.charges() && !com.qsr.customspd.james.Evolution.refund(this)
+				&& !com.qsr.customspd.james.Rarity.proc(this)) {
 			curCharges -= cursed ? 1 : chargesPerCast();
 		}
 
@@ -440,6 +446,9 @@ public abstract class Wand extends Item {
 	
 	@Override
 	public Item random() {
+		rarity = com.qsr.customspd.james.Rarity.roll();
+		curCharges += rarity;
+
 		//+0: 66.67% (2/3)
 		//+1: 26.67% (4/15)
 		//+2: 6.67%  (1/15)

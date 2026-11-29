@@ -1,0 +1,5 @@
+# Créditos (GPL-3.0)
+
+- Cenários extras: Onyx's Pixel Dungeon (Onyx Rothman), https://github.com/OnyxRo/onyx-pixel-dungeon, que os trouxe de Combusted, Devoted, Magic Ling e Transformation Pixel Dungeon.
+- Laboratórios (arte e inimigos): Re-ARranged Pixel Dungeon (Hoto-Mocha), https://github.com/Hoto-Mocha/Re-ARranged-Pixel-Dungeon
+- Inimigos: More Mobs (harakat), Exotic Dungeon (Dark-Shadow), Little Dragons! (Hkaos).

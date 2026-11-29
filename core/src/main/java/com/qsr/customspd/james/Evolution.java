@@ -21,15 +21,15 @@ import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.Random;
 
 /**
- * Evolução: juntar duas peças iguais na bancada. Estágios: 1 Refinada (+15%), 2 Superior (+30% e um poder),
- * 3 Lendária (+50%, poder mais forte e nome novo). Cada estágio também soma um nível.
+ * Evolução: juntar duas peças iguais na bancada. Estágios: 1 +I (+15%), 2 +II (+30% e um poder),
+ * 3 +III (+50%, poder mais forte e nome novo). Cada estágio também soma um nível.
  */
 public class Evolution {
 
 	public static final int MAX = 3;
 	private static final float[] BONUS = {0f, 0.15f, 0.30f, 0.50f};
 	private static final int[] FRAGMENTS = {0, 0, 10, 20};
-	private static final String[] STAGES = {"", "Refinada", "Superior", "Lendária"};
+	private static final String[] STAGES = {"", "+I", "+II", "+III"};
 
 	private enum Family { SWORD, SPEAR, HEAVY, DAGGER, FIST, SCYTHE }
 

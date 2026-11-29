@@ -91,6 +91,8 @@ public class Item implements Bundlable {
 	public boolean unique = false;
 	/** estágio da evolução feita na bancada (0 a 3) */
 	public int evolution = 0;
+	/** raridade de cajados e arcos (ver james.Rarity) */
+	public int rarity = 0;
 
 	// These items are preserved even if the hero's inventory is lost via unblessed ankh
 	public boolean keptThoughLostInvent = false;
@@ -457,7 +459,7 @@ public class Item implements Bundlable {
 
 	public String title() {
 
-		String name = com.qsr.customspd.james.Evolution.title(this, name());
+		String name = com.qsr.customspd.james.Rarity.title(this, com.qsr.customspd.james.Evolution.title(this, name()));
 
 		if (visiblyUpgraded() != 0)
 			name = Messages.format( TXT_TO_STRING_LVL, name, visiblyUpgraded()  );
@@ -548,6 +550,7 @@ public class Item implements Bundlable {
 		bundle.put( QUANTITY, quantity );
 		bundle.put( LEVEL, level );
 		bundle.put( "james_evolution", evolution );
+		bundle.put( "james_rarity", rarity );
 		bundle.put( LEVEL_KNOWN, levelKnown );
 		bundle.put( CURSED, cursed );
 		bundle.put( CURSED_KNOWN, cursedKnown );
@@ -561,6 +564,7 @@ public class Item implements Bundlable {
 	public void restoreFromBundle( Bundle bundle ) {
 		quantity	= bundle.getInt( QUANTITY );
 		evolution	= bundle.getInt( "james_evolution" );
+		rarity		= bundle.getInt( "james_rarity" );
 		levelKnown	= bundle.getBoolean( LEVEL_KNOWN );
 		cursedKnown	= bundle.getBoolean( CURSED_KNOWN );
 		
