@@ -29,6 +29,15 @@ public class Arrows {
 		@Override public int min(int lvl) { return 4 + lvl; }
 		@Override public int max(int lvl) { return 12 + 3*lvl; }
 		@Override public float durabilityPerUse() { return 0; }
+
+		/** efeito da flecha, usado pelo item e pelo arco */
+		void effect(Char attacker, Char defender, int damage) {}
+
+		@Override
+		public int proc(Char attacker, Char defender, int damage) {
+			effect(attacker, defender, damage);
+			return super.proc(attacker, defender, damage);
+		}
 	}
 
 	public static class Explosive extends Base {
@@ -38,7 +47,7 @@ public class Arrows {
 		int color()    { return 0xFF6600; }
 
 		@Override
-		public int proc(Char attacker, Char defender, int damage) {
+		void effect(Char attacker, Char defender, int damage) {
 			Fx.burst(defender.pos, 0xFF7722, 40);
 			Fx.ring(defender.pos, 0xFFCC33, 1.6f);
 			Camera.main.shake(4f, 0.3f);
@@ -46,7 +55,6 @@ public class Arrows {
 			for (Char ch : Hit.enemiesNear(defender.pos, 1)){
 				if (ch != defender) ch.damage(damage, this);
 			}
-			return super.proc(attacker, defender, damage);
 		}
 	}
 
@@ -57,7 +65,7 @@ public class Arrows {
 		int color()    { return 0xDDDDDD; }
 
 		@Override
-		public int proc(Char attacker, Char defender, int damage) {
+		void effect(Char attacker, Char defender, int damage) {
 			Ballistica line = new Ballistica(attacker.pos, defender.pos, Ballistica.STOP_SOLID);
 			for (int cell : line.path){
 				Char ch = Actor.findChar(cell);
@@ -66,7 +74,6 @@ public class Arrows {
 					ch.damage(damage, this);
 				}
 			}
-			return super.proc(attacker, defender, damage);
 		}
 	}
 
@@ -77,7 +84,7 @@ public class Arrows {
 		int color()    { return 0x33FF99; }
 
 		@Override
-		public int proc(Char attacker, Char defender, int damage) {
+		void effect(Char attacker, Char defender, int damage) {
 			int hits = 0;
 			for (Char ch : Hit.enemiesNear(defender.pos, 3)){
 				if (ch == defender || !Dungeon.level.heroFOV[ch.pos]) continue;
@@ -85,7 +92,6 @@ public class Arrows {
 				ch.damage(damage, this);
 				if (++hits == 2) break;
 			}
-			return super.proc(attacker, defender, damage);
 		}
 	}
 
@@ -101,9 +107,31 @@ public class Arrows {
 		}
 
 		@Override
-		public int proc(Char attacker, Char defender, int damage) {
+		void effect(Char attacker, Char defender, int damage) {
 			Fx.vortex(defender.pos, 0xFF66DD, 1f);
-			return super.proc(attacker, defender, damage);
 		}
+	}
+
+	/** tipos de flecha que o arco do Arqueiro dispara; 0 = comum */
+	public static final String[] BOW_TYPES = {"Comum", "Explosiva", "Perfurante", "Tripla", "Teleguiada"};
+
+	private static Base make(int type) {
+		switch (type) {
+			case 1:  return new Explosive();
+			case 2:  return new Piercing();
+			case 3:  return new Triple();
+			case 4:  return new Homing();
+			default: return null;
+		}
+	}
+
+	public static void fromBow(int type, Char attacker, Char defender, int damage) {
+		Base arrow = make(type);
+		if (arrow != null) arrow.effect(attacker, defender, damage);
+	}
+
+	public static com.qsr.customspd.assets.Asset bowImage(int type) {
+		Base arrow = make(type);
+		return arrow == null ? GeneralAsset.SPIRIT_ARROW : arrow.image();
 	}
 }

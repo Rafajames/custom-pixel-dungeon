@@ -53,7 +53,8 @@ public class Fists extends Item {
 			"Raio de Sol", "Purificar", "Resplendor", "Golpe Divino", "Imposição das Mãos",
 			"Tempestade", "Pele de Pedra",
 			"Erguer Mortos", "Dreno", "Explosão de Ossos", "Maldição",
-			"Tiro Perfurante", "Forma Fantasma", "Pacto de Sangue", "Ceifa"};
+			"Tiro Perfurante", "Forma Fantasma", "Pacto de Sangue", "Ceifa",
+			"Flecha de Gelo", "Chuva de Flechas", "Flecha do Dragão"};
 	static final String[] INFO = {
 			"Soco em chamas num inimigo ao lado: dano dobrado e fogo.", "Cinco golpes seguidos num inimigo ao lado.",
 			"Raio que atinge o alvo e os inimigos próximos.", "Joga o inimigo ao lado para longe e paralisa.",
@@ -71,13 +72,16 @@ public class Fists extends Item {
 			"Ergue um esqueleto para lutar por você.", "Rouba a vida de um inimigo à vista. O dano cresce com sua arma.",
 			"Um servo explode e fere todos em volta dele.", "O inimigo e quem está ao lado causam menos dano e sofrem mais.",
 			"Flecha que atravessa tudo no caminho.", "Fica invisível e ganha um escudo.",
-			"Cura você, fortalece os aliados e abençoa sua arma.", "Ceifa todos os inimigos à vista e devolve vida."};
+			"Cura você, fortalece os aliados e abençoa sua arma.", "Ceifa todos os inimigos à vista e devolve vida.",
+			"Flecha que congela o inimigo à distância.", "Flechas caem numa área à sua escolha.",
+			"Disparo em linha, enorme e em chamas."};
 	private static final int[] COSTS = {20, 30, 30, 25, 40, 30, 60, 50, 70, 40, 80, 25,
 			50, 45, 40,
 			15, 30, 20, 20, 25, 25, 30, 45, 30, 35,
 			60, 30,
 			35, 25, 40, 30,
-			35, 40, 40, 60};
+			35, 40, 40, 60,
+			30, 45, 60};
 
 	private int energy = 100;
 
@@ -85,7 +89,7 @@ public class Fists extends Item {
 	public static int[] powersOf(HeroClass cls){
 		switch (cls){
 			case FIGHTER:   return new int[]{0, 1, 3, 6, 8};
-			case ARCHER:    return new int[]{31, 14, 13, 12};
+			case ARCHER:    return new int[]{31, 35, 36, 37};
 			case SPECTRAL:  return new int[]{5, 7, 11, 32};
 			case SUMMONER:  return new int[]{9, 4, 10, 33};
 			case ELEMENTAL: return new int[]{0, 2, 11, 14, 26, 12, 25, 13};
@@ -109,6 +113,9 @@ public class Fists extends Item {
 		if (power == 28) return GeneralAsset.JAMES_POWER_28;
 		if (power == 29) return GeneralAsset.JAMES_POWER_29;
 		if (power == 30) return GeneralAsset.JAMES_POWER_30;
+		if (power == 35) return GeneralAsset.JAMES_POWER_35;
+		if (power == 36) return GeneralAsset.JAMES_POWER_36;
+		if (power == 37) return GeneralAsset.JAMES_POWER_37;
 		if (power == 31) return GeneralAsset.JAMES_POWER_31;
 		if (power == 32) return GeneralAsset.JAMES_POWER_32;
 		if (power == 33) return GeneralAsset.JAMES_POWER_33;
@@ -269,7 +276,7 @@ public class Fists extends Item {
 		int[][] tiers;
 		switch (cls){
 			case FIGHTER:     tiers = new int[][]{{0, 1}, {3}, {6}, {8}}; break;
-			case ARCHER:      tiers = new int[][]{{31}, {14}, {13}, {12}}; break;
+			case ARCHER:      tiers = new int[][]{{31}, {35}, {36}, {37}}; break;
 			case SPECTRAL:    tiers = new int[][]{{5}, {7}, {11}, {32}}; break;
 			case SUMMONER:    tiers = new int[][]{{9}, {4}, {10}, {33}}; break;
 			case NECROMANCER: tiers = new int[][]{{27, 28}, {30}, {29}, {34}}; break;
@@ -315,6 +322,9 @@ public class Fists extends Item {
 			case 24: now = "Cura: " + (10 + lvl*3); break;
 			case 25: now = "Dano: " + lo + " a " + hi + " em cada um"; break;
 			case 26: now = "Escudo: " + (10 + lvl*2); break;
+			case 35: now = "Dano: " + lo*3/2 + " a " + hi*3/2; break;
+			case 36: now = "Dano: " + lo*3/2 + " a " + hi*3/2 + " em cada um"; break;
+			case 37: now = "Dano: " + lo*4 + " a " + hi*4; break;
 			case 31: now = "Dano: " + lo*2 + " a " + hi*2; break;
 			case 32: now = "Escudo: " + (10 + lvl*2); break;
 			case 33: now = "Cura: " + (10 + lvl*2); break;
@@ -341,7 +351,7 @@ public class Fists extends Item {
 	static boolean aims(int power){
 		switch (power){
 			case 0: case 1: case 2: case 3: case 5: case 6: case 7: case 11: case 12: case 13:
-			case 15: case 20: case 23: case 28: case 30: case 31: return true;
+			case 15: case 20: case 23: case 28: case 30: case 31: case 35: case 36: case 37: return true;
 			default: return false;
 		}
 	}
@@ -548,6 +558,37 @@ public class Fists extends Item {
 			GLog.w("Escolha um alvo que você esteja vendo.");
 			return;
 		}
+		if (power == 36){
+			hero.sprite.zap(cell);
+			Sample.INSTANCE.play(Assets.Sounds.ATK_SPIRITBOW);
+			Camera.main.shake(3f, 0.4f);
+			for (int n : PathFinder.NEIGHBOURS9){
+				if (!Dungeon.level.solid[cell + n]) Fx.slash(cell + n, 0xDDCC88);
+			}
+			for (Char ch : Hit.enemiesNear(cell, 2)){
+				ch.damage(punch(hero) * 3 / 2, this);
+			}
+			finish(hero, power, 1f);
+			return;
+		}
+		if (power == 37){
+			hero.sprite.zap(cell);
+			Sample.INSTANCE.play(Assets.Sounds.BLAST);
+			Camera.main.shake(5f, 0.5f);
+			HashSet<Char> hit = new HashSet<>();
+			for (int c : new Ballistica(hero.pos, cell, Ballistica.STOP_SOLID).path){
+				if (c == hero.pos) continue;
+				if (Dungeon.level.solid[c]) break;
+				Fx.burst(c, 0xFF6600, 12);
+				hit.addAll(Hit.enemiesNear(c, 1));
+			}
+			for (Char ch : hit){
+				ch.damage(punch(hero) * 4, this);
+				if (ch.isAlive()) Buff.affect(ch, Burning.class).reignite(ch);
+			}
+			finish(hero, power, 2f);
+			return;
+		}
 		if (power == 6 || power == 7 || power == 31){
 			hero.sprite.zap(cell);
 			if (power == 6) beam(hero, cell);
@@ -559,6 +600,15 @@ public class Fists extends Item {
 		Char target = Actor.findChar(cell);
 		if (target == null || target.alignment != Char.Alignment.ENEMY){
 			GLog.w("Escolha um inimigo.");
+			return;
+		}
+		if (power == 35){
+			hero.sprite.zap(target.pos);
+			Sample.INSTANCE.play(Assets.Sounds.SHATTER);
+			Fx.burst(target.pos, 0xCCF4FF, 30);
+			target.damage(punch(hero) * 3 / 2, this);
+			if (target.isAlive()) Buff.affect(target, Frost.class, 6f);
+			finish(hero, power, 1f);
 			return;
 		}
 		if (power == 28){

@@ -136,3 +136,11 @@ sheet = Image.new('RGBA', (8 * 160, 2 * 160), (52, 54, 62, 255))
 for i, n in enumerate(names):
     sheet.alpha_composite(Image.open(D + f'james_{n}.png').resize((144, 144), Image.NEAREST), ((i % 8) * 160 + 8, (i // 8) * 160 + 8))
 sheet.save('/home/claude/previa_itens.png')
+
+# adaga de caça
+im, d = new()
+d.polygon([(13, 2), (7, 5), (5, 8), (8, 11), (11, 8)], fill=STEEL)
+d.line((12, 3, 7, 8), fill=WHITE)
+d.line((3, 8, 8, 13), fill=GOLD, width=1)
+d.line((5, 11, 2, 14), fill=BROWN, width=2)
+save('hunter_dagger', im)

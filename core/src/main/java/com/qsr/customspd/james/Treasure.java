@@ -150,7 +150,7 @@ public abstract class Treasure extends Artifact {
 	public static class Quiver extends Treasure {
 		{ image = GeneralAsset.JAMES_QUIVER; }
 		String label() { return "Aljava Encantada"; }
-		String text() { return "Dispara em todos os inimigos à vista e devolve as flechas especiais que faltarem. O dano cresce com o arco."; }
+		String text() { return "Dispara em todos os inimigos à vista. O dano cresce com o arco."; }
 		@Override int cost() { return 60; }
 		@Override boolean use(Hero hero) {
 			SpiritBow bow = hero.belongings.getItem(SpiritBow.class);
@@ -162,9 +162,6 @@ public abstract class Treasure extends Artifact {
 				hero.sprite.parent.addToFront(new Lightning(hero.pos, ch.pos, null));
 				Fx.burst(ch.pos, 0xFFFFFF, 10);
 				ch.damage(Random.NormalIntRange(3 + hero.lvl, 8 + 2 * hero.lvl) + bonus, this);
-			}
-			for (Item arrow : new Item[]{new Arrows.Explosive(), new Arrows.Piercing(), new Arrows.Triple(), new Arrows.Homing()}) {
-				if (hero.belongings.getItem(arrow.getClass()) == null) arrow.collect();
 			}
 			return true;
 		}

@@ -68,6 +68,27 @@ public class SpiritBow extends Weapon {
 		bones = false;
 	}
 	
+	/** tipo de flecha escolhido pelo Arqueiro (ver Arrows.BOW_TYPES) */
+	public int arrowType = 0;
+	private static final String AC_ARROW = "FLECHA";
+
+	@Override
+	public void storeInBundle( com.watabou.utils.Bundle bundle ) {
+		super.storeInBundle( bundle );
+		bundle.put( "james_arrow", arrowType );
+	}
+
+	@Override
+	public void restoreFromBundle( com.watabou.utils.Bundle bundle ) {
+		super.restoreFromBundle( bundle );
+		arrowType = bundle.getInt( "james_arrow" );
+	}
+
+	@Override
+	public String actionName( String action, Hero hero ) {
+		return AC_ARROW.equals(action) ? "FLECHA" : super.actionName( action, hero );
+	}
+
 	public boolean sniperSpecial = false;
 	public float sniperSpecialBonusDamage = 0f;
 	
@@ -76,6 +97,7 @@ public class SpiritBow extends Weapon {
 		ArrayList<String> actions = super.actions(hero);
 		actions.remove(AC_EQUIP);
 		actions.add(AC_SHOOT);
+		if (hero.heroClass == com.qsr.customspd.actors.hero.HeroClass.ARCHER) actions.add(AC_ARROW);
 		return actions;
 	}
 	
@@ -83,6 +105,18 @@ public class SpiritBow extends Weapon {
 	public void execute(Hero hero, String action) {
 		
 		super.execute(hero, action);
+
+		if (action.equals(AC_ARROW)) {
+			GameScene.show(new com.qsr.customspd.windows.WndOptions("Tipo de flecha",
+					"Agora: " + com.qsr.customspd.james.Arrows.BOW_TYPES[arrowType],
+					com.qsr.customspd.james.Arrows.BOW_TYPES) {
+				@Override
+				protected void onSelect(int index) {
+					arrowType = index;
+					com.qsr.customspd.utils.GLog.i("Flecha: " + com.qsr.customspd.james.Arrows.BOW_TYPES[index]);
+				}
+			});
+		}
 		
 		if (action.equals(AC_SHOOT)) {
 			
@@ -130,12 +164,16 @@ public class SpiritBow extends Weapon {
 
 		}
 
+		com.qsr.customspd.james.Arrows.fromBow(arrowType, attacker, defender, damage);
 		return super.proc(attacker, defender, damage);
 	}
 
 	@Override
 	public String info() {
 		String info = desc();
+		if (Dungeon.hero.heroClass == com.qsr.customspd.actors.hero.HeroClass.ARCHER) {
+			info += "\n\nFlecha: " + com.qsr.customspd.james.Arrows.BOW_TYPES[arrowType] + ".";
+		}
 		
 		info += "\n\n" + Messages.get( SpiritBow.class, "stats",
 				Math.round(augment.damageFactor(min())),
@@ -289,7 +327,7 @@ public class SpiritBow extends Weapon {
 	public class SpiritArrow extends MissileWeapon {
 		
 		{
-			image = GeneralAsset.SPIRIT_ARROW;
+			image = com.qsr.customspd.james.Arrows.bowImage(arrowType);
 
 			hitSound = Assets.Sounds.HIT_ARROW;
 		}
@@ -329,7 +367,7 @@ public class SpiritBow extends Weapon {
 		
 		@Override
 		public float accuracyFactor(Char owner, Char target) {
-			if (sniperSpecial && SpiritBow.this.augment == Augment.DAMAGE){
+			if (arrowType == 4 || sniperSpecial && SpiritBow.this.augment == Augment.DAMAGE){
 				return Float.POSITIVE_INFINITY;
 			} else {
 				return super.accuracyFactor(owner, target);

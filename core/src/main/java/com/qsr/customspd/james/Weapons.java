@@ -163,4 +163,16 @@ public class Weapons {
 		@Override public int min(int lvl) { return 1 + lvl; }
 		@Override public int max(int lvl) { return 8 + 2*lvl; }
 	}
+
+	/** adaga do Arqueiro, para quando o inimigo encosta */
+	public static class HunterDagger extends Base {
+		{ image = GeneralAsset.JAMES_HUNTER_DAGGER; hitSound = Assets.Sounds.HIT_STAB; }
+		String label() { return "Adaga de Caça"; }
+		String text()  { return "Lâmina curta do Arqueiro: acerta com mais facilidade."; }
+		int color()    { return 0x88CC55; }
+		@Override public ItemSprite.Glowing glowing() { return null; }
+		{ ACC = 1.2f; }
+		@Override public int min(int lvl) { return 2 + lvl; }
+		@Override public int max(int lvl) { return 12 + 3*lvl; }
+	}
 }

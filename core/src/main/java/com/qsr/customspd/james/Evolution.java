@@ -50,7 +50,7 @@ public class Evolution {
 		if (w instanceof HandAxe || w instanceof BattleAxe || w instanceof Greataxe || w instanceof Mace
 				|| w instanceof WarHammer || w instanceof Flail || w instanceof Weapons.SeismicHammer
 				|| w instanceof Weapons.Cudgel) return Family.HEAVY;
-		if (w instanceof Dagger || w instanceof Dirk || w instanceof AssassinsBlade) return Family.DAGGER;
+		if (w instanceof Weapons.HunterDagger || w instanceof Dagger || w instanceof Dirk || w instanceof AssassinsBlade) return Family.DAGGER;
 		if (w instanceof Gloves || w instanceof Sai || w instanceof Gauntlet || w instanceof Weapons.CombatGloves) return Family.FIST;
 		if (w instanceof Sickle || w instanceof WarScythe || w instanceof Weapons.SoulScythe
 				|| w instanceof Weapons.VampireScythe) return Family.SCYTHE;
@@ -157,6 +157,7 @@ public class Evolution {
 
 	/** peça comum que também serve de cópia para as armas exclusivas, que não caem no jogo */
 	private static Class<?> twin(Item item) {
+		if (item instanceof Weapons.HunterDagger) return Dagger.class;
 		if (item instanceof Weapons.CombatGloves) return Gloves.class;
 		if (item instanceof Weapons.SoulScythe || item instanceof Weapons.VampireScythe) return Sickle.class;
 		if (item instanceof Weapons.Cudgel) return Mace.class;
