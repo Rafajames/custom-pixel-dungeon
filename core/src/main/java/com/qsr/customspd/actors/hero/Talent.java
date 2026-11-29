@@ -171,6 +171,9 @@ public enum Talent {
 	//Duelist A3 T4
 	FEIGNED_RETREAT(GeneralAsset.TALENT_ICON_FEIGNED_RETREAT, 4), EXPOSE_WEAKNESS(GeneralAsset.TALENT_ICON_EXPOSE_WEAKNESS, 4), COUNTER_ABILITY(GeneralAsset.TALENT_ICON_COUNTER_ABILITY, 4),
 
+	//Elemental T1 e T2
+	FIRE_TOUCH(GeneralAsset.TALENT_ICON_JAMES_FIRE_TOUCH), COLD_SKIN(GeneralAsset.TALENT_ICON_JAMES_COLD_SKIN), ELEMENTAL_FEAST(GeneralAsset.TALENT_ICON_JAMES_ELEMENTAL_FEAST), RESILIENT_CORE(GeneralAsset.TALENT_ICON_JAMES_RESILIENT_CORE), THUNDER_DOMAIN(GeneralAsset.TALENT_ICON_JAMES_THUNDER_DOMAIN), DEEP_WINTER(GeneralAsset.TALENT_ICON_JAMES_DEEP_WINTER), LIVING_FLAMES(GeneralAsset.TALENT_ICON_JAMES_LIVING_FLAMES), ABSORPTION(GeneralAsset.TALENT_ICON_JAMES_ABSORPTION), ELEMENT_FURY(GeneralAsset.TALENT_ICON_JAMES_ELEMENT_FURY),
+
 	//universal T4
 	HEROIC_ENERGY(GeneralAsset.BLANK, 4),
 	//Ratmogrify T4
@@ -464,6 +467,9 @@ public enum Talent {
 	public static class NatureBerriesDropped extends CounterBuff{{revivePersists = true;}};
 
 	public static void onFoodEaten( Hero hero, float foodVal, Item foodSource ){
+		if (hero.hasTalent(ELEMENTAL_FEAST)){
+			Buff.affect(hero, com.qsr.customspd.james.Fists.Feast.class);
+		}
 		if (hero.hasTalent(HEARTY_MEAL)){
 			//3/5 HP healed, when hero is below 25% health
 			if (hero.HP <= hero.HT/4) {
@@ -759,8 +765,12 @@ public enum Talent {
 
 		ArrayList<Talent> tierTalents = new ArrayList<>();
 
+		//o Elemental tem talentos próprios nos dois primeiros níveis
+		boolean elemental = cls == HeroClass.ELEMENTAL;
+
 		//tier 1
-		switch (cls.base()){
+		if (elemental) Collections.addAll(tierTalents, FIRE_TOUCH, COLD_SKIN, ELEMENTAL_FEAST, RESILIENT_CORE);
+		else switch (cls.base()){
 			case WARRIOR: default:
 				Collections.addAll(tierTalents, HEARTY_MEAL, VETERANS_INTUITION, TEST_SUBJECT, IRON_WILL);
 				break;
@@ -786,7 +796,8 @@ public enum Talent {
 		tierTalents.clear();
 
 		//tier 2
-		switch (cls.base()){
+		if (elemental) Collections.addAll(tierTalents, THUNDER_DOMAIN, DEEP_WINTER, LIVING_FLAMES, ABSORPTION, ELEMENT_FURY);
+		else switch (cls.base()){
 			case WARRIOR: default:
 				Collections.addAll(tierTalents, IRON_STOMACH, RESTORED_WILLPOWER, RUNIC_TRANSFERENCE, LETHAL_MOMENTUM, IMPROVISED_PROJECTILES);
 				break;

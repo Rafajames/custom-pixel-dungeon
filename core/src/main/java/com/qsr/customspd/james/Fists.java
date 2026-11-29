@@ -15,6 +15,7 @@ import com.qsr.customspd.actors.buffs.Paralysis;
 import com.qsr.customspd.actors.buffs.Frost;
 import com.qsr.customspd.actors.hero.Hero;
 import com.qsr.customspd.actors.hero.HeroClass;
+import com.qsr.customspd.actors.hero.Talent;
 import com.qsr.customspd.actors.mobs.npcs.MirrorImage;
 import com.qsr.customspd.assets.GeneralAsset;
 import com.qsr.customspd.effects.Lightning;
@@ -128,6 +129,33 @@ public class Fists extends Item {
 	public static class HolyWeapon extends FlavourBuff {}
 	/** redução do dano recebido */
 	public static class HolyWard extends FlavourBuff {}
+
+	/** comeu com o talento Banquete: o próximo poder vem mais forte */
+	public static class Feast extends com.qsr.customspd.actors.buffs.Buff {}
+
+	private static int points(Talent talent){
+		return Dungeon.hero == null ? 0 : Dungeon.hero.pointsInTalent(talent);
+	}
+
+	/** bônus dos talentos que valem para qualquer poder */
+	public static int boost(int dmg){
+		Hero hero = Dungeon.hero;
+		if (hero == null) return dmg;
+		float f = 1f;
+		if (hero.buff(Feast.class) != null) f += 0.3f * points(Talent.ELEMENTAL_FEAST);
+		if (hero.HP < hero.HT * 0.4f) f += 0.2f * points(Talent.ELEMENT_FURY);
+		return Math.round(dmg * f);
+	}
+
+	/** Absorção: matar com um poder cura */
+	public static void absorb(){
+		Hero hero = Dungeon.hero;
+		if (hero == null || points(Talent.ABSORPTION) == 0) return;
+		int heal = Math.min(hero.HT - hero.HP, 3 * points(Talent.ABSORPTION) + hero.lvl / 4);
+		if (heal <= 0) return;
+		hero.HP += heal;
+		hero.sprite.showStatus(0x00FF00, "+" + heal);
+	}
 
 	/** transformação temporária */
 	public static class Aura extends FlavourBuff {}
@@ -415,6 +443,12 @@ public class Fists extends Item {
 
 	private void finish(Hero hero, int power, float time){
 		if (!Cheats.charges()) energy -= COSTS[power];
+		//o banquete vale para um poder que causa dano
+		Feast feast = hero.buff(Feast.class);
+		if (feast != null && power != 8 && power != 9 && power != 10 && power != 26) feast.detach();
+		if (points(Talent.RESILIENT_CORE) > 0){
+			Buff.affect(hero, Barrier.class).setShield(3 * points(Talent.RESILIENT_CORE) + hero.lvl / 2);
+		}
 		updateQuickslot();
 		hero.spendAndNext(time);
 	}
@@ -463,6 +497,11 @@ public class Fists extends Item {
 			Sample.INSTANCE.play(Assets.Sounds.BLAST);
 			target.damage(punch(hero) * 2, this);
 			if (target.isAlive()) Buff.affect(target, Burning.class).reignite(target);
+			if (Random.Float() < 0.5f * points(Talent.LIVING_FLAMES)){
+				for (Char ch : Hit.enemiesNear(target.pos, 1)){
+					if (ch != target) Buff.affect(ch, Burning.class).reignite(ch);
+				}
+			}
 		} else if (power == 1){
 			for (int i = 0; i < 5 && target.isAlive(); i++){
 				Fx.slash(target.pos, i % 2 == 0 ? 0xFFFFFF : 0x66CCFF);
@@ -472,11 +511,12 @@ public class Fists extends Item {
 		} else if (power == 2){
 			hero.sprite.parent.addToFront(new Lightning(hero.pos, target.pos, null));
 			Sample.INSTANCE.play(Assets.Sounds.LIGHTNING);
-			for (Char ch : Hit.enemiesNear(target.pos, 3)){
+			int thunder = points(Talent.THUNDER_DOMAIN);
+			for (Char ch : Hit.enemiesNear(target.pos, 3 + thunder)){
 				if (!Dungeon.level.heroFOV[ch.pos]) continue;
 				if (ch != target) hero.sprite.parent.addToFront(new Lightning(target.pos, ch.pos, null));
 				Fx.burst(ch.pos, 0xFFFF66, 12);
-				ch.damage(punch(hero), this);
+				ch.damage(Math.round(punch(hero) * (1f + 0.15f * thunder)), this);
 			}
 		} else if (power == 23){
 			Fx.slash(target.pos, 0xFFFFAA);
@@ -486,8 +526,8 @@ public class Fists extends Item {
 		} else if (power == 11){
 			Fx.burst(target.pos, 0xCCF4FF, 30);
 			Sample.INSTANCE.play(Assets.Sounds.SHATTER);
-			target.damage(punch(hero) * 3 / 2, this);
-			if (target.isAlive()) Buff.affect(target, Frost.class, 5f);
+			target.damage(Math.round(punch(hero) * 3 / 2 * (1f + 0.2f * points(Talent.DEEP_WINTER))), this);
+			if (target.isAlive()) Buff.affect(target, Frost.class, 5f + 2 * points(Talent.DEEP_WINTER));
 		} else if (power == 3){
 			Fx.vortex(target.pos, 0xAAEEFF, 1.5f);
 			Sample.INSTANCE.play(Assets.Sounds.HIT_CRUSH);
@@ -551,8 +591,8 @@ public class Fists extends Item {
 		for (Char ch : Hit.enemiesNear(hero.pos, 3)){
 			if (!Dungeon.level.heroFOV[ch.pos]) continue;
 			Fx.burst(ch.pos, 0xCCF4FF, 15);
-			ch.damage(5 + Dungeon.depth + (hero.lvl + might(hero)) / 2, this);
-			if (ch.isAlive()) Buff.affect(ch, Frost.class, 5f);
+			ch.damage(Math.round((5 + Dungeon.depth + (hero.lvl + might(hero)) / 2) * (1f + 0.2f * points(Talent.DEEP_WINTER))), this);
+			if (ch.isAlive()) Buff.affect(ch, Frost.class, 5f + 2 * points(Talent.DEEP_WINTER));
 		}
 	}
 

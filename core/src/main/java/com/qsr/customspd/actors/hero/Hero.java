@@ -1287,6 +1287,9 @@ public class Hero extends Char {
 	public int attackProc( final Char enemy, int damage ) {
 		damage = super.attackProc( enemy, damage );
 		if (buff(com.qsr.customspd.james.Fists.HolyWeapon.class) != null) damage += 2 + lvl/3;
+		if (hasTalent(Talent.FIRE_TOUCH) && Random.Float() < 0.15f * pointsInTalent(Talent.FIRE_TOUCH)) {
+			Buff.affect(enemy, com.qsr.customspd.actors.buffs.Burning.class).reignite(enemy);
+		}
 
 		KindOfWeapon wep;
 		if (RingOfForce.fightingUnarmed(this) && !RingOfForce.unarmedGetsWeaponEnchantment(this)){
@@ -1328,6 +1331,10 @@ public class Hero extends Char {
 	
 	@Override
 	public int defenseProc( Char enemy, int damage ) {
+		if (hasTalent(Talent.COLD_SKIN) && Dungeon.level.adjacent(pos, enemy.pos)
+				&& Random.Float() < 0.15f * pointsInTalent(Talent.COLD_SKIN)) {
+			Buff.affect(enemy, com.qsr.customspd.actors.buffs.Frost.class, 3f);
+		}
 		if (damage > 0 && buff(com.qsr.customspd.james.Fists.HolyWard.class) != null) {
 			damage = Math.max(0, damage - (1 + lvl/4));
 		}

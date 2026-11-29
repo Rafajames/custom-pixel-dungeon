@@ -1,75 +1,126 @@
 #!/usr/bin/env python3
-"""Ícones 16x16 dos poderes, no estilo dos ícones de habilidade do jogo (fundo liso + símbolo chapado).
-Alguns são os próprios ícones oficiais do Shattered Pixel Dungeon (GPL-3, interfaces/hero_icons.png).
-Uso: python3 tools/make_power_icons.py caminho/para/hero_icons.png"""
-import sys
-from PIL import Image, ImageDraw
+"""Ícones dos poderes e dos talentos do Elemental, desenhados no padrão do jogo:
+fundo liso por família, símbolo com contorno preto e 3 tons. Rodar na raiz do repositório."""
+from PIL import Image
 
 D = 'core/src/main/assets/sprites/items/'
-sheet = Image.open(sys.argv[1]).convert('RGBA')
+T = 'core/src/main/assets/interfaces/talent_icons/'
+mask = Image.open('core/src/main/assets/interfaces/hero_icons/shockwave.png').convert('RGBA').getchannel('A')
 
-def official(n):
-    x, y = (n % 8) * 16, (n // 8) * 16
-    return sheet.crop((x, y, x + 16, y + 16))
-
-mask = official(16).getchannel('A')
-
-def tile(bg):
-    im = Image.new('RGBA', (16, 16), bg + (255,))
+# fundo por família (como o Clérigo: um fundo por classe)
+RED=(128,13,13); PUR=(87,19,93); BLU=(38,52,96); GRN=(0,89,36)
+FIRE=[(255,255,210),(255,215,0),(255,110,20)]
+GOLD=[(255,255,255),(255,255,0),(204,175,13)]
+ICE=[(255,255,255),(150,240,255),(40,160,200)]
+VOID=[(255,255,255),(204,51,255),(120,30,170)]
+STONE=[(235,225,200),(175,150,105),(105,85,55)]
+SPIR=[(255,255,255),(140,255,170),(50,170,90)]
+def art(s): return s.split()
+A={}
+# 1 = claro, 2 = médio, 3 = escuro, . = vazio
+A[0]=(RED,FIRE,art('''
+...3...3.... ..323.323..3 .32223222332 .21121121123 .11131131132
+.11131131132 .11111111113 .13333311113 .11111131113 ..1111131123
+...222222... ...222222...'''))
+A[1]=(RED,FIRE,art('''
+......1111.. .....113131. 333..111111. ......2222.. ....1111....
+...113131... 333111111... ....2222.... ......1111.. .....113131.
+333..111111. ......2222..'''))
+A[3]=(RED,FIRE,art('''
+111111111111 .2222222222. ..11111111.. ...222222... .....111111.
+....222222.. ...11111.... ....2222.... ......111... .....22.....
+......11.... ......2.....'''))
+A[6]=(RED,ICE,art('''
+.......33333 .....3322223 ....32211123 ...3221111 23 ..32111123..
+..3211123... .32112233... 321123...... 31123....... 2123........
+223......... 33..........'''.replace('11 23','1123')))
+A[8]=(RED,GOLD,art('''
+.....2...... ..2..22..2.. ..22.22.22.. .322.11.223. .32211112 23.
+322111111223 321111111123 .3211111123. .3211111123. ..32111123..
+...322223... ....3333....'''.replace('12 23','1223')))
+A[2]=(PUR,GOLD,art('''
+.......11113 ......11123. .....11123.. ....11123... ...111111113
+..1111111123 .....11123.. ....11123... ...1123..... ...113......
+..113....... ..13........'''))
+A[11]=(PUR,ICE,art('''
+..........11 .........121 ........1223 .......1223. ......1223..
+.3...1223... .23.1223.... ..231 23..... ...223...... ..32223.....
+.113..23.... 113....3....'''.replace('31 23','3123')))
+A[14]=(PUR,ICE,art('''
+.....11..... .2...11...2. .32..22..23. ..32.22.23.. ....2112....
+112211112211 112211112211 ....2112.... ..32.22.23.. .32..22..23.
+.2...11...2. .....11.....'''))
+A[12]=(PUR,FIRE,art('''
+33.....33... .32.....32.. ..32.....32. ...3223...32 ...221123..1
+...211112... ...2111123.. 33.3211223.. .32.32233... ..322 3......
+...21123.... ...32223....'''.replace('22 3','2233')))
+A[13]=(PUR,VOID,art('''
+....2222.... ..22111122.. .2113333312. .213....3312 213......312
+21........32 23........12 213......112 .213....1123 .23311111 32.
+..33222233.. ....3333....'''.replace('11 32','1132')))
+A[25]=(PUR,GOLD,art('''
+....3333.... ..33222233.. .3222222223. 322222222223 .3333333333.
+..11....11.. .11....11... 1111..1111.. ..11....11.. .11....11...
+.1.....1.... 1.....1.....'''))
+A[26]=(PUR,STONE,art('''
+.333....333. 311233332113 321111111123 .3222222223. .3111221113.
+.3112222113. .3122222213. .3222332223. ..32223223.. ..32232223..
+...322223... .....33.....'''))
+A[5]=(BLU,VOID,art('''
+......1111.. .....111111. .....1 3113 1. .....111111. 33....1111..
+.....221122. 333.22111122 ....2.1111.2 33....1111.. ......22.22.
+.....22...22 .....33...33'''.replace(' 3113 ','3113')))
+A[7]=(BLU,SPIR,art('''
+......3333.. ........2223 .........1 123 .........112 .........112
+........1123 .......1123. 3....11123.. 233111123... .2111223....
+..33333..... ............'''.replace('1 123','1123')))
+A[9]=(GRN,SPIR,art('''
+....1111.... ..11111111.. .1111111112. .1133113312. .1133113312.
+.1111111112. .1111111112. .1111111122. .1111111122. .1111111122.
+.12.112.122. .2...2...22.'''))
+A[10]=(GRN,SPIR,art('''
+.1111..1111. 111111111111 131311131311 111111111111 111111111111
+12.1...1.2.1 ....2222.... ...111111... ...131131... ...111111...
+...111111... ...1.11.1...'''))
+A[4]=(GRN,STONE,art('''
+.....11..... .....11..... .1...22...1. ..1......1.. ...2.33.2...
+....3113.... 112.1111.211 ....3113.... ...2.33.2... ..1......1..
+.1...22...1. .....11.....'''))
+K=(0,0,0)
+made={}
+for n,(bg,pal,rows) in A.items():
+    assert len(rows)==12 and all(len(r)<=13 for r in rows),(n,rows)
+    px={(x+2,y+2):pal[int(c)-1] for y,r in enumerate(rows) for x,c in enumerate(r[:12]) if c!='.'}
+    im=Image.new('RGBA',(16,16),bg+(255,))
+    for (x,y) in px:
+        for dx,dy in ((1,0),(-1,0),(0,1),(0,-1)):
+            p=(x+dx,y+dy)
+            if p not in px and 1<=p[0]<15 and 1<=p[1]<15: im.putpixel(p,K+(255,))
+    for p,c in px.items(): im.putpixel(p,c+(255,))
     im.putalpha(mask)
-    return im
+    im.save(D+f'james_power_{n}.png'); made[n]=im
 
-def fire_fist(d):
-    d.polygon([(2, 13), (3, 6), (5, 8), (6, 2), (9, 5), (11, 1), (13, 7), (13, 13)], fill=(255, 190, 0))
-    d.rectangle((5, 7, 12, 11), fill=(255, 255, 200)); d.rectangle((6, 12, 10, 13), fill=(255, 255, 200))
-    for x in (7, 9, 11):
-        d.line((x, 7, x, 9), fill=(255, 190, 0))
-def bolt(d):
-    d.polygon([(9, 1), (3, 9), (7, 9), (5, 14), (13, 6), (9, 6), (12, 1)], fill=(255, 255, 0))
-    d.line((9, 3, 6, 8), fill=(255, 255, 255))
-def tornado(d):
-    for y, a, b, c in ((2, 2, 13, 1), (4, 3, 12, 0), (6, 3, 11, 1), (8, 5, 11, 0), (10, 6, 10, 1), (12, 6, 8, 0)):
-        d.rectangle((a, y, b, y + 1), fill=(255, 255, 255) if c else (130, 220, 220))
-def ice_strike(d):
-    d.polygon([(13, 2), (10, 10), (2, 13), (5, 5)], fill=(150, 235, 255))
-    d.line((12, 3, 3, 12), fill=(255, 255, 255)); d.rectangle((2, 2, 3, 3), fill=(255, 255, 255)); d.rectangle((12, 12, 13, 13), fill=(255, 255, 255))
-def meteors(d):
-    for x, y in ((8, 9), (10, 3), (3, 6)):
-        d.line((x - 2, y - 3, x + 1, y), fill=(255, 190, 0), width=2)
-        d.rectangle((x, y, x + 3, y + 3), fill=(255, 255, 160)); d.point((x + 3, y + 3), (255, 190, 0))
-def hole(d):
-    d.ellipse((1, 1, 14, 14), fill=(205, 70, 255)); d.ellipse((3, 3, 12, 12), fill=(120, 20, 190)); d.ellipse((5, 5, 10, 10), fill=(10, 0, 20))
-    d.arc((2, 2, 13, 13), 180, 280, fill=(255, 255, 255))
-def nova(d):
-    for line in ((7, 1, 7, 14), (1, 7, 14, 7), (3, 3, 12, 12), (12, 3, 3, 12)):
-        d.line(line, fill=(150, 235, 255))
-    d.rectangle((5, 5, 9, 9), fill=(255, 255, 255))
-def storm(d):
-    d.rectangle((3, 3, 12, 5), fill=(220, 225, 235)); d.rectangle((5, 1, 9, 2), fill=(220, 225, 235)); d.rectangle((2, 4, 13, 5), fill=(150, 160, 185))
-    for x in (3, 8):
-        d.line((x + 3, 7, x, 11), fill=(255, 255, 0), width=2); d.line((x, 11, x + 2, 11), fill=(255, 255, 0)); d.line((x + 2, 11, x, 14), fill=(255, 255, 0))
-def ally(d):
-    c = (110, 255, 150)
-    d.ellipse((4, 2, 11, 9), fill=c); d.rectangle((4, 6, 11, 12), fill=c)
-    for x in (4, 7, 11):
-        d.line((x, 12, x, 13), fill=c)
-    for x in (6, 9):
-        d.rectangle((x, 5, x, 7), fill=(0, 60, 30))
-
-# número oficial, ou (fundo, desenho)
-ICONS = {0: ((160, 30, 0), fire_fist), 1: 28, 2: ((95, 80, 0), bolt), 3: ((0, 100, 105), tornado),
-         4: 17, 5: 24, 6: 19, 7: 25, 8: 31, 9: ((0, 85, 40), ally), 10: 33,
-         11: ((0, 50, 110), ice_strike), 12: ((120, 20, 10), meteors), 13: ((40, 0, 70), hole),
-         14: ((20, 60, 140), nova), 25: ((45, 50, 80), storm), 26: 18}
-
-preview = Image.new('RGBA', (6 * 140, 3 * 140), (52, 54, 62, 255))
-for pos, (n, spec) in enumerate(sorted(ICONS.items())):
-    if isinstance(spec, int):
-        im = official(spec)
-    else:
-        im = tile(spec[0])
-        spec[1](ImageDraw.Draw(im))
-        im.putalpha(mask)
-    im.save(D + f'james_power_{n}.png')
-    preview.alpha_composite(im.resize((128, 128), Image.NEAREST), ((pos % 6) * 140 + 6, (pos // 6) * 140 + 6))
-preview.save('/home/claude/previa_poderes.png')
+# talentos: o ícone do poder com um selo no canto, como os talentos originais
+BADGES = {
+    'up':    ((255,255,0),   ['..#..', '.###.', '#####', '.###.', '.###.']),
+    'cross': ((235,30,30),   ['.###.', '.###.', '#####', '.###.', '.###.']),
+    'shield':((255,255,255), ['#####', '#####', '#####', '.###.', '..#..']),
+    'food':  ((210,140,60),  ['..##.', '.####', '#####', '####.', '.##..']),
+    'drop':  ((80,200,255),  ['..#..', '.###.', '#####', '#####', '.###.']),
+}
+TALENTS = {'fire_touch': (12, 'up'), 'cold_skin': (14, 'shield'), 'elemental_feast': (2, 'food'),
+           'resilient_core': (26, 'cross'), 'thunder_domain': (2, 'up'), 'deep_winter': (14, 'up'),
+           'living_flames': (0, 'up'), 'absorption': (13, 'cross'), 'element_fury': (25, 'drop')}
+for name, (base, badge) in TALENTS.items():
+    im = made[base].copy()
+    color, rows = BADGES[badge]
+    px = {(10 + x, 10 + y) for y, r in enumerate(rows) for x, c in enumerate(r) if c == '#'}
+    for x, y in px:
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0, 1):
+                if 0 <= x + dx < 16 and 0 <= y + dy < 16:
+                    im.putpixel((x + dx, y + dy), (0, 0, 0, 255))
+    for p in px:
+        im.putpixel(p, color + (255,))
+    im.putalpha(mask)
+    im.save(T + f'james_{name}.png')

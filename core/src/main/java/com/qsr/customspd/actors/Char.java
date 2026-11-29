@@ -690,6 +690,10 @@ public abstract class Char extends Actor {
 			}
 		}
 
+		if (src instanceof com.qsr.customspd.james.Fists && alignment == Alignment.ENEMY) {
+			dmg = com.qsr.customspd.james.Fists.boost(dmg);
+		}
+
 		Terror t = buff(Terror.class);
 		if (t != null){
 			t.recover();

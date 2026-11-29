@@ -816,6 +816,10 @@ public abstract class Mob extends Char {
 			EXP /= 2;
 		}
 
+		if (alignment == Alignment.ENEMY && cause instanceof com.qsr.customspd.james.Fists) {
+			com.qsr.customspd.james.Fists.absorb();
+		}
+
 		if (alignment == Alignment.ENEMY){
 			rollToDropLoot();
 
