@@ -44,12 +44,13 @@ public class WndTome extends Window {
 
 				@Override
 				protected boolean onLongClick() {
-					GameScene.show(new WndMessage(Fists.title(power) + "\n\n" + Fists.INFO[power]));
+					GameScene.show(new WndMessage(Fists.title(power) + "\n\n" + Fists.describe(power)));
 					return true;
 				}
 			};
 			Asset icon = Fists.icon(power);
 			if (icon != null) btn.icon(new Image(Asset.getAssetFilePath(icon)));
+			if (!Fists.unlocked(power)) btn.alpha(0.4f);
 			btn.setRect((n % cols) * (bw + 1), top + (n / cols) * 19, bw - 19, 18);
 			add(btn);
 
@@ -61,6 +62,7 @@ public class WndTome extends Window {
 					text(PowerShortcut.find(Dungeon.hero, power) == null ? "+" : "-");
 				}
 			};
+			if (!Fists.unlocked(power)) { slot.enable(false); slot.alpha(0.4f); }
 			slot.setRect(btn.right() + 1, btn.top(), 18, 18);
 			add(slot);
 		}

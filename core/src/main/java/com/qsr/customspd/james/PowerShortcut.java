@@ -37,7 +37,7 @@ public class PowerShortcut extends Item {
 
 	@Override public Asset image() { return Fists.icon(power); }
 	@Override public String name() { return Fists.title(power); }
-	@Override public String desc() { return Fists.INFO[power]; }
+	@Override public String desc() { return Fists.describe(power); }
 	@Override public boolean isUpgradable() { return false; }
 	@Override public boolean isIdentified() { return true; }
 	@Override public boolean isSimilar(Item item) {
@@ -78,7 +78,7 @@ public class PowerShortcut extends Item {
 				GLog.w("Você precisa do livro de poderes na mochila.");
 				return;
 			}
-			if (Fists.aims(power) && book.canPay(power)) {
+			if (Fists.aims(power) && Fists.unlocked(power) && book.canPay(power)) {
 				Char enemy = bestTarget(hero);
 				if (enemy != null) {
 					QuickSlotButton.target(enemy);

@@ -3,9 +3,10 @@
 from PIL import Image, ImageDraw
 
 D = 'core/src/main/assets/sprites/items/'
-W, Y, O, R = (250, 252, 255, 255), (255, 224, 60, 255), (240, 120, 30, 255), (190, 40, 40, 255)
-C, B, G, P = (150, 235, 255, 255), (60, 130, 230, 255), (80, 230, 120, 255), (170, 90, 230, 255)
-S, DK = (240, 182, 130, 255), (20, 18, 30, 255)
+# paleta apagada, no tom dos itens do jogo
+W, Y, O, R = (226, 224, 210, 255), (214, 178, 72, 255), (176, 100, 48, 255), (140, 52, 46, 255)
+C, B, G, P = (134, 186, 196, 255), (72, 108, 160, 255), (106, 160, 92, 255), (132, 92, 158, 255)
+S, DK = (198, 150, 112, 255), (38, 30, 36, 255)
 
 def fist(d, color, x=0, y=0):
     d.rectangle((6 + x, 5 + y, 13 + x, 11 + y), fill=color)
@@ -28,7 +29,7 @@ def p4(d):   # onda de impacto
     d.ellipse((1, 1, 14, 14), outline=B); d.ellipse((4, 4, 11, 11), outline=C); d.rectangle((7, 7, 8, 8), fill=W)
 def p5(d):   # passo sombra
     d.ellipse((2, 2, 7, 7), fill=P); d.polygon([(2, 14), (3, 8), (6, 8), (8, 14)], fill=P)
-    d.ellipse((8, 2, 13, 7), fill=(90, 60, 130, 255)); d.polygon([(8, 14), (9, 8), (12, 8), (14, 14)], fill=(90, 60, 130, 255))
+    d.ellipse((8, 2, 13, 7), fill=(88, 66, 112, 255)); d.polygon([(8, 14), (9, 8), (12, 8), (14, 14)], fill=(88, 66, 112, 255))
     d.point((3, 4), W); d.point((5, 4), W)
 def p6(d):   # onda ancestral
     d.ellipse((1, 9, 6, 14), fill=Y); d.line((4, 11, 14, 1), fill=O, width=5); d.line((4, 11, 14, 1), fill=Y, width=3)
@@ -43,11 +44,15 @@ def ghost(d, x, y, color):
     d.ellipse((x, y, x + 5, y + 5), fill=color); d.rectangle((x, y + 3, x + 5, y + 6), fill=color)
     for k in (0, 2, 4):
         d.point((x + k, y + 7), color)
-    d.point((x + 1, y + 2), DK); d.point((x + 4, y + 2), DK)
+    d.point((x + 1, y + 2), W); d.point((x + 4, y + 2), W)
 def p9(d):   # invocar aliado
-    ghost(d, 5, 4, G)
+    d.ellipse((3, 2, 12, 11), fill=G); d.rectangle((3, 6, 12, 12), fill=G)
+    for x in (3, 6, 9, 12):
+        d.line((x, 12, x, 14), fill=G)
+    for x in (5, 9):
+        d.rectangle((x, 5, x + 1, 7), fill=W); d.point((x + 1, 7), DK)
 def p10(d):  # exército
-    ghost(d, 1, 2, G); ghost(d, 9, 2, G); ghost(d, 5, 7, (170, 255, 190, 255))
+    ghost(d, 1, 2, G); ghost(d, 9, 2, G); ghost(d, 5, 7, (150, 190, 132, 255))
 def p11(d):  # golpe de gelo
     d.polygon([(8, 0), (11, 5), (9, 12), (7, 15), (5, 9), (5, 4)], fill=C); d.line((8, 2, 7, 12), fill=W)
     d.polygon([(2, 6), (4, 9), (3, 13), (1, 10)], fill=B); d.polygon([(13, 5), (15, 9), (13, 12), (11, 9)], fill=B)
@@ -55,7 +60,7 @@ def p12(d):  # chuva de meteoros
     for x, y in ((8, 8), (11, 2), (3, 3)):
         d.line((x - 3, y - 3, x + 1, y + 1), fill=O, width=2); d.ellipse((x, y, x + 3, y + 3), fill=R); d.point((x + 1, y + 1), Y)
 def p13(d):  # buraco negro
-    d.ellipse((1, 1, 14, 14), fill=P); d.ellipse((3, 3, 12, 12), fill=(80, 36, 130, 255)); d.ellipse((5, 5, 10, 10), fill=DK)
+    d.ellipse((1, 1, 14, 14), fill=P); d.ellipse((3, 3, 12, 12), fill=(78, 50, 104, 255)); d.ellipse((5, 5, 10, 10), fill=DK)
     d.arc((2, 2, 13, 13), 180, 300, fill=W)
 def p14(d):  # nova de gelo
     for line in ((8, 1, 8, 14), (1, 8, 14, 8), (3, 3, 12, 12), (12, 3, 3, 12)):
@@ -64,10 +69,33 @@ def p14(d):  # nova de gelo
     for p in ((6, 2), (10, 2), (6, 13), (10, 13), (2, 6), (2, 10), (13, 6), (13, 10)):
         d.point(p, B)
 
+def finish(im):
+    """sombra em 3 tons e contorno escuro, como os itens do jogo"""
+    box = im.getbbox()
+    art = im.crop(box)
+    k = min(1, 14 / max(art.size))
+    art = art.resize((round(art.width * k), round(art.height * k)), Image.NEAREST)
+    base = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+    base.paste(art, ((16 - art.width) // 2, (16 - art.height) // 2))
+    solid = lambda x, y: 0 <= x < 16 and 0 <= y < 16 and base.getpixel((x, y))[3] > 0
+    out = base.copy()
+    for y in range(16):
+        for x in range(16):
+            r, g, b, a = base.getpixel((x, y))
+            if a:
+                f = 1.0
+                if not solid(x - 1, y) or not solid(x, y - 1): f = 1.22
+                elif not solid(x + 1, y) or not solid(x, y + 1) or not solid(x + 1, y + 1): f = 0.68
+                out.putpixel((x, y), (min(255, int(r * f)), min(255, int(g * f)), min(255, int(b * f)), 255))
+            elif solid(x - 1, y) or solid(x + 1, y) or solid(x, y - 1) or solid(x, y + 1):
+                out.putpixel((x, y), DK)
+    return out
+
 preview = Image.new('RGBA', (5 * 150, 3 * 150), (52, 54, 62, 255))
 for n in range(15):
     im = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
     globals()[f'p{n}'](ImageDraw.Draw(im))
+    im = finish(im)
     im.save(D + f'james_power_{n}.png')
     preview.alpha_composite(im.resize((128, 128), Image.NEAREST), ((n % 5) * 150 + 11, (n // 5) * 150 + 11))
 preview.save('/home/claude/previa_poderes.png')

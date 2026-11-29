@@ -534,6 +534,10 @@ public abstract class Level implements Bundlable {
 			m = Reflection.newInstance(mobClass);
 		}
 		ChampionEnemy.rollForChampion(m);
+		if (com.qsr.customspd.james.Cheats.challenge() && Dungeon.depth > 1) {
+			m.HT = Math.round(m.HT * com.qsr.customspd.james.Cheats.challengeFactor());
+			m.HP = m.HT;
+		}
 		return m;
 	}
 

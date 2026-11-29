@@ -131,9 +131,15 @@ public class Fists extends Item {
 		return hero == null || hero.belongings == null ? null : hero.belongings.getItem(Fists.class);
 	}
 
-	/** dano do soco desarmado, cresce com o nível */
+	/** força acima da inicial, soma no dano dos poderes */
+	private static int might(Hero hero){
+		return Math.max(0, hero.STR() - 10);
+	}
+
+	/** dano do soco desarmado, cresce com o nível e a força */
 	public static int punch(Hero hero){
-		int dmg = Random.NormalIntRange(2 + hero.lvl, 8 + 2 * hero.lvl);
+		int s = might(hero);
+		int dmg = Random.NormalIntRange(2 + hero.lvl + s / 2, 8 + 2 * hero.lvl + s);
 		return hero.buff(Aura.class) != null ? Math.round(dmg * 1.5f) : dmg;
 	}
 
@@ -190,7 +196,56 @@ public class Fists extends Item {
 		});
 	}
 
-	static String label(int power){ return NAMES[power] + (Cheats.charges() ? "" : " (" + COSTS[power] + ")"); }
+	/** nível do herói que libera o poder no livro (só os sagrados do Clérigo têm trava) */
+	static int unlockLevel(int power){
+		switch (power){
+			case 17: return 3;
+			case 19: return 5;
+			case 24: return 6;
+			case 21: return 7;
+			case 20: return 9;
+			case 23: return 11;
+			case 22: return 13;
+			default: return 1;
+		}
+	}
+
+	static boolean unlocked(int power){
+		return Dungeon.hero == null || Dungeon.hero.lvl >= unlockLevel(power);
+	}
+
+	/** descrição com os números atuais, para dar para conferir */
+	static String describe(int power){
+		Hero hero = Dungeon.hero;
+		if (hero == null) return INFO[power];
+		int lvl = hero.lvl, s = might(hero), depth = Dungeon.depth;
+		int lo = 2 + lvl + s / 2, hi = 8 + 2 * lvl + s;
+		if (hero.buff(Aura.class) != null){ lo = Math.round(lo * 1.5f); hi = Math.round(hi * 1.5f); }
+		String now = null;
+		switch (power){
+			case 0: case 3: case 5: case 7: now = "Dano: " + lo*2 + " a " + hi*2; break;
+			case 1:  now = "Dano: 5 golpes de " + Math.max(1, lo*3/5) + " a " + Math.max(1, hi*3/5); break;
+			case 2:  now = "Dano: " + lo + " a " + hi; break;
+			case 4: case 11: now = "Dano: " + lo*3/2 + " a " + hi*3/2; break;
+			case 6:  now = "Dano: " + lo*4 + " a " + hi*4; break;
+			case 12: now = "Dano: " + (20 + 2*depth + lvl + s); break;
+			case 13: now = "Dano: " + (8 + depth + (lvl + s)/2); break;
+			case 14: now = "Dano: " + (5 + depth + (lvl + s)/2); break;
+			case 15: case 20: now = "Dano: " + (4 + lvl/2 + s/2) + " a " + (8 + lvl + s); break;
+			case 19: now = "Escudo: " + (10 + lvl*3); break;
+			case 22: now = "Dano: " + (lvl + 5 + s); break;
+			case 23: now = "Dano: o da arma +" + (5 + s) + " a +" + (10 + lvl + s); break;
+			case 24: now = "Cura: " + (10 + lvl*3); break;
+		}
+		String text = INFO[power] + (now == null ? "" : "\n\n" + now);
+		if (!unlocked(power)) text += "\n\nLibera no nível " + unlockLevel(power) + ".";
+		return text;
+	}
+
+	static String label(int power){
+		if (!unlocked(power)) return NAMES[power] + " - nv " + unlockLevel(power);
+		return NAMES[power] + (Cheats.charges() ? "" : " (" + COSTS[power] + ")");
+	}
 	static String title(int power){ return NAMES[power]; }
 
 	boolean canPay(int power){
@@ -212,6 +267,10 @@ public class Fists extends Item {
 	}
 
 	void choose(final Hero hero, final int power){
+		if (!unlocked(power)){
+			GLog.w(NAMES[power] + " libera no nível " + unlockLevel(power) + ".");
+			return;
+		}
 		if (!Cheats.charges() && energy < COSTS[power]){
 			GLog.w("Energia insuficiente.");
 			return;
@@ -292,7 +351,7 @@ public class Fists extends Item {
 			for (Char ch : Dungeon.level.mobs.toArray(new Char[0])){
 				if (ch.alignment != Char.Alignment.ENEMY || !Dungeon.level.heroFOV[ch.pos]) continue;
 				Fx.burst(ch.pos, 0xFFFFAA, 20);
-				ch.damage(hero.lvl + 5, this);
+				ch.damage(hero.lvl + 5 + might(hero), this);
 				if (ch.isAlive()) Buff.prolong(ch, Paralysis.class, 3f);
 			}
 			finish(hero, power, 1f);
@@ -347,7 +406,7 @@ public class Fists extends Item {
 			hero.sprite.zap(target.pos);
 			Fx.burst(target.pos, 0xFFFFAA, 25);
 			Sample.INSTANCE.play(Assets.Sounds.LIGHTNING);
-			target.damage(Random.NormalIntRange(4 + hero.lvl / 2, 8 + hero.lvl), this);
+			target.damage(Random.NormalIntRange(4 + hero.lvl / 2 + might(hero) / 2, 8 + hero.lvl + might(hero)), this);
 			if (target.isAlive()){
 				if (power == 20) Buff.prolong(target, Blindness.class, 4f);
 				else Buff.prolong(target, Daze.class, 5f);
@@ -388,7 +447,7 @@ public class Fists extends Item {
 			Fx.slash(target.pos, 0xFFFFAA);
 			Fx.burst(target.pos, 0xFFFFFF, 25);
 			Sample.INSTANCE.play(Assets.Sounds.HIT_STRONG);
-			target.damage(hero.damageRoll() + Random.NormalIntRange(5, 10 + hero.lvl), this);
+			target.damage(hero.damageRoll() + Random.NormalIntRange(5, 10 + hero.lvl) + might(hero), this);
 		} else if (power == 11){
 			Fx.burst(target.pos, 0xCCF4FF, 30);
 			Sample.INSTANCE.play(Assets.Sounds.SHATTER);
@@ -423,7 +482,7 @@ public class Fists extends Item {
 		Sample.INSTANCE.play(Assets.Sounds.BLAST);
 		for (Char ch : Hit.enemiesNear(cell, 1)){
 			Fx.burst(ch.pos, 0xFF5500, 25);
-			ch.damage(20 + 2*Dungeon.depth, this);
+			ch.damage(20 + 2*Dungeon.depth + Dungeon.hero.lvl + might(Dungeon.hero), this);
 		}
 	}
 
@@ -444,7 +503,7 @@ public class Fists extends Item {
 					Dungeon.level.occupyCell(ch);
 				}
 			}
-			if (ch.isAlive()) ch.damage(8 + Dungeon.depth, this);
+			if (ch.isAlive()) ch.damage(8 + Dungeon.depth + (Dungeon.hero.lvl + might(Dungeon.hero)) / 2, this);
 		}
 		Dungeon.observe();
 	}
@@ -457,7 +516,7 @@ public class Fists extends Item {
 		for (Char ch : Hit.enemiesNear(hero.pos, 3)){
 			if (!Dungeon.level.heroFOV[ch.pos]) continue;
 			Fx.burst(ch.pos, 0xCCF4FF, 15);
-			ch.damage(5 + Dungeon.depth, this);
+			ch.damage(5 + Dungeon.depth + (hero.lvl + might(hero)) / 2, this);
 			if (ch.isAlive()) Buff.affect(ch, Frost.class, 5f);
 		}
 	}

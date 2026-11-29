@@ -105,7 +105,8 @@ public abstract class ChampionEnemy extends Buff {
 			case 5:             buffCls = Growing.class;      break;
 		}
 
-		if (Dungeon.mobsToChampion <= 0 && Dungeon.isChallenged(Challenges.CHAMPION_ENEMIES)) {
+		if (Dungeon.mobsToChampion <= 0 && (Dungeon.isChallenged(Challenges.CHAMPION_ENEMIES)
+				|| (com.qsr.customspd.james.Cheats.challenge() && Dungeon.depth > 1))) {
 			Buff.affect(m, buffCls);
 			m.state = m.WANDERING;
 		}

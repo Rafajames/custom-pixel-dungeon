@@ -876,6 +876,17 @@ public abstract class Mob extends Char {
 	}
 	
 	public void rollToDropLoot(){
+		//Modo Desafio: campeão sempre deixa um prêmio
+		if (com.qsr.customspd.james.Cheats.challenge()
+				&& !buffs(com.qsr.customspd.actors.buffs.ChampionEnemy.class).isEmpty()) {
+			Item prize = Random.Int(8) == 0
+					? new com.qsr.customspd.items.scrolls.ScrollOfUpgrade()
+					: com.qsr.customspd.items.Generator.random(Random.Int(2) == 0
+							? com.qsr.customspd.items.Generator.Category.POTION
+							: com.qsr.customspd.items.Generator.Category.SCROLL);
+			Dungeon.level.drop(prize, pos).sprite.drop();
+		}
+
 		if (Dungeon.hero.lvl > maxLvl + 2) return;
 
 		MasterThievesArmband.StolenTracker stolen = buff(MasterThievesArmband.StolenTracker.class);

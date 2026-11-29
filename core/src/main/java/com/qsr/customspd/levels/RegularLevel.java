@@ -220,6 +220,7 @@ public abstract class RegularLevel extends Level {
 		if (feeling == Feeling.LARGE){
 			mobs = (int)Math.ceil(mobs * 1.33f);
 		}
+		if (com.qsr.customspd.james.Cheats.challenge()) mobs *= 2;
 		return mobs;
 	}
 	

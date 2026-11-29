@@ -382,6 +382,10 @@ public abstract class Char extends Actor {
 
 			dmg *= AscensionChallenge.statModifier(this);
 
+			boolean challenged = enemy == Dungeon.hero && alignment == Alignment.ENEMY
+					&& com.qsr.customspd.james.Cheats.challenge();
+			if (challenged) dmg *= com.qsr.customspd.james.Cheats.challengeFactor();
+
 			//flat damage bonus is applied after positive multipliers, but before negative ones
 			dmg += dmgBonus;
 
@@ -409,6 +413,8 @@ public abstract class Char extends Actor {
 			
 			int effectiveDamage = enemy.defenseProc( this, Math.round(dmg) );
 			effectiveDamage = Math.max( effectiveDamage - dr, 0 );
+			//no Modo Desafio a armadura nunca zera o golpe
+			if (challenged) effectiveDamage = Math.max( effectiveDamage, 1 + Dungeon.depth / 3 );
 
 			if (enemy.buff(Viscosity.ViscosityTracker.class) != null){
 				effectiveDamage = enemy.buff(Viscosity.ViscosityTracker.class).deferDamage(effectiveDamage);

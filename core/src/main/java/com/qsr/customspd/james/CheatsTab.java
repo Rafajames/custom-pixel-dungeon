@@ -36,10 +36,13 @@ public class CheatsTab extends Component {
 	protected void layout() {
 		title.setPos((width - title.width())/2, y + 2);
 		float top = title.bottom() + 6;
-		for (CheckBox box : boxes){
-			box.setRect(0, top, width, 12);
-			top = box.bottom();
+		//deitado não cabe numa coluna só
+		int cols = PixelScene.landscape() ? 2 : 1;
+		float bw = width / cols;
+		for (int i = 0; i < boxes.length; i++){
+			boxes[i].setRect((i % cols) * bw, top + (i / cols) * 12, bw - (cols - 1), 12);
 		}
+		top += ((boxes.length + cols - 1) / cols) * 12;
 		height = top;
 	}
 }
