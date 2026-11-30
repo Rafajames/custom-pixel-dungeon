@@ -9,7 +9,7 @@ import com.qsr.customspd.assets.Asset;
 import com.qsr.customspd.ui.BuffIndicator;
 import com.qsr.customspd.utils.GLog;
 import com.watabou.noosa.Image;
-import com.watabou.utils.Pair;
+import kotlin.Pair;
 
 import java.util.ArrayList;
 
