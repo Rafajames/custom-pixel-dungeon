@@ -7,6 +7,8 @@ import com.qsr.customspd.assets.Asset;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Actor;
 import com.qsr.customspd.actors.Char;
+import com.qsr.customspd.actors.blobs.Blob;
+import com.qsr.customspd.actors.blobs.Fire;
 import com.qsr.customspd.actors.buffs.Adrenaline;
 import com.qsr.customspd.actors.buffs.Buff;
 import com.qsr.customspd.actors.buffs.Burning;
@@ -54,7 +56,8 @@ public class Fists extends Item {
 			"Tempestade", "Pele de Pedra",
 			"Erguer Mortos", "Dreno", "Explosão de Ossos", "Maldição",
 			"Tiro Perfurante", "Forma Fantasma", "Pacto de Sangue", "Ceifa",
-			"Flecha de Gelo", "Chuva de Flechas", "Flecha do Dragão"};
+			"Flecha de Gelo", "Chuva de Flechas", "Flecha do Dragão",
+			"Muro de Chamas", "Toque do Além", "Duplo Espectral", "Muralha de Pedra", "Solo Sagrado"};
 	static final String[] INFO = {
 			"Soco em chamas num inimigo ao lado: dano dobrado e fogo.", "Cinco golpes seguidos num inimigo ao lado.",
 			"Raio que atinge o alvo e os inimigos próximos.", "Joga o inimigo ao lado para longe e paralisa.",
@@ -74,14 +77,18 @@ public class Fists extends Item {
 			"Flecha que atravessa tudo no caminho.", "Fica invisível e ganha um escudo.",
 			"Cura você, fortalece os aliados e abençoa sua arma.", "Ceifa todos os inimigos à vista e devolve vida.",
 			"Flecha que congela o inimigo à distância.", "Flechas caem numa área à sua escolha.",
-			"Disparo em linha, enorme e em chamas."};
+			"Disparo em linha, enorme e em chamas.",
+			"Ergue uma barreira de fogo no lugar escolhido.", "Toca o inimigo ao lado: machuca e causa medo.",
+			"Cria uma cópia sua que atrai os inimigos por 12 turnos.", "Ergue pedras que bloqueiam a passagem por 10 turnos.",
+			"O chão ao redor fica sagrado por 10 turnos: cura você e queima mortos-vivos e demônios."};
 	private static final int[] COSTS = {20, 30, 30, 25, 40, 30, 60, 50, 70, 40, 80, 25,
 			50, 45, 40,
 			15, 30, 20, 20, 25, 25, 30, 45, 30, 35,
 			60, 30,
 			35, 25, 40, 30,
 			35, 40, 40, 60,
-			30, 45, 60};
+			30, 45, 60,
+			25, 30, 40, 30, 40};
 
 	private int energy = 100;
 
@@ -90,11 +97,11 @@ public class Fists extends Item {
 		switch (cls){
 			case FIGHTER:   return new int[]{0, 1, 3, 6, 8};
 			case ARCHER:    return new int[]{31, 35, 36, 37};
-			case SPECTRAL:  return new int[]{5, 7, 11, 32};
+			case SPECTRAL:  return new int[]{5, 7, 39, 40};
 			case SUMMONER:  return new int[]{9, 4, 10, 33};
-			case ELEMENTAL: return new int[]{0, 2, 11, 14, 26, 12, 25, 13};
+			case ELEMENTAL: return new int[]{38, 2, 11, 14, 41, 12, 25, 13};
 			case NECROMANCER: return new int[]{27, 28, 30, 29, 34};
-			case CLERIC:    return new int[]{15, 16, 17, 18, 19, 20, 21, 22, 23, 24};
+			case CLERIC:    return new int[]{15, 16, 17, 18, 19, 42, 21, 22, 23, 24};
 			default:        return null;
 		}
 	}
@@ -109,6 +116,11 @@ public class Fists extends Item {
 				GeneralAsset.JAMES_SPELL_SHIELD_OF_LIGHT, GeneralAsset.JAMES_SPELL_SUNRAY,
 				GeneralAsset.JAMES_SPELL_CLEANSE, GeneralAsset.JAMES_SPELL_RADIANCE,
 				GeneralAsset.JAMES_SPELL_SMITE, GeneralAsset.JAMES_SPELL_LAY_ON_HANDS};
+		if (power == 38) return GeneralAsset.JAMES_POWER_38;
+		if (power == 39) return GeneralAsset.JAMES_POWER_39;
+		if (power == 40) return GeneralAsset.JAMES_POWER_40;
+		if (power == 41) return GeneralAsset.JAMES_POWER_41;
+		if (power == 42) return GeneralAsset.JAMES_POWER_42;
 		if (power == 27) return GeneralAsset.JAMES_POWER_27;
 		if (power == 28) return GeneralAsset.JAMES_POWER_28;
 		if (power == 29) return GeneralAsset.JAMES_POWER_29;
@@ -277,11 +289,11 @@ public class Fists extends Item {
 		switch (cls){
 			case FIGHTER:     tiers = new int[][]{{0, 1}, {3}, {6}, {8}}; break;
 			case ARCHER:      tiers = new int[][]{{31}, {35}, {36}, {37}}; break;
-			case SPECTRAL:    tiers = new int[][]{{5}, {7}, {11}, {32}}; break;
+			case SPECTRAL:    tiers = new int[][]{{5}, {7}, {39}, {40}}; break;
 			case SUMMONER:    tiers = new int[][]{{9}, {4}, {10}, {33}}; break;
 			case NECROMANCER: tiers = new int[][]{{27, 28}, {30}, {29}, {34}}; break;
-			case CLERIC:      tiers = new int[][]{{15, 16, 18}, {17, 19, 24}, {21, 20}, {23, 22}}; break;
-			case ELEMENTAL:   tiers = new int[][]{{0, 2, 11}, {14, 26}, {12, 25}, {13}}; break;
+			case CLERIC:      tiers = new int[][]{{15, 16, 18}, {17, 19, 24}, {21, 42}, {23, 22}}; break;
+			case ELEMENTAL:   tiers = new int[][]{{38, 2, 11}, {14, 41}, {12, 25}, {13}}; break;
 			default:          return 1;
 		}
 		for (int t = 0; t < tiers.length; t++){
@@ -325,6 +337,10 @@ public class Fists extends Item {
 			case 35: now = "Dano: " + lo*3/2 + " a " + hi*3/2; break;
 			case 36: now = "Dano: " + lo*3/2 + " a " + hi*3/2 + " em cada um"; break;
 			case 37: now = "Dano: " + lo*4 + " a " + hi*4; break;
+			case 38: now = "Dano ao erguer: " + lo + " a " + hi + ", e o fogo queima quem passar"; break;
+			case 39: now = "Dano: " + lo*3/2 + " a " + hi*3/2; break;
+			case 40: now = "Vida da cópia: " + (15 + lvl*3); break;
+			case 42: now = "Cura por turno: " + (2 + lvl/5) + ". Dano por turno: " + (4 + lvl); break;
 			case 31: now = "Dano: " + lo*2 + " a " + hi*2; break;
 			case 32: now = "Escudo: " + (10 + lvl*2); break;
 			case 33: now = "Cura: " + (10 + lvl*2); break;
@@ -351,18 +367,26 @@ public class Fists extends Item {
 	static boolean aims(int power){
 		switch (power){
 			case 0: case 1: case 2: case 3: case 5: case 6: case 7: case 11: case 12: case 13:
-			case 15: case 20: case 23: case 28: case 30: case 31: case 35: case 36: case 37: return true;
+			case 15: case 20: case 23: case 28: case 30: case 31: case 35: case 36: case 37: case 38: case 39: case 41: return true;
 			default: return false;
 		}
 	}
 
 	/** poderes que só alcançam quem está ao lado */
 	static boolean melee(int power){
-		return power == 0 || power == 1 || power == 3 || power == 11 || power == 23;
+		return power == 0 || power == 1 || power == 3 || power == 11 || power == 23 || power == 39;
 	}
 
 	void choose(final Hero hero, final int power){
 		if (Phasing.blocks(hero)) return;
+		//atalho antigo de um poder que foi trocado
+		boolean mine = false;
+		int[] own = powersOf(hero.heroClass);
+		if (own != null) for (int p : own) mine |= p == power;
+		if (!mine){
+			GLog.w(NAMES[power] + " foi trocado. Tire o atalho e abra o livro.");
+			return;
+		}
 		if (!unlocked(power)){
 			GLog.w(NAMES[power] + " libera no nível " + unlockLevel(power) + ".");
 			return;
@@ -518,6 +542,13 @@ public class Fists extends Item {
 			Sample.INSTANCE.play(Assets.Sounds.ROCKS);
 			GLog.p("Sua pele endurece como pedra.");
 			finish(hero, power, 1f);
+		} else if (power == 40){
+			if (SpectralDouble.create(hero)) finish(hero, power, 1f);
+			else GLog.w("Não há espaço ao seu lado.");
+		} else if (power == 42){
+			HolyGround.create(hero);
+			holyFx(hero);
+			finish(hero, power, 1f);
 		} else if (power == 4){
 			shockwave(hero);
 			finish(hero, power, 1f);
@@ -545,7 +576,7 @@ public class Fists extends Item {
 		if (!Cheats.charges()) energy -= COSTS[power];
 		//o banquete vale para um poder que causa dano
 		Feast feast = hero.buff(Feast.class);
-		if (feast != null && power != 27 && power != 30 && power != 8 && power != 9 && power != 10 && power != 26 && power != 32 && power != 33) feast.detach();
+		if (feast != null && power != 27 && power != 30 && power != 8 && power != 9 && power != 10 && power != 26 && power != 32 && power != 33 && power != 40 && power != 41 && power != 42) feast.detach();
 		if (points(Talent.RESILIENT_CORE) > 0){
 			Buff.affect(hero, Barrier.class).setShield(3 * points(Talent.RESILIENT_CORE) + hero.lvl / 2);
 		}
@@ -557,6 +588,19 @@ public class Fists extends Item {
 	private void aimed(Hero hero, int power, int cell){
 		if (cell == hero.pos || !Dungeon.level.heroFOV[cell]){
 			GLog.w("Escolha um alvo que você esteja vendo.");
+			return;
+		}
+		if (power == 38){
+			hero.sprite.zap(cell);
+			fireWall(hero, cell);
+			finish(hero, power, 1f);
+			return;
+		}
+		if (power == 41){
+			if (StoneWall.raise(hero.pos, cell)){
+				hero.sprite.zap(cell);
+				finish(hero, power, 1f);
+			} else GLog.w("Não há espaço para as pedras.");
 			return;
 		}
 		if (power == 36){
@@ -690,6 +734,11 @@ public class Fists extends Item {
 			Sample.INSTANCE.play(Assets.Sounds.SHATTER);
 			target.damage(Math.round(punch(hero) * 3 / 2 * (1f + 0.2f * points(Talent.DEEP_WINTER))), this);
 			if (target.isAlive()) Buff.affect(target, Frost.class, 5f + 2 * points(Talent.DEEP_WINTER));
+		} else if (power == 39){
+			Fx.vortex(target.pos, 0x99FFDD, 1.2f);
+			Sample.INSTANCE.play(Assets.Sounds.CURSED);
+			target.damage(punch(hero) * 3 / 2, this);
+			if (target.isAlive()) Buff.affect(target, com.qsr.customspd.actors.buffs.Terror.class, 8f).object = hero.id();
 		} else if (power == 3){
 			Fx.vortex(target.pos, 0xAAEEFF, 1.5f);
 			Sample.INSTANCE.play(Assets.Sounds.HIT_CRUSH);
@@ -702,6 +751,43 @@ public class Fists extends Item {
 		}
 		Camera.main.shake(3f, 0.25f);
 		finish(hero, power, 1f);
+	}
+
+	/** casas em linha, atravessadas na frente de quem lança */
+	static ArrayList<Integer> line(int from, int cell, int half){
+		int w = Dungeon.level.width();
+		int dx = cell % w - from % w, dy = cell / w - from / w;
+		int step = Math.abs(dx) >= Math.abs(dy) ? w : 1;
+		ArrayList<Integer> cells = new ArrayList<>();
+		for (int i = -half; i <= half; i++){
+			int c = cell + i * step;
+			if (c >= 0 && c < Dungeon.level.length() && !Dungeon.level.solid[c]
+					&& (step == w || c / w == cell / w)) cells.add(c);
+		}
+		return cells;
+	}
+
+	private void fireWall(Hero hero, int cell){
+		Sample.INSTANCE.play(Assets.Sounds.BURNING);
+		Camera.main.shake(2f, 0.3f);
+		ArrayList<Integer> cells = line(hero.pos, cell, 2);
+		HashSet<Char> near = new HashSet<>();
+		for (int c : cells){
+			if (c == hero.pos) continue;
+			GameScene.add(Blob.seed(c, 6, Fire.class));
+			Fx.burst(c, 0xFF6600, 14);
+			Char ch = Actor.findChar(c);
+			if (ch != null && ch.alignment == Char.Alignment.ENEMY){
+				ch.damage(punch(hero), this);
+				if (ch.isAlive()) Buff.affect(ch, Burning.class).reignite(ch);
+			}
+			near.addAll(Hit.enemiesNear(c, 1));
+		}
+		if (Random.Float() < 0.5f * points(Talent.LIVING_FLAMES)){
+			for (Char ch : near){
+				if (ch.isAlive()) Buff.affect(ch, Burning.class).reignite(ch);
+			}
+		}
 	}
 
 	private void holyFx(Hero hero){
