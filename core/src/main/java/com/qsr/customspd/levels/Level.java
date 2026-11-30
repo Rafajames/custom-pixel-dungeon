@@ -1118,6 +1118,8 @@ public abstract class Level implements Bundlable {
 	}
 	
 	public void occupyCell( Char ch ){
+		//espectro não aciona armadilhas nem plantas
+		if (com.qsr.customspd.james.Phasing.on(ch) && !pit[ch.pos]) return;
 		if (!ch.isImmune(Web.class) && Blob.volumeAt(ch.pos, Web.class) > 0){
 			blobs.get(Web.class).clear(ch.pos);
 			Web.affectChar( ch );

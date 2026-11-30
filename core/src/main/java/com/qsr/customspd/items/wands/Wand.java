@@ -136,6 +136,8 @@ public abstract class Wand extends Item {
 
 	public boolean tryToZap( Hero owner, int target ){
 
+		if (com.qsr.customspd.james.Phasing.blocks(owner)) return false;
+
 		if (owner.buff(MagicImmune.class) != null){
 			GLog.w( Messages.get(this, "no_magic") );
 			return false;

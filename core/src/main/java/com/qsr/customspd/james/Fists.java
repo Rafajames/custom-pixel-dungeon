@@ -362,6 +362,7 @@ public class Fists extends Item {
 	}
 
 	void choose(final Hero hero, final int power){
+		if (Phasing.blocks(hero)) return;
 		if (!unlocked(power)){
 			GLog.w(NAMES[power] + " libera no nível " + unlockLevel(power) + ".");
 			return;

@@ -86,6 +86,8 @@ public class ElementalOrb extends Artifact {
 			element = (element + 1) % NAMES.length;
 			GLog.i("Orbe sintonizado em " + NAMES[element] + ".");
 			updateQuickslot();
+		} else if (com.qsr.customspd.james.Phasing.blocks(hero)) {
+			return;
 		} else if (charge < COST) {
 			GLog.w("O orbe precisa de " + COST + "% de carga.");
 		} else {

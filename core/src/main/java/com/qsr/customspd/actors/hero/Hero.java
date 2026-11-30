@@ -1242,6 +1242,11 @@ public class Hero extends Char {
 
 		enemy = action.target;
 
+		if (com.qsr.customspd.james.Phasing.blocks(this)) {
+			ready();
+			return false;
+		}
+
 		if (enemy.isAlive() && canAttack( enemy ) && !isCharmedBy( enemy ) && enemy.invisible == 0) {
 
 			if (heroClass.base() != HeroClass.DUELIST
@@ -1372,7 +1377,7 @@ public class Hero extends Char {
 	
 	@Override
 	public void damage( int dmg, Object src ) {
-		if (com.qsr.customspd.james.Cheats.god()) return;
+		if (com.qsr.customspd.james.Cheats.god() || com.qsr.customspd.james.Phasing.on(this)) return;
 
 		if (buff(TimekeepersHourglass.timeStasis.class) != null)
 			return;
@@ -1543,7 +1548,8 @@ public class Hero extends Char {
 			path = null;
 
 			if (Actor.findChar( target ) == null) {
-				if (Dungeon.level.passable[target] || Dungeon.level.avoid[target]) {
+				if (Dungeon.level.passable[target] || Dungeon.level.avoid[target]
+						|| (com.qsr.customspd.james.Phasing.on(this) && Dungeon.level.insideMap(target))) {
 					step = target;
 				}
 				if (walkingToVisibleTrapInFog
@@ -1575,6 +1581,12 @@ public class Hero extends Char {
 				boolean[] passable = new boolean[len];
 				for (int i = 0; i < len; i++) {
 					passable[i] = p[i] && (v[i] || m[i]);
+				}
+				//espectro: qualquer casa dentro do mapa, menos buraco no meio do caminho
+				if (com.qsr.customspd.james.Phasing.on(this)) {
+					for (int i = 0; i < len; i++) {
+						passable[i] = Dungeon.level.insideMap(i) && (!Dungeon.level.pit[i] || i == target);
+					}
 				}
 
 				PathFinder.Path newpath = Dungeon.findPath(this, target, passable, fieldOfView, true);
@@ -1805,6 +1817,8 @@ public class Hero extends Char {
 	
 	@Override
 	public boolean add( Buff buff ) {
+
+		if (buff.type == Buff.buffType.NEGATIVE && com.qsr.customspd.james.Phasing.on(this)) return false;
 
 		if (buff(TimekeepersHourglass.timeStasis.class) != null) {
 			return false;

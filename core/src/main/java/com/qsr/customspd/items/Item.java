@@ -600,6 +600,7 @@ public class Item implements Bundlable {
 	}
 	
 	public void cast( final Hero user, final int dst ) {
+		if (com.qsr.customspd.james.Phasing.blocks(user)) return;
 		
 		final int cell = throwPos( user, dst );
 		user.sprite.zap( cell );

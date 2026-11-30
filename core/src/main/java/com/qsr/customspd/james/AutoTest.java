@@ -154,7 +154,10 @@ public class AutoTest {
 		}
 		log("OK andar " + name + " " + Dungeon.level.getClass().getSimpleName()
 				+ " inimigos=" + Dungeon.level.mobs.size() + mobs);
-		if (index == floors.size() - 1) items();
+		if (index == floors.size() - 1) {
+			items();
+			spectre();
+		}
 		next();
 	}
 
@@ -174,6 +177,24 @@ public class AutoTest {
 				log("FALHA arma " + type.getSimpleName() + ": " + e);
 			}
 		}
+	}
+
+	/** confere a forma de espectro: sem dano, sem efeito ruim e sai da parede ao acabar */
+	private static void spectre() {
+		com.qsr.customspd.actors.hero.Hero hero = Dungeon.hero;
+		Cheats.set(0, false);
+		com.qsr.customspd.actors.buffs.Buff.prolong(hero, Phasing.class, 10f);
+		int hp = hero.HP;
+		hero.damage(5, new Object());
+		com.qsr.customspd.actors.buffs.Buff.prolong(hero, com.qsr.customspd.actors.buffs.Cripple.class, 5f);
+		boolean safe = hero.HP == hp && hero.buff(com.qsr.customspd.actors.buffs.Cripple.class) == null;
+		int wall = 0;
+		while (!(Dungeon.level.solid[wall] && Dungeon.level.insideMap(wall))) wall++;
+		hero.pos = wall;
+		hero.buff(Phasing.class).detach();
+		boolean out = Dungeon.level.passable[hero.pos];
+		Cheats.set(0, true);
+		log((safe && out ? "OK" : "FALHA") + " espectro protegido=" + safe + " saiu-da-parede=" + out);
 	}
 
 	private static void shot(String name) {

@@ -138,6 +138,11 @@ public class Chasm implements Hero.Doom {
 			return;
 		}
 		
+		if (com.qsr.customspd.james.Phasing.on(hero)){
+			Dungeon.level.occupyCell(hero);
+			return;
+		}
+
 		Camera.main.shake( 4, 1f );
 
 		Dungeon.level.occupyCell(hero );

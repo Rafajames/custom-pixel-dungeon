@@ -4,8 +4,6 @@ import com.qsr.customspd.Assets;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Char;
 import com.qsr.customspd.actors.buffs.Buff;
-import com.qsr.customspd.actors.buffs.Haste;
-import com.qsr.customspd.actors.buffs.Invisibility;
 import com.qsr.customspd.actors.buffs.MagicImmune;
 import com.qsr.customspd.actors.buffs.Paralysis;
 import com.qsr.customspd.actors.hero.Hero;
@@ -69,6 +67,8 @@ public abstract class Treasure extends Artifact {
 			GLog.w("Equipe o tesouro primeiro.");
 		} else if (cursed || hero.buff(MagicImmune.class) != null) {
 			GLog.w("O tesouro não responde.");
+		} else if (Phasing.blocks(hero)) {
+			return;
 		} else if (charge < cost()) {
 			GLog.w("Precisa de " + cost() + "% de carga.");
 		} else if (use(hero)) {
@@ -171,10 +171,9 @@ public abstract class Treasure extends Artifact {
 	public static class SpectralMask extends Treasure {
 		{ image = GeneralAsset.JAMES_MASK; }
 		String label() { return "Máscara Espectral"; }
-		String text() { return "Você vira um fantasma: invisível e mais rápido por alguns turnos."; }
+		String text() { return "Você vira um espectro: atravessa paredes, cai nos buracos sem dano e nada o afeta, mas não pode atacar."; }
 		@Override boolean use(Hero hero) {
-			Buff.affect(hero, Invisibility.class, 6f + level());
-			Buff.prolong(hero, Haste.class, 6f + level());
+			Buff.prolong(hero, Phasing.class, 8f + level());
 			Fx.vortex(hero.pos, 0x9966FF, 2f);
 			Sample.INSTANCE.play(Assets.Sounds.MELD);
 			return true;
