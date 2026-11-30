@@ -292,7 +292,7 @@ if __name__ == '__main__':
         for tier in range(8):
             for i in range(21):
                 sheet.paste(frame(c, i, tier), (i * FW, tier * FH))
-        sheet.save(D + f'sprites/chars/james_{kind}.png')
+        # as folhas do jogo agora vêm de make_hero_sprites.py
         for col, i in enumerate(shown):
             preview.alpha_composite(frame(c, i).resize((FW * S, FH * S), Image.NEAREST), (col * 18 * S + S, n * 17 * S + S))
         splash(kind)
