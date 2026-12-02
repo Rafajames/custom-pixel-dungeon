@@ -12,14 +12,15 @@ HUNT_HAIR='c8ba23 9e791c e2da5f f9ed43'
 DUE_HAIR='1f131a 271a23 190e14 0f070b'
 DUE_SKIN='734e4d 5f3a34 2c1b13 6c4540 351c15 4e2e23'
 WAR_HAIR='be390c 97310d dc7937 752b0e ad693c c4703a'
+MAGE_HAIR='f3f3f4 e8e8e9 ced1d2 a6abad 6d7477'
 SKIN='ffdabf dcb497 be7f59 b89778 855938 ffba8f'
 C={ # base, trocas de cor, olhos, armadura final (escuro->claro)
  'fighter':('rogue', {**cmap(ROGUE_HAIR,'14121c 221f30 0c0b12 2c2840 3a3552')}, None, ('3a0a0a','8c1a1a','d83a2a')),
  'archer':('huntress', {**cmap(HUNT_HAIR,'4a9a44 28602c 7cc864 62b454')}, '1c6a3a', ('12301a','2c6a34','6cb45a')),
- 'spectral':('duelist', {**cmap(DUE_HAIR,'c8d8e8 e4f0fa a4b8d0 8898b4'), **cmap(DUE_SKIN,'dce8f0 c0d0e0 8496ac d0deea 9cb0c4 b4c4d8')}, '1ea8f0', ('14285a','2c58a8','80b8f0')),
+ 'spectral':('huntress', {**cmap(HUNT_HAIR,'c8d8e8 a4b8d0 e4f0fa f4faff'), **cmap(SKIN,'dce8f0 c0d0e0 9cb0c4 b4c4d8 8496ac d0deea')}, '1ea8f0', ('14285a','2c58a8','80b8f0')),
  'summoner':('duelist', {**cmap(DUE_HAIR,'6a2a88 8438a4 521e6c 3c1450'), **cmap(DUE_SKIN,'ffdabf dcb497 855938 ffdabf b89778 be7f59')}, None, ('2c0e44','5e2488','a860d0')),
  'elemental':('warrior', {**cmap(WAR_HAIR,'ff8a14 e84a0c ffd23c c42a08 ff6a10 ffa81c')}, None, ('5a1406','c0400c','ffa020')),
- 'necromancer':('duelist', {**cmap(DUE_HAIR,'26322c 303e36 1a241f 101814'), **cmap(DUE_SKIN,'c4d4b4 a8bc9c 5c6c54 b8caa8 748468 94a888')}, '38d85c', ('0c140e','24342a','55705c')),
+ 'necromancer':('mage', {**cmap(MAGE_HAIR,'3a4a40 303e36 26322c 1a241f 101814'), **cmap(SKIN,'c4d4b4 a8bc9c 94a888 b8caa8 5c6c54 b8caa8')}, '38d85c', ('0c140e','24342a','55705c')),
 }
 def eyes(f):
     for y in range(2,13):
@@ -111,13 +112,12 @@ def accessories(name,img,X,ey):
     if name=='fighter':
         for dx,dy in ((-2,-3),(0,-4),(2,-3),(3,-4),(5,-3),(1,-3),(-1,-3),(4,-3)): P(img,X+dx,ey+dy,'14121c')
     if name=='archer':
-        P(img,X-5,ey+1,'50d2c8')
         for y,a,b in ((ey-4,0,1),(ey-3,-2,3)): R(y,X+a,X+b,'28602c')
         P(img,X+1,ey-4,'7cc864')
     if name=='spectral':
         R(ey-4,X-1,X+3,'fade8c'); R(ey-3,X-2,X+4,'aa2832'); R(ey-2,X-5,X+7,'e2be68')
         P(img,X-5,ey-2,'b4883e'); P(img,X+7,ey-2,'b4883e')
-        R(ey+4,X-2,X+3,'3a80d4'); P(img,X-3,ey+4,'3a80d4'); P(img,X-4,ey+5,'204c96'); P(img,X-5,ey+5,'6eb0fa')
+        R(ey+4,X-2,X+3,'3a80d4')
     if name=='summoner':
         for dx,dy,c in ((-3,-2,'c3a578'),(-4,-3,'fae6be'),(-5,-3,'fae6be'),(-5,-4,'fae6be'),(5,-2,'c3a578'),(6,-3,'fae6be'),(6,-4,'fae6be')): P(img,X+dx,ey+dy,c)
     if name=='elemental':
