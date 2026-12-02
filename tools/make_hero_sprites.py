@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Personagens novos sobre o corpo dos originais (mesmas roupas), com cabeça, armadura de classe
 e adereços próprios, em quadros de 16x15. Rodar na raiz do repositório.
-Armas e livro de leitura vêm de make_sprites.py."""
+Sem armas (como os originais); o livro de leitura vem de make_sprites.py."""
 from PIL import Image
 D='core/src/main/assets/sprites/chars/'
 OUT=D
@@ -139,10 +139,7 @@ def full(name,narrow):
                 e=eyes(raw); dy=max(0,top(i)-top(0))
                 ex,ey=e if e else (6,4+dy)
                 accessories(name,img,ex+2,ey)
-                if i not in (19,20):
-                    weapon=c['up'] if i==13 else c['out'] if i in (14,15) else c['rest']
-                    old.draw(img,weapon.items(),colors,0,dy)
-                else:
+                if i in (19,20):                          # sem arma: so o livro quando le
                     cover={'C':old.rgb(c['book']),'P':(232,222,190),'y':(240,190,62),'k':old.K}
                     rows=['kkkkkkkk','kCCkCCCk','kCykCyCk','kCCkCCCk','kPPkPPPk'] if i==19 else ['kkkkkkkk','kPPkPPPk','kPPkPPPk','kCCkCCCk','kkkkkkkk']
                     old.draw(img,[(8+j,'....'+r+'....') for j,r in enumerate(rows)],cover)
