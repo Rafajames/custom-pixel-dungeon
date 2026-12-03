@@ -118,7 +118,8 @@ abstract public class Weapon extends KindOfWeapon {
 			float uses = Math.min( availableUsesToID, Talent.itemIDSpeedFactor(Dungeon.hero, this) );
 			availableUsesToID -= uses;
 			usesLeftToID -= uses;
-			if (usesLeftToID <= 0) {
+			//com o Fragmento do Esquecimento a identificação passiva fica desligada (identifica pelo fragmento)
+			if (usesLeftToID <= 0 && !com.qsr.customspd.items.trinkets.ShardOfOblivion.passiveIDDisabled()) {
 				identify();
 				GLog.p( Messages.get(Weapon.class, "identify") );
 				Badges.validateItemLevelAquired( this );
@@ -136,6 +137,11 @@ abstract public class Weapon extends KindOfWeapon {
 		}
 	}
 	
+	/** pronto para identificar (usado pelo Fragmento do Esquecimento) */
+	public boolean readyToIdentify(){
+		return !isIdentified() && usesLeftToID <= 0;
+	}
+
 	private static final String USES_LEFT_TO_ID = "uses_left_to_id";
 	private static final String AVAILABLE_USES  = "available_uses";
 	private static final String ENCHANTMENT	    = "enchantment";
@@ -314,10 +320,10 @@ abstract public class Weapon extends KindOfWeapon {
 		//30% chance to be cursed
 		//10% chance to be enchanted
 		float effectRoll = Random.Float();
-		if (effectRoll < 0.3f) {
+		if (effectRoll < 0.3f * com.qsr.customspd.items.trinkets.ParchmentScrap.curseChanceMultiplier()) {
 			enchant(Enchantment.randomCurse());
 			cursed = true;
-		} else if (effectRoll >= 0.9f){
+		} else if (effectRoll >= 1f - (0.1f * com.qsr.customspd.items.trinkets.ParchmentScrap.enchantChanceMultiplier())){
 			enchant();
 		}
 

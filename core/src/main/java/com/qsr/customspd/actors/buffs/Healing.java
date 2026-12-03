@@ -68,13 +68,33 @@ public class Healing extends Buff {
 		return true;
 	}
 	
+	private int bloodVialLimitingLevel = -1;
+
 	private int healingThisTick(){
-		return (int)GameMath.gate(1,
+		int heal = (int)GameMath.gate(1,
 				Math.round(healingLeft * percentHealPerTick) + flatHealPerTick,
 				healingLeft);
+		if (bloodVialLimitingLevel != -1 && heal > com.qsr.customspd.items.trinkets.VialOfBlood.maxHealPerTurn(bloodVialLimitingLevel)){
+			heal = com.qsr.customspd.items.trinkets.VialOfBlood.maxHealPerTurn(bloodVialLimitingLevel);
+		}
+		return heal;
+	}
+
+	/** frasco de sangue: cura mais no total, porém mais devagar */
+	public void setHeal(int amount, float percentPerTick, int flatPerTick, boolean applyVialEffect){
+		if (applyVialEffect && com.qsr.customspd.items.trinkets.VialOfBlood.delayBurstHealing()){
+			amount = Math.round(amount * com.qsr.customspd.items.trinkets.VialOfBlood.totalHealMultiplier());
+			bloodVialLimitingLevel = com.qsr.customspd.items.trinkets.VialOfBlood.bloodVialLevel();
+		} else {
+			bloodVialLimitingLevel = -1;
+		}
+		healingLeft = amount;
+		percentHealPerTick = percentPerTick;
+		flatHealPerTick = flatPerTick;
 	}
 	
 	public void setHeal(int amount, float percentPerTick, int flatPerTick){
+		bloodVialLimitingLevel = -1;
 		healingLeft = amount;
 		percentHealPerTick = percentPerTick;
 		flatHealPerTick = flatPerTick;

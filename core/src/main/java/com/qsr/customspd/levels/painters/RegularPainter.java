@@ -463,7 +463,8 @@ public abstract class RegularPainter extends Painter {
 			validCells.remove(trapPos);
 			validNonHallways.remove(trapPos);
 
-			if (i < nTraps) trap.hide();
+			//mecanismo de armadilha: parte das armadilhas escondidas já aparece revelada
+			if (i < nTraps && Random.Float() >= com.qsr.customspd.items.trinkets.TrapMechanism.revealHiddenTrapChance()) trap.hide();
 			else            trap.reveal();
 
 			l.setTrap( trap, trapPos );

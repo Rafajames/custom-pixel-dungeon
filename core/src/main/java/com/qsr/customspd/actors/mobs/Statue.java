@@ -184,7 +184,9 @@ public class Statue extends Mob {
 	}
 
 	public static Statue random(){
-		if (Random.Int(10) == 0){
+		float altChance = 1/10f * com.qsr.customspd.items.trinkets.RatSkull.exoticChanceMultiplier();
+		if (altChance > 0.1f) altChance = (altChance+0.1f)/2f; //metade do efeito aqui
+		if (Random.Float() < altChance){
 			return new ArmoredStatue();
 		} else {
 			return new Statue();

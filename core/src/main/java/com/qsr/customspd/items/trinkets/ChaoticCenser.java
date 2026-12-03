@@ -46,7 +46,6 @@ import com.qsr.customspd.assets.GeneralAsset;
 import com.qsr.customspd.ui.TargetHealthIndicator;
 import com.qsr.customspd.utils.GLog;
 import com.watabou.noosa.audio.Sample;
-import com.watabou.utils.BArray;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.PathFinder;
 import com.watabou.utils.Random;
@@ -161,7 +160,7 @@ public class ChaoticCenser extends Trinket {
 			case 0: default:
 				do {
 					gasToSpawn = Random.element(COMMON_GASSES.keySet());
-				} while (!Regeneration.regenOn() && gasToSpawn == Regrowth.class);
+				} while (false && gasToSpawn == Regrowth.class);
 				gasQuantity = COMMON_GASSES.get(gasToSpawn);
 				break;
 			case 1:
@@ -175,7 +174,7 @@ public class ChaoticCenser extends Trinket {
 		}
 
 		HashMap<Integer, Float> candidateCells = new HashMap<>();
-		PathFinder.buildDistanceMap(Dungeon.hero.pos, BArray.not(Dungeon.level.solid, null), 6);
+		PathFinder.buildDistanceMap(Dungeon.hero.pos, notSolid(), 6);
 
 		//spawn gas in a random visible cell 2-6 tiles away
 		for (int i = 0; i < Dungeon.level.length(); i++){
@@ -221,7 +220,6 @@ public class ChaoticCenser extends Trinket {
 				Buff.affect(Dungeon.hero, GasSpewer.class, Dungeon.hero.cooldown()).set(targetCell, gasToSpawn, (int)gasQuantity);
 				GLog.w(Messages.get(ChaoticCenser.class, "spew", Messages.titleCase(Messages.get(gasToSpawn, "name")) ));
 				if (target.sprite != null && target.sprite.parent != null) {
-					GameScene.targetedCell(targetCell, Dungeon.hero.cooldown());
 				}
 				return true;
 			}
@@ -245,7 +243,6 @@ public class ChaoticCenser extends Trinket {
 			this.targetCell = targetCell;
 
 			depth = Dungeon.depth;
-			branch = Dungeon.branch;
 
 			this.gasType = gasType;
 			this.gasQuantity = gasQuantity;
@@ -254,7 +251,7 @@ public class ChaoticCenser extends Trinket {
 		@Override
 		public boolean act() {
 
-			if (depth == Dungeon.depth && branch == Dungeon.branch){
+			if (depth == Dungeon.depth){
 				GameScene.add(Blob.seed(targetCell, gasQuantity, gasType));
 
 				//corrosion starts at the same level as potion of corrosive gas
@@ -329,15 +326,22 @@ public class ChaoticCenser extends Trinket {
 
 	private static final HashMap<Class<? extends Blob>, Integer> MISSILE_VFX = new HashMap<>();
 	static {
-		MISSILE_VFX.put(ToxicGas.class, MagicMissile.SPECK + Speck.TOXIC);
-		MISSILE_VFX.put(ConfusionGas.class, MagicMissile.SPECK + Speck.CONFUSION);
+		MISSILE_VFX.put(ToxicGas.class, MagicMissile.MAGIC_MISSILE);
+		MISSILE_VFX.put(ConfusionGas.class, MagicMissile.MAGIC_MISSILE);
 		MISSILE_VFX.put(Regrowth.class, MagicMissile.FOLIAGE);
-		MISSILE_VFX.put(StormCloud.class, MagicMissile.SPECK + Speck.STORM);
-		MISSILE_VFX.put(SmokeScreen.class, MagicMissile.SPECK + Speck.SMOKE);
-		MISSILE_VFX.put(StenchGas.class, MagicMissile.SPECK + Speck.STENCH);
-		MISSILE_VFX.put(Inferno.class, MagicMissile.SPECK + Speck.INFERNO);
-		MISSILE_VFX.put(Blizzard.class, MagicMissile.SPECK + Speck.BLIZZARD);
-		MISSILE_VFX.put(CorrosiveGas.class, MagicMissile.SPECK + Speck.CORROSION);
+		MISSILE_VFX.put(StormCloud.class, MagicMissile.MAGIC_MISSILE);
+		MISSILE_VFX.put(SmokeScreen.class, MagicMissile.MAGIC_MISSILE);
+		MISSILE_VFX.put(StenchGas.class, MagicMissile.MAGIC_MISSILE);
+		MISSILE_VFX.put(Inferno.class, MagicMissile.MAGIC_MISSILE);
+		MISSILE_VFX.put(Blizzard.class, MagicMissile.MAGIC_MISSILE);
+		MISSILE_VFX.put(CorrosiveGas.class, MagicMissile.MAGIC_MISSILE);
+	}
+
+	private static boolean[] notSolid(){
+		boolean[] solid = Dungeon.level.solid;
+		boolean[] result = new boolean[solid.length];
+		for (int i = 0; i < solid.length; i++) result[i] = !solid[i];
+		return result;
 	}
 
 }

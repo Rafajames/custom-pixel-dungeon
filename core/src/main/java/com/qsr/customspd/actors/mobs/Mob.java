@@ -880,6 +880,8 @@ public abstract class Mob extends Char {
 			}
 		}
 
+		dropBonus += com.qsr.customspd.items.trinkets.ShardOfOblivion.lootChanceMultiplier()-1f;
+
 		return lootChance * dropBonus;
 	}
 	

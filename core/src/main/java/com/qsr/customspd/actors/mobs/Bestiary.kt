@@ -56,7 +56,8 @@ object Bestiary {
     //switches out regular mobs for their alt versions when appropriate
     private fun swapMobAlts(rotation: MutableList<Class<out Mob?>>) {
         for (i in rotation.indices) {
-            if (Random.Int(50) == 0) {
+            //crânio de rato: mais inimigos raros
+            if (Random.Float() < 1 / 50f * com.qsr.customspd.items.trinkets.RatSkull.exoticChanceMultiplier()) {
                 var cl = rotation[i]
                 if (cl == Rat::class.java) {
                     cl = Albino::class.java

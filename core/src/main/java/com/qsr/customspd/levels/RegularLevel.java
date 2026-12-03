@@ -441,7 +441,14 @@ public abstract class RegularLevel extends Level {
 			case 1:
 			case 2:
 			case 3:
+				type = Heap.Type.CHEST;
+				break;
 			case 4:
+				//dente de mímico: cada +1x de mímicos vira 25% de chance aqui
+				if (Random.Float() < (com.qsr.customspd.items.trinkets.MimicTooth.mimicChanceMultiplier() - 1f)/4f && findMob(cell) == null){
+					mobs.add(Mimic.spawnAt(cell, toDrop));
+					continue;
+				}
 				type = Heap.Type.CHEST;
 				break;
 			case 5:
@@ -459,7 +466,7 @@ public abstract class RegularLevel extends Level {
 			if ((toDrop instanceof Artifact && Random.Int(2) == 0) ||
 					(toDrop.isUpgradable() && Random.Int(4 - toDrop.level()) == 0)){
 
-				if (Dungeon.depth > 1 && Random.Int(10) == 0 && findMob(cell) == null){
+				if (Dungeon.depth > 1 && Random.Float() < 1/10f * com.qsr.customspd.items.trinkets.MimicTooth.mimicChanceMultiplier() && findMob(cell) == null){
 					mobs.add(Mimic.spawnAt(cell, toDrop, GoldenMimic.class));
 				} else {
 					Heap dropped = drop(toDrop, cell);
@@ -697,6 +704,32 @@ public abstract class RegularLevel extends Level {
 
 		}
 
+		Random.popGenerator();
+
+		//luneta rachada: itens extras pelo andar
+		Random.pushGenerator(Random.Long());
+			int extraItems = (int)(Random.Float() + com.qsr.customspd.items.trinkets.CrackedSpyglass.extraLootChance());
+			for (int i = 0; i < extraItems; i++){
+				int cell = randomDropCell();
+				if (map[cell] == Terrain.HIGH_GRASS || map[cell] == Terrain.FURROWED_GRASS) {
+					map[cell] = Terrain.GRASS;
+					losBlocking[cell] = false;
+				}
+				drop( Generator.randomUsingDefaults(), cell);
+			}
+		Random.popGenerator();
+
+		//cristais exóticos: uma poção ou pergaminho extra
+		Random.pushGenerator(Random.Long());
+			if (Random.Float() < com.qsr.customspd.items.trinkets.ExoticCrystals.extraConsumableChance()){
+				Item extra = Generator.random(Random.oneOf(Generator.Category.POTION, Generator.Category.SCROLL));
+				int cell = randomDropCell();
+				if (map[cell] == Terrain.HIGH_GRASS || map[cell] == Terrain.FURROWED_GRASS) {
+					map[cell] = Terrain.GRASS;
+					losBlocking[cell] = false;
+				}
+				drop( extra, cell );
+			}
 		Random.popGenerator();
 
 	}

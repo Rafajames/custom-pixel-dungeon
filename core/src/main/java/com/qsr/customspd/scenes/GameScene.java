@@ -595,6 +595,14 @@ public class GameScene extends PixelScene {
 		}
 
 		if (!invVisible) toggleInvPane();
+		//relógio de sol: avisa quando a noite deixa os inimigos mais frequentes
+		com.qsr.customspd.items.trinkets.DimensionalSundial.sundialWarned = true;
+		if (com.qsr.customspd.items.trinkets.DimensionalSundial.spawnMultiplierAtCurrentTime() > 1){
+			GLog.w(Messages.get(com.qsr.customspd.items.trinkets.DimensionalSundial.class, "warning"));
+		} else {
+			com.qsr.customspd.items.trinkets.DimensionalSundial.sundialWarned = false;
+		}
+
 		fadeIn();
 
 		//re-show WndResurrect if needed

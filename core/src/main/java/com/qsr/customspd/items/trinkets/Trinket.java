@@ -124,7 +124,6 @@ public abstract class Trinket extends Item {
 			ingredients.get(0).quantity(0);
 			result.upgrade();
 
-			Catalog.countUse(result.getClass());
 
 			return result;
 		}

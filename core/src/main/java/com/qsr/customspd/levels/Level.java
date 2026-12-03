@@ -231,7 +231,14 @@ public abstract class Level implements Bundlable {
 					if (Dungeon.depth > 1) {
 						//50% chance of getting a level feeling
 						//~7.15% chance for each feeling
-						switch (Random.Int( 14 )) {
+						//bugigangas: o tufo de musgo e o mecanismo de armadilha podem forçar o clima do andar
+						float mossyChance = Random.Float();
+						float trapMechChance = Random.Float();
+						if (mossyChance < com.qsr.customspd.items.trinkets.MossyClump.overrideNormalLevelChance()){
+							feeling = com.qsr.customspd.items.trinkets.MossyClump.getNextFeeling();
+						} else if (trapMechChance < com.qsr.customspd.items.trinkets.TrapMechanism.overrideNormalLevelChance()) {
+							feeling = com.qsr.customspd.items.trinkets.TrapMechanism.getNextFeeling();
+						} else switch (Random.Int( 14 )) {
 							case 0:
 								feeling = Feeling.CHASM;
 								break;
@@ -743,6 +750,11 @@ public abstract class Level implements Bundlable {
 	}
 
 	public float respawnCooldown(){
+		//relógio de sol dimensional: muda o ritmo dos inimigos conforme a hora real
+		return respawnCooldownBase() / com.qsr.customspd.items.trinkets.DimensionalSundial.spawnMultiplierAtCurrentTime();
+	}
+
+	private float respawnCooldownBase(){
 		if (Statistics.amuletObtained){
 			if (Dungeon.depth == 1){
 				//very fast spawns on floor 1! 0/2/4/6/8/10/12, etc.
@@ -1308,6 +1320,7 @@ public abstract class Level implements Bundlable {
 			int viewDist = c.viewDistance;
 			if (c instanceof Hero){
 				viewDist *= 1f + 0.25f*((Hero) c).pointsInTalent(Talent.FARSIGHT);
+				viewDist *= com.qsr.customspd.items.trinkets.EyeOfNewt.visionRangeMultiplier();
 			}
 			
 			ShadowCaster.castShadow( cx, cy, fieldOfView, blocking, viewDist );
@@ -1378,9 +1391,10 @@ public abstract class Level implements Bundlable {
 						heroMindFov[mob.pos + i] = true;
 					}
 				}
-			} else if (((Hero) c).hasTalent(Talent.HEIGHTENED_SENSES)) {
+			} else if (((Hero) c).hasTalent(Talent.HEIGHTENED_SENSES) || com.qsr.customspd.items.trinkets.EyeOfNewt.mindVisionRange() > 0) {
 				Hero h = (Hero) c;
-				int range = 1+h.pointsInTalent(Talent.HEIGHTENED_SENSES);
+				int range = h.hasTalent(Talent.HEIGHTENED_SENSES) ? 1+h.pointsInTalent(Talent.HEIGHTENED_SENSES) : 0;
+				range = Math.max(range, com.qsr.customspd.items.trinkets.EyeOfNewt.mindVisionRange());
 				for (Mob mob : mobs) {
 					int p = mob.pos;
 					if (!fieldOfView[p] && distance(c.pos, p) <= range) {

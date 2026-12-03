@@ -113,8 +113,15 @@ public class HighGrass {
 			
 			if (naturalismLevel >= 0) {
 				// Seed, scales from 1/25 to 1/9
-				if (Random.Int(25 - (naturalismLevel * 4)) == 0) {
-					level.drop(Generator.random(Generator.Category.SEED), pos).sprite.drop();
+				float lootChance = 1/(25f - naturalismLevel*4f);
+				//semente petrificada: mais itens no mato, às vezes uma runa no lugar da semente
+				lootChance *= com.qsr.customspd.items.trinkets.PetrifiedSeed.grassLootMultiplier();
+				if (Random.Float() < lootChance) {
+					if (Random.Float() < com.qsr.customspd.items.trinkets.PetrifiedSeed.stoneInsteadOfSeedChance()) {
+						level.drop(Generator.randomUsingDefaults(Generator.Category.STONE), pos).sprite.drop();
+					} else {
+						level.drop(Generator.random(Generator.Category.SEED), pos).sprite.drop();
+					}
 				}
 				
 				// Dew, scales from 1/6 to 1/4

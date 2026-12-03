@@ -197,7 +197,7 @@ public class Piranha extends Mob {
 	}
 
 	public static Piranha random(){
-		if (Random.Int(50) == 0){
+		if (Random.Float() < 1/50f * com.qsr.customspd.items.trinkets.RatSkull.exoticChanceMultiplier()){
 			return new PhantomPiranha();
 		} else {
 			return new Piranha();

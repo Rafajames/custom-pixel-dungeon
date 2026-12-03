@@ -343,6 +343,16 @@ public class Item implements Bundlable {
 		return this;
 	}
 	
+	/** cópia completa do item (do Shattered 2.5), usada pelas bugigangas */
+	public Item duplicate(){
+		Item dupe = com.watabou.utils.Reflection.newInstance(getClass());
+		if (dupe == null) return null;
+		com.watabou.utils.Bundle copy = new com.watabou.utils.Bundle();
+		this.storeInBundle(copy);
+		dupe.restoreFromBundle(copy);
+		return dupe;
+	}
+
 	public boolean isSimilar( Item item ) {
 		return level == item.level && getClass() == item.getClass();
 	}

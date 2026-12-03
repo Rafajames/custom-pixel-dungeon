@@ -225,6 +225,10 @@ abstract public class KindOfWeapon extends EquipableItem {
 	abstract public int max(int lvl);
 
 	public int damageRoll( Char owner ) {
+		//trevo de treze folhas: altera as rolagens de dano do herói
+		if (owner == Dungeon.hero && Random.Float() < com.qsr.customspd.items.trinkets.ThirteenLeafClover.alterHeroDamageChance()){
+			return com.qsr.customspd.items.trinkets.ThirteenLeafClover.alterDamageRoll(min(), max());
+		}
 		return Random.NormalIntRange( min(), max() );
 	}
 	

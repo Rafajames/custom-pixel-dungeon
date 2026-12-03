@@ -517,7 +517,6 @@ public class Generator {
 					com.qsr.customspd.items.trinkets.ThirteenLeafClover.class,
 					com.qsr.customspd.items.trinkets.TrapMechanism.class,
 					com.qsr.customspd.items.trinkets.MimicTooth.class,
-					com.qsr.customspd.items.trinkets.WondrousResin.class,
 					com.qsr.customspd.items.trinkets.EyeOfNewt.class,
 					com.qsr.customspd.items.trinkets.SaltCube.class,
 					com.qsr.customspd.items.trinkets.VialOfBlood.class,
@@ -526,7 +525,7 @@ public class Generator {
 					com.qsr.customspd.items.trinkets.FerretTuft.class,
 					com.qsr.customspd.items.trinkets.CrackedSpyglass.class
 			};
-			TRINKET.defaultProbs = new float[]{ 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
+			TRINKET.defaultProbs = new float[]{ 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
 			TRINKET.probs = TRINKET.defaultProbs.clone();
 		}
 	}
@@ -619,12 +618,26 @@ public class Generator {
 					cat.dropped++;
 				}
 
-				return ((Item) Reflection.newInstance(cat.classes[i])).random();
+				return ((Item) Reflection.newInstance(exoticSwap(cat.classes[i]))).random();
 		}
 	}
 
 	//overrides any deck systems and always uses default probs
 	// except for artifacts, which must always use a deck
+	/** cristais exóticos: poções e pergaminhos podem vir na versão exótica */
+	private static Class<?> exoticSwap(Class<?> itemCls){
+		if (com.qsr.customspd.items.potions.exotic.ExoticPotion.regToExo.containsKey(itemCls)){
+			if (Random.Float() < com.qsr.customspd.items.trinkets.ExoticCrystals.consumableExoticChance()){
+				return com.qsr.customspd.items.potions.exotic.ExoticPotion.regToExo.get(itemCls);
+			}
+		} else if (com.qsr.customspd.items.scrolls.exotic.ExoticScroll.regToExo.containsKey(itemCls)){
+			if (Random.Float() < com.qsr.customspd.items.trinkets.ExoticCrystals.consumableExoticChance()){
+				return com.qsr.customspd.items.scrolls.exotic.ExoticScroll.regToExo.get(itemCls);
+			}
+		}
+		return itemCls;
+	}
+
 	public static Item randomUsingDefaults( Category cat ){
 		if (cat == Category.WEAPON){
 			return randomWeapon(true);
@@ -633,7 +646,7 @@ public class Generator {
 		} else if (cat.defaultProbs == null || cat == Category.ARTIFACT) {
 			return random(cat);
 		} else {
-			return ((Item) Reflection.newInstance(cat.classes[Random.chances(cat.defaultProbs)])).random();
+			return ((Item) Reflection.newInstance(exoticSwap(cat.classes[Random.chances(cat.defaultProbs)]))).random();
 		}
 	}
 	

@@ -574,6 +574,7 @@ public abstract class Char extends Actor {
 			defRoll *= buff.evasionAndAccuracyFactor();
 		}
 		defRoll *= AscensionChallenge.statModifier(defender);
+		if (defender == Dungeon.hero) defRoll *= com.qsr.customspd.items.trinkets.FerretTuft.evasionMultiplier();
 		
 		return (acuRoll * accMulti) >= defRoll;
 	}

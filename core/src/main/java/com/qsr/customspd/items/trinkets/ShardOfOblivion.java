@@ -148,8 +148,8 @@ public class ShardOfOblivion extends Trinket {
 		public static float DURATION = 50f;
 
 		@Override
-		public int icon() {
-			return BuffIndicator.WAND;
+		public kotlin.Pair<com.qsr.customspd.assets.Asset, com.qsr.customspd.assets.Asset> icon() {
+			return BuffIndicator.RECHARGING;
 		}
 
 		@Override
@@ -173,8 +173,8 @@ public class ShardOfOblivion extends Trinket {
 		public static float DURATION = 50f;
 
 		@Override
-		public int icon() {
-			return BuffIndicator.THROWN_WEP;
+		public kotlin.Pair<com.qsr.customspd.assets.Asset, com.qsr.customspd.assets.Asset> icon() {
+			return BuffIndicator.UPGRADE;
 		}
 
 		@Override

@@ -270,6 +270,10 @@ public class Ring extends KindofMisc {
 		return null;
 	}
 
+	public boolean readyToIdentify(){
+		return !isIdentified() && levelsToID <= 0;
+	}
+
 	private static final String LEVELS_TO_ID    = "levels_to_ID";
 
 	@Override
@@ -289,7 +293,7 @@ public class Ring extends KindofMisc {
 		levelPercent *= Talent.itemIDSpeedFactor(hero, this);
 		//becomes IDed after 1 level
 		levelsToID -= levelPercent;
-		if (levelsToID <= 0){
+		if (levelsToID <= 0 && !com.qsr.customspd.items.trinkets.ShardOfOblivion.passiveIDDisabled()){
 			identify();
 			GLog.p( Messages.get(Ring.class, "identify", title()) );
 			Badges.validateItemLevelAquired( this );

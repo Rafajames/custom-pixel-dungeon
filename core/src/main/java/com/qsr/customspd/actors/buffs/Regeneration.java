@@ -40,6 +40,10 @@ public class Regeneration extends Buff {
 	public boolean act() {
 		if (target.isAlive()) {
 
+			if (target == Dungeon.hero && com.qsr.customspd.items.trinkets.ChaoticCenser.averageTurnsUntilGas() != -1){
+				Buff.affect(Dungeon.hero, com.qsr.customspd.items.trinkets.ChaoticCenser.CenserGasTracker.class);
+			}
+
 			if (target.HP < regencap() && !((Hero)target).isStarving()) {
 				LockedFloor lock = target.buff(LockedFloor.class);
 				if (lock == null || lock.regenOn()) {
@@ -61,6 +65,10 @@ public class Regeneration extends Buff {
 					delay -= 1.33f + regenBuff.itemLevel()*0.667f;
 					delay /= RingOfEnergy.artifactChargeMultiplier(target);
 				}
+			}
+			//o cubo de sal desliga enquanto a regeneração estiver bloqueada
+			if (target.buff(LockedFloor.class) == null) {
+				delay /= com.qsr.customspd.items.trinkets.SaltCube.healthRegenMultiplier();
 			}
 			spend( delay );
 			

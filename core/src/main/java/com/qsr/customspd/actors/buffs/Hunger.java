@@ -91,7 +91,7 @@ public class Hunger extends Buff implements Hero.Doom {
 				
 			} else {
 
-				float newLevel = level + STEP;
+				float newLevel = level + STEP * com.qsr.customspd.items.trinkets.SaltCube.hungerGainMultiplier();
 				if (newLevel >= STARVING) {
 
 					GLog.n( Messages.get(this, "onstarving") );
