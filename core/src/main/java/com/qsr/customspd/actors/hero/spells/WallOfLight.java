@@ -246,6 +246,19 @@ public class WallOfLight extends TargetedClericSpell {
 			alwaysVisible = true;
 		}
 
+		//base 2.1: sem atualização de célula por célula, reconstrói os mapas quando a parede some
+		private boolean flagsChanged = false;
+
+		@Override
+		protected boolean act() {
+			boolean result = super.act();
+			if (flagsChanged && Dungeon.level != null){
+				flagsChanged = false;
+				Dungeon.level.buildFlagMaps();
+			}
+			return result;
+		}
+
 		@Override
 		protected void evolve() {
 
@@ -260,7 +273,7 @@ public class WallOfLight extends TargetedClericSpell {
 					volume += off[cell];
 
 					if (off[cell] == 0 && cur[cell] > 0){
-						cellsToFlagUpdate.add(cell);
+						flagsChanged = true;
 					}
 				}
 			}
@@ -269,14 +282,14 @@ public class WallOfLight extends TargetedClericSpell {
 		@Override
 		public void seed(Level level, int cell, int amount) {
 			super.seed(level, cell, amount);
-			level.updateCellFlags(cell);
+			level.buildFlagMaps();
 		}
 
 		@Override
 		public void clear(int cell) {
 			super.clear(cell);
 			if (cur == null) return;
-			Dungeon.level.updateCellFlags(cell);
+			Dungeon.level.buildFlagMaps();
 		}
 
 		@Override
@@ -294,7 +307,6 @@ public class WallOfLight extends TargetedClericSpell {
 			}
 		}
 
-		@Override
 		public void onUpdateCellFlags(Level l, int cell) {
 			if (volume > 0 && cur[cell] > 0) {
 				l.solid[cell] = true;
@@ -307,7 +319,7 @@ public class WallOfLight extends TargetedClericSpell {
 		@Override
 		public void use(BlobEmitter emitter) {
 			super.use( emitter );
-			emitter.pour( MagicMissile.WhiteParticle.WALL, 0.02f );
+			emitter.pour( MagicMissile.WhiteParticle.FACTORY, 0.02f );
 		}
 
 		@Override

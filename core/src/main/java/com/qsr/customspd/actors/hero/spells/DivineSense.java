@@ -21,6 +21,8 @@
 
 package com.qsr.customspd.actors.hero.spells;
 
+import com.qsr.customspd.assets.GeneralAsset;
+
 import com.qsr.customspd.Assets;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Char;

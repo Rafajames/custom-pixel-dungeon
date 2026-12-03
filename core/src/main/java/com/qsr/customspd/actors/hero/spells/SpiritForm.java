@@ -205,7 +205,7 @@ public class SpiritForm extends ClericSpell {
 				}
 			}
 			if (!spawnPoints.isEmpty()) {
-				Wraith w = Wraith.spawnAt(Random.element(spawnPoints), Wraith.class);
+				Wraith w = Wraith.spawnAt(Random.element(spawnPoints), false);
 
 				w.HP = w.HT = 20 + 8*artifactLevel();
 				Buff.affect(w, Corruption.class);
@@ -243,7 +243,7 @@ public class SpiritForm extends ClericSpell {
 			GameScene.selectCell(((TalismanOfForesight) effect).scry);
 
 		} else if (effect instanceof TimekeepersHourglass){
-			Buff.affect(Dungeon.hero, Swiftthistle.TimeBubble.class).reset(artifactLevel());
+			Buff.affect(Dungeon.hero, Swiftthistle.TimeBubble.class).reset();
 			Dungeon.hero.spendAndNext(1f);
 
 		} else if (effect instanceof UnstableSpellbook){

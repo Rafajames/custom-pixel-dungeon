@@ -68,19 +68,18 @@ public class RecallInscription extends ClericSpell {
 
 		Item item = Reflection.newInstance(hero.buff(UsedItemTracker.class).item);
 
-		item.setCurrent(hero);
+		Item.curUser = hero;
+		Item.curItem = item;
 
 		hero.sprite.operate(hero.pos);
 		Enchanting.show(hero, item);
 
 		if (item instanceof Scroll){
 			((Scroll) item).anonymize();
-			((Scroll) item).talentChance = 0; //does not trigger on-scroll effects
 			((Scroll) item).doRead();
 		} else if (item instanceof Runestone){
-			((Runestone) item).anonymize();
 			if (item instanceof InventoryStone){
-				((InventoryStone) item).directActivate();
+				item.execute(hero, InventoryStone.AC_USE);
 			} else {
 				//we're already on the render thread, but we want to delay this
 				//as things like time freeze cancel can stop stone throwing from working
