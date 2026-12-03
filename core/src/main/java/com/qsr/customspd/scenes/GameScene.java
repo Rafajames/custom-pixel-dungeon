@@ -392,6 +392,10 @@ public class GameScene extends PixelScene {
 		toolbar.camera = uiCamera;
 		add( toolbar );
 
+		com.qsr.customspd.james.StairsCompass stairsCompass = new com.qsr.customspd.james.StairsCompass();
+		stairsCompass.camera = uiCamera;
+		add( stairsCompass );
+
 		if (uiSize == 2) {
 			inventory = new InventoryPane();
 			inventory.camera = uiCamera;
