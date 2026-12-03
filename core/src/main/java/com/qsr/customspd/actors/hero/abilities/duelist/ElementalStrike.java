@@ -174,7 +174,9 @@ public class ElementalStrike extends ArmorAbility {
 		//cast to cells at the tip, rather than all cells, better performance.
 		for (Ballistica ray : cone.outerRays){
 			((MagicMissile)hero.sprite.parent.recycle( MagicMissile.class )).reset(
-					effectTypes.get(enchCls),
+					//encantamentos fora da tabela (os novos do James) usam o cone mágico padrão em vez de travar
+					effectTypes.containsKey(enchCls) ? effectTypes.get(enchCls)
+							: (enchantment.curse() ? MagicMissile.SHADOW_CONE : MagicMissile.MAGIC_MISS_CONE),
 					hero.sprite,
 					ray.path.get(ray.dist),
 					null

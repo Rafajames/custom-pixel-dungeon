@@ -167,11 +167,14 @@ public class ElementalBlast extends ArmorAbility {
 
 		}
 
+		//cajados novos do James não estão na tabela: usam o míssil mágico padrão em vez de travar
+		final int fx = effectTypes.containsKey(wandCls) ? effectTypes.get(wandCls) : MagicMissile.MAGIC_MISS_CONE;
+
 		ConeAOE aoe = new ConeAOE(aim, aoeSize, 360, projectileProps);
 
 		for (Ballistica ray : aoe.outerRays){
 			((MagicMissile)hero.sprite.parent.recycle( MagicMissile.class )).reset(
-					effectTypes.get(wandCls),
+					fx,
 					hero.sprite,
 					ray.path.get(ray.dist),
 					null
@@ -183,7 +186,7 @@ public class ElementalBlast extends ArmorAbility {
 		//cast a ray 2/3 the way, and do effects
 		Class<? extends Wand> finalWandCls = wandCls;
 		((MagicMissile)hero.sprite.parent.recycle( MagicMissile.class )).reset(
-				effectTypes.get(wandCls),
+				fx,
 				hero.sprite,
 				aim.path.get(aoeSize / 2),
 				new Callback() {
@@ -259,7 +262,7 @@ public class ElementalBlast extends ArmorAbility {
 							Char mob = Actor.findChar(cell);
 							int damage = Math.round(Random.NormalIntRange(15, 25)
 									* effectMulti
-									* damageFactors.get(finalWandCls));
+									* (damageFactors.containsKey(finalWandCls) ? damageFactors.get(finalWandCls) : 1f));
 
 							if (mob != null && damage > 0 && mob.alignment != Char.Alignment.ALLY){
 								mob.damage(damage, Reflection.newInstance(finalWandCls));
