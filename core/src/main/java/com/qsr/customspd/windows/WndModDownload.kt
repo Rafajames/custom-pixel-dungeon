@@ -20,6 +20,7 @@
  */
 package com.qsr.customspd.windows
 
+import com.qsr.customspd.ShatteredPixelDungeon
 import com.qsr.customspd.messages.Messages
 import com.qsr.customspd.modding.MarketplaceMod
 import com.qsr.customspd.modding.ModManager
@@ -48,14 +49,20 @@ class WndModDownload(
                 if (it.contains(mod.info.name)) {
                     Game.runOnRenderThread {
                         updateButton("delete")
-                        button.setSize(button.reqWidth(), 16f)
-                        button.setPos(
-                            if (link != null) title.left() + (title.width() - button.width() - GAP - link!!.width()) / 2 else title.left() + (title.width() - button.width()) / 2,
-                            (gameplayMod?.bottom() ?: license.bottom()) + GAP
-                        )
-                        link?.setPos(
-                            button.right() + GAP,
-                            button.top()
+                        placeButton()
+                    }
+                }
+            }
+        }
+        scope.launch {
+            ModManager.failedMods.collect {
+                if (it.contains(mod.info.name)) {
+                    Game.runOnRenderThread {
+                        //o download falhou: o botão volta a "baixar" em vez de ficar preso em "baixando"
+                        updateButton("download")
+                        placeButton()
+                        ShatteredPixelDungeon.scene().addToFront(
+                            WndMessage("Não foi possível baixar ${mod.info.name}. Verifique a internet e tente de novo.")
                         )
                     }
                 }
@@ -191,6 +198,19 @@ class WndModDownload(
         }
 
         layoutFields()
+    }
+
+    private fun placeButton() {
+        if (!::button.isInitialized) return
+        button.setSize(button.reqWidth(), 16f)
+        button.setPos(
+            if (link != null) title.left() + (title.width() - button.width() - GAP - link!!.width()) / 2 else title.left() + (title.width() - button.width()) / 2,
+            (gameplayMod?.bottom() ?: license.bottom()) + GAP
+        )
+        link?.setPos(
+            button.right() + GAP,
+            button.top()
+        )
     }
 
     private fun updateButton(state: String) {

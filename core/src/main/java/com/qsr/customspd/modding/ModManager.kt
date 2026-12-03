@@ -45,6 +45,10 @@ object ModManager {
     private val _marketplaceMods: MutableStateFlow<List<MarketplaceMod>> = MutableStateFlow(emptyList())
     val marketplaceMods: StateFlow<List<MarketplaceMod>> = _marketplaceMods
 
+    /** mods cujo último download falhou (a janela da loja usa isso para destravar o botão) */
+    private val _failedMods: MutableStateFlow<Set<String>> = MutableStateFlow(emptySet())
+    val failedMods: StateFlow<Set<String>> = _failedMods
+
     private val _downloadedMods: MutableStateFlow<Set<String>> = MutableStateFlow(emptySet())
     val downloadedMods: StateFlow<Set<String>> = _downloadedMods
 
@@ -126,6 +130,7 @@ object ModManager {
      */
     @OptIn(DelicateCoroutinesApi::class)
     fun download(modName: String) = GlobalScope.launch {
+        _failedMods.value -= modName
         val bytes = try {
             Network.access {
                 get(MARKETPLACE) {
@@ -134,6 +139,7 @@ object ModManager {
             }
         } catch (e: Exception) {
             Game.reportException(e)
+            _failedMods.value += modName
             return@launch
         }
         val tmp = tempStorage
@@ -147,8 +153,10 @@ object ModManager {
             if (installed.exists()) installed.deleteDirectory()
             fresh.moveTo(installed)
             if (installed.exists()) _downloadedMods.value += modName
+            else _failedMods.value += modName
         } catch (e: Exception) {
             Game.reportException(e)
+            _failedMods.value += modName
         } finally {
             tmp.deleteDirectory()
         }
