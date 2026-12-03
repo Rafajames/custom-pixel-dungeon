@@ -412,9 +412,9 @@ abstract public class Weapon extends KindOfWeapon {
 		return enchantment != null && enchantment.curse();
 	}
 
-	@Override
 	private static ItemSprite.Glowing HOLY = new ItemSprite.Glowing( 0xFFFF00 );
 
+	@Override
 	public ItemSprite.Glowing glowing() {
 		if (Dungeon.hero != null && isEquipped(Dungeon.hero) && !hasCurseEnchant() && Dungeon.hero.buff(com.qsr.customspd.actors.hero.spells.HolyWeapon.HolyWepBuff.class) != null
 				&& (Dungeon.hero.subClass != com.qsr.customspd.actors.hero.HeroSubClass.PALADIN || enchantment == null)){
