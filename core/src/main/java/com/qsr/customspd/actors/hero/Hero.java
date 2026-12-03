@@ -866,6 +866,7 @@ public class Hero extends Char {
 		AttackIndicator.updateState();
 		
 		GameScene.ready();
+		com.qsr.customspd.james.RepeatUse.onReady(this);
 	}
 	
 	public void interrupt() {

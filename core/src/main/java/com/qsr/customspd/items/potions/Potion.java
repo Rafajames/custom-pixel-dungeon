@@ -235,6 +235,7 @@ public class Potion extends Item {
 							protected void onSelect(int index) {
 								if (index == 0) {
 									drink( hero );
+									com.qsr.customspd.james.RepeatUse.mark(Potion.this, false);
 								}
 							}
 						}
@@ -242,6 +243,8 @@ public class Potion extends Item {
 					
 				} else {
 					drink( hero );
+					//sobrou outra igual? a janela dela reabre sozinha
+					com.qsr.customspd.james.RepeatUse.mark(this, false);
 				}
 			
 		}

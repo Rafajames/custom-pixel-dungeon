@@ -176,6 +176,8 @@ public abstract class Scroll extends Item {
 				curUser = hero;
 				curItem = detach( hero.belongings.backpack );
 				doRead();
+				//pergaminhos sem alvo: a janela do próximo reabre sozinha
+				if (!(this instanceof InventoryScroll)) com.qsr.customspd.james.RepeatUse.mark(this, false);
 			}
 			
 		}

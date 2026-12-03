@@ -1,5 +1,13 @@
 # Changelog
 
+## 02/12/2026 (4ª parte) — usar pergaminhos e poções em sequência
+
+- Depois de ler um pergaminho ou beber uma poção, se sobrar outro igual, a janela volta sozinha:
+  pergaminhos que pedem item (melhoria, identificação, remover maldição, transmutação…) reabrem direto
+  a escolha do item; os demais e as poções (ex.: Força) reabrem a janela do item com o botão de usar.
+  Para parar, é só fechar a janela. Não reabre com inimigos à vista. (`james/RepeatUse.java`)
+
+
 ## 02/12/2026 (3ª parte) — roadmap essencial e publicação
 
 - Loja de mods: quando o download falha, o botão volta para "baixar" e aparece um aviso (antes ficava preso em "baixando").

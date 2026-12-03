@@ -112,6 +112,8 @@ public abstract class InventoryScroll extends Scroll {
 				
 				((InventoryScroll)curItem).onItemSelected( item );
 				((InventoryScroll)curItem).readAnimation();
+				//sobrou outro igual? a escolha do item reabre sozinha
+				com.qsr.customspd.james.RepeatUse.mark(curItem, true);
 				
 				Sample.INSTANCE.play( Assets.Sounds.READ );
 				
