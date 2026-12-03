@@ -9,7 +9,6 @@
 ```
 bash gradlew core:test --no-daemon
 bash gradlew android:assembleDebug --no-daemon
-bash gradlew desktop:release --no-daemon
 ```
 
 ## Resultados
@@ -19,7 +18,7 @@ bash gradlew desktop:release --no-daemon
 | Compilação Java/Kotlin do `core` com as mudanças | Testado e aprovado | CI |
 | Testes unitários (`ArchiverTest`, 5 casos: extração normal, `../`, `../../` dentro de pasta, pasta irmã com mesmo prefixo, `..` que fica dentro) | Testado e aprovado | `core:test` no CI |
 | Build Android (APK debug) | Testado e aprovado | `android:assembleDebug` no CI, artefato `apk` |
-| Build Desktop (.jar) | Testado e aprovado | `desktop:release` no CI, artefato `desktop` |
+| Build Desktop (.jar) | Não aplicável | Retirado do CI: o jogo é só para celular (passou uma vez antes de ser retirado) |
 | Inicialização do jogo / assets | Não testado | Sem tela nem dispositivo nesta sessão. O workflow `teste.yml` (branch `teste-andares`) faz isso com xvfb. |
 | Evolução +II/+III e ação TROCAR dos fragmentos | Não testado jogando | Revisado no código; precisa de um teste manual no celular. |
 | Evolução sem encantamento grátis | Não testado jogando | Revisado contra `Weapon.upgrade`/`Armor.upgrade`. |

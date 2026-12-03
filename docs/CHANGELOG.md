@@ -21,5 +21,4 @@ Base: `ccr-315be71a-4dd36l` (contém `stage`, `apk` e `teste-andares`). Formato 
 
 ### Técnico
 - Primeiros testes automatizados (JUnit 4.13.2) em `core/src/test`: 5 testes do descompactador de mods.
-- CI (`.github/workflows/apk.yml`) agora roda `core:test`, gera o APK **e** o pacote Desktop (`desktop:release`, .jar)
-  como artefatos. A publicação no release `latest` continua acontecendo só na branch `apk`.
+- CI (`.github/workflows/apk.yml`) agora roda `core:test`, gera o APK como artefato (o .jar do Desktop foi retirado: o foco é só o celular). A publicação no release `latest` continua acontecendo só na branch `apk`.
