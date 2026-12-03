@@ -122,7 +122,10 @@ public class Dungeon {
 		LORE_PRISON,
 		LORE_CAVES,
 		LORE_CITY,
-		LORE_HALLS;
+		LORE_HALLS,
+
+		//bugiganga (SPD 2.5)
+		TRINKET_CATA;
 
 		public int count = 0;
 
@@ -168,6 +171,11 @@ public class Dungeon {
 	public static QuickSlot quickslot = new QuickSlot();
 	
 	public static int depth;
+
+	public static boolean trinketCataNeeded(){
+		//um catalisador de bugiganga nos andares 1-3 (como no Shattered)
+		return depth < 5 && !LimitedDrops.TRINKET_CATA.dropped() && com.watabou.utils.Random.Int(Math.max(1, 4-depth)) == 0;
+	}
 	public static String levelName;
 
 	public static int gold;

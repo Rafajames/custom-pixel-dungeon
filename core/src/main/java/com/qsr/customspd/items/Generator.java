@@ -206,6 +206,7 @@ public class Generator {
 		WAND	( 1, 1, Wand.class ),
 		RING	( 1, 0, Ring.class ),
 		ARTIFACT( 0, 1, Artifact.class),
+		TRINKET ( 0, 0, com.qsr.customspd.items.trinkets.Trinket.class),
 		
 		FOOD	( 0, 0, Food.class ),
 		
@@ -504,6 +505,29 @@ public class Generator {
 			};
 			ARTIFACT.defaultProbs = new float[]{ 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
 			ARTIFACT.probs = ARTIFACT.defaultProbs.clone();
+
+			//bugigangas do Shattered 2.5+
+			TRINKET.classes = new Class<?>[]{
+					com.qsr.customspd.items.trinkets.RatSkull.class,
+					com.qsr.customspd.items.trinkets.ParchmentScrap.class,
+					com.qsr.customspd.items.trinkets.PetrifiedSeed.class,
+					com.qsr.customspd.items.trinkets.ExoticCrystals.class,
+					com.qsr.customspd.items.trinkets.MossyClump.class,
+					com.qsr.customspd.items.trinkets.DimensionalSundial.class,
+					com.qsr.customspd.items.trinkets.ThirteenLeafClover.class,
+					com.qsr.customspd.items.trinkets.TrapMechanism.class,
+					com.qsr.customspd.items.trinkets.MimicTooth.class,
+					com.qsr.customspd.items.trinkets.WondrousResin.class,
+					com.qsr.customspd.items.trinkets.EyeOfNewt.class,
+					com.qsr.customspd.items.trinkets.SaltCube.class,
+					com.qsr.customspd.items.trinkets.VialOfBlood.class,
+					com.qsr.customspd.items.trinkets.ShardOfOblivion.class,
+					com.qsr.customspd.items.trinkets.ChaoticCenser.class,
+					com.qsr.customspd.items.trinkets.FerretTuft.class,
+					com.qsr.customspd.items.trinkets.CrackedSpyglass.class
+			};
+			TRINKET.defaultProbs = new float[]{ 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
+			TRINKET.probs = TRINKET.defaultProbs.clone();
 		}
 	}
 

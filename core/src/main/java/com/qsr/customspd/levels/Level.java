@@ -221,6 +221,11 @@ public abstract class Level implements Bundlable {
 				addItemToSpawn( new StoneOfIntuition() );
 			}
 
+			if ( Dungeon.trinketCataNeeded() ){
+				Dungeon.LimitedDrops.TRINKET_CATA.drop();
+				addItemToSpawn( new com.qsr.customspd.items.trinkets.TrinketCatalyst() );
+			}
+
 			switch (Dungeon.layout.getDungeon().get(Dungeon.levelName).getLevelFeeling()) {
 				case "random":
 					if (Dungeon.depth > 1) {
