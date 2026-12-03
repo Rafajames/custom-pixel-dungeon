@@ -226,7 +226,7 @@ public class AutoTest {
 	/** Chave Esqueleto: equipada abre com carga, gasta a carga e recarrega com o tempo */
 	private static void masterKey() {
 		com.qsr.customspd.actors.hero.Hero hero = Dungeon.hero;
-		com.qsr.customspd.items.artifacts.Artifact old = hero.belongings.misc;
+		com.qsr.customspd.items.KindofMisc old = hero.belongings.misc;
 		MasterKey key = new MasterKey();
 		key.identify();
 		hero.belongings.misc = key;
