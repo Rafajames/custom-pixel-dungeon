@@ -50,7 +50,8 @@ public class Enchanting extends ItemSprite {
 		super( item.image(), null );
 		originToCenter();
 
-		color = item.glowing().color;
+		//itens sem brilho (armas especiais do James) usam branco em vez de travar
+		color = item.glowing() != null ? item.glowing().color : 0xFFFFFF;
 
 		phase = Phase.FADE_IN;
 		duration = FADE_IN_TIME;
