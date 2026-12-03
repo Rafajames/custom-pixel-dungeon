@@ -16,11 +16,20 @@ MAGE_HAIR='f3f3f4 e8e8e9 ced1d2 a6abad 6d7477'
 SKIN='ffdabf dcb497 be7f59 b89778 855938 ffba8f'
 C={ # base, trocas de cor, olhos, armadura final (escuro->claro)
  'fighter':('rogue', {**cmap(ROGUE_HAIR,'14121c 221f30 0c0b12 2c2840 3a3552')}, None, ('3a0a0a','8c1a1a','d83a2a')),
- 'archer':('huntress', {**cmap(HUNT_HAIR,'4a9a44 28602c 7cc864 62b454')}, '1c6a3a', ('12301a','2c6a34','6cb45a')),
+ 'archer':('huntress', {**cmap(HUNT_HAIR,'a47cd0 7a56a8 c8a8ec dcc4fa')}, '1c6a3a', ('12301a','2c6a34','6cb45a')),
  'spectral':('huntress', {**cmap(HUNT_HAIR,'c8d8e8 a4b8d0 e4f0fa f4faff'), **cmap(SKIN,'dce8f0 c0d0e0 9cb0c4 b4c4d8 8496ac d0deea')}, '1ea8f0', ('14285a','2c58a8','80b8f0')),
  'summoner':('duelist', {**cmap(DUE_HAIR,'6a2a88 8438a4 521e6c 3c1450'), **cmap(DUE_SKIN,'ffdabf dcb497 855938 ffdabf b89778 be7f59')}, None, ('2c0e44','5e2488','a860d0')),
  'elemental':('warrior', {**cmap(WAR_HAIR,'ff8a14 e84a0c ffd23c c42a08 ff6a10 ffa81c')}, None, ('5a1406','c0400c','ffa020')),
- 'necromancer':('mage', {**cmap(MAGE_HAIR,'3a4a40 303e36 26322c 1a241f 101814'), **cmap(SKIN,'c4d4b4 a8bc9c 94a888 b8caa8 5c6c54 b8caa8')}, '38d85c', ('0c140e','24342a','55705c')),
+ 'necromancer':('mage', {**cmap(MAGE_HAIR,'3a4a40 303e36 26322c 1a241f 101814'), **cmap(SKIN,'8a9488 6e786c 545e52 7c867a 3a4238 7c867a')}, '38d85c', ('0c140e','24342a','55705c')),
+}
+# roupa inicial (linha 0) igual a arte: rampa de cima, rampa de baixo, corte em linhas abaixo dos olhos
+O={
+ 'fighter':(('a8480c','e07818','ffa83c'),('5a5e66','8a8e96','b4b8c0'),7),
+ 'archer':(('12301a','2a5a2e','4e8a44'),('12301a','2a5a2e','4e8a44'),99),
+ 'spectral':(('0e1834','1c3470','34589c'),('0e1834','1c3470','34589c'),99),
+ 'summoner':(('2a0c40','521e7c','7c3cac'),('2a0c40','521e7c','7c3cac'),99),
+ 'elemental':(('201010','3c1c14','5e2a1a'),('201010','3c1c14','5e2a1a'),99),
+ 'necromancer':(('080e0a','14201a','24382a'),('080e0a','14201a','24382a'),99),
 }
 def eyes(f):
     for y in range(2,13):
@@ -37,6 +46,16 @@ def build(name):
     row0={p[:3] for p in src.crop((0,0,256,15)).getdata() if p[3]}
     row5={p[:3] for p in src.crop((0,75,256,90)).getdata() if p[3]}
     armor=row5-row0
+    # roupa da linha 0 = pixels que mudam na linha 1 (troca de armadura), fora pele e preto
+    skin0={h(c) for c in (DUE_SKIN if base=='duelist' else SKIN).split()}
+    cl=set()
+    for yy in range(15):
+        for xx in range(src.width):
+            a=src.getpixel((xx,yy)); b=src.getpixel((xx,yy+15))
+            if a[3] and a[:3]!=b[:3] and a[:3] not in skin0 and a[:3]!=(0,0,0): cl.add(a[:3])
+    sk=sorted(skin0,key=lambda c:.3*c[0]+.59*c[1]+.11*c[2])
+    cloth=sorted(cl,key=lambda c:.3*c[0]+.59*c[1]+.11*c[2])
+    top,bot,cut=O[name]
     lum=lambda c:.3*c[0]+.59*c[1]+.11*c[2]
     ranked=sorted(armor,key=lum)
     for row in range(src.height//15):
@@ -52,6 +71,15 @@ def build(name):
                     p=raw.getpixel((x,y))
                     if not p[3]: continue
                     c=cm.get(p[:3],p[:3])
+                    if row==0 and p[:3] in cloth and p[:3]!=src.getpixel((col*12+x,15+y))[:3]:
+                        rp=bot if (e and y>=e[1]+cut) else top
+                        c=h(rp[min(2,cloth.index(p[:3])*3//len(cloth))])
+                    elif row==0 and e and y>=e[1]+3 and p[:3] in skin0:   # corpo sem roupa vira a roupa da arte
+                        xs0=[i for i in range(12) if raw.getpixel((i,y))[3]]
+                        k=min(2,sk.index(p[:3])*3//len(sk))
+                        if name!='fighter': c=h(top[k] if y<e[1]+cut else bot[k])
+                        elif y>=e[1]+cut: c=h(bot[k])
+                        elif x in (xs0[0],xs0[1],xs0[-1],xs0[-2]): c=h(top[k])
                     if row==6 and p[:3] in armor:
                         c=h(ramp[min(2,ranked.index(p[:3])*3//len(ranked))])
                     f.putpixel((x,y),c+(p[3],))
@@ -73,6 +101,19 @@ def build(name):
                 if name=='summoner':
                     for x in range(12):
                         if op(f,x,ey-2): put(f,x,ey-2,'e0b840')
+                if name=='summoner':                      # barba verde
+                    for x in range(ex,ex+4):
+                        if op(f,x,ey+2): put(f,x,ey+2,'2e8a3c')
+                    for x in range(ex+1,ex+3):
+                        if op(f,x,ey+3): put(f,x,ey+3,'1e6a2c')
+                if row==0:
+                    for y in range(ey+4,15):
+                        xs=[x for x in range(12) if raw.getpixel((x,y))[3]]
+                        if not xs: continue
+                        if name=='fighter' and y==ey+cut-1:
+                            for x in xs: put(f,x,y,'16141a')
+                        if name=='elemental' and y in (ey+6,ey+8):
+                            for x in xs[1::2]: put(f,x,y,'ff7a14')
                 if row==6:
                     body=lambda x,y:op(f,x,y)
                     if name in ('archer','spectral','summoner','necromancer'):
