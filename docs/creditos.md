@@ -5,3 +5,4 @@
 - Inimigos: More Mobs (harakat), Exotic Dungeon (Dark-Shadow), Little Dragons! (Hkaos).
 
 - Arcos novos (curto, longo, élfico, dragão): desenhados sobre a estrutura do sprite do Arco Espiritual do Shattered Pixel Dungeon (Evan Debenham, GPL-3.0).
+- Bugigangas, catalisador e ItemButton: Shattered Pixel Dungeon (Evan Debenham), GPL-3.0 — código, imagens e textos.

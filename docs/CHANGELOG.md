@@ -1,5 +1,22 @@
 # Changelog
 
+## 03/12/2026 — Etapa 1 do Shattered 4.0: bugigangas
+
+- **16 bugigangas** do Shattered 2.5–3.3 (código do SPD, GPL-3.0, adaptado): Crânio de Rato, Pedaço de Pergaminho,
+  Semente Petrificada, Cristais Exóticos, Tufo de Musgo, Relógio de Sol Dimensional, Trevo de Treze Folhas,
+  Mecanismo de Armadilha, Dente de Mímico, Olho de Tritão, Cubo de Sal, Frasco de Sangue, Fragmento do Esquecimento,
+  Incensário Caótico, Tufo de Furão e Luneta Rachada. Funcionam da mochila; sobem até +3 no caldeirão de alquimia (energia).
+- **Catalisador de bugiganga**: um por partida nos andares 1–3 (como no Shattered). Além do caldeirão, pode ser usado
+  direto da mochila (USAR) para escolher entre 4 bugigangas.
+- Ganchos ligados: evasão, fome, regeneração, rolagem de dano do herói, cura de poção, visão e visão mental,
+  clima dos andares, ritmo de inimigos pela hora real, mímicos, inimigos raros, encantamentos/maldições de
+  equipamentos, saque de mato e de inimigos, poções/pergaminhos exóticos, armadilhas reveladas, itens extras.
+- Fragmento do Esquecimento: identificação passiva desligada enquanto ele estiver na mochila; identifica pelo fragmento.
+- Textos em português vindos da tradução oficial do Shattered.
+- **Fica para depois:** Resina Prodigiosa (depende da expansão das varinhas amaldiçoadas do 2.5, que puxa 6 sistemas novos);
+  Luneta Rachada coloca os itens extras visíveis (no Shattered ficam escondidos).
+
+
 ## 02/12/2026 (7ª parte) — novos desenhos de cajados e arcos
 
 - Os 4 cajados (Meteoro, Vampiro, Tempestade, Vazio) eram o mesmo desenho trocando a cor. Foram refeitos no
