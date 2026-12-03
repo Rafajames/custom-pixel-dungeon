@@ -1,0 +1,296 @@
+Badges.java:816:		firstBossClassBadges.put(HeroClass.CLERIC, Badge.BOSS_SLAIN_1_CLERIC);
+Badges.java:826:		victoryClassBadges.put(HeroClass.CLERIC, Badge.VICTORY_CLERIC);
+Badges.java:841:		thirdBossSubclassBadges.put(HeroSubClass.PRIEST, Badge.BOSS_SLAIN_3_PRIEST);
+Badges.java:842:		thirdBossSubclassBadges.put(HeroSubClass.PALADIN, Badge.BOSS_SLAIN_3_PALADIN);
+Dungeon.java:942:		if (hero.buff(MindVision.class) != null || hero.buff(DivineSense.DivineSenseTracker.class) != null){
+Dungeon.java:997:					|| ch.buff(PowerOfMany.PowerBuff.class) != null){
+levels/Level.java:635:		Char ally = Stasis.getStasisAlly();
+levels/Level.java:637:			Dungeon.hero.buff(Stasis.StasisBuff.class).act();
+levels/Level.java:638:			GLog.w(Messages.get(Stasis.StasisBuff.class, "left_behind"));
+levels/Level.java:1447:				if (c.buff(DivineSense.DivineSenseTracker.class) != null) {
+levels/Level.java:1448:					if (((Hero) c).heroClass == HeroClass.CLERIC) {
+levels/Level.java:1449:						mindVisRange = 4 + 4 * ((Hero) c).pointsInTalent(Talent.DIVINE_SENSE);
+levels/Level.java:1451:						mindVisRange = 1 + 2 * ((Hero) c).pointsInTalent(Talent.DIVINE_SENSE);
+levels/Level.java:1460:				Char ally = PowerOfMany.getPoweredAlly();
+levels/Level.java:1461:				if (ally != null && ally.buff(DivineSense.DivineSenseTracker.class) == null) {
+levels/Level.java:1504:						|| m.buff(PowerOfMany.PowerBuff.class) != null){
+actors/Char.java:423:			if (enemy.buff(GuidingLight.Illuminated.class) != null){
+actors/Char.java:424:				enemy.buff(GuidingLight.Illuminated.class).detach();
+actors/Char.java:425:				if (this == Dungeon.hero && Dungeon.hero.hasTalent(Talent.SEARING_LIGHT)){
+actors/Char.java:426:					dmg += 1 + 2*Dungeon.hero.pointsInTalent(Talent.SEARING_LIGHT);
+actors/Char.java:428:				if (this != Dungeon.hero && Dungeon.hero.subClass == HeroSubClass.PRIEST){
+actors/Char.java:429:					enemy.damage(5+Dungeon.hero.lvl, GuidingLight.INSTANCE);
+actors/Char.java:440:			if (buff( PowerOfMany.PowerBuff.class) != null){
+actors/Char.java:441:				if (buff( BeamingRay.BeamingRayBoost.class) != null
+actors/Char.java:442:					&& buff( BeamingRay.BeamingRayBoost.class).object == enemy.id()){
+actors/Char.java:443:					dmg *= 1.3f + 0.05f*Dungeon.hero.pointsInTalent(Talent.BEAMING_RAY);
+actors/Char.java:470:					&& Dungeon.hero.buff(AuraOfProtection.AuraBuff.class) != null
+actors/Char.java:471:					&& (Dungeon.level.distance(enemy.pos, Dungeon.hero.pos) <= 2 || enemy.buff(LifeLinkSpell.LifeLinkSpellBuff.class) != null)){
+actors/Char.java:472:				dmg *= 0.9f - 0.1f*Dungeon.hero.pointsInTalent(Talent.AURA_OF_PROTECTION);
+actors/Char.java:654:		if (Dungeon.hero.heroClass != HeroClass.CLERIC
+actors/Char.java:655:				&& Dungeon.hero.hasTalent(Talent.BLESS)
+actors/Char.java:658:			acuRoll *= 1.01f + 0.02f*Dungeon.hero.pointsInTalent(Talent.BLESS);
+actors/Char.java:670:		if (Dungeon.hero.heroClass != HeroClass.CLERIC
+actors/Char.java:671:				&& Dungeon.hero.hasTalent(Talent.BLESS)
+actors/Char.java:674:			defRoll *= 1.01f + 0.02f*Dungeon.hero.pointsInTalent(Talent.BLESS);
+actors/Char.java:730:		ShieldOfLight.ShieldOfLightTracker shield = buff( ShieldOfLight.ShieldOfLightTracker.class);
+actors/Char.java:732:			int min = 1 + Dungeon.hero.pointsInTalent(Talent.SHIELD_OF_LIGHT);
+actors/Char.java:736:				&& Dungeon.hero.heroClass != HeroClass.CLERIC
+actors/Char.java:737:				&& Dungeon.hero.hasTalent(Talent.SHIELD_OF_LIGHT)
+actors/Char.java:740:			if (Random.Int(6) < 1+Dungeon.hero.pointsInTalent(Talent.SHIELD_OF_LIGHT)){
+actors/Char.java:748:					&& Dungeon.hero.buff(AuraOfProtection.AuraBuff.class) != null
+actors/Char.java:749:					&& (Dungeon.level.distance(pos, Dungeon.hero.pos) <= 2 || buff(LifeLinkSpell.LifeLinkSpellBuff.class) != null)) {
+actors/Char.java:762:				&& Dungeon.hero.buff(AuraOfProtection.AuraBuff.class) != null
+actors/Char.java:763:				&& (Dungeon.level.distance(pos, Dungeon.hero.pos) <= 2 || buff(LifeLinkSpell.LifeLinkSpellBuff.class) != null)) {
+actors/Char.java:841:		if (!(src instanceof LifeLink || src instanceof Hunger) && buff(LifeLink.class) != null){
+actors/Char.java:842:			HashSet<LifeLink> links = buffs(LifeLink.class);
+actors/Char.java:843:			for (LifeLink link : links.toArray(new LifeLink[0])){
+actors/Char.java:850:			for (LifeLink link : links){
+actors/Char.java:859:							GLog.n( Messages.get(LifeLink.class, "ondeath") );
+actors/Char.java:872:					&& Dungeon.hero.buff(AuraOfProtection.AuraBuff.class) != null
+actors/Char.java:873:					&& (Dungeon.level.distance(pos, Dungeon.hero.pos) <= 2 || buff(LifeLinkSpell.LifeLinkSpellBuff.class) != null)) {
+actors/Char.java:874:				damage *= 0.9f - 0.1f*Dungeon.hero.pointsInTalent(Talent.AURA_OF_PROTECTION);
+actors/Char.java:878:		if (buff(PowerOfMany.PowerBuff.class) != null){
+actors/Char.java:879:			if (buff(LifeLinkSpell.LifeLinkSpellBuff.class) != null){
+actors/Char.java:880:				damage *= 0.70f - 0.05f*Dungeon.hero.pointsInTalent(Talent.LIFE_LINK);
+actors/Char.java:1086:		NO_ARMOR_PHYSICAL_SOURCES.add(LifeLink.class);
+actors/Char.java:1222:		if (buff(PotionOfCleansing.Cleanse.class) != null) { //cleansing buff
+actors/hero/HeroClass.java:92:	CLERIC( HeroSubClass.PRIEST, HeroSubClass.PALADIN );
+actors/hero/HeroClass.java:253:		HolyTome tome = new HolyTome();
+actors/hero/HeroClass.java:292:				return new ArmorAbility[]{new AscendedForm(), new Trinity(), new PowerOfMany()};
+actors/hero/Talent.java:569:		if (talent == LIGHT_READING && hero.heroClass == HeroClass.CLERIC){
+actors/hero/Talent.java:571:				if (item instanceof HolyTome){
+actors/hero/Talent.java:573:						((HolyTome) item).activate(Dungeon.hero);
+actors/hero/Talent.java:637:			if (hero.heroClass == HeroClass.CLERIC) {
+actors/hero/Talent.java:650:			if (hero.heroClass == HeroClass.CLERIC) {
+actors/hero/Talent.java:651:				HolyTome tome = hero.belongings.getItem(HolyTome.class);
+actors/hero/Talent.java:774:			if (hero.heroClass == HeroClass.CLERIC){
+actors/hero/Talent.java:775:				Buff.prolong(hero, RecallInscription.UsedItemTracker.class, hero.pointsInTalent(RECALL_INSCRIPTION) == 2 ? 300 : 10).i
+actors/hero/Talent.java:788:			if (hero.heroClass == HeroClass.CLERIC){
+actors/hero/Talent.java:789:				Buff.prolong(hero, RecallInscription.UsedItemTracker.class, hero.pointsInTalent(RECALL_INSCRIPTION) == 2 ? 300 : 10).i
+actors/hero/Talent.java:810:		if (Dungeon.hero.heroClass != HeroClass.CLERIC
+actors/hero/Talent.java:811:				&& Dungeon.hero.hasTalent(Talent.DIVINE_SENSE)){
+actors/hero/Talent.java:812:			Buff.prolong(Dungeon.hero, DivineSense.DivineSenseTracker.class, Dungeon.hero.cooldown()+1);
+actors/hero/Talent.java:816:		if (Dungeon.hero.heroClass != HeroClass.CLERIC
+actors/hero/Talent.java:817:				&& Dungeon.hero.hasTalent(Talent.CLEANSE)
+actors/hero/Talent.java:818:				&& Random.Int(10) < Dungeon.hero.pointsInTalent(Talent.CLEANSE)){
+actors/hero/Hero.java:776:		} else if (buff(AscendedForm.AscendBuff.class) != null) {
+actors/hero/Hero.java:1551:			if (buff(BodyForm.BodyFormBuff.class) != null && buff(BodyForm.BodyFormBuff.class).enchant() != null){
+actors/hero/Hero.java:1552:				damage = buff(BodyForm.BodyFormBuff.class).enchant().proc(new WornShortsword(), this, enemy, damage);
+actors/hero/Hero.java:1554:			if (enemy.isAlive() && buff(HolyWeapon.HolyWepBuff.class) != null) {
+actors/hero/Hero.java:1555:				int dmg = subClass == HeroSubClass.PALADIN ? 6 : 2;
+actors/hero/Hero.java:1556:				enemy.damage(Math.round(dmg * Weapon.Enchantment.genericProcChanceMultiplier(this)), HolyWeapon.INSTANCE);
+actors/hero/Hero.java:1558:			if (enemy.isAlive() && buff(Smite.SmiteTracker.class) != null) {
+actors/hero/Hero.java:1559:				enemy.damage(Smite.bonusDmg(this, enemy), Smite.INSTANCE);
+actors/hero/Hero.java:1607:			if (buff(BodyForm.BodyFormBuff.class) != null
+actors/hero/Hero.java:1608:				&& buff(BodyForm.BodyFormBuff.class).glyph() != null){
+actors/hero/Hero.java:1609:				damage = buff(BodyForm.BodyFormBuff.class).glyph().proc(new ClothArmor(), enemy, this, damage);
+actors/hero/Hero.java:1611:			if (buff(HolyWard.HolyArmBuff.class) != null){
+actors/hero/Hero.java:1612:				int blocking = subClass == HeroSubClass.PALADIN ? 3 : 1;
+actors/hero/Hero.java:1629:		} else if (buff(BodyForm.BodyFormBuff.class) != null
+actors/hero/Hero.java:1630:				&& buff(BodyForm.BodyFormBuff.class).glyph() != null
+actors/hero/Hero.java:1631:				&& buff(BodyForm.BodyFormBuff.class).glyph().getClass() == cls){
+actors/hero/Hero.java:2061:			if (buff(HallowedGround.HallowedFurrowTracker.class) != null){
+actors/hero/Hero.java:2062:				buff(HallowedGround.HallowedFurrowTracker.class).countDown(percent*100f);
+actors/hero/Hero.java:2063:				if (buff(HallowedGround.HallowedFurrowTracker.class).count() <= 0){
+actors/hero/Hero.java:2064:					buff(HallowedGround.HallowedFurrowTracker.class).detach();
+actors/hero/Hero.java:2671:			} else if (i instanceof HolyTome  && i.keptThroughLostInventory() && hasTalent(Talent.LIGHT_READING)) {
+actors/hero/Hero.java:2672:				((HolyTome) i).activate(this);
+actors/mobs/Mob.java:307:		if (buff(PowerOfMany.PowerBuff.class) != null){
+actors/mobs/Mob.java:820:		if (buff(GuidingLight.Illuminated.class) != null && Dungeon.hero.heroClass == HeroClass.CLERIC){
+actors/mobs/Mob.java:950:					if (src instanceof Wand || src instanceof ClericSpell || src instanceof ArmorAbility) {
+actors/mobs/Mob.java:955:					if (src instanceof Wand || src instanceof ClericSpell || src instanceof ArmorAbility) {
+actors/mobs/Mob.java:1743:				|| (mob.intelligentAlly && PowerOfMany.getPoweredAlly() == mob)) {
+actors/mobs/Mob.java:1788:			if (Stasis.getStasisAlly() != null){
+actors/mobs/Mob.java:1790:					if (mob.buff(PowerOfMany.PowerBuff.class) != null){
+actors/mobs/Mob.java:1791:						mob.buff(PowerOfMany.PowerBuff.class).detach();
+actors/mobs/Mob.java:1799:				if (ally.buff(PowerOfMany.PowerBuff.class) != null){
+actors/mobs/Mob.java:1801:						if (mob.buff(PowerOfMany.PowerBuff.class) != null){
+actors/mobs/Mob.java:1802:							mob.buff(PowerOfMany.PowerBuff.class).detach();
+actors/mobs/Skeleton.java:102:					ShieldOfLight.ShieldOfLightTracker shield = ch.buff(ShieldOfLight.ShieldOfLightTracker.class);
+actors/mobs/Skeleton.java:104:						int min = 1 + Dungeon.hero.pointsInTalent(Talent.SHIELD_OF_LIGHT);
+actors/mobs/Skeleton.java:109:							&& Dungeon.hero.heroClass != HeroClass.CLERIC
+actors/mobs/Skeleton.java:110:							&& Dungeon.hero.hasTalent(Talent.SHIELD_OF_LIGHT)
+actors/mobs/Skeleton.java:113:						if (Random.Int(6) < 1 + Dungeon.hero.pointsInTalent(Talent.SHIELD_OF_LIGHT)) {
+actors/mobs/Skeleton.java:118:					if (ch.buff(HolyWard.HolyArmBuff.class) != null){
+actors/mobs/Skeleton.java:120:						damage -= Dungeon.hero.subClass == HeroSubClass.PALADIN ? 6 : 2;
+actors/mobs/DwarfKing.java:352:			for (LifeLink l : m.buffs(LifeLink.class)){
+actors/mobs/DwarfKing.java:363:			Buff.append(furthest, LifeLink.class, 100f).object = id();
+actors/mobs/DwarfKing.java:364:			Buff.append(this, LifeLink.class, 100f).object = furthest.id();
+actors/mobs/DwarfKing.java:466:		} else if (src instanceof ClericSpell){
+actors/mobs/DwarfKing.java:513:					if (b instanceof LifeLink){
+actors/mobs/PhantomPiranha.java:54:		if (src instanceof Wand || src instanceof ClericSpell) dmgSource = Dungeon.hero;
+actors/mobs/DM300.java:637:					if (Dungeon.level.blobs.get(WallOfLight.LightWall.class) != null){
+actors/mobs/DM300.java:638:						Dungeon.level.blobs.get(WallOfLight.LightWall.class).clear(pos+i);
+actors/mobs/GreatCrab.java:82:				&& (src instanceof Wand || src instanceof ClericSpell)
+actors/mobs/npcs/MirrorImage.java:187:			if (hero.buff(BodyForm.BodyFormBuff.class) != null
+actors/mobs/npcs/MirrorImage.java:188:					&& hero.buff(BodyForm.BodyFormBuff.class).enchant() != null){
+actors/mobs/npcs/MirrorImage.java:189:				damage = hero.buff(BodyForm.BodyFormBuff.class).enchant().proc(new WornShortsword(), this, enemy, damage);
+actors/mobs/npcs/MirrorImage.java:192:				if (hero.buff(HolyWeapon.HolyWepBuff.class) != null) {
+actors/mobs/npcs/MirrorImage.java:193:					int dmg = hero.subClass == HeroSubClass.PALADIN ? 6 : 2;
+actors/mobs/npcs/MirrorImage.java:194:					enemy.damage(Math.round(dmg * Weapon.Enchantment.genericProcChanceMultiplier(this)), HolyWeapon.INSTANCE);
+actors/mobs/quest/vault/VaultBossElemental.java:349:				if (src instanceof Wand || src instanceof ClericSpell){
+actors/mobs/quest/vault/VaultBossElemental.java:384:				if (src instanceof Wand || src instanceof ClericSpell){
+actors/mobs/npcs/VaultMirror.java:94:					reward = new HolyTome().upgrade(8).identify(false);
+actors/mobs/npcs/VaultMirror.java:95:					((HolyTome) reward).directCharge(8);
+actors/buffs/PrismaticGuard.java:79:					Buff.affect(pris, PowerOfMany.PowerBuff.class, powerOfManyTurns);
+actors/buffs/PrismaticGuard.java:116:		if (img.buff(PowerOfMany.PowerBuff.class) != null){
+actors/buffs/PrismaticGuard.java:117:			powerOfManyTurns = img.buff(PowerOfMany.PowerBuff.class).cooldown()+1;
+actors/buffs/LifeLink.java:32:public class LifeLink extends FlavourBuff {
+actors/buffs/LifeLink.java:48:			for (LifeLink l : ch.buffs(LifeLink.class)){
+actors/buffs/LifeLink.java:80:		int duration = Math.round(6.67f + 3.33f*Dungeon.hero.pointsInTalent(Talent.LIFE_LINK));
+actors/buffs/Regeneration.java:62:					} else if (Dungeon.hero.buff(SpiritForm.SpiritFormBuff.class) != null
+actors/buffs/Regeneration.java:63:							&& Dungeon.hero.buff(SpiritForm.SpiritFormBuff.class).artifact() instanceof ChaliceOfBlood) {
+actors/buffs/Regeneration.java:64:						chaliceLevel = SpiritForm.artifactLevel();
+effects/FloatingText.java:317:		if (defRoll == 0 && defender.buff(GuidingLight.Illuminated.class) != null){
+effects/FloatingText.java:362:		if (Dungeon.hero.heroClass != HeroClass.CLERIC
+effects/FloatingText.java:363:				&& Dungeon.hero.hasTalent(Talent.BLESS)
+effects/FloatingText.java:366:			blessBoost *= 1.01f + 0.02f*Dungeon.hero.pointsInTalent(Talent.BLESS);
+effects/FloatingText.java:456:		if (Dungeon.hero.heroClass != HeroClass.CLERIC
+effects/FloatingText.java:457:				&& Dungeon.hero.hasTalent(Talent.BLESS)
+effects/FloatingText.java:460:			blessBoost *= 1.01f + 0.02f*Dungeon.hero.pointsInTalent(Talent.BLESS);
+journal/Bestiary.java:252:				ShadowClone.ShadowAlly.class, SmokeBomb.NinjaLog.class, SpiritHawk.HawkAlly.class, PowerOfMany.LightAlly.class);
+items/LostBackpack.java:62:				} else if ( i instanceof HolyTome && hero.hasTalent(Talent.LIGHT_READING)){
+items/LostBackpack.java:63:					((HolyTome) i).activate(hero);
+items/KindofMisc.java:138:			if (hero.heroClass != HeroClass.CLERIC && hero.hasTalent(Talent.HOLY_INTUITION)
+items/KindofMisc.java:140:					&& Random.Int(20) < 1 + 2*hero.pointsInTalent(Talent.HOLY_INTUITION)){
+items/food/Berry.java:49:				|| Dungeon.hero.hasTalent(Talent.ENLIGHTENING_MEAL)){
+items/KindOfWeapon.java:117:		if (hero.heroClass != HeroClass.CLERIC && hero.hasTalent(Talent.HOLY_INTUITION)
+items/KindOfWeapon.java:119:				&& Random.Int(20) < 1 + 2*hero.pointsInTalent(Talent.HOLY_INTUITION)){
+items/wands/Wand.java:223:		if (Dungeon.hero.subClass == HeroSubClass.PRIEST && target.buff(GuidingLight.Illuminated.class) != null) {
+items/wands/Wand.java:224:			target.buff(GuidingLight.Illuminated.class).detach();
+items/wands/Wand.java:225:			target.damage(Dungeon.hero.lvl+5, GuidingLight.INSTANCE);
+items/wands/Wand.java:229:				&& Dungeon.hero.heroClass != HeroClass.CLERIC
+items/wands/Wand.java:230:				&& Dungeon.hero.hasTalent(Talent.SEARING_LIGHT)
+items/wands/Wand.java:231:				&& Dungeon.hero.buff(Talent.SearingLightCooldown.class) == null){
+items/wands/Wand.java:232:			Buff.affect(target, GuidingLight.Illuminated.class);
+items/wands/Wand.java:233:			Buff.affect(Dungeon.hero, Talent.SearingLightCooldown.class, 20f);
+items/wands/Wand.java:237:				&& Dungeon.hero.heroClass != HeroClass.CLERIC
+items/wands/Wand.java:238:				&& Dungeon.hero.hasTalent(Talent.SUNRAY)){
+items/wands/Wand.java:240:			if (Random.Int(20) < 1 + 2*Dungeon.hero.pointsInTalent(Talent.SUNRAY)){
+items/wands/Wand.java:520:		if (Dungeon.hero.heroClass != HeroClass.CLERIC
+items/wands/Wand.java:521:				&& Dungeon.hero.hasTalent(Talent.DIVINE_SENSE)){
+items/wands/Wand.java:522:			Buff.prolong(Dungeon.hero, DivineSense.DivineSenseTracker.class, Dungeon.hero.cooldown()+1);
+items/wands/Wand.java:526:		if (Dungeon.hero.heroClass != HeroClass.CLERIC
+items/wands/Wand.java:527:				&& Dungeon.hero.hasTalent(Talent.CLEANSE)
+items/wands/Wand.java:528:				&& Random.Int(10) < Dungeon.hero.pointsInTalent(Talent.CLEANSE)){
+items/wands/Wand.java:855:						&& ((Hero) target).heroClass != HeroClass.CLERIC
+items/wands/Wand.java:856:						&& ((Hero) target).hasTalent(Talent.LIGHT_READING)){
+items/wands/Wand.java:857:					chargeToGain *= 1f + (0.2f * ((Hero) target).pointsInTalent(Talent.LIGHT_READING)/3f);
+items/Generator.java:566:					HolyTome.class,
+items/armor/Armor.java:235:		if (hero.heroClass != HeroClass.CLERIC && hero.hasTalent(Talent.HOLY_INTUITION)
+items/armor/Armor.java:237:				&& Random.Int(20) < 1 + 2*hero.pointsInTalent(Talent.HOLY_INTUITION)){
+items/armor/Armor.java:503:			if (Dungeon.hero.buff(BodyForm.BodyFormBuff.class) != null
+items/armor/Armor.java:505:				trinityGlyph = Dungeon.hero.buff(BodyForm.BodyFormBuff.class).glyph();
+items/armor/Armor.java:512:					&& defender.buff(HolyWard.HolyArmBuff.class) != null){
+items/armor/Armor.java:514:						(((Hero) defender).subClass == HeroSubClass.PALADIN || hasCurseGlyph())){
+items/armor/Armor.java:520:				int blocking = ((Hero) defender).subClass == HeroSubClass.PALADIN ? 3 : 1;
+items/armor/Armor.java:532:						&& Dungeon.hero.buff(AuraOfProtection.AuraBuff.class) != null
+items/armor/Armor.java:533:						&& (Dungeon.level.distance(defender.pos, Dungeon.hero.pos) <= 2 || defender.buff(LifeLinkSpell.LifeLinkSpellBuff.clas
+items/armor/Armor.java:534:						&& Dungeon.hero.buff(HolyWard.HolyArmBuff.class) != null) {
+items/armor/Armor.java:535:					int blocking = Dungeon.hero.subClass == HeroSubClass.PALADIN ? 3 : 1;
+items/armor/Armor.java:574:		if (isEquipped(Dungeon.hero) && !hasCurseGlyph() && Dungeon.hero.buff(HolyWard.HolyArmBuff.class) != null
+items/armor/Armor.java:575:			&& (Dungeon.hero.subClass != HeroSubClass.PALADIN || glyph == null)){
+items/armor/Armor.java:576:				return Messages.get(HolyWard.class, "glyph_name", super.name());
+items/armor/Armor.java:612:		if (isEquipped(Dungeon.hero) && !hasCurseGlyph() && Dungeon.hero.buff(HolyWard.HolyArmBuff.class) != null
+items/armor/Armor.java:613:				&& (Dungeon.hero.subClass != HeroSubClass.PALADIN || glyph == null)){
+items/armor/Armor.java:614:			info += "\n\n" + Messages.capitalize(Messages.get(Armor.class, "inscribed", Messages.get(HolyWard.class, "glyph_name", M
+items/armor/Armor.java:615:			info += " " + Messages.get(HolyWard.class, "glyph_desc");
+items/armor/Armor.java:757:				&& owner.buff(HolyWard.HolyArmBuff.class) != null
+items/armor/Armor.java:758:				&& ((Hero) owner).subClass != HeroSubClass.PALADIN){
+items/armor/Armor.java:760:		} else if (owner.buff(BodyForm.BodyFormBuff.class) != null
+items/armor/Armor.java:761:				&& owner.buff(BodyForm.BodyFormBuff.class).glyph() != null
+items/armor/Armor.java:762:				&& owner.buff(BodyForm.BodyFormBuff.class).glyph().getClass().equals(type)){
+items/armor/Armor.java:784:		if (isEquipped(Dungeon.hero) && !hasCurseGlyph() && Dungeon.hero.buff(HolyWard.HolyArmBuff.class) != null
+items/armor/Armor.java:785:				&& (Dungeon.hero.subClass != HeroSubClass.PALADIN || glyph == null)){
+items/armor/Armor.java:825:					&& Dungeon.hero.buff(AuraOfProtection.AuraBuff.class) != null
+items/armor/Armor.java:826:					&& (Dungeon.level.distance(defender.pos, Dungeon.hero.pos) <= 2 || defender.buff(LifeLinkSpell.LifeLinkSpellBuff.class
+items/armor/Armor.java:827:				multi += 0.25f + 0.25f*Dungeon.hero.pointsInTalent(Talent.AURA_OF_PROTECTION);
+items/armor/ClassArmor.java:305:				if (!(ability instanceof Trinity)) {
+items/scrolls/exotic/ScrollOfPrismaticImage.java:56:			if (Stasis.getStasisAlly() instanceof PrismaticImage){
+items/scrolls/exotic/ScrollOfPrismaticImage.java:58:				Stasis.getStasisAlly().HP = Stasis.getStasisAlly().HT;
+items/armor/glyphs/Stone.java:59:		if (Dungeon.hero.heroClass != HeroClass.CLERIC
+items/armor/glyphs/Stone.java:60:				&& Dungeon.hero.hasTalent(Talent.BLESS)
+items/armor/glyphs/Stone.java:63:			accuracy *= 1.01f + 0.02f*Dungeon.hero.pointsInTalent(Talent.BLESS);
+items/armor/glyphs/Stone.java:73:		if (Dungeon.hero.heroClass != HeroClass.CLERIC
+items/armor/glyphs/Stone.java:74:				&& Dungeon.hero.hasTalent(Talent.BLESS)
+items/armor/glyphs/Stone.java:77:			evasion *= 1.01f + 0.02f*Dungeon.hero.pointsInTalent(Talent.BLESS);
+items/weapon/Weapon.java:142:			if (Dungeon.hero.buff(BodyForm.BodyFormBuff.class) != null && this instanceof MeleeWeapon
+items/weapon/Weapon.java:144:				trinityEnchant = Dungeon.hero.buff(BodyForm.BodyFormBuff.class).enchant();
+items/weapon/Weapon.java:151:					&& attacker.buff(HolyWeapon.HolyWepBuff.class) != null){
+items/weapon/Weapon.java:153:						(((Hero) attacker).subClass == HeroSubClass.PALADIN || hasCurseEnchant())){
+items/weapon/Weapon.java:160:					int dmg = ((Hero) attacker).subClass == HeroSubClass.PALADIN ? 6 : 2;
+items/weapon/Weapon.java:161:					defender.damage(Math.round(dmg * Enchantment.genericProcChanceMultiplier(attacker)), HolyWeapon.INSTANCE);
+items/weapon/Weapon.java:175:					attacker.buff(Smite.SmiteTracker.class) != null && defender.isAlive()){
+items/weapon/Weapon.java:176:				defender.damage(Smite.bonusDmg((Hero) attacker, defender), Smite.INSTANCE);
+items/weapon/Weapon.java:342:		if (owner instanceof Hero && owner.buff(AscendedForm.AscendBuff.class) != null){
+items/weapon/Weapon.java:412:		if (isEquipped(Dungeon.hero) && !hasCurseEnchant() && Dungeon.hero.buff(HolyWeapon.HolyWepBuff.class) != null
+items/weapon/Weapon.java:413:			&& (Dungeon.hero.subClass != HeroSubClass.PALADIN || enchantment == null)){
+items/weapon/Weapon.java:414:				return Messages.get(HolyWeapon.class, "ench_name", super.name());
+items/weapon/Weapon.java:481:				&& owner.buff(HolyWeapon.HolyWepBuff.class) != null
+items/weapon/Weapon.java:482:				&& ((Hero) owner).subClass != HeroSubClass.PALADIN) {
+items/weapon/Weapon.java:484:		} else if (owner.buff(BodyForm.BodyFormBuff.class) != null
+items/weapon/Weapon.java:485:				&& owner.buff(BodyForm.BodyFormBuff.class).enchant() != null
+items/weapon/Weapon.java:486:				&& owner.buff(BodyForm.BodyFormBuff.class).enchant().getClass().equals(type)){
+items/weapon/Weapon.java:508:		if (isEquipped(Dungeon.hero) && !hasCurseEnchant() && Dungeon.hero.buff(HolyWeapon.HolyWepBuff.class) != null
+items/weapon/Weapon.java:509:				&& (Dungeon.hero.subClass != HeroSubClass.PALADIN || enchantment == null)){
+items/weapon/Weapon.java:560:			if (attacker.buff(Smite.SmiteTracker.class) != null){
+items/weapon/missiles/darts/CleansingDart.java:57:			PotionOfCleansing.cleanse(defender, PotionOfCleansing.Cleanse.DURATION*2f);
+items/artifacts/DriedRose.java:211:			if (ghost != null && ghost != Stasis.getStasisAlly()){
+items/artifacts/DriedRose.java:225:			if (Stasis.getStasisAlly() instanceof GhostHero){
+items/artifacts/DriedRose.java:226:				ghost = (GhostHero) Stasis.getStasisAlly();
+items/artifacts/ChaliceOfBlood.java:136:		if (hero.buff(MagicImmune.class) != null && hero.buff(HolyWard.HolyArmBuff.class) != null){
+items/artifacts/ChaliceOfBlood.java:137:			damage -= hero.subClass == HeroSubClass.PALADIN ? 3 : 1;
+items/artifacts/Artifact.java:159:		if (Dungeon.hero.subClass == HeroSubClass.PRIEST && target.buff(GuidingLight.Illuminated.class) != null) {
+items/artifacts/Artifact.java:160:			target.buff(GuidingLight.Illuminated.class).detach();
+items/artifacts/Artifact.java:161:			target.damage(5+Dungeon.hero.lvl, GuidingLight.INSTANCE);
+items/artifacts/Artifact.java:165:				&& Dungeon.hero.heroClass != HeroClass.CLERIC
+items/artifacts/Artifact.java:166:				&& Dungeon.hero.hasTalent(Talent.SEARING_LIGHT)
+items/artifacts/Artifact.java:167:				&& Dungeon.hero.buff(Talent.SearingLightCooldown.class) == null){
+items/artifacts/Artifact.java:168:			Buff.affect(target, GuidingLight.Illuminated.class);
+items/artifacts/Artifact.java:169:			Buff.affect(Dungeon.hero, Talent.SearingLightCooldown.class, 20f);
+items/artifacts/Artifact.java:173:				&& Dungeon.hero.heroClass != HeroClass.CLERIC
+items/artifacts/Artifact.java:174:				&& Dungeon.hero.hasTalent(Talent.SUNRAY)){
+items/artifacts/Artifact.java:176:			if (Random.Int(20) < 1 + 2*Dungeon.hero.pointsInTalent(Talent.SUNRAY)){
+items/weapon/melee/MeleeWeapon.java:340:		if (isEquipped(Dungeon.hero) && !hasCurseEnchant() && Dungeon.hero.buff(HolyWeapon.HolyWepBuff.class) != nul
+items/weapon/melee/MeleeWeapon.java:341:				&& (Dungeon.hero.subClass != HeroSubClass.PALADIN || enchantment == null)){
+items/weapon/melee/MeleeWeapon.java:342:			info += "\n\n" + Messages.capitalize(Messages.get(Weapon.class, "enchanted", Messages.get(HolyWeapon.class,
+items/weapon/melee/MeleeWeapon.java:343:			info += " " + Messages.get(HolyWeapon.class, "ench_desc");
+items/food/SupplyRation.java:50:				|| Dungeon.hero.hasTalent(Talent.ENLIGHTENING_MEAL)){
+items/food/Food.java:107:			|| Dungeon.hero.hasTalent(Talent.ENLIGHTENING_MEAL)){
+items/wands/WandOfWarding.java:94:		if (Stasis.getStasisAlly() instanceof Ward){
+items/wands/WandOfWarding.java:95:			currentWardEnergy += ((Ward) Stasis.getStasisAlly()).tier;
+items/wands/WandOfLivingEarth.java:86:		if (Stasis.getStasisAlly() instanceof EarthGuardian){
+items/wands/WandOfLivingEarth.java:87:			guardian = (EarthGuardian)Stasis.getStasisAlly();
+items/wands/WandOfLivingEarth.java:120:				Buff.affect(guardian, PowerOfMany.PowerBuff.class, buff.powerOfManyTurns);
+items/wands/WandOfLivingEarth.java:469:					if (buff(PowerOfMany.PowerBuff.class) != null){
+items/wands/WandOfLivingEarth.java:470:						Buff.affect(Dungeon.hero, RockArmor.class).powerOfManyTurns = buff(PowerOfMany.PowerBuff.class).cooldown(
+items/rings/RingOfForce.java:105:		if (hero.buff(SpiritForm.SpiritFormBuff.class) != null && hero.buff(SpiritForm.SpiritFormBuff.class).ring() instanc
+items/rings/Ring.java:363:		SpiritForm.SpiritFormBuff spiritForm = target.buff(SpiritForm.SpiritFormBuff.class);
+items/rings/Ring.java:380:				&& target.buff(SpiritForm.SpiritFormBuff.class) != null
+items/rings/Ring.java:381:				&& target.buff(SpiritForm.SpiritFormBuff.class).ring() != null
+items/rings/Ring.java:382:				&& target.buff(SpiritForm.SpiritFormBuff.class).ring().buffClass == type){
+items/rings/Ring.java:383:			bonus += target.buff(SpiritForm.SpiritFormBuff.class).ring().soloBuffedBonus();
+items/armor/glyphs/AntiMagic.java:99:		RESISTS.add( GuidingLight.class );
+items/armor/glyphs/AntiMagic.java:100:		RESISTS.add( HolyWeapon.class );
+items/armor/glyphs/AntiMagic.java:101:		RESISTS.add( Sunray.class );
+items/armor/glyphs/AntiMagic.java:102:		RESISTS.add( HolyLance.class );
+items/armor/glyphs/AntiMagic.java:103:		RESISTS.add( Smite.class );
+items/armor/glyphs/AntiMagic.java:104:		RESISTS.add( Judgement.class );
+items/potions/exotic/PotionOfCleansing.java:72:		cleanse(ch, Cleanse.DURATION);
+items/potions/exotic/PotionOfCleansing.java:86:		Buff.prolong(ch, Cleanse.class, duration);
+items/potions/exotic/PotionOfCleansing.java:89:	public static class Cleanse extends FlavourBuff {
+items/artifacts/HornOfPlenty.java:150:				|| Dungeon.hero.hasTalent(Talent.ENLIGHTENING_MEAL)){
+windows/WndQuickBag.java:77:					&& (!(i instanceof HolyTome) || !Dungeon.hero.hasTalent(Talent.LIGHT_READING))){
+windows/WndClericSpells.java:59:	public WndClericSpells(HolyTome tome, Hero cleric, boolean info){
+windows/WndClericSpells.java:97:			ArrayList<ClericSpell> spells = ClericSpell.getSpellList(cleric, i);
+windows/WndClericSpells.java:109:			for (ClericSpell spell : spells) {
+windows/WndClericSpells.java:134:		ClericSpell spell;
+windows/WndClericSpells.java:135:		HolyTome tome;
+windows/WndClericSpells.java:140:		public SpellButton(ClericSpell spell, HolyTome tome, boolean info){
+windows/WndClericSpells.java:149:			} else if (spell == GuidingLight.INSTANCE && spell.chargeUse(Dungeon.hero) == 0){
+windows/WndClericSpells.java:160:			if (spell == GuidingLight.INSTANCE && spell.chargeUse(Dungeon.hero) == 0){
+windows/WndClericSpells.java:170:			} else if (spell == GuidingLight.INSTANCE && spell.chargeUse(Dungeon.hero) == 0){
+windows/WndClericSpells.java:195:					GLog.w(Messages.get(HolyTome.class, "no_spell"));
+windows/WndClericSpells.java:232:								GLog.w(Messages.get(HolyTome.class, "no_spell"));
+sprites/MissileSprite.java:105:		ANGULAR_SPEEDS.put(HolyLance.HolyLanceVFX.class,      0);

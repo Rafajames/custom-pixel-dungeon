@@ -1,0 +1,24 @@
+# Porte do Shattered 4.0 — estado
+
+Branch: `feature/complete-game-evolution`. Publicação: push na branch `apk` (gera o release `latest`).
+
+## Etapa 1 — Bugigangas: CONCLUÍDA e publicada (build 71)
+Pendente: Resina Prodigiosa (precisa da expansão das varinhas amaldiçoadas do 2.5).
+
+## Etapa 2 — Clérigo igual ao do Shattered: EM ANDAMENTO (não publicado)
+Feito e compilando:
+- `actors/hero/spells/*` (30 feitiços), `items/artifacts/HolyTome`, `actors/hero/abilities/cleric/*`,
+  `windows/WndClericSpells`, `actors/buffs/GreaterHaste`, `ui/ItemButton`.
+- 26 talentos (Talent.java, ícones `TALENT_ICON_SPD_*`), subclasses PRIEST/PALADIN, habilidades de armadura,
+  Tomo Sagrado no kit inicial, textos pt/en, ícones de feitiço/efeito (`HERO_ICON_SPD_*`, `BUFF_SPD_*`).
+- Ponte de compatibilidade: `james/Compat.java`.
+Falta: os ganchos do resto do jogo que fazem feitiços/talentos terem efeito.
+Lista completa (arquivo:linha no Shattered): `docs/porte/clerigo_ganchos_spd.txt`.
+Ordem sugerida: Char, Hero, Armor, Weapon, Talent, Artifact, Mob, Level, Wand, comida, demais.
+Só publicar na `apk` quando o teste automático passar com um Clérigo jogando.
+
+## Próximas etapas
+3. Armas de arremesso em conjuntos + Guerreiro 3.1
+4. Salas, terrenos, inimigos raros, campeões
+5. Missões novas (Ferreiro, Gnolls, Imp)
+6. Interface, diário, visual 4.0, IA nova, varinhas amaldiçoadas 2.5 (+ Resina Prodigiosa)
