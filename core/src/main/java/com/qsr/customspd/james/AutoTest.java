@@ -160,6 +160,7 @@ public class AutoTest {
 			talents();
 			masterKey();
 			trinkets();
+			cleric();
 		}
 		next();
 	}
@@ -289,6 +290,38 @@ public class AutoTest {
 			bad.append(" catalisador=").append(e);
 		}
 		log((ok == total && wnd ? "OK" : "FALHA") + " bugigangas " + ok + "/" + total + " janela=" + wnd + bad);
+	}
+
+	/** Clérigo do Shattered: feitiços, talentos, subclasses, habilidades e Tomo Sagrado com textos e ícones */
+	private static void cleric() {
+		StringBuilder bad = new StringBuilder();
+		int spells = 0;
+		String nt = com.qsr.customspd.messages.Messages.NO_TEXT_FOUND;
+		try {
+			for (com.qsr.customspd.actors.hero.spells.ClericSpell s : com.qsr.customspd.actors.hero.spells.ClericSpell.getAllSpells()) {
+				spells++;
+				String t = s.name() + s.desc();
+				if (t.contains(nt)) bad.append(" texto:").append(s.getClass().getSimpleName());
+				if (s.icon() == null) bad.append(" icone:").append(s.getClass().getSimpleName());
+			}
+			for (com.qsr.customspd.actors.hero.Talent t : new com.qsr.customspd.actors.hero.Talent[]{
+					com.qsr.customspd.actors.hero.Talent.SATIATED_SPELLS, com.qsr.customspd.actors.hero.Talent.HOLY_LANCE,
+					com.qsr.customspd.actors.hero.Talent.LAY_ON_HANDS, com.qsr.customspd.actors.hero.Talent.STASIS}) {
+				if ((t.title() + t.desc()).contains(nt)) bad.append(" talento:").append(t.name());
+			}
+			for (com.qsr.customspd.actors.hero.HeroSubClass sc : com.qsr.customspd.actors.hero.HeroClass.CLERIC.subClasses()) {
+				if ((sc.title() + sc.desc()).contains(nt)) bad.append(" subclasse:").append(sc.name());
+			}
+			for (com.qsr.customspd.actors.hero.abilities.ArmorAbility a : com.qsr.customspd.actors.hero.HeroClass.CLERIC.armorAbilities()) {
+				if ((a.name() + a.desc()).contains(nt)) bad.append(" habilidade:").append(a.getClass().getSimpleName());
+				if (a.talents().length == 0) bad.append(" semtalentos:").append(a.getClass().getSimpleName());
+			}
+			com.qsr.customspd.items.artifacts.HolyTome tome = new com.qsr.customspd.items.artifacts.HolyTome();
+			if ((tome.name() + tome.info()).contains(nt)) bad.append(" tomo");
+		} catch (Throwable e) {
+			bad.append(" erro=").append(e);
+		}
+		log((bad.length() == 0 && spells >= 25 ? "OK" : "FALHA") + " clerigo feiticos=" + spells + bad);
 	}
 
 	private static void shot(String name) {
