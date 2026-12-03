@@ -1,5 +1,23 @@
 # Changelog
 
+## 02/12/2026 (2ª parte) — SPD 4.0 aos poucos, foco só no celular
+
+Saves antigos não precisam mais ser preservados; o .jar do Desktop saiu do CI.
+
+### Encantamentos e maldições do Shattered 4.0 (código próprio, mesma ideia do 4.0)
+- **Venenosa:** 25% de chance; veneno de 3 + metade do nível, que se acumula (antes: fixo em 5, sem escalar).
+- **Dilacerante:** 25% de chance; sangramento de 2 + metade do dano do golpe.
+- **Sinistra:** chance cresce com o nível (25%, 40%, 50%…), como no 4.0 (antes: fixa em 25%).
+- **De cristal:** era +50% de dano em todo golpe, muito acima dos outros raros; agora 1 em 3 golpes causa dano dobrado (~+33% na média).
+- **Maldições novas:** *Pressurizada* (às vezes solta um gêiser que empurra todo mundo, inclusive você) e
+  *Prodigiosa* (às vezes dispara um efeito aleatório de varinha amaldiçoada). Entram no sorteio de maldições.
+
+### Correções de travamento
+- **Golpe Elemental (Duelista)** travava o jogo com qualquer encantamento novo do James (venenosa, dilacerante, sinistra, de cristal).
+- **Explosão Elemental (Mago)** travava com os cajados novos (Meteoro, Vampiro, Tempestade, Vazio) imbuídos no Cajado do Mago.
+  Agora os dois usam o efeito mágico padrão para o que não está na tabela original.
+
+
 ## 02/12/2026 — `feature/complete-game-evolution`
 
 Base: `ccr-315be71a-4dd36l` (contém `stage`, `apk` e `teste-andares`). Formato de save inalterado.

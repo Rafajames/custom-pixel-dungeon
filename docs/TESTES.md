@@ -30,7 +30,16 @@ bash gradlew android:assembleDebug --no-daemon
 - 2ª execução: `compileTestKotlin` com alvo Java diferente do `compileTestJava` — corrigido no `core/build.gradle`.
 - 3ª execução: tudo aprovado.
 
+## 2ª parte (encantamentos do 4.0 e travamentos)
+| Item | Resultado |
+|---|---|
+| Compilação + testes + APK (run 47011116438) | Testado e aprovado no CI |
+| Encantamentos/maldições novos em jogo | Não testado jogando |
+| Golpe/Explosão Elemental com itens novos | Não testado jogando (corrigido por revisão: era `NullPointerException` certa) |
+
 ## Teste manual sugerido (celular)
 1. Desmontar itens até ter 10+ fragmentos → conferir que eles ficam na mochila e que aparece **TROCAR**.
 2. Evoluir uma arma sem encantamento duas vezes (+I e +II) → ela deve continuar sem encantamento.
-3. Na loja de mods, atualizar um mod com o modo avião ligado no meio → o mod antigo deve continuar instalado.
+3. Duelista com arma venenosa/dilacerante/sinistra/de cristal → usar o Golpe Elemental (antes travava).
+4. Mago com um cajado novo imbuído no Cajado do Mago → usar a Explosão Elemental (antes travava).
+5. Na loja de mods, atualizar um mod com o modo avião ligado no meio → o mod antigo deve continuar instalado.
