@@ -37,6 +37,13 @@ bash gradlew android:assembleDebug --no-daemon
 | Encantamentos/maldições novos em jogo | Não testado jogando |
 | Golpe/Explosão Elemental com itens novos | Não testado jogando (corrigido por revisão: era `NullPointerException` certa) |
 
+## 3ª parte
+| Item | Resultado |
+|---|---|
+| Testes unitários (Archiver 5 + Rarity 3) + APK, run 47014562787 | Testado e aprovado |
+| Inicialização do jogo e geração dos andares extras 24c–24k, cajados/arcos lendários, forma espectral (`teste.yml`, run 47014900794, xvfb) | Testado e aprovado (nenhuma exceção no log) |
+| Aviso de falha na loja de mods | Não testado de ponta a ponta |
+
 ## Teste manual sugerido (celular)
 1. Desmontar itens até ter 10+ fragmentos → conferir que eles ficam na mochila e que aparece **TROCAR**.
 2. Evoluir uma arma sem encantamento duas vezes (+I e +II) → ela deve continuar sem encantamento.

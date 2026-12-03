@@ -1,5 +1,14 @@
 # Changelog
 
+## 02/12/2026 (3ª parte) — roadmap essencial e publicação
+
+- Loja de mods: quando o download falha, o botão volta para "baixar" e aparece um aviso (antes ficava preso em "baixando").
+- CI com `actions/checkout`, `setup-java` e `upload-artifact` v5 (fim dos avisos do Node 20).
+- Testes das raridades (`RarityTest`: distribuição do sorteio, bônus de dano, nome com a etiqueta).
+- Teste automático dos andares rodado nesta branch: andares extras 24c–24k, cajados e arcos lendários e forma espectral sem erros.
+- Publicado na branch `apk` → release `latest` (atualização pelo botão do jogo).
+
+
 ## 02/12/2026 (2ª parte) — SPD 4.0 aos poucos, foco só no celular
 
 Saves antigos não precisam mais ser preservados; o .jar do Desktop saiu do CI.
