@@ -227,11 +227,15 @@ public class Evolution {
 			if (rest > 0) new Fragments().quantity(rest).collect();
 		}
 		base.evolution++;
-		//mantém o encantamento ou glifo ao subir de nível
+		//mantém o encantamento ou glifo ao subir de nível, sem sortear um novo:
+		//upgrade(true) só preserva quando já existe um; se não existe, ele sorteia um de graça
 		while (base.trueLevel() < level) {
-			if (base instanceof com.qsr.customspd.items.weapon.Weapon) ((com.qsr.customspd.items.weapon.Weapon) base).upgrade(true);
-			else if (base instanceof Armor) ((Armor) base).upgrade(true);
-			else base.upgrade();
+			if (base instanceof com.qsr.customspd.items.weapon.Weapon) {
+				com.qsr.customspd.items.weapon.Weapon w = (com.qsr.customspd.items.weapon.Weapon) base;
+				w.upgrade(w.enchantment != null);
+			} else if (base instanceof Armor) {
+				((Armor) base).upgrade(((Armor) base).glyph != null);
+			} else base.upgrade();
 		}
 		if (base instanceof Wand) ((Wand) base).updateLevel();
 		base.identify();
