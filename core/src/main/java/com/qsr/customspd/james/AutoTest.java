@@ -159,6 +159,7 @@ public class AutoTest {
 			spectre();
 			talents();
 			masterKey();
+			trinkets();
 		}
 		next();
 	}
@@ -238,6 +239,56 @@ public class AutoTest {
 		hero.belongings.misc = old;
 		boolean ok = readyOk && used && empty && recharged;
 		log((ok ? "OK" : "FALHA") + " chave pronta=" + readyOk + " usou2=" + used + " vazia=" + empty + " recarregou=" + recharged);
+	}
+
+	/** bugigangas: cada uma na mochila, efeitos consultados e janela do catalisador aberta */
+	private static void trinkets() {
+		com.qsr.customspd.actors.hero.Hero hero = Dungeon.hero;
+		int ok = 0, total = 0;
+		StringBuilder bad = new StringBuilder();
+		for (Class<?> cls : com.qsr.customspd.items.Generator.Category.TRINKET.classes) {
+			total++;
+			try {
+				com.qsr.customspd.items.Item t = (com.qsr.customspd.items.Item) com.watabou.utils.Reflection.newInstance(cls);
+				t.identify();
+				t.collect(hero.belongings.backpack);
+				String text = t.name() + t.info();
+				//consulta os efeitos com a bugiganga na mochila
+				com.qsr.customspd.items.trinkets.FerretTuft.evasionMultiplier();
+				com.qsr.customspd.items.trinkets.SaltCube.hungerGainMultiplier();
+				com.qsr.customspd.items.trinkets.SaltCube.healthRegenMultiplier();
+				com.qsr.customspd.items.trinkets.RatSkull.exoticChanceMultiplier();
+				com.qsr.customspd.items.trinkets.EyeOfNewt.mindVisionRange();
+				com.qsr.customspd.items.trinkets.DimensionalSundial.spawnMultiplierAtCurrentTime();
+				com.qsr.customspd.items.trinkets.MimicTooth.mimicChanceMultiplier();
+				com.qsr.customspd.items.trinkets.ExoticCrystals.consumableExoticChance();
+				com.qsr.customspd.items.trinkets.ChaoticCenser.averageTurnsUntilGas();
+				com.qsr.customspd.items.trinkets.ThirteenLeafClover.alterHeroDamageChance();
+				com.qsr.customspd.items.trinkets.VialOfBlood.delayBurstHealing();
+				com.qsr.customspd.items.trinkets.ParchmentScrap.enchantChanceMultiplier();
+				com.qsr.customspd.items.trinkets.PetrifiedSeed.grassLootMultiplier();
+				com.qsr.customspd.items.trinkets.TrapMechanism.revealHiddenTrapChance();
+				com.qsr.customspd.items.trinkets.CrackedSpyglass.extraLootChance();
+				com.qsr.customspd.items.trinkets.ShardOfOblivion.lootChanceMultiplier();
+				t.detachAll(hero.belongings.backpack);
+				if (text.contains("!!!NO TEXT")) bad.append(" texto:").append(cls.getSimpleName());
+				else ok++;
+			} catch (Throwable e) {
+				bad.append(" ").append(cls.getSimpleName()).append("=").append(e);
+			}
+		}
+		boolean wnd;
+		try {
+			com.qsr.customspd.items.trinkets.TrinketCatalyst cata = new com.qsr.customspd.items.trinkets.TrinketCatalyst();
+			com.qsr.customspd.items.trinkets.TrinketCatalyst.WndTrinket w = new com.qsr.customspd.items.trinkets.TrinketCatalyst.WndTrinket(cata);
+			com.qsr.customspd.scenes.GameScene.show(w);
+			w.hide();
+			wnd = true;
+		} catch (Throwable e) {
+			wnd = false;
+			bad.append(" catalisador=").append(e);
+		}
+		log((ok == total && wnd ? "OK" : "FALHA") + " bugigangas " + ok + "/" + total + " janela=" + wnd + bad);
 	}
 
 	private static void shot(String name) {
