@@ -250,7 +250,7 @@ public class WallOfLight extends TargetedClericSpell {
 		private boolean flagsChanged = false;
 
 		@Override
-		protected boolean act() {
+		public boolean act() {
 			boolean result = super.act();
 			if (flagsChanged && Dungeon.level != null){
 				flagsChanged = false;
