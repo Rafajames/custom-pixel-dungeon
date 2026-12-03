@@ -19,7 +19,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
-import kotlinx.serialization.SerializationException
 import kotlinx.serialization.decodeFromString
 import kotlinx.serialization.json.Json
 
@@ -112,15 +111,22 @@ object ModManager {
             }
         } catch (e: Exception) {
             Game.reportException(e)
+            //não deixa a pasta Summary perdida dentro de MODS (ela apareceria como mod)
+            getFileHandle(SUMMARY_PATH).deleteDirectory()
         }
     }
 
     private fun getFileHandle(path: String): FileHandle =
         FileUtils.getFileHandle(Files.FileType.Absolute, storage.file().absolutePath + path)
 
+    /**
+     * Baixa (ou atualiza) um mod. O zip é extraído numa pasta temporária e só substitui a
+     * versão instalada depois de extraído com sucesso — se a conexão cair no meio da
+     * atualização, o mod antigo continua instalado.
+     */
     @OptIn(DelicateCoroutinesApi::class)
     fun download(modName: String) = GlobalScope.launch {
-        Archiver.unzip(try {
+        val bytes = try {
             Network.access {
                 get(MARKETPLACE) {
                     url { appendPathSegments("$modName.zip") }
@@ -129,8 +135,23 @@ object ModManager {
         } catch (e: Exception) {
             Game.reportException(e)
             return@launch
-        }, storage.file().absolutePath)
-        if (storage.child(modName).exists()) _downloadedMods.value += modName
+        }
+        val tmp = tempStorage
+        try {
+            tmp.deleteDirectory()
+            tmp.mkdirs()
+            Archiver.unzip(bytes, tmp.file().absolutePath)
+            val fresh = tmp.child(modName)
+            if (!fresh.isDirectory) throw java.io.IOException("O pacote do mod $modName não contém a pasta $modName")
+            val installed = storage.child(modName)
+            if (installed.exists()) installed.deleteDirectory()
+            fresh.moveTo(installed)
+            if (installed.exists()) _downloadedMods.value += modName
+        } catch (e: Exception) {
+            Game.reportException(e)
+        } finally {
+            tmp.deleteDirectory()
+        }
     }
 
     fun updateMarketplaceMods() = marketplaceMods.value.forEach {
@@ -138,7 +159,7 @@ object ModManager {
             it.info.version > (getInstalledMods().find { m ->
                 m.info.name == it.info.name
             }?.info?.version ?: 0)) {
-            delete(it.info.name)
+            //sem apagar antes: download() só troca a pasta depois de baixar e extrair
             download(it.info.name)
         }
     }
@@ -147,7 +168,8 @@ object ModManager {
         modFolder.child(MOD_INFO_FILE).takeIf { it.exists() }?.let {
             try {
                 Mod(modFolder, Json.decodeFromString(it.readString()))
-            } catch (e: SerializationException) {
+            } catch (e: Exception) {
+                //mod_info.json ilegível ou incompleto: ignora o mod em vez de travar a lista
                 null
             }
         }
@@ -195,6 +217,10 @@ object ModManager {
         FileUtils.bundleFromFile(ENABLED_MODS_FILE).getStringArray(ENABLED_MODS)
     else
         emptyArray<String>().also { saveToEnabled(emptyArray()) }
+
+    /** pasta irmã de MODS usada só durante downloads; nunca aparece na lista de mods */
+    private val tempStorage: FileHandle
+        get() = FileUtils.getFileHandle(Files.FileType.External, FileUtils.defaultPath, "${STORAGE}_TMP")
 
     private val storage: FileHandle
         get() = FileUtils.getFileHandle(Files.FileType.External, FileUtils.defaultPath, STORAGE).apply { if (!exists()) mkdirs() }

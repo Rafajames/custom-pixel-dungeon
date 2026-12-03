@@ -4,44 +4,52 @@ import java.io.BufferedOutputStream
 import java.io.ByteArrayInputStream
 import java.io.File
 import java.io.FileOutputStream
-import java.util.zip.ZipEntry
+import java.io.IOException
 import java.util.zip.ZipInputStream
 
 object Archiver {
+
+    /**
+     * Extrai [array] (um .zip) dentro de [destDirectory].
+     *
+     * Entradas cujo caminho sairia da pasta de destino (ex.: "../../arquivo" ou caminhos
+     * absolutos) são recusadas com [IOException] — proteção contra "Zip Slip", já que os
+     * zips de mods vêm da internet.
+     */
+    @Throws(IOException::class)
     fun unzip(array: ByteArray, destDirectory: String) {
-        File(destDirectory).run {
-            if (!exists()) mkdirs()
-        }
-        val zipInputStream = ZipInputStream(ByteArrayInputStream(array));
-        val buff = ByteArray(1024)
-        var entry: ZipEntry
-        while (true) {
-            entry = zipInputStream.nextEntry ?: break
-            val filePath = destDirectory + File.separator + entry.name.replace('/', File.separatorChar)
-            if (entry.isDirectory) {
-                val dir = File(filePath)
-                dir.mkdir()
-                continue
+        val dest = File(destDirectory)
+        if (!dest.exists()) dest.mkdirs()
+        val destCanonical = dest.canonicalFile
+
+        ZipInputStream(ByteArrayInputStream(array)).use { zip ->
+            val buff = ByteArray(8192)
+            while (true) {
+                val entry = zip.nextEntry ?: break
+                val target = safeTarget(destCanonical, entry.name)
+                if (entry.isDirectory) {
+                    target.mkdirs()
+                    continue
+                }
+                target.parentFile?.let { if (!it.exists()) it.mkdirs() }
+                BufferedOutputStream(FileOutputStream(target)).use { out ->
+                    var l: Int
+                    while (zip.read(buff).also { l = it } > 0) {
+                        out.write(buff, 0, l)
+                    }
+                }
             }
-            val parentFolder = File(getParentDirPath(filePath))
-            if (!parentFolder.exists()) parentFolder.mkdirs()
-            val outputStream = BufferedOutputStream(FileOutputStream(filePath))
-            var l: Int
-            while (zipInputStream.read(buff).also { l = it } > 0) {
-                outputStream.write(buff, 0, l)
-            }
-            outputStream.close()
         }
-        zipInputStream.close()
     }
 
-    private fun getParentDirPath(fileOrDirPath: String): String {
-        val endsWithSlash = fileOrDirPath.endsWith(File.separator)
-        return fileOrDirPath.substring(
-            0, fileOrDirPath.lastIndexOf(
-                File.separatorChar,
-                if (endsWithSlash) fileOrDirPath.length - 2 else fileOrDirPath.length - 1
-            )
-        )
+    /** Resolve o caminho de uma entrada e garante que ele fica dentro de [destCanonical]. */
+    @Throws(IOException::class)
+    internal fun safeTarget(destCanonical: File, entryName: String): File {
+        val target = File(destCanonical, entryName.replace('/', File.separatorChar)).canonicalFile
+        val root = destCanonical.path + File.separator
+        if (target.path != destCanonical.path && !target.path.startsWith(root)) {
+            throw IOException("Entrada de zip fora da pasta de destino: $entryName")
+        }
+        return target
     }
 }
