@@ -171,7 +171,7 @@ public class HolyTome extends Artifact {
 
 		if (exp >= (level() + 1) * 50 && level() < levelCap) {
 			upgrade();
-			Catalog.countUse(HolyTome.class);
+			
 			exp -= level() * 50;
 			GLog.p(Messages.get(this, "levelup"));
 
@@ -290,7 +290,7 @@ public class HolyTome extends Artifact {
 					float missing = (chargeCap - charge);
 					if (level() > 7) missing += 5*(level() - 7)/3f;
 					float turnsToCharge = (45 - missing);
-					turnsToCharge /= rechargeSpeedMultiplier(target);
+					turnsToCharge /= com.qsr.customspd.items.rings.RingOfEnergy.artifactChargeMultiplier(target);
 					float chargeToGain = (1f / turnsToCharge);
 					if (!isEquipped(Dungeon.hero)){
 						chargeToGain *= 0.75f*Dungeon.hero.pointsInTalent(Talent.LIGHT_READING)/3f;

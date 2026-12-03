@@ -81,6 +81,11 @@ public class Regeneration extends Buff {
 		return true;
 	}
 	
+	public static boolean regenOn(){
+		LockedFloor lock = Dungeon.hero.buff(LockedFloor.class);
+		return lock == null || lock.regenOn();
+	}
+
 	public int regencap(){
 		return target.HT;
 	}

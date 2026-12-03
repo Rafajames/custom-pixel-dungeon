@@ -39,7 +39,6 @@ import com.qsr.customspd.items.artifacts.HolyTome;
 import com.qsr.customspd.items.artifacts.HornOfPlenty;
 import com.qsr.customspd.items.artifacts.MasterThievesArmband;
 import com.qsr.customspd.items.artifacts.SandalsOfNature;
-import com.qsr.customspd.items.artifacts.SkeletonKey;
 import com.qsr.customspd.items.artifacts.TalismanOfForesight;
 import com.qsr.customspd.items.artifacts.TimekeepersHourglass;
 import com.qsr.customspd.items.artifacts.UnstableSpellbook;
@@ -221,7 +220,7 @@ public class SpiritForm extends ClericSpell {
 			}
 
 		} else if (effect instanceof HornOfPlenty){
-			((HornOfPlenty) effect).doEatEffect(Dungeon.hero, 1);
+			com.qsr.customspd.james.Compat.hornEat(Dungeon.hero);
 
 		} else if (effect instanceof MasterThievesArmband){
 			GameScene.selectCell(((MasterThievesArmband) effect).targeter);
@@ -248,10 +247,8 @@ public class SpiritForm extends ClericSpell {
 			Dungeon.hero.spendAndNext(1f);
 
 		} else if (effect instanceof UnstableSpellbook){
-			((UnstableSpellbook) effect).doReadEffect(Dungeon.hero);
+			com.qsr.customspd.james.Compat.spellbookRead(Dungeon.hero);
 
-		} else if (effect instanceof SkeletonKey){
-			GameScene.selectCell(((SkeletonKey) effect).targeter);
 		}
 	}
 

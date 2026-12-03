@@ -45,7 +45,6 @@ import com.qsr.customspd.items.artifacts.ChaliceOfBlood;
 import com.qsr.customspd.items.artifacts.DriedRose;
 import com.qsr.customspd.items.artifacts.EtherealChains;
 import com.qsr.customspd.items.artifacts.HolyTome;
-import com.qsr.customspd.items.artifacts.SkeletonKey;
 import com.qsr.customspd.items.artifacts.TalismanOfForesight;
 import com.qsr.customspd.items.artifacts.TimekeepersHourglass;
 import com.qsr.customspd.items.artifacts.UnstableSpellbook;
@@ -54,7 +53,6 @@ import com.qsr.customspd.items.wands.Wand;
 import com.qsr.customspd.items.wands.WandOfFireblast;
 import com.qsr.customspd.items.wands.WandOfRegrowth;
 import com.qsr.customspd.items.weapon.Weapon;
-import com.qsr.customspd.items.weapon.enchantments.Crystal;
 import com.qsr.customspd.items.weapon.melee.MeleeWeapon;
 import com.qsr.customspd.items.weapon.melee.WornShortsword;
 import com.qsr.customspd.items.weapon.missiles.MissileWeapon;
@@ -133,9 +131,6 @@ public class Trinity extends ArmorAbility {
 								Buff.prolong(Dungeon.hero, BodyForm.BodyFormBuff.class, BodyForm.duration()).setEffect(bodyForm);
 
 								//Crystal is set to 30-60% durability (~10-20 melee weapon uses) based on talent tier
-								if (bodyForm instanceof Crystal){
-									((Crystal) bodyForm).setDurability(BodyForm.duration()*1.5f);
-								}
 
 								Sample.INSTANCE.play(Assets.Sounds.TELEPORT);
 								Weapon w = new WornShortsword();
@@ -323,40 +318,40 @@ public class Trinity extends ArmorAbility {
 			//start by filtering and sorting
 			ArrayList<Class<?>> discoveredClasses = new ArrayList<>();
 			if (spell == BodyForm.INSTANCE) {
-				for (Class<?> cls : Catalog.ENCHANTMENTS.items()) {
-					if (Statistics.itemTypesDiscovered.contains(cls)) {
+				for (Class<?> cls : com.qsr.customspd.james.Compat.enchantments()) {
+					if (com.qsr.customspd.james.Compat.discovered(cls)) {
 						discoveredClasses.add(cls);
 					}
 				}
-				for (Class<?> cls : Catalog.GLYPHS.items()) {
-					if (Statistics.itemTypesDiscovered.contains(cls)) {
+				for (Class<?> cls : com.qsr.customspd.james.Compat.glyphs()) {
+					if (com.qsr.customspd.james.Compat.discovered(cls)) {
 						discoveredClasses.add(cls);
 					}
 				}
 			} else if (spell == MindForm.INSTANCE){
-				for (Class<?> cls : Catalog.WANDS.items()) {
-					if (Statistics.itemTypesDiscovered.contains(cls)) {
+				for (Class<?> cls : com.qsr.customspd.james.Compat.wands()) {
+					if (com.qsr.customspd.james.Compat.discovered(cls)) {
 						discoveredClasses.add(cls);
 					}
 				}
-				for (Class<?> cls : Catalog.THROWN_WEAPONS.items()) {
-					if (Statistics.itemTypesDiscovered.contains(cls)) {
+				for (Class<?> cls : com.qsr.customspd.james.Compat.thrownWeapons()) {
+					if (com.qsr.customspd.james.Compat.discovered(cls)) {
 						discoveredClasses.add(cls);
 					}
 				}
-				for (Class<?> cls : Catalog.TIPPED_DARTS.items()) {
-					if (Statistics.itemTypesDiscovered.contains(cls)) {
+				for (Class<?> cls : com.qsr.customspd.james.Compat.tippedDarts()) {
+					if (com.qsr.customspd.james.Compat.discovered(cls)) {
 						discoveredClasses.add(cls);
 					}
 				}
 			} else if (spell == SpiritForm.INSTANCE){
-				for (Class<?> cls : Catalog.RINGS.items()) {
-					if (Statistics.itemTypesDiscovered.contains(cls)) {
+				for (Class<?> cls : com.qsr.customspd.james.Compat.rings()) {
+					if (com.qsr.customspd.james.Compat.discovered(cls)) {
 						discoveredClasses.add(cls);
 					}
 				}
-				for (Class<?> cls : Catalog.ARTIFACTS.items()) {
-					if (Statistics.itemTypesDiscovered.contains(cls)) {
+				for (Class<?> cls : com.qsr.customspd.james.Compat.artifacts()) {
+					if (com.qsr.customspd.james.Compat.discovered(cls)) {
 						discoveredClasses.add(cls);
 					}
 					//no tome specifically
@@ -410,7 +405,7 @@ public class Trinity extends ArmorAbility {
 					}
 				};
 				btn.item(item);
-				btn.slot().textVisible(false);
+				
 				btn.setRect(left, top, 19, 19);
 				add(btn);
 
@@ -499,12 +494,12 @@ public class Trinity extends ArmorAbility {
 	public static String trinityItemUseText(Class<?> cls ){
 		float chargeUse = trinityChargeUsePerEffect(cls);
 		if (Weapon.Enchantment.class.isAssignableFrom(cls) || Armor.Glyph.class.isAssignableFrom(cls)) {
-			for (Class ench : Weapon.Enchantment.rare) {
+			for (Class ench : com.qsr.customspd.james.Compat.rareEnchants()) {
 				if (ench.equals(cls)) {
 					return Messages.get(Trinity.class, "rare_ench_glyph_use", BodyForm.duration(), Messages.decimalFormat("#.##", chargeUse));
 				}
 			}
-			for (Class glyph : Armor.Glyph.rare){
+			for (Class glyph : com.qsr.customspd.james.Compat.rareGlyphs()){
 				if (glyph.equals(cls)){
 					return Messages.get(Trinity.class, "rare_ench_glyph_use", BodyForm.duration(), Messages.decimalFormat("#.##", chargeUse));
 				}
@@ -533,12 +528,12 @@ public class Trinity extends ArmorAbility {
 	public static float trinityChargeUsePerEffect(Class<?> cls){
 		float chargeUse = Dungeon.hero.armorAbility.chargeUse(Dungeon.hero);
 		if (Weapon.Enchantment.class.isAssignableFrom(cls) || Armor.Glyph.class.isAssignableFrom(cls)) {
-			for (Class ench : Weapon.Enchantment.rare) {
+			for (Class ench : com.qsr.customspd.james.Compat.rareEnchants()) {
 				if (ench.equals(cls)) {
 					return 2*chargeUse; //50 charge
 				}
 			}
-			for (Class glyph : Armor.Glyph.rare){
+			for (Class glyph : com.qsr.customspd.james.Compat.rareGlyphs()){
 				if (glyph.equals(cls)){
 					return 2*chargeUse; //50 charge
 				}
@@ -548,7 +543,7 @@ public class Trinity extends ArmorAbility {
 			return 2*chargeUse;
 		}
 		if (Artifact.class.isAssignableFrom(cls)){
-			if (cls.equals(DriedRose.class) || cls.equals(UnstableSpellbook.class) || cls.equals(SkeletonKey.class)){
+			if (cls.equals(DriedRose.class) || cls.equals(UnstableSpellbook.class)){
 				return 2*chargeUse; //50 charge
 			}
 			if (cls.equals(EtherealChains.class) || cls.equals(TalismanOfForesight.class) || cls.equals(TimekeepersHourglass.class)){

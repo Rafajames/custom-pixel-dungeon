@@ -227,6 +227,11 @@ public class WandOfLivingEarth extends DamageWand {
 
 	public static class RockArmor extends Buff {
 
+		//Shattered 3.0: aliados fortalecidos pelo Poder de Muitos
+		public boolean isEmpowered(){
+			return target != null && target.buff(com.qsr.customspd.actors.hero.abilities.cleric.PowerOfMany.PowerBuff.class) != null;
+		}
+
 		{
 			type = buffType.POSITIVE;
 		}

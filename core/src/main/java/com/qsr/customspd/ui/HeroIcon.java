@@ -148,6 +148,10 @@ public class HeroIcon extends Image {
 		super( Asset.getAssetFilePath(subCls.icon()) );
 	}
 
+	public HeroIcon(com.qsr.customspd.actors.hero.spells.ClericSpell spell) {
+		super( Asset.getAssetFilePath(spell.icon()) );
+	}
+
 	public HeroIcon(ArmorAbility ability) {
 		super( Asset.getAssetFilePath(ability.icon()) );
 	}

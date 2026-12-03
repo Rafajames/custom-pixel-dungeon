@@ -77,7 +77,7 @@ public class GuidingLight extends TargetedClericSpell {
 		hero.busy();
 		Sample.INSTANCE.play( Assets.Sounds.ZAP );
 		hero.sprite.zap(target);
-		MagicMissile.boltFromChar(hero.sprite.parent, MagicMissile.LIGHT_MISSILE, hero.sprite, aim.collisionPos, new Callback() {
+		MagicMissile.boltFromChar(hero.sprite.parent, MagicMissile.MAGIC_MISSILE, hero.sprite, aim.collisionPos, new Callback() {
 			@Override
 			public void call() {
 

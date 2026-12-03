@@ -150,6 +150,14 @@ public class Artifact extends KindofMisc {
 	}
 
 	@Override
+	/** cópia temporária do artefato usada pela Trindade do Clérigo (Shattered 3.0) */
+	public void resetForTrinity(int visibleLevel){
+		level(Math.round((visibleLevel*levelCap)/10f));
+		exp = Integer.MIN_VALUE; //não sobe de nível
+		charge = chargeCap;
+		cooldown = 0;
+	}
+
 	public String status() {
 		
 		//if the artifact isn't IDed, or is cursed, don't display anything

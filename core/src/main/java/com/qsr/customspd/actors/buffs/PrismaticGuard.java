@@ -38,6 +38,10 @@ import com.watabou.utils.PathFinder;
 import kotlin.Pair;
 
 public class PrismaticGuard extends Buff {
+
+	public boolean isEmpowered(){
+		return target != null && target.buff(com.qsr.customspd.actors.hero.abilities.cleric.PowerOfMany.PowerBuff.class) != null;
+	}
 	
 	{
 		type = buffType.POSITIVE;

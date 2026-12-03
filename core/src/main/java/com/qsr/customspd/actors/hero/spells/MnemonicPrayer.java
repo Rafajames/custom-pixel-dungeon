@@ -142,20 +142,9 @@ public class MnemonicPrayer extends TargetedClericSpell {
 
 				//should consider some buffs that may be OP here, e.g. invuln
 				if (b instanceof FlavourBuff)           Buff.affect(ch, (Class<?extends FlavourBuff>)b.getClass(), extension);
-				else if (b instanceof AdrenalineSurge)  ((AdrenalineSurge) b).delay(extension);
-				else if (b instanceof ArcaneArmor)      ((ArcaneArmor) b).delay(extension);
-				else if (b instanceof ArtifactRecharge) ((ArtifactRecharge) b).extend(extension);
-				else if (b instanceof Barkskin)         ((Barkskin) b).delay(extension);
-				else if (b instanceof FireImbue)        ((FireImbue) b).extend(extension);
-				else if (b instanceof GreaterHaste)     ((GreaterHaste) b).extend(extension);
 				else if (b instanceof Healing)          ((Healing) b).increaseHeal((int)extension);
-				else if (b instanceof ToxicImbue)       ((ToxicImbue) b).extend(extension);
-				else if (b instanceof WellFed)          ((WellFed) b).extend(extension);
-				else if (b instanceof ElixirOfAquaticRejuvenation.AquaHealing)  ((ElixirOfAquaticRejuvenation.AquaHealing) b).extend(extension);
-				else if (b instanceof ScrollOfChallenge.ChallengeArena)         ((ScrollOfChallenge.ChallengeArena) b).extend(extension);
-				else if (b instanceof ShieldBuff)               ((ShieldBuff) b).delay(extension);
-				else if (b instanceof Kinetic.ConservedDamage)  ((Kinetic.ConservedDamage) b).delay(extension);
 				else if (b instanceof Sungrass.Health)          ((Sungrass.Health) b).boost((int) extension);
+				else b.mnemonicDelay(extension);
 
 				b.mnemonicExtended = true;
 
@@ -164,7 +153,7 @@ public class MnemonicPrayer extends TargetedClericSpell {
 		} else {
 
 			Sample.INSTANCE.play(Assets.Sounds.DEBUFF);
-			ch.sprite.emitter().start(Speck.factory(Speck.DOWN), 0.15f, 4);
+			ch.sprite.emitter().start(Speck.factory(Speck.UP), 0.15f, 4);
 
 			Buff.affect(ch, GuidingLight.Illuminated.class);
 
@@ -175,13 +164,7 @@ public class MnemonicPrayer extends TargetedClericSpell {
 
 				//this might need a nerf of aggression vs bosses. (perhaps nerf the extension?)
 				if (b instanceof FlavourBuff)       Buff.affect(ch, (Class<?extends FlavourBuff>)b.getClass(), extension);
-				else if (b instanceof Bleeding)     ((Bleeding) b).extend( extension );
-				else if (b instanceof Burning)      ((Burning) b).extend( extension );
-				else if (b instanceof Corrosion)    ((Corrosion) b).extend( extension );
-				else if (b instanceof Dread)        ((Dread) b).extend( extension );
-				else if (b instanceof Ooze)         ((Ooze) b).extend( extension );
-				else if (b instanceof Poison)       ((Poison) b).extend( extension );
-				else if (b instanceof Viscosity.DeferedDamage)  ((Viscosity.DeferedDamage) b).extend( extension );
+				else b.mnemonicDelay(extension);
 
 				b.mnemonicExtended = true;
 

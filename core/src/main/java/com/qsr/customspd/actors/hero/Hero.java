@@ -363,6 +363,15 @@ public class Hero extends Char {
 		Talent.onTalentUpgraded(this, talent);
 	}
 
+	//rolagens de dano do herói (Shattered 2.4+): o trevo de treze folhas pode alterá-las
+	public static int heroDamageIntRange(int min, int max){
+		if (Random.Float() < com.qsr.customspd.items.trinkets.ThirteenLeafClover.alterHeroDamageChance()){
+			return com.qsr.customspd.items.trinkets.ThirteenLeafClover.alterDamageRoll(min, max);
+		} else {
+			return Random.NormalIntRange(min, max);
+		}
+	}
+
 	public int talentPointsSpent(int tier){
 		int total = 0;
 		for (int i : talents.get(tier-1).values()){

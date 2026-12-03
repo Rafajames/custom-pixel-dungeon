@@ -113,13 +113,13 @@ public class LayOnHands extends TargetedClericSpell {
 			totalBarrier = Math.min(3*totalHeal - barrier.shielding(), totalBarrier);
 			totalBarrier = Math.max(0, totalBarrier);
 			Buff.affect(ch, Barrier.class).incShield(totalBarrier);
-			ch.sprite.showStatusWithIcon( CharSprite.POSITIVE, Integer.toString(totalBarrier), FloatingText.SHIELDING );
+			ch.sprite.showStatus(CharSprite.POSITIVE, Integer.toString(totalBarrier));
 		} else {
 			if (ch.HT - ch.HP < totalHeal){
 				totalBarrier = totalHeal - (ch.HT - ch.HP);
 				if (ch.HP != ch.HT) {
 					ch.HP = ch.HT;
-					ch.sprite.showStatusWithIcon(CharSprite.POSITIVE, Integer.toString(totalHeal - totalBarrier), FloatingText.HEALING);
+					ch.sprite.showStatus(CharSprite.POSITIVE, Integer.toString(totalHeal - totalBarrier));
 				}
 				if (totalBarrier > 0) {
 					Barrier barrier = Buff.affect(ch, Barrier.class);
@@ -127,12 +127,12 @@ public class LayOnHands extends TargetedClericSpell {
 					totalBarrier = Math.max(0, totalBarrier);
 					if (totalBarrier > 0) {
 						barrier.incShield(totalBarrier);
-						ch.sprite.showStatusWithIcon(CharSprite.POSITIVE, Integer.toString(totalBarrier), FloatingText.SHIELDING);
+						ch.sprite.showStatus(CharSprite.POSITIVE, Integer.toString(totalBarrier));
 					}
 				}
 			} else {
 				ch.HP = ch.HP + totalHeal;
-				ch.sprite.showStatusWithIcon( CharSprite.POSITIVE, Integer.toString(totalHeal), FloatingText.HEALING );
+				ch.sprite.showStatus(CharSprite.POSITIVE, Integer.toString(totalHeal));
 			}
 		}
 	}

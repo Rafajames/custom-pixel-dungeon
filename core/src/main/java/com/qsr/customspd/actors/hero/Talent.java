@@ -943,6 +943,13 @@ public enum Talent {
 		}
 	}
 
+	public static class SatiatedSpellsTracker extends Buff{
+		@Override
+		public kotlin.Pair<com.qsr.customspd.assets.Asset, com.qsr.customspd.assets.Asset> icon() {
+			return com.qsr.customspd.ui.BuffIndicator.HOLY_SIGHT;
+		}
+	}
+
 	private static final String TALENT_TIER = "talents_tier_";
 
 	public static void storeTalentsInBundle( Bundle bundle, Hero hero ){

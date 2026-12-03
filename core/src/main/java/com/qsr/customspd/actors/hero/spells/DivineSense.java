@@ -63,14 +63,14 @@ public class DivineSense extends ClericSpell {
 
 		Sample.INSTANCE.play(Assets.Sounds.READ);
 
-		SpellSprite.show(hero, SpellSprite.VISION);
+		SpellSprite.show(hero, GeneralAsset.VISION);
 		hero.sprite.operate(hero.pos);
 		hero.next();
 
 		Char ally = PowerOfMany.getPoweredAlly();
 		if (ally != null && ally.buff(LifeLinkSpell.LifeLinkSpellBuff.class) != null){
 			Buff.prolong(ally, DivineSenseTracker.class, DivineSenseTracker.DURATION);
-			SpellSprite.show(ally, SpellSprite.VISION);
+			SpellSprite.show(ally, GeneralAsset.VISION);
 		}
 
 		onSpellCast(tome, hero);

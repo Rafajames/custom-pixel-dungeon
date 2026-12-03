@@ -51,7 +51,6 @@ import com.qsr.customspd.sprites.CharSprite;
 import com.qsr.customspd.ui.HeroIcon;
 import com.qsr.customspd.utils.GLog;
 import com.watabou.noosa.audio.Sample;
-import com.watabou.utils.BArray;
 import com.watabou.utils.PathFinder;
 import com.watabou.utils.Random;
 
@@ -95,7 +94,7 @@ public class HallowedGround extends TargetedClericSpell {
 
 		ArrayList<Char> affected = new ArrayList<>();
 
-		PathFinder.buildDistanceMap(target, BArray.not(Dungeon.level.solid, null), hero.pointsInTalent(Talent.HALLOWED_GROUND));
+		PathFinder.buildDistanceMap(target, com.qsr.customspd.james.Compat.notSolid(), hero.pointsInTalent(Talent.HALLOWED_GROUND));
 		for (int i = 0; i < Dungeon.level.length(); i++){
 			if (PathFinder.distance[i] != Integer.MAX_VALUE){
 				int c = Dungeon.level.map[i];
@@ -141,15 +140,15 @@ public class HallowedGround extends TargetedClericSpell {
 			if (ch == Dungeon.hero || ch.HP == ch.HT){
 				int barrierToGive = Math.min(15, 30 - ch.shielding());
 				Buff.affect(ch, Barrier.class).incShield(barrierToGive);
-				ch.sprite.showStatusWithIcon( CharSprite.POSITIVE, Integer.toString(barrierToGive), FloatingText.SHIELDING );
+				ch.sprite.showStatus(CharSprite.POSITIVE, Integer.toString(barrierToGive));
 			} else {
 				int barrier = 15 - (ch.HT - ch.HP);
 				barrier = Math.max(barrier, 0);
 				ch.HP += 15 - barrier;
-				ch.sprite.showStatusWithIcon( CharSprite.POSITIVE, Integer.toString(15-barrier), FloatingText.HEALING );
+				ch.sprite.showStatus(CharSprite.POSITIVE, Integer.toString(15-barrier));
 				if (barrier > 0){
 					Buff.affect(ch, Barrier.class).incShield(barrier);
-					ch.sprite.showStatusWithIcon( CharSprite.POSITIVE, Integer.toString(barrier), FloatingText.SHIELDING );
+					ch.sprite.showStatus(CharSprite.POSITIVE, Integer.toString(barrier));
 				}
 			}
 		} else if (!ch.flying) {
@@ -243,10 +242,10 @@ public class HallowedGround extends TargetedClericSpell {
 			if (ch.alignment == Char.Alignment.ALLY){
 				if (ch == Dungeon.hero || ch.HP == ch.HT){
 					Buff.affect(ch, Barrier.class).incShield(1);
-					ch.sprite.showStatusWithIcon( CharSprite.POSITIVE, "1", FloatingText.SHIELDING );
+					ch.sprite.showStatus(CharSprite.POSITIVE, "1");
 				} else {
 					ch.HP++;
-					ch.sprite.showStatusWithIcon( CharSprite.POSITIVE, "1", FloatingText.HEALING );
+					ch.sprite.showStatus(CharSprite.POSITIVE, "1");
 				}
 			} else if (!ch.flying && ch.buff(Roots.class) == null){
 				Buff.prolong(ch, Cripple.class, 1f);

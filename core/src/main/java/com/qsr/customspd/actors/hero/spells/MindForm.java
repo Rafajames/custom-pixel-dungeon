@@ -106,7 +106,7 @@ public class MindForm extends ClericSpell {
 				((MissileWeapon) effect).level(effectLevel());
 				((MissileWeapon) effect).repair(100);
 				((MissileWeapon) effect).identify(false);
-				((MissileWeapon) effect).spawnedForEffect = true;
+				
 				return (MissileWeapon) effect;
 			}
 			return null;

@@ -34,6 +34,14 @@ import java.util.HashSet;
 import kotlin.Pair;
 
 public class Buff extends Actor {
+
+	//Clérigo (Shattered 3.0): oração mnemônica só estende cada efeito uma vez
+	public boolean mnemonicExtended = false;
+
+	/** adia o próximo passo do efeito (usado para estender efeitos sem duração simples) */
+	public void mnemonicDelay(float time){
+		spend(time);
+	}
 	
 	public Char target;
 

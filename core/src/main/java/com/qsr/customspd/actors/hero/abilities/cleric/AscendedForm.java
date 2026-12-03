@@ -99,8 +99,8 @@ public class AscendedForm extends ArmorAbility {
 
 		@Override
 		public void fx(boolean on) {
-			if (on) target.sprite.add(CharSprite.State.GLOWING);
-			else    target.sprite.remove(CharSprite.State.GLOWING);
+			if (on) target.sprite.add(CharSprite.State.ILLUMINATED);
+			else    target.sprite.remove(CharSprite.State.ILLUMINATED);
 		}
 
 		public int left = 10;

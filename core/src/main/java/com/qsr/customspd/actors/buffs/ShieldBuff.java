@@ -27,6 +27,14 @@ import com.watabou.utils.Bundle;
 public abstract class ShieldBuff extends Buff {
 	
 	private int shielding;
+
+	//Shattered 3.0
+	protected int shieldUsePriority = 0;
+	protected boolean detachesAtZero = true;
+
+	public void delay( float value ){
+		spend(value);
+	}
 	
 	@Override
 	public boolean attachTo(Char target) {
