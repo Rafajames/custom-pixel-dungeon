@@ -377,7 +377,8 @@ abstract public class Weapon extends KindOfWeapon {
 		
 		private static final Class<?>[] curses = new Class<?>[]{
 				Annoying.class, Displacing.class, Dazzling.class, Explosive.class,
-				Sacrificial.class, Wayward.class, Polarized.class, Friendly.class
+				Sacrificial.class, Wayward.class, Polarized.class, Friendly.class,
+				com.qsr.customspd.james.Enchants.Pressurized.class, com.qsr.customspd.james.Enchants.Wondrous.class
 		};
 
 		public int proc(int strength, Char attacker, Char defender, int damage) {
