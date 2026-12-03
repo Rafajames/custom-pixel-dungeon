@@ -1,5 +1,20 @@
 # Changelog
 
+## 03/12/2026 — Etapa 2 do Shattered 4.0: Clérigo igual ao do Shattered
+
+- O Clérigo deixou de ser o Guerreiro com talentos próprios (CL_*) e passou a ser o do Shattered 3.0+:
+  **Tomo Sagrado** (artefato com cargas que lança os feitiços), **27 feitiços**, **26 talentos**,
+  subclasses **Sacerdote** e **Paladino**, habilidades de armadura **Forma Ascendida**, **Trindade** e **Poder de Muitos**.
+- Mantido do jogo do James: o boneco oficial do Clérigo e o kit com maça e armadura de pano (o Tomo substitui o Relicário e o Livro Sagrado).
+- Ganchos ligados: dano e defesa (luz guia, Sacerdote, aura de proteção, Poder de Muitos, escudo de luz, bênção),
+  arma sagrada / proteção sagrada / golpe divino / forma do corpo em armas, armaduras e ataques desarmados,
+  talentos de comida, pergaminhos e runas (inscrição lembrada), sentido divino (visão mental), alvos iluminados sem esquiva,
+  varinhas do Sacerdote, parede de luz, oração mnemônica.
+- Correção encontrada pelo teste: o efeito visual de encantar travava com itens sem brilho (armas especiais).
+- Ainda não ligados (efeito menor): interações do Clérigo com Imagem Espelhada, Esqueleto, Rei Anão, glifos Antimagia/Pedra,
+  procs de artefatos do Sacerdote. Lista em `docs/porte/clerigo_ganchos_spd.txt`.
+
+
 ## 03/12/2026 — Etapa 1 do Shattered 4.0: bugigangas
 
 - **16 bugigangas** do Shattered 2.5–3.3 (código do SPD, GPL-3.0, adaptado): Crânio de Rato, Pedaço de Pergaminho,

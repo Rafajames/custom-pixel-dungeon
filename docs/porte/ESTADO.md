@@ -5,14 +5,14 @@ Branch: `feature/complete-game-evolution`. Publicação: push na branch `apk` (g
 ## Etapa 1 — Bugigangas: CONCLUÍDA e publicada (build 71)
 Pendente: Resina Prodigiosa (precisa da expansão das varinhas amaldiçoadas do 2.5).
 
-## Etapa 2 — Clérigo igual ao do Shattered: EM ANDAMENTO (não publicado)
+## Etapa 2 — Clérigo igual ao do Shattered: PUBLICADA (ganchos principais)
 Feito e compilando:
 - `actors/hero/spells/*` (30 feitiços), `items/artifacts/HolyTome`, `actors/hero/abilities/cleric/*`,
   `windows/WndClericSpells`, `actors/buffs/GreaterHaste`, `ui/ItemButton`.
 - 26 talentos (Talent.java, ícones `TALENT_ICON_SPD_*`), subclasses PRIEST/PALADIN, habilidades de armadura,
   Tomo Sagrado no kit inicial, textos pt/en, ícones de feitiço/efeito (`HERO_ICON_SPD_*`, `BUFF_SPD_*`).
 - Ponte de compatibilidade: `james/Compat.java`.
-Falta: os ganchos do resto do jogo que fazem feitiços/talentos terem efeito.
+Feito: ganchos de combate, armas, armaduras, talentos, varinhas, nível e inimigos. Falta (menor): Imagem Espelhada, Esqueleto, Rei Anão, glifos Antimagia/Pedra, procs de artefatos do Sacerdote.
 Lista completa (arquivo:linha no Shattered): `docs/porte/clerigo_ganchos_spd.txt`.
 Ordem sugerida: Char, Hero, Armor, Weapon, Talent, Artifact, Mob, Level, Wand, comida, demais.
 Só publicar na `apk` quando o teste automático passar com um Clérigo jogando.

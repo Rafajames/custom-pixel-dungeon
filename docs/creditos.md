@@ -6,3 +6,4 @@
 
 - Arcos novos (curto, longo, élfico, dragão): desenhados sobre a estrutura do sprite do Arco Espiritual do Shattered Pixel Dungeon (Evan Debenham, GPL-3.0).
 - Bugigangas, catalisador e ItemButton: Shattered Pixel Dungeon (Evan Debenham), GPL-3.0 — código, imagens e textos.
+- Clérigo (feitiços, Tomo Sagrado, habilidades, talentos, ícones e textos): Shattered Pixel Dungeon (Evan Debenham), GPL-3.0.
