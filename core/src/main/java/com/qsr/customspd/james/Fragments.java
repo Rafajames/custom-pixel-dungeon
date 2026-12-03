@@ -7,7 +7,10 @@ import com.qsr.customspd.items.Item;
 import com.qsr.customspd.items.scrolls.ScrollOfUpgrade;
 import com.qsr.customspd.utils.GLog;
 
-/** Sobra dos itens desmontados; juntando o bastante vira Pergaminho de Melhoria. */
+/**
+ * Sobra dos itens desmontados. Ficam guardados para pagar as evoluções +II e +III;
+ * o jogador escolhe quando trocar 10 por um Pergaminho de Melhoria (ação TROCAR).
+ */
 public class Fragments extends Item {
 
 	public static final int PER_SCROLL = 10;
@@ -20,28 +23,47 @@ public class Fragments extends Item {
 	}
 
 	@Override public String name() { return "Fragmentos"; }
+	private static final String AC_TRADE = "TRADE";
+
 	@Override public String desc() {
-		return "Restos de itens desmontados. A cada " + PER_SCROLL + ", a bancada troca por um Pergaminho de Melhoria.";
+		return "Restos de itens desmontados. Servem para pagar as evoluções +II e +III na bancada, "
+				+ "ou podem ser trocados (" + PER_SCROLL + " por um) por Pergaminhos de Melhoria.";
+	}
+
+	@Override
+	public java.util.ArrayList<String> actions(Hero hero) {
+		java.util.ArrayList<String> actions = super.actions(hero);
+		if (quantity() >= PER_SCROLL) actions.add(AC_TRADE);
+		return actions;
+	}
+
+	@Override
+	public String actionName(String action, Hero hero) {
+		return AC_TRADE.equals(action) ? "TROCAR" : super.actionName(action, hero);
+	}
+
+	@Override
+	public void execute(Hero hero, String action) {
+		super.execute(hero, action);
+		if (AC_TRADE.equals(action) && quantity() >= PER_SCROLL) {
+			int rest = quantity() - PER_SCROLL;
+			detachAll(hero.belongings.backpack);
+			if (rest > 0) collectOrDrop(hero, new Fragments().quantity(rest));
+			ScrollOfUpgrade scroll = new ScrollOfUpgrade();
+			scroll.identify();
+			collectOrDrop(hero, scroll);
+			GLog.p("Você trocou " + PER_SCROLL + " fragmentos por um Pergaminho de Melhoria!");
+			updateQuickslot();
+		}
 	}
 	@Override public boolean isUpgradable() { return false; }
 	@Override public boolean isIdentified() { return true; }
 
-	/** entrega os fragmentos e troca cada grupo completo por um pergaminho */
+	/** entrega os fragmentos, juntando com os que o herói já tem (não troca sozinho) */
 	public static void give(Hero hero, int amount) {
-		Fragments held = hero.belongings.getItem(Fragments.class);
-		int total = amount + (held == null ? 0 : held.quantity());
-		if (held != null) held.detachAll(hero.belongings.backpack);
-
-		for (; total >= PER_SCROLL; total -= PER_SCROLL) {
-			ScrollOfUpgrade scroll = new ScrollOfUpgrade();
-			scroll.identify();
-			collectOrDrop(hero, scroll);
-			GLog.p("Você ganhou um Pergaminho de Melhoria!");
-		}
-		if (total > 0) {
-			Item rest = new Fragments().quantity(total);
-			collectOrDrop(hero, rest);
-		}
+		if (amount <= 0) return;
+		collectOrDrop(hero, new Fragments().quantity(amount));
+		GLog.p("+" + amount + " fragmentos.");
 		updateQuickslot();
 	}
 

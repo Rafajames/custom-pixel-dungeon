@@ -34,7 +34,7 @@ public class SalvageBench extends NPC {
 	@Override public String name() { return "Bancada de Desmonte"; }
 	@Override public String description() {
 		return "Toque para desmontar itens que não usa, ou para evoluir armas, armaduras e varinhas juntando peças iguais. "
-				+ "A cada " + Fragments.PER_SCROLL + " fragmentos você ganha um Pergaminho de Melhoria.";
+				+ "Os fragmentos pagam evoluções; " + Fragments.PER_SCROLL + " deles podem ser trocados por um Pergaminho de Melhoria.";
 	}
 	@Override public int defenseSkill( Char enemy ) { return INFINITE_EVASION; }
 	@Override protected Char chooseEnemy() { return null; }
