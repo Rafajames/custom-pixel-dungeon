@@ -203,6 +203,10 @@ public class TalentsPane extends ScrollPane {
 			int totStars = Talent.tierLevelThresholds[tier+1] - Talent.tierLevelThresholds[tier] + Dungeon.hero.bonusTalentPoints(tier);
 			int openStars = Dungeon.hero.talentPointsAvailable(tier);
 			int usedStars = Dungeon.hero.talentPointsSpent(tier);
+			//pontos extras dos níveis 31-50: mostra estrelas a mais, até encher a linha
+			int capacity = 0;
+			for (Talent t : Dungeon.hero.talents.get(tier-1).keySet()) capacity += t.maxPoints();
+			totStars = Math.max(totStars, Math.min(capacity, openStars + usedStars));
 			for (int i = 0; i < totStars; i++){
 				Image im = new Speck().image(Speck.STAR);
 				stars.add(im);

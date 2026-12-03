@@ -1,5 +1,14 @@
 # Changelog
 
+## 02/12/2026 (5ª parte) — nível máximo 50 e todos os talentos preenchíveis
+
+- Nível máximo passou de 30 para 50.
+- Até o nível 30 os pontos de talento seguem a distribuição original (por linha/faixa de nível).
+- Do 31 ao 50 cada nível dá pontos extras que podem ir para **qualquer** linha liberada que ainda tenha espaço.
+  O total é calculado pelos talentos do próprio personagem, de modo que no nível 50 dá para encher todas as linhas.
+- A tela de talentos mostra estrelas a mais nas linhas que receberem pontos extras.
+
+
 ## 02/12/2026 (4ª parte) — usar pergaminhos e poções em sequência
 
 - Depois de ler um pergaminho ou beber uma poção, se sobrar outro igual, a janela volta sozinha:

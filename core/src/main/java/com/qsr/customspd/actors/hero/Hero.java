@@ -180,7 +180,11 @@ public class Hero extends Char {
 		alignment = Alignment.ALLY;
 	}
 	
-	public static final int MAX_LEVEL = 30;
+	//James: 50 em vez de 30. Até o 30 os talentos funcionam como no original; do 31 ao 50 cada
+	//nível dá pontos extras que servem para qualquer linha, e no 50 dá para preencher tudo.
+	public static final int MAX_LEVEL = 50;
+	/** último nível que segue a distribuição original de pontos por linha */
+	public static final int CLASSIC_MAX_LEVEL = 30;
 
 	public static final int STARTING_STR = 10;
 	
@@ -367,16 +371,59 @@ public class Hero extends Char {
 		return total;
 	}
 
-	public int talentPointsAvailable(int tier){
-		if (lvl < (Talent.tierLevelThresholds[tier] - 1)
+	private boolean talentTierLocked(int tier){
+		return lvl < (Talent.tierLevelThresholds[tier] - 1)
 			|| (tier == 3 && subClass == HeroSubClass.NONE)
-			|| (tier == 4 && armorAbility == null)) {
-			return 0;
-		} else if (lvl >= Talent.tierLevelThresholds[tier+1]){
-			return Talent.tierLevelThresholds[tier+1] - Talent.tierLevelThresholds[tier] - talentPointsSpent(tier) + bonusTalentPoints(tier);
+			|| (tier == 4 && armorAbility == null);
+	}
+
+	/** pontos que a linha ganha pela distribuição original (por faixa de nível) */
+	private int classicTalentPoints(int tier){
+		int pts;
+		if (lvl >= Talent.tierLevelThresholds[tier+1]){
+			pts = Talent.tierLevelThresholds[tier+1] - Talent.tierLevelThresholds[tier];
 		} else {
-			return 1 + lvl - Talent.tierLevelThresholds[tier] - talentPointsSpent(tier) + bonusTalentPoints(tier);
+			pts = 1 + lvl - Talent.tierLevelThresholds[tier];
 		}
+		return pts + bonusTalentPoints(tier);
+	}
+
+	public int talentPointsAvailable(int tier){
+		if (talentTierLocked(tier)) {
+			return 0;
+		}
+		return classicTalentPoints(tier) - talentPointsSpent(tier) + extraTalentPointsLeft();
+	}
+
+	/**
+	 * Pontos extras dos níveis 31 a 50: o total cobre exatamente o que falta para encher
+	 * todas as linhas deste personagem (cada personagem tem talentos diferentes).
+	 */
+	public int extraTalentPointsEarned(){
+		if (lvl <= CLASSIC_MAX_LEVEL) return 0;
+		int capacity = 0;
+		int classic = 0;
+		for (int tier = 1; tier <= Talent.MAX_TALENT_TIERS && tier <= talents.size(); tier++){
+			for (Talent t : talents.get(tier-1).keySet()){
+				capacity += t.maxPoints();
+			}
+			classic += Talent.tierLevelThresholds[tier+1] - Talent.tierLevelThresholds[tier];
+		}
+		int missing = Math.max(0, capacity - classic);
+		int levels = Math.min(lvl, MAX_LEVEL) - CLASSIC_MAX_LEVEL;
+		return (int)Math.ceil(levels * missing / (float)(MAX_LEVEL - CLASSIC_MAX_LEVEL));
+	}
+
+	/** extras ainda não gastos: o que passou da cota original de cada linha saiu daqui */
+	public int extraTalentPointsLeft(){
+		int earned = extraTalentPointsEarned();
+		if (earned == 0) return 0;
+		int used = 0;
+		for (int tier = 1; tier <= Talent.MAX_TALENT_TIERS && tier <= talents.size(); tier++){
+			if (talentTierLocked(tier)) continue;
+			used += Math.max(0, talentPointsSpent(tier) - classicTalentPoints(tier));
+		}
+		return Math.max(0, earned - used);
 	}
 
 	public int bonusTalentPoints(int tier){
@@ -1790,7 +1837,7 @@ public class Hero extends Char {
 				GLog.p( Messages.get(this, "new_level") );
 				sprite.showStatus( CharSprite.POSITIVE, Messages.get(Hero.class, "level_up") );
 				Sample.INSTANCE.play( Assets.Sounds.LEVELUP );
-				if (lvl < Talent.tierLevelThresholds[Talent.MAX_TALENT_TIERS+1]){
+				if (lvl < Talent.tierLevelThresholds[Talent.MAX_TALENT_TIERS+1] || extraTalentPointsLeft() > 0){
 					GLog.newLine();
 					GLog.p( Messages.get(this, "new_talent") );
 					StatusPane.talentBlink = 10f;
