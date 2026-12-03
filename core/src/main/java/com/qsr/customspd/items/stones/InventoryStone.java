@@ -63,6 +63,7 @@ public abstract class InventoryStone extends Runestone {
 	}
 	
 	protected void useAnimation() {
+		com.qsr.customspd.actors.hero.Talent.onRunestoneUsed(curUser, getClass());
 		curUser.spend( 1f );
 		curUser.busy();
 		curUser.sprite.operate(curUser.pos);

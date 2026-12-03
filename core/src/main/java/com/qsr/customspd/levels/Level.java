@@ -1391,9 +1391,18 @@ public abstract class Level implements Bundlable {
 						heroMindFov[mob.pos + i] = true;
 					}
 				}
-			} else if (((Hero) c).hasTalent(Talent.HEIGHTENED_SENSES) || com.qsr.customspd.items.trinkets.EyeOfNewt.mindVisionRange() > 0) {
+			} else if (((Hero) c).hasTalent(Talent.HEIGHTENED_SENSES) || com.qsr.customspd.items.trinkets.EyeOfNewt.mindVisionRange() > 0
+					|| c.buff(com.qsr.customspd.actors.hero.spells.DivineSense.DivineSenseTracker.class) != null) {
 				Hero h = (Hero) c;
 				int range = h.hasTalent(Talent.HEIGHTENED_SENSES) ? 1+h.pointsInTalent(Talent.HEIGHTENED_SENSES) : 0;
+				//sentido divino do Clérigo
+				if (c.buff(com.qsr.customspd.actors.hero.spells.DivineSense.DivineSenseTracker.class) != null) {
+					if (h.heroClass == com.qsr.customspd.actors.hero.HeroClass.CLERIC) {
+						range = 4 + 4 * h.pointsInTalent(Talent.DIVINE_SENSE);
+					} else {
+						range = Math.max(range, 1 + 2 * h.pointsInTalent(Talent.DIVINE_SENSE));
+					}
+				}
 				range = Math.max(range, com.qsr.customspd.items.trinkets.EyeOfNewt.mindVisionRange());
 				for (Mob mob : mobs) {
 					int p = mob.pos;

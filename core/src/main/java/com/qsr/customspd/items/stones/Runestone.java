@@ -44,6 +44,7 @@ public abstract class Runestone extends Item {
 		} else {
 			if (pressesCell) Dungeon.level.pressCell( cell );
 			activate(cell);
+			if (curUser != null) com.qsr.customspd.actors.hero.Talent.onRunestoneUsed(curUser, getClass());
 			Invisibility.dispel();
 		}
 	}

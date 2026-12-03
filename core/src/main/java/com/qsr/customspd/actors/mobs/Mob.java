@@ -658,6 +658,19 @@ public abstract class Mob extends Char {
 	
 	@Override
 	public int defenseSkill( Char enemy ) {
+		//alvos iluminados pelo Clérigo não esquivam (se ele tiver força para a arma)
+		if (buff(com.qsr.customspd.actors.hero.spells.GuidingLight.Illuminated.class) != null && Dungeon.hero.heroClass == com.qsr.customspd.actors.hero.HeroClass.CLERIC){
+			if (enemy instanceof Hero){
+				Hero h = (Hero) enemy;
+				if (!(h.belongings.attackingWeapon() instanceof com.qsr.customspd.items.weapon.Weapon)
+						|| ((com.qsr.customspd.items.weapon.Weapon) h.belongings.attackingWeapon()).STRReq() <= h.STR()){
+					return 0;
+				}
+			} else {
+				return 0;
+			}
+		}
+
 		if ( !surprisedBy(enemy)
 				&& paralysed == 0
 				&& !(alignment == Alignment.ALLY && enemy == Dungeon.hero)) {

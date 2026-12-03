@@ -473,6 +473,30 @@ public enum Talent {
 
 	public static void onFoodEaten( Hero hero, float foodVal, Item foodSource ){
 		com.qsr.customspd.james.ClassTalents.onFood(hero);
+		//Clérigo (Shattered 3.0)
+		if (hero.hasTalent(SATIATED_SPELLS)){
+			if (hero.heroClass == HeroClass.CLERIC) {
+				Buff.affect(hero, SatiatedSpellsTracker.class);
+			} else {
+				int amount = 1 + 2*hero.pointsInTalent(SATIATED_SPELLS);
+				com.qsr.customspd.actors.buffs.Barrier b = Buff.affect(hero, com.qsr.customspd.actors.buffs.Barrier.class);
+				if (b.shielding() <= amount){
+					b.setShield(amount);
+				}
+			}
+		}
+		if (hero.hasTalent(ENLIGHTENING_MEAL)){
+			if (hero.heroClass == HeroClass.CLERIC) {
+				com.qsr.customspd.items.artifacts.HolyTome tome = hero.belongings.getItem(com.qsr.customspd.items.artifacts.HolyTome.class);
+				if (tome != null) {
+					tome.directCharge( (1+hero.pointsInTalent(ENLIGHTENING_MEAL))/3f );
+					com.qsr.customspd.items.scrolls.ScrollOfRecharging.charge(hero);
+				}
+			} else {
+				Buff.affect(hero, com.qsr.customspd.actors.buffs.Recharging.class, 1 + hero.pointsInTalent(ENLIGHTENING_MEAL));
+				Buff.affect(hero, com.qsr.customspd.actors.buffs.ArtifactRecharge.class).prolong(1 + hero.pointsInTalent(ENLIGHTENING_MEAL));
+			}
+		}
 		if (hero.hasTalent(ELEMENTAL_FEAST)){
 			Buff.affect(hero, com.qsr.customspd.james.Fists.Feast.class);
 		}
@@ -645,6 +669,44 @@ public enum Talent {
 	public static void onArtifactUsed( Hero hero ){
 		if (hero.hasTalent(ENHANCED_RINGS)){
 			Buff.prolong(hero, EnhancedRings.class, 3f*hero.pointsInTalent(ENHANCED_RINGS));
+		}
+
+		if (hero.heroClass != HeroClass.CLERIC && hero.hasTalent(DIVINE_SENSE)){
+			Buff.prolong(hero, com.qsr.customspd.actors.hero.spells.DivineSense.DivineSenseTracker.class, hero.cooldown()+1);
+		}
+
+		// 10/20/30%
+		if (hero.heroClass != HeroClass.CLERIC && hero.hasTalent(CLEANSE)
+				&& Random.Int(10) < hero.pointsInTalent(CLEANSE)){
+			for (Buff b : hero.buffs()) {
+				if (b.type == Buff.buffType.NEGATIVE && !(b instanceof com.qsr.customspd.actors.buffs.LostInventory)) {
+					b.detach();
+				}
+			}
+		}
+	}
+
+	//Clérigo: o feitiço Inscrição Lembrada repete o último pergaminho ou runa usado
+	public static void onScrollUsed( Hero hero, Class<? extends Item> cls ){
+		if (hero.hasTalent(RECALL_INSCRIPTION) && com.qsr.customspd.items.scrolls.Scroll.class.isAssignableFrom(cls)
+				&& cls != com.qsr.customspd.items.scrolls.ScrollOfUpgrade.class){
+			if (hero.heroClass == HeroClass.CLERIC){
+				Buff.prolong(hero, com.qsr.customspd.actors.hero.spells.RecallInscription.UsedItemTracker.class, hero.pointsInTalent(RECALL_INSCRIPTION) == 2 ? 300 : 10).item = cls;
+			} else if (Random.Int(20) < 1 + hero.pointsInTalent(RECALL_INSCRIPTION)){
+				com.watabou.utils.Reflection.newInstance(cls).collect();
+				com.qsr.customspd.utils.GLog.p(Messages.get(Talent.class, RECALL_INSCRIPTION.name() + ".refunded"));
+			}
+		}
+	}
+
+	public static void onRunestoneUsed( Hero hero, Class<? extends Item> cls ){
+		if (hero.hasTalent(RECALL_INSCRIPTION) && com.qsr.customspd.items.stones.Runestone.class.isAssignableFrom(cls)){
+			if (hero.heroClass == HeroClass.CLERIC){
+				Buff.prolong(hero, com.qsr.customspd.actors.hero.spells.RecallInscription.UsedItemTracker.class, hero.pointsInTalent(RECALL_INSCRIPTION) == 2 ? 300 : 10).item = cls;
+			} else if (Random.Int(20) < 1 + hero.pointsInTalent(RECALL_INSCRIPTION)){
+				com.watabou.utils.Reflection.newInstance(cls).collect();
+				com.qsr.customspd.utils.GLog.p(Messages.get(Talent.class, RECALL_INSCRIPTION.name() + ".refunded"));
+			}
 		}
 	}
 

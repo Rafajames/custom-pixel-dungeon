@@ -207,6 +207,19 @@ public abstract class Wand extends Item {
 				Random.Float() > (Math.pow(0.92f, (wandLevel*chargesUsed)+1) - 0.07f)){
 			SoulMark.prolong(target, SoulMark.class, SoulMark.DURATION + wandLevel);
 		}
+
+		//Clérigo (Shattered 3.0)
+		if (Dungeon.hero.subClass == HeroSubClass.PRIEST && target.buff(com.qsr.customspd.actors.hero.spells.GuidingLight.Illuminated.class) != null) {
+			target.buff(com.qsr.customspd.actors.hero.spells.GuidingLight.Illuminated.class).detach();
+			target.damage(Dungeon.hero.lvl+5, com.qsr.customspd.actors.hero.spells.GuidingLight.INSTANCE);
+		}
+		if (target.alignment != Char.Alignment.ALLY
+				&& Dungeon.hero.heroClass != com.qsr.customspd.actors.hero.HeroClass.CLERIC
+				&& Dungeon.hero.hasTalent(Talent.SUNRAY)){
+			if (Random.Int(20) < 1 + 2*Dungeon.hero.pointsInTalent(Talent.SUNRAY)){
+				Buff.prolong(target, com.qsr.customspd.actors.buffs.Blindness.class, 4f);
+			}
+		}
 	}
 
 	@Override
