@@ -2,7 +2,7 @@
 """Melhora a leitura dos 20 cenarios novos (rodar na raiz do repositorio).
 A) portas de madeira (fechada/aberta/trancada/cristal) no tom de cada cenario
 B) escadas: entrada com borda azul + seta para cima, saida com borda dourada + seta para baixo
-C) chao mais claro que a parede quando os dois eram parecidos
+C) (desativado) ajuste de contraste do chao
 Origem: tools/world_tiles_src/ (originais). Destino: core/.../environment/worlds/"""
 import glob, os, colorsys
 from PIL import Image
@@ -81,6 +81,6 @@ for f in sorted(glob.glob(SRC + 'tiles_*.png')):
         put(im, i, recolor(tile(sew, i), r))
     put(im, 16, border_arrow(tile(im, 16), (110, 190, 255), False))
     put(im, 17, border_arrow(tile(im, 17), (255, 200, 60), True))
-    a, b = fix_floor(im, wl)
+    a = b = 0  # contraste do chao desativado (pedido do James)
     im.save(OUT + os.path.basename(f))
     print(os.path.basename(f)[6:-4], 'parede %.0f chao %.0f -> %.0f' % (wl, a, b))
