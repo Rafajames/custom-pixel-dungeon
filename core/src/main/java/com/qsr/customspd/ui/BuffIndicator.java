@@ -48,6 +48,18 @@ import kotlin.Pair;
 public class BuffIndicator extends Component {
 	
 	//transparent icon
+	//Clérigo do Shattered
+	public static final Pair<Asset, Asset> HOLY_WEAPON = new Pair<>(GeneralAsset.BUFF_SPD_HOLY_WEAPON, GeneralAsset.LARGE_BUFF_SPD_HOLY_WEAPON);
+	public static final Pair<Asset, Asset> HOLY_ARMOR = new Pair<>(GeneralAsset.BUFF_SPD_HOLY_ARMOR, GeneralAsset.LARGE_BUFF_SPD_HOLY_ARMOR);
+	public static final Pair<Asset, Asset> LIGHT_SHIELD = new Pair<>(GeneralAsset.BUFF_SPD_LIGHT_SHIELD, GeneralAsset.LARGE_BUFF_SPD_LIGHT_SHIELD);
+	public static final Pair<Asset, Asset> HOLY_SIGHT = new Pair<>(GeneralAsset.BUFF_SPD_HOLY_SIGHT, GeneralAsset.LARGE_BUFF_SPD_HOLY_SIGHT);
+	public static final Pair<Asset, Asset> GLYPH_RECALL = new Pair<>(GeneralAsset.BUFF_SPD_GLYPH_RECALL, GeneralAsset.LARGE_BUFF_SPD_GLYPH_RECALL);
+	public static final Pair<Asset, Asset> ASCEND = new Pair<>(GeneralAsset.BUFF_SPD_ASCEND, GeneralAsset.LARGE_BUFF_SPD_ASCEND);
+	public static final Pair<Asset, Asset> PROT_AURA = new Pair<>(GeneralAsset.BUFF_SPD_PROT_AURA, GeneralAsset.LARGE_BUFF_SPD_PROT_AURA);
+	public static final Pair<Asset, Asset> ILLUMINATED = new Pair<>(GeneralAsset.BUFF_SPD_ILLUMINATED, GeneralAsset.LARGE_BUFF_SPD_ILLUMINATED);
+	public static final Pair<Asset, Asset> TRINITY_FORM = new Pair<>(GeneralAsset.BUFF_SPD_TRINITY_FORM, GeneralAsset.LARGE_BUFF_SPD_TRINITY_FORM);
+	public static final Pair<Asset, Asset> MANY_POWER = new Pair<>(GeneralAsset.BUFF_SPD_MANY_POWER, GeneralAsset.LARGE_BUFF_SPD_MANY_POWER);
+
 	public static final Pair<Asset, Asset> NONE = new Pair<>(GeneralAsset.BLANK, GeneralAsset.BLANK);
 
 	//FIXME this is becoming a mess, should do a big cleaning pass on all of these

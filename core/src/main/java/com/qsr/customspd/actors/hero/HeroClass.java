@@ -79,7 +79,7 @@ public enum HeroClass {
 	SPECTRAL( HeroSubClass.CHAMPION, HeroSubClass.MONK ),
 	SUMMONER( HeroSubClass.BATTLEMAGE, HeroSubClass.WARLOCK ),
 	ELEMENTAL( HeroSubClass.BERSERKER, HeroSubClass.GLADIATOR ),
-	CLERIC( HeroSubClass.BERSERKER, HeroSubClass.GLADIATOR ),
+	CLERIC( HeroSubClass.PRIEST, HeroSubClass.PALADIN ),
 	NECROMANCER( HeroSubClass.BATTLEMAGE, HeroSubClass.WARLOCK );
 
 	public HeroClass base(){
@@ -109,7 +109,7 @@ public enum HeroClass {
 			case ELEMENTAL: return new String[]{"berserker elemental",
 					"Domina fogo, gelo e raio no combate corpo a corpo.", "Poderes: Punho de Fogo, Palma do Trovão e Golpe de Gelo."};
 			case CLERIC: return new String[]{"clérigo",
-					"Servo da luz que cura, protege e castiga com o Livro Sagrado.", "Começa com maça, armadura de pano e o Livro Sagrado."};
+					"Servo da luz que lança feitiços com o Tomo Sagrado, como no Shattered.", "Começa com maça, armadura de pano e o Tomo Sagrado."};
 			case NECROMANCER: return new String[]{"necromante",
 					"Ergue os mortos e rouba a vida dos inimigos.", "Começa com a Foice do Ceifador, o Livro dos Mortos e a Lanterna das Almas."};
 			default: return null;
@@ -142,7 +142,7 @@ public enum HeroClass {
 			case ARCHER:      treasure = new com.qsr.customspd.james.Treasure.Quiver(); break;
 			case SPECTRAL:    treasure = new com.qsr.customspd.james.Treasure.SpectralMask(); break;
 			case SUMMONER:    treasure = new com.qsr.customspd.james.Treasure.PactBell(); break;
-			case CLERIC:      treasure = new com.qsr.customspd.james.Treasure.Reliquary(); break;
+			case CLERIC:      treasure = new com.qsr.customspd.items.artifacts.HolyTome(); break;
 			case NECROMANCER: treasure = new com.qsr.customspd.james.Treasure.SoulLantern(); break;
 			default: break;
 		}
@@ -358,6 +358,11 @@ public enum HeroClass {
 	}
 
 	public ArmorAbility[] armorAbilities(){
+		if (this == CLERIC) {
+			return new ArmorAbility[]{new com.qsr.customspd.actors.hero.abilities.cleric.AscendedForm(),
+					new com.qsr.customspd.actors.hero.abilities.cleric.Trinity(),
+					new com.qsr.customspd.actors.hero.abilities.cleric.PowerOfMany()};
+		}
 		switch (base()) {
 			case WARRIOR: default:
 				return new ArmorAbility[]{new HeroicLeap(), new Shockwave(), new Endure()};

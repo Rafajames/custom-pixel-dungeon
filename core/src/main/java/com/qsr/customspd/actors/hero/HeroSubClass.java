@@ -46,7 +46,11 @@ public enum HeroSubClass {
 	WARDEN(HeroIcon.WARDEN),
 
 	CHAMPION(HeroIcon.CHAMPION),
-	MONK(HeroIcon.MONK);
+	MONK(HeroIcon.MONK),
+
+	//Clérigo do Shattered
+	PRIEST(HeroIcon.PRIEST),
+	PALADIN(HeroIcon.PALADIN);
 
 	final Asset icon;
 

@@ -180,6 +180,8 @@ public enum Talent {
 	//universal T4
 	HEROIC_ENERGY(GeneralAsset.BLANK, 4),
 	//Ratmogrify T4
+	//Clérigo do Shattered
+	SATIATED_SPELLS(GeneralAsset.TALENT_ICON_SPD_SATIATED_SPELLS), HOLY_INTUITION(GeneralAsset.TALENT_ICON_SPD_HOLY_INTUITION), SEARING_LIGHT(GeneralAsset.TALENT_ICON_SPD_SEARING_LIGHT), SHIELD_OF_LIGHT(GeneralAsset.TALENT_ICON_SPD_SHIELD_OF_LIGHT), ENLIGHTENING_MEAL(GeneralAsset.TALENT_ICON_SPD_ENLIGHTENING_MEAL), RECALL_INSCRIPTION(GeneralAsset.TALENT_ICON_SPD_RECALL_INSCRIPTION), SUNRAY(GeneralAsset.TALENT_ICON_SPD_SUNRAY), DIVINE_SENSE(GeneralAsset.TALENT_ICON_SPD_DIVINE_SENSE), BLESS(GeneralAsset.TALENT_ICON_SPD_BLESS), CLEANSE(GeneralAsset.TALENT_ICON_SPD_CLEANSE, 3), LIGHT_READING(GeneralAsset.TALENT_ICON_SPD_LIGHT_READING, 3), HOLY_LANCE(GeneralAsset.TALENT_ICON_SPD_HOLY_LANCE, 3), HALLOWED_GROUND(GeneralAsset.TALENT_ICON_SPD_HALLOWED_GROUND, 3), MNEMONIC_PRAYER(GeneralAsset.TALENT_ICON_SPD_MNEMONIC_PRAYER, 3), LAY_ON_HANDS(GeneralAsset.TALENT_ICON_SPD_LAY_ON_HANDS, 3), AURA_OF_PROTECTION(GeneralAsset.TALENT_ICON_SPD_AURA_OF_PROTECTION, 3), WALL_OF_LIGHT(GeneralAsset.TALENT_ICON_SPD_WALL_OF_LIGHT, 3), DIVINE_INTERVENTION(GeneralAsset.TALENT_ICON_SPD_DIVINE_INTERVENTION, 4), JUDGEMENT(GeneralAsset.TALENT_ICON_SPD_JUDGEMENT, 4), FLASH(GeneralAsset.TALENT_ICON_SPD_FLASH, 4), BODY_FORM(GeneralAsset.TALENT_ICON_SPD_BODY_FORM, 4), MIND_FORM(GeneralAsset.TALENT_ICON_SPD_MIND_FORM, 4), SPIRIT_FORM(GeneralAsset.TALENT_ICON_SPD_SPIRIT_FORM, 4), BEAMING_RAY(GeneralAsset.TALENT_ICON_SPD_BEAMING_RAY, 4), LIFE_LINK(GeneralAsset.TALENT_ICON_SPD_LIFE_LINK, 4), STASIS(GeneralAsset.TALENT_ICON_SPD_STASIS, 4),
 	RATSISTANCE(GeneralAsset.TALENT_ICON_RATSISTANCE, 4), RATLOMACY(GeneralAsset.TALENT_ICON_RATLOMACY, 4), RATFORCEMENTS(GeneralAsset.TALENT_ICON_RATFORCEMENTS, 4);
 
 	public static class ImprovisedProjectileCooldown extends FlavourBuff{
@@ -774,8 +776,12 @@ public enum Talent {
 
 		Talent[] own = com.qsr.customspd.james.ClassTalents.of(cls);
 
+		//o Clérigo usa os talentos do Shattered
+		boolean cleric = cls == HeroClass.CLERIC;
+
 		//tier 1
-		if (own != null) for (int i = 0; i < 4; i++) tierTalents.add(own[i]);
+		if (cleric) Collections.addAll(tierTalents, SATIATED_SPELLS, HOLY_INTUITION, SEARING_LIGHT, SHIELD_OF_LIGHT);
+		else if (own != null) for (int i = 0; i < 4; i++) tierTalents.add(own[i]);
 		else if (elemental) Collections.addAll(tierTalents, FIRE_TOUCH, COLD_SKIN, ELEMENTAL_FEAST, RESILIENT_CORE);
 		else switch (cls.base()){
 			case WARRIOR: default:
@@ -803,7 +809,8 @@ public enum Talent {
 		tierTalents.clear();
 
 		//tier 2
-		if (own != null) for (int i = 4; i < own.length; i++) tierTalents.add(own[i]);
+		if (cleric) Collections.addAll(tierTalents, ENLIGHTENING_MEAL, RECALL_INSCRIPTION, SUNRAY, DIVINE_SENSE, BLESS);
+		else if (own != null) for (int i = 4; i < own.length; i++) tierTalents.add(own[i]);
 		else if (elemental) Collections.addAll(tierTalents, THUNDER_DOMAIN, DEEP_WINTER, LIVING_FLAMES, ABSORPTION, ELEMENT_FURY);
 		else switch (cls.base()){
 			case WARRIOR: default:
@@ -831,7 +838,8 @@ public enum Talent {
 		tierTalents.clear();
 
 		//tier 3
-		switch (cls.base()){
+		if (cleric) Collections.addAll(tierTalents, CLEANSE, LIGHT_READING);
+		else switch (cls.base()){
 			case WARRIOR: default:
 				Collections.addAll(tierTalents, HOLD_FAST, STRONGMAN);
 				break;
@@ -877,6 +885,12 @@ public enum Talent {
 		switch (cls){
 			case BERSERKER: default:
 				Collections.addAll(tierTalents, ENDLESS_RAGE, DEATHLESS_FURY, ENRAGED_CATALYST);
+				break;
+			case PRIEST:
+				Collections.addAll(tierTalents, HOLY_LANCE, HALLOWED_GROUND, MNEMONIC_PRAYER);
+				break;
+			case PALADIN:
+				Collections.addAll(tierTalents, LAY_ON_HANDS, AURA_OF_PROTECTION, WALL_OF_LIGHT);
 				break;
 			case GLADIATOR:
 				Collections.addAll(tierTalents, CLEAVE, LETHAL_DEFENSE, ENHANCED_COMBO);

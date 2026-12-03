@@ -101,7 +101,8 @@ public class Fists extends Item {
 			case SUMMONER:  return new int[]{9, 4, 10, 33};
 			case ELEMENTAL: return new int[]{38, 2, 11, 14, 41, 12, 25, 13};
 			case NECROMANCER: return new int[]{27, 28, 30, 29, 34};
-			case CLERIC:    return new int[]{15, 16, 17, 18, 19, 42, 21, 22, 23, 24};
+			//o Clérigo agora usa o Tomo Sagrado do Shattered
+			case CLERIC:    return null;
 			default:        return null;
 		}
 	}

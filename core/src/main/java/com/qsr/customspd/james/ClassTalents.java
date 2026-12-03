@@ -96,7 +96,8 @@ public class ClassTalents {
 			case ARCHER: return new Talent[]{Talent.AR_BARBED, Talent.AR_HUNTER_MEAL, Talent.AR_FOCUS, Talent.AR_LEAF_CLOAK, Talent.AR_VENOM, Talent.AR_FLASH_ARROW, Talent.AR_RECOVER, Talent.AR_SHARP_EYE, Talent.AR_LAST_ARROW};
 			case SPECTRAL: return new Talent[]{Talent.SP_COLD_TOUCH, Talent.SP_ETHEREAL, Talent.SP_SPIRIT_STEP, Talent.SP_OFFERING, Talent.SP_HAUNT, Talent.SP_SOUL_CUT, Talent.SP_ECHO, Talent.SP_PHASE, Talent.SP_VENGEFUL};
 			case SUMMONER: return new Talent[]{Talent.SU_BOND, Talent.SU_SHARED_MEAL, Talent.SU_RUNE_WARD, Talent.SU_MARK, Talent.SU_PACK, Talent.SU_TRIBUTE, Talent.SU_CHANNEL, Talent.SU_CIRCLE, Talent.SU_MASTERY};
-			case CLERIC: return new Talent[]{Talent.CL_FAITH, Talent.CL_BLESSED_BREAD, Talent.CL_HALO, Talent.CL_PRAYER, Talent.CL_ZEAL, Talent.CL_MARTYR, Talent.CL_MERCY, Talent.CL_DEVOTION, Talent.CL_MIRACLE};
+			//o Clérigo agora usa os talentos do Shattered (Talent.initClassTalents)
+			case CLERIC: return null;
 			case NECROMANCER: return new Talent[]{Talent.NE_GRAVE_CHILL, Talent.NE_BONE_SKIN, Talent.NE_SIP, Talent.NE_DARK_FEAST, Talent.NE_REINFORCED, Talent.NE_HARVEST, Talent.NE_SOUL_JAR, Talent.NE_PLAGUE, Talent.NE_DARK_ARTS};
 			default: return null;
 		}
