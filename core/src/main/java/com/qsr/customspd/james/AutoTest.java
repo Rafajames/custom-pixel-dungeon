@@ -157,6 +157,7 @@ public class AutoTest {
 		if (index == floors.size() - 1) {
 			items();
 			spectre();
+			talents();
 		}
 		next();
 	}
@@ -195,6 +196,30 @@ public class AutoTest {
 		boolean out = Dungeon.level.passable[hero.pos];
 		Cheats.set(0, true);
 		log((safe && out ? "OK" : "FALHA") + " espectro protegido=" + safe + " saiu-da-parede=" + out);
+	}
+
+	/** nível 50: os pontos de talento precisam dar para encher todas as linhas */
+	private static void talents() {
+		com.qsr.customspd.actors.hero.Hero hero = Dungeon.hero;
+		if (hero.subClass == com.qsr.customspd.actors.hero.HeroSubClass.NONE && hero.heroClass.subClasses().length > 0) {
+			hero.subClass = hero.heroClass.subClasses()[0];
+			com.qsr.customspd.actors.hero.Talent.initSubclassTalents(hero);
+		}
+		if (hero.armorAbility == null && hero.heroClass.armorAbilities().length > 0) {
+			hero.armorAbility = hero.heroClass.armorAbilities()[0];
+			com.qsr.customspd.actors.hero.Talent.initArmorTalents(hero);
+		}
+		int oldLvl = hero.lvl;
+		hero.lvl = com.qsr.customspd.actors.hero.Hero.MAX_LEVEL;
+		int capacity = 0, points = 0;
+		int extra = hero.extraTalentPointsLeft();
+		for (int tier = 1; tier <= com.qsr.customspd.actors.hero.Talent.MAX_TALENT_TIERS; tier++) {
+			for (com.qsr.customspd.actors.hero.Talent t : hero.talents.get(tier-1).keySet()) capacity += t.maxPoints();
+			points += hero.talentPointsAvailable(tier) - extra + hero.talentPointsSpent(tier);
+		}
+		points += extra;
+		hero.lvl = oldLvl;
+		log((points >= capacity ? "OK" : "FALHA") + " talentos nivel50 " + hero.heroClass.name() + " pontos=" + points + " capacidade=" + capacity);
 	}
 
 	private static void shot(String name) {
