@@ -1121,8 +1121,9 @@ public class Hero extends Char {
 			Heap heap = Dungeon.level.heaps.get( dst );
 			if (heap != null && (heap.type != Type.HEAP && heap.type != Type.FOR_SALE)) {
 				
-				if ((heap.type == Type.LOCKED_CHEST && Notes.keyCount(new GoldenKey(Dungeon.levelName)) < 1)
-					|| (heap.type == Type.CRYSTAL_CHEST && Notes.keyCount(new CrystalKey(Dungeon.levelName)) < 1)){
+				if (((heap.type == Type.LOCKED_CHEST && Notes.keyCount(new GoldenKey(Dungeon.levelName)) < 1)
+					|| (heap.type == Type.CRYSTAL_CHEST && Notes.keyCount(new CrystalKey(Dungeon.levelName)) < 1))
+					&& com.qsr.customspd.james.MasterKey.ready(this) == null){
 
 						GLog.w( Messages.get(this, "locked_chest") );
 						ready();
@@ -1182,6 +1183,12 @@ public class Hero extends Char {
 
 				hasKey = true;
 				
+			} else if ((door == Terrain.LOCKED_DOOR || door == Terrain.CRYSTAL_DOOR)
+					&& com.qsr.customspd.james.MasterKey.ready(this) != null) {
+
+				//sem a chave do andar: a Chave Esqueleto abre (a carga é gasta ao terminar de abrir)
+				hasKey = true;
+
 			}
 			
 			if (hasKey) {
@@ -2162,10 +2169,10 @@ public class Hero extends Char {
 			if (Dungeon.level.distance(pos, doorCell) <= 1) {
 				boolean hasKey = true;
 				if (door == Terrain.LOCKED_DOOR) {
-					hasKey = Notes.remove(new IronKey(Dungeon.levelName));
+					hasKey = Notes.remove(new IronKey(Dungeon.levelName)) || com.qsr.customspd.james.MasterKey.use(this);
 					if (hasKey) Level.set(doorCell, Terrain.DOOR);
 				} else if (door == Terrain.CRYSTAL_DOOR) {
-					hasKey = Notes.remove(new CrystalKey(Dungeon.levelName));
+					hasKey = Notes.remove(new CrystalKey(Dungeon.levelName)) || com.qsr.customspd.james.MasterKey.use(this);
 					if (hasKey) {
 						Level.set(doorCell, Terrain.EMPTY);
 						Sample.INSTANCE.play(Assets.Sounds.TELEPORT);
@@ -2192,9 +2199,9 @@ public class Hero extends Char {
 				if (heap.type == Type.SKELETON || heap.type == Type.REMAINS) {
 					Sample.INSTANCE.play( Assets.Sounds.BONES );
 				} else if (heap.type == Type.LOCKED_CHEST){
-					hasKey = Notes.remove(new GoldenKey(Dungeon.levelName));
+					hasKey = Notes.remove(new GoldenKey(Dungeon.levelName)) || com.qsr.customspd.james.MasterKey.use(this);
 				} else if (heap.type == Type.CRYSTAL_CHEST){
-					hasKey = Notes.remove(new CrystalKey(Dungeon.levelName));
+					hasKey = Notes.remove(new CrystalKey(Dungeon.levelName)) || com.qsr.customspd.james.MasterKey.use(this);
 				}
 				
 				if (hasKey) {

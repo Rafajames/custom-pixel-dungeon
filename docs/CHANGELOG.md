@@ -1,5 +1,14 @@
 # Changelog
 
+## 02/12/2026 (6ª parte) — Chave Esqueleto
+
+- Novo artefato **Chave Esqueleto** (inspirado no artefato do Shattered 4.0; versão própria e simplificada, `james/MasterKey.java`).
+  Equipada, abre portas trancadas, portas de cristal e baús dourados/de cristal quando falta a chave do andar,
+  gastando uma carga. Começa com 2 cargas e chega a 5 no nível 10; recarrega com o tempo (mais rápido nos níveis altos)
+  e sobe de nível com o uso. Não abre a saída trancada do chefe. Entra no sorteio de artefatos.
+- Teste automático confere a chave (pronta, gasta cargas, recarrega).
+
+
 ## 02/12/2026 (5ª parte) — nível máximo 50 e todos os talentos preenchíveis
 
 - Nível máximo passou de 30 para 50.

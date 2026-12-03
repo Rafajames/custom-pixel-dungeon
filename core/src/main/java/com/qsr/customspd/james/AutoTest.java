@@ -158,6 +158,7 @@ public class AutoTest {
 			items();
 			spectre();
 			talents();
+			masterKey();
 		}
 		next();
 	}
@@ -220,6 +221,23 @@ public class AutoTest {
 		points += extra;
 		hero.lvl = oldLvl;
 		log((points >= capacity ? "OK" : "FALHA") + " talentos nivel50 " + hero.heroClass.name() + " pontos=" + points + " capacidade=" + capacity);
+	}
+
+	/** Chave Esqueleto: equipada abre com carga, gasta a carga e recarrega com o tempo */
+	private static void masterKey() {
+		com.qsr.customspd.actors.hero.Hero hero = Dungeon.hero;
+		com.qsr.customspd.items.artifacts.Artifact old = hero.belongings.misc;
+		MasterKey key = new MasterKey();
+		key.identify();
+		hero.belongings.misc = key;
+		boolean readyOk = MasterKey.ready(hero) == key;
+		boolean used = MasterKey.use(hero) && MasterKey.use(hero);
+		boolean empty = MasterKey.ready(hero) == null;
+		key.charge(hero, 4f);
+		boolean recharged = MasterKey.ready(hero) != null;
+		hero.belongings.misc = old;
+		boolean ok = readyOk && used && empty && recharged;
+		log((ok ? "OK" : "FALHA") + " chave pronta=" + readyOk + " usou2=" + used + " vazia=" + empty + " recarregou=" + recharged);
 	}
 
 	private static void shot(String name) {
