@@ -1,5 +1,15 @@
 # Changelog
 
+## 02/12/2026 (7ª parte) — novos desenhos de cajados e arcos
+
+- Os 4 cajados (Meteoro, Vampiro, Tempestade, Vazio) eram o mesmo desenho trocando a cor. Foram refeitos no
+  formato das varinhas do jogo (14×14, haste diagonal fina com faixas, contorno suave) e cada um tem uma ponta
+  própria: rocha em chamas, asas de morcego com gema, forcado com faísca e anel vazado.
+- Os 4 arcos também eram iguais: refeitos sobre a estrutura do Arco Espiritual, com tamanho, madeira,
+  empunhadura, corda e pontas diferentes (curto, longo, élfico com folhas, dragão com escamas e chifres).
+- Os geradores ficam em `tools/sprites/` (Python + Pillow) para ajustes futuros.
+
+
 ## 02/12/2026 (6ª parte) — Chave Esqueleto
 
 - Novo artefato **Chave Esqueleto** (inspirado no artefato do Shattered 4.0; versão própria e simplificada, `james/MasterKey.java`).
