@@ -110,8 +110,43 @@ abstract public class Weapon extends KindOfWeapon {
 	@Override
 	public int proc( Char attacker, Char defender, int damage ) {
 		
-		if (enchantment != null && attacker.buff(MagicImmune.class) == null) {
-			damage = enchantment.proc( this, attacker, defender, damage );
+		if (attacker.buff(MagicImmune.class) == null) {
+			//Clérigo (Shattered 3.0): forma do corpo, arma sagrada e golpe divino
+			Enchantment trinityEnchant = null;
+			if (Dungeon.hero.buff(com.qsr.customspd.actors.hero.spells.BodyForm.BodyFormBuff.class) != null && this instanceof com.qsr.customspd.items.weapon.melee.MeleeWeapon
+					&& (attacker == Dungeon.hero || attacker instanceof com.qsr.customspd.actors.mobs.npcs.MirrorImage)){
+				trinityEnchant = Dungeon.hero.buff(com.qsr.customspd.actors.hero.spells.BodyForm.BodyFormBuff.class).enchant();
+				if (enchantment != null && trinityEnchant != null && trinityEnchant.getClass() == enchantment.getClass()){
+					trinityEnchant = null;
+				}
+			}
+
+			if (attacker instanceof com.qsr.customspd.actors.hero.Hero && isEquipped((com.qsr.customspd.actors.hero.Hero) attacker)
+					&& attacker.buff(com.qsr.customspd.actors.hero.spells.HolyWeapon.HolyWepBuff.class) != null){
+				if (enchantment != null &&
+						(((com.qsr.customspd.actors.hero.Hero) attacker).subClass == com.qsr.customspd.actors.hero.HeroSubClass.PALADIN || hasCurseEnchant())){
+					damage = enchantment.proc(this, attacker, defender, damage);
+				}
+				if (defender.isAlive() && trinityEnchant != null){
+					damage = trinityEnchant.proc(this, attacker, defender, damage);
+				}
+				if (defender.isAlive()) {
+					int dmg = ((com.qsr.customspd.actors.hero.Hero) attacker).subClass == com.qsr.customspd.actors.hero.HeroSubClass.PALADIN ? 6 : 2;
+					defender.damage(Math.round(dmg * Enchantment.genericProcChanceMultiplier(attacker)), com.qsr.customspd.actors.hero.spells.HolyWeapon.INSTANCE);
+				}
+			} else {
+				if (enchantment != null) {
+					damage = enchantment.proc(this, attacker, defender, damage);
+				}
+				if (defender.isAlive() && trinityEnchant != null){
+					damage = trinityEnchant.proc(this, attacker, defender, damage);
+				}
+			}
+
+			if (attacker instanceof com.qsr.customspd.actors.hero.Hero && isEquipped((com.qsr.customspd.actors.hero.Hero) attacker) &&
+					attacker.buff(com.qsr.customspd.actors.hero.spells.Smite.SmiteTracker.class) != null && defender.isAlive()){
+				defender.damage(com.qsr.customspd.actors.hero.spells.Smite.bonusDmg((com.qsr.customspd.actors.hero.Hero) attacker, defender), com.qsr.customspd.actors.hero.spells.Smite.INSTANCE);
+			}
 		}
 		
 		if (!levelKnown && attacker == Dungeon.hero) {
@@ -300,6 +335,10 @@ abstract public class Weapon extends KindOfWeapon {
 	
 	@Override
 	public String name() {
+		if (Dungeon.hero != null && isEquipped(Dungeon.hero) && !hasCurseEnchant() && Dungeon.hero.buff(com.qsr.customspd.actors.hero.spells.HolyWeapon.HolyWepBuff.class) != null
+			&& (Dungeon.hero.subClass != com.qsr.customspd.actors.hero.HeroSubClass.PALADIN || enchantment == null)){
+			return com.qsr.customspd.messages.Messages.get(com.qsr.customspd.actors.hero.spells.HolyWeapon.class, "ench_name", super.name());
+		}
 		return enchantment != null && (cursedKnown || !enchantment.curse()) ? enchantment.name( super.name() ) : super.name();
 	}
 	
@@ -346,7 +385,22 @@ abstract public class Weapon extends KindOfWeapon {
 	}
 
 	public boolean hasEnchant(Class<?extends Enchantment> type, Char owner) {
-		return enchantment != null && enchantment.getClass() == type && owner.buff(MagicImmune.class) == null;
+		if (owner.buff(MagicImmune.class) != null) {
+			return false;
+		} else if (enchantment != null
+				&& !enchantment.curse()
+				&& owner instanceof com.qsr.customspd.actors.hero.Hero
+				&& isEquipped((com.qsr.customspd.actors.hero.Hero) owner)
+				&& owner.buff(com.qsr.customspd.actors.hero.spells.HolyWeapon.HolyWepBuff.class) != null
+				&& ((com.qsr.customspd.actors.hero.Hero) owner).subClass != com.qsr.customspd.actors.hero.HeroSubClass.PALADIN) {
+			return false;
+		} else if (owner.buff(com.qsr.customspd.actors.hero.spells.BodyForm.BodyFormBuff.class) != null
+				&& owner.buff(com.qsr.customspd.actors.hero.spells.BodyForm.BodyFormBuff.class).enchant() != null
+				&& owner.buff(com.qsr.customspd.actors.hero.spells.BodyForm.BodyFormBuff.class).enchant().getClass().equals(type)){
+			return true;
+		} else {
+			return enchantment != null && enchantment.getClass() == type;
+		}
 	}
 	
 	//these are not used to process specific enchant effects, so magic immune doesn't affect them
@@ -359,7 +413,13 @@ abstract public class Weapon extends KindOfWeapon {
 	}
 
 	@Override
+	private static ItemSprite.Glowing HOLY = new ItemSprite.Glowing( 0xFFFF00 );
+
 	public ItemSprite.Glowing glowing() {
+		if (Dungeon.hero != null && isEquipped(Dungeon.hero) && !hasCurseEnchant() && Dungeon.hero.buff(com.qsr.customspd.actors.hero.spells.HolyWeapon.HolyWepBuff.class) != null
+				&& (Dungeon.hero.subClass != com.qsr.customspd.actors.hero.HeroSubClass.PALADIN || enchantment == null)){
+			return HOLY;
+		}
 		return enchantment != null && (cursedKnown || !enchantment.curse()) ? enchantment.glowing() : null;
 	}
 
@@ -410,6 +470,10 @@ abstract public class Weapon extends KindOfWeapon {
 			if (attacker.buff(RunicBlade.RunicSlashTracker.class) != null){
 				multi += 3f;
 				attacker.buff(RunicBlade.RunicSlashTracker.class).detach();
+			}
+
+			if (attacker.buff(com.qsr.customspd.actors.hero.spells.Smite.SmiteTracker.class) != null){
+				multi += 3f;
 			}
 
 			if (attacker.buff(ElementalStrike.DirectedPowerTracker.class) != null){

@@ -441,8 +441,44 @@ public class Armor extends EquipableItem {
 	
 	public int proc( Char attacker, Char defender, int damage ) {
 		
-		if (glyph != null && defender.buff(MagicImmune.class) == null) {
-			damage = glyph.proc( this, attacker, defender, damage );
+		if (defender.buff(MagicImmune.class) == null) {
+			//Clérigo (Shattered 3.0): forma do corpo e proteção sagrada
+			Glyph trinityGlyph = null;
+			if (Dungeon.hero.buff(com.qsr.customspd.actors.hero.spells.BodyForm.BodyFormBuff.class) != null
+					&& (defender == Dungeon.hero || defender instanceof com.qsr.customspd.actors.mobs.npcs.PrismaticImage)){
+				trinityGlyph = Dungeon.hero.buff(com.qsr.customspd.actors.hero.spells.BodyForm.BodyFormBuff.class).glyph();
+				if (glyph != null && trinityGlyph != null && trinityGlyph.getClass() == glyph.getClass()){
+					trinityGlyph = null;
+				}
+			}
+
+			if (defender instanceof com.qsr.customspd.actors.hero.Hero && isEquipped((com.qsr.customspd.actors.hero.Hero) defender)
+					&& defender.buff(com.qsr.customspd.actors.hero.spells.HolyWard.HolyArmBuff.class) != null){
+				if (glyph != null &&
+						(((com.qsr.customspd.actors.hero.Hero) defender).subClass == com.qsr.customspd.actors.hero.HeroSubClass.PALADIN || hasCurseGlyph())){
+					damage = glyph.proc( this, attacker, defender, damage );
+				}
+				if (trinityGlyph != null){
+					damage = trinityGlyph.proc( this, attacker, defender, damage );
+				}
+				int blocking = ((com.qsr.customspd.actors.hero.Hero) defender).subClass == com.qsr.customspd.actors.hero.HeroSubClass.PALADIN ? 3 : 1;
+				damage -= Math.round(blocking * Glyph.genericProcChanceMultiplier(defender));
+			} else {
+				if (glyph != null) {
+					damage = glyph.proc(this, attacker, defender, damage);
+				}
+				if (trinityGlyph != null){
+					damage = trinityGlyph.proc( this, attacker, defender, damage );
+				}
+				if (defender.alignment == Dungeon.hero.alignment
+						&& Dungeon.hero.buff(com.qsr.customspd.actors.hero.spells.AuraOfProtection.AuraBuff.class) != null
+						&& (Dungeon.level.distance(defender.pos, Dungeon.hero.pos) <= 2 || defender.buff(com.qsr.customspd.actors.hero.spells.LifeLinkSpell.LifeLinkSpellBuff.class) != null)
+						&& Dungeon.hero.buff(com.qsr.customspd.actors.hero.spells.HolyWard.HolyArmBuff.class) != null) {
+					int blocking = Dungeon.hero.subClass == com.qsr.customspd.actors.hero.HeroSubClass.PALADIN ? 3 : 1;
+					damage -= Math.round(blocking * Glyph.genericProcChanceMultiplier(defender));
+				}
+			}
+			damage = Math.max(damage, 0);
 		}
 		
 		if (!levelKnown && defender == Dungeon.hero) {
@@ -622,7 +658,22 @@ public class Armor extends EquipableItem {
 	}
 
 	public boolean hasGlyph(Class<?extends Glyph> type, Char owner) {
-		return glyph != null && glyph.getClass() == type && owner.buff(MagicImmune.class) == null;
+		if (owner.buff(MagicImmune.class) != null) {
+			return false;
+		} else if (glyph != null
+				&& !glyph.curse()
+				&& owner instanceof com.qsr.customspd.actors.hero.Hero
+				&& isEquipped((com.qsr.customspd.actors.hero.Hero) owner)
+				&& owner.buff(com.qsr.customspd.actors.hero.spells.HolyWard.HolyArmBuff.class) != null
+				&& ((com.qsr.customspd.actors.hero.Hero) owner).subClass != com.qsr.customspd.actors.hero.HeroSubClass.PALADIN){
+			return false;
+		} else if (owner.buff(com.qsr.customspd.actors.hero.spells.BodyForm.BodyFormBuff.class) != null
+				&& owner.buff(com.qsr.customspd.actors.hero.spells.BodyForm.BodyFormBuff.class).glyph() != null
+				&& owner.buff(com.qsr.customspd.actors.hero.spells.BodyForm.BodyFormBuff.class).glyph().getClass().equals(type)){
+			return true;
+		} else {
+			return glyph != null && glyph.getClass() == type;
+		}
 	}
 
 	//these are not used to process specific glyph effects, so magic immune doesn't affect them
@@ -669,7 +720,13 @@ public class Armor extends EquipableItem {
 		}
 
 		public static float genericProcChanceMultiplier( Char defender ){
-			return RingOfArcana.enchantPowerMultiplier(defender);
+			float multi = RingOfArcana.enchantPowerMultiplier(defender);
+			if (Dungeon.hero != null && defender.alignment == Dungeon.hero.alignment
+						&& Dungeon.hero.buff(com.qsr.customspd.actors.hero.spells.AuraOfProtection.AuraBuff.class) != null
+						&& (Dungeon.level.distance(defender.pos, Dungeon.hero.pos) <= 2 || defender.buff(com.qsr.customspd.actors.hero.spells.LifeLinkSpell.LifeLinkSpellBuff.class) != null)){
+				multi += 0.25f + 0.25f*Dungeon.hero.pointsInTalent(com.qsr.customspd.actors.hero.Talent.AURA_OF_PROTECTION);
+			}
+			return multi;
 		}
 		
 		public String name() {

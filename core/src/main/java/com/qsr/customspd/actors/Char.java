@@ -71,6 +71,7 @@ import com.qsr.customspd.actors.buffs.Vulnerable;
 import com.qsr.customspd.actors.buffs.Weakness;
 import com.qsr.customspd.actors.hero.Hero;
 import com.qsr.customspd.actors.hero.HeroSubClass;
+import com.qsr.customspd.actors.hero.HeroClass;
 import com.qsr.customspd.actors.hero.Talent;
 import com.qsr.customspd.actors.hero.abilities.duelist.Challenge;
 import com.qsr.customspd.actors.hero.abilities.rogue.DeathMark;
@@ -369,11 +370,32 @@ public abstract class Char extends Actor {
 
 			dmg = Math.round(dmg*dmgMulti);
 
+			//Clérigo (Shattered 3.0): luz guia
+			if (enemy.buff(com.qsr.customspd.actors.hero.spells.GuidingLight.Illuminated.class) != null){
+				enemy.buff(com.qsr.customspd.actors.hero.spells.GuidingLight.Illuminated.class).detach();
+				if (this == Dungeon.hero && Dungeon.hero.hasTalent(Talent.SEARING_LIGHT)){
+					dmg += 1 + 2*Dungeon.hero.pointsInTalent(Talent.SEARING_LIGHT);
+				}
+				if (this != Dungeon.hero && Dungeon.hero.subClass == com.qsr.customspd.actors.hero.HeroSubClass.PRIEST){
+					enemy.damage(5+Dungeon.hero.lvl, com.qsr.customspd.actors.hero.spells.GuidingLight.INSTANCE);
+				}
+			}
+
 			Berserk berserk = buff(Berserk.class);
 			if (berserk != null) dmg = berserk.damageFactor(dmg);
 
 			if (buff( Fury.class ) != null) {
 				dmg *= 1.5f;
+			}
+
+			//Poder de Muitos
+			if (buff( com.qsr.customspd.actors.hero.abilities.cleric.PowerOfMany.PowerBuff.class) != null){
+				if (buff( com.qsr.customspd.actors.hero.spells.BeamingRay.BeamingRayBoost.class) != null
+					&& buff( com.qsr.customspd.actors.hero.spells.BeamingRay.BeamingRayBoost.class).object == enemy.id()){
+					dmg *= 1.3f + 0.05f*Dungeon.hero.pointsInTalent(Talent.BEAMING_RAY);
+				} else {
+					dmg *= 1.25f;
+				}
 			}
 
 			for (ChampionEnemy buff : buffs(ChampionEnemy.class)){
@@ -401,6 +423,13 @@ public abstract class Char extends Actor {
 
 			if (enemy.buff(ScrollOfChallenge.ChallengeArena.class) != null){
 				dmg *= 0.67f;
+			}
+
+			//aura de proteção do Paladino
+			if (Dungeon.hero.alignment == enemy.alignment
+					&& Dungeon.hero.buff(com.qsr.customspd.actors.hero.spells.AuraOfProtection.AuraBuff.class) != null
+					&& (Dungeon.level.distance(enemy.pos, Dungeon.hero.pos) <= 2 || enemy.buff(com.qsr.customspd.actors.hero.spells.LifeLinkSpell.LifeLinkSpellBuff.class) != null)){
+				dmg *= 0.9f - 0.1f*Dungeon.hero.pointsInTalent(Talent.AURA_OF_PROTECTION);
 			}
 
 			if (enemy.buff(MonkEnergy.MonkAbility.Meditate.MeditateResistance.class) != null){
@@ -565,6 +594,12 @@ public abstract class Char extends Actor {
 			acuRoll *= buff.evasionAndAccuracyFactor();
 		}
 		acuRoll *= AscensionChallenge.statModifier(attacker);
+		if (Dungeon.hero.heroClass != HeroClass.CLERIC
+				&& Dungeon.hero.hasTalent(Talent.BLESS)
+				&& attacker.alignment == Alignment.ALLY){
+			// + 3%/5%
+			acuRoll *= 1.01f + 0.02f*Dungeon.hero.pointsInTalent(Talent.BLESS);
+		}
 		
 		float defRoll = Random.Float( defStat );
 		if (defender.buff(Bless.class) != null) defRoll *= 1.25f;
@@ -574,6 +609,12 @@ public abstract class Char extends Actor {
 			defRoll *= buff.evasionAndAccuracyFactor();
 		}
 		defRoll *= AscensionChallenge.statModifier(defender);
+		if (Dungeon.hero.heroClass != HeroClass.CLERIC
+				&& Dungeon.hero.hasTalent(Talent.BLESS)
+				&& defender.alignment == Alignment.ALLY){
+			// + 3%/5%
+			defRoll *= 1.01f + 0.02f*Dungeon.hero.pointsInTalent(Talent.BLESS);
+		}
 		if (defender == Dungeon.hero) defRoll *= com.qsr.customspd.items.trinkets.FerretTuft.evasionMultiplier();
 		
 		return (acuRoll * accMulti) >= defRoll;
@@ -621,7 +662,43 @@ public abstract class Char extends Actor {
 			damage = armor.absorb( damage );
 		}
 
+		//escudo de luz
+		com.qsr.customspd.actors.hero.spells.ShieldOfLight.ShieldOfLightTracker shield = buff( com.qsr.customspd.actors.hero.spells.ShieldOfLight.ShieldOfLightTracker.class);
+		if (shield != null && shield.object == enemy.id()){
+			int min = 1 + Dungeon.hero.pointsInTalent(Talent.SHIELD_OF_LIGHT);
+			damage -= Random.NormalIntRange(min, 2*min);
+			damage = Math.max(damage, 0);
+		} else if (this == Dungeon.hero
+				&& Dungeon.hero.heroClass != HeroClass.CLERIC
+				&& Dungeon.hero.hasTalent(Talent.SHIELD_OF_LIGHT)
+				&& com.qsr.customspd.ui.TargetHealthIndicator.instance.target() == enemy){
+			if (Random.Int(6) < 1+Dungeon.hero.pointsInTalent(Talent.SHIELD_OF_LIGHT)){
+				damage -= 1;
+			}
+		}
+
+		//aura de proteção: aliados perto usam o glifo da armadura do herói
+		if (!(this instanceof com.qsr.customspd.actors.hero.Hero || this instanceof com.qsr.customspd.actors.mobs.npcs.PrismaticImage)) {
+			if (Dungeon.hero.belongings.armor() != null && Dungeon.hero.alignment == alignment
+					&& Dungeon.hero.buff(com.qsr.customspd.actors.hero.spells.AuraOfProtection.AuraBuff.class) != null
+					&& (Dungeon.level.distance(pos, Dungeon.hero.pos) <= 2 || buff(com.qsr.customspd.actors.hero.spells.LifeLinkSpell.LifeLinkSpellBuff.class) != null)) {
+				damage = Dungeon.hero.belongings.armor().proc( enemy, this, damage );
+			}
+		}
+
 		return damage;
+	}
+
+	//nível do glifo que este personagem aproveita (aura de proteção), ou -1
+	public int glyphLevel(Class<? extends com.qsr.customspd.items.armor.Armor.Glyph> cls){
+		if (Dungeon.hero != null && Dungeon.level != null
+				&& this != Dungeon.hero && Dungeon.hero.alignment == alignment
+					&& Dungeon.hero.buff(com.qsr.customspd.actors.hero.spells.AuraOfProtection.AuraBuff.class) != null
+					&& (Dungeon.level.distance(pos, Dungeon.hero.pos) <= 2 || buff(com.qsr.customspd.actors.hero.spells.LifeLinkSpell.LifeLinkSpellBuff.class) != null)) {
+			return Dungeon.hero.glyphLevel(cls);
+		} else {
+			return -1;
+		}
 	}
 	
 	public float speed() {
@@ -669,6 +746,20 @@ public abstract class Char extends Actor {
 
 		for (ChampionEnemy buff : buffs(ChampionEnemy.class)){
 			dmg = (int) Math.ceil(dmg * buff.damageTakenFactor());
+		}
+
+		//Clérigo: aura de proteção (dano que não vem de personagem) e Poder de Muitos
+		if (!(src instanceof Char) && Dungeon.hero != null && Dungeon.hero.alignment == alignment
+					&& Dungeon.hero.buff(com.qsr.customspd.actors.hero.spells.AuraOfProtection.AuraBuff.class) != null
+					&& (Dungeon.level.distance(pos, Dungeon.hero.pos) <= 2 || buff(com.qsr.customspd.actors.hero.spells.LifeLinkSpell.LifeLinkSpellBuff.class) != null)) {
+			dmg = Math.round(dmg * (0.9f - 0.1f*Dungeon.hero.pointsInTalent(Talent.AURA_OF_PROTECTION)));
+		}
+		if (buff(com.qsr.customspd.actors.hero.abilities.cleric.PowerOfMany.PowerBuff.class) != null){
+			if (buff(com.qsr.customspd.actors.hero.spells.LifeLinkSpell.LifeLinkSpellBuff.class) != null){
+				dmg = Math.round(dmg * (0.70f - 0.05f*Dungeon.hero.pointsInTalent(Talent.LIFE_LINK)));
+			} else {
+				dmg = Math.round(dmg * 0.75f);
+			}
 		}
 
 		if (!(src instanceof LifeLink) && buff(LifeLink.class) != null){

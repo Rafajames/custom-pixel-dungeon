@@ -372,6 +372,19 @@ public class Hero extends Char {
 		}
 	}
 
+	@Override
+	public int glyphLevel(Class<? extends com.qsr.customspd.items.armor.Armor.Glyph> cls) {
+		if (belongings.armor() != null && belongings.armor().hasGlyph(cls, this)){
+			return Math.max(super.glyphLevel(cls), belongings.armor.buffedLvl());
+		} else if (buff(com.qsr.customspd.actors.hero.spells.BodyForm.BodyFormBuff.class) != null
+				&& buff(com.qsr.customspd.actors.hero.spells.BodyForm.BodyFormBuff.class).glyph() != null
+				&& buff(com.qsr.customspd.actors.hero.spells.BodyForm.BodyFormBuff.class).glyph().getClass() == cls){
+			return belongings.armor() != null ? belongings.armor.buffedLvl() : 0;
+		} else {
+			return super.glyphLevel(cls);
+		}
+	}
+
 	public int talentPointsSpent(int tier){
 		int total = 0;
 		for (int i : talents.get(tier-1).values()){
@@ -1379,7 +1392,21 @@ public class Hero extends Char {
 			wep = belongings.attackingWeapon();
 		}
 
-		if (wep != null) damage = wep.proc( this, enemy, damage );
+		if (wep != null) {
+			damage = wep.proc( this, enemy, damage );
+		} else {
+			//Clérigo (Shattered 3.0): ataques desarmados também recebem forma do corpo, arma sagrada e golpe divino
+			if (buff(com.qsr.customspd.actors.hero.spells.BodyForm.BodyFormBuff.class) != null && buff(com.qsr.customspd.actors.hero.spells.BodyForm.BodyFormBuff.class).enchant() != null){
+				damage = buff(com.qsr.customspd.actors.hero.spells.BodyForm.BodyFormBuff.class).enchant().proc(new com.qsr.customspd.items.weapon.melee.WornShortsword(), this, enemy, damage);
+			}
+			if (enemy.isAlive() && buff(com.qsr.customspd.actors.hero.spells.HolyWeapon.HolyWepBuff.class) != null) {
+				int dmg = subClass == HeroSubClass.PALADIN ? 6 : 2;
+				enemy.damage(Math.round(dmg * com.qsr.customspd.items.weapon.Weapon.Enchantment.genericProcChanceMultiplier(this)), com.qsr.customspd.actors.hero.spells.HolyWeapon.INSTANCE);
+			}
+			if (enemy.isAlive() && buff(com.qsr.customspd.actors.hero.spells.Smite.SmiteTracker.class) != null) {
+				enemy.damage(com.qsr.customspd.actors.hero.spells.Smite.bonusDmg(this, enemy), com.qsr.customspd.actors.hero.spells.Smite.INSTANCE);
+			}
+		}
 
 		damage = Talent.onAttackProc( this, enemy, damage );
 		
@@ -1429,6 +1456,16 @@ public class Hero extends Char {
 		
 		if (belongings.armor() != null) {
 			damage = belongings.armor().proc( enemy, this, damage );
+		} else {
+			//Clérigo: sem armadura, forma do corpo e proteção sagrada ainda funcionam
+			if (buff(com.qsr.customspd.actors.hero.spells.BodyForm.BodyFormBuff.class) != null
+				&& buff(com.qsr.customspd.actors.hero.spells.BodyForm.BodyFormBuff.class).glyph() != null){
+				damage = buff(com.qsr.customspd.actors.hero.spells.BodyForm.BodyFormBuff.class).glyph().proc(new com.qsr.customspd.items.armor.ClothArmor(), enemy, this, damage);
+			}
+			if (buff(com.qsr.customspd.actors.hero.spells.HolyWard.HolyArmBuff.class) != null){
+				int blocking = subClass == HeroSubClass.PALADIN ? 3 : 1;
+				damage -= Math.round(blocking * com.qsr.customspd.items.armor.Armor.Glyph.genericProcChanceMultiplier(enemy));
+			}
 		}
 
 		WandOfLivingEarth.RockArmor rockArmor = buff(WandOfLivingEarth.RockArmor.class);
