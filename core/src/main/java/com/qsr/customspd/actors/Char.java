@@ -564,8 +564,8 @@ public abstract class Char extends Actor {
 		}
 
 		//modo James: Anel da Sorte
-		if (com.qsr.customspd.james.LuckRing.active(defender)) return false;
-		if (com.qsr.customspd.james.LuckRing.active(attacker)) return true;
+		Boolean luck = com.qsr.customspd.items.rings.RingOfLuck.forceHit(attacker, defender);
+		if (luck != null) return luck;
 
 		//invisible chars always hit (for the hero this is surprise attacking)
 		if (attacker.invisible > 0 && attacker.canSurpriseAttack()){

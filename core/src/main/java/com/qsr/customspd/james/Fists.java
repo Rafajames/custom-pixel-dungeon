@@ -356,12 +356,13 @@ public class Fists extends Item {
 
 	static String label(int power){
 		if (!unlocked(power)) return NAMES[power] + " - nv " + unlockLevel(power);
-		return NAMES[power] + (Cheats.charges() ? "" : " (" + COSTS[power] + ")");
+		return NAMES[power] + (Cheats.charges() ? "" : " (" + cost(power) + ")");
 	}
+	static int cost(int power){ return com.qsr.customspd.items.rings.RingOfSorcery.energy(Dungeon.hero, COSTS[power]); }
 	static String title(int power){ return NAMES[power]; }
 
 	boolean canPay(int power){
-		return Cheats.charges() || energy >= COSTS[power];
+		return Cheats.charges() || energy >= cost(power);
 	}
 
 	/** poderes que pedem um alvo (inimigo ou lugar) */
@@ -392,7 +393,7 @@ public class Fists extends Item {
 			GLog.w(NAMES[power] + " libera no nível " + unlockLevel(power) + ".");
 			return;
 		}
-		if (!Cheats.charges() && energy < COSTS[power]){
+		if (!Cheats.charges() && energy < cost(power)){
 			GLog.w("Energia insuficiente.");
 			return;
 		}
@@ -574,7 +575,7 @@ public class Fists extends Item {
 	}
 
 	private void finish(Hero hero, int power, float time){
-		if (!Cheats.charges()) energy -= COSTS[power];
+		if (!Cheats.charges()) energy -= cost(power);
 		//o banquete vale para um poder que causa dano
 		Feast feast = hero.buff(Feast.class);
 		if (feast != null && power != 27 && power != 30 && power != 8 && power != 9 && power != 10 && power != 26 && power != 32 && power != 33 && power != 40 && power != 41 && power != 42) feast.detach();

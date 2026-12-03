@@ -76,9 +76,19 @@ public class Ring extends KindofMisc {
 	
 	@SuppressWarnings("unchecked")
 	public static void initGems() {
-		handler = new ItemStatusHandler<>( (Class<? extends Ring>[])Generator.Category.RING.classes, gems );
+		handler = new ItemStatusHandler<>( gemRings(), gems );
 	}
 	
+	//Anel da Sorte e Anel da Magia têm cor fixa: ficam fora do sorteio de gemas
+	@SuppressWarnings("unchecked")
+	private static Class<? extends Ring>[] gemRings(){
+		ArrayList<Class<? extends Ring>> list = new ArrayList<>();
+		for (Class<?> c : Generator.Category.RING.classes){
+			if (c != RingOfLuck.class && c != RingOfSorcery.class) list.add((Class<? extends Ring>)c);
+		}
+		return list.toArray(new Class[0]);
+	}
+
 	public static void save( Bundle bundle ) {
 		handler.save( bundle );
 	}
@@ -89,7 +99,7 @@ public class Ring extends KindofMisc {
 	
 	@SuppressWarnings("unchecked")
 	public static void restore( Bundle bundle ) {
-		handler = new ItemStatusHandler<>( (Class<? extends Ring>[])Generator.Category.RING.classes, gems, bundle );
+		handler = new ItemStatusHandler<>( gemRings(), gems, bundle );
 	}
 	
 	public Ring() {
@@ -244,7 +254,7 @@ public class Ring extends KindofMisc {
 	}
 	
 	public static boolean allKnown() {
-		return handler.known().size() == Generator.Category.RING.classes.length;
+		return handler.known().size() == gemRings().length;
 	}
 	
 	@Override

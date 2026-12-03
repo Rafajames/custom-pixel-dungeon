@@ -422,7 +422,7 @@ public abstract class Wand extends Item {
 		
 		if (!com.qsr.customspd.james.Cheats.charges() && !com.qsr.customspd.james.Evolution.refund(this)
 				&& !com.qsr.customspd.james.Rarity.proc(this)) {
-			curCharges -= cursed ? 1 : chargesPerCast();
+			curCharges -= cursed ? 1 : com.qsr.customspd.items.rings.RingOfSorcery.cost(curUser, chargesPerCast());
 		}
 
 		//remove magic charge at a higher priority, if we are benefiting from it are and not the

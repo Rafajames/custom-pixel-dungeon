@@ -461,7 +461,7 @@ abstract public class Weapon extends KindOfWeapon {
 
 		public static float genericProcChanceMultiplier( Char attacker ){
 			float multi = RingOfArcana.enchantPowerMultiplier(attacker);
-			if (com.qsr.customspd.james.LuckRing.active(attacker)) multi *= 5f;
+			multi *= com.qsr.customspd.items.rings.RingOfLuck.enchantMultiplier(attacker);
 			Berserk rage = attacker.buff(Berserk.class);
 			if (rage != null) {
 				multi = rage.enchantFactor(multi);

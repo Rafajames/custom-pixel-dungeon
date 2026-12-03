@@ -23,7 +23,6 @@ public class StartKit {
 			Dungeon.gold += 1000;
 			if (Cheats.fullKit()) everything(cls);
 			else themedWeapon(cls);
-			new LuckRing().collect();
 			//a armadura exige força 18; as 8 poções levam de 10 até lá
 			new AncestralArmor().collect();
 			new PotionOfStrength().identify().quantity(8).collect();
@@ -33,7 +32,7 @@ public class StartKit {
 
 		//atalhos nas vagas livres
 		for (Class<? extends Item> type : java.util.Arrays.<Class<? extends Item>>asList(TeleportRune.class, Fists.class,
-				LuckRing.class, Arrows.Explosive.class, Arrows.Piercing.class, Arrows.Triple.class, Arrows.Homing.class)){
+				Arrows.Explosive.class, Arrows.Piercing.class, Arrows.Triple.class, Arrows.Homing.class)){
 			Item item = Dungeon.hero.belongings.getItem(type);
 			if (item == null || Dungeon.quickslot.contains(item)) continue;
 			for (int slot = 0; slot < QuickSlot.SIZE; slot++){

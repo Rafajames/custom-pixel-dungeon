@@ -145,7 +145,7 @@ public class HolyTome extends Artifact {
 	public boolean canCast( Hero hero, ClericSpell spell ){
 		return (isEquipped(hero) || (Dungeon.hero.hasTalent(Talent.LIGHT_READING) && hero.belongings.contains(this)))
 				&& hero.buff(MagicImmune.class) == null
-				&& charge >= spell.chargeUse(hero)
+				&& charge >= com.qsr.customspd.items.rings.RingOfSorcery.need(hero, Math.round(spell.chargeUse(hero)))
 				&& spell.canCast(hero);
 	}
 
