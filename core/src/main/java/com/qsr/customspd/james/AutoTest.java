@@ -321,7 +321,37 @@ public class AutoTest {
 		} catch (Throwable e) {
 			bad.append(" erro=").append(e);
 		}
-		log((bad.length() == 0 && spells >= 25 ? "OK" : "FALHA") + " clerigo feiticos=" + spells + bad);
+		//lança feitiços sem alvo e ataca um inimigo com os efeitos ativos
+		String cast = "";
+		try {
+			com.qsr.customspd.actors.hero.Hero hero = Dungeon.hero;
+			com.qsr.customspd.items.artifacts.HolyTome tome = new com.qsr.customspd.items.artifacts.HolyTome();
+			com.qsr.customspd.actors.hero.spells.ClericSpell[] list = {
+					com.qsr.customspd.actors.hero.spells.HolyWeapon.INSTANCE, com.qsr.customspd.actors.hero.spells.HolyWard.INSTANCE,
+					com.qsr.customspd.actors.hero.spells.DivineSense.INSTANCE, com.qsr.customspd.actors.hero.spells.Radiance.INSTANCE,
+					com.qsr.customspd.actors.hero.spells.Cleanse.INSTANCE};
+			for (com.qsr.customspd.actors.hero.spells.ClericSpell sp : list) {
+				sp.onCast(tome, hero);
+				cast += " " + sp.getClass().getSimpleName();
+			}
+			Dungeon.observe();
+			boolean wep = hero.buff(com.qsr.customspd.actors.hero.spells.HolyWeapon.HolyWepBuff.class) != null;
+			boolean ward = hero.buff(com.qsr.customspd.actors.hero.spells.HolyWard.HolyArmBuff.class) != null;
+			com.qsr.customspd.actors.mobs.Mob target = null;
+			for (com.qsr.customspd.actors.mobs.Mob m : Dungeon.level.mobs) { if (m.alignment == com.qsr.customspd.actors.Char.Alignment.ENEMY) { target = m; break; } }
+			if (target != null) {
+				hero.attackProc(target, 5);
+				target.defenseProc(hero, 5);
+				hero.defenseProc(target, 5);
+				cast += " ataque";
+			}
+			if (!wep || !ward) bad.append(" buffs wep=").append(wep).append(" ward=").append(ward);
+		} catch (Throwable e) {
+			bad.append(" lancar=").append(e);
+			StackTraceElement[] st = e.getStackTrace();
+			for (int i = 0; i < Math.min(4, st.length); i++) bad.append(" @").append(st[i]);
+		}
+		log((bad.length() == 0 && spells >= 25 ? "OK" : "FALHA") + " clerigo feiticos=" + spells + " lancados:" + cast + bad);
 	}
 
 	private static void shot(String name) {
