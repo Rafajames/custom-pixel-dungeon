@@ -70,7 +70,32 @@ public class AutoTest {
 		frames = waiting = 0;
 	}
 
+	private static int travel = 0;
+
+	/** volta no tempo de verdade e confere o jogo novo */
+	private static void timeTravel() {
+		if (travel == 0) {
+			travel = 1;
+			waiting = 0;
+			Ending.restart(Dungeon.hero, 2, 1, null);
+			return;
+		}
+		boolean ready = Game.scene() instanceof GameScene && Dungeon.hero != null && Dungeon.hero.buff(Ending.State.class) != null;
+		if (!ready && ++waiting < 1500) return;
+		if (ready && ++travel < 60) return;
+		boolean priestess = false;
+		if (ready) for (Mob m : Dungeon.level.mobs) if (m instanceof Priestess) priestess = true;
+		boolean ok = ready && Dungeon.hero.buff(Ending.State.class).timeline == 2 && "Town".equals(Dungeon.levelName)
+				&& priestess && Dungeon.hero.belongings.getItem(TeleportRune.class) != null;
+		log((ok ? "OK" : "FALHA") + " volta-no-tempo pronto=" + ready + " andar=" + Dungeon.levelName + " sacerdotisa=" + priestess);
+		finish();
+	}
+
 	private static void step() {
+		if (index >= 0 && floors != null && index >= floors.size()) {
+			timeTravel();
+			return;
+		}
 		if (!asked) {
 			if (++waiting < 60) return;
 			if (index >= 0 && (floors == null || index >= floors.size())) {

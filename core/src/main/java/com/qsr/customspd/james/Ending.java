@@ -182,7 +182,7 @@ public class Ending {
 	private static int carryTimeline = 0, carryBonuses = 0;
 	private static Item carryItem = null;
 
-	private static void restart(Hero hero, int timeline, int bonuses, Item item) {
+	static void restart(Hero hero, int timeline, int bonuses, Item item) {
 		carryTimeline = timeline;
 		carryBonuses = bonuses;
 		carryItem = null;

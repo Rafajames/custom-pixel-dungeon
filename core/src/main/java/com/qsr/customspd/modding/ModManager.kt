@@ -26,6 +26,9 @@ object ModManager {
 
     const val STORAGE = "MODS"
 
+    /** mods que agora fazem parte do jogo: uma cópia instalada é ignorada */
+    val BUILT_IN = setOf("Town")
+
     private const val MOD_INFO_FILE = "mod_info.json"
 
     private const val ENABLED_MODS = "enabled_mods"
@@ -108,7 +111,7 @@ object ModManager {
                 },
             )
         }
-            .filter { it.info.minCpdVersion <= Game.versionCode }
+            .filter { it.info.minCpdVersion <= Game.versionCode && it.info.name !in BUILT_IN }
             .also {
                 getFileHandle(SUMMARY_PATH).deleteDirectory()
                 _marketplaceMods.emit(it)
@@ -181,9 +184,9 @@ object ModManager {
                 null
             }
         }
-    }.filter { it.info.minCpdVersion <= Game.versionCode }.sortedBy { it.info.name }
+    }.filter { it.info.minCpdVersion <= Game.versionCode && it.info.name !in BUILT_IN }.sortedBy { it.info.name }
 
-    fun getInstalledModNames(): List<String> = storage.list().map { it.name() }.sortedBy { it }
+    fun getInstalledModNames(): List<String> = storage.list().map { it.name() }.filter { it !in BUILT_IN }.sortedBy { it }
 
     fun delete(modName: String) {
         storage.child(modName).deleteDirectory()
@@ -223,6 +226,7 @@ object ModManager {
 
     private fun enabledModNames() = if (FileUtils.getFileHandle(ENABLED_MODS_FILE).exists())
         FileUtils.bundleFromFile(ENABLED_MODS_FILE).getStringArray(ENABLED_MODS)
+            .filter { it !in BUILT_IN }.toTypedArray()
     else
         emptyArray<String>().also { saveToEnabled(emptyArray()) }
 

@@ -245,6 +245,13 @@ public class Dungeon {
 
 	public static DungeonLayout layout;
 	
+	/** jogos salvos com um mod que virou parte do jogo continuam abrindo */
+	private static String[] withoutBuiltIn(String[] mods) {
+		java.util.ArrayList<String> list = new java.util.ArrayList<>(java.util.Arrays.asList(mods));
+		list.removeAll(com.qsr.customspd.modding.ModManager.INSTANCE.getBUILT_IN());
+		return list.toArray(new String[0]);
+	}
+
 	public static void init() {
 
 		layout = JsonConfigRetriever.INSTANCE.retrieveDungeonLayout();
@@ -663,7 +670,7 @@ public class Dungeon {
 		Potion.restore( bundle );
 		Ring.restore( bundle );
 
-		gameplayMods = bundle.getStringArray(GAMEPLAY_MODS);
+		gameplayMods = withoutBuiltIn(bundle.getStringArray(GAMEPLAY_MODS));
 
 		visited = bundle.getStringArray(VISITED);
 
@@ -785,7 +792,7 @@ public class Dungeon {
 		info.customSeed = bundle.getString( CUSTOM_SEED );
 		info.daily = bundle.getBoolean( DAILY );
 		info.dailyReplay = bundle.getBoolean( DAILY_REPLAY );
-		info.gameplayMods = bundle.getStringArray(GAMEPLAY_MODS);
+		info.gameplayMods = withoutBuiltIn(bundle.getStringArray(GAMEPLAY_MODS));
 
 		Hero.preview( info, bundle.getBundle( HERO ) );
 		Statistics.preview( info, bundle );

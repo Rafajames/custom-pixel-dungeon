@@ -124,7 +124,13 @@ public class TextureCache {
 
 		} else {
 
-			SmartTexture tx = new SmartTexture( getBitmap( src ) );
+			Pixmap bitmap = getBitmap( src );
+			if (bitmap == null) {
+				//registra qual arquivo falhou e tenta mais uma vez
+				Game.reportException( new Exception("textura nao carregou: " + src) );
+				bitmap = getBitmap( src );
+			}
+			SmartTexture tx = new SmartTexture( bitmap );
 			all.put( src, tx );
 			return tx;
 		}
