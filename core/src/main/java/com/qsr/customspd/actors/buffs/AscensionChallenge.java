@@ -155,7 +155,7 @@ public class AscensionChallenge extends Buff {
 				break;
 			}
 		}
-		if (!found) return;
+		if (!found && enemy.alignment != Char.Alignment.ENEMY) return;
 
 		float oldStacks = chal.stacks;
 		if (enemy instanceof Ghoul || enemy instanceof RipperDemon){
@@ -210,6 +210,8 @@ public class AscensionChallenge extends Buff {
 	}
 
 	private float stacks = 0;
+
+	public float stacks(){ return stacks; }
 	private float damageInc = 0;
 
 	public void onLevelSwitch(){

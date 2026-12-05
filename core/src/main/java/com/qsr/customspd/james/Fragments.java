@@ -24,6 +24,7 @@ public class Fragments extends Item {
 
 	@Override public String name() { return "Fragmentos"; }
 	private static final String AC_TRADE = "TRADE";
+	private static final String AC_RUNE = "RUNE";
 
 	@Override public String desc() {
 		return "Restos de itens desmontados. Servem para pagar as evoluções +II e +III na bancada, "
@@ -33,18 +34,30 @@ public class Fragments extends Item {
 	@Override
 	public java.util.ArrayList<String> actions(Hero hero) {
 		java.util.ArrayList<String> actions = super.actions(hero);
-		if (quantity() >= PER_SCROLL) actions.add(AC_TRADE);
+		if (quantity() >= PER_SCROLL) {
+			actions.add(AC_TRADE);
+			actions.add(AC_RUNE);
+		}
 		return actions;
 	}
 
 	@Override
 	public String actionName(String action, Hero hero) {
+		if (AC_RUNE.equals(action)) return "RUNA DE AFIAR";
 		return AC_TRADE.equals(action) ? "TROCAR" : super.actionName(action, hero);
 	}
 
 	@Override
 	public void execute(Hero hero, String action) {
 		super.execute(hero, action);
+		if (AC_RUNE.equals(action) && quantity() >= PER_SCROLL) {
+			int rest = quantity() - PER_SCROLL;
+			detachAll(hero.belongings.backpack);
+			if (rest > 0) collectOrDrop(hero, new Fragments().quantity(rest));
+			collectOrDrop(hero, new SharpenRune());
+			GLog.p("Você trocou " + PER_SCROLL + " fragmentos por uma Runa de Afiar!");
+			updateQuickslot();
+		}
 		if (AC_TRADE.equals(action) && quantity() >= PER_SCROLL) {
 			int rest = quantity() - PER_SCROLL;
 			detachAll(hero.belongings.backpack);

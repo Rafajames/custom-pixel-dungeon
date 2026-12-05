@@ -922,6 +922,11 @@ public abstract class Mob extends Char {
 			}
 		}
 		
+		//chefes deixam uma Runa de Afiar e uma armadura com poder
+		if (properties.contains(Property.BOSS) && alignment == Alignment.ENEMY) {
+			com.qsr.customspd.james.Ending.bossLoot(this);
+		}
+
 		//ring of wealth logic
 		if (Ring.getBuffedBonus(Dungeon.hero, RingOfWealth.Wealth.class) > 0) {
 			int rolls = 1;

@@ -748,6 +748,8 @@ public abstract class Char extends Actor {
 			return;
 		}
 
+		dmg = com.qsr.customspd.james.Ending.scale(this, src, dmg);
+
 		for (ChampionEnemy buff : buffs(ChampionEnemy.class)){
 			dmg = (int) Math.ceil(dmg * buff.damageTakenFactor());
 		}

@@ -59,6 +59,7 @@ public class Gold extends Item {
 	@Override
 	public boolean doPickUp(Hero hero, int pos) {
 		
+		quantity = Math.round(quantity * com.qsr.customspd.james.Ending.fortune(hero));
 		Dungeon.gold += quantity;
 		Statistics.goldCollected += quantity;
 		Badges.validateGoldCollected();

@@ -17,6 +17,60 @@ import java.util.ArrayList;
 public class TeleportRune extends Item {
 
 	private static final String AC_USE = "TELEPORT";
+	private static final int START = 3, LIMIT = 10;
+	private static final float RECHARGE = 60f;
+
+	private int charges = START, max = START, used = 0;
+	private float partial = 0;
+
+	@Override
+	public boolean collect(com.qsr.customspd.items.bags.Bag container) {
+		if (!super.collect(container)) return false;
+		if (container.owner instanceof Hero) com.qsr.customspd.actors.buffs.Buff.affect(container.owner, Recharge.class);
+		return true;
+	}
+
+	@Override public String status() { return charges + "/" + max; }
+
+	@Override
+	public void storeInBundle(com.watabou.utils.Bundle bundle) {
+		super.storeInBundle(bundle);
+		bundle.put("charges", charges);
+		bundle.put("max", max);
+		bundle.put("used", used);
+		bundle.put("partial", partial);
+	}
+
+	@Override
+	public void restoreFromBundle(com.watabou.utils.Bundle bundle) {
+		super.restoreFromBundle(bundle);
+		if (bundle.contains("max")) {
+			charges = bundle.getInt("charges");
+			max = bundle.getInt("max");
+			used = bundle.getInt("used");
+			partial = bundle.getFloat("partial");
+		}
+	}
+
+	public static class Recharge extends com.qsr.customspd.actors.buffs.Buff {
+		{ revivePersists = true; }
+		@Override
+		public boolean act() {
+			if (target instanceof Hero) {
+				TeleportRune rune = ((Hero) target).belongings.getItem(TeleportRune.class);
+				if (rune != null && rune.charges < rune.max) {
+					rune.partial += com.qsr.customspd.items.rings.RingOfEnergy.artifactChargeMultiplier(target) / RECHARGE;
+					if (rune.partial >= 1) {
+						rune.partial = 0;
+						rune.charges++;
+						Item.updateQuickslot();
+					}
+				}
+			}
+			spend(TICK);
+			return true;
+		}
+	}
 
 	{
 		image = GeneralAsset.JAMES_RUNE;
@@ -27,10 +81,11 @@ public class TeleportRune extends Item {
 	}
 
 	@Override public String name() { return "Runa de Teleporte"; }
-	@Override public String desc() { return "Toque nela e escolha qualquer lugar que você já conheça."; }
+	@Override public String desc() { return "Toque nela e escolha qualquer lugar que você já conheça. Cada teleporte gasta 1 carga, que volta com o tempo."
+			+ "\n\nCargas: " + charges + " de " + max + ". Quanto mais usada, mais cargas guarda (até " + LIMIT + ")."; }
 	@Override public boolean isUpgradable() { return false; }
 	@Override public boolean isIdentified() { return true; }
-	@Override public ItemSprite.Glowing glowing() { return new ItemSprite.Glowing(0x44CCFF, 2f); }
+	@Override public ItemSprite.Glowing glowing() { return new ItemSprite.Glowing(0xFFFFFF, 3f); }
 	@Override public String actionName(String action, Hero hero) {
 		return AC_USE.equals(action) ? "TELEPORTAR" : super.actionName(action, hero);
 	}
@@ -46,6 +101,10 @@ public class TeleportRune extends Item {
 	public void execute(final Hero hero, String action) {
 		super.execute(hero, action);
 		if (!AC_USE.equals(action)) return;
+		if (charges <= 0) {
+			GLog.w("A runa está sem cargas.");
+			return;
+		}
 		GameScene.selectCell(new CellSelector.Listener() {
 			@Override
 			public void onSelect(Integer cell) {
@@ -60,6 +119,14 @@ public class TeleportRune extends Item {
 				Dungeon.level.occupyCell(hero);
 				Dungeon.observe();
 				GameScene.updateFog();
+				charges--;
+				if (++used >= 5 && max < LIMIT) {
+					used = 0;
+					max++;
+					charges++;
+					GLog.p("A runa agora guarda " + max + " cargas.");
+				}
+				updateQuickslot();
 				hero.spendAndNext(1f);
 			}
 

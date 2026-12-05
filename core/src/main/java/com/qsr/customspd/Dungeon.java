@@ -328,6 +328,7 @@ public class Dungeon {
 		
 		GamesInProgress.selectedClass.initHero( hero );
 		com.qsr.customspd.james.StartKit.give();
+		com.qsr.customspd.james.Ending.applyCarry();
 	}
 
 	public static boolean isChallenged( int mask ) {
@@ -447,6 +448,7 @@ public class Dungeon {
 		Mob.restoreAllies( level, pos );
 
 		com.qsr.customspd.james.SalvageBench.ensure(level, pos);
+		com.qsr.customspd.james.Priestess.ensure(level, pos);
 
 		Actor.init();
 

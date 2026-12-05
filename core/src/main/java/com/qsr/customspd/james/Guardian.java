@@ -1,0 +1,268 @@
+package com.qsr.customspd.james;
+
+import com.qsr.customspd.Assets;
+import com.qsr.customspd.Dungeon;
+import com.qsr.customspd.actors.Actor;
+import com.qsr.customspd.actors.Char;
+import com.qsr.customspd.actors.hero.Hero;
+import com.qsr.customspd.actors.mobs.Mob;
+import com.qsr.customspd.effects.Lightning;
+import com.qsr.customspd.items.scrolls.ScrollOfTeleportation;
+import com.qsr.customspd.scenes.GameScene;
+import com.qsr.customspd.utils.GLog;
+import com.watabou.noosa.Camera;
+import com.watabou.noosa.audio.Sample;
+import com.watabou.utils.Bundle;
+import com.watabou.utils.PathFinder;
+import com.watabou.utils.Random;
+
+import java.util.ArrayList;
+
+/** Chefe final em três fases. Persegue, cerca, investe, recua e prepara golpes. */
+public class Guardian extends Mob {
+
+	{
+		spriteClass = FixedSprite.GuardianSprite.class;
+		properties.add(Property.BOSS);
+		EXP = 0;
+		state = HUNTING;
+	}
+
+	private int level = 30;
+	private int phase = 1;
+	private int turn = 0;
+	/** casa marcada para o golpe preparado ou para a investida */
+	private int marked = -1;
+	private boolean charging = false;
+	private int retreat = 0;
+
+	@Override public String name() { return "Guardião do Amuleto"; }
+	@Override public String description() { return "O guarda da cidade, tomado pela sombra do amuleto. Quando uma área for marcada, saia dela."; }
+	@Override public int attackSkill(Char target) { return 20 + level; }
+	@Override public int damageRoll() { return Random.NormalIntRange(HT / 60 + level / 2, HT / 40 + level); }
+	@Override public int drRoll() { return super.drRoll() + Random.NormalIntRange(0, level / 3); }
+
+	public static void summon(Hero hero, int near) {
+		Guardian g = new Guardian();
+		g.level = hero.lvl;
+		g.HP = g.HT = Math.max(500, hero.HT * 6);
+		g.defenseSkill = 10 + hero.lvl / 2;
+		int cell = freeCell(near, hero.pos, 4);
+		if (cell < 0) return;
+		g.pos = cell;
+		GameScene.add(g);
+		g.beckon(hero.pos);
+		Fx.vortex(cell, 0x9944CC, 3f);
+		Sample.INSTANCE.play(Assets.Sounds.CHALLENGE);
+		GLog.n("O Guardião surge das sombras!");
+	}
+
+	private static int freeCell(int center, int avoid, int radius) {
+		ArrayList<Integer> cells = new ArrayList<>();
+		for (int i = 0; i < Dungeon.level.length(); i++) {
+			int d = Dungeon.level.distance(i, center);
+			if (d >= 2 && d <= radius && Dungeon.level.passable[i] && Actor.findChar(i) == null
+					&& Dungeon.level.distance(i, avoid) >= 2) cells.add(i);
+		}
+		return cells.isEmpty() ? -1 : Random.element(cells);
+	}
+
+	private boolean heroWithin(int cell, int radius) {
+		return Dungeon.level.distance(Dungeon.hero.pos, cell) <= radius;
+	}
+
+	private void hurtHero(int dmg) {
+		Dungeon.hero.damage(dmg, this);
+		if (!Dungeon.hero.isAlive()) Dungeon.fail(getClass());
+	}
+
+	private int crystals() {
+		int n = 0;
+		for (Mob m : Dungeon.level.mobs) if (m instanceof Crystal) n++;
+		return n;
+	}
+
+	@Override
+	protected boolean act() {
+		if (!isAlive()) return super.act();
+		Hero hero = Dungeon.hero;
+		state = HUNTING;
+		target = hero.pos;
+		turn++;
+
+		if (phase == 1 && HP <= HT * 2 / 3) {
+			phase = 2;
+			for (int i = 0; i < 3; i++) {
+				int cell = freeCell(pos, hero.pos, 5);
+				if (cell < 0) continue;
+				Crystal c = new Crystal();
+				c.pos = cell;
+				c.HP = c.HT = Math.max(30, HT / 20);
+				GameScene.add(c);
+			}
+			GLog.n("Três cristais surgem e curam o Guardião!");
+		} else if (phase == 2 && HP <= HT / 3) {
+			phase = 3;
+			baseSpeed = 1.5f;
+			for (int i = 0; i < 3; i++) {
+				int cell = freeCell(pos, hero.pos, 4);
+				if (cell < 0) continue;
+				ShadowSoldier s = new ShadowSoldier();
+				s.pos = cell;
+				s.power = level;
+				s.HP = s.HT = 40 + level * 2;
+				s.defenseSkill = level / 2;
+				GameScene.add(s);
+				s.beckon(hero.pos);
+			}
+			GLog.n("O Guardião chama soldados sombrios e fica mais rápido!");
+		}
+
+		int healers = crystals();
+		if (healers > 0 && HP < HT) HP = Math.min(HT, HP + healers * Math.max(1, HT / 200));
+
+		if (paralysed > 0) {
+			marked = -1;
+			return super.act();
+		}
+
+		//executa o que foi preparado no turno anterior
+		if (marked >= 0) {
+			if (charging) {
+				int cell = freeCell(marked, hero.pos, 3);
+				if (heroWithin(marked, 0)) {
+					hurtHero(damageRoll() * 3 / 2);
+					GLog.n("A investida acertou em cheio!");
+				}
+				for (int step : PathFinder.NEIGHBOURS8) {
+					if (Dungeon.level.passable[marked + step] && Actor.findChar(marked + step) == null) {
+						cell = marked + step;
+						break;
+					}
+				}
+				if (cell >= 0) ScrollOfTeleportation.appear(this, cell);
+				retreat = 2;
+			} else {
+				Fx.ring(marked, 0xFF3333, 1.5f);
+				Camera.main.shake(4f, 0.3f);
+				if (heroWithin(marked, 1)) hurtHero(damageRoll() * 2);
+				retreat = 1;
+			}
+			marked = -1;
+			spend(TICK);
+			return true;
+		}
+
+		if (turn % 7 == 0) {
+			charging = Dungeon.level.distance(pos, hero.pos) > 2;
+			marked = charging ? hero.pos : pos;
+			if (!charging) marked = hero.pos;
+			Fx.vortex(marked, 0xFF3333, charging ? 0.8f : 1.5f);
+			if (sprite != null) sprite.showStatus(0xFF3333, charging ? "INVESTIDA!" : "GOLPE!");
+			GLog.w(charging ? "O Guardião mira uma investida: saia do lugar!" : "O Guardião prepara um golpe forte: afaste-se!");
+			spend(TICK);
+			return true;
+		}
+
+		if (phase == 3 && turn % 5 == 0) {
+			Fx.ring(pos, 0x9944CC, 4f);
+			if (heroWithin(pos, 4)) {
+				if (sprite != null) sprite.parent.addToFront(new Lightning(pos, hero.pos, null));
+				hurtHero(damageRoll() / 2);
+			}
+			spend(TICK);
+			return true;
+		}
+
+		if (retreat > 0) {
+			retreat--;
+			int old = pos;
+			if (getFurther(hero.pos)) {
+				spend(1 / speed());
+				return moveSprite(old, pos);
+			}
+		}
+
+		//cerca o herói: às vezes muda de lado em vez de ficar parado
+		if (Dungeon.level.adjacent(pos, hero.pos) && Random.Int(4) == 0) {
+			ArrayList<Integer> sides = new ArrayList<>();
+			for (int step : PathFinder.NEIGHBOURS8) {
+				int c = pos + step;
+				if (Dungeon.level.adjacent(c, hero.pos) && Dungeon.level.passable[c] && Actor.findChar(c) == null) sides.add(c);
+			}
+			if (!sides.isEmpty()) {
+				int old = pos;
+				move(Random.element(sides));
+				spend(1 / speed());
+				return moveSprite(old, pos);
+			}
+		}
+
+		return super.act();
+	}
+
+	@Override
+	public void die(Object cause) {
+		super.die(cause);
+		for (Mob m : Dungeon.level.mobs.toArray(new Mob[0])) {
+			if (m instanceof Crystal || m instanceof ShadowSoldier) m.die(null);
+		}
+		Ending.state(Dungeon.hero).defeated = true;
+		GLog.p("O Guardião caiu. Fale com a Sacerdotisa.");
+	}
+
+	@Override
+	public void storeInBundle(Bundle b) {
+		super.storeInBundle(b);
+		b.put("level", level);
+		b.put("phase", phase);
+		b.put("turn", turn);
+		b.put("marked", marked);
+		b.put("charging", charging);
+	}
+
+	@Override
+	public void restoreFromBundle(Bundle b) {
+		super.restoreFromBundle(b);
+		level = b.getInt("level");
+		phase = b.getInt("phase");
+		turn = b.getInt("turn");
+		marked = b.getInt("marked");
+		charging = b.getBoolean("charging");
+		if (phase == 3) baseSpeed = 1.5f;
+		defenseSkill = 10 + level / 2;
+	}
+
+	public static class Crystal extends Mob {
+		{
+			spriteClass = FixedSprite.CrystalSprite.class;
+			properties.add(Property.IMMOVABLE);
+			EXP = 0;
+			state = PASSIVE;
+		}
+		@Override public String name() { return "Cristal Sombrio"; }
+		@Override public String description() { return "Cura o Guardião enquanto existir."; }
+		@Override protected boolean act() { spend(TICK); return true; }
+		@Override public void beckon(int cell) {}
+	}
+
+	public static class ShadowSoldier extends Mob {
+		int power = 20;
+		{
+			spriteClass = FixedSprite.GuardianSprite.class;
+			EXP = 0;
+			state = HUNTING;
+		}
+		@Override public String name() { return "Soldado Sombrio"; }
+		@Override public String description() { return "Uma sombra a serviço do Guardião."; }
+		@Override public com.qsr.customspd.sprites.CharSprite sprite() {
+			com.qsr.customspd.sprites.CharSprite s = super.sprite();
+			s.scale.set(1f);
+			return s;
+		}
+		@Override public int attackSkill(Char target) { return 15 + power; }
+		@Override public int damageRoll() { return Random.NormalIntRange(power / 3 + 2, power / 2 + 8); }
+		@Override public void storeInBundle(Bundle b) { super.storeInBundle(b); b.put("power", power); }
+		@Override public void restoreFromBundle(Bundle b) { super.restoreFromBundle(b); power = b.getInt("power"); defenseSkill = power / 2; }
+	}
+}

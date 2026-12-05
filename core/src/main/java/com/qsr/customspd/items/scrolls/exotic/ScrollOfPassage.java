@@ -42,7 +42,8 @@ public class ScrollOfPassage extends ExoticScroll {
 		identify();
 		readAnimation();
 		
-		if (!Dungeon.interfloorTeleportAllowed()) {
+		//o amuleto não bloqueia este pergaminho
+		if (Dungeon.level.locked) {
 			
 			GLog.w( Messages.get(ScrollOfTeleportation.class, "no_tele") );
 			return;

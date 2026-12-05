@@ -60,6 +60,10 @@ public class RingOfEnergy extends Ring {
 			bonus *= 1f + (0.2f * ((Hero) target).pointsInTalent(Talent.LIGHT_CLOAK)/3f);
 		}
 
+		bonus *= com.qsr.customspd.james.Ending.recharge(target);
+
+		bonus *= com.qsr.customspd.james.Ending.recharge(target);
+
 		return bonus;
 	}
 

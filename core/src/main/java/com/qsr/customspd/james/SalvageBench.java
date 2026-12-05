@@ -77,6 +77,8 @@ public class SalvageBench extends NPC {
 	}
 
 	private static boolean canSalvage( Item item ) {
+		//qualquer armadura, até as especiais, menos a vestida e a evoluída ao máximo
+		if (item instanceof Armor) return !item.isEquipped(Dungeon.hero) && item.evolution < Evolution.MAX;
 		return (item instanceof Weapon || item instanceof Armor || item instanceof Wand || item instanceof Ring)
 				&& !item.unique && !item.isEquipped(Dungeon.hero);
 	}

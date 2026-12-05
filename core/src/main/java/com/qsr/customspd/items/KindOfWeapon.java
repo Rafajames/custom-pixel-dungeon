@@ -214,7 +214,11 @@ abstract public class KindOfWeapon extends EquipableItem {
 	}
 
 	public int min(){
-		return min(buffedLvl());
+		int min = min(buffedLvl());
+		if (this instanceof com.qsr.customspd.items.weapon.Weapon && ((com.qsr.customspd.items.weapon.Weapon) this).sharpened) {
+			min = Math.max(min, (max() + 1) / 2);
+		}
+		return min;
 	}
 
 	public int max(){

@@ -89,7 +89,7 @@ public class RingOfWealth extends Ring {
 	}
 	
 	public static float dropChanceMultiplier( Char target ){
-		return (float)Math.pow(1.20, getBuffedBonus(target, Wealth.class));
+		return (float)Math.pow(1.20, getBuffedBonus(target, Wealth.class)) * com.qsr.customspd.james.Ending.fortune(target);
 	}
 	
 	public static ArrayList<Item> tryForBonusDrop(Char target, int tries ){

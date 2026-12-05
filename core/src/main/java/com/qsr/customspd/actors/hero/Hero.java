@@ -249,6 +249,8 @@ public class Hero extends Char {
 			HT += buff(ElixirOfMight.HTBoost.class).boost();
 		}
 		
+		HT = Math.round(com.qsr.customspd.james.Ending.vigor(this) * HT);
+
 		if (boostHP){
 			HP += Math.max(HT - curHT, 0);
 		}
@@ -1817,6 +1819,7 @@ public class Hero extends Char {
 	
 	public void earnExp( int exp, Class source ) {
 		if (com.qsr.customspd.james.Cheats.tripleXp() && source != AscensionChallenge.class) exp *= 3;
+		exp = Math.round(exp * com.qsr.customspd.james.Ending.wisdom(this));
 
 		//xp granted by ascension challenge is only for on-exp gain effects
 		if (source != AscensionChallenge.class) {
