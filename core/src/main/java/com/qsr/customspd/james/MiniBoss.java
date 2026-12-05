@@ -18,7 +18,7 @@ public class MiniBoss extends Buff {
 
 	{ revivePersists = true; }
 
-	@Override public int icon() { return BuffIndicator.CORRUPT; }
+	@Override public kotlin.Pair<com.qsr.customspd.assets.Asset, com.qsr.customspd.assets.Asset> icon() { return BuffIndicator.CORRUPT; }
 	@Override public String toString() { return "Mini-chefe"; }
 	@Override public String name() { return "Mini-chefe"; }
 	@Override public String desc() { return "Muito mais resistente e forte. Deixa um item raro ao morrer."; }
