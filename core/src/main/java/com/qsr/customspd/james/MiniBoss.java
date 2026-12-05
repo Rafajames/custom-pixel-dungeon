@@ -65,6 +65,7 @@ public class MiniBoss extends Buff {
 	}
 
 	public static void loot(Mob mob) {
+		if (Dungeon.depth <= 5) Ending.state(Dungeon.hero).miniBosses |= Ending.FIRST_BOSS_DEAD;
 		Generator.Category[] kinds = {Generator.Category.WEAPON, Generator.Category.ARMOR,
 				Generator.Category.RING, Generator.Category.WAND};
 		Item item = Generator.randomUsingDefaults(Random.element(kinds));

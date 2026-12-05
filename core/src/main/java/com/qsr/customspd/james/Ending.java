@@ -39,6 +39,8 @@ public class Ending {
 		public int bonuses = 0;
 		/** regiões cujo mini-chefe já apareceu */
 		public int miniBosses = 0;
+		/** missões da aldeia aceitas e concluídas */
+		public int questsTaken = 0, questsDone = 0;
 
 		@Override public boolean act() { spend(TICK); return true; }
 
@@ -50,6 +52,8 @@ public class Ending {
 			b.put("timeline", timeline);
 			b.put("bonuses", bonuses);
 			b.put("miniBosses", miniBosses);
+			b.put("questsTaken", questsTaken);
+			b.put("questsDone", questsDone);
 		}
 
 		@Override
@@ -60,8 +64,13 @@ public class Ending {
 			timeline = b.getInt("timeline");
 			bonuses = b.getInt("bonuses");
 			miniBosses = b.getInt("miniBosses");
+			questsTaken = b.getInt("questsTaken");
+			questsDone = b.getInt("questsDone");
 		}
 	}
+
+	/** bit em miniBosses: o mini-chefe da primeira região morreu */
+	static final int FIRST_BOSS_DEAD = 1 << 8;
 
 	public static State state(Hero hero) {
 		return Buff.affect(hero, State.class);

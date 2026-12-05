@@ -20,7 +20,7 @@ import com.watabou.utils.PathFinder;
 public class Priestess extends NPC {
 
 	{
-		spriteClass = FixedSprite.PriestessSprite.class;
+		spriteClass = VillagerSprite.Priestess.class;
 		properties.add(Property.IMMOVABLE);
 	}
 
@@ -37,8 +37,15 @@ public class Priestess extends NPC {
 		for (Mob mob : level.mobs) {
 			if (mob instanceof Priestess) return;
 		}
-		int start = level.getTransition(null).cell();
 		int w = level.width();
+		int temple = 12 + 27 * w;
+		if (temple < level.length() && temple != heroPos && open(level, temple)) {
+			Priestess p = new Priestess();
+			p.pos = temple;
+			level.mobs.add(p);
+			return;
+		}
+		int start = level.getTransition(null).cell();
 		for (int r = 3; r < 12; r++) {
 			for (int dy = -r; dy <= r; dy++) {
 				for (int dx = -r; dx <= r; dx++) {

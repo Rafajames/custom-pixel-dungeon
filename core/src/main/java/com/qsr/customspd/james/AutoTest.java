@@ -208,6 +208,15 @@ public class AutoTest {
 			}
 			log((found ? "OK" : "FALHA") + " perigo " + hazard.getSimpleName() + " " + name);
 		}
+		if ("Town".equals(name)) {
+			int people = 0;
+			boolean temple = false;
+			for (Mob m : Dungeon.level.mobs) {
+				if (m instanceof Villager) people++;
+				if (m instanceof Priestess) temple = m.pos == 12 + 27 * Dungeon.level.width();
+			}
+			log((people == 13 && temple ? "OK" : "FALHA") + " aldeia moradores=" + people + " templo=" + temple);
+		}
 		log("OK andar " + name + " " + Dungeon.level.getClass().getSimpleName()
 				+ " inimigos=" + Dungeon.level.mobs.size() + mobs);
 		if (index == floors.size() - 1) {
@@ -221,6 +230,7 @@ public class AutoTest {
 			quatro();
 			seis();
 			aldeia();
+			missoes();
 		}
 		next();
 	}
@@ -498,6 +508,24 @@ public class AutoTest {
 			log((ok ? "OK" : "FALHA") + " aldeia com mod de mapa");
 		} catch (Throwable e) {
 			log("FALHA aldeia: " + e);
+		}
+	}
+
+	private static void missoes() {
+		try {
+			Hero hero = Dungeon.hero;
+			Ending.State s = Ending.state(hero);
+			new Fragments().quantity(10).collect();
+			new com.qsr.customspd.items.food.MysteryMeat().quantity(3).collect();
+			s.miniBosses |= Ending.FIRST_BOSS_DEAD;
+			boolean ok = true;
+			for (int q = 1; q <= 3; q++) {
+				ok &= Villager.ready(hero, s, q);
+				Villager.complete(hero, s, q);
+			}
+			log((ok && !Villager.ready(hero, s, 2) ? "OK" : "FALHA") + " missoes");
+		} catch (Throwable e) {
+			log("FALHA missoes: " + e);
 		}
 	}
 
