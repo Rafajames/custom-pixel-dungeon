@@ -10,3 +10,4 @@
 - Região 1 (natureza e esgotos): cenários do Onyx's Pixel Dungeon (GPL-3.0), alguns recoloridos.
 - Região 2 (prisão e terror): cenários do Onyx's Pixel Dungeon (GPL-3.0), alguns recoloridos.
 - Região 3 (cavernas e gelo): cenários do Onyx's Pixel Dungeon (GPL-3.0), alguns recoloridos.
+- Região 4 (cidade e torre): cenários do Onyx's Pixel Dungeon (GPL-3.0), alguns recoloridos.

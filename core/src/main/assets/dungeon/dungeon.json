@@ -359,7 +359,7 @@
     "17": {
       "depth": 17,
       "type": "regular",
-      "layout": "CityLevel",
+      "layout": "AbyssCityLevel",
       "entrances": [
         "16"
       ],
@@ -379,7 +379,7 @@
     "18": {
       "depth": 18,
       "type": "regular",
-      "layout": "CityLevel",
+      "layout": "GoldenCityLevel",
       "entrances": [
         "17"
       ],
@@ -401,7 +401,7 @@
     "19": {
       "depth": 19,
       "type": "regular",
-      "layout": "CityLevel",
+      "layout": "GoblinGrottoLevel",
       "entrances": [
         "18"
       ],
@@ -427,7 +427,7 @@
       "type": "regular",
       "layout": "CityBossLevel",
       "entrances": [
-        "19f"
+        "19u"
       ],
       "exits": [
         "21"
@@ -988,7 +988,7 @@
     "19a": {
       "depth": 19,
       "type": "regular",
-      "layout": "CityLevel",
+      "layout": "SoulDesertLevel",
       "entrances": [
         "19"
       ],
@@ -1011,7 +1011,7 @@
     "19b": {
       "depth": 19,
       "type": "regular",
-      "layout": "CityLevel",
+      "layout": "StoneTempleLevel",
       "entrances": [
         "19a"
       ],
@@ -1108,7 +1108,7 @@
         "19e"
       ],
       "exits": [
-        "20"
+        "19g"
       ],
       "passage": "16",
       "bestiary": [
@@ -1121,7 +1121,7 @@
         "masterwarlock",
         "pukhrajguard"
       ],
-      "chasm": "20"
+      "chasm": "19g"
     },
     "24a": {
       "depth": 24,
@@ -2343,6 +2343,351 @@
         "tarantula"
       ],
       "chasm": "15"
+    },
+    "19g": {
+      "depth": 19,
+      "type": "regular",
+      "layout": "AncientTempleLevel",
+      "entrances": [
+        "19f"
+      ],
+      "exits": [
+        "19h"
+      ],
+      "passage": "16",
+      "bestiary": [
+        "Monk",
+        "Golem",
+        "Golem",
+        "Golem",
+        "armordwarf",
+        "armordwarf2",
+        "taur",
+        "olddwarf"
+      ],
+      "chasm": "19h"
+    },
+    "19h": {
+      "depth": 19,
+      "type": "regular",
+      "layout": "TreasureVaultLevel",
+      "entrances": [
+        "19g"
+      ],
+      "exits": [
+        "19i"
+      ],
+      "passage": "16",
+      "bestiary": [
+        "Monk",
+        "Golem",
+        "Golem",
+        "Golem",
+        "olddwarf",
+        "multielemental",
+        "masterwarlock",
+        "pukhrajguard"
+      ],
+      "chasm": "19i"
+    },
+    "19i": {
+      "depth": 19,
+      "type": "regular",
+      "layout": "GuildLevel",
+      "entrances": [
+        "19h"
+      ],
+      "exits": [
+        "19j"
+      ],
+      "passage": "16",
+      "bestiary": [
+        "Monk",
+        "Golem",
+        "Golem",
+        "Golem",
+        "pukhrajguard",
+        "armordwarf",
+        "armordwarf2",
+        "taur"
+      ],
+      "chasm": "19j"
+    },
+    "19j": {
+      "depth": 19,
+      "type": "regular",
+      "layout": "VillageLevel",
+      "entrances": [
+        "19i"
+      ],
+      "exits": [
+        "19k"
+      ],
+      "passage": "16",
+      "bestiary": [
+        "Monk",
+        "Golem",
+        "Golem",
+        "Golem",
+        "taur",
+        "olddwarf",
+        "multielemental",
+        "masterwarlock"
+      ],
+      "chasm": "19k"
+    },
+    "19k": {
+      "depth": 19,
+      "type": "regular",
+      "layout": "HavenLevel",
+      "entrances": [
+        "19j"
+      ],
+      "exits": [
+        "19l"
+      ],
+      "passage": "16",
+      "bestiary": [
+        "Monk",
+        "Golem",
+        "Golem",
+        "Golem",
+        "masterwarlock",
+        "pukhrajguard",
+        "armordwarf",
+        "armordwarf2"
+      ],
+      "chasm": "19l"
+    },
+    "19l": {
+      "depth": 19,
+      "type": "regular",
+      "layout": "SanctumLevel",
+      "entrances": [
+        "19k"
+      ],
+      "exits": [
+        "19m"
+      ],
+      "passage": "16",
+      "bestiary": [
+        "Monk",
+        "Golem",
+        "Golem",
+        "Golem",
+        "armordwarf2",
+        "taur",
+        "olddwarf",
+        "multielemental"
+      ],
+      "chasm": "19m"
+    },
+    "19m": {
+      "depth": 19,
+      "type": "regular",
+      "layout": "ArenaLevel",
+      "entrances": [
+        "19l"
+      ],
+      "exits": [
+        "19n"
+      ],
+      "passage": "16",
+      "bestiary": [
+        "Monk",
+        "Golem",
+        "Golem",
+        "Golem",
+        "multielemental",
+        "masterwarlock",
+        "pukhrajguard",
+        "armordwarf"
+      ],
+      "chasm": "19n"
+    },
+    "19n": {
+      "depth": 19,
+      "type": "regular",
+      "layout": "FestivalLevel",
+      "entrances": [
+        "19m"
+      ],
+      "exits": [
+        "19o"
+      ],
+      "passage": "16",
+      "bestiary": [
+        "Monk",
+        "Golem",
+        "Golem",
+        "Golem",
+        "armordwarf",
+        "armordwarf2",
+        "taur",
+        "olddwarf"
+      ],
+      "chasm": "19o"
+    },
+    "19o": {
+      "depth": 19,
+      "type": "regular",
+      "layout": "MageTowerLevel",
+      "entrances": [
+        "19n"
+      ],
+      "exits": [
+        "19p"
+      ],
+      "passage": "16",
+      "bestiary": [
+        "Monk",
+        "Golem",
+        "Golem",
+        "Golem",
+        "olddwarf",
+        "multielemental",
+        "masterwarlock",
+        "pukhrajguard"
+      ],
+      "chasm": "19p"
+    },
+    "19p": {
+      "depth": 19,
+      "type": "regular",
+      "layout": "SapphireCityLevel",
+      "entrances": [
+        "19o"
+      ],
+      "exits": [
+        "19q"
+      ],
+      "passage": "16",
+      "bestiary": [
+        "Monk",
+        "Golem",
+        "Golem",
+        "Golem",
+        "pukhrajguard",
+        "armordwarf",
+        "armordwarf2",
+        "taur"
+      ],
+      "chasm": "19q"
+    },
+    "19q": {
+      "depth": 19,
+      "type": "regular",
+      "layout": "JadeCityLevel",
+      "entrances": [
+        "19p"
+      ],
+      "exits": [
+        "19r"
+      ],
+      "passage": "16",
+      "bestiary": [
+        "Monk",
+        "Golem",
+        "Golem",
+        "Golem",
+        "taur",
+        "olddwarf",
+        "multielemental",
+        "masterwarlock"
+      ],
+      "chasm": "19r"
+    },
+    "19r": {
+      "depth": 19,
+      "type": "regular",
+      "layout": "AmberCityLevel",
+      "entrances": [
+        "19q"
+      ],
+      "exits": [
+        "19s"
+      ],
+      "passage": "16",
+      "bestiary": [
+        "Monk",
+        "Golem",
+        "Golem",
+        "Golem",
+        "masterwarlock",
+        "pukhrajguard",
+        "armordwarf",
+        "armordwarf2"
+      ],
+      "chasm": "19s"
+    },
+    "19s": {
+      "depth": 19,
+      "type": "regular",
+      "layout": "VioletTowerLevel",
+      "entrances": [
+        "19r"
+      ],
+      "exits": [
+        "19t"
+      ],
+      "passage": "16",
+      "bestiary": [
+        "Monk",
+        "Golem",
+        "Golem",
+        "Golem",
+        "armordwarf2",
+        "taur",
+        "olddwarf",
+        "multielemental"
+      ],
+      "chasm": "19t"
+    },
+    "19t": {
+      "depth": 19,
+      "type": "regular",
+      "layout": "IronGatesLevel",
+      "entrances": [
+        "19s"
+      ],
+      "exits": [
+        "19u"
+      ],
+      "passage": "16",
+      "bestiary": [
+        "Monk",
+        "Golem",
+        "Golem",
+        "Golem",
+        "multielemental",
+        "masterwarlock",
+        "pukhrajguard",
+        "armordwarf"
+      ],
+      "chasm": "19u"
+    },
+    "19u": {
+      "depth": 19,
+      "type": "regular",
+      "layout": "CrimsonCityLevel",
+      "entrances": [
+        "19t"
+      ],
+      "exits": [
+        "20"
+      ],
+      "passage": "16",
+      "bestiary": [
+        "Monk",
+        "Golem",
+        "Golem",
+        "Golem",
+        "armordwarf",
+        "armordwarf2",
+        "taur",
+        "olddwarf"
+      ],
+      "chasm": "20"
     }
   },
   "rat_king_level": "5",
@@ -2538,6 +2883,26 @@
         "14t",
         "14u"
       ]
+    },
+    {
+      "quantity": 2,
+      "levels": [
+        "19g",
+        "19h",
+        "19i",
+        "19j",
+        "19k",
+        "19l",
+        "19m",
+        "19n",
+        "19o",
+        "19p",
+        "19q",
+        "19r",
+        "19s",
+        "19t",
+        "19u"
+      ]
     }
   ],
   "sou_distribution": [
@@ -2702,6 +3067,26 @@
         "14t",
         "14u"
       ]
+    },
+    {
+      "quantity": 3,
+      "levels": [
+        "19g",
+        "19h",
+        "19i",
+        "19j",
+        "19k",
+        "19l",
+        "19m",
+        "19n",
+        "19o",
+        "19p",
+        "19q",
+        "19r",
+        "19s",
+        "19t",
+        "19u"
+      ]
     }
   ],
   "as_distribution": [
@@ -2865,6 +3250,26 @@
         "14s",
         "14t",
         "14u"
+      ]
+    },
+    {
+      "quantity": 2,
+      "levels": [
+        "19g",
+        "19h",
+        "19i",
+        "19j",
+        "19k",
+        "19l",
+        "19m",
+        "19n",
+        "19o",
+        "19p",
+        "19q",
+        "19r",
+        "19s",
+        "19t",
+        "19u"
       ]
     }
   ]
