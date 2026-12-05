@@ -1266,7 +1266,7 @@
     "24g": {
       "depth": 24,
       "type": "regular",
-      "layout": "LabsLevel",
+      "layout": "HabitationLevel",
       "entrances": [
         "24f"
       ],
@@ -1287,7 +1287,7 @@
     "24h": {
       "depth": 24,
       "type": "regular",
-      "layout": "LabsLevel",
+      "layout": "MaintenanceLevel",
       "entrances": [
         "24g"
       ],
@@ -1309,7 +1309,7 @@
     "24i": {
       "depth": 24,
       "type": "regular",
-      "layout": "LabsLevel",
+      "layout": "EngineeringLevel",
       "entrances": [
         "24h"
       ],
@@ -1333,7 +1333,7 @@
     "24j": {
       "depth": 24,
       "type": "regular",
-      "layout": "LabsLevel",
+      "layout": "ContainmentLevel",
       "entrances": [
         "24i"
       ],
@@ -1357,12 +1357,12 @@
     "24k": {
       "depth": 24,
       "type": "regular",
-      "layout": "LabsLevel",
+      "layout": "SecurityBlockLevel",
       "entrances": [
         "24j"
       ],
       "exits": [
-        "24l"
+        "24u"
       ],
       "passage": "21",
       "bestiary": [
@@ -1375,7 +1375,7 @@
         "medic",
         "medic"
       ],
-      "chasm": "24l",
+      "chasm": "24u",
       "spawner_cooldown": 40
     },
     "4g": {
@@ -2694,7 +2694,7 @@
       "type": "regular",
       "layout": "BrickRuinsLevel",
       "entrances": [
-        "24k"
+        "24v"
       ],
       "exits": [
         "24m"
@@ -2903,6 +2903,54 @@
         "fdragon"
       ],
       "chasm": "25",
+      "spawner_cooldown": 40
+    },
+    "24u": {
+      "depth": 24,
+      "type": "regular",
+      "layout": "HolodeckLevel",
+      "entrances": [
+        "24k"
+      ],
+      "exits": [
+        "24v"
+      ],
+      "passage": "21",
+      "bestiary": [
+        "soldier",
+        "researcher",
+        "researcher",
+        "suppression",
+        "suppression",
+        "tank",
+        "medic",
+        "medic"
+      ],
+      "chasm": "24v",
+      "spawner_cooldown": 40
+    },
+    "24v": {
+      "depth": 24,
+      "type": "regular",
+      "layout": "AlienPlanetLevel",
+      "entrances": [
+        "24u"
+      ],
+      "exits": [
+        "24l"
+      ],
+      "passage": "21",
+      "bestiary": [
+        "soldier",
+        "researcher",
+        "researcher",
+        "suppression",
+        "suppression",
+        "tank",
+        "medic",
+        "medic"
+      ],
+      "chasm": "24l",
       "spawner_cooldown": 40
     }
   },
@@ -3133,6 +3181,13 @@
         "24s",
         "24t"
       ]
+    },
+    {
+      "quantity": 1,
+      "levels": [
+        "24u",
+        "24v"
+      ]
     }
   ],
   "sou_distribution": [
@@ -3331,6 +3386,13 @@
         "24s",
         "24t"
       ]
+    },
+    {
+      "quantity": 1,
+      "levels": [
+        "24u",
+        "24v"
+      ]
     }
   ],
   "as_distribution": [
@@ -3528,6 +3590,13 @@
         "24r",
         "24s",
         "24t"
+      ]
+    },
+    {
+      "quantity": 1,
+      "levels": [
+        "24u",
+        "24v"
       ]
     }
   ]
