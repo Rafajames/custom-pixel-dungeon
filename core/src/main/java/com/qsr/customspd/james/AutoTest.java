@@ -372,9 +372,7 @@ public class AutoTest {
 			com.qsr.customspd.actors.mobs.Mob foe = new Guardian.ShadowSoldier();
 			foe.pos = hero.pos + 1;
 			foe.HP = foe.HT = 10000;
-			com.qsr.customspd.actors.Actor.add(foe);
-			Dungeon.level.mobs.add(foe);
-			foe.sprite();
+			GameScene.add(foe);
 			for (int i = 0; i < 60; i++) {
 				new FrostArmor().proc(foe, hero, 10);
 				new VampireArmor().proc(foe, hero, 10);
