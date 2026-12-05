@@ -471,7 +471,7 @@
     "22": {
       "depth": 22,
       "type": "regular",
-      "layout": "HallsLevel",
+      "layout": "AbyssLevel",
       "entrances": [
         "21"
       ],
@@ -489,7 +489,7 @@
     "23": {
       "depth": 23,
       "type": "regular",
-      "layout": "HallsLevel",
+      "layout": "AbyssHallsLevel",
       "entrances": [
         "22"
       ],
@@ -509,7 +509,7 @@
     "24": {
       "depth": 24,
       "type": "regular",
-      "layout": "HallsLevel",
+      "layout": "TrueVoidLevel",
       "entrances": [
         "23"
       ],
@@ -533,7 +533,7 @@
       "type": "regular",
       "layout": "HallsBossLevel",
       "entrances": [
-        "24k"
+        "24t"
       ],
       "exits": [
         "26"
@@ -1126,7 +1126,7 @@
     "24a": {
       "depth": 24,
       "type": "regular",
-      "layout": "HallsLevel",
+      "layout": "InfernoLevel",
       "entrances": [
         "24"
       ],
@@ -1150,7 +1150,7 @@
     "24b": {
       "depth": 24,
       "type": "regular",
-      "layout": "HallsLevel",
+      "layout": "FortressLevel",
       "entrances": [
         "24a"
       ],
@@ -1362,7 +1362,7 @@
         "24j"
       ],
       "exits": [
-        "25"
+        "24l"
       ],
       "passage": "21",
       "bestiary": [
@@ -1375,7 +1375,7 @@
         "medic",
         "medic"
       ],
-      "chasm": "25",
+      "chasm": "24l",
       "spawner_cooldown": 40
     },
     "4g": {
@@ -2688,6 +2688,222 @@
         "olddwarf"
       ],
       "chasm": "20"
+    },
+    "24l": {
+      "depth": 24,
+      "type": "regular",
+      "layout": "BrickRuinsLevel",
+      "entrances": [
+        "24k"
+      ],
+      "exits": [
+        "24m"
+      ],
+      "passage": "21",
+      "bestiary": [
+        "Eye",
+        "Scorpio",
+        "Scorpio",
+        "Scorpio",
+        "unknown",
+        "whiteeye",
+        "tentacle",
+        "darkmimic"
+      ],
+      "chasm": "24m",
+      "spawner_cooldown": 40
+    },
+    "24m": {
+      "depth": 24,
+      "type": "regular",
+      "layout": "FrostHallsLevel",
+      "entrances": [
+        "24l"
+      ],
+      "exits": [
+        "24n"
+      ],
+      "passage": "21",
+      "bestiary": [
+        "Eye",
+        "Scorpio",
+        "Scorpio",
+        "Scorpio",
+        "tentacle",
+        "darkmimic",
+        "fdragon",
+        "unknown"
+      ],
+      "chasm": "24n",
+      "spawner_cooldown": 40
+    },
+    "24n": {
+      "depth": 24,
+      "type": "regular",
+      "layout": "ToxicHallsLevel",
+      "entrances": [
+        "24m"
+      ],
+      "exits": [
+        "24o"
+      ],
+      "passage": "21",
+      "bestiary": [
+        "Eye",
+        "Scorpio",
+        "Scorpio",
+        "Scorpio",
+        "fdragon",
+        "unknown",
+        "whiteeye",
+        "tentacle"
+      ],
+      "chasm": "24o",
+      "spawner_cooldown": 40
+    },
+    "24o": {
+      "depth": 24,
+      "type": "regular",
+      "layout": "GoldenHallsLevel",
+      "entrances": [
+        "24n"
+      ],
+      "exits": [
+        "24p"
+      ],
+      "passage": "21",
+      "bestiary": [
+        "Eye",
+        "Scorpio",
+        "Scorpio",
+        "Scorpio",
+        "whiteeye",
+        "tentacle",
+        "darkmimic",
+        "fdragon"
+      ],
+      "chasm": "24p",
+      "spawner_cooldown": 40
+    },
+    "24p": {
+      "depth": 24,
+      "type": "regular",
+      "layout": "VioletHallsLevel",
+      "entrances": [
+        "24o"
+      ],
+      "exits": [
+        "24q"
+      ],
+      "passage": "21",
+      "bestiary": [
+        "Eye",
+        "Scorpio",
+        "Scorpio",
+        "Scorpio",
+        "darkmimic",
+        "fdragon",
+        "unknown",
+        "whiteeye"
+      ],
+      "chasm": "24q",
+      "spawner_cooldown": 40
+    },
+    "24q": {
+      "depth": 24,
+      "type": "regular",
+      "layout": "BloodHallsLevel",
+      "entrances": [
+        "24p"
+      ],
+      "exits": [
+        "24r"
+      ],
+      "passage": "21",
+      "bestiary": [
+        "Eye",
+        "Scorpio",
+        "Scorpio",
+        "Scorpio",
+        "unknown",
+        "whiteeye",
+        "tentacle",
+        "darkmimic"
+      ],
+      "chasm": "24r",
+      "spawner_cooldown": 40
+    },
+    "24r": {
+      "depth": 24,
+      "type": "regular",
+      "layout": "BlueAbyssLevel",
+      "entrances": [
+        "24q"
+      ],
+      "exits": [
+        "24s"
+      ],
+      "passage": "21",
+      "bestiary": [
+        "Eye",
+        "Scorpio",
+        "Scorpio",
+        "Scorpio",
+        "tentacle",
+        "darkmimic",
+        "fdragon",
+        "unknown"
+      ],
+      "chasm": "24s",
+      "spawner_cooldown": 40
+    },
+    "24s": {
+      "depth": 24,
+      "type": "regular",
+      "layout": "CrimsonAbyssLevel",
+      "entrances": [
+        "24r"
+      ],
+      "exits": [
+        "24t"
+      ],
+      "passage": "21",
+      "bestiary": [
+        "Eye",
+        "Scorpio",
+        "Scorpio",
+        "Scorpio",
+        "fdragon",
+        "unknown",
+        "whiteeye",
+        "tentacle"
+      ],
+      "chasm": "24t",
+      "spawner_cooldown": 40
+    },
+    "24t": {
+      "depth": 24,
+      "type": "regular",
+      "layout": "EmeraldAbyssLevel",
+      "entrances": [
+        "24s"
+      ],
+      "exits": [
+        "25"
+      ],
+      "passage": "21",
+      "bestiary": [
+        "Eye",
+        "Scorpio",
+        "Scorpio",
+        "Scorpio",
+        "whiteeye",
+        "tentacle",
+        "darkmimic",
+        "fdragon"
+      ],
+      "chasm": "25",
+      "spawner_cooldown": 40
     }
   },
   "rat_king_level": "5",
@@ -2903,6 +3119,20 @@
         "19t",
         "19u"
       ]
+    },
+    {
+      "quantity": 2,
+      "levels": [
+        "24l",
+        "24m",
+        "24n",
+        "24o",
+        "24p",
+        "24q",
+        "24r",
+        "24s",
+        "24t"
+      ]
     }
   ],
   "sou_distribution": [
@@ -3087,6 +3317,20 @@
         "19t",
         "19u"
       ]
+    },
+    {
+      "quantity": 3,
+      "levels": [
+        "24l",
+        "24m",
+        "24n",
+        "24o",
+        "24p",
+        "24q",
+        "24r",
+        "24s",
+        "24t"
+      ]
     }
   ],
   "as_distribution": [
@@ -3270,6 +3514,20 @@
         "19s",
         "19t",
         "19u"
+      ]
+    },
+    {
+      "quantity": 2,
+      "levels": [
+        "24l",
+        "24m",
+        "24n",
+        "24o",
+        "24p",
+        "24q",
+        "24r",
+        "24s",
+        "24t"
       ]
     }
   ]
