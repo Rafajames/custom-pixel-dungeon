@@ -118,3 +118,4 @@ Base: `ccr-315be71a-4dd36l` (contém `stage`, `apk` e `teste-andares`). Formato 
 - Primeiros testes automatizados (JUnit 4.13.2) em `core/src/test`: 5 testes do descompactador de mods.
 - CI (`.github/workflows/apk.yml`) agora roda `core:test`, gera o APK como artefato (o .jar do Desktop foi retirado: o foco é só o celular). A publicação no release `latest` continua acontecendo só na branch `apk`.
 - 05/12: 136 andares; inimigos por tema, força crescente dentro de cada região (vida até +50%, dano até +25%) e nomes dos cenários em português.
+- 05/12: personagem não some mais com a Armadura Ancestral quando um mod de aparência não tem esse desenho.

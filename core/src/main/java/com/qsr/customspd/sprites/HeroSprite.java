@@ -85,7 +85,7 @@ public class HeroSprite extends CharSprite {
 
 		TextureFilm film = com.qsr.customspd.james.HD.is( Dungeon.hero.heroClass )
 				? com.qsr.customspd.james.HD.film( Dungeon.hero.heroClass, Dungeon.hero.tier() )
-				: new TextureFilm( tiers(), Dungeon.hero.tier(), frameWidth, frameHeight );
+				: new TextureFilm( tiers(), drawnTier( Dungeon.hero.heroClass, Dungeon.hero.tier() ), frameWidth, frameHeight );
 		
 		idle = new Animation( 1, true );
 		idle.frames( film, 0, 0, 0, 1, 0, 0, 1, 1 );
@@ -179,6 +179,23 @@ public class HeroSprite extends CharSprite {
 		run.delay = 1f / speed / RUN_FRAMERATE;
 	}
 	
+	/** Mods de aparência antigos não desenham todas as armaduras: usa a linha anterior que exista. */
+	private static int drawnTier( HeroClass cl, int tier ) {
+		SmartTexture sheet = TextureCache.get( cl.spritesheet() );
+		List<Integer> size = SpriteSizeConfig.getSizes(cl.asset());
+		while (tier > 0 && isBlank( sheet, tier * size.get(1), size.get(0), size.get(1) )) tier--;
+		return tier;
+	}
+
+	private static boolean isBlank( SmartTexture sheet, int top, int width, int height ) {
+		for (int y = top; y < top + height && y < sheet.height; y++) {
+			for (int x = 0; x < width; x++) {
+				if ((sheet.bitmap.getPixel( x, y ) & 0xFF) != 0) return false;
+			}
+		}
+		return true;
+	}
+
 	public static TextureFilm tiers() {
 		if (tiers == null) {
 			SmartTexture texture = TextureCache.get( Asset.getAssetFilePath(GeneralAsset.ROGUE) );
@@ -193,7 +210,7 @@ public class HeroSprite extends CharSprite {
 	public static Image avatar( HeroClass cl, int armorTier ) {
 		if (com.qsr.customspd.james.HD.is( cl )) return com.qsr.customspd.james.HD.avatar( cl, armorTier );
 		
-		RectF patch = tiers().get( armorTier );
+		RectF patch = tiers().get( drawnTier( cl, armorTier ) );
 		Image avatar = new Image( cl.spritesheet() );
 		List<Integer> frameSizes = SpriteSizeConfig.getSizes(cl.asset());
 		RectF frame = avatar.texture.uvRect( 1, 0, frameSizes.get(0), frameSizes.get(1) );
