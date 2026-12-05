@@ -198,7 +198,7 @@ public class AutoTest {
 		Class<?> hazard = Hazards.typeFor(name);
 		if (hazard != null) {
 			boolean found = false;
-			for (com.qsr.customspd.actors.blobs.Blob b : Dungeon.level.blobs.values()) {
+			for (com.qsr.customspd.actors.blobs.Blob b : new java.util.ArrayList<>(Dungeon.level.blobs.values())) {
 				if (b.getClass() != hazard) continue;
 				found = b.volume > 0;
 				com.watabou.utils.Bundle hb = new com.watabou.utils.Bundle();

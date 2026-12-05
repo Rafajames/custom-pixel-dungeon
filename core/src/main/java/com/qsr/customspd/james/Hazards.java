@@ -146,7 +146,8 @@ public class Hazards {
 
 	static Class<? extends Hazard> typeFor(String name) {
 		if (!Floors.common(name) || Floors.number(name) < 3) return null;
-		long roll = Math.abs(Dungeon.seed % 1000003 + name.hashCode());
+		//mistura a semente para andares vizinhos não saírem iguais
+		long roll = ((Dungeon.seed * 31 + name.hashCode()) * 0x9E3779B97F4A7C15L) >>> 24;
 		if (roll % 100 >= 45) return null;
 		String scenery = SceneryNames.of(Dungeon.layout.getDungeon().get(name).getLayout()).toLowerCase();
 		if (scenery.contains("gel") || scenery.contains("nevad") || scenery.contains("frigor")) return Ice.class;
@@ -166,11 +167,14 @@ public class Hazards {
 		for (Blob b : level.blobs.values()) if (b instanceof Hazard) return;
 		int patches = type == Ice.class ? 6 : 4;
 		int w = level.width();
-		for (int tries = 0; tries < 800 && patches > 0; tries++) {
+		for (int tries = 0; tries < 3000 && patches > 0; tries++) {
 			int cell = Random.Int(w + 1, level.length() - w - 1);
-			if (!Priestess.open(level, cell) || level.distance(cell, heroPos) < 7) continue;
+			//em mapas apertados, aceita qualquer casa de chão
+			boolean ok = tries < 1500 ? Priestess.open(level, cell)
+					: level.passable[cell] && !level.solid[cell] && level.heaps.get(cell) == null;
+			if (!ok || level.distance(cell, heroPos) < (tries < 2500 ? 7 : 3)) continue;
 			Blob.seed(cell, 1, type, level);
-			if (type == Ice.class) for (int step : PathFinder.NEIGHBOURS4) Blob.seed(cell + step, 1, type, level);
+			if (type == Ice.class) for (int step : PathFinder.NEIGHBOURS4) if (level.passable[cell + step]) Blob.seed(cell + step, 1, type, level);
 			patches--;
 		}
 	}
