@@ -177,6 +177,17 @@ public class AutoTest {
 			m.sprite();
 			if ((m.name() + m.description()).contains("!!!")) mobs.append(" sem-texto:").append(mob);
 		}
+		int w = 0, r = 0, n = 0;
+		StringBuilder found = new StringBuilder();
+		java.util.ArrayList<Item> all = new java.util.ArrayList<>();
+		for (com.qsr.customspd.items.Heap h : Dungeon.level.heaps.valueList()) all.addAll(h.items);
+		for (Mob m : Dungeon.level.mobs) if (m instanceof com.qsr.customspd.actors.mobs.Mimic && ((com.qsr.customspd.actors.mobs.Mimic) m).items != null) all.addAll(((com.qsr.customspd.actors.mobs.Mimic) m).items);
+		for (Item it : all) {
+			n++;
+			if (it instanceof com.qsr.customspd.items.wands.Wand) { w++; found.append(" ").append(it.getClass().getSimpleName()); }
+			if (it instanceof com.qsr.customspd.items.rings.Ring) r++;
+		}
+		log("ITENS " + name + " depth=" + Dungeon.depth + " seed=" + Dungeon.seedCurDepth() + " total=" + n + " varinhas=" + w + " aneis=" + r + found);
 		log("OK andar " + name + " " + Dungeon.level.getClass().getSimpleName()
 				+ " inimigos=" + Dungeon.level.mobs.size() + mobs);
 		if (index == floors.size() - 1) {
