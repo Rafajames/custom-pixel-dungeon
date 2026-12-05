@@ -408,6 +408,10 @@ public abstract class Char extends Actor {
 					&& com.qsr.customspd.james.Cheats.challenge();
 			if (challenged) dmg *= com.qsr.customspd.james.Cheats.challengeFactor();
 
+			if (enemy == Dungeon.hero && alignment == Alignment.ENEMY) {
+				dmg *= 1f + 0.25f * Dungeon.regionProgress();
+			}
+
 			//flat damage bonus is applied after positive multipliers, but before negative ones
 			dmg += dmgBonus;
 

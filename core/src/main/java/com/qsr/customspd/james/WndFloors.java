@@ -49,7 +49,7 @@ public class WndFloors extends Window {
 		for (int i = 0; i < floors.size(); i++) {
 			final String name = floors.get(i);
 			String scenery = Dungeon.layout.getDungeon().get(name).getLayout();
-			scenery = scenery == null ? "" : " " + scenery.replace("Level", "");
+			scenery = scenery == null ? "" : " " + SceneryNames.of(scenery);
 			RedButton button = new RedButton(Dungeon.floorLabel(name) + scenery, 5) {
 				@Override
 				protected void onClick() {

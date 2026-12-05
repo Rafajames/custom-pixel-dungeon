@@ -187,6 +187,25 @@ public class Dungeon {
 		return target;
 	}
 
+	/** Quanto o herói já avançou dentro da região atual: 0 no primeiro andar, perto de 1 antes do chefe. */
+	public static float regionProgress(){
+		if (layout == null || levelName == null || bossLevel()) return 0;
+		String name = layout.getStart();
+		int region = (depth - 1) / 5, count = 0, here = -1;
+		for (int n = 0; n < layout.getDungeon().size(); n++){
+			int d = layout.getDungeon().get(name).getDepth();
+			if ((d - 1) / 5 == region && d % 5 != 0) {
+				if (name.equals(levelName)) here = count;
+				count++;
+			}
+			if (layout.getDungeon().get(name).getExits().isEmpty()) break;
+			String next = layout.getDungeon().get(name).getExits().get(0);
+			if (next.equals(name)) break;
+			name = next;
+		}
+		return here <= 0 || count < 2 || region > 4 ? 0 : here / (float)(count - 1);
+	}
+
 	public static int depth;
 
 	public static boolean trinketCataNeeded(){
