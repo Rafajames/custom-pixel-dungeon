@@ -35,7 +35,8 @@ public class WndFloors extends Window {
 		}
 		floors.sort((a, b) -> {
 			int d = Dungeon.layout.getDungeon().get(a).getDepth() - Dungeon.layout.getDungeon().get(b).getDepth();
-			return d != 0 ? d : a.compareTo(b);
+			return d != 0 ? d : Integer.parseInt(Dungeon.floorLabel(a).replaceAll("\\D", ""))
+					- Integer.parseInt(Dungeon.floorLabel(b).replaceAll("\\D", ""));
 		});
 
 		int width = 130;
@@ -49,7 +50,7 @@ public class WndFloors extends Window {
 			final String name = floors.get(i);
 			String scenery = Dungeon.layout.getDungeon().get(name).getLayout();
 			scenery = scenery == null ? "" : " " + scenery.replace("Level", "");
-			RedButton button = new RedButton(name + scenery, 6) {
+			RedButton button = new RedButton(Dungeon.floorLabel(name) + scenery, 5) {
 				@Override
 				protected void onClick() {
 					InterlevelScene.mode = InterlevelScene.Mode.RETURN;
@@ -58,9 +59,9 @@ public class WndFloors extends Window {
 					Game.switchScene(InterlevelScene.class);
 				}
 			};
-			button.setRect((i % 2) * (width / 2 + 1), top + (i / 2) * 15, width / 2 - 1, 14);
+			button.setRect((i % 2) * (width / 2 + 1), top + (i / 2) * 11, width / 2 - 1, 10);
 			add(button);
 		}
-		resize(width, (int) (top + ((floors.size() + 1) / 2) * 15));
+		resize(width, (int) (top + ((floors.size() + 1) / 2) * 11));
 	}
 }

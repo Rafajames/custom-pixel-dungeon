@@ -131,7 +131,7 @@
     "7": {
       "depth": 7,
       "type": "regular",
-      "layout": "PrisonLevel",
+      "layout": "GhostLevel",
       "entrances": [
         "6"
       ],
@@ -152,7 +152,7 @@
     "8": {
       "depth": 8,
       "type": "regular",
-      "layout": "PrisonLevel",
+      "layout": "HalloweenLevel",
       "entrances": [
         "7"
       ],
@@ -175,7 +175,7 @@
     "9": {
       "depth": 9,
       "type": "regular",
-      "layout": "PrisonLevel",
+      "layout": "CursedTempleLevel",
       "entrances": [
         "8"
       ],
@@ -201,7 +201,7 @@
       "type": "regular",
       "layout": "PrisonBossLevel",
       "entrances": [
-        "9f"
+        "9s"
       ],
       "exits": [
         "11"
@@ -712,7 +712,7 @@
     "9a": {
       "depth": 9,
       "type": "regular",
-      "layout": "PrisonLevel",
+      "layout": "DeadLandsLevel",
       "entrances": [
         "9"
       ],
@@ -735,7 +735,7 @@
     "9b": {
       "depth": 9,
       "type": "regular",
-      "layout": "PrisonLevel",
+      "layout": "OldCryptLevel",
       "entrances": [
         "9a"
       ],
@@ -832,7 +832,7 @@
         "9e"
       ],
       "exits": [
-        "10"
+        "9g"
       ],
       "passage": "6",
       "bestiary": [
@@ -845,7 +845,7 @@
         "paul",
         "tengucopymobile"
       ],
-      "chasm": "10"
+      "chasm": "9g"
     },
     "14a": {
       "depth": 14,
@@ -1699,6 +1699,305 @@
         "noob"
       ],
       "chasm": "5"
+    },
+    "9g": {
+      "depth": 9,
+      "type": "regular",
+      "layout": "AbyssPrisonLevel",
+      "entrances": [
+        "9f"
+      ],
+      "exits": [
+        "9h"
+      ],
+      "passage": "6",
+      "bestiary": [
+        "Guard",
+        "Guard",
+        "Necromancer",
+        "Necromancer",
+        "paul",
+        "tengucopymobile",
+        "hauntedcorpse",
+        "ghostlyguard"
+      ],
+      "chasm": "9h"
+    },
+    "9h": {
+      "depth": 9,
+      "type": "regular",
+      "layout": "SandPrisonLevel",
+      "entrances": [
+        "9g"
+      ],
+      "exits": [
+        "9i"
+      ],
+      "passage": "6",
+      "bestiary": [
+        "Guard",
+        "Guard",
+        "Necromancer",
+        "Necromancer",
+        "tengucopymobile",
+        "hauntedcorpse",
+        "ghostlyguard",
+        "dm101"
+      ],
+      "chasm": "9i"
+    },
+    "9i": {
+      "depth": 9,
+      "type": "regular",
+      "layout": "BoneArenaLevel",
+      "entrances": [
+        "9h"
+      ],
+      "exits": [
+        "9j"
+      ],
+      "passage": "6",
+      "bestiary": [
+        "Guard",
+        "Guard",
+        "Necromancer",
+        "Necromancer",
+        "hauntedcorpse",
+        "ghostlyguard",
+        "dm101",
+        "master"
+      ],
+      "chasm": "9j"
+    },
+    "9j": {
+      "depth": 9,
+      "type": "regular",
+      "layout": "IcePrisonLevel",
+      "entrances": [
+        "9i"
+      ],
+      "exits": [
+        "9k"
+      ],
+      "passage": "6",
+      "bestiary": [
+        "Guard",
+        "Guard",
+        "Necromancer",
+        "Necromancer",
+        "ghostlyguard",
+        "dm101",
+        "master",
+        "paul"
+      ],
+      "chasm": "9k"
+    },
+    "9k": {
+      "depth": 9,
+      "type": "regular",
+      "layout": "FleshLairLevel",
+      "entrances": [
+        "9j"
+      ],
+      "exits": [
+        "9l"
+      ],
+      "passage": "6",
+      "bestiary": [
+        "Guard",
+        "Guard",
+        "Necromancer",
+        "Necromancer",
+        "dm101",
+        "master",
+        "paul",
+        "tengucopymobile"
+      ],
+      "chasm": "9l"
+    },
+    "9l": {
+      "depth": 9,
+      "type": "regular",
+      "layout": "AsylumLevel",
+      "entrances": [
+        "9k"
+      ],
+      "exits": [
+        "9m"
+      ],
+      "passage": "6",
+      "bestiary": [
+        "Guard",
+        "Guard",
+        "Necromancer",
+        "Necromancer",
+        "master",
+        "paul",
+        "tengucopymobile",
+        "hauntedcorpse"
+      ],
+      "chasm": "9m"
+    },
+    "9m": {
+      "depth": 9,
+      "type": "regular",
+      "layout": "GhostManorLevel",
+      "entrances": [
+        "9l"
+      ],
+      "exits": [
+        "9n"
+      ],
+      "passage": "6",
+      "bestiary": [
+        "Guard",
+        "Guard",
+        "Necromancer",
+        "Necromancer",
+        "paul",
+        "tengucopymobile",
+        "hauntedcorpse",
+        "ghostlyguard"
+      ],
+      "chasm": "9n"
+    },
+    "9n": {
+      "depth": 9,
+      "type": "regular",
+      "layout": "MossPrisonLevel",
+      "entrances": [
+        "9m"
+      ],
+      "exits": [
+        "9o"
+      ],
+      "passage": "6",
+      "bestiary": [
+        "Guard",
+        "Guard",
+        "Necromancer",
+        "Necromancer",
+        "tengucopymobile",
+        "hauntedcorpse",
+        "ghostlyguard",
+        "dm101"
+      ],
+      "chasm": "9o"
+    },
+    "9o": {
+      "depth": 9,
+      "type": "regular",
+      "layout": "DrownedPrisonLevel",
+      "entrances": [
+        "9n"
+      ],
+      "exits": [
+        "9p"
+      ],
+      "passage": "6",
+      "bestiary": [
+        "Guard",
+        "Guard",
+        "Necromancer",
+        "Necromancer",
+        "hauntedcorpse",
+        "ghostlyguard",
+        "dm101",
+        "master"
+      ],
+      "chasm": "9p"
+    },
+    "9p": {
+      "depth": 9,
+      "type": "regular",
+      "layout": "TorturePrisonLevel",
+      "entrances": [
+        "9o"
+      ],
+      "exits": [
+        "9q"
+      ],
+      "passage": "6",
+      "bestiary": [
+        "Guard",
+        "Guard",
+        "Necromancer",
+        "Necromancer",
+        "ghostlyguard",
+        "dm101",
+        "master",
+        "paul"
+      ],
+      "chasm": "9q"
+    },
+    "9q": {
+      "depth": 9,
+      "type": "regular",
+      "layout": "GoldenCellsLevel",
+      "entrances": [
+        "9p"
+      ],
+      "exits": [
+        "9r"
+      ],
+      "passage": "6",
+      "bestiary": [
+        "Guard",
+        "Guard",
+        "Necromancer",
+        "Necromancer",
+        "dm101",
+        "master",
+        "paul",
+        "tengucopymobile"
+      ],
+      "chasm": "9r"
+    },
+    "9r": {
+      "depth": 9,
+      "type": "regular",
+      "layout": "VioletPrisonLevel",
+      "entrances": [
+        "9q"
+      ],
+      "exits": [
+        "9s"
+      ],
+      "passage": "6",
+      "bestiary": [
+        "Guard",
+        "Guard",
+        "Necromancer",
+        "Necromancer",
+        "master",
+        "paul",
+        "tengucopymobile",
+        "hauntedcorpse"
+      ],
+      "chasm": "9s"
+    },
+    "9s": {
+      "depth": 9,
+      "type": "regular",
+      "layout": "PlaguePrisonLevel",
+      "entrances": [
+        "9r"
+      ],
+      "exits": [
+        "10"
+      ],
+      "passage": "6",
+      "bestiary": [
+        "Guard",
+        "Guard",
+        "Necromancer",
+        "Necromancer",
+        "paul",
+        "tengucopymobile",
+        "hauntedcorpse",
+        "ghostlyguard"
+      ],
+      "chasm": "10"
     }
   },
   "rat_king_level": "5",
@@ -1856,6 +2155,24 @@
         "4s",
         "4t"
       ]
+    },
+    {
+      "quantity": 2,
+      "levels": [
+        "9g",
+        "9h",
+        "9i",
+        "9j",
+        "9k",
+        "9l",
+        "9m",
+        "9n",
+        "9o",
+        "9p",
+        "9q",
+        "9r",
+        "9s"
+      ]
     }
   ],
   "sou_distribution": [
@@ -1982,6 +2299,24 @@
         "4s",
         "4t"
       ]
+    },
+    {
+      "quantity": 3,
+      "levels": [
+        "9g",
+        "9h",
+        "9i",
+        "9j",
+        "9k",
+        "9l",
+        "9m",
+        "9n",
+        "9o",
+        "9p",
+        "9q",
+        "9r",
+        "9s"
+      ]
     }
   ],
   "as_distribution": [
@@ -2107,6 +2442,24 @@
         "4r",
         "4s",
         "4t"
+      ]
+    },
+    {
+      "quantity": 2,
+      "levels": [
+        "9g",
+        "9h",
+        "9i",
+        "9j",
+        "9k",
+        "9l",
+        "9m",
+        "9n",
+        "9o",
+        "9p",
+        "9q",
+        "9r",
+        "9s"
       ]
     }
   ]

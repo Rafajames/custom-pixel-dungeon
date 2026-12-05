@@ -8,3 +8,4 @@
 - Bugigangas, catalisador e ItemButton: Shattered Pixel Dungeon (Evan Debenham), GPL-3.0 — código, imagens e textos.
 - Clérigo (feitiços, Tomo Sagrado, habilidades, talentos, ícones e textos): Shattered Pixel Dungeon (Evan Debenham), GPL-3.0.
 - Região 1 (natureza e esgotos): cenários do Onyx's Pixel Dungeon (GPL-3.0), alguns recoloridos.
+- Região 2 (prisão e terror): cenários do Onyx's Pixel Dungeon (GPL-3.0), alguns recoloridos.

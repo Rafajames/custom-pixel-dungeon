@@ -172,15 +172,19 @@ public class Dungeon {
 	
 	/** Número do andar em sequência (1, 2, 3...), seguindo as saídas desde o início. */
 	public static String floorLabel(){
+		return floorLabel(levelName);
+	}
+
+	public static String floorLabel(String target){
 		String name = layout.getStart();
 		for (int n = 1; n <= layout.getDungeon().size(); n++){
-			if (name.equals(levelName)) return String.valueOf(n);
+			if (name.equals(target)) return String.valueOf(n);
 			if (layout.getDungeon().get(name).getExits().isEmpty()) break;
 			String next = layout.getDungeon().get(name).getExits().get(0);
 			if (next.equals(name)) break;
 			name = next;
 		}
-		return levelName;
+		return target;
 	}
 
 	public static int depth;
