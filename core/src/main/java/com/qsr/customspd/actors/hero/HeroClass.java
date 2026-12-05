@@ -80,7 +80,7 @@ public enum HeroClass {
 	SUMMONER( HeroSubClass.COMMANDER, HeroSubClass.OCCULTIST ),
 	ELEMENTAL( HeroSubClass.FLAMELORD, HeroSubClass.FROSTLORD ),
 	CLERIC( HeroSubClass.PRIEST, HeroSubClass.PALADIN ),
-	NECROMANCER( HeroSubClass.LICH, HeroSubClass.BONELORD ),
+	NECROMANCER( HeroSubClass.LICH, HeroSubClass.BONELORD );
 
 	public HeroClass base(){
 		switch (this) {
