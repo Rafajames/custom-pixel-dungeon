@@ -245,7 +245,7 @@
     "12": {
       "depth": 12,
       "type": "regular",
-      "layout": "CavesLevel",
+      "layout": "CrystalCavesLevel",
       "entrances": [
         "11"
       ],
@@ -266,7 +266,7 @@
     "13": {
       "depth": 13,
       "type": "regular",
-      "layout": "CavesLevel",
+      "layout": "GnollVillageLevel",
       "entrances": [
         "12"
       ],
@@ -289,7 +289,7 @@
     "14": {
       "depth": 14,
       "type": "regular",
-      "layout": "CavesLevel",
+      "layout": "LavaMinesLevel",
       "entrances": [
         "13"
       ],
@@ -315,7 +315,7 @@
       "type": "regular",
       "layout": "CavesBossLevel",
       "entrances": [
-        "14f"
+        "14u"
       ],
       "exits": [
         "16"
@@ -850,7 +850,7 @@
     "14a": {
       "depth": 14,
       "type": "regular",
-      "layout": "CavesLevel",
+      "layout": "FestiveCavesLevel",
       "entrances": [
         "14"
       ],
@@ -873,7 +873,7 @@
     "14b": {
       "depth": 14,
       "type": "regular",
-      "layout": "CavesLevel",
+      "layout": "FrozenVaultLevel",
       "entrances": [
         "14a"
       ],
@@ -970,7 +970,7 @@
         "14e"
       ],
       "exits": [
-        "15"
+        "14g"
       ],
       "passage": "11",
       "bestiary": [
@@ -983,7 +983,7 @@
         "huntergnoll",
         "tarantula"
       ],
-      "chasm": "15"
+      "chasm": "14g"
     },
     "19a": {
       "depth": 19,
@@ -1998,6 +1998,351 @@
         "ghostlyguard"
       ],
       "chasm": "10"
+    },
+    "14g": {
+      "depth": 14,
+      "type": "regular",
+      "layout": "GlacierLevel",
+      "entrances": [
+        "14f"
+      ],
+      "exits": [
+        "14h"
+      ],
+      "passage": "11",
+      "bestiary": [
+        "Spinner",
+        "Spinner",
+        "DM200",
+        "DM200",
+        "goblin",
+        "popeteer",
+        "turret",
+        "vampire"
+      ],
+      "chasm": "14h"
+    },
+    "14h": {
+      "depth": 14,
+      "type": "regular",
+      "layout": "IceSnowLevel",
+      "entrances": [
+        "14g"
+      ],
+      "exits": [
+        "14i"
+      ],
+      "passage": "11",
+      "bestiary": [
+        "Spinner",
+        "Spinner",
+        "DM200",
+        "DM200",
+        "vampire",
+        "huntergnoll",
+        "tarantula",
+        "lizardman"
+      ],
+      "chasm": "14i"
+    },
+    "14i": {
+      "depth": 14,
+      "type": "regular",
+      "layout": "KoboldCavesLevel",
+      "entrances": [
+        "14h"
+      ],
+      "exits": [
+        "14j"
+      ],
+      "passage": "11",
+      "bestiary": [
+        "Spinner",
+        "Spinner",
+        "DM200",
+        "DM200",
+        "lizardman",
+        "werebat",
+        "goblin",
+        "popeteer"
+      ],
+      "chasm": "14j"
+    },
+    "14j": {
+      "depth": 14,
+      "type": "regular",
+      "layout": "MagicCavesLevel",
+      "entrances": [
+        "14i"
+      ],
+      "exits": [
+        "14k"
+      ],
+      "passage": "11",
+      "bestiary": [
+        "Spinner",
+        "Spinner",
+        "DM200",
+        "DM200",
+        "popeteer",
+        "turret",
+        "vampire",
+        "huntergnoll"
+      ],
+      "chasm": "14k"
+    },
+    "14k": {
+      "depth": 14,
+      "type": "regular",
+      "layout": "SnowTownLevel",
+      "entrances": [
+        "14j"
+      ],
+      "exits": [
+        "14l"
+      ],
+      "passage": "11",
+      "bestiary": [
+        "Spinner",
+        "Spinner",
+        "DM200",
+        "DM200",
+        "huntergnoll",
+        "tarantula",
+        "lizardman",
+        "werebat"
+      ],
+      "chasm": "14l"
+    },
+    "14l": {
+      "depth": 14,
+      "type": "regular",
+      "layout": "WhiteCavesLevel",
+      "entrances": [
+        "14k"
+      ],
+      "exits": [
+        "14m"
+      ],
+      "passage": "11",
+      "bestiary": [
+        "Spinner",
+        "Spinner",
+        "DM200",
+        "DM200",
+        "werebat",
+        "goblin",
+        "popeteer",
+        "turret"
+      ],
+      "chasm": "14m"
+    },
+    "14m": {
+      "depth": 14,
+      "type": "regular",
+      "layout": "FrozenCavesLevel",
+      "entrances": [
+        "14l"
+      ],
+      "exits": [
+        "14n"
+      ],
+      "passage": "11",
+      "bestiary": [
+        "Spinner",
+        "Spinner",
+        "DM200",
+        "DM200",
+        "turret",
+        "vampire",
+        "huntergnoll",
+        "tarantula"
+      ],
+      "chasm": "14n"
+    },
+    "14n": {
+      "depth": 14,
+      "type": "regular",
+      "layout": "DragonLairLevel",
+      "entrances": [
+        "14m"
+      ],
+      "exits": [
+        "14o"
+      ],
+      "passage": "11",
+      "bestiary": [
+        "Spinner",
+        "Spinner",
+        "DM200",
+        "DM200",
+        "tarantula",
+        "lizardman",
+        "werebat",
+        "goblin"
+      ],
+      "chasm": "14o"
+    },
+    "14o": {
+      "depth": 14,
+      "type": "regular",
+      "layout": "EmeraldMinesLevel",
+      "entrances": [
+        "14n"
+      ],
+      "exits": [
+        "14p"
+      ],
+      "passage": "11",
+      "bestiary": [
+        "Spinner",
+        "Spinner",
+        "DM200",
+        "DM200",
+        "goblin",
+        "popeteer",
+        "turret",
+        "vampire"
+      ],
+      "chasm": "14p"
+    },
+    "14p": {
+      "depth": 14,
+      "type": "regular",
+      "layout": "GnollMinesLevel",
+      "entrances": [
+        "14o"
+      ],
+      "exits": [
+        "14q"
+      ],
+      "passage": "11",
+      "bestiary": [
+        "Spinner",
+        "Spinner",
+        "DM200",
+        "DM200",
+        "vampire",
+        "huntergnoll",
+        "tarantula",
+        "lizardman"
+      ],
+      "chasm": "14q"
+    },
+    "14q": {
+      "depth": 14,
+      "type": "regular",
+      "layout": "SapphireCavesLevel",
+      "entrances": [
+        "14p"
+      ],
+      "exits": [
+        "14r"
+      ],
+      "passage": "11",
+      "bestiary": [
+        "Spinner",
+        "Spinner",
+        "DM200",
+        "DM200",
+        "lizardman",
+        "werebat",
+        "goblin",
+        "popeteer"
+      ],
+      "chasm": "14r"
+    },
+    "14r": {
+      "depth": 14,
+      "type": "regular",
+      "layout": "JadeCavesLevel",
+      "entrances": [
+        "14q"
+      ],
+      "exits": [
+        "14s"
+      ],
+      "passage": "11",
+      "bestiary": [
+        "Spinner",
+        "Spinner",
+        "DM200",
+        "DM200",
+        "popeteer",
+        "turret",
+        "vampire",
+        "huntergnoll"
+      ],
+      "chasm": "14s"
+    },
+    "14s": {
+      "depth": 14,
+      "type": "regular",
+      "layout": "VoidCavesLevel",
+      "entrances": [
+        "14r"
+      ],
+      "exits": [
+        "14t"
+      ],
+      "passage": "11",
+      "bestiary": [
+        "Spinner",
+        "Spinner",
+        "DM200",
+        "DM200",
+        "huntergnoll",
+        "tarantula",
+        "lizardman",
+        "werebat"
+      ],
+      "chasm": "14t"
+    },
+    "14t": {
+      "depth": 14,
+      "type": "regular",
+      "layout": "RubyCavesLevel",
+      "entrances": [
+        "14s"
+      ],
+      "exits": [
+        "14u"
+      ],
+      "passage": "11",
+      "bestiary": [
+        "Spinner",
+        "Spinner",
+        "DM200",
+        "DM200",
+        "werebat",
+        "goblin",
+        "popeteer",
+        "turret"
+      ],
+      "chasm": "14u"
+    },
+    "14u": {
+      "depth": 14,
+      "type": "regular",
+      "layout": "TurquoiseCavesLevel",
+      "entrances": [
+        "14t"
+      ],
+      "exits": [
+        "15"
+      ],
+      "passage": "11",
+      "bestiary": [
+        "Spinner",
+        "Spinner",
+        "DM200",
+        "DM200",
+        "turret",
+        "vampire",
+        "huntergnoll",
+        "tarantula"
+      ],
+      "chasm": "15"
     }
   },
   "rat_king_level": "5",
@@ -2173,6 +2518,26 @@
         "9r",
         "9s"
       ]
+    },
+    {
+      "quantity": 2,
+      "levels": [
+        "14g",
+        "14h",
+        "14i",
+        "14j",
+        "14k",
+        "14l",
+        "14m",
+        "14n",
+        "14o",
+        "14p",
+        "14q",
+        "14r",
+        "14s",
+        "14t",
+        "14u"
+      ]
     }
   ],
   "sou_distribution": [
@@ -2317,6 +2682,26 @@
         "9r",
         "9s"
       ]
+    },
+    {
+      "quantity": 3,
+      "levels": [
+        "14g",
+        "14h",
+        "14i",
+        "14j",
+        "14k",
+        "14l",
+        "14m",
+        "14n",
+        "14o",
+        "14p",
+        "14q",
+        "14r",
+        "14s",
+        "14t",
+        "14u"
+      ]
     }
   ],
   "as_distribution": [
@@ -2460,6 +2845,26 @@
         "9q",
         "9r",
         "9s"
+      ]
+    },
+    {
+      "quantity": 2,
+      "levels": [
+        "14g",
+        "14h",
+        "14i",
+        "14j",
+        "14k",
+        "14l",
+        "14m",
+        "14n",
+        "14o",
+        "14p",
+        "14q",
+        "14r",
+        "14s",
+        "14t",
+        "14u"
       ]
     }
   ]
