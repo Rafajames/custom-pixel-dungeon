@@ -161,6 +161,7 @@ public class AutoTest {
 			masterKey();
 			trinkets();
 			cleric();
+			novidades();
 		}
 		next();
 	}
@@ -352,6 +353,64 @@ public class AutoTest {
 			for (int i = 0; i < Math.min(4, st.length); i++) bad.append(" @").append(st[i]);
 		}
 		log((bad.length() == 0 && spells >= 25 ? "OK" : "FALHA") + " clerigo feiticos=" + spells + " lancados:" + cast + bad);
+	}
+
+	/** runas, armaduras novas, Sacerdotisa e Guardião, incluindo salvar e carregar */
+	private static void novidades() {
+		try {
+			com.qsr.customspd.actors.hero.Hero hero = Dungeon.hero;
+			for (Item item : new Item[]{new FrostArmor(), new StormArmor(), new VampireArmor(), new SharpenRune()}) {
+				item.collect();
+				item.info();
+				item.image();
+			}
+			com.qsr.customspd.items.weapon.melee.Longsword sword = new com.qsr.customspd.items.weapon.melee.Longsword();
+			sword.sharpened = true;
+			com.watabou.utils.Bundle b = new com.watabou.utils.Bundle();
+			b.put("w", sword);
+			boolean sharp = ((com.qsr.customspd.items.weapon.Weapon) b.get("w")).sharpened && sword.min() >= sword.max() / 2;
+			com.qsr.customspd.actors.mobs.Mob foe = new Guardian.ShadowSoldier();
+			foe.pos = hero.pos + 1;
+			foe.HP = foe.HT = 10000;
+			com.qsr.customspd.actors.Actor.add(foe);
+			Dungeon.level.mobs.add(foe);
+			foe.sprite();
+			for (int i = 0; i < 60; i++) {
+				new FrostArmor().proc(foe, hero, 10);
+				new VampireArmor().proc(foe, hero, 10);
+				if (hero.sprite.parent != null) new StormArmor().proc(foe, hero, 10);
+			}
+			TeleportRune rune = new TeleportRune();
+			com.watabou.utils.Bundle r = new com.watabou.utils.Bundle();
+			r.put("r", rune);
+			boolean charges = "3/3".equals(((TeleportRune) r.get("r")).status());
+			Guardian.summon(hero, hero.pos);
+			Guardian g = null;
+			for (Mob m : Dungeon.level.mobs) if (m instanceof Guardian) g = (Guardian) m;
+			int turns = 0;
+			for (int hp = 3; hp >= 1; hp--) {
+				g.HP = g.HT * hp / 3 - 1;
+				for (int i = 0; i < 20; i++, turns++) {
+					hero.HP = hero.HT;
+					g.act();
+				}
+			}
+			com.watabou.utils.Bundle gb = new com.watabou.utils.Bundle();
+			gb.put("g", g);
+			gb.put("p", new Priestess());
+			gb.put("s", new Ending.State());
+			gb.get("g"); gb.get("p"); gb.get("s");
+			new FixedSprite.PriestessSprite();
+			new FixedSprite.CrystalSprite();
+			g.die(null);
+			boolean done = Ending.state(hero).defeated;
+			Ending.bossLoot(g);
+			log((sharp && charges && done ? "OK" : "FALHA") + " novidades afiada=" + sharp + " cargas=" + charges + " guardiao=" + done + " turnos=" + turns);
+		} catch (Throwable e) {
+			StringBuilder t = new StringBuilder("FALHA novidades: " + e);
+			for (int i = 0; i < Math.min(6, e.getStackTrace().length); i++) t.append(" | ").append(e.getStackTrace()[i]);
+			log(t.toString());
+		}
 	}
 
 	private static void shot(String name) {
