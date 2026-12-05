@@ -107,6 +107,9 @@ public class TalentsPane extends ScrollPane {
 		} else if (tiersAvailable == 3) {
 			blockText = PixelScene.renderTextBlock(Messages.get(this, "unlock_tier4"), 6);
 			content.add(blockText);
+		} else if (tiersAvailable == 4 && mode != TalentButton.Mode.INFO) {
+			blockText = PixelScene.renderTextBlock("Alcance o nível 36 para liberar a faixa Lendária.", 6);
+			content.add(blockText);
 		} else {
 			blockText = null;
 		}
@@ -200,13 +203,12 @@ public class TalentsPane extends ScrollPane {
 				stars.clear();
 			}
 
-			int totStars = Talent.tierLevelThresholds[tier+1] - Talent.tierLevelThresholds[tier] + Dungeon.hero.bonusTalentPoints(tier);
-			int openStars = Dungeon.hero.talentPointsAvailable(tier);
-			int usedStars = Dungeon.hero.talentPointsSpent(tier);
-			//pontos extras dos níveis 31-50: mostra estrelas a mais, até encher a linha
+			//saldo único: cada faixa mostra o quanto cabe nela; acesas = dá para gastar agora
 			int capacity = 0;
 			for (Talent t : Dungeon.hero.talents.get(tier-1).keySet()) capacity += t.maxPoints();
-			totStars = Math.max(totStars, Math.min(capacity, openStars + usedStars));
+			int usedStars = Dungeon.hero.talentPointsSpent(tier);
+			int openStars = Math.max(0, Math.min(capacity - usedStars, Dungeon.hero.talentPointsAvailable(tier)));
+			int totStars = capacity;
 			for (int i = 0; i < totStars; i++){
 				Image im = new Speck().image(Speck.STAR);
 				stars.add(im);
@@ -223,7 +225,8 @@ public class TalentsPane extends ScrollPane {
 		protected void layout() {
 			super.layout();
 
-			int regStars = Talent.tierLevelThresholds[tier+1] - Talent.tierLevelThresholds[tier];
+			int regStars = Math.max(1, (stars.size()+1)/2);
+			final int perRow = regStars;
 
 			float titleWidth = title.width();
 			titleWidth += 2 + Math.min(stars.size(), regStars)*6;
@@ -243,6 +246,7 @@ public class TalentsPane extends ScrollPane {
 				if (regStars == 0){
 					starTop += 6;
 					left = title.right() + 2;
+					regStars = perRow;
 				}
 			}
 

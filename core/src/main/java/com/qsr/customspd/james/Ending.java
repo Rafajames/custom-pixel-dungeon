@@ -82,15 +82,22 @@ public class Ending {
 		return s != null && (s.bonuses & bonus) != 0;
 	}
 
-	public static float recharge(Char ch) { return has(ch, RECHARGE) ? 2f : 1f; }
+	public static float recharge(Char ch) { return (has(ch, RECHARGE) ? 2f : 1f) * (1f + 0.1f * legend(ch, com.qsr.customspd.actors.hero.Talent.LG_CHARGE)); }
+	private static int legend(Char ch, com.qsr.customspd.actors.hero.Talent t) {
+		return ch instanceof Hero ? ((Hero) ch).pointsInTalent(t) : 0;
+	}
+
 	public static float vigor(Char ch) { return has(ch, VIGOR) ? 1.3f : 1f; }
 	public static float wisdom(Char ch) { return has(ch, WISDOM) ? 1.5f : 1f; }
-	public static float fortune(Char ch) { return has(ch, FORTUNE) ? 1.5f : 1f; }
+	public static float fortune(Char ch) { return (has(ch, FORTUNE) ? 1.5f : 1f) * (1f + 0.1f * legend(ch, com.qsr.customspd.actors.hero.Talent.LG_LUCK)); }
 
 	/** linhas do tempo 2 e 3: inimigos batem e aguentam 15% ou 30% mais */
 	public static int scale(Char target, Object src, int dmg) {
 		if (Dungeon.hero == null || dmg <= 0) return dmg;
 		if (target == Dungeon.hero && src instanceof Mob && ((Mob) src).buff(MiniBoss.class) != null) dmg = Math.round(dmg * 1.4f);
+		if (src == Dungeon.hero && target.alignment == Char.Alignment.ENEMY) {
+			dmg = Math.round(dmg * (1f + 0.05f * legend(Dungeon.hero, com.qsr.customspd.actors.hero.Talent.LG_FORCE)));
+		}
 		State s = Dungeon.hero.buff(State.class);
 		if (s == null || s.timeline <= 1) return dmg;
 		float factor = 1f + 0.15f * (s.timeline - 1);

@@ -269,6 +269,10 @@ public enum Talent {
 	AB_PLAGUE_B(GeneralAsset.TALENT_ICON_JAMES_NE_BONE_SKIN, 4),
 	AB_PLAGUE_C(GeneralAsset.TALENT_ICON_JAMES_NE_PLAGUE, 4),
 
+	//faixa 5
+	LG_FORCE(GeneralAsset.TALENT_ICON_JAMES_FT_HEAVY_FIST, 3), LG_LIFE(GeneralAsset.TALENT_ICON_JAMES_FT_GUARD, 3),
+	LG_CHARGE(GeneralAsset.TALENT_ICON_JAMES_SU_CHANNEL, 3), LG_LUCK(GeneralAsset.TALENT_ICON_JAMES_CL_MIRACLE, 3),
+
 	//universal T4
 	HEROIC_ENERGY(GeneralAsset.BLANK, 4),
 	//Ratmogrify T4
@@ -440,7 +444,7 @@ public enum Talent {
 	int maxPoints;
 
 	// tiers 1/2/3/4 start at levels 2/7/13/21
-	public static int[] tierLevelThresholds = new int[]{0, 2, 7, 13, 21, 31};
+	public static int[] tierLevelThresholds = new int[]{0, 2, 7, 13, 21, 37, 43};
 
 	Talent( Asset asset){
 		this(asset, 2);
@@ -500,6 +504,7 @@ public enum Talent {
 	}
 
 	public static void onTalentUpgraded( Hero hero, Talent talent ){
+		if (talent == LG_LIFE) hero.updateHT(true);
 		//for metamorphosis
 		if (talent == IRON_WILL && hero.heroClass.base() != HeroClass.WARRIOR){
 			Buff.affect(hero, BrokenSeal.WarriorShield.class);
@@ -908,7 +913,7 @@ public enum Talent {
 		}
 	};
 
-	public static final int MAX_TALENT_TIERS = 4;
+	public static final int MAX_TALENT_TIERS = 5;
 
 	public static void initClassTalents( Hero hero ){
 		initClassTalents( hero.heroClass, hero.talents, hero.metamorphedTalents );
@@ -1018,8 +1023,10 @@ public enum Talent {
 		}
 		tierTalents.clear();
 
-		//tier4
-		//TBD
+		//faixa 5, Lendária: igual para todos
+		for (Talent talent : new Talent[]{LG_FORCE, LG_LIFE, LG_CHARGE, LG_LUCK}){
+			talents.get(4).put(talent, 0);
+		}
 	}
 
 	public static void initSubclassTalents( Hero hero ){

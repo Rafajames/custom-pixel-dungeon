@@ -284,15 +284,22 @@ public class AutoTest {
 		}
 		int oldLvl = hero.lvl;
 		hero.lvl = com.qsr.customspd.actors.hero.Hero.MAX_LEVEL;
-		int capacity = 0, points = 0;
-		int extra = hero.extraTalentPointsLeft();
+		int capacity = 0;
 		for (int tier = 1; tier <= com.qsr.customspd.actors.hero.Talent.MAX_TALENT_TIERS; tier++) {
 			for (com.qsr.customspd.actors.hero.Talent t : hero.talents.get(tier-1).keySet()) capacity += t.maxPoints();
-			points += hero.talentPointsAvailable(tier) - extra + hero.talentPointsSpent(tier);
 		}
-		points += extra;
+		hero.lvl = 41;
+		int points = com.qsr.customspd.actors.hero.Hero.talentPointsEarned(41);
+		//tudo numa faixa só tem de sair do saldo de todas
+		int before = hero.talentPool();
+		com.qsr.customspd.actors.hero.Talent first = hero.talents.get(0).keySet().iterator().next();
+		int had = hero.talents.get(0).get(first);
+		hero.talents.get(0).put(first, had + 1);
+		boolean shared = hero.talentPool() == before - 1 && hero.talentPointsAvailable(5) == hero.talentPool();
+		hero.talents.get(0).put(first, had);
+		if (!shared) points = -1;
 		hero.lvl = oldLvl;
-		log((points >= capacity ? "OK" : "FALHA") + " talentos nivel50 " + hero.heroClass.name() + " pontos=" + points + " capacidade=" + capacity);
+		log((points >= capacity ? "OK" : "FALHA") + " talentos nivel41 " + hero.heroClass.name() + " pontos=" + points + " capacidade=" + capacity);
 	}
 
 	/** Chave Esqueleto: equipada abre com carga, gasta a carga e recarrega com o tempo */
