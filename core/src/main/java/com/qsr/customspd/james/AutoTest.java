@@ -220,6 +220,7 @@ public class AutoTest {
 			novidades();
 			quatro();
 			seis();
+			aldeia();
 		}
 		next();
 	}
@@ -482,6 +483,21 @@ public class AutoTest {
 			log((recipe && damage ? "OK" : "FALHA") + " receita=" + recipe + " dano+20=" + s.max() + " (antes " + s.max(20) + ", +10 " + s.max(10) + ")");
 		} catch (Throwable e) {
 			log("FALHA quatro: " + e);
+		}
+	}
+
+	/** simula um mod que troca o mapa inteiro: o jogo ainda tem de começar na aldeia */
+	private static void aldeia() {
+		try {
+			String base = com.badlogic.gdx.Gdx.files.internal("dungeon/dungeon.json").readString();
+			String mod = "{\"start\":\"a\",\"dungeon\":{\"a\":{\"depth\":1,\"entrances\":[\"surface\"]}}}";
+			String out = com.qsr.customspd.modding.JsonConfigRetriever.INSTANCE.withTown(
+					(kotlinx.serialization.json.JsonObject) kotlinx.serialization.json.Json.Default.parseToJsonElement(base),
+					(kotlinx.serialization.json.JsonObject) kotlinx.serialization.json.Json.Default.parseToJsonElement(mod)).toString();
+			boolean ok = out.startsWith("{\"start\":\"Town\"") && out.contains("\"exits\":[\"a\"]") && out.contains("\"entrances\":[\"Town\"]");
+			log((ok ? "OK" : "FALHA") + " aldeia com mod de mapa");
+		} catch (Throwable e) {
+			log("FALHA aldeia: " + e);
 		}
 	}
 

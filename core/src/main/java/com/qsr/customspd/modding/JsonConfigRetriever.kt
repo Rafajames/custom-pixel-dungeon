@@ -1,5 +1,6 @@
 package com.qsr.customspd.modding
 
+import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.decodeFromString
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.Json.Default.parseToJsonElement
@@ -25,13 +26,40 @@ object JsonConfigRetriever {
             ).toString()
         )
 
-    fun retrieveDungeonLayout(): DungeonLayout =
-        Json.decodeFromString(
-            ModManager.getAllModdedAssetFilePaths("dungeon/dungeon.json").reversed().fold(
-                parseToJsonElement(ModManager.getAssetFileHandle("dungeon/dungeon.json").readString()),
-                ::mergeDungeonLayouts
-            ).toString()
-        )
+    fun retrieveDungeonLayout(): DungeonLayout {
+        val base = parseToJsonElement(ModManager.getAssetFileHandle("dungeon/dungeon.json").readString())
+        val merged = ModManager.getAllModdedAssetFilePaths("dungeon/dungeon.json").reversed()
+            .fold(base, ::mergeDungeonLayouts)
+        return Json.decodeFromString(withTown(base as JsonObject, merged as JsonObject).toString())
+    }
+
+    /** a aldeia é sempre o começo do jogo, mesmo quando um mod traz o próprio mapa */
+    fun withTown(base: JsonObject, layout: JsonObject): JsonObject {
+        val dungeon = layout["dungeon"]!!.jsonObject
+        val start = layout["start"]!!.jsonPrimitive.content
+        //mod com uma "Town" própria que não é o começo: não mexe
+        if (start != "Town" && dungeon.containsKey("Town")) return layout
+        var town = (dungeon["Town"] ?: base["dungeon"]!!.jsonObject["Town"]!!).jsonObject
+        val first = if (start == "Town") town["exits"]!!.jsonArray[0].jsonPrimitive.content else start
+        val level = dungeon[first]?.jsonObject ?: return layout
+        if (start != "Town") {
+            town = JsonObject(town + mapOf(
+                "exits" to JsonArray(listOf(JsonPrimitive(first))),
+                "chasm" to JsonPrimitive(first)
+            ))
+        }
+        val old = level["entrances"]?.jsonArray?.map { it.jsonPrimitive.content } ?: emptyList()
+        val entrances = when {
+            "Town" in old -> old
+            "surface" in old -> old.map { if (it == "surface") "Town" else it }
+            else -> old + "Town"
+        }
+        val newLevel = JsonObject(level + ("entrances" to JsonArray(entrances.map { JsonPrimitive(it) })))
+        return JsonObject(layout + mapOf(
+            "start" to JsonPrimitive("Town"),
+            "dungeon" to JsonObject(dungeon + mapOf("Town" to town, first to newLevel))
+        ))
+    }
 
     fun retrieveHeroConfig(type: String): HeroConfig =
         Json.decodeFromString(
