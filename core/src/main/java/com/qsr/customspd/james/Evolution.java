@@ -204,7 +204,13 @@ public class Evolution {
 		}
 		if (cost > 0) need += " e " + cost + " fragmentos";
 		if (copy == null || fragments(hero) < cost) {
-			GameScene.show(new WndMessage("Para a evolução " + STAGES[stage] + " você precisa de " + need + "."));
+			GameScene.show(new WndMessage("Para a evolução " + STAGES[stage] + " você precisa de " + need + ".") {
+				@Override
+				public void onBackPressed() {
+					super.onBackPressed();
+					open(hero);
+				}
+			});
 			return;
 		}
 		GameScene.show(new WndOptions("Evoluir para " + STAGES[stage] + "?",
@@ -213,6 +219,7 @@ public class Evolution {
 			@Override
 			protected void onSelect(int index) {
 				if (index == 0) evolve(hero, base, copy, cost);
+				open(hero);
 			}
 		});
 	}

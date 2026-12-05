@@ -131,13 +131,18 @@ public class SalvageBench extends NPC {
 				"Desmontar", "Cancelar") {
 			@Override
 			protected void onSelect( int index ) {
-				if (index != 0) return;
+				//a lista volta sozinha; só fecha quando o jogador tocar fora
+				if (index != 0) {
+					openSelector(hero);
+					return;
+				}
 				item.detachAll(hero.belongings.backpack);
 				Sample.INSTANCE.play(Assets.Sounds.EVOKE);
 				hero.sprite.operate(hero.pos);
 				GLog.i("Você desmontou o item: +" + value + " fragmento(s).");
 				Fragments.give(hero, value);
 				hero.spendAndNext(1f);
+				openSelector(hero);
 			}
 		});
 	}

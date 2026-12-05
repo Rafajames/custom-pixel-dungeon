@@ -108,6 +108,7 @@ public class Merchant extends NPC {
 				Item item = stock.get(index);
 				if (Dungeon.gold < price(item)) {
 					GLog.w("Ouro insuficiente.");
+					shop(hero);
 					return;
 				}
 				Dungeon.gold -= price(item);
@@ -115,6 +116,7 @@ public class Merchant extends NPC {
 				if (!item.collect()) Dungeon.level.drop(item, hero.pos).sprite.drop();
 				GLog.p("Você comprou: " + item.title());
 				Item.updateQuickslot();
+				if (!stock.isEmpty()) shop(hero);
 			}
 		});
 	}
