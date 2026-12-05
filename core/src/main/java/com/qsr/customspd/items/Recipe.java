@@ -166,7 +166,8 @@ public abstract class Recipe {
 	//*******
 
 	private static Recipe[] variableRecipes = new Recipe[]{
-			new LiquidMetal.Recipe()
+			new LiquidMetal.Recipe(),
+			new com.qsr.customspd.james.TransmutationRecipe()
 	};
 	
 	private static Recipe[] oneIngredientRecipes = new Recipe[]{

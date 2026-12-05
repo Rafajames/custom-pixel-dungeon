@@ -360,6 +360,9 @@ public class QuickRecipe extends Component {
 				result.add(null);
 				result.add(new QuickRecipe(new ArcaneCatalyst.Recipe(), new ArrayList<>(Arrays.asList(new Scroll.PlaceHolder(), new Runestone.PlaceHolder())), new ArcaneCatalyst()));
 				result.add(new QuickRecipe(new ArcaneCatalyst.Recipe(), new ArrayList<>(Arrays.asList(new Scroll.PlaceHolder(), new Plant.Seed.PlaceHolder())), new ArcaneCatalyst()));
+				result.add(null);
+				result.add(null);
+				result.add(new QuickRecipe(new com.qsr.customspd.james.TransmutationRecipe(), new ArrayList<Item>(Arrays.asList(new Runestone.PlaceHolder().quantity(3))), new com.qsr.customspd.items.scrolls.ScrollOfTransmutation()));
 				return result;
 			case 8:
 				result.add(new QuickRecipe(new CausticBrew.Recipe()));

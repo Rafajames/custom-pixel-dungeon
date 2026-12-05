@@ -177,6 +177,23 @@ public class AutoTest {
 			m.sprite();
 			if ((m.name() + m.description()).contains("!!!")) mobs.append(" sem-texto:").append(mob);
 		}
+		if (Merchant.here(name)) {
+			boolean found = false;
+			for (Mob m : Dungeon.level.mobs) if (m instanceof Merchant) {
+				found = true;
+				com.watabou.utils.Bundle mb = new com.watabou.utils.Bundle();
+				mb.put("m", m);
+				mb.get("m");
+			}
+			log((found ? "OK" : "FALHA") + " mercador " + name);
+		}
+		for (int region = 0; region < 5; region++) {
+			if (!name.equals(MiniBoss.floorOf(region))) continue;
+			Mob boss = null;
+			for (Mob m : Dungeon.level.mobs) if (m.buff(MiniBoss.class) != null) boss = m;
+			log((boss != null ? "OK" : "FALHA") + " mini-chefe regiao " + region + " andar " + name + (boss != null ? " " + boss.name() + " vida=" + boss.HT : ""));
+			if (boss != null) MiniBoss.loot(boss);
+		}
 		log("OK andar " + name + " " + Dungeon.level.getClass().getSimpleName()
 				+ " inimigos=" + Dungeon.level.mobs.size() + mobs);
 		if (index == floors.size() - 1) {
@@ -187,6 +204,7 @@ public class AutoTest {
 			trinkets();
 			cleric();
 			novidades();
+			quatro();
 		}
 		next();
 	}
@@ -433,6 +451,22 @@ public class AutoTest {
 			StringBuilder t = new StringBuilder("FALHA novidades: " + e);
 			for (int i = 0; i < Math.min(6, e.getStackTrace().length); i++) t.append(" | ").append(e.getStackTrace()[i]);
 			log(t.toString());
+		}
+	}
+
+	private static void quatro() {
+		try {
+			TransmutationRecipe r = new TransmutationRecipe();
+			java.util.ArrayList<Item> in = new java.util.ArrayList<>();
+			in.add(new com.qsr.customspd.items.stones.StoneOfShock().quantity(2));
+			in.add(new com.qsr.customspd.items.stones.StoneOfBlink());
+			boolean recipe = com.qsr.customspd.items.Recipe.findRecipes(in).size() > 0 && r.brew(in) != null && in.get(0).quantity() == 0;
+			com.qsr.customspd.items.weapon.melee.Longsword s = new com.qsr.customspd.items.weapon.melee.Longsword();
+			s.level(20);
+			boolean damage = s.max() < s.max(20) && s.max() > s.max(10);
+			log((recipe && damage ? "OK" : "FALHA") + " receita=" + recipe + " dano+20=" + s.max() + " (antes " + s.max(20) + ", +10 " + s.max(10) + ")");
+		} catch (Throwable e) {
+			log("FALHA quatro: " + e);
 		}
 	}
 

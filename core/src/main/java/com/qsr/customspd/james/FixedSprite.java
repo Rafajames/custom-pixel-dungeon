@@ -27,6 +27,9 @@ public abstract class FixedSprite extends MobSprite {
 	public static class PriestessSprite extends FixedSprite {
 		public PriestessSprite() { super(GeneralAsset.JAMES_PRIESTESS, 1f); }
 	}
+	public static class MerchantSprite extends FixedSprite {
+		public MerchantSprite() { super(GeneralAsset.JAMES_MERCHANT, 1f); }
+	}
 	public static class GuardianSprite extends FixedSprite {
 		public GuardianSprite() { super(GeneralAsset.JAMES_GUARDIAN, 1.5f); }
 	}

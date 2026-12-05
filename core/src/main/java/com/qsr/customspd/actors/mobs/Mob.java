@@ -899,6 +899,8 @@ public abstract class Mob extends Char {
 	}
 	
 	public void rollToDropLoot(){
+		if (buff(com.qsr.customspd.james.MiniBoss.class) != null) com.qsr.customspd.james.MiniBoss.loot(this);
+
 		//Modo Desafio: campeão sempre deixa um prêmio
 		if (com.qsr.customspd.james.Cheats.challenge()
 				&& !buffs(com.qsr.customspd.actors.buffs.ChampionEnemy.class).isEmpty()) {

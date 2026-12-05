@@ -222,7 +222,13 @@ abstract public class KindOfWeapon extends EquipableItem {
 	}
 
 	public int max(){
-		return max(buffedLvl());
+		int lvl = buffedLvl();
+		//acima de +10 cada melhoria rende só metade no dano máximo
+		if (lvl > 10 && this instanceof com.qsr.customspd.items.weapon.melee.MeleeWeapon) {
+			int base = max(10);
+			return base + (max(lvl) - base) / 2;
+		}
+		return max(lvl);
 	}
 
 	abstract public int min(int lvl);

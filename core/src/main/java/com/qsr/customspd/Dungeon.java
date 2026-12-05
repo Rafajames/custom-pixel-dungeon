@@ -456,6 +456,8 @@ public class Dungeon {
 
 		com.qsr.customspd.james.SalvageBench.ensure(level, pos);
 		com.qsr.customspd.james.Priestess.ensure(level, pos);
+		com.qsr.customspd.james.Merchant.ensure(level, pos);
+		com.qsr.customspd.james.MiniBoss.ensure(level, pos);
 
 		Actor.init();
 

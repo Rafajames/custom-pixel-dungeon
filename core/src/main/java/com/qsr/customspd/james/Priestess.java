@@ -55,7 +55,7 @@ public class Priestess extends NPC {
 	}
 
 	/** casa livre com todo o entorno livre */
-	private static boolean open(Level level, int cell) {
+	static boolean open(Level level, int cell) {
 		for (int step : PathFinder.NEIGHBOURS9) {
 			int near = cell + step;
 			if (!level.passable[near] || level.findMob(near) != null || level.heaps.get(near) != null) return false;

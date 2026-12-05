@@ -37,6 +37,8 @@ public class Ending {
 		public int purified = 0;
 		public int timeline = 1;
 		public int bonuses = 0;
+		/** regiões cujo mini-chefe já apareceu */
+		public int miniBosses = 0;
 
 		@Override public boolean act() { spend(TICK); return true; }
 
@@ -47,6 +49,7 @@ public class Ending {
 			b.put("purified", purified);
 			b.put("timeline", timeline);
 			b.put("bonuses", bonuses);
+			b.put("miniBosses", miniBosses);
 		}
 
 		@Override
@@ -56,6 +59,7 @@ public class Ending {
 			purified = b.getInt("purified");
 			timeline = b.getInt("timeline");
 			bonuses = b.getInt("bonuses");
+			miniBosses = b.getInt("miniBosses");
 		}
 	}
 
@@ -77,6 +81,7 @@ public class Ending {
 	/** linhas do tempo 2 e 3: inimigos batem e aguentam 15% ou 30% mais */
 	public static int scale(Char target, Object src, int dmg) {
 		if (Dungeon.hero == null || dmg <= 0) return dmg;
+		if (target == Dungeon.hero && src instanceof Mob && ((Mob) src).buff(MiniBoss.class) != null) dmg = Math.round(dmg * 1.4f);
 		State s = Dungeon.hero.buff(State.class);
 		if (s == null || s.timeline <= 1) return dmg;
 		float factor = 1f + 0.15f * (s.timeline - 1);
