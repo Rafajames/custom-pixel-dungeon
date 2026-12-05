@@ -74,13 +74,13 @@ public enum HeroClass {
 	HUNTRESS( HeroSubClass.SNIPER, HeroSubClass.WARDEN ),
 	DUELIST( HeroSubClass.CHAMPION, HeroSubClass.MONK ),
 	//personagens novos: herdam talentos, visual e regras de uma classe base
-	FIGHTER( HeroSubClass.BERSERKER, HeroSubClass.GLADIATOR ),
-	ARCHER( HeroSubClass.SNIPER, HeroSubClass.WARDEN ),
-	SPECTRAL( HeroSubClass.CHAMPION, HeroSubClass.MONK ),
-	SUMMONER( HeroSubClass.BATTLEMAGE, HeroSubClass.WARLOCK ),
-	ELEMENTAL( HeroSubClass.BERSERKER, HeroSubClass.GLADIATOR ),
+	FIGHTER( HeroSubClass.PUGILIST, HeroSubClass.MARTIAL ),
+	ARCHER( HeroSubClass.MARKSMAN, HeroSubClass.HUNTER ),
+	SPECTRAL( HeroSubClass.REAPER, HeroSubClass.VEILWALKER ),
+	SUMMONER( HeroSubClass.COMMANDER, HeroSubClass.OCCULTIST ),
+	ELEMENTAL( HeroSubClass.FLAMELORD, HeroSubClass.FROSTLORD ),
 	CLERIC( HeroSubClass.PRIEST, HeroSubClass.PALADIN ),
-	NECROMANCER( HeroSubClass.BATTLEMAGE, HeroSubClass.WARLOCK );
+	NECROMANCER( HeroSubClass.LICH, HeroSubClass.BONELORD ),
 
 	public HeroClass base(){
 		switch (this) {
@@ -358,6 +358,15 @@ public enum HeroClass {
 	}
 
 	public ArmorAbility[] armorAbilities(){
+		switch (this) {
+			case FIGHTER: return new ArmorAbility[]{new com.qsr.customspd.james.Powers.QuakeStomp(), new com.qsr.customspd.james.Powers.Meteor(), new com.qsr.customspd.james.Powers.Adrenaline()};
+			case ELEMENTAL: return new ArmorAbility[]{new com.qsr.customspd.james.Powers.Supernova(), new com.qsr.customspd.james.Powers.Zero(), new com.qsr.customspd.james.Powers.Thunder()};
+			case SPECTRAL: return new ArmorAbility[]{new com.qsr.customspd.james.Powers.Blades(), new com.qsr.customspd.james.Powers.Execution(), new com.qsr.customspd.james.Powers.Veil()};
+			case ARCHER: return new ArmorAbility[]{new com.qsr.customspd.james.Powers.Rain(), new com.qsr.customspd.james.Powers.Piercer(), new com.qsr.customspd.james.Powers.Thorns()};
+			case SUMMONER: return new ArmorAbility[]{new com.qsr.customspd.james.Powers.Legion(), new com.qsr.customspd.james.Powers.Warcry(), new com.qsr.customspd.james.Powers.Shock()};
+			case NECROMANCER: return new ArmorAbility[]{new com.qsr.customspd.james.Powers.Harvest(), new com.qsr.customspd.james.Powers.Undead(), new com.qsr.customspd.james.Powers.Plague()};
+			default: break;
+		}
 		if (this == CLERIC) {
 			return new ArmorAbility[]{new com.qsr.customspd.actors.hero.abilities.cleric.AscendedForm(),
 					new com.qsr.customspd.actors.hero.abilities.cleric.Trinity(),

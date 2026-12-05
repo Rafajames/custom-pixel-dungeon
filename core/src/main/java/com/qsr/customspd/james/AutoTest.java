@@ -194,6 +194,19 @@ public class AutoTest {
 			log((boss != null ? "OK" : "FALHA") + " mini-chefe regiao " + region + " andar " + name + (boss != null ? " " + boss.name() + " vida=" + boss.HT : ""));
 			if (boss != null) MiniBoss.loot(boss);
 		}
+		Class<?> hazard = Hazards.typeFor(name);
+		if (hazard != null) {
+			boolean found = false;
+			for (com.qsr.customspd.actors.blobs.Blob b : Dungeon.level.blobs.values()) {
+				if (b.getClass() != hazard) continue;
+				found = b.volume > 0;
+				com.watabou.utils.Bundle hb = new com.watabou.utils.Bundle();
+				hb.put("h", b);
+				hb.get("h");
+				for (int t = 0; t < 30; t++) { Dungeon.hero.HP = Dungeon.hero.HT; b.act(); }
+			}
+			log((found ? "OK" : "FALHA") + " perigo " + hazard.getSimpleName() + " " + name);
+		}
 		log("OK andar " + name + " " + Dungeon.level.getClass().getSimpleName()
 				+ " inimigos=" + Dungeon.level.mobs.size() + mobs);
 		if (index == floors.size() - 1) {
@@ -205,6 +218,7 @@ public class AutoTest {
 			cleric();
 			novidades();
 			quatro();
+			seis();
 		}
 		next();
 	}
@@ -467,6 +481,60 @@ public class AutoTest {
 			log((recipe && damage ? "OK" : "FALHA") + " receita=" + recipe + " dano+20=" + s.max() + " (antes " + s.max(20) + ", +10 " + s.max(10) + ")");
 		} catch (Throwable e) {
 			log("FALHA quatro: " + e);
+		}
+	}
+
+	private static void seis() {
+		Hero hero = Dungeon.hero;
+		com.qsr.customspd.actors.hero.HeroClass cls = hero.heroClass;
+		com.qsr.customspd.actors.hero.HeroSubClass old = hero.subClass;
+		try {
+			for (int r = 0; r < 5; r++) {
+				Mob m = NewMobs.of(r);
+				m.pos = Dungeon.level.randomRespawnCell(m);
+				com.qsr.customspd.scenes.GameScene.add(m);
+				m.damage(100000, hero);
+				log("OK inimigo " + m.name());
+			}
+			for (com.qsr.customspd.actors.hero.HeroClass c : com.qsr.customspd.actors.hero.HeroClass.values()) {
+				if (!c.isNew() || c == com.qsr.customspd.actors.hero.HeroClass.CLERIC) continue;
+				int n = 0;
+				for (com.qsr.customspd.actors.hero.HeroSubClass sc : c.subClasses()) {
+					java.util.ArrayList<java.util.LinkedHashMap<com.qsr.customspd.actors.hero.Talent, Integer>> t = new java.util.ArrayList<>();
+					com.qsr.customspd.actors.hero.Talent.initClassTalents(c, t);
+					com.qsr.customspd.actors.hero.Talent.initSubclassTalents(sc, t);
+					for (com.qsr.customspd.actors.hero.Talent x : t.get(2).keySet()) { if (x.title().contains("!") || x.desc().contains("!!!")) throw new Exception("texto " + x); n++; }
+					sc.title(); sc.desc(); sc.shortDesc();
+				}
+				for (com.qsr.customspd.actors.hero.abilities.ArmorAbility a : c.armorAbilities()) {
+					for (com.qsr.customspd.actors.hero.Talent x : a.talents()) { x.title(); x.desc(); x.icon(); }
+					hero.heroClass = c;
+					hero.HP = hero.HT;
+					com.qsr.customspd.items.armor.ClassArmor armor = com.qsr.customspd.items.armor.ClassArmor.upgrade(hero, new com.qsr.customspd.items.armor.ClothArmor());
+					armor.charge = 100;
+					hero.armorAbility = a;
+					Mob m = NewMobs.of(1);
+					for (int step : com.watabou.utils.PathFinder.NEIGHBOURS8) {
+						int cell = hero.pos + step;
+						if (Dungeon.level.passable[cell] && com.qsr.customspd.actors.Actor.findChar(cell) == null) { m.pos = cell; break; }
+					}
+					com.qsr.customspd.scenes.GameScene.add(m);
+					Dungeon.observe();
+					java.lang.reflect.Method run = Powers.Power.class.getDeclaredMethod("activate", com.qsr.customspd.items.armor.ClassArmor.class, Hero.class, Integer.class);
+					run.setAccessible(true);
+					run.invoke(a, armor, hero, a.targetingPrompt() == null ? hero.pos : m.pos);
+					if (m.isAlive()) m.damage(100000, hero);
+					log((armor.charge < 100 ? "OK" : "FALHA") + " poder " + c + " " + a.name());
+				}
+				log((n >= 6 ? "OK" : "FALHA") + " subclasses " + c + " talentos=" + n);
+			}
+		} catch (Throwable e) {
+			log("FALHA seis: " + e + (e.getCause() != null ? " " + e.getCause() : ""));
+		} finally {
+			hero.heroClass = cls;
+			hero.subClass = old;
+			hero.armorAbility = null;
+			hero.HP = hero.HT;
 		}
 	}
 

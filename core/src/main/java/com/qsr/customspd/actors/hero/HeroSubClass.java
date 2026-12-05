@@ -50,7 +50,21 @@ public enum HeroSubClass {
 
 	//Clérigo do Shattered
 	PRIEST(HeroIcon.PRIEST),
-	PALADIN(HeroIcon.PALADIN);
+	PALADIN(HeroIcon.PALADIN),
+
+	//subclasses dos personagens novos
+	PUGILIST(HeroIcon.BERSERKER),
+	MARTIAL(HeroIcon.BERSERKER),
+	FLAMELORD(HeroIcon.GLADIATOR),
+	FROSTLORD(HeroIcon.GLADIATOR),
+	REAPER(HeroIcon.CHAMPION),
+	VEILWALKER(HeroIcon.CHAMPION),
+	MARKSMAN(HeroIcon.SNIPER),
+	HUNTER(HeroIcon.SNIPER),
+	COMMANDER(HeroIcon.BATTLEMAGE),
+	OCCULTIST(HeroIcon.BATTLEMAGE),
+	LICH(HeroIcon.WARLOCK),
+	BONELORD(HeroIcon.WARLOCK);
 
 	final Asset icon;
 

@@ -550,6 +550,7 @@ public abstract class Level implements Bundlable {
 		} else {
 			m = Reflection.newInstance(mobClass);
 		}
+		m = com.qsr.customspd.james.NewMobs.maybe(m);
 		ChampionEnemy.rollForChampion(m);
 		//a região é longa: os inimigos ganham vida e continuam dando experiência conforme se avança
 		float progress = Dungeon.regionProgress();

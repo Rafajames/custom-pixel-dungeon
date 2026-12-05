@@ -22,7 +22,7 @@ import java.util.Map;
 /** Talentos próprios dos personagens novos: cada um é um efeito com um valor por ponto. */
 public class ClassTalents {
 
-	private enum E { ALLY, CAST_HASTE, CAST_HEAL, CAST_SHIELD, DEF_BLIND, DEF_DAZE, DEF_REDUCE, DEF_REFLECT, DEF_SHIELD, FURY, HIT_BLEED, HIT_BLIND, HIT_BONUS, HIT_ENERGY, HIT_LEECH, HIT_POISON, HIT_SLOW, HIT_WEAK, KILL_ENERGY, KILL_HEAL, KILL_SHIELD, MEAL_ENERGY, MEAL_HEAL, MEAL_POWER, POWER }
+	private enum E { ALLY, CAST_HASTE, CAST_HEAL, CAST_SHIELD, DEF_BLIND, DEF_DAZE, DEF_REDUCE, DEF_REFLECT, DEF_SHIELD, FURY, HIT_BLEED, HIT_BLIND, HIT_BONUS, HIT_BURN, HIT_ENERGY, HIT_LEECH, HIT_POISON, HIT_SLOW, HIT_WEAK, KILL_ENERGY, KILL_HEAL, KILL_SHIELD, MEAL_ENERGY, MEAL_HEAL, MEAL_POWER, POWER }
 
 	private static final Map<Talent, E> EFFECT = new LinkedHashMap<>();
 	private static final Map<Talent, Integer> VALUE = new LinkedHashMap<>();
@@ -32,7 +32,62 @@ public class ClassTalents {
 		VALUE.put(talent, value);
 	}
 
+	/** bônus fixos de cada subclasse nova */
+	private static Object[][] innate(com.qsr.customspd.actors.hero.HeroSubClass sub) {
+		switch (sub) {
+			case PUGILIST: return new Object[][]{{E.HIT_BONUS, 15}, {E.HIT_ENERGY, 3}};
+			case MARTIAL: return new Object[][]{{E.DEF_REDUCE, 2}, {E.DEF_REFLECT, 4}};
+			case FLAMELORD: return new Object[][]{{E.HIT_BURN, 20}, {E.POWER, 10}};
+			case FROSTLORD: return new Object[][]{{E.HIT_SLOW, 25}, {E.DEF_SHIELD, 20}};
+			case REAPER: return new Object[][]{{E.FURY, 35}, {E.KILL_SHIELD, 6}};
+			case VEILWALKER: return new Object[][]{{E.DEF_DAZE, 25}, {E.CAST_HASTE, 2}};
+			case MARKSMAN: return new Object[][]{{E.POWER, 25}, {E.HIT_BLIND, 10}};
+			case HUNTER: return new Object[][]{{E.HIT_POISON, 25}, {E.KILL_HEAL, 4}};
+			case COMMANDER: return new Object[][]{{E.ALLY, 25}, {E.KILL_ENERGY, 6}};
+			case OCCULTIST: return new Object[][]{{E.HIT_WEAK, 25}, {E.CAST_SHIELD, 8}};
+			case LICH: return new Object[][]{{E.POWER, 25}, {E.KILL_ENERGY, 10}};
+			case BONELORD: return new Object[][]{{E.ALLY, 20}, {E.DEF_REDUCE, 2}};
+			default: return new Object[0][];
+		}
+	}
+
 	static {
+		add(Talent.SC_PUGILIST_1, E.HIT_ENERGY, 3);
+		add(Talent.SC_PUGILIST_2, E.HIT_BONUS, 10);
+		add(Talent.SC_PUGILIST_3, E.FURY, 15);
+		add(Talent.SC_MARTIAL_1, E.DEF_REDUCE, 1);
+		add(Talent.SC_MARTIAL_2, E.DEF_REFLECT, 3);
+		add(Talent.SC_MARTIAL_3, E.KILL_HEAL, 3);
+		add(Talent.SC_FLAMELORD_1, E.HIT_BURN, 8);
+		add(Talent.SC_FLAMELORD_2, E.POWER, 10);
+		add(Talent.SC_FLAMELORD_3, E.KILL_ENERGY, 6);
+		add(Talent.SC_FROSTLORD_1, E.HIT_SLOW, 8);
+		add(Talent.SC_FROSTLORD_2, E.DEF_SHIELD, 8);
+		add(Talent.SC_FROSTLORD_3, E.CAST_SHIELD, 5);
+		add(Talent.SC_REAPER_1, E.HIT_BONUS, 10);
+		add(Talent.SC_REAPER_2, E.KILL_HEAL, 3);
+		add(Talent.SC_REAPER_3, E.FURY, 15);
+		add(Talent.SC_VEILWALKER_1, E.DEF_DAZE, 8);
+		add(Talent.SC_VEILWALKER_2, E.CAST_HASTE, 1);
+		add(Talent.SC_VEILWALKER_3, E.DEF_REDUCE, 1);
+		add(Talent.SC_MARKSMAN_1, E.HIT_BONUS, 10);
+		add(Talent.SC_MARKSMAN_2, E.HIT_WEAK, 8);
+		add(Talent.SC_MARKSMAN_3, E.POWER, 10);
+		add(Talent.SC_HUNTER_1, E.HIT_POISON, 8);
+		add(Talent.SC_HUNTER_2, E.HIT_BLEED, 8);
+		add(Talent.SC_HUNTER_3, E.KILL_ENERGY, 6);
+		add(Talent.SC_COMMANDER_1, E.ALLY, 10);
+		add(Talent.SC_COMMANDER_2, E.HIT_BONUS, 10);
+		add(Talent.SC_COMMANDER_3, E.KILL_ENERGY, 6);
+		add(Talent.SC_OCCULTIST_1, E.HIT_WEAK, 8);
+		add(Talent.SC_OCCULTIST_2, E.CAST_SHIELD, 5);
+		add(Talent.SC_OCCULTIST_3, E.POWER, 10);
+		add(Talent.SC_LICH_1, E.POWER, 10);
+		add(Talent.SC_LICH_2, E.HIT_SLOW, 8);
+		add(Talent.SC_LICH_3, E.KILL_SHIELD, 4);
+		add(Talent.SC_BONELORD_1, E.ALLY, 10);
+		add(Talent.SC_BONELORD_2, E.DEF_REDUCE, 1);
+		add(Talent.SC_BONELORD_3, E.HIT_LEECH, 8);
 		add(Talent.FT_QUICK_HANDS, E.HIT_ENERGY, 4);
 		add(Talent.FT_GUARD, E.DEF_REDUCE, 1);
 		add(Talent.FT_PROTEIN, E.MEAL_POWER, 30);
@@ -110,6 +165,9 @@ public class ClassTalents {
 		for (Map.Entry<Talent, E> entry : EFFECT.entrySet()) {
 			if (entry.getValue() == effect) total += hero.pointsInTalent(entry.getKey()) * VALUE.get(entry.getKey());
 		}
+		if (hero.subClass != null) {
+			for (Object[] bonus : innate(hero.subClass)) if (bonus[0] == effect) total += (Integer) bonus[1];
+		}
 		return total;
 	}
 
@@ -138,6 +196,7 @@ public class ClassTalents {
 	public static int onHit(Hero hero, Char enemy, int damage) {
 		damage += Math.round(damage * get(E.HIT_BONUS) / 100f);
 		energy(hero, get(E.HIT_ENERGY));
+		if (roll(E.HIT_BURN)) Buff.affect(enemy, com.qsr.customspd.actors.buffs.Burning.class).reignite(enemy);
 		if (roll(E.HIT_BLEED)) Buff.affect(enemy, Bleeding.class).set(2 + hero.lvl / 4f);
 		if (roll(E.HIT_POISON)) Buff.affect(enemy, Poison.class).set(3 + hero.lvl / 3);
 		if (roll(E.HIT_BLIND)) Buff.prolong(enemy, Blindness.class, 3f);
