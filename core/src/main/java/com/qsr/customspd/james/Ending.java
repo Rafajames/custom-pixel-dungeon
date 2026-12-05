@@ -196,11 +196,19 @@ public class Ending {
 		}
 		GamesInProgress.selectedClass = hero.heroClass;
 		Dungeon.daily = Dungeon.dailyReplay = false;
-		Dungeon.deleteGame(GamesInProgress.curSlot, true);
-		Dungeon.hero = null;
 		InterlevelScene.curTransition = null;
 		InterlevelScene.mode = InterlevelScene.Mode.DESCEND;
-		Game.switchScene(InterlevelScene.class);
+		Game.switchScene(InterlevelScene.class, new Game.SceneChangeCallback() {
+			@Override
+			public void beforeCreate() {
+				//só aqui a tela antiga já fechou e o turno em andamento terminou
+				Dungeon.deleteGame(GamesInProgress.curSlot, true);
+				Dungeon.hero = null;
+			}
+
+			@Override
+			public void afterCreate() {}
+		});
 	}
 
 	/** chamado ao criar um jogo novo */
