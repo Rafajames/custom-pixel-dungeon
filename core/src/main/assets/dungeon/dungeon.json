@@ -23,7 +23,7 @@
     "2": {
       "depth": 2,
       "type": "regular",
-      "layout": "SewerLevel",
+      "layout": "DeepForestLevel",
       "entrances": [
         "1"
       ],
@@ -43,7 +43,7 @@
     "3": {
       "depth": 3,
       "type": "regular",
-      "layout": "SewerLevel",
+      "layout": "ForestLevel",
       "entrances": [
         "2"
       ],
@@ -65,7 +65,7 @@
     "4": {
       "depth": 4,
       "type": "regular",
-      "layout": "SewerLevel",
+      "layout": "BeachLevel",
       "entrances": [
         "3"
       ],
@@ -89,7 +89,7 @@
       "type": "regular",
       "layout": "SewerBossLevel",
       "entrances": [
-        "4f"
+        "4t"
       ],
       "exits": [
         "6"
@@ -574,7 +574,7 @@
     "4a": {
       "depth": 4,
       "type": "regular",
-      "layout": "SewerLevel",
+      "layout": "GoldenShoreLevel",
       "entrances": [
         "4"
       ],
@@ -597,7 +597,7 @@
     "4b": {
       "depth": 4,
       "type": "regular",
-      "layout": "SewerLevel",
+      "layout": "WildsLevel",
       "entrances": [
         "4a"
       ],
@@ -694,7 +694,7 @@
         "4e"
       ],
       "exits": [
-        "5"
+        "4g"
       ],
       "passage": "1",
       "bestiary": [
@@ -707,7 +707,7 @@
         "undeadgnoll",
         "fiddlercrab"
       ],
-      "chasm": "5"
+      "chasm": "4g"
     },
     "9a": {
       "depth": 9,
@@ -1377,6 +1377,328 @@
       ],
       "chasm": "25",
       "spawner_cooldown": 40
+    },
+    "4g": {
+      "depth": 4,
+      "type": "regular",
+      "layout": "MeadowLevel",
+      "entrances": [
+        "4f"
+      ],
+      "exits": [
+        "4h"
+      ],
+      "passage": "1",
+      "bestiary": [
+        "Crab",
+        "Crab",
+        "Slime",
+        "Slime",
+        "cockroach",
+        "novicescout",
+        "noob",
+        "blackmamba"
+      ],
+      "chasm": "4h"
+    },
+    "4h": {
+      "depth": 4,
+      "type": "regular",
+      "layout": "SnowfieldLevel",
+      "entrances": [
+        "4g"
+      ],
+      "exits": [
+        "4i"
+      ],
+      "passage": "1",
+      "bestiary": [
+        "Crab",
+        "Crab",
+        "Slime",
+        "Slime",
+        "blackmamba",
+        "undeadgnoll",
+        "fiddlercrab",
+        "firefly"
+      ],
+      "chasm": "4i"
+    },
+    "4i": {
+      "depth": 4,
+      "type": "regular",
+      "layout": "WaterGardenLevel",
+      "entrances": [
+        "4h"
+      ],
+      "exits": [
+        "4j"
+      ],
+      "passage": "1",
+      "bestiary": [
+        "Crab",
+        "Crab",
+        "Slime",
+        "Slime",
+        "firefly",
+        "littledragon",
+        "cockroach",
+        "novicescout"
+      ],
+      "chasm": "4j"
+    },
+    "4j": {
+      "depth": 4,
+      "type": "regular",
+      "layout": "HoneycombLevel",
+      "entrances": [
+        "4i"
+      ],
+      "exits": [
+        "4k"
+      ],
+      "passage": "1",
+      "bestiary": [
+        "Crab",
+        "Crab",
+        "Slime",
+        "Slime",
+        "novicescout",
+        "noob",
+        "blackmamba",
+        "undeadgnoll"
+      ],
+      "chasm": "4k"
+    },
+    "4k": {
+      "depth": 4,
+      "type": "regular",
+      "layout": "PollutedSewersLevel",
+      "entrances": [
+        "4j"
+      ],
+      "exits": [
+        "4l"
+      ],
+      "passage": "1",
+      "bestiary": [
+        "Crab",
+        "Crab",
+        "Slime",
+        "Slime",
+        "undeadgnoll",
+        "fiddlercrab",
+        "firefly",
+        "littledragon"
+      ],
+      "chasm": "4l"
+    },
+    "4l": {
+      "depth": 4,
+      "type": "regular",
+      "layout": "AbyssSewersLevel",
+      "entrances": [
+        "4k"
+      ],
+      "exits": [
+        "4m"
+      ],
+      "passage": "1",
+      "bestiary": [
+        "Crab",
+        "Crab",
+        "Slime",
+        "Slime",
+        "littledragon",
+        "cockroach",
+        "novicescout",
+        "noob"
+      ],
+      "chasm": "4m"
+    },
+    "4m": {
+      "depth": 4,
+      "type": "regular",
+      "layout": "DarkSewersLevel",
+      "entrances": [
+        "4l"
+      ],
+      "exits": [
+        "4n"
+      ],
+      "passage": "1",
+      "bestiary": [
+        "Crab",
+        "Crab",
+        "Slime",
+        "Slime",
+        "noob",
+        "blackmamba",
+        "undeadgnoll",
+        "fiddlercrab"
+      ],
+      "chasm": "4n"
+    },
+    "4n": {
+      "depth": 4,
+      "type": "regular",
+      "layout": "DeepSewersLevel",
+      "entrances": [
+        "4m"
+      ],
+      "exits": [
+        "4o"
+      ],
+      "passage": "1",
+      "bestiary": [
+        "Crab",
+        "Crab",
+        "Slime",
+        "Slime",
+        "fiddlercrab",
+        "firefly",
+        "littledragon",
+        "cockroach"
+      ],
+      "chasm": "4o"
+    },
+    "4o": {
+      "depth": 4,
+      "type": "regular",
+      "layout": "TowerSewersLevel",
+      "entrances": [
+        "4n"
+      ],
+      "exits": [
+        "4p"
+      ],
+      "passage": "1",
+      "bestiary": [
+        "Crab",
+        "Crab",
+        "Slime",
+        "Slime",
+        "cockroach",
+        "novicescout",
+        "noob",
+        "blackmamba"
+      ],
+      "chasm": "4p"
+    },
+    "4p": {
+      "depth": 4,
+      "type": "regular",
+      "layout": "OozeSewersLevel",
+      "entrances": [
+        "4o"
+      ],
+      "exits": [
+        "4q"
+      ],
+      "passage": "1",
+      "bestiary": [
+        "Crab",
+        "Crab",
+        "Slime",
+        "Slime",
+        "blackmamba",
+        "undeadgnoll",
+        "fiddlercrab",
+        "firefly"
+      ],
+      "chasm": "4q"
+    },
+    "4q": {
+      "depth": 4,
+      "type": "regular",
+      "layout": "RoyalSewersLevel",
+      "entrances": [
+        "4p"
+      ],
+      "exits": [
+        "4r"
+      ],
+      "passage": "1",
+      "bestiary": [
+        "Crab",
+        "Crab",
+        "Slime",
+        "Slime",
+        "firefly",
+        "littledragon",
+        "cockroach",
+        "novicescout"
+      ],
+      "chasm": "4r"
+    },
+    "4r": {
+      "depth": 4,
+      "type": "regular",
+      "layout": "FloodedSewersLevel",
+      "entrances": [
+        "4q"
+      ],
+      "exits": [
+        "4s"
+      ],
+      "passage": "1",
+      "bestiary": [
+        "Crab",
+        "Crab",
+        "Slime",
+        "Slime",
+        "novicescout",
+        "noob",
+        "blackmamba",
+        "undeadgnoll"
+      ],
+      "chasm": "4s"
+    },
+    "4s": {
+      "depth": 4,
+      "type": "regular",
+      "layout": "BloodSewersLevel",
+      "entrances": [
+        "4r"
+      ],
+      "exits": [
+        "4t"
+      ],
+      "passage": "1",
+      "bestiary": [
+        "Crab",
+        "Crab",
+        "Slime",
+        "Slime",
+        "undeadgnoll",
+        "fiddlercrab",
+        "firefly",
+        "littledragon"
+      ],
+      "chasm": "4t"
+    },
+    "4t": {
+      "depth": 4,
+      "type": "regular",
+      "layout": "EldritchSewersLevel",
+      "entrances": [
+        "4s"
+      ],
+      "exits": [
+        "5"
+      ],
+      "passage": "1",
+      "bestiary": [
+        "Crab",
+        "Crab",
+        "Slime",
+        "Slime",
+        "littledragon",
+        "cockroach",
+        "novicescout",
+        "noob"
+      ],
+      "chasm": "5"
     }
   },
   "rat_king_level": "5",
@@ -1515,6 +1837,25 @@
         "24c",
         "24d"
       ]
+    },
+    {
+      "quantity": 2,
+      "levels": [
+        "4g",
+        "4h",
+        "4i",
+        "4j",
+        "4k",
+        "4l",
+        "4m",
+        "4n",
+        "4o",
+        "4p",
+        "4q",
+        "4r",
+        "4s",
+        "4t"
+      ]
     }
   ],
   "sou_distribution": [
@@ -1622,6 +1963,25 @@
         "24j",
         "24k"
       ]
+    },
+    {
+      "quantity": 3,
+      "levels": [
+        "4g",
+        "4h",
+        "4i",
+        "4j",
+        "4k",
+        "4l",
+        "4m",
+        "4n",
+        "4o",
+        "4p",
+        "4q",
+        "4r",
+        "4s",
+        "4t"
+      ]
     }
   ],
   "as_distribution": [
@@ -1728,6 +2088,25 @@
         "24i",
         "24j",
         "24k"
+      ]
+    },
+    {
+      "quantity": 2,
+      "levels": [
+        "4g",
+        "4h",
+        "4i",
+        "4j",
+        "4k",
+        "4l",
+        "4m",
+        "4n",
+        "4o",
+        "4p",
+        "4q",
+        "4r",
+        "4s",
+        "4t"
       ]
     }
   ]

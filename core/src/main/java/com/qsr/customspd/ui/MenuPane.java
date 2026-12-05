@@ -78,7 +78,7 @@ public class MenuPane extends Component {
 		depthIcon = IconUtils.get(Dungeon.level.feeling);
 		add(depthIcon);
 
-		depthText = new BitmapText( Dungeon.levelName, PixelScene.pixelFont);
+		depthText = new BitmapText( Dungeon.floorLabel(), PixelScene.pixelFont);
 		depthText.hardlight( 0xCACFC2 );
 		depthText.measure();
 		add( depthText );
