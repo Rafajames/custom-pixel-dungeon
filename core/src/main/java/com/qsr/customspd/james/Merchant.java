@@ -50,7 +50,7 @@ public class Merchant extends NPC {
 		for (Mob mob : level.mobs) if (mob instanceof Merchant) return;
 		ArrayList<Integer> cells = new ArrayList<>();
 		int w = level.width();
-		for (int cell = w; cell < level.length() - w; cell++) {
+		for (int cell = w + 1; cell < level.length() - w - 1; cell++) {
 			if (cell != heroPos && Priestess.open(level, cell)) cells.add(cell);
 		}
 		if (cells.isEmpty()) return;
