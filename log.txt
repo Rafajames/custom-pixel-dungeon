@@ -1,0 +1,605 @@
+
+Welcome to Gradle 8.5!
+
+Here are the highlights of this release:
+ - Support for running on Java 21
+ - Faster first use with Kotlin DSL
+ - Improved error and warning messages
+
+For more details see https://docs.gradle.org/8.5/release-notes.html
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.5/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :android
+Configuration 'natives' was resolved during configuration time.
+This is a build performance and scalability issue.
+See https://github.com/gradle/gradle/issues/2298
+Run with --info for a stacktrace.
+
+The Kotlin Gradle plugin was loaded multiple times in different subprojects, which is not supported and may break the build. 
+This might happen in subprojects that apply the Kotlin plugins with the Gradle 'plugins { ... }' DSL if they specify explicit versions, even if the versions are equal.
+Please add the Kotlin plugin to the common parent project or the root project, then remove the versions in the subprojects.
+If the parent project does not need the plugin, add 'apply false' to the plugin line.
+See: https://docs.gradle.org/current/userguide/plugins.html#sec:subprojects_plugins_dsl
+The Kotlin plugin was loaded in the following projects: ':android', ':core'
+
+> Task :core:processResources NO-SOURCE
+> Task :services:news:shatteredNews:processResources NO-SOURCE
+> Task :services:updates:githubUpdates:processResources NO-SOURCE
+> Task :desktop:processResources
+> Task :services:compileJava
+> Task :services:processResources NO-SOURCE
+> Task :services:classes
+> Task :services:jar
+
+> Task :SPD-classes:compileJava
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :SPD-classes:processResources NO-SOURCE
+> Task :SPD-classes:classes
+> Task :SPD-classes:jar
+> Task :services:news:shatteredNews:compileJava
+> Task :services:news:shatteredNews:classes
+> Task :services:updates:githubUpdates:compileJava
+> Task :services:updates:githubUpdates:classes
+> Task :services:news:shatteredNews:jar
+> Task :services:updates:githubUpdates:jar
+> Task :core:compileKotlin
+
+> Task :core:compileJava
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :core:classes
+> Task :core:jar
+> Task :core:inspectClassesForKotlinIC
+> Task :desktop:compileJava
+> Task :desktop:classes
+
+> Task :desktop:debug
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ You descend to floor 1.
+AUTOTESTE INICIO 137 andares
+[GAME] @@ You return to floor 1.
+AUTOTESTE OK aldeia moradores=13 templo=true
+AUTOTESTE OK andar Town CustomLevel inimigos=17
+[GAME] @@ You return to floor 2.
+AUTOTESTE OK andar 1 SewerLevel inimigos=8
+[GAME] @@ You return to floor 3.
+AUTOTESTE OK andar 2 DeepForestLevel inimigos=7
+[GAME] @@ You return to floor 4.
+[GAME] ** You hear water splashing around you.
+AUTOTESTE OK andar 3 ForestLevel inimigos=8
+[GAME] ++ Um mercador viajante está neste andar.
+[GAME] @@ You return to floor 5.
+[GAME] ** This dungeon floor seems unusually large.
+AUTOTESTE OK mercador 4
+AUTOTESTE OK andar 4 BeachLevel inimigos=15
+[GAME] @@ You return to floor 27.
+AUTOTESTE OK andar 5 SewerBossLevel inimigos=2
+[GAME] @@ You return to floor 28.
+AUTOTESTE OK andar 6 PrisonLevel inimigos=7
+[GAME] @@ You return to floor 29.
+AUTOTESTE OK perigo FireVent 7
+AUTOTESTE OK andar 7 GhostLevel inimigos=9
+[GAME] @@ You return to floor 30.
+[GAME] ** Your steps echo across the dungeon.
+AUTOTESTE OK perigo FireVent 8
+AUTOTESTE OK andar 8 HalloweenLevel inimigos=17
+[GAME] @@ You return to floor 31.
+[GAME] ** The atmosphere hints that this floor hides many secrets.
+AUTOTESTE OK perigo FireVent 9
+AUTOTESTE OK andar 9 CursedTempleLevel inimigos=8
+[GAME] @@ You return to floor 52.
+AUTOTESTE OK andar 10 PrisonBossLevel inimigos=0
+[GAME] @@ You return to floor 53.
+AUTOTESTE OK andar 11 CavesLevel inimigos=5
+[GAME] @@ You return to floor 54.
+AUTOTESTE OK andar 12 CrystalCavesLevel inimigos=6
+[GAME] ++ Um mercador viajante está neste andar.
+[GAME] @@ You return to floor 55.
+AUTOTESTE OK mercador 13
+AUTOTESTE OK andar 13 GnollVillageLevel inimigos=11
+[GAME] @@ You return to floor 56.
+[GAME] ** The ground seems especially treacherous here.
+AUTOTESTE OK andar 14 LavaMinesLevel inimigos=11
+[GAME] @@ You return to floor 78.
+AUTOTESTE OK andar 15 CavesBossLevel inimigos=4
+[GAME] @@ You return to floor 79.
+AUTOTESTE OK perigo FireVent 16
+AUTOTESTE OK andar 16 CityLevel inimigos=7
+[GAME] @@ You return to floor 80.
+AUTOTESTE OK perigo FireVent 17
+AUTOTESTE OK andar 17 AbyssCityLevel inimigos=6
+[GAME] @@ You return to floor 81.
+[GAME] ** The ground seems especially treacherous here.
+AUTOTESTE OK perigo FireVent 18
+AUTOTESTE OK andar 18 GoldenCityLevel inimigos=12
+[GAME] @@ You return to floor 82.
+AUTOTESTE OK perigo FireVent 19
+AUTOTESTE OK andar 19 GoblinGrottoLevel inimigos=8
+[GAME] @@ You return to floor 105.
+AUTOTESTE OK andar 20 CityBossLevel inimigos=0
+[GAME] @@ You return to floor 106.
+AUTOTESTE OK andar 21 HallsLevel inimigos=8
+[GAME] @@ You return to floor 107.
+AUTOTESTE OK andar 22 AbyssLevel inimigos=9
+[GAME] @@ You return to floor 108.
+[GAME] ** The atmosphere hints that this floor hides many secrets.
+AUTOTESTE OK andar 23 AbyssHallsLevel inimigos=9
+[GAME] @@ You return to floor 109.
+[GAME] ** You hear water splashing around you.
+AUTOTESTE OK andar 24 TrueVoidLevel inimigos=12
+[GAME] @@ You return to floor 136.
+AUTOTESTE OK andar 25 HallsBossLevel inimigos=0
+[GAME] @@ You return to floor 137.
+AUTOTESTE OK andar 26 LastLevel inimigos=0
+[GAME] @@ You return to floor 6.
+AUTOTESTE OK perigo Ice 4a
+AUTOTESTE OK andar 4a GoldenShoreLevel inimigos=10
+[GAME] @@ You return to floor 7.
+AUTOTESTE OK andar 4b WildsLevel inimigos=7
+[GAME] @@ You return to floor 8.
+[GAME] ** Your steps echo across the dungeon.
+AUTOTESTE OK perigo Ice 4c
+AUTOTESTE OK andar 4c GardensLevel inimigos=9
+[GAME] @@ You return to floor 9.
+AUTOTESTE OK andar 4d SpiderNestLevel inimigos=13
+[GAME] @@ You return to floor 10.
+AUTOTESTE OK andar 4e LostTombLevel inimigos=9
+[GAME] @@ You return to floor 11.
+[GAME] ** The smell of vegetation is thick in the air.
+AUTOTESTE OK andar 4f SkyAlchemyGreenhouseLevel inimigos=7
+[GAME] @@ You return to floor 32.
+[GAME] ** The atmosphere hints that this floor hides many secrets.
+AUTOTESTE OK andar 9a DeadLandsLevel inimigos=8
+[GAME] @@ You return to floor 33.
+[GAME] ** The smell of vegetation is thick in the air.
+AUTOTESTE OK andar 9b OldCryptLevel inimigos=8
+[GAME] @@ You return to floor 34.
+[GAME] ** Your steps echo across the dungeon.
+AUTOTESTE OK andar 9c NecropolisLevel inimigos=8
+[GAME] ++ Um mercador viajante está neste andar.
+[GAME] @@ You return to floor 35.
+[GAME] ** The ground seems especially treacherous here.
+AUTOTESTE OK mercador 9d
+AUTOTESTE OK perigo Ice 9d
+AUTOTESTE OK andar 9d ColdhouseLevel inimigos=9
+[GAME] @@ You return to floor 36.
+AUTOTESTE OK perigo GasVent 9e
+AUTOTESTE OK andar 9e PalePalaceLevel inimigos=10
+[GAME] @@ You return to floor 37.
+[GAME] ** You can hear enemies moving in the darkness.
+AUTOTESTE OK perigo GasVent 9f
+AUTOTESTE OK andar 9f ChineseHallLevel inimigos=8
+[GAME] @@ You return to floor 57.
+[GAME] ** You hear water splashing around you.
+AUTOTESTE OK perigo Ice 14a
+AUTOTESTE OK andar 14a FestiveCavesLevel inimigos=8
+[GAME] @@ You return to floor 58.
+[GAME] ** The smell of vegetation is thick in the air.
+AUTOTESTE OK andar 14b FrozenVaultLevel inimigos=8
+[GAME] @@ You return to floor 59.
+[GAME] ** You can hear enemies moving in the darkness.
+AUTOTESTE OK perigo Ice 14c
+AUTOTESTE OK andar 14c IceCavesLevel inimigos=12
+[GAME] @@ You return to floor 60.
+[GAME] ** You can hear enemies moving in the darkness.
+AUTOTESTE OK perigo Ice 14d
+AUTOTESTE OK andar 14d ForgeLevel inimigos=9
+[GAME] @@ You return to floor 61.
+AUTOTESTE OK perigo Ice 14e
+AUTOTESTE OK andar 14e DragonCaveLevel inimigos=10
+[GAME] @@ You return to floor 62.
+AUTOTESTE OK perigo Ice 14f
+AUTOTESTE OK andar 14f TowerCoreGearworksLevel inimigos=9
+[GAME] @@ You return to floor 83.
+AUTOTESTE OK perigo GasVent 19a
+AUTOTESTE OK andar 19a SoulDesertLevel inimigos=10
+[GAME] @@ You return to floor 84.
+[GAME] ** You can hear enemies moving in the darkness.
+AUTOTESTE OK andar 19b StoneTempleLevel inimigos=8
+[GAME] ++ Um mercador viajante está neste andar.
+[GAME] @@ You return to floor 85.
+[GAME] ** The ground seems especially treacherous here.
+AUTOTESTE OK mercador 19c
+AUTOTESTE OK andar 19c CitadelLevel inimigos=10
+[GAME] @@ You return to floor 86.
+[GAME] ** Your steps echo across the dungeon.
+AUTOTESTE OK andar 19d AncientCityLevel inimigos=10
+[GAME] @@ You return to floor 87.
+AUTOTESTE OK andar 19e AstralLibraryLevel inimigos=12
+[GAME] @@ You return to floor 88.
+[GAME] ** The ground seems especially treacherous here.
+AUTOTESTE OK andar 19f GothicCastleLevel inimigos=7
+[GAME] @@ You return to floor 110.
+AUTOTESTE OK andar 24a InfernoLevel inimigos=10
+[GAME] @@ You return to floor 111.
+AUTOTESTE OK andar 24b FortressLevel inimigos=10
+[GAME] @@ You return to floor 112.
+AUTOTESTE OK perigo FireVent 24c
+AUTOTESTE OK andar 24c VoidLevel inimigos=11
+[GAME] @@ You return to floor 113.
+[GAME] ** The smell of vegetation is thick in the air.
+AUTOTESTE OK andar 24d HollowLevel inimigos=10
+[GAME] @@ You return to floor 114.
+AUTOTESTE OK perigo Ice 24e
+AUTOTESTE OK andar 24e FrostArchiveLevel inimigos=11
+[GAME] ++ Um mercador viajante está neste andar.
+[GAME] @@ You return to floor 115.
+AUTOTESTE OK mercador 24f
+AUTOTESTE OK perigo FireVent 24f
+AUTOTESTE OK andar 24f LabsLevel inimigos=14
+[GAME] @@ You return to floor 116.
+[GAME] ** The atmosphere hints that this floor hides many secrets.
+AUTOTESTE OK perigo FireVent 24g
+AUTOTESTE OK andar 24g HabitationLevel inimigos=9
+[GAME] @@ You return to floor 117.
+[GAME] ** The smell of vegetation is thick in the air.
+AUTOTESTE OK perigo FireVent 24h
+AUTOTESTE OK andar 24h MaintenanceLevel inimigos=10
+[GAME] @@ You return to floor 118.
+AUTOTESTE OK perigo FireVent 24i
+AUTOTESTE OK andar 24i EngineeringLevel inimigos=8
+[GAME] @@ You return to floor 119.
+[GAME] ** Your steps echo across the dungeon.
+AUTOTESTE OK perigo FireVent 24j
+AUTOTESTE OK andar 24j ContainmentLevel inimigos=9
+[GAME] @@ You return to floor 120.
+[GAME] ** Your steps echo across the dungeon.
+AUTOTESTE OK andar 24k SecurityBlockLevel inimigos=10
+[GAME] @@ You return to floor 12.
+AUTOTESTE OK andar 4g MeadowLevel inimigos=10
+[GAME] @@ You return to floor 13.
+[GAME] ** The atmosphere hints that this floor hides many secrets.
+AUTOTESTE OK andar 4h SnowfieldLevel inimigos=12
+[GAME] @@ You return to floor 14.
+AUTOTESTE OK andar 4i WaterGardenLevel inimigos=7
+[GAME] ++ Um mercador viajante está neste andar.
+[GAME] @@ You return to floor 15.
+AUTOTESTE OK mercador 4j
+AUTOTESTE OK perigo GasVent 4j
+AUTOTESTE OK andar 4j HoneycombLevel inimigos=10
+[GAME] @@ You return to floor 16.
+[GAME] ** The ground seems especially treacherous here.
+AUTOTESTE OK andar 4k PollutedSewersLevel inimigos=10
+[GAME] @@ You return to floor 17.
+[GAME] ** Your steps echo across the dungeon.
+AUTOTESTE OK perigo GasVent 4l
+AUTOTESTE OK andar 4l AbyssSewersLevel inimigos=7
+[GAME] @@ You return to floor 18.
+[GAME] ** You hear water splashing around you.
+AUTOTESTE OK andar 4m DarkSewersLevel inimigos=11
+[GAME] @@ You return to floor 19.
+AUTOTESTE OK perigo GasVent 4n
+AUTOTESTE OK andar 4n DeepSewersLevel inimigos=9
+[GAME] @@ You return to floor 20.
+AUTOTESTE OK perigo GasVent 4o
+AUTOTESTE OK andar 4o TowerSewersLevel inimigos=11
+[GAME] @@ You return to floor 21.
+AUTOTESTE OK perigo GasVent 4p
+AUTOTESTE OK andar 4p OozeSewersLevel inimigos=9
+[GAME] @@ You return to floor 22.
+AUTOTESTE OK perigo GasVent 4q
+AUTOTESTE OK andar 4q RoyalSewersLevel inimigos=7
+[GAME] -- Você sente a presença de um mini-chefe neste andar.
+[GAME] @@ You return to floor 23.
+[GAME] ** The ground seems especially treacherous here.
+AUTOTESTE OK mini-chefe regiao 0 andar 4r Besta Tóxica vida=132
+[GAME] ++ O mini-chefe deixou um item raro!
+AUTOTESTE OK andar 4r FloodedSewersLevel inimigos=9
+[GAME] @@ You return to floor 24.
+AUTOTESTE OK perigo GasVent 4s
+AUTOTESTE OK andar 4s BloodSewersLevel inimigos=8
+[GAME] ++ Um mercador viajante está neste andar.
+[GAME] @@ You return to floor 25.
+AUTOTESTE OK mercador 4t
+AUTOTESTE OK andar 4t EldritchSewersLevel inimigos=13
+[GAME] @@ You return to floor 38.
+AUTOTESTE OK perigo GasVent 9g
+AUTOTESTE OK andar 9g AbyssPrisonLevel inimigos=10
+[GAME] @@ You return to floor 39.
+AUTOTESTE OK perigo GasVent 9h
+AUTOTESTE OK andar 9h SandPrisonLevel inimigos=9
+[GAME] @@ You return to floor 40.
+AUTOTESTE OK perigo GasVent 9i
+AUTOTESTE OK andar 9i BoneArenaLevel inimigos=9
+[GAME] @@ You return to floor 41.
+[GAME] ** You can hear enemies moving in the darkness.
+AUTOTESTE OK perigo Ice 9j
+AUTOTESTE OK andar 9j IcePrisonLevel inimigos=8
+[GAME] @@ You return to floor 42.
+AUTOTESTE OK andar 9k FleshLairLevel inimigos=10
+[GAME] @@ You return to floor 43.
+AUTOTESTE OK andar 9l AsylumLevel inimigos=8
+[GAME] @@ You return to floor 44.
+[GAME] ** You can hear enemies moving in the darkness.
+AUTOTESTE OK andar 9m GhostManorLevel inimigos=10
+[GAME] ++ Um mercador viajante está neste andar.
+[GAME] @@ You return to floor 45.
+[GAME] ** You can hear enemies moving in the darkness.
+AUTOTESTE OK mercador 9n
+AUTOTESTE OK andar 9n MossPrisonLevel inimigos=8
+[GAME] -- Você sente a presença de um mini-chefe neste andar.
+[GAME] @@ You return to floor 46.
+[GAME] ** You can hear enemies moving in the darkness.
+AUTOTESTE OK mini-chefe regiao 1 andar 9o Tengu's Shadow Copy vida=84
+[GAME] ++ O mini-chefe deixou um item raro!
+AUTOTESTE OK andar 9o DrownedPrisonLevel inimigos=13
+[GAME] @@ You return to floor 47.
+[GAME] ** You can hear enemies moving in the darkness.
+AUTOTESTE OK andar 9p TorturePrisonLevel inimigos=7
+[GAME] @@ You return to floor 48.
+[GAME] ** Your steps echo across the dungeon.
+AUTOTESTE OK andar 9q GoldenCellsLevel inimigos=12
+[GAME] @@ You return to floor 49.
+[GAME] ** You can hear enemies moving in the darkness.
+AUTOTESTE OK andar 9r VioletPrisonLevel inimigos=9
+[GAME] @@ You return to floor 50.
+AUTOTESTE OK andar 9s PlaguePrisonLevel inimigos=9
+[GAME] @@ You return to floor 63.
+AUTOTESTE OK perigo Ice 14g
+AUTOTESTE OK andar 14g GlacierLevel inimigos=8
+[GAME] @@ You return to floor 64.
+AUTOTESTE OK perigo Ice 14h
+AUTOTESTE OK andar 14h IceSnowLevel inimigos=10
+[GAME] ++ Um mercador viajante está neste andar.
+[GAME] @@ You return to floor 65.
+[GAME] ** You hear water splashing around you.
+AUTOTESTE OK mercador 14i
+AUTOTESTE OK andar 14i KoboldCavesLevel inimigos=10
+[GAME] @@ You return to floor 66.
+[GAME] ** You hear water splashing around you.
+AUTOTESTE OK andar 14j MagicCavesLevel inimigos=9
+[GAME] @@ You return to floor 67.
+AUTOTESTE OK andar 14k SnowTownLevel inimigos=9
+[GAME] -- Você sente a presença de um mini-chefe neste andar.
+[GAME] @@ You return to floor 68.
+AUTOTESTE OK mini-chefe regiao 2 andar 14l Quebra-Rochas vida=318
+[GAME] ++ O mini-chefe deixou um item raro!
+AUTOTESTE OK andar 14l WhiteCavesLevel inimigos=12
+[GAME] @@ You return to floor 69.
+AUTOTESTE OK andar 14m FrozenCavesLevel inimigos=10
+[GAME] @@ You return to floor 70.
+AUTOTESTE OK andar 14n DragonLairLevel inimigos=8
+[GAME] @@ You return to floor 71.
+[GAME] ** You hear water splashing around you.
+AUTOTESTE OK andar 14o EmeraldMinesLevel inimigos=8
+[GAME] @@ You return to floor 72.
+AUTOTESTE OK andar 14p GnollMinesLevel inimigos=9
+[GAME] @@ You return to floor 73.
+[GAME] ** The ground seems especially treacherous here.
+AUTOTESTE OK perigo CaveIn 14q
+AUTOTESTE OK andar 14q SapphireCavesLevel inimigos=7
+[GAME] @@ You return to floor 74.
+AUTOTESTE OK andar 14r JadeCavesLevel inimigos=7
+[GAME] ++ Um mercador viajante está neste andar.
+[GAME] @@ You return to floor 75.
+AUTOTESTE OK mercador 14s
+AUTOTESTE OK perigo CaveIn 14s
+AUTOTESTE OK andar 14s VoidCavesLevel inimigos=12
+[GAME] @@ You return to floor 76.
+AUTOTESTE OK perigo CaveIn 14t
+AUTOTESTE OK andar 14t RubyCavesLevel inimigos=12
+[GAME] @@ You return to floor 77.
+[GAME] ** Your steps echo across the dungeon.
+AUTOTESTE OK perigo CaveIn 14u
+AUTOTESTE OK andar 14u TurquoiseCavesLevel inimigos=12
+[GAME] @@ You return to floor 89.
+[GAME] ** The ground seems especially treacherous here.
+AUTOTESTE OK andar 19g AncientTempleLevel inimigos=10
+[GAME] @@ You return to floor 90.
+[GAME] ** You can hear enemies moving in the darkness.
+AUTOTESTE OK andar 19h TreasureVaultLevel inimigos=11
+[GAME] @@ You return to floor 91.
+AUTOTESTE OK andar 19i GuildLevel inimigos=7
+[GAME] @@ You return to floor 92.
+AUTOTESTE OK perigo FireVent 19j
+AUTOTESTE OK andar 19j VillageLevel inimigos=10
+[GAME] -- Você sente a presença de um mini-chefe neste andar.
+[GAME] @@ You return to floor 93.
+[GAME] ** The smell of vegetation is thick in the air.
+AUTOTESTE OK mini-chefe regiao 3 andar 19k Armored Dwarf vida=540
+[GAME] ++ O mini-chefe deixou um item raro!
+AUTOTESTE OK perigo FireVent 19k
+AUTOTESTE OK andar 19k HavenLevel inimigos=8
+[GAME] @@ You return to floor 94.
+AUTOTESTE OK perigo FireVent 19l
+AUTOTESTE OK andar 19l SanctumLevel inimigos=7
+[GAME] ++ Um mercador viajante está neste andar.
+[GAME] @@ You return to floor 95.
+AUTOTESTE OK mercador 19m
+AUTOTESTE OK perigo FireVent 19m
+AUTOTESTE OK andar 19m ArenaLevel inimigos=9
+[GAME] @@ You return to floor 96.
+[GAME] ** You hear water splashing around you.
+AUTOTESTE OK perigo FireVent 19n
+AUTOTESTE OK andar 19n FestivalLevel inimigos=11
+[GAME] @@ You return to floor 97.
+[GAME] ** You can hear enemies moving in the darkness.
+AUTOTESTE OK perigo FireVent 19o
+AUTOTESTE OK andar 19o MageTowerLevel inimigos=9
+[GAME] @@ You return to floor 98.
+AUTOTESTE OK andar 19p SapphireCityLevel inimigos=7
+[GAME] @@ You return to floor 99.
+AUTOTESTE OK perigo FireVent 19q
+AUTOTESTE OK andar 19q JadeCityLevel inimigos=8
+[GAME] @@ You return to floor 100.
+[GAME] ** You hear water splashing around you.
+AUTOTESTE OK andar 19r AmberCityLevel inimigos=9
+[GAME] @@ You return to floor 101.
+AUTOTESTE OK andar 19s VioletTowerLevel inimigos=8
+[GAME] @@ You return to floor 102.
+[GAME] ** You hear water splashing around you.
+AUTOTESTE OK andar 19t IronGatesLevel inimigos=10
+[GAME] @@ You return to floor 103.
+[GAME] ** Your steps echo across the dungeon.
+AUTOTESTE OK andar 19u CrimsonCityLevel inimigos=11
+[GAME] @@ You return to floor 123.
+AUTOTESTE OK perigo FireVent 24l
+AUTOTESTE OK andar 24l BrickRuinsLevel inimigos=8
+[GAME] @@ You return to floor 124.
+[GAME] ** Your steps echo across the dungeon.
+AUTOTESTE OK andar 24m FrostHallsLevel inimigos=8
+[GAME] ++ Um mercador viajante está neste andar.
+[GAME] @@ You return to floor 125.
+AUTOTESTE OK mercador 24n
+AUTOTESTE OK andar 24n ToxicHallsLevel inimigos=11
+[GAME] @@ You return to floor 126.
+AUTOTESTE OK andar 24o GoldenHallsLevel inimigos=11
+[GAME] @@ You return to floor 127.
+AUTOTESTE OK andar 24p VioletHallsLevel inimigos=10
+[GAME] @@ You return to floor 128.
+[GAME] ** You hear water splashing around you.
+AUTOTESTE OK andar 24q BloodHallsLevel inimigos=8
+[GAME] @@ You return to floor 129.
+AUTOTESTE OK andar 24r BlueAbyssLevel inimigos=13
+[GAME] @@ You return to floor 130.
+AUTOTESTE OK perigo CaveIn 24s
+AUTOTESTE OK andar 24s CrimsonAbyssLevel inimigos=11
+[GAME] -- Você sente a presença de um mini-chefe neste andar.
+[GAME] @@ You return to floor 131.
+[GAME] ** The ground seems especially treacherous here.
+AUTOTESTE OK mini-chefe regiao 4 andar 24t succubus vida=684
+[GAME] ++ O mini-chefe deixou um item raro!
+AUTOTESTE OK andar 24t EmeraldAbyssLevel inimigos=9
+[GAME] @@ You return to floor 121.
+[GAME] ** The ground seems especially treacherous here.
+AUTOTESTE OK perigo CaveIn 24u
+AUTOTESTE OK andar 24u HolodeckLevel inimigos=11
+[GAME] @@ You return to floor 122.
+AUTOTESTE OK perigo CaveIn 24v
+AUTOTESTE OK andar 24v AlienPlanetLevel inimigos=11
+[GAME] @@ You return to floor 26.
+[GAME] ** This dungeon floor seems unusually large.
+AUTOTESTE OK perigo Ice 4z0
+AUTOTESTE OK andar 4z0 JungleLevel inimigos=12
+[GAME] @@ You return to floor 51.
+AUTOTESTE OK andar 9z1 FrozenJailLevel inimigos=10
+[GAME] @@ You return to floor 104.
+[GAME] ** The atmosphere hints that this floor hides many secrets.
+AUTOTESTE OK perigo GasVent 19z2
+AUTOTESTE OK andar 19z2 StoneCityLevel inimigos=9
+[GAME] @@ You return to floor 132.
+[GAME] ** This dungeon floor seems unusually large.
+AUTOTESTE OK perigo FireVent 24z3
+AUTOTESTE OK andar 24z3 GothicHallsLevel inimigos=15
+[GAME] @@ You return to floor 133.
+AUTOTESTE OK perigo FireVent 24z4
+AUTOTESTE OK andar 24z4 DarkPalaceLevel inimigos=9
+[GAME] @@ You return to floor 134.
+[GAME] ** You hear water splashing around you.
+AUTOTESTE OK perigo FireVent 24z5
+AUTOTESTE OK andar 24z5 BlueTombLevel inimigos=9
+[GAME] ++ Um mercador viajante está neste andar.
+[GAME] @@ You return to floor 135.
+AUTOTESTE OK mercador 24z6
+AUTOTESTE OK andar 24z6 TheCoreLevel inimigos=12
+AUTOTESTE OK arma Cajado do meteoro [Lendário]
+AUTOTESTE OK arma Cajado vampírico [Lendário]
+AUTOTESTE OK arma Cajado da tempestade [Lendário]
+AUTOTESTE OK arma Cajado do vazio [Lendário]
+AUTOTESTE OK arma Arco curto [Lendário]
+AUTOTESTE OK arma Arco longo [Lendário]
+AUTOTESTE OK arma Arco élfico [Lendário]
+AUTOTESTE OK arma Arco do dragão [Lendário]
+AUTOTESTE OK espectro protegido=true saiu-da-parede=true
+AUTOTESTE OK talentos nivel50 ARCHER pontos=49 capacidade=49
+[GAME] A Chave Esqueleto abriu a fechadura (1/2).
+[GAME] ++ A Chave Esqueleto ficou mais forte!
+[GAME] A Chave Esqueleto abriu a fechadura (0/2).
+AUTOTESTE OK chave pronta=true usou2=true vazia=true recarregou=true
+[GAME] ** Your sundial isn't casting a shadow, you feel uneasy.
+AUTOTESTE OK bugigangas 16/16 janela=true
+[GAME] ++ Your tome grows stronger!
+AUTOTESTE OK clerigo feiticos=27 lancados: HolyWeapon HolyWard DivineSense Radiance Cleanse ataque
+[GAME] -- O Guardião surge das sombras!
+[GAME] ** O Guardião prepara um golpe forte: afaste-se!
+[GAME] ** O Guardião prepara um golpe forte: afaste-se!
+[GAME] -- Três cristais surgem e curam o Guardião!
+[GAME] ** O Guardião prepara um golpe forte: afaste-se!
+[GAME] ** O Guardião prepara um golpe forte: afaste-se!
+[GAME] ** O Guardião prepara um golpe forte: afaste-se!
+[GAME] -- O Guardião chama soldados sombrios e fica mais rápido!
+[GAME] ** O Guardião prepara um golpe forte: afaste-se!
+[GAME] ** O Guardião prepara um golpe forte: afaste-se!
+[GAME] ** O Guardião prepara um golpe forte: afaste-se!
+[GAME] ++ O Guardião caiu. Fale com a Sacerdotisa.
+AUTOTESTE OK novidades afiada=true cargas=true guardiao=true turnos=60
+AUTOTESTE OK receita=true dano+20=100 (antes 125, +10 75)
+[GAME] You hear something die in the distance.
+[GAME] @@ Badge unlocked: Novice Monster Hunter (Defeat 10 enemies in one game).
+AUTOTESTE OK inimigo Besta Tóxica
+[GAME] You hear something die in the distance.
+AUTOTESTE OK inimigo Carcereiro Incendiário
+AUTOTESTE OK inimigo Quebra-Rochas
+[GAME] You hear something die in the distance.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+AUTOTESTE OK inimigo Monge Gélido
+[GAME] You hear something die in the distance.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+AUTOTESTE OK inimigo Devorador
+AUTOTESTE OK poder FIGHTER Pisão Sísmico
+AUTOTESTE OK poder FIGHTER Soco Meteoro
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+AUTOTESTE OK poder FIGHTER Adrenalina
+AUTOTESTE OK subclasses FIGHTER talentos=10
+AUTOTESTE OK poder ARCHER Chuva de Flechas
+AUTOTESTE OK poder ARCHER Flecha Perfurante
+AUTOTESTE OK poder ARCHER Armadilha de Espinhos
+AUTOTESTE OK subclasses ARCHER talentos=10
+AUTOTESTE OK poder SPECTRAL Dança das Lâminas
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+AUTOTESTE OK poder SPECTRAL Execução
+AUTOTESTE OK poder SPECTRAL Véu Espectral
+AUTOTESTE OK subclasses SPECTRAL talentos=10
+AUTOTESTE OK poder SUMMONER Legião
+AUTOTESTE OK poder SUMMONER Grito de Guerra
+AUTOTESTE OK poder SUMMONER Cataclismo do Pacto
+AUTOTESTE OK subclasses SUMMONER talentos=10
+AUTOTESTE OK poder ELEMENTAL Supernova
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge unlocked: Novice Adventurer (Reach level 6).
+AUTOTESTE OK poder ELEMENTAL Zero Absoluto
+AUTOTESTE OK poder ELEMENTAL Fúria do Raio
+AUTOTESTE OK subclasses ELEMENTAL talentos=10
+AUTOTESTE OK poder NECROMANCER Ceifa de Almas
+[GAME] ** Não há espaço ao seu lado.
+AUTOTESTE OK poder NECROMANCER Exército Morto
+AUTOTESTE OK poder NECROMANCER Praga
+AUTOTESTE OK subclasses NECROMANCER talentos=10
+AUTOTESTE OK aldeia com mod de mapa
+[GAME] ++ Você recebeu: scroll of upgrade
+[GAME] ++ Você recebeu: pasty
+[GAME] ++ Você recebeu: potion of healing
+[GAME] ++ Você recebeu: ring of tenacity
+AUTOTESTE OK missoes
+[GAME] You hear something die in the distance.
+[GAME] ++ Linha do Tempo 2.
+[GAME] @@ You descend to floor 1.
+AUTOTESTE OK volta-no-tempo pronto=true andar=Town sacerdotisa=true
+AUTOTESTE FIM
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.5/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 3m 30s
+15 actionable tasks: 15 executed
