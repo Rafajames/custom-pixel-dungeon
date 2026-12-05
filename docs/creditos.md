@@ -13,3 +13,4 @@
 - Região 4 (cidade e torre): cenários do Onyx's Pixel Dungeon (GPL-3.0), alguns recoloridos.
 - Região 5 (salões e abismo): cenários do Onyx's Pixel Dungeon (GPL-3.0), alguns recoloridos.
 - Região 6 (espacial): cenários do Onyx's Pixel Dungeon (GPL-3.0).
+- Grupo A: cenários de Magic Ling Pixel Dungeon (LingASDJ) e Summoning Pixel Dungeon (TrashboxBobylev), GPL-3.0.
