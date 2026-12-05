@@ -203,7 +203,7 @@ public class Generator {
 		MIS_T4  ( 0, 0, MissileWeapon.class ),
 		MIS_T5  ( 0, 0, MissileWeapon.class ),
 		
-		WAND	( 1, 1, Wand.class ),
+		WAND	( 2, 2, Wand.class ),
 		RING	( 1, 0, Ring.class ),
 		ARTIFACT( 0, 1, Artifact.class),
 		TRINKET ( 0, 0, com.qsr.customspd.items.trinkets.Trinket.class),
@@ -488,7 +488,8 @@ public class Generator {
 					RingOfWealth.class,
 					com.qsr.customspd.items.rings.RingOfLuck.class,
 					com.qsr.customspd.items.rings.RingOfSorcery.class};
-			RING.defaultProbs = new float[]{ 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 3 };
+			//Anel da Sorte (penúltimo) aparece 3x mais que os outros
+			RING.defaultProbs = new float[]{ 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 9, 3 };
 			RING.probs = RING.defaultProbs.clone();
 			
 			ARTIFACT.classes = new Class<?>[]{
