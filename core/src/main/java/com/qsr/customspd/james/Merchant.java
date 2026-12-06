@@ -65,6 +65,19 @@ public class Merchant extends NPC {
 		return Floors.common(level) && Floors.number(level) % 10 == 5;
 	}
 
+	/** lojas montadas pelo mapa (como a da aldeia): os itens do chão passam para a janela do mercador */
+	public static void shopStock(Level level) {
+		for (Mob mob : level.mobs) {
+			if (!(mob instanceof Shopkeeper) || !((Shopkeeper) mob).stock.isEmpty()) continue;
+			for (com.qsr.customspd.items.Heap h : level.heaps.valueList()) {
+				if (h.type != com.qsr.customspd.items.Heap.Type.FOR_SALE) continue;
+				((Shopkeeper) mob).stock.addAll(h.items);
+				h.destroy();
+			}
+			return;
+		}
+	}
+
 	public static void ensure(Level level, int heroPos) {
 		if (!here(Dungeon.levelName)) return;
 		for (Mob mob : level.mobs) if (mob instanceof Merchant) return;
