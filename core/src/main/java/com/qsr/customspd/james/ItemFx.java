@@ -87,6 +87,25 @@ public class ItemFx {
 		return e;
 	}
 
+	/** junta dois emissores num só (ex.: partículas da varinha do cajado + brilho de raridade) */
+	public static Emitter combine(Emitter a, Emitter b) {
+		Combo c = new Combo(a, b);
+		c.start(new Emitter.Factory() {
+			@Override public void emit(Emitter emitter, int index, float x, float y) {}
+		}, 1e9f, 0);
+		return c;
+	}
+
+	public static class Combo extends Emitter {
+		private final Emitter a, b;
+		Combo(Emitter a, Emitter b) { this.a = a; this.b = b; add(a); add(b); }
+		@Override public void pos(com.watabou.noosa.Visual target) { super.pos(target); a.pos(target); b.pos(target); }
+		@Override public void update() {
+			if (!on) { a.on = false; b.on = false; a.autoKill = b.autoKill = true; }
+			super.update();
+		}
+	}
+
 	public static class Sparkle extends PixelParticle {
 		@Override
 		public void update() {

@@ -365,12 +365,14 @@ public class MagesStaff extends MeleeWeapon {
 
 	@Override
 	public Emitter emitter() {
-		if (wand == null) return null;
+		Emitter rare = rarity > 0 ? com.qsr.customspd.james.ItemFx.rarity(this) : null;
+		if (wand == null) return rare;
 		Emitter emitter = new Emitter();
 		emitter.pos(12.5f, 3);
 		emitter.fillTarget = false;
 		emitter.pour(StaffParticleFactory, 0.1f);
-		return emitter;
+		//cajado raro, épico ou lendário: partículas da varinha + brilho da raridade
+		return rare == null ? emitter : com.qsr.customspd.james.ItemFx.combine(emitter, rare);
 	}
 
 	private static final String WAND = "wand";
