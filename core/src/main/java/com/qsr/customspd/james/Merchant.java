@@ -134,13 +134,13 @@ public class Merchant extends NPC {
 	}
 
 	private static int base(Item item) {
-		if (item instanceof SharpenRune) return 500;
-		if (item instanceof Fragments) return 350;
-		if (item instanceof com.qsr.customspd.items.potions.elixirs.ElixirOfMight) return 900;
-		if (item instanceof com.qsr.customspd.items.scrolls.ScrollOfUpgrade) return 1200;
-		if (item instanceof Arrows.Base) return 300;
-		if (item instanceof com.qsr.customspd.items.Ankh) return 1500;
-		return Math.max(300, Shopkeeper.sellPrice(item));
+		if (item instanceof SharpenRune) return 250;
+		if (item instanceof Fragments) return 175;
+		if (item instanceof com.qsr.customspd.items.potions.elixirs.ElixirOfMight) return 450;
+		if (item instanceof com.qsr.customspd.items.scrolls.ScrollOfUpgrade) return 600;
+		if (item instanceof Arrows.Base) return 150;
+		if (item instanceof com.qsr.customspd.items.Ankh) return 750;
+		return Math.max(150, item.value() * 5);
 	}
 
 	@Override

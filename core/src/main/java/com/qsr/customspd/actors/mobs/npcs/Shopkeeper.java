@@ -126,7 +126,8 @@ public class Shopkeeper extends NPC {
 
 	//shopkeepers are greedy!
 	public static int sellPrice(Item item){
-		return item.value() * 5 * Dungeon.layout.getDungeon().get(Dungeon.levelName).getPriceMultiplier();
+		//como no jogo original: o preço sobe a cada chefe (região de 5 andares), também além do andar 26
+		return item.value() * 5 * com.qsr.customspd.james.WndShop.regionMultiplier();
 	}
 	
 	public static WndBag sell() {
@@ -178,7 +179,7 @@ public class Shopkeeper extends NPC {
 						ArrayList<com.qsr.customspd.james.WndShop.Entry> list = new ArrayList<>();
 						for (final Item item : new ArrayList<>(keeper.stock)) {
 							list.add(new com.qsr.customspd.james.WndShop.Entry(item,
-									com.qsr.customspd.james.WndShop.scale(sellPrice(item)), false,
+									sellPrice(item), false,
 									() -> keeper.stock.remove(item)));
 						}
 						//itens vendidos que dá para recomprar

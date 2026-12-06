@@ -37,9 +37,18 @@ public class WndShop extends Window {
 		void sell();
 	}
 
-	/** preço maior quanto mais fundo o andar */
+	/** multiplicador do jogo original: sobe a cada chefe (a cada 5 andares) */
+	public static int regionMultiplier() {
+		int layout = 1;
+		try {
+			layout = Dungeon.layout.getDungeon().get(Dungeon.levelName).getPriceMultiplier();
+		} catch (Exception ignored) {}
+		return Math.max(layout, Dungeon.depth / 5 + 1);
+	}
+
+	/** preço pela região, como as lojas do jogo original */
 	public static int scale(int price) {
-		return Math.round(price * (1f + Math.max(0, Dungeon.depth - 1) / 30f));
+		return price * regionMultiplier();
 	}
 
 	private static final int COLS = 5, ROWS = 3, SLOT = 22, GAP = 2;
