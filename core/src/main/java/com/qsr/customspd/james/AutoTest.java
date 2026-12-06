@@ -595,11 +595,11 @@ public class AutoTest {
 			}
 			Item bow = new Bows.Short();
 			bow.rarity = 3;
-			com.qsr.customspd.items.weapon.melee.MagesStaff st =
+			com.qsr.customspd.items.weapon.melee.MagesStaff staffFx =
 					new com.qsr.customspd.items.weapon.melee.MagesStaff(new com.qsr.customspd.items.wands.WandOfFireblast());
-			st.rarity = 2;
+			staffFx.rarity = 2;
 			boolean ok = made == com.qsr.customspd.items.Generator.Category.WAND.classes.length && bow.emitter() != null
-					&& st.emitter() instanceof ItemFx.Combo;
+					&& staffFx.emitter() instanceof ItemFx.Combo;
 			Fx.levelUp(hero);
 			for (String st : new String[]{"NONE", "PARA", "BURN", "FROST", "BLEED", "ROOT", "POISON", "LEECH", "HASTE", "INVIS"}) {
 				Fx.nova(hero.pos, 2, st);
