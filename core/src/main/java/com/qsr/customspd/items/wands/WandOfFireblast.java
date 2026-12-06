@@ -76,16 +76,20 @@ public class WandOfFireblast extends DamageWand {
 	}
 
 	ConeAOE cone;
+	//casa onde a bola de fogo explode (primeiro inimigo ou antes da parede)
+	int impact;
 
 	@Override
 	public void onZap(Ballistica bolt) {
 
+		Char primary = Actor.findChar(impact);
 		ArrayList<Char> affectedChars = new ArrayList<>();
-		ArrayList<Integer> adjacentCells = new ArrayList<>();
-		for( int cell : cone.cells ){
+		ArrayList<Integer> cells = new ArrayList<>(cone.cells);
+		cells.add(impact);
+		for( int cell : cells ){
 
 			//ignore caster cell
-			if (cell == bolt.sourcePos){
+			if (cell == curUser.pos){
 				continue;
 			}
 
@@ -95,44 +99,20 @@ public class WandOfFireblast extends DamageWand {
 				GameScene.updateMap(cell);
 			}
 
-			//only ignite cells directly near caster if they are flammable or solid
-			if (Dungeon.level.adjacent(bolt.sourcePos, cell)
-					&& !(Dungeon.level.flamable[cell] || Dungeon.level.solid[cell])){
-				adjacentCells.add(cell);
-				//do burn any heaps located here though
-				if (Dungeon.level.heaps.get(cell) != null){
-					Dungeon.level.heaps.get(cell).burn();
-				}
-			} else {
-				GameScene.add( Blob.seed( cell, 1+chargesPerCast(), Fire.class ) );
-			}
+			GameScene.add( Blob.seed( cell, 1+chargesPerCast(), Fire.class ) );
 
 			Char ch = Actor.findChar( cell );
-			if (ch != null) {
+			if (ch != null && ch != curUser && !affectedChars.contains(ch)) {
 				affectedChars.add(ch);
-			}
-		}
-
-		//if wand was shot right at a wall
-		if (cone.cells.isEmpty()){
-			adjacentCells.add(bolt.sourcePos);
-		}
-
-		//ignite cells that share a side with an adjacent cell, are flammable, and are closer to the collision pos
-		//This prevents short-range casts not igniting barricades or bookshelves
-		for (int cell : adjacentCells){
-			for (int i : PathFinder.NEIGHBOURS8){
-				if (Dungeon.level.trueDistance(cell+i, bolt.collisionPos) < Dungeon.level.trueDistance(cell, bolt.collisionPos)
-						&& Dungeon.level.flamable[cell+i]
-						&& Fire.volumeAt(cell+i, Fire.class) == 0){
-					GameScene.add( Blob.seed( cell+i, 1+chargesPerCast(), Fire.class ) );
-				}
 			}
 		}
 
 		for ( Char ch : affectedChars ){
 			wandProc(ch, chargesPerCast());
-			ch.damage(damageRoll(), this);
+			//o alvo da bola leva o dano cheio; os outros no cone, metade
+			int dmg = damageRoll();
+			if (ch != primary) dmg = Math.max(1, dmg / 2);
+			ch.damage(dmg, this);
 			if (ch.isAlive()) {
 				Buff.affect(ch, Burning.class).reignite(ch);
 				switch (chargesPerCast()) {
@@ -163,34 +143,56 @@ public class WandOfFireblast extends DamageWand {
 	}
 
 	@Override
-	public void fx(Ballistica bolt, Callback callback) {
-		//need to perform flame spread logic here so we can determine what cells to put flames in.
+	public void fx(Ballistica bolt, final Callback callback) {
+		//a bola voa até o primeiro inimigo ou parede e explode num cone na mesma direção
 
+		final int charges = chargesPerCast();
 		// 5/7/9 distance
-		int maxDist = 3 + 2*chargesPerCast() + com.qsr.customspd.items.rings.RingOfSorcery.bonus(curUser)/2;
-		int dist = Math.min(bolt.dist, maxDist);
+		final int maxDist = 3 + 2*charges + com.qsr.customspd.items.rings.RingOfSorcery.bonus(curUser)/2;
 
-		cone = new ConeAOE( bolt,
+		Ballistica ball = new Ballistica(curUser.pos, bolt.collisionPos, Ballistica.MAGIC_BOLT);
+		impact = ball.collisionPos;
+		if (Dungeon.level.solid[impact] && ball.dist > 0) impact = ball.path.get(ball.dist - 1);
+
+		//direção do disparo, a partir do herói
+		int w = Dungeon.level.width();
+		int fx = curUser.pos % w, fy = curUser.pos / w;
+		int tx = bolt.collisionPos % w, ty = bolt.collisionPos / w;
+		float dx = tx - fx, dy = ty - fy;
+		float len = (float)Math.sqrt(dx*dx + dy*dy);
+		if (len == 0) { dx = 1; len = 1; }
+		int ix = impact % w, iy = impact / w;
+		int ex = (int)com.watabou.utils.GameMath.gate(0, Math.round(ix + dx/len*(maxDist+1)), w-1);
+		int ey = (int)com.watabou.utils.GameMath.gate(0, Math.round(iy + dy/len*(maxDist+1)), Dungeon.level.height()-1);
+		int far = ex + ey*w;
+		if (far == impact) far = bolt.collisionPos;
+
+		cone = new ConeAOE( new Ballistica(impact, far, Ballistica.WONT_STOP),
 				maxDist,
-				30 + 20*chargesPerCast(),
+				30 + 20*charges,
 				Ballistica.STOP_TARGET | Ballistica.STOP_SOLID | Ballistica.IGNORE_SOFT_SOLID);
 
-		//cast to cells at the tip, rather than all cells, better performance.
-		for (Ballistica ray : cone.outerRays){
-			((MagicMissile)curUser.sprite.parent.recycle( MagicMissile.class )).reset(
-					MagicMissile.FIRE_CONE,
-					curUser.sprite,
-					ray.path.get(ray.dist),
-					null
-			);
-		}
-
-		//final zap at half distance, for timing of the actual wand effect
-		MagicMissile.boltFromChar( curUser.sprite.parent,
-				MagicMissile.FIRE_CONE,
-				curUser.sprite,
-				bolt.path.get(dist/2),
-				callback );
+		final com.watabou.noosa.Group parent = curUser.sprite.parent;
+		MagicMissile.nextPower = charges;
+		MagicMissile.boltFromChar( parent, MagicMissile.FIREBALL, curUser.sprite, impact, new Callback() {
+			@Override
+			public void call() {
+				com.qsr.customspd.james.Fx.fireBlast(impact, charges);
+				Sample.INSTANCE.play( Assets.Sounds.BLAST, 0.6f );
+				if (cone.outerRays.isEmpty()) {
+					callback.call();
+					return;
+				}
+				for (Ballistica ray : cone.outerRays){
+					((MagicMissile)parent.recycle( MagicMissile.class )).reset(
+							MagicMissile.FIRE_CONE, impact, ray.path.get(ray.dist), null);
+				}
+				Ballistica core = cone.coreRay;
+				int mid = core.path.get(Math.min(core.dist, Math.max(1, maxDist/2)));
+				((MagicMissile)parent.recycle( MagicMissile.class )).reset(
+						MagicMissile.FIRE_CONE, impact, mid, callback);
+			}
+		});
 		Sample.INSTANCE.play( Assets.Sounds.ZAP );
 		Sample.INSTANCE.play( Assets.Sounds.BURNING );
 	}

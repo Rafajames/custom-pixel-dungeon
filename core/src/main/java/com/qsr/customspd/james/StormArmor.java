@@ -30,6 +30,7 @@ public class StormArmor extends Armor {
 		if (defender.buff(MagicImmune.class) != null) return damage;
 		if (Random.Int(100) < 25) {
 			for (Char ch : Hit.enemiesNear(defender.pos, 2)) {
+				Lightning.nextPower = Lightning.powerFor(buffedLvl());
 				defender.sprite.parent.addToFront(new Lightning(defender.pos, ch.pos, null));
 				ch.damage(Random.NormalIntRange(4 + Dungeon.scalingDepth() / 2, 8 + Dungeon.scalingDepth()), this);
 			}

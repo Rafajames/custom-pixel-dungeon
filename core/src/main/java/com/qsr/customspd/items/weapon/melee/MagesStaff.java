@@ -63,7 +63,7 @@ import java.util.ArrayList;
 
 public class MagesStaff extends MeleeWeapon {
 
-	private Wand wand;
+	protected Wand wand;
 
 	public static final String AC_IMBUE = "IMBUE";
 	public static final String AC_ZAP	= "ZAP";
@@ -290,6 +290,10 @@ public class MagesStaff extends MeleeWeapon {
 		if (wand != null){
 			wand.charge(owner, STAFF_SCALE_FACTOR);
 		}
+	}
+
+	public Wand heldWand(){
+		return wand;
 	}
 
 	public Class<?extends Wand> wandClass(){

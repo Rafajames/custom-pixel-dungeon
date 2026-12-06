@@ -53,6 +53,10 @@ public class MagicMissile extends Emitter {
 	private float sx;
 	private float sy;
 	private float time;
+	private int kind;
+	/** tamanho do rastro da bola de fogo (1 a 3) */
+	public static int nextPower = 1;
+	private int power = 1;
 
 	//missile types
 	public static final int MAGIC_MISSILE   = 0;
@@ -72,6 +76,9 @@ public class MagicMissile extends Emitter {
 	public static final int SHAMAN_PURPLE   = 13;
 	public static final int TOXIC_VENT      = 14;
 	public static final int ELMO            = 15;
+	//novos: bola de fogo da varinha e cristal de gelo, com rastro desenhado em james/Fx
+	public static final int FIREBALL        = 16;
+	public static final int ICE_SHARD       = 17;
 
 	public static final int MAGIC_MISS_CONE = 100;
 	public static final int FROST_CONE      = 101;
@@ -123,8 +130,19 @@ public class MagicMissile extends Emitter {
 		sx = speed.x;
 		sy = speed.y;
 		time = d.length() / SPEED;
+		kind = type;
+		power = nextPower;
+		nextPower = 1;
 
 		switch(type){
+			case FIREBALL:
+				size( 3 + 2*power );
+				pour( FlameParticle.FACTORY, 0.006f );
+				break;
+			case ICE_SHARD:
+				size( 4 );
+				pour( MagicParticle.FACTORY, 0.006f );
+				break;
 			case MAGIC_MISSILE: default:
 				size( 4 );
 				pour( WhiteParticle.FACTORY, 0.01f );
@@ -282,6 +300,8 @@ public class MagicMissile extends Emitter {
 			float d = Game.elapsed;
 			x += sx * d;
 			y += sy * d;
+			if (kind == FIREBALL) com.qsr.customspd.james.Fx.fireTrail(new PointF(x + width/2, y + height/2), power);
+			else if (kind == ICE_SHARD) com.qsr.customspd.james.Fx.frostTrail(new PointF(x + width/2, y + height/2));
 			if ((time -= d) <= 0) {
 				on = false;
 				if (callback != null ) callback.call();

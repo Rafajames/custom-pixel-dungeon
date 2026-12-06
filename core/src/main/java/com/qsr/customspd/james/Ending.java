@@ -41,6 +41,9 @@ public class Ending {
 		public int miniBosses = 0;
 		/** missões da aldeia aceitas e concluídas */
 		public int questsTaken = 0, questsDone = 0;
+		/** andar mais fundo já alcançado, para o portal da aldeia */
+		public int deepestDepth = 0;
+		public String deepestName = null;
 
 		@Override public boolean act() { spend(TICK); return true; }
 
@@ -54,6 +57,8 @@ public class Ending {
 			b.put("miniBosses", miniBosses);
 			b.put("questsTaken", questsTaken);
 			b.put("questsDone", questsDone);
+			b.put("deepestDepth", deepestDepth);
+			if (deepestName != null) b.put("deepestName", deepestName);
 		}
 
 		@Override
@@ -66,6 +71,8 @@ public class Ending {
 			miniBosses = b.getInt("miniBosses");
 			questsTaken = b.getInt("questsTaken");
 			questsDone = b.getInt("questsDone");
+			deepestDepth = b.getInt("deepestDepth");
+			deepestName = b.contains("deepestName") ? b.getString("deepestName") : null;
 		}
 	}
 

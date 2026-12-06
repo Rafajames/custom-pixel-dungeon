@@ -72,6 +72,12 @@ public class Lightning extends Group {
 		this.callback = callback;
 		
 		life = DURATION;
+		//raio forte: leve clarão na tela e tremor
+		if (nextPower >= 2) {
+			com.qsr.customspd.scenes.GameScene.flash(0x222244, true);
+			com.watabou.noosa.Camera.main.shake(1.5f, 0.15f);
+		}
+		nextPower = 0;
 	}
 	
 	private static final double A = 180 / Math.PI;
@@ -104,11 +110,21 @@ public class Lightning extends Group {
 		Blending.setNormalMode();
 	}
 
+	/** força do próximo raio criado: 0 fraco (como o original), 1 médio, 2 forte */
+	public static int nextPower = 0;
+
+	/** força pelo nível do item: +0 a +2 fraco, +3 a +6 médio, +7 ou mais forte */
+	public static int powerFor(int level){
+		return level >= 7 ? 2 : level >= 3 ? 1 : 0;
+	}
+
 	//A lightning object is meant to be loaded up with arcs.
 	//these act as a means of easily expressing lighting between two points.
+	//o raio é uma linha contínua em vários trechos; nos níveis maiores ganha brilho amarelo e faíscas
 	public static class Arc extends Group {
 
-		private Image arc1, arc2;
+		private Image[] core, glow;
+		private final int power;
 
 		//starting and ending x/y values
 		private PointF start, end;
@@ -129,40 +145,68 @@ public class Lightning extends Group {
 		public Arc(PointF from, PointF to){
 			start = from;
 			end = to;
+			power = nextPower;
 
-			arc1 = new Image(Asset.getAssetFilePath(GeneralAsset.LIGHTNING));
-			arc1.x = start.x - arc1.origin.x;
-			arc1.y = start.y - arc1.origin.y;
-			arc1.origin.set( 0, arc1.height()/2 );
-			add( arc1 );
-
-			arc2 = new Image(Asset.getAssetFilePath(GeneralAsset.LIGHTNING));
-			arc2.origin.set( 0, arc2.height()/2 );
-			add( arc2 );
+			int parts = power == 0 ? 2 : power == 1 ? 4 : 6;
+			if (power > 0) {
+				glow = new Image[parts];
+				for (int i = 0; i < parts; i++) {
+					glow[i] = new Image(Asset.getAssetFilePath(GeneralAsset.LIGHTNING));
+					glow[i].origin.set(0, glow[i].height() / 2);
+					glow[i].scale.y = power == 1 ? 2f : 3f;
+					glow[i].hardlight(0xFFE94D);
+					add(glow[i]);
+				}
+			}
+			core = new Image[parts];
+			for (int i = 0; i < parts; i++) {
+				core[i] = new Image(Asset.getAssetFilePath(GeneralAsset.LIGHTNING));
+				core[i].origin.set(0, core[i].height() / 2);
+				add(core[i]);
+			}
 
 			update();
+
+			if (power > 0) {
+				com.qsr.customspd.james.Fx.sparks(end, power == 1 ? 8 : 16);
+				for (int i = 1; i < parts; i++) {
+					com.qsr.customspd.james.Fx.sparks(new PointF(
+							start.x + (end.x - start.x) * i / parts,
+							start.y + (end.y - start.y) * i / parts), power);
+				}
+			}
 		}
 
 		public void alpha(float alpha) {
-			arc1.am = arc2.am = alpha;
+			for (Image i : core) i.am = alpha;
+			if (glow != null) for (Image i : glow) i.am = alpha * 0.6f;
 		}
 
 		@Override
 		public void update() {
-			float x2 = (start.x + end.x) / 2 + Random.Float( -4, +4 );
-			float y2 = (start.y + end.y) / 2 + Random.Float( -4, +4 );
+			int parts = core.length;
+			float jitter = power == 0 ? 4 : 5;
+			float px = start.x, py = start.y;
+			for (int i = 0; i < parts; i++) {
+				float nx, ny;
+				if (i == parts - 1) {
+					nx = end.x; ny = end.y;
+				} else {
+					nx = start.x + (end.x - start.x) * (i + 1) / parts + Random.Float(-jitter, jitter);
+					ny = start.y + (end.y - start.y) * (i + 1) / parts + Random.Float(-jitter, jitter);
+				}
+				place(core[i], px, py, nx, ny);
+				if (glow != null) place(glow[i], px, py, nx, ny);
+				px = nx; py = ny;
+			}
+		}
 
-			float dx = x2 - start.x;
-			float dy = y2 - start.y;
-			arc1.angle = (float)(Math.atan2( dy, dx ) * A);
-			arc1.scale.x = (float)Math.sqrt( dx * dx + dy * dy ) / arc1.width;
-
-			dx = end.x - x2;
-			dy = end.y - y2;
-			arc2.angle = (float)(Math.atan2( dy, dx ) * A);
-			arc2.scale.x = (float)Math.sqrt( dx * dx + dy * dy ) / arc2.width;
-			arc2.x = x2 - arc2.origin.x;
-			arc2.y = y2 - arc2.origin.x;
+		private static void place(Image img, float x1, float y1, float x2, float y2) {
+			float dx = x2 - x1, dy = y2 - y1;
+			img.angle = (float)(Math.atan2(dy, dx) * A);
+			img.scale.x = (float)Math.sqrt(dx * dx + dy * dy) / img.width;
+			img.x = x1 - img.origin.x;
+			img.y = y1 - img.origin.y;
 		}
 	}
 }

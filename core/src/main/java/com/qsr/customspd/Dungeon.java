@@ -460,6 +460,8 @@ public class Dungeon {
 		com.qsr.customspd.james.Merchant.ensure(level, pos);
 		com.qsr.customspd.james.MiniBoss.ensure(level, pos);
 		com.qsr.customspd.james.Hazards.ensure(level, pos);
+		com.qsr.customspd.james.Portal.remember();
+		com.qsr.customspd.james.Portal.ensure(level, pos);
 
 		Actor.init();
 

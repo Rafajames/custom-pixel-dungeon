@@ -78,41 +78,73 @@ public class WandOfFrost extends DamageWand {
 
 		}
 
-		Char ch = Actor.findChar(bolt.collisionPos);
+		//área em volta do alvo pelo nível: +0 a +2 só o alvo, +3 a +6 uma casa, +7 ou mais duas casas
+		int lvl = buffedLvl();
+		int radius = lvl >= 7 ? 2 : lvl >= 3 ? 1 : 0;
+		int center = bolt.collisionPos;
+		com.qsr.customspd.james.Fx.iceSpikes(center, 0f);
+
+		Char ch = Actor.findChar(center);
 		if (ch != null){
-
-			int damage = damageRoll();
-
-			if (ch.buff(Frost.class) != null){
-				return; //do nothing, can't affect a frozen target
-			}
-			if (ch.buff(Chill.class) != null){
-				//6.67% less damage per turn of chill remaining, to a max of 10 turns (50% dmg)
-				float chillturns = Math.min(10, ch.buff(Chill.class).cooldown());
-				damage = (int)Math.round(damage * Math.pow(0.9333f, chillturns));
-			} else {
-				ch.sprite.burst( 0xFF99CCFF, buffedLvl() / 2 + 2 );
-			}
-
-			wandProc(ch, chargesPerCast());
-			ch.damage(damage, this);
-			Sample.INSTANCE.play( Assets.Sounds.HIT_MAGIC, 1, 1.1f * Random.Float(0.87f, 1.15f) );
-
-			if (ch.isAlive()){
-				if (Dungeon.level.water[ch.pos])
-					Buff.affect(ch, Chill.class, 4+buffedLvl());
-				else
-					Buff.affect(ch, Chill.class, 2+buffedLvl());
-			}
+			freeze(ch, true);
 		} else {
-			Dungeon.level.pressCell(bolt.collisionPos);
+			Dungeon.level.pressCell(center);
+		}
+
+		if (radius > 0) {
+			int w = Dungeon.level.width();
+			int cx = center % w, cy = center / w;
+			for (int y = cy - radius; y <= cy + radius; y++) {
+				for (int x = cx - radius; x <= cx + radius; x++) {
+					if (x < 0 || y < 0 || x >= w || y >= Dungeon.level.height()) continue;
+					int cell = x + y * w;
+					if (cell == center || Dungeon.level.solid[cell]) continue;
+					//paredes bloqueiam o gelo
+					Ballistica path = new Ballistica(center, cell, Ballistica.STOP_TARGET | Ballistica.STOP_SOLID);
+					if (path.collisionPos != cell) continue;
+					int ring = Math.max(Math.abs(x - cx), Math.abs(y - cy));
+					com.qsr.customspd.james.Fx.iceSpikes(cell, 0.1f * ring);
+					Char other = Actor.findChar(cell);
+					if (other != null && other != curUser && other.alignment != Char.Alignment.ALLY) {
+						freeze(other, false);
+					}
+				}
+			}
+		}
+	}
+
+	/** dano e frio; quem está em volta leva metade do dano */
+	private void freeze(Char ch, boolean primary){
+		int damage = damageRoll();
+		if (!primary) damage = Math.max(1, damage / 2);
+
+		if (ch.buff(Frost.class) != null){
+			return; //do nothing, can't affect a frozen target
+		}
+		if (ch.buff(Chill.class) != null){
+			//6.67% less damage per turn of chill remaining, to a max of 10 turns (50% dmg)
+			float chillturns = Math.min(10, ch.buff(Chill.class).cooldown());
+			damage = (int)Math.round(damage * Math.pow(0.9333f, chillturns));
+		} else {
+			ch.sprite.burst( 0xFF99CCFF, buffedLvl() / 2 + 2 );
+		}
+
+		wandProc(ch, chargesPerCast());
+		ch.damage(damage, this);
+		Sample.INSTANCE.play( Assets.Sounds.HIT_MAGIC, 1, 1.1f * Random.Float(0.87f, 1.15f) );
+
+		if (ch.isAlive()){
+			if (Dungeon.level.water[ch.pos])
+				Buff.affect(ch, Chill.class, 4+buffedLvl());
+			else
+				Buff.affect(ch, Chill.class, 2+buffedLvl());
 		}
 	}
 
 	@Override
 	public void fx(Ballistica bolt, Callback callback) {
 		MagicMissile.boltFromChar(curUser.sprite.parent,
-				MagicMissile.FROST,
+				MagicMissile.ICE_SHARD,
 				curUser.sprite,
 				bolt.collisionPos,
 				callback);

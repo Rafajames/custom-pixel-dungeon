@@ -98,4 +98,107 @@ public class Fx {
 		if (heavy) ring(enemy.pos, 0xFFDD88, 1f);
 		Camera.main.shake(heavy ? 3f : 1f, heavy ? 0.2f : 0.1f);
 	}
+
+	/** faíscas amarelas e brancas num ponto (raio) */
+	public static void sparks(PointF c, int amount){
+		for (int i = 0; i < amount; i++){
+			float a = Random.Float(6.283f), s = Random.Float(15, 45);
+			dot(c.x, c.y, (float)Math.cos(a)*s, (float)Math.sin(a)*s, Random.Int(2) == 0 ? 0xFFE94D : 0xFFFFFF, Random.Float(1, 2), Random.Float(0.15f, 0.35f));
+		}
+	}
+
+	private static final int[] FIRE = {0xFFF3A0, 0xFFB02E, 0xFFB02E, 0xE8501A, 0xE8501A, 0x7A1D12};
+
+	/** explosão da bola de fogo: clarão, chamas e brasas */
+	public static void fireBlast(int cell, int power){
+		PointF c = at(cell);
+		dot(c.x, c.y, 0, 0, 0xFFF3A0, 10 + 3*power, 0.15f);
+		for (int i = 0; i < 12 + 8*power; i++){
+			float a = Random.Float(6.283f), s = Random.Float(20, 50 + 10*power);
+			dot(c.x, c.y, (float)Math.cos(a)*s, (float)Math.sin(a)*s, FIRE[Random.Int(FIRE.length)], Random.Float(2, 4), Random.Float(0.25f, 0.5f));
+		}
+	}
+
+	/** rastro da bola de fogo: chamas que encolhem e um pouco de fumaça */
+	public static void fireTrail(PointF c, int power){
+		for (int i = 0; i < 1 + power; i++){
+			dot(c.x + Random.Float(-2, 2), c.y + Random.Float(-2, 2), Random.Float(-6, 6), Random.Float(-14, -2),
+					FIRE[Random.Int(FIRE.length)], Random.Float(2, 3 + power), Random.Float(0.3f, 0.6f));
+		}
+		if (Random.Int(3) == 0) dot(c.x, c.y, Random.Float(-4, 4), -10, 0x4A3A3A, 2.5f, 0.6f);
+	}
+
+	/** rastro do cristal de gelo */
+	public static void frostTrail(PointF c){
+		dot(c.x + Random.Float(-2, 2), c.y + Random.Float(-2, 2), Random.Float(-4, 4), Random.Float(-4, 4),
+				Random.Int(2) == 0 ? 0x9FDCFF : 0xE6F8FF, Random.Float(1, 2), 0.35f);
+	}
+
+	/** cristais de gelo que brotam do chão; delay em segundos para crescer depois do alvo */
+	public static void iceSpikes(int cell, float delay){
+		PointF c = DungeonTilemap.tileToWorld(cell);
+		int[][] spikes = {{3, 9}, {7, 13}, {11, 10}, {14, 7}};
+		for (int[] sp : spikes){
+			GameScene.effect(new Spike(c.x + sp[0], c.y + 15, sp[1] + Random.Int(-1, 2), delay + Random.Float(0.08f)));
+		}
+	}
+
+	/** estilhaços de gelo caindo */
+	public static void iceShatter(int cell){
+		PointF c = at(cell);
+		int[] cols = {0xFFFFFF, 0xE6F8FF, 0x9FDCFF, 0x5AA9E6};
+		for (int i = 0; i < 14; i++){
+			float a = -Random.Float(3.14f), s = Random.Float(15, 45);
+			Dot d = new Dot();
+			d.reset(c.x + Random.Float(-6, 6), c.y + Random.Float(-6, 4), cols[i % 4], 2, Random.Float(0.4f, 0.7f));
+			d.full = 2;
+			d.speed.set((float)Math.cos(a)*s, (float)Math.sin(a)*s);
+			d.acc.set(0, 120);
+			GameScene.effect(d);
+		}
+	}
+
+	private static class Spike extends com.watabou.noosa.Group {
+		private final com.watabou.noosa.ColorBlock body, tip;
+		private final float bx, by, h;
+		private float t, delay;
+		private boolean shattered;
+		private static final float GROW = 0.15f, HOLD = 0.5f, FADE = 0.25f;
+
+		Spike(float x, float y, float h, float delay){
+			bx = x; by = y; this.h = h; this.delay = delay;
+			body = new com.watabou.noosa.ColorBlock(2, 1, Random.Int(2) == 0 ? 0xFF5AA9E6 : 0xFF9FDCFF);
+			tip = new com.watabou.noosa.ColorBlock(1, 2, 0xFFFFFFFF);
+			add(body); add(tip);
+			body.visible = tip.visible = false;
+		}
+
+		@Override
+		public void update(){
+			super.update();
+			float e = com.watabou.noosa.Game.elapsed;
+			if (delay > 0){ delay -= e; return; }
+			t += e;
+			float g = Math.min(1f, t / GROW);
+			float cur = Math.max(1, h * g);
+			body.visible = tip.visible = true;
+			body.size(2, cur);
+			body.x = bx - 1; body.y = by - cur;
+			tip.x = bx - 0.5f; tip.y = by - cur - 1;
+			if (!shattered && t >= GROW + HOLD) {
+				shattered = true;
+				for (int i = 0; i < 3; i++) {
+					Dot d = new Dot();
+					d.reset(bx, by - h * Random.Float(), Random.Int(2) == 0 ? 0xFFFFFF : 0x9FDCFF, 2, Random.Float(0.3f, 0.5f));
+					d.full = 2;
+					d.speed.set(Random.Float(-20, 20), Random.Float(-30, -5));
+					d.acc.set(0, 120);
+					GameScene.effect(d);
+				}
+			}
+			float a = t < GROW + HOLD ? 1f : 1f - (t - GROW - HOLD) / FADE;
+			body.alpha(Math.max(0, a)); tip.alpha(Math.max(0, a));
+			if (t > GROW + HOLD + FADE) killAndErase();
+		}
+	}
 }

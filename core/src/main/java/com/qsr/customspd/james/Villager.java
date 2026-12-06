@@ -86,6 +86,8 @@ public abstract class Villager extends NPC {
 			return;
 		}
 		final String ask = q == 1 ? "Me traga 10 fragmentos e eu pago com um Pergaminho de Melhoria."
+				: q == 4 ? "Seu cajado é pequeno demais para um mago do seu nível. Me traga 20 fragmentos e um Núcleo Arcano, "
+						+ "que um mini-chefe das cavernas carrega, e eu forjo o Grande Cajado Arcano. Sua varinha continua dentro dele."
 				: q == 2 ? "Me traga 3 carnes misteriosas e eu pago com comida e uma poção de cura."
 				: "Derrote o mini-chefe da primeira região (os esgotos) e eu te dou um anel.";
 		if ((state.questsTaken & (1 << q)) == 0) {
@@ -105,6 +107,22 @@ public abstract class Villager extends NPC {
 		}
 	}
 
+	/** cajado do Mago comum (não o grande), equipado ou na mochila */
+	static com.qsr.customspd.items.weapon.melee.MagesStaff staffOf(Hero hero) {
+		for (Item i : hero.belongings) {
+			if (i instanceof com.qsr.customspd.items.weapon.melee.MagesStaff && !(i instanceof GreatStaff)) {
+				return (com.qsr.customspd.items.weapon.melee.MagesStaff) i;
+			}
+		}
+		return null;
+	}
+
+	/** a missão do Grande Cajado está aceita e não concluída */
+	static boolean staffQuestActive(Hero hero) {
+		Ending.State s = Ending.state(hero);
+		return (s.questsTaken & (1 << 4)) != 0 && (s.questsDone & (1 << 4)) == 0;
+	}
+
 	private static int count(Hero hero, Class<? extends Item> type) {
 		int n = 0;
 		for (Item i : hero.belongings.backpack) if (i.getClass() == type) n += i.quantity();
@@ -118,6 +136,7 @@ public abstract class Villager extends NPC {
 	static boolean ready(Hero hero, Ending.State state, int q) {
 		if (q == 1) return count(hero, Fragments.class) >= 10;
 		if (q == 2) return count(hero, MysteryMeat.class) >= 3;
+		if (q == 4) return count(hero, Fragments.class) >= 20 && count(hero, ArcaneCore.class) >= 1 && staffOf(hero) != null;
 		return (state.miniBosses & Ending.FIRST_BOSS_DEAD) != 0;
 	}
 
@@ -126,6 +145,11 @@ public abstract class Villager extends NPC {
 		if (q == 1) {
 			take(hero, Fragments.class, 10);
 			give(hero, new ScrollOfUpgrade().identify(false));
+		} else if (q == 4) {
+			take(hero, Fragments.class, 20);
+			take(hero, ArcaneCore.class, 1);
+			GreatStaff.forge(hero, staffOf(hero));
+			GLog.p("O Ferreiro forjou o Grande Cajado Arcano!");
 		} else if (q == 2) {
 			take(hero, MysteryMeat.class, 3);
 			give(hero, new Pasty());
@@ -195,7 +219,16 @@ public abstract class Villager extends NPC {
 		@Override String label() { return "Ferreiro"; }
 		@Override int range() { return 0; }
 		@Override String[] lines() { return new String[]{"O aço não se dobra sozinho.", "Fragmentos viram coisa boa na minha bigorna."}; }
-		@Override int quest() { return 1; }
+		@Override int quest() {
+			//Grande Cajado: só Mago nível 15+, e sem a missão dos fragmentos em andamento
+			Hero h = Dungeon.hero;
+			Ending.State s = Ending.state(h);
+			boolean fragActive = (s.questsTaken & 2) != 0 && (s.questsDone & 2) == 0;
+			boolean staffDone = (s.questsDone & (1 << 4)) != 0;
+			if (staffQuestActive(h)) return 4;
+			if (!fragActive && !staffDone && h.heroClass == com.qsr.customspd.actors.hero.HeroClass.MAGE && h.lvl >= 15) return 4;
+			return 1;
+		}
 	}
 
 	public static class Baker extends Villager {

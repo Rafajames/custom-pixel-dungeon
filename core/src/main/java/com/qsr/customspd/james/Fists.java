@@ -503,6 +503,7 @@ public class Fists extends Item {
 			Sample.INSTANCE.play(Assets.Sounds.LIGHTNING);
 			for (Char ch : Dungeon.level.mobs.toArray(new Char[0])){
 				if (ch.alignment != Char.Alignment.ENEMY || !Dungeon.level.heroFOV[ch.pos]) continue;
+				com.qsr.customspd.effects.Lightning.nextPower = com.qsr.customspd.effects.Lightning.powerFor(hero.lvl / 4);
 				hero.sprite.parent.addToFront(new Lightning(hero.pos, ch.pos, null));
 				Fx.burst(ch.pos, 0xFFFF66, 14);
 				ch.damage(punch(hero), this);
@@ -717,12 +718,13 @@ public class Fists extends Item {
 			}
 			Sample.INSTANCE.play(Assets.Sounds.HIT_CRUSH);
 		} else if (power == 2){
+			com.qsr.customspd.effects.Lightning.nextPower = com.qsr.customspd.effects.Lightning.powerFor(hero.lvl / 4);
 			hero.sprite.parent.addToFront(new Lightning(hero.pos, target.pos, null));
 			Sample.INSTANCE.play(Assets.Sounds.LIGHTNING);
 			int thunder = points(Talent.THUNDER_DOMAIN);
 			for (Char ch : Hit.enemiesNear(target.pos, 3 + thunder)){
 				if (!Dungeon.level.heroFOV[ch.pos]) continue;
-				if (ch != target) hero.sprite.parent.addToFront(new Lightning(target.pos, ch.pos, null));
+				if (ch != target) { com.qsr.customspd.effects.Lightning.nextPower = com.qsr.customspd.effects.Lightning.powerFor(hero.lvl / 4); hero.sprite.parent.addToFront(new Lightning(target.pos, ch.pos, null)); }
 				Fx.burst(ch.pos, 0xFFFF66, 12);
 				ch.damage(Math.round(punch(hero) * (1f + 0.15f * thunder)), this);
 			}

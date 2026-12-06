@@ -210,12 +210,14 @@ public class AutoTest {
 		}
 		if ("Town".equals(name)) {
 			int people = 0;
-			boolean temple = false;
+			boolean temple = false, portal = false;
 			for (Mob m : Dungeon.level.mobs) {
+				if (m instanceof Portal) portal = true;
 				if (m instanceof Villager) people++;
 				if (m instanceof Priestess) temple = m.pos == 12 + 27 * Dungeon.level.width();
 			}
 			log((people == 13 && temple ? "OK" : "FALHA") + " aldeia moradores=" + people + " templo=" + temple);
+			log((portal ? "OK" : "FALHA") + " portal da aldeia");
 		}
 		log("OK andar " + name + " " + Dungeon.level.getClass().getSimpleName()
 				+ " inimigos=" + Dungeon.level.mobs.size() + mobs);
@@ -231,12 +233,13 @@ public class AutoTest {
 			seis();
 			aldeia();
 			missoes();
+			varinhas();
 		}
 		next();
 	}
 
 	private static void items() {
-		Class<?>[] all = {Staves.Meteor.class, Staves.Vampire.class, Staves.Storm.class, Staves.Void.class,
+		Class<?>[] all = {Staves.Vampire.class, Staves.Void.class,
 				Bows.Short.class, Bows.Long.class, Bows.Elven.class, Bows.Dragon.class};
 		for (Class<?> type : all) {
 			try {
@@ -533,6 +536,33 @@ public class AutoTest {
 			log((ok && !Villager.ready(hero, s, 2) ? "OK" : "FALHA") + " missoes");
 		} catch (Throwable e) {
 			log("FALHA missoes: " + e);
+		}
+	}
+
+	/** Grande Cajado, paredes da Desintegração, força do raio e andar do portal */
+	private static void varinhas() {
+		try {
+			Hero hero = Dungeon.hero;
+			Ending.State s = Ending.state(hero);
+			com.qsr.customspd.items.weapon.melee.MagesStaff staff =
+					new com.qsr.customspd.items.weapon.melee.MagesStaff(new com.qsr.customspd.items.wands.WandOfMagicMissile());
+			staff.identify();
+			staff.collect();
+			new Fragments().quantity(20).collect();
+			new ArcaneCore().collect();
+			s.questsTaken |= 1 << 4;
+			boolean ready = Villager.ready(hero, s, 4);
+			Villager.complete(hero, s, 4);
+			GreatStaff g = hero.belongings.getItem(GreatStaff.class);
+			boolean ok = ready && g != null && g.heldWand() != null && g.heldWand().level() == g.level() + 1
+					&& Villager.staffOf(hero) == null && g.STRReq() == 16;
+			log((ok ? "OK" : "FALHA") + " grande cajado");
+			ok = Breach.walls(6) == 0 && Breach.walls(7) == 1 && Breach.walls(10) == 2
+					&& com.qsr.customspd.effects.Lightning.powerFor(2) == 0 && com.qsr.customspd.effects.Lightning.powerFor(7) == 2;
+			log((ok ? "OK" : "FALHA") + " regras varinhas");
+			log((s.deepestName != null ? "OK" : "FALHA") + " portal andar=" + s.deepestName);
+		} catch (Throwable e) {
+			log("FALHA varinhas: " + e);
 		}
 	}
 

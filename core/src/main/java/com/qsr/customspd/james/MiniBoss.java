@@ -77,5 +77,11 @@ public class MiniBoss extends Buff {
 			Dungeon.level.drop(drop, mob.pos).sprite.drop();
 		}
 		GLog.p("O mini-chefe deixou um item raro!");
+		//missão do Grande Cajado: o núcleo cai das cavernas em diante (ou do próximo, se o das cavernas já morreu)
+		if (Dungeon.depth > 10 && Villager.staffQuestActive(Dungeon.hero)
+				&& Dungeon.hero.belongings.getItem(ArcaneCore.class) == null) {
+			Dungeon.level.drop(new ArcaneCore(), mob.pos).sprite.drop();
+			GLog.p("O mini-chefe deixou cair um Núcleo Arcano!");
+		}
 	}
 }

@@ -71,7 +71,7 @@ public class Staves {
 
 	public static class Vampire extends Base {
 		{ image = GeneralAsset.JAMES_STAFF_VAMPIRE; }
-		String label() { return "Cajado vampírico"; }
+		String label() { return "Varinha Vampírica"; }
 		String text()  { return "Fere o alvo e devolve parte do dano como vida."; }
 
 		void hit(Char ch) {
@@ -104,7 +104,7 @@ public class Staves {
 
 	public static class Void extends Base {
 		{ image = GeneralAsset.JAMES_STAFF_VOID; }
-		String label() { return "Cajado do vazio"; }
+		String label() { return "Varinha do Vazio"; }
 		String text()  { return "Abre um vazio que puxa os inimigos próximos para o alvo e os fere."; }
 
 		@Override

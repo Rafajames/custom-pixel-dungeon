@@ -77,6 +77,8 @@ public class WandOfDisintegration extends DamageWand {
 		Blob web = Dungeon.level.blobs.get(Web.class);
 
 		int terrainPassed = 2, terrainBonus = 0;
+		//forte: abre paredes comuns no caminho (só paredes)
+		int breaks = com.qsr.customspd.james.Breach.walls(level);
 		for (int c : beam.subPath(1, maxDistance)) {
 			
 			Char ch;
@@ -97,6 +99,11 @@ public class WandOfDisintegration extends DamageWand {
 
 			if (Dungeon.level.solid[c]) {
 				terrainPassed++;
+				if (breaks > 0 && com.qsr.customspd.james.Breach.canBreak(c)) {
+					breaks--;
+					com.qsr.customspd.james.Breach.open(c);
+					terrainAffected = true;
+				}
 			}
 
 			if (Dungeon.level.flamable[c]) {

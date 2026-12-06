@@ -68,10 +68,10 @@ public class WandOfLightning extends DamageWand {
 	@Override
 	public void onZap(Ballistica bolt) {
 
-		//lightning deals less damage per-target, the more targets that are hit.
-		float multiplier = 0.4f + (0.6f/affected.size());
+		//o primeiro alvo leva o dano cheio; os que o raio salta levam metade
+		float others = 0.5f;
 		//if the main target is in water, all affected take full damage
-		if (Dungeon.level.water[bolt.collisionPos]) multiplier = 1f;
+		if (Dungeon.level.water[bolt.collisionPos]) others = 1f;
 
 		for (Char ch : affected){
 			if (ch == Dungeon.hero) Camera.main.shake( 2, 0.3f );
@@ -83,14 +83,14 @@ public class WandOfLightning extends DamageWand {
 			}
 			wandProc(ch, chargesPerCast());
 			if (ch == curUser && ch.isAlive()) {
-				ch.damage(Math.round(damageRoll() * multiplier * 0.5f), this);
+				ch.damage(Math.round(damageRoll() * others * 0.5f), this);
 				if (!curUser.isAlive()) {
 					Badges.validateDeathFromFriendlyMagic();
 					Dungeon.fail( this );
 					GLog.n(Messages.get(this, "ondeath"));
 				}
 			} else {
-				ch.damage(Math.round(damageRoll() * multiplier), this);
+				ch.damage(Math.round(damageRoll() * (ch.pos == bolt.collisionPos ? 1f : others)), this);
 			}
 		}
 	}
@@ -138,6 +138,7 @@ public class WandOfLightning extends DamageWand {
 
 		affected.clear();
 		arcs.clear();
+		Lightning.nextPower = Lightning.powerFor(buffedLvl());
 
 		int cell = bolt.collisionPos;
 
