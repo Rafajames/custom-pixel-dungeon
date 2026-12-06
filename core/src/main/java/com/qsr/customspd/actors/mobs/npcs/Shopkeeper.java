@@ -60,6 +60,8 @@ public class Shopkeeper extends NPC {
 
 	public static int MAX_BUYBACK_HISTORY = 3;
 	public ArrayList<Item> buybackItems = new ArrayList<>();
+	/** itens à venda: ficam com o mercador e aparecem na janela da loja (não no chão) */
+	public ArrayList<Item> stock = new ArrayList<>();
 
 	@Override
 	protected boolean act() {
@@ -164,59 +166,29 @@ public class Shopkeeper extends NPC {
 		if (c != Dungeon.hero) {
 			return true;
 		}
+		final Shopkeeper keeper = this;
 		Game.runOnRenderThread(new Callback() {
 			@Override
 			public void call() {
-				String[] options = new String[2+ buybackItems.size()];
-				int i = 0;
-				options[i++] = Messages.get(Shopkeeper.this, "sell");
-				options[i++] = Messages.get(Shopkeeper.this, "talk");
-				for (Item item : buybackItems){
-					options[i] = Messages.get(Heap.class, "for_sale", item.value(), Messages.titleCase(item.title()));
-					if (options[i].length() > 26) options[i] = options[i].substring(0, 23) + "...";
-					i++;
-				}
-				GameScene.show(new WndOptions(sprite(), Messages.titleCase(name()), description(), options){
-					@Override
-					protected void onSelect(int index) {
-						super.onSelect(index);
-						if (index == 0){
-							sell();
-						} else if (index == 1){
-							GameScene.show(new WndTitledMessage(sprite(), Messages.titleCase(name()), chatText()));
-						} else if (index > 1){
-							GLog.i(Messages.get(Shopkeeper.this, "buyback"));
-							Item returned = buybackItems.remove(index-2);
-							Dungeon.gold -= returned.value();
-							Statistics.goldCollected -= returned.value();
-							if (!returned.doPickUp(Dungeon.hero)){
-								Dungeon.level.drop(returned, Dungeon.hero.pos);
-							}
+				GameScene.show(new com.qsr.customspd.james.WndShop(new com.qsr.customspd.james.WndShop.Shop() {
+					@Override public String title() { return Messages.titleCase(name()); }
+					@Override public Image icon() { return sprite(); }
+					@Override public void sell() { Shopkeeper.sell(); }
+					@Override public ArrayList<com.qsr.customspd.james.WndShop.Entry> entries() {
+						ArrayList<com.qsr.customspd.james.WndShop.Entry> list = new ArrayList<>();
+						for (final Item item : new ArrayList<>(keeper.stock)) {
+							list.add(new com.qsr.customspd.james.WndShop.Entry(item,
+									com.qsr.customspd.james.WndShop.scale(sellPrice(item)), false,
+									() -> keeper.stock.remove(item)));
 						}
-					}
-
-					@Override
-					protected boolean enabled(int index) {
-						if (index > 1){
-							return Dungeon.gold >= buybackItems.get(index-2).value();
-						} else {
-							return super.enabled(index);
+						//itens vendidos que dá para recomprar
+						for (final Item item : new ArrayList<>(keeper.buybackItems)) {
+							list.add(new com.qsr.customspd.james.WndShop.Entry(item, item.value(), false,
+									() -> { keeper.buybackItems.remove(item); Statistics.goldCollected -= item.value(); }));
 						}
+						return list;
 					}
-
-					@Override
-					protected boolean hasIcon(int index) {
-						return index > 1;
-					}
-
-					@Override
-					protected Image getIcon(int index) {
-						if (index > 1){
-							return new ItemSprite(buybackItems.get(index-2));
-						}
-						return null;
-					}
-				});
+				}, 0, -1));
 			}
 		});
 		return true;
@@ -244,12 +216,19 @@ public class Shopkeeper extends NPC {
 	public void storeInBundle(Bundle bundle) {
 		super.storeInBundle(bundle);
 		bundle.put(BUYBACK_ITEMS, buybackItems);
+		bundle.put("james_stock", stock);
 	}
 
 	@Override
 	public void restoreFromBundle(Bundle bundle) {
 		super.restoreFromBundle(bundle);
 		buybackItems.clear();
+		stock.clear();
+		if (bundle.contains("james_stock")){
+			for (Bundlable i : bundle.getCollection("james_stock")){
+				stock.add((Item) i);
+			}
+		}
 		if (bundle.contains(BUYBACK_ITEMS)){
 			for (Bundlable i : bundle.getCollection(BUYBACK_ITEMS)){
 				buybackItems.add((Item) i);

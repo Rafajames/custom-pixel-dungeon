@@ -27,13 +27,33 @@ import java.util.ArrayList;
 public class Merchant extends NPC {
 
 	{
-		spriteClass = FixedSprite.MerchantSprite.class;
+		spriteClass = MerchantSprite.Wanderer.class;
 		properties.add(Property.IMMOVABLE);
 	}
 
 	private ArrayList<Item> stock = new ArrayList<>();
+	/** itens exclusivos do mercador (marcados na janela) */
+	private ArrayList<Item> special = new ArrayList<>();
+	/** 0 Andarilho, 1 Caravaneiro, 2 Mercador Errante (épico), 3 Grão-Mercador (lendário) */
+	private int tier = 0;
 
-	@Override public String name() { return "Mercador Viajante"; }
+	private static final String[] NAMES = {"Andarilho", "Caravaneiro", "Mercador Errante", "Grão-Mercador"};
+
+	static int tierFor(int depth) {
+		return depth <= 25 ? 0 : depth <= 60 ? 1 : depth <= 100 ? 2 : 3;
+	}
+
+	@Override
+	public com.qsr.customspd.sprites.CharSprite sprite() {
+		switch (tier) {
+			case 1: return new MerchantSprite.Caravan();
+			case 2: return new MerchantSprite.Errant();
+			case 3: return new MerchantSprite.Grand();
+			default: return new MerchantSprite.Wanderer();
+		}
+	}
+
+	@Override public String name() { return NAMES[tier] + " (mercador viajante)"; }
 	@Override public String description() { return "Anda pela masmorra vendendo coisas que as lojas não têm."; }
 	@Override public int defenseSkill(Char enemy) { return INFINITE_EVASION; }
 	@Override protected Char chooseEnemy() { return null; }
@@ -59,72 +79,90 @@ public class Merchant extends NPC {
 		for (int c : cells) if (level.distance(c, heroPos) >= 2 && level.distance(c, heroPos) < level.distance(best, heroPos)) best = c;
 		Merchant m = new Merchant();
 		m.pos = best;
+		m.tier = tierFor(Dungeon.depth);
 		m.fill();
 		level.mobs.add(m);
 		GLog.p("Um mercador viajante está neste andar.");
 	}
 
 	private void fill() {
+		//equipamentos: melhores a cada faixa de andar
+		int plus = 2 + tier;
 		Generator.Category gear = Random.Int(2) == 0 ? Generator.Category.WEAPON : Generator.Category.ARMOR;
 		Generator.Category magic = Random.Int(2) == 0 ? Generator.Category.RING : Generator.Category.WAND;
 		for (Generator.Category c : new Generator.Category[]{gear, magic}) {
 			Item item = Generator.randomUsingDefaults(c);
 			item.cursed = false;
-			item.upgrade();
-			item.upgrade();
+			for (int i = 0; i < plus; i++) item.upgrade();
+			if (tier >= 2 && item instanceof Staves.Base) item.rarity = tier;
 			item.identify(false);
 			stock.add(item);
 		}
-		stock.add(Random.Int(4) == 0 ? new SharpenRune() : new ScrollOfTransmutation().identify(false));
+		//épico e lendário: um arco com essa raridade
+		if (tier >= 2) {
+			Item bow = (Item) com.watabou.utils.Reflection.newInstance(Random.element(new Class<?>[]{
+					Bows.Short.class, Bows.Long.class, Bows.Elven.class, Bows.Dragon.class}));
+			bow.cursed = false;
+			for (int i = 0; i < plus; i++) bow.upgrade();
+			bow.rarity = tier;
+			bow.identify(false);
+			stock.add(bow);
+		}
+		//exclusivos: alguns por visita, um de cada
+		ArrayList<Item> pool = new ArrayList<>();
+		pool.add(new SharpenRune());
+		pool.add(new Fragments().quantity(10));
+		pool.add(new com.qsr.customspd.items.potions.elixirs.ElixirOfMight());
+		pool.add(new com.qsr.customspd.items.scrolls.ScrollOfUpgrade().identify(false));
+		pool.add(new Arrows.Explosive().quantity(10));
+		pool.add(new com.qsr.customspd.items.Ankh());
+		java.util.Collections.shuffle(pool, new java.util.Random(Random.Long()));
+		for (int i = 0; i < 3 + Math.min(1, tier); i++) special.add(pool.get(i));
+	}
+
+	private static int base(Item item) {
+		if (item instanceof SharpenRune) return 500;
+		if (item instanceof Fragments) return 350;
+		if (item instanceof com.qsr.customspd.items.potions.elixirs.ElixirOfMight) return 900;
+		if (item instanceof com.qsr.customspd.items.scrolls.ScrollOfUpgrade) return 1200;
+		if (item instanceof Arrows.Base) return 300;
+		if (item instanceof com.qsr.customspd.items.Ankh) return 1500;
+		return Math.max(300, Shopkeeper.sellPrice(item));
 	}
 
 	@Override
 	public boolean interact(Char c) {
 		if (c != Dungeon.hero) return true;
-		final Hero hero = Dungeon.hero;
+		final Merchant self = this;
 		Game.runOnRenderThread(new Callback() {
 			@Override
-			public void call() { shop(hero); }
-		});
-		return true;
-	}
-
-	private int price(Item item) {
-		return Math.max(300, Shopkeeper.sellPrice(item));
-	}
-
-	private void shop(final Hero hero) {
-		if (stock.isEmpty()) {
-			GLog.i("O mercador não tem mais nada para vender.");
-			return;
-		}
-		String[] options = new String[stock.size() + 1];
-		for (int i = 0; i < stock.size(); i++) options[i] = stock.get(i).title() + " - " + price(stock.get(i)) + " ouro";
-		options[stock.size()] = "Sair";
-		GameScene.show(new WndOptions("Mercador Viajante", "Seu ouro: " + Dungeon.gold, options) {
-			@Override
-			protected void onSelect(int index) {
-				if (index >= stock.size()) return;
-				Item item = stock.get(index);
-				if (Dungeon.gold < price(item)) {
-					GLog.w("Ouro insuficiente.");
-					shop(hero);
-					return;
-				}
-				Dungeon.gold -= price(item);
-				stock.remove(index);
-				if (!item.collect()) Dungeon.level.drop(item, hero.pos).sprite.drop();
-				GLog.p("Você comprou: " + item.title());
-				Item.updateQuickslot();
-				if (!stock.isEmpty()) shop(hero);
+			public void call() {
+				GameScene.show(new WndShop(new WndShop.Shop() {
+					@Override public String title() { return NAMES[tier]; }
+					@Override public com.watabou.noosa.Image icon() { return self.sprite(); }
+					@Override public void sell() { Shopkeeper.sell(); }
+					@Override public ArrayList<WndShop.Entry> entries() {
+						ArrayList<WndShop.Entry> list = new ArrayList<>();
+						for (final Item item : new ArrayList<>(special)) {
+							list.add(new WndShop.Entry(item, WndShop.scale(base(item)), true, () -> special.remove(item)));
+						}
+						for (final Item item : new ArrayList<>(stock)) {
+							list.add(new WndShop.Entry(item, WndShop.scale(base(item)), false, () -> stock.remove(item)));
+						}
+						return list;
+					}
+				}, 0, -1));
 			}
 		});
+		return true;
 	}
 
 	@Override
 	public void storeInBundle(Bundle b) {
 		super.storeInBundle(b);
 		b.put("stock", stock);
+		b.put("special", special);
+		b.put("tier", tier);
 	}
 
 	@Override
@@ -132,5 +170,8 @@ public class Merchant extends NPC {
 		super.restoreFromBundle(b);
 		stock = new ArrayList<>();
 		for (Bundlable i : b.getCollection("stock")) stock.add((Item) i);
+		special = new ArrayList<>();
+		if (b.contains("special")) for (Bundlable i : b.getCollection("special")) special.add((Item) i);
+		tier = b.getInt("tier");
 	}
 }

@@ -122,6 +122,14 @@ public class ShopRoom extends SpecialRoom {
 			itemPlacement.x--;
 		}
 
+		//os itens ficam com o mercador e aparecem na janela da loja, não no chão
+		for (com.qsr.customspd.actors.mobs.Mob m : level.mobs) {
+			if (m instanceof Shopkeeper && inside(level.cellToPoint(m.pos))) {
+				((Shopkeeper) m).stock.addAll(itemsToSpawn);
+				return;
+			}
+		}
+
 		for (Item item : itemsToSpawn) {
 
 			if (itemPlacement.x == left+1 && itemPlacement.y != top+1){

@@ -185,8 +185,18 @@ public class AutoTest {
 				com.watabou.utils.Bundle mb = new com.watabou.utils.Bundle();
 				mb.put("m", m);
 				mb.get("m");
+				m.interact(Dungeon.hero);
+				found = m.name().contains("mercador viajante");
 			}
 			log((found ? "OK" : "FALHA") + " mercador " + name);
+		}
+		for (Mob m : Dungeon.level.mobs.toArray(new Mob[0])) {
+			if (!(m instanceof com.qsr.customspd.actors.mobs.npcs.Shopkeeper)) continue;
+			int onFloor = 0;
+			for (com.qsr.customspd.items.Heap h : Dungeon.level.heaps.valueList()) if (h.type == com.qsr.customspd.items.Heap.Type.FOR_SALE) onFloor++;
+			int stock = ((com.qsr.customspd.actors.mobs.npcs.Shopkeeper) m).stock.size();
+			m.interact(Dungeon.hero);
+			log((stock > 0 && onFloor == 0 ? "OK" : "FALHA") + " loja " + name + " itens=" + stock + " chao=" + onFloor);
 		}
 		for (int region = 0; region < 5; region++) {
 			if (!name.equals(MiniBoss.floorOf(region))) continue;
