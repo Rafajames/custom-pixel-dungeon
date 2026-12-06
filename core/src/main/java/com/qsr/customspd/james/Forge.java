@@ -74,7 +74,7 @@ public class Forge {
 			return;
 		}
 		int left = COST[r];
-		for (Item i : new ArrayList<>(hero.belongings.backpack)) {
+		for (Item i : new ArrayList<Item>(hero.belongings.backpack.items)) {
 			if (!(i instanceof Fragments) || left <= 0) continue;
 			int n = Math.min(left, i.quantity());
 			left -= n;
