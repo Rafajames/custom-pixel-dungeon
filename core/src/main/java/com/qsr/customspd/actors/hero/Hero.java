@@ -1866,7 +1866,10 @@ public class Hero extends Char {
 			if (sprite != null) {
 				GLog.newLine();
 				GLog.p( Messages.get(this, "new_level") );
-				sprite.showStatus( CharSprite.POSITIVE, Messages.get(Hero.class, "level_up") );
+				sprite.showStatus( CharSprite.POSITIVE, "Nível " + lvl + "!" );
+				int gained = talentPointsEarned(lvl) - talentPointsEarned(lvl - 1);
+				if (gained > 0) sprite.showStatus( 0x9FDCFF, "+" + gained + (gained > 1 ? " pontos de talento" : " ponto de talento") );
+				com.qsr.customspd.james.Fx.levelUp(this);
 				Sample.INSTANCE.play( Assets.Sounds.LEVELUP );
 				if (talentPool() > 0){
 					GLog.newLine();

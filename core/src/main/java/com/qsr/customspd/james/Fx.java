@@ -26,7 +26,7 @@ public class Fx {
 		}
 	}
 
-	private static void dot(float x, float y, float vx, float vy, int color, float size, float life){
+	public static void dot(float x, float y, float vx, float vy, int color, float size, float life){
 		Dot d = new Dot();
 		d.reset(x, y, color, size, life);
 		d.full = size;
@@ -136,13 +136,22 @@ public class Fx {
 
 	/** cristais de gelo que brotam do chão; delay em segundos para crescer depois do alvo */
 	public static void iceSpikes(int cell, float delay){
+		spikes(cell, delay, 0xFF5AA9E6, 0xFF9FDCFF, 0xFFFFFFFF);
+	}
+
+	/** espinhos verdes que brotam do chão (armadilha de espinhos) */
+	public static void thornSpikes(int cell, float delay){
+		spikes(cell, delay, 0xFF2E7D32, 0xFF4CAF50, 0xFFC5E1A5);
+	}
+
+	private static void spikes(int cell, float delay, int c1, int c2, int tipc){
 		PointF c = DungeonTilemap.tileToWorld(cell);
 		int[][] spikes = {{3, 9}, {7, 13}, {11, 10}, {14, 7}};
 		for (int[] sp : spikes){
 			if (com.qsr.customspd.Dungeon.hero == null || com.qsr.customspd.Dungeon.hero.sprite == null
 					|| com.qsr.customspd.Dungeon.hero.sprite.parent == null) return;
 			com.qsr.customspd.Dungeon.hero.sprite.parent.addToFront(
-					new Spike(c.x + sp[0], c.y + 15, sp[1] + Random.Int(-1, 2), delay + Random.Float(0.08f)));
+					new Spike(c.x + sp[0], c.y + 15, sp[1] + Random.Int(-1, 2), delay + Random.Float(0.08f), c1, c2, tipc));
 		}
 	}
 
@@ -161,17 +170,210 @@ public class Fx {
 		}
 	}
 
-	private static class Spike extends com.watabou.noosa.Group {
+	// ---------- poderes de armadura
+
+	private static void cloud(int cell, int color, int amount, float spread){
+		PointF c = at(cell);
+		for (int i = 0; i < amount; i++){
+			dot(c.x + Random.Float(-spread, spread), c.y + Random.Float(-spread, spread), Random.Float(-6, 6), Random.Float(-6, 2),
+					color, Random.Float(3, 5), Random.Float(0.6f, 1.1f));
+		}
+	}
+
+	/** golpe em área em volta do herói, com a cor e o estilo do efeito */
+	public static void nova(int cell, int radius, String status){
+		PointF c = at(cell);
+		switch (status){
+			case "PARA":
+				ring(cell, 0x9A7340, radius);
+				for (int i = 0; i < 24; i++){
+					float a = Random.Float(6.283f), r = Random.Float(0.5f, radius) * DungeonTilemap.SIZE;
+					Dot d = new Dot();
+					d.reset(c.x + (float)Math.cos(a)*r, c.y + (float)Math.sin(a)*r, Random.Int(2) == 0 ? 0x8A6A3A : 0x5A4320, 3, 0.6f);
+					d.full = 3; d.speed.set(0, -60); d.acc.set(0, 220);
+					GameScene.effect(d);
+				}
+				break;
+			case "BURN":
+				ring(cell, 0xFFB02E, radius);
+				ring(cell, 0xE8501A, radius * 0.7f);
+				fireBlast(cell, 3);
+				break;
+			case "FROST":
+				ring(cell, 0xE6F8FF, radius);
+				ring(cell, 0x9FDCFF, radius * 0.6f);
+				break;
+			case "ROOT":
+				ring(cell, 0x4CAF50, radius);
+				break;
+			case "POISON":
+				ring(cell, 0x7FBF3F, radius);
+				for (int i = 0; i < 30; i++){
+					float a = Random.Float(6.283f), r = Random.Float(0.3f, radius) * DungeonTilemap.SIZE;
+					dot(c.x + (float)Math.cos(a)*r, c.y + (float)Math.sin(a)*r, Random.Float(-5, 5), -6, Random.Int(2) == 0 ? 0x5FA030 : 0x9ACD32, Random.Float(3, 6), Random.Float(0.8f, 1.3f));
+				}
+				break;
+			default:
+				ring(cell, 0xFFAA33, radius);
+		}
+	}
+
+	/** efeito em cada inimigo atingido por um poder */
+	public static void powerHit(Char hero, Char ch, String kind, String status){
+		int cell = ch.pos;
+		PointF c = at(cell);
+		if (kind.equals("VOLLEY") && status.equals("PARA")) {
+			com.qsr.customspd.effects.Lightning.nextPower = 2;
+			hero.sprite.parent.addToFront(new com.qsr.customspd.effects.Lightning(new PointF(c.x + Random.Float(-6, 6), c.y - 120), cell, null));
+			return;
+		}
+		if (kind.equals("VOLLEY") && status.equals("NONE")) {
+			//flechas caindo do céu
+			for (int i = 0; i < 3; i++){
+				float x = c.x + Random.Float(-6, 6);
+				for (int k = 0; k < 4; k++) dot(x, c.y - 70 - k*3, 0, 260, k == 0 ? 0xFFFFFF : 0x8A6A3A, 1.5f, 0.27f);
+			}
+			burst(cell, 0xE6D6A0, 6);
+			return;
+		}
+		if (status.equals("LEECH")) {
+			PointF h = hero.sprite.center();
+			for (int i = 0; i < 12; i++){
+				float life = Random.Float(0.4f, 0.6f);
+				dot(c.x, c.y, (h.x - c.x)/life + Random.Float(-15, 15), (h.y - c.y)/life + Random.Float(-15, 15), Random.Int(2) == 0 ? 0xCC1133 : 0xFF6080, 2, life);
+			}
+			slash(cell, 0x8A0A1A);
+			return;
+		}
+		if (status.equals("BLEED")) {
+			slash(cell, 0xFFFFFF);
+			slash(cell, 0xCC2233);
+			burst(cell, 0xCC1133, 10);
+			return;
+		}
+		switch (status){
+			case "FROST": iceSpikes(cell, 0.05f); break;
+			case "ROOT": thornSpikes(cell, 0.05f); break;
+			case "BURN": burst(cell, 0xFFB02E, 10); break;
+			case "POISON": cloud(cell, 0x7FBF3F, 8, 4); break;
+			case "PARA":
+				if (kind.equals("STRIKE")) { meteor(cell); fireBlast(cell, 3); }
+				else burst(cell, 0x9A7340, 12);
+				break;
+			default: burst(cell, 0xFFDD66, 12);
+		}
+	}
+
+	/** poderes no próprio herói */
+	public static void focus(Char hero, String status){
+		PointF c = hero.sprite.center();
+		if (status.equals("HASTE")) {
+			for (int i = 0; i < 30; i++){
+				float a = i * 0.42f, r = 4 + i * 0.3f;
+				dot(c.x + (float)Math.cos(a)*r, c.y + 6 - i*0.6f, 0, -30, i % 2 == 0 ? 0xFFE94D : 0xFFFFFF, 2, 0.5f);
+			}
+		} else if (status.equals("INVIS")) {
+			vortex(hero.pos, 0x6A3AA0, 1.2f);
+			cloud(hero.pos, 0x3A2A55, 12, 6);
+		} else {
+			ring(hero.pos, 0x5AA9E6, 1.2f);
+		}
+	}
+
+	/** servos surgindo: portal escuro e fumaça */
+	public static void summon(Char hero){
+		vortex(hero.pos, 0x5A2D8F, 1.5f);
+		cloud(hero.pos, 0x2A1646, 14, 10);
+	}
+
+	/** grito de guerra: anel dourado e brilho nos aliados */
+	public static void rally(Char hero){
+		ring(hero.pos, 0xFFD95A, 2.5f);
+		for (com.qsr.customspd.actors.mobs.Mob m : com.qsr.customspd.Dungeon.level.mobs) {
+			if (m.alignment != Char.Alignment.ALLY || m.sprite == null) continue;
+			PointF c = m.sprite.center();
+			for (int i = 0; i < 8; i++) dot(c.x + Random.Float(-5, 5), c.y + 4, 0, -25, 0xFFF3A0, 2, 0.6f);
+		}
+	}
+
+		// ---------- subida de nível
+
+	/** coluna de luz dourada subindo do herói, com faíscas */
+	public static void levelUp(Char hero){
+		if (hero.sprite == null || hero.sprite.parent == null) return;
+		PointF c = hero.sprite.center();
+		hero.sprite.parent.addToFront(new LightColumn(c.x, hero.sprite.y + hero.sprite.height));
+		for (int i = 0; i < 20; i++){
+			float a = i * 6.283f / 20;
+			dot(c.x, c.y + 6, (float)Math.cos(a)*40, (float)Math.sin(a)*12, 0xFFE94D, 2, 0.5f);
+		}
+		for (int i = 0; i < 24; i++){
+			dot(c.x + Random.Float(-6, 6), c.y + Random.Float(-4, 8), Random.Float(-4, 4), Random.Float(-70, -30),
+					Random.Int(3) == 0 ? 0xFFFFFF : 0xFFD95A, Random.Float(1, 2.5f), Random.Float(0.5f, 1f));
+		}
+	}
+
+	private static class LightColumn extends com.watabou.noosa.Group {
+		private final com.watabou.noosa.ColorBlock outer, inner;
+		private final float bx, by;
+		private float t;
+		private static final float LIFE = 1.1f, H = 60;
+
+		LightColumn(float x, float y){
+			bx = x; by = y;
+			outer = new com.watabou.noosa.ColorBlock(12, 1, 0xFFFFE680);
+			inner = new com.watabou.noosa.ColorBlock(6, 1, 0xFFFFF5BE);
+			add(outer); add(inner);
+		}
+
+		@Override
+		public void update(){
+			super.update();
+			t += com.watabou.noosa.Game.elapsed;
+			float h = Math.min(1f, t / 0.25f) * H;
+			outer.size(12, h); inner.size(6, h);
+			outer.x = bx - 6; outer.y = by - h;
+			inner.x = bx - 3; inner.y = by - h;
+			float a = t < 0.4f ? 1f : Math.max(0, 1f - (t - 0.4f) / (LIFE - 0.4f));
+			outer.alpha(0.3f * a); inner.alpha(0.55f * a);
+			if (t > LIFE) killAndErase();
+		}
+	}
+
+	// ---------- mini-chefe
+
+	/** entrada do mini-chefe: tremor, clarão vermelho e aviso */
+	public static void bossEntrance(Char boss){
+		Camera.main.shake(3f, 0.4f);
+		GameScene.flash(0x660011, false);
+		if (boss.sprite != null) boss.sprite.showStatus(0xFF4444, "Mini-chefe!");
+		burst(boss.pos, 0x8A0A1A, 20);
+		ring(boss.pos, 0xAA1122, 1.5f);
+	}
+
+	/** aura do mini-chefe: fumaça vermelha escura subindo (chamado a cada turno) */
+	public static void bossAura(Char boss){
+		if (boss.sprite == null || !boss.sprite.visible) return;
+		PointF c = boss.sprite.center();
+		for (int i = 0; i < 4; i++){
+			dot(c.x + Random.Float(-7, 7), c.y + Random.Float(2, 8), Random.Float(-3, 3), Random.Float(-14, -6),
+					Random.Int(3) == 0 ? 0x2A0A14 : (Random.Int(2) == 0 ? 0x781428 : 0x3C0A1E), Random.Float(2.5f, 4), Random.Float(0.8f, 1.3f));
+		}
+	}
+
+		private static class Spike extends com.watabou.noosa.Group {
 		private final com.watabou.noosa.ColorBlock body, tip;
 		private final float bx, by, h;
 		private float t, delay;
 		private boolean shattered;
+		private int shard;
 		private static final float GROW = 0.15f, HOLD = 0.5f, FADE = 0.25f;
 
-		Spike(float x, float y, float h, float delay){
+		Spike(float x, float y, float h, float delay, int c1, int c2, int tipc){
 			bx = x; by = y; this.h = h; this.delay = delay;
-			body = new com.watabou.noosa.ColorBlock(2, 1, Random.Int(2) == 0 ? 0xFF5AA9E6 : 0xFF9FDCFF);
-			tip = new com.watabou.noosa.ColorBlock(1, 2, 0xFFFFFFFF);
+			body = new com.watabou.noosa.ColorBlock(2, 1, Random.Int(2) == 0 ? c1 : c2);
+			tip = new com.watabou.noosa.ColorBlock(1, 2, tipc);
+			shard = tipc & 0xFFFFFF;
 			add(body); add(tip);
 			body.visible = tip.visible = false;
 		}
@@ -192,7 +394,7 @@ public class Fx {
 				shattered = true;
 				for (int i = 0; i < 3; i++) {
 					Dot d = new Dot();
-					d.reset(bx, by - h * Random.Float(), Random.Int(2) == 0 ? 0xFFFFFF : 0x9FDCFF, 2, Random.Float(0.3f, 0.5f));
+					d.reset(bx, by - h * Random.Float(), shard, 2, Random.Float(0.3f, 0.5f));
 					d.full = 2;
 					d.speed.set(Random.Float(-20, 20), Random.Float(-30, -5));
 					d.acc.set(0, 120);

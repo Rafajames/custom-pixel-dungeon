@@ -234,6 +234,7 @@ public class AutoTest {
 			aldeia();
 			missoes();
 			varinhas();
+			efeitos();
 		}
 		next();
 	}
@@ -580,6 +581,35 @@ public class AutoTest {
 			log((s.deepestName != null ? "OK" : "FALHA") + " portal andar=" + s.deepestName);
 		} catch (Throwable e) {
 			log("FALHA varinhas: " + e);
+		}
+	}
+
+	/** efeitos novos não podem travar o jogo */
+	private static void efeitos() {
+		try {
+			Hero hero = Dungeon.hero;
+			int made = 0;
+			for (Class<?> c : com.qsr.customspd.items.Generator.Category.WAND.classes) {
+				com.qsr.customspd.items.wands.Wand w = (com.qsr.customspd.items.wands.Wand) com.watabou.utils.Reflection.newInstance(c);
+				if (w.emitter() != null) made++;
+			}
+			Item bow = new Bows.Short();
+			bow.rarity = 3;
+			boolean ok = made == com.qsr.customspd.items.Generator.Category.WAND.classes.length && bow.emitter() != null;
+			Fx.levelUp(hero);
+			for (String st : new String[]{"NONE", "PARA", "BURN", "FROST", "BLEED", "ROOT", "POISON", "LEECH", "HASTE", "INVIS"}) {
+				Fx.nova(hero.pos, 2, st);
+				Fx.focus(hero, st);
+				for (String k : new String[]{"NOVA", "STRIKE", "VOLLEY", "LINE"}) Fx.powerHit(hero, hero, k, st);
+			}
+			Fx.summon(hero);
+			Fx.rally(hero);
+			Fx.bossEntrance(hero);
+			Fx.bossAura(hero);
+			new Ambient().update();
+			log((ok ? "OK" : "FALHA") + " efeitos varinhas=" + made);
+		} catch (Throwable e) {
+			log("FALHA efeitos: " + e);
 		}
 	}
 

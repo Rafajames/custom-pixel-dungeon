@@ -773,4 +773,10 @@ public abstract class Wand extends Item {
 			this.scalingFactor = value;
 		}
 	}
+
+	@Override
+	public com.watabou.noosa.particles.Emitter emitter() {
+		//varinhas animadas no inventário: cada uma com o efeito da sua magia
+		return com.qsr.customspd.james.ItemFx.wand(this);
+	}
 }

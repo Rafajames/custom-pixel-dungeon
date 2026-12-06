@@ -26,11 +26,35 @@ public class MiniBoss extends Buff {
 	@Override
 	public void fx(boolean on) {
 		if (target.sprite == null) return;
-		if (on) target.sprite.aura(0xFF8800);
+		if (on) target.sprite.aura(0xAA1122);
 		else target.sprite.clearAura();
 	}
 
-	@Override public boolean act() { spend(TICK); return true; }
+	private boolean announced = false;
+
+	@Override public boolean act() {
+		if (Dungeon.level != null && target.pos >= 0 && target.pos < Dungeon.level.length() && Dungeon.level.heroFOV[target.pos]) {
+			if (!announced) {
+				announced = true;
+				Fx.bossEntrance(target);
+			}
+			Fx.bossAura(target);
+		}
+		spend(TICK);
+		return true;
+	}
+
+	@Override
+	public void storeInBundle(com.watabou.utils.Bundle b) {
+		super.storeInBundle(b);
+		b.put("announced", announced);
+	}
+
+	@Override
+	public void restoreFromBundle(com.watabou.utils.Bundle b) {
+		super.restoreFromBundle(b);
+		announced = b.getBoolean("announced");
+	}
 
 	/** o andar sorteado de cada região (fixo pela semente da partida) */
 	static String floorOf(int region) {

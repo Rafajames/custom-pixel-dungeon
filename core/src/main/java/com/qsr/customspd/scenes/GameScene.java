@@ -343,6 +343,7 @@ public class GameScene extends PixelScene {
 		add( new TargetHealthIndicator() );
 		
 		add( emoicons );
+		add( new com.qsr.customspd.james.Ambient() );
 		
 		add( cellSelector = new CellSelector( tiles ) );
 

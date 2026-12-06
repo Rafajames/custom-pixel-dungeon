@@ -99,7 +99,7 @@ public class Powers {
 			ArrayList<Char> hits = new ArrayList<>();
 			switch (kind) {
 				case NOVA:
-					Fx.ring(hero.pos, 0xFFAA33, radius + extra);
+					Fx.nova(hero.pos, radius + extra, status.name());
 					for (Char ch : Dungeon.level.mobs.toArray(new Char[0])) {
 						if (ch.alignment == Char.Alignment.ENEMY && Dungeon.level.distance(ch.pos, hero.pos) <= radius + extra) hits.add(ch);
 					}
@@ -125,12 +125,14 @@ public class Powers {
 					strength *= 1f + 0.1f * extra;
 					break;
 				case FOCUS:
+					Fx.focus(hero, status.name());
 					shield(hero, Math.round(hero.HT * 0.25f * strength));
 					cure(hero, Math.round(hero.HT * 0.15f * strength));
 					if (status == Status.HASTE) Buff.prolong(hero, Haste.class, 5f + extra);
 					if (status == Status.INVIS) Buff.prolong(hero, Invisibility.class, 6f + extra);
 					break;
 				case SUMMON:
+					Fx.summon(hero);
 					int made = 0;
 					for (int i = 0; i < radius + extra; i++) {
 						if (Servant.raise(new Servant(), Math.round(3 * strength))) made++;
@@ -138,6 +140,7 @@ public class Powers {
 					if (made == 0) GLog.w("Não há espaço ao seu lado.");
 					break;
 				case RALLY:
+					Fx.rally(hero);
 					for (Char ch : Dungeon.level.mobs.toArray(new Char[0])) {
 						if (ch.alignment != Char.Alignment.ALLY) continue;
 						ch.HP = ch.HT;
@@ -151,7 +154,7 @@ public class Powers {
 			int total = 0;
 			for (Char ch : hits) {
 				int dmg = Fists.boost(Math.round(Fists.punch(hero) * mult * strength));
-				Fx.burst(ch.pos, 0xFFDD66, 12);
+				Fx.powerHit(hero, ch, kind.name(), status.name());
 				total += Math.min(dmg, ch.HP);
 				ch.damage(dmg, this);
 				if (!ch.isAlive()) continue;

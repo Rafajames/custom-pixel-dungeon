@@ -497,7 +497,7 @@ public class Item implements Bundlable {
 		return null;
 	}
 
-	public Emitter emitter() { return null; }
+	public Emitter emitter() { return rarity > 0 ? com.qsr.customspd.james.ItemFx.rarity(this) : null; }
 	
 	public String info() {
 		return desc();
