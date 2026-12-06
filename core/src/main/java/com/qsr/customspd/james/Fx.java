@@ -139,7 +139,10 @@ public class Fx {
 		PointF c = DungeonTilemap.tileToWorld(cell);
 		int[][] spikes = {{3, 9}, {7, 13}, {11, 10}, {14, 7}};
 		for (int[] sp : spikes){
-			GameScene.effect(new Spike(c.x + sp[0], c.y + 15, sp[1] + Random.Int(-1, 2), delay + Random.Float(0.08f)));
+			if (com.qsr.customspd.Dungeon.hero == null || com.qsr.customspd.Dungeon.hero.sprite == null
+					|| com.qsr.customspd.Dungeon.hero.sprite.parent == null) return;
+			com.qsr.customspd.Dungeon.hero.sprite.parent.addToFront(
+					new Spike(c.x + sp[0], c.y + 15, sp[1] + Random.Int(-1, 2), delay + Random.Float(0.08f)));
 		}
 	}
 
