@@ -3,6 +3,11 @@ on:
   push:
     branches: [teste-andares]
   workflow_dispatch:
+    inputs:
+      rapido:
+        description: "Teste rápido (poucos andares)"
+        required: false
+        default: ""
 permissions:
   contents: write
 jobs:
@@ -21,6 +26,7 @@ jobs:
         run: |
           mkdir -p "$GITHUB_WORKSPACE/resultado"
           export JAMES_AUTOTEST="$GITHUB_WORKSPACE/resultado"
+          export JAMES_QUICK="${{ github.event.inputs.rapido }}"
           timeout 900 xvfb-run -a -s "-screen 0 1280x800x24" bash gradlew desktop:debug --no-daemon > resultado/log.txt 2>&1 || true
           tail -40 resultado/log.txt
       - name: Guardar resultado no ramo relatorio

@@ -136,6 +136,19 @@ public class AutoTest {
 		if (index < 0) {
 			if (frames < 30) return;
 			floors = new ArrayList<>(Dungeon.layout.getDungeon().keySet());
+			//teste rápido: aldeia, um andar a cada 8, as lojas (6, 11, 16, 21) e um mercador; as checagens finais rodam igual
+			if (System.getenv("JAMES_QUICK") != null && !System.getenv("JAMES_QUICK").isEmpty()) {
+				ArrayList<String> quick = new ArrayList<>();
+				boolean merchant = false;
+				for (int i = 0; i < floors.size(); i++) {
+					String f = floors.get(i);
+					boolean pick = i % 8 == 0 || f.equals("Town") || f.equals("6") || f.equals("11") || f.equals("16") || f.equals("21");
+					if (!merchant && Merchant.here(f)) { pick = true; merchant = true; }
+					if (pick) quick.add(f);
+				}
+				if (quick.contains(floors.get(floors.size() - 1)) == false) quick.add(floors.get(floors.size() - 1));
+				floors = quick;
+			}
 			log("INICIO " + floors.size() + " andares");
 			next();
 			return;
