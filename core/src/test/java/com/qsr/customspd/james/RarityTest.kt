@@ -23,9 +23,9 @@ class RarityTest {
     @Test
     fun damageBonusPerTier() {
         assertEquals(100, Rarity.apply(item(0), 100))
-        assertEquals(115, Rarity.apply(item(1), 100))
-        assertEquals(130, Rarity.apply(item(2), 100))
-        assertEquals(150, Rarity.apply(item(3), 100))
+        assertEquals(135, Rarity.apply(item(1), 100))
+        assertEquals(175, Rarity.apply(item(2), 100))
+        assertEquals(250, Rarity.apply(item(3), 100))
     }
 
     @Test
