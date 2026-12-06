@@ -25,6 +25,7 @@ public class GreatStaff extends MagesStaff {
 	public void updateWand(boolean levelled) {
 		if (wand != null) {
 			int curCharges = wand.curCharges;
+			wand.rarity = Math.max(wand.rarity, rarity);
 			wand.level(level() + 1);
 			wand.maxCharges = Math.min(wand.maxCharges + 1, 10);
 			wand.curCharges = Math.min(curCharges + (levelled ? 1 : 0), wand.maxCharges);

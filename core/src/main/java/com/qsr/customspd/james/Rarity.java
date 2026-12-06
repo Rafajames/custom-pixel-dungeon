@@ -7,7 +7,7 @@ import com.watabou.utils.Random;
 /** Raridade de cajados e arcos: 0 comum, 1 raro (+15%), 2 épico (+30%), 3 lendário (+50%). */
 public class Rarity {
 
-	private static final float[] BONUS = {1f, 1.15f, 1.30f, 1.50f};
+	private static final float[] BONUS = {1f, 1.35f, 1.75f, 2.5f};
 	private static final String[] NAMES = {"Comum", "Raro", "Épico", "Lendário"};
 	private static final int[] COLORS = {0xFFFFFF, 0x3388FF, 0xAA44FF, 0xFFBB22};
 
@@ -17,7 +17,17 @@ public class Rarity {
 	}
 
 	public static int apply(Item item, int value) {
-		return Math.round(value * BONUS[item.rarity]);
+		return Math.round(value * mult(item));
+	}
+
+	/** multiplicador de dano da raridade; o Grande Cajado ganha 10% a mais */
+	public static float mult(Item item) {
+		float m = BONUS[item.rarity];
+		return item instanceof GreatStaff && item.rarity > 0 ? m * 1.1f : m;
+	}
+
+	public static String nameOf(int rarity) {
+		return NAMES[rarity];
 	}
 
 	public static String title(Item item, String name) {

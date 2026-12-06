@@ -321,6 +321,7 @@ public class MagesStaff extends MeleeWeapon {
 	public void updateWand(boolean levelled){
 		if (wand != null) {
 			int curCharges = wand.curCharges;
+			wand.rarity = Math.max(wand.rarity, rarity);
 			wand.level(level());
 			//gives the wand one additional max charge
 			wand.maxCharges = Math.min(wand.maxCharges + 1, 10);

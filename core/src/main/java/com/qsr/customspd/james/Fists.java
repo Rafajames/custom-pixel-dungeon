@@ -183,6 +183,8 @@ public class Fists extends Item {
 		if (hero.buff(Feast.class) != null) f += 0.3f * points(Talent.ELEMENTAL_FEAST);
 		if (hero.HP < hero.HT * 0.4f) f += 0.2f * points(Talent.ELEMENT_FURY);
 		f += ClassTalents.powerBonus(hero, hero.buff(Feast.class) != null);
+		Fists book = of(hero);
+		if (book != null) f *= Rarity.mult(book);
 		return Math.round(dmg * f);
 	}
 
@@ -256,7 +258,7 @@ public class Fists extends Item {
 	}
 	@Override public boolean isUpgradable() { return false; }
 	@Override public boolean isIdentified() { return true; }
-	@Override public ItemSprite.Glowing glowing() { return new ItemSprite.Glowing(0x33CCFF); }
+	@Override public ItemSprite.Glowing glowing() { ItemSprite.Glowing g = Rarity.glow(this); return g != null ? g : new ItemSprite.Glowing(0x33CCFF); }
 
 	@Override
 	public ArrayList<String> actions(Hero hero) {

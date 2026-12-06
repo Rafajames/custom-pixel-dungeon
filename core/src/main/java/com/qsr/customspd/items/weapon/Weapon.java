@@ -425,7 +425,8 @@ abstract public class Weapon extends KindOfWeapon {
 				&& (Dungeon.hero.subClass != com.qsr.customspd.actors.hero.HeroSubClass.PALADIN || enchantment == null)){
 			return HOLY;
 		}
-		return enchantment != null && (cursedKnown || !enchantment.curse()) ? enchantment.glowing() : null;
+		if (enchantment != null && (cursedKnown || !enchantment.curse())) return enchantment.glowing();
+		return com.qsr.customspd.james.Rarity.glow(this);
 	}
 
 	public static abstract class Enchantment implements Bundlable {

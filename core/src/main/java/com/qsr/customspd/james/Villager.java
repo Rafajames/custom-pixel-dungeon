@@ -79,6 +79,20 @@ public abstract class Villager extends NPC {
 	}
 
 	private void talk(final Hero hero) {
+		//o Ferreiro também forja a raridade das armas exclusivas
+		if (this instanceof Smith && Forge.hasAny(hero)) {
+			GameScene.show(new WndOptions(label(), "O que precisa?", "Missão", "Forja de raridade", "Nada") {
+				@Override protected void onSelect(int index) {
+					if (index == 0) questTalk(hero);
+					else if (index == 1) Forge.open(hero);
+				}
+			});
+			return;
+		}
+		questTalk(hero);
+	}
+
+	private void questTalk(final Hero hero) {
 		final int q = quest();
 		final Ending.State state = Ending.state(hero);
 		if (q == 0 || (state.questsDone & (1 << q)) != 0) {

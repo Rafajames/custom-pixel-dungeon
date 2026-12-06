@@ -557,6 +557,23 @@ public class AutoTest {
 			boolean ok = ready && g != null && g.heldWand() != null && g.heldWand().level() == g.level() + 1
 					&& Villager.staffOf(hero) == null && g.STRReq() == 16;
 			log((ok ? "OK" : "FALHA") + " grande cajado");
+			Statistics_forge: {
+				int before = com.qsr.customspd.Statistics.deepestFloor;
+				com.qsr.customspd.Statistics.deepestFloor = 100;
+				new Fragments().quantity(300).collect();
+				g.level(10);
+				Forge.forge(hero, g);
+				boolean fo = g.rarity == 1 && g.trueLevel() == 3;
+				Forge.forge(hero, g);
+				Forge.forge(hero, g);
+				fo &= g.rarity == 3 && g.heldWand() != null && g.heldWand().rarity == 3;
+				com.qsr.customspd.Statistics.deepestFloor = 5;
+				int r = g.rarity;
+				Forge.forge(hero, g);
+				fo &= r == g.rarity && Rarity.mult(g) > 2.5f;
+				com.qsr.customspd.Statistics.deepestFloor = before;
+				log((fo ? "OK" : "FALHA") + " forja de raridade");
+			}
 			ok = Breach.walls(6) == 0 && Breach.walls(7) == 1 && Breach.walls(10) == 2
 					&& com.qsr.customspd.effects.Lightning.powerFor(2) == 0 && com.qsr.customspd.effects.Lightning.powerFor(7) == 2;
 			log((ok ? "OK" : "FALHA") + " regras varinhas");
