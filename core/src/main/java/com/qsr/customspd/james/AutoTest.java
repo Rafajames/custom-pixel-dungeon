@@ -264,6 +264,16 @@ public class AutoTest {
 			efeitos();
 			especialCajado();
 			chefes();
+			try {
+				StaffSpecial.cast(new Staves.Meteor(), Dungeon.hero.pos + 1, 2, new com.watabou.utils.Callback() {
+					@Override
+					public void call() {
+						log("OK movimento do cajado");
+					}
+				});
+			} catch (Throwable e) {
+				log("FALHA movimento do cajado: " + e);
+			}
 		}
 		next();
 	}

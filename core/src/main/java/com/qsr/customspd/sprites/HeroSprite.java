@@ -40,6 +40,17 @@ import com.watabou.utils.RectF;
 import java.util.List;
 
 public class HeroSprite extends CharSprite {
+
+	private Animation castUp, castOut;
+
+	/** pose do especial do cajado: braço erguido ou apontando */
+	public void castPose(boolean out) {
+		play( out ? castOut : castUp );
+	}
+
+	public boolean casting() {
+		return curAnim != null && (curAnim == castUp || curAnim == castOut);
+	}
 	
 	private final int frameWidth;
 	private final int frameHeight;
@@ -100,6 +111,11 @@ public class HeroSprite extends CharSprite {
 		attack.frames( film, 13, 14, 15, 0 );
 		
 		zap = attack.clone();
+
+		castUp = new Animation( 1, true );
+		castUp.frames( film, 14 );
+		castOut = new Animation( 1, true );
+		castOut.frames( film, 13 );
 		
 		operate = new Animation( 8, false );
 		operate.frames( film, 16, 17, 16, 17 );

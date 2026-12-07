@@ -51,6 +51,8 @@ import com.qsr.customspd.levels.Level;
 import com.qsr.customspd.levels.Terrain;
 import com.qsr.customspd.mechanics.Ballistica;
 import com.qsr.customspd.scenes.GameScene;
+import com.qsr.customspd.sprites.CharSprite;
+import com.qsr.customspd.sprites.HeroSprite;
 import com.qsr.customspd.sprites.ItemSprite;
 import com.qsr.customspd.utils.GLog;
 import com.watabou.noosa.Camera;
@@ -144,7 +146,7 @@ public class StaffSpecial {
 		final Group parent = hero.sprite.parent;
 		showStaff(wand, hero, center);
 		Sample.INSTANCE.play(Assets.Sounds.CHARGEUP);
-		parent.add(new Tweener(parent, 0.35f) {
+		parent.add(new Tweener(parent, CHARGE) {
 			@Override
 			protected void updateValues(float progress) {}
 
@@ -532,30 +534,92 @@ public class StaffSpecial {
 		}
 	}
 
-	/** o cajado aparece na mão do herói só durante o especial */
-	private static void showStaff(Wand wand, Hero hero, int target) {
+	/** tempo de carga antes do disparo */
+	private static final float CHARGE = 0.6f, RELEASE = 0.35f, BACK = 0.15f;
+
+	private static int color(Wand w) {
+		if (w instanceof WandOfFireblast || w instanceof Staves.Meteor) return 0xFF8822;
+		if (w instanceof WandOfFrost) return 0x9FDCFF;
+		if (w instanceof WandOfLightning || w instanceof Staves.Storm) return 0xFFE94D;
+		if (w instanceof WandOfDisintegration) return 0xCC2288;
+		if (w instanceof WandOfBlastWave) return 0xCCEEFF;
+		if (w instanceof WandOfCorrosion) return 0xFF9900;
+		if (w instanceof WandOfCorruption || w instanceof Staves.Void) return 0x9933BB;
+		if (w instanceof WandOfLivingEarth) return 0xAA9977;
+		if (w instanceof WandOfPrismaticLight) return 0xFFFFAA;
+		if (w instanceof WandOfRegrowth) return 0x77CC33;
+		if (w instanceof WandOfTransfusion || w instanceof Staves.Vampire) return 0xDD2233;
+		if (w instanceof WandOfWarding) return 0xAA66FF;
+		return 0x66AAFF;
+	}
+
+	/**
+	 * movimento do especial: ergue o cajado carregando a esfera (anel girando nos pés),
+	 * aponta com um recuo e volta. O cajado só aparece na mão aqui.
+	 */
+	private static void showStaff(Wand wand, final Hero hero, int target) {
 		MagesStaff staff = staffOf(wand);
 		final boolean left = target % Dungeon.level.width() < hero.pos % Dungeon.level.width();
+		final float dir = left ? -1 : 1;
+		final int color = color(wand);
+		final CharSprite body = hero.sprite;
+		final int start = hero.pos;
 		final ItemSprite img = new ItemSprite(staff != null ? staff.image() : wand.image());
-		final Group parent = hero.sprite.parent;
+		final Group parent = body.parent;
+		body.turnTo(hero.pos, target);
 		img.flipHorizontal = left;
 		img.origin.set(left ? img.width - 5 : 5, img.height - 5);
-		img.x = hero.sprite.x + (left ? 3 : hero.sprite.width() - 3) - img.origin.x;
-		img.y = hero.sprite.y + hero.sprite.height() - 5 - img.origin.y;
 		parent.addToFront(img);
-		final float dir = left ? -1 : 1;
-		parent.add(new Tweener(img, 0.9f) {
+
+		final float total = CHARGE + RELEASE + BACK;
+		parent.add(new Tweener(img, total) {
+			private float recoil = 0;
+
 			@Override
 			protected void updateValues(float p) {
-				img.angle = dir * (p < 0.4f ? -35 : 15);
-				img.alpha(p < 0.8f ? 1f : (1f - p) * 5f);
+				float t = p * total;
+				boolean charging = t < CHARGE, out = !charging && t < CHARGE + RELEASE;
+				//ângulo como na prévia aprovada: 75 graus, sobe até 105, aponta em 25 e volta
+				float ang = charging ? 75 + 30 * (t / CHARGE)
+						: out ? 25 : 25 + 50 * ((t - CHARGE - RELEASE) / BACK);
+				float back = out ? -3 * dir : 0;
+				if (hero.pos == start) {
+					body.x += back - recoil;
+					recoil = back;
+				}
+				if (body instanceof HeroSprite && p < 1f) ((HeroSprite) body).castPose(!charging);
+
+				float hx = body.x + body.width() / 2f + 3 * dir;
+				float hy = body.y + body.height() - 5;
+				img.angle = dir * (45 - ang);
+				img.x = hx - img.origin.x;
+				img.y = hy - img.origin.y;
+
+				if (charging) {
+					float k = t / CHARGE;
+					double a = Math.toRadians(ang);
+					float tx = hx + dir * 14 * (float) Math.cos(a), ty = hy - 14 * (float) Math.sin(a);
+					Fx.dot(tx, ty, 0, 0, color, 2 + 5 * k, 0.07f);
+					Fx.dot(tx, ty, 0, 0, 0xFFFFFF, 1 + 2 * k, 0.07f);
+					//faíscas sugadas para a ponta
+					float q = Random.Float(6.283f), r = 12 - 8 * k;
+					Fx.dot(tx + r * (float) Math.cos(q), ty + r * (float) Math.sin(q),
+							-r * 6 * (float) Math.cos(q), -r * 6 * (float) Math.sin(q), color, 1.5f, 0.16f);
+					//anel girando nos pés
+					float fx = body.x + body.width() / 2f, fy = body.y + body.height();
+					for (int i = 0; i < 3; i++) {
+						float o = t * 12 + i * 0.35f;
+						Fx.dot(fx + 9 * (float) Math.cos(o), fy + 3 * (float) Math.sin(o), 0, 0, color, 1.5f, 0.12f);
+					}
+				}
 			}
 
 			@Override
 			protected void onComplete() {
 				super.onComplete();
+				if (body instanceof HeroSprite && ((HeroSprite) body).casting()) body.idle();
 				img.killAndErase();
-				kill();
+				killAndErase();
 			}
 		});
 	}
