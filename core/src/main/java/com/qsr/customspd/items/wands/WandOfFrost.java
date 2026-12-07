@@ -78,43 +78,52 @@ public class WandOfFrost extends DamageWand {
 
 		}
 
-		//área em volta do alvo pelo nível: +0 a +2 só o alvo, +3 a +6 uma casa, +7 ou mais duas casas
+		//área em círculo: +0 a +2 = 5 casas e 3 turnos; +3 a +6 = 13 casas e 4; +7 ou mais = 21 casas e 5
 		int lvl = buffedLvl();
-		int radius = lvl >= 7 ? 2 : lvl >= 3 ? 1 : 0;
+		int r2 = areaFor(lvl);
+		int turns = turnsFor(lvl);
 		int center = bolt.collisionPos;
-		com.qsr.customspd.james.Fx.iceSpikes(center, 0f);
+		com.qsr.customspd.james.Fx.frostCell(center, 0f);
 
 		Char ch = Actor.findChar(center);
 		if (ch != null){
-			freeze(ch, true);
+			freeze(ch, true, turns, 0f);
 		} else {
 			Dungeon.level.pressCell(center);
 		}
 
-		if (radius > 0) {
-			int w = Dungeon.level.width();
-			int cx = center % w, cy = center / w;
-			for (int y = cy - radius; y <= cy + radius; y++) {
-				for (int x = cx - radius; x <= cx + radius; x++) {
-					if (x < 0 || y < 0 || x >= w || y >= Dungeon.level.height()) continue;
-					int cell = x + y * w;
-					if (cell == center || Dungeon.level.solid[cell]) continue;
-					//paredes bloqueiam o gelo
-					Ballistica path = new Ballistica(center, cell, Ballistica.STOP_TARGET | Ballistica.STOP_SOLID);
-					if (path.collisionPos != cell) continue;
-					int ring = Math.max(Math.abs(x - cx), Math.abs(y - cy));
-					com.qsr.customspd.james.Fx.iceSpikes(cell, 0.1f * ring);
-					Char other = Actor.findChar(cell);
-					if (other != null && other != curUser && other.alignment != Char.Alignment.ALLY) {
-						freeze(other, false);
-					}
+		int w = Dungeon.level.width();
+		int cx = center % w, cy = center / w;
+		for (int y = cy - 2; y <= cy + 2; y++) {
+			for (int x = cx - 2; x <= cx + 2; x++) {
+				if (x < 0 || y < 0 || x >= w || y >= Dungeon.level.height()) continue;
+				int d2 = (x - cx)*(x - cx) + (y - cy)*(y - cy);
+				int cell = x + y * w;
+				if (cell == center || d2 > r2 || Dungeon.level.solid[cell]) continue;
+				//paredes bloqueiam o gelo
+				Ballistica path = new Ballistica(center, cell, Ballistica.STOP_TARGET | Ballistica.STOP_SOLID);
+				if (path.collisionPos != cell) continue;
+				float delay = 0.18f * (float)Math.sqrt(d2);
+				com.qsr.customspd.james.Fx.frostCell(cell, delay);
+				Char other = Actor.findChar(cell);
+				if (other != null && other != curUser && other.alignment != Char.Alignment.ALLY) {
+					freeze(other, false, turns, delay);
 				}
 			}
 		}
 	}
 
-	/** dano e frio; quem está em volta leva metade do dano */
-	private void freeze(Char ch, boolean primary){
+	/** raio ao quadrado da área */
+	private static int areaFor(int lvl){
+		return lvl >= 7 ? 5 : lvl >= 3 ? 4 : 1;
+	}
+
+	private static int turnsFor(int lvl){
+		return lvl >= 7 ? 5 : lvl >= 3 ? 4 : 3;
+	}
+
+	/** dano e congelamento; quem está em volta leva metade do dano */
+	private void freeze(Char ch, boolean primary, int turns, float delay){
 		int damage = damageRoll();
 		if (!primary) damage = Math.max(1, damage / 2);
 
@@ -134,11 +143,35 @@ public class WandOfFrost extends DamageWand {
 		Sample.INSTANCE.play( Assets.Sounds.HIT_MAGIC, 1, 1.1f * Random.Float(0.87f, 1.15f) );
 
 		if (ch.isAlive()){
-			if (Dungeon.level.water[ch.pos])
-				Buff.affect(ch, Chill.class, 4+buffedLvl());
-			else
+			if (ch == curUser || ch.alignment == Char.Alignment.ALLY) {
+				//herói e aliados só ficam resfriados
 				Buff.affect(ch, Chill.class, 2+buffedLvl());
+			} else {
+				Buff.affect(ch, Frost.class, turns);
+				if (ch.buff(Frost.class) != null) ch.sprite.iceRise(delay);
+			}
 		}
+	}
+
+	/** teste automático: um alvo ao lado do herói tem que ficar congelado */
+	public static boolean selfTest(com.qsr.customspd.actors.hero.Hero hero){
+		for (int n : com.watabou.utils.PathFinder.NEIGHBOURS8) {
+			int cell = hero.pos + n;
+			if (Dungeon.level.solid[cell] || !Dungeon.level.passable[cell] || Actor.findChar(cell) != null) continue;
+			com.qsr.customspd.actors.mobs.Rat rat = new com.qsr.customspd.actors.mobs.Rat();
+			rat.pos = cell;
+			rat.HP = rat.HT = 500;
+			com.qsr.customspd.scenes.GameScene.add(rat);
+			curUser = hero;
+			new WandOfFrost().onZap(new Ballistica(hero.pos, cell, Ballistica.MAGIC_BOLT));
+			boolean ok = rat.buff(Frost.class) != null && areaFor(0) == 1 && areaFor(3) == 4 && areaFor(7) == 5;
+			rat.damage(1, hero);
+			ok &= rat.buff(Frost.class) == null;
+			rat.destroy();
+			rat.sprite.killAndErase();
+			return ok;
+		}
+		return false;
 	}
 
 	@Override
@@ -155,7 +188,19 @@ public class WandOfFrost extends DamageWand {
 	public void onHit(MagesStaff staff, Char attacker, Char defender, int damage) {
 		Chill chill = defender.buff(Chill.class);
 
-		if (chill != null) {
+		//o golpe quebra o gelo; deixa resfriado para o próximo golpe poder congelar
+		if (defender.buff(Frost.class) != null) {
+			new FlavourBuff() {
+				{
+					actPriority = VFX_PRIO;
+				}
+
+				public boolean act() {
+					Buff.affect(target, Chill.class, 3f);
+					return super.act();
+				}
+			}.attachTo(defender);
+		} else if (chill != null) {
 
 			//1/9 at 2 turns of chill, scaling to 9/9 at 10 turns
 			float procChance = ((int)Math.floor(chill.cooldown()) - 1)/9f;

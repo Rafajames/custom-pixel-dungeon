@@ -155,6 +155,43 @@ public class Fx {
 		}
 	}
 
+	/** geada no chão com flocos caindo; o delay faz o círculo se espalhar a partir do alvo */
+	public static void frostCell(int cell, float delay){
+		if (com.qsr.customspd.Dungeon.hero == null || com.qsr.customspd.Dungeon.hero.sprite == null
+				|| com.qsr.customspd.Dungeon.hero.sprite.parent == null
+				|| !com.qsr.customspd.Dungeon.level.heroFOV[cell]) return;
+		com.qsr.customspd.Dungeon.hero.sprite.parent.addToBack(new FrostTile(cell, delay));
+	}
+
+	private static class FrostTile extends com.watabou.noosa.ColorBlock {
+		private final int cell;
+		private float t;
+		private boolean snowed;
+
+		FrostTile(int cell, float delay){
+			super(DungeonTilemap.SIZE, DungeonTilemap.SIZE, 0xFF78C8FF);
+			this.cell = cell;
+			t = -delay;
+			PointF p = DungeonTilemap.tileToWorld(cell);
+			x = p.x; y = p.y;
+			alpha(0);
+		}
+
+		@Override
+		public void update(){
+			super.update();
+			t += com.watabou.noosa.Game.elapsed;
+			if (t < 0) return;
+			if (!snowed) {
+				snowed = true;
+				com.qsr.customspd.effects.CellEmitter.get(cell).start(
+						com.qsr.customspd.effects.particles.SnowParticle.FACTORY, 0.2f, 6);
+			}
+			alpha(0.32f * Math.max(0, Math.min(1, Math.min(t * 3, (2.5f - t) * 2))));
+			if (t >= 2.5f) killAndErase();
+		}
+	}
+
 	/** estilhaços de gelo caindo */
 	public static void iceShatter(int cell){
 		PointF c = at(cell);

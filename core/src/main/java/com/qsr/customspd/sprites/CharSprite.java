@@ -351,6 +351,11 @@ public class CharSprite extends MovieClip implements Tweener.Listener, MovieClip
 		flashTime = FLASH_INTERVAL;
 	}
 	
+	/** congelamento da varinha de gelo: o gelo sobe dos pés à cabeça */
+	public void iceRise( float delay ) {
+		if (iceBlock != null) iceBlock.rise( delay );
+	}
+
 	public void add( State state ) {
 		switch (state) {
 			case BURNING:

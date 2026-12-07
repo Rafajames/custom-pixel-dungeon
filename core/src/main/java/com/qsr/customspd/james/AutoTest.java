@@ -760,6 +760,7 @@ public class AutoTest {
 			Fx.bossAura(hero);
 			new Ambient().update();
 			log((ok ? "OK" : "FALHA") + " efeitos varinhas=" + made);
+			log((com.qsr.customspd.items.wands.WandOfFrost.selfTest(hero) ? "OK" : "FALHA") + " varinha de gelo congela");
 		} catch (Throwable e) {
 			log("FALHA efeitos: " + e);
 		}
