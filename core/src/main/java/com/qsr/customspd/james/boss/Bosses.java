@@ -1,0 +1,398 @@
+package com.qsr.customspd.james.boss;
+
+import com.qsr.customspd.Dungeon;
+import com.qsr.customspd.Statistics;
+import com.qsr.customspd.actors.Char;
+import com.qsr.customspd.actors.buffs.Buff;
+import com.qsr.customspd.actors.hero.Hero;
+import com.qsr.customspd.items.KingsCrown;
+import com.qsr.customspd.items.TengusMask;
+import com.qsr.customspd.james.Ending;
+import com.qsr.customspd.james.Merchant;
+import com.qsr.customspd.james.MiniBoss;
+import com.qsr.customspd.levels.BossFloor;
+import com.qsr.customspd.levels.Level;
+import com.qsr.customspd.levels.Terrain;
+import com.qsr.customspd.levels.features.LevelTransition;
+import com.qsr.customspd.modding.LevelScheme;
+import com.qsr.customspd.scenes.GameScene;
+import com.qsr.customspd.scenes.InterlevelScene;
+import com.qsr.customspd.utils.GLog;
+import com.qsr.customspd.windows.WndOptions;
+import com.watabou.noosa.Game;
+import com.watabou.utils.Bundle;
+import com.watabou.utils.Callback;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+
+/** Quem é chefe onde: sorteio por partida, arenas, missões e recompensas. */
+public class Bosses {
+
+	public static final int REGION = 0, ARENA = 1, QUEST = 2;
+
+	public static class Def {
+		public final String id, name;
+		public final int tileset, category;
+		public final boolean locked;
+		public final Class<? extends BossMob> cls;
+
+		Def(String id, String name, int tileset, int category, boolean locked, Class<? extends BossMob> cls) {
+			this.id = id;
+			this.name = name;
+			this.tileset = tileset;
+			this.category = category;
+			this.locked = locked;
+			this.cls = cls;
+		}
+	}
+
+	public static final LinkedHashMap<String, Def> DEFS = new LinkedHashMap<>();
+
+	static void def(String id, String name, int tileset, int category, boolean locked, Class<? extends BossMob> cls) {
+		DEFS.put(id, new Def(id, name, tileset, category, locked, cls));
+	}
+
+	static {
+		def("lagarto", "Rei Lagarto", 0, REGION, false, BossKinds.LizardKing.class);
+		def("mimico", "Mímico Sombrio", 1, REGION, true, BossKinds.ShadowMimic.class);
+		def("dragaoprof", "Dragão das Profundezas", 2, REGION, false, BossKinds.DeepWyrm.class);
+		def("maquina", "Máquina de Guerra", 3, REGION, true, BossKinds.WarMachine.class);
+		def("trevas", "Senhor das Trevas", 4, REGION, false, BossKinds.DarkLord.class);
+		def("dragaov", "Dragão Vermelho", 2, ARENA, false, BossKinds.RedDragon.class);
+		def("diamante", "Rei de Diamante", 3, ARENA, true, BossKinds.DiamondKing.class);
+		def("fornalha", "Demônio da Fornalha", 1, ARENA, true, BossKinds.FurnaceDemon.class);
+		def("demonio", "Lorde Demônio", 4, ARENA, false, BossKinds.DemonLord.class);
+		def("elemental", "Elemental de Fogo", 4, ARENA, true, BossKinds.FireElemental.class);
+		def("troll", "Cavaleiro Troll", 0, ARENA, false, BossKinds.TrollKnight.class);
+		def("bruxa", "Bruxa do Fogo", 1, ARENA, false, BossKinds.FireWitch.class);
+		def("ratazana", "Fera Ratazana", 0, QUEST, false, BossKinds.RatBeast.class);
+		def("lich", "Lich", 1, QUEST, true, BossKinds.Lich.class);
+		def("golem", "Golem de Rocha Negra", 2, QUEST, false, BossKinds.BedrockGolem.class);
+		def("general", "General Anão", 3, QUEST, true, BossKinds.DwarfGeneral.class);
+		def("sombrio", "Cavaleiro Sombrio", 4, QUEST, false, BossKinds.DreadKnight.class);
+	}
+
+	public static final String[] REGION_ALT = {"lagarto", "mimico", "dragaoprof", "maquina", "trevas"};
+	public static final String[] ARENA_KINDS = {"dragaov", "diamante", "fornalha", "demonio", "elemental", "troll", "bruxa"};
+	public static final String[] QUEST_KINDS = {"ratazana", "lich", "golem", "general", "sombrio"};
+	public static final String[] QUEST_LEVELS = {"missao1", "missao2", "missao3", "missao4", "missao5"};
+	private static final int[] REGION_HP = {150, 260, 380, 460, 800};
+	private static final int[] QUEST_HP = {90, 180, 280, 360, 520};
+
+	public static Def def(String id) {
+		return DEFS.get(id);
+	}
+
+	static int timeline() {
+		if (Dungeon.hero == null) return 1;
+		Ending.State s = Dungeon.hero.buff(Ending.State.class);
+		return s == null ? 1 : s.timeline;
+	}
+
+	static long mix(long a, long b) {
+		long x = (a * 0x9E3779B97F4A7C15L) ^ (b * 0xC2B2AE3D27D4EB4FL);
+		x ^= x >>> 31;
+		x *= 0xBF58476D1CE4E5B9L;
+		return (x ^ (x >>> 29)) & Long.MAX_VALUE;
+	}
+
+	// ---------- plano da partida ----------
+
+	private static long planKey = Long.MIN_VALUE;
+	private static HashMap<String, Integer> arenaIndex = new HashMap<>();
+	private static String[] questFloor = new String[5];
+
+	static ArrayList<String> path() {
+		ArrayList<String> path = new ArrayList<>();
+		String name = Dungeon.layout.getStart();
+		while (name != null && !path.contains(name) && Dungeon.layout.getDungeon().containsKey(name)) {
+			path.add(name);
+			if (Dungeon.layout.getDungeon().get(name).getExits().isEmpty()) break;
+			name = Dungeon.layout.getDungeon().get(name).getExits().get(0);
+		}
+		return path;
+	}
+
+	static boolean common(String name) {
+		LevelScheme s = Dungeon.layout.getDungeon().get(name);
+		return s != null && s.getDepth() > 0 && s.getDepth() < 26 && !s.getBoss();
+	}
+
+	/** andares que já têm outra coisa importante (lojas, missões, alquimia, mercador) */
+	static boolean busy(String name) {
+		LevelScheme s = Dungeon.layout.getDungeon().get(name);
+		if (s == null || s.getShop()) return true;
+		if (Dungeon.layout.getGhostSpawnLevels().contains(name) || Dungeon.layout.getWandmakerSpawnLevels().contains(name)
+				|| Dungeon.layout.getBlacksmithSpawnLevels().contains(name) || Dungeon.layout.getImpSpawnLevels().contains(name)
+				|| name.equals(Dungeon.layout.getRatKingLevel())) return true;
+		if (Dungeon.labFloor(name)) return true;
+		return Merchant.here(name);
+	}
+
+	static synchronized void plan() {
+		long key = Dungeon.seed * 31 + timeline();
+		if (key == planKey) return;
+		planKey = key;
+		arenaIndex = new HashMap<>();
+		questFloor = new String[5];
+		ArrayList<String> path = path();
+		ArrayList<Integer> bosses = new ArrayList<>();
+		for (int i = 0; i < path.size(); i++) if (Dungeon.layout.getDungeon().get(path.get(i)).getBoss()) bosses.add(i + 1);
+		int k = 0;
+		for (int t = 5; t <= path.size(); t += 5) {
+			boolean nearBoss = false;
+			for (int b : bosses) if (Math.abs(b - t) <= 2) nearBoss = true;
+			if (nearBoss) continue;
+			for (int m = t; m < t + 5 && m <= path.size(); m++) {
+				String name = path.get(m - 1);
+				boolean bad = !common(name) || busy(name);
+				for (int b : bosses) if (Math.abs(b - m) <= 1) bad = true;
+				if (bad) continue;
+				arenaIndex.put(name, k++);
+				break;
+			}
+		}
+		for (int r = 0; r < 5; r++) {
+			ArrayList<String> cand = new ArrayList<>();
+			for (int i = 2; i < path.size(); i++) {
+				String name = path.get(i);
+				if (!common(name) || busy(name) || arenaIndex.containsKey(name)) continue;
+				if ((Dungeon.layout.getDungeon().get(name).getDepth() - 1) / 5 != r) continue;
+				cand.add(name);
+			}
+			if (!cand.isEmpty()) questFloor[r] = cand.get((int) (mix(Dungeon.seed + timeline(), 100 + r) % cand.size()));
+		}
+	}
+
+	public static int arenaIndex(String name) {
+		if (Dungeon.layout == null || name == null) return -1;
+		plan();
+		Integer i = arenaIndex.get(name);
+		return i == null ? -1 : i;
+	}
+
+	public static boolean arenaFloor(String name) {
+		return arenaIndex(name) >= 0;
+	}
+
+	static String arenaKind(int k) {
+		String[] order = ARENA_KINDS.clone();
+		java.util.Random r = new java.util.Random(mix(Dungeon.seed, 7 + timeline()));
+		for (int i = order.length - 1; i > 0; i--) {
+			int j = r.nextInt(i + 1);
+			String t = order[i];
+			order[i] = order[j];
+			order[j] = t;
+		}
+		return order[k % order.length];
+	}
+
+	/** o chefe da região é o original ou o novo, sorteado por partida */
+	public static boolean regionAlt(int region) {
+		return mix(Dungeon.seed + 13L * timeline(), region) % 2 == 1;
+	}
+
+	public static String questFloor(int region) {
+		if (Dungeon.layout == null) return null;
+		plan();
+		return questFloor[region];
+	}
+
+	static float timelineMul() {
+		return 1f + 0.25f * (timeline() - 1);
+	}
+
+	/** andar de chefe que substitui o andar do mapa (null: segue o normal) */
+	public static Level levelFor(String name) {
+		if (Dungeon.layout == null || name == null || !Dungeon.layout.getDungeon().containsKey(name)) return null;
+		LevelScheme s = Dungeon.layout.getDungeon().get(name);
+		if (s.getBoss() && s.getDepth() % 5 == 0 && s.getDepth() >= 5 && s.getDepth() <= 25) {
+			int r = s.getDepth() / 5 - 1;
+			if (!regionAlt(r)) return null;
+			return new BossFloor(REGION_ALT[r], r, Math.round(REGION_HP[r] * timelineMul()));
+		}
+		int k = arenaIndex(name);
+		if (k >= 0) {
+			int tier = Math.max(0, Math.min(4, (s.getDepth() - 1) / 5));
+			return new BossFloor(arenaKind(k), tier, Math.round((70 + 24 * k) * timelineMul()));
+		}
+		return null;
+	}
+
+	/** chefe das fases de missão (missao1..missao5) */
+	public static int questRegion(String name) {
+		for (int r = 0; r < 5; r++) if (QUEST_LEVELS[r].equals(name)) return r;
+		return -1;
+	}
+
+	public static void setupQuestFloor(BossFloor f, String name) {
+		int r = Math.max(0, questRegion(name));
+		f.kind = QUEST_KINDS[r];
+		f.tier = r;
+		f.bossHP = Math.round(QUEST_HP[r] * timelineMul());
+	}
+
+	// ---------- missões: a porta secreta ----------
+
+	public static class QuestState extends Buff {
+		{ revivePersists = true; }
+		public int done = 0, timeline = 1;
+		public int[] door = {-1, -1, -1, -1, -1};
+		public String[] origin = new String[5];
+		@Override public boolean act() { spend(TICK); return true; }
+		@Override
+		public void storeInBundle(Bundle b) {
+			super.storeInBundle(b);
+			b.put("done", done);
+			b.put("tl", timeline);
+			b.put("door", door);
+			for (int i = 0; i < 5; i++) if (origin[i] != null) b.put("origin" + i, origin[i]);
+		}
+		@Override
+		public void restoreFromBundle(Bundle b) {
+			super.restoreFromBundle(b);
+			done = b.getInt("done");
+			timeline = b.getInt("tl");
+			if (b.contains("door")) door = b.getIntArray("door");
+			for (int i = 0; i < 5; i++) origin[i] = b.contains("origin" + i) ? b.getString("origin" + i) : null;
+		}
+	}
+
+	public static QuestState quests() {
+		QuestState q = Buff.affect(Dungeon.hero, QuestState.class);
+		if (q.timeline != timeline()) {
+			q.timeline = timeline();
+			q.done = 0;
+			q.door = new int[]{-1, -1, -1, -1, -1};
+			q.origin = new String[5];
+		}
+		return q;
+	}
+
+	static int regionOfQuestFloor(String name) {
+		for (int r = 0; r < 5; r++) if (name != null && name.equals(questFloor(r))) return r;
+		return -1;
+	}
+
+	/** depois de criar um andar comum: se for o da missão, esconde a porta secreta */
+	public static void afterCreate(Level level) {
+		if (Dungeon.hero == null || level instanceof BossFloor) return;
+		int r = regionOfQuestFloor(Dungeon.levelName);
+		if (r < 0) return;
+		QuestState q = quests();
+		if ((q.done & (1 << r)) != 0) return;
+		java.util.Random rnd = new java.util.Random(mix(Dungeon.seed, Dungeon.levelName.hashCode()));
+		int w = level.width();
+		ArrayList<Integer> cand = new ArrayList<>();
+		for (int c = w * 2; c < level.length() - w * 2; c++) {
+			int x = c % w;
+			if (x < 2 || x > w - 3 || level.map[c] != Terrain.WALL) continue;
+			int open = 0, room = -1;
+			for (int s : new int[]{-1, 1, -w, w}) {
+				if (level.passable[c + s]) { open++; room = c + s; }
+			}
+			if (open != 1) continue;
+			int t = level.map[room];
+			if (t != Terrain.EMPTY && t != Terrain.EMPTY_SP && t != Terrain.EMPTY_DECO) continue;
+			if (level.heaps.get(room) != null) continue;
+			cand.add(c);
+		}
+		if (cand.isEmpty()) return;
+		int door = cand.get(rnd.nextInt(cand.size()));
+		Level.set(door, Terrain.SECRET_DOOR, level);
+		q.door[r] = door;
+		q.origin[r] = Dungeon.levelName;
+	}
+
+	public static void onArrive(Level level) {
+		if (Dungeon.hero == null || level instanceof BossFloor) return;
+		int r = regionOfQuestFloor(Dungeon.levelName);
+		if (r < 0) return;
+		QuestState q = quests();
+		if ((q.done & (1 << r)) != 0 || !Dungeon.levelName.equals(q.origin[r])) return;
+		GLog.w("Você ouve algo atrás da parede...");
+	}
+
+	/** o herói passou pela porta secreta da missão */
+	public static void onStep(Level level, Char ch) {
+		if (!(ch instanceof Hero) || level instanceof BossFloor || Dungeon.hero == null) return;
+		int r = regionOfQuestFloor(Dungeon.levelName);
+		if (r < 0) return;
+		final QuestState q = quests();
+		if ((q.done & (1 << r)) != 0 || q.door[r] != ch.pos || !Dungeon.levelName.equals(q.origin[r])) return;
+		final int region = r;
+		Game.runOnRenderThread(new Callback() {
+			@Override
+			public void call() {
+				GameScene.show(new WndOptions("Porta secreta", "Há um chefe aí dentro: " + DEFS.get(QUEST_KINDS[region]).name + ". A sala só abre quando ele cair.",
+						"Entrar", "Agora não") {
+					@Override
+					protected void onSelect(int index) {
+						if (index != 0) return;
+						InterlevelScene.mode = InterlevelScene.Mode.RETURN;
+						InterlevelScene.returnLevel = QUEST_LEVELS[region];
+						InterlevelScene.returnPos = -1;
+						Game.switchScene(InterlevelScene.class);
+					}
+				});
+			}
+		});
+	}
+
+	/** escadas: true se o andar de chefe tratou a escada */
+	public static boolean blockTransition(LevelTransition t) {
+		if (MiniBoss.blocksExit() && t.type == LevelTransition.Type.REGULAR_EXIT) {
+			GLog.w("Derrote o chefe deste andar para descer.");
+			return true;
+		}
+		if (!(Dungeon.level instanceof BossFloor)) return false;
+		BossFloor f = (BossFloor) Dungeon.level;
+		if (f.state != BossFloor.WON && t.type == LevelTransition.Type.REGULAR_EXIT) {
+			GLog.w("Derrote o chefe deste andar para descer.");
+			return true;
+		}
+		int r = questRegion(Dungeon.levelName);
+		if (r >= 0 && t.type != LevelTransition.Type.REGULAR_EXIT) {
+			QuestState q = quests();
+			String back = q.origin[r] != null && Dungeon.layout.getDungeon().containsKey(q.origin[r]) ? q.origin[r] : Dungeon.layout.getStart();
+			InterlevelScene.mode = InterlevelScene.Mode.RETURN;
+			InterlevelScene.returnLevel = back;
+			InterlevelScene.returnPos = back.equals(q.origin[r]) ? q.door[r] : -1;
+			Game.switchScene(InterlevelScene.class);
+			return true;
+		}
+		return false;
+	}
+
+	// ---------- recompensas ----------
+
+	public static void reward(BossFloor f, int cell) {
+		Def d = def(f.kind);
+		if (d == null) return;
+		switch (d.category) {
+			case REGION: {
+				int r = Math.max(0, Math.min(4, f.tier));
+				if (r == 1) Dungeon.level.drop(new TengusMask(), cell).sprite.drop();
+				if (r == 3) Dungeon.level.drop(new KingsCrown(), cell).sprite.drop();
+				Statistics.bossScores[r] += 1000 * (r + 1);
+				MiniBoss.bossLoot(cell, 2 + r / 2, 8);
+				GLog.p(d.name + " foi derrotado!");
+				break;
+			}
+			case ARENA:
+				MiniBoss.bossLoot(cell, 1 + f.tier / 2, 5 + f.tier);
+				GLog.p(d.name + " foi derrotado! A escada para baixo apareceu.");
+				break;
+			default: {
+				int r = Math.max(0, questRegion(Dungeon.levelName));
+				QuestState q = quests();
+				q.done |= 1 << r;
+				MiniBoss.bossLoot(cell, 3, 10);
+				GLog.p("Missão cumprida! " + d.name + " foi derrotado. Volte pela escada.");
+				break;
+			}
+		}
+	}
+}

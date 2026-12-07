@@ -551,6 +551,7 @@ public abstract class Level implements Bundlable {
 			m = Reflection.newInstance(mobClass);
 		}
 		m = com.qsr.customspd.james.NewMobs.maybe(m);
+		m = com.qsr.customspd.james.boss.RareMobs.maybe(m);
 		ChampionEnemy.rollForChampion(m);
 		//a região é longa: os inimigos ganham vida e continuam dando experiência conforme se avança
 		float progress = Dungeon.regionProgress();
@@ -1143,6 +1144,7 @@ public abstract class Level implements Bundlable {
 	}
 	
 	public void occupyCell( Char ch ){
+		com.qsr.customspd.james.boss.Bosses.onStep(this, ch);
 		//espectro não aciona armadilhas nem plantas
 		if (com.qsr.customspd.james.Phasing.on(ch) && !pit[ch.pos]) return;
 		if (!ch.isImmune(Web.class) && Blob.volumeAt(ch.pos, Web.class) > 0){

@@ -211,16 +211,11 @@ public class AutoTest {
 			m.interact(Dungeon.hero);
 			log((stock > 0 && onFloor == 0 ? "OK" : "FALHA") + " loja " + name + " itens=" + stock + " chao=" + onFloor);
 		}
-		if (MiniBoss.bossFloor(name)) {
-			Mob boss = null;
-			for (Mob m : Dungeon.level.mobs) if (m.buff(MiniBoss.class) != null) boss = m;
-			boolean ok = boss != null && MiniBoss.blocksExit();
-			if (boss != null) {
-				MiniBoss.loot(boss);
-				Dungeon.level.mobs.remove(boss);
-				ok &= !MiniBoss.blocksExit();
-			}
-			log((ok ? "OK" : "FALHA") + " chefe andar " + Floors.number(name) + (boss != null ? " " + boss.name() + " vida=" + boss.HT : ""));
+		if (com.qsr.customspd.james.boss.Bosses.arenaFloor(name)) {
+			boolean ok = Dungeon.level instanceof com.qsr.customspd.levels.BossFloor
+					&& Dungeon.level.getTransition(com.qsr.customspd.levels.features.LevelTransition.Type.REGULAR_EXIT) == null;
+			log((ok ? "OK" : "FALHA") + " arena andar " + Floors.number(name) + " "
+					+ (Dungeon.level instanceof com.qsr.customspd.levels.BossFloor ? ((com.qsr.customspd.levels.BossFloor) Dungeon.level).kind : Dungeon.level.getClass().getSimpleName()));
 		}
 		Class<?> hazard = Hazards.typeFor(name);
 		if (hazard != null) {
@@ -262,8 +257,57 @@ public class AutoTest {
 			missoes();
 			varinhas();
 			efeitos();
+			chefes();
 		}
 		next();
+	}
+
+	/** os 17 chefes: mapas, figuras, e uma luta de verdade com troca de mapa */
+	private static void chefes() {
+		for (String k : com.qsr.customspd.james.boss.Bosses.DEFS.keySet()) {
+			try {
+				String err = com.qsr.customspd.levels.BossFloor.selfTest(k);
+				com.qsr.customspd.james.boss.Bosses.Def d = com.qsr.customspd.james.boss.Bosses.def(k);
+				com.qsr.customspd.james.boss.BossMob b = com.watabou.utils.Reflection.newInstance(d.cls);
+				b.setup(2, 200);
+				b.sprite();
+				if ((b.name() + b.description() + b.hint()).contains("!!!")) err += " sem-texto";
+				log((err.isEmpty() ? "OK" : "FALHA") + " chefe " + k + err);
+			} catch (Throwable e) {
+				log("FALHA chefe " + k + ": " + e);
+			}
+		}
+		for (String k : new String[]{"mimico", "golem", "elemental"}) {
+			try {
+				com.qsr.customspd.levels.BossFloor f = new com.qsr.customspd.levels.BossFloor(k, 1, 120);
+				f.create();
+				log("OK caminho " + k + " " + f.width() + "x" + f.height());
+			} catch (Throwable e) {
+				log("FALHA caminho " + k + ": " + e);
+			}
+		}
+		//luta de verdade: entra numa fase de missão, troca o mapa e derruba o chefe
+		try {
+			if (Dungeon.level instanceof com.qsr.customspd.levels.BossFloor) {
+				com.qsr.customspd.levels.BossFloor f = (com.qsr.customspd.levels.BossFloor) Dungeon.level;
+				f.enterArena(false);
+				com.qsr.customspd.james.boss.BossMob boss = null;
+				for (Mob m : f.mobs) if (m instanceof com.qsr.customspd.james.boss.BossMob) boss = (com.qsr.customspd.james.boss.BossMob) m;
+				boolean fight = f.state == com.qsr.customspd.levels.BossFloor.FIGHT && boss != null;
+				for (int t = 0; boss != null && t < 12; t++) { Dungeon.hero.HP = Dungeon.hero.HT; boss.damage(3, Dungeon.hero); }
+				com.watabou.utils.Bundle bb = new com.watabou.utils.Bundle();
+				bb.put("f", f);
+				if (boss != null) for (int t = 0; t < 30 && f.state != com.qsr.customspd.levels.BossFloor.WON; t++) boss.die(Dungeon.hero);
+				boolean won = f.state == com.qsr.customspd.levels.BossFloor.WON && f.getTransition(null) != null;
+				log((fight && won ? "OK" : "FALHA") + " luta de chefe " + f.kind + " luta=" + fight + " venceu=" + won);
+			} else {
+				log("OK luta de chefe (último andar não é de chefe: " + Dungeon.levelName + ")");
+			}
+		} catch (Throwable e) {
+			StringBuilder t = new StringBuilder("FALHA luta de chefe: " + e);
+			for (int i = 0; i < Math.min(5, e.getStackTrace().length); i++) t.append(" | ").append(e.getStackTrace()[i]);
+			log(t.toString());
+		}
 	}
 
 	private static void items() {

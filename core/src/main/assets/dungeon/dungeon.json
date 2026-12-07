@@ -4371,6 +4371,112 @@
       ],
       "chasm": "25",
       "spawner_cooldown": 40
+    },
+    "missao1": {
+      "depth": 3,
+      "type": "regular",
+      "layout": "BossFloor",
+      "entrances": [
+        "Town"
+      ],
+      "exits": [],
+      "chasm": "Town",
+      "passage": "1",
+      "bestiary": [
+        "Gnoll",
+        "Swarm",
+        "Crab",
+        "Crab",
+        "Slime",
+        "Slime"
+      ],
+      "level_feeling": "none"
+    },
+    "missao2": {
+      "depth": 8,
+      "type": "regular",
+      "layout": "BossFloor",
+      "entrances": [
+        "Town"
+      ],
+      "exits": [],
+      "chasm": "Town",
+      "passage": "6",
+      "bestiary": [
+        "Skeleton",
+        "Thief",
+        "DM100",
+        "DM100",
+        "Guard",
+        "Guard",
+        "Necromancer",
+        "Necromancer"
+      ],
+      "level_feeling": "none"
+    },
+    "missao3": {
+      "depth": 13,
+      "type": "regular",
+      "layout": "BossFloor",
+      "entrances": [
+        "Town"
+      ],
+      "exits": [],
+      "chasm": "Town",
+      "passage": "11",
+      "bestiary": [
+        "Bat",
+        "Brute",
+        "Shaman",
+        "Shaman",
+        "Spinner",
+        "Spinner",
+        "DM200",
+        "DM200"
+      ],
+      "level_feeling": "none"
+    },
+    "missao4": {
+      "depth": 18,
+      "type": "regular",
+      "layout": "BossFloor",
+      "entrances": [
+        "Town"
+      ],
+      "exits": [],
+      "chasm": "Town",
+      "passage": "16",
+      "bestiary": [
+        "Elemental",
+        "Warlock",
+        "Warlock",
+        "Monk",
+        "Monk",
+        "Golem",
+        "Golem",
+        "Golem"
+      ],
+      "level_feeling": "none"
+    },
+    "missao5": {
+      "depth": 23,
+      "type": "regular",
+      "layout": "BossFloor",
+      "entrances": [
+        "Town"
+      ],
+      "exits": [],
+      "chasm": "Town",
+      "passage": "21",
+      "bestiary": [
+        "Succubus",
+        "Eye",
+        "Eye",
+        "Scorpio",
+        "Scorpio",
+        "Scorpio"
+      ],
+      "level_feeling": "none"
     }
   },
   "rat_king_level": "5",

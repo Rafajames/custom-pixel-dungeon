@@ -184,6 +184,7 @@ public class Dungeon {
 			if (next.equals(name)) break;
 			name = next;
 		}
+		if (target != null && target.startsWith("missao")) return "Missão";
 		return target;
 	}
 
@@ -382,14 +383,17 @@ public class Dungeon {
 			}
 		}
 		
-		Level level;
-		if (layout.getDungeon().get(levelName).getType() == LevelType.REGULAR) {
+		Level level = com.qsr.customspd.james.boss.Bosses.levelFor(levelName);
+		if (level != null) {
+			//andar de chefe (arena ou chefe de região sorteado)
+		} else if (layout.getDungeon().get(levelName).getType() == LevelType.REGULAR) {
 			level = (Level) Reflection.newInstance(Reflection.forName("com.qsr.customspd.levels." + layout.getDungeon().get(levelName).getLayout()));
 		} else {
 			level = new CustomLevel(layout.getDungeon().get(levelName).getCustomLayout(), levelName);
 		}
 
 		level.create();
+		com.qsr.customspd.james.boss.Bosses.afterCreate(level);
 		
 		Statistics.qualifiedForNoKilling = !bossLevel();
 		Statistics.qualifiedForBossChallengeBadge = false;
@@ -486,6 +490,7 @@ public class Dungeon {
 		com.qsr.customspd.james.Hazards.ensure(level, pos);
 		com.qsr.customspd.james.Portal.remember();
 		com.qsr.customspd.james.Portal.ensure(level, pos);
+		com.qsr.customspd.james.boss.Bosses.onArrive(level);
 
 		Actor.init();
 

@@ -64,7 +64,7 @@ public class MiniBoss extends Buff {
 	private static final int[] CAP = {80, 160, 240, 260, 500};
 
 	public static void ensure(Level level, int heroPos) {
-		if (!bossFloor(Dungeon.levelName)) return;
+		if (!enabled || !bossFloor(Dungeon.levelName)) return;
 		int bit = 1 << (Floors.number(Dungeon.levelName) / 5);
 		Ending.State state = Ending.state(Dungeon.hero);
 		if ((state.floorBosses & bit) != 0) return;
@@ -93,23 +93,30 @@ public class MiniBoss extends Buff {
 	}
 
 	public static void loot(Mob mob) {
+		bossLoot(mob.pos, 2, 5);
+	}
+
+	/** item raro com melhorias e fragmentos; usado pelos chefes de andar */
+	public static void bossLoot(int cell, int upgrades, int fragments) {
 		if (Dungeon.depth <= 5) Ending.state(Dungeon.hero).miniBosses |= Ending.FIRST_BOSS_DEAD;
 		Generator.Category[] kinds = {Generator.Category.WEAPON, Generator.Category.ARMOR,
 				Generator.Category.RING, Generator.Category.WAND};
 		Item item = Generator.randomUsingDefaults(Random.element(kinds));
 		item.cursed = false;
-		item.upgrade();
-		item.upgrade();
+		for (int i = 0; i < upgrades; i++) item.upgrade();
 		item.identify(false);
-		for (Item drop : new Item[]{item, new Fragments().quantity(5)}) {
-			Dungeon.level.drop(drop, mob.pos).sprite.drop();
+		for (Item drop : new Item[]{item, new Fragments().quantity(fragments)}) {
+			Dungeon.level.drop(drop, cell).sprite.drop();
 		}
 		GLog.p("O chefe deixou um item raro!");
 		//missão do Grande Cajado: o núcleo cai das cavernas em diante (ou do próximo, se o das cavernas já morreu)
 		if (Dungeon.depth > 10 && Villager.staffQuestActive(Dungeon.hero)
 				&& Dungeon.hero.belongings.getItem(ArcaneCore.class) == null) {
-			Dungeon.level.drop(new ArcaneCore(), mob.pos).sprite.drop();
+			Dungeon.level.drop(new ArcaneCore(), cell).sprite.drop();
 			GLog.p("O chefe deixou cair um Núcleo Arcano!");
 		}
 	}
+
+	/** o andar comum não ganha mais o chefe reforçado: agora há arenas */
+	public static boolean enabled = false;
 }

@@ -146,6 +146,7 @@ public class Hazards {
 
 	static Class<? extends Hazard> typeFor(String name) {
 		if (!Floors.common(name) || Floors.number(name) < 3) return null;
+		if (com.qsr.customspd.james.boss.Bosses.arenaFloor(name)) return null;
 		//mistura a semente para andares vizinhos não saírem iguais
 		long roll = ((Dungeon.seed * 31 + name.hashCode()) * 0x9E3779B97F4A7C15L) >>> 24;
 		if (roll % 100 >= 45) return null;
@@ -162,6 +163,7 @@ public class Hazards {
 	}
 
 	public static void ensure(Level level, int heroPos) {
+		if (level instanceof com.qsr.customspd.levels.BossFloor) return;
 		Class<? extends Hazard> type = typeFor(Dungeon.levelName);
 		if (type == null) return;
 		for (Blob b : level.blobs.values()) if (b instanceof Hazard) return;

@@ -227,7 +227,15 @@ public class ItemSprite extends MovieClip {
 	public ItemSprite view( Asset image, Glowing glowing ) {
 		if (this.emitter != null) this.emitter.killAndErase();
 		emitter = null;
+		curAnim = null;
 		texture( Asset.getAssetFilePath(image) );
+		//runa de teleporte: o redemoinho gira (8 quadros de 12x14)
+		if (image == GeneralAsset.JAMES_RUNE && texture != null && texture.width >= 96) {
+			com.watabou.noosa.TextureFilm film = new com.watabou.noosa.TextureFilm(texture, 12, 14);
+			Animation spin = new Animation(9, true);
+			spin.frames(film, 0, 1, 2, 3, 4, 5, 6, 7);
+			play(spin);
+		}
 		glow( glowing );
 		return this;
 	}

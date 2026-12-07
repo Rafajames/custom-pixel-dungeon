@@ -1,0 +1,839 @@
+package com.qsr.customspd.james.boss;
+
+import com.qsr.customspd.Assets;
+import com.qsr.customspd.Dungeon;
+import com.qsr.customspd.actors.Actor;
+import com.qsr.customspd.actors.Char;
+import com.qsr.customspd.actors.blobs.Blob;
+import com.qsr.customspd.actors.blobs.Fire;
+import com.qsr.customspd.actors.buffs.Buff;
+import com.qsr.customspd.actors.buffs.Burning;
+import com.qsr.customspd.actors.buffs.Paralysis;
+import com.qsr.customspd.actors.buffs.Terror;
+import com.qsr.customspd.actors.mobs.Bat;
+import com.qsr.customspd.actors.mobs.Mimic;
+import com.qsr.customspd.actors.mobs.Mob;
+import com.qsr.customspd.actors.mobs.Rat;
+import com.qsr.customspd.actors.mobs.Skeleton;
+import com.qsr.customspd.actors.mobs.Wraith;
+import com.qsr.customspd.effects.CellEmitter;
+import com.qsr.customspd.effects.Speck;
+import com.qsr.customspd.effects.particles.FlameParticle;
+import com.qsr.customspd.effects.particles.ShadowParticle;
+import com.qsr.customspd.items.Gold;
+import com.qsr.customspd.items.Heap;
+import com.qsr.customspd.items.Item;
+import com.qsr.customspd.levels.BossFloor;
+import com.qsr.customspd.levels.Terrain;
+import com.qsr.customspd.mechanics.Ballistica;
+import com.qsr.customspd.scenes.GameScene;
+import com.qsr.customspd.sprites.CharSprite;
+import com.qsr.customspd.utils.GLog;
+import com.watabou.noosa.Camera;
+import com.watabou.noosa.audio.Sample;
+import com.watabou.utils.Bundle;
+import com.watabou.utils.PathFinder;
+import com.watabou.utils.Random;
+
+import java.util.ArrayList;
+
+/** Os 17 chefes novos e o jeito de vencer cada um. */
+public class BossKinds {
+
+	static final int LEAP = 1, BREATH = 2, CANNON = 3, CHARGE = 4, BURST = 5, CEILING = 6, HEAVY = 7;
+
+	// ================= REGIÃO =================
+
+	public static class LizardKing extends BossMob {
+		{ spriteClass = BossSprites.Lizard.class; }
+		@Override public String name() { return "Rei Lagarto"; }
+		@Override public String description() { return "Cura-se na água. Puxe as quatro alavancas para secar o salão."; }
+		@Override public String hint() { return "Puxe as 4 alavancas para secar a água que cura o Rei Lagarto."; }
+		@Override public String hint2() { return "O Rei Lagarto começa a saltar! Saia da casa marcada."; }
+		@Override
+		protected boolean special() {
+			if (Dungeon.level.water[pos] && HP < HT) {
+				HP = Math.min(HT, HP + 2 + tier * 2);
+				if (sprite != null) sprite.emitter().burst(Speck.factory(Speck.HEALING), 2);
+			}
+			if (phase2 && turn % 6 == 0 && heroInReach(6)) {
+				ArrayList<Integer> c = new ArrayList<>();
+				c.add(hero());
+				mark(c, LEAP);
+				GLog.w("O Rei Lagarto se prepara para saltar!");
+				return true;
+			}
+			return false;
+		}
+		@Override
+		protected void resolve(int type, ArrayList<Integer> cells) {
+			int target = cells.get(0);
+			int land = freeNear(target);
+			if (land >= 0) blink(land);
+			hit(cells, 1.5f, false);
+		}
+	}
+
+	public static class ShadowMimic extends BossMob {
+		{ spriteClass = BossSprites.DarkMimic.class; }
+		public boolean hidden = false;
+		private int hideTurns = 0;
+		@Override public String name() { return hidden ? "Baú" : "Mímico Sombrio"; }
+		@Override public String description() { return hidden ? "Um baú comum... será? Repare se ele respira." : "Esconde-se entre os baús e cospe moedas."; }
+		@Override public String hint() { return "Um dos baús é o Mímico Sombrio: repare qual respira e toque nele."; }
+		@Override public String hint2() { return "Os baús falsos estão ganhando vida!"; }
+		@Override
+		protected boolean special() {
+			if (hidden) {
+				HP = Math.min(HT, HP + Math.max(1, HT / 60));
+				if (turn % 3 == 0 && sprite != null && Dungeon.level.heroFOV[pos]) CellEmitter.get(pos).burst(Speck.factory(Speck.STEAM), 2);
+				if (++hideTurns > 12) reveal(false);
+				return true;
+			}
+			if (turn % 8 == 0 && Dungeon.level.distance(pos, hero()) >= 3) {
+				int c = randomFloor(3);
+				if (c >= 0) {
+					blink(c);
+					hide();
+					return true;
+				}
+			}
+			int d = Dungeon.level.distance(pos, hero());
+			if (d >= 2 && d <= 5 && sees(hero()) && Random.Int(3) == 0) {
+				Sample.INSTANCE.play(Assets.Sounds.GOLD);
+				CellEmitter.get(hero()).burst(Speck.factory(Speck.COIN), 8);
+				ArrayList<Integer> c = new ArrayList<>();
+				c.add(hero());
+				hit(c, 0.7f, false);
+				int drop = freeNear(hero());
+				if (drop >= 0) Dungeon.level.drop(new Gold(5 + tier * 10), drop).sprite.drop();
+				return true;
+			}
+			return false;
+		}
+		void hide() {
+			hidden = true;
+			hideTurns = 0;
+			alignment = Alignment.NEUTRAL;
+			if (sprite != null) sprite.alpha(0.85f);
+			if (sprite instanceof CharSprite) sprite.idle();
+			GLog.w("O Mímico Sombrio sumiu entre os baús...");
+		}
+		void reveal(boolean caught) {
+			hidden = false;
+			alignment = Alignment.ENEMY;
+			if (sprite != null) sprite.alpha(1f);
+			if (caught) {
+				GLog.p("Achou! Era o Mímico Sombrio!");
+				super.damage(Dungeon.hero.damageRoll(), Dungeon.hero);
+			}
+		}
+		@Override
+		public boolean interact(Char c) {
+			if (hidden && c == Dungeon.hero) { reveal(true); return true; }
+			return super.interact(c);
+		}
+		@Override
+		protected void onPhase2() {
+			BossFloor f = floor();
+			if (f == null) return;
+			int n = 0;
+			for (Heap h : Dungeon.level.heaps.valueList().toArray(new Heap[0])) {
+				if (h.type != Heap.Type.CHEST || !f.inArena(h.pos) || n >= 2 || Actor.findChar(h.pos) != null) continue;
+				ArrayList<Item> items = new ArrayList<>(h.items);
+				h.destroy();
+				Mimic m = Mimic.spawnAt(h.pos, items);
+				m.alignment = Alignment.ENEMY;
+				m.state = m.HUNTING;
+				GameScene.add(m);
+				n++;
+			}
+		}
+		@Override public void storeInBundle(Bundle b) { super.storeInBundle(b); b.put("hidden", hidden); b.put("hideTurns", hideTurns); }
+		@Override public void restoreFromBundle(Bundle b) { super.restoreFromBundle(b); hidden = b.getBoolean("hidden"); hideTurns = b.getInt("hideTurns"); if (hidden) alignment = Alignment.NEUTRAL; }
+	}
+
+	/** sopro de fogo em cone; colunas e paredes protegem */
+	static ArrayList<Integer> cone(BossMob boss, int target, int range) {
+		ArrayList<Integer> path = boss.line(target, range);
+		ArrayList<Integer> out = new ArrayList<>(path);
+		for (int i = 1; i < path.size(); i++) {
+			for (int s : PathFinder.NEIGHBOURS4) {
+				int c = path.get(i) + s;
+				if (!out.contains(c) && Dungeon.level.insideMap(c) && !Dungeon.level.solid[c]
+						&& new Ballistica(boss.pos, c, Ballistica.STOP_TARGET | Ballistica.STOP_SOLID).collisionPos == c) out.add(c);
+			}
+		}
+		return out;
+	}
+
+	public static class DeepWyrm extends BossMob {
+		{ spriteClass = BossSprites.Wyrm.class; flying = true; properties.add(Property.FIERY); }
+		private int tired = 0;
+		@Override public String name() { return "Dragão das Profundezas"; }
+		@Override public String description() { return "Voa e sopra fogo. Depois do sopro, pousa cansado."; }
+		@Override public String hint() { return "Esconda-se atrás das colunas quando ele inspirar. Ataque quando ele pousar cansado."; }
+		@Override public String hint2() { return "O fogo agora quebra as colunas!"; }
+		@Override protected float takenMul(Object src) { return tired > 0 ? 2f : 1f; }
+		@Override
+		protected boolean special() {
+			if (tired > 0) {
+				tired--;
+				if (sprite != null) sprite.showStatus(CharSprite.POSITIVE, "cansado");
+				return true;
+			}
+			if (turn % 5 == 0 && heroInReach(7)) {
+				mark(cone(this, hero(), 7), BREATH);
+				GLog.w("O dragão enche o peito de fogo!");
+				return true;
+			}
+			return false;
+		}
+		@Override
+		protected void resolve(int type, ArrayList<Integer> cells) {
+			Sample.INSTANCE.play(Assets.Sounds.BURNING);
+			hit(cells, 1.3f, true);
+			if (phase2 && !cells.isEmpty()) {
+				Ballistica b = new Ballistica(pos, cells.get(cells.size() - 1), Ballistica.STOP_SOLID);
+				if (b.collisionPos != null && Dungeon.level.map[b.collisionPos] == Terrain.STATUE) {
+					Dungeon.level.set(b.collisionPos, Terrain.EMPTY_DECO);
+					GameScene.updateMap(b.collisionPos);
+					CellEmitter.get(b.collisionPos).burst(Speck.factory(Speck.ROCK), 10);
+				}
+			}
+			tired = 2;
+		}
+		@Override public void storeInBundle(Bundle b) { super.storeInBundle(b); b.put("tired", tired); }
+		@Override public void restoreFromBundle(Bundle b) { super.restoreFromBundle(b); tired = b.getInt("tired"); }
+	}
+
+	public static class WarMachine extends BossMob {
+		{ spriteClass = BossSprites.Tank.class; properties.add(Property.INORGANIC); baseSpeed = 0.75f; }
+		private int exposed = 0;
+		@Override public String name() { return "Máquina de Guerra"; }
+		@Override public String description() { return "Blindada. Só fica vulnerável enquanto recarrega o canhão."; }
+		@Override public String hint() { return "A blindagem segura quase tudo: ataque enquanto o canhão recarrega."; }
+		@Override public String hint2() { return "Os tiros agora derrubam as paredes!"; }
+		@Override protected float takenMul(Object src) { return exposed > 0 ? 1.5f : 0.25f; }
+		@Override
+		protected boolean special() {
+			if (exposed > 0) {
+				exposed--;
+				if (sprite != null) sprite.showStatus(CharSprite.POSITIVE, "recarregando");
+				return true;
+			}
+			if (turn % 4 == 0 && heroInReach(8)) {
+				mark(around(hero(), true), CANNON);
+				GLog.w("O canhão mira em você!");
+				return true;
+			}
+			return false;
+		}
+		@Override
+		protected void resolve(int type, ArrayList<Integer> cells) {
+			Sample.INSTANCE.play(Assets.Sounds.BLAST);
+			hit(cells, 1.4f, false);
+			if (phase2) {
+				BossFloor f = floor();
+				int center = cells.get(0);
+				for (int s : PathFinder.NEIGHBOURS9) {
+					int c = cells.get(0) + s;
+					if (f != null && f.inArenaInterior(c) && Dungeon.level.map[c] == Terrain.WALL) {
+						Dungeon.level.set(c, Terrain.EMPTY_DECO);
+						GameScene.updateMap(c);
+					}
+				}
+				Dungeon.observe();
+			}
+			exposed = 2;
+		}
+		@Override public void storeInBundle(Bundle b) { super.storeInBundle(b); b.put("exposed", exposed); }
+		@Override public void restoreFromBundle(Bundle b) { super.restoreFromBundle(b); exposed = b.getInt("exposed"); }
+	}
+
+	public static class DarkLord extends BossMob {
+		{ spriteClass = BossSprites.Werebat.class; flying = true; }
+		@Override public String name() { return "Senhor das Trevas"; }
+		@Override public String description() { return "As trevas o protegem. Perto de um braseiro aceso, ele sangra."; }
+		@Override public String hint() { return "Acenda os braseiros: só perto da luz o Senhor das Trevas se fere."; }
+		@Override public String hint2() { return "O Senhor das Trevas chama os morcegos!"; }
+		boolean lit() {
+			BossFloor f = floor();
+			if (f == null) return true;
+			for (Props.Prop p : f.props(Props.Brazier.class)) if (p.on && Dungeon.level.distance(p.pos, pos) <= 2) return true;
+			return false;
+		}
+		@Override protected float takenMul(Object src) { return lit() ? 1.2f : 0.2f; }
+		@Override public int attackProc(Char enemy, int damage) {
+			HP = Math.min(HT, HP + damage / 2);
+			return super.attackProc(enemy, damage);
+		}
+		@Override
+		protected boolean special() {
+			if (turn % 7 == 0) {
+				int best = -1;
+				for (int t = 0; t < 20; t++) {
+					int c = randomFloor(2);
+					if (c < 0) continue;
+					boolean dark = true;
+					BossFloor f = floor();
+					if (f != null) for (Props.Prop p : f.props(Props.Brazier.class)) if (p.on && Dungeon.level.distance(p.pos, c) <= 2) dark = false;
+					if (dark) { best = c; break; }
+				}
+				if (best >= 0) { blink(best); return true; }
+			}
+			if (phase2 && turn % 8 == 0) {
+				for (int i = 0; i < 2; i++) summon(new Bat(), pos);
+				return true;
+			}
+			return false;
+		}
+	}
+
+	// ================= ARENA (sorteio) =================
+
+	public static class RedDragon extends BossMob {
+		{ spriteClass = BossSprites.RedDragon.class; properties.add(Property.FIERY); }
+		private int cooled = 0;
+		@Override public String name() { return "Dragão Vermelho"; }
+		@Override public String description() { return "Escamas em brasa. Na água elas esfriam e amolecem."; }
+		@Override public String hint() { return "Atraia o Dragão Vermelho para a água: só com as escamas frias ele sente os golpes."; }
+		@Override public String hint2() { return "O calor aumenta: a água começa a secar!"; }
+		@Override protected float takenMul(Object src) { return cooled > 0 ? 1.3f : 0.35f; }
+		@Override
+		protected boolean special() {
+			if (Dungeon.level.water[pos]) {
+				if (cooled == 0) GLog.p("As escamas do dragão esfriaram!");
+				cooled = 4;
+				CellEmitter.get(pos).burst(Speck.factory(Speck.STEAM), 6);
+			} else if (cooled > 0) cooled--;
+			if (phase2 && turn % 6 == 0) {
+				ArrayList<Integer> water = new ArrayList<>();
+				BossFloor f = floor();
+				for (int i = 0; i < Dungeon.level.length(); i++) if (Dungeon.level.map[i] == Terrain.WATER && (f == null || f.inArena(i))) water.add(i);
+				if (water.size() > 4) {
+					int w = Random.element(water);
+					Dungeon.level.set(w, Terrain.EMPTY);
+					GameScene.updateMap(w);
+					CellEmitter.get(w).burst(Speck.factory(Speck.STEAM), 10);
+				}
+			}
+			if (turn % 5 == 0 && heroInReach(7)) {
+				mark(cone(this, hero(), 6), BREATH);
+				GLog.w("O Dragão Vermelho prepara o sopro!");
+				return true;
+			}
+			return false;
+		}
+		@Override
+		protected void resolve(int type, ArrayList<Integer> cells) {
+			Sample.INSTANCE.play(Assets.Sounds.BURNING);
+			hit(cells, 1.2f, true);
+			if (phase2) for (int c : around(pos, false)) if (Random.Int(3) == 0 && !Dungeon.level.water[c]) GameScene.add(Blob.seed(c, 3, Fire.class));
+		}
+		@Override public void storeInBundle(Bundle b) { super.storeInBundle(b); b.put("cooled", cooled); }
+		@Override public void restoreFromBundle(Bundle b) { super.restoreFromBundle(b); cooled = b.getInt("cooled"); }
+	}
+
+	public static class DiamondKing extends BossMob {
+		{ spriteClass = BossSprites.DiamondKing.class; properties.add(Property.INORGANIC); }
+		private int cracked = 0;
+		@Override public String name() { return "Rei de Diamante"; }
+		@Override public String description() { return "Armadura de diamante. Ao investir contra um cristal, ela racha."; }
+		@Override public String hint() { return "Fique atrás de um cristal: quando o Rei investir e bater nele, a armadura racha."; }
+		@Override public String hint2() { return "O Rei de Diamante investe mais rápido!"; }
+		@Override protected float takenMul(Object src) { return cracked > 0 ? 1.5f : 0.2f; }
+		@Override
+		protected boolean special() {
+			if (cracked > 0) cracked--;
+			if (turn % (phase2 ? 3 : 5) == 0 && heroInReach(8)) {
+				Ballistica b = new Ballistica(pos, hero(), Ballistica.STOP_SOLID);
+				ArrayList<Integer> path = new ArrayList<>();
+				for (int c : b.subPath(1, Math.min(9, b.dist))) { if (Dungeon.level.solid[c]) break; path.add(c); }
+				if (path.isEmpty()) return false;
+				mark(path, CHARGE);
+				GLog.w("O Rei de Diamante vai investir!");
+				return true;
+			}
+			return false;
+		}
+		@Override
+		protected void resolve(int type, ArrayList<Integer> cells) {
+			int dest = pos;
+			Char hitChar = null;
+			for (int c : cells) {
+				Char ch = Actor.findChar(c);
+				if (ch != null && ch != this) { hitChar = ch; break; }
+				dest = c;
+			}
+			if (dest != pos) {
+				int from = pos;
+				move(dest, false);
+				if (sprite != null) sprite.place(dest);
+				Dungeon.level.occupyCell(this);
+				CellEmitter.get(from).burst(Speck.factory(Speck.DUST), 6);
+			}
+			Camera.main.shake(3, 0.4f);
+			if (hitChar instanceof Props.Crystal) {
+				hitChar.die(this);
+				cracked = 6;
+				Buff.prolong(this, Paralysis.class, 2f);
+				GLog.p("O cristal se partiu e a armadura do Rei rachou!");
+			} else if (hitChar != null && hitChar.alignment != alignment) {
+				ArrayList<Integer> c = new ArrayList<>();
+				c.add(hitChar.pos);
+				hit(c, 1.8f, false);
+				if (hitChar.isAlive()) Buff.prolong(hitChar, Paralysis.class, 1f);
+			} else {
+				Buff.prolong(this, Paralysis.class, 1f);
+			}
+		}
+		@Override public void storeInBundle(Bundle b) { super.storeInBundle(b); b.put("cracked", cracked); }
+		@Override public void restoreFromBundle(Bundle b) { super.restoreFromBundle(b); cracked = b.getInt("cracked"); }
+	}
+
+	public static class FurnaceDemon extends BossMob {
+		{ spriteClass = BossSprites.FurnaceDemon.class; properties.add(Property.FIERY); properties.add(Property.DEMONIC); }
+		@Override public String name() { return "Demônio da Fornalha"; }
+		@Override public String description() { return "Cada fornalha acesa o cura e o deixa mais forte."; }
+		@Override public String hint() { return "Abra as válvulas para apagar as fornalhas que alimentam o demônio."; }
+		@Override public String hint2() { return "O chão começa a pegar fogo!"; }
+		int lit() {
+			BossFloor f = floor();
+			int n = 0;
+			if (f != null) for (Props.Prop p : f.props(Props.Furnace.class)) if (p.on) n++;
+			return n;
+		}
+		@Override protected float damageMul() { return 1f + 0.15f * lit(); }
+		@Override protected float takenMul(Object src) { return lit() == 0 ? 1.3f : 1f; }
+		@Override
+		protected boolean special() {
+			int lit = lit();
+			if (lit > 0 && HP < HT) HP = Math.min(HT, HP + lit * (1 + tier));
+			if (lit > 0 && turn % 3 == 0) {
+				for (int c : around(pos, false)) if (Random.Int(4) == 0 && !Dungeon.level.water[c]) GameScene.add(Blob.seed(c, 2, Fire.class));
+			}
+			if (phase2 && turn % 5 == 0 && heroInReach(9)) {
+				ArrayList<Integer> c = new ArrayList<>();
+				for (int s : PathFinder.NEIGHBOURS9) if (Random.Int(2) == 0) c.add(hero() + s);
+				c.add(hero());
+				mark(c, BURST);
+				return true;
+			}
+			return false;
+		}
+		@Override protected void resolve(int type, ArrayList<Integer> cells) { hit(cells, 0.8f, true); }
+	}
+
+	public static class DemonLord extends BossMob {
+		{ spriteClass = BossSprites.DemonLord.class; properties.add(Property.DEMONIC); properties.add(Property.FIERY); }
+		private int risen = 0;
+		@Override public String name() { return "Lorde Demônio"; }
+		@Override public String description() { return "Os portais o protegem. Feche todos para poder feri-lo."; }
+		@Override public String hint() { return "O Lorde Demônio é imune enquanto houver portais: toque neles para fechá-los."; }
+		@Override public String hint2() { return "A lava começa a subir!"; }
+		boolean shielded() {
+			BossFloor f = floor();
+			return f != null && !f.props(Props.Portal.class).isEmpty();
+		}
+		@Override protected float takenMul(Object src) { return shielded() ? 0f : 1f; }
+		@Override
+		protected boolean special() {
+			BossFloor f = floor();
+			if (f != null && turn % 6 == 0) {
+				ArrayList<Props.Prop> ps = f.props(Props.Portal.class);
+				if (!ps.isEmpty()) {
+					int c = freeNear(Random.element(ps).pos);
+					if (c >= 0) {
+						Wraith w = new Wraith();
+						w.adjustStats(Dungeon.scalingDepth());
+						w.pos = c;
+						w.state = w.HUNTING;
+						GameScene.add(w, 1f);
+						CellEmitter.get(c).burst(ShadowParticle.UP, 8);
+					}
+				}
+			}
+			if (phase2 && f != null && turn % 8 == 0 && risen < 2) {
+				risen++;
+				f.raiseLava();
+				return true;
+			}
+			return false;
+		}
+		@Override public void storeInBundle(Bundle b) { super.storeInBundle(b); b.put("risen", risen); }
+		@Override public void restoreFromBundle(Bundle b) { super.restoreFromBundle(b); risen = b.getInt("risen"); }
+	}
+
+	public static class FireElemental extends BossMob {
+		{ spriteClass = BossSprites.FireElemental.class; properties.add(Property.FIERY); }
+		public boolean shard = false;
+		private boolean split = false;
+		private int mergeIn = 0;
+		@Override public String name() { return shard ? "Fragmento de Fogo" : "Elemental de Fogo"; }
+		@Override public String description() { return "Se divide em quatro. Se algum sobreviver, eles voltam a se juntar."; }
+		@Override public String hint() { return "Na metade da vida ele se divide em 4: mate todos antes que se juntem."; }
+		@Override public String hint2() { return "O Elemental se dividiu! Mate os fragmentos rápido."; }
+		@Override public CharSprite sprite() {
+			if (shard) spriteClass = BossSprites.SmallElemental.class;
+			return super.sprite();
+		}
+		@Override
+		protected void onPhase2() {
+			if (shard || split) return;
+			split = true;
+			mergeIn = 14;
+			int part = Math.max(1, HP / 4);
+			HP = part;
+			for (int i = 0; i < 3; i++) {
+				FireElemental s = new FireElemental();
+				s.setup(tier, Math.max(1, HT / 4));
+				s.HP = part;
+				s.shard = true;
+				s.phase2 = true;
+				summon(s, pos);
+			}
+		}
+		@Override
+		protected boolean special() {
+			if (split && !shard && mergeIn > 0 && --mergeIn == 0) {
+				int total = HP;
+				for (Mob m : Dungeon.level.mobs.toArray(new Mob[0])) {
+					if (m instanceof FireElemental && ((FireElemental) m).shard && m.isAlive()) {
+						total += m.HP;
+						m.destroy();
+						if (m.sprite != null) m.sprite.killAndErase();
+					}
+				}
+				if (total > HP) {
+					HP = Math.min(HT, Math.round(total * 1.2f));
+					GLog.n("Os fragmentos se juntaram de novo!");
+					CellEmitter.get(pos).burst(FlameParticle.FACTORY, 20);
+					split = false;
+					phase2 = HP <= HT / 2;
+				}
+				return true;
+			}
+			if (turn % 4 == 0 && Dungeon.level.distance(pos, hero()) <= 2) {
+				mark(around(pos, false), BURST);
+				return true;
+			}
+			return false;
+		}
+		@Override protected void resolve(int type, ArrayList<Integer> cells) { hit(cells, 0.9f, true); }
+		@Override
+		public void die(Object cause) {
+			//o principal morto antes dos fragmentos: um fragmento assume o lugar dele
+			super.die(cause);
+		}
+		@Override public void storeInBundle(Bundle b) { super.storeInBundle(b); b.put("shard", shard); b.put("split", split); b.put("mergeIn", mergeIn); }
+		@Override public void restoreFromBundle(Bundle b) { super.restoreFromBundle(b); shard = b.getBoolean("shard"); split = b.getBoolean("split"); mergeIn = b.getInt("mergeIn"); }
+	}
+
+	public static class TrollKnight extends BossMob {
+		{ spriteClass = BossSprites.TrollKnight.class; }
+		private int grown = 0;
+		@Override public String name() { return "Cavaleiro Troll"; }
+		@Override public String description() { return "Regenera muito rápido, a não ser que esteja queimando."; }
+		@Override public String hint() { return "Atraia o Cavaleiro Troll para as fogueiras: queimando, ele não se cura."; }
+		@Override public String hint2() { return "O fogo se espalha pela sala!"; }
+		@Override
+		protected boolean special() {
+			if (buff(Burning.class) == null && HP < HT) {
+				HP = Math.min(HT, HP + Math.max(1, HT * 3 / 100));
+				if (sprite != null && turn % 2 == 0) sprite.emitter().burst(Speck.factory(Speck.HEALING), 1);
+			}
+			BossFloor f = floor();
+			if (phase2 && f != null && turn % 7 == 0 && grown < 3) {
+				grown++;
+				int c = randomFloor(2);
+				if (c >= 0) f.addFirePit(c);
+			}
+			return false;
+		}
+		@Override public void storeInBundle(Bundle b) { super.storeInBundle(b); b.put("grown", grown); }
+		@Override public void restoreFromBundle(Bundle b) { super.restoreFromBundle(b); grown = b.getInt("grown"); }
+	}
+
+	public static class FireWitch extends BossMob {
+		{ spriteClass = BossSprites.FireWitch.class; properties.add(Property.FIERY); }
+		@Override public String name() { return "Bruxa do Fogo"; }
+		@Override public String description() { return "Atira bolas de fogo e salta entre os círculos mágicos."; }
+		@Override public String hint() { return "Toque nos círculos mágicos para apagá-los: sem eles a Bruxa não foge."; }
+		@Override public String hint2() { return "As bolas de fogo agora explodem!"; }
+		@Override
+		protected boolean special() {
+			BossFloor f = floor();
+			if (f != null && turn % 4 == 0) {
+				ArrayList<Props.Prop> cs = f.props(Props.Circle.class);
+				if (!cs.isEmpty()) {
+					int c = freeNear(Random.element(cs).pos);
+					if (c >= 0 && c != pos) { blink(c); return true; }
+				}
+			}
+			int d = Dungeon.level.distance(pos, hero());
+			if (d >= 2 && d <= 7 && sees(hero()) && turn % 2 == 0) {
+				Sample.INSTANCE.play(Assets.Sounds.BURNING);
+				ArrayList<Integer> c = new ArrayList<>();
+				c.add(hero());
+				if (phase2) c = around(hero(), true);
+				CellEmitter.get(hero()).burst(FlameParticle.FACTORY, 10);
+				hit(c, 0.9f, phase2);
+				if (!phase2 && Random.Int(3) == 0) Buff.affect(Dungeon.hero, Burning.class).reignite(Dungeon.hero);
+				return true;
+			}
+			return false;
+		}
+	}
+
+	// ================= MISSÕES =================
+
+	public static class RatBeast extends BossMob {
+		{ spriteClass = BossSprites.RatBeast.class; }
+		private int hiddenTurns = 0, eating = 0, fled = 0;
+		@Override public String name() { return "Fera Ratazana"; }
+		@Override public String description() { return "Foge para as tocas quando se machuca. A comida a distrai."; }
+		@Override public String hint() { return "Jogue a isca no chão: enquanto come, a Fera não foge para as tocas."; }
+		@Override public String hint2() { return "A Fera chama a ninhada!"; }
+		@Override protected float takenMul(Object src) { return hiddenTurns > 0 ? 0f : eating > 0 ? 1.5f : 1f; }
+		@Override
+		public void damage(int dmg, Object src) {
+			super.damage(dmg, src);
+			int stage = HP * 4 / Math.max(1, HT);
+			if (isAlive() && eating == 0 && hiddenTurns == 0 && 3 - stage > fled) {
+				fled = 3 - stage;
+				hideInBurrow();
+			}
+		}
+		void hideInBurrow() {
+			BossFloor f = floor();
+			if (f == null || f.burrows.isEmpty()) return;
+			int c = Random.element(f.burrows);
+			if (Actor.findChar(c) != null) return;
+			blink(c);
+			hiddenTurns = 5;
+			invisible++;
+			if (sprite != null) sprite.visible = false;
+			GLog.w("A Fera fugiu para uma toca!");
+		}
+		@Override
+		protected boolean special() {
+			if (hiddenTurns > 0) {
+				HP = Math.min(HT, HP + HT / 50);
+				if (--hiddenTurns == 0) {
+					invisible = Math.max(0, invisible - 1);
+					BossFloor f = floor();
+					if (f != null && !f.burrows.isEmpty()) {
+						int c = Random.element(f.burrows);
+						if (Actor.findChar(c) == null) blink(c);
+					}
+					if (sprite != null) sprite.visible = true;
+					GLog.w("A Fera saiu de outra toca!");
+				}
+				return true;
+			}
+			if (eating > 0) {
+				eating--;
+				if (sprite != null) sprite.showStatus(CharSprite.POSITIVE, "comendo");
+				return true;
+			}
+			Heap bait = null;
+			for (Heap h : Dungeon.level.heaps.valueList()) if (h.peek() instanceof ArenaStuff.Bait) bait = h;
+			if (bait != null) {
+				if (Dungeon.level.distance(pos, bait.pos) <= 1) {
+					bait.pickUp();
+					if (bait.isEmpty()) bait.destroy();
+					eating = 4;
+					GLog.p("A Fera está comendo a isca! Ataque agora.");
+					return true;
+				}
+				return getCloser(bait.pos) ? spendAndTrue() : false;
+			}
+			if (phase2 && turn % 7 == 0) {
+				for (int i = 0; i < 2; i++) summon(new Rat(), pos);
+				return true;
+			}
+			return false;
+		}
+		private boolean spendAndTrue() { return true; }
+		@Override public void storeInBundle(Bundle b) { super.storeInBundle(b); b.put("hiddenTurns", hiddenTurns); b.put("eating", eating); b.put("fled", fled); }
+		@Override public void restoreFromBundle(Bundle b) { super.restoreFromBundle(b); hiddenTurns = b.getInt("hiddenTurns"); eating = b.getInt("eating"); fled = b.getInt("fled"); if (hiddenTurns > 0) invisible = 1; }
+	}
+
+	public static class Lich extends BossMob {
+		{ spriteClass = BossSprites.Lich.class; properties.add(Property.UNDEAD); }
+		private int lives = 0;
+		@Override public String name() { return "Lich"; }
+		@Override public String description() { return "Enquanto a urna existir, ele volta da morte."; }
+		@Override public String hint() { return "Ache a urna entre os túmulos e quebre-a, senão o Lich sempre volta."; }
+		@Override public String hint2() { return "Os túmulos se abrem!"; }
+		@Override
+		protected boolean special() {
+			if (turn % 5 == 0) {
+				int c = randomFloor(3);
+				if (c >= 0) { blink(c); return true; }
+			}
+			if (turn % 6 == 0) {
+				summon(new Skeleton(), pos);
+				return true;
+			}
+			int d = Dungeon.level.distance(pos, hero());
+			if (d >= 2 && d <= 6 && sees(hero()) && turn % 2 == 0) {
+				CellEmitter.get(hero()).burst(ShadowParticle.CURSE, 8);
+				ArrayList<Integer> c = new ArrayList<>();
+				c.add(hero());
+				hit(c, 0.8f, false);
+				return true;
+			}
+			return false;
+		}
+		@Override
+		protected void onPhase2() {
+			for (int i = 0; i < 2; i++) summon(new Skeleton(), pos);
+		}
+		@Override
+		public void die(Object cause) {
+			BossFloor f = floor();
+			if (f != null && !f.props(Props.Urn.class).isEmpty() && lives < 6) {
+				lives++;
+				HP = HT / 2;
+				Props.Prop urn = f.props(Props.Urn.class).get(0);
+				int c = freeNear(urn.pos);
+				if (c >= 0) blink(c);
+				if (sprite != null) sprite.emitter().burst(ShadowParticle.UP, 15);
+				GLog.n("O Lich se ergue de novo! Quebre a urna.");
+				return;
+			}
+			super.die(cause);
+		}
+		@Override public void storeInBundle(Bundle b) { super.storeInBundle(b); b.put("lives", lives); }
+		@Override public void restoreFromBundle(Bundle b) { super.restoreFromBundle(b); lives = b.getInt("lives"); }
+	}
+
+	public static class BedrockGolem extends BossMob {
+		{ spriteClass = BossSprites.BedrockGolem.class; properties.add(Property.INORGANIC); baseSpeed = 0.75f; }
+		private int cracked = 0;
+		@Override public String name() { return "Golem de Rocha Negra"; }
+		@Override public String description() { return "Nenhuma arma o arranha... a não ser que o teto caia sobre ele."; }
+		@Override public String hint() { return "Leve o Golem para baixo do teto rachado: as pedras quebram a casca dele."; }
+		@Override public String hint2() { return "O teto racha em novos lugares!"; }
+		@Override protected float takenMul(Object src) { return cracked > 0 ? 1.4f : 0f; }
+		@Override
+		protected boolean special() {
+			if (cracked > 0 && --cracked == 0) GLog.w("A casca do Golem endureceu de novo.");
+			BossFloor f = floor();
+			if (f != null && f.cracks.contains(pos)) {
+				mark(around(pos, true), CEILING);
+				GLog.w("O teto treme sobre o Golem!");
+				return false;
+			}
+			if (phase2 && f != null && f.cracks.isEmpty()) {
+				for (int i = 0; i < 3; i++) { int c = randomFloor(2); if (c >= 0) f.addCrack(c); }
+			}
+			return false;
+		}
+		@Override
+		protected void resolve(int type, ArrayList<Integer> cells) {
+			BossFloor f = floor();
+			Sample.INSTANCE.play(Assets.Sounds.ROCKS);
+			for (int c : cells) CellEmitter.get(c).start(Speck.factory(Speck.ROCK), 0.07f, 6);
+			hit(cells, 1f, false);
+			int center = cells.get(0);
+			if (cells.contains(pos)) {
+				cracked = 8;
+				if (sprite != null) sprite.showStatus(CharSprite.POSITIVE, "rachou!");
+				GLog.p("As pedras racharam a casca do Golem! Ataque agora.");
+			}
+			if (f != null) for (int c : cells) f.removeCrack(c);
+		}
+		@Override public void storeInBundle(Bundle b) { super.storeInBundle(b); b.put("cracked", cracked); }
+		@Override public void restoreFromBundle(Bundle b) { super.restoreFromBundle(b); cracked = b.getInt("cracked"); }
+	}
+
+	public static class DwarfGeneral extends BossMob {
+		{ spriteClass = BossSprites.DwarfGeneral.class; }
+		@Override public String name() { return "General Anão"; }
+		@Override public String description() { return "Os soldados lutam pelo estandarte. Sem ele, fogem."; }
+		@Override public String hint() { return "Derrube o estandarte: os soldados fogem e o General fica exposto."; }
+		@Override public String hint2() { return "O General chama reforços!"; }
+		boolean banner() {
+			BossFloor f = floor();
+			return f != null && !f.props(Props.Banner.class).isEmpty();
+		}
+		@Override protected float takenMul(Object src) { return banner() ? 0.3f : 1.2f; }
+		@Override
+		protected boolean special() {
+			if (phase2 && banner() && turn % 8 == 0) {
+				for (int i = 0; i < 2; i++) summon(ArenaStuff.soldier(), pos);
+				return true;
+			}
+			return false;
+		}
+	}
+
+	public static class DreadKnight extends BossMob {
+		{ spriteClass = BossSprites.DreadKnight.class; immunities.add(Burning.class); }
+		private int stance = 0, open = 0;
+		@Override public String name() { return "Cavaleiro Sombrio"; }
+		@Override public String description() { return "Contra-ataca quem golpeia na hora errada."; }
+		@Override public String hint() { return "Não ataque quando ele estiver em postura. Desvie do golpe marcado e revide."; }
+		@Override public String hint2() { return "A lava fecha as laterais!"; }
+		@Override protected float takenMul(Object src) { return open > 0 ? 2f : 1f; }
+		@Override
+		public void damage(int dmg, Object src) {
+			if (stance > 0 && src instanceof Char && src != this) {
+				if (sprite != null) sprite.showStatus(CharSprite.NEGATIVE, "contra-ataque!");
+				Char a = (Char) src;
+				a.damage(Math.round(damageRoll() * 1.5f), new Hit());
+				if (a == Dungeon.hero && !a.isAlive()) Dungeon.fail(getClass());
+				return;
+			}
+			super.damage(dmg, src);
+		}
+		@Override
+		protected boolean special() {
+			if (open > 0) {
+				open--;
+				if (sprite != null) sprite.showStatus(CharSprite.POSITIVE, "aberto");
+				return false;
+			}
+			if (stance > 0) {
+				stance = 0;
+				ArrayList<Integer> c = new ArrayList<>();
+				c.add(hero());
+				for (int s : PathFinder.NEIGHBOURS4) c.add(hero() + s);
+				mark(c, HEAVY);
+				GLog.w("O Cavaleiro ergue a espada para um golpe pesado!");
+				return true;
+			}
+			if (turn % (phase2 ? 3 : 5) == 0 && Dungeon.level.distance(pos, hero()) <= 3) {
+				stance = 1;
+				if (sprite != null) sprite.showStatus(CharSprite.NEUTRAL, "POSTURA");
+				GLog.w("O Cavaleiro Sombrio assume postura de defesa: não ataque agora!");
+				return true;
+			}
+			return false;
+		}
+		@Override
+		protected void resolve(int type, ArrayList<Integer> cells) {
+			Sample.INSTANCE.play(Assets.Sounds.HIT_STRONG);
+			hit(cells, 2f, false);
+			open = 2;
+		}
+		@Override
+		protected void onPhase2() {
+			BossFloor f = floor();
+			if (f != null) f.raiseLava();
+		}
+		@Override public void storeInBundle(Bundle b) { super.storeInBundle(b); b.put("stance", stance); b.put("open", open); }
+		@Override public void restoreFromBundle(Bundle b) { super.restoreFromBundle(b); stance = b.getInt("stance"); open = b.getInt("open"); }
+	}
+
+	/** soldado comum, que foge quando o estandarte cai */
+	static void scareSoldiers() {
+		for (Mob m : Dungeon.level.mobs.toArray(new Mob[0])) {
+			if (m instanceof BossMob || m instanceof Props.Prop || m.alignment != Char.Alignment.ENEMY) continue;
+			Buff.affect(m, Terror.class, 20f);
+		}
+	}
+}
