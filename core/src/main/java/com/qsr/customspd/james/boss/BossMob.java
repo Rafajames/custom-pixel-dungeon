@@ -107,6 +107,9 @@ public abstract class BossMob extends Mob {
 		return super.act();
 	}
 
+	/** usado pelo teste automático */
+	public boolean testAct() { return act(); }
+
 	/** golpe especial do turno; true se gastou o turno */
 	protected boolean special() { return false; }
 

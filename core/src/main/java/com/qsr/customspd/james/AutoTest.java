@@ -300,6 +300,53 @@ public class AutoTest {
 				if (boss != null) for (int t = 0; t < 30 && f.state != com.qsr.customspd.levels.BossFloor.WON; t++) boss.die(Dungeon.hero);
 				boolean won = f.state == com.qsr.customspd.levels.BossFloor.WON && f.getTransition(null) != null;
 				log((fight && won ? "OK" : "FALHA") + " luta de chefe " + f.kind + " luta=" + fight + " venceu=" + won);
+				//cada arena: troca o mapa, o chefe age, entra na fase 2 e cai
+				for (String k : com.qsr.customspd.james.boss.Bosses.DEFS.keySet()) {
+					String step = "mapa";
+					try {
+						f.kind = k;
+						f.state = com.qsr.customspd.levels.BossFloor.APPROACH;
+						f.enterArena(false);
+						com.qsr.customspd.james.boss.BossMob b = null;
+						for (Mob m : f.mobs) if (m instanceof com.qsr.customspd.james.boss.BossMob) b = (com.qsr.customspd.james.boss.BossMob) m;
+						int props = 0;
+						for (Mob m : f.mobs) if (m instanceof com.qsr.customspd.james.boss.Props.Prop) props++;
+						step = "acoes";
+						for (int t = 0; b != null && t < 60 && b.isAlive(); t++) {
+							Dungeon.hero.HP = Dungeon.hero.HT;
+							if (t == 20) b.damage(b.HT / 2 + 1, new com.qsr.customspd.james.boss.BossMob.Hit());
+							if (t == 30) {
+								for (int s : com.watabou.utils.PathFinder.NEIGHBOURS8) {
+									int c = Dungeon.hero.pos + s;
+									if (f.passable[c] && com.qsr.customspd.actors.Actor.findChar(c) == null) { b.pos = c; if (b.sprite != null) b.sprite.place(c); break; }
+								}
+							}
+							b.testAct();
+						}
+						step = "props";
+						for (Mob m : f.mobs.toArray(new Mob[0])) if (m instanceof com.qsr.customspd.james.boss.Props.Prop) m.interact(Dungeon.hero);
+						step = "morte";
+						for (int t = 0; t < 10 && f.state != com.qsr.customspd.levels.BossFloor.WON; t++) {
+							for (Mob m : f.mobs.toArray(new Mob[0])) if (m instanceof com.qsr.customspd.james.boss.BossMob && m.isAlive()) m.die(Dungeon.hero);
+							for (Mob m : f.mobs.toArray(new Mob[0])) if (m instanceof com.qsr.customspd.james.boss.Props.Urn) m.die(Dungeon.hero);
+						}
+						Dungeon.hero.HP = Dungeon.hero.HT;
+						boolean ok = b != null && f.state == com.qsr.customspd.levels.BossFloor.WON;
+						log((ok ? "OK" : "FALHA") + " arena " + k + " objetos=" + props + " venceu=" + ok);
+					} catch (Throwable e) {
+						StringBuilder t = new StringBuilder("FALHA arena " + k + " (" + step + "): " + e);
+						for (int i = 0; i < Math.min(5, e.getStackTrace().length); i++) t.append(" | ").append(e.getStackTrace()[i]);
+						log(t.toString());
+					}
+				}
+				try {
+					f.kind = "troll";
+					f.state = com.qsr.customspd.levels.BossFloor.APPROACH;
+					f.enterArena(true);
+					log((f.state == com.qsr.customspd.levels.BossFloor.WON ? "OK" : "FALHA") + " pedagio do troll");
+				} catch (Throwable e) {
+					log("FALHA pedagio do troll: " + e);
+				}
 			} else {
 				log("OK luta de chefe (último andar não é de chefe: " + Dungeon.levelName + ")");
 			}
