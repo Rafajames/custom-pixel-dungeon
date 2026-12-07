@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import java.util.ArrayList;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Actor;
 import com.qsr.customspd.actors.Char;
@@ -79,15 +80,25 @@ public abstract class Villager extends NPC {
 	}
 
 	private void talk(final Hero hero) {
-		//o Ferreiro também forja a raridade das armas exclusivas
-		if (this instanceof Smith && Forge.hasAny(hero)) {
-			GameScene.show(new WndOptions(label(), "O que precisa?", "Missão", "Forja de raridade", "Nada") {
-				@Override protected void onSelect(int index) {
-					if (index == 0) questTalk(hero);
-					else if (index == 1) Forge.open(hero);
-				}
-			});
-			return;
+		//o Ferreiro tem a missão do martelo e a forja de raridade, além da missão comum
+		if (this instanceof Smith) {
+			final ArrayList<String> options = new ArrayList<>();
+			if (!HammerQuest.done(hero)) options.add("Martelo roubado");
+			options.add("Missão");
+			if (Forge.hasAny(hero)) options.add("Forja de raridade");
+			options.add("Nada");
+			if (options.size() > 2) {
+				GameScene.show(new WndOptions(label(), "O que precisa?", options.toArray(new String[0])) {
+					@Override protected void onSelect(int index) {
+						if (index < 0) return;
+						String o = options.get(index);
+						if (o.equals("Martelo roubado")) HammerQuest.talk(hero);
+						else if (o.equals("Missão")) questTalk(hero);
+						else if (o.equals("Forja de raridade")) Forge.open(hero);
+					}
+				});
+				return;
+			}
 		}
 		questTalk(hero);
 	}

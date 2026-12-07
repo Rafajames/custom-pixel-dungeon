@@ -161,6 +161,10 @@ public abstract class RegularLevel extends Level {
 			initRooms.add(SecretRoom.createRoom());
 		}
 
+		if (com.qsr.customspd.james.HammerQuest.FLOOR.equals(Dungeon.levelName)) {
+			initRooms.add(new com.qsr.customspd.james.HammerQuest.Hideout());
+		}
+
 		if (Dungeon.levelName.equals(Dungeon.blacksmithLevel)) {
 			Blacksmith.Quest.spawn(initRooms);
 		}

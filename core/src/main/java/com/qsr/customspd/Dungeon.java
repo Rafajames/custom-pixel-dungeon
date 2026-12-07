@@ -491,6 +491,7 @@ public class Dungeon {
 		com.qsr.customspd.james.Portal.remember();
 		com.qsr.customspd.james.Portal.ensure(level, pos);
 		com.qsr.customspd.james.boss.Bosses.onArrive(level);
+		com.qsr.customspd.james.HammerQuest.onArrive();
 
 		Actor.init();
 

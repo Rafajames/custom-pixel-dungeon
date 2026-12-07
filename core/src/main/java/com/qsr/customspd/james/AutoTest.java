@@ -241,6 +241,11 @@ public class AutoTest {
 			log((people == 13 && temple ? "OK" : "FALHA") + " aldeia moradores=" + people + " templo=" + temple);
 			log((portal ? "OK" : "FALHA") + " portal da aldeia");
 		}
+		if (HammerQuest.FLOOR.equals(name)) {
+			boolean thief = false;
+			for (Mob m : Dungeon.level.mobs) thief |= m instanceof HammerQuest.Thief;
+			log((thief ? "OK" : "FALHA") + " sala secreta do gnoll");
+		}
 		log("OK andar " + name + " " + Dungeon.level.getClass().getSimpleName()
 				+ " inimigos=" + Dungeon.level.mobs.size() + mobs);
 		if (index == floors.size() - 1) {
@@ -666,6 +671,10 @@ public class AutoTest {
 				Villager.complete(hero, s, q);
 			}
 			log((ok && !Villager.ready(hero, s, 2) ? "OK" : "FALHA") + " missoes");
+			new HammerQuest.Hammer().collect();
+			HammerQuest.reward(hero, 2);
+			log((HammerQuest.done(hero) && hero.belongings.getItem(HammerQuest.Hammer.class) == null
+					&& hero.belongings.getItem(com.qsr.customspd.items.wands.WandOfFrost.class) != null ? "OK" : "FALHA") + " missao do martelo");
 		} catch (Throwable e) {
 			log("FALHA missoes: " + e);
 		}
