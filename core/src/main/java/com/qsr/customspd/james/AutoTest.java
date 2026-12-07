@@ -142,7 +142,7 @@ public class AutoTest {
 				boolean merchant = false;
 				for (int i = 0; i < floors.size(); i++) {
 					String f = floors.get(i);
-					boolean pick = i % 8 == 0 || f.equals("Town") || f.equals("6") || f.equals("11") || f.equals("16") || f.equals("21");
+					boolean pick = i % 8 == 0 || f.equals("Town") || f.equals(HammerQuest.FLOOR) || f.equals("6") || f.equals("11") || f.equals("16") || f.equals("21");
 					if (!merchant && Merchant.here(f)) { pick = true; merchant = true; }
 					if (pick) quick.add(f);
 				}
