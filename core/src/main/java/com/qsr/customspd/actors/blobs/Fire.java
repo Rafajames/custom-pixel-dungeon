@@ -46,6 +46,8 @@ public class Fire extends Blob {
 
 		boolean observe = false;
 
+		com.qsr.customspd.james.GasBlast.check();
+
 		for (int i = area.left-1; i <= area.right; i++) {
 			for (int j = area.top-1; j <= area.bottom; j++) {
 				cell = i + j*Dungeon.level.width();

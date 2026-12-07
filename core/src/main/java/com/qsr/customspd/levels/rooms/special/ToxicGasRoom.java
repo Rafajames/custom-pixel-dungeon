@@ -114,9 +114,26 @@ public class ToxicGasRoom extends SpecialRoom {
 
 	public static class ToxicGasSeed extends Blob {
 
+		/** turnos sem soltar gás depois de uma explosão */
+		public int pause;
+
+		@Override
+		public void storeInBundle(com.watabou.utils.Bundle bundle) {
+			super.storeInBundle(bundle);
+			bundle.put("pause", pause);
+		}
+
+		@Override
+		public void restoreFromBundle(com.watabou.utils.Bundle bundle) {
+			super.restoreFromBundle(bundle);
+			pause = bundle.getInt("pause");
+		}
+
 		@Override
 		protected void evolve() {
 			int cell;
+			boolean paused = pause > 0;
+			if (paused) pause--;
 			ToxicGas gas = (ToxicGas) Dungeon.level.blobs.get(ToxicGas.class);
 			for (int i=area.top-1; i <= area.bottom; i++) {
 				for (int j = area.left-1; j <= area.right; j++) {
@@ -129,6 +146,8 @@ public class ToxicGasRoom extends SpecialRoom {
 
 						off[cell] = cur[cell];
 						volume += off[cell];
+
+						if (paused) continue;
 
 						if (gas == null || gas.volume == 0){
 							GameScene.add(Blob.seed(cell, off[cell], ToxicGas.class));

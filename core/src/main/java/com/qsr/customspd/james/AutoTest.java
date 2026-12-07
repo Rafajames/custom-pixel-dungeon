@@ -761,9 +761,33 @@ public class AutoTest {
 			new Ambient().update();
 			log((ok ? "OK" : "FALHA") + " efeitos varinhas=" + made);
 			log((com.qsr.customspd.items.wands.WandOfFrost.selfTest(hero) ? "OK" : "FALHA") + " varinha de gelo congela");
+			log((gas(hero) ? "OK" : "FALHA") + " gas explode");
 		} catch (Throwable e) {
 			log("FALHA efeitos: " + e);
 		}
+	}
+
+	/** fogo no gás: a nuvem some e quem está nela leva dano */
+	private static boolean gas(Hero hero) {
+		for (int n : com.watabou.utils.PathFinder.NEIGHBOURS8) {
+			int cell = hero.pos + n;
+			if (!Dungeon.level.passable[cell] || com.qsr.customspd.actors.Actor.findChar(cell) != null
+					|| com.qsr.customspd.actors.blobs.Blob.volumeAt(cell, com.qsr.customspd.actors.blobs.ToxicGas.class) > 0) continue;
+			com.qsr.customspd.actors.mobs.Rat rat = new com.qsr.customspd.actors.mobs.Rat();
+			rat.pos = cell;
+			rat.HP = rat.HT = 500;
+			com.qsr.customspd.scenes.GameScene.add(rat);
+			com.qsr.customspd.scenes.GameScene.add(com.qsr.customspd.actors.blobs.Blob.seed(cell, 20, com.qsr.customspd.actors.blobs.ToxicGas.class));
+			com.qsr.customspd.scenes.GameScene.add(com.qsr.customspd.actors.blobs.Blob.seed(cell, 2, com.qsr.customspd.actors.blobs.Fire.class));
+			GasBlast.check();
+			boolean ok = com.qsr.customspd.actors.blobs.Blob.volumeAt(cell, com.qsr.customspd.actors.blobs.ToxicGas.class) == 0 && rat.HP < 500;
+			com.qsr.customspd.actors.blobs.Blob fire = Dungeon.level.blobs.get(com.qsr.customspd.actors.blobs.Fire.class);
+			fire.clear(cell);
+			rat.destroy();
+			rat.sprite.killAndErase();
+			return ok;
+		}
+		return false;
 	}
 
 	private static void seis() {

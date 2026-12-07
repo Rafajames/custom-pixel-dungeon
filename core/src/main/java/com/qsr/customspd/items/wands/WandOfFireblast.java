@@ -108,6 +108,8 @@ public class WandOfFireblast extends DamageWand {
 			}
 		}
 
+		com.qsr.customspd.james.GasBlast.check(); //explode o gás na hora
+
 		for ( Char ch : affectedChars ){
 			wandProc(ch, chargesPerCast());
 			//o alvo da bola leva o dano cheio; os outros no cone, metade

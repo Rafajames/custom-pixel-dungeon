@@ -1,0 +1,133 @@
+package com.qsr.customspd.james;
+
+import com.qsr.customspd.Assets;
+import com.qsr.customspd.Dungeon;
+import com.qsr.customspd.actors.Actor;
+import com.qsr.customspd.actors.Char;
+import com.qsr.customspd.actors.blobs.Blob;
+import com.qsr.customspd.actors.blobs.ConfusionGas;
+import com.qsr.customspd.actors.blobs.CorrosiveGas;
+import com.qsr.customspd.actors.blobs.Fire;
+import com.qsr.customspd.actors.blobs.ParalyticGas;
+import com.qsr.customspd.actors.blobs.StenchGas;
+import com.qsr.customspd.actors.blobs.ToxicGas;
+import com.qsr.customspd.effects.CellEmitter;
+import com.qsr.customspd.effects.particles.BlastParticle;
+import com.qsr.customspd.effects.particles.SmokeParticle;
+import com.qsr.customspd.items.bombs.Bomb;
+import com.qsr.customspd.levels.rooms.special.ToxicGasRoom;
+import com.qsr.customspd.utils.GLog;
+import com.watabou.noosa.Camera;
+import com.watabou.noosa.audio.Sample;
+import com.watabou.utils.PathFinder;
+import com.watabou.utils.Random;
+
+import java.util.ArrayList;
+
+/** fogo encostando no gás: a nuvem inteira explode */
+public class GasBlast {
+
+	private static final Class<?>[] GASES = {
+			ToxicGas.class, ParalyticGas.class, ConfusionGas.class, StenchGas.class, CorrosiveGas.class };
+
+	private static final int ROOM_PAUSE = 10, CRACK_PAUSE = 36;
+
+	@SuppressWarnings("unchecked")
+	private static boolean gasAt(int cell){
+		for (Class<?> g : GASES) if (Blob.volumeAt(cell, (Class<? extends Blob>)g) > 0) return true;
+		return false;
+	}
+
+	public static void check(){
+		Blob fire = Dungeon.level.blobs.get(Fire.class);
+		if (fire == null || fire.volume == 0) return;
+		boolean[] seen = new boolean[Dungeon.level.length()];
+		ArrayList<Integer> cloud = new ArrayList<>();
+		for (int cell = 0; cell < seen.length; cell++) {
+			if (fire.cur[cell] > 0 && gasAt(cell)) {
+				seen[cell] = true;
+				cloud.add(cell);
+			}
+		}
+		if (cloud.isEmpty()) return;
+		//o fogo corre por toda a nuvem ligada
+		for (int i = 0; i < cloud.size(); i++) {
+			for (int n : PathFinder.NEIGHBOURS8) {
+				int c = cloud.get(i) + n;
+				if (c >= 0 && c < seen.length && !seen[c] && gasAt(c)) {
+					seen[c] = true;
+					cloud.add(c);
+				}
+			}
+		}
+		explode(cloud);
+	}
+
+	@SuppressWarnings("unchecked")
+	private static void explode(ArrayList<Integer> cloud){
+		for (int cell : cloud) {
+			for (Class<?> g : GASES) {
+				Blob gas = Dungeon.level.blobs.get((Class<? extends Blob>)g);
+				if (gas != null && gas.volume > 0) gas.clear(cell);
+			}
+		}
+		pauseSources(cloud);
+
+		Sample.INSTANCE.play(Assets.Sounds.BLAST);
+		boolean seen = false;
+		int sparks = Math.max(6, Math.min(30, 150 / cloud.size()));
+		for (int cell : cloud) {
+			if (!Dungeon.level.heroFOV[cell]) continue;
+			seen = true;
+			CellEmitter.center(cell).burst(BlastParticle.FACTORY, sparks);
+			CellEmitter.get(cell).burst(SmokeParticle.FACTORY, 4);
+		}
+		if (seen) Camera.main.shake(4, 0.6f);
+
+		//dano de bomba em quem estiver na nuvem; itens no chão não são destruídos
+		for (int cell : cloud) {
+			Char ch = Actor.findChar(cell);
+			if (ch == null || !ch.isAlive()) continue;
+			int dmg = Random.NormalIntRange(5 + Dungeon.scalingDepth(), 10 + Dungeon.scalingDepth()*2) - ch.drRoll();
+			if (dmg > 0) ch.damage(dmg, new Bomb());
+			if (ch == Dungeon.hero && !ch.isAlive()) {
+				GLog.n("A explosão de gás matou você...");
+				Dungeon.fail(Bomb.class);
+			}
+		}
+	}
+
+	/** o gás das salas volta depois de um tempo; o das rachaduras demora bem mais */
+	private static void pauseSources(ArrayList<Integer> cloud){
+		ToxicGasRoom.ToxicGasSeed room = (ToxicGasRoom.ToxicGasSeed) Dungeon.level.blobs.get(ToxicGasRoom.ToxicGasSeed.class);
+		if (room != null && room.volume > 0) {
+			for (int cell : cloud) {
+				if (near(room, cell, 3)) {
+					room.pause = ROOM_PAUSE;
+					break;
+				}
+			}
+		}
+		Blob cracks = Dungeon.level.blobs.get(Hazards.GasVent.class);
+		if (cracks != null && cracks.volume > 0) {
+			for (int v = 0; v < cracks.cur.length; v++) {
+				if (cracks.cur[v] <= 0) continue;
+				for (int cell : cloud) {
+					if (Dungeon.level.distance(v, cell) <= 2) {
+						//o valor da casa guarda quantos turnos a rachadura fica apagada
+						cracks.volume += CRACK_PAUSE + 1 - cracks.cur[v];
+						cracks.cur[v] = CRACK_PAUSE + 1;
+						break;
+					}
+				}
+			}
+		}
+	}
+
+	private static boolean near(Blob source, int cell, int dist){
+		for (int v = 0; v < source.cur.length; v++) {
+			if (source.cur[v] > 0 && Dungeon.level.distance(v, cell) <= dist) return true;
+		}
+		return false;
+	}
+}

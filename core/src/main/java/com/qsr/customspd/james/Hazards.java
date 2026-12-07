@@ -89,7 +89,16 @@ public class Hazards {
 	public static class GasVent extends Hazard {
 		@Override void tick(ArrayList<Integer> cells) {
 			if (turns % 12 == 11) warn(cells, "Você ouve um chiado de gás...");
-			if (turns % 12 == 0) for (int c : cells) GameScene.add(Blob.seed(c, 25, ToxicGas.class));
+			for (int c : cells) {
+				if (off[c] > 1) {
+					//apagada por uma explosão
+					off[c]--;
+					volume--;
+					if (off[c] == 1) GameScene.add(Blob.seed(c, 25, ToxicGas.class));
+				} else if (turns % 12 == 0) {
+					GameScene.add(Blob.seed(c, 25, ToxicGas.class));
+				}
+			}
 		}
 		@Override public void use(BlobEmitter e) { super.use(e); e.pour(Speck.factory(Speck.TOXIC), 1.5f); }
 		@Override public String tileDesc() { return "Rachadura de gás. Solta gás tóxico de tempos em tempos."; }
