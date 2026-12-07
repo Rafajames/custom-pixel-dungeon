@@ -211,12 +211,16 @@ public class AutoTest {
 			m.interact(Dungeon.hero);
 			log((stock > 0 && onFloor == 0 ? "OK" : "FALHA") + " loja " + name + " itens=" + stock + " chao=" + onFloor);
 		}
-		for (int region = 0; region < 5; region++) {
-			if (!name.equals(MiniBoss.floorOf(region))) continue;
+		if (MiniBoss.bossFloor(name)) {
 			Mob boss = null;
 			for (Mob m : Dungeon.level.mobs) if (m.buff(MiniBoss.class) != null) boss = m;
-			log((boss != null ? "OK" : "FALHA") + " mini-chefe regiao " + region + " andar " + name + (boss != null ? " " + boss.name() + " vida=" + boss.HT : ""));
-			if (boss != null) MiniBoss.loot(boss);
+			boolean ok = boss != null && MiniBoss.blocksExit();
+			if (boss != null) {
+				MiniBoss.loot(boss);
+				Dungeon.level.mobs.remove(boss);
+				ok &= !MiniBoss.blocksExit();
+			}
+			log((ok ? "OK" : "FALHA") + " chefe andar " + Floors.number(name) + (boss != null ? " " + boss.name() + " vida=" + boss.HT : ""));
 		}
 		Class<?> hazard = Hazards.typeFor(name);
 		if (hazard != null) {

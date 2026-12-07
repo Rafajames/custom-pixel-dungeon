@@ -39,6 +39,8 @@ public class Ending {
 		public int bonuses = 0;
 		/** regiões cujo mini-chefe já apareceu */
 		public int miniBosses = 0;
+		/** andares de chefe (5, 10, 15...) onde o chefe já apareceu: bit andar/5 */
+		public int floorBosses = 0;
 		/** missões da aldeia aceitas e concluídas */
 		public int questsTaken = 0, questsDone = 0;
 		/** andar mais fundo já alcançado, para o portal da aldeia */
@@ -55,6 +57,7 @@ public class Ending {
 			b.put("timeline", timeline);
 			b.put("bonuses", bonuses);
 			b.put("miniBosses", miniBosses);
+			b.put("floorBosses", floorBosses);
 			b.put("questsTaken", questsTaken);
 			b.put("questsDone", questsDone);
 			b.put("deepestDepth", deepestDepth);
@@ -69,6 +72,7 @@ public class Ending {
 			timeline = b.getInt("timeline");
 			bonuses = b.getInt("bonuses");
 			miniBosses = b.getInt("miniBosses");
+			floorBosses = b.getInt("floorBosses");
 			questsTaken = b.getInt("questsTaken");
 			questsDone = b.getInt("questsDone");
 			deepestDepth = b.getInt("deepestDepth");

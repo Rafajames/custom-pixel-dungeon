@@ -1223,7 +1223,11 @@ public class Hero extends Char {
 			return false;
 		} else if (transition != null && transition.inside(pos)) {
 
-			if (transition.type == LevelTransition.Type.SURFACE){
+			if (transition.type == LevelTransition.Type.REGULAR_EXIT && com.qsr.customspd.james.MiniBoss.blocksExit()) {
+				GLog.w("Derrote o chefe deste andar para descer.");
+				ready();
+
+			} else if (transition.type == LevelTransition.Type.SURFACE){
 				if (belongings.getItem( Amulet.class ) == null) {
 					Game.runOnRenderThread(new Callback() {
 						@Override
