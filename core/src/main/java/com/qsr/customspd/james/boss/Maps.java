@@ -491,11 +491,43 @@ public class Maps {
 			case "lich":
 				for (int[] r : others) { put(g, r, 'T'); put(g, r, 'T'); }
 				put(g, Random.element(others), 'k');
-				putAny(g, '|', 4);
+				bars(g, 4);
 				break;
 		}
 		walls(g);
 		return rows(g);
+	}
+
+	/** grades que nunca fecham o caminho da entrada até a porta do chefe */
+	private static void bars(char[][] g, int amount) {
+		for (int t = 0; amount > 0 && t < 400; t++) {
+			int y = Random.IntRange(1, g.length - 2), x = Random.IntRange(1, g[0].length - 2);
+			if (g[y][x] != '.') continue;
+			g[y][x] = '|';
+			if (pathToDoor(g)) amount--;
+			else g[y][x] = '.';
+		}
+	}
+
+	private static boolean pathToDoor(char[][] g) {
+		int h = g.length, w = g[0].length;
+		boolean[] seen = new boolean[w * h];
+		ArrayList<Integer> st = new ArrayList<>();
+		for (int y = 0; y < h; y++) for (int x = 0; x < w; x++) if (g[y][x] == 'E') { st.add(x + y * w); seen[x + y * w] = true; }
+		while (!st.isEmpty()) {
+			int p = st.remove(st.size() - 1);
+			if (g[p / w][p % w] == 'B') return true;
+			int[][] d = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+			for (int[] q : d) {
+				int x = p % w + q[0], y = p / w + q[1];
+				if (x < 0 || y < 0 || x >= w || y >= h || seen[x + y * w]) continue;
+				char c = g[y][x];
+				if (c == '#' || c == ' ' || c == '|') continue;
+				seen[x + y * w] = true;
+				st.add(x + y * w);
+			}
+		}
+		return false;
 	}
 
 	/** caverna por autômato celular, só a maior parte ligada */
