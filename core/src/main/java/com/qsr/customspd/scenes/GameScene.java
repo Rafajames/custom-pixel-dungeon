@@ -1008,6 +1008,11 @@ public class GameScene extends PixelScene {
 		}
 	}
 	
+	/** desenhado no chão, por baixo de itens e personagens */
+	public static void floorEffect( Visual effect ) {
+		if (scene != null) scene.floorEmitters.add( effect );
+	}
+
 	public static void effect( Visual effect ) {
 		if (scene != null) scene.effects.add( effect );
 	}

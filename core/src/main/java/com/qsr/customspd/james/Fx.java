@@ -26,6 +26,15 @@ public class Fx {
 		}
 	}
 
+	/** ponto no chão, por baixo dos personagens */
+	public static void floorDot(float x, float y, int color, float size, float life){
+		Dot d = new Dot();
+		d.reset(x, y, color, size, life);
+		d.full = size;
+		d.speed.set(0, 0);
+		GameScene.floorEffect(d);
+	}
+
 	public static void dot(float x, float y, float vx, float vy, int color, float size, float life){
 		Dot d = new Dot();
 		d.reset(x, y, color, size, life);

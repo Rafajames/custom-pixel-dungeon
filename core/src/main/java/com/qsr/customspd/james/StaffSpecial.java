@@ -605,11 +605,15 @@ public class StaffSpecial {
 					float q = Random.Float(6.283f), r = 12 - 8 * k;
 					Fx.dot(tx + r * (float) Math.cos(q), ty + r * (float) Math.sin(q),
 							-r * 6 * (float) Math.cos(q), -r * 6 * (float) Math.sin(q), color, 1.5f, 0.16f);
-					//anel girando nos pés
-					float fx = body.x + body.width() / 2f, fy = body.y + body.height();
-					for (int i = 0; i < 3; i++) {
-						float o = t * 12 + i * 0.35f;
-						Fx.dot(fx + 9 * (float) Math.cos(o), fy + 3 * (float) Math.sin(o), 0, 0, color, 1.5f, 0.12f);
+					//círculo no chão em volta dele: a parte de trás fica escondida pelo corpo
+					float fx = body.x + body.width() / 2f, fy = body.y + body.height() - 1;
+					for (int i = 0; i < 20; i++) {
+						float o = i * 6.283f / 20;
+						Fx.floorDot(fx + 10 * (float) Math.cos(o), fy + 4 * (float) Math.sin(o), color, 1f, 0.07f);
+					}
+					for (int i = 0; i < 4; i++) {
+						float o = t * 12 + i * 0.25f;
+						Fx.floorDot(fx + 10 * (float) Math.cos(o), fy + 4 * (float) Math.sin(o), color, 2f, 0.1f);
 					}
 				}
 			}
