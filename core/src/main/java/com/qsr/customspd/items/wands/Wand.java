@@ -190,12 +190,12 @@ public abstract class Wand extends Item {
 		charger.setScaleFactor( chargeScaleFactor );
 	}
 
-	protected void wandProc(Char target, int chargesUsed){
+	public void wandProc(Char target, int chargesUsed){
 		wandProc(target, buffedLvl(), chargesUsed);
 	}
 
 	//TODO Consider externalizing char awareness buff
-	protected static void wandProc(Char target, int wandLevel, int chargesUsed){
+	public static void wandProc(Char target, int wandLevel, int chargesUsed){
 		if (Dungeon.hero.hasTalent(Talent.ARCANE_VISION)) {
 			int dur = 5 + 5*Dungeon.hero.pointsInTalent(Talent.ARCANE_VISION);
 			Buff.append(Dungeon.hero, TalismanOfForesight.CharAwareness.class, dur).charID = target.id();
@@ -401,6 +401,9 @@ public abstract class Wand extends Item {
 		particle.radiateXY(0.5f);
 	}
 
+	/** cargas do especial do cajado neste disparo (0 = disparo normal) */
+	public int specialCost = 0;
+
 	public void wandUsed() {
 		if (!isIdentified()) {
 			float uses = Math.min( availableUsesToID, Talent.itemIDSpeedFactor(Dungeon.hero, this) );
@@ -422,8 +425,11 @@ public abstract class Wand extends Item {
 		
 		if (!com.qsr.customspd.james.Cheats.charges() && !com.qsr.customspd.james.Evolution.refund(this)
 				&& !com.qsr.customspd.james.Rarity.proc(this)) {
-			curCharges -= cursed ? 1 : com.qsr.customspd.items.rings.RingOfSorcery.cost(curUser, chargesPerCast());
+			curCharges -= cursed ? 1 : com.qsr.customspd.items.rings.RingOfSorcery.cost(curUser, specialCost > 0 ? specialCost : chargesPerCast());
 		}
+
+		specialCost = 0;
+		curCharges = Math.max(0, curCharges);
 
 		//remove magic charge at a higher priority, if we are benefiting from it are and not the
 		//wand that just applied it
@@ -629,7 +635,9 @@ public abstract class Wand extends Item {
 				else
 					QuickSlotButton.target(Actor.findChar(cell));
 				
-				if (curWand.tryToZap(curUser, target)) {
+				final int special = com.qsr.customspd.james.StaffSpecial.cost(curWand);
+				if (special > 0 ? com.qsr.customspd.james.StaffSpecial.canZap(curWand, curUser)
+						: curWand.tryToZap(curUser, target)) {
 					
 					curUser.busy();
 
@@ -672,6 +680,13 @@ public abstract class Wand extends Item {
 										curWand.wandUsed();
 									}
 								});
+					} else if (special > 0) {
+						curWand.specialCost = special;
+						com.qsr.customspd.james.StaffSpecial.cast(curWand, target, special, new Callback() {
+							public void call() {
+								curWand.wandUsed();
+							}
+						});
 					} else {
 						curWand.fx(shot, new Callback() {
 							public void call() {

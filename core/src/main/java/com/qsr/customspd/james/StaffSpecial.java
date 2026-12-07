@@ -1,0 +1,562 @@
+package com.qsr.customspd.james;
+
+import com.qsr.customspd.Assets;
+import com.qsr.customspd.Badges;
+import com.qsr.customspd.Dungeon;
+import com.qsr.customspd.actors.Actor;
+import com.qsr.customspd.actors.Char;
+import com.qsr.customspd.actors.blobs.Blob;
+import com.qsr.customspd.actors.blobs.Fire;
+import com.qsr.customspd.actors.buffs.Blindness;
+import com.qsr.customspd.actors.buffs.Buff;
+import com.qsr.customspd.actors.buffs.Burning;
+import com.qsr.customspd.actors.buffs.Corrosion;
+import com.qsr.customspd.actors.buffs.Frost;
+import com.qsr.customspd.actors.buffs.Light;
+import com.qsr.customspd.actors.buffs.MagicImmune;
+import com.qsr.customspd.actors.buffs.Paralysis;
+import com.qsr.customspd.actors.buffs.Roots;
+import com.qsr.customspd.actors.buffs.Vulnerable;
+import com.qsr.customspd.actors.buffs.Weakness;
+import com.qsr.customspd.actors.hero.Hero;
+import com.qsr.customspd.actors.mobs.Mob;
+import com.qsr.customspd.actors.mobs.npcs.NPC;
+import com.qsr.customspd.effects.Beam;
+import com.qsr.customspd.effects.CellEmitter;
+import com.qsr.customspd.effects.Lightning;
+import com.qsr.customspd.effects.MagicMissile;
+import com.qsr.customspd.effects.Pushing;
+import com.qsr.customspd.effects.Speck;
+import com.qsr.customspd.effects.particles.PurpleParticle;
+import com.qsr.customspd.effects.particles.RainbowParticle;
+import com.qsr.customspd.effects.particles.ShadowParticle;
+import com.qsr.customspd.effects.particles.SparkParticle;
+import com.qsr.customspd.items.Item;
+import com.qsr.customspd.items.wands.DamageWand;
+import com.qsr.customspd.items.wands.Wand;
+import com.qsr.customspd.items.wands.WandOfBlastWave;
+import com.qsr.customspd.items.wands.WandOfCorrosion;
+import com.qsr.customspd.items.wands.WandOfCorruption;
+import com.qsr.customspd.items.wands.WandOfDisintegration;
+import com.qsr.customspd.items.wands.WandOfFireblast;
+import com.qsr.customspd.items.wands.WandOfFrost;
+import com.qsr.customspd.items.wands.WandOfLightning;
+import com.qsr.customspd.items.wands.WandOfLivingEarth;
+import com.qsr.customspd.items.wands.WandOfPrismaticLight;
+import com.qsr.customspd.items.wands.WandOfRegrowth;
+import com.qsr.customspd.items.wands.WandOfTransfusion;
+import com.qsr.customspd.items.wands.WandOfWarding;
+import com.qsr.customspd.items.weapon.melee.MagesStaff;
+import com.qsr.customspd.levels.Level;
+import com.qsr.customspd.levels.Terrain;
+import com.qsr.customspd.mechanics.Ballistica;
+import com.qsr.customspd.scenes.GameScene;
+import com.qsr.customspd.sprites.ItemSprite;
+import com.qsr.customspd.utils.GLog;
+import com.watabou.noosa.Camera;
+import com.watabou.noosa.Group;
+import com.watabou.noosa.audio.Sample;
+import com.watabou.noosa.tweeners.Tweener;
+import com.watabou.utils.Callback;
+import com.watabou.utils.PathFinder;
+import com.watabou.utils.PointF;
+import com.watabou.utils.Random;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.List;
+
+/**
+ * Especial do cajado: do +5 em diante o disparo atinge uma área, pago com 2 cargas (3 do +8).
+ * Vale para a varinha guardada no Cajado do Mago (e no Grande Cajado) e para os cajados novos.
+ */
+public class StaffSpecial {
+
+	/** cargas do especial que está sendo resolvido (0 = nenhum) */
+	public static int casting = 0;
+
+	public static final String INFO = "Do +5 em diante, o disparo atinge uma área (maior a cada nível) "
+			+ "e gasta 2 cargas, ou 3 do +8 em diante, mais forte. Com 1 carga, dispara normal.";
+
+	private static MagesStaff staffOf(Wand w) {
+		if (Dungeon.hero == null) return null;
+		for (MagesStaff s : Dungeon.hero.belongings.getAllItems(MagesStaff.class)) {
+			if (s.heldWand() == w) return s;
+		}
+		return null;
+	}
+
+	private static int level(Wand w) {
+		MagesStaff s = staffOf(w);
+		if (s != null) return s.level();
+		return w instanceof Staves.Base ? w.level() : -1;
+	}
+
+	/** quantas cargas o disparo especial gasta; 0 = disparo normal */
+	public static int cost(Wand w) {
+		int lvl = level(w);
+		if (w.cursed || lvl < 5) return 0;
+		if (lvl >= 8 && w.curCharges >= 3) return 3;
+		return w.curCharges >= 2 ? 2 : 0;
+	}
+
+	public static int radius(int lvl) {
+		return Math.min(6, 2 + Math.max(0, lvl - 5) / 2);
+	}
+
+	public static boolean canZap(Wand w, Hero hero) {
+		if (Phasing.blocks(hero)) return false;
+		if (hero.buff(MagicImmune.class) != null) {
+			GLog.w("Você não consegue usar magia agora.");
+			return false;
+		}
+		return true;
+	}
+
+	/** casas da área: um círculo em volta do centro, bloqueado por paredes */
+	public static ArrayList<Integer> area(int center, int r) {
+		ArrayList<Integer> cells = new ArrayList<>();
+		int w = Dungeon.level.width();
+		int cx = center % w, cy = center / w;
+		for (int y = cy - r; y <= cy + r; y++) {
+			for (int x = cx - r; x <= cx + r; x++) {
+				if (x < 0 || y < 0 || x >= w || y >= Dungeon.level.height()) continue;
+				int d2 = (x - cx) * (x - cx) + (y - cy) * (y - cy);
+				if (d2 > r * r + r) continue;
+				int c = x + y * w;
+				if (c != center && new Ballistica(center, c,
+						Ballistica.STOP_TARGET | Ballistica.STOP_SOLID).collisionPos != c) continue;
+				cells.add(c);
+			}
+		}
+		return cells;
+	}
+
+	public static void cast(final Wand wand, int target, final int cost, final Callback done) {
+		final Hero hero = Dungeon.hero;
+		final int lvl = level(wand);
+		Ballistica shot = new Ballistica(hero.pos, target, Ballistica.MAGIC_BOLT);
+		int c = shot.collisionPos;
+		if (Dungeon.level.solid[c] && shot.dist > 0) c = shot.path.get(shot.dist - 1);
+		final int center = c;
+
+		final Group parent = hero.sprite.parent;
+		showStaff(wand, hero, center);
+		Sample.INSTANCE.play(Assets.Sounds.CHARGEUP);
+		parent.add(new Tweener(parent, 0.35f) {
+			@Override
+			protected void updateValues(float progress) {}
+
+			@Override
+			protected void onComplete() {
+				super.onComplete();
+				kill();
+				Sample.INSTANCE.play(Assets.Sounds.ZAP);
+				Callback hit = new Callback() {
+					@Override
+					public void call() {
+						resolve(wand, center, cost, lvl);
+						done.call();
+					}
+				};
+				int type = missile(wand);
+				if (type < 0) {
+					hit.call();
+				} else {
+					MagicMissile.nextPower = cost;
+					MagicMissile.boltFromChar(parent, type, hero.sprite, center, hit);
+				}
+			}
+		});
+	}
+
+	/** -1: o efeito não usa projétil (raios) */
+	private static int missile(Wand w) {
+		if (w instanceof WandOfFireblast || w instanceof Staves.Meteor) return MagicMissile.FIREBALL;
+		if (w instanceof WandOfFrost) return MagicMissile.ICE_SHARD;
+		if (w instanceof WandOfBlastWave) return MagicMissile.FORCE;
+		if (w instanceof WandOfCorrosion) return MagicMissile.CORROSION;
+		if (w instanceof WandOfCorruption || w instanceof Staves.Void) return MagicMissile.SHADOW;
+		if (w instanceof WandOfLivingEarth) return MagicMissile.EARTH;
+		if (w instanceof WandOfRegrowth) return MagicMissile.FOLIAGE;
+		if (w instanceof WandOfWarding) return MagicMissile.WARD;
+		if (w instanceof WandOfLightning || w instanceof Staves.Storm || w instanceof WandOfDisintegration
+				|| w instanceof WandOfPrismaticLight || w instanceof WandOfTransfusion
+				|| w instanceof Staves.Vampire) return -1;
+		return MagicMissile.MAGIC_MISSILE;
+	}
+
+	private static PointF mid(Char ch) {
+		return ch.sprite.center();
+	}
+
+	/** efeito do especial; público para o teste automático */
+	public static void resolve(Wand wand, final int center, int cost, int lvl) {
+		final Hero hero = Dungeon.hero;
+		Item.curUser = hero;
+		casting = cost;
+		try {
+			effect(wand, hero, center, cost, lvl);
+		} finally {
+			casting = 0;
+		}
+	}
+
+	private static void effect(Wand wand, Hero hero, int center, int cost, int lvl) {
+		ArrayList<Integer> cells = area(center, radius(lvl));
+		Char primary = Actor.findChar(center);
+
+		ArrayList<Char> targets = new ArrayList<>();
+		for (Integer c : cells) {
+			Char ch = Actor.findChar(c);
+			if (ch == null || ch == hero || !ch.isAlive()) continue;
+			if (ch.alignment == Char.Alignment.ENEMY
+					|| (ch == primary && ch.alignment != Char.Alignment.ALLY && !(ch instanceof NPC))) {
+				targets.add(ch);
+			}
+		}
+		Dungeon.level.pressCell(center);
+
+		float strong = cost >= 3 ? 1.5f : 1f;
+
+		if (wand instanceof WandOfFireblast || wand instanceof Staves.Meteor) {
+			//a varinha de fogo já cresce com o número de cargas
+			if (wand instanceof WandOfFireblast) strong = 1f;
+			Fx.fireBlast(center, 3 + cost);
+			Fx.ring(center, 0xFFAA33, radius(lvl));
+			for (Integer c : cells) {
+				if (Random.Int(3) == 0) Fx.fireBlast(c, 0);
+				//só queima obstáculos (barricada, estante, porta)
+				if (Dungeon.level.flamable[c] && Dungeon.level.solid[c]) {
+					GameScene.add(Blob.seed(c, 2, Fire.class));
+				}
+			}
+			GameScene.flash(0x663300, true);
+			Camera.main.shake(4f, 0.35f);
+			Sample.INSTANCE.play(Assets.Sounds.BLAST);
+			for (Char ch : targets) {
+				damage(wand, ch, ch == primary, strong, cost);
+				if (ch.isAlive()) Buff.affect(ch, Burning.class).reignite(ch);
+			}
+			ArrayList<Char> thrown = new ArrayList<>(targets);
+			if (cells.contains(hero.pos)) {
+				int self = Math.max(1, Math.round(roll(wand, lvl) * strong * 0.35f));
+				//queima um turno só, para não dar tempo de queimar a mochila
+				if (hero.buff(Burning.class) == null) Buff.affect(hero, Burning.class).reignite(hero, 1f);
+				hero.damage(self, wand);
+				if (!hero.isAlive()) {
+					die(wand);
+					return;
+				}
+				thrown.add(hero);
+			}
+			push(thrown, center, 1);
+
+		} else if (wand instanceof WandOfBlastWave) {
+			WandOfBlastWave.BlastWave.blast(center);
+			Fx.ring(center, 0xCCEEFF, radius(lvl));
+			Camera.main.shake(3f, 0.3f);
+			Sample.INSTANCE.play(Assets.Sounds.BLAST);
+			for (Char ch : targets) damage(wand, ch, ch == primary, strong, cost);
+			ArrayList<Char> thrown = new ArrayList<>(targets);
+			if (cells.contains(hero.pos)) thrown.add(hero);
+			push(thrown, center, cost);
+
+		} else if (wand instanceof WandOfFrost) {
+			Fire fire = (Fire) Dungeon.level.blobs.get(Fire.class);
+			int w = Dungeon.level.width();
+			for (Integer c : cells) {
+				int dx = c % w - center % w, dy = c / w - center / w;
+				Fx.frostCell(c, 0.12f * (float) Math.sqrt(dx * dx + dy * dy));
+				if (fire != null && fire.volume > 0) fire.clear(c);
+			}
+			Sample.INSTANCE.play(Assets.Sounds.SHATTER);
+			for (Char ch : targets) {
+				damage(wand, ch, ch == primary, strong, cost);
+				if (ch.isAlive()) {
+					Buff.affect(ch, Frost.class, cost >= 3 ? 5f : 3f);
+					if (ch.buff(Frost.class) != null) ch.sprite.iceRise(0f);
+				}
+			}
+
+		} else if (wand instanceof WandOfLightning || wand instanceof Staves.Storm) {
+			Lightning.nextPower = cost - 1;
+			List<Lightning.Arc> arcs = new ArrayList<>();
+			Collections.sort(targets, nearest(center));
+			PointF from = mid(hero);
+			for (Char ch : targets) {
+				arcs.add(new Lightning.Arc(from, mid(ch)));
+				from = mid(ch);
+			}
+			if (!arcs.isEmpty()) hero.sprite.parent.addToFront(new Lightning(arcs, null));
+			Sample.INSTANCE.play(Assets.Sounds.LIGHTNING);
+			for (Char ch : targets) {
+				ch.sprite.centerEmitter().burst(SparkParticle.FACTORY, 6);
+				ch.sprite.flash();
+				damage(wand, ch, ch == primary || Dungeon.level.water[ch.pos], strong, cost);
+				if (wand instanceof Staves.Storm && ch.isAlive() && Random.Int(4) == 0) {
+					Buff.prolong(ch, Paralysis.class, 1f);
+				}
+			}
+
+		} else if (wand instanceof WandOfDisintegration) {
+			Sample.INSTANCE.play(Assets.Sounds.RAY);
+			for (Char ch : targets) {
+				hero.sprite.parent.add(new Beam.DeathRay(mid(hero), mid(ch)));
+				ch.sprite.centerEmitter().burst(PurpleParticle.BURST, 8);
+				ch.sprite.flash();
+				damage(wand, ch, ch == primary, strong, cost);
+			}
+
+		} else if (wand instanceof WandOfPrismaticLight) {
+			Sample.INSTANCE.play(Assets.Sounds.RAY);
+			GameScene.flash(0x555533, true);
+			Buff.prolong(hero, Light.class, 10f + lvl * 5);
+			for (Integer c : cells) {
+				if (Random.Int(3) == 0) CellEmitter.center(c).burst(Speck.factory(Speck.LIGHT), 2);
+			}
+			for (Char ch : targets) {
+				hero.sprite.parent.add(new Beam.LightRay(mid(hero), mid(ch)));
+				ch.sprite.centerEmitter().burst(RainbowParticle.BURST, 10);
+				boolean evil = Char.hasProp(ch, Char.Property.DEMONIC) || Char.hasProp(ch, Char.Property.UNDEAD);
+				damage(wand, ch, ch == primary, evil ? strong * 1.33f : strong, cost);
+				if (ch.isAlive()) Buff.prolong(ch, Blindness.class, 2f + lvl / 3f);
+			}
+
+		} else if (wand instanceof WandOfTransfusion || wand instanceof Staves.Vampire) {
+			Sample.INSTANCE.play(Assets.Sounds.RAY);
+			int total = 0;
+			for (Char ch : targets) {
+				hero.sprite.parent.add(new Beam.HealthRay(mid(ch), mid(hero)));
+				ch.sprite.emitter().burst(ShadowParticle.UP, 6);
+				total += damage(wand, ch, ch == primary, strong, cost);
+			}
+			//cura limitada: um quarto do dano, no máximo um quinto da vida
+			int heal = Math.min(hero.HT - hero.HP, Math.min(total / 4, hero.HT / 5));
+			if (heal > 0) {
+				hero.HP += heal;
+				hero.sprite.emitter().burst(Speck.factory(Speck.HEALING), 4);
+				hero.sprite.showStatus(0x00FF00, "+" + heal);
+			}
+
+		} else if (wand instanceof Staves.Void) {
+			Fx.vortex(center, 0x8833CC, radius(lvl));
+			Sample.INSTANCE.play(Assets.Sounds.BLAST);
+			for (Char ch : targets) damage(wand, ch, ch == primary, strong, cost);
+			pull(targets, center, cost);
+
+		} else if (wand instanceof WandOfCorrosion) {
+			Sample.INSTANCE.play(Assets.Sounds.GAS);
+			for (Integer c : cells) CellEmitter.get(c).burst(Speck.factory(Speck.CORROSION), 2);
+			for (Char ch : targets) {
+				wand.wandProc(ch, lvl, cost);
+				Buff.affect(ch, Corrosion.class).set(2f + 2 * cost, Math.round((2 + lvl / 2) * strong), wand.getClass());
+			}
+
+		} else if (wand instanceof WandOfCorruption) {
+			Sample.INSTANCE.play(Assets.Sounds.HIT_MAGIC);
+			if (primary instanceof Mob && targets.contains(primary)) {
+				wand.onZap(new Ballistica(hero.pos, center, Ballistica.STOP_TARGET));
+			}
+			for (Char ch : targets) {
+				ch.sprite.emitter().burst(ShadowParticle.UP, 8);
+				if (ch != primary && ch.isAlive()) {
+					wand.wandProc(ch, lvl, cost);
+					Buff.prolong(ch, Weakness.class, 3f + 2 * cost);
+					Buff.prolong(ch, Vulnerable.class, 3f + 2 * cost);
+				}
+			}
+
+		} else if (wand instanceof WandOfLivingEarth) {
+			Sample.INSTANCE.play(Assets.Sounds.ROCKS);
+			Camera.main.shake(2f, 0.3f);
+			for (Char ch : targets) {
+				ch.sprite.centerEmitter().burst(Speck.factory(Speck.ROCK), 4);
+				damage(wand, ch, ch == primary, strong, cost);
+			}
+			guardian(hero, lvl, cost);
+
+		} else if (wand instanceof WandOfRegrowth) {
+			Sample.INSTANCE.play(Assets.Sounds.PLANT);
+			for (Integer c : cells) {
+				int t = Dungeon.level.map[c];
+				//só grama baixa, para não virar fábrica de sementes e orvalho
+				if (t == Terrain.EMPTY || t == Terrain.EMPTY_DECO || t == Terrain.EMBERS) {
+					Level.set(c, Terrain.GRASS);
+					GameScene.updateMap(c);
+				}
+			}
+			for (Char ch : targets) {
+				wand.wandProc(ch, lvl, cost);
+				Fx.thornSpikes(ch.pos, 0f);
+				Buff.prolong(ch, Roots.class, 3f * cost);
+			}
+
+		} else if (wand instanceof WandOfWarding) {
+			wards(cells, targets, center, lvl, cost);
+
+		} else {
+			Sample.INSTANCE.play(Assets.Sounds.HIT_MAGIC);
+			for (Char ch : targets) {
+				if (ch != primary) MagicMissile.boltFromChar(hero.sprite.parent,
+						MagicMissile.MAGIC_MISSILE, hero.sprite, ch.pos, null);
+				ch.sprite.burst(0xFFFFFFFF, 6);
+				damage(wand, ch, ch == primary, strong, cost);
+			}
+		}
+	}
+
+	private static int roll(Wand wand, int lvl) {
+		return wand instanceof DamageWand
+				? ((DamageWand) wand).damageRoll()
+				: Random.NormalIntRange(2 + lvl, 8 + 2 * lvl);
+	}
+
+	/** o alvo mirado leva o dano cheio; os outros, 60% */
+	private static int damage(Wand wand, Char ch, boolean full, float strong, int cost) {
+		int lvl = wand.buffedLvl();
+		wand.wandProc(ch, lvl, cost);
+		int dmg = Math.max(1, Math.round(roll(wand, lvl) * strong * (full ? 1f : 0.6f)));
+		ch.damage(dmg, wand);
+		return dmg;
+	}
+
+	private static Comparator<Char> nearest(final int center) {
+		return new Comparator<Char>() {
+			@Override
+			public int compare(Char a, Char b) {
+				return Float.compare(Dungeon.level.trueDistance(a.pos, center),
+						Dungeon.level.trueDistance(b.pos, center));
+			}
+		};
+	}
+
+	/** joga para longe do centro; quem está no centro voa na direção do disparo */
+	private static void push(ArrayList<Char> chars, int center, int steps) {
+		//os de fora primeiro, para abrir espaço
+		Collections.sort(chars, Collections.reverseOrder(nearest(center)));
+		int w = Dungeon.level.width();
+		for (Char ch : chars) {
+			int from = ch.pos == center ? Dungeon.hero.pos : center;
+			int dx = ch.pos % w - from % w, dy = ch.pos / w - from / w;
+			int max = Math.max(Math.abs(dx), Math.abs(dy));
+			if (max == 0) continue;
+			int step = Math.round(dx / (float) max) + w * Math.round(dy / (float) max);
+			move(ch, step, steps);
+		}
+	}
+
+	/** puxa para o centro */
+	private static void pull(ArrayList<Char> chars, int center, int steps) {
+		Collections.sort(chars, nearest(center));
+		int w = Dungeon.level.width();
+		for (Char ch : chars) {
+			for (int i = 0; i < steps && Dungeon.level.distance(ch.pos, center) > 1; i++) {
+				int dx = center % w - ch.pos % w, dy = center / w - ch.pos / w;
+				move(ch, Integer.signum(dx) + w * Integer.signum(dy), 1);
+			}
+		}
+	}
+
+	private static void move(Char ch, int step, int steps) {
+		if (!ch.isAlive() || ch.rooted || Char.hasProp(ch, Char.Property.IMMOVABLE)) return;
+		if (Char.hasProp(ch, Char.Property.BOSS)) steps = steps / 2;
+		int to = ch.pos;
+		for (int i = 0; i < steps; i++) {
+			int next = to + step;
+			if (next < 0 || next >= Dungeon.level.length() || !Dungeon.level.passable[next]
+					|| Actor.findChar(next) != null
+					|| (Char.hasProp(ch, Char.Property.LARGE) && !Dungeon.level.openSpace[next])) break;
+			to = next;
+		}
+		if (to == ch.pos) return;
+		int old = ch.pos;
+		ch.pos = to;
+		Actor.addDelayed(new Pushing(ch, old, to), -1);
+		Dungeon.level.occupyCell(ch);
+		if (ch == Dungeon.hero) {
+			Dungeon.observe();
+			GameScene.updateFog();
+		}
+	}
+
+	private static void die(Wand wand) {
+		Badges.validateDeathFromFriendlyMagic();
+		Dungeon.fail(wand);
+		GLog.n("Você foi pego pela própria explosão.");
+	}
+
+	private static void guardian(Hero hero, int lvl, int cost) {
+		for (Mob m : Dungeon.level.mobs) {
+			if (m instanceof WandOfLivingEarth.EarthGuardian) {
+				((WandOfLivingEarth.EarthGuardian) m).setInfo(hero, lvl, lvl * cost);
+				return;
+			}
+		}
+		for (int n : PathFinder.NEIGHBOURS8) {
+			int c = hero.pos + n;
+			if (Dungeon.level.passable[c] && Actor.findChar(c) == null) {
+				WandOfLivingEarth.EarthGuardian g = new WandOfLivingEarth.EarthGuardian();
+				g.setInfo(hero, lvl, (8 + 4 * lvl) * cost / 2);
+				g.pos = c;
+				GameScene.add(g, 1);
+				Dungeon.level.occupyCell(g);
+				return;
+			}
+		}
+	}
+
+	/** no máximo 3 sentinelas ao mesmo tempo; com 3 já de pé, elas se curam */
+	private static void wards(ArrayList<Integer> cells, ArrayList<Char> targets, int center, int lvl, int cost) {
+		int have = 0;
+		for (Mob m : Dungeon.level.mobs) {
+			if (m instanceof WandOfWarding.Ward) {
+				have++;
+				((WandOfWarding.Ward) m).wandHeal(lvl);
+			}
+		}
+		ArrayList<Integer> free = new ArrayList<>(cells);
+		Random.shuffle(free);
+		for (Integer c : free) {
+			if (have >= 3) break;
+			if (!Dungeon.level.passable[c] || Actor.findChar(c) != null) continue;
+			WandOfWarding.Ward ward = new WandOfWarding.Ward();
+			ward.pos = c;
+			ward.wandLevel = lvl;
+			GameScene.add(ward, 1f);
+			Dungeon.level.occupyCell(ward);
+			if (cost >= 3) ward.upgrade(lvl);
+			ward.sprite.emitter().burst(MagicMissile.WardParticle.UP, ward.tier + 3);
+			have++;
+		}
+	}
+
+	/** o cajado aparece na mão do herói só durante o especial */
+	private static void showStaff(Wand wand, Hero hero, int target) {
+		MagesStaff staff = staffOf(wand);
+		final boolean left = target % Dungeon.level.width() < hero.pos % Dungeon.level.width();
+		final ItemSprite img = new ItemSprite(staff != null ? staff.image() : wand.image());
+		final Group parent = hero.sprite.parent;
+		img.flipHorizontal = left;
+		img.origin.set(left ? img.width - 5 : 5, img.height - 5);
+		img.x = hero.sprite.x + (left ? 3 : hero.sprite.width() - 3) - img.origin.x;
+		img.y = hero.sprite.y + hero.sprite.height() - 5 - img.origin.y;
+		parent.addToFront(img);
+		final float dir = left ? -1 : 1;
+		parent.add(new Tweener(img, 0.9f) {
+			@Override
+			protected void updateValues(float p) {
+				img.angle = dir * (p < 0.4f ? -35 : 15);
+				img.alpha(p < 0.8f ? 1f : (1f - p) * 5f);
+			}
+
+			@Override
+			protected void onComplete() {
+				super.onComplete();
+				img.killAndErase();
+				kill();
+			}
+		});
+	}
+}

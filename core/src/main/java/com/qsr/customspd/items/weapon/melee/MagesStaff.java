@@ -351,6 +351,7 @@ public class MagesStaff extends MeleeWeapon {
 		String info = super.info();
 
 		if (wand != null){
+			info += "\n\n" + com.qsr.customspd.james.StaffSpecial.INFO;
 			info += "\n\n" + Messages.get(this, "has_wand", Messages.get(wand, "name"));
 			if ((!cursed && !hasCurseEnchant()) || !cursedKnown)    info += " " + wand.statsDesc();
 			else                                                    info += " " + Messages.get(this, "cursed_wand");

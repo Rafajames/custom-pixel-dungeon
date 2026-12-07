@@ -262,6 +262,7 @@ public class AutoTest {
 			missoes();
 			varinhas();
 			efeitos();
+			especialCajado();
 			chefes();
 		}
 		next();
@@ -729,6 +730,64 @@ public class AutoTest {
 			log((s.deepestName != null ? "OK" : "FALHA") + " portal andar=" + s.deepestName);
 		} catch (Throwable e) {
 			log("FALHA varinhas: " + e);
+		}
+	}
+
+	/** especial do cajado: custo por nível/cargas e nenhum efeito pode travar */
+	private static void especialCajado() {
+		try {
+			Hero hero = Dungeon.hero;
+			com.qsr.customspd.items.weapon.melee.MagesStaff staff = null;
+			java.util.ArrayList<Class<?>> kinds = new java.util.ArrayList<>(java.util.Arrays.asList(
+					com.qsr.customspd.items.Generator.Category.WAND.classes));
+			for (Class<?> k : new Class<?>[]{ Staves.Meteor.class, Staves.Storm.class, Staves.Vampire.class, Staves.Void.class }) {
+				if (!kinds.contains(k)) kinds.add(k);
+			}
+			staff = new com.qsr.customspd.items.weapon.melee.MagesStaff(new com.qsr.customspd.items.wands.WandOfFireblast());
+			staff.identify();
+			staff.collect();
+			com.qsr.customspd.items.wands.Wand w = staff.heldWand();
+			w.curCharges = 5;
+			staff.level(4);
+			boolean ok = StaffSpecial.cost(w) == 0;
+			staff.level(5);
+			ok &= StaffSpecial.cost(w) == 2;
+			staff.level(8);
+			ok &= StaffSpecial.cost(w) == 3;
+			w.curCharges = 2;
+			ok &= StaffSpecial.cost(w) == 2;
+			w.curCharges = 1;
+			ok &= StaffSpecial.cost(w) == 0 && StaffSpecial.radius(5) == 2 && StaffSpecial.radius(13) == 6;
+			log((ok ? "OK" : "FALHA") + " custo do especial");
+			staff.detach(hero.belongings.backpack);
+			int done = 0;
+			for (Class<?> k : kinds) {
+				try {
+					com.qsr.customspd.items.wands.Wand wand = (com.qsr.customspd.items.wands.Wand) k.newInstance();
+					int center = -1;
+					for (int n : com.watabou.utils.PathFinder.NEIGHBOURS8) {
+						int c = hero.pos + n;
+						if (Dungeon.level.passable[c] && com.qsr.customspd.actors.Actor.findChar(c) == null) {
+							center = c;
+							break;
+						}
+					}
+					com.qsr.customspd.actors.mobs.Mob rat = new com.qsr.customspd.actors.mobs.Rat();
+					rat.pos = center;
+					GameScene.add(rat);
+					hero.HP = hero.HT;
+					StaffSpecial.resolve(wand, center, done % 2 == 0 ? 2 : 3, 9);
+					if (rat.isAlive()) rat.destroy();
+					done++;
+				} catch (Throwable e) {
+					log("FALHA especial " + k.getSimpleName() + ": " + e);
+				}
+			}
+			hero.HP = hero.HT;
+			com.qsr.customspd.actors.buffs.Buff.detach(hero, com.qsr.customspd.actors.buffs.Burning.class);
+			log((done == kinds.size() ? "OK" : "FALHA") + " especial do cajado " + done + "/" + kinds.size());
+		} catch (Throwable e) {
+			log("FALHA especial do cajado: " + e);
 		}
 	}
 

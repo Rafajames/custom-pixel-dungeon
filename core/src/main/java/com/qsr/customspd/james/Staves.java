@@ -23,7 +23,7 @@ public class Staves {
 		abstract void hit(Char ch);
 
 		@Override public String name() { return label(); }
-		@Override public String desc() { return text(); }
+		@Override public String desc() { return text() + "\n\n" + StaffSpecial.INFO; }
 		@Override public String statsDesc() {
 			int lvl = levelKnown ? buffedLvl() : 0;
 			return "Dano: " + Rarity.apply(this, min(lvl)) + " a " + Rarity.apply(this, max(lvl)) + ".";

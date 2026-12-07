@@ -213,6 +213,7 @@ public class WandOfFireblast extends DamageWand {
 
 	@Override
 	protected int chargesPerCast() {
+		if (com.qsr.customspd.james.StaffSpecial.casting > 0) return com.qsr.customspd.james.StaffSpecial.casting;
 		if (cursed || charger != null && charger.target.buff(WildMagic.WildMagicTracker.class) != null){
 			return 1;
 		}
