@@ -782,11 +782,14 @@ public class AutoTest {
 			GasBlast.check();
 			boolean ok = com.qsr.customspd.actors.blobs.Blob.volumeAt(cell, com.qsr.customspd.actors.blobs.ToxicGas.class) == 0 && rat.HP < 500;
 			com.qsr.customspd.actors.blobs.Blob fire = Dungeon.level.blobs.get(com.qsr.customspd.actors.blobs.Fire.class);
+			if (!ok) log("gas: sobrou=" + com.qsr.customspd.actors.blobs.Blob.volumeAt(cell, com.qsr.customspd.actors.blobs.ToxicGas.class)
+					+ " fogo=" + fire.cur[cell] + " hp=" + rat.HP);
 			fire.clear(cell);
 			rat.destroy();
 			rat.sprite.killAndErase();
 			return ok;
 		}
+		log("gas: sem casa livre ao lado do heroi pos=" + hero.pos);
 		return false;
 	}
 
