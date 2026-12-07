@@ -92,7 +92,7 @@ public class Merchant extends NPC {
 		for (int c : cells) if (level.distance(c, heroPos) >= 2 && level.distance(c, heroPos) < level.distance(best, heroPos)) best = c;
 		Merchant m = new Merchant();
 		m.pos = best;
-		m.tier = tierFor(Dungeon.depth);
+		m.tier = tierFor(Floors.number(Dungeon.levelName));
 		m.fill();
 		level.mobs.add(m);
 		GLog.p("Um mercador viajante está neste andar.");

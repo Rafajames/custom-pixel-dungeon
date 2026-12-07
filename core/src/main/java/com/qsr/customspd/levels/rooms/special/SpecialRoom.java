@@ -131,8 +131,8 @@ public abstract class SpecialRoom extends Room {
 	public static void initForFloor(){
 		floorSpecials = (ArrayList<Class<?extends Room>>) runSpecials.clone();
 		
-		//laboratory rooms spawn at set intervals every chapter
-		if (Dungeon.depth%5 == (Dungeon.seed%3 + 2)){
+		//laboratório a cada 5 andares, contando o andar da tela (depth é a região e repete em muitos andares)
+		if (Dungeon.labFloor(Dungeon.levelName)){
 			floorSpecials.add(0, LaboratoryRoom.class);
 		}
 	}

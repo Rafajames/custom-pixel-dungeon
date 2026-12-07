@@ -1,7 +1,6 @@
 package com.qsr.customspd.james;
 
 import com.qsr.customspd.Dungeon;
-import com.qsr.customspd.Statistics;
 import com.qsr.customspd.actors.hero.Hero;
 import com.qsr.customspd.items.Item;
 import com.qsr.customspd.items.weapon.SpiritBow;
@@ -52,7 +51,7 @@ public class Forge {
 				+ "Raro: andar " + DEPTH[0] + ", " + COST[0] + " fragmentos.\n"
 				+ "Épico: andar " + DEPTH[1] + ", " + COST[1] + " fragmentos.\n"
 				+ "Lendário: andar " + DEPTH[2] + ", " + COST[2] + " fragmentos.\n"
-				+ "Cajados voltam com 30% do nível. Seu andar mais fundo: " + Statistics.deepestFloor + ".";
+				+ "Cajados voltam com 30% do nível. Seu andar mais fundo: " + Dungeon.deepestNumber() + ".";
 		GameScene.show(new WndOptions("Forja de raridade", info, labels.toArray(new String[0])) {
 			@Override protected void onSelect(int index) {
 				if (index < list.size()) forge(hero, list.get(index));
@@ -63,7 +62,7 @@ public class Forge {
 	static void forge(Hero hero, Item item) {
 		int r = item.rarity;
 		if (r >= 3) return;
-		if (Statistics.deepestFloor < DEPTH[r]) {
+		if (Dungeon.deepestNumber() < DEPTH[r]) {
 			GLog.w("Você precisa ter chegado ao andar " + DEPTH[r] + " para forjar " + Rarity.nameOf(r + 1) + ".");
 			return;
 		}

@@ -581,9 +581,17 @@ public class AutoTest {
 			boolean ok = ready && g != null && g.heldWand() != null && g.heldWand().level() == g.level() + 1
 					&& Villager.staffOf(hero) == null && g.STRReq() == 16;
 			log((ok ? "OK" : "FALHA") + " grande cajado");
+			log((Dungeon.deepestNumber() >= Floors.number(Dungeon.levelName) ? "OK" : "FALHA")
+					+ " andar maximo " + Dungeon.deepestNumber());
+			int gap = 0, worst = 0;
+			for (String name : Floors.path()) {
+				gap = Dungeon.labFloor(name) ? 0 : gap + 1;
+				worst = Math.max(worst, gap);
+			}
+			log((worst < 5 ? "OK" : "FALHA") + " alquimia a cada 5 andares (maior intervalo " + worst + ")");
 			Statistics_forge: {
-				int before = com.qsr.customspd.Statistics.deepestFloor;
-				com.qsr.customspd.Statistics.deepestFloor = 100;
+				String[] before = Dungeon.visited;
+				Dungeon.visited = new String[]{ Floors.path().get(Floors.path().size() - 1) };
 				new Fragments().quantity(300).collect();
 				g.level(10);
 				Forge.forge(hero, g);
@@ -591,11 +599,11 @@ public class AutoTest {
 				Forge.forge(hero, g);
 				Forge.forge(hero, g);
 				fo &= g.rarity == 3 && g.heldWand() != null && g.heldWand().rarity == 3;
-				com.qsr.customspd.Statistics.deepestFloor = 5;
+				Dungeon.visited = new String[0];
 				int r = g.rarity;
 				Forge.forge(hero, g);
 				fo &= r == g.rarity && Rarity.mult(g) > 2.5f;
-				com.qsr.customspd.Statistics.deepestFloor = before;
+				Dungeon.visited = before;
 				log((fo ? "OK" : "FALHA") + " forja de raridade");
 			}
 			ok = Breach.walls(6) == 0 && Breach.walls(7) == 1 && Breach.walls(10) == 2

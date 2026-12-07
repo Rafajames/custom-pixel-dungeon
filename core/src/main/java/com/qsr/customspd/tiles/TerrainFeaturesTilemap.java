@@ -84,6 +84,13 @@ public class TerrainFeaturesTilemap extends DungeonTilemap {
 		else if (Dungeon.level instanceof CityLevel || Dungeon.level instanceof CityBossLevel) stage = 3;
 		else if (Dungeon.level instanceof HallsLevel || Dungeon.level instanceof HallsBossLevel || Dungeon.level instanceof LastLevel) stage = 4;
 		else stage = 1;
+		//os cenários extras já trazem a própria grama nos blocos; não desenhar a da região por cima
+		String tiles = Dungeon.level.tilesTex();
+		if (tiles != null && tiles.startsWith("environment/worlds/")
+				&& (tile == Terrain.HIGH_GRASS || tile == Terrain.FURROWED_GRASS || tile == Terrain.GRASS)){
+			return -1;
+		}
+
 		if (tile == Terrain.HIGH_GRASS){
 			return 9 + 16*stage + (DungeonTileSheet.tileVariance[pos] >= 50 ? 1 : 0);
 		} else if (tile == Terrain.FURROWED_GRASS){

@@ -187,6 +187,29 @@ public class Dungeon {
 		return target;
 	}
 
+	/** Andar mais fundo já visitado, na mesma contagem mostrada na tela (depth é só a região). */
+	public static int deepestNumber(){
+		int best = number(levelName);
+		if (visited != null) for (String name : visited) best = Math.max(best, number(name));
+		return best;
+	}
+
+	/** andares com caldeirão de alquimia: um a cada 5 (a cidade é o andar 1) */
+	public static boolean labFloor(String name){
+		int n = number(name) - 1;
+		if (n <= 0) n = depth; //fora do caminho principal
+		return n % 5 == seed % 3 + 2;
+	}
+
+	private static int number(String name){
+		if (layout == null || name == null) return 0;
+		try {
+			return Integer.parseInt(floorLabel(name));
+		} catch (NumberFormatException e) {
+			return 0; //fora do caminho principal
+		}
+	}
+
 	/** Quanto o herói já avançou dentro da região atual: 0 no primeiro andar, perto de 1 antes do chefe. */
 	public static float regionProgress(){
 		if (layout == null || levelName == null || bossLevel()) return 0;
