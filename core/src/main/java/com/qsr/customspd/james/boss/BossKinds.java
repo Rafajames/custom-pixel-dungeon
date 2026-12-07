@@ -53,7 +53,7 @@ public class BossKinds {
 		@Override
 		protected boolean special() {
 			if (Dungeon.level.water[pos] && HP < HT) {
-				HP = Math.min(HT, HP + 2 + tier * 2);
+				HP = Math.min(HT, HP + regen());
 				if (sprite != null) sprite.emitter().burst(Speck.factory(Speck.HEALING), 2);
 			}
 			if (phase2 && turn % 6 == 0 && heroInReach(6)) {
@@ -85,7 +85,7 @@ public class BossKinds {
 		@Override
 		protected boolean special() {
 			if (hidden) {
-				HP = Math.min(HT, HP + Math.max(1, HT / 60));
+				HP = Math.min(HT, HP + regen());
 				if (turn % 3 == 0 && sprite != null && Dungeon.level.heroFOV[pos]) CellEmitter.get(pos).burst(Speck.factory(Speck.STEAM), 2);
 				if (++hideTurns > 12) reveal(false);
 				return true;
@@ -395,7 +395,7 @@ public class BossKinds {
 	public static class FurnaceDemon extends BossMob {
 		{ spriteClass = BossSprites.FurnaceDemon.class; properties.add(Property.FIERY); properties.add(Property.DEMONIC); }
 		@Override public String name() { return "Demônio da Fornalha"; }
-		@Override public String description() { return "Cada fornalha acesa o cura e o deixa mais forte."; }
+		@Override public String description() { return "Fornalhas acesas o curam, e cada uma o deixa mais forte."; }
 		@Override public String hint() { return "Abra as válvulas para apagar as fornalhas que alimentam o demônio."; }
 		@Override public String hint2() { return "O chão começa a pegar fogo!"; }
 		int lit() {
@@ -409,7 +409,7 @@ public class BossKinds {
 		@Override
 		protected boolean special() {
 			int lit = lit();
-			if (lit > 0 && HP < HT) HP = Math.min(HT, HP + lit * (1 + tier));
+			if (lit > 0 && HP < HT) HP = Math.min(HT, HP + regen());
 			if (lit > 0 && turn % 3 == 0) {
 				for (int c : around(pos, false)) if (Random.Int(4) == 0 && !Dungeon.level.water[c]) GameScene.add(Blob.seed(c, 2, Fire.class));
 			}
@@ -540,7 +540,7 @@ public class BossKinds {
 		@Override
 		protected boolean special() {
 			if (buff(Burning.class) == null && HP < HT) {
-				HP = Math.min(HT, HP + Math.max(1, HT * 3 / 100));
+				HP = Math.min(HT, HP + regen());
 				if (sprite != null && turn % 2 == 0) sprite.emitter().burst(Speck.factory(Speck.HEALING), 1);
 			}
 			BossFloor f = floor();
@@ -619,7 +619,7 @@ public class BossKinds {
 		@Override
 		protected boolean special() {
 			if (hiddenTurns > 0) {
-				HP = Math.min(HT, HP + HT / 50);
+				HP = Math.min(HT, HP + regen());
 				if (--hiddenTurns == 0) {
 					invisible = Math.max(0, invisible - 1);
 					BossFloor f = floor();

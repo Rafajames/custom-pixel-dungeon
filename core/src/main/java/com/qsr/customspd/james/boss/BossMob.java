@@ -42,20 +42,36 @@ public abstract class BossMob extends Mob {
 	protected int pendingType = 0;
 	private boolean announced = false;
 
+	/** força por região, igual aos chefes originais (Goo, Tengu, DM-300, Rei Anão, punhos do Yog) */
+	private static final int[] DEFENSE = {8, 15, 15, 22, 20};
+	private static final int[] ACCURACY = {10, 20, 20, 26, 36};
+	private static final int[] DMG_MIN = {1, 6, 15, 15, 18};
+	private static final int[] DMG_MAX = {8, 12, 25, 25, 36};
+	private static final int[] ARMOR = {2, 5, 10, 10, 15};
+
+	private int region() { return Math.max(0, Math.min(4, tier)); }
+
+	private void stats() {
+		defenseSkill = DEFENSE[region()];
+		EXP = 10 + region() * 10;
+	}
+
+	/** cura por turno: no ritmo do Goo, crescendo por região */
+	protected int regen() { return 1 + region(); }
+
 	/** força: tier 0..4 e vida total */
 	public void setup(int tier, int hp) {
 		this.tier = tier;
 		HP = HT = hp;
-		defenseSkill = 8 + tier * 5;
-		EXP = 15 + tier * 8;
+		stats();
 	}
 
 	public abstract String hint();
 	public String hint2() { return null; }
 
-	@Override public int attackSkill(Char target) { return 16 + tier * 8; }
-	@Override public int damageRoll() { return Math.round(Random.NormalIntRange(3 + tier * 4, 8 + tier * 7) * damageMul()); }
-	@Override public int drRoll() { return super.drRoll() + Random.NormalIntRange(tier, 2 + tier * 3); }
+	@Override public int attackSkill(Char target) { return ACCURACY[region()]; }
+	@Override public int damageRoll() { return Math.round(Random.NormalIntRange(DMG_MIN[region()], DMG_MAX[region()]) * damageMul()); }
+	@Override public int drRoll() { return super.drRoll() + Random.NormalIntRange(0, ARMOR[region()]); }
 
 	protected float damageMul() { return 1f; }
 
@@ -252,6 +268,7 @@ public abstract class BossMob extends Mob {
 	public void restoreFromBundle(Bundle b) {
 		super.restoreFromBundle(b);
 		tier = b.getInt("tier");
+		stats();
 		phase2 = b.getBoolean("phase2");
 		turn = b.getInt("turn");
 		announced = b.getBoolean("announced");

@@ -264,6 +264,19 @@ public class AutoTest {
 
 	/** os 17 chefes: mapas, figuras, e uma luta de verdade com troca de mapa */
 	private static void chefes() {
+		//equilíbrio: Yog sempre no fim, vida por categoria e força igual depois de salvar
+		try {
+			com.qsr.customspd.james.boss.BossMob b = com.watabou.utils.Reflection.newInstance(com.qsr.customspd.james.boss.Bosses.def("trevas").cls);
+			b.setup(2, com.qsr.customspd.james.boss.Bosses.bossHP(2, com.qsr.customspd.james.boss.Bosses.ARENA));
+			com.watabou.utils.Bundle bb = new com.watabou.utils.Bundle();
+			bb.put("b", b);
+			com.qsr.customspd.james.boss.BossMob c = (com.qsr.customspd.james.boss.BossMob) bb.get("b");
+			boolean ok = !com.qsr.customspd.james.boss.Bosses.regionAlt(4) && b.attackSkill(Dungeon.hero) == 20
+					&& c.defenseSkill(Dungeon.hero) == b.defenseSkill(Dungeon.hero) && c.HT == b.HT;
+			log((ok ? "OK" : "FALHA") + " equilibrio vida=" + b.HT);
+		} catch (Throwable e) {
+			log("FALHA equilibrio: " + e);
+		}
 		for (String k : com.qsr.customspd.james.boss.Bosses.DEFS.keySet()) {
 			try {
 				String err = com.qsr.customspd.levels.BossFloor.selfTest(k);

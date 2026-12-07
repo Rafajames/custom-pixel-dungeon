@@ -1,5 +1,6 @@
 package com.qsr.customspd.james.boss;
 
+import com.qsr.customspd.Challenges;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.Statistics;
 import com.qsr.customspd.actors.Char;
@@ -59,7 +60,7 @@ public class Bosses {
 		def("mimico", "Mímico Sombrio", 1, REGION, true, BossKinds.ShadowMimic.class);
 		def("dragaoprof", "Dragão das Profundezas", 2, REGION, false, BossKinds.DeepWyrm.class);
 		def("maquina", "Máquina de Guerra", 3, REGION, true, BossKinds.WarMachine.class);
-		def("trevas", "Senhor das Trevas", 4, REGION, false, BossKinds.DarkLord.class);
+		def("trevas", "Senhor das Trevas", 4, ARENA, false, BossKinds.DarkLord.class);
 		def("dragaov", "Dragão Vermelho", 2, ARENA, false, BossKinds.RedDragon.class);
 		def("diamante", "Rei de Diamante", 3, ARENA, true, BossKinds.DiamondKing.class);
 		def("fornalha", "Demônio da Fornalha", 1, ARENA, true, BossKinds.FurnaceDemon.class);
@@ -74,12 +75,20 @@ public class Bosses {
 		def("sombrio", "Cavaleiro Sombrio", 4, QUEST, false, BossKinds.DreadKnight.class);
 	}
 
-	public static final String[] REGION_ALT = {"lagarto", "mimico", "dragaoprof", "maquina", "trevas"};
-	public static final String[] ARENA_KINDS = {"dragaov", "diamante", "fornalha", "demonio", "elemental", "troll", "bruxa"};
+	public static final String[] REGION_ALT = {"lagarto", "mimico", "dragaoprof", "maquina"};
+	public static final String[] ARENA_KINDS = {"dragaov", "diamante", "fornalha", "demonio", "elemental", "troll", "bruxa", "trevas"};
 	public static final String[] QUEST_KINDS = {"ratazana", "lich", "golem", "general", "sombrio"};
 	public static final String[] QUEST_LEVELS = {"missao1", "missao2", "missao3", "missao4", "missao5"};
-	private static final int[] REGION_HP = {150, 260, 380, 460, 800};
-	private static final int[] QUEST_HP = {90, 180, 280, 360, 520};
+	/** vida do chefe original de cada região (na 5ª, 800: o Yog luta junto dos punhos) */
+	private static final int[] REGION_HP = {100, 200, 300, 300, 800};
+	private static final float QUEST_PART = 0.8f, ARENA_PART = 0.6f;
+
+	/** vida do chefe novo: parte da vida do chefe da região */
+	public static int bossHP(int region, int category) {
+		float hp = REGION_HP[region] * (category == QUEST ? QUEST_PART : category == ARENA ? ARENA_PART : 1f);
+		if (Dungeon.isChallenged(Challenges.STRONGER_BOSSES)) hp *= 1.25f;
+		return Math.round(hp * timelineMul());
+	}
 
 	public static Def def(String id) {
 		return DEFS.get(id);
@@ -189,9 +198,9 @@ public class Bosses {
 		return order[k % order.length];
 	}
 
-	/** o chefe da região é o original ou o novo, sorteado por partida */
+	/** o chefe da região é o original ou o novo, sorteado por partida; o último é sempre o Yog */
 	public static boolean regionAlt(int region) {
-		return mix(Dungeon.seed + 13L * timeline(), region) % 2 == 1;
+		return region < REGION_ALT.length && mix(Dungeon.seed + 13L * timeline(), region) % 2 == 1;
 	}
 
 	public static String questFloor(int region) {
@@ -211,12 +220,12 @@ public class Bosses {
 		if (s.getBoss() && s.getDepth() % 5 == 0 && s.getDepth() >= 5 && s.getDepth() <= 25) {
 			int r = s.getDepth() / 5 - 1;
 			if (!regionAlt(r)) return null;
-			return new BossFloor(REGION_ALT[r], r, Math.round(REGION_HP[r] * timelineMul()));
+			return new BossFloor(REGION_ALT[r], r, bossHP(r, REGION));
 		}
 		int k = arenaIndex(name);
 		if (k >= 0) {
 			int tier = Math.max(0, Math.min(4, (s.getDepth() - 1) / 5));
-			return new BossFloor(arenaKind(k), tier, Math.round((70 + 24 * k) * timelineMul()));
+			return new BossFloor(arenaKind(k), tier, bossHP(tier, ARENA));
 		}
 		return null;
 	}
@@ -231,7 +240,7 @@ public class Bosses {
 		int r = Math.max(0, questRegion(name));
 		f.kind = QUEST_KINDS[r];
 		f.tier = r;
-		f.bossHP = Math.round(QUEST_HP[r] * timelineMul());
+		f.bossHP = bossHP(r, QUEST);
 	}
 
 	// ---------- missões: a porta secreta ----------
