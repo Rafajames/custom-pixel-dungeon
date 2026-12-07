@@ -99,6 +99,7 @@ public class WandOfFireblast extends DamageWand {
 				GameScene.updateMap(cell);
 			}
 
+			thaw(cell); //derrete o gelo antes, senão ele apagaria este fogo
 			GameScene.add( Blob.seed( cell, 1+chargesPerCast(), Fire.class ) );
 
 			Char ch = Actor.findChar( cell );
@@ -126,6 +127,17 @@ public class WandOfFireblast extends DamageWand {
 						break;
 				}
 			}
+		}
+	}
+
+	/** o fogo derrete o gelo do chão e descongela quem está na casa */
+	static void thaw(int cell){
+		com.qsr.customspd.actors.blobs.Blob ice = Dungeon.level.blobs.get(com.qsr.customspd.actors.blobs.Freezing.class);
+		if (ice != null && ice.volume > 0) ice.clear(cell);
+		Char ch = Actor.findChar(cell);
+		if (ch != null) {
+			Buff.detach(ch, com.qsr.customspd.actors.buffs.Frost.class);
+			Buff.detach(ch, com.qsr.customspd.actors.buffs.Chill.class);
 		}
 	}
 

@@ -25,6 +25,8 @@ import com.qsr.customspd.Assets;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Actor;
 import com.qsr.customspd.actors.Char;
+import com.qsr.customspd.actors.blobs.Blob;
+import com.qsr.customspd.actors.blobs.Freezing;
 import com.qsr.customspd.actors.blobs.Fire;
 import com.qsr.customspd.actors.buffs.Buff;
 import com.qsr.customspd.actors.buffs.Chill;
@@ -58,24 +60,10 @@ public class WandOfFrost extends DamageWand {
 	@Override
 	public void onZap(Ballistica bolt) {
 
-		Heap heap = Dungeon.level.heaps.get(bolt.collisionPos);
-		if (heap != null) {
-			heap.freeze();
-		}
-
-		Fire fire = (Fire) Dungeon.level.blobs.get(Fire.class);
-		if (fire != null && fire.volume > 0) {
-			fire.clear( bolt.collisionPos );
-		}
-
+		//o tiro para uma casa antes do fogo eterno, então apaga a casa seguinte também
 		MagicalFireRoom.EternalFire eternalFire = (MagicalFireRoom.EternalFire)Dungeon.level.blobs.get(MagicalFireRoom.EternalFire.class);
-		if (eternalFire != null && eternalFire.volume > 0) {
-			eternalFire.clear( bolt.collisionPos );
-			//bolt ends 1 tile short of fire, so check next tile too
-			if (bolt.path.size() > bolt.dist+1){
-				eternalFire.clear( bolt.path.get(bolt.dist+1) );
-			}
-
+		if (eternalFire != null && eternalFire.volume > 0 && bolt.path.size() > bolt.dist+1) {
+			eternalFire.clear( bolt.path.get(bolt.dist+1) );
 		}
 
 		//área em círculo: +0 a +2 = 5 casas e 3 turnos; +3 a +6 = 13 casas e 4; +7 ou mais = 21 casas e 5
@@ -84,6 +72,7 @@ public class WandOfFrost extends DamageWand {
 		int turns = turnsFor(lvl);
 		int center = bolt.collisionPos;
 		com.qsr.customspd.james.Fx.frostCell(center, 0f);
+		if (!Dungeon.level.solid[center]) iceGround(center, turns);
 
 		Char ch = Actor.findChar(center);
 		if (ch != null){
@@ -105,12 +94,24 @@ public class WandOfFrost extends DamageWand {
 				if (path.collisionPos != cell) continue;
 				float delay = 0.18f * (float)Math.sqrt(d2);
 				com.qsr.customspd.james.Fx.frostCell(cell, delay);
+				iceGround(cell, turns);
 				Char other = Actor.findChar(cell);
 				if (other != null && other != curUser && other.alignment != Char.Alignment.ALLY) {
 					freeze(other, false, turns, delay);
 				}
 			}
 		}
+	}
+
+	/** apaga o fogo na hora, congela os itens e deixa o gelo da armadilha no chão */
+	private static void iceGround(int cell, int turns){
+		Fire fire = (Fire) Dungeon.level.blobs.get(Fire.class);
+		if (fire != null && fire.volume > 0) fire.clear(cell);
+		MagicalFireRoom.EternalFire eternal = (MagicalFireRoom.EternalFire)Dungeon.level.blobs.get(MagicalFireRoom.EternalFire.class);
+		if (eternal != null && eternal.volume > 0) eternal.clear(cell);
+		Heap heap = Dungeon.level.heaps.get(cell);
+		if (heap != null) heap.freeze();
+		com.qsr.customspd.scenes.GameScene.add(Blob.seed(cell, turns, Freezing.class));
 	}
 
 	/** raio ao quadrado da área */
@@ -147,8 +148,11 @@ public class WandOfFrost extends DamageWand {
 				//herói e aliados só ficam resfriados
 				Buff.affect(ch, Chill.class, 2+buffedLvl());
 			} else {
-				Buff.affect(ch, Frost.class, turns);
-				if (ch.buff(Frost.class) != null) ch.sprite.iceRise(delay);
+				Frost frost = Buff.affect(ch, Frost.class, turns);
+				if (ch.buff(Frost.class) != null) {
+					frost.fromWand = true; //o gelo do chão não prolonga este congelamento
+					ch.sprite.iceRise(delay);
+				}
 			}
 		}
 	}
@@ -163,10 +167,14 @@ public class WandOfFrost extends DamageWand {
 			rat.HP = rat.HT = 500;
 			com.qsr.customspd.scenes.GameScene.add(rat);
 			curUser = hero;
+			com.qsr.customspd.scenes.GameScene.add(Blob.seed(cell, 3, Fire.class));
 			new WandOfFrost().onZap(new Ballistica(hero.pos, cell, Ballistica.MAGIC_BOLT));
 			boolean ok = rat.buff(Frost.class) != null && areaFor(0) == 1 && areaFor(3) == 4 && areaFor(7) == 5;
+			ok &= Blob.volumeAt(cell, Freezing.class) > 0 && Blob.volumeAt(cell, Fire.class) == 0;
 			rat.damage(1, hero);
 			ok &= rat.buff(Frost.class) == null;
+			WandOfFireblast.thaw(cell);
+			ok &= Blob.volumeAt(cell, Freezing.class) == 0;
 			rat.destroy();
 			rat.sprite.killAndErase();
 			return ok;

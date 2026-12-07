@@ -45,6 +45,22 @@ public class Frost extends FlavourBuff {
 
 	public static final float DURATION	= 10f;
 
+	/** congelado pela varinha de gelo: duração fixa */
+	public boolean fromWand;
+	private static final String FROM_WAND = "from_wand";
+
+	@Override
+	public void storeInBundle( com.watabou.utils.Bundle bundle ) {
+		super.storeInBundle( bundle );
+		bundle.put( FROM_WAND, fromWand );
+	}
+
+	@Override
+	public void restoreFromBundle( com.watabou.utils.Bundle bundle ) {
+		super.restoreFromBundle( bundle );
+		fromWand = bundle.getBoolean( FROM_WAND );
+	}
+
 	{
 		type = buffType.NEGATIVE;
 		announced = true;

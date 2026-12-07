@@ -69,7 +69,7 @@ public class Freezing extends Blob {
 		Char ch = Actor.findChar( cell );
 		if (ch != null && !ch.isImmune(Freezing.class)) {
 			if (ch.buff(Frost.class) != null){
-				Buff.affect(ch, Frost.class, 2f);
+				if (!ch.buff(Frost.class).fromWand) Buff.affect(ch, Frost.class, 2f);
 			} else {
 				Chill chill = ch.buff(Chill.class);
 				float turnsToAdd = Dungeon.level.water[cell] ? 5f : 3f;
