@@ -251,6 +251,18 @@ public class StaffSpecial {
 					GameScene.add(Blob.seed(c, 1 + cost, Fire.class));
 				}
 			}
+			//varinha +15: a explosão destrói o desenho das paredes comuns da área (continuam sólidas)
+			if (lvl >= 15) {
+				boolean any = false;
+				for (Integer c : cells) {
+					if (Breach.canBreak(c)) {
+						RubbleWall.add(c);
+						Fx.burst(c, 0x8A8A8A, 8);
+						any = true;
+					}
+				}
+				if (any) Camera.main.shake(6f, 0.5f);
+			}
 			//o herói pode queimar na grama, mas os pergaminhos não
 			scrollShieldUntil = Actor.now() + 20f;
 			GasBlast.check(); //explode o gás na hora

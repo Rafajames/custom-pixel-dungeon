@@ -252,14 +252,8 @@ public class Artifact extends KindofMisc {
 	
 	private static final String EXP = "exp";
 	public void cheatRefill(){
-		if (chargeCap > 0 && charge < chargeCap
-				&& (this instanceof CloakOfShadows || this instanceof EtherealChains
-				|| this instanceof HornOfPlenty || this instanceof TimekeepersHourglass
-				|| this instanceof TalismanOfForesight || this instanceof UnstableSpellbook
-				|| this instanceof MasterThievesArmband
-				|| this instanceof com.qsr.customspd.james.ElementalOrb
-				|| (this instanceof com.qsr.customspd.james.Treasure
-					&& !(this instanceof com.qsr.customspd.james.Treasure.Reliquary)))) {
+		//James: todo artefato com carga (inclui Tomo, Sandálias, Chave Esqueleto e Relicário)
+		if (chargeCap > 0 && charge < chargeCap) {
 			charge = chargeCap;
 			updateQuickslot();
 		}

@@ -803,6 +803,16 @@ public class Hero extends Char {
 			for (com.qsr.customspd.items.artifacts.Artifact a : belongings.getAllItems(com.qsr.customspd.items.artifacts.Artifact.class)) {
 				a.cheatRefill();
 			}
+			//poderes da armadura de classe
+			if (belongings.armor() instanceof com.qsr.customspd.items.armor.ClassArmor) {
+				((com.qsr.customspd.items.armor.ClassArmor) belongings.armor()).charge = 100;
+			}
+			//habilidades de arma do Duelista
+			com.qsr.customspd.items.weapon.melee.MeleeWeapon.Charger wch = buff(com.qsr.customspd.items.weapon.melee.MeleeWeapon.Charger.class);
+			if (wch != null) {
+				wch.charges = wch.chargeCap();
+				wch.secondCharges = wch.secondChargeCap();
+			}
 		}
 		
 		//calls to dungeon.observe will also update hero's local FOV.
