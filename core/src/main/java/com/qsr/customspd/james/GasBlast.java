@@ -33,7 +33,7 @@ public class GasBlast {
 	private static final int ROOM_PAUSE = 10, CRACK_PAUSE = 36;
 
 	@SuppressWarnings("unchecked")
-	private static boolean gasAt(int cell){
+	public static boolean gasAt(int cell){
 		for (Class<?> g : GASES) if (Blob.volumeAt(cell, (Class<? extends Blob>)g) > 0) return true;
 		return false;
 	}

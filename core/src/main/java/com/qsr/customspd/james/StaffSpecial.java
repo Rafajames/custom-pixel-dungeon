@@ -1,5 +1,8 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.actors.blobs.Web;
+import com.qsr.customspd.actors.blobs.CorrosiveGas;
+import com.qsr.customspd.actors.buffs.Cripple;
 import com.qsr.customspd.Assets;
 import com.qsr.customspd.Badges;
 import com.qsr.customspd.Dungeon;
@@ -77,6 +80,15 @@ public class StaffSpecial {
 
 	/** cargas do especial que está sendo resolvido (0 = nenhum) */
 	public static int casting = 0;
+
+	/** até esse tempo os pergaminhos do herói não queimam (fogo do próprio especial) */
+	public static float scrollShieldUntil = 0f;
+
+	/** pergaminhos protegidos? (o limite de 20 evita sobra de uma partida anterior) */
+	public static boolean scrollsSafe() {
+		float left = scrollShieldUntil - Actor.now();
+		return left > 0f && left <= 21f;
+	}
 
 	public static final String INFO = "Do +5 em diante, o disparo atinge uma área (maior a cada nível) "
 			+ "e gasta 2 cargas, ou 3 do +8 em diante, mais forte. Com 1 carga, dispara normal.";
@@ -229,27 +241,42 @@ public class StaffSpecial {
 			Fx.ring(center, 0xFFAA33, radius(lvl));
 			for (Integer c : cells) {
 				if (Random.Int(3) == 0) Fx.fireBlast(c, 0);
-				//só queima obstáculos (barricada, estante, porta)
-				if (Dungeon.level.flamable[c] && Dungeon.level.solid[c]) {
-					GameScene.add(Blob.seed(c, 2, Fire.class));
+				//como a varinha de fogo: abre a porta, derrete o gelo e acende a casa
+				if (Dungeon.level.map[c] == Terrain.DOOR) {
+					Level.set(c, Terrain.OPEN_DOOR);
+					GameScene.updateMap(c);
+				}
+				if (!Dungeon.level.solid[c] || Dungeon.level.flamable[c]) {
+					WandOfFireblast.thaw(c);
+					GameScene.add(Blob.seed(c, 1 + cost, Fire.class));
 				}
 			}
+			//o herói pode queimar na grama, mas os pergaminhos não
+			scrollShieldUntil = Actor.now() + 20f;
+			GasBlast.check(); //explode o gás na hora
 			GameScene.flash(0x663300, true);
 			Camera.main.shake(4f, 0.35f);
 			Sample.INSTANCE.play(Assets.Sounds.BLAST);
 			for (Char ch : targets) {
 				damage(wand, ch, ch == primary, strong, cost);
-				if (ch.isAlive()) Buff.affect(ch, Burning.class).reignite(ch);
+				if (ch.isAlive()) {
+					Buff.affect(ch, Burning.class).reignite(ch);
+					//efeito por carga, como na varinha de fogo
+					if (cost == 2) Buff.affect(ch, Cripple.class, 4f);
+					else if (cost >= 3) Buff.affect(ch, Paralysis.class, 4f);
+				}
 			}
 			ArrayList<Char> thrown = new ArrayList<>(targets);
 			if (cells.contains(hero.pos)) {
-				int self = Math.max(1, Math.round(roll(wand, lvl) * strong * 0.35f));
-				//queima um turno só, para não dar tempo de queimar a mochila
-				if (hero.buff(Burning.class) == null) Buff.affect(hero, Burning.class).reignite(hero, 1f);
-				hero.damage(self, wand);
-				if (!hero.isAlive()) {
-					die(wand);
-					return;
+				//armadura Ancestral: imune ao fogo (não leva dano nem queima)
+				if (!ElementArmor.fireproof(hero)) {
+					int self = Math.max(1, Math.round(roll(wand, lvl) * strong * 0.35f));
+					if (hero.buff(Burning.class) == null) Buff.affect(hero, Burning.class).reignite(hero, 1f);
+					hero.damage(self, wand);
+					if (!hero.isAlive()) {
+						die(wand);
+						return;
+					}
 				}
 				thrown.add(hero);
 			}
@@ -272,6 +299,8 @@ public class StaffSpecial {
 				int dx = c % w - center % w, dy = c / w - center / w;
 				Fx.frostCell(c, 0.12f * (float) Math.sqrt(dx * dx + dy * dy));
 				if (fire != null && fire.volume > 0) fire.clear(c);
+				//gelo no chão e itens congelados, como a varinha (menos onde o herói está)
+				if (!Dungeon.level.solid[c] && c != hero.pos) WandOfFrost.iceGround(c, WandOfFrost.turnsFor(lvl));
 			}
 			Sample.INSTANCE.play(Assets.Sounds.SHATTER);
 			for (Char ch : targets) {
@@ -304,6 +333,18 @@ public class StaffSpecial {
 
 		} else if (wand instanceof WandOfDisintegration) {
 			Sample.INSTANCE.play(Assets.Sounds.RAY);
+			//como a varinha: limpa teias e destrói o que é inflamável
+			Blob web = Dungeon.level.blobs.get(Web.class);
+			boolean changed = false;
+			for (Integer c : cells) {
+				if (web != null && web.volume > 0) web.clear(c);
+				if (Dungeon.level.flamable[c]) {
+					Dungeon.level.destroy(c);
+					GameScene.updateMap(c);
+					changed = true;
+				}
+			}
+			if (changed) Dungeon.observe();
 			for (Char ch : targets) {
 				hero.sprite.parent.add(new Beam.DeathRay(mid(hero), mid(ch)));
 				ch.sprite.centerEmitter().burst(PurpleParticle.BURST, 8);
@@ -350,6 +391,8 @@ public class StaffSpecial {
 
 		} else if (wand instanceof WandOfCorrosion) {
 			Sample.INSTANCE.play(Assets.Sounds.GAS);
+			//como a varinha: solta a nuvem corrosiva no alvo
+			GameScene.add(Blob.seed(center, 50 + 10 * lvl, CorrosiveGas.class));
 			for (Integer c : cells) CellEmitter.get(c).burst(Speck.factory(Speck.CORROSION), 2);
 			for (Char ch : targets) {
 				wand.wandProc(ch, lvl, cost);

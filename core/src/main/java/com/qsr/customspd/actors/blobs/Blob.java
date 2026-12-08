@@ -247,6 +247,11 @@ public class Blob extends Actor {
 		if (gas != null){
 			level.blobs.put( type, gas );
 			gas.seed( level, cell, amount );
+			//James: gás solto onde já há fogo explode na hora
+			if (level == Dungeon.level && !(gas instanceof com.qsr.customspd.actors.blobs.Fire)
+					&& com.qsr.customspd.james.GasBlast.gasAt(cell)) {
+				com.qsr.customspd.james.GasBlast.check();
+			}
 		}
 		
 		return gas;

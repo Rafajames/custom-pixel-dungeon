@@ -133,7 +133,7 @@ public class WandOfFireblast extends DamageWand {
 	}
 
 	/** o fogo derrete o gelo do chão e descongela quem está na casa */
-	static void thaw(int cell){
+	public static void thaw(int cell){
 		com.qsr.customspd.actors.blobs.Blob ice = Dungeon.level.blobs.get(com.qsr.customspd.actors.blobs.Freezing.class);
 		if (ice != null && ice.volume > 0) ice.clear(cell);
 		Char ch = Actor.findChar(cell);

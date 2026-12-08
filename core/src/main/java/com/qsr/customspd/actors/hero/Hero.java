@@ -2256,6 +2256,10 @@ public class Hero extends Char {
 				&& belongings.armor().hasGlyph(Brimstone.class, this)){
 			return true;
 		}
+		//James: armaduras especiais deixam o herói imune ao próprio elemento
+		if (belongings.armor() != null && com.qsr.customspd.james.ElementArmor.immune(belongings.armor(), effect)) {
+			return true;
+		}
 		return super.isImmune(effect);
 	}
 

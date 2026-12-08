@@ -23,6 +23,7 @@ package com.qsr.customspd.actors.buffs;
 
 import com.qsr.customspd.Badges;
 import com.qsr.customspd.Dungeon;
+import com.qsr.customspd.actors.Actor;
 import com.qsr.customspd.actors.Char;
 import com.qsr.customspd.actors.blobs.Blob;
 import com.qsr.customspd.actors.blobs.Fire;
@@ -92,6 +93,12 @@ public class Burning extends Buff implements Hero.Doom {
 	@Override
 	public boolean act() {
 		
+		//James: quem queima dentro de gás inflamável acende a nuvem
+		if (target.isAlive() && com.qsr.customspd.james.GasBlast.gasAt(target.pos)) {
+			com.qsr.customspd.scenes.GameScene.add(com.qsr.customspd.actors.blobs.Blob.seed(target.pos, 2, com.qsr.customspd.actors.blobs.Fire.class));
+			com.qsr.customspd.james.GasBlast.check();
+		}
+
 		if (target.isAlive() && !target.isImmune(getClass())) {
 			
 			int damage = Random.NormalIntRange( 1, 3 + Dungeon.scalingDepth()/4 );
@@ -112,7 +119,7 @@ public class Burning extends Buff implements Hero.Doom {
 					//does not reach inside of containers
 					if (hero.buff(LostInventory.class) == null) {
 						for (Item i : hero.belongings.backpack.items) {
-							if (!i.unique && (i instanceof Scroll || i instanceof MysteryMeat || i instanceof FrozenCarpaccio)) {
+							if (!i.unique && ((i instanceof Scroll && !com.qsr.customspd.james.StaffSpecial.scrollsSafe()) || i instanceof MysteryMeat || i instanceof FrozenCarpaccio)) {
 								burnable.add(i);
 							}
 						}
