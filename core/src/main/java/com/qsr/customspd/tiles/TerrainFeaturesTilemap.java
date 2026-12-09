@@ -87,8 +87,8 @@ public class TerrainFeaturesTilemap extends DungeonTilemap {
 		else stage = 1;
 		//os cenários extras já trazem a própria grama nos blocos; não desenhar a da região por cima
 		String tiles = Dungeon.level.tilesTex();
-		if (tiles != null && tiles.startsWith("environment/worlds/")
-				&& (tile == Terrain.HIGH_GRASS || tile == Terrain.FURROWED_GRASS || tile == Terrain.GRASS)){
+		//James: a grama agora vem só dos blocos (variação 5, cogumelos e flores), sem os brotos por cima
+		if ((tile == Terrain.HIGH_GRASS || tile == Terrain.FURROWED_GRASS || tile == Terrain.GRASS)){
 			return -1;
 		}
 

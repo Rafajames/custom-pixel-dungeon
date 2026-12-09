@@ -953,6 +953,7 @@ public abstract class Level implements Bundlable {
 	public static void set( int cell, int terrain, Level level ) {
 		Painter.set( level, cell, terrain );
 		if (level == Dungeon.level) com.qsr.customspd.james.RubbleWall.onSet( cell, terrain );
+		if (level == Dungeon.level) com.qsr.customspd.james.Flora.onSet( cell, terrain );
 
 		if (terrain != Terrain.TRAP && terrain != Terrain.SECRET_TRAP && terrain != Terrain.INACTIVE_TRAP){
 			level.traps.remove( cell );

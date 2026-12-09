@@ -61,6 +61,7 @@ public class HighGrass {
 				freezeTrample = true;
 			} else {
 				Level.set(pos, Terrain.GRASS);
+				com.qsr.customspd.james.Flora.tread(pos);
 			}
 			
 		} else {

@@ -40,6 +40,8 @@ public class DungeonTerrainTilemap extends DungeonTilemap {
 
 	@Override
 	protected int getTileVisual(int pos, int tile, boolean flat) {
+		int flora = com.qsr.customspd.james.Flora.visual(pos, tile, flat);
+		if (flora >= 0) return flora;
 		int visual = DungeonTileSheet.directVisuals.get(tile, -1);
 		if (visual != -1) return DungeonTileSheet.getVisualWithAlts(visual, pos);
 
