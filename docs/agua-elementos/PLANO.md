@@ -1,6 +1,6 @@
 # Plano: água, fogo e interação entre elementos (09/12/2026)
 
-**Status: PLANEJADO. O James ainda NÃO vai implementar (09/12, 00h39).** Nada foi programado; só documentação e prévias.
+**Status: PLANEJADO e PRÉVIAS APROVADAS (James 09/12, 01h00: "Perfeito"). Ainda NÃO programado: só programar quando ele mandar.** Nada foi programado; só documentação e prévias.
 
 Pedido do James: raio conduz na água; gelo mais forte em inimigo na água; fogo + gelo vira vapor e efeitos condizentes; chama azul na varinha de fogo acima do nível 10.
 
@@ -46,4 +46,4 @@ Pedido do James: raio conduz na água; gelo mais forte em inimigo na água; fogo
 - Cenas completas (esgoto real, ratos, água com contorno): `previa-gelo.gif`, `previa-desintegracao.gif`, `previa-onda.gif` (`previa_cenas.py`).
 
 ## Pendente
-- James aprovar as prévias e mandar programar (outras varinhas já aprovadas).
+- Prévias aprovadas. Falta só o James mandar programar.
