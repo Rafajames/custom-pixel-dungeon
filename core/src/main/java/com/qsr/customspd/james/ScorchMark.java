@@ -55,7 +55,7 @@ public class ScorchMark extends CustomTilemap {
 		ScorchMark m = new ScorchMark();
 		m.variant = (wall ? 3 : 0) + Math.max(0, Math.min(2, strength));
 		m.pos(cell);
-		ArrayList<CustomTilemap> list = wall ? Dungeon.level.customWalls : Dungeon.level.customTiles;
+		java.util.Collection<CustomTilemap> list = wall ? Dungeon.level.customWalls : Dungeon.level.customTiles;
 		list.add(m);
 		if (ShatteredPixelDungeon.scene() instanceof GameScene) {
 			if (wall) ((GameScene) ShatteredPixelDungeon.scene()).addCustomWall(m);
@@ -67,7 +67,7 @@ public class ScorchMark extends CustomTilemap {
 	}
 
 	public static void removeAt(int cell) {
-		for (ArrayList<CustomTilemap> list : new ArrayList[]{Dungeon.level.customTiles, Dungeon.level.customWalls}) {
+		for (java.util.Collection<CustomTilemap> list : java.util.Arrays.asList(Dungeon.level.customTiles, Dungeon.level.customWalls)) {
 			for (CustomTilemap c : new ArrayList<>(list)) {
 				if (c instanceof ScorchMark && ((ScorchMark) c).at(cell)) {
 					list.remove(c);
