@@ -72,6 +72,7 @@ public class WandOfFrost extends DamageWand {
 		int turns = turnsFor(lvl);
 		int center = bolt.collisionPos;
 		com.qsr.customspd.james.Fx.frostCell(center, 0f);
+		com.qsr.customspd.james.IceSheet.crystal(center);
 		if (!Dungeon.level.solid[center]) iceGround(center, turns);
 
 		Char ch = Actor.findChar(center);
@@ -115,6 +116,9 @@ public class WandOfFrost extends DamageWand {
 		if (eternal != null && eternal.volume > 0) eternal.clear(cell);
 		Heap heap = Dungeon.level.heaps.get(cell);
 		if (heap != null) heap.freeze();
+		//gelo de verdade: na água dura o dobro e a água vira chão até derreter
+		if (com.qsr.customspd.james.Elements.water(cell)) turns *= 2;
+		com.qsr.customspd.james.IceSheet.add(cell, turns);
 		com.qsr.customspd.scenes.GameScene.add(Blob.seed(cell, turns, Freezing.class));
 	}
 
@@ -132,7 +136,7 @@ public class WandOfFrost extends DamageWand {
 		int damage = damageRoll();
 		if (!primary) damage = Math.max(1, damage / 2);
 		//na água: +50% de dano e congela o dobro do tempo
-		boolean wet = com.qsr.customspd.james.Elements.water(ch.pos);
+		boolean wet = com.qsr.customspd.james.Elements.water(ch.pos) || com.qsr.customspd.james.IceSheet.frozenWater(ch.pos);
 		if (wet) damage = Math.round(damage * 1.5f);
 
 		if (ch.buff(Frost.class) != null){

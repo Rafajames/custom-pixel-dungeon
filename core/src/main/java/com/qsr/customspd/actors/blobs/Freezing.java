@@ -50,6 +50,7 @@ public class Freezing extends Blob {
 					
 					if (fire != null && fire.volume > 0 && fire.cur[cell] > 0){
 						fire.clear(cell);
+						com.qsr.customspd.james.IceSheet.melt(cell);
 						off[cell] = cur[cell] = 0;
 						continue;
 					}

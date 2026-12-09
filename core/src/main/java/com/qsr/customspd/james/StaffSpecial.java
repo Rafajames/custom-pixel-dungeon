@@ -327,8 +327,9 @@ public class StaffSpecial {
 				if (!Dungeon.level.solid[c] && c != hero.pos) WandOfFrost.iceGround(c, WandOfFrost.turnsFor(lvl));
 			}
 			Sample.INSTANCE.play(Assets.Sounds.SHATTER);
+			IceSheet.crystal(center);
 			for (Char ch : targets) {
-				boolean wet = Elements.water(ch.pos);
+				boolean wet = Elements.water(ch.pos) || IceSheet.frozenWater(ch.pos);
 				damage(wand, ch, ch == primary, wet ? strong * 1.5f : strong, cost);
 				if (ch.isAlive()) {
 					Buff.affect(ch, Frost.class, (cost >= 3 ? 5f : 3f) * (wet ? 2f : 1f));

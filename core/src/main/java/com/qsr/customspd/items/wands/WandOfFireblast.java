@@ -147,6 +147,7 @@ public class WandOfFireblast extends DamageWand {
 			if (ice.cur[cell] > 0) com.qsr.customspd.james.Elements.steam(cell, lvl, false);
 			ice.clear(cell);
 		}
+		com.qsr.customspd.james.IceSheet.melt(cell);
 		Char ch = Actor.findChar(cell);
 		if (ch != null) {
 			Buff.detach(ch, com.qsr.customspd.actors.buffs.Frost.class);

@@ -169,8 +169,8 @@ public class Fx {
 		if (com.qsr.customspd.Dungeon.hero == null || com.qsr.customspd.Dungeon.hero.sprite == null
 				|| com.qsr.customspd.Dungeon.hero.sprite.parent == null
 				|| !com.qsr.customspd.Dungeon.level.heroFOV[cell]) return;
-		com.qsr.customspd.Dungeon.hero.sprite.parent.addToBack(new FrostTile(cell, delay));
-		if (Elements.water(cell)) Elements.iceEdges(cell, delay); //gelo na água ganha o contorno da água
+		//o quadrado azul saiu: o gelo agora é a camada IceSheet; aqui só os flocos caindo
+		com.qsr.customspd.effects.CellEmitter.get(cell).start(com.qsr.customspd.effects.particles.SnowParticle.FACTORY, 0.2f, 6);
 	}
 
 	private static class FrostTile extends com.watabou.noosa.ColorBlock {

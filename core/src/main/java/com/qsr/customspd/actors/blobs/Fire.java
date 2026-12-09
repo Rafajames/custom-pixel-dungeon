@@ -55,6 +55,7 @@ public class Fire extends Blob {
 					
 					if (freeze != null && freeze.volume > 0 && freeze.cur[cell] > 0){
 						freeze.clear(cell);
+						com.qsr.customspd.james.IceSheet.melt(cell);
 						off[cell] = cur[cell] = 0;
 						continue;
 					}
