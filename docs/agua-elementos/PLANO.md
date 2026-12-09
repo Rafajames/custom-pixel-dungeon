@@ -1,6 +1,10 @@
 # Plano: água, fogo e interação entre elementos (09/12/2026)
 
-**Status: PLANEJADO e PRÉVIAS APROVADAS (James 09/12, 01h00: "Perfeito"). Ainda NÃO programado: só programar quando ele mandar.** Nada foi programado; só documentação e prévias.
+**Status (09/12 12h): blocos RÁPIDO e MÉDIO PROGRAMADOS e publicados na apk (`james/Elements.java` + ganchos). Falta o bloco maior: vapor com efeito + neblina gelada (vapor+gelo) e grama variação 5. Sem teste do James ainda.**
+
+Programado: chama azul (+11, `Elements.BlueFlame`, `Burning.blue` x1,4), gelo escorregadio (`Freezing.evolve` -> `Elements.slip`, 25%/turno, inimigos e herói), gelo na água (+50% dano, congela 2x, contorno nas bordas da água), desintegração com piso queimado, raio que eletrifica a poça (`Electricity`, força 2-5), metal x1,25 no raio, gás + raio = explosão elétrica (`GasBlast.electricAt`), onda que move a água (`Elements.wave`), poças (Corrosão ácida, Terra Viva lama, Luz cega ao redor, Regeneração com plantas que prendem e grama mais alta perto da água), fogo ilumina caminho (marca o mapa) e área (soma ao campo de visão em `Level.updateFieldOfView`), fumaça visual na grama. Teia em cadeia já funcionava como no original (teia é inflamável). Lava não é afetada (`Elements.lavaFloor`). Vale para varinhas soltas e para o especial do cajado.
+
+(Histórico: plano original abaixo.)
 
 Pedido do James: raio conduz na água; gelo mais forte em inimigo na água; fogo + gelo vira vapor e efeitos condizentes; chama azul na varinha de fogo acima do nível 10.
 
