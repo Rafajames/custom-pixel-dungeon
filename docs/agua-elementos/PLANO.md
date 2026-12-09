@@ -18,12 +18,12 @@ Pedido do James: raio conduz na água; gelo mais forte em inimigo na água; fogo
 - Desintegração: o feixe é uma linha reta; só evapora a água das casas POR ONDE A LINHA PASSA (nada dos lados), soltando vapor.
 - Onda de choque: a água das casas atingidas pelo choque SOME do lugar e reaparece ANDANDO algumas casas para fora; quanto mais forte a onda, mais casas a água anda (e mais casas atingidas).
 
-## Outras varinhas com água (propostas; escolha pendente)
+## Outras varinhas com água (APROVADAS pelo James em 09/12, 00h43)
 - Corrosão: poça vira ácida (quem está nela é corroído), volta ao normal depois.
 - Terra Viva: poça vira lama, inimigos lentos.
 - Luz Prismática: reflete na água, cega área maior.
 - Regeneração: plantas na poça que prendem (antes era só grama baixa, de propósito).
-- Sem ganho: Míssil Mágico, Corrupção, Guarda, Transfusão.
+- Sem ganho: Míssil Mágico, Corrupção, Guarda, Transfusão (não entram).
 
 ## Implementação proposta (reaproveitando o original)
 - Raio na água: ao zapar com alvo na água, semear `Electricity` na poça conectada (força pelo nível); sem animação nova. Paralisia e dano vêm do blob; o herói na água também.
@@ -42,4 +42,4 @@ Pedido do James: raio conduz na água; gelo mais forte em inimigo na água; fogo
 - Scripts: Python + Pillow + numpy; leem os assets do repositório (`core/src/main/assets`) e escrevem em /tmp/art.
 
 ## Pendente
-- James escolher quais outras varinhas entram, aprovar as prévias e mandar programar.
+- James aprovar as prévias e mandar programar (outras varinhas já aprovadas).
