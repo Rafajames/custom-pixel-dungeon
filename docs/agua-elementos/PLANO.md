@@ -78,3 +78,8 @@ Pedido do James: raio conduz na água; gelo mais forte em inimigo na água; fogo
 - Visual: contorno irregular (sem simetria, sem quinas), cobre a casa inteira (nada aberto), meio transparente, degradê, brilhos, rachaduras, borda clara em cima/escura embaixo.
 - Um cristal BRANCO só no centro do ataque (modelo 5 de `cristais.png`), aparece durante o golpe e some quando o gelo termina de se formar.
 - Prévia: `previa-gelo-redondo.gif` (`previa_gelo_redondo.py`).
+
+## Marcas da explosão (James 09/12 12h42) — PROGRAMADO
+- Especial do cajado de fogo deixa fuligem em círculo (borda irregular) no piso e nas paredes alcançadas (`james/ScorchMark`, textura `custom_tiles/james_scorch.png`, 3 intensidades pela distância). Somem em ~20 turnos (`ScorchMark.Clock`). Escombros (`RubbleWall`) não são mais criados.
+- Fogo continua queimando 1+cargas turnos (3–4 no especial), como já era. Grama queima e vira cinza como no original.
+- Prévias: `previa-marcas-explosao*.gif` (`previa_marcas_explosao.py [parede|grama]`).
