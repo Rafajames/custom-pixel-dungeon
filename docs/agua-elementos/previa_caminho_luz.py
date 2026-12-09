@@ -65,6 +65,6 @@ def scene(kind):
     return out
 a=scene('luz'); b=scene('fogo'); pages=[]
 for i in range(N):
-    P=Image.new('RGB',(a[0].width,a[0].height*2+6),(22,22,22)); P.paste(a[i],(0,0)); P.paste(b[i],(0,a[0].height+6)); pages.append(P)
+    P=Image.new("RGB",(a[0].width*2+8,a[0].height),(22,22,22)); P.paste(a[i],(0,0)); P.paste(b[i],(a[0].width+8,0)); pages.append(P)
 pages[0].save('/tmp/art/previa-caminho-luz-fogo.gif',save_all=True,append_images=pages[1:],duration=[70]*(N-1)+[1300],loop=0)
 pages[11].save('/tmp/p/c11.png'); pages[35].save('/tmp/p/c35.png'); print('ok')
