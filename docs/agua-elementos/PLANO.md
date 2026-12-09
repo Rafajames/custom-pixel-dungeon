@@ -1,0 +1,45 @@
+# Plano: água, fogo e interação entre elementos (09/12/2026)
+
+**Status: PLANEJADO. O James ainda NÃO vai implementar (09/12, 00h39).** Nada foi programado; só documentação e prévias.
+
+Pedido do James: raio conduz na água; gelo mais forte em inimigo na água; fogo + gelo vira vapor e efeitos condizentes; chama azul na varinha de fogo acima do nível 10.
+
+## O que o jogo JÁ tem (conferido no código, 09/12)
+- Raio: `WandOfLightning` já dá dano cheio a todos se o alvo está na água e o salto chega a 2 casas (1 fora d'água). A animação de condução da água é a nuvem `Electricity` (`actors/blobs/Electricity.java`): espalha por casas de água (vizinhas de 4), paralisa e dá dano, com `SparkParticle` (branco, aditivo, 0,05 s) em cada casa. Hoje só armadilhas a usam (`ShockingTrap` força 10, `StormTrap` 20). O raio em si usa `Lightning.Arc` (James: 3 níveis de brilho; forte dá clarão na tela).
+- Vapor: `Speck.STEAM` (sprite branco 7x7, sobe 10–15 px/s, gira, cresce 1→2, some). Usado em `Heap.evaporateFX`, chefes e Yog. NÃO existe nuvem de vapor com efeito: só visual.
+- Fogo na água: `Burning` apaga ao entrar na água (não-voador). Gelo: `WandOfFrost.iceGround` + `Fx.frostCell` (camada 0x78C8FF).
+
+## Decidido (09/12)
+- Vale para varinhas soltas e cajados (inclui o especial, mais forte/maior).
+- Herói dentro da água também leva o raio (armadura Tempestade fica imune).
+- Gelo em inimigo na água: +50% de dano e congela o dobro do tempo; a água ao redor vira gelo (usa `iceGround`).
+- Vapor: intensidade depende do NÍVEL do ataque, nos dois sentidos (fogo em gelo/água; gelo/água em fogo, pelo nível do gelo).
+- Chama azul: varinha de fogo +11 ou mais = chama mais quente, tom azul, bônus MODERADO de dano de queimadura.
+- Desintegração: o feixe é uma linha reta; só evapora a água das casas POR ONDE A LINHA PASSA (nada dos lados), soltando vapor.
+- Onda de choque: a água das casas atingidas pelo choque SOME do lugar e reaparece ANDANDO algumas casas para fora; quanto mais forte a onda, mais casas a água anda (e mais casas atingidas).
+
+## Outras varinhas com água (propostas; escolha pendente)
+- Corrosão: poça vira ácida (quem está nela é corroído), volta ao normal depois.
+- Terra Viva: poça vira lama, inimigos lentos.
+- Luz Prismática: reflete na água, cega área maior.
+- Regeneração: plantas na poça que prendem (antes era só grama baixa, de propósito).
+- Sem ganho: Míssil Mágico, Corrupção, Guarda, Transfusão.
+
+## Implementação proposta (reaproveitando o original)
+- Raio na água: ao zapar com alvo na água, semear `Electricity` na poça conectada (força pelo nível); sem animação nova. Paralisia e dano vêm do blob; o herói na água também.
+- Vapor: nova nuvem (Blob) que só usa `Speck.STEAM`; baixo (<+3) = bloqueia visão, curto; médio (+3 a +6) = + queimadura leve; alto (+7+) = denso, queima mais, cega, dura mais, maior.
+- Fogo em gelo: derrete (gelo vira água) + vapor. Fogo em água: apaga + vapor menor.
+- Combo: fogo derrete gelo -> poça -> raio conduz -> gelo congela de novo.
+- Chama azul (+11): partículas 0x3A7BFF + núcleo claro, maiores e mais duradouras que a laranja (0xEE7722, tam. 4, 0,6 s).
+- Desintegração: usar as casas do `Ballistica` do feixe; trocar o terreno água por chão (molhado) só nelas.
+- Onda: para cada casa de água atingida, remover a água e recriá-la a N casas de distância (direção para fora do centro, N pela força; só em casas livres, sem paredes).
+- Equilíbrio: bônus moderados, nada apelão.
+
+## Prévias (Mago, Gnoll, piso da caverna reais) — nesta pasta
+- `previa-chama-azul.gif` (`previa_chama_azul.py`): laranja até +10 x azul +11.
+- `previa-agua-elementos.gif` (`previa_agua.py`): raio, gelo, vapor (3 níveis), combo.
+- `previa-varinhas-agua.gif` (`previa_varinhas_agua.py`): desintegração (só a linha), corrosão, onda (água anda), terra viva, luz, regeneração.
+- Scripts: Python + Pillow + numpy; leem os assets do repositório (`core/src/main/assets`) e escrevem em /tmp/art.
+
+## Pendente
+- James escolher quais outras varinhas entram, aprovar as prévias e mandar programar.
