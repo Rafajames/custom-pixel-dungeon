@@ -561,7 +561,9 @@ public abstract class Wand extends Item {
 
 	public int collisionProperties(int target){
 		if (cursed)     return Ballistica.MAGIC_BOLT;
-		else            return collisionProperties;
+		//James: mirar no chão para o disparo na casa escolhida (inimigo ou parede antes ainda param)
+		if (collisionProperties == Ballistica.MAGIC_BOLT) return Ballistica.MAGIC_BOLT | Ballistica.STOP_TARGET;
+		return collisionProperties;
 	}
 
 	public static class PlaceHolder extends Wand {

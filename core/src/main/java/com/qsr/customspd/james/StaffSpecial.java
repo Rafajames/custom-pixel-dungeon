@@ -150,7 +150,7 @@ public class StaffSpecial {
 	public static void cast(final Wand wand, int target, final int cost, final Callback done) {
 		final Hero hero = Dungeon.hero;
 		final int lvl = level(wand);
-		Ballistica shot = new Ballistica(hero.pos, target, Ballistica.MAGIC_BOLT);
+		Ballistica shot = new Ballistica(hero.pos, target, Ballistica.MAGIC_BOLT | Ballistica.STOP_TARGET);
 		int c = shot.collisionPos;
 		if (Dungeon.level.solid[c] && shot.dist > 0) c = shot.path.get(shot.dist - 1);
 		final int center = c;

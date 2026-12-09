@@ -55,7 +55,7 @@ public class WandOfFireblast extends DamageWand {
 		image = GeneralAsset.WAND_FIREBOLT;
 
 		//only used for targeting, actual projectile logic is Ballistica.STOP_SOLID | Ballistica.IGNORE_SOFT_SOLID
-		collisionProperties = Ballistica.WONT_STOP;
+		collisionProperties = Ballistica.STOP_TARGET | Ballistica.STOP_SOLID | Ballistica.IGNORE_SOFT_SOLID;
 	}
 
 	//1/2/3 base damage with 1/2/3 scaling based on charges used
@@ -176,7 +176,7 @@ public class WandOfFireblast extends DamageWand {
 		// 5/7/9 distance
 		final int maxDist = 3 + 2*charges + com.qsr.customspd.items.rings.RingOfSorcery.bonus(curUser)/2;
 
-		Ballistica ball = new Ballistica(curUser.pos, bolt.collisionPos, Ballistica.MAGIC_BOLT);
+		Ballistica ball = new Ballistica(curUser.pos, bolt.collisionPos, Ballistica.MAGIC_BOLT | Ballistica.STOP_TARGET);
 		impact = ball.collisionPos;
 		com.qsr.customspd.james.Elements.lightPath(ball); //o fogo ilumina o caminho
 		if (Dungeon.level.solid[impact] && ball.dist > 0) impact = ball.path.get(ball.dist - 1);
