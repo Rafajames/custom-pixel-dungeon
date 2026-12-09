@@ -33,6 +33,8 @@ Pedido do James: raio conduz na água; gelo mais forte em inimigo na água; fogo
 - Chama azul (+11): partículas 0x3A7BFF + núcleo claro, maiores e mais duradouras que a laranja (0xEE7722, tam. 4, 0,6 s).
 - Desintegração: usar as casas do `Ballistica` do feixe; trocar o terreno água por chão (molhado) só nelas.
 - Onda: para cada casa de água atingida, remover a água e recriá-la a N casas de distância (direção para fora do centro, N pela força; só em casas livres, sem paredes).
+- Bordas da água (conferido 09/12): cada casa é água inteira ou não; a borda é feita pelos 16 tiles de contorno (`DungeonTileSheet.stitchWaterTile`, vizinhos cima/direita/baixo/esquerda). Ao trocar o terreno com `Level.set` + `GameScene.updateMap(cell)`, o jogo já recalcula a casa e as 8 vizinhas (`DungeonTilemap.updateMapCell`). Então desintegração e onda devem SEMPRE mudar o terreno assim, para a água que sobra e a que reaparece ficarem com a borda certa.
+- Gelo com a borda da água (James 09/12): hoje o gelo é um quadrado azul por casa (`Fx.FrostTile`, 0x78C8FF). Passar a desenhar o gelo com a mesma máscara de contorno da água (pelos vizinhos que também têm gelo), com textura de gelo clara e brilho na borda. Prévia: `previa-gelo-borda.png`.
 - Equilíbrio: bônus moderados, nada apelão.
 
 ## Prévias (Mago, Gnoll, piso da caverna reais) — nesta pasta
