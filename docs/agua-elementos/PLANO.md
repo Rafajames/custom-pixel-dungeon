@@ -72,7 +72,7 @@ Pedido do James: raio conduz na água; gelo mais forte em inimigo na água; fogo
 - Grama ESCOLHIDA (James 09/12 01h38): variação 5 de `variacoes-grama.png` = grama baixa da folha de referência (tile 2) + grama alta atual escurecida (`flat_high_grass.png` com verdes x0,72/0,78/0,62) + grama pisada da referência. NÃO programado.
 - Pisar na grama (APROVADO como está, James 09/12 01h42; só a aparência muda para a variação 5) (conferido em `HighGrass.trample`): grama alta bloqueia a visão; ao pisar vira grama baixa (Caçadora: vira grama pisada, e pisar de novo não muda), solta folhas (`LeafParticle`, cores do andar) e pode soltar semente (~1/25) ou frutinha com talento. Prévia: `previa-grama-pisar.gif`.
 
-## Gelo novo (James 09/12 12h33) — APROVADO, NÃO programado
+## Gelo novo (James 09/12 12h33) — PROGRAMADO 12h55 (`james/IceSheet.java`, `custom_tiles/james_ice.png` 32 tiles por vizinhos, `james_ice_crystal.png`)
 - Água congela DE VERDADE (anda por cima, raio não conduz, fogo não apaga) por 6–10 turnos conforme o nível; depois volta a ser água.
 - Mesmo gelo no piso, derrete bem mais rápido (3–5 turnos). Escorrega nos dois.
 - Visual: contorno irregular (sem simetria, sem quinas), cobre a casa inteira (nada aberto), meio transparente, degradê, brilhos, rachaduras, borda clara em cima/escura embaixo.
