@@ -100,7 +100,8 @@ public class WandOfFireblast extends DamageWand {
 				GameScene.updateMap(cell);
 			}
 
-			thaw(cell); //derrete o gelo antes, senão ele apagaria este fogo
+			thaw(cell, buffedLvl()); //derrete o gelo antes, senão ele apagaria este fogo
+			if (com.qsr.customspd.james.Elements.water(cell)) com.qsr.customspd.james.Elements.steam(cell, buffedLvl(), true);
 			GameScene.add( Blob.seed( cell, 1+chargesPerCast(), Fire.class ) );
 			if (blue) GameScene.add( Blob.seed( cell, 1+chargesPerCast(), com.qsr.customspd.james.Elements.BlueFlame.class ) );
 
@@ -136,8 +137,16 @@ public class WandOfFireblast extends DamageWand {
 
 	/** o fogo derrete o gelo do chão e descongela quem está na casa */
 	public static void thaw(int cell){
+		thaw(cell, 0);
+	}
+
+	/** derrete o gelo (vapor pelo nível da varinha) */
+	public static void thaw(int cell, int lvl){
 		com.qsr.customspd.actors.blobs.Blob ice = Dungeon.level.blobs.get(com.qsr.customspd.actors.blobs.Freezing.class);
-		if (ice != null && ice.volume > 0) ice.clear(cell);
+		if (ice != null && ice.volume > 0) {
+			if (ice.cur[cell] > 0) com.qsr.customspd.james.Elements.steam(cell, lvl, false);
+			ice.clear(cell);
+		}
 		Char ch = Actor.findChar(cell);
 		if (ch != null) {
 			Buff.detach(ch, com.qsr.customspd.actors.buffs.Frost.class);

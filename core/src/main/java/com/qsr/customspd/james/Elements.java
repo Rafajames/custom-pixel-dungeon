@@ -353,6 +353,83 @@ public class Elements {
 		Dungeon.observe();
 	}
 
+	// ---------------------------------------------------------------- vapor (fogo + água/gelo)
+
+	/** vapor: nível <+3 só bloqueia a visão; +3 a +6 queima leve; +7 ou mais é denso, queima mais e cega. Em cima de gelo vira neblina gelada (lento). */
+	public static abstract class SteamBase extends Blob {
+		abstract int tier();
+
+		@Override
+		protected void evolve() {
+			int w = Dungeon.level.width(), h = Dungeon.level.height();
+			for (int i = area.left - 1; i <= area.right; i++) {
+				for (int j = area.top - 1; j <= area.bottom; j++) {
+					if (i < 0 || j < 0 || i >= w || j >= h) continue;
+					int cell = i + j * w;
+					if (cur[cell] > 0) {
+						Char ch = Actor.findChar(cell);
+						if (ch != null && ch.isAlive()) touch(ch, cell);
+						off[cell] = cur[cell] - 1;
+						volume += off[cell];
+					} else {
+						off[cell] = 0;
+					}
+				}
+			}
+		}
+
+		private void touch(Char ch, int cell) {
+			if (Blob.volumeAt(cell, com.qsr.customspd.actors.blobs.Freezing.class) > 0) {
+				if (!ch.isImmune(com.qsr.customspd.actors.blobs.Freezing.class)) Buff.affect(ch, com.qsr.customspd.actors.buffs.Chill.class, 3f);
+				return;
+			}
+			if (tier() < 2 || ch.isImmune(Burning.class)) return;
+			int dmg = tier() == 2 ? Random.IntRange(1, 2) : Random.IntRange(2, 4);
+			if (tier() == 3) Buff.prolong(ch, Blindness.class, 2f);
+			ch.damage(dmg, this);
+			if (!ch.isAlive() && ch == Dungeon.hero) {
+				Dungeon.fail(getClass());
+				com.qsr.customspd.utils.GLog.n("O vapor matou você...");
+			}
+		}
+
+		@Override
+		public void use(BlobEmitter e) {
+			super.use(e);
+			e.pour(Speck.factory(Speck.STEAM), 0.3f);
+		}
+
+		@Override
+		public String tileDesc() {
+			return tier() == 1 ? "Vapor. Atrapalha a visão." : tier() == 2 ? "Vapor quente. Queima de leve." : "Vapor denso e escaldante. Queima e cega.";
+		}
+	}
+
+	public static class Steam1 extends SteamBase { @Override int tier() { return 1; } }
+	public static class Steam2 extends SteamBase { @Override int tier() { return 2; } }
+	public static class Steam3 extends SteamBase { @Override int tier() { return 3; } }
+
+	/** solta vapor pelo nível do ataque; `small` (fogo caindo na água) é um degrau mais fraco e sem área */
+	public static void steam(int cell, int lvl, boolean small) {
+		Level l = Dungeon.level;
+		int tier = lvl >= 7 ? 3 : lvl >= 3 ? 2 : 1;
+		if (small) tier = Math.max(1, tier - 1);
+		int turns = tier == 3 ? 6 : tier == 2 ? 4 : 3;
+		int r = (tier == 3 && !small) ? 1 : 0;
+		Class<? extends Blob> type = tier == 3 ? Steam3.class : tier == 2 ? Steam2.class : Steam1.class;
+		int w = l.width();
+		for (int dy = -r; dy <= r; dy++) {
+			for (int dx = -r; dx <= r; dx++) {
+				int c = cell + dx + dy * w;
+				if (c < 0 || c >= l.length() || l.solid[c]) continue;
+				GameScene.add(Blob.seed(c, turns, type));
+				//vapor fraco e denso bloqueiam a visão; o médio só queima
+				if (tier != 2) GameScene.add(Blob.seed(c, turns, com.qsr.customspd.actors.blobs.SmokeScreen.class));
+			}
+		}
+		if (l.heroFOV[cell]) CellEmitter.get(cell).burst(Speck.factory(Speck.STEAM), 4 + tier * 2);
+	}
+
 	// ---------------------------------------------------------------- poças das varinhas
 
 	public static abstract class Puddle extends Blob {

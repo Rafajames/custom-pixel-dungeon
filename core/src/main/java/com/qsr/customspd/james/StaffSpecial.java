@@ -249,7 +249,8 @@ public class StaffSpecial {
 					GameScene.updateMap(c);
 				}
 				if (!Dungeon.level.solid[c] || Dungeon.level.flamable[c]) {
-					WandOfFireblast.thaw(c);
+					WandOfFireblast.thaw(c, lvl);
+					if (Elements.water(c) && Random.Int(2) == 0) Elements.steam(c, lvl, true);
 					GameScene.add(Blob.seed(c, 1 + cost, Fire.class));
 					if (blue) GameScene.add(Blob.seed(c, 1 + cost, Elements.BlueFlame.class));
 				}

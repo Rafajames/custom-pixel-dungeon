@@ -1,6 +1,6 @@
 # Plano: água, fogo e interação entre elementos (09/12/2026)
 
-**Status (09/12 12h): blocos RÁPIDO e MÉDIO PROGRAMADOS e publicados na apk (`james/Elements.java` + ganchos). Falta o bloco maior: vapor com efeito + neblina gelada (vapor+gelo) e grama variação 5. Sem teste do James ainda.**
+**Status (09/12 12h): blocos RÁPIDO e MÉDIO PROGRAMADOS e publicados na apk (`james/Elements.java` + ganchos). Bloco maior TAMBÉM programado (vapor por nível `Elements.Steam1/2/3`, neblina gelada = vapor sobre gelo, grama variação 5 por `tools/make_grama_v5.py` nas 5 regiões; mundos custom `worlds/tiles_*` não mudaram). Sem teste do James ainda.**
 
 Programado: chama azul (+11, `Elements.BlueFlame`, `Burning.blue` x1,4), gelo escorregadio (`Freezing.evolve` -> `Elements.slip`, 25%/turno, inimigos e herói), gelo na água (+50% dano, congela 2x, contorno nas bordas da água), desintegração com piso queimado, raio que eletrifica a poça (`Electricity`, força 2-5), metal x1,25 no raio, gás + raio = explosão elétrica (`GasBlast.electricAt`), onda que move a água (`Elements.wave`), poças (Corrosão ácida, Terra Viva lama, Luz cega ao redor, Regeneração com plantas que prendem e grama mais alta perto da água), fogo ilumina caminho (marca o mapa) e área (soma ao campo de visão em `Level.updateFieldOfView`), fumaça visual na grama. Teia em cadeia já funcionava como no original (teia é inflamável). Lava não é afetada (`Elements.lavaFloor`). Vale para varinhas soltas e para o especial do cajado.
 

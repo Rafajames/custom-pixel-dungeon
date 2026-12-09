@@ -106,7 +106,11 @@ public class WandOfFrost extends DamageWand {
 	/** apaga o fogo na hora, congela os itens e deixa o gelo da armadilha no chão */
 	public static void iceGround(int cell, int turns){
 		Fire fire = (Fire) Dungeon.level.blobs.get(Fire.class);
-		if (fire != null && fire.volume > 0) fire.clear(cell);
+		if (fire != null && fire.volume > 0) {
+			//gelo em cima do fogo: vapor pelo nível (3/4/5 turnos = +0/+3/+7)
+			if (fire.cur[cell] > 0) com.qsr.customspd.james.Elements.steam(cell, turns >= 5 ? 7 : turns >= 4 ? 3 : 0, false);
+			fire.clear(cell);
+		}
 		MagicalFireRoom.EternalFire eternal = (MagicalFireRoom.EternalFire)Dungeon.level.blobs.get(MagicalFireRoom.EternalFire.class);
 		if (eternal != null && eternal.volume > 0) eternal.clear(cell);
 		Heap heap = Dungeon.level.heaps.get(cell);
