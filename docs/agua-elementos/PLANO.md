@@ -47,3 +47,8 @@ Pedido do James: raio conduz na água; gelo mais forte em inimigo na água; fogo
 
 ## Pendente
 - Prévias aprovadas. Falta só o James mandar programar.
+
+## Fogo ilumina (proposta, 09/12 01h08) — aguardando aprovação
+- Conferido no código: gelo escorregadio já existe só como perigo de cenário (`james/Hazards.Ice`, nas regiões de gelo); o gelo da varinha (`Freezing`) não escorrega. Luz Prismática (só em andar escuro) e Tocha dão o buff `Light`, que aumenta a visão do HERÓI (raio 6). O fogo (`Fire`/`Burning`) NÃO ilumina.
+- Proposta: casas em chamas e criaturas pegando fogo iluminam ~2 casas em volta enquanto queimam (somado à visão do herói em `Level.updateFieldOfView`, respeitando linha de visão). Quando apaga, volta o escuro. Prévia: `previa-fogo-ilumina.gif`.
+- Parede rachada do cajado de fogo +15: JÁ implementada (08/12, `RubbleWall`); prévia refeita `previa-parede-rachada.gif`; alinhamento ainda não conferido no jogo.
