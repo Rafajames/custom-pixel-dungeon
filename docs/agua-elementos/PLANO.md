@@ -56,3 +56,11 @@ Pedido do James: raio conduz na água; gelo mais forte em inimigo na água; fogo
 - Fogo ilumina o caminho e a área: James GOSTOU (09/12 01h16).
 - Gelo da varinha escorrega por pouco tempo (James 09/12 01h16): reaproveitar o perigo `james/Hazards.Ice` (hoje: só o herói, 25% por turno, desliza para uma casa livre ao lado). Proposta: o gelo deixado pela varinha/cajado fica escorregadio por ~5 turnos e vale para inimigos E herói; depois volta ao chão normal. Prévia: `previa-gelo-escorrega.gif`.
 - Formato das prévias: comparações LADO A LADO (largas), não empilhadas (James: "cortadas").
+
+## Mais interações (James 09/12 01h27)
+- APROVADAS (prévias enviadas, aguardando retorno): 1) fogo queima a teia em cadeia (como no original); 2) grama queimando solta fumaça que NÃO bloqueia a visão; 3) gás + raio = explosão ELÉTRICA (azul, faíscas e arcos; diferente da de fogo); 4) armadura de metal (malha/placa) leva um pouco mais de dano de raio; 8) vapor + gelo = neblina gelada que deixa lento (Chill); 9) Regeneração perto da água cresce mais e mais rápido.
+- NÃO: 5) onda derrubando a parede rachada.
+- A verificar pelo James, não mexer: 6) Terra Viva em abismo; 7) gelo no abismo.
+- Lava NÃO é afetada por raio/gelo/vapor (nas Minas de Lava a lava parece ser água recolorida: excluir esses andares/textura das regras de água).
+- Já existem: barricada queima; gás corrosivo explode no fogo (`GasBlast`).
+- Prévias: `previa-1-teia.gif`, `previa-2-fumaca.gif`, `previa-3-gas-raio.gif`, `previa-8-vapor-gelo.gif`, `previa-9-agua-regeneracao.gif` (`previa_elementos2.py`).
