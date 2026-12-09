@@ -15,7 +15,7 @@ Pedido do James: raio conduz na água; gelo mais forte em inimigo na água; fogo
 - Gelo em inimigo na água: +50% de dano e congela o dobro do tempo; a água ao redor vira gelo (usa `iceGround`).
 - Vapor: intensidade depende do NÍVEL do ataque, nos dois sentidos (fogo em gelo/água; gelo/água em fogo, pelo nível do gelo).
 - Chama azul: varinha de fogo +11 ou mais = chama mais quente, tom azul, bônus MODERADO de dano de queimadura.
-- Desintegração: o feixe é uma linha reta; só evapora a água das casas POR ONDE A LINHA PASSA (nada dos lados), soltando vapor.
+- Desintegração: deixa RASTRO DE PISO QUEIMADO (terreno `EMBERS`) em todas as casas por onde o feixe passa (James 09/12). O feixe é uma linha reta; só evapora a água das casas POR ONDE A LINHA PASSA (nada dos lados), soltando vapor.
 - Onda de choque: a água das casas atingidas pelo choque SOME do lugar e reaparece ANDANDO algumas casas para fora; quanto mais forte a onda, mais casas a água anda (e mais casas atingidas).
 
 ## Outras varinhas com água (APROVADAS pelo James em 09/12, 00h43)
@@ -42,6 +42,8 @@ Pedido do James: raio conduz na água; gelo mais forte em inimigo na água; fogo
 - `previa-agua-elementos.gif` (`previa_agua.py`): raio, gelo, vapor (3 níveis), combo.
 - `previa-varinhas-agua.gif` (`previa_varinhas_agua.py`): desintegração (só a linha), corrosão, onda (água anda), terra viva, luz, regeneração.
 - Scripts: Python + Pillow + numpy; leem os assets do repositório (`core/src/main/assets`) e escrevem em /tmp/art.
+
+- Cenas completas (esgoto real, ratos, água com contorno): `previa-gelo.gif`, `previa-desintegracao.gif`, `previa-onda.gif` (`previa_cenas.py`).
 
 ## Pendente
 - James aprovar as prévias e mandar programar (outras varinhas já aprovadas).
