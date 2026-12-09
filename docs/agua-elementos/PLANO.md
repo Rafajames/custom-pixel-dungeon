@@ -55,7 +55,7 @@ Pedido do James: raio conduz na água; gelo mais forte em inimigo na água; fogo
 - Fogo ilumina o CAMINHO (James 09/12 01h12, "assim como a luz"): conferido — a Luz Prismática (`affectMap`) marca no mapa as casas do feixe e as vizinhas (`mapped`), revela segredos e, em andar escuro, dá o buff `Light` (visão 6). Proposta para a varinha/cajado de fogo: enquanto o projétil voa, ilumina o rastro (luz quente que some logo depois) e marca no mapa as casas do caminho e vizinhas, como a luz; ao explodir, a área ilumina enquanto queima. Sem revelar segredos e sem aumentar a visão do herói (isso fica exclusivo da Luz). Prévia: `previa-caminho-luz-fogo.gif`.
 - Fogo ilumina o caminho e a área: James GOSTOU (09/12 01h16).
 - Gelo da varinha escorrega por pouco tempo (James 09/12 01h16): reaproveitar o perigo `james/Hazards.Ice` (hoje: só o herói, 25% por turno, desliza para uma casa livre ao lado). Proposta: o gelo deixado pela varinha/cajado fica escorregadio por ~5 turnos e vale para inimigos E herói; depois volta ao chão normal. Prévia: `previa-gelo-escorrega.gif`.
-- Formato das prévias: comparações LADO A LADO (largas), não empilhadas (James: "cortadas").
+- Formato das prévias: lado a lado OU uma em cima da outra, tanto faz (James 09/12 01h48: o "cortadas" foi confusão).
 
 ## Mais interações (James 09/12 01h27)
 - APROVADAS, prévias aprovadas (James 09/12 01h32 "gostei, salve"): 1) fogo queima a teia em cadeia (como no original); 2) grama queimando solta fumaça que NÃO bloqueia a visão; 3) gás + raio = explosão ELÉTRICA (azul, faíscas e arcos; diferente da de fogo); 4) armadura de metal (malha/placa) leva um pouco mais de dano de raio; 8) vapor + gelo = neblina gelada que deixa lento (Chill); 9) Regeneração perto da água cresce mais e mais rápido.
