@@ -127,6 +127,9 @@ public class WandOfFrost extends DamageWand {
 	private void freeze(Char ch, boolean primary, int turns, float delay){
 		int damage = damageRoll();
 		if (!primary) damage = Math.max(1, damage / 2);
+		//na água: +50% de dano e congela o dobro do tempo
+		boolean wet = com.qsr.customspd.james.Elements.water(ch.pos);
+		if (wet) damage = Math.round(damage * 1.5f);
 
 		if (ch.buff(Frost.class) != null){
 			return; //do nothing, can't affect a frozen target
@@ -148,7 +151,7 @@ public class WandOfFrost extends DamageWand {
 				//herói e aliados só ficam resfriados
 				Buff.affect(ch, Chill.class, 2+buffedLvl());
 			} else {
-				Frost frost = Buff.affect(ch, Frost.class, turns);
+				Frost frost = Buff.affect(ch, Frost.class, wet ? turns * 2 : turns);
 				if (ch.buff(Frost.class) != null) {
 					frost.fromWand = true; //o gelo do chão não prolonga este congelamento
 					ch.sprite.iceRise(delay);

@@ -130,6 +130,8 @@ public class WandOfRegrowth extends Wand {
 			}
 		}
 
+		com.qsr.customspd.james.Elements.regrow(cells);
+
 		Random.shuffle(cells);
 
 		if (chargesPerCast() >= 3){

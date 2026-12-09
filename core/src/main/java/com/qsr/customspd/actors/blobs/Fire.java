@@ -64,6 +64,11 @@ public class Fire extends Blob {
 					fire = cur[cell] - 1;
 					if (fire <= 0 && flamable[cell]) {
 
+						int terr = Dungeon.level.map[cell];
+						if (terr == com.qsr.customspd.levels.Terrain.GRASS || terr == com.qsr.customspd.levels.Terrain.HIGH_GRASS
+								|| terr == com.qsr.customspd.levels.Terrain.FURROWED_GRASS) {
+							com.qsr.customspd.james.Elements.grassSmoke(cell);
+						}
 						Dungeon.level.destroy( cell );
 
 						observe = true;

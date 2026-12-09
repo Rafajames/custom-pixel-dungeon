@@ -61,7 +61,8 @@ public class BlobEmitter extends Emitter {
 				cell = i + j*Dungeon.level.width();
 				if (cell < Dungeon.level.heroFOV.length
 						&& (Dungeon.level.heroFOV[cell] || blob.alwaysVisible)
-						&& map[cell] > 0) {
+						&& map[cell] > 0
+						&& !(blob instanceof com.qsr.customspd.actors.blobs.Fire && com.qsr.customspd.james.Elements.isBlue(cell))) {
 					float x = (i + Random.Float(bound.left, bound.right)) * size;
 					float y = (j + Random.Float(bound.top, bound.bottom)) * size;
 					factory.emit(this, index, x, y);

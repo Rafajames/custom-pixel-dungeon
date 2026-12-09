@@ -73,6 +73,11 @@ public class WandOfLightning extends DamageWand {
 		//if the main target is in water, all affected take full damage
 		if (Dungeon.level.water[bolt.collisionPos]) others = 1f;
 
+		//raio na água: eletrifica a poça ligada; faísca em gás explode
+		int shockPower = com.qsr.customspd.james.Elements.shockPower(buffedLvl());
+		com.qsr.customspd.james.Elements.shock(bolt.collisionPos, shockPower);
+		for (Char ch : new ArrayList<>(affected)) com.qsr.customspd.james.Elements.shock(ch.pos, shockPower);
+
 		for (Char ch : affected){
 			if (ch == Dungeon.hero) Camera.main.shake( 2, 0.3f );
 			ch.sprite.centerEmitter().burst( SparkParticle.FACTORY, 3 );
@@ -83,14 +88,14 @@ public class WandOfLightning extends DamageWand {
 			}
 			wandProc(ch, chargesPerCast());
 			if (ch == curUser && ch.isAlive()) {
-				ch.damage(Math.round(damageRoll() * others * 0.5f), this);
+				ch.damage(Math.round(damageRoll() * others * 0.5f * com.qsr.customspd.james.Elements.metal(ch)), this);
 				if (!curUser.isAlive()) {
 					Badges.validateDeathFromFriendlyMagic();
 					Dungeon.fail( this );
 					GLog.n(Messages.get(this, "ondeath"));
 				}
 			} else {
-				ch.damage(Math.round(damageRoll() * (ch.pos == bolt.collisionPos ? 1f : others)), this);
+				ch.damage(Math.round(damageRoll() * (ch.pos == bolt.collisionPos ? 1f : others) * com.qsr.customspd.james.Elements.metal(ch)), this);
 			}
 		}
 	}

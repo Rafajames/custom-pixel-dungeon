@@ -50,7 +50,23 @@ public class GasBlast {
 			}
 		}
 		if (cloud.isEmpty()) return;
-		//o fogo corre por toda a nuvem ligada
+		grow(cloud, seen);
+		explode(cloud, false);
+	}
+
+	/** faísca elétrica (raio) acendendo o gás: a nuvem inteira explode em explosão elétrica */
+	public static void electricAt(int cell){
+		if (cell < 0 || cell >= Dungeon.level.length() || !gasAt(cell)) return;
+		boolean[] seen = new boolean[Dungeon.level.length()];
+		ArrayList<Integer> cloud = new ArrayList<>();
+		seen[cell] = true;
+		cloud.add(cell);
+		grow(cloud, seen);
+		explode(cloud, true);
+	}
+
+	/** o fogo (ou a faísca) corre por toda a nuvem ligada */
+	private static void grow(ArrayList<Integer> cloud, boolean[] seen){
 		for (int i = 0; i < cloud.size(); i++) {
 			for (int n : PathFinder.NEIGHBOURS8) {
 				int c = cloud.get(i) + n;
@@ -60,11 +76,10 @@ public class GasBlast {
 				}
 			}
 		}
-		explode(cloud);
 	}
 
 	@SuppressWarnings("unchecked")
-	private static void explode(ArrayList<Integer> cloud){
+	private static void explode(ArrayList<Integer> cloud, boolean electric){
 		for (int cell : cloud) {
 			for (Class<?> g : GASES) {
 				Blob gas = Dungeon.level.blobs.get((Class<? extends Blob>)g);
@@ -79,10 +94,26 @@ public class GasBlast {
 		for (int cell : cloud) {
 			if (!Dungeon.level.heroFOV[cell]) continue;
 			seen = true;
-			CellEmitter.center(cell).burst(BlastParticle.FACTORY, sparks);
-			CellEmitter.get(cell).burst(SmokeParticle.FACTORY, 4);
+			if (electric) {
+				CellEmitter.center(cell).burst(com.qsr.customspd.effects.particles.SparkParticle.FACTORY, sparks);
+			} else {
+				CellEmitter.center(cell).burst(BlastParticle.FACTORY, sparks);
+				CellEmitter.get(cell).burst(SmokeParticle.FACTORY, 4);
+			}
 		}
 		if (seen) Camera.main.shake(4, 0.6f);
+		if (electric && seen) {
+			com.qsr.customspd.scenes.GameScene.flash(0x2244AA, true);
+			ArrayList<com.qsr.customspd.effects.Lightning.Arc> arcs = new ArrayList<>();
+			for (int i = 1; i < cloud.size() && arcs.size() < 8; i += Math.max(1, cloud.size() / 8)) {
+				arcs.add(new com.qsr.customspd.effects.Lightning.Arc(
+						com.qsr.customspd.tiles.DungeonTilemap.raisedTileCenterToWorld(cloud.get(i - 1)),
+						com.qsr.customspd.tiles.DungeonTilemap.raisedTileCenterToWorld(cloud.get(i))));
+			}
+			if (!arcs.isEmpty() && Dungeon.hero != null && Dungeon.hero.sprite != null && Dungeon.hero.sprite.parent != null) {
+				Dungeon.hero.sprite.parent.addToFront(new com.qsr.customspd.effects.Lightning(arcs, null));
+			}
+		}
 
 		//dano de bomba em quem estiver na nuvem; itens no chão não são destruídos
 		for (int cell : cloud) {
@@ -90,6 +121,7 @@ public class GasBlast {
 			if (ch == null || !ch.isAlive()) continue;
 			int dmg = Random.NormalIntRange(5 + Dungeon.scalingDepth(), 10 + Dungeon.scalingDepth()*2) - ch.drRoll();
 			if (dmg > 0) ch.damage(dmg, new Bomb());
+			if (electric && ch.isAlive()) com.qsr.customspd.actors.buffs.Buff.prolong(ch, com.qsr.customspd.actors.buffs.Paralysis.class, 1f);
 			if (ch == Dungeon.hero && !ch.isAlive()) {
 				GLog.n("A explosão de gás matou você...");
 				Dungeon.fail(Bomb.class);

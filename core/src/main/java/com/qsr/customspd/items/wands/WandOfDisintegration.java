@@ -114,6 +114,9 @@ public class WandOfDisintegration extends DamageWand {
 				
 			}
 			
+			//só a linha do feixe: evapora a água e deixa piso queimado
+			if (!Dungeon.level.solid[c]) com.qsr.customspd.james.Elements.scorch(c);
+			
 			CellEmitter.center( c ).burst( PurpleParticle.BURST, Random.IntRange( 1, 2 ) );
 		}
 		

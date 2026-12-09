@@ -57,6 +57,9 @@ public class Burning extends Buff implements Hero.Doom {
 	private static final float DURATION = 8f;
 	
 	private float left;
+
+	/** chama azul (varinha de fogo +11): queima um pouco mais forte */
+	public boolean blue = false;
 	
 	//for tracking burning of hero items
 	private int burnIncrement = 0;
@@ -102,6 +105,7 @@ public class Burning extends Buff implements Hero.Doom {
 		if (target.isAlive() && !target.isImmune(getClass())) {
 			
 			int damage = Random.NormalIntRange( 1, 3 + Dungeon.scalingDepth()/4 );
+			if (blue) damage = Math.round(damage * 1.4f);
 			Buff.detach( target, Chill.class);
 
 			if (target instanceof Hero && target.buff(TimekeepersHourglass.timeStasis.class) == null) {

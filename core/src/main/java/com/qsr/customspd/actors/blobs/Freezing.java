@@ -55,6 +55,7 @@ public class Freezing extends Blob {
 					}
 					
 					Freezing.freeze(cell);
+					com.qsr.customspd.james.Elements.slip(cell);
 					
 					off[cell] = cur[cell] - 1;
 					volume += off[cell];

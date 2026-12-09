@@ -69,6 +69,7 @@ public class WandOfLivingEarth extends DamageWand {
 	
 	@Override
 	public void onZap(Ballistica bolt) {
+		com.qsr.customspd.james.Elements.mud(bolt.collisionPos, buffedLvl());
 		Char ch = Actor.findChar(bolt.collisionPos);
 		int damage = damageRoll();
 		int armorToAdd = damage;

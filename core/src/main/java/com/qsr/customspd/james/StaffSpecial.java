@@ -237,8 +237,10 @@ public class StaffSpecial {
 		if (wand instanceof WandOfFireblast || wand instanceof Staves.Meteor) {
 			//a varinha de fogo já cresce com o número de cargas
 			if (wand instanceof WandOfFireblast) strong = 1f;
+			boolean blue = Elements.blue(lvl);
+			Elements.lightPath(new Ballistica(hero.pos, center, Ballistica.MAGIC_BOLT));
 			Fx.fireBlast(center, 3 + cost);
-			Fx.ring(center, 0xFFAA33, radius(lvl));
+			Fx.ring(center, blue ? 0x3A7BFF : 0xFFAA33, radius(lvl));
 			for (Integer c : cells) {
 				if (Random.Int(3) == 0) Fx.fireBlast(c, 0);
 				//como a varinha de fogo: abre a porta, derrete o gelo e acende a casa
@@ -249,6 +251,7 @@ public class StaffSpecial {
 				if (!Dungeon.level.solid[c] || Dungeon.level.flamable[c]) {
 					WandOfFireblast.thaw(c);
 					GameScene.add(Blob.seed(c, 1 + cost, Fire.class));
+					if (blue) GameScene.add(Blob.seed(c, 1 + cost, Elements.BlueFlame.class));
 				}
 			}
 			//varinha +15: a explosão destrói o desenho das paredes comuns da área (continuam sólidas)
@@ -272,7 +275,7 @@ public class StaffSpecial {
 			for (Char ch : targets) {
 				damage(wand, ch, ch == primary, strong, cost);
 				if (ch.isAlive()) {
-					Buff.affect(ch, Burning.class).reignite(ch);
+					Elements.ignite(ch, blue);
 					//efeito por carga, como na varinha de fogo
 					if (cost == 2) Buff.affect(ch, Cripple.class, 4f);
 					else if (cost >= 3) Buff.affect(ch, Paralysis.class, 4f);
@@ -296,6 +299,7 @@ public class StaffSpecial {
 
 		} else if (wand instanceof WandOfBlastWave) {
 			WandOfBlastWave.BlastWave.blast(center);
+			Elements.wave(center, radius(lvl), cost);
 			Fx.ring(center, 0xCCEEFF, radius(lvl));
 			Camera.main.shake(3f, 0.3f);
 			Sample.INSTANCE.play(Assets.Sounds.BLAST);
@@ -316,9 +320,10 @@ public class StaffSpecial {
 			}
 			Sample.INSTANCE.play(Assets.Sounds.SHATTER);
 			for (Char ch : targets) {
-				damage(wand, ch, ch == primary, strong, cost);
+				boolean wet = Elements.water(ch.pos);
+				damage(wand, ch, ch == primary, wet ? strong * 1.5f : strong, cost);
 				if (ch.isAlive()) {
-					Buff.affect(ch, Frost.class, cost >= 3 ? 5f : 3f);
+					Buff.affect(ch, Frost.class, (cost >= 3 ? 5f : 3f) * (wet ? 2f : 1f));
 					if (ch.buff(Frost.class) != null) ch.sprite.iceRise(0f);
 				}
 			}
@@ -334,6 +339,10 @@ public class StaffSpecial {
 			}
 			if (!arcs.isEmpty()) hero.sprite.parent.addToFront(new Lightning(arcs, null));
 			Sample.INSTANCE.play(Assets.Sounds.LIGHTNING);
+			//raio na água eletrifica a poça; faísca em gás explode
+			int shockPower = Math.min(5, 1 + cost);
+			Elements.shock(center, shockPower);
+			for (Char ch : targets) Elements.shock(ch.pos, shockPower);
 			for (Char ch : targets) {
 				ch.sprite.centerEmitter().burst(SparkParticle.FACTORY, 6);
 				ch.sprite.flash();
@@ -368,6 +377,7 @@ public class StaffSpecial {
 			Sample.INSTANCE.play(Assets.Sounds.RAY);
 			GameScene.flash(0x555533, true);
 			Buff.prolong(hero, Light.class, 10f + lvl * 5);
+			Elements.reflect(center, lvl);
 			for (Integer c : cells) {
 				if (Random.Int(3) == 0) CellEmitter.center(c).burst(Speck.factory(Speck.LIGHT), 2);
 			}
@@ -405,6 +415,7 @@ public class StaffSpecial {
 			Sample.INSTANCE.play(Assets.Sounds.GAS);
 			//como a varinha: solta a nuvem corrosiva no alvo
 			GameScene.add(Blob.seed(center, 50 + 10 * lvl, CorrosiveGas.class));
+			Elements.acid(center, lvl);
 			for (Integer c : cells) CellEmitter.get(c).burst(Speck.factory(Speck.CORROSION), 2);
 			for (Char ch : targets) {
 				wand.wandProc(ch, lvl, cost);
@@ -427,6 +438,7 @@ public class StaffSpecial {
 
 		} else if (wand instanceof WandOfLivingEarth) {
 			Sample.INSTANCE.play(Assets.Sounds.ROCKS);
+			Elements.mud(center, lvl);
 			Camera.main.shake(2f, 0.3f);
 			for (Char ch : targets) {
 				ch.sprite.centerEmitter().burst(Speck.factory(Speck.ROCK), 4);
@@ -444,6 +456,7 @@ public class StaffSpecial {
 					GameScene.updateMap(c);
 				}
 			}
+			Elements.regrow(cells);
 			for (Char ch : targets) {
 				wand.wandProc(ch, lvl, cost);
 				Fx.thornSpikes(ch.pos, 0f);

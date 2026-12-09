@@ -84,6 +84,7 @@ public class WandOfFireblast extends DamageWand {
 
 		Char primary = Actor.findChar(impact);
 		ArrayList<Char> affectedChars = new ArrayList<>();
+		boolean blue = com.qsr.customspd.james.Elements.blue(buffedLvl());
 		ArrayList<Integer> cells = new ArrayList<>(cone.cells);
 		cells.add(impact);
 		for( int cell : cells ){
@@ -101,6 +102,7 @@ public class WandOfFireblast extends DamageWand {
 
 			thaw(cell); //derrete o gelo antes, senão ele apagaria este fogo
 			GameScene.add( Blob.seed( cell, 1+chargesPerCast(), Fire.class ) );
+			if (blue) GameScene.add( Blob.seed( cell, 1+chargesPerCast(), com.qsr.customspd.james.Elements.BlueFlame.class ) );
 
 			Char ch = Actor.findChar( cell );
 			if (ch != null && ch != curUser && !affectedChars.contains(ch)) {
@@ -117,7 +119,7 @@ public class WandOfFireblast extends DamageWand {
 			if (ch != primary) dmg = Math.max(1, dmg / 2);
 			ch.damage(dmg, this);
 			if (ch.isAlive()) {
-				Buff.affect(ch, Burning.class).reignite(ch);
+				com.qsr.customspd.james.Elements.ignite(ch, blue);
 				switch (chargesPerCast()) {
 					case 1:
 						break; //no effects
@@ -166,6 +168,7 @@ public class WandOfFireblast extends DamageWand {
 
 		Ballistica ball = new Ballistica(curUser.pos, bolt.collisionPos, Ballistica.MAGIC_BOLT);
 		impact = ball.collisionPos;
+		com.qsr.customspd.james.Elements.lightPath(ball); //o fogo ilumina o caminho
 		if (Dungeon.level.solid[impact] && ball.dist > 0) impact = ball.path.get(ball.dist - 1);
 
 		//direção do disparo, a partir do herói

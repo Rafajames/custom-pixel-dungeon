@@ -67,6 +67,7 @@ public class WandOfPrismaticLight extends DamageWand {
 	@Override
 	public void onZap(Ballistica beam) {
 		affectMap(beam);
+		com.qsr.customspd.james.Elements.reflect(beam.collisionPos, buffedLvl());
 		
 		if (Dungeon.level.viewDistance < 6 ){
 			if (Dungeon.isChallenged(Challenges.DARKNESS)){

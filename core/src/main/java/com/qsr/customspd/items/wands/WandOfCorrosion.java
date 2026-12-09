@@ -61,6 +61,7 @@ public class WandOfCorrosion extends Wand {
 		gas.setStrength(2 + buffedLvl(), getClass());
 		GameScene.add(gas);
 		Sample.INSTANCE.play(Assets.Sounds.GAS);
+		com.qsr.customspd.james.Elements.acid(bolt.collisionPos, buffedLvl());
 
 		for (int i : PathFinder.NEIGHBOURS9) {
 			Char ch = Actor.findChar(bolt.collisionPos + i);

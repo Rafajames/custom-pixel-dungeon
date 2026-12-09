@@ -170,16 +170,19 @@ public class Fx {
 				|| com.qsr.customspd.Dungeon.hero.sprite.parent == null
 				|| !com.qsr.customspd.Dungeon.level.heroFOV[cell]) return;
 		com.qsr.customspd.Dungeon.hero.sprite.parent.addToBack(new FrostTile(cell, delay));
+		if (Elements.water(cell)) Elements.iceEdges(cell, delay); //gelo na água ganha o contorno da água
 	}
 
 	private static class FrostTile extends com.watabou.noosa.ColorBlock {
 		private final int cell;
 		private float t;
 		private boolean snowed;
+		private final float peak;
 
 		FrostTile(int cell, float delay){
-			super(DungeonTilemap.SIZE, DungeonTilemap.SIZE, 0xFF78C8FF);
+			super(DungeonTilemap.SIZE, DungeonTilemap.SIZE, Elements.water(cell) ? 0xFFA8E4FF : 0xFF78C8FF);
 			this.cell = cell;
+			peak = Elements.water(cell) ? 0.5f : 0.32f;
 			t = -delay;
 			PointF p = DungeonTilemap.tileToWorld(cell);
 			x = p.x; y = p.y;
@@ -196,7 +199,7 @@ public class Fx {
 				com.qsr.customspd.effects.CellEmitter.get(cell).start(
 						com.qsr.customspd.effects.particles.SnowParticle.FACTORY, 0.2f, 6);
 			}
-			alpha(0.32f * Math.max(0, Math.min(1, Math.min(t * 3, (2.5f - t) * 2))));
+			alpha(peak * Math.max(0, Math.min(1, Math.min(t * 3, (2.5f - t) * 2))));
 			if (t >= 2.5f) killAndErase();
 		}
 	}

@@ -1475,6 +1475,7 @@ public abstract class Level implements Bundlable {
 		}
 
 		if (c == Dungeon.hero) {
+			com.qsr.customspd.james.Elements.fireLight(fieldOfView);
 			for (Heap heap : heaps.valueList())
 				if (!heap.seen && fieldOfView[heap.pos])
 					heap.seen = true;

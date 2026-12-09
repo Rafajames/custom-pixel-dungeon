@@ -69,6 +69,7 @@ public class WandOfBlastWave extends DamageWand {
 	public void onZap(Ballistica bolt) {
 		Sample.INSTANCE.play( Assets.Sounds.BLAST );
 		BlastWave.blast(bolt.collisionPos);
+		com.qsr.customspd.james.Elements.wave(bolt.collisionPos, 2 + buffedLvl() / 3, 1 + buffedLvl() / 3);
 
 		//presses all tiles in the AOE first, with the exception of tengu dart traps
 		for (int i : PathFinder.NEIGHBOURS9){
