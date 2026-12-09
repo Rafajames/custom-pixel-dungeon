@@ -51,7 +51,7 @@ public class ScorchMark extends CustomTilemap {
 	public static void add(int cell, int strength) {
 		if (Dungeon.level == null) return;
 		boolean wall = Dungeon.level.solid[cell];
-		remove(cell);
+		removeAt(cell);
 		ScorchMark m = new ScorchMark();
 		m.variant = (wall ? 3 : 0) + Math.max(0, Math.min(2, strength));
 		m.pos(cell);
@@ -66,12 +66,13 @@ public class ScorchMark extends CustomTilemap {
 		GameScene.add(Blob.seed(cell, TURNS + Random.Int(3), Clock.class));
 	}
 
-	public static void remove(int cell) {
+	public static void removeAt(int cell) {
 		for (ArrayList<CustomTilemap> list : new ArrayList[]{Dungeon.level.customTiles, Dungeon.level.customWalls}) {
 			for (CustomTilemap c : new ArrayList<>(list)) {
 				if (c instanceof ScorchMark && ((ScorchMark) c).at(cell)) {
 					list.remove(c);
-					if (c.vis != null && c.vis.alive) c.vis.killAndErase();
+					ScorchMark m = (ScorchMark) c;
+					if (m.vis != null && m.vis.alive) m.vis.killAndErase();
 				}
 			}
 		}
@@ -92,7 +93,7 @@ public class ScorchMark extends CustomTilemap {
 					int cell = i + j * w;
 					if (cur[cell] > 0) {
 						off[cell] = cur[cell] - 1;
-						if (off[cell] == 0) remove(cell);
+						if (off[cell] == 0) removeAt(cell);
 						volume += off[cell];
 					} else {
 						off[cell] = 0;
