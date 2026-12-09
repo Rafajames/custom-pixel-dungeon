@@ -255,17 +255,24 @@ public class StaffSpecial {
 					if (blue) GameScene.add(Blob.seed(c, 1 + cost, Elements.BlueFlame.class));
 				}
 			}
-			//varinha +15: a explosão destrói o desenho das paredes comuns da área (continuam sólidas)
-			if (lvl >= 15) {
-				boolean any = false;
-				for (Integer c : cells) {
-					if (Breach.canBreak(c)) {
-						RubbleWall.add(c);
-						Fx.burst(c, 0x8A8A8A, 8);
-						any = true;
+			//marcas de fuligem em círculo no piso e nas paredes (somem em ~20 turnos)
+			{
+				int w = Dungeon.level.width(), r = radius(lvl), cx = center % w, cy = center / w;
+				for (int y = cy - r - 1; y <= cy + r + 1; y++) {
+					for (int x = cx - r - 1; x <= cx + r + 1; x++) {
+						if (x < 1 || y < 1 || x >= w - 1 || y >= Dungeon.level.height() - 1) continue;
+						int c = x + y * w;
+						float d = (float) Math.sqrt((x - cx) * (x - cx) + (y - cy) * (y - cy));
+						if (d > r + Random.Float(-0.6f, 0.4f)) continue;
+						if (Dungeon.level.water[c] || Dungeon.level.pit[c]) continue;
+						if (Dungeon.level.solid[c]) {
+							//só a parede que a explosão alcança (linha livre a partir do centro)
+							Ballistica b = new Ballistica(center, c, Ballistica.STOP_TARGET | Ballistica.STOP_SOLID);
+							if (b.collisionPos != c) continue;
+						} else if (!cells.contains(c)) continue;
+						ScorchMark.add(c, d <= r * 0.4f ? 2 : d <= r * 0.75f ? 1 : 0);
 					}
 				}
-				if (any) Camera.main.shake(6f, 0.5f);
 			}
 			//o herói pode queimar na grama, mas os pergaminhos não
 			scrollShieldUntil = Actor.now() + 20f;
