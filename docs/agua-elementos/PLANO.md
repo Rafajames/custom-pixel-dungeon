@@ -83,3 +83,9 @@ Pedido do James: raio conduz na água; gelo mais forte em inimigo na água; fogo
 - Especial do cajado de fogo deixa fuligem em círculo (borda irregular) no piso e nas paredes alcançadas (`james/ScorchMark`, textura `custom_tiles/james_scorch.png`, 3 intensidades pela distância). Somem em ~20 turnos (`ScorchMark.Clock`). Escombros (`RubbleWall`) não são mais criados.
 - Fogo continua queimando 1+cargas turnos (3–4 no especial), como já era. Grama queima e vira cinza como no original.
 - Prévias: `previa-marcas-explosao*.gif` (`previa_marcas_explosao.py [parede|grama]`).
+
+## Grama pisada com cogumelos e flores (James 09/12 15h12) — PROGRAMADO
+- Grama baixa = variação 5 (rala). Grama pisada: Esgoto/Prisão cinza seca; Cavernas cogumelos verdes; Cidade flores coloridas (rosa, amarela, lilás, branca, laranja); Salões cogumelos laranja. Mesmo nos 24 cenários de `worlds/` (lista em `tools/make_flora.py`).
+- Variações: alternativa (~50%), seca (~15%), e ao pisar vira a versão amassada (terreno vira grama baixa como no original; `james/Flora.Trodden` guarda a marca).
+- Os brotos de `terrain_features` não são mais desenhados por cima da grama (a grama vem só dos blocos).
+- Prévias: `grama-pisada.png`, `pisada-variantes.png`, `cenarios-cogumelos-flores.png`.
