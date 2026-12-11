@@ -109,7 +109,9 @@ public class RockShot extends Image {
 		}
 		x = cx - width / 2;
 		y = cy - height / 2;
-		trail.pos(cx - 1, cy - 1, 2, 2);
+		//rastro do tamanho da pedra, como o do tiro antigo (área de 4x4 na pedra média)
+		float r = 2.5f * scale.x;
+		trail.pos(cx - r, cy - r, 2 * r, 2 * r);
 	}
 
 	@Override
@@ -136,7 +138,7 @@ public class RockShot extends Image {
 			place(0);
 			return;
 		}
-		if (!trail.on) trail.pour(MagicMissile.EarthParticle.FACTORY, big ? 0.06f : 0.1f);
+		if (!trail.on) trail.pour(fall ? TRAIL_FALL : TRAIL, big ? 0.01f : 0.015f);
 		scale.set(baseScale);
 		//as rachaduras douradas pulsam (acesa / apagada)
 		if (look == DIM || look == LIT) {
@@ -181,6 +183,38 @@ public class RockShot extends Image {
 			h.call();
 		}
 	}
+
+	/** rastro atrás da pedra: a partícula do tiro antigo da varinha (MagicMissile.EarthParticle),
+	 *  com as cores da pedra desenhada (marrons e o dourado das rachaduras) */
+	public static class Trail extends com.watabou.noosa.particles.PixelParticle.Shrinking {
+		private static final int[] BROWN = {0x5A3C00, 0x805500, 0xA8742E, 0xC9965A};
+		private static final int[] GOLD = {0xFFD400, 0xCC8800, 0xFFF266};
+
+		public void reset(float x, float y, boolean fall) {
+			revive();
+			this.x = x;
+			this.y = y;
+			left = lifespan = 0.5f;
+			size = Random.Int(6) == 0 ? 3 : 4;
+			color(Random.Int(6) == 0 ? GOLD[Random.Int(GOLD.length)] : BROWN[Random.Int(BROWN.length)]);
+			speed.set(Random.Float(-10, 10), Random.Float(-10, 10));
+			acc.set(0, fall ? -10 : 40);
+		}
+	}
+
+	public static final Emitter.Factory TRAIL = new Emitter.Factory() {
+		@Override
+		public void emit(Emitter emitter, int index, float x, float y) {
+			((Trail) emitter.recycle(Trail.class)).reset(x, y, false);
+		}
+	};
+
+	public static final Emitter.Factory TRAIL_FALL = new Emitter.Factory() {
+		@Override
+		public void emit(Emitter emitter, int index, float x, float y) {
+			((Trail) emitter.recycle(Trail.class)).reset(x, y, true);
+		}
+	};
 
 	/** um quarto da pedra, voando depois de ela se espatifar */
 	public static class Chunk extends Image {
