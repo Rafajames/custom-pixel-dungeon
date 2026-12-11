@@ -391,19 +391,19 @@ public class WindWand extends Staves.Base {
 				if (dt <= 0) return;
 				float grow = Math.min(1f, t / 0.2f), fade = t > life - 0.25f ? (life - t) / 0.25f : 1f;
 				float top = (26 + 4 * cost) * grow;
-				//funil: anéis empilhados girando, mais largos em cima; a frente de cada anel é mais clara
-				for (float h = 0; h <= top; h += 2.5f) {
+				//funil: anéis empilhados, mais largos em cima; faixas giram pela frente (claras) e por trás (escuras)
+				for (float h = 0; h <= top; h += 3f) {
 					float r = (2f + h * 0.42f) * (0.85f + 0.15f * grow);
-					float sway = 1.5f * (float) Math.sin(t * 7 + h * 0.15f);
-					int pts = 3 + (int) (r / 3);
-					for (int i = 0; i < pts; i++) {
-						if (Random.Float() > fade) continue;
-						float a = t * 15 - h * 0.12f + i * 6.283f / pts + Random.Float(0.3f);
-						float x = (float) Math.cos(a), y = (float) Math.sin(a);
-						boolean front = y > 0;
-						int col = front ? cols[Random.Int(2)] : cols[2 + Random.Int(2)];
-						Fx.dot(c.x + sway + x * r, c.y + 4 - h + y * r * 0.28f, -y * r * 12, 0,
-								col, front ? 1.4f + (kind == 1 ? 0.5f : 0) : 1f, 0.07f);
+					float sway = 2f * (float) Math.sin(t * 6 + h * 0.12f);
+					float ry = Math.max(1f, r * 0.3f);
+					float stepA = 1.3f / r;
+					for (float a = 0; a < 6.283f; a += stepA) {
+						float band = (float) Math.sin(a * 2 - t * 22 + h * 0.35f);
+						boolean front = Math.sin(a) > 0;
+						if (band < (front ? -0.1f : 0.5f) || Random.Float() > fade) continue;
+						int col = front ? cols[band > 0.6f ? 0 : 1] : cols[2 + Random.Int(2)];
+						Fx.dot(c.x + sway + (float) Math.cos(a) * r, c.y + 4 - h + (float) Math.sin(a) * ry, 0, 0,
+								col, front ? 1.3f + (kind == 1 ? 0.4f : 0) : 1f, 0.05f);
 					}
 				}
 				//fiapos soltos que escapam do topo
