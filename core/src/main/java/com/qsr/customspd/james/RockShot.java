@@ -62,31 +62,23 @@ public class RockShot extends Image {
 		return DungeonTilemap.raisedTileCenterToWorld(cell);
 	}
 
-	/** tiro da varinha: uma pedra grande que se forma e voa brilhando, com (count-1) pedrinhas em volta */
-	public static void volley(Group parent, PointF from, PointF to, int count, Callback hit) {
-		RockShot r = new RockShot(1f, DIM);
-		r.big = true;
+	/** tiro da varinha: uma pedra só, cujo tamanho mostra a força (0 fraca, 1 média, 2 forte) */
+	public static void volley(Group parent, PointF from, PointF to, int power, Callback hit) {
+		RockShot r = power <= 0 ? new RockShot(1f, PEBBLE)
+				: new RockShot(power == 1 ? 0.8f : 1.15f, DIM);
+		r.big = power > 0;
 		r.form = FORM;
 		r.launch(parent, from, to, 0, hit);
-		for (int i = 1; i < Math.min(count, 3); i++) {
-			RockShot s = new RockShot(Random.Float(0.6f, 0.8f), PEBBLE);
-			s.leader = r;
-			s.orbitA = i * 180f;
-			s.orbitR = 9f;
-			s.orbitSpeed = 540f;
-			s.form = FORM;
-			s.launch(parent, from, to, 0, null);
-		}
 	}
 
 	/** pedra que se forma no alto e despenca sobre um ponto (especial do cajado) */
 	public static void drop(Group parent, PointF at, float delay, float scale, Callback hit) {
-		RockShot r = new RockShot(scale >= 1f ? 1f : scale + 0.3f, scale >= 1f ? DIM : PEBBLE);
+		RockShot r = new RockShot(scale >= 1f ? scale : scale + 0.3f, scale >= 1f ? DIM : PEBBLE);
 		r.fall = true;
 		r.big = scale >= 1f;
 		r.form = r.big ? FORM : 0;
-		r.launch(parent, new PointF(at.x + Random.Float(-3, 3), at.y - 48), at, delay, hit);
-		r.dur = 0.2f;
+		r.launch(parent, new PointF(at.x + Random.Float(-3, 3), at.y - 56), at, delay, hit);
+		r.dur = 0.22f;
 	}
 
 	private void launch(Group parent, PointF a, PointF b, float delay, Callback hit) {
@@ -144,10 +136,10 @@ public class RockShot extends Image {
 			place(0);
 			return;
 		}
-		if (!trail.on && big) trail.pour(MagicMissile.EarthParticle.FACTORY, 0.06f);
+		if (!trail.on) trail.pour(MagicMissile.EarthParticle.FACTORY, big ? 0.06f : 0.1f);
 		scale.set(baseScale);
 		//as rachaduras douradas pulsam (acesa / apagada)
-		if (big) {
+		if (look == DIM || look == LIT) {
 			int f = ((int) (t / 0.08f)) % 2 == 0 ? LIT : DIM;
 			if (f != look) { look = f; frame(f * 16, 0, 16, 16); }
 		}
@@ -166,7 +158,14 @@ public class RockShot extends Image {
 		Emitter e = new Emitter();
 		e.pos(cx - 2, cy - 2, 4, 4);
 		parent.add(e);
-		e.burst(SHARD, big ? 6 : 2);
+		e.burst(SHARD, big ? 4 : 2);
+		//a pedra se espatifa: os quatro pedaços do próprio desenho voam para os lados
+		for (int qy = 0; qy < 2; qy++) for (int qx = 0; qx < 2; qx++) {
+			Chunk c = new Chunk(look, qx, qy, scale.x);
+			c.x = cx + (qx == 0 ? -4 : 4) * scale.x - 4;
+			c.y = cy + (qy == 0 ? -4 : 4) * scale.y - 4;
+			parent.add(c);
+		}
 		if (big) {
 			Emitter dust = new Emitter();
 			dust.pos(cx - 4, cy - 2, 8, 4);
@@ -180,6 +179,32 @@ public class RockShot extends Image {
 			Callback h = hit;
 			hit = null;
 			h.call();
+		}
+	}
+
+	/** um quarto da pedra, voando depois de ela se espatifar */
+	public static class Chunk extends Image {
+		private float left, life;
+
+		Chunk(int look, int qx, int qy, float s) {
+			super(Asset.getAssetFilePath(GeneralAsset.JAMES_EARTH_ROCK), look * 16 + qx * 8, qy * 8, 8, 8);
+			origin.set(4, 4);
+			scale.set(s);
+			speed.set((qx == 0 ? -1 : 1) * Random.Float(25, 55), (qy == 0 ? -1 : 0.3f) * Random.Float(30, 60));
+			acc.set(0, 220);
+			angularSpeed = (qx == 0 ? -1 : 1) * Random.Float(200, 500);
+			left = life = Random.Float(0.4f, 0.55f);
+		}
+
+		@Override
+		public void update() {
+			super.update();
+			if ((left -= Game.elapsed) <= 0) {
+				killAndErase();
+			} else {
+				float p = left / life;
+				alpha(p < 0.5f ? p / 0.5f : 1f);
+			}
 		}
 	}
 
@@ -243,9 +268,9 @@ public class RockShot extends Image {
 		}
 	};
 
-	/** quantas pedras a varinha atira conforme o nível */
-	public static int count(int lvl) {
-		return Math.min(5, 3 + lvl / 4);
+	/** força do tiro conforme o nível da varinha: 0 fraca (pedrinha), 1 média, 2 forte (pedra grande) */
+	public static int power(int lvl) {
+		return lvl < 4 ? 0 : lvl < 8 ? 1 : 2;
 	}
 
 	/** usado pelo teste: confere que a figura da pedra existe */

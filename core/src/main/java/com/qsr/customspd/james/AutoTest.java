@@ -125,7 +125,9 @@ public class AutoTest {
 	/** prévia da varinha de terra: grava quadros do tiro normal e do especial do cajado */
 	private static int rockFrame = 0, rockTarget = -1;
 	private static final com.qsr.customspd.items.wands.WandOfLivingEarth ROCK_WAND = new com.qsr.customspd.items.wands.WandOfLivingEarth();
-	private static final int ROCK_ZAP = 15, ROCK_SPECIAL = 75, ROCK_END = 160;
+	//três tiros (fraco, médio, forte) e depois o especial
+	private static final int ROCK_ZAP = 15, ROCK_SPECIAL = 105, ROCK_END = 190;
+	private static final int[] ROCK_LEVELS = {2, 6, 10};
 
 	private static void rockShots() {
 		if (!(Game.scene() instanceof GameScene)) {
@@ -176,13 +178,16 @@ public class AutoTest {
 		//quadros a 30 por segundo, mesmo com o computador lento do teste
 		Game.timeScale = (1f / 30f) / Math.max(0.001f, Gdx.graphics.getDeltaTime());
 		try {
-			if (rockFrame == ROCK_ZAP) {
+			int shotN = (rockFrame - ROCK_ZAP) / 30;
+			if (rockFrame >= ROCK_ZAP && (rockFrame - ROCK_ZAP) % 30 == 0 && shotN < ROCK_LEVELS.length) {
+				ROCK_WAND.level(ROCK_LEVELS[shotN]);
 				Item.curUser = hero;
 				ROCK_WAND.fx(new com.qsr.customspd.mechanics.Ballistica(hero.pos, rockTarget, com.qsr.customspd.mechanics.Ballistica.MAGIC_BOLT), new com.watabou.utils.Callback() {
 					@Override public void call() { log("OK previa pedras tiro"); }
 				});
 			}
 			if (rockFrame == ROCK_SPECIAL) {
+				ROCK_WAND.level(6);
 				StaffSpecial.cast(ROCK_WAND, rockTarget, 3, new com.watabou.utils.Callback() {
 					@Override public void call() { log("OK previa pedras especial"); }
 				});

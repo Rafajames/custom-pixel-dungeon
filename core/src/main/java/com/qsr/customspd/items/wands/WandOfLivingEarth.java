@@ -185,7 +185,7 @@ public class WandOfLivingEarth extends DamageWand {
 		com.qsr.customspd.james.RockShot.volley(curUser.sprite.parent,
 				curUser.sprite.center(),
 				com.qsr.customspd.james.RockShot.target(bolt.collisionPos),
-				com.qsr.customspd.james.RockShot.count(buffedLvl()),
+				com.qsr.customspd.james.RockShot.power(buffedLvl()),
 				callback);
 		Sample.INSTANCE.play(Assets.Sounds.ZAP);
 	}
