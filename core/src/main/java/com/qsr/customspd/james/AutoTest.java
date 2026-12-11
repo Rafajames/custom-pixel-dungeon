@@ -883,17 +883,12 @@ public class AutoTest {
 		} catch (Throwable e) {
 			log("FALHA chama azul salva: " + e);
 		}
-		int cell = -1;
-		for (int n : com.watabou.utils.PathFinder.NEIGHBOURS8) {
-			int c = hero.pos + n;
-			if (l.passable[c] && !l.solid[c] && !l.pit[c] && com.qsr.customspd.actors.Actor.findChar(c) == null
-					&& l.map[c] != com.qsr.customspd.levels.Terrain.WATER && l.heaps.get(c) == null) {
-				cell = c;
-				break;
-			}
-		}
+		//casa livre perto do herói (as checagens anteriores ocupam as vizinhas)
+		int cell = Place.near(l, hero.pos, 1, 8, c -> l.passable[c] && !l.solid[c] && !l.pit[c]
+				&& com.qsr.customspd.actors.Actor.findChar(c) == null && l.map[c] != com.qsr.customspd.levels.Terrain.WATER
+				&& l.heaps.get(c) == null);
 		if (cell < 0) {
-			log("FALHA elementos: sem casa livre ao lado do heroi");
+			log("FALHA elementos: sem casa livre perto do heroi");
 			return;
 		}
 		int terrain = l.map[cell];
