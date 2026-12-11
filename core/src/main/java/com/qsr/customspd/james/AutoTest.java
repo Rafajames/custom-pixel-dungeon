@@ -18,6 +18,7 @@ import com.qsr.customspd.ui.Window;
 import com.watabou.noosa.Camera;
 import com.watabou.noosa.Game;
 import com.watabou.noosa.Gizmo;
+import com.watabou.utils.PointF;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -39,7 +40,7 @@ public class AutoTest {
 		return DIR != null;
 	}
 
-	private static void log(String line) {
+	static void log(String line) {
 		System.out.println("AUTOTESTE " + line);
 		Gdx.files.absolute(DIR + "/relatorio.txt").writeString(line + "\n", true, "UTF-8");
 	}
@@ -172,6 +173,93 @@ public class AutoTest {
 		fichaFrames = 0;
 	}
 
+	/** prévia da varinha de terra: grava quadros do tiro normal e do especial do cajado */
+	private static int rockFrame = 0, rockTarget = -1;
+	private static final com.qsr.customspd.items.wands.WandOfLivingEarth ROCK_WAND = new com.qsr.customspd.items.wands.WandOfLivingEarth();
+	//três tiros (fraco, médio, forte) e depois o especial
+	private static final int ROCK_ZAP = 15, ROCK_SPECIAL = 105, ROCK_END = 190;
+	private static final int[] ROCK_LEVELS = {2, 6, 10};
+
+	private static void rockShots() {
+		if (!(Game.scene() instanceof GameScene)) {
+			rockFrame = -1;
+			return;
+		}
+		Hero hero = Dungeon.hero;
+		hero.HP = hero.HT;
+		int w = Dungeon.level.width();
+		if (rockFrame == 0) {
+			try {
+				for (Gizmo g : Game.scene().snapshot()) if (g instanceof Window) ((Window) g).hide();
+				int[] dirs = {1, -1, w, -w};
+				for (int d : dirs) {
+					boolean ok = true;
+					for (int i = 1; i <= 5 && ok; i++) {
+						int c = hero.pos + d * i;
+						ok = c > 0 && c < Dungeon.level.length() && Dungeon.level.passable[c] && com.qsr.customspd.actors.Actor.findChar(c) == null;
+					}
+					if (ok) { rockTarget = hero.pos + d * 4; break; }
+				}
+				if (rockTarget < 0) throw new RuntimeException("sem espaço livre");
+				int[] around = {rockTarget, rockTarget + w + 1, rockTarget - w + 1};
+				for (int c : around) {
+					if (c <= 0 || c >= Dungeon.level.length() || !Dungeon.level.passable[c] || com.qsr.customspd.actors.Actor.findChar(c) != null) continue;
+					com.qsr.customspd.actors.mobs.Rat r = new com.qsr.customspd.actors.mobs.Rat();
+					r.HP = r.HT = 5000;
+					r.pos = c;
+					r.state = r.PASSIVE;
+					GameScene.add(r);
+				}
+				ROCK_WAND.level(6);
+				ROCK_WAND.identify();
+			} catch (Throwable e) {
+				log("FALHA previa pedras: " + e);
+				rockFrame = -1;
+				return;
+			}
+		}
+		rockFrame++;
+		Arrays.fill(Dungeon.level.visited, true);
+		Arrays.fill(Dungeon.level.heroFOV, true);
+		GameScene.updateFog();
+		for (Mob mob : Dungeon.level.mobs) if (mob.sprite != null) mob.sprite.visible = true;
+		Camera.main.zoom(4);
+		PointF a = DungeonTilemap.tileCenterToWorld(hero.pos), b = DungeonTilemap.tileCenterToWorld(rockTarget);
+		Camera.main.snapTo((a.x + b.x) / 2, (a.y + b.y) / 2);
+		//quadros a 30 por segundo, mesmo com o computador lento do teste (passo fixo da vitrine)
+		Game.fixedStep = 1f / 30f;
+		try {
+			int shotN = (rockFrame - ROCK_ZAP) / 30;
+			if (rockFrame >= ROCK_ZAP && (rockFrame - ROCK_ZAP) % 30 == 0 && shotN < ROCK_LEVELS.length) {
+				ROCK_WAND.level(ROCK_LEVELS[shotN]);
+				Item.curUser = hero;
+				ROCK_WAND.fx(new com.qsr.customspd.mechanics.Ballistica(hero.pos, rockTarget, com.qsr.customspd.mechanics.Ballistica.MAGIC_BOLT), new com.watabou.utils.Callback() {
+					@Override public void call() { log("OK previa pedras tiro"); }
+				});
+			}
+			if (rockFrame == ROCK_SPECIAL) {
+				ROCK_WAND.level(6);
+				StaffSpecial.cast(ROCK_WAND, rockTarget, 3, new com.watabou.utils.Callback() {
+					@Override public void call() { log("OK previa pedras especial"); }
+				});
+			}
+		} catch (Throwable e) {
+			log("FALHA previa pedras: " + e);
+		}
+		if (rockFrame >= ROCK_ZAP - 3) {
+			int bw = Gdx.graphics.getBackBufferWidth(), bh = Gdx.graphics.getBackBufferHeight();
+			int cw = Math.min(bw, 880), ch = Math.min(bh, 600);
+			Pixmap pixmap = Pixmap.createFromFrameBuffer((bw - cw) / 2, (bh - ch) / 2, cw, ch);
+			PixmapIO.writePNG(Gdx.files.absolute(DIR + "/pedras/q" + String.format("%03d", rockFrame) + ".png"), pixmap, -1, true);
+			pixmap.dispose();
+		}
+		if (rockFrame >= ROCK_END) {
+			Game.fixedStep = 0;
+			rockFrame = -1;
+			log("OK previa pedras quadros");
+		}
+	}
+
 	/** volta no tempo de verdade e confere o jogo novo */
 	private static void timeTravel() {
 		if (travel < 0) {
@@ -296,6 +384,7 @@ public class AutoTest {
 		if (index >= 0 && floors != null && index >= floors.size()) {
 			if (fichas == null || ficha < fichas.size()) fichaShots();
 			else if (shotIdx < ARENA_SHOTS.length) arenaShots();
+			else if (rockFrame >= 0) rockShots();
 			else timeTravel();
 			return;
 		}
@@ -351,8 +440,18 @@ public class AutoTest {
 				if (quick.contains(floors.get(floors.size() - 1)) == false) quick.add(floors.get(floors.size() - 1));
 				floors = quick;
 			}
+			if (Vitrine.ON) {
+				//vitrine: só um andar comum, para montar as cenas
+				String pick = floors.contains("1") ? "1" : floors.get(Math.min(1, floors.size() - 1));
+				floors = new ArrayList<>(java.util.Collections.singletonList(pick));
+			}
 			log("INICIO " + floors.size() + " andares");
 			next();
+			return;
+		}
+
+		if (Vitrine.ON) {
+			if (frames >= 20) Vitrine.frame(DIR);
 			return;
 		}
 
@@ -597,7 +696,7 @@ public class AutoTest {
 	}
 
 	private static void items() {
-		Class<?>[] all = {Staves.Vampire.class, Staves.Void.class,
+		Class<?>[] all = {Staves.Vampire.class, Staves.Void.class, WindWand.class,
 				Bows.Short.class, Bows.Long.class, Bows.Elven.class, Bows.Dragon.class};
 		for (Class<?> type : all) {
 			try {
@@ -1078,11 +1177,12 @@ public class AutoTest {
 				try {
 					com.qsr.customspd.items.wands.Wand wand = (com.qsr.customspd.items.wands.Wand) k.newInstance();
 					int center = -1;
-					for (int n : com.watabou.utils.PathFinder.NEIGHBOURS8) {
-						int c = hero.pos + n;
-						if (Dungeon.level.passable[c] && com.qsr.customspd.actors.Actor.findChar(c) == null) {
-							center = c;
-							break;
+					//casa livre perto do herói (raio maior se as vizinhas estiverem ocupadas)
+					int lw = Dungeon.level.width();
+					for (int r = 1; r <= 4 && center < 0; r++) {
+						for (int dy = -r; dy <= r && center < 0; dy++) for (int dx = -r; dx <= r && center < 0; dx++) {
+							int c = hero.pos + dx + dy * lw;
+							if (c > 0 && c < Dungeon.level.length() && Dungeon.level.passable[c] && com.qsr.customspd.actors.Actor.findChar(c) == null) center = c;
 						}
 					}
 					com.qsr.customspd.actors.mobs.Mob rat = new com.qsr.customspd.actors.mobs.Rat();
@@ -1243,7 +1343,7 @@ public class AutoTest {
 		pixmap.dispose();
 	}
 
-	private static void finish() {
+	static void finish() {
 		log("FIM");
 		System.exit(0);
 	}

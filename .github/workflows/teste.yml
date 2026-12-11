@@ -15,6 +15,10 @@ on:
         description: "Prévia de itens (nomes das classes, separados por vírgula)"
         required: false
         default: ""
+      vitrine:
+        description: "Vitrine: grava as cenas de prévia (quadros) em vez de jogar os andares"
+        required: false
+        default: ""
 permissions:
   contents: write
   pull-requests: write
@@ -54,6 +58,7 @@ jobs:
           mkdir -p "$GITHUB_WORKSPACE/resultado"
           export JAMES_AUTOTEST="$GITHUB_WORKSPACE/resultado"
           if [ "${{ github.event_name }}" = push ]; then export JAMES_QUICK=1; else export JAMES_QUICK="${{ github.event.inputs.rapido }}"; fi
+          export JAMES_VITRINE="${{ github.event.inputs.vitrine }}"
           timeout 900 xvfb-run -a -s "-screen 0 1280x800x24" bash gradlew desktop:debug --no-daemon > resultado/log.txt 2>&1 || true
           tail -40 resultado/log.txt
       - name: Guardar resultado no ramo relatorio

@@ -175,7 +175,17 @@ public class StaffSpecial {
 					}
 				};
 				int type = missile(wand);
-				if (type < 0) {
+				if (wand instanceof WandOfLivingEarth) {
+					//rajada de pedras da varinha e, ao bater, chuva de pedras nos inimigos da área
+					RockShot.volley(parent, hero.sprite.center(), RockShot.target(center), 2, new Callback() {
+						@Override
+						public void call() {
+							rockRain(parent, center, lvl, hit);
+						}
+					});
+				} else if (wand instanceof WindWand) {
+					WindWand.bolt(parent, hero, center, cost, hit);
+				} else if (type < 0) {
 					hit.call();
 				} else {
 					MagicMissile.nextPower = cost;
@@ -183,6 +193,24 @@ public class StaffSpecial {
 				}
 			}
 		});
+	}
+
+	/** pedras despencando do alto sobre cada inimigo da área (e algumas soltas no chão);
+	 *  o golpe acontece quando a última pedra grande cai */
+	private static void rockRain(Group parent, int center, int lvl, Callback hit) {
+		ArrayList<Integer> cells = area(center, radius(lvl));
+		ArrayList<Integer> hits = new ArrayList<>();
+		for (Integer c : cells) {
+			Char ch = Actor.findChar(c);
+			if (ch != null && ch != Dungeon.hero && ch.isAlive()
+					&& (ch.alignment == Char.Alignment.ENEMY || c == center)) hits.add(c);
+		}
+		if (!hits.contains(center)) hits.add(0, center);
+		Camera.main.shake(1f, 0.4f);
+		//uma pedra grande cai na cabeça de cada inimigo e se espatifa; o golpe vem com a última
+		for (int i = 0; i < hits.size(); i++) {
+			RockShot.drop(parent, RockShot.target(hits.get(i)), i * 0.08f, 1.5f, i == hits.size() - 1 ? hit : null);
+		}
 	}
 
 	/** -1: o efeito não usa projétil (raios) */
@@ -450,7 +478,7 @@ public class StaffSpecial {
 			Elements.mud(center, lvl);
 			Camera.main.shake(2f, 0.3f);
 			for (Char ch : targets) {
-				ch.sprite.centerEmitter().burst(Speck.factory(Speck.ROCK), 4);
+				ch.sprite.centerEmitter().burst(RockShot.SHARD, 5);
 				damage(wand, ch, ch == primary, strong, cost);
 			}
 			guardian(hero, lvl, cost);
@@ -475,6 +503,9 @@ public class StaffSpecial {
 		} else if (wand instanceof WandOfWarding) {
 			wards(cells, targets, center, lvl, cost);
 
+		} else if (wand instanceof WindWand) {
+			WindWand.tornado(wand, hero, center, cells, targets, primary, cost, lvl, strong);
+
 		} else {
 			Sample.INSTANCE.play(Assets.Sounds.HIT_MAGIC);
 			for (Char ch : targets) {
@@ -490,6 +521,11 @@ public class StaffSpecial {
 		return wand instanceof DamageWand
 				? ((DamageWand) wand).damageRoll()
 				: Random.NormalIntRange(2 + lvl, 8 + 2 * lvl);
+	}
+
+	/** dano do especial para efeitos de fora (varinha do vento) */
+	public static int hitFor(Wand wand, Char ch, boolean full, float strong, int cost) {
+		return damage(wand, ch, full, strong, cost);
 	}
 
 	/** o alvo mirado leva o dano cheio; os outros, 60% */
@@ -627,6 +663,7 @@ public class StaffSpecial {
 		if (w instanceof WandOfRegrowth) return 0x77CC33;
 		if (w instanceof WandOfTransfusion || w instanceof Staves.Vampire) return 0xDD2233;
 		if (w instanceof WandOfWarding) return 0xAA66FF;
+		if (w instanceof WindWand) return WindWand.MINT;
 		return 0x66AAFF;
 	}
 
