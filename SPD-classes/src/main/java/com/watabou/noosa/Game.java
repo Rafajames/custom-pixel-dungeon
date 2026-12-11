@@ -78,6 +78,8 @@ public class Game implements ApplicationListener {
 	
 	public static float timeScale = 1f;
 	public static float elapsed = 0f;
+	/** > 0: cada quadro avança esse tempo fixo (gravação de quadros no teste automático) */
+	public static float fixedStep = 0f;
 	public static float timeTotal = 0f;
 	public static long realTime = 0;
 
@@ -270,7 +272,7 @@ public class Game implements ApplicationListener {
 	}
 
 	protected void update() {
-		Game.elapsed = Game.timeScale * Gdx.graphics.getDeltaTime();
+		Game.elapsed = fixedStep > 0 ? fixedStep : Game.timeScale * Gdx.graphics.getDeltaTime();
 		Game.timeTotal += Game.elapsed;
 		
 		Game.realTime = TimeUtils.millis();

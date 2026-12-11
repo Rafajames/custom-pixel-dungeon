@@ -39,7 +39,7 @@ public class AutoTest {
 		return DIR != null;
 	}
 
-	private static void log(String line) {
+	static void log(String line) {
 		System.out.println("AUTOTESTE " + line);
 		Gdx.files.absolute(DIR + "/relatorio.txt").writeString(line + "\n", true, "UTF-8");
 	}
@@ -249,8 +249,18 @@ public class AutoTest {
 				if (quick.contains(floors.get(floors.size() - 1)) == false) quick.add(floors.get(floors.size() - 1));
 				floors = quick;
 			}
+			if (Vitrine.ON) {
+				//vitrine: só um andar comum, para montar as cenas
+				String pick = floors.contains("1") ? "1" : floors.get(Math.min(1, floors.size() - 1));
+				floors = new ArrayList<>(java.util.Collections.singletonList(pick));
+			}
 			log("INICIO " + floors.size() + " andares");
 			next();
+			return;
+		}
+
+		if (Vitrine.ON) {
+			if (frames >= 20) Vitrine.frame(DIR);
 			return;
 		}
 
@@ -489,7 +499,7 @@ public class AutoTest {
 	}
 
 	private static void items() {
-		Class<?>[] all = {Staves.Vampire.class, Staves.Void.class,
+		Class<?>[] all = {Staves.Vampire.class, Staves.Void.class, WindWand.class,
 				Bows.Short.class, Bows.Long.class, Bows.Elven.class, Bows.Dragon.class};
 		for (Class<?> type : all) {
 			try {
@@ -1117,7 +1127,7 @@ public class AutoTest {
 		pixmap.dispose();
 	}
 
-	private static void finish() {
+	static void finish() {
 		log("FIM");
 		System.exit(0);
 	}

@@ -1,5 +1,19 @@
 # Changelog
 
+## Varinha do Vento (em teste, aguardando aprovação)
+
+- **Varinha do Vento** nova (entra no sorteio de varinhas). Rajada em linha reta, desenhada com dois fios de ar trançados,
+  riscos de velocidade e poeira, que termina num redemoinho. Fere pouco (2–6, +1/+2 por nível) e empurra o primeiro
+  inimigo 2 casas (+1 a cada 2 níveis); contra a parede ele se machuca e fica atordoado.
+- **Elementos**: quem voa vai 2 casas mais longe, quem está na água ou no gelo vai 1 mais longe; o empurrão pode jogar
+  no abismo. A rajada carrega gás, fumaça, vapor e nuvens 2 casas (+1 a cada 3 níveis) pelo corredor do disparo;
+  as chamas do caminho são sopradas para a frente (e explodem o gás se chegarem nele); quem está pegando fogo queima mais.
+- **Especial do cajado (+5)**: tornado no alvo. Gira, fere a área, deixa todos tontos e arremessa na direção do disparo.
+  Com fogo na área vira tornado de fogo (incendeia); com água vira tromba d'água (apaga o fogo e cega um instante);
+  com gás, leva a nuvem junto com os inimigos.
+- **Golpe do cajado**: às vezes uma lufada afasta o inimigo uma casa.
+- **Vitrine** (teste automático com `vitrine=1`): monta as cenas da varinha num andar e grava os quadros, para a prévia.
+
 ## 11/12/2026 — Correções da auditoria
 
 Relatório completo: https://claude.ai/artifact/8SRhTKNYjpMMRhD7AU5N8B
