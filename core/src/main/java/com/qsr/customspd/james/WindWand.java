@@ -155,7 +155,7 @@ public class WindWand extends Staves.Base {
 
 	@Override
 	public void staffFx(MagesStaff.StaffParticle particle) {
-		particle.color(Random.element(AIR));
+		particle.color(AIR[Random.Int(AIR.length)]);
 		particle.am = 0.6f;
 		particle.setLifespan(0.8f);
 		particle.speed.polar(Random.Float(PointF.PI2), 6f);
