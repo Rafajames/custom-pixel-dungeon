@@ -77,6 +77,8 @@ public class AutoTest {
 	private static final String[] ARENA_SHOTS = {"lagarto", "mimico", "dragaoprof", "maquina", "trevas", "dragaov", "diamante", "fornalha", "demonio", "elemental", "troll", "bruxa", "ratazana", "lich", "golem", "general", "sombrio"};
 	private static int shotIdx = 0, shotFrames = 0;
 
+	private static int shotWait = 0;
+
 	private static void arenaShots() {
 		if (!(Dungeon.level instanceof com.qsr.customspd.levels.BossFloor) || !(Game.scene() instanceof GameScene)) {
 			shotIdx = ARENA_SHOTS.length;
@@ -85,6 +87,10 @@ public class AutoTest {
 		com.qsr.customspd.levels.BossFloor f = (com.qsr.customspd.levels.BossFloor) Dungeon.level;
 		String k = ARENA_SHOTS[shotIdx];
 		if (shotFrames == 0) {
+			//só mexe nos monstros com a vez do herói (o turno dos outros roda em outra linha de execução
+			//e trocar a lista no meio dava ConcurrentModificationException em Actor.process)
+			if (!Dungeon.hero.ready && ++shotWait < 600) return;
+			shotWait = 0;
 			try {
 				for (Mob m : f.mobs.toArray(new Mob[0])) if (m instanceof com.qsr.customspd.james.boss.BossMob || m instanceof com.qsr.customspd.james.boss.Props.Prop) { m.destroy(); if (m.sprite != null) m.sprite.killAndErase(); }
 				f.kind = k;
