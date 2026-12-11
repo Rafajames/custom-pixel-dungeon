@@ -73,6 +73,51 @@ public class AutoTest {
 
 	private static int travel = 0;
 
+	/** arenas fotografadas no fim do teste (para conferir o desenho no tileset de verdade) */
+	private static final String[] ARENA_SHOTS = {"maquina", "lagarto"};
+	private static int shotIdx = 0, shotFrames = 0;
+
+	private static void arenaShots() {
+		if (!(Dungeon.level instanceof com.qsr.customspd.levels.BossFloor) || !(Game.scene() instanceof GameScene)) {
+			shotIdx = ARENA_SHOTS.length;
+			return;
+		}
+		com.qsr.customspd.levels.BossFloor f = (com.qsr.customspd.levels.BossFloor) Dungeon.level;
+		String k = ARENA_SHOTS[shotIdx];
+		if (shotFrames == 0) {
+			try {
+				for (Mob m : f.mobs.toArray(new Mob[0])) if (m instanceof com.qsr.customspd.james.boss.BossMob || m instanceof com.qsr.customspd.james.boss.Props.Prop) { m.destroy(); if (m.sprite != null) m.sprite.killAndErase(); }
+				f.kind = k;
+				f.state = com.qsr.customspd.levels.BossFloor.APPROACH;
+				f.enterArena(false);
+			} catch (Throwable e) {
+				log("FALHA foto arena " + k + ": " + e);
+				shotIdx++;
+				return;
+			}
+		}
+		shotFrames++;
+		Dungeon.hero.HP = Dungeon.hero.HT;
+		if (shotFrames == 10) {
+			for (Gizmo g : Game.scene().snapshot()) if (g instanceof Window) ((Window) g).hide();
+			Arrays.fill(Dungeon.level.visited, true);
+			Arrays.fill(Dungeon.level.heroFOV, true);
+			GameScene.updateFog();
+			for (Mob mob : Dungeon.level.mobs) if (mob.sprite != null) mob.sprite.visible = true;
+		}
+		if (shotFrames >= 10 && shotFrames < 40) {
+			float w = Dungeon.level.width() * DungeonTilemap.SIZE;
+			float h = Dungeon.level.height() * DungeonTilemap.SIZE;
+			Camera.main.zoom(Math.min(Game.width / w, Game.height / h));
+			Camera.main.snapTo(w / 2, h / 2);
+		}
+		if (shotFrames < 40) return;
+		shot("arena_" + k);
+		log("OK foto arena " + k);
+		shotIdx++;
+		shotFrames = 0;
+	}
+
 	/** volta no tempo de verdade e confere o jogo novo */
 	private static void timeTravel() {
 		if (travel == 0) {
@@ -94,7 +139,8 @@ public class AutoTest {
 
 	private static void step() {
 		if (index >= 0 && floors != null && index >= floors.size()) {
-			timeTravel();
+			if (shotIdx < ARENA_SHOTS.length) arenaShots();
+			else timeTravel();
 			return;
 		}
 		if (!asked) {
@@ -344,6 +390,7 @@ public class AutoTest {
 						for (int t = 0; b != null && t < 60 && b.isAlive(); t++) {
 							Dungeon.hero.HP = Dungeon.hero.HT;
 							if (t == 20) b.damage(b.HT / 2 + 1, new com.qsr.customspd.james.boss.BossMob.Hit());
+							if (t == 25 && b.isAlive()) b.damage(b.HT / 5, new com.qsr.customspd.james.boss.BossMob.Hit());
 							if (t == 30) {
 								for (int s : com.watabou.utils.PathFinder.NEIGHBOURS8) {
 									int c = Dungeon.hero.pos + s;

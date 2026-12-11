@@ -36,6 +36,8 @@ public abstract class BossMob extends Mob {
 
 	public int tier = 0;
 	public boolean phase2 = false;
+	/** fase atual (1..3); chefes com três fases mudam aos 66% e 33% da vida */
+	public int phase = 1;
 	protected int turn = 0;
 	/** casas marcadas para o próximo golpe e o tipo do golpe */
 	protected ArrayList<Integer> pending = new ArrayList<>();
@@ -68,6 +70,13 @@ public abstract class BossMob extends Mob {
 
 	public abstract String hint();
 	public String hint2() { return null; }
+	public String hint3() { return null; }
+
+	/** true: fases aos 66% e 33% da vida (a sala muda a cada fase); false: só fase 2 na metade */
+	protected boolean threePhases() { return false; }
+
+	/** fase 3 (só nos chefes de três fases) */
+	protected void onPhase3() {}
 
 	@Override public int attackSkill(Char target) { return ACCURACY[region()]; }
 	@Override public int damageRoll() { return Math.round(Random.NormalIntRange(DMG_MIN[region()], DMG_MAX[region()]) * damageMul()); }
@@ -89,12 +98,27 @@ public abstract class BossMob extends Mob {
 			dmg = Math.max(1, Math.round(dmg * mul));
 		}
 		super.damage(dmg, src);
-		if (!phase2 && isAlive() && HP <= HT / 2) {
+		checkPhase();
+	}
+
+	protected void checkPhase() {
+		if (!isAlive()) return;
+		boolean three = threePhases();
+		if (!phase2 && HP <= (three ? HT * 2 / 3 : HT / 2)) {
 			phase2 = true;
+			phase = 2;
 			if (sprite != null) sprite.showStatus(CharSprite.NEGATIVE, "FÚRIA!");
 			String h = hint2();
 			if (h != null) GLog.w(h);
 			onPhase2();
+		}
+		if (three && phase == 2 && HP <= HT / 3) {
+			phase = 3;
+			if (sprite != null) sprite.showStatus(CharSprite.NEGATIVE, "FÚRIA!");
+			Camera.main.shake(3, 0.6f);
+			String h = hint3();
+			if (h != null) GLog.w(h);
+			onPhase3();
 		}
 	}
 
@@ -256,6 +280,7 @@ public abstract class BossMob extends Mob {
 		super.storeInBundle(b);
 		b.put("tier", tier);
 		b.put("phase2", phase2);
+		b.put("phase", phase);
 		b.put("turn", turn);
 		b.put("announced", announced);
 		int[] p = new int[pending.size()];
@@ -270,6 +295,7 @@ public abstract class BossMob extends Mob {
 		tier = b.getInt("tier");
 		stats();
 		phase2 = b.getBoolean("phase2");
+		phase = b.contains("phase") ? b.getInt("phase") : (phase2 ? 2 : 1);
 		turn = b.getInt("turn");
 		announced = b.getBoolean("announced");
 		pending.clear();

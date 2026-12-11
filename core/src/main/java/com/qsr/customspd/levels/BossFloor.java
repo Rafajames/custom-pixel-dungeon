@@ -60,6 +60,8 @@ public class BossFloor extends Level {
 	private boolean dark = false;
 	public ArrayList<Integer> cracks = new ArrayList<>();
 	public ArrayList<Integer> burrows = new ArrayList<>();
+	/** casas de água da arena (os lagos que as comportas secam) */
+	public ArrayList<Integer> pool = new ArrayList<>();
 
 	{
 		color1 = 0x48763c;
@@ -221,6 +223,7 @@ public class BossFloor extends Level {
 			case 'p': addMob(new Props.Plate(), cell, live); break;
 			case 'A': addMob(new Props.Altar(), cell, live); break;
 			case 'L': addMob(new Props.Lever(), cell, live); break;
+			case 'W': addMob(new Props.Socket(), cell, live); break;
 			case 'V': addMob(new Props.Valve(), cell, live); break;
 			case 'N': addMob(new Props.Furnace(), cell, live); break;
 			case 'b': addMob(new Props.Brazier(), cell, live); break;
@@ -360,6 +363,8 @@ public class BossFloor extends Level {
 		String[] rows = Maps.ARENA.get(kind);
 		ArrayList<Spawn> spawns = new ArrayList<>();
 		paint(rows, true, spawns);
+		pool.clear();
+		for (int c = 0; c < length(); c++) if (map[c] == Terrain.WATER) pool.add(c);
 		//a urna fica num dos lugares marcados
 		ArrayList<Spawn> urns = new ArrayList<>();
 		for (Spawn s : spawns) if (s.c == 'u') urns.add(s);
@@ -484,22 +489,53 @@ public class BossFloor extends Level {
 		return out;
 	}
 
-	public void onLever() {
-		int on = 0, all = 0;
-		for (Props.Prop p : props(Props.Lever.class)) { all++; if (p.on) on++; }
-		if (on < all) {
-			GLog.i("Alavancas puxadas: " + on + " de " + all + ".");
-			return;
+	/** quadrante da arena (0..3), -1 nas linhas do meio */
+	public int quadrant(int cell) {
+		if (cell < 0) return -1;
+		int x = cell % SIZE - arenaLeft, y = cell / SIZE - arenaTop;
+		int cx = arenaW / 2, cy = arenaH / 2;
+		if (x == cx || y == cy) return -1;
+		return (x < cx ? 0 : 1) + (y < cy ? 0 : 2);
+	}
+
+	public ArrayList<Integer> poolOf(int q) {
+		ArrayList<Integer> out = new ArrayList<>();
+		for (int c : pool) if (quadrant(c) == q) out.add(c);
+		return out;
+	}
+
+	/** o lago do quadrante está seco */
+	public boolean dry(int q) {
+		if (q < 0) return false;
+		ArrayList<Integer> p = poolOf(q);
+		if (p.isEmpty()) return false;
+		for (int c : p) if (map[c] == Terrain.WATER) return false;
+		return true;
+	}
+
+	public int anyDry() {
+		ArrayList<Integer> d = new ArrayList<>();
+		for (int q = 0; q < 4; q++) if (dry(q)) d.add(q);
+		return d.isEmpty() ? -1 : Random.element(d);
+	}
+
+	/** a comporta abre: o lago do quadrante seca */
+	public void drain(int q) {
+		for (int c : poolOf(q)) {
+			put(c, Terrain.EMPTY_DECO);
+			if (heroFOV[c] && Random.Int(3) == 0) CellEmitter.get(c).burst(Speck.factory(Speck.STEAM), 2);
 		}
-		for (int c = 0; c < length(); c++) {
-			if (map[c] == Terrain.WATER) {
-				put(c, Terrain.EMPTY_DECO);
-				if (heroFOV[c]) CellEmitter.get(c).burst(Speck.factory(Speck.STEAM), 2);
-			}
-		}
-		GameScene.updateMap();
 		Sample.INSTANCE.play(Assets.Sounds.WATER);
-		GLog.p("A água escoa! O Rei Lagarto não consegue mais se curar.");
+		GLog.p("A comporta abre e o lago deste canto escoa!");
+	}
+
+	/** o lago do quadrante enche de novo (a alavanca dele volta) */
+	public void flood(int q) {
+		if (q < 0) return;
+		for (int c : poolOf(q)) put(c, Terrain.WATER);
+		for (Props.Prop p : props(Props.Lever.class)) if (quadrant(p.pos) == q && p.on) ((Props.Lever) p).reset();
+		Sample.INSTANCE.play(Assets.Sounds.WATER);
+		GLog.w("A água volta a encher um dos lagos.");
 	}
 
 	public void onValve(Props.Prop valve) {
@@ -604,6 +640,7 @@ public class BossFloor extends Level {
 		b.put("dark", dark);
 		b.put("cracks", toArray(cracks));
 		b.put("burrows", toArray(burrows));
+		b.put("pool", toArray(pool));
 	}
 
 	@Override
@@ -623,6 +660,7 @@ public class BossFloor extends Level {
 		viewDistance = dark ? 3 : 8;
 		cracks = fromArray(b.getIntArray("cracks"));
 		burrows = fromArray(b.getIntArray("burrows"));
+		pool = fromArray(b.contains("pool") ? b.getIntArray("pool") : null);
 	}
 
 	private static int[] toArray(ArrayList<Integer> l) {

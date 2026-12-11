@@ -40,23 +40,57 @@ import java.util.ArrayList;
 /** Os 17 chefes novos e o jeito de vencer cada um. */
 public class BossKinds {
 
-	static final int LEAP = 1, BREATH = 2, CANNON = 3, CHARGE = 4, BURST = 5, CEILING = 6, HEAVY = 7;
+	static final int LEAP = 1, BREATH = 2, CANNON = 3, CHARGE = 4, BURST = 5, CEILING = 6, HEAVY = 7, FLOOD = 8;
 
 	// ================= REGIÃO =================
 
 	public static class LizardKing extends BossMob {
 		{ spriteClass = BossSprites.Lizard.class; }
+		private int diveCd = 6, floodCd = 9;
 		@Override public String name() { return "Rei Lagarto"; }
-		@Override public String description() { return "Cura-se na água. Puxe as quatro alavancas para secar o salão."; }
-		@Override public String hint() { return "Puxe as 4 alavancas para secar a água que cura o Rei Lagarto."; }
-		@Override public String hint2() { return "O Rei Lagarto começa a saltar! Saia da casa marcada."; }
+		@Override public String description() { return "Mergulha nos lagos para se curar. Cada alavanca seca o lago do seu canto por um tempo."; }
+		@Override public String hint() { return "O Rei Lagarto mergulha nos lagos para se curar. Puxe a alavanca do canto daquele lago para secá-lo. A água volta depois de um tempo."; }
+		@Override public String hint2() { return "O Rei Lagarto abriu os canos: o lado seco onde você está vai inundar!"; }
+		@Override public String hint3() { return "O Rei Lagarto começa a saltar! Saia da casa marcada."; }
+		@Override protected boolean threePhases() { return true; }
+		@Override protected float takenMul(Object src) { return Dungeon.level.water[pos] ? 0.6f : 1f; }
 		@Override
 		protected boolean special() {
+			BossFloor f = floor();
 			if (Dungeon.level.water[pos] && HP < HT) {
-				HP = Math.min(HT, HP + regen());
+				HP = Math.min(HT, HP + 2 * regen());
 				if (sprite != null) sprite.emitter().burst(Speck.factory(Speck.HEALING), 2);
 			}
-			if (phase2 && turn % 6 == 0 && heroInReach(6)) {
+			if (diveCd > 0) diveCd--;
+			if (floodCd > 0) floodCd--;
+			//mergulha no lago mais perto quando está ferido
+			if (f != null && diveCd == 0 && !Dungeon.level.water[pos] && HP < HT * 9 / 10) {
+				int best = -1;
+				for (int c : f.pool) {
+					if (!Dungeon.level.water[c] || Actor.findChar(c) != null) continue;
+					if (best < 0 || Dungeon.level.distance(pos, c) < Dungeon.level.distance(pos, best)) best = c;
+				}
+				if (best >= 0 && Dungeon.level.distance(pos, best) <= 9) {
+					diveCd = phase >= 3 ? 9 : 12;
+					blink(best);
+					CellEmitter.get(best).burst(Speck.factory(Speck.STEAM), 6);
+					Sample.INSTANCE.play(Assets.Sounds.WATER);
+					GLog.w("O Rei Lagarto mergulha no lago para se curar!");
+					return true;
+				}
+			}
+			//fase 2: os canos inundam o lado seco onde o herói está
+			if (phase >= 2 && f != null && floodCd == 0) {
+				int q = f.quadrant(hero());
+				if (q < 0 || !f.dry(q)) q = f.anyDry();
+				if (q >= 0) {
+					floodCd = 10;
+					mark(f.poolOf(q), FLOOD);
+					GLog.w("Os canos rangem: aquele lago vai encher de novo!");
+					return true;
+				}
+			}
+			if (phase >= 3 && turn % 6 == 0 && heroInReach(6)) {
 				ArrayList<Integer> c = new ArrayList<>();
 				c.add(hero());
 				mark(c, LEAP);
@@ -67,11 +101,18 @@ public class BossKinds {
 		}
 		@Override
 		protected void resolve(int type, ArrayList<Integer> cells) {
+			BossFloor f = floor();
+			if (type == FLOOD) {
+				if (f != null && !cells.isEmpty()) f.flood(f.quadrant(cells.get(0)));
+				return;
+			}
 			int target = cells.get(0);
 			int land = freeNear(target);
 			if (land >= 0) blink(land);
 			hit(cells, 1.5f, false);
 		}
+		@Override public void storeInBundle(Bundle b) { super.storeInBundle(b); b.put("diveCd", diveCd); b.put("floodCd", floodCd); }
+		@Override public void restoreFromBundle(Bundle b) { super.restoreFromBundle(b); diveCd = b.getInt("diveCd"); floodCd = b.getInt("floodCd"); }
 	}
 
 	public static class ShadowMimic extends BossMob {
@@ -209,20 +250,52 @@ public class BossKinds {
 
 	public static class WarMachine extends BossMob {
 		{ spriteClass = BossSprites.Tank.class; properties.add(Property.INORGANIC); baseSpeed = 0.75f; }
-		private int exposed = 0;
+		private int exposed = 0, socketCd = 0;
 		@Override public String name() { return "Máquina de Guerra"; }
-		@Override public String description() { return "Blindada. Só fica vulnerável enquanto recarrega o canhão."; }
-		@Override public String hint() { return "A blindagem segura quase tudo: ataque enquanto o canhão recarrega."; }
-		@Override public String hint2() { return "Os tiros agora derrubam as paredes!"; }
-		@Override protected float takenMul(Object src) { return exposed > 0 ? 1.5f : 0.25f; }
+		@Override public String description() { return "Ligada a uma tomada de vapor, fica blindada e se conserta. Desligue a tomada e ataque enquanto ela trava ou recarrega o canhão."; }
+		@Override public String hint() { return "A Máquina de Guerra se liga nas tomadas de vapor dos cantos e fica blindada. Atravesse a garagem, desligue a tomada acesa e bata enquanto ela trava."; }
+		@Override public String hint2() { return "Os tiros agora derrubam as paredes e soltam pedras do teto!"; }
+		@Override public String hint3() { return "Duas tomadas acendem ao mesmo tempo!"; }
+		@Override protected boolean threePhases() { return true; }
+		boolean charged() {
+			BossFloor f = floor();
+			if (f == null) return false;
+			for (Props.Prop p : f.props(Props.Socket.class)) if (p.on) return true;
+			return false;
+		}
+		@Override protected float takenMul(Object src) { return exposed > 0 ? 1.5f : charged() ? 0.3f : 0.8f; }
+		/** liga as tomadas mais longe do herói */
+		void powerUp(int n) {
+			BossFloor f = floor();
+			if (f == null) return;
+			ArrayList<Props.Prop> off = new ArrayList<>();
+			for (Props.Prop p : f.props(Props.Socket.class)) if (!p.on) off.add(p);
+			off.sort((x, y) -> Dungeon.level.distance(y.pos, hero()) - Dungeon.level.distance(x.pos, hero()));
+			for (int i = 0; i < n && i < off.size(); i++) ((Props.Socket) off.get(i)).turnOn();
+			if (!off.isEmpty()) GLog.w("Uma tomada de vapor acende: a Máquina de Guerra está blindada!");
+		}
+		/** uma tomada foi desligada: a máquina trava */
+		public void overload() {
+			exposed = 3;
+			socketCd = phase >= 3 ? 5 : 7;
+			Buff.prolong(this, Paralysis.class, 2f);
+			if (sprite != null) sprite.showStatus(CharSprite.POSITIVE, "sobrecarga");
+			GLog.p("A Máquina de Guerra perdeu o vapor e travou!");
+		}
 		@Override
 		protected boolean special() {
+			boolean charged = charged();
+			if (charged && HP < HT) HP = Math.min(HT, HP + regen());
+			if (!charged) {
+				if (socketCd > 0) socketCd--;
+				else { powerUp(phase >= 3 ? 2 : 1); socketCd = 7; }
+			}
 			if (exposed > 0) {
 				exposed--;
 				if (sprite != null) sprite.showStatus(CharSprite.POSITIVE, "recarregando");
 				return true;
 			}
-			if (turn % 4 == 0 && heroInReach(8)) {
+			if (turn % 4 == 0 && heroInReach(9)) {
 				mark(around(hero(), true), CANNON);
 				GLog.w("O canhão mira em você!");
 				return true;
@@ -230,25 +303,38 @@ public class BossKinds {
 			return false;
 		}
 		@Override
+		protected void onPhase3() {
+			powerUp(2);
+		}
+		@Override
 		protected void resolve(int type, ArrayList<Integer> cells) {
 			Sample.INSTANCE.play(Assets.Sounds.BLAST);
 			hit(cells, 1.4f, false);
 			if (phase2) {
 				BossFloor f = floor();
-				int center = cells.get(0);
 				for (int s : PathFinder.NEIGHBOURS9) {
 					int c = cells.get(0) + s;
 					if (f != null && f.inArenaInterior(c) && Dungeon.level.map[c] == Terrain.WALL) {
 						Dungeon.level.set(c, Terrain.EMPTY_DECO);
 						GameScene.updateMap(c);
+						CellEmitter.get(c).burst(Speck.factory(Speck.ROCK), 8);
 					}
 				}
+				Dungeon.level.cleanWalls();
 				Dungeon.observe();
+				//pedras caem perto do herói (o mesmo efeito do DM-300)
+				ArrayList<Integer> rocks = new ArrayList<>();
+				for (int t = 0; t < 30 && rocks.size() < 3; t++) {
+					int c = hero() + PathFinder.NEIGHBOURS8[Random.Int(8)] * Random.IntRange(1, 2);
+					if (Dungeon.level.insideMap(c) && !Dungeon.level.solid[c] && !cells.contains(c) && !rocks.contains(c)
+							&& (f == null || f.inArena(c))) rocks.add(c);
+				}
+				if (!rocks.isEmpty()) Buff.append(this, com.qsr.customspd.actors.mobs.DM300.FallingRockBuff.class, 1f).setRockPositions(rocks);
 			}
 			exposed = 2;
 		}
-		@Override public void storeInBundle(Bundle b) { super.storeInBundle(b); b.put("exposed", exposed); }
-		@Override public void restoreFromBundle(Bundle b) { super.restoreFromBundle(b); exposed = b.getInt("exposed"); }
+		@Override public void storeInBundle(Bundle b) { super.storeInBundle(b); b.put("exposed", exposed); b.put("socketCd", socketCd); }
+		@Override public void restoreFromBundle(Bundle b) { super.restoreFromBundle(b); exposed = b.getInt("exposed"); socketCd = b.getInt("socketCd"); }
 	}
 
 	public static class DarkLord extends BossMob {
