@@ -66,6 +66,8 @@ public class TitleScene extends PixelScene {
 	private int direction = 1;
 	ArrayList<Fireball> torches = new ArrayList<>();
 	Image title;
+	/** prévia de logo novo (AutoTest): caminho do PNG; null = logo normal */
+	public static String logoPreview = null;
 	int color = Random.Int(16777216);
 
 	@Override
@@ -90,7 +92,7 @@ public class TitleScene extends PixelScene {
 			torches.add(placeTorch());
 		}
 
-		title = new Image(Asset.getAssetFilePath(GeneralAsset.PIXEL_DUNGEON));
+		title = new Image(logoPreview != null ? logoPreview : Asset.getAssetFilePath(GeneralAsset.PIXEL_DUNGEON));
 		add( title );
 
 		float topRegion = Math.max(title.height - 6, h*0.45f);
@@ -116,6 +118,7 @@ public class TitleScene extends PixelScene {
 		};
 		signs.x = title.x + (title.width() - signs.width())/2f;
 		signs.y = title.y;
+		signs.visible = logoPreview == null;
 		add( signs );
 
 		final Chrome.Type GREY_TR = Chrome.Type.GREY_BUTTON_TR;
