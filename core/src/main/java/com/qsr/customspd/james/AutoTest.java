@@ -332,7 +332,7 @@ public class AutoTest {
 
 	/** fotos da tela de título com o fundo animado (antes de começar a partida) */
 	private static int titleFrames = -1;
-	private static final int TITLE_END = 300;
+	private static final int TITLE_END = 340;
 
 	private static Window newsWnd;
 
@@ -354,18 +354,18 @@ public class AutoTest {
 				News.force = true; //prévia: botão Mudanças com asterisco
 				Game.resetScene();
 			}
-			if (titleFrames == 222) shot("novidades_menu");
-			if (titleFrames == 223) {
+			if (titleFrames == 250) shot("novidades_menu");
+			if (titleFrames == 251) {
 				newsWnd = News.open();
 				if (newsWnd == null) log("INFO novidades: sem novidades.md (o CI copia o CHANGELOG)");
 			}
-			if (titleFrames == 229 && newsWnd != null) {
+			if (titleFrames == 258 && newsWnd != null) {
 				shotWindow("novidades", newsWnd);
 				newsWnd.hide();
 				log("OK botão e janela de novidades");
 			}
-			if (titleFrames == 232) Game.switchScene(com.qsr.customspd.scenes.RankingsScene.class);
-			if (titleFrames == 290) shot("abertura_ranking");
+			if (titleFrames == 262) Game.switchScene(com.qsr.customspd.scenes.RankingsScene.class);
+			if (titleFrames == 330) shot("abertura_ranking");
 		} catch (Throwable e) {
 			log("FALHA abertura: " + e);
 			titleFrames = TITLE_END;
