@@ -448,11 +448,6 @@ public class AutoTest {
 				+ " inimigos=" + Dungeon.level.mobs.size() + mobs);
 		if (index == floors.size() - 1) {
 			items();
-			try {
-				ItemCheck.run(new ItemCheck.Log() { @Override public void line(String l) { log(l); } });
-			} catch (Throwable e) {
-				log("FALHA conferência de itens: " + e);
-			}
 			spectre();
 			talents();
 			masterKey();
@@ -477,6 +472,12 @@ public class AutoTest {
 				});
 			} catch (Throwable e) {
 				log("FALHA movimento do cajado: " + e);
+			}
+			//por último: equipar e desequipar centenas de itens mexe no herói, não pode afetar as outras checagens
+			try {
+				ItemCheck.run(new ItemCheck.Log() { @Override public void line(String l) { log(l); } });
+			} catch (Throwable e) {
+				log("FALHA conferência de itens: " + e);
 			}
 		}
 		next();
