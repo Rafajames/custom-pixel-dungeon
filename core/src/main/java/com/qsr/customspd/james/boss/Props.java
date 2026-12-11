@@ -209,31 +209,58 @@ public class Props {
 	}
 
 	public static class Valve extends Prop {
+		private int spin = 0;
 		@Override int frame() { return on ? 3 : 2; }
 		@Override public String name() { return "Válvula"; }
-		@Override public String description() { return on ? "Aberta: a água jorra." : "Uma válvula de água. Toque nela para abrir."; }
+		@Override public String description() { return "Uma válvula de água. Toque nela para apagar a fornalha do outro lado da fundição."; }
+		@Override protected boolean act() {
+			if (on && --spin <= 0) { on = false; refresh(); }
+			spend(TICK);
+			return true;
+		}
 		@Override void use() {
 			if (on) return;
 			on = true;
+			spin = 3;
 			refresh();
 			Sample.INSTANCE.play(Assets.Sounds.WATER);
 			CellEmitter.get(pos).burst(Speck.factory(Speck.STEAM), 8);
 			if (floor() != null) floor().onValve(this);
 		}
+		@Override public void storeInBundle(Bundle b) { super.storeInBundle(b); b.put("spin", spin); }
+		@Override public void restoreFromBundle(Bundle b) { super.restoreFromBundle(b); spin = b.getInt("spin"); }
 	}
 
 	public static class Brazier extends Prop {
+		/** turnos até apagar sozinho */
+		public int fuel = 0;
 		@Override int frame() { return on ? 5 : 4; }
 		@Override public String name() { return on ? "Braseiro aceso" : "Braseiro apagado"; }
-		@Override public String description() { return on ? "Ilumina o salão. Perto dele as trevas não protegem o chefe." : "Toque nele para acender."; }
+		@Override public String description() { return on ? "Ilumina o salão. Perto dele as trevas não protegem o chefe. Apaga em " + fuel + " turnos." : "Toque nele para acender."; }
+		@Override protected boolean act() {
+			if (on && --fuel <= 0) douse();
+			spend(TICK);
+			return true;
+		}
 		@Override void use() {
 			if (on) return;
 			on = true;
+			fuel = 20;
 			refresh();
 			Sample.INSTANCE.play(Assets.Sounds.BURNING);
 			CellEmitter.get(pos).burst(FlameParticle.FACTORY, 10);
 			GLog.p("O braseiro se acende!");
 		}
+		public void douse() {
+			if (!on) return;
+			on = false;
+			fuel = 0;
+			refresh();
+			CellEmitter.get(pos).burst(Speck.factory(Speck.STEAM), 6);
+			if (Dungeon.level.heroFOV[pos]) GLog.w("Um braseiro se apagou!");
+		}
+		@Override public void storeInBundle(Bundle b) { super.storeInBundle(b); b.put("fuel", fuel); }
+		@Override public void restoreFromBundle(Bundle b) { super.restoreFromBundle(b); fuel = b.getInt("fuel"); }
 	}
 
 	public static class Portal extends Prop {
@@ -272,15 +299,30 @@ public class Props {
 
 	public static class Furnace extends Prop {
 		{ on = true; }
+		private int cold = 0;
 		@Override int frame() { return on ? 9 : 10; }
 		@Override public String name() { return on ? "Fornalha acesa" : "Fornalha apagada"; }
-		@Override public String description() { return on ? "Alimenta o demônio. Abra as válvulas para apagar." : "Fria e apagada."; }
-		@Override void use() { GLog.i(on ? "Está quente demais. Abra uma válvula para apagar." : "Já está apagada."); }
+		@Override public String description() { return on ? "Alimenta o demônio. A válvula do outro lado da fundição apaga esta fornalha." : "Apagada. Volta a acender em " + (20 - cold) + " turnos."; }
+		@Override protected boolean act() {
+			if (!on && ++cold >= 20) {
+				on = true;
+				cold = 0;
+				refresh();
+				CellEmitter.get(pos).burst(FlameParticle.FACTORY, 12);
+				GLog.w("Uma fornalha voltou a acender!");
+			}
+			spend(TICK);
+			return true;
+		}
+		@Override void use() { GLog.i(on ? "Está quente demais. A válvula do outro lado da fundição apaga esta." : "Já está apagada."); }
 		void off() {
 			on = false;
+			cold = 0;
 			refresh();
 			CellEmitter.get(pos).burst(Speck.factory(Speck.STEAM), 12);
 		}
+		@Override public void storeInBundle(Bundle b) { super.storeInBundle(b); b.put("cold", cold); }
+		@Override public void restoreFromBundle(Bundle b) { super.restoreFromBundle(b); cold = b.getInt("cold"); }
 	}
 
 	public static class Urn extends Breakable {

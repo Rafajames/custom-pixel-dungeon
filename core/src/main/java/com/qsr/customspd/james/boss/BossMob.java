@@ -222,6 +222,30 @@ public abstract class BossMob extends Mob {
 		Camera.main.shake(2, 0.3f);
 	}
 
+	/** empurra alguém para longe do chefe (como a varinha de onda de choque) */
+	protected void push(Char ch, int power) {
+		if (ch == null || !ch.isAlive() || ch.pos == pos) return;
+		Ballistica line = new Ballistica(pos, ch.pos, Ballistica.STOP_TARGET);
+		int idx = line.path.indexOf(ch.pos);
+		if (idx < 1) return;
+		int dir = ch.pos - line.path.get(idx - 1);
+		Ballistica traj = new Ballistica(ch.pos, ch.pos + dir, Ballistica.MAGIC_BOLT);
+		traj = new Ballistica(traj.sourcePos, traj.path.get(Math.min(traj.dist, traj.path.size() - 1)), Ballistica.MAGIC_BOLT);
+		com.qsr.customspd.items.wands.WandOfBlastWave.throwChar(ch, traj, power, false, true, this);
+	}
+
+	/** pedras caem do teto perto de uma casa no próximo turno (o efeito do DM-300) */
+	protected void rocksNear(int cell, int n, ArrayList<Integer> skip) {
+		BossFloor f = floor();
+		ArrayList<Integer> rocks = new ArrayList<>();
+		for (int t = 0; t < 40 && rocks.size() < n; t++) {
+			int c = cell + PathFinder.NEIGHBOURS8[Random.Int(8)] * Random.IntRange(1, 2);
+			if (Dungeon.level.insideMap(c) && !Dungeon.level.solid[c] && (skip == null || !skip.contains(c)) && !rocks.contains(c)
+					&& (f == null || f.inArena(c))) rocks.add(c);
+		}
+		if (!rocks.isEmpty()) com.qsr.customspd.actors.buffs.Buff.append(this, com.qsr.customspd.actors.mobs.DM300.FallingRockBuff.class, 1f).setRockPositions(rocks);
+	}
+
 	/** casa livre perto de outra */
 	protected static int freeNear(int cell) {
 		if (Dungeon.level.passable[cell] && Actor.findChar(cell) == null) return cell;

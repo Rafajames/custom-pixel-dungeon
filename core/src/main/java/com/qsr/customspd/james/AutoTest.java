@@ -74,7 +74,7 @@ public class AutoTest {
 	private static int travel = 0;
 
 	/** arenas fotografadas no fim do teste (para conferir o desenho no tileset de verdade) */
-	private static final String[] ARENA_SHOTS = {"maquina", "lagarto"};
+	private static final String[] ARENA_SHOTS = {"lagarto", "mimico", "dragaoprof", "maquina", "trevas", "dragaov", "diamante", "fornalha", "demonio", "elemental", "troll", "bruxa", "ratazana", "lich", "golem", "general", "sombrio"};
 	private static int shotIdx = 0, shotFrames = 0;
 
 	private static void arenaShots() {

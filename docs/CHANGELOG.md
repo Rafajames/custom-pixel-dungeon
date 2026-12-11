@@ -1,5 +1,18 @@
 # Changelog
 
+## 11/12/2026 — Salas dos chefes refeitas
+
+- As 17 arenas dos chefes novos deixaram de ser todas 15x11 iguais: cada uma tem tamanho e formato próprios
+  (de 23x19 até 29x25), o herói entra longe do chefe e a sala obriga a atravessar o mapa.
+- Todos os chefes novos têm **três fases** (66% e 33% da vida) e cada fase muda a sala (água seca, lava sobe,
+  paredes caem, estandarte ou portal novo, urna troca de lugar).
+- Menos "imune": fora da janela certa os chefes ainda levam parte do dano.
+- Destaques: Máquina de Guerra com tomadas de vapor nos cantos (pilar do DM-300); Rei Lagarto com lagos e comportas;
+  Dragão das Profundezas pousa cansado nos ninhos; braseiros do Senhor das Trevas apagam sozinhos; válvulas da Fornalha
+  apagam a fornalha do outro lado; ilhas sobre lava do Lorde Demônio; ponte do Cavaleiro Troll e do Cavaleiro Sombrio
+  com empurrão; biblioteca da Bruxa com estantes que queimam; tocas da Fera Ratazana que se tapam.
+- Só tiles e sprites do próprio jogo. O teste automático fotografa as 17 arenas (arena_*.png no branch relatorio).
+
 ## 03/12/2026 — Etapa 2 do Shattered 4.0: Clérigo igual ao do Shattered
 
 - O Clérigo deixou de ser o Guerreiro com talentos próprios (CL_*) e passou a ser o do Shattered 3.0+:

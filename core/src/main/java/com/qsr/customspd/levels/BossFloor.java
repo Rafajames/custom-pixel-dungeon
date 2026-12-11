@@ -62,6 +62,8 @@ public class BossFloor extends Level {
 	public ArrayList<Integer> burrows = new ArrayList<>();
 	/** casas de água da arena (os lagos que as comportas secam) */
 	public ArrayList<Integer> pool = new ArrayList<>();
+	/** lugares marcados no mapa da arena ('n'): ninhos, cristais novos, estandarte novo */
+	public ArrayList<Integer> spots = new ArrayList<>();
 
 	{
 		color1 = 0x48763c;
@@ -165,6 +167,8 @@ public class BossFloor extends Level {
 					case 'Z': t = Terrain.SIGN; break;
 					case 'd': t = Terrain.DOOR; break;
 					case 'h': t = Terrain.HIGH_GRASS; break;
+					case 'Y': t = Terrain.BOOKSHELF; break;
+					case 'n': t = Terrain.EMPTY_SP; if (arena) spots.add(cell); break;
 					case 'O': t = Terrain.EMPTY_WELL; if (arena) burrows.add(cell); break;
 					case 'F': t = Terrain.EMBERS; later.add(new Spawn(c, cell)); break;
 					case 'R': t = Terrain.EMPTY_DECO; later.add(new Spawn(c, cell)); break;
@@ -359,6 +363,7 @@ public class BossFloor extends Level {
 		viewDistance = 8;
 		cracks.clear();
 		burrows.clear();
+		spots.clear();
 		//enfeites de chão/parede do mapa anterior (gelo, entulho) não valem na arena nova
 		if (customTiles != null) customTiles.clear();
 		if (customWalls != null) customWalls.clear();
@@ -370,7 +375,7 @@ public class BossFloor extends Level {
 		for (int c = 0; c < length(); c++) if (map[c] == Terrain.WATER) pool.add(c);
 		//a urna fica num dos lugares marcados
 		ArrayList<Spawn> urns = new ArrayList<>();
-		for (Spawn s : spawns) if (s.c == 'u') urns.add(s);
+		for (Spawn s : spawns) if (s.c == 'u') { urns.add(s); spots.add(s.cell); }
 		if (!urns.isEmpty()) spawns.add(new Spawn('U', Random.element(urns).cell));
 
 		buildFlagMaps();
@@ -492,6 +497,26 @@ public class BossFloor extends Level {
 		return out;
 	}
 
+	/** seca casas de água (viram chão) */
+	public void dryCells(ArrayList<Integer> cells) {
+		for (int c : cells) {
+			if (map[c] != Terrain.WATER) continue;
+			put(c, Terrain.EMPTY_DECO);
+			if (heroFOV[c] && Random.Int(3) == 0) CellEmitter.get(c).burst(Speck.factory(Speck.STEAM), 3);
+		}
+		Dungeon.observe();
+	}
+
+	/** casa do meio da arena */
+	public int arenaCenter() {
+		return (arenaLeft + arenaW / 2) + (arenaTop + arenaH / 2) * SIZE;
+	}
+
+	/** põe um objeto novo na arena durante a luta */
+	public void addProp(Mob m, int cell) {
+		addMob(m, cell, true);
+	}
+
 	/** quadrante da arena (0..3), -1 nas linhas do meio */
 	public int quadrant(int cell) {
 		if (cell < 0) return -1;
@@ -545,11 +570,12 @@ public class BossFloor extends Level {
 		Props.Furnace best = null;
 		for (Props.Prop p : props(Props.Furnace.class)) {
 			if (!p.on) continue;
-			if (best == null || distance(p.pos, valve.pos) < distance(best.pos, valve.pos)) best = (Props.Furnace) p;
+			//a válvula apaga a fornalha mais longe dela (do outro lado da fundição)
+			if (best == null || distance(p.pos, valve.pos) > distance(best.pos, valve.pos)) best = (Props.Furnace) p;
 		}
 		if (best != null) {
 			BossKindsHelper.furnaceOff(best);
-			GLog.p("Uma fornalha se apagou!");
+			GLog.p("Uma fornalha do outro lado se apagou! Ela volta a acender em 20 turnos.");
 		}
 	}
 
@@ -644,6 +670,7 @@ public class BossFloor extends Level {
 		b.put("cracks", toArray(cracks));
 		b.put("burrows", toArray(burrows));
 		b.put("pool", toArray(pool));
+		b.put("spots", toArray(spots));
 	}
 
 	@Override
@@ -664,6 +691,7 @@ public class BossFloor extends Level {
 		cracks = fromArray(b.getIntArray("cracks"));
 		burrows = fromArray(b.getIntArray("burrows"));
 		pool = fromArray(b.contains("pool") ? b.getIntArray("pool") : null);
+		spots = fromArray(b.contains("spots") ? b.getIntArray("spots") : null);
 	}
 
 	private static int[] toArray(ArrayList<Integer> l) {

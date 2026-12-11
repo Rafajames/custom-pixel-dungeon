@@ -120,9 +120,22 @@ public class BossKinds {
 		public boolean hidden = false;
 		private int hideTurns = 0;
 		@Override public String name() { return hidden ? "Baú" : "Mímico Sombrio"; }
-		@Override public String description() { return hidden ? "Um baú comum... será? Repare se ele respira." : "Esconde-se entre os baús e cospe moedas."; }
-		@Override public String hint() { return "Um dos baús é o Mímico Sombrio: repare qual respira e toque nele."; }
-		@Override public String hint2() { return "Os baús falsos estão ganhando vida!"; }
+		@Override public String description() { return hidden ? "Um baú comum... será? Repare se ele respira." : "Esconde-se entre os baús das celas e cospe moedas."; }
+		@Override public String hint() { return "O Mímico Sombrio se esconde entre os baús das celas. Repare qual baú solta vapor e toque nele."; }
+		@Override public String hint2() { return "Ele se esconde mais rápido e as moedas agora espalham!"; }
+		@Override public String hint3() { return "Os baús falsos estão ganhando vida!"; }
+		@Override protected boolean threePhases() { return true; }
+		/** lugar ao lado de um baú longe do herói */
+		int hideSpot() {
+			BossFloor f = floor();
+			ArrayList<Integer> c = new ArrayList<>();
+			if (f != null) for (Heap h : Dungeon.level.heaps.valueList()) {
+				if (h.type != Heap.Type.CHEST || !f.inArena(h.pos) || Dungeon.level.distance(h.pos, hero()) < 5) continue;
+				int n = freeNear(h.pos);
+				if (n >= 0 && n != h.pos) c.add(n);
+			}
+			return c.isEmpty() ? randomFloor(4) : Random.element(c);
+		}
 		@Override
 		protected boolean special() {
 			if (hidden) {
@@ -131,8 +144,8 @@ public class BossKinds {
 				if (++hideTurns > 12) reveal(false);
 				return true;
 			}
-			if (turn % 8 == 0 && Dungeon.level.distance(pos, hero()) >= 3) {
-				int c = randomFloor(3);
+			if (turn % (phase >= 2 ? 6 : 8) == 0 && Dungeon.level.distance(pos, hero()) >= 2) {
+				int c = hideSpot();
 				if (c >= 0) {
 					blink(c);
 					hide();
@@ -144,7 +157,8 @@ public class BossKinds {
 				Sample.INSTANCE.play(Assets.Sounds.GOLD);
 				CellEmitter.get(hero()).burst(Speck.factory(Speck.COIN), 8);
 				ArrayList<Integer> c = new ArrayList<>();
-				c.add(hero());
+				if (phase >= 2) c = around(hero(), true);
+				else c.add(hero());
 				hit(c, 0.7f, false);
 				int drop = freeNear(hero());
 				if (drop >= 0) Dungeon.level.drop(new Gold(5 + tier * 10), drop).sprite.drop();
@@ -175,12 +189,12 @@ public class BossKinds {
 			return super.interact(c);
 		}
 		@Override
-		protected void onPhase2() {
+		protected void onPhase3() {
 			BossFloor f = floor();
 			if (f == null) return;
 			int n = 0;
 			for (Heap h : Dungeon.level.heaps.valueList().toArray(new Heap[0])) {
-				if (h.type != Heap.Type.CHEST || !f.inArena(h.pos) || n >= 2 || Actor.findChar(h.pos) != null) continue;
+				if (h.type != Heap.Type.CHEST || !f.inArena(h.pos) || n >= 3 || Actor.findChar(h.pos) != null) continue;
 				ArrayList<Item> items = new ArrayList<>(h.items);
 				h.destroy();
 				Mimic m = Mimic.spawnAt(h.pos, items);
@@ -212,10 +226,12 @@ public class BossKinds {
 		{ spriteClass = BossSprites.Wyrm.class; flying = true; properties.add(Property.FIERY); }
 		private int tired = 0;
 		@Override public String name() { return "Dragão das Profundezas"; }
-		@Override public String description() { return "Voa e sopra fogo. Depois do sopro, pousa cansado."; }
-		@Override public String hint() { return "Esconda-se atrás das colunas quando ele inspirar. Ataque quando ele pousar cansado."; }
+		@Override public String description() { return "Voa e sopra fogo. Depois do sopro, pousa cansado num dos ninhos."; }
+		@Override public String hint() { return "Esconda-se atrás das colunas quando ele inspirar. Depois do sopro ele pousa cansado num ninho: corra até lá e ataque."; }
 		@Override public String hint2() { return "O fogo agora quebra as colunas!"; }
-		@Override protected float takenMul(Object src) { return tired > 0 ? 2f : 1f; }
+		@Override public String hint3() { return "O teto da caverna começa a desabar!"; }
+		@Override protected boolean threePhases() { return true; }
+		@Override protected float takenMul(Object src) { return tired > 0 ? 2f : 0.6f; }
 		@Override
 		protected boolean special() {
 			if (tired > 0) {
@@ -241,8 +257,26 @@ public class BossKinds {
 					GameScene.updateMap(b.collisionPos);
 					CellEmitter.get(b.collisionPos).burst(Speck.factory(Speck.ROCK), 10);
 				}
+				for (int c : cells) {
+					if (Dungeon.level.map[c] == Terrain.STATUE) {
+						Dungeon.level.set(c, Terrain.EMPTY_DECO);
+						GameScene.updateMap(c);
+					}
+				}
 			}
-			tired = 2;
+			if (phase >= 3) rocksNear(hero(), 3, cells);
+			//pousa cansado num ninho (longe de onde está)
+			BossFloor f = floor();
+			if (f != null && !f.spots.isEmpty()) {
+				ArrayList<Integer> nests = new ArrayList<>();
+				for (int n : f.spots) if (Dungeon.level.distance(n, pos) > 3) nests.add(n);
+				if (!nests.isEmpty()) {
+					int land = freeNear(Random.element(nests));
+					if (land >= 0) blink(land);
+				}
+			}
+			GLog.p("O dragão pousou cansado no ninho!");
+			tired = 3;
 		}
 		@Override public void storeInBundle(Bundle b) { super.storeInBundle(b); b.put("tired", tired); }
 		@Override public void restoreFromBundle(Bundle b) { super.restoreFromBundle(b); tired = b.getInt("tired"); }
@@ -341,28 +375,46 @@ public class BossKinds {
 		{ spriteClass = BossSprites.Werebat.class; flying = true; }
 		@Override public String name() { return "Senhor das Trevas"; }
 		@Override public String description() { return "As trevas o protegem. Perto de um braseiro aceso, ele sangra."; }
-		@Override public String hint() { return "Acenda os braseiros: só perto da luz o Senhor das Trevas se fere."; }
+		@Override public String hint() { return "Só perto de um braseiro aceso o Senhor das Trevas se fere. Os braseiros apagam sozinhos e ele apaga o mais perto dele: corra pela catedral reacendendo."; }
 		@Override public String hint2() { return "O Senhor das Trevas chama os morcegos!"; }
+		@Override public String hint3() { return "O frio da catedral aumenta: os braseiros duram metade do tempo!"; }
+		@Override protected boolean threePhases() { return true; }
 		boolean lit() {
 			BossFloor f = floor();
 			if (f == null) return true;
 			for (Props.Prop p : f.props(Props.Brazier.class)) if (p.on && Dungeon.level.distance(p.pos, pos) <= 2) return true;
 			return false;
 		}
-		@Override protected float takenMul(Object src) { return lit() ? 1.2f : 0.2f; }
+		@Override protected float takenMul(Object src) { return lit() ? 1.2f : 0.35f; }
 		@Override public int attackProc(Char enemy, int damage) {
 			HP = Math.min(HT, HP + damage / 2);
 			return super.attackProc(enemy, damage);
 		}
 		@Override
 		protected boolean special() {
+			BossFloor f = floor();
+			if (f != null && phase >= 3) for (Props.Prop p : f.props(Props.Brazier.class)) {
+				Props.Brazier b = (Props.Brazier) p;
+				if (b.on && b.fuel > 10) b.fuel = 10;
+			}
+			if (f != null && turn % 10 == 0) {
+				Props.Brazier near = null;
+				for (Props.Prop p : f.props(Props.Brazier.class)) {
+					if (!p.on) continue;
+					if (near == null || Dungeon.level.distance(p.pos, pos) < Dungeon.level.distance(near.pos, pos)) near = (Props.Brazier) p;
+				}
+				if (near != null) {
+					near.douse();
+					if (sprite != null) sprite.emitter().burst(ShadowParticle.UP, 8);
+					return true;
+				}
+			}
 			if (turn % 7 == 0) {
 				int best = -1;
 				for (int t = 0; t < 20; t++) {
 					int c = randomFloor(2);
 					if (c < 0) continue;
 					boolean dark = true;
-					BossFloor f = floor();
 					if (f != null) for (Props.Prop p : f.props(Props.Brazier.class)) if (p.on && Dungeon.level.distance(p.pos, c) <= 2) dark = false;
 					if (dark) { best = c; break; }
 				}
@@ -383,9 +435,11 @@ public class BossKinds {
 		private int cooled = 0;
 		@Override public String name() { return "Dragão Vermelho"; }
 		@Override public String description() { return "Escamas em brasa. Na água elas esfriam e amolecem."; }
-		@Override public String hint() { return "Atraia o Dragão Vermelho para a água: só com as escamas frias ele sente os golpes."; }
-		@Override public String hint2() { return "O calor aumenta: a água começa a secar!"; }
-		@Override protected float takenMul(Object src) { return cooled > 0 ? 1.3f : 0.35f; }
+		@Override public String hint() { return "Atraia o Dragão Vermelho para a água: só com as escamas frias ele sente os golpes. A água seca a cada fase."; }
+		@Override public String hint2() { return "O calor secou o lago do meio! Sobraram as poças dos cantos."; }
+		@Override public String hint3() { return "Mais duas poças secaram!"; }
+		@Override protected boolean threePhases() { return true; }
+		@Override protected float takenMul(Object src) { return cooled > 0 ? 1.3f : 0.4f; }
 		@Override
 		protected boolean special() {
 			if (Dungeon.level.water[pos]) {
@@ -393,23 +447,29 @@ public class BossKinds {
 				cooled = 4;
 				CellEmitter.get(pos).burst(Speck.factory(Speck.STEAM), 6);
 			} else if (cooled > 0) cooled--;
-			if (phase2 && turn % 6 == 0) {
-				ArrayList<Integer> water = new ArrayList<>();
-				BossFloor f = floor();
-				for (int i = 0; i < Dungeon.level.length(); i++) if (Dungeon.level.map[i] == Terrain.WATER && (f == null || f.inArena(i))) water.add(i);
-				if (water.size() > 4) {
-					int w = Random.element(water);
-					Dungeon.level.set(w, Terrain.EMPTY);
-					GameScene.updateMap(w);
-					CellEmitter.get(w).burst(Speck.factory(Speck.STEAM), 10);
-				}
-			}
 			if (turn % 5 == 0 && heroInReach(7)) {
 				mark(cone(this, hero(), 6), BREATH);
 				GLog.w("O Dragão Vermelho prepara o sopro!");
 				return true;
 			}
 			return false;
+		}
+		@Override
+		protected void onPhase2() {
+			BossFloor f = floor();
+			if (f == null) return;
+			ArrayList<Integer> mid = new ArrayList<>();
+			for (int c : f.pool) if (Dungeon.level.distance(c, f.arenaCenter()) <= 5) mid.add(c);
+			f.dryCells(mid);
+		}
+		@Override
+		protected void onPhase3() {
+			BossFloor f = floor();
+			if (f == null) return;
+			ArrayList<Integer> qs = new ArrayList<>();
+			for (int q = 0; q < 4; q++) qs.add(q);
+			java.util.Collections.shuffle(qs, new java.util.Random(Random.Long()));
+			for (int i = 0; i < 2; i++) f.dryCells(f.poolOf(qs.get(i)));
 		}
 		@Override
 		protected void resolve(int type, ArrayList<Integer> cells) {
@@ -426,22 +486,40 @@ public class BossKinds {
 		private int cracked = 0;
 		@Override public String name() { return "Rei de Diamante"; }
 		@Override public String description() { return "Armadura de diamante. Ao investir contra um cristal, ela racha."; }
-		@Override public String hint() { return "Fique atrás de um cristal: quando o Rei investir e bater nele, a armadura racha."; }
+		@Override public String hint() { return "Fique atrás de um cristal: quando o Rei investir e bater nele, a armadura racha. Cada cristal quebrado nasce de novo do outro lado do salão."; }
 		@Override public String hint2() { return "O Rei de Diamante investe mais rápido!"; }
-		@Override protected float takenMul(Object src) { return cracked > 0 ? 1.5f : 0.2f; }
+		@Override public String hint3() { return "O Rei não para mais quando erra a investida!"; }
+		@Override protected boolean threePhases() { return true; }
+		@Override protected float takenMul(Object src) { return cracked > 0 ? 1.5f : 0.3f; }
 		@Override
 		protected boolean special() {
 			if (cracked > 0) cracked--;
-			if (turn % (phase2 ? 3 : 5) == 0 && heroInReach(8)) {
+			if (turn % (phase2 ? 3 : 5) == 0 && heroInReach(10)) {
 				Ballistica b = new Ballistica(pos, hero(), Ballistica.STOP_SOLID);
 				ArrayList<Integer> path = new ArrayList<>();
-				for (int c : b.subPath(1, Math.min(9, b.dist))) { if (Dungeon.level.solid[c]) break; path.add(c); }
+				for (int c : b.subPath(1, Math.min(11, b.dist))) { if (Dungeon.level.solid[c]) break; path.add(c); }
 				if (path.isEmpty()) return false;
 				mark(path, CHARGE);
 				GLog.w("O Rei de Diamante vai investir!");
 				return true;
 			}
 			return false;
+		}
+		/** cristal novo no lugar marcado mais longe do herói */
+		void regrow() {
+			BossFloor f = floor();
+			if (f == null) return;
+			int best = -1;
+			for (int c : f.spots) {
+				if (Actor.findChar(c) != null) continue;
+				if (best < 0 || Dungeon.level.distance(c, hero()) > Dungeon.level.distance(best, hero())) best = c;
+			}
+			if (best < 0) return;
+			Props.Crystal k = new Props.Crystal();
+			k.HP = k.HT = 10 + tier * 10;
+			f.addProp(k, best);
+			CellEmitter.get(best).burst(Speck.factory(Speck.ROCK), 8);
+			GLog.i("Um cristal novo brota do outro lado do salão.");
 		}
 		@Override
 		protected void resolve(int type, ArrayList<Integer> cells) {
@@ -465,12 +543,13 @@ public class BossKinds {
 				cracked = 6;
 				Buff.prolong(this, Paralysis.class, 2f);
 				GLog.p("O cristal se partiu e a armadura do Rei rachou!");
+				regrow();
 			} else if (hitChar != null && hitChar.alignment != alignment) {
 				ArrayList<Integer> c = new ArrayList<>();
 				c.add(hitChar.pos);
 				hit(c, 1.8f, false);
 				if (hitChar.isAlive()) Buff.prolong(hitChar, Paralysis.class, 1f);
-			} else {
+			} else if (phase < 3) {
 				Buff.prolong(this, Paralysis.class, 1f);
 			}
 		}
@@ -482,8 +561,10 @@ public class BossKinds {
 		{ spriteClass = BossSprites.FurnaceDemon.class; properties.add(Property.FIERY); properties.add(Property.DEMONIC); }
 		@Override public String name() { return "Demônio da Fornalha"; }
 		@Override public String description() { return "Fornalhas acesas o curam, e cada uma o deixa mais forte."; }
-		@Override public String hint() { return "Abra as válvulas para apagar as fornalhas que alimentam o demônio."; }
-		@Override public String hint2() { return "O chão começa a pegar fogo!"; }
+		@Override public String hint() { return "Cada válvula apaga a fornalha do outro lado da fundição, e ela reacende em 20 turnos. Apague todas e ataque."; }
+		@Override public String hint2() { return "O chão em volta do demônio pega fogo!"; }
+		@Override public String hint3() { return "As fornalhas acesas cospem brasas em volta!"; }
+		@Override protected boolean threePhases() { return true; }
 		int lit() {
 			BossFloor f = floor();
 			int n = 0;
@@ -491,13 +572,19 @@ public class BossKinds {
 			return n;
 		}
 		@Override protected float damageMul() { return 1f + 0.15f * lit(); }
-		@Override protected float takenMul(Object src) { return lit() == 0 ? 1.3f : 1f; }
+		@Override protected float takenMul(Object src) { return lit() == 0 ? 1.3f : 0.5f; }
 		@Override
 		protected boolean special() {
 			int lit = lit();
 			if (lit > 0 && HP < HT) HP = Math.min(HT, HP + regen());
 			if (lit > 0 && turn % 3 == 0) {
 				for (int c : around(pos, false)) if (Random.Int(4) == 0 && !Dungeon.level.water[c]) GameScene.add(Blob.seed(c, 2, Fire.class));
+			}
+			BossFloor f = floor();
+			if (phase >= 3 && f != null && turn % 4 == 0) {
+				for (Props.Prop p : f.props(Props.Furnace.class)) if (p.on) {
+					for (int c : around(p.pos, false)) if (Random.Int(2) == 0) GameScene.add(Blob.seed(c, 3, Fire.class));
+				}
 			}
 			if (phase2 && turn % 5 == 0 && heroInReach(9)) {
 				ArrayList<Integer> c = new ArrayList<>();
@@ -513,19 +600,26 @@ public class BossKinds {
 
 	public static class DemonLord extends BossMob {
 		{ spriteClass = BossSprites.DemonLord.class; properties.add(Property.DEMONIC); properties.add(Property.FIERY); }
-		private int risen = 0;
+		private int[] gates = null;
 		@Override public String name() { return "Lorde Demônio"; }
 		@Override public String description() { return "Os portais o protegem. Feche todos para poder feri-lo."; }
-		@Override public String hint() { return "O Lorde Demônio é imune enquanto houver portais: toque neles para fechá-los."; }
-		@Override public String hint2() { return "A lava começa a subir!"; }
+		@Override public String hint() { return "Cada portal fica numa ilha. Enquanto houver portal aberto, o Lorde Demônio quase não sente os golpes. A lava sobe a cada fase."; }
+		@Override public String hint2() { return "A lava sobe: as ilhas estão encolhendo!"; }
+		@Override public String hint3() { return "Um portal se abriu de novo, e a lava sobe mais!"; }
+		@Override protected boolean threePhases() { return true; }
 		boolean shielded() {
 			BossFloor f = floor();
 			return f != null && !f.props(Props.Portal.class).isEmpty();
 		}
-		@Override protected float takenMul(Object src) { return shielded() ? 0f : 1f; }
+		@Override protected float takenMul(Object src) { return shielded() ? 0.2f : 1f; }
 		@Override
 		protected boolean special() {
 			BossFloor f = floor();
+			if (f != null && gates == null) {
+				ArrayList<Props.Prop> ps = f.props(Props.Portal.class);
+				gates = new int[ps.size()];
+				for (int i = 0; i < gates.length; i++) gates[i] = ps.get(i).pos;
+			}
 			if (f != null && turn % 6 == 0) {
 				ArrayList<Props.Prop> ps = f.props(Props.Portal.class);
 				if (!ps.isEmpty()) {
@@ -540,15 +634,30 @@ public class BossKinds {
 					}
 				}
 			}
-			if (phase2 && f != null && turn % 8 == 0 && risen < 2) {
-				risen++;
-				f.raiseLava();
-				return true;
-			}
 			return false;
 		}
-		@Override public void storeInBundle(Bundle b) { super.storeInBundle(b); b.put("risen", risen); }
-		@Override public void restoreFromBundle(Bundle b) { super.restoreFromBundle(b); risen = b.getInt("risen"); }
+		@Override
+		protected void onPhase2() {
+			BossFloor f = floor();
+			if (f != null) f.raiseLava();
+		}
+		@Override
+		protected void onPhase3() {
+			BossFloor f = floor();
+			if (f == null) return;
+			f.raiseLava();
+			if (gates != null && f.props(Props.Portal.class).isEmpty()) {
+				int best = -1;
+				for (int g : gates) if (Actor.findChar(g) == null && Dungeon.level.passable[g]
+						&& (best < 0 || Dungeon.level.distance(g, hero()) > Dungeon.level.distance(best, hero()))) best = g;
+				if (best >= 0) {
+					f.addProp(new Props.Portal(), best);
+					CellEmitter.get(best).burst(ShadowParticle.UP, 12);
+				}
+			}
+		}
+		@Override public void storeInBundle(Bundle b) { super.storeInBundle(b); if (gates != null) b.put("gates", gates); }
+		@Override public void restoreFromBundle(Bundle b) { super.restoreFromBundle(b); if (b.contains("gates")) gates = b.getIntArray("gates"); }
 	}
 
 	public static class FireElemental extends BossMob {
@@ -558,8 +667,14 @@ public class BossKinds {
 		private int mergeIn = 0;
 		@Override public String name() { return shard ? "Fragmento de Fogo" : "Elemental de Fogo"; }
 		@Override public String description() { return "Se divide em quatro. Se algum sobreviver, eles voltam a se juntar."; }
-		@Override public String hint() { return "Na metade da vida ele se divide em 4: mate todos antes que se juntem."; }
-		@Override public String hint2() { return "O Elemental se dividiu! Mate os fragmentos rápido."; }
+		@Override public String hint() { return "Ele se divide em 4 e os fragmentos tentam se juntar de novo. Enquanto você estiver no círculo do meio, eles não conseguem."; }
+		@Override public String hint2() { return "O Elemental se dividiu! Fique no círculo do meio e mate os fragmentos."; }
+		@Override public String hint3() { return "O Elemental queima tudo em volta dele!"; }
+		@Override protected boolean threePhases() { return !shard; }
+		boolean heroHoldsCenter() {
+			BossFloor f = floor();
+			return f != null && Dungeon.level.map[hero()] == Terrain.EMPTY_SP && Dungeon.level.distance(hero(), f.arenaCenter()) <= 2;
+		}
 		@Override public CharSprite sprite() {
 			if (shard) spriteClass = BossSprites.SmallElemental.class;
 			return super.sprite();
@@ -582,7 +697,9 @@ public class BossKinds {
 		}
 		@Override
 		protected boolean special() {
-			if (split && !shard && mergeIn > 0 && --mergeIn == 0) {
+			if (split && !shard && mergeIn > 0 && heroHoldsCenter()) {
+				if (turn % 4 == 0) GLog.p("Você segura o círculo: os fragmentos não conseguem se juntar!");
+			} else if (split && !shard && mergeIn > 0 && --mergeIn == 0) {
 				int total = HP;
 				for (Mob m : Dungeon.level.mobs.toArray(new Mob[0])) {
 					if (m instanceof FireElemental && ((FireElemental) m).shard && m.isAlive()) {
@@ -600,7 +717,7 @@ public class BossKinds {
 				}
 				return true;
 			}
-			if (turn % 4 == 0 && Dungeon.level.distance(pos, hero()) <= 2) {
+			if (turn % (phase >= 3 ? 2 : 4) == 0 && Dungeon.level.distance(pos, hero()) <= 2) {
 				mark(around(pos, false), BURST);
 				return true;
 			}
@@ -620,20 +737,42 @@ public class BossKinds {
 		{ spriteClass = BossSprites.TrollKnight.class; }
 		private int grown = 0;
 		@Override public String name() { return "Cavaleiro Troll"; }
-		@Override public String description() { return "Regenera muito rápido, a não ser que esteja queimando."; }
-		@Override public String hint() { return "Atraia o Cavaleiro Troll para as fogueiras: queimando, ele não se cura."; }
-		@Override public String hint2() { return "O fogo se espalha pela sala!"; }
+		@Override public String description() { return "Regenera muito rápido, a não ser que esteja queimando. Na água o fogo apaga."; }
+		@Override public String hint() { return "Atraia o Cavaleiro Troll para as fogueiras das cabeceiras: queimando, ele não se cura. Não deixe a luta parar perto da água."; }
+		@Override public String hint2() { return "O Cavaleiro Troll agora arremessa você para longe, e corre para a água quando pega fogo!"; }
+		@Override public String hint3() { return "O fogo se espalha pela ponte!"; }
+		@Override protected boolean threePhases() { return true; }
+		@Override protected float takenMul(Object src) { return buff(Burning.class) != null ? 1.3f : 1f; }
+		@Override
+		public int attackProc(Char enemy, int damage) {
+			int d = super.attackProc(enemy, damage);
+			if (phase2 && enemy == Dungeon.hero && Random.Int(2) == 0) push(enemy, 3);
+			return d;
+		}
 		@Override
 		protected boolean special() {
-			if (buff(Burning.class) == null && HP < HT) {
+			boolean burning = buff(Burning.class) != null;
+			if (!burning && HP < HT) {
 				HP = Math.min(HT, HP + regen());
 				if (sprite != null && turn % 2 == 0) sprite.emitter().burst(Speck.factory(Speck.HEALING), 1);
 			}
+			//queimando: corre para a água mais perto
+			if (burning && phase2 && !Dungeon.level.water[pos] && Random.Int(2) == 0) {
+				int best = -1;
+				for (int c = 0; c < Dungeon.level.length(); c++) {
+					if (!Dungeon.level.water[c] || Dungeon.level.distance(c, pos) > 2) continue;
+					if (best < 0 || Dungeon.level.distance(c, pos) < Dungeon.level.distance(best, pos)) best = c;
+				}
+				if (best >= 0 && getCloser(best)) {
+					if (turn % 3 == 0) GLog.w("O troll corre para a água para apagar o fogo!");
+					return true;
+				}
+			}
 			BossFloor f = floor();
-			if (phase2 && f != null && turn % 7 == 0 && grown < 3) {
+			if (phase >= 3 && f != null && turn % 7 == 0 && grown < 3) {
 				grown++;
 				int c = randomFloor(2);
-				if (c >= 0) f.addFirePit(c);
+				if (c >= 0 && !Dungeon.level.water[c]) f.addFirePit(c);
 			}
 			return false;
 		}
@@ -643,13 +782,21 @@ public class BossKinds {
 
 	public static class FireWitch extends BossMob {
 		{ spriteClass = BossSprites.FireWitch.class; properties.add(Property.FIERY); }
+		private int[] marks = null;
 		@Override public String name() { return "Bruxa do Fogo"; }
 		@Override public String description() { return "Atira bolas de fogo e salta entre os círculos mágicos."; }
-		@Override public String hint() { return "Toque nos círculos mágicos para apagá-los: sem eles a Bruxa não foge."; }
+		@Override public String hint() { return "Toque nos círculos mágicos atrás das estantes para apagá-los: sem eles a Bruxa não foge. O fogo queima as estantes e abre caminho, para você e para ela."; }
 		@Override public String hint2() { return "As bolas de fogo agora explodem!"; }
+		@Override public String hint3() { return "Dois círculos mágicos voltaram a brilhar!"; }
+		@Override protected boolean threePhases() { return true; }
 		@Override
 		protected boolean special() {
 			BossFloor f = floor();
+			if (f != null && marks == null) {
+				ArrayList<Props.Prop> cs = f.props(Props.Circle.class);
+				marks = new int[cs.size()];
+				for (int i = 0; i < marks.length; i++) marks[i] = cs.get(i).pos;
+			}
 			if (f != null && turn % 4 == 0) {
 				ArrayList<Props.Prop> cs = f.props(Props.Circle.class);
 				if (!cs.isEmpty()) {
@@ -664,12 +811,25 @@ public class BossKinds {
 				c.add(hero());
 				if (phase2) c = around(hero(), true);
 				CellEmitter.get(hero()).burst(FlameParticle.FACTORY, 10);
-				hit(c, 0.9f, phase2);
-				if (!phase2 && Random.Int(3) == 0) Buff.affect(Dungeon.hero, Burning.class).reignite(Dungeon.hero);
+				hit(c, 0.9f, true);
 				return true;
 			}
 			return false;
 		}
+		@Override
+		protected void onPhase3() {
+			BossFloor f = floor();
+			if (f == null || marks == null) return;
+			ArrayList<Integer> free = new ArrayList<>();
+			for (int m : marks) if (Actor.findChar(m) == null && Dungeon.level.passable[m]) free.add(m);
+			free.sort((a, b) -> Dungeon.level.distance(b, hero()) - Dungeon.level.distance(a, hero()));
+			for (int i = 0; i < 2 && i < free.size(); i++) {
+				f.addProp(new Props.Circle(), free.get(i));
+				CellEmitter.get(free.get(i)).burst(FlameParticle.FACTORY, 10);
+			}
+		}
+		@Override public void storeInBundle(Bundle b) { super.storeInBundle(b); if (marks != null) b.put("marks", marks); }
+		@Override public void restoreFromBundle(Bundle b) { super.restoreFromBundle(b); if (b.contains("marks")) marks = b.getIntArray("marks"); }
 	}
 
 	// ================= MISSÕES =================
@@ -679,8 +839,30 @@ public class BossKinds {
 		private int hiddenTurns = 0, eating = 0, fled = 0;
 		@Override public String name() { return "Fera Ratazana"; }
 		@Override public String description() { return "Foge para as tocas quando se machuca. A comida a distrai."; }
-		@Override public String hint() { return "Jogue a isca no chão: enquanto come, a Fera não foge para as tocas."; }
-		@Override public String hint2() { return "A Fera chama a ninhada!"; }
+		@Override public String hint() { return "A Fera foge para as tocas quando se machuca. Fique 2 turnos ao lado de uma toca para tapá-la. A isca no chão também a distrai."; }
+		@Override public String hint2() { return "A Fera chama a ninhada pelas tocas abertas!"; }
+		@Override public String hint3() { return "A Fera está furiosa e morde mais forte!"; }
+		@Override protected boolean threePhases() { return true; }
+		@Override protected float damageMul() { return phase >= 3 ? 1.3f : 1f; }
+		private int plugCell = -1, plugTurns = 0;
+		/** o herói parado ao lado de uma toca por 2 turnos tapa a toca */
+		void plug() {
+			BossFloor f = floor();
+			if (f == null) return;
+			int near = -1;
+			for (int c : f.burrows) if (Dungeon.level.distance(c, hero()) == 1 && c != pos) near = c;
+			if (near < 0) { plugCell = -1; plugTurns = 0; return; }
+			if (near != plugCell) { plugCell = near; plugTurns = 1; return; }
+			if (++plugTurns < 2) return;
+			f.burrows.remove((Integer) near);
+			Dungeon.level.set(near, Terrain.EMPTY_DECO);
+			GameScene.updateMap(near);
+			CellEmitter.get(near).burst(Speck.factory(Speck.ROCK), 8);
+			Sample.INSTANCE.play(Assets.Sounds.ROCKS);
+			GLog.p("Você tapou uma toca! Faltam " + f.burrows.size() + ".");
+			plugCell = -1;
+			plugTurns = 0;
+		}
 		@Override protected float takenMul(Object src) { return hiddenTurns > 0 ? 0f : eating > 0 ? 1.5f : 1f; }
 		@Override
 		public void damage(int dmg, Object src) {
@@ -704,6 +886,7 @@ public class BossKinds {
 		}
 		@Override
 		protected boolean special() {
+			plug();
 			if (hiddenTurns > 0) {
 				HP = Math.min(HT, HP + regen());
 				if (--hiddenTurns == 0) {
@@ -736,14 +919,15 @@ public class BossKinds {
 				return getCloser(bait.pos) ? spendAndTrue() : false;
 			}
 			if (phase2 && turn % 7 == 0) {
-				for (int i = 0; i < 2; i++) summon(new Rat(), pos);
+				BossFloor f = floor();
+				if (f != null && !f.burrows.isEmpty()) for (int i = 0; i < 2; i++) summon(new Rat(), Random.element(f.burrows));
 				return true;
 			}
 			return false;
 		}
 		private boolean spendAndTrue() { return true; }
-		@Override public void storeInBundle(Bundle b) { super.storeInBundle(b); b.put("hiddenTurns", hiddenTurns); b.put("eating", eating); b.put("fled", fled); }
-		@Override public void restoreFromBundle(Bundle b) { super.restoreFromBundle(b); hiddenTurns = b.getInt("hiddenTurns"); eating = b.getInt("eating"); fled = b.getInt("fled"); if (hiddenTurns > 0) invisible = 1; }
+		@Override public void storeInBundle(Bundle b) { super.storeInBundle(b); b.put("hiddenTurns", hiddenTurns); b.put("eating", eating); b.put("fled", fled); b.put("plugCell", plugCell); b.put("plugTurns", plugTurns); }
+		@Override public void restoreFromBundle(Bundle b) { super.restoreFromBundle(b); hiddenTurns = b.getInt("hiddenTurns"); eating = b.getInt("eating"); fled = b.getInt("fled"); plugCell = b.contains("plugCell") ? b.getInt("plugCell") : -1; plugTurns = b.getInt("plugTurns"); if (hiddenTurns > 0) invisible = 1; }
 	}
 
 	public static class Lich extends BossMob {
@@ -751,8 +935,10 @@ public class BossKinds {
 		private int lives = 0;
 		@Override public String name() { return "Lich"; }
 		@Override public String description() { return "Enquanto a urna existir, ele volta da morte."; }
-		@Override public String hint() { return "Ache a urna entre os túmulos e quebre-a, senão o Lich sempre volta."; }
-		@Override public String hint2() { return "Os túmulos se abrem!"; }
+		@Override public String hint() { return "Ache a urna nos cantos da cripta e quebre-a, senão o Lich sempre volta. A cada fase ele esconde a urna em outro canto."; }
+		@Override public String hint2() { return "O Lich escondeu a urna em outro lugar, e os túmulos se abrem!"; }
+		@Override public String hint3() { return "A urna mudou de lugar de novo!"; }
+		@Override protected boolean threePhases() { return true; }
 		@Override
 		protected boolean special() {
 			if (turn % 5 == 0) {
@@ -760,7 +946,13 @@ public class BossKinds {
 				if (c >= 0) { blink(c); return true; }
 			}
 			if (turn % 6 == 0) {
-				summon(new Skeleton(), pos);
+				//esqueleto levanta do túmulo mais perto do herói
+				Heap tomb = null;
+				for (Heap h : Dungeon.level.heaps.valueList()) {
+					if (h.type != Heap.Type.TOMB) continue;
+					if (tomb == null || Dungeon.level.distance(h.pos, hero()) < Dungeon.level.distance(tomb.pos, hero())) tomb = h;
+				}
+				summon(new Skeleton(), tomb != null ? tomb.pos : pos);
 				return true;
 			}
 			int d = Dungeon.level.distance(pos, hero());
@@ -773,10 +965,26 @@ public class BossKinds {
 			}
 			return false;
 		}
+		/** a urna vai para o canto marcado mais longe do herói */
+		void moveUrn() {
+			BossFloor f = floor();
+			if (f == null || f.props(Props.Urn.class).isEmpty()) return;
+			Props.Prop urn = f.props(Props.Urn.class).get(0);
+			int best = -1;
+			for (int c : f.spots) {
+				if (c == urn.pos || Actor.findChar(c) != null) continue;
+				if (best < 0 || Dungeon.level.distance(c, hero()) > Dungeon.level.distance(best, hero())) best = c;
+			}
+			if (best < 0) return;
+			CellEmitter.get(urn.pos).burst(ShadowParticle.UP, 10);
+			com.qsr.customspd.items.scrolls.ScrollOfTeleportation.appear(urn, best);
+		}
 		@Override
 		protected void onPhase2() {
+			moveUrn();
 			for (int i = 0; i < 2; i++) summon(new Skeleton(), pos);
 		}
+		@Override protected void onPhase3() { moveUrn(); }
 		@Override
 		public void die(Object cause) {
 			BossFloor f = floor();
@@ -800,10 +1008,18 @@ public class BossKinds {
 		{ spriteClass = BossSprites.BedrockGolem.class; properties.add(Property.INORGANIC); baseSpeed = 0.75f; }
 		private int cracked = 0;
 		@Override public String name() { return "Golem de Rocha Negra"; }
-		@Override public String description() { return "Nenhuma arma o arranha... a não ser que o teto caia sobre ele."; }
-		@Override public String hint() { return "Leve o Golem para baixo do teto rachado: as pedras quebram a casca dele."; }
+		@Override public String description() { return "Quase nenhuma arma o arranha... a não ser que o teto caia sobre ele."; }
+		@Override public String hint() { return "Leve o Golem para baixo do teto rachado: as pedras quebram a casca dele. O teto racha em outros lugares a cada fase."; }
 		@Override public String hint2() { return "O teto racha em novos lugares!"; }
-		@Override protected float takenMul(Object src) { return cracked > 0 ? 1.4f : 0f; }
+		@Override public String hint3() { return "A mina treme: pedras caem perto de você!"; }
+		@Override protected boolean threePhases() { return true; }
+		@Override protected float takenMul(Object src) { return cracked > 0 ? 1.4f : 0.15f; }
+		void newCracks(int n) {
+			BossFloor f = floor();
+			if (f == null) return;
+			for (int c : new ArrayList<>(f.cracks)) f.removeCrack(c);
+			for (int i = 0; i < n; i++) { int c = randomFloor(3); if (c >= 0) f.addCrack(c); }
+		}
 		@Override
 		protected boolean special() {
 			if (cracked > 0 && --cracked == 0) GLog.w("A casca do Golem endureceu de novo.");
@@ -813,18 +1029,18 @@ public class BossKinds {
 				GLog.w("O teto treme sobre o Golem!");
 				return false;
 			}
-			if (phase2 && f != null && f.cracks.isEmpty()) {
-				for (int i = 0; i < 3; i++) { int c = randomFloor(2); if (c >= 0) f.addCrack(c); }
-			}
+			if (f != null && f.cracks.isEmpty()) newCracks(3);
+			if (phase >= 3 && turn % 6 == 0) rocksNear(hero(), 2, null);
 			return false;
 		}
+		@Override protected void onPhase2() { newCracks(4); }
+		@Override protected void onPhase3() { newCracks(4); }
 		@Override
 		protected void resolve(int type, ArrayList<Integer> cells) {
 			BossFloor f = floor();
 			Sample.INSTANCE.play(Assets.Sounds.ROCKS);
 			for (int c : cells) CellEmitter.get(c).start(Speck.factory(Speck.ROCK), 0.07f, 6);
 			hit(cells, 1f, false);
-			int center = cells.get(0);
 			if (cells.contains(pos)) {
 				cracked = 8;
 				if (sprite != null) sprite.showStatus(CharSprite.POSITIVE, "rachou!");
@@ -840,13 +1056,31 @@ public class BossKinds {
 		{ spriteClass = BossSprites.DwarfGeneral.class; }
 		@Override public String name() { return "General Anão"; }
 		@Override public String description() { return "Os soldados lutam pelo estandarte. Sem ele, fogem."; }
-		@Override public String hint() { return "Derrube o estandarte: os soldados fogem e o General fica exposto."; }
-		@Override public String hint2() { return "O General chama reforços!"; }
+		@Override public String hint() { return "Derrube o estandarte atrás da linha de soldados: eles fogem e o General fica exposto."; }
+		@Override public String hint2() { return "O General ergue um estandarte novo do outro lado do pátio!"; }
+		@Override public String hint3() { return "O General ergue o último estandarte e chama reforços!"; }
+		@Override protected boolean threePhases() { return true; }
 		boolean banner() {
 			BossFloor f = floor();
 			return f != null && !f.props(Props.Banner.class).isEmpty();
 		}
-		@Override protected float takenMul(Object src) { return banner() ? 0.3f : 1.2f; }
+		@Override protected float takenMul(Object src) { return banner() ? 0.35f : 1.2f; }
+		/** estandarte novo no lugar mais longe do herói */
+		void raiseBanner() {
+			BossFloor f = floor();
+			if (f == null || banner()) return;
+			ArrayList<Integer> c = new ArrayList<>(f.spots);
+			int best = -1;
+			for (int s : c) if (Actor.findChar(s) == null && (best < 0 || Dungeon.level.distance(s, hero()) > Dungeon.level.distance(best, hero()))) best = s;
+			if (best < 0 || Dungeon.level.distance(best, hero()) < 4) best = randomFloor(6);
+			if (best < 0) return;
+			Props.Banner b = new Props.Banner();
+			b.HP = b.HT = 30 + tier * 25;
+			f.addProp(b, best);
+			for (int i = 0; i < 2; i++) summon(ArenaStuff.soldier(), best);
+		}
+		@Override protected void onPhase2() { raiseBanner(); }
+		@Override protected void onPhase3() { raiseBanner(); for (int i = 0; i < 2; i++) summon(ArenaStuff.soldier(), pos); }
 		@Override
 		protected boolean special() {
 			if (phase2 && banner() && turn % 8 == 0) {
@@ -861,10 +1095,12 @@ public class BossKinds {
 		{ spriteClass = BossSprites.DreadKnight.class; immunities.add(Burning.class); }
 		private int stance = 0, open = 0;
 		@Override public String name() { return "Cavaleiro Sombrio"; }
-		@Override public String description() { return "Contra-ataca quem golpeia na hora errada."; }
-		@Override public String hint() { return "Não ataque quando ele estiver em postura. Desvie do golpe marcado e revide."; }
-		@Override public String hint2() { return "A lava fecha as laterais!"; }
-		@Override protected float takenMul(Object src) { return open > 0 ? 2f : 1f; }
+		@Override public String description() { return "Contra-ataca quem golpeia na hora errada. O golpe pesado empurra para longe."; }
+		@Override public String hint() { return "Não ataque quando ele estiver em postura. Desvie do golpe marcado e revide. O golpe empurra, e a ponte é estreita!"; }
+		@Override public String hint2() { return "A lava fecha as laterais da ponte!"; }
+		@Override public String hint3() { return "A lava sobe mais: só o meio da ponte é seguro!"; }
+		@Override protected boolean threePhases() { return true; }
+		@Override protected float takenMul(Object src) { return open > 0 ? 2f : 0.8f; }
 		@Override
 		public void damage(int dmg, Object src) {
 			if (stance > 0 && src instanceof Char && src != this) {
@@ -903,11 +1139,18 @@ public class BossKinds {
 		@Override
 		protected void resolve(int type, ArrayList<Integer> cells) {
 			Sample.INSTANCE.play(Assets.Sounds.HIT_STRONG);
+			boolean wasHere = cells.contains(hero());
 			hit(cells, 2f, false);
+			if (wasHere && Dungeon.hero.isAlive()) push(Dungeon.hero, 2);
 			open = 2;
 		}
 		@Override
 		protected void onPhase2() {
+			BossFloor f = floor();
+			if (f != null) f.raiseLava();
+		}
+		@Override
+		protected void onPhase3() {
 			BossFloor f = floor();
 			if (f != null) f.raiseLava();
 		}
