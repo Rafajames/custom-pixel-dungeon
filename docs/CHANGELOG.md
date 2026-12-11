@@ -1,9 +1,5 @@
 # Changelog
 
-## 11/12/2026 — Lâmina de Teste
-
-- Novo (arma): **Lâmina de Teste**. Item de teste do molde (sai antes de juntar).
-
 ## 11/12/2026 — Abertura animada do Shattered
 
 - A tela de título e os outros menus (ranking, conquistas, novidades, sobre, escolha de jogo) usam o fundo animado
