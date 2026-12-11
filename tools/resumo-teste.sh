@@ -44,6 +44,8 @@ publicar_previas() {
     fi
     echo
     echo "Andares jogados: **$andares** · Itens conferidos: **${itens:-?}**"
+    eq=$(grep -o "tabela de equilíbrio: equilibrio.md ([0-9]* fora da curva)" "$REL" | grep -o "[0-9]* fora da curva")
+    [ -n "$eq" ] && echo "Tabela de equilíbrio: $eq ([ver na execução]($RUN_URL))"
     if [ "$falhas" -gt 0 ]; then
       echo; echo '```'; grep "FALHA" "$REL" | head -60; echo '```'
     fi
@@ -63,6 +65,7 @@ publicar_previas() {
   echo "Commit \`${GITHUB_SHA:0:9}\` · [execução e fotos]($RUN_URL)"
 } > "$DIR/resumo.md"
 cat "$DIR/resumo.md" >> "${GITHUB_STEP_SUMMARY:-/dev/null}"
+[ -f "$DIR/equilibrio.md" ] && { echo; cat "$DIR/equilibrio.md"; } >> "${GITHUB_STEP_SUMMARY:-/dev/null}"
 cat "$DIR/resumo.md"
 
 # comentário no PR aberto deste branch (um só, atualizado a cada envio)

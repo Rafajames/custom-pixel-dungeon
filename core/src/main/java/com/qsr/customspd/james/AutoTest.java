@@ -130,11 +130,12 @@ public class AutoTest {
 	/** prévia: abre a ficha de cada item mudado neste branch (JAMES_FICHAS) e fotografa */
 	private static ArrayList<Item> fichas;
 	private static int ficha = 0, fichaFrames = 0;
+	private static Window fichaWnd;
 
 	private static void fichaShots() {
 		if (fichas == null) {
 			try {
-				fichas = ItemCheck.changed(AutoTest::log);
+				fichas = ItemCheck.changed(new ItemCheck.Log() { @Override public void line(String l) { log(l); } });
 			} catch (Throwable e) {
 				log("FALHA prévia dos itens: " + e);
 				fichas = new ArrayList<>();
@@ -152,7 +153,8 @@ public class AutoTest {
 		}
 		if (fichaFrames == 5) {
 			try {
-				GameScene.show(new com.qsr.customspd.windows.WndInfoItem(item));
+				fichaWnd = new com.qsr.customspd.windows.WndInfoItem(item);
+				GameScene.show(fichaWnd);
 			} catch (Throwable e) {
 				log("FALHA prévia " + item.getClass().getSimpleName() + ": " + e);
 				ficha++;
@@ -163,7 +165,7 @@ public class AutoTest {
 		if (++fichaFrames < 25) return;
 		String name = item.getClass().getName();
 		name = name.substring(name.lastIndexOf('.') + 1).replace('$', '.');
-		shot("ficha_" + name);
+		shotWindow("ficha_" + name, fichaWnd);
 		log("OK prévia " + name);
 		for (Gizmo g : Game.scene().snapshot()) if (g instanceof Window) ((Window) g).hide();
 		ficha++;
@@ -435,7 +437,7 @@ public class AutoTest {
 		if (index == floors.size() - 1) {
 			items();
 			try {
-				ItemCheck.run(AutoTest::log);
+				ItemCheck.run(new ItemCheck.Log() { @Override public void line(String l) { log(l); } });
 			} catch (Throwable e) {
 				log("FALHA conferência de itens: " + e);
 			}
@@ -1198,6 +1200,24 @@ public class AutoTest {
 			hero.armorAbility = null;
 			hero.HP = hero.HT;
 		}
+	}
+
+	/** foto só da janela (com uma margem), para a prévia ficar legível */
+	private static void shotWindow(String name, Window w) {
+		if (w == null || w.camera == null) {
+			shot(name);
+			return;
+		}
+		float k = Gdx.graphics.getBackBufferWidth() / (float) Game.width;
+		int m = 8;
+		int x = Math.max(0, (int) (w.camera.x * k) - m);
+		int y = Math.max(0, (int) (w.camera.y * k) - m);
+		int bw = Gdx.graphics.getBackBufferWidth(), bh = Gdx.graphics.getBackBufferHeight();
+		int cw = Math.min(bw - x, (int) (w.camera.screenWidth() * k) + 2 * m);
+		int ch = Math.min(bh - y, (int) (w.camera.screenHeight() * k) + 2 * m);
+		Pixmap pixmap = Pixmap.createFromFrameBuffer(x, bh - y - ch, cw, ch);
+		PixmapIO.writePNG(Gdx.files.absolute(DIR + "/" + name + ".png"), pixmap, -1, true);
+		pixmap.dispose();
 	}
 
 	private static void shot(String name) {

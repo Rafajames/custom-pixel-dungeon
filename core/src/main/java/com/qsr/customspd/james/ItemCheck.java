@@ -22,7 +22,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Enumeration;
 import java.util.HashSet;
-import java.util.function.Consumer;
 import java.util.jar.JarEntry;
 import java.util.jar.JarFile;
 
@@ -34,10 +33,13 @@ import java.util.jar.JarFile;
  */
 public class ItemCheck {
 
-	public static void run(Consumer<String> log) {
+	/** onde escrever cada linha do relatório */
+	public interface Log { void line(String line); }
+
+	public static void run(ItemCheck.Log log) {
 		ArrayList<Class<?>> classes = find(log);
 		if (classes.isEmpty()) {
-			log.accept("FALHA itens: não achei as classes do jogo");
+			log.line("FALHA itens: não achei as classes do jogo");
 			return;
 		}
 		Hero hero = Dungeon.hero;
@@ -68,22 +70,27 @@ public class ItemCheck {
 				continue;
 			} catch (Throwable e) {
 				fail++;
-				log.accept("FALHA item " + label(type) + ": não cria (" + root(e) + ")");
+				log.line("FALHA item " + label(type) + ": não cria (" + root(e) + ")");
 				continue;
 			}
 			String problem = check(item, hero);
 			if (problem == null) ok++;
 			else {
 				fail++;
-				log.accept("FALHA item " + label(type) + ": " + problem);
+				log.line("FALHA item " + label(type) + ": " + problem);
 			}
 			if (!generated.contains(type)) loose.add(type.getSimpleName());
 		}
 
 		b.weapon = w; b.armor = a; b.artifact = art; b.misc = misc; b.ring = ring;
-		log.accept("OK itens conferidos=" + ok + " falhas=" + fail + " sem_construtor=" + skipped);
+		try {
+			Balance.write(classes, log);
+		} catch (Throwable e) {
+			log.line("FALHA tabela de equilíbrio: " + root(e));
+		}
+		log.line("OK itens conferidos=" + ok + " falhas=" + fail + " sem_construtor=" + skipped);
 		//informativo: itens que não saem no sorteio normal (podem vir de loja, missão, receita...)
-		log.accept("INFO itens fora do sorteio (" + loose.size() + "): " + String.join(", ", loose));
+		log.line("INFO itens fora do sorteio (" + loose.size() + "): " + String.join(", ", loose));
 	}
 
 	/** devolve null se o item passou, ou o problema encontrado */
@@ -134,7 +141,7 @@ public class ItemCheck {
 	 * dos .png que mudaram, separados por vírgula. Entra o item cuja classe (ou a classe de fora) tem um desses
 	 * nomes, ou cujo desenho é um desses .png.
 	 */
-	public static ArrayList<Item> changed(Consumer<String> log) {
+	public static ArrayList<Item> changed(ItemCheck.Log log) {
 		ArrayList<Item> out = new ArrayList<>();
 		String env = System.getenv("JAMES_FICHAS");
 		if (env == null || env.trim().isEmpty()) return out;
@@ -178,7 +185,7 @@ public class ItemCheck {
 	}
 
 	/** acha todas as classes concretas de item, lendo a pasta ou o .jar onde o jogo foi compilado */
-	static ArrayList<Class<?>> find(Consumer<String> log) {
+	static ArrayList<Class<?>> find(ItemCheck.Log log) {
 		ArrayList<String> names = new ArrayList<>();
 		try {
 			URL where = Item.class.getProtectionDomain().getCodeSource().getLocation();
@@ -192,7 +199,7 @@ public class ItemCheck {
 				}
 			}
 		} catch (Throwable e) {
-			log.accept("FALHA itens: não li as classes (" + e + ")");
+			log.line("FALHA itens: não li as classes (" + e + ")");
 		}
 		Collections.sort(names);
 		ArrayList<Class<?>> out = new ArrayList<>();
@@ -212,7 +219,7 @@ public class ItemCheck {
 		//classes-base (Ring, Artifact, ExoticPotion...) não são itens de verdade: só as que ninguém estende
 		HashSet<Class<?>> parents = new HashSet<>();
 		for (Class<?> c : out) parents.add(c.getSuperclass());
-		out.removeIf(parents::contains);
+		for (int i = out.size() - 1; i >= 0; i--) if (parents.contains(out.get(i))) out.remove(i);
 		return out;
 	}
 
