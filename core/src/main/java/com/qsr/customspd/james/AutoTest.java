@@ -88,8 +88,10 @@ public class AutoTest {
 			try {
 				for (Mob m : f.mobs.toArray(new Mob[0])) if (m instanceof com.qsr.customspd.james.boss.BossMob || m instanceof com.qsr.customspd.james.boss.Props.Prop) { m.destroy(); if (m.sprite != null) m.sprite.killAndErase(); }
 				f.kind = k;
+				f.region = com.qsr.customspd.james.boss.Bosses.def(k).tileset;
 				f.state = com.qsr.customspd.levels.BossFloor.APPROACH;
 				f.enterArena(false);
+				Game.resetScene();
 			} catch (Throwable e) {
 				log("FALHA foto arena " + k + ": " + e);
 				shotIdx++;
