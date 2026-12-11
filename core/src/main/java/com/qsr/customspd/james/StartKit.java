@@ -19,6 +19,20 @@ public class StartKit {
 		new TeleportRune().collect();
 		if (Fists.powersOf(cls) != null) new Fists().collect();
 
+		//SÓ NO APK DE TESTE (sai antes de ir para o main): varinha do vento +3 e cajado do vento +6
+		{
+			WindWand w = new WindWand();
+			w.level(3);
+			w.identify();
+			w.collect();
+			com.qsr.customspd.items.weapon.melee.MagesStaff staff =
+					new com.qsr.customspd.items.weapon.melee.MagesStaff(new WindWand());
+			staff.level(6);
+			staff.updateWand(false);
+			staff.identify();
+			staff.collect();
+		}
+
 		if (Cheats.startKit()) {
 			Dungeon.gold += 1000;
 			if (Cheats.fullKit()) everything(cls);
