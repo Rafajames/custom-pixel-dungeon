@@ -92,19 +92,31 @@ public class Fists extends Item {
 
 	private int energy = 100;
 
-	/** só os poderes da classe do personagem; null = personagem sem livro */
-	public static int[] powersOf(HeroClass cls){
+	/** poderes de cada classe, separados pelo tier que os libera (níveis 1, 7, 13 e 21) */
+	private static int[][] tiersOf(HeroClass cls){
 		switch (cls){
-			case FIGHTER:   return new int[]{0, 1, 3, 6, 8};
-			case ARCHER:    return new int[]{31, 35, 36, 37};
-			case SPECTRAL:  return new int[]{5, 7, 39, 40};
-			case SUMMONER:  return new int[]{9, 4, 10, 33};
-			case ELEMENTAL: return new int[]{38, 2, 11, 14, 41, 12, 25, 13};
-			case NECROMANCER: return new int[]{27, 28, 30, 29, 34};
-			//o Clérigo agora usa o Tomo Sagrado do Shattered
-			case CLERIC:    return null;
-			default:        return null;
+			case FIGHTER:     return new int[][]{{0, 1}, {3}, {6}, {8}};
+			case ARCHER:      return new int[][]{{31}, {35}, {36}, {37}};
+			case SPECTRAL:    return new int[][]{{5}, {7}, {39}, {40}};
+			case SUMMONER:    return new int[][]{{9}, {4}, {10}, {33}};
+			case NECROMANCER: return new int[][]{{27, 28}, {30}, {29}, {34}};
+			case CLERIC:      return new int[][]{{15, 16, 18}, {17, 19, 24}, {21, 42}, {23, 22}};
+			case ELEMENTAL:   return new int[][]{{38, 2, 11}, {14, 41}, {12, 25}, {13}};
+			default:          return null;
 		}
+	}
+
+	/** só os poderes da classe do personagem, na ordem do livro; null = personagem sem livro */
+	public static int[] powersOf(HeroClass cls){
+		//o Clérigo agora usa o Tomo Sagrado do Shattered
+		int[][] tiers = cls == HeroClass.CLERIC ? null : tiersOf(cls);
+		if (tiers == null) return null;
+		int n = 0;
+		for (int[] t : tiers) n += t.length;
+		int[] out = new int[n];
+		int i = 0;
+		for (int[] t : tiers) for (int p : t) out[i++] = p;
+		return out;
 	}
 
 	private static HeroClass cls(){
@@ -287,18 +299,8 @@ public class Fists extends Item {
 
 	/** tier (1 a 4) que libera o poder no livro do personagem */
 	static int tier(int power){
-		HeroClass cls = cls();
-		int[][] tiers;
-		switch (cls){
-			case FIGHTER:     tiers = new int[][]{{0, 1}, {3}, {6}, {8}}; break;
-			case ARCHER:      tiers = new int[][]{{31}, {35}, {36}, {37}}; break;
-			case SPECTRAL:    tiers = new int[][]{{5}, {7}, {39}, {40}}; break;
-			case SUMMONER:    tiers = new int[][]{{9}, {4}, {10}, {33}}; break;
-			case NECROMANCER: tiers = new int[][]{{27, 28}, {30}, {29}, {34}}; break;
-			case CLERIC:      tiers = new int[][]{{15, 16, 18}, {17, 19, 24}, {21, 42}, {23, 22}}; break;
-			case ELEMENTAL:   tiers = new int[][]{{38, 2, 11}, {14, 41}, {12, 25}, {13}}; break;
-			default:          return 1;
-		}
+		int[][] tiers = tiersOf(cls());
+		if (tiers == null) return 1;
 		for (int t = 0; t < tiers.length; t++){
 			for (int p : tiers[t]) if (p == power) return t + 1;
 		}

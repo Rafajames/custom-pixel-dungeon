@@ -34,6 +34,13 @@ import com.watabou.utils.PathFinder;
 import com.watabou.utils.PointF;
 import com.watabou.utils.Random;
 
+import com.qsr.customspd.actors.blobs.Freezing;
+import com.qsr.customspd.actors.blobs.SmokeScreen;
+import com.qsr.customspd.actors.buffs.Chill;
+import com.qsr.customspd.effects.particles.LeafParticle;
+import com.qsr.customspd.utils.GLog;
+import com.watabou.noosa.Game;
+
 import java.util.ArrayList;
 import java.util.Collection;
 
@@ -91,7 +98,8 @@ public class Elements {
 	}
 
 	public static boolean isBlue(int cell) {
-		return Blob.volumeAt(cell, BlueFlame.class) > 0;
+		Level l = Dungeon.level;
+		return l != null && cell >= 0 && cell < l.length() && Blob.volumeAt(cell, BlueFlame.class) > 0;
 	}
 
 	/** acende a criatura; chama azul queima um pouco mais forte */
@@ -102,23 +110,11 @@ public class Elements {
 	}
 
 	/** acompanha o fogo, só para trocar a cor da chama */
-	public static class BlueFlame extends Blob {
+	public static class BlueFlame extends CountdownBlob {
 		@Override
-		protected void evolve() {
+		protected int step(int cell, int value) {
 			Blob fire = Dungeon.level.blobs.get(Fire.class);
-			int w = Dungeon.level.width(), h = Dungeon.level.height();
-			for (int i = area.left - 1; i <= area.right; i++) {
-				for (int j = area.top - 1; j <= area.bottom; j++) {
-					if (i < 0 || j < 0 || i >= w || j >= h) continue;
-					int cell = i + j * w;
-					if (cur[cell] > 0 && fire != null && fire.volume > 0 && fire.cur[cell] > 0) {
-						off[cell] = cur[cell];
-						volume += off[cell];
-					} else {
-						off[cell] = 0;
-					}
-				}
-			}
+			return fire != null && fire.volume > 0 && fire.cur[cell] > 0 ? value : 0;
 		}
 
 		@Override
@@ -188,8 +184,13 @@ public class Elements {
 		if (hero == null || !hero.isAlive() || l == null || hero.buff(Blindness.class) != null) return;
 		Blob fire = l.blobs.get(Fire.class);
 		if (fire == null || fire.volume <= 0 || fire.cur == null || fire.cur.length != l.length()) return;
-		int w = l.width(), counted = 0;
-		for (int c = 0; c < fire.cur.length && counted < 80; c++) {
+		int w = l.width(), h = l.height(), counted = 0;
+		//só a área ocupada pelo fogo (o mapa inteiro se ela ainda não foi calculada)
+		boolean whole = fire.area.isEmpty();
+		int x0 = whole ? 0 : Math.max(0, fire.area.left - 1), x1 = whole ? w - 1 : Math.min(w - 1, fire.area.right);
+		int y0 = whole ? 0 : Math.max(0, fire.area.top - 1), y1 = whole ? h - 1 : Math.min(h - 1, fire.area.bottom);
+		for (int fy = y0; fy <= y1 && counted < 80; fy++) for (int fx = x0; fx <= x1 && counted < 80; fx++) {
+			int c = fx + fy * w;
 			if (fire.cur[c] <= 0) continue;
 			counted++;
 			if (!fov[c]) {
@@ -226,7 +227,6 @@ public class Elements {
 		int t = l.map[cell];
 		if (wet || t == Terrain.EMPTY || t == Terrain.EMPTY_DECO || t == Terrain.GRASS
 				|| t == Terrain.HIGH_GRASS || t == Terrain.FURROWED_GRASS) {
-			if (!wet && lavaFloor() && l.water[cell]) return;
 			Level.set(cell, Terrain.EMBERS);
 			GameScene.updateMap(cell);
 			if (wet) CellEmitter.get(cell).burst(Speck.factory(Speck.STEAM), 3);
@@ -242,11 +242,14 @@ public class Elements {
 		if (ch.buff(Frost.class) != null || ch.buff(Paralysis.class) != null || ch.buff(Roots.class) != null) return;
 		if (ch.properties().contains(Char.Property.IMMOVABLE)) return;
 		if (Random.Int(100) >= 25) return;
+		Level l = Dungeon.level;
+		boolean large = Char.hasProp(ch, Char.Property.LARGE);
 		ArrayList<Integer> free = new ArrayList<>();
 		for (int step : PathFinder.NEIGHBOURS8) {
 			int c = ch.pos + step;
-			if (c >= 0 && c < Dungeon.level.length() && Dungeon.level.passable[c] && !Dungeon.level.solid[c]
-					&& Actor.findChar(c) == null) free.add(c);
+			//nunca para dentro do fogo ou de outra casa perigosa; os grandes só onde cabem
+			if (c >= 0 && c < l.length() && l.passable[c] && !l.solid[c] && !l.avoid[c]
+					&& (!large || l.openSpace[c]) && Actor.findChar(c) == null) free.add(c);
 		}
 		if (free.isEmpty()) return;
 		int to = Random.element(free), from = ch.pos;
@@ -256,9 +259,13 @@ public class Elements {
 		Dungeon.level.occupyCell(ch);
 		if (ch == Dungeon.hero) {
 			Dungeon.observe();
-			com.qsr.customspd.utils.GLog.w("Você escorregou no gelo!");
+			//avisa uma vez por trecho de gelo, não a cada escorregão
+			if (Math.abs(Actor.now() - lastSlipWarning) > 10) GLog.w("Você escorregou no gelo!");
+			lastSlipWarning = Actor.now();
 		}
 	}
+
+	private static float lastSlipWarning = -100;
 
 	/** contorno claro do gelo nas bordas da água (onde a vizinha não é água) */
 	public static void iceEdges(int cell, float delay) {
@@ -289,7 +296,7 @@ public class Elements {
 		@Override
 		public void update() {
 			super.update();
-			t += com.watabou.noosa.Game.elapsed;
+			t += Game.elapsed;
 			if (t < 0) return;
 			alpha(0.7f * Math.max(0, Math.min(1, Math.min(t * 3, (2.5f - t) * 2))));
 			if (t >= 2.5f) killAndErase();
@@ -356,31 +363,19 @@ public class Elements {
 	// ---------------------------------------------------------------- vapor (fogo + água/gelo)
 
 	/** vapor: nível <+3 só bloqueia a visão; +3 a +6 queima leve; +7 ou mais é denso, queima mais e cega. Em cima de gelo vira neblina gelada (lento). */
-	public static abstract class SteamBase extends Blob {
+	public static abstract class SteamBase extends CountdownBlob {
 		abstract int tier();
 
 		@Override
-		protected void evolve() {
-			int w = Dungeon.level.width(), h = Dungeon.level.height();
-			for (int i = area.left - 1; i <= area.right; i++) {
-				for (int j = area.top - 1; j <= area.bottom; j++) {
-					if (i < 0 || j < 0 || i >= w || j >= h) continue;
-					int cell = i + j * w;
-					if (cur[cell] > 0) {
-						Char ch = Actor.findChar(cell);
-						if (ch != null && ch.isAlive()) touch(ch, cell);
-						off[cell] = cur[cell] - 1;
-						volume += off[cell];
-					} else {
-						off[cell] = 0;
-					}
-				}
-			}
+		protected int step(int cell, int value) {
+			Char ch = Actor.findChar(cell);
+			if (ch != null && ch.isAlive()) touch(ch, cell);
+			return value - 1;
 		}
 
 		private void touch(Char ch, int cell) {
-			if (Blob.volumeAt(cell, com.qsr.customspd.actors.blobs.Freezing.class) > 0) {
-				if (!ch.isImmune(com.qsr.customspd.actors.blobs.Freezing.class)) Buff.affect(ch, com.qsr.customspd.actors.buffs.Chill.class, 3f);
+			if (Blob.volumeAt(cell, Freezing.class) > 0) {
+				if (!ch.isImmune(Freezing.class)) Buff.affect(ch, Chill.class, 3f);
 				return;
 			}
 			if (tier() < 2 || ch.isImmune(Burning.class)) return;
@@ -389,7 +384,7 @@ public class Elements {
 			ch.damage(dmg, this);
 			if (!ch.isAlive() && ch == Dungeon.hero) {
 				Dungeon.fail(getClass());
-				com.qsr.customspd.utils.GLog.n("O vapor matou você...");
+				GLog.n("O vapor matou você...");
 			}
 		}
 
@@ -424,7 +419,7 @@ public class Elements {
 				if (c < 0 || c >= l.length() || l.solid[c]) continue;
 				GameScene.add(Blob.seed(c, turns, type));
 				//vapor fraco e denso bloqueiam a visão; o médio só queima
-				if (tier != 2) GameScene.add(Blob.seed(c, turns, com.qsr.customspd.actors.blobs.SmokeScreen.class));
+				if (tier != 2) GameScene.add(Blob.seed(c, turns, SmokeScreen.class));
 			}
 		}
 		if (l.heroFOV[cell]) CellEmitter.get(cell).burst(Speck.factory(Speck.STEAM), 4 + tier * 2);
@@ -432,26 +427,14 @@ public class Elements {
 
 	// ---------------------------------------------------------------- poças das varinhas
 
-	public static abstract class Puddle extends Blob {
+	public static abstract class Puddle extends CountdownBlob {
 		abstract void touch(Char ch);
 
 		@Override
-		protected void evolve() {
-			int w = Dungeon.level.width(), h = Dungeon.level.height();
-			for (int i = area.left - 1; i <= area.right; i++) {
-				for (int j = area.top - 1; j <= area.bottom; j++) {
-					if (i < 0 || j < 0 || i >= w || j >= h) continue;
-					int cell = i + j * w;
-					if (cur[cell] > 0) {
-						Char ch = Actor.findChar(cell);
-						if (ch != null && ch.isAlive() && !ch.flying) touch(ch);
-						off[cell] = cur[cell] - 1;
-						volume += off[cell];
-					} else {
-						off[cell] = 0;
-					}
-				}
-			}
+		protected int step(int cell, int value) {
+			Char ch = Actor.findChar(cell);
+			if (ch != null && ch.isAlive() && !ch.flying) touch(ch);
+			return value - 1;
 		}
 	}
 
@@ -503,7 +486,7 @@ public class Elements {
 		@Override
 		public void use(BlobEmitter e) {
 			super.use(e);
-			e.pour(com.qsr.customspd.effects.particles.LeafParticle.GENERAL, 0.5f);
+			e.pour(LeafParticle.GENERAL, 0.5f);
 		}
 
 		@Override

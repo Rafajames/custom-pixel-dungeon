@@ -123,6 +123,10 @@ public class AutoTest {
 
 	/** volta no tempo de verdade e confere o jogo novo */
 	private static void timeTravel() {
+		if (travel < 0) {
+			stairs();
+			return;
+		}
 		if (travel == 0) {
 			travel = 1;
 			waiting = 0;
@@ -137,7 +141,54 @@ public class AutoTest {
 		boolean ok = ready && Dungeon.hero.buff(Ending.State.class).timeline == 2 && "Town".equals(Dungeon.levelName)
 				&& priestess && Dungeon.hero.belongings.getItem(TeleportRune.class) != null;
 		log((ok ? "OK" : "FALHA") + " volta-no-tempo pronto=" + ready + " andar=" + Dungeon.levelName + " sacerdotisa=" + priestess);
-		finish();
+		if (!ready) {
+			finish();
+			return;
+		}
+		travel = -1;
+		stairs = 0;
+		waiting = 0;
+	}
+
+	private static int stairs = 0;
+
+	/** depois de voltar no tempo: desce pela escada da aldeia e sobe de volta pela escada do andar 2 */
+	private static void stairs() {
+		boolean inGame = Game.scene() instanceof GameScene && Dungeon.hero != null && Dungeon.level != null
+				&& Dungeon.hero.ready;
+		String want = stairs == 0 || stairs == 3 ? Dungeon.layout.getStart()
+				: Dungeon.layout.getDungeon().get(Dungeon.layout.getStart()).getExits().get(0);
+		if (!inGame || !want.equals(Dungeon.levelName)) {
+			if (++waiting > 1500) {
+				log("FALHA escadas: parou em " + Dungeon.levelName + " (" + Game.scene().getClass().getSimpleName()
+						+ ", passo " + stairs + ")");
+				finish();
+			}
+			return;
+		}
+		if (++waiting < 30) return;
+		waiting = 0;
+		if (stairs == 3) {
+			log("OK escadas: desceu ao andar 2 e subiu de volta para a aldeia");
+			finish();
+			return;
+		}
+		if (stairs == 1) stairs = 2;
+		com.qsr.customspd.levels.features.LevelTransition t = Dungeon.level.getTransition(stairs == 0
+				? com.qsr.customspd.levels.features.LevelTransition.Type.REGULAR_EXIT
+				: com.qsr.customspd.levels.features.LevelTransition.Type.REGULAR_ENTRANCE);
+		if (t == null) {
+			log("FALHA escadas: " + Dungeon.levelName + " sem escada " + (stairs == 0 ? "de descida" : "de subida"));
+			finish();
+			return;
+		}
+		Hero hero = Dungeon.hero;
+		hero.pos = t.cell();
+		hero.sprite.place(hero.pos);
+		Dungeon.observe();
+		hero.handle(hero.pos);
+		hero.next();
+		stairs = stairs == 0 ? 1 : 3;
 	}
 
 	private static void step() {
@@ -311,6 +362,7 @@ public class AutoTest {
 			missoes();
 			varinhas();
 			efeitos();
+			elementos();
 			especialCajado();
 			chefes();
 			try {
@@ -791,6 +843,104 @@ public class AutoTest {
 		} catch (Throwable e) {
 			log("FALHA varinhas: " + e);
 		}
+	}
+
+	/** água e elementos: cada interação numa casa livre ao lado do herói, e o portal guardando o andar mais fundo */
+	private static void elementos() {
+		Hero hero = Dungeon.hero;
+		com.qsr.customspd.levels.Level l = Dungeon.level;
+		//andares e portal
+		try {
+			boolean ok = Floors.number(Dungeon.layout.getStart()) == 1 && Floors.number("4t") > Floors.number("4")
+					&& "Missão".equals(Dungeon.floorLabel("missao1")) && Floors.path().size() > 100;
+			Ending.State s = Ending.state(hero);
+			String name = Dungeon.levelName, oldName = s.deepestName;
+			int depth = Dungeon.depth, oldDeep = s.deepestDepth;
+			s.deepestName = null;
+			s.deepestDepth = 0;
+			for (String f : new String[]{"4", "4t", "4a"}) {
+				Dungeon.levelName = f;
+				Dungeon.depth = 4;
+				Portal.remember();
+			}
+			ok &= "4t".equals(s.deepestName);
+			log((ok ? "OK" : "FALHA") + " portal guarda o andar mais fundo (" + s.deepestName + ")");
+			Dungeon.levelName = name;
+			Dungeon.depth = depth;
+			s.deepestName = oldName;
+			s.deepestDepth = oldDeep;
+		} catch (Throwable e) {
+			log("FALHA portal/andares: " + e);
+		}
+		//chama azul continua azul depois de salvar
+		try {
+			com.qsr.customspd.actors.buffs.Burning b = new com.qsr.customspd.actors.buffs.Burning();
+			b.blue = true;
+			com.watabou.utils.Bundle bundle = new com.watabou.utils.Bundle();
+			bundle.put("b", b);
+			com.qsr.customspd.actors.buffs.Burning back = (com.qsr.customspd.actors.buffs.Burning) bundle.get("b");
+			log((back != null && back.blue ? "OK" : "FALHA") + " chama azul salva");
+		} catch (Throwable e) {
+			log("FALHA chama azul salva: " + e);
+		}
+		int cell = -1;
+		for (int n : com.watabou.utils.PathFinder.NEIGHBOURS8) {
+			int c = hero.pos + n;
+			if (l.passable[c] && !l.solid[c] && !l.pit[c] && com.qsr.customspd.actors.Actor.findChar(c) == null
+					&& l.map[c] != com.qsr.customspd.levels.Terrain.WATER && l.heaps.get(c) == null) {
+				cell = c;
+				break;
+			}
+		}
+		if (cell < 0) {
+			log("FALHA elementos: sem casa livre ao lado do heroi");
+			return;
+		}
+		int terrain = l.map[cell];
+		String step = "";
+		try {
+			step = "vapor";
+			Elements.steam(cell, 7, false);
+			boolean ok = com.qsr.customspd.actors.blobs.Blob.volumeAt(cell, Elements.Steam3.class) > 0;
+			l.blobs.get(Elements.Steam3.class).clear(cell);
+			step = "gelo e fogo";
+			IceSheet.add(cell, 5);
+			boolean ice = IceSheet.at(cell) != null;
+			com.qsr.customspd.items.wands.WandOfFireblast.thaw(cell, 0);
+			ice &= IceSheet.at(cell) == null;
+			log((ok ? "OK" : "FALHA") + " vapor denso");
+			log((ice ? "OK" : "FALHA") + " fogo derrete o gelo");
+			if (Elements.lavaFloor()) {
+				log("OK agua: andar de lava, regras de agua desligadas");
+			} else {
+				step = "agua congela";
+				com.qsr.customspd.levels.Level.set(cell, com.qsr.customspd.levels.Terrain.WATER);
+				IceSheet.add(cell, 5);
+				boolean frozen = IceSheet.frozenWater(cell) && l.map[cell] != com.qsr.customspd.levels.Terrain.WATER;
+				IceSheet.melt(cell);
+				frozen &= l.map[cell] == com.qsr.customspd.levels.Terrain.WATER;
+				log((frozen ? "OK" : "FALHA") + " agua congela e volta");
+				step = "raio na agua";
+				Elements.shock(cell, 3);
+				boolean shock = com.qsr.customspd.actors.blobs.Blob.volumeAt(cell, com.qsr.customspd.actors.blobs.Electricity.class) > 0;
+				l.blobs.get(com.qsr.customspd.actors.blobs.Electricity.class).clear(cell);
+				log((shock ? "OK" : "FALHA") + " raio eletrifica a agua");
+				step = "poca acida";
+				Elements.acid(cell, 0);
+				boolean acid = com.qsr.customspd.actors.blobs.Blob.volumeAt(cell, Elements.AcidPuddle.class) > 0;
+				l.blobs.get(Elements.AcidPuddle.class).clear(cell);
+				log((acid ? "OK" : "FALHA") + " poca acida");
+				step = "onda";
+				Elements.wave(cell, 1, 1);
+				log("OK onda move a agua sem travar");
+			}
+		} catch (Throwable e) {
+			log("FALHA elementos (" + step + "): " + e);
+		}
+		//devolve o chão como estava
+		if (IceSheet.at(cell) != null) IceSheet.melt(cell);
+		com.qsr.customspd.levels.Level.set(cell, terrain);
+		com.qsr.customspd.scenes.GameScene.updateMap(cell);
 	}
 
 	/** especial do cajado: custo por nível/cargas e nenhum efeito pode travar */

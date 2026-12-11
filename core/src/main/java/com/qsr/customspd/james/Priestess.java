@@ -37,28 +37,14 @@ public class Priestess extends NPC {
 		for (Mob mob : level.mobs) {
 			if (mob instanceof Priestess) return;
 		}
-		int w = level.width();
-		int temple = 12 + 27 * w;
-		if (temple < level.length() && temple != heroPos && open(level, temple)) {
-			Priestess p = new Priestess();
-			p.pos = temple;
-			level.mobs.add(p);
-			return;
-		}
-		int start = level.getTransition(null).cell();
-		for (int r = 3; r < 12; r++) {
-			for (int dy = -r; dy <= r; dy++) {
-				for (int dx = -r; dx <= r; dx++) {
-					int cell = start + dx + dy * w;
-					if (cell < w || cell >= level.length() - w || cell == heroPos) continue;
-					if (!open(level, cell)) continue;
-					Priestess p = new Priestess();
-					p.pos = cell;
-					level.mobs.add(p);
-					return;
-				}
-			}
-		}
+		//o templo da aldeia; se estiver ocupado, perto da entrada
+		int temple = 12 + 27 * level.width();
+		int cell = temple < level.length() && temple != heroPos && open(level, temple) ? temple
+				: Place.near(level, level.getTransition(null).cell(), 3, 11, c -> Place.roomy(level, c, heroPos));
+		if (cell < 0) return;
+		Priestess p = new Priestess();
+		p.pos = cell;
+		level.mobs.add(p);
 	}
 
 	/** casa livre com todo o entorno livre */

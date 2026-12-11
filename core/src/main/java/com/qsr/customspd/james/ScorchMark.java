@@ -79,27 +79,15 @@ public class ScorchMark extends CustomTilemap {
 	}
 
 	/** conta os turnos de cada marca; ao zerar, a marca some */
-	public static class Clock extends Blob {
+	public static class Clock extends CountdownBlob {
 		{
 			alwaysVisible = true;
 		}
 
 		@Override
-		protected void evolve() {
-			int w = Dungeon.level.width(), h = Dungeon.level.height();
-			for (int i = area.left - 1; i <= area.right; i++) {
-				for (int j = area.top - 1; j <= area.bottom; j++) {
-					if (i < 0 || j < 0 || i >= w || j >= h) continue;
-					int cell = i + j * w;
-					if (cur[cell] > 0) {
-						off[cell] = cur[cell] - 1;
-						if (off[cell] == 0) removeAt(cell);
-						volume += off[cell];
-					} else {
-						off[cell] = 0;
-					}
-				}
-			}
+		protected int step(int cell, int value) {
+			if (value == 1) removeAt(cell);
+			return value - 1;
 		}
 	}
 }

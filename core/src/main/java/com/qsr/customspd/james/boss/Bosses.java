@@ -10,6 +10,7 @@ import com.qsr.customspd.items.KingsCrown;
 import com.qsr.customspd.items.TengusMask;
 import com.qsr.customspd.james.Ending;
 import com.qsr.customspd.james.Merchant;
+import com.qsr.customspd.james.Floors;
 import com.qsr.customspd.james.MiniBoss;
 import com.qsr.customspd.levels.BossFloor;
 import com.qsr.customspd.levels.Level;
@@ -113,20 +114,8 @@ public class Bosses {
 	private static HashMap<String, Integer> arenaIndex = new HashMap<>();
 	private static String[] questFloor = new String[5];
 
-	static ArrayList<String> path() {
-		ArrayList<String> path = new ArrayList<>();
-		String name = Dungeon.layout.getStart();
-		while (name != null && !path.contains(name) && Dungeon.layout.getDungeon().containsKey(name)) {
-			path.add(name);
-			if (Dungeon.layout.getDungeon().get(name).getExits().isEmpty()) break;
-			name = Dungeon.layout.getDungeon().get(name).getExits().get(0);
-		}
-		return path;
-	}
-
 	static boolean common(String name) {
-		LevelScheme s = Dungeon.layout.getDungeon().get(name);
-		return s != null && s.getDepth() > 0 && s.getDepth() < 26 && !s.getBoss();
+		return Floors.common(name);
 	}
 
 	/** andares que já têm outra coisa importante (lojas, missões, alquimia, mercador) */
@@ -146,7 +135,7 @@ public class Bosses {
 		planKey = key;
 		arenaIndex = new HashMap<>();
 		questFloor = new String[5];
-		ArrayList<String> path = path();
+		java.util.List<String> path = Floors.path();
 		ArrayList<Integer> bosses = new ArrayList<>();
 		for (int i = 0; i < path.size(); i++) if (Dungeon.layout.getDungeon().get(path.get(i)).getBoss()) bosses.add(i + 1);
 		int k = 0;
@@ -352,10 +341,6 @@ public class Bosses {
 
 	/** escadas: true se o andar de chefe tratou a escada */
 	public static boolean blockTransition(LevelTransition t) {
-		if (MiniBoss.blocksExit() && t.type == LevelTransition.Type.REGULAR_EXIT) {
-			GLog.w("Derrote o chefe deste andar para descer.");
-			return true;
-		}
 		if (!(Dungeon.level instanceof BossFloor)) return false;
 		BossFloor f = (BossFloor) Dungeon.level;
 		if (f.state != BossFloor.WON && t.type == LevelTransition.Type.REGULAR_EXIT) {
