@@ -460,7 +460,7 @@ public class WindWand extends Staves.Base {
 	/** tornado: funil girando que sobe do chão, mais largo em cima, com poeira girando no piso */
 	public static void twister(int cell, final int radius, final int kind, final int cost) {
 		final PointF c = DungeonTilemap.tileCenterToWorld(cell);
-		final float life = 1.1f + 0.15f * cost;
+		final float life = 1.4f + 0.2f * cost;
 		final int[] cols = TWISTER[kind];
 		final Group parent = Dungeon.hero.sprite.parent;
 		parent.add(new Tweener(parent, life) {
@@ -474,44 +474,25 @@ public class WindWand extends Staves.Base {
 				if (dt <= 0) return;
 				float grow = Math.min(1f, t / 0.2f), fade = t > life - 0.25f ? (life - t) / 0.25f : 1f;
 				float top = (26 + 4 * cost) * grow;
-				//funil: anéis empilhados, mais largos em cima; faixas giram pela frente (claras) e por trás (escuras)
-				for (float h = 0; h <= top; h += 4.5f) {
-					float r = (2f + h * 0.42f) * (0.85f + 0.15f * grow);
-					float sway = 2f * (float) Math.sin(t * 6 + h * 0.12f);
-					float ry = Math.max(1f, r * 0.3f);
-					float stepA = 1.3f / r;
-					for (float a = 0; a < 6.283f; a += stepA) {
-						float band = (float) Math.sin(a * 2 - t * 22 + h * 0.35f);
-						boolean front = Math.sin(a) > 0;
-						if (band < (front ? -0.1f : 0.5f) || Random.Float() > fade) continue;
-						int col = front ? cols[band > 0.6f ? 0 : 1] : cols[2 + Random.Int(2)];
-						Fx.dot(c.x + sway + (float) Math.cos(a) * r, c.y + 4 - h + (float) Math.sin(a) * ry, 0, 0,
-								col, front ? 1.3f + (kind == 1 ? 0.4f : 0) : 1f, 0.05f);
+				//funil de fumaça girando: fino embaixo, largo em cima, balançando
+				for (float h = 0; h <= top; h += 3.5f) {
+					float r = (1.5f + h * 0.45f) * (0.8f + 0.2f * grow);
+					float sway = 2.5f * (float) Math.sin(t * 5 + h * 0.1f);
+					for (int k = 0; k < 2; k++) {
+						if (Random.Float() > fade) continue;
+						float a = t * 13 + h * 0.3f + k * 3.1416f;
+						float x = (float) Math.cos(a), y = (float) Math.sin(a);
+						boolean front = y > 0;
+						Puff.at(c.x + sway + x * r, c.y + 4 - h + y * r * 0.3f, -y * r * 5, 0,
+								front ? cols[Random.Int(2)] : cols[2 + Random.Int(2)],
+								front ? 0.6f : 0.35f, 0.5f + h / 45f, 0.9f + h / 30f, 0.12f);
 					}
 				}
-				//volume: nuvens claras girando no funil e poeira levantando na base
-				if (Random.Int(3) == 0 && Random.Float() < fade) {
-					float h = Random.Float(top), r = 2f + h * 0.42f, a = t * 15 + Random.Float(6.283f);
+				//poeira levantando na base e se espalhando pela área
+				if (Random.Int(4) == 0) {
+					float area = radius * DungeonTilemap.SIZE * Random.Float(0.2f, 0.8f), a = t * 6 + Random.Float(6.283f);
 					float x = (float) Math.cos(a), y = (float) Math.sin(a);
-					Puff.at(c.x + x * r, c.y + 4 - h + y * r * 0.28f, -y * r * 6, -8, cols[Random.Int(3)],
-							0.45f, 0.5f + h / 40f, 1.2f + h / 25f, 0.35f);
-				}
-				if (Random.Int(8) == 0) {
-					float a = Random.Float(6.283f);
-					Puff.at(c.x + (float) Math.cos(a) * 5, c.y + 5, (float) Math.cos(a) * 20, -6, cols[4], 0.35f, 0.5f, 1.4f, 0.5f);
-				}
-				//fiapos soltos que escapam do topo
-				if (Random.Int(2) == 0) {
-					float a = Random.Float(6.283f), r = 2f + top * 0.42f;
-					Fx.dot(c.x + (float) Math.cos(a) * r, c.y + 4 - top, (float) Math.cos(a) * 30, -10, cols[Random.Int(3)], 1f, 0.3f);
-				}
-				//poeira girando no chão, na área toda
-				float area = radius * DungeonTilemap.SIZE;
-				for (int i = 0; i < 3; i++) {
-					float a = t * 6 + Random.Float(6.283f), r = Random.Float(0.3f, 1f) * area;
-					float x = (float) Math.cos(a), y = (float) Math.sin(a);
-					Fx.floorDot(c.x + x * r, c.y + y * r * 0.75f, cols[4], Random.Float(1, 1.8f), 0.25f);
-					Fx.dot(c.x + x * r, c.y + y * r * 0.75f, -y * 40, x * 30, cols[Random.Int(3)], 1f, 0.2f);
+					Puff.at(c.x + x * area, c.y + 5 + y * area * 0.6f, -y * 25, x * 15 - 4, cols[4], 0.3f, 0.5f, 1.4f, 0.5f);
 				}
 			}
 
@@ -523,8 +504,45 @@ public class WindWand extends Staves.Base {
 		});
 	}
 
-	/** projétil do especial: a mesma rajada, mais grossa */
-	public static void bolt(Group parent, Char from, int cell, int cost, Callback done) {
-		gust(parent, from.sprite.center(), DungeonTilemap.raisedTileCenterToWorld(cell), cost, done);
+	/**
+	 * projétil do especial (ideia do James): a nuvem sai girando como um tornado deitado,
+	 * com a ponta fina presa na varinha e a parte larga na frente; no alvo ela se levanta no tornado
+	 */
+	public static void bolt(Group parent, Char from, int cell, final int cost, final Callback done) {
+		PointF center = from.sprite.center();
+		final PointF to = DungeonTilemap.raisedTileCenterToWorld(cell);
+		float dx0 = to.x - center.x, dy0 = to.y - center.y;
+		float l0 = Math.max(1f, (float) Math.sqrt(dx0 * dx0 + dy0 * dy0));
+		final PointF tip = new PointF(center.x + dx0 / l0 * 6, center.y + dy0 / l0 * 6 - 2);
+		final float dx = to.x - tip.x, dy = to.y - tip.y;
+		final float len = Math.max(1f, (float) Math.sqrt(dx * dx + dy * dy));
+		final float ux = dx / len, uy = dy / len, px = -uy, py = ux;
+		final float time = Math.max(0.4f, len / 80f);
+		final float wide = 5f + 1.5f * cost;
+		parent.add(new Tweener(parent, time) {
+			@Override
+			protected void updateValues(float p) {
+				float clock = p * time, head = p * len;
+				for (float d = 0; d <= head; d += 3.5f) {
+					float k = head < 1 ? 1 : d / head;
+					float r = 0.5f + k * k * wide;
+					for (int s = 0; s < 2; s++) {
+						float a = d * 0.35f - clock * 14 + s * 3.1416f;
+						float off = r * (float) Math.cos(a);
+						boolean front = Math.sin(a) > 0;
+						Puff.at(tip.x + ux * d + px * off, tip.y + uy * d + py * off - r * 0.25f * (float) Math.sin(a), 0, 0,
+								front ? AIR[Random.Int(2)] : AIR[2 + Random.Int(2)], front ? 0.55f : 0.3f,
+								0.4f + k * 0.6f, 0.7f + k * 0.9f, 0.1f);
+					}
+				}
+			}
+
+			@Override
+			protected void onComplete() {
+				super.onComplete();
+				if (done != null) done.call();
+				killAndErase();
+			}
+		});
 	}
 }
