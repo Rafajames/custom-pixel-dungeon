@@ -359,6 +359,9 @@ public class BossFloor extends Level {
 		viewDistance = 8;
 		cracks.clear();
 		burrows.clear();
+		//enfeites de chão/parede do mapa anterior (gelo, entulho) não valem na arena nova
+		if (customTiles != null) customTiles.clear();
+		if (customWalls != null) customWalls.clear();
 		Painter.fill(this, 0, 0, SIZE, SIZE, Terrain.WALL);
 		String[] rows = Maps.ARENA.get(kind);
 		ArrayList<Spawn> spawns = new ArrayList<>();

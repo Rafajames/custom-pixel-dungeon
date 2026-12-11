@@ -113,6 +113,7 @@ public class AutoTest {
 			Camera.main.zoom(Math.min(Game.width / w, Game.height / h));
 			Camera.main.snapTo(w / 2, h / 2);
 		}
+		if (shotFrames == 38) for (Gizmo g : Game.scene().snapshot()) if (g instanceof Window) ((Window) g).hide();
 		if (shotFrames < 40) return;
 		shot("arena_" + k);
 		log("OK foto arena " + k);
