@@ -298,6 +298,50 @@ public class WindWand extends Staves.Base {
 
 	// ------------------------------------------------------------------ visual
 
+	/**
+	 * Nuvenzinha de ar: a mesma textura macia dos gases do Shattered (steam), clareada,
+	 * girando devagar, crescendo e sumindo.
+	 */
+	public static class Puff extends com.watabou.noosa.Image {
+		private float life, left, peak, s0, s1;
+
+		public Puff() {
+			super(com.qsr.customspd.assets.Asset.getAssetFilePath(GeneralAsset.STEAM));
+			origin.set(width / 2f, height / 2f);
+		}
+
+		public static Puff at(float x, float y, float vx, float vy, int color, float peak, float s0, float s1, float life) {
+			Puff p = new Puff();
+			p.x = x - p.origin.x;
+			p.y = y - p.origin.y;
+			p.speed.set(vx, vy);
+			p.hardlight(color);
+			p.peak = peak;
+			p.s0 = s0;
+			p.s1 = s1;
+			p.life = p.left = life;
+			p.angle = Random.Float(360);
+			p.angularSpeed = Random.Float(-240, 240);
+			p.scale.set(s0);
+			p.am = 0;
+			GameScene.effect(p);
+			return p;
+		}
+
+		@Override
+		public void update() {
+			super.update();
+			left -= com.watabou.noosa.Game.elapsed;
+			if (left <= 0) {
+				killAndErase();
+				return;
+			}
+			float p = 1 - left / life;
+			am = peak * (float) Math.sqrt(p < 0.25f ? p * 4 : (1 - p) / 0.75f);
+			scale.set(s0 + (s1 - s0) * p);
+		}
+	}
+
 	/** verde-menta escuro escolhido pelo James para os riscos de vento */
 	public static final int STREAK = 0x8FD9C4;
 
@@ -336,7 +380,7 @@ public class WindWand extends Staves.Base {
 		}
 	}
 
-	/** rajada: riscos ondulados verde-menta correndo dos lados do caminho, poucos e rápidos */
+	/** rajada: esfumaçado claro no meio e riscos ondulados verde-menta correndo dos lados (escolha do James) */
 	public static void gust(Group parent, final PointF from, final PointF to, final int power, final Callback done) {
 		final float dx = to.x - from.x, dy = to.y - from.y;
 		final float len = Math.max(1f, (float) Math.sqrt(dx * dx + dy * dy));
@@ -350,6 +394,12 @@ public class WindWand extends Staves.Base {
 			protected void updateValues(float p) {
 				float d0 = last * len, d1 = p * len;
 				last = p;
+				//meio esfumaçado: fumacinhas claras e fracas que ficam para trás e se desfazem
+				for (float d = (float) Math.ceil(d0 / 6f) * 6f; d <= d1; d += 6f) {
+					float s = Random.Float(-1.5f, 1.5f);
+					Puff.at(from.x + ux * d + px * s, from.y + uy * d + py * s, ux * 15 + px * s * 4, uy * 15 + py * s * 4,
+							AIR[Random.Int(3)], 0.45f, 0.5f, 1.3f + 0.15f * power, 0.4f);
+				}
 				//um risco a cada ~9 pixels, alternando os lados (e o do meio, mais forte, na ponta)
 				for (float d = (float) Math.ceil(d0 / 9f) * 9f; d <= d1; d += 9f) {
 					side = -side;
