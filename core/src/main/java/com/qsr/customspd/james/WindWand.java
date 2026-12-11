@@ -245,7 +245,6 @@ public class WindWand extends Staves.Base {
 		final int kind = burning ? 1 : wet ? 2 : 0;
 
 		twister(center, StaffSpecial.radius(lvl), kind, cost);
-		Fx.ring(center, burning ? 0xFFAA33 : wet ? 0x88CCFF : MINT, StaffSpecial.radius(lvl));
 		Sample.INSTANCE.play(Assets.Sounds.GAS, 1f, 0.7f);
 		Sample.INSTANCE.play(Assets.Sounds.MISS, 1f, 0.6f);
 		Camera.main.shake(2f, 0.4f);
@@ -378,7 +377,7 @@ public class WindWand extends Staves.Base {
 	/** tornado: funil girando que sobe do chão, mais largo em cima, com poeira girando no piso */
 	public static void twister(int cell, final int radius, final int kind, final int cost) {
 		final PointF c = DungeonTilemap.tileCenterToWorld(cell);
-		final float life = 0.9f + 0.15f * cost;
+		final float life = 1.1f + 0.15f * cost;
 		final int[] cols = TWISTER[kind];
 		final Group parent = Dungeon.hero.sprite.parent;
 		parent.add(new Tweener(parent, life) {
@@ -390,17 +389,27 @@ public class WindWand extends Staves.Base {
 				float dt = t - last;
 				last = t;
 				if (dt <= 0) return;
-				float grow = Math.min(1f, t / 0.25f), fade = t > life - 0.2f ? (life - t) / 0.2f : 1f;
-				int n = Math.round(14 * grow * fade) + 2;
-				float top = (22 + 4 * cost) * grow;
-				for (int i = 0; i < n; i++) {
-					float h = Random.Float(top);
-					float r = (2.5f + h * 0.38f) * (0.8f + 0.2f * grow);
-					float a = t * 16 + h * 0.4f + Random.Float(6.283f);
-					float x = (float) Math.cos(a), y = (float) Math.sin(a);
-					int col = h > top * 0.75f ? cols[Random.Int(2)] : cols[Random.Int(cols.length)];
-					Fx.dot(c.x + x * r, c.y + 3 - h + y * r * 0.3f, -y * r * 9, x * r * 2.7f - 6,
-							col, Random.Float(1, 2) + (kind == 1 ? 0.6f : 0), 0.16f);
+				float grow = Math.min(1f, t / 0.2f), fade = t > life - 0.25f ? (life - t) / 0.25f : 1f;
+				float top = (26 + 4 * cost) * grow;
+				//funil: anéis empilhados girando, mais largos em cima; a frente de cada anel é mais clara
+				for (float h = 0; h <= top; h += 2.5f) {
+					float r = (2f + h * 0.42f) * (0.85f + 0.15f * grow);
+					float sway = 1.5f * (float) Math.sin(t * 7 + h * 0.15f);
+					int pts = 3 + (int) (r / 3);
+					for (int i = 0; i < pts; i++) {
+						if (Random.Float() > fade) continue;
+						float a = t * 15 - h * 0.12f + i * 6.283f / pts + Random.Float(0.3f);
+						float x = (float) Math.cos(a), y = (float) Math.sin(a);
+						boolean front = y > 0;
+						int col = front ? cols[Random.Int(2)] : cols[2 + Random.Int(2)];
+						Fx.dot(c.x + sway + x * r, c.y + 4 - h + y * r * 0.28f, -y * r * 12, 0,
+								col, front ? 1.4f + (kind == 1 ? 0.5f : 0) : 1f, 0.07f);
+					}
+				}
+				//fiapos soltos que escapam do topo
+				if (Random.Int(2) == 0) {
+					float a = Random.Float(6.283f), r = 2f + top * 0.42f;
+					Fx.dot(c.x + (float) Math.cos(a) * r, c.y + 4 - top, (float) Math.cos(a) * 30, -10, cols[Random.Int(3)], 1f, 0.3f);
 				}
 				//poeira girando no chão, na área toda
 				float area = radius * DungeonTilemap.SIZE;

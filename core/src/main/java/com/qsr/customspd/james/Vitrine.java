@@ -37,7 +37,7 @@ public class Vitrine {
 	public static final boolean ON = System.getenv("JAMES_VITRINE") != null && !System.getenv("JAMES_VITRINE").isEmpty();
 
 	private static final String[] SCENES = {"rajada", "gas", "fogo", "tornado", "tornado_fogo"};
-	private static final int W = 9, H = 5, ZOOM = 3, TRIGGER = 12, LENGTH = TRIGGER + 80;
+	private static final int W = 9, H = 5, ZOOM = 3, EXTRA = 2, TRIGGER = 20, SEED = 8, LENGTH = TRIGGER + 80;
 
 	private static int scene = -1, frame = 0, x0 = -1, y0, wait = 0;
 	private static Wand loose;
@@ -79,6 +79,9 @@ public class Vitrine {
 
 		int row = y0 + 2, left = x0;
 		if (frame == 0) setup(scene, l, hero, row, left);
+		//o ator dos gases pode estar no meio de um turno: limpa de novo e só depois põe o gás e o fogo da cena
+		if (frame < SEED) for (Blob b : l.blobs.values()) b.fullyClear();
+		if (frame == SEED) seed(scene, row, left);
 
 		if (frame == TRIGGER) {
 			if (!hero.ready) {
@@ -139,7 +142,6 @@ public class Vitrine {
 			m.destroy();
 			if (m.sprite != null) m.sprite.killAndErase();
 		}
-		for (Blob b : l.blobs.values()) b.fullyClear();
 		for (int dy = 0; dy < H; dy++) {
 			for (int dx = 0; dx < W; dx++) {
 				int c = cell(x0 + dx, y0 + dy);
@@ -160,20 +162,14 @@ public class Vitrine {
 				rat(cell(left + 6, row));
 				break;
 			case "gas":
-				for (int dx = 2; dx <= 3; dx++) for (int dy = -1; dy <= 1; dy++)
-					GameScene.add(Blob.seed(cell(left + dx, row + dy), 60, ToxicGas.class));
 				rat(cell(left + 6, row));
 				break;
 			case "fogo":
 				for (int dx = 2; dx <= 8; dx++) for (int dy = -1; dy <= 1; dy++) grass(cell(left + dx, row + dy));
-				GameScene.add(Blob.seed(cell(left + 2, row), 4, Fire.class));
-				GameScene.add(Blob.seed(cell(left + 3, row), 4, Fire.class));
 				rat(cell(left + 7, row));
 				break;
 			case "tornado_fogo":
 				for (int dx = 3; dx <= 7; dx++) for (int dy = -2; dy <= 2; dy++) grass(cell(left + dx, row + dy));
-				GameScene.add(Blob.seed(cell(left + 4, row + 1), 4, Fire.class));
-				GameScene.add(Blob.seed(cell(left + 6, row - 1), 4, Fire.class));
 				//segue igual ao tornado
 			case "tornado":
 				rat(cell(left + 5, row));
@@ -185,6 +181,23 @@ public class Vitrine {
 		Dungeon.observe();
 		Arrays.fill(l.visited, true);
 		GameScene.updateFog();
+	}
+
+	private static void seed(int s, int row, int left) {
+		switch (SCENES[s]) {
+			case "gas":
+				for (int dx = 2; dx <= 3; dx++) for (int dy = -1; dy <= 1; dy++)
+					GameScene.add(Blob.seed(cell(left + dx, row + dy), 60, ToxicGas.class));
+				break;
+			case "fogo":
+				GameScene.add(Blob.seed(cell(left + 2, row), 4, Fire.class));
+				GameScene.add(Blob.seed(cell(left + 3, row), 4, Fire.class));
+				break;
+			case "tornado_fogo":
+				GameScene.add(Blob.seed(cell(left + 4, row + 1), 4, Fire.class));
+				GameScene.add(Blob.seed(cell(left + 6, row - 1), 4, Fire.class));
+				break;
+		}
 	}
 
 	private static void grass(int c) {
@@ -218,14 +231,14 @@ public class Vitrine {
 	}
 
 	private static void camera() {
-		float cx = (x0 + W / 2f) * DungeonTilemap.SIZE, cy = (y0 + H / 2f - 0.5f) * DungeonTilemap.SIZE;
+		float cx = (x0 + (W + EXTRA) / 2f) * DungeonTilemap.SIZE, cy = (y0 + H / 2f - 0.5f) * DungeonTilemap.SIZE;
 		Camera.main.zoom(ZOOM);
 		Camera.main.snapTo(cx, cy);
 	}
 
 	private static void capture(String dir, String name) {
 		float wx = (x0 - 1) * DungeonTilemap.SIZE, wy = (y0 - 2) * DungeonTilemap.SIZE;
-		int ww = (W + 2) * DungeonTilemap.SIZE * ZOOM, hh = (H + 3) * DungeonTilemap.SIZE * ZOOM;
+		int ww = (W + 2 + EXTRA) * DungeonTilemap.SIZE * ZOOM, hh = (H + 3) * DungeonTilemap.SIZE * ZOOM;
 		Point p = Camera.main.cameraToScreen(wx, wy);
 		float k = Gdx.graphics.getBackBufferWidth() / (float) Game.width;
 		int bw = Gdx.graphics.getBackBufferWidth(), bh = Gdx.graphics.getBackBufferHeight();
