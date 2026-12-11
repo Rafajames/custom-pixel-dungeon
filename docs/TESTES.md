@@ -50,3 +50,15 @@ bash gradlew android:assembleDebug --no-daemon
 3. Duelista com arma venenosa/dilacerante/sinistra/de cristal → usar o Golpe Elemental (antes travava).
 4. Mago com um cajado novo imbuído no Cajado do Mago → usar a Explosão Elemental (antes travava).
 5. Na loja de mods, atualizar um mod com o modo avião ligado no meio → o mod antigo deve continuar instalado.
+
+## Correções da auditoria (11/12/2026)
+| Item | Resultado |
+|---|---|
+| Teste completo, 137 andares (run 48820170354) | Testado e aprovado: 143 andares OK, nenhuma falha de jogo |
+| Teste rápido com as checagens novas (run 48821149475, 2ª tentativa) | Testado e aprovado: 150 OK, nenhuma FALHA. A 1ª tentativa caiu antes de começar (`temp_tiles_sewers.png` não carregou, falha do computador do GitHub) |
+| Escadas depois de voltar no tempo: aldeia → andar 2 → aldeia | Testado e aprovado no teste automático. O bug relatado não se repetiu ali |
+| Portal guarda 4t como mais fundo que 4 e 4a | Testado e aprovado |
+| Chama azul salva e reaberta | Testado e aprovado |
+| Vapor, fogo derrete gelo, água congela e volta, raio na água, poça ácida, onda | Testado e aprovado (chamando as regras direto, sem animação da varinha) |
+| Gelo da varinha fora da casa do herói | Testado e aprovado (`WandOfFrost.selfTest` agora testa com o herói dentro da área) |
+| Escorregar e o aviso uma vez por trecho, descrição do gelo ao tocar | Não testado jogando |

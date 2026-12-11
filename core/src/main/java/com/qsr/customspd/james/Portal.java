@@ -41,8 +41,10 @@ public class Portal extends NPC {
 		if (Dungeon.hero == null || "Town".equals(Dungeon.levelName)) return;
 		if (!Floors.common(Dungeon.levelName)) return;
 		Ending.State s = Ending.state(Dungeon.hero);
-		if (Dungeon.depth > s.deepestDepth || s.deepestName == null) {
-			s.deepestDepth = Dungeon.depth;
+		//vários andares têm a mesma profundidade (4, 4a ... 4t): compara a posição no caminho
+		int n = Floors.number(Dungeon.levelName);
+		if (n > s.deepestDepth || s.deepestName == null) {
+			s.deepestDepth = n;
 			s.deepestName = Dungeon.levelName;
 		}
 	}
@@ -50,22 +52,11 @@ public class Portal extends NPC {
 	public static void ensure(Level level, int heroPos) {
 		if (!"Town".equals(Dungeon.levelName)) return;
 		for (Mob mob : level.mobs) if (mob instanceof Portal) return;
-		int w = level.width();
-		int start = level.getTransition(null).cell();
-		for (int r = 2; r < 10; r++) {
-			for (int dy = -r; dy <= r; dy++) {
-				for (int dx = -r; dx <= r; dx++) {
-					if (Math.max(Math.abs(dx), Math.abs(dy)) != r) continue;
-					int cell = start + dx + dy * w;
-					if (cell < w || cell >= level.length() - w || cell == heroPos) continue;
-					if (!Priestess.open(level, cell)) continue;
-					Portal p = new Portal();
-					p.pos = cell;
-					level.mobs.add(p);
-					return;
-				}
-			}
-		}
+		int cell = Place.near(level, level.getTransition(null).cell(), 2, 9, c -> Place.roomy(level, c, heroPos));
+		if (cell < 0) return;
+		Portal p = new Portal();
+		p.pos = cell;
+		level.mobs.add(p);
 	}
 
 	@Override

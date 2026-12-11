@@ -89,7 +89,8 @@ public class WandOfFrost extends DamageWand {
 				if (x < 0 || y < 0 || x >= w || y >= Dungeon.level.height()) continue;
 				int d2 = (x - cx)*(x - cx) + (y - cy)*(y - cy);
 				int cell = x + y * w;
-				if (cell == center || d2 > r2 || Dungeon.level.solid[cell]) continue;
+				//a casa do herói fica sem gelo: senão ele escorrega e acaba congelado pela própria varinha
+				if (cell == center || cell == curUser.pos || d2 > r2 || Dungeon.level.solid[cell]) continue;
 				//paredes bloqueiam o gelo
 				Ballistica path = new Ballistica(center, cell, Ballistica.STOP_TARGET | Ballistica.STOP_SOLID);
 				if (path.collisionPos != cell) continue;
@@ -170,7 +171,8 @@ public class WandOfFrost extends DamageWand {
 
 	/** teste automático: um alvo ao lado do herói tem que ficar congelado */
 	public static boolean selfTest(com.qsr.customspd.actors.hero.Hero hero){
-		for (int n : com.watabou.utils.PathFinder.NEIGHBOURS8) {
+		//casa reta ao lado: o herói fica dentro da área do gelo
+		for (int n : com.watabou.utils.PathFinder.NEIGHBOURS4) {
 			int cell = hero.pos + n;
 			if (Dungeon.level.solid[cell] || !Dungeon.level.passable[cell] || Actor.findChar(cell) != null) continue;
 			com.qsr.customspd.actors.mobs.Rat rat = new com.qsr.customspd.actors.mobs.Rat();
@@ -185,6 +187,7 @@ public class WandOfFrost extends DamageWand {
 			if (areaFor(0) != 1 || areaFor(3) != 4 || areaFor(7) != 5) bad += " area";
 			if (Blob.volumeAt(cell, Freezing.class) <= 0) bad += " semGeloNoChao";
 			if (Blob.volumeAt(cell, Fire.class) != 0) bad += " fogoFicou";
+			if (Blob.volumeAt(hero.pos, Freezing.class) > 0) bad += " geloNoHeroi";
 			rat.damage(1, hero);
 			if (rat.buff(Frost.class) != null) bad += " naoQuebrou";
 			WandOfFireblast.thaw(cell);

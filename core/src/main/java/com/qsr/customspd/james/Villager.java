@@ -224,19 +224,11 @@ public abstract class Villager extends NPC {
 
 	/** põe o morador na casa livre mais perto do ponto pedido */
 	private static void put(Level level, Villager v, int x, int y, int heroPos) {
-		int w = level.width();
-		for (int r = 0; r < 5; r++) {
-			for (int dy = -r; dy <= r; dy++) {
-				for (int dx = -r; dx <= r; dx++) {
-					int cell = x + dx + (y + dy) * w;
-					if (cell < 0 || cell >= level.length() || cell == heroPos || !level.passable[cell]
-							|| level.findMob(cell) != null || level.heaps.get(cell) != null) continue;
-					v.pos = v.home = cell;
-					level.mobs.add(v);
-					return;
-				}
-			}
-		}
+		int cell = Place.near(level, x + y * level.width(), 0, 4, c -> c != heroPos && level.passable[c]
+				&& level.findMob(c) == null && level.heaps.get(c) == null);
+		if (cell < 0) return;
+		v.pos = v.home = cell;
+		level.mobs.add(v);
 	}
 
 	public static class Smith extends Villager {

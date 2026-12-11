@@ -66,6 +66,7 @@ public class Burning extends Buff implements Hero.Doom {
 	
 	private static final String LEFT	= "left";
 	private static final String BURN	= "burnIncrement";
+	private static final String BLUE	= "blue";
 
 	{
 		type = buffType.NEGATIVE;
@@ -77,6 +78,7 @@ public class Burning extends Buff implements Hero.Doom {
 		super.storeInBundle( bundle );
 		bundle.put( LEFT, left );
 		bundle.put( BURN, burnIncrement );
+		bundle.put( BLUE, blue );
 	}
 	
 	@Override
@@ -84,6 +86,7 @@ public class Burning extends Buff implements Hero.Doom {
 		super.restoreFromBundle(bundle);
 		left = bundle.getFloat( LEFT );
 		burnIncrement = bundle.getInt( BURN );
+		blue = bundle.getBoolean( BLUE );
 	}
 
 	@Override
@@ -186,6 +189,8 @@ public class Burning extends Buff implements Hero.Doom {
 	}
 	
 	public void reignite( Char ch, float duration ) {
+		//a cor segue o fogo de onde a criatura está; Elements.ignite acerta depois quando vem da varinha
+		blue = com.qsr.customspd.james.Elements.isBlue(ch.pos);
 		if (ch.isImmune(Burning.class)){
 			//TODO this only works for the hero, not others who can have brimstone+arcana effect
 			// e.g. prismatic image, shadow clone

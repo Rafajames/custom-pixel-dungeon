@@ -1,5 +1,23 @@
 # Changelog
 
+## 11/12/2026 — Correções da auditoria
+
+Relatório completo: https://claude.ai/artifact/8SRhTKNYjpMMRhD7AU5N8B
+
+- **F1 Portal Arcano**: agora guarda o andar mais fundo pelo número do andar. Antes usava a profundidade, que é igual
+  em 22 andares seguidos (4, 4a … 4t), e levava ao andar 5 quem já tinha chegado ao 25.
+- **F2 Varinha de Gelo**: a casa do herói fica sem gelo. Antes, atirando num inimigo colado, o herói escorregava e acabava
+  congelado pela própria varinha (o especial do cajado já fazia certo).
+- **F3 Chama azul**: continua azul depois de salvar e reabrir; a cor segue o fogo de onde a criatura está.
+- **F4 Escorregar no gelo**: ninguém escorrega para dentro do fogo; monstros grandes só onde cabem.
+- **F5 Mini-chefe de andar**: código desligado desde as arenas foi apagado (a marca de chefe fica para saves antigos).
+- **Gelo** mostra nome e descrição ao tocar na casa. O aviso "Você escorregou no gelo!" aparece uma vez por trecho.
+- **Código menor**: caminho dos andares num só lugar (`Floors`, com cache), base única para nuvens e marcas que contam turnos
+  (`CountdownBlob`), procura de casa livre na aldeia (`Place`), lista de poderes derivada da tabela de tiers.
+- **Mais leve**: a luz do fogo olha só a área do fogo; a busca do gelo usa um mapa casa → placa.
+- **Teste automático**: escadas de verdade depois de voltar no tempo (aldeia → andar 2 → aldeia), portal, chama azul salva,
+  vapor, fogo derrete gelo, água congela e volta, raio na água, poça ácida, onda, e o gelo não cai no herói.
+
 ## 11/12/2026 — Salas dos chefes refeitas
 
 - As 17 arenas dos chefes novos deixaram de ser todas 15x11 iguais: cada uma tem tamanho e formato próprios

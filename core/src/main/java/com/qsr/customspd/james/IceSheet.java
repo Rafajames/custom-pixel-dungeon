@@ -53,6 +53,17 @@ public class IceSheet extends CustomTilemap {
 	}
 
 	@Override
+	public String name(int tileX, int tileY) {
+		return wasWater ? "Água congelada" : "Gelo";
+	}
+
+	@Override
+	public String desc(int tileX, int tileY) {
+		return "Gelo escorregadio. Quem pisa pode escorregar para uma casa ao lado. Derrete com o tempo ou com fogo"
+				+ (wasWater ? ", e a água volta." : ".");
+	}
+
+	@Override
 	public void storeInBundle(Bundle bundle) {
 		super.storeInBundle(bundle);
 		bundle.put("alt", alt);
@@ -66,12 +77,26 @@ public class IceSheet extends CustomTilemap {
 		wasWater = bundle.getBoolean("water");
 	}
 
-	public static IceSheet at(int cell) {
-		int w = Dungeon.level.width();
-		for (CustomTilemap c : Dungeon.level.customTiles) {
-			if (c instanceof IceSheet && c.tileX == cell % w && c.tileY == cell / w) return (IceSheet) c;
+	//casa -> placa de gelo do andar atual, para não varrer a lista toda a cada consulta
+	private static Level indexed = null;
+	private static java.util.HashMap<Integer, IceSheet> index = new java.util.HashMap<>();
+
+	private static java.util.HashMap<Integer, IceSheet> index() {
+		Level l = Dungeon.level;
+		if (l != indexed) {
+			index = new java.util.HashMap<>();
+			if (l != null) {
+				for (CustomTilemap c : l.customTiles) {
+					if (c instanceof IceSheet) index.put(c.tileX + c.tileY * l.width(), (IceSheet) c);
+				}
+			}
+			indexed = l;
 		}
-		return null;
+		return index;
+	}
+
+	public static IceSheet at(int cell) {
+		return index().get(cell);
 	}
 
 	public static boolean frozenWater(int cell) {
@@ -102,6 +127,7 @@ public class IceSheet extends CustomTilemap {
 			s.wasWater = water;
 			s.pos(cell);
 			l.customTiles.add(s);
+			index().put(cell, s);
 			if (water) {
 				Level.set(cell, Terrain.EMPTY);
 				GameScene.updateMap(cell);
@@ -124,6 +150,7 @@ public class IceSheet extends CustomTilemap {
 		IceSheet s = at(cell);
 		if (s == null) return;
 		l.customTiles.remove(s);
+		index().remove(cell);
 		if (s.vis != null && s.vis.alive) s.vis.killAndErase();
 		if (s.wasWater && l.map[cell] == Terrain.EMPTY) {
 			Level.set(cell, Terrain.WATER);
@@ -135,30 +162,17 @@ public class IceSheet extends CustomTilemap {
 		for (int n : PathFinder.NEIGHBOURS4) redraw(cell + n);
 	}
 
-	public static class Clock extends Blob {
+	public static class Clock extends CountdownBlob {
 		{
 			alwaysVisible = true;
 		}
 
 		@Override
-		protected void evolve() {
-			int w = Dungeon.level.width(), h = Dungeon.level.height();
-			for (int i = area.left - 1; i <= area.right; i++) {
-				for (int j = area.top - 1; j <= area.bottom; j++) {
-					if (i < 0 || j < 0 || i >= w || j >= h) continue;
-					int cell = i + j * w;
-					if (cur[cell] > 0) {
-						off[cell] = cur[cell] - 1;
-						volume += off[cell];
-						if (off[cell] == 0) {
-							cur[cell] = 0;
-							melt(cell);
-						}
-					} else {
-						off[cell] = 0;
-					}
-				}
-			}
+		protected int step(int cell, int value) {
+			if (value > 1) return value - 1;
+			cur[cell] = 0;
+			melt(cell);
+			return 0;
 		}
 	}
 

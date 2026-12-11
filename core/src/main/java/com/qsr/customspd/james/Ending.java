@@ -43,7 +43,7 @@ public class Ending {
 		public int floorBosses = 0;
 		/** missões da aldeia aceitas e concluídas */
 		public int questsTaken = 0, questsDone = 0;
-		/** andar mais fundo já alcançado, para o portal da aldeia */
+		/** andar mais fundo já alcançado, para o portal da aldeia (número do andar no caminho; saves antigos guardavam a profundidade, que é menor e se corrige sozinha) */
 		public int deepestDepth = 0;
 		public String deepestName = null;
 
@@ -105,7 +105,6 @@ public class Ending {
 	/** linhas do tempo 2 e 3: inimigos batem e aguentam 15% ou 30% mais */
 	public static int scale(Char target, Object src, int dmg) {
 		if (Dungeon.hero == null || dmg <= 0) return dmg;
-		if (target == Dungeon.hero && src instanceof Mob && ((Mob) src).buff(MiniBoss.class) != null) dmg = Math.round(dmg * 1.4f);
 		if (src == Dungeon.hero && target.alignment == Char.Alignment.ENEMY) {
 			dmg = Math.round(dmg * (1f + 0.05f * legend(Dungeon.hero, com.qsr.customspd.actors.hero.Talent.LG_FORCE)));
 		}

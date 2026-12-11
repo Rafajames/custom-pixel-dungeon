@@ -1,17 +1,18 @@
 package com.qsr.customspd.james;
 
 import com.qsr.customspd.Dungeon;
-import com.qsr.customspd.actors.Actor;
 import com.qsr.customspd.actors.buffs.Buff;
 import com.qsr.customspd.actors.mobs.Mob;
 import com.qsr.customspd.items.Generator;
 import com.qsr.customspd.items.Item;
-import com.qsr.customspd.levels.Level;
 import com.qsr.customspd.ui.BuffIndicator;
 import com.qsr.customspd.utils.GLog;
 import com.watabou.utils.Random;
 
-/** Chefe a cada 5 andares: trava a descida e deixa um item raro. O do fim da região é o chefe original, mais forte. */
+/**
+ * Marca de chefe e o prêmio dos chefes (arenas, missões e chefes de região).
+ * O chefe reforçado nos andares comuns foi desligado quando vieram as arenas; a marca fica para saves antigos.
+ */
 public class MiniBoss extends Buff {
 
 	{ revivePersists = true; }
@@ -19,7 +20,7 @@ public class MiniBoss extends Buff {
 	@Override public kotlin.Pair<com.qsr.customspd.assets.Asset, com.qsr.customspd.assets.Asset> icon() { return BuffIndicator.CORRUPT; }
 	@Override public String toString() { return "Chefe"; }
 	@Override public String name() { return "Chefe"; }
-	@Override public String desc() { return "Muito mais resistente. A descida fica fechada até ele cair. Deixa um item raro."; }
+	@Override public String desc() { return "Muito mais resistente. Deixa um item raro."; }
 
 	@Override
 	public void fx(boolean on) {
@@ -54,44 +55,6 @@ public class MiniBoss extends Buff {
 		announced = b.getBoolean("announced");
 	}
 
-	/** andares 5, 10, 15... (os dos chefes de região ficam de fora) */
-	static boolean bossFloor(String name) {
-		int n = Floors.number(name);
-		return n > 0 && n % 5 == 0 && Floors.common(name);
-	}
-
-	/** vida máxima por região, sempre abaixo do chefe que fecha a região (100, 200, 300, 300, 1000) */
-	private static final int[] CAP = {80, 160, 240, 260, 500};
-
-	public static void ensure(Level level, int heroPos) {
-		if (!enabled || !bossFloor(Dungeon.levelName)) return;
-		int bit = 1 << (Floors.number(Dungeon.levelName) / 5);
-		Ending.State state = Ending.state(Dungeon.hero);
-		if ((state.floorBosses & bit) != 0) return;
-		Mob m = level.createMob();
-		for (int tries = 0; tries < 500; tries++) {
-			int cell = level.randomRespawnCell(m);
-			if (cell < 0 || level.distance(cell, heroPos) < 8 || level.findMob(cell) != null) continue;
-			m.pos = cell;
-			int region = Math.max(0, Math.min(4, (Dungeon.depth - 1) / 5));
-			m.HP = m.HT = Math.max(CAP[region] / 2, Math.min(CAP[region], m.HT * 6));
-			level.mobs.add(m);
-			Buff.affect(m, MiniBoss.class);
-			state.floorBosses |= bit;
-			GLog.n("Andar de chefe! A descida só abre quando você derrotá-lo.");
-			return;
-		}
-	}
-
-	/** ainda há um chefe vivo neste andar (um chefe dominado não conta) */
-	public static boolean blocksExit() {
-		for (Mob m : Dungeon.level.mobs) {
-			if (m.isAlive() && m.alignment == com.qsr.customspd.actors.Char.Alignment.ENEMY
-					&& m.buff(MiniBoss.class) != null) return true;
-		}
-		return false;
-	}
-
 	public static void loot(Mob mob) {
 		bossLoot(mob.pos, 2, 5);
 	}
@@ -117,6 +80,4 @@ public class MiniBoss extends Buff {
 		}
 	}
 
-	/** o andar comum não ganha mais o chefe reforçado: agora há arenas */
-	public static boolean enabled = false;
 }

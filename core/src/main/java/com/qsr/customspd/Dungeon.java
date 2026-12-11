@@ -176,58 +176,30 @@ public class Dungeon {
 	}
 
 	public static String floorLabel(String target){
-		String name = layout.getStart();
-		for (int n = 1; n <= layout.getDungeon().size(); n++){
-			if (name.equals(target)) return String.valueOf(n);
-			if (layout.getDungeon().get(name).getExits().isEmpty()) break;
-			String next = layout.getDungeon().get(name).getExits().get(0);
-			if (next.equals(name)) break;
-			name = next;
-		}
+		int n = com.qsr.customspd.james.Floors.number(target);
+		if (n > 0) return String.valueOf(n);
 		if (target != null && target.startsWith("missao")) return "Missão";
 		return target;
 	}
 
 	/** Andar mais fundo já visitado, na mesma contagem mostrada na tela (depth é só a região). */
 	public static int deepestNumber(){
-		int best = number(levelName);
-		if (visited != null) for (String name : visited) best = Math.max(best, number(name));
+		int best = com.qsr.customspd.james.Floors.number(levelName);
+		if (visited != null) for (String name : visited) best = Math.max(best, com.qsr.customspd.james.Floors.number(name));
 		return best;
 	}
 
 	/** andares com caldeirão de alquimia: um a cada 5 (a cidade é o andar 1) */
 	public static boolean labFloor(String name){
-		int n = number(name) - 1;
+		int n = com.qsr.customspd.james.Floors.number(name) - 1;
 		if (n <= 0) n = depth; //fora do caminho principal
 		return n % 5 == seed % 3 + 2;
-	}
-
-	private static int number(String name){
-		if (layout == null || name == null) return 0;
-		try {
-			return Integer.parseInt(floorLabel(name));
-		} catch (NumberFormatException e) {
-			return 0; //fora do caminho principal
-		}
 	}
 
 	/** Quanto o herói já avançou dentro da região atual: 0 no primeiro andar, perto de 1 antes do chefe. */
 	public static float regionProgress(){
 		if (layout == null || levelName == null || bossLevel()) return 0;
-		String name = layout.getStart();
-		int region = (depth - 1) / 5, count = 0, here = -1;
-		for (int n = 0; n < layout.getDungeon().size(); n++){
-			int d = layout.getDungeon().get(name).getDepth();
-			if ((d - 1) / 5 == region && d % 5 != 0) {
-				if (name.equals(levelName)) here = count;
-				count++;
-			}
-			if (layout.getDungeon().get(name).getExits().isEmpty()) break;
-			String next = layout.getDungeon().get(name).getExits().get(0);
-			if (next.equals(name)) break;
-			name = next;
-		}
-		return here <= 0 || count < 2 || region > 4 ? 0 : here / (float)(count - 1);
+		return com.qsr.customspd.james.Floors.regionProgress(levelName);
 	}
 
 	public static int depth;
@@ -486,7 +458,6 @@ public class Dungeon {
 		com.qsr.customspd.james.Villager.ensure(level, pos);
 		com.qsr.customspd.james.Merchant.ensure(level, pos);
 		com.qsr.customspd.james.Merchant.shopStock(level);
-		com.qsr.customspd.james.MiniBoss.ensure(level, pos);
 		com.qsr.customspd.james.Hazards.ensure(level, pos);
 		com.qsr.customspd.james.Portal.remember();
 		com.qsr.customspd.james.Portal.ensure(level, pos);
