@@ -11,6 +11,10 @@ on:
         description: "Teste rápido (poucos andares)"
         required: false
         default: ""
+      fichas:
+        description: "Prévia de itens (nomes das classes, separados por vírgula)"
+        required: false
+        default: ""
 permissions:
   contents: write
   pull-requests: write
@@ -27,7 +31,9 @@ jobs:
           fetch-depth: 0
       - name: Itens mudados neste branch (para a prévia)
         run: |
-          if [ "${{ github.ref_name }}" != main ]; then
+          if [ -n "${{ github.event.inputs.fichas }}" ]; then
+            echo "JAMES_FICHAS=${{ github.event.inputs.fichas }}" >> "$GITHUB_ENV"
+          elif [ "${{ github.ref_name }}" != main ]; then
             base=$(git merge-base HEAD origin/main 2>/dev/null || true)
             if [ -n "$base" ]; then
               list=$(git diff --name-only "$base" HEAD -- '*.java' '*.png' | while read f; do case "$f" in *.java) basename "$f" .java;; *) echo "$f";; esac; done | paste -sd, -)
