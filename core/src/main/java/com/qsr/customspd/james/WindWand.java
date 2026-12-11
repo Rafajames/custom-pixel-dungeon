@@ -705,17 +705,23 @@ public class WindWand extends Staves.Base {
 	/** opção 1: uma lâmina de vento em meia-lua (fumaça clara com fio branco) voando devagar até o alvo */
 	private static void crescent(Group parent, Char from, int cell, final int cost, Callback done) {
 		final float[] a = aim(from, cell);
-		final float time = Math.max(0.4f, a[6] / 85f), r = 7 + cost;
+		final float time = Math.max(0.4f, a[6] / 85f), r = 11 + 1.5f * cost;
 		Travel t = new Travel(parent, time) {
 			@Override
 			protected void updateValues(float p) {
 				float hx = a[0] + a[4] * a[6] * p, hy = a[1] + a[5] * a[6] * p;
 				float base = (float) Math.atan2(a[5], a[4]);
-				for (int j = -5; j <= 5; j++) {
-					float ang = base + j * 0.22f, k = 1 - Math.abs(j) / 6f;
-					float x = hx + (float) Math.cos(ang) * r - a[4] * r, y = hy + (float) Math.sin(ang) * r - a[5] * r;
-					Fx.dot(x, y, 0, 0, k > 0.6f ? 0xFFFFFF : AIR[1], 1f + 1.2f * k, 0.05f);
-					if (Random.Int(3) == 0) Puff.at(x - a[4] * 3, y - a[5] * 3, -a[4] * 15, -a[5] * 15, AIR[1 + Random.Int(3)], 0.35f * k, 0.5f, 1.2f, 0.3f);
+				for (int j = -9; j <= 9; j++) {
+					float ang = base + j * 0.13f, k = 1 - Math.abs(j) / 10f;
+					for (int layer = 0; layer < 3; layer++) {
+						float rr = r - layer * 1.5f * k;
+						float x = hx + (float) Math.cos(ang) * rr - a[4] * r, y = hy + (float) Math.sin(ang) * rr - a[5] * r;
+						Fx.dot(x, y, 0, 0, layer == 0 ? 0xFFFFFF : AIR[layer], 1.2f + 1.3f * k, 0.05f);
+					}
+					if (Random.Int(2) == 0) {
+						float x = hx + (float) Math.cos(ang) * r - a[4] * (r + 3), y = hy + (float) Math.sin(ang) * r - a[5] * (r + 3);
+						Puff.at(x, y, -a[4] * 20, -a[5] * 20, AIR[1 + Random.Int(3)], 0.5f * k, 0.6f, 1.5f, 0.35f);
+					}
 				}
 			}
 		};
@@ -731,19 +737,20 @@ public class WindWand extends Staves.Base {
 	/** opção 3: uma bola de ar girando (visto de cima, como um ciclone pequeno) que rola até o alvo deixando rastro */
 	private static void airBall(Group parent, Char from, int cell, final int cost, Callback done) {
 		final float[] a = aim(from, cell);
-		final float time = Math.max(0.4f, a[6] / 75f), r = 5 + cost * 0.7f;
+		final float time = Math.max(0.4f, a[6] / 75f), r = 9 + cost;
 		Travel t = new Travel(parent, time) {
 			@Override
 			protected void updateValues(float p) {
 				float hx = a[0] + a[4] * a[6] * p, hy = a[1] + a[5] * a[6] * p, spin = p * time * 16;
 				for (int arm = 0; arm < 3; arm++) {
-					for (int j = 0; j < 6; j++) {
-						float ang = spin + arm * 2.094f + j * 0.45f, rr = 1 + j * r / 6f;
+					for (int j = 0; j < 12; j++) {
+						float ang = spin + arm * 2.094f + j * 0.3f, rr = 1 + j * r / 12f;
 						Fx.dot(hx + (float) Math.cos(ang) * rr, hy + (float) Math.sin(ang) * rr * 0.8f, 0, 0,
-								j < 2 ? 0xFFFFFF : AIR[1 + j % 3], j < 3 ? 1.6f : 1.1f, 0.05f);
+								j < 4 ? 0xFFFFFF : AIR[1 + j % 3], j < 6 ? 2f : 1.4f, 0.05f);
 					}
 				}
-				if (Random.Int(2) == 0) Puff.at(hx, hy, -a[4] * 10, -a[5] * 10, AIR[Random.Int(3)], 0.4f, 0.8f, 1.6f, 0.45f);
+				Puff.at(hx, hy, 0, 0, AIR[Random.Int(2)], 0.55f, 1.2f, 2.2f, 0.12f);
+				Puff.at(hx - a[4] * 4, hy - a[5] * 4, -a[4] * 12, -a[5] * 12, AIR[Random.Int(3)], 0.45f, 1f, 2f, 0.5f);
 			}
 		};
 		t.done = done;
@@ -762,13 +769,19 @@ public class WindWand extends Staves.Base {
 					float q = (clock - w * lag) / time;
 					if (q < 0 || q > 1) continue;
 					float hx = a[0] + a[4] * a[6] * q, hy = a[1] + a[5] * a[6] * q;
-					float half = 4 + 6 * q + cost;
-					for (float s = -half; s <= half; s += 2f) {
-						float bend = -(s * s) / (half * 3);
-						float x = hx - a[5] * s + a[4] * bend, y = hy + a[4] * s + a[5] * bend;
-						Fx.dot(x, y, 0, 0, Math.abs(s) < half * 0.5f ? 0xFFFFFF : AIR[1 + Random.Int(2)], 1.3f, 0.05f);
+					float half = 7 + 8 * q + cost;
+					for (float s = -half; s <= half; s += 1.5f) {
+						float bend = -(s * s) / (half * 2.5f);
+						for (int layer = 0; layer < 2; layer++) {
+							float x = hx - a[5] * s + a[4] * (bend - layer * 2), y = hy + a[4] * s + a[5] * (bend - layer * 2);
+							Fx.dot(x, y, 0, 0, layer == 0 && Math.abs(s) < half * 0.6f ? 0xFFFFFF : AIR[1 + Random.Int(3)], 1.8f - layer * 0.5f, 0.05f);
+						}
 					}
-					if (Random.Int(3) == 0) Puff.at(hx, hy, a[4] * 10, a[5] * 10, AIR[Random.Int(3)], 0.3f, 0.6f, 1.4f, 0.35f);
+					for (int k = 0; k < 2; k++) {
+						float s = Random.Float(-half, half), bend = -(s * s) / (half * 2.5f);
+						Puff.at(hx - a[5] * s + a[4] * (bend - 4), hy + a[4] * s + a[5] * (bend - 4), -a[4] * 10, -a[5] * 10,
+								AIR[Random.Int(3)], 0.45f, 0.7f, 1.6f, 0.4f);
+					}
 				}
 			}
 		};
