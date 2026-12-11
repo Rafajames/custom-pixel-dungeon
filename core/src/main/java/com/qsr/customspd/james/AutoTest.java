@@ -1054,11 +1054,12 @@ public class AutoTest {
 				try {
 					com.qsr.customspd.items.wands.Wand wand = (com.qsr.customspd.items.wands.Wand) k.newInstance();
 					int center = -1;
-					for (int n : com.watabou.utils.PathFinder.NEIGHBOURS8) {
-						int c = hero.pos + n;
-						if (Dungeon.level.passable[c] && com.qsr.customspd.actors.Actor.findChar(c) == null) {
-							center = c;
-							break;
+					//casa livre perto do herói (raio maior se as vizinhas estiverem ocupadas)
+					int lw = Dungeon.level.width();
+					for (int r = 1; r <= 4 && center < 0; r++) {
+						for (int dy = -r; dy <= r && center < 0; dy++) for (int dx = -r; dx <= r && center < 0; dx++) {
+							int c = hero.pos + dx + dy * lw;
+							if (c > 0 && c < Dungeon.level.length() && Dungeon.level.passable[c] && com.qsr.customspd.actors.Actor.findChar(c) == null) center = c;
 						}
 					}
 					com.qsr.customspd.actors.mobs.Mob rat = new com.qsr.customspd.actors.mobs.Rat();
