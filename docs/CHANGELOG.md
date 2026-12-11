@@ -2,13 +2,11 @@
 
 ## Varinha do Vento (em teste, aguardando aprovação)
 
-- **Varinha do Vento** nova (entra no sorteio de varinhas), no mesmo molde da varinha de fogo: gasta de 1 a 3 cargas
-  (30% das cargas atuais). Uma nuvem de fumaça clara sai da ponta da varinha, estica devagar até o primeiro inimigo
-  e ali se abre num cone para a frente (5/7/9 casas, mais largo a cada carga). Dano como o fogo (1–2 por carga, sobe
-  com o nível); quem está no meio leva o golpe cheio, o resto do cone metade. Empurra todos para longe
-  (mais casas com mais cargas); com 3 cargas deixa todos tontos.
-- **Elementos**: quem voa vai 2 casas mais longe, quem está na água ou no gelo vai 1 mais longe; o empurrão pode jogar
-  no abismo. O vento carrega gás, fumaça, vapor e nuvens pelo caminho e pelo cone; as chamas do caminho são sopradas
+- **Varinha do Vento** nova (entra no sorteio de varinhas). Uma nuvem grossa de fumaça clara sai da ponta da varinha,
+  voa devagar até o primeiro inimigo e o atravessa cortando: só ele leva o golpe (2–6, +1/+2 por nível), espirra
+  sangue e fica sangrando (quem não tem sangue, como esqueletos e golens, não sangra). Não empurra.
+- **Elementos**: com fogo no alvo o corte queima; na água apaga o fogo e cega um instante. O vento carrega gás,
+  fumaça, vapor e nuvens 2 casas (+1 a cada 3 níveis) pelo corredor do disparo; as chamas do caminho são sopradas
   para a frente (e explodem o gás se chegarem nele); quem está pegando fogo queima mais.
 - **Especial do cajado (+5)**: a nuvem grossa voa até o alvo e atravessa a área cortando todos (espirra sangue e
   deixa sangrando; não empurra). Com fogo na área os cortes queimam; com água apagam o fogo e cegam um instante;

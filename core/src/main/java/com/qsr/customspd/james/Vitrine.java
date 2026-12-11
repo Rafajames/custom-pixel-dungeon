@@ -36,7 +36,7 @@ public class Vitrine {
 
 	public static final boolean ON = System.getenv("JAMES_VITRINE") != null && !System.getenv("JAMES_VITRINE").isEmpty();
 
-	private static final String[] SCENES = {"carga_1", "carga_2", "carga_3", "tornado"}; //carga_N: rajada com N cargas; tornado: especial do cajado
+	private static final String[] SCENES = {"rajada", "tornado"}; //rajada: a varinha solta; tornado: especial do cajado
 	private static final int W = 14, H = 9, ZOOM = 2, EXTRA = 2, TRIGGER = 20, SEED = 8, LENGTH = TRIGGER + 120;
 
 	private static int scene = -1, frame = 0, x0 = -1, y0, wait = 0;
@@ -160,7 +160,10 @@ public class Vitrine {
 
 		switch (SCENES[s]) {
 			case "rajada":
+				//o corte pega só o primeiro: os vizinhos ficam de pé
 				rat(cell(left + 6, row));
+				rat(cell(left + 7, row - 1));
+				rat(cell(left + 7, row + 1));
 				break;
 			case "gas":
 				rat(cell(left + 6, row));
@@ -168,14 +171,6 @@ public class Vitrine {
 			case "fogo":
 				for (int dx = 2; dx <= 8; dx++) for (int dy = -1; dy <= 1; dy++) grass(cell(left + dx, row + dy));
 				rat(cell(left + 7, row));
-				break;
-			case "carga_1":
-			case "carga_2":
-			case "carga_3":
-				rat(cell(left + 3, row));
-				rat(cell(left + 6, row - 1));
-				rat(cell(left + 7, row + 2));
-				rat(cell(left + 9, row));
 				break;
 			case "tornado_fogo":
 				for (int dx = 3; dx <= 7; dx++) for (int dy = -2; dy <= 2; dy++) grass(cell(left + dx, row + dy));
@@ -228,12 +223,6 @@ public class Vitrine {
 		Wand w = special ? staff.heldWand() : loose;
 		w.curCharges = w.maxCharges;
 		int target = special ? cell(left + 5, row) : cell(left + (SCENES[s].equals("rajada") ? 6 : SCENES[s].equals("gas") ? 6 : 7), row);
-		if (SCENES[s].startsWith("carga_")) {
-			//30% das cargas atuais, arredondado para cima: 1, 5 e 10 cargas dão 1, 2 e 3
-			int n = SCENES[s].charAt(6) - '0';
-			w.curCharges = n == 1 ? 1 : n == 2 ? 5 : 10;
-			target = cell(left + 3, row);
-		}
 		Wand.zapFor(hero, w, target);
 	}
 
