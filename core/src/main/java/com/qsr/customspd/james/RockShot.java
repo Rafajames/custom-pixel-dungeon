@@ -99,10 +99,9 @@ public class RockShot extends Image {
 		//gira devagar, como se flutuasse (pedra arremessada gira rápido)
 		angularSpeed = Random.Float(-120, 120);
 		angle = Random.Float(360);
-		place(0);
-
 		trail = new Emitter();
 		parent.add(trail);
+		place(0);
 		if (big) {
 			glow = new Flare(6, 12);
 			glow.color(GLOW, true);
