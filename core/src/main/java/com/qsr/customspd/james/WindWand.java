@@ -40,9 +40,9 @@ import java.util.Collection;
 import java.util.LinkedHashSet;
 
 /**
- * Varinha do Vento (escolha do James): a nuvem grossa voa até o primeiro inimigo, atravessa e corta só ele
- * (espirra sangue e deixa sangrando; não empurra). O vento carrega gás, fumaça e vapor pelo caminho e aviva as chamas.
- * Especial do cajado (+5): o mesmo corte, mas a nuvem atravessa a área e corta todos nela.
+ * Varinha do Vento (escolha do James): a nuvem grossa voa até o primeiro inimigo e o atravessa (não empurra, não corta).
+ * O vento carrega gás, fumaça e vapor pelo caminho e aviva as chamas.
+ * Especial do cajado (+5): ver SPECIAL (prévia com duas opções).
  */
 public class WindWand extends Staves.Base {
 
@@ -54,9 +54,8 @@ public class WindWand extends Staves.Base {
 
 	String label() { return "Varinha do Vento"; }
 	String text() {
-		return "Solta uma nuvem grossa de vento que voa até o primeiro inimigo e o atravessa cortando: "
-				+ "espirra sangue e deixa sangrando (quem não tem sangue, como esqueletos e golens, não sangra). "
-				+ "Com fogo no alvo o corte queima; na água, apaga o fogo e cega um instante. "
+		return "Solta uma nuvem grossa de vento que voa até o primeiro inimigo e o atravessa. "
+				+ "Com fogo no alvo, o vento o faz queimar; na água, o borrifo apaga o fogo e cega um instante. "
 				+ "O vento carrega gás, fumaça e vapor para a frente e aviva as chamas pelo caminho.";
 	}
 
@@ -93,8 +92,7 @@ public class WindWand extends Staves.Base {
 			wandProc(ch, chargesPerCast());
 			int dmg = damageRoll();
 			ch.damage(dmg, this);
-			if (ch.sprite != null) ch.sprite.bloodBurstA(user.sprite.center(), dmg);
-			if (ch.isAlive()) cut(ch, dmg, 1, burning, wet);
+			if (ch.isAlive()) touch(ch, burning, wet);
 		} else {
 			Dungeon.level.pressCell(target);
 		}
@@ -106,13 +104,11 @@ public class WindWand extends Staves.Base {
 		ch.damage(damageRoll(), this);
 	}
 
-	/** o que o corte deixa: sangramento, e fogo ou água conforme o lugar */
-	static void cut(Char ch, int dmg, int cost, boolean burning, boolean wet) {
-		if (!Char.hasProp(ch, Char.Property.INORGANIC) && !Char.hasProp(ch, Char.Property.UNDEAD))
-			Buff.affect(ch, com.qsr.customspd.actors.buffs.Bleeding.class).set(Math.max(1, dmg / 3f + cost));
+	/** o que o vento deixa no alvo: fogo ou água conforme o lugar */
+	static void touch(Char ch, boolean burning, boolean wet) {
 		Burning b = ch.buff(Burning.class);
 		if (b != null) b.reignite(ch); //o vento aviva a chama
-		if (burning) Elements.ignite(ch, false); //vento com fogo: corte em chamas
+		if (burning) Elements.ignite(ch, false); //vento com fogo: o alvo pega fogo
 		if (wet) {
 			//vento com água: borrifo que apaga o fogo e cega um instante
 			Buff.detach(ch, Burning.class);
@@ -141,18 +137,15 @@ public class WindWand extends Staves.Base {
 
 	@Override
 	public void fx(final Ballistica bolt, final Callback callback) {
-		//a nuvem grossa voa até o alvo; ao chegar, atravessa e corta (o mesmo visual do especial, num inimigo só)
+		//a nuvem grossa voa até o alvo e, ao chegar, passa por ele e se desfaz
 		Sample.INSTANCE.play(Assets.Sounds.MISS, 1f, 0.8f);
 		final Hero hero = (Hero) curUser;
 		final int target = bolt.collisionPos;
-		bolt(hero.sprite.parent, hero, target, 1, new Callback() {
+		gust(hero.sprite.parent, hero.sprite.center(), DungeonTilemap.raisedTileCenterToWorld(target), 4, false, new Callback() {
 			@Override
 			public void call() {
-				Sample.INSTANCE.play(Assets.Sounds.HIT_SLASH, 1f, 1.2f);
-				ArrayList<Char> one = new ArrayList<>();
-				Char ch = Actor.findChar(target);
-				if (ch != null && ch != hero) one.add(ch);
-				cuts(hero, target, one, 1, kind(target), 1);
+				Sample.INSTANCE.play(Assets.Sounds.MISS, 1f, 0.6f);
+				pass(hero, target, 1, kind(target), 1, 1f);
 				callback.call();
 			}
 		});
@@ -250,20 +243,25 @@ public class WindWand extends Staves.Base {
 		final int kind = burning ? 1 : wet ? 2 : 0;
 
 		Sample.INSTANCE.play(Assets.Sounds.MISS, 1f, 0.6f);
-		Sample.INSTANCE.play(Assets.Sounds.HIT_SLASH, 1f, 1.2f);
+		Sample.INSTANCE.play(Assets.Sounds.GAS, 1f, 0.8f);
 
 		//o vento leva o ar junto (gás vira arma; fumaça e vapor saem do caminho)
 		if (gas) blow(cells, step, 2 + cost);
 
-		//o vento corta: dano, sangramento e espirro de sangue (ninguém é empurrado)
-		PointF from = hero.sprite.center();
+		//o vento bate em todos da área (ninguém é empurrado)
 		for (Char ch : targets) {
-			int dmg = StaffSpecial.hitFor(wand, ch, ch == primary, strong, cost);
-			if (ch.sprite != null) ch.sprite.bloodBurstA(from, dmg);
-			if (ch.isAlive()) cut(ch, dmg, cost, burning, wet);
+			StaffSpecial.hitFor(wand, ch, ch == primary, strong, cost);
+			if (ch.isAlive()) touch(ch, burning, wet);
 		}
 		if (burning) GasBlast.check();
-		cuts(hero, center, targets, StaffSpecial.radius(lvl), kind, cost);
+		int radius = StaffSpecial.radius(lvl);
+		if (SPECIAL == 1) {
+			//neblina: a nuvem fica na área e tapa a visão por uns turnos (bom para fugir)
+			for (int c : cells) if (!Dungeon.level.solid[c]) GameScene.add(Blob.seed(c, 6 + 2 * cost, Elements.Steam1.class));
+			fog(center, radius, cost);
+		} else {
+			pass(hero, center, radius, kind, cost, 2.2f);
+		}
 		Dungeon.observe();
 		GameScene.updateFog();
 	}
@@ -273,51 +271,24 @@ public class WindWand extends Staves.Base {
 			{0xFFF3A0, 0xFFB02E, 0xFFFFFF, 0xE8501A},     //fogo
 			{0xFFFFFF, 0xCCEEFF, 0x88CCFF, 0x5AA9E6}};    //água
 
-	/** risco de corte: o traço corre de uma ponta à outra e some devagar, da cauda para a ponta */
-	public static void slashLine(final float x0, final float y0, float x1, float y1, final int[] cols) {
-		final float dx = x1 - x0, dy = y1 - y0, len = Math.max(1f, (float) Math.sqrt(dx * dx + dy * dy));
-		final Group parent = Dungeon.hero.sprite.parent;
-		parent.add(new Tweener(parent, 0.18f) {
-			float last = 0;
-			@Override
-			protected void updateValues(float p) {
-				for (float d = last * len; d <= p * len; d += 1f) {
-					float k = d / len, thick = (float) Math.sin(k * 3.1416f);
-					Fx.dot(x0 + dx * k, y0 + dy * k, 0, 0, thick > 0.6f ? cols[0] : cols[1], 1f + 1.2f * thick, 0.35f + 0.3f * k);
-				}
-				last = p;
-			}
-			@Override
-			protected void onComplete() {
-				super.onComplete();
-				killAndErase();
-			}
-		});
-	}
-
-	/** a nuvem atravessa a área e segue em frente; cada inimigo leva um corte longo no sentido do vento */
-	private static void cuts(final Hero hero, int center, final ArrayList<Char> targets,
-							 final int radius, int kind, final int cost) {
+	/** a nuvem atravessa o alvo e segue em frente, abrindo e sumindo (thick: mais grossa) */
+	private static void pass(final Hero hero, int center, final int radius, int kind, final int cost, final float thick) {
 		final int[] cols = CUT[kind];
 		final PointF c = DungeonTilemap.tileCenterToWorld(center);
 		final Group parent = hero.sprite.parent;
 		final PointF from = hero.sprite.center();
 		float dx0 = c.x - from.x, dy0 = c.y - from.y, l0 = Math.max(1f, (float) Math.sqrt(dx0 * dx0 + dy0 * dy0));
 		final float ux = dx0 / l0, uy = dy0 / l0;
-		for (Char ch : targets) {
-			if (ch.sprite == null) continue;
-			PointF q = ch.sprite.center();
-			slashLine(q.x - ux * 12 - uy * 3, q.y - uy * 12 + ux * 3, q.x + ux * 12 + uy * 3, q.y + uy * 12 - ux * 3, cols);
-		}
 		final float len = (radius + 2) * DungeonTilemap.SIZE;
+		if (thick > 1) for (int i = 0; i < 4; i++) puff(c, 10);
 		parent.add(new Tweener(parent, len / 70f) {
 			float last = 0;
 			@Override
 			protected void updateValues(float p) {
 				for (float d = last * len; d <= p * len; d += 3f) {
-					float k = d / len, s = Random.Float(-2, 2) * (1 + cost * 0.3f) * (1 + k);
+					float k = d / len, s = Random.Float(-2, 2) * (1 + cost * 0.3f) * (1 + k) * thick;
 					Puff.at(c.x + ux * d - uy * s, c.y + uy * d + ux * s, ux * 20, uy * 20,
-							cols[1 + Random.Int(2)], 0.5f * (1 - k), 0.7f, 1.6f + k, 0.4f);
+							cols[1 + Random.Int(2)], 0.5f * (1 - k), 0.7f * thick, (1.6f + k) * thick, 0.4f + 0.1f * thick);
 				}
 				last = p;
 			}
@@ -338,6 +309,8 @@ public class WindWand extends Staves.Base {
 	public static class Puff extends com.watabou.noosa.Image {
 		private float life, left, peak, s0, s1, grow = 0.3f;
 		private boolean hold;
+		/** freio: a fumacinha desacelera até parar (neblina) */
+		float drag = 0;
 
 		public Puff() {
 			super(com.qsr.customspd.assets.Asset.getAssetFilePath(GeneralAsset.STEAM));
@@ -364,6 +337,7 @@ public class WindWand extends Staves.Base {
 
 		@Override
 		public void update() {
+			if (drag > 0) speed.scale(Math.max(0f, 1f - drag * com.watabou.noosa.Game.elapsed));
 			super.update();
 			left -= com.watabou.noosa.Game.elapsed;
 			if (left <= 0) {
@@ -447,8 +421,24 @@ public class WindWand extends Staves.Base {
 		}
 	}
 
-	/** projétil do especial (escolha do James): a mesma nuvem da rajada, mais grossa */
+	/** especial do cajado (prévia com duas opções para o James): 0 = nuvem muito mais grossa que atravessa a área; 1 = nuvem que vira neblina */
+	public static int SPECIAL = 0;
+
+	/** projétil do especial: a nuvem da rajada, bem mais grossa */
 	public static void bolt(Group parent, Char from, int cell, final int cost, final Callback done) {
-		gust(parent, from.sprite.center(), DungeonTilemap.raisedTileCenterToWorld(cell), cost + 3, true, done);
+		gust(parent, from.sprite.center(), DungeonTilemap.raisedTileCenterToWorld(cell), cost + (SPECIAL == 1 ? 5 : 10), SPECIAL == 1, done);
+	}
+
+	/** neblina: a nuvem se espalha devagar pela área e fica parada, rala, por um tempo */
+	public static void fog(int center, int radius, int cost) {
+		PointF c = DungeonTilemap.tileCenterToWorld(center);
+		float R = (radius + 0.5f) * DungeonTilemap.SIZE;
+		int n = 10 + radius * radius * 6;
+		for (int i = 0; i < n; i++) {
+			float a = Random.Float(6.283f), r = R * (float) Math.sqrt(Random.Float());
+			float x = (float) Math.cos(a), y = (float) Math.sin(a);
+			Puff p = Puff.at(c.x, c.y, x * r / 0.8f, y * r / 0.8f, AIR[1 + Random.Int(3)], 0.4f, 1f, 2.4f, 2.2f + 0.3f * cost);
+			p.drag = 1.2f;
+		}
 	}
 }
