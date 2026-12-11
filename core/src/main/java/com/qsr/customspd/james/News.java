@@ -70,9 +70,7 @@ public class News {
 		FileHandle f = Gdx.files.internal("novidades.md");
 		if (!f.exists()) return null;
 		String title = null;
-		StringBuilder text = new StringBuilder();
-		int lines = 0;
-		boolean cut = false;
+		java.util.ArrayList<String> items = new java.util.ArrayList<>();
 		for (String raw : f.readString("UTF-8").split("\n")) {
 			String line = raw.trim();
 			if (line.startsWith("## ")) {
@@ -81,16 +79,19 @@ public class News {
 				continue;
 			}
 			if (title == null || line.isEmpty()) continue;
-			if (raw.startsWith("  ") && !line.startsWith("-")) continue; //continuação de item longo
-			if (lines >= MAX_LINES) { cut = true; continue; }
-			String t = clean(line.startsWith("- ") ? line.substring(2) : line);
+			if (line.startsWith("- ")) items.add(clean(line.substring(2)));
+			else if (!items.isEmpty() && raw.startsWith(" ")) items.set(items.size() - 1, items.get(items.size() - 1) + " " + clean(line)); //continuação do item
+			else items.add(clean(line));
+		}
+		if (title == null) return null;
+		StringBuilder text = new StringBuilder();
+		for (int i = 0; i < items.size() && i < MAX_LINES; i++) {
+			String t = items.get(i);
 			if (t.length() > MAX_CHARS) t = t.substring(0, MAX_CHARS - 3).trim() + "...";
 			if (text.length() > 0) text.append("\n");
 			text.append("- ").append(t);
-			lines++;
 		}
-		if (title == null) return null;
-		if (cut) text.append("\n\n...e mais coisas.");
+		if (items.size() > MAX_LINES) text.append("\n\n...e mais coisas.");
 		return new String[]{title, text.toString()};
 	}
 
