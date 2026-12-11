@@ -390,6 +390,11 @@ public class AutoTest {
 				+ " inimigos=" + Dungeon.level.mobs.size() + mobs);
 		if (index == floors.size() - 1) {
 			items();
+			try {
+				ItemCheck.run(AutoTest::log);
+			} catch (Throwable e) {
+				log("FALHA conferência de itens: " + e);
+			}
 			spectre();
 			talents();
 			masterKey();
