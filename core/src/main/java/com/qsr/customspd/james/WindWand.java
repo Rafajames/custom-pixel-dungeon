@@ -119,7 +119,6 @@ public class WindWand extends Staves.Base {
 		int charges = chargesPerCast();
 		Hero user = Dungeon.hero;
 		int step = step(user.pos, bolt.collisionPos);
-		Vitrine.note("onZap cargas=" + charges + " impacto=" + impact + " cone=" + cone.cells.size());
 
 		//o ar do caminho (corredor de 3 casas) e do cone anda junto com o vento
 		LinkedHashSet<Integer> air = new LinkedHashSet<>();
@@ -135,7 +134,6 @@ public class WindWand extends Staves.Base {
 		cells.add(impact);
 		for (int c : cells) if (c != user.pos && !Dungeon.level.solid[c]) air.add(c);
 
-		if (Vitrine.ON) for (Blob b : Dungeon.level.blobs.values()) if (b.volume > 0) Vitrine.note("nuvem " + b.getClass().getSimpleName() + " " + b.volume);
 		fan(bolt, carry(lvl) + charges - 1);
 		blow(air, step, carry(lvl) + charges - 1);
 		GasBlast.check(); //chama levada até o gás: a nuvem explode
@@ -170,7 +168,6 @@ public class WindWand extends Staves.Base {
 			if (dir == 0) dir = step;
 			Ballistica throwWay = new Ballistica(ch.pos, ch.pos + dir, Ballistica.MAGIC_BOLT);
 			WandOfBlastWave.throwChar(ch, throwWay, dist, false, true, this);
-			Vitrine.note("empurra " + ch.pos + " dist=" + dist + " dano=" + dmg);
 		}
 		Dungeon.observe();
 		GameScene.updateFog();
@@ -222,14 +219,12 @@ public class WindWand extends Staves.Base {
 				Ballistica.STOP_TARGET | Ballistica.STOP_SOLID | Ballistica.IGNORE_SOFT_SOLID);
 
 		Sample.INSTANCE.play(Assets.Sounds.MISS, 1f, 0.8f);
-		Vitrine.note("fx cargas=" + charges);
 		final Group parent = curUser.sprite.parent;
 		final ConeAOE c = cone;
 		gust(parent, curUser.sprite.center(), DungeonTilemap.raisedTileCenterToWorld(impact), charges, false, new Callback() {
 			@Override
 			public void call() {
 				Sample.INSTANCE.play(Assets.Sounds.MISS, 1f, 0.6f + 0.1f * charges);
-				Vitrine.note("chegou, abre o cone");
 				spread(parent, impact, c, charges, callback);
 			}
 		});
@@ -520,7 +515,16 @@ public class WindWand extends Staves.Base {
 		final PointF from = DungeonTilemap.raisedTileCenterToWorld(impact);
 		ArrayList<Ballistica> rays = new ArrayList<>(cone.outerRays);
 		ArrayList<Integer> ends = new ArrayList<>();
-		ends.add(cone.coreRay.path.get(Math.min(cone.coreRay.dist, cone.coreRay.path.size() - 1)));
+		//o raio do meio não para sozinho (vai até a borda do mapa): corta no alcance do cone ou na parede
+		Ballistica core = cone.coreRay;
+		int reach = Math.min(Math.min(core.dist, core.path.size() - 1), reach(charges));
+		int coreEnd = impact;
+		for (int i = 1; i <= reach; i++) {
+			int c = core.path.get(i);
+			if (Dungeon.level.solid[c]) break;
+			coreEnd = c;
+		}
+		ends.add(coreEnd);
 		int arms = 2 * charges;
 		for (int i = 0; i < arms && !rays.isEmpty(); i++) {
 			Ballistica r = rays.get(Math.round(i * (rays.size() - 1) / (float) Math.max(1, arms - 1)));
@@ -565,7 +569,6 @@ public class WindWand extends Staves.Base {
 			@Override
 			protected void onComplete() {
 				super.onComplete();
-				if (done != null) Vitrine.note("cone terminou");
 				if (done != null) done.call();
 				killAndErase();
 			}

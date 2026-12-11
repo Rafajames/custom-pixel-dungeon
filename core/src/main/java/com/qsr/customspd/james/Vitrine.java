@@ -43,11 +43,6 @@ public class Vitrine {
 	private static Wand loose;
 	private static MagesStaff staff;
 
-	/** anota no relatório o que aconteceu e em que quadro (para conferir o tempo da animação) */
-	public static void note(String what) {
-		if (ON) AutoTest.log("vitrine q" + frame + " " + what);
-	}
-
 	public static void frame(String dir) {
 		Hero hero = Dungeon.hero;
 		Level l = Dungeon.level;
