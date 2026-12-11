@@ -6,7 +6,6 @@ import com.qsr.customspd.actors.Actor;
 import com.qsr.customspd.actors.Char;
 import com.qsr.customspd.assets.Asset;
 import com.qsr.customspd.assets.GeneralAsset;
-import com.qsr.customspd.effects.Flare;
 import com.qsr.customspd.effects.MagicMissile;
 import com.qsr.customspd.effects.particles.EarthParticle;
 import com.qsr.customspd.tiles.DungeonTilemap;
@@ -21,11 +20,9 @@ import com.watabou.utils.PointF;
 import com.watabou.utils.Random;
 
 /**
- * Ataque mágico da varinha de terra (referência: magias de terra em pixel art, em que a pedra
- * se forma no ar, flutua brilhando e explode no alvo). A pedra de arremesso do jogo, pintada com
- * o marrom da magia, se forma na ponta da varinha (partículas sendo puxadas, como no Guardião de
- * Terra), voa reto com um brilho dourado (o Flare do jogo) e pedrinhas orbitando, e explode em
- * lascas da speck ROCK com um clarão.
+ * Ataque mágico da varinha de terra: a pedra mágica (desenho de James, effects/james_earth_rock.png,
+ * com rachaduras douradas que pulsam) se forma na ponta da varinha, voa reto girando devagar com
+ * duas pedrinhas em órbita e se quebra no alvo em lascas.
  */
 public class RockShot extends Image {
 
@@ -40,19 +37,21 @@ public class RockShot extends Image {
 	private boolean fall, big;
 	private Callback hit;
 	private Emitter trail;
-	private Flare glow;
 	private float baseScale;
 	//pedrinha orbitando uma pedra maior
 	private RockShot leader;
 	private float orbitA, orbitR, orbitSpeed;
 
-	private RockShot(float scale) {
-		super(Asset.getAssetFilePath(GeneralAsset.THROWING_STONE));
+	/** figuras em james_earth_rock.png, cada uma numa casa de 16x16 */
+	public static final int DIM = 0, LIT = 1, PEBBLE = 2, SHARD_A = 3, SHARD_B = 4;
+	private int look;
+
+	private RockShot(float scale, int look) {
+		super(Asset.getAssetFilePath(GeneralAsset.JAMES_EARTH_ROCK), look * 16, 0, 16, 16);
+		this.look = look;
 		baseScale = scale;
 		this.scale.set(scale);
 		origin.set(width / 2, height / 2);
-		//pedra cinza do jogo pintada com o marrom da magia de terra (o contorno escuro continua)
-		hardlight(TINT);
 		visible = false;
 	}
 
@@ -65,15 +64,15 @@ public class RockShot extends Image {
 
 	/** tiro da varinha: uma pedra grande que se forma e voa brilhando, com (count-1) pedrinhas em volta */
 	public static void volley(Group parent, PointF from, PointF to, int count, Callback hit) {
-		RockShot r = new RockShot(1f);
+		RockShot r = new RockShot(1f, DIM);
 		r.big = true;
 		r.form = FORM;
 		r.launch(parent, from, to, 0, hit);
-		for (int i = 1; i < count; i++) {
-			RockShot s = new RockShot(Random.Float(0.4f, 0.55f));
+		for (int i = 1; i < Math.min(count, 3); i++) {
+			RockShot s = new RockShot(Random.Float(0.6f, 0.8f), PEBBLE);
 			s.leader = r;
-			s.orbitA = i * 360f / (count - 1);
-			s.orbitR = 7f;
+			s.orbitA = i * 180f;
+			s.orbitR = 9f;
 			s.orbitSpeed = 540f;
 			s.form = FORM;
 			s.launch(parent, from, to, 0, null);
@@ -82,7 +81,7 @@ public class RockShot extends Image {
 
 	/** pedra que se forma no alto e despenca sobre um ponto (especial do cajado) */
 	public static void drop(Group parent, PointF at, float delay, float scale, Callback hit) {
-		RockShot r = new RockShot(scale);
+		RockShot r = new RockShot(scale >= 1f ? 1f : scale + 0.3f, scale >= 1f ? DIM : PEBBLE);
 		r.fall = true;
 		r.big = scale >= 1f;
 		r.form = r.big ? FORM : 0;
@@ -102,12 +101,6 @@ public class RockShot extends Image {
 		trail = new Emitter();
 		parent.add(trail);
 		place(0);
-		if (big) {
-			glow = new Flare(7, 15);
-			glow.color(GLOW, true);
-			glow.visible = false;
-			parent.add(glow);
-		}
 		parent.add(this);
 	}
 
@@ -125,7 +118,6 @@ public class RockShot extends Image {
 		x = cx - width / 2;
 		y = cy - height / 2;
 		trail.pos(cx - 1, cy - 1, 2, 2);
-		if (glow != null) { glow.x = cx; glow.y = cy; }
 	}
 
 	@Override
@@ -136,13 +128,12 @@ public class RockShot extends Image {
 		}
 		if (!visible) {
 			visible = true;
-			if (glow != null) glow.visible = true;
 			if (form > 0 && leader == null) {
 				//a pedra se forma: partículas de terra sendo puxadas para o ponto
 				Emitter e = new Emitter();
 				e.pos(from.x - 1, from.y - 1, 2, 2);
 				parent.add(e);
-				e.burst(MagicMissile.EarthParticle.ATTRACT, big ? 10 : 4);
+				e.burst(MagicMissile.EarthParticle.ATTRACT, big ? 6 : 3);
 			}
 		}
 		super.update();
@@ -150,15 +141,15 @@ public class RockShot extends Image {
 		if (t < form) {
 			float f = t / form;
 			scale.set(baseScale * f);
-			if (glow != null) glow.scale.set(f);
 			place(0);
 			return;
 		}
-		if (!trail.on) trail.pour(MagicMissile.EarthParticle.FACTORY, fall ? 0.035f : 0.03f);
+		if (!trail.on && big) trail.pour(MagicMissile.EarthParticle.FACTORY, 0.06f);
 		scale.set(baseScale);
-		if (glow != null) {
-			glow.scale.set(1f);
-			glow.alpha(0.75f + 0.25f * (float) Math.sin(t * 30));
+		//as rachaduras douradas pulsam (acesa / apagada)
+		if (big) {
+			int f = ((int) (t / 0.08f)) % 2 == 0 ? LIT : DIM;
+			if (f != look) { look = f; frame(f * 16, 0, 16, 16); }
 		}
 		if (leader != null) {
 			place(0);
@@ -175,14 +166,12 @@ public class RockShot extends Image {
 		Emitter e = new Emitter();
 		e.pos(cx - 2, cy - 2, 4, 4);
 		parent.add(e);
-		e.burst(SHARD, big ? 8 : 2);
-		Emitter dust = new Emitter();
-		dust.pos(cx - 4, cy - 2, 8, 4);
-		parent.add(dust);
-		dust.burst(MagicMissile.EarthParticle.BURST, big ? 10 : 3);
-		if (glow != null) glow.killAndErase();
+		e.burst(SHARD, big ? 6 : 2);
 		if (big) {
-			new Flare(8, 20).color(GLOW, true).show(parent, new PointF(cx, cy), 0.35f);
+			Emitter dust = new Emitter();
+			dust.pos(cx - 4, cy - 2, 8, 4);
+			parent.add(dust);
+			dust.burst(MagicMissile.EarthParticle.BURST, 5);
 			Sample.INSTANCE.play(Assets.Sounds.ROCKS, fall ? 0.6f : 0.35f, Random.Float(1.1f, 1.3f));
 			if (fall) Camera.main.shake(1.5f, 0.15f);
 		}
@@ -217,16 +206,16 @@ public class RockShot extends Image {
 		private float left, life;
 
 		public Shard() {
-			super(Asset.getAssetFilePath(GeneralAsset.ROCK));
+			super(Asset.getAssetFilePath(GeneralAsset.JAMES_EARTH_ROCK), SHARD_A * 16, 0, 16, 16);
 			origin.set(width / 2, height / 2);
-			hardlight(TINT);
 		}
 
 		public void reset(float x, float y) {
 			revive();
+			frame((Random.Int(2) == 0 ? SHARD_A : SHARD_B) * 16, 0, 16, 16);
 			this.x = x - width / 2;
 			this.y = y - height / 2;
-			scale.set(Random.Float(0.35f, 0.7f));
+			scale.set(Random.Float(0.5f, 0.9f));
 			angle = Random.Float(360);
 			angularSpeed = Random.Float(-540, 540);
 			speed.polar(Random.Float(-PointF.PI, 0), Random.Float(25, 60));
@@ -261,6 +250,6 @@ public class RockShot extends Image {
 
 	/** usado pelo teste: confere que a figura da pedra existe */
 	public static boolean ok() {
-		return Dungeon.level != null && new RockShot(1f).width > 0;
+		return Dungeon.level != null && new RockShot(1f, DIM).width > 0;
 	}
 }
