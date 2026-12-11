@@ -1,5 +1,13 @@
 # Changelog
 
+## Varinha de Terra com pedras
+
+- **Varinha de Terra**: em vez do feixe marrom, sai uma pedra mágica (desenhada por James, rachaduras douradas que
+  piscam) com rastro de partículas nas cores da pedra. O tamanho mostra a força: pedrinha (nível até 3), pedra média
+  (4 a 7) e pedra grande (8 ou mais). Dano e regras não mudaram.
+- **Especial do cajado**: a pedra bate no alvo e uma pedra grande cai na cabeça de cada inimigo da área e se espatifa.
+- **Teste automático**: grava os quadros da prévia (pasta `pedras/` no branch `relatorio`).
+
 ## Varinha do Vento
 
 - **Varinha do Vento** nova (entra no sorteio de varinhas). Uma nuvem grossa de fumaça clara sai da ponta da varinha,
