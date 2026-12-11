@@ -33,7 +33,7 @@ public class RockShot extends Image {
 	/** marrom da partícula da varinha de terra (MagicMissile.EarthParticle) */
 	public static final int TINT = 0xFFB050;
 	/** brilho dourado da magia */
-	public static final int GLOW = 0xCC8822;
+	public static final int GLOW = 0xFFCC55;
 
 	private final PointF from = new PointF(), to = new PointF();
 	private float delay, dur, t, form;
@@ -103,7 +103,7 @@ public class RockShot extends Image {
 		parent.add(trail);
 		place(0);
 		if (big) {
-			glow = new Flare(6, 12);
+			glow = new Flare(7, 15);
 			glow.color(GLOW, true);
 			glow.visible = false;
 			parent.add(glow);
@@ -154,7 +154,7 @@ public class RockShot extends Image {
 			place(0);
 			return;
 		}
-		if (!trail.on) trail.pour(MagicMissile.EarthParticle.FACTORY, fall ? 0.02f : 0.012f);
+		if (!trail.on) trail.pour(MagicMissile.EarthParticle.FACTORY, fall ? 0.035f : 0.03f);
 		scale.set(baseScale);
 		if (glow != null) {
 			glow.scale.set(1f);
