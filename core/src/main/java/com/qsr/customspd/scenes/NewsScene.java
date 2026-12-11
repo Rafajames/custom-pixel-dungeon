@@ -31,7 +31,7 @@ import com.qsr.customspd.messages.Messages;
 import com.qsr.customspd.services.news.News;
 import com.qsr.customspd.services.news.NewsArticle;
 import com.qsr.customspd.sprites.CharSprite;
-import com.qsr.customspd.ui.Archs;
+import com.qsr.customspd.ui.TitleBackground;
 import com.qsr.customspd.ui.ExitButton;
 import com.qsr.customspd.ui.RedButton;
 import com.qsr.customspd.ui.RenderedTextBlock;
@@ -67,9 +67,8 @@ public class NewsScene extends PixelScene {
 		int fullWidth = PixelScene.landscape() ? 202 : 100;
 		int left = (w - fullWidth)/2;
 
-		Archs archs = new Archs();
-		archs.setSize(w, h);
-		add(archs);
+		TitleBackground BG = new TitleBackground( w, h );
+		add( BG );
 
 		ExitButton btnExit = new ExitButton();
 		btnExit.setPos(w - btnExit.width(), 0);

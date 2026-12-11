@@ -38,7 +38,7 @@ import com.qsr.customspd.modding.TileMapCompilationManager;
 import com.qsr.customspd.services.updates.AvailableUpdateData;
 import com.qsr.customspd.services.updates.Updates;
 import com.qsr.customspd.sprites.CharSprite;
-import com.qsr.customspd.ui.Archs;
+import com.qsr.customspd.ui.TitleBackground;
 import com.qsr.customspd.ui.DiscordButton;
 import com.qsr.customspd.ui.ExitButton;
 import com.qsr.customspd.ui.StyledButton;
@@ -83,9 +83,8 @@ public class TitleScene extends PixelScene {
 		int w = Camera.main.width;
 		int h = Camera.main.height;
 		
-		Archs archs = new Archs();
-		archs.setSize( w, h );
-		add( archs );
+		TitleBackground BG = new TitleBackground( w, h );
+		add( BG );
 
 		for (int i = 0; i < 8; i++) {
 			torches.add(placeTorch());

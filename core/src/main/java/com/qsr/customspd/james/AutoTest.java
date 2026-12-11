@@ -191,7 +191,41 @@ public class AutoTest {
 		stairs = stairs == 0 ? 1 : 3;
 	}
 
+	/** fotos da tela de título com o fundo animado (antes de começar a partida) */
+	private static int titleFrames = -1;
+	private static final int TITLE_END = 300;
+
+	private static void titleShots() {
+		if (titleFrames < 0) {
+			titleFrames = 0;
+			Game.switchScene(com.qsr.customspd.scenes.TitleScene.class);
+			return;
+		}
+		if (titleFrames == 0 && !(Game.scene() instanceof com.qsr.customspd.scenes.TitleScene)) {
+			if (++waiting > 600) { log("FALHA abertura: tela de título não abriu"); titleFrames = TITLE_END; waiting = 0; }
+			return;
+		}
+		titleFrames++;
+		try {
+			if (titleFrames == 90) shot("abertura_paisagem");
+			if (titleFrames > 90 && titleFrames <= 210 && titleFrames % 4 == 0) shot(String.format("abertura_quadro_%03d", (titleFrames - 90) / 4));
+			if (titleFrames == 220) Game.switchScene(com.qsr.customspd.scenes.RankingsScene.class);
+			if (titleFrames == 290) shot("abertura_ranking");
+		} catch (Throwable e) {
+			log("FALHA abertura: " + e);
+			titleFrames = TITLE_END;
+		}
+		if (titleFrames >= TITLE_END) {
+			log("OK abertura animada (fundo do Shattered)");
+			waiting = 0;
+		}
+	}
+
 	private static void step() {
+		if (titleFrames < TITLE_END) {
+			titleShots();
+			return;
+		}
 		if (index >= 0 && floors != null && index >= floors.size()) {
 			if (shotIdx < ARENA_SHOTS.length) arenaShots();
 			else timeTravel();

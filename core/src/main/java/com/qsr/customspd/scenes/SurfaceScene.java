@@ -38,7 +38,7 @@ import com.qsr.customspd.sprites.EarthGuardianSprite;
 import com.qsr.customspd.sprites.GhostSprite;
 import com.qsr.customspd.sprites.RatSprite;
 import com.qsr.customspd.sprites.WardSprite;
-import com.qsr.customspd.ui.Archs;
+import com.qsr.customspd.ui.TitleBackground;
 import com.qsr.customspd.ui.RedButton;
 import com.watabou.gltextures.SmartTexture;
 import com.watabou.gltextures.TextureCache;
@@ -94,10 +94,8 @@ public class SurfaceScene extends PixelScene {
 		int w = Camera.main.width;
 		int h = Camera.main.height;
 		
-		Archs archs = new Archs();
-		archs.reversed = true;
-		archs.setSize( w, h );
-		add( archs );
+		TitleBackground BG = new TitleBackground( w, h );
+		add( BG );
 
 		float vx = align((w - SKY_WIDTH) / 2f);
 		float vy = align((h - SKY_HEIGHT - BUTTON_HEIGHT) / 2f);
