@@ -142,7 +142,7 @@ public class AutoTest {
 
 	/** fotos da tela de título com o fundo animado (antes de começar a partida) */
 	private static int titleFrames = -1;
-	private static final int TITLE_END = 470;
+	private static final int TITLE_END = 300;
 
 	private static void titleShots() {
 		if (titleFrames < 0) {
@@ -160,11 +160,6 @@ public class AutoTest {
 			if (titleFrames > 90 && titleFrames <= 210 && titleFrames % 4 == 0) shot(String.format("abertura_quadro_%03d", (titleFrames - 90) / 4));
 			if (titleFrames == 220) Game.switchScene(com.qsr.customspd.scenes.RankingsScene.class);
 			if (titleFrames == 290) shot("abertura_ranking");
-			if (titleFrames == 300) Gdx.graphics.setWindowedMode(450, 800);
-			if (titleFrames == 320) Game.switchScene(com.qsr.customspd.scenes.TitleScene.class);
-			if (titleFrames == 400) shot("abertura_retrato");
-			if (titleFrames == 410) Gdx.graphics.setWindowedMode(1280, 800);
-			if (titleFrames == 430) Game.switchScene(com.qsr.customspd.scenes.TitleScene.class);
 		} catch (Throwable e) {
 			log("FALHA abertura: " + e);
 			titleFrames = TITLE_END;
