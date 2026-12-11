@@ -28,6 +28,7 @@ import com.qsr.customspd.SPDSettings;
 import com.qsr.customspd.effects.BadgeBanner;
 import com.qsr.customspd.messages.Languages;
 import com.qsr.customspd.messages.Messages;
+import com.qsr.customspd.ui.TitleBackground;
 import com.qsr.customspd.ui.RenderedTextBlock;
 import com.qsr.customspd.ui.Tooltip;
 import com.qsr.customspd.ui.Window;
@@ -99,6 +100,7 @@ public class PixelScene extends Scene {
 		if (!inGameScene && InterlevelScene.lastRegion != -1){
 			InterlevelScene.lastRegion = -1;
 			TextureCache.clear();
+			TitleBackground.reset();
 		}
 
 		float minWidth, minHeight, scaleFactor;

@@ -25,7 +25,7 @@ import com.qsr.customspd.ShatteredPixelDungeon;
 import com.qsr.customspd.assets.Asset;
 import com.qsr.customspd.assets.GeneralAsset;
 import com.qsr.customspd.effects.Flare;
-import com.qsr.customspd.ui.Archs;
+import com.qsr.customspd.ui.TitleBackground;
 import com.qsr.customspd.ui.ExitButton;
 import com.qsr.customspd.ui.RenderedTextBlock;
 import com.qsr.customspd.ui.ScrollPane;
@@ -52,9 +52,8 @@ public class AboutScene extends PixelScene {
 		int w = Camera.main.width;
 		int h = Camera.main.height;
 
-		Archs archs = new Archs();
-		archs.setSize( w, h );
-		add( archs );
+		TitleBackground BG = new TitleBackground( w, h );
+		add( BG );
 
 		//darkens the arches
 		add(new ColorBlock(w, h, 0x88000000));

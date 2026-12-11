@@ -719,6 +719,12 @@ enum class GeneralAsset(override val path: String) : Asset {
     HUNTRESS_SPLASH("splashes/huntress.jpg"),
     DUELIST_SPLASH("splashes/duelist.jpg"),
 
+    // fundo animado da tela de título (Shattered 3.x)
+    TITLE_ARCHS("splashes/title/archs.png"),
+    TITLE_BACK_CLUSTERS("splashes/title/back_clusters.png"),
+    TITLE_MID_MIXED("splashes/title/mid_mixed.png"),
+    TITLE_FRONT_SMALL("splashes/title/front_small.png"),
+
     SOMETHING("sprites/items/something.png"),
     WEAPON_HOLDER("sprites/items/weapon_holder.png"),
     ARMOR_HOLDER("sprites/items/armor_holder.png"),

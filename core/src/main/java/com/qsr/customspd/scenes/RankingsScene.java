@@ -31,7 +31,7 @@ import com.qsr.customspd.assets.GeneralAsset;
 import com.qsr.customspd.effects.Flare;
 import com.qsr.customspd.messages.Messages;
 import com.qsr.customspd.sprites.ItemSprite;
-import com.qsr.customspd.ui.Archs;
+import com.qsr.customspd.ui.TitleBackground;
 import com.qsr.customspd.ui.ExitButton;
 import com.qsr.customspd.ui.IconButton;
 import com.qsr.customspd.ui.IconUtils;
@@ -55,7 +55,6 @@ public class RankingsScene extends PixelScene {
 
 	private static final float GAP	= 4;
 	
-	private Archs archs;
 
 	@Override
 	public void create() {
@@ -72,9 +71,8 @@ public class RankingsScene extends PixelScene {
 		int w = Camera.main.width;
 		int h = Camera.main.height;
 		
-		archs = new Archs();
-		archs.setSize( w, h );
-		add( archs );
+		TitleBackground BG = new TitleBackground( w, h );
+		add( BG );
 		
 		Rankings.INSTANCE.load();
 

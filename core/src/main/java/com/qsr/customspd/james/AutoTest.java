@@ -77,6 +77,8 @@ public class AutoTest {
 	private static final String[] ARENA_SHOTS = {"lagarto", "mimico", "dragaoprof", "maquina", "trevas", "dragaov", "diamante", "fornalha", "demonio", "elemental", "troll", "bruxa", "ratazana", "lich", "golem", "general", "sombrio"};
 	private static int shotIdx = 0, shotFrames = 0;
 
+	private static int shotWait = 0;
+
 	private static void arenaShots() {
 		if (!(Dungeon.level instanceof com.qsr.customspd.levels.BossFloor) || !(Game.scene() instanceof GameScene)) {
 			shotIdx = ARENA_SHOTS.length;
@@ -85,6 +87,10 @@ public class AutoTest {
 		com.qsr.customspd.levels.BossFloor f = (com.qsr.customspd.levels.BossFloor) Dungeon.level;
 		String k = ARENA_SHOTS[shotIdx];
 		if (shotFrames == 0) {
+			//só mexe nos monstros com a vez do herói (o turno dos outros roda em outra linha de execução
+			//e trocar a lista no meio dava ConcurrentModificationException em Actor.process)
+			if (!Dungeon.hero.ready && ++shotWait < 600) return;
+			shotWait = 0;
 			try {
 				for (Mob m : f.mobs.toArray(new Mob[0])) if (m instanceof com.qsr.customspd.james.boss.BossMob || m instanceof com.qsr.customspd.james.boss.Props.Prop) { m.destroy(); if (m.sprite != null) m.sprite.killAndErase(); }
 				f.kind = k;
@@ -191,7 +197,41 @@ public class AutoTest {
 		stairs = stairs == 0 ? 1 : 3;
 	}
 
+	/** fotos da tela de título com o fundo animado (antes de começar a partida) */
+	private static int titleFrames = -1;
+	private static final int TITLE_END = 300;
+
+	private static void titleShots() {
+		if (titleFrames < 0) {
+			titleFrames = 0;
+			Game.switchScene(com.qsr.customspd.scenes.TitleScene.class);
+			return;
+		}
+		if (titleFrames == 0 && !(Game.scene() instanceof com.qsr.customspd.scenes.TitleScene)) {
+			if (++waiting > 600) { log("FALHA abertura: tela de título não abriu"); titleFrames = TITLE_END; waiting = 0; }
+			return;
+		}
+		titleFrames++;
+		try {
+			if (titleFrames == 90) shot("abertura_paisagem");
+			if (titleFrames > 90 && titleFrames <= 210 && titleFrames % 4 == 0) shot(String.format("abertura_quadro_%03d", (titleFrames - 90) / 4));
+			if (titleFrames == 220) Game.switchScene(com.qsr.customspd.scenes.RankingsScene.class);
+			if (titleFrames == 290) shot("abertura_ranking");
+		} catch (Throwable e) {
+			log("FALHA abertura: " + e);
+			titleFrames = TITLE_END;
+		}
+		if (titleFrames >= TITLE_END) {
+			log("OK abertura animada (fundo do Shattered)");
+			waiting = 0;
+		}
+	}
+
 	private static void step() {
+		if (titleFrames < TITLE_END) {
+			titleShots();
+			return;
+		}
 		if (index >= 0 && floors != null && index >= floors.size()) {
 			if (shotIdx < ARENA_SHOTS.length) arenaShots();
 			else timeTravel();
