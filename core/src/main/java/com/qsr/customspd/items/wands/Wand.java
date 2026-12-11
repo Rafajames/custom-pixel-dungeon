@@ -587,6 +587,13 @@ public abstract class Wand extends Item {
 		}
 	}
 	
+	/** dispara como o jogador faria (teste automático e vitrine) */
+	public static void zapFor(Hero user, Wand wand, int target) {
+		curUser = user;
+		curItem = wand;
+		zapper.onSelect(target);
+	}
+
 	protected static CellSelector.Listener zapper = new  CellSelector.Listener() {
 		
 		@Override

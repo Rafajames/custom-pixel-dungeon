@@ -341,9 +341,10 @@ public class Generator {
 					WandOfCorruption.class,
 					WandOfRegrowth.class,
 					com.qsr.customspd.james.Staves.Vampire.class,
-					com.qsr.customspd.james.Staves.Void.class };
+					com.qsr.customspd.james.Staves.Void.class,
+					com.qsr.customspd.james.WindWand.class };
 			//cajados do meteoro e da tempestade saíram (repetiam fogo e raio)
-			WAND.defaultProbs = new float[]{ 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3 };
+			WAND.defaultProbs = new float[]{ 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3 };
 			WAND.probs = WAND.defaultProbs.clone();
 			
 			//see generator.randomWeapon

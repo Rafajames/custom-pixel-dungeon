@@ -183,6 +183,8 @@ public class StaffSpecial {
 							rockRain(parent, center, lvl, hit);
 						}
 					});
+				} else if (wand instanceof WindWand) {
+					WindWand.bolt(parent, hero, center, cost, hit);
 				} else if (type < 0) {
 					hit.call();
 				} else {
@@ -501,6 +503,9 @@ public class StaffSpecial {
 		} else if (wand instanceof WandOfWarding) {
 			wards(cells, targets, center, lvl, cost);
 
+		} else if (wand instanceof WindWand) {
+			WindWand.tornado(wand, hero, center, cells, targets, primary, cost, lvl, strong);
+
 		} else {
 			Sample.INSTANCE.play(Assets.Sounds.HIT_MAGIC);
 			for (Char ch : targets) {
@@ -516,6 +521,11 @@ public class StaffSpecial {
 		return wand instanceof DamageWand
 				? ((DamageWand) wand).damageRoll()
 				: Random.NormalIntRange(2 + lvl, 8 + 2 * lvl);
+	}
+
+	/** dano do especial para efeitos de fora (varinha do vento) */
+	public static int hitFor(Wand wand, Char ch, boolean full, float strong, int cost) {
+		return damage(wand, ch, full, strong, cost);
 	}
 
 	/** o alvo mirado leva o dano cheio; os outros, 60% */
@@ -653,6 +663,7 @@ public class StaffSpecial {
 		if (w instanceof WandOfRegrowth) return 0x77CC33;
 		if (w instanceof WandOfTransfusion || w instanceof Staves.Vampire) return 0xDD2233;
 		if (w instanceof WandOfWarding) return 0xAA66FF;
+		if (w instanceof WindWand) return WindWand.MINT;
 		return 0x66AAFF;
 	}
 

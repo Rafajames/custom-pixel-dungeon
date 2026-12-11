@@ -720,6 +720,12 @@ enum class GeneralAsset(override val path: String) : Asset {
     HUNTRESS_SPLASH("splashes/huntress.jpg"),
     DUELIST_SPLASH("splashes/duelist.jpg"),
 
+    // fundo animado da tela de título (Shattered 3.x)
+    TITLE_ARCHS("splashes/title/archs.png"),
+    TITLE_BACK_CLUSTERS("splashes/title/back_clusters.png"),
+    TITLE_MID_MIXED("splashes/title/mid_mixed.png"),
+    TITLE_FRONT_SMALL("splashes/title/front_small.png"),
+
     SOMETHING("sprites/items/something.png"),
     WEAPON_HOLDER("sprites/items/weapon_holder.png"),
     ARMOR_HOLDER("sprites/items/armor_holder.png"),
@@ -907,6 +913,7 @@ enum class GeneralAsset(override val path: String) : Asset {
     JAMES_STAFF_VAMPIRE("sprites/items/james_staff_vampire.png"),
     JAMES_STAFF_STORM("sprites/items/james_staff_storm.png"),
     JAMES_STAFF_VOID("sprites/items/james_staff_void.png"),
+    JAMES_WAND_WIND("sprites/items/james_wand_wind.png"),
     JAMES_LUCK_RING("sprites/items/james_luck_ring.png"),
     JAMES_RING_LUCK("sprites/items/james_ring_luck.png"),
     JAMES_RING_SORCERY("sprites/items/james_ring_sorcery.png"),

@@ -10,7 +10,7 @@ import com.watabou.utils.Random;
 /** Partículas nos ícones: varinhas animadas (cada uma com sua magia) e brilho de raridade. */
 public class ItemFx {
 
-	enum Kind { MISSILE, FIRE, FROST, LIGHT, DISINT, CORROSION, BLAST, EARTH, PRISM, WARD, TRANSF, CORRUPT, GROW, VAMP, VOID }
+	enum Kind { MISSILE, FIRE, FROST, LIGHT, DISINT, CORROSION, BLAST, EARTH, PRISM, WARD, TRANSF, CORRUPT, GROW, VAMP, VOID, WIND }
 
 	private static Kind kindOf(Wand w) {
 		if (w instanceof WandOfFireblast) return Kind.FIRE;
@@ -27,6 +27,7 @@ public class ItemFx {
 		if (w instanceof WandOfRegrowth) return Kind.GROW;
 		if (w instanceof Staves.Vampire) return Kind.VAMP;
 		if (w instanceof Staves.Void) return Kind.VOID;
+		if (w instanceof WindWand) return Kind.WIND;
 		return Kind.MISSILE;
 	}
 
@@ -45,7 +46,8 @@ public class ItemFx {
 			{0x5A2D8F, 0x281440},           //CORRUPT
 			{0x7DE0A0, 0x3E9A43},           //GROW
 			{0xCC1133, 0xFF6080},           //VAMP
-			{0x8833CC, 0xC880FF}            //VOID
+			{0x8833CC, 0xC880FF},           //VOID
+			{0xFFFFFF, 0xBFEDE0, 0x8FD9C4}  //WIND
 	};
 
 	/** ponta das varinhas no ícone de 16x16 */
@@ -142,6 +144,7 @@ public class ItemFx {
 				case BLAST: { float a = Random.Float(6.283f); speed.set((float)Math.cos(a)*10, (float)Math.sin(a)*10); life = 0.4f; break; }
 				case EARTH: speed.set(Random.Float(-2, 2), 2); acc.set(0, 30); size = 1.5f; break;
 				case PRISM: color = cols[(int)(Game.timeTotal * 3) % cols.length]; speed.set(Random.Float(-4, 4), Random.Float(-4, 4)); life = 0.5f; break;
+				case WIND: phase = Random.Float(6.283f); speed.set(0); life = 0.7f; break;
 				case WARD: phase = Random.Float(6.283f); speed.set(0); life = 0.8f; break;
 				case TRANSF: speed.set(Random.Float(-1, 1), -5); size = 1.6f; life = 0.9f; break;
 				case CORRUPT: speed.set(Random.Float(-1, 1), -4); size = 1.5f; life = 1f; break;
@@ -159,6 +162,12 @@ public class ItemFx {
 			super.update();
 			float p = left / lifespan;
 			if (full < 0) { am = 0.35f * (p > 0.5f ? (1 - p) * 2 : p * 2); return; }
+			if (kind == Kind.WIND) {
+				//espiral que se abre e é levada para o lado
+				float t = lifespan - left, a = phase + t * 9, r = 1.5f + t * 6;
+				x = cx + (float)Math.cos(a) * r + t * 6;
+				y = cy + (float)Math.sin(a) * r * 0.6f - t * 3;
+			}
 			if (kind == Kind.WARD) {
 				float a = phase + (lifespan - left) * 7;
 				x = cx + (float)Math.cos(a) * 4;

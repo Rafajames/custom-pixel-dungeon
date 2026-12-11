@@ -1,5 +1,26 @@
 # Changelog
 
+## Varinha do Vento
+
+- **Varinha do Vento** nova (entra no sorteio de varinhas). Uma nuvem grossa de fumaça clara sai da ponta da varinha,
+  voa devagar até o primeiro inimigo e o atravessa: só ele leva o golpe (2–6, +1/+2 por nível). Não empurra.
+- **Elementos**: com fogo no alvo, ele pega fogo; na água, o borrifo apaga o fogo e cega um instante. O vento carrega gás,
+  fumaça, vapor e nuvens 2 casas (+1 a cada 3 níveis) pelo corredor do disparo; as chamas do caminho são sopradas
+  para a frente (e explodem o gás se chegarem nele); quem está pegando fogo queima mais.
+- **Especial do cajado (+5)**: uma nuvem ainda mais grossa voa até o alvo, bate em todos da área e vira neblina,
+  que fica alguns turnos e tapa a visão (bom para fugir ou se esconder). Com fogo na área, os inimigos pegam fogo;
+  com água, o borrifo apaga o fogo e cega um instante; com gás, o vento leva a nuvem junto.
+- **Golpe do cajado**: às vezes uma lufada afasta o inimigo uma casa.
+- **Vitrine** (teste automático com `vitrine=1`): monta as cenas da varinha num andar e grava os quadros, para a prévia.
+
+## 11/12/2026 — Abertura animada do Shattered
+
+- A tela de título e os outros menus (ranking, conquistas, novidades, sobre, escolha de jogo) usam o fundo animado
+  do Shattered Pixel Dungeon atual: arcos ao fundo e blocos, tábuas, baús e barris subindo em várias camadas,
+  cada uma numa velocidade. O movimento continua de uma tela para a outra.
+- Código e imagens copiados do Shattered v4.0.3 (`ui/TitleBackground.java`, `splashes/title/*.png`), sem arte nova.
+- O teste automático fotografa a tela de título e o ranking.
+
 ## 11/12/2026 — Correções da auditoria
 
 Relatório completo: https://claude.ai/artifact/8SRhTKNYjpMMRhD7AU5N8B
