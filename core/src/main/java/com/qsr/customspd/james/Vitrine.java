@@ -211,6 +211,7 @@ public class Vitrine {
 
 	private static void hideUi() {
 		for (Gizmo g : Game.scene().snapshot()) {
+			if (g == null) continue;
 			if (g instanceof Window) ((Window) g).hide();
 			else if (g.camera == PixelScene.uiCamera) g.visible = false;
 		}

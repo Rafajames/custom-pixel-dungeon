@@ -313,21 +313,22 @@ public class WindWand extends Staves.Base {
 			protected void updateValues(float p) {
 				float d0 = last * len, d1 = p * len;
 				last = p;
-				for (float d = d0; d <= d1; d += 2f) {
+				for (float d = d0; d <= d1; d += 1f) {
 					float hx = from.x + ux * d, hy = from.y + uy * d;
-					float ph = d * 0.35f;
-					float off = (2.5f + power) * (float) Math.sin(ph);
-					//dois fios trançados
-					Fx.dot(hx + px * off, hy + py * off, -ux * 18 + px * 10 * (float) Math.cos(ph), -uy * 18 + py * 10 * (float) Math.cos(ph),
-							AIR[Random.Int(2)], 1.5f + 0.3f * power, 0.28f);
-					Fx.dot(hx - px * off, hy - py * off, -ux * 18 - px * 10 * (float) Math.cos(ph), -uy * 18 - py * 10 * (float) Math.cos(ph),
-							AIR[2 + Random.Int(2)], 1.2f + 0.3f * power, 0.24f);
-					//riscos de velocidade
-					if (Random.Int(3) == 0) {
-						float s = Random.Float(-5, 5);
-						Fx.dot(hx + px * s, hy + py * s, ux * 120, uy * 120, 0xFFFFFF, 1f, 0.1f);
+					float ph = d * 0.2f;
+					float amp = 2f + power * 0.7f;
+					float o1 = amp * (float) Math.sin(ph), o2 = amp * (float) Math.sin(ph + 2.6f);
+					//dois fios finos e ondulados, trançados
+					Fx.dot(hx + px * o1, hy + py * o1, -ux * 10, -uy * 10, AIR[(int) (d / 5) % 2], 1f + 0.25f * power, 0.22f);
+					if (((int) d) % 2 == 0)
+						Fx.dot(hx + px * o2, hy + py * o2, -ux * 10, -uy * 10, AIR[2 + ((int) (d / 7)) % 2], 1f + 0.2f * power, 0.2f);
+					//riscos de velocidade (tracinhos que correm na frente)
+					if (Random.Int(10) == 0) {
+						float s = Random.Float(-6, 6), sp = Random.Float(140, 200);
+						for (int k = 0; k < 4; k++)
+							Fx.dot(hx + px * s - ux * k, hy + py * s - uy * k, ux * sp, uy * sp, k == 0 ? 0xFFFFFF : AIR[1], 1f, 0.12f);
 					}
-					if (Random.Int(6) == 0) {
+					if (Random.Int(12) == 0) {
 						float s = Random.Float(-4, 4);
 						Fx.dot(hx + px * s, hy + py * s, ux * 30 + Random.Float(-8, 8), uy * 30 + Random.Float(-8, 8), DUST, 1f, 0.35f);
 					}
@@ -352,13 +353,20 @@ public class WindWand extends Staves.Base {
 		}
 	}
 
-	/** redemoinho no ponto de impacto: os grãos giram e se abrem */
+	/** redemoinho no ponto de impacto: três caracóis de vento girando e se abrindo, com poeira */
 	public static void swirl(PointF c, float r, int amount) {
-		for (int i = 0; i < amount; i++) {
-			float a = i * 6.283f / amount + Random.Float(0.3f), rr = Random.Float(0.4f, 1f) * r;
-			float x = (float) Math.cos(a), y = (float) Math.sin(a);
-			Fx.dot(c.x + x * rr, c.y + y * rr * 0.7f, (-y * 70 + x * 25), (x * 70 + y * 25) * 0.7f,
-					Random.Int(5) == 0 ? DUST : AIR[Random.Int(AIR.length)], Random.Float(1, 2.2f), Random.Float(0.25f, 0.4f));
+		float start = Random.Float(6.283f);
+		for (int arm = 0; arm < 3; arm++) {
+			for (int j = 0; j < 12; j++) {
+				float a = start + arm * 2.094f + j * 0.32f, rr = 2 + j * r / 12f;
+				float x = (float) Math.cos(a), y = (float) Math.sin(a);
+				Fx.dot(c.x + x * rr, c.y + y * rr * 0.75f, -y * 55 + x * 20, (x * 55 + y * 20) * 0.75f,
+						j < 4 ? 0xFFFFFF : AIR[1 + j % 3], 1f + (j < 6 ? 0.5f : 0), 0.3f + j * 0.01f);
+			}
+		}
+		for (int i = 0; i < amount / 2; i++) {
+			float a = Random.Float(6.283f), s = Random.Float(20, 45);
+			Fx.dot(c.x, c.y + 4, (float) Math.cos(a) * s, (float) Math.sin(a) * s * 0.5f, DUST, Random.Float(1, 1.6f), 0.35f);
 		}
 	}
 
