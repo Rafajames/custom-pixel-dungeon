@@ -6,6 +6,7 @@ import com.qsr.customspd.actors.Actor;
 import com.qsr.customspd.actors.Char;
 import com.qsr.customspd.assets.Asset;
 import com.qsr.customspd.assets.GeneralAsset;
+import com.qsr.customspd.effects.MagicMissile;
 import com.qsr.customspd.effects.particles.EarthParticle;
 import com.qsr.customspd.tiles.DungeonTilemap;
 import com.watabou.noosa.Camera;
@@ -26,6 +27,8 @@ import com.watabou.utils.Random;
 public class RockShot extends Image {
 
 	private static final float SPEED = 200f;
+	/** marrom da partícula da varinha de terra (MagicMissile.EarthParticle) */
+	public static final int TINT = 0xFFB050;
 
 	private final PointF from = new PointF(), to = new PointF();
 	private float delay, dur, t, arc;
@@ -37,6 +40,8 @@ public class RockShot extends Image {
 		super(Asset.getAssetFilePath(GeneralAsset.THROWING_STONE));
 		this.scale.set(scale);
 		origin.set(width / 2, height / 2);
+		//pedra cinza do jogo pintada com o marrom da magia de terra (o contorno escuro continua)
+		hardlight(TINT);
 		visible = false;
 	}
 
@@ -104,7 +109,7 @@ public class RockShot extends Image {
 		}
 		if (!visible) {
 			visible = true;
-			trail.pour(DUST, fall ? 0.03f : 0.02f);
+			trail.pour(MagicMissile.EarthParticle.FACTORY, fall ? 0.025f : 0.015f);
 		}
 		super.update();
 		t += Game.elapsed;
@@ -122,7 +127,7 @@ public class RockShot extends Image {
 		Emitter dust = new Emitter();
 		dust.pos(to.x - 4, to.y + 2, 8, 2);
 		parent.add(dust);
-		dust.burst(EarthParticle.FACTORY, big ? 4 : 1);
+		dust.burst(MagicMissile.EarthParticle.BURST, big ? 8 : 3);
 		if (big) {
 			Sample.INSTANCE.play(Assets.Sounds.ROCKS, fall ? 0.6f : 0.35f, Random.Float(1.1f, 1.3f));
 			if (fall) Camera.main.shake(1.5f, 0.15f);
@@ -160,6 +165,7 @@ public class RockShot extends Image {
 		public Shard() {
 			super(Asset.getAssetFilePath(GeneralAsset.ROCK));
 			origin.set(width / 2, height / 2);
+			hardlight(TINT);
 		}
 
 		public void reset(float x, float y) {
