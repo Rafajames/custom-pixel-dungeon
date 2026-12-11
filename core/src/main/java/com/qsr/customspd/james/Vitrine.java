@@ -36,7 +36,7 @@ public class Vitrine {
 
 	public static final boolean ON = System.getenv("JAMES_VITRINE") != null && !System.getenv("JAMES_VITRINE").isEmpty();
 
-	private static final String[] SCENES = {"rajada", "gas", "fogo", "tornado", "tornado_fogo"};
+	private static final String[] SCENES = {"tornado_1", "tornado_2", "tornado_3", "tornado_4"};
 	private static final int W = 9, H = 5, ZOOM = 3, EXTRA = 2, TRIGGER = 20, SEED = 8, LENGTH = TRIGGER + 120;
 
 	private static int scene = -1, frame = 0, x0 = -1, y0, wait = 0;
@@ -172,6 +172,10 @@ public class Vitrine {
 				for (int dx = 3; dx <= 7; dx++) for (int dy = -2; dy <= 2; dy++) grass(cell(left + dx, row + dy));
 				//segue igual ao tornado
 			case "tornado":
+			case "tornado_1":
+			case "tornado_2":
+			case "tornado_3":
+			case "tornado_4":
 				rat(cell(left + 5, row));
 				rat(cell(left + 4, row - 1));
 				rat(cell(left + 6, row + 1));
@@ -216,6 +220,7 @@ public class Vitrine {
 
 	private static void trigger(int s, Hero hero, int row, int left) {
 		boolean special = SCENES[s].startsWith("tornado");
+		if (SCENES[s].matches("tornado_\\d")) WindWand.STYLE = SCENES[s].charAt(8) - '1';
 		Wand w = special ? staff.heldWand() : loose;
 		w.curCharges = w.maxCharges;
 		int target = special ? cell(left + 5, row) : cell(left + (SCENES[s].equals("rajada") ? 6 : SCENES[s].equals("gas") ? 6 : 7), row);

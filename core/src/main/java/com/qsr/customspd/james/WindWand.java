@@ -244,56 +244,155 @@ public class WindWand extends Staves.Base {
 		}
 		final int kind = burning ? 1 : wet ? 2 : 0;
 
-		twister(center, StaffSpecial.radius(lvl), kind, cost);
-		Sample.INSTANCE.play(Assets.Sounds.GAS, 1f, 0.7f);
 		Sample.INSTANCE.play(Assets.Sounds.MISS, 1f, 0.6f);
-		Camera.main.shake(2f, 0.4f);
+		Sample.INSTANCE.play(Assets.Sounds.HIT_SLASH, 1f, 1.2f);
 
-		int throwDist = 1 + cost;
-		//o tornado leva o ar junto com os inimigos (gás vira arma; fumaça e vapor saem do caminho)
-		if (gas) blow(cells, step, throwDist + 1);
+		//o vento leva o ar junto (gás vira arma; fumaça e vapor saem do caminho)
+		if (gas) blow(cells, step, 2 + cost);
 
+		//o vento corta: dano, sangramento e espirro de sangue (ninguém é empurrado)
+		PointF from = hero.sprite.center();
 		for (Char ch : targets) {
-			StaffSpecial.hitFor(wand, ch, ch == primary, strong, cost);
+			int dmg = StaffSpecial.hitFor(wand, ch, ch == primary, strong, cost);
+			if (ch.sprite != null) ch.sprite.bloodBurstA(from, dmg);
 			if (!ch.isAlive()) continue;
-			Buff.prolong(ch, Vertigo.class, 1f + cost);
-			if (burning) Elements.ignite(ch, false); //tornado de fogo
+			if (!Char.hasProp(ch, Char.Property.INORGANIC) && !Char.hasProp(ch, Char.Property.UNDEAD))
+				Buff.affect(ch, com.qsr.customspd.actors.buffs.Bleeding.class).set(Math.max(1, dmg / 3f + cost));
+			if (burning) Elements.ignite(ch, false); //vento com fogo: cortes em chamas
 			if (wet) {
-				//tromba d'água: encharca, apaga o fogo e cega um instante
+				//vento com água: borrifo que apaga o fogo e cega um instante
 				Buff.detach(ch, Burning.class);
 				Buff.prolong(ch, Blindness.class, 2f);
 			}
 		}
-		if (burning) {
-			for (int c : cells) {
-				if (Dungeon.level.flamable[c] && Random.Int(2) == 0) GameScene.add(Blob.seed(c, 3, Fire.class));
-			}
-			GasBlast.check();
-		}
-
-		//arremessa na direção do disparo, os da frente primeiro para abrir espaço
-		final int w = Dungeon.level.width(), h = Dungeon.level.height();
-		final int sx = Integer.signum(Math.round((center % w - hero.pos % w) / (float) Math.max(1, Dungeon.level.distance(hero.pos, center))));
-		final int sy = Integer.signum(Math.round((center / w - hero.pos / w) / (float) Math.max(1, Dungeon.level.distance(hero.pos, center))));
-		ArrayList<Char> thrown = new ArrayList<>(targets);
-		Collections.sort(thrown, new Comparator<Char>() {
-			@Override
-			public int compare(Char a, Char b) {
-				int pa = (a.pos % w) * sx + (a.pos / w) * sy, pb = (b.pos % w) * sx + (b.pos / w) * sy;
-				return pb - pa;
-			}
-		});
-		for (Char ch : thrown) {
-			if (!ch.isAlive()) continue;
-			int fx = Math.max(0, Math.min(w - 1, ch.pos % w + sx * 12));
-			int fy = Math.max(0, Math.min(h - 1, ch.pos / w + sy * 12));
-			int far = fx + fy * w;
-			if (far == ch.pos) continue;
-			Ballistica way = new Ballistica(ch.pos, far, Ballistica.MAGIC_BOLT);
-			WandOfBlastWave.throwChar(ch, way, throwDist + bonus(ch), false, true, wand);
-		}
+		if (burning) GasBlast.check();
+		cuts(STYLE, hero, center, targets, StaffSpecial.radius(lvl), kind, cost);
 		Dungeon.observe();
 		GameScene.updateFog();
+	}
+
+	/** jeito de mostrar os cortes do especial (prévia com 4 opções para o James escolher) */
+	public static int STYLE = 0;
+
+	private static final int[][] CUT = {
+			{0xFFFFFF, 0xE6FFF8, 0xBFEDE0, 0x8FD9C4},     //vento
+			{0xFFF3A0, 0xFFB02E, 0xFFFFFF, 0xE8501A},     //fogo
+			{0xFFFFFF, 0xCCEEFF, 0x88CCFF, 0x5AA9E6}};    //água
+
+	/** risco de corte: os pontos aparecem juntos e somem da cauda para a ponta (sensação de golpe) */
+	public static void slashLine(float x0, float y0, float x1, float y1, int[] cols) {
+		float dx = x1 - x0, dy = y1 - y0, len = Math.max(1f, (float) Math.sqrt(dx * dx + dy * dy));
+		for (float d = 0; d <= len; d += 1f) {
+			float k = d / len, thick = (float) Math.sin(k * 3.1416f);
+			Fx.dot(x0 + dx * k, y0 + dy * k, 0, 0, thick > 0.6f ? cols[0] : cols[1], 1f + thick, 0.08f + 0.17f * k);
+		}
+	}
+
+	private static void crossCut(Char ch, int[] cols, float size) {
+		if (ch.sprite == null) return;
+		PointF c = ch.sprite.center();
+		float a = Random.Float(0.5f, 1.1f);
+		for (int i = 0; i < 2; i++, a += 1.6f) {
+			float x = (float) Math.cos(a) * size, y = (float) Math.sin(a) * size;
+			slashLine(c.x - x, c.y - y, c.x + x, c.y + y, cols);
+		}
+	}
+
+	private static void cuts(final int style, final Hero hero, int center, final ArrayList<Char> targets,
+							 final int radius, int kind, final int cost) {
+		final int[] cols = CUT[kind];
+		final PointF c = DungeonTilemap.tileCenterToWorld(center);
+		final Group parent = hero.sprite.parent;
+		final PointF from = hero.sprite.center();
+		float dx0 = c.x - from.x, dy0 = c.y - from.y, l0 = Math.max(1f, (float) Math.sqrt(dx0 * dx0 + dy0 * dy0));
+		final float ux = dx0 / l0, uy = dy0 / l0;
+		switch (style) {
+			default:
+			case 0: //cortes em X em cada inimigo, a nuvem se desfaz no alvo
+				for (Char ch : targets) crossCut(ch, cols, 8);
+				puff(c, 6);
+				break;
+			case 1: //três lâminas de vento giram pela área e passam por cada inimigo
+				parent.add(new Tweener(parent, 0.7f) {
+					@Override
+					protected void updateValues(float p) {
+						float R = radius * DungeonTilemap.SIZE * (0.4f + 0.6f * p);
+						for (int b = 0; b < 3; b++) {
+							float a = p * 12 + b * 2.094f;
+							for (int j = 0; j < 7; j++) {
+								float aa = a - j * 0.09f, rr = R - Math.abs(j - 3) * 0.8f;
+								Fx.dot(c.x + (float) Math.cos(aa) * rr, c.y + (float) Math.sin(aa) * rr * 0.7f, 0, 0,
+										j < 2 ? cols[0] : cols[1 + j % 3], j < 3 ? 2f : 1.3f, 0.06f);
+							}
+						}
+					}
+					@Override
+					protected void onComplete() {
+						super.onComplete();
+						killAndErase();
+					}
+				});
+				for (Char ch : targets) crossCut(ch, cols, 6);
+				break;
+			case 2: //a nuvem se abre num redemoinho baixo, rente ao chão, com cortes piscando
+				parent.add(new Tweener(parent, 0.9f) {
+					float last = 0;
+					@Override
+					protected void updateValues(float p) {
+						float R = radius * DungeonTilemap.SIZE * Math.min(1f, p * 2.5f);
+						float fade = p > 0.7f ? (1 - p) / 0.3f : 1f;
+						for (int ring = 1; ring <= 3; ring++) {
+							float r = R * ring / 3f;
+							for (int k = 0; k < 2; k++) {
+								if (Random.Float() > fade) continue;
+								float a = p * 14 / ring + k * 3.1416f + ring;
+								Puff.at(c.x + (float) Math.cos(a) * r, c.y + 4 + (float) Math.sin(a) * r * 0.45f,
+										-(float) Math.sin(a) * 30, (float) Math.cos(a) * 12, cols[1 + Random.Int(3)], 0.45f, 0.6f, 1.3f, 0.15f);
+							}
+						}
+						if (p - last > 0.15f && !targets.isEmpty()) {
+							last = p;
+							Char ch = targets.get(Random.Int(targets.size()));
+							if (ch.sprite != null) {
+								PointF q = ch.sprite.center();
+								float a = Random.Float(6.283f), x = (float) Math.cos(a) * 7, y = (float) Math.sin(a) * 7;
+								slashLine(q.x - x, q.y - y, q.x + x, q.y + y, cols);
+							}
+						}
+					}
+					@Override
+					protected void onComplete() {
+						super.onComplete();
+						killAndErase();
+					}
+				});
+				break;
+			case 3: //a nuvem atravessa a área e segue em frente; cada inimigo leva um corte longo no sentido do vento
+				for (Char ch : targets) {
+					if (ch.sprite == null) continue;
+					PointF q = ch.sprite.center();
+					slashLine(q.x - ux * 12 - uy * 3, q.y - uy * 12 + ux * 3, q.x + ux * 12 + uy * 3, q.y + uy * 12 - ux * 3, cols);
+				}
+				final float len = (radius + 2) * DungeonTilemap.SIZE;
+				parent.add(new Tweener(parent, len / 140f) {
+					float last = 0;
+					@Override
+					protected void updateValues(float p) {
+						for (float d = last * len; d <= p * len; d += 3f) {
+							float k = d / len, s = Random.Float(-2, 2) * (1 + cost * 0.3f) * (1 + k);
+							Puff.at(c.x + ux * d - uy * s, c.y + uy * d + ux * s, ux * 20, uy * 20,
+									cols[1 + Random.Int(2)], 0.5f * (1 - k), 0.7f, 1.6f + k, 0.4f);
+						}
+						last = p;
+					}
+					@Override
+					protected void onComplete() {
+						super.onComplete();
+						killAndErase();
+					}
+				});
+				break;
+		}
 	}
 
 	// ------------------------------------------------------------------ visual
