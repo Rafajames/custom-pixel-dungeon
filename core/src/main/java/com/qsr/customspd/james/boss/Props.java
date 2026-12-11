@@ -121,7 +121,7 @@ public class Props {
 			if (f != null) f.drain(q);
 		}
 		/** os canos encheram o lago: a alavanca volta */
-		public void reset() {
+		public void close() {
 			on = false;
 			timer = 0;
 			refresh();
