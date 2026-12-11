@@ -533,7 +533,7 @@ public class BossFloor extends Level {
 	public void flood(int q) {
 		if (q < 0) return;
 		for (int c : poolOf(q)) put(c, Terrain.WATER);
-		for (Props.Prop p : props(Props.Lever.class)) if (quadrant(p.pos) == q && p.on) ((Props.Lever) p).reset();
+		for (Props.Prop p : props(Props.Lever.class)) if (quadrant(p.pos) == q && p.on) ((Props.Lever) p).close();
 		Sample.INSTANCE.play(Assets.Sounds.WATER);
 		GLog.w("A água volta a encher um dos lagos.");
 	}
