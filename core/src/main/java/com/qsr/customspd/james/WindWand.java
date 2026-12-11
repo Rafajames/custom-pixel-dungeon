@@ -298,34 +298,29 @@ public class WindWand extends Staves.Base {
 
 	// ------------------------------------------------------------------ visual
 
-	/**
-	 * Nuvenzinha de ar: a mesma textura macia dos gases do Shattered (steam), clareada,
-	 * girando devagar, crescendo e sumindo.
-	 */
-	public static class Puff extends com.watabou.noosa.Image {
-		private float life, left, peak, s0, s1;
+	/** verde-menta escuro escolhido pelo James para os riscos de vento */
+	public static final int STREAK = 0x8FD9C4;
 
-		public Puff() {
-			super(com.qsr.customspd.assets.Asset.getAssetFilePath(GeneralAsset.STEAM));
+	/** risco ondulado de vento (sprite james_wind.png, 9x3), virado na direção em que corre */
+	public static class Wisp extends com.watabou.noosa.Image {
+		private float life, left;
+
+		public Wisp() {
+			super(com.qsr.customspd.assets.Asset.getAssetFilePath(GeneralAsset.JAMES_WIND));
 			origin.set(width / 2f, height / 2f);
 		}
 
-		public static Puff at(float x, float y, float vx, float vy, int color, float peak, float s0, float s1, float life) {
-			Puff p = new Puff();
-			p.x = x - p.origin.x;
-			p.y = y - p.origin.y;
-			p.speed.set(vx, vy);
-			p.hardlight(color);
-			p.peak = peak;
-			p.s0 = s0;
-			p.s1 = s1;
-			p.life = p.left = life;
-			p.angle = Random.Float(360);
-			p.angularSpeed = Random.Float(-240, 240);
-			p.scale.set(s0);
-			p.am = 0;
-			GameScene.effect(p);
-			return p;
+		public static Wisp at(float x, float y, float vx, float vy, int color, float life) {
+			Wisp w = new Wisp();
+			w.x = x - w.origin.x;
+			w.y = y - w.origin.y;
+			w.speed.set(vx, vy);
+			w.angle = (float) Math.toDegrees(Math.atan2(vy, vx));
+			w.hardlight(color);
+			w.life = w.left = life;
+			w.am = 0;
+			GameScene.effect(w);
+			return w;
 		}
 
 		@Override
@@ -337,100 +332,65 @@ public class WindWand extends Staves.Base {
 				return;
 			}
 			float p = 1 - left / life;
-			am = peak * (float) Math.sqrt(p < 0.25f ? p * 4 : (1 - p) / 0.75f);
-			scale.set(s0 + (s1 - s0) * p);
+			am = p < 0.2f ? p * 5 : (1 - p) / 0.8f;
 		}
 	}
 
-	/**
-	 * rajada no estilo do Shattered: uma frente de ar (nuvens macias claras girando) que avança,
-	 * deixa um rastro que se abre e se desfaz, com riscos finos e transparentes de vento correndo ao lado
-	 */
+	/** rajada: riscos ondulados verde-menta correndo dos lados do caminho, poucos e rápidos */
 	public static void gust(Group parent, final PointF from, final PointF to, final int power, final Callback done) {
 		final float dx = to.x - from.x, dy = to.y - from.y;
 		final float len = Math.max(1f, (float) Math.sqrt(dx * dx + dy * dy));
 		final float ux = dx / len, uy = dy / len, px = -uy, py = ux;
-		final float time = Math.max(0.15f, len / 160f);
-		final float big = 1f + 0.15f * power;
-		puff(from, 3);
+		final float time = Math.max(0.15f, len / 180f);
 		parent.add(new Tweener(parent, time) {
 			float last = 0;
+			int side = 1;
 
 			@Override
 			protected void updateValues(float p) {
 				float d0 = last * len, d1 = p * len;
 				last = p;
-				for (float d = d0; d <= d1; d += 7f) {
-					float hx = from.x + ux * d, hy = from.y + uy * d;
-					//frente da rajada: nuvem clara e mais forte
-					float s = Random.Float(-2.5f, 2.5f) * big;
-					Puff.at(hx + px * s, hy + py * s, ux * 25 + px * s * 4, uy * 25 + py * s * 4,
-							AIR[Random.Int(2)], 0.75f, 0.5f * big, 1.3f * big, 0.3f);
-					//rastro: nuvens mais fracas que se abrem para os lados e ficam para trás
-					if (Random.Int(4) == 0) {
-						float side = Random.Int(2) == 0 ? -1 : 1;
-						Puff.at(hx + px * side * 3, hy + py * side * 3, -ux * 12 + px * side * 14, -uy * 12 + py * side * 14,
-								AIR[1 + Random.Int(3)], 0.4f, 0.6f * big, 1.8f * big, 0.5f);
-					}
-				}
-				//riscos de vento (como as partículas de vento dos andares, mas rápidos)
-				if (Random.Int(5) < 2) {
-					float d = Random.Float(d0, d1 + 1), s = Random.Float(-7, 7) * big;
-					streak(from.x + ux * d + px * s, from.y + uy * d + py * s, ux, uy, Random.Float(150, 220));
+				//um risco a cada ~9 pixels, alternando os lados (e o do meio, mais forte, na ponta)
+				for (float d = (float) Math.ceil(d0 / 9f) * 9f; d <= d1; d += 9f) {
+					side = -side;
+					float off = side * Random.Float(3f, 6f + power);
+					float sp = Random.Float(110, 160);
+					Wisp.at(from.x + ux * d + px * off, from.y + uy * d + py * off, ux * sp, uy * sp,
+							Random.Int(4) == 0 ? AIR[2] : STREAK, 0.35f);
 				}
 			}
 
 			@Override
 			protected void onComplete() {
 				super.onComplete();
-				swirl(to, 7 + 2 * power, 5 + power);
+				swirl(to, 6 + 2 * power, 4 + power);
 				if (done != null) done.call();
 				killAndErase();
 			}
 		});
 	}
 
-	/** risco fino e transparente de vento: alguns pixels em fila correndo juntos */
-	private static void streak(float x, float y, float ux, float uy, float sp) {
-		int n = 3 + Random.Int(4);
-		for (int i = 0; i < n; i++) {
-			Fx.dot(x - ux * i, y - uy * i, ux * sp, uy * sp, i == 0 ? 0xFFFFFF : 0xDDF5EE, 1f, 0.12f + 0.01f * i);
-		}
-	}
-
-	/** lufada pequena que se abre em volta de um ponto */
+	/** lufada pequena: riscos que se abrem em volta de um ponto */
 	public static void puff(PointF c, int amount) {
+		amount = Math.max(2, amount / 2);
 		for (int i = 0; i < amount; i++) {
-			float a = Random.Float(6.283f), s = Random.Float(12, 25);
-			Puff.at(c.x, c.y, (float) Math.cos(a) * s, (float) Math.sin(a) * s, AIR[Random.Int(3)], 0.5f, 0.4f, 1.2f, 0.35f);
+			float a = i * 6.283f / amount + Random.Float(0.4f), s = Random.Float(40, 70);
+			Wisp.at(c.x, c.y, (float) Math.cos(a) * s, (float) Math.sin(a) * s, STREAK, 0.3f);
 		}
 	}
 
-	/** redemoinho no impacto: nuvens girando em volta do ponto e se abrindo, riscos curvos e um pouco de poeira */
+	/** impacto: riscos girando em volta do alvo (redemoinho) */
 	public static void swirl(PointF c, float r, int amount) {
-		for (int i = 0; i < amount; i++) {
-			float a = i * 6.283f / amount, rr = r * Random.Float(0.5f, 0.9f);
-			float x = (float) Math.cos(a), y = (float) Math.sin(a);
-			Puff.at(c.x + x * rr * 0.5f, c.y + y * rr * 0.35f, -y * 50 + x * 22, (x * 50 + y * 22) * 0.7f,
-					AIR[Random.Int(3)], 0.55f, 0.5f, 1.6f, 0.45f);
-		}
-		//dois caracóis de risco fino girando
 		float start = Random.Float(6.283f);
-		for (int arm = 0; arm < 2; arm++) {
-			for (int j = 0; j < 9; j++) {
-				float a = start + arm * 3.14f + j * 0.35f, rr = 3 + j * r / 9f;
-				float x = (float) Math.cos(a), y = (float) Math.sin(a);
-				Fx.dot(c.x + x * rr, c.y + y * rr * 0.7f, -y * 45, x * 45 * 0.7f, j < 3 ? 0xFFFFFF : AIR[1 + j % 2], 1f, 0.25f);
-			}
-		}
-		for (int i = 0; i < amount / 3; i++) {
-			float a = Random.Float(6.283f), s = Random.Float(15, 35);
-			Puff.at(c.x, c.y + 5, (float) Math.cos(a) * s, (float) Math.sin(a) * s * 0.4f, DUST, 0.35f, 0.4f, 1.2f, 0.4f);
+		for (int i = 0; i < amount; i++) {
+			float a = start + i * 6.283f / amount;
+			float x = (float) Math.cos(a), y = (float) Math.sin(a);
+			Wisp.at(c.x + x * r * 0.6f, c.y + y * r * 0.4f, -y * 60, x * 40, i % 3 == 0 ? AIR[2] : STREAK, 0.35f);
 		}
 	}
 
 	private static final int[][] TWISTER = {
-			{0xFFFFFF, 0xE6FFF8, 0xBFEDE0, 0x8FD9C4, 0xB8AE98},     //vento
+			{0xBFEDE0, 0x8FD9C4, 0x8FD9C4, 0x5FB9A2, 0xB8AE98},     //vento
 			{0xFFF3A0, 0xFFB02E, 0xE8501A, 0xFFFFFF, 0x7A1D12},     //fogo
 			{0xFFFFFF, 0xCCEEFF, 0x88CCFF, 0x5AA9E6, 0xBFEDE0}};    //água
 
@@ -470,12 +430,11 @@ public class WindWand extends Staves.Base {
 				if (Random.Int(3) == 0 && Random.Float() < fade) {
 					float h = Random.Float(top), r = 2f + h * 0.42f, a = t * 15 + Random.Float(6.283f);
 					float x = (float) Math.cos(a), y = (float) Math.sin(a);
-					Puff.at(c.x + x * r, c.y + 4 - h + y * r * 0.28f, -y * r * 6, -8, cols[Random.Int(3)],
-							0.45f, 0.5f + h / 40f, 1.2f + h / 25f, 0.3f);
+					Wisp.at(c.x + x * r, c.y + 4 - h + y * r * 0.28f, -y * 70, x * 20, cols[1 + Random.Int(2)], 0.25f);
 				}
 				if (Random.Int(8) == 0) {
 					float a = Random.Float(6.283f);
-					Puff.at(c.x + (float) Math.cos(a) * 5, c.y + 5, (float) Math.cos(a) * 25, -6, cols[4], 0.35f, 0.5f, 1.4f, 0.4f);
+					Wisp.at(c.x + (float) Math.cos(a) * 6, c.y + 5, (float) Math.cos(a) * 40, -4, cols[4], 0.3f);
 				}
 				//fiapos soltos que escapam do topo
 				if (Random.Int(2) == 0) {
