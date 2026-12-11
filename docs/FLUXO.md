@@ -49,7 +49,6 @@ Versões antigas da pilha de branches ficaram guardadas como etiquetas `arquivo/
 | `docs/` | Documentação (índice em `docs/README.md`) |
 | `.github/workflows/apk.yml` | Testes + APK; publica o APK quando é o `main` |
 | `.github/workflows/teste.yml` | Teste automático jogando os andares (Actions → Run workflow); resultado no branch `relatorio` |
-| `.github/workflows/arquivar.yml` | Uso único: guarda branches antigos como etiquetas `arquivo/...` e apaga |
 | `tools/` | Scripts: `ciclo.sh` (testar/publicar) e geradores de arte e mapas (`make_*.py`) |
 
 ## Publicação do APK (não quebrar)
