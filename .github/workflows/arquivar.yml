@@ -1,0 +1,44 @@
+# Uso único: guarda os branches antigos da pilha como etiquetas arquivo/<nome> e apaga os branches.
+# Rodar em Actions -> "Arquivar branches antigos" -> Run workflow.
+# Nada se perde: cada branch vira uma etiqueta no mesmo commit antes de ser apagado.
+name: Arquivar branches antigos
+on:
+  workflow_dispatch:
+    inputs:
+      incluir_apk:
+        description: "Arquivar também o branch apk (só depois que main publicar o APK)"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+jobs:
+  arquivar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Arquivar e apagar
+        env:
+          BRANCHES: "aldeia aneis ccr-315be71a-4dd36l chefes-arenas cidade corrige-sprite efeitos elementos equilibrio-chefes especial-cajado feature/complete-game-evolution final fogo-armaduras forja gelo-circulo grupoA itens4 itens56 medir melhorias mini-regioes paredes-gramas regiao1 regiao2 regiao3 regiao4 regiao5 regiao6 stage talentos teste-andares varinhas "
+          INCLUIR_APK: ${{ inputs.incluir_apk }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          set -u
+          arquivar() {
+            b="$1"
+            if ! git rev-parse -q --verify "refs/remotes/origin/$b" >/dev/null; then echo "já não existe: $b"; return; fi
+            git push origin "refs/remotes/origin/$b:refs/tags/arquivo/$b" || { echo "FALHOU etiqueta $b"; return; }
+            git push origin --delete "$b" && echo "arquivado: $b -> arquivo/$b"
+          }
+          for b in $BRANCHES; do arquivar "$b"; done
+          # margarita (jogo original) passa a se chamar original
+          if git rev-parse -q --verify refs/remotes/origin/margarita >/dev/null; then
+            git push origin refs/remotes/origin/margarita:refs/heads/original
+            if [ "$DEFAULT_BRANCH" = "margarita" ]; then
+              echo "margarita ainda é o branch padrão: troque para main em Settings e rode de novo para apagá-lo."
+            else
+              arquivar margarita
+            fi
+          fi
+          if [ "$INCLUIR_APK" = "true" ]; then arquivar apk; fi

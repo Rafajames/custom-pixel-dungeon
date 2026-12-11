@@ -28,10 +28,11 @@ grep "FALHA\|FIM" /tmp/relatorio.txt
 grep -q FALHA /tmp/relatorio.txt && exit 1
 grep -q FIM /tmp/relatorio.txt || { echo "TESTE NAO TERMINOU"; tail -20 /tmp/relatorio.txt; exit 1; }
 if [ "$PUB" = publicar ]; then
-  git fetch -q origin apk
-  if git merge-base --is-ancestor origin/apk HEAD; then
-    git -c push.negotiate=true push -q origin "$BR":apk && echo "PUBLICADO (APK pronto em ~2 min)"
+  # publicar = levar o branch para o main (só avança, nunca reescreve); o CI publica o APK do main
+  git fetch -q origin main
+  if git merge-base --is-ancestor origin/main HEAD; then
+    git -c push.negotiate=true push -q origin "$BR":main && echo "PUBLICADO (APK pronto em ~2 min)"
   else
-    echo "APK MUDOU POR OUTRA CONVERSA: fazer rebase em origin/apk antes de publicar"; exit 1
+    echo "MAIN MUDOU POR OUTRA CONVERSA: fazer rebase em origin/main antes de publicar"; exit 1
   fi
 fi

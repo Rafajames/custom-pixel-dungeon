@@ -19,8 +19,15 @@ O jogo pronto mora no branch **`main`**. Tudo que está ali é o que o app baixa
 
 Regras simples:
 - Um assunto por branch. Se for grande, divida em PRs menores.
-- Nada vai direto para o `main` sem PR.
-- Anote a mudança em `docs/CHANGELOG.md` no mesmo PR.
+- Nada entra no `main` sem os testes passarem: ou pelo PR (CI verde), ou pelo atalho abaixo.
+- Anote a mudança em `docs/CHANGELOG.md` no mesmo branch.
+
+## Atalho: testar e publicar de uma vez
+
+`tools/ciclo.sh rapido publicar` (no branch de trabalho): roda o teste dos andares no CI e, se passar,
+leva o branch para o `main` (só avança, nunca apaga nada do `main`). Se outra pessoa/conversa publicou antes,
+ele para e pede `git rebase origin/main`. É o caminho usado pelo Claude quando você já aprovou a mudança.
+`tools/ciclo.sh completo publicar` joga os 137 andares (para mudanças em mapas e geração de níveis).
 
 ## Branches que não são de trabalho
 
@@ -41,7 +48,9 @@ Versões antigas da pilha de branches ficaram guardadas como etiquetas `arquivo/
 | `core/src/test/` | Testes automáticos (rodam no CI) |
 | `docs/` | Documentação (índice em `docs/README.md`) |
 | `.github/workflows/apk.yml` | Testes + APK; publica o APK quando é o `main` |
-| `.github/workflows/teste.yml` | Teste automático jogando os andares; resultado no branch `relatorio` |
+| `.github/workflows/teste.yml` | Teste automático jogando os andares (Actions → Run workflow); resultado no branch `relatorio` |
+| `.github/workflows/arquivar.yml` | Uso único: guarda branches antigos como etiquetas `arquivo/...` e apaga |
+| `tools/` | Scripts: `ciclo.sh` (testar/publicar) e geradores de arte e mapas (`make_*.py`) |
 
 ## Publicação do APK (não quebrar)
 

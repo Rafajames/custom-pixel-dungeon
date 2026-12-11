@@ -1,7 +1,6 @@
 name: Teste dos andares
+# Rodar em Actions -> "Teste dos andares" -> Run workflow (escolha o branch a testar).
 on:
-  push:
-    branches: [teste-andares]
   workflow_dispatch:
     inputs:
       rapido:
