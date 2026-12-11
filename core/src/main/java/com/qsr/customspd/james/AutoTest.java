@@ -127,6 +127,49 @@ public class AutoTest {
 		shotFrames = 0;
 	}
 
+	/** prévia: abre a ficha de cada item mudado neste branch (JAMES_FICHAS) e fotografa */
+	private static ArrayList<Item> fichas;
+	private static int ficha = 0, fichaFrames = 0;
+
+	private static void fichaShots() {
+		if (fichas == null) {
+			try {
+				fichas = ItemCheck.changed(AutoTest::log);
+			} catch (Throwable e) {
+				log("FALHA prévia dos itens: " + e);
+				fichas = new ArrayList<>();
+			}
+			if (!fichas.isEmpty()) log("INFO prévia de " + fichas.size() + " item(ns)");
+			return;
+		}
+		if (!(Game.scene() instanceof GameScene)) {
+			ficha = fichas.size();
+			return;
+		}
+		Item item = fichas.get(ficha);
+		if (fichaFrames == 0) {
+			for (Gizmo g : Game.scene().snapshot()) if (g instanceof Window) ((Window) g).hide();
+		}
+		if (fichaFrames == 5) {
+			try {
+				GameScene.show(new com.qsr.customspd.windows.WndInfoItem(item));
+			} catch (Throwable e) {
+				log("FALHA prévia " + item.getClass().getSimpleName() + ": " + e);
+				ficha++;
+				fichaFrames = 0;
+				return;
+			}
+		}
+		if (++fichaFrames < 25) return;
+		String name = item.getClass().getName();
+		name = name.substring(name.lastIndexOf('.') + 1).replace('$', '.');
+		shot("ficha_" + name);
+		log("OK prévia " + name);
+		for (Gizmo g : Game.scene().snapshot()) if (g instanceof Window) ((Window) g).hide();
+		ficha++;
+		fichaFrames = 0;
+	}
+
 	/** volta no tempo de verdade e confere o jogo novo */
 	private static void timeTravel() {
 		if (travel < 0) {
@@ -233,7 +276,8 @@ public class AutoTest {
 			return;
 		}
 		if (index >= 0 && floors != null && index >= floors.size()) {
-			if (shotIdx < ARENA_SHOTS.length) arenaShots();
+			if (fichas == null || ficha < fichas.size()) fichaShots();
+			else if (shotIdx < ARENA_SHOTS.length) arenaShots();
 			else timeTravel();
 			return;
 		}

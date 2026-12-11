@@ -6,6 +6,25 @@ DIR=${1:-resultado}
 REL="$DIR/relatorio.txt"
 RUN_URL="${GITHUB_SERVER_URL:-https://github.com}/${GITHUB_REPOSITORY:-}/actions/runs/${GITHUB_RUN_ID:-}"
 status=0
+
+# guarda as fichas em previas/<branch>/ (branch só de imagens, sem reescrever o histórico)
+publicar_previas() {
+  local src=$1 pasta=$2 tmp
+  tmp=$(mktemp -d)
+  local url="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+  for tentativa in 1 2 3 4; do
+    rm -rf "$tmp/r"
+    if git clone -q --depth 1 -b previas "$url" "$tmp/r" 2>/dev/null; then :; else
+      git init -q -b previas "$tmp/r" && git -C "$tmp/r" remote add origin "$url"
+    fi
+    mkdir -p "$tmp/r/$pasta" && rm -f "$tmp/r/$pasta"/ficha_*.png && cp "$src"/ficha_*.png "$tmp/r/$pasta/"
+    git -C "$tmp/r" -c user.name=teste -c user.email=teste@users.noreply.github.com add -A
+    git -C "$tmp/r" -c user.name=teste -c user.email=teste@users.noreply.github.com commit -qm "Prévia de $pasta ($GITHUB_SHA)" || return 0
+    git -C "$tmp/r" push -q origin previas && return 0
+    sleep $((tentativa * 3))
+  done
+  return 1
+}
 {
   if [ ! -f "$REL" ]; then
     echo "### ❌ Teste dos andares: o jogo não compilou ou não abriu"
@@ -27,6 +46,17 @@ status=0
     echo "Andares jogados: **$andares** · Itens conferidos: **${itens:-?}**"
     if [ "$falhas" -gt 0 ]; then
       echo; echo '```'; grep "FALHA" "$REL" | head -60; echo '```'
+    fi
+  fi
+  # prévia: fichas dos itens mudados, guardadas no branch previas para aparecerem no PR
+  if ls "$DIR"/ficha_*.png >/dev/null 2>&1 && [ -n "${BRANCH:-}" ] && [ "$BRANCH" != main ]; then
+    pasta=$(echo "$BRANCH" | tr '/' '-')
+    if publicar_previas "$DIR" "$pasta"; then
+      echo; echo "#### Prévia dos itens mudados"; echo
+      for f in "$DIR"/ficha_*.png; do
+        n=$(basename "$f" .png); n=${n#ficha_}
+        echo "**$n**<br><img src=\"https://raw.githubusercontent.com/$GITHUB_REPOSITORY/previas/$pasta/$(basename "$f")?v=${GITHUB_RUN_ID:-0}\" width=\"480\"><br>"
+      done
     fi
   fi
   echo

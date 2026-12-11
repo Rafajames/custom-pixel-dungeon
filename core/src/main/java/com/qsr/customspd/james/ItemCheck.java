@@ -129,6 +129,43 @@ public class ItemCheck {
 		}
 	}
 
+	/**
+	 * Itens mudados neste branch (para a prévia): JAMES_FICHAS traz os nomes dos arquivos .java e os caminhos
+	 * dos .png que mudaram, separados por vírgula. Entra o item cuja classe (ou a classe de fora) tem um desses
+	 * nomes, ou cujo desenho é um desses .png.
+	 */
+	public static ArrayList<Item> changed(Consumer<String> log) {
+		ArrayList<Item> out = new ArrayList<>();
+		String env = System.getenv("JAMES_FICHAS");
+		if (env == null || env.trim().isEmpty()) return out;
+		HashSet<String> keys = new HashSet<>();
+		for (String k : env.split(",")) if (!k.trim().isEmpty()) keys.add(k.trim());
+		for (Class<?> type : find(log)) {
+			Class<?> top = type;
+			while (top.getEnclosingClass() != null) top = top.getEnclosingClass();
+			boolean pick = keys.contains(type.getSimpleName()) || keys.contains(top.getSimpleName());
+			Item item;
+			try {
+				Constructor<?> k = type.getDeclaredConstructor();
+				k.setAccessible(true);
+				item = (Item) k.newInstance();
+				item.random();
+				item.identify();
+			} catch (Throwable e) {
+				continue;
+			}
+			if (!pick) {
+				try {
+					String path = Asset.getAssetFilePath(item.image());
+					for (String key : keys) if (key.endsWith(".png") && key.endsWith(path)) pick = true;
+				} catch (Throwable ignored) {
+				}
+			}
+			if (pick && out.size() < 30) out.add(item);
+		}
+		return out;
+	}
+
 	private static String label(Class<?> type) {
 		String n = type.getName();
 		return n.substring(n.lastIndexOf('.') + 1).replace('$', '.');
@@ -141,7 +178,7 @@ public class ItemCheck {
 	}
 
 	/** acha todas as classes concretas de item, lendo a pasta ou o .jar onde o jogo foi compilado */
-	private static ArrayList<Class<?>> find(Consumer<String> log) {
+	static ArrayList<Class<?>> find(Consumer<String> log) {
 		ArrayList<String> names = new ArrayList<>();
 		try {
 			URL where = Item.class.getProtectionDomain().getCodeSource().getLocation();
@@ -172,6 +209,10 @@ public class ItemCheck {
 			} catch (Throwable ignored) {
 			}
 		}
+		//classes-base (Ring, Artifact, ExoticPotion...) não são itens de verdade: só as que ninguém estende
+		HashSet<Class<?>> parents = new HashSet<>();
+		for (Class<?> c : out) parents.add(c.getSuperclass());
+		out.removeIf(parents::contains);
 		return out;
 	}
 
