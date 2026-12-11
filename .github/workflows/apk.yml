@@ -1,9 +1,15 @@
 name: APK
+# Roda em todo push (qualquer branch): testes + APK de teste guardado no Actions.
+# Só no branch principal (main) o APK é publicado no release `latest`,
+# que é o link que o botão de atualizar do app usa. Não mude o nome do release nem do arquivo.
 on:
   push:
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: apk-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -29,7 +35,8 @@ jobs:
           path: android/build/outputs/apk/debug/*.apk
           if-no-files-found: error
       - name: Publicar atualizacao
-        if: github.ref == 'refs/heads/apk'
+        # `apk` continua publicando só durante a mudança para `main`; tirar depois que `apk` for arquivado.
+        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/apk'
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
