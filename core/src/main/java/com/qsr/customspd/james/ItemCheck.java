@@ -155,8 +155,7 @@ public class ItemCheck {
 			try {
 				Constructor<?> k = type.getDeclaredConstructor();
 				k.setAccessible(true);
-				item = (Item) k.newInstance();
-				item.random();
+				item = (Item) k.newInstance(); //sem sortear: a prévia mostra o item limpo, sem maldição
 				item.identify();
 			} catch (Throwable e) {
 				continue;

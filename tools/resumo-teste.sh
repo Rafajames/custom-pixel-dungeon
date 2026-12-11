@@ -73,6 +73,8 @@ cat "$DIR/resumo.md"
 if [ -n "${BRANCH:-}" ] && command -v gh >/dev/null; then
   owner=${GITHUB_REPOSITORY%%/*}
   pr=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&head=$owner:$BRANCH" -q '.[0].number' 2>/dev/null)
+  # só o envio mais novo do branch atualiza o comentário (um teste antigo terminando depois não sobrescreve)
+  [ -n "$pr" ] && [ "$(gh api "repos/$GITHUB_REPOSITORY/pulls/$pr" -q .head.sha 2>/dev/null)" != "${GITHUB_SHA:-}" ] && pr=""
   if [ -n "$pr" ]; then
     body="<!-- teste-dos-andares -->
 $(cat "$DIR/resumo.md")"
