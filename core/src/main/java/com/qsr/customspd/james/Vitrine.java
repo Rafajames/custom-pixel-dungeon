@@ -36,7 +36,7 @@ public class Vitrine {
 
 	public static final boolean ON = System.getenv("JAMES_VITRINE") != null && !System.getenv("JAMES_VITRINE").isEmpty();
 
-	private static final String[] SCENES = {"tornado_1", "tornado_2", "tornado_3", "tornado_4"};
+	private static final String[] SCENES = {"tornado_1", "tornado_2", "tornado_3", "tornado_4"}; //tornado_N: opção N do projétil do especial;
 	private static final int W = 9, H = 5, ZOOM = 3, EXTRA = 2, TRIGGER = 20, SEED = 8, LENGTH = TRIGGER + 120;
 
 	private static int scene = -1, frame = 0, x0 = -1, y0, wait = 0;
@@ -221,7 +221,10 @@ public class Vitrine {
 
 	private static void trigger(int s, Hero hero, int row, int left) {
 		boolean special = SCENES[s].startsWith("tornado");
-		if (SCENES[s].matches("tornado_\\d")) WindWand.STYLE = SCENES[s].charAt(8) - '1';
+		if (SCENES[s].matches("tornado_\\d")) {
+			WindWand.BOLT = SCENES[s].charAt(8) - '0';
+			WindWand.STYLE = 1; //lâminas girando
+		}
 		Wand w = special ? staff.heldWand() : loose;
 		w.curCharges = w.maxCharges;
 		int target = special ? cell(left + 5, row) : cell(left + (SCENES[s].equals("rajada") ? 6 : SCENES[s].equals("gas") ? 6 : 7), row);

@@ -633,7 +633,16 @@ public class WindWand extends Staves.Base {
 	 * projétil do especial (ideia do James): a nuvem sai girando como um tornado deitado,
 	 * com a ponta fina presa na varinha e a parte larga na frente; no alvo ela se levanta no tornado
 	 */
+	/** como a magia viaja até o alvo no especial (prévia com opções para o James) */
+	public static int BOLT = 0;
+
 	public static void bolt(Group parent, Char from, int cell, final int cost, final Callback done) {
+		switch (BOLT) {
+			case 1: crescent(parent, from, cell, cost, done); return;
+			case 2: thickGust(parent, from, cell, cost, done); return;
+			case 3: airBall(parent, from, cell, cost, done); return;
+			case 4: waves(parent, from, cell, cost, done); return;
+		}
 		PointF center = from.sprite.center();
 		final PointF to = DungeonTilemap.raisedTileCenterToWorld(cell);
 		float dx0 = to.x - center.x, dy0 = to.y - center.y;
@@ -669,5 +678,101 @@ public class WindWand extends Staves.Base {
 				killAndErase();
 			}
 		});
+	}
+
+	/** ponta da varinha e direção até o alvo: {tipX, tipY, toX, toY, ux, uy, len} */
+	private static float[] aim(Char from, int cell) {
+		PointF center = from.sprite.center();
+		PointF to = DungeonTilemap.raisedTileCenterToWorld(cell);
+		float dx0 = to.x - center.x, dy0 = to.y - center.y;
+		float l0 = Math.max(1f, (float) Math.sqrt(dx0 * dx0 + dy0 * dy0));
+		float tx = center.x + dx0 / l0 * 6, ty = center.y + dy0 / l0 * 6 - 2;
+		float dx = to.x - tx, dy = to.y - ty, len = Math.max(1f, (float) Math.sqrt(dx * dx + dy * dy));
+		return new float[]{tx, ty, to.x, to.y, dx / len, dy / len, len};
+	}
+
+	private static abstract class Travel extends Tweener {
+		Travel(Group parent, float time) { super(parent, time); }
+		Callback done;
+		@Override
+		protected void onComplete() {
+			super.onComplete();
+			if (done != null) done.call();
+			killAndErase();
+		}
+	}
+
+	/** opção 1: uma lâmina de vento em meia-lua (fumaça clara com fio branco) voando devagar até o alvo */
+	private static void crescent(Group parent, Char from, int cell, final int cost, Callback done) {
+		final float[] a = aim(from, cell);
+		final float time = Math.max(0.4f, a[6] / 85f), r = 7 + cost;
+		Travel t = new Travel(parent, time) {
+			@Override
+			protected void updateValues(float p) {
+				float hx = a[0] + a[4] * a[6] * p, hy = a[1] + a[5] * a[6] * p;
+				float base = (float) Math.atan2(a[5], a[4]);
+				for (int j = -5; j <= 5; j++) {
+					float ang = base + j * 0.22f, k = 1 - Math.abs(j) / 6f;
+					float x = hx + (float) Math.cos(ang) * r - a[4] * r, y = hy + (float) Math.sin(ang) * r - a[5] * r;
+					Fx.dot(x, y, 0, 0, k > 0.6f ? 0xFFFFFF : AIR[1], 1f + 1.2f * k, 0.05f);
+					if (Random.Int(3) == 0) Puff.at(x - a[4] * 3, y - a[5] * 3, -a[4] * 15, -a[5] * 15, AIR[1 + Random.Int(3)], 0.35f * k, 0.5f, 1.2f, 0.3f);
+				}
+			}
+		};
+		t.done = done;
+		parent.add(t);
+	}
+
+	/** opção 2: a mesma nuvem da rajada (a aprovada), mais grossa e com o miolo mais claro */
+	private static void thickGust(Group parent, Char from, int cell, int cost, Callback done) {
+		gust(parent, from.sprite.center(), DungeonTilemap.raisedTileCenterToWorld(cell), cost + 3, done);
+	}
+
+	/** opção 3: uma bola de ar girando (visto de cima, como um ciclone pequeno) que rola até o alvo deixando rastro */
+	private static void airBall(Group parent, Char from, int cell, final int cost, Callback done) {
+		final float[] a = aim(from, cell);
+		final float time = Math.max(0.4f, a[6] / 75f), r = 5 + cost * 0.7f;
+		Travel t = new Travel(parent, time) {
+			@Override
+			protected void updateValues(float p) {
+				float hx = a[0] + a[4] * a[6] * p, hy = a[1] + a[5] * a[6] * p, spin = p * time * 16;
+				for (int arm = 0; arm < 3; arm++) {
+					for (int j = 0; j < 6; j++) {
+						float ang = spin + arm * 2.094f + j * 0.45f, rr = 1 + j * r / 6f;
+						Fx.dot(hx + (float) Math.cos(ang) * rr, hy + (float) Math.sin(ang) * rr * 0.8f, 0, 0,
+								j < 2 ? 0xFFFFFF : AIR[1 + j % 3], j < 3 ? 1.6f : 1.1f, 0.05f);
+					}
+				}
+				if (Random.Int(2) == 0) Puff.at(hx, hy, -a[4] * 10, -a[5] * 10, AIR[Random.Int(3)], 0.4f, 0.8f, 1.6f, 0.45f);
+			}
+		};
+		t.done = done;
+		parent.add(t);
+	}
+
+	/** opção 4: três ondas de ar (arcos de fumaça de lado) que saem uma atrás da outra */
+	private static void waves(Group parent, Char from, int cell, final int cost, Callback done) {
+		final float[] a = aim(from, cell);
+		final float time = Math.max(0.5f, a[6] / 80f), lag = 0.18f;
+		Travel t = new Travel(parent, time + 2 * lag) {
+			@Override
+			protected void updateValues(float p) {
+				float clock = p * (time + 2 * lag);
+				for (int w = 0; w < 3; w++) {
+					float q = (clock - w * lag) / time;
+					if (q < 0 || q > 1) continue;
+					float hx = a[0] + a[4] * a[6] * q, hy = a[1] + a[5] * a[6] * q;
+					float half = 4 + 6 * q + cost;
+					for (float s = -half; s <= half; s += 2f) {
+						float bend = -(s * s) / (half * 3);
+						float x = hx - a[5] * s + a[4] * bend, y = hy + a[4] * s + a[5] * bend;
+						Fx.dot(x, y, 0, 0, Math.abs(s) < half * 0.5f ? 0xFFFFFF : AIR[1 + Random.Int(2)], 1.3f, 0.05f);
+					}
+					if (Random.Int(3) == 0) Puff.at(hx, hy, a[4] * 10, a[5] * 10, AIR[Random.Int(3)], 0.3f, 0.6f, 1.4f, 0.35f);
+				}
+			}
+		};
+		t.done = done;
+		parent.add(t);
 	}
 }
