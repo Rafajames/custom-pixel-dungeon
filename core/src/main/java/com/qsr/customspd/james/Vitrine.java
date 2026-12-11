@@ -37,7 +37,7 @@ public class Vitrine {
 	public static final boolean ON = System.getenv("JAMES_VITRINE") != null && !System.getenv("JAMES_VITRINE").isEmpty();
 
 	private static final String[] SCENES = {"rajada", "gas", "fogo", "tornado", "tornado_fogo"};
-	private static final int W = 9, H = 5, ZOOM = 3, EXTRA = 2, TRIGGER = 20, SEED = 8, LENGTH = TRIGGER + 80;
+	private static final int W = 9, H = 5, ZOOM = 3, EXTRA = 2, TRIGGER = 20, SEED = 8, LENGTH = TRIGGER + 120;
 
 	private static int scene = -1, frame = 0, x0 = -1, y0, wait = 0;
 	private static Wand loose;
