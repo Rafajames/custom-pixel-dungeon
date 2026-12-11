@@ -262,17 +262,21 @@ public class AutoTest {
 		try {
 			if (titleFrames == 90) shot("abertura_paisagem");
 			if (titleFrames > 90 && titleFrames <= 210 && titleFrames % 4 == 0) shot(String.format("abertura_quadro_%03d", (titleFrames - 90) / 4));
-			if (titleFrames == 212) {
-				newsWnd = News.window();
-				if (newsWnd != null) Game.scene().addToFront(newsWnd);
-				else log("INFO novidades: sem novidades.md (o CI copia o CHANGELOG)");
+			if (titleFrames == 211) {
+				News.force = true; //prévia: botão Mudanças com asterisco
+				Game.resetScene();
 			}
-			if (titleFrames == 218 && newsWnd != null) {
+			if (titleFrames == 222) shot("novidades_menu");
+			if (titleFrames == 223) {
+				newsWnd = News.open();
+				if (newsWnd == null) log("INFO novidades: sem novidades.md (o CI copia o CHANGELOG)");
+			}
+			if (titleFrames == 229 && newsWnd != null) {
 				shotWindow("novidades", newsWnd);
 				newsWnd.hide();
-				log("OK janela de novidades");
+				log("OK botão e janela de novidades");
 			}
-			if (titleFrames == 220) Game.switchScene(com.qsr.customspd.scenes.RankingsScene.class);
+			if (titleFrames == 232) Game.switchScene(com.qsr.customspd.scenes.RankingsScene.class);
 			if (titleFrames == 290) shot("abertura_ranking");
 		} catch (Throwable e) {
 			log("FALHA abertura: " + e);

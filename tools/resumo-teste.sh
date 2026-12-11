@@ -51,7 +51,7 @@ publicar_previas() {
     fi
   fi
   # prévia: fichas dos itens mudados, guardadas no branch previas para aparecerem no PR
-  [ -n "${JAMES_NOVIDADES:-}" ] && [ -f "$DIR/novidades.png" ] && cp "$DIR/novidades.png" "$DIR/ficha_Novidades.png"
+  [ -n "${JAMES_NOVIDADES:-}" ] && [ -f "$DIR/novidades.png" ] && cp "$DIR/novidades_menu.png" "$DIR/ficha_Novidades-1-botao.png" 2>/dev/null && cp "$DIR/novidades.png" "$DIR/ficha_Novidades-2-janela.png"
   if ls "$DIR"/ficha_*.png >/dev/null 2>&1 && [ -n "${BRANCH:-}" ] && [ "$BRANCH" != main ]; then
     pasta=$(echo "$BRANCH" | tr '/' '-')
     if publicar_previas "$DIR" "$pasta"; then
