@@ -51,10 +51,11 @@ publicar_previas() {
     fi
   fi
   # prévia: fichas dos itens mudados, guardadas no branch previas para aparecerem no PR
+  [ -n "${JAMES_NOVIDADES:-}" ] && [ -f "$DIR/novidades.png" ] && cp "$DIR/novidades.png" "$DIR/ficha_Novidades.png"
   if ls "$DIR"/ficha_*.png >/dev/null 2>&1 && [ -n "${BRANCH:-}" ] && [ "$BRANCH" != main ]; then
     pasta=$(echo "$BRANCH" | tr '/' '-')
     if publicar_previas "$DIR" "$pasta"; then
-      echo; echo "#### Prévia dos itens mudados"; echo
+      echo; echo "#### Prévia do que mudou"; echo
       for f in "$DIR"/ficha_*.png; do
         n=$(basename "$f" .png); n=${n#ficha_}
         echo "**$n**<br><img src=\"https://raw.githubusercontent.com/$GITHUB_REPOSITORY/previas/$pasta/$(basename "$f")?v=${GITHUB_RUN_ID:-0}\" width=\"480\"><br>"

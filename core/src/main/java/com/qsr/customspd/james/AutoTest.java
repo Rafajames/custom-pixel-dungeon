@@ -246,6 +246,8 @@ public class AutoTest {
 	private static int titleFrames = -1;
 	private static final int TITLE_END = 300;
 
+	private static Window newsWnd;
+
 	private static void titleShots() {
 		if (titleFrames < 0) {
 			titleFrames = 0;
@@ -260,6 +262,16 @@ public class AutoTest {
 		try {
 			if (titleFrames == 90) shot("abertura_paisagem");
 			if (titleFrames > 90 && titleFrames <= 210 && titleFrames % 4 == 0) shot(String.format("abertura_quadro_%03d", (titleFrames - 90) / 4));
+			if (titleFrames == 212) {
+				newsWnd = News.window();
+				if (newsWnd != null) Game.scene().addToFront(newsWnd);
+				else log("INFO novidades: sem novidades.md (o CI copia o CHANGELOG)");
+			}
+			if (titleFrames == 218 && newsWnd != null) {
+				shotWindow("novidades", newsWnd);
+				newsWnd.hide();
+				log("OK janela de novidades");
+			}
 			if (titleFrames == 220) Game.switchScene(com.qsr.customspd.scenes.RankingsScene.class);
 			if (titleFrames == 290) shot("abertura_ranking");
 		} catch (Throwable e) {

@@ -224,6 +224,7 @@ public class TitleScene extends PixelScene {
 		UpdateButton btnUpdate = new UpdateButton();
 		btnUpdate.setRect(4, h - 20, 76, 16);
 		add( btnUpdate );
+		com.qsr.customspd.james.News.maybeShow();
 
 		BitmapText version = new BitmapText( "v" + Game.version + " #" + ShatteredPixelDungeon.platform.buildNumber(), pixelFont);
 		version.measure();

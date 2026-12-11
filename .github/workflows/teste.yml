@@ -38,6 +38,7 @@ jobs:
             if [ -n "$base" ]; then
               list=$(git diff --name-only "$base" HEAD -- '*.java' '*.png' | while read f; do case "$f" in *.java) basename "$f" .java;; *) echo "$f";; esac; done | paste -sd, -)
               echo "JAMES_FICHAS=$list" >> "$GITHUB_ENV"
+              git diff --name-only "$base" HEAD | grep -qE 'docs/CHANGELOG.md|james/News.java' && echo "JAMES_NOVIDADES=1" >> "$GITHUB_ENV"
             fi
           fi
       - uses: actions/setup-java@v5
@@ -45,6 +46,8 @@ jobs:
           distribution: temurin
           java-version: 17
           cache: gradle
+      - name: Novidades do app (CHANGELOG dentro do APK)
+        run: cp docs/CHANGELOG.md core/src/main/assets/novidades.md
       - run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri
       - name: Jogar os andares
         run: |
