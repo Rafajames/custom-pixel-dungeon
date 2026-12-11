@@ -42,7 +42,7 @@ import java.util.LinkedHashSet;
 /**
  * Varinha do Vento (escolha do James): a nuvem grossa voa até o primeiro inimigo e o atravessa (não empurra, não corta).
  * O vento carrega gás, fumaça e vapor pelo caminho e aviva as chamas.
- * Especial do cajado (+5): ver SPECIAL (prévia com duas opções).
+ * Especial do cajado (+5, escolha do James): a nuvem bate em todos da área e vira neblina, que fica uns turnos e tapa a visão.
  */
 public class WindWand extends Staves.Base {
 
@@ -145,7 +145,7 @@ public class WindWand extends Staves.Base {
 			@Override
 			public void call() {
 				Sample.INSTANCE.play(Assets.Sounds.MISS, 1f, 0.6f);
-				pass(hero, target, 1, kind(target), 1, 1f);
+				pass(hero, target, 1, kind(target), 1);
 				callback.call();
 			}
 		});
@@ -254,14 +254,9 @@ public class WindWand extends Staves.Base {
 			if (ch.isAlive()) touch(ch, burning, wet);
 		}
 		if (burning) GasBlast.check();
-		int radius = StaffSpecial.radius(lvl);
-		if (SPECIAL == 1) {
-			//neblina: a nuvem fica na área e tapa a visão por uns turnos (bom para fugir)
-			for (int c : cells) if (!Dungeon.level.solid[c]) GameScene.add(Blob.seed(c, 6 + 2 * cost, Elements.Steam1.class));
-			fog(center, radius, cost);
-		} else {
-			pass(hero, center, radius, kind, cost, 2.2f);
-		}
+		//neblina: a nuvem fica na área e tapa a visão por uns turnos (bom para fugir)
+		for (int c : cells) if (!Dungeon.level.solid[c]) GameScene.add(Blob.seed(c, 6 + 2 * cost, Elements.Steam1.class));
+		fog(center, StaffSpecial.radius(lvl), cost);
 		Dungeon.observe();
 		GameScene.updateFog();
 	}
@@ -271,8 +266,8 @@ public class WindWand extends Staves.Base {
 			{0xFFF3A0, 0xFFB02E, 0xFFFFFF, 0xE8501A},     //fogo
 			{0xFFFFFF, 0xCCEEFF, 0x88CCFF, 0x5AA9E6}};    //água
 
-	/** a nuvem atravessa o alvo e segue em frente, abrindo e sumindo (thick: mais grossa) */
-	private static void pass(final Hero hero, int center, final int radius, int kind, final int cost, final float thick) {
+	/** a nuvem atravessa o alvo e segue em frente, abrindo e sumindo */
+	private static void pass(final Hero hero, int center, final int radius, int kind, final int cost) {
 		final int[] cols = CUT[kind];
 		final PointF c = DungeonTilemap.tileCenterToWorld(center);
 		final Group parent = hero.sprite.parent;
@@ -280,15 +275,14 @@ public class WindWand extends Staves.Base {
 		float dx0 = c.x - from.x, dy0 = c.y - from.y, l0 = Math.max(1f, (float) Math.sqrt(dx0 * dx0 + dy0 * dy0));
 		final float ux = dx0 / l0, uy = dy0 / l0;
 		final float len = (radius + 2) * DungeonTilemap.SIZE;
-		if (thick > 1) for (int i = 0; i < 4; i++) puff(c, 10);
 		parent.add(new Tweener(parent, len / 70f) {
 			float last = 0;
 			@Override
 			protected void updateValues(float p) {
 				for (float d = last * len; d <= p * len; d += 3f) {
-					float k = d / len, s = Random.Float(-2, 2) * (1 + cost * 0.3f) * (1 + k) * thick;
+					float k = d / len, s = Random.Float(-2, 2) * (1 + cost * 0.3f) * (1 + k);
 					Puff.at(c.x + ux * d - uy * s, c.y + uy * d + ux * s, ux * 20, uy * 20,
-							cols[1 + Random.Int(2)], 0.5f * (1 - k), 0.7f * thick, (1.6f + k) * thick, 0.4f + 0.1f * thick);
+							cols[1 + Random.Int(2)], 0.5f * (1 - k), 0.7f, 1.6f + k, 0.5f);
 				}
 				last = p;
 			}
@@ -421,12 +415,9 @@ public class WindWand extends Staves.Base {
 		}
 	}
 
-	/** especial do cajado (prévia com duas opções para o James): 0 = nuvem muito mais grossa que atravessa a área; 1 = nuvem que vira neblina */
-	public static int SPECIAL = 0;
-
 	/** projétil do especial: a nuvem da rajada, bem mais grossa */
 	public static void bolt(Group parent, Char from, int cell, final int cost, final Callback done) {
-		gust(parent, from.sprite.center(), DungeonTilemap.raisedTileCenterToWorld(cell), cost + (SPECIAL == 1 ? 5 : 10), SPECIAL == 1, done);
+		gust(parent, from.sprite.center(), DungeonTilemap.raisedTileCenterToWorld(cell), cost + 5, true, done);
 	}
 
 	/** neblina: a nuvem se espalha devagar pela área e fica parada, rala, por um tempo */

@@ -1,16 +1,15 @@
 # Changelog
 
-## Varinha do Vento (em teste, aguardando aprovação)
+## Varinha do Vento
 
 - **Varinha do Vento** nova (entra no sorteio de varinhas). Uma nuvem grossa de fumaça clara sai da ponta da varinha,
-  voa devagar até o primeiro inimigo e o atravessa cortando: só ele leva o golpe (2–6, +1/+2 por nível), espirra
-  sangue e fica sangrando (quem não tem sangue, como esqueletos e golens, não sangra). Não empurra.
-- **Elementos**: com fogo no alvo o corte queima; na água apaga o fogo e cega um instante. O vento carrega gás,
+  voa devagar até o primeiro inimigo e o atravessa: só ele leva o golpe (2–6, +1/+2 por nível). Não empurra.
+- **Elementos**: com fogo no alvo, ele pega fogo; na água, o borrifo apaga o fogo e cega um instante. O vento carrega gás,
   fumaça, vapor e nuvens 2 casas (+1 a cada 3 níveis) pelo corredor do disparo; as chamas do caminho são sopradas
   para a frente (e explodem o gás se chegarem nele); quem está pegando fogo queima mais.
-- **Especial do cajado (+5)**: a nuvem grossa voa até o alvo e atravessa a área cortando todos (espirra sangue e
-  deixa sangrando; não empurra). Com fogo na área os cortes queimam; com água apagam o fogo e cegam um instante;
-  com gás, o vento leva a nuvem junto.
+- **Especial do cajado (+5)**: uma nuvem ainda mais grossa voa até o alvo, bate em todos da área e vira neblina,
+  que fica alguns turnos e tapa a visão (bom para fugir ou se esconder). Com fogo na área, os inimigos pegam fogo;
+  com água, o borrifo apaga o fogo e cega um instante; com gás, o vento leva a nuvem junto.
 - **Golpe do cajado**: às vezes uma lufada afasta o inimigo uma casa.
 - **Vitrine** (teste automático com `vitrine=1`): monta as cenas da varinha num andar e grava os quadros, para a prévia.
 
