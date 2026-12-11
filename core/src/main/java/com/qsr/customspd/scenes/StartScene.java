@@ -30,7 +30,7 @@ import com.qsr.customspd.assets.Asset;
 import com.qsr.customspd.assets.GeneralAsset;
 import com.qsr.customspd.journal.Journal;
 import com.qsr.customspd.messages.Messages;
-import com.qsr.customspd.ui.Archs;
+import com.qsr.customspd.ui.TitleBackground;
 import com.qsr.customspd.ui.ExitButton;
 import com.qsr.customspd.ui.IconUtils;
 import com.qsr.customspd.ui.RenderedTextBlock;
@@ -54,6 +54,8 @@ public class StartScene extends PixelScene {
 	public void create() {
 
 		TextureCache.clear();
+		//as texturas do fundo animado foram descartadas acima
+		TitleBackground.reset();
 
 		super.create();
 		
@@ -65,9 +67,8 @@ public class StartScene extends PixelScene {
 		int w = Camera.main.width;
 		int h = Camera.main.height;
 		
-		Archs archs = new Archs();
-		archs.setSize( w, h );
-		add( archs );
+		TitleBackground BG = new TitleBackground( w, h );
+		add( BG );
 		
 		ExitButton btnExit = new ExitButton();
 		btnExit.setPos( w - btnExit.width(), 0 );

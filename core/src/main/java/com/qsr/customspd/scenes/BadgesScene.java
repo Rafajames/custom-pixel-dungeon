@@ -25,7 +25,7 @@ import com.qsr.customspd.Assets;
 import com.qsr.customspd.Badges;
 import com.qsr.customspd.ShatteredPixelDungeon;
 import com.qsr.customspd.messages.Messages;
-import com.qsr.customspd.ui.Archs;
+import com.qsr.customspd.ui.TitleBackground;
 import com.qsr.customspd.ui.BadgesGrid;
 import com.qsr.customspd.ui.ExitButton;
 import com.qsr.customspd.ui.RenderedTextBlock;
@@ -50,9 +50,8 @@ public class BadgesScene extends PixelScene {
 		int w = Camera.main.width;
 		int h = Camera.main.height;
 
-		Archs archs = new Archs();
-		archs.setSize( w, h );
-		add( archs );
+		TitleBackground BG = new TitleBackground( w, h );
+		add( BG );
 
 		float margin = 5;
 		float top = 20;

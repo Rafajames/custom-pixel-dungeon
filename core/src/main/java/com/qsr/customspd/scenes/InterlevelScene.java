@@ -41,6 +41,7 @@ import com.qsr.customspd.levels.features.LevelTransition;
 import com.qsr.customspd.levels.rooms.special.SpecialRoom;
 import com.qsr.customspd.messages.Messages;
 import com.qsr.customspd.services.updates.Updates;
+import com.qsr.customspd.ui.TitleBackground;
 import com.qsr.customspd.ui.GameLog;
 import com.qsr.customspd.ui.RenderedTextBlock;
 import com.qsr.customspd.ui.StyledButton;
@@ -184,6 +185,7 @@ public class InterlevelScene extends PixelScene {
 
 		if (region != lastRegion) {
 			TextureCache.clear();
+			TitleBackground.reset();
 			lastRegion = region;
 		}
 
