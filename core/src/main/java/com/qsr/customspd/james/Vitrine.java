@@ -37,7 +37,7 @@ public class Vitrine {
 	public static final boolean ON = System.getenv("JAMES_VITRINE") != null && !System.getenv("JAMES_VITRINE").isEmpty();
 
 	private static final String[] SCENES = {"rajada", "gas", "fogo", "tornado", "tornado_fogo"};
-	private static final int W = 11, H = 5, ZOOM = 3, TRIGGER = 12, LENGTH = TRIGGER + 80;
+	private static final int W = 9, H = 5, ZOOM = 3, TRIGGER = 12, LENGTH = TRIGGER + 80;
 
 	private static int scene = -1, frame = 0, x0 = -1, y0, wait = 0;
 	private static Wand loose;
@@ -100,31 +100,33 @@ public class Vitrine {
 		}
 	}
 
+	/** o retângulo mais livre do andar (o que estiver no meio vira piso na montagem da cena) */
 	private static boolean findArea(Level l) {
 		int w = l.width();
-		int best = -1;
+		int best = -1, bestFree = -1;
 		float bestD = Float.MAX_VALUE;
 		for (int y = 3; y + H + 2 < l.height(); y++) {
 			for (int x = 2; x + W + 2 < w; x++) {
-				boolean ok = true;
-				for (int dy = 0; dy < H && ok; dy++) {
-					for (int dx = 0; dx < W && ok; dx++) {
+				int free = 0;
+				for (int dy = 0; dy < H; dy++) {
+					for (int dx = 0; dx < W; dx++) {
 						int c = x + dx + (y + dy) * w;
-						ok = l.passable[c] && !l.solid[c] && !l.pit[c] && !l.water[c] && l.traps.get(c) == null
-								&& l.map[c] != Terrain.DOOR && l.map[c] != Terrain.OPEN_DOOR;
+						if (l.passable[c] && !l.solid[c] && !l.pit[c] && l.traps.get(c) == null
+								&& l.map[c] != Terrain.DOOR && l.map[c] != Terrain.OPEN_DOOR) free++;
 					}
 				}
-				if (!ok) continue;
 				float d = Math.abs(x + W / 2f - w / 2f) + Math.abs(y + H / 2f - l.height() / 2f);
-				if (d < bestD) {
+				if (free > bestFree || (free == bestFree && d < bestD)) {
+					bestFree = free;
 					bestD = d;
 					best = x + y * w;
 				}
 			}
 		}
-		if (best < 0) return false;
+		if (best < 0 || bestFree < W * H * 0.6f) return false;
 		x0 = best % w;
 		y0 = best / w;
+		AutoTest.log("OK vitrine area " + x0 + "," + y0 + " livres=" + bestFree + "/" + (W * H));
 		return true;
 	}
 
@@ -141,6 +143,7 @@ public class Vitrine {
 		for (int dy = 0; dy < H; dy++) {
 			for (int dx = 0; dx < W; dx++) {
 				int c = cell(x0 + dx, y0 + dy);
+				if (l.traps.get(c) != null) l.traps.remove(c);
 				if (l.map[c] != Terrain.EMPTY) {
 					Level.set(c, Terrain.EMPTY);
 					GameScene.updateMap(c);
@@ -154,29 +157,29 @@ public class Vitrine {
 
 		switch (SCENES[s]) {
 			case "rajada":
-				rat(cell(left + 4, row));
+				rat(cell(left + 6, row));
 				break;
 			case "gas":
 				for (int dx = 2; dx <= 3; dx++) for (int dy = -1; dy <= 1; dy++)
 					GameScene.add(Blob.seed(cell(left + dx, row + dy), 60, ToxicGas.class));
-				rat(cell(left + 7, row));
+				rat(cell(left + 6, row));
 				break;
 			case "fogo":
-				for (int dx = 2; dx <= 9; dx++) for (int dy = -1; dy <= 1; dy++) grass(cell(left + dx, row + dy));
+				for (int dx = 2; dx <= 8; dx++) for (int dy = -1; dy <= 1; dy++) grass(cell(left + dx, row + dy));
 				GameScene.add(Blob.seed(cell(left + 2, row), 4, Fire.class));
 				GameScene.add(Blob.seed(cell(left + 3, row), 4, Fire.class));
-				rat(cell(left + 8, row));
+				rat(cell(left + 7, row));
 				break;
 			case "tornado_fogo":
-				for (int dx = 4; dx <= 8; dx++) for (int dy = -2; dy <= 2; dy++) grass(cell(left + dx, row + dy));
-				GameScene.add(Blob.seed(cell(left + 5, row + 1), 4, Fire.class));
-				GameScene.add(Blob.seed(cell(left + 7, row - 1), 4, Fire.class));
+				for (int dx = 3; dx <= 7; dx++) for (int dy = -2; dy <= 2; dy++) grass(cell(left + dx, row + dy));
+				GameScene.add(Blob.seed(cell(left + 4, row + 1), 4, Fire.class));
+				GameScene.add(Blob.seed(cell(left + 6, row - 1), 4, Fire.class));
 				//segue igual ao tornado
 			case "tornado":
-				rat(cell(left + 6, row));
-				rat(cell(left + 5, row - 1));
-				rat(cell(left + 7, row + 1));
-				rat(cell(left + 6, row + 2));
+				rat(cell(left + 5, row));
+				rat(cell(left + 4, row - 1));
+				rat(cell(left + 6, row + 1));
+				rat(cell(left + 5, row + 2));
 				break;
 		}
 		Dungeon.observe();
@@ -202,7 +205,7 @@ public class Vitrine {
 		boolean special = SCENES[s].startsWith("tornado");
 		Wand w = special ? staff.heldWand() : loose;
 		w.curCharges = w.maxCharges;
-		int target = special ? cell(left + 6, row) : cell(left + (SCENES[s].equals("rajada") ? 4 : SCENES[s].equals("gas") ? 7 : 8), row);
+		int target = special ? cell(left + 5, row) : cell(left + (SCENES[s].equals("rajada") ? 6 : SCENES[s].equals("gas") ? 6 : 7), row);
 		Wand.zapFor(hero, w, target);
 	}
 
