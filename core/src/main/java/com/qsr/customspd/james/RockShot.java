@@ -126,7 +126,7 @@ public class RockShot extends Image {
 		x = cx - width / 2;
 		y = cy - height / 2;
 		trail.pos(cx - 1, cy - 1, 2, 2);
-		if (glow != null) glow.point(cx, cy);
+		if (glow != null) { glow.x = cx; glow.y = cy; }
 	}
 
 	@Override
