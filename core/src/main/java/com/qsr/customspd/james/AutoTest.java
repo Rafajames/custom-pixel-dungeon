@@ -158,11 +158,13 @@ public class AutoTest {
 		try {
 			if (titleFrames == 90) shot("abertura_paisagem");
 			if (titleFrames > 90 && titleFrames <= 210 && titleFrames % 4 == 0) shot(String.format("abertura_quadro_%03d", (titleFrames - 90) / 4));
-			if (titleFrames == 220) Gdx.graphics.setWindowedMode(450, 800);
-			if (titleFrames == 320) shot("abertura_retrato");
-			if (titleFrames == 330) Gdx.graphics.setWindowedMode(1280, 800);
-			if (titleFrames == 380) Game.switchScene(com.qsr.customspd.scenes.RankingsScene.class);
-			if (titleFrames == 440) shot("abertura_ranking");
+			if (titleFrames == 220) Game.switchScene(com.qsr.customspd.scenes.RankingsScene.class);
+			if (titleFrames == 290) shot("abertura_ranking");
+			if (titleFrames == 300) Gdx.graphics.setWindowedMode(450, 800);
+			if (titleFrames == 320) Game.switchScene(com.qsr.customspd.scenes.TitleScene.class);
+			if (titleFrames == 400) shot("abertura_retrato");
+			if (titleFrames == 410) Gdx.graphics.setWindowedMode(1280, 800);
+			if (titleFrames == 430) Game.switchScene(com.qsr.customspd.scenes.TitleScene.class);
 		} catch (Throwable e) {
 			log("FALHA abertura: " + e);
 			titleFrames = TITLE_END;
