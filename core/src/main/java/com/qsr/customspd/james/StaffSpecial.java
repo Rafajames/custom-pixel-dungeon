@@ -175,7 +175,15 @@ public class StaffSpecial {
 					}
 				};
 				int type = missile(wand);
-				if (type < 0) {
+				if (wand instanceof WandOfLivingEarth) {
+					//rajada de pedras da varinha e, ao bater, chuva de pedras nos inimigos da área
+					RockShot.volley(parent, hero.sprite.center(), RockShot.target(center), 5, new Callback() {
+						@Override
+						public void call() {
+							rockRain(parent, center, lvl, hit);
+						}
+					});
+				} else if (type < 0) {
 					hit.call();
 				} else {
 					MagicMissile.nextPower = cost;
@@ -183,6 +191,33 @@ public class StaffSpecial {
 				}
 			}
 		});
+	}
+
+	/** pedras despencando do alto sobre cada inimigo da área (e algumas soltas no chão);
+	 *  o golpe acontece quando a última pedra grande cai */
+	private static void rockRain(Group parent, int center, int lvl, Callback hit) {
+		ArrayList<Integer> cells = area(center, radius(lvl));
+		ArrayList<Integer> hits = new ArrayList<>();
+		for (Integer c : cells) {
+			Char ch = Actor.findChar(c);
+			if (ch != null && ch != Dungeon.hero && ch.isAlive()
+					&& (ch.alignment == Char.Alignment.ENEMY || c == center)) hits.add(c);
+		}
+		if (!hits.contains(center)) hits.add(0, center);
+		Camera.main.shake(1f, 0.4f);
+		float last = 0;
+		for (int i = 0; i < hits.size(); i++) {
+			float d = i * 0.06f;
+			last = Math.max(last, d);
+			RockShot.drop(parent, RockShot.target(hits.get(i)), d, 1f, null);
+		}
+		//pedrinhas soltas caindo em volta, como no desmoronamento do DM-300
+		for (Integer c : cells) {
+			if (!Dungeon.level.solid[c] && !hits.contains(c) && Random.Int(3) == 0) {
+				RockShot.drop(parent, RockShot.target(c), Random.Float(0, 0.25f), Random.Float(0.5f, 0.7f), null);
+			}
+		}
+		RockShot.drop(parent, RockShot.target(hits.get(hits.size() - 1)), last + 0.02f, 0.6f, hit);
 	}
 
 	/** -1: o efeito não usa projétil (raios) */
@@ -450,7 +485,7 @@ public class StaffSpecial {
 			Elements.mud(center, lvl);
 			Camera.main.shake(2f, 0.3f);
 			for (Char ch : targets) {
-				ch.sprite.centerEmitter().burst(Speck.factory(Speck.ROCK), 4);
+				ch.sprite.centerEmitter().burst(RockShot.SHARD, 5);
 				damage(wand, ch, ch == primary, strong, cost);
 			}
 			guardian(hero, lvl, cost);

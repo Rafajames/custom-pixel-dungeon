@@ -181,10 +181,11 @@ public class WandOfLivingEarth extends DamageWand {
 	
 	@Override
 	public void fx(Ballistica bolt, Callback callback) {
-		MagicMissile.boltFromChar(curUser.sprite.parent,
-				MagicMissile.EARTH,
-				curUser.sprite,
-				bolt.collisionPos,
+		//pedras de verdade saindo da varinha (em vez do feixe marrom)
+		com.qsr.customspd.james.RockShot.volley(curUser.sprite.parent,
+				curUser.sprite.center(),
+				com.qsr.customspd.james.RockShot.target(bolt.collisionPos),
+				com.qsr.customspd.james.RockShot.count(buffedLvl()),
 				callback);
 		Sample.INSTANCE.play(Assets.Sounds.ZAP);
 	}
