@@ -360,21 +360,21 @@ public class WindWand extends Staves.Base {
 			protected void updateValues(float p) {
 				float d0 = last * len, d1 = p * len;
 				last = p;
-				for (float d = d0; d <= d1; d += 3f) {
+				for (float d = d0; d <= d1; d += 7f) {
 					float hx = from.x + ux * d, hy = from.y + uy * d;
 					//frente da rajada: nuvem clara e mais forte
 					float s = Random.Float(-2.5f, 2.5f) * big;
 					Puff.at(hx + px * s, hy + py * s, ux * 25 + px * s * 4, uy * 25 + py * s * 4,
 							AIR[Random.Int(2)], 0.75f, 0.5f * big, 1.3f * big, 0.3f);
 					//rastro: nuvens mais fracas que se abrem para os lados e ficam para trás
-					if (Random.Int(2) == 0) {
+					if (Random.Int(4) == 0) {
 						float side = Random.Int(2) == 0 ? -1 : 1;
 						Puff.at(hx + px * side * 3, hy + py * side * 3, -ux * 12 + px * side * 14, -uy * 12 + py * side * 14,
 								AIR[1 + Random.Int(3)], 0.4f, 0.6f * big, 1.8f * big, 0.5f);
 					}
 				}
 				//riscos de vento (como as partículas de vento dos andares, mas rápidos)
-				for (int k = 0; k < 2; k++) {
+				if (Random.Int(5) < 2) {
 					float d = Random.Float(d0, d1 + 1), s = Random.Float(-7, 7) * big;
 					streak(from.x + ux * d + px * s, from.y + uy * d + py * s, ux, uy, Random.Float(150, 220));
 				}
@@ -383,7 +383,7 @@ public class WindWand extends Staves.Base {
 			@Override
 			protected void onComplete() {
 				super.onComplete();
-				swirl(to, 7 + 2 * power, 10 + 3 * power);
+				swirl(to, 7 + 2 * power, 5 + power);
 				if (done != null) done.call();
 				killAndErase();
 			}
@@ -452,7 +452,7 @@ public class WindWand extends Staves.Base {
 				float grow = Math.min(1f, t / 0.2f), fade = t > life - 0.25f ? (life - t) / 0.25f : 1f;
 				float top = (26 + 4 * cost) * grow;
 				//funil: anéis empilhados, mais largos em cima; faixas giram pela frente (claras) e por trás (escuras)
-				for (float h = 0; h <= top; h += 3f) {
+				for (float h = 0; h <= top; h += 4.5f) {
 					float r = (2f + h * 0.42f) * (0.85f + 0.15f * grow);
 					float sway = 2f * (float) Math.sin(t * 6 + h * 0.12f);
 					float ry = Math.max(1f, r * 0.3f);
@@ -467,13 +467,13 @@ public class WindWand extends Staves.Base {
 					}
 				}
 				//volume: nuvens claras girando no funil e poeira levantando na base
-				if (Random.Float() < fade) {
+				if (Random.Int(3) == 0 && Random.Float() < fade) {
 					float h = Random.Float(top), r = 2f + h * 0.42f, a = t * 15 + Random.Float(6.283f);
 					float x = (float) Math.cos(a), y = (float) Math.sin(a);
 					Puff.at(c.x + x * r, c.y + 4 - h + y * r * 0.28f, -y * r * 6, -8, cols[Random.Int(3)],
 							0.45f, 0.5f + h / 40f, 1.2f + h / 25f, 0.3f);
 				}
-				if (Random.Int(3) == 0) {
+				if (Random.Int(8) == 0) {
 					float a = Random.Float(6.283f);
 					Puff.at(c.x + (float) Math.cos(a) * 5, c.y + 5, (float) Math.cos(a) * 25, -6, cols[4], 0.35f, 0.5f, 1.4f, 0.4f);
 				}
