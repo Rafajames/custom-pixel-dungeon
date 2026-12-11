@@ -279,13 +279,26 @@ public class WindWand extends Staves.Base {
 			{0xFFF3A0, 0xFFB02E, 0xFFFFFF, 0xE8501A},     //fogo
 			{0xFFFFFF, 0xCCEEFF, 0x88CCFF, 0x5AA9E6}};    //água
 
-	/** risco de corte: os pontos aparecem juntos e somem da cauda para a ponta (sensação de golpe) */
-	public static void slashLine(float x0, float y0, float x1, float y1, int[] cols) {
-		float dx = x1 - x0, dy = y1 - y0, len = Math.max(1f, (float) Math.sqrt(dx * dx + dy * dy));
-		for (float d = 0; d <= len; d += 1f) {
-			float k = d / len, thick = (float) Math.sin(k * 3.1416f);
-			Fx.dot(x0 + dx * k, y0 + dy * k, 0, 0, thick > 0.6f ? cols[0] : cols[1], 1f + thick, 0.08f + 0.17f * k);
-		}
+	/** risco de corte: o traço corre de uma ponta à outra e some devagar, da cauda para a ponta */
+	public static void slashLine(final float x0, final float y0, float x1, float y1, final int[] cols) {
+		final float dx = x1 - x0, dy = y1 - y0, len = Math.max(1f, (float) Math.sqrt(dx * dx + dy * dy));
+		final Group parent = Dungeon.hero.sprite.parent;
+		parent.add(new Tweener(parent, 0.18f) {
+			float last = 0;
+			@Override
+			protected void updateValues(float p) {
+				for (float d = last * len; d <= p * len; d += 1f) {
+					float k = d / len, thick = (float) Math.sin(k * 3.1416f);
+					Fx.dot(x0 + dx * k, y0 + dy * k, 0, 0, thick > 0.6f ? cols[0] : cols[1], 1f + 1.2f * thick, 0.35f + 0.3f * k);
+				}
+				last = p;
+			}
+			@Override
+			protected void onComplete() {
+				super.onComplete();
+				killAndErase();
+			}
+		});
 	}
 
 	private static void crossCut(Char ch, int[] cols, float size) {
@@ -309,20 +322,34 @@ public class WindWand extends Staves.Base {
 		switch (style) {
 			default:
 			case 0: //cortes em X em cada inimigo, a nuvem se desfaz no alvo
-				for (Char ch : targets) crossCut(ch, cols, 8);
 				puff(c, 6);
-				break;
-			case 1: //três lâminas de vento giram pela área e passam por cada inimigo
-				parent.add(new Tweener(parent, 0.7f) {
+				parent.add(new Tweener(parent, 0.15f * targets.size() + 0.01f) {
+					int done = 0;
 					@Override
 					protected void updateValues(float p) {
+						while (done < targets.size() && p * targets.size() >= done) crossCut(targets.get(done++), cols, 10);
+					}
+					@Override
+					protected void onComplete() {
+						super.onComplete();
+						killAndErase();
+					}
+				});
+				break;
+			case 1: //três lâminas de vento giram pela área e passam por cada inimigo
+				parent.add(new Tweener(parent, 1.4f) {
+					int done = 0;
+					@Override
+					protected void updateValues(float p) {
+						//cada inimigo é cortado quando uma lâmina passa por ele
+						while (done < targets.size() && p >= 0.15f + 0.7f * done / targets.size()) crossCut(targets.get(done++), cols, 7);
 						float R = radius * DungeonTilemap.SIZE * (0.4f + 0.6f * p);
 						for (int b = 0; b < 3; b++) {
-							float a = p * 12 + b * 2.094f;
+							float a = p * 14 + b * 2.094f;
 							for (int j = 0; j < 7; j++) {
 								float aa = a - j * 0.09f, rr = R - Math.abs(j - 3) * 0.8f;
 								Fx.dot(c.x + (float) Math.cos(aa) * rr, c.y + (float) Math.sin(aa) * rr * 0.7f, 0, 0,
-										j < 2 ? cols[0] : cols[1 + j % 3], j < 3 ? 2f : 1.3f, 0.06f);
+										j < 2 ? cols[0] : cols[1 + j % 3], j < 3 ? 2.2f : 1.5f, 0.08f);
 							}
 						}
 					}
@@ -332,10 +359,9 @@ public class WindWand extends Staves.Base {
 						killAndErase();
 					}
 				});
-				for (Char ch : targets) crossCut(ch, cols, 6);
 				break;
 			case 2: //a nuvem se abre num redemoinho baixo, rente ao chão, com cortes piscando
-				parent.add(new Tweener(parent, 0.9f) {
+				parent.add(new Tweener(parent, 1.6f) {
 					float last = 0;
 					@Override
 					protected void updateValues(float p) {
@@ -350,7 +376,7 @@ public class WindWand extends Staves.Base {
 										-(float) Math.sin(a) * 30, (float) Math.cos(a) * 12, cols[1 + Random.Int(3)], 0.45f, 0.6f, 1.3f, 0.15f);
 							}
 						}
-						if (p - last > 0.15f && !targets.isEmpty()) {
+						if (p - last > 0.1f && !targets.isEmpty()) {
 							last = p;
 							Char ch = targets.get(Random.Int(targets.size()));
 							if (ch.sprite != null) {
@@ -374,7 +400,7 @@ public class WindWand extends Staves.Base {
 					slashLine(q.x - ux * 12 - uy * 3, q.y - uy * 12 + ux * 3, q.x + ux * 12 + uy * 3, q.y + uy * 12 - ux * 3, cols);
 				}
 				final float len = (radius + 2) * DungeonTilemap.SIZE;
-				parent.add(new Tweener(parent, len / 140f) {
+				parent.add(new Tweener(parent, len / 70f) {
 					float last = 0;
 					@Override
 					protected void updateValues(float p) {
