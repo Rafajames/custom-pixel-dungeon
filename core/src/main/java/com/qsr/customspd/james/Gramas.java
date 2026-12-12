@@ -55,6 +55,10 @@ public class Gramas {
 			f = 0;
 		}
 		Vitrine.hideUi();
+		//sem névoa: a cena inteira à vista em todo quadro
+		Arrays.fill(Dungeon.level.heroFOV, true);
+		Arrays.fill(Dungeon.level.visited, true);
+		if (f % STEP < 3) GameScene.updateFog();
 		int i = f / STEP, k = f % STEP;
 		if (i >= TEX.length) {
 			AutoTest.log("OK gramas " + TEX.length + " folhas");
