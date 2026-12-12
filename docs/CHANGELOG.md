@@ -1,5 +1,10 @@
 # Changelog
 
+## Loja de mods voltou
+
+- **Mods**: a lista de mods para baixar voltou a aparecer. Ela ainda buscava os mods num lugar antigo do projeto que
+  foi desativado; agora busca no lugar certo.
+
 ## Uma tarefa antes de cada resgate
 
 - **Uma tarefa antes de cada resgate**: Eila está presa numa teia vigiada por 3 aranhas; a cela de Cadoc tem porta
