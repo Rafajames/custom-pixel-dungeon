@@ -1,5 +1,9 @@
 # Changelog
 
+## Ícone novo do app
+
+- O ícone do app agora é o logo do Abyss Pixel Dungeon (chamas roxas) num muro de tijolos roxos, no lugar do amuleto antigo.
+
 ## Armas elementais com visual novo
 
 - **Katana de Gelo, Lâmina Trovejante, Martelo Sísmico e Foice Vampírica** agora usam o desenho do Shattered
