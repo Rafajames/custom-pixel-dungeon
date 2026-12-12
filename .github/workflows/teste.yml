@@ -59,6 +59,7 @@ jobs:
           export JAMES_AUTOTEST="$GITHUB_WORKSPACE/resultado"
           if [ "${{ github.event_name }}" = push ]; then export JAMES_QUICK=1; else export JAMES_QUICK="${{ github.event.inputs.rapido }}"; fi
           export JAMES_VITRINE="${{ github.event.inputs.vitrine }}"
+          if [ "${{ github.ref_name }}" = claude/project-thread-opxyui ] && [ -z "$JAMES_VITRINE" ]; then export JAMES_VITRINE=gramas; fi
           timeout 900 xvfb-run -a -s "-screen 0 1280x800x24" bash gradlew desktop:debug --no-daemon > resultado/log.txt 2>&1 || true
           tail -40 resultado/log.txt
       - name: Guardar resultado no ramo relatorio

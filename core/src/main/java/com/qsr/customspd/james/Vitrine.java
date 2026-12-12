@@ -44,6 +44,10 @@ public class Vitrine {
 	private static MagesStaff staff;
 
 	public static void frame(String dir) {
+		if ("gramas".equals(System.getenv("JAMES_VITRINE"))) {
+			Gramas.frame(dir);
+			return;
+		}
 		Hero hero = Dungeon.hero;
 		Level l = Dungeon.level;
 		if (scene < 0) {
@@ -228,7 +232,7 @@ public class Vitrine {
 		Wand.zapFor(hero, w, target);
 	}
 
-	private static void hideUi() {
+	static void hideUi() {
 		for (Gizmo g : Game.scene().snapshot()) {
 			if (g == null) continue;
 			if (g instanceof Window) ((Window) g).hide();
