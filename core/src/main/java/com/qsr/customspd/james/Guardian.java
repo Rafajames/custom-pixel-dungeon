@@ -8,6 +8,7 @@ import com.qsr.customspd.actors.hero.Hero;
 import com.qsr.customspd.actors.mobs.Mob;
 import com.qsr.customspd.effects.Lightning;
 import com.qsr.customspd.items.scrolls.ScrollOfTeleportation;
+import com.qsr.customspd.mechanics.Ballistica;
 import com.qsr.customspd.scenes.GameScene;
 import com.qsr.customspd.utils.GLog;
 import com.watabou.noosa.Camera;
@@ -177,6 +178,19 @@ public class Guardian extends Mob {
 			return true;
 		}
 
+		//de longe: onda de corte que voa até o herói
+		if (!Dungeon.level.adjacent(pos, hero.pos) && Dungeon.level.distance(pos, hero.pos) <= 7 && turn % 4 == 2
+				&& new Ballistica(pos, hero.pos, Ballistica.PROJECTILE).collisionPos == hero.pos) {
+			GLog.w("Aldric solta uma onda de corte!");
+			spend(TICK);
+			if (sprite instanceof GuardianSprite && (sprite.visible || hero.sprite.visible)) {
+				((GuardianSprite) sprite).wave(hero.pos, this);
+				return false;
+			}
+			waveHit();
+			return true;
+		}
+
 		if (phase == 3 && turn % 5 == 0) {
 			Fx.ring(pos, 0x9944CC, 4f);
 			if (heroWithin(pos, 4)) {
@@ -212,6 +226,27 @@ public class Guardian extends Mob {
 		}
 
 		return super.act();
+	}
+
+	/** a onda acerta quem estiver no caminho até o herói */
+	void waveHit() {
+		Hero hero = Dungeon.hero;
+		Ballistica path = new Ballistica(pos, hero.pos, Ballistica.PROJECTILE);
+		Char hit = Actor.findChar(path.collisionPos);
+		if (hit != null && hit != this && hit.alignment != alignment) {
+			int dmg = damageRoll() * 3 / 4;
+			if (hit == hero) {
+				Camera.main.shake(3f, 0.3f);
+				hurtHero(dmg);
+			} else {
+				hit.damage(dmg, this);
+			}
+		}
+	}
+
+	void waveDone() {
+		waveHit();
+		next();
 	}
 
 	/** golpe de espada pesado: a tela treme a cada acerto */

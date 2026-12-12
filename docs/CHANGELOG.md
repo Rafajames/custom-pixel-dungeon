@@ -1,12 +1,16 @@
 # Changelog
 
-## Chefe final: Cavaleiro Caído
+## História e chefe final: Aldric, o Cavaleiro Caído
 
-- O **Guardião do Amuleto** (o chefe final que aparece na vila no ritual da Sacerdotisa) ganhou visual novo: um
-  cavaleiro caído grande, de armadura escura com chifres, olhos roxos, capa rasgada e o amuleto no peito.
-- Animado: respira parado, anda, levanta e crava o espadão no golpe preparado, e na morte vira sombra e se desfaz,
-  deixando só a espada cravada no chão.
-- Os Soldados Sombrios continuam com o boneco pequeno antigo.
+- **História**: Sir Aldric, o guarda da vila, desceu atrás do Amuleto de Yendor e nunca voltou. A Sacerdotisa
+  Brígida, irmã dele, pede o amuleto para purificá-lo.
+- **Final no Santuário Partido**: no ritual o amuleto prende Brígida e leva todos para outra dimensão. Ela fica
+  presa no altar atrás de uma barreira de cristais; Aldric, o Cavaleiro Caído, bloqueia o caminho. A barreira só
+  cai quando ele morre, e a escolha final (purificar, destruir, continuar ou voltar no tempo) acontece lá.
+- **Cavaleiro Caído novo**: de lado como o herói, com 3 golpes que se alternam (por cima, de baixo para cima e
+  estocada), uma onda de corte roxa que ele solta de longe e morte ajoelhando com a espada cravada no chão.
+- **Resgates**: Eila (andar 10), Irmão Cadoc (30), Ronan (61), Ysolde (87) e Tam (119). Quem é salvo vai morar
+  na vila e conta o que sabe; cada um dá um presente. Salvar todos muda as últimas palavras de Aldric.
 
 ## Sobre e Mudanças do Abyss
 

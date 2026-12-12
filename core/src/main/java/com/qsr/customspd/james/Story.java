@@ -113,7 +113,7 @@ public class Story {
 			return;
 		}
 		Captive.ensure(level, heroPos);
-		Rescued.ensure(level, heroPos);
+		Rescued.ensureInTown(level, heroPos);
 	}
 
 	/** o Cavaleiro Caído morreu no Santuário: a barreira cai e Aldric fala */
@@ -394,7 +394,7 @@ public class Story {
 		@Override int range() { return 2; }
 		@Override public String description() { return "Você salvou essa pessoa na masmorra."; }
 
-		static void ensure(Level level, int heroPos) {
+		static void ensureInTown(Level level, int heroPos) {
 			if (!"Town".equals(Dungeon.levelName)) return;
 			for (int who = EILA; who <= YSOLDE; who++) {
 				if (!rescued(who)) continue;
