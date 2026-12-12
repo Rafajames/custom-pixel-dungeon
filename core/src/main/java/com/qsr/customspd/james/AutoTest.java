@@ -128,6 +128,76 @@ public class AutoTest {
 		shotFrames = 0;
 	}
 
+	/** prévia: a tela de talentos com os poderes nas faixas (o herói do teste e o Elemental) */
+	private static final com.qsr.customspd.actors.hero.HeroClass[] TALENT_SHOTS = {null, com.qsr.customspd.actors.hero.HeroClass.ELEMENTAL,
+			com.qsr.customspd.actors.hero.HeroClass.FIGHTER, com.qsr.customspd.actors.hero.HeroClass.NECROMANCER};
+	private static int talentShot = 0, talentFrames = 0, talentLvl;
+	private static com.qsr.customspd.actors.hero.HeroClass talentCls;
+	private static ArrayList<java.util.LinkedHashMap<com.qsr.customspd.actors.hero.Talent, Integer>> talentOld;
+	private static Window talentWnd;
+
+	private static void talentShots() {
+		if (!(Game.scene() instanceof GameScene)) {
+			talentShot = TALENT_SHOTS.length;
+			return;
+		}
+		Hero hero = Dungeon.hero;
+		if (talentFrames == 0) {
+			for (Gizmo g : Game.scene().snapshot()) if (g instanceof Window) ((Window) g).hide();
+		}
+		if (talentFrames == 5) {
+			try {
+				talentLvl = hero.lvl;
+				talentCls = hero.heroClass;
+				talentOld = new ArrayList<>(hero.talents);
+				com.qsr.customspd.actors.hero.HeroClass c = TALENT_SHOTS[talentShot] == null ? hero.heroClass : TALENT_SHOTS[talentShot];
+				hero.heroClass = c;
+				hero.talents.clear();
+				com.qsr.customspd.actors.hero.Talent.initClassTalents(c, hero.talents);
+				com.qsr.customspd.actors.hero.Talent.initSubclassTalents(c.subClasses()[0], hero.talents);
+				if (c.armorAbilities().length > 0) for (com.qsr.customspd.actors.hero.Talent x : c.armorAbilities()[0].talents()) hero.talents.get(3).put(x, 0);
+				//um ponto em cada poder até a faixa 4, como um herói no nível 25
+				hero.lvl = 45;
+				for (int tier = 1; tier <= 4; tier++) for (com.qsr.customspd.actors.hero.Talent x : Fists.powerTalents(c, tier)) hero.talents.get(tier - 1).put(x, 1);
+				final com.qsr.customspd.ui.TalentsPane pane = new com.qsr.customspd.ui.TalentsPane(com.qsr.customspd.ui.TalentButton.Mode.UPGRADE);
+				talentWnd = new Window() {
+					{
+						add(pane);
+						pane.setRect(0, 0, 120, 10);
+						float h = pane.content().height();
+						int max = (int) (com.qsr.customspd.scenes.PixelScene.uiCamera.height - 12);
+						resize(120, (int) Math.min(h, max));
+						pane.setRect(0, 0, 120, Math.min(h, max));
+					}
+				};
+				GameScene.show(talentWnd);
+			} catch (Throwable e) {
+				log("FALHA prévia talentos: " + e);
+				restoreTalents(hero);
+				talentShot++;
+				talentFrames = 0;
+				return;
+			}
+		}
+		if (++talentFrames < 25) return;
+		String name = "talentos_" + hero.heroClass.name().toLowerCase();
+		shotWindow(name, talentWnd);
+		log("OK prévia " + name);
+		for (Gizmo g : Game.scene().snapshot()) if (g instanceof Window) ((Window) g).hide();
+		restoreTalents(hero);
+		talentShot++;
+		talentFrames = 0;
+	}
+
+	private static void restoreTalents(Hero hero) {
+		if (talentOld == null) return;
+		hero.talents.clear();
+		hero.talents.addAll(talentOld);
+		hero.heroClass = talentCls;
+		hero.lvl = talentLvl;
+		talentOld = null;
+	}
+
 	/** prévia: abre a ficha de cada item mudado neste branch (JAMES_FICHAS) e fotografa */
 	private static ArrayList<Item> fichas;
 	private static int ficha = 0, fichaFrames = 0;
@@ -386,7 +456,8 @@ public class AutoTest {
 			return;
 		}
 		if (index >= 0 && floors != null && index >= floors.size()) {
-			if (fichas == null || ficha < fichas.size()) fichaShots();
+			if (talentShot < TALENT_SHOTS.length) talentShots();
+			else if (fichas == null || ficha < fichas.size()) fichaShots();
 			else if (shotIdx < ARENA_SHOTS.length) arenaShots();
 			else if (rockFrame >= 0) rockShots();
 			else timeTravel();
