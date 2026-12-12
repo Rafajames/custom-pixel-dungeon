@@ -1,5 +1,13 @@
 # Changelog
 
+## Atualização automática
+
+- **Ao abrir o jogo**, se tiver versão nova, ela baixa sozinha (o botão mostra "Baixando %") e a tela de instalar do
+  Android abre direto: é só tocar em **Instalar**. O Android não deixa instalar sem esse toque fora da Play Store.
+- Se fechar a tela de instalar, ela não volta até abrir o jogo de novo; o botão vira "Instalar de novo" e abre na hora,
+  sem baixar outra vez.
+- Se a tela abrir no meio de uma partida, o jogo salva antes, como quando sai do app.
+
 ## Abyss Pixel Dungeon
 
 - **Nome novo**: o jogo agora se chama **Abyss Pixel Dungeon** (nome do app no celular). A atualização continua
