@@ -15,9 +15,9 @@ public class StartKit {
 	public static void give(){
 		HeroClass cls = Dungeon.hero.heroClass;
 
-		//a runa é de todos; o livro só de quem tem poderes próprios
-		new TeleportRune().collect();
-		if (Fists.powersOf(cls) != null) new Fists().collect();
+		//só o equipamento padrão da classe; a runa vem da missão do runista na aldeia
+		//e os poderes dos personagens novos vêm dos talentos
+		Fists.start(Dungeon.hero);
 
 		if (Cheats.startKit()) {
 			Dungeon.gold += 1000;
@@ -31,7 +31,7 @@ public class StartKit {
 		}
 
 		//atalhos nas vagas livres
-		for (Class<? extends Item> type : java.util.Arrays.<Class<? extends Item>>asList(TeleportRune.class, Fists.class,
+		for (Class<? extends Item> type : java.util.Arrays.<Class<? extends Item>>asList(TeleportRune.class, PowerShortcut.class,
 				Arrows.Explosive.class, Arrows.Piercing.class, Arrows.Triple.class, Arrows.Homing.class)){
 			Item item = Dungeon.hero.belongings.getItem(type);
 			if (item == null || Dungeon.quickslot.contains(item)) continue;

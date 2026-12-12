@@ -92,24 +92,101 @@ public class Fists extends Item {
 
 	private int energy = 100;
 
-	/** poderes de cada classe, separados pelo tier que os libera (níveis 1, 7, 13 e 21) */
+	/** poderes de cada classe, separados pela faixa de talentos (1 a 6) que os libera */
 	private static int[][] tiersOf(HeroClass cls){
 		switch (cls){
-			case FIGHTER:     return new int[][]{{0, 1}, {3}, {6}, {8}};
-			case ARCHER:      return new int[][]{{31}, {35}, {36}, {37}};
-			case SPECTRAL:    return new int[][]{{5}, {7}, {39}, {40}};
-			case SUMMONER:    return new int[][]{{9}, {4}, {10}, {33}};
-			case NECROMANCER: return new int[][]{{27, 28}, {30}, {29}, {34}};
-			case CLERIC:      return new int[][]{{15, 16, 18}, {17, 19, 24}, {21, 42}, {23, 22}};
-			case ELEMENTAL:   return new int[][]{{38, 2, 11}, {14, 41}, {12, 25}, {13}};
+			case FIGHTER:     return new int[][]{{0}, {1}, {3}, {6}, {8}, {}};
+			case ARCHER:      return new int[][]{{31}, {35}, {36}, {37}, {}, {}};
+			case SPECTRAL:    return new int[][]{{5}, {7}, {39}, {40}, {}, {}};
+			case SUMMONER:    return new int[][]{{9}, {4}, {10}, {33}, {}, {}};
+			case NECROMANCER: return new int[][]{{27}, {28}, {30}, {29}, {34}, {}};
+			case ELEMENTAL:   return new int[][]{{38, 2}, {11, 14}, {41}, {12}, {25}, {13}};
 			default:          return null;
+		}
+	}
+
+	/** talentos que liberam os poderes da classe numa faixa (1 a 6) */
+	public static ArrayList<Talent> powerTalents(HeroClass cls, int tier){
+		ArrayList<Talent> out = new ArrayList<>();
+		int[][] tiers = cls == null ? null : tiersOf(cls);
+		if (tiers == null || tier < 1 || tier > tiers.length) return out;
+		for (int p : tiers[tier - 1]){
+			Talent t = Talent.ofPower(p);
+			if (t != null) out.add(t);
+		}
+		return out;
+	}
+
+	public static String talentDesc(int power){
+		return INFO[power] + "\n\n_+1:_ Libera o poder. Ele vai para a barra de atalhos e gasta energia, que volta a cada golpe acertado.";
+	}
+
+	/** primeiro ponto no talento: o poder vai para a barra */
+	public static void onUnlock(Hero hero, Talent talent){
+		if (hero.pointsInTalent(talent) != 1 || talent.power() < 0) return;
+		if (hero.buff(PowerCore.class) == null) Buff.affect(hero, PowerCore.class);
+		if (PowerShortcut.find(hero, talent.power()) == null) PowerShortcut.add(hero, talent.power());
+	}
+
+	/** começo do jogo: o núcleo de energia e o primeiro poder de graça */
+	public static void start(Hero hero){
+		int[][] tiers = tiersOf(hero.heroClass);
+		if (tiers == null) return;
+		PowerCore pc = Buff.affect(hero, PowerCore.class);
+		Talent first = Talent.ofPower(tiers[0][0]);
+		if (first != null && hero.pointsInTalent(first) == 0){
+			pc.gifted++;
+			hero.upgradeTalent(first);
+		}
+	}
+
+	/** nível em que cada poder liberava no livro antigo (faixas 1 a 4 do jeito velho) */
+	private static int oldUnlockLevel(HeroClass cls, int power){
+		int[][] old;
+		switch (cls){
+			case FIGHTER:     old = new int[][]{{0, 1}, {3}, {6}, {8}}; break;
+			case ARCHER:      old = new int[][]{{31}, {35}, {36}, {37}}; break;
+			case SPECTRAL:    old = new int[][]{{5}, {7}, {39}, {40}}; break;
+			case SUMMONER:    old = new int[][]{{9}, {4}, {10}, {33}}; break;
+			case NECROMANCER: old = new int[][]{{27, 28}, {30}, {29}, {34}}; break;
+			case ELEMENTAL:   old = new int[][]{{38, 2, 11}, {14, 41}, {12, 25}, {13}}; break;
+			default: return Integer.MAX_VALUE;
+		}
+		int[] lvl = {1, 7, 13, 21};
+		for (int t = 0; t < old.length; t++) for (int p : old[t]) if (p == power) return lvl[t];
+		return Integer.MAX_VALUE;
+	}
+
+	/**
+	 * Save antigo: tira o livro da mochila, passa a energia para o herói e
+	 * libera de graça os poderes que o livro já dava no nível atual.
+	 */
+	public static void migrate(Hero hero){
+		if (hero == null || tiersOf(hero.heroClass) == null) return;
+		Fists book = hero.belongings.getItem(Fists.class);
+		PowerCore pc = hero.buff(PowerCore.class);
+		if (pc == null){
+			pc = Buff.affect(hero, PowerCore.class);
+			if (book != null){
+				pc.core.energy = book.energy;
+				for (int p : powersOf(hero.heroClass)){
+					Talent t = Talent.ofPower(p);
+					if (t == null || hero.pointsInTalent(t) > 0 || hero.lvl < oldUnlockLevel(hero.heroClass, p)) continue;
+					pc.gifted++;
+					hero.upgradeTalent(t);
+				}
+			}
+		}
+		if (book != null){
+			Dungeon.quickslot.clearItem(book);
+			book.detachAll(hero.belongings.backpack);
+			updateQuickslot();
 		}
 	}
 
 	/** só os poderes da classe do personagem, na ordem do livro; null = personagem sem livro */
 	public static int[] powersOf(HeroClass cls){
-		//o Clérigo agora usa o Tomo Sagrado do Shattered
-		int[][] tiers = cls == HeroClass.CLERIC ? null : tiersOf(cls);
+		int[][] tiers = tiersOf(cls);
 		if (tiers == null) return null;
 		int n = 0;
 		for (int[] t : tiers) n += t.length;
@@ -219,7 +296,11 @@ public class Fists extends Item {
 	public static class Aura extends FlavourBuff {}
 
 	public static Fists of(Hero hero){
-		return hero == null || hero.belongings == null ? null : hero.belongings.getItem(Fists.class);
+		if (hero == null) return null;
+		PowerCore pc = hero.buff(PowerCore.class);
+		if (pc != null) return pc.core;
+		//save antigo ainda com o livro na mochila
+		return hero.belongings == null ? null : hero.belongings.getItem(Fists.class);
 	}
 
 	/** força acima da inicial, soma no dano dos poderes */
@@ -294,10 +375,10 @@ public class Fists extends Item {
 		});
 	}
 
-	/** nível em que cada tier de talentos começa */
-	private static final int[] TIER_LEVEL = {1, 7, 13, 21};
+	/** nível em que cada faixa de talentos começa */
+	private static final int[] TIER_LEVEL = {2, 7, 13, 21, 30, 40};
 
-	/** tier (1 a 4) que libera o poder no livro do personagem */
+	/** faixa (1 a 6) que libera o poder */
 	static int tier(int power){
 		int[][] tiers = tiersOf(cls());
 		if (tiers == null) return 1;
@@ -312,7 +393,8 @@ public class Fists extends Item {
 	}
 
 	static boolean unlocked(int power){
-		return Dungeon.hero == null || Dungeon.hero.lvl >= unlockLevel(power);
+		Talent t = Talent.ofPower(power);
+		return Dungeon.hero == null || t == null || Dungeon.hero.pointsInTalent(t) > 0;
 	}
 
 	/** descrição com os números atuais, para dar para conferir */
@@ -353,16 +435,18 @@ public class Fists extends Item {
 			case 28: now = "Dano: " + (3 + lvl/2 + 2*weaponLevel(hero)) + " a " + (8 + lvl + 3*weaponLevel(hero)); break;
 			case 29: now = "Dano: " + (10 + 2*lvl + 3*weaponLevel(hero)); break;
 		}
-		String text = INFO[power] + (now == null ? "" : "\n\n" + now) + "\n\nPoder de Tier " + tier(power) + ".";
-		if (!unlocked(power)) text += "\n\nLibera no nível " + unlockLevel(power) + ".";
+		String text = INFO[power] + (now == null ? "" : "\n\n" + now) + "\n\nPoder da faixa " + tier(power) + " dos talentos.";
+		if (!unlocked(power)) text += "\n\nLibere gastando um ponto de talento na faixa " + tier(power) + " (nível " + unlockLevel(power) + ").";
 		return text;
 	}
 
 	static String label(int power){
-		if (!unlocked(power)) return NAMES[power] + " - nv " + unlockLevel(power);
+		if (!unlocked(power)) return NAMES[power] + " - faixa " + tier(power);
 		return NAMES[power] + (Cheats.charges() ? "" : " (" + cost(power) + ")");
 	}
-	static int cost(int power){ return com.qsr.customspd.items.rings.RingOfSorcery.energy(Dungeon.hero, COSTS[power]); }
+	static int cost(int power){
+		return com.qsr.customspd.items.rings.RingOfSorcery.energy(Dungeon.hero, COSTS[power]);
+	}
 	static String title(int power){ return NAMES[power]; }
 
 	boolean canPay(int power){
@@ -394,7 +478,7 @@ public class Fists extends Item {
 			return;
 		}
 		if (!unlocked(power)){
-			GLog.w(NAMES[power] + " libera no nível " + unlockLevel(power) + ".");
+			GLog.w(NAMES[power] + " libera com um ponto de talento na faixa " + tier(power) + ".");
 			return;
 		}
 		if (!Cheats.charges() && energy < cost(power)){

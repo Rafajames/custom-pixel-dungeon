@@ -278,7 +278,7 @@ public class AutoTest {
 		boolean priestess = false;
 		if (ready) for (Mob m : Dungeon.level.mobs) if (m instanceof Priestess) priestess = true;
 		boolean ok = ready && Dungeon.hero.buff(Ending.State.class).timeline == 2 && "Town".equals(Dungeon.levelName)
-				&& priestess && Dungeon.hero.belongings.getItem(TeleportRune.class) != null;
+				&& priestess && Dungeon.hero.belongings.getItem(TeleportRune.class) == null;
 		log((ok ? "OK" : "FALHA") + " volta-no-tempo pronto=" + ready + " andar=" + Dungeon.levelName + " sacerdotisa=" + priestess);
 		if (!ready) {
 			finish();
@@ -543,7 +543,7 @@ public class AutoTest {
 				if (m instanceof Villager) people++;
 				if (m instanceof Priestess) temple = m.pos == 12 + 27 * Dungeon.level.width();
 			}
-			log((people == 13 && temple ? "OK" : "FALHA") + " aldeia moradores=" + people + " templo=" + temple);
+			log((people == 14 && temple ? "OK" : "FALHA") + " aldeia moradores=" + people + " templo=" + temple);
 			log((portal ? "OK" : "FALHA") + " portal da aldeia");
 		}
 		if (com.qsr.customspd.levels.Sanctum.NAME.equals(name)) santuario();
@@ -558,6 +558,7 @@ public class AutoTest {
 			items();
 			spectre();
 			talents();
+			poderes();
 			masterKey();
 			infinito();
 			escala();
@@ -767,6 +768,53 @@ public class AutoTest {
 		if (!shared) points = -1;
 		hero.lvl = oldLvl;
 		log((points >= capacity ? "OK" : "FALHA") + " talentos nivel50 " + hero.heroClass.name() + " pontos=" + points + " capacidade=" + capacity);
+	}
+
+	/** poderes dos personagens novos: saíram do livro e viraram talentos, um por faixa */
+	private static void poderes() {
+		try {
+			Hero hero = Dungeon.hero;
+			com.qsr.customspd.actors.hero.HeroClass cls = hero.heroClass;
+			int[] own = Fists.powersOf(cls);
+			if (own != null) {
+				com.qsr.customspd.actors.hero.Talent first = com.qsr.customspd.actors.hero.Talent.ofPower(own[0]);
+				boolean ok = hero.buff(PowerCore.class) != null && hero.belongings.getItem(Fists.class) == null
+						&& hero.pointsInTalent(first) == 1 && PowerShortcut.find(hero, own[0]) != null
+						&& PowerCore.gifted(hero) == 1 && Fists.unlocked(own[0]) && !Fists.unlocked(own[1]);
+				com.qsr.customspd.actors.hero.Talent second = com.qsr.customspd.actors.hero.Talent.ofPower(own[1]);
+				hero.upgradeTalent(second);
+				ok &= Fists.unlocked(own[1]) && PowerShortcut.find(hero, own[1]) != null;
+				//save antigo: o livro na mochila some
+				new Fists().collect();
+				Fists.migrate(hero);
+				ok &= hero.belongings.getItem(Fists.class) == null && Fists.of(hero) != null;
+				log((ok ? "OK" : "FALHA") + " poderes viraram talentos " + cls.name());
+			}
+			int earned = com.qsr.customspd.actors.hero.Hero.talentPointsEarned(com.qsr.customspd.actors.hero.Hero.MAX_LEVEL) + 1;
+			for (com.qsr.customspd.actors.hero.HeroClass c : com.qsr.customspd.actors.hero.HeroClass.values()) {
+				int[] powers = Fists.powersOf(c);
+				if (powers == null) continue;
+				int n = 0;
+				for (int tier = 1; tier <= 6; tier++) {
+					for (com.qsr.customspd.actors.hero.Talent t : Fists.powerTalents(c, tier)) {
+						if (t.title().isEmpty() || !t.desc().contains("Libera")) throw new Exception("texto " + t);
+						n++;
+					}
+				}
+				java.util.ArrayList<java.util.LinkedHashMap<com.qsr.customspd.actors.hero.Talent, Integer>> t = new java.util.ArrayList<>();
+				com.qsr.customspd.actors.hero.Talent.initClassTalents(c, t);
+				com.qsr.customspd.actors.hero.Talent.initSubclassTalents(c.subClasses()[0], t);
+				if (c.armorAbilities().length > 0) {
+					for (com.qsr.customspd.actors.hero.Talent x : c.armorAbilities()[0].talents()) t.get(3).put(x, 0);
+				}
+				int capacity = 0;
+				for (java.util.LinkedHashMap<com.qsr.customspd.actors.hero.Talent, Integer> tier : t) for (com.qsr.customspd.actors.hero.Talent x : tier.keySet()) capacity += x.maxPoints();
+				log((n == powers.length && capacity <= earned ? "OK" : "FALHA") + " poderes " + c.name() + " talentos=" + n
+						+ " capacidade=" + capacity + " pontos=" + earned);
+			}
+		} catch (Throwable e) {
+			log("FALHA poderes: " + e);
+		}
 	}
 
 	/** Chave Esqueleto: equipada abre com carga, gasta a carga e recarrega com o tempo */
@@ -1157,6 +1205,15 @@ public class AutoTest {
 			HammerQuest.reward(hero, 2);
 			log((HammerQuest.done(hero) && hero.belongings.getItem(HammerQuest.Hammer.class) == null
 					&& hero.belongings.getItem(com.qsr.customspd.items.wands.WandOfFrost.class) != null ? "OK" : "FALHA") + " missao do martelo");
+			//runista: 2 pedras rúnicas quaisquer viram a runa de teleporte
+			int runes = hero.belongings.getAllItems(TeleportRune.class).size();
+			new com.qsr.customspd.items.stones.StoneOfBlink().collect();
+			boolean early = Villager.ready(hero, s, 6);
+			new com.qsr.customspd.items.stones.StoneOfShock().collect();
+			boolean ready = Villager.ready(hero, s, 6);
+			Villager.complete(hero, s, 6);
+			log((!early && ready && hero.belongings.getAllItems(TeleportRune.class).size() == runes + 1
+					&& !Villager.ready(hero, s, 6) ? "OK" : "FALHA") + " missao do runista");
 		} catch (Throwable e) {
 			log("FALHA missoes: " + e);
 		}

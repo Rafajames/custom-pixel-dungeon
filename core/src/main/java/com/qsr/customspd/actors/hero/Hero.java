@@ -418,7 +418,7 @@ public class Hero extends Char {
 
 	/** saldo único, gasto em qualquer faixa já liberada */
 	public int talentPool(){
-		int pool = talentPointsEarned(lvl);
+		int pool = talentPointsEarned(lvl) + com.qsr.customspd.james.PowerCore.gifted(this);
 		for (int tier = 1; tier <= Talent.MAX_TALENT_TIERS && tier <= talents.size(); tier++){
 			pool += bonusTalentPoints(tier) - talentPointsSpent(tier);
 		}

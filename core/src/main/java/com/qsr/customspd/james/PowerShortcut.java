@@ -75,7 +75,7 @@ public class PowerShortcut extends Item {
 			//como a varinha: o primeiro toque marca o inimigo, o segundo dispara nele
 			usesTargeting = false;
 			if (book == null) {
-				GLog.w("Você precisa do livro de poderes na mochila.");
+				GLog.w("Este poder ainda não foi liberado nos talentos.");
 				return;
 			}
 			if (Fists.aims(power) && Fists.unlocked(power) && book.canPay(power)) {

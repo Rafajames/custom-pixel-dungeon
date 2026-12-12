@@ -253,15 +253,27 @@ public class TalentsPane extends ScrollPane {
 				}
 			}
 
-			float gap = (width - buttons.size()*TalentButton.WIDTH)/(buttons.size()+1);
-			left = x + gap;
-			for (TalentButton btn : buttons){
-				btn.setPos(left, title.bottom() + 4);
-				PixelScene.align(btn);
-				left += btn.width() + gap;
+			//faixas com muitos talentos (poderes dos personagens novos) quebram em duas linhas
+			int perLine = buttons.size();
+			int fit = Math.max(1, (int)((width - 2) / (TalentButton.WIDTH + 2)));
+			if (perLine > fit) perLine = (buttons.size() + 1) / 2;
+			float rowTop = title.bottom() + 4;
+			float bottom = rowTop;
+			for (int start = 0; start < buttons.size(); start += perLine){
+				int count = Math.min(perLine, buttons.size() - start);
+				float gap = (width - count*TalentButton.WIDTH)/(count+1);
+				left = x + gap;
+				for (int i = start; i < start + count; i++){
+					TalentButton btn = buttons.get(i);
+					btn.setPos(left, rowTop);
+					PixelScene.align(btn);
+					left += btn.width() + gap;
+					bottom = btn.bottom();
+				}
+				rowTop = bottom + 2;
 			}
 
-			height = buttons.get(0).bottom() - y;
+			height = bottom - y;
 
 		}
 

@@ -35,7 +35,7 @@ public abstract class Villager extends NPC {
 	abstract String[] lines();
 	/** quantas casas se afasta; 0 fica parado */
 	abstract int range();
-	/** 0 sem missão, 1 ferreiro, 2 padeira, 3 velho */
+	/** 0 sem missão, 1 ferreiro, 2 padeira, 3 velho, 6 runista */
 	int quest() { return 0; }
 
 	@Override public String name() { return label(); }
@@ -110,6 +110,10 @@ public abstract class Villager extends NPC {
 			say(Random.element(lines()));
 			return;
 		}
+		if (q == 6) {
+			runistTalk(hero, state);
+			return;
+		}
 		final String ask = q == 1 ? "Me traga 10 fragmentos e eu pago com um Pergaminho de Melhoria."
 				: q == 4 ? "Seu cajado é pequeno demais para um mago do seu nível. Me traga 20 fragmentos e um Núcleo Arcano, "
 						+ "que um mini-chefe das cavernas carrega, e eu forjo o Grande Cajado Arcano. Sua varinha continua dentro dele."
@@ -129,6 +133,48 @@ public abstract class Villager extends NPC {
 			say("Muito obrigado! Aqui está sua recompensa.");
 		} else {
 			say("Ainda não deu. " + ask);
+		}
+	}
+
+	/** Mestre Teobaldo e a runa de teleporte que ele acha que não presta */
+	private void runistTalk(final Hero hero, final Ending.State state) {
+		if ((state.questsTaken & (1 << 6)) == 0) {
+			GameScene.show(new WndOptions(label(),
+					"Vinte invernos gravando uma única runa. Era para ela me levar direto ao fundo da masmorra, "
+					+ "onde dizem que está o Amuleto. E o que ela faz? Me larga de volta aqui na praça, toda vez! "
+					+ "Torta, inútil, um fracasso. Preciso recomeçar do zero.\n\n"
+					+ "Faça um favor a este velho: me traga 2 pedras rúnicas da masmorra, de qualquer tipo. "
+					+ "Em troca você leva essa porcaria. Pelo menos serve de peso de papel.",
+					"Aceitar missão", "Agora não") {
+				@Override protected void onSelect(int index) {
+					if (index == 0) {
+						state.questsTaken |= 1 << 6;
+						GLog.p("Missão aceita.");
+					}
+				}
+			});
+		} else if (ready(hero, state, 6)) {
+			complete(hero, state, 6);
+			say("Pedras boas! Tome a runa, e não venha reclamar depois. Quando a coisa apertar lá embaixo, "
+					+ "ela só sabe te trazer de volta para cá... Espera. Você está sorrindo por quê?");
+		} else {
+			say("Ainda não? Pedras rúnicas, duas, de qualquer tipo. Elas brilham no chão da masmorra, não tem erro.");
+		}
+	}
+
+	private static int runestones(Hero hero) {
+		int n = 0;
+		for (Item i : hero.belongings.backpack) if (i instanceof com.qsr.customspd.items.stones.Runestone) n += i.quantity();
+		return n;
+	}
+
+	private static void takeRunestones(Hero hero, int n) {
+		while (n > 0) {
+			Item stone = null;
+			for (Item i : hero.belongings.backpack) if (i instanceof com.qsr.customspd.items.stones.Runestone) { stone = i; break; }
+			if (stone == null) return;
+			stone.detach(hero.belongings.backpack);
+			n--;
 		}
 	}
 
@@ -161,6 +207,7 @@ public abstract class Villager extends NPC {
 	static boolean ready(Hero hero, Ending.State state, int q) {
 		if (q == 1) return count(hero, Fragments.class) >= 10;
 		if (q == 2) return count(hero, MysteryMeat.class) >= 3;
+		if (q == 6) return runestones(hero) >= 2;
 		if (q == 4) return count(hero, Fragments.class) >= 20 && count(hero, ArcaneCore.class) >= 1 && staffOf(hero) != null;
 		return (state.miniBosses & Ending.FIRST_BOSS_DEAD) != 0;
 	}
@@ -170,6 +217,15 @@ public abstract class Villager extends NPC {
 		if (q == 1) {
 			take(hero, Fragments.class, 10);
 			give(hero, new ScrollOfUpgrade().identify(false));
+		} else if (q == 6) {
+			takeRunestones(hero, 2);
+			TeleportRune rune = new TeleportRune();
+			give(hero, rune);
+			if (!Dungeon.quickslot.contains(rune)) {
+				for (int slot = 0; slot < com.qsr.customspd.QuickSlot.SIZE; slot++) {
+					if (Dungeon.quickslot.getItem(slot) == null) { Dungeon.quickslot.setSlot(slot, rune); break; }
+				}
+			}
 		} else if (q == 4) {
 			take(hero, Fragments.class, 20);
 			take(hero, ArcaneCore.class, 1);
@@ -206,7 +262,14 @@ public abstract class Villager extends NPC {
 
 	public static void ensure(Level level, int heroPos) {
 		if (!"Town".equals(Dungeon.levelName)) return;
-		for (Mob mob : level.mobs) if (mob instanceof Villager) return;
+		boolean any = false, runist = false;
+		for (Mob mob : level.mobs) {
+			if (mob instanceof Villager) any = true;
+			if (mob instanceof Runist) runist = true;
+		}
+		//o runista chegou depois: aldeias de saves antigos ganham só ele
+		if (!runist) put(level, new Runist(), 23, 19, heroPos);
+		if (any) return;
 		put(level, new Smith(), 13, 9, heroPos);
 		put(level, new Baker(), 17, 24, heroPos);
 		put(level, new Elder(), 14, 17, heroPos);
@@ -246,6 +309,17 @@ public abstract class Villager extends NPC {
 			if (!fragActive && !staffDone && h.heroClass == com.qsr.customspd.actors.hero.HeroClass.MAGE && h.lvl >= 15) return 4;
 			return 1;
 		}
+	}
+
+	public static class Runist extends Villager {
+		{ spriteClass = com.qsr.customspd.sprites.WandmakerSprite.class; properties.add(Property.IMMOVABLE); }
+		@Override String label() { return "Mestre Teobaldo, o Runista"; }
+		@Override public String description() { return "Um velho runista de dedos manchados de tinta. Resmunga sobre uma runa que não deu certo."; }
+		@Override int range() { return 0; }
+		@Override String[] lines() { return new String[]{"Ainda acha graça daquela runa torta? Hmpf.",
+				"Uma runa de verdade leva ao fundo. A minha só sabe voltar para casa.",
+				"Se a runa te salvou lá embaixo, não me conte. Vou ficar com inveja."}; }
+		@Override int quest() { return 6; }
 	}
 
 	public static class Baker extends Villager {
