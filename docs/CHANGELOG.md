@@ -16,6 +16,22 @@
 - **Tudo que facilita vem desligado** num jogo novo (vida e cargas infinitas, sem fome, kit inicial, flechas que
   voltam, pegar ao passar...). Só os efeitos de impacto e a 2ª fileira de atalhos vêm ligados. Dá para ligar o que
   quiser em Ajustes > Modo James.
+## Atualização automática
+
+- **Ao abrir o jogo**, se tiver versão nova, ela baixa sozinha (o botão mostra "Baixando %") e a tela de instalar do
+  Android abre direto: é só tocar em **Instalar**. O Android não deixa instalar sem esse toque fora da Play Store.
+- Se fechar a tela de instalar, ela não volta até abrir o jogo de novo; o botão vira "Instalar de novo" e abre na hora,
+  sem baixar outra vez.
+- Se a tela abrir no meio de uma partida, o jogo salva antes, como quando sai do app.
+
+## Gramas e flores mais naturais
+
+- **Grama alta inteira de novo**: antes só as pontinhas de cima apareciam e o resto do quadrado sumia (e escondia o
+  herói dentro da grama). Valia também para a grama pisada alternativa e a seca.
+- **Flores e cogumelos em pé**, como no Shattered, com caule e pontinhas saindo por cima do quadrado. As flores
+  continuam coloridas.
+- **Grama seca** com pontinhas de palha próprias.
+- **Grama pisada** espalhada pelo quadrado inteiro, com as cores da planta, em vez de uma faixa amassada embaixo.
 
 ## Cargas infinitas valem para tudo
 
