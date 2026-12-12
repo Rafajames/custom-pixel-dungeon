@@ -125,6 +125,7 @@ public class Gramas {
 			if (z instanceof com.qsr.customspd.tiles.DungeonTerrainTilemap || z instanceof com.qsr.customspd.tiles.DungeonWallsTilemap
 					|| z instanceof com.qsr.customspd.tiles.RaisedTerrainTilemap) ((DungeonTilemap) z).retexture(tex);
 			else if (z instanceof DungeonTilemap) continue; //grade e afins usam outra folha
+			else if (z instanceof com.qsr.customspd.tiles.FogOfWar) z.visible = false; //a névoa ainda via as paredes antigas
 			//desenhos próprios do andar (CustomTilemap) cobririam a cena
 			else if (z instanceof com.watabou.noosa.Tilemap) {
 				if (z.visible) AutoTest.log("OK gramas escondeu " + z.getClass().getSimpleName());
