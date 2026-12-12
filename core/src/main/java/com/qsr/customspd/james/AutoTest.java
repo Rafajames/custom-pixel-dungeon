@@ -332,7 +332,7 @@ public class AutoTest {
 
 	/** fotos da tela de título com o fundo animado (antes de começar a partida) */
 	private static int titleFrames = -1;
-	private static final int TITLE_END = 340;
+	private static final int TITLE_END = 480;
 
 	private static Window newsWnd;
 
@@ -366,6 +366,10 @@ public class AutoTest {
 			}
 			if (titleFrames == 262) Game.switchScene(com.qsr.customspd.scenes.RankingsScene.class);
 			if (titleFrames == 330) shot("abertura_ranking");
+			if (titleFrames == 340) Game.switchScene(com.qsr.customspd.scenes.ChangesScene.class);
+			if (titleFrames == 400) shot("tela_mudancas");
+			if (titleFrames == 410) Game.switchScene(com.qsr.customspd.scenes.AboutScene.class);
+			if (titleFrames == 470) shot("tela_sobre");
 		} catch (Throwable e) {
 			log("FALHA abertura: " + e);
 			titleFrames = TITLE_END;

@@ -36,3 +36,9 @@ allprojects {
     }
 
 }
+// Tela de Mudanças do jogo: sempre usa o docs/CHANGELOG.md mais novo
+copy {
+    from 'docs/CHANGELOG.md'
+    into 'core/src/main/assets'
+    rename { 'novidades.md' }
+}

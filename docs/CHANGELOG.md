@@ -8,6 +8,13 @@
   sem baixar outra vez.
 - Se a tela abrir no meio de uma partida, o jogo salva antes, como quando sai do app.
 
+## Sobre e Mudanças do Abyss
+
+- **Sobre**: bloco do Rafajames no topo, com a foto do GitHub em pixel art e o link. Os créditos do Custom Pixel
+  Dungeon, do Shattered e do Pixel Dungeon continuam embaixo.
+- **Mudanças**: seção Abyss Pixel Dungeon no topo, com "De onde veio" (a família do jogo), "O que muda" (o que é
+  diferente do original) e um botão para cada atualização deste histórico. As mudanças do Shattered continuam embaixo.
+
 ## Abyss Pixel Dungeon
 
 - **Nome novo**: o jogo agora se chama **Abyss Pixel Dungeon** (nome do app no celular). A atualização continua
