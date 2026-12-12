@@ -24,7 +24,7 @@ public class Priestess extends NPC {
 		properties.add(Property.IMMOVABLE);
 	}
 
-	@Override public String name() { return "Sacerdotisa"; }
+	@Override public String name() { return "Brígida, a Sacerdotisa"; }
 	@Override public String description() { return "Guarda os ritos antigos da cidade. Dizem que só ela ousa tocar no Amuleto de Yendor."; }
 	@Override public int defenseSkill(Char enemy) { return INFINITE_EVASION; }
 	@Override protected Char chooseEnemy() { return null; }
@@ -34,6 +34,12 @@ public class Priestess extends NPC {
 
 	public static void ensure(Level level, int heroPos) {
 		if (!"Town".equals(Dungeon.levelName)) return;
+		//presa no Santuário: some da vila até ser solta
+		Ending.State st = Dungeon.hero == null ? null : Dungeon.hero.buff(Ending.State.class);
+		if (st != null && st.ritual && !st.freed) {
+			for (Mob mob : level.mobs.toArray(new Mob[0])) if (mob instanceof Priestess) level.mobs.remove(mob);
+			return;
+		}
 		for (Mob mob : level.mobs) {
 			if (mob instanceof Priestess) return;
 		}
@@ -79,7 +85,7 @@ public class Priestess extends NPC {
 			return;
 		}
 		if (hero.belongings.getItem(Amulet.class) == null) {
-			say("Dizem que o Amuleto de Yendor está no fundo da masmorra. Se um dia o trouxer, venha falar comigo.");
+			say(Story.PRIESTESS_INTRO);
 			return;
 		}
 		AscensionChallenge curse = hero.buff(AscensionChallenge.class);
@@ -89,16 +95,18 @@ public class Priestess extends NPC {
 		}
 		for (Mob mob : Dungeon.level.mobs) {
 			if (mob instanceof Guardian) {
-				say("Derrote o Guardião antes!");
+				say("Derrote Aldric antes!");
 				return;
 			}
 		}
 		GameScene.show(new WndOptions("Sacerdotisa",
-				"Você trouxe o amuleto. Quando eu começar o ritual, o Guardião virá tomá-lo. Está pronto?",
+				"Você trouxe o amuleto. Com ele eu posso acabar com a sombra que levou meu irmão. Está pronto para o ritual?",
 				"Começar o ritual", "Ainda não") {
 			@Override
 			protected void onSelect(int index) {
-				if (index == 0) Guardian.summon(hero, Priestess.this.pos);
+				if (index != 0) return;
+				if (Story.sanctumExists()) Story.ritual(hero, Priestess.this.pos);
+				else Guardian.summon(hero, Priestess.this.pos);
 			}
 		});
 	}

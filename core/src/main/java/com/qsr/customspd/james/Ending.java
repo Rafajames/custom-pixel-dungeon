@@ -46,6 +46,9 @@ public class Ending {
 		/** andar mais fundo já alcançado, para o portal da aldeia (número do andar no caminho; saves antigos guardavam a profundidade, que é menor e se corrige sozinha) */
 		public int deepestDepth = 0;
 		public String deepestName = null;
+		/** história (Story): ritual começou, Sacerdotisa solta, chegada ao Santuário já mostrada, resgatados (bits) */
+		public boolean ritual = false, freed = false, sanctumSeen = false;
+		public int rescued = 0;
 
 		@Override public boolean act() { spend(TICK); return true; }
 
@@ -62,6 +65,7 @@ public class Ending {
 			b.put("questsDone", questsDone);
 			b.put("deepestDepth", deepestDepth);
 			if (deepestName != null) b.put("deepestName", deepestName);
+			Story.store(this, b);
 		}
 
 		@Override
@@ -77,6 +81,7 @@ public class Ending {
 			questsDone = b.getInt("questsDone");
 			deepestDepth = b.getInt("deepestDepth");
 			deepestName = b.contains("deepestName") ? b.getString("deepestName") : null;
+			Story.restore(this, b);
 		}
 	}
 
@@ -158,11 +163,12 @@ public class Ending {
 				? new String[]{"Finalizar o jogo", "Continuar jogando", "Voltar no tempo"}
 				: new String[]{"Finalizar o jogo", "Continuar jogando"};
 		GameScene.show(new WndOptions("Linha do Tempo " + s.timeline,
-				"O que você quer fazer? Se continuar, pode voltar à Sacerdotisa e decidir depois.", options) {
+				"O que você quer fazer? Se continuar, você volta para a vila e pode falar com a Sacerdotisa para decidir depois.", options) {
 			@Override
 			protected void onSelect(int index) {
 				if (index == 0) finish();
 				else if (index == 2) chooseBonus(hero);
+				else if (index == 1 && Dungeon.level instanceof com.qsr.customspd.levels.Sanctum) Story.backToTown();
 			}
 		});
 	}

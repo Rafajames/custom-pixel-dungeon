@@ -36,17 +36,23 @@ public class Guardian extends Mob {
 	private boolean charging = false;
 	private int retreat = 0;
 
-	@Override public String name() { return "Guardião do Amuleto"; }
+	@Override public String name() { return "Aldric, o Cavaleiro Caído"; }
 	@Override public String description() { return "O guarda da cidade, tomado pela sombra do amuleto: agora um cavaleiro caído de olhos roxos. Quando uma área for marcada, saia dela."; }
 	@Override public int attackSkill(Char target) { return 20 + level; }
 	@Override public int damageRoll() { return Random.NormalIntRange(HT / 60 + level / 2, HT / 40 + level); }
 	@Override public int drRoll() { return super.drRoll() + Random.NormalIntRange(0, level / 3); }
 
-	public static void summon(Hero hero, int near) {
+	/** o Cavaleiro Caído com a força do herói (vida = 6x a do herói, no mínimo 500) */
+	public static Guardian create(Hero hero) {
 		Guardian g = new Guardian();
 		g.level = hero.lvl;
 		g.HP = g.HT = Math.max(500, hero.HT * 6);
 		g.defenseSkill = 10 + hero.lvl / 2;
+		return g;
+	}
+
+	public static void summon(Hero hero, int near) {
+		Guardian g = create(hero);
 		int cell = freeCell(near, hero.pos, 4);
 		if (cell < 0) return;
 		g.pos = cell;
@@ -54,7 +60,7 @@ public class Guardian extends Mob {
 		g.beckon(hero.pos);
 		Fx.vortex(cell, 0x9944CC, 3f);
 		Sample.INSTANCE.play(Assets.Sounds.CHALLENGE);
-		GLog.n("O Guardião surge das sombras!");
+		GLog.n("Aldric, o Cavaleiro Caído, surge das sombras!");
 	}
 
 	private static int freeCell(int center, int avoid, int radius) {
@@ -62,9 +68,14 @@ public class Guardian extends Mob {
 		for (int i = 0; i < Dungeon.level.length(); i++) {
 			int d = Dungeon.level.distance(i, center);
 			if (d >= 2 && d <= radius && Dungeon.level.passable[i] && Actor.findChar(i) == null
-					&& Dungeon.level.distance(i, avoid) >= 2) cells.add(i);
+					&& Dungeon.level.distance(i, avoid) >= 2 && fightArea(i)) cells.add(i);
 		}
 		return cells.isEmpty() ? -1 : Random.element(cells);
+	}
+
+	/** no Santuário, tudo o que o Cavaleiro chama fica do lado de cá da barreira */
+	private static boolean fightArea(int cell) {
+		return !(Dungeon.level instanceof com.qsr.customspd.levels.Sanctum) || com.qsr.customspd.levels.Sanctum.fightCell(cell);
 	}
 
 	private boolean heroWithin(int cell, int radius) {
@@ -89,6 +100,7 @@ public class Guardian extends Mob {
 		state = HUNTING;
 		target = hero.pos;
 		turn++;
+		if (!com.qsr.customspd.ui.BossHealthBar.isAssigned()) com.qsr.customspd.ui.BossHealthBar.assignBoss(this);
 
 		if (phase == 1 && HP <= HT * 2 / 3) {
 			phase = 2;
@@ -100,7 +112,7 @@ public class Guardian extends Mob {
 				c.HP = c.HT = Math.max(30, HT / 20);
 				GameScene.add(c);
 			}
-			GLog.n("Três cristais surgem e curam o Guardião!");
+			GLog.n("Três cristais surgem e curam Aldric! Quebre os cristais.");
 		} else if (phase == 2 && HP <= HT / 3) {
 			phase = 3;
 			baseSpeed = 1.5f;
@@ -115,7 +127,7 @@ public class Guardian extends Mob {
 				GameScene.add(s);
 				s.beckon(hero.pos);
 			}
-			GLog.n("O Guardião chama soldados sombrios e fica mais rápido!");
+			GLog.n("Aldric chama soldados sombrios e fica mais rápido!");
 		}
 
 		int healers = crystals();
@@ -160,7 +172,7 @@ public class Guardian extends Mob {
 			if (!charging) marked = hero.pos;
 			Fx.vortex(marked, 0xFF3333, charging ? 0.8f : 1.5f);
 			if (sprite != null) sprite.showStatus(0xFF3333, charging ? "INVESTIDA!" : "GOLPE!");
-			GLog.w(charging ? "O Guardião mira uma investida: saia do lugar!" : "O Guardião prepara um golpe forte: afaste-se!");
+			GLog.w(charging ? "Aldric mira uma investida: saia do lugar!" : "Aldric ergue o espadão: afaste-se!");
 			spend(TICK);
 			return true;
 		}
@@ -202,6 +214,13 @@ public class Guardian extends Mob {
 		return super.act();
 	}
 
+	/** golpe de espada pesado: a tela treme a cada acerto */
+	@Override
+	public int attackProc(Char enemy, int damage) {
+		if (enemy == Dungeon.hero) Camera.main.shake(2f, 0.25f);
+		return super.attackProc(enemy, damage);
+	}
+
 	@Override
 	public void die(Object cause) {
 		super.die(cause);
@@ -209,7 +228,8 @@ public class Guardian extends Mob {
 			if (m instanceof Crystal || m instanceof ShadowSoldier) m.die(null);
 		}
 		Ending.state(Dungeon.hero).defeated = true;
-		GLog.p("O Guardião caiu. Fale com a Sacerdotisa.");
+		if (Dungeon.level instanceof com.qsr.customspd.levels.Sanctum) Story.guardianFell();
+		else GLog.p("Aldric caiu. Fale com a Sacerdotisa.");
 	}
 
 	@Override

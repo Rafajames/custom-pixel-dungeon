@@ -437,7 +437,7 @@ public class AutoTest {
 				boolean merchant = false;
 				for (int i = 0; i < floors.size(); i++) {
 					String f = floors.get(i);
-					boolean pick = i % 8 == 0 || f.equals("Town") || f.equals(HammerQuest.FLOOR) || f.equals("6") || f.equals("11") || f.equals("16") || f.equals("21");
+					boolean pick = i % 8 == 0 || f.equals("Town") || f.equals(com.qsr.customspd.levels.Sanctum.NAME) || f.equals(HammerQuest.FLOOR) || f.equals("6") || f.equals("11") || f.equals("16") || f.equals("21");
 					if (!merchant && Merchant.here(f)) { pick = true; merchant = true; }
 					if (pick) quick.add(f);
 				}
@@ -546,6 +546,7 @@ public class AutoTest {
 			log((people == 13 && temple ? "OK" : "FALHA") + " aldeia moradores=" + people + " templo=" + temple);
 			log((portal ? "OK" : "FALHA") + " portal da aldeia");
 		}
+		if (com.qsr.customspd.levels.Sanctum.NAME.equals(name)) santuario();
 		if (HammerQuest.FLOOR.equals(name)) {
 			boolean thief = false;
 			for (Mob m : Dungeon.level.mobs) thief |= m instanceof HammerQuest.Thief;
@@ -946,6 +947,53 @@ public class AutoTest {
 			log((sharp && charges && done ? "OK" : "FALHA") + " novidades afiada=" + sharp + " cargas=" + charges + " guardiao=" + done + " turnos=" + turns);
 		} catch (Throwable e) {
 			StringBuilder t = new StringBuilder("FALHA novidades: " + e);
+			for (int i = 0; i < Math.min(6, e.getStackTrace().length); i++) t.append(" | ").append(e.getStackTrace()[i]);
+			log(t.toString());
+		}
+	}
+
+	/** o final: Santuário com o Cavaleiro, a barreira e a Sacerdotisa presa; matar o Cavaleiro derruba a barreira */
+	private static void santuario() {
+		try {
+			Guardian g = null;
+			int barrier = 0;
+			boolean bound = false;
+			for (Mob m : Dungeon.level.mobs) {
+				if (m instanceof Guardian) g = (Guardian) m;
+				if (m instanceof Story.Barrier) barrier++;
+				if (m instanceof Story.Bound) bound = true;
+			}
+			log((g != null && barrier == 13 && bound ? "OK" : "FALHA") + " santuario cavaleiro=" + (g != null) + " barreira=" + barrier + " sacerdotisa=" + bound);
+			if (g != null) {
+				g.die(null);
+				int left = 0;
+				for (Mob m : Dungeon.level.mobs) if (m instanceof Story.Barrier) left++;
+				for (Gizmo w : Game.scene().snapshot()) if (w instanceof Window) ((Window) w).hide();
+				log((left == 0 && Ending.state(Dungeon.hero).defeated ? "OK" : "FALHA") + " santuario barreira caiu restantes=" + left);
+				Ending.state(Dungeon.hero).defeated = false;
+			}
+			//resgates: as cinco pessoas e os moradores salvos (figuras e salvar/carregar)
+			boolean people = true;
+			for (int who = 0; who < 5; who++) {
+				Story.Captive c = Story.Captive.make(who);
+				c.sprite();
+				com.watabou.utils.Bundle cb = new com.watabou.utils.Bundle();
+				cb.put("c", c);
+				people &= cb.get("c") instanceof Story.Captive && Story.reward(who) != null == (who != Story.TAM);
+			}
+			for (Story.Rescued r : new Story.Rescued[]{new Story.RescuedEila(), new Story.RescuedCadoc(), new Story.RescuedRonan(), new Story.RescuedYsolde()}) {
+				r.sprite();
+				people &= r.lines().length > 0;
+			}
+			Ending.State s = new Ending.State();
+			s.rescued = 21; s.ritual = true; s.freed = true;
+			com.watabou.utils.Bundle sb = new com.watabou.utils.Bundle();
+			sb.put("s", s);
+			Ending.State back = (Ending.State) sb.get("s");
+			people &= back.rescued == 21 && back.ritual && back.freed;
+			log((people ? "OK" : "FALHA") + " resgates da historia");
+		} catch (Throwable e) {
+			StringBuilder t = new StringBuilder("FALHA santuario: " + e);
 			for (int i = 0; i < Math.min(6, e.getStackTrace().length); i++) t.append(" | ").append(e.getStackTrace()[i]);
 			log(t.toString());
 		}

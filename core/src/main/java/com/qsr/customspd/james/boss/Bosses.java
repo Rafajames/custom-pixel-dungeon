@@ -341,6 +341,10 @@ public class Bosses {
 
 	/** escadas: true se o andar de chefe tratou a escada */
 	public static boolean blockTransition(LevelTransition t) {
+		if (Dungeon.level instanceof com.qsr.customspd.levels.Sanctum) {
+			GLog.w("Não há saída. A sombra do amuleto fechou o caminho de volta.");
+			return true;
+		}
 		if (!(Dungeon.level instanceof BossFloor)) return false;
 		BossFloor f = (BossFloor) Dungeon.level;
 		if (f.state != BossFloor.WON && t.type == LevelTransition.Type.REGULAR_EXIT) {

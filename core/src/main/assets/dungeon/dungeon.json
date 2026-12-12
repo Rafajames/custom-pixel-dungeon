@@ -1220,6 +1220,20 @@
       "passage": "Town",
       "locked": true
     },
+    "Santuario": {
+      "depth": 26,
+      "type": "regular",
+      "layout": "Sanctum",
+      "entrances": [
+        "Town"
+      ],
+      "exits": [],
+      "chasm": "Town",
+      "passage": "Town",
+      "boss": true,
+      "bestiary": [],
+      "level_feeling": "none"
+    },
     "1": {
       "depth": 1,
       "type": "regular",
