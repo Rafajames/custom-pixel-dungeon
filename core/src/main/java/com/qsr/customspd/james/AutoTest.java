@@ -287,7 +287,7 @@ public class AutoTest {
 
 	/** fotos da tela de título com o fundo animado (antes de começar a partida) */
 	private static int titleFrames = -1;
-	private static final int TITLE_END = 540;
+	private static final int TITLE_END = 300;
 
 	private static void titleShots() {
 		if (titleFrames < 0) {
@@ -303,20 +303,8 @@ public class AutoTest {
 		try {
 			if (titleFrames == 90) shot("abertura_paisagem");
 			if (titleFrames > 90 && titleFrames <= 210 && titleFrames % 4 == 0) shot(String.format("abertura_quadro_%03d", (titleFrames - 90) / 4));
-			// prévia dos logos novos: troca o logo e tira uma foto de cada
-			if (titleFrames >= 220 && titleFrames < 460) {
-				int k = (titleFrames - 220) / 60, f = (titleFrames - 220) % 60;
-				if (f == 0) {
-					com.qsr.customspd.scenes.TitleScene.logoPreview = "interfaces/logo_previa_" + (k + 1) + ".png";
-					Game.switchScene(com.qsr.customspd.scenes.TitleScene.class);
-				}
-				if (f == 50) shot("logo_previa_" + (k + 1));
-			}
-			if (titleFrames == 460) {
-				com.qsr.customspd.scenes.TitleScene.logoPreview = null;
-				Game.switchScene(com.qsr.customspd.scenes.RankingsScene.class);
-			}
-			if (titleFrames == 530) shot("abertura_ranking");
+			if (titleFrames == 220) Game.switchScene(com.qsr.customspd.scenes.RankingsScene.class);
+			if (titleFrames == 290) shot("abertura_ranking");
 		} catch (Throwable e) {
 			log("FALHA abertura: " + e);
 			titleFrames = TITLE_END;
