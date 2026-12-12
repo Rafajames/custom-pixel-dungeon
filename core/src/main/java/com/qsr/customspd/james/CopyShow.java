@@ -117,7 +117,7 @@ public class CopyShow {
 		W = 19; H = 13; ZOOM = 2;
 		x0 = hero.pos % l.width() - W / 2;
 		y0 = hero.pos / l.width() - H / 2;
-		if (frame == 30) {
+		if (frame == 2) {
 			boolean near = false;
 			for (Mob m : l.mobs) if (m instanceof PactCopy && l.distance(m.pos, hero.pos) <= 2) near = true;
 			AutoTest.log((near ? "OK" : "FALHA") + " copia desceu junto (" + Dungeon.levelName + ")");
