@@ -11,6 +11,8 @@
   melhor se aguentar o peso. Poção de força e pergaminho de melhoria ficam para você. O resto ela carrega e entrega
   quando você toca nela. Se morrer, deixa tudo no chão.
 - **Muda de andar com você**: ao descer ou subir, ela aparece do seu lado.
+- **Anda sozinha mesmo com você parado**: enquanto você não se mexe e não há inimigo à vista, ela continua
+  explorando, pegando itens e abrindo baús. Lutas continuam no ritmo dos turnos. E ela não fica mais correndo no lugar.
 
 ## Poderes viram talentos
 
