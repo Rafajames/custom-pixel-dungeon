@@ -1,0 +1,1137 @@
+
+Welcome to Gradle 8.5!
+
+Here are the highlights of this release:
+ - Support for running on Java 21
+ - Faster first use with Kotlin DSL
+ - Improved error and warning messages
+
+For more details see https://docs.gradle.org/8.5/release-notes.html
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.5/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :android
+Configuration 'natives' was resolved during configuration time.
+This is a build performance and scalability issue.
+See https://github.com/gradle/gradle/issues/2298
+Run with --info for a stacktrace.
+
+The Kotlin Gradle plugin was loaded multiple times in different subprojects, which is not supported and may break the build. 
+This might happen in subprojects that apply the Kotlin plugins with the Gradle 'plugins { ... }' DSL if they specify explicit versions, even if the versions are equal.
+Please add the Kotlin plugin to the common parent project or the root project, then remove the versions in the subprojects.
+If the parent project does not need the plugin, add 'apply false' to the plugin line.
+See: https://docs.gradle.org/current/userguide/plugins.html#sec:subprojects_plugins_dsl
+The Kotlin plugin was loaded in the following projects: ':android', ':core'
+
+> Task :core:processResources NO-SOURCE
+> Task :services:news:shatteredNews:processResources NO-SOURCE
+> Task :services:updates:githubUpdates:processResources NO-SOURCE
+> Task :services:compileJava
+> Task :services:processResources NO-SOURCE
+> Task :services:classes
+> Task :services:jar
+> Task :desktop:processResources
+
+> Task :SPD-classes:compileJava
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :SPD-classes:processResources NO-SOURCE
+> Task :SPD-classes:classes
+> Task :SPD-classes:jar
+> Task :services:updates:githubUpdates:compileJava
+> Task :services:updates:githubUpdates:classes
+> Task :services:updates:githubUpdates:jar
+> Task :services:news:shatteredNews:compileJava
+> Task :services:news:shatteredNews:classes
+> Task :services:news:shatteredNews:jar
+> Task :core:compileKotlin
+
+> Task :core:compileJava
+Note: /home/runner/work/custom-pixel-dungeon/custom-pixel-dungeon/core/src/main/java/com/qsr/customspd/james/AutoTest.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :core:classes
+> Task :core:jar
+> Task :core:inspectClassesForKotlinIC
+> Task :desktop:compileJava
+> Task :desktop:classes
+
+> Task :desktop:debug
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+[Controllers] added manager for application, 1 managers active
+AUTOTESTE OK botão e janela de novidades
+AUTOTESTE OK abertura animada (fundo do Shattered)
+[GAME] @@ You descend to floor 1.
+AUTOTESTE INICIO 143 andares
+[GAME] @@ You return to floor 1.
+AUTOTESTE OK loja Town itens=20 chao=0
+AUTOTESTE OK aldeia moradores=13 templo=true
+AUTOTESTE OK portal da aldeia
+AUTOTESTE OK andar Town CustomLevel inimigos=18
+[GAME] @@ You return to floor Santuario.
+AUTOTESTE OK santuario cavaleiro=true barreira=13 sacerdotisa=true
+[GAME] ++ A barreira caiu. Vá até Brígida, no altar.
+AUTOTESTE OK santuario barreira caiu restantes=0
+AUTOTESTE OK resgates da historia
+AUTOTESTE OK andar Santuario Sanctum inimigos=1
+[GAME] @@ You return to floor 2.
+AUTOTESTE OK sala secreta do gnoll
+AUTOTESTE OK andar 1 SewerLevel inimigos=9
+[GAME] @@ You return to floor 3.
+AUTOTESTE OK andar 2 PollutedSewersLevel inimigos=7
+[GAME] @@ You return to floor 4.
+[GAME] ** You hear water splashing around you.
+AUTOTESTE OK perigo Ice 3
+AUTOTESTE OK andar 3 SewerLevel inimigos=7
+[GAME] ++ Um mercador viajante está neste andar.
+[GAME] @@ You return to floor 5.
+AUTOTESTE OK mercador 4
+AUTOTESTE OK andar 4 DarkSewersLevel inimigos=14
+[GAME] @@ You return to floor 27.
+AUTOTESTE OK andar 5 SewerBossLevel inimigos=2
+[GAME] @@ You return to floor 28.
+AUTOTESTE OK loja 6 itens=20 chao=0
+AUTOTESTE OK perigo GasVent 6
+AUTOTESTE OK andar 6 PrisonLevel inimigos=7
+[GAME] @@ You return to floor 29.
+[GAME] ** The smell of vegetation is thick in the air.
+AUTOTESTE OK perigo GasVent 7
+AUTOTESTE OK andar 7 GoldenCellsLevel inimigos=6
+[GAME] @@ You return to floor 30.
+[GAME] ** This dungeon floor seems unusually large.
+AUTOTESTE OK perigo GasVent 8
+AUTOTESTE OK andar 8 PrisonLevel inimigos=14
+[GAME] @@ You return to floor 31.
+AUTOTESTE OK perigo GasVent 9
+AUTOTESTE OK andar 9 MossPrisonLevel inimigos=11
+[GAME] @@ You return to floor 52.
+AUTOTESTE OK andar 10 BossFloor inimigos=6
+[GAME] @@ You return to floor 53.
+AUTOTESTE OK loja 11 itens=20 chao=0
+AUTOTESTE OK andar 11 CavesLevel inimigos=6
+[GAME] @@ You return to floor 54.
+AUTOTESTE OK andar 12 MagicCavesLevel inimigos=7
+[GAME] ++ Um mercador viajante está neste andar.
+[GAME] @@ You return to floor 55.
+AUTOTESTE OK mercador 13
+AUTOTESTE OK andar 13 CavesLevel inimigos=7
+[GAME] @@ You return to floor 56.
+AUTOTESTE OK perigo CaveIn 14
+AUTOTESTE OK andar 14 SapphireCavesLevel inimigos=11
+[GAME] @@ You return to floor 78.
+AUTOTESTE OK andar 15 BossFloor inimigos=5
+[GAME] @@ You return to floor 79.
+AUTOTESTE OK loja 16 itens=20 chao=0
+AUTOTESTE OK perigo GasVent 16
+AUTOTESTE OK andar 16 CityLevel inimigos=8
+[GAME] @@ You return to floor 80.
+AUTOTESTE OK perigo GasVent 17
+AUTOTESTE OK andar 17 StoneCityLevel inimigos=7
+[GAME] @@ You return to floor 81.
+AUTOTESTE OK perigo GasVent 18
+AUTOTESTE OK andar 18 CityLevel inimigos=8
+[GAME] @@ You return to floor 82.
+AUTOTESTE OK perigo GasVent 19
+AUTOTESTE OK andar 19 GoldenCityLevel inimigos=9
+[GAME] @@ You return to floor 105.
+AUTOTESTE OK andar 20 CityBossLevel inimigos=0
+[GAME] @@ You return to floor 106.
+[GAME] ** This dungeon floor seems unusually large.
+AUTOTESTE OK loja 21 itens=22 chao=0
+AUTOTESTE OK andar 21 HallsLevel inimigos=12
+[GAME] @@ You return to floor 107.
+[GAME] ** The ground seems especially treacherous here.
+AUTOTESTE OK andar 22 FortressLevel inimigos=7
+[GAME] @@ You return to floor 108.
+AUTOTESTE OK perigo FireVent 23
+AUTOTESTE OK andar 23 HallsLevel inimigos=9
+[GAME] @@ You return to floor 109.
+[GAME] ** You hear water splashing around you.
+AUTOTESTE OK andar 24 BrickRuinsLevel inimigos=11
+[GAME] @@ You return to floor 136.
+AUTOTESTE OK andar 25 HallsBossLevel inimigos=0
+[GAME] @@ You return to floor 137.
+AUTOTESTE OK andar 26 LastLevel inimigos=0
+[GAME] @@ You return to floor 6.
+AUTOTESTE OK arena andar 6 trevas
+AUTOTESTE OK andar 4a BossFloor inimigos=5
+[GAME] @@ You return to floor 7.
+[GAME] ** You hear water splashing around you.
+AUTOTESTE OK andar 4b PollutedSewersLevel inimigos=8
+[GAME] @@ You return to floor 8.
+AUTOTESTE OK andar 4c HoneycombLevel inimigos=10
+[GAME] @@ You return to floor 9.
+AUTOTESTE OK andar 4d SpiderNestLevel inimigos=11
+[GAME] @@ You return to floor 10.
+AUTOTESTE OK arena andar 10 dragaov
+AUTOTESTE OK andar 4e BossFloor inimigos=5
+[GAME] @@ You return to floor 11.
+[GAME] ** The smell of vegetation is thick in the air.
+AUTOTESTE OK andar 4f SpiderNestLevel inimigos=7
+[GAME] @@ You return to floor 32.
+AUTOTESTE OK arena andar 32 diamante
+AUTOTESTE OK andar 9a BossFloor inimigos=4
+[GAME] @@ You return to floor 33.
+AUTOTESTE OK perigo FireVent 9b
+AUTOTESTE OK andar 9b OldCryptLevel inimigos=9
+[GAME] @@ You return to floor 34.
+AUTOTESTE OK perigo FireVent 9c
+AUTOTESTE OK andar 9c NecropolisLevel inimigos=9
+[GAME] ++ Um mercador viajante está neste andar.
+[GAME] @@ You return to floor 35.
+AUTOTESTE OK mercador 9d
+AUTOTESTE OK perigo FireVent 9d
+AUTOTESTE OK andar 9d OldCryptLevel inimigos=8
+[GAME] @@ You return to floor 36.
+AUTOTESTE OK arena andar 36 troll
+AUTOTESTE OK andar 9e BossFloor inimigos=4
+[GAME] @@ You return to floor 37.
+AUTOTESTE OK perigo FireVent 9f
+AUTOTESTE OK andar 9f OldCryptLevel inimigos=8
+[GAME] @@ You return to floor 57.
+AUTOTESTE OK arena andar 57 trevas
+AUTOTESTE OK andar 14a BossFloor inimigos=6
+[GAME] @@ You return to floor 58.
+AUTOTESTE OK perigo CaveIn 14b
+AUTOTESTE OK andar 14b TurquoiseCavesLevel inimigos=12
+[GAME] @@ You return to floor 59.
+[GAME] ** The ground seems especially treacherous here.
+AUTOTESTE OK perigo Ice 14c
+AUTOTESTE OK andar 14c IceCavesLevel inimigos=9
+[GAME] @@ You return to floor 60.
+AUTOTESTE OK arena andar 60 dragaov
+AUTOTESTE OK andar 14d BossFloor inimigos=5
+[GAME] @@ You return to floor 61.
+AUTOTESTE OK perigo Ice 14e
+AUTOTESTE OK andar 14e IceCavesLevel inimigos=10
+[GAME] @@ You return to floor 62.
+AUTOTESTE OK perigo Ice 14f
+AUTOTESTE OK andar 14f IceSnowLevel inimigos=8
+[GAME] @@ You return to floor 83.
+[GAME] ** You hear water splashing around you.
+AUTOTESTE OK andar 19a CityLevel inimigos=11
+[GAME] @@ You return to floor 84.
+[GAME] ** This dungeon floor seems unusually large.
+AUTOTESTE OK andar 19b StoneCityLevel inimigos=16
+[GAME] ++ Um mercador viajante está neste andar.
+[GAME] @@ You return to floor 85.
+[GAME] ** This dungeon floor seems unusually large.
+AUTOTESTE OK mercador 19c
+AUTOTESTE OK andar 19c MageTowerLevel inimigos=13
+[GAME] @@ You return to floor 86.
+AUTOTESTE OK arena andar 86 troll
+AUTOTESTE OK andar 19d BossFloor inimigos=5
+[GAME] @@ You return to floor 87.
+AUTOTESTE OK andar 19e MageTowerLevel inimigos=10
+[GAME] @@ You return to floor 88.
+[GAME] ** The atmosphere hints that this floor hides many secrets.
+AUTOTESTE OK andar 19f IronGatesLevel inimigos=11
+[GAME] @@ You return to floor 110.
+AUTOTESTE OK arena andar 110 dragaov
+AUTOTESTE OK andar 24a BossFloor inimigos=6
+[GAME] @@ You return to floor 111.
+AUTOTESTE OK perigo CaveIn 24b
+AUTOTESTE OK andar 24b InfernoLevel inimigos=9
+[GAME] @@ You return to floor 112.
+AUTOTESTE OK perigo CaveIn 24c
+AUTOTESTE OK andar 24c AbyssLevel inimigos=13
+[GAME] @@ You return to floor 113.
+AUTOTESTE OK perigo CaveIn 24d
+AUTOTESTE OK andar 24d BlueAbyssLevel inimigos=13
+[GAME] @@ You return to floor 114.
+AUTOTESTE OK perigo CaveIn 24e
+AUTOTESTE OK andar 24e AbyssLevel inimigos=14
+[GAME] ++ Um mercador viajante está neste andar.
+[GAME] @@ You return to floor 115.
+[GAME] ** The smell of vegetation is thick in the air.
+AUTOTESTE OK mercador 24f
+AUTOTESTE OK perigo CaveIn 24f
+AUTOTESTE OK andar 24f CrimsonAbyssLevel inimigos=11
+[GAME] @@ You return to floor 116.
+AUTOTESTE OK arena andar 116 demonio
+AUTOTESTE OK andar 24g BossFloor inimigos=6
+[GAME] @@ You return to floor 117.
+AUTOTESTE OK perigo CaveIn 24h
+AUTOTESTE OK andar 24h VoidLevel inimigos=8
+[GAME] @@ You return to floor 118.
+[GAME] ** The ground seems especially treacherous here.
+AUTOTESTE OK andar 24i TrueVoidLevel inimigos=10
+[GAME] @@ You return to floor 119.
+[GAME] ** You hear water splashing around you.
+AUTOTESTE OK andar 24j VoidLevel inimigos=12
+[GAME] @@ You return to floor 120.
+AUTOTESTE OK arena andar 120 elemental
+AUTOTESTE OK andar 24k BossFloor inimigos=9
+[GAME] @@ You return to floor 12.
+AUTOTESTE OK andar 4g HoneycombLevel inimigos=8
+[GAME] @@ You return to floor 13.
+[GAME] ** The ground seems especially treacherous here.
+AUTOTESTE OK perigo Ice 4h
+AUTOTESTE OK andar 4h BeachLevel inimigos=9
+[GAME] @@ You return to floor 14.
+AUTOTESTE OK andar 4i GoldenShoreLevel inimigos=8
+[GAME] ++ Um mercador viajante está neste andar.
+[GAME] @@ You return to floor 15.
+AUTOTESTE OK mercador 4j
+AUTOTESTE OK perigo Ice 4j
+AUTOTESTE OK andar 4j BeachLevel inimigos=9
+[GAME] @@ You return to floor 16.
+AUTOTESTE OK arena andar 16 demonio
+AUTOTESTE OK andar 4k BossFloor inimigos=4
+[GAME] @@ You return to floor 17.
+[GAME] ** Your steps echo across the dungeon.
+AUTOTESTE OK perigo Ice 4l
+AUTOTESTE OK andar 4l BeachLevel inimigos=8
+[GAME] @@ You return to floor 18.
+AUTOTESTE OK perigo Ice 4m
+AUTOTESTE OK andar 4m ForestLevel inimigos=9
+[GAME] @@ You return to floor 19.
+[GAME] ** The ground seems especially treacherous here.
+AUTOTESTE OK perigo Ice 4n
+AUTOTESTE OK andar 4n DeepForestLevel inimigos=10
+[GAME] @@ You return to floor 20.
+AUTOTESTE OK arena andar 20 elemental
+AUTOTESTE OK andar 4o BossFloor inimigos=7
+[GAME] ** Você ouve algo atrás da parede...
+[GAME] @@ You return to floor 21.
+[GAME] ** Your steps echo across the dungeon.
+AUTOTESTE OK andar 4p MeadowLevel inimigos=10
+[GAME] @@ You return to floor 22.
+[GAME] ** The smell of vegetation is thick in the air.
+AUTOTESTE OK perigo Ice 4q
+AUTOTESTE OK andar 4q ForestLevel inimigos=9
+[GAME] @@ You return to floor 23.
+AUTOTESTE OK andar 4r GardensLevel inimigos=9
+[GAME] @@ You return to floor 24.
+[GAME] ** The smell of vegetation is thick in the air.
+AUTOTESTE OK andar 4s WaterGardenLevel inimigos=10
+[GAME] ++ Um mercador viajante está neste andar.
+[GAME] @@ You return to floor 25.
+AUTOTESTE OK mercador 4t
+AUTOTESTE OK andar 4t GardensLevel inimigos=11
+[GAME] @@ You return to floor 38.
+[GAME] ** Your steps echo across the dungeon.
+AUTOTESTE OK perigo FireVent 9g
+AUTOTESTE OK andar 9g CursedTempleLevel inimigos=10
+[GAME] @@ You return to floor 39.
+[GAME] ** You can hear enemies moving in the darkness.
+AUTOTESTE OK andar 9h FleshLairLevel inimigos=8
+[GAME] @@ You return to floor 40.
+AUTOTESTE OK arena andar 40 fornalha
+AUTOTESTE OK andar 9i BossFloor inimigos=5
+[GAME] @@ You return to floor 41.
+[GAME] ** The ground seems especially treacherous here.
+AUTOTESTE OK andar 9j AsylumLevel inimigos=10
+[GAME] @@ You return to floor 42.
+AUTOTESTE OK andar 9k CursedTempleLevel inimigos=10
+[GAME] @@ You return to floor 43.
+AUTOTESTE OK andar 9l GhostLevel inimigos=10
+[GAME] @@ You return to floor 44.
+[GAME] ** The smell of vegetation is thick in the air.
+AUTOTESTE OK andar 9m GhostManorLevel inimigos=10
+[GAME] ++ Um mercador viajante está neste andar.
+[GAME] @@ You return to floor 45.
+AUTOTESTE OK mercador 9n
+AUTOTESTE OK andar 9n GhostLevel inimigos=11
+[GAME] @@ You return to floor 46.
+AUTOTESTE OK arena andar 46 bruxa
+AUTOTESTE OK andar 9o BossFloor inimigos=4
+[GAME] @@ You return to floor 47.
+AUTOTESTE OK andar 9p GhostLevel inimigos=11
+[GAME] @@ You return to floor 48.
+[GAME] ** The ground seems especially treacherous here.
+AUTOTESTE OK andar 9q ColdhouseLevel inimigos=8
+[GAME] @@ You return to floor 49.
+[GAME] ** You hear water splashing around you.
+AUTOTESTE OK perigo GasVent 9r
+AUTOTESTE OK andar 9r ChineseHallLevel inimigos=10
+[GAME] ** Você ouve algo atrás da parede...
+[GAME] @@ You return to floor 50.
+[GAME] ** Your steps echo across the dungeon.
+AUTOTESTE OK perigo Ice 9s
+AUTOTESTE OK andar 9s ColdhouseLevel inimigos=10
+[GAME] @@ You return to floor 63.
+[GAME] ** The atmosphere hints that this floor hides many secrets.
+AUTOTESTE OK andar 14g IceCavesLevel inimigos=11
+[GAME] @@ You return to floor 64.
+AUTOTESTE OK andar 14h GnollVillageLevel inimigos=10
+[GAME] ++ Um mercador viajante está neste andar.
+[GAME] @@ You return to floor 65.
+AUTOTESTE OK mercador 14i
+AUTOTESTE OK andar 14i KoboldCavesLevel inimigos=11
+[GAME] @@ You return to floor 66.
+AUTOTESTE OK arena andar 66 demonio
+AUTOTESTE OK andar 14j BossFloor inimigos=5
+[GAME] @@ You return to floor 67.
+AUTOTESTE OK andar 14k FestiveCavesLevel inimigos=9
+[GAME] @@ You return to floor 68.
+AUTOTESTE OK andar 14l GnollVillageLevel inimigos=11
+[GAME] @@ You return to floor 69.
+[GAME] ** The ground seems especially treacherous here.
+AUTOTESTE OK andar 14m LavaMinesLevel inimigos=11
+[GAME] @@ You return to floor 70.
+AUTOTESTE OK arena andar 70 elemental
+AUTOTESTE OK andar 14n BossFloor inimigos=8
+[GAME] ** Você ouve algo atrás da parede...
+[GAME] @@ You return to floor 71.
+AUTOTESTE OK perigo Ice 14o
+AUTOTESTE OK andar 14o LavaMinesLevel inimigos=9
+[GAME] @@ You return to floor 72.
+AUTOTESTE OK perigo Ice 14p
+AUTOTESTE OK andar 14p DragonCaveLevel inimigos=9
+[GAME] @@ You return to floor 73.
+AUTOTESTE OK perigo Ice 14q
+AUTOTESTE OK andar 14q LavaMinesLevel inimigos=8
+[GAME] @@ You return to floor 74.
+[GAME] ** This dungeon floor seems unusually large.
+AUTOTESTE OK perigo Ice 14r
+AUTOTESTE OK andar 14r CrystalCavesLevel inimigos=11
+[GAME] ++ Um mercador viajante está neste andar.
+[GAME] @@ You return to floor 75.
+AUTOTESTE OK mercador 14s
+AUTOTESTE OK perigo Ice 14s
+AUTOTESTE OK andar 14s JadeCavesLevel inimigos=8
+[GAME] @@ You return to floor 76.
+AUTOTESTE OK arena andar 76 diamante
+AUTOTESTE OK andar 14t BossFloor inimigos=5
+[GAME] @@ You return to floor 77.
+[GAME] ** The smell of vegetation is thick in the air.
+AUTOTESTE OK perigo Ice 14u
+AUTOTESTE OK andar 14u RubyCavesLevel inimigos=10
+[GAME] @@ You return to floor 89.
+[GAME] ** Your steps echo across the dungeon.
+AUTOTESTE OK perigo GasVent 19g
+AUTOTESTE OK andar 19g MageTowerLevel inimigos=9
+[GAME] @@ You return to floor 90.
+AUTOTESTE OK arena andar 90 fornalha
+AUTOTESTE OK andar 19h BossFloor inimigos=6
+[GAME] @@ You return to floor 91.
+[GAME] ** You hear water splashing around you.
+AUTOTESTE OK perigo GasVent 19i
+AUTOTESTE OK andar 19i StoneTempleLevel inimigos=10
+[GAME] @@ You return to floor 92.
+[GAME] ** You can hear enemies moving in the darkness.
+AUTOTESTE OK perigo GasVent 19j
+AUTOTESTE OK andar 19j AncientTempleLevel inimigos=10
+[GAME] @@ You return to floor 93.
+[GAME] ** Your steps echo across the dungeon.
+AUTOTESTE OK perigo GasVent 19k
+AUTOTESTE OK andar 19k StoneTempleLevel inimigos=8
+[GAME] @@ You return to floor 94.
+[GAME] ** You can hear enemies moving in the darkness.
+AUTOTESTE OK perigo GasVent 19l
+AUTOTESTE OK andar 19l AncientCityLevel inimigos=8
+[GAME] ++ Um mercador viajante está neste andar.
+[GAME] @@ You return to floor 95.
+[GAME] ** The atmosphere hints that this floor hides many secrets.
+AUTOTESTE OK mercador 19m
+AUTOTESTE OK perigo GasVent 19m
+AUTOTESTE OK andar 19m StoneTempleLevel inimigos=8
+[GAME] @@ You return to floor 96.
+AUTOTESTE OK arena andar 96 bruxa
+AUTOTESTE OK andar 19n BossFloor inimigos=5
+[GAME] @@ You return to floor 97.
+AUTOTESTE OK perigo GasVent 19o
+AUTOTESTE OK andar 19o GothicCastleLevel inimigos=9
+[GAME] @@ You return to floor 98.
+AUTOTESTE OK andar 19p CitadelLevel inimigos=10
+[GAME] @@ You return to floor 99.
+[GAME] ** The ground seems especially treacherous here.
+AUTOTESTE OK andar 19q TreasureVaultLevel inimigos=10
+[GAME] @@ You return to floor 100.
+AUTOTESTE OK arena andar 100 trevas
+AUTOTESTE OK andar 19r BossFloor inimigos=6
+[GAME] @@ You return to floor 101.
+[GAME] ** This dungeon floor seems unusually large.
+AUTOTESTE OK andar 19s VillageLevel inimigos=15
+[GAME] ** Você ouve algo atrás da parede...
+[GAME] @@ You return to floor 102.
+[GAME] ** Your steps echo across the dungeon.
+AUTOTESTE OK andar 19t HavenLevel inimigos=10
+[GAME] @@ You return to floor 103.
+AUTOTESTE OK andar 19u VillageLevel inimigos=9
+[GAME] @@ You return to floor 123.
+[GAME] ** The ground seems especially treacherous here.
+AUTOTESTE OK andar 24l HabitationLevel inimigos=11
+[GAME] @@ You return to floor 124.
+[GAME] ** Your steps echo across the dungeon.
+AUTOTESTE OK andar 24m LabsLevel inimigos=10
+[GAME] ++ Um mercador viajante está neste andar.
+[GAME] @@ You return to floor 125.
+[GAME] ** This dungeon floor seems unusually large.
+AUTOTESTE OK mercador 24n
+AUTOTESTE OK andar 24n MaintenanceLevel inimigos=13
+[GAME] @@ You return to floor 126.
+AUTOTESTE OK arena andar 126 diamante
+AUTOTESTE OK andar 24o BossFloor inimigos=6
+[GAME] @@ You return to floor 127.
+AUTOTESTE OK andar 24p ContainmentLevel inimigos=9
+[GAME] @@ You return to floor 128.
+[GAME] ** The smell of vegetation is thick in the air.
+AUTOTESTE OK perigo FireVent 24q
+AUTOTESTE OK andar 24q AlienPlanetLevel inimigos=10
+[GAME] @@ You return to floor 129.
+[GAME] ** You hear water splashing around you.
+AUTOTESTE OK andar 24r ContainmentLevel inimigos=8
+[GAME] @@ You return to floor 130.
+AUTOTESTE OK arena andar 130 troll
+AUTOTESTE OK andar 24s BossFloor inimigos=6
+[GAME] @@ You return to floor 131.
+AUTOTESTE OK perigo FireVent 24t
+AUTOTESTE OK andar 24t ContainmentLevel inimigos=13
+[GAME] @@ You return to floor 121.
+[GAME] ** This dungeon floor seems unusually large.
+AUTOTESTE OK perigo FireVent 24u
+AUTOTESTE OK andar 24u VoidLevel inimigos=13
+[GAME] ** Você ouve algo atrás da parede...
+[GAME] @@ You return to floor 122.
+[GAME] ** The ground seems especially treacherous here.
+AUTOTESTE OK perigo FireVent 24v
+AUTOTESTE OK andar 24v LabsLevel inimigos=11
+[GAME] @@ You return to floor 26.
+[GAME] ** Your steps echo across the dungeon.
+AUTOTESTE OK andar 4z0 SkyAlchemyGreenhouseLevel inimigos=8
+[GAME] @@ You return to floor 51.
+[GAME] ** Your steps echo across the dungeon.
+AUTOTESTE OK andar 9z1 FrozenJailLevel inimigos=9
+[GAME] @@ You return to floor 104.
+[GAME] ** The smell of vegetation is thick in the air.
+AUTOTESTE OK perigo FireVent 19z2
+AUTOTESTE OK andar 19z2 FestivalLevel inimigos=11
+[GAME] @@ You return to floor 132.
+AUTOTESTE OK perigo Ice 24z3
+AUTOTESTE OK andar 24z3 FrostArchiveLevel inimigos=10
+[GAME] @@ You return to floor 133.
+AUTOTESTE OK andar 24z4 FrostHallsLevel inimigos=11
+[GAME] @@ You return to floor 134.
+[GAME] ** Your steps echo across the dungeon.
+AUTOTESTE OK andar 24z5 FrostArchiveLevel inimigos=9
+[GAME] ++ Um mercador viajante está neste andar.
+[GAME] @@ You return to floor 135.
+[GAME] ** You hear water splashing around you.
+AUTOTESTE OK mercador 24z6
+AUTOTESTE OK andar 24z6 ToxicHallsLevel inimigos=12
+[GAME] @@ You return to floor Missão.
+AUTOTESTE OK andar missao1 BossFloor inimigos=4
+[GAME] @@ You return to floor Missão.
+AUTOTESTE OK andar missao2 BossFloor inimigos=4
+[GAME] @@ You return to floor Missão.
+AUTOTESTE OK andar missao3 BossFloor inimigos=5
+[GAME] @@ You return to floor Missão.
+AUTOTESTE OK andar missao4 BossFloor inimigos=6
+[GAME] @@ You return to floor Missão.
+AUTOTESTE OK andar missao5 BossFloor inimigos=6
+AUTOTESTE OK arma Varinha Vampírica [Lendário]
+AUTOTESTE OK arma Varinha do Vazio [Lendário]
+AUTOTESTE OK arma Varinha do Vento [Lendário]
+AUTOTESTE OK arma Arco curto [Lendário]
+AUTOTESTE OK arma Arco longo [Lendário]
+AUTOTESTE OK arma Arco élfico [Lendário]
+AUTOTESTE OK arma Arco do dragão [Lendário]
+AUTOTESTE OK espectro protegido=true saiu-da-parede=true
+AUTOTESTE OK talentos nivel50 ARCHER pontos=79 capacidade=73
+[GAME] A Chave Esqueleto abriu a fechadura (1/2).
+[GAME] ++ A Chave Esqueleto ficou mais forte!
+[GAME] A Chave Esqueleto abriu a fechadura (0/2).
+AUTOTESTE OK chave pronta=true usou2=true vazia=true recarregou=true
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge unlocked: Novice Adventurer (Reach level 6).
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] -- A porta se fecha atrás de você! Cavaleiro Sombrio!
+[GAME] ** Não ataque quando ele estiver em postura. Desvie do golpe marcado e revide. O golpe empurra, e a ponte é estreita!
+[GAME] ++ A runa agora guarda 4 cargas.
+[GAME] ++ A runa agora guarda 5 cargas.
+[GAME] A Chave Esqueleto abriu a fechadura (2/2).
+[GAME] ++ A Chave Esqueleto ficou mais forte!
+[GAME] A Chave Esqueleto abriu a fechadura (2/2).
+[GAME] A Chave Esqueleto abriu a fechadura (2/2).
+[GAME] A Chave Esqueleto abriu a fechadura (2/2).
+[GAME] ++ A Chave Esqueleto ficou mais forte!
+[GAME] A Chave Esqueleto abriu a fechadura (1/2).
+[GAME] A Chave Esqueleto abriu a fechadura (0/2).
+AUTOTESTE OK cargas infinitas desligado-gasta=true runa=true (5) chave=true varinha=true artefato=true
+AUTOTESTE OK escala andar=0 extra=113 rato vida 8->40 limite 5->29 dificil=1.3 pesadelo=1.6 heroi=true faixa6=true
+AUTOTESTE OK bugigangas 16/16 janela=true
+[GAME] ++ Your tome grows stronger!
+[GAME] ++ Your tome grows stronger!
+AUTOTESTE OK clerigo feiticos=27 lancados: HolyWeapon HolyWard DivineSense Radiance Cleanse ataque
+[GAME] -- Aldric, o Cavaleiro Caído, surge das sombras!
+[GAME] ** Aldric ergue o espadão: afaste-se!
+[GAME] ** Aldric solta uma onda de corte!
+[GAME] ** Aldric ergue o espadão: afaste-se!
+[GAME] -- Três cristais surgem e curam Aldric! Quebre os cristais.
+[GAME] ** Aldric ergue o espadão: afaste-se!
+[GAME] ** Aldric ergue o espadão: afaste-se!
+[GAME] ** Aldric ergue o espadão: afaste-se!
+[GAME] -- Aldric chama soldados sombrios e fica mais rápido!
+[GAME] ** Aldric ergue o espadão: afaste-se!
+[GAME] ** Aldric solta uma onda de corte!
+[GAME] ** Aldric ergue o espadão: afaste-se!
+[GAME] ** Aldric ergue o espadão: afaste-se!
+[GAME] @@ Badge unlocked: Novice Monster Hunter (Defeat 10 enemies in one game).
+[GAME] ++ Aldric caiu. Fale com a Sacerdotisa.
+AUTOTESTE OK novidades afiada=true cargas=true guardiao=true turnos=60
+AUTOTESTE OK receita=true dano+20=100 (antes 125, +10 75)
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+AUTOTESTE OK inimigo Besta Tóxica
+[GAME] You hear something die in the distance.
+AUTOTESTE OK inimigo Carcereiro Incendiário
+AUTOTESTE OK inimigo Quebra-Rochas
+[GAME] You hear something die in the distance.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+AUTOTESTE OK inimigo Monge Gélido
+[GAME] You hear something die in the distance.
+AUTOTESTE OK inimigo Devorador
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge unlocked: Adept Adventurer (Reach level 12).
+AUTOTESTE OK poder FIGHTER Pisão Sísmico
+AUTOTESTE OK poder FIGHTER Soco Meteoro
+AUTOTESTE OK poder FIGHTER Adrenalina
+AUTOTESTE OK subclasses FIGHTER talentos=10
+AUTOTESTE OK poder ARCHER Chuva de Flechas
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+AUTOTESTE OK poder ARCHER Flecha Perfurante
+AUTOTESTE OK poder ARCHER Armadilha de Espinhos
+AUTOTESTE OK subclasses ARCHER talentos=10
+AUTOTESTE OK poder SPECTRAL Dança das Lâminas
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+AUTOTESTE OK poder SPECTRAL Execução
+AUTOTESTE OK poder SPECTRAL Véu Espectral
+AUTOTESTE OK subclasses SPECTRAL talentos=10
+AUTOTESTE OK poder SUMMONER Legião
+AUTOTESTE OK poder SUMMONER Grito de Guerra
+AUTOTESTE OK poder SUMMONER Cataclismo do Pacto
+AUTOTESTE OK subclasses SUMMONER talentos=10
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+AUTOTESTE OK poder ELEMENTAL Supernova
+AUTOTESTE OK poder ELEMENTAL Zero Absoluto
+AUTOTESTE OK poder ELEMENTAL Fúria do Raio
+AUTOTESTE OK subclasses ELEMENTAL talentos=10
+AUTOTESTE OK poder NECROMANCER Ceifa de Almas
+AUTOTESTE OK poder NECROMANCER Exército Morto
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+AUTOTESTE OK poder NECROMANCER Praga
+AUTOTESTE OK subclasses NECROMANCER talentos=10
+AUTOTESTE OK aldeia com mod de mapa
+[GAME] ++ Você recebeu: scroll of upgrade
+[GAME] ++ Você recebeu: pasty
+[GAME] ++ Você recebeu: potion of healing
+[GAME] ++ Você recebeu: ring of sorcery
+AUTOTESTE OK missoes
+[GAME] ++ Você recebeu: wand of frost
+AUTOTESTE OK missao do martelo
+[GAME] ++ O Ferreiro forjou o Grande Cajado Arcano!
+AUTOTESTE OK grande cajado
+AUTOTESTE OK andar maximo 137
+AUTOTESTE OK alquimia a cada 5 andares (maior intervalo 4)
+[GAME] ++ O Ferreiro forjou: Grande Cajado Arcano agora é Raro!
+[GAME] ++ O Ferreiro forjou: Grande Cajado Arcano agora é Épico!
+[GAME] ++ O Ferreiro forjou: Grande Cajado Arcano agora é Lendário!
+AUTOTESTE OK forja de raridade
+AUTOTESTE OK regras varinhas
+AUTOTESTE OK portal andar=24z6
+AUTOTESTE OK efeitos varinhas=16
+AUTOTESTE OK varinha de gelo congela
+AUTOTESTE OK gas explode
+AUTOTESTE OK portal guarda o andar mais fundo (4t)
+AUTOTESTE OK chama azul salva
+AUTOTESTE OK vapor denso
+AUTOTESTE OK fogo derrete o gelo
+AUTOTESTE OK agua congela e volta
+AUTOTESTE OK raio eletrifica a agua
+AUTOTESTE OK poca acida
+AUTOTESTE OK onda move a agua sem travar
+AUTOTESTE OK custo do especial
+[GAME] ** You catch fire!
+[GAME] @@ Badge unlocked: Adept Monster Hunter (Defeat 50 enemies in one game).
+AUTOTESTE OK especial do cajado 18/18
+AUTOTESTE OK equilibrio vida=180
+AUTOTESTE OK chefe lagarto
+AUTOTESTE OK chefe mimico
+AUTOTESTE OK chefe dragaoprof
+AUTOTESTE OK chefe maquina
+AUTOTESTE OK chefe trevas
+AUTOTESTE OK chefe dragaov
+AUTOTESTE OK chefe diamante
+AUTOTESTE OK chefe fornalha
+AUTOTESTE OK chefe demonio
+AUTOTESTE OK chefe elemental
+AUTOTESTE OK chefe troll
+AUTOTESTE OK chefe bruxa
+AUTOTESTE OK chefe ratazana
+AUTOTESTE OK chefe lich
+AUTOTESTE OK chefe golem
+AUTOTESTE OK chefe general
+AUTOTESTE OK chefe sombrio
+AUTOTESTE OK caminho mimico 32x32
+AUTOTESTE OK caminho golem 32x32
+AUTOTESTE OK caminho elemental 32x32
+[GAME] You hear something die in the distance.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge unlocked: Expert Adventurer (Reach level 18).
+[GAME] ++ O chefe deixou um item raro!
+[GAME] ++ Missão cumprida! Cavaleiro Sombrio foi derrotado. Volte pela escada.
+AUTOTESTE OK luta de chefe sombrio luta=true venceu=true
+[GAME] -- A porta se fecha atrás de você! Rei Lagarto!
+[GAME] ** O Rei Lagarto mergulha nos lagos para se curar. Puxe a alavanca do canto daquele lago para secá-lo. A água volta depois de um tempo.
+[GAME] ** O Rei Lagarto abriu os canos: o lado seco onde você está vai inundar!
+[GAME] ** O Rei Lagarto mergulha no lago para se curar!
+[GAME] ** O Rei Lagarto começa a saltar! Saia da casa marcada.
+[GAME] ** O Rei Lagarto mergulha no lago para se curar!
+[GAME] ** O Rei Lagarto se prepara para saltar!
+[GAME] ** O Rei Lagarto mergulha no lago para se curar!
+[GAME] ** O Rei Lagarto mergulha no lago para se curar!
+[GAME] ++ A comporta abre e o lago deste canto escoa!
+[GAME] ++ A comporta abre e o lago deste canto escoa!
+[GAME] ++ A comporta abre e o lago deste canto escoa!
+[GAME] ++ A comporta abre e o lago deste canto escoa!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ O chefe deixou um item raro!
+[GAME] ++ Rei Lagarto foi derrotado!
+AUTOTESTE OK arena lagarto objetos=4 venceu=true
+[GAME] -- A porta se fecha atrás de você! Mímico Sombrio!
+[GAME] ** O Mímico Sombrio se esconde entre os baús das celas. Repare qual baú solta vapor e toque nele.
+[GAME] ** O Mímico Sombrio sumiu entre os baús...
+[GAME] ** Ele se esconde mais rápido e as moedas agora espalham!
+[GAME] ** O Mímico Sombrio sumiu entre os baús...
+[GAME] ** Os baús falsos estão ganhando vida!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] ++ O chefe deixou um item raro!
+[GAME] ++ Mímico Sombrio foi derrotado!
+AUTOTESTE OK arena mimico objetos=0 venceu=true
+[GAME] -- A porta se fecha atrás de você! Dragão das Profundezas!
+[GAME] ** Esconda-se atrás das colunas quando ele inspirar. Depois do sopro ele pousa cansado num ninho: corra até lá e ataque.
+[GAME] ** O fogo agora quebra as colunas!
+[GAME] ** O teto da caverna começa a desabar!
+[GAME] ** O dragão enche o peito de fogo!
+[GAME] ++ O dragão pousou cansado no ninho!
+[GAME] ** O dragão enche o peito de fogo!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ O chefe deixou um item raro!
+[GAME] ++ Dragão das Profundezas foi derrotado!
+AUTOTESTE OK arena dragaoprof objetos=0 venceu=true
+[GAME] -- A porta se fecha atrás de você! Máquina de Guerra!
+[GAME] ** A Máquina de Guerra se liga nas tomadas de vapor dos cantos e fica blindada. Atravesse a garagem, desligue a tomada acesa e bata enquanto ela trava.
+[GAME] ** Uma tomada de vapor acende: a Máquina de Guerra está blindada!
+[GAME] ** Os tiros agora derrubam as paredes e soltam pedras do teto!
+[GAME] ** Duas tomadas acendem ao mesmo tempo!
+[GAME] ** Uma tomada de vapor acende: a Máquina de Guerra está blindada!
+[GAME] ** O canhão mira em você!
+[GAME] ** O canhão mira em você!
+[GAME] ** O canhão mira em você!
+[GAME] ** O canhão mira em você!
+[GAME] ** O canhão mira em você!
+[GAME] ** O canhão mira em você!
+[GAME] ** O canhão mira em você!
+[GAME] ** O canhão mira em você!
+[GAME] ++ A Máquina de Guerra perdeu o vapor e travou!
+[GAME] ++ A Máquina de Guerra perdeu o vapor e travou!
+[GAME] ++ A Máquina de Guerra perdeu o vapor e travou!
+[GAME] Esta tomada está desligada.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge unlocked: Master Adventurer (Reach level 24).
+[GAME] ++ O chefe deixou um item raro!
+[GAME] ++ Máquina de Guerra foi derrotado!
+AUTOTESTE OK arena maquina objetos=4 venceu=true
+[GAME] -- A porta se fecha atrás de você! Senhor das Trevas!
+[GAME] ** Só perto de um braseiro aceso o Senhor das Trevas se fere. Os braseiros apagam sozinhos e ele apaga o mais perto dele: corra pela catedral reacendendo.
+[GAME] ** O Senhor das Trevas chama os morcegos!
+[GAME] ** O frio da catedral aumenta: os braseiros duram metade do tempo!
+[GAME] ++ O braseiro se acende!
+[GAME] ++ O braseiro se acende!
+[GAME] ++ O braseiro se acende!
+[GAME] ++ O braseiro se acende!
+[GAME] ++ O braseiro se acende!
+[GAME] ++ O braseiro se acende!
+[GAME] You hear something die in the distance.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] You hear something die in the distance.
+[GAME] ++ O chefe deixou um item raro!
+[GAME] ++ Senhor das Trevas foi derrotado! A escada para baixo apareceu.
+AUTOTESTE OK arena trevas objetos=6 venceu=true
+[GAME] -- A porta se fecha atrás de você! Dragão Vermelho!
+[GAME] ** Atraia o Dragão Vermelho para a água: só com as escamas frias ele sente os golpes. A água seca a cada fase.
+[GAME] ++ As escamas do dragão esfriaram!
+[GAME] ** O Dragão Vermelho prepara o sopro!
+[GAME] ** O Dragão Vermelho prepara o sopro!
+[GAME] ** O Dragão Vermelho prepara o sopro!
+[GAME] ** O calor secou o lago do meio! Sobraram as poças dos cantos.
+[GAME] ** O Dragão Vermelho prepara o sopro!
+[GAME] ** Mais duas poças secaram!
+[GAME] ** O Dragão Vermelho prepara o sopro!
+[GAME] ** O Dragão Vermelho prepara o sopro!
+[GAME] ** O Dragão Vermelho prepara o sopro!
+[GAME] ** O Dragão Vermelho prepara o sopro!
+[GAME] ** O Dragão Vermelho prepara o sopro!
+[GAME] ** O Dragão Vermelho prepara o sopro!
+[GAME] ** O Dragão Vermelho prepara o sopro!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ O chefe deixou um item raro!
+[GAME] ++ Dragão Vermelho foi derrotado! A escada para baixo apareceu.
+AUTOTESTE OK arena dragaov objetos=0 venceu=true
+[GAME] -- A porta se fecha atrás de você! Rei de Diamante!
+[GAME] ** Fique atrás de um cristal: quando o Rei investir e bater nele, a armadura racha. Cada cristal quebrado nasce de novo do outro lado do salão.
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** O Rei de Diamante investe mais rápido!
+[GAME] ** You are paralysed!
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** O Rei não para mais quando erra a investida!
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ O chefe deixou um item raro!
+[GAME] ++ Rei de Diamante foi derrotado! A escada para baixo apareceu.
+AUTOTESTE OK arena diamante objetos=6 venceu=true
+[GAME] -- A porta se fecha atrás de você! Demônio da Fornalha!
+[GAME] ** Cada válvula apaga a fornalha do outro lado da fundição, e ela reacende em 20 turnos. Apague todas e ataque.
+[GAME] ** O chão em volta do demônio pega fogo!
+[GAME] ** As fornalhas acesas cospem brasas em volta!
+[GAME] ++ Uma fornalha do outro lado se apagou! Ela volta a acender em 20 turnos.
+[GAME] Está quente demais. A válvula do outro lado da fundição apaga esta.
+[GAME] ++ Uma fornalha do outro lado se apagou! Ela volta a acender em 20 turnos.
+[GAME] Está quente demais. A válvula do outro lado da fundição apaga esta.
+[GAME] ++ Uma fornalha do outro lado se apagou! Ela volta a acender em 20 turnos.
+[GAME] Já está apagada.
+[GAME] ++ Uma fornalha do outro lado se apagou! Ela volta a acender em 20 turnos.
+[GAME] Já está apagada.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge unlocked: Grandmaster Adventurer (Reach level 30).
+[GAME] ++ O chefe deixou um item raro!
+[GAME] ++ Demônio da Fornalha foi derrotado! A escada para baixo apareceu.
+AUTOTESTE OK arena fornalha objetos=8 venceu=true
+[GAME] -- A porta se fecha atrás de você! Lorde Demônio!
+[GAME] ** Cada portal fica numa ilha. Enquanto houver portal aberto, o Lorde Demônio quase não sente os golpes. A lava sobe a cada fase.
+[GAME] ** A lava sobe: as ilhas estão encolhendo!
+[GAME] ** A lava sobe!
+[GAME] ** Um portal se abriu de novo, e a lava sobe mais!
+[GAME] ** A lava sobe!
+[GAME] ++ Você fechou um portal!
+[GAME] ++ Você fechou um portal!
+[GAME] ++ Você fechou um portal!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] ++ O chefe deixou um item raro!
+[GAME] ++ Lorde Demônio foi derrotado! A escada para baixo apareceu.
+AUTOTESTE OK arena demonio objetos=3 venceu=true
+[GAME] -- A porta se fecha atrás de você! Elemental de Fogo!
+[GAME] ** Ele se divide em 4 e os fragmentos tentam se juntar de novo. Enquanto você estiver no círculo do meio, eles não conseguem.
+[GAME] ** O Elemental se dividiu! Fique no círculo do meio e mate os fragmentos.
+[GAME] ** O Elemental queima tudo em volta dele!
+[GAME] You hear something die in the distance.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] You hear something die in the distance.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] You hear something die in the distance.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] You hear something die in the distance.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ O chefe deixou um item raro!
+[GAME] ++ Elemental de Fogo foi derrotado! A escada para baixo apareceu.
+AUTOTESTE OK arena elemental objetos=0 venceu=true
+[GAME] -- A porta se fecha atrás de você! Cavaleiro Troll!
+[GAME] ** Atraia o Cavaleiro Troll para as fogueiras das cabeceiras: queimando, ele não se cura. Não deixe a luta parar perto da água.
+[GAME] ** O Cavaleiro Troll agora arremessa você para longe, e corre para a água quando pega fogo!
+[GAME] ** O fogo se espalha pela ponte!
+[GAME] @@ Badge unlocked: Expert Monster Hunter (Defeat 100 enemies in one game).
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ O chefe deixou um item raro!
+[GAME] ++ Cavaleiro Troll foi derrotado! A escada para baixo apareceu.
+AUTOTESTE OK arena troll objetos=0 venceu=true
+[GAME] -- A porta se fecha atrás de você! Bruxa do Fogo!
+[GAME] ** Toque nos círculos mágicos atrás das estantes para apagá-los: sem eles a Bruxa não foge. O fogo queima as estantes e abre caminho, para você e para ela.
+[GAME] ** As bolas de fogo agora explodem!
+[GAME] ** Dois círculos mágicos voltaram a brilhar!
+[GAME] ++ Você apagou um círculo mágico!
+[GAME] ++ Você apagou um círculo mágico!
+[GAME] ++ Você apagou um círculo mágico!
+[GAME] ++ Você apagou um círculo mágico!
+[GAME] ++ Você apagou um círculo mágico!
+[GAME] ++ Você apagou um círculo mágico!
+[GAME] You hear something die in the distance.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ O chefe deixou um item raro!
+[GAME] ++ Bruxa do Fogo foi derrotado! A escada para baixo apareceu.
+AUTOTESTE OK arena bruxa objetos=6 venceu=true
+[GAME] -- A porta se fecha atrás de você! Fera Ratazana!
+[GAME] ** A Fera foge para as tocas quando se machuca. Fique 2 turnos ao lado de uma toca para tapá-la. A isca no chão também a distrai.
+[GAME] ** A Fera chama a ninhada pelas tocas abertas!
+[GAME] ** A Fera fugiu para uma toca!
+[GAME] ** A Fera saiu de outra toca!
+[GAME] ** A Fera está furiosa e morde mais forte!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] ++ O chefe deixou um item raro!
+[GAME] ++ Missão cumprida! Fera Ratazana foi derrotado. Volte pela escada.
+AUTOTESTE OK arena ratazana objetos=0 venceu=true
+[GAME] -- A porta se fecha atrás de você! Lich!
+[GAME] ** Ache a urna nos cantos da cripta e quebre-a, senão o Lich sempre volta. A cada fase ele esconde a urna em outro canto.
+[GAME] ** O Lich escondeu a urna em outro lugar, e os túmulos se abrem!
+[GAME] ** A urna mudou de lugar de novo!
+[GAME] -- O Lich se ergue de novo! Quebre a urna.
+[GAME] ++ A urna se quebrou! O Lich não pode mais voltar.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] ++ O chefe deixou um item raro!
+[GAME] ++ Missão cumprida! Lich foi derrotado. Volte pela escada.
+AUTOTESTE OK arena lich objetos=1 venceu=true
+[GAME] -- A porta se fecha atrás de você! Golem de Rocha Negra!
+[GAME] ** Leve o Golem para baixo do teto rachado: as pedras quebram a casca dele. O teto racha em outros lugares a cada fase.
+[GAME] ** O teto treme sobre o Golem!
+[GAME] ++ As pedras racharam a casca do Golem! Ataque agora.
+[GAME] ** A casca do Golem endureceu de novo.
+[GAME] ** O teto racha em novos lugares!
+[GAME] ** A mina treme: pedras caem perto de você!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ O chefe deixou um item raro!
+[GAME] ++ Missão cumprida! Golem de Rocha Negra foi derrotado. Volte pela escada.
+AUTOTESTE OK arena golem objetos=0 venceu=true
+[GAME] -- A porta se fecha atrás de você! General Anão!
+[GAME] ** Derrube o estandarte atrás da linha de soldados: eles fogem e o General fica exposto.
+[GAME] ** O General ergue um estandarte novo do outro lado do pátio!
+[GAME] ** O General ergue o último estandarte e chama reforços!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] You hear something die in the distance.
+[GAME] ++ O chefe deixou um item raro!
+[GAME] ++ Missão cumprida! General Anão foi derrotado. Volte pela escada.
+AUTOTESTE OK arena general objetos=1 venceu=true
+[GAME] -- A porta se fecha atrás de você! Cavaleiro Sombrio!
+[GAME] ** Não ataque quando ele estiver em postura. Desvie do golpe marcado e revide. O golpe empurra, e a ponte é estreita!
+[GAME] ** O Cavaleiro Sombrio assume postura de defesa: não ataque agora!
+[GAME] ** A lava fecha as laterais da ponte!
+[GAME] ** A lava sobe!
+[GAME] ** O Cavaleiro ergue a espada para um golpe pesado!
+[GAME] ** A lava sobe mais: só o meio da ponte é seguro!
+[GAME] ** A lava sobe!
+[GAME] ** O Cavaleiro Sombrio assume postura de defesa: não ataque agora!
+[GAME] ** O Cavaleiro ergue a espada para um golpe pesado!
+[GAME] ** O Cavaleiro Sombrio assume postura de defesa: não ataque agora!
+[GAME] ** O Cavaleiro ergue a espada para um golpe pesado!
+[GAME] ** O Cavaleiro Sombrio assume postura de defesa: não ataque agora!
+[GAME] ** O Cavaleiro ergue a espada para um golpe pesado!
+[GAME] ** O Cavaleiro Sombrio assume postura de defesa: não ataque agora!
+[GAME] ** O Cavaleiro ergue a espada para um golpe pesado!
+[GAME] ** O Cavaleiro Sombrio assume postura de defesa: não ataque agora!
+[GAME] ** O Cavaleiro ergue a espada para um golpe pesado!
+[GAME] ** O Cavaleiro Sombrio assume postura de defesa: não ataque agora!
+[GAME] ** O Cavaleiro ergue a espada para um golpe pesado!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ++ O chefe deixou um item raro!
+[GAME] ++ Missão cumprida! Cavaleiro Sombrio foi derrotado. Volte pela escada.
+AUTOTESTE OK arena sombrio objetos=0 venceu=true
+[GAME] ++ Você pagou o pedágio. O Cavaleiro Troll deixa você passar.
+AUTOTESTE OK pedagio do troll
+[GAME] @@ Badge unlocked: Artifact Researcher (Identify all artifacts in your journal).
+[GAME] @@ Badge unlocked: Armor Researcher (Identify all armors in your journal).
+[GAME] @@ Badge unlocked: Potion Researcher (Identify all potions in your journal).
+[GAME] @@ Badge unlocked: Ring Researcher (Identify all rings in your journal).
+[GAME] @@ Badge unlocked: Scroll Researcher (Identify all scrolls in your journal).
+[GAME] @@ Badge unlocked: Weapon Researcher (Identify all weapons in your journal).
+[GAME] @@ Badge unlocked: Wand Researcher (Identify all wands in your journal).
+[GAME] @@ Badge unlocked: Master Researcher (Identify all items in your journal).
+AUTOTESTE INFO tabela de equilíbrio: equilibrio.md (0 fora da curva)
+AUTOTESTE OK itens conferidos=349 falhas=0 sem_construtor=1
+AUTOTESTE INFO itens fora do sorteio (186): Backpack, HolyLanceVFX, BombItem, ShockerItem, Amulet, Ankh, ArcaneResin, BrokenSeal, Dewdrop, EnergyCrystal, Honeypot, ShatteredPot, KingsCrown, LiquidMetal, LostBackpack, MerchantsBeacon, Stylus, TengusMask, Torch, Waterskin, CapeOfThorns, Petal, HolyTome, sandBag, MagicalHolster, PotionBandolier, ScrollHolder, VelvetPouch, ArcaneBomb, DoubleBomb, Firebomb, Flashbang, FrostBomb, HolyBomb, Noisemaker, RegrowthBomb, ShockBomb, ShrapnelBomb, WoollyBomb, Berry, Blandfruit, Chunks, ChargrilledMeat, FrozenCarpaccio, MeatPie, PlaceHolder, PhantomMeat, SmallRation, StewedMeat, AlchemyPage, GuidePage, Guidebook, Caves, City, Halls, Prison, Sewers, CrystalKey, GoldenKey, IronKey, SkeletonKey, AlchemicalCatalyst, PlaceHolder, BlizzardBrew, CausticBrew, InfernalBrew, ShockingBrew, ElixirOfAquaticRejuvenation, ElixirOfArcaneArmor, ElixirOfDragonsBlood, ElixirOfHoneyedHealing, ElixirOfIcyTouch, ElixirOfMight, ElixirOfToxicEssence, PotionOfCleansing, PotionOfCorrosiveGas, PotionOfDivineInspiration, PotionOfDragonsBreath, PotionOfEarthenArmor, PotionOfMagicalSight, PotionOfMastery, PotionOfShielding, PotionOfShroudingFog, PotionOfSnapFreeze, PotionOfStamina, PotionOfStormClouds, CeremonialCandle, CorpseDust, DarkGold, DwarfToken, Embers, GooBlob, MetalShard, Pickaxe, RatSkull, PlaceHolder, ScrollOfAntiMagic, ScrollOfChallenge, ScrollOfDivination, ScrollOfDread, ScrollOfEnchantment, ScrollOfForesight, ScrollOfMetamorphosis, ScrollOfMysticalEnergy, ScrollOfPassage, ScrollOfPrismaticImage, ScrollOfPsionicBlast, ScrollOfSirensSong, Alchemize, AquaBlast, ArcaneCatalyst, BeaconOfReturning, CurseInfusion, FeatherFall, MagicalInfusion, PhaseShift, ReclaimTrap, Recycle, SummonElemental, TelekineticGrab, WildEnergy, PlaceHolder, PlaceHolder, TrinketCatalyst, RandomTrinket, WondrousResin, PlaceHolder, Seed, Seed, SpiritBow, PlaceHolder, AdrenalineDart, BlindingDart, ChillingDart, CleansingDart, Dart, DisplacingDart, HealingDart, HolyDart, IncendiaryDart, ParalyticDart, PoisonDart, RotDart, ShockingDart, AncestralArmor, ArcaneCore, Explosive, Homing, Piercing, Triple, Dragon, Elven, Long, Short, ElementalOrb, Fists, Fragments, FrostArmor, GreatStaff, Hammer, PowerShortcut, SharpenRune, Meteor, Storm, StormArmor, TeleportRune, ChampionBelt, PactBell, Quiver, Reliquary, SoulLantern, SpectralMask, VampireArmor, CombatGloves, Cudgel, HunterDagger, IceKatana, SeismicHammer, SoulScythe, ThunderBlade, VampireScythe, Bait, Gear, Seed, PlaceHolder, TenguShuriken
+AUTOTESTE INFO prévia de 13 item(ns)
+[GAME] ** You catch fire!
+AUTOTESTE OK movimento do cajado
+[GAME] ** You catch fire!
+AUTOTESTE OK prévia AncestralArmor
+AUTOTESTE OK prévia Arrows.Explosive
+AUTOTESTE OK prévia Arrows.Homing
+AUTOTESTE OK prévia Arrows.Piercing
+AUTOTESTE OK prévia Arrows.Triple
+AUTOTESTE OK prévia Weapons.CombatGloves
+AUTOTESTE OK prévia Weapons.Cudgel
+AUTOTESTE OK prévia Weapons.HunterDagger
+AUTOTESTE OK prévia Weapons.IceKatana
+AUTOTESTE OK prévia Weapons.SeismicHammer
+AUTOTESTE OK prévia Weapons.SoulScythe
+AUTOTESTE OK prévia Weapons.ThunderBlade
+AUTOTESTE OK prévia Weapons.VampireScythe
+[GAME] -- A porta se fecha atrás de você! Rei Lagarto!
+[GAME] ** O Rei Lagarto mergulha nos lagos para se curar. Puxe a alavanca do canto daquele lago para secá-lo. A água volta depois de um tempo.
+AUTOTESTE OK foto arena lagarto
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] -- A porta se fecha atrás de você! Mímico Sombrio!
+[GAME] ** O Mímico Sombrio se esconde entre os baús das celas. Repare qual baú solta vapor e toque nele.
+AUTOTESTE OK foto arena mimico
+[GAME] -- A porta se fecha atrás de você! Dragão das Profundezas!
+[GAME] ** Esconda-se atrás das colunas quando ele inspirar. Depois do sopro ele pousa cansado num ninho: corra até lá e ataque.
+AUTOTESTE OK foto arena dragaoprof
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] -- A porta se fecha atrás de você! Máquina de Guerra!
+[GAME] ** A Máquina de Guerra se liga nas tomadas de vapor dos cantos e fica blindada. Atravesse a garagem, desligue a tomada acesa e bata enquanto ela trava.
+AUTOTESTE OK foto arena maquina
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] -- A porta se fecha atrás de você! Senhor das Trevas!
+[GAME] ** Só perto de um braseiro aceso o Senhor das Trevas se fere. Os braseiros apagam sozinhos e ele apaga o mais perto dele: corra pela catedral reacendendo.
+AUTOTESTE OK foto arena trevas
+[GAME] -- A porta se fecha atrás de você! Dragão Vermelho!
+[GAME] ** Atraia o Dragão Vermelho para a água: só com as escamas frias ele sente os golpes. A água seca a cada fase.
+AUTOTESTE OK foto arena dragaov
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] -- A porta se fecha atrás de você! Rei de Diamante!
+[GAME] ** Fique atrás de um cristal: quando o Rei investir e bater nele, a armadura racha. Cada cristal quebrado nasce de novo do outro lado do salão.
+AUTOTESTE OK foto arena diamante
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] -- A porta se fecha atrás de você! Demônio da Fornalha!
+[GAME] ** Cada válvula apaga a fornalha do outro lado da fundição, e ela reacende em 20 turnos. Apague todas e ataque.
+AUTOTESTE OK foto arena fornalha
+[GAME] -- A porta se fecha atrás de você! Lorde Demônio!
+[GAME] ** Cada portal fica numa ilha. Enquanto houver portal aberto, o Lorde Demônio quase não sente os golpes. A lava sobe a cada fase.
+AUTOTESTE OK foto arena demonio
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] -- A porta se fecha atrás de você! Elemental de Fogo!
+[GAME] ** Ele se divide em 4 e os fragmentos tentam se juntar de novo. Enquanto você estiver no círculo do meio, eles não conseguem.
+AUTOTESTE OK foto arena elemental
+[GAME] ++ You cannot grow stronger, but your experiences do give you a surge of power!
+[GAME] -- A porta se fecha atrás de você! Cavaleiro Troll!
+[GAME] ** Atraia o Cavaleiro Troll para as fogueiras das cabeceiras: queimando, ele não se cura. Não deixe a luta parar perto da água.
+AUTOTESTE OK foto arena troll
+[GAME] -- A porta se fecha atrás de você! Bruxa do Fogo!
+[GAME] ** Toque nos círculos mágicos atrás das estantes para apagá-los: sem eles a Bruxa não foge. O fogo queima as estantes e abre caminho, para você e para ela.
+AUTOTESTE OK foto arena bruxa
+[GAME] ++ You cannot grow stronger, but your experiences do give you a surge of power!
+[GAME] -- A porta se fecha atrás de você! Fera Ratazana!
+[GAME] ** A Fera foge para as tocas quando se machuca. Fique 2 turnos ao lado de uma toca para tapá-la. A isca no chão também a distrai.
+AUTOTESTE OK foto arena ratazana
+[GAME] -- A porta se fecha atrás de você! Lich!
+[GAME] ** Ache a urna nos cantos da cripta e quebre-a, senão o Lich sempre volta. A cada fase ele esconde a urna em outro canto.
+AUTOTESTE OK foto arena lich
+[GAME] ++ You cannot grow stronger, but your experiences do give you a surge of power!
+[GAME] -- A porta se fecha atrás de você! Golem de Rocha Negra!
+[GAME] ** Leve o Golem para baixo do teto rachado: as pedras quebram a casca dele. O teto racha em outros lugares a cada fase.
+AUTOTESTE OK foto arena golem
+[GAME] -- A porta se fecha atrás de você! General Anão!
+[GAME] ** Derrube o estandarte atrás da linha de soldados: eles fogem e o General fica exposto.
+AUTOTESTE OK foto arena general
+[GAME] ++ You cannot grow stronger, but your experiences do give you a surge of power!
+[GAME] -- A porta se fecha atrás de você! Cavaleiro Sombrio!
+[GAME] ** Não ataque quando ele estiver em postura. Desvie do golpe marcado e revide. O golpe empurra, e a ponte é estreita!
+AUTOTESTE OK foto arena sombrio
+AUTOTESTE OK previa pedras tiro
+AUTOTESTE OK previa pedras tiro
+AUTOTESTE OK previa pedras tiro
+AUTOTESTE OK previa pedras especial
+AUTOTESTE OK previa pedras quadros
+[GAME] ++ Linha do Tempo 2.
+[GAME] @@ You descend to floor 1.
+AUTOTESTE OK volta-no-tempo pronto=true andar=Town sacerdotisa=true
+[GAME] @@ You descend to floor 2.
+[GAME] @@ You return to floor 1.
+AUTOTESTE OK escadas: desceu ao andar 2 e subiu de volta para a aldeia
+AUTOTESTE FIM
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.5/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 3m 55s
+15 actionable tasks: 15 executed
