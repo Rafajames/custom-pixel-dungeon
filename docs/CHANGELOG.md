@@ -1,5 +1,10 @@
 # Changelog
 
+## Varinha de terra sem pedras caindo sem parar
+
+- Quando o tiro da varinha de terra caía perto de água, a poça de lama ficava soltando pedras do teto por 8 turnos,
+  parecendo que o ataque não terminava. Agora a lama só borbulha de leve (a lama continua deixando lento).
+
 ## Uma tarefa antes de cada resgate
 
 - **Uma tarefa antes de cada resgate**: Eila está presa numa teia vigiada por 3 aranhas; a cela de Cadoc tem porta
