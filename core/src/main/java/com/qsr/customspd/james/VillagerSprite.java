@@ -24,6 +24,14 @@ public abstract class VillagerSprite extends MobSprite {
 		play(idle);
 	}
 
+	/** runista: o Fabricante de Varinhas do Shattered com manto azul */
+	public static class Runist extends com.qsr.customspd.sprites.WandmakerSprite {
+		public Runist() {
+			super();
+			texture(Asset.getAssetFilePath(GeneralAsset.JAMES_V_RUNIST));
+		}
+	}
+
 	public static class Smith extends VillagerSprite {
 		public Smith() { super(GeneralAsset.JAMES_V_SMITH); }
 	}

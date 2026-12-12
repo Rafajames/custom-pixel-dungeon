@@ -306,7 +306,7 @@ public abstract class Villager extends NPC {
 	}
 
 	public static class Runist extends Villager {
-		{ spriteClass = com.qsr.customspd.sprites.WandmakerSprite.class; properties.add(Property.IMMOVABLE); }
+		{ spriteClass = VillagerSprite.Runist.class; properties.add(Property.IMMOVABLE); }
 		@Override String label() { return "Mestre Teobaldo, o Runista"; }
 		@Override public String description() { return "Um velho runista de dedos manchados de tinta. Resmunga sobre uma runa que não deu certo."; }
 		@Override int range() { return 0; }

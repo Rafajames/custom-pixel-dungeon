@@ -868,8 +868,9 @@ public class AutoTest {
 			if (own != null) {
 				com.qsr.customspd.actors.hero.Talent first = com.qsr.customspd.actors.hero.Talent.ofPower(own[0]);
 				boolean ok = hero.buff(PowerCore.class) != null && hero.belongings.getItem(Fists.class) == null
-						&& hero.pointsInTalent(first) == 1 && PowerShortcut.find(hero, own[0]) != null
-						&& PowerCore.gifted(hero) == 1 && Fists.unlocked(own[0]) && !Fists.unlocked(own[1]);
+						&& hero.pointsInTalent(first) == 0 && !Fists.unlocked(own[0]) && PowerShortcut.find(hero, own[0]) == null;
+				hero.upgradeTalent(first);
+				ok &= Fists.unlocked(own[0]) && PowerShortcut.find(hero, own[0]) != null && !Fists.unlocked(own[1]);
 				com.qsr.customspd.actors.hero.Talent second = com.qsr.customspd.actors.hero.Talent.ofPower(own[1]);
 				hero.upgradeTalent(second);
 				ok &= Fists.unlocked(own[1]) && PowerShortcut.find(hero, own[1]) != null;
@@ -893,7 +894,7 @@ public class AutoTest {
 				if (c.armorAbilities().length > 0) {
 					for (com.qsr.customspd.actors.hero.Talent x : c.armorAbilities()[0].talents()) t.get(3).put(x, 0);
 				}
-				int capacity = 0, earned = base + Fists.powerTalents(c, 1).size();
+				int capacity = 0, earned = base;
 				for (java.util.LinkedHashMap<com.qsr.customspd.actors.hero.Talent, Integer> tier : t) for (com.qsr.customspd.actors.hero.Talent x : tier.keySet()) capacity += x.maxPoints();
 				log((n == powers.length && capacity <= earned ? "OK" : "FALHA") + " poderes " + c.name() + " talentos=" + n
 						+ " capacidade=" + capacity + " pontos=" + earned);

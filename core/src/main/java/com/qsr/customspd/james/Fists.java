@@ -128,18 +128,12 @@ public class Fists extends Item {
 		if (PowerShortcut.find(hero, talent.power()) == null) PowerShortcut.add(hero, talent.power());
 	}
 
-	/** começo do jogo: o núcleo de energia e o primeiro poder de graça */
+	/** começo do jogo: o núcleo de energia */
 	public static void start(Hero hero){
 		int[][] tiers = tiersOf(hero.heroClass);
 		if (tiers == null) return;
-		PowerCore pc = Buff.affect(hero, PowerCore.class);
-		//os poderes da faixa 1 vêm de graça (o Elemental tem dois)
-		for (int p : tiers[0]){
-			Talent first = Talent.ofPower(p);
-			if (first == null || hero.pointsInTalent(first) > 0) continue;
-			pc.gifted++;
-			hero.upgradeTalent(first);
-		}
+		//nenhum poder vem liberado: todos custam pontos de talento
+		Buff.affect(hero, PowerCore.class);
 	}
 
 	/** só os poderes da classe do personagem, na ordem do livro; null = personagem sem livro */
