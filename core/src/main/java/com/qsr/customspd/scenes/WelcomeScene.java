@@ -67,7 +67,7 @@ public class WelcomeScene extends PixelScene {
 	private int direction = 1;
 	ArrayList<Fireball> torches = new ArrayList<>();
 	Image title;
-	int color = Random.Int(16777216);
+	int color = 0xA05AFF; // roxo das chamas do logo
 
 	@Override
 	public void create() {
@@ -112,6 +112,10 @@ public class WelcomeScene extends PixelScene {
 		//darkens the arches
 		add(new ColorBlock(w, h, 0x88000000));
 
+		// tochas girando atrás do logo, no roxo das chamas
+		for (int i = 0; i < 8; i++) {
+			torches.add(placeTorch());
+		}
 
 		title = new Image(Asset.getAssetFilePath(GeneralAsset.PIXEL_DUNGEON));
 		add( title );
@@ -252,7 +256,6 @@ public class WelcomeScene extends PixelScene {
 		if (time >= 2f * Math.PI) {
 			time = 0;
 			direction *= -1;
-			color = Random.Int(16777216);
 		}
 	}
 
