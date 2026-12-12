@@ -176,5 +176,6 @@ enum class PrisonTile(override val path: String, override val pos: Int) : TileAs
     FURROWED_OVERHANG("environment/prison/furrowed_overhang.png", 244),
     HIGH_GRASS_OVERHANG_ALT("environment/prison/high_grass_overhang_alt.png", 246),
     FURROWED_OVERHANG_ALT("environment/prison/furrowed_overhang_alt.png", 247),
+    FURROWED_OVERHANG_DRY("environment/prison/furrowed_overhang_dry.png", 245),
     EXIT_UNDERHANG("environment/prison/exit_underhang.png", 249),
 }

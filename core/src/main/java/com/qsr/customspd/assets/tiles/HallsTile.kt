@@ -176,5 +176,6 @@ enum class HallsTile(override val path: String, override val pos: Int) : TileAss
     FURROWED_OVERHANG("environment/halls/furrowed_overhang.png", 244),
     HIGH_GRASS_OVERHANG_ALT("environment/halls/high_grass_overhang_alt.png", 246),
     FURROWED_OVERHANG_ALT("environment/halls/furrowed_overhang_alt.png", 247),
+    FURROWED_OVERHANG_DRY("environment/halls/furrowed_overhang_dry.png", 245),
     EXIT_UNDERHANG("environment/halls/exit_underhang.png", 249),
 }

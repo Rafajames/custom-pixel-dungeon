@@ -176,5 +176,6 @@ enum class SewersTile(override val path: String, override val pos: Int) : TileAs
     FURROWED_OVERHANG("environment/sewers/furrowed_overhang.png", 244),
     HIGH_GRASS_OVERHANG_ALT("environment/sewers/high_grass_overhang_alt.png", 246),
     FURROWED_OVERHANG_ALT("environment/sewers/furrowed_overhang_alt.png", 247),
+    FURROWED_OVERHANG_DRY("environment/sewers/furrowed_overhang_dry.png", 245),
     EXIT_UNDERHANG("environment/sewers/exit_underhang.png", 249),
 }

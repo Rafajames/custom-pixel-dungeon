@@ -176,5 +176,6 @@ enum class CityTile(override val path: String, override val pos: Int) : TileAsse
     FURROWED_OVERHANG("environment/city/furrowed_overhang.png", 244),
     HIGH_GRASS_OVERHANG_ALT("environment/city/high_grass_overhang_alt.png", 246),
     FURROWED_OVERHANG_ALT("environment/city/furrowed_overhang_alt.png", 247),
+    FURROWED_OVERHANG_DRY("environment/city/furrowed_overhang_dry.png", 245),
     EXIT_UNDERHANG("environment/city/exit_underhang.png", 249),
 }

@@ -6,7 +6,7 @@ import com.qsr.customspd.levels.Terrain;
 import com.qsr.customspd.scenes.GameScene;
 import com.qsr.customspd.tiles.DungeonTileSheet;
 
-/** Grama pisada com cogumelos/flores: alternativa, seca de vez em quando e pisada quando alguém passa (tools/make_flora.py). */
+/** Grama pisada com cogumelos/flores: alternativa, seca de vez em quando e pisada quando alguém passa (tools/make_flora2.py). */
 public class Flora {
 
 	/** marca as casas onde a grama pisada foi amassada (o terreno vira grama baixa, como no original) */
@@ -20,7 +20,10 @@ public class Flora {
 		}
 	}
 
-	private static boolean dry(int pos) {
+	/** pontinhas de cima da grama seca (as outras usam FURROWED_OVERHANG e o _ALT) */
+	public static final int OVERHANG_DRY = 245;
+
+	public static boolean dry(int pos) {
 		return DungeonTileSheet.tileVariance[pos] >= 85;
 	}
 

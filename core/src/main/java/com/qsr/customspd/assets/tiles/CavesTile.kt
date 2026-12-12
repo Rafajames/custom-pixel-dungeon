@@ -176,5 +176,6 @@ enum class CavesTile(override val path: String, override val pos: Int) : TileAss
     FURROWED_OVERHANG("environment/caves/furrowed_overhang.png", 244),
     HIGH_GRASS_OVERHANG_ALT("environment/caves/high_grass_overhang_alt.png", 246),
     FURROWED_OVERHANG_ALT("environment/caves/furrowed_overhang_alt.png", 247),
+    FURROWED_OVERHANG_DRY("environment/caves/furrowed_overhang_dry.png", 245),
     EXIT_UNDERHANG("environment/caves/exit_underhang.png", 249),
 }
