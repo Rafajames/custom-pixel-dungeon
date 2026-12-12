@@ -19,6 +19,25 @@ public class AbyssChanges {
 
 	public static final String FILE = "changelog.md";
 
+	static final String ORIGIN =
+			"_Abyss Pixel Dungeon_ é a versão do _Rafajames_ (James).\n\n" +
+			"Ele vem de uma família de jogos de código aberto:\n" +
+			"_-_ _Pixel Dungeon_, de Watabou: o jogo original.\n" +
+			"_-_ _Shattered Pixel Dungeon_, de Evan Debenham: a versão mais conhecida, com classes, itens e chefes refeitos.\n" +
+			"_-_ _Custom Pixel Dungeon_, de QuasiStellar: o Shattered com suporte a mods.\n" +
+			"_-_ _Abyss Pixel Dungeon_: este jogo, feito em cima do Custom Pixel Dungeon, com muita coisa nova e partes trazidas do Shattered mais recente.\n\n" +
+			"Os créditos de todos estão na tela Sobre.";
+
+	static final String DIFF =
+			"_-_ _Masmorra muito maior_: 136 andares, com inimigos por tema que ficam mais fortes dentro de cada região, e uma aldeia.\n" +
+			"_-_ _7 classes novas_: Lutador, Arqueiro, Espectral, Invocador, Elemental, Clérigo e Necromante, cada uma com suas subclasses.\n" +
+			"_-_ _Elementos_: fogo, gelo, raio, água, vapor e gás que se misturam (o fogo derrete o gelo, o raio corre na água, o gelo faz escorregar).\n" +
+			"_-_ _17 chefes novos_, cada um com arena própria e três fases.\n" +
+			"_-_ _Armas mágicas_: Varinha do Vento, Varinha de Terra com pedras, cajados de Meteoro, Vampiro, Tempestade e Vazio, arcos novos e o Orbe dos Elementos.\n" +
+			"_-_ _Do Shattered recente_: bugigangas, o Clérigo do Shattered e encantamentos e maldições novos.\n" +
+			"_-_ _Progressão_: nível máximo 50 com todos os talentos, evolução de itens com fragmentos, raridades e a Chave Esqueleto.\n" +
+			"_-_ _Visual_: nome, logo e tela de título novos.";
+
 	public static void addAllChanges(ArrayList<ChangeInfo> infos) {
 		String md;
 		try {
@@ -30,6 +49,14 @@ public class AbyssChanges {
 		ChangeInfo head = new ChangeInfo("Abyss Pixel Dungeon", true, "");
 		head.hardlight(0xB08AFF);
 		infos.add(head);
+
+		ChangeInfo about = new ChangeInfo("Sobre o jogo", false, null);
+		about.hardlight(Window.TITLE_COLOR);
+		infos.add(about);
+		about.addButton(new ChangeButton(new Image(Asset.getAssetFilePath(GeneralAsset.JAMES_AVATAR_SMALL)),
+				"De onde veio", ORIGIN));
+		about.addButton(new ChangeButton(new Image(Asset.getAssetFilePath(GeneralAsset.JAMES_ABYSS_ICON)),
+				"O que muda", DIFF));
 
 		ChangeInfo group = new ChangeInfo("Mudanças", false, null);
 		group.hardlight(Window.TITLE_COLOR);
