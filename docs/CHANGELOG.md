@@ -1,5 +1,17 @@
 # Changelog
 
+## Cópia do Pacto (Invocador)
+
+- **Invocar Aliado e Exército** agora chamam a Cópia do Pacto: o seu desenho com uma aura verde-água girando em volta.
+  Invocar Aliado faz 1 cópia com metade da sua vida; Exército faz 3, cada uma com um terço. No máximo 3 ao mesmo tempo.
+- **Age sozinha**: explora o andar, luta com o que encontra, pega tudo do chão e os drops, abre baús, ossadas e túmulos,
+  e destranca portas e baús com as chaves que achar. Só não mexe em itens de missão.
+- **Você vê o que ela vê**: o mapa se abre por onde ela passa e os monstros e itens que ela enxerga aparecem para você.
+- **Itens**: ela bebe poção de cura quando está ferida e de velocidade quando começa uma luta, e equipa arma ou armadura
+  melhor se aguentar o peso. Poção de força e pergaminho de melhoria ficam para você. O resto ela carrega e entrega
+  quando você toca nela. Se morrer, deixa tudo no chão.
+- **Muda de andar com você**: ao descer ou subir, ela aparece do seu lado.
+
 ## Poderes viram talentos
 
 - **Sem livro de poderes**: Lutador, Arqueiro Arcano, Espectral, Invocador, Elemental e Necromante não começam mais
