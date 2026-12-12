@@ -12,6 +12,45 @@
 - **Resgates**: Eila (andar 10), Irmão Cadoc (30), Ronan (61), Ysolde (87) e Tam (119). Quem é salvo vai morar
   na vila e conta o que sabe; cada um dá um presente. Salvar todos muda as últimas palavras de Aldric.
 
+## Equilíbrio: inimigos crescem andar a andar
+
+- **Inimigos acompanham o herói**: a cada andar descido, os inimigos ganham +3,5% de vida, +2% de dano e +1,2% de
+  acerto e esquiva, e dão +2% de XP. Antes eles ficavam iguais por uns 20 andares seguidos enquanto o herói juntava
+  melhorias. Vale também para os chefes. A força segue o andar, não o nível do herói, então evoluir continua valendo.
+- **XP até o nível 50**: o limite de nível de cada inimigo (acima dele não dá XP) sobe com o andar. A conta dá perto
+  do nível 30 no andar 70 e do 50 perto do fim.
+- **Faixa 5 (Lendária)** agora abre no nível 30 (era 36).
+- **Faixa 6 (Mítica)** nova, no nível 40, igual para todos: Pele de Pedra (menos dano recebido), Golpe Certeiro
+  (chance de dano dobrado), Sede de Sangue (cura parte do dano causado) e Passo do Vento (anda mais rápido).
+- **Modo Difícil** (era Modo Desafio): inimigos com +30% de vida e dano, metade a mais de inimigos e campeões.
+  Não cresce mais com o nível do herói.
+- **Modo Pesadelo** novo: +60% de vida e dano, o dobro de inimigos e campeões. Difícil e Pesadelo são um ou outro.
+- **Tudo que facilita vem desligado** num jogo novo (vida e cargas infinitas, sem fome, kit inicial, flechas que
+  voltam, pegar ao passar...). Só os efeitos de impacto e a 2ª fileira de atalhos vêm ligados. Dá para ligar o que
+  quiser em Ajustes > Modo James.
+## Atualização automática
+
+- **Ao abrir o jogo**, se tiver versão nova, ela baixa sozinha (o botão mostra "Baixando %") e a tela de instalar do
+  Android abre direto: é só tocar em **Instalar**. O Android não deixa instalar sem esse toque fora da Play Store.
+- Se fechar a tela de instalar, ela não volta até abrir o jogo de novo; o botão vira "Instalar de novo" e abre na hora,
+  sem baixar outra vez.
+- Se a tela abrir no meio de uma partida, o jogo salva antes, como quando sai do app.
+
+## Gramas e flores mais naturais
+
+- **Grama alta inteira de novo**: antes só as pontinhas de cima apareciam e o resto do quadrado sumia (e escondia o
+  herói dentro da grama). Valia também para a grama pisada alternativa e a seca.
+- **Flores e cogumelos em pé**, como no Shattered, com caule e pontinhas saindo por cima do quadrado. As flores
+  continuam coloridas.
+- **Grama seca** com pontinhas de palha próprias.
+- **Grama pisada** espalhada pelo quadrado inteiro, com as cores da planta, em vez de uma faixa amassada embaixo.
+
+## Cargas infinitas valem para tudo
+
+- Com **Cargas infinitas** ligado, a **Runa de Teleporte** não gasta mais carga, e se estiver vazia enche sozinha.
+- A mesma regra agora vale para tudo que tem carga: varinhas (inclusive a do cajado do Mago), artefatos, Chave
+  Esqueleto, Orbe Elemental, tesouros, armadura de classe, habilidades de arma e a energia do Monge.
+
 ## Sobre e Mudanças do Abyss
 
 - **Sobre**: bloco do Rafajames no topo, com a foto do GitHub em pixel art e o link. Os créditos do Custom Pixel

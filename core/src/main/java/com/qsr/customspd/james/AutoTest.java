@@ -559,6 +559,8 @@ public class AutoTest {
 			spectre();
 			talents();
 			masterKey();
+			infinito();
+			escala();
 			trinkets();
 			cleric();
 			novidades();
@@ -753,8 +755,8 @@ public class AutoTest {
 		for (int tier = 1; tier <= com.qsr.customspd.actors.hero.Talent.MAX_TALENT_TIERS; tier++) {
 			for (com.qsr.customspd.actors.hero.Talent t : hero.talents.get(tier-1).keySet()) capacity += t.maxPoints();
 		}
-		hero.lvl = 41;
-		int points = com.qsr.customspd.actors.hero.Hero.talentPointsEarned(41);
+		hero.lvl = com.qsr.customspd.actors.hero.Hero.MAX_LEVEL;
+		int points = com.qsr.customspd.actors.hero.Hero.talentPointsEarned(hero.lvl);
 		//tudo numa faixa só tem de sair do saldo de todas
 		int before = hero.talentPool();
 		com.qsr.customspd.actors.hero.Talent first = hero.talents.get(0).keySet().iterator().next();
@@ -764,7 +766,7 @@ public class AutoTest {
 		hero.talents.get(0).put(first, had);
 		if (!shared) points = -1;
 		hero.lvl = oldLvl;
-		log((points >= capacity ? "OK" : "FALHA") + " talentos nivel41 " + hero.heroClass.name() + " pontos=" + points + " capacidade=" + capacity);
+		log((points >= capacity ? "OK" : "FALHA") + " talentos nivel50 " + hero.heroClass.name() + " pontos=" + points + " capacidade=" + capacity);
 	}
 
 	/** Chave Esqueleto: equipada abre com carga, gasta a carga e recarrega com o tempo */
@@ -782,6 +784,99 @@ public class AutoTest {
 		hero.belongings.misc = old;
 		boolean ok = readyOk && used && empty && recharged;
 		log((ok ? "OK" : "FALHA") + " chave pronta=" + readyOk + " usou2=" + used + " vazia=" + empty + " recarregou=" + recharged);
+	}
+
+	/** inimigos crescem andar a andar; Difícil e Pesadelo por cima; faixas 5 e 6 de talentos */
+	private static void escala() {
+		try {
+			int e = Scaling.extra();
+			com.qsr.customspd.actors.mobs.Rat base = new com.qsr.customspd.actors.mobs.Rat();
+			com.qsr.customspd.actors.mobs.Rat r = new com.qsr.customspd.actors.mobs.Rat();
+			Scaling.onSpawn(r);
+			int want = Math.round(base.HT * (1f + Scaling.HP * e));
+			boolean hp = r.HT == want && r.HP == r.HT;
+			boolean cap = r.maxLvl == base.maxLvl + Math.round(Scaling.CAP * e);
+			Cheats.set(Cheats.HARD, true);
+			float hard = Scaling.damage(r) / (1f + Scaling.DMG * e);
+			Cheats.set(Cheats.HARD, false);
+			Cheats.set(Cheats.NIGHTMARE, true);
+			float night = Scaling.damage(r) / (1f + Scaling.DMG * e);
+			boolean both = Cheats.challenge() && Cheats.nightmare();
+			Cheats.set(Cheats.NIGHTMARE, false);
+			boolean modes = Math.abs(hard - 1.3f) < 0.01f && Math.abs(night - 1.6f) < 0.01f && both && !Cheats.challenge();
+			boolean ally = Scaling.hp(Dungeon.hero) == 1f;
+			boolean tiers = com.qsr.customspd.actors.hero.Talent.MAX_TALENT_TIERS == 6
+					&& Dungeon.hero.talents.get(5).containsKey(com.qsr.customspd.actors.hero.Talent.MT_CRIT);
+			boolean ok = e > 0 && hp && cap && modes && ally && tiers;
+			log((ok ? "OK" : "FALHA") + " escala andar=" + Floors.number(Dungeon.levelName) + " extra=" + e
+					+ " rato vida " + base.HT + "->" + r.HT + " limite " + base.maxLvl + "->" + r.maxLvl
+					+ " dificil=" + hard + " pesadelo=" + night + " heroi=" + ally + " faixa6=" + tiers);
+		} catch (Throwable t) {
+			log("FALHA escala: " + t);
+		}
+	}
+
+	/** Cargas infinitas: runa, chave, varinha, artefato e armadura não perdem carga */
+	private static void infinito() {
+		com.qsr.customspd.actors.hero.Hero hero = Dungeon.hero;
+		int home = hero.pos, dest = -1;
+		for (int c = 0; c < Dungeon.level.length(); c++) {
+			if (c != home && Dungeon.level.visited[c] && Dungeon.level.passable[c]
+					&& com.qsr.customspd.actors.Actor.findChar(c) == null) { dest = c; break; }
+		}
+		TeleportRune rune = hero.belongings.getItem(TeleportRune.class);
+		boolean added = false;
+		if (rune == null) { rune = new TeleportRune(); added = rune.collect(hero.belongings.backpack); }
+		com.qsr.customspd.items.KindofMisc oldMisc = hero.belongings.misc;
+		boolean old = Cheats.charges();
+		try {
+			//sem o modo: a runa gasta (prova que o teste mede algo)
+			Cheats.set(2, false);
+			rune.cheatRefill();
+			int before = rune.charges();
+			if (dest >= 0) { rune.teleport(hero, dest); rune.teleport(hero, home); }
+			boolean spendsOff = dest >= 0 && rune.charges() < before;
+
+			//com o modo: 5 teleportes e a carga não cai
+			Cheats.set(2, true);
+			Cheats.refill(hero);
+			int full = rune.charges();
+			for (int i = 0; i < 5 && dest >= 0; i++) { rune.teleport(hero, dest); rune.teleport(hero, home); }
+			boolean runeOk = dest >= 0 && rune.charges() >= full && hero.pos == home;
+
+			MasterKey key = new MasterKey();
+			key.identify();
+			hero.belongings.misc = key;
+			Cheats.refill(hero);
+			String keyBefore = key.status();
+			boolean keyOk = MasterKey.use(hero) && MasterKey.use(hero) && MasterKey.use(hero)
+					&& MasterKey.use(hero) && keyBefore != null && keyBefore.equals(key.status());
+
+			com.qsr.customspd.items.wands.WandOfMagicMissile wand = new com.qsr.customspd.items.wands.WandOfMagicMissile();
+			wand.identify();
+			wand.curCharges = 0;
+			hero.belongings.backpack.items.add(wand);
+			//esvazia a chave sem o modo, liga o modo e confere que tudo enche
+			Cheats.set(2, false);
+			for (int i = 0; i < 10 && MasterKey.ready(hero) != null; i++) MasterKey.use(hero);
+			boolean drained = MasterKey.ready(hero) == null;
+			Cheats.set(2, true);
+			Cheats.refill(hero);
+			boolean wandOk = wand.curCharges == wand.maxCharges;
+			boolean artOk = drained && MasterKey.ready(hero) != null;
+			hero.belongings.backpack.items.remove(wand);
+
+			boolean ok = spendsOff && runeOk && keyOk && wandOk && artOk;
+			log((ok ? "OK" : "FALHA") + " cargas infinitas desligado-gasta=" + spendsOff + " runa=" + runeOk
+					+ " (" + rune.charges() + ") chave=" + keyOk + " varinha=" + wandOk + " artefato=" + artOk);
+		} catch (Throwable e) {
+			log("FALHA cargas infinitas: " + e);
+		} finally {
+			hero.belongings.misc = oldMisc;
+			if (added) rune.detachAll(hero.belongings.backpack);
+			Cheats.set(2, old);
+			if (hero.pos != home) { hero.pos = home; hero.sprite.place(home); }
+		}
 	}
 
 	/** bugigangas: cada uma na mochila, efeitos consultados e janela do catalisador aberta */
@@ -1284,7 +1379,18 @@ public class AutoTest {
 			Fx.bossAura(hero);
 			new Ambient().update();
 			log((ok ? "OK" : "FALHA") + " efeitos varinhas=" + made);
-			log((com.qsr.customspd.items.wands.WandOfFrost.selfTest(hero) ? "OK" : "FALHA") + " varinha de gelo congela");
+			//o teste do gelo precisa de uma casa livre em linha reta ao lado do herói: tira inimigos encostados
+			int cleared = 0;
+			for (int n : com.watabou.utils.PathFinder.NEIGHBOURS4) {
+				com.qsr.customspd.actors.Char near = com.qsr.customspd.actors.Actor.findChar(hero.pos + n);
+				if (near instanceof Mob && near.alignment == com.qsr.customspd.actors.Char.Alignment.ENEMY) {
+					((Mob) near).destroy();
+					if (near.sprite != null) near.sprite.killAndErase();
+					cleared++;
+				}
+			}
+			log((com.qsr.customspd.items.wands.WandOfFrost.selfTest(hero) ? "OK" : "FALHA") + " varinha de gelo congela"
+					+ (cleared > 0 ? " (tirou " + cleared + " inimigos do lado)" : ""));
 			log((gas(hero) ? "OK" : "FALHA") + " gas explode");
 		} catch (Throwable e) {
 			log("FALHA efeitos: " + e);
@@ -1301,10 +1407,11 @@ public class AutoTest {
 			rat.pos = cell;
 			rat.HP = rat.HT = 500;
 			com.qsr.customspd.scenes.GameScene.add(rat);
+			int start = rat.HP; //a vida cresce com o andar (Scaling)
 			com.qsr.customspd.scenes.GameScene.add(com.qsr.customspd.actors.blobs.Blob.seed(cell, 20, com.qsr.customspd.actors.blobs.ToxicGas.class));
 			com.qsr.customspd.scenes.GameScene.add(com.qsr.customspd.actors.blobs.Blob.seed(cell, 2, com.qsr.customspd.actors.blobs.Fire.class));
 			GasBlast.check();
-			boolean ok = com.qsr.customspd.actors.blobs.Blob.volumeAt(cell, com.qsr.customspd.actors.blobs.ToxicGas.class) == 0 && rat.HP < 500;
+			boolean ok = com.qsr.customspd.actors.blobs.Blob.volumeAt(cell, com.qsr.customspd.actors.blobs.ToxicGas.class) == 0 && rat.HP < start;
 			com.qsr.customspd.actors.blobs.Blob fire = Dungeon.level.blobs.get(com.qsr.customspd.actors.blobs.Fire.class);
 			if (!ok) log("gas: sobrou=" + com.qsr.customspd.actors.blobs.Blob.volumeAt(cell, com.qsr.customspd.actors.blobs.ToxicGas.class)
 					+ " fogo=" + fire.cur[cell] + " hp=" + rat.HP);

@@ -112,6 +112,23 @@ public class Ending {
 		if (Dungeon.hero == null || dmg <= 0) return dmg;
 		if (src == Dungeon.hero && target.alignment == Char.Alignment.ENEMY) {
 			dmg = Math.round(dmg * (1f + 0.05f * legend(Dungeon.hero, com.qsr.customspd.actors.hero.Talent.LG_FORCE)));
+			//faixa Mítica: golpe crítico (dano dobrado) e sede de sangue (cura parte do dano)
+			int crit = legend(Dungeon.hero, com.qsr.customspd.actors.hero.Talent.MT_CRIT);
+			if (crit > 0 && Random.Float() < 0.05f * crit) {
+				dmg *= 2;
+				if (target.sprite != null) target.sprite.showStatus(com.qsr.customspd.sprites.CharSprite.WARNING, "crítico!");
+			}
+			int thirst = legend(Dungeon.hero, com.qsr.customspd.actors.hero.Talent.MT_THIRST);
+			int heal = Math.round(Math.min(dmg, target.HP) * 0.02f * thirst);
+			if (heal > 0 && Dungeon.hero.HP < Dungeon.hero.HT) {
+				Dungeon.hero.HP = Math.min(Dungeon.hero.HT, Dungeon.hero.HP + heal);
+				if (Dungeon.hero.sprite != null) Dungeon.hero.sprite.showStatus(com.qsr.customspd.sprites.CharSprite.POSITIVE, Integer.toString(heal));
+			}
+		}
+		//faixa Mítica: pele de pedra (menos dano dos inimigos)
+		if (target == Dungeon.hero && src instanceof Mob) {
+			int skin = legend(Dungeon.hero, com.qsr.customspd.actors.hero.Talent.MT_SKIN);
+			if (skin > 0) dmg = Math.max(1, Math.round(dmg * (1f - 0.04f * skin)));
 		}
 		State s = Dungeon.hero.buff(State.class);
 		if (s == null || s.timeline <= 1) return dmg;

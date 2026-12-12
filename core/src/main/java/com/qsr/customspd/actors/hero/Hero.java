@@ -400,7 +400,7 @@ public class Hero extends Char {
 		return lvl < (Talent.tierLevelThresholds[tier] - 1)
 			|| (tier == 3 && subClass == HeroSubClass.NONE)
 			|| (tier >= 4 && armorAbility == null)
-			|| (tier == 5 && subClass == HeroSubClass.NONE);
+			|| (tier >= 5 && subClass == HeroSubClass.NONE);
 	}
 
 	public int talentPointsAvailable(int tier){
@@ -684,6 +684,7 @@ public class Hero extends Char {
 		float speed = super.speed();
 
 		speed *= RingOfHaste.speedMultiplier(this);
+		speed *= 1f + 0.05f * pointsInTalent(Talent.MT_SWIFT); //faixa Mítica
 		
 		if (belongings.armor() != null) {
 			speed = belongings.armor().speedFactor(this, speed);
@@ -799,21 +800,8 @@ public class Hero extends Char {
 
 	@Override
 	public boolean act() {
-		if (com.qsr.customspd.james.Cheats.charges()) {
-			for (com.qsr.customspd.items.artifacts.Artifact a : belongings.getAllItems(com.qsr.customspd.items.artifacts.Artifact.class)) {
-				a.cheatRefill();
-			}
-			//poderes da armadura de classe
-			if (belongings.armor() instanceof com.qsr.customspd.items.armor.ClassArmor) {
-				((com.qsr.customspd.items.armor.ClassArmor) belongings.armor()).charge = 100;
-			}
-			//habilidades de arma do Duelista
-			com.qsr.customspd.items.weapon.melee.MeleeWeapon.Charger wch = buff(com.qsr.customspd.items.weapon.melee.MeleeWeapon.Charger.class);
-			if (wch != null) {
-				wch.charges = wch.chargeCap();
-				wch.secondCharges = wch.secondChargeCap();
-			}
-		}
+		//modo James: cargas infinitas enchem tudo que tem carga (ver Cheats.refill)
+		com.qsr.customspd.james.Cheats.refill(this);
 		
 		//calls to dungeon.observe will also update hero's local FOV.
 		fieldOfView = Dungeon.level.heroFOV;

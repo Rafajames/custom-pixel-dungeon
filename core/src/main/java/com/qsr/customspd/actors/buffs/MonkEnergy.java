@@ -207,7 +207,7 @@ public class MonkEnergy extends Buff implements ActionIndicator.Action {
 	}
 
 	public void abilityUsed( MonkAbility abil ){
-		energy -= abil.energyCost();
+		if (!com.qsr.customspd.james.Cheats.charges()) energy -= abil.energyCost();
 		cooldown = abil.cooldown();
 
 		if (target instanceof Hero && ((Hero) target).hasTalent(Talent.COMBINED_ENERGY)

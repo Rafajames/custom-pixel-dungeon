@@ -140,6 +140,8 @@ public abstract class Mob extends Char {
 			HT = Math.round(HT * AscensionChallenge.statModifier(this));
 			HP = Math.round(HT * percent);
 			firstAdded = false;
+			//inimigos crescem andar a andar (e nos modos Difícil e Pesadelo)
+			com.qsr.customspd.james.Scaling.onSpawn(this);
 		}
 	}
 

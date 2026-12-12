@@ -57,6 +57,11 @@ public abstract class PlatformSupport {
 		openURI( url );
 	}
 
+	//build = build number of the APK at url; lets the platform reuse a file it already downloaded
+	public void downloadUpdate( String url, int build ){
+		downloadUpdate( url );
+	}
+
 	//0-100 while downloading, 101 when done, -1 on failure
 	public int updateProgress(){
 		return 101;

@@ -404,13 +404,8 @@ public abstract class Char extends Actor {
 
 			dmg *= AscensionChallenge.statModifier(this);
 
-			boolean challenged = enemy == Dungeon.hero && alignment == Alignment.ENEMY
-					&& com.qsr.customspd.james.Cheats.challenge();
-			if (challenged) dmg *= com.qsr.customspd.james.Cheats.challengeFactor();
-
-			if (enemy == Dungeon.hero && alignment == Alignment.ENEMY) {
-				dmg *= 1f + 0.25f * Dungeon.regionProgress();
-			}
+			//inimigos batem mais forte andar a andar e nos modos Difícil e Pesadelo
+			dmg *= com.qsr.customspd.james.Scaling.damage(this);
 
 			//flat damage bonus is applied after positive multipliers, but before negative ones
 			dmg += dmgBonus;
@@ -446,8 +441,10 @@ public abstract class Char extends Actor {
 			
 			int effectiveDamage = enemy.defenseProc( this, Math.round(dmg) );
 			effectiveDamage = Math.max( effectiveDamage - dr, 0 );
-			//no Modo Desafio a armadura nunca zera o golpe
-			if (challenged) effectiveDamage = Math.max( effectiveDamage, 1 + Dungeon.depth / 3 );
+			//a armadura nunca zera o golpe de um inimigo: 1 no normal; no Difícil e no Pesadelo, mais com a profundidade
+			if (enemy == Dungeon.hero && alignment == Alignment.ENEMY && dmg > 0) {
+				effectiveDamage = Math.max( effectiveDamage, com.qsr.customspd.james.Cheats.challenge() ? 1 + Dungeon.depth / 3 : 1 );
+			}
 
 			if (enemy.buff(Viscosity.ViscosityTracker.class) != null){
 				effectiveDamage = enemy.buff(Viscosity.ViscosityTracker.class).deferDamage(effectiveDamage);
@@ -598,6 +595,7 @@ public abstract class Char extends Actor {
 			acuRoll *= buff.evasionAndAccuracyFactor();
 		}
 		acuRoll *= AscensionChallenge.statModifier(attacker);
+		acuRoll *= com.qsr.customspd.james.Scaling.skill(attacker);
 		if (Dungeon.hero.heroClass != HeroClass.CLERIC
 				&& Dungeon.hero.hasTalent(Talent.BLESS)
 				&& attacker.alignment == Alignment.ALLY){
@@ -613,6 +611,7 @@ public abstract class Char extends Actor {
 			defRoll *= buff.evasionAndAccuracyFactor();
 		}
 		defRoll *= AscensionChallenge.statModifier(defender);
+		defRoll *= com.qsr.customspd.james.Scaling.skill(defender);
 		if (Dungeon.hero.heroClass != HeroClass.CLERIC
 				&& Dungeon.hero.hasTalent(Talent.BLESS)
 				&& defender.alignment == Alignment.ALLY){

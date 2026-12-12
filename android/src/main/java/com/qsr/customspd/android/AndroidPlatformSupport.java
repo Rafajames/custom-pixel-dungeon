@@ -74,6 +74,11 @@ public class AndroidPlatformSupport extends PlatformSupport {
 
 	@Override
 	public void downloadUpdate( final String url ){
+		downloadUpdate( url, 0 );
+	}
+
+	@Override
+	public void downloadUpdate( final String url, final int build ){
 		progress = 0;
 		new Thread(){
 			@Override
@@ -82,9 +87,19 @@ public class AndroidPlatformSupport extends PlatformSupport {
 					final android.app.Activity a = AndroidLauncher.instance;
 					final DownloadManager dm = (DownloadManager) a.getSystemService(Context.DOWNLOAD_SERVICE);
 					File old = new File(a.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS), "james-update.apk");
+					//already downloaded this build earlier (player closed the installer): just open it again
+					if (build > 0 && old.exists() && archiveBuild(a, old) >= build) {
+						try {
+							openInstaller(a, old);
+							progress = 101;
+							return;
+						} catch (Exception e) {
+							//could not reuse it: download again below
+						}
+					}
 					if (old.exists()) old.delete();
 					DownloadManager.Request r = new DownloadManager.Request(Uri.parse(url));
-					r.setTitle("Pixel Dungeon do James");
+					r.setTitle("Abyss Pixel Dungeon");
 					r.setMimeType("application/vnd.android.package-archive");
 					r.setDestinationInExternalFilesDir(a, Environment.DIRECTORY_DOWNLOADS, "james-update.apk");
 					if (Build.VERSION.SDK_INT >= 11) {
@@ -121,6 +136,43 @@ public class AndroidPlatformSupport extends PlatformSupport {
 				}
 			}
 		}.start();
+	}
+
+	private static int archiveBuild( android.app.Activity a, File apk ){
+		try {
+			android.content.pm.PackageInfo info = a.getPackageManager()
+					.getPackageArchiveInfo(apk.getAbsolutePath(), PackageManager.GET_META_DATA);
+			if (info == null || info.applicationInfo == null || info.applicationInfo.metaData == null) return 0;
+			return info.applicationInfo.metaData.getInt("james_build", 0);
+		} catch (Exception e) {
+			return 0;
+		}
+	}
+
+	private static void openInstaller( android.app.Activity a, File apk ){
+		Intent i = new Intent(Intent.ACTION_VIEW);
+		Uri uri;
+		if (Build.VERSION.SDK_INT >= 24) {
+			//file:// uris are blocked from 24 on; DownloadManager knows the file and hands out a content:// uri
+			DownloadManager dm = (DownloadManager) a.getSystemService(Context.DOWNLOAD_SERVICE);
+			uri = null;
+			Cursor c = dm.query(new DownloadManager.Query().setFilterByStatus(DownloadManager.STATUS_SUCCESSFUL));
+			if (c != null) {
+				while (uri == null && c.moveToNext()) {
+					String local = c.getString(c.getColumnIndex(DownloadManager.COLUMN_LOCAL_URI));
+					if (local != null && local.endsWith("/james-update.apk")) {
+						uri = dm.getUriForDownloadedFile(c.getLong(c.getColumnIndex(DownloadManager.COLUMN_ID)));
+					}
+				}
+				c.close();
+			}
+			if (uri == null) throw new RuntimeException("update apk not known to DownloadManager");
+		} else {
+			uri = Uri.fromFile(apk);
+		}
+		i.setDataAndType(uri, "application/vnd.android.package-archive");
+		i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_GRANT_READ_URI_PERMISSION);
+		a.startActivity(i);
 	}
 
 	public void updateDisplaySize(){

@@ -9,13 +9,15 @@ public class Cheats {
 			"james_god", "james_hunger", "james_charges", "james_start",
 			"james_xp", "james_onehit", "james_reveal", "james_impact",
 			"james_return", "james_loot",
-			"james_fullkit", "james_row2", "james_challenge"};
+			"james_fullkit", "james_row2", "james_challenge", "james_nightmare"};
 	public static final String[] LABELS = {
 			"Vida infinita", "Sem fome", "Cargas infinitas", "Kit inicial",
 			"XP x3", "Matar com 1 golpe", "Mapa revelado", "Efeitos de impacto",
 			"Flechas voltam", "Pegar ao passar",
-			"Kit completo", "2ª fileira", "Modo Desafio"};
-	private static final boolean[] DEFAULTS = {false, true, true, true, false, false, false, true, true, true, false, true, false};
+			"Kit completo", "2ª fileira", "Modo Difícil", "Modo Pesadelo"};
+	//tudo que facilita vem desligado (quem recebe o jogo joga o normal); só os efeitos de impacto e a 2ª fileira de atalhos vêm ligados
+	private static final boolean[] DEFAULTS = {false, false, false, false, false, false, false, true, false, false, false, true, false, false};
+	public static final int HARD = 12, NIGHTMARE = 13;
 
 	public static boolean get(int i){
 		return GameSettings.getBoolean(KEYS[i], DEFAULTS[i]);
@@ -37,11 +39,59 @@ public class Cheats {
 	public static boolean loot()    { return get(9); }
 	public static boolean fullKit() { return get(10); }
 	public static boolean row2()    { return get(11); }
-	public static boolean challenge(){ return get(12); }
+	/** Difícil ou Pesadelo: campeões, prêmios de campeão, mais inimigos */
+	public static boolean challenge(){ return get(HARD) || get(NIGHTMARE); }
+	public static boolean nightmare(){ return get(NIGHTMARE); }
 
-	/** quanto os inimigos ficam mais fortes no Modo Desafio; cresce com o nível do herói */
+	/**
+	 * Cargas infinitas: chamado a cada turno do herói. Enche tudo que gasta carga:
+	 * artefatos, varinhas (inclusive a do cajado do Mago), Runa de Teleporte,
+	 * armadura de classe, habilidades de arma e energia do Monge.
+	 * Item novo com carga própria: acrescente aqui.
+	 */
+	public static void refill(com.qsr.customspd.actors.hero.Hero hero){
+		if (!charges() || hero == null || hero.belongings == null) return;
+		boolean changed = false;
+		for (com.qsr.customspd.items.artifacts.Artifact a : hero.belongings.getAllItems(com.qsr.customspd.items.artifacts.Artifact.class)) {
+			a.cheatRefill();
+		}
+		for (com.qsr.customspd.items.wands.Wand w : hero.belongings.getAllItems(com.qsr.customspd.items.wands.Wand.class)) {
+			changed |= fillWand(w);
+		}
+		for (com.qsr.customspd.items.weapon.melee.MagesStaff st : hero.belongings.getAllItems(com.qsr.customspd.items.weapon.melee.MagesStaff.class)) {
+			changed |= fillWand(st.heldWand());
+		}
+		for (TeleportRune r : hero.belongings.getAllItems(TeleportRune.class)) {
+			changed |= r.cheatRefill();
+		}
+		//poderes da armadura de classe
+		if (hero.belongings.armor() instanceof com.qsr.customspd.items.armor.ClassArmor) {
+			com.qsr.customspd.items.armor.ClassArmor ca = (com.qsr.customspd.items.armor.ClassArmor) hero.belongings.armor();
+			if (ca.charge < 100) { ca.charge = 100; changed = true; }
+		}
+		//habilidades de arma do Duelista
+		com.qsr.customspd.items.weapon.melee.MeleeWeapon.Charger wch = hero.buff(com.qsr.customspd.items.weapon.melee.MeleeWeapon.Charger.class);
+		if (wch != null) {
+			wch.charges = wch.chargeCap();
+			wch.secondCharges = wch.secondChargeCap();
+		}
+		//energia do Monge
+		com.qsr.customspd.actors.buffs.MonkEnergy monk = hero.buff(com.qsr.customspd.actors.buffs.MonkEnergy.class);
+		if (monk != null && monk.energy < monk.energyCap()) {
+			monk.energy = monk.energyCap();
+			com.qsr.customspd.ui.BuffIndicator.refreshHero();
+		}
+		if (changed) com.qsr.customspd.items.Item.updateQuickslot();
+	}
+
+	private static boolean fillWand(com.qsr.customspd.items.wands.Wand w){
+		if (w == null || w.curCharges >= w.maxCharges) return false;
+		w.curCharges = w.maxCharges;
+		return true;
+	}
+
+	/** vida e dano extra dos inimigos: Difícil +30%, Pesadelo +60% (fixo, não cresce com o nível do herói) */
 	public static float challengeFactor(){
-		int lvl = com.qsr.customspd.Dungeon.hero == null ? 1 : com.qsr.customspd.Dungeon.hero.lvl;
-		return 1.25f + 0.05f * lvl;
+		return nightmare() ? 1.6f : get(HARD) ? 1.3f : 1f;
 	}
 }
