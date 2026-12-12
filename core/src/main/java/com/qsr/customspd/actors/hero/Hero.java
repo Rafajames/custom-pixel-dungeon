@@ -1850,6 +1850,7 @@ public class Hero extends Char {
 				updateHT( true );
 				attackSkill++;
 				defenseSkill++;
+				com.qsr.customspd.james.AldricBlade.onLevelUp(this);
 
 			} else {
 				Buff.prolong(this, Bless.class, Bless.DURATION);

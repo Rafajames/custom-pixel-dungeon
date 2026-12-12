@@ -464,11 +464,7 @@ public class Elements {
 			Buff.prolong(ch, Slow.class, 2f);
 		}
 
-		@Override
-		public void use(BlobEmitter e) {
-			super.use(e);
-			e.pour(Speck.factory(Speck.ROCK), 0.5f);
-		}
+		//sem efeito contínuo (James, 12/12): o que cai na lama são só os pedaços da pedra do ataque
 
 		@Override
 		public String tileDesc() {

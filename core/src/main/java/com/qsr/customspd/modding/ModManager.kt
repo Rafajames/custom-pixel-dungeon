@@ -43,7 +43,8 @@ object ModManager {
     private val MOD_ICON_PATH = "$SUMMARY_PATH${SLASH}%s.png"
     private val MOD_PREVIEW_PATH = "$SUMMARY_PATH${SLASH}%s %d.png"
 
-    private const val MARKETPLACE = "https://raw.githubusercontent.com/Rafajames/custom-pixel-dungeon/apk/store"
+    //a loja de mods fica na pasta store do main (o branch apk foi arquivado em 11/12)
+    private const val MARKETPLACE = "https://raw.githubusercontent.com/Rafajames/custom-pixel-dungeon/main/store"
 
     private val _marketplaceMods: MutableStateFlow<List<MarketplaceMod>> = MutableStateFlow(emptyList())
     val marketplaceMods: StateFlow<List<MarketplaceMod>> = _marketplaceMods

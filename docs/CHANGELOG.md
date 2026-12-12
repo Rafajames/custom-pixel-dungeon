@@ -1,5 +1,28 @@
 # Changelog
 
+## Lâmina de Aldric
+
+- **Espada nova do chefe final**: Aldric agora luta com a Lâmina de Aldric (aço escuro com sulco roxo, guarda dourada
+  em asas e gemas roxas), golpeando com uma mão só. A espada aparece inteira em todas as posições do golpe.
+- **Drop**: quando Aldric morre ela cai no chão (+3, a arma mais forte do jogo: 6–32 no +0, força 16).
+- **Volta no tempo**: a Lâmina vai junto, recomeça no +0 e sobe +1 a cada nível do herói, até o nível que tinha
+  antes mais 3. Pergaminhos de Melhoria continuam valendo por cima.
+
+## Aldeia sempre é o começo
+
+- **Mods**: com mods como Exotic Dungeon, Little Dragons! ou More Mobs ativos, o jogo pulava a aldeia e começava
+  no andar 1. Agora a aldeia é sempre o começo, com ou sem mod.
+
+## Varinha de terra sem pedras caindo sem parar
+
+- Quando o tiro da varinha de terra caía perto de água, a poça de lama ficava soltando pedras do teto por 8 turnos,
+  parecendo que o ataque não terminava. Agora não cai mais nada na lama: só os pedaços da própria pedra do ataque (a lama continua deixando lento).
+
+## Loja de mods voltou
+
+- **Mods**: a lista de mods para baixar voltou a aparecer. Ela ainda buscava os mods num lugar antigo do projeto que
+  foi desativado; agora busca no lugar certo.
+
 ## Uma tarefa antes de cada resgate
 
 - **Uma tarefa antes de cada resgate**: Eila está presa numa teia vigiada por 3 aranhas; a cela de Cadoc tem porta

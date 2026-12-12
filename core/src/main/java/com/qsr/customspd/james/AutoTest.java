@@ -1199,6 +1199,15 @@ public class AutoTest {
 				for (Mob m : Dungeon.level.mobs) if (m instanceof Story.Barrier) left++;
 				for (Gizmo w : Game.scene().snapshot()) if (w instanceof Window) ((Window) w).hide();
 				log((left == 0 && Ending.state(Dungeon.hero).defeated ? "OK" : "FALHA") + " santuario barreira caiu restantes=" + left);
+				boolean dropped = false;
+				for (com.qsr.customspd.items.Heap h : Dungeon.level.heaps.valueList())
+					for (Item i : h.items) if (i instanceof AldricBlade) dropped = true;
+				AldricBlade b = new AldricBlade();
+				b.target = 7;
+				com.watabou.utils.Bundle bb = new com.watabou.utils.Bundle();
+				bb.put("b", b);
+				boolean kept = ((AldricBlade) bb.get("b")).target == 7 && b.max() > new com.qsr.customspd.items.weapon.melee.Greatsword().max();
+				log((dropped && kept ? "OK" : "FALHA") + " lamina de aldric caiu=" + dropped + " salva=" + kept);
 				Ending.state(Dungeon.hero).defeated = false;
 			}
 			//resgates: as cinco pessoas e os moradores salvos (figuras e salvar/carregar)
@@ -1269,6 +1278,13 @@ public class AutoTest {
 					(kotlinx.serialization.json.JsonObject) kotlinx.serialization.json.Json.Default.parseToJsonElement(mod)).toString();
 			boolean ok = out.startsWith("{\"start\":\"Town\"") && out.contains("\"exits\":[\"a\"]") && out.contains("\"entrances\":[\"Town\"]");
 			log((ok ? "OK" : "FALHA") + " aldeia com mod de mapa");
+			//mod com "merge": true (Exotic Dungeon, More Mobs...) traz "start": "1" e herda a aldeia
+			String merged = base.replaceFirst("\"start\"\\s*:\\s*\"Town\"", "\"start\":\"1\"");
+			String out2 = com.qsr.customspd.modding.JsonConfigRetriever.INSTANCE.withTown(
+					(kotlinx.serialization.json.JsonObject) kotlinx.serialization.json.Json.Default.parseToJsonElement(base),
+					(kotlinx.serialization.json.JsonObject) kotlinx.serialization.json.Json.Default.parseToJsonElement(merged)).toString();
+			boolean ok2 = !merged.equals(base) && out2.startsWith("{\"start\":\"Town\"");
+			log((ok2 ? "OK" : "FALHA") + " aldeia com mod que mescla o mapa");
 		} catch (Throwable e) {
 			log("FALHA aldeia: " + e);
 		}
