@@ -39,6 +39,53 @@ public class Cheats {
 	public static boolean row2()    { return get(11); }
 	public static boolean challenge(){ return get(12); }
 
+	/**
+	 * Cargas infinitas: chamado a cada turno do herói. Enche tudo que gasta carga:
+	 * artefatos, varinhas (inclusive a do cajado do Mago), Runa de Teleporte,
+	 * armadura de classe, habilidades de arma e energia do Monge.
+	 * Item novo com carga própria: acrescente aqui.
+	 */
+	public static void refill(com.qsr.customspd.actors.hero.Hero hero){
+		if (!charges() || hero == null || hero.belongings == null) return;
+		boolean changed = false;
+		for (com.qsr.customspd.items.artifacts.Artifact a : hero.belongings.getAllItems(com.qsr.customspd.items.artifacts.Artifact.class)) {
+			a.cheatRefill();
+		}
+		for (com.qsr.customspd.items.wands.Wand w : hero.belongings.getAllItems(com.qsr.customspd.items.wands.Wand.class)) {
+			changed |= fillWand(w);
+		}
+		for (com.qsr.customspd.items.weapon.melee.MagesStaff st : hero.belongings.getAllItems(com.qsr.customspd.items.weapon.melee.MagesStaff.class)) {
+			changed |= fillWand(st.heldWand());
+		}
+		for (TeleportRune r : hero.belongings.getAllItems(TeleportRune.class)) {
+			changed |= r.cheatRefill();
+		}
+		//poderes da armadura de classe
+		if (hero.belongings.armor() instanceof com.qsr.customspd.items.armor.ClassArmor) {
+			com.qsr.customspd.items.armor.ClassArmor ca = (com.qsr.customspd.items.armor.ClassArmor) hero.belongings.armor();
+			if (ca.charge < 100) { ca.charge = 100; changed = true; }
+		}
+		//habilidades de arma do Duelista
+		com.qsr.customspd.items.weapon.melee.MeleeWeapon.Charger wch = hero.buff(com.qsr.customspd.items.weapon.melee.MeleeWeapon.Charger.class);
+		if (wch != null) {
+			wch.charges = wch.chargeCap();
+			wch.secondCharges = wch.secondChargeCap();
+		}
+		//energia do Monge
+		com.qsr.customspd.actors.buffs.MonkEnergy monk = hero.buff(com.qsr.customspd.actors.buffs.MonkEnergy.class);
+		if (monk != null && monk.energy < monk.energyCap()) {
+			monk.energy = monk.energyCap();
+			com.qsr.customspd.ui.BuffIndicator.refreshHero();
+		}
+		if (changed) com.qsr.customspd.items.Item.updateQuickslot();
+	}
+
+	private static boolean fillWand(com.qsr.customspd.items.wands.Wand w){
+		if (w == null || w.curCharges >= w.maxCharges) return false;
+		w.curCharges = w.maxCharges;
+		return true;
+	}
+
 	/** quanto os inimigos ficam mais fortes no Modo Desafio; cresce com o nível do herói */
 	public static float challengeFactor(){
 		int lvl = com.qsr.customspd.Dungeon.hero == null ? 1 : com.qsr.customspd.Dungeon.hero.lvl;
