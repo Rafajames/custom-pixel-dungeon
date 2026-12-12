@@ -441,8 +441,10 @@ public abstract class Char extends Actor {
 			
 			int effectiveDamage = enemy.defenseProc( this, Math.round(dmg) );
 			effectiveDamage = Math.max( effectiveDamage - dr, 0 );
-			//no Modo Desafio a armadura nunca zera o golpe
-			if (challenged) effectiveDamage = Math.max( effectiveDamage, 1 + Dungeon.depth / 3 );
+			//a armadura nunca zera o golpe de um inimigo: 1 no normal; no Difícil e no Pesadelo, mais com a profundidade
+			if (enemy == Dungeon.hero && alignment == Alignment.ENEMY && dmg > 0) {
+				effectiveDamage = Math.max( effectiveDamage, com.qsr.customspd.james.Cheats.challenge() ? 1 + Dungeon.depth / 3 : 1 );
+			}
 
 			if (enemy.buff(Viscosity.ViscosityTracker.class) != null){
 				effectiveDamage = enemy.buff(Viscosity.ViscosityTracker.class).deferDamage(effectiveDamage);
