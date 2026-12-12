@@ -26,10 +26,14 @@ public class Balance {
 		String dir = System.getenv("JAMES_AUTOTEST");
 		if (dir == null) return;
 		StringBuilder md = new StringBuilder("# Tabela de equilíbrio\n\nTudo comparado no +" + LVL
-				+ ". ★ = item próprio do jogo. ⚠ = foge 30% ou mais da mediana do grupo.\n");
+				+ ". ★ = item próprio do jogo. ⚠ = item próprio que foge 30% ou mais da mediana do grupo (só esses contam)."
+				+ " · = item do Shattered fora da mediana: é o desenho original (escudos bloqueiam, a foice erra mais,"
+				+ " o raio se divide, o fogo é por carga), fica só como referência.\n"
+				+ "Corpo a corpo: dano por turno já multiplicado pela precisão. Arremesso: comparado dentro do mesmo tier.\n");
 
 		HashMap<Integer, ArrayList<Row>> melee = new HashMap<>();
-		ArrayList<Row> missiles = new ArrayList<>(), wands = new ArrayList<>();
+		HashMap<Integer, ArrayList<Row>> missiles = new HashMap<>();
+		ArrayList<Row> wands = new ArrayList<>();
 		HashMap<Integer, ArrayList<Row>> armor = new HashMap<>();
 		int warn = 0;
 		for (Class<?> c : classes) {
@@ -38,13 +42,14 @@ public class Balance {
 			try {
 				if (item instanceof MeleeWeapon) {
 					MeleeWeapon m = (MeleeWeapon) item;
-					float avg = (m.min(LVL) + m.max(LVL)) / 2f / m.DLY;
+					float avg = (m.min(LVL) + m.max(LVL)) / 2f / m.DLY * m.ACC;
 					Row r = new Row(item, avg, m.min(LVL) + "–" + m.max(LVL), m.STRReq(LVL),
 							String.format(Locale.US, "%.1f", 1 / m.DLY) + " | " + String.format(Locale.US, "%.2f", m.ACC) + " | " + m.RCH);
 					add(melee, m.tier, r);
 				} else if (item instanceof MissileWeapon) {
 					MissileWeapon m = (MissileWeapon) item;
-					missiles.add(new Row(item, (m.min(LVL) + m.max(LVL)) / 2f, m.min(LVL) + "–" + m.max(LVL), m.STRReq(LVL), "tier " + m.tier));
+					if (m.tier < 1) continue; //classe base, não é um item de verdade
+					add(missiles, m.tier, new Row(item, (m.min(LVL) + m.max(LVL)) / 2f, m.min(LVL) + "–" + m.max(LVL), m.STRReq(LVL), "tier " + m.tier));
 				} else if (item instanceof DamageWand) {
 					DamageWand d = (DamageWand) item;
 					wands.add(new Row(item, (d.min(LVL) + d.max(LVL)) / 2f, d.min(LVL) + "–" + d.max(LVL), 0, ""));
@@ -60,7 +65,7 @@ public class Balance {
 		md.append("\n## Armas corpo a corpo (dano por turno = média ÷ tempo do golpe)\n");
 		for (int t : sorted(melee)) warn += table(md, "Tier " + t, melee.get(t), "Dano +" + LVL + " | Força | Golpes/turno | Precisão | Alcance", "Dano/turno");
 		md.append("\n## Armas de arremesso\n");
-		warn += table(md, "Todas", missiles, "Dano +" + LVL + " | Força | Tier", "Dano médio");
+		for (int t : sorted(missiles)) warn += table(md, "Tier " + t, missiles.get(t), "Dano +" + LVL + " | Força | Tier", "Dano médio");
 		md.append("\n## Varinhas e cajados que causam dano\n");
 		warn += table(md, "Todos", wands, "Dano +" + LVL + " | – | –", "Dano médio");
 		md.append("\n## Armaduras\n");
@@ -104,8 +109,8 @@ public class Balance {
 		md.append("\n");
 		for (Row r : rows) {
 			boolean off = median > 0 && Math.abs(r.score - median) / median >= 0.3f;
-			if (off) warn++;
-			md.append("| ").append(r.mine ? "★ " : "").append(r.name).append(" | ").append(off ? "⚠ " : "").append(fmt(r.score))
+			if (off && r.mine) warn++;
+			md.append("| ").append(r.mine ? "★ " : "").append(r.name).append(" | ").append(off ? (r.mine ? "⚠ " : "· ") : "").append(fmt(r.score))
 					.append(" | ").append(r.main).append(" | ").append(r.str == 0 ? "–" : r.str).append(" | ").append(r.extra.isEmpty() ? "–" : r.extra).append(" |\n");
 		}
 		return warn;

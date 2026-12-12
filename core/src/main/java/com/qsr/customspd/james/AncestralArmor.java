@@ -11,7 +11,7 @@ import com.qsr.customspd.items.armor.Armor;
 import com.qsr.customspd.sprites.ItemSprite;
 import com.watabou.utils.Random;
 
-/** Armadura dourada: força 18, bloqueia 20 a 40 e queima os inimigos ao redor. */
+/** Armadura dourada: força 18, bloqueia 4 a 17 (+1 a +4 por nível) e queima os inimigos ao redor. */
 public class AncestralArmor extends Armor {
 
 	{
@@ -27,12 +27,13 @@ public class AncestralArmor extends Armor {
 
 	@Override
 	public int DRMax(int lvl) {
-		return 40 + 4 * lvl;
+		//equilíbrio (12/12): era 20–40, quase o triplo da Armadura de Placas; agora um pouco acima dela (+ a aura de fogo)
+		return 17 + 4 * lvl;
 	}
 
 	@Override
 	public int DRMin(int lvl) {
-		return 20 + 2 * lvl;
+		return 4 + lvl;
 	}
 
 	@Override

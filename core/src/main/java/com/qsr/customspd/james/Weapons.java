@@ -29,8 +29,9 @@ public class Weapons {
 		@Override public String desc() { return text(); }
 		@Override public ItemSprite.Glowing glowing() { return new ItemSprite.Glowing(color()); }
 		@Override public int STRReq(int lvl) { return 10; }
-		@Override public int min(int lvl) { return 4 + lvl; }
-		@Override public int max(int lvl) { return 16 + 4*lvl; }
+		//equilíbrio (12/12): era 4–16 (+4 por nível), forte como uma arma tier 3; agora fica no topo do tier 2
+		@Override public int min(int lvl) { return 2 + lvl; }
+		@Override public int max(int lvl) { return 15 + 3*lvl; }
 
 		//essas armas não têm a habilidade especial da classe Duelista
 		@Override

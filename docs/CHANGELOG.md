@@ -1,5 +1,16 @@
 # Changelog
 
+## Equilíbrio dos itens fora da curva
+
+- **Katana de Gelo, Martelo Sísmico, Lâmina Trovejante e Foice Vampírica**: dano no +3 de 7–28 para 5–24. Batiam
+  como arma tier 3 pedindo só força 10; agora ficam no topo do tier 2 e mantêm os efeitos.
+- **Flechas do Arqueiro** (explosiva, teleguiada, perfurante e tripla): dano no +3 de 7–21 para 6–15, com o efeito de
+  cada uma por cima.
+- **Armadura Ancestral**: defesa no +3 de 26–52 para 7–29, um pouco acima da Armadura de Placas, mais a aura de fogo.
+- **Tabela de equilíbrio**: os itens do Shattered (escudos, foice, mangual, varinhas de raio, gelo e fogo) não contam
+  mais como erro, porque são o desenho original. O arremesso é comparado dentro do mesmo tier e a precisão entra na
+  conta do corpo a corpo.
+
 ## História e chefe final: Aldric, o Cavaleiro Caído
 
 - **História**: Sir Aldric, o guarda da vila, desceu atrás do Amuleto de Yendor e nunca voltou. A Sacerdotisa
