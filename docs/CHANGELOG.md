@@ -1,5 +1,16 @@
 # Changelog
 
+## Poderes viram talentos
+
+- **Sem livro de poderes**: Lutador, Arqueiro Arcano, Espectral, Invocador, Elemental e Necromante não começam mais
+  com o livro. Cada poder virou um talento, o primeiro de cada faixa, e se libera gastando um ponto como qualquer outro
+  talento. Ao liberar, o poder vai para a barra. A energia continua voltando a cada golpe acertado.
+- **4 talentos por faixa** nesses personagens, com ícones novos para os poderes.
+- **Kit inicial padrão**: cada personagem começa só com o equipamento da classe. Ninguém começa com a runa de teleporte.
+- **Mestre Teobaldo, o Runista**: irmão do Fabricante de Varinhas, mora na aldeia. Passou vinte invernos tentando gravar
+  uma runa que levasse ao fundo da masmorra, mas ela só traz de volta para a praça. Traga 2 pedras rúnicas quaisquer
+  e ele entrega a runa de teleporte, que acha que não presta.
+
 ## Lâmina de Aldric
 
 - **Espada nova do chefe final**: Aldric agora luta com a Lâmina de Aldric (aço escuro com sulco roxo, guarda dourada
