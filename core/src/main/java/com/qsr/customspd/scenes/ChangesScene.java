@@ -148,6 +148,7 @@ public class ChangesScene extends PixelScene {
 
 		switch (changesSelected){
 			case 0: default:
+				com.qsr.customspd.james.AbyssChanges.addAllChanges(changeInfos);
 				v2_X_Changes.addAllChanges(changeInfos);
 				break;
 			case 1:

@@ -1,0 +1,190 @@
+# Changelog
+
+## Abyss Pixel Dungeon
+
+- **Nome novo**: o jogo agora se chama **Abyss Pixel Dungeon** (nome do app no celular). A atualização continua
+  pelo mesmo link, sem reinstalar.
+- **Logo novo** na tela de título: letras de pedra roxa, azul e verde com chamas roxas, cristais e rachaduras que
+  tremulam; das chamas sobem faíscas. As 8 tochas giram atrás do logo, no mesmo roxo.
+- **Botões da tela de título**: borda roxa e azul com brilho pulsando, rachaduras de luz que piscam nos cantos e uma
+  faísca correndo em volta. O miolo dos botões não mudou.
+
+## Varinha de Terra com pedras
+
+- **Varinha de Terra**: em vez do feixe marrom, sai uma pedra mágica (desenhada por James, rachaduras douradas que
+  piscam) com rastro de partículas nas cores da pedra. O tamanho mostra a força: pedrinha (nível até 3), pedra média
+  (4 a 7) e pedra grande (8 ou mais). Dano e regras não mudaram.
+- **Especial do cajado**: a pedra bate no alvo e uma pedra grande cai na cabeça de cada inimigo da área e se espatifa.
+- **Teste automático**: grava os quadros da prévia (pasta `pedras/` no branch `relatorio`).
+
+## Varinha do Vento
+
+- **Varinha do Vento** nova (entra no sorteio de varinhas). Uma nuvem grossa de fumaça clara sai da ponta da varinha,
+  voa devagar até o primeiro inimigo e o atravessa: só ele leva o golpe (2–6, +1/+2 por nível). Não empurra.
+- **Elementos**: com fogo no alvo, ele pega fogo; na água, o borrifo apaga o fogo e cega um instante. O vento carrega gás,
+  fumaça, vapor e nuvens 2 casas (+1 a cada 3 níveis) pelo corredor do disparo; as chamas do caminho são sopradas
+  para a frente (e explodem o gás se chegarem nele); quem está pegando fogo queima mais.
+- **Especial do cajado (+5)**: uma nuvem ainda mais grossa voa até o alvo, bate em todos da área e vira neblina,
+  que fica alguns turnos e tapa a visão (bom para fugir ou se esconder). Com fogo na área, os inimigos pegam fogo;
+  com água, o borrifo apaga o fogo e cega um instante; com gás, o vento leva a nuvem junto.
+- **Golpe do cajado**: às vezes uma lufada afasta o inimigo uma casa.
+- **Vitrine** (teste automático com `vitrine=1`): monta as cenas da varinha num andar e grava os quadros, para a prévia.
+
+## 11/12/2026 — Abertura animada do Shattered
+
+- A tela de título e os outros menus (ranking, conquistas, novidades, sobre, escolha de jogo) usam o fundo animado
+  do Shattered Pixel Dungeon atual: arcos ao fundo e blocos, tábuas, baús e barris subindo em várias camadas,
+  cada uma numa velocidade. O movimento continua de uma tela para a outra.
+- Código e imagens copiados do Shattered v4.0.3 (`ui/TitleBackground.java`, `splashes/title/*.png`), sem arte nova.
+- O teste automático fotografa a tela de título e o ranking.
+
+## 11/12/2026 — Correções da auditoria
+
+Relatório completo: https://claude.ai/artifact/8SRhTKNYjpMMRhD7AU5N8B
+
+- **F1 Portal Arcano**: agora guarda o andar mais fundo pelo número do andar. Antes usava a profundidade, que é igual
+  em 22 andares seguidos (4, 4a … 4t), e levava ao andar 5 quem já tinha chegado ao 25.
+- **F2 Varinha de Gelo**: a casa do herói fica sem gelo. Antes, atirando num inimigo colado, o herói escorregava e acabava
+  congelado pela própria varinha (o especial do cajado já fazia certo).
+- **F3 Chama azul**: continua azul depois de salvar e reabrir; a cor segue o fogo de onde a criatura está.
+- **F4 Escorregar no gelo**: ninguém escorrega para dentro do fogo; monstros grandes só onde cabem.
+- **F5 Mini-chefe de andar**: código desligado desde as arenas foi apagado (a marca de chefe fica para saves antigos).
+- **Gelo** mostra nome e descrição ao tocar na casa. O aviso "Você escorregou no gelo!" aparece uma vez por trecho.
+- **Código menor**: caminho dos andares num só lugar (`Floors`, com cache), base única para nuvens e marcas que contam turnos
+  (`CountdownBlob`), procura de casa livre na aldeia (`Place`), lista de poderes derivada da tabela de tiers.
+- **Mais leve**: a luz do fogo olha só a área do fogo; a busca do gelo usa um mapa casa → placa.
+- **Teste automático**: escadas de verdade depois de voltar no tempo (aldeia → andar 2 → aldeia), portal, chama azul salva,
+  vapor, fogo derrete gelo, água congela e volta, raio na água, poça ácida, onda, e o gelo não cai no herói.
+
+## 11/12/2026 — Salas dos chefes refeitas
+
+- As 17 arenas dos chefes novos deixaram de ser todas 15x11 iguais: cada uma tem tamanho e formato próprios
+  (de 23x19 até 29x25), o herói entra longe do chefe e a sala obriga a atravessar o mapa.
+- Todos os chefes novos têm **três fases** (66% e 33% da vida) e cada fase muda a sala (água seca, lava sobe,
+  paredes caem, estandarte ou portal novo, urna troca de lugar).
+- Menos "imune": fora da janela certa os chefes ainda levam parte do dano.
+- Destaques: Máquina de Guerra com tomadas de vapor nos cantos (pilar do DM-300); Rei Lagarto com lagos e comportas;
+  Dragão das Profundezas pousa cansado nos ninhos; braseiros do Senhor das Trevas apagam sozinhos; válvulas da Fornalha
+  apagam a fornalha do outro lado; ilhas sobre lava do Lorde Demônio; ponte do Cavaleiro Troll e do Cavaleiro Sombrio
+  com empurrão; biblioteca da Bruxa com estantes que queimam; tocas da Fera Ratazana que se tapam.
+- Só tiles e sprites do próprio jogo. O teste automático fotografa as 17 arenas (arena_*.png no branch relatorio).
+
+## 03/12/2026 — Etapa 2 do Shattered 4.0: Clérigo igual ao do Shattered
+
+- O Clérigo deixou de ser o Guerreiro com talentos próprios (CL_*) e passou a ser o do Shattered 3.0+:
+  **Tomo Sagrado** (artefato com cargas que lança os feitiços), **27 feitiços**, **26 talentos**,
+  subclasses **Sacerdote** e **Paladino**, habilidades de armadura **Forma Ascendida**, **Trindade** e **Poder de Muitos**.
+- Mantido do jogo do James: o boneco oficial do Clérigo e o kit com maça e armadura de pano (o Tomo substitui o Relicário e o Livro Sagrado).
+- Ganchos ligados: dano e defesa (luz guia, Sacerdote, aura de proteção, Poder de Muitos, escudo de luz, bênção),
+  arma sagrada / proteção sagrada / golpe divino / forma do corpo em armas, armaduras e ataques desarmados,
+  talentos de comida, pergaminhos e runas (inscrição lembrada), sentido divino (visão mental), alvos iluminados sem esquiva,
+  varinhas do Sacerdote, parede de luz, oração mnemônica.
+- Correção encontrada pelo teste: o efeito visual de encantar travava com itens sem brilho (armas especiais).
+- Ainda não ligados (efeito menor): interações do Clérigo com Imagem Espelhada, Esqueleto, Rei Anão, glifos Antimagia/Pedra,
+  procs de artefatos do Sacerdote. Lista em `docs/porte/clerigo_ganchos_spd.txt`.
+
+
+## 03/12/2026 — Etapa 1 do Shattered 4.0: bugigangas
+
+- **16 bugigangas** do Shattered 2.5–3.3 (código do SPD, GPL-3.0, adaptado): Crânio de Rato, Pedaço de Pergaminho,
+  Semente Petrificada, Cristais Exóticos, Tufo de Musgo, Relógio de Sol Dimensional, Trevo de Treze Folhas,
+  Mecanismo de Armadilha, Dente de Mímico, Olho de Tritão, Cubo de Sal, Frasco de Sangue, Fragmento do Esquecimento,
+  Incensário Caótico, Tufo de Furão e Luneta Rachada. Funcionam da mochila; sobem até +3 no caldeirão de alquimia (energia).
+- **Catalisador de bugiganga**: um por partida nos andares 1–3 (como no Shattered). Além do caldeirão, pode ser usado
+  direto da mochila (USAR) para escolher entre 4 bugigangas.
+- Ganchos ligados: evasão, fome, regeneração, rolagem de dano do herói, cura de poção, visão e visão mental,
+  clima dos andares, ritmo de inimigos pela hora real, mímicos, inimigos raros, encantamentos/maldições de
+  equipamentos, saque de mato e de inimigos, poções/pergaminhos exóticos, armadilhas reveladas, itens extras.
+- Fragmento do Esquecimento: identificação passiva desligada enquanto ele estiver na mochila; identifica pelo fragmento.
+- Textos em português vindos da tradução oficial do Shattered.
+- **Fica para depois:** Resina Prodigiosa (depende da expansão das varinhas amaldiçoadas do 2.5, que puxa 6 sistemas novos);
+  Luneta Rachada coloca os itens extras visíveis (no Shattered ficam escondidos).
+
+
+## 02/12/2026 (7ª parte) — novos desenhos de cajados e arcos
+
+- Os 4 cajados (Meteoro, Vampiro, Tempestade, Vazio) eram o mesmo desenho trocando a cor. Foram refeitos no
+  formato das varinhas do jogo (14×14, haste diagonal fina com faixas, contorno suave) e cada um tem uma ponta
+  própria: rocha em chamas, asas de morcego com gema, forcado com faísca e anel vazado.
+- Os 4 arcos também eram iguais: refeitos sobre a estrutura do Arco Espiritual, com tamanho, madeira,
+  empunhadura, corda e pontas diferentes (curto, longo, élfico com folhas, dragão com escamas e chifres).
+- Os geradores ficam em `tools/sprites/` (Python + Pillow) para ajustes futuros.
+
+
+## 02/12/2026 (6ª parte) — Chave Esqueleto
+
+- Novo artefato **Chave Esqueleto** (inspirado no artefato do Shattered 4.0; versão própria e simplificada, `james/MasterKey.java`).
+  Equipada, abre portas trancadas, portas de cristal e baús dourados/de cristal quando falta a chave do andar,
+  gastando uma carga. Começa com 2 cargas e chega a 5 no nível 10; recarrega com o tempo (mais rápido nos níveis altos)
+  e sobe de nível com o uso. Não abre a saída trancada do chefe. Entra no sorteio de artefatos.
+- Teste automático confere a chave (pronta, gasta cargas, recarrega).
+
+
+## 02/12/2026 (5ª parte) — nível máximo 50 e todos os talentos preenchíveis
+
+- Nível máximo passou de 30 para 50.
+- Até o nível 30 os pontos de talento seguem a distribuição original (por linha/faixa de nível).
+- Do 31 ao 50 cada nível dá pontos extras que podem ir para **qualquer** linha liberada que ainda tenha espaço.
+  O total é calculado pelos talentos do próprio personagem, de modo que no nível 50 dá para encher todas as linhas.
+- A tela de talentos mostra estrelas a mais nas linhas que receberem pontos extras.
+
+
+## 02/12/2026 (4ª parte) — usar pergaminhos e poções em sequência
+
+- Depois de ler um pergaminho ou beber uma poção, se sobrar outro igual, a janela volta sozinha:
+  pergaminhos que pedem item (melhoria, identificação, remover maldição, transmutação…) reabrem direto
+  a escolha do item; os demais e as poções (ex.: Força) reabrem a janela do item com o botão de usar.
+  Para parar, é só fechar a janela. Não reabre com inimigos à vista. (`james/RepeatUse.java`)
+
+
+## 02/12/2026 (3ª parte) — roadmap essencial e publicação
+
+- Loja de mods: quando o download falha, o botão volta para "baixar" e aparece um aviso (antes ficava preso em "baixando").
+- CI com `actions/checkout`, `setup-java` e `upload-artifact` v5 (fim dos avisos do Node 20).
+- Testes das raridades (`RarityTest`: distribuição do sorteio, bônus de dano, nome com a etiqueta).
+- Teste automático dos andares rodado nesta branch: andares extras 24c–24k, cajados e arcos lendários e forma espectral sem erros.
+- Publicado na branch `apk` → release `latest` (atualização pelo botão do jogo).
+
+
+## 02/12/2026 (2ª parte) — SPD 4.0 aos poucos, foco só no celular
+
+Saves antigos não precisam mais ser preservados; o .jar do Desktop saiu do CI.
+
+### Encantamentos e maldições do Shattered 4.0 (código próprio, mesma ideia do 4.0)
+- **Venenosa:** 25% de chance; veneno de 3 + metade do nível, que se acumula (antes: fixo em 5, sem escalar).
+- **Dilacerante:** 25% de chance; sangramento de 2 + metade do dano do golpe.
+- **Sinistra:** chance cresce com o nível (25%, 40%, 50%…), como no 4.0 (antes: fixa em 25%).
+- **De cristal:** era +50% de dano em todo golpe, muito acima dos outros raros; agora 1 em 3 golpes causa dano dobrado (~+33% na média).
+- **Maldições novas:** *Pressurizada* (às vezes solta um gêiser que empurra todo mundo, inclusive você) e
+  *Prodigiosa* (às vezes dispara um efeito aleatório de varinha amaldiçoada). Entram no sorteio de maldições.
+
+### Correções de travamento
+- **Golpe Elemental (Duelista)** travava o jogo com qualquer encantamento novo do James (venenosa, dilacerante, sinistra, de cristal).
+- **Explosão Elemental (Mago)** travava com os cajados novos (Meteoro, Vampiro, Tempestade, Vazio) imbuídos no Cajado do Mago.
+  Agora os dois usam o efeito mágico padrão para o que não está na tabela original.
+
+
+## 02/12/2026 — `feature/complete-game-evolution`
+
+Base: `ccr-315be71a-4dd36l` (contém `stage`, `apk` e `teste-andares`). Formato de save inalterado.
+
+### Correções de jogabilidade
+- **Evolução +II e +III voltaram a ser possíveis.** Os fragmentos da bancada eram trocados sozinhos por
+  Pergaminho de Melhoria a cada 10, então nunca dava para juntar os 10/20 que as evoluções pedem.
+  Agora os fragmentos se acumulam e o item ganha a ação **TROCAR** (10 → 1 Pergaminho de Melhoria),
+  usada só quando o jogador quiser. Fragmentos de saves antigos continuam valendo.
+- **Evolução não dá mais encantamento/glifo de graça.** Peças sem encantamento ganhavam um aleatório
+  a cada nível somado na evolução. Agora o encantamento existente é mantido e nenhum novo é sorteado.
+
+### Sistema de mods
+- **Segurança:** zips da loja com caminhos que saem da pasta (`../`) são recusados (proteção contra Zip Slip).
+- **Atualização segura:** o mod novo é extraído em `MODS_TMP` e só então substitui o antigo; se o
+  download falhar, a versão instalada continua lá.
+- `mod_info.json` quebrado ou com tipo errado faz só aquele mod ser ignorado, sem travar a lista.
+- Falha ao ler a loja não deixa mais a pasta `Summary` perdida dentro de `MODS/`.
+
+### Técnico
+- Primeiros testes automatizados (JUnit 4.13.2) em `core/src/test`: 5 testes do descompactador de mods.
+- CI (`.github/workflows/apk.yml`) agora roda `core:test`, gera o APK como artefato (o .jar do Desktop foi retirado: o foco é só o celular). A publicação no release `latest` continua acontecendo só na branch `apk`.
+- 05/12: 136 andares; inimigos por tema, força crescente dentro de cada região (vida até +50%, dano até +25%) e nomes dos cenários em português.
+- 05/12: personagem não some mais com a Armadura Ancestral quando um mod de aparência não tem esse desenho.

@@ -64,6 +64,19 @@ public class AboutScene extends PixelScene {
 		Component content = list.content();
 		content.clear();
 
+		//*** Abyss Pixel Dungeon (James) ***
+
+		CreditsBlock james = new CreditsBlock(true, 0xB08AFF,
+			"Abyss Pixel Dungeon",
+			new Image(Asset.getAssetFilePath(GeneralAsset.JAMES_AVATAR)),
+			"Feito por: _Rafajames_\nBaseado no Custom Pixel Dungeon e no Shattered Pixel Dungeon",
+			"github.com/Rafajames",
+			"https://github.com/Rafajames");
+		james.setRect((w - fullWidth)/2f, 6, fullWidth, 0);
+		content.add(james);
+
+		addLine(james.bottom() + 4, content);
+
 		//*** Custom Pixel Dungeon Credits ***
 
 		String cpdLink = "https://quasistellar.xyz";
@@ -74,7 +87,7 @@ public class AboutScene extends PixelScene {
 			"Developed by: _QuasiStellar_\nBased on Shattered Pixel Dungeon's open source",
 			"quasistellar.xyz",
 			cpdLink);
-		qsr.setRect((w - fullWidth)/2f, 6, fullWidth, 0);
+		qsr.setRect((w - fullWidth)/2f, james.bottom() + 10, fullWidth, 0);
 		content.add(qsr);
 
 		addLine(qsr.bottom() + 4, content);
