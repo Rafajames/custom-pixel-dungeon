@@ -8,6 +8,21 @@
   sem baixar outra vez.
 - Se a tela abrir no meio de uma partida, o jogo salva antes, como quando sai do app.
 
+## Gramas e flores mais naturais
+
+- **Grama alta inteira de novo**: antes só as pontinhas de cima apareciam e o resto do quadrado sumia (e escondia o
+  herói dentro da grama). Valia também para a grama pisada alternativa e a seca.
+- **Flores e cogumelos em pé**, como no Shattered, com caule e pontinhas saindo por cima do quadrado. As flores
+  continuam coloridas.
+- **Grama seca** com pontinhas de palha próprias.
+- **Grama pisada** espalhada pelo quadrado inteiro, com as cores da planta, em vez de uma faixa amassada embaixo.
+
+## Cargas infinitas valem para tudo
+
+- Com **Cargas infinitas** ligado, a **Runa de Teleporte** não gasta mais carga, e se estiver vazia enche sozinha.
+- A mesma regra agora vale para tudo que tem carga: varinhas (inclusive a do cajado do Mago), artefatos, Chave
+  Esqueleto, Orbe Elemental, tesouros, armadura de classe, habilidades de arma e a energia do Monge.
+
 ## Sobre e Mudanças do Abyss
 
 - **Sobre**: bloco do Rafajames no topo, com a foto do GitHub em pixel art e o link. Os créditos do Custom Pixel

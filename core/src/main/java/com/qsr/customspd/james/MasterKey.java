@@ -61,7 +61,7 @@ public class MasterKey extends Artifact {
 	public static boolean use(Hero hero) {
 		MasterKey key = ready(hero);
 		if (key == null) return false;
-		key.charge--;
+		if (!Cheats.charges()) key.charge--;
 		if (++key.exp >= 2 + key.level() && key.level() < key.levelCap) {
 			key.exp = 0;
 			key.upgrade();

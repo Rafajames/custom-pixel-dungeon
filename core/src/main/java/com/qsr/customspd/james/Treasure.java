@@ -78,7 +78,7 @@ public abstract class Treasure extends Artifact {
 	}
 
 	void spent() {
-		charge = Math.max(0, charge - cost());
+		if (!Cheats.charges()) charge = Math.max(0, charge - cost());
 		if (++exp >= 3 && level() < levelCap) {
 			exp = 0;
 			upgrade();

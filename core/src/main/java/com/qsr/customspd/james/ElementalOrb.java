@@ -104,7 +104,7 @@ public class ElementalOrb extends Artifact {
 	private int color() { return element == 0 ? 0xFF6600 : element == 1 ? 0x99EEFF : 0xFFFF55; }
 
 	private void burst(Hero hero) {
-		charge -= COST;
+		if (!Cheats.charges()) charge -= COST;
 		hero.sprite.operate(hero.pos);
 		Fx.ring(hero.pos, color(), 2.5f);
 		Camera.main.shake(4f, 0.4f);

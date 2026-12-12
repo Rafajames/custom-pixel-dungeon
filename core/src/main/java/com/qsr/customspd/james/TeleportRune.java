@@ -30,6 +30,32 @@ public class TeleportRune extends Item {
 		return true;
 	}
 
+	/** leva o herói até a casa e gasta a carga (nada se as cargas forem infinitas) */
+	public void teleport(Hero hero, int cell) {
+		Fx.vortex(hero.pos, 0x66CCFF, 1f);
+		ScrollOfTeleportation.appear(hero, cell);
+		Dungeon.level.occupyCell(hero);
+		Dungeon.observe();
+		GameScene.updateFog();
+		if (!Cheats.charges()) charges--;
+		if (++used >= 5 && max < LIMIT) {
+			used = 0;
+			max++;
+			charges++;
+			GLog.p("A runa agora guarda " + max + " cargas.");
+		}
+		updateQuickslot();
+	}
+
+	public int charges() { return charges; }
+
+	/** cargas infinitas: enche a runa; devolve true se mudou */
+	public boolean cheatRefill() {
+		if (charges >= max) return false;
+		charges = max;
+		return true;
+	}
+
 	@Override public String status() { return charges + "/" + max; }
 
 	@Override
@@ -114,19 +140,7 @@ public class TeleportRune extends Item {
 					GLog.w("Escolha um lugar livre que você já conheça.");
 					return;
 				}
-				Fx.vortex(hero.pos, 0x66CCFF, 1f);
-				ScrollOfTeleportation.appear(hero, cell);
-				Dungeon.level.occupyCell(hero);
-				Dungeon.observe();
-				GameScene.updateFog();
-				charges--;
-				if (++used >= 5 && max < LIMIT) {
-					used = 0;
-					max++;
-					charges++;
-					GLog.p("A runa agora guarda " + max + " cargas.");
-				}
-				updateQuickslot();
+				teleport(hero, cell);
 				hero.spendAndNext(1f);
 			}
 

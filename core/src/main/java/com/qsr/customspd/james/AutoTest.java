@@ -558,6 +558,7 @@ public class AutoTest {
 			spectre();
 			talents();
 			masterKey();
+			infinito();
 			trinkets();
 			cleric();
 			novidades();
@@ -781,6 +782,69 @@ public class AutoTest {
 		hero.belongings.misc = old;
 		boolean ok = readyOk && used && empty && recharged;
 		log((ok ? "OK" : "FALHA") + " chave pronta=" + readyOk + " usou2=" + used + " vazia=" + empty + " recarregou=" + recharged);
+	}
+
+	/** Cargas infinitas: runa, chave, varinha, artefato e armadura não perdem carga */
+	private static void infinito() {
+		com.qsr.customspd.actors.hero.Hero hero = Dungeon.hero;
+		int home = hero.pos, dest = -1;
+		for (int c = 0; c < Dungeon.level.length(); c++) {
+			if (c != home && Dungeon.level.visited[c] && Dungeon.level.passable[c]
+					&& com.qsr.customspd.actors.Actor.findChar(c) == null) { dest = c; break; }
+		}
+		TeleportRune rune = hero.belongings.getItem(TeleportRune.class);
+		boolean added = false;
+		if (rune == null) { rune = new TeleportRune(); added = rune.collect(hero.belongings.backpack); }
+		com.qsr.customspd.items.KindofMisc oldMisc = hero.belongings.misc;
+		boolean old = Cheats.charges();
+		try {
+			//sem o modo: a runa gasta (prova que o teste mede algo)
+			Cheats.set(2, false);
+			rune.cheatRefill();
+			int before = rune.charges();
+			if (dest >= 0) { rune.teleport(hero, dest); rune.teleport(hero, home); }
+			boolean spendsOff = dest >= 0 && rune.charges() < before;
+
+			//com o modo: 5 teleportes e a carga não cai
+			Cheats.set(2, true);
+			Cheats.refill(hero);
+			int full = rune.charges();
+			for (int i = 0; i < 5 && dest >= 0; i++) { rune.teleport(hero, dest); rune.teleport(hero, home); }
+			boolean runeOk = dest >= 0 && rune.charges() >= full && hero.pos == home;
+
+			MasterKey key = new MasterKey();
+			key.identify();
+			hero.belongings.misc = key;
+			Cheats.refill(hero);
+			String keyBefore = key.status();
+			boolean keyOk = MasterKey.use(hero) && MasterKey.use(hero) && MasterKey.use(hero)
+					&& MasterKey.use(hero) && keyBefore != null && keyBefore.equals(key.status());
+
+			com.qsr.customspd.items.wands.WandOfMagicMissile wand = new com.qsr.customspd.items.wands.WandOfMagicMissile();
+			wand.identify();
+			wand.curCharges = 0;
+			hero.belongings.backpack.items.add(wand);
+			//esvazia a chave sem o modo, liga o modo e confere que tudo enche
+			Cheats.set(2, false);
+			for (int i = 0; i < 10 && MasterKey.ready(hero) != null; i++) MasterKey.use(hero);
+			boolean drained = MasterKey.ready(hero) == null;
+			Cheats.set(2, true);
+			Cheats.refill(hero);
+			boolean wandOk = wand.curCharges == wand.maxCharges;
+			boolean artOk = drained && MasterKey.ready(hero) != null;
+			hero.belongings.backpack.items.remove(wand);
+
+			boolean ok = spendsOff && runeOk && keyOk && wandOk && artOk;
+			log((ok ? "OK" : "FALHA") + " cargas infinitas desligado-gasta=" + spendsOff + " runa=" + runeOk
+					+ " (" + rune.charges() + ") chave=" + keyOk + " varinha=" + wandOk + " artefato=" + artOk);
+		} catch (Throwable e) {
+			log("FALHA cargas infinitas: " + e);
+		} finally {
+			hero.belongings.misc = oldMisc;
+			if (added) rune.detachAll(hero.belongings.backpack);
+			Cheats.set(2, old);
+			if (hero.pos != home) { hero.pos = home; hero.sprite.place(home); }
+		}
 	}
 
 	/** bugigangas: cada uma na mochila, efeitos consultados e janela do catalisador aberta */
