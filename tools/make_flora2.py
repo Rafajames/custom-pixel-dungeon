@@ -88,6 +88,12 @@ def petals(trod, plant, n=3):
 
 
 def on(fl, a):
+    """cola no chão; a sombra escura da planta (era o chão do Shattered) vira o próprio chão escurecido"""
+    a = a.copy()
+    f = np.array(fl.convert('RGBA')).astype(float)
+    c = a[..., :3]
+    sh = (a[..., 3] > 0) & (c.max(-1) - c.min(-1) <= 25) & (c.mean(-1) <= 90)
+    a[sh, :3] = f[sh, :3] * 0.62
     b = fl.convert('RGBA').copy()
     b.alpha_composite(Image.fromarray(a.clip(0, 255).astype('uint8')))
     return b
