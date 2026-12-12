@@ -8,10 +8,15 @@
 - **Volta no tempo**: a Lâmina vai junto, recomeça no +0 e sobe +1 a cada nível do herói, até o nível que tinha
   antes mais 3. Pergaminhos de Melhoria continuam valendo por cima.
 
+## Aldeia sempre é o começo
+
+- **Mods**: com mods como Exotic Dungeon, Little Dragons! ou More Mobs ativos, o jogo pulava a aldeia e começava
+  no andar 1. Agora a aldeia é sempre o começo, com ou sem mod.
+
 ## Varinha de terra sem pedras caindo sem parar
 
 - Quando o tiro da varinha de terra caía perto de água, a poça de lama ficava soltando pedras do teto por 8 turnos,
-  parecendo que o ataque não terminava. Agora a lama só borbulha de leve (a lama continua deixando lento).
+  parecendo que o ataque não terminava. Agora não cai mais nada na lama: só os pedaços da própria pedra do ataque (a lama continua deixando lento).
 
 ## Loja de mods voltou
 

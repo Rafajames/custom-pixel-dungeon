@@ -464,44 +464,11 @@ public class Elements {
 			Buff.prolong(ch, Slow.class, 2f);
 		}
 
-		@Override
-		public void use(BlobEmitter e) {
-			super.use(e);
-			//bolhas de lama na água (antes eram pedras caindo do teto o tempo todo, o que parecia um bug)
-			e.pour(MudBubble.FACTORY, 0.6f);
-		}
+		//sem efeito contínuo (James, 12/12): o que cai na lama são só os pedaços da pedra do ataque
 
 		@Override
 		public String tileDesc() {
 			return "Lama. Quem estiver nela fica lento.";
-		}
-	}
-
-	/** bolha marrom que sobe devagar da poça de lama e some */
-	public static class MudBubble extends com.watabou.noosa.particles.PixelParticle {
-		public static final com.watabou.noosa.particles.Emitter.Factory FACTORY = new com.watabou.noosa.particles.Emitter.Factory() {
-			@Override
-			public void emit(com.watabou.noosa.particles.Emitter emitter, int index, float x, float y) {
-				((MudBubble) emitter.recycle(MudBubble.class)).reset(x, y);
-			}
-		};
-
-		public void reset(float x, float y) {
-			revive();
-			this.x = x;
-			this.y = y;
-			color(com.watabou.utils.ColorMath.random(0x4A3418, 0x7A5A30));
-			left = lifespan = Random.Float(0.6f, 0.9f);
-			speed.set(0, -Random.Float(2, 5));
-			acc.set(0, 0);
-		}
-
-		@Override
-		public void update() {
-			super.update();
-			float p = left / lifespan;
-			size(2.5f * (p > 0.5f ? (1 - p) * 2 : 1));
-			am = p < 0.4f ? p / 0.4f : 1f;
 		}
 	}
 

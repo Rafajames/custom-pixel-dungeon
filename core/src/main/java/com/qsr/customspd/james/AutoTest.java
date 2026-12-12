@@ -1144,6 +1144,13 @@ public class AutoTest {
 					(kotlinx.serialization.json.JsonObject) kotlinx.serialization.json.Json.Default.parseToJsonElement(mod)).toString();
 			boolean ok = out.startsWith("{\"start\":\"Town\"") && out.contains("\"exits\":[\"a\"]") && out.contains("\"entrances\":[\"Town\"]");
 			log((ok ? "OK" : "FALHA") + " aldeia com mod de mapa");
+			//mod com "merge": true (Exotic Dungeon, More Mobs...) traz "start": "1" e herda a aldeia
+			String merged = base.replaceFirst("\"start\"\\s*:\\s*\"Town\"", "\"start\":\"1\"");
+			String out2 = com.qsr.customspd.modding.JsonConfigRetriever.INSTANCE.withTown(
+					(kotlinx.serialization.json.JsonObject) kotlinx.serialization.json.Json.Default.parseToJsonElement(base),
+					(kotlinx.serialization.json.JsonObject) kotlinx.serialization.json.Json.Default.parseToJsonElement(merged)).toString();
+			boolean ok2 = !merged.equals(base) && out2.startsWith("{\"start\":\"Town\"");
+			log((ok2 ? "OK" : "FALHA") + " aldeia com mod que mescla o mapa");
 		} catch (Throwable e) {
 			log("FALHA aldeia: " + e);
 		}
