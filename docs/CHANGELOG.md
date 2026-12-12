@@ -1,5 +1,14 @@
 # Changelog
 
+## Gramas e flores mais naturais
+
+- **Grama alta inteira de novo**: antes só as pontinhas de cima apareciam e o resto do quadrado sumia (e escondia o
+  herói dentro da grama). Valia também para a grama pisada alternativa e a seca.
+- **Flores e cogumelos em pé**, como no Shattered, com caule e pontinhas saindo por cima do quadrado. As flores
+  continuam coloridas.
+- **Grama seca** com pontinhas de palha próprias.
+- **Grama pisada** espalhada pelo quadrado inteiro, com as cores da planta, em vez de uma faixa amassada embaixo.
+
 ## Cargas infinitas valem para tudo
 
 - Com **Cargas infinitas** ligado, a **Runa de Teleporte** não gasta mais carga, e se estiver vazia enche sozinha.
