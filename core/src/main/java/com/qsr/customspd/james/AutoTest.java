@@ -238,8 +238,8 @@ public class AutoTest {
 		Game.fixedStep = 1f / 30f;
 		try {
 			if (rockFrame == 125) {
-				com.qsr.customspd.actors.blobs.Blob b = Dungeon.level.blobs.get(Elements.MudPuddle.class);
-				if (b != null) b.fullyClear();
+				com.qsr.customspd.actors.blobs.Blob mud = Dungeon.level.blobs.get(Elements.MudPuddle.class);
+				if (mud != null) mud.fullyClear();
 				Elements.OLD_LOOK = false;
 			}
 			if (rockFrame == ROCK_ZAP || rockFrame == 130) {
