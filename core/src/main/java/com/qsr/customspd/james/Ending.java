@@ -210,7 +210,8 @@ public class Ending {
 		}
 		names[n] = "Cancelar";
 		GameScene.show(new WndOptions("Voltar no tempo",
-				"Você recomeça no primeiro andar, sem sua arma, com a Runa de Teleporte e um bônus. Os inimigos ficam mais fortes.", names) {
+				"Você recomeça no primeiro andar, sem sua arma, com a Runa de Teleporte e um bônus. Os inimigos ficam mais fortes. "
+				+ "A Lâmina de Aldric, se você tiver, vai junto e cresce com você.", names) {
 			@Override
 			protected void onSelect(int index) {
 				if (index >= values.length) return;
@@ -234,12 +235,13 @@ public class Ending {
 	}
 
 	private static int carryTimeline = 0, carryBonuses = 0;
-	private static Item carryItem = null;
+	private static Item carryItem = null, carryBlade = null;
 
 	static void restart(Hero hero, int timeline, int bonuses, Item item) {
 		carryTimeline = timeline;
 		carryBonuses = bonuses;
 		carryItem = null;
+		carryBlade = AldricBlade.carry(hero);
 		if (item != null) {
 			//anel ou varinha levam metade das melhorias; artefato volta ao nível inicial
 			carryItem = (Item) Reflection.newInstance(item.getClass());
@@ -275,9 +277,14 @@ public class Ending {
 			carryItem.identify();
 			carryItem.collect();
 		}
+		if (carryBlade != null) {
+			carryBlade.collect();
+			GLog.p("A Lâmina de Aldric voltou com você. Ela cresce +1 a cada nível que você ganhar.");
+		}
 		Dungeon.hero.updateHT(true);
 		GLog.p("Linha do Tempo " + carryTimeline + ".");
 		carryTimeline = carryBonuses = 0;
 		carryItem = null;
+		carryBlade = null;
 	}
 }

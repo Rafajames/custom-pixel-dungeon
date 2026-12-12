@@ -1065,6 +1065,15 @@ public class AutoTest {
 				for (Mob m : Dungeon.level.mobs) if (m instanceof Story.Barrier) left++;
 				for (Gizmo w : Game.scene().snapshot()) if (w instanceof Window) ((Window) w).hide();
 				log((left == 0 && Ending.state(Dungeon.hero).defeated ? "OK" : "FALHA") + " santuario barreira caiu restantes=" + left);
+				boolean dropped = false;
+				for (com.qsr.customspd.items.Heap h : Dungeon.level.heaps.valueList())
+					for (Item i : h.items) if (i instanceof AldricBlade) dropped = true;
+				AldricBlade b = new AldricBlade();
+				b.target = 7;
+				com.watabou.utils.Bundle bb = new com.watabou.utils.Bundle();
+				bb.put("b", b);
+				boolean kept = ((AldricBlade) bb.get("b")).target == 7 && b.max() > new com.qsr.customspd.items.weapon.melee.Greatsword().max();
+				log((dropped && kept ? "OK" : "FALHA") + " lamina de aldric caiu=" + dropped + " salva=" + kept);
 				Ending.state(Dungeon.hero).defeated = false;
 			}
 			//resgates: as cinco pessoas e os moradores salvos (figuras e salvar/carregar)

@@ -263,6 +263,7 @@ public class Guardian extends Mob {
 			if (m instanceof Crystal || m instanceof ShadowSoldier) m.die(null);
 		}
 		Ending.state(Dungeon.hero).defeated = true;
+		AldricBlade.drop(pos);
 		if (Dungeon.level instanceof com.qsr.customspd.levels.Sanctum) Story.guardianFell();
 		else GLog.p("Aldric caiu. Fale com a Sacerdotisa.");
 	}

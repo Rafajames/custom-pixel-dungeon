@@ -1,5 +1,13 @@
 # Changelog
 
+## Lâmina de Aldric
+
+- **Espada nova do chefe final**: Aldric agora luta com a Lâmina de Aldric (aço escuro com sulco roxo, guarda dourada
+  em asas e gemas roxas), golpeando com uma mão só. A espada aparece inteira em todas as posições do golpe.
+- **Drop**: quando Aldric morre ela cai no chão (+3, a arma mais forte do jogo: 6–32 no +0, força 16).
+- **Volta no tempo**: a Lâmina vai junto, recomeça no +0 e sobe +1 a cada nível do herói, até o nível que tinha
+  antes mais 3. Pergaminhos de Melhoria continuam valendo por cima.
+
 ## Varinha de terra sem pedras caindo sem parar
 
 - Quando o tiro da varinha de terra caía perto de água, a poça de lama ficava soltando pedras do teto por 8 turnos,
