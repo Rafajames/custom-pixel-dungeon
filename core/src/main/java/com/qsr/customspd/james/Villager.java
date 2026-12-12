@@ -140,7 +140,8 @@ public abstract class Villager extends NPC {
 	private void runistTalk(final Hero hero, final Ending.State state) {
 		if ((state.questsTaken & (1 << 6)) == 0) {
 			GameScene.show(new WndOptions(label(),
-					"Vinte invernos gravando uma única runa. Era para ela me levar direto ao fundo da masmorra, "
+					"Meu irmão desceu para a masmorra fazendo varinhas, e eu fiquei aqui com as runas. "
+					+ "Vinte invernos gravando uma única runa. Era para ela me levar direto ao fundo da masmorra, "
 					+ "onde dizem que está o Amuleto. E o que ela faz? Me larga de volta aqui na praça, toda vez! "
 					+ "Torta, inútil, um fracasso. Preciso recomeçar do zero.\n\n"
 					+ "Faça um favor a este velho: me traga 2 pedras rúnicas da masmorra, de qualquer tipo. "
@@ -308,9 +309,12 @@ public abstract class Villager extends NPC {
 	public static class Runist extends Villager {
 		{ spriteClass = VillagerSprite.Runist.class; properties.add(Property.IMMOVABLE); }
 		@Override String label() { return "Mestre Teobaldo, o Runista"; }
-		@Override public String description() { return "Um velho runista de dedos manchados de tinta. Resmunga sobre uma runa que não deu certo."; }
+		@Override public String description() { return "Irmão mais velho do Fabricante de Varinhas: mesma careca, mesmo bigode, manto azul em vez de vermelho. "
+				+ "Tem os dedos manchados de tinta e resmunga sobre uma runa que não deu certo."; }
 		@Override int range() { return 0; }
 		@Override String[] lines() { return new String[]{"Ainda acha graça daquela runa torta? Hmpf.",
+				"Meu irmão desceu para a masmorra para fazer varinhas. Eu fiquei. Alguém tinha que ter juízo nesta família.",
+				"Se encontrar um velho de manto vermelho lá embaixo, diga que o irmão dele mandou lembranças. E que as runas dele são melhores.",
 				"Uma runa de verdade leva ao fundo. A minha só sabe voltar para casa.",
 				"Se a runa te salvou lá embaixo, não me conte. Vou ficar com inveja."}; }
 		@Override int quest() { return 6; }
