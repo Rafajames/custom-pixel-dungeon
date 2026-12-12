@@ -78,8 +78,6 @@ public class Priestess extends NPC {
 			else Ending.chooseEnd(hero);
 			return;
 		}
-		//TEMPORARIO (APK de teste do Cavaleiro Caído): dá o amuleto para chamar o chefe já no começo. Sai antes do main.
-		if (hero.belongings.getItem(Amulet.class) == null) new Amulet().collect();
 		if (hero.belongings.getItem(Amulet.class) == null) {
 			say("Dizem que o Amuleto de Yendor está no fundo da masmorra. Se um dia o trouxer, venha falar comigo.");
 			return;
