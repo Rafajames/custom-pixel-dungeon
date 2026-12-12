@@ -177,7 +177,7 @@ public class AutoTest {
 	private static int rockFrame = 0, rockTarget = -1;
 	private static final com.qsr.customspd.items.wands.WandOfLivingEarth ROCK_WAND = new com.qsr.customspd.items.wands.WandOfLivingEarth();
 	//três tiros (fraco, médio, forte) e depois o especial
-	private static final int ROCK_ZAP = 15, ROCK_SPECIAL = 105, ROCK_END = 190;
+	private static final int ROCK_ZAP = 15, ROCK_SPECIAL = 99999, ROCK_END = 240;
 	private static final int[] ROCK_LEVELS = {2, 6, 10};
 
 	private static void rockShots() {
@@ -212,6 +212,14 @@ public class AutoTest {
 				}
 				ROCK_WAND.level(6);
 				ROCK_WAND.identify();
+				//PRÉVIA da lama: água em volta do alvo
+				for (int dy = -2; dy <= 2; dy++) for (int dx = -2; dx <= 3; dx++) {
+					int c = rockTarget + dx + dy * w;
+					if (c <= 0 || c >= Dungeon.level.length() || !Dungeon.level.passable[c]) continue;
+					com.qsr.customspd.levels.Level.set(c, com.qsr.customspd.levels.Terrain.WATER);
+					GameScene.updateMap(c);
+				}
+				Elements.OLD_LOOK = true;
 			} catch (Throwable e) {
 				log("FALHA previa pedras: " + e);
 				rockFrame = -1;
@@ -229,12 +237,16 @@ public class AutoTest {
 		//quadros a 30 por segundo, mesmo com o computador lento do teste (passo fixo da vitrine)
 		Game.fixedStep = 1f / 30f;
 		try {
-			int shotN = (rockFrame - ROCK_ZAP) / 30;
-			if (rockFrame >= ROCK_ZAP && (rockFrame - ROCK_ZAP) % 30 == 0 && shotN < ROCK_LEVELS.length) {
-				ROCK_WAND.level(ROCK_LEVELS[shotN]);
+			if (rockFrame == 125) {
+				com.qsr.customspd.actors.blobs.Blob b = Dungeon.level.blobs.get(Elements.MudPuddle.class);
+				if (b != null) b.fullyClear();
+				Elements.OLD_LOOK = false;
+			}
+			if (rockFrame == ROCK_ZAP || rockFrame == 130) {
+				ROCK_WAND.level(6);
 				Item.curUser = hero;
 				ROCK_WAND.fx(new com.qsr.customspd.mechanics.Ballistica(hero.pos, rockTarget, com.qsr.customspd.mechanics.Ballistica.MAGIC_BOLT), new com.watabou.utils.Callback() {
-					@Override public void call() { log("OK previa pedras tiro"); }
+					@Override public void call() { Elements.mud(rockTarget, 6); log("OK previa pedras tiro"); }
 				});
 			}
 			if (rockFrame == ROCK_SPECIAL) {

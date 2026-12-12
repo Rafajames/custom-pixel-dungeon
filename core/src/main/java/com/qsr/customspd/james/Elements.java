@@ -468,7 +468,13 @@ public class Elements {
 		public void use(BlobEmitter e) {
 			super.use(e);
 			//bolhas de lama na água (antes eram pedras caindo do teto o tempo todo, o que parecia um bug)
-			e.pour(MudBubble.FACTORY, 0.6f);
+			e.pour(new com.watabou.noosa.particles.Emitter.Factory() {
+				@Override
+				public void emit(com.watabou.noosa.particles.Emitter em, int i, float x, float y) {
+					if (OLD_LOOK) Speck.factory(Speck.ROCK).emit(em, i, x, y);
+					else MudBubble.FACTORY.emit(em, i, x, y);
+				}
+			}, 0.6f);
 		}
 
 		@Override
@@ -476,6 +482,9 @@ public class Elements {
 			return "Lama. Quem estiver nela fica lento.";
 		}
 	}
+
+	/** PRÉVIA: mostra o visual antigo (pedras caindo) para comparar */
+	public static boolean OLD_LOOK;
 
 	/** bolha marrom que sobe devagar da poça de lama e some */
 	public static class MudBubble extends com.watabou.noosa.particles.PixelParticle {
