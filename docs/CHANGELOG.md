@@ -1,5 +1,14 @@
 # Changelog
 
+## Abyss Pixel Dungeon
+
+- **Nome novo**: o jogo agora se chama **Abyss Pixel Dungeon** (nome do app no celular). A atualização continua
+  pelo mesmo link, sem reinstalar.
+- **Logo novo** na tela de título: letras de pedra roxa, azul e verde com chamas roxas, cristais e rachaduras que
+  tremulam; das chamas sobem faíscas. As 8 tochas giram atrás do logo, no mesmo roxo.
+- **Botões da tela de título**: borda roxa e azul com brilho pulsando, rachaduras de luz que piscam nos cantos e uma
+  faísca correndo em volta. O miolo dos botões não mudou.
+
 ## Varinha de Terra com pedras
 
 - **Varinha de Terra**: em vez do feixe marrom, sai uma pedra mágica (desenhada por James, rachaduras douradas que

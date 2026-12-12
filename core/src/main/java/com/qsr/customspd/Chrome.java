@@ -36,6 +36,7 @@ public class Chrome {
 		RED_BUTTON,
 		GREY_BUTTON,
 		GREY_BUTTON_TR,
+		ABYSS_BUTTON,
 		TAG,
 		GEM,
 		SCROLL,
@@ -58,6 +59,8 @@ public class Chrome {
 			return new NinePatch( Asset.getAssetFilePath(GeneralAsset.TOAST_TR), 4 );
 		case TOAST_WHITE:
 			return new NinePatch( Asset.getAssetFilePath(GeneralAsset.TOAST_WHITE), 4 );
+		case ABYSS_BUTTON:
+			return new NinePatch( Asset.getAssetFilePath(GeneralAsset.JAMES_ABYSS_BUTTON), 4 );
 		case RED_BUTTON:
 			return new NinePatch( Asset.getAssetFilePath(GeneralAsset.RED_BUTTON), 2 );
 		case GREY_BUTTON:

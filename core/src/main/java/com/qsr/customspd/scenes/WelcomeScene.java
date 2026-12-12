@@ -67,7 +67,7 @@ public class WelcomeScene extends PixelScene {
 	private int direction = 1;
 	ArrayList<Fireball> torches = new ArrayList<>();
 	Image title;
-	int color = Random.Int(16777216);
+	int color = 0xA05AFF; // roxo das chamas do logo
 
 	@Override
 	public void create() {
@@ -112,6 +112,7 @@ public class WelcomeScene extends PixelScene {
 		//darkens the arches
 		add(new ColorBlock(w, h, 0x88000000));
 
+		// tochas girando atrás do logo, no roxo das chamas
 		for (int i = 0; i < 8; i++) {
 			torches.add(placeTorch());
 		}
@@ -130,8 +131,7 @@ public class WelcomeScene extends PixelScene {
 			@Override
 			public void update() {
 				super.update();
-				am = Math.max(0f, (float)Math.sin(time / 2f));
-				color(color);
+				am = com.qsr.customspd.james.AbyssTitle.flicker();
 			}
 			@Override
 			public void draw() {
@@ -143,6 +143,7 @@ public class WelcomeScene extends PixelScene {
 		signs.x = title.x + (title.width() - signs.width())/2f;
 		signs.y = title.y;
 		add( signs );
+		add( com.qsr.customspd.james.AbyssTitle.embers(title) );
 		
 		StyledButton okay = new StyledButton(Chrome.Type.GREY_BUTTON_TR, Messages.get(this, "continue")){
 			@Override
@@ -255,7 +256,6 @@ public class WelcomeScene extends PixelScene {
 		if (time >= 2f * Math.PI) {
 			time = 0;
 			direction *= -1;
-			color = Random.Int(16777216);
 		}
 	}
 

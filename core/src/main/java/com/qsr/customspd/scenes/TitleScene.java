@@ -66,7 +66,7 @@ public class TitleScene extends PixelScene {
 	private int direction = 1;
 	ArrayList<Fireball> torches = new ArrayList<>();
 	Image title;
-	int color = Random.Int(16777216);
+	int color = 0xA05AFF; // roxo das chamas do logo
 
 	@Override
 	public void create() {
@@ -86,6 +86,7 @@ public class TitleScene extends PixelScene {
 		TitleBackground BG = new TitleBackground( w, h );
 		add( BG );
 
+		// tochas girando atrás do logo, no roxo das chamas
 		for (int i = 0; i < 8; i++) {
 			torches.add(placeTorch());
 		}
@@ -104,8 +105,7 @@ public class TitleScene extends PixelScene {
 			@Override
 			public void update() {
 				super.update();
-				am = Math.max(0f, (float)Math.sin(time / 2f));
-				color(color);
+				am = com.qsr.customspd.james.AbyssTitle.flicker();
 			}
 			@Override
 			public void draw() {
@@ -117,8 +117,9 @@ public class TitleScene extends PixelScene {
 		signs.x = title.x + (title.width() - signs.width())/2f;
 		signs.y = title.y;
 		add( signs );
+		add( com.qsr.customspd.james.AbyssTitle.embers(title) );
 
-		final Chrome.Type GREY_TR = Chrome.Type.GREY_BUTTON_TR;
+		final Chrome.Type GREY_TR = Chrome.Type.ABYSS_BUTTON;
 
 		DiscordButton btnDiscord = new DiscordButton();
 		btnDiscord.setPos(5, 5);
@@ -221,6 +222,9 @@ public class TitleScene extends PixelScene {
 			btnAbout.setRect(btnSettings.right()+2, btnSettings.top(), btnSettings.width(), BTN_HEIGHT);
 		}
 
+		StyledButton[] abyssBtns = {btnPlay, btnMods, btnRankings, btnBadges, btnGuides, btnChanges, btnSettings, btnAbout};
+		for (int i = 0; i < abyssBtns.length; i++) add(new com.qsr.customspd.james.AbyssTitle.Frame(abyssBtns[i], i));
+
 		UpdateButton btnUpdate = new UpdateButton();
 		btnUpdate.setRect(4, h - 20, 76, 16);
 		add( btnUpdate );
@@ -244,7 +248,7 @@ public class TitleScene extends PixelScene {
 	@Override
 	public void update() {
 		super.update();
-		for (int i = 0; i < 8; i++) {
+		for (int i = 0; i < torches.size(); i++) {
 			torches.get(i).setPos(
 				title.center().x - (float)Math.sin(time + i * Math.PI / 4f) * 40 * direction,
 				title.center().y + (float)Math.cos(time + i * Math.PI / 4f) * 40
@@ -256,7 +260,6 @@ public class TitleScene extends PixelScene {
 		if (time >= 2f * Math.PI) {
 			time = 0;
 			direction *= -1;
-			color = Random.Int(16777216);
 		}
 	}
 
