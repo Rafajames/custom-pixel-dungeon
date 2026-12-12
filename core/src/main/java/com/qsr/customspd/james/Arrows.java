@@ -26,8 +26,9 @@ public class Arrows {
 		@Override public String desc() { return text(); }
 		@Override public ItemSprite.Glowing glowing() { return new ItemSprite.Glowing(color()); }
 		@Override public int STRReq(int lvl) { return 10; }
-		@Override public int min(int lvl) { return 4 + lvl; }
-		@Override public int max(int lvl) { return 12 + 3*lvl; }
+		//equilíbrio (12/12): era 4–12 (+3 por nível); com o efeito de cada flecha, dano de arremesso tier 2
+		@Override public int min(int lvl) { return 3 + lvl; }
+		@Override public int max(int lvl) { return 9 + 2*lvl; }
 		@Override public float durabilityPerUse() { return 0; }
 
 		/** efeito da flecha, usado pelo item e pelo arco */
