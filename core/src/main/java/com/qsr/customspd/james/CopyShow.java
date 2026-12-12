@@ -34,7 +34,9 @@ public class CopyShow {
 
 	public static final boolean ON = "copia".equals(System.getenv("JAMES_VITRINE"));
 
-	private static final int W = 11, H = 7, ZOOM = 3, TRIGGER = 20, PLAY = 280, AFTER = 110;
+	private static final int TRIGGER = 20, PLAY = 280, AFTER = 300;
+	/** tamanho da cena; no andar novo a câmera abre mais para mostrar o mapa sendo revelado */
+	private static int W = 11, H = 7, ZOOM = 3;
 
 	private static int frame = 0, x0 = -1, y0, phase = 0, wait = 0;
 	private static String firstFloor;
@@ -112,6 +114,7 @@ public class CopyShow {
 		}
 
 		//andar novo: a cópia tem de estar ao lado do herói
+		W = 19; H = 13; ZOOM = 2;
 		x0 = hero.pos % l.width() - W / 2;
 		y0 = hero.pos / l.width() - H / 2;
 		if (frame == 30) {
@@ -119,7 +122,7 @@ public class CopyShow {
 			for (Mob m : l.mobs) if (m instanceof PactCopy && l.distance(m.pos, hero.pos) <= 2) near = true;
 			AutoTest.log((near ? "OK" : "FALHA") + " copia desceu junto (" + Dungeon.levelName + ")");
 		}
-		if (frame > 20 && hero.ready && frame < AFTER - 30) hero.rest(false);
+		if (frame > 20 && hero.ready && frame < AFTER - 10) hero.rest(false);
 		camera(hero);
 		capture(dir, String.format("copia_1_%03d", frame));
 		frame++;

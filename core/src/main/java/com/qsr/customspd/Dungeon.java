@@ -918,7 +918,8 @@ public class Dungeon {
 		for (Char ch : Actor.chars()){
 			if (ch instanceof WandOfWarding.Ward
 					|| ch instanceof WandOfRegrowth.Lotus
-					|| ch instanceof SpiritHawk.HawkAlly){
+					|| ch instanceof SpiritHawk.HawkAlly
+					|| ch instanceof com.qsr.customspd.james.PactCopy){
 				x = ch.pos % level.width();
 				y = ch.pos / level.width();
 

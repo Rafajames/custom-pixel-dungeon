@@ -187,17 +187,21 @@ public class PactCopy extends DirectableAlly {
 		return result;
 	}
 
-	/** o que a cópia vê fica marcado no mapa do herói */
+	/** o herói vê o que a cópia está vendo, como o falcão da Caçadora no Shattered */
 	private void reveal() {
-		if (fieldOfView == null || Dungeon.level == null) return;
-		boolean changed = false;
-		for (int c = 0; c < fieldOfView.length; c++) {
-			if (fieldOfView[c] && !Dungeon.level.visited[c]) {
-				Dungeon.level.visited[c] = true;
-				changed = true;
-			}
+		if (Dungeon.level == null || Dungeon.hero == null) return;
+		if (fieldOfView == null || fieldOfView.length != Dungeon.level.length()) fieldOfView = new boolean[Dungeon.level.length()];
+		Dungeon.level.updateFieldOfView(this, fieldOfView);
+		Dungeon.observe();
+	}
+
+	@Override
+	public void destroy() {
+		super.destroy();
+		if (Dungeon.hero != null && Dungeon.level != null) {
+			Dungeon.observe();
+			GameScene.updateFog();
 		}
-		if (changed) GameScene.updateFog(pos, viewDistance + 1);
 	}
 
 	/** itens que a cópia deixa no chão: chaves, orvalho e lojas ficam para o herói */
