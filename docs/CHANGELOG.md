@@ -1,5 +1,13 @@
 # Changelog
 
+## Chefe final: Cavaleiro Caído
+
+- O **Guardião do Amuleto** (o chefe final que aparece na vila no ritual da Sacerdotisa) ganhou visual novo: um
+  cavaleiro caído grande, de armadura escura com chifres, olhos roxos, capa rasgada e o amuleto no peito.
+- Animado: respira parado, anda, levanta e crava o espadão no golpe preparado, e na morte vira sombra e se desfaz,
+  deixando só a espada cravada no chão.
+- Os Soldados Sombrios continuam com o boneco pequeno antigo.
+
 ## Sobre e Mudanças do Abyss
 
 - **Sobre**: bloco do Rafajames no topo, com a foto do GitHub em pixel art e o link. Os créditos do Custom Pixel

@@ -30,8 +30,9 @@ public abstract class FixedSprite extends MobSprite {
 	public static class MerchantSprite extends FixedSprite {
 		public MerchantSprite() { super(GeneralAsset.JAMES_MERCHANT, 1f); }
 	}
-	public static class GuardianSprite extends FixedSprite {
-		public GuardianSprite() { super(GeneralAsset.JAMES_GUARDIAN, 1.5f); }
+	/** o boneco antigo do Guardião, agora só dos Soldados Sombrios */
+	public static class ShadowSoldierSprite extends FixedSprite {
+		public ShadowSoldierSprite() { super(GeneralAsset.JAMES_GUARDIAN, 1f); }
 	}
 	public static class CrystalSprite extends FixedSprite {
 		public CrystalSprite() { super(GeneralAsset.JAMES_CRYSTAL, 1f); }

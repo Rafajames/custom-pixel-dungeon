@@ -22,7 +22,7 @@ import java.util.ArrayList;
 public class Guardian extends Mob {
 
 	{
-		spriteClass = FixedSprite.GuardianSprite.class;
+		spriteClass = GuardianSprite.class;
 		properties.add(Property.BOSS);
 		EXP = 0;
 		state = HUNTING;
@@ -37,7 +37,7 @@ public class Guardian extends Mob {
 	private int retreat = 0;
 
 	@Override public String name() { return "Guardião do Amuleto"; }
-	@Override public String description() { return "O guarda da cidade, tomado pela sombra do amuleto. Quando uma área for marcada, saia dela."; }
+	@Override public String description() { return "O guarda da cidade, tomado pela sombra do amuleto: agora um cavaleiro caído de olhos roxos. Quando uma área for marcada, saia dela."; }
 	@Override public int attackSkill(Char target) { return 20 + level; }
 	@Override public int damageRoll() { return Random.NormalIntRange(HT / 60 + level / 2, HT / 40 + level); }
 	@Override public int drRoll() { return super.drRoll() + Random.NormalIntRange(0, level / 3); }
@@ -143,6 +143,7 @@ public class Guardian extends Mob {
 				if (cell >= 0) ScrollOfTeleportation.appear(this, cell);
 				retreat = 2;
 			} else {
+				if (sprite instanceof GuardianSprite) ((GuardianSprite) sprite).slam();
 				Fx.ring(marked, 0xFF3333, 1.5f);
 				Camera.main.shake(4f, 0.3f);
 				if (heroWithin(marked, 1)) hurtHero(damageRoll() * 2);
@@ -249,17 +250,12 @@ public class Guardian extends Mob {
 	public static class ShadowSoldier extends Mob {
 		int power = 20;
 		{
-			spriteClass = FixedSprite.GuardianSprite.class;
+			spriteClass = FixedSprite.ShadowSoldierSprite.class;
 			EXP = 0;
 			state = HUNTING;
 		}
 		@Override public String name() { return "Soldado Sombrio"; }
 		@Override public String description() { return "Uma sombra a serviço do Guardião."; }
-		@Override public com.qsr.customspd.sprites.CharSprite sprite() {
-			com.qsr.customspd.sprites.CharSprite s = super.sprite();
-			s.scale.set(1f);
-			return s;
-		}
 		@Override public int attackSkill(Char target) { return 15 + power; }
 		@Override public int damageRoll() { return Random.NormalIntRange(power / 3 + 2, power / 2 + 8); }
 		@Override public void storeInBundle(Bundle b) { super.storeInBundle(b); b.put("power", power); }
