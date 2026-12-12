@@ -6,6 +6,10 @@
   trancada e a chave de ferro está com o carcereiro do andar; o gelo de Ronan quebra com 5 golpes (o barulho chama os monstros) ou derrete com
   fogo encostado; a barreira de Ysolde é ligada a 3 cristais de runa espalhados pelo andar; 4 sombras rondam Tam.
 
+## Ícone novo do app
+
+- O ícone do app agora é o logo do Abyss Pixel Dungeon (chamas roxas) num muro de tijolos roxos, no lugar do amuleto antigo.
+
 ## Armas elementais com visual novo
 
 - **Katana de Gelo, Lâmina Trovejante, Martelo Sísmico e Foice Vampírica** agora usam o desenho do Shattered
