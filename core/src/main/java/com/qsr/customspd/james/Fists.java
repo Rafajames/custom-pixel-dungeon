@@ -447,7 +447,7 @@ public class Fists extends Item {
 	static int cost(int power){
 		return com.qsr.customspd.items.rings.RingOfSorcery.energy(Dungeon.hero, COSTS[power]);
 	}
-	static String title(int power){ return NAMES[power]; }
+	public static String title(int power){ return NAMES[power]; }
 
 	boolean canPay(int power){
 		return Cheats.charges() || energy >= cost(power);
