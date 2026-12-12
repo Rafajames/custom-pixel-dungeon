@@ -34,14 +34,14 @@ public class CopyShow {
 
 	public static final boolean ON = "copia".equals(System.getenv("JAMES_VITRINE"));
 
-	private static final int W = 11, H = 7, ZOOM = 3, TRIGGER = 20, PLAY = 520, AFTER = 110;
+	private static final int W = 11, H = 7, ZOOM = 3, TRIGGER = 20, PLAY = 280, AFTER = 110;
 
 	private static int frame = 0, x0 = -1, y0, phase = 0, wait = 0;
 	private static String firstFloor;
 
 	/** true enquanto os dois estão mudando de andar */
 	public static boolean travelling() {
-		return ON && phase == 1;
+		return ON && phase >= 1;
 	}
 
 	public static void frame(String dir) {
@@ -87,7 +87,7 @@ public class CopyShow {
 			PactCopy copy = null;
 			for (Mob m : l.mobs) if (m instanceof PactCopy) copy = (PactCopy) m;
 			if (frame > TRIGGER && hero.ready && frame < PLAY) {
-				if (frame > PLAY - 160 && copy != null && copy.carrying() && copy.state != copy.HUNTING) { if (hero.handle(copy.pos)) hero.next(); }
+				if (frame > PLAY - 130 && copy != null && copy.carrying() && copy.state != copy.HUNTING) { if (hero.handle(copy.pos)) hero.next(); }
 				else hero.rest(false);
 			}
 			camera(hero);
