@@ -9,7 +9,7 @@ Uso: python3 tools/import_poderes.py imagem.png [--cores 24] [--previa saida.png
 """
 import argparse, os
 from collections import Counter
-from PIL import Image
+from PIL import Image, ImageEnhance
 
 # (número do poder no Fists, nome), na ordem da grade
 ORDEM = [(0, "Punho de Fogo"), (1, "Rajada"), (3, "Chute Tornado"), (6, "Onda Ancestral"), (8, "Aura Suprema"),
@@ -33,6 +33,34 @@ def area(im):
     return (xs[0], ys[0], xs[-1] + 1, ys[-1] + 1) if xs and ys else (0, 0, w, h)
 
 
+def _runs(v):
+    out, s, p = [], None, None
+    for i in v:
+        if s is None:
+            s = p = i
+        elif i == p + 1:
+            p = i
+        else:
+            out.append((s, p)); s = p = i
+    if s is not None:
+        out.append((s, p))
+    return out
+
+
+def cells(im):
+    """quando a grade vem com faixas escuras entre os ícones: acha a caixa de cada um"""
+    rgb = im.convert('RGB')
+    w, h = rgb.size
+    px = rgb.load()
+    dark = lambda c: sum(c) < 70
+    cols = [x for x in range(w) if sum(dark(px[x, y]) for y in range(0, h, 2)) > h / 2 * 0.9]
+    rows = [y for y in range(h) if sum(dark(px[x, y]) for x in range(0, w, 2)) > w / 2 * 0.9]
+    xs, ys = _runs(cols), _runs(rows)
+    if len(xs) != COLS + 1 or len(ys) != ROWS + 1:
+        return None
+    return [(xs[cx][1] + 1, ys[cy][1] + 1, xs[cx + 1][0], ys[cy + 1][0]) for cy in range(ROWS) for cx in range(COLS)]
+
+
 def reduce(cell):
     """16x16 pela cor mais comum de cada bloco (não borra como a média)"""
     w, h = cell.size
@@ -43,24 +71,33 @@ def reduce(cell):
             # o miolo do bloco, para não pegar a borda do pixel vizinho
             bw, bh = box.size
             box = box.crop((bw // 4, bh // 4, max(bw // 4 + 1, bw - bw // 4), max(bh // 4 + 1, bh - bh // 4)))
-            out.putpixel((x, y), Counter(box.getdata()).most_common(1)[0][0])
+            out.putpixel((x, y), Counter(list(box.getdata())).most_common(1)[0][0])
     return out
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('imagem')
-    ap.add_argument('--cores', type=int, default=24, help='cores por ícone depois de reduzir')
+    ap.add_argument('--cores', type=int, default=10, help='cores por ícone depois de reduzir')
+    ap.add_argument('--metodo', default='suave', choices=['suave', 'bloco'],
+                    help='suave: arte em outra resolução (Gemini); bloco: grade exata de 16x16 ampliada')
     ap.add_argument('--previa', default=None)
     a = ap.parse_args()
     im = Image.open(a.imagem).convert('RGBA')
-    im = im.crop(area(im))
-    W, H = im.size
+    boxes = cells(im)
+    if boxes is None:
+        im = im.crop(area(im))
+        W, H = im.size
+        boxes = [(cx * W // COLS, cy * H // ROWS, (cx + 1) * W // COLS, (cy + 1) * H // ROWS)
+                 for cy in range(ROWS) for cx in range(COLS)]
     icons = []
     for i, (power, name) in enumerate(ORDEM):
-        cx, cy = i % COLS, i // COLS
-        cell = im.crop((cx * W // COLS, cy * H // ROWS, (cx + 1) * W // COLS, (cy + 1) * H // ROWS))
-        icon = reduce(cell)
+        cell = im.crop(boxes[i])
+        if a.metodo == 'bloco':
+            icon = reduce(cell)
+        else:
+            #arte desenhada em outra resolução (Gemini): reduzir suave e depois limitar as cores
+            icon = ImageEnhance.Contrast(cell.convert('RGB').resize((16, 16), Image.LANCZOS)).enhance(1.15)
         icon = icon.convert('RGB').quantize(colors=a.cores, method=Image.MEDIANCUT).convert('RGBA')
         for c in ((0, 0), (15, 0), (0, 15), (15, 15)):
             icon.putpixel(c, (0, 0, 0, 0))  # cantos arredondados como nos talentos do Shattered
