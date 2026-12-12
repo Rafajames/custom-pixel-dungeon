@@ -17,7 +17,6 @@ import com.qsr.customspd.items.keys.Key;
 import com.qsr.customspd.items.potions.Potion;
 import com.qsr.customspd.items.potions.PotionOfHaste;
 import com.qsr.customspd.items.potions.PotionOfHealing;
-import com.qsr.customspd.items.potions.PotionOfStrength;
 import com.qsr.customspd.items.weapon.melee.MeleeWeapon;
 import com.qsr.customspd.actors.buffs.Buff;
 import com.qsr.customspd.actors.buffs.Haste;
@@ -49,7 +48,7 @@ public class PactCopy extends DirectableAlly {
 
 	private int armTier = 0;
 	private int follow = 0;
-	/** força da cópia: a do herói quando ela nasce, sobe com Poção de Força */
+	/** força da cópia: a do herói quando ela nasce */
 	private int str = 10;
 	/** o que é só dela: arma, armadura e poções que guarda para usar */
 	private MeleeWeapon weapon;
@@ -108,7 +107,7 @@ public class PactCopy extends DirectableAlly {
 	@Override public String name() { return "Cópia do Pacto"; }
 	@Override public String description() {
 		String d = "Uma cópia sua feita pelo pacto. Explora o andar sozinha, luta, pega o que encontra no chão "
-				+ "e muda de andar junto com você. Fica com poções de cura, força e velocidade e com armas e armaduras "
+				+ "e muda de andar junto com você. Fica com poções de cura e velocidade e com armas e armaduras "
 				+ "melhores que aguente; o resto vai para a sua mochila.";
 		d += "\n\nForça: " + str;
 		if (weapon != null) d += "\nArma: " + weapon.name();
@@ -233,7 +232,8 @@ public class PactCopy extends DirectableAlly {
 
 	/** o que a cópia fica para si: poções que ela usa, e arma ou armadura melhores que ela aguenta */
 	private boolean keeps(Item item) {
-		if (item instanceof PotionOfHealing || item instanceof PotionOfStrength || item instanceof PotionOfHaste) return true;
+		//só cura e velocidade; força e melhoria ficam para o herói
+		if (item instanceof PotionOfHealing || item instanceof PotionOfHaste) return true;
 		if (item instanceof MeleeWeapon) {
 			MeleeWeapon w = (MeleeWeapon) item;
 			if ((w.cursed && w.cursedKnown) || w.STRReq() > str) return false;
@@ -260,11 +260,7 @@ public class PactCopy extends DirectableAlly {
 	}
 
 	private void use(Item item) {
-		if (item instanceof PotionOfStrength) {
-			str += item.quantity();
-			drank((Potion) item);
-			sprite.showStatus(CharSprite.POSITIVE, "+" + item.quantity() + " força");
-		} else if (item instanceof Potion) {
+		if (item instanceof Potion) {
 			for (int i = 0; i < item.quantity(); i++) {
 				Potion one = com.watabou.utils.Reflection.newInstance(((Potion) item).getClass());
 				potions.add(one == null ? (Potion) item : one);
