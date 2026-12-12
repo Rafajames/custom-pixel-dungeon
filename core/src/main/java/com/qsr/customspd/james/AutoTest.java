@@ -1348,10 +1348,11 @@ public class AutoTest {
 			rat.pos = cell;
 			rat.HP = rat.HT = 500;
 			com.qsr.customspd.scenes.GameScene.add(rat);
+			int start = rat.HP; //a vida cresce com o andar (Scaling)
 			com.qsr.customspd.scenes.GameScene.add(com.qsr.customspd.actors.blobs.Blob.seed(cell, 20, com.qsr.customspd.actors.blobs.ToxicGas.class));
 			com.qsr.customspd.scenes.GameScene.add(com.qsr.customspd.actors.blobs.Blob.seed(cell, 2, com.qsr.customspd.actors.blobs.Fire.class));
 			GasBlast.check();
-			boolean ok = com.qsr.customspd.actors.blobs.Blob.volumeAt(cell, com.qsr.customspd.actors.blobs.ToxicGas.class) == 0 && rat.HP < 500;
+			boolean ok = com.qsr.customspd.actors.blobs.Blob.volumeAt(cell, com.qsr.customspd.actors.blobs.ToxicGas.class) == 0 && rat.HP < start;
 			com.qsr.customspd.actors.blobs.Blob fire = Dungeon.level.blobs.get(com.qsr.customspd.actors.blobs.Fire.class);
 			if (!ok) log("gas: sobrou=" + com.qsr.customspd.actors.blobs.Blob.volumeAt(cell, com.qsr.customspd.actors.blobs.ToxicGas.class)
 					+ " fogo=" + fire.cur[cell] + " hp=" + rat.HP);
