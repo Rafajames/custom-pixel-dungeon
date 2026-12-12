@@ -54,6 +54,9 @@ public class PactCopy extends DirectableAlly {
 	private MeleeWeapon weapon;
 	private Armor armor;
 	private ArrayList<Potion> potions = new ArrayList<>();
+	/** o que ela pegou para o herói: fica com ela até o herói tocar nela */
+	private ArrayList<Item> carried = new ArrayList<>();
+	private int gold = 0;
 
 	{
 		spriteClass = Sprite.class;
@@ -108,11 +111,12 @@ public class PactCopy extends DirectableAlly {
 	@Override public String description() {
 		String d = "Uma cópia sua feita pelo pacto. Explora o andar sozinha, luta, pega o que encontra no chão "
 				+ "e muda de andar junto com você. Fica com poções de cura e velocidade e com armas e armaduras "
-				+ "melhores que aguente; o resto vai para a sua mochila.";
+				+ "melhores que aguente; o resto ela carrega e entrega quando você toca nela.";
 		d += "\n\nForça: " + str;
 		if (weapon != null) d += "\nArma: " + weapon.name();
 		if (armor != null) d += "\nArmadura: " + armor.name();
 		if (!potions.isEmpty()) d += "\nPoções guardadas: " + potions.size();
+		if (!carried.isEmpty() || gold > 0) d += "\nCarregando para você: " + carried.size() + " itens e " + gold + " de ouro";
 		return d;
 	}
 
@@ -210,16 +214,14 @@ public class PactCopy extends DirectableAlly {
 		Item item = heap.peek();
 		String label = item.quantity() > 1 ? item.quantity() + "x " + item.name() : item.name();
 		if (item instanceof Gold) {
-			Dungeon.gold += item.quantity();
-			Statistics.goldCollected += item.quantity();
+			gold += item.quantity();
 			heap.pickUp();
 		} else if (keeps(item)) {
 			heap.pickUp();
 			use(item);
-		} else if (item.collect(hero().belongings.backpack)) {
-			heap.pickUp();
 		} else {
-			return false;
+			heap.pickUp();
+			carried.add(item);
 		}
 		if (sprite != null) {
 			sprite.showStatus(CharSprite.POSITIVE, label);
@@ -278,7 +280,35 @@ public class PactCopy extends DirectableAlly {
 
 	/** o que ela troca vai para a mochila do herói (ou fica no chão, se não couber) */
 	private void giveBack(Item item) {
-		if (!item.collect(hero().belongings.backpack)) Dungeon.level.drop(item, pos).sprite.drop();
+		carried.add(item);
+	}
+
+	public boolean carrying() {
+		return !carried.isEmpty() || gold > 0;
+	}
+
+	/** o herói tocou nela: entrega tudo que carrega */
+	@Override
+	public boolean interact(Char c) {
+		if (c != Dungeon.hero || (carried.isEmpty() && gold == 0)) return super.interact(c);
+		Hero h = (Hero) c;
+		int count = carried.size();
+		if (gold > 0) {
+			Dungeon.gold += gold;
+			Statistics.goldCollected += gold;
+			h.sprite.showStatus(CharSprite.NEUTRAL, "+" + gold + " ouro");
+			gold = 0;
+		}
+		for (Item item : carried) {
+			if (!item.collect(h.belongings.backpack)) Dungeon.level.drop(item, h.pos).sprite.drop();
+		}
+		carried.clear();
+		Sample.INSTANCE.play(Assets.Sounds.ITEM);
+		if (sprite != null) sprite.operate(c.pos);
+		if (count > 0) GLog.p("Sua cópia te entregou %d %s.", count, count == 1 ? "item" : "itens");
+		h.spend(1f);
+		h.busy();
+		return true;
 	}
 
 	/** bebe a cura ferida e a velocidade quando a luta começa */
@@ -321,6 +351,10 @@ public class PactCopy extends DirectableAlly {
 	public void die(Object cause) {
 		//o que era dela cai no chão
 		ArrayList<Item> own = new ArrayList<>(potions);
+		own.addAll(carried);
+		carried.clear();
+		if (gold > 0) own.add(new Gold(gold));
+		gold = 0;
 		if (weapon != null) own.add(weapon);
 		if (armor != null) own.add(armor);
 		potions.clear();
@@ -397,7 +431,7 @@ public class PactCopy extends DirectableAlly {
 		}
 	}
 
-	private static final String ARM = "arm_tier", FOLLOW = "follow", STR = "str", WEAPON = "weapon", ARMOR = "armor", POTIONS = "potions";
+	private static final String ARM = "arm_tier", FOLLOW = "follow", STR = "str", WEAPON = "weapon", ARMOR = "armor", POTIONS = "potions", CARRIED = "carried", GOLD = "gold";
 
 	@Override
 	public void storeInBundle(Bundle bundle) {
@@ -408,6 +442,8 @@ public class PactCopy extends DirectableAlly {
 		if (weapon != null) bundle.put(WEAPON, weapon);
 		if (armor != null) bundle.put(ARMOR, armor);
 		bundle.put(POTIONS, potions);
+		bundle.put(CARRIED, carried);
+		bundle.put(GOLD, gold);
 	}
 
 	@Override
@@ -420,6 +456,9 @@ public class PactCopy extends DirectableAlly {
 		if (bundle.contains(ARMOR)) armor = (Armor) bundle.get(ARMOR);
 		potions.clear();
 		for (com.watabou.utils.Bundlable b : bundle.getCollection(POTIONS)) potions.add((Potion) b);
+		carried.clear();
+		for (com.watabou.utils.Bundlable b : bundle.getCollection(CARRIED)) carried.add((Item) b);
+		gold = bundle.getInt(GOLD);
 	}
 
 	/** o desenho do herói com a aura girando atrás (a mesma dos inimigos campeões do Shattered) */

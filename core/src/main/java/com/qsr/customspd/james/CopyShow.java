@@ -68,6 +68,11 @@ public class CopyShow {
 		if (phase == 0) {
 			int row = y0 + H / 2, left = x0 + 1;
 			if (frame == 0) setup(l, hero, row, left);
+			if (frame == TRIGGER - 10) {
+				//herói nível 8: a cópia nasce com vida que dá para ver a luta
+				hero.lvl = 8;
+				hero.updateHT(true);
+			}
 			if (frame == TRIGGER) {
 				int made = PactCopy.create(hero, 1);
 				AutoTest.log((made == 1 ? "OK" : "FALHA") + " copia criada");
@@ -78,14 +83,28 @@ public class CopyShow {
 					}
 				}
 			}
-			//o herói fica parado: o tempo passa e a cópia age sozinha
-			if (frame > TRIGGER && hero.ready && frame < PLAY) hero.rest(false);
+			//o herói fica parado: o tempo passa e a cópia age sozinha; no fim ele toca nela para receber os itens
+			PactCopy copy = null;
+			for (Mob m : l.mobs) if (m instanceof PactCopy) copy = (PactCopy) m;
+			if (frame > TRIGGER && hero.ready && frame < PLAY) {
+				if (frame > PLAY - 160 && copy != null && copy.carrying() && copy.state != copy.HUNTING) { if (hero.handle(copy.pos)) hero.next(); }
+				else hero.rest(false);
+			}
 			camera(hero);
 			if (frame >= 4) capture(dir, String.format("copia_0_%03d", frame - 4));
 			frame++;
 			if (frame > PLAY) {
 				log(l);
+				com.qsr.customspd.levels.features.LevelTransition exit =
+						l.getTransition(com.qsr.customspd.levels.features.LevelTransition.Type.REGULAR_EXIT);
+				if (exit == null) {
+					AutoTest.log("FALHA copia: andar sem saída");
+					AutoTest.finish();
+					return;
+				}
 				phase = 1;
+				Level.beforeTransition();
+				InterlevelScene.curTransition = exit;
 				InterlevelScene.mode = InterlevelScene.Mode.DESCEND;
 				Game.switchScene(InterlevelScene.class);
 			}
