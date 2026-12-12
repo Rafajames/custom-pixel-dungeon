@@ -14,6 +14,7 @@ import com.qsr.customspd.items.Heap;
 import com.qsr.customspd.items.Item;
 import com.qsr.customspd.items.armor.Armor;
 import com.qsr.customspd.items.keys.Key;
+import com.qsr.customspd.journal.Notes;
 import com.qsr.customspd.items.potions.Potion;
 import com.qsr.customspd.items.potions.PotionOfHaste;
 import com.qsr.customspd.items.potions.PotionOfHealing;
@@ -111,7 +112,8 @@ public class PactCopy extends DirectableAlly {
 	@Override public String description() {
 		String d = "Uma cópia sua feita pelo pacto. Explora o andar sozinha, luta, pega o que encontra no chão "
 				+ "e muda de andar junto com você. Fica com poções de cura e velocidade e com armas e armaduras "
-				+ "melhores que aguente; o resto ela carrega e entrega quando você toca nela.";
+				+ "melhores que aguente; abre baús e portas com as chaves que achar; o resto ela carrega e entrega "
+				+ "quando você toca nela. Itens de missão ela deixa para você.";
 		d += "\n\nForça: " + str;
 		if (weapon != null) d += "\nArma: " + weapon.name();
 		if (armor != null) d += "\nArmadura: " + armor.name();
@@ -204,27 +206,94 @@ public class PactCopy extends DirectableAlly {
 		}
 	}
 
-	/** itens que a cópia deixa no chão: chaves, orvalho e lojas ficam para o herói */
-	private static boolean takeable(Heap heap) {
-		if (heap == null || heap.type != Heap.Type.HEAP || heap.isEmpty()) return false;
-		Item item = heap.peek();
-		return !(item instanceof Dewdrop) && !(item instanceof Key);
+	/** itens de missão (e o Amuleto) ficam para o herói; o resto ela pode pegar */
+	private static boolean questItem(Item item) {
+		String pkg = item.getClass().getName();
+		return pkg.startsWith("com.qsr.customspd.items.quest.")
+				|| item instanceof com.qsr.customspd.items.Amulet
+				|| item instanceof com.qsr.customspd.items.LostBackpack
+				|| item instanceof com.qsr.customspd.items.keys.SkeletonKey
+				|| item instanceof com.qsr.customspd.plants.Rotberry.Seed
+				|| item instanceof HammerQuest.Hammer
+				|| item instanceof com.qsr.customspd.james.boss.ArenaStuff.Gear;
 	}
 
-	/** pega o item em que está pisando; vai direto para a mochila do herói */
+	private <T extends Key> T key(Class<T> type) {
+		for (Item i : carried) {
+			if (type.isInstance(i) && Dungeon.levelName.equals(((Key) i).levelName)) return type.cast(i);
+		}
+		return null;
+	}
+
+	/** gasta uma chave dela deste andar */
+	private boolean useKey(Class<? extends Key> type) {
+		Key k = key(type);
+		if (k == null) return false;
+		if (k.quantity() > 1) k.quantity(k.quantity() - 1);
+		else carried.remove(k);
+		return true;
+	}
+
+	/** baú que ela consegue abrir agora (os trancados só com a chave certa) */
+	private boolean canOpen(Heap heap) {
+		switch (heap.type) {
+			case CHEST: case SKELETON: case REMAINS: case TOMB: return true;
+			case LOCKED_CHEST: return key(com.qsr.customspd.items.keys.GoldenKey.class) != null;
+			case CRYSTAL_CHEST: return key(com.qsr.customspd.items.keys.CrystalKey.class) != null;
+			default: return false;
+		}
+	}
+
+	private boolean takeable(Heap heap) {
+		if (heap == null || heap.isEmpty()) return false;
+		if (heap.type != Heap.Type.HEAP) return canOpen(heap);
+		Item item = heap.peek();
+		if (questItem(item)) return false;
+		//orvalho: só quando está ferida
+		if (item instanceof Dewdrop) return HP < HT;
+		return true;
+	}
+
+	/** abre o baú (como o herói faria) */
+	private void open(Heap heap) {
+		if (heap.type == Heap.Type.LOCKED_CHEST) useKey(com.qsr.customspd.items.keys.GoldenKey.class);
+		else if (heap.type == Heap.Type.CRYSTAL_CHEST) useKey(com.qsr.customspd.items.keys.CrystalKey.class);
+		if (heap.type == Heap.Type.SKELETON || heap.type == Heap.Type.REMAINS) Sample.INSTANCE.play(Assets.Sounds.BONES);
+		if (heap.type == Heap.Type.TOMB) {
+			//os espectros do túmulo aparecem em volta dela, não de você
+			com.qsr.customspd.actors.mobs.Wraith.spawnAround(pos, true);
+			heap.type = Heap.Type.REMAINS;
+		}
+		int real = Dungeon.hero.pos;
+		Dungeon.hero.pos = pos;
+		try {
+			heap.open(Dungeon.hero);
+		} finally {
+			Dungeon.hero.pos = real;
+		}
+		if (sprite != null) sprite.operate(pos);
+		GameScene.updateKeyDisplay();
+	}
+
+	/** pega o item em que está pisando (ou abre o baú) */
 	private boolean loot() {
 		Heap heap = Dungeon.level.heaps.get(pos);
 		if (!takeable(heap)) return false;
+		if (heap.type != Heap.Type.HEAP) {
+			open(heap);
+			return true;
+		}
 		Item item = heap.peek();
 		String label = item.quantity() > 1 ? item.quantity() + "x " + item.name() : item.name();
+		heap.pickUp();
 		if (item instanceof Gold) {
 			gold += item.quantity();
-			heap.pickUp();
+		} else if (item instanceof Dewdrop) {
+			HP = Math.min(HT, HP + Math.max(1, HT / 20) * item.quantity());
+			if (sprite != null) sprite.showStatus(CharSprite.POSITIVE, "+vida");
 		} else if (keeps(item)) {
-			heap.pickUp();
 			use(item);
 		} else {
-			heap.pickUp();
 			carried.add(item);
 		}
 		if (sprite != null) {
@@ -234,6 +303,25 @@ public class PactCopy extends DirectableAlly {
 		Sample.INSTANCE.play(Assets.Sounds.ITEM);
 		GLog.i("Sua cópia pegou: %s.", label);
 		return true;
+	}
+
+	/** porta trancada ao lado: abre se tiver a chave dela deste andar */
+	private boolean unlockNear() {
+		for (int n : PathFinder.NEIGHBOURS4) {
+			int c = pos + n;
+			int t = Dungeon.level.map[c];
+			if (t == com.qsr.customspd.levels.Terrain.LOCKED_DOOR && useKey(com.qsr.customspd.items.keys.IronKey.class)) {
+				com.qsr.customspd.levels.Level.set(c, com.qsr.customspd.levels.Terrain.DOOR);
+			} else if (t == com.qsr.customspd.levels.Terrain.CRYSTAL_DOOR && useKey(com.qsr.customspd.items.keys.CrystalKey.class)) {
+				com.qsr.customspd.levels.Level.set(c, com.qsr.customspd.levels.Terrain.EMPTY);
+				Sample.INSTANCE.play(Assets.Sounds.TELEPORT);
+			} else continue;
+			GameScene.updateMap(c);
+			if (sprite != null) sprite.operate(c);
+			GLog.i("Sua cópia destrancou uma porta.");
+			return true;
+		}
+		return false;
 	}
 
 	/** o que a cópia fica para si: poções que ela usa, e arma ou armadura melhores que ela aguenta */
@@ -304,7 +392,17 @@ public class PactCopy extends DirectableAlly {
 			gold = 0;
 		}
 		for (Item item : carried) {
-			if (!item.collect(h.belongings.backpack)) Dungeon.level.drop(item, h.pos).sprite.drop();
+			if (item instanceof Key) {
+				Notes.add((Key) item);
+				GameScene.updateKeyDisplay();
+			} else if (item instanceof com.qsr.customspd.items.EnergyCrystal) {
+				Dungeon.energy += item.quantity();
+			} else if (item instanceof com.qsr.customspd.items.journal.DocumentPage
+					|| item instanceof com.qsr.customspd.items.journal.Guidebook) {
+				item.doPickUp(h, h.pos);
+			} else if (!item.collect(h.belongings.backpack)) {
+				Dungeon.level.drop(item, h.pos).sprite.drop();
+			}
 		}
 		carried.clear();
 		Sample.INSTANCE.play(Assets.Sounds.ITEM);
@@ -385,6 +483,21 @@ public class PactCopy extends DirectableAlly {
 			if (d < bestD) { bestD = d; best = c; }
 		}
 		if (best != -1) return best;
+		//portas trancadas que ela consegue abrir: vai até o lado delas
+		boolean iron = key(com.qsr.customspd.items.keys.IronKey.class) != null;
+		boolean crystal = key(com.qsr.customspd.items.keys.CrystalKey.class) != null;
+		if (iron || crystal) {
+			for (int c = 0; c < walk.length; c++) {
+				int t = Dungeon.level.map[c];
+				if (!(iron && t == com.qsr.customspd.levels.Terrain.LOCKED_DOOR)
+						&& !(crystal && t == com.qsr.customspd.levels.Terrain.CRYSTAL_DOOR)) continue;
+				for (int n : PathFinder.NEIGHBOURS4) {
+					int d = PathFinder.distance[c + n];
+					if (walk[c + n] && d < bestD) { bestD = d; best = c + n; }
+				}
+			}
+			if (best != -1) return best;
+		}
 		for (int c = 0; c < walk.length; c++) {
 			if (!walk[c] || Dungeon.level.visited[c] || Dungeon.level.mapped[c]) continue;
 			int d = PathFinder.distance[c];
@@ -407,7 +520,7 @@ public class PactCopy extends DirectableAlly {
 			}
 			enemySeen = false;
 
-			if (loot()) {
+			if (loot() || unlockNear()) {
 				spend(TICK);
 				return true;
 			}
