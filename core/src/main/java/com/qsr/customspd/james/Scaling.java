@@ -25,10 +25,12 @@ public class Scaling {
 
 	public static final float HP = 0.035f, DMG = 0.02f, SKILL = 0.012f, XP = 0.02f, CAP = 0.21f;
 
-	/** andares além da profundidade do andar atual (0 fora do caminho principal) */
+	/** andares além da profundidade do andar atual; nas missões (fora do caminho) conta o andar mais fundo já visitado */
 	public static int extra() {
-		if (Dungeon.layout == null || Dungeon.levelName == null) return 0;
-		int n = Floors.number(Dungeon.levelName) - 1; //a cidade é o 1
+		if (Dungeon.layout == null || Dungeon.levelName == null || Dungeon.depth <= 0) return 0;
+		int number = Floors.number(Dungeon.levelName);
+		if (number == 0) number = Dungeon.deepestNumber();
+		int n = number - 1; //a cidade é o 1
 		return n <= 0 ? 0 : Math.max(0, n - Dungeon.depth);
 	}
 
