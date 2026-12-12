@@ -163,7 +163,7 @@ public class AutoTest {
 				hero.talents.clear();
 				com.qsr.customspd.actors.hero.Talent.initClassTalents(c, hero.talents);
 				com.qsr.customspd.actors.hero.Talent.initSubclassTalents(c.subClasses()[0], hero.talents);
-				if (c.armorAbilities().length > 0) for (com.qsr.customspd.actors.hero.Talent x : c.armorAbilities()[0].talents()) hero.talents.get(3).put(x, 0);
+				if (c.armorAbilities().length > 0) com.qsr.customspd.actors.hero.Talent.initArmorTalents(c.armorAbilities()[0], hero.talents);
 				//um ponto em cada poder até a faixa 4, como um herói no nível 25
 				hero.lvl = 45;
 				for (int tier = 1; tier <= 4; tier++) for (com.qsr.customspd.actors.hero.Talent x : Fists.powerTalents(c, tier)) hero.talents.get(tier - 1).put(x, 1);
@@ -891,9 +891,8 @@ public class AutoTest {
 				java.util.ArrayList<java.util.LinkedHashMap<com.qsr.customspd.actors.hero.Talent, Integer>> t = new java.util.ArrayList<>();
 				com.qsr.customspd.actors.hero.Talent.initClassTalents(c, t);
 				com.qsr.customspd.actors.hero.Talent.initSubclassTalents(c.subClasses()[0], t);
-				if (c.armorAbilities().length > 0) {
-					for (com.qsr.customspd.actors.hero.Talent x : c.armorAbilities()[0].talents()) t.get(3).put(x, 0);
-				}
+				if (c.armorAbilities().length > 0) com.qsr.customspd.actors.hero.Talent.initArmorTalents(c.armorAbilities()[0], t);
+				for (java.util.LinkedHashMap<com.qsr.customspd.actors.hero.Talent, Integer> tier : t) if (tier.size() > 4) throw new Exception("faixa com " + tier.size() + " talentos");
 				int capacity = 0, earned = base;
 				for (java.util.LinkedHashMap<com.qsr.customspd.actors.hero.Talent, Integer> tier : t) for (com.qsr.customspd.actors.hero.Talent x : tier.keySet()) capacity += x.maxPoints();
 				log((n == powers.length && capacity <= earned ? "OK" : "FALHA") + " poderes " + c.name() + " talentos=" + n

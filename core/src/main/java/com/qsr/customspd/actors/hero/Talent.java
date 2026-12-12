@@ -1031,8 +1031,10 @@ public enum Talent {
 		}
 		tierTalents.clear();
 
-		//tier 3
+		//tier 3: os personagens novos ficam só com o poder e os 3 da subclasse
+		boolean ownPowers = com.qsr.customspd.james.Fists.powersOf(cls) != null;
 		if (cleric) Collections.addAll(tierTalents, CLEANSE, LIGHT_READING);
+		else if (ownPowers) { /* nada */ }
 		else switch (cls.base()){
 			case WARRIOR: default:
 				Collections.addAll(tierTalents, HOLD_FAST, STRONGMAN);
@@ -1065,6 +1067,25 @@ public enum Talent {
 		//faixa 6, Mítica: igual para todos
 		for (Talent talent : new Talent[]{MT_SKIN, MT_CRIT, MT_THIRST, MT_SWIFT}){
 			talents.get(5).put(talent, 0);
+		}
+		if (ownPowers) for (int i : new int[]{0, 1, 4, 5}) limitTier(talents.get(i));
+	}
+
+	/** personagens novos: no máximo 4 talentos por faixa, o poder primeiro */
+	public static final int TIER_LIMIT = 4;
+
+	private static boolean hasPower(LinkedHashMap<Talent, Integer> tier){
+		for (Talent t : tier.keySet()) if (t.power >= 0) return true;
+		return false;
+	}
+
+	private static void limitTier(LinkedHashMap<Talent, Integer> tier){
+		if (!hasPower(tier)) return;
+		java.util.Iterator<Talent> it = tier.keySet().iterator();
+		int kept = 0;
+		while (it.hasNext()){
+			it.next();
+			if (++kept > TIER_LIMIT) it.remove();
 		}
 	}
 
@@ -1174,7 +1195,10 @@ public enum Talent {
 			talents.add(new LinkedHashMap<>());
 		}
 
+		//com poder na faixa 4 não cabe a Energia Heroica: fica o poder e os 3 da habilidade
+		boolean power = hasPower(talents.get(3));
 		for (Talent t : abil.talents()){
+			if (power && t == HEROIC_ENERGY) continue;
 			talents.get(3).put(t, 0);
 		}
 	}
