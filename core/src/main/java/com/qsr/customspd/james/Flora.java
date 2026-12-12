@@ -31,11 +31,11 @@ public class Flora {
 	/** visual próprio ou -1 */
 	public static int visual(int pos, int tile, boolean flat) {
 		if (tile == Terrain.FURROWED_GRASS) {
-			if (dry(pos)) return flat ? 106 : 171;
+			if (dry(pos)) return flat ? 106 : 174;
 			return DungeonTileSheet.tileVariance[pos] >= 50 ? (flat ? 105 : 170) : (flat ? 102 : 166);
 		}
 		if (tile == Terrain.GRASS && trodden(pos)) {
-			return dry(pos) ? (flat ? 107 : 172) : (flat ? 103 : 167);
+			return dry(pos) ? (flat ? 107 : 175) : (flat ? 103 : 173);
 		}
 		return -1;
 	}

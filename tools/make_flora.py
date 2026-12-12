@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Grama pisada com cogumelos/flores (James 09/12): normal, alternativo, pisado, seco e pisado+seco,
-nas 5 regiões e em 24 cenários de worlds/. Slots: plano 102/105/103/106/107, elevado 166/170/167/171/172."""
+nas 5 regiões e em 24 cenários de worlds/. Slots: plano 102/105/103/106/107, elevado 166/170/173/174/175 (167/168/171/172 são da camada de cima da grama alta, não usar)."""
 import numpy as np
 from PIL import Image
 from scipy.ndimage import label
@@ -54,7 +54,7 @@ for r,(A,B) in K.items():
 W={'caves':['crystal_caves','jade_caves','ruby_caves','sapphire_caves','turquoise_caves','magic_caves','gnoll_mines','spider_nest'],
    'city':['meadow','forest','deep_forest','jungle','wilds','water_garden','village','garden'],
    'halls':['dead_lands','necropolis','old_crypt','halloween','ghost_manor','gothichalls','torture_prison','fortress']}
-SL={'n':(102,166),'alt':(105,170),'trod':(103,167),'dry':(106,171),'trod_dry':(107,172)}
+SL={'n':(102,166),'alt':(105,170),'trod':(103,173),'dry':(106,174),'trod_dry':(107,175)}
 import os
 for kind,names in W.items():
     A,B=K[kind]
