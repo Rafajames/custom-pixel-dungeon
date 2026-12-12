@@ -1331,7 +1331,18 @@ public class AutoTest {
 			Fx.bossAura(hero);
 			new Ambient().update();
 			log((ok ? "OK" : "FALHA") + " efeitos varinhas=" + made);
-			log((com.qsr.customspd.items.wands.WandOfFrost.selfTest(hero) ? "OK" : "FALHA") + " varinha de gelo congela");
+			//o teste do gelo precisa de uma casa livre em linha reta ao lado do herói: tira inimigos encostados
+			int cleared = 0;
+			for (int n : com.watabou.utils.PathFinder.NEIGHBOURS4) {
+				com.qsr.customspd.actors.Char near = com.qsr.customspd.actors.Actor.findChar(hero.pos + n);
+				if (near instanceof Mob && near.alignment == com.qsr.customspd.actors.Char.Alignment.ENEMY) {
+					((Mob) near).destroy();
+					if (near.sprite != null) near.sprite.killAndErase();
+					cleared++;
+				}
+			}
+			log((com.qsr.customspd.items.wands.WandOfFrost.selfTest(hero) ? "OK" : "FALHA") + " varinha de gelo congela"
+					+ (cleared > 0 ? " (tirou " + cleared + " inimigos do lado)" : ""));
 			log((gas(hero) ? "OK" : "FALHA") + " gas explode");
 		} catch (Throwable e) {
 			log("FALHA efeitos: " + e);
