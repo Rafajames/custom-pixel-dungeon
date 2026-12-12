@@ -133,6 +133,10 @@ public class AutoTest {
 			com.qsr.customspd.actors.hero.HeroClass.FIGHTER, com.qsr.customspd.actors.hero.HeroClass.NECROMANCER};
 	private static int talentShot = 0, talentFrames = 0, talentLvl;
 	private static com.qsr.customspd.actors.hero.HeroClass talentCls;
+	private static com.qsr.customspd.actors.hero.HeroSubClass talentSub;
+	private static com.qsr.customspd.actors.hero.abilities.ArmorAbility talentAbil;
+	private static com.qsr.customspd.ui.TalentsPane talentPane;
+	private static float talentScroll;
 	private static ArrayList<java.util.LinkedHashMap<com.qsr.customspd.actors.hero.Talent, Integer>> talentOld;
 	private static Window talentWnd;
 
@@ -149,9 +153,13 @@ public class AutoTest {
 			try {
 				talentLvl = hero.lvl;
 				talentCls = hero.heroClass;
+				talentSub = hero.subClass;
+				talentAbil = hero.armorAbility;
 				talentOld = new ArrayList<>(hero.talents);
 				com.qsr.customspd.actors.hero.HeroClass c = TALENT_SHOTS[talentShot] == null ? hero.heroClass : TALENT_SHOTS[talentShot];
 				hero.heroClass = c;
+				hero.subClass = c.subClasses()[0];
+				hero.armorAbility = c.armorAbilities().length > 0 ? c.armorAbilities()[0] : null;
 				hero.talents.clear();
 				com.qsr.customspd.actors.hero.Talent.initClassTalents(c, hero.talents);
 				com.qsr.customspd.actors.hero.Talent.initSubclassTalents(c.subClasses()[0], hero.talents);
@@ -160,6 +168,7 @@ public class AutoTest {
 				hero.lvl = 45;
 				for (int tier = 1; tier <= 4; tier++) for (com.qsr.customspd.actors.hero.Talent x : Fists.powerTalents(c, tier)) hero.talents.get(tier - 1).put(x, 1);
 				final com.qsr.customspd.ui.TalentsPane pane = new com.qsr.customspd.ui.TalentsPane(com.qsr.customspd.ui.TalentButton.Mode.UPGRADE);
+				talentPane = pane;
 				talentWnd = new Window() {
 					{
 						add(pane);
@@ -168,6 +177,7 @@ public class AutoTest {
 						int max = (int) (com.qsr.customspd.scenes.PixelScene.uiCamera.height - 12);
 						resize(120, (int) Math.min(h, max));
 						pane.setRect(0, 0, 120, Math.min(h, max));
+						talentScroll = Math.max(0, h - max);
 					}
 				};
 				GameScene.show(talentWnd);
@@ -179,9 +189,15 @@ public class AutoTest {
 				return;
 			}
 		}
-		if (++talentFrames < 25) return;
+		if (++talentFrames == 25) {
+			shotWindow("talentos_" + hero.heroClass.name().toLowerCase() + "_1", talentWnd);
+			//a segunda foto mostra o fim da lista (faixas 4 a 6)
+			if (talentPane != null) talentPane.scrollTo(0, talentScroll);
+			return;
+		}
+		if (talentFrames < 35) return;
 		String name = "talentos_" + hero.heroClass.name().toLowerCase();
-		shotWindow(name, talentWnd);
+		shotWindow(name + "_2", talentWnd);
 		log("OK prévia " + name);
 		for (Gizmo g : Game.scene().snapshot()) if (g instanceof Window) ((Window) g).hide();
 		restoreTalents(hero);
@@ -194,6 +210,8 @@ public class AutoTest {
 		hero.talents.clear();
 		hero.talents.addAll(talentOld);
 		hero.heroClass = talentCls;
+		hero.subClass = talentSub;
+		hero.armorAbility = talentAbil;
 		hero.lvl = talentLvl;
 		talentOld = null;
 	}
