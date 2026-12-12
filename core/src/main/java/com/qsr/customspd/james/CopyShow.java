@@ -122,7 +122,7 @@ public class CopyShow {
 			for (Mob m : l.mobs) if (m instanceof PactCopy && l.distance(m.pos, hero.pos) <= 2) near = true;
 			AutoTest.log((near ? "OK" : "FALHA") + " copia desceu junto (" + Dungeon.levelName + ")");
 		}
-		if (frame > 20 && hero.ready && frame < AFTER - 10) hero.rest(false);
+		//no andar novo o herói fica parado (sem passar turno): a cópia explora sozinha com os passos livres
 		camera(hero);
 		capture(dir, String.format("copia_1_%03d", frame));
 		frame++;

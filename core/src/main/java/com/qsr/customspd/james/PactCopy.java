@@ -506,6 +506,37 @@ public class PactCopy extends DirectableAlly {
 		return best;
 	}
 
+	/** tempo real entre os passos livres (enquanto você está parado) */
+	private static final float FREE_STEP = 0.3f;
+
+	/**
+	 * Passo livre: com você parado esperando o toque e nenhum inimigo à vista dela, a cópia continua explorando
+	 * sozinha, sem gastar turno do jogo. Luta só acontece no ritmo normal dos turnos.
+	 */
+	boolean freeStep() {
+		Hero h = Dungeon.hero;
+		if (h == null || !h.isAlive() || !h.ready || !isAlive() || paralysed > 0 || rooted) return false;
+		if (GameScene.showingWindow() || GameScene.interfaceBlockingHero()) return false;
+		if (state != WANDERING || defendingPos != -1 || follow > 0) return false;
+		if (sprite == null || sprite.isMoving || buff(com.qsr.customspd.actors.buffs.Vertigo.class) != null) return false;
+		if (fieldOfView == null || fieldOfView.length != Dungeon.level.length()) return false;
+		for (Mob m : Dungeon.level.mobs) {
+			if (m.alignment == Char.Alignment.ENEMY && (fieldOfView[m.pos] || Dungeon.level.heroFOV[m.pos])) return false;
+		}
+		if (loot() || unlockNear()) {
+			reveal();
+			return true;
+		}
+		int dest = goal();
+		if (dest == -1 || dest == pos || (dest == h.pos && Dungeon.level.adjacent(pos, dest))) return false;
+		int oldPos = pos;
+		if (!getCloser(dest)) return false;
+		target = dest;
+		moveSprite(oldPos, pos);
+		reveal();
+		return true;
+	}
+
 	private class Explore extends Mob.Wandering {
 
 		@Override
@@ -580,6 +611,27 @@ public class PactCopy extends DirectableAlly {
 
 	/** o desenho do herói com a aura girando atrás (a mesma dos inimigos campeões do Shattered) */
 	public static class Sprite extends MirrorSprite {
+
+		private float clock = 0;
+
+		@Override
+		public void update() {
+			super.update();
+			if (!(ch instanceof PactCopy) || !(com.watabou.noosa.Game.scene() instanceof GameScene)) return;
+			clock += com.watabou.noosa.Game.elapsed;
+			if (clock >= FREE_STEP) {
+				clock = 0;
+				((PactCopy) ch).freeStep();
+			}
+		}
+
+		/** terminou de andar: volta a ficar parada, em vez de correr no lugar */
+		@Override
+		public void onComplete(com.watabou.noosa.tweeners.Tweener tweener) {
+			boolean wasMotion = tweener == motion;
+			super.onComplete(tweener);
+			if (wasMotion && curAnim == run) idle();
+		}
 
 		@Override
 		public void link(Char ch) {
