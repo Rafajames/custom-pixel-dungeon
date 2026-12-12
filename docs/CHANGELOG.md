@@ -1,5 +1,10 @@
 # Changelog
 
+## Aldeia sempre é o começo
+
+- **Mods**: com mods como Exotic Dungeon, Little Dragons! ou More Mobs ativos, o jogo pulava a aldeia e começava
+  no andar 1. Agora a aldeia é sempre o começo, com ou sem mod.
+
 ## Varinha de terra sem pedras caindo sem parar
 
 - Quando o tiro da varinha de terra caía perto de água, a poça de lama ficava soltando pedras do teto por 8 turnos,

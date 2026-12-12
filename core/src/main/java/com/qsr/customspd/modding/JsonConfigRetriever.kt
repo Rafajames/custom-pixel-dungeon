@@ -37,8 +37,11 @@ object JsonConfigRetriever {
     fun withTown(base: JsonObject, layout: JsonObject): JsonObject {
         val dungeon = layout["dungeon"]!!.jsonObject
         val start = layout["start"]!!.jsonPrimitive.content
-        //mod com uma "Town" própria que não é o começo: não mexe
-        if (start != "Town" && dungeon.containsKey("Town")) return layout
+        //mod com uma "Town" própria (diferente da aldeia) que não é o começo: não mexe.
+        //Mods com "merge": true herdam a aldeia do jogo mas trazem "start": "1"; nesse caso a
+        //aldeia continua sendo o começo
+        val baseTown = base["dungeon"]!!.jsonObject["Town"]
+        if (start != "Town" && dungeon.containsKey("Town") && dungeon["Town"] != baseTown) return layout
         var town = (dungeon["Town"] ?: base["dungeon"]!!.jsonObject["Town"]!!).jsonObject
         val first = if (start == "Town") town["exits"]!!.jsonArray[0].jsonPrimitive.content else start
         val level = dungeon[first]?.jsonObject ?: return layout
