@@ -400,7 +400,7 @@ public class Hero extends Char {
 		return lvl < (Talent.tierLevelThresholds[tier] - 1)
 			|| (tier == 3 && subClass == HeroSubClass.NONE)
 			|| (tier >= 4 && armorAbility == null)
-			|| (tier == 5 && subClass == HeroSubClass.NONE);
+			|| (tier >= 5 && subClass == HeroSubClass.NONE);
 	}
 
 	public int talentPointsAvailable(int tier){
@@ -684,6 +684,7 @@ public class Hero extends Char {
 		float speed = super.speed();
 
 		speed *= RingOfHaste.speedMultiplier(this);
+		speed *= 1f + 0.05f * pointsInTalent(Talent.MT_SWIFT); //faixa Mítica
 		
 		if (belongings.armor() != null) {
 			speed = belongings.armor().speedFactor(this, speed);

@@ -28,6 +28,12 @@ public class CheatsTab extends Component {
 				protected void onClick() {
 					super.onClick();
 					Cheats.set(index, checked());
+					//Difícil e Pesadelo: um ou outro
+					int other = index == Cheats.HARD ? Cheats.NIGHTMARE : index == Cheats.NIGHTMARE ? Cheats.HARD : -1;
+					if (other >= 0 && checked()) {
+						Cheats.set(other, false);
+						boxes[other].checked(false);
+					}
 				}
 			};
 			boxes[i].checked(Cheats.get(i));

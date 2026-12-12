@@ -559,6 +559,7 @@ public class AutoTest {
 			talents();
 			masterKey();
 			infinito();
+			escala();
 			trinkets();
 			cleric();
 			novidades();
@@ -753,8 +754,8 @@ public class AutoTest {
 		for (int tier = 1; tier <= com.qsr.customspd.actors.hero.Talent.MAX_TALENT_TIERS; tier++) {
 			for (com.qsr.customspd.actors.hero.Talent t : hero.talents.get(tier-1).keySet()) capacity += t.maxPoints();
 		}
-		hero.lvl = 41;
-		int points = com.qsr.customspd.actors.hero.Hero.talentPointsEarned(41);
+		hero.lvl = com.qsr.customspd.actors.hero.Hero.MAX_LEVEL;
+		int points = com.qsr.customspd.actors.hero.Hero.talentPointsEarned(hero.lvl);
 		//tudo numa faixa só tem de sair do saldo de todas
 		int before = hero.talentPool();
 		com.qsr.customspd.actors.hero.Talent first = hero.talents.get(0).keySet().iterator().next();
@@ -764,7 +765,7 @@ public class AutoTest {
 		hero.talents.get(0).put(first, had);
 		if (!shared) points = -1;
 		hero.lvl = oldLvl;
-		log((points >= capacity ? "OK" : "FALHA") + " talentos nivel41 " + hero.heroClass.name() + " pontos=" + points + " capacidade=" + capacity);
+		log((points >= capacity ? "OK" : "FALHA") + " talentos nivel50 " + hero.heroClass.name() + " pontos=" + points + " capacidade=" + capacity);
 	}
 
 	/** Chave Esqueleto: equipada abre com carga, gasta a carga e recarrega com o tempo */
@@ -782,6 +783,36 @@ public class AutoTest {
 		hero.belongings.misc = old;
 		boolean ok = readyOk && used && empty && recharged;
 		log((ok ? "OK" : "FALHA") + " chave pronta=" + readyOk + " usou2=" + used + " vazia=" + empty + " recarregou=" + recharged);
+	}
+
+	/** inimigos crescem andar a andar; Difícil e Pesadelo por cima; faixas 5 e 6 de talentos */
+	private static void escala() {
+		try {
+			int e = Scaling.extra();
+			com.qsr.customspd.actors.mobs.Rat base = new com.qsr.customspd.actors.mobs.Rat();
+			com.qsr.customspd.actors.mobs.Rat r = new com.qsr.customspd.actors.mobs.Rat();
+			Scaling.onSpawn(r);
+			int want = Math.round(base.HT * (1f + Scaling.HP * e));
+			boolean hp = r.HT == want && r.HP == r.HT;
+			boolean cap = r.maxLvl == base.maxLvl + Math.round(Scaling.CAP * e);
+			Cheats.set(Cheats.HARD, true);
+			float hard = Scaling.damage(r) / (1f + Scaling.DMG * e);
+			Cheats.set(Cheats.HARD, false);
+			Cheats.set(Cheats.NIGHTMARE, true);
+			float night = Scaling.damage(r) / (1f + Scaling.DMG * e);
+			boolean both = Cheats.challenge() && Cheats.nightmare();
+			Cheats.set(Cheats.NIGHTMARE, false);
+			boolean modes = Math.abs(hard - 1.3f) < 0.01f && Math.abs(night - 1.6f) < 0.01f && both && !Cheats.challenge();
+			boolean ally = Scaling.hp(Dungeon.hero) == 1f;
+			boolean tiers = com.qsr.customspd.actors.hero.Talent.MAX_TALENT_TIERS == 6
+					&& Dungeon.hero.talents.get(5).containsKey(com.qsr.customspd.actors.hero.Talent.MT_CRIT);
+			boolean ok = e > 0 && hp && cap && modes && ally && tiers;
+			log((ok ? "OK" : "FALHA") + " escala andar=" + Floors.number(Dungeon.levelName) + " extra=" + e
+					+ " rato vida " + base.HT + "->" + r.HT + " limite " + base.maxLvl + "->" + r.maxLvl
+					+ " dificil=" + hard + " pesadelo=" + night + " heroi=" + ally + " faixa6=" + tiers);
+		} catch (Throwable t) {
+			log("FALHA escala: " + t);
+		}
 	}
 
 	/** Cargas infinitas: runa, chave, varinha, artefato e armadura não perdem carga */

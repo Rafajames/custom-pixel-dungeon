@@ -553,17 +553,7 @@ public abstract class Level implements Bundlable {
 		m = com.qsr.customspd.james.NewMobs.maybe(m);
 		m = com.qsr.customspd.james.boss.RareMobs.maybe(m);
 		ChampionEnemy.rollForChampion(m);
-		//a região é longa: os inimigos ganham vida e continuam dando experiência conforme se avança
-		float progress = Dungeon.regionProgress();
-		if (progress > 0) {
-			m.HT = Math.round(m.HT * (1f + 0.5f * progress));
-			m.HP = m.HT;
-			m.maxLvl += Math.round(6 * progress);
-		}
-		if (com.qsr.customspd.james.Cheats.challenge() && Dungeon.depth > 1) {
-			m.HT = Math.round(m.HT * com.qsr.customspd.james.Cheats.challengeFactor());
-			m.HP = m.HT;
-		}
+		//vida, XP e limite de nível crescem andar a andar: ver james/Scaling (Mob.onAdd)
 		return m;
 	}
 

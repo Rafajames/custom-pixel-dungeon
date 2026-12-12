@@ -108,7 +108,10 @@ public class TalentsPane extends ScrollPane {
 			blockText = PixelScene.renderTextBlock(Messages.get(this, "unlock_tier4"), 6);
 			content.add(blockText);
 		} else if (tiersAvailable == 4 && mode != TalentButton.Mode.INFO) {
-			blockText = PixelScene.renderTextBlock("Alcance o nível 36 para liberar a faixa Lendária.", 6);
+			blockText = PixelScene.renderTextBlock("Alcance o nível 30 para liberar a faixa Lendária.", 6);
+			content.add(blockText);
+		} else if (tiersAvailable == 5 && mode != TalentButton.Mode.INFO) {
+			blockText = PixelScene.renderTextBlock("Alcance o nível 40 para liberar a faixa Mítica.", 6);
 			content.add(blockText);
 		} else {
 			blockText = null;

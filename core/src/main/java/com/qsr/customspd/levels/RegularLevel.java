@@ -224,7 +224,9 @@ public abstract class RegularLevel extends Level {
 		if (feeling == Feeling.LARGE){
 			mobs = (int)Math.ceil(mobs * 1.33f);
 		}
-		if (com.qsr.customspd.james.Cheats.challenge()) mobs *= 2;
+		//Difícil: metade a mais de inimigos; Pesadelo: o dobro
+		if (com.qsr.customspd.james.Cheats.nightmare()) mobs *= 2;
+		else if (com.qsr.customspd.james.Cheats.challenge()) mobs = Math.round(mobs * 1.5f);
 		return mobs;
 	}
 	

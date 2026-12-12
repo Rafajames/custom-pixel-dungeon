@@ -1,5 +1,22 @@
 # Changelog
 
+## Equilíbrio: inimigos crescem andar a andar
+
+- **Inimigos acompanham o herói**: a cada andar descido, os inimigos ganham +3,5% de vida, +2% de dano e +1,2% de
+  acerto e esquiva, e dão +2% de XP. Antes eles ficavam iguais por uns 20 andares seguidos enquanto o herói juntava
+  melhorias. Vale também para os chefes. A força segue o andar, não o nível do herói, então evoluir continua valendo.
+- **XP até o nível 50**: o limite de nível de cada inimigo (acima dele não dá XP) sobe com o andar. A conta dá perto
+  do nível 30 no andar 70 e do 50 perto do fim.
+- **Faixa 5 (Lendária)** agora abre no nível 30 (era 36).
+- **Faixa 6 (Mítica)** nova, no nível 40, igual para todos: Pele de Pedra (menos dano recebido), Golpe Certeiro
+  (chance de dano dobrado), Sede de Sangue (cura parte do dano causado) e Passo do Vento (anda mais rápido).
+- **Modo Difícil** (era Modo Desafio): inimigos com +30% de vida e dano, metade a mais de inimigos e campeões.
+  Não cresce mais com o nível do herói.
+- **Modo Pesadelo** novo: +60% de vida e dano, o dobro de inimigos e campeões. Difícil e Pesadelo são um ou outro.
+- **Tudo que facilita vem desligado** num jogo novo (vida e cargas infinitas, sem fome, kit inicial, flechas que
+  voltam, pegar ao passar...). Só os efeitos de impacto e a 2ª fileira de atalhos vêm ligados. Dá para ligar o que
+  quiser em Ajustes > Modo James.
+
 ## Cargas infinitas valem para tudo
 
 - Com **Cargas infinitas** ligado, a **Runa de Teleporte** não gasta mais carga, e se estiver vazia enche sozinha.
