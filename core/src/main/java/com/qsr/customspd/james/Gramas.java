@@ -119,6 +119,11 @@ public class Gramas {
 		ArrayList<Gizmo> all = g.snapshot();
 		for (Gizmo z : all) {
 			if (z instanceof DungeonTilemap) ((DungeonTilemap) z).retexture(tex);
+			//desenhos próprios do andar (CustomTilemap) cobririam a cena
+			else if (z instanceof com.watabou.noosa.Tilemap) {
+				if (z.visible) AutoTest.log("OK gramas escondeu " + z.getClass().getSimpleName());
+				z.visible = false;
+			}
 			else if (z instanceof Group) retexture((Group) z, tex);
 		}
 	}
