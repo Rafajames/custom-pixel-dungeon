@@ -133,8 +133,10 @@ public class Fists extends Item {
 		int[][] tiers = tiersOf(hero.heroClass);
 		if (tiers == null) return;
 		PowerCore pc = Buff.affect(hero, PowerCore.class);
-		Talent first = Talent.ofPower(tiers[0][0]);
-		if (first != null && hero.pointsInTalent(first) == 0){
+		//os poderes da faixa 1 vêm de graça (o Elemental tem dois)
+		for (int p : tiers[0]){
+			Talent first = Talent.ofPower(p);
+			if (first == null || hero.pointsInTalent(first) > 0) continue;
 			pc.gifted++;
 			hero.upgradeTalent(first);
 		}

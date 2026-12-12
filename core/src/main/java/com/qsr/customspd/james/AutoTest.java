@@ -858,7 +858,7 @@ public class AutoTest {
 				ok &= Fists.of(hero) != null;
 				log((ok ? "OK" : "FALHA") + " poderes viraram talentos " + cls.name());
 			}
-			int earned = com.qsr.customspd.actors.hero.Hero.talentPointsEarned(com.qsr.customspd.actors.hero.Hero.MAX_LEVEL) + 1;
+			int base = com.qsr.customspd.actors.hero.Hero.talentPointsEarned(com.qsr.customspd.actors.hero.Hero.MAX_LEVEL);
 			for (com.qsr.customspd.actors.hero.HeroClass c : com.qsr.customspd.actors.hero.HeroClass.values()) {
 				int[] powers = Fists.powersOf(c);
 				if (powers == null) continue;
@@ -875,7 +875,7 @@ public class AutoTest {
 				if (c.armorAbilities().length > 0) {
 					for (com.qsr.customspd.actors.hero.Talent x : c.armorAbilities()[0].talents()) t.get(3).put(x, 0);
 				}
-				int capacity = 0;
+				int capacity = 0, earned = base + Fists.powerTalents(c, 1).size();
 				for (java.util.LinkedHashMap<com.qsr.customspd.actors.hero.Talent, Integer> tier : t) for (com.qsr.customspd.actors.hero.Talent x : tier.keySet()) capacity += x.maxPoints();
 				log((n == powers.length && capacity <= earned ? "OK" : "FALHA") + " poderes " + c.name() + " talentos=" + n
 						+ " capacidade=" + capacity + " pontos=" + earned);
