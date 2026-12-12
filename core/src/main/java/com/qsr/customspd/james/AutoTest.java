@@ -492,7 +492,7 @@ public class AutoTest {
 			for (int i = 0; i < Cheats.KEYS.length; i++) Cheats.set(i, i == 0 || i == 1);
 			if (index < 0) {
 				SPDSettings.intro(false);
-				GamesInProgress.selectedClass = HeroClass.ARCHER;
+				GamesInProgress.selectedClass = CopyShow.ON ? HeroClass.SUMMONER : HeroClass.ARCHER;
 				GamesInProgress.curSlot = 1;
 				Dungeon.hero = null;
 				Dungeon.daily = Dungeon.dailyReplay = false;
@@ -503,6 +503,12 @@ public class AutoTest {
 				InterlevelScene.returnPos = -1;
 			}
 			Game.switchScene(InterlevelScene.class);
+			return;
+		}
+
+		//prévia da cópia: segue gravando enquanto os dois descem para o andar seguinte
+		if (CopyShow.travelling()) {
+			CopyShow.frame(DIR);
 			return;
 		}
 
@@ -544,7 +550,10 @@ public class AutoTest {
 		}
 
 		if (Vitrine.ON) {
-			if (frames >= 20) Vitrine.frame(DIR);
+			if (frames >= 20) {
+				if (CopyShow.ON) CopyShow.frame(DIR);
+				else Vitrine.frame(DIR);
+			}
 			return;
 		}
 

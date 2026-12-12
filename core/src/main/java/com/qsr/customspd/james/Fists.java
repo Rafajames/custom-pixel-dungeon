@@ -63,7 +63,7 @@ public class Fists extends Item {
 			"Raio que atinge o alvo e os inimigos próximos.", "Joga o inimigo ao lado para longe e paralisa.",
 			"Onda ao seu redor: empurra e machuca todos perto.", "Aparece ao lado do inimigo e ataca.",
 			"Feixe de energia em linha reta, dano enorme.", "Corte à distância que atinge tudo no caminho.",
-			"Mais dano e velocidade por 15 turnos.", "Chama um aliado.", "Chama três aliados.",
+			"Mais dano e velocidade por 15 turnos.", "Chama uma cópia sua que explora, luta, pega itens e muda de andar com você.", "Chama três cópias suas (cada uma com menos vida).",
 			"Golpe que congela o inimigo ao lado.",
 			"Meteoros caem na área escolhida.", "Puxa os inimigos para um ponto e machuca.", "Congela os inimigos à sua volta.",
 			"Disparo de luz à distância que atordoa o inimigo.", "Sua arma causa dano sagrado extra por 50 turnos.",
@@ -962,20 +962,7 @@ public class Fists extends Item {
 	}
 
 	private boolean summon(Hero hero, int amount){
-		int made = 0;
-		for (int n : PathFinder.NEIGHBOURS8){
-			int c = hero.pos + n;
-			if (made < amount && Dungeon.level.passable[c] && Actor.findChar(c) == null){
-				MirrorImage ally = new MirrorImage();
-				ally.duplicate(hero);
-				GameScene.add(ally);
-				ClassTalents.onAlly(ally);
-				ScrollOfTeleportation.appear(ally, c);
-				Dungeon.level.occupyCell(ally);
-				Fx.vortex(c, 0x66FF99, 1.2f);
-				made++;
-			}
-		}
+		int made = PactCopy.create(hero, amount);
 		if (made == 0) GLog.w("Não há espaço para invocar.");
 		return made > 0;
 	}

@@ -1,0 +1,449 @@
+package com.qsr.customspd.james;
+
+import com.qsr.customspd.Assets;
+import com.qsr.customspd.Dungeon;
+import com.qsr.customspd.Statistics;
+import com.qsr.customspd.actors.Actor;
+import com.qsr.customspd.actors.Char;
+import com.qsr.customspd.actors.hero.Hero;
+import com.qsr.customspd.actors.mobs.Mob;
+import com.qsr.customspd.actors.mobs.npcs.DirectableAlly;
+import com.qsr.customspd.items.Dewdrop;
+import com.qsr.customspd.items.Gold;
+import com.qsr.customspd.items.Heap;
+import com.qsr.customspd.items.Item;
+import com.qsr.customspd.items.armor.Armor;
+import com.qsr.customspd.items.keys.Key;
+import com.qsr.customspd.items.potions.Potion;
+import com.qsr.customspd.items.potions.PotionOfHaste;
+import com.qsr.customspd.items.potions.PotionOfHealing;
+import com.qsr.customspd.items.potions.PotionOfStrength;
+import com.qsr.customspd.items.weapon.melee.MeleeWeapon;
+import com.qsr.customspd.actors.buffs.Buff;
+import com.qsr.customspd.actors.buffs.Haste;
+import java.util.ArrayList;
+import com.qsr.customspd.items.scrolls.ScrollOfTeleportation;
+import com.qsr.customspd.scenes.GameScene;
+import com.qsr.customspd.sprites.CharSprite;
+import com.qsr.customspd.sprites.MirrorSprite;
+import com.qsr.customspd.utils.GLog;
+import com.watabou.noosa.audio.Sample;
+import com.watabou.utils.BArray;
+import com.watabou.utils.Bundle;
+import com.watabou.utils.PathFinder;
+import com.watabou.utils.Random;
+
+/**
+ * Cópia do Pacto (Invocar Aliado e Exército do Invocador): tem o desenho do herói com uma aura girando,
+ * explora o andar sozinha, luta com o que encontra, pega o que está no chão (vai para a mochila do herói)
+ * e acompanha o herói quando ele muda de andar.
+ */
+public class PactCopy extends DirectableAlly {
+
+	/** cor da aura que mostra que é cópia */
+	public static final int AURA = 0x66FFCC;
+	/** quantas cópias podem existir ao mesmo tempo; a mais antiga some quando passa disso */
+	public static final int MAX = 3;
+	/** turnos que ela fica do seu lado depois que você manda ela te seguir */
+	private static final int FOLLOW_TURNS = 20;
+
+	private int armTier = 0;
+	private int follow = 0;
+	/** força da cópia: a do herói quando ela nasce, sobe com Poção de Força */
+	private int str = 10;
+	/** o que é só dela: arma, armadura e poções que guarda para usar */
+	private MeleeWeapon weapon;
+	private Armor armor;
+	private ArrayList<Potion> potions = new ArrayList<>();
+
+	{
+		spriteClass = Sprite.class;
+		HP = HT = 10;
+		EXP = 0;
+		WANDERING = new Explore();
+		state = WANDERING;
+	}
+
+	/** chama cópias em volta do herói; cada uma recebe uma parte da vida dele */
+	public static int create(Hero hero, int amount) {
+		int made = 0;
+		int share = amount <= 1 ? 50 : 30;
+		for (int n : PathFinder.NEIGHBOURS8) {
+			if (made >= amount) break;
+			int c = hero.pos + n;
+			if (!Dungeon.level.passable[c] || Dungeon.level.avoid[c] || Actor.findChar(c) != null) continue;
+			trim();
+			PactCopy copy = new PactCopy();
+			copy.HP = copy.HT = Math.max(10, hero.HT * share / 100);
+			copy.armTier = hero.tier();
+			copy.str = hero.STR();
+			copy.pos = c;
+			GameScene.add(copy);
+			ClassTalents.onAlly(copy);
+			ScrollOfTeleportation.appear(copy, c);
+			Dungeon.level.occupyCell(copy);
+			Fx.vortex(c, AURA, 1.2f);
+			made++;
+		}
+		return made;
+	}
+
+	/** passou do limite: a cópia mais antiga se desfaz */
+	private static void trim() {
+		int count = 0;
+		PactCopy oldest = null;
+		for (Mob m : Dungeon.level.mobs) {
+			if (m instanceof PactCopy) {
+				count++;
+				if (oldest == null) oldest = (PactCopy) m;
+			}
+		}
+		if (count >= MAX && oldest != null) oldest.die(null);
+	}
+
+	private Hero hero() {
+		return Dungeon.hero;
+	}
+
+	@Override public String name() { return "Cópia do Pacto"; }
+	@Override public String description() {
+		String d = "Uma cópia sua feita pelo pacto. Explora o andar sozinha, luta, pega o que encontra no chão "
+				+ "e muda de andar junto com você. Fica com poções de cura, força e velocidade e com armas e armaduras "
+				+ "melhores que aguente; o resto vai para a sua mochila.";
+		d += "\n\nForça: " + str;
+		if (weapon != null) d += "\nArma: " + weapon.name();
+		if (armor != null) d += "\nArmadura: " + armor.name();
+		if (!potions.isEmpty()) d += "\nPoções guardadas: " + potions.size();
+		return d;
+	}
+
+	@Override
+	public int damageRoll() {
+		//com arma própria bate com ela inteira; sem arma, copia a do herói com 70% do dano
+		if (weapon != null) return weapon.damageRoll(this);
+		Hero h = hero();
+		int dmg = h.belongings.weapon() != null ? h.belongings.weapon().damageRoll(this) : h.damageRoll();
+		return Math.max(1, Math.round(dmg * 0.7f));
+	}
+
+	@Override
+	public int attackSkill(Char target) {
+		Hero h = hero();
+		int skill = 9 + h.lvl;
+		if (weapon != null) skill *= weapon.accuracyFactor(this, target);
+		else if (h.belongings.attackingWeapon() != null) skill *= h.belongings.attackingWeapon().accuracyFactor(this, target);
+		return skill;
+	}
+
+	@Override
+	public int defenseSkill(Char enemy) {
+		return Math.round(4 + hero().lvl * 0.8f);
+	}
+
+	@Override
+	public int drRoll() {
+		Hero h = hero();
+		int dr = super.drRoll();
+		Armor a = armor != null ? armor : h.belongings.armor();
+		if (a != null) dr += Random.NormalIntRange(a.DRMin(), a.DRMax()) / (armor != null ? 1 : 2);
+		return dr;
+	}
+
+	@Override
+	public void followHero() {
+		super.followHero();
+		follow = FOLLOW_TURNS;
+	}
+
+	@Override
+	public void defendPos(int cell) {
+		super.defendPos(cell);
+		follow = 0;
+	}
+
+	@Override
+	public void targetChar(Char ch) {
+		super.targetChar(ch);
+		follow = 0;
+	}
+
+	@Override
+	protected boolean act() {
+		Hero h = hero();
+		if (h == null || !h.isAlive()) {
+			return super.act();
+		}
+		int tier = armor != null ? armor.tier : h.tier();
+		if (tier != armTier) {
+			armTier = tier;
+			if (sprite instanceof Sprite) ((Sprite) sprite).updateArmor(armTier);
+		}
+		drinkIfNeeded();
+		boolean result = super.act();
+		reveal();
+		return result;
+	}
+
+	/** o que a cópia vê fica marcado no mapa do herói */
+	private void reveal() {
+		if (fieldOfView == null || Dungeon.level == null) return;
+		boolean changed = false;
+		for (int c = 0; c < fieldOfView.length; c++) {
+			if (fieldOfView[c] && !Dungeon.level.visited[c]) {
+				Dungeon.level.visited[c] = true;
+				changed = true;
+			}
+		}
+		if (changed) GameScene.updateFog(pos, viewDistance + 1);
+	}
+
+	/** itens que a cópia deixa no chão: chaves, orvalho e lojas ficam para o herói */
+	private static boolean takeable(Heap heap) {
+		if (heap == null || heap.type != Heap.Type.HEAP || heap.isEmpty()) return false;
+		Item item = heap.peek();
+		return !(item instanceof Dewdrop) && !(item instanceof Key);
+	}
+
+	/** pega o item em que está pisando; vai direto para a mochila do herói */
+	private boolean loot() {
+		Heap heap = Dungeon.level.heaps.get(pos);
+		if (!takeable(heap)) return false;
+		Item item = heap.peek();
+		String label = item.quantity() > 1 ? item.quantity() + "x " + item.name() : item.name();
+		if (item instanceof Gold) {
+			Dungeon.gold += item.quantity();
+			Statistics.goldCollected += item.quantity();
+			heap.pickUp();
+		} else if (keeps(item)) {
+			heap.pickUp();
+			use(item);
+		} else if (item.collect(hero().belongings.backpack)) {
+			heap.pickUp();
+		} else {
+			return false;
+		}
+		if (sprite != null) {
+			sprite.showStatus(CharSprite.POSITIVE, label);
+			sprite.operate(pos);
+		}
+		Sample.INSTANCE.play(Assets.Sounds.ITEM);
+		GLog.i("Sua cópia pegou: %s.", label);
+		return true;
+	}
+
+	/** o que a cópia fica para si: poções que ela usa, e arma ou armadura melhores que ela aguenta */
+	private boolean keeps(Item item) {
+		if (item instanceof PotionOfHealing || item instanceof PotionOfStrength || item instanceof PotionOfHaste) return true;
+		if (item instanceof MeleeWeapon) {
+			MeleeWeapon w = (MeleeWeapon) item;
+			if ((w.cursed && w.cursedKnown) || w.STRReq() > str) return false;
+			return average(w) > (weapon != null ? average(weapon) : heroAverage());
+		}
+		if (item instanceof Armor) {
+			Armor a = (Armor) item;
+			if ((a.cursed && a.cursedKnown) || a.STRReq() > str) return false;
+			int now = armor != null ? armor.DRMax() : (hero().belongings.armor() != null ? hero().belongings.armor().DRMax() / 2 : 0);
+			return a.DRMax() > now;
+		}
+		return false;
+	}
+
+	private static float average(MeleeWeapon w) {
+		return (w.min() + w.max()) / 2f;
+	}
+
+	/** dano médio que ela tira da arma do herói (70%) */
+	private float heroAverage() {
+		Hero h = hero();
+		if (h.belongings.weapon() instanceof MeleeWeapon) return average((MeleeWeapon) h.belongings.weapon()) * 0.7f;
+		return 2;
+	}
+
+	private void use(Item item) {
+		if (item instanceof PotionOfStrength) {
+			str += item.quantity();
+			drank((Potion) item);
+			sprite.showStatus(CharSprite.POSITIVE, "+" + item.quantity() + " força");
+		} else if (item instanceof Potion) {
+			for (int i = 0; i < item.quantity(); i++) {
+				Potion one = com.watabou.utils.Reflection.newInstance(((Potion) item).getClass());
+				potions.add(one == null ? (Potion) item : one);
+			}
+		} else if (item instanceof MeleeWeapon) {
+			if (weapon != null) giveBack(weapon);
+			weapon = (MeleeWeapon) item;
+			GLog.i("Sua cópia equipou: %s.", item.name());
+		} else if (item instanceof Armor) {
+			if (armor != null) giveBack(armor);
+			armor = (Armor) item;
+			GLog.i("Sua cópia vestiu: %s.", item.name());
+		}
+	}
+
+	/** o que ela troca vai para a mochila do herói (ou fica no chão, se não couber) */
+	private void giveBack(Item item) {
+		if (!item.collect(hero().belongings.backpack)) Dungeon.level.drop(item, pos).sprite.drop();
+	}
+
+	/** bebe a cura ferida e a velocidade quando a luta começa */
+	private void drinkIfNeeded() {
+		if (HP < HT / 2) {
+			Potion p = take(PotionOfHealing.class);
+			if (p != null) {
+				PotionOfHealing.cure(this);
+				PotionOfHealing.heal(this);
+				drank(p);
+			}
+		}
+		if (enemy != null && enemy.isAlive() && state == HUNTING && buff(Haste.class) == null) {
+			Potion p = take(PotionOfHaste.class);
+			if (p != null) {
+				Buff.prolong(this, Haste.class, Haste.DURATION);
+				drank(p);
+			}
+		}
+	}
+
+	private Potion take(Class<? extends Potion> type) {
+		for (Potion p : potions) {
+			if (type.isInstance(p)) {
+				potions.remove(p);
+				return p;
+			}
+		}
+		return null;
+	}
+
+	private void drank(Potion p) {
+		p.identify();
+		Sample.INSTANCE.play(Assets.Sounds.DRINK);
+		if (sprite != null) sprite.operate(pos);
+		GLog.i("Sua cópia bebeu: %s.", p.name());
+	}
+
+	@Override
+	public void die(Object cause) {
+		//o que era dela cai no chão
+		ArrayList<Item> own = new ArrayList<>(potions);
+		if (weapon != null) own.add(weapon);
+		if (armor != null) own.add(armor);
+		potions.clear();
+		weapon = null;
+		armor = null;
+		for (Item item : own) {
+			Heap h = Dungeon.level.drop(item, pos);
+			if (h.sprite != null) h.sprite.drop();
+		}
+		super.die(cause);
+	}
+
+	/** próximo lugar para onde ir: o item mais perto e, sem itens, a parte do andar ainda não explorada */
+	private int goal() {
+		boolean[] walk = BArray.not(Dungeon.level.avoid, null);
+		BArray.and(walk, Dungeon.level.passable, walk);
+		PathFinder.buildDistanceMap(pos, walk);
+		int best = -1, bestD = Integer.MAX_VALUE;
+		for (Heap heap : Dungeon.level.heaps.valueList()) {
+			int c = heap.pos;
+			if (!takeable(heap) || !Dungeon.level.visited[c]) continue;
+			if (Actor.findChar(c) != null && Actor.findChar(c) != this) continue;
+			int d = PathFinder.distance[c];
+			if (d < bestD) { bestD = d; best = c; }
+		}
+		if (best != -1) return best;
+		for (int c = 0; c < walk.length; c++) {
+			if (!walk[c] || Dungeon.level.visited[c] || Dungeon.level.mapped[c]) continue;
+			int d = PathFinder.distance[c];
+			if (d < bestD) { bestD = d; best = c; }
+		}
+		return best;
+	}
+
+	private class Explore extends Mob.Wandering {
+
+		@Override
+		public boolean act(boolean enemyInFOV, boolean justAlerted) {
+			if (enemyInFOV && attacksAutomatically && !movingToDefendPos && defendingPos == -1) {
+				enemySeen = true;
+				notice();
+				alerted = true;
+				state = HUNTING;
+				target = enemy.pos;
+				return true;
+			}
+			enemySeen = false;
+
+			if (loot()) {
+				spend(TICK);
+				return true;
+			}
+
+			int oldPos = pos;
+			int dest;
+			if (defendingPos != -1) dest = defendingPos;
+			else if (follow > 0) { follow--; dest = Dungeon.hero.pos; }
+			else dest = goal();
+			//nada mais para explorar: volta para perto do herói
+			if (dest == -1) dest = Dungeon.hero.pos;
+
+			if (dest != pos && !(dest == Dungeon.hero.pos && Dungeon.level.adjacent(pos, dest)) && getCloser(dest)) {
+				target = dest;
+				spend(1 / speed());
+				if (pos == defendingPos) movingToDefendPos = false;
+				return moveSprite(oldPos, pos);
+			}
+			if (movingToDefendPos) {
+				defendingPos = pos;
+				movingToDefendPos = false;
+			}
+			spend(TICK);
+			return true;
+		}
+	}
+
+	private static final String ARM = "arm_tier", FOLLOW = "follow", STR = "str", WEAPON = "weapon", ARMOR = "armor", POTIONS = "potions";
+
+	@Override
+	public void storeInBundle(Bundle bundle) {
+		super.storeInBundle(bundle);
+		bundle.put(ARM, armTier);
+		bundle.put(FOLLOW, follow);
+		bundle.put(STR, str);
+		if (weapon != null) bundle.put(WEAPON, weapon);
+		if (armor != null) bundle.put(ARMOR, armor);
+		bundle.put(POTIONS, potions);
+	}
+
+	@Override
+	public void restoreFromBundle(Bundle bundle) {
+		super.restoreFromBundle(bundle);
+		armTier = bundle.getInt(ARM);
+		follow = bundle.getInt(FOLLOW);
+		str = bundle.getInt(STR);
+		if (bundle.contains(WEAPON)) weapon = (MeleeWeapon) bundle.get(WEAPON);
+		if (bundle.contains(ARMOR)) armor = (Armor) bundle.get(ARMOR);
+		potions.clear();
+		for (com.watabou.utils.Bundlable b : bundle.getCollection(POTIONS)) potions.add((Potion) b);
+	}
+
+	/** o desenho do herói com a aura girando atrás (a mesma dos inimigos campeões do Shattered) */
+	public static class Sprite extends MirrorSprite {
+
+		@Override
+		public void link(Char ch) {
+			super.link(ch);
+			aura(AURA);
+		}
+
+		@Override
+		public void die() {
+			clearAura();
+			super.die();
+		}
+
+		@Override
+		public void updateArmor() {
+			updateArmor(ch instanceof PactCopy ? ((PactCopy) ch).armTier : 0);
+		}
+	}
+}
