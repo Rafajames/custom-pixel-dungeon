@@ -237,7 +237,7 @@ public class Story {
 	public static final int[] FLOORS = {10, 30, 61, 87, 119};
 	static final String[] NAMES = {"Eila", "Irmão Cadoc", "Ronan", "Ysolde", "Tam"};
 	static final String[] FOUND = {
-			"Uma moça desacordada, presa num casulo de teia. É Eila, a filha do pescador da vila.",
+			"Uma moça desacordada, presa numa teia grossa. É Eila, a filha do pescador da vila.",
 			"Um monge magro, trancado numa cela imunda. Ele mal abre os olhos.",
 			"Um mineiro congelado dentro de um bloco de gelo. Ainda respira, devagar.",
 			"Uma maga desmaiada dentro de uma barreira de luz que se apaga e acende.",
@@ -331,9 +331,9 @@ public class Story {
 			//longe da chegada, num canto livre
 			for (int t = 0; t < 400 && c.pos < 0; t++) {
 				int cell = Random.Int(level.length());
-				if (Place.roomy(level, cell, heroPos) && level.distance(cell, entrance) >= 10 - t / 50) c.pos = cell;
+				if (Place.roomy(level, cell, heroPos) && RescueTasks.fits(level, who, cell) && level.distance(cell, entrance) >= 10 - t / 50) c.pos = cell;
 			}
-			if (c.pos < 0) c.pos = Place.near(level, entrance, 2, 12, cell -> Place.roomy(level, cell, heroPos));
+			if (c.pos < 0) c.pos = Place.near(level, entrance, 2, 12, cell -> Place.roomy(level, cell, heroPos) && RescueTasks.fits(level, who, cell));
 			if (c.pos < 0) return;
 			level.mobs.add(c);
 			RescueTasks.setUp(level, c, heroPos);
@@ -375,6 +375,7 @@ public class Story {
 			Ending.state(hero).rescued |= 1 << who;
 			Item item = reward(who);
 			if (item != null && !item.collect()) Dungeon.level.drop(item, hero.pos).sprite.drop();
+			RescueTasks.release(this);
 			GameScene.show(new WndMessage(TELL[who]));
 			if (who == TAM) {
 				GLog.n("Tam morreu. Você guarda o diário de Aldric.");
@@ -402,10 +403,10 @@ public class Story {
 	}
 
 	public static class LyingGirl extends VillagerSprite.Girl {
-		@Override public void link(Char ch) { super.link(ch); lie(this); tint(0.85f, 0.85f, 0.85f, 0.35f); RescueTasks.cover(this, GeneralAsset.JAMES_COCOON); }
+		@Override public void link(Char ch) { super.link(ch); lie(this); tint(0.85f, 0.85f, 0.85f, 0.35f); }
 	}
 	public static class LyingElder extends VillagerSprite.Elder {
-		@Override public void link(Char ch) { super.link(ch); lie(this); RescueTasks.cover(this, GeneralAsset.JAMES_CELL_BARS); }
+		@Override public void link(Char ch) { super.link(ch); lie(this); }
 	}
 	public static class FrozenMan extends VillagerSprite.Man {
 		boolean frozen;
@@ -415,7 +416,7 @@ public class Story {
 			if (ch instanceof Captive && ((Captive) ch).ice >= RescueTasks.ICE_HITS) return;
 			frozen = true;
 			hardlight(0.55f, 0.8f, 1.2f);
-			RescueTasks.cover(this, GeneralAsset.JAMES_ICE_BLOCK);
+			RescueTasks.ice(this);
 		}
 		void melt() {
 			if (!frozen) return;
@@ -433,11 +434,15 @@ public class Story {
 		public void link(Char ch) {
 			super.link(ch);
 			lie(this);
-			if (Dungeon.level != null && RescueTasks.alive(RescueTasks.RuneCrystal.class) > 0) hardlight(0.9f, 0.7f, 1.1f);
+			if (Dungeon.level != null && RescueTasks.alive(RescueTasks.RuneCrystal.class) > 0) {
+				hardlight(0.9f, 0.7f, 1.1f);
+				RescueTasks.Overlay o = RescueTasks.under(this, GeneralAsset.JAMES_RUNE_CIRCLE);
+				if (o != null) o.hardlight(0.75f, 0.45f, 1.3f);
+			}
 		}
 	}
 	public static class LyingBoy extends VillagerSprite.Boy {
-		@Override public void link(Char ch) { super.link(ch); lie(this); tint(0.6f, 0f, 0f, 0.25f); }
+		@Override public void link(Char ch) { super.link(ch); lie(this); tint(0.6f, 0f, 0f, 0.25f); RescueTasks.under(this, GeneralAsset.JAMES_BLOOD_POOL); }
 	}
 
 	/** quem foi salvo mora na vila e conta o que sabe */

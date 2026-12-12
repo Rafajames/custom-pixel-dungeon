@@ -1092,11 +1092,9 @@ public class AutoTest {
 			com.watabou.utils.Bundle rb = new com.watabou.utils.Bundle();
 			rb.put("r", ronan);
 			boolean ice = ((Story.Captive) rb.get("r")).ice == 3;
-			RescueTasks.CellKey key = new RescueTasks.CellKey();
-			boolean opened = key.collect() && RescueTasks.ready(Story.Captive.make(Story.CADOC), Dungeon.hero)
-					&& Dungeon.hero.belongings.getItem(RescueTasks.CellKey.class) == null;
 			boolean eila = RescueTasks.ready(Story.Captive.make(Story.EILA), Dungeon.hero);
-			log((ice && opened && eila ? "OK" : "FALHA") + " tarefas dos resgates gelo=" + ice + " chave=" + opened + " teia=" + eila);
+			boolean cadoc = RescueTasks.ready(Story.Captive.make(Story.CADOC), Dungeon.hero);
+			log((ice && cadoc && eila ? "OK" : "FALHA") + " tarefas dos resgates gelo=" + ice + " cela=" + cadoc + " teia=" + eila);
 			Ending.State s = new Ending.State();
 			s.rescued = 21; s.ritual = true; s.freed = true;
 			com.watabou.utils.Bundle sb = new com.watabou.utils.Bundle();

@@ -12,8 +12,9 @@ import com.qsr.customspd.actors.mobs.Wraith;
 import com.qsr.customspd.assets.Asset;
 import com.qsr.customspd.assets.GeneralAsset;
 import com.qsr.customspd.effects.Splash;
-import com.qsr.customspd.items.Heap;
-import com.qsr.customspd.items.Item;
+import com.qsr.customspd.actors.blobs.Web;
+import com.qsr.customspd.items.keys.IronKey;
+import com.qsr.customspd.levels.Terrain;
 import com.qsr.customspd.levels.Level;
 import com.qsr.customspd.scenes.GameScene;
 import com.qsr.customspd.sprites.CharSprite;
@@ -29,7 +30,7 @@ import com.watabou.utils.Random;
 
 /**
  * Uma tarefa diferente antes de cada resgate (aprovado pelo James em 12/12/2026):
- * Eila: matar as 3 aranhas que vigiam o casulo. Cadoc: matar o carcereiro e usar a chave da cela.
+ * Eila: matar as 3 aranhas que vigiam a teia. Cadoc: matar o carcereiro e abrir a porta trancada da cela com a chave de ferro.
  * Ronan: quebrar o gelo com 5 golpes (o barulho chama os monstros) ou derreter com fogo encostado.
  * Ysolde: quebrar os 3 cristais de runa espalhados pelo andar. Tam: matar as 4 sombras em volta dele.
  */
@@ -37,8 +38,8 @@ public class RescueTasks {
 
 	public static final int ICE_HITS = 5;
 	static final String[] TASK = {
-			"Três aranhas vigiam o casulo.",
-			"A cela está trancada. O carcereiro anda por este andar com a chave.",
+			"Três aranhas vigiam a teia.",
+			"A cela está trancada. O carcereiro anda por este andar com a chave de ferro.",
 			"O gelo é grosso: precisa de " + ICE_HITS + " golpes, ou de fogo encostado nele.",
 			"A barreira de luz é ligada a três cristais de runa espalhados pelo andar.",
 			"Sombras rondam Tam e não deixam ninguém chegar perto.",
@@ -48,11 +49,17 @@ public class RescueTasks {
 	static void setUp(Level level, Story.Captive c, int heroPos) {
 		switch (c.who()) {
 			case Story.EILA:
-				for (int i = 0; i < 3; i++) place(level, new WebSpider(), c.pos, 1, 3, heroPos);
+				//teia de verdade (a mesma das aranhas) em cima dela
+				Blob.seed(c.pos, WEB, Web.class, level);
+				for (int i = 0; i < 3; i++) place(level, new WebSpider(), c.pos, 2, 4, heroPos);
 				break;
-			case Story.CADOC:
+			case Story.CADOC: {
+				//cela de parede de verdade com porta trancada embaixo; a chave de ferro fica com o carcereiro
+				int w = level.width();
+				for (int n : PathFinder.NEIGHBOURS8) Level.set(c.pos + n, n == w ? Terrain.LOCKED_DOOR : Terrain.WALL, level);
 				place(level, new Jailer(), c.pos, 8, 30, heroPos);
 				break;
+			}
 			case Story.YSOLDE:
 				for (int i = 0; i < 3; i++) place(level, new RuneCrystal(), c.pos, 5 + i * 3, 30, heroPos);
 				break;
@@ -81,6 +88,29 @@ public class RescueTasks {
 		level.mobs.add(m);
 	}
 
+	static final int WEB = 1000000;
+
+	/** a cela de Cadoc precisa de chão livre em volta (raio 2), longe das escadas e armadilhas */
+	static boolean fits(Level level, int who, int cell) {
+		if (who != Story.CADOC) return true;
+		int w = level.width(), x = cell % w, y = cell / w;
+		if (x < 3 || y < 3 || x > w - 4 || y > level.height() - 4) return false;
+		for (int dy = -2; dy <= 2; dy++) for (int dx = -2; dx <= 2; dx++) {
+			int c = cell + dx + dy * w;
+			if (!level.passable[c] || level.solid[c] || level.pit[c] || level.traps.get(c) != null
+					|| level.getTransition(c) != null || level.heaps.get(c) != null || level.findMob(c) != null) return false;
+		}
+		return true;
+	}
+
+	/** solta a pessoa: tira a teia de Eila */
+	static void release(Story.Captive c) {
+		if (c.who() == Story.EILA && Dungeon.level != null) {
+			Blob web = Dungeon.level.blobs.get(Web.class);
+			if (web != null && web.cur != null) web.clear(c.pos);
+		}
+	}
+
 	private static boolean free(Level level, int cell, int heroPos) {
 		if (!Place.roomy(level, cell, heroPos) || level.distance(cell, heroPos) < 4) return false;
 		for (Mob m : level.mobs) if (m.pos == cell) return false;
@@ -105,22 +135,11 @@ public class RescueTasks {
 			case Story.EILA: {
 				int n = alive(WebSpider.class);
 				if (n == 0) return true;
-				hint("As aranhas não deixam você chegar no casulo. Ainda " + (n == 1 ? "falta 1 aranha." : "faltam " + n + " aranhas."));
+				hint("As aranhas não deixam você chegar na teia. Ainda " + (n == 1 ? "falta 1 aranha." : "faltam " + n + " aranhas."));
 				return false;
 			}
-			case Story.CADOC: {
-				CellKey key = hero.belongings.getItem(CellKey.class);
-				if (key != null) {
-					key.detach(hero.belongings.backpack);
-					GLog.i("Você gira a chave. A porta da cela range e abre.");
-					return true;
-				}
-				if (alive(Jailer.class) == 0 && !keyOnFloor()) return true; //a chave se perdeu: a fechadura já está quebrada
-				hint(alive(Jailer.class) > 0
-						? "A cela está trancada. O carcereiro deste andar leva a chave no cinto."
-						: "A cela está trancada. A chave caiu onde o carcereiro morreu.");
-				return false;
-			}
+			case Story.CADOC:
+				return true; //a porta trancada já é a tarefa
 			case Story.RONAN:
 				if (c.ice >= ICE_HITS) return true;
 				if (fireNear(c.pos)) {
@@ -161,11 +180,6 @@ public class RescueTasks {
 		GameScene.show(new WndMessage(text));
 	}
 
-	private static boolean keyOnFloor() {
-		for (Heap h : Dungeon.level.heaps.valueList()) for (Item i : h.items) if (i instanceof CellKey) return true;
-		return false;
-	}
-
 	static boolean fireNear(int pos) {
 		Blob fire = Dungeon.level.blobs.get(Fire.class);
 		if (fire == null || fire.volume <= 0) return false;
@@ -179,7 +193,7 @@ public class RescueTasks {
 
 	// ---------- os vigias
 
-	/** aranha que vigia o casulo de Eila (mais fraca que a das cavernas: é o andar 10) */
+	/** aranha que vigia a teia de Eila (mais fraca que a das cavernas: é o andar 10) */
 	public static class WebSpider extends Spinner {
 		{
 			HP = HT = 22;
@@ -188,7 +202,7 @@ public class RescueTasks {
 			maxLvl = 10;
 		}
 		@Override public String name() { return "Aranha tecelã"; }
-		@Override public String description() { return "Ela teceu o casulo em volta de Eila e não deixa ninguém chegar perto."; }
+		@Override public String description() { return "Ela teceu a teia em volta de Eila e não deixa ninguém chegar perto."; }
 		@Override public int damageRoll() { return Random.NormalIntRange(2, 6); }
 		@Override public int attackSkill(Char target) { return 12; }
 		@Override public int drRoll() { return Random.NormalIntRange(0, 2); }
@@ -196,7 +210,7 @@ public class RescueTasks {
 		public void die(Object cause) {
 			super.die(cause);
 			int left = alive(WebSpider.class);
-			if (left == 0) GLog.p("A última aranha caiu. Agora dá para cortar o casulo de Eila.");
+			if (left == 0) GLog.p("A última aranha caiu. Agora dá para cortar a teia de Eila.");
 		}
 	}
 
@@ -210,10 +224,10 @@ public class RescueTasks {
 		@Override
 		public void die(Object cause) {
 			super.die(cause);
-			if (Dungeon.level != null && Dungeon.level.passable[pos]) {
-				Dungeon.level.drop(new CellKey(), pos).sprite.drop();
-				GLog.p("O carcereiro deixou cair a chave da cela.");
-			}
+			if (Dungeon.level == null) return;
+			int cell = Dungeon.level.pit[pos] || !Dungeon.level.passable[pos] ? Dungeon.hero.pos : pos;
+			Dungeon.level.drop(new IronKey(Dungeon.levelName), cell).sprite.drop();
+			GLog.p("O carcereiro deixou cair uma chave de ferro. Deve ser a da cela.");
 		}
 	}
 
@@ -243,7 +257,10 @@ public class RescueTasks {
 			if (left > 0) GLog.i("O cristal se parte. Ainda " + (left == 1 ? "falta 1." : "faltam " + left + "."));
 			else {
 				GLog.p("O último cristal se partiu. A barreira em volta de Ysolde se apagou!");
-				for (Mob m : Dungeon.level.mobs) if (m instanceof Story.Captive && m.sprite != null) m.sprite.resetColor();
+				for (Mob m : Dungeon.level.mobs) if (m instanceof Story.Captive && m.sprite != null) {
+					m.sprite.resetColor();
+					uncover(m.sprite);
+				}
 			}
 		}
 	}
@@ -268,26 +285,15 @@ public class RescueTasks {
 		}
 	}
 
-	/** a chave da cela de Cadoc */
-	public static class CellKey extends Item {
-		{
-			image = GeneralAsset.IRON_KEY;
-			unique = true;
-		}
-		@Override public String name() { return "Chave da cela"; }
-		@Override public String desc() { return "Uma chave de ferro enferrujada. Abre a cela onde o Irmão Cadoc está preso."; }
-		@Override public boolean isUpgradable() { return false; }
-		@Override public boolean isIdentified() { return true; }
-		@Override public int value() { return 0; }
-	}
-
-	// ---------- desenho por cima da pessoa presa (casulo, grades, gelo)
+	// ---------- desenhos do próprio jogo junto da pessoa presa: gelo (andar de gelo), círculo de runas e poça de sangue
 
 	public static class Overlay extends Image {
 		private final CharSprite owner;
-		public Overlay(CharSprite owner, GeneralAsset asset) {
+		private final boolean floor;
+		Overlay(CharSprite owner, GeneralAsset asset, boolean floor) {
 			super(Asset.getAssetFilePath(asset));
 			this.owner = owner;
+			this.floor = floor;
 		}
 		@Override
 		public void update() {
@@ -299,12 +305,25 @@ public class RescueTasks {
 			visible = owner.visible;
 			PointF p = DungeonTilemap.tileToWorld(owner.ch.pos);
 			x = p.x + (DungeonTilemap.SIZE - width) / 2f;
-			y = p.y + DungeonTilemap.SIZE - height;
+			y = floor ? p.y + (DungeonTilemap.SIZE - height) / 2f + 2 : p.y + DungeonTilemap.SIZE - height;
 		}
 	}
 
-	static void cover(CharSprite s, GeneralAsset asset) {
-		if (s.parent != null) s.parent.add(new Overlay(s, asset));
+	/** bloco de gelo por cima (o mesmo gelo que a varinha de gelo deixa no chão) */
+	static void ice(CharSprite s) {
+		if (s.parent == null) return;
+		Overlay o = new Overlay(s, GeneralAsset.JAMES_ICE, false);
+		o.frame(0, 0, 16, 16);
+		o.alpha(0.7f);
+		s.parent.add(o);
+	}
+
+	/** desenho no chão, por baixo da figura */
+	static Overlay under(CharSprite s, GeneralAsset asset) {
+		if (s.parent == null) return null;
+		Overlay o = new Overlay(s, asset, true);
+		s.parent.addToBack(o);
+		return o;
 	}
 
 	static void uncover(CharSprite s) {
