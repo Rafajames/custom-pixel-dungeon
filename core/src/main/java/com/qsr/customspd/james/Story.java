@@ -8,6 +8,7 @@ import com.qsr.customspd.actors.buffs.Buff;
 import com.qsr.customspd.actors.hero.Hero;
 import com.qsr.customspd.actors.mobs.Mob;
 import com.qsr.customspd.actors.mobs.npcs.NPC;
+import com.qsr.customspd.assets.GeneralAsset;
 import com.qsr.customspd.effects.particles.ShadowParticle;
 import com.qsr.customspd.items.Item;
 import com.qsr.customspd.items.potions.PotionOfHealing;
@@ -284,13 +285,42 @@ public class Story {
 		abstract int who();
 
 		@Override public String name() { return NAMES[who()]; }
-		@Override public String description() { return FOUND[who()]; }
+		@Override public String description() { return FOUND[who()] + " " + RescueTasks.TASK[who()]; }
 		@Override public int defenseSkill(Char enemy) { return INFINITE_EVASION; }
 		@Override protected Char chooseEnemy() { return null; }
 		@Override public void damage(int dmg, Object src) {}
 		@Override public boolean add(Buff buff) { return false; }
 		@Override public boolean reset() { return true; }
-		@Override protected boolean act() { spend(TICK); return true; }
+		@Override
+		protected boolean act() {
+			//fogo encostado derrete o gelo de Ronan sozinho
+			if (who() == RONAN && ice < RescueTasks.ICE_HITS && RescueTasks.fireNear(pos)) {
+				melt();
+				GLog.p("O fogo derreteu o gelo em volta de Ronan!");
+			}
+			spend(TICK);
+			return true;
+		}
+
+		/** golpes já dados no gelo de Ronan (5 = livre) */
+		int ice;
+
+		void melt() {
+			ice = RescueTasks.ICE_HITS;
+			if (sprite instanceof FrozenMan) ((FrozenMan) sprite).melt();
+		}
+
+		@Override
+		public void storeInBundle(Bundle bundle) {
+			super.storeInBundle(bundle);
+			bundle.put("ice", ice);
+		}
+
+		@Override
+		public void restoreFromBundle(Bundle bundle) {
+			super.restoreFromBundle(bundle);
+			ice = bundle.getInt("ice");
+		}
 
 		static void ensure(Level level, int heroPos) {
 			int who = whoHere(Dungeon.levelName);
@@ -306,6 +336,7 @@ public class Story {
 			if (c.pos < 0) c.pos = Place.near(level, entrance, 2, 12, cell -> Place.roomy(level, cell, heroPos));
 			if (c.pos < 0) return;
 			level.mobs.add(c);
+			RescueTasks.setUp(level, c, heroPos);
 		}
 
 		static Captive make(int who) {
@@ -329,9 +360,9 @@ public class Story {
 			Game.runOnRenderThread(new Callback() {
 				@Override
 				public void call() {
-					GameScene.show(new WndOptions(name(), FOUND[who()], ACTION[who()], "Agora não") {
+					GameScene.show(new WndOptions(name(), description(), RescueTasks.action(Captive.this), "Agora não") {
 						@Override protected void onSelect(int index) {
-							if (index == 0) rescue(hero);
+							if (index == 0 && RescueTasks.ready(Captive.this, hero)) rescue(hero);
 						}
 					});
 				}
@@ -371,17 +402,39 @@ public class Story {
 	}
 
 	public static class LyingGirl extends VillagerSprite.Girl {
-		@Override public void link(Char ch) { super.link(ch); lie(this); tint(0.85f, 0.85f, 0.85f, 0.35f); }
+		@Override public void link(Char ch) { super.link(ch); lie(this); tint(0.85f, 0.85f, 0.85f, 0.35f); RescueTasks.cover(this, GeneralAsset.JAMES_COCOON); }
 	}
 	public static class LyingElder extends VillagerSprite.Elder {
-		@Override public void link(Char ch) { super.link(ch); lie(this); }
+		@Override public void link(Char ch) { super.link(ch); lie(this); RescueTasks.cover(this, GeneralAsset.JAMES_CELL_BARS); }
 	}
 	public static class FrozenMan extends VillagerSprite.Man {
-		@Override public void link(Char ch) { super.link(ch); hardlight(0.55f, 0.8f, 1.2f); }
-		@Override public void update() { super.update(); if (curAnim == idle) paused = true; }
+		boolean frozen;
+		@Override
+		public void link(Char ch) {
+			super.link(ch);
+			if (ch instanceof Captive && ((Captive) ch).ice >= RescueTasks.ICE_HITS) return;
+			frozen = true;
+			hardlight(0.55f, 0.8f, 1.2f);
+			RescueTasks.cover(this, GeneralAsset.JAMES_ICE_BLOCK);
+		}
+		void melt() {
+			if (!frozen) return;
+			frozen = false;
+			resetColor();
+			paused = false;
+			RescueTasks.uncover(this);
+			com.qsr.customspd.effects.Splash.at(center(), 0xCCEEFF, 12);
+			Sample.INSTANCE.play(Assets.Sounds.SHATTER);
+		}
+		@Override public void update() { super.update(); if (frozen && curAnim == idle) paused = true; }
 	}
 	public static class LyingWoman extends VillagerSprite.Woman {
-		@Override public void link(Char ch) { super.link(ch); lie(this); hardlight(0.9f, 0.7f, 1.1f); }
+		@Override
+		public void link(Char ch) {
+			super.link(ch);
+			lie(this);
+			if (Dungeon.level != null && RescueTasks.alive(RescueTasks.RuneCrystal.class) > 0) hardlight(0.9f, 0.7f, 1.1f);
+		}
 	}
 	public static class LyingBoy extends VillagerSprite.Boy {
 		@Override public void link(Char ch) { super.link(ch); lie(this); tint(0.6f, 0f, 0f, 0.25f); }

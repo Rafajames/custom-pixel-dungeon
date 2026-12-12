@@ -1080,6 +1080,23 @@ public class AutoTest {
 				r.sprite();
 				people &= r.lines().length > 0;
 			}
+			//tarefas antes dos resgates: vigias, chave da cela, gelo
+			for (Mob m : new Mob[]{new RescueTasks.WebSpider(), new RescueTasks.Jailer(), new RescueTasks.RuneCrystal(), new RescueTasks.TamShadow()}) {
+				m.sprite();
+				com.watabou.utils.Bundle mb = new com.watabou.utils.Bundle();
+				mb.put("m", m);
+				people &= mb.get("m").getClass() == m.getClass() && m.name() != null;
+			}
+			Story.Captive ronan = Story.Captive.make(Story.RONAN);
+			ronan.ice = 3;
+			com.watabou.utils.Bundle rb = new com.watabou.utils.Bundle();
+			rb.put("r", ronan);
+			boolean ice = ((Story.Captive) rb.get("r")).ice == 3;
+			RescueTasks.CellKey key = new RescueTasks.CellKey();
+			boolean opened = key.collect() && RescueTasks.ready(Story.Captive.make(Story.CADOC), Dungeon.hero)
+					&& Dungeon.hero.belongings.getItem(RescueTasks.CellKey.class) == null;
+			boolean eila = RescueTasks.ready(Story.Captive.make(Story.EILA), Dungeon.hero);
+			log((ice && opened && eila ? "OK" : "FALHA") + " tarefas dos resgates gelo=" + ice + " chave=" + opened + " teia=" + eila);
 			Ending.State s = new Ending.State();
 			s.rescued = 21; s.ritual = true; s.freed = true;
 			com.watabou.utils.Bundle sb = new com.watabou.utils.Bundle();

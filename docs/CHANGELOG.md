@@ -11,6 +11,9 @@
   estocada), uma onda de corte roxa que ele solta de longe e morte ajoelhando com a espada cravada no chão.
 - **Resgates**: Eila (andar 10), Irmão Cadoc (30), Ronan (61), Ysolde (87) e Tam (119). Quem é salvo vai morar
   na vila e conta o que sabe; cada um dá um presente. Salvar todos muda as últimas palavras de Aldric.
+- **Uma tarefa antes de cada resgate**: Eila está num casulo vigiado por 3 aranhas; a cela de Cadoc só abre com a
+  chave do carcereiro do andar; o gelo de Ronan quebra com 5 golpes (o barulho chama os monstros) ou derrete com
+  fogo encostado; a barreira de Ysolde é ligada a 3 cristais de runa espalhados pelo andar; 4 sombras rondam Tam.
 
 ## Equilíbrio: inimigos crescem andar a andar
 
