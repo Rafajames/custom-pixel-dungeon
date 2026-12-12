@@ -11,13 +11,13 @@ import com.watabou.noosa.Image;
 import java.util.ArrayList;
 
 /**
- * Tela de Mudanças: as mudanças do Abyss Pixel Dungeon, lidas de changelog.md
- * (cópia de docs/CHANGELOG.md; o CI copia de novo antes de compilar).
+ * Tela de Mudanças: as mudanças do Abyss Pixel Dungeon, lidas de novidades.md
+ * (cópia de docs/CHANGELOG.md feita pelo CI e pelo build.gradle antes de compilar).
  * Cada seção "## título" vira um botão; o texto aparece ao tocar.
  */
 public class AbyssChanges {
 
-	public static final String FILE = "changelog.md";
+	public static final String FILE = "novidades.md";
 
 	static final String ORIGIN =
 			"_Abyss Pixel Dungeon_ é a versão do _Rafajames_ (James).\n\n" +

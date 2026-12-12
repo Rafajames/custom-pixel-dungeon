@@ -40,5 +40,5 @@ allprojects {
 copy {
     from 'docs/CHANGELOG.md'
     into 'core/src/main/assets'
-    rename { 'changelog.md' }
+    rename { 'novidades.md' }
 }

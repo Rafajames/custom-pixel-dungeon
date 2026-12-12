@@ -314,11 +314,22 @@ public class TitleScene extends PixelScene {
 
 			if (updateShown){
 				textColor(ColorMath.interpolate( 0xFFFFFF, Window.SHPX_COLOR, 0.5f + (float)Math.sin(Game.timeTotal*5)/2f));
+			} else {
+				//novidades do jogo do James ainda não vistas: asterisco no botão
+				boolean fresh = com.qsr.customspd.james.News.unseen();
+				if (fresh != newsMark) {
+					newsMark = fresh;
+					text(Messages.get(TitleScene.class, "changes") + (fresh ? " *" : ""));
+					textColor(fresh ? Window.TITLE_COLOR : 0xFFFFFF);
+				}
 			}
 		}
 
+		boolean newsMark = false;
+
 		@Override
 		protected void onClick() {
+			if (!updateShown && com.qsr.customspd.james.News.open() != null) return;
 			if (Updates.isInstallable()){
 				Updates.launchInstall();
 

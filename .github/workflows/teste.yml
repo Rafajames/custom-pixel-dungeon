@@ -1,10 +1,18 @@
 name: Teste dos andares
-# Rodar em Actions -> "Teste dos andares" -> Run workflow (escolha o branch a testar).
+# Roda sozinho (teste rápido) em todo envio para qualquer branch e põe o resultado no pedido de junção (PR).
+# Pelo botão (Actions -> "Teste dos andares" -> Run workflow) dá para escolher o teste completo;
+# o resultado do botão também vai para o branch relatorio (usado pelo tools/ciclo.sh).
 on:
+  push:
+    branches-ignore: [relatorio]
   workflow_dispatch:
     inputs:
       rapido:
         description: "Teste rápido (poucos andares)"
+        required: false
+        default: ""
+      fichas:
+        description: "Prévia de itens (nomes das classes, separados por vírgula)"
         required: false
         default: ""
       vitrine:
@@ -13,30 +21,63 @@ on:
         default: ""
 permissions:
   contents: write
+  pull-requests: write
+concurrency:
+  group: teste-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: true
 jobs:
   teste:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Itens mudados neste branch (para a prévia)
+        run: |
+          if [ -n "${{ github.event.inputs.fichas }}" ]; then
+            echo "JAMES_FICHAS=${{ github.event.inputs.fichas }}" >> "$GITHUB_ENV"
+          elif [ "${{ github.ref_name }}" != main ]; then
+            base=$(git merge-base HEAD origin/main 2>/dev/null || true)
+            if [ -n "$base" ]; then
+              list=$(git diff --name-only "$base" HEAD -- '*.java' '*.png' | while read f; do case "$f" in *.java) basename "$f" .java;; *) echo "$f";; esac; done | paste -sd, -)
+              echo "JAMES_FICHAS=$list" >> "$GITHUB_ENV"
+              git diff --name-only "$base" HEAD | grep -qE 'docs/CHANGELOG.md|james/News.java' && echo "JAMES_NOVIDADES=1" >> "$GITHUB_ENV"
+            fi
+          fi
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 17
           cache: gradle
+      - name: Novidades do app (CHANGELOG dentro do APK)
+        run: cp docs/CHANGELOG.md core/src/main/assets/novidades.md
       - run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri
-      - name: Jogar todos os andares
+      - name: Jogar os andares
         run: |
           mkdir -p "$GITHUB_WORKSPACE/resultado"
           export JAMES_AUTOTEST="$GITHUB_WORKSPACE/resultado"
-          export JAMES_QUICK="${{ github.event.inputs.rapido }}"
+          if [ "${{ github.event_name }}" = push ]; then export JAMES_QUICK=1; else export JAMES_QUICK="${{ github.event.inputs.rapido }}"; fi
           export JAMES_VITRINE="${{ github.event.inputs.vitrine }}"
           timeout 900 xvfb-run -a -s "-screen 0 1280x800x24" bash gradlew desktop:debug --no-daemon > resultado/log.txt 2>&1 || true
           tail -40 resultado/log.txt
       - name: Guardar resultado no ramo relatorio
+        if: github.event_name == 'workflow_dispatch'
         run: |
           cd resultado
           git init -q -b relatorio
           git config user.name teste && git config user.email teste@users.noreply.github.com
           git add -A && git commit -qm "Resultado do teste de $GITHUB_SHA"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" relatorio
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: resultado-teste
+          path: resultado
+          if-no-files-found: ignore
+      - name: Resumo e aviso no PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          BRANCH: ${{ github.ref_name }}
+        run: bash tools/resumo-teste.sh resultado

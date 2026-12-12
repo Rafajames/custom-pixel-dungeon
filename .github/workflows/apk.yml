@@ -28,6 +28,8 @@ jobs:
           name: testes
           path: core/build/reports/tests/test
           if-no-files-found: ignore
+      - name: Novidades do app (CHANGELOG dentro do APK)
+        run: cp docs/CHANGELOG.md core/src/main/assets/novidades.md
       - run: bash gradlew android:assembleDebug --no-daemon
       - uses: actions/upload-artifact@v5
         with:
