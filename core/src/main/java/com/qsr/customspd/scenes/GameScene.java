@@ -408,9 +408,6 @@ public class GameScene extends PixelScene {
 			toolbar.setRect( 0, uiCamera.height - toolbar.height(), uiCamera.width, toolbar.height() );
 		}
 
-		//saves antigos: o livro de poderes vira talentos
-		com.qsr.customspd.james.Fists.migrate(Dungeon.hero);
-
 		com.qsr.customspd.james.GodButton god = new com.qsr.customspd.james.GodButton();
 		god.camera = uiCamera;
 		god.setRect( 1, uiSize > 0 ? 1 : 40, 52, 13 );

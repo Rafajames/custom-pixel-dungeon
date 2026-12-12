@@ -140,50 +140,6 @@ public class Fists extends Item {
 		}
 	}
 
-	/** nível em que cada poder liberava no livro antigo (faixas 1 a 4 do jeito velho) */
-	private static int oldUnlockLevel(HeroClass cls, int power){
-		int[][] old;
-		switch (cls){
-			case FIGHTER:     old = new int[][]{{0, 1}, {3}, {6}, {8}}; break;
-			case ARCHER:      old = new int[][]{{31}, {35}, {36}, {37}}; break;
-			case SPECTRAL:    old = new int[][]{{5}, {7}, {39}, {40}}; break;
-			case SUMMONER:    old = new int[][]{{9}, {4}, {10}, {33}}; break;
-			case NECROMANCER: old = new int[][]{{27, 28}, {30}, {29}, {34}}; break;
-			case ELEMENTAL:   old = new int[][]{{38, 2, 11}, {14, 41}, {12, 25}, {13}}; break;
-			default: return Integer.MAX_VALUE;
-		}
-		int[] lvl = {1, 7, 13, 21};
-		for (int t = 0; t < old.length; t++) for (int p : old[t]) if (p == power) return lvl[t];
-		return Integer.MAX_VALUE;
-	}
-
-	/**
-	 * Save antigo: tira o livro da mochila, passa a energia para o herói e
-	 * libera de graça os poderes que o livro já dava no nível atual.
-	 */
-	public static void migrate(Hero hero){
-		if (hero == null || tiersOf(hero.heroClass) == null) return;
-		Fists book = hero.belongings.getItem(Fists.class);
-		PowerCore pc = hero.buff(PowerCore.class);
-		if (pc == null){
-			pc = Buff.affect(hero, PowerCore.class);
-			if (book != null){
-				pc.core.energy = book.energy;
-				for (int p : powersOf(hero.heroClass)){
-					Talent t = Talent.ofPower(p);
-					if (t == null || hero.pointsInTalent(t) > 0 || hero.lvl < oldUnlockLevel(hero.heroClass, p)) continue;
-					pc.gifted++;
-					hero.upgradeTalent(t);
-				}
-			}
-		}
-		if (book != null){
-			Dungeon.quickslot.clearItem(book);
-			book.detachAll(hero.belongings.backpack);
-			updateQuickslot();
-		}
-	}
-
 	/** só os poderes da classe do personagem, na ordem do livro; null = personagem sem livro */
 	public static int[] powersOf(HeroClass cls){
 		int[][] tiers = tiersOf(cls);
@@ -298,9 +254,7 @@ public class Fists extends Item {
 	public static Fists of(Hero hero){
 		if (hero == null) return null;
 		PowerCore pc = hero.buff(PowerCore.class);
-		if (pc != null) return pc.core;
-		//save antigo ainda com o livro na mochila
-		return hero.belongings == null ? null : hero.belongings.getItem(Fists.class);
+		return pc == null ? null : pc.core;
 	}
 
 	/** força acima da inicial, soma no dano dos poderes */

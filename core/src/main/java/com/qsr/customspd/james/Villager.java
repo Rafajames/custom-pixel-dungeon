@@ -262,14 +262,8 @@ public abstract class Villager extends NPC {
 
 	public static void ensure(Level level, int heroPos) {
 		if (!"Town".equals(Dungeon.levelName)) return;
-		boolean any = false, runist = false;
-		for (Mob mob : level.mobs) {
-			if (mob instanceof Villager) any = true;
-			if (mob instanceof Runist) runist = true;
-		}
-		//o runista chegou depois: aldeias de saves antigos ganham só ele
-		if (!runist) put(level, new Runist(), 23, 19, heroPos);
-		if (any) return;
+		for (Mob mob : level.mobs) if (mob instanceof Villager) return;
+		put(level, new Runist(), 23, 19, heroPos);
 		put(level, new Smith(), 13, 9, heroPos);
 		put(level, new Baker(), 17, 24, heroPos);
 		put(level, new Elder(), 14, 17, heroPos);

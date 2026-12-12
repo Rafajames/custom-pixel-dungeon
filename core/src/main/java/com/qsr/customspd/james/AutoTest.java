@@ -855,10 +855,7 @@ public class AutoTest {
 				com.qsr.customspd.actors.hero.Talent second = com.qsr.customspd.actors.hero.Talent.ofPower(own[1]);
 				hero.upgradeTalent(second);
 				ok &= Fists.unlocked(own[1]) && PowerShortcut.find(hero, own[1]) != null;
-				//save antigo: o livro na mochila some
-				new Fists().collect();
-				Fists.migrate(hero);
-				ok &= hero.belongings.getItem(Fists.class) == null && Fists.of(hero) != null;
+				ok &= Fists.of(hero) != null;
 				log((ok ? "OK" : "FALHA") + " poderes viraram talentos " + cls.name());
 			}
 			int earned = com.qsr.customspd.actors.hero.Hero.talentPointsEarned(com.qsr.customspd.actors.hero.Hero.MAX_LEVEL) + 1;
