@@ -28,7 +28,7 @@ import com.qsr.customspd.sprites.CharSprite;
 import com.qsr.customspd.sprites.MirrorSprite;
 import com.qsr.customspd.utils.GLog;
 import com.watabou.noosa.audio.Sample;
-import com.watabou.utils.BArray;
+import com.qsr.customspd.utils.BArray;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.PathFinder;
 import com.watabou.utils.Random;
