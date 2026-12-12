@@ -1,5 +1,10 @@
 # Changelog
 
+## Armas elementais com visual novo
+
+- **Katana de Gelo, Lâmina Trovejante, Martelo Sísmico e Foice Vampírica** agora usam o desenho do Shattered
+  (katana, espada longa, martelo de guerra e foice) com as cores de cada elemento, no mesmo estilo das outras armas.
+
 ## Equilíbrio dos itens fora da curva
 
 - **Katana de Gelo, Martelo Sísmico, Lâmina Trovejante e Foice Vampírica**: dano no +3 de 7–28 para 5–24. Batiam
