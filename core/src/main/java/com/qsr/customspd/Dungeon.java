@@ -179,6 +179,8 @@ public class Dungeon {
 		int n = com.qsr.customspd.james.Floors.number(target);
 		if (n > 0) return String.valueOf(n);
 		if (target != null && target.startsWith("missao")) return "Missão";
+		int town = com.qsr.customspd.james.Towns.index(target);
+		if (town > 0) return com.qsr.customspd.james.Towns.NAMES[town];
 		return target;
 	}
 

@@ -61,6 +61,14 @@ public class Merchant extends NPC {
 	@Override public boolean add(Buff buff) { return false; }
 	@Override public boolean reset() { return true; }
 
+	/** mercador que mora num povoado (Towns): faixa fixa, estoque montado uma vez */
+	public static Merchant resident(int tier) {
+		Merchant m = new Merchant();
+		m.tier = tier;
+		m.fill();
+		return m;
+	}
+
 	public static boolean here(String level) {
 		return Floors.common(level) && Floors.number(level) % 10 == 5;
 	}

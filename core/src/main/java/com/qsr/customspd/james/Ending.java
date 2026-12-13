@@ -45,6 +45,8 @@ public class Ending {
 		public int questsTaken = 0, questsDone = 0;
 		/** andar mais fundo já alcançado, para o portal da aldeia (número do andar no caminho; saves antigos guardavam a profundidade, que é menor e se corrige sozinha) */
 		public int deepestDepth = 0;
+		/** chefes de região vencidos (bit da região), para abrir o povoado seguinte na hora */
+		public int bossDown = 0;
 		public String deepestName = null;
 		/** história (Story): ritual começou, Sacerdotisa solta, chegada ao Santuário já mostrada, resgatados (bits) */
 		public boolean ritual = false, freed = false, sanctumSeen = false;
@@ -64,6 +66,7 @@ public class Ending {
 			b.put("questsTaken", questsTaken);
 			b.put("questsDone", questsDone);
 			b.put("deepestDepth", deepestDepth);
+			b.put("bossDown", bossDown);
 			if (deepestName != null) b.put("deepestName", deepestName);
 			Story.store(this, b);
 		}
@@ -80,6 +83,7 @@ public class Ending {
 			questsTaken = b.getInt("questsTaken");
 			questsDone = b.getInt("questsDone");
 			deepestDepth = b.getInt("deepestDepth");
+			bossDown = b.getInt("bossDown");
 			deepestName = b.contains("deepestName") ? b.getString("deepestName") : null;
 			Story.restore(this, b);
 		}

@@ -538,7 +538,7 @@ public class AutoTest {
 				boolean merchant = false;
 				for (int i = 0; i < floors.size(); i++) {
 					String f = floors.get(i);
-					boolean pick = i % 8 == 0 || f.equals("Town") || f.equals(com.qsr.customspd.levels.Sanctum.NAME) || f.equals(HammerQuest.FLOOR) || f.equals("6") || f.equals("11") || f.equals("16") || f.equals("21");
+					boolean pick = i % 8 == 0 || Towns.isTown(f) || f.equals(com.qsr.customspd.levels.Sanctum.NAME) || f.equals(HammerQuest.FLOOR) || f.equals("6") || f.equals("11") || f.equals("16") || f.equals("21");
 					if (!merchant && Merchant.here(f)) { pick = true; merchant = true; }
 					if (pick) quick.add(f);
 				}
@@ -650,6 +650,21 @@ public class AutoTest {
 			}
 			log((people == 14 && temple ? "OK" : "FALHA") + " aldeia moradores=" + people + " templo=" + temple);
 			log((portal ? "OK" : "FALHA") + " portal da aldeia");
+		}
+		if (Towns.index(name) > 0) {
+			int folk = 0, expected = 0;
+			boolean merchant = false, portal = false;
+			for (Towns.Folk f : Towns.FOLK) if (f.town == Towns.index(name)) expected++;
+			for (Mob m : Dungeon.level.mobs) {
+				if (m instanceof Towns.TownFolk) folk++;
+				if (m instanceof Merchant) merchant = true;
+				if (m instanceof Portal && ((Portal) m).region == Towns.index(name)) portal = true;
+			}
+			boolean stairs = Dungeon.level.getTransition(com.qsr.customspd.levels.features.LevelTransition.Type.REGULAR_EXIT) != null
+					&& Dungeon.level.getTransition(com.qsr.customspd.levels.features.LevelTransition.Type.REGULAR_ENTRANCE) != null;
+			log((folk == expected && merchant && portal && stairs ? "OK" : "FALHA") + " povoado " + name + " moradores=" + folk + "/" + expected
+					+ " mercador=" + merchant + " portal=" + portal + " escadas=" + stairs);
+			povoado();
 		}
 		if (com.qsr.customspd.levels.Sanctum.NAME.equals(name)) santuario();
 		if (HammerQuest.FLOOR.equals(name)) {
@@ -1363,6 +1378,32 @@ public class AutoTest {
 			log((ok2 ? "OK" : "FALHA") + " aldeia com mod que mescla o mapa");
 		} catch (Throwable e) {
 			log("FALHA aldeia: " + e);
+		}
+	}
+
+	/** missões dos povoados: aceitar, contar e entregar a recompensa; e o portal do chefe */
+	private static void povoado() {
+		try {
+			Hero hero = Dungeon.hero;
+			Towns.Log log = Towns.log(hero);
+			int taken = log.taken, done = log.done, gold = Dungeon.gold;
+			Towns.Quest q = null;
+			for (Towns.Folk f : Towns.FOLK) if (f.quest != null && f.quest.kind == Towns.KILL) { q = f.quest; break; }
+			log.taken |= 1 << q.id;
+			log.start[q.id] = com.qsr.customspd.Statistics.enemiesSlain - q.amount;
+			boolean ready = Towns.ready(hero, log, q);
+			int items = 0;
+			for (Item i : hero.belongings.backpack) items++;
+			Towns.complete(hero, log, q);
+			int after = 0;
+			for (Item i : hero.belongings.backpack) after++;
+			boolean ok = ready && (log.done & (1 << q.id)) != 0 && after > items;
+			log.taken = taken;
+			log.done = done;
+			Dungeon.gold = gold;
+			log((ok ? "OK" : "FALHA") + " missao do povoado (aceitar, contar, recompensa)");
+		} catch (Throwable e) {
+			log("FALHA missao do povoado: " + e);
 		}
 	}
 

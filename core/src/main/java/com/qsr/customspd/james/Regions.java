@@ -85,8 +85,9 @@ public class Regions {
 		return Ending.state(Dungeon.hero).deepestDepth;
 	}
 
-	/** chefe da região vencido: o herói já chegou num andar depois dele (o chefe tranca a saída) */
+	/** chefe da região vencido: morreu (Towns.onDeath) ou o herói já chegou num andar depois dele (o chefe tranca a saída) */
 	public static boolean beaten(int region) {
+		if (Dungeon.hero != null && (Ending.state(Dungeon.hero).bossDown & (1 << region)) != 0) return true;
 		return deepest() > BOSS[region];
 	}
 

@@ -26,7 +26,7 @@ public class WndRegion extends MapWnd {
 	private final int region;
 	private int chosen;
 	private final ArrayList<RedButton> rows = new ArrayList<>();
-	private RedButton back, go;
+	private RedButton back, go, homeButton;
 
 	public WndRegion(int region) {
 		super();
@@ -38,7 +38,7 @@ public class WndRegion extends MapWnd {
 		float aspect = crop[3] / crop[2];
 		boolean landscape = screenW() > screenH() * 1.1f;
 		float top = 13;
-		float listH = 20 + count * (ROW + 1) + 2 + 32;
+		float listH = 20 + (count + 1) * (ROW + 1) + 2 + 32;
 		int panel = 112;
 		int width;
 		float mapW, mapH;
@@ -83,12 +83,30 @@ public class WndRegion extends MapWnd {
 		name.setPos(px, y);
 		add(name);
 		y = name.bottom() + 1;
-		RenderedTextBlock town = PixelScene.renderTextBlock(Regions.TOWNS[region] + " · escolha a mini região", 6);
+		RenderedTextBlock town = PixelScene.renderTextBlock((region == 0 ? "Vila inicial" : Regions.TOWNS[region] + " de " + Towns.NAMES[region]) + " · escolha o destino", 6);
 		town.hardlight(0xBBBBBB);
 		town.maxWidth((int) pw);
 		town.setPos(px, y);
 		add(town);
 		y = town.bottom() + 2;
+
+		//o povoado da região (a vila inicial na Região 1)
+		final boolean here = Towns.KEYS[region].equals(Dungeon.levelName);
+		RedButton home = new RedButton("Povoado: " + Towns.NAMES[region], 7) {
+			@Override
+			protected void onClick() {
+				if (walking()) return;
+				hide();
+				go(Towns.KEYS[region]);
+			}
+		};
+		home.leftJustify = true;
+		home.setRect(px, y, pw, ROW);
+		home.enable(Towns.open(region) && !here);
+		home.textColor(0x9FD8FF);
+		add(home);
+		homeButton = home;
+		y += ROW + 1;
 
 		for (int m = 0; m < count; m++) {
 			final int index = m;
@@ -193,6 +211,7 @@ public class WndRegion extends MapWnd {
 		back.enable(false);
 		go.enable(false);
 		for (RedButton b : rows) b.enable(false);
+		if (homeButton != null) homeButton.enable(false);
 		ArrayList<float[]> route = new ArrayList<>();
 		for (int m = 0; m <= chosen; m++) route.add(Regions.MINI_AT[region][m]);
 		walk(route, new Callback() {

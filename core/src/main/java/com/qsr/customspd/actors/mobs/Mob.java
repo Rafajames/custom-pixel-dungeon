@@ -825,6 +825,8 @@ public abstract class Mob extends Char {
 	@Override
 	public void die( Object cause ) {
 
+		com.qsr.customspd.james.Towns.onDeath(this);
+
 		if (cause == Chasm.class){
 			//50% chance to round up, 50% to round down
 			if (EXP % 2 == 1) EXP += Random.Int(2);
