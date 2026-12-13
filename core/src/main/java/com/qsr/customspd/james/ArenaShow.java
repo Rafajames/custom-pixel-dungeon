@@ -92,6 +92,9 @@ public class ArenaShow {
 			}
 			if (frame >= 32 && frame <= 60) {
 				PixelScene.uiCamera.visible = false;
+				for (Gizmo g : Game.scene().snapshot()) {
+					if (g.camera == PixelScene.uiCamera && g.visible) { g.visible = false; hidden.add(g); }
+				}
 				Arrays.fill(Dungeon.level.heroFOV, true);
 				GameScene.updateFog();
 				for (Mob m : Dungeon.level.mobs) if (m.sprite != null) m.sprite.visible = true;
@@ -115,8 +118,12 @@ public class ArenaShow {
 		}
 	}
 
+	private static final ArrayList<Gizmo> hidden = new ArrayList<>();
+
 	private static void next() {
 		PixelScene.uiCamera.visible = true;
+		for (Gizmo g : hidden) g.visible = true;
+		hidden.clear();
 		Camera.main.zoom(PixelScene.defaultZoom);
 		closeAll();
 		at++;
