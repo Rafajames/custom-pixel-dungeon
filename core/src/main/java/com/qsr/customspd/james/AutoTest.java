@@ -511,6 +511,10 @@ public class AutoTest {
 			MapShow.frame(DIR);
 			return;
 		}
+		if (TownShow.busy()) {
+			TownShow.frame(DIR);
+			return;
+		}
 
 		//prévia da cópia: segue gravando enquanto os dois descem para o andar seguinte
 		if (CopyShow.travelling()) {
@@ -559,6 +563,7 @@ public class AutoTest {
 			if (frames >= 20) {
 				if (CopyShow.ON) CopyShow.frame(DIR);
 				else if (MapShow.ON) MapShow.frame(DIR);
+				else if (TownShow.ON) TownShow.frame(DIR);
 				else Vitrine.frame(DIR);
 			}
 			return;
