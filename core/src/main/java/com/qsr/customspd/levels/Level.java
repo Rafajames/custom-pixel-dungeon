@@ -539,17 +539,15 @@ public abstract class Level implements Bundlable {
 	
 	public Mob createMob() {
 		if (mobsToSpawn == null || mobsToSpawn.isEmpty()) {
-			mobsToSpawn = Bestiary.INSTANCE.getMobRotation();
-			customMobsToSpawn = Bestiary.INSTANCE.getCustomMobs();
+			Bestiary.Rotation r = Bestiary.INSTANCE.getSpawnRotation();
+			mobsToSpawn = r.classes;
+			customMobsToSpawn = r.customs;
 		}
 
 		Class<? extends Mob> mobClass = mobsToSpawn.remove(0);
-		Mob m;
-		if (mobClass == CustomMob.class) {
-			m = new CustomMob(Random.element(customMobsToSpawn));
-		} else {
-			m = Reflection.newInstance(mobClass);
-		}
+		//inimigo de mod pega o próximo nome da rotação (antes o raro de mod virava classe nula e travava)
+		Mob m = Bestiary.INSTANCE.create(mobClass, customMobsToSpawn);
+		if (m == null) m = new com.qsr.customspd.actors.mobs.Rat();
 		m = com.qsr.customspd.james.NewMobs.maybe(m);
 		m = com.qsr.customspd.james.boss.RareMobs.maybe(m);
 		ChampionEnemy.rollForChampion(m);

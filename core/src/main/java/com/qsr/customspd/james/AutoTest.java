@@ -666,6 +666,7 @@ public class AutoTest {
 			quatro();
 			seis();
 			aldeia();
+			inimigosDeMod();
 			missoes();
 			varinhas();
 			efeitos();
@@ -1278,6 +1279,46 @@ public class AutoTest {
 	}
 
 	/** simula um mod que troca o mapa inteiro: o jogo ainda tem de começar na aldeia */
+	/** inimigos de mod (json) criados por armadilha, raro do andar, mapas e save: nada pode travar */
+	private static void inimigosDeMod() {
+		try {
+			com.qsr.customspd.actors.mobs.Bestiary b = com.qsr.customspd.actors.mobs.Bestiary.INSTANCE;
+			StringBuilder bad = new StringBuilder();
+			for (java.util.Map.Entry<String, com.qsr.customspd.modding.LevelScheme> e : Dungeon.layout.getDungeon().entrySet()) {
+				for (String n : e.getValue().getBestiary()) if (b.create(n) == null) bad.append(' ').append(e.getKey()).append(':').append(n);
+				String r = e.getValue().getRareMob();
+				if (r != null && b.create(r) == null) bad.append(' ').append(e.getKey()).append(":raro=").append(r);
+			}
+			log((bad.length() == 0 ? "OK" : "FALHA") + " nomes de inimigos dos andares" + bad);
+			//raro de mod (More Mobs usa "noob" como rare_mob): antes virava classe nula e travava
+			Mob noob = b.create("noob");
+			boolean rare = noob instanceof CustomMob && noob.sprite() != null;
+			java.util.List<String> q = new java.util.ArrayList<>(java.util.Arrays.asList("cockroach", "noob"));
+			Mob first = b.create(CustomMob.class, q);
+			boolean queue = first != null && first.name().equals(new CustomMob("cockroach").name()) && q.size() == 1;
+			boolean unknown = b.create("NaoExisteNenhum") == null;
+			log((rare && queue && unknown ? "OK" : "FALHA") + " inimigo raro de mod raro=" + rare + " fila=" + queue + " desconhecido=" + unknown);
+			//armadilha de distorção e criação normal do andar, várias vezes
+			int n = 0;
+			for (int i = 0; i < 60; i++) {
+				Mob m = i % 2 == 0 ? b.randomMob() : Dungeon.level.createMob();
+				if (m != null && m.sprite() != null) n++;
+			}
+			log((n == 60 ? "OK" : "FALHA") + " inimigos aleatorios do andar " + n + "/60");
+			//salvar e carregar: inimigo de mod aliado continua aliado e com a vida crescida
+			CustomMob c = new CustomMob("noob");
+			c.HT = c.HP = 999;
+			c.alignment = com.qsr.customspd.actors.Char.Alignment.ALLY;
+			com.watabou.utils.Bundle bundle = new com.watabou.utils.Bundle();
+			bundle.put("m", c);
+			Mob c2 = (Mob) bundle.get("m");
+			boolean save = c2 instanceof CustomMob && c2.HT == 999 && c2.alignment == com.qsr.customspd.actors.Char.Alignment.ALLY && c2.sprite() != null;
+			log((save ? "OK" : "FALHA") + " inimigo de mod salvo e carregado");
+		} catch (Throwable e) {
+			log("FALHA inimigos de mod: " + e);
+		}
+	}
+
 	private static void aldeia() {
 		try {
 			String base = com.badlogic.gdx.Gdx.files.internal("dungeon/dungeon.json").readString();

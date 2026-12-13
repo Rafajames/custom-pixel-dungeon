@@ -283,12 +283,8 @@ public class CustomLevel extends Level {
 
 		for (MobSpawn mobSpawn : layout.getMobs()) {
 			int pos = mobSpawn.getX() + mobSpawn.getY() * layout.getWidth();
-			Mob mob;
-			if (JsonConfigRetriever.INSTANCE.customMobExists(mobSpawn.getType())) {
-				mob = new CustomMob(mobSpawn.getType());
-			} else {
-				mob = (Mob) Reflection.newInstance(Reflection.forName("com.qsr.customspd.actors.mobs." + mobSpawn.getType()));
-			}
+			Mob mob = com.qsr.customspd.actors.mobs.Bestiary.INSTANCE.create(mobSpawn.getType());
+			if (mob == null) continue;
 			mob.pos = pos;
 			if (mobSpawn.getAlignment() != null)
 				mob.alignment = Char.Alignment.valueOf(mobSpawn.getAlignment().toUpperCase(Locale.ENGLISH));

@@ -1,8 +1,14 @@
 # Changelog
 
-## Correção: armadilha de distorção
+## Correções: travamentos com inimigos de mod
 
 - Pisar numa armadilha de distorção num andar com inimigos de mod não trava mais o jogo.
+- O inimigo raro do andar vindo do More Mobs (noob, Novicescout, Tengucopymobile, goblin, turret) não trava mais o jogo
+  quando aparece; antes, nas raras vezes em que ele era sorteado, o andar travava ao criar os inimigos.
+- Inimigos extras dos mapas e dos andares feitos por mod aceitam inimigos de mod, e um nome errado num mod é ignorado
+  em vez de travar.
+- Ao salvar e carregar, inimigos de mod mantêm a vida crescida por andar, o XP e o lado: um aliado ou inimigo
+  corrompido não volta a ser inimigo depois de carregar o jogo.
 
 ## Cópia do Pacto (Invocador)
 

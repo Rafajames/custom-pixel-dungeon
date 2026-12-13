@@ -299,7 +299,9 @@ public abstract class RegularLevel extends Level {
 		}
 
 		for (ExtraMobSpawn mobSpawn : Dungeon.layout.getDungeon().get(Dungeon.levelName).getExtraMobs()) {
-			Mob mob = (Mob) Reflection.newInstance(Reflection.forName("com.qsr.customspd.actors.mobs." + mobSpawn.getType()));
+			//aceita inimigo de mod (json) também; nome desconhecido é ignorado em vez de travar
+			Mob mob = com.qsr.customspd.actors.mobs.Bestiary.INSTANCE.create(mobSpawn.getType());
+			if (mob == null) continue;
 			if (mobSpawn.getAlignment() != null) mob.alignment = Char.Alignment.valueOf(mobSpawn.getAlignment().toUpperCase(Locale.ENGLISH));
 			if (mobSpawn.getHp() != null) {
 				mob.HP = mobSpawn.getHp();

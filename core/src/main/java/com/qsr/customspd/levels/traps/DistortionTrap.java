@@ -112,13 +112,8 @@ public class DistortionTrap extends Trap{
 					do {
 						floor = Random.Int(25);
 					} while( Dungeon.bossLevel(String.valueOf(floor)));
-					Class<? extends Mob> cl = Bestiary.INSTANCE.getMobRotation().get(0);
 					//inimigo de mod (CustomMob) precisa do nome; sem ele o jogo travava
-					if (cl == CustomMob.class) {
-						mob = new CustomMob(Random.element(Bestiary.INSTANCE.getCustomMobs()));
-					} else {
-						mob = Reflection.newInstance(cl);
-					}
+					mob = Bestiary.INSTANCE.randomMob();
 					break;
 				case 2:
 					switch (Random.Int(4)){

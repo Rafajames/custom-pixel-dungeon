@@ -182,20 +182,26 @@ class CustomMob : Mob {
         bundle.put(NAME, name)
         bundle.put(ANGERED, angered)
         bundle.put(DIALOGUE_COUNT, dialogueCount)
+        bundle.put(EXP_KEY, EXP)
     }
 
     override fun restoreFromBundle(bundle: Bundle) {
         name = bundle.getString(NAME)
         scheme = JsonConfigRetriever.retrieveMobScheme(name!!)
-        super.restoreFromBundle(bundle)
         angered = bundle.getBoolean(ANGERED)
-        dialogueCount = bundle.getInt(DIALOGUE_COUNT)
+        //valores do json primeiro; depois o save devolve vida máxima (crescida por andar),
+        //lado (aliado/corrompido) e limite de nível. Antes, ao carregar o jogo,
+        //o inimigo de mod perdia o crescimento e o aliado voltava a ser inimigo.
         initialize()
+        super.restoreFromBundle(bundle)
+        dialogueCount = bundle.getInt(DIALOGUE_COUNT)
+        if (bundle.contains(EXP_KEY)) EXP = bundle.getInt(EXP_KEY)
     }
 
     companion object {
         private const val NAME = "name"
         private const val ANGERED = "angered"
         private const val DIALOGUE_COUNT = "dialogue_count"
+        private const val EXP_KEY = "custom_exp"
     }
 }
