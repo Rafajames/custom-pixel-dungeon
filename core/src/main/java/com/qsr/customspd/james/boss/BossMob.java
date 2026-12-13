@@ -246,6 +246,8 @@ public abstract class BossMob extends Mob {
 		if (!rocks.isEmpty()) com.qsr.customspd.actors.buffs.Buff.append(this, com.qsr.customspd.actors.mobs.DM300.FallingRockBuff.class, 1f).setRockPositions(rocks);
 	}
 
+	public static int freeNearPublic(int cell) { return freeNear(cell); }
+
 	/** casa livre perto de outra */
 	protected static int freeNear(int cell) {
 		if (Dungeon.level.passable[cell] && Actor.findChar(cell) == null) return cell;

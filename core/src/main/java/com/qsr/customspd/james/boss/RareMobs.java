@@ -40,6 +40,8 @@ public class RareMobs {
 
 	public static Mob maybe(Mob original) {
 		if (Dungeon.levelName == null || Dungeon.level instanceof BossFloor || Dungeon.layout == null) return original;
+		String wander = Bosses.wanderer(Dungeon.levelName);
+		if (wander != null && Bosses.common(Dungeon.levelName) && Random.Int(100) < 8) return Wanderer.make(wander);
 		if (!Bosses.common(Dungeon.levelName) || Random.Int(100) >= 3) return original;
 		int region = Math.max(0, Math.min(4, (Dungeon.depth - 1) / 5));
 		boolean first = Random.Int(2) == 0;
@@ -222,5 +224,47 @@ public class RareMobs {
 	public static class TintScorpio extends ScorpioSprite {
 		public TintScorpio() { super(); resetColor(); }
 		@Override public void resetColor() { super.resetColor(); hardlight(1f, 0.85f, 0.78f); }
+	}
+
+	/**
+	 * Chefe que não repete como chefe: volta como inimigo forte (errante) na mini região onde ele se repetia.
+	 * Mais fraco que na arena, sem sala, e deixa um item bom.
+	 */
+	public static class Wanderer extends Mob {
+		{ HP = HT = 90; defenseSkill = 22; EXP = 25; maxLvl = 30; state = WANDERING; }
+		public String kind = "demonio";
+		public static Wanderer make(String kind) {
+			Wanderer w = new Wanderer();
+			w.setKind(kind);
+			return w;
+		}
+		void setKind(String k) {
+			kind = k;
+			switch (k) {
+				case "trevas": spriteClass = WanderSprites.Dark.class; flying = true; break;
+				case "maquina": spriteClass = WanderSprites.Machine.class; properties.add(Property.INORGANIC); break;
+				default: spriteClass = WanderSprites.Demon.class; properties.add(Property.DEMONIC); break;
+			}
+		}
+		@Override public String name() {
+			switch (kind) {
+				case "trevas": return "Senhor das Trevas errante";
+				case "maquina": return "Máquina de Guerra avariada";
+				default: return "Lorde Demônio errante";
+			}
+		}
+		@Override public String description() { return "Um chefe que vaga pelos andares, sem a sua sala. Forte, mas deixa um item bom."; }
+		@Override public int damageRoll() { return Random.NormalIntRange(16, 28); }
+		@Override public int attackSkill(Char target) { return 36; }
+		@Override public int drRoll() { return super.drRoll() + Random.NormalIntRange(0, 10); }
+		@Override public void die(Object cause) { super.die(cause); reward(this); }
+		@Override public void storeInBundle(com.watabou.utils.Bundle b) { super.storeInBundle(b); b.put("kind", kind); }
+		@Override public void restoreFromBundle(com.watabou.utils.Bundle b) { super.restoreFromBundle(b); setKind(b.getString("kind")); }
+	}
+
+	public static class WanderSprites {
+		public static class Demon extends BossSprites.DemonLord { public Demon() { super(); scale.set(0.85f); } }
+		public static class Dark extends BossSprites.Werebat { public Dark() { super(); scale.set(1.1f); } }
+		public static class Machine extends BossSprites.Tank { public Machine() { super(); scale.set(1f); } }
 	}
 }

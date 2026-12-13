@@ -69,6 +69,7 @@ public class Bosses {
 		def("elemental", "Elemental de Fogo", 4, ARENA, true, BossKinds.FireElemental.class);
 		def("troll", "Cavaleiro Troll", 0, ARENA, false, BossKinds.TrollKnight.class);
 		def("bruxa", "Bruxa do Fogo", 1, ARENA, false, BossKinds.FireWitch.class);
+		def("aranha", "Rainha Aranha", 0, ARENA, false, BossKinds.SpiderQueen.class);
 		def("ratazana", "Fera Ratazana", 0, QUEST, false, BossKinds.RatBeast.class);
 		def("lich", "Lich", 1, QUEST, true, BossKinds.Lich.class);
 		def("golem", "Golem de Rocha Negra", 2, QUEST, false, BossKinds.BedrockGolem.class);
@@ -81,14 +82,14 @@ public class Bosses {
 	 * região termina no chefe da região, então fica de fora.
 	 */
 	public static final String[][] MINI_BOSS = {
-			{"ratazana", "mimico", "lagarto", "troll"},
+			{"ratazana", "aranha", "lagarto", "troll"},
 			{"sombrio", "lich", "demonio", "trevas"},
 			{"golem", "diamante", "general", "dragaov"},
-			{"maquina", "bruxa", "elemental", "sombrio"},
+			{"maquina", "bruxa", "elemental", "mimico"},
 			{"fornalha", "demonio", "trevas", "maquina", "dragaoprof"}};
 
 	public static final String[] REGION_ALT = {"lagarto", "mimico", "dragaoprof", "maquina"};
-	public static final String[] ARENA_KINDS = {"dragaov", "diamante", "fornalha", "demonio", "elemental", "troll", "bruxa", "trevas"};
+	public static final String[] ARENA_KINDS = {"dragaov", "diamante", "fornalha", "demonio", "elemental", "troll", "bruxa", "trevas", "aranha"};
 	public static final String[] QUEST_KINDS = {"ratazana", "lich", "golem", "general", "sombrio"};
 	public static final String[] QUEST_LEVELS = {"missao1", "missao2", "missao3", "missao4", "missao5"};
 	/** vida do chefe original de cada região (na 5ª, 800: o Yog luta junto dos punhos) */
@@ -199,6 +200,22 @@ public class Bosses {
 		plan();
 		Integer i = arenaIndex.get(name);
 		return i == null ? -1 : i;
+	}
+
+	/** chefes que se repetiam: na segunda mini região eles vagam pelos andares como inimigos fortes (região, mini região, tipo) */
+	public static final String[][] WANDERERS = {{"4", "1", "demonio"}, {"4", "2", "trevas"}, {"4", "3", "maquina"}};
+
+	/** tipo do chefe errante da mini região do andar (null: nenhum) */
+	public static String wanderer(String name) {
+		if (!com.qsr.customspd.james.Regions.fits()) return null;
+		int n = com.qsr.customspd.james.Floors.number(name);
+		int[][] first = com.qsr.customspd.james.Regions.FIRST;
+		for (String[] w : WANDERERS) {
+			int r = Integer.parseInt(w[0]), i = Integer.parseInt(w[1]);
+			int end = i + 1 < first[r].length ? first[r][i + 1] : com.qsr.customspd.james.Regions.BOSS[r];
+			if (n >= first[r][i] && n < end) return w[2];
+		}
+		return null;
 	}
 
 	/** mini chefe por tema do andar (null: não é arena de mini região) */

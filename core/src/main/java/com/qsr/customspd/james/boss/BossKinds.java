@@ -832,6 +832,78 @@ public class BossKinds {
 		@Override public void restoreFromBundle(Bundle b) { super.restoreFromBundle(b); if (b.contains("marks")) marks = b.getIntArray("marks"); }
 	}
 
+	public static class SpiderQueen extends BossMob {
+		{ spriteClass = BossSprites.SpiderQueen.class; }
+		@Override public String name() { return "Rainha Aranha"; }
+		@Override public String description() { return "Mãe da colmeia. Os casulos a protegem e a curam."; }
+		@Override public String hint() { return "Enquanto houver casulos, a Rainha se cura e leva metade do dano. Rasgue os casulos antes que eclodam: ela põe ovos novos de tempos em tempos."; }
+		@Override public String hint2() { return "A Rainha cospe teia! Teia prende quem pisa nela."; }
+		@Override public String hint3() { return "A Rainha põe ovos mais depressa!"; }
+		@Override protected boolean threePhases() { return true; }
+		int cocoons() {
+			int n = 0;
+			for (Mob m : Dungeon.level.mobs) if (m instanceof Props.Cocoon && m.isAlive()) n++;
+			return n;
+		}
+		@Override protected float takenMul(Object src) { return cocoons() > 0 ? 0.5f : 1.25f; }
+		/** ovo novo no lugar marcado mais longe do herói */
+		void lay() {
+			BossFloor f = floor();
+			if (f == null || cocoons() >= 4) return;
+			int best = -1;
+			for (int c : f.spots) {
+				if (Actor.findChar(c) != null) continue;
+				if (best < 0 || Dungeon.level.distance(c, hero()) > Dungeon.level.distance(best, hero())) best = c;
+			}
+			if (best < 0) return;
+			Props.Cocoon o = new Props.Cocoon();
+			o.tier = tier;
+			o.HP = o.HT = 6 + tier * 10;
+			f.addProp(o, best);
+			CellEmitter.get(best).burst(Speck.factory(Speck.DUST), 8);
+			GLog.w("A Rainha pôs um ovo num canto do ninho!");
+		}
+		@Override
+		protected boolean special() {
+			int n = cocoons();
+			if (n > 0 && HP < HT) {
+				HP = Math.min(HT, HP + regen() * n);
+				if (sprite != null && Dungeon.level.heroFOV[pos]) sprite.showStatus(CharSprite.POSITIVE, "+" + regen() * n);
+			}
+			if (turn % (phase >= 3 ? 5 : 8) == 0) lay();
+			if (phase2 && turn % 4 == 0 && heroInReach(6)) {
+				for (int c : around(hero(), true)) {
+					if (c == hero() || Random.Int(2) == 0) GameScene.add(Blob.seed(c, 15, com.qsr.customspd.actors.blobs.Web.class));
+				}
+				Sample.INSTANCE.play(Assets.Sounds.MISS);
+				GLog.w("A Rainha cuspiu teia em você!");
+				return true;
+			}
+			return false;
+		}
+	}
+
+	/** filhote que sai do casulo: a aranha do jogo, menor e mais fraca */
+	public static class Hatchling extends com.qsr.customspd.actors.mobs.Spinner {
+		{ spriteClass = BossSprites.Hatchling.class; EXP = 0; maxLvl = 0; lootChance = 0; }
+		public int tier = 0;
+		public static Hatchling make(int tier) {
+			Hatchling h = new Hatchling();
+			h.tier = tier;
+			h.HP = h.HT = 8 + tier * 14;
+			h.defenseSkill = 4 + tier * 4;
+			return h;
+		}
+		@Override public String name() { return "Filhote de aranha"; }
+		@Override public int damageRoll() { return Random.NormalIntRange(1 + tier * 3, 4 + tier * 6); }
+		@Override public int attackSkill(Char target) { return 10 + tier * 6; }
+		@Override public int drRoll() { return Random.NormalIntRange(0, 1 + tier * 2); }
+		@Override public int attackProc(Char enemy, int damage) { return damage; }
+		@Override public float spawningWeight() { return 0; }
+		@Override public void storeInBundle(Bundle b) { super.storeInBundle(b); b.put("tier", tier); }
+		@Override public void restoreFromBundle(Bundle b) { super.restoreFromBundle(b); tier = b.getInt("tier"); }
+	}
+
 	// ================= MISSÕES =================
 
 	public static class RatBeast extends BossMob {

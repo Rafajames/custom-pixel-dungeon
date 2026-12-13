@@ -11,7 +11,7 @@ import java.util.ArrayList;
  * O toca, I isca, m capataz/oficial, t torreta, p placa de runa, A altar, v fenda de fogo, h capim alto.
  * Arena: X chefe, H herói, x saída, L alavanca, V válvula, N fornalha, b braseiro, P portal, Q círculo, K cristal,
  * c baú falso, F fogueira, u lugar possível da urna, S estandarte, s soldado, W tomada de vapor,
- * n lugar marcado (ninho, cristal novo, estandarte novo; chão especial), Y estante.
+ * n lugar marcado (ninho, cristal novo, estandarte novo; chão especial), Y estante, o casulo.
  */
 public class Maps {
 
@@ -181,6 +181,22 @@ public class Maps {
 			"#...~~~~~..xH...~~~~~...#",
 			"#L............,........L#",
 			"#########################"});
+		ARENA.put("aranha", new String[]{
+			"#######################",
+			"#n,.......,.,.......,n#",
+			"#,.hh.............hh.,#",
+			"#..h....|.....|....h..#",
+			"#.......,..o..,.......#",
+			"#....o.....,.....o....#",
+			"#..|.....,,,,,.....|..#",
+			"#n......,,,X,,,......n#",
+			"#..|.....,,,,,.....|..#",
+			"#....o...........o....#",
+			"#.........,.,.........#",
+			"#..h....|.....|....h..#",
+			"#,.hh.....xH......hh.,#",
+			"#n,.......,.,.......,n#",
+			"#######################"});
 		ARENA.put("mimico", new String[]{
 			"#######################",
 			"#.....#....#....#.....#",

@@ -374,6 +374,57 @@ public class Props {
 		}
 	}
 
+	/** casulo da Rainha Aranha: se ninguém quebrar, eclode num filhote */
+	public static class Cocoon extends Breakable {
+		{ spriteClass = CocoonSprite.class; }
+		public int tier = 0, age = 0;
+		static final int HATCH = 14;
+		@Override int frame() { return 0; }
+		@Override public String name() { return "Casulo"; }
+		@Override public String description() { return "Enquanto houver casulos, a Rainha Aranha se cura e leva metade do dano. Eclode em " + Math.max(1, HATCH - age) + " turnos."; }
+		@Override protected boolean act() {
+			if (++age >= HATCH) {
+				BossKinds.Hatchling h = BossKinds.Hatchling.make(tier);
+				int c = pos;
+				vanish();
+				h.pos = c;
+				h.state = h.HUNTING;
+				com.qsr.customspd.scenes.GameScene.add(h, 1f);
+				CellEmitter.get(c).burst(Speck.factory(Speck.DUST), 8);
+				GLog.w("Um casulo eclodiu!");
+				return true;
+			}
+			spend(TICK);
+			return true;
+		}
+		@Override public void die(Object cause) {
+			CellEmitter.get(pos).burst(Speck.factory(Speck.DUST), 10);
+			Sample.INSTANCE.play(Assets.Sounds.HIT_SLASH);
+			super.die(cause);
+			GLog.p("Você rasgou um casulo!");
+		}
+		@Override public void storeInBundle(Bundle b) { super.storeInBundle(b); b.put("tier", tier); b.put("age", age); }
+		@Override public void restoreFromBundle(Bundle b) { super.restoreFromBundle(b); tier = b.getInt("tier"); age = b.getInt("age"); }
+	}
+
+	public static class CocoonSprite extends MobSprite {
+		public CocoonSprite() {
+			super();
+			texture(ModManager.INSTANCE.getModdedAssetFilePath("sprites/chars/james_boss_aranha.png"));
+			TextureFilm film = new TextureFilm(texture, 16, 16);
+			idle = new Animation(2, true);
+			idle.frames(film, 10, 10, 10, 11);
+			run = idle.clone();
+			attack = idle.clone();
+			zap = idle.clone();
+			die = new Animation(8, false);
+			die.frames(film, 11, 11);
+			play(idle);
+		}
+		@Override public void turnTo(int from, int to) {}
+		@Override public int blood() { return 0xFFE8E0D0; }
+	}
+
 	public static class PropSprite extends MobSprite {
 		private final TextureFilm film;
 

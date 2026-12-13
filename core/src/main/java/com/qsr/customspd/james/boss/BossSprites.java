@@ -95,4 +95,13 @@ public class BossSprites {
 	public static class FireWitch extends Base {
 		public FireWitch() { super("mobs/james_boss_bruxa.png", 24, 24, f(0, 0, 0, 1, 1, 1, 2, 2, 2), f(3, 4, 5), f(6, 7, 8), f(9, 10, 11), 1f); }
 	}
+
+	//Rainha Aranha: a aranha do jogo recolorida (tools/make_aranha.py)
+	public static class SpiderQueen extends Base {
+		public SpiderQueen() { super("sprites/chars/james_boss_aranha.png", 16, 16, f(0, 0, 0, 0, 0, 1, 0, 1), f(0, 2, 0, 3), f(0, 4, 5, 0), f(6, 7, 8, 9), 1.6f); }
+		@Override public int blood() { return 0xFFB98FD0; }
+	}
+	public static class Hatchling extends com.qsr.customspd.sprites.SpinnerSprite {
+		public Hatchling() { super(); scale.set(0.75f); }
+	}
 }

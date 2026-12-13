@@ -260,6 +260,13 @@ public class BossFloor extends Level {
 				break;
 			}
 			case 's': addMob(BossKindsHelper.soldier(), cell, live); break;
+			case 'o': {
+				com.qsr.customspd.james.boss.Props.Cocoon o = new com.qsr.customspd.james.boss.Props.Cocoon();
+				o.tier = tier;
+				o.HP = o.HT = 6 + tier * 10;
+				addMob(o, cell, live);
+				break;
+			}
 			case 'U': {
 				Props.Urn u = new Props.Urn();
 				u.HP = u.HT = 25 + tier * 20;
