@@ -316,7 +316,7 @@ public class Towns {
 
 		void talk(final Hero hero) {
 			final Quest q = folk().quest;
-			final Log log = log(hero);
+			final Log log = Towns.log(hero);
 			if (q == null || (log.done & (1 << q.id)) != 0) {
 				say(Random.element(lines()));
 				return;
@@ -330,11 +330,11 @@ public class Towns {
 						GLog.p("Missão aceita.");
 					}
 				});
-			} else if (ready(hero, log, q)) {
-				complete(hero, log, q);
+			} else if (Towns.ready(hero, log, q)) {
+				Towns.complete(hero, log, q);
 				say(q.thanks);
 			} else {
-				say("Ainda não deu. " + progress(hero, log, q) + "\n\n" + q.ask);
+				say("Ainda não deu. " + Towns.progress(hero, log, q) + "\n\n" + q.ask);
 			}
 		}
 
