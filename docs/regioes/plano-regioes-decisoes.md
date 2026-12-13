@@ -105,4 +105,4 @@ Cópia no repositório: docs/regioes/ (branch apk) com mapa-mundo.jpg, previa-me
 
 ## Etapa B — FEITA (13/12/2026)
 - `Bosses.MINI_BOSS`: um mini chefe por mini região, escolhido pelo tema, no último andar livre dela, com o cenário da mini região (`BossFloor.theme`). Prévia: vitrine `chefes` (`ArenaShow`).
-- Colmeia e aranhas usa o Mímico Sombrio (não há chefe aranha). Repetem: Cavaleiro Sombrio, Lorde Demônio, Senhor das Trevas, Máquina de Guerra.
+- Sem repetição (James, 13/12): Rainha Aranha nova (Colmeia), Mímico nos Castelos, chefes novos Rasgador Ancestral (Abismo), Olho do Vazio (Vazio) e Protótipo DM-X (Lab. espacial), feitos de figuras do jogo recoloridas (`tools/make_aranha.py`, `tools/make_chefes_novos.py`). Lorde Demônio, Senhor das Trevas e Máquina de Guerra viram inimigos errantes nessas 3 mini regiões (`RareMobs.Wanderer`).

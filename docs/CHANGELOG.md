@@ -1,5 +1,16 @@
 # Changelog
 
+## Chefes novos e nenhum chefe repetido
+
+- **Rainha Aranha** em Colmeia e aranhas: um ninho com casulos. Enquanto houver casulos ela se cura e leva metade do
+  dano; casulo esquecido vira filhote. Na fúria, cospe teia.
+- Três chefes novos na região 5: **Rasgador Ancestral** (Abismo, salta na área marcada e fica tonto depois),
+  **Olho do Vazio** (Vazio, raio em linha; as colunas protegem) e **Protótipo DM-X** (Lab. espacial, solta gás tóxico
+  e fica com as aberturas expostas).
+- O **Mímico Sombrio** agora guarda o cofre dos Castelos.
+- Nenhum chefe aparece duas vezes: **Lorde Demônio, Senhor das Trevas e Máquina de Guerra** vagam como inimigos fortes
+  no Abismo, no Vazio e no Lab. espacial, e deixam um item bom.
+
 ## Mini chefes por tema
 
 - Cada mini região agora termina num **mini chefe que combina com ela** (21 no total), no último andar dela e com o
