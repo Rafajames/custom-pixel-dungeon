@@ -172,9 +172,9 @@ public abstract class MapWnd extends Window {
 		fill.x = p.x - 2;
 		fill.y = p.y - 2;
 		add(fill);
-		if (boss && !locked) {
+		if (boss) {
 			Image skull = new Image(Asset.getAssetFilePath(GeneralAsset.BOSS_SKULL));
-			skull.x = p.x - skull.width / 2f;
+			skull.x = locked ? p.x - 2 - skull.width : p.x - skull.width / 2f;
 			skull.y = p.y - 3 - skull.height;
 			add(skull);
 		}

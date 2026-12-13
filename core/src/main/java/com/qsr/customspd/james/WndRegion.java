@@ -38,7 +38,7 @@ public class WndRegion extends MapWnd {
 		float aspect = crop[3] / crop[2];
 		boolean landscape = screenW() > screenH() * 1.1f;
 		float top = 13;
-		float listH = 20 + count * (ROW + 1) + 2 + 18;
+		float listH = 20 + count * (ROW + 1) + 2 + 32;
 		int panel = 112;
 		int width;
 		float mapW, mapH;
@@ -133,13 +133,14 @@ public class WndRegion extends MapWnd {
 				travel();
 			}
 		};
-		back.setRect(px, y, 34, 16);
-		go.setRect(px + 36, y, pw - 36, 16);
+		//o nome da mini região pode ser comprido: "Ir para" ocupa a linha toda e "Voltar" vem embaixo
+		go.setRect(px, y, pw, 16);
+		back.setRect(px, y + 17, 40, 14);
 		add(back);
 		add(go);
 		choose(chosen);
 
-		resize(width, (int) Math.max(go.bottom(), top + mapH) + 1);
+		resize(width, (int) Math.max(back.bottom(), top + mapH) + 1);
 	}
 
 	/** o povoado: quadradinho azul como na prévia */

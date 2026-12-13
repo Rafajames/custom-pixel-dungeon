@@ -175,13 +175,16 @@ public class DesktopLauncher {
 		config.setWindowSizeLimits( 720, 400, -1, -1 );
 		Point p = SPDSettings.windowResolution();
 		config.setWindowedMode( p.x, p.y );
+
+		config.setMaximized(SPDSettings.windowMaximized());
 		//prévia do menu dos andares: janela em pé, como no celular
 		if ("mapa".equals(System.getenv("JAMES_VITRINE"))){
 			config.setWindowSizeLimits( 300, 400, -1, -1 );
+			SPDSettings.put( SPDSettings.KEY_FULLSCREEN, false );
+			SPDSettings.windowResolution( new Point( 432, 768 ) );
 			config.setWindowedMode( 432, 768 );
+			config.setMaximized( false );
 		}
-
-		config.setMaximized(SPDSettings.windowMaximized());
 
 		//going fullscreen on launch is still buggy on macOS, so game enters it slightly later
 		if (SPDSettings.fullscreen() && !SharedLibraryLoader.isMac) {
