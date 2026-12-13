@@ -70,6 +70,9 @@ public class Bosses {
 		def("troll", "Cavaleiro Troll", 0, ARENA, false, BossKinds.TrollKnight.class);
 		def("bruxa", "Bruxa do Fogo", 1, ARENA, false, BossKinds.FireWitch.class);
 		def("aranha", "Rainha Aranha", 0, ARENA, false, BossKinds.SpiderQueen.class);
+		def("rasgador", "Rasgador Ancestral", 4, ARENA, false, BossKinds.Rasgador.class);
+		def("olho", "Olho do Vazio", 4, ARENA, false, BossKinds.VoidEye.class);
+		def("prototipo", "Protótipo DM-X", 4, ARENA, false, BossKinds.Prototype.class);
 		def("ratazana", "Fera Ratazana", 0, QUEST, false, BossKinds.RatBeast.class);
 		def("lich", "Lich", 1, QUEST, true, BossKinds.Lich.class);
 		def("golem", "Golem de Rocha Negra", 2, QUEST, false, BossKinds.BedrockGolem.class);
@@ -86,10 +89,10 @@ public class Bosses {
 			{"sombrio", "lich", "demonio", "trevas"},
 			{"golem", "diamante", "general", "dragaov"},
 			{"maquina", "bruxa", "elemental", "mimico"},
-			{"fornalha", "demonio", "trevas", "maquina", "dragaoprof"}};
+			{"fornalha", "rasgador", "olho", "prototipo", "dragaoprof"}};
 
 	public static final String[] REGION_ALT = {"lagarto", "mimico", "dragaoprof", "maquina"};
-	public static final String[] ARENA_KINDS = {"dragaov", "diamante", "fornalha", "demonio", "elemental", "troll", "bruxa", "trevas", "aranha"};
+	public static final String[] ARENA_KINDS = {"dragaov", "diamante", "fornalha", "demonio", "elemental", "troll", "bruxa", "trevas", "aranha", "rasgador", "olho", "prototipo"};
 	public static final String[] QUEST_KINDS = {"ratazana", "lich", "golem", "general", "sombrio"};
 	public static final String[] QUEST_LEVELS = {"missao1", "missao2", "missao3", "missao4", "missao5"};
 	/** vida do chefe original de cada região (na 5ª, 800: o Yog luta junto dos punhos) */

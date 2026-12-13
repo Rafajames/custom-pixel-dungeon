@@ -104,4 +104,14 @@ public class BossSprites {
 	public static class Hatchling extends com.qsr.customspd.sprites.SpinnerSprite {
 		public Hatchling() { super(); scale.set(0.75f); }
 	}
+	//chefes novos da região 5: figuras do jogo recoloridas (tools/make_chefes_novos.py)
+	public static class Rasgador extends Base {
+		public Rasgador() { super("sprites/chars/james_boss_rasgador.png", 15, 14, f(1, 0, 1, 2), f(3, 4, 5, 6, 7, 8), f(0, 9, 10, 9), f(1, 13, 14, 15, 16), 1.6f); }
+	}
+	public static class Olho extends Base {
+		public Olho() { super("sprites/chars/james_boss_olho.png", 16, 18, f(0, 1, 2), f(5, 6), f(4, 3), f(7, 8, 9), 1.5f); }
+	}
+	public static class Prototipo extends Base {
+		public Prototipo() { super("sprites/chars/james_boss_prototipo.png", 21, 18, f(0, 1), f(0, 1), f(4, 5, 6), f(9, 10, 11), 1.4f); }
+	}
 }

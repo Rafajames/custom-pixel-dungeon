@@ -883,6 +883,117 @@ public class BossKinds {
 		}
 	}
 
+	/** Abismo: salta sobre a área marcada e fica tonto depois do salto */
+	public static class Rasgador extends BossMob {
+		{ spriteClass = BossSprites.Rasgador.class; properties.add(Property.DEMONIC); }
+		private int dizzy = 0;
+		@Override public String name() { return "Rasgador Ancestral"; }
+		@Override public String description() { return "O primeiro dos rasgadores do abismo. Salta de longe e cai com tudo."; }
+		@Override public String hint() { return "O Rasgador salta sobre a área marcada em vermelho: saia dela! Depois do salto ele fica tonto e leva muito mais dano."; }
+		@Override public String hint2() { return "O Rasgador salta mais vezes!"; }
+		@Override public String hint3() { return "O Rasgador quase não fica mais tonto!"; }
+		@Override protected boolean threePhases() { return true; }
+		@Override protected float takenMul(Object src) { return dizzy > 0 ? 1.8f : 0.6f; }
+		@Override
+		protected boolean special() {
+			if (dizzy > 0) {
+				dizzy--;
+				if (sprite != null) sprite.showStatus(CharSprite.POSITIVE, "tonto");
+				return true;
+			}
+			if (turn % (phase2 ? 3 : 5) == 0 && Dungeon.level.distance(pos, hero()) >= 2 && heroInReach(9)) {
+				mark(around(hero(), true), LEAP);
+				GLog.w("O Rasgador se prepara para saltar!");
+				return true;
+			}
+			return false;
+		}
+		@Override
+		protected void resolve(int type, ArrayList<Integer> cells) {
+			int target = -1;
+			for (int c : cells) if (Actor.findChar(c) == null && Dungeon.level.passable[c]) { target = c; break; }
+			hit(cells, 1.6f, false);
+			if (target >= 0) {
+				move(target, false);
+				if (sprite != null) sprite.place(target);
+				Dungeon.level.occupyCell(this);
+			}
+			CellEmitter.get(pos).burst(Speck.factory(Speck.DUST), 10);
+			dizzy = phase >= 3 ? 1 : 2;
+		}
+		@Override public void storeInBundle(Bundle b) { super.storeInBundle(b); b.put("dizzy", dizzy); }
+		@Override public void restoreFromBundle(Bundle b) { super.restoreFromBundle(b); dizzy = b.getInt("dizzy"); }
+	}
+
+	/** Vazio: raio em linha marcada; as colunas protegem; fica fraco depois de disparar */
+	public static class VoidEye extends BossMob {
+		{ spriteClass = BossSprites.Olho.class; flying = true; }
+		private int tired = 0;
+		@Override public String name() { return "Olho do Vazio"; }
+		@Override public String description() { return "Um olho que enxerga através do nada. O raio dele atravessa tudo, menos as colunas."; }
+		@Override public String hint() { return "O Olho mira um raio na linha marcada: saia dela ou se esconda atrás de uma coluna. Depois de disparar, ele fica fraco por um instante."; }
+		@Override public String hint2() { return "O Olho mira mais depressa!"; }
+		@Override public String hint3() { return "O Olho dispara dois raios seguidos!"; }
+		@Override protected boolean threePhases() { return true; }
+		@Override protected float takenMul(Object src) { return tired > 0 ? 1.7f : 0.6f; }
+		private boolean again = false;
+		@Override
+		protected boolean special() {
+			if (tired > 0) {
+				tired--;
+				if (sprite != null) sprite.showStatus(CharSprite.POSITIVE, "fraco");
+				return true;
+			}
+			if ((again || turn % (phase2 ? 3 : 5) == 0) && heroInReach(10)) {
+				again = false;
+				ArrayList<Integer> l = line(hero(), 14);
+				if (l.isEmpty()) return false;
+				mark(l, BURST);
+				GLog.w("O Olho do Vazio vai disparar!");
+				return true;
+			}
+			return false;
+		}
+		@Override
+		protected void resolve(int type, ArrayList<Integer> cells) {
+			if (sprite != null) sprite.attack(cells.get(cells.size() - 1));
+			hit(cells, 2f, false);
+			Sample.INSTANCE.play(Assets.Sounds.RAY);
+			if (phase >= 3 && !again && tired == 0) { again = true; tired = 0; }
+			else tired = 2;
+		}
+		@Override public void storeInBundle(Bundle b) { super.storeInBundle(b); b.put("tired", tired); b.put("again", again); }
+		@Override public void restoreFromBundle(Bundle b) { super.restoreFromBundle(b); tired = b.getInt("tired"); again = b.getBoolean("again"); }
+	}
+
+	/** Lab. espacial: solta gás tóxico em volta; depois do gás, as aberturas ficam expostas */
+	public static class Prototype extends BossMob {
+		{ spriteClass = BossSprites.Prototipo.class; properties.add(Property.INORGANIC); immunities.add(com.qsr.customspd.actors.blobs.ToxicGas.class); baseSpeed = 0.8f; }
+		private int open = 0;
+		@Override public String name() { return "Protótipo DM-X"; }
+		@Override public String description() { return "Máquina experimental do laboratório. A blindagem abre quando ela solta o gás."; }
+		@Override public String hint() { return "O Protótipo solta gás tóxico em volta de si. Afaste-se do gás e ataque logo depois: com as aberturas expostas ele leva muito mais dano."; }
+		@Override public String hint2() { return "O Protótipo solta gás mais vezes!"; }
+		@Override public String hint3() { return "O gás do Protótipo se espalha mais!"; }
+		@Override protected boolean threePhases() { return true; }
+		@Override protected float takenMul(Object src) { return open > 0 ? 1.8f : 0.5f; }
+		@Override
+		protected boolean special() {
+			if (open > 0) open--;
+			if (turn % (phase2 ? 5 : 7) == 0) {
+				GameScene.add(Blob.seed(pos, (phase >= 3 ? 400 : 250) + tier * 30, com.qsr.customspd.actors.blobs.ToxicGas.class));
+				if (sprite != null) sprite.zap(pos);
+				Sample.INSTANCE.play(Assets.Sounds.GAS);
+				GLog.w("O Protótipo soltou gás! As aberturas estão expostas.");
+				open = 4;
+				return true;
+			}
+			return false;
+		}
+		@Override public void storeInBundle(Bundle b) { super.storeInBundle(b); b.put("open", open); }
+		@Override public void restoreFromBundle(Bundle b) { super.restoreFromBundle(b); open = b.getInt("open"); }
+	}
+
 	/** filhote que sai do casulo: a aranha do jogo, menor e mais fraca */
 	public static class Hatchling extends com.qsr.customspd.actors.mobs.Spinner {
 		{ spriteClass = BossSprites.Hatchling.class; EXP = 0; maxLvl = 0; lootChance = 0; }
