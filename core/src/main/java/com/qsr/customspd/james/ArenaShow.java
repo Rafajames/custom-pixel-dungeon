@@ -90,7 +90,8 @@ public class ArenaShow {
 				for (Mob m : Dungeon.level.mobs) if (m.sprite != null) m.sprite.visible = true;
 				PixelScene.uiCamera.visible = false;
 			}
-			if (frame >= 32 && frame < 60) {
+			if (frame >= 32 && frame <= 60) {
+				PixelScene.uiCamera.visible = false;
 				Arrays.fill(Dungeon.level.heroFOV, true);
 				GameScene.updateFog();
 				for (Mob m : Dungeon.level.mobs) if (m.sprite != null) m.sprite.visible = true;
