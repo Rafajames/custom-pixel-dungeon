@@ -101,4 +101,8 @@ Cópia no repositório: docs/regioes/ (branch apk) com mapa-mundo.jpg, previa-me
 ## Etapa E (e portal da etapa C) — FEITA (13/12/2026)
 - Povoados 2 a 5 em `levels/PovoadoLevel.java` (mapas em texto) e `james/Towns.java` (moradores, missões, mercador, portal do chefe).
 - Ao vencer o chefe da região abre um portal para o povoado; o povoado liga o andar do chefe à região seguinte por escadas.
-- Falta: etapa B por tema (mini chefes combinando com cada mini região).
+- Falta: etapa B por tema (feita logo depois).
+
+## Etapa B — FEITA (13/12/2026)
+- `Bosses.MINI_BOSS`: um mini chefe por mini região, escolhido pelo tema, no último andar livre dela, com o cenário da mini região (`BossFloor.theme`). Prévia: vitrine `chefes` (`ArenaShow`).
+- Colmeia e aranhas usa o Mímico Sombrio (não há chefe aranha). Repetem: Cavaleiro Sombrio, Lorde Demônio, Senhor das Trevas, Máquina de Guerra.

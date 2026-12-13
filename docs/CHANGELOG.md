@@ -1,5 +1,11 @@
 # Changelog
 
+## Mini chefes por tema
+
+- Cada mini região agora termina num **mini chefe que combina com ela** (21 no total), no último andar dela e com o
+  piso e as paredes da mini região: Fera Ratazana nos esgotos, Rei de Diamante no gelo, Lich na cripta, Bruxa do Fogo
+  na torre dos magos, Dragão Vermelho na mina de lava e assim por diante. Antes os chefes de arena eram sorteados.
+
 ## Povoados das regiões 2 a 5
 
 - Quatro povoados novos, um no fim de cada região: **Carn Dubh** (vilarejo com cemitério e capela), **Caer Rhew**
