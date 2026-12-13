@@ -253,7 +253,11 @@ public class Bosses {
 			int tier = Math.max(0, Math.min(4, (s.getDepth() - 1) / 5));
 			String kind = themeKind.get(name);
 			BossFloor f = new BossFloor(kind != null ? kind : arenaKind(k), tier, bossHP(tier, ARENA));
-			if (kind != null) f.theme(s.getLayout());
+			if (kind != null) {
+				f.theme(s.getLayout());
+				//chefes que dependem da água: água de verdade, não a "lava" pintada de alguns cenários
+				if (kind.equals("dragaov") || kind.equals("troll") || kind.equals("lagarto")) f.themeWater = null;
+			}
 			return f;
 		}
 		return null;
