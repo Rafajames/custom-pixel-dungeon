@@ -96,4 +96,9 @@ Cópia no repositório: docs/regioes/ (branch apk) com mapa-mundo.jpg, previa-me
 ## Etapa D (e trava da etapa C) — FEITA (13/12/2026)
 - Menu em dois níveis no Portal Arcano da vila: `james/WndWorld.java` (mapa-múndi) e `james/WndRegion.java` (mapa da região), base `MapWnd`, dados em `Regions.java`.
 - Trava: região abre quando o andar mais fundo alcançado passa do chefe da anterior; dentro da região, até a mini região mais funda alcançada.
-- Falta da etapa C: portal do chefe para o povoado (povoados 2 a 5 ainda não existem).
+- Falta da etapa C: portal do chefe para o povoado (feito na etapa E).
+
+## Etapa E (e portal da etapa C) — FEITA (13/12/2026)
+- Povoados 2 a 5 em `levels/PovoadoLevel.java` (mapas em texto) e `james/Towns.java` (moradores, missões, mercador, portal do chefe).
+- Ao vencer o chefe da região abre um portal para o povoado; o povoado liga o andar do chefe à região seguinte por escadas.
+- Falta: etapa B por tema (mini chefes combinando com cada mini região).

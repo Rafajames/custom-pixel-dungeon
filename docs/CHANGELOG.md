@@ -1,5 +1,15 @@
 # Changelog
 
+## Povoados das regiões 2 a 5
+
+- Quatro povoados novos, um no fim de cada região: **Carn Dubh** (vilarejo com cemitério e capela), **Caer Rhew**
+  (cidade na neve), **Camulodun** (cidade murada) e **Emain Ard** (a capital).
+- Cada um tem moradores, um mercador com itens mais fortes a cada região e o portal para o mapa.
+- **Missões** em todos: matar inimigos, trazer itens ou chegar a um andar, com melhorias, anel, varinha, artefato
+  ou força de recompensa.
+- Ao **vencer o chefe da região** abre um portal que leva ao povoado. O povoado fica entre o andar do chefe e a
+  região seguinte, ligado por escadas, e também aparece no mapa da região (botão "Povoado").
+
 ## Menu dos andares com mapa
 
 - O **Portal Arcano** da vila agora abre o **mapa-múndi**: as 5 regiões ligadas por um caminho, as fechadas escuras e com cadeado.
