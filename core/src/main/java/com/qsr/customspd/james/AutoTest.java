@@ -506,6 +506,12 @@ public class AutoTest {
 			return;
 		}
 
+		//prévia do menu dos andares: segue gravando até o herói descer para o andar escolhido
+		if (MapShow.busy()) {
+			MapShow.frame(DIR);
+			return;
+		}
+
 		//prévia da cópia: segue gravando enquanto os dois descem para o andar seguinte
 		if (CopyShow.travelling()) {
 			CopyShow.frame(DIR);
@@ -552,6 +558,7 @@ public class AutoTest {
 		if (Vitrine.ON) {
 			if (frames >= 20) {
 				if (CopyShow.ON) CopyShow.frame(DIR);
+				else if (MapShow.ON) MapShow.frame(DIR);
 				else Vitrine.frame(DIR);
 			}
 			return;
@@ -668,6 +675,7 @@ public class AutoTest {
 			aldeia();
 			inimigosDeMod();
 			folhaInteira();
+			mapa();
 			missoes();
 			varinhas();
 			efeitos();
@@ -1355,6 +1363,42 @@ public class AutoTest {
 			log((ok2 ? "OK" : "FALHA") + " aldeia com mod que mescla o mapa");
 		} catch (Throwable e) {
 			log("FALHA aldeia: " + e);
+		}
+	}
+
+	/** menu dos andares: trava das regiões e as janelas do mapa abrindo */
+	private static void mapa() {
+		Ending.State s = Ending.state(Dungeon.hero);
+		int saved = s.deepestDepth;
+		try {
+			boolean fits = Regions.fits();
+			boolean floors = true;
+			for (int r = 0; r < Regions.COUNT; r++) {
+				for (int f : Regions.FIRST[r]) floors &= Regions.floor(f) != null && Floors.common(Regions.floor(f));
+				floors &= Dungeon.layout.getDungeon().get(Regions.floor(Regions.BOSS[r])).getBoss();
+			}
+			s.deepestDepth = 0;
+			boolean a = Regions.open(0) && !Regions.open(1) && Regions.miniOpen(0, 0) && !Regions.miniOpen(0, 1);
+			s.deepestDepth = 52;
+			boolean b = !Regions.open(1) && Regions.miniFrontier(0) == 4;
+			s.deepestDepth = 53;
+			boolean c = Regions.open(1) && !Regions.open(2) && Regions.frontier() == 1 && Regions.miniFrontier(1) == 0;
+			s.deepestDepth = 60;
+			boolean d = Regions.frontier() == 2 && Regions.miniFrontier(2) == 1 && Regions.miniOpen(0, 4);
+			log((fits && floors && a && b && c && d ? "OK" : "FALHA") + " trava das regioes fits=" + fits + " andares=" + floors + " " + a + b + c + d);
+			for (int r = 0; r < Regions.COUNT; r++) {
+				WndRegion w = new WndRegion(r);
+				GameScene.show(w);
+				w.hide();
+			}
+			WndWorld w = new WndWorld(0);
+			GameScene.show(w);
+			w.hide();
+			log("OK menu dos andares (mapa-mundi e 5 regioes)");
+		} catch (Throwable e) {
+			log("FALHA menu dos andares: " + e);
+		} finally {
+			s.deepestDepth = saved;
 		}
 	}
 

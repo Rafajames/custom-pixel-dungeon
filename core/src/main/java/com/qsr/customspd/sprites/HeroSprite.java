@@ -94,9 +94,7 @@ public class HeroSprite extends CharSprite {
 
 	public void updateArmor() {
 
-		TextureFilm film = com.qsr.customspd.james.HD.is( Dungeon.hero.heroClass )
-				? com.qsr.customspd.james.HD.film( Dungeon.hero.heroClass, Dungeon.hero.tier() )
-				: new TextureFilm( tiers(), drawnTier( Dungeon.hero.heroClass, Dungeon.hero.tier() ), frameWidth, frameHeight );
+		TextureFilm film = film( Dungeon.hero.heroClass, Dungeon.hero.tier() );
 		
 		idle = new Animation( 1, true );
 		idle.frames( film, 0, 0, 0, 1, 0, 0, 1, 1 );
@@ -210,6 +208,13 @@ public class HeroSprite extends CharSprite {
 			}
 		}
 		return true;
+	}
+
+	/** quadros do herói de uma classe e armadura (também usado no menu do mapa) */
+	public static TextureFilm film( HeroClass cl, int tier ) {
+		if (com.qsr.customspd.james.HD.is( cl )) return com.qsr.customspd.james.HD.film( cl, tier );
+		List<Integer> sizes = SpriteSizeConfig.getSizes( cl.asset() );
+		return new TextureFilm( tiers(), drawnTier( cl, tier ), sizes.get(0), sizes.get(1) );
 	}
 
 	public static TextureFilm tiers() {

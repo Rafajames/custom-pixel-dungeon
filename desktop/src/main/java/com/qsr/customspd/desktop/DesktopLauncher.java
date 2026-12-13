@@ -175,6 +175,11 @@ public class DesktopLauncher {
 		config.setWindowSizeLimits( 720, 400, -1, -1 );
 		Point p = SPDSettings.windowResolution();
 		config.setWindowedMode( p.x, p.y );
+		//prévia do menu dos andares: janela em pé, como no celular
+		if ("mapa".equals(System.getenv("JAMES_VITRINE"))){
+			config.setWindowSizeLimits( 300, 400, -1, -1 );
+			config.setWindowedMode( 432, 768 );
+		}
 
 		config.setMaximized(SPDSettings.windowMaximized());
 

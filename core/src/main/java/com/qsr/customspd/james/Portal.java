@@ -18,7 +18,7 @@ import com.watabou.noosa.Game;
 import com.watabou.noosa.TextureFilm;
 import com.watabou.utils.Callback;
 
-/** Portal arcano da aldeia: leva ao andar mais fundo que o herói já alcançou. */
+/** Portal arcano da aldeia: abre o menu dos andares (mapa); em mods com outro mapa, leva ao andar mais fundo alcançado. */
 public class Portal extends NPC {
 
 	{
@@ -28,7 +28,7 @@ public class Portal extends NPC {
 
 	@Override public String name() { return "Portal Arcano"; }
 	@Override public String description() {
-		return "Um arco de pedra com um redemoinho de magia. Leva ao andar mais fundo que você já alcançou.";
+		return "Um arco de pedra com um redemoinho de magia. Abre o mapa do mundo: escolha a região e a parte dela para onde quer ir. Cada região só abre depois de vencer o chefe da anterior.";
 	}
 	@Override public int defenseSkill(Char enemy) { return INFINITE_EVASION; }
 	@Override protected Char chooseEnemy() { return null; }
@@ -66,6 +66,11 @@ public class Portal extends NPC {
 		Game.runOnRenderThread(new Callback() {
 			@Override
 			public void call() {
+				//menu dos andares: mapa-múndi e mapa da região (o mapa do jogo; mods com outro mapa usam o portal antigo)
+				if (Regions.fits()) {
+					GameScene.show(new WndWorld(0));
+					return;
+				}
 				final Ending.State s = Ending.state(hero);
 				if (s.deepestName == null || !Dungeon.layout.getDungeon().containsKey(s.deepestName)) {
 					GameScene.show(new WndMessage("O portal ainda não conhece nenhum andar. Desça pela masmorra primeiro."));
