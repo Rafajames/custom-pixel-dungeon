@@ -1,5 +1,9 @@
 # Changelog
 
+## Correção: armadilha de distorção
+
+- Pisar numa armadilha de distorção num andar com inimigos de mod não trava mais o jogo.
+
 ## Cópia do Pacto (Invocador)
 
 - **Invocar Aliado e Exército** agora chamam a Cópia do Pacto: o seu desenho com uma aura verde-água girando em volta.

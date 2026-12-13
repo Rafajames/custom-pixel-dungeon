@@ -30,6 +30,7 @@ import com.qsr.customspd.actors.mobs.Albino;
 import com.qsr.customspd.actors.mobs.ArmoredBrute;
 import com.qsr.customspd.actors.mobs.Bandit;
 import com.qsr.customspd.actors.mobs.Bestiary;
+import com.qsr.customspd.actors.mobs.CustomMob;
 import com.qsr.customspd.actors.mobs.CausticSlime;
 import com.qsr.customspd.actors.mobs.DM201;
 import com.qsr.customspd.actors.mobs.Elemental;
@@ -111,7 +112,13 @@ public class DistortionTrap extends Trap{
 					do {
 						floor = Random.Int(25);
 					} while( Dungeon.bossLevel(String.valueOf(floor)));
-					mob = Reflection.newInstance(Bestiary.INSTANCE.getMobRotation().get(0));
+					Class<? extends Mob> cl = Bestiary.INSTANCE.getMobRotation().get(0);
+					//inimigo de mod (CustomMob) precisa do nome; sem ele o jogo travava
+					if (cl == CustomMob.class) {
+						mob = new CustomMob(Random.element(Bestiary.INSTANCE.getCustomMobs()));
+					} else {
+						mob = Reflection.newInstance(cl);
+					}
 					break;
 				case 2:
 					switch (Random.Int(4)){
