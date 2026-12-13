@@ -667,6 +667,7 @@ public class AutoTest {
 			seis();
 			aldeia();
 			inimigosDeMod();
+			folhaInteira();
 			missoes();
 			varinhas();
 			efeitos();
@@ -1279,6 +1280,23 @@ public class AutoTest {
 	}
 
 	/** simula um mod que troca o mapa inteiro: o jogo ainda tem de começar na aldeia */
+	/** desenho que troca a textura depois do construtor não pode mostrar a folha inteira (botão de ataque, janelas) */
+	private static void folhaInteira() {
+		try {
+			com.watabou.noosa.Image[] all = {
+					new com.qsr.customspd.james.boss.RareMobs.RatQueenSprite(),
+					new com.qsr.customspd.james.VillagerSprite.Runist() };
+			StringBuilder bad = new StringBuilder();
+			for (com.watabou.noosa.Image s : all) {
+				((com.watabou.noosa.MovieClip) s).paused = true;
+				if (s.width >= s.texture.width) bad.append(' ').append(s.getClass().getSimpleName());
+			}
+			log((bad.length() == 0 ? "OK" : "FALHA") + " desenho sem folha inteira" + bad);
+		} catch (Throwable e) {
+			log("FALHA desenho sem folha inteira: " + e);
+		}
+	}
+
 	/** inimigos de mod (json) criados por armadilha, raro do andar, mapas e save: nada pode travar */
 	private static void inimigosDeMod() {
 		try {

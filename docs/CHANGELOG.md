@@ -2,6 +2,8 @@
 
 ## Correções: travamentos com inimigos de mod
 
+- A Rainha Ratazana não enche mais a parte de baixo da tela com uma fileira de ratazanas: era a folha inteira
+  de desenhos dela aparecendo no botão de ataque.
 - Pisar numa armadilha de distorção num andar com inimigos de mod não trava mais o jogo.
 - O inimigo raro do andar vindo do More Mobs (noob, Novicescout, Tengucopymobile, goblin, turret) não trava mais o jogo
   quando aparece; antes, nas raras vezes em que ele era sorteado, o andar travava ao criar os inimigos.

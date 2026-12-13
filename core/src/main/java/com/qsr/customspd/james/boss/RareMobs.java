@@ -181,7 +181,9 @@ public class RareMobs {
 		public RatQueenSprite() {
 			super();
 			texture(ModManager.INSTANCE.getModdedAssetFilePath("sprites/chars/james_rat_queen.png"));
-			play(idle);
+			//texture() mostra a folha inteira; play(idle) sozinho não refaz o quadro (a animação já é a mesma)
+			//e a folha toda aparecia no botão de ataque, embaixo da tela
+			play(idle, true);
 		}
 	}
 

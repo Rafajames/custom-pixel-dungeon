@@ -29,6 +29,7 @@ public abstract class VillagerSprite extends MobSprite {
 		public Runist() {
 			super();
 			texture(Asset.getAssetFilePath(GeneralAsset.JAMES_V_RUNIST));
+			play(idle, true); //sem isso a folha inteira aparecia em janelas
 		}
 	}
 
