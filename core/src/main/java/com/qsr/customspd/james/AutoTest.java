@@ -579,6 +579,11 @@ public class AutoTest {
 			Camera.main.zoom(Math.min(Game.width / w, Game.height / h));
 			Camera.main.snapTo(w / 2, h / 2);
 		}
+		//povoados: foto com o mapa todo aceso (para a prévia)
+		if (frames == 47 && Towns.index(floors.get(index)) > 0) {
+			Arrays.fill(Dungeon.level.heroFOV, true);
+			GameScene.updateFog();
+		}
 		if (frames < 50) return;
 
 		// última foto: a janela do botão "Ir para o andar"

@@ -172,14 +172,14 @@ public class Towns {
 			new Folk(2, '7', "Cachorro", VillagerSprite.Dog.class, 5, "Um cão de trenó gordinho.", null,
 					"Au! Au!", "*rola na neve*"),
 
-			// ---- Camulodún: cidade murada (Cidade e torre)
+			// ---- Camulodun: cidade murada (Cidade e torre)
 			new Folk(3, '1', "Capitão Cathal", VillagerSprite.Smith.class, 0,
-					"Capitão da guarda de Camulodún. Ainda usa a armadura polida de quando a cidade tinha rei.",
+					"Capitão da guarda de Camulodun. Ainda usa a armadura polida de quando a cidade tinha rei.",
 					new Quest(5, KILL, 50, null, R_ARTIFACT,
 							"Os anões do Rei lá embaixo mandam batedores até as nossas muralhas. "
 									+ "Derrote 50 inimigos na masmorra e eu te entrego um artefato do tesouro da guarda.",
 							"As muralhas agradecem. Este artefato é seu."),
-					"Camulodún nunca caiu. Ainda.",
+					"Camulodun nunca caiu. Ainda.",
 					"Portão fechado ao anoitecer. Sem exceção, nem para heróis."),
 			new Folk(3, '2', "Orla, a Bibliotecária", VillagerSprite.Woman.class, 0,
 					"Cuida da biblioteca da cidade. Sabe onde está cada livro, até os que ninguém lê.",
@@ -190,7 +190,7 @@ public class Towns {
 					"Silêncio na biblioteca, por favor.",
 					"As Torres lá embaixo eram bibliotecas também. Hoje são só torres."),
 			new Folk(3, '3', "Dama Fionnuala", VillagerSprite.Baker.class, 0,
-					"Nobre de Camulodún. Rica, entediada e muito interessada em heróis.",
+					"Nobre de Camulodun. Rica, entediada e muito interessada em heróis.",
 					new Quest(7, GOLD, 600, null, R_STRENGTH,
 							"Estou juntando ouro para reconstruir a torre do relógio. Doe 600 de ouro "
 									+ "e eu te dou uma Poção de Força que meu avô trouxe dos Castelos.",
