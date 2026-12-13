@@ -92,3 +92,8 @@ Cópia no repositório: docs/regioes/ (branch apk) com mapa-mundo.jpg, previa-me
 - `tools/make_mini_regioes.py` troca o cenário e os inimigos de 130 andares (ids e ordem mantidos; chefes, aldeia e missões intactos). Principal nos andares pares da mini região, variações leves nos ímpares; inimigos por mini região (andar inicial de cada região mantém os originais).
 - R3 Gemas sem Gruta goblin (é base de cidade); usa Minas gnoll.
 - Teste rápido no CI passou (25 andares) e o APK foi publicado na apk. Falta o James ver no jogo.
+
+## Etapa D (e trava da etapa C) — FEITA (13/12/2026)
+- Menu em dois níveis no Portal Arcano da vila: `james/WndWorld.java` (mapa-múndi) e `james/WndRegion.java` (mapa da região), base `MapWnd`, dados em `Regions.java`.
+- Trava: região abre quando o andar mais fundo alcançado passa do chefe da anterior; dentro da região, até a mini região mais funda alcançada.
+- Falta da etapa C: portal do chefe para o povoado (povoados 2 a 5 ainda não existem).

@@ -1,5 +1,13 @@
 # Changelog
 
+## Menu dos andares com mapa
+
+- O **Portal Arcano** da vila agora abre o **mapa-múndi**: as 5 regiões ligadas por um caminho, as fechadas escuras e com cadeado.
+  Toque na região e o seu herói anda até ela.
+- Na região abre o **mapa dela**, com as mini regiões numeradas e a lista de andares. Escolha uma, o herói anda até lá e desce.
+- **Cada região só abre depois de vencer o chefe da anterior** (andares 27, 52, 78 e 105). Dentro da região, dá para ir até
+  a parte mais funda que você já alcançou; se já desceu mais nela, o portal leva ao andar mais fundo.
+
 ## Correções: travamentos com inimigos de mod
 
 - A Rainha Ratazana não enche mais a parte de baixo da tela com uma fileira de ratazanas: era a folha inteira
