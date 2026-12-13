@@ -73,8 +73,10 @@ public class TownShow {
 				Arrays.fill(Dungeon.level.heroFOV, true);
 				GameScene.updateFog();
 				float w = Dungeon.level.width() * DungeonTilemap.SIZE, h = Dungeon.level.height() * DungeonTilemap.SIZE;
-				Camera.main.zoom(Math.min(Game.width / w, Game.height / h));
-				Camera.main.snapTo(w / 2, h / 2);
+				//o mapa no canto de cima, fora do painel da mochila (tela de 1280x800 do teste)
+				float z = Math.min(600 / w, 480 / h);
+				Camera.main.zoom(z);
+				Camera.main.snapTo((Game.width / 2f - 160) / z, (Game.height / 2f) / z);
 			}
 			if (frame == 40) capture(dir + "/povoado_" + town + "_" + key + ".png");
 			if (frame == 42) {

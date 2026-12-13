@@ -66,11 +66,11 @@ public abstract class PovoadoLevel extends Level {
 			"#..........,,,,,,,..#......#.#",
 			"#.#######...........########.#",
 			"#.#^\"\"\"\"#....................#",
-			"#.#\"\"\"\"\"#.%%%%.....###+####..#",
-			"#.#\"\"3\"\"+.%%%%.....#......#..#",
-			"#.#\"\"\"\"\"#.%%%%...7.#..M...#..#",
-			"#.#\"\"\"\"^#.%%%%.....#......#..#",
-			"#.#######.%%%%.....########X.#",
+			"#.#\"\"\"\"\"#.\"\"\"\".....###+####..#",
+			"#.#\"\"3\"\"+.\"\"\"\".....#......#..#",
+			"#.#\"\"\"\"\"#.\"\"\"\"...7.#..M...#..#",
+			"#.#\"\"\"\"^#.\"\"\"\".....#......#..#",
+			"#.#######.\"\"\"\".....########X.#",
 			"#............................#",
 			"##############################"
 		},
@@ -159,7 +159,14 @@ public abstract class PovoadoLevel extends Level {
 		for (int y = 0; y < h; y++) {
 			for (int x = 0; x < w; x++) {
 				int t;
-				switch (m[y].charAt(x)) {
+				char ch = m[y].charAt(x);
+				//moradores, mercador e portal ficam no mesmo chão do lado
+				if (Character.isDigit(ch) || ch == 'M' || ch == 'P') {
+					char side = m[y].charAt(x - 1);
+					if (side == ',' || side == '=' || side == '"' || side == '.') ch = side;
+					else ch = '.';
+				}
+				switch (ch) {
 					case '#': t = Terrain.WALL; break;
 					case ',': t = Terrain.EMPTY_DECO; break;
 					case '=': t = Terrain.EMPTY_SP; break;
