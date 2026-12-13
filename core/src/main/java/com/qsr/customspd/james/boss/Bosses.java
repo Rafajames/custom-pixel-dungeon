@@ -76,6 +76,17 @@ public class Bosses {
 		def("sombrio", "Cavaleiro Sombrio", 4, QUEST, false, BossKinds.DreadKnight.class);
 	}
 
+	/**
+	 * Mini chefe de cada mini região (Regions.MINI), que combina com o tema dela; a última mini região de cada
+	 * região termina no chefe da região, então fica de fora.
+	 */
+	public static final String[][] MINI_BOSS = {
+			{"ratazana", "mimico", "lagarto", "troll"},
+			{"sombrio", "lich", "demonio", "trevas"},
+			{"golem", "diamante", "general", "dragaov"},
+			{"maquina", "bruxa", "elemental", "sombrio"},
+			{"fornalha", "demonio", "trevas", "maquina", "dragaoprof"}};
+
 	public static final String[] REGION_ALT = {"lagarto", "mimico", "dragaoprof", "maquina"};
 	public static final String[] ARENA_KINDS = {"dragaov", "diamante", "fornalha", "demonio", "elemental", "troll", "bruxa", "trevas"};
 	public static final String[] QUEST_KINDS = {"ratazana", "lich", "golem", "general", "sombrio"};
@@ -112,6 +123,7 @@ public class Bosses {
 
 	private static long planKey = Long.MIN_VALUE;
 	private static HashMap<String, Integer> arenaIndex = new HashMap<>();
+	private static HashMap<String, String> themeKind = new HashMap<>();
 	private static String[] questFloor = new String[5];
 
 	static boolean common(String name) {
@@ -139,7 +151,25 @@ public class Bosses {
 		ArrayList<Integer> bosses = new ArrayList<>();
 		for (int i = 0; i < path.size(); i++) if (Dungeon.layout.getDungeon().get(path.get(i)).getBoss()) bosses.add(i + 1);
 		int k = 0;
-		for (int t = 5; t <= path.size(); t += 5) {
+		themeKind = new HashMap<>();
+		if (com.qsr.customspd.james.Regions.fits()) {
+			//um mini chefe no último andar de cada mini região (ou um antes, se o último já tem outra coisa)
+			int[][] first = com.qsr.customspd.james.Regions.FIRST;
+			for (int r = 0; r < first.length; r++) {
+				for (int i = 0; i + 1 < first[r].length && i < MINI_BOSS[r].length; i++) {
+					for (int back = 1; back <= 3; back++) {
+						int n = first[r][i + 1] - back;
+						if (n < first[r][i] || n > path.size()) break;
+						String name = path.get(n - 1);
+						if (!common(name) || busy(name)) continue;
+						arenaIndex.put(name, k++);
+						themeKind.put(name, MINI_BOSS[r][i]);
+						break;
+					}
+				}
+			}
+		}
+		for (int t = 5; t <= path.size() && themeKind.isEmpty(); t += 5) {
 			boolean nearBoss = false;
 			for (int b : bosses) if (Math.abs(b - t) <= 2) nearBoss = true;
 			if (nearBoss) continue;
@@ -169,6 +199,13 @@ public class Bosses {
 		plan();
 		Integer i = arenaIndex.get(name);
 		return i == null ? -1 : i;
+	}
+
+	/** mini chefe por tema do andar (null: não é arena de mini região) */
+	public static String themeKind(String name) {
+		if (Dungeon.layout == null || name == null) return null;
+		plan();
+		return themeKind.get(name);
 	}
 
 	public static boolean arenaFloor(String name) {
@@ -214,7 +251,10 @@ public class Bosses {
 		int k = arenaIndex(name);
 		if (k >= 0) {
 			int tier = Math.max(0, Math.min(4, (s.getDepth() - 1) / 5));
-			return new BossFloor(arenaKind(k), tier, bossHP(tier, ARENA));
+			String kind = themeKind.get(name);
+			BossFloor f = new BossFloor(kind != null ? kind : arenaKind(k), tier, bossHP(tier, ARENA));
+			if (kind != null) f.theme(s.getLayout());
+			return f;
 		}
 		return null;
 	}

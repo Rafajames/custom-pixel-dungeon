@@ -515,6 +515,10 @@ public class AutoTest {
 			TownShow.frame(DIR);
 			return;
 		}
+		if (ArenaShow.busy()) {
+			ArenaShow.frame(DIR);
+			return;
+		}
 
 		//prévia da cópia: segue gravando enquanto os dois descem para o andar seguinte
 		if (CopyShow.travelling()) {
@@ -564,6 +568,7 @@ public class AutoTest {
 				if (CopyShow.ON) CopyShow.frame(DIR);
 				else if (MapShow.ON) MapShow.frame(DIR);
 				else if (TownShow.ON) TownShow.frame(DIR);
+				else if (ArenaShow.ON) ArenaShow.frame(DIR);
 				else Vitrine.frame(DIR);
 			}
 			return;
@@ -634,6 +639,12 @@ public class AutoTest {
 		if (com.qsr.customspd.james.boss.Bosses.arenaFloor(name)) {
 			boolean ok = Dungeon.level instanceof com.qsr.customspd.levels.BossFloor
 					&& Dungeon.level.getTransition(com.qsr.customspd.levels.features.LevelTransition.Type.REGULAR_EXIT) == null;
+			String theme = com.qsr.customspd.james.boss.Bosses.themeKind(name);
+			if (ok && theme != null) {
+				com.qsr.customspd.levels.BossFloor bf = (com.qsr.customspd.levels.BossFloor) Dungeon.level;
+				ok = theme.equals(bf.kind) && bf.themeTiles != null && bf.themeTiles.equals(Dungeon.level.tilesTex());
+				log((ok ? "OK" : "FALHA") + " mini chefe " + theme + " cenario=" + bf.themeTiles);
+			}
 			log((ok ? "OK" : "FALHA") + " arena andar " + Floors.number(name) + " "
 					+ (Dungeon.level instanceof com.qsr.customspd.levels.BossFloor ? ((com.qsr.customspd.levels.BossFloor) Dungeon.level).kind : Dungeon.level.getClass().getSimpleName()));
 		}

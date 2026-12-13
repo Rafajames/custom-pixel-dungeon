@@ -55,6 +55,18 @@ public class BossFloor extends Level {
 	public int tier = 0, bossHP = 100;
 	public int state = APPROACH;
 	public int region = 0;
+	/** cenário da mini região (mini chefe por tema); null: o cenário do chefe */
+	public String themeTiles = null, themeWater = null;
+
+	/** usa o piso e a parede do andar que a arena substitui */
+	public void theme(String layout) {
+		try {
+			Level l = (Level) com.watabou.utils.Reflection.newInstance(com.watabou.utils.Reflection.forName("com.qsr.customspd.levels." + layout));
+			if (l != null) { themeTiles = l.tilesTex(); themeWater = l.waterTex(); }
+		} catch (Throwable e) {
+			themeTiles = themeWater = null;
+		}
+	}
 	private int bossDoor = -1, heroStart = -1, exitSpot = -1;
 	private int arenaLeft, arenaTop, arenaW, arenaH;
 	private boolean dark = false;
@@ -90,6 +102,7 @@ public class BossFloor extends Level {
 
 	@Override
 	public String tilesTex() {
+		if (themeTiles != null) return themeTiles;
 		switch (region) {
 			case 0: return Assets.Environment.TILES_SEWERS;
 			case 1: return Assets.Environment.TILES_PRISON;
@@ -101,6 +114,7 @@ public class BossFloor extends Level {
 
 	@Override
 	public String waterTex() {
+		if (themeWater != null) return themeWater;
 		switch (region) {
 			case 0: return Asset.getAssetFilePath(GeneralAsset.WATER_SEWERS);
 			case 1: return Asset.getAssetFilePath(GeneralAsset.WATER_PRISON);
@@ -115,7 +129,7 @@ public class BossFloor extends Level {
 
 	@Override
 	public void playLevelMusic() {
-		int r = Math.max(0, Math.min(4, region));
+		int r = Math.max(0, Math.min(4, themeTiles != null ? tier : region));
 		Music.INSTANCE.play(state == FIGHT ? FIGHTING[r] : CALM[r], true);
 	}
 
@@ -508,6 +522,11 @@ public class BossFloor extends Level {
 	}
 
 	/** casa do meio da arena */
+	/** retângulo da arena: x, y, largura, altura (em casas) */
+	public int[] arenaRect() {
+		return new int[]{arenaLeft, arenaTop, arenaW, arenaH};
+	}
+
 	public int arenaCenter() {
 		return (arenaLeft + arenaW / 2) + (arenaTop + arenaH / 2) * SIZE;
 	}
@@ -662,6 +681,8 @@ public class BossFloor extends Level {
 		b.put("bossHP", bossHP);
 		b.put("bstate", state);
 		b.put("region", region);
+		if (themeTiles != null) b.put("themeTiles", themeTiles);
+		if (themeWater != null) b.put("themeWater", themeWater);
 		b.put("bossDoor", bossDoor);
 		b.put("heroStart", heroStart);
 		b.put("exitSpot", exitSpot);
@@ -681,6 +702,8 @@ public class BossFloor extends Level {
 		bossHP = b.getInt("bossHP");
 		state = b.getInt("bstate");
 		region = b.getInt("region");
+		themeTiles = b.contains("themeTiles") ? b.getString("themeTiles") : null;
+		themeWater = b.contains("themeWater") ? b.getString("themeWater") : null;
 		bossDoor = b.getInt("bossDoor");
 		heroStart = b.getInt("heroStart");
 		exitSpot = b.getInt("exitSpot");
