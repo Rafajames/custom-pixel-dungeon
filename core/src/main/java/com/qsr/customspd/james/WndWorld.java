@@ -106,6 +106,7 @@ public class WndWorld extends MapWnd {
 		int f = Regions.frontier();
 		if (f == 0) return "Vença o chefe do andar " + Regions.BOSS[0] + " para abrir a Região 2.";
 		if (f == 1) return "Região 1 vencida. Região 2 aberta.";
+		if (f == 2) return "Regiões 1 e 2 vencidas. Região 3 aberta.";
 		if (f == Regions.COUNT - 1) return "Regiões 1 a " + f + " vencidas. Todas abertas.";
 		return "Regiões 1 a " + f + " vencidas. Região " + (f + 1) + " aberta.";
 	}

@@ -1379,9 +1379,9 @@ public class AutoTest {
 			}
 			s.deepestDepth = 0;
 			boolean a = Regions.open(0) && !Regions.open(1) && Regions.miniOpen(0, 0) && !Regions.miniOpen(0, 1);
-			s.deepestDepth = 52;
+			s.deepestDepth = 27;
 			boolean b = !Regions.open(1) && Regions.miniFrontier(0) == 4;
-			s.deepestDepth = 53;
+			s.deepestDepth = 28;
 			boolean c = Regions.open(1) && !Regions.open(2) && Regions.frontier() == 1 && Regions.miniFrontier(1) == 0;
 			s.deepestDepth = 60;
 			boolean d = Regions.frontier() == 2 && Regions.miniFrontier(2) == 1 && Regions.miniOpen(0, 4);
