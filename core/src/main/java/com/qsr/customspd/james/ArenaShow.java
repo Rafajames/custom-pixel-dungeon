@@ -93,7 +93,7 @@ public class ArenaShow {
 			if (frame >= 32 && frame <= 60) {
 				PixelScene.uiCamera.visible = false;
 				for (Gizmo g : Game.scene().snapshot()) {
-					if (g.camera == PixelScene.uiCamera && g.visible) { g.visible = false; hidden.add(g); }
+					if (g != null && g.camera == PixelScene.uiCamera && g.visible) { g.visible = false; hidden.add(g); }
 				}
 				Arrays.fill(Dungeon.level.heroFOV, true);
 				GameScene.updateFog();
