@@ -1393,10 +1393,10 @@ public class AutoTest {
 			log.start[q.id] = com.qsr.customspd.Statistics.enemiesSlain - q.amount;
 			boolean ready = Towns.ready(hero, log, q);
 			int items = 0;
-			for (Item i : hero.belongings.backpack) items++;
+			for (Item i : hero.belongings.backpack) items += i.quantity();
 			Towns.complete(hero, log, q);
 			int after = 0;
-			for (Item i : hero.belongings.backpack) after++;
+			for (Item i : hero.belongings.backpack) after += i.quantity();
 			boolean ok = ready && (log.done & (1 << q.id)) != 0 && after > items;
 			log.taken = taken;
 			log.done = done;

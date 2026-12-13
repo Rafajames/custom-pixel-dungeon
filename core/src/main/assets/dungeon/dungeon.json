@@ -4386,6 +4386,66 @@
       "chasm": "25",
       "spawner_cooldown": 40
     },
+    "CarnDubh": {
+      "depth": 0,
+      "type": "regular",
+      "layout": "PovoadoLevel$CarnDubh",
+      "entrances": [
+        "5"
+      ],
+      "exits": [
+        "6"
+      ],
+      "chasm": "6",
+      "passage": "6",
+      "bestiary": [],
+      "level_feeling": "none"
+    },
+    "CaerRhew": {
+      "depth": 0,
+      "type": "regular",
+      "layout": "PovoadoLevel$CaerRhew",
+      "entrances": [
+        "10"
+      ],
+      "exits": [
+        "11"
+      ],
+      "chasm": "11",
+      "passage": "11",
+      "bestiary": [],
+      "level_feeling": "none"
+    },
+    "Camulodun": {
+      "depth": 0,
+      "type": "regular",
+      "layout": "PovoadoLevel$Camulodun",
+      "entrances": [
+        "15"
+      ],
+      "exits": [
+        "16"
+      ],
+      "chasm": "16",
+      "passage": "16",
+      "bestiary": [],
+      "level_feeling": "none"
+    },
+    "EmainArd": {
+      "depth": 0,
+      "type": "regular",
+      "layout": "PovoadoLevel$EmainArd",
+      "entrances": [
+        "20"
+      ],
+      "exits": [
+        "21"
+      ],
+      "chasm": "21",
+      "passage": "21",
+      "bestiary": [],
+      "level_feeling": "none"
+    },
     "missao1": {
       "depth": 3,
       "type": "regular",
@@ -4490,66 +4550,6 @@
         "Scorpio",
         "Scorpio"
       ],
-      "level_feeling": "none"
-    },
-    "CarnDubh": {
-      "depth": 0,
-      "type": "regular",
-      "layout": "PovoadoLevel$CarnDubh",
-      "entrances": [
-        "5"
-      ],
-      "exits": [
-        "6"
-      ],
-      "chasm": "6",
-      "passage": "6",
-      "bestiary": [],
-      "level_feeling": "none"
-    },
-    "CaerRhew": {
-      "depth": 0,
-      "type": "regular",
-      "layout": "PovoadoLevel$CaerRhew",
-      "entrances": [
-        "10"
-      ],
-      "exits": [
-        "11"
-      ],
-      "chasm": "11",
-      "passage": "11",
-      "bestiary": [],
-      "level_feeling": "none"
-    },
-    "Camulodun": {
-      "depth": 0,
-      "type": "regular",
-      "layout": "PovoadoLevel$Camulodun",
-      "entrances": [
-        "15"
-      ],
-      "exits": [
-        "16"
-      ],
-      "chasm": "16",
-      "passage": "16",
-      "bestiary": [],
-      "level_feeling": "none"
-    },
-    "EmainArd": {
-      "depth": 0,
-      "type": "regular",
-      "layout": "PovoadoLevel$EmainArd",
-      "entrances": [
-        "20"
-      ],
-      "exits": [
-        "21"
-      ],
-      "chasm": "21",
-      "passage": "21",
-      "bestiary": [],
       "level_feeling": "none"
     }
   },

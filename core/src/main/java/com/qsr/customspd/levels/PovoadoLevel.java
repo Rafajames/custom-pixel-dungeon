@@ -155,7 +155,7 @@ public abstract class PovoadoLevel extends Level {
 		int w = m[0].length(), h = m.length;
 		setSize(w, h);
 		feeling = Feeling.NONE;
-		viewDistance = 12;
+		viewDistance = 24;
 		for (int y = 0; y < h; y++) {
 			for (int x = 0; x < w; x++) {
 				int t;
@@ -210,7 +210,7 @@ public abstract class PovoadoLevel extends Level {
 	public static class CarnDubh extends PovoadoLevel {
 		{ color1 = 0x4b5a3a; color2 = 0x6f7f53; }
 		@Override int region() { return 1; }
-		@Override public String tilesTex() { return "environment/worlds/tiles_old_crypt.png"; }
+		@Override public String tilesTex() { return Assets.Environment.TILES_PRISON; }
 		@Override public String waterTex() { return Asset.getAssetFilePath(GeneralAsset.WATER_PRISON); }
 	}
 

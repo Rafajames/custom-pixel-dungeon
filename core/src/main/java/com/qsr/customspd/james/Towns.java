@@ -35,7 +35,7 @@ public class Towns {
 
 	/** nome do andar no dungeon.json; o índice é a região do mapa (0 = vila inicial) */
 	public static final String[] KEYS = {"Town", "CarnDubh", "CaerRhew", "Camulodun", "EmainArd"};
-	public static final String[] NAMES = {"Vila inicial", "Carn Dubh", "Caer Rhew", "Camulodún", "Emain Ard"};
+	public static final String[] NAMES = {"Vila inicial", "Carn Dubh", "Caer Rhew", "Camulodun", "Emain Ard"};
 	/** faixa do mercador de cada povoado */
 	private static final int[] MERCHANT = {0, 1, 2, 2, 3};
 
