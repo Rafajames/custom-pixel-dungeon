@@ -115,6 +115,7 @@ public class Story {
 		}
 		Captive.ensure(level, heroPos);
 		Rescued.ensureInTown(level, heroPos);
+		FakeAmulet.onArrive(level, heroPos);
 	}
 
 	/** o Cavaleiro Caído morreu no Santuário: a barreira cai e Aldric fala */

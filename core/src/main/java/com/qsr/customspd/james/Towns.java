@@ -468,6 +468,8 @@ public class Towns {
 		}
 		Ending.State s = Ending.state(Dungeon.hero);
 		if ((s.bossDown & (1 << r)) != 0) return;
+		//chefe da região 1: deixa o amuleto falso; a região 2 só abre depois (FakeAmulet)
+		if (r == 0 && FakeAmulet.bossFell(mob)) return;
 		s.bossDown |= 1 << r;
 		Portal gate = gate(Dungeon.level, r, Dungeon.hero.pos);
 		if (gate != null) GameScene.add(gate);

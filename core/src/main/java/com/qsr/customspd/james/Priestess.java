@@ -20,7 +20,7 @@ import com.watabou.utils.PathFinder;
 public class Priestess extends NPC {
 
 	{
-		spriteClass = VillagerSprite.Priestess.class;
+		spriteClass = TrapSprite.class;
 		properties.add(Property.IMMOVABLE);
 	}
 
@@ -78,6 +78,7 @@ public class Priestess extends NPC {
 	}
 
 	private void talk(final Hero hero) {
+		if (FakeAmulet.talk(this, hero)) return;
 		Ending.State state = hero.buff(Ending.State.class);
 		if (state != null && state.defeated) {
 			if (state.purified == 0) Ending.chooseFate(hero);
@@ -109,5 +110,36 @@ public class Priestess extends NPC {
 				else Guardian.summon(hero, Priestess.this.pos);
 			}
 		});
+	}
+
+	/** a Sacerdotisa na vila; presa pela sombra do amuleto falso, fica roxa com fumaça subindo */
+	public static class TrapSprite extends VillagerSprite.Priestess {
+		private com.watabou.noosa.particles.Emitter aura;
+
+		@Override
+		public void link(Char ch) {
+			super.link(ch);
+			if (FakeAmulet.trapped()) trap();
+		}
+
+		void trap() {
+			hardlight(0.75f, 0.5f, 1f);
+			if (aura == null) {
+				aura = emitter();
+				aura.pour(com.qsr.customspd.effects.particles.ShadowParticle.UP, 0.08f);
+			}
+		}
+
+		void free() {
+			resetColor();
+			if (aura != null) aura.on = false;
+			aura = null;
+		}
+
+		@Override
+		public void kill() {
+			super.kill();
+			if (aura != null) aura.on = false;
+		}
 	}
 }

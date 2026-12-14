@@ -515,6 +515,10 @@ public class AutoTest {
 			TownShow.frame(DIR);
 			return;
 		}
+		if (AmuletShow.busy()) {
+			AmuletShow.frame(DIR);
+			return;
+		}
 		if (ArenaShow.busy()) {
 			ArenaShow.frame(DIR);
 			return;
@@ -568,6 +572,7 @@ public class AutoTest {
 				if (CopyShow.ON) CopyShow.frame(DIR);
 				else if (MapShow.ON) MapShow.frame(DIR);
 				else if (TownShow.ON) TownShow.frame(DIR);
+				else if (AmuletShow.ON) AmuletShow.frame(DIR);
 				else if (ArenaShow.ON) ArenaShow.frame(DIR);
 				else Vitrine.frame(DIR);
 			}

@@ -51,6 +51,8 @@ public class Ending {
 		/** história (Story): ritual começou, Sacerdotisa solta, chegada ao Santuário já mostrada, resgatados (bits) */
 		public boolean ritual = false, freed = false, sanctumSeen = false;
 		public int rescued = 0;
+		/** amuleto falso (FakeAmulet): etapa e marcas */
+		public int fake = 0, fakeFlags = 0;
 
 		@Override public boolean act() { spend(TICK); return true; }
 
@@ -68,6 +70,8 @@ public class Ending {
 			b.put("deepestDepth", deepestDepth);
 			b.put("bossDown", bossDown);
 			if (deepestName != null) b.put("deepestName", deepestName);
+			b.put("fake", fake);
+			b.put("fakeFlags", fakeFlags);
 			Story.store(this, b);
 		}
 
@@ -85,6 +89,8 @@ public class Ending {
 			deepestDepth = b.getInt("deepestDepth");
 			bossDown = b.getInt("bossDown");
 			deepestName = b.contains("deepestName") ? b.getString("deepestName") : null;
+			fake = b.getInt("fake");
+			fakeFlags = b.getInt("fakeFlags");
 			Story.restore(this, b);
 		}
 	}

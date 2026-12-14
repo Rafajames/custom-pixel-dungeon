@@ -405,6 +405,7 @@ public class Bosses {
 
 	/** escadas: true se o andar de chefe tratou a escada */
 	public static boolean blockTransition(LevelTransition t) {
+		if (com.qsr.customspd.james.FakeAmulet.blocks(t)) return true;
 		if (Dungeon.level instanceof com.qsr.customspd.levels.Sanctum) {
 			GLog.w("Não há saída. A sombra do amuleto fechou o caminho de volta.");
 			return true;
