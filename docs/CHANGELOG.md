@@ -1,5 +1,13 @@
 # Changelog
 
+## O amuleto falso
+
+- O chefe do **andar 27** agora deixa um "Amuleto de Yendor"... que é falso. Leve-o à Sacerdotisa: o ritual vira
+  armadilha e a sombra prende Brígida no templo.
+- De volta ao andar 27, uma **escada secreta** surge no chão e o portal para Carn Dubh se abre.
+- No **andar 30** está o **Pergaminho da Libertação**: leve-o à Brígida para soltá-la. O amuleto verdadeiro continua
+  no fim da masmorra.
+
 ## Correção: jogo terminando no andar 27
 
 - Com o mod **More Mobs** (ou outro mod que mistura o mapa) o caminho encolhia para 27 andares e o amuleto aparecia
