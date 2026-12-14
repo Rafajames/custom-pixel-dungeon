@@ -196,6 +196,8 @@ public class FakeAmulet extends Item {
 
 	/** mostra o aviso da passagem quando o andar já está na tela (no onArrive a tela ainda não existe) */
 	public static class Note extends com.qsr.customspd.actors.buffs.Buff {
+		{ actPriority = VFX_PRIO; }
+
 		@Override
 		public boolean act() {
 			detach();
