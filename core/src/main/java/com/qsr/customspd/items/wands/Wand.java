@@ -740,7 +740,9 @@ public abstract class Wand extends Item {
 				final int special = com.qsr.customspd.james.StaffSpecial.cost(curWand);
 				final int extra = com.qsr.customspd.james.StaffSpecial.extraCost(curWand);
 				int mode = forcedMode;
-				if (mode < 0 && special == 0 && extra == 0) mode = 0;
+				//a janelinha só aparece quando há a opção extra (carga para mudar o ambiente);
+				//sem ela, o especial dispara sozinho quando dá, como antes
+				if (mode < 0 && extra == 0) mode = special > 0 ? 1 : 0;
 				if (mode < 0) {
 					//como o Livro Instável: escolhe entre o tiro normal, o especial e o extra
 					final java.util.ArrayList<Integer> modes = new java.util.ArrayList<>();
