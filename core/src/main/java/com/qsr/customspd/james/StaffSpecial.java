@@ -445,7 +445,7 @@ public class StaffSpecial {
 		} else if (wand instanceof Staves.Void) {
 			//buraco grande: puxa a área toda, apaga a magia e fica 2 turnos; no fim implode
 			int r = radius(lvl);
-			VoidHole.breakLocks(center);
+			boolean door = VoidHole.breakLocks(center);
 			VoidHole.suck(center, r + 0.5f, 60 + 10 * r);
 			Sample.INSTANCE.play(Assets.Sounds.DEGRADE);
 			Camera.main.shake(1f, 0.3f);
@@ -455,7 +455,7 @@ public class StaffSpecial {
 			}
 			VoidHole.pull(targets, center, cost);
 			int implode = Math.max(1, Math.round(roll(wand, wand.buffedLvl()) * 0.75f * strong));
-			if (!Dungeon.level.solid[center]) VoidHole.open(center, 2, r, implode);
+			if (!door && !Dungeon.level.solid[center]) VoidHole.open(center, 2, r, implode);
 
 		} else if (wand instanceof WandOfCorrosion) {
 			Sample.INSTANCE.play(Assets.Sounds.GAS);

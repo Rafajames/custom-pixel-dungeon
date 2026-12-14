@@ -124,7 +124,7 @@ public class Staves {
 		@Override
 		public void onZap(Ballistica bolt) {
 			int center = bolt.collisionPos;
-			VoidHole.breakLocks(center);
+			boolean door = VoidHole.breakLocks(center);
 			VoidHole.suck(center, 2.5f, 45);
 			Sample.INSTANCE.play(Assets.Sounds.DEGRADE);
 			java.util.ArrayList<Char> near = Hit.enemiesNear(center, 2);
@@ -140,7 +140,7 @@ public class Staves {
 				VoidHole.erase(ch, 3f);
 			}
 			Dungeon.level.pressCell(center);
-			if (!Dungeon.level.solid[center]) VoidHole.open(center, 2, 2, 0);
+			if (!door && !Dungeon.level.solid[center]) VoidHole.open(center, 2, 2, 0);
 		}
 
 		void hit(Char ch) { ch.damage(damageRoll(), this); }

@@ -171,16 +171,16 @@ public class VoidHole extends CountdownBlob {
 	// ---------- usados pela varinha ----------
 
 	/** o vazio arranca cadeados: porta trancada (de ferro) e baú dourado no alvo. Cristal e saída do chefe não. */
-	public static void breakLocks(int cell) {
+	public static boolean breakLocks(int cell) {
 		com.qsr.customspd.levels.Level l = Dungeon.level;
-		if (cell < 0 || cell >= l.length()) return;
-		boolean broke = false;
+		if (cell < 0 || cell >= l.length()) return false;
+		boolean broke = false, door = false;
 		if (l.map[cell] == com.qsr.customspd.levels.Terrain.LOCKED_DOOR) {
 			com.qsr.customspd.levels.Level.set(cell, com.qsr.customspd.levels.Terrain.DOOR);
 			GameScene.updateMap(cell);
 			Dungeon.observe();
 			GameScene.updateFog();
-			broke = true;
+			broke = door = true;
 		}
 		com.qsr.customspd.items.Heap heap = l.heaps.get(cell);
 		if (heap != null && heap.type == com.qsr.customspd.items.Heap.Type.LOCKED_CHEST) {
@@ -194,6 +194,7 @@ public class VoidHole extends CountdownBlob {
 			Sample.INSTANCE.play(Assets.Sounds.UNLOCK);
 			com.qsr.customspd.utils.GLog.i("O vazio arranca o cadeado.");
 		}
+		return door;
 	}
 
 	/** puxa para o centro, os de perto primeiro; devolve quem se mexeu */
