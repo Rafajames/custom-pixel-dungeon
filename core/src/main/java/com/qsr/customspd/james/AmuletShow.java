@@ -127,7 +127,10 @@ public class AmuletShow {
 					}
 					break;
 				case 2:
-					if (frame == 20) look(hero.pos);
+					if (frame == 20) {
+						com.qsr.customspd.levels.features.LevelTransition t = FakeAmulet.passage();
+						look(t != null ? t.cell() : hero.pos);
+					}
 					if (frame == 45) shot("amuleto_5_passagem");
 					if (frame == 47) closeAll();
 					if (frame == 75) shot("amuleto_6_portal");

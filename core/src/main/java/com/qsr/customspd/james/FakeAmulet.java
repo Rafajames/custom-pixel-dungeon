@@ -175,22 +175,54 @@ public class FakeAmulet extends Item {
 
 	private static void openPassage(Level level, int heroPos, Ending.State s) {
 		s.fake = PASSAGE;
-		//a região 2 abre agora, com o portal para o povoado e a descida liberada
+		//a região 2 abre agora, com o portal para o povoado
 		s.bossDown |= 1;
 		for (Mob m : level.mobs.toArray(new Mob[0])) if (m instanceof Portal) level.mobs.remove(m);
 		Portal gate = Towns.gate(level, 0, heroPos);
 		if (gate != null) level.mobs.add(gate);
-		final LevelTransition exit = level.getTransition(LevelTransition.Type.REGULAR_EXIT);
-		Game.runOnRenderThread(new Callback() {
-			@Override
-			public void call() {
-				if (exit != null) Fx.vortex(exit.cell(), 0x9944CC, 2f);
-				Camera.main.shake(2f, 0.7f);
-				GameScene.show(new WndMessage("Uma parede deste andar desabou: a sombra que prendeu a Sacerdotisa abriu uma passagem secreta!\n\n"
-						+ "A descida está livre, e um portal leva ao povoado de " + Towns.NAMES[1] + ". "
-						+ "Brígida ainda precisa de ajuda: o pergaminho que a liberta está no andar " + SCROLL_FLOOR + "."));
-			}
-		});
+		//a passagem secreta: uma escada para baixo surge no chão, perto do herói
+		int cell = Place.near(level, heroPos, 2, 6, c -> level.passable[c] && !level.solid[c] && !level.pit[c]
+				&& level.map[c] != com.qsr.customspd.levels.Terrain.ENTRANCE && level.heaps.get(c) == null
+				&& level.getTransition(c) == null && level.findMob(c) == null && c != heroPos);
+		if (cell >= 0 && !Dungeon.layout.getDungeon().get(Dungeon.levelName).getExits().isEmpty()) {
+			com.qsr.customspd.levels.Level.set(cell, com.qsr.customspd.levels.Terrain.EXIT, level);
+			level.transitions.add(new LevelTransition(level, cell, LevelTransition.Type.REGULAR_EXIT, 0));
+		}
+		s.fakeFlags |= PASSAGE_NOTE;
+		com.qsr.customspd.actors.buffs.Buff.affect(Dungeon.hero, Note.class);
+	}
+
+	static final int PASSAGE_NOTE = 2;
+
+	/** mostra o aviso da passagem quando o andar já está na tela (no onArrive a tela ainda não existe) */
+	public static class Note extends com.qsr.customspd.actors.buffs.Buff {
+		@Override
+		public boolean act() {
+			detach();
+			final LevelTransition exit = passage();
+			Game.runOnRenderThread(new Callback() {
+				@Override
+				public void call() {
+					if (exit != null) {
+						Fx.vortex(exit.cell(), 0x9944CC, 2f);
+						Fx.burst(exit.cell(), 0x9944CC, 12);
+					}
+					Camera.main.shake(2f, 0.7f);
+					Sample.INSTANCE.play(Assets.Sounds.ROCKS);
+					GameScene.show(new WndMessage("O chão tremeu e uma passagem secreta se abriu: uma escada escondida desce para a escuridão!\n\n"
+							+ "A sombra que prendeu a Sacerdotisa abriu o caminho. Um portal também leva ao povoado de " + Towns.NAMES[1] + ". "
+							+ "Brígida ainda precisa de ajuda: o pergaminho que a liberta está no andar " + SCROLL_FLOOR + "."));
+				}
+			});
+			return true;
+		}
+	}
+
+	/** a escada da passagem secreta (a última saída do andar) */
+	static LevelTransition passage() {
+		LevelTransition last = null;
+		for (LevelTransition t : Dungeon.level.transitions) if (t.type == LevelTransition.Type.REGULAR_EXIT) last = t;
+		return last;
 	}
 
 	/** o Pergaminho da Libertação, no andar 30: entregue (lido) na Sacerdotisa, quebra a sombra */
