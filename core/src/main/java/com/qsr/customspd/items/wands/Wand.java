@@ -657,24 +657,47 @@ public abstract class Wand extends Item {
 						curWand.wandUsed();
 					}
 				});
+			} else if (extra > 0) {
+				//ataque que muda o ambiente: carga longa com o anel colorido e depois o tiro
+				curWand.specialCost = extra;
+				com.qsr.customspd.james.StaffSpecial.chargeExtra(curWand, target, new Callback() {
+					public void call() {
+						com.qsr.customspd.james.StaffSpecial.extraShot = true;
+						curWand.fx(shot, new Callback() {
+							public void call() {
+								try {
+									curWand.onZap(shot);
+								} finally {
+									com.qsr.customspd.james.StaffSpecial.extraShot = false;
+								}
+								curWand.wandUsed();
+							}
+						});
+					}
+				});
 			} else {
-				if (extra > 0) {
-					curWand.specialCost = extra;
-					com.qsr.customspd.james.StaffSpecial.extraShot = true;
-				}
 				curWand.fx(shot, new Callback() {
 					public void call() {
-						try {
-							curWand.onZap(shot);
-						} finally {
-							com.qsr.customspd.james.StaffSpecial.extraShot = false;
-						}
+						curWand.onZap(shot);
 						curWand.wandUsed();
 					}
 				});
 			}
 			curWand.cursedKnown = true;
 			
+		}
+	}
+
+	/** dispara num modo escolhido (prévia do ataque de 10 cargas) */
+	public static void zapMode(Hero user, Wand wand, int target, int mode) {
+		int old = forcedMode;
+		forcedMode = mode;
+		try {
+			curUser = user;
+			curItem = wand;
+			zapper.onSelect(target);
+		} finally {
+			forcedMode = old;
 		}
 	}
 

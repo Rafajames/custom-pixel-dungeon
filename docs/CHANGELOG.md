@@ -4,10 +4,11 @@
 
 - Agora **toda varinha** tem o especial do +5 em diante, com qualquer herói (antes só dentro do cajado do mago).
 - O especial ficou mais caro: **3 cargas** (4 do +8 em diante, mais forte).
-- **Carga do poder:** o herói segura a varinha na frente do peito, um anel colorido aparece no chão e a energia sobe até a
-  ponta, tomando a cor do poder. Depois ele estica o braço e solta.
-- **Desintegração:** o tiro só atravessa paredes. No +10, com a varinha cheia, aparece a escolha **Desintegrar parede**
-  (10 cargas, abre uma parede comum).
+- **Ataques que mudam o ambiente (10 cargas, varinha cheia):** só eles perguntam antes de disparar. O herói segura a
+  varinha na frente do peito, um anel colorido aparece no chão e a energia sobe até a ponta, tomando a cor do poder.
+  Depois ele estica o braço e solta.
+  - **Desintegração +10:** Desintegrar parede (o tiro comum só atravessa paredes).
+  - **Vazio +10:** Engolir tranca (porta trancada ou baú com cadeado).
 
 ## Varinha do Vazio renovada
 
@@ -16,7 +17,7 @@
 - **Implosão:** os puxados se chocam e levam +25% de dano para cada outro inimigo junto (até o dobro).
 - **Apaga magia:** quem é atingido perde escudo, pressa, bênção e invisibilidade e não segura isso por alguns turnos.
 - **Mais dano:** 4 a 12 (+1/+4 por nível).
-- **Engole cadeados (do +10 em diante):** porta trancada de ferro e baú dourado somem, ficando a passagem e os itens.
+- **Engole cadeados (+10, ataque de 10 cargas):** porta trancada de ferro e baú dourado somem, ficando a passagem e os itens.
 - Especial (+5): buraco grande que puxa a área toda e implode no fim.
 
 ## O amuleto falso

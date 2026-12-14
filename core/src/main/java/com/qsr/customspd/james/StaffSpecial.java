@@ -124,11 +124,13 @@ public class StaffSpecial {
 		int lvl = level(w);
 		if (w.cursed || w.curCharges < 10) return 0;
 		if (w instanceof WandOfDisintegration && lvl >= 10) return 10;
+		if (w instanceof Staves.Void && lvl >= 10) return 10;
 		return 0;
 	}
 
 	public static String extraName(Wand w) {
 		if (w instanceof WandOfDisintegration) return "Desintegrar parede";
+		if (w instanceof Staves.Void) return "Engolir tranca";
 		return "Extra";
 	}
 
@@ -164,6 +166,25 @@ public class StaffSpecial {
 		return cells;
 	}
 
+	/** ataque que muda o ambiente (10 cargas): carga longa com o anel colorido, depois o tiro */
+	public static void chargeExtra(final Wand wand, int target, final Callback then) {
+		Hero hero = Dungeon.hero;
+		final Group parent = hero.sprite.parent;
+		showStaff(wand, hero, target, CHARGE, true);
+		Sample.INSTANCE.play(Assets.Sounds.CHARGEUP);
+		parent.add(new Tweener(parent, CHARGE) {
+			@Override
+			protected void updateValues(float progress) {}
+
+			@Override
+			protected void onComplete() {
+				super.onComplete();
+				kill();
+				then.call();
+			}
+		});
+	}
+
 	public static void cast(final Wand wand, int target, final int cost, final Callback done) {
 		final Hero hero = Dungeon.hero;
 		final int lvl = level(wand);
@@ -173,9 +194,9 @@ public class StaffSpecial {
 		final int center = c;
 
 		final Group parent = hero.sprite.parent;
-		showStaff(wand, hero, center);
+		showStaff(wand, hero, center, SHORT, false);
 		Sample.INSTANCE.play(Assets.Sounds.CHARGEUP);
-		parent.add(new Tweener(parent, CHARGE) {
+		parent.add(new Tweener(parent, SHORT) {
 			@Override
 			protected void updateValues(float progress) {}
 
@@ -462,7 +483,7 @@ public class StaffSpecial {
 		} else if (wand instanceof Staves.Void) {
 			//buraco grande: puxa a área toda, apaga a magia e fica 2 turnos; no fim implode
 			int r = radius(lvl);
-			boolean door = lvl >= 10 && VoidHole.breakLocks(center);
+			boolean door = false; //engolir tranca agora é só o ataque de 10 cargas
 			VoidHole.suck(center, r + 0.5f, 60 + 10 * r);
 			Sample.INSTANCE.play(Assets.Sounds.DEGRADE);
 			Camera.main.shake(1f, 0.3f);
@@ -675,7 +696,7 @@ public class StaffSpecial {
 
 	/** tempo de carga antes do disparo */
 	//carga longa: o especial demora para sair, e o poder gira na ponta da varinha enquanto carrega (pedido do James)
-	private static final float CHARGE = 1.6f, RELEASE = 0.35f, BACK = 0.15f;
+	private static final float CHARGE = 1.6f, SHORT = 0.6f, RELEASE = 0.35f, BACK = 0.15f;
 	/** cores da base do anel: a energia começa colorida e chega na varinha com a cor do poder */
 	private static final int[] RAINBOW = {0x55FFEE, 0x66FF88, 0xCC66FF, 0x5588FF, 0xFF77DD, 0xFFEE66};
 
@@ -732,7 +753,7 @@ public class StaffSpecial {
 	 * movimento do especial: ergue o cajado carregando a esfera (anel girando nos pés),
 	 * aponta com um recuo e volta. O cajado só aparece na mão aqui.
 	 */
-	private static void showStaff(Wand wand, final Hero hero, int target) {
+	private static void showStaff(Wand wand, final Hero hero, int target, final float charge, final boolean grand) {
 		final boolean left = target % Dungeon.level.width() < hero.pos % Dungeon.level.width();
 		final float dir = left ? -1 : 1;
 		final int color = color(wand);
@@ -748,14 +769,14 @@ public class StaffSpecial {
 		parent.addToFront(img);
 		if (body instanceof HeroSprite && ((HeroSprite) body).casting()) body.idle();
 
-		final float total = CHARGE + RELEASE + BACK;
+		final float total = charge + RELEASE + BACK;
 		parent.add(new Tweener(img, total) {
 			private float recoil = 0;
 
 			@Override
 			protected void updateValues(float p) {
 				float t = p * total;
-				boolean charging = t < CHARGE, out = !charging && t < CHARGE + RELEASE;
+				boolean charging = t < charge, out = !charging && t < charge + RELEASE;
 				float back = out ? -2 * dir : 0;
 				if (hero.pos == start) {
 					body.x += back - recoil;
@@ -783,10 +804,10 @@ public class StaffSpecial {
 				}
 				img.x = cx - img.origin.x;
 				img.y = cy - img.origin.y;
-				img.alpha(out || charging ? 1f : Math.max(0f, 1f - (t - CHARGE - RELEASE) / BACK));
+				img.alpha(out || charging ? 1f : Math.max(0f, 1f - (t - charge - RELEASE) / BACK));
 
 				if (charging) {
-					float k = t / CHARGE;
+					float k = t / charge;
 					//brilho na ponta que cresce
 					Fx.dot(tx, ty, 0, 0, color, 2 + 4 * k, 0.07f);
 					Fx.dot(tx, ty, 0, 0, 0xFFFFFF, 1 + 2 * k, 0.07f);
@@ -801,7 +822,7 @@ public class StaffSpecial {
 					Fx.dot(tx + r * (float) Math.cos(q), ty + r * (float) Math.sin(q),
 							-r * 6 * (float) Math.cos(q), -r * 6 * (float) Math.sin(q), color, 1.2f, 0.16f);
 					//energia colorida sobe do anel até a ponta, tomando a cor do poder no caminho (pedido do James)
-					if (Random.Float() < 0.4f + k) {
+					if (grand && Random.Float() < 0.4f + k) {
 						float o = Random.Float(6.283f);
 						Channel ch = new Channel();
 						ch.reset(fx + 10 * (float) Math.cos(o), fy + 4 * (float) Math.sin(o), tx, ty,
@@ -811,7 +832,7 @@ public class StaffSpecial {
 					//anel colorido cintilante no chão (as cores giram)
 					for (int i = 0; i < 20; i++) {
 						float o = i * 6.283f / 20;
-						int c = RAINBOW[(i / 2 + (int) (t * 10)) % RAINBOW.length];
+						int c = grand ? RAINBOW[(i / 2 + (int) (t * 10)) % RAINBOW.length] : color;
 						Fx.floorDot(fx + 10 * (float) Math.cos(o), fy + 4 * (float) Math.sin(o), c,
 								Random.Int(4) == 0 ? 2f : 1f, 0.07f);
 					}
@@ -819,9 +840,9 @@ public class StaffSpecial {
 						float o = t * 12 + i * 0.25f;
 						Fx.floorDot(fx + 10 * (float) Math.cos(o), fy + 4 * (float) Math.sin(o), 0xFFFFFF, 2f, 0.1f);
 					}
-				} else if (out && t < CHARGE + 0.12f) {
+				} else if (out && t < charge + 0.12f) {
 					//clarão na ponta quando solta
-					float f = 1f - (t - CHARGE) / 0.12f;
+					float f = 1f - (t - charge) / 0.12f;
 					Fx.dot(tx, ty, 0, 0, color, 3 + 6 * f, 0.06f);
 					Fx.dot(tx, ty, 0, 0, 0xFFFFFF, 2 + 3 * f, 0.06f);
 				}
