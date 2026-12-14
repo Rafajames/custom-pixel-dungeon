@@ -1,10 +1,12 @@
 # Changelog
 
-## Especial das varinhas: você escolhe
+## Especial das varinhas
 
-- Do +5 em diante, ao disparar abre uma janelinha (como no Livro Instável): **tiro normal** ou **especial**.
+- Agora **toda varinha** tem o especial do +5 em diante, com qualquer herói (antes só dentro do cajado do mago).
 - O especial ficou mais caro: **3 cargas** (4 do +8 em diante, mais forte).
-- **Desintegração:** o tiro só atravessa paredes. No +10, com a varinha cheia, aparece a opção **Desintegrar parede**
+- **Carga do poder:** o herói segura a varinha na frente do peito, um anel colorido aparece no chão e a energia sobe até a
+  ponta, tomando a cor do poder. Depois ele estica o braço e solta.
+- **Desintegração:** o tiro só atravessa paredes. No +10, com a varinha cheia, aparece a escolha **Desintegrar parede**
   (10 cargas, abre uma parede comum).
 
 ## Varinha do Vazio renovada

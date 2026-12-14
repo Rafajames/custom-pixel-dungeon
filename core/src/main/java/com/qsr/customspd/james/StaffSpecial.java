@@ -90,8 +90,8 @@ public class StaffSpecial {
 		return left > 0f && left <= 21f;
 	}
 
-	public static final String INFO = "Do +5 em diante, ao disparar você escolhe entre o tiro normal e o especial, "
-			+ "que atinge uma área (maior a cada nível) e gasta 3 cargas, ou 4 do +8 em diante, mais forte.";
+	public static final String INFO = "Do +5 em diante, com cargas suficientes, o disparo vira o especial: o herói carrega o poder "
+			+ "e atinge uma área (maior a cada nível), gastando 3 cargas, ou 4 do +8 em diante, mais forte.";
 
 	private static MagesStaff staffOf(Wand w) {
 		if (Dungeon.hero == null) return null;
@@ -104,7 +104,8 @@ public class StaffSpecial {
 	private static int level(Wand w) {
 		MagesStaff s = staffOf(w);
 		if (s != null) return s.level();
-		return w instanceof Staves.Base ? w.level() : -1;
+		//qualquer varinha tem o especial, com qualquer herói (James 14/12)
+		return w.level();
 	}
 
 	/** quantas cargas o disparo especial gasta; 0 = disparo normal */

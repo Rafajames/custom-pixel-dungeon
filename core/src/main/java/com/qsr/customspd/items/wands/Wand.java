@@ -281,6 +281,9 @@ public abstract class Wand extends Item {
 			desc += "\n\n" + Messages.get(this, "bmage_desc");
 		}
 
+		//o especial vale para toda varinha (os cajados novos já trazem o texto na descrição)
+		if (!(this instanceof com.qsr.customspd.james.Staves.Base)) desc += "\n\n" + com.qsr.customspd.james.StaffSpecial.INFO;
+
 		return desc;
 	}
 
