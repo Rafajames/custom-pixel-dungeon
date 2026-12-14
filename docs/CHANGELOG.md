@@ -1,5 +1,12 @@
 # Changelog
 
+## Especial das varinhas: você escolhe
+
+- Do +5 em diante, ao disparar abre uma janelinha (como no Livro Instável): **tiro normal** ou **especial**.
+- O especial ficou mais caro: **3 cargas** (4 do +8 em diante, mais forte).
+- **Desintegração:** o tiro só atravessa paredes. No +10, com a varinha cheia, aparece a opção **Desintegrar parede**
+  (10 cargas, abre uma parede comum).
+
 ## Varinha do Vazio renovada
 
 - Tiro de sombra roxo. No acerto, um **buraco negro** abre no chão: vento e fumaça giram para dentro e puxam os

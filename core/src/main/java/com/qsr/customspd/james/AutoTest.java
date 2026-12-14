@@ -1562,7 +1562,7 @@ public class AutoTest {
 				Dungeon.visited = before;
 				log((fo ? "OK" : "FALHA") + " forja de raridade");
 			}
-			ok = Breach.walls(6) == 0 && Breach.walls(7) == 1 && Breach.walls(10) == 2
+			ok = Breach.walls(10) == 0
 					&& com.qsr.customspd.effects.Lightning.powerFor(2) == 0 && com.qsr.customspd.effects.Lightning.powerFor(7) == 2;
 			log((ok ? "OK" : "FALHA") + " regras varinhas");
 			log((s.deepestName != null ? "OK" : "FALHA") + " portal andar=" + s.deepestName);
@@ -1682,12 +1682,13 @@ public class AutoTest {
 			staff.level(4);
 			boolean ok = StaffSpecial.cost(w) == 0;
 			staff.level(5);
-			ok &= StaffSpecial.cost(w) == 2;
+			ok &= StaffSpecial.cost(w) == 3;
 			staff.level(8);
+			ok &= StaffSpecial.cost(w) == 4;
+			w.curCharges = 3;
 			ok &= StaffSpecial.cost(w) == 3;
 			w.curCharges = 2;
-			ok &= StaffSpecial.cost(w) == 2;
-			w.curCharges = 1;
+			ok &= StaffSpecial.extraCost(w) == 0;
 			ok &= StaffSpecial.cost(w) == 0 && StaffSpecial.radius(5) == 2 && StaffSpecial.radius(13) == 6;
 			log((ok ? "OK" : "FALHA") + " custo do especial");
 			staff.detach(hero.belongings.backpack);
@@ -1708,7 +1709,7 @@ public class AutoTest {
 					rat.pos = center;
 					GameScene.add(rat);
 					hero.HP = hero.HT;
-					StaffSpecial.resolve(wand, center, done % 2 == 0 ? 2 : 3, 9);
+					StaffSpecial.resolve(wand, center, done % 2 == 0 ? 3 : 4, 9);
 					if (rat.isAlive()) rat.destroy();
 					done++;
 				} catch (Throwable e) {

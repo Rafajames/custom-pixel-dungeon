@@ -77,8 +77,8 @@ public class WandOfDisintegration extends DamageWand {
 		Blob web = Dungeon.level.blobs.get(Web.class);
 
 		int terrainPassed = 2, terrainBonus = 0;
-		//forte: abre paredes comuns no caminho (só paredes)
-		int breaks = com.qsr.customspd.james.Breach.walls(level);
+		//o tiro sempre atravessa paredes; só o extra do +10 (10 cargas) desintegra uma
+		int breaks = com.qsr.customspd.james.StaffSpecial.extraShot ? 1 : 0;
 		for (int c : beam.subPath(1, maxDistance)) {
 			
 			Char ch;

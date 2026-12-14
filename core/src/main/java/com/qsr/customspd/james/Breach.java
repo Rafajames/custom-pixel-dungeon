@@ -10,9 +10,9 @@ import com.qsr.customspd.levels.rooms.special.ShopRoom;
 /** Paredes que a Varinha de Desintegração forte pode abrir. Só paredes comuns. */
 public class Breach {
 
-	/** quantas paredes cada disparo abre: +7 uma, +10 duas */
+	/** desde 14/12 só o extra do +10 (10 cargas) abre uma parede; o tiro comum só atravessa */
 	public static int walls(int level) {
-		return level >= 10 ? 2 : level >= 7 ? 1 : 0;
+		return 0;
 	}
 
 	public static boolean canBreak(int cell) {

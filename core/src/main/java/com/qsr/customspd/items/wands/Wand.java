@@ -53,6 +53,7 @@ import com.qsr.customspd.messages.Messages;
 import com.qsr.customspd.scenes.CellSelector;
 import com.qsr.customspd.scenes.GameScene;
 import com.qsr.customspd.sprites.ItemSprite;
+import com.qsr.customspd.windows.WndOptions;
 import com.qsr.customspd.assets.GeneralAsset;
 import com.qsr.customspd.ui.QuickSlotButton;
 import com.qsr.customspd.utils.GLog;
@@ -587,11 +588,104 @@ public abstract class Wand extends Item {
 		}
 	}
 	
+	/** modo do disparo: -1 pergunta (janelinha), 0 normal, 1 especial, 2 extra. O teste automático força o modo. */
+	public static int forcedMode = -1;
+
+	/** dispara de verdade, já com o modo escolhido */
+	private static void fire(final Wand curWand, final Ballistica shot, final int target, final int cell, int mode) {
+		final int special = mode == 1 ? com.qsr.customspd.james.StaffSpecial.cost(curWand) : 0;
+		final int extra = mode == 2 ? com.qsr.customspd.james.StaffSpecial.extraCost(curWand) : 0;
+		curUser.sprite.zap(cell);
+
+		//attempts to target the cell aimed at if something is there, otherwise targets the collision pos.
+		if (Actor.findChar(target) != null)
+			QuickSlotButton.target(Actor.findChar(target));
+		else
+			QuickSlotButton.target(Actor.findChar(cell));
+		
+		if (special > 0 || extra > 0 ? com.qsr.customspd.james.StaffSpecial.canZap(curWand, curUser)
+				: curWand.tryToZap(curUser, target)) {
+			
+			curUser.busy();
+
+			//backup barrier logic
+			//This triggers before the wand zap, mostly so the barrier helps vs skeletons
+			if (curUser.hasTalent(Talent.BACKUP_BARRIER)
+					&& curWand.curCharges == curWand.chargesPerCast()
+					&& curWand.charger != null && curWand.charger.target == curUser){
+
+				//regular. If hero owns wand but it isn't in belongings it must be in the staff
+				if (curUser.heroClass.base() == HeroClass.MAGE && !curUser.belongings.contains(curWand)){
+					//grants 3/5 shielding
+					Buff.affect(Dungeon.hero, Barrier.class).setShield(1 + 2 * Dungeon.hero.pointsInTalent(Talent.BACKUP_BARRIER));
+
+				//metamorphed. Triggers if wand is highest level hero has
+				} else if (curUser.heroClass.base() != HeroClass.MAGE) {
+					boolean highest = true;
+					for (Item i : curUser.belongings.getAllItems(Wand.class)){
+						if (i.level() > curWand.level()){
+							highest = false;
+						}
+					}
+					if (highest){
+						//grants 3/5 shielding
+						Buff.affect(Dungeon.hero, Barrier.class).setShield(1 + 2 * Dungeon.hero.pointsInTalent(Talent.BACKUP_BARRIER));
+					}
+				}
+			}
+			
+			if (curWand.cursed){
+				if (!curWand.cursedKnown){
+					GLog.n(Messages.get(Wand.class, "curse_discover", curWand.name()));
+				}
+				CursedWand.cursedZap(curWand,
+						curUser,
+						new Ballistica(curUser.pos, target, Ballistica.MAGIC_BOLT),
+						new Callback() {
+							@Override
+							public void call() {
+								curWand.wandUsed();
+							}
+						});
+			} else if (special > 0) {
+				curWand.specialCost = special;
+				com.qsr.customspd.james.StaffSpecial.cast(curWand, target, special, new Callback() {
+					public void call() {
+						curWand.wandUsed();
+					}
+				});
+			} else {
+				if (extra > 0) {
+					curWand.specialCost = extra;
+					com.qsr.customspd.james.StaffSpecial.extraShot = true;
+				}
+				curWand.fx(shot, new Callback() {
+					public void call() {
+						try {
+							curWand.onZap(shot);
+						} finally {
+							com.qsr.customspd.james.StaffSpecial.extraShot = false;
+						}
+						curWand.wandUsed();
+					}
+				});
+			}
+			curWand.cursedKnown = true;
+			
+		}
+	}
+
 	/** dispara como o jogador faria (teste automático e vitrine) */
 	public static void zapFor(Hero user, Wand wand, int target) {
 		curUser = user;
 		curItem = wand;
-		zapper.onSelect(target);
+		int old = forcedMode;
+		if (forcedMode < 0) forcedMode = 1;
+		try {
+			zapper.onSelect(target);
+		} finally {
+			forcedMode = old;
+		}
 	}
 
 	protected static CellSelector.Listener zapper = new  CellSelector.Listener() {
@@ -636,77 +730,36 @@ public abstract class Wand extends Item {
 					return;
 				}
 
-				curUser.sprite.zap(cell);
-
-				//attempts to target the cell aimed at if something is there, otherwise targets the collision pos.
-				if (Actor.findChar(target) != null)
-					QuickSlotButton.target(Actor.findChar(target));
-				else
-					QuickSlotButton.target(Actor.findChar(cell));
-				
 				final int special = com.qsr.customspd.james.StaffSpecial.cost(curWand);
-				if (special > 0 ? com.qsr.customspd.james.StaffSpecial.canZap(curWand, curUser)
-						: curWand.tryToZap(curUser, target)) {
-					
-					curUser.busy();
-
-					//backup barrier logic
-					//This triggers before the wand zap, mostly so the barrier helps vs skeletons
-					if (curUser.hasTalent(Talent.BACKUP_BARRIER)
-							&& curWand.curCharges == curWand.chargesPerCast()
-							&& curWand.charger != null && curWand.charger.target == curUser){
-
-						//regular. If hero owns wand but it isn't in belongings it must be in the staff
-						if (curUser.heroClass.base() == HeroClass.MAGE && !curUser.belongings.contains(curWand)){
-							//grants 3/5 shielding
-							Buff.affect(Dungeon.hero, Barrier.class).setShield(1 + 2 * Dungeon.hero.pointsInTalent(Talent.BACKUP_BARRIER));
-
-						//metamorphed. Triggers if wand is highest level hero has
-						} else if (curUser.heroClass.base() != HeroClass.MAGE) {
-							boolean highest = true;
-							for (Item i : curUser.belongings.getAllItems(Wand.class)){
-								if (i.level() > curWand.level()){
-									highest = false;
-								}
-							}
-							if (highest){
-								//grants 3/5 shielding
-								Buff.affect(Dungeon.hero, Barrier.class).setShield(1 + 2 * Dungeon.hero.pointsInTalent(Talent.BACKUP_BARRIER));
-							}
-						}
+				final int extra = com.qsr.customspd.james.StaffSpecial.extraCost(curWand);
+				int mode = forcedMode;
+				if (mode < 0 && special == 0 && extra == 0) mode = 0;
+				if (mode < 0) {
+					//como o Livro Instável: escolhe entre o tiro normal, o especial e o extra
+					final java.util.ArrayList<Integer> modes = new java.util.ArrayList<>();
+					java.util.ArrayList<String> labels = new java.util.ArrayList<>();
+					modes.add(0);
+					labels.add("Tiro normal (" + curWand.chargesPerCast() + (curWand.chargesPerCast() == 1 ? " carga)" : " cargas)"));
+					if (special > 0) {
+						modes.add(1);
+						labels.add("Especial (" + special + " cargas)");
 					}
-					
-					if (curWand.cursed){
-						if (!curWand.cursedKnown){
-							GLog.n(Messages.get(Wand.class, "curse_discover", curWand.name()));
-						}
-						CursedWand.cursedZap(curWand,
-								curUser,
-								new Ballistica(curUser.pos, target, Ballistica.MAGIC_BOLT),
-								new Callback() {
-									@Override
-									public void call() {
-										curWand.wandUsed();
-									}
-								});
-					} else if (special > 0) {
-						curWand.specialCost = special;
-						com.qsr.customspd.james.StaffSpecial.cast(curWand, target, special, new Callback() {
-							public void call() {
-								curWand.wandUsed();
-							}
-						});
-					} else {
-						curWand.fx(shot, new Callback() {
-							public void call() {
-								curWand.onZap(shot);
-								curWand.wandUsed();
-							}
-						});
+					if (extra > 0) {
+						modes.add(2);
+						labels.add(com.qsr.customspd.james.StaffSpecial.extraName(curWand) + " (" + extra + " cargas)");
 					}
-					curWand.cursedKnown = true;
-					
+					GameScene.show(new WndOptions(new ItemSprite(curWand), curWand.name(),
+							"Como quer disparar?", labels.toArray(new String[0])) {
+						@Override
+						protected void onSelect(int index) {
+							fire(curWand, shot, target, cell, modes.get(index));
+						}
+					});
+					return;
 				}
+				//modo forçado sem cargas ou nível para ele: tiro normal
+				if ((mode == 1 && special == 0) || (mode == 2 && extra == 0)) mode = 0;
+				fire(curWand, shot, target, cell, mode);
 				
 			}
 		}

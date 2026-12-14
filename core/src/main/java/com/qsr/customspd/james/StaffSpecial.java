@@ -90,8 +90,8 @@ public class StaffSpecial {
 		return left > 0f && left <= 21f;
 	}
 
-	public static final String INFO = "Do +5 em diante, o disparo atinge uma área (maior a cada nível) "
-			+ "e gasta 2 cargas, ou 3 do +8 em diante, mais forte. Com 1 carga, dispara normal.";
+	public static final String INFO = "Do +5 em diante, ao disparar você escolhe entre o tiro normal e o especial, "
+			+ "que atinge uma área (maior a cada nível) e gasta 3 cargas, ou 4 do +8 em diante, mais forte.";
 
 	private static MagesStaff staffOf(Wand w) {
 		if (Dungeon.hero == null) return null;
@@ -111,8 +111,24 @@ public class StaffSpecial {
 	public static int cost(Wand w) {
 		int lvl = level(w);
 		if (w.cursed || lvl < 5) return 0;
-		if (lvl >= 8 && w.curCharges >= 3) return 3;
-		return w.curCharges >= 2 ? 2 : 0;
+		if (lvl >= 8 && w.curCharges >= 4) return 4;
+		return w.curCharges >= 3 ? 3 : 0;
+	}
+
+	/** o disparo atual é o extra (10 cargas)? */
+	public static boolean extraShot = false;
+
+	/** cargas do extra (uso único, varinha cheia): 0 = não tem. Desintegração +10: desintegra uma parede. */
+	public static int extraCost(Wand w) {
+		int lvl = level(w);
+		if (w.cursed || w.curCharges < 10) return 0;
+		if (w instanceof WandOfDisintegration && lvl >= 10) return 10;
+		return 0;
+	}
+
+	public static String extraName(Wand w) {
+		if (w instanceof WandOfDisintegration) return "Desintegrar parede";
+		return "Extra";
 	}
 
 	public static int radius(int lvl) {
@@ -260,7 +276,7 @@ public class StaffSpecial {
 		}
 		Dungeon.level.pressCell(center);
 
-		float strong = cost >= 3 ? 1.5f : 1f;
+		float strong = cost >= 4 ? 1.5f : 1f;
 
 		if (wand instanceof WandOfFireblast || wand instanceof Staves.Meteor) {
 			//a varinha de fogo já cresce com o número de cargas
@@ -313,8 +329,8 @@ public class StaffSpecial {
 				if (ch.isAlive()) {
 					Elements.ignite(ch, blue);
 					//efeito por carga, como na varinha de fogo
-					if (cost == 2) Buff.affect(ch, Cripple.class, 4f);
-					else if (cost >= 3) Buff.affect(ch, Paralysis.class, 4f);
+					if (cost == 3) Buff.affect(ch, Cripple.class, 4f);
+					else if (cost >= 4) Buff.affect(ch, Paralysis.class, 4f);
 				}
 			}
 			ArrayList<Char> thrown = new ArrayList<>(targets);
@@ -360,7 +376,7 @@ public class StaffSpecial {
 				boolean wet = Elements.water(ch.pos) || IceSheet.frozenWater(ch.pos);
 				damage(wand, ch, ch == primary, wet ? strong * 1.5f : strong, cost);
 				if (ch.isAlive()) {
-					Buff.affect(ch, Frost.class, (cost >= 3 ? 5f : 3f) * (wet ? 2f : 1f));
+					Buff.affect(ch, Frost.class, (cost >= 4 ? 5f : 3f) * (wet ? 2f : 1f));
 					if (ch.buff(Frost.class) != null) ch.sprite.iceRise(0f);
 				}
 			}
@@ -650,7 +666,7 @@ public class StaffSpecial {
 			ward.wandLevel = lvl;
 			GameScene.add(ward, 1f);
 			Dungeon.level.occupyCell(ward);
-			if (cost >= 3) ward.upgrade(lvl);
+			if (cost >= 4) ward.upgrade(lvl);
 			ward.sprite.emitter().burst(MagicMissile.WardParticle.UP, ward.tier + 3);
 			have++;
 		}
