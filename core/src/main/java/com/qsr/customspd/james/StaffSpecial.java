@@ -676,7 +676,7 @@ public class StaffSpecial {
 	//carga longa: o especial demora para sair, e o poder gira na ponta da varinha enquanto carrega (pedido do James)
 	private static final float CHARGE = 1.6f, RELEASE = 0.35f, BACK = 0.15f;
 	/** tamanho da varinha na mão (o ícone tem 16 px; o herói, 12x15) */
-	private static final float WAND_SCALE = 0.75f;
+	private static final float WAND_SCALE = 0.5f;
 
 	private static int color(Wand w) {
 		if (w instanceof WandOfFireblast || w instanceof Staves.Meteor) return 0xFF8822;
