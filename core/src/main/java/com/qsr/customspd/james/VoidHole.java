@@ -170,17 +170,24 @@ public class VoidHole extends CountdownBlob {
 
 	// ---------- usados pela varinha ----------
 
-	/** o vazio arranca cadeados: porta trancada (de ferro) e baú dourado no alvo. Cristal e saída do chefe não. */
+	/** o vazio arranca cadeados: porta trancada (de ferro) no alvo ou colada nele, e baú dourado no alvo. Cristal e saída do chefe não. */
 	public static boolean breakLocks(int cell) {
 		com.qsr.customspd.levels.Level l = Dungeon.level;
 		if (cell < 0 || cell >= l.length()) return false;
 		boolean broke = false, door = false;
-		if (l.map[cell] == com.qsr.customspd.levels.Terrain.LOCKED_DOOR) {
-			com.qsr.customspd.levels.Level.set(cell, com.qsr.customspd.levels.Terrain.DOOR);
-			GameScene.updateMap(cell);
+		if (l.map[cell] == com.qsr.customspd.levels.Terrain.LOCKED_DOOR) door = true;
+		//o tiro para na casa antes da porta: arranca a porta trancada colada no alvo
+		for (int n : new int[]{0, -1, 1, -l.width(), l.width()}) {
+			int c = cell + n;
+			if (c < 0 || c >= l.length() || l.map[c] != com.qsr.customspd.levels.Terrain.LOCKED_DOOR) continue;
+			com.qsr.customspd.levels.Level.set(c, com.qsr.customspd.levels.Terrain.DOOR);
+			GameScene.updateMap(c);
+			CellEmitter.center(c).burst(ShadowParticle.CURSE, 16);
+			broke = true;
+		}
+		if (broke) {
 			Dungeon.observe();
 			GameScene.updateFog();
-			broke = door = true;
 		}
 		com.qsr.customspd.items.Heap heap = l.heaps.get(cell);
 		if (heap != null && heap.type == com.qsr.customspd.items.Heap.Type.LOCKED_CHEST) {
