@@ -77,7 +77,7 @@ object JsonConfigRetriever {
         parseToJsonElement(ModManager.getAssetFileHandle(mod).readString()) as JsonObject
     )
 
-    private fun mergeDungeonLayouts(base: JsonObject, mod: JsonObject): JsonObject = buildJsonObject {
+    fun mergeDungeonLayouts(base: JsonObject, mod: JsonObject): JsonObject = buildJsonObject {
         if (mod["merge"] != JsonPrimitive(true)) return mod
         for (entry in base.entries) {
             if (!mod.containsKey(entry.key)) {
@@ -89,7 +89,7 @@ object JsonConfigRetriever {
                             if (!mod[entry.key]!!.jsonObject.containsKey(level.key)) {
                                 put(level.key, level.value)
                             } else {
-                                put(level.key, mod[entry.key]!!.jsonObject[level.key]!!)
+                                put(level.key, mergeLevel(level.value.jsonObject, mod[entry.key]!!.jsonObject[level.key]!!.jsonObject))
                             }
                         }
                         for (level in mod[entry.key]!!.jsonObject.entries) {
@@ -109,6 +109,18 @@ object JsonConfigRetriever {
             }
         }
     }
+
+    /** campos que formam o caminho dos andares: num mod que mescla, ficam sempre os do jogo */
+    private val PATH_KEYS = setOf("depth", "type", "layout", "custom_layout", "entrances", "exits", "chasm", "passage", "boss")
+
+    /**
+     * Mod com "merge": true que traz um andar que o jogo já tem (More Mobs, Exotic Dungeon...) só troca
+     * inimigos e outros detalhes; o caminho continua o do jogo. Antes o andar inteiro era trocado e, como
+     * esses mods foram feitos para o mapa antigo de 26 andares, o "4" ia direto para o "5": o jogo
+     * encolhia para 27 andares e o amuleto aparecia no andar 27.
+     */
+    private fun mergeLevel(base: JsonObject, mod: JsonObject): JsonObject =
+        JsonObject(base + mod.filterKeys { it !in PATH_KEYS })
 
     private fun mergeHeroConfigs(base: JsonElement, mod: String): JsonElement = mergeHeroConfigs(
         base as JsonObject,

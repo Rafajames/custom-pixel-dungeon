@@ -1397,6 +1397,25 @@ public class AutoTest {
 					(kotlinx.serialization.json.JsonObject) kotlinx.serialization.json.Json.Default.parseToJsonElement(merged)).toString();
 			boolean ok2 = !merged.equals(base) && out2.startsWith("{\"start\":\"Town\"");
 			log((ok2 ? "OK" : "FALHA") + " aldeia com mod que mescla o mapa");
+			//mod que mescla trazendo andares do mapa antigo (More Mobs: "4" sai direto no "5") não encurta o caminho
+			String more = "{\"merge\":true,\"start\":\"1\",\"dungeon\":{"
+					+ "\"4\":{\"depth\":4,\"type\":\"regular\",\"layout\":\"SewerLevel\",\"entrances\":[\"3\"],\"exits\":[\"5\"],\"chasm\":\"5\",\"passage\":\"1\",\"bestiary\":[\"Rat\",\"noob\"],\"rare_mob\":\"Skeleton\"},"
+					+ "\"5\":{\"depth\":5,\"type\":\"regular\",\"layout\":\"SewerBossLevel\",\"entrances\":[\"4\"],\"exits\":[\"6\"],\"boss\":true,\"bestiary\":[\"Rat\"]}}}";
+			kotlinx.serialization.json.JsonObject baseObj = (kotlinx.serialization.json.JsonObject) kotlinx.serialization.json.Json.Default.parseToJsonElement(base);
+			kotlinx.serialization.json.JsonObject mix = com.qsr.customspd.modding.JsonConfigRetriever.INSTANCE.mergeDungeonLayouts(baseObj,
+					(kotlinx.serialization.json.JsonObject) kotlinx.serialization.json.Json.Default.parseToJsonElement(more));
+			mix = com.qsr.customspd.modding.JsonConfigRetriever.INSTANCE.withTown(baseObj, mix);
+			kotlinx.serialization.json.JsonObject levels = (kotlinx.serialization.json.JsonObject) mix.get("dungeon");
+			java.util.HashSet<String> seen = new java.util.HashSet<>();
+			String at = "Town";
+			while (at != null && seen.add(at) && levels.containsKey(at)) {
+				kotlinx.serialization.json.JsonElement ex = ((kotlinx.serialization.json.JsonObject) levels.get(at)).get("exits");
+				if (ex == null || ((kotlinx.serialization.json.JsonArray) ex).isEmpty()) break;
+				at = ((kotlinx.serialization.json.JsonPrimitive) ((kotlinx.serialization.json.JsonArray) ex).get(0)).getContent();
+			}
+			String four = levels.get("4").toString();
+			boolean ok3 = seen.size() == Floors.path().size() && four.contains("noob") && four.contains("\"exits\":[\"4a\"]");
+			log((ok3 ? "OK" : "FALHA") + " mod que mescla nao encurta o mapa andares=" + seen.size() + "/" + Floors.path().size());
 		} catch (Throwable e) {
 			log("FALHA aldeia: " + e);
 		}

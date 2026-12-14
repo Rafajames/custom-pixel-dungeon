@@ -1,5 +1,10 @@
 # Changelog
 
+## Correção: jogo terminando no andar 27
+
+- Com o mod **More Mobs** (ou outro mod que mistura o mapa) o caminho encolhia para 27 andares e o amuleto aparecia
+  no andar 27. Agora esses mods só trocam os inimigos dos andares; o caminho de 137 andares continua o do jogo.
+
 ## Chefes novos e nenhum chefe repetido
 
 - **Rainha Aranha** em Colmeia e aranhas: um ninho com casulos. Enquanto houver casulos ela se cura e leva metade do
