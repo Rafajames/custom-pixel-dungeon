@@ -1,5 +1,15 @@
 # Changelog
 
+## Varinha do Vazio renovada
+
+- Tiro de sombra roxo. No acerto, um **buraco negro** abre no chão: vento e fumaça giram para dentro e puxam os
+  inimigos de perto. O buraco fica aberto **2 turnos**, puxando quem chegar.
+- **Implosão:** os puxados se chocam e levam +25% de dano para cada outro inimigo junto (até o dobro).
+- **Apaga magia:** quem é atingido perde escudo, pressa, bênção e invisibilidade e não segura isso por alguns turnos.
+- **Mais dano:** 4 a 12 (+1/+4 por nível).
+- **Engole cadeados:** porta trancada de ferro e baú dourado somem, ficando a passagem e os itens.
+- Especial (+5): buraco grande que puxa a área toda e implode no fim.
+
 ## O amuleto falso
 
 - O chefe do **andar 27** agora deixa um "Amuleto de Yendor"... que é falso. Leve-o à Sacerdotisa: o ritual vira
