@@ -53,6 +53,89 @@ public class VoidHole extends CountdownBlob {
 		h = Blob.seed(cell, turns, VoidHole.class);
 		h.info.put(cell, new int[]{radius, implode});
 		GameScene.add(h);
+		h.circle(cell);
+	}
+
+	// ---------- círculo preto no chão enquanto o buraco está aberto ----------
+
+	private final HashMap<Integer, Circle> circles = new HashMap<>();
+
+	private void circle(int cell) {
+		Circle old = circles.get(cell);
+		if (old != null && old.alive && old.parent != null) return;
+		int[] in = info.get(cell);
+		Emitter holder = GameScene.floorEmitter();
+		if (holder == null) return;
+		Circle c = new Circle(this, cell, in == null ? 1 : in[0]);
+		holder.add(c);
+		circles.put(cell, c);
+	}
+
+	/** buraco preto em pixel art, com a borda roxa; nasce crescendo e some encolhendo */
+	public static class Circle extends com.watabou.noosa.Image {
+		private final VoidHole hole;
+		private final int cell;
+		private float grow = 0, t = 0;
+		private boolean closing = false;
+
+		Circle(VoidHole hole, int cell, int radius) {
+			super(texture(Math.min(30, 6 + 4 * radius)));
+			this.hole = hole;
+			this.cell = cell;
+			origin.set(width / 2f, height / 2f);
+			PointF c = DungeonTilemap.tileCenterToWorld(cell);
+			x = c.x - width / 2f;
+			y = c.y - height / 2f;
+			scale.set(0);
+		}
+
+		@Override
+		public void update() {
+			super.update();
+			float dt = com.watabou.noosa.Game.elapsed;
+			t += dt;
+			boolean open = hole.volume > 0 && hole.cur != null && cell < hole.cur.length && hole.cur[cell] > 0
+					&& Dungeon.level.blobs.get(VoidHole.class) == hole;
+			if (!open) closing = true;
+			grow = closing ? grow - dt * 4f : Math.min(1f, grow + dt * 4f);
+			if (grow <= 0 && closing) {
+				com.watabou.noosa.Group holder = parent;
+				killAndErase();
+				if (holder != null) holder.kill();
+				return;
+			}
+			float pulse = 1f + 0.04f * (float) Math.sin(t * 6f);
+			scale.set(grow * pulse);
+			visible = Dungeon.level.heroFOV[cell];
+		}
+
+		@Override
+		public void kill() {
+			super.kill();
+			if (hole.circles.get(cell) == this) hole.circles.remove(cell);
+		}
+
+		private static com.watabou.gltextures.SmartTexture texture(int r) {
+			int size = 2 * r + 1;
+			com.watabou.gltextures.SmartTexture tx = com.watabou.gltextures.TextureCache.create("james_void_hole_" + r, size, size);
+			com.badlogic.gdx.graphics.Pixmap pm = tx.bitmap;
+			if ((pm.getPixel(r, r) & 0xFF) == 0) {
+				for (int py = 0; py < size; py++) {
+					for (int px = 0; px < size; px++) {
+						float d = (float) Math.sqrt((px - r) * (px - r) + (py - r) * (py - r));
+						int col;
+						if (d > r + 0.3f) col = 0;
+						else if (d > r - 1f) col = 0x5A2D8FC8;   //borda roxa
+						else if (d > r - 2.5f) col = 0x2A1646EE; //roxo escuro
+						else col = 0x050208FA;                   //vazio
+						pm.drawPixel(px, py, col);
+					}
+				}
+				tx.bitmap(pm);
+			}
+			tx.filter(com.watabou.glwrap.Texture.NEAREST, com.watabou.glwrap.Texture.NEAREST);
+			return tx;
+		}
 	}
 
 	@Override
@@ -184,6 +267,9 @@ public class VoidHole extends CountdownBlob {
 	@Override
 	public void use(BlobEmitter emitter) {
 		super.use(emitter);
+		//cena nova (andar carregado): redesenha os círculos dos buracos abertos
+		circles.clear();
+		for (Integer c : new ArrayList<>(info.keySet())) if (cur != null && cur[c] > 0) circle(c);
 		emitter.pour(new Emitter.Factory() {
 			@Override
 			public void emit(Emitter e, int index, float x, float y) {
