@@ -126,7 +126,9 @@ public class DesktopLauncher {
 			Game.versionCode = Integer.parseInt(System.getProperty("Implementation-Version"));
 		}
 
-		if (UpdateImpl.supportsUpdates()){
+		//versão de PC do James: o aviso de atualização do original olhava o repo do
+		// QuasiStellar e mandaria baixar o jogo de outra pessoa. Fica desligado no PC.
+		if (false && UpdateImpl.supportsUpdates()){
 			Updates.service = UpdateImpl.getUpdateService();
 		}
 		if (NewsImpl.supportsNews()){
