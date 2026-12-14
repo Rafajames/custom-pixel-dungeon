@@ -109,6 +109,10 @@ public class Staves {
 				+ "(mais dano quanto mais inimigos), e apaga a magia boa deles. O buraco fica aberto "
 				+ "2 turnos, puxando quem chegar perto."; }
 
+		//mais forte que os outros cajados novos (pedido do James)
+		@Override public int min(int lvl) { return 4 + lvl; }
+		@Override public int max(int lvl) { return 12 + 4 * lvl; }
+
 		/** tiro de sombra (o mesmo da varinha de corrupção) */
 		@Override
 		public void fx(Ballistica bolt, com.watabou.utils.Callback callback) {

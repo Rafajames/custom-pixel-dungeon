@@ -453,7 +453,7 @@ public class StaffSpecial {
 				VoidHole.erase(ch, 4f + cost);
 			}
 			VoidHole.pull(targets, center, cost);
-			int implode = Math.max(1, Math.round(roll(wand, wand.buffedLvl()) * 0.5f * strong));
+			int implode = Math.max(1, Math.round(roll(wand, wand.buffedLvl()) * 0.75f * strong));
 			if (!Dungeon.level.solid[center]) VoidHole.open(center, 2, r, implode);
 
 		} else if (wand instanceof WandOfCorrosion) {
