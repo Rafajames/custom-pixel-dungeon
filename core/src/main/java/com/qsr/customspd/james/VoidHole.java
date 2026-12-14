@@ -304,7 +304,8 @@ public class VoidHole extends CountdownBlob {
 				int[] in = info.get(c);
 				float r = (in == null ? 1 : Math.min(3, in[0])) * DungeonTilemap.SIZE;
 				PointF ctr = DungeonTilemap.tileCenterToWorld(c);
-				((Swirl) e.recycle(Swirl.class)).reset(ctr.x, ctr.y, r);
+				if (index % 3 == 0) ((Gust) e.recycle(Gust.class)).reset(ctr.x, ctr.y, r * 1.4f);
+				else ((Swirl) e.recycle(Swirl.class)).reset(ctr.x, ctr.y, r);
 			}
 		}, 0.012f);
 	}
@@ -344,7 +345,8 @@ public class VoidHole extends CountdownBlob {
 		CellEmitter.center(cell).burst(new Emitter.Factory() {
 			@Override
 			public void emit(Emitter e, int index, float x, float y) {
-				((Swirl) e.recycle(Swirl.class)).reset(c.x, c.y, radius * DungeonTilemap.SIZE);
+				if (index % 2 == 0) ((Gust) e.recycle(Gust.class)).reset(c.x, c.y, radius * DungeonTilemap.SIZE * 1.3f);
+				else ((Swirl) e.recycle(Swirl.class)).reset(c.x, c.y, radius * DungeonTilemap.SIZE);
 			}
 		}, amount);
 	}
@@ -383,6 +385,49 @@ public class VoidHole extends CountdownBlob {
 			float k = start > 0 ? dist / start : 0;
 			color(com.watabou.utils.ColorMath.interpolate(0x1A0026, 0xB060E0, Math.min(1f, k * 1.2f)));
 			am = Math.min(1f, (1 - p) * 4f) * Math.min(1f, p * 3f);
+		}
+	}
+
+	/** risco de vento claro girando para dentro do buraco (o vazio sugando o ar) */
+	public static class Gust extends com.watabou.noosa.particles.PixelParticle {
+		private float cx, cy, ang, dist, start, spin, fall, px, py;
+
+		public void reset(float cx, float cy, float r) {
+			revive();
+			this.cx = cx;
+			this.cy = cy;
+			ang = Random.Float(PointF.PI2);
+			start = dist = Random.Float(0.6f, 1f) * r;
+			left = lifespan = Random.Float(0.5f, 0.75f);
+			fall = dist / lifespan;
+			spin = Random.Float(4f, 6f);
+			color(Random.Int(2) == 0 ? 0xE6DDF5 : 0xB9A6DD);
+			place();
+			px = x;
+			py = y;
+			size(1, 1);
+			am = 0;
+		}
+
+		private void place() {
+			x = cx + (float) Math.cos(ang) * dist;
+			y = cy + (float) Math.sin(ang) * dist * 0.8f;
+		}
+
+		@Override
+		public void update() {
+			float dt = com.watabou.noosa.Game.elapsed;
+			px = x;
+			py = y;
+			ang += spin * dt;
+			dist = Math.max(0, dist - fall * dt);
+			speed.set(0, 0);
+			place();
+			super.update();
+			float p = left / lifespan, k = start > 0 ? dist / start : 0;
+			if (x != px || y != py) angle = (float) Math.toDegrees(Math.atan2(y - py, x - px));
+			size(2f + 6f * k, 1);
+			am = 0.75f * Math.min(1f, (1 - p) * 4f) * Math.min(1f, p * 3f);
 		}
 	}
 }
