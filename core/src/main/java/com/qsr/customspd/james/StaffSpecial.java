@@ -675,6 +675,38 @@ public class StaffSpecial {
 	/** tempo de carga antes do disparo */
 	//carga longa: o especial demora para sair, e o poder gira na ponta da varinha enquanto carrega (pedido do James)
 	private static final float CHARGE = 1.6f, RELEASE = 0.35f, BACK = 0.15f;
+	/** cores da base do anel: a energia começa colorida e chega na varinha com a cor do poder */
+	private static final int[] RAINBOW = {0x55FFEE, 0x66FF88, 0xCC66FF, 0x5588FF, 0xFF77DD, 0xFFEE66};
+
+	/** faísca que sobe do anel até a ponta da varinha, mudando da cor da base para a cor do poder */
+	public static class Channel extends com.watabou.noosa.particles.PixelParticle {
+		private float x0, y0, x1, y1, phase;
+		private int c0, c1;
+
+		public void reset(float x0, float y0, float x1, float y1, int c0, int c1, float life) {
+			revive();
+			this.x0 = x0; this.y0 = y0; this.x1 = x1; this.y1 = y1;
+			this.c0 = c0; this.c1 = c1;
+			phase = Random.Float(6.283f);
+			left = lifespan = life;
+			x = x0; y = y0;
+			color(c0);
+			size(1.5f);
+		}
+
+		@Override
+		public void update() {
+			super.update();
+			float p = 1f - left / lifespan;
+			float e = p * p * (3 - 2 * p);
+			x = x0 + (x1 - x0) * e + 3f * (1 - p) * (float) Math.sin(phase + p * 9f);
+			y = y0 + (y1 - y0) * e;
+			color(com.watabou.utils.ColorMath.interpolate(c0, c1, Math.min(1f, p * 1.3f)));
+			size(1.5f - 0.5f * p);
+			am = p < 0.15f ? p / 0.15f : 1f;
+		}
+	}
+
 	/** tamanho da varinha na mão (o ícone tem 16 px; o herói, 12x15) */
 	private static final float WAND_SCALE = 0.5f;
 
@@ -767,17 +799,19 @@ public class StaffSpecial {
 					float q = Random.Float(6.283f), r = 10 - 6 * k;
 					Fx.dot(tx + r * (float) Math.cos(q), ty + r * (float) Math.sin(q),
 							-r * 6 * (float) Math.cos(q), -r * 6 * (float) Math.sin(q), color, 1.2f, 0.16f);
-					//faíscas subindo em espiral em volta do corpo, cada vez mais
-					if (Random.Float() < 0.3f + k) {
-						float o = t * 10 + Random.Float(6.283f);
-						int c = Random.Int(3) == 0 ? 0xFFFFFF : color;
-						Fx.dot(fx + 8 * (float) Math.cos(o), fy - 1 + 3 * (float) Math.sin(o),
-								0, -20 - 40 * k, c, 1f + Random.Float(1f), 0.35f);
+					//energia colorida sobe do anel até a ponta, tomando a cor do poder no caminho (pedido do James)
+					if (Random.Float() < 0.4f + k) {
+						float o = Random.Float(6.283f);
+						Channel ch = new Channel();
+						ch.reset(fx + 10 * (float) Math.cos(o), fy + 4 * (float) Math.sin(o), tx, ty,
+								RAINBOW[Random.Int(RAINBOW.length)], color, Random.Float(0.35f, 0.55f));
+						GameScene.effect(ch);
 					}
-					//círculo cintilante no chão em volta dele
+					//anel colorido cintilante no chão (as cores giram)
 					for (int i = 0; i < 20; i++) {
 						float o = i * 6.283f / 20;
-						Fx.floorDot(fx + 10 * (float) Math.cos(o), fy + 4 * (float) Math.sin(o), color,
+						int c = RAINBOW[(i / 2 + (int) (t * 10)) % RAINBOW.length];
+						Fx.floorDot(fx + 10 * (float) Math.cos(o), fy + 4 * (float) Math.sin(o), c,
 								Random.Int(4) == 0 ? 2f : 1f, 0.07f);
 					}
 					for (int i = 0; i < 4; i++) {
