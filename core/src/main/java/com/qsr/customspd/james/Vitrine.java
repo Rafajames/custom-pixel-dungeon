@@ -40,7 +40,9 @@ public class Vitrine {
 	private static final boolean VOID = ON && System.getenv("JAMES_VITRINE").trim().equals("vazio");
 	/** JAMES_VITRINE=escolha grava a janelinha de escolha do disparo (tiro normal / especial) */
 	private static final boolean CHOICE = ON && System.getenv("JAMES_VITRINE").trim().equals("escolha");
-	private static final String[] SCENES = CHOICE ? new String[]{"escolha"} : VOID ? new String[]{"vazio_porta", "vazio_bau", "vazio", "vazio_especial"}
+	/** JAMES_VITRINE=carga: só o especial de uma varinha, com a carga longa */
+	private static final boolean CARGA = ON && System.getenv("JAMES_VITRINE").trim().equals("carga");
+	private static final String[] SCENES = CARGA ? new String[]{"carga"} : CHOICE ? new String[]{"escolha"} : VOID ? new String[]{"vazio_porta", "vazio_bau", "vazio", "vazio_especial"}
 			: new String[]{"rajada", "especial_neblina"}; //rajada: a varinha solta; especial_*: as opções do especial do cajado
 	private static final int W = 9, H = 5, ZOOM = 3, EXTRA = 2, TRIGGER = 20, SEED = 8, LENGTH = TRIGGER + 120;
 
@@ -101,7 +103,7 @@ public class Vitrine {
 		if (rest && hero.ready) hero.rest(false);
 
 		camera();
-		if (frame >= 4) capture(dir, String.format((CHOICE ? "escolha" : VOID ? "vazio" : "vento") + "_%d_%s_%03d", scene, SCENES[scene], frame - 4));
+		if (frame >= 4) capture(dir, String.format((CARGA ? "carga" : CHOICE ? "escolha" : VOID ? "vazio" : "vento") + "_%d_%s_%03d", scene, SCENES[scene], frame - 4));
 		frame++;
 		if (frame > LENGTH + (VOID ? 40 : 0)) {
 			AutoTest.log("OK vitrine cena " + SCENES[scene]);
@@ -183,6 +185,9 @@ public class Vitrine {
 				rat(cell(left + 8, row + 2));
 				rat(cell(left + 4, row - 2));
 				break;
+			case "carga":
+				rat(cell(left + 5, row));
+				break;
 			case "escolha":
 				rat(cell(left + 5, row));
 				break;
@@ -260,6 +265,12 @@ public class Vitrine {
 	}
 
 	private static void trigger(int s, Hero hero, int row, int left) {
+		if (CARGA) {
+			Wand c = staff.heldWand();
+			c.curCharges = c.maxCharges;
+			Wand.zapFor(hero, c, cell(left + 5, row));
+			return;
+		}
 		if (CHOICE) {
 			Wand c = staff.heldWand();
 			c.curCharges = c.maxCharges;

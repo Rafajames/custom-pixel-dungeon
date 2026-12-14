@@ -673,7 +673,8 @@ public class StaffSpecial {
 	}
 
 	/** tempo de carga antes do disparo */
-	private static final float CHARGE = 0.6f, RELEASE = 0.35f, BACK = 0.15f;
+	//carga longa: o especial demora para sair, e o poder gira na ponta da varinha enquanto carrega (pedido do James)
+	private static final float CHARGE = 1.6f, RELEASE = 0.35f, BACK = 0.15f;
 
 	private static int color(Wand w) {
 		if (w instanceof WandOfFireblast || w instanceof Staves.Meteor) return 0xFF8822;
@@ -719,7 +720,8 @@ public class StaffSpecial {
 				float t = p * total;
 				boolean charging = t < CHARGE, out = !charging && t < CHARGE + RELEASE;
 				//ângulo como na prévia aprovada: 75 graus, sobe até 105, aponta em 25 e volta
-				float ang = charging ? 75 + 30 * (t / CHARGE)
+				//carregando: varinha quase na horizontal, apontada para o alvo, com um tremor leve da mão
+				float ang = charging ? 25 + 3 * (float) Math.sin(t * 9)
 						: out ? 25 : 25 + 50 * ((t - CHARGE - RELEASE) / BACK);
 				float back = out ? -3 * dir : 0;
 				if (hero.pos == start) {
@@ -740,6 +742,12 @@ public class StaffSpecial {
 					float tx = hx + dir * 14 * (float) Math.cos(a), ty = hy - 14 * (float) Math.sin(a);
 					Fx.dot(tx, ty, 0, 0, color, 2 + 5 * k, 0.07f);
 					Fx.dot(tx, ty, 0, 0, 0xFFFFFF, 1 + 2 * k, 0.07f);
+					//o poder gira na ponta: anel de brilho que gira mais rápido e fecha conforme carrega
+					float spin = t * 16, rr = 2 + 7 * k * (1f - 0.5f * k);
+					for (int i = 0; i < 3; i++) {
+						float o = spin + i * 2.094f;
+						Fx.dot(tx + rr * (float) Math.cos(o), ty + rr * (float) Math.sin(o), 0, 0, color, 1.5f + 2 * k, 0.06f);
+					}
 					//faíscas sugadas para a ponta
 					float q = Random.Float(6.283f), r = 12 - 8 * k;
 					Fx.dot(tx + r * (float) Math.cos(q), ty + r * (float) Math.sin(q),
