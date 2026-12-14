@@ -180,7 +180,8 @@ public class VoidHole extends CountdownBlob {
 		for (int n : new int[]{0, -1, 1, -l.width(), l.width()}) {
 			int c = cell + n;
 			if (c < 0 || c >= l.length() || l.map[c] != com.qsr.customspd.levels.Terrain.LOCKED_DOOR) continue;
-			com.qsr.customspd.levels.Level.set(c, com.qsr.customspd.levels.Terrain.DOOR);
+			//o vazio engole a porta: fica só a passagem
+			com.qsr.customspd.levels.Level.set(c, com.qsr.customspd.levels.Terrain.EMPTY);
 			GameScene.updateMap(c);
 			CellEmitter.center(c).burst(ShadowParticle.CURSE, 16);
 			broke = true;
@@ -191,7 +192,8 @@ public class VoidHole extends CountdownBlob {
 		}
 		com.qsr.customspd.items.Heap heap = l.heaps.get(cell);
 		if (heap != null && heap.type == com.qsr.customspd.items.Heap.Type.LOCKED_CHEST) {
-			heap.type = com.qsr.customspd.items.Heap.Type.CHEST;
+			//o vazio engole o baú: ficam só os itens no chão
+			heap.type = com.qsr.customspd.items.Heap.Type.HEAP;
 			if (heap.sprite != null) heap.sprite.view(heap).place(cell);
 			broke = true;
 		}
@@ -199,7 +201,7 @@ public class VoidHole extends CountdownBlob {
 			CellEmitter.center(cell).burst(ShadowParticle.CURSE, 16);
 			suck(cell, 1f, 20);
 			Sample.INSTANCE.play(Assets.Sounds.UNLOCK);
-			com.qsr.customspd.utils.GLog.i("O vazio arranca o cadeado.");
+			com.qsr.customspd.utils.GLog.i("O vazio engole o cadeado.");
 		}
 		return door;
 	}

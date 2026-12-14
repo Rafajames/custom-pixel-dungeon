@@ -106,7 +106,7 @@ public class Staves {
 		{ image = GeneralAsset.JAMES_STAFF_VOID; }
 		String label() { return "Varinha do Vazio"; }
 		String text()  { return "Abre um vazio no alvo: puxa os inimigos de perto, que se chocam no centro "
-				+ "(mais dano quanto mais inimigos), e apaga a magia boa deles. Arranca o cadeado de portas trancadas e baús. O buraco fica aberto "
+				+ "(mais dano quanto mais inimigos), e apaga a magia boa deles. Engole portas trancadas e baús com cadeado, deixando só a passagem e os itens. O buraco fica aberto "
 				+ "2 turnos, puxando quem chegar perto."; }
 
 		//mais forte que os outros cajados novos (pedido do James)
