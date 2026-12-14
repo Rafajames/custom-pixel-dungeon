@@ -1,0 +1,272 @@
+package com.qsr.customspd.james;
+
+import com.qsr.customspd.Assets;
+import com.qsr.customspd.Dungeon;
+import com.qsr.customspd.actors.Actor;
+import com.qsr.customspd.assets.Asset;
+import com.qsr.customspd.actors.Char;
+import com.qsr.customspd.actors.blobs.Blob;
+import com.qsr.customspd.actors.buffs.Adrenaline;
+import com.qsr.customspd.actors.buffs.ArcaneArmor;
+import com.qsr.customspd.actors.buffs.Barrier;
+import com.qsr.customspd.actors.buffs.Bless;
+import com.qsr.customspd.actors.buffs.Buff;
+import com.qsr.customspd.actors.buffs.FlavourBuff;
+import com.qsr.customspd.actors.buffs.Haste;
+import com.qsr.customspd.actors.buffs.Invisibility;
+import com.qsr.customspd.actors.buffs.Levitation;
+import com.qsr.customspd.effects.BlobEmitter;
+import com.qsr.customspd.effects.CellEmitter;
+import com.qsr.customspd.effects.Pushing;
+import com.qsr.customspd.effects.particles.ShadowParticle;
+import com.qsr.customspd.scenes.GameScene;
+import com.qsr.customspd.tiles.DungeonTilemap;
+import com.qsr.customspd.ui.BuffIndicator;
+import com.watabou.noosa.Camera;
+import com.watabou.noosa.audio.Sample;
+import com.watabou.noosa.particles.Emitter;
+import com.watabou.utils.Bundle;
+import com.watabou.utils.PointF;
+import com.watabou.utils.Random;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.HashMap;
+
+import kotlin.Pair;
+
+/**
+ * Varinha do Vazio: o buraco que fica aberto no chão alguns turnos, puxando os inimigos de perto
+ * uma casa por turno. O do especial implode no último turno. Cada casa guarda os turnos que faltam;
+ * raio, dano e implosão de cada buraco ficam em {@link #info}.
+ */
+public class VoidHole extends CountdownBlob {
+
+	/** casa do centro -> {raio, dano da implosão (0 = não implode)} */
+	private final HashMap<Integer, int[]> info = new HashMap<>();
+
+	/** abre (ou renova) um buraco */
+	public static void open(int cell, int turns, int radius, int implode) {
+		VoidHole h = (VoidHole) Dungeon.level.blobs.get(VoidHole.class);
+		if (h != null && h.volume > 0 && h.cur[cell] > 0) h.clear(cell);
+		h = Blob.seed(cell, turns, VoidHole.class);
+		h.info.put(cell, new int[]{radius, implode});
+		GameScene.add(h);
+	}
+
+	@Override
+	protected int step(int cell, int value) {
+		int[] in = info.get(cell);
+		int radius = in == null ? 1 : in[0];
+		ArrayList<Char> near = Hit.enemiesNear(cell, radius);
+		pull(near, cell, 1);
+		int left = value - 1;
+		if (left <= 0) {
+			if (in != null && in[1] > 0) implode(cell, radius, in[1]);
+			info.remove(cell);
+		}
+		return left;
+	}
+
+	/** no fim do especial: o buraco fecha de uma vez e fere quem está perto, mais forte quanto mais gente */
+	private void implode(int cell, int radius, int dmg) {
+		ArrayList<Char> near = Hit.enemiesNear(cell, Math.max(1, radius / 2));
+		if (Dungeon.level.heroFOV[cell]) {
+			CellEmitter.center(cell).burst(ShadowParticle.CURSE, 20);
+			suck(cell, radius, 40);
+			Sample.INSTANCE.play(Assets.Sounds.BLAST);
+			Camera.main.shake(2f, 0.3f);
+		}
+		int bonus = Math.min(4, Math.max(0, near.size() - 1));
+		for (Char ch : near) {
+			ch.damage(Math.round(dmg * (1f + 0.25f * bonus)), this);
+			if (ch.sprite != null && ch.isAlive()) ch.sprite.flash();
+		}
+	}
+
+	// ---------- usados pela varinha ----------
+
+	/** puxa para o centro, os de perto primeiro; devolve quem se mexeu */
+	public static ArrayList<Char> pull(ArrayList<Char> chars, final int center, int steps) {
+		Collections.sort(chars, new Comparator<Char>() {
+			@Override
+			public int compare(Char a, Char b) {
+				return Float.compare(Dungeon.level.trueDistance(a.pos, center), Dungeon.level.trueDistance(b.pos, center));
+			}
+		});
+		ArrayList<Char> moved = new ArrayList<>();
+		int w = Dungeon.level.width();
+		for (Char ch : chars) {
+			if (!ch.isAlive() || ch.rooted || Char.hasProp(ch, Char.Property.IMMOVABLE)) continue;
+			int n = Char.hasProp(ch, Char.Property.BOSS) ? steps / 2 : steps;
+			int to = ch.pos;
+			for (int i = 0; i < n && Dungeon.level.distance(to, center) > 1; i++) {
+				int dx = Integer.signum(center % w - to % w), dy = Integer.signum(center / w - to / w);
+				int next = best(ch, to, dx, dy);
+				if (next == to) break;
+				to = next;
+			}
+			if (to == ch.pos) continue;
+			int old = ch.pos;
+			ch.pos = to;
+			Actor.addDelayed(new Pushing(ch, old, to), -1);
+			Dungeon.level.occupyCell(ch);
+			moved.add(ch);
+		}
+		return moved;
+	}
+
+	/** passo em direção ao centro; se a diagonal está ocupada, tenta só na horizontal ou na vertical */
+	private static int best(Char ch, int from, int dx, int dy) {
+		int w = Dungeon.level.width();
+		int[] tries = {dx + w * dy, dx, w * dy};
+		for (int s : tries) {
+			if (s == 0) continue;
+			int next = from + s;
+			if (free(ch, next)) return next;
+		}
+		return from;
+	}
+
+	private static boolean free(Char ch, int c) {
+		return c >= 0 && c < Dungeon.level.length() && Dungeon.level.passable[c]
+				&& Actor.findChar(c) == null
+				&& !(Char.hasProp(ch, Char.Property.LARGE) && !Dungeon.level.openSpace[c]);
+	}
+
+	/** apaga a magia boa do inimigo e o marca para não ganhar outra por alguns turnos */
+	public static void erase(Char ch, float turns) {
+		if (!ch.isAlive()) return;
+		boolean any = strip(ch);
+		Buff.prolong(ch, Mark.class, turns);
+		if (any && ch.sprite != null) {
+			ch.sprite.emitter().burst(ShadowParticle.UP, 8);
+			ch.sprite.showStatus(0x9933BB, "magia apagada");
+		}
+	}
+
+	@SuppressWarnings("unchecked")
+	private static final Class<? extends Buff>[] MAGIC = new Class[]{
+			Invisibility.class, Haste.class, Adrenaline.class, Bless.class,
+			Barrier.class, ArcaneArmor.class, Levitation.class
+	};
+
+	private static boolean strip(Char ch) {
+		boolean any = false;
+		for (Class<? extends Buff> k : MAGIC) {
+			for (Buff b : ch.buffs(k)) {
+				b.detach();
+				any = true;
+			}
+		}
+		if (any && ch.invisible > 0 && ch.buff(Invisibility.class) == null) ch.invisible = 0;
+		return any;
+	}
+
+	/** marca do vazio: enquanto dura, o inimigo não segura escudo, pressa, invisibilidade e afins */
+	public static class Mark extends FlavourBuff {
+		{ type = buffType.NEGATIVE; announced = true; }
+
+		@Override
+		public boolean act() {
+			strip(target);
+			return super.act();
+		}
+
+		@Override public Pair<Asset, Asset> icon() { return BuffIndicator.CORRUPT; }
+		@Override public String name() { return "Marca do vazio"; }
+		@Override public String desc() { return "O vazio apagou a magia desta criatura: ela não consegue manter escudo, pressa, bênção nem invisibilidade."; }
+	}
+
+	// ---------- visual (fumaça de sombra do Shattered, girando para dentro) ----------
+
+	@Override
+	public void use(BlobEmitter emitter) {
+		super.use(emitter);
+		emitter.pour(new Emitter.Factory() {
+			@Override
+			public void emit(Emitter e, int index, float x, float y) {
+				int w = Dungeon.level.width();
+				int c = (int) (x / DungeonTilemap.SIZE) + (int) (y / DungeonTilemap.SIZE) * w;
+				int[] in = info.get(c);
+				float r = (in == null ? 1 : Math.min(3, in[0])) * DungeonTilemap.SIZE;
+				PointF ctr = DungeonTilemap.tileCenterToWorld(c);
+				((Swirl) e.recycle(Swirl.class)).reset(ctr.x, ctr.y, r);
+			}
+		}, 0.03f);
+	}
+
+	@Override
+	public String tileDesc() {
+		return "Um buraco no vazio puxa tudo o que está por perto.";
+	}
+
+	@Override
+	public void storeInBundle(Bundle bundle) {
+		super.storeInBundle(bundle);
+		int[] cells = new int[info.size()], data = new int[info.size() * 2];
+		int i = 0;
+		for (Integer c : info.keySet()) {
+			cells[i] = c;
+			data[2 * i] = info.get(c)[0];
+			data[2 * i + 1] = info.get(c)[1];
+			i++;
+		}
+		bundle.put("hole_cells", cells);
+		bundle.put("hole_data", data);
+	}
+
+	@Override
+	public void restoreFromBundle(Bundle bundle) {
+		super.restoreFromBundle(bundle);
+		info.clear();
+		if (!bundle.contains("hole_cells")) return;
+		int[] cells = bundle.getIntArray("hole_cells"), data = bundle.getIntArray("hole_data");
+		for (int i = 0; i < cells.length; i++) info.put(cells[i], new int[]{data[2 * i], data[2 * i + 1]});
+	}
+
+	/** puxão de uma vez só (o acerto da varinha): fumaça que vem de toda a área para o centro */
+	public static void suck(int cell, final float radius, int amount) {
+		final PointF c = DungeonTilemap.tileCenterToWorld(cell);
+		CellEmitter.center(cell).burst(new Emitter.Factory() {
+			@Override
+			public void emit(Emitter e, int index, float x, float y) {
+				((Swirl) e.recycle(Swirl.class)).reset(c.x, c.y, radius * DungeonTilemap.SIZE);
+			}
+		}, amount);
+	}
+
+	/** partícula de sombra do Shattered (preta para roxa) que gira e cai no centro */
+	public static class Swirl extends ShadowParticle {
+		private float cx, cy, ang, dist, spin, fall;
+
+		public void reset(float cx, float cy, float r) {
+			revive();
+			this.cx = cx;
+			this.cy = cy;
+			ang = Random.Float(PointF.PI2);
+			dist = Random.Float(0.4f, 1f) * r;
+			left = lifespan = Random.Float(0.5f, 0.8f);
+			fall = dist / lifespan;
+			spin = Random.Float(3f, 5f);
+			size = Random.Float(5, 8);
+			place();
+		}
+
+		private void place() {
+			x = cx + (float) Math.cos(ang) * dist;
+			y = cy + (float) Math.sin(ang) * dist;
+		}
+
+		@Override
+		public void update() {
+			float dt = com.watabou.noosa.Game.elapsed;
+			ang += spin * dt;
+			dist = Math.max(0, dist - fall * dt);
+			speed.set(0, 0);
+			place();
+			super.update();
+		}
+	}
+}

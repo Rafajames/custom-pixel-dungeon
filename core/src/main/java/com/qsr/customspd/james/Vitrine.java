@@ -36,7 +36,10 @@ public class Vitrine {
 
 	public static final boolean ON = System.getenv("JAMES_VITRINE") != null && !System.getenv("JAMES_VITRINE").isEmpty();
 
-	private static final String[] SCENES = {"rajada", "especial_neblina"}; //rajada: a varinha solta; especial_*: as opções do especial do cajado
+	/** JAMES_VITRINE=vazio grava a Varinha do Vazio; qualquer outro valor, a do vento */
+	private static final boolean VOID = ON && System.getenv("JAMES_VITRINE").trim().equals("vazio");
+	private static final String[] SCENES = VOID ? new String[]{"vazio", "vazio_especial"}
+			: new String[]{"rajada", "especial_neblina"}; //rajada: a varinha solta; especial_*: as opções do especial do cajado
 	private static final int W = 9, H = 5, ZOOM = 3, EXTRA = 2, TRIGGER = 20, SEED = 8, LENGTH = TRIGGER + 120;
 
 	private static int scene = -1, frame = 0, x0 = -1, y0, wait = 0;
@@ -53,12 +56,12 @@ public class Vitrine {
 				AutoTest.finish();
 				return;
 			}
-			loose = new WindWand();
+			loose = VOID ? new Staves.Void() : new WindWand();
 			loose.level(3);
 			loose.identify();
 			loose.collect();
-			staff = new MagesStaff(new WindWand());
-			staff.level(6);
+			staff = new MagesStaff(VOID ? new Staves.Void() : new WindWand());
+			staff.level(VOID ? 8 : 6);
 			staff.updateWand(false);
 			staff.identify();
 			staff.collect();
@@ -91,10 +94,10 @@ public class Vitrine {
 			trigger(scene, hero, row, left);
 		}
 		//alguns turnos parados depois, para o gás e o fogo andarem
-		if ((frame == TRIGGER + 30 || frame == TRIGGER + 45) && hero.ready) hero.rest(false);
+		if ((frame == TRIGGER + 30 || frame == TRIGGER + 45 || (VOID && frame == TRIGGER + 70)) && hero.ready) hero.rest(false);
 
 		camera();
-		if (frame >= 4) capture(dir, String.format("vento_%d_%s_%03d", scene, SCENES[scene], frame - 4));
+		if (frame >= 4) capture(dir, String.format((VOID ? "vazio" : "vento") + "_%d_%s_%03d", scene, SCENES[scene], frame - 4));
 		frame++;
 		if (frame > LENGTH) {
 			AutoTest.log("OK vitrine cena " + SCENES[scene]);
@@ -168,6 +171,21 @@ public class Vitrine {
 			case "gas":
 				rat(cell(left + 6, row));
 				break;
+			case "vazio":
+				//um dos ratos tem escudo, para ver a magia sendo apagada
+				rat(cell(left + 6, row));
+				com.qsr.customspd.actors.buffs.Buff.affect(rat(cell(left + 8, row - 1)),
+						com.qsr.customspd.actors.buffs.Barrier.class).setShield(30);
+				rat(cell(left + 8, row + 2));
+				rat(cell(left + 4, row - 2));
+				break;
+			case "vazio_especial":
+				rat(cell(left + 5, row));
+				rat(cell(left + 3, row - 2));
+				rat(cell(left + 7, row + 2));
+				rat(cell(left + 8, row - 1));
+				rat(cell(left + 3, row + 1));
+				break;
 			case "fogo":
 				for (int dx = 2; dx <= 8; dx++) for (int dy = -1; dy <= 1; dy++) grass(cell(left + dx, row + dy));
 				rat(cell(left + 7, row));
@@ -211,20 +229,21 @@ public class Vitrine {
 		GameScene.updateMap(c);
 	}
 
-	private static void rat(int c) {
+	private static Rat rat(int c) {
 		Rat r = new Rat();
 		r.HP = r.HT = 300;
 		r.pos = c;
 		r.state = r.PASSIVE;
 		GameScene.add(r);
 		Dungeon.level.occupyCell(r);
+		return r;
 	}
 
 	private static void trigger(int s, Hero hero, int row, int left) {
-		boolean special = SCENES[s].startsWith("tornado") || SCENES[s].startsWith("especial");
+		boolean special = SCENES[s].startsWith("tornado") || SCENES[s].contains("especial");
 		Wand w = special ? staff.heldWand() : loose;
 		w.curCharges = w.maxCharges;
-		int target = special ? cell(left + 5, row) : cell(left + (SCENES[s].equals("rajada") ? 6 : SCENES[s].equals("gas") ? 6 : 7), row);
+		int target = special ? cell(left + 5, row) : cell(left + (SCENES[s].equals("rajada") || SCENES[s].equals("vazio") ? 6 : SCENES[s].equals("gas") ? 6 : 7), row);
 		Wand.zapFor(hero, w, target);
 	}
 

@@ -443,10 +443,18 @@ public class StaffSpecial {
 			}
 
 		} else if (wand instanceof Staves.Void) {
-			Fx.vortex(center, 0x8833CC, radius(lvl));
-			Sample.INSTANCE.play(Assets.Sounds.BLAST);
-			for (Char ch : targets) damage(wand, ch, ch == primary, strong, cost);
-			pull(targets, center, cost);
+			//buraco grande: puxa a área toda, apaga a magia e fica 2 turnos; no fim implode
+			int r = radius(lvl);
+			VoidHole.suck(center, r + 0.5f, 60 + 10 * r);
+			Sample.INSTANCE.play(Assets.Sounds.DEGRADE);
+			Camera.main.shake(1f, 0.3f);
+			for (Char ch : targets) {
+				damage(wand, ch, ch == primary, strong, cost);
+				VoidHole.erase(ch, 4f + cost);
+			}
+			VoidHole.pull(targets, center, cost);
+			int implode = Math.max(1, Math.round(roll(wand, wand.buffedLvl()) * 0.5f * strong));
+			if (!Dungeon.level.solid[center]) VoidHole.open(center, 2, r, implode);
 
 		} else if (wand instanceof WandOfCorrosion) {
 			Sample.INSTANCE.play(Assets.Sounds.GAS);

@@ -105,27 +105,37 @@ public class Staves {
 	public static class Void extends Base {
 		{ image = GeneralAsset.JAMES_STAFF_VOID; }
 		String label() { return "Varinha do Vazio"; }
-		String text()  { return "Abre um vazio que puxa os inimigos próximos para o alvo e os fere."; }
+		String text()  { return "Abre um vazio no alvo: puxa os inimigos de perto, que se chocam no centro "
+				+ "(mais dano quanto mais inimigos), e apaga a magia boa deles. O buraco fica aberto "
+				+ "2 turnos, puxando quem chegar perto."; }
+
+		/** tiro de sombra (o mesmo da varinha de corrupção) */
+		@Override
+		public void fx(Ballistica bolt, com.watabou.utils.Callback callback) {
+			com.qsr.customspd.effects.MagicMissile.boltFromChar(curUser.sprite.parent,
+					com.qsr.customspd.effects.MagicMissile.SHADOW, curUser.sprite, bolt.collisionPos, callback);
+			Sample.INSTANCE.play(Assets.Sounds.ZAP);
+		}
 
 		@Override
 		public void onZap(Ballistica bolt) {
 			int center = bolt.collisionPos;
-			Fx.vortex(center, 0x8833CC, 1.5f);
-			for (Char ch : Hit.enemiesNear(center, 2)) {
+			VoidHole.suck(center, 2.5f, 45);
+			Sample.INSTANCE.play(Assets.Sounds.DEGRADE);
+			java.util.ArrayList<Char> near = Hit.enemiesNear(center, 2);
+			java.util.ArrayList<Char> moved = VoidHole.pull(new java.util.ArrayList<>(near), center, 2);
+			//implosão: quem foi puxado bate nos outros; cada inimigo a mais soma 25% (até +100%)
+			int bonus = Math.min(4, Math.max(0, near.size() - 1));
+			if (bonus > 0 && !moved.isEmpty()) Camera.main.shake(1f, 0.2f);
+			for (Char ch : near) {
 				wandProc(ch, chargesPerCast());
-				if (!Char.hasProp(ch, Char.Property.IMMOVABLE) && Dungeon.level.distance(ch.pos, center) > 1) {
-					Ballistica path = new Ballistica(ch.pos, center, Ballistica.PROJECTILE);
-					if (path.dist > 0) {
-						int to = path.path.get(1);
-						if (Dungeon.level.passable[to] && Actor.findChar(to) == null) {
-							ch.move(to);
-							ch.sprite.place(to);
-						}
-					}
-				}
-				hit(ch);
+				int dmg = damageRoll();
+				if (moved.contains(ch) || ch.pos == center) dmg = Math.round(dmg * (1f + 0.25f * bonus));
+				ch.damage(dmg, this);
+				VoidHole.erase(ch, 3f);
 			}
 			Dungeon.level.pressCell(center);
+			if (!Dungeon.level.solid[center]) VoidHole.open(center, 2, 2, 0);
 		}
 
 		void hit(Char ch) { ch.damage(damageRoll(), this); }
