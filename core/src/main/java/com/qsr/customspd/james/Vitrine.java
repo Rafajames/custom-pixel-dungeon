@@ -41,7 +41,9 @@ public class Vitrine {
 	/** JAMES_VITRINE=escolha grava a janelinha de escolha do disparo (tiro normal / especial) */
 	private static final boolean CHOICE = ON && System.getenv("JAMES_VITRINE").trim().equals("escolha");
 	/** JAMES_VITRINE=carga: só o especial de uma varinha, com a carga longa */
-	private static final boolean CARGA = ON && System.getenv("JAMES_VITRINE").trim().equals("carga");
+	private static final boolean CARGA = ON && System.getenv("JAMES_VITRINE").trim().startsWith("carga");
+	/** JAMES_VITRINE=carga_fogo: a mesma carga, com a varinha de fogo */
+	private static final boolean FOGO = ON && System.getenv("JAMES_VITRINE").trim().equals("carga_fogo");
 	private static final String[] SCENES = CARGA ? new String[]{"carga"} : CHOICE ? new String[]{"escolha"} : VOID ? new String[]{"vazio_porta", "vazio_bau", "vazio", "vazio_especial"}
 			: new String[]{"rajada", "especial_neblina"}; //rajada: a varinha solta; especial_*: as opções do especial do cajado
 	private static final int W = 9, H = 5, ZOOM = 3, EXTRA = 2, TRIGGER = 20, SEED = 8, LENGTH = TRIGGER + 120;
@@ -64,7 +66,7 @@ public class Vitrine {
 			loose.level(VOID ? 10 : 3);
 			loose.identify();
 			loose.collect();
-			staff = new MagesStaff(VOID ? new Staves.Void() : new WindWand());
+			staff = new MagesStaff(VOID ? new Staves.Void() : FOGO ? new com.qsr.customspd.items.wands.WandOfFireblast() : new WindWand());
 			staff.level(VOID ? 8 : 6);
 			staff.updateWand(false);
 			staff.identify();
