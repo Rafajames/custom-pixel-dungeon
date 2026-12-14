@@ -119,12 +119,13 @@ public class Vitrine {
 		int w = l.width();
 		int best = -1, bestFree = -1;
 		float bestD = Float.MAX_VALUE;
-		for (int y = 3; y + H + 2 < l.height(); y++) {
-			for (int x = 2; x + W + 2 < w; x++) {
+		for (int y = 4; y + H + 3 < l.height(); y++) {
+			for (int x = 3; x + W + 3 < w; x++) {
 				int free = 0;
 				//conta também a borda em volta: prefere salas abertas a corredores
-				for (int dy = -1; dy <= H; dy++) {
-					for (int dx = -1; dx <= W; dx++) {
+				//conta também duas casas de borda em volta: prefere salas bem abertas (nada de parede colada no herói)
+				for (int dy = -2; dy <= H + 1; dy++) {
+					for (int dx = -2; dx <= W + 1; dx++) {
 						int c = x + dx + (y + dy) * w;
 						if (l.passable[c] && !l.solid[c] && !l.pit[c] && l.traps.get(c) == null
 								&& l.map[c] != Terrain.DOOR && l.map[c] != Terrain.OPEN_DOOR) free++;
@@ -138,7 +139,7 @@ public class Vitrine {
 				}
 			}
 		}
-		if (best < 0 || bestFree < (W + 2) * (H + 2) * 0.5f) return false;
+		if (best < 0 || bestFree < (W + 4) * (H + 4) * 0.5f) return false;
 		x0 = best % w;
 		y0 = best / w;
 		AutoTest.log("OK vitrine area " + x0 + "," + y0 + " livres=" + bestFree + "/" + (W * H));
