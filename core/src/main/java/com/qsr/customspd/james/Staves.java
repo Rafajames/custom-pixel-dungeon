@@ -106,7 +106,7 @@ public class Staves {
 		{ image = GeneralAsset.JAMES_STAFF_VOID; }
 		String label() { return "Varinha do Vazio"; }
 		String text()  { return "Abre um vazio no alvo: puxa os inimigos de perto, que se chocam no centro "
-				+ "(mais dano quanto mais inimigos), e apaga a magia boa deles. O buraco fica aberto "
+				+ "(mais dano quanto mais inimigos), e apaga a magia boa deles. Arranca o cadeado de portas trancadas e baús. O buraco fica aberto "
 				+ "2 turnos, puxando quem chegar perto."; }
 
 		//mais forte que os outros cajados novos (pedido do James)
@@ -124,6 +124,7 @@ public class Staves {
 		@Override
 		public void onZap(Ballistica bolt) {
 			int center = bolt.collisionPos;
+			VoidHole.breakLocks(center);
 			VoidHole.suck(center, 2.5f, 45);
 			Sample.INSTANCE.play(Assets.Sounds.DEGRADE);
 			java.util.ArrayList<Char> near = Hit.enemiesNear(center, 2);

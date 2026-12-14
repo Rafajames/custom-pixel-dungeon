@@ -170,6 +170,32 @@ public class VoidHole extends CountdownBlob {
 
 	// ---------- usados pela varinha ----------
 
+	/** o vazio arranca cadeados: porta trancada (de ferro) e baú dourado no alvo. Cristal e saída do chefe não. */
+	public static void breakLocks(int cell) {
+		com.qsr.customspd.levels.Level l = Dungeon.level;
+		if (cell < 0 || cell >= l.length()) return;
+		boolean broke = false;
+		if (l.map[cell] == com.qsr.customspd.levels.Terrain.LOCKED_DOOR) {
+			com.qsr.customspd.levels.Level.set(cell, com.qsr.customspd.levels.Terrain.DOOR);
+			GameScene.updateMap(cell);
+			Dungeon.observe();
+			GameScene.updateFog();
+			broke = true;
+		}
+		com.qsr.customspd.items.Heap heap = l.heaps.get(cell);
+		if (heap != null && heap.type == com.qsr.customspd.items.Heap.Type.LOCKED_CHEST) {
+			heap.type = com.qsr.customspd.items.Heap.Type.CHEST;
+			if (heap.sprite != null) heap.sprite.view(heap).place(cell);
+			broke = true;
+		}
+		if (broke) {
+			CellEmitter.center(cell).burst(ShadowParticle.CURSE, 16);
+			suck(cell, 1f, 20);
+			Sample.INSTANCE.play(Assets.Sounds.UNLOCK);
+			com.qsr.customspd.utils.GLog.i("O vazio arranca o cadeado.");
+		}
+	}
+
 	/** puxa para o centro, os de perto primeiro; devolve quem se mexeu */
 	public static ArrayList<Char> pull(ArrayList<Char> chars, final int center, int steps) {
 		Collections.sort(chars, new Comparator<Char>() {

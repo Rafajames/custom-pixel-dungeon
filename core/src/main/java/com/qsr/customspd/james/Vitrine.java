@@ -38,7 +38,7 @@ public class Vitrine {
 
 	/** JAMES_VITRINE=vazio grava a Varinha do Vazio; qualquer outro valor, a do vento */
 	private static final boolean VOID = ON && System.getenv("JAMES_VITRINE").trim().equals("vazio");
-	private static final String[] SCENES = VOID ? new String[]{"vazio", "vazio_especial"}
+	private static final String[] SCENES = VOID ? new String[]{"vazio_porta", "vazio_bau", "vazio", "vazio_especial"}
 			: new String[]{"rajada", "especial_neblina"}; //rajada: a varinha solta; especial_*: as opções do especial do cajado
 	private static final int W = 9, H = 5, ZOOM = 3, EXTRA = 2, TRIGGER = 20, SEED = 8, LENGTH = TRIGGER + 120;
 
@@ -181,6 +181,19 @@ public class Vitrine {
 				rat(cell(left + 8, row + 2));
 				rat(cell(left + 4, row - 2));
 				break;
+			case "vazio_porta":
+				for (int dy = -2; dy <= 2; dy++) {
+					int c = cell(left + 7, row + dy);
+					Level.set(c, dy == 0 ? Terrain.LOCKED_DOOR : Terrain.WALL);
+					GameScene.updateMap(c);
+				}
+				break;
+			case "vazio_bau": {
+				com.qsr.customspd.items.Heap h = l.drop(new com.qsr.customspd.items.Gold(50), cell(left + 6, row));
+				h.type = com.qsr.customspd.items.Heap.Type.LOCKED_CHEST;
+				if (h.sprite != null) h.sprite.view(h).place(h.pos);
+				break;
+			}
 			case "vazio_especial":
 				rat(cell(left + 5, row));
 				rat(cell(left + 3, row - 2));
@@ -245,8 +258,16 @@ public class Vitrine {
 		boolean special = SCENES[s].startsWith("tornado") || SCENES[s].contains("especial");
 		Wand w = special ? staff.heldWand() : loose;
 		w.curCharges = w.maxCharges;
+		if (SCENES[s].equals("vazio_porta")) target(hero, loose, cell(left + 7, row));
+		else if (SCENES[s].equals("vazio_bau")) target(hero, loose, cell(left + 6, row));
+		if (SCENES[s].equals("vazio_porta") || SCENES[s].equals("vazio_bau")) return;
 		int target = special ? cell(left + 5, row) : cell(left + (SCENES[s].equals("rajada") || SCENES[s].equals("vazio") ? 6 : SCENES[s].equals("gas") ? 6 : 7), row);
 		Wand.zapFor(hero, w, target);
+	}
+
+	private static void target(Hero hero, Wand w, int c) {
+		w.curCharges = w.maxCharges;
+		Wand.zapFor(hero, w, c);
 	}
 
 	private static void hideUi() {
