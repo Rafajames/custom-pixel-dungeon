@@ -675,6 +675,8 @@ public class StaffSpecial {
 	/** tempo de carga antes do disparo */
 	//carga longa: o especial demora para sair, e o poder gira na ponta da varinha enquanto carrega (pedido do James)
 	private static final float CHARGE = 1.6f, RELEASE = 0.35f, BACK = 0.15f;
+	/** tamanho da varinha na mão (o ícone tem 16 px; o herói, 12x15) */
+	private static final float WAND_SCALE = 0.75f;
 
 	private static int color(Wand w) {
 		if (w instanceof WandOfFireblast || w instanceof Staves.Meteor) return 0xFF8822;
@@ -698,18 +700,20 @@ public class StaffSpecial {
 	 * aponta com um recuo e volta. O cajado só aparece na mão aqui.
 	 */
 	private static void showStaff(Wand wand, final Hero hero, int target) {
-		MagesStaff staff = staffOf(wand);
 		final boolean left = target % Dungeon.level.width() < hero.pos % Dungeon.level.width();
 		final float dir = left ? -1 : 1;
 		final int color = color(wand);
 		final CharSprite body = hero.sprite;
 		final int start = hero.pos;
-		final ItemSprite img = new ItemSprite(staff != null ? staff.image() : wand.image());
+		//como no GIF do James: a varinha pequena (não o cajado), segurada na frente do peito enquanto carrega
+		final ItemSprite img = new ItemSprite(wand.image());
 		final Group parent = body.parent;
 		body.turnTo(hero.pos, target);
 		img.flipHorizontal = left;
-		img.origin.set(left ? img.width - 5 : 5, img.height - 5);
+		img.origin.set(img.width / 2f, img.height / 2f);
+		img.scale.set(WAND_SCALE);
 		parent.addToFront(img);
+		if (body instanceof HeroSprite && ((HeroSprite) body).casting()) body.idle();
 
 		final float total = CHARGE + RELEASE + BACK;
 		parent.add(new Tweener(img, total) {
@@ -719,49 +723,72 @@ public class StaffSpecial {
 			protected void updateValues(float p) {
 				float t = p * total;
 				boolean charging = t < CHARGE, out = !charging && t < CHARGE + RELEASE;
-				//ângulo como na prévia aprovada: 75 graus, sobe até 105, aponta em 25 e volta
-				//carregando: varinha quase na horizontal, apontada para o alvo, com um tremor leve da mão
-				float ang = charging ? 25 + 3 * (float) Math.sin(t * 9)
-						: out ? 25 : 25 + 50 * ((t - CHARGE - RELEASE) / BACK);
-				float back = out ? -3 * dir : 0;
+				float back = out ? -2 * dir : 0;
 				if (hero.pos == start) {
 					body.x += back - recoil;
 					recoil = back;
 				}
-				if (body instanceof HeroSprite && p < 1f) ((HeroSprite) body).castPose(!charging);
+				//carregando: parado, varinha na diagonal na frente do peito; soltando: braço à frente, varinha na horizontal
+				if (body instanceof HeroSprite && p < 1f && !charging) ((HeroSprite) body).castPose(true);
 
-				float hx = body.x + body.width() / 2f + 3 * dir;
-				float hy = body.y + body.height() - 5;
-				img.angle = dir * (45 - ang);
-				img.x = hx - img.origin.x;
-				img.y = hy - img.origin.y;
+				float fx = body.x + body.width() / 2f, fy = body.y + body.height() - 1;
+				float cx, cy, tx, ty;
+				//o desenho das varinhas já é diagonal: cabo embaixo, ponta em cima, para a frente
+				float tip = 5f * WAND_SCALE;
+				if (charging) {
+					cx = fx + 2 * dir;
+					cy = body.y + body.height() * 0.62f + 0.5f * (float) Math.sin(t * 6);
+					img.angle = 0;
+					tx = cx + tip * dir;
+					ty = cy - tip;
+				} else {
+					cx = fx + 7 * dir;
+					cy = body.y + body.height() * 0.55f;
+					img.angle = 45 * dir;
+					tx = cx + tip * 1.414f * dir;
+					ty = cy;
+				}
+				img.x = cx - img.origin.x;
+				img.y = cy - img.origin.y;
+				img.alpha(out || charging ? 1f : Math.max(0f, 1f - (t - CHARGE - RELEASE) / BACK));
 
 				if (charging) {
 					float k = t / CHARGE;
-					double a = Math.toRadians(ang);
-					float tx = hx + dir * 14 * (float) Math.cos(a), ty = hy - 14 * (float) Math.sin(a);
-					Fx.dot(tx, ty, 0, 0, color, 2 + 5 * k, 0.07f);
+					//brilho na ponta que cresce
+					Fx.dot(tx, ty, 0, 0, color, 2 + 4 * k, 0.07f);
 					Fx.dot(tx, ty, 0, 0, 0xFFFFFF, 1 + 2 * k, 0.07f);
-					//o poder gira na ponta: anel de brilho que gira mais rápido e fecha conforme carrega
-					float spin = t * 16, rr = 2 + 7 * k * (1f - 0.5f * k);
+					//o poder gira na ponta: anel que gira mais rápido e fecha conforme carrega
+					float spin = t * 16, rr = 2 + 5 * k * (1f - 0.5f * k);
 					for (int i = 0; i < 3; i++) {
 						float o = spin + i * 2.094f;
-						Fx.dot(tx + rr * (float) Math.cos(o), ty + rr * (float) Math.sin(o), 0, 0, color, 1.5f + 2 * k, 0.06f);
+						Fx.dot(tx + rr * (float) Math.cos(o), ty + rr * (float) Math.sin(o), 0, 0, color, 1.2f + 1.5f * k, 0.06f);
 					}
 					//faíscas sugadas para a ponta
-					float q = Random.Float(6.283f), r = 12 - 8 * k;
+					float q = Random.Float(6.283f), r = 10 - 6 * k;
 					Fx.dot(tx + r * (float) Math.cos(q), ty + r * (float) Math.sin(q),
-							-r * 6 * (float) Math.cos(q), -r * 6 * (float) Math.sin(q), color, 1.5f, 0.16f);
-					//círculo no chão em volta dele: a parte de trás fica escondida pelo corpo
-					float fx = body.x + body.width() / 2f, fy = body.y + body.height() - 1;
+							-r * 6 * (float) Math.cos(q), -r * 6 * (float) Math.sin(q), color, 1.2f, 0.16f);
+					//faíscas subindo em espiral em volta do corpo, cada vez mais
+					if (Random.Float() < 0.3f + k) {
+						float o = t * 10 + Random.Float(6.283f);
+						int c = Random.Int(3) == 0 ? 0xFFFFFF : color;
+						Fx.dot(fx + 8 * (float) Math.cos(o), fy - 1 + 3 * (float) Math.sin(o),
+								0, -20 - 40 * k, c, 1f + Random.Float(1f), 0.35f);
+					}
+					//círculo cintilante no chão em volta dele
 					for (int i = 0; i < 20; i++) {
 						float o = i * 6.283f / 20;
-						Fx.floorDot(fx + 10 * (float) Math.cos(o), fy + 4 * (float) Math.sin(o), color, 1f, 0.07f);
+						Fx.floorDot(fx + 10 * (float) Math.cos(o), fy + 4 * (float) Math.sin(o), color,
+								Random.Int(4) == 0 ? 2f : 1f, 0.07f);
 					}
 					for (int i = 0; i < 4; i++) {
 						float o = t * 12 + i * 0.25f;
-						Fx.floorDot(fx + 10 * (float) Math.cos(o), fy + 4 * (float) Math.sin(o), color, 2f, 0.1f);
+						Fx.floorDot(fx + 10 * (float) Math.cos(o), fy + 4 * (float) Math.sin(o), 0xFFFFFF, 2f, 0.1f);
 					}
+				} else if (out && t < CHARGE + 0.12f) {
+					//clarão na ponta quando solta
+					float f = 1f - (t - CHARGE) / 0.12f;
+					Fx.dot(tx, ty, 0, 0, color, 3 + 6 * f, 0.06f);
+					Fx.dot(tx, ty, 0, 0, 0xFFFFFF, 2 + 3 * f, 0.06f);
 				}
 			}
 
@@ -774,4 +801,5 @@ public class StaffSpecial {
 			}
 		});
 	}
+
 }
