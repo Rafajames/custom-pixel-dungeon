@@ -94,12 +94,14 @@ public class Vitrine {
 			trigger(scene, hero, row, left);
 		}
 		//alguns turnos parados depois, para o gás e o fogo andarem
-		if ((frame == TRIGGER + 30 || frame == TRIGGER + 45 || (VOID && frame == TRIGGER + 70)) && hero.ready) hero.rest(false);
+		boolean rest = VOID ? (frame == TRIGGER + 70 || frame == TRIGGER + 110)
+				: (frame == TRIGGER + 30 || frame == TRIGGER + 45);
+		if (rest && hero.ready) hero.rest(false);
 
 		camera();
 		if (frame >= 4) capture(dir, String.format((VOID ? "vazio" : "vento") + "_%d_%s_%03d", scene, SCENES[scene], frame - 4));
 		frame++;
-		if (frame > LENGTH) {
+		if (frame > LENGTH + (VOID ? 40 : 0)) {
 			AutoTest.log("OK vitrine cena " + SCENES[scene]);
 			scene++;
 			frame = 0;

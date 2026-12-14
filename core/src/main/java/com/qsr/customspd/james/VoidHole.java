@@ -194,7 +194,7 @@ public class VoidHole extends CountdownBlob {
 				PointF ctr = DungeonTilemap.tileCenterToWorld(c);
 				((Swirl) e.recycle(Swirl.class)).reset(ctr.x, ctr.y, r);
 			}
-		}, 0.03f);
+		}, 0.012f);
 	}
 
 	@Override
@@ -237,26 +237,26 @@ public class VoidHole extends CountdownBlob {
 		}, amount);
 	}
 
-	/** partícula de sombra do Shattered (preta para roxa) que gira e cai no centro */
+	/** partícula de sombra do Shattered que gira e cai no centro: roxa por fora, quase preta no meio */
 	public static class Swirl extends ShadowParticle {
-		private float cx, cy, ang, dist, spin, fall;
+		private float cx, cy, ang, dist, start, spin, fall;
 
 		public void reset(float cx, float cy, float r) {
 			revive();
 			this.cx = cx;
 			this.cy = cy;
 			ang = Random.Float(PointF.PI2);
-			dist = Random.Float(0.4f, 1f) * r;
-			left = lifespan = Random.Float(0.5f, 0.8f);
+			start = dist = Random.Float(0.35f, 1f) * r;
+			left = lifespan = Random.Float(0.6f, 0.9f);
 			fall = dist / lifespan;
-			spin = Random.Float(3f, 5f);
-			size = Random.Float(5, 8);
+			spin = Random.Float(3.5f, 5.5f);
+			size = Random.Float(3, 5);
 			place();
 		}
 
 		private void place() {
 			x = cx + (float) Math.cos(ang) * dist;
-			y = cy + (float) Math.sin(ang) * dist;
+			y = cy + (float) Math.sin(ang) * dist * 0.8f;
 		}
 
 		@Override
@@ -267,6 +267,10 @@ public class VoidHole extends CountdownBlob {
 			speed.set(0, 0);
 			place();
 			super.update();
+			float p = left / lifespan;
+			float k = start > 0 ? dist / start : 0;
+			color(com.watabou.utils.ColorMath.interpolate(0x1A0026, 0xB060E0, Math.min(1f, k * 1.2f)));
+			am = Math.min(1f, (1 - p) * 4f) * Math.min(1f, p * 3f);
 		}
 	}
 }
