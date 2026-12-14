@@ -38,7 +38,9 @@ public class Vitrine {
 
 	/** JAMES_VITRINE=vazio grava a Varinha do Vazio; qualquer outro valor, a do vento */
 	private static final boolean VOID = ON && System.getenv("JAMES_VITRINE").trim().equals("vazio");
-	private static final String[] SCENES = VOID ? new String[]{"vazio_porta", "vazio_bau", "vazio", "vazio_especial"}
+	/** JAMES_VITRINE=escolha grava a janelinha de escolha do disparo (tiro normal / especial) */
+	private static final boolean CHOICE = ON && System.getenv("JAMES_VITRINE").trim().equals("escolha");
+	private static final String[] SCENES = CHOICE ? new String[]{"escolha"} : VOID ? new String[]{"vazio_porta", "vazio_bau", "vazio", "vazio_especial"}
 			: new String[]{"rajada", "especial_neblina"}; //rajada: a varinha solta; especial_*: as opções do especial do cajado
 	private static final int W = 9, H = 5, ZOOM = 3, EXTRA = 2, TRIGGER = 20, SEED = 8, LENGTH = TRIGGER + 120;
 
@@ -76,7 +78,7 @@ public class Vitrine {
 			return;
 		}
 
-		hideUi();
+		if (!CHOICE) hideUi();
 		hero.HP = hero.HT;
 		Buff.detach(hero, Poison.class);
 
@@ -99,7 +101,7 @@ public class Vitrine {
 		if (rest && hero.ready) hero.rest(false);
 
 		camera();
-		if (frame >= 4) capture(dir, String.format((VOID ? "vazio" : "vento") + "_%d_%s_%03d", scene, SCENES[scene], frame - 4));
+		if (frame >= 4) capture(dir, String.format((CHOICE ? "escolha" : VOID ? "vazio" : "vento") + "_%d_%s_%03d", scene, SCENES[scene], frame - 4));
 		frame++;
 		if (frame > LENGTH + (VOID ? 40 : 0)) {
 			AutoTest.log("OK vitrine cena " + SCENES[scene]);
@@ -181,6 +183,9 @@ public class Vitrine {
 				rat(cell(left + 8, row + 2));
 				rat(cell(left + 4, row - 2));
 				break;
+			case "escolha":
+				rat(cell(left + 5, row));
+				break;
 			case "vazio_porta":
 				for (int dy = -2; dy <= 2; dy++) {
 					int c = cell(left + 7, row + dy);
@@ -255,6 +260,12 @@ public class Vitrine {
 	}
 
 	private static void trigger(int s, Hero hero, int row, int left) {
+		if (CHOICE) {
+			Wand c = staff.heldWand();
+			c.curCharges = c.maxCharges;
+			Wand.zapAsk(hero, c, cell(left + 5, row));
+			return;
+		}
 		boolean special = SCENES[s].startsWith("tornado") || SCENES[s].contains("especial");
 		Wand w = special ? staff.heldWand() : loose;
 		w.curCharges = w.maxCharges;
@@ -285,6 +296,14 @@ public class Vitrine {
 	}
 
 	private static void capture(String dir, String name) {
+		if (CHOICE) {
+			//a janelinha fica na tela inteira (não é do cenário): grava o quadro todo
+			int bw = Gdx.graphics.getBackBufferWidth(), bh = Gdx.graphics.getBackBufferHeight();
+			Pixmap all = Pixmap.createFromFrameBuffer(0, 0, bw, bh);
+			PixmapIO.writePNG(Gdx.files.absolute(dir + "/" + name + ".png"), all, 6, true);
+			all.dispose();
+			return;
+		}
 		float wx = (x0 - 1) * DungeonTilemap.SIZE, wy = (y0 - 2) * DungeonTilemap.SIZE;
 		int ww = (W + 2 + EXTRA) * DungeonTilemap.SIZE * ZOOM, hh = (H + 3) * DungeonTilemap.SIZE * ZOOM;
 		Point p = Camera.main.cameraToScreen(wx, wy);

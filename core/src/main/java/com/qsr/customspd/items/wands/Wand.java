@@ -675,6 +675,13 @@ public abstract class Wand extends Item {
 		}
 	}
 
+	/** dispara perguntando o modo, como o jogador faz (prévia da janelinha de escolha) */
+	public static void zapAsk(Hero user, Wand wand, int target) {
+		curUser = user;
+		curItem = wand;
+		zapper.onSelect(target);
+	}
+
 	/** dispara como o jogador faria (teste automático e vitrine) */
 	public static void zapFor(Hero user, Wand wand, int target) {
 		curUser = user;
