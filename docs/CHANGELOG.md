@@ -7,7 +7,7 @@
 - **Implosão:** os puxados se chocam e levam +25% de dano para cada outro inimigo junto (até o dobro).
 - **Apaga magia:** quem é atingido perde escudo, pressa, bênção e invisibilidade e não segura isso por alguns turnos.
 - **Mais dano:** 4 a 12 (+1/+4 por nível).
-- **Engole cadeados:** porta trancada de ferro e baú dourado somem, ficando a passagem e os itens.
+- **Engole cadeados (do +10 em diante):** porta trancada de ferro e baú dourado somem, ficando a passagem e os itens.
 - Especial (+5): buraco grande que puxa a área toda e implode no fim.
 
 ## O amuleto falso

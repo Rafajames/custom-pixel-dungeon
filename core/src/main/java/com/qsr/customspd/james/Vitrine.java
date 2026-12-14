@@ -57,7 +57,7 @@ public class Vitrine {
 				return;
 			}
 			loose = VOID ? new Staves.Void() : new WindWand();
-			loose.level(3);
+			loose.level(VOID ? 10 : 3);
 			loose.identify();
 			loose.collect();
 			staff = new MagesStaff(VOID ? new Staves.Void() : new WindWand());

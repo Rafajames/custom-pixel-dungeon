@@ -445,7 +445,7 @@ public class StaffSpecial {
 		} else if (wand instanceof Staves.Void) {
 			//buraco grande: puxa a área toda, apaga a magia e fica 2 turnos; no fim implode
 			int r = radius(lvl);
-			boolean door = VoidHole.breakLocks(center);
+			boolean door = lvl >= 10 && VoidHole.breakLocks(center);
 			VoidHole.suck(center, r + 0.5f, 60 + 10 * r);
 			Sample.INSTANCE.play(Assets.Sounds.DEGRADE);
 			Camera.main.shake(1f, 0.3f);
