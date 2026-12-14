@@ -1,5 +1,10 @@
 # Changelog
 
+## Versão de PC
+
+- O jogo agora tem versão para **computador Windows**: baixe `pixel-james-windows.zip` no mesmo lugar do APK,
+  extraia e abra **Abyss Pixel Dungeon.exe** (não precisa instalar Java). O save do PC é separado do celular.
+
 ## Especial das varinhas
 
 - Agora **toda varinha** tem o especial do +5 em diante, com qualquer herói (antes só dentro do cajado do mago).

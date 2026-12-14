@@ -48,7 +48,8 @@ jobs:
           gh release edit latest --latest --notes "build=$GITHUB_RUN_NUMBER"
 
   # Versão de PC (Windows): pasta com o jogo + Java embutido, abre com dois cliques
-  # em "Abyss Pixel Dungeon.exe". Roda no main e quando disparada à mão.
+  # em "Abyss Pixel Dungeon.exe" (Java completo embutido, sem cortar módulos,
+  # para não faltar nada que algum mod use). Roda no main e quando disparada à mão.
   # Só o main publica pixel-james-windows.zip no release `latest`.
   pc:
     if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
@@ -74,7 +75,6 @@ jobs:
           jpackage --type app-image --dest pc/saida --input pc/entrada --main-jar jogo.jar \
             --main-class com.qsr.customspd.desktop.DesktopLauncher \
             --name "Abyss Pixel Dungeon" --icon desktop/src/main/assets/icons/windows.ico \
-            --add-modules java.base,java.desktop,jdk.unsupported,jdk.crypto.cryptoki,jdk.crypto.ec,jdk.management \
             --java-options "-XX:+IgnoreUnrecognizedVMOptions"
           cd pc/saida && 7z a -tzip ../../pixel-james-windows.zip "Abyss Pixel Dungeon" >/dev/null
           ls -la ../../pixel-james-windows.zip
