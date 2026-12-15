@@ -61,6 +61,10 @@ public class DanoShow {
 		armor.level(WEAPON);
 		hero.belongings.armor = armor;
 
+		// subclasse Pugilista (faixa 3 e 5) e habilidade de armadura Pisão Sísmico (faixa 4)
+		hero.subClass = com.qsr.customspd.actors.hero.HeroSubClass.PUGILIST;
+		hero.armorAbility = new Powers.QuakeStomp();
+
 		// talentos: gasta todos os pontos nas faixas liberadas (até o máximo de cada talento)
 		StringBuilder tiers = new StringBuilder();
 		for (int tier = 1; tier <= hero.talents.size(); tier++) {
