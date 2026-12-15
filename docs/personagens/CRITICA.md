@@ -67,3 +67,15 @@ em qualquer personagem novo.**
 2. Depois focar no **Lutador**: dano pelas luvas, poder da faixa 6, troca da Onda
    Ancestral, arte das luvas e ícones de subclasses/habilidades.
 3. Depois os outros, um por vez.
+
+## Feito (15/12, branch claude/project-thread-01kdbc, aguardando aprovação)
+
+- Os quatro (Lutador, Espectral, Invocador, Necromante) liberam os poderes pelo nível
+  (`Fists.byLevel`), fora da árvore. Menu `WndPowers` abre tocando no tesouro de cada um
+  (Faixa, Máscara, Sino, Lanterna), com a ação do tesouro no botão de cima.
+- Lutador: poderes somam as luvas (`Fists.gloves`, +3 por nível); Onda Ancestral saiu;
+  novos Contra-Ataque (45, faixa 4) e Arremesso (46, faixa 5); Aura Suprema na faixa 6.
+  Luvas redesenhadas a partir das Luvas do Shattered (`tools/make_lutador.py`).
+- Prévia: `teste.yml` com vitrine=lutador (`FistShow.java`).
+- Falta no Lutador: ícones próprios das 2 subclasses e das 3 habilidades de armadura;
+  talentos de lutador de verdade (hoje genéricos).
