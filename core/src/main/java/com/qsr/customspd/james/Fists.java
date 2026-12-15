@@ -1078,7 +1078,7 @@ public class Fists extends Item {
 	/** Marca do Caçador: o alvo leva mais dano */
 	public static class HunterMark extends FlavourBuff {
 		{ type = buffType.NEGATIVE; announced = true; }
-		@Override public com.watabou.utils.Pair<Asset, Asset> icon() { return com.qsr.customspd.ui.BuffIndicator.MARK; }
+		@Override public kotlin.Pair<Asset, Asset> icon() { return com.qsr.customspd.ui.BuffIndicator.MARK; }
 		@Override public String name() { return "Marca do Caçador"; }
 		@Override public String desc() { return "Marcado pelo Arqueiro: leva 30% mais dano.\n\nTurnos restantes: " + dispTurns(); }
 	}
