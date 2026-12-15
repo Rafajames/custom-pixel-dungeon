@@ -23,7 +23,7 @@ public class Arrows extends Item {
 
 	@Override public String name() { return "Flechas"; }
 	@Override public String desc() {
-		return "Flechas comuns. Ao pegar, vão direto para a Aljava do Arqueiro. Cada poder do arco gasta uma; o tiro comum não gasta.";
+		return "Flechas comuns. Passam sozinhas para a Aljava do Arqueiro quando há espaço nela. Cada poder do arco gasta uma flecha da aljava; o tiro comum não gasta.";
 	}
 	@Override public boolean isUpgradable() { return false; }
 	@Override public boolean isIdentified() { return true; }
@@ -34,35 +34,30 @@ public class Arrows extends Item {
 		return hero == null || hero.belongings == null ? null : hero.belongings.getItem(Treasure.Quiver.class);
 	}
 
-	/** com a aljava, as flechas pegas vão direto para ela (não ocupam a mochila) */
+	/** as flechas pegas ficam na mochila e passam para a aljava se houver espaço */
 	@Override
 	public boolean collect(com.qsr.customspd.items.bags.Bag container) {
-		Treasure.Quiver q = quiver(com.qsr.customspd.Dungeon.hero);
-		if (q != null) {
-			q.arrows += quantity();
-			q.updateQuickslot();
-			return true;
-		}
-		return super.collect(container);
+		if (!super.collect(container)) return false;
+		Hero hero = com.qsr.customspd.Dungeon.hero;
+		Treasure.Quiver q = quiver(hero);
+		if (q != null) q.refill(hero);
+		return true;
 	}
 
-	/** flechas que o herói tem (na aljava e, sem ela, na mochila) */
+	/** flechas prontas para os poderes: as da aljava (sem aljava, as da mochila) */
 	public static int count(Hero hero) {
 		if (hero == null) return 0;
 		Treasure.Quiver q = quiver(hero);
+		if (q != null) return q.arrows;
 		Arrows a = hero.belongings.getItem(Arrows.class);
-		return (q == null ? 0 : q.arrows) + (a == null ? 0 : a.quantity());
+		return a == null ? 0 : a.quantity();
 	}
 
 	/** gasta uma flecha; false se não tinha */
 	public static boolean spend(Hero hero) {
 		if (Cheats.charges()) return true;
 		Treasure.Quiver q = quiver(hero);
-		if (q != null && q.arrows > 0) {
-			q.arrows--;
-			q.updateQuickslot();
-			return true;
-		}
+		if (q != null) return q.take(hero);
 		Arrows a = hero == null ? null : hero.belongings.getItem(Arrows.class);
 		if (a == null) return false;
 		a.detach(hero.belongings.backpack);

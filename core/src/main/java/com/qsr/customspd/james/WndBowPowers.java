@@ -57,8 +57,10 @@ public class WndBowPowers extends Window {
 		if (info) {
 			text = "Toque num poder para ver o que ele faz. O arco libera um poder novo a cada faixa de talento.";
 		} else {
-			text = "Flechas: _" + Arrows.count(hero) + "_" + (book == null || Cheats.charges() ? "" : "   Energia: _" + book.energy() + "%_")
-					+ "\nToque para usar. Segure para pôr na barra.";
+			Treasure.Quiver q = Arrows.quiver(hero);
+			text = "Flechas na aljava: _" + Arrows.count(hero) + (q == null ? "" : "/" + q.capacity()) + "_"
+					+ (book == null || Cheats.charges() ? "" : "   Energia: _" + book.energy() + "%_")
+					+ "\nCada poder gasta uma flecha da aljava; o tiro comum não gasta. Segure um poder para pôr na barra.";
 		}
 		RenderedTextBlock msg = PixelScene.renderTextBlock(text, 6);
 		msg.maxWidth(WIDTH);
@@ -66,6 +68,21 @@ public class WndBowPowers extends Window {
 		add(msg);
 
 		int top = (int) msg.bottom() + 4;
+		if (!info) {
+			//tiro comum: um botão largo em cima, não gasta flecha
+			final SpiritBow b = bow;
+			com.qsr.customspd.ui.RedButton shot = new com.qsr.customspd.ui.RedButton("Tiro comum") {
+				@Override
+				protected void onClick() {
+					hide();
+					b.execute(hero, SpiritBow.AC_SHOOT);
+				}
+			};
+			shot.icon(new ItemSprite(b));
+			shot.setRect(0, top, WIDTH, 18);
+			add(shot);
+			top += 18 + 4;
+		}
 		int[] powers = ArcaneBow.POWERS;
 		for (int row = 0; row * PER_ROW < powers.length; row++){
 			if (row > 0){

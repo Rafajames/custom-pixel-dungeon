@@ -88,6 +88,14 @@ public class SpiritBow extends Weapon {
 	public float sniperSpecialBonusDamage = 0f;
 	
 	@Override
+	public String defaultAction() {
+		//Arqueiro: tocar no arco abre o menu de ataques (como o Livro Sagrado do Clérigo)
+		Hero h = com.qsr.customspd.Dungeon.hero;
+		if (h != null && h.heroClass == com.qsr.customspd.actors.hero.HeroClass.ARCHER) return AC_POWERS;
+		return super.defaultAction();
+	}
+
+	@Override
 	public ArrayList<String> actions(Hero hero) {
 		ArrayList<String> actions = super.actions(hero);
 		actions.remove(AC_EQUIP);

@@ -147,25 +147,37 @@ public abstract class Treasure extends Artifact {
 	}
 
 	/** Arqueiro: chuva de flechas e flechas especiais de volta */
-	/** Arqueiro: guarda as flechas (munição dos poderes do arco). O desenho mostra uma flecha
-	 *  por tipo que o arco já liberou, com a pena na cor do elemento. */
+	/** Arqueiro: guarda as flechas (munição dos poderes do arco). Começa cabendo 10 e cabe mais a cada nível;
+	 *  sobe de nível com as flechas gastas. As flechas achadas ficam na mochila e passam sozinhas para a
+	 *  aljava quando há espaço. O desenho mostra uma pena por tipo de flecha que o arco já liberou. */
 	public static class Quiver extends Treasure {
 		private static final GeneralAsset[] IMAGES = {GeneralAsset.JAMES_QUIVER, GeneralAsset.JAMES_QUIVER_1,
 				GeneralAsset.JAMES_QUIVER_2, GeneralAsset.JAMES_QUIVER_3, GeneralAsset.JAMES_QUIVER_4,
 				GeneralAsset.JAMES_QUIVER_5, GeneralAsset.JAMES_QUIVER_6};
-		{ image = GeneralAsset.JAMES_QUIVER; }
+		/** flechas gastas para subir um nível */
+		private static final int USES_PER_LEVEL = 8;
+		{ image = GeneralAsset.JAMES_QUIVER; charge = 0; }
 
 		/** flechas guardadas */
 		public int arrows = 0;
+		private int used = 0;
+
+		/** quantas flechas cabem: 10 e mais 5 por nível */
+		public int capacity() { return 10 + 5 * level(); }
 
 		String label() { return "Aljava Encantada"; }
+		@Override String verb() { return null; }
+		@Override float regen() { return 0; }
 		String text() {
-			return "Guarda as suas flechas: as que você pega vão direto para ela, e cada poder do arco gasta uma. "
-					+ "As penas que aparecem nela mostram os tipos de flecha que o seu arco já liberou.\n\n"
-					+ "Flechas: " + arrows + ".\n\n"
-					+ "Usar dispara uma flecha em cada inimigo à vista (gasta uma flecha por inimigo). O dano cresce com o arco.";
+			return "Guarda as flechas que os poderes do arco usam: cada poder gasta uma flecha daqui. "
+					+ "As flechas que você acha ficam na mochila e passam sozinhas para a aljava quando há espaço.\n\n"
+					+ "Flechas: " + arrows + " de " + capacity() + ". "
+					+ "A cada " + USES_PER_LEVEL + " flechas gastas ela sobe de nível e cabe mais 5.\n\n"
+					+ "As penas que aparecem nela mostram os tipos de flecha que o seu arco já liberou.";
 		}
-		@Override int cost() { return 60; }
+
+		@Override
+		public String desc() { return text(); }
 
 		@Override
 		public com.qsr.customspd.assets.Asset image() {
@@ -179,64 +191,46 @@ public abstract class Treasure extends Artifact {
 			return Integer.toString(arrows);
 		}
 
-		@Override boolean use(Hero hero) {
-			final SpiritBow bow = hero.belongings.getItem(SpiritBow.class);
-			final int bonus = 2 * level() + (bow == null ? 0 : 2 * bow.buffedLvl());
-			int shots = 0;
-			for (Char ch : Dungeon.level.mobs.toArray(new Char[0])) {
-				if (ch.alignment == Char.Alignment.ENEMY && Dungeon.level.heroFOV[ch.pos]) shots++;
+		/** puxa as flechas da mochila até encher */
+		public void refill(Hero hero) {
+			if (hero == null) return;
+			Arrows a = hero.belongings.getItem(Arrows.class);
+			if (a == null || arrows >= capacity()) return;
+			int n = Math.min(a.quantity(), capacity() - arrows);
+			arrows += n;
+			if (n >= a.quantity()) a.detachAll(hero.belongings.backpack);
+			else a.quantity(a.quantity() - n);
+			updateQuickslot();
+		}
+
+		/** gasta uma flecha; false se a aljava está vazia */
+		public boolean take(Hero hero) {
+			if (arrows < 1) return false;
+			arrows--;
+			if (++used >= USES_PER_LEVEL && level() < levelCap) {
+				used = 0;
+				upgrade();
+				GLog.p("A aljava ficou maior! Agora cabem " + capacity() + " flechas.");
 			}
-			if (shots == 0) {
-				GLog.w("Não há inimigos à vista.");
-				return false;
-			}
-			if (arrows < 1 && !Cheats.charges()) {
-				GLog.w("Sem flechas na aljava.");
-				return false;
-			}
-			hero.sprite.operate(hero.pos);
-			Sample.INSTANCE.play(Assets.Sounds.ATK_SPIRITBOW);
-			for (final Char ch : Dungeon.level.mobs.toArray(new Char[0])) {
-				if (ch.alignment != Char.Alignment.ENEMY || !Dungeon.level.heroFOV[ch.pos]) continue;
-				if (!Cheats.charges()) {
-					if (arrows < 1) break;
-					arrows--;
-				}
-				final int dmg = Random.NormalIntRange(3 + hero.lvl, 8 + 2 * hero.lvl) + bonus;
-				final Hero h = hero;
-				//o dano vem quando a flecha chega, não antes
-				com.watabou.utils.Callback hit = new com.watabou.utils.Callback() {
-					@Override
-					public void call() {
-						if (!ch.isAlive()) return;
-						Fx.burst(ch.pos, 0xFFFFFF, 10);
-						StuckArrow.stick(h, ch, 0);
-						ch.damage(dmg, Quiver.this);
-					}
-				};
-				if (bow != null) ((com.qsr.customspd.sprites.MissileSprite) hero.sprite.parent.recycle(com.qsr.customspd.sprites.MissileSprite.class))
-						.reset(hero.sprite, ch.pos, bow.knockArrow(), hit);
-				else {
-					hero.sprite.parent.addToFront(new Lightning(hero.pos, ch.pos, null));
-					hit.call();
-				}
-			}
+			refill(hero);
 			updateQuickslot();
 			return true;
 		}
 
-		private static final String ARROWS = "arrows";
+		private static final String ARROWS = "arrows", USED = "used";
 
 		@Override
 		public void storeInBundle(com.watabou.utils.Bundle bundle) {
 			super.storeInBundle(bundle);
 			bundle.put(ARROWS, arrows);
+			bundle.put(USED, used);
 		}
 
 		@Override
 		public void restoreFromBundle(com.watabou.utils.Bundle bundle) {
 			super.restoreFromBundle(bundle);
 			arrows = bundle.getInt(ARROWS);
+			used = bundle.getInt(USED);
 		}
 	}
 
