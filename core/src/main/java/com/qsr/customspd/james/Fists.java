@@ -911,8 +911,51 @@ public class Fists extends Item {
 		}
 	}
 
+	/** cor da flecha de cada poder do arco */
+	private static int arrowColor(int power){
+		switch (power){
+			case 35: return 0x99E6FF; //gelo
+			case 36: return 0xFFE066; //chuva: faíscas douradas
+			case 37: return 0xFF7722; //fogo
+			case 43: return 0xFF3344; //marca: sangue
+			case 44: return 0xCC77FF; //salto: arcano roxo
+			default: return 0x88CCFF; //perfurante: arcano azul
+		}
+	}
+
+	/** rastro do elemento atrás da flecha */
+	private static com.watabou.noosa.particles.Emitter.Factory arrowTrail(int power){
+		switch (power){
+			case 35: return com.qsr.customspd.effects.particles.SnowParticle.FACTORY;
+			case 37: return com.qsr.customspd.effects.particles.FlameParticle.FACTORY;
+			case 43: return com.qsr.customspd.effects.particles.BloodParticle.FACTORY;
+			case 44: return com.qsr.customspd.effects.particles.PurpleParticle.MISSILE;
+			case 36: return com.qsr.customspd.effects.particles.SparkParticle.FACTORY;
+			default: return com.qsr.customspd.effects.particles.EnergyParticle.FACTORY;
+		}
+	}
+
+	/** pinta a flecha e prende o rastro nela; devolve o aviso de chegada que desliga tudo */
+	private static Callback element(Hero hero, final MissileSprite ms, int power, final Callback onHit){
+		ms.hardlight(arrowColor(power));
+		final com.watabou.noosa.particles.Emitter trail = new com.watabou.noosa.particles.Emitter();
+		hero.sprite.parent.add(trail);
+		trail.pos(ms);
+		trail.pour(arrowTrail(power), power == 37 ? 0.008f : 0.015f);
+		return new Callback() {
+			@Override
+			public void call() {
+				trail.on = false;
+				trail.autoKill = true;
+				//a mesma figura volta para o tiro comum: tira a cor
+				ms.resetColor();
+				if (onHit != null) onHit.call();
+			}
+		};
+	}
+
 	/** flecha voando do herói até a casa; o efeito acontece quando ela chega */
-	private static void fly(Hero hero, int cell, Callback onHit){
+	private static void fly(Hero hero, int cell, int power, Callback onHit){
 		com.qsr.customspd.items.weapon.SpiritBow bow = hero.belongings.getItem(com.qsr.customspd.items.weapon.SpiritBow.class);
 		if (bow == null || hero.sprite == null || hero.sprite.parent == null){
 			onHit.call();
@@ -921,7 +964,9 @@ public class Fists extends Item {
 		hero.busy();
 		hero.sprite.zap(cell);
 		Sample.INSTANCE.play(Assets.Sounds.ATK_SPIRITBOW);
-		((MissileSprite) hero.sprite.parent.recycle(MissileSprite.class)).reset(hero.sprite, cell, bow.knockArrow(), onHit);
+		MissileSprite ms = (MissileSprite) hero.sprite.parent.recycle(MissileSprite.class);
+		ms.reset(hero.sprite, cell, bow.knockArrow(), null);
+		ms.callback = element(hero, ms, power, onHit);
 	}
 
 	/** flecha caindo do alto numa casa (Chuva de Flechas), só visual */
@@ -930,7 +975,9 @@ public class Fists extends Item {
 		if (bow == null || hero.sprite == null || hero.sprite.parent == null) return;
 		PointF to = DungeonTilemap.raisedTileCenterToWorld(cell);
 		PointF from = new PointF(to.x - 6, to.y - 60 - Random.Int(30));
-		((MissileSprite) hero.sprite.parent.recycle(MissileSprite.class)).reset(from, to, bow.knockArrow(), null);
+		MissileSprite ms = (MissileSprite) hero.sprite.parent.recycle(MissileSprite.class);
+		ms.reset(from, to, bow.knockArrow(), null);
+		ms.callback = element(hero, ms, 36, null);
 	}
 
 	/** os poderes do arco do Arqueiro: a flecha voa e o efeito vem quando ela chega */
@@ -942,7 +989,7 @@ public class Fists extends Item {
 		}
 		int dest = cell;
 		if (power == 31 || power == 37) dest = new Ballistica(hero.pos, cell, Ballistica.STOP_SOLID).collisionPos;
-		fly(hero, dest, new Callback() {
+		fly(hero, dest, power, new Callback() {
 			@Override
 			public void call() {
 				archerHit(hero, power, cell, target);
@@ -1059,7 +1106,7 @@ public class Fists extends Item {
 					finish(hero, 44, 1f);
 					return;
 				}
-				fly(hero, enemy.pos, new Callback() {
+				fly(hero, enemy.pos, 44, new Callback() {
 					@Override
 					public void call() {
 						Fx.burst(enemy.pos, 0xCC66FF, 16);
