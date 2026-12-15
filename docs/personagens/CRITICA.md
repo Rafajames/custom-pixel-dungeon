@@ -126,3 +126,13 @@ e a forma de espectro (Máscara) deve aparecer nos poderes.
 **Sugestão de ordem**: (1) poderes usam a katana e a Lâmina vira gélida; (2) Toque Gélido;
 (3) faixas 5 e 6; (4) ícones próprios.
 Espera ok do James antes de mudar qualquer coisa. Katana fica como está.
+
+## Decisões do James (15/12, noite)
+
+- **Investida Gélida** é o ataque do Espectral, um poder de botão (não armadilha): ele sai da
+  casa dele, corre em linha reta até o inimigo, ataca com o dano da katana, congela e deixa o
+  rastro de gelo do caminho.
+- Subclasse do Espectral: fica o **Véu** (emboscada, sombra, grito). O Ceifador sai. Ideia de
+  Algoz do Gelo ainda sem resposta.
+- O jogo tem bem mais de 100 andares. Não pensar em "penúltimo andar" como fim: a escala
+  dos inimigos (Scaling.java) e o nível do herói precisam funcionar até o fim.
