@@ -77,5 +77,13 @@ em qualquer personagem novo.**
   novos Contra-Ataque (45, faixa 4) e Arremesso (46, faixa 5); Aura Suprema na faixa 6.
   Luvas redesenhadas a partir das Luvas do Shattered (`tools/make_lutador.py`).
 - Prévia: `teste.yml` com vitrine=lutador (`FistShow.java`).
-- Falta no Lutador: ícones próprios das 2 subclasses e das 3 habilidades de armadura;
-  talentos de lutador de verdade (hoje genéricos).
+- (publicado no main 15/12)
+- Lutador, parte 2: talentos próprios em `james/FighterTalents.java` (Faixa Apertada, Guarda Firme,
+  Sequência, Jab duplo, Gancho, Nocaute, Desvio, Quebra-guarda). Ícones próprios das subclasses e
+  habilidades no padrão do Shattered: o talento da subclasse/habilidade é o ícone dela com uma
+  marca no canto (`tools/make_lutador_icons.py`).
+- **Pedido do James (15/12):** segurar um poder no menu deixa ele pré-selecionado no **botão de
+  ação do canto direito**, como o Livro Sagrado do Clérigo; **não** pôr atalho na barra de baixo
+  (`PowerCore.setQuick`). Vale para todos os personagens novos, inclusive o Arqueiro.
+- Ainda repetido: os talentos das faixas 5 e 6 (Lendária/Mítica, iguais para todos) usam ícones
+  do Lutador.
