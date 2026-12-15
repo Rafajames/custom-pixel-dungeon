@@ -940,6 +940,19 @@ public class AutoTest {
 				ok &= Arrows.spend(hero) && (Cheats.charges() || Arrows.count(hero) == before - 1);
 				Arrows.give(hero, 1);
 				log((ok ? "OK" : "FALHA") + " arco do arqueiro libera poderes por nivel e gasta flecha");
+			} else if (own != null && Fists.byLevel(cls)) {
+				//Lutador, Espectral, Invocador, Necromante: poderes liberam pelo nível, fora da árvore
+				int oldLvl = hero.lvl;
+				hero.lvl = 1;
+				boolean ok = hero.buff(PowerCore.class) != null && !Fists.unlocked(own[0]) && Fists.powerTalents(cls, 1).isEmpty();
+				hero.lvl = ArcaneBow.level(1);
+				ok &= Fists.unlocked(own[0]) && !Fists.unlocked(own[1]);
+				hero.lvl = ArcaneBow.level(6);
+				ok &= Fists.unlocked(own[own.length - 1]);
+				hero.lvl = oldLvl;
+				Item host = hero.belongings.artifact;
+				ok &= host != null && "MENU".equals(host.defaultAction());
+				log((ok ? "OK" : "FALHA") + " poderes por nivel no menu " + cls.name());
 			} else if (own != null) {
 				com.qsr.customspd.actors.hero.Talent first = com.qsr.customspd.actors.hero.Talent.ofPower(own[0]);
 				boolean ok = hero.buff(PowerCore.class) != null && hero.belongings.getItem(Fists.class) == null
@@ -970,7 +983,7 @@ public class AutoTest {
 				for (java.util.LinkedHashMap<com.qsr.customspd.actors.hero.Talent, Integer> tier : t) if (tier.size() > 4) throw new Exception("faixa com " + tier.size() + " talentos");
 				int capacity = 0, earned = base;
 				for (java.util.LinkedHashMap<com.qsr.customspd.actors.hero.Talent, Integer> tier : t) for (com.qsr.customspd.actors.hero.Talent x : tier.keySet()) capacity += x.maxPoints();
-				int want = c == com.qsr.customspd.actors.hero.HeroClass.ARCHER ? 0 : powers.length;
+				int want = Fists.byLevel(c) ? 0 : powers.length;
 				log((n == want && capacity <= earned ? "OK" : "FALHA") + " poderes " + c.name() + " talentos=" + n
 						+ " capacidade=" + capacity + " pontos=" + earned);
 			}

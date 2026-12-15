@@ -1858,6 +1858,7 @@ public class Hero extends Char {
 				defenseSkill++;
 				com.qsr.customspd.james.AldricBlade.onLevelUp(this);
 				com.qsr.customspd.james.ArcaneBow.onLevelUp(this);
+				com.qsr.customspd.james.Fists.onLevelUp(this);
 
 			} else {
 				Buff.prolong(this, Bless.class, Bless.DURATION);

@@ -116,8 +116,8 @@ public class Fists extends Item {
 	/** talentos que liberam os poderes da classe numa faixa (1 a 6) */
 	public static ArrayList<Talent> powerTalents(HeroClass cls, int tier){
 		ArrayList<Talent> out = new ArrayList<>();
-		//o Arqueiro libera os poderes pelo nível, no menu do arco: não ocupam vaga de talento
-		if (cls == HeroClass.ARCHER) return out;
+		//poderes que liberam pelo nível, num menu: não ocupam vaga de talento
+		if (byLevel(cls)) return out;
 		int[][] tiers = cls == null ? null : tiersOf(cls);
 		if (tiers == null || tier < 1 || tier > tiers.length) return out;
 		for (int p : tiers[tier - 1]){
@@ -125,6 +125,39 @@ public class Fists extends Item {
 			if (t != null) out.add(t);
 		}
 		return out;
+	}
+
+	/**
+	 * Personagens cujos poderes liberam sozinhos pelo nível (um por faixa) e ficam num menu
+	 * como o Livro Sagrado do Clérigo, fora da árvore de talentos. O Elemental ainda usa talentos.
+	 */
+	public static boolean byLevel(HeroClass cls){
+		return cls == HeroClass.ARCHER || cls == HeroClass.FIGHTER || cls == HeroClass.SPECTRAL
+				|| cls == HeroClass.SUMMONER || cls == HeroClass.NECROMANCER;
+	}
+
+	/** ao subir de nível: avisa os poderes novos (o Arqueiro avisa pelo arco) */
+	public static void onLevelUp(Hero hero){
+		if (!byLevel(hero.heroClass) || hero.heroClass == HeroClass.ARCHER) return;
+		int[][] tiers = tiersOf(hero.heroClass);
+		for (int t = 1; t <= tiers.length; t++){
+			if (hero.lvl != ArcaneBow.level(t)) continue;
+			for (int p : tiers[t - 1]){
+				GLog.p("Poder novo liberado: " + NAMES[p] + ". Toque em " + menuHost(hero) + " para usar.");
+				if (hero.sprite != null) Fx.burst(hero.pos, 0xFFDD44, 20);
+			}
+		}
+	}
+
+	/** nome do item que abre o menu de poderes de cada personagem */
+	static String menuHost(Hero hero){
+		switch (hero.heroClass){
+			case FIGHTER:     return "Faixa do Campeão";
+			case SPECTRAL:    return "Máscara Espectral";
+			case SUMMONER:    return "Sino dos Pactos";
+			case NECROMANCER: return "Lanterna das Almas";
+			default:          return "seu item";
+		}
 	}
 
 	public static String talentDesc(int power){
@@ -356,7 +389,7 @@ public class Fists extends Item {
 	}
 
 	static boolean unlocked(int power){
-		if (Dungeon.hero != null && Dungeon.hero.heroClass == HeroClass.ARCHER)
+		if (Dungeon.hero != null && byLevel(Dungeon.hero.heroClass))
 			return Dungeon.hero.lvl >= ArcaneBow.level(tier(power));
 		Talent t = Talent.ofPower(power);
 		return Dungeon.hero == null || t == null || Dungeon.hero.pointsInTalent(t) > 0;
@@ -408,13 +441,20 @@ public class Fists extends Item {
 			if (!unlocked(power)) text += "\n\nO arco libera este poder no nível " + ArcaneBow.level(tier(power)) + ".";
 			return text;
 		}
+		if (byLevel(hero.heroClass)){
+			String text = INFO[power] + (now == null ? "" : "\n\n" + now)
+					+ (COSTS[power] > 0 ? "\n\nGasta " + cost(power) + " de energia. Cada golpe acertado recupera energia." : "");
+			if (!unlocked(power)) text += "\n\nLibera sozinho no nível " + ArcaneBow.level(tier(power)) + ".";
+			return text;
+		}
 		String text = INFO[power] + (now == null ? "" : "\n\n" + now) + "\n\nPoder da faixa " + tier(power) + " dos talentos.";
 		if (!unlocked(power)) text += "\n\nLibere gastando um ponto de talento na faixa " + tier(power) + " (nível " + unlockLevel(power) + ").";
 		return text;
 	}
 
 	static String label(int power){
-		if (!unlocked(power)) return NAMES[power] + " - faixa " + tier(power);
+		if (!unlocked(power)) return NAMES[power] + (Dungeon.hero != null && byLevel(Dungeon.hero.heroClass)
+				? " - nível " + ArcaneBow.level(tier(power)) : " - faixa " + tier(power));
 		return NAMES[power] + (Cheats.charges() ? "" : " (" + cost(power) + ")");
 	}
 	static int cost(int power){
@@ -470,7 +510,8 @@ public class Fists extends Item {
 			return;
 		}
 		if (!unlocked(power)){
-			GLog.w(NAMES[power] + " libera com um ponto de talento na faixa " + tier(power) + ".");
+			if (byLevel(hero.heroClass)) GLog.w(NAMES[power] + " libera no nível " + ArcaneBow.level(tier(power)) + ".");
+			else GLog.w(NAMES[power] + " libera com um ponto de talento na faixa " + tier(power) + ".");
 			return;
 		}
 		if (!Cheats.charges() && hero.heroClass == HeroClass.ARCHER && Arrows.count(hero) < 1){

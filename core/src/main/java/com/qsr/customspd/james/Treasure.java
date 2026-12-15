@@ -1,5 +1,7 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.scenes.GameScene;
+
 import com.qsr.customspd.Assets;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Char;
@@ -23,6 +25,7 @@ import java.util.ArrayList;
 public abstract class Treasure extends Artifact {
 
 	private static final String AC_POWER = "POWER";
+	private static final String AC_MENU = "MENU";
 
 	{
 		levelCap = 10;
@@ -42,6 +45,19 @@ public abstract class Treasure extends Artifact {
 	/** executa o efeito; devolve false se não deu para usar */
 	boolean use(Hero hero) { return false; }
 
+	/** texto do botão de cima do menu de poderes; null = o tesouro não abre o menu */
+	String menuLabel() { return null; }
+
+	private boolean menu(Hero hero) {
+		return hero != null && menuLabel() != null && Fists.byLevel(hero.heroClass);
+	}
+
+	//Lutador, Espectral, Invocador e Necromante: tocar no tesouro abre o menu de poderes
+	@Override
+	public String defaultAction() {
+		return menu(Dungeon.hero) ? AC_MENU : super.defaultAction();
+	}
+
 	@Override public String name() { return label(); }
 	@Override public String desc() {
 		return text() + (verb() == null ? "" : "\n\nUsar gasta " + cost() + "% da carga.") + " Quanto mais usado, mais forte fica.";
@@ -51,17 +67,27 @@ public abstract class Treasure extends Artifact {
 	public ArrayList<String> actions(Hero hero) {
 		ArrayList<String> actions = super.actions(hero);
 		if (verb() != null && isEquipped(hero) && !cursed) actions.add(AC_POWER);
+		if (menu(hero)) actions.add(AC_MENU);
 		return actions;
 	}
 
 	@Override
 	public String actionName(String action, Hero hero) {
+		if (AC_MENU.equals(action)) return "PODERES";
 		return AC_POWER.equals(action) ? verb() : super.actionName(action, hero);
 	}
 
 	@Override
 	public void execute(Hero hero, String action) {
 		super.execute(hero, action);
+		if (AC_MENU.equals(action)) {
+			final Treasure self = this;
+			GameScene.show(new WndPowers(this, hero, verb() == null ? null : new WndPowers.Top() {
+				@Override public String label() { return menuLabel() + (cost() > 0 && !Cheats.charges() ? " (" + charge + "%)" : ""); }
+				@Override public void run(Hero h) { self.execute(h, AC_POWER); }
+			}));
+			return;
+		}
 		if (!AC_POWER.equals(action) || verb() == null) return;
 		if (!isEquipped(hero)) {
 			GLog.w("Equipe o tesouro primeiro.");
@@ -129,6 +155,7 @@ public abstract class Treasure extends Artifact {
 	public static class ChampionBelt extends Treasure {
 		{ image = GeneralAsset.JAMES_BELT; charge = 0; }
 		String label() { return "Faixa do Campeão"; }
+		@Override String menuLabel() { return "Golpe do Campeão"; }
 		String text() { return "Cada golpe acertado enche o combo. Cheio, solte um golpe devastador num inimigo ao lado."; }
 		@Override float regen() { return 0; }
 		@Override boolean use(Hero hero) {
@@ -238,6 +265,7 @@ public abstract class Treasure extends Artifact {
 	public static class SpectralMask extends Treasure {
 		{ image = GeneralAsset.JAMES_MASK; }
 		String label() { return "Máscara Espectral"; }
+		@Override String menuLabel() { return "Virar espectro"; }
 		String text() { return "Você vira um espectro: atravessa paredes, cai nos buracos sem dano e nada o afeta, mas não pode atacar."; }
 		@Override boolean use(Hero hero) {
 			Buff.prolong(hero, Phasing.class, 8f + level());
@@ -251,6 +279,7 @@ public abstract class Treasure extends Artifact {
 	public static class PactBell extends Treasure {
 		{ image = GeneralAsset.JAMES_BELL; }
 		String label() { return "Sino dos Pactos"; }
+		@Override String menuLabel() { return "Chamar companheiro"; }
 		String text() { return "Chama seu companheiro. Se ele já está vivo, recupera a vida dele."; }
 		@Override int cost() { return 80; }
 		@Override boolean use(Hero hero) {
@@ -291,6 +320,7 @@ public abstract class Treasure extends Artifact {
 	public static class SoulLantern extends Treasure {
 		{ image = GeneralAsset.JAMES_LANTERN; }
 		String label() { return "Lanterna das Almas"; }
+		@Override String menuLabel() { return "Erguer servo"; }
 		String text() { return "Cada inimigo morto enche a lanterna de almas. Use para erguer um esqueleto servo."; }
 		@Override int cost() { return 40; }
 		@Override float regen() { return 0; }

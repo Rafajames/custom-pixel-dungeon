@@ -1086,7 +1086,6 @@ public enum Talent {
 	}
 
 	private static void limitTier(LinkedHashMap<Talent, Integer> tier){
-		if (!hasPower(tier)) return;
 		java.util.Iterator<Talent> it = tier.keySet().iterator();
 		int kept = 0;
 		while (it.hasNext()){
