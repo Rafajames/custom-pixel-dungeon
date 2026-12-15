@@ -12,7 +12,7 @@
   Flecha do Dragão e Salto Arcano) gastam também energia. O tiro comum não gasta flecha.
   Com o Arqueiro, cai menos varinha e aparecem pacotes de 5 flechas; ele começa com 10.
 - Os poderes agora usam o **dano do arco** e disparam uma flecha de verdade, com a cor e o rastro do elemento:
-  em chamas no Dragão, de gelo na Flecha de Gelo, roxa no Salto, vermelha na Marca e azul no Tiro Perfurante, que gira num redemoinho de luz.
+  em chamas no Dragão, de gelo na Flecha de Gelo, roxa no Salto, vermelha na Marca e verde no Tiro Perfurante, que gira num redemoinho de luz.
 - A flecha fica **cravada no inimigo** pela metade (até 3 por inimigo) e some quando ele morre. Nos tiros que atravessam a linha, ela fica só no último inimigo.
 - **Flecha de Gelo** congela e a próxima flechada não quebra o gelo (dá dano extra). Quem não congela fica lento.
 - Poderes novos: **Marca do Caçador** (o alvo leva 30% mais dano por 10 turnos) e **Salto Arcano**

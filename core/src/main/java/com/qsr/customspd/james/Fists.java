@@ -919,7 +919,7 @@ public class Fists extends Item {
 			case 37: return 0xFF7722; //fogo
 			case 43: return 0xFF3344; //marca: sangue
 			case 44: return 0xCC77FF; //salto: arcano roxo
-			default: return 0x88CCFF; //perfurante: arcano azul
+			default: return 0x66EE55; //perfurante: verde
 		}
 	}
 
