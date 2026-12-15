@@ -1008,14 +1008,35 @@ public class Fists extends Item {
 	}
 
 	/** flecha caindo do alto numa casa (Chuva de Flechas), só visual */
-	private static void fall(Hero hero, int cell){
+	/** uma flecha da Chuva caindo do céu na casa; ao chegar crava no inimigo (e fere) ou no chão */
+	private void fall(final Hero hero, final int cell){
 		com.qsr.customspd.items.weapon.SpiritBow bow = hero.belongings.getItem(com.qsr.customspd.items.weapon.SpiritBow.class);
 		if (bow == null || hero.sprite == null || hero.sprite.parent == null) return;
-		PointF to = DungeonTilemap.raisedTileCenterToWorld(cell);
-		PointF from = new PointF(to.x - 6, to.y - 60 - Random.Int(30));
-		MissileSprite ms = (MissileSprite) hero.sprite.parent.recycle(MissileSprite.class);
+		final PointF to = DungeonTilemap.raisedTileCenterToWorld(cell);
+		final Char aim = Actor.findChar(cell);
+		//no chão cai em qualquer ponto da casa; no inimigo, no corpo dele
+		if (aim == null){
+			to.x += Random.Float(-6, 6);
+			to.y += Random.Float(-5, 5);
+		}
+		final float tilt = Random.Float(-8, 8);
+		//alturas bem diferentes: as flechas chegam espalhadas no tempo, como uma saraivada
+		PointF from = new PointF(to.x - tilt, to.y - 50 - Random.Int(90));
+		final com.watabou.noosa.Group parent = hero.sprite.parent;
+		MissileSprite ms = (MissileSprite) parent.recycle(MissileSprite.class);
 		ms.reset(from, to, bow.knockArrow(), null);
-		ms.callback = element(hero, ms, 36, null);
+		ms.callback = element(hero, ms, 36, new Callback() {
+			@Override
+			public void call() {
+				Char ch = Actor.findChar(cell);
+				if (ch != null && ch.alignment == Char.Alignment.ENEMY && ch.isAlive()){
+					StuckArrow.stickFrom(ch, tilt, 60, arrowColor(36));
+					ch.damage(bowDamage(hero, ch) * 3 / 2, Fists.this);
+				} else if (ch == null || ch != hero){
+					StuckArrow.ground(parent, to.x, to.y + 4, tilt, 60, arrowColor(36));
+				}
+			}
+		});
 	}
 
 	/** os poderes do arco do Arqueiro: a flecha voa e o efeito vem quando ela chega */
@@ -1068,17 +1089,21 @@ public class Fists extends Item {
 			ArcaneBow.afterShot(hero, target);
 			finish(hero, power, 1f);
 		} else if (power == 36){
-			//Chuva de Flechas: flechas caem na área
+			//Chuva de Flechas: a área redonda é só o limite. Dentro dela as flechas caem espalhadas,
+			//em pontos e tempos diferentes; todo inimigo dentro leva ao menos uma, o chão leva umas aqui e ali
 			Camera.main.shake(3f, 0.4f);
-			for (int n : PathFinder.NEIGHBOURS9){
-				int c = cell + n;
-				if (Dungeon.level.solid[c]) continue;
-				fall(hero, c);
-			}
-			for (Char ch : Hit.enemiesNear(cell, 2)){
-				if (!Dungeon.level.adjacent(ch.pos, cell) && ch.pos != cell) fall(hero, ch.pos);
-				StuckArrow.stick(hero, ch, arrowColor(power));
-				ch.damage(bowDamage(hero, ch) * 3 / 2, this);
+			int w = Dungeon.level.width();
+			int cx = cell % w, cy = cell / w;
+			for (int y = cy - 2; y <= cy + 2; y++){
+				for (int x = cx - 2; x <= cx + 2; x++){
+					if (x < 0 || y < 0 || x >= w || y >= Dungeon.level.height()) continue;
+					if ((x - cx) * (x - cx) + (y - cy) * (y - cy) > 5) continue; //redondo
+					int c = x + y * w;
+					if (Dungeon.level.solid[c]) continue;
+					Char ch = Actor.findChar(c);
+					if (ch != null && ch.alignment == Char.Alignment.ENEMY) fall(hero, c);
+					else if (ch == null && Random.Int(10) < 6) fall(hero, c);
+				}
 			}
 			finish(hero, power, 1f);
 		} else if (power == 37){

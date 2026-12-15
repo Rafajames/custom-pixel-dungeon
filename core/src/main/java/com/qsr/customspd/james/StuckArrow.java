@@ -15,16 +15,32 @@ public class StuckArrow extends Image {
 	private static final int MAX = 3;
 	private static final ArrayList<StuckArrow> ALL = new ArrayList<>();
 
-	private final Char target;
-	private final float ox, oy;
+	/** flecha cravada no chão: fica tanto tempo e depois some aos poucos */
+	private static final float GROUND_LIFE = 3f, GROUND_FADE = 1f;
+
+	private Char target;
+	private float ox, oy;
+	private float life = -1;
 
 	private StuckArrow(Char attacker, Char target, int color) {
+		this(target.sprite.x - attacker.sprite.x, target.sprite.y - attacker.sprite.y, color);
+		//só a metade de trás da flecha aparece: o meio dela fica no corpo, a ponta entrou
+		ox = target.sprite.width / 2f - width / 2f + Random.Float(-2, 2);
+		oy = target.sprite.height / 2f - height / 2f + Random.Float(-2, 2);
+	}
+
+	private StuckArrow(Char target, float dx, float dy, int color) {
+		this(dx, dy, color);
+		ox = target.sprite.width / 2f - width / 2f + Random.Float(-2, 2);
+		oy = target.sprite.height / 2f - height / 2f + Random.Float(-3, 0);
+	}
+
+	/** desenho e ângulo; dx/dy = direção em que a flecha vinha */
+	private StuckArrow(float dx, float dy, int color) {
 		super(Asset.getAssetFilePath(GeneralAsset.JAMES_ARROW_HALF));
-		this.target = target;
 		origin.set(width / 2f, height / 2f);
 		scale.set(0.8f);
 		//mesma conta de ângulo da flecha voando (MissileSprite), para ela ficar apontada para onde veio
-		float dx = target.sprite.x - attacker.sprite.x, dy = target.sprite.y - attacker.sprite.y;
 		if (dx == 0 && dy == 0) dx = 1;
 		angle = 135 - (float) (Math.atan2(dx, dy) / Math.PI * 180);
 		if (dx < 0) {
@@ -32,11 +48,7 @@ public class StuckArrow extends Image {
 			flipHorizontal = true;
 			updateFrame();
 		}
-		//só a metade de trás da flecha aparece: o meio dela fica no corpo, a ponta entrou
-		ox = target.sprite.width / 2f - width / 2f + Random.Float(-2, 2);
-		oy = target.sprite.height / 2f - height / 2f + Random.Float(-2, 2);
 		if (color != 0) hardlight(color);
-		follow();
 	}
 
 	/** crava uma flecha no alvo (chamado quando a flecha acerta) */
@@ -51,9 +63,43 @@ public class StuckArrow extends Image {
 			n++;
 		}
 		if (n >= MAX && oldest != null) oldest.unstick();
-		StuckArrow a = new StuckArrow(attacker, target, color);
+		add(target, new StuckArrow(attacker, target, color));
+	}
+
+	private static void add(Char target, StuckArrow a) {
+		a.target = target;
+		a.follow();
 		target.sprite.parent.add(a);
 		ALL.add(a);
+	}
+
+	private static boolean limit(Char target) {
+		if (target == null || !target.isAlive() || target.sprite == null || target.sprite.parent == null) return false;
+		int n = 0;
+		StuckArrow oldest = null;
+		for (StuckArrow a : ALL) {
+			if (a.target != target) continue;
+			if (oldest == null) oldest = a;
+			n++;
+		}
+		if (n >= MAX && oldest != null) oldest.unstick();
+		return true;
+	}
+
+	/** crava no alvo uma flecha que vinha na direção dx/dy (ex.: caindo do céu na Chuva de Flechas) */
+	public static void stickFrom(Char target, float dx, float dy, int color) {
+		if (!limit(target)) return;
+		add(target, new StuckArrow(target, dx, dy, color));
+	}
+
+	/** crava no chão, com a ponta em (x, y), uma flecha que vinha na direção dx/dy; some depois de um tempo */
+	public static void ground(com.watabou.noosa.Group parent, float x, float y, float dx, float dy, int color) {
+		if (parent == null) return;
+		StuckArrow a = new StuckArrow(dx, dy, color);
+		a.x = x - a.width / 2f + Random.Float(-3, 3);
+		a.y = y - a.height / 2f + Random.Float(-3, 1);
+		a.life = GROUND_LIFE + GROUND_FADE + Random.Float(0.4f);
+		parent.add(a);
 	}
 
 	private void follow() {
@@ -69,6 +115,13 @@ public class StuckArrow extends Image {
 
 	@Override
 	public void update() {
+		if (life >= 0) {
+			life -= com.watabou.noosa.Game.elapsed;
+			if (life <= 0) { killAndErase(); return; }
+			if (life < GROUND_FADE) alpha(life / GROUND_FADE);
+			super.update();
+			return;
+		}
 		if (!target.isAlive() || target.sprite == null || target.sprite.parent == null) {
 			unstick();
 			return;
