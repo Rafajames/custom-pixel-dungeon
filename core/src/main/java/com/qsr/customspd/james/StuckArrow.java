@@ -51,7 +51,7 @@ public class StuckArrow extends Image {
 			if (oldest == null) oldest = a;
 			n++;
 		}
-		if (n >= MAX && oldest != null) oldest.remove();
+		if (n >= MAX && oldest != null) oldest.unstick();
 		StuckArrow a = new StuckArrow(attacker, target, color);
 		target.sprite.parent.add(a);
 		ALL.add(a);
@@ -63,7 +63,7 @@ public class StuckArrow extends Image {
 		visible = target.sprite.visible;
 	}
 
-	private void remove() {
+	private void unstick() {
 		ALL.remove(this);
 		killAndErase();
 	}
@@ -71,7 +71,7 @@ public class StuckArrow extends Image {
 	@Override
 	public void update() {
 		if (!target.isAlive() || target.sprite == null || target.sprite.parent == null) {
-			remove();
+			unstick();
 			return;
 		}
 		follow();
