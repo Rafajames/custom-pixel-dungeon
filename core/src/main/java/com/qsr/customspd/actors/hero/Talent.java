@@ -448,7 +448,7 @@ public enum Talent {
 	public static class CounterAbilityTacker extends FlavourBuff{};
 
 	Asset asset;
-	int maxPoints;
+	public int maxPoints;
 
 	// tiers 1/2/3/4 start at levels 2/7/13/21
 	public static int[] tierLevelThresholds = new int[]{0, 2, 7, 13, 21, 31, 41}; //faixa 5 no nível 30, faixa 6 no 40
