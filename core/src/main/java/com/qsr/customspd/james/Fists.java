@@ -1002,12 +1002,20 @@ public class Fists extends Item {
 			//Tiro Perfurante: atravessa todos na linha
 			Sample.INSTANCE.play(Assets.Sounds.HIT_ARROW);
 			HashSet<Char> hit = new HashSet<>();
+			int last = hero.pos;
 			for (int c : new Ballistica(hero.pos, cell, Ballistica.STOP_SOLID).path){
 				if (c == hero.pos) continue;
 				if (Dungeon.level.solid[c]) break;
-				Fx.slash(c, 0xAADDFF);
+				last = c;
 				Char ch = Actor.findChar(c);
 				if (ch != null && ch.alignment == Char.Alignment.ENEMY) hit.add(ch);
+			}
+			//rastro reto da flecha, do arqueiro até onde ela parou, que some aos poucos
+			if (hero.sprite != null && hero.sprite.parent != null && last != hero.pos){
+				com.qsr.customspd.effects.Beam ray = new com.qsr.customspd.effects.Beam.LightRay(
+						hero.sprite.center(), DungeonTilemap.raisedTileCenterToWorld(last));
+				ray.hardlight(arrowColor(power));
+				hero.sprite.parent.add(ray);
 			}
 			//uma flecha só: fica cravada no último inimigo da linha
 			StuckArrow.stick(hero, farthest(hero, hit), arrowColor(power));
