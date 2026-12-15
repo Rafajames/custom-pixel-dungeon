@@ -87,3 +87,42 @@ em qualquer personagem novo.**
   (`PowerCore.setQuick`). Vale para todos os personagens novos, inclusive o Arqueiro.
 - Ainda repetido: os talentos das faixas 5 e 6 (Lendária/Mítica, iguais para todos) usam ícones
   do Lutador.
+
+## Espadachim Espectral: crítica (15/12, segunda rodada)
+
+Pedido do James: fazer sentido com a história de espectro. Gelo deve vir de encostar a lâmina,
+e a forma de espectro (Máscara) deve aparecer nos poderes.
+
+**Hoje**
+- Poderes: Passo Sombra (faixa 1), Lâmina Esmeralda (2), Toque do Além (3), Duplo Espectral (4).
+  Faixas 5 e 6 vazias.
+- Os poderes batem com o soco do Lutador, não com a Katana de Gelo. Só o golpe comum congela.
+- A Lâmina Esmeralda é verde: não combina com espectro nem com gelo.
+- Com a Máscara ligada, nenhum poder funciona (`Fists.choose` checa `Phasing.blocks`). A forma
+  de espectro e os poderes nunca se encontram.
+
+**O que combina com a história**
+- **Passo Sombra** (ok): aparecer do outro lado do inimigo é de espectro. Trocar o soco pelo dano da katana.
+- **Lâmina Esmeralda** → **Lâmina Gélida** (faixa 2): corte azul-branco em linha reta, dano da katana,
+  e congela quem é atingido. Mesmo jeito da Flecha de Gelo do Arqueiro.
+- **Toque do Além** → **Toque Gélido** (faixa 3): o toque que você citou. Encosta no inimigo,
+  congela e, se ele já estiver congelado, o gelo quebra com dano dobrado (como a katana faz hoje).
+- **Duplo Espectral** (ok): a cópia combina com espectro. Manter.
+
+**Faixas 5 e 6 (hoje vazias)**
+- Faixa 5, **Névoa Gélida**: uma nuvem de gelo em volta de você por alguns turnos. Quem entra
+  fica lento e, se você andar dentro dela, congela.
+- Faixa 6, **Investida Espectral**: você atravessa parede em linha reta, como espectro, e congela
+  quem está no caminho. Dá a ligação direta com a Máscara: o poder só funciona quando você
+  está de espectro, e a Máscara libera o uso dele.
+
+**Ícones e textos**
+- Os 4 poderes têm ícone próprio, mas a Lâmina Esmeralda é verde e precisa virar azul.
+- As duas subclasses (Ceifador e Véu) usam o mesmo ícone do Campeão, e as 3 habilidades
+  (Dança das Lâminas, Execução, Véu Espectral) usam o mesmo ícone de Marca da Morte, que também
+  é usado pelas habilidades do Necromante.
+- A Máscara já está certa: "Você atravessa paredes, cai nos buracos sem se ferir... mas não pode atacar."
+
+**Sugestão de ordem**: (1) poderes usam a katana e a Lâmina vira gélida; (2) Toque Gélido;
+(3) faixas 5 e 6; (4) ícones próprios.
+Espera ok do James antes de mudar qualquer coisa. Katana fica como está.
