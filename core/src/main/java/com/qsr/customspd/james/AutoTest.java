@@ -562,6 +562,7 @@ public class AutoTest {
 				String pick = floors.contains("1") ? "1" : floors.get(Math.min(1, floors.size() - 1));
 				floors = new ArrayList<>(java.util.Collections.singletonList(pick));
 			}
+			if (DanoShow.ON) floors = DanoShow.pick(floors);
 			log("INICIO " + floors.size() + " andares");
 			next();
 			return;
@@ -603,6 +604,7 @@ public class AutoTest {
 			GameScene.updateFog();
 		}
 		if (frames < 50) return;
+		if (DanoShow.ON) DanoShow.frame(DIR);
 
 		// última foto: a janela do botão "Ir para o andar"
 		if (index == floors.size() - 1) {

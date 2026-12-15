@@ -10,6 +10,7 @@ import com.qsr.customspd.items.weapon.Weapon;
 import com.qsr.customspd.items.weapon.SpiritBow;
 import com.qsr.customspd.items.weapon.melee.Katana;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 
@@ -23,23 +24,31 @@ public class DanoShow {
 	public static final boolean ON = "dano".equals(System.getenv("JAMES_VITRINE"));
 
 	private static final int ROLLS = 3000, LEVEL = 50, WEAPON = 15;
-	private static boolean done = false;
+	/** escolhe 10 andares: os 2 últimos e 8 sorteados entre os demais */
+	public static ArrayList<String> pick(ArrayList<String> all) {
+		if (all.size() <= 10) return all;
+		ArrayList<String> rest = new ArrayList<>(all.subList(0, all.size() - 2));
+		ArrayList<String> chosen = new ArrayList<>();
+		java.util.Collections.shuffle(rest, new java.util.Random());
+		for (int i = 0; i < 8; i++) chosen.add(rest.get(i));
+		chosen.add(all.get(all.size() - 2));
+		chosen.add(all.get(all.size() - 1));
+		return chosen;
+	}
 
+	/** chamado em cada andar escolhido, depois que o herói chega nele */
 	public static void frame(String dir) {
-		if (done) return;
-		done = true;
 		Hero hero = Dungeon.hero;
 		if (hero == null) {
 			AutoTest.log("FALHA dano: sem herói");
-			AutoTest.finish();
 			return;
 		}
 		try {
+			AutoTest.log("DANO andar " + Dungeon.levelName);
 			run(hero);
 		} catch (Throwable e) {
-			AutoTest.log("FALHA dano: " + e);
+			AutoTest.log("FALHA dano " + Dungeon.levelName + ": " + e);
 		}
-		AutoTest.finish();
 	}
 
 	private static void run(Hero hero) {

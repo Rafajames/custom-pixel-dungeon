@@ -34,7 +34,7 @@ import java.util.Arrays;
  */
 public class Vitrine {
 
-	public static final boolean ON = System.getenv("JAMES_VITRINE") != null && !System.getenv("JAMES_VITRINE").isEmpty();
+	public static final boolean ON = System.getenv("JAMES_VITRINE") != null && !System.getenv("JAMES_VITRINE").isEmpty() && !"dano".equals(System.getenv("JAMES_VITRINE"));
 
 	/** JAMES_VITRINE=vazio grava a Varinha do Vazio; qualquer outro valor, a do vento */
 	private static final boolean VOID = ON && System.getenv("JAMES_VITRINE").trim().equals("vazio");
