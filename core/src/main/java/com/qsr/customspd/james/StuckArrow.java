@@ -48,8 +48,17 @@ public class StuckArrow extends Image {
 			flipHorizontal = true;
 			updateFrame();
 		}
-		if (color != 0) hardlight(color);
+		if (color != 0) paint(this, color);
 	}
+
+	/** pinta a flecha com a cor do elemento. O dourado da Chuva vai por cima do verde do desenho
+	 *  (misturado ele virava verde-oliva); as outras cores multiplicam o desenho, como antes. */
+	public static void paint(com.watabou.noosa.Visual v, int color) {
+		if (color == GOLD) v.tint(color, 0.85f);
+		else v.hardlight(color);
+	}
+
+	public static final int GOLD = 0xFFE066;
 
 	/** crava uma flecha no alvo (chamado quando a flecha acerta) */
 	public static void stick(Char attacker, Char target, int color) {

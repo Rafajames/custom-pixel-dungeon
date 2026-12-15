@@ -915,7 +915,7 @@ public class Fists extends Item {
 	private static int arrowColor(int power){
 		switch (power){
 			case 35: return 0x99E6FF; //gelo
-			case 36: return 0xFFE066; //chuva: faíscas douradas
+			case 36: return StuckArrow.GOLD; //chuva: faíscas douradas
 			case 37: return 0xFF7722; //fogo
 			case 43: return 0xFF3344; //marca: sangue
 			case 44: return 0xCC77FF; //salto: arcano roxo
@@ -937,7 +937,7 @@ public class Fists extends Item {
 
 	/** pinta a flecha e prende o rastro nela; devolve o aviso de chegada que desliga tudo */
 	private static Callback element(Hero hero, final MissileSprite ms, int power, final Callback onHit){
-		ms.hardlight(arrowColor(power));
+		StuckArrow.paint(ms, arrowColor(power));
 		final com.watabou.noosa.particles.Emitter trail = new com.watabou.noosa.particles.Emitter();
 		hero.sprite.parent.add(trail);
 		trail.pos(ms);
