@@ -941,7 +941,7 @@ public class Fists extends Item {
 		final com.watabou.noosa.particles.Emitter trail = new com.watabou.noosa.particles.Emitter();
 		hero.sprite.parent.add(trail);
 		trail.pos(ms);
-		if (power != 31) trail.pour(arrowTrail(power), power == 37 ? 0.008f : 0.015f);
+		if (power != 31) trail.pour(arrowTrail(power), power == 37 ? 0.008f : power == 36 ? 0.05f : 0.015f);
 		//Tiro Perfurante: redemoinho de luz girando em volta da flecha
 		final Spiral spiral = power == 31 ? new Spiral(ms, arrowColor(power)) : null;
 		if (spiral != null) hero.sprite.parent.add(spiral);
@@ -962,7 +962,8 @@ public class Fists extends Item {
 	private static class Spiral extends com.watabou.noosa.Gizmo {
 		private final MissileSprite arrow;
 		private final int color;
-		private float phase = 0, wait = 0;
+		private PointF last = null;
+		private float travelled = 0;
 
 		Spiral(MissileSprite arrow, int color){
 			this.arrow = arrow;
@@ -973,22 +974,27 @@ public class Fists extends Item {
 		public void update() {
 			super.update();
 			if (parent == null || arrow.speed == null) return;
-			float len = (float) Math.sqrt(arrow.speed.x * arrow.speed.x + arrow.speed.y * arrow.speed.y);
+			PointF c = arrow.center();
+			if (last == null){ last = c; return; }
+			float dx = c.x - last.x, dy = c.y - last.y;
+			float len = (float) Math.sqrt(dx * dx + dy * dy);
 			if (len < 0.01f) return;
 			//perpendicular ao voo
-			float px = -arrow.speed.y / len, py = arrow.speed.x / len;
-			PointF c = arrow.center();
-			phase += com.watabou.noosa.Game.elapsed * 28f;
-			wait -= com.watabou.noosa.Game.elapsed;
-			if (wait > 0) return;
-			wait = 0.012f;
-			for (int k = 0; k < 2; k++){
-				float off = 4.5f * (float) Math.sin(phase + k * Math.PI);
-				com.watabou.noosa.particles.PixelParticle p = (com.watabou.noosa.particles.PixelParticle)
-						parent.recycle(com.watabou.noosa.particles.PixelParticle.Shrinking.class);
-				p.reset(c.x + px * off, c.y + py * off, k == 0 ? 0xFFFFFF : color, 2f, 0.45f);
-				parent.add(p);
+			float px = -dy / len, py = dx / len;
+			//pontos a cada 1 pixel do caminho, girando pela distância: a hélice fica contínua
+			for (float d = 0; d < len; d += 1f){
+				float t = travelled + d;
+				float ax = last.x + dx * d / len, ay = last.y + dy * d / len;
+				for (int k = 0; k < 2; k++){
+					float off = 4f * (float) Math.sin(t * 0.45f + k * Math.PI);
+					com.watabou.noosa.particles.PixelParticle p = (com.watabou.noosa.particles.PixelParticle)
+							parent.recycle(com.watabou.noosa.particles.PixelParticle.Shrinking.class);
+					p.reset(ax + px * off, ay + py * off, k == 0 ? 0xFFFFFF : color, 1.5f, 0.3f);
+					parent.add(p);
+				}
 			}
+			travelled += len;
+			last = c;
 		}
 	}
 
