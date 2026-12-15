@@ -910,6 +910,7 @@ enum class GeneralAsset(override val path: String) : Asset {
     JAMES_SEISMIC_HAMMER("sprites/items/james_seismic_hammer.png"),
     JAMES_ICE_KATANA("sprites/items/james_ice_katana.png"),
     JAMES_ARROWS("sprites/items/james_arrows.png"),
+    JAMES_ARROW_HALF("sprites/items/james_arrow_half.png"),
     JAMES_STAFF_METEOR("sprites/items/james_staff_meteor.png"),
     JAMES_STAFF_VAMPIRE("sprites/items/james_staff_vampire.png"),
     JAMES_STAFF_STORM("sprites/items/james_staff_storm.png"),

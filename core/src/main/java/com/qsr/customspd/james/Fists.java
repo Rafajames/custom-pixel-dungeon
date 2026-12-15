@@ -1009,10 +1009,9 @@ public class Fists extends Item {
 				Char ch = Actor.findChar(c);
 				if (ch != null && ch.alignment == Char.Alignment.ENEMY) hit.add(ch);
 			}
-			for (Char ch : hit){
-				StuckArrow.stick(hero, ch, arrowColor(power));
-				ch.damage(bowDamage(hero, ch) * 2, this);
-			}
+			//uma flecha só: fica cravada no último inimigo da linha
+			StuckArrow.stick(hero, farthest(hero, hit), arrowColor(power));
+			for (Char ch : hit) ch.damage(bowDamage(hero, ch) * 2, this);
 			ArcaneBow.afterShot(hero, hit.isEmpty() ? null : hit.iterator().next());
 			finish(hero, power, 1f);
 		} else if (power == 35){
@@ -1053,8 +1052,8 @@ public class Fists extends Item {
 				Fx.burst(c, 0xFF6600, 12);
 				hit.addAll(Hit.enemiesNear(c, 1));
 			}
+			StuckArrow.stick(hero, farthest(hero, hit), arrowColor(power));
 			for (Char ch : hit){
-				StuckArrow.stick(hero, ch, arrowColor(power));
 				ch.damage(bowDamage(hero, ch) * 4, this);
 				if (ch.isAlive()) Buff.affect(ch, Burning.class).reignite(ch);
 			}
@@ -1072,6 +1071,15 @@ public class Fists extends Item {
 			ArcaneBow.afterShot(hero, target);
 			finish(hero, power, 1f);
 		}
+	}
+
+	/** o inimigo mais longe do herói (onde a flecha que atravessa a linha para) */
+	private static Char farthest(Hero hero, java.util.Collection<Char> chars){
+		Char far = null;
+		for (Char ch : chars){
+			if (far == null || Dungeon.level.trueDistance(hero.pos, ch.pos) > Dungeon.level.trueDistance(hero.pos, far.pos)) far = ch;
+		}
+		return far;
 	}
 
 	/** Salto Arcano: pula para longe do inimigo mais perto e atira nele */

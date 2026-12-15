@@ -8,7 +8,7 @@ import com.watabou.utils.Random;
 
 import java.util.ArrayList;
 
-/** Flecha cravada no inimigo: acompanha o desenho dele e some quando ele morre (só visual). */
+/** Flecha cravada no inimigo (só a metade de trás aparece): acompanha o desenho dele e some quando ele morre (só visual). */
 public class StuckArrow extends Image {
 
 	/** no máximo tantas flechas visíveis em cada inimigo */
@@ -19,7 +19,7 @@ public class StuckArrow extends Image {
 	private final float ox, oy;
 
 	private StuckArrow(Char attacker, Char target, int color) {
-		super(Asset.getAssetFilePath(GeneralAsset.SPIRIT_ARROW));
+		super(Asset.getAssetFilePath(GeneralAsset.JAMES_ARROW_HALF));
 		this.target = target;
 		origin.set(width / 2f, height / 2f);
 		scale.set(0.8f);
@@ -32,10 +32,9 @@ public class StuckArrow extends Image {
 			flipHorizontal = true;
 			updateFrame();
 		}
-		//um pouco recuada, como se a ponta tivesse entrado no corpo
-		float len = (float) Math.sqrt(dx * dx + dy * dy);
-		ox = target.sprite.width / 2f - width / 2f + Random.Float(-3, 3) - dx / len * 3;
-		oy = target.sprite.height / 2f - height / 2f + Random.Float(-3, 2) - dy / len * 3;
+		//só a metade de trás da flecha aparece: o meio dela fica no corpo, a ponta entrou
+		ox = target.sprite.width / 2f - width / 2f + Random.Float(-2, 2);
+		oy = target.sprite.height / 2f - height / 2f + Random.Float(-2, 2);
 		if (color != 0) hardlight(color);
 		follow();
 	}
