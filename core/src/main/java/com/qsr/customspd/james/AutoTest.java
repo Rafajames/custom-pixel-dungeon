@@ -492,7 +492,7 @@ public class AutoTest {
 			for (int i = 0; i < Cheats.KEYS.length; i++) Cheats.set(i, i == 0 || i == 1);
 			if (index < 0) {
 				SPDSettings.intro(false);
-				GamesInProgress.selectedClass = CopyShow.ON ? HeroClass.SUMMONER : FistShow.ON ? HeroClass.FIGHTER : HeroClass.ARCHER;
+				GamesInProgress.selectedClass = CopyShow.ON ? HeroClass.SUMMONER : FistShow.ON || DanoShow.ON ? HeroClass.FIGHTER : HeroClass.ARCHER;
 				GamesInProgress.curSlot = 1;
 				Dungeon.hero = null;
 				Dungeon.daily = Dungeon.dailyReplay = false;
@@ -572,6 +572,7 @@ public class AutoTest {
 				if (CopyShow.ON) CopyShow.frame(DIR);
 				else if (BowShow.ON) BowShow.frame(DIR);
 				else if (FistShow.ON) FistShow.frame(DIR);
+				else if (DanoShow.ON) DanoShow.frame(DIR);
 				else if (MapShow.ON) MapShow.frame(DIR);
 				else if (TownShow.ON) TownShow.frame(DIR);
 				else if (AmuletShow.ON) AmuletShow.frame(DIR);
