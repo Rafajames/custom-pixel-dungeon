@@ -1,0 +1,15 @@
+# Lutador
+
+## Pronto (main, 15/12)
+- Poderes por nível no menu da Faixa do Campeão; dano soma as **Luvas de Combate** (+3 por nível).
+- Poderes: os antigos + **Contra-Ataque** (faixa 4), **Arremesso** (faixa 5), **Aura Suprema** (faixa 6).
+  A Onda Ancestral (feixe, "poder de mago") saiu.
+- Talentos próprios (`FighterTalents.java`): Faixa Apertada, Guarda Firme, Sequência; Pugilista
+  (Jab duplo, Gancho, Nocaute, 15% de atordoar); Mestre Marcial (Desvio, Quebra-guarda, Postura de ferro).
+- Ícones próprios das subclasses e habilidades. Luvas redesenhadas a partir das luvas do Shattered.
+
+## Preferências do James
+- Foi o modelo para os outros. Aprovou tudo ("Perfeito").
+
+## Falta
+- Boneco ainda com 16 px de largura. Nada pedido além disso.

@@ -1,0 +1,22 @@
+# Varinhas
+
+## Pronto (main)
+- **Terra**: pedra mágica (desenho do James), tamanho pela força; especial derruba pedra grande em
+  cada inimigo. Lama sem nenhum efeito contínuo.
+- **Vento** (`WindWand.java`): nuvem grossa lenta que atravessa um inimigo, sem empurrar nem cortar;
+  especial vira neblina que tapa a visão.
+- **Vazio**: buraco preto no chão que puxa (2 turnos), implosão no especial, apaga efeitos bons;
+  no +10 o extra engole tranca (porta vira chão, baú vira itens).
+- **Especial de área** (3 ou 4 cargas) sai direto, com carga curta, em toda varinha e todo herói.
+- **Ataque extra** (10 cargas, varinha cheia): só para o que muda o ambiente; abre janelinha de
+  escolha e tem carga longa (anel arco-íris). Desintegração +10: desintegrar parede (o tiro já
+  atravessa paredes).
+
+## Preferências do James
+- Não gosta de brilho em raios, órbitas e muitas partículas. Cone de cargas como o fogo ficou estranho.
+
+## Falta
+- **+15: "transformar a sala"** (10 cargas, ~30 turnos) para cada varinha: gelo neve, fogo lava,
+  vento nuvem, raio tempestade, terra lama e pedras, corrosão pântano ácido etc. (lista na memória
+  do projeto). James ainda não disse por qual começar. Prévias em GIF, em grupos.
+- Interação com água (borrifo apaga fogo, alvo molhado) sem resposta.

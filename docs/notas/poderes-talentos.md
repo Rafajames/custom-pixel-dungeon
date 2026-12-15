@@ -1,0 +1,25 @@
+# Poderes, talentos e menu de botão (personagens novos)
+
+## Pronto (no main)
+- **Poder é botão, não talento.** Os poderes liberam sozinhos por nível de faixa
+  (níveis 2, 7, 13, 21, 31 e 41), sem gastar ponto, e não ocupam vaga na árvore (`Fists.byLevel`).
+- **Menu igual ao Livro Sagrado do Clérigo**: tocar no tesouro do personagem abre o menu
+  (Faixa do Campeão, Máscara Espectral, Sino dos Pactos, Lanterna das Almas; no Arqueiro, o arco).
+  Em cima fica a ação do próprio tesouro. Código: `WndPowers`, `WndBowPowers`.
+- **Botão de ação**: segurar um poder no menu deixa ele no **botão do canto direito** (como o
+  Livro Sagrado). **Nunca** pôr atalho na barra de baixo (`PowerCore.setQuick`). Vale para todos.
+- Energia dos poderes fica no buff `PowerCore`.
+- Sem livro de habilidades nos personagens novos. A runa vem da missão do Runista (Mestre Teobaldo,
+  irmão do Fabricante de Varinhas), não do kit inicial.
+- Faixas 5 (Lendária, nível 30) e 6 (Mítica, nível 40). Talentos próprios por personagem
+  (ex.: `FighterTalents.java`).
+
+## Preferências do James
+- Poder tem que **combinar com a arma e o tema**; o dano vem da arma do personagem (arco, luvas,
+  katana...), não do soco genérico (`Fists.punch`).
+- Talentos não podem ser genéricos (só +dano, sangrar etc. com números diferentes).
+
+## Falta
+- Espectral, Invocador e Necromante: poderes ainda usam o soco; faltam poderes nas faixas vazias;
+  talentos ainda genéricos (`ClassTalents.E`). Ver cada personagem em [personagens/](personagens/).
+- Com a Máscara do Espectral ligada nenhum poder funciona (`Fists.choose`).

@@ -1,0 +1,30 @@
+# Notas curtas por assunto (ler isto primeiro)
+
+Resumo para conversas novas: em vez de ler todo o histórico, leia só o arquivo do assunto.
+Cada arquivo tem: **o que está pronto**, **o que o James prefere** e **o que falta**.
+Atualize o arquivo do assunto quando algo mudar (curto, sem histórico).
+
+| Assunto | Arquivo |
+|---|---|
+| Regras de trabalho (prévia antes do main etc.) | [regras-de-trabalho.md](regras-de-trabalho.md) |
+| Arte (estilo Shattered, referências, ícones) | [arte.md](arte.md) |
+| Poderes, talentos e menu de botão | [poderes-talentos.md](poderes-talentos.md) |
+| Personagens (um por um) | [personagens/](personagens/) |
+| Equilíbrio, dano e modos (Difícil, Cargas infinitas) | [equilibrio.md](equilibrio.md) |
+| Chefes, mini chefes e chefe final | [chefes.md](chefes.md) |
+| História (Sacerdotisa, amuleto falso, resgates) | [historia.md](historia.md) |
+| Povoados e missões | [povoados.md](povoados.md) |
+| Regiões, andares e menu dos andares | [regioes-andares.md](regioes-andares.md) |
+| Varinhas | [varinhas.md](varinhas.md) |
+| Itens, ferreiro e armas | [itens-ferreiro.md](itens-ferreiro.md) |
+| Cenário (gramas, água, elementos) | [cenario.md](cenario.md) |
+| Tela de título, logo, ícone, atualização | [interface.md](interface.md) |
+| Mods | [mods.md](mods.md) |
+| Publicação, CI e testes | [publicacao-ci.md](publicacao-ci.md) |
+
+Personagens: [Lutador](personagens/lutador.md) · [Arqueiro Arcano](personagens/arqueiro.md) ·
+[Espadachim Espectral](personagens/espectral.md) · [Invocador](personagens/invocador.md) ·
+[Necromante](personagens/necromante.md) · [Elemental](personagens/elemental.md)
+
+Detalhe completo, quando precisar: `docs/personagens/CRITICA.md`, `docs/ROADMAP.md`,
+`docs/FLUXO.md`, `docs/regioes/`, `docs/CHANGELOG.md`.
