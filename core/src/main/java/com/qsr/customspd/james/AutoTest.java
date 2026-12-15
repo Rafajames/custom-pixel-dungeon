@@ -570,6 +570,7 @@ public class AutoTest {
 		if (Vitrine.ON) {
 			if (frames >= 20) {
 				if (CopyShow.ON) CopyShow.frame(DIR);
+				else if (BowShow.ON) BowShow.frame(DIR);
 				else if (MapShow.ON) MapShow.frame(DIR);
 				else if (TownShow.ON) TownShow.frame(DIR);
 				else if (AmuletShow.ON) AmuletShow.frame(DIR);
@@ -853,8 +854,7 @@ public class AutoTest {
 	}
 
 	private static void items() {
-		Class<?>[] all = {Staves.Vampire.class, Staves.Void.class, WindWand.class,
-				Bows.Short.class, Bows.Long.class, Bows.Elven.class, Bows.Dragon.class};
+		Class<?>[] all = {Staves.Vampire.class, Staves.Void.class, WindWand.class};
 		for (Class<?> type : all) {
 			try {
 				Item item = (Item) com.watabou.utils.Reflection.newInstance(type);
@@ -925,7 +925,22 @@ public class AutoTest {
 			Hero hero = Dungeon.hero;
 			com.qsr.customspd.actors.hero.HeroClass cls = hero.heroClass;
 			int[] own = Fists.powersOf(cls);
-			if (own != null) {
+			if (cls == com.qsr.customspd.actors.hero.HeroClass.ARCHER) {
+				//Arqueiro: os poderes vêm do arco pelo nível, sem talento, e gastam flecha
+				int oldLvl = hero.lvl;
+				hero.lvl = 1;
+				boolean ok = !Fists.unlocked(own[0]);
+				hero.lvl = ArcaneBow.level(1);
+				ok &= Fists.unlocked(own[0]) && !Fists.unlocked(own[1]) && ArcaneBow.tier(hero) == 1;
+				hero.lvl = ArcaneBow.level(6);
+				ok &= Fists.unlocked(own[5]) && ArcaneBow.tier(hero) == 6;
+				hero.lvl = oldLvl;
+				ok &= Fists.powerTalents(cls, 1).isEmpty() && Arrows.count(hero) >= 1;
+				int before = Arrows.count(hero);
+				ok &= Arrows.spend(hero) && (Cheats.charges() || Arrows.count(hero) == before - 1);
+				Arrows.give(hero, 1);
+				log((ok ? "OK" : "FALHA") + " arco do arqueiro libera poderes por nivel e gasta flecha");
+			} else if (own != null) {
 				com.qsr.customspd.actors.hero.Talent first = com.qsr.customspd.actors.hero.Talent.ofPower(own[0]);
 				boolean ok = hero.buff(PowerCore.class) != null && hero.belongings.getItem(Fists.class) == null
 						&& hero.pointsInTalent(first) == 0 && !Fists.unlocked(own[0]) && PowerShortcut.find(hero, own[0]) == null;
@@ -955,7 +970,8 @@ public class AutoTest {
 				for (java.util.LinkedHashMap<com.qsr.customspd.actors.hero.Talent, Integer> tier : t) if (tier.size() > 4) throw new Exception("faixa com " + tier.size() + " talentos");
 				int capacity = 0, earned = base;
 				for (java.util.LinkedHashMap<com.qsr.customspd.actors.hero.Talent, Integer> tier : t) for (com.qsr.customspd.actors.hero.Talent x : tier.keySet()) capacity += x.maxPoints();
-				log((n == powers.length && capacity <= earned ? "OK" : "FALHA") + " poderes " + c.name() + " talentos=" + n
+				int want = c == com.qsr.customspd.actors.hero.HeroClass.ARCHER ? 0 : powers.length;
+				log((n == want && capacity <= earned ? "OK" : "FALHA") + " poderes " + c.name() + " talentos=" + n
 						+ " capacidade=" + capacity + " pontos=" + earned);
 			}
 		} catch (Throwable e) {
@@ -1733,7 +1749,7 @@ public class AutoTest {
 				com.qsr.customspd.items.wands.Wand w = (com.qsr.customspd.items.wands.Wand) com.watabou.utils.Reflection.newInstance(c);
 				if (w.emitter() != null) made++;
 			}
-			Item bow = new Bows.Short();
+			Item bow = new Staves.Void();
 			bow.rarity = 3;
 			com.qsr.customspd.items.weapon.melee.MagesStaff staffFx =
 					new com.qsr.customspd.items.weapon.melee.MagesStaff(new com.qsr.customspd.items.wands.WandOfFireblast());

@@ -148,7 +148,8 @@ public class ClassTalents {
 	public static Talent[] of(HeroClass cls) {
 		switch (cls) {
 			case FIGHTER: return new Talent[]{Talent.FT_QUICK_HANDS, Talent.FT_GUARD, Talent.FT_PROTEIN, Talent.FT_BREATH, Talent.FT_HEAVY_FIST, Talent.FT_COUNTER, Talent.FT_KNOCKOUT, Talent.FT_COMBO, Talent.FT_LAST_ROUND};
-			case ARCHER: return new Talent[]{Talent.AR_BARBED, Talent.AR_HUNTER_MEAL, Talent.AR_FOCUS, Talent.AR_LEAF_CLOAK, Talent.AR_VENOM, Talent.AR_FLASH_ARROW, Talent.AR_RECOVER, Talent.AR_SHARP_EYE, Talent.AR_LAST_ARROW};
+			//Arqueiro: faixa 1 e faixa 2 com 4 cada (os poderes vêm do arco, não ocupam vaga)
+			case ARCHER: return new Talent[]{Talent.AR_STEADY, Talent.AR_HUNTER_MEAL, Talent.AR_FOCUS, Talent.AR_BARBED, Talent.AR_LIGHT_STEP, Talent.AR_VENOM, Talent.AR_ARCANE_RELOAD, Talent.AR_SHARP_EYE};
 			case SPECTRAL: return new Talent[]{Talent.SP_COLD_TOUCH, Talent.SP_ETHEREAL, Talent.SP_SPIRIT_STEP, Talent.SP_OFFERING, Talent.SP_HAUNT, Talent.SP_SOUL_CUT, Talent.SP_ECHO, Talent.SP_PHASE, Talent.SP_VENGEFUL};
 			case SUMMONER: return new Talent[]{Talent.SU_BOND, Talent.SU_SHARED_MEAL, Talent.SU_RUNE_WARD, Talent.SU_MARK, Talent.SU_PACK, Talent.SU_TRIBUTE, Talent.SU_CHANNEL, Talent.SU_CIRCLE, Talent.SU_MASTERY};
 			//o Clérigo agora usa os talentos do Shattered (Talent.initClassTalents)

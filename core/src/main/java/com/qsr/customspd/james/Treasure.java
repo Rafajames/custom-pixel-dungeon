@@ -159,7 +159,9 @@ public abstract class Treasure extends Artifact {
 			Sample.INSTANCE.play(Assets.Sounds.ATK_SPIRITBOW);
 			for (Char ch : Dungeon.level.mobs.toArray(new Char[0])) {
 				if (ch.alignment != Char.Alignment.ENEMY || !Dungeon.level.heroFOV[ch.pos]) continue;
-				hero.sprite.parent.addToFront(new Lightning(hero.pos, ch.pos, null));
+				if (bow != null) ((com.qsr.customspd.sprites.MissileSprite) hero.sprite.parent.recycle(com.qsr.customspd.sprites.MissileSprite.class))
+						.reset(hero.sprite, ch.pos, bow.knockArrow(), null);
+				else hero.sprite.parent.addToFront(new Lightning(hero.pos, ch.pos, null));
 				Fx.burst(ch.pos, 0xFFFFFF, 10);
 				ch.damage(Random.NormalIntRange(3 + hero.lvl, 8 + 2 * hero.lvl) + bonus, this);
 			}

@@ -577,6 +577,12 @@ public class Generator {
 		}
 		categoryProbs.put( cat, categoryProbs.get( cat ) - 1);
 
+		//Arqueiro: metade das varinhas vira pacote de flechas (munição dos poderes do arco)
+		if (cat == Category.WAND && Dungeon.hero != null
+				&& Dungeon.hero.heroClass == com.qsr.customspd.actors.hero.HeroClass.ARCHER && Random.Int(2) == 0) {
+			return new com.qsr.customspd.james.Arrows();
+		}
+
 		if (cat == Category.SEED) {
 			//We specifically use defaults for seeds here because, unlike other item categories
 			// their predominant source of drops is grass, not levelgen. This way the majority

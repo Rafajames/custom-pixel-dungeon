@@ -804,7 +804,18 @@ public abstract class Char extends Actor {
 			c.recover(src);
 		}
 		if (this.buff(Frost.class) != null){
-			Buff.detach( this, Frost.class );
+			//Flecha de Gelo do Arqueiro: o primeiro golpe não quebra o gelo e estilhaça (dano extra)
+			com.qsr.customspd.james.Fists.FrostLock lock = buff(com.qsr.customspd.james.Fists.FrostLock.class);
+			if (lock != null){
+				lock.detach();
+				dmg = Math.round(dmg * 1.3f);
+				if (sprite != null) com.qsr.customspd.james.Fx.burst(pos, 0xCCF4FF, 14);
+			} else {
+				Buff.detach( this, Frost.class );
+			}
+		}
+		if (alignment != Alignment.ALLY && this.buff(com.qsr.customspd.james.Fists.HunterMark.class) != null){
+			dmg = Math.round(dmg * 1.3f);
 		}
 		if (this.buff(MagicalSleep.class) != null){
 			Buff.detach(this, MagicalSleep.class);

@@ -192,9 +192,9 @@ public abstract class Level implements Bundlable {
 
 			addItemToSpawn(Generator.random(Generator.Category.FOOD));
 
-			//arcos novos, só nas partidas de Arqueiro
-			if (Dungeon.hero.heroClass == com.qsr.customspd.actors.hero.HeroClass.ARCHER && Random.Int(7) == 0){
-				addItemToSpawn(com.qsr.customspd.james.Bows.random());
+			//flechas para os poderes do arco, só nas partidas de Arqueiro
+			if (Dungeon.hero.heroClass == com.qsr.customspd.actors.hero.HeroClass.ARCHER){
+				addItemToSpawn(new com.qsr.customspd.james.Arrows());
 			}
 
 			if (Dungeon.isChallenged(Challenges.DARKNESS)){

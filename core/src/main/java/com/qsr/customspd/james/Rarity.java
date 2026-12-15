@@ -41,12 +41,8 @@ public class Rarity {
 	public static String info(Item item) {
 		if (item.rarity == 0) return "";
 		String text = "\n\nRaridade " + NAMES[item.rarity] + ": +" + Math.round((BONUS[item.rarity] - 1) * 100) + "% de dano";
-		if (item instanceof Bows.Base) {
-			if (item.rarity >= 2) text += " e " + (item.rarity == 2 ? 15 : 30) + "% de chance de ricochetear";
-		} else {
-			text += ", " + item.rarity + " carga(s) a mais";
-			if (item.rarity >= 2) text += " e " + (item.rarity == 2 ? 15 : 30) + "% de chance de não gastar carga";
-		}
+		text += ", " + item.rarity + " carga(s) a mais";
+		if (item.rarity >= 2) text += " e " + (item.rarity == 2 ? 15 : 30) + "% de chance de não gastar carga";
 		return text + ".";
 	}
 

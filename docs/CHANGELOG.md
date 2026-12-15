@@ -1,5 +1,24 @@
 # Changelog
 
+## Arqueiro Arcano: o arco que evolui
+
+- O Arqueiro fica com **um arco só**, o Arco Espiritual. A cada faixa de talento (níveis 2, 7, 13, 21, 31 e 41)
+  ele ganha uma propriedade e **libera um poder novo**, sem gastar ponto de talento:
+  Flecha Arcana (quase não erra), Ponta Gelada (deixa lento), Corda Leve (atira mais rápido),
+  Escama de Dragão (incendeia), Olho de Águia (mais dano de longe) e Flecha Gêmea (às vezes acerta duas vezes).
+- **Menu do arco**, igual ao Livro Sagrado do Clérigo: toque no arco na mochila e escolha **PODERES**.
+  Toque num poder para usar; segure para pôr na barra. O tiro comum continua com um toque na barra.
+- **Flechas são a munição dos poderes:** cada poder gasta 1 flecha. Os 3 mais fortes (Chuva de Flechas,
+  Flecha do Dragão e Salto Arcano) gastam também energia. O tiro comum não gasta flecha.
+  Com o Arqueiro, cai menos varinha e aparecem pacotes de 5 flechas; ele começa com 10.
+- Os poderes agora usam o **dano do arco** e disparam uma flecha de verdade.
+- **Flecha de Gelo** congela e a próxima flechada não quebra o gelo (dá dano extra). Quem não congela fica lento.
+- Poderes novos: **Marca do Caçador** (o alvo leva 30% mais dano por 10 turnos) e **Salto Arcano**
+  (pula 3 casas para longe do inimigo mais perto e atira nele).
+- Talentos novos no lugar dos poderes: Mira Firme, Passo Leve, Recarga Arcana e Tiro de Recuo.
+- Saíram os 4 arcos que caíam (curto, longo, élfico e do dragão) e as flechas especiais.
+- Os ícones dos poderes de todos os personagens novos perderam o quadrado de fundo.
+
 ## Versão de PC
 
 - O jogo agora tem versão para **computador Windows**: baixe `pixel-james-windows.zip` no mesmo lugar do APK,

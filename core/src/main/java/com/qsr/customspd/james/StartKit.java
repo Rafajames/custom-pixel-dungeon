@@ -31,8 +31,7 @@ public class StartKit {
 		}
 
 		//atalhos nas vagas livres
-		for (Class<? extends Item> type : java.util.Arrays.<Class<? extends Item>>asList(TeleportRune.class, PowerShortcut.class,
-				Arrows.Explosive.class, Arrows.Piercing.class, Arrows.Triple.class, Arrows.Homing.class)){
+		for (Class<? extends Item> type : java.util.Arrays.<Class<? extends Item>>asList(TeleportRune.class, PowerShortcut.class)){
 			Item item = Dungeon.hero.belongings.getItem(type);
 			if (item == null || Dungeon.quickslot.contains(item)) continue;
 			for (int slot = 0; slot < QuickSlot.SIZE; slot++){
@@ -72,13 +71,6 @@ public class StartKit {
 		for (int i = 0; i < weapons.length; i++){
 			weapons[i].enchant(enchants[i]);
 			weapons[i].collect();
-		}
-		//o Arqueiro Arcano já começa com as flechas
-		if (cls != HeroClass.ARCHER) {
-			for (Item item : new Item[]{new Arrows.Explosive(), new Arrows.Piercing(),
-					new Arrows.Triple(), new Arrows.Homing()}){
-				item.collect();
-			}
 		}
 	}
 }

@@ -119,23 +119,13 @@ public class Merchant extends NPC {
 			item.identify(false);
 			stock.add(item);
 		}
-		//épico e lendário: um arco com essa raridade
-		if (tier >= 2) {
-			Item bow = (Item) com.watabou.utils.Reflection.newInstance(Random.element(new Class<?>[]{
-					Bows.Short.class, Bows.Long.class, Bows.Elven.class, Bows.Dragon.class}));
-			bow.cursed = false;
-			for (int i = 0; i < plus; i++) bow.upgrade();
-			bow.rarity = tier;
-			bow.identify(false);
-			stock.add(bow);
-		}
 		//exclusivos: alguns por visita, um de cada
 		ArrayList<Item> pool = new ArrayList<>();
 		pool.add(new SharpenRune());
 		pool.add(new Fragments().quantity(10));
 		pool.add(new com.qsr.customspd.items.potions.elixirs.ElixirOfMight());
 		pool.add(new com.qsr.customspd.items.scrolls.ScrollOfUpgrade().identify(false));
-		pool.add(new Arrows.Explosive().quantity(10));
+		pool.add(new Arrows(10));
 		pool.add(new com.qsr.customspd.items.Ankh());
 		//novo-item: mercador (não apague esta linha)
 		java.util.Collections.shuffle(pool, new java.util.Random(Random.Long()));
@@ -147,7 +137,7 @@ public class Merchant extends NPC {
 		if (item instanceof Fragments) return 175;
 		if (item instanceof com.qsr.customspd.items.potions.elixirs.ElixirOfMight) return 450;
 		if (item instanceof com.qsr.customspd.items.scrolls.ScrollOfUpgrade) return 600;
-		if (item instanceof Arrows.Base) return 150;
+		if (item instanceof Arrows) return 15 * item.quantity();
 		if (item instanceof com.qsr.customspd.items.Ankh) return 750;
 		return Math.max(150, item.value() * 5);
 	}

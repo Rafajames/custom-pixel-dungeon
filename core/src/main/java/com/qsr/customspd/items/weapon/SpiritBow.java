@@ -44,6 +44,7 @@ import com.qsr.customspd.plants.Stormvine;
 import com.qsr.customspd.scenes.CellSelector;
 import com.qsr.customspd.scenes.GameScene;
 import com.qsr.customspd.assets.GeneralAsset;
+import com.qsr.customspd.sprites.ItemSprite;
 import com.qsr.customspd.sprites.MissileSprite;
 import com.qsr.customspd.ui.QuickSlotButton;
 import com.watabou.noosa.audio.Sample;
@@ -68,25 +69,19 @@ public class SpiritBow extends Weapon {
 		bones = false;
 	}
 	
-	/** tipo de flecha escolhido pelo Arqueiro (ver Arrows.BOW_TYPES) */
-	public int arrowType = 0;
-	private static final String AC_ARROW = "FLECHA";
-
-	@Override
-	public void storeInBundle( com.watabou.utils.Bundle bundle ) {
-		super.storeInBundle( bundle );
-		bundle.put( "james_arrow", arrowType );
-	}
-
-	@Override
-	public void restoreFromBundle( com.watabou.utils.Bundle bundle ) {
-		super.restoreFromBundle( bundle );
-		arrowType = bundle.getInt( "james_arrow" );
-	}
+	/** Arqueiro: abre o menu de poderes do arco (igual ao Livro Sagrado do Clérigo) */
+	public static final String AC_POWERS = "PODERES";
 
 	@Override
 	public String actionName( String action, Hero hero ) {
-		return AC_ARROW.equals(action) ? "FLECHA" : super.actionName( action, hero );
+		return AC_POWERS.equals(action) ? "PODERES" : super.actionName( action, hero );
+	}
+
+	@Override
+	public ItemSprite.Glowing glowing() {
+		ItemSprite.Glowing g = Dungeon.hero != null && Dungeon.hero.heroClass == com.qsr.customspd.actors.hero.HeroClass.ARCHER
+				? com.qsr.customspd.james.ArcaneBow.glow(Dungeon.hero) : null;
+		return g != null ? g : super.glowing();
 	}
 
 	public boolean sniperSpecial = false;
@@ -97,7 +92,7 @@ public class SpiritBow extends Weapon {
 		ArrayList<String> actions = super.actions(hero);
 		actions.remove(AC_EQUIP);
 		actions.add(AC_SHOOT);
-		if (hero.heroClass == com.qsr.customspd.actors.hero.HeroClass.ARCHER) actions.add(AC_ARROW);
+		if (hero.heroClass == com.qsr.customspd.actors.hero.HeroClass.ARCHER) actions.add(AC_POWERS);
 		return actions;
 	}
 	
@@ -106,16 +101,8 @@ public class SpiritBow extends Weapon {
 		
 		super.execute(hero, action);
 
-		if (action.equals(AC_ARROW)) {
-			GameScene.show(new com.qsr.customspd.windows.WndOptions("Tipo de flecha",
-					"Agora: " + com.qsr.customspd.james.Arrows.BOW_TYPES[arrowType],
-					com.qsr.customspd.james.Arrows.BOW_TYPES) {
-				@Override
-				protected void onSelect(int index) {
-					arrowType = index;
-					com.qsr.customspd.utils.GLog.i("Flecha: " + com.qsr.customspd.james.Arrows.BOW_TYPES[index]);
-				}
-			});
+		if (action.equals(AC_POWERS)) {
+			GameScene.show(new com.qsr.customspd.james.WndBowPowers(this, hero));
 		}
 		
 		if (action.equals(AC_SHOOT)) {
@@ -164,7 +151,8 @@ public class SpiritBow extends Weapon {
 
 		}
 
-		com.qsr.customspd.james.Arrows.fromBow(arrowType, attacker, defender, damage);
+		damage = com.qsr.customspd.james.ArcaneBow.damage(attacker, defender, damage);
+		com.qsr.customspd.james.ArcaneBow.proc(attacker, defender, damage);
 		return super.proc(attacker, defender, damage);
 	}
 
@@ -172,7 +160,7 @@ public class SpiritBow extends Weapon {
 	public String info() {
 		String info = desc();
 		if (Dungeon.hero.heroClass == com.qsr.customspd.actors.hero.HeroClass.ARCHER) {
-			info += "\n\nFlecha: " + com.qsr.customspd.james.Arrows.BOW_TYPES[arrowType] + ".";
+			info += com.qsr.customspd.james.ArcaneBow.info(Dungeon.hero);
 		}
 		
 		info += "\n\n" + Messages.get( SpiritBow.class, "stats",
@@ -288,7 +276,7 @@ public class SpiritBow extends Weapon {
 					return 2f;
 			}
 		} else{
-			return super.baseDelay(owner);
+			return super.baseDelay(owner) * com.qsr.customspd.james.ArcaneBow.delay(owner);
 		}
 	}
 
@@ -327,7 +315,7 @@ public class SpiritBow extends Weapon {
 	public class SpiritArrow extends MissileWeapon {
 		
 		{
-			image = com.qsr.customspd.james.Arrows.bowImage(arrowType);
+			image = GeneralAsset.SPIRIT_ARROW;
 
 			hitSound = Assets.Sounds.HIT_ARROW;
 		}
@@ -367,10 +355,10 @@ public class SpiritBow extends Weapon {
 		
 		@Override
 		public float accuracyFactor(Char owner, Char target) {
-			if (arrowType == 4 || sniperSpecial && SpiritBow.this.augment == Augment.DAMAGE){
+			if (sniperSpecial && SpiritBow.this.augment == Augment.DAMAGE){
 				return Float.POSITIVE_INFINITY;
 			} else {
-				return super.accuracyFactor(owner, target);
+				return super.accuracyFactor(owner, target) * com.qsr.customspd.james.ArcaneBow.accuracy(owner);
 			}
 		}
 		

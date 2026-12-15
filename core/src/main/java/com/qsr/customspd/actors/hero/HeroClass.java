@@ -101,7 +101,7 @@ public enum HeroClass {
 			case FIGHTER: return new String[]{"lutador",
 					"Luta de mãos vazias com golpes que são poderes.", "Poderes: Punho de Fogo, Rajada, Chute Tornado, Onda Ancestral e Aura."};
 			case ARCHER: return new String[]{"arqueiro arcano",
-					"Atira flechas especiais direto do arco.", "Arco com quatro tipos de flecha, adaga de caça e o Grimório Arcano."};
+					"Um arco que evolui a cada faixa e libera poderes que gastam flechas.", "Arco Espiritual, adaga de caça, 10 flechas e a Aljava Encantada."};
 			case SPECTRAL: return new String[]{"espadachim espectral",
 					"Katana de gelo, passos sombrios e cortes à distância.", "Poderes: Passo Sombra, Lâmina Esmeralda e Golpe de Gelo."};
 			case SUMMONER: return new String[]{"invocador",
@@ -132,7 +132,11 @@ public enum HeroClass {
 			katana.activate(hero);
 		}
 		if (this == FIGHTER) equipWeapon(hero, new com.qsr.customspd.james.Weapons.CombatGloves());
-		if (this == ARCHER) equipWeapon(hero, new com.qsr.customspd.james.Weapons.HunterDagger());
+		if (this == ARCHER) {
+			equipWeapon(hero, new com.qsr.customspd.james.Weapons.HunterDagger());
+			//munição dos poderes do arco
+			new com.qsr.customspd.james.Arrows(10).collect();
+		}
 		if (this == NECROMANCER) equipWeapon(hero, new com.qsr.customspd.james.Weapons.SoulScythe());
 
 		com.qsr.customspd.items.artifacts.Artifact treasure = null;

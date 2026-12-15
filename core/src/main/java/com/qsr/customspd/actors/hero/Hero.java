@@ -1706,6 +1706,12 @@ public class Hero extends Char {
 			sprite.move(pos, step);
 			move(step);
 
+			//talento Passo Leve do Arqueiro: este passo não gasta turno
+			com.qsr.customspd.james.ArcaneBow.LightStep light = buff(com.qsr.customspd.james.ArcaneBow.LightStep.class);
+			if (light != null){
+				light.detach();
+				delay = 0;
+			}
 			spend( delay );
 			justMoved = true;
 			
@@ -1851,6 +1857,7 @@ public class Hero extends Char {
 				attackSkill++;
 				defenseSkill++;
 				com.qsr.customspd.james.AldricBlade.onLevelUp(this);
+				com.qsr.customspd.james.ArcaneBow.onLevelUp(this);
 
 			} else {
 				Buff.prolong(this, Bless.class, Bless.DURATION);
