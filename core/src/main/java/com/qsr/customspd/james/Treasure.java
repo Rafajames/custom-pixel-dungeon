@@ -147,25 +147,96 @@ public abstract class Treasure extends Artifact {
 	}
 
 	/** Arqueiro: chuva de flechas e flechas especiais de volta */
+	/** Arqueiro: guarda as flechas (munição dos poderes do arco). O desenho mostra uma flecha
+	 *  por tipo que o arco já liberou, com a pena na cor do elemento. */
 	public static class Quiver extends Treasure {
+		private static final GeneralAsset[] IMAGES = {GeneralAsset.JAMES_QUIVER, GeneralAsset.JAMES_QUIVER_1,
+				GeneralAsset.JAMES_QUIVER_2, GeneralAsset.JAMES_QUIVER_3, GeneralAsset.JAMES_QUIVER_4,
+				GeneralAsset.JAMES_QUIVER_5, GeneralAsset.JAMES_QUIVER_6};
 		{ image = GeneralAsset.JAMES_QUIVER; }
+
+		/** flechas guardadas */
+		public int arrows = 0;
+
 		String label() { return "Aljava Encantada"; }
-		String text() { return "Dispara em todos os inimigos à vista. O dano cresce com o arco."; }
+		String text() {
+			return "Guarda as suas flechas: as que você pega vão direto para ela, e cada poder do arco gasta uma. "
+					+ "As penas que aparecem nela mostram os tipos de flecha que o seu arco já liberou.\n\n"
+					+ "Flechas: " + arrows + ".\n\n"
+					+ "Usar dispara uma flecha em cada inimigo à vista (gasta uma flecha por inimigo). O dano cresce com o arco.";
+		}
 		@Override int cost() { return 60; }
+
+		@Override
+		public com.qsr.customspd.assets.Asset image() {
+			Hero hero = Dungeon.hero;
+			int t = hero == null ? 0 : ArcaneBow.tier(hero);
+			return IMAGES[Math.max(0, Math.min(IMAGES.length - 1, t))];
+		}
+
+		@Override
+		public String status() {
+			return Integer.toString(arrows);
+		}
+
 		@Override boolean use(Hero hero) {
-			SpiritBow bow = hero.belongings.getItem(SpiritBow.class);
-			int bonus = 2 * level() + (bow == null ? 0 : 2 * bow.buffedLvl());
+			final SpiritBow bow = hero.belongings.getItem(SpiritBow.class);
+			final int bonus = 2 * level() + (bow == null ? 0 : 2 * bow.buffedLvl());
+			int shots = 0;
+			for (Char ch : Dungeon.level.mobs.toArray(new Char[0])) {
+				if (ch.alignment == Char.Alignment.ENEMY && Dungeon.level.heroFOV[ch.pos]) shots++;
+			}
+			if (shots == 0) {
+				GLog.w("Não há inimigos à vista.");
+				return false;
+			}
+			if (arrows < 1 && !Cheats.charges()) {
+				GLog.w("Sem flechas na aljava.");
+				return false;
+			}
 			hero.sprite.operate(hero.pos);
 			Sample.INSTANCE.play(Assets.Sounds.ATK_SPIRITBOW);
-			for (Char ch : Dungeon.level.mobs.toArray(new Char[0])) {
+			for (final Char ch : Dungeon.level.mobs.toArray(new Char[0])) {
 				if (ch.alignment != Char.Alignment.ENEMY || !Dungeon.level.heroFOV[ch.pos]) continue;
+				if (!Cheats.charges()) {
+					if (arrows < 1) break;
+					arrows--;
+				}
+				final int dmg = Random.NormalIntRange(3 + hero.lvl, 8 + 2 * hero.lvl) + bonus;
+				final Hero h = hero;
+				//o dano vem quando a flecha chega, não antes
+				com.watabou.utils.Callback hit = new com.watabou.utils.Callback() {
+					@Override
+					public void call() {
+						if (!ch.isAlive()) return;
+						Fx.burst(ch.pos, 0xFFFFFF, 10);
+						StuckArrow.stick(h, ch, 0);
+						ch.damage(dmg, Quiver.this);
+					}
+				};
 				if (bow != null) ((com.qsr.customspd.sprites.MissileSprite) hero.sprite.parent.recycle(com.qsr.customspd.sprites.MissileSprite.class))
-						.reset(hero.sprite, ch.pos, bow.knockArrow(), null);
-				else hero.sprite.parent.addToFront(new Lightning(hero.pos, ch.pos, null));
-				Fx.burst(ch.pos, 0xFFFFFF, 10);
-				ch.damage(Random.NormalIntRange(3 + hero.lvl, 8 + 2 * hero.lvl) + bonus, this);
+						.reset(hero.sprite, ch.pos, bow.knockArrow(), hit);
+				else {
+					hero.sprite.parent.addToFront(new Lightning(hero.pos, ch.pos, null));
+					hit.call();
+				}
 			}
+			updateQuickslot();
 			return true;
+		}
+
+		private static final String ARROWS = "arrows";
+
+		@Override
+		public void storeInBundle(com.watabou.utils.Bundle bundle) {
+			super.storeInBundle(bundle);
+			bundle.put(ARROWS, arrows);
+		}
+
+		@Override
+		public void restoreFromBundle(com.watabou.utils.Bundle bundle) {
+			super.restoreFromBundle(bundle);
+			arrows = bundle.getInt(ARROWS);
 		}
 	}
 

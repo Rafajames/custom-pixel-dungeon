@@ -134,8 +134,6 @@ public enum HeroClass {
 		if (this == FIGHTER) equipWeapon(hero, new com.qsr.customspd.james.Weapons.CombatGloves());
 		if (this == ARCHER) {
 			equipWeapon(hero, new com.qsr.customspd.james.Weapons.HunterDagger());
-			//munição dos poderes do arco
-			new com.qsr.customspd.james.Arrows(10).collect();
 		}
 		if (this == NECROMANCER) equipWeapon(hero, new com.qsr.customspd.james.Weapons.SoulScythe());
 
@@ -156,6 +154,8 @@ public enum HeroClass {
 			treasure.activate(hero);
 			Dungeon.quickslot.setSlot(curQuickslot++, treasure);
 		}
+		//munição dos poderes do arco: começa com 10 flechas na aljava
+		if (treasure instanceof com.qsr.customspd.james.Treasure.Quiver) ((com.qsr.customspd.james.Treasure.Quiver) treasure).arrows = 10;
 		if (this == CLERIC) {
 			//maça no lugar da espada e armadura sem o selo do Guerreiro
 			if (hero.belongings.weapon != null) Dungeon.quickslot.clearItem(hero.belongings.weapon);

@@ -13,6 +13,8 @@
   Com o Arqueiro, cai menos varinha e aparecem pacotes de 5 flechas; ele começa com 10.
 - Os poderes agora usam o **dano do arco** e disparam uma flecha de verdade, com a cor e o rastro do elemento:
   em chamas no Dragão, de gelo na Flecha de Gelo, roxa no Salto, vermelha na Marca e verde no Tiro Perfurante, que gira num redemoinho de luz.
+- **Aljava Encantada guarda as flechas:** as flechas que você pega vão direto para ela (não ocupam a mochila) e o número aparece no ícone. As penas desenhadas na aljava mostram os tipos de flecha que o arco já liberou, cada uma na cor do seu elemento. Ao usar a aljava, o dano chega junto com a flecha (antes vinha antes) e gasta uma flecha por inimigo.
+- Ícone novo e menor para as flechas caídas no chão.
 - A flecha fica **cravada no inimigo** pela metade (até 3 por inimigo) e some quando ele morre. Nos tiros que atravessam a linha, ela fica só no último inimigo.
 - **Chuva de Flechas:** as flechas caem espalhadas dentro de uma área redonda, em tempos diferentes. Todo inimigo dentro leva uma, e as que caem no chão ficam cravadas pela metade e somem depois de uns segundos.
 - **Flecha de Gelo** congela e a próxima flechada não quebra o gelo (dá dano extra). Quem não congela fica lento.

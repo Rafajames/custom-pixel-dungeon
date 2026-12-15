@@ -131,6 +131,8 @@ public class ArcaneBow {
 				GLog.p("Seu arco evoluiu! " + PROPS[t - 1] + ": " + PROP_INFO[t - 1] + ".");
 				GLog.p("Novo poder do arco: " + Fists.title(POWERS[t - 1]) + ".");
 				if (hero.sprite != null) Fx.burst(hero.pos, GLOW[t - 1], 20);
+				//a aljava ganha a pena do tipo novo
+				com.qsr.customspd.items.Item.updateQuickslot();
 			}
 		}
 	}
@@ -143,7 +145,7 @@ public class ArcaneBow {
 			sb.append("\n").append(i <= t ? "_" : "").append(PROPS[i - 1]).append(i <= t ? "_" : "")
 					.append(i <= t ? ": " + PROP_INFO[i - 1] : " (nível " + level(i) + ")");
 		}
-		sb.append("\n\nFlechas na mochila: ").append(Arrows.count(hero)).append(". Cada poder gasta uma.");
+		sb.append("\n\nFlechas na aljava: ").append(Arrows.count(hero)).append(". Cada poder gasta uma.");
 		return sb.toString();
 	}
 }

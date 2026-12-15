@@ -34,8 +34,8 @@ public class BowShow {
 
 	public static final boolean ON = "arco".equals(System.getenv("JAMES_VITRINE"));
 
-	private static final String[] SCENES = {"perfurante", "gelo", "chuva", "dragao", "marca", "salto"};
-	private static final int[] POWER = {31, 35, 36, 37, 43, 44};
+	private static final String[] SCENES = {"perfurante", "gelo", "chuva", "dragao", "marca", "salto", "aljava"};
+	private static final int[] POWER = {31, 35, 36, 37, 43, 44, 0};
 	private static final int W = 9, H = 5, ZOOM = 3, LENGTH = 110;
 
 	private static int step = -1, frame = 0, x0 = -1, y0, wait = 0;
@@ -107,6 +107,12 @@ public class BowShow {
 		if (frame == 160) shot("arco_5_menu_completo");
 		if (frame == 162) {
 			closeAll();
+			Treasure.Quiver q = Arrows.quiver(hero);
+			if (q != null) show(new WndUseItem(null, q));
+		}
+		if (frame == 190) shot("arco_6_aljava");
+		if (frame == 192) {
+			closeAll();
 			step++;
 			frame = 0;
 		}
@@ -127,6 +133,10 @@ public class BowShow {
 				rat(cell(left + 5, row));
 				rat(cell(left + 6, row - 1));
 				rat(cell(left + 6, row + 1));
+			} else if (name.equals("aljava")) {
+				rat(cell(left + 4, row - 1));
+				rat(cell(left + 6, row + 1));
+				rat(cell(left + 7, row));
 			} else if (name.equals("salto")) {
 				rat(cell(left + 5, row));
 				hero.pos = cell(left + 4, row);
@@ -149,7 +159,10 @@ public class BowShow {
 			wait = 0;
 			int target = SCENES[s].equals("chuva") ? cell(left + 6, row) : cell(left + (SCENES[s].equals("salto") ? 5 : 5), row);
 			if (SCENES[s].equals("perfurante") || SCENES[s].equals("dragao")) target = cell(left + 7, row);
-			book.cast(hero, POWER[s], target);
+			if (POWER[s] == 0) {
+				Treasure.Quiver q = Arrows.quiver(hero);
+				if (q != null) { q.gain(100); q.use(hero); }
+			} else book.cast(hero, POWER[s], target);
 		}
 		//gelo: um tiro comum depois, que não quebra o gelo
 		if (SCENES[s].equals("gelo") && frame == 55 && hero.ready) {
