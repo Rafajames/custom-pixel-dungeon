@@ -60,7 +60,7 @@ public class WndBowPowers extends Window {
 			Treasure.Quiver q = Arrows.quiver(hero);
 			text = "Flechas na aljava: _" + Arrows.count(hero) + (q == null ? "" : "/" + q.capacity()) + "_"
 					+ (book == null || Cheats.charges() ? "" : "   Energia: _" + book.energy() + "%_")
-					+ "\nCada poder gasta uma flecha da aljava; o tiro comum não gasta. Segure um poder para pôr na barra.";
+					+ "\nCada poder gasta uma flecha da aljava; o tiro comum não gasta. Segure um poder para deixá-lo no botão de ação, no canto direito.";
 		}
 		RenderedTextBlock msg = PixelScene.renderTextBlock(text, 6);
 		msg.maxWidth(WIDTH);
@@ -164,7 +164,9 @@ public class WndBowPowers extends Window {
 		protected boolean onLongClick() {
 			if (!Fists.unlocked(power)) return false;
 			hide();
-			if (PowerShortcut.find(hero, power) == null) PowerShortcut.add(hero, power);
+			//como o Livro Sagrado: segurar deixa o poder no botão de ação do canto direito
+			PowerCore core = PowerCore.of(hero);
+			if (core != null) core.setQuick(power);
 			return true;
 		}
 

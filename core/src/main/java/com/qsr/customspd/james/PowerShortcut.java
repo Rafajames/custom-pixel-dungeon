@@ -79,7 +79,7 @@ public class PowerShortcut extends Item {
 				return;
 			}
 			if (Fists.aims(power) && Fists.unlocked(power) && book.canPay(power)) {
-				Char enemy = bestTarget(hero);
+				Char enemy = bestTarget(hero, power);
 				if (enemy != null) {
 					QuickSlotButton.target(enemy);
 					usesTargeting = true;
@@ -90,7 +90,7 @@ public class PowerShortcut extends Item {
 	}
 
 	/** o último alvo se ainda servir; senão o inimigo visível mais próximo */
-	private Char bestTarget(Hero hero) {
+	static Char bestTarget(Hero hero, int power) {
 		Char best = null;
 		int bestDistance = Integer.MAX_VALUE;
 		for (Mob mob : Dungeon.level.mobs) {

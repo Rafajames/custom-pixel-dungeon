@@ -131,6 +131,12 @@ public class FistShow {
 		if (frame == 290) shot("lutador_10_habilidades");
 		if (frame == 292) {
 			closeAll();
+			PowerCore core = PowerCore.of(hero);
+			if (core != null) core.setQuick(46);
+		}
+		if (frame == 320) shot("lutador_11_botao_de_acao");
+		if (frame == 322) {
+			closeAll();
 			step++;
 			frame = 0;
 		}

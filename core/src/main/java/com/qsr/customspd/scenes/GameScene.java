@@ -1348,6 +1348,11 @@ public class GameScene extends PixelScene {
 		}
 	}
 	
+	/** há uma escolha de casa em andamento (não a padrão de andar) */
+	public static boolean isCellSelecting() {
+		return cellSelector != null && cellSelector.listener != null && cellSelector.listener != defaultCellListener;
+	}
+
 	public static void handleCell( int cell ) {
 		cellSelector.select( cell, PointerEvent.LEFT );
 	}

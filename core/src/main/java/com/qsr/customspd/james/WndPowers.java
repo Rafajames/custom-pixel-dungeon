@@ -64,7 +64,7 @@ public class WndPowers extends Window {
 			text = "Toque num poder para ver o que ele faz. Um poder novo libera sozinho a cada faixa de talento, sem gastar ponto.";
 		} else {
 			text = (book == null || Cheats.charges() ? "" : "Energia: _" + book.energy() + "%_\nCada golpe acertado recupera energia. ")
-					+ "Segure um poder para pôr na barra.";
+					+ "Segure um poder para deixá-lo no botão de ação, no canto direito.";
 		}
 		RenderedTextBlock msg = PixelScene.renderTextBlock(text, 6);
 		msg.maxWidth(WIDTH);
@@ -168,7 +168,9 @@ public class WndPowers extends Window {
 		protected boolean onLongClick() {
 			if (!Fists.unlocked(power)) return false;
 			hide();
-			if (PowerShortcut.find(hero, power) == null) PowerShortcut.add(hero, power);
+			//como o Livro Sagrado: segurar deixa o poder no botão de ação do canto direito
+			PowerCore core = PowerCore.of(hero);
+			if (core != null) core.setQuick(power);
 			return true;
 		}
 
