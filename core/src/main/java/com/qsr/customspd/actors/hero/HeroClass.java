@@ -99,19 +99,19 @@ public enum HeroClass {
 	private String[] texts(){
 		switch (this) {
 			case FIGHTER: return new String[]{"lutador",
-					"Luta de mãos vazias com golpes que são poderes.", "Poderes: Punho de Fogo, Rajada, Chute Tornado, Onda Ancestral e Aura."};
+					"Luta de mãos vazias com golpes que são poderes.", "Poderes: Punho de Fogo, Rajada, Chute Tornado, Contra-Ataque, Arremesso e Aura Suprema."};
 			case ARCHER: return new String[]{"arqueiro arcano",
 					"Um arco que evolui a cada faixa e libera poderes que gastam flechas.", "Arco Espiritual, adaga de caça, 10 flechas e a Aljava Encantada."};
 			case SPECTRAL: return new String[]{"espadachim espectral",
-					"Katana de gelo, passos sombrios e cortes à distância.", "Poderes: Passo Sombra, Lâmina Esmeralda e Golpe de Gelo."};
+					"Katana de gelo, passos sombrios e cortes à distância.", "Poderes: Passo Sombra, Lâmina Esmeralda, Toque do Além e Duplo Espectral."};
 			case SUMMONER: return new String[]{"invocador",
-					"Luta com aliados que ele mesmo chama.", "Poderes: Invocar Aliado, Exército e Onda de Impacto."};
+					"Luta com aliados que ele mesmo chama.", "Poderes: Invocar Aliado, Onda de Impacto, Exército e Pacto de Sangue."};
 			case ELEMENTAL: return new String[]{"berserker elemental",
 					"Domina fogo, gelo e raio no combate corpo a corpo.", "Poderes: Punho de Fogo, Palma do Trovão e Golpe de Gelo."};
 			case CLERIC: return new String[]{"clérigo",
 					"Servo da luz que lança feitiços com o Tomo Sagrado, como no Shattered.", "Começa com maça, armadura de pano e o Tomo Sagrado."};
 			case NECROMANCER: return new String[]{"necromante",
-					"Ergue os mortos e rouba a vida dos inimigos.", "Começa com a Foice do Ceifador, o Livro dos Mortos e a Lanterna das Almas."};
+					"Ergue os mortos e rouba a vida dos inimigos.", "Começa com a Foice do Ceifador e a Lanterna das Almas, que abre o menu dos poderes."};
 			default: return null;
 		}
 	}

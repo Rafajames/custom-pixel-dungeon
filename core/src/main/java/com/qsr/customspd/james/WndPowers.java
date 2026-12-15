@@ -36,11 +36,11 @@ public class WndPowers extends Window {
 		void run(Hero hero);
 	}
 
-	public WndPowers(final Item bow, final Hero hero, final Top top){
-		this(bow, hero, top, false);
+	public WndPowers(final Item bow, final Hero hero, final Top action){
+		this(bow, hero, action, false);
 	}
 
-	public WndPowers(final Item bow, final Hero hero, final Top top, final boolean info){
+	public WndPowers(final Item bow, final Hero hero, final Top action, final boolean info){
 
 		IconTitle title;
 		if (!info) title = new IconTitle(new ItemSprite(bow), "Poderes: " + bow.name());
@@ -51,7 +51,7 @@ public class WndPowers extends Window {
 		IconButton btnInfo = new IconButton(info ? new ItemSprite(bow) : new Image(Asset.getAssetFilePath(GeneralAsset.ICON_INFO))){
 			@Override
 			protected void onClick() {
-				GameScene.show(new WndPowers(bow, hero, top, !info));
+				GameScene.show(new WndPowers(bow, hero, action, !info));
 				hide();
 			}
 		};
@@ -72,13 +72,13 @@ public class WndPowers extends Window {
 		add(msg);
 
 		int top = (int) msg.bottom() + 4;
-		if (!info && top != null) {
+		if (!info && action != null) {
 			//a ação do próprio item: um botão largo em cima
-			com.qsr.customspd.ui.RedButton shot = new com.qsr.customspd.ui.RedButton(top.label()) {
+			com.qsr.customspd.ui.RedButton shot = new com.qsr.customspd.ui.RedButton(action.label()) {
 				@Override
 				protected void onClick() {
 					hide();
-					top.run(hero);
+					action.run(hero);
 				}
 			};
 			shot.icon(new ItemSprite(bow));

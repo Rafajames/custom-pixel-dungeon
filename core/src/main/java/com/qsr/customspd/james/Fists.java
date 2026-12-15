@@ -62,7 +62,8 @@ public class Fists extends Item {
 			"Tiro Perfurante", "Forma Fantasma", "Pacto de Sangue", "Ceifa",
 			"Flecha de Gelo", "Chuva de Flechas", "Flecha do Dragão",
 			"Muro de Chamas", "Toque do Além", "Duplo Espectral", "Muralha de Pedra", "Solo Sagrado",
-			"Marca do Caçador", "Salto Arcano"};
+			"Marca do Caçador", "Salto Arcano",
+			"Contra-Ataque", "Arremesso"};
 	static final String[] INFO = {
 			"Soco em chamas num inimigo ao lado: dano dobrado e fogo.", "Cinco golpes seguidos num inimigo ao lado.",
 			"Raio que atinge o alvo e os inimigos próximos.", "Joga o inimigo ao lado para longe e paralisa.",
@@ -87,7 +88,9 @@ public class Fists extends Item {
 			"Cria uma cópia sua que atrai os inimigos por 12 turnos.", "Ergue pedras que bloqueiam a passagem por 10 turnos.",
 			"O chão ao redor fica sagrado por 10 turnos: cura você e queima mortos-vivos e demônios.",
 			"Flecha que marca o inimigo: ele leva 30% mais dano de tudo por 10 turnos.",
-			"Pula 3 casas para longe do inimigo mais perto e atira nele com o dobro do dano."};
+			"Pula 3 casas para longe do inimigo mais perto e atira nele com o dobro do dano.",
+			"Fica em guarda por 6 turnos: o próximo golpe corpo a corpo que você levar é bloqueado e devolvido com o dobro do soco.",
+			"Agarra o inimigo ao lado e arremessa a até 3 casas. Se ele bater numa parede ou noutro inimigo, os dois se machucam e ficam atordoados."};
 	private static final int[] COSTS = {20, 30, 30, 25, 40, 30, 60, 50, 70, 40, 80, 25,
 			50, 45, 40,
 			15, 30, 20, 20, 25, 25, 30, 45, 30, 35,
@@ -96,14 +99,15 @@ public class Fists extends Item {
 			0, 40, 40, 60,
 			0, 45, 60,
 			25, 30, 40, 30, 40,
-			0, 40};
+			0, 40,
+			25, 45};
 
 	private int energy = 100;
 
 	/** poderes de cada classe, separados pela faixa de talentos (1 a 6) que os libera */
 	private static int[][] tiersOf(HeroClass cls){
 		switch (cls){
-			case FIGHTER:     return new int[][]{{0}, {1}, {3}, {6}, {8}, {}};
+			case FIGHTER:     return new int[][]{{0}, {1}, {3}, {45}, {46}, {8}};
 			case ARCHER:      return new int[][]{{31}, {35}, {36}, {37}, {43}, {44}};
 			case SPECTRAL:    return new int[][]{{5}, {7}, {39}, {40}, {}, {}};
 			case SUMMONER:    return new int[][]{{9}, {4}, {10}, {33}, {}, {}};
@@ -202,6 +206,8 @@ public class Fists extends Item {
 				GeneralAsset.JAMES_SPELL_CLEANSE, GeneralAsset.JAMES_SPELL_RADIANCE,
 				GeneralAsset.JAMES_SPELL_SMITE, GeneralAsset.JAMES_SPELL_LAY_ON_HANDS};
 		if (power == 43) return GeneralAsset.HERO_ICON_SNIPERS_MARK;
+		if (power == 45) return GeneralAsset.JAMES_POWER_45;
+		if (power == 46) return GeneralAsset.JAMES_POWER_46;
 		if (power == 44) return GeneralAsset.HERO_ICON_HEROIC_LEAP;
 		if (power == 38) return GeneralAsset.JAMES_POWER_38;
 		if (power == 39) return GeneralAsset.JAMES_POWER_39;
@@ -310,10 +316,16 @@ public class Fists extends Item {
 				? Math.max(0, ((com.qsr.customspd.items.weapon.Weapon) weapon).buffedLvl()) : 0;
 	}
 
-	/** dano do soco desarmado, cresce com o nível e a força */
+	/** Luvas de Combate: cada nível soma 3 no soco, no golpe comum e em todos os poderes de soco */
+	public static int gloves(Hero hero){
+		Object w = hero.belongings.weapon;
+		return w instanceof Weapons.CombatGloves ? 3 * Math.max(0, ((Weapons.CombatGloves) w).buffedLvl()) : 0;
+	}
+
+	/** dano do soco desarmado, cresce com o nível, a força e as luvas */
 	public static int punch(Hero hero){
-		int s = might(hero);
-		int dmg = Random.NormalIntRange(2 + hero.lvl + s / 2, 8 + 2 * hero.lvl + s);
+		int s = might(hero), g = gloves(hero);
+		int dmg = Random.NormalIntRange(2 + hero.lvl + s / 2 + g, 8 + 2 * hero.lvl + s + g);
 		return hero.buff(Aura.class) != null ? Math.round(dmg * 1.5f) : dmg;
 	}
 
@@ -400,7 +412,7 @@ public class Fists extends Item {
 		Hero hero = Dungeon.hero;
 		if (hero == null) return INFO[power];
 		int lvl = hero.lvl, s = might(hero), depth = Dungeon.depth;
-		int lo = 2 + lvl + s / 2, hi = 8 + 2 * lvl + s;
+		int lo = 2 + lvl + s / 2 + gloves(hero), hi = 8 + 2 * lvl + s + gloves(hero);
 		if (hero.buff(Aura.class) != null){ lo = Math.round(lo * 1.5f); hi = Math.round(hi * 1.5f); }
 		String now = null;
 		switch (power){
@@ -409,6 +421,8 @@ public class Fists extends Item {
 			case 2:  now = "Dano: " + lo + " a " + hi; break;
 			case 4: case 11: now = "Dano: " + lo*3/2 + " a " + hi*3/2; break;
 			case 6:  now = "Dano: " + lo*4 + " a " + hi*4; break;
+			case 45: now = "Dano devolvido: " + lo*2 + " a " + hi*2; break;
+			case 46: now = "Dano: " + lo*3/2 + " a " + hi*3/2 + ", mais " + lo + " a " + hi + " se bater em algo"; break;
 			case 12: now = "Dano: " + (20 + 2*depth + lvl + s); break;
 			case 13: now = "Dano: " + (8 + depth + (lvl + s)/2); break;
 			case 14: now = "Dano: " + (5 + depth + (lvl + s)/2); break;
@@ -489,14 +503,14 @@ public class Fists extends Item {
 	static boolean aims(int power){
 		switch (power){
 			case 0: case 1: case 2: case 3: case 5: case 6: case 7: case 11: case 12: case 13:
-			case 15: case 20: case 23: case 28: case 30: case 31: case 35: case 36: case 37: case 38: case 39: case 41: case 43: return true;
+			case 15: case 20: case 23: case 28: case 30: case 31: case 35: case 36: case 37: case 38: case 39: case 41: case 43: case 46: return true;
 			default: return false;
 		}
 	}
 
 	/** poderes que só alcançam quem está ao lado */
 	static boolean melee(int power){
-		return power == 0 || power == 1 || power == 3 || power == 11 || power == 23 || power == 39;
+		return power == 0 || power == 1 || power == 3 || power == 11 || power == 23 || power == 39 || power == 46;
 	}
 
 	void choose(final Hero hero, final int power){
@@ -687,6 +701,12 @@ public class Fists extends Item {
 		} else if (power == 8){
 			aura(hero);
 			finish(hero, power, 1f);
+		} else if (power == 45){
+			Buff.prolong(hero, Counter.class, 6f);
+			Fx.ring(hero.pos, 0xFFAA33, 1.2f);
+			Sample.INSTANCE.play(Assets.Sounds.HIT_PARRY);
+			hero.sprite.showStatus(0xFFAA33, "Em guarda");
+			finish(hero, power, 1f);
 		} else if (power == 9 || power == 10){
 			if (summon(hero, power == 9 ? 1 : 3)) finish(hero, power, 1f);
 		} else {
@@ -847,6 +867,8 @@ public class Fists extends Item {
 			Sample.INSTANCE.play(Assets.Sounds.CURSED);
 			target.damage(punch(hero) * 3 / 2, this);
 			if (target.isAlive()) Buff.affect(target, com.qsr.customspd.actors.buffs.Terror.class, 8f).object = hero.id();
+		} else if (power == 46){
+			hurl(hero, target);
 		} else if (power == 3){
 			Fx.vortex(target.pos, 0xAAEEFF, 1.5f);
 			Sample.INSTANCE.play(Assets.Sounds.HIT_CRUSH);
@@ -1256,6 +1278,66 @@ public class Fists extends Item {
 		@Override public kotlin.Pair<Asset, Asset> icon() { return com.qsr.customspd.ui.BuffIndicator.MARK; }
 		@Override public String name() { return "Marca do Caçador"; }
 		@Override public String desc() { return "Marcado pelo Arqueiro: leva 30% mais dano.\n\nTurnos restantes: " + dispTurns(); }
+	}
+
+	/** Contra-Ataque do Lutador: o próximo golpe corpo a corpo recebido volta para quem bateu */
+	public static class Counter extends FlavourBuff {
+		{ type = buffType.POSITIVE; announced = true; }
+		@Override public kotlin.Pair<Asset, Asset> icon() { return com.qsr.customspd.ui.BuffIndicator.ARMOR; }
+		@Override public String name() { return "Contra-Ataque"; }
+		@Override public String desc() { return "Em guarda: o próximo golpe corpo a corpo que você levar é bloqueado e devolvido.\n\nTurnos restantes: " + dispTurns(); }
+	}
+
+	/** chamado quando o herói leva um golpe: com o Contra-Ataque, bloqueia e devolve */
+	public static int counter(Hero hero, Char enemy, int damage){
+		Counter c = hero.buff(Counter.class);
+		if (c == null || damage <= 0 || enemy == null || !Dungeon.level.adjacent(hero.pos, enemy.pos)) return damage;
+		c.detach();
+		Fists core = of(hero);
+		hero.sprite.showStatus(0xFFAA33, "Bloqueou!");
+		Sample.INSTANCE.play(Assets.Sounds.HIT_PARRY);
+		Fx.burst(enemy.pos, 0xFFAA33, 20);
+		Camera.main.shake(3f, 0.25f);
+		enemy.damage(boost(punch(hero) * 2), core != null ? core : hero);
+		if (enemy.isAlive()) push(enemy, hero.pos, 1);
+		return 0;
+	}
+
+	/** Arremesso do Lutador: joga o inimigo longe; batendo em algo, machuca e atordoa */
+	private void hurl(Hero hero, Char target){
+		Sample.INSTANCE.play(Assets.Sounds.HIT_CRUSH);
+		Camera.main.shake(4f, 0.3f);
+		target.damage(punch(hero) * 3 / 2, this);
+		if (!target.isAlive()) return;
+		if (Char.hasProp(target, Char.Property.IMMOVABLE) || Char.hasProp(target, Char.Property.BOSS)){
+			Buff.prolong(target, Paralysis.class, 1f);
+			return;
+		}
+		int w = Dungeon.level.width();
+		int dx = Integer.signum(target.pos % w - hero.pos % w);
+		int dy = Integer.signum(target.pos / w - hero.pos / w);
+		Char hit = null;
+		boolean wall = false;
+		for (int i = 0; i < 3; i++){
+			int next = target.pos + dx + dy * w;
+			if (!Dungeon.level.passable[next]) { wall = Dungeon.level.solid[next]; break; }
+			Char other = Actor.findChar(next);
+			if (other != null) { hit = other; break; }
+			Actor.addDelayed(new Pushing(target, target.pos, next), -1);
+			target.pos = next;
+			Dungeon.level.occupyCell(target);
+		}
+		Fx.vortex(target.pos, 0xFFCC66, 1f);
+		if (hit != null || wall){
+			Fx.burst(target.pos, 0xFFFFFF, 25);
+			Sample.INSTANCE.play(Assets.Sounds.BLAST);
+			target.damage(punch(hero), this);
+			if (target.isAlive()) Buff.prolong(target, Paralysis.class, 2f);
+			if (hit != null && hit.alignment == Char.Alignment.ENEMY){
+				hit.damage(punch(hero), this);
+				if (hit.isAlive()) Buff.prolong(hit, Paralysis.class, 2f);
+			}
+		}
 	}
 
 	/** empurra o inimigo para longe de uma casa */

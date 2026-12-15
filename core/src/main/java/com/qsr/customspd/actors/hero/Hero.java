@@ -641,10 +641,8 @@ public class Hero extends Char {
 
 		if (heroClass == HeroClass.FIGHTER && (belongings.attackingWeapon() == null
 				|| belongings.attackingWeapon() instanceof com.qsr.customspd.james.Weapons.CombatGloves)) {
+			//o soco já soma as luvas (Fists.gloves)
 			dmg = com.qsr.customspd.james.Fists.punch(this);
-			if (belongings.attackingWeapon() != null) {
-				dmg += 3 * Math.max(0, ((com.qsr.customspd.james.Weapons.CombatGloves) belongings.attackingWeapon()).buffedLvl());
-			}
 		} else if (!RingOfForce.fightingUnarmed(this)) {
 			dmg = wep.damageRoll( this );
 
@@ -1423,6 +1421,7 @@ public class Hero extends Char {
 				&& Random.Float() < 0.15f * pointsInTalent(Talent.COLD_SKIN)) {
 			Buff.affect(enemy, com.qsr.customspd.actors.buffs.Frost.class, 3f);
 		}
+		damage = com.qsr.customspd.james.Fists.counter(this, enemy, damage);
 		if (damage > 0 && buff(com.qsr.customspd.james.Fists.HolyWard.class) != null) {
 			damage = Math.max(0, damage - (1 + lvl/4));
 		}

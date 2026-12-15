@@ -137,7 +137,7 @@ public class Weapons {
 	public static class CombatGloves extends Base {
 		{ image = GeneralAsset.JAMES_GLOVES; hitSound = Assets.Sounds.HIT; }
 		String label() { return "Luvas de Combate"; }
-		String text()  { return "Reforçam os socos do Lutador. Cada nível soma 3 de dano a ele."; }
+		String text()  { return "Reforçam os socos do Lutador. Cada nível soma 3 de dano em cada soco, também nos poderes."; }
 		int color()    { return 0xFF6644; }
 		@Override public ItemSprite.Glowing glowing() { return null; }
 		@Override public int min(int lvl) { return 2 + lvl; }
