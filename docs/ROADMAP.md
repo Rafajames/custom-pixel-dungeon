@@ -34,3 +34,8 @@ Complexidade: P (horas), M (1–2 dias), G (semana+).
 ## Descartado
 - **Mods em Lua do Remixed Dungeon:** motor diferente, incompatível com o sistema de mods por JSON/assets.
 - **Multiplicar fragmentos por quantidade em pilhas de arremesso:** abriria exploração (dardos baratos → pergaminhos).
+
+## Ideias do James (15/12, a validar)
+| Item | Por quê | Complexidade |
+|---|---|---|
+| Ferreiro melhora armas com fragmentos | Sem precisar de duas armas iguais. Ele pede fragmentos para subir a raridade (comum, rara, épica, lendária, divina). Fica trancado por nível: o herói precisa estar em certo nível para a melhora, e cada ferreiro sobe a raridade até um teto próprio | M |
