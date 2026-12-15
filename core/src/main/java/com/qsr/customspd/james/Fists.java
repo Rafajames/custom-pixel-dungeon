@@ -1009,13 +1009,17 @@ public class Fists extends Item {
 				Char ch = Actor.findChar(c);
 				if (ch != null && ch.alignment == Char.Alignment.ENEMY) hit.add(ch);
 			}
-			for (Char ch : hit) ch.damage(bowDamage(hero, ch) * 2, this);
+			for (Char ch : hit){
+				StuckArrow.stick(hero, ch, arrowColor(power));
+				ch.damage(bowDamage(hero, ch) * 2, this);
+			}
 			ArcaneBow.afterShot(hero, hit.isEmpty() ? null : hit.iterator().next());
 			finish(hero, power, 1f);
 		} else if (power == 35){
 			//Flecha de Gelo: congela, e a próxima flechada não quebra o gelo
 			Sample.INSTANCE.play(Assets.Sounds.SHATTER);
 			Fx.burst(target.pos, 0xCCF4FF, 30);
+			StuckArrow.stick(hero, target, arrowColor(power));
 			target.damage(bowDamage(hero, target) * 3 / 2, this);
 			if (target.isAlive()){
 				if (!target.isImmune(Frost.class)) Buff.affect(target, Frost.class, 6f);
@@ -1034,6 +1038,7 @@ public class Fists extends Item {
 			}
 			for (Char ch : Hit.enemiesNear(cell, 2)){
 				if (!Dungeon.level.adjacent(ch.pos, cell) && ch.pos != cell) fall(hero, ch.pos);
+				StuckArrow.stick(hero, ch, arrowColor(power));
 				ch.damage(bowDamage(hero, ch) * 3 / 2, this);
 			}
 			finish(hero, power, 1f);
@@ -1049,6 +1054,7 @@ public class Fists extends Item {
 				hit.addAll(Hit.enemiesNear(c, 1));
 			}
 			for (Char ch : hit){
+				StuckArrow.stick(hero, ch, arrowColor(power));
 				ch.damage(bowDamage(hero, ch) * 4, this);
 				if (ch.isAlive()) Buff.affect(ch, Burning.class).reignite(ch);
 			}
@@ -1057,6 +1063,7 @@ public class Fists extends Item {
 			//Marca do Caçador
 			Sample.INSTANCE.play(Assets.Sounds.HIT_ARROW);
 			Fx.burst(target.pos, 0xFF3344, 16);
+			StuckArrow.stick(hero, target, arrowColor(power));
 			target.damage(bowDamage(hero, target), this);
 			if (target.isAlive()){
 				Buff.prolong(target, HunterMark.class, 10f);
@@ -1110,6 +1117,7 @@ public class Fists extends Item {
 					@Override
 					public void call() {
 						Fx.burst(enemy.pos, 0xCC66FF, 16);
+						StuckArrow.stick(hero, enemy, arrowColor(44));
 						enemy.damage(bowDamage(hero, enemy) * 2, Fists.this);
 						ArcaneBow.afterShot(hero, enemy);
 						finish(hero, 44, 1f);

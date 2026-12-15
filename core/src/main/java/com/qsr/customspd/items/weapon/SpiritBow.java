@@ -153,6 +153,7 @@ public class SpiritBow extends Weapon {
 
 		damage = com.qsr.customspd.james.ArcaneBow.damage(attacker, defender, damage);
 		com.qsr.customspd.james.ArcaneBow.proc(attacker, defender, damage);
+		com.qsr.customspd.james.StuckArrow.stick(attacker, defender, 0);
 		return super.proc(attacker, defender, damage);
 	}
 
