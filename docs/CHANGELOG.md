@@ -1,5 +1,18 @@
 # Changelog
 
+## Lutador e os poderes num menu
+
+- **Lutador, Espectral, Invocador e Necromante:** os poderes saíram da árvore de talentos. Agora liberam
+  sozinhos a cada faixa (níveis 2, 7, 13, 21, 31 e 41), sem gastar ponto, e as vagas viraram talentos.
+- **Menu de poderes:** toque no tesouro do personagem (Faixa do Campeão, Máscara Espectral, Sino dos Pactos
+  ou Lanterna das Almas) para abrir o menu, igual ao do arco. Em cima fica a ação do próprio tesouro.
+  Toque num poder para usar; segure para pôr na barra.
+- **Lutador:** os poderes agora somam as **Luvas de Combate** (+3 de dano por nível em cada soco).
+- **Contra-Ataque** (faixa 4): fica em guarda por 6 turnos; o próximo golpe corpo a corpo é bloqueado e devolvido com o dobro do soco.
+- **Arremesso** (faixa 5): agarra o inimigo ao lado e joga até 3 casas. Se ele bater numa parede ou noutro inimigo, os dois se machucam e ficam atordoados.
+- A **Onda Ancestral** saiu do Lutador; a **Aura Suprema** passou para a faixa 6.
+- Luvas de Combate redesenhadas no estilo das luvas do Shattered.
+
 ## Arqueiro Arcano: o arco que evolui
 
 - O Arqueiro fica com **um arco só**, o Arco Espiritual. A cada faixa de talento (níveis 2, 7, 13, 21, 31 e 41)
