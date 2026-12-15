@@ -35,7 +35,8 @@ public class ClassTalents {
 	/** bônus fixos de cada subclasse nova */
 	private static Object[][] innate(com.qsr.customspd.actors.hero.HeroSubClass sub) {
 		switch (sub) {
-			case PUGILIST: return new Object[][]{{E.HIT_BONUS, 15}, {E.HIT_ENERGY, 3}};
+			//Pugilista: o atordoar de 15% fica em FighterTalents
+			case PUGILIST: return new Object[][]{{E.HIT_BONUS, 10}};
 			case MARTIAL: return new Object[][]{{E.DEF_REDUCE, 2}, {E.DEF_REFLECT, 4}};
 			case FLAMELORD: return new Object[][]{{E.HIT_BURN, 20}, {E.POWER, 10}};
 			case FROSTLORD: return new Object[][]{{E.HIT_SLOW, 25}, {E.DEF_SHIELD, 20}};
@@ -52,12 +53,8 @@ public class ClassTalents {
 	}
 
 	static {
-		add(Talent.SC_PUGILIST_1, E.HIT_ENERGY, 3);
-		add(Talent.SC_PUGILIST_2, E.HIT_BONUS, 10);
-		add(Talent.SC_PUGILIST_3, E.FURY, 15);
+		//Pugilista e Mestre Marcial: só a Postura de Ferro é efeito simples; o resto está em FighterTalents
 		add(Talent.SC_MARTIAL_1, E.DEF_REDUCE, 1);
-		add(Talent.SC_MARTIAL_2, E.DEF_REFLECT, 3);
-		add(Talent.SC_MARTIAL_3, E.KILL_HEAL, 3);
 		add(Talent.SC_FLAMELORD_1, E.HIT_BURN, 8);
 		add(Talent.SC_FLAMELORD_2, E.POWER, 10);
 		add(Talent.SC_FLAMELORD_3, E.KILL_ENERGY, 6);
@@ -89,13 +86,13 @@ public class ClassTalents {
 		add(Talent.SC_BONELORD_2, E.DEF_REDUCE, 1);
 		add(Talent.SC_BONELORD_3, E.HIT_LEECH, 8);
 		add(Talent.FT_QUICK_HANDS, E.HIT_ENERGY, 4);
-		add(Talent.FT_GUARD, E.DEF_REDUCE, 1);
+
 		add(Talent.FT_PROTEIN, E.MEAL_POWER, 30);
 		add(Talent.FT_BREATH, E.CAST_SHIELD, 3);
 		add(Talent.FT_HEAVY_FIST, E.HIT_BONUS, 12);
-		add(Talent.FT_COUNTER, E.DEF_REFLECT, 3);
+
 		add(Talent.FT_KNOCKOUT, E.KILL_ENERGY, 8);
-		add(Talent.FT_COMBO, E.POWER, 12);
+
 		add(Talent.FT_LAST_ROUND, E.FURY, 25);
 		add(Talent.AR_BARBED, E.HIT_BLEED, 15);
 		add(Talent.AR_HUNTER_MEAL, E.MEAL_HEAL, 4);

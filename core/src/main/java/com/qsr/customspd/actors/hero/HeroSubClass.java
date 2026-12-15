@@ -23,6 +23,7 @@ package com.qsr.customspd.actors.hero;
 
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.assets.Asset;
+import com.qsr.customspd.assets.GeneralAsset;
 import com.qsr.customspd.items.weapon.melee.MagesStaff;
 import com.qsr.customspd.messages.Messages;
 import com.qsr.customspd.scenes.GameScene;
@@ -53,8 +54,8 @@ public enum HeroSubClass {
 	PALADIN(HeroIcon.PALADIN),
 
 	//subclasses dos personagens novos
-	PUGILIST(HeroIcon.BERSERKER),
-	MARTIAL(HeroIcon.BERSERKER),
+	PUGILIST(GeneralAsset.HERO_ICON_JAMES_PUGILIST),
+	MARTIAL(GeneralAsset.HERO_ICON_JAMES_MARTIAL),
 	FLAMELORD(HeroIcon.GLADIATOR),
 	FROSTLORD(HeroIcon.GLADIATOR),
 	REAPER(HeroIcon.CHAMPION),

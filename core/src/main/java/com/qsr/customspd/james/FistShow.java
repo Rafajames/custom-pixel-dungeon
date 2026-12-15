@@ -125,7 +125,11 @@ public class FistShow {
 			com.qsr.customspd.items.Item.updateQuickslot();
 		}
 		if (frame == 230) shot("lutador_8_barra");
-		if (frame == 232) {
+		if (frame == 232) show(new com.qsr.customspd.windows.WndChooseSubclass(new com.qsr.customspd.items.TengusMask(), hero));
+		if (frame == 260) shot("lutador_9_subclasses");
+		if (frame == 262) show(new com.qsr.customspd.windows.WndChooseAbility(new com.qsr.customspd.items.KingsCrown(), null, hero));
+		if (frame == 290) shot("lutador_10_habilidades");
+		if (frame == 292) {
 			closeAll();
 			step++;
 			frame = 0;

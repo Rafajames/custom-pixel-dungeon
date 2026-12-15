@@ -1352,11 +1352,12 @@ public class Hero extends Char {
 		damage = super.attackProc( enemy, damage );
 		if (buff(com.qsr.customspd.james.Fists.HolyWeapon.class) != null) damage += 2 + lvl/3;
 		damage = com.qsr.customspd.james.ClassTalents.onHit(this, enemy, damage);
+		damage = com.qsr.customspd.james.FighterTalents.onHit(this, enemy, damage);
 		com.qsr.customspd.james.Evolution.onHit(this, enemy, damage);
 		com.qsr.customspd.james.ElementalOrb.onHit(this, enemy);
 		com.qsr.customspd.james.Treasure.ChampionBelt belt =
 				com.qsr.customspd.james.Treasure.of(this, com.qsr.customspd.james.Treasure.ChampionBelt.class);
-		if (belt != null) belt.charge(this, 2.5f);
+		if (belt != null) belt.charge(this, 2.5f * com.qsr.customspd.james.FighterTalents.beltMult(this));
 		if (hasTalent(Talent.FIRE_TOUCH) && Random.Float() < 0.15f * pointsInTalent(Talent.FIRE_TOUCH)) {
 			Buff.affect(enemy, com.qsr.customspd.actors.buffs.Burning.class).reignite(enemy);
 		}
@@ -1417,6 +1418,7 @@ public class Hero extends Char {
 	public int defenseProc( Char enemy, int damage ) {
 		com.qsr.customspd.james.Evolution.onDefend(this);
 		damage = com.qsr.customspd.james.ClassTalents.onDefend(this, enemy, damage);
+		damage = com.qsr.customspd.james.FighterTalents.onDefend(this, enemy, damage);
 		if (hasTalent(Talent.COLD_SKIN) && Dungeon.level.adjacent(pos, enemy.pos)
 				&& Random.Float() < 0.15f * pointsInTalent(Talent.COLD_SKIN)) {
 			Buff.affect(enemy, com.qsr.customspd.actors.buffs.Frost.class, 3f);

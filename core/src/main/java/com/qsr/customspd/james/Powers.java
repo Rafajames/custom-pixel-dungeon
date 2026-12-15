@@ -18,6 +18,7 @@ import com.qsr.customspd.actors.hero.Hero;
 import com.qsr.customspd.actors.hero.Talent;
 import com.qsr.customspd.actors.hero.abilities.ArmorAbility;
 import com.qsr.customspd.assets.Asset;
+import com.qsr.customspd.assets.GeneralAsset;
 import com.qsr.customspd.items.Item;
 import com.qsr.customspd.items.armor.ClassArmor;
 import com.qsr.customspd.items.scrolls.ScrollOfTeleportation;
@@ -186,17 +187,17 @@ public class Powers {
 	}
 
 	public static class QuakeStomp extends Power {
-		public QuakeStomp() { super("Pisão Sísmico", "Pisa no chão e atordoa quem está a até 2 casas.", Kind.NOVA, 2, 2.0f, Status.PARA, HeroIcon.SHOCKWAVE,
+		public QuakeStomp() { super("Pisão Sísmico", "Pisa no chão e atordoa quem está a até 2 casas.", Kind.NOVA, 2, 2.0f, Status.PARA, GeneralAsset.HERO_ICON_JAMES_QUAKESTOMP,
 				Talent.AB_QUAKESTOMP_A, Talent.AB_QUAKESTOMP_B, Talent.AB_QUAKESTOMP_C); }
 	}
 
 	public static class Meteor extends Power {
-		public Meteor() { super("Soco Meteoro", "Um soco devastador num inimigo visível, saltando até ele.", Kind.STRIKE, 0, 5.0f, Status.PARA, HeroIcon.SHOCKWAVE,
+		public Meteor() { super("Soco Meteoro", "Um soco devastador num inimigo visível, saltando até ele.", Kind.STRIKE, 0, 5.0f, Status.PARA, GeneralAsset.HERO_ICON_JAMES_METEOR,
 				Talent.AB_METEOR_A, Talent.AB_METEOR_B, Talent.AB_METEOR_C); }
 	}
 
 	public static class Adrenaline extends Power {
-		public Adrenaline() { super("Adrenalina", "Pressa, escudo e cura.", Kind.FOCUS, 0, 0f, Status.HASTE, HeroIcon.SHOCKWAVE,
+		public Adrenaline() { super("Adrenalina", "Pressa, escudo e cura.", Kind.FOCUS, 0, 0f, Status.HASTE, GeneralAsset.HERO_ICON_JAMES_ADRENALINE,
 				Talent.AB_ADRENALINE_A, Talent.AB_ADRENALINE_B, Talent.AB_ADRENALINE_C); }
 	}
 

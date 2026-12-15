@@ -702,7 +702,7 @@ public class Fists extends Item {
 			aura(hero);
 			finish(hero, power, 1f);
 		} else if (power == 45){
-			Buff.prolong(hero, Counter.class, 6f);
+			Buff.prolong(hero, Counter.class, FighterTalents.counterTurns(hero));
 			Fx.ring(hero.pos, 0xFFAA33, 1.2f);
 			Sample.INSTANCE.play(Assets.Sounds.HIT_PARRY);
 			hero.sprite.showStatus(0xFFAA33, "Em guarda");
@@ -1299,7 +1299,7 @@ public class Fists extends Item {
 		Sample.INSTANCE.play(Assets.Sounds.HIT_PARRY);
 		Fx.burst(enemy.pos, 0xFFAA33, 20);
 		Camera.main.shake(3f, 0.25f);
-		enemy.damage(boost(punch(hero) * 2), core != null ? core : hero);
+		enemy.damage(boost(Math.round(punch(hero) * FighterTalents.counterMult(hero))), core != null ? core : hero);
 		if (enemy.isAlive()) push(enemy, hero.pos, 1);
 		return 0;
 	}
@@ -1329,6 +1329,7 @@ public class Fists extends Item {
 			Dungeon.level.occupyCell(target);
 		}
 		Fx.vortex(target.pos, 0xFFCC66, 1f);
+		FighterTalents.onPush(target);
 		if (hit != null || wall){
 			Fx.burst(target.pos, 0xFFFFFF, 25);
 			Sample.INSTANCE.play(Assets.Sounds.BLAST);
@@ -1358,6 +1359,7 @@ public class Fists extends Item {
 			ch.pos = next;
 			Dungeon.level.occupyCell(ch);
 		}
+		FighterTalents.onPush(ch);
 	}
 
 	private void shockwave(Hero hero){
