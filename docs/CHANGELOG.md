@@ -1,5 +1,18 @@
 # Changelog
 
+## Lutador: talentos, ícones e o botão de ação
+
+- **Botão de ação:** segure um poder no menu para deixá-lo no botão do canto direito, como o Livro Sagrado do Clérigo.
+  Um toque usa o poder e mira sozinho no inimigo mais perto. Segurar o mesmo poder de novo tira ele do botão.
+  Vale para todos os personagens novos, inclusive o Arqueiro. Os poderes não vão mais para a barra de baixo.
+- **Talentos do Lutador:** Faixa Apertada (a Faixa do Campeão enche mais rápido), Guarda Firme (Contra-Ataque dura mais e devolve mais)
+  e Sequência (socos seguidos no mesmo inimigo batem mais forte). O Último Assalto foi para a faixa 3.
+- **Pugilista:** socos têm 15% de chance de atordoar. Talentos novos: Jab duplo, Gancho e Nocaute.
+- **Mestre Marcial:** talentos novos Desvio e Quebra-guarda (a Postura de ferro continua).
+- Textos dos talentos das habilidades de armadura do Lutador dizem o que cada um faz.
+- Ícones próprios para Pugilista, Mestre Marcial, Pisão Sísmico, Soco Meteoro e Adrenalina; os talentos de cada um
+  usam o ícone dele com uma marca no canto, como no Shattered.
+
 ## Lutador e os poderes num menu
 
 - **Lutador, Espectral, Invocador e Necromante:** os poderes saíram da árvore de talentos. Agora liberam
