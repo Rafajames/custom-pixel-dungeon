@@ -728,6 +728,7 @@ public class Fists extends Item {
 	void cast(Hero hero, int power, int cell){
 		if (!unlocked(power) || !canPay(power)) return;
 		if (power == 44) leap(hero);
+		else if (!aims(power)) choose(hero, power);
 		else aimed(hero, power, cell);
 	}
 
