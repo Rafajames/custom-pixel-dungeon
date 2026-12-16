@@ -604,7 +604,7 @@ public class AutoTest {
 			GameScene.updateFog();
 		}
 		if (frames < 50) return;
-		if (DanoShow.ON) DanoShow.frame(DIR);
+		if (DanoShow.ON && frames == 50) DanoShow.frame(DIR); //uma medição por andar
 
 		// última foto: a janela do botão "Ir para o andar"
 		if (index == floors.size() - 1) {

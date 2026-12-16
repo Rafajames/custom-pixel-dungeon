@@ -38,6 +38,7 @@ public class AldricBlade extends Weapons.Base {
 	}
 	@Override int color() { return 0x9A50E0; }
 
+	@Override boolean grows() { return false; }
 	@Override public int STRReq(int lvl) { return 16; }
 	@Override public int min(int lvl) { return 6 + lvl; }
 	@Override public int max(int lvl) { return 32 + 6 * lvl; }

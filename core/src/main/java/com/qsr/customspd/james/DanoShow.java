@@ -8,6 +8,7 @@ import com.qsr.customspd.actors.mobs.Mob;
 import com.qsr.customspd.items.armor.Armor;
 import com.qsr.customspd.items.weapon.Weapon;
 import com.qsr.customspd.items.weapon.SpiritBow;
+import com.qsr.customspd.items.weapon.melee.Greataxe;
 import com.qsr.customspd.items.weapon.melee.Katana;
 
 import java.util.ArrayList;
@@ -24,16 +25,25 @@ public class DanoShow {
 	public static final boolean ON = "dano".equals(System.getenv("JAMES_VITRINE"));
 
 	private static final int ROLLS = 3000, LEVEL = 50, WEAPON = 15;
-	/** escolhe 10 andares: os 2 últimos e 8 sorteados entre os demais */
+	/**
+	 * escolhe 10 andares: os 2 mais fundos do caminho principal (o fim de verdade, não as missões
+	 * que ficam no fim da lista) e 8 sorteados entre os demais
+	 */
 	public static ArrayList<String> pick(ArrayList<String> all) {
 		if (all.size() <= 10) return all;
-		ArrayList<String> rest = new ArrayList<>(all.subList(0, all.size() - 2));
+		ArrayList<String> deep = new ArrayList<>(all);
+		java.util.Collections.sort(deep, new java.util.Comparator<String>() {
+			@Override public int compare(String a, String b) { return Floors.number(b) - Floors.number(a); }
+		});
 		ArrayList<String> chosen = new ArrayList<>();
+		chosen.add(deep.get(1));
+		chosen.add(deep.get(0));
+		ArrayList<String> rest = new ArrayList<>(all);
+		rest.removeAll(chosen);
 		java.util.Collections.shuffle(rest, new java.util.Random());
-		for (int i = 0; i < 8; i++) chosen.add(rest.get(i));
-		chosen.add(all.get(all.size() - 2));
-		chosen.add(all.get(all.size() - 1));
-		return chosen;
+		ArrayList<String> out = new ArrayList<>(rest.subList(0, 8));
+		out.addAll(chosen);
+		return out;
 	}
 
 	/** chamado em cada andar escolhido, depois que o herói chega nele */
@@ -44,7 +54,7 @@ public class DanoShow {
 			return;
 		}
 		try {
-			AutoTest.log("DANO andar " + Dungeon.levelName);
+			AutoTest.log("DANO andar " + Dungeon.levelName + " (número " + Floors.number(Dungeon.levelName) + " no caminho)");
 			run(hero);
 		} catch (Throwable e) {
 			AutoTest.log("FALHA dano " + Dungeon.levelName + ": " + e);
@@ -81,21 +91,25 @@ public class DanoShow {
 		}
 		AutoTest.log("DANO nivel " + hero.lvl + " HT " + hero.HT + " STR " + hero.STR() + " talentos:" + tiers);
 
-		// armas +15 para medir cada golpe
+		// armas +15 para medir cada golpe, com a força de agora e com força de meio e de fim de jogo
 		Weapon gloves = new Weapons.CombatGloves();
 		gloves.level(WEAPON);
-		hero.belongings.weapon = gloves;
-		AutoTest.log("DANO soco (luvas +15): " + sample(hero, "soco", 0));
-
-		Weapon katana = new Katana();
-		katana.level(WEAPON);
-		hero.belongings.weapon = katana;
-		AutoTest.log("DANO katana +15: " + sample(hero, "katana", 1));
-
-		SpiritBow bow = new SpiritBow();
-		bow.level(WEAPON);
-		hero.belongings.weapon = bow;
-		AutoTest.log("DANO arco espiritual +15: " + sample(hero, "arco", 2));
+		int str = hero.STR;
+		for (int s : new int[]{10, 18, 26}) {
+			hero.STR = s;
+			String tag = " (força " + hero.STR() + ")";
+			hero.belongings.weapon = gloves;
+			AutoTest.log("DANO soco (luvas +15)" + tag + ": " + sample(hero, "soco", 0));
+			measure(hero, new Weapons.IceKatana(), "Katana de Gelo +15 (inicial)" + tag);
+			measure(hero, new Weapons.HunterDagger(), "Adaga de Caça +15 (inicial)" + tag);
+			measure(hero, new Katana(), "katana comum +15 (achada, tier 4)" + tag);
+			measure(hero, new Greataxe(), "machado grande +15 (achado, tier 5)" + tag);
+			SpiritBow bow = new SpiritBow();
+			for (int i = 0; i < WEAPON; i++) bow.upgrade();
+			hero.belongings.weapon = bow;
+			AutoTest.log("DANO arco espiritual +15" + tag + ": " + sample(hero, "arco", 2));
+		}
+		hero.STR = str;
 
 		hero.belongings.weapon = gloves;
 		AutoTest.log("DANO multiplicador do talento/raridade (boost de 100): " + Fists.boost(100));
@@ -119,11 +133,18 @@ public class DanoShow {
 				max = Math.max(max, d);
 				hits++;
 			}
+			if (min < 0) AutoTest.log("AVISO " + n + " rola dano negativo (" + min + "): vem do próprio mod; no combate vira 0");
 			AutoTest.log("INIMIGO " + n + " vida " + m.HT + " dano " + min + " a " + max
 				+ " (" + count.get(n) + "x no andar, " + hits + " rolagens) escala vida x"
 				+ String.format("%.2f", Scaling.hp(m)) + " dano x" + String.format("%.2f", Scaling.damage(m)));
 			count.remove(n);
 		}
+	}
+
+	private static void measure(Hero hero, Weapon w, String name) {
+		w.level(WEAPON);
+		hero.belongings.weapon = w;
+		AutoTest.log("DANO " + name + ": " + sample(hero, "golpe", 1));
 	}
 
 	private static String sample(Hero hero, String name, int kind) {

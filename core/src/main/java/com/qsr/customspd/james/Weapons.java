@@ -26,12 +26,39 @@ public class Weapons {
 		abstract int color();
 
 		@Override public String name() { return enchantment != null ? enchantment.name(label()) : label(); }
-		@Override public String desc() { return text(); }
 		@Override public ItemSprite.Glowing glowing() { return new ItemSprite.Glowing(color()); }
-		@Override public int STRReq(int lvl) { return 10; }
-		//equilíbrio (12/12): era 4–16 (+4 por nível), forte como uma arma tier 3; agora fica no topo do tier 2
-		@Override public int min(int lvl) { return 2 + lvl; }
-		@Override public int max(int lvl) { return 15 + 3*lvl; }
+
+		//equilíbrio (12/12): começa no topo do tier 2 (2–15, +1/+3 por nível).
+		//equilíbrio (16/12): cresce com a força do herói (Strength): com 14 de força bate como tier 3,
+		//16 como tier 4 e 18 como tier 5, igual às armas achadas que essa força aguentaria.
+		/** tier da arma com força 10 */
+		int baseTier() { return 2; }
+		/** quanto o máximo fica abaixo de uma arma comum do mesmo tier */
+		int maxCut() { return 0; }
+		/** armas que crescem com a força */
+		boolean grows() { return true; }
+
+		public int strTier() {
+			if (!grows()) return baseTier();
+			tier = Strength.tier(baseTier()); //a ficha mostra o tier de agora
+			return tier;
+		}
+
+		@Override public int STRReq(int lvl) {
+			int t = strTier();
+			return t > baseTier() ? STRReq(t, lvl) : 10;
+		}
+		@Override public int min(int lvl) { return strTier() + lvl; }
+		@Override public int max(int lvl) { int t = strTier(); return 5*(t+1) + lvl*(t+1) - maxCut(); }
+
+		@Override public String desc() {
+			if (!grows()) return text();
+			int t = strTier();
+			String s = "\n\nCresce com a sua força: ";
+			s += t > baseTier() ? "hoje bate como uma arma de tier " + t + "." : "ainda bate como uma arma de tier " + t + ".";
+			if (t < 5) s += " Com " + Strength.next(t) + " de força passa para o tier " + (t + 1) + ".";
+			return text() + s;
+		}
 
 		//essas armas não têm a habilidade especial da classe Duelista
 		@Override
@@ -140,6 +167,9 @@ public class Weapons {
 		String text()  { return "Reforçam os socos do Lutador. Cada nível soma 3 de dano em cada soco, também nos poderes."; }
 		int color()    { return 0xFF6644; }
 		@Override public ItemSprite.Glowing glowing() { return null; }
+		//o soco do Lutador já usa a força (Fists.might)
+		@Override boolean grows() { return false; }
+		@Override public int STRReq(int lvl) { return 10; }
 		@Override public int min(int lvl) { return 2 + lvl; }
 		@Override public int max(int lvl) { return 8 + 2*lvl; }
 	}
@@ -150,8 +180,7 @@ public class Weapons {
 		String label() { return "Foice do Ceifador"; }
 		String text()  { return "Arma do Necromante. Quanto mais melhorada, mais fortes os servos."; }
 		int color()    { return 0x55FF99; }
-		@Override public int min(int lvl) { return 2 + lvl; }
-		@Override public int max(int lvl) { return 10 + 3*lvl; }
+		@Override int maxCut() { return 5; } //2–10 com força 10
 	}
 
 	/** Maça do Clérigo, com os números do jogo oficial. */
@@ -161,8 +190,8 @@ public class Weapons {
 		String text()  { return "Arma leve do Clérigo: acerta com mais facilidade."; }
 		int color()    { return 0xFFDD88; }
 		@Override public ItemSprite.Glowing glowing() { return null; }
-		@Override public int min(int lvl) { return 1 + lvl; }
-		@Override public int max(int lvl) { return 8 + 2*lvl; }
+		@Override int baseTier() { return 1; }
+		@Override int maxCut() { return 2; } //1–8 com força 10
 	}
 
 	/** adaga do Arqueiro, para quando o inimigo encosta */
@@ -173,7 +202,6 @@ public class Weapons {
 		int color()    { return 0x88CC55; }
 		@Override public ItemSprite.Glowing glowing() { return null; }
 		{ ACC = 1.2f; }
-		@Override public int min(int lvl) { return 2 + lvl; }
-		@Override public int max(int lvl) { return 12 + 3*lvl; }
+		@Override int maxCut() { return 3; } //2–12 com força 10
 	}
 }

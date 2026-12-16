@@ -216,20 +216,29 @@ public class SpiritBow extends Weapon {
 		return STRReq(1, lvl); //tier 1
 	}
 	
+	//equilíbrio (16/12): o arco também aceita Pergaminhos de Melhoria. Cada melhoria soma
+	//+1 no mínimo e no máximo o mesmo que uma arma do tier que a força aguenta (james.Strength):
+	//com 10 de força +2, com 18 ou mais +6, como uma arma tier 5 achada. A raridade da forja vale.
+	private int upgrades() {
+		return Math.max(0, trueLevel());
+	}
+
 	@Override
 	public int min(int lvl) {
 		int dmg = 1 + Dungeon.hero.lvl/5
+				+ upgrades()
 				+ RingOfSharpshooting.levelDamageBonus(Dungeon.hero)
 				+ (curseInfusionBonus ? 1 + Dungeon.hero.lvl/30 : 0);
-		return Math.max(0, dmg);
+		return Math.max(0, com.qsr.customspd.james.Rarity.apply(this, dmg));
 	}
 	
 	@Override
 	public int max(int lvl) {
 		int dmg = 6 + (int)(Dungeon.hero.lvl/2.5f)
+				+ upgrades() * (com.qsr.customspd.james.Strength.tier(1) + 1)
 				+ 2*RingOfSharpshooting.levelDamageBonus(Dungeon.hero)
 				+ (curseInfusionBonus ? 2 + Dungeon.hero.lvl/15 : 0);
-		return Math.max(0, dmg);
+		return Math.max(0, com.qsr.customspd.james.Rarity.apply(this, dmg));
 	}
 
 	@Override
@@ -301,7 +310,7 @@ public class SpiritBow extends Weapon {
 
 	@Override
 	public int level() {
-		int level = Dungeon.hero == null ? 0 : Dungeon.hero.lvl/5;
+		int level = (Dungeon.hero == null ? 0 : Dungeon.hero.lvl/5) + upgrades();
 		if (curseInfusionBonus) level += 1 + level/6;
 		return level;
 	}
@@ -314,7 +323,7 @@ public class SpiritBow extends Weapon {
 	
 	@Override
 	public boolean isUpgradable() {
-		return false;
+		return true;
 	}
 	
 	public SpiritArrow knockArrow(){
