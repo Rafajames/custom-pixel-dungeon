@@ -98,6 +98,8 @@ public class Partida {
 				origDepth = Dungeon.depth;
 				path = new ArrayList<>(Floors.path());
 				csv = new StringBuilder("modo,semente,classe,andar,nome,profundidade,nivel,vida_max,forca,arma,armadura,inimigos,dano_dado,dano_tomado,menor_vida_pct,mortes,acerto_heroi_pct,acerto_inimigo_pct,turnos_por_luta,xp_ganho,chefe\n");
+				//partida normal: nada do Modo James ligado (o teste automático liga Vida infinita e Sem fome)
+				for (int i = 0; i < Cheats.KEYS.length; i++) Cheats.set(i, false);
 				//sem fumaça de névoa para o teste não ficar pesado
 				Arrays.fill(Dungeon.level.heroFOV, false);
 				startRun();
@@ -150,6 +152,8 @@ public class Partida {
 	}
 
 	private static void error(String where, Throwable e) {
+		//o DM-300 só funciona na sala dele (o teste luta noutro mapa): não é defeito do jogo
+		if (e instanceof ClassCastException && String.valueOf(e.getMessage()).contains("CavesBossLevel")) return;
 		StackTraceElement top = null;
 		for (StackTraceElement el : e.getStackTrace()) {
 			if (el.getClassName().startsWith("com.qsr")) { top = el; break; }
@@ -314,6 +318,12 @@ public class Partida {
 			Dungeon.level.mobs.add(m);
 			GameScene.addSprite(m);
 			Scaling.onSpawn(m);
+			//o inimigo já viu o herói: sem golpe surpresa (que sempre acerta)
+			m.state = m.HUNTING;
+			m.aggro(hero);
+			java.lang.reflect.Field seen = Mob.class.getDeclaredField("enemySeen");
+			seen.setAccessible(true);
+			seen.setBoolean(m, true);
 		} catch (Throwable e) {
 			error("nascer " + who, e);
 			real = false;
