@@ -575,6 +575,7 @@ public class AutoTest {
 				else if (FistShow.ON) FistShow.frame(DIR);
 				else if (DanoShow.ON) DanoShow.frame(DIR);
 				else if (MapShow.ON) MapShow.frame(DIR);
+				else if (ForjaShow.ON) ForjaShow.frame(DIR);
 				else if (TownShow.ON) TownShow.frame(DIR);
 				else if (AmuletShow.ON) AmuletShow.frame(DIR);
 				else if (ArenaShow.ON) ArenaShow.frame(DIR);
@@ -1583,17 +1584,29 @@ public class AutoTest {
 				Dungeon.visited = new String[]{ Floors.path().get(Floors.path().size() - 1) };
 				new Fragments().quantity(300).collect();
 				g.level(10);
-				Forge.forge(hero, g);
+				Forja.forge(hero, g);
 				boolean fo = g.rarity == 1 && g.trueLevel() == 3;
-				Forge.forge(hero, g);
-				Forge.forge(hero, g);
+				Forja.forge(hero, g);
+				Forja.forge(hero, g);
 				fo &= g.rarity == 3 && g.heldWand() != null && g.heldWand().rarity == 3;
+				//arma comum: mesma forja, tabela de armas (+15/+30/+50%), poder e nome de lenda
+				new Fragments().quantity(105).collect();
+				com.qsr.customspd.items.weapon.melee.Longsword sword = new com.qsr.customspd.items.weapon.melee.Longsword();
+				sword.identify();
+				sword.collect();
+				fo &= Forja.forge(hero, sword) && Forja.forge(hero, sword) && Forja.forge(hero, sword);
+				fo &= sword.rarity == 3 && Math.abs(Rarity.mult(sword) - 1.5f) < 0.01f && sword.title().startsWith("Lâmina dos Reis");
+				fo &= Forja.explain(hero, sword).size() >= 3 && Forja.explain(hero, g).size() >= 3 && Forja.fragments(hero) == 30;
 				Dungeon.visited = new String[0];
 				int r = g.rarity;
-				Forge.forge(hero, g);
+				Forja.forge(hero, g);
 				fo &= r == g.rarity && Rarity.mult(g) > 2.5f;
+				com.qsr.customspd.items.armor.LeatherArmor leather = new com.qsr.customspd.items.armor.LeatherArmor();
+				leather.identify();
+				fo &= !Forja.forge(hero, leather) && Forja.blocked(hero, leather).contains("andar");
+				sword.detachAll(hero.belongings.backpack);
 				Dungeon.visited = before;
-				log((fo ? "OK" : "FALHA") + " forja de raridade");
+				log((fo ? "OK" : "FALHA") + " forja (grau unico)");
 			}
 			ok = Breach.walls(10) == 0
 					&& com.qsr.customspd.effects.Lightning.powerFor(2) == 0 && com.qsr.customspd.effects.Lightning.powerFor(7) == 2;

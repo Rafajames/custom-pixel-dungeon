@@ -376,7 +376,7 @@ public abstract class Wand extends Item {
 	}
 
 	public void updateLevel() {
-		maxCharges = Math.min( initialCharges() + level(), 10 ) + evolution + rarity;
+		maxCharges = Math.min( initialCharges() + level(), 10 ) + rarity;
 		curCharges = Math.min( curCharges, maxCharges );
 	}
 	
@@ -427,8 +427,7 @@ public abstract class Wand extends Item {
 			}
 		}
 		
-		if (!com.qsr.customspd.james.Cheats.charges() && !com.qsr.customspd.james.Evolution.refund(this)
-				&& !com.qsr.customspd.james.Rarity.proc(this)) {
+		if (!com.qsr.customspd.james.Cheats.charges() && !com.qsr.customspd.james.Rarity.proc(this)) {
 			curCharges -= cursed ? 1 : com.qsr.customspd.items.rings.RingOfSorcery.cost(curUser, specialCost > 0 ? specialCost : chargesPerCast());
 		}
 

@@ -180,7 +180,7 @@ public class DesktopLauncher {
 
 		config.setMaximized(SPDSettings.windowMaximized());
 		//prévia do menu dos andares: janela em pé, como no celular
-		if ("mapa".equals(System.getenv("JAMES_VITRINE"))){
+		if ("mapa".equals(System.getenv("JAMES_VITRINE")) || "forja".equals(System.getenv("JAMES_VITRINE"))){
 			config.setWindowSizeLimits( 300, 400, -1, -1 );
 			SPDSettings.put( SPDSettings.KEY_FULLSCREEN, false );
 			SPDSettings.windowResolution( new Point( 432, 768 ) );

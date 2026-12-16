@@ -1,13 +1,35 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.Dungeon;
+import com.qsr.customspd.actors.Char;
+import com.qsr.customspd.actors.buffs.Barrier;
+import com.qsr.customspd.actors.buffs.Buff;
+import com.qsr.customspd.actors.buffs.Paralysis;
+import com.qsr.customspd.actors.buffs.Poison;
+import com.qsr.customspd.actors.hero.Hero;
 import com.qsr.customspd.items.Item;
+import com.qsr.customspd.items.armor.Armor;
+import com.qsr.customspd.items.wands.Wand;
+import com.qsr.customspd.items.weapon.SpiritBow;
+import com.qsr.customspd.items.weapon.melee.*;
 import com.qsr.customspd.sprites.ItemSprite;
 import com.watabou.utils.Random;
 
-/** Raridade de cajados e arcos: 0 comum, 1 raro (+15%), 2 épico (+30%), 3 lendário (+50%). */
+/**
+ * Grau do item (sistema único de melhoria, 16/12): Comum, Raro, Épico e Lendário. Vale para armas,
+ * armaduras, varinhas e as armas exclusivas (cajado, arco, livro de poderes). Sobe só na Forja
+ * do Ferreiro ({@link Forja}), com fragmentos. Substitui a antiga evolução (+I, +II, +III) e a
+ * antiga forja de raridade.
+ *
+ * Dois grupos, porque as armas mágicas já nascem fracas e não ganham força:
+ * - armas e armaduras: +15%, +30%, +50%; Épico e Lendário ganham um poder; Lendário ganha nome;
+ * - mágicas (varinhas, cajados, arco, livro): +35%, +75%, +150%, cargas a mais e chance de não gastar carga.
+ */
 public class Rarity {
 
-	private static final float[] BONUS = {1f, 1.35f, 1.75f, 2.5f};
+	public static final int MAX = 3;
+	private static final float[] MAGIC = {1f, 1.35f, 1.75f, 2.5f};
+	private static final float[] GEAR = {1f, 1.15f, 1.30f, 1.50f};
 	private static final String[] NAMES = {"Comum", "Raro", "Épico", "Lendário"};
 	private static final int[] COLORS = {0xFFFFFF, 0x3388FF, 0xAA44FF, 0xFFBB22};
 
@@ -16,38 +38,173 @@ public class Rarity {
 		return n < 60 ? 0 : n < 85 ? 1 : n < 96 ? 2 : 3;
 	}
 
+	/** varinhas, cajados, o arco espiritual e o livro de poderes */
+	public static boolean magic(Item item) {
+		return item instanceof Wand || item instanceof MagesStaff || item instanceof SpiritBow || item instanceof Fists;
+	}
+
+	/** o item pode ter grau */
+	public static boolean gradable(Item item) {
+		if (item == null) return false;
+		if (magic(item)) return true;
+		return (item instanceof MeleeWeapon || item instanceof Armor) && !item.unique;
+	}
+
+	/** multiplicador do grau (dano, ou defesa na armadura); o Grande Cajado ganha 10% a mais */
+	public static float mult(Item item) {
+		if (item == null || item.rarity <= 0) return 1f;
+		int r = Math.min(MAX, item.rarity);
+		if (!magic(item)) return GEAR[r];
+		return item instanceof GreatStaff ? MAGIC[r] * 1.1f : MAGIC[r];
+	}
+
+	public static float mult(Item item, int rarity) {
+		int old = item.rarity;
+		item.rarity = rarity;
+		float m = mult(item);
+		item.rarity = old;
+		return m;
+	}
+
 	public static int apply(Item item, int value) {
 		return Math.round(value * mult(item));
 	}
 
-	/** multiplicador de dano da raridade; o Grande Cajado ganha 10% a mais */
-	public static float mult(Item item) {
-		float m = BONUS[item.rarity];
-		return item instanceof GreatStaff && item.rarity > 0 ? m * 1.1f : m;
+	/** golpe do herói e defesa da armadura: só armas e armaduras (as mágicas já somam no próprio dano) */
+	public static int applyGear(Item item, int value) {
+		return item == null || magic(item) ? value : apply(item, value);
 	}
 
 	public static String nameOf(int rarity) {
 		return NAMES[rarity];
 	}
 
+	public static int color(int rarity) {
+		return COLORS[rarity];
+	}
+
 	public static String title(Item item, String name) {
-		return item.rarity == 0 ? name : name + " [" + NAMES[item.rarity] + "]";
+		if (item.rarity <= 0) return name;
+		if (item.rarity >= MAX && !magic(item)) return legend(item) + " (" + name + ")";
+		return name + " [" + NAMES[Math.min(MAX, item.rarity)] + "]";
 	}
 
 	public static ItemSprite.Glowing glow(Item item) {
-		return item.rarity == 0 ? null : new ItemSprite.Glowing(COLORS[item.rarity]);
+		return item.rarity == 0 ? null : new ItemSprite.Glowing(COLORS[Math.min(MAX, item.rarity)]);
+	}
+
+	/** o que o grau dá, em uma frase (ficha do item e Forja) */
+	public static String perk(Item item, int rarity) {
+		if (rarity <= 0) return "sem bônus";
+		String text = "+" + Math.round((mult(item, rarity) - 1) * 100) + "% de " + (item instanceof Armor ? "defesa" : "dano");
+		if (magic(item)) {
+			if (!(item instanceof Fists) && !(item instanceof SpiritBow)) text += ", " + rarity + " carga(s) a mais";
+			if (rarity >= 2) text += " e " + (rarity == 2 ? 15 : 30) + "% de chance de não gastar carga";
+		} else if (rarity >= 2) {
+			text += " e poder: " + powerText(item) + " (" + (rarity == 2 ? 25 : 50) + "% de chance)";
+		}
+		return text;
 	}
 
 	public static String info(Item item) {
-		if (item.rarity == 0) return "";
-		String text = "\n\nRaridade " + NAMES[item.rarity] + ": +" + Math.round((BONUS[item.rarity] - 1) * 100) + "% de dano";
-		text += ", " + item.rarity + " carga(s) a mais";
-		if (item.rarity >= 2) text += " e " + (item.rarity == 2 ? 15 : 30) + "% de chance de não gastar carga";
-		return text + ".";
+		if (item.rarity <= 0 || !gradable(item)) return "";
+		return "\n\nGrau " + NAMES[Math.min(MAX, item.rarity)] + ": " + perk(item, item.rarity) + ".";
 	}
 
-	/** épico e lendário: às vezes o efeito extra acontece */
+	/** mágicas épicas e lendárias: às vezes não gastam carga */
 	public static boolean proc(Item item) {
 		return item.rarity >= 2 && Random.Int(100) < (item.rarity == 2 ? 15 : 30);
+	}
+
+	// ---------- poderes das armas e armaduras de grau Épico e Lendário
+
+	private enum Family { SWORD, SPEAR, HEAVY, DAGGER, FIST, SCYTHE }
+
+	private static Family family(Item w) {
+		if (w instanceof Spear || w instanceof Glaive) return Family.SPEAR;
+		if (w instanceof HandAxe || w instanceof BattleAxe || w instanceof Greataxe || w instanceof Mace
+				|| w instanceof WarHammer || w instanceof Flail || w instanceof Weapons.SeismicHammer
+				|| w instanceof Weapons.Cudgel) return Family.HEAVY;
+		if (w instanceof Weapons.HunterDagger || w instanceof Dagger || w instanceof Dirk || w instanceof AssassinsBlade) return Family.DAGGER;
+		if (w instanceof Gloves || w instanceof Sai || w instanceof Gauntlet || w instanceof Weapons.CombatGloves) return Family.FIST;
+		if (w instanceof Sickle || w instanceof WarScythe || w instanceof Weapons.SoulScythe
+				|| w instanceof Weapons.VampireScythe) return Family.SCYTHE;
+		return Family.SWORD;
+	}
+
+	static String powerText(Item item) {
+		if (item instanceof Armor) return "ao ser atingido, às vezes cria um escudo";
+		switch (family(item)) {
+			case SPEAR:  return "atravessa e acerta o inimigo de trás";
+			case HEAVY:  return "atordoa quem está em volta do alvo";
+			case DAGGER: return "envenena";
+			case FIST:   return "acerta um segundo golpe";
+			case SCYTHE: return "rouba vida";
+			default:     return "corta em arco os inimigos ao seu lado";
+		}
+	}
+
+	private static String legend(Item item) {
+		if (item instanceof Armor) return "Égide Eterna";
+		switch (family(item)) {
+			case SPEAR:  return "Lança do Dragão";
+			case HEAVY:  return "Quebra-Mundos";
+			case DAGGER: return "Presa da Noite";
+			case FIST:   return "Punhos do Titã";
+			case SCYTHE: return "Colhedora de Almas";
+			default:     return "Lâmina dos Reis";
+		}
+	}
+
+	private static boolean power(Item item) {
+		return item != null && !magic(item) && item.rarity >= 2 && Random.Int(100) < (item.rarity == 2 ? 25 : 50);
+	}
+
+	/** poder das armas épicas e lendárias */
+	public static void onHit(Hero hero, Char enemy, int damage) {
+		Object weapon = hero.belongings.attackingWeapon();
+		if (!(weapon instanceof MeleeWeapon)) return;
+		MeleeWeapon w = (MeleeWeapon) weapon;
+		if (!power(w)) return;
+		int half = Math.max(1, damage / 2);
+		switch (family(w)) {
+			case SPEAR: {
+				int behind = enemy.pos + (enemy.pos - hero.pos);
+				if (Dungeon.level.adjacent(hero.pos, enemy.pos) && behind >= 0 && behind < Dungeon.level.length()) {
+					Char ch = com.qsr.customspd.actors.Actor.findChar(behind);
+					if (ch != null && ch.alignment == Char.Alignment.ENEMY) { Fx.slash(behind, 0xFFFFFF); ch.damage(damage, w); }
+				}
+				break;
+			}
+			case HEAVY:
+				Fx.ring(enemy.pos, 0xCC9955, 1.5f);
+				for (Char ch : Hit.enemiesNear(enemy.pos, 1)) Buff.prolong(ch, Paralysis.class, 1f);
+				break;
+			case DAGGER:
+				Buff.affect(enemy, Poison.class).set(3 + hero.lvl / 3);
+				break;
+			case FIST:
+				Fx.burst(enemy.pos, 0xFFDD33, 10);
+				enemy.damage(half, w);
+				break;
+			case SCYTHE: {
+				int heal = Math.min(hero.HT - hero.HP, Math.max(1, damage / 4));
+				if (heal > 0) { hero.HP += heal; hero.sprite.showStatus(0x00FF00, "+" + heal); }
+				break;
+			}
+			default:
+				for (Char ch : Hit.enemiesNear(hero.pos, 1)) {
+					if (ch == enemy) continue;
+					Fx.slash(ch.pos, 0xFFFFAA);
+					ch.damage(half, w);
+				}
+		}
+	}
+
+	/** poder da armadura épica e lendária */
+	public static void onDefend(Hero hero) {
+		if (power(hero.belongings.armor())) {
+			Buff.affect(hero, Barrier.class).setShield(2 + hero.lvl / 2);
+		}
 	}
 }

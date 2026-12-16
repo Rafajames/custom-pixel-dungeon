@@ -8,7 +8,7 @@ import com.qsr.customspd.items.scrolls.ScrollOfUpgrade;
 import com.qsr.customspd.utils.GLog;
 
 /**
- * Sobra dos itens desmontados. Ficam guardados para pagar as evoluções +II e +III;
+ * Sobra dos itens desmontados. Ficam guardados para pagar a Forja do Ferreiro;
  * o jogador escolhe quando trocar 10 por um Pergaminho de Melhoria (ação TROCAR).
  */
 public class Fragments extends Item {
@@ -27,7 +27,7 @@ public class Fragments extends Item {
 	private static final String AC_RUNE = "RUNE";
 
 	@Override public String desc() {
-		return "Restos de itens desmontados. Servem para pagar as evoluções +II e +III na bancada, "
+		return "Restos de itens desmontados. Pagam a Forja do Ferreiro (subir o grau de armas, armaduras e varinhas), "
 				+ "ou podem ser trocados (" + PER_SCROLL + " por um) por Pergaminhos de Melhoria.";
 	}
 
