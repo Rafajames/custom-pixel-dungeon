@@ -38,7 +38,7 @@ public class Bancada {
 		Dungeon.hero = hero;
 		hero.live();
 		HeroClass.WARRIOR.initHero(hero);
-		StringBuilder out = new StringBuilder("tipo,item,tier,nivel,forca_pedida,min,media,max,acerto,tempo,dano_por_turno,cargas\n");
+		StringBuilder out = new StringBuilder("tipo,item,tier,nivel,forca_pedida,min,media,max,acerto,tempo,dano_por_turno,cargas,dano_por_turno_forca18\n");
 		ArrayList<String[]> weaponRows = new ArrayList<>();
 		try {
 			for (Class<?> c : classes()) {
@@ -111,6 +111,13 @@ public class Bancada {
 			float acc = 1f, dly = 1f;
 			try { acc = w.accuracyFactor(hero, null); } catch (Throwable ignored) {}
 			try { dly = w.delayFactor(hero); } catch (Throwable ignored) {}
+			//com força 18 (meio do jogo): as armas dos personagens novos crescem com a força
+			hero.STR = Math.max(18, req);
+			long sum18 = 0;
+			for (int i = 0; i < ROLLS; i++) sum18 += w.damageRoll(hero);
+			float acc18 = acc;
+			try { acc18 = w.accuracyFactor(hero, null); } catch (Throwable ignored) {}
+			float dpt18 = sum18 / (float) ROLLS * acc18 / Math.max(0.1f, dly);
 			hero.belongings.weapon = oldW;
 			float avg = sum / (float) ROLLS;
 			float dpt = avg * acc / Math.max(0.1f, dly);
@@ -119,18 +126,18 @@ public class Bancada {
 			String type = item instanceof MissileWeapon ? "arremesso" : "arma";
 			out.append(type).append(',').append(name).append(',').append(tier).append(',').append(lvl).append(',').append(req).append(',')
 					.append(min).append(',').append(fmt(avg)).append(',').append(max).append(',').append(fmt(acc)).append(',')
-					.append(fmt(dly)).append(',').append(fmt(dpt)).append(",\n");
+					.append(fmt(dly)).append(',').append(fmt(dpt)).append(",,").append(fmt(dpt18)).append('\n');
 			if (type.equals("arma")) weaponRows.add(new String[]{name, String.valueOf(tier), String.valueOf(lvl), fmt(dpt)});
 		} else if (item instanceof Armor) {
 			Armor a = (Armor) item;
 			out.append("armadura,").append(name).append(',').append(a.tier).append(',').append(lvl).append(',').append(a.STRReq()).append(',')
-					.append(a.DRMin(lvl)).append(',').append(fmt((a.DRMin(lvl) + a.DRMax(lvl)) / 2f)).append(',').append(a.DRMax(lvl)).append(",,,,\n");
+					.append(a.DRMin(lvl)).append(',').append(fmt((a.DRMin(lvl) + a.DRMax(lvl)) / 2f)).append(',').append(a.DRMax(lvl)).append(",,,,,\n");
 		} else if (item instanceof DamageWand) {
 			DamageWand d = (DamageWand) item;
 			out.append("varinha,").append(name).append(",,").append(lvl).append(",,").append(d.min(lvl)).append(',')
-					.append(fmt((d.min(lvl) + d.max(lvl)) / 2f)).append(',').append(d.max(lvl)).append(",,,,").append(d.maxCharges).append('\n');
+					.append(fmt((d.min(lvl) + d.max(lvl)) / 2f)).append(',').append(d.max(lvl)).append(",,,,").append(d.maxCharges).append(",\n");
 		} else if (item instanceof Wand) {
-			out.append("varinha,").append(name).append(",,").append(lvl).append(",,,,,,,,").append(((Wand) item).maxCharges).append('\n');
+			out.append("varinha,").append(name).append(",,").append(lvl).append(",,,,,,,,").append(((Wand) item).maxCharges).append(",\n");
 		}
 	}
 
