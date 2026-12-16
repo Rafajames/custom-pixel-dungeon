@@ -1,0 +1,19 @@
+# Espadachim Espectral
+
+## Pronto (main)
+- Poderes saíram da árvore e ficam no menu da **Máscara Espectral**.
+- Poderes hoje: Passo Sombra (1), Lâmina Esmeralda (2), Toque do Além (3), Duplo Espectral (4).
+
+## Decisões do James (15/12)
+- **A Katana de Gelo fica como está.**
+- Tema = espectro: o gelo vem de encostar a lâmina; a forma de espectro (Máscara) deve aparecer nos poderes.
+- Ataque principal: **Investida Gélida**, poder de botão: corre em linha reta até o inimigo, bate
+  com o dano da katana, congela e deixa rastro de gelo.
+- Subclasse: fica o **Véu** (emboscada, sombra, grito). O **Ceifador sai**. Sugestão "Algoz do Gelo"
+  ainda sem resposta.
+
+## Falta (proposta em `docs/personagens/CRITICA.md`, branch `claude/project-thread-01kdbc`)
+- Poderes usarem a katana, não o soco. Lâmina Esmeralda → Lâmina Gélida (azul); Toque do Além →
+  Toque Gélido; faixas 5 e 6 (Névoa Gélida, Investida); Máscara hoje bloqueia todos os poderes.
+- Texto da escolha cita "Golpe de Gelo", que não existe. Chapéu de palha parece samurai (ref.: Wraith).
+- Ícones próprios das subclasses e habilidades.

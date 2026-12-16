@@ -1,5 +1,9 @@
 # Changelog
 
+## Notas curtas por assunto
+
+- Resumo de tudo em [docs/notas/](notas/README.md): uma nota por assunto para conversas novas.
+
 ## Lutador: talentos, ícones e o botão de ação
 
 - **Botão de ação:** segure um poder no menu para deixá-lo no botão do canto direito, como o Livro Sagrado do Clérigo.
