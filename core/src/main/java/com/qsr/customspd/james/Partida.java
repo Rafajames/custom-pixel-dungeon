@@ -417,7 +417,7 @@ public class Partida {
 					|| b instanceof Ooze || b instanceof Corrosion || b instanceof com.qsr.customspd.actors.buffs.Paralysis) b.detach();
 		}
 		//sujeira no chão (itens que o inimigo deixou)
-		if (Dungeon.level.heaps.size() > 50) Dungeon.level.heaps.clear();
+		if (Dungeon.level.heaps.size > 50) Dungeon.level.heaps.clear();
 		return f;
 	}
 
