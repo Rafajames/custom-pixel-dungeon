@@ -37,6 +37,10 @@
 - Resultado 1ª vez: nível 13 no andar 27, 32 no 80, 40 no 105, 50 no ~123. Andares 1–79 fáceis
   demais (chefes quase não machucam); 80–104 apertam (Guerreiro, Ladino, Duelista, Elemental morrem);
   105–137 viram muro para todos (2 a 4 vidas por andar). Planilha e gráfico em `/mnt/project-files/partida/`.
+- Modo "estratégia" (roda junto): varinha (2 tiros por luta, todas as cargas no chefe), Poção de Cura abaixo de 30%
+  (~1 a cada 3 andares) e descanso de 10% entre lutas. Ninguém morre antes do 107, mas o muro do 105+ continua.
+  Gastar melhorias na varinha piorou o fim: o dano da varinha não acompanha a vida dos inimigos que cresce por andar.
+  Ainda falta simular poderes e aliados.
 
 ## Falta
 - Decidir com o James como suavizar o salto depois do andar 80 e o muro do 105+ (e o começo fácil).
