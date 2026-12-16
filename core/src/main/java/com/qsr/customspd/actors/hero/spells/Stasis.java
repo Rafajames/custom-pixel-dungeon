@@ -144,11 +144,16 @@ public class Stasis extends ClericSpell {
 
 		@Override
 		public String desc() {
-			return Messages.get(this, "desc", Messages.titleCase(stasisAlly.name()), dispTurns());
+			return Messages.get(this, "desc", stasisAlly == null ? "?" : Messages.titleCase(stasisAlly.name()), dispTurns());
 		}
 
 		@Override
 		public boolean act() {
+			//aliado era inimigo de um mod desligado (tirado do save): só acaba o efeito
+			if (stasisAlly == null) {
+				detach();
+				return true;
+			}
 			ArrayList<Integer> spawnPoints = new ArrayList<>();
 			for (int i = 0; i < PathFinder.NEIGHBOURS8.length; i++) {
 				int p = target.pos + PathFinder.NEIGHBOURS8[i];
@@ -191,6 +196,9 @@ public class Stasis extends ClericSpell {
 		public void restoreFromBundle(Bundle bundle) {
 			super.restoreFromBundle(bundle);
 			stasisAlly = (Mob)bundle.get(ALLY);
+			//inimigo de mod desligado: não volta (antes travava o save)
+			if (stasisAlly instanceof com.qsr.customspd.actors.mobs.CustomMob
+					&& ((com.qsr.customspd.actors.mobs.CustomMob) stasisAlly).isMissing()) stasisAlly = null;
 		}
 	}
 

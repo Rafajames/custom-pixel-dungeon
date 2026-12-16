@@ -38,6 +38,7 @@ import com.qsr.customspd.utils.GLog
 import com.qsr.customspd.windows.WndTitledMessage
 import com.watabou.noosa.Game
 import com.watabou.utils.Bundle
+import com.watabou.utils.ErrorLog
 import com.watabou.utils.Random
 import com.watabou.utils.Reflection
 
@@ -185,9 +186,28 @@ class CustomMob : Mob {
         bundle.put(EXP_KEY, EXP)
     }
 
+    /**
+     * true quando o save tem um inimigo de um mod que foi desligado (o json dele sumiu).
+     * Quem carrega o save (Level, Stasis, Ratmogrify) descarta esse inimigo em vez de travar.
+     */
+    val isMissing: Boolean get() = scheme == null
+
     override fun restoreFromBundle(bundle: Bundle) {
         name = bundle.getString(NAME)
-        scheme = JsonConfigRetriever.retrieveMobScheme(name!!)
+        if (name.isNullOrEmpty() || !JsonConfigRetriever.customMobExists(name!!)) {
+            //mod desligado: antes isso travava o carregamento do save inteiro
+            ErrorLog.note("Inimigo de mod \"$name\" não existe mais (mod desligado?): tirado do save.")
+            scheme = null
+            return
+        }
+        scheme = try {
+            JsonConfigRetriever.retrieveMobScheme(name!!)
+        } catch (e: Exception) {
+            //json do mod quebrado: registra e descarta o inimigo
+            Game.reportException(e)
+            null
+        }
+        if (scheme == null) return
         angered = bundle.getBoolean(ANGERED)
         //valores do json primeiro; depois o save devolve vida máxima (crescida por andar),
         //lado (aliado/corrompido) e limite de nível. Antes, ao carregar o jogo,

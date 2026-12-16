@@ -1,5 +1,12 @@
 # Changelog
 
+## Save não trava mais ao desligar um mod
+
+- **Mod desligado:** um save com inimigo de um mod que foi desligado agora carrega normalmente. Esse inimigo
+  some do andar (antes o jogo travava ao carregar).
+- **Registro de erros:** erros que o jogo antes ignorava em silêncio agora ficam gravados no arquivo
+  `erros.txt`, na pasta dos saves, para achar a causa de problemas.
+
 ## Arqueiro: chuva de flechas e ataque comum
 
 - **Chuva de Flechas** não trava mais o jogo: o turno só termina quando a última flecha cai.

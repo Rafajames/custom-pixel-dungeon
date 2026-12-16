@@ -371,6 +371,8 @@ public class InterlevelScene extends PixelScene {
 
 			case STATIC:
 				if (error != null) {
+					//antes só os erros fatais ficavam registrados; agora todos vão para o erros.txt
+					Game.reportException(error);
 					String errorMsg;
 					if (error instanceof FileNotFoundException)     errorMsg = Messages.get(this, "file_not_found");
 					else if (error instanceof IOException)          errorMsg = Messages.get(this, "io_error");

@@ -75,6 +75,7 @@ public class ArenaStuff {
 		try {
 			return new CustomMob("armordwarf");
 		} catch (Throwable e) {
+			com.watabou.noosa.Game.reportException(e);
 			return new Guard();
 		}
 	}

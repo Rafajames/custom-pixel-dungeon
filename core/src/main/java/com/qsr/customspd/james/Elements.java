@@ -68,6 +68,10 @@ public class Elements {
 			}
 			return lavaValue;
 		} catch (Throwable t) {
+			com.watabou.noosa.Game.reportException(t);
+			//guarda o resultado para não gravar o mesmo erro a cada passo
+			lavaName = Dungeon.levelName;
+			lavaValue = false;
 			return false;
 		}
 	}

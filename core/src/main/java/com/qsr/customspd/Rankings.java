@@ -424,6 +424,7 @@ public enum Rankings {
 			}
 
 		} catch (IOException e) {
+			com.watabou.noosa.Game.reportException(e);
 		}
 	}
 	

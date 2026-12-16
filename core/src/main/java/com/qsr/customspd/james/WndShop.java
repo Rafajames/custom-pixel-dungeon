@@ -42,7 +42,9 @@ public class WndShop extends Window {
 		int layout = 1;
 		try {
 			layout = Dungeon.layout.getDungeon().get(Dungeon.levelName).getPriceMultiplier();
-		} catch (Exception ignored) {}
+		} catch (Exception e) {
+			com.watabou.noosa.Game.reportException(e);
+		}
 		return Math.max(layout, Dungeon.depth / 5 + 1);
 	}
 
