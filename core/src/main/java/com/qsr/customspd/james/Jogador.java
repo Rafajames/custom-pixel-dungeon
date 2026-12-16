@@ -28,7 +28,8 @@ import java.util.Map;
 /**
  * Jogador automático da partida registrada: pega os itens que caem nos andares (com o sorteio de
  * verdade do jogo, Generator), troca de arma e armadura quando acha coisa melhor, usa anéis, varinhas,
- * armas de arremesso e Poções de Cura, e gasta as melhorias como um jogador:
+ * armas de arremesso e Poções de Cura, e gasta as melhorias como um jogador. Ao trocar de arma ou
+ * armadura leva as melhorias junto (o ferreiro faz isso):
  * na arma e na armadura que está usando (a que bate mais recebe mais).
  */
 public class Jogador {
@@ -137,12 +138,34 @@ public class Jogador {
 		return sum / 40f * acc / dly;
 	}
 
+	/**
+	 * troca de arma como um jogador: compara a arma achada com as mesmas melhorias da atual
+	 * (o ferreiro passa as melhorias de um item para outro) e troca se bater mais
+	 */
 	void offerWeapon(KindOfWeapon w) {
 		KindOfWeapon now = hero.belongings.weapon;
-		if (now == null || weaponScore(w) > weaponScore(now) * 1.1f) {
+		if (now == null) {
+			hero.belongings.weapon = w;
+			note();
+			return;
+		}
+		int keep = ((Item) now).level();
+		int own = ((Item) w).level();
+		setLevel((Item) w, Math.max(own, keep));
+		if (weaponScore(w) > weaponScore(now) * 1.1f) {
 			hero.belongings.weapon = w;
 			weaponSwaps++;
 			note();
+		} else {
+			setLevel((Item) w, own);
+		}
+	}
+
+	private static void setLevel(Item it, int lvl) {
+		if (it instanceof SpiritBow) {
+			while (it.level() < lvl) it.upgrade();
+		} else {
+			it.level(lvl);
 		}
 	}
 
@@ -166,9 +189,13 @@ public class Jogador {
 
 	void offerArmor(Armor a) {
 		Armor now = hero.belongings.armor;
+		int own = a.level();
+		if (now != null) a.level(Math.max(own, now.level()));
 		if (now == null || armorScore(a) > armorScore(now) + 0.5f) {
 			hero.belongings.armor = a;
 			armorSwaps++;
+		} else {
+			a.level(own);
 		}
 	}
 
