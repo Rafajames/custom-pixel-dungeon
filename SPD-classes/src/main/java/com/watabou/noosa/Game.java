@@ -38,6 +38,7 @@ import com.watabou.noosa.audio.Music;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.Callback;
 import com.watabou.utils.DeviceCompat;
+import com.watabou.utils.ErrorLog;
 import com.watabou.utils.PlatformSupport;
 import com.watabou.utils.Reflection;
 
@@ -294,6 +295,7 @@ public class Game implements ApplicationListener {
 			tr.printStackTrace(pw);
 			pw.flush();
 			System.err.println(sw.toString());
+			ErrorLog.write(tr, sw.toString());
 		}
 	}
 	
@@ -303,6 +305,7 @@ public class Game implements ApplicationListener {
 		tr.printStackTrace(pw);
 		pw.flush();
 		Gdx.app.error("GAME", sw.toString());
+		ErrorLog.write(tr, sw.toString());
 	}
 	
 	public static void runOnRenderThread(Callback c){

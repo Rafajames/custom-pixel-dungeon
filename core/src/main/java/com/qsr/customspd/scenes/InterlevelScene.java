@@ -371,6 +371,8 @@ public class InterlevelScene extends PixelScene {
 
 			case STATIC:
 				if (error != null) {
+					//antes só os erros fatais ficavam registrados; agora todos vão para o erros.txt
+					Game.reportException(error);
 					String errorMsg;
 					if (error instanceof FileNotFoundException)     errorMsg = Messages.get(this, "file_not_found");
 					else if (error instanceof IOException)          errorMsg = Messages.get(this, "io_error");
@@ -500,6 +502,16 @@ public class InterlevelScene extends PixelScene {
 
 		Dungeon.loadGame( GamesInProgress.curSlot );
 
+		int pos = Dungeon.hero.pos;
+		//o save estava num andar de um mod que foi desligado: esse andar não existe mais no mapa.
+		//Antes o jogo travava; agora o herói volta para o começo (a vila) com tudo o que tinha.
+		if (!Dungeon.layout.getDungeon().containsKey(Dungeon.levelName)) {
+			com.watabou.utils.ErrorLog.note("Andar \"" + Dungeon.levelName + "\" não existe mais (mod desligado?): herói voltou para o começo.");
+			Dungeon.levelName = Dungeon.layout.getStart();
+			Dungeon.depth = Dungeon.layout.getDungeon().get(Dungeon.levelName).getDepth();
+			pos = -1; //switchLevel põe o herói na entrada
+		}
+
 		Level level;
 		if (Arrays.asList(Dungeon.visited).contains(Dungeon.levelName)) {
 			level = Dungeon.loadLevel( GamesInProgress.curSlot );
@@ -507,7 +519,7 @@ public class InterlevelScene extends PixelScene {
 			level = Dungeon.newLevel();
 			addLevelToVisited();
 		}
-		Dungeon.switchLevel( level, Dungeon.hero.pos );
+		Dungeon.switchLevel( level, pos );
 	}
 
 	private void resurrect() {

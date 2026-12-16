@@ -182,6 +182,7 @@ object ModManager {
                 Mod(modFolder, Json.decodeFromString(it.readString()))
             } catch (e: Exception) {
                 //mod_info.json ilegível ou incompleto: ignora o mod em vez de travar a lista
+                Game.reportException(e)
                 null
             }
         }

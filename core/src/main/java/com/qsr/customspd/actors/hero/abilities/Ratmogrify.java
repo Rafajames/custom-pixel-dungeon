@@ -303,6 +303,11 @@ public class Ratmogrify extends ArmorAbility {
 			super.restoreFromBundle(bundle);
 
 			original = (Mob) bundle.get(ORIGINAL);
+			//era inimigo de um mod desligado: volta como rato comum em vez de travar o save
+			if (original == null || (original instanceof com.qsr.customspd.actors.mobs.CustomMob
+					&& ((com.qsr.customspd.actors.mobs.CustomMob) original).isMissing())) {
+				original = new Rat();
+			}
 			defenseSkill = original.defenseSkill;
 			EXP = original.EXP;
 

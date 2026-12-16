@@ -420,7 +420,7 @@ public class AutoTest {
 
 	/** fotos da tela de título com o fundo animado (antes de começar a partida) */
 	private static int titleFrames = -1;
-	private static final int TITLE_END = 480;
+	private static final int TITLE_END = 500;
 
 	private static Window newsWnd;
 
@@ -456,8 +456,13 @@ public class AutoTest {
 			if (titleFrames == 330) shot("abertura_ranking");
 			if (titleFrames == 340) Game.switchScene(com.qsr.customspd.scenes.ChangesScene.class);
 			if (titleFrames == 400) shot("tela_mudancas");
+			if (titleFrames == 405) com.watabou.utils.ErrorLog.note("Exemplo da prévia: inimigo de mod \"noob\" não existe mais (mod desligado?): tirado do save.");
 			if (titleFrames == 410) Game.switchScene(com.qsr.customspd.scenes.AboutScene.class);
 			if (titleFrames == 470) shot("tela_sobre");
+			//prévia da janela de erros (botão Erros da tela Sobre)
+			if (titleFrames == 472 && Game.scene() instanceof com.qsr.customspd.scenes.AboutScene)
+				((com.qsr.customspd.scenes.AboutScene) Game.scene()).showErrors();
+			if (titleFrames == 490) shot("tela_erros");
 		} catch (Throwable e) {
 			log("FALHA abertura: " + e);
 			titleFrames = TITLE_END;
@@ -1415,8 +1420,45 @@ public class AutoTest {
 			Mob c2 = (Mob) bundle.get("m");
 			boolean save = c2 instanceof CustomMob && c2.HT == 999 && c2.alignment == com.qsr.customspd.actors.Char.Alignment.ALLY && c2.sprite() != null;
 			log((save ? "OK" : "FALHA") + " inimigo de mod salvo e carregado");
+			modDesligado();
 		} catch (Throwable e) {
 			log("FALHA inimigos de mod: " + e);
+		}
+	}
+
+	/** save com inimigo de um mod que depois foi desligado: o andar carrega sem ele, sem travar */
+	private static void modDesligado() {
+		try {
+			int errosAntes = com.watabou.utils.ErrorLog.count;
+			//inimigo de mod cujo json não existe mais (como se o mod tivesse sido desligado)
+			CustomMob ghost = new CustomMob("noob");
+			java.lang.reflect.Field f = CustomMob.class.getDeclaredField("name");
+			f.setAccessible(true);
+			f.set(ghost, "ModDesligadoTeste");
+			ghost.pos = Dungeon.hero.pos;
+			com.watabou.utils.Bundle one = new com.watabou.utils.Bundle();
+			one.put("m", ghost);
+			Object back = one.get("m");
+			boolean single = back instanceof CustomMob && ((CustomMob) back).isMissing();
+			//andar inteiro salvo com esse inimigo e carregado de novo
+			com.qsr.customspd.levels.Level lv = Dungeon.level;
+			int antes = lv.mobs.size();
+			com.watabou.utils.Bundle lb = new com.watabou.utils.Bundle();
+			lv.mobs.add(ghost);
+			try {
+				lv.storeInBundle(lb);
+			} finally {
+				lv.mobs.remove(ghost);
+			}
+			com.qsr.customspd.levels.Level copy = com.watabou.utils.Reflection.newInstance(lv.getClass());
+			copy.restoreFromBundle(lb);
+			boolean level = copy.mobs.size() == antes;
+			for (Mob m : copy.mobs) if (m instanceof CustomMob && ((CustomMob) m).isMissing()) level = false;
+			boolean logged = com.watabou.utils.ErrorLog.count > errosAntes;
+			log((single && level && logged ? "OK" : "FALHA") + " save com inimigo de mod desligado carrega"
+					+ " inimigo=" + single + " andar=" + level + " (" + copy.mobs.size() + "/" + antes + ") registrado=" + logged);
+		} catch (Throwable e) {
+			log("FALHA save com inimigo de mod desligado: " + e);
 		}
 	}
 
@@ -1922,6 +1964,9 @@ public class AutoTest {
 	}
 
 	static void finish() {
+		//erros que o jogo registrou em erros.txt durante o teste (antes eram engolidos sem rastro)
+		log("AVISO erros registrados no teste: " + com.watabou.utils.ErrorLog.count);
+		for (String e : com.watabou.utils.ErrorLog.recent) log("  erro: " + e);
 		log("FIM");
 		System.exit(0);
 	}

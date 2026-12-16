@@ -424,6 +424,8 @@ public enum Rankings {
 			}
 
 		} catch (IOException e) {
+			//sem ranking ainda (primeira partida) não é erro
+			if (FileUtils.fileExists(RANKINGS_FILE)) com.watabou.noosa.Game.reportException(e);
 		}
 	}
 	

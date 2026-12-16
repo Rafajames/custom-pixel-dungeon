@@ -64,6 +64,7 @@ public class BossFloor extends Level {
 			Level l = (Level) com.watabou.utils.Reflection.newInstance(com.watabou.utils.Reflection.forName("com.qsr.customspd.levels." + layout));
 			if (l != null) { themeTiles = l.tilesTex(); themeWater = l.waterTex(); }
 		} catch (Throwable e) {
+			com.watabou.noosa.Game.reportException(e);
 			themeTiles = themeWater = null;
 		}
 	}
@@ -461,6 +462,7 @@ public class BossFloor extends Level {
 		try {
 			boss = com.watabou.utils.Reflection.newInstance(def().cls);
 		} catch (Exception e) {
+			com.watabou.noosa.Game.reportException(e);
 			boss = new BossKinds.TrollKnight();
 		}
 		boss.setup(tier, bossHP);
