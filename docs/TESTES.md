@@ -62,3 +62,8 @@ bash gradlew android:assembleDebug --no-daemon
 | Vapor, fogo derrete gelo, água congela e volta, raio na água, poça ácida, onda | Testado e aprovado (chamando as regras direto, sem animação da varinha) |
 | Gelo da varinha fora da casa do herói | Testado e aprovado (`WandOfFrost.selfTest` agora testa com o herói dentro da área) |
 | Escorregar e o aviso uma vez por trecho, descrição do gelo ao tocar | Não testado jogando |
+
+## Partida registrada por personagem (16/12/2026)
+- Rodar `teste.yml` com `vitrine=partida`. Os 12 personagens jogam os 137 andares em simulação (golpe comum,
+  números reais do jogo, chefes das arenas e das regiões; Yog fica de fora). Resultado no branch `relatorio`:
+  linhas `PARTIDA` em `relatorio.txt` e a tabela `partida.csv`.

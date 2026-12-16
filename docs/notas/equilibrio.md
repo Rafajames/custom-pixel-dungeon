@@ -30,5 +30,13 @@
 - A **força do herói deve influenciar** o dano das armas; arma inicial não pode ficar para trás (16/12).
 - O jogo tem **mais de 100 andares** (137 no caminho): a escala tem que funcionar até o fim.
 
+## Partida registrada (16/12)
+- `JAMES_VITRINE=partida` (`Partida.java`): os 12 personagens jogam do andar 1 ao 137 com os números
+  reais (golpe comum, sem poderes/aliados/varinhas/poções; vida cheia a cada andar; melhorias e força
+  dos andares sorteados). Grava `PARTIDA ...` no relatório e `partida.csv` no branch `relatorio`.
+- Resultado 1ª vez: nível 13 no andar 27, 32 no 80, 40 no 105, 50 no ~123. Andares 1–79 fáceis
+  demais (chefes quase não machucam); 80–104 apertam (Guerreiro, Ladino, Duelista, Elemental morrem);
+  105–137 viram muro para todos (2 a 4 vidas por andar). Planilha e gráfico em `/mnt/project-files/partida/`.
+
 ## Falta
-- Revisar equilíbrio dos 10+ personagens com partidas registradas (hoje é por sensação).
+- Decidir com o James como suavizar o salto depois do andar 80 e o muro do 105+ (e o começo fácil).
