@@ -113,18 +113,15 @@ public class Partida {
 				// itens garantidos do andar
 				if (pos.contains(name)) hero.STR++;
 				if (sou.contains(name)) {
-					//com varinha, as melhorias se dividem em arma, armadura e varinha (quem usa cajado: cajado e armadura)
-					int slots = smart && !staff ? 3 : 2;
-					int slot = upgrades % slots;
-					if (slot == 0 && weapon != null) weapon.upgrade();
-					else if (slot == 2) wandLevel++;
+					//melhorias: arma e armadura, alternando (a varinha melhora sozinha: ver abaixo)
+					if (upgrades % 2 == 0 && weapon != null) weapon.upgrade();
 					else armorLevel++;
 					upgrades++;
 				}
 				if (smart) {
 					if (wand == null && (staff || number >= 4)) wand = new com.qsr.customspd.items.wands.WandOfLightning();
 					if (wand != null) {
-						int lvl = staff ? weapon.level() + 1 : wandLevel;
+						int lvl = staff ? weapon.level() + 1 : wandLevel + number / 20; //varinhas melhores achadas pelo caminho
 						wand.level(lvl);
 						wand.updateLevel();
 						charges = wand.maxCharges + (staff ? 1 : 0); //recarrega durante o andar
