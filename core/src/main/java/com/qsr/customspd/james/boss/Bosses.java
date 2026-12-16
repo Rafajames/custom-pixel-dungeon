@@ -439,6 +439,8 @@ public class Bosses {
 				int r = Math.max(0, Math.min(4, f.tier));
 				if (r == 1) Dungeon.level.drop(new TengusMask(), cell).sprite.drop();
 				if (r == 3) Dungeon.level.drop(new KingsCrown(), cell).sprite.drop();
+				//todo chefe de região solta uma Runa de Afiar (James, 16/12)
+				Dungeon.level.drop(new com.qsr.customspd.james.SharpenRune(), cell).sprite.drop();
 				Statistics.bossScores[r] += 1000 * (r + 1);
 				MiniBoss.bossLoot(cell, 2 + r / 2, 8);
 				GLog.p(d.name + " foi derrotado!");
