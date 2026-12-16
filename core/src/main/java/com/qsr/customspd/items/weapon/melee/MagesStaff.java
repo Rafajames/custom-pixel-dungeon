@@ -88,10 +88,28 @@ public class MagesStaff extends MeleeWeapon {
 		wand = null;
 	}
 
+	//equilíbrio (16/12): a pancada do cajado cresce com a força como as outras armas do início
+	//(james.Strength): 14 de força bate como tier 3, 18 como tier 5. A magia já cresce com as melhorias.
+	private int strTier() {
+		tier = com.qsr.customspd.james.Strength.tier(1);
+		return tier;
+	}
+
+	@Override
+	public int min(int lvl) {
+		return strTier() + lvl;
+	}
+
 	@Override
 	public int max(int lvl) {
-		return  Math.round(3f*(tier+1)) +   //6 base damage, down from 10
-				lvl*(tier+1);               //scaling unaffected
+		int t = strTier();
+		return  Math.round(3f*(t+1)) +   //6 base damage, down from 10
+				lvl*(t+1);               //scaling unaffected
+	}
+
+	@Override
+	public int STRReq(int lvl) {
+		return STRReq(strTier(), lvl);
 	}
 
 	public MagesStaff(Wand wand){
