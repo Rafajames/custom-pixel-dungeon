@@ -11,10 +11,21 @@
 - **Cargas infinitas**: quando ligado, nada que gasta carga gasta (`Cheats.refill`). Item novo com
   carga própria precisa entrar lá. Alquimia ficou de fora de propósito.
 
+## Em prévia (branch claude/project-thread-kghebv, não está no main)
+- **Armas iniciais crescem com a força** (`Strength.java`, `Weapons.Base`): Katana de Gelo, Adaga,
+  Foice, Maça e as elementais batem como a arma de tier mais alto que a força aguenta
+  (14 tier 3, 16 tier 4, 18 tier 5). Força 10 continua igual (2–15).
+- **Arco Espiritual aceita Pergaminhos de Melhoria**: cada um soma +1 no mínimo e o tier da força no
+  máximo (como arremesso). A raridade da forja agora soma no dano do arco (antes não somava).
+- Teste de dano (`JAMES_VITRINE=dano`): força 10/18/26, compara com armas achadas, pega os 2 andares
+  mais fundos do caminho e mede uma vez por andar. Dano negativo do Anão Armado vem do mod More Mobs
+  (`min_damage: -10`); no combate vira 0.
+
 ## Preferências do James
 - Nada de herói que não toma dano e mata com 1 golpe.
 - Gosta de **muitos Pergaminhos de Melhoria** (várias builds): **não cortar**.
 - XP suficiente para liberar todos os talentos.
+- A **força do herói deve influenciar** o dano das armas; arma inicial não pode ficar para trás (16/12).
 - O jogo tem **mais de 100 andares** (137 no caminho): a escala tem que funcionar até o fim.
 
 ## Falta
