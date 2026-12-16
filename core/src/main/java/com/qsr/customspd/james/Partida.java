@@ -114,7 +114,7 @@ public class Partida {
 
 				if (!Towns.isTown(name) && s.getDepth() > 0) {
 					java.util.ArrayList<Mob> enemies = new java.util.ArrayList<>();
-					if (s.getBoss()) {
+					if (s.getBoss() || com.qsr.customspd.james.boss.Bosses.arenaFloor(name)) {
 						Mob b = boss(name, s);
 						if (b != null) {
 							enemies.add(b);
@@ -244,6 +244,7 @@ public class Partida {
 				case 15: return new com.qsr.customspd.actors.mobs.DM300();
 				case 20: return new com.qsr.customspd.actors.mobs.DwarfKing();
 			}
+			AutoTest.log("AVISO partida: chefe de " + name + " fica de fora (luta especial)");
 		} catch (Throwable e) {
 			AutoTest.log("AVISO partida: chefe de " + name + " não montado: " + e);
 		}
