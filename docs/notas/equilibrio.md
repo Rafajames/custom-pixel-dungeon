@@ -17,6 +17,7 @@
   (14 tier 3, 16 tier 4, 18 tier 5). Força 10 continua igual (2–15).
 - **Arco Espiritual aceita Pergaminhos de Melhoria**: cada um soma +1 no mínimo e o tier da força no
   máximo (como arremesso). A raridade da forja agora soma no dano do arco (antes não somava).
+- **Cajado do Mago e Grande Cajado** (`MagesStaff.strTier`): pancada cresce com a força (Grande Cajado parte do tier 4).
 - **Arco como arma principal** a partir do nível 13 (`SpiritBow.MAIN_LEVEL`): equipa na mão; tocar no inimigo atira (`Hero.handle`).
 - Teste de dano (`JAMES_VITRINE=dano`): força 10/18/26, compara com armas achadas, pega os 2 andares
   mais fundos do caminho e mede uma vez por andar. Dano negativo do Anão Armado vem do mod More Mobs
