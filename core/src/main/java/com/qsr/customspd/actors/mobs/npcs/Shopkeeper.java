@@ -175,6 +175,7 @@ public class Shopkeeper extends NPC {
 					@Override public String title() { return Messages.titleCase(name()); }
 					@Override public Image icon() { return sprite(); }
 					@Override public void sell() { Shopkeeper.sell(); }
+					@Override public void caught() { keeper.yell(Messages.get(keeper, "thief")); keeper.flee(); }
 					@Override public ArrayList<com.qsr.customspd.james.WndShop.Entry> entries() {
 						ArrayList<com.qsr.customspd.james.WndShop.Entry> list = new ArrayList<>();
 						for (final Item item : new ArrayList<>(keeper.stock)) {
