@@ -20,17 +20,19 @@ class RarityTest {
         assertTrue("lendário ${counts[3]}", counts[3] in 550..1050)
     }
 
+    // armas e armaduras (grau único da Forja): +15%, +30%, +50%; as mágicas usam +35/+75/+150% (teste automático)
     @Test
-    fun damageBonusPerTier() {
+    fun gearBonusPerTier() {
         assertEquals(100, Rarity.apply(item(0), 100))
-        assertEquals(135, Rarity.apply(item(1), 100))
-        assertEquals(175, Rarity.apply(item(2), 100))
-        assertEquals(250, Rarity.apply(item(3), 100))
+        assertEquals(115, Rarity.apply(item(1), 100))
+        assertEquals(130, Rarity.apply(item(2), 100))
+        assertEquals(150, Rarity.apply(item(3), 100))
     }
 
     @Test
-    fun commonItemsHaveNoTag() {
-        assertEquals("Cajado", Rarity.title(item(0), "Cajado"))
-        assertEquals("Cajado [Lendário]", Rarity.title(item(3), "Cajado"))
+    fun titlesByGrade() {
+        assertEquals("Espada", Rarity.title(item(0), "Espada"))
+        assertEquals("Espada [Raro]", Rarity.title(item(1), "Espada"))
+        assertEquals("Lâmina dos Reis (Espada)", Rarity.title(item(3), "Espada"))
     }
 }
