@@ -31,17 +31,19 @@
 - O jogo tem **mais de 100 andares** (137 no caminho): a escala tem que funcionar até o fim.
 
 ## Partida registrada (16/12)
-- `JAMES_VITRINE=partida` (`Partida.java`): os 12 personagens jogam do andar 1 ao 137, 3 partidas cada, em dois
-  modos (só golpe; com varinha, Poção de Cura e descanso). Usa o **combate de verdade** (`Char.attack`:
-  encantamentos, talentos, veneno/fogo dos inimigos, XP ao matar), com o Modo James desligado e sem golpe surpresa.
-  Grava `PARTIDA`/`ACHADO` no relatório e `partida.csv` no branch `relatorio`. Ainda sem poderes, aliados,
-  troca de arma e golpes especiais dos chefes (Tengu e DM-300 só funcionam na sala deles).
-- Resultado (com estratégia): até o 79 quase ninguém morre; 80–104 aperta para Ladino e Duelista; 105+ é muro
-  para todos. Mais fortes: Arqueiro (14 mortes/partida) e Lutador (17); mais fracos: Ladino (149), Duelista (140),
-  Elemental (116). Nível 50 no andar 122 para todos.
-- Achados: Elemental começa com a Espada Curta Gasta (não tem arma própria que cresce com a força);
-  andares 59–77 e 85–98 quase não dão XP (inimigo abaixo do nível do herói); sobram pontos de talento no nível 50
-  em todos (bem mais nos novos); chefes novos quase não machucam com o golpe comum.
+- `JAMES_VITRINE=partida` (`Partida.java` + `Jogador.java` + `Bancada.java`): os 12 personagens jogam do andar 1 ao
+  137, 3 partidas cada, em dois modos: **só golpe** e **jogador** (pega os itens sorteados de cada andar, troca de
+  arma/armadura levando as melhorias como o ferreiro, usa 2 anéis, até 3 varinhas, arremesso, Poção de Cura e
+  descanso). Combate de verdade (`Char.attack`), Modo James desligado, sem golpe surpresa.
+  Saída no branch `relatorio`: `PARTIDA`/`ACHADO` no relatório, `partida.csv` (andar a andar, com a build) e
+  `numeros.csv` (bancada: toda arma, armadura, arremesso e varinha em +0/+5/+10, dano por turno e com força 18).
+  Ainda sem poderes, aliados e golpes especiais dos chefes (Tengu, DM-300 e Rei Anão só funcionam na sala deles).
+- Resultado (jogador): até o 104 quase ninguém morre; do 105 em diante é muro para todos (19 a 75 mortes por
+  partida). Melhores: Invocador 20, Arqueiro 23, Lutador 34. Piores: Duelista 82, Ladino 80, Clérigo 72.
+- Achados: a Manopla de Pedra (stone gauntlet) é a arma final em 19 de 36 partidas; as armas próprias são largadas
+  (só Lutador e Clérigo ficam com a delas); todos terminam com armadura de placas. Na bancada, a Maça do Clérigo com
+  força 18 é a arma que mais bate no jogo. Elemental começa com a Espada Curta Gasta. Andares 59–77 e 85–98 quase não
+  dão XP. Sobram pontos de talento no nível 50. Chefes novos quase não machucam com o golpe comum.
   Arquivos em `/mnt/project-files/partida/`.
 
 ## Falta
