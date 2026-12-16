@@ -53,7 +53,7 @@ public class WndForja extends Window {
 		name.setPos(SLOT + 4, pos + 1);
 		add(name);
 		RenderedTextBlock hint = PixelScene.renderTextBlock(item == null ? "Toque no quadrado para escolher."
-				: "Grau " + Rarity.nameOf(Math.min(Rarity.MAX, item.rarity)) + ". Toque no item para trocar.", 5);
+				: "Grau " + Rarity.nameOf(Math.min(Rarity.MAX, item.rarity)) + ". Toque no item para trocar.", 6);
 		hint.maxWidth(WIDTH - SLOT - 4);
 		hint.hardlight(GREY);
 		hint.setPos(SLOT + 4, name.bottom() + 2);
@@ -67,7 +67,11 @@ public class WndForja extends Window {
 
 		//de onde vem o dano
 		pos = header(item instanceof Armor ? "De onde vem o bloqueio" : "De onde vem o dano", pos);
-		for (Forja.Line l : Forja.explain(hero, item)) pos = row(l.label, l.value, pos, l.total);
+		for (Forja.Line l : Forja.explain(hero, item)) {
+			//texto comprido (o poder do grau) vai numa linha inteira
+			if (l.value.length() > 16) pos = text(l.label + ": " + l.value + ".", pos, 6, 0xFFFFFF);
+			else pos = row(l.label, l.value, pos, l.total);
+		}
 		pos += 3;
 
 		//próximo grau
@@ -80,10 +84,10 @@ public class WndForja extends Window {
 			pos = text(Rarity.perk(item, next) + ".", pos, 6, 0xFFFFFF);
 			int have = Forja.fragments(hero), cost = Forja.cost(item);
 			int deep = Dungeon.deepestNumber(), need = Forja.depth(item);
-			pos = row("Fragmentos", have + " de " + cost, pos, false, have >= cost ? GOOD : BAD);
-			pos = row("Andar mais fundo", deep + " de " + need, pos, false, deep >= need ? GOOD : BAD);
+			pos = row("Fragmentos", have + " (precisa " + cost + ")", pos, false, have >= cost ? GOOD : BAD);
+			pos = row("Andar mais fundo", deep + " (precisa " + need + ")", pos, false, deep >= need ? GOOD : BAD);
 			if (item instanceof com.qsr.customspd.items.weapon.melee.MagesStaff) {
-				pos = text("O cajado volta com 30% do nível; a varinha fica cheia.", pos, 5, GREY);
+				pos = text("O cajado volta com 30% do nível; a varinha fica cheia.", pos, 6, GREY);
 			}
 			pos += 2;
 			final String why = Forja.blocked(hero, item);
