@@ -17,8 +17,14 @@ public class GreatStaff extends MagesStaff {
 	}
 
 	@Override
+	protected int baseTier() {
+		return 4;
+	}
+
+	@Override
 	public int max(int lvl) {
-		return 5*(tier+1) + lvl*(tier+1);
+		int t = strTier();
+		return 5*(t+1) + lvl*(t+1);
 	}
 
 	@Override

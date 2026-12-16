@@ -90,8 +90,13 @@ public class MagesStaff extends MeleeWeapon {
 
 	//equilíbrio (16/12): a pancada do cajado cresce com a força como as outras armas do início
 	//(james.Strength): 14 de força bate como tier 3, 18 como tier 5. A magia já cresce com as melhorias.
-	private int strTier() {
-		tier = com.qsr.customspd.james.Strength.tier(1);
+	/** tier do cajado com força 10 (o Grande Cajado é 4) */
+	protected int baseTier() {
+		return 1;
+	}
+
+	protected int strTier() {
+		tier = com.qsr.customspd.james.Strength.tier(baseTier());
 		return tier;
 	}
 
