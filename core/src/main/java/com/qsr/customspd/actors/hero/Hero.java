@@ -1750,6 +1750,11 @@ public class Hero extends Char {
 
 			if (ch.alignment != Alignment.ENEMY && ch.buff(Amok.class) == null) {
 				curAction = new HeroAction.Interact( ch );
+			} else if (belongings.weapon instanceof SpiritBow) {
+				//arco na mão como arma principal: tocar no inimigo atira (perto ou longe)
+				curAction = null;
+				((SpiritBow) belongings.weapon).knockArrow().cast( this, cell );
+				return false;
 			} else {
 				curAction = new HeroAction.Attack( ch );
 			}

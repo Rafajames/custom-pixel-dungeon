@@ -72,6 +72,22 @@ public class SpiritBow extends Weapon {
 	/** Arqueiro: abre o menu de poderes do arco (igual ao Livro Sagrado do Clérigo) */
 	public static final String AC_POWERS = "PODERES";
 
+	/** nível em que o arco pode ser equipado como arma principal (faixa 3) */
+	public static final int MAIN_LEVEL = 13;
+
+	public static boolean canWield(Hero hero) {
+		return hero != null && hero.lvl >= MAIN_LEVEL;
+	}
+
+	@Override
+	public boolean doEquip(Hero hero) {
+		if (!canWield(hero)) {
+			com.qsr.customspd.utils.GLog.w("O arco só pode ir para a mão a partir do nível " + MAIN_LEVEL + ".");
+			return false;
+		}
+		return super.doEquip(hero);
+	}
+
 	@Override
 	public String actionName( String action, Hero hero ) {
 		return AC_POWERS.equals(action) ? "PODERES" : super.actionName( action, hero );
@@ -98,7 +114,8 @@ public class SpiritBow extends Weapon {
 	@Override
 	public ArrayList<String> actions(Hero hero) {
 		ArrayList<String> actions = super.actions(hero);
-		actions.remove(AC_EQUIP);
+		//arma principal (James 16/12): a partir do nível MAIN_LEVEL o arco pode ir para a mão
+		if (!canWield(hero)) actions.remove(AC_EQUIP);
 		actions.add(AC_SHOOT);
 		if (hero.heroClass == com.qsr.customspd.actors.hero.HeroClass.ARCHER) actions.add(AC_POWERS);
 		return actions;
@@ -207,6 +224,10 @@ public class SpiritBow extends Weapon {
 		}
 		
 		info += "\n\n" + Messages.get(MissileWeapon.class, "distance");
+
+		info += "\n\n" + (canWield(Dungeon.hero)
+				? "Você já pode equipar o arco como arma principal: com ele na mão, tocar num inimigo atira uma flecha."
+				: "A partir do nível " + MAIN_LEVEL + " o arco pode ser equipado como arma principal.");
 		
 		return info;
 	}
