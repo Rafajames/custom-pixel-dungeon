@@ -294,9 +294,44 @@ public class AboutScene extends PixelScene {
 		btnExit.setPos( Camera.main.width - btnExit.width(), 0 );
 		add( btnExit );
 
+		//erros que o jogo registrou (erros.txt): dá para ver e apagar pelo celular
+		com.qsr.customspd.ui.RedButton btnErros = new com.qsr.customspd.ui.RedButton(
+				"Erros (" + com.watabou.utils.ErrorLog.total() + ")", 6) {
+			@Override
+			protected void onClick() {
+				showErrors();
+			}
+		};
+		btnErros.setRect( 2, 2, 40, 16 );
+		add( btnErros );
+
 		//fadeIn();
 	}
 	
+	public void showErrors() {
+		java.util.ArrayList<String> list = com.watabou.utils.ErrorLog.lastEntries(8);
+		StringBuilder t = new StringBuilder();
+		if (list.isEmpty()) {
+			t.append("Nenhum erro registrado.");
+		} else {
+			t.append("Mais novos por último (arquivo erros.txt, na pasta dos saves):");
+			for (String e : list) {
+				t.append("\n\n").append(e.length() > 140 ? e.substring(0, 140) + "..." : e);
+			}
+		}
+		final boolean any = !list.isEmpty();
+		ShatteredPixelDungeon.scene().addToFront(new com.qsr.customspd.windows.WndOptions(
+				"Erros registrados", t.toString(), any ? new String[]{"Apagar tudo", "Fechar"} : new String[]{"Fechar"}) {
+			@Override
+			protected void onSelect(int index) {
+				if (any && index == 0) {
+					com.watabou.utils.ErrorLog.clear();
+					ShatteredPixelDungeon.switchNoFade(AboutScene.class);
+				}
+			}
+		});
+	}
+
 	@Override
 	protected void onBackPressed() {
 		ShatteredPixelDungeon.switchScene(TitleScene.class);

@@ -11,6 +11,5 @@
 - Erros engolidos agora vão para `erros.txt` (pasta dos saves) via `ErrorLog` (SPD-classes);
   `Game.reportException` grava lá. O AutoTest lista no fim ("AVISO erros registrados").
 
-## Falta
-- Mod que cria andares com nome próprio (não "merge"): desligar com o save num andar dele ainda pode travar.
-- Não há tela para ver o `erros.txt` no celular (no PC dá para abrir o arquivo).
+- Save num andar que só existia no mod desligado: herói volta ao começo (InterlevelScene.restore).
+- Tela Sobre tem botão "Erros (N)": mostra os 8 mais novos e deixa apagar.

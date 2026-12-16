@@ -35,6 +35,36 @@ public class ErrorLog {
 		if (Gdx.app != null) Gdx.app.log( "ERRO", text );
 	}
 
+	/** primeira linha dos registros mais novos do erros.txt (o mais novo por último) */
+	public static synchronized ArrayList<String> lastEntries( int max ) {
+		ArrayList<String> out = new ArrayList<>();
+		try {
+			FileHandle f = FileUtils.getFileHandle( FILE );
+			if (!f.exists()) return out;
+			for (String line : f.readString( "UTF-8" ).split( "\n" )) {
+				if (line.startsWith( "[" )) out.add( line );
+			}
+		} catch (Throwable ignored) {
+			return out;
+		}
+		while (out.size() > max) out.remove( 0 );
+		return out;
+	}
+
+	/** quantos registros o erros.txt tem */
+	public static int total() {
+		return lastEntries( Integer.MAX_VALUE ).size();
+	}
+
+	public static synchronized void clear() {
+		try {
+			FileUtils.getFileHandle( FILE ).delete();
+		} catch (Throwable ignored) {
+		}
+		recent.clear();
+		count = 0;
+	}
+
 	private static synchronized void add( String title, String text ) {
 		count++;
 		if (recent.size() < 30) recent.add( title );

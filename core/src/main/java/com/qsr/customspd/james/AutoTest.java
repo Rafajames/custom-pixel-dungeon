@@ -420,7 +420,7 @@ public class AutoTest {
 
 	/** fotos da tela de título com o fundo animado (antes de começar a partida) */
 	private static int titleFrames = -1;
-	private static final int TITLE_END = 480;
+	private static final int TITLE_END = 500;
 
 	private static Window newsWnd;
 
@@ -456,8 +456,13 @@ public class AutoTest {
 			if (titleFrames == 330) shot("abertura_ranking");
 			if (titleFrames == 340) Game.switchScene(com.qsr.customspd.scenes.ChangesScene.class);
 			if (titleFrames == 400) shot("tela_mudancas");
+			if (titleFrames == 405) com.watabou.utils.ErrorLog.note("Exemplo da prévia: inimigo de mod \"noob\" não existe mais (mod desligado?): tirado do save.");
 			if (titleFrames == 410) Game.switchScene(com.qsr.customspd.scenes.AboutScene.class);
 			if (titleFrames == 470) shot("tela_sobre");
+			//prévia da janela de erros (botão Erros da tela Sobre)
+			if (titleFrames == 472 && Game.scene() instanceof com.qsr.customspd.scenes.AboutScene)
+				((com.qsr.customspd.scenes.AboutScene) Game.scene()).showErrors();
+			if (titleFrames == 490) shot("tela_erros");
 		} catch (Throwable e) {
 			log("FALHA abertura: " + e);
 			titleFrames = TITLE_END;
