@@ -152,8 +152,8 @@ public class Partida {
 	}
 
 	private static void error(String where, Throwable e) {
-		//o DM-300 só funciona na sala dele (o teste luta noutro mapa): não é defeito do jogo
-		if (e instanceof ClassCastException && String.valueOf(e.getMessage()).contains("CavesBossLevel")) return;
+		//o DM-300 e o Tengu só funcionam na sala deles (o teste luta noutro mapa): não é defeito do jogo
+		if (e instanceof ClassCastException && (String.valueOf(e.getMessage()).contains("CavesBossLevel") || String.valueOf(e.getMessage()).contains("PrisonBossLevel"))) return;
 		StackTraceElement top = null;
 		for (StackTraceElement el : e.getStackTrace()) {
 			if (el.getClassName().startsWith("com.qsr")) { top = el; break; }
