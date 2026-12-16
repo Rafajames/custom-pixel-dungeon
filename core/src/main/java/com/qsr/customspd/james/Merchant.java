@@ -121,7 +121,6 @@ public class Merchant extends NPC {
 		}
 		//exclusivos: alguns por visita, um de cada
 		ArrayList<Item> pool = new ArrayList<>();
-		pool.add(new SharpenRune());
 		pool.add(new Fragments().quantity(10));
 		pool.add(new com.qsr.customspd.items.potions.elixirs.ElixirOfMight());
 		pool.add(new com.qsr.customspd.items.scrolls.ScrollOfUpgrade().identify(false));
@@ -133,7 +132,6 @@ public class Merchant extends NPC {
 	}
 
 	private static int base(Item item) {
-		if (item instanceof SharpenRune) return 250;
 		if (item instanceof Fragments) return 175;
 		if (item instanceof com.qsr.customspd.items.potions.elixirs.ElixirOfMight) return 450;
 		if (item instanceof com.qsr.customspd.items.scrolls.ScrollOfUpgrade) return 600;
