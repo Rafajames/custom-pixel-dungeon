@@ -1,5 +1,18 @@
 # Changelog
 
+## Forja única e de onde vem o dano
+
+- **Um sistema só de melhoria:** a evolução da bancada (+I, +II, +III) e a forja de raridade viraram o **grau**
+  (Comum, Raro, Épico, Lendário), para armas, armaduras, varinhas, cajados, arco e livro de poderes.
+  Sobe na **Forja do Ferreiro** (aldeia) ou na **Bancada**, com fragmentos e andar mínimo. Não precisa mais de duas peças iguais.
+- **Armas e armaduras:** +15%, +30%, +50%; Épico e Lendário ganham um poder; Lendário ganha nome de lenda.
+  Custo 15, 30 e 60 fragmentos, a partir dos andares 5, 25 e 50.
+- **Varinhas, cajados, arco e livro:** +35%, +75%, +150% e cargas. Custo 40, 80 e 150, andares 30, 60 e 100.
+- **De onde vem o dano:** a janela da forja e a ficha do item mostram arma, força sobrando, grau, total e poder.
+- Desmontar um item forjado devolve metade dos fragmentos gastos.
+- **Runa de Afiar:** cai de cada chefe de região e, rara, no mercador viajante (400 de ouro). Saiu da troca de fragmentos.
+- **Bracelete do Mestre Ladrão:** volta a roubar nas lojas e agora também no mercador viajante. Se falhar, o vendedor foge.
+
 ## Save não trava mais ao desligar um mod
 
 - **Mod desligado:** um save com inimigo de um mod que foi desligado agora carrega normalmente. Esse inimigo
