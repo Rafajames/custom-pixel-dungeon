@@ -80,7 +80,7 @@ public class ForjaShow {
 				deepest(12);
 				fragments(hero, 22);
 			}
-			int[] at = {5, 30, 55, 80, 105, 130, 155, 180, 205, 230, 255};
+			int[] at = {5, 30, 55, 80, 105, 130, 155, 180, 205, 230, 255, 280};
 			for (int k = 0; k < at.length; k++) {
 				if (step == at[k]) open(k, hero);
 				if (step == at[k] + 18) {
@@ -88,7 +88,7 @@ public class ForjaShow {
 					closeAll();
 				}
 			}
-			if (step > 290) {
+			if (step > 315) {
 				AutoTest.log("OK previa forja");
 				Game.fixedStep = 0;
 				AutoTest.finish();
@@ -146,6 +146,24 @@ public class ForjaShow {
 			case 10: //bancada de desmonte
 				GameScene.show(new WndOptions("Bancada", "O que você quer fazer?", "Desmontar", "Forja"));
 				break;
+			case 11: { //mercador com o Bracelete do Mestre Ladrão: botão de roubar a Runa de Afiar
+				com.qsr.customspd.items.artifacts.MasterThievesArmband band = new com.qsr.customspd.items.artifacts.MasterThievesArmband();
+				band.identify();
+				band.activate(hero);
+				band.charge(hero, 50);
+				Dungeon.gold = 300;
+				final ArrayList<WndShop.Entry> list = new ArrayList<>();
+				list.add(new WndShop.Entry(new SharpenRune(), WndShop.scale(400), true, new Runnable() { public void run() {} }));
+				list.add(new WndShop.Entry(new Fragments().quantity(10), WndShop.scale(175), true, new Runnable() { public void run() {} }));
+				GameScene.show(new WndShop(new WndShop.Shop() {
+					@Override public String title() { return "Mercador viajante"; }
+					@Override public com.watabou.noosa.Image icon() { return new MerchantSprite.Wanderer(); }
+					@Override public ArrayList<WndShop.Entry> entries() { return list; }
+					@Override public void sell() {}
+					@Override public void caught() {}
+				}, 0, 0));
+				break;
+			}
 		}
 	}
 
