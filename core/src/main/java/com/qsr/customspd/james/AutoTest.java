@@ -578,6 +578,7 @@ public class AutoTest {
 				else if (TownShow.ON) TownShow.frame(DIR);
 				else if (AmuletShow.ON) AmuletShow.frame(DIR);
 				else if (ArenaShow.ON) ArenaShow.frame(DIR);
+				else if (Partida.ON) Partida.frame(DIR);
 				else Vitrine.frame(DIR);
 			}
 			return;
