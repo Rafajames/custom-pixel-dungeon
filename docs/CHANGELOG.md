@@ -1,5 +1,13 @@
 # Changelog
 
+## Armas do início crescem com a força
+
+- **Armas do início** (Katana de Gelo, Adaga de Caça, Foice do Ceifador, Maça e as armas elementais) crescem com a sua força:
+  com 14 batem como uma arma tier 3, com 16 como tier 4 e com 18 como tier 5. A ficha da arma mostra o tier de agora.
+- **Arco Espiritual** aceita Pergaminhos de Melhoria. Cada um soma mais dano quanto maior a sua força. A raridade da forja
+  do ferreiro agora soma no dano do arco.
+- **Arco como arma principal:** a partir do nível 13 o arco pode ser equipado na mão. Com ele na mão, tocar num inimigo atira.
+
 ## Notas curtas por assunto
 
 - Resumo de tudo em [docs/notas/](notas/README.md): uma nota por assunto para conversas novas.

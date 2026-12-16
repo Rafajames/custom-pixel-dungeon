@@ -11,7 +11,7 @@
 - **Cargas infinitas**: quando ligado, nada que gasta carga gasta (`Cheats.refill`). Item novo com
   carga própria precisa entrar lá. Alquimia ficou de fora de propósito.
 
-## Em prévia (branch claude/project-thread-kghebv, não está no main)
+## Pronto (16/12): armas do início e força
 - **Armas iniciais crescem com a força** (`Strength.java`, `Weapons.Base`): Katana de Gelo, Adaga,
   Foice, Maça e as elementais batem como a arma de tier mais alto que a força aguenta
   (14 tier 3, 16 tier 4, 18 tier 5). Força 10 continua igual (2–15).
