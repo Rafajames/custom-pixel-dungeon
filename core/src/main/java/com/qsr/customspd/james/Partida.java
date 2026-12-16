@@ -51,12 +51,13 @@ public class Partida {
 	public static void frame(String dir) {
 		if (done) return;
 		done = true;
-		StringBuilder csv = new StringBuilder("classe,andar,nome,profundidade,nivel,vida_max,forca,arma,armadura,inimigos,dano_dado,dano_tomado,menor_vida_pct,mortes,chefe\n");
+		StringBuilder csv = new StringBuilder("modo,classe,andar,nome,profundidade,nivel,vida_max,forca,arma,armadura,inimigos,dano_dado,dano_tomado,menor_vida_pct,mortes,chefe\n");
 		Hero original = Dungeon.hero;
 		String levelName = Dungeon.levelName;
 		int depth = Dungeon.depth;
-		for (HeroClass cls : CLASSES) {
+		for (int mode = 0; mode < 2; mode++) for (HeroClass cls : CLASSES) {
 			try {
+				smart = mode == 1;
 				play(cls, csv);
 			} catch (Throwable e) {
 				StringBuilder t = new StringBuilder("FALHA partida " + cls + ": " + e);
@@ -71,6 +72,14 @@ public class Partida {
 		AutoTest.finish();
 	}
 
+	/** false: só o golpe comum. true: também varinha, poções de cura e descanso entre as lutas */
+	private static boolean smart = false;
+	private static com.qsr.customspd.items.wands.DamageWand wand;
+	private static int charges, potions;
+
+	/** chance por andar de achar uma Poção de Cura (no Shattered sai mais ou menos uma a cada 3 andares) */
+	private static final float POTION_CHANCE = 0.34f;
+
 	private static void play(HeroClass cls, StringBuilder csv) {
 		Random.pushGenerator(1234L + cls.ordinal());
 		try {
@@ -82,6 +91,11 @@ public class Partida {
 			hero.pos = Dungeon.level.entrance() >= 0 ? Dungeon.level.entrance() : Dungeon.level.width() + 1;
 
 			Item weapon = mainWeapon(hero, cls);
+			//varinha: quem usa cajado já tem a dele (o nível do cajado +1); os outros acham uma no andar 3
+			boolean staff = weapon instanceof com.qsr.customspd.items.weapon.melee.MagesStaff;
+			wand = null;
+			potions = 0;
+			int wandLevel = 1;
 			int armorLevel = 0, upgrades = 0, deaths = 0, firstDeath = 0;
 			long totalDealt = 0, totalTaken = 0;
 			List<String> sou = Dungeon.souLevels == null ? java.util.Collections.<String>emptyList() : Arrays.asList(Dungeon.souLevels);
@@ -99,9 +113,23 @@ public class Partida {
 				// itens garantidos do andar
 				if (pos.contains(name)) hero.STR++;
 				if (sou.contains(name)) {
-					if (upgrades % 2 == 0 && weapon != null) weapon.upgrade();
+					//com varinha, as melhorias se dividem em arma, armadura e varinha (quem usa cajado: cajado e armadura)
+					int slots = smart && !staff ? 3 : 2;
+					int slot = upgrades % slots;
+					if (slot == 0 && weapon != null) weapon.upgrade();
+					else if (slot == 2) wandLevel++;
 					else armorLevel++;
 					upgrades++;
+				}
+				if (smart) {
+					if (wand == null && (staff || number >= 4)) wand = new com.qsr.customspd.items.wands.WandOfLightning();
+					if (wand != null) {
+						int lvl = staff ? weapon.level() + 1 : wandLevel;
+						wand.level(lvl);
+						wand.updateLevel();
+						charges = wand.maxCharges + (staff ? 1 : 0); //recarrega durante o andar
+					}
+					if (number > 2 && Random.Float() < POTION_CHANCE) potions++;
 				}
 				equipArmor(hero, armorLevel);
 				growUp(hero, cls);
@@ -131,6 +159,8 @@ public class Partida {
 					for (Mob m : enemies) {
 						Scaling.onSpawn(m);
 						m.pos = hero.pos + 1;
+						//descanso entre as lutas: recupera um pouco da vida (o jogo regenera andando)
+						if (smart && fought > 0) hero.HP = Math.min(hero.HT, hero.HP + Math.round(hero.HT * 0.10f));
 						long[] r = duel(hero, m);
 						dealt += r[0];
 						taken += r[1];
@@ -154,16 +184,16 @@ public class Partida {
 				int lowPct = Math.round(100f * lowest / Math.max(1, hero.HT));
 				String arma = weapon == null ? "-" : "+" + weapon.level();
 				String armadura = hero.belongings.armor == null ? "-" : "t" + hero.belongings.armor.tier + "+" + hero.belongings.armor.level();
-				AutoTest.log("PARTIDA " + cls + " andar=" + number + " nome=" + name + " prof=" + s.getDepth()
+				AutoTest.log("PARTIDA " + (smart ? "estrategia " : "golpe ") + cls + " andar=" + number + " nome=" + name + " prof=" + s.getDepth()
 						+ " nivel=" + hero.lvl + " vida=" + hero.HT + " forca=" + hero.STR + " arma=" + arma + " armadura=" + armadura
 						+ " inimigos=" + fought + " dado=" + dealt + " tomado=" + taken + " menorvida=" + lowPct + "%"
 						+ " mortes=" + died + (boss.isEmpty() ? "" : " chefe=" + boss));
-				csv.append(cls).append(',').append(number).append(',').append(name).append(',').append(s.getDepth()).append(',')
+				csv.append(smart ? "estrategia" : "golpe").append(',').append(cls).append(',').append(number).append(',').append(name).append(',').append(s.getDepth()).append(',')
 						.append(hero.lvl).append(',').append(hero.HT).append(',').append(hero.STR).append(',').append(arma).append(',')
 						.append(armadura).append(',').append(fought).append(',').append(dealt).append(',').append(taken).append(',')
 						.append(lowPct).append(',').append(died).append(',').append(boss.replace(',', ' ')).append('\n');
 			}
-			AutoTest.log("PARTIDA fim " + cls + " nivel=" + hero.lvl + " mortes=" + deaths
+			AutoTest.log("PARTIDA fim " + (smart ? "estrategia " : "golpe ") + cls + " nivel=" + hero.lvl + " mortes=" + deaths
 					+ " primeira_morte_andar=" + firstDeath + " dano_dado=" + totalDealt + " dano_tomado=" + totalTaken);
 		} finally {
 			Random.popGenerator();
@@ -258,8 +288,26 @@ public class Partida {
 	private static long[] duel(Hero hero, Mob m) {
 		long dealt = 0, taken = 0;
 		float heroTime = 0, mobTime = 0;
+		int zaps = 0;
 		for (int round = 0; round < 400 && hero.HP > 0 && m.HP > 0; round++) {
 			if (heroTime <= mobTime) {
+				//poção de cura quando a vida fica abaixo de 30%
+				if (smart && potions > 0 && hero.HP < hero.HT * 0.3f) {
+					potions--;
+					hero.HP = Math.min(hero.HT, hero.HP + Math.round(hero.HT * 0.8f + 14));
+					heroTime += 1f;
+					continue;
+				}
+				//varinha: até 2 tiros enquanto o inimigo se aproxima, e nos chefes sempre que houver carga
+				if (smart && wand != null && charges > 0 && (zaps < 2 || m.properties().contains(Char.Property.BOSS))) {
+					charges--;
+					zaps++;
+					int dmg = Math.min(wand.damageRoll(wand.level()), m.HP);
+					m.HP -= dmg;
+					dealt += dmg;
+					heroTime += 1f;
+					continue;
+				}
 				if (Char.hit(hero, m, false)) {
 					int dmg = Math.max(0, hero.damageRoll() - m.drRoll());
 					dmg = Math.min(dmg, m.HP);
