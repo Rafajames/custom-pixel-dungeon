@@ -72,7 +72,8 @@ public class Partida {
 	// ---------- estado da partida atual ----------
 	private static Item weapon;
 	private static boolean staff;
-	private static com.qsr.customspd.items.wands.DamageWand wand;
+	private static com.qsr.customspd.items.wands.DamageWand wand; //a varinha do cajado
+	private static Jogador jog;
 	private static int charges, potions, armorLevel, upgrades, deaths, firstDeath, wandLevel;
 
 	// ---------- achados ----------
@@ -86,7 +87,7 @@ public class Partida {
 	private static boolean smart() { return mode == 1; }
 
 	private static String tag() {
-		return (smart() ? "estrategia" : "golpe") + " " + CLASSES[classIdx] + " s" + (seed + 1);
+		return (smart() ? "jogador" : "golpe") + " " + CLASSES[classIdx] + " s" + (seed + 1);
 	}
 
 	public static void frame(String dir) {
@@ -97,7 +98,7 @@ public class Partida {
 				origLevelName = Dungeon.levelName;
 				origDepth = Dungeon.depth;
 				path = new ArrayList<>(Floors.path());
-				csv = new StringBuilder("modo,semente,classe,andar,nome,profundidade,nivel,vida_max,forca,arma,armadura,inimigos,dano_dado,dano_tomado,menor_vida_pct,mortes,acerto_heroi_pct,acerto_inimigo_pct,turnos_por_luta,xp_ganho,chefe\n");
+				csv = new StringBuilder("modo,semente,classe,andar,nome,profundidade,nivel,vida_max,forca,arma,armadura,inimigos,dano_dado,dano_tomado,menor_vida_pct,mortes,acerto_heroi_pct,acerto_inimigo_pct,turnos_por_luta,xp_ganho,chefe,build\n");
 				//partida normal: nada do Modo James ligado (o teste automático liga Vida infinita e Sem fome)
 				for (int i = 0; i < Cheats.KEYS.length; i++) Cheats.set(i, false);
 				//sem fumaça de névoa para o teste não ficar pesado
@@ -148,6 +149,11 @@ public class Partida {
 			AutoTest.log("ACHADO " + f.getKey() + " (" + f.getValue() + "x)");
 		}
 		if (csv != null) Gdx.files.absolute(dir + "/partida.csv").writeString(csv.toString(), false, "UTF-8");
+		try {
+			Bancada.run(dir);
+		} catch (Throwable e) {
+			AutoTest.log("FALHA bancada de números: " + e);
+		}
 		AutoTest.finish();
 	}
 
@@ -177,6 +183,7 @@ public class Partida {
 		weapon = mainWeapon(cls);
 		staff = weapon instanceof com.qsr.customspd.items.weapon.melee.MagesStaff;
 		wand = null;
+		jog = smart() ? new Jogador(hero, cls) : null;
 		charges = potions = armorLevel = upgrades = deaths = firstDeath = 0;
 		wandLevel = 1;
 		Dungeon.hero = original;
@@ -188,7 +195,8 @@ public class Partida {
 		int unspent = 0;
 		for (int tier = 1; tier <= hero.talents.size(); tier++) unspent += hero.talentPointsAvailable(tier);
 		if (unspent > 0) find(cls + ": " + unspent + " pontos de talento sobram no nível " + hero.lvl + " (não há talento para gastar)");
-		AutoTest.log("PARTIDA fim " + tag() + " nivel=" + hero.lvl + " mortes=" + deaths + " primeira_morte_andar=" + firstDeath);
+		AutoTest.log("PARTIDA fim " + tag() + " nivel=" + hero.lvl + " mortes=" + deaths + " primeira_morte_andar=" + firstDeath
+				+ (jog == null ? "" : " " + jog.counts() + " armas=" + jog.weaponsUsed + " final=" + jog.build()));
 	}
 
 	private static void floor(String name) {
@@ -203,20 +211,29 @@ public class Partida {
 		// itens garantidos do andar
 		if (Dungeon.posLevels != null && Arrays.asList(Dungeon.posLevels).contains(name)) hero.STR++;
 		if (Dungeon.souLevels != null && Arrays.asList(Dungeon.souLevels).contains(name)) {
-			if (upgrades % 2 == 0 && weapon != null) weapon.upgrade();
+			if (jog != null) jog.upgrade();
+			else if (upgrades % 2 == 0 && weapon != null) weapon.upgrade();
 			else armorLevel++;
 			upgrades++;
 		}
-		equipArmor();
+		boolean bossFloor = s.getBoss() || com.qsr.customspd.james.boss.Bosses.arenaFloor(name);
+		if (jog == null) equipArmor();
 		growUp(cls);
-		if (smart()) {
-			if (wand == null && (staff || number >= 4)) wand = new com.qsr.customspd.items.wands.WandOfLightning();
-			if (wand != null) {
-				wand.level(staff ? weapon.level() + 1 : wandLevel + number / 20);
+		if (jog != null) {
+			//itens do chão do andar (sorteio de verdade do jogo) e troca de equipamento
+			if (!Towns.isTown(name) && s.getDepth() > 0) jog.loot(bossFloor);
+			jog.checkBow();
+			jog.recharge(number);
+			weapon = hero.belongings.weapon instanceof Item ? (Item) hero.belongings.weapon : null;
+			//cajado: a varinha dele acompanha o nível do cajado
+			if (weapon instanceof com.qsr.customspd.items.weapon.melee.MagesStaff) {
+				if (wand == null) wand = new com.qsr.customspd.items.wands.WandOfMagicMissile();
+				wand.level(weapon.level() + 1);
 				wand.updateLevel();
-				charges = wand.maxCharges + (staff ? 1 : 0);
+				charges = wand.maxCharges + 1;
+			} else {
+				wand = null;
 			}
-			if (number > 2 && Random.Float() < POTION_CHANCE) potions++;
 		}
 
 		// força pedida pela arma
@@ -232,7 +249,7 @@ public class Partida {
 
 		if (!Towns.isTown(name) && s.getDepth() > 0) {
 			ArrayList<Mob> enemies = new ArrayList<>();
-			if (s.getBoss() || com.qsr.customspd.james.boss.Bosses.arenaFloor(name)) {
+			if (bossFloor) {
 				Mob b = boss(name, s);
 				if (b != null) {
 					enemies.add(b);
@@ -250,7 +267,7 @@ public class Partida {
 				find("andar " + name + ": sem inimigos no mapa");
 			}
 			for (Mob m : enemies) {
-				if (smart() && fought > 0) hero.HP = Math.min(hero.HT, hero.HP + Math.round(hero.HT * 0.10f));
+				if (jog != null && fought > 0) hero.HP = Math.min(hero.HT, hero.HP + Math.round(hero.HT * 0.10f));
 				Fight f = fight(m, cls, name);
 				dealt += f.dealt;
 				taken += f.taken;
@@ -265,9 +282,12 @@ public class Partida {
 					died++;
 					if (deaths + died == 1) firstDeath = number;
 				}
+				if (jog != null && !m.isAlive()) jog.drop();
+				if (jog != null) jog.checkBow();
 				growUp(cls);
 			}
 		}
+		weapon = hero.belongings.weapon instanceof Item ? (Item) hero.belongings.weapon : null;
 		deaths += died;
 		int xp = totalXp() - xpStart;
 		int lowPct = Math.round(100f * lowest / Math.max(1, hero.HT));
@@ -280,13 +300,13 @@ public class Partida {
 			AutoTest.log("PARTIDA " + tag() + " andar=" + number + " nome=" + name + " nivel=" + hero.lvl + " vida=" + hero.HT
 					+ " dado=" + dealt + " tomado=" + taken + " mortes=" + died + (boss.isEmpty() ? "" : " chefe=" + boss));
 		}
-		csv.append(smart() ? "estrategia" : "golpe").append(',').append(seed + 1).append(',').append(cls).append(',')
+		csv.append(smart() ? "jogador" : "golpe").append(',').append(seed + 1).append(',').append(cls).append(',')
 				.append(number).append(',').append(name).append(',').append(s.getDepth()).append(',')
 				.append(hero.lvl).append(',').append(hero.HT).append(',').append(hero.STR).append(',').append(arma).append(',')
 				.append(armadura).append(',').append(fought).append(',').append(dealt).append(',').append(taken).append(',')
 				.append(lowPct).append(',').append(died).append(',').append(heroAcc).append(',').append(mobAcc).append(',')
 				.append(String.format(java.util.Locale.ROOT, "%.1f", tpf)).append(',').append(xp).append(',')
-				.append(boss.replace(',', ' ')).append('\n');
+				.append(boss.replace(',', ' ')).append(',').append(jog == null ? "" : jog.build()).append('\n');
 	}
 
 	private static int totalXp() {
@@ -340,14 +360,23 @@ public class Partida {
 			if (heroTime <= mobTime) {
 				// ---- vez do herói ----
 				if (hero.paralysed > 0 && paraHero++ < 3) { heroTime += 1f; tick(hero); continue; }
-				if (smart() && potions > 0 && hero.HP < hero.HT * 0.3f) {
-					potions--;
-					hero.HP = Math.min(hero.HT, hero.HP + Math.round(hero.HT * 0.8f + 14));
+				if (jog != null && jog.heal()) {
 					heroTime += 1f;
 					continue;
 				}
 				int before = m.HP;
-				if (smart() && wand != null && charges > 0 && (zaps < 2 || isBoss)) {
+				boolean usedRanged = false;
+				if (jog != null && !(wand != null && charges > 0 && (zaps < 2 || isBoss))) {
+					try {
+						usedRanged = jog.ranged(m, zaps, isBoss);
+					} catch (Throwable e) {
+						error("varinha/arremesso em " + who, e);
+					}
+					if (usedRanged) zaps++;
+				}
+				if (usedRanged) {
+					//já usou a vez com varinha ou arma de arremesso
+				} else if (smart() && wand != null && charges > 0 && (zaps < 2 || isBoss)) {
 					charges--;
 					zaps++;
 					try {
