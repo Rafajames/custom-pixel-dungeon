@@ -10,6 +10,8 @@
 - Flecha com cor do elemento: Perfurante verde com redemoinho, Gelo azul (congela de verdade),
   Dragão laranja, Chuva dourada (flechas espalhadas que cravam no chão), Marca vermelha, Salto roxo.
 - Flecha cravada no inimigo (máx. 3, some quando ele morre).
+- Tocar num inimigo longe atira com o arco (mesmo na mochila, `Hero.archerShotAt`); colado, usa a arma da mão.
+- Chuva de Flechas: o turno só acaba quando a última flecha cai (antes travava às vezes).
 
 ## Preferências do James
 - Não gostou de cortes (`Fx.slash`) na Perfurante. Flechas especiais (explosiva etc.) não combinavam: saíram.

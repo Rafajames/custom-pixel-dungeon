@@ -122,6 +122,7 @@ import com.qsr.customspd.items.scrolls.exotic.ScrollOfChallenge;
 import com.qsr.customspd.items.wands.Wand;
 import com.qsr.customspd.items.wands.WandOfLivingEarth;
 import com.qsr.customspd.items.weapon.SpiritBow;
+import com.qsr.customspd.mechanics.Ballistica;
 import com.qsr.customspd.items.weapon.Weapon;
 import com.qsr.customspd.items.weapon.melee.Flail;
 import com.qsr.customspd.items.weapon.melee.MagesStaff;
@@ -1728,6 +1729,16 @@ public class Hero extends Char {
 
 	}
 	
+	/** Arqueiro: atira com o Arco Espiritual (da mochila) num inimigo que não está colado e que a flecha alcança */
+	private boolean archerShotAt( Char enemy ) {
+		if (heroClass != HeroClass.ARCHER || Dungeon.level.adjacent( pos, enemy.pos )) return false;
+		SpiritBow bow = belongings.getItem( SpiritBow.class );
+		if (bow == null) return false;
+		if (new Ballistica( pos, enemy.pos, Ballistica.PROJECTILE ).collisionPos != enemy.pos) return false;
+		bow.knockArrow().cast( this, enemy.pos );
+		return true;
+	}
+
 	public boolean handle( int cell ) {
 		
 		if (cell == -1) {
@@ -1754,6 +1765,11 @@ public class Hero extends Char {
 				//arco na mão como arma principal: tocar no inimigo atira (perto ou longe)
 				curAction = null;
 				((SpiritBow) belongings.weapon).knockArrow().cast( this, cell );
+				return false;
+			} else if (archerShotAt( ch )) {
+				//Arqueiro (James 16/12): tocar num inimigo longe atira com o arco, como o ataque
+				//comum dos outros; colado nele, golpeia com a arma da mão
+				curAction = null;
 				return false;
 			} else {
 				curAction = new HeroAction.Attack( ch );

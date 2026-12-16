@@ -1077,11 +1077,14 @@ public class Fists extends Item {
 		ms.callback = element(hero, ms, power, onHit);
 	}
 
-	/** flecha caindo do alto numa casa (Chuva de Flechas), só visual */
-	/** uma flecha da Chuva caindo do céu na casa; ao chegar crava no inimigo (e fere) ou no chão */
-	private void fall(final Hero hero, final int cell){
+	/** uma flecha da Chuva caindo do céu na casa; ao chegar crava no inimigo (e fere) ou no chão.
+	 *  landed é chamado quando ela chega (ou na hora, se não der para desenhar). */
+	private void fall(final Hero hero, final int cell, final Callback landed){
 		com.qsr.customspd.items.weapon.SpiritBow bow = hero.belongings.getItem(com.qsr.customspd.items.weapon.SpiritBow.class);
-		if (bow == null || hero.sprite == null || hero.sprite.parent == null) return;
+		if (bow == null || hero.sprite == null || hero.sprite.parent == null){
+			landed.call();
+			return;
+		}
 		final PointF to = DungeonTilemap.raisedTileCenterToWorld(cell);
 		final Char aim = Actor.findChar(cell);
 		//no chão cai em qualquer ponto da casa; no inimigo, no corpo dele
@@ -1105,6 +1108,7 @@ public class Fists extends Item {
 				} else if (ch == null || ch != hero){
 					StuckArrow.ground(parent, to.x, to.y + 4, tilt, 60, arrowColor(36));
 				}
+				landed.call();
 			}
 		});
 	}
@@ -1161,9 +1165,12 @@ public class Fists extends Item {
 		} else if (power == 36){
 			//Chuva de Flechas: a área redonda é só o limite. Dentro dela as flechas caem espalhadas,
 			//em pontos e tempos diferentes; todo inimigo dentro leva ao menos uma, o chão leva umas aqui e ali
+			//O turno do herói só acaba quando a ÚLTIMA flecha cai: antes ele acabava na hora e os
+			//inimigos andavam enquanto as flechas ainda feriam/matavam, o que às vezes travava o jogo.
 			Camera.main.shake(3f, 0.4f);
 			int w = Dungeon.level.width();
 			int cx = cell % w, cy = cell / w;
+			final ArrayList<Integer> cells = new ArrayList<>();
 			for (int y = cy - 2; y <= cy + 2; y++){
 				for (int x = cx - 2; x <= cx + 2; x++){
 					if (x < 0 || y < 0 || x >= w || y >= Dungeon.level.height()) continue;
@@ -1171,11 +1178,24 @@ public class Fists extends Item {
 					int c = x + y * w;
 					if (Dungeon.level.solid[c]) continue;
 					Char ch = Actor.findChar(c);
-					if (ch != null && ch.alignment == Char.Alignment.ENEMY) fall(hero, c);
-					else if (ch == null && Random.Int(10) < 6) fall(hero, c);
+					if (ch != null && ch.alignment == Char.Alignment.ENEMY) cells.add(c);
+					else if (ch == null && Random.Int(10) < 6) cells.add(c);
 				}
 			}
-			finish(hero, power, 1f);
+			if (cells.isEmpty()){
+				finish(hero, power, 1f);
+				return;
+			}
+			hero.busy();
+			final int[] left = {cells.size()};
+			final Hero h = hero;
+			Callback landed = new Callback() {
+				@Override
+				public void call() {
+					if (--left[0] == 0) finish(h, 36, 1f);
+				}
+			};
+			for (int c : cells) fall(hero, c, landed);
 		} else if (power == 37){
 			//Flecha do Dragão: linha em chamas
 			Sample.INSTANCE.play(Assets.Sounds.BLAST);

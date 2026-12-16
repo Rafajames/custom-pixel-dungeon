@@ -1,5 +1,11 @@
 # Changelog
 
+## Arqueiro: chuva de flechas e ataque comum
+
+- **Chuva de Flechas** não trava mais o jogo: o turno só termina quando a última flecha cai.
+- **Ataque comum do Arqueiro:** tocar num inimigo longe atira com o arco, como o ataque dos outros
+  personagens (também pelo botão de ataque). Colado no inimigo, golpeia com a arma da mão.
+
 ## Armas do início crescem com a força
 
 - **Armas do início** (Katana de Gelo, Adaga de Caça, Foice do Ceifador, Maça e as armas elementais) crescem com a sua força:
