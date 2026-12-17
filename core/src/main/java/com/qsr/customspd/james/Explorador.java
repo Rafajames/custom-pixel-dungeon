@@ -85,6 +85,8 @@ public class Explorador {
 
 	private static Jogador judge;
 	private static long pulseMs;
+	/** o que ele tentava fazer quando a ação não gastou tempo (3 vezes seguidas) */
+	private static final HashMap<String, Integer> noTimeBy = new HashMap<>();
 	private static int pulseFrames, pulseDecisions;
 
 	public static boolean started() {
@@ -246,6 +248,10 @@ public class Explorador {
 		}
 		if (!adjacent && (hero.rooted || hero.paralysed > 0) || (clock() == lastDuration && ++noTime >= 3)) {
 			noTime = 0;
+			if (!"esperar".equals(lastDoing)) {
+				Integer k = noTimeBy.get(lastDoing);
+				noTimeBy.put(lastDoing, k == null ? 1 : k + 1);
+			}
 			lastDoing = "esperar";
 			hero.rest(false);
 			return;
@@ -780,7 +786,7 @@ public class Explorador {
 		if (floor != null) writeFloor();
 		Hero h = Dungeon.hero;
 		AutoTest.log("JOGADOR fim (" + why + ") " + h.heroClass + " andar=" + floorNumber + " nivel=" + h.lvl + " mortes=" + deaths
-				+ " primeira_morte_andar=" + firstDeath + " faltou_comida=" + noFood + " missoes=" + questsDone + "/" + questsTaken + " gastou=" + spent + " vendeu=" + earned + " runa=" + runeUses + " desmontou=" + salvaged + " forjou=" + forged + " poderes=" + powersUsed.toString().replace(',', ';') + " alquimia=" + brews.toString().replace(',', ';') + " portas=" + doorsOpened + " sementes=" + countOf(Dungeon.hero, com.qsr.customspd.plants.Plant.Seed.class) + " minutos=" + (System.currentTimeMillis() - startMs) / 60000
+				+ " primeira_morte_andar=" + firstDeath + " faltou_comida=" + noFood + " missoes=" + questsDone + "/" + questsTaken + " gastou=" + spent + " vendeu=" + earned + " runa=" + runeUses + " desmontou=" + salvaged + " forjou=" + forged + " poderes=" + powersUsed.toString().replace(',', ';') + " alquimia=" + brews.toString().replace(',', ';') + " sem_tempo=" + noTimeBy.toString().replace(',', ';') + " portas=" + doorsOpened + " sementes=" + countOf(Dungeon.hero, com.qsr.customspd.plants.Plant.Seed.class) + " minutos=" + (System.currentTimeMillis() - startMs) / 60000
 				+ " build=" + (judge == null ? "" : judge.build()));
 		AutoTest.finish();
 	}
@@ -795,7 +801,7 @@ public class Explorador {
 	}
 
 	private static void addAll(com.qsr.customspd.items.bags.Bag bag, ArrayList<Item> out) {
-		for (Item it : bag.items) {
+		for (Item it : new ArrayList<>(bag.items)) {
 			if (it instanceof com.qsr.customspd.items.bags.Bag) addAll((com.qsr.customspd.items.bags.Bag) it, out);
 			else out.add(it);
 		}
