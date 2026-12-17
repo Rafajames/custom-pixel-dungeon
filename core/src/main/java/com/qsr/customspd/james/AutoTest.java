@@ -75,7 +75,7 @@ public class AutoTest {
 	private static int travel = 0;
 
 	/** arenas fotografadas no fim do teste (para conferir o desenho no tileset de verdade) */
-	private static final String[] ARENA_SHOTS = {"lagarto", "mimico", "dragaoprof", "maquina", "trevas", "dragaov", "diamante", "fornalha", "demonio", "elemental", "troll", "bruxa", "ratazana", "lich", "golem", "general", "sombrio"};
+	private static final String[] ARENA_SHOTS = {"lagarto", "aranha", "rasgador", "olho", "prototipo", "mimico", "dragaoprof", "maquina", "trevas", "dragaov", "diamante", "fornalha", "demonio", "elemental", "troll", "bruxa", "ratazana", "lich", "golem", "general", "sombrio"};
 	private static int shotIdx = 0, shotFrames = 0;
 
 	private static int shotWait = 0;
@@ -98,6 +98,7 @@ public class AutoTest {
 				f.region = com.qsr.customspd.james.boss.Bosses.def(k).tileset;
 				f.state = com.qsr.customspd.levels.BossFloor.APPROACH;
 				f.enterArena(false);
+				f.showStairsForPhoto();
 				Game.resetScene();
 			} catch (Throwable e) {
 				log("FALHA foto arena " + k + ": " + e);
