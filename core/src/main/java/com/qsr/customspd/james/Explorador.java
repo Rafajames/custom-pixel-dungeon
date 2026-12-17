@@ -99,7 +99,7 @@ public class Explorador {
 		limitMs = minutes * 60_000L;
 		for (int i = 0; i < Cheats.KEYS.length; i++) Cheats.set(i, false);
 		Game.fixedStep = 0.5f; //animações rápidas
-		csv = new StringBuilder("classe,andar,nome,profundidade,nivel,vida_max,forca,turnos,inimigos_mortos,dano_dado,dano_tomado,mortes,itens,ouro,xp,segundos,build,eventos\n");
+		csv = new StringBuilder("classe,andar,nome,profundidade,nivel,vida_max,forca,turnos,inimigos_mortos,dano_dado,dano_tomado,mortes,sem_comida,itens,ouro,xp,segundos,build,eventos\n");
 		judge = new Jogador(Dungeon.hero, Dungeon.hero.heroClass);
 		bagCount = bagSize(Dungeon.hero);
 		lastHeroHP = Dungeon.hero.HP;
@@ -134,8 +134,18 @@ public class Explorador {
 
 		// novo andar
 		if (!Dungeon.levelName.equals(floor)) arrive();
-		// morte: o Ankh abençoado ressuscitou
-		if (hero.belongings.getItem(Ankh.class) == null) {
+		if (!hero.isAlive()) {
+			event("MORTE DE VERDADE (o Ankh não segurou)");
+			finish("morreu de verdade");
+			return;
+		}
+		// morte: o Ankh abençoado ressuscitou (sempre leva 2, para não ficar sem nenhum entre dois quadros)
+		int ankhs = hero.belongings.getAllItems(Ankh.class).size();
+		if (ankhs < 2) {
+			giveAnkh();
+			if (ankhs == 0) giveAnkh();
+		}
+		if (ankhs < ankhsBefore) {
 			taken += lastHeroHP; //a vida que tinha até zerar
 			lastHeroHP = hero.HP;
 			deaths++;
@@ -143,8 +153,8 @@ public class Explorador {
 			if (firstDeath == 0) firstDeath = floorNumber;
 			Mob e = nearestEnemy(hero);
 			event("MORREU (nível " + hero.lvl + ", perto de " + (e == null ? "ninguém" : e.name()) + ", fazendo " + lastDoing + ", " + why(hero) + ")");
-			giveAnkh();
 		}
+		ankhsBefore = hero.belongings.getAllItems(Ankh.class).size();
 		track();
 
 		// o jogo parou de andar (herói sem vez por muito tempo e o relógio parado): registra e segue
@@ -191,6 +201,15 @@ public class Explorador {
 		if (Statistics.duration != lastDuration) noTime = 0;
 		lastDuration = Statistics.duration;
 
+		if (harmful(hero.pos)) {
+			Integer safe = safeCell(hero);
+			if (safe != null) {
+				lastDoing = "fugir do gás/fogo";
+				go(hero, safe);
+				return;
+			}
+		}
+
 		if (maintenance(hero)) return;
 
 		if (enemy != null) {
@@ -201,7 +220,7 @@ public class Explorador {
 
 		// sem inimigos à vista: descansa se estiver machucado
 		Hunger hunger = hero.buff(Hunger.class);
-		if (hero.HP < hero.HT * 0.75f && (hunger == null || !hunger.isStarving())) {
+		if (hero.HP < hero.HT * 0.75f && (hunger == null || !hunger.isStarving()) && !hurtingBuff(hero) && !harmful(hero.pos)) {
 			lastDoing = "descanso";
 			hero.rest(false);
 			return;
@@ -234,7 +253,7 @@ public class Explorador {
 		xp0 = totalXp(Dungeon.hero);
 		turns0 = Statistics.duration;
 		dealt = taken = 0;
-		deathsFloor = items = 0;
+		deathsFloor = items = noFoodFloor = 0;
 		floorStartMs = System.currentTimeMillis();
 		floorDecisions = 0;
 		samePos = 0;
@@ -244,7 +263,8 @@ public class Explorador {
 		mobHP.clear();
 		floorEvents.setLength(0);
 		lastHeroHP = Dungeon.hero.HP;
-		if (Dungeon.hero.belongings.getItem(Ankh.class) == null) giveAnkh();
+		while (Dungeon.hero.belongings.getAllItems(Ankh.class).size() < 2) giveAnkh();
+		ankhsBefore = 2;
 		if (floorNumber >= Floors.path().size() && Floors.path().size() > 0) {
 			AutoTest.log("JOGADOR chegou ao último andar " + floor);
 		}
@@ -259,7 +279,7 @@ public class Explorador {
 		String build = judge == null ? "" : judge.build();
 		csv.append(h.heroClass).append(',').append(floorNumber).append(',').append(floor).append(',').append(Dungeon.depth).append(',')
 				.append(h.lvl).append(',').append(h.HT).append(',').append(h.STR).append(',').append(turns).append(',').append(kills).append(',')
-				.append(dealt).append(',').append(taken).append(',').append(deathsFloor).append(',').append(items).append(',')
+				.append(dealt).append(',').append(taken).append(',').append(deathsFloor).append(',').append(noFoodFloor).append(',').append(items).append(',')
 				.append(Dungeon.gold).append(',').append(xp).append(',').append(secs).append(',').append(build).append(',')
 				.append(floorEvents.toString().replace(',', ' ')).append('\n');
 		AutoTest.log(String.format(Locale.ROOT, "JOGADOR andar=%d nome=%s nivel=%d vida=%d turnos=%d mortos=%d dado=%d tomado=%d mortes=%d itens=%d ouro=%d seg=%d",
@@ -271,7 +291,7 @@ public class Explorador {
 		if (floor != null) writeFloor();
 		Hero h = Dungeon.hero;
 		AutoTest.log("JOGADOR fim (" + why + ") " + h.heroClass + " andar=" + floorNumber + " nivel=" + h.lvl + " mortes=" + deaths
-				+ " primeira_morte_andar=" + firstDeath + " minutos=" + (System.currentTimeMillis() - startMs) / 60000
+				+ " primeira_morte_andar=" + firstDeath + " faltou_comida=" + noFood + " minutos=" + (System.currentTimeMillis() - startMs) / 60000
 				+ " build=" + (judge == null ? "" : judge.build()));
 		AutoTest.finish();
 	}
@@ -328,11 +348,45 @@ public class Explorador {
 		return b.toString().trim();
 	}
 
+	private static int ankhsBefore = 2, noFoodFloor, noFood;
+
+	/** gás, fogo, ácido... no lugar */
+	private static boolean harmful(int cell) {
+		for (com.qsr.customspd.actors.blobs.Blob blob : Dungeon.level.blobs.values()) {
+			if (blob == null || blob.volume <= 0 || blob.cur == null || blob.cur[cell] <= 0) continue;
+			String n = blob.getClass().getSimpleName();
+			if (n.contains("Gas") || n.contains("Fire") || n.contains("Inferno") || n.contains("Blizzard") || n.contains("Electric")
+					|| n.contains("Acid") || n.contains("Puddle") || n.contains("Freez") || n.contains("Miasma") || n.contains("Corros")) return true;
+		}
+		return false;
+	}
+
+	/** a casa mais perto sem gás nem fogo */
+	private static Integer safeCell(Hero hero) {
+		boolean[] pass = known();
+		PathFinder.buildDistanceMap(hero.pos, pass, 12);
+		Integer best = null;
+		int bestD = Integer.MAX_VALUE;
+		for (int i = 0; i < pass.length; i++) {
+			int d = PathFinder.distance[i];
+			if (!pass[i] || d >= bestD || d == Integer.MAX_VALUE || i == hero.pos || harmful(i)) continue;
+			best = i;
+			bestD = d;
+		}
+		return best;
+	}
+
+	private static boolean hurtingBuff(Hero hero) {
+		for (Buff x : hero.buffs()) if (x.type == Buff.buffType.NEGATIVE) return true;
+		return false;
+	}
+
 	private static void giveAnkh() {
 		Ankh a = new Ankh();
 		a.bless();
 		a.identify();
 		if (!a.collect(Dungeon.hero.belongings.backpack)) Dungeon.hero.belongings.backpack.items.add(a);
+		bagCount = bagSize(Dungeon.hero);
 	}
 
 	private static int totalXp(Hero h) {
@@ -417,6 +471,15 @@ public class Explorador {
 		if (hunger != null && hunger.hunger() >= Hunger.HUNGRY) {
 			for (Item it : bag) {
 				if (it instanceof Food && use(hero, it, Food.AC_EAT, "comeu " + it.name())) return true;
+			}
+			if (hunger.isStarving()) {
+				//acabou a comida: o teste dá uma ração e anota (senão a fome mata sem parar e esconde o resto)
+				noFood++;
+				noFoodFloor++;
+				event("FALTOU COMIDA (ganhou uma ração)");
+				new com.qsr.customspd.items.food.Food().collect(hero.belongings.backpack);
+				bagCount = bagSize(hero);
+				return false;
 			}
 		}
 		// beber força e experiência na hora

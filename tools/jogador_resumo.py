@@ -15,13 +15,14 @@ by = {}
 for r in rows:
     by.setdefault(r["classe"], []).append(r)
 lines = ["Jogador de testes: um personagem por linha", ""]
-lines.append(f"{'personagem':<12} {'andar':>5} {'nível':>5} {'mortes':>6} {'1a morte':>8} {'travou':>6} {'mortos':>6} {'dano dado':>9} {'tomado':>7} {'itens':>5}")
+lines.append(f"{'personagem':<12} {'andar':>5} {'nível':>5} {'mortes':>6} {'sem comida':>10} {'1a morte':>8} {'travou':>6} {'mortos':>6} {'dano dado':>9} {'tomado':>7} {'itens':>5}")
 for c, rs in sorted(by.items()):
     last = rs[-1]
     deaths = sum(int(r["mortes"]) for r in rs)
     first = next((r["andar"] for r in rs if int(r["mortes"]) > 0), "-")
     stuck = sum(1 for r in rs if "TRAVOU" in r.get("eventos", ""))
-    lines.append(f"{c:<12} {last['andar']:>5} {last['nivel']:>5} {deaths:>6} {first:>8} {stuck:>6} "
+    nofood = sum(int(r.get("sem_comida") or 0) for r in rs)
+    lines.append(f"{c:<12} {last['andar']:>5} {last['nivel']:>5} {deaths:>6} {nofood:>10} {first:>8} {stuck:>6} "
                  f"{sum(int(r['inimigos_mortos']) for r in rs):>6} {sum(int(r['dano_dado']) for r in rs):>9} "
                  f"{sum(int(r['dano_tomado']) for r in rs):>7} {sum(int(r['itens']) for r in rs):>5}")
 for f in sorted(glob.glob(os.path.join(src, "relatorio_*.txt"))):
