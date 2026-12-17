@@ -527,6 +527,26 @@ public class Explorador {
 					&& (best == null || Dungeon.level.distance(hero.pos, m.pos) < Dungeon.level.distance(hero.pos, best.pos))) best = (Towns.TownFolk) m;
 		}
 		if (best == null) return false;
+		// morador fora do mapa conhecido: explora o povoado primeiro
+		PathFinder.buildDistanceMap(hero.pos, known());
+		if (!Dungeon.level.adjacent(hero.pos, best.pos)) {
+			boolean reach = false;
+			for (int o : PathFinder.NEIGHBOURS8) {
+				int c = best.pos + o;
+				if (c >= 0 && c < PathFinder.distance.length && PathFinder.distance[c] < Integer.MAX_VALUE) reach = true;
+			}
+			if (!reach) {
+				Integer f = frontier(hero);
+				if (f == null) {
+					talked.add(best.folk().quest.id * 2);
+					talked.add(best.folk().quest.id * 2 + 1);
+					return true;
+				}
+				lastDoing = "explorar o povoado";
+				go(hero, f);
+				return true;
+			}
+		}
 		Towns.Quest q = best.folk().quest;
 		int bit = 1 << q.id;
 		if (Dungeon.level.adjacent(hero.pos, best.pos)) {
@@ -948,6 +968,7 @@ public class Explorador {
 	}
 
 	private static final HashMap<String, Integer> powersUsed = new HashMap<>();
+	private static final HashMap<Integer, Integer> powerLast = new HashMap<>();
 
 	/** usa um poder do livro, mirando no inimigo, como o jogador tocando no atalho */
 	private static boolean power(Hero hero, Mob enemy) {
@@ -959,6 +980,10 @@ public class Explorador {
 			if (p == 18 || !Fists.unlocked(p) || !book.canPay(p)) continue;
 			if (Fists.melee(p) && !adjacent) continue;
 			if (!Fists.aims(p) && !adjacent && Dungeon.level.distance(hero.pos, enemy.pos) > 3) continue;
+			// poderes sem alvo (invocar, escudo, aura): no máximo um a cada 25 decisões
+			Integer last = powerLast.get(p);
+			if (!Fists.aims(p) && last != null && decisions - last < 25) continue;
+			powerLast.put(p, decisions);
 			float before = clock();
 			try {
 				book.choose(hero, p);
