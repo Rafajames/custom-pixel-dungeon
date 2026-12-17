@@ -1,610 +1,199 @@
-JOGADOR inicio CLERIC limite 10 min
-JOGADOR andar=1 nome=Town nivel=1 vida=20 turnos=118 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=2
-EVENTO andar 2 (1): MORREU (nível 1, perto de Besta Tóxica, fazendo luta com Besta Tóxica, ToxicFrog Rat TomeRecharge Log chão:6)
+JOGADOR inicio CLERIC limite 12 min
+JOGADOR andar=1 nome=Town nivel=1 vida=20 turnos=112 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=2
+EVENTO andar 2 (1): melhorou Maça para +1
+EVENTO andar 2 (1): bebeu potion of strength
+EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo luta com marsupial rat, gás:Fire TomeRecharge Log Burning chão:1)
 EVENTO andar 2 (1): comeu ration of food
-EVENTO andar 2 (1): destravou o turno (0 bonecos parados, 1ª vez)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo esperar, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo esperar, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo esperar, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo esperar, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo esperar, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo esperar, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo esperar, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo esperar, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): comeu ration of food
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo esperar, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo esperar, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo esperar, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo esperar, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo esperar, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo esperar, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo esperar, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo esperar, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo esperar, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo esperar, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo esperar, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo esperar, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo esperar, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo esperar, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo esperar, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo esperar, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo esperar, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo esperar, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo esperar, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo esperar, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo esperar, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo esperar, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo esperar, TomeRecharge Log SatiatedSpellsTracker chão:14)
-EVENTO andar 2 (1): JOGO PAROU (pronto=true ação=null paralisado=0 movendo=false efeitos=Regeneration Hunger TomeRecharge State Log Charger SatiatedSpellsTracker AnkhInvulnerability  janelas=)
-EVENTO andar 2 (1): TRAVOU (o jogo parou): desce pela escada
-JOGADOR andar=2 nome=1 nivel=2 vida=25 turnos=935 mortos=8 dado=74 tomado=609 mortes=87 itens=17 ouro=48 seg=22
+JOGADOR andar=2 nome=1 nivel=2 vida=25 turnos=550 mortos=11 dado=119 tomado=55 mortes=1 itens=18 ouro=64 seg=13
+EVENTO andar 3 (2): comeu candy cane
+EVENTO andar 3 (2): comeu chargrilled meat
+EVENTO andar 3 (2): comeu mystery meat
 EVENTO andar 3 (2): FALTOU COMIDA (ganhou uma ração)
 EVENTO andar 3 (2): comeu ration of food
-EVENTO andar 3 (2): MORREU (nível 2, perto de marsupial rat, fazendo esperar, Rat Rat TomeRecharge Log SatiatedSpellsTracker chão:6)
-EVENTO andar 3 (2): colocou ring of accuracy
-EVENTO andar 3 (2): destravou o turno (0 bonecos parados, 2ª vez)
-EVENTO andar 3 (2): MORREU (nível 2, perto de sewer crab, fazendo esperar, Crab Slime TomeRecharge Log SatiatedSpellsTracker Accuracy Recharging chão:6)
 EVENTO andar 3 (2): FALTOU COMIDA (ganhou uma ração)
 EVENTO andar 3 (2): comeu ration of food
-EVENTO andar 3 (2): MORREU (nível 3, perto de sewer crab, fazendo luta com sewer crab, Crab TomeRecharge Log SatiatedSpellsTracker Accuracy Recharging chão:2)
-EVENTO andar 3 (2): MORREU (nível 3, perto de Cockroach, fazendo esperar, CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy Recharging chão:9)
-EVENTO andar 3 (2): MORREU (nível 4, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm TomeRecharge Log SatiatedSpellsTracker Accuracy chão:9)
 EVENTO andar 3 (2): FALTOU COMIDA (ganhou uma ração)
 EVENTO andar 3 (2): comeu ration of food
-EVENTO andar 3 (2): JOGO PAROU (pronto=false ação=null paralisado=0 movendo=false efeitos=Regeneration Hunger TomeRecharge State Log Charger SatiatedSpellsTracker Accuracy  janelas=)
-EVENTO andar 3 (2): TRAVOU (o jogo parou): desce pela escada
-JOGADOR andar=3 nome=2 nivel=4 vida=35 turnos=878 mortos=16 dado=219 tomado=118 mortes=5 itens=4 ouro=48 seg=22
+EVENTO andar 3 (2): TRAVOU (andar longo demais): desce pela escada
+JOGADOR andar=3 nome=2 nivel=2 vida=25 turnos=1555 mortos=0 dado=0 tomado=11 mortes=0 itens=0 ouro=64 seg=137
+EVENTO andar 4 (3): bebeu potion of strength
 EVENTO andar 4 (3): FALTOU COMIDA (ganhou uma ração)
 EVENTO andar 4 (3): comeu ration of food
-EVENTO andar 4 (3): destravou o turno (0 bonecos parados, 3ª vez)
+EVENTO andar 4 (3): bebeu Poção de Cura com 10/30 contra slime
 EVENTO andar 4 (3): FALTOU COMIDA (ganhou uma ração)
 EVENTO andar 4 (3): comeu ration of food
+EVENTO andar 4 (3): MORREU (nível 5, perto de slime, fazendo fugir do gás/fogo, Slime gás:Fire TomeRecharge Log SatiatedSpellsTracker Burning chão:2)
 EVENTO andar 4 (3): FALTOU COMIDA (ganhou uma ração)
 EVENTO andar 4 (3): comeu ration of food
-EVENTO andar 4 (3): MORREU (nível 5, perto de sewer crab, fazendo esperar, Crab TomeRecharge Log SatiatedSpellsTracker Accuracy chão:29)
-EVENTO andar 4 (3): MORREU (nível 5, perto de ninguém, fazendo esperar, Crab TomeRecharge Log SatiatedSpellsTracker Accuracy chão:29)
-EVENTO andar 4 (3): MORREU (nível 5, perto de sewer crab, fazendo luta com sewer crab, Crab TomeRecharge Log SatiatedSpellsTracker Accuracy chão:29)
-EVENTO andar 4 (3): JOGO PAROU (pronto=false ação=null paralisado=0 movendo=false efeitos=Regeneration Hunger TomeRecharge State Log Charger SatiatedSpellsTracker Accuracy AnkhInvulnerability  janelas=)
-EVENTO andar 4 (3): TRAVOU (o jogo parou): desce pela escada
-JOGADOR andar=4 nome=3 nivel=5 vida=40 turnos=861 mortos=13 dado=215 tomado=116 mortes=3 itens=2 ouro=48 seg=21
+EVENTO andar 4 (3): MORREU (nível 5, perto de sewer crab, fazendo luta com sewer crab, Crab CustomMob TomeRecharge Log SatiatedSpellsTracker Recharging chão:9)
+EVENTO andar 4 (3): MORREU (nível 5, perto de ninguém, fazendo luta com Besta Tóxica, gás:Fire TomeRecharge Log SatiatedSpellsTracker Burning chão:1)
+EVENTO andar 4 (3): MORREU (nível 5, perto de swarm of flies, fazendo luta com swarm of flies, TomeRecharge Log SatiatedSpellsTracker Burning chão:9)
+EVENTO andar 4 (3): MORREU (nível 5, perto de ninguém, fazendo pegar item, TomeRecharge Log SatiatedSpellsTracker Burning chão:1)
+EVENTO andar 4 (3): MORREU (nível 5, perto de Caranguejo Couraçado, fazendo luta com Caranguejo Couraçado, ArmoredCrab TomeRecharge Log SatiatedSpellsTracker Burning chão:9)
+EVENTO andar 4 (3): MORREU (nível 6, perto de slime, fazendo luta com swarm of flies, Slime TomeRecharge Log SatiatedSpellsTracker chão:2)
+EVENTO andar 4 (3): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 4 (3): comeu ration of food
+EVENTO andar 4 (3): trocou de armadura: cloth armor of anti-entropy -> leather armor +1
+EVENTO andar 4 (3): o jogo não deixou usar leather armor
+EVENTO andar 4 (3): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 4 (3): comeu ration of food
+EVENTO andar 4 (3): MORREU (nível 7, perto de Cockroach, fazendo luta com sewer crab, CustomMob ArmoredCrab TomeRecharge Log SatiatedSpellsTracker Burning chão:9)
+JOGADOR andar=4 nome=3 nivel=7 vida=50 turnos=1399 mortos=54 dado=902 tomado=271 mortes=8 itens=8 ouro=247 seg=34
+EVENTO andar 5 (4): trocou de armadura: cloth armor of anti-entropy -> leather armor +1
+EVENTO andar 5 (4): o jogo não deixou usar leather armor
+EVENTO andar 5 (4): comprou Fragmentos por 175
+EVENTO andar 5 (4): MORREU (nível 7, perto de Cockroach, fazendo esperar, Merchant CustomMob TomeRecharge Log SatiatedSpellsTracker Recharging chão:1)
 EVENTO andar 5 (4): FALTOU COMIDA (ganhou uma ração)
 EVENTO andar 5 (4): comeu ration of food
-EVENTO andar 5 (4): destravou o turno (0 bonecos parados, 4ª vez)
-EVENTO andar 5 (4): MORREU (nível 5, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm Swarm Swarm Crab TomeRecharge Log SatiatedSpellsTracker Accuracy chão:1)
-EVENTO andar 5 (4): MORREU (nível 5, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm Crab TomeRecharge Log SatiatedSpellsTracker Accuracy chão:1)
-EVENTO andar 5 (4): MORREU (nível 5, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm Swarm Crab TomeRecharge Log SatiatedSpellsTracker Accuracy chão:1)
-EVENTO andar 5 (4): MORREU (nível 5, perto de Cockroach, fazendo luta com Cockroach, CustomMob CustomMob Swarm Crab TomeRecharge Log SatiatedSpellsTracker Accuracy chão:1)
-EVENTO andar 5 (4): MORREU (nível 5, perto de Cockroach, fazendo esperar, CustomMob CustomMob Swarm Crab TomeRecharge Log SatiatedSpellsTracker Accuracy chão:1)
-EVENTO andar 5 (4): MORREU (nível 5, perto de Cockroach, fazendo luta com Cockroach, CustomMob Swarm Crab TomeRecharge Log SatiatedSpellsTracker Accuracy chão:1)
-EVENTO andar 5 (4): MORREU (nível 5, perto de Cockroach, fazendo luta com Cockroach, CustomMob Swarm Crab TomeRecharge Log SatiatedSpellsTracker Accuracy chão:1)
-EVENTO andar 5 (4): MORREU (nível 5, perto de Cockroach, fazendo luta com Cockroach, CustomMob Swarm Crab TomeRecharge Log SatiatedSpellsTracker Accuracy chão:1)
-EVENTO andar 5 (4): MORREU (nível 5, perto de marsupial rat, fazendo esperar, Rat Swarm Crab TomeRecharge Log SatiatedSpellsTracker Accuracy chão:1)
-EVENTO andar 5 (4): MORREU (nível 5, perto de sewer crab, fazendo esperar, Crab TomeRecharge Log SatiatedSpellsTracker Accuracy chão:1)
+EVENTO andar 5 (4): MORREU (nível 7, perto de Caranguejo Couraçado, fazendo fugir do gás/fogo, ArmoredCrab TomeRecharge Log SatiatedSpellsTracker Recharging chão:1)
 EVENTO andar 5 (4): FALTOU COMIDA (ganhou uma ração)
 EVENTO andar 5 (4): comeu ration of food
-EVENTO andar 5 (4): MORREU (nível 6, perto de sewer crab, fazendo luta com sewer crab, Crab TomeRecharge Log SatiatedSpellsTracker Accuracy Burning chão:1)
-EVENTO andar 5 (4): JOGO PAROU (pronto=true ação=null paralisado=0 movendo=false efeitos=Regeneration Hunger TomeRecharge State Log Charger SatiatedSpellsTracker Accuracy  janelas=)
-EVENTO andar 5 (4): TRAVOU (o jogo parou): desce pela escada
-JOGADOR andar=5 nome=4 nivel=6 vida=45 turnos=742 mortos=18 dado=225 tomado=178 mortes=11 itens=0 ouro=48 seg=19
+EVENTO andar 5 (4): MORREU (nível 8, perto de ninguém, fazendo pegar item, TomeRecharge Log SatiatedSpellsTracker Burning chão:9)
+EVENTO andar 5 (4): MORREU (nível 8, perto de ninguém, fazendo pegar item, TomeRecharge Log SatiatedSpellsTracker chão:9)
+EVENTO andar 5 (4): MORREU (nível 8, perto de ninguém, fazendo pegar item, TomeRecharge Log SatiatedSpellsTracker Burning chão:9)
+EVENTO andar 5 (4): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 5 (4): comeu ration of food
+EVENTO andar 5 (4): MORREU (nível 8, perto de Besta Tóxica, fazendo luta com Besta Tóxica, ToxicFrog gás:Electricity TomeRecharge Log SatiatedSpellsTracker Burning Recharging chão:9)
+EVENTO andar 5 (4): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 5 (4): comeu ration of food
+EVENTO andar 5 (4): comeu mystery meat
+EVENTO andar 5 (4): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 5 (4): comeu ration of food
+EVENTO andar 5 (4): trocou de arma: Maça prodigiosa -> hand axe +1
+EVENTO andar 5 (4): o jogo não deixou usar hand axe
+EVENTO andar 5 (4): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 5 (4): comeu ration of food
+EVENTO andar 5 (4): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 5 (4): comeu ration of food
+EVENTO andar 5 (4): comeu mystery meat
+EVENTO andar 5 (4): MORREU (nível 9, perto de slime, fazendo fugir do gás/fogo, Slime Swarm TomeRecharge Log SatiatedSpellsTracker chão:9)
+EVENTO andar 5 (4): MORREU (nível 10, perto de ninguém, fazendo pegar item, TomeRecharge Log SatiatedSpellsTracker chão:9)
+EVENTO andar 5 (4): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 5 (4): comeu ration of food
+EVENTO andar 5 (4): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 5 (4): comeu ration of food
+EVENTO andar 5 (4): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 5 (4): comeu ration of food
+EVENTO andar 5 (4): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 5 (4): comeu ration of food
+EVENTO andar 5 (4): MORREU (nível 10, perto de sewer crab, fazendo luta com sewer crab, Crab TomeRecharge Log SatiatedSpellsTracker chão:9)
+EVENTO andar 5 (4): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 5 (4): comeu ration of food
+EVENTO andar 5 (4): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 5 (4): comeu ration of food
+EVENTO andar 5 (4): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 5 (4): comeu ration of food
+EVENTO andar 5 (4): MORREU (nível 10, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm TomeRecharge Log SatiatedSpellsTracker Burning chão:1)
+EVENTO andar 5 (4): MORREU (nível 10, perto de slime, fazendo luta com slime, Slime TomeRecharge Log SatiatedSpellsTracker Burning chão:1)
+EVENTO andar 5 (4): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 5 (4): comeu ration of food
+EVENTO andar 5 (4): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 5 (4): comeu ration of food
+EVENTO andar 5 (4): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 5 (4): comeu ration of food
+EVENTO andar 5 (4): comeu chargrilled meat
+EVENTO andar 5 (4): colocou ring of force
+EVENTO andar 5 (4): melhorou cloth armor of anti-entropy para +1
+EVENTO andar 5 (4): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 5 (4): comeu ration of food
+EVENTO andar 5 (4): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 5 (4): comeu ration of food
+EVENTO andar 5 (4): comeu mystery meat
+EVENTO andar 5 (4): TRAVOU (andar longo demais): desce pela escada
+JOGADOR andar=5 nome=4 nivel=10 vida=65 turnos=6314 mortos=181 dado=2681 tomado=741 mortes=11 itens=11 ouro=161 seg=155
+EVENTO andar 6 (4a): trocou de armadura: cloth armor of anti-entropy -> leather armor +1
+EVENTO andar 6 (4a): melhorou Maça prodigiosa para +2
+EVENTO andar 6 (4a): colocou ring of elements
 EVENTO andar 6 (4a): FALTOU COMIDA (ganhou uma ração)
 EVENTO andar 6 (4a): comeu ration of food
-EVENTO andar 6 (4a): MORREU (nível 6, perto de Caranguejo Couraçado, fazendo luta com Caranguejo Couraçado, ArmoredCrab TomeRecharge Log SatiatedSpellsTracker Accuracy chão:1)
-EVENTO andar 6 (4a): MORREU (nível 6, perto de slime, fazendo luta com slime, Slime ArmoredCrab TomeRecharge Log SatiatedSpellsTracker Accuracy chão:1)
-EVENTO andar 6 (4a): MORREU (nível 6, perto de Caranguejo Couraçado, fazendo luta com Caranguejo Couraçado, ArmoredCrab TomeRecharge Log SatiatedSpellsTracker Accuracy chão:1)
-EVENTO andar 6 (4a): MORREU (nível 6, perto de Caranguejo Couraçado, fazendo luta com Caranguejo Couraçado, ArmoredCrab TomeRecharge Log SatiatedSpellsTracker Accuracy chão:1)
-EVENTO andar 6 (4a): MORREU (nível 6, perto de Caranguejo Couraçado, fazendo esperar, ArmoredCrab TomeRecharge Log SatiatedSpellsTracker Accuracy chão:1)
-EVENTO andar 6 (4a): MORREU (nível 6, perto de Caranguejo Couraçado, fazendo luta com Caranguejo Couraçado, ArmoredCrab TomeRecharge Log SatiatedSpellsTracker Accuracy chão:1)
-EVENTO andar 6 (4a): MORREU (nível 6, perto de slime, fazendo esperar, Slime ArmoredCrab TomeRecharge Log SatiatedSpellsTracker Accuracy chão:1)
-EVENTO andar 6 (4a): destravou o turno (0 bonecos parados, 5ª vez)
-EVENTO andar 6 (4a): MORREU (nível 6, perto de Caranguejo Couraçado, fazendo esperar, ArmoredCrab TomeRecharge Log SatiatedSpellsTracker Accuracy chão:1)
-EVENTO andar 6 (4a): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 6 (4a): comeu ration of food
-EVENTO andar 6 (4a): MORREU (nível 6, perto de swarm of flies, fazendo esperar, Swarm CustomMob Swarm TomeRecharge Log SatiatedSpellsTracker Accuracy chão:1)
-EVENTO andar 6 (4a): MORREU (nível 6, perto de sewer crab, fazendo esperar, TomeRecharge Log SatiatedSpellsTracker Accuracy chão:1)
-EVENTO andar 6 (4a): MORREU (nível 7, perto de Besta Tóxica, fazendo luta com Besta Tóxica, ToxicFrog TomeRecharge Log SatiatedSpellsTracker Accuracy chão:1)
-EVENTO andar 6 (4a): MORREU (nível 7, perto de slime, fazendo luta com slime, TomeRecharge Log SatiatedSpellsTracker Accuracy chão:1)
-EVENTO andar 6 (4a): MORREU (nível 7, perto de Besta Tóxica, fazendo esperar, ToxicFrog TomeRecharge Log SatiatedSpellsTracker Accuracy chão:1)
-EVENTO andar 6 (4a): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 6 (4a): comeu ration of food
-EVENTO andar 6 (4a): MORREU (nível 7, perto de ninguém, fazendo esperar, gás:ToxicGas TomeRecharge Log SatiatedSpellsTracker Accuracy Armor chão:29)
-EVENTO andar 6 (4a): JOGO PAROU (pronto=false ação=null paralisado=0 movendo=false efeitos=Regeneration Hunger TomeRecharge State Log Charger SatiatedSpellsTracker Accuracy Charger AnkhInvulnerability  janelas=)
-EVENTO andar 6 (4a): TRAVOU (o jogo parou): desce pela escada
-JOGADOR andar=6 nome=4a nivel=7 vida=50 turnos=708 mortos=23 dado=342 tomado=231 mortes=14 itens=1 ouro=48 seg=19
-EVENTO andar 7 (4b): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 7 (4b): comeu ration of food
-EVENTO andar 7 (4b): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 7 (4b): comeu ration of food
-EVENTO andar 7 (4b): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 7 (4b): comeu ration of food
-EVENTO andar 7 (4b): JOGO PAROU (pronto=false ação=null paralisado=0 movendo=false efeitos=Regeneration Hunger TomeRecharge State Log Charger SatiatedSpellsTracker Accuracy Charger  janelas=)
-EVENTO andar 7 (4b): TRAVOU (o jogo parou): desce pela escada
-JOGADOR andar=7 nome=4b nivel=8 vida=55 turnos=907 mortos=5 dado=115 tomado=59 mortes=0 itens=1 ouro=48 seg=19
-EVENTO andar 8 (4c): MORREU (nível 8, perto de Cockroach, fazendo luta com Cockroach, CustomMob Swarm TomeRecharge Log SatiatedSpellsTracker Accuracy Burning chão:1)
-EVENTO andar 8 (4c): MORREU (nível 8, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm Swarm TomeRecharge Log SatiatedSpellsTracker Accuracy chão:1)
-EVENTO andar 8 (4c): MORREU (nível 8, perto de swarm of flies, fazendo esperar, Swarm Swarm Swarm TomeRecharge Log SatiatedSpellsTracker Accuracy Armor chão:1)
+EVENTO andar 6 (4a): comeu candy cane
+JOGADOR andar=6 nome=4a nivel=10 vida=65 turnos=486 mortos=25 dado=331 tomado=33 mortes=0 itens=9 ouro=235 seg=10
+EVENTO andar 7 (4b): TRAVOU (não achou a escada para 4c): desce pela escada
+JOGADOR andar=7 nome=4b nivel=10 vida=65 turnos=244 mortos=5 dado=108 tomado=1 mortes=0 itens=4 ouro=235 seg=4
 EVENTO andar 8 (4c): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 8 (4c): MORREU (nível 8, perto de Cockroach, fazendo luta com Cockroach, CustomMob CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy Armor Recharging FOME chão:1)
 EVENTO andar 8 (4c): comeu ration of food
-EVENTO andar 8 (4c): MORREU (nível 8, perto de Cockroach, fazendo esperar, CustomMob CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:1)
-EVENTO andar 8 (4c): MORREU (nível 8, perto de Firefly, fazendo luta com Firefly, CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy Burning chão:8)
-EVENTO andar 8 (4c): MORREU (nível 8, perto de Firefly, fazendo esperar, CustomMob Swarm Swarm TomeRecharge Log SatiatedSpellsTracker Accuracy chão:8)
-EVENTO andar 8 (4c): MORREU (nível 8, perto de Firefly, fazendo luta com Firefly, CustomMob Swarm TomeRecharge Log SatiatedSpellsTracker Accuracy chão:29)
-EVENTO andar 8 (4c): MORREU (nível 8, perto de Firefly, fazendo esperar, CustomMob Swarm TomeRecharge Log SatiatedSpellsTracker Accuracy chão:29)
 EVENTO andar 8 (4c): FALTOU COMIDA (ganhou uma ração)
 EVENTO andar 8 (4c): comeu ration of food
-EVENTO andar 8 (4c): MORREU (nível 8, perto de swarm of flies, fazendo fugir do gás/fogo, Swarm TomeRecharge Log SatiatedSpellsTracker Accuracy Corrosion chão:29)
-EVENTO andar 8 (4c): MORREU (nível 8, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm TomeRecharge Log SatiatedSpellsTracker Accuracy chão:29)
-EVENTO andar 8 (4c): JOGO PAROU (pronto=false ação=null paralisado=0 movendo=false efeitos=Regeneration Hunger TomeRecharge State Log Charger SatiatedSpellsTracker Accuracy Charger  janelas=)
-EVENTO andar 8 (4c): TRAVOU (o jogo parou): desce pela escada
-JOGADOR andar=8 nome=4c nivel=8 vida=55 turnos=612 mortos=34 dado=624 tomado=223 mortes=11 itens=0 ouro=48 seg=17
-EVENTO andar 9 (4d): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 9 (4d): comeu ration of food
-EVENTO andar 9 (4d): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 9 (4d): comeu ration of food
-EVENTO andar 9 (4d): MORREU (nível 8, perto de Caranguejo Couraçado, fazendo luta com Caranguejo Couraçado, ArmoredCrab TomeRecharge Log SatiatedSpellsTracker Accuracy chão:29)
-EVENTO andar 9 (4d): MORREU (nível 8, perto de Caranguejo Couraçado, fazendo luta com Caranguejo Couraçado, ArmoredCrab TomeRecharge Log SatiatedSpellsTracker Accuracy chão:29)
-EVENTO andar 9 (4d): MORREU (nível 8, perto de Caranguejo Couraçado, fazendo luta com Caranguejo Couraçado, ArmoredCrab TomeRecharge Log SatiatedSpellsTracker Accuracy chão:29)
-EVENTO andar 9 (4d): MORREU (nível 8, perto de Caranguejo Couraçado, fazendo luta com Caranguejo Couraçado, ArmoredCrab CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:29)
-EVENTO andar 9 (4d): JOGO PAROU (pronto=true ação=com.qsr.customspd.actors.hero.HeroAction$Attack@5cde6747 paralisado=0 movendo=false efeitos=Regeneration Hunger TomeRecharge State Log Charger SatiatedSpellsTracker Accuracy Charger  janelas=)
-EVENTO andar 9 (4d): TRAVOU (o jogo parou): desce pela escada
-JOGADOR andar=9 nome=4d nivel=8 vida=55 turnos=722 mortos=9 dado=331 tomado=149 mortes=4 itens=2 ouro=137 seg=21
-EVENTO andar 10 (4e): MORREU (nível 8, perto de Aranha tecelã, fazendo luta com Aranha tecelã, WebSpider TomeRecharge Log SatiatedSpellsTracker Accuracy Burning chão:7)
-EVENTO andar 10 (4e): MORREU (nível 8, perto de Aranha tecelã, fazendo esperar, WebSpider TomeRecharge Log SatiatedSpellsTracker Accuracy chão:7)
-EVENTO andar 10 (4e): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 10 (4e): comeu ration of food
-EVENTO andar 10 (4e): MORREU (nível 9, perto de ninguém, fazendo esperar, gás:ParalyticGas gás:CorrosiveGas TomeRecharge Log SatiatedSpellsTracker Accuracy Roots Corrosion ParalysisResist chão:20)
-EVENTO andar 10 (4e): MORREU (nível 9, perto de Aranha tecelã, fazendo luta com Aranha tecelã, WebSpider TomeRecharge Log SatiatedSpellsTracker Accuracy Roots chão:1)
-EVENTO andar 10 (4e): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 10 (4e): comeu ration of food
-EVENTO andar 10 (4e): MORREU (nível 9, perto de swarm of flies, fazendo esperar, Swarm CustomMob Swarm Swarm TomeRecharge Log SatiatedSpellsTracker Accuracy chão:6)
-EVENTO andar 10 (4e): MORREU (nível 9, perto de Firefly, fazendo luta com Firefly, CustomMob Swarm Swarm TomeRecharge Log SatiatedSpellsTracker Accuracy chão:6)
-EVENTO andar 10 (4e): MORREU (nível 9, perto de Firefly, fazendo esperar, CustomMob CustomMob Swarm Swarm TomeRecharge Log SatiatedSpellsTracker Accuracy chão:6)
-EVENTO andar 10 (4e): MORREU (nível 9, perto de Firefly, fazendo luta com Firefly, CustomMob CustomMob Swarm Swarm TomeRecharge Log SatiatedSpellsTracker Accuracy chão:6)
-EVENTO andar 10 (4e): MORREU (nível 9, perto de Firefly, fazendo esperar, CustomMob CustomMob Swarm Swarm TomeRecharge Log SatiatedSpellsTracker Accuracy chão:6)
-EVENTO andar 10 (4e): MORREU (nível 9, perto de Cockroach, fazendo luta com Cockroach, CustomMob Swarm Swarm gás:Fire TomeRecharge Log SatiatedSpellsTracker Accuracy Burning chão:6)
-EVENTO andar 10 (4e): MORREU (nível 9, perto de swarm of flies, fazendo esperar, Swarm Swarm Swarm TomeRecharge Log SatiatedSpellsTracker Accuracy Recharging chão:29)
-EVENTO andar 10 (4e): MORREU (nível 9, perto de swarm of flies, fazendo esperar, Swarm Swarm TomeRecharge Log SatiatedSpellsTracker Accuracy Armor chão:29)
-EVENTO andar 10 (4e): MORREU (nível 9, perto de ninguém, fazendo explorar, TomeRecharge Log SatiatedSpellsTracker Accuracy chão:6)
-EVENTO andar 10 (4e): MORREU (nível 9, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm Swarm Swarm TomeRecharge Log SatiatedSpellsTracker Accuracy Recharging chão:6)
-EVENTO andar 10 (4e): JOGO PAROU (pronto=false ação=null paralisado=0 movendo=false efeitos=Regeneration Hunger TomeRecharge State Log Charger SatiatedSpellsTracker Accuracy Charger Charm  janelas=)
-EVENTO andar 10 (4e): TRAVOU (o jogo parou): desce pela escada
-JOGADOR andar=10 nome=4e nivel=9 vida=60 turnos=658 mortos=29 dado=672 tomado=263 mortes=14 itens=0 ouro=137 seg=21
-EVENTO andar 11 (4f): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 11 (4f): comeu ration of food
-EVENTO andar 11 (4f): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 11 (4f): comeu ration of food
-EVENTO andar 11 (4f): JOGO PAROU (pronto=true ação=null paralisado=0 movendo=false efeitos=Regeneration Hunger TomeRecharge State Log Charger SatiatedSpellsTracker Accuracy Charger  janelas=)
-EVENTO andar 11 (4f): TRAVOU (o jogo parou): desce pela escada
-JOGADOR andar=11 nome=4f nivel=9 vida=60 turnos=574 mortos=1 dado=12 tomado=4 mortes=0 itens=2 ouro=137 seg=20
-EVENTO andar 12 (4g): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 12 (4g): comeu ration of food
-EVENTO andar 12 (4g): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 12 (4g): comeu ration of food
-EVENTO andar 12 (4g): TRAVOU (não achou a escada para 4h): desce pela escada
-JOGADOR andar=12 nome=4g nivel=9 vida=60 turnos=443 mortos=17 dado=316 tomado=101 mortes=0 itens=2 ouro=137 seg=12
-EVENTO andar 13 (4h): comeu ration of food
-EVENTO andar 13 (4h): MORREU (nível 9, perto de ninguém, fazendo luta com Fiddler Crab, TomeRecharge Log SatiatedSpellsTracker Accuracy chão:2)
-EVENTO andar 13 (4h): MORREU (nível 9, perto de Fiddler Crab, fazendo esperar, CustomMob Crab CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:2)
-EVENTO andar 13 (4h): MORREU (nível 9, perto de Fiddler Crab, fazendo luta com Fiddler Crab, CustomMob Crab CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:2)
-EVENTO andar 13 (4h): MORREU (nível 9, perto de Fiddler Crab, fazendo esperar, CustomMob Crab CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:2)
-EVENTO andar 13 (4h): MORREU (nível 9, perto de Fiddler Crab, fazendo luta com Fiddler Crab, CustomMob Crab Crab CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:2)
-EVENTO andar 13 (4h): MORREU (nível 9, perto de Fiddler Crab, fazendo luta com Fiddler Crab, CustomMob Crab CustomMob Crab CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:2)
-EVENTO andar 13 (4h): MORREU (nível 9, perto de Fiddler Crab, fazendo luta com Fiddler Crab, CustomMob Crab CustomMob Crab CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:2)
-EVENTO andar 13 (4h): MORREU (nível 9, perto de sewer crab, fazendo luta com sewer crab, Crab CustomMob Crab CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:2)
-EVENTO andar 13 (4h): MORREU (nível 9, perto de sewer crab, fazendo esperar, Crab CustomMob Crab CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:2)
-EVENTO andar 13 (4h): MORREU (nível 9, perto de sewer crab, fazendo esperar, Crab CustomMob Crab CustomMob gás:ToxicGas TomeRecharge Log SatiatedSpellsTracker Accuracy Bless Health chão:2)
-EVENTO andar 13 (4h): MORREU (nível 9, perto de Fiddler Crab, fazendo luta com Fiddler Crab, CustomMob Crab CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy Bless Health chão:2)
-EVENTO andar 13 (4h): MORREU (nível 10, perto de Fiddler Crab, fazendo fugir do gás/fogo, CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:2)
-EVENTO andar 13 (4h): MORREU (nível 10, perto de Fiddler Crab, fazendo esperar, CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:2)
-EVENTO andar 13 (4h): MORREU (nível 10, perto de Fiddler Crab, fazendo esperar, CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:2)
-EVENTO andar 13 (4h): MORREU (nível 10, perto de Fiddler Crab, fazendo luta com Fiddler Crab, CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:2)
-EVENTO andar 13 (4h): MORREU (nível 10, perto de Fiddler Crab, fazendo fugir do gás/fogo, CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:2)
-EVENTO andar 13 (4h): MORREU (nível 10, perto de slime, fazendo esperar, Slime CustomMob gás:ToxicGas TomeRecharge Log SatiatedSpellsTracker Accuracy chão:2)
-EVENTO andar 13 (4h): MORREU (nível 10, perto de slime, fazendo luta com slime, Slime CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:2)
-EVENTO andar 13 (4h): MORREU (nível 10, perto de sewer crab, fazendo esperar, Gnoll Crab TomeRecharge Log SatiatedSpellsTracker Accuracy chão:2)
-EVENTO andar 13 (4h): MORREU (nível 10, perto de sewer crab, fazendo esperar, Crab CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:2)
-EVENTO andar 13 (4h): JOGO PAROU (pronto=false ação=null paralisado=0 movendo=false efeitos=Regeneration Hunger TomeRecharge State Log Charger SatiatedSpellsTracker Accuracy Charger  janelas=)
-EVENTO andar 13 (4h): TRAVOU (o jogo parou): desce pela escada
-JOGADOR andar=13 nome=4h nivel=10 vida=65 turnos=480 mortos=11 dado=232 tomado=448 mortes=20 itens=1 ouro=268 seg=21
-EVENTO andar 14 (4i): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 14 (4i): comeu ration of food
-EVENTO andar 14 (4i): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 14 (4i): comeu ration of food
-EVENTO andar 14 (4i): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 14 (4i): comeu ration of food
-EVENTO andar 14 (4i): JOGO PAROU (pronto=true ação=null paralisado=0 movendo=false efeitos=Regeneration Hunger TomeRecharge State Log Charger SatiatedSpellsTracker Accuracy Charger Health  janelas=)
-EVENTO andar 14 (4i): TRAVOU (o jogo parou): desce pela escada
-JOGADOR andar=14 nome=4i nivel=11 vida=70 turnos=806 mortos=6 dado=130 tomado=49 mortes=0 itens=0 ouro=268 seg=20
-EVENTO andar 15 (4j): comprou Fragmentos por 175
-EVENTO andar 15 (4j): MORREU (nível 11, perto de gnoll scout, fazendo esperar, CustomMob Gnoll Crab CustomMob Rat TomeRecharge Log SatiatedSpellsTracker Accuracy chão:9)
-EVENTO andar 15 (4j): MORREU (nível 11, perto de sewer crab, fazendo esperar, CustomMob Crab CustomMob Rat TomeRecharge Log SatiatedSpellsTracker Accuracy Charm chão:9)
-EVENTO andar 15 (4j): MORREU (nível 11, perto de Fiddler Crab, fazendo luta com Fiddler Crab, CustomMob CustomMob Rat TomeRecharge Log SatiatedSpellsTracker Accuracy chão:9)
-EVENTO andar 15 (4j): MORREU (nível 11, perto de Fiddler Crab, fazendo luta com Fiddler Crab, CustomMob CustomMob Rat TomeRecharge Log SatiatedSpellsTracker Accuracy chão:9)
-EVENTO andar 15 (4j): MORREU (nível 11, perto de Fiddler Crab, fazendo luta com Fiddler Crab, CustomMob CustomMob Rat TomeRecharge Log SatiatedSpellsTracker Accuracy chão:9)
-EVENTO andar 15 (4j): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 15 (4j): comeu ration of food
-EVENTO andar 15 (4j): MORREU (nível 11, perto de Fiddler Crab, fazendo esperar, CustomMob CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:6)
-EVENTO andar 15 (4j): MORREU (nível 11, perto de Fiddler Crab, fazendo luta com Fiddler Crab, CustomMob Crab CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy Charm chão:6)
-EVENTO andar 15 (4j): MORREU (nível 11, perto de Fiddler Crab, fazendo luta com Fiddler Crab, CustomMob Crab CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:6)
-EVENTO andar 15 (4j): MORREU (nível 11, perto de Fiddler Crab, fazendo luta com Fiddler Crab, CustomMob Crab CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:6)
-EVENTO andar 15 (4j): MORREU (nível 11, perto de Fiddler Crab, fazendo luta com Fiddler Crab, CustomMob Crab Crab CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:6)
-EVENTO andar 15 (4j): MORREU (nível 11, perto de Fiddler Crab, fazendo esperar, CustomMob Crab Crab CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:6)
-EVENTO andar 15 (4j): MORREU (nível 11, perto de sewer crab, fazendo esperar, Crab Crab CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:6)
-EVENTO andar 15 (4j): MORREU (nível 11, perto de sewer crab, fazendo luta com sewer crab, Crab Crab CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:6)
-EVENTO andar 15 (4j): MORREU (nível 11, perto de sewer crab, fazendo luta com sewer crab, Crab CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:6)
-EVENTO andar 15 (4j): MORREU (nível 11, perto de Fiddler Crab, fazendo luta com Fiddler Crab, CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:6)
-EVENTO andar 15 (4j): MORREU (nível 11, perto de sewer crab, fazendo luta com sewer crab, Crab CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:6)
-EVENTO andar 15 (4j): MORREU (nível 11, perto de sewer crab, fazendo luta com sewer crab, Crab CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:6)
-EVENTO andar 15 (4j): MORREU (nível 11, perto de gnoll scout, fazendo esperar, Gnoll CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:6)
-EVENTO andar 15 (4j): MORREU (nível 11, perto de Fiddler Crab, fazendo luta com Fiddler Crab, CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:6)
-EVENTO andar 15 (4j): MORREU (nível 11, perto de Fiddler Crab, fazendo esperar, CustomMob Crab TomeRecharge Log SatiatedSpellsTracker Accuracy chão:6)
-EVENTO andar 15 (4j): MORREU (nível 11, perto de Fiddler Crab, fazendo luta com Fiddler Crab, CustomMob Crab TomeRecharge Log SatiatedSpellsTracker Accuracy chão:6)
-EVENTO andar 15 (4j): MORREU (nível 11, perto de Fiddler Crab, fazendo esperar, CustomMob Crab TomeRecharge Log SatiatedSpellsTracker Accuracy chão:6)
-EVENTO andar 15 (4j): MORREU (nível 11, perto de sewer crab, fazendo luta com sewer crab, Crab TomeRecharge Log SatiatedSpellsTracker Accuracy chão:6)
-EVENTO andar 15 (4j): MORREU (nível 11, perto de sewer crab, fazendo luta com sewer crab, Crab TomeRecharge Log SatiatedSpellsTracker Accuracy chão:6)
-EVENTO andar 15 (4j): JOGO PAROU (pronto=true ação=null paralisado=0 movendo=false efeitos=Regeneration Hunger TomeRecharge State Log Charger SatiatedSpellsTracker Accuracy Charger Charm  janelas=)
-EVENTO andar 15 (4j): TRAVOU (o jogo parou): desce pela escada
-JOGADOR andar=15 nome=4j nivel=11 vida=70 turnos=421 mortos=14 dado=298 tomado=485 mortes=24 itens=0 ouro=93 seg=22
-EVENTO andar 16 (4k): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 16 (4k): comeu ration of food
-EVENTO andar 16 (4k): subclasse PRIEST
-EVENTO andar 16 (4k): MORREU (nível 12, perto de sewer crab, fazendo luta com sewer crab, Crab TomeRecharge Log SatiatedSpellsTracker Accuracy chão:29)
-EVENTO andar 16 (4k): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 16 (4k): comeu ration of food
-EVENTO andar 16 (4k): comeu ration of food
-EVENTO andar 16 (4k): JOGO PAROU (pronto=false ação=null paralisado=0 movendo=false efeitos=Regeneration Hunger TomeRecharge State Log Charger SatiatedSpellsTracker Accuracy Charger  janelas=)
-EVENTO andar 16 (4k): TRAVOU (o jogo parou): desce pela escada
-JOGADOR andar=16 nome=4k nivel=12 vida=75 turnos=784 mortos=5 dado=121 tomado=53 mortes=1 itens=1 ouro=220 seg=20
-EVENTO andar 17 (4l): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 17 (4l): comeu ration of food
-EVENTO andar 17 (4l): MORREU (nível 12, perto de Fiddler Crab, fazendo esperar, CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:29)
-EVENTO andar 17 (4l): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 17 (4l): comeu ration of food
-EVENTO andar 17 (4l): TRAVOU (não achou a escada para 4m): desce pela escada
-JOGADOR andar=17 nome=4l nivel=12 vida=75 turnos=639 mortos=4 dado=106 tomado=83 mortes=1 itens=0 ouro=220 seg=16
-EVENTO andar 18 (4m): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 18 (4m): comeu ration of food
-EVENTO andar 18 (4m): MORREU (nível 12, perto de Firefly, fazendo luta com Firefly, ToxicFrog CustomMob CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy Health chão:1)
-EVENTO andar 18 (4m): MORREU (nível 12, perto de gnoll scout, fazendo luta com gnoll scout, Gnoll TomeRecharge Log SatiatedSpellsTracker Accuracy chão:2)
-EVENTO andar 18 (4m): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 18 (4m): comeu ration of food
-EVENTO andar 18 (4m): MORREU (nível 12, perto de ninguém, fazendo esperar, gás:Fire TomeRecharge Log SatiatedSpellsTracker Accuracy Burning chão:1)
-EVENTO andar 18 (4m): MORREU (nível 12, perto de Firefly, fazendo luta com Firefly, CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:2)
-EVENTO andar 18 (4m): MORREU (nível 12, perto de Firefly, fazendo esperar, CustomMob CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:2)
-EVENTO andar 18 (4m): MORREU (nível 12, perto de Firefly, fazendo fugir do gás/fogo, CustomMob CustomMob gás:Fire TomeRecharge Log SatiatedSpellsTracker Accuracy Burning chão:2)
-EVENTO andar 18 (4m): MORREU (nível 12, perto de Firefly, fazendo luta com Firefly, CustomMob CustomMob Gnoll TomeRecharge Log SatiatedSpellsTracker Accuracy Burning chão:9)
-EVENTO andar 18 (4m): MORREU (nível 12, perto de Firefly, fazendo luta com Firefly, CustomMob CustomMob Gnoll TomeRecharge Log SatiatedSpellsTracker Accuracy chão:9)
-EVENTO andar 18 (4m): MORREU (nível 12, perto de gnoll scout, fazendo esperar, Gnoll TomeRecharge Log SatiatedSpellsTracker Accuracy chão:9)
-EVENTO andar 18 (4m): JOGO PAROU (pronto=true ação=null paralisado=0 movendo=false efeitos=Regeneration Hunger TomeRecharge State Log Charger SatiatedSpellsTracker Accuracy Charger  janelas=)
-EVENTO andar 18 (4m): TRAVOU (o jogo parou): desce pela escada
-JOGADOR andar=18 nome=4m nivel=12 vida=75 turnos=627 mortos=17 dado=367 tomado=279 mortes=9 itens=1 ouro=220 seg=19
-EVENTO andar 19 (4n): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 19 (4n): comeu ration of food
-EVENTO andar 19 (4n): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 19 (4n): comeu ration of food
-EVENTO andar 19 (4n): MORREU (nível 12, perto de Besta Tóxica, fazendo luta com Besta Tóxica, ToxicFrog TomeRecharge Log SatiatedSpellsTracker Accuracy chão:1)
-EVENTO andar 19 (4n): MORREU (nível 12, perto de mimic, fazendo luta com mimic, Mimic TomeRecharge Log SatiatedSpellsTracker Accuracy chão:2)
-EVENTO andar 19 (4n): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 19 (4n): comeu ration of food
-EVENTO andar 19 (4n): MORREU (nível 12, perto de gnoll scout, fazendo esperar, Gnoll ToxicFrog TomeRecharge Log SatiatedSpellsTracker Accuracy chão:29)
-EVENTO andar 19 (4n): JOGO PAROU (pronto=true ação=com.qsr.customspd.actors.hero.HeroAction$Attack@42e3ede4 paralisado=0 movendo=false efeitos=Regeneration Hunger TomeRecharge State Log Charger SatiatedSpellsTracker Accuracy Charger QuestState Charm  janelas=)
-EVENTO andar 19 (4n): TRAVOU (o jogo parou): desce pela escada
-JOGADOR andar=19 nome=4n nivel=12 vida=75 turnos=777 mortos=20 dado=345 tomado=130 mortes=3 itens=0 ouro=220 seg=20
-EVENTO andar 20 (4o): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 20 (4o): comeu ration of food
-EVENTO andar 20 (4o): MORREU (nível 12, perto de Firefly, fazendo esperar, CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:20)
-EVENTO andar 20 (4o): MORREU (nível 12, perto de Firefly, fazendo luta com Firefly, CustomMob Snake TomeRecharge Log SatiatedSpellsTracker Accuracy chão:20)
-EVENTO andar 20 (4o): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 20 (4o): comeu ration of food
-EVENTO andar 20 (4o): MORREU (nível 12, perto de Besta Tóxica, fazendo esperar, ToxicFrog TomeRecharge Log SatiatedSpellsTracker Accuracy chão:29)
-EVENTO andar 20 (4o): MORREU (nível 13, perto de gnoll scout, fazendo luta com gnoll scout, Gnoll Mimic TomeRecharge Log SatiatedSpellsTracker Accuracy chão:1)
-EVENTO andar 20 (4o): MORREU (nível 13, perto de mimic, fazendo luta com mimic, Mimic TomeRecharge Log SatiatedSpellsTracker Accuracy chão:1)
-EVENTO andar 20 (4o): JOGO PAROU (pronto=false ação=com.qsr.customspd.actors.hero.HeroAction$PickUp@ea9b7c6 paralisado=0 movendo=false efeitos=Regeneration Hunger TomeRecharge State Log Charger SatiatedSpellsTracker Accuracy Charger QuestState  janelas=)
-EVENTO andar 20 (4o): TRAVOU (o jogo parou): desce pela escada
-JOGADOR andar=20 nome=4o nivel=13 vida=80 turnos=678 mortos=18 dado=325 tomado=174 mortes=5 itens=1 ouro=220 seg=18
-EVENTO andar 21 (4p): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 21 (4p): comeu ration of food
-EVENTO andar 21 (4p): MORREU (nível 13, perto de Firefly, fazendo esperar, CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:29)
-EVENTO andar 21 (4p): MORREU (nível 13, perto de giant piranha, fazendo luta com giant piranha, Piranha TomeRecharge Log SatiatedSpellsTracker Accuracy chão:14)
-EVENTO andar 21 (4p): MORREU (nível 13, perto de giant piranha, fazendo luta com giant piranha, Piranha TomeRecharge Log SatiatedSpellsTracker Accuracy chão:14)
-EVENTO andar 21 (4p): MORREU (nível 13, perto de giant piranha, fazendo esperar, Piranha TomeRecharge Log SatiatedSpellsTracker Accuracy chão:14)
-EVENTO andar 21 (4p): destravou o turno (0 bonecos parados, 20ª vez)
-EVENTO andar 21 (4p): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 21 (4p): comeu ration of food
-EVENTO andar 21 (4p): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 21 (4p): comeu ration of food
-EVENTO andar 21 (4p): JOGO PAROU (pronto=true ação=null paralisado=0 movendo=false efeitos=Regeneration Hunger TomeRecharge State Log Charger SatiatedSpellsTracker Accuracy Charger QuestState Vertigo  janelas=)
-EVENTO andar 21 (4p): TRAVOU (o jogo parou): desce pela escada
-JOGADOR andar=21 nome=4p nivel=13 vida=80 turnos=749 mortos=5 dado=270 tomado=144 mortes=4 itens=0 ouro=220 seg=17
-EVENTO andar 22 (4q): MORREU (nível 13, perto de Firefly, fazendo luta com Firefly, CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy Burning chão:1)
-EVENTO andar 22 (4q): MORREU (nível 13, perto de Firefly, fazendo luta com Firefly, CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy Burning chão:1)
-EVENTO andar 22 (4q): MORREU (nível 13, perto de Firefly, fazendo luta com Firefly, CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:1)
-EVENTO andar 22 (4q): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 22 (4q): comeu ration of food
-EVENTO andar 22 (4q): TRAVOU (não achou a escada para 4r): desce pela escada
-JOGADOR andar=22 nome=4q nivel=13 vida=80 turnos=520 mortos=4 dado=132 tomado=84 mortes=3 itens=0 ouro=220 seg=12
-EVENTO andar 23 (4r): MORREU (nível 13, perto de Caranguejo Couraçado, fazendo luta com Caranguejo Couraçado, ArmoredCrab CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:1)
-EVENTO andar 23 (4r): MORREU (nível 13, perto de Caranguejo Couraçado, fazendo luta com Caranguejo Couraçado, ArmoredCrab CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:1)
-EVENTO andar 23 (4r): MORREU (nível 13, perto de Caranguejo Couraçado, fazendo esperar, ArmoredCrab CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:1)
-EVENTO andar 23 (4r): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 23 (4r): MORREU (nível 13, perto de Caranguejo Couraçado, fazendo esperar, ArmoredCrab CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy FOME chão:1)
-EVENTO andar 23 (4r): comeu ration of food
-EVENTO andar 23 (4r): MORREU (nível 13, perto de Caranguejo Couraçado, fazendo luta com Caranguejo Couraçado, ArmoredCrab CustomMob ArmoredCrab TomeRecharge Log SatiatedSpellsTracker Accuracy chão:1)
-EVENTO andar 23 (4r): MORREU (nível 13, perto de Caranguejo Couraçado, fazendo luta com Caranguejo Couraçado, ArmoredCrab CustomMob ArmoredCrab TomeRecharge Log SatiatedSpellsTracker Accuracy Charm chão:1)
-EVENTO andar 23 (4r): MORREU (nível 13, perto de Undead Gnoll, fazendo luta com Caranguejo Couraçado, CustomMob ArmoredCrab TomeRecharge Log SatiatedSpellsTracker Accuracy chão:1)
-EVENTO andar 23 (4r): MORREU (nível 13, perto de Undead Gnoll, fazendo luta com Undead Gnoll, CustomMob ArmoredCrab gás:Fire TomeRecharge Log SatiatedSpellsTracker Accuracy chão:1)
-EVENTO andar 23 (4r): MORREU (nível 13, perto de Undead Gnoll, fazendo luta com Undead Gnoll, CustomMob ArmoredCrab TomeRecharge Log SatiatedSpellsTracker Accuracy Burning chão:1)
-EVENTO andar 23 (4r): MORREU (nível 13, perto de Caranguejo Couraçado, fazendo luta com Caranguejo Couraçado, ArmoredCrab TomeRecharge Log SatiatedSpellsTracker Accuracy chão:1)
-EVENTO andar 23 (4r): MORREU (nível 13, perto de Caranguejo Couraçado, fazendo luta com Caranguejo Couraçado, ArmoredCrab TomeRecharge Log SatiatedSpellsTracker Accuracy chão:1)
-EVENTO andar 23 (4r): MORREU (nível 13, perto de Caranguejo Couraçado, fazendo luta com Caranguejo Couraçado, ArmoredCrab TomeRecharge Log SatiatedSpellsTracker Accuracy chão:1)
-EVENTO andar 23 (4r): MORREU (nível 13, perto de swarm of flies, fazendo esperar, Swarm Rat Swarm TomeRecharge Log SatiatedSpellsTracker Accuracy chão:2)
-EVENTO andar 23 (4r): MORREU (nível 13, perto de marsupial rat, fazendo fugir do gás/fogo, Swarm Rat Swarm Swarm Swarm TomeRecharge Log SatiatedSpellsTracker Accuracy Burning chão:9)
-EVENTO andar 23 (4r): MORREU (nível 13, perto de Caranguejo Couraçado, fazendo luta com Caranguejo Couraçado, ArmoredCrab TomeRecharge Log SatiatedSpellsTracker Accuracy chão:9)
-EVENTO andar 23 (4r): MORREU (nível 13, perto de Novice Scout, fazendo fugir do gás/fogo, TomeRecharge Log SatiatedSpellsTracker Accuracy Corrosion chão:29)
-EVENTO andar 23 (4r): MORREU (nível 13, perto de Besta Tóxica, fazendo luta com Besta Tóxica, ToxicFrog TomeRecharge Log SatiatedSpellsTracker Accuracy chão:1)
-EVENTO andar 23 (4r): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 23 (4r): comeu ration of food
-EVENTO andar 23 (4r): MORREU (nível 13, perto de swarm of flies, fazendo esperar, Swarm Swarm Swarm Swarm TomeRecharge Log SatiatedSpellsTracker Accuracy chão:29)
-EVENTO andar 23 (4r): MORREU (nível 13, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm Swarm TomeRecharge Log SatiatedSpellsTracker Accuracy chão:29)
-EVENTO andar 23 (4r): MORREU (nível 13, perto de Undead Gnoll, fazendo esperar, CustomMob Swarm gás:Fire TomeRecharge Log SatiatedSpellsTracker Accuracy Burning chão:2)
-EVENTO andar 23 (4r): MORREU (nível 13, perto de ninguém, fazendo fugir do gás/fogo, gás:CorrosiveGas TomeRecharge Log SatiatedSpellsTracker Accuracy Corrosion chão:9)
-EVENTO andar 23 (4r): JOGO PAROU (pronto=true ação=null paralisado=0 movendo=false efeitos=Regeneration Hunger TomeRecharge State Log Charger SatiatedSpellsTracker Accuracy Charger QuestState  janelas=)
-EVENTO andar 23 (4r): TRAVOU (o jogo parou): desce pela escada
-JOGADOR andar=23 nome=4r nivel=13 vida=80 turnos=517 mortos=30 dado=662 tomado=507 mortes=21 itens=0 ouro=350 seg=21
-EVENTO andar 24 (4s): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 24 (4s): comeu ration of food
-EVENTO andar 24 (4s): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 24 (4s): comeu ration of food
-EVENTO andar 24 (4s): MORREU (nível 13, perto de Novice Scout, fazendo luta com Novice Scout, CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:29)
-EVENTO andar 24 (4s): MORREU (nível 13, perto de Undead Gnoll, fazendo esperar, CustomMob CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:29)
-EVENTO andar 24 (4s): MORREU (nível 13, perto de Caranguejo Couraçado, fazendo luta com Caranguejo Couraçado, ArmoredCrab CustomMob CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy Charm chão:29)
-EVENTO andar 24 (4s): MORREU (nível 13, perto de Caranguejo Couraçado, fazendo luta com Caranguejo Couraçado, ArmoredCrab CustomMob CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:29)
-EVENTO andar 24 (4s): MORREU (nível 13, perto de Caranguejo Couraçado, fazendo luta com Caranguejo Couraçado, ArmoredCrab CustomMob CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy Health chão:29)
-EVENTO andar 24 (4s): MORREU (nível 13, perto de Caranguejo Couraçado, fazendo luta com Caranguejo Couraçado, ArmoredCrab CustomMob CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy Health chão:29)
-EVENTO andar 24 (4s): MORREU (nível 13, perto de Caranguejo Couraçado, fazendo luta com Caranguejo Couraçado, ArmoredCrab CustomMob CustomMob CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy Health Charm chão:29)
-EVENTO andar 24 (4s): MORREU (nível 13, perto de Caranguejo Couraçado, fazendo esperar, ArmoredCrab CustomMob CustomMob CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy Health chão:29)
-EVENTO andar 24 (4s): MORREU (nível 13, perto de Caranguejo Couraçado, fazendo luta com Caranguejo Couraçado, ArmoredCrab CustomMob CustomMob CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy Health chão:29)
-EVENTO andar 24 (4s): MORREU (nível 13, perto de Caranguejo Couraçado, fazendo luta com Caranguejo Couraçado, ArmoredCrab CustomMob CustomMob CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy Health chão:29)
-EVENTO andar 24 (4s): JOGO PAROU (pronto=false ação=null paralisado=0 movendo=false efeitos=Regeneration Hunger TomeRecharge State Log Charger SatiatedSpellsTracker Accuracy Charger QuestState Health AnkhInvulnerability  janelas=)
-EVENTO andar 24 (4s): TRAVOU (o jogo parou): desce pela escada
-JOGADOR andar=24 nome=4s nivel=13 vida=80 turnos=700 mortos=9 dado=251 tomado=305 mortes=10 itens=0 ouro=350 seg=20
-EVENTO andar 25 (4t): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 25 (4t): comeu ration of food
-EVENTO andar 25 (4t): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 25 (4t): comeu ration of food
-EVENTO andar 25 (4t): MORREU (nível 13, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm Gnoll TomeRecharge Log SatiatedSpellsTracker Accuracy chão:6)
-EVENTO andar 25 (4t): MORREU (nível 13, perto de gnoll scout, fazendo esperar, Gnoll Swarm TomeRecharge Log SatiatedSpellsTracker Accuracy chão:6)
-EVENTO andar 25 (4t): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 25 (4t): comeu ration of food
-EVENTO andar 25 (4t): MORREU (nível 13, perto de Undead Gnoll, fazendo luta com Undead Gnoll, TomeRecharge Log SatiatedSpellsTracker Accuracy Burning chão:1)
-EVENTO andar 25 (4t): MORREU (nível 13, perto de Undead Gnoll, fazendo luta com Undead Gnoll, CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:1)
-EVENTO andar 25 (4t): MORREU (nível 13, perto de swarm of flies, fazendo esperar, Swarm Swarm Swarm Swarm Swarm TomeRecharge Log SatiatedSpellsTracker Accuracy chão:29)
-EVENTO andar 25 (4t): MORREU (nível 13, perto de gnoll scout, fazendo luta com gnoll scout, Gnoll Swarm Swarm Swarm Swarm TomeRecharge Log SatiatedSpellsTracker Accuracy chão:29)
-EVENTO andar 25 (4t): JOGO PAROU (pronto=false ação=null paralisado=0 movendo=false efeitos=Regeneration Hunger TomeRecharge State Log Charger SatiatedSpellsTracker Accuracy Charger QuestState AnkhInvulnerability  janelas=)
-EVENTO andar 25 (4t): TRAVOU (o jogo parou): desce pela escada
-JOGADOR andar=25 nome=4t nivel=13 vida=80 turnos=762 mortos=15 dado=460 tomado=194 mortes=6 itens=3 ouro=350 seg=22
-EVENTO andar 26 (4z0): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 26 (4z0): comeu ration of food
-EVENTO andar 26 (4z0): MORREU (nível 13, perto de Novice Wanderer, fazendo luta com Novice Wanderer, CustomMob ToxicFrog TomeRecharge Log SatiatedSpellsTracker Accuracy chão:2)
-EVENTO andar 26 (4z0): MORREU (nível 13, perto de Besta Tóxica, fazendo luta com Novice Wanderer, ToxicFrog TomeRecharge Log SatiatedSpellsTracker Accuracy chão:2)
-EVENTO andar 26 (4z0): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 26 (4z0): comeu ration of food
-EVENTO andar 26 (4z0): MORREU (nível 13, perto de Undead Gnoll, fazendo luta com Undead Gnoll, CustomMob gás:Fire TomeRecharge Log SatiatedSpellsTracker Accuracy Recharging chão:9)
-EVENTO andar 26 (4z0): MORREU (nível 13, perto de Novice Scout, fazendo fugir do gás/fogo, gás:ToxicGas TomeRecharge Log SatiatedSpellsTracker Accuracy Corrosion chão:9)
-EVENTO andar 26 (4z0): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 26 (4z0): comeu ration of food
-EVENTO andar 26 (4z0): JOGO PAROU (pronto=true ação=null paralisado=0 movendo=false efeitos=Regeneration Hunger TomeRecharge State Log Charger SatiatedSpellsTracker Accuracy Charger QuestState  janelas=)
-EVENTO andar 26 (4z0): TRAVOU (o jogo parou): desce pela escada
-JOGADOR andar=26 nome=4z0 nivel=13 vida=80 turnos=867 mortos=5 dado=148 tomado=140 mortes=4 itens=0 ouro=484 seg=17
-EVENTO andar 27 (5): MORREU (nível 13, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm Swarm Swarm TomeRecharge Log SatiatedSpellsTracker Accuracy chão:29)
-EVENTO andar 27 (5): MORREU (nível 13, perto de swarm of flies, fazendo esperar, Swarm Swarm Swarm TomeRecharge Log SatiatedSpellsTracker Accuracy chão:29)
-EVENTO andar 27 (5): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 27 (5): comeu ration of food
-EVENTO andar 27 (5): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 27 (5): comeu ration of food
-EVENTO andar 27 (5): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 27 (5): comeu ration of food
-EVENTO andar 27 (5): JOGO PAROU (pronto=true ação=com.qsr.customspd.actors.hero.HeroAction$Attack@d5ae57e paralisado=0 movendo=false efeitos=Regeneration Hunger TomeRecharge State Log Charger SatiatedSpellsTracker Accuracy Charger QuestState Charm  janelas=)
-EVENTO andar 27 (5): TRAVOU (o jogo parou): desce pela escada
-JOGADOR andar=27 nome=5 nivel=14 vida=85 turnos=836 mortos=9 dado=213 tomado=154 mortes=2 itens=0 ouro=484 seg=20
-EVENTO andar 28 (6): foi ao povoado Carn Dubh
-JOGADOR andar=28 nome=6 nivel=14 vida=85 turnos=1 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=484 seg=0
-EVENTO andar 0 (CarnDubh): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 0 (CarnDubh): comeu ration of food
-EVENTO andar 0 (CarnDubh): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 0 (CarnDubh): comeu ration of food
-EVENTO andar 0 (CarnDubh): JOGO PAROU (pronto=true ação=null paralisado=0 movendo=false efeitos=Regeneration Hunger TomeRecharge State Log Charger SatiatedSpellsTracker Accuracy Charger QuestState  janelas=)
-EVENTO andar 0 (CarnDubh): TRAVOU (o jogo parou): desce pela escada
-JOGADOR andar=0 nome=CarnDubh nivel=14 vida=85 turnos=618 mortos=0 dado=0 tomado=2 mortes=0 itens=0 ouro=484 seg=14
-EVENTO andar 29 (7): MORREU (nível 14, perto de prison guard, fazendo luta com prison guard, CustomMob Guard CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:1)
-EVENTO andar 29 (7): MORREU (nível 14, perto de prison guard, fazendo esperar, CustomMob Guard CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:1)
-EVENTO andar 29 (7): MORREU (nível 14, perto de prison guard, fazendo fugir do gás/fogo, CustomMob CustomMob Guard CustomMob gás:Fire TomeRecharge Log SatiatedSpellsTracker Accuracy Burning chão:1)
-EVENTO andar 29 (7): MORREU (nível 14, perto de prison guard, fazendo esperar, CustomMob CustomMob Guard CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy Burning chão:1)
-EVENTO andar 29 (7): MORREU (nível 14, perto de prison guard, fazendo luta com prison guard, CustomMob CustomMob Guard CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:1)
-EVENTO andar 29 (7): MORREU (nível 14, perto de prison guard, fazendo esperar, CustomMob CustomMob Guard CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:1)
-EVENTO andar 29 (7): MORREU (nível 14, perto de prison guard, fazendo luta com prison guard, Guard CustomMob CustomMob Guard CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:1)
-EVENTO andar 29 (7): MORREU (nível 14, perto de prison guard, fazendo luta com prison guard, CustomMob CustomMob Guard CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:1)
-EVENTO andar 29 (7): MORREU (nível 14, perto de prison guard, fazendo luta com prison guard, CustomMob CustomMob Guard CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:1)
-EVENTO andar 29 (7): MORREU (nível 14, perto de prison guard, fazendo luta com prison guard, CustomMob CustomMob Guard CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:1)
-EVENTO andar 29 (7): MORREU (nível 14, perto de prison guard, fazendo luta com prison guard, CustomMob CustomMob Guard CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:1)
-EVENTO andar 29 (7): MORREU (nível 14, perto de prison guard, fazendo luta com prison guard, CustomMob CustomMob Guard CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:1)
-EVENTO andar 29 (7): MORREU (nível 14, perto de DM-101, fazendo luta com DM-101, CustomMob CustomMob CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:1)
-EVENTO andar 29 (7): MORREU (nível 14, perto de DM-101, fazendo luta com DM-101, CustomMob CustomMob CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:1)
-EVENTO andar 29 (7): MORREU (nível 14, perto de DM-101, fazendo esperar, CustomMob CustomMob CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:1)
-EVENTO andar 29 (7): MORREU (nível 14, perto de Tengu's Shadow Copy, fazendo luta com Tengu's Shadow Copy, CustomMob CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:1)
-EVENTO andar 29 (7): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 29 (7): comeu ration of food
-EVENTO andar 29 (7): MORREU (nível 14, perto de Tengu's Shadow Copy, fazendo esperar, Guard CustomMob CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:1)
-EVENTO andar 29 (7): MORREU (nível 14, perto de Tengu's Shadow Copy, fazendo luta com Tengu's Shadow Copy, Guard CustomMob CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:1)
-EVENTO andar 29 (7): MORREU (nível 14, perto de Tengu's Shadow Copy, fazendo esperar, Guard CustomMob CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:1)
-EVENTO andar 29 (7): MORREU (nível 14, perto de prison guard, fazendo luta com prison guard, Guard CustomMob CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:1)
-EVENTO andar 29 (7): MORREU (nível 14, perto de prison guard, fazendo luta com prison guard, Guard CustomMob CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:1)
-EVENTO andar 29 (7): MORREU (nível 14, perto de prison guard, fazendo luta com prison guard, Guard CustomMob CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:1)
-EVENTO andar 29 (7): MORREU (nível 14, perto de prison guard, fazendo luta com prison guard, Guard CustomMob CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:1)
-EVENTO andar 29 (7): MORREU (nível 14, perto de prison guard, fazendo luta com prison guard, Guard CustomMob CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:1)
-EVENTO andar 29 (7): MORREU (nível 14, perto de prison guard, fazendo luta com prison guard, Guard CustomMob CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:1)
-EVENTO andar 29 (7): MORREU (nível 14, perto de Master, fazendo esperar, CustomMob CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:1)
-EVENTO andar 29 (7): MORREU (nível 14, perto de Master, fazendo luta com Master, CustomMob CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:1)
-EVENTO andar 29 (7): MORREU (nível 14, perto de Master, fazendo luta com Master, CustomMob CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy Chill chão:1)
-EVENTO andar 29 (7): MORREU (nível 14, perto de Master, fazendo esperar, CustomMob CustomMob DM100 TomeRecharge Log SatiatedSpellsTracker Accuracy Chill chão:1)
-EVENTO andar 29 (7): MORREU (nível 14, perto de Master, fazendo luta com Master, CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:1)
-EVENTO andar 29 (7): MORREU (nível 14, perto de Master, fazendo esperar, CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy Chill chão:1)
-EVENTO andar 29 (7): MORREU (nível 14, perto de Master, fazendo esperar, CustomMob DM100 TomeRecharge Log SatiatedSpellsTracker Accuracy Chill chão:1)
-EVENTO andar 29 (7): MORREU (nível 14, perto de DM-100, fazendo luta com Master, DM100 TomeRecharge Log SatiatedSpellsTracker Accuracy chão:1)
-EVENTO andar 29 (7): MORREU (nível 14, perto de giant piranha, fazendo luta com giant piranha, Piranha TomeRecharge Log SatiatedSpellsTracker Accuracy chão:14)
-EVENTO andar 29 (7): MORREU (nível 14, perto de giant piranha, fazendo luta com giant piranha, Piranha TomeRecharge Log SatiatedSpellsTracker Accuracy chão:14)
-EVENTO andar 29 (7): MORREU (nível 14, perto de Ghostly Guard, fazendo esperar, CustomMob Piranha DM100 TomeRecharge Log SatiatedSpellsTracker Accuracy chão:14)
-EVENTO andar 29 (7): MORREU (nível 14, perto de Ghostly Guard, fazendo luta com Ghostly Guard, CustomMob Piranha DM100 TomeRecharge Log SatiatedSpellsTracker Accuracy chão:14)
-EVENTO andar 29 (7): MORREU (nível 14, perto de Ghostly Guard, fazendo luta com Ghostly Guard, CustomMob Piranha DM100 TomeRecharge Log SatiatedSpellsTracker Accuracy chão:14)
-EVENTO andar 29 (7): MORREU (nível 14, perto de Ghostly Guard, fazendo esperar, CustomMob Piranha DM100 Guard TomeRecharge Log SatiatedSpellsTracker Accuracy chão:14)
-EVENTO andar 29 (7): MORREU (nível 14, perto de Ghostly Guard, fazendo luta com Ghostly Guard, CustomMob Piranha DM100 Guard TomeRecharge Log SatiatedSpellsTracker Accuracy chão:14)
-EVENTO andar 29 (7): MORREU (nível 14, perto de Master, fazendo luta com Master, CustomMob CustomMob Piranha DM100 Guard gás:Fire TomeRecharge Log SatiatedSpellsTracker Accuracy Chill chão:14)
-EVENTO andar 29 (7): MORREU (nível 14, perto de Master, fazendo luta com Master, CustomMob CustomMob Piranha DM100 Guard TomeRecharge Log SatiatedSpellsTracker Accuracy Burning chão:14)
-EVENTO andar 29 (7): MORREU (nível 14, perto de Master, fazendo luta com Master, CustomMob CustomMob Piranha DM100 Guard TomeRecharge Log SatiatedSpellsTracker Accuracy Burning chão:14)
-EVENTO andar 29 (7): MORREU (nível 14, perto de Master, fazendo luta com Master, CustomMob CustomMob Piranha DM100 Guard TomeRecharge Log SatiatedSpellsTracker Accuracy chão:14)
-EVENTO andar 29 (7): MORREU (nível 14, perto de Master, fazendo esperar, CustomMob CustomMob Piranha DM100 Guard TomeRecharge Log SatiatedSpellsTracker Accuracy chão:14)
-EVENTO andar 29 (7): JOGO PAROU (pronto=false ação=null paralisado=0 movendo=false efeitos=Regeneration Hunger TomeRecharge State Log Charger SatiatedSpellsTracker Accuracy Charger QuestState AnkhInvulnerability  janelas=)
-EVENTO andar 29 (7): TRAVOU (o jogo parou): desce pela escada
-JOGADOR andar=29 nome=7 nivel=14 vida=85 turnos=463 mortos=6 dado=406 tomado=1037 mortes=45 itens=0 ouro=484 seg=20
-EVENTO andar 30 (8): MORREU (nível 14, perto de Ghostly Guard, fazendo luta com Ghostly Guard, Wandmaker CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:7)
-EVENTO andar 30 (8): MORREU (nível 14, perto de Ghostly Guard, fazendo esperar, Wandmaker CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:7)
-EVENTO andar 30 (8): MORREU (nível 14, perto de Ghostly Guard, fazendo esperar, Wandmaker CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:7)
-EVENTO andar 30 (8): MORREU (nível 14, perto de Ghostly Guard, fazendo esperar, Wandmaker CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:7)
-EVENTO andar 30 (8): MORREU (nível 14, perto de Ghostly Guard, fazendo esperar, Wandmaker CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:7)
-EVENTO andar 30 (8): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 30 (8): comeu ration of food
-EVENTO andar 30 (8): MORREU (nível 14, perto de Ghostly Guard, fazendo esperar, Wandmaker CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:7)
-EVENTO andar 30 (8): MORREU (nível 14, perto de Ghostly Guard, fazendo esperar, Wandmaker CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:7)
-EVENTO andar 30 (8): MORREU (nível 14, perto de Ghostly Guard, fazendo esperar, Wandmaker CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:7)
-EVENTO andar 30 (8): MORREU (nível 14, perto de Ghostly Guard, fazendo esperar, Wandmaker CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:7)
-EVENTO andar 30 (8): MORREU (nível 14, perto de Ghostly Guard, fazendo luta com Ghostly Guard, Wandmaker CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:7)
-EVENTO andar 30 (8): MORREU (nível 14, perto de Ghostly Guard, fazendo luta com Ghostly Guard, Wandmaker CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:7)
-EVENTO andar 30 (8): MORREU (nível 14, perto de Ghostly Guard, fazendo luta com Ghostly Guard, Wandmaker CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:7)
-EVENTO andar 30 (8): MORREU (nível 14, perto de Ghostly Guard, fazendo luta com Ghostly Guard, Wandmaker CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:7)
-EVENTO andar 30 (8): MORREU (nível 14, perto de Ghostly Guard, fazendo luta com Ghostly Guard, Wandmaker CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:7)
-EVENTO andar 30 (8): MORREU (nível 14, perto de Ghostly Guard, fazendo luta com Ghostly Guard, Wandmaker CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:7)
-EVENTO andar 30 (8): MORREU (nível 14, perto de Ghostly Guard, fazendo esperar, Wandmaker CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:7)
-EVENTO andar 30 (8): MORREU (nível 14, perto de Ghostly Guard, fazendo luta com Ghostly Guard, Wandmaker CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy TimeBubble chão:7)
-EVENTO andar 30 (8): MORREU (nível 14, perto de Ghostly Guard, fazendo esperar, Wandmaker CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:7)
-EVENTO andar 30 (8): MORREU (nível 14, perto de Ghostly Guard, fazendo esperar, Wandmaker CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:7)
-EVENTO andar 30 (8): MORREU (nível 14, perto de Ghostly Guard, fazendo esperar, Wandmaker CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:7)
-EVENTO andar 30 (8): MORREU (nível 14, perto de Ghostly Guard, fazendo luta com Ghostly Guard, Wandmaker CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:7)
-EVENTO andar 30 (8): MORREU (nível 14, perto de Ghostly Guard, fazendo luta com Ghostly Guard, Wandmaker CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:7)
-EVENTO andar 30 (8): MORREU (nível 14, perto de Ghostly Guard, fazendo luta com Ghostly Guard, Wandmaker CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:7)
-EVENTO andar 30 (8): MORREU (nível 14, perto de Ghostly Guard, fazendo esperar, Wandmaker CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:7)
-EVENTO andar 30 (8): MORREU (nível 14, perto de Ghostly Guard, fazendo luta com Ghostly Guard, Wandmaker CustomMob TomeRecharge Log SatiatedSpellsTracker Accuracy chão:7)
-EVENTO andar 30 (8): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 30 (8): comeu ration of food
-EVENTO andar 30 (8): MORREU (nível 14, perto de Ghostly Guard, fazendo luta com Ghostly Guard, CustomMob Wandmaker TomeRecharge Log SatiatedSpellsTracker Accuracy chão:6)
-EVENTO andar 30 (8): MORREU (nível 14, perto de Ghostly Guard, fazendo esperar, CustomMob Wandmaker TomeRecharge Log SatiatedSpellsTracker Accuracy chão:6)
-EVENTO andar 30 (8): MORREU (nível 14, perto de Ghostly Guard, fazendo luta com Ghostly Guard, CustomMob Wandmaker TomeRecharge Log SatiatedSpellsTracker Accuracy chão:6)
-EVENTO andar 30 (8): MORREU (nível 14, perto de Ghostly Guard, fazendo luta com Ghostly Guard, CustomMob Wandmaker TomeRecharge Log SatiatedSpellsTracker Accuracy chão:6)
-EVENTO andar 30 (8): MORREU (nível 14, perto de Ghostly Guard, fazendo luta com Ghostly Guard, CustomMob Wandmaker TomeRecharge Log SatiatedSpellsTracker Accuracy chão:6)
-EVENTO andar 30 (8): MORREU (nível 14, perto de Ghostly Guard, fazendo luta com Ghostly Guard, CustomMob Wandmaker TomeRecharge Log SatiatedSpellsTracker Accuracy chão:6)
-EVENTO andar 30 (8): MORREU (nível 14, perto de Ghostly Guard, fazendo esperar, CustomMob Wandmaker TomeRecharge Log SatiatedSpellsTracker Accuracy chão:6)
-EVENTO andar 30 (8): MORREU (nível 14, perto de Ghostly Guard, fazendo esperar, CustomMob Wandmaker TomeRecharge Log SatiatedSpellsTracker Accuracy chão:6)
-EVENTO andar 30 (8): MORREU (nível 14, perto de Ghostly Guard, fazendo luta com Ghostly Guard, CustomMob Wandmaker TomeRecharge Log SatiatedSpellsTracker Accuracy chão:6)
-EVENTO andar 30 (8): MORREU (nível 14, perto de Ghostly Guard, fazendo luta com Ghostly Guard, CustomMob Wandmaker TomeRecharge Log SatiatedSpellsTracker Accuracy chão:6)
-EVENTO andar 30 (8): MORREU (nível 14, perto de Ghostly Guard, fazendo esperar, CustomMob Wandmaker TomeRecharge Log SatiatedSpellsTracker Accuracy chão:6)
-EVENTO andar 30 (8): JOGO PAROU (pronto=false ação=null paralisado=0 movendo=false efeitos=Regeneration Hunger TomeRecharge State Log Charger SatiatedSpellsTracker Accuracy Charger QuestState AnkhInvulnerability  janelas=)
-EVENTO andar 30 (8): TRAVOU (o jogo parou): desce pela escada
-JOGADOR andar=30 nome=8 nivel=14 vida=85 turnos=578 mortos=1 dado=76 tomado=816 mortes=36 itens=0 ouro=484 seg=19
-EVENTO andar 31 (9): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 31 (9): comeu ration of food
-EVENTO andar 31 (9): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 31 (9): comeu ration of food
-EVENTO andar 31 (9): melhorou friendly Maça para +1
-EVENTO andar 31 (9): MORREU (nível 14, perto de prison guard, fazendo luta com prison guard, Guard TomeRecharge Log SatiatedSpellsTracker Accuracy chão:29)
-EVENTO andar 31 (9): MORREU (nível 14, perto de ninguém, fazendo esperar, Guard TomeRecharge Log SatiatedSpellsTracker Accuracy Armor chão:29)
-EVENTO andar 31 (9): MORREU (nível 14, perto de prison guard, fazendo luta com prison guard, Guard TomeRecharge Log SatiatedSpellsTracker Accuracy Armor chão:29)
-EVENTO andar 31 (9): MORREU (nível 14, perto de prison guard, fazendo esperar, Guard TomeRecharge Log SatiatedSpellsTracker Accuracy Armor chão:29)
-EVENTO andar 31 (9): MORREU (nível 15, perto de ninguém, fazendo esperar, TomeRecharge Log SatiatedSpellsTracker Accuracy Armor chão:29)
-EVENTO andar 31 (9): MORREU (nível 15, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker Accuracy Armor chão:29)
-EVENTO andar 31 (9): MORREU (nível 15, perto de ninguém, fazendo esperar, TomeRecharge Log SatiatedSpellsTracker Accuracy Armor chão:29)
-EVENTO andar 31 (9): MORREU (nível 15, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker Accuracy Armor chão:29)
-EVENTO andar 31 (9): MORREU (nível 15, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker Accuracy Armor chão:29)
-EVENTO andar 31 (9): MORREU (nível 15, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker Accuracy Armor chão:29)
-EVENTO andar 31 (9): MORREU (nível 15, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker Accuracy Armor chão:29)
-EVENTO andar 31 (9): MORREU (nível 15, perto de ninguém, fazendo esperar, TomeRecharge Log SatiatedSpellsTracker Accuracy Armor chão:29)
-EVENTO andar 31 (9): MORREU (nível 15, perto de ninguém, fazendo esperar, TomeRecharge Log SatiatedSpellsTracker Accuracy Armor chão:29)
-EVENTO andar 31 (9): MORREU (nível 15, perto de ninguém, fazendo esperar, TomeRecharge Log SatiatedSpellsTracker Accuracy Armor chão:29)
-EVENTO andar 31 (9): MORREU (nível 15, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker Accuracy Armor chão:29)
-EVENTO andar 31 (9): MORREU (nível 15, perto de ninguém, fazendo esperar, TomeRecharge Log SatiatedSpellsTracker Accuracy Armor chão:29)
-EVENTO andar 31 (9): MORREU (nível 15, perto de ninguém, fazendo esperar, TomeRecharge Log SatiatedSpellsTracker Accuracy Armor chão:29)
-EVENTO andar 31 (9): MORREU (nível 15, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker Accuracy Armor chão:29)
-EVENTO andar 31 (9): MORREU (nível 15, perto de ninguém, fazendo esperar, TomeRecharge Log SatiatedSpellsTracker Accuracy Armor chão:29)
-EVENTO andar 31 (9): MORREU (nível 15, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker Accuracy Armor chão:29)
-EVENTO andar 31 (9): MORREU (nível 15, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker Accuracy Armor chão:29)
-EVENTO andar 31 (9): MORREU (nível 15, perto de ninguém, fazendo esperar, TomeRecharge Log SatiatedSpellsTracker Accuracy Armor chão:29)
-EVENTO andar 31 (9): MORREU (nível 15, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker Accuracy Armor chão:29)
-EVENTO andar 31 (9): MORREU (nível 15, perto de ninguém, fazendo esperar, TomeRecharge Log SatiatedSpellsTracker Accuracy Armor chão:29)
-EVENTO andar 31 (9): MORREU (nível 15, perto de ninguém, fazendo esperar, TomeRecharge Log SatiatedSpellsTracker Accuracy Armor chão:29)
-EVENTO andar 31 (9): MORREU (nível 15, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker Accuracy Armor chão:29)
-EVENTO andar 31 (9): MORREU (nível 15, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker Accuracy Armor chão:29)
-EVENTO andar 31 (9): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 31 (9): comeu ration of food
-EVENTO andar 31 (9): MORREU (nível 15, perto de ninguém, fazendo esperar, TomeRecharge Log SatiatedSpellsTracker Accuracy chão:1)
-EVENTO andar 31 (9): JOGO PAROU (pronto=false ação=null paralisado=0 movendo=false efeitos=Regeneration Hunger TomeRecharge State Log Charger SatiatedSpellsTracker Accuracy Charger QuestState  janelas=)
-EVENTO andar 31 (9): TRAVOU (o jogo parou): desce pela escada
-JOGADOR andar=31 nome=9 nivel=15 vida=90 turnos=739 mortos=1 dado=69 tomado=687 mortes=28 itens=1 ouro=484 seg=22
-EVENTO andar 32 (9a): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 32 (9a): comeu ration of food
-JOGADOR andar=32 nome=9a nivel=15 vida=90 turnos=0 mortos=0 dado=0 tomado=1 mortes=0 itens=0 ouro=484 seg=11
-JOGADOR fim (tempo acabou) CLERIC andar=32 nivel=15 mortes=371 primeira_morte_andar=2 faltou_comida=65 missoes=0/0 gastou=175 vendeu=0 runa=0 desmontou=0 forjou=0 minutos=10 build=friendly Maça +1 | cloth armor of overgrowth +0
-AVISO erros registrados no teste: 0
-FIM
+EVENTO andar 8 (4c): MORREU (nível 10, perto de ninguém, fazendo descanso, Sentry TomeRecharge Log SatiatedSpellsTracker Force Resistance chão:14)
+EVENTO andar 8 (4c): MORREU (nível 10, perto de ninguém, fazendo descanso, Sentry TomeRecharge Log SatiatedSpellsTracker Force Resistance chão:14)
+EVENTO andar 8 (4c): MORREU (nível 10, perto de ninguém, fazendo descanso, Sentry TomeRecharge Log SatiatedSpellsTracker Force Resistance chão:14)
+EVENTO andar 8 (4c): MORREU (nível 10, perto de ninguém, fazendo descanso, Sentry TomeRecharge Log SatiatedSpellsTracker Force Resistance chão:14)
+EVENTO andar 8 (4c): MORREU (nível 10, perto de ninguém, fazendo descanso, Sentry TomeRecharge Log SatiatedSpellsTracker Force Resistance chão:14)
+EVENTO andar 8 (4c): MORREU (nível 10, perto de ninguém, fazendo descanso, Sentry TomeRecharge Log SatiatedSpellsTracker Force Resistance chão:14)
+EVENTO andar 8 (4c): MORREU (nível 10, perto de ninguém, fazendo descanso, Sentry TomeRecharge Log SatiatedSpellsTracker Force Resistance chão:14)
+EVENTO andar 8 (4c): MORREU (nível 10, perto de ninguém, fazendo descanso, Sentry TomeRecharge Log SatiatedSpellsTracker Force Resistance chão:14)
+EVENTO andar 8 (4c): MORREU (nível 10, perto de ninguém, fazendo descanso, Sentry TomeRecharge Log SatiatedSpellsTracker Force Resistance chão:14)
+EVENTO andar 8 (4c): MORREU (nível 10, perto de ninguém, fazendo descanso, Sentry TomeRecharge Log SatiatedSpellsTracker Force Resistance chão:14)
+EVENTO andar 8 (4c): MORREU (nível 10, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker Force Resistance chão:14)
+EVENTO andar 8 (4c): MORREU (nível 10, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker Force Resistance chão:14)
+EVENTO andar 8 (4c): MORREU (nível 10, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker Force Resistance chão:14)
+EVENTO andar 8 (4c): MORREU (nível 10, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker Force Resistance chão:14)
+EVENTO andar 8 (4c): MORREU (nível 10, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker Force Resistance chão:14)
+EVENTO andar 8 (4c): MORREU (nível 10, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker Force Resistance chão:14)
+EVENTO andar 8 (4c): MORREU (nível 10, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker Force Resistance chão:14)
+EVENTO andar 8 (4c): MORREU (nível 10, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker Force Resistance chão:14)
+EVENTO andar 8 (4c): MORREU (nível 10, perto de ninguém, fazendo descanso, TomeRecharge Log SatiatedSpellsTracker Force Resistance chão:14)
+EVENTO andar 8 (4c): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 8 (4c): comeu ration of food
+EVENTO andar 8 (4c): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 8 (4c): comeu ration of food
+EVENTO andar 8 (4c): MORREU (nível 10, perto de ninguém, fazendo descanso, Sentry TomeRecharge Log SatiatedSpellsTracker Force Resistance chão:14)
+EVENTO andar 8 (4c): MORREU (nível 10, perto de ninguém, fazendo descanso, Sentry TomeRecharge Log SatiatedSpellsTracker Force Resistance chão:14)
+EVENTO andar 8 (4c): MORREU (nível 10, perto de ninguém, fazendo descanso, Sentry TomeRecharge Log SatiatedSpellsTracker Force Resistance chão:14)
+EVENTO andar 8 (4c): MORREU (nível 10, perto de ninguém, fazendo descanso, Sentry TomeRecharge Log SatiatedSpellsTracker Force Resistance chão:14)
+EVENTO andar 8 (4c): MORREU (nível 10, perto de ninguém, fazendo descanso, Sentry TomeRecharge Log SatiatedSpellsTracker Force Resistance chão:14)
+EVENTO andar 8 (4c): MORREU (nível 10, perto de ninguém, fazendo descanso, Sentry TomeRecharge Log SatiatedSpellsTracker Force Resistance chão:14)
+EVENTO andar 8 (4c): MORREU (nível 10, perto de swarm of flies, fazendo luta com swarm of flies, Swarm TomeRecharge Log SatiatedSpellsTracker Force Resistance chão:9)
+EVENTO andar 8 (4c): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 8 (4c): comeu ration of food
+EVENTO andar 8 (4c): MORREU (nível 11, perto de ninguém, fazendo descanso, Sentry TomeRecharge Log SatiatedSpellsTracker Force Resistance chão:14)
+EVENTO andar 8 (4c): MORREU (nível 11, perto de ninguém, fazendo descanso, Sentry TomeRecharge Log SatiatedSpellsTracker Force Resistance chão:14)
+EVENTO andar 8 (4c): MORREU (nível 11, perto de ninguém, fazendo descanso, Sentry TomeRecharge Log SatiatedSpellsTracker Force Resistance chão:14)
+EVENTO andar 8 (4c): MORREU (nível 11, perto de ninguém, fazendo descanso, Sentry TomeRecharge Log SatiatedSpellsTracker Force Resistance chão:14)
+EVENTO andar 8 (4c): MORREU (nível 11, perto de ninguém, fazendo descanso, Sentry TomeRecharge Log SatiatedSpellsTracker Force Resistance chão:14)
+EVENTO andar 8 (4c): MORREU (nível 11, perto de ninguém, fazendo descanso, Sentry TomeRecharge Log SatiatedSpellsTracker Force Resistance chão:14)
+EVENTO andar 8 (4c): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 8 (4c): comeu ration of food
+EVENTO andar 8 (4c): MORREU (nível 11, perto de Firefly, fazendo descanso, Sentry TomeRecharge Log SatiatedSpellsTracker Force Resistance chão:14)
+EVENTO andar 8 (4c): MORREU (nível 11, perto de Firefly, fazendo luta com Firefly, Swarm CustomMob TomeRecharge Log SatiatedSpellsTracker Force Resistance chão:14)
+EVENTO andar 8 (4c): MORREU (nível 11, perto de Firefly, fazendo fugir do gás/fogo, CustomMob gás:Ice TomeRecharge Log SatiatedSpellsTracker Force Resistance Chill chão:29)
+EVENTO andar 8 (4c): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 8 (4c): comeu ration of food
+EVENTO andar 8 (4c): MORREU (nível 11, perto de ninguém, fazendo descanso, Sentry TomeRecharge Log SatiatedSpellsTracker Force Resistance chão:14)
+EVENTO andar 8 (4c): MORREU (nível 11, perto de ninguém, fazendo descanso, Sentry TomeRecharge Log SatiatedSpellsTracker Force Resistance chão:14)
+EVENTO andar 8 (4c): MORREU (nível 11, perto de ninguém, fazendo descanso, Sentry TomeRecharge Log SatiatedSpellsTracker Force Resistance chão:14)
+EVENTO andar 8 (4c): MORREU (nível 11, perto de ninguém, fazendo descanso, Sentry TomeRecharge Log SatiatedSpellsTracker Force Resistance chão:14)
+EVENTO andar 8 (4c): MORREU (nível 11, perto de ninguém, fazendo descanso, Sentry TomeRecharge Log SatiatedSpellsTracker Force Resistance chão:14)
+EVENTO andar 8 (4c): MORREU (nível 11, perto de ninguém, fazendo descanso, Sentry TomeRecharge Log SatiatedSpellsTracker Force Resistance chão:14)
+EVENTO andar 8 (4c): MORREU (nível 11, perto de ninguém, fazendo descanso, Sentry TomeRecharge Log SatiatedSpellsTracker Force Resistance chão:14)
+EVENTO andar 8 (4c): MORREU (nível 11, perto de ninguém, fazendo descanso, Sentry TomeRecharge Log SatiatedSpellsTracker Force Resistance chão:14)
+EVENTO andar 8 (4c): MORREU (nível 11, perto de ninguém, fazendo descanso, Sentry TomeRecharge Log SatiatedSpellsTracker Force Resistance chão:14)
+EVENTO andar 8 (4c): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 8 (4c): comeu ration of food
+EVENTO andar 8 (4c): MORREU (nível 11, perto de ninguém, fazendo descanso, Sentry TomeRecharge Log SatiatedSpellsTracker Force Resistance chão:14)
+EVENTO andar 8 (4c): MORREU (nível 11, perto de ninguém, fazendo descanso, Sentry TomeRecharge Log SatiatedSpellsTracker Force Resistance chão:14)
+EVENTO andar 8 (4c): MORREU (nível 11, perto de ninguém, fazendo descanso, Sentry TomeRecharge Log SatiatedSpellsTracker Force Resistance chão:14)
+EVENTO andar 8 (4c): MORREU (nível 11, perto de ninguém, fazendo descanso, Sentry TomeRecharge Log SatiatedSpellsTracker Force Resistance chão:14)
+EVENTO andar 8 (4c): MORREU (nível 11, perto de ninguém, fazendo descanso, Sentry TomeRecharge Log SatiatedSpellsTracker Force Resistance chão:14)
+EVENTO andar 8 (4c): MORREU (nível 11, perto de ninguém, fazendo descanso, Sentry TomeRecharge Log SatiatedSpellsTracker Force Resistance chão:14)
+EVENTO andar 8 (4c): MORREU (nível 11, perto de ninguém, fazendo descanso, Sentry TomeRecharge Log SatiatedSpellsTracker Force Resistance chão:14)
+EVENTO andar 8 (4c): MORREU (nível 11, perto de ninguém, fazendo descanso, Sentry TomeRecharge Log SatiatedSpellsTracker Force Resistance chão:14)
+EVENTO andar 8 (4c): MORREU (nível 11, perto de ninguém, fazendo descanso, Sentry TomeRecharge Log SatiatedSpellsTracker Force Resistance chão:14)
+EVENTO andar 8 (4c): MORREU (nível 11, perto de ninguém, fazendo descanso, Sentry TomeRecharge Log SatiatedSpellsTracker Force Resistance chão:14)
+EVENTO andar 8 (4c): MORREU (nível 11, perto de ninguém, fazendo descanso, Sentry TomeRecharge Log SatiatedSpellsTracker Force Resistance chão:14)
+EVENTO andar 8 (4c): MORREU (nível 11, perto de ninguém, fazendo descanso, Sentry TomeRecharge Log SatiatedSpellsTracker Force Resistance chão:14)
+EVENTO andar 8 (4c): MORREU (nível 11, perto de ninguém, fazendo descanso, Sentry TomeRecharge Log SatiatedSpellsTracker Force Resistance chão:14)
+EVENTO andar 8 (4c): MORREU (nível 11, perto de ninguém, fazendo descanso, Sentry TomeRecharge Log SatiatedSpellsTracker Force Resistance chão:14)
+EVENTO andar 8 (4c): MORREU (nível 11, perto de Firefly, fazendo esperar, CustomMob gás:ToxicGas TomeRecharge Log SatiatedSpellsTracker Force Resistance chão:1)
+EVENTO andar 8 (4c): MORREU (nível 11, perto de Firefly, fazendo esperar, CustomMob gás:ToxicGas TomeRecharge Log SatiatedSpellsTracker Force Resistance Ooze chão:1)
+EVENTO andar 8 (4c): MORREU (nível 11, perto de Firefly, fazendo esperar, Swarm CustomMob gás:ToxicGas TomeRecharge Log SatiatedSpellsTracker Force Resistance Ooze chão:1)
+EVENTO andar 8 (4c): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 8 (4c): comeu ration of food
+EVENTO andar 8 (4c): MORREU (nível 11, perto de ninguém, fazendo fugir do gás/fogo, Sentry gás:ToxicGas TomeRecharge Log SatiatedSpellsTracker Force Resistance Ooze chão:14)
+EVENTO andar 8 (4c): MORREU (nível 11, perto de ninguém, fazendo descanso, Sentry TomeRecharge Log SatiatedSpellsTracker Force Resistance chão:14)
+EVENTO andar 8 (4c): MORREU (nível 11, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Sentry gás:ToxicGas TomeRecharge Log SatiatedSpellsTracker Force Resistance chão:14)
+EVENTO andar 8 (4c): MORREU (nível 11, perto de ninguém, fazendo descanso, Sentry TomeRecharge Log SatiatedSpellsTracker Force Resistance chão:14)
+EVENTO andar 8 (4c): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 8 (4c): comeu ration of food
+EVENTO andar 8 (4c): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 8 (4c): comeu ration of food

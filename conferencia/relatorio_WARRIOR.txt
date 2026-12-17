@@ -1,346 +1,320 @@
-JOGADOR inicio WARRIOR limite 10 min
-JOGADOR andar=1 nome=Town nivel=1 vida=20 turnos=118 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=3
+JOGADOR inicio WARRIOR limite 12 min
+JOGADOR andar=1 nome=Town nivel=1 vida=20 turnos=110 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=2
 EVENTO andar 2 (1): melhorou worn shortsword para +1
-JOGADOR andar=2 nome=1 nivel=2 vida=25 turnos=180 mortos=8 dado=56 tomado=13 mortes=0 itens=11 ouro=113 seg=4
+JOGADOR andar=2 nome=1 nivel=2 vida=25 turnos=139 mortos=8 dado=56 tomado=7 mortes=0 itens=10 ouro=0 seg=2
+EVENTO andar 3 (2): melhorou cloth armor para +1
+EVENTO andar 3 (2): bebeu Poção de Cura com 8/25 contra Caranguejo Couraçado
 EVENTO andar 3 (2): comeu ration of food
-EVENTO andar 3 (2): MORREU (nível 2, perto de sewer crab, fazendo esperar, Crab Swarm Rat Log chão:1)
-EVENTO andar 3 (2): MORREU (nível 2, perto de swarm of flies, fazendo esperar, Swarm Swarm Rat Swarm Log chão:1)
-EVENTO andar 3 (2): MORREU (nível 2, perto de swarm of flies, fazendo esperar, Swarm Swarm Rat Swarm Swarm Log chão:1)
-EVENTO andar 3 (2): MORREU (nível 2, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm Rat Swarm Swarm Log chão:1)
-EVENTO andar 3 (2): MORREU (nível 2, perto de Besta Tóxica, fazendo luta com Besta Tóxica, ToxicFrog Log chão:1)
-EVENTO andar 3 (2): destravou o turno (0 bonecos parados, 1ª vez)
-EVENTO andar 3 (2): MORREU (nível 3, perto de Besta Tóxica, fazendo luta com Besta Tóxica, ToxicFrog Log chão:1)
-EVENTO andar 3 (2): bebeu Poção de Cura com 6/30 contra marsupial rat
-EVENTO andar 3 (2): MORREU (nível 3, perto de ninguém, fazendo descanso, gás:Ice Log chão:14)
-EVENTO andar 3 (2): MORREU (nível 3, perto de ninguém, fazendo esperar, gás:Ice Log chão:14)
-EVENTO andar 3 (2): MORREU (nível 3, perto de ninguém, fazendo descanso, gás:Ice Log chão:14)
-EVENTO andar 3 (2): MORREU (nível 3, perto de ninguém, fazendo descanso, gás:Ice Log chão:14)
+EVENTO andar 3 (2): MORREU (nível 3, perto de giant piranha, fazendo luta com giant piranha, Piranha Piranha Piranha Log chão:14)
+EVENTO andar 3 (2): MORREU (nível 3, perto de giant piranha, fazendo luta com giant piranha, Piranha Piranha Log chão:14)
+EVENTO andar 3 (2): MORREU (nível 3, perto de giant piranha, fazendo luta com giant piranha, Piranha Log chão:14)
 EVENTO andar 3 (2): comeu ration of food
-EVENTO andar 3 (2): colocou ring of evasion
-EVENTO andar 3 (2): MORREU (nível 4, perto de ninguém, fazendo descanso, gás:Ice Log Evasion chão:14)
-EVENTO andar 3 (2): MORREU (nível 4, perto de ninguém, fazendo descanso, gás:Ice Log Evasion chão:14)
-EVENTO andar 3 (2): MORREU (nível 4, perto de ninguém, fazendo esperar, gás:Ice Log Evasion chão:14)
-EVENTO andar 3 (2): MORREU (nível 4, perto de ninguém, fazendo descanso, gás:Ice Log Evasion chão:14)
-EVENTO andar 3 (2): MORREU (nível 4, perto de ninguém, fazendo descanso, gás:Ice Log Evasion chão:14)
-EVENTO andar 3 (2): MORREU (nível 4, perto de ninguém, fazendo esperar, gás:Ice Log Evasion chão:14)
-EVENTO andar 3 (2): MORREU (nível 4, perto de ninguém, fazendo descanso, gás:Ice Log Evasion chão:14)
-EVENTO andar 3 (2): MORREU (nível 4, perto de slime, fazendo esperar, gás:Ice Log Evasion chão:14)
-EVENTO andar 3 (2): MORREU (nível 4, perto de slime, fazendo luta com slime, Slime gás:Ice Log Evasion chão:14)
-EVENTO andar 3 (2): MORREU (nível 4, perto de ninguém, fazendo luta com slime, gás:Ice Log Evasion chão:14)
-EVENTO andar 3 (2): MORREU (nível 4, perto de ninguém, fazendo esperar, gás:Ice Log Evasion chão:14)
-EVENTO andar 3 (2): MORREU (nível 4, perto de slime, fazendo esperar, Slime Log Evasion chão:6)
 EVENTO andar 3 (2): comeu ration of food
-EVENTO andar 3 (2): JOGO PAROU (pronto=true ação=null paralisado=0 movendo=false efeitos=Regeneration Hunger State Log Evasion  janelas=)
-EVENTO andar 3 (2): TRAVOU (o jogo parou): desce pela escada
-JOGADOR andar=3 nome=2 nivel=4 vida=35 turnos=800 mortos=23 dado=339 tomado=282 mortes=22 itens=9 ouro=113 seg=27
-EVENTO andar 4 (3): comeu ration of food
-EVENTO andar 4 (3): destravou o turno (0 bonecos parados, 2ª vez)
-EVENTO andar 4 (3): MORREU (nível 5, perto de slime, fazendo luta com slime, Slime Log Evasion chão:29)
-EVENTO andar 4 (3): MORREU (nível 5, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm Swarm Swarm Log Evasion chão:29)
+EVENTO andar 3 (2): comeu mystery meat
+JOGADOR andar=3 nome=2 nivel=5 vida=40 turnos=1124 mortos=39 dado=555 tomado=146 mortes=3 itens=8 ouro=64 seg=28
+EVENTO andar 4 (3): comeu mystery meat
 EVENTO andar 4 (3): FALTOU COMIDA (ganhou uma ração)
 EVENTO andar 4 (3): comeu ration of food
-EVENTO andar 4 (3): JOGO PAROU (pronto=false ação=null paralisado=0 movendo=false efeitos=Regeneration Hunger State Log Evasion  janelas=)
-EVENTO andar 4 (3): TRAVOU (o jogo parou): desce pela escada
-JOGADOR andar=4 nome=3 nivel=5 vida=40 turnos=830 mortos=17 dado=223 tomado=93 mortes=2 itens=4 ouro=113 seg=25
+EVENTO andar 4 (3): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 4 (3): comeu ration of food
+EVENTO andar 4 (3): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 4 (3): comeu ration of food
+EVENTO andar 4 (3): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 4 (3): comeu ration of food
+EVENTO andar 4 (3): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 4 (3): comeu ration of food
+EVENTO andar 4 (3): comeu candy cane
+EVENTO andar 4 (3): MORREU (nível 7, perto de swarm of flies, fazendo luta com swarm of flies, Swarm ToxicFrog Log chão:29)
+JOGADOR andar=4 nome=3 nivel=8 vida=55 turnos=2160 mortos=68 dado=968 tomado=233 mortes=1 itens=2 ouro=131 seg=50
 EVENTO andar 5 (4): FALTOU COMIDA (ganhou uma ração)
 EVENTO andar 5 (4): comeu ration of food
-EVENTO andar 5 (4): destravou o turno (0 bonecos parados, 3ª vez)
-EVENTO andar 5 (4): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 5 (4): bebeu Poção de Cura com 18/55 contra swarm of flies
+EVENTO andar 5 (4): trocou de armadura: cloth armor -> leather armor +3
 EVENTO andar 5 (4): comeu ration of food
-EVENTO andar 5 (4): comeu mystery meat
-EVENTO andar 5 (4): MORREU (nível 6, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Log Evasion chão:2)
-EVENTO andar 5 (4): JOGO PAROU (pronto=true ação=null paralisado=0 movendo=false efeitos=Regeneration Hunger State Log Evasion  janelas=)
-EVENTO andar 5 (4): TRAVOU (o jogo parou): desce pela escada
-JOGADOR andar=5 nome=4 nivel=6 vida=45 turnos=797 mortos=25 dado=367 tomado=110 mortes=1 itens=1 ouro=113 seg=23
+EVENTO andar 5 (4): melhorou worn shortsword para +2
+JOGADOR andar=5 nome=4 nivel=9 vida=60 turnos=454 mortos=28 dado=398 tomado=74 mortes=0 itens=22 ouro=131 seg=10
+EVENTO andar 6 (4a): comeu ration of food
+EVENTO andar 6 (4a): MORREU (nível 9, perto de wraith, fazendo luta com wraith, Wraith Log chão:2)
+EVENTO andar 6 (4a): comeu ration of food
+EVENTO andar 6 (4a): MORREU (nível 9, perto de slime, fazendo luta com slime, gás:Fire Log Burning chão:2)
+EVENTO andar 6 (4a): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 6 (4a): MORREU (nível 9, perto de ninguém, fazendo luta com slime, Log Burning FOME chão:9)
+EVENTO andar 6 (4a): comeu ration of food
 EVENTO andar 6 (4a): FALTOU COMIDA (ganhou uma ração)
 EVENTO andar 6 (4a): comeu ration of food
-EVENTO andar 6 (4a): MORREU (nível 7, perto de swarm of flies, fazendo esperar, Swarm Swarm CustomMob Log Evasion chão:29)
-EVENTO andar 6 (4a): destravou o turno (0 bonecos parados, 4ª vez)
-EVENTO andar 6 (4a): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 6 (4a): comeu ration of food
-EVENTO andar 6 (4a): MORREU (nível 7, perto de Besta Tóxica, fazendo luta com Besta Tóxica, ToxicFrog Log Evasion chão:1)
-EVENTO andar 6 (4a): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 6 (4a): comeu ration of food
-EVENTO andar 6 (4a): MORREU (nível 7, perto de swarm of flies, fazendo esperar, Swarm Swarm Swarm Log Evasion chão:1)
-EVENTO andar 6 (4a): JOGO PAROU (pronto=true ação=null paralisado=0 movendo=false efeitos=Regeneration Hunger State Log Evasion  janelas=)
-EVENTO andar 6 (4a): TRAVOU (o jogo parou): desce pela escada
-JOGADOR andar=6 nome=4a nivel=7 vida=50 turnos=766 mortos=25 dado=380 tomado=127 mortes=3 itens=0 ouro=113 seg=23
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo explorar, Log Burning chão:8)
+JOGADOR andar=6 nome=4a nivel=10 vida=65 turnos=1364 mortos=36 dado=405 tomado=257 mortes=4 itens=2 ouro=338 seg=37
 EVENTO andar 7 (4b): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 7 (4b): comeu ration of food
+EVENTO andar 7 (4b): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 7 (4b): comeu ration of food
 EVENTO andar 7 (4b): TRAVOU (não achou a escada para 4c): desce pela escada
-JOGADOR andar=7 nome=4b nivel=7 vida=50 turnos=220 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=113 seg=4
-EVENTO andar 8 (4c): comeu ration of food
-EVENTO andar 8 (4c): MORREU (nível 7, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm Swarm Log Evasion chão:1)
-EVENTO andar 8 (4c): destravou o turno (0 bonecos parados, 5ª vez)
+JOGADOR andar=7 nome=4b nivel=10 vida=65 turnos=504 mortos=3 dado=37 tomado=6 mortes=0 itens=4 ouro=338 seg=10
 EVENTO andar 8 (4c): FALTOU COMIDA (ganhou uma ração)
 EVENTO andar 8 (4c): comeu ration of food
-EVENTO andar 8 (4c): MORREU (nível 8, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm Swarm Piranha Swarm Log Evasion chão:29)
-EVENTO andar 8 (4c): MORREU (nível 8, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm Swarm Piranha Swarm Swarm Log Evasion chão:29)
-EVENTO andar 8 (4c): MORREU (nível 8, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm Piranha Swarm Swarm Swarm Log Evasion chão:29)
-EVENTO andar 8 (4c): MORREU (nível 8, perto de giant piranha, fazendo esperar, Piranha Swarm Swarm Swarm Log Evasion chão:29)
-EVENTO andar 8 (4c): MORREU (nível 8, perto de giant piranha, fazendo luta com giant piranha, Piranha Swarm Swarm Swarm Log Evasion chão:29)
-EVENTO andar 8 (4c): MORREU (nível 8, perto de giant piranha, fazendo esperar, Piranha Swarm Swarm Swarm Log Evasion chão:29)
-EVENTO andar 8 (4c): MORREU (nível 8, perto de giant piranha, fazendo esperar, Piranha Swarm Swarm Swarm Log Evasion chão:29)
-EVENTO andar 8 (4c): MORREU (nível 8, perto de giant piranha, fazendo luta com giant piranha, Piranha Swarm Swarm Swarm Log Evasion chão:29)
-EVENTO andar 8 (4c): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 8 (4c): comeu ration of food
-EVENTO andar 8 (4c): melhorou cloth armor para +1
-EVENTO andar 8 (4c): JOGO PAROU (pronto=false ação=null paralisado=0 movendo=false efeitos=Regeneration Hunger State Log Evasion  janelas=)
-EVENTO andar 8 (4c): TRAVOU (o jogo parou): desce pela escada
-JOGADOR andar=8 nome=4c nivel=8 vida=55 turnos=693 mortos=21 dado=405 tomado=198 mortes=9 itens=2 ouro=113 seg=24
+EVENTO andar 8 (4c): bebeu potion of strength
+EVENTO andar 8 (4c): trocou de arma: worn shortsword -> quarterstaff +1
+EVENTO andar 8 (4c): trocou de arma: quarterstaff -> worn shortsword +2
+EVENTO andar 8 (4c): colocou ring of furor
+JOGADOR andar=8 nome=4c nivel=10 vida=65 turnos=243 mortos=24 dado=431 tomado=33 mortes=0 itens=10 ouro=535 seg=6
+EVENTO andar 9 (4d): comeu ration of food
+EVENTO andar 9 (4d): MORREU (nível 10, perto de ninguém, fazendo fugir do gás/fogo, Sentry Log Furor chão:14)
+EVENTO andar 9 (4d): MORREU (nível 10, perto de ninguém, fazendo descanso, Sentry Log Furor chão:14)
+EVENTO andar 9 (4d): MORREU (nível 10, perto de ninguém, fazendo descanso, Sentry Log Furor chão:14)
+EVENTO andar 9 (4d): MORREU (nível 10, perto de ninguém, fazendo descanso, Sentry Log Furor chão:14)
+EVENTO andar 9 (4d): MORREU (nível 10, perto de ninguém, fazendo descanso, Sentry Log Furor chão:14)
+EVENTO andar 9 (4d): MORREU (nível 10, perto de ninguém, fazendo descanso, Sentry Log Furor chão:14)
+EVENTO andar 9 (4d): MORREU (nível 10, perto de ninguém, fazendo descanso, Sentry Log Furor chão:14)
+EVENTO andar 9 (4d): MORREU (nível 10, perto de ninguém, fazendo descanso, Sentry Log Furor chão:14)
+EVENTO andar 9 (4d): MORREU (nível 10, perto de ninguém, fazendo descanso, Sentry Log Furor chão:14)
+EVENTO andar 9 (4d): trocou de arma: worn shortsword -> quarterstaff +1
+EVENTO andar 9 (4d): MORREU (nível 10, perto de ninguém, fazendo descanso, Sentry Log Furor chão:14)
+EVENTO andar 9 (4d): trocou de arma: quarterstaff -> worn shortsword +2
+EVENTO andar 9 (4d): MORREU (nível 10, perto de ninguém, fazendo descanso, Sentry Log Furor chão:14)
+EVENTO andar 9 (4d): MORREU (nível 10, perto de ninguém, fazendo fugir do gás/fogo, Sentry Log Furor chão:14)
+EVENTO andar 9 (4d): MORREU (nível 10, perto de Besta Tóxica, fazendo luta com Besta Tóxica, ToxicFrog Sentry gás:Electricity Log Furor Recharging chão:14)
 EVENTO andar 9 (4d): FALTOU COMIDA (ganhou uma ração)
 EVENTO andar 9 (4d): comeu ration of food
-EVENTO andar 9 (4d): MORREU (nível 8, perto de Firefly, fazendo esperar, CustomMob Swarm Swarm Log Evasion chão:29)
-EVENTO andar 9 (4d): MORREU (nível 8, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm Swarm Swarm Log Evasion chão:2)
-EVENTO andar 9 (4d): MORREU (nível 8, perto de swarm of flies, fazendo esperar, Swarm Swarm Swarm Swarm Log Evasion chão:2)
+EVENTO andar 9 (4d): trocou de arma: worn shortsword -> quarterstaff +1
+EVENTO andar 9 (4d): trocou de arma: quarterstaff -> worn shortsword +2
 EVENTO andar 9 (4d): FALTOU COMIDA (ganhou uma ração)
 EVENTO andar 9 (4d): comeu ration of food
-EVENTO andar 9 (4d): MORREU (nível 8, perto de swarm of flies, fazendo esperar, Swarm Log Evasion chão:14)
-EVENTO andar 9 (4d): MORREU (nível 8, perto de Caranguejo Couraçado, fazendo esperar, ArmoredCrab Log Evasion chão:14)
-EVENTO andar 9 (4d): JOGO PAROU (pronto=true ação=null paralisado=0 movendo=false efeitos=Regeneration Hunger State Log Evasion  janelas=)
-EVENTO andar 9 (4d): TRAVOU (o jogo parou): desce pela escada
-JOGADOR andar=9 nome=4d nivel=9 vida=60 turnos=679 mortos=30 dado=627 tomado=134 mortes=5 itens=0 ouro=113 seg=26
-EVENTO andar 10 (4e): MORREU (nível 9, perto de ninguém, fazendo luta com Aranha tecelã, WebSpider Log Evasion Roots chão:29)
-EVENTO andar 10 (4e): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 9 (4d): trocou de arma: worn shortsword -> quarterstaff +1
+EVENTO andar 9 (4d): trocou de arma: quarterstaff -> worn shortsword +2
+EVENTO andar 9 (4d): trocou de arma: worn shortsword -> quarterstaff +1
+EVENTO andar 9 (4d): trocou de arma: quarterstaff -> worn shortsword +2
+EVENTO andar 9 (4d): trocou de arma: worn shortsword -> quarterstaff +1
+EVENTO andar 9 (4d): trocou de arma: quarterstaff -> worn shortsword +2
+EVENTO andar 9 (4d): MORREU (nível 11, perto de ninguém, fazendo descanso, Sentry Log Furor chão:14)
+EVENTO andar 9 (4d): MORREU (nível 11, perto de ninguém, fazendo descanso, Sentry Log Furor chão:14)
+EVENTO andar 9 (4d): MORREU (nível 11, perto de ninguém, fazendo descanso, Sentry Log Furor chão:14)
+EVENTO andar 9 (4d): MORREU (nível 11, perto de ninguém, fazendo descanso, Sentry Log Furor chão:14)
+EVENTO andar 9 (4d): MORREU (nível 11, perto de ninguém, fazendo descanso, Sentry Log Furor chão:14)
+EVENTO andar 9 (4d): MORREU (nível 11, perto de Firefly, fazendo luta com Firefly, Sentry CustomMob Log Furor chão:14)
+EVENTO andar 9 (4d): MORREU (nível 11, perto de Firefly, fazendo esperar, Sentry CustomMob Log Furor chão:14)
+EVENTO andar 9 (4d): MORREU (nível 11, perto de Firefly, fazendo esperar, Sentry CustomMob Log Furor chão:14)
+EVENTO andar 9 (4d): MORREU (nível 11, perto de Firefly, fazendo esperar, Sentry CustomMob Log Furor chão:14)
+EVENTO andar 9 (4d): MORREU (nível 11, perto de Firefly, fazendo esperar, Sentry CustomMob Log Furor chão:14)
+EVENTO andar 9 (4d): MORREU (nível 11, perto de ninguém, fazendo descanso, Sentry Log Furor chão:14)
+EVENTO andar 9 (4d): MORREU (nível 11, perto de ninguém, fazendo descanso, Sentry Log Furor chão:14)
+EVENTO andar 9 (4d): MORREU (nível 11, perto de ninguém, fazendo descanso, Sentry Log Furor chão:14)
+EVENTO andar 9 (4d): MORREU (nível 11, perto de ninguém, fazendo descanso, Sentry Log Furor chão:14)
+EVENTO andar 9 (4d): MORREU (nível 11, perto de Besta Tóxica, fazendo esperar, Sentry ToxicFrog Log Furor chão:14)
+EVENTO andar 9 (4d): trocou de arma: worn shortsword -> quarterstaff +1
+EVENTO andar 9 (4d): trocou de arma: quarterstaff -> worn shortsword +2
+EVENTO andar 9 (4d): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 9 (4d): comeu ration of food
+EVENTO andar 9 (4d): trocou de arma: worn shortsword -> quarterstaff +1
+EVENTO andar 9 (4d): trocou de arma: quarterstaff -> worn shortsword +2
+EVENTO andar 9 (4d): trocou de arma: worn shortsword -> quarterstaff +1
+EVENTO andar 9 (4d): trocou de arma: quarterstaff -> worn shortsword +2
+EVENTO andar 9 (4d): trocou de arma: worn shortsword -> quarterstaff +1
+EVENTO andar 9 (4d): trocou de arma: quarterstaff -> worn shortsword +2
+EVENTO andar 9 (4d): MORREU (nível 11, perto de ninguém, fazendo descanso, Sentry Log Furor chão:14)
+EVENTO andar 9 (4d): MORREU (nível 11, perto de ninguém, fazendo descanso, Sentry Log Furor chão:14)
+EVENTO andar 9 (4d): MORREU (nível 11, perto de ninguém, fazendo descanso, Sentry Log Furor chão:14)
+EVENTO andar 9 (4d): MORREU (nível 11, perto de ninguém, fazendo descanso, Sentry Log Furor chão:14)
+EVENTO andar 9 (4d): MORREU (nível 11, perto de ninguém, fazendo descanso, Sentry Log Furor chão:14)
+EVENTO andar 9 (4d): MORREU (nível 11, perto de ninguém, fazendo descanso, Sentry Log Furor chão:14)
+EVENTO andar 9 (4d): MORREU (nível 11, perto de ninguém, fazendo descanso, Sentry Log Furor chão:14)
+EVENTO andar 9 (4d): MORREU (nível 11, perto de ninguém, fazendo descanso, Sentry Log Furor chão:14)
+EVENTO andar 9 (4d): MORREU (nível 11, perto de ninguém, fazendo descanso, Sentry Log Furor chão:14)
+EVENTO andar 9 (4d): MORREU (nível 11, perto de swarm of flies, fazendo luta com swarm of flies, Sentry Swarm Log Furor chão:14)
+EVENTO andar 9 (4d): MORREU (nível 11, perto de ninguém, fazendo descanso, Sentry Log Furor chão:14)
+EVENTO andar 9 (4d): MORREU (nível 11, perto de ninguém, fazendo descanso, Sentry Log Furor chão:14)
+EVENTO andar 9 (4d): MORREU (nível 11, perto de ninguém, fazendo descanso, Sentry Log Furor chão:14)
+EVENTO andar 9 (4d): MORREU (nível 11, perto de sewer snake, fazendo luta com sewer snake, Sentry Log Furor chão:14)
+EVENTO andar 9 (4d): MORREU (nível 11, perto de ninguém, fazendo descanso, Log Furor chão:14)
+EVENTO andar 9 (4d): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 9 (4d): comeu ration of food
+EVENTO andar 9 (4d): trocou de arma: worn shortsword -> quarterstaff +1
+EVENTO andar 9 (4d): trocou de arma: quarterstaff -> worn shortsword +2
+EVENTO andar 9 (4d): trocou de arma: worn shortsword -> quarterstaff +1
+EVENTO andar 9 (4d): trocou de arma: quarterstaff -> worn shortsword +2
+EVENTO andar 9 (4d): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 9 (4d): comeu ration of food
+EVENTO andar 9 (4d): trocou de arma: worn shortsword -> quarterstaff +1
+EVENTO andar 9 (4d): trocou de arma: quarterstaff -> worn shortsword +2
+EVENTO andar 9 (4d): trocou de arma: worn shortsword -> quarterstaff +1
+EVENTO andar 9 (4d): trocou de arma: quarterstaff -> worn shortsword +2
+EVENTO andar 9 (4d): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 9 (4d): comeu ration of food
+EVENTO andar 9 (4d): melhorou worn shortsword para +3
+EVENTO andar 9 (4d): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 9 (4d): comeu ration of food
+EVENTO andar 9 (4d): comeu candy cane
+JOGADOR andar=9 nome=4d nivel=11 vida=70 turnos=2453 mortos=110 dado=2728 tomado=992 mortes=43 itens=9 ouro=628 seg=72
 EVENTO andar 10 (4e): comeu ration of food
-EVENTO andar 10 (4e): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 10 (4e): comeu ration of food
-EVENTO andar 10 (4e): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 10 (4e): comeu ration of food
-EVENTO andar 10 (4e): JOGO PAROU (pronto=true ação=null paralisado=0 movendo=false efeitos=Regeneration Hunger State Log Evasion QuestState  janelas=)
-EVENTO andar 10 (4e): TRAVOU (o jogo parou): desce pela escada
-JOGADOR andar=10 nome=4e nivel=9 vida=60 turnos=811 mortos=18 dado=384 tomado=75 mortes=1 itens=0 ouro=113 seg=24
+JOGADOR andar=10 nome=4e nivel=11 vida=70 turnos=589 mortos=37 dado=941 tomado=73 mortes=0 itens=3 ouro=764 seg=15
 EVENTO andar 11 (4f): FALTOU COMIDA (ganhou uma ração)
 EVENTO andar 11 (4f): comeu ration of food
-EVENTO andar 11 (4f): MORREU (nível 9, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm CustomMob Swarm Log Evasion chão:1)
-EVENTO andar 11 (4f): MORREU (nível 9, perto de Firefly, fazendo luta com Firefly, CustomMob Swarm Log Evasion chão:1)
-EVENTO andar 11 (4f): MORREU (nível 9, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm Swarm Log Evasion chão:1)
-EVENTO andar 11 (4f): MORREU (nível 9, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Log Evasion chão:1)
 EVENTO andar 11 (4f): FALTOU COMIDA (ganhou uma ração)
 EVENTO andar 11 (4f): comeu ration of food
-EVENTO andar 11 (4f): JOGO PAROU (pronto=false ação=null paralisado=0 movendo=false efeitos=Regeneration Hunger State Log Evasion QuestState  janelas=)
-EVENTO andar 11 (4f): TRAVOU (o jogo parou): desce pela escada
-JOGADOR andar=11 nome=4f nivel=9 vida=60 turnos=631 mortos=40 dado=809 tomado=147 mortes=4 itens=0 ouro=113 seg=27
+EVENTO andar 11 (4f): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 11 (4f): comeu ration of food
+EVENTO andar 11 (4f): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 11 (4f): comeu ration of food
+EVENTO andar 11 (4f): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 11 (4f): comeu ration of food
+EVENTO andar 11 (4f): comeu mystery meat
+EVENTO andar 11 (4f): MORREU (nível 11, perto de ninguém, fazendo fugir do gás/fogo, gás:ConfusionGas Log Furor Vertigo chão:2)
+JOGADOR andar=11 nome=4f nivel=11 vida=70 turnos=1619 mortos=82 dado=2040 tomado=203 mortes=1 itens=4 ouro=958 seg=44
 EVENTO andar 12 (4g): FALTOU COMIDA (ganhou uma ração)
 EVENTO andar 12 (4g): comeu ration of food
 EVENTO andar 12 (4g): FALTOU COMIDA (ganhou uma ração)
 EVENTO andar 12 (4g): comeu ration of food
+EVENTO andar 12 (4g): FALTOU COMIDA (ganhou uma ração)
 EVENTO andar 12 (4g): TRAVOU (não achou a escada para 4h): desce pela escada
-JOGADOR andar=12 nome=4g nivel=10 vida=65 turnos=720 mortos=4 dado=108 tomado=36 mortes=0 itens=0 ouro=113 seg=19
-EVENTO andar 13 (4h): FALTOU COMIDA (ganhou uma ração)
+JOGADOR andar=12 nome=4g nivel=11 vida=70 turnos=743 mortos=7 dado=242 tomado=83 mortes=0 itens=0 ouro=958 seg=16
 EVENTO andar 13 (4h): comeu ration of food
-EVENTO andar 13 (4h): MORREU (nível 10, perto de Fiddler Crab, fazendo esperar, CustomMob ToxicFrog Log Evasion chão:14)
-EVENTO andar 13 (4h): MORREU (nível 10, perto de Fiddler Crab, fazendo esperar, CustomMob ToxicFrog Log Evasion chão:14)
 EVENTO andar 13 (4h): FALTOU COMIDA (ganhou uma ração)
 EVENTO andar 13 (4h): comeu ration of food
 EVENTO andar 13 (4h): FALTOU COMIDA (ganhou uma ração)
 EVENTO andar 13 (4h): comeu ration of food
-EVENTO andar 13 (4h): JOGO PAROU (pronto=false ação=null paralisado=0 movendo=false efeitos=Regeneration Hunger State Log Evasion QuestState  janelas=)
-EVENTO andar 13 (4h): TRAVOU (o jogo parou): desce pela escada
-JOGADOR andar=13 nome=4h nivel=11 vida=70 turnos=754 mortos=19 dado=387 tomado=148 mortes=2 itens=0 ouro=113 seg=26
+EVENTO andar 13 (4h): MORREU (nível 11, perto de giant piranha, fazendo luta com giant piranha, Piranha Piranha Log Furor chão:14)
+EVENTO andar 13 (4h): MORREU (nível 11, perto de giant piranha, fazendo luta com giant piranha, Piranha Log Furor chão:14)
+EVENTO andar 13 (4h): subclasse BERSERKER
+EVENTO andar 13 (4h): MORREU (nível 12, perto de ninguém, fazendo pegar item, Ward Log Furor Berserk Burning chão:14)
+EVENTO andar 13 (4h): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 13 (4h): comeu ration of food
+EVENTO andar 13 (4h): MORREU (nível 12, perto de sewer crab, fazendo fugir do gás/fogo, Log Furor Burning chão:14)
+EVENTO andar 13 (4h): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 13 (4h): comeu ration of food
+EVENTO andar 13 (4h): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 13 (4h): comeu ration of food
+EVENTO andar 13 (4h): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 13 (4h): comeu ration of food
+EVENTO andar 13 (4h): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 13 (4h): comeu ration of food
+EVENTO andar 13 (4h): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 13 (4h): comeu ration of food
+EVENTO andar 13 (4h): comeu mystery meat
+EVENTO andar 13 (4h): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 13 (4h): comeu ration of food
+EVENTO andar 13 (4h): comeu mystery meat
+EVENTO andar 13 (4h): colocou ring of arcana
+EVENTO andar 13 (4h): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 13 (4h): comeu ration of food
+EVENTO andar 13 (4h): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 13 (4h): comeu ration of food
+EVENTO andar 13 (4h): comeu mystery meat
+JOGADOR andar=13 nome=4h nivel=12 vida=75 turnos=4196 mortos=96 dado=2028 tomado=498 mortes=4 itens=10 ouro=1326 seg=110
+EVENTO andar 14 (4i): comeu mystery meat
+EVENTO andar 14 (4i): comeu mystery meat
+EVENTO andar 14 (4i): comeu blandfruit
+EVENTO andar 14 (4i): o jogo não deixou usar blandfruit
 EVENTO andar 14 (4i): FALTOU COMIDA (ganhou uma ração)
 EVENTO andar 14 (4i): comeu ration of food
 EVENTO andar 14 (4i): FALTOU COMIDA (ganhou uma ração)
 EVENTO andar 14 (4i): comeu ration of food
-EVENTO andar 14 (4i): subclasse BERSERKER
+EVENTO andar 14 (4i): FALTOU COMIDA (ganhou uma ração)
 EVENTO andar 14 (4i): comeu ration of food
-EVENTO andar 14 (4i): JOGO PAROU (pronto=true ação=null paralisado=0 movendo=false efeitos=Regeneration Hunger State Log Evasion QuestState Berserk  janelas=)
-EVENTO andar 14 (4i): TRAVOU (o jogo parou): desce pela escada
-JOGADOR andar=14 nome=4i nivel=12 vida=75 turnos=822 mortos=9 dado=198 tomado=86 mortes=0 itens=1 ouro=113 seg=25
+EVENTO andar 14 (4i): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 14 (4i): comeu ration of food
+EVENTO andar 14 (4i): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 14 (4i): comeu ration of food
+EVENTO andar 14 (4i): comeu ration of food
+EVENTO andar 14 (4i): bebeu potion of strength
+EVENTO andar 14 (4i): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 14 (4i): comeu ration of food
+EVENTO andar 14 (4i): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 14 (4i): comeu ration of food
+EVENTO andar 14 (4i): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 14 (4i): comeu ration of food
+EVENTO andar 14 (4i): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 14 (4i): comeu ration of food
+EVENTO andar 14 (4i): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 14 (4i): comeu ration of food
+EVENTO andar 14 (4i): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 14 (4i): comeu ration of food
+EVENTO andar 14 (4i): trocou de armadura: leather armor of bulk -> mail armor of displacement +3
+EVENTO andar 14 (4i): o jogo não deixou usar mail armor of displacement
+EVENTO andar 14 (4i): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 14 (4i): comeu ration of food
+EVENTO andar 14 (4i): comeu mystery meat
+EVENTO andar 14 (4i): MORREU (nível 12, perto de ninguém, fazendo fugir do gás/fogo, Log Furor Arcana chão:2)
+EVENTO andar 14 (4i): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 14 (4i): comeu ration of food
+EVENTO andar 14 (4i): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 14 (4i): comeu ration of food
+EVENTO andar 14 (4i): comeu mystery meat
+EVENTO andar 14 (4i): MORREU (nível 12, perto de ninguém, fazendo fugir do gás/fogo, Log Furor Arcana Berserk chão:2)
+EVENTO andar 14 (4i): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 14 (4i): comeu ration of food
+EVENTO andar 14 (4i): comeu mystery meat
+EVENTO andar 14 (4i): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 14 (4i): comeu ration of food
+EVENTO andar 14 (4i): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 14 (4i): comeu ration of food
+EVENTO andar 14 (4i): TRAVOU (andar longo demais): desce pela escada
+JOGADOR andar=14 nome=4i nivel=12 vida=75 turnos=6281 mortos=135 dado=2899 tomado=696 mortes=2 itens=9 ouro=1860 seg=177
+EVENTO andar 15 (4j): comeu blandfruit
+EVENTO andar 15 (4j): o jogo não deixou usar blandfruit
+EVENTO andar 15 (4j): trocou de armadura: leather armor of bulk -> mail armor of displacement +3
+EVENTO andar 15 (4j): o jogo não deixou usar mail armor of displacement
 EVENTO andar 15 (4j): FALTOU COMIDA (ganhou uma ração)
 EVENTO andar 15 (4j): comeu ration of food
-EVENTO andar 15 (4j): bebeu potion of strength
-EVENTO andar 15 (4j): comeu candy cane
-EVENTO andar 15 (4j): JOGO PAROU (pronto=false ação=com.qsr.customspd.actors.hero.HeroAction$Attack@24111ef1 paralisado=0 movendo=false efeitos=Regeneration Hunger State Log Evasion QuestState Berserk  janelas=)
-EVENTO andar 15 (4j): TRAVOU (o jogo parou): desce pela escada
-JOGADOR andar=15 nome=4j nivel=12 vida=75 turnos=814 mortos=11 dado=241 tomado=64 mortes=0 itens=3 ouro=113 seg=25
+EVENTO andar 15 (4j): comprou elixir of might por 450
+EVENTO andar 15 (4j): comprou scroll of upgrade por 600
+EVENTO andar 15 (4j): comprou Fragmentos por 175
+EVENTO andar 15 (4j): melhorou sacrificial worn shortsword para +4
+EVENTO andar 15 (4j): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 15 (4j): comeu ration of food
+EVENTO andar 15 (4j): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 15 (4j): comeu ration of food
+EVENTO andar 15 (4j): comeu mystery meat
+JOGADOR andar=15 nome=4j nivel=12 vida=75 turnos=960 mortos=24 dado=521 tomado=68 mortes=0 itens=5 ouro=824 seg=21
+EVENTO andar 16 (4k): trocou de armadura: leather armor of bulk -> mail armor of displacement +3
+EVENTO andar 16 (4k): o jogo não deixou usar mail armor of displacement
+EVENTO andar 16 (4k): bebeu potion of experience
+EVENTO andar 16 (4k): comeu blandfruit
+EVENTO andar 16 (4k): o jogo não deixou usar blandfruit
+EVENTO andar 16 (4k): comeu mystery meat
+EVENTO andar 16 (4k): bebeu Poção de Cura com 26/80 contra sewer crab
 EVENTO andar 16 (4k): FALTOU COMIDA (ganhou uma ração)
 EVENTO andar 16 (4k): comeu ration of food
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo esperar, Log Evasion chão:14)
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Evasion chão:14)
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo esperar, Log Evasion chão:14)
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo esperar, Log Evasion chão:14)
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Evasion chão:14)
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo esperar, Log Evasion chão:14)
 EVENTO andar 16 (4k): FALTOU COMIDA (ganhou uma ração)
 EVENTO andar 16 (4k): comeu ration of food
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Evasion chão:14)
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo esperar, Sentry Log Evasion chão:14)
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Evasion chão:14)
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Evasion chão:14)
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Evasion chão:14)
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Evasion chão:14)
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo esperar, Sentry Log Evasion chão:14)
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo esperar, Sentry Log Evasion chão:14)
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo esperar, Sentry Log Evasion chão:14)
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Evasion chão:14)
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo esperar, Sentry Log Evasion chão:14)
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Evasion chão:14)
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo esperar, Sentry Log Evasion chão:14)
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo esperar, Sentry Log Evasion chão:14)
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Evasion chão:14)
-EVENTO andar 16 (4k): MORREU (nível 12, perto de Besta Tóxica, fazendo luta com Besta Tóxica, Sentry ToxicFrog Log Evasion chão:14)
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo esperar, Sentry Log Evasion chão:14)
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo esperar, Sentry Log Evasion chão:14)
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo esperar, Sentry Log Evasion chão:14)
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Evasion chão:14)
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo esperar, Sentry Log Evasion chão:14)
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Evasion chão:14)
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo esperar, Sentry Log Evasion chão:14)
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Evasion chão:14)
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Evasion chão:14)
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Evasion chão:14)
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo esperar, Sentry Log Evasion chão:14)
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Evasion chão:14)
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Evasion chão:14)
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Evasion chão:14)
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo esperar, Sentry Log Evasion chão:14)
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Evasion chão:14)
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Evasion chão:14)
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo esperar, Sentry Log Evasion chão:14)
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo esperar, Sentry Log Evasion chão:14)
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Evasion chão:14)
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Evasion chão:14)
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Evasion chão:14)
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo esperar, Sentry Log Evasion chão:14)
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Evasion chão:14)
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Evasion chão:14)
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Evasion chão:14)
+EVENTO andar 16 (4k): comeu mystery meat
+EVENTO andar 16 (4k): MORREU (nível 13, perto de ninguém, fazendo fugir do gás/fogo, gás:ToxicGas Log Furor Arcana chão:1)
 EVENTO andar 16 (4k): FALTOU COMIDA (ganhou uma ração)
 EVENTO andar 16 (4k): comeu ration of food
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo luta com gnoll scout, Log Evasion chão:14)
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Evasion chão:14)
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Evasion chão:14)
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo esperar, Log Evasion chão:14)
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Evasion chão:14)
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Evasion chão:14)
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Evasion chão:14)
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Evasion chão:14)
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Evasion chão:14)
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Evasion chão:14)
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo esperar, Log Evasion chão:14)
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Evasion chão:14)
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Evasion chão:14)
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Evasion chão:14)
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo esperar, Log Evasion chão:14)
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Evasion chão:14)
-EVENTO andar 16 (4k): MORREU (nível 12, perto de sewer crab, fazendo esperar, Crab Log Evasion Berserk chão:14)
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo esperar, Log Evasion Berserk chão:14)
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Evasion Berserk chão:14)
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo esperar, Log Evasion Berserk chão:14)
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Evasion Berserk chão:14)
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Evasion Berserk chão:14)
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Evasion Berserk chão:14)
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Evasion Berserk chão:14)
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Evasion Berserk chão:14)
-EVENTO andar 16 (4k): JOGO PAROU (pronto=false ação=null paralisado=0 movendo=false efeitos=Regeneration Hunger State Log Evasion QuestState Berserk  janelas=)
-EVENTO andar 16 (4k): TRAVOU (o jogo parou): desce pela escada
-JOGADOR andar=16 nome=4k nivel=12 vida=75 turnos=865 mortos=6 dado=133 tomado=1417 mortes=73 itens=0 ouro=113 seg=25
+EVENTO andar 16 (4k): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 16 (4k): comeu ration of food
+EVENTO andar 16 (4k): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 16 (4k): comeu ration of food
+EVENTO andar 16 (4k): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 16 (4k): comeu ration of food
+EVENTO andar 16 (4k): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 16 (4k): comeu ration of food
+EVENTO andar 16 (4k): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 16 (4k): comeu ration of food
+EVENTO andar 16 (4k): comeu mystery meat
+EVENTO andar 16 (4k): MORREU (nível 13, perto de ninguém, fazendo descer, Log Furor Arcana chão:8)
+EVENTO andar 16 (4k): FALTOU COMIDA (ganhou uma ração)
+JOGADOR andar=16 nome=4k nivel=13 vida=80 turnos=3055 mortos=64 dado=1524 tomado=420 mortes=2 itens=5 ouro=824 seg=71
+EVENTO andar 17 (4l): comeu blandfruit
+EVENTO andar 17 (4l): o jogo não deixou usar blandfruit
+EVENTO andar 17 (4l): comeu ration of food
+EVENTO andar 17 (4l): trocou de armadura: leather armor of bulk -> mail armor of displacement +3
+EVENTO andar 17 (4l): o jogo não deixou usar mail armor of displacement
 EVENTO andar 17 (4l): FALTOU COMIDA (ganhou uma ração)
 EVENTO andar 17 (4l): comeu ration of food
-EVENTO andar 17 (4l): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 17 (4l): comeu ration of food
-EVENTO andar 17 (4l): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 17 (4l): comeu ration of food
+EVENTO andar 17 (4l): comeu mystery meat
 EVENTO andar 17 (4l): TRAVOU (não achou a escada para 4m): desce pela escada
-JOGADOR andar=17 nome=4l nivel=12 vida=75 turnos=822 mortos=4 dado=92 tomado=30 mortes=0 itens=0 ouro=228 seg=23
+JOGADOR andar=17 nome=4l nivel=13 vida=80 turnos=536 mortos=4 dado=89 tomado=31 mortes=0 itens=2 ouro=824 seg=12
+EVENTO andar 18 (4m): trocou de armadura: leather armor of bulk -> mail armor of displacement +3
+EVENTO andar 18 (4m): o jogo não deixou usar mail armor of displacement
+EVENTO andar 18 (4m): comeu blandfruit
+EVENTO andar 18 (4m): o jogo não deixou usar blandfruit
+EVENTO andar 18 (4m): comeu mystery meat
 EVENTO andar 18 (4m): FALTOU COMIDA (ganhou uma ração)
 EVENTO andar 18 (4m): comeu ration of food
 EVENTO andar 18 (4m): FALTOU COMIDA (ganhou uma ração)
 EVENTO andar 18 (4m): comeu ration of food
-EVENTO andar 18 (4m): MORREU (nível 12, perto de Besta Tóxica, fazendo esperar, ToxicFrog Log Evasion Berserk chão:1)
-EVENTO andar 18 (4m): JOGO PAROU (pronto=false ação=null paralisado=0 movendo=false efeitos=Regeneration Hunger State Log Evasion QuestState Berserk  janelas=)
-EVENTO andar 18 (4m): TRAVOU (o jogo parou): desce pela escada
-JOGADOR andar=18 nome=4m nivel=12 vida=75 turnos=735 mortos=17 dado=432 tomado=131 mortes=1 itens=0 ouro=416 seg=27
-EVENTO andar 19 (4n): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 19 (4n): comeu ration of food
-EVENTO andar 19 (4n): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 19 (4n): comeu ration of food
-EVENTO andar 19 (4n): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 19 (4n): comeu ration of food
-EVENTO andar 19 (4n): colocou ring of evasion
-EVENTO andar 19 (4n): JOGO PAROU (pronto=false ação=null paralisado=0 movendo=false efeitos=Regeneration Hunger State Log Evasion QuestState Evasion  janelas=)
-EVENTO andar 19 (4n): TRAVOU (o jogo parou): desce pela escada
-JOGADOR andar=19 nome=4n nivel=12 vida=75 turnos=832 mortos=9 dado=201 tomado=51 mortes=0 itens=1 ouro=416 seg=23
-EVENTO andar 20 (4o): MORREU (nível 12, perto de giant piranha, fazendo luta com giant piranha, Piranha Piranha CustomMob Log Evasion Evasion Berserk chão:14)
-EVENTO andar 20 (4o): MORREU (nível 12, perto de giant piranha, fazendo esperar, Piranha Piranha CustomMob Log Evasion Evasion Berserk chão:14)
-EVENTO andar 20 (4o): MORREU (nível 12, perto de giant piranha, fazendo luta com giant piranha, Piranha Piranha CustomMob Log Evasion Evasion Berserk chão:14)
-EVENTO andar 20 (4o): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 20 (4o): comeu ration of food
-EVENTO andar 20 (4o): MORREU (nível 12, perto de sewer snake, fazendo luta com giant piranha, Snake Piranha CustomMob Log Evasion Evasion Berserk chão:14)
-EVENTO andar 20 (4o): MORREU (nível 12, perto de giant piranha, fazendo luta com giant piranha, Piranha CustomMob Log Evasion Evasion Berserk chão:14)
-EVENTO andar 20 (4o): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 20 (4o): comeu ration of food
-EVENTO andar 20 (4o): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 20 (4o): comeu ration of food
-EVENTO andar 20 (4o): JOGO PAROU (pronto=true ação=null paralisado=0 movendo=false efeitos=Regeneration Hunger State Log Evasion QuestState Evasion Berserk  janelas=)
-EVENTO andar 20 (4o): TRAVOU (o jogo parou): desce pela escada
-JOGADOR andar=20 nome=4o nivel=12 vida=75 turnos=784 mortos=13 dado=385 tomado=184 mortes=5 itens=0 ouro=549 seg=25
-EVENTO andar 21 (4p): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 21 (4p): comeu ration of food
-EVENTO andar 21 (4p): comeu ration of food
-EVENTO andar 21 (4p): JOGO PAROU (pronto=true ação=null paralisado=0 movendo=false efeitos=Regeneration Hunger State Log Evasion QuestState Evasion Berserk  janelas=)
-EVENTO andar 21 (4p): TRAVOU (o jogo parou): desce pela escada
-JOGADOR andar=21 nome=4p nivel=13 vida=80 turnos=745 mortos=18 dado=308 tomado=103 mortes=0 itens=3 ouro=889 seg=24
-EVENTO andar 22 (4q): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 22 (4q): comeu ration of food
-EVENTO andar 22 (4q): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 22 (4q): comeu ration of food
-EVENTO andar 22 (4q): trocou de arma: worn shortsword -> annoying sickle +1
-EVENTO andar 22 (4q): trocou de arma: annoying sickle -> worn shortsword +1
-EVENTO andar 22 (4q): trocou de arma: worn shortsword -> annoying sickle +1
-EVENTO andar 22 (4q): TRAVOU (não achou a escada para 4r): desce pela escada
-JOGADOR andar=22 nome=4q nivel=13 vida=80 turnos=673 mortos=6 dado=96 tomado=18 mortes=0 itens=1 ouro=1014 seg=19
-EVENTO andar 23 (4r): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 23 (4r): comeu ration of food
-EVENTO andar 23 (4r): destravou o turno (0 bonecos parados, 20ª vez)
-EVENTO andar 23 (4r): MORREU (nível 13, perto de Besta Tóxica, fazendo esperar, ToxicFrog Log Evasion Evasion Berserk chão:29)
-EVENTO andar 23 (4r): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 23 (4r): comeu ration of food
-EVENTO andar 23 (4r): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 23 (4r): comeu ration of food
-EVENTO andar 23 (4r): comeu mystery meat
-EVENTO andar 23 (4r): JOGO PAROU (pronto=false ação=null paralisado=0 movendo=false efeitos=Regeneration Hunger State Log Evasion QuestState Evasion Poison Berserk  janelas=)
-EVENTO andar 23 (4r): TRAVOU (o jogo parou): desce pela escada
-JOGADOR andar=23 nome=4r nivel=13 vida=80 turnos=784 mortos=26 dado=752 tomado=167 mortes=1 itens=2 ouro=1014 seg=27
-EVENTO andar 24 (4s): trocou de arma: annoying sickle -> worn shortsword +1
-EVENTO andar 24 (4s): trocou de arma: worn shortsword -> annoying sickle +1
-EVENTO andar 24 (4s): trocou de arma: annoying sickle -> worn shortsword +1
-EVENTO andar 24 (4s): trocou de arma: worn shortsword -> annoying sickle +1
-EVENTO andar 24 (4s): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 24 (4s): comeu ration of food
-EVENTO andar 24 (4s): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 24 (4s): comeu ration of food
-EVENTO andar 24 (4s): trocou de arma: annoying sickle -> worn shortsword +1
-EVENTO andar 24 (4s): trocou de arma: worn shortsword -> annoying sickle +1
-EVENTO andar 24 (4s): comeu mystery meat
-EVENTO andar 24 (4s): JOGO PAROU (pronto=true ação=null paralisado=0 movendo=false efeitos=Regeneration Hunger State Log Evasion QuestState Evasion  janelas=)
-EVENTO andar 24 (4s): TRAVOU (o jogo parou): desce pela escada
-JOGADOR andar=24 nome=4s nivel=13 vida=80 turnos=904 mortos=8 dado=222 tomado=47 mortes=0 itens=2 ouro=1014 seg=26
-EVENTO andar 25 (4t): comprou scroll of upgrade por 600
-EVENTO andar 25 (4t): melhorou sickle para +2
-EVENTO andar 25 (4t): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 25 (4t): comeu ration of food
-EVENTO andar 25 (4t): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 25 (4t): comeu ration of food
-EVENTO andar 25 (4t): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 25 (4t): comeu ration of food
-EVENTO andar 25 (4t): JOGO PAROU (pronto=false ação=null paralisado=0 movendo=false efeitos=Regeneration Hunger State Log Evasion QuestState Evasion Berserk Charger  janelas=)
-EVENTO andar 25 (4t): TRAVOU (o jogo parou): desce pela escada
-JOGADOR andar=25 nome=4t nivel=14 vida=85 turnos=831 mortos=28 dado=766 tomado=120 mortes=0 itens=1 ouro=414 seg=26
-EVENTO andar 26 (4z0): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 26 (4z0): comeu ration of food
-EVENTO andar 26 (4z0): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 26 (4z0): comeu ration of food
-EVENTO andar 26 (4z0): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 26 (4z0): comeu ration of food
-EVENTO andar 26 (4z0): JOGO PAROU (pronto=false ação=null paralisado=0 movendo=false efeitos=Regeneration Hunger State Log Evasion QuestState Evasion Charger  janelas=)
-EVENTO andar 26 (4z0): TRAVOU (o jogo parou): desce pela escada
-JOGADOR andar=26 nome=4z0 nivel=14 vida=85 turnos=843 mortos=19 dado=485 tomado=76 mortes=0 itens=0 ouro=414 seg=25
-EVENTO andar 27 (5): MORREU (nível 14, perto de Goo, fazendo luta com Goo, Goo Log Evasion Evasion LockedFloor Berserk Ooze chão:6)
-EVENTO andar 27 (5): MORREU (nível 14, perto de Goo, fazendo esperar, Goo Log Evasion Evasion LockedFloor Berserk Ooze chão:6)
-EVENTO andar 27 (5): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 27 (5): comeu ration of food
-JOGADOR andar=27 nome=5 nivel=14 vida=85 turnos=0 mortos=1 dado=177 tomado=103 mortes=2 itens=0 ouro=414 seg=11
-JOGADOR fim (tempo acabou) WARRIOR andar=27 nivel=14 mortes=131 primeira_morte_andar=3 faltou_comida=53 missoes=0/0 gastou=600 vendeu=0 runa=0 desmontou=0 forjou=0 minutos=10 build=sickle +2 | cloth armor +1
+EVENTO andar 18 (4m): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 18 (4m): comeu ration of food
+JOGADOR andar=18 nome=4m nivel=13 vida=80 turnos=1068 mortos=19 dado=505 tomado=142 mortes=0 itens=0 ouro=897 seg=28
+JOGADOR fim (tempo acabou) WARRIOR andar=18 nivel=13 mortes=60 primeira_morte_andar=3 faltou_comida=70 missoes=0/0 gastou=1225 vendeu=0 runa=0 desmontou=0 forjou=0 minutos=12 build=sacrificial worn shortsword +4 | leather armor of bulk +3
 AVISO erros registrados no teste: 0
 FIM
