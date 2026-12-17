@@ -279,7 +279,7 @@ public class Explorador {
 				travel(back, "voltou do povoado");
 				return;
 			}
-		} else if (shopTarget(hero) != null || benchTask(hero) || alchemyTask(hero)) {
+		} else if (shopTarget(hero) != null || benchTask(hero) || alchemyTask(hero) || doorTask(hero)) {
 			return;
 		}
 
@@ -569,6 +569,42 @@ public class Explorador {
 		return false;
 	}
 
+	// ---------- portas trancadas ----------
+
+	private static int doorsOpened, lastDoor = -1;
+
+	/** porta trancada já vista e com a chave na mão (ou Chave Esqueleto): vai abrir. O laboratório (caldeirão) fica atrás de uma. */
+	private static boolean doorTask(Hero hero) {
+		if (lastDoor >= 0 && lastDoor < Dungeon.level.length() && Dungeon.level.map[lastDoor] != com.qsr.customspd.levels.Terrain.LOCKED_DOOR
+				&& Dungeon.level.map[lastDoor] != com.qsr.customspd.levels.Terrain.CRYSTAL_DOOR) {
+			doorsOpened++;
+			event("ABRIU porta trancada");
+			lastDoor = -1;
+		}
+		boolean master = com.qsr.customspd.james.MasterKey.ready(hero) != null;
+		boolean iron = master || com.qsr.customspd.journal.Notes.keyCount(new com.qsr.customspd.items.keys.IronKey(Dungeon.levelName)) > 0;
+		boolean crystal = master || com.qsr.customspd.journal.Notes.keyCount(new com.qsr.customspd.items.keys.CrystalKey(Dungeon.levelName)) > 0;
+		if (!iron && !crystal) return false;
+		boolean[] pass = known();
+		PathFinder.buildDistanceMap(hero.pos, pass);
+		int best = -1, bestD = Integer.MAX_VALUE;
+		for (int i = 0; i < Dungeon.level.length(); i++) {
+			int t = Dungeon.level.map[i];
+			boolean ok = (t == com.qsr.customspd.levels.Terrain.LOCKED_DOOR && iron) || (t == com.qsr.customspd.levels.Terrain.CRYSTAL_DOOR && crystal);
+			if (!ok || ignore.contains(i) || !(Dungeon.level.visited[i] || Dungeon.level.mapped[i])) continue;
+			for (int o : PathFinder.NEIGHBOURS4) {
+				int c = i + o;
+				if (c < 0 || c >= Dungeon.level.length() || PathFinder.distance[c] == Integer.MAX_VALUE) continue;
+				if (PathFinder.distance[c] < bestD) { bestD = PathFinder.distance[c]; best = i; }
+			}
+		}
+		if (best < 0) return false;
+		lastDoing = "abrir porta trancada";
+		lastDoor = best;
+		go(hero, best);
+		return true;
+	}
+
 	// ---------- povoados e missões ----------
 
 	private static int pendingTown = -1;
@@ -690,6 +726,7 @@ public class Explorador {
 		shopsDone.clear();
 		benchDone.clear();
 		alchemyDone = false;
+		lastDoor = -1;
 		waitLogs = 0;
 		talked.clear();
 		shopMob = null;
@@ -726,7 +763,7 @@ public class Explorador {
 		if (floor != null) writeFloor();
 		Hero h = Dungeon.hero;
 		AutoTest.log("JOGADOR fim (" + why + ") " + h.heroClass + " andar=" + floorNumber + " nivel=" + h.lvl + " mortes=" + deaths
-				+ " primeira_morte_andar=" + firstDeath + " faltou_comida=" + noFood + " missoes=" + questsDone + "/" + questsTaken + " gastou=" + spent + " vendeu=" + earned + " runa=" + runeUses + " desmontou=" + salvaged + " forjou=" + forged + " poderes=" + powersUsed.toString().replace(',', ';') + " alquimia=" + brews.toString().replace(',', ';') + " minutos=" + (System.currentTimeMillis() - startMs) / 60000
+				+ " primeira_morte_andar=" + firstDeath + " faltou_comida=" + noFood + " missoes=" + questsDone + "/" + questsTaken + " gastou=" + spent + " vendeu=" + earned + " runa=" + runeUses + " desmontou=" + salvaged + " forjou=" + forged + " poderes=" + powersUsed.toString().replace(',', ';') + " alquimia=" + brews.toString().replace(',', ';') + " portas=" + doorsOpened + " sementes=" + countOf(Dungeon.hero, com.qsr.customspd.plants.Plant.Seed.class) + " minutos=" + (System.currentTimeMillis() - startMs) / 60000
 				+ " build=" + (judge == null ? "" : judge.build()));
 		AutoTest.finish();
 	}

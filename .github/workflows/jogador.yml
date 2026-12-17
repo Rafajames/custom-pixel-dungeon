@@ -55,7 +55,12 @@ jobs:
           export JAMES_CLASSE=${{ matrix.classe }}
           M="${{ github.event.inputs.minutos }}"; [ -z "$M" ] && M=120; [ "$M" -lt 1 ] && M=1; [ "$M" -gt 330 ] && M=330
           export JAMES_TEMPO=$M
-          timeout $(( M * 60 + 600 )) xvfb-run -a -s "-screen 0 1280x800x24" bash gradlew desktop:debug --no-daemon > resultado/log.txt 2>&1 || true
+          for vez in 1 2 3; do
+            timeout $(( M * 60 + 600 )) xvfb-run -a -s "-screen 0 1280x800x24" bash gradlew desktop:debug --no-daemon > resultado/log.txt 2>&1 || true
+            # falha conhecida do runner (textura não carrega na abertura): joga de novo
+            grep -q "textura nao carregou" resultado/log.txt && ! grep -q "JOGADOR fim" resultado/log.txt || break
+            echo "textura não carregou, tentando de novo ($vez)"
+          done
           mv resultado/relatorio.txt resultado/relatorio_${{ matrix.classe }}.txt 2>/dev/null || true
           grep -E "JOGADOR fim|Exception" resultado/log.txt | tail -5 || true
       - uses: actions/upload-artifact@v5
