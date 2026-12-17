@@ -161,6 +161,11 @@ public class Explorador {
 			if (firstDeath == 0) firstDeath = floorNumber;
 			Mob e = nearestEnemy(hero);
 			event("MORREU (nível " + hero.lvl + ", perto de " + (e == null ? "ninguém" : e.name()) + ", fazendo " + lastDoing + ", " + why(hero) + ")");
+			// morreu demais no mesmo andar: um jogador desistiria e seguiria em frente
+			if (deathsFloor >= 12) {
+				stuck("morreu " + deathsFloor + " vezes aqui (último: " + (e == null ? "algo que não via" : e.name()) + ")");
+				return;
+			}
 		}
 		ankhsBefore = hero.belongings.getAllItems(Ankh.class).size();
 		track();
@@ -250,7 +255,7 @@ public class Explorador {
 
 		// sem inimigos à vista: descansa se estiver machucado
 		Hunger hunger = hero.buff(Hunger.class);
-		if (hero.HP < hero.HT * 0.75f && (hunger == null || !hunger.isStarving()) && !hurtingBuff(hero) && !harmful(hero.pos)) {
+		if (hero.HP < hero.HT * 0.75f && (hunger == null || !hunger.isStarving()) && !hurtingBuff(hero) && !harmful(hero.pos) && hurtFrames > 20) {
 			lastDoing = "descanso";
 			hero.rest(false);
 			return;
@@ -622,7 +627,7 @@ public class Explorador {
 		int bag = bagSize(h);
 		if (bag > bagCount) items += bag - bagCount;
 		bagCount = bag;
-		if (h.HP < lastHeroHP) taken += lastHeroHP - h.HP;
+		if (h.HP < lastHeroHP) { taken += lastHeroHP - h.HP; hurtFrames = 0; } else hurtFrames++;
 		lastHeroHP = h.HP;
 		HashSet<Integer> alive = new HashSet<>();
 		for (Mob m : Dungeon.level.mobs) {
@@ -933,7 +938,7 @@ public class Explorador {
 		}
 	}
 
-	private static int lastLvl, noTime, watchFrames, unstuck, waitLogs;
+	private static int lastLvl, noTime, watchFrames, unstuck, waitLogs, hurtFrames;
 
 	/** relógio do jogo ao vivo (Statistics.duration só anda quando o jogo acerta o tempo, nas trocas de andar) */
 	private static float clock() {
