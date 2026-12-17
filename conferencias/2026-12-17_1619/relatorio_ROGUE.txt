@@ -1,0 +1,464 @@
+JOGADOR inicio ROGUE limite 10 min
+JOGADOR andar=1 nome=Town nivel=1 vida=20 turnos=119 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=2
+EVENTO andar 2 (1): trocou de arma: dagger -> spear +1
+EVENTO andar 2 (1): trocou de arma: spear -> dagger +0
+EVENTO andar 2 (1): trocou de arma: dagger -> spear +1
+EVENTO andar 2 (1): trocou de arma: spear -> dagger +0
+EVENTO andar 2 (1): trocou de arma: dagger -> spear +1
+EVENTO andar 2 (1): bebeu potion of strength
+EVENTO andar 2 (1): melhorou cloth armor para +1
+JOGADOR andar=2 nome=1 nivel=2 vida=25 turnos=290 mortos=9 dado=83 tomado=22 mortes=0 itens=14 ouro=66 seg=6
+EVENTO andar 3 (2): comeu ration of food
+EVENTO andar 3 (2): MORREU (nível 3, perto de Besta Tóxica, fazendo luta com Besta Tóxica, ToxicFrog cloakRecharge Log CachedRationsDropped chão:29)
+EVENTO andar 3 (2): destravou o turno (0 bonecos parados, 1ª vez)
+EVENTO andar 3 (2): comeu ration of food
+EVENTO andar 3 (2): melhorou spear para +2
+EVENTO andar 3 (2): comeu mystery meat
+JOGADOR andar=3 nome=2 nivel=4 vida=35 turnos=634 mortos=21 dado=344 tomado=61 mortes=1 itens=15 ouro=141 seg=15
+EVENTO andar 4 (3): comeu mystery meat
+EVENTO andar 4 (3): comeu mystery meat
+EVENTO andar 4 (3): destravou o turno (0 bonecos parados, 2ª vez)
+EVENTO andar 4 (3): comeu ration of food
+JOGADOR andar=4 nome=3 nivel=5 vida=40 turnos=448 mortos=16 dado=219 tomado=47 mortes=0 itens=8 ouro=141 seg=10
+EVENTO andar 5 (4): melhorou cloth armor para +2
+EVENTO andar 5 (4): comeu ration of food
+EVENTO andar 5 (4): destravou o turno (0 bonecos parados, 3ª vez)
+JOGADOR andar=5 nome=4 nivel=6 vida=45 turnos=388 mortos=15 dado=239 tomado=33 mortes=0 itens=12 ouro=363 seg=8
+EVENTO andar 6 (4a): comeu mystery meat
+EVENTO andar 6 (4a): bebeu Poção de Cura com 14/50 contra wraith
+EVENTO andar 6 (4a): destravou o turno (0 bonecos parados, 4ª vez)
+EVENTO andar 6 (4a): comeu candy cane
+EVENTO andar 6 (4a): bebeu Poção de Cura com 4/50 contra wraith
+EVENTO andar 6 (4a): bebeu Poção de Cura com 13/50 contra wraith
+EVENTO andar 6 (4a): MORREU (nível 7, perto de wraith, fazendo esperar, Wraith Wraith cloakRecharge Log CachedRationsDropped chão:2)
+EVENTO andar 6 (4a): MORREU (nível 7, perto de wraith, fazendo luta com wraith, Wraith Wraith cloakRecharge Log CachedRationsDropped chão:2)
+EVENTO andar 6 (4a): MORREU (nível 7, perto de wraith, fazendo luta com wraith, Wraith CustomMob cloakRecharge Log CachedRationsDropped chão:2)
+EVENTO andar 6 (4a): MORREU (nível 7, perto de wraith, fazendo luta com wraith, Wraith CustomMob cloakRecharge Log CachedRationsDropped chão:2)
+EVENTO andar 6 (4a): MORREU (nível 7, perto de wraith, fazendo luta com wraith, Wraith CustomMob cloakRecharge Log CachedRationsDropped chão:2)
+EVENTO andar 6 (4a): MORREU (nível 7, perto de Cockroach, fazendo luta com Cockroach, CustomMob Swarm cloakRecharge Log CachedRationsDropped chão:2)
+EVENTO andar 6 (4a): JOGO PAROU (pronto=true ação=null paralisado=0 movendo=false efeitos=Regeneration Hunger cloakRecharge State Log CachedRationsDropped Charger Charger  janelas=)
+EVENTO andar 6 (4a): TRAVOU (o jogo parou): desce pela escada
+JOGADOR andar=6 nome=4a nivel=7 vida=50 turnos=732 mortos=33 dado=382 tomado=250 mortes=6 itens=3 ouro=599 seg=20
+EVENTO andar 7 (4b): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 7 (4b): TRAVOU (não achou a escada para 4c): desce pela escada
+JOGADOR andar=7 nome=4b nivel=7 vida=50 turnos=50 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=599 seg=0
+EVENTO andar 8 (4c): comeu ration of food
+EVENTO andar 8 (4c): comeu mystery meat
+EVENTO andar 8 (4c): MORREU (nível 8, perto de ninguém, fazendo pegar item, cloakRecharge Log CachedRationsDropped Burning chão:9)
+EVENTO andar 8 (4c): destravou o turno (0 bonecos parados, 5ª vez)
+EVENTO andar 8 (4c): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 8 (4c): comeu ration of food
+EVENTO andar 8 (4c): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 8 (4c): comeu ration of food
+EVENTO andar 8 (4c): JOGO PAROU (pronto=true ação=null paralisado=0 movendo=false efeitos=Regeneration Hunger cloakRecharge State Log CachedRationsDropped Charger Charger  janelas=)
+EVENTO andar 8 (4c): TRAVOU (o jogo parou): desce pela escada
+JOGADOR andar=8 nome=4c nivel=8 vida=55 turnos=810 mortos=36 dado=970 tomado=102 mortes=1 itens=5 ouro=599 seg=22
+EVENTO andar 9 (4d): trocou de arma: spear -> dirk +1
+EVENTO andar 9 (4d): trocou de arma: dirk -> spear +2
+EVENTO andar 9 (4d): MORREU (nível 9, perto de Caranguejo Couraçado, fazendo luta com Caranguejo Couraçado, ArmoredCrab Swarm CustomMob Swarm cloakRecharge Log CachedRationsDropped chão:6)
+EVENTO andar 9 (4d): MORREU (nível 9, perto de Firefly, fazendo luta com Firefly, CustomMob Swarm cloakRecharge Log CachedRationsDropped chão:6)
+EVENTO andar 9 (4d): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 9 (4d): comeu ration of food
+EVENTO andar 9 (4d): trocou de armadura: cloth armor -> leather armor +1
+EVENTO andar 9 (4d): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 9 (4d): comeu ration of food
+EVENTO andar 9 (4d): trocou de arma: spear -> dirk +1
+EVENTO andar 9 (4d): trocou de arma: dirk -> spear +2
+EVENTO andar 9 (4d): JOGO PAROU (pronto=true ação=null paralisado=0 movendo=false efeitos=Regeneration Hunger cloakRecharge State Log CachedRationsDropped Charger Charger QuestState  janelas=)
+EVENTO andar 9 (4d): TRAVOU (o jogo parou): desce pela escada
+JOGADOR andar=9 nome=4d nivel=9 vida=60 turnos=816 mortos=22 dado=713 tomado=105 mortes=2 itens=1 ouro=599 seg=21
+EVENTO andar 10 (4e): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 10 (4e): comeu ration of food
+EVENTO andar 10 (4e): trocou de arma: spear -> dirk +1
+EVENTO andar 10 (4e): trocou de arma: dirk -> spear +2
+EVENTO andar 10 (4e): trocou de arma: spear -> dirk +1
+EVENTO andar 10 (4e): trocou de arma: dirk -> spear +2
+EVENTO andar 10 (4e): trocou de arma: spear -> dirk +1
+EVENTO andar 10 (4e): trocou de arma: dirk -> spear +2
+EVENTO andar 10 (4e): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 10 (4e): comeu ration of food
+EVENTO andar 10 (4e): trocou de arma: spear -> dirk +1
+EVENTO andar 10 (4e): trocou de arma: dirk -> spear +2
+EVENTO andar 10 (4e): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 10 (4e): comeu ration of food
+EVENTO andar 10 (4e): trocou de arma: spear -> dirk +1
+EVENTO andar 10 (4e): trocou de arma: dirk -> spear +2
+EVENTO andar 10 (4e): trocou de arma: spear -> dirk +1
+EVENTO andar 10 (4e): JOGO PAROU (pronto=false ação=null paralisado=0 movendo=false efeitos=Regeneration Hunger cloakRecharge State Log CachedRationsDropped Charger Charger QuestState Charger  janelas=)
+EVENTO andar 10 (4e): TRAVOU (o jogo parou): desce pela escada
+JOGADOR andar=10 nome=4e nivel=10 vida=65 turnos=822 mortos=38 dado=1086 tomado=79 mortes=0 itens=5 ouro=599 seg=22
+EVENTO andar 11 (4f): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 11 (4f): comeu ration of food
+EVENTO andar 11 (4f): trocou de arma: dirk -> spear +2
+EVENTO andar 11 (4f): trocou de arma: spear -> dirk +1
+EVENTO andar 11 (4f): trocou de arma: dirk -> spear +2
+EVENTO andar 11 (4f): bebeu potion of experience
+EVENTO andar 11 (4f): trocou de arma: spear -> dirk +1
+EVENTO andar 11 (4f): trocou de arma: dirk -> spear +2
+EVENTO andar 11 (4f): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 11 (4f): comeu ration of food
+EVENTO andar 11 (4f): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 11 (4f): comeu ration of food
+EVENTO andar 11 (4f): JOGO PAROU (pronto=true ação=null paralisado=0 movendo=false efeitos=Regeneration Hunger cloakRecharge State Log CachedRationsDropped Charger Charger QuestState Charger MagicCharge  janelas=)
+EVENTO andar 11 (4f): TRAVOU (o jogo parou): desce pela escada
+JOGADOR andar=11 nome=4f nivel=11 vida=70 turnos=818 mortos=35 dado=819 tomado=79 mortes=0 itens=3 ouro=599 seg=20
+EVENTO andar 12 (4g): comeu ration of food
+EVENTO andar 12 (4g): trocou de arma: spear -> dirk +1
+EVENTO andar 12 (4g): trocou de arma: dirk -> spear +2
+EVENTO andar 12 (4g): trocou de arma: spear -> dirk +1
+EVENTO andar 12 (4g): trocou de arma: dirk -> spear +2
+EVENTO andar 12 (4g): TRAVOU (não achou a escada para 4h): desce pela escada
+JOGADOR andar=12 nome=4g nivel=11 vida=70 turnos=378 mortos=10 dado=265 tomado=23 mortes=0 itens=0 ouro=599 seg=8
+EVENTO andar 13 (4h): subclasse ASSASSIN
+EVENTO andar 13 (4h): comeu ration of food
+EVENTO andar 13 (4h): trocou de arma: spear -> dirk +1
+EVENTO andar 13 (4h): trocou de arma: dirk -> spear +2
+EVENTO andar 13 (4h): comeu mystery meat
+EVENTO andar 13 (4h): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 13 (4h): comeu ration of food
+EVENTO andar 13 (4h): trocou de arma: spear -> dirk +1
+EVENTO andar 13 (4h): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 13 (4h): comeu ration of food
+EVENTO andar 13 (4h): JOGO PAROU (pronto=false ação=null paralisado=0 movendo=false efeitos=Regeneration Hunger cloakRecharge State Log CachedRationsDropped Charger Charger QuestState Charger  janelas=)
+EVENTO andar 13 (4h): TRAVOU (o jogo parou): desce pela escada
+JOGADOR andar=13 nome=4h nivel=12 vida=75 turnos=898 mortos=17 dado=338 tomado=87 mortes=0 itens=2 ouro=599 seg=21
+EVENTO andar 14 (4i): trocou de arma: dirk -> spear +2
+EVENTO andar 14 (4i): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 14 (4i): comeu ration of food
+EVENTO andar 14 (4i): comeu candy cane
+EVENTO andar 14 (4i): trocou de arma: spear -> dirk +1
+EVENTO andar 14 (4i): trocou de arma: dirk -> spear +2
+EVENTO andar 14 (4i): trocou de arma: spear -> dirk +1
+EVENTO andar 14 (4i): trocou de arma: dirk -> spear +2
+EVENTO andar 14 (4i): trocou de arma: spear -> dirk +1
+EVENTO andar 14 (4i): trocou de arma: dirk -> spear +2
+EVENTO andar 14 (4i): trocou de arma: spear -> dirk +1
+EVENTO andar 14 (4i): trocou de arma: dirk -> spear +2
+EVENTO andar 14 (4i): trocou de arma: spear -> dirk +1
+EVENTO andar 14 (4i): trocou de arma: dirk -> spear +2
+EVENTO andar 14 (4i): trocou de arma: spear -> dirk +1
+EVENTO andar 14 (4i): comeu mystery meat
+EVENTO andar 14 (4i): trocou de arma: dirk -> spear +2
+EVENTO andar 14 (4i): JOGO PAROU (pronto=false ação=null paralisado=0 movendo=false efeitos=Regeneration Hunger cloakRecharge State Log CachedRationsDropped Charger Charger QuestState Charger Charger  janelas=)
+EVENTO andar 14 (4i): TRAVOU (o jogo parou): desce pela escada
+JOGADOR andar=14 nome=4i nivel=12 vida=75 turnos=885 mortos=25 dado=541 tomado=95 mortes=0 itens=6 ouro=671 seg=22
+EVENTO andar 15 (4j): comprou elixir of might por 450
+EVENTO andar 15 (4j): comprou Fragmentos por 175
+EVENTO andar 15 (4j): trocou de arma: spear -> dirk +1
+EVENTO andar 15 (4j): trocou de arma: dirk -> spear +2
+EVENTO andar 15 (4j): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 15 (4j): comeu ration of food
+EVENTO andar 15 (4j): trocou de arma: spear -> dirk +1
+EVENTO andar 15 (4j): trocou de arma: dirk -> spear +2
+EVENTO andar 15 (4j): MORREU (nível 12, perto de wraith, fazendo luta com wraith, Wraith Wraith Wraith Wraith cloakRecharge Log CachedRationsDropped chão:2)
+EVENTO andar 15 (4j): MORREU (nível 12, perto de wraith, fazendo luta com wraith, Wraith Wraith Wraith cloakRecharge Log CachedRationsDropped chão:2)
+EVENTO andar 15 (4j): MORREU (nível 12, perto de wraith, fazendo luta com wraith, Wraith cloakRecharge Log CachedRationsDropped chão:2)
+EVENTO andar 15 (4j): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 15 (4j): comeu ration of food
+EVENTO andar 15 (4j): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 15 (4j): comeu ration of food
+EVENTO andar 15 (4j): JOGO PAROU (pronto=true ação=null paralisado=0 movendo=false efeitos=Regeneration Hunger cloakRecharge State Log CachedRationsDropped Charger Charger QuestState Charger Charger  janelas=)
+EVENTO andar 15 (4j): TRAVOU (o jogo parou): desce pela escada
+JOGADOR andar=15 nome=4j nivel=12 vida=75 turnos=804 mortos=23 dado=397 tomado=131 mortes=3 itens=1 ouro=46 seg=19
+EVENTO andar 16 (4k): comeu mystery meat
+EVENTO andar 16 (4k): trocou de arma: spear -> dirk +1
+EVENTO andar 16 (4k): trocou de arma: dirk -> spear +2
+EVENTO andar 16 (4k): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 16 (4k): comeu ration of food
+EVENTO andar 16 (4k): trocou de arma: spear -> dirk +1
+EVENTO andar 16 (4k): trocou de arma: dirk -> spear +2
+EVENTO andar 16 (4k): trocou de arma: spear -> dirk +1
+EVENTO andar 16 (4k): trocou de arma: dirk -> spear +2
+EVENTO andar 16 (4k): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 16 (4k): comeu ration of food
+EVENTO andar 16 (4k): trocou de arma: spear -> dirk +1
+EVENTO andar 16 (4k): trocou de arma: dirk -> spear +2
+EVENTO andar 16 (4k): comeu mystery meat
+EVENTO andar 16 (4k): JOGO PAROU (pronto=true ação=null paralisado=0 movendo=false efeitos=Regeneration Hunger cloakRecharge State Log CachedRationsDropped Charger Charger QuestState Charger Charger  janelas=)
+EVENTO andar 16 (4k): TRAVOU (o jogo parou): desce pela escada
+JOGADOR andar=16 nome=4k nivel=12 vida=75 turnos=863 mortos=18 dado=422 tomado=89 mortes=0 itens=2 ouro=46 seg=20
+EVENTO andar 17 (4l): trocou de arma: spear -> dirk +1
+EVENTO andar 17 (4l): trocou de arma: dirk -> spear +2
+EVENTO andar 17 (4l): trocou de arma: spear -> dirk +1
+EVENTO andar 17 (4l): TRAVOU (não achou a escada para 4m): desce pela escada
+JOGADOR andar=17 nome=4l nivel=12 vida=75 turnos=234 mortos=4 dado=94 tomado=10 mortes=0 itens=0 ouro=46 seg=5
+EVENTO andar 18 (4m): trocou de arma: dirk -> spear +2
+EVENTO andar 18 (4m): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 18 (4m): comeu ration of food
+EVENTO andar 18 (4m): trocou de arma: spear -> dirk +1
+EVENTO andar 18 (4m): trocou de arma: dirk -> spear +2
+EVENTO andar 18 (4m): trocou de arma: spear -> dirk +1
+EVENTO andar 18 (4m): trocou de arma: dirk -> spear +2
+EVENTO andar 18 (4m): comeu mystery meat
+EVENTO andar 18 (4m): trocou de arma: spear -> dirk +1
+EVENTO andar 18 (4m): trocou de arma: dirk -> spear +2
+EVENTO andar 18 (4m): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 18 (4m): comeu ration of food
+EVENTO andar 18 (4m): trocou de arma: spear -> dirk +1
+EVENTO andar 18 (4m): trocou de arma: dirk -> spear +2
+EVENTO andar 18 (4m): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 18 (4m): comeu ration of food
+EVENTO andar 18 (4m): JOGO PAROU (pronto=false ação=null paralisado=0 movendo=false efeitos=Regeneration Hunger cloakRecharge State Log CachedRationsDropped Charger Charger QuestState Charger Charger  janelas=)
+EVENTO andar 18 (4m): TRAVOU (o jogo parou): desce pela escada
+JOGADOR andar=18 nome=4m nivel=12 vida=75 turnos=881 mortos=22 dado=462 tomado=96 mortes=0 itens=4 ouro=245 seg=21
+EVENTO andar 19 (4n): comeu mystery meat
+EVENTO andar 19 (4n): trocou de arma: spear -> dirk +1
+EVENTO andar 19 (4n): trocou de arma: dirk -> spear +2
+EVENTO andar 19 (4n): trocou de arma: spear -> dirk +1
+EVENTO andar 19 (4n): trocou de arma: dirk -> spear +2
+EVENTO andar 19 (4n): trocou de arma: spear -> dirk +1
+EVENTO andar 19 (4n): trocou de arma: dirk -> spear +2
+EVENTO andar 19 (4n): trocou de arma: spear -> dirk +1
+EVENTO andar 19 (4n): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 19 (4n): comeu ration of food
+EVENTO andar 19 (4n): trocou de arma: dirk -> spear +2
+EVENTO andar 19 (4n): trocou de arma: spear -> dirk +1
+EVENTO andar 19 (4n): trocou de arma: dirk -> spear +2
+EVENTO andar 19 (4n): trocou de arma: spear -> dirk +1
+EVENTO andar 19 (4n): trocou de arma: dirk -> spear +2
+EVENTO andar 19 (4n): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 19 (4n): comeu ration of food
+EVENTO andar 19 (4n): trocou de arma: spear -> dirk +1
+EVENTO andar 19 (4n): trocou de arma: dirk -> spear +2
+EVENTO andar 19 (4n): JOGO PAROU (pronto=false ação=null paralisado=0 movendo=false efeitos=Regeneration Hunger cloakRecharge State Log CachedRationsDropped Charger Charger QuestState Charger Charger  janelas=)
+EVENTO andar 19 (4n): TRAVOU (o jogo parou): desce pela escada
+JOGADOR andar=19 nome=4n nivel=12 vida=75 turnos=863 mortos=17 dado=245 tomado=83 mortes=0 itens=1 ouro=245 seg=21
+EVENTO andar 20 (4o): comeu candy cane
+EVENTO andar 20 (4o): JOGO PAROU (pronto=true ação=null paralisado=0 movendo=false efeitos=Regeneration Hunger cloakRecharge State Log CachedRationsDropped Charger Charger QuestState Charger Charger  janelas=)
+EVENTO andar 20 (4o): TRAVOU (o jogo parou): desce pela escada
+JOGADOR andar=20 nome=4o nivel=12 vida=75 turnos=361 mortos=0 dado=0 tomado=0 mortes=0 itens=2 ouro=245 seg=18
+EVENTO andar 21 (4p): trocou de arma: spear -> dirk +1
+EVENTO andar 21 (4p): trocou de arma: dirk -> spear +2
+EVENTO andar 21 (4p): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 21 (4p): comeu ration of food
+EVENTO andar 21 (4p): trocou de arma: spear -> dirk +1
+EVENTO andar 21 (4p): trocou de arma: dirk -> spear +2
+EVENTO andar 21 (4p): trocou de arma: spear -> dirk +1
+EVENTO andar 21 (4p): trocou de arma: dirk -> spear +2
+EVENTO andar 21 (4p): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 21 (4p): comeu ration of food
+EVENTO andar 21 (4p): trocou de arma: spear -> dirk +1
+EVENTO andar 21 (4p): trocou de arma: dirk -> spear +2
+EVENTO andar 21 (4p): trocou de arma: spear -> dirk +1
+EVENTO andar 21 (4p): trocou de arma: dirk -> spear +2
+EVENTO andar 21 (4p): trocou de arma: spear -> dirk +1
+JOGADOR andar=21 nome=4p nivel=13 vida=80 turnos=638 mortos=25 dado=507 tomado=67 mortes=0 itens=2 ouro=672 seg=16
+EVENTO andar 22 (4q): trocou de arma: dirk -> spear +2
+EVENTO andar 22 (4q): TRAVOU (não achou a escada para 4r): desce pela escada
+JOGADOR andar=22 nome=4q nivel=13 vida=80 turnos=69 mortos=4 dado=78 tomado=3 mortes=0 itens=0 ouro=744 seg=1
+EVENTO andar 23 (4r): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 23 (4r): comeu ration of food
+EVENTO andar 23 (4r): JOGO PAROU (pronto=false ação=null paralisado=0 movendo=false efeitos=Regeneration Hunger cloakRecharge State Log CachedRationsDropped Charger Charger QuestState Charger Charger  janelas=)
+EVENTO andar 23 (4r): TRAVOU (o jogo parou): desce pela escada
+JOGADOR andar=23 nome=4r nivel=13 vida=80 turnos=318 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=744 seg=22
+EVENTO andar 24 (4s): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 24 (4s): comeu ration of food
+EVENTO andar 24 (4s): trocou de arma: spear -> dirk +1
+EVENTO andar 24 (4s): trocou de arma: dirk -> spear +2
+EVENTO andar 24 (4s): trocou de arma: spear -> dirk +1
+EVENTO andar 24 (4s): trocou de arma: dirk -> spear +2
+EVENTO andar 24 (4s): comeu ration of food
+EVENTO andar 24 (4s): trocou de arma: spear -> dirk +1
+EVENTO andar 24 (4s): trocou de arma: dirk -> spear +2
+EVENTO andar 24 (4s): trocou de arma: spear -> dirk +1
+EVENTO andar 24 (4s): trocou de arma: dirk -> spear +2
+EVENTO andar 24 (4s): MORREU (nível 13, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm Swarm cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 24 (4s): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 24 (4s): comeu ration of food
+EVENTO andar 24 (4s): trocou de arma: spear -> dirk +1
+EVENTO andar 24 (4s): trocou de arma: dirk -> spear +2
+EVENTO andar 24 (4s): JOGO PAROU (pronto=false ação=null paralisado=0 movendo=false efeitos=Regeneration Hunger cloakRecharge State Log CachedRationsDropped Charger Charger QuestState Charger Charger  janelas=)
+EVENTO andar 24 (4s): TRAVOU (o jogo parou): desce pela escada
+JOGADOR andar=24 nome=4s nivel=13 vida=80 turnos=843 mortos=28 dado=776 tomado=142 mortes=1 itens=1 ouro=1237 seg=22
+EVENTO andar 25 (4t): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 25 (4t): comeu ration of food
+EVENTO andar 25 (4t): comprou elixir of might por 450
+EVENTO andar 25 (4t): comprou scroll of upgrade por 600
+EVENTO andar 25 (4t): comprou Fragmentos por 175
+EVENTO andar 25 (4t): melhorou leather armor para +2
+EVENTO andar 25 (4t): destravou o turno (0 bonecos parados, 20ª vez)
+EVENTO andar 25 (4t): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 25 (4t): comeu ration of food
+EVENTO andar 25 (4t): colocou ring of luck
+EVENTO andar 25 (4t): trocou de arma: spear -> dirk +1
+EVENTO andar 25 (4t): trocou de arma: dirk -> spear +2
+EVENTO andar 25 (4t): trocou de arma: spear -> dirk +1
+EVENTO andar 25 (4t): trocou de arma: dirk -> spear +2
+EVENTO andar 25 (4t): trocou de arma: spear -> dirk +1
+EVENTO andar 25 (4t): trocou de arma: dirk -> spear +2
+EVENTO andar 25 (4t): comeu ration of food
+EVENTO andar 25 (4t): trocou de arma: spear -> dirk +1
+EVENTO andar 25 (4t): trocou de arma: dirk -> spear +2
+EVENTO andar 25 (4t): melhorou spear para +3
+EVENTO andar 25 (4t): comeu mystery meat
+EVENTO andar 25 (4t): JOGO PAROU (pronto=true ação=null paralisado=0 movendo=false efeitos=Regeneration Hunger cloakRecharge State Log CachedRationsDropped Charger Charger QuestState Charger Charger Luck  janelas=)
+EVENTO andar 25 (4t): TRAVOU (o jogo parou): desce pela escada
+JOGADOR andar=25 nome=4t nivel=13 vida=80 turnos=897 mortos=21 dado=624 tomado=61 mortes=0 itens=5 ouro=744 seg=20
+EVENTO andar 26 (4z0): trocou de arma: spear -> dirk +1
+EVENTO andar 26 (4z0): trocou de arma: dirk -> spear +3
+EVENTO andar 26 (4z0): comeu ration of food
+EVENTO andar 26 (4z0): trocou de arma: spear -> dirk +1
+EVENTO andar 26 (4z0): trocou de arma: dirk -> spear +3
+EVENTO andar 26 (4z0): MORREU (nível 13, perto de giant piranha, fazendo luta com giant piranha, Piranha Piranha cloakRecharge Log CachedRationsDropped chão:29)
+EVENTO andar 26 (4z0): MORREU (nível 13, perto de giant piranha, fazendo luta com giant piranha, Piranha Piranha cloakRecharge Log CachedRationsDropped chão:29)
+EVENTO andar 26 (4z0): MORREU (nível 13, perto de giant piranha, fazendo esperar, Piranha cloakRecharge Log CachedRationsDropped chão:29)
+EVENTO andar 26 (4z0): comeu mystery meat
+EVENTO andar 26 (4z0): MORREU (nível 13, perto de ninguém, fazendo esperar, cloakRecharge Log CachedRationsDropped chão:29)
+EVENTO andar 26 (4z0): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 26 (4z0): comeu ration of food
+EVENTO andar 26 (4z0): JOGO PAROU (pronto=true ação=null paralisado=0 movendo=false efeitos=Regeneration Hunger cloakRecharge State Log CachedRationsDropped Charger Charger QuestState Charger Charger Luck  janelas=)
+EVENTO andar 26 (4z0): TRAVOU (o jogo parou): desce pela escada
+JOGADOR andar=26 nome=4z0 nivel=13 vida=80 turnos=859 mortos=25 dado=806 tomado=188 mortes=4 itens=2 ouro=1012 seg=22
+EVENTO andar 27 (5): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 27 (5): comeu ration of food
+EVENTO andar 27 (5): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 27 (5): comeu ration of food
+EVENTO andar 27 (5): trocou de arma: spear -> dirk +1
+EVENTO andar 27 (5): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 27 (5): comeu ration of food
+EVENTO andar 27 (5): JOGO PAROU (pronto=true ação=null paralisado=0 movendo=false efeitos=Regeneration Hunger cloakRecharge State Log CachedRationsDropped Charger Charger QuestState Charger Charger Luck  janelas=)
+EVENTO andar 27 (5): TRAVOU (o jogo parou): desce pela escada
+JOGADOR andar=27 nome=5 nivel=14 vida=85 turnos=779 mortos=1 dado=199 tomado=48 mortes=0 itens=0 ouro=1012 seg=22
+EVENTO andar 28 (6): trocou de arma: dirk -> spear +3
+EVENTO andar 28 (6): foi ao povoado Carn Dubh
+JOGADOR andar=28 nome=6 nivel=14 vida=85 turnos=3 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1012 seg=0
+EVENTO andar 0 (CarnDubh): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 0 (CarnDubh): comeu ration of food
+EVENTO andar 0 (CarnDubh): JOGO PAROU (pronto=true ação=null paralisado=0 movendo=false efeitos=Regeneration Hunger cloakRecharge State Log CachedRationsDropped Charger Charger QuestState Charger Charger Luck  janelas=)
+EVENTO andar 0 (CarnDubh): TRAVOU (o jogo parou): desce pela escada
+JOGADOR andar=0 nome=CarnDubh nivel=14 vida=85 turnos=301 mortos=0 dado=0 tomado=1 mortes=0 itens=0 ouro=1012 seg=14
+EVENTO andar 29 (7): trocou de arma: spear -> dirk +1
+EVENTO andar 29 (7): trocou de arma: dirk -> spear +3
+EVENTO andar 29 (7): MORREU (nível 14, perto de prison guard, fazendo luta com prison guard, Guard cloakRecharge Log CachedRationsDropped chão:1)
+EVENTO andar 29 (7): MORREU (nível 14, perto de Master, fazendo luta com Master, CustomMob cloakRecharge Log CachedRationsDropped chão:1)
+EVENTO andar 29 (7): MORREU (nível 14, perto de Master, fazendo luta com Master, CustomMob cloakRecharge Log CachedRationsDropped chão:1)
+EVENTO andar 29 (7): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 29 (7): comeu ration of food
+EVENTO andar 29 (7): MORREU (nível 15, perto de Tengu's Shadow Copy, fazendo luta com Tengu's Shadow Copy, cloakRecharge Log CachedRationsDropped MagicCharge chão:1)
+EVENTO andar 29 (7): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 29 (7): comeu ration of food
+EVENTO andar 29 (7): MORREU (nível 15, perto de Master, fazendo luta com Master, CustomMob cloakRecharge Log CachedRationsDropped Chill chão:1)
+EVENTO andar 29 (7): MORREU (nível 16, perto de Ghostly Guard, fazendo luta com Ghostly Guard, Thief CustomMob cloakRecharge Log CachedRationsDropped chão:1)
+EVENTO andar 29 (7): MORREU (nível 16, perto de Ghostly Guard, fazendo luta com Ghostly Guard, Thief CustomMob cloakRecharge Log CachedRationsDropped chão:1)
+EVENTO andar 29 (7): MORREU (nível 16, perto de Tengu's Shadow Copy, fazendo esperar, CustomMob cloakRecharge Log CachedRationsDropped chão:1)
+EVENTO andar 29 (7): MORREU (nível 16, perto de Tengu's Shadow Copy, fazendo esperar, CustomMob cloakRecharge Log CachedRationsDropped chão:1)
+EVENTO andar 29 (7): MORREU (nível 16, perto de Tengu's Shadow Copy, fazendo esperar, CustomMob cloakRecharge Log CachedRationsDropped chão:1)
+EVENTO andar 29 (7): MORREU (nível 16, perto de Tengu's Shadow Copy, fazendo esperar, CustomMob cloakRecharge Log CachedRationsDropped chão:1)
+EVENTO andar 29 (7): MORREU (nível 16, perto de Tengu's Shadow Copy, fazendo esperar, CustomMob cloakRecharge Log CachedRationsDropped chão:1)
+EVENTO andar 29 (7): JOGO PAROU (pronto=false ação=null paralisado=0 movendo=false efeitos=Regeneration Hunger cloakRecharge State Log CachedRationsDropped Charger Charger QuestState Charger Charger Luck AnkhInvulnerability  janelas=)
+EVENTO andar 29 (7): TRAVOU (o jogo parou): desce pela escada
+JOGADOR andar=29 nome=7 nivel=16 vida=95 turnos=753 mortos=17 dado=782 tomado=407 mortes=12 itens=5 ouro=1136 seg=20
+EVENTO andar 30 (8): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 30 (8): comeu ration of food
+EVENTO andar 30 (8): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 30 (8): comeu ration of food
+EVENTO andar 30 (8): comeu ration of food
+EVENTO andar 30 (8): trocou de arma: spear -> dirk +1
+EVENTO andar 30 (8): trocou de arma: dirk -> spear +3
+EVENTO andar 30 (8): trocou de arma: spear -> dirk +1
+EVENTO andar 30 (8): trocou de arma: dirk -> spear +3
+EVENTO andar 30 (8): JOGO PAROU (pronto=true ação=null paralisado=0 movendo=false efeitos=Regeneration Hunger cloakRecharge State Log CachedRationsDropped Charger Charger QuestState Charger Charger Luck  janelas=)
+EVENTO andar 30 (8): TRAVOU (o jogo parou): desce pela escada
+JOGADOR andar=30 nome=8 nivel=16 vida=95 turnos=789 mortos=3 dado=155 tomado=24 mortes=0 itens=1 ouro=1395 seg=20
+EVENTO andar 31 (9): trocou de arma: spear -> dirk +1
+EVENTO andar 31 (9): trocou de arma: dirk -> spear +3
+EVENTO andar 31 (9): MORREU (nível 17, perto de Carcereiro Incendiário, fazendo luta com prison guard, cloakRecharge Log CachedRationsDropped chão:29)
+EVENTO andar 31 (9): MORREU (nível 17, perto de Carcereiro Incendiário, fazendo esperar, Jailer cloakRecharge Log CachedRationsDropped chão:29)
+EVENTO andar 31 (9): MORREU (nível 17, perto de Master, fazendo luta com Master, CustomMob cloakRecharge Log CachedRationsDropped FOME chão:29)
+EVENTO andar 31 (9): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 31 (9): comeu ration of food
+EVENTO andar 31 (9): MORREU (nível 17, perto de Tengu's Shadow Copy, fazendo esperar, CustomMob cloakRecharge Log CachedRationsDropped MagicCharge chão:29)
+EVENTO andar 31 (9): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 31 (9): comeu ration of food
+EVENTO andar 31 (9): MORREU (nível 18, perto de Master, fazendo esperar, CustomMob Guard cloakRecharge Log CachedRationsDropped chão:29)
+EVENTO andar 31 (9): JOGO PAROU (pronto=true ação=null paralisado=0 movendo=false efeitos=Regeneration Hunger cloakRecharge State Log CachedRationsDropped Charger Charger QuestState Charger Charger Luck  janelas=)
+EVENTO andar 31 (9): TRAVOU (o jogo parou): desce pela escada
+JOGADOR andar=31 nome=9 nivel=18 vida=105 turnos=822 mortos=19 dado=868 tomado=309 mortes=5 itens=0 ouro=1395 seg=22
+EVENTO andar 32 (9a): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 32 (9a): comeu ration of food
+EVENTO andar 32 (9a): MORREU (nível 18, perto de DM-100, fazendo esperar, Guard DM100 cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 32 (9a): MORREU (nível 18, perto de DM-100, fazendo esperar, Guard DM100 cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 32 (9a): MORREU (nível 18, perto de DM-100, fazendo esperar, Guard DM100 cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 32 (9a): MORREU (nível 18, perto de DM-100, fazendo esperar, Guard DM100 cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 32 (9a): MORREU (nível 18, perto de DM-100, fazendo esperar, Guard DM100 cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 32 (9a): MORREU (nível 18, perto de DM-100, fazendo esperar, Guard DM100 cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 32 (9a): MORREU (nível 18, perto de DM-100, fazendo esperar, Guard DM100 cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 32 (9a): MORREU (nível 18, perto de DM-100, fazendo esperar, Guard DM100 cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 32 (9a): MORREU (nível 18, perto de DM-100, fazendo esperar, Guard DM100 cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 32 (9a): MORREU (nível 18, perto de DM-100, fazendo esperar, Guard DM100 cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 32 (9a): MORREU (nível 18, perto de DM-100, fazendo esperar, Guard DM100 cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 32 (9a): MORREU (nível 18, perto de DM-100, fazendo esperar, Guard DM100 cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 32 (9a): MORREU (nível 18, perto de DM-100, fazendo esperar, Guard DM100 cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 32 (9a): MORREU (nível 18, perto de DM-100, fazendo esperar, Guard DM100 cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 32 (9a): MORREU (nível 18, perto de DM-100, fazendo esperar, Guard DM100 cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 32 (9a): MORREU (nível 18, perto de DM-100, fazendo esperar, Guard DM100 cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 32 (9a): MORREU (nível 18, perto de DM-100, fazendo esperar, Guard DM100 cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 32 (9a): MORREU (nível 18, perto de DM-100, fazendo esperar, Guard DM100 cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 32 (9a): MORREU (nível 18, perto de DM-100, fazendo esperar, Guard DM100 cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 32 (9a): MORREU (nível 18, perto de DM-100, fazendo esperar, Guard DM100 cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 32 (9a): MORREU (nível 18, perto de DM-100, fazendo esperar, Guard DM100 cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 32 (9a): MORREU (nível 18, perto de DM-100, fazendo esperar, Guard DM100 cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 32 (9a): MORREU (nível 18, perto de DM-100, fazendo esperar, Guard DM100 cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 32 (9a): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 32 (9a): comeu ration of food
+EVENTO andar 32 (9a): MORREU (nível 18, perto de DM-100, fazendo esperar, Guard DM100 cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 32 (9a): MORREU (nível 18, perto de DM-100, fazendo esperar, Guard DM100 cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 32 (9a): MORREU (nível 18, perto de DM-100, fazendo esperar, Guard DM100 cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 32 (9a): MORREU (nível 18, perto de DM-100, fazendo esperar, Guard DM100 cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 32 (9a): MORREU (nível 18, perto de DM-100, fazendo esperar, Guard DM100 cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 32 (9a): MORREU (nível 18, perto de DM-100, fazendo esperar, Guard DM100 cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 32 (9a): JOGO PAROU (pronto=true ação=null paralisado=0 movendo=false efeitos=Regeneration Hunger cloakRecharge State Log CachedRationsDropped Charger Charger QuestState Charger Charger Luck  janelas=)
+EVENTO andar 32 (9a): TRAVOU (o jogo parou): desce pela escada
+JOGADOR andar=32 nome=9a nivel=18 vida=105 turnos=387 mortos=0 dado=23 tomado=765 mortes=29 itens=0 ouro=1395 seg=22
+EVENTO andar 33 (9b): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 33 (9b): comeu ration of food
+EVENTO andar 33 (9b): trocou de arma: spear -> dirk +1
+EVENTO andar 33 (9b): trocou de arma: dirk -> spear +3
+EVENTO andar 33 (9b): MORREU (nível 18, perto de Ghostly Guard, fazendo luta com Ghostly Guard, CustomMob cloakRecharge Log CachedRationsDropped chão:1)
+EVENTO andar 33 (9b): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 33 (9b): comeu ration of food
+EVENTO andar 33 (9b): MORREU (nível 18, perto de necromancer's skeleton, fazendo luta com necromancer's skeleton, NecroSkeleton cloakRecharge Log CachedRationsDropped chão:1)
+EVENTO andar 33 (9b): MORREU (nível 18, perto de necromancer's skeleton, fazendo esperar, NecroSkeleton cloakRecharge Log CachedRationsDropped chão:1)
+EVENTO andar 33 (9b): MORREU (nível 18, perto de necromancer's skeleton, fazendo esperar, NecroSkeleton cloakRecharge Log CachedRationsDropped chão:1)
+EVENTO andar 33 (9b): MORREU (nível 18, perto de necromancer's skeleton, fazendo luta com necromancer's skeleton, Skeleton NecroSkeleton cloakRecharge Log CachedRationsDropped chão:1)
+EVENTO andar 33 (9b): JOGO PAROU (pronto=true ação=null paralisado=0 movendo=false efeitos=Regeneration Hunger cloakRecharge State Log CachedRationsDropped Charger Charger QuestState Charger Charger Luck  janelas=)
+EVENTO andar 33 (9b): TRAVOU (o jogo parou): desce pela escada
+JOGADOR andar=33 nome=9b nivel=18 vida=105 turnos=822 mortos=8 dado=1109 tomado=215 mortes=5 itens=0 ouro=1395 seg=19
+EVENTO andar 34 (9c): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 34 (9c): comeu ration of food
+EVENTO andar 34 (9c): MORREU (nível 18, perto de skeleton, fazendo esperar, Skeleton CustomMob CustomMob cloakRecharge Log CachedRationsDropped ArtifactRecharge chão:19)
+EVENTO andar 34 (9c): MORREU (nível 18, perto de skeleton, fazendo luta com skeleton, Skeleton CustomMob CustomMob cloakRecharge Log CachedRationsDropped chão:19)
+EVENTO andar 34 (9c): MORREU (nível 18, perto de Ghostly Guard, fazendo luta com Ghostly Guard, CustomMob CustomMob cloakRecharge Log CachedRationsDropped chão:19)
+EVENTO andar 34 (9c): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 34 (9c): comeu ration of food
+EVENTO andar 34 (9c): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 34 (9c): comeu ration of food
+EVENTO andar 34 (9c): trocou de arma: spear -> dirk +1
+EVENTO andar 34 (9c): trocou de arma: dirk -> spear +3
+EVENTO andar 34 (9c): JOGO PAROU (pronto=true ação=null paralisado=0 movendo=false efeitos=Regeneration Hunger cloakRecharge State Log CachedRationsDropped Charger Charger QuestState Charger Charger Luck  janelas=)
+EVENTO andar 34 (9c): TRAVOU (o jogo parou): desce pela escada
+JOGADOR andar=34 nome=9c nivel=19 vida=110 turnos=868 mortos=4 dado=188 tomado=97 mortes=3 itens=0 ouro=1395 seg=20
+EVENTO andar 35 (9d): comprou elixir of might por 900
+EVENTO andar 35 (9d): comprou Fragmentos por 350
+EVENTO andar 35 (9d): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 35 (9d): comeu ration of food
+EVENTO andar 35 (9d): MORREU (nível 19, perto de necromancer's skeleton, fazendo luta com necromancer's skeleton, NecroSkeleton Necromancer cloakRecharge Log CachedRationsDropped chão:6)
+EVENTO andar 35 (9d): MORREU (nível 19, perto de necromancer's skeleton, fazendo luta com necromancer's skeleton, NecroSkeleton Necromancer cloakRecharge Log CachedRationsDropped chão:6)
+EVENTO andar 35 (9d): MORREU (nível 19, perto de necromancer's skeleton, fazendo luta com necromancer's skeleton, NecroSkeleton Necromancer cloakRecharge Log CachedRationsDropped chão:6)
+EVENTO andar 35 (9d): MORREU (nível 19, perto de necromancer's skeleton, fazendo luta com necromancer's skeleton, NecroSkeleton Necromancer cloakRecharge Log CachedRationsDropped chão:6)
+EVENTO andar 35 (9d): MORREU (nível 19, perto de necromancer's skeleton, fazendo luta com necromancer's skeleton, NecroSkeleton Necromancer Skeleton cloakRecharge Log CachedRationsDropped chão:6)
+EVENTO andar 35 (9d): MORREU (nível 19, perto de necromancer's skeleton, fazendo luta com necromancer's skeleton, NecroSkeleton Necromancer Skeleton Skeleton cloakRecharge Log CachedRationsDropped chão:6)
+EVENTO andar 35 (9d): MORREU (nível 19, perto de necromancer's skeleton, fazendo luta com necromancer's skeleton, NecroSkeleton Necromancer Skeleton Skeleton cloakRecharge Log CachedRationsDropped chão:6)
+EVENTO andar 35 (9d): MORREU (nível 19, perto de necromancer's skeleton, fazendo luta com necromancer's skeleton, NecroSkeleton Necromancer Skeleton Skeleton cloakRecharge Log CachedRationsDropped chão:6)
+EVENTO andar 35 (9d): MORREU (nível 19, perto de necromancer's skeleton, fazendo luta com necromancer's skeleton, NecroSkeleton Necromancer Skeleton Skeleton cloakRecharge Log CachedRationsDropped chão:6)
+EVENTO andar 35 (9d): MORREU (nível 19, perto de necromancer's skeleton, fazendo luta com necromancer's skeleton, NecroSkeleton Necromancer Skeleton Skeleton cloakRecharge Log CachedRationsDropped chão:6)
+EVENTO andar 35 (9d): MORREU (nível 19, perto de necromancer's skeleton, fazendo luta com necromancer's skeleton, NecroSkeleton Necromancer Skeleton Skeleton cloakRecharge Log CachedRationsDropped chão:6)
+EVENTO andar 35 (9d): MORREU (nível 19, perto de necromancer's skeleton, fazendo luta com necromancer's skeleton, NecroSkeleton Necromancer Skeleton Skeleton cloakRecharge Log CachedRationsDropped chão:6)
+EVENTO andar 35 (9d): MORREU (nível 19, perto de necromancer's skeleton, fazendo luta com necromancer's skeleton, NecroSkeleton Necromancer Skeleton Skeleton cloakRecharge Log CachedRationsDropped chão:6)
+EVENTO andar 35 (9d): MORREU (nível 19, perto de necromancer's skeleton, fazendo luta com necromancer's skeleton, NecroSkeleton Necromancer Skeleton Skeleton cloakRecharge Log CachedRationsDropped chão:6)
+EVENTO andar 35 (9d): MORREU (nível 19, perto de necromancer's skeleton, fazendo luta com necromancer's skeleton, NecroSkeleton Necromancer Skeleton Skeleton cloakRecharge Log CachedRationsDropped chão:6)
+EVENTO andar 35 (9d): MORREU (nível 19, perto de skeleton, fazendo esperar, Necromancer Skeleton Skeleton NecroSkeleton cloakRecharge Log CachedRationsDropped chão:6)
+JOGADOR andar=35 nome=9d nivel=19 vida=110 turnos=0 mortos=1 dado=2189 tomado=517 mortes=16 itens=0 ouro=145 seg=16
+JOGADOR fim (tempo acabou) ROGUE andar=35 nivel=19 mortes=88 primeira_morte_andar=3 faltou_comida=50 missoes=0/0 gastou=3100 vendeu=0 runa=0 desmontou=0 forjou=0 minutos=10 build=spear +3 | leather armor +2
+AVISO erros registrados no teste: 0
+FIM
