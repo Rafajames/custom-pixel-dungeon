@@ -142,7 +142,7 @@ public class Explorador {
 			deathsFloor++;
 			if (firstDeath == 0) firstDeath = floorNumber;
 			Mob e = nearestEnemy(hero);
-			event("MORREU (nível " + hero.lvl + ", perto de " + (e == null ? "ninguém" : e.name()) + ", fazendo " + lastDoing + ")");
+			event("MORREU (nível " + hero.lvl + ", perto de " + (e == null ? "ninguém" : e.name()) + ", fazendo " + lastDoing + ", " + why(hero) + ")");
 			giveAnkh();
 		}
 		track();
@@ -306,6 +306,26 @@ public class Explorador {
 				mobHP.remove(id);
 			}
 		}
+	}
+
+	/** o que pode ter matado: vizinhos (até invisíveis), gases no lugar, efeitos de dano */
+	private static String why(Hero hero) {
+		StringBuilder b = new StringBuilder();
+		for (Mob m : Dungeon.level.mobs) {
+			if (Dungeon.level.distance(hero.pos, m.pos) <= 2) b.append(m.getClass().getSimpleName()).append(m.invisible > 0 ? "(invisível)" : "").append(' ');
+		}
+		for (com.qsr.customspd.actors.blobs.Blob blob : Dungeon.level.blobs.values()) {
+			if (blob != null && blob.volume > 0 && blob.cur != null && blob.cur[hero.pos] > 0) b.append("gás:").append(blob.getClass().getSimpleName()).append(' ');
+		}
+		for (Buff x : hero.buffs()) {
+			String n = x.getClass().getSimpleName();
+			if (!n.contains("Charger") && !n.equals("Regeneration") && !n.equals("Hunger") && !n.equals("Recharge") && !n.equals("PowerCore")
+					&& !n.equals("State") && !n.equals("Luck") && !n.equals("Sorcery") && !n.equals("QuestState") && !n.equals("AnkhInvulnerability")) b.append(n).append(' ');
+		}
+		Hunger h = hero.buff(Hunger.class);
+		if (h != null && h.isStarving()) b.append("FOME ");
+		b.append("chão:").append(Dungeon.level.map[hero.pos]);
+		return b.toString().trim();
 	}
 
 	private static void giveAnkh() {
