@@ -373,7 +373,7 @@ public class Explorador {
 	private static void shop(Hero hero, WndShop.Shop shop) {
 		// vender: armas e armaduras que não está usando, anéis sobrando, arremessos fracos
 		if (!(shopMob instanceof Merchant) && hero.belongings.backpack.items.size() > 15) {
-			for (Item it : new ArrayList<>(hero.belongings.backpack.items)) {
+			for (Item it : items(hero)) {
 				boolean junk = (it instanceof MeleeWeapon || it instanceof Armor || (it instanceof Ring && hero.belongings.ring != null && hero.belongings.misc != null))
 						&& !it.isEquipped(hero) && it.value() > 0;
 				if (!junk) continue;
@@ -411,7 +411,7 @@ public class Explorador {
 
 	private static int countOf(Hero hero, Class<?> c) {
 		int n = 0;
-		for (Item i : hero.belongings.backpack.items) if (c.isInstance(i)) n += i.quantity();
+		for (Item i : items(hero)) if (c.isInstance(i)) n += i.quantity();
 		return n;
 	}
 
@@ -459,7 +459,7 @@ public class Explorador {
 		}
 		benchDone.add(bench.id());
 		int got = 0;
-		for (Item it : new ArrayList<>(hero.belongings.backpack.items)) {
+		for (Item it : items(hero)) {
 			if (it instanceof Ring && (hero.belongings.ring == null || hero.belongings.misc == null)) continue;
 			if (it instanceof com.qsr.customspd.items.wands.DamageWand) continue;
 			if (!SalvageBench.canSalvage(it) || it instanceof MissileWeapon) continue;
@@ -533,7 +533,7 @@ public class Explorador {
 	private static boolean brewOnce(Hero hero) {
 		// cada unidade de cada item vira uma vaga (uma pilha de 3 sementes conta 3 vezes)
 		ArrayList<Item> units = new ArrayList<>();
-		for (Item it : hero.belongings.backpack.items) {
+		for (Item it : items(hero)) {
 			if (!ingredient(it)) continue;
 			for (int q = 0; q < Math.min(3, it.quantity()); q++) units.add(it);
 		}
@@ -554,8 +554,8 @@ public class Explorador {
 					Item out = r.brew(in);
 					if (out == null) continue;
 					Dungeon.energy -= cost;
-					for (Item it : new ArrayList<>(hero.belongings.backpack.items)) {
-						if (it.quantity() <= 0) hero.belongings.backpack.items.remove(it);
+					for (Item it : in) {
+						if (it.quantity() <= 0) it.detachAll(hero.belongings.backpack);
 					}
 					if (!out.collect()) Dungeon.level.drop(out, hero.pos);
 					out.identify();
@@ -773,9 +773,23 @@ public class Explorador {
 
 	private static int bagCount;
 
+	/** tudo o que carrega, também dentro das bolsas (sementes, poções, pergaminhos e varinhas ficam nelas) */
+	private static ArrayList<Item> items(Hero hero) {
+		ArrayList<Item> out = new ArrayList<>();
+		addAll(hero.belongings.backpack, out);
+		return out;
+	}
+
+	private static void addAll(com.qsr.customspd.items.bags.Bag bag, ArrayList<Item> out) {
+		for (Item it : bag.items) {
+			if (it instanceof com.qsr.customspd.items.bags.Bag) addAll((com.qsr.customspd.items.bags.Bag) it, out);
+			else out.add(it);
+		}
+	}
+
 	private static int bagSize(Hero h) {
 		int n = 0;
-		for (Item it : h.belongings.backpack.items) n += it.quantity();
+		for (Item it : items(h)) n += it.quantity();
 		return n;
 	}
 
@@ -929,13 +943,13 @@ public class Explorador {
 
 	private static boolean maintenance(Hero hero) {
 		if (pending != null) {
-			if (hero.belongings.backpack.items.contains(pending) && pending.quantity() == pendingQty) {
+			if (items(hero).contains(pending) && pending.quantity() == pendingQty) {
 				refused.add(pending);
 				event("o jogo não deixou usar " + pending.name());
 			}
 			pending = null;
 		}
-		ArrayList<Item> bag = new ArrayList<>(hero.belongings.backpack.items);
+		ArrayList<Item> bag = items(hero);
 		for (Item it : bag) {
 			if (!it.isIdentified()) {
 				try { it.identify(); } catch (Throwable ignored) {}
@@ -1045,12 +1059,12 @@ public class Explorador {
 	private static void fight(Hero hero, Mob enemy) {
 		// cura quando a vida está baixa
 		if (hero.HP < hero.HT * 0.35f) {
-			for (Item it : new ArrayList<>(hero.belongings.backpack.items)) {
+			for (Item it : items(hero)) {
 				if (it instanceof PotionOfHealing && use(hero, it, Potion.AC_DRINK, "bebeu Poção de Cura com " + hero.HP + "/" + hero.HT + " contra " + enemy.name())) return;
 			}
 		}
 		int d = Dungeon.level.distance(hero.pos, enemy.pos);
-		ArrayList<Item> bag = new ArrayList<>(hero.belongings.backpack.items);
+		ArrayList<Item> bag = items(hero);
 		boolean strong = enemy.properties().contains(Char.Property.BOSS) || enemy.properties().contains(Char.Property.MINIBOSS)
 				|| enemy.HP > 4 * Math.max(1, hero.damageRoll());
 		// apuro: vida baixa e sem cura
@@ -1080,11 +1094,11 @@ public class Explorador {
 		}
 		if (d > 1) {
 			// varinhas
-			for (Item it : new ArrayList<>(hero.belongings.backpack.items)) {
+			for (Item it : items(hero)) {
 				if (it instanceof Wand && ((Wand) it).curCharges > 0 && zap((Wand) it, hero, enemy.pos)) return;
 			}
 			// arma de arremesso
-			for (Item it : new ArrayList<>(hero.belongings.backpack.items)) {
+			for (Item it : items(hero)) {
 				if (it instanceof MissileWeapon) {
 					it.cast(hero, enemy.pos);
 					return;
