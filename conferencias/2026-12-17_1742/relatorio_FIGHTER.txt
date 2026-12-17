@@ -1,0 +1,433 @@
+JOGADOR inicio FIGHTER limite 12 min
+JOGADOR andar=1 nome=Town nivel=1 vida=20 turnos=113 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=2
+JOGADOR andar=2 nome=1 nivel=2 vida=25 turnos=186 mortos=9 dado=64 tomado=6 mortes=0 itens=9 ouro=0 seg=3
+EVENTO andar 3 (2): usou o poder Punho de Fogo pela primeira vez
+EVENTO andar 3 (2): comeu ration of food
+EVENTO andar 3 (2): melhorou Luvas de Combate para +1
+JOGADOR andar=3 nome=2 nivel=3 vida=30 turnos=201 mortos=10 dado=173 tomado=9 mortes=0 itens=10 ouro=92 seg=3
+EVENTO andar 4 (3): bebeu Invisibilidade para fugir de giant piranha
+EVENTO andar 4 (3): leu Teleporte para fugir de giant piranha
+EVENTO andar 4 (3): colocou ring of sharpshooting
+EVENTO andar 4 (3): MORREU (nível 4, perto de ninguém, fazendo pegar item, gás:ToxicGas Log Aim chão:1)
+EVENTO andar 4 (3): MORREU (nível 4, perto de ninguém, fazendo fugir do gás/fogo, Log Aim Burning chão:1)
+EVENTO andar 4 (3): MORREU (nível 4, perto de Cockroach, fazendo pegar item, Log Aim Burning chão:9)
+EVENTO andar 4 (3): bebeu potion of strength
+EVENTO andar 4 (3): comeu ration of food
+EVENTO andar 4 (3): MORREU (nível 4, perto de Besta Tóxica, fazendo luta com Besta Tóxica, ToxicFrog Log Aim chão:8)
+EVENTO andar 4 (3): comeu ration of food
+JOGADOR andar=4 nome=3 nivel=5 vida=40 turnos=550 mortos=20 dado=355 tomado=114 mortes=4 itens=8 ouro=153 seg=10
+EVENTO andar 5 (4): bebeu Poção de Cura com 12/40 contra Besta Tóxica
+EVENTO andar 5 (4): comeu chargrilled meat
+JOGADOR andar=5 nome=4 nivel=6 vida=45 turnos=303 mortos=12 dado=203 tomado=36 mortes=0 itens=13 ouro=237 seg=5
+EVENTO andar 6 (4a): comeu ration of food
+EVENTO andar 6 (4a): MORREU (nível 7, perto de ninguém, fazendo pegar item, Log Aim Burning chão:9)
+EVENTO andar 6 (4a): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 6 (4a): comeu ration of food
+EVENTO andar 6 (4a): MORREU (nível 7, perto de sewer crab, fazendo luta com sewer crab, Log Aim chão:29)
+EVENTO andar 6 (4a): FALTOU COMIDA (ganhou uma ração)
+JOGADOR andar=6 nome=4a nivel=7 vida=50 turnos=883 mortos=22 dado=376 tomado=106 mortes=2 itens=7 ouro=447 seg=14
+EVENTO andar 7 (4b): comeu ration of food
+EVENTO andar 7 (4b): TRAVOU (não achou a escada para 4c): desce pela escada
+JOGADOR andar=7 nome=4b nivel=8 vida=55 turnos=290 mortos=5 dado=113 tomado=6 mortes=0 itens=4 ouro=447 seg=3
+EVENTO andar 8 (4c): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 8 (4c): comeu ration of food
+EVENTO andar 8 (4c): melhorou cloth armor para +1
+EVENTO andar 8 (4c): comeu mystery meat
+EVENTO andar 8 (4c): MORREU (nível 8, perto de ninguém, fazendo pegar item, Log Aim Burning Feast chão:14)
+EVENTO andar 8 (4c): MORREU (nível 8, perto de ninguém, fazendo explorar, Sentry Log Aim Feast chão:14)
+EVENTO andar 8 (4c): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 8 (4c): comeu ration of food
+EVENTO andar 8 (4c): leu Remover Maldição
+EVENTO andar 8 (4c): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 8 (4c): comeu ration of food
+EVENTO andar 8 (4c): ATAQUE SEM EFEITO contra Caranguejo Couraçado (herói 391, inimigo 422, ação null, arma friendly Luvas de Combate, fazendo luta com Caranguejo Couraçado)
+EVENTO andar 8 (4c): ATAQUE SEM EFEITO contra Caranguejo Couraçado (herói 391, inimigo 422, ação null, arma friendly Luvas de Combate, fazendo luta com Caranguejo Couraçado)
+EVENTO andar 8 (4c): ATAQUE SEM EFEITO contra Caranguejo Couraçado (herói 391, inimigo 422, ação null, arma friendly Luvas de Combate, fazendo luta com Caranguejo Couraçado)
+EVENTO andar 8 (4c): situação: luta com Caranguejo Couraçado, alvo 422, herói em 391, vida 3/60
+EVENTO andar 8 (4c): MORREU (nível 9, perto de Caranguejo Couraçado, fazendo esperar, ArmoredCrab Swarm Log Aim Feast chão:1)
+EVENTO andar 8 (4c): MORREU (nível 9, perto de Caranguejo Couraçado, fazendo esperar, ArmoredCrab Swarm Log Aim Feast chão:1)
+EVENTO andar 8 (4c): MORREU (nível 9, perto de Caranguejo Couraçado, fazendo esperar, ArmoredCrab CustomMob Swarm Log Aim Feast chão:1)
+EVENTO andar 8 (4c): MORREU (nível 9, perto de Caranguejo Couraçado, fazendo esperar, ArmoredCrab CustomMob Swarm Log Aim Feast chão:1)
+EVENTO andar 8 (4c): MORREU (nível 9, perto de Caranguejo Couraçado, fazendo esperar, ArmoredCrab CustomMob Swarm Log Aim Feast chão:1)
+EVENTO andar 8 (4c): MORREU (nível 9, perto de Caranguejo Couraçado, fazendo esperar, ArmoredCrab CustomMob Swarm Log Aim Feast chão:1)
+EVENTO andar 8 (4c): MORREU (nível 9, perto de Caranguejo Couraçado, fazendo esperar, ArmoredCrab CustomMob Swarm Log Aim Feast chão:1)
+EVENTO andar 8 (4c): MORREU (nível 9, perto de Caranguejo Couraçado, fazendo esperar, ArmoredCrab CustomMob Swarm Log Aim Feast chão:1)
+EVENTO andar 8 (4c): MORREU (nível 9, perto de Caranguejo Couraçado, fazendo esperar, ArmoredCrab CustomMob Swarm Log Aim Feast chão:1)
+EVENTO andar 8 (4c): MORREU (nível 9, perto de Caranguejo Couraçado, fazendo esperar, ArmoredCrab CustomMob Swarm Log Aim Feast chão:1)
+EVENTO andar 8 (4c): TRAVOU (morreu 12 vezes aqui (último: Caranguejo Couraçado)): desce pela escada
+JOGADOR andar=8 nome=4c nivel=9 vida=60 turnos=888 mortos=22 dado=649 tomado=301 mortes=12 itens=5 ouro=447 seg=21
+EVENTO andar 9 (4d): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 9 (4d): comeu ration of food
+EVENTO andar 9 (4d): bebeu potion of strength
+EVENTO andar 9 (4d): trocou de armadura: cloth armor -> leather armor +1
+EVENTO andar 9 (4d): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 9 (4d): comeu ration of food
+JOGADOR andar=9 nome=4d nivel=9 vida=60 turnos=496 mortos=16 dado=472 tomado=20 mortes=0 itens=4 ouro=447 seg=10
+JOGADOR andar=10 nome=4e nivel=10 vida=65 turnos=234 mortos=16 dado=618 tomado=61 mortes=0 itens=3 ouro=447 seg=4
+EVENTO andar 11 (4f): MORREU (nível 10, perto de ninguém, fazendo explorar, gás:Fire Log Aim Burning chão:6)
+EVENTO andar 11 (4f): bebeu Poção de Cura com 6/65 contra sewer snake
+EVENTO andar 11 (4f): jogou potion of liquid flame em Firefly
+EVENTO andar 11 (4f): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 11 (4f): comeu ration of food
+JOGADOR andar=11 nome=4f nivel=10 vida=65 turnos=109 mortos=10 dado=442 tomado=38 mortes=1 itens=3 ouro=447 seg=2
+EVENTO andar 12 (4g): TRAVOU (não achou a escada para 4h): desce pela escada
+JOGADOR andar=12 nome=4g nivel=10 vida=65 turnos=72 mortos=6 dado=237 tomado=1 mortes=0 itens=1 ouro=447 seg=1
+EVENTO andar 13 (4h): comeu ration of food
+JOGADOR andar=13 nome=4h nivel=11 vida=70 turnos=230 mortos=10 dado=209 tomado=2 mortes=0 itens=4 ouro=518 seg=3
+EVENTO andar 14 (4i): bebeu Poção de Cura com 19/70 contra giant piranha
+EVENTO andar 14 (4i): comeu mystery meat
+EVENTO andar 14 (4i): subclasse PUGILIST
+EVENTO andar 14 (4i): comeu mystery meat
+JOGADOR andar=14 nome=4i nivel=12 vida=75 turnos=248 mortos=14 dado=351 tomado=71 mortes=0 itens=5 ouro=850 seg=3
+EVENTO andar 15 (4j): melhorou friendly Luvas de Combate para +2
+EVENTO andar 15 (4j): comprou elixir of might por 450
+EVENTO andar 15 (4j): comprou Fragmentos por 175
+EVENTO andar 15 (4j): comeu ration of food
+EVENTO andar 15 (4j): trocou de armadura: leather armor -> leather armor +1
+JOGADOR andar=15 nome=4j nivel=12 vida=75 turnos=194 mortos=12 dado=272 tomado=13 mortes=0 itens=6 ouro=435 seg=3
+EVENTO andar 16 (4k): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 16 (4k): comeu ration of food
+EVENTO andar 16 (4k): bebeu Poção de Cura com 16/75 contra Fiddler Crab
+EVENTO andar 16 (4k): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 16 (4k): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 16 (4k): comeu mystery meat
+EVENTO andar 16 (4k): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 16 (4k): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 16 (4k): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 16 (4k): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 16 (4k): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 16 (4k): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 16 (4k): comeu mystery meat
+EVENTO andar 16 (4k): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 16 (4k): bebeu Invisibilidade para fugir de slime
+EVENTO andar 16 (4k): bebeu Invisibilidade para fugir de slime
+EVENTO andar 16 (4k): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 16 (4k): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 16 (4k): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 16 (4k): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 16 (4k): comeu ration of food
+EVENTO andar 16 (4k): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 16 (4k): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 16 (4k): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 16 (4k): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 16 (4k): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 16 (4k): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 16 (4k): situação: descanso, alvo 964, herói em 998, vida 41/75
+EVENTO andar 16 (4k): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 16 (4k): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 16 (4k): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 16 (4k): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 16 (4k): comeu mystery meat
+EVENTO andar 16 (4k): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 16 (4k): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 16 (4k): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 16 (4k): comeu mystery meat
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo pegar item, Log Aim Feast chão:7)
+JOGADOR andar=16 nome=4k nivel=12 vida=75 turnos=1324 mortos=26 dado=595 tomado=248 mortes=1 itens=8 ouro=772 seg=24
+EVENTO andar 17 (4l): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 17 (4l): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 17 (4l): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 17 (4l): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 17 (4l): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 17 (4l): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 17 (4l): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 17 (4l): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 17 (4l): comeu ration of food
+EVENTO andar 17 (4l): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 17 (4l): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 17 (4l): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 17 (4l): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 17 (4l): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 17 (4l): comeu mystery meat
+EVENTO andar 17 (4l): TRAVOU (não achou a escada para 4m): desce pela escada
+JOGADOR andar=17 nome=4l nivel=12 vida=75 turnos=438 mortos=4 dado=90 tomado=15 mortes=0 itens=1 ouro=772 seg=6
+EVENTO andar 18 (4m): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 18 (4m): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 18 (4m): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 18 (4m): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 18 (4m): comeu ration of food
+EVENTO andar 18 (4m): colocou ring of haste
+EVENTO andar 18 (4m): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 18 (4m): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 18 (4m): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 18 (4m): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 18 (4m): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 18 (4m): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 18 (4m): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 18 (4m): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 18 (4m): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 18 (4m): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 18 (4m): comeu ration of food
+EVENTO andar 18 (4m): melhorou leather armor para +2
+EVENTO andar 18 (4m): comeu ration of food
+JOGADOR andar=18 nome=4m nivel=12 vida=75 turnos=789 mortos=23 dado=466 tomado=62 mortes=0 itens=3 ouro=1167 seg=13
+JOGADOR andar=19 nome=4n nivel=13 vida=80 turnos=140 mortos=12 dado=319 tomado=30 mortes=0 itens=4 ouro=1274 seg=3
+EVENTO andar 20 (4o): comeu ration of food
+JOGADOR andar=20 nome=4o nivel=13 vida=80 turnos=269 mortos=12 dado=361 tomado=6 mortes=0 itens=4 ouro=1404 seg=5
+EVENTO andar 21 (4p): trocou de armadura: leather armor of corrosion -> leather armor of stone +2
+EVENTO andar 21 (4p): o jogo não deixou usar leather armor of stone
+EVENTO andar 21 (4p): comeu ration of food
+JOGADOR andar=21 nome=4p nivel=13 vida=80 turnos=218 mortos=11 dado=254 tomado=21 mortes=0 itens=11 ouro=1615 seg=4
+EVENTO andar 22 (4q): trocou de armadura: leather armor of corrosion -> leather armor of stone +2
+EVENTO andar 22 (4q): o jogo não deixou usar leather armor of stone
+EVENTO andar 22 (4q): TRAVOU (não achou a escada para 4r): desce pela escada
+JOGADOR andar=22 nome=4q nivel=13 vida=80 turnos=114 mortos=4 dado=50 tomado=21 mortes=0 itens=4 ouro=1866 seg=2
+EVENTO andar 23 (4r): trocou de armadura: leather armor of corrosion -> leather armor of stone +2
+EVENTO andar 23 (4r): o jogo não deixou usar leather armor of stone
+EVENTO andar 23 (4r): bebeu Poção de Cura com 25/80 contra Rainha Ratazana
+EVENTO andar 23 (4r): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 23 (4r): comeu ration of food
+EVENTO andar 23 (4r): melhorou Luvas de Combate para +3
+EVENTO andar 23 (4r): bebeu Poção de Cura com 27/80 contra Novice Scout
+JOGADOR andar=23 nome=4r nivel=13 vida=80 turnos=359 mortos=25 dado=420 tomado=128 mortes=0 itens=11 ouro=2749 seg=8
+EVENTO andar 24 (4s): trocou de armadura: leather armor of corrosion -> leather armor of stone +2
+EVENTO andar 24 (4s): o jogo não deixou usar leather armor of stone
+EVENTO andar 24 (4s): comeu ration of food
+JOGADOR andar=24 nome=4s nivel=13 vida=80 turnos=324 mortos=18 dado=533 tomado=31 mortes=0 itens=8 ouro=3373 seg=6
+EVENTO andar 25 (4t): trocou de armadura: leather armor of corrosion -> leather armor of stone +2
+EVENTO andar 25 (4t): o jogo não deixou usar leather armor of stone
+EVENTO andar 25 (4t): comprou scroll of upgrade por 600
+EVENTO andar 25 (4t): comprou Fragmentos por 175
+EVENTO andar 25 (4t): melhorou leather armor of corrosion para +3
+EVENTO andar 25 (4t): comeu ration of food
+EVENTO andar 25 (4t): melhorou Luvas de Combate para +4
+EVENTO andar 25 (4t): leu Remover Maldição
+EVENTO andar 25 (4t): ATAQUE SEM EFEITO contra gnoll scout (herói 737, inimigo 769, ação null, arma dazzling Luvas de Combate, fazendo luta com gnoll scout)
+EVENTO andar 25 (4t): ATAQUE SEM EFEITO contra gnoll scout (herói 737, inimigo 769, ação null, arma dazzling Luvas de Combate, fazendo luta com gnoll scout)
+EVENTO andar 25 (4t): ATAQUE SEM EFEITO contra gnoll scout (herói 737, inimigo 769, ação null, arma dazzling Luvas de Combate, fazendo luta com gnoll scout)
+EVENTO andar 25 (4t): leu scroll of lullaby contra Undead Gnoll
+EVENTO andar 25 (4t): MORREU (nível 13, perto de Undead Gnoll, fazendo esperar, CustomMob CustomMob Gnoll Log Aim Haste Ooze chão:1)
+EVENTO andar 25 (4t): MORREU (nível 13, perto de Undead Gnoll, fazendo esperar, CustomMob CustomMob Gnoll Log Aim Haste Ooze chão:1)
+EVENTO andar 25 (4t): MORREU (nível 13, perto de Undead Gnoll, fazendo esperar, CustomMob CustomMob Gnoll Log Aim Haste Ooze chão:1)
+EVENTO andar 25 (4t): MORREU (nível 13, perto de Undead Gnoll, fazendo esperar, CustomMob CustomMob Log Aim Haste Ooze chão:1)
+EVENTO andar 25 (4t): MORREU (nível 13, perto de Undead Gnoll, fazendo esperar, CustomMob CustomMob Log Aim Haste Ooze chão:1)
+EVENTO andar 25 (4t): MORREU (nível 13, perto de mimic, fazendo esperar, Mimic Log Aim Haste Ooze chão:1)
+EVENTO andar 25 (4t): MORREU (nível 13, perto de mimic, fazendo esperar, Mimic Log Aim Haste chão:1)
+EVENTO andar 25 (4t): situação: esperar, alvo 801, herói em 737, vida 6/80
+EVENTO andar 25 (4t): MORREU (nível 13, perto de marsupial rat, fazendo esperar, Rat Mimic Log Aim Haste Ooze chão:1)
+EVENTO andar 25 (4t): MORREU (nível 13, perto de marsupial rat, fazendo esperar, Rat Mimic Log Aim Haste Ooze chão:1)
+EVENTO andar 25 (4t): MORREU (nível 13, perto de mimic, fazendo esperar, Mimic Log Aim Haste Ooze chão:1)
+EVENTO andar 25 (4t): MORREU (nível 13, perto de mimic, fazendo esperar, Mimic Log Aim Haste chão:1)
+EVENTO andar 25 (4t): MORREU (nível 13, perto de mimic, fazendo esperar, Mimic Log Aim Haste chão:1)
+EVENTO andar 25 (4t): TRAVOU (morreu 12 vezes aqui (último: mimic)): desce pela escada
+JOGADOR andar=25 nome=4t nivel=13 vida=80 turnos=388 mortos=20 dado=542 tomado=330 mortes=12 itens=14 ouro=2847 seg=16
+EVENTO andar 26 (4z0): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 26 (4z0): comeu ration of food
+EVENTO andar 26 (4z0): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 26 (4z0): comeu ration of food
+EVENTO andar 26 (4z0): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 26 (4z0): comeu ration of food
+EVENTO andar 26 (4z0): situação: descanso, alvo 1069, herói em 1069, vida 47/80
+EVENTO andar 26 (4z0): comeu mystery meat
+EVENTO andar 26 (4z0): destravou o turno (0 bonecos parados, 1ª vez)
+EVENTO andar 26 (4z0): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 26 (4z0): comeu ration of food
+EVENTO andar 26 (4z0): comeu mystery meat
+EVENTO andar 26 (4z0): situação: descanso, alvo 1455, herói em 1455, vida 41/85
+EVENTO andar 26 (4z0): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 26 (4z0): comeu ration of food
+JOGADOR andar=26 nome=4z0 nivel=14 vida=85 turnos=1680 mortos=38 dado=1190 tomado=137 mortes=0 itens=9 ouro=3962 seg=41
+EVENTO andar 27 (5): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 27 (5): TRAVOU (não achou a escada para 6): desce pela escada
+JOGADOR andar=27 nome=5 nivel=14 vida=85 turnos=185 mortos=8 dado=257 tomado=59 mortes=0 itens=9 ouro=3962 seg=3
+EVENTO andar 28 (6): comeu ration of food
+EVENTO andar 28 (6): foi ao povoado Carn Dubh
+JOGADOR andar=28 nome=6 nivel=14 vida=85 turnos=3 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=3962 seg=0
+EVENTO andar 0 (CarnDubh): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 0 (CarnDubh): comeu ration of food
+EVENTO andar 0 (CarnDubh): aceitou missão de Irmão Fergus (Você tem 0 de 1.)
+EVENTO andar 0 (CarnDubh): aceitou missão de Morag, a Coveira (Inimigos derrotados: 0 de 25.)
+EVENTO andar 0 (CarnDubh): voltou do povoado
+JOGADOR andar=0 nome=CarnDubh nivel=14 vida=85 turnos=353 mortos=0 dado=0 tomado=1 mortes=0 itens=0 ouro=3962 seg=6
+EVENTO andar 28 (6): voltou para um andar já visitado
+JOGADOR andar=28 nome=6 nivel=14 vida=85 turnos=31 mortos=3 dado=121 tomado=0 mortes=0 itens=2 ouro=3962 seg=1
+EVENTO andar 29 (7): melhorou leather armor of corrosion para +4
+EVENTO andar 29 (7): MORREU (nível 14, perto de ninguém, fazendo fugir do gás/fogo, gás:ConfusionGas Log Aim Haste RockArmor Vertigo chão:2)
+EVENTO andar 29 (7): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 29 (7): comeu ration of food
+EVENTO andar 29 (7): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 29 (7): comeu ration of food
+EVENTO andar 29 (7): bebeu potion of strength
+EVENTO andar 29 (7): comeu ration of food
+EVENTO andar 29 (7): situação: descer, alvo 826, herói em 404, vida 69/90
+EVENTO andar 29 (7): situação: esperar, alvo 826, herói em 404, vida 87/90
+EVENTO andar 29 (7): situação: descer, alvo 826, herói em 404, vida 90/90
+EVENTO andar 29 (7): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 29 (7): comeu ration of food
+EVENTO andar 29 (7): situação: descer, alvo 826, herói em 404, vida 90/90
+EVENTO andar 29 (7): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 29 (7): comeu ration of food
+EVENTO andar 29 (7): situação: descer, alvo 826, herói em 404, vida 75/90
+EVENTO andar 29 (7): situação: descer, alvo 826, herói em 404, vida 95/95
+EVENTO andar 29 (7): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 29 (7): comeu ration of food
+EVENTO andar 29 (7): situação: descer, alvo 826, herói em 404, vida 95/95
+EVENTO andar 29 (7): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 29 (7): comeu ration of food
+EVENTO andar 29 (7): situação: descer, alvo 826, herói em 437, vida 95/95
+EVENTO andar 29 (7): TRAVOU (andar longo demais): desce pela escada
+JOGADOR andar=29 nome=7 nivel=16 vida=95 turnos=2121 mortos=28 dado=841 tomado=144 mortes=1 itens=6 ouro=4202 seg=121
+EVENTO andar 30 (8): foi ao povoado Carn Dubh
+JOGADOR andar=30 nome=8 nivel=16 vida=95 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=4202 seg=0
+EVENTO andar 0 (CarnDubh): CUMPRIU missão de Morag, a Coveira
+EVENTO andar 0 (CarnDubh): melhorou Luvas de Combate para +5
+EVENTO andar 0 (CarnDubh): voltou do povoado
+JOGADOR andar=0 nome=CarnDubh nivel=16 vida=95 turnos=12 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=4202 seg=0
+EVENTO andar 30 (8): voltou para um andar já visitado
+EVENTO andar 30 (8): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 30 (8): comeu ration of food
+EVENTO andar 30 (8): comeu mystery meat
+EVENTO andar 30 (8): MORREU (nível 16, perto de DM-100, fazendo esperar, DM100 Log Aim Haste chão:1)
+EVENTO andar 30 (8): MORREU (nível 16, perto de DM-100, fazendo esperar, CustomMob DM100 Log Aim Haste chão:1)
+EVENTO andar 30 (8): MORREU (nível 16, perto de DM-100, fazendo esperar, DM100 Log Aim Haste chão:1)
+EVENTO andar 30 (8): MORREU (nível 17, perto de Tengu's Shadow Copy, fazendo esperar, CustomMob Log Aim Haste chão:1)
+EVENTO andar 30 (8): MORREU (nível 17, perto de Tengu's Shadow Copy, fazendo esperar, CustomMob Log Aim Haste chão:1)
+EVENTO andar 30 (8): MORREU (nível 17, perto de Tengu's Shadow Copy, fazendo esperar, CustomMob Log Aim Haste chão:1)
+EVENTO andar 30 (8): situação: luta com Tengu's Shadow Copy, alvo 1454, herói em 1454, vida 25/100
+EVENTO andar 30 (8): MORREU (nível 17, perto de Tengu's Shadow Copy, fazendo esperar, CustomMob Log Aim Haste chão:1)
+EVENTO andar 30 (8): MORREU (nível 17, perto de Tengu's Shadow Copy, fazendo esperar, CustomMob Log Aim Haste chão:1)
+EVENTO andar 30 (8): MORREU (nível 17, perto de Tengu's Shadow Copy, fazendo esperar, CustomMob Log Aim Haste Ooze chão:1)
+EVENTO andar 30 (8): MORREU (nível 17, perto de Tengu's Shadow Copy, fazendo esperar, CustomMob Log Aim Haste Ooze chão:1)
+EVENTO andar 30 (8): MORREU (nível 17, perto de Tengu's Shadow Copy, fazendo esperar, CustomMob Log Aim Haste chão:1)
+EVENTO andar 30 (8): MORREU (nível 17, perto de Tengu's Shadow Copy, fazendo esperar, CustomMob Log Aim Haste chão:1)
+EVENTO andar 30 (8): TRAVOU (morreu 12 vezes aqui (último: Tengu's Shadow Copy)): desce pela escada
+JOGADOR andar=30 nome=8 nivel=17 vida=100 turnos=569 mortos=14 dado=716 tomado=415 mortes=12 itens=9 ouro=4202 seg=18
+EVENTO andar 31 (9): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 31 (9): comeu ration of food
+EVENTO andar 31 (9): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 31 (9): comeu ration of food
+EVENTO andar 31 (9): situação: esperar, alvo 1165, herói em 534, vida 79/100
+EVENTO andar 31 (9): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 31 (9): comeu ration of food
+EVENTO andar 31 (9): situação: descer, alvo 1165, herói em 534, vida 96/100
+EVENTO andar 31 (9): situação: descer, alvo 1165, herói em 534, vida 100/100
+EVENTO andar 31 (9): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 31 (9): comeu ration of food
+EVENTO andar 31 (9): situação: esperar, alvo 1165, herói em 534, vida 100/100
+EVENTO andar 31 (9): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 31 (9): comeu ration of food
+EVENTO andar 31 (9): situação: esperar, alvo 1165, herói em 534, vida 100/100
+EVENTO andar 31 (9): situação: descer, alvo 1165, herói em 438, vida 100/100
+EVENTO andar 31 (9): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 31 (9): comeu ration of food
+EVENTO andar 31 (9): situação: descer, alvo 1165, herói em 438, vida 100/100
+EVENTO andar 31 (9): situação: descer, alvo 1165, herói em 438, vida 100/100
+EVENTO andar 31 (9): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 31 (9): comeu ration of food
+EVENTO andar 31 (9): TRAVOU (andar longo demais): desce pela escada
+JOGADOR andar=31 nome=9 nivel=17 vida=100 turnos=1914 mortos=1 dado=56 tomado=15 mortes=0 itens=0 ouro=4202 seg=102
+EVENTO andar 32 (9a): TRAVOU (não achou a escada para 9b): desce pela escada
+JOGADOR andar=32 nome=9a nivel=17 vida=100 turnos=48 mortos=4 dado=177 tomado=0 mortes=0 itens=1 ouro=4202 seg=0
+EVENTO andar 33 (9b): mochila cheia: largou cloth armor
+EVENTO andar 33 (9b): comeu ration of food
+JOGADOR andar=33 nome=9b nivel=17 vida=100 turnos=125 mortos=10 dado=477 tomado=6 mortes=0 itens=5 ouro=4705 seg=3
+EVENTO andar 34 (9c): mochila cheia: largou mail armor of stench
+EVENTO andar 34 (9c): mochila cheia: largou mail armor of anti-entropy
+EVENTO andar 34 (9c): mochila cheia: largou hand axe
+EVENTO andar 34 (9c): comeu ration of food
+JOGADOR andar=34 nome=9c nivel=18 vida=105 turnos=281 mortos=13 dado=654 tomado=34 mortes=0 itens=7 ouro=4705 seg=6
+EVENTO andar 35 (9d): comprou elixir of might por 900
+EVENTO andar 35 (9d): comprou Fragmentos por 350
+EVENTO andar 35 (9d): mochila cheia: largou spear
+EVENTO andar 35 (9d): mochila cheia: largou hand axe
+EVENTO andar 35 (9d): mochila cheia: largou dirk
+EVENTO andar 35 (9d): comeu candy cane
+EVENTO andar 35 (9d): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 35 (9d): comeu ration of food
+EVENTO andar 35 (9d): situação: luta com necromancer's skeleton, alvo 617, herói em 817, vida 71/110
+EVENTO andar 35 (9d): melhorou leather armor of corrosion para +5
+JOGADOR andar=35 nome=9d nivel=19 vida=110 turnos=892 mortos=53 dado=2594 tomado=111 mortes=0 itens=7 ouro=3455 seg=19
+EVENTO andar 36 (9e): leu Remover Maldição
+EVENTO andar 36 (9e): ATAQUE SEM EFEITO contra skeleton (herói 916, inimigo 915, ação null, arma dazzling Luvas de Combate, fazendo luta com skeleton)
+EVENTO andar 36 (9e): ATAQUE SEM EFEITO contra skeleton (herói 916, inimigo 915, ação null, arma dazzling Luvas de Combate, fazendo luta com skeleton)
+EVENTO andar 36 (9e): ATAQUE SEM EFEITO contra skeleton (herói 916, inimigo 915, ação null, arma dazzling Luvas de Combate, fazendo luta com skeleton)
+EVENTO andar 36 (9e): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 36 (9e): comeu ration of food
+EVENTO andar 36 (9e): MORREU (nível 19, perto de skeleton, fazendo esperar, Skeleton Log Aim Haste Feast Ooze chão:2)
+EVENTO andar 36 (9e): MORREU (nível 19, perto de ninguém, fazendo pegar item, Log Aim Haste Feast Ooze chão:2)
+EVENTO andar 36 (9e): comeu ration of food
+EVENTO andar 36 (9e): MORREU (nível 19, perto de skeleton, fazendo esperar, Skeleton Log Aim Haste Feast Ooze chão:6)
+EVENTO andar 36 (9e): MORREU (nível 19, perto de Haunted Corpse, fazendo esperar, CustomMob Log Aim Haste Feast Ooze chão:9)
+EVENTO andar 36 (9e): MORREU (nível 19, perto de Haunted Corpse, fazendo esperar, CustomMob Log Aim Haste Feast Ooze chão:9)
+EVENTO andar 36 (9e): MORREU (nível 19, perto de Haunted Corpse, fazendo esperar, CustomMob Log Aim Haste Feast Ooze chão:9)
+EVENTO andar 36 (9e): situação: esperar, alvo 651, herói em 651, vida 6/110
+EVENTO andar 36 (9e): MORREU (nível 19, perto de Haunted Corpse, fazendo esperar, CustomMob Skeleton Log Aim Haste Feast Ooze chão:9)
+EVENTO andar 36 (9e): MORREU (nível 19, perto de skeleton, fazendo esperar, Skeleton Log Aim Haste Feast Ooze chão:9)
+EVENTO andar 36 (9e): MORREU (nível 19, perto de skeleton, fazendo esperar, Skeleton Log Aim Haste Feast Ooze chão:9)
+EVENTO andar 36 (9e): MORREU (nível 19, perto de necromancer's skeleton, fazendo esperar, NecroSkeleton Skeleton Log Aim Haste Feast chão:9)
+EVENTO andar 36 (9e): MORREU (nível 19, perto de necromancer's skeleton, fazendo esperar, NecroSkeleton Skeleton Log Aim Haste Feast Ooze chão:9)
+EVENTO andar 36 (9e): MORREU (nível 19, perto de necromancer's skeleton, fazendo esperar, NecroSkeleton Skeleton Log Aim Haste Feast Ooze chão:9)
+EVENTO andar 36 (9e): TRAVOU (morreu 12 vezes aqui (último: necromancer's skeleton)): desce pela escada
+JOGADOR andar=36 nome=9e nivel=19 vida=110 turnos=400 mortos=12 dado=653 tomado=425 mortes=12 itens=3 ouro=3688 seg=18
+EVENTO andar 37 (9f): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 37 (9f): comeu ration of food
+EVENTO andar 37 (9f): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 37 (9f): comeu ration of food
+EVENTO andar 37 (9f): situação: descanso, alvo 617, herói em 489, vida 55/110
+EVENTO andar 37 (9f): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 37 (9f): comeu ration of food
+EVENTO andar 37 (9f): TRAVOU (não achou a escada para 9g): desce pela escada
+JOGADOR andar=37 nome=9f nivel=19 vida=110 turnos=999 mortos=40 dado=269 tomado=44 mortes=0 itens=3 ouro=4598 seg=20
+EVENTO andar 38 (9g): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 38 (9g): comeu ration of food
+EVENTO andar 38 (9g): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 38 (9g): mochila cheia: largou friendly shortsword
+EVENTO andar 38 (9g): mochila cheia: largou leather armor
+EVENTO andar 38 (9g): comeu ration of food
+EVENTO andar 38 (9g): melhorou dazzling Luvas de Combate para +6
+EVENTO andar 38 (9g): situação: descer, alvo 379, herói em 147, vida 84/110
+EVENTO andar 38 (9g): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 38 (9g): comeu ration of food
+EVENTO andar 38 (9g): situação: descanso, alvo 379, herói em 211, vida 75/110
+EVENTO andar 38 (9g): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 38 (9g): comeu ration of food
+EVENTO andar 38 (9g): situação: descer, alvo 379, herói em 211, vida 97/110
+EVENTO andar 38 (9g): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 38 (9g): comeu ration of food
+EVENTO andar 38 (9g): situação: esperar, alvo 379, herói em 211, vida 115/115
+EVENTO andar 38 (9g): situação: esperar, alvo 379, herói em 211, vida 115/115
+EVENTO andar 38 (9g): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 38 (9g): comeu ration of food
+EVENTO andar 38 (9g): situação: descer, alvo 379, herói em 211, vida 115/115
+EVENTO andar 38 (9g): situação: descer, alvo 379, herói em 211, vida 115/115
+EVENTO andar 38 (9g): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 38 (9g): comeu ration of food
+EVENTO andar 38 (9g): situação: esperar, alvo 379, herói em 211, vida 115/115
+EVENTO andar 38 (9g): TRAVOU (andar longo demais): desce pela escada
+JOGADOR andar=38 nome=9g nivel=20 vida=115 turnos=2227 mortos=13 dado=806 tomado=111 mortes=0 itens=5 ouro=4598 seg=112
+EVENTO andar 39 (9h): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 39 (9h): comeu ration of food
+EVENTO andar 39 (9h): mochila cheia: largou leather armor
+EVENTO andar 39 (9h): melhorou leather armor para +6
+EVENTO andar 39 (9h): mochila cheia: largou tomahawk
+EVENTO andar 39 (9h): mochila cheia: largou spear de cristal
+EVENTO andar 39 (9h): mochila cheia: largou sacrificial whip
+EVENTO andar 39 (9h): mochila cheia: largou elastic quarterstaff
+EVENTO andar 39 (9h): mochila cheia: largou mace
+EVENTO andar 39 (9h): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 39 (9h): mochila cheia: largou scimitar
+EVENTO andar 39 (9h): comeu ration of food
+EVENTO andar 39 (9h): usou o poder Contra-Ataque pela primeira vez
+JOGADOR andar=39 nome=9h nivel=21 vida=120 turnos=606 mortos=60 dado=3518 tomado=89 mortes=0 itens=8 ouro=4598 seg=14
+EVENTO andar 40 (9i): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 40 (9i): comeu ration of food
+EVENTO andar 40 (9i): bebeu Poção de Cura com 38/120 contra Fighter
+EVENTO andar 40 (9i): comeu ration of food
+EVENTO andar 40 (9i): bebeu Poção de Cura com 25/120 contra necromancer
+JOGADOR andar=40 nome=9i nivel=21 vida=120 turnos=364 mortos=20 dado=1192 tomado=178 mortes=0 itens=2 ouro=4598 seg=11
+EVENTO andar 41 (9j): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 41 (9j): comeu ration of food
+EVENTO andar 41 (9j): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 41 (9j): comeu ration of food
+EVENTO andar 41 (9j): situação: descanso, alvo 493, herói em 493, vida 78/120
+EVENTO andar 41 (9j): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 41 (9j): comeu ration of food
+EVENTO andar 41 (9j): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 41 (9j): comeu ration of food
+EVENTO andar 41 (9j): situação: luta com necromancer, alvo 585, herói em 586, vida 67/125
+EVENTO andar 41 (9j): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 41 (9j): comeu ration of food
+JOGADOR andar=41 nome=9j nivel=22 vida=125 turnos=1471 mortos=99 dado=5360 tomado=148 mortes=0 itens=4 ouro=4989 seg=31
+JOGADOR fim (tempo acabou) FIGHTER andar=41 nivel=22 mortes=57 primeira_morte_andar=4 faltou_comida=53 missoes=1/2 gastou=2650 vendeu=0 runa=0 desmontou=0 forjou=0 poderes={Contra-Ataque=25; Punho de Fogo=2168} minutos=12 build=dazzling Luvas de Combate +6 | leather armor of metabolism +6
+AVISO erros registrados no teste: 0
+FIM

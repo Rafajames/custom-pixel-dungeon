@@ -1,0 +1,394 @@
+JOGADOR inicio WARRIOR limite 12 min
+JOGADOR andar=1 nome=Town nivel=1 vida=20 turnos=112 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=2
+EVENTO andar 2 (1): melhorou worn shortsword para +1
+EVENTO andar 2 (1): erro do jogador: java.util.ConcurrentModificationException em com.qsr.customspd.james.Explorador.bagSize(Explorador.java:651)
+JOGADOR andar=2 nome=1 nivel=2 vida=25 turnos=166 mortos=10 dado=77 tomado=4 mortes=0 itens=14 ouro=52 seg=3
+EVENTO andar 3 (2): MORREU (nível 2, perto de wraith, fazendo luta com wraith, Wraith Wraith Wraith Wraith Log chão:2)
+EVENTO andar 3 (2): MORREU (nível 2, perto de wraith, fazendo luta com wraith, Wraith Wraith Wraith Wraith Log chão:2)
+EVENTO andar 3 (2): MORREU (nível 2, perto de wraith, fazendo luta com wraith, FetidRat Wraith Wraith Wraith Wraith Log chão:2)
+EVENTO andar 3 (2): MORREU (nível 2, perto de wraith, fazendo luta com wraith, FetidRat Wraith Wraith Wraith Wraith Log chão:2)
+EVENTO andar 3 (2): MORREU (nível 2, perto de wraith, fazendo luta com wraith, FetidRat Wraith Wraith Wraith Wraith Log chão:2)
+EVENTO andar 3 (2): MORREU (nível 2, perto de wraith, fazendo luta com wraith, FetidRat Wraith Wraith Wraith Wraith Log chão:2)
+EVENTO andar 3 (2): MORREU (nível 2, perto de wraith, fazendo luta com wraith, FetidRat Wraith Wraith Wraith Wraith Log chão:2)
+EVENTO andar 3 (2): MORREU (nível 2, perto de wraith, fazendo luta com wraith, FetidRat Wraith Wraith Wraith Log chão:2)
+EVENTO andar 3 (2): MORREU (nível 2, perto de fetid rat, fazendo luta com fetid rat, FetidRat Wraith Wraith gás:StenchGas Log chão:2)
+EVENTO andar 3 (2): jogou potion of liquid flame em swarm of flies
+EVENTO andar 3 (2): MORREU (nível 2, perto de swarm of flies, fazendo fugir do gás/fogo, Ghost gás:Fire Log Burning chão:2)
+EVENTO andar 3 (2): MORREU (nível 2, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Ghost Log Burning chão:9)
+EVENTO andar 3 (2): MORREU (nível 2, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm Ghost Log Burning chão:9)
+EVENTO andar 3 (2): TRAVOU (morreu 12 vezes aqui (último: swarm of flies)): desce pela escada
+JOGADOR andar=3 nome=2 nivel=2 vida=25 turnos=97 mortos=7 dado=82 tomado=96 mortes=12 itens=1 ouro=152 seg=4
+EVENTO andar 4 (3): comeu ration of food
+EVENTO andar 4 (3): jogou potion of liquid flame em swarm of flies
+EVENTO andar 4 (3): bebeu potion of strength
+EVENTO andar 4 (3): trocou de armadura: cloth armor -> leather armor +1
+EVENTO andar 4 (3): comeu candy cane
+JOGADOR andar=4 nome=3 nivel=5 vida=40 turnos=491 mortos=17 dado=246 tomado=62 mortes=0 itens=7 ouro=152 seg=10
+EVENTO andar 5 (4): leu Mapeamento
+EVENTO andar 5 (4): jogou potion of frost em swarm of flies
+EVENTO andar 5 (4): jogou potion of liquid flame em swarm of flies
+EVENTO andar 5 (4): trocou de armadura: leather armor -> leather armor +3
+EVENTO andar 5 (4): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 5 (4): comeu ration of food
+EVENTO andar 5 (4): melhorou worn shortsword para +2
+EVENTO andar 5 (4): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 5 (4): comeu ration of food
+EVENTO andar 5 (4): jogou potion of liquid flame em swarm of flies
+EVENTO andar 5 (4): jogou potion of toxic gas em swarm of flies
+EVENTO andar 5 (4): MORREU (nível 6, perto de ninguém, fazendo pegar item, gás:ToxicGas Log chão:1)
+EVENTO andar 5 (4): MORREU (nível 6, perto de slime, fazendo luta com slime, Slime gás:ToxicGas Log chão:1)
+EVENTO andar 5 (4): situação: pegar item, alvo 1298, herói em 1105, vida 9/45
+EVENTO andar 5 (4): MORREU (nível 6, perto de ninguém, fazendo pegar item, gás:ToxicGas Log chão:1)
+EVENTO andar 5 (4): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 5 (4): comeu ration of food
+JOGADOR andar=5 nome=4 nivel=6 vida=45 turnos=993 mortos=36 dado=506 tomado=151 mortes=3 itens=7 ouro=365 seg=23
+EVENTO andar 6 (4a): bebeu Poção de Cura com 10/45 contra swarm of flies
+EVENTO andar 6 (4a): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 6 (4a): comeu ration of food
+EVENTO andar 6 (4a): situação: descer, alvo 1409, herói em 500, vida 48/50
+EVENTO andar 6 (4a): situação: descer, alvo 1409, herói em 500, vida 50/50
+EVENTO andar 6 (4a): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 6 (4a): comeu ration of food
+EVENTO andar 6 (4a): melhorou worn shortsword para +3
+EVENTO andar 6 (4a): comeu ration of food
+JOGADOR andar=6 nome=4a nivel=7 vida=50 turnos=858 mortos=24 dado=362 tomado=35 mortes=0 itens=8 ouro=680 seg=48
+EVENTO andar 7 (4b): TRAVOU (não achou a escada para 4c): desce pela escada
+JOGADOR andar=7 nome=4b nivel=8 vida=55 turnos=237 mortos=7 dado=148 tomado=7 mortes=0 itens=8 ouro=680 seg=3
+EVENTO andar 8 (4c): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 8 (4c): comeu ration of food
+EVENTO andar 8 (4c): bebeu Poção de Cura com 19/55 contra giant piranha
+EVENTO andar 8 (4c): comeu ration of food
+EVENTO andar 8 (4c): melhorou worn shortsword para +4
+EVENTO andar 8 (4c): jogou potion of toxic gas em swarm of flies
+EVENTO andar 8 (4c): comeu mystery meat
+EVENTO andar 8 (4c): comeu ration of food
+JOGADOR andar=8 nome=4c nivel=9 vida=60 turnos=778 mortos=45 dado=1061 tomado=108 mortes=0 itens=18 ouro=787 seg=19
+EVENTO andar 9 (4d): jogou potion of liquid flame em swarm of flies
+EVENTO andar 9 (4d): bebeu Poção de Cura com 20/60 contra swarm of flies
+EVENTO andar 9 (4d): comeu chargrilled meat
+EVENTO andar 9 (4d): usou potion of haste contra Firefly
+EVENTO andar 9 (4d): bebeu Poção de Cura com 12/60 contra swarm of flies
+EVENTO andar 9 (4d): comeu ration of food
+JOGADOR andar=9 nome=4d nivel=10 vida=65 turnos=374 mortos=34 dado=788 tomado=109 mortes=0 itens=6 ouro=787 seg=8
+JOGADOR andar=10 nome=4e nivel=10 vida=65 turnos=165 mortos=11 dado=278 tomado=15 mortes=0 itens=4 ouro=864 seg=3
+EVENTO andar 11 (4f): comeu ration of food
+EVENTO andar 11 (4f): comeu mystery meat
+EVENTO andar 11 (4f): MORREU (nível 10, perto de ninguém, fazendo explorar, Log chão:1)
+EVENTO andar 11 (4f): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 11 (4f): comeu ration of food
+EVENTO andar 11 (4f): situação: descanso, alvo 1106, herói em 1075, vida 32/70
+EVENTO andar 11 (4f): comeu ration of food
+JOGADOR andar=11 nome=4f nivel=11 vida=70 turnos=1011 mortos=44 dado=1135 tomado=143 mortes=1 itens=6 ouro=969 seg=21
+EVENTO andar 12 (4g): usou potion of haste contra swarm of flies
+EVENTO andar 12 (4g): comeu mystery meat
+EVENTO andar 12 (4g): TRAVOU (não achou a escada para 4h): desce pela escada
+JOGADOR andar=12 nome=4g nivel=11 vida=70 turnos=135 mortos=6 dado=116 tomado=6 mortes=0 itens=0 ouro=969 seg=2
+EVENTO andar 13 (4h): comeu mystery meat
+EVENTO andar 13 (4h): comeu candy cane
+JOGADOR andar=13 nome=4h nivel=11 vida=70 turnos=358 mortos=13 dado=269 tomado=32 mortes=0 itens=4 ouro=1274 seg=7
+EVENTO andar 14 (4i): subclasse BERSERKER
+EVENTO andar 14 (4i): comeu mystery meat
+JOGADOR andar=14 nome=4i nivel=12 vida=75 turnos=257 mortos=12 dado=276 tomado=21 mortes=0 itens=5 ouro=1425 seg=5
+EVENTO andar 15 (4j): comprou scroll of upgrade por 600
+EVENTO andar 15 (4j): melhorou leather armor para +4
+EVENTO andar 15 (4j): comeu ration of food
+JOGADOR andar=15 nome=4j nivel=12 vida=75 turnos=201 mortos=11 dado=255 tomado=22 mortes=0 itens=3 ouro=943 seg=4
+EVENTO andar 16 (4k): bebeu Invisibilidade para fugir de Fiddler Crab
+EVENTO andar 16 (4k): bebeu Invisibilidade para fugir de Fiddler Crab
+EVENTO andar 16 (4k): bebeu Poção de Cura com 26/75 contra slime
+EVENTO andar 16 (4k): comeu mystery meat
+EVENTO andar 16 (4k): leu Remover Maldição
+EVENTO andar 16 (4k): comeu mystery meat
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo explorar, Log Berserk chão:9)
+EVENTO andar 16 (4k): destravou o turno (0 bonecos parados, 1ª vez)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de Besta Tóxica, fazendo luta com Besta Tóxica, Log chão:9)
+EVENTO andar 16 (4k): comeu chargrilled meat
+JOGADOR andar=16 nome=4k nivel=12 vida=75 turnos=599 mortos=23 dado=536 tomado=177 mortes=2 itens=6 ouro=943 seg=19
+EVENTO andar 17 (4l): comeu mystery meat
+EVENTO andar 17 (4l): ATAQUE SEM EFEITO contra sewer crab (herói 662, inimigo 630, ação null, arma friendly worn shortsword, fazendo luta com sewer crab)
+EVENTO andar 17 (4l): ATAQUE SEM EFEITO contra sewer crab (herói 662, inimigo 630, ação null, arma friendly worn shortsword, fazendo luta com sewer crab)
+EVENTO andar 17 (4l): ATAQUE SEM EFEITO contra sewer crab (herói 662, inimigo 630, ação null, arma friendly worn shortsword, fazendo luta com sewer crab)
+EVENTO andar 17 (4l): comeu mystery meat
+EVENTO andar 17 (4l): TRAVOU (não achou a escada para 4m): desce pela escada
+JOGADOR andar=17 nome=4l nivel=12 vida=75 turnos=330 mortos=4 dado=85 tomado=17 mortes=0 itens=1 ouro=943 seg=6
+EVENTO andar 18 (4m): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 18 (4m): comeu ration of food
+EVENTO andar 18 (4m): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 18 (4m): comeu ration of food
+EVENTO andar 18 (4m): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 18 (4m): comeu ration of food
+EVENTO andar 18 (4m): situação: descanso, alvo 888, herói em 682, vida 55/75
+EVENTO andar 18 (4m): ATAQUE SEM EFEITO contra Caranguejo Couraçado (herói 682, inimigo 681, ação null, arma friendly worn shortsword, fazendo luta com Caranguejo Couraçado)
+EVENTO andar 18 (4m): ATAQUE SEM EFEITO contra Caranguejo Couraçado (herói 682, inimigo 681, ação null, arma friendly worn shortsword, fazendo luta com Caranguejo Couraçado)
+EVENTO andar 18 (4m): ATAQUE SEM EFEITO contra Caranguejo Couraçado (herói 682, inimigo 681, ação null, arma friendly worn shortsword, fazendo luta com Caranguejo Couraçado)
+EVENTO andar 18 (4m): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 18 (4m): comeu ration of food
+EVENTO andar 18 (4m): situação: descer, alvo 888, herói em 682, vida 60/75
+EVENTO andar 18 (4m): situação: descer, alvo 888, herói em 578, vida 75/75
+EVENTO andar 18 (4m): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 18 (4m): comeu ration of food
+EVENTO andar 18 (4m): jogou potion of liquid flame em Firefly
+EVENTO andar 18 (4m): jogou potion of frost em Firefly
+EVENTO andar 18 (4m): situação: descer, alvo 888, herói em 542, vida 80/80
+EVENTO andar 18 (4m): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 18 (4m): comeu ration of food
+EVENTO andar 18 (4m): situação: descer, alvo 888, herói em 580, vida 80/80
+EVENTO andar 18 (4m): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 18 (4m): comeu ration of food
+EVENTO andar 18 (4m): situação: descer, alvo 888, herói em 584, vida 68/80
+EVENTO andar 18 (4m): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 18 (4m): comeu ration of food
+EVENTO andar 18 (4m): situação: descer, alvo 888, herói em 582, vida 71/80
+EVENTO andar 18 (4m): situação: descer, alvo 888, herói em 582, vida 80/80
+EVENTO andar 18 (4m): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 18 (4m): comeu ration of food
+EVENTO andar 18 (4m): TRAVOU (andar longo demais): desce pela escada
+JOGADOR andar=18 nome=4m nivel=13 vida=80 turnos=2587 mortos=72 dado=1321 tomado=183 mortes=0 itens=2 ouro=1286 seg=135
+EVENTO andar 19 (4n): MORREU (nível 13, perto de wraith, fazendo luta com wraith, Wraith Wraith Wraith Wraith Log Berserk Recharging chão:2)
+EVENTO andar 19 (4n): MORREU (nível 13, perto de wraith, fazendo luta com wraith, Wraith Wraith Wraith Log Berserk Recharging chão:2)
+EVENTO andar 19 (4n): MORREU (nível 13, perto de wraith, fazendo luta com wraith, Wraith Wraith Wraith Wraith Log Berserk Recharging chão:2)
+EVENTO andar 19 (4n): MORREU (nível 13, perto de wraith, fazendo luta com wraith, Wraith Wraith Wraith Wraith Log Berserk chão:2)
+EVENTO andar 19 (4n): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 19 (4n): comeu ration of food
+EVENTO andar 19 (4n): ATAQUE SEM EFEITO contra Caranguejo Couraçado (herói 818, inimigo 792, ação null, arma friendly worn shortsword, fazendo luta com Caranguejo Couraçado)
+EVENTO andar 19 (4n): ATAQUE SEM EFEITO contra Caranguejo Couraçado (herói 818, inimigo 792, ação null, arma friendly worn shortsword, fazendo luta com Caranguejo Couraçado)
+EVENTO andar 19 (4n): ATAQUE SEM EFEITO contra Caranguejo Couraçado (herói 818, inimigo 792, ação null, arma friendly worn shortsword, fazendo luta com Caranguejo Couraçado)
+EVENTO andar 19 (4n): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 19 (4n): comeu ration of food
+EVENTO andar 19 (4n): situação: descanso, alvo 425, herói em 425, vida 13/80
+EVENTO andar 19 (4n): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 19 (4n): comeu ration of food
+EVENTO andar 19 (4n): usou scroll of retribution contra Firefly
+EVENTO andar 19 (4n): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 19 (4n): comeu ration of food
+EVENTO andar 19 (4n): jogou potion of frost em Firefly
+EVENTO andar 19 (4n): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 19 (4n): comeu ration of food
+EVENTO andar 19 (4n): colocou ring of luck
+EVENTO andar 19 (4n): bebeu Poção de Cura com 27/80 contra Rainha Ratazana
+JOGADOR andar=19 nome=4n nivel=13 vida=80 turnos=1606 mortos=60 dado=977 tomado=310 mortes=4 itens=15 ouro=2012 seg=37
+EVENTO andar 20 (4o): comeu mystery meat
+EVENTO andar 20 (4o): ATAQUE SEM EFEITO contra gnoll scout (herói 175, inimigo 201, ação null, arma friendly worn shortsword, fazendo luta com gnoll scout)
+EVENTO andar 20 (4o): ATAQUE SEM EFEITO contra gnoll scout (herói 175, inimigo 201, ação null, arma friendly worn shortsword, fazendo luta com gnoll scout)
+EVENTO andar 20 (4o): ATAQUE SEM EFEITO contra gnoll scout (herói 175, inimigo 201, ação null, arma friendly worn shortsword, fazendo luta com gnoll scout)
+EVENTO andar 20 (4o): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 20 (4o): comeu ration of food
+JOGADOR andar=20 nome=4o nivel=13 vida=80 turnos=553 mortos=8 dado=118 tomado=94 mortes=0 itens=1 ouro=2146 seg=11
+EVENTO andar 21 (4p): MORREU (nível 13, perto de Firefly, fazendo luta com Firefly, CustomMob Log Charm chão:29)
+EVENTO andar 21 (4p): ATAQUE SEM EFEITO contra Firefly (herói 850, inimigo 820, ação null, arma friendly worn shortsword, fazendo luta com Firefly)
+EVENTO andar 21 (4p): ATAQUE SEM EFEITO contra Firefly (herói 850, inimigo 820, ação null, arma friendly worn shortsword, fazendo luta com Firefly)
+EVENTO andar 21 (4p): ATAQUE SEM EFEITO contra Firefly (herói 850, inimigo 820, ação null, arma friendly worn shortsword, fazendo luta com Firefly)
+EVENTO andar 21 (4p): comeu ration of food
+EVENTO andar 21 (4p): bebeu potion of strength
+EVENTO andar 21 (4p): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 21 (4p): comeu ration of food
+EVENTO andar 21 (4p): leu Remover Maldição
+EVENTO andar 21 (4p): comeu mystery meat
+JOGADOR andar=21 nome=4p nivel=13 vida=80 turnos=707 mortos=22 dado=469 tomado=70 mortes=1 itens=8 ouro=2371 seg=15
+EVENTO andar 22 (4q): usou scroll of mirror image contra Firefly
+EVENTO andar 22 (4q): TRAVOU (não achou a escada para 4r): desce pela escada
+JOGADOR andar=22 nome=4q nivel=13 vida=80 turnos=37 mortos=4 dado=127 tomado=5 mortes=0 itens=0 ouro=2371 seg=0
+EVENTO andar 23 (4r): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 23 (4r): comeu ration of food
+JOGADOR andar=23 nome=4r nivel=13 vida=80 turnos=122 mortos=14 dado=90 tomado=18 mortes=0 itens=2 ouro=2621 seg=3
+EVENTO andar 24 (4s): leu Teleporte para fugir de gnoll scout
+EVENTO andar 24 (4s): MORREU (nível 13, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Log Berserk Burning chão:1)
+EVENTO andar 24 (4s): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 24 (4s): comeu ration of food
+EVENTO andar 24 (4s): comeu ration of food
+EVENTO andar 24 (4s): ATAQUE SEM EFEITO contra swarm of flies (herói 650, inimigo 618, ação null, arma friendly worn shortsword, fazendo luta com swarm of flies)
+EVENTO andar 24 (4s): ATAQUE SEM EFEITO contra swarm of flies (herói 650, inimigo 618, ação null, arma friendly worn shortsword, fazendo luta com swarm of flies)
+EVENTO andar 24 (4s): ATAQUE SEM EFEITO contra swarm of flies (herói 650, inimigo 618, ação null, arma friendly worn shortsword, fazendo luta com swarm of flies)
+JOGADOR andar=24 nome=4s nivel=13 vida=80 turnos=698 mortos=24 dado=706 tomado=51 mortes=1 itens=10 ouro=2621 seg=15
+EVENTO andar 25 (4t): comprou elixir of might por 450
+EVENTO andar 25 (4t): comprou Fragmentos por 175
+EVENTO andar 25 (4t): ATAQUE SEM EFEITO contra gnoll scout (herói 659, inimigo 696, ação null, arma friendly worn shortsword, fazendo luta com gnoll scout)
+EVENTO andar 25 (4t): ATAQUE SEM EFEITO contra gnoll scout (herói 659, inimigo 696, ação null, arma friendly worn shortsword, fazendo luta com gnoll scout)
+EVENTO andar 25 (4t): comeu candy cane
+EVENTO andar 25 (4t): ATAQUE SEM EFEITO contra Undead Gnoll (herói 599, inimigo 560, ação null, arma friendly worn shortsword, fazendo luta com Undead Gnoll)
+EVENTO andar 25 (4t): jogou potion of paralytic gas em swarm of flies
+EVENTO andar 25 (4t): usou potion of haste contra swarm of flies
+EVENTO andar 25 (4t): jogou potion of toxic gas em swarm of flies
+EVENTO andar 25 (4t): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 25 (4t): comeu ration of food
+JOGADOR andar=25 nome=4t nivel=13 vida=80 turnos=546 mortos=23 dado=563 tomado=70 mortes=0 itens=11 ouro=2195 seg=11
+EVENTO andar 26 (4z0): ATAQUE SEM EFEITO contra Caranguejo Couraçado (herói 550, inimigo 582, ação null, arma friendly worn shortsword, fazendo luta com Caranguejo Couraçado)
+EVENTO andar 26 (4z0): ATAQUE SEM EFEITO contra Caranguejo Couraçado (herói 550, inimigo 582, ação null, arma friendly worn shortsword, fazendo luta com Caranguejo Couraçado)
+EVENTO andar 26 (4z0): ATAQUE SEM EFEITO contra Caranguejo Couraçado (herói 550, inimigo 582, ação null, arma friendly worn shortsword, fazendo luta com Caranguejo Couraçado)
+EVENTO andar 26 (4z0): melhorou worn shortsword para +5
+EVENTO andar 26 (4z0): colocou ring of luck
+EVENTO andar 26 (4z0): destravou o turno (0 bonecos parados, 2ª vez)
+EVENTO andar 26 (4z0): comeu ration of food
+JOGADOR andar=26 nome=4z0 nivel=14 vida=85 turnos=291 mortos=14 dado=348 tomado=14 mortes=0 itens=4 ouro=2628 seg=11
+EVENTO andar 27 (5): TRAVOU (não achou a escada para 6): desce pela escada
+JOGADOR andar=27 nome=5 nivel=14 vida=85 turnos=70 mortos=8 dado=246 tomado=12 mortes=0 itens=1 ouro=2628 seg=1
+EVENTO andar 28 (6): foi ao povoado Carn Dubh
+JOGADOR andar=28 nome=6 nivel=14 vida=85 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=2628 seg=0
+EVENTO andar 0 (CarnDubh): aceitou missão de Irmão Fergus (Você tem 0 de 1.)
+EVENTO andar 0 (CarnDubh): aceitou missão de Morag, a Coveira (Inimigos derrotados: 0 de 25.)
+EVENTO andar 0 (CarnDubh): voltou do povoado
+JOGADOR andar=0 nome=CarnDubh nivel=14 vida=85 turnos=34 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=2628 seg=0
+EVENTO andar 28 (6): voltou para um andar já visitado
+EVENTO andar 28 (6): MORREU (nível 14, perto de crazy thief, fazendo luta com crazy thief, Thief Log Berserk chão:6)
+EVENTO andar 28 (6): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 28 (6): comeu ration of food
+EVENTO andar 28 (6): vendeu assassin's blade por 80
+EVENTO andar 28 (6): vendeu shocking sickle por 60
+EVENTO andar 28 (6): vendeu spear pressurizada por 40
+EVENTO andar 28 (6): vendeu dirk por 40
+EVENTO andar 28 (6): vendeu hand axe por 40
+EVENTO andar 28 (6): vendeu shortsword por 80
+EVENTO andar 28 (6): vendeu mail armor por 60
+EVENTO andar 28 (6): vendeu leather armor por 80
+EVENTO andar 28 (6): vendeu leather armor of stench por 20
+EVENTO andar 28 (6): vendeu mail armor por 120
+EVENTO andar 28 (6): vendeu leather armor por 80
+EVENTO andar 28 (6): vendeu mail armor por 60
+EVENTO andar 28 (6): comprou small food ration por 100
+EVENTO andar 28 (6): comprou small food ration por 100
+EVENTO andar 28 (6): comprou potion of healing por 300
+EVENTO andar 28 (6): comeu small food ration
+EVENTO andar 28 (6): comeu small food ration
+EVENTO andar 28 (6): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 28 (6): situação: pegar item, alvo 755, herói em 745, vida 47/90
+EVENTO andar 28 (6): comeu ration of food
+EVENTO andar 28 (6): bebeu Poção de Cura com 31/90 contra skeleton
+EVENTO andar 28 (6): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 28 (6): comeu ration of food
+EVENTO andar 28 (6): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 28 (6): comeu ration of food
+EVENTO andar 28 (6): destravou o turno (0 bonecos parados, 3ª vez)
+EVENTO andar 28 (6): MORREU (nível 15, perto de giant piranha, fazendo luta com giant piranha, Piranha Piranha Piranha gás:ConfusionGas Log Berserk chão:14)
+EVENTO andar 28 (6): MORREU (nível 15, perto de giant piranha, fazendo luta com giant piranha, Piranha Piranha gás:ConfusionGas Log Berserk chão:14)
+EVENTO andar 28 (6): situação: descanso, alvo 82, herói em 82, vida 37/90
+EVENTO andar 28 (6): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 28 (6): comeu ration of food
+EVENTO andar 28 (6): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 28 (6): comeu ration of food
+EVENTO andar 28 (6): FALTOU COMIDA (ganhou uma ração)
+JOGADOR andar=28 nome=6 nivel=15 vida=90 turnos=2319 mortos=81 dado=3190 tomado=482 mortes=3 itens=10 ouro=3086 seg=54
+EVENTO andar 29 (7): comeu ration of food
+EVENTO andar 29 (7): foi ao povoado Carn Dubh
+JOGADOR andar=29 nome=7 nivel=15 vida=90 turnos=153 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=3086 seg=2
+EVENTO andar 0 (CarnDubh): CUMPRIU missão de Morag, a Coveira
+EVENTO andar 0 (CarnDubh): melhorou leather armor para +5
+EVENTO andar 0 (CarnDubh): voltou do povoado
+JOGADOR andar=0 nome=CarnDubh nivel=15 vida=90 turnos=19 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=3086 seg=0
+EVENTO andar 29 (7): voltou para um andar já visitado
+EVENTO andar 29 (7): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 29 (7): comeu ration of food
+EVENTO andar 29 (7): jogou potion of toxic gas em prison guard
+EVENTO andar 29 (7): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 29 (7): comeu ration of food
+EVENTO andar 29 (7): usou scroll of mirror image contra Ghostly Guard
+EVENTO andar 29 (7): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 29 (7): comeu ration of food
+EVENTO andar 29 (7): situação: descanso, alvo 333, herói em 366, vida 34/100
+EVENTO andar 29 (7): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 29 (7): comeu ration of food
+EVENTO andar 29 (7): bebeu potion of strength
+EVENTO andar 29 (7): comeu ration of food
+EVENTO andar 29 (7): situação: descanso, alvo 587, herói em 620, vida 68/105
+EVENTO andar 29 (7): usou scroll of mirror image contra Carcereiro das Correntes
+EVENTO andar 29 (7): desmontou itens: +30 fragmentos (tem 40)
+EVENTO andar 29 (7): FORJOU worn shortsword para Raro
+EVENTO andar 29 (7): FORJOU leather armor para Raro
+EVENTO andar 29 (7): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 29 (7): comeu ration of food
+EVENTO andar 29 (7): bebeu potion of experience
+JOGADOR andar=29 nome=7 nivel=20 vida=115 turnos=1746 mortos=40 dado=1957 tomado=195 mortes=0 itens=14 ouro=3086 seg=37
+EVENTO andar 30 (8): jogou potion of frost em DM-101
+EVENTO andar 30 (8): comeu ration of food
+EVENTO andar 30 (8): melhorou worn shortsword para +6
+EVENTO andar 30 (8): bebeu potion of strength
+JOGADOR andar=30 nome=8 nivel=20 vida=115 turnos=251 mortos=17 dado=466 tomado=15 mortes=0 itens=5 ouro=3627 seg=4
+EVENTO andar 31 (9): melhorou leather armor para +6
+EVENTO andar 31 (9): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 31 (9): comeu ration of food
+JOGADOR andar=31 nome=9 nivel=20 vida=115 turnos=253 mortos=13 dado=607 tomado=35 mortes=0 itens=7 ouro=3627 seg=4
+EVENTO andar 32 (9a): foi ao povoado Carn Dubh
+JOGADOR andar=32 nome=9a nivel=20 vida=115 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=3627 seg=0
+EVENTO andar 0 (CarnDubh): CUMPRIU missão de Irmão Fergus
+EVENTO andar 0 (CarnDubh): voltou do povoado
+JOGADOR andar=0 nome=CarnDubh nivel=20 vida=115 turnos=17 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=3627 seg=0
+EVENTO andar 32 (9a): voltou para um andar já visitado
+EVENTO andar 32 (9a): situação: luta com Tengu's Shadow Copy, alvo 430, herói em 495, vida 43/115
+EVENTO andar 32 (9a): bebeu Poção de Cura com 40/115 contra Tengu's Shadow Copy
+EVENTO andar 32 (9a): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 32 (9a): comeu ration of food
+EVENTO andar 32 (9a): situação: esperar, alvo 430, herói em 495, vida 84/115
+EVENTO andar 32 (9a): situação: esperar, alvo 430, herói em 495, vida 1/115
+EVENTO andar 32 (9a): MORREU (nível 20, perto de Tengu's Shadow Copy, fazendo esperar, Log HoldFast Berserk chão:14)
+EVENTO andar 32 (9a): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 32 (9a): comeu ration of food
+EVENTO andar 32 (9a): MORREU (nível 20, perto de Tengu's Shadow Copy, fazendo esperar, Log HoldFast Berserk chão:14)
+EVENTO andar 32 (9a): situação: luta com Tengu's Shadow Copy, alvo 430, herói em 495, vida 19/115
+EVENTO andar 32 (9a): MORREU (nível 20, perto de Tengu's Shadow Copy, fazendo esperar, Log HoldFast Berserk chão:14)
+EVENTO andar 32 (9a): MORREU (nível 20, perto de Tengu's Shadow Copy, fazendo esperar, Log HoldFast Berserk chão:14)
+EVENTO andar 32 (9a): MORREU (nível 20, perto de Tengu's Shadow Copy, fazendo esperar, Log HoldFast Berserk chão:14)
+EVENTO andar 32 (9a): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 32 (9a): comeu ration of food
+EVENTO andar 32 (9a): situação: esperar, alvo 430, herói em 495, vida 21/115
+EVENTO andar 32 (9a): MORREU (nível 20, perto de Tengu's Shadow Copy, fazendo esperar, Log HoldFast Berserk chão:14)
+EVENTO andar 32 (9a): MORREU (nível 20, perto de Tengu's Shadow Copy, fazendo esperar, Log HoldFast Berserk chão:14)
+EVENTO andar 32 (9a): situação: esperar, alvo 430, herói em 495, vida 25/115
+EVENTO andar 32 (9a): MORREU (nível 20, perto de Tengu's Shadow Copy, fazendo esperar, Log HoldFast Berserk chão:14)
+EVENTO andar 32 (9a): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 32 (9a): comeu ration of food
+EVENTO andar 32 (9a): MORREU (nível 20, perto de Tengu's Shadow Copy, fazendo esperar, Log HoldFast Berserk chão:14)
+EVENTO andar 32 (9a): situação: luta com Tengu's Shadow Copy, alvo 430, herói em 495, vida 28/115
+EVENTO andar 32 (9a): MORREU (nível 20, perto de Tengu's Shadow Copy, fazendo esperar, Log HoldFast Berserk chão:14)
+EVENTO andar 32 (9a): MORREU (nível 20, perto de Tengu's Shadow Copy, fazendo esperar, Log HoldFast Berserk chão:14)
+EVENTO andar 32 (9a): situação: luta com Tengu's Shadow Copy, alvo 430, herói em 495, vida 24/115
+EVENTO andar 32 (9a): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 32 (9a): comeu ration of food
+EVENTO andar 32 (9a): TRAVOU (andar longo demais): desce pela escada
+JOGADOR andar=32 nome=9a nivel=20 vida=115 turnos=1508 mortos=0 dado=0 tomado=603 mortes=11 itens=0 ouro=3627 seg=92
+EVENTO andar 33 (9b): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 33 (9b): comeu ration of food
+EVENTO andar 33 (9b): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 33 (9b): comeu ration of food
+EVENTO andar 33 (9b): situação: luta com Haunted Corpse, alvo 1074, herói em 1074, vida 84/115
+EVENTO andar 33 (9b): bebeu potion of experience
+EVENTO andar 33 (9b): jogou potion of liquid flame em necromancer
+EVENTO andar 33 (9b): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 33 (9b): comeu ration of food
+EVENTO andar 33 (9b): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 33 (9b): comeu ration of food
+EVENTO andar 33 (9b): jogou potion of frost em necromancer
+EVENTO andar 33 (9b): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 33 (9b): comeu ration of food
+EVENTO andar 33 (9b): situação: descanso, alvo 517, herói em 551, vida 79/120
+EVENTO andar 33 (9b): melhorou worn shortsword para +7
+EVENTO andar 33 (9b): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 33 (9b): comeu ration of food
+JOGADOR andar=33 nome=9b nivel=21 vida=120 turnos=1804 mortos=43 dado=2373 tomado=117 mortes=0 itens=6 ouro=3837 seg=36
+EVENTO andar 34 (9c): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 34 (9c): comeu ration of food
+EVENTO andar 34 (9c): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 34 (9c): comeu ration of food
+EVENTO andar 34 (9c): comeu ration of food
+JOGADOR andar=34 nome=9c nivel=21 vida=120 turnos=593 mortos=22 dado=1200 tomado=64 mortes=0 itens=5 ouro=4167 seg=11
+EVENTO andar 35 (9d): comprou scroll of upgrade por 1200
+EVENTO andar 35 (9d): comprou elixir of might por 900
+EVENTO andar 35 (9d): melhorou leather armor of metabolism para +7
+EVENTO andar 35 (9d): comeu ration of food
+EVENTO andar 35 (9d): MORREU (nível 21, perto de ninguém, fazendo fugir do gás/fogo, gás:ToxicGas Log chão:2)
+EVENTO andar 35 (9d): leu Teleporte para fugir de skeleton
+EVENTO andar 35 (9d): leu Teleporte para fugir de skeleton
+EVENTO andar 35 (9d): leu scroll of terror contra skeleton
+JOGADOR andar=35 nome=9d nivel=21 vida=120 turnos=317 mortos=10 dado=509 tomado=142 mortes=1 itens=2 ouro=2290 seg=6
+EVENTO andar 36 (9e): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 36 (9e): comeu ration of food
+EVENTO andar 36 (9e): comeu candy cane
+EVENTO andar 36 (9e): situação: luta com necromancer's skeleton, alvo 691, herói em 658, vida 33/120
+EVENTO andar 36 (9e): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 36 (9e): comeu ration of food
+EVENTO andar 36 (9e): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 36 (9e): comeu ration of food
+EVENTO andar 36 (9e): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 36 (9e): comeu ration of food
+JOGADOR andar=36 nome=9e nivel=21 vida=120 turnos=1372 mortos=38 dado=2337 tomado=173 mortes=0 itens=4 ouro=2412 seg=29
+JOGADOR fim (tempo acabou) WARRIOR andar=36 nivel=21 mortes=39 primeira_morte_andar=3 faltou_comida=56 missoes=2/2 gastou=3825 vendeu=760 runa=0 desmontou=6 forjou=2 poderes={} minutos=12 build=worn shortsword prodigiosa +7 | leather armor of metabolism +7
+AVISO erros registrados no teste: 0
+FIM
