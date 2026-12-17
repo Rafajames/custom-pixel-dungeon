@@ -85,7 +85,7 @@ public class Explorador {
 
 	private static Jogador judge;
 	private static long pulseMs, outsideMs;
-	private static int outsideLogs;
+	private static int outsideLogs, exitBlocked;
 	/** o que ele tentava fazer quando a ação não gastou tempo (3 vezes seguidas) */
 	private static final HashMap<String, Integer> noTimeBy = new HashMap<>();
 	private static int pulseFrames, pulseDecisions;
@@ -271,6 +271,11 @@ public class Explorador {
 			if (!"esperar".equals(lastDoing)) {
 				Integer k = noTimeBy.get(lastDoing);
 				noTimeBy.put(lastDoing, k == null ? 1 : k + 1);
+				// a escada não deixa chegar (caminho fechado): um jogador usaria o menu de viagem
+				if ("descer".equals(lastDoing) && ++exitBlocked >= 40) {
+					stuck("não conseguiu chegar à escada (alvo " + lastTarget + ", herói em " + hero.pos + ")");
+					return;
+				}
 			}
 			lastDoing = "esperar";
 			hero.rest(false);
@@ -622,6 +627,7 @@ public class Explorador {
 			event("ABRIU porta trancada");
 			lastDoor = -1;
 		grassDone.clear();
+		exitBlocked = 0;
 		lastGrass = -1;
 		}
 		boolean master = com.qsr.customspd.james.MasterKey.ready(hero) != null;
