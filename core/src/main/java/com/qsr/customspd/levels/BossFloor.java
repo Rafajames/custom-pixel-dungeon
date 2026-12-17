@@ -740,6 +740,12 @@ public class BossFloor extends Level {
 
 	// ---------- teste ----------
 
+	/** só para a foto do teste: desenha a escada de subir (onde o herói chega) e a de descer (saída) */
+	public void showStairsForPhoto() {
+		if (heroStart >= 0) put(heroStart, Terrain.ENTRANCE);
+		if (exitSpot >= 0) put(exitSpot, Terrain.EXIT);
+	}
+
 	/** confere o mapa do caminho e o da arena; devolve "" se estiver tudo certo */
 	public static String selfTest(String kind) {
 		StringBuilder err = new StringBuilder();
@@ -749,9 +755,10 @@ public class BossFloor extends Level {
 			if (rows == null) { err.append(i == 0 ? " sem-caminho" : " sem-arena"); continue; }
 			int h = rows.length, w = rows[0].length();
 			if (w > SIZE - 2 || h > SIZE - 2) err.append(" grande-demais");
-			int start = -1, goal = -1;
+			int start = -1, goal = -1, exit = -1;
 			for (int y = 0; y < h; y++) for (int x = 0; x < rows[y].length(); x++) {
 				char c = rows[y].charAt(x);
+				if (i == 1 && c == 'x') exit = x + y * w;
 				if (c == (i == 0 ? 'E' : 'H')) start = x + y * w;
 				if (c == (i == 0 ? 'B' : 'X')) goal = x + y * w;
 			}
@@ -774,6 +781,12 @@ public class BossFloor extends Level {
 				}
 			}
 			if (!seen[goal]) err.append(i == 0 ? " porta-inalcancavel" : " chefe-inalcancavel");
+			//James (17/12): a saída fica em cima do mapa e a entrada (onde o herói chega) embaixo, longe uma da outra
+			if (i == 1) {
+				if (exit < 0) err.append(" sem-saida");
+				else if (!seen[exit]) err.append(" saida-inalcancavel");
+				else if (exit / w > 2 || start / w <= h / 2) err.append(" saida-nao-fica-em-cima");
+			}
 		}
 		return err.toString();
 	}

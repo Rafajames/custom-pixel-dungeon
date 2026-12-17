@@ -1,5 +1,10 @@
 # Changelog
 
+## Salas dos chefes: entrada embaixo, saída em cima
+
+- Ao vencer um chefe, a escada de subir (entrada) fica **embaixo** da sala e a de descer (saída) **em cima**,
+  do outro lado do mapa. Antes as duas apareciam coladas.
+
 ## Forja única e de onde vem o dano
 
 - **Um sistema só de melhoria:** a evolução da bancada (+I, +II, +III) e a forja de raridade viraram o **grau**
