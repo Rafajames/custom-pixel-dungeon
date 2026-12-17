@@ -1,647 +1,495 @@
-JOGADOR inicio ARCHER limite 12 min
-JOGADOR andar=1 nome=Town nivel=1 vida=20 turnos=113 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=2
-EVENTO andar 2 (1): MORREU (nível 1, perto de sewer snake, fazendo luta com sewer snake, Snake Snake Log chão:1)
+JOGADOR inicio ARCHER limite 12 min, runa: não tem
+JOGADOR andar=1 nome=Town nivel=1 vida=20 turnos=112 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=2
+EVENTO andar 2 (1): melhorou Adaga de Caça para +1
 EVENTO andar 2 (1): usou o poder Tiro Perfurante pela primeira vez
-JOGADOR andar=2 nome=1 nivel=2 vida=25 turnos=256 mortos=8 dado=63 tomado=26 mortes=1 itens=9 ouro=0 seg=5
+JOGADOR andar=2 nome=1 nivel=2 vida=25 turnos=224 mortos=8 dado=67 tomado=17 mortes=0 itens=11 ouro=0 seg=4
+EVENTO andar 3 (2): leu Mapeamento
 EVENTO andar 3 (2): comeu ration of food
-EVENTO andar 3 (2): MORREU (nível 3, perto de ninguém, fazendo pegar item, gás:ToxicGas Log chão:1)
-EVENTO andar 3 (2): bebeu Poção de Cura com 1/30 contra marsupial rat
-EVENTO andar 3 (2): comeu candy cane
-EVENTO andar 3 (2): leu Teleporte para fugir de swarm of flies
-EVENTO andar 3 (2): MORREU (nível 3, perto de slime, fazendo luta com slime, Slime Log chão:2)
-EVENTO andar 3 (2): usou scroll of mirror image contra swarm of flies
-EVENTO andar 3 (2): MORREU (nível 4, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Slime Swarm Swarm Swarm Log chão:1)
-EVENTO andar 3 (2): MORREU (nível 4, perto de slime, fazendo luta com slime, Slime Swarm Swarm Swarm Log chão:1)
-EVENTO andar 3 (2): MORREU (nível 4, perto de ninguém, fazendo pegar item, gás:ToxicGas Log chão:1)
-EVENTO andar 3 (2): MORREU (nível 4, perto de Cockroach, fazendo luta com Cockroach, CustomMob Log chão:1)
-EVENTO andar 3 (2): comeu ration of food
-JOGADOR andar=3 nome=2 nivel=5 vida=40 turnos=829 mortos=26 dado=365 tomado=168 mortes=6 itens=10 ouro=0 seg=16
-EVENTO andar 4 (3): situação: descer, alvo 709, herói em 601, vida 40/40
-EVENTO andar 4 (3): FALTOU COMIDA (ganhou uma ração)
+JOGADOR andar=3 nome=2 nivel=3 vida=30 turnos=245 mortos=10 dado=171 tomado=28 mortes=0 itens=3 ouro=170 seg=5
 EVENTO andar 4 (3): comeu ration of food
-EVENTO andar 4 (3): situação: descer, alvo 709, herói em 601, vida 40/40
-EVENTO andar 4 (3): FALTOU COMIDA (ganhou uma ração)
 EVENTO andar 4 (3): comeu ration of food
-EVENTO andar 4 (3): situação: descer, alvo 709, herói em 601, vida 40/40
-EVENTO andar 4 (3): situação: descer, alvo 709, herói em 601, vida 40/40
-EVENTO andar 4 (3): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 4 (3): comeu ration of food
-EVENTO andar 4 (3): situação: descer, alvo 709, herói em 601, vida 40/40
-EVENTO andar 4 (3): situação: descer, alvo 709, herói em 601, vida 40/40
-EVENTO andar 4 (3): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 4 (3): comeu ration of food
-EVENTO andar 4 (3): situação: descer, alvo 709, herói em 601, vida 40/40
-EVENTO andar 4 (3): situação: descer, alvo 709, herói em 601, vida 40/40
-EVENTO andar 4 (3): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 4 (3): comeu ration of food
-EVENTO andar 4 (3): TRAVOU (andar longo demais): desce pela escada
-JOGADOR andar=4 nome=3 nivel=5 vida=40 turnos=1553 mortos=1 dado=7 tomado=8 mortes=0 itens=1 ouro=0 seg=112
-EVENTO andar 5 (4): bebeu potion of strength
+JOGADOR andar=4 nome=3 nivel=5 vida=40 turnos=514 mortos=21 dado=277 tomado=55 mortes=0 itens=7 ouro=370 seg=10
+EVENTO andar 5 (4): comprou ration of food por 150
+EVENTO andar 5 (4): comprou ration of food por 150
+EVENTO andar 5 (4): bebeu Poção de Cura com 15/45 contra wraith
+EVENTO andar 5 (4): MORREU (nível 6, perto de wraith, fazendo luta com wraith, Crab Wraith Log chão:2)
+EVENTO andar 5 (4): MORREU (nível 6, perto de wraith, fazendo luta com wraith, Crab Wraith Log chão:2)
+EVENTO andar 5 (4): MORREU (nível 6, perto de sewer crab, fazendo luta com wraith, Crab ArmoredCrab Log chão:2)
+EVENTO andar 5 (4): MORREU (nível 6, perto de wraith, fazendo luta com wraith, Wraith Wraith Log chão:2)
 EVENTO andar 5 (4): comeu ration of food
-EVENTO andar 5 (4): jogou potion of frost em slime
-EVENTO andar 5 (4): melhorou Adaga de Caça para +1
-EVENTO andar 5 (4): jogou potion of toxic gas em swarm of flies
-JOGADOR andar=5 nome=4 nivel=6 vida=45 turnos=391 mortos=17 dado=232 tomado=39 mortes=0 itens=8 ouro=0 seg=7
-EVENTO andar 6 (4a): colocou ring of accuracy
+EVENTO andar 5 (4): bebeu potion of strength
+EVENTO andar 5 (4): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 5 (4): trocou de arma: dirk -> Adaga de Caça +1
+EVENTO andar 5 (4): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 5 (4): trocou de arma: dirk -> Adaga de Caça +1
+EVENTO andar 5 (4): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 5 (4): comeu ration of food
+EVENTO andar 5 (4): trocou de arma: dirk -> Adaga de Caça +1
+EVENTO andar 5 (4): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 5 (4): trocou de arma: dirk -> Adaga de Caça +1
+EVENTO andar 5 (4): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 5 (4): MORREU (nível 7, perto de ninguém, fazendo pegar item, gás:ToxicGas Log chão:1)
+EVENTO andar 5 (4): comeu ration of food
+EVENTO andar 5 (4): trocou de arma: dirk -> Adaga de Caça +1
+EVENTO andar 5 (4): situação: descanso, alvo 451, herói em 413, vida 22/50
+EVENTO andar 5 (4): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 5 (4): trocou de arma: dirk -> Adaga de Caça +1
+EVENTO andar 5 (4): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 5 (4): trocou de arma: dirk -> Adaga de Caça +1
+EVENTO andar 5 (4): MORREU (nível 7, perto de Besta Tóxica, fazendo luta com Besta Tóxica, ToxicFrog Log chão:1)
+EVENTO andar 5 (4): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 5 (4): trocou de arma: dirk -> Adaga de Caça +1
+EVENTO andar 5 (4): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 5 (4): trocou de arma: dirk -> Adaga de Caça +1
+EVENTO andar 5 (4): MORREU (nível 7, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Rat Swarm Log chão:6)
+EVENTO andar 5 (4): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 5 (4): melhorou cloth armor para +1
+EVENTO andar 5 (4): comeu ration of food
+EVENTO andar 5 (4): MORREU (nível 7, perto de ninguém, fazendo explorar, gás:ToxicGas Log chão:1)
+EVENTO andar 5 (4): trocou de arma: dirk -> Adaga de Caça +1
+EVENTO andar 5 (4): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 5 (4): trocou de arma: dirk -> Adaga de Caça +1
+EVENTO andar 5 (4): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 5 (4): MORREU (nível 7, perto de ninguém, fazendo explorar, gás:ToxicGas Log chão:1)
+EVENTO andar 5 (4): trocou de arma: dirk -> Adaga de Caça +1
+EVENTO andar 5 (4): comeu chargrilled meat
+EVENTO andar 5 (4): MORREU (nível 8, perto de ninguém, fazendo explorar, gás:ToxicGas Log chão:1)
+EVENTO andar 5 (4): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 5 (4): trocou de arma: dirk -> Adaga de Caça +1
+EVENTO andar 5 (4): MORREU (nível 8, perto de ninguém, fazendo explorar, gás:ToxicGas Log chão:1)
+EVENTO andar 5 (4): comeu candy cane
+EVENTO andar 5 (4): MORREU (nível 8, perto de ninguém, fazendo explorar, gás:ToxicGas Log chão:1)
+EVENTO andar 5 (4): TRAVOU (morreu 12 vezes aqui (último: algo que não via)): desce pela escada
+JOGADOR andar=5 nome=4 nivel=8 vida=55 turnos=1691 mortos=65 dado=877 tomado=406 mortes=12 itens=17 ouro=281 seg=31
+EVENTO andar 6 (4a): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 6 (4a): trocou de arma: dirk -> Adaga de Caça +1
+EVENTO andar 6 (4a): MORREU (nível 8, perto de Besta Tóxica, fazendo luta com Besta Tóxica, ToxicFrog Log chão:1)
+EVENTO andar 6 (4a): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 6 (4a): trocou de arma: dirk -> Adaga de Caça +1
+EVENTO andar 6 (4a): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 6 (4a): trocou de arma: dirk -> Adaga de Caça +1
+EVENTO andar 6 (4a): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 6 (4a): comeu mystery meat
+EVENTO andar 6 (4a): trocou de arma: dirk -> Adaga de Caça +1
+EVENTO andar 6 (4a): MORREU (nível 8, perto de sewer crab, fazendo luta com sewer crab, Crab Slime Swarm Swarm Log chão:6)
+EVENTO andar 6 (4a): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 6 (4a): trocou de arma: dirk -> Adaga de Caça +1
+EVENTO andar 6 (4a): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 6 (4a): comeu mystery meat
+EVENTO andar 6 (4a): MORREU (nível 9, perto de ninguém, fazendo pegar item, Log Burning chão:9)
+EVENTO andar 6 (4a): trocou de arma: dirk -> Adaga de Caça +1
+EVENTO andar 6 (4a): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 6 (4a): trocou de arma: dirk -> Adaga de Caça +1
+EVENTO andar 6 (4a): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 6 (4a): comeu mystery meat
+EVENTO andar 6 (4a): MORREU (nível 9, perto de Besta Tóxica, fazendo luta com Besta Tóxica, ToxicFrog Log chão:6)
+EVENTO andar 6 (4a): trocou de arma: dirk -> Adaga de Caça +1
+EVENTO andar 6 (4a): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 6 (4a): trocou de arma: dirk -> Adaga de Caça +1
+EVENTO andar 6 (4a): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 6 (4a): trocou de arma: dirk -> Adaga de Caça +1
 EVENTO andar 6 (4a): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 6 (4a): comeu ration of food
-EVENTO andar 6 (4a): trocou de armadura: cloth armor -> leather armor +2
-EVENTO andar 6 (4a): MORREU (nível 6, perto de ninguém, fazendo descer, Sentry gás:ToxicGas Log Accuracy chão:14)
-JOGADOR andar=6 nome=4a nivel=6 vida=45 turnos=229 mortos=13 dado=192 tomado=60 mortes=1 itens=5 ouro=337 seg=3
-EVENTO andar 7 (4b): FALTOU COMIDA (ganhou uma ração)
+JOGADOR andar=6 nome=4a nivel=9 vida=60 turnos=782 mortos=27 dado=445 tomado=126 mortes=4 itens=1 ouro=281 seg=13
+EVENTO andar 7 (4b): comeu ration of food
 EVENTO andar 7 (4b): TRAVOU (não achou a escada para 4c): desce pela escada
-JOGADOR andar=7 nome=4b nivel=6 vida=45 turnos=189 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=337 seg=2
+JOGADOR andar=7 nome=4b nivel=9 vida=60 turnos=3 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=281 seg=0
+EVENTO andar 8 (4c): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 8 (4c): jogou potion of frost em swarm of flies
+EVENTO andar 8 (4c): jogou potion of toxic gas em swarm of flies
+EVENTO andar 8 (4c): jogou potion of toxic gas em swarm of flies
+EVENTO andar 8 (4c): trocou de arma: dirk -> Adaga de Caça +1
+EVENTO andar 8 (4c): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 8 (4c): jogou potion of toxic gas em swarm of flies
+EVENTO andar 8 (4c): trocou de arma: dirk -> Adaga de Caça +1
+EVENTO andar 8 (4c): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 8 (4c): trocou de arma: dirk -> Adaga de Caça +1
+EVENTO andar 8 (4c): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 8 (4c): trocou de arma: dirk -> Adaga de Caça +1
+EVENTO andar 8 (4c): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 8 (4c): trocou de arma: dirk -> Adaga de Caça +1
+EVENTO andar 8 (4c): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 8 (4c): MORREU (nível 10, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm Swarm Log chão:30)
+EVENTO andar 8 (4c): trocou de arma: dirk -> Adaga de Caça +1
+EVENTO andar 8 (4c): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 8 (4c): FALTOU COMIDA (ganhou uma ração)
 EVENTO andar 8 (4c): comeu ration of food
-EVENTO andar 8 (4c): jogou potion of toxic gas em swarm of flies
-EVENTO andar 8 (4c): jogou potion of toxic gas em swarm of flies
-EVENTO andar 8 (4c): jogou potion of liquid flame em swarm of flies
-EVENTO andar 8 (4c): usou potion of haste contra swarm of flies
-EVENTO andar 8 (4c): comeu candy cane
-JOGADOR andar=8 nome=4c nivel=7 vida=50 turnos=207 mortos=13 dado=238 tomado=31 mortes=0 itens=2 ouro=430 seg=4
-EVENTO andar 9 (4d): comeu ration of food
-EVENTO andar 9 (4d): bebeu potion of strength
-JOGADOR andar=9 nome=4d nivel=7 vida=50 turnos=347 mortos=20 dado=568 tomado=42 mortes=0 itens=3 ouro=553 seg=7
-EVENTO andar 10 (4e): comeu mystery meat
+EVENTO andar 8 (4c): trocou de arma: dirk -> Adaga de Caça +1
+EVENTO andar 8 (4c): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 8 (4c): trocou de arma: dirk -> Adaga de Caça +1
+EVENTO andar 8 (4c): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 8 (4c): trocou de arma: dirk -> Adaga de Caça +1
+EVENTO andar 8 (4c): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 8 (4c): trocou de arma: dirk -> Adaga de Caça +1
+EVENTO andar 8 (4c): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 8 (4c): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 8 (4c): comeu ration of food
+EVENTO andar 8 (4c): usou scroll of mirror image contra Firefly
+EVENTO andar 8 (4c): trocou de arma: dirk -> Adaga de Caça +1
+EVENTO andar 8 (4c): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 8 (4c): trocou de arma: dirk -> Adaga de Caça +1
+EVENTO andar 8 (4c): trocou de arma: Adaga de Caça -> dirk +2
+JOGADOR andar=8 nome=4c nivel=10 vida=65 turnos=673 mortos=34 dado=900 tomado=94 mortes=1 itens=2 ouro=371 seg=14
+EVENTO andar 9 (4d): trocou de arma: dirk -> Adaga de Caça +1
+EVENTO andar 9 (4d): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 9 (4d): trocou de arma: dirk -> Adaga de Caça +1
+EVENTO andar 9 (4d): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 9 (4d): trocou de arma: dirk -> Adaga de Caça +1
+EVENTO andar 9 (4d): comeu candy cane
+EVENTO andar 9 (4d): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 9 (4d): trocou de arma: dirk -> Adaga de Caça +1
+EVENTO andar 9 (4d): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 9 (4d): trocou de arma: dirk -> Adaga de Caça +1
+EVENTO andar 9 (4d): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 9 (4d): trocou de arma: dirk -> Adaga de Caça +1
+EVENTO andar 9 (4d): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 9 (4d): trocou de arma: dirk -> Adaga de Caça +1
+EVENTO andar 9 (4d): trocou de arma: Adaga de Caça -> dirk +2
+JOGADOR andar=9 nome=4d nivel=10 vida=65 turnos=482 mortos=32 dado=745 tomado=31 mortes=0 itens=5 ouro=371 seg=14
 EVENTO andar 10 (4e): comeu ration of food
-JOGADOR andar=10 nome=4e nivel=8 vida=55 turnos=435 mortos=27 dado=743 tomado=37 mortes=0 itens=11 ouro=553 seg=8
-EVENTO andar 11 (4f): jogou potion of liquid flame em Firefly
-EVENTO andar 11 (4f): bebeu Poção de Cura com 20/60 contra wraith
-EVENTO andar 11 (4f): usou scroll of mirror image contra Firefly
+EVENTO andar 10 (4e): trocou de arma: dirk -> Adaga de Caça +1
+EVENTO andar 10 (4e): melhorou Adaga de Caça para +2
+EVENTO andar 10 (4e): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 10 (4e): trocou de arma: dirk -> Adaga de Caça +2
+EVENTO andar 10 (4e): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 10 (4e): trocou de arma: dirk -> Adaga de Caça +2
+EVENTO andar 10 (4e): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 10 (4e): comeu mystery meat
+EVENTO andar 10 (4e): trocou de arma: dirk -> Adaga de Caça +2
+EVENTO andar 10 (4e): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 10 (4e): trocou de arma: dirk -> Adaga de Caça +2
+EVENTO andar 10 (4e): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 10 (4e): trocou de arma: dirk -> Adaga de Caça +2
+EVENTO andar 10 (4e): comeu ration of food
+EVENTO andar 10 (4e): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 10 (4e): trocou de arma: dirk -> Adaga de Caça +2
+EVENTO andar 10 (4e): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 10 (4e): trocou de arma: dirk -> Adaga de Caça +2
+EVENTO andar 10 (4e): bebeu Poção de Cura com 18/70 contra giant piranha
+EVENTO andar 10 (4e): bebeu Invisibilidade para fugir de giant piranha
+EVENTO andar 10 (4e): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 10 (4e): trocou de arma: dirk -> Adaga de Caça +2
+EVENTO andar 10 (4e): jogou potion of toxic gas em Firefly
+EVENTO andar 10 (4e): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 10 (4e): trocou de arma: dirk -> Adaga de Caça +2
+EVENTO andar 10 (4e): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 10 (4e): trocou de arma: dirk -> Adaga de Caça +2
+EVENTO andar 10 (4e): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 10 (4e): comeu mystery meat
+EVENTO andar 10 (4e): trocou de arma: dirk -> Adaga de Caça +2
+EVENTO andar 10 (4e): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 10 (4e): trocou de arma: dirk -> Adaga de Caça +2
+EVENTO andar 10 (4e): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 10 (4e): trocou de arma: dirk -> Adaga de Caça +2
+EVENTO andar 10 (4e): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 10 (4e): trocou de arma: dirk -> Adaga de Caça +2
+JOGADOR andar=10 nome=4e nivel=11 vida=70 turnos=826 mortos=46 dado=1153 tomado=197 mortes=0 itens=10 ouro=478 seg=15
+EVENTO andar 11 (4f): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 11 (4f): comeu mystery meat
+EVENTO andar 11 (4f): trocou de arma: dirk -> Adaga de Caça +2
 EVENTO andar 11 (4f): comeu ration of food
-JOGADOR andar=11 nome=4f nivel=9 vida=60 turnos=323 mortos=35 dado=748 tomado=94 mortes=0 itens=3 ouro=669 seg=7
+EVENTO andar 11 (4f): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 11 (4f): situação: descer, alvo 720, herói em 902, vida 70/70
+EVENTO andar 11 (4f): situação: descer, alvo 720, herói em 902, vida 70/70
+EVENTO andar 11 (4f): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 11 (4f): comeu ration of food
+EVENTO andar 11 (4f): situação: descer, alvo 720, herói em 902, vida 70/70
+EVENTO andar 11 (4f): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 11 (4f): comeu ration of food
+EVENTO andar 11 (4f): situação: descer, alvo 720, herói em 902, vida 70/70
+EVENTO andar 11 (4f): trocou de arma: dirk -> Adaga de Caça +2
+EVENTO andar 11 (4f): situação: descer, alvo 720, herói em 902, vida 70/70
+EVENTO andar 11 (4f): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 11 (4f): comeu ration of food
+EVENTO andar 11 (4f): situação: descer, alvo 720, herói em 902, vida 70/70
+EVENTO andar 11 (4f): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 11 (4f): situação: descer, alvo 720, herói em 902, vida 70/70
+EVENTO andar 11 (4f): trocou de arma: dirk -> Adaga de Caça +2
+EVENTO andar 11 (4f): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 11 (4f): comeu ration of food
+EVENTO andar 11 (4f): situação: esperar, alvo 720, herói em 902, vida 70/70
+EVENTO andar 11 (4f): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 11 (4f): TRAVOU (andar longo demais): desce pela escada
+JOGADOR andar=11 nome=4f nivel=11 vida=70 turnos=1825 mortos=9 dado=198 tomado=11 mortes=0 itens=2 ouro=478 seg=118
+EVENTO andar 12 (4g): trocou de arma: dirk -> Adaga de Caça +2
+EVENTO andar 12 (4g): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 12 (4g): trocou de arma: dirk -> Adaga de Caça +2
+EVENTO andar 12 (4g): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 12 (4g): comeu ration of food
+EVENTO andar 12 (4g): jogou potion of liquid flame em swarm of flies
 EVENTO andar 12 (4g): TRAVOU (não achou a escada para 4h): desce pela escada
-JOGADOR andar=12 nome=4g nivel=9 vida=60 turnos=145 mortos=4 dado=119 tomado=7 mortes=0 itens=0 ouro=669 seg=2
+JOGADOR andar=12 nome=4g nivel=11 vida=70 turnos=67 mortos=9 dado=209 tomado=7 mortes=0 itens=0 ouro=478 seg=1
+EVENTO andar 13 (4h): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 13 (4h): trocou de arma: dirk -> Adaga de Caça +2
+EVENTO andar 13 (4h): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 13 (4h): trocou de arma: dirk -> Adaga de Caça +2
+EVENTO andar 13 (4h): subclasse MARKSMAN
 EVENTO andar 13 (4h): comeu mystery meat
-JOGADOR andar=13 nome=4h nivel=10 vida=65 turnos=190 mortos=11 dado=227 tomado=9 mortes=0 itens=9 ouro=1019 seg=3
+EVENTO andar 13 (4h): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 13 (4h): trocou de arma: dirk -> Adaga de Caça +2
+EVENTO andar 13 (4h): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 13 (4h): MORREU (nível 12, perto de ninguém, fazendo descer, Log chão:14)
+JOGADOR andar=13 nome=4h nivel=12 vida=75 turnos=229 mortos=12 dado=251 tomado=97 mortes=1 itens=6 ouro=550 seg=3
+EVENTO andar 14 (4i): trocou de arma: dirk -> Adaga de Caça +2
 EVENTO andar 14 (4i): comeu ration of food
-EVENTO andar 14 (4i): melhorou Adaga de Caça para +2
-JOGADOR andar=14 nome=4i nivel=11 vida=70 turnos=213 mortos=13 dado=261 tomado=16 mortes=0 itens=9 ouro=1230 seg=3
-EVENTO andar 15 (4j): comprou scroll of upgrade por 600
-EVENTO andar 15 (4j): comprou Fragmentos por 175
-EVENTO andar 15 (4j): melhorou Adaga de Caça para +3
-JOGADOR andar=15 nome=4j nivel=11 vida=70 turnos=69 mortos=6 dado=136 tomado=1 mortes=0 itens=4 ouro=687 seg=1
-EVENTO andar 16 (4k): subclasse MARKSMAN
-EVENTO andar 16 (4k): comeu ration of food
-JOGADOR andar=16 nome=4k nivel=12 vida=75 turnos=174 mortos=12 dado=287 tomado=8 mortes=0 itens=6 ouro=809 seg=3
+EVENTO andar 14 (4i): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 14 (4i): trocou de arma: dirk -> Adaga de Caça +2
+EVENTO andar 14 (4i): comeu ration of food
+EVENTO andar 14 (4i): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 14 (4i): colocou ring of haste
+EVENTO andar 14 (4i): trocou de arma: dirk -> Adaga de Caça +2
+EVENTO andar 14 (4i): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 14 (4i): situação: descer, alvo 271, herói em 1080, vida 75/75
+EVENTO andar 14 (4i): situação: descer, alvo 271, herói em 1080, vida 75/75
+EVENTO andar 14 (4i): comeu chargrilled meat
+EVENTO andar 14 (4i): comeu mystery meat
+EVENTO andar 14 (4i): situação: descanso, alvo 271, herói em 1080, vida 29/75
+EVENTO andar 14 (4i): comeu mystery meat
+EVENTO andar 14 (4i): comeu ration of food
+EVENTO andar 14 (4i): situação: descer, alvo 271, herói em 1080, vida 75/75
+EVENTO andar 14 (4i): situação: descer, alvo 271, herói em 1080, vida 75/75
+EVENTO andar 14 (4i): situação: descer, alvo 271, herói em 1080, vida 75/75
+EVENTO andar 14 (4i): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 14 (4i): comeu ration of food
+EVENTO andar 14 (4i): situação: esperar, alvo 271, herói em 1080, vida 75/75
+EVENTO andar 14 (4i): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 14 (4i): comeu ration of food
+EVENTO andar 14 (4i): situação: descer, alvo 271, herói em 1080, vida 75/75
+EVENTO andar 14 (4i): TRAVOU (andar longo demais): desce pela escada
+JOGADOR andar=14 nome=4i nivel=12 vida=75 turnos=1979 mortos=4 dado=88 tomado=56 mortes=0 itens=5 ouro=550 seg=99
+EVENTO andar 15 (4j): trocou de arma: dirk -> Adaga de Caça +2
+EVENTO andar 15 (4j): comprou ration of food por 150
+EVENTO andar 15 (4j): comprou ration of food por 150
+EVENTO andar 15 (4j): comeu ration of food
+EVENTO andar 15 (4j): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 15 (4j): trocou de arma: dirk -> Adaga de Caça +2
+EVENTO andar 15 (4j): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 15 (4j): trocou de arma: dirk -> Adaga de Caça +2
+EVENTO andar 15 (4j): trocou de arma: Adaga de Caça -> dirk +2
+JOGADOR andar=15 nome=4j nivel=12 vida=75 turnos=157 mortos=10 dado=223 tomado=0 mortes=0 itens=4 ouro=466 seg=3
+EVENTO andar 16 (4k): trocou de arma: dirk -> Adaga de Caça +2
+EVENTO andar 16 (4k): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 16 (4k): jogou potion of frost em Fiddler Crab
+EVENTO andar 16 (4k): trocou de arma: dirk -> Adaga de Caça +2
+EVENTO andar 16 (4k): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 16 (4k): trocou de arma: dirk -> Adaga de Caça +2
+JOGADOR andar=16 nome=4k nivel=12 vida=75 turnos=76 mortos=4 dado=88 tomado=3 mortes=0 itens=5 ouro=583 seg=1
+EVENTO andar 17 (4l): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 17 (4l): trocou de arma: dirk -> Adaga de Caça +2
+EVENTO andar 17 (4l): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 17 (4l): trocou de arma: dirk -> Adaga de Caça +2
+EVENTO andar 17 (4l): trocou de arma: Adaga de Caça -> dirk +2
 EVENTO andar 17 (4l): TRAVOU (não achou a escada para 4m): desce pela escada
-JOGADOR andar=17 nome=4l nivel=12 vida=75 turnos=78 mortos=4 dado=90 tomado=2 mortes=0 itens=3 ouro=809 seg=1
+JOGADOR andar=17 nome=4l nivel=12 vida=75 turnos=65 mortos=4 dado=89 tomado=7 mortes=0 itens=1 ouro=583 seg=1
+EVENTO andar 18 (4m): trocou de arma: dirk -> Adaga de Caça +2
+EVENTO andar 18 (4m): trocou de arma: Adaga de Caça -> dirk +2
 EVENTO andar 18 (4m): comeu ration of food
-EVENTO andar 18 (4m): jogou potion of paralytic gas em Firefly
-EVENTO andar 18 (4m): usou potion of haste contra Firefly
-JOGADOR andar=18 nome=4m nivel=12 vida=75 turnos=219 mortos=12 dado=211 tomado=4 mortes=0 itens=4 ouro=1011 seg=3
-EVENTO andar 19 (4n): bebeu Poção de Cura com 23/75 contra sewer snake
-EVENTO andar 19 (4n): comeu mystery meat
-EVENTO andar 19 (4n): MORREU (nível 12, perto de ninguém, fazendo explorar, gás:ToxicGas Log Accuracy chão:1)
-EVENTO andar 19 (4n): MORREU (nível 12, perto de ninguém, fazendo explorar, gás:ToxicGas Log Accuracy chão:1)
-EVENTO andar 19 (4n): MORREU (nível 12, perto de ninguém, fazendo explorar, gás:ToxicGas Log Accuracy chão:1)
-EVENTO andar 19 (4n): comeu mystery meat
+EVENTO andar 18 (4m): trocou de arma: dirk -> Adaga de Caça +2
+EVENTO andar 18 (4m): jogou potion of liquid flame em Firefly
+EVENTO andar 18 (4m): usou scroll of mirror image contra Firefly
+EVENTO andar 18 (4m): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 18 (4m): trocou de arma: dirk -> Adaga de Caça +2
+EVENTO andar 18 (4m): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 18 (4m): trocou de arma: dirk -> Adaga de Caça +2
+EVENTO andar 18 (4m): leu Teleporte para fugir de Black Mamba
+EVENTO andar 18 (4m): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 18 (4m): trocou de arma: dirk -> Adaga de Caça +2
+EVENTO andar 18 (4m): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 18 (4m): comeu ration of food
+EVENTO andar 18 (4m): trocou de arma: dirk -> Adaga de Caça +2
+EVENTO andar 18 (4m): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 18 (4m): trocou de arma: dirk -> Adaga de Caça +2
+EVENTO andar 18 (4m): melhorou cloth armor para +2
+EVENTO andar 18 (4m): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 18 (4m): trocou de arma: dirk -> Adaga de Caça +2
+EVENTO andar 18 (4m): colocou ring of evasion
+EVENTO andar 18 (4m): trocou de arma: Adaga de Caça -> dirk +2
+JOGADOR andar=18 nome=4m nivel=12 vida=75 turnos=539 mortos=20 dado=413 tomado=72 mortes=0 itens=6 ouro=759 seg=10
+EVENTO andar 19 (4n): trocou de arma: dirk -> Adaga de Caça +2
+EVENTO andar 19 (4n): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 19 (4n): trocou de arma: dirk -> Adaga de Caça +2
+EVENTO andar 19 (4n): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 19 (4n): trocou de arma: dirk -> Adaga de Caça +2
+EVENTO andar 19 (4n): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 19 (4n): trocou de arma: dirk -> Adaga de Caça +2
+EVENTO andar 19 (4n): comeu ration of food
+EVENTO andar 19 (4n): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 19 (4n): trocou de arma: dirk -> Adaga de Caça +2
+EVENTO andar 19 (4n): situação: descer, alvo 1268, herói em 1277, vida 69/75
+EVENTO andar 19 (4n): comeu ration of food
+EVENTO andar 19 (4n): situação: descer, alvo 1268, herói em 1277, vida 75/75
+EVENTO andar 19 (4n): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 19 (4n): trocou de arma: dirk -> Adaga de Caça +2
+EVENTO andar 19 (4n): comeu ration of food
+EVENTO andar 19 (4n): situação: descer, alvo 1268, herói em 1277, vida 75/75
+EVENTO andar 19 (4n): situação: descer, alvo 1268, herói em 1125, vida 75/75
 EVENTO andar 19 (4n): comeu candy cane
-EVENTO andar 19 (4n): situação: esperar, alvo 801, herói em 324, vida 58/75
+EVENTO andar 19 (4n): situação: esperar, alvo 1268, herói em 1125, vida 75/75
+EVENTO andar 19 (4n): comeu mystery meat
+EVENTO andar 19 (4n): situação: descer, alvo 1268, herói em 1125, vida 59/75
+EVENTO andar 19 (4n): comeu mystery meat
 EVENTO andar 19 (4n): comeu chargrilled meat
-EVENTO andar 19 (4n): situação: descer, alvo 801, herói em 324, vida 75/75
+EVENTO andar 19 (4n): situação: descer, alvo 1268, herói em 1125, vida 75/75
+EVENTO andar 19 (4n): situação: descer, alvo 1268, herói em 1125, vida 75/75
 EVENTO andar 19 (4n): FALTOU COMIDA (ganhou uma ração)
 EVENTO andar 19 (4n): comeu ration of food
-EVENTO andar 19 (4n): situação: luta com Rainha Ratazana, alvo 801, herói em 272, vida 75/75
-EVENTO andar 19 (4n): bebeu potion of strength
-JOGADOR andar=19 nome=4n nivel=12 vida=75 turnos=1183 mortos=33 dado=443 tomado=208 mortes=3 itens=12 ouro=1450 seg=44
+EVENTO andar 19 (4n): TRAVOU (andar longo demais): desce pela escada
+JOGADOR andar=19 nome=4n nivel=12 vida=75 turnos=1912 mortos=12 dado=366 tomado=87 mortes=0 itens=2 ouro=1056 seg=122
+EVENTO andar 20 (4o): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 20 (4o): trocou de arma: dirk -> Adaga de Caça +2
+EVENTO andar 20 (4o): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 20 (4o): trocou de arma: dirk -> Adaga de Caça +2
+EVENTO andar 20 (4o): trocou de arma: Adaga de Caça -> dirk +2
 EVENTO andar 20 (4o): comeu ration of food
-EVENTO andar 20 (4o): melhorou leather armor para +3
-EVENTO andar 20 (4o): jogou potion of frost em Firefly
-JOGADOR andar=20 nome=4o nivel=12 vida=75 turnos=188 mortos=19 dado=215 tomado=53 mortes=0 itens=5 ouro=1712 seg=3
+EVENTO andar 20 (4o): trocou de arma: dirk -> Adaga de Caça +2
+JOGADOR andar=20 nome=4o nivel=12 vida=75 turnos=184 mortos=11 dado=205 tomado=9 mortes=0 itens=1 ouro=1223 seg=5
+EVENTO andar 21 (4p): situação: esperar, alvo 664, herói em 254, vida 75/75
+EVENTO andar 21 (4p): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 21 (4p): situação: descer, alvo 664, herói em 254, vida 75/75
+EVENTO andar 21 (4p): FALTOU COMIDA (ganhou uma ração)
 EVENTO andar 21 (4p): comeu ration of food
-EVENTO andar 21 (4p): usou potion of haste contra Firefly
-EVENTO andar 21 (4p): comeu mystery meat
-EVENTO andar 21 (4p): bebeu Poção de Cura com 21/75 contra Little Fire Dragon
-JOGADOR andar=21 nome=4p nivel=12 vida=75 turnos=471 mortos=16 dado=417 tomado=76 mortes=0 itens=6 ouro=1900 seg=9
-EVENTO andar 22 (4q): jogou potion of toxic gas em Firefly
-EVENTO andar 22 (4q): jogou potion of liquid flame em Firefly
+EVENTO andar 21 (4p): trocou de arma: dirk -> Adaga de Caça +2
+EVENTO andar 21 (4p): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 21 (4p): situação: descer, alvo 664, herói em 218, vida 75/75
+EVENTO andar 21 (4p): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 21 (4p): comeu ration of food
+EVENTO andar 21 (4p): situação: esperar, alvo 664, herói em 218, vida 75/75
+EVENTO andar 21 (4p): situação: esperar, alvo 664, herói em 218, vida 75/75
+EVENTO andar 21 (4p): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 21 (4p): comeu ration of food
+EVENTO andar 21 (4p): situação: descer, alvo 664, herói em 218, vida 75/75
+EVENTO andar 21 (4p): situação: descer, alvo 664, herói em 218, vida 75/75
+EVENTO andar 21 (4p): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 21 (4p): comeu ration of food
+EVENTO andar 21 (4p): situação: esperar, alvo 664, herói em 218, vida 75/75
+EVENTO andar 21 (4p): TRAVOU (andar longo demais): desce pela escada
+JOGADOR andar=21 nome=4p nivel=12 vida=75 turnos=1547 mortos=2 dado=29 tomado=15 mortes=0 itens=0 ouro=1223 seg=107
+EVENTO andar 22 (4q): trocou de arma: dirk -> Adaga de Caça +2
+EVENTO andar 22 (4q): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 22 (4q): FALTOU COMIDA (ganhou uma ração)
 EVENTO andar 22 (4q): TRAVOU (não achou a escada para 4r): desce pela escada
-JOGADOR andar=22 nome=4q nivel=12 vida=75 turnos=52 mortos=4 dado=127 tomado=1 mortes=0 itens=0 ouro=2010 seg=0
+JOGADOR andar=22 nome=4q nivel=13 vida=80 turnos=48 mortos=4 dado=174 tomado=4 mortes=0 itens=1 ouro=1223 seg=1
 EVENTO andar 23 (4r): comeu ration of food
-EVENTO andar 23 (4r): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 23 (4r): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 23 (4r): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 23 (4r): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 23 (4r): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 23 (4r): trocou de armadura: leather armor -> leather armor +3
-JOGADOR andar=23 nome=4r nivel=13 vida=80 turnos=222 mortos=13 dado=319 tomado=26 mortes=0 itens=8 ouro=2010 seg=3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
+EVENTO andar 23 (4r): trocou de arma: dirk -> Adaga de Caça +2
+EVENTO andar 23 (4r): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 23 (4r): trocou de arma: dirk -> Adaga de Caça +2
+EVENTO andar 23 (4r): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 23 (4r): trocou de arma: dirk -> Adaga de Caça +2
+EVENTO andar 23 (4r): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 23 (4r): trocou de arma: dirk -> Adaga de Caça +2
+EVENTO andar 23 (4r): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 23 (4r): trocou de arma: dirk -> Adaga de Caça +2
+EVENTO andar 23 (4r): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 23 (4r): trocou de arma: dirk -> Adaga de Caça +2
+EVENTO andar 23 (4r): trocou de arma: Adaga de Caça -> dirk +2
+JOGADOR andar=23 nome=4r nivel=13 vida=80 turnos=143 mortos=9 dado=195 tomado=8 mortes=0 itens=2 ouro=1435 seg=2
+EVENTO andar 24 (4s): trocou de arma: dirk -> Adaga de Caça +2
+EVENTO andar 24 (4s): comeu ration of food
+EVENTO andar 24 (4s): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 24 (4s): trocou de arma: dirk -> Adaga de Caça +2
+EVENTO andar 24 (4s): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 24 (4s): trocou de arma: dirk -> Adaga de Caça +2
+EVENTO andar 24 (4s): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 24 (4s): trocou de arma: dirk -> Adaga de Caça +2
+EVENTO andar 24 (4s): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 24 (4s): trocou de arma: dirk -> Adaga de Caça +2
+EVENTO andar 24 (4s): bebeu potion of strength
+EVENTO andar 24 (4s): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 24 (4s): trocou de arma: dirk -> Adaga de Caça +2
+EVENTO andar 24 (4s): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 24 (4s): trocou de arma: dirk -> Adaga de Caça +2
+EVENTO andar 24 (4s): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 24 (4s): trocou de armadura: cloth armor -> mail armor +2
+EVENTO andar 24 (4s): trocou de armadura: mail armor -> cloth armor +2
+EVENTO andar 24 (4s): trocou de armadura: cloth armor -> mail armor +2
+EVENTO andar 24 (4s): trocou de armadura: mail armor -> cloth armor +2
+EVENTO andar 24 (4s): trocou de armadura: cloth armor -> mail armor +2
+EVENTO andar 24 (4s): trocou de armadura: mail armor -> cloth armor +2
+EVENTO andar 24 (4s): trocou de armadura: cloth armor -> mail armor +2
+EVENTO andar 24 (4s): trocou de armadura: mail armor -> cloth armor +2
+EVENTO andar 24 (4s): trocou de armadura: cloth armor -> mail armor +2
+EVENTO andar 24 (4s): trocou de armadura: mail armor -> cloth armor +2
+EVENTO andar 24 (4s): trocou de armadura: cloth armor -> mail armor +2
+EVENTO andar 24 (4s): trocou de armadura: mail armor -> cloth armor +2
+EVENTO andar 24 (4s): trocou de armadura: cloth armor -> mail armor +2
+EVENTO andar 24 (4s): trocou de armadura: mail armor -> cloth armor +2
+EVENTO andar 24 (4s): trocou de armadura: cloth armor -> mail armor +2
+EVENTO andar 24 (4s): trocou de armadura: mail armor -> cloth armor +2
+EVENTO andar 24 (4s): trocou de armadura: cloth armor -> mail armor +2
+EVENTO andar 24 (4s): trocou de armadura: mail armor -> cloth armor +2
+EVENTO andar 24 (4s): trocou de armadura: cloth armor -> mail armor +2
+EVENTO andar 24 (4s): bebeu Invisibilidade para fugir de Novice Scout
+EVENTO andar 24 (4s): trocou de arma: dirk -> Adaga de Caça +2
+EVENTO andar 24 (4s): trocou de armadura: mail armor -> cloth armor +2
+EVENTO andar 24 (4s): trocou de armadura: cloth armor -> mail armor +2
+EVENTO andar 24 (4s): trocou de armadura: mail armor -> cloth armor +2
+EVENTO andar 24 (4s): trocou de armadura: cloth armor -> mail armor +2
+EVENTO andar 24 (4s): trocou de armadura: mail armor -> cloth armor +2
+EVENTO andar 24 (4s): trocou de armadura: cloth armor -> mail armor +2
 EVENTO andar 24 (4s): FALTOU COMIDA (ganhou uma ração)
 EVENTO andar 24 (4s): comeu ration of food
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): situação: descer, alvo 1044, herói em 411, vida 80/80
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 24 (4s): comeu ration of food
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): situação: descer, alvo 1044, herói em 411, vida 80/80
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 24 (4s): comeu ration of food
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): situação: esperar, alvo 1044, herói em 411, vida 80/80
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 24 (4s): comeu ration of food
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): situação: esperar, alvo 1044, herói em 411, vida 80/80
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 24 (4s): comeu ration of food
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): situação: descer, alvo 1044, herói em 411, vida 80/80
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 24 (4s): comeu ration of food
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): situação: descer, alvo 1044, herói em 411, vida 80/80
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 24 (4s): comeu ration of food
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): situação: descer, alvo 1044, herói em 411, vida 80/80
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 24 (4s): comeu ration of food
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): situação: descer, alvo 1044, herói em 411, vida 80/80
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 24 (4s): comeu ration of food
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 24 (4s): TRAVOU (andar longo demais): desce pela escada
-JOGADOR andar=24 nome=4s nivel=13 vida=80 turnos=2873 mortos=5 dado=125 tomado=15 mortes=0 itens=0 ouro=2010 seg=128
-EVENTO andar 25 (4t): comprou scroll of upgrade por 600
-EVENTO andar 25 (4t): comprou elixir of might por 450
-EVENTO andar 25 (4t): melhorou Adaga de Caça para +4
-EVENTO andar 25 (4t): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 25 (4t): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 25 (4t): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 25 (4t): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 25 (4t): trocou de armadura: leather armor -> leather armor +3
+EVENTO andar 24 (4s): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 24 (4s): trocou de armadura: mail armor -> cloth armor +2
+EVENTO andar 24 (4s): trocou de armadura: cloth armor -> mail armor +2
+EVENTO andar 24 (4s): trocou de arma: dirk -> Adaga de Caça +2
+EVENTO andar 24 (4s): trocou de armadura: mail armor -> cloth armor +2
+EVENTO andar 24 (4s): trocou de armadura: cloth armor -> mail armor +2
+EVENTO andar 24 (4s): trocou de armadura: mail armor -> cloth armor +2
+EVENTO andar 24 (4s): trocou de armadura: cloth armor -> mail armor +2
+EVENTO andar 24 (4s): trocou de armadura: mail armor -> cloth armor +2
+EVENTO andar 24 (4s): trocou de armadura: cloth armor -> mail armor +2
+EVENTO andar 24 (4s): trocou de armadura: mail armor -> cloth armor +2
+EVENTO andar 24 (4s): trocou de armadura: cloth armor -> mail armor +2
+EVENTO andar 24 (4s): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 24 (4s): trocou de arma: dirk -> Adaga de Caça +2
+EVENTO andar 24 (4s): trocou de armadura: mail armor -> cloth armor +2
+EVENTO andar 24 (4s): trocou de armadura: cloth armor -> mail armor +2
+EVENTO andar 24 (4s): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 24 (4s): trocou de arma: dirk -> Adaga de Caça +2
+EVENTO andar 24 (4s): jogou potion of paralytic gas em swarm of flies
+EVENTO andar 24 (4s): trocou de arma: Adaga de Caça -> dirk +2
+EVENTO andar 24 (4s): trocou de arma: dirk -> Adaga de Caça +2
+EVENTO andar 24 (4s): trocou de armadura: mail armor -> cloth armor +2
+JOGADOR andar=24 nome=4s nivel=13 vida=80 turnos=736 mortos=34 dado=871 tomado=116 mortes=0 itens=7 ouro=2384 seg=15
+EVENTO andar 25 (4t): FALTOU COMIDA (ganhou uma ração)
 EVENTO andar 25 (4t): comeu ration of food
-EVENTO andar 25 (4t): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 25 (4t): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 25 (4t): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 25 (4t): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 25 (4t): trocou de armadura: leather armor -> leather armor +3
-JOGADOR andar=25 nome=4t nivel=13 vida=80 turnos=264 mortos=18 dado=498 tomado=18 mortes=0 itens=5 ouro=1394 seg=4
-EVENTO andar 26 (4z0): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 26 (4z0): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 26 (4z0): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 26 (4z0): trocou de armadura: leather armor -> leather armor +3
+EVENTO andar 25 (4t): trocou de armadura: cloth armor -> mail armor +2
+EVENTO andar 25 (4t): comprou ration of food por 150
+EVENTO andar 25 (4t): comprou ration of food por 150
+EVENTO andar 25 (4t): comprou scroll of upgrade por 600
+EVENTO andar 25 (4t): melhorou Adaga de Caça para +3
+EVENTO andar 25 (4t): trocou de armadura: mail armor -> cloth armor +2
+EVENTO andar 25 (4t): trocou de armadura: cloth armor -> mail armor +2
+EVENTO andar 25 (4t): trocou de armadura: mail armor -> cloth armor +2
+EVENTO andar 25 (4t): trocou de armadura: cloth armor -> mail armor +2
+EVENTO andar 25 (4t): trocou de armadura: mail armor -> cloth armor +2
+EVENTO andar 25 (4t): melhorou cloth armor para +3
+EVENTO andar 25 (4t): comeu ration of food
+EVENTO andar 25 (4t): comeu ration of food
+EVENTO andar 25 (4t): comeu ration of food
+JOGADOR andar=25 nome=4t nivel=14 vida=85 turnos=790 mortos=29 dado=841 tomado=99 mortes=0 itens=8 ouro=1924 seg=15
+EVENTO andar 26 (4z0): bebeu Invisibilidade para fugir de wraith
+EVENTO andar 26 (4z0): MORREU (nível 14, perto de wraith, fazendo luta com wraith, Wraith Wraith Wraith Log Haste Evasion chão:2)
+EVENTO andar 26 (4z0): MORREU (nível 14, perto de wraith, fazendo luta com wraith, Wraith Log Haste Evasion chão:2)
+EVENTO andar 26 (4z0): MORREU (nível 14, perto de wraith, fazendo luta com wraith, Wraith Wraith Log Haste Evasion chão:2)
+EVENTO andar 26 (4z0): MORREU (nível 14, perto de wraith, fazendo luta com wraith, Wraith Wraith Log Haste Evasion chão:2)
+EVENTO andar 26 (4z0): MORREU (nível 14, perto de wraith, fazendo luta com wraith, Wraith Wraith Log Haste Evasion chão:2)
 EVENTO andar 26 (4z0): comeu mystery meat
-EVENTO andar 26 (4z0): trocou de armadura: leather armor -> leather armor +3
-EVENTO andar 26 (4z0): melhorou leather armor para +4
-EVENTO andar 26 (4z0): jogou potion of paralytic gas em swarm of flies
-EVENTO andar 26 (4z0): comeu ration of food
-JOGADOR andar=26 nome=4z0 nivel=14 vida=85 turnos=249 mortos=15 dado=436 tomado=57 mortes=0 itens=6 ouro=1698 seg=5
-EVENTO andar 27 (5): situação: descer, alvo 678, herói em 678, vida 85/85
+EVENTO andar 26 (4z0): comeu mystery meat
+EVENTO andar 26 (4z0): comeu mystery meat
+EVENTO andar 26 (4z0): bebeu Poção de Cura com 14/85 contra Novice Wanderer
+JOGADOR andar=26 nome=4z0 nivel=14 vida=85 turnos=687 mortos=29 dado=468 tomado=269 mortes=5 itens=7 ouro=2274 seg=16
+EVENTO andar 27 (5): comeu candy cane
+EVENTO andar 27 (5): situação: descer, alvo 293, herói em 330, vida 85/85
+EVENTO andar 27 (5): comeu ration of food
+EVENTO andar 27 (5): situação: descer, alvo 293, herói em 330, vida 85/85
+EVENTO andar 27 (5): situação: descer, alvo 293, herói em 330, vida 85/85
+EVENTO andar 27 (5): comeu ration of food
+EVENTO andar 27 (5): situação: esperar, alvo 293, herói em 330, vida 85/85
+EVENTO andar 27 (5): situação: esperar, alvo 293, herói em 330, vida 85/85
 EVENTO andar 27 (5): FALTOU COMIDA (ganhou uma ração)
 EVENTO andar 27 (5): comeu ration of food
-EVENTO andar 27 (5): situação: esperar, alvo 678, herói em 678, vida 85/85
-EVENTO andar 27 (5): situação: esperar, alvo 678, herói em 678, vida 85/85
-EVENTO andar 27 (5): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 27 (5): comeu ration of food
-EVENTO andar 27 (5): situação: descer, alvo 678, herói em 678, vida 85/85
-EVENTO andar 27 (5): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 27 (5): comeu ration of food
-EVENTO andar 27 (5): situação: esperar, alvo 678, herói em 678, vida 85/85
-EVENTO andar 27 (5): situação: esperar, alvo 678, herói em 678, vida 85/85
-EVENTO andar 27 (5): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 27 (5): comeu ration of food
-EVENTO andar 27 (5): situação: descer, alvo 678, herói em 678, vida 85/85
-EVENTO andar 27 (5): situação: descer, alvo 678, herói em 678, vida 85/85
-EVENTO andar 27 (5): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 27 (5): comeu ration of food
-EVENTO andar 27 (5): TRAVOU (andar longo demais): desce pela escada
-JOGADOR andar=27 nome=5 nivel=14 vida=85 turnos=1617 mortos=1 dado=180 tomado=15 mortes=0 itens=0 ouro=1698 seg=122
-EVENTO andar 28 (6): foi ao povoado Carn Dubh
-JOGADOR andar=28 nome=6 nivel=14 vida=85 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1698 seg=0
-EVENTO andar 0 (CarnDubh): aceitou missão de Irmão Fergus (Você tem 0 de 1.)
-EVENTO andar 0 (CarnDubh): aceitou missão de Morag, a Coveira (Inimigos derrotados: 0 de 25.)
-EVENTO andar 0 (CarnDubh): voltou do povoado
-JOGADOR andar=0 nome=CarnDubh nivel=14 vida=85 turnos=33 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1698 seg=0
-EVENTO andar 28 (6): voltou para um andar já visitado
-EVENTO andar 28 (6): vendeu sickle por 80
-EVENTO andar 28 (6): vendeu whip por 120
-EVENTO andar 28 (6): vendeu dirk por 80
-EVENTO andar 28 (6): vendeu wayward spear por 40
-EVENTO andar 28 (6): vendeu leather armor por 40
-EVENTO andar 28 (6): vendeu cloth armor por 20
-EVENTO andar 28 (6): vendeu mail armor por 60
-EVENTO andar 28 (6): vendeu scale armor por 80
-EVENTO andar 28 (6): vendeu leather armor of metabolism por 20
-EVENTO andar 28 (6): vendeu leather armor por 40
-EVENTO andar 28 (6): vendeu leather armor por 160
-EVENTO andar 28 (6): comprou small food ration por 100
-EVENTO andar 28 (6): comprou small food ration por 100
-EVENTO andar 28 (6): comeu small food ration
-EVENTO andar 28 (6): comeu small food ration
-EVENTO andar 28 (6): situação: descer, alvo 109, herói em 1019, vida 83/85
-EVENTO andar 28 (6): comeu candy cane
-EVENTO andar 28 (6): situação: descer, alvo 109, herói em 1019, vida 85/85
-EVENTO andar 28 (6): jogou potion of liquid flame em swarm of flies
-EVENTO andar 28 (6): situação: descer, alvo 109, herói em 984, vida 90/90
-EVENTO andar 28 (6): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 28 (6): comeu ration of food
-EVENTO andar 28 (6): situação: descer, alvo 109, herói em 885, vida 90/90
-EVENTO andar 28 (6): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 28 (6): comeu ration of food
-EVENTO andar 28 (6): situação: descer, alvo 109, herói em 852, vida 90/90
-EVENTO andar 28 (6): situação: esperar, alvo 109, herói em 852, vida 90/90
-EVENTO andar 28 (6): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 28 (6): comeu ration of food
-EVENTO andar 28 (6): situação: descer, alvo 109, herói em 852, vida 90/90
-EVENTO andar 28 (6): situação: descer, alvo 109, herói em 852, vida 90/90
-EVENTO andar 28 (6): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 28 (6): comeu ration of food
-EVENTO andar 28 (6): TRAVOU (andar longo demais): desce pela escada
-JOGADOR andar=28 nome=6 nivel=15 vida=90 turnos=1757 mortos=29 dado=1204 tomado=62 mortes=0 itens=8 ouro=2238 seg=121
-EVENTO andar 29 (7): foi ao povoado Carn Dubh
-JOGADOR andar=29 nome=7 nivel=15 vida=90 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=2238 seg=0
-EVENTO andar 0 (CarnDubh): CUMPRIU missão de Morag, a Coveira
-EVENTO andar 0 (CarnDubh): melhorou Adaga de Caça para +5
-EVENTO andar 0 (CarnDubh): voltou do povoado
-JOGADOR andar=0 nome=CarnDubh nivel=15 vida=90 turnos=18 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=2238 seg=0
-EVENTO andar 29 (7): voltou para um andar já visitado
-EVENTO andar 29 (7): bebeu potion of strength
-EVENTO andar 29 (7): comeu ration of food
-EVENTO andar 29 (7): usou scroll of retribution contra prison guard
-EVENTO andar 29 (7): melhorou leather armor para +5
-JOGADOR andar=29 nome=7 nivel=16 vida=95 turnos=400 mortos=15 dado=577 tomado=68 mortes=0 itens=11 ouro=2558 seg=7
-EVENTO andar 30 (8): melhorou Adaga de Caça para +6
-EVENTO andar 30 (8): colocou ring of luck
-EVENTO andar 30 (8): comeu ration of food
-JOGADOR andar=30 nome=8 nivel=17 vida=100 turnos=184 mortos=9 dado=408 tomado=12 mortes=0 itens=12 ouro=2674 seg=3
-EVENTO andar 31 (9): FALTOU COMIDA (ganhou uma ração)
-JOGADOR andar=31 nome=9 nivel=18 vida=105 turnos=259 mortos=10 dado=464 tomado=36 mortes=0 itens=3 ouro=2674 seg=4
-EVENTO andar 32 (9a): comeu ration of food
-EVENTO andar 32 (9a): TRAVOU (não achou a escada para 9b): desce pela escada
-JOGADOR andar=32 nome=9a nivel=18 vida=105 turnos=35 mortos=4 dado=194 tomado=30 mortes=0 itens=2 ouro=2674 seg=1
-EVENTO andar 33 (9b): situação: esperar, alvo 1205, herói em 423, vida 101/105
-EVENTO andar 33 (9b): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 33 (9b): comeu ration of food
-EVENTO andar 33 (9b): situação: descer, alvo 1205, herói em 423, vida 105/105
-EVENTO andar 33 (9b): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 33 (9b): comeu ration of food
-EVENTO andar 33 (9b): situação: esperar, alvo 1205, herói em 423, vida 105/105
-JOGADOR andar=33 nome=9b nivel=18 vida=105 turnos=774 mortos=4 dado=252 tomado=3 mortes=0 itens=2 ouro=2674 seg=59
-JOGADOR fim (tempo acabou) ARCHER andar=33 nivel=18 mortes=11 primeira_morte_andar=2 faltou_comida=29 missoes=1/2 gastou=2025 vendeu=740 runa=0 desmontou=0 forjou=0 poderes={Tiro Perfurante=123} minutos=12 build=Adaga de Caça +6 | leather armor +5
+EVENTO andar 27 (5): situação: descer, alvo 293, herói em 330, vida 85/85
+JOGADOR andar=27 nome=5 nivel=14 vida=85 turnos=1202 mortos=0 dado=0 tomado=1 mortes=0 itens=0 ouro=2274 seg=80
+JOGADOR fim (tempo acabou) ARCHER andar=27 nivel=14 mortes=23 primeira_morte_andar=5 faltou_comida=19 missoes=0/0 gastou=1500 vendeu=0 runa=0 desmontou=0 forjou=0 poderes={Tiro Perfurante=90} alquimia={} minutos=12 build=polarized Adaga de Caça +3 | cloth armor of displacement +3
 AVISO erros registrados no teste: 0
 FIM

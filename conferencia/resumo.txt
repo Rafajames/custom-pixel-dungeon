@@ -1,14 +1,13 @@
 Jogador de testes: um personagem por linha
 
 personagem   andar nível mortes sem comida 1a morte travou mortos dano dado  tomado itens
-ARCHER          33    18     11         29        2      5    417     10346    1232   167
-FIGHTER         41    22     57         53        4      6    755     27045    3593   230
-MAGE            32    19     52         45        3      2    740     17112    3791   165
-ROGUE           40    21     65         58        3      5    910     36208    4932   187
-SUMMONER        30    15      7          5        3      6    494     10088     673   238
-WARRIOR         36    21     39         56        3      5    817     23824    3658   205
-JOGADOR fim (tempo acabou) ARCHER andar=33 nivel=18 mortes=11 primeira_morte_andar=2 faltou_comida=29 missoes=1/2 gastou=2025 vendeu=740 runa=0 desmontou=0 forjou=0 poderes={Tiro Perfurante=123} minutos=12 build=Adaga de Caça +6 | leather armor +5
-JOGADOR fim (tempo acabou) FIGHTER andar=41 nivel=22 mortes=57 primeira_morte_andar=4 faltou_comida=53 missoes=1/2 gastou=2650 vendeu=0 runa=0 desmontou=0 forjou=0 poderes={Contra-Ataque=25; Punho de Fogo=2168} minutos=12 build=dazzling Luvas de Combate +6 | leather armor of metabolism +6
-JOGADOR fim (tempo acabou) MAGE andar=32 nivel=19 mortes=52 primeira_morte_andar=3 faltou_comida=45 missoes=1/2 gastou=4000 vendeu=937 runa=0 desmontou=0 forjou=0 poderes={} minutos=12 build=sai +5 | mail armor of stench +4
-JOGADOR fim (tempo acabou) ROGUE andar=40 nivel=21 mortes=65 primeira_morte_andar=3 faltou_comida=58 missoes=2/2 gastou=5250 vendeu=610 runa=0 desmontou=0 forjou=0 poderes={} minutos=12 build=shortsword +6 | leather armor +6
-JOGADOR fim (tempo acabou) WARRIOR andar=36 nivel=21 mortes=39 primeira_morte_andar=3 faltou_comida=56 missoes=2/2 gastou=3825 vendeu=760 runa=0 desmontou=6 forjou=2 poderes={} minutos=12 build=worn shortsword prodigiosa +7 | leather armor of metabolism +7
+ARCHER          27    14     23         19        5      4    445      9343    1815   113
+MAGE            38    20     75         31        2      7   1004     27260    4557   190
+ROGUE           35    20     30         32        2      6    785     22948    3303   196
+SUMMONER        45    22      8         10        2      8    800     24622    1360   238
+WARRIOR         41    21     66         60        3      4   1046     34670    5522   231
+JOGADOR fim (tempo acabou) ARCHER andar=27 nivel=14 mortes=23 primeira_morte_andar=5 faltou_comida=19 missoes=0/0 gastou=1500 vendeu=0 runa=0 desmontou=0 forjou=0 poderes={Tiro Perfurante=90} alquimia={} minutos=12 build=polarized Adaga de Caça +3 | cloth armor of displacement +3
+JOGADOR fim (tempo acabou) MAGE andar=38 nivel=20 mortes=75 primeira_morte_andar=2 faltou_comida=31 missoes=2/2 gastou=5475 vendeu=520 runa=0 desmontou=0 forjou=0 poderes={} alquimia={} minutos=12 build=mace +5 | mail armor of multiplicity +5
+JOGADOR fim (tempo acabou) ROGUE andar=35 nivel=20 mortes=30 primeira_morte_andar=2 faltou_comida=32 missoes=2/2 gastou=4850 vendeu=1025 runa=0 desmontou=0 forjou=0 poderes={} alquimia={} minutos=12 build=dagger +6 | mail armor +5
+JOGADOR fim (tempo acabou) SUMMONER andar=45 nivel=22 mortes=8 primeira_morte_andar=2 faltou_comida=10 missoes=2/2 gastou=6300 vendeu=424 runa=0 desmontou=20 forjou=4 poderes={Pacto de Sangue=8; Onda de Impacto=91; Exército=15; Invocar Aliado=139} alquimia={} minutos=12 build=sai +4 | mail armor +4
+JOGADOR fim (tempo acabou) WARRIOR andar=41 nivel=21 mortes=66 primeira_morte_andar=3 faltou_comida=60 missoes=1/2 gastou=6100 vendeu=1200 runa=0 desmontou=0 forjou=0 poderes={} alquimia={} minutos=12 build=quarterstaff +6 | leather armor +6
