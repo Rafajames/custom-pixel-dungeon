@@ -1,625 +1,483 @@
 JOGADOR inicio FIGHTER limite 10 min
-JOGADOR andar=1 nome=Town nivel=1 vida=20 turnos=113 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=2
-EVENTO andar 2 (1): erro do jogador: java.util.ConcurrentModificationException em com.qsr.customspd.james.Explorador.bagSize(Explorador.java:615)
-EVENTO andar 2 (1): bebeu potion of strength
-EVENTO andar 2 (1): comeu ration of food
-JOGADOR andar=2 nome=1 nivel=2 vida=25 turnos=375 mortos=9 dado=101 tomado=32 mortes=0 itens=21 ouro=107 seg=8
+JOGADOR andar=1 nome=Town nivel=1 vida=20 turnos=112 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=2
+EVENTO andar 2 (1): bebeu potion of experience
+JOGADOR andar=2 nome=1 nivel=2 vida=25 turnos=181 mortos=8 dado=63 tomado=19 mortes=0 itens=10 ouro=55 seg=5
 EVENTO andar 3 (2): comeu ration of food
-EVENTO andar 3 (2): MORREU (nível 4, perto de swarm of flies, fazendo luta com swarm of flies, Mimic Swarm Swarm Log chão:2)
-EVENTO andar 3 (2): MORREU (nível 4, perto de mimic, fazendo fugir do gás/fogo, Mimic gás:ToxicGas Log chão:2)
-EVENTO andar 3 (2): comeu mystery meat
-EVENTO andar 3 (2): MORREU (nível 5, perto de wraith, fazendo luta com wraith, Wraith Wraith Wraith Log chão:2)
-EVENTO andar 3 (2): MORREU (nível 5, perto de wraith, fazendo luta com wraith, Wraith Log chão:2)
-EVENTO andar 3 (2): MORREU (nível 5, perto de slime, fazendo luta com slime, Slime Log chão:6)
+EVENTO andar 3 (2): comeu candy cane
 EVENTO andar 3 (2): FALTOU COMIDA (ganhou uma ração)
 EVENTO andar 3 (2): comeu ration of food
-EVENTO andar 3 (2): bebeu Poção de Cura com 11/40 contra wraith
-EVENTO andar 3 (2): MORREU (nível 5, perto de wraith, fazendo luta com wraith, Wraith Wraith Log chão:2)
-EVENTO andar 3 (2): MORREU (nível 5, perto de wraith, fazendo luta com wraith, Wraith Wraith Log chão:2)
-EVENTO andar 3 (2): comeu mystery meat
-EVENTO andar 3 (2): MORREU (nível 5, perto de ninguém, fazendo explorar, Log chão:2)
+EVENTO andar 3 (2): colocou ring of accuracy
 EVENTO andar 3 (2): FALTOU COMIDA (ganhou uma ração)
 EVENTO andar 3 (2): comeu ration of food
-EVENTO andar 3 (2): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 3 (2): comeu ration of food
-EVENTO andar 3 (2): comeu mystery meat
-EVENTO andar 3 (2): MORREU (nível 6, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 6, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 6, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 6, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 6, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 6, perto de Cockroach, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 6, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 6, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 3 (2): comeu ration of food
-EVENTO andar 3 (2): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 3 (2): comeu ration of food
-EVENTO andar 3 (2): MORREU (nível 7, perto de ninguém, fazendo descanso, Sentry gás:Ice Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 7, perto de ninguém, fazendo descanso, Sentry Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 7, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 7, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 7, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 7, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 7, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 7, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 7, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 7, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 7, perto de ninguém, fazendo descanso, gás:Ice Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 7, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 7, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 7, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 7, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 7, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 7, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 7, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 7, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 7, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 7, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 7, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 7, perto de ninguém, fazendo luta com Cockroach, gás:Ice Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 7, perto de ninguém, fazendo descanso, Sentry gás:Ice Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 7, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 7, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 7, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 7, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 7, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 7, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 7, perto de slime, fazendo luta com slime, Sentry gás:Ice Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 7, perto de ninguém, fazendo descanso, Sentry gás:Ice Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 7, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 7, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 7, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 7, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 7, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 7, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 7, perto de ninguém, fazendo descanso, Log Feast FOME chão:14)
-EVENTO andar 3 (2): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 3 (2): comeu ration of food
-EVENTO andar 3 (2): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 3 (2): comeu ration of food
-EVENTO andar 3 (2): trocou de armadura: cloth armor -> leather armor of corrosion +1
-EVENTO andar 3 (2): MORREU (nível 8, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 8, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 8, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 3 (2): MORREU (nível 8, perto de ninguém, fazendo pegar item, Sentry gás:Ice Log Feast FOME chão:14)
-EVENTO andar 3 (2): comeu ration of food
-EVENTO andar 3 (2): MORREU (nível 8, perto de ninguém, fazendo descanso, Sentry gás:Ice Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 8, perto de ninguém, fazendo descanso, Sentry gás:Ice Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 8, perto de ninguém, fazendo descanso, Sentry Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 8, perto de ninguém, fazendo descanso, Sentry Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 8, perto de ninguém, fazendo descanso, Sentry Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 8, perto de ninguém, fazendo descanso, Sentry Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 8, perto de ninguém, fazendo descanso, Sentry Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 8, perto de ninguém, fazendo descanso, Sentry Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 8, perto de ninguém, fazendo descanso, Sentry Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 8, perto de ninguém, fazendo descanso, Sentry Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 8, perto de ninguém, fazendo descanso, Sentry Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 8, perto de slime, fazendo luta com slime, Slime Sentry Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 8, perto de ninguém, fazendo descanso, Sentry gás:Ice Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 8, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 8, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 8, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 8, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 8, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 8, perto de Cockroach, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 8, perto de ninguém, fazendo descanso, gás:Ice Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 8, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 8, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 8, perto de ninguém, fazendo fugir do gás/fogo, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 8, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 8, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 8, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 8, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 8, perto de Besta Tóxica, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 9, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 9, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 9, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 9, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 9, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 9, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 9, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 9, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 9, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 9, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 9, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 9, perto de sewer crab, fazendo luta com sewer crab, Crab Log Feast chão:14)
-EVENTO andar 3 (2): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 3 (2): comeu ration of food
-EVENTO andar 3 (2): MORREU (nível 9, perto de ninguém, fazendo pegar item, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 9, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 3 (2): comeu ration of food
-EVENTO andar 3 (2): MORREU (nível 9, perto de ninguém, fazendo descanso, Sentry gás:Ice Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 9, perto de ninguém, fazendo descanso, Sentry gás:Ice Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 9, perto de ninguém, fazendo descanso, Sentry Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 9, perto de ninguém, fazendo descanso, Sentry Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 9, perto de ninguém, fazendo descanso, Sentry Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 9, perto de ninguém, fazendo descanso, Sentry Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 9, perto de ninguém, fazendo descanso, Sentry Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 9, perto de ninguém, fazendo descanso, Sentry Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 9, perto de ninguém, fazendo descanso, Sentry Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 9, perto de ninguém, fazendo descanso, Sentry Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 9, perto de ninguém, fazendo descanso, Sentry Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 9, perto de ninguém, fazendo descanso, Sentry Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 9, perto de ninguém, fazendo luta com slime, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 9, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 9, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 9, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 9, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 9, perto de ninguém, fazendo descanso, gás:Ice Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 9, perto de ninguém, fazendo descanso, gás:Ice Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 9, perto de ninguém, fazendo descanso, gás:Ice Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 9, perto de Besta Tóxica, fazendo luta com Besta Tóxica, ToxicFrog gás:Ice Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 9, perto de ninguém, fazendo descanso, gás:Ice Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 9, perto de ninguém, fazendo descanso, gás:Ice Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 9, perto de ninguém, fazendo descanso, gás:Ice Log Feast chão:14)
-EVENTO andar 3 (2): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 3 (2): comeu ration of food
-EVENTO andar 3 (2): MORREU (nível 9, perto de ninguém, fazendo pegar item, gás:Ice Log Feast Ooze chão:14)
-EVENTO andar 3 (2): MORREU (nível 9, perto de ninguém, fazendo descanso, Sentry Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 9, perto de ninguém, fazendo descanso, Sentry Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 9, perto de ninguém, fazendo descanso, Sentry Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 9, perto de ninguém, fazendo descanso, Sentry Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 9, perto de ninguém, fazendo descanso, Sentry Log Feast chão:14)
-EVENTO andar 3 (2): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 3 (2): comeu ration of food
-EVENTO andar 3 (2): MORREU (nível 9, perto de ninguém, fazendo descanso, Sentry Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 9, perto de ninguém, fazendo descanso, Sentry Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 9, perto de ninguém, fazendo descanso, Sentry Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 9, perto de ninguém, fazendo descanso, Sentry Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 9, perto de ninguém, fazendo descanso, Sentry Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 9, perto de ninguém, fazendo descanso, Sentry Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 9, perto de ninguém, fazendo descanso, Sentry Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 9, perto de ninguém, fazendo descanso, Sentry Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 9, perto de Besta Tóxica, fazendo luta com Besta Tóxica, ToxicFrog Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 9, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 9, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 9, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 10, perto de ninguém, fazendo fugir do gás/fogo, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 10, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 10, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 10, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 10, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 10, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 10, perto de Cockroach, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 10, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 10, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 10, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 10, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 10, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 10, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 10, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 10, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 10, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 10, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 10, perto de slime, fazendo luta com slime, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 10, perto de Cockroach, fazendo luta com Cockroach, CustomMob gás:Ice Log Feast chão:14)
-EVENTO andar 3 (2): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 3 (2): comeu ration of food
-EVENTO andar 3 (2): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 3 (2): comeu ration of food
-EVENTO andar 3 (2): MORREU (nível 10, perto de ninguém, fazendo descanso, Sentry gás:Ice Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 10, perto de ninguém, fazendo descanso, Sentry Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 10, perto de ninguém, fazendo descanso, Sentry Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 10, perto de ninguém, fazendo descanso, Sentry Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 10, perto de ninguém, fazendo descanso, Sentry Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 10, perto de ninguém, fazendo descanso, Sentry Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 10, perto de ninguém, fazendo descanso, Sentry Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 10, perto de ninguém, fazendo descanso, Sentry Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 10, perto de ninguém, fazendo descanso, Sentry Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 10, perto de ninguém, fazendo descanso, Sentry Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 10, perto de ninguém, fazendo descanso, Sentry Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 10, perto de marsupial rat, fazendo descanso, Sentry Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 10, perto de ninguém, fazendo descanso, Sentry Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 10, perto de ninguém, fazendo descanso, Sentry Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 10, perto de ninguém, fazendo descanso, Sentry Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 10, perto de ninguém, fazendo descanso, Sentry Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 10, perto de ninguém, fazendo descanso, Sentry Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 10, perto de ninguém, fazendo descanso, Sentry Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 10, perto de ninguém, fazendo descanso, Sentry Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 10, perto de ninguém, fazendo descanso, Sentry Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 10, perto de ninguém, fazendo descanso, Sentry Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 10, perto de ninguém, fazendo descanso, Sentry Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 10, perto de ninguém, fazendo descanso, Sentry Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 10, perto de ninguém, fazendo descanso, Sentry Log Feast chão:14)
-EVENTO andar 3 (2): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 3 (2): MORREU (nível 10, perto de ninguém, fazendo pegar item, Sentry Log Feast FOME chão:14)
-EVENTO andar 3 (2): comeu ration of food
-EVENTO andar 3 (2): MORREU (nível 10, perto de ninguém, fazendo descanso, Sentry Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 10, perto de Caranguejo Couraçado, fazendo luta com Caranguejo Couraçado, ArmoredCrab Sentry Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 10, perto de ninguém, fazendo descanso, Sentry Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 10, perto de ninguém, fazendo descanso, Sentry Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 10, perto de ninguém, fazendo descanso, Sentry Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 10, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 10, perto de ninguém, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 10, perto de Cockroach, fazendo descanso, Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 10, perto de ninguém, fazendo descanso, gás:Ice Log Feast chão:14)
-EVENTO andar 3 (2): MORREU (nível 10, perto de slime, fazendo luta com slime, Log Feast Ooze chão:14)
-EVENTO andar 3 (2): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 3 (2): comeu ration of food
-EVENTO andar 3 (2): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 3 (2): comeu ration of food
-JOGADOR andar=3 nome=2 nivel=10 vida=65 turnos=6112 mortos=161 dado=2405 tomado=3319 mortes=197 itens=20 ouro=107 seg=142
-EVENTO andar 4 (3): colocou ring of sharpshooting
+EVENTO andar 3 (2): bebeu Poção de Cura com 13/40 contra Cockroach
+JOGADOR andar=3 nome=2 nivel=6 vida=45 turnos=1456 mortos=41 dado=624 tomado=139 mortes=0 itens=10 ouro=129 seg=81
+EVENTO andar 4 (3): FALTOU COMIDA (ganhou uma ração)
 EVENTO andar 4 (3): comeu ration of food
-EVENTO andar 4 (3): colocou ring of haste
-JOGADOR andar=4 nome=3 nivel=10 vida=65 turnos=168 mortos=12 dado=198 tomado=7 mortes=0 itens=8 ouro=281 seg=5
-EVENTO andar 5 (4): comprou Fragmentos por 175
-EVENTO andar 5 (4): melhorou Luvas de Combate para +1
-EVENTO andar 5 (4): comeu candy cane
-JOGADOR andar=5 nome=4 nivel=10 vida=65 turnos=177 mortos=11 dado=210 tomado=14 mortes=0 itens=6 ouro=106 seg=6
-EVENTO andar 6 (4a): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 6 (4a): trocou de armadura: leather armor -> leather armor of corrosion +1
-JOGADOR andar=6 nome=4a nivel=10 vida=65 turnos=136 mortos=14 dado=195 tomado=6 mortes=0 itens=3 ouro=191 seg=4
-EVENTO andar 7 (4b): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 7 (4b): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 7 (4b): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 7 (4b): comeu mystery meat
-EVENTO andar 7 (4b): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 7 (4b): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 7 (4b): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 7 (4b): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 7 (4b): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 7 (4b): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 7 (4b): comeu ration of food
-EVENTO andar 7 (4b): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 7 (4b): trocou de armadura: leather armor of corrosion -> leather armor +1
-JOGADOR andar=7 nome=4b nivel=10 vida=65 turnos=326 mortos=39 dado=417 tomado=38 mortes=0 itens=14 ouro=191 seg=9
-EVENTO andar 8 (4c): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor of corrosion -> leather armor +1
+EVENTO andar 4 (3): bebeu potion of strength
+EVENTO andar 4 (3): comeu ration of food
+EVENTO andar 4 (3): MORREU (nível 6, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 4 (3): MORREU (nível 6, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 4 (3): MORREU (nível 6, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 4 (3): bebeu Poção de Cura com 8/45 contra Cockroach
+EVENTO andar 4 (3): bebeu Poção de Cura com 15/45 contra Cockroach
+EVENTO andar 4 (3): MORREU (nível 6, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 4 (3): MORREU (nível 6, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 4 (3): MORREU (nível 6, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 4 (3): MORREU (nível 6, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 4 (3): MORREU (nível 6, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 4 (3): MORREU (nível 6, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 4 (3): MORREU (nível 6, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 4 (3): MORREU (nível 6, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 4 (3): MORREU (nível 6, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 4 (3): MORREU (nível 6, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 4 (3): MORREU (nível 6, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 4 (3): MORREU (nível 6, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 4 (3): MORREU (nível 6, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 4 (3): MORREU (nível 6, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 4 (3): MORREU (nível 6, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 4 (3): MORREU (nível 6, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 4 (3): MORREU (nível 6, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 4 (3): MORREU (nível 6, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 4 (3): MORREU (nível 6, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Sentry Log Accuracy Feast chão:14)
+EVENTO andar 4 (3): MORREU (nível 6, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Log Accuracy Feast chão:14)
+EVENTO andar 4 (3): MORREU (nível 6, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 4 (3): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 4 (3): comeu ration of food
+EVENTO andar 4 (3): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 4 (3): comeu ration of food
+JOGADOR andar=4 nome=3 nivel=7 vida=50 turnos=975 mortos=32 dado=506 tomado=372 mortes=24 itens=9 ouro=129 seg=26
+EVENTO andar 5 (4): trocou de armadura: cloth armor -> leather armor of stone +2
+EVENTO andar 5 (4): comeu mystery meat
+EVENTO andar 5 (4): comeu ration of food
+JOGADOR andar=5 nome=4 nivel=8 vida=55 turnos=394 mortos=20 dado=336 tomado=31 mortes=0 itens=7 ouro=129 seg=9
+EVENTO andar 6 (4a): comeu ration of food
+JOGADOR andar=6 nome=4a nivel=8 vida=55 turnos=290 mortos=18 dado=287 tomado=19 mortes=0 itens=18 ouro=310 seg=5
+EVENTO andar 7 (4b): TRAVOU (não achou a escada para 4c): desce pela escada
+JOGADOR andar=7 nome=4b nivel=9 vida=60 turnos=206 mortos=4 dado=65 tomado=8 mortes=0 itens=8 ouro=310 seg=3
 EVENTO andar 8 (4c): FALTOU COMIDA (ganhou uma ração)
 EVENTO andar 8 (4c): comeu ration of food
-EVENTO andar 8 (4c): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 8 (4c): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 8 (4c): comeu ration of food
-EVENTO andar 8 (4c): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 8 (4c): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 8 (4c): comeu ration of food
-EVENTO andar 8 (4c): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 8 (4c): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 8 (4c): comeu ration of food
-EVENTO andar 8 (4c): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 8 (4c): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 8 (4c): comeu ration of food
-EVENTO andar 8 (4c): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 8 (4c): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 8 (4c): comeu ration of food
-EVENTO andar 8 (4c): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 8 (4c): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 8 (4c): TRAVOU (andar longo demais): desce pela escada
-JOGADOR andar=8 nome=4c nivel=11 vida=70 turnos=1899 mortos=20 dado=901 tomado=20 mortes=0 itens=2 ouro=191 seg=156
-EVENTO andar 9 (4d): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 9 (4d): bebeu potion of strength
-EVENTO andar 9 (4d): trocou de armadura: leather armor of corrosion -> leather armor +1
-JOGADOR andar=9 nome=4d nivel=11 vida=70 turnos=103 mortos=10 dado=359 tomado=11 mortes=0 itens=5 ouro=191 seg=3
-EVENTO andar 10 (4e): comeu candy cane
-EVENTO andar 10 (4e): melhorou Luvas de Combate para +2
-EVENTO andar 10 (4e): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 10 (4e): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 10 (4e): trocou de armadura: leather armor -> leather armor of corrosion +1
-JOGADOR andar=10 nome=4e nivel=11 vida=70 turnos=148 mortos=14 dado=477 tomado=3 mortes=0 itens=5 ouro=395 seg=4
-EVENTO andar 11 (4f): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of corrosion +1
+EVENTO andar 8 (4c): bebeu Poção de Cura com 19/60 contra Firefly
+JOGADOR andar=8 nome=4c nivel=9 vida=60 turnos=280 mortos=19 dado=595 tomado=69 mortes=0 itens=3 ouro=453 seg=6
+EVENTO andar 9 (4d): comeu ration of food
+JOGADOR andar=9 nome=4d nivel=10 vida=65 turnos=234 mortos=16 dado=600 tomado=35 mortes=0 itens=4 ouro=562 seg=5
+EVENTO andar 10 (4e): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 10 (4e): comeu ration of food
+EVENTO andar 10 (4e): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 10 (4e): comeu ration of food
+EVENTO andar 10 (4e): comeu ration of food
+EVENTO andar 10 (4e): melhorou Luvas de Combate para +1
+EVENTO andar 10 (4e): comeu mystery meat
+EVENTO andar 10 (4e): comeu mystery meat
+EVENTO andar 10 (4e): comeu mystery meat
+JOGADOR andar=10 nome=4e nivel=11 vida=70 turnos=1339 mortos=49 dado=1576 tomado=128 mortes=0 itens=10 ouro=774 seg=30
+EVENTO andar 11 (4f): comeu mystery meat
 EVENTO andar 11 (4f): comeu ration of food
-EVENTO andar 11 (4f): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 11 (4f): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 11 (4f): comeu ration of food
-EVENTO andar 11 (4f): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 11 (4f): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 11 (4f): comeu ration of food
-EVENTO andar 11 (4f): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 11 (4f): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 11 (4f): comeu ration of food
-EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 11 (4f): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 11 (4f): comeu ration of food
-EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 11 (4f): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 11 (4f): comeu ration of food
-EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 11 (4f): TRAVOU (andar longo demais): desce pela escada
-JOGADOR andar=11 nome=4f nivel=11 vida=70 turnos=1857 mortos=23 dado=861 tomado=12 mortes=0 itens=0 ouro=395 seg=149
-EVENTO andar 12 (4g): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 12 (4g): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 12 (4g): trocou de armadura: leather armor of corrosion -> leather armor +1
+JOGADOR andar=11 nome=4f nivel=11 vida=70 turnos=469 mortos=24 dado=729 tomado=36 mortes=0 itens=9 ouro=774 seg=9
 EVENTO andar 12 (4g): TRAVOU (não achou a escada para 4h): desce pela escada
-JOGADOR andar=12 nome=4g nivel=11 vida=70 turnos=70 mortos=4 dado=108 tomado=7 mortes=0 itens=0 ouro=395 seg=2
-EVENTO andar 13 (4h): comeu mystery meat
-EVENTO andar 13 (4h): trocou de armadura: leather armor -> leather armor of corrosion +1
-EVENTO andar 13 (4h): trocou de armadura: leather armor of corrosion -> leather armor +1
-EVENTO andar 13 (4h): bebeu potion of strength
-EVENTO andar 13 (4h): melhorou leather armor para +2
-JOGADOR andar=13 nome=4h nivel=11 vida=70 turnos=143 mortos=13 dado=323 tomado=10 mortes=0 itens=10 ouro=597 seg=4
+JOGADOR andar=12 nome=4g nivel=11 vida=70 turnos=63 mortos=5 dado=170 tomado=5 mortes=0 itens=0 ouro=774 seg=1
+EVENTO andar 13 (4h): comeu ration of food
+JOGADOR andar=13 nome=4h nivel=11 vida=70 turnos=144 mortos=9 dado=196 tomado=18 mortes=0 itens=1 ouro=1029 seg=2
 EVENTO andar 14 (4i): subclasse PUGILIST
+EVENTO andar 14 (4i): comeu candy cane
+EVENTO andar 14 (4i): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 14 (4i): comeu ration of food
 EVENTO andar 14 (4i): comeu mystery meat
-EVENTO andar 14 (4i): bebeu Poção de Cura com 16/75 contra Fiddler Crab
-JOGADOR andar=14 nome=4i nivel=12 vida=75 turnos=133 mortos=11 dado=242 tomado=62 mortes=0 itens=3 ouro=698 seg=4
-EVENTO andar 15 (4j): comprou elixir of might por 450
+EVENTO andar 14 (4i): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 14 (4i): comeu ration of food
+EVENTO andar 14 (4i): comeu mystery meat
+JOGADOR andar=14 nome=4i nivel=12 vida=75 turnos=1203 mortos=31 dado=649 tomado=126 mortes=0 itens=8 ouro=1226 seg=26
+EVENTO andar 15 (4j): comprou scroll of upgrade por 600
+EVENTO andar 15 (4j): comprou Fragmentos por 175
+EVENTO andar 15 (4j): melhorou Luvas de Combate para +2
 EVENTO andar 15 (4j): comeu mystery meat
 EVENTO andar 15 (4j): comeu mystery meat
 EVENTO andar 15 (4j): comeu mystery meat
-EVENTO andar 15 (4j): comeu mystery meat
-EVENTO andar 15 (4j): MORREU (nível 12, perto de sewer crab, fazendo luta com sewer crab, Log Feast Aim Haste MagicCharge chão:9)
-JOGADOR andar=15 nome=4j nivel=12 vida=75 turnos=643 mortos=18 dado=386 tomado=119 mortes=1 itens=8 ouro=248 seg=17
+JOGADOR andar=15 nome=4j nivel=12 vida=75 turnos=493 mortos=20 dado=397 tomado=75 mortes=0 itens=7 ouro=671 seg=11
 EVENTO andar 16 (4k): comeu ration of food
-EVENTO andar 16 (4k): comeu ration of food
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): comeu mystery meat
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo pegar item, Sentry Log Accuracy Feast Burning chão:14)
+EVENTO andar 16 (4k): comeu mystery meat
+EVENTO andar 16 (4k): comeu mystery meat
+EVENTO andar 16 (4k): comeu mystery meat
+EVENTO andar 16 (4k): bebeu potion of strength
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de slime, fazendo luta com slime, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de slime, fazendo esperar, Sentry Slime Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de sewer crab, fazendo luta com sewer crab, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de Besta Tóxica, fazendo luta com Besta Tóxica, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
 EVENTO andar 16 (4k): comeu candy cane
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de slime, fazendo esperar, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo luta com sewer crab, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de gnoll scout, fazendo esperar, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de Fiddler Crab, fazendo esperar, CustomMob Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de Fiddler Crab, fazendo luta com Besta Tóxica, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de Fiddler Crab, fazendo esperar, Sentry CustomMob Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de Besta Tóxica, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo fugir do gás/fogo, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de Fiddler Crab, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de Fiddler Crab, fazendo luta com Fiddler Crab, CustomMob Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 16 (4k): comeu ration of food
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de Fiddler Crab, fazendo luta com Fiddler Crab, Sentry Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de gnoll scout, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de sewer crab, fazendo luta com sewer crab, Crab Log Accuracy Feast MagicCharge chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de slime, fazendo luta com slime, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 16 (4k): comeu ration of food
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast MagicCharge chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de slime, fazendo luta com slime, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de Fiddler Crab, fazendo luta com Fiddler Crab, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de sewer crab, fazendo luta com sewer crab, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast FOME chão:14)
+EVENTO andar 16 (4k): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 16 (4k): comeu ration of food
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de Caranguejo Couraçado, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo luta com sewer crab, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de slime, fazendo luta com slime, Slime Log Accuracy Feast MagicCharge chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 16 (4k): comeu ration of food
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de sewer crab, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
 EVENTO andar 16 (4k): comeu mystery meat
-EVENTO andar 16 (4k): bebeu Poção de Cura com 22/75 contra wraith
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo luta com sewer crab, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de Fiddler Crab, fazendo luta com Fiddler Crab, CustomMob Log Accuracy Feast MagicCharge chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de Fiddler Crab, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de Caranguejo Couraçado, fazendo luta com Caranguejo Couraçado, ArmoredCrab Log Accuracy Feast MagicCharge chão:14)
+EVENTO andar 16 (4k): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 16 (4k): comeu ration of food
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de sewer crab, fazendo luta com sewer crab, Crab Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de Fiddler Crab, fazendo luta com Fiddler Crab, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de gnoll scout, fazendo luta com gnoll scout, Log Accuracy Feast chão:14)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descanso, Log Accuracy Feast FOME chão:14)
+EVENTO andar 16 (4k): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 16 (4k): comeu ration of food
 EVENTO andar 16 (4k): comeu mystery meat
-EVENTO andar 16 (4k): comeu mystery meat
-EVENTO andar 16 (4k): bebeu Poção de Cura com 11/75 contra Fiddler Crab
-EVENTO andar 16 (4k): comeu mystery meat
-EVENTO andar 16 (4k): comeu mystery meat
-EVENTO andar 16 (4k): comeu mystery meat
-EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo pegar item, gás:ToxicGas Log Feast Aim Haste chão:29)
-EVENTO andar 16 (4k): comeu mystery meat
-EVENTO andar 16 (4k): comeu mystery meat
-EVENTO andar 16 (4k): trocou de armadura: leather armor -> leather armor of repulsion +3
-JOGADOR andar=16 nome=4k nivel=12 vida=75 turnos=2092 mortos=58 dado=1126 tomado=320 mortes=1 itens=18 ouro=653 seg=62
-EVENTO andar 17 (4l): comeu ration of food
+EVENTO andar 16 (4k): comeu chargrilled meat
+JOGADOR andar=16 nome=4k nivel=12 vida=75 turnos=3409 mortos=77 dado=1749 tomado=5061 mortes=262 itens=14 ouro=884 seg=82
 EVENTO andar 17 (4l): TRAVOU (não achou a escada para 4m): desce pela escada
-JOGADOR andar=17 nome=4l nivel=12 vida=75 turnos=52 mortos=4 dado=101 tomado=0 mortes=0 itens=1 ouro=653 seg=1
-JOGADOR andar=18 nome=4m nivel=12 vida=75 turnos=80 mortos=9 dado=267 tomado=2 mortes=0 itens=3 ouro=858 seg=2
-EVENTO andar 19 (4n): mochila cheia: largou cloth armor
-JOGADOR andar=19 nome=4n nivel=12 vida=75 turnos=143 mortos=11 dado=277 tomado=2 mortes=0 itens=3 ouro=1293 seg=4
-EVENTO andar 20 (4o): comeu mystery meat
-EVENTO andar 20 (4o): mochila cheia: largou dazzling dirk
-JOGADOR andar=20 nome=4o nivel=12 vida=75 turnos=103 mortos=10 dado=218 tomado=0 mortes=0 itens=4 ouro=1390 seg=3
-JOGADOR andar=21 nome=4p nivel=12 vida=75 turnos=65 mortos=7 dado=182 tomado=4 mortes=0 itens=2 ouro=1494 seg=2
-JOGADOR fim (tempo acabou) FIGHTER andar=21 nivel=12 mortes=199 primeira_morte_andar=3 faltou_comida=28 missoes=0/0 gastou=625 vendeu=0 runa=0 desmontou=0 forjou=0 minutos=10 build=Luvas de Combate +2 | leather armor of repulsion +3
+JOGADOR andar=17 nome=4l nivel=12 vida=75 turnos=75 mortos=4 dado=94 tomado=4 mortes=0 itens=1 ouro=884 seg=1
+EVENTO andar 18 (4m): comeu mystery meat
+EVENTO andar 18 (4m): comeu ration of food
+EVENTO andar 18 (4m): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 18 (4m): comeu ration of food
+EVENTO andar 18 (4m): colocou ring of elements
+EVENTO andar 18 (4m): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 18 (4m): comeu ration of food
+JOGADOR andar=18 nome=4m nivel=13 vida=80 turnos=1239 mortos=46 dado=798 tomado=173 mortes=0 itens=4 ouro=1693 seg=29
+EVENTO andar 19 (4n): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 19 (4n): comeu ration of food
+JOGADOR andar=19 nome=4n nivel=13 vida=80 turnos=178 mortos=10 dado=209 tomado=7 mortes=0 itens=2 ouro=2037 seg=3
+EVENTO andar 20 (4o): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 20 (4o): comeu ration of food
+JOGADOR andar=20 nome=4o nivel=13 vida=80 turnos=212 mortos=10 dado=223 tomado=17 mortes=0 itens=2 ouro=2161 seg=4
+EVENTO andar 21 (4p): comeu ration of food
+JOGADOR andar=21 nome=4p nivel=13 vida=80 turnos=354 mortos=25 dado=391 tomado=30 mortes=0 itens=7 ouro=2483 seg=7
+EVENTO andar 22 (4q): comeu ration of food
+EVENTO andar 22 (4q): TRAVOU (não achou a escada para 4r): desce pela escada
+JOGADOR andar=22 nome=4q nivel=13 vida=80 turnos=57 mortos=6 dado=165 tomado=7 mortes=0 itens=1 ouro=2483 seg=1
+EVENTO andar 23 (4r): mochila cheia: largou cloth armor
+JOGADOR andar=23 nome=4r nivel=13 vida=80 turnos=174 mortos=13 dado=419 tomado=11 mortes=0 itens=3 ouro=3120 seg=3
+EVENTO andar 24 (4s): comeu ration of food
+EVENTO andar 24 (4s): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 24 (4s): comeu ration of food
+EVENTO andar 24 (4s): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 24 (4s): comeu ration of food
+EVENTO andar 24 (4s): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 24 (4s): comeu ration of food
+EVENTO andar 24 (4s): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 24 (4s): comeu ration of food
+EVENTO andar 24 (4s): TRAVOU (andar longo demais): desce pela escada
+JOGADOR andar=24 nome=4s nivel=13 vida=80 turnos=1557 mortos=1 dado=20 tomado=5 mortes=0 itens=1 ouro=3205 seg=85
+EVENTO andar 25 (4t): comprou scroll of upgrade por 600
+EVENTO andar 25 (4t): comprou Fragmentos por 175
+EVENTO andar 25 (4t): melhorou Luvas de Combate para +3
+EVENTO andar 25 (4t): melhorou leather armor of stone para +3
+EVENTO andar 25 (4t): comeu ration of food
+EVENTO andar 25 (4t): mochila cheia: largou displacing hand axe
+JOGADOR andar=25 nome=4t nivel=13 vida=80 turnos=206 mortos=14 dado=487 tomado=21 mortes=0 itens=11 ouro=3040 seg=4
+EVENTO andar 26 (4z0): mochila cheia: largou sickle prodigiosa
+EVENTO andar 26 (4z0): mochila cheia: largou wayward quarterstaff
+EVENTO andar 26 (4z0): comeu mystery meat
+EVENTO andar 26 (4z0): comeu mystery meat
+JOGADOR andar=26 nome=4z0 nivel=13 vida=80 turnos=398 mortos=15 dado=432 tomado=44 mortes=0 itens=5 ouro=3510 seg=9
+EVENTO andar 27 (5): comeu chargrilled meat
+EVENTO andar 27 (5): TRAVOU (não achou a escada para 6): desce pela escada
+JOGADOR andar=27 nome=5 nivel=13 vida=80 turnos=56 mortos=5 dado=177 tomado=1 mortes=0 itens=0 ouro=3510 seg=1
+EVENTO andar 28 (6): foi ao povoado Carn Dubh
+JOGADOR andar=28 nome=6 nivel=13 vida=80 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=3510 seg=0
+EVENTO andar 0 (CarnDubh): comeu ration of food
+EVENTO andar 0 (CarnDubh): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 0 (CarnDubh): comeu ration of food
+EVENTO andar 0 (CarnDubh): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 0 (CarnDubh): comeu ration of food
+EVENTO andar 0 (CarnDubh): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 0 (CarnDubh): comeu ration of food
+EVENTO andar 0 (CarnDubh): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 0 (CarnDubh): comeu ration of food
+EVENTO andar 0 (CarnDubh): TRAVOU (andar longo demais): desce pela escada
+JOGADOR andar=0 nome=CarnDubh nivel=13 vida=80 turnos=1513 mortos=0 dado=0 tomado=4 mortes=0 itens=0 ouro=3510 seg=93
+EVENTO andar 29 (7): bebeu potion of strength
+EVENTO andar 29 (7): comeu ration of food
+EVENTO andar 29 (7): MORREU (nível 15, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast Resistance chão:14)
+EVENTO andar 29 (7): MORREU (nível 15, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast Resistance chão:14)
+EVENTO andar 29 (7): MORREU (nível 15, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast Resistance chão:14)
+EVENTO andar 29 (7): MORREU (nível 15, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast Resistance chão:14)
+EVENTO andar 29 (7): MORREU (nível 15, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast Resistance chão:14)
+EVENTO andar 29 (7): MORREU (nível 15, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast Resistance chão:14)
+EVENTO andar 29 (7): MORREU (nível 15, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast Resistance chão:14)
+EVENTO andar 29 (7): MORREU (nível 15, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast Resistance chão:14)
+EVENTO andar 29 (7): MORREU (nível 15, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast Resistance chão:14)
+EVENTO andar 29 (7): comeu candy cane
+EVENTO andar 29 (7): MORREU (nível 15, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast Resistance chão:14)
+EVENTO andar 29 (7): MORREU (nível 15, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast Resistance chão:14)
+EVENTO andar 29 (7): MORREU (nível 15, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast Resistance chão:14)
+EVENTO andar 29 (7): MORREU (nível 15, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast Resistance chão:14)
+EVENTO andar 29 (7): MORREU (nível 15, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast Resistance chão:14)
+EVENTO andar 29 (7): MORREU (nível 15, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast Resistance chão:14)
+EVENTO andar 29 (7): MORREU (nível 15, perto de ninguém, fazendo descanso, Sentry Log Accuracy Feast Resistance chão:14)
+EVENTO andar 29 (7): bebeu Poção de Cura com 9/90 contra Ghostly Guard
+EVENTO andar 29 (7): bebeu Poção de Cura com 29/90 contra Ghostly Guard
+JOGADOR andar=29 nome=7 nivel=15 vida=90 turnos=589 mortos=18 dado=841 tomado=510 mortes=16 itens=9 ouro=3948 seg=14
+EVENTO andar 30 (8): bebeu potion of strength
+EVENTO andar 30 (8): bebeu Poção de Cura com 15/95 contra Ghostly Guard
+EVENTO andar 30 (8): comeu ration of food
+JOGADOR andar=30 nome=8 nivel=17 vida=100 turnos=358 mortos=15 dado=729 tomado=120 mortes=0 itens=9 ouro=3948 seg=8
+EVENTO andar 31 (9): comeu ration of food
+EVENTO andar 31 (9): mochila cheia: largou displacing spear
+EVENTO andar 31 (9): mochila cheia: largou scimitar pressurizada
+EVENTO andar 31 (9): mochila cheia: largou crossbow prodigiosa
+EVENTO andar 31 (9): melhorou Luvas de Combate para +4
+EVENTO andar 31 (9): comeu phantom meat
+EVENTO andar 31 (9): trocou de armadura: leather armor of stone -> mail armor +1
+EVENTO andar 31 (9): trocou de armadura: mail armor -> leather armor of stone +3
+JOGADOR andar=31 nome=9 nivel=18 vida=105 turnos=404 mortos=15 dado=779 tomado=78 mortes=0 itens=14 ouro=4239 seg=9
+EVENTO andar 32 (9a): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 32 (9a): comeu ration of food
+JOGADOR andar=32 nome=9a nivel=18 vida=105 turnos=445 mortos=4 dado=150 tomado=78 mortes=0 itens=0 ouro=4239 seg=11
+JOGADOR fim (tempo acabou) FIGHTER andar=32 nivel=18 mortes=302 primeira_morte_andar=4 faltou_comida=29 missoes=0/0 gastou=1550 vendeu=0 runa=0 desmontou=0 forjou=0 minutos=10 build=Luvas de Combate +4 | leather armor of stone +3
 AVISO erros registrados no teste: 0
 FIM
