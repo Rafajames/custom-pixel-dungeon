@@ -31,23 +31,34 @@ for f in sorted(glob.glob(os.path.join(src, "relatorio_*.txt"))):
             lines.append(l.strip())
 open(os.path.join(out, "resumo.txt"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
 print("\n".join(lines))
+NOMES = {"FIGHTER": "Lutador", "ARCHER": "Arqueiro", "SPECTRAL": "Espectral", "SUMMONER": "Invocador",
+         "NECROMANCER": "Necromante", "ELEMENTAL": "Elemental", "WARRIOR": "Guerreiro", "MAGE": "Mago",
+         "ROGUE": "Ladino", "HUNTRESS": "Caçadora", "DUELIST": "Duelista", "CLERIC": "Clérigo"}
 try:
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    fig, ax = plt.subplots(1, 2, figsize=(14, 5))
-    for c, rs in sorted(by.items()):
+    cores = plt.get_cmap("tab20").colors[::2] + plt.get_cmap("tab20").colors[1::2]
+    fig, ax = plt.subplots(1, 3, figsize=(18, 6))
+    for i, (c, rs) in enumerate(sorted(by.items())):
+        cor = cores[i % len(cores)]
+        nome = NOMES.get(c, c)
         x = [int(r["andar"]) for r in rs]
-        ax[0].plot(x, [int(r["nivel"]) for r in rs], label=c)
-        acc, d = 0, []
-        for r in rs:
-            acc += int(r["mortes"]); d.append(acc)
-        ax[1].plot(x, d, label=c)
-    ax[0].set_title("Nível do herói por andar"); ax[0].set_xlabel("andar")
-    ax[1].set_title("Mortes acumuladas por andar"); ax[1].set_xlabel("andar")
+        series = [[int(r["nivel"]) for r in rs]]
+        for col in ("mortes", "sem_comida"):
+            acc, d = 0, []
+            for r in rs:
+                acc += int(r.get(col) or 0); d.append(acc)
+            series.append(d)
+        for a, y in zip(ax, series):
+            a.plot(x, y, color=cor, lw=1.6)
+            a.annotate(nome, (x[-1], y[-1]), xytext=(4, 0), textcoords="offset points", fontsize=8, color=cor, va="center")
+    ax[0].set_title("Nível do herói em cada andar")
+    ax[1].set_title("Mortes somadas (sem contar fome)")
+    ax[2].set_title("Vezes que faltou comida (somadas)")
     for a in ax:
+        a.set_xlabel("andar"); a.set_xlim(0, 160)
         a.grid(alpha=.3); a.spines[["top", "right"]].set_visible(False)
-    ax[1].legend(fontsize=7, frameon=False)
     fig.tight_layout(); fig.savefig(os.path.join(out, "graficos.png"), dpi=110)
 except Exception as e:
     print("sem gráfico:", e)
