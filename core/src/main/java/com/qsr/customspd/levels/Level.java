@@ -191,6 +191,8 @@ public abstract class Level implements Bundlable {
 		if (!(Dungeon.bossLevel())) {
 
 			addItemToSpawn(Generator.random(Generator.Category.FOOD));
+			//com 137 andares a comida de um por andar não dava: metade dos andares traz mais uma
+			if (Random.Int(2) == 0) addItemToSpawn(Generator.random(Generator.Category.FOOD));
 
 			//flechas para os poderes do arco, só nas partidas de Arqueiro
 			if (Dungeon.hero.heroClass == com.qsr.customspd.actors.hero.HeroClass.ARCHER){

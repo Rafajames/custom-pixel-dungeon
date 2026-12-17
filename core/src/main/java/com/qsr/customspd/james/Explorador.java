@@ -279,7 +279,7 @@ public class Explorador {
 				travel(back, "voltou do povoado");
 				return;
 			}
-		} else if (shopTarget(hero) != null || benchTask(hero)) {
+		} else if (shopTarget(hero) != null || benchTask(hero) || alchemyTask(hero)) {
 			return;
 		}
 
@@ -416,7 +416,7 @@ public class Explorador {
 
 	/** quanto quer o item: 0 mais importante; 99 não quer */
 	private static int want(Hero hero, Item it) {
-		if (it instanceof Food) return countOf(hero, Food.class) < 3 ? 0 : 99;
+		if (it instanceof Food) return countOf(hero, Food.class) < 4 ? 0 : 99;
 		if (it instanceof PotionOfHealing) return countOf(hero, PotionOfHealing.class) < 3 ? 1 : 99;
 		if (it instanceof ScrollOfUpgrade || it instanceof PotionOfStrength || it instanceof com.qsr.customspd.items.potions.elixirs.ElixirOfMight) return 2;
 		if (it instanceof MeleeWeapon) {
@@ -482,6 +482,91 @@ public class Explorador {
 		bagCount = bagSize(hero);
 		hero.spendAndNext(1f);
 		return true;
+	}
+
+	// ---------- alquimia ----------
+
+	private static boolean alchemyDone;
+	private static int brewed;
+	private static final HashMap<String, Integer> brews = new HashMap<>();
+
+	/** ingredientes que ele aceita gastar: sementes, frutas, carnes e comida (nunca poções e pergaminhos) */
+	private static boolean ingredient(Item it) {
+		return it instanceof com.qsr.customspd.plants.Plant.Seed || it instanceof com.qsr.customspd.items.food.Blandfruit
+				|| it instanceof com.qsr.customspd.items.food.MysteryMeat || it instanceof com.qsr.customspd.items.food.Pasty
+				|| (it instanceof Food && it.getClass() == Food.class);
+	}
+
+	private static int alchemyCell() {
+		for (int i = 0; i < Dungeon.level.length(); i++) {
+			if (Dungeon.level.map[i] == com.qsr.customspd.levels.Terrain.ALCHEMY && (Dungeon.level.visited[i] || Dungeon.level.mapped[i])) return i;
+		}
+		return -1;
+	}
+
+	/** vai ao caldeirão e faz o que der: poções com 3 sementes, fruta cozida, torta de carne */
+	private static boolean alchemyTask(Hero hero) {
+		if (alchemyDone) return false;
+		int seeds = countOf(hero, com.qsr.customspd.plants.Plant.Seed.class);
+		boolean fruit = countOf(hero, com.qsr.customspd.items.food.Blandfruit.class) > 0;
+		if (seeds < 3 && !(fruit && seeds > 0)) return false;
+		int pot = alchemyCell();
+		if (pot < 0) return false;
+		if (!Dungeon.level.adjacent(hero.pos, pot)) {
+			Integer n = tried.get(-pot - 100000);
+			tried.put(-pot - 100000, n == null ? 1 : n + 1);
+			if (n != null && n > 80) { alchemyDone = true; return false; }
+			lastDoing = "ir ao caldeirão";
+			if (!rune(hero, pot)) go(hero, pot);
+			return true;
+		}
+		alchemyDone = true;
+		for (int round = 0; round < 10; round++) {
+			if (!brewOnce(hero)) break;
+		}
+		bagCount = bagSize(hero);
+		hero.spendAndNext(1f);
+		return true;
+	}
+
+	private static boolean brewOnce(Hero hero) {
+		// cada unidade de cada item vira uma vaga (uma pilha de 3 sementes conta 3 vezes)
+		ArrayList<Item> units = new ArrayList<>();
+		for (Item it : hero.belongings.backpack.items) {
+			if (!ingredient(it)) continue;
+			for (int q = 0; q < Math.min(3, it.quantity()); q++) units.add(it);
+		}
+		int n = units.size();
+		for (int size = 2; size <= 3; size++) {
+			for (int a = 0; a < n; a++) for (int b = a + 1; b < n; b++) for (int c = (size == 3 ? b + 1 : n); c <= (size == 3 ? n - 1 : n); c++) {
+				ArrayList<Item> in = new ArrayList<>();
+				in.add(units.get(a));
+				in.add(units.get(b));
+				if (size == 3) in.add(units.get(c));
+				ArrayList<com.qsr.customspd.items.Recipe> found;
+				try { found = com.qsr.customspd.items.Recipe.findRecipes(in); } catch (Throwable e) { continue; }
+				for (com.qsr.customspd.items.Recipe r : found) {
+					if (r.cost(in) > Dungeon.energy) continue;
+					Item sample = r.sampleOutput(in);
+					if (!(sample instanceof Potion || sample instanceof Food)) continue;
+					int cost = r.cost(in);
+					Item out = r.brew(in);
+					if (out == null) continue;
+					Dungeon.energy -= cost;
+					for (Item it : new ArrayList<>(hero.belongings.backpack.items)) {
+						if (it.quantity() <= 0) hero.belongings.backpack.items.remove(it);
+					}
+					if (!out.collect()) Dungeon.level.drop(out, hero.pos);
+					out.identify();
+					brewed++;
+					Integer k = brews.get(out.name());
+					brews.put(out.name(), k == null ? 1 : k + 1);
+					event("ALQUIMIA: fez " + out.name());
+					return true;
+				}
+			}
+		}
+		return false;
 	}
 
 	// ---------- povoados e missões ----------
@@ -604,6 +689,7 @@ public class Explorador {
 		refused.clear();
 		shopsDone.clear();
 		benchDone.clear();
+		alchemyDone = false;
 		waitLogs = 0;
 		talked.clear();
 		shopMob = null;
@@ -640,7 +726,7 @@ public class Explorador {
 		if (floor != null) writeFloor();
 		Hero h = Dungeon.hero;
 		AutoTest.log("JOGADOR fim (" + why + ") " + h.heroClass + " andar=" + floorNumber + " nivel=" + h.lvl + " mortes=" + deaths
-				+ " primeira_morte_andar=" + firstDeath + " faltou_comida=" + noFood + " missoes=" + questsDone + "/" + questsTaken + " gastou=" + spent + " vendeu=" + earned + " runa=" + runeUses + " desmontou=" + salvaged + " forjou=" + forged + " poderes=" + powersUsed.toString().replace(',', ';') + " minutos=" + (System.currentTimeMillis() - startMs) / 60000
+				+ " primeira_morte_andar=" + firstDeath + " faltou_comida=" + noFood + " missoes=" + questsDone + "/" + questsTaken + " gastou=" + spent + " vendeu=" + earned + " runa=" + runeUses + " desmontou=" + salvaged + " forjou=" + forged + " poderes=" + powersUsed.toString().replace(',', ';') + " alquimia=" + brews.toString().replace(',', ';') + " minutos=" + (System.currentTimeMillis() - startMs) / 60000
 				+ " build=" + (judge == null ? "" : judge.build()));
 		AutoTest.finish();
 	}

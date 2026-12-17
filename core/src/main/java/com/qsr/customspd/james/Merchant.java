@@ -119,6 +119,9 @@ public class Merchant extends NPC {
 			item.identify(false);
 			stock.add(item);
 		}
+		//comida: o mercador sempre tem duas rações (as lojas fixas só existem até o andar 21)
+		stock.add(new com.qsr.customspd.items.food.Food());
+		stock.add(new com.qsr.customspd.items.food.Food());
 		//exclusivos: alguns por visita, um de cada
 		ArrayList<Item> pool = new ArrayList<>();
 		pool.add(new Fragments().quantity(10));
