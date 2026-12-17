@@ -134,10 +134,10 @@ public class Explorador {
 
 		// novo andar
 		if (!Dungeon.levelName.equals(floor)) arrive();
-		track();
-
 		// morte: o Ankh abençoado ressuscitou
 		if (hero.belongings.getItem(Ankh.class) == null) {
+			taken += lastHeroHP; //a vida que tinha até zerar
+			lastHeroHP = hero.HP;
 			deaths++;
 			deathsFloor++;
 			if (firstDeath == 0) firstDeath = floorNumber;
@@ -145,6 +145,7 @@ public class Explorador {
 			event("MORREU (nível " + hero.lvl + ", perto de " + (e == null ? "ninguém" : e.name()) + ", fazendo " + lastDoing + ")");
 			giveAnkh();
 		}
+		track();
 
 		if (!hero.ready || hero.curAction != null) return;
 		if (++floorDecisions > 6000) {
@@ -170,7 +171,7 @@ public class Explorador {
 
 		// sem inimigos à vista: descansa se estiver machucado
 		Hunger hunger = hero.buff(Hunger.class);
-		if (hero.HP < hero.HT * 0.6f && (hunger == null || !hunger.isStarving())) {
+		if (hero.HP < hero.HT * 0.75f && (hunger == null || !hunger.isStarving())) {
 			lastDoing = "descanso";
 			hero.rest(false);
 			return;
@@ -179,7 +180,15 @@ public class Explorador {
 		Integer target = heapTarget(hero);
 		lastDoing = "pegar item";
 		if (target == null) { target = frontier(hero); lastDoing = "explorar"; }
-		if (target == null) { target = Dungeon.level.exit(); lastDoing = "descer"; }
+		if (target == null) {
+			int exit = exitCell();
+			if (exit < 0) {
+				stuck("não achou a escada para " + nextFloor());
+				return;
+			}
+			target = exit;
+			lastDoing = "descer";
+		}
 		go(hero, target);
 	}
 
@@ -189,6 +198,8 @@ public class Explorador {
 		if (floor != null) writeFloor();
 		floor = Dungeon.levelName;
 		floorNumber = Floors.number(floor);
+		if (floorNumber > 0 && floorNumber <= deepest) event("voltou para um andar já visitado");
+		deepest = Math.max(deepest, floorNumber);
 		kills0 = Statistics.enemiesSlain;
 		xp0 = totalXp(Dungeon.hero);
 		turns0 = Statistics.duration;
@@ -288,19 +299,37 @@ public class Explorador {
 		floorDecisions = 0;
 		samePos = 0;
 		try {
-			com.qsr.customspd.levels.features.LevelTransition t = Dungeon.level.getTransition(com.qsr.customspd.levels.features.LevelTransition.Type.REGULAR_EXIT);
-			if (t == null) {
-				event("andar sem escada de descida: fim");
-				finish("sem saída");
+			String next = nextFloor();
+			if (next == null) {
+				finish("acabaram os andares");
 				return;
 			}
 			com.qsr.customspd.levels.Level.beforeTransition();
-			InterlevelScene.curTransition = t;
-			InterlevelScene.mode = InterlevelScene.Mode.DESCEND;
+			InterlevelScene.mode = InterlevelScene.Mode.RETURN;
+			InterlevelScene.returnLevel = next;
+			InterlevelScene.returnPos = -1;
 			Game.switchScene(InterlevelScene.class);
 		} catch (Throwable e) {
 			event("não conseguiu descer: " + e);
 		}
+	}
+
+	/** o próximo andar do caminho principal (depois do mais fundo já visitado) */
+	private static String nextFloor() {
+		java.util.List<String> path = Floors.path();
+		int n = Math.max(floorNumber, deepest);
+		return n < path.size() ? path.get(n) : null;
+	}
+
+	private static int deepest;
+
+	/** a escada que leva ao próximo andar do caminho principal */
+	private static int exitCell() {
+		String next = nextFloor();
+		com.qsr.customspd.levels.features.LevelTransition t = next == null ? null
+				: Dungeon.level.getTransition(com.qsr.customspd.levels.features.LevelTransition.Type.REGULAR_EXIT, next);
+		if (t == null || t.type != com.qsr.customspd.levels.features.LevelTransition.Type.REGULAR_EXIT) return -1;
+		return t.cell();
 	}
 
 	// ---------- itens (não gasta turno, exceto comer e beber) ----------
@@ -443,6 +472,13 @@ public class Explorador {
 		Integer n = tried.get(cell);
 		tried.put(cell, n == null ? 1 : n + 1);
 		if (n != null && n > 30) ignore.add(cell);
+		if (cell == lastTarget && hero.pos == lastGoPos) {
+			if (++noMove >= 4) {
+				ignore.add(cell);
+				noMove = 0;
+			}
+		} else noMove = 0;
+		lastGoPos = hero.pos;
 		lastTarget = cell;
 		if (hero.handle(cell)) hero.next();
 		else {
@@ -451,14 +487,14 @@ public class Explorador {
 		}
 	}
 
-	private static int lastTarget = -1;
+	private static int lastTarget = -1, lastGoPos = -1, noMove;
 	private static String lastDoing = "";
 
 	private static boolean[] known() {
 		int len = Dungeon.level.length();
 		boolean[] pass = new boolean[len];
 		for (int i = 0; i < len; i++) {
-			pass[i] = (Dungeon.level.passable[i] || Dungeon.level.avoid[i])
+			pass[i] = Dungeon.level.passable[i] && !Dungeon.level.avoid[i]
 					&& (Dungeon.level.visited[i] || Dungeon.level.mapped[i]);
 		}
 		return pass;
