@@ -84,7 +84,8 @@ public class Explorador {
 	private static final HashSet<Integer> ignore = new HashSet<>();
 
 	private static Jogador judge;
-	private static long pulseMs;
+	private static long pulseMs, outsideMs;
+	private static int outsideLogs;
 	/** o que ele tentava fazer quando a ação não gastou tempo (3 vezes seguidas) */
 	private static final HashMap<String, Integer> noTimeBy = new HashMap<>();
 	private static int pulseFrames, pulseDecisions;
@@ -132,7 +133,26 @@ public class Explorador {
 			finish("tempo acabou");
 			return;
 		}
-		if (!(Game.scene() instanceof GameScene) || hero == null || Dungeon.level == null) return;
+		if (!(Game.scene() instanceof GameScene) || hero == null || Dungeon.level == null) {
+			// fora do jogo por muito tempo (tela de carregar andar presa?): conta onde cada linha de execução está
+			if (outsideMs == 0) outsideMs = System.currentTimeMillis();
+			else if (System.currentTimeMillis() - outsideMs > 30_000 && outsideLogs < 3) {
+				outsideLogs++;
+				outsideMs = System.currentTimeMillis();
+				StringBuilder b = new StringBuilder("PRESO FORA DO JOGO em " + (Game.scene() == null ? "nada" : Game.scene().getClass().getSimpleName()) + ":");
+				for (java.util.Map.Entry<Thread, StackTraceElement[]> t : Thread.getAllStackTraces().entrySet()) {
+					int n = 0;
+					for (StackTraceElement el : t.getValue()) {
+						if (!el.getClassName().startsWith("com.qsr")) continue;
+						if (n++ == 0) b.append(" [").append(t.getKey().getName()).append("]");
+						if (n <= 4) b.append(' ').append(el.getClassName().replace("com.qsr.customspd.", "")).append('.').append(el.getMethodName()).append(':').append(el.getLineNumber());
+					}
+				}
+				AutoTest.log("EVENTO " + b);
+			}
+			return;
+		}
+		outsideMs = 0;
 
 		// janelas abertas (história, níveis, lojas...): fecha
 		for (Gizmo g : Game.scene().snapshot()) {
