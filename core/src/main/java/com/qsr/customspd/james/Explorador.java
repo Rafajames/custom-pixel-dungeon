@@ -396,6 +396,13 @@ public class Explorador {
 		}
 	}
 
+	private static boolean cursedGear(Hero hero) {
+		for (Item i : new Item[]{(Item) hero.belongings.weapon, hero.belongings.armor, hero.belongings.ring, hero.belongings.misc, hero.belongings.artifact}) {
+			if (i != null && i.cursed) return true;
+		}
+		return false;
+	}
+
 	private static int countOf(Hero hero, Class<?> c) {
 		int n = 0;
 		for (Item i : hero.belongings.backpack.items) if (c.isInstance(i)) n += i.quantity();
@@ -608,7 +615,7 @@ public class Explorador {
 		if (floor != null) writeFloor();
 		Hero h = Dungeon.hero;
 		AutoTest.log("JOGADOR fim (" + why + ") " + h.heroClass + " andar=" + floorNumber + " nivel=" + h.lvl + " mortes=" + deaths
-				+ " primeira_morte_andar=" + firstDeath + " faltou_comida=" + noFood + " missoes=" + questsDone + "/" + questsTaken + " gastou=" + spent + " vendeu=" + earned + " runa=" + runeUses + " desmontou=" + salvaged + " forjou=" + forged + " minutos=" + (System.currentTimeMillis() - startMs) / 60000
+				+ " primeira_morte_andar=" + firstDeath + " faltou_comida=" + noFood + " missoes=" + questsDone + "/" + questsTaken + " gastou=" + spent + " vendeu=" + earned + " runa=" + runeUses + " desmontou=" + salvaged + " forjou=" + forged + " poderes=" + powersUsed.toString().replace(',', ';') + " minutos=" + (System.currentTimeMillis() - startMs) / 60000
 				+ " build=" + (judge == null ? "" : judge.build()));
 		AutoTest.finish();
 	}
@@ -819,6 +826,13 @@ public class Explorador {
 				return false;
 			}
 		}
+		// mapa do andar e tirar maldição
+		for (Item it : bag) {
+			if (it instanceof com.qsr.customspd.items.scrolls.ScrollOfMagicMapping && floorDecisions < 5
+					&& use(hero, it, com.qsr.customspd.items.scrolls.Scroll.AC_READ, "leu Mapeamento")) return true;
+			if (it instanceof com.qsr.customspd.items.scrolls.ScrollOfRemoveCurse && cursedGear(hero)
+					&& use(hero, it, com.qsr.customspd.items.scrolls.Scroll.AC_READ, "leu Remover Maldição")) return true;
+		}
 		// beber força e experiência na hora
 		for (Item it : bag) {
 			if ((it instanceof PotionOfStrength || it instanceof PotionOfExperience) && use(hero, it, Potion.AC_DRINK, "bebeu " + it.name())) return true;
@@ -851,6 +865,8 @@ public class Explorador {
 				if (now == null || judge.armorScore((Armor) it) > judge.armorScore(now) + 0.5f) {
 					if (use(hero, it, EquipableItem.AC_EQUIP, "trocou de armadura: " + (now == null ? "nada" : now.name()) + " -> " + it.name() + " +" + it.level())) return true;
 				}
+			} else if (it instanceof com.qsr.customspd.items.artifacts.Artifact && hero.belongings.artifact == null) {
+				if (use(hero, it, EquipableItem.AC_EQUIP, "colocou o artefato " + it.name())) return true;
 			} else if (it instanceof Ring) {
 				if (hero.belongings.ring == null || hero.belongings.misc == null) {
 					if (use(hero, it, EquipableItem.AC_EQUIP, "colocou " + it.name())) return true;
@@ -883,6 +899,34 @@ public class Explorador {
 			}
 		}
 		int d = Dungeon.level.distance(hero.pos, enemy.pos);
+		ArrayList<Item> bag = new ArrayList<>(hero.belongings.backpack.items);
+		boolean strong = enemy.properties().contains(Char.Property.BOSS) || enemy.properties().contains(Char.Property.MINIBOSS)
+				|| enemy.HP > 4 * Math.max(1, hero.damageRoll());
+		// apuro: vida baixa e sem cura
+		if (hero.HP < hero.HT * 0.3f) {
+			for (Item it : bag) {
+				if (it instanceof com.qsr.customspd.items.scrolls.ScrollOfTeleportation && use(hero, it, com.qsr.customspd.items.scrolls.Scroll.AC_READ, "leu Teleporte para fugir de " + enemy.name())) return;
+				if (it instanceof com.qsr.customspd.items.potions.PotionOfInvisibility && use(hero, it, Potion.AC_DRINK, "bebeu Invisibilidade para fugir de " + enemy.name())) return;
+				if (d <= 2 && (it instanceof com.qsr.customspd.items.scrolls.ScrollOfTerror || it instanceof com.qsr.customspd.items.scrolls.ScrollOfLullaby)
+						&& use(hero, it, com.qsr.customspd.items.scrolls.Scroll.AC_READ, "leu " + it.name() + " contra " + enemy.name())) return;
+			}
+		}
+		// poderes (energia do livro): usa quando tem
+		if (power(hero, enemy)) return;
+		// inimigo forte: poções de arremesso e pergaminhos de luta
+		if (strong) {
+			for (Item it : bag) {
+				if (d >= 2 && (it instanceof com.qsr.customspd.items.potions.PotionOfLiquidFlame || it instanceof com.qsr.customspd.items.potions.PotionOfToxicGas
+						|| it instanceof com.qsr.customspd.items.potions.PotionOfFrost || it instanceof com.qsr.customspd.items.potions.PotionOfParalyticGas)) {
+					event("jogou " + it.name() + " em " + enemy.name());
+					it.cast(hero, enemy.pos);
+					return;
+				}
+				if ((it instanceof com.qsr.customspd.items.scrolls.ScrollOfMirrorImage || it instanceof com.qsr.customspd.items.scrolls.ScrollOfRetribution
+						|| it instanceof com.qsr.customspd.items.potions.PotionOfHaste)
+						&& use(hero, it, it instanceof Potion ? Potion.AC_DRINK : com.qsr.customspd.items.scrolls.Scroll.AC_READ, "usou " + it.name() + " contra " + enemy.name())) return;
+			}
+		}
 		if (d > 1) {
 			// varinhas
 			for (Item it : new ArrayList<>(hero.belongings.backpack.items)) {
@@ -897,6 +941,36 @@ public class Explorador {
 			}
 		}
 		go(hero, enemy.pos);
+	}
+
+	private static final HashMap<String, Integer> powersUsed = new HashMap<>();
+
+	/** usa um poder do livro, mirando no inimigo, como o jogador tocando no atalho */
+	private static boolean power(Hero hero, Mob enemy) {
+		Fists book = Fists.of(hero);
+		int[] own = Fists.powersOf(hero.heroClass);
+		if (book == null || own == null) return false;
+		boolean adjacent = Dungeon.level.adjacent(hero.pos, enemy.pos);
+		for (int p : own) {
+			if (p == 18 || !Fists.unlocked(p) || !book.canPay(p)) continue;
+			if (Fists.melee(p) && !adjacent) continue;
+			if (!Fists.aims(p) && !adjacent && Dungeon.level.distance(hero.pos, enemy.pos) > 3) continue;
+			float before = clock();
+			try {
+				book.choose(hero, p);
+				if (GameScene.isCellSelecting()) GameScene.handleCell(enemy.pos);
+				if (GameScene.isCellSelecting()) GameScene.cancelCellSelector();
+			} catch (Throwable e) {
+				event("poder " + Fists.title(p) + " falhou: " + e);
+				continue;
+			}
+			String n = Fists.title(p);
+			Integer c = powersUsed.get(n);
+			powersUsed.put(n, c == null ? 1 : c + 1);
+			if (c == null) event("usou o poder " + n + " pela primeira vez");
+			return true;
+		}
+		return false;
 	}
 
 	private static java.lang.reflect.Field zapper;
