@@ -1,0 +1,489 @@
+package com.qsr.customspd.james;
+
+import com.badlogic.gdx.Gdx;
+import com.qsr.customspd.Dungeon;
+import com.qsr.customspd.Statistics;
+import com.qsr.customspd.actors.Actor;
+import com.qsr.customspd.actors.Char;
+import com.qsr.customspd.actors.buffs.Buff;
+import com.qsr.customspd.actors.buffs.Hunger;
+import com.qsr.customspd.actors.hero.Hero;
+import com.qsr.customspd.actors.hero.HeroClass;
+import com.qsr.customspd.actors.mobs.Mob;
+import com.qsr.customspd.items.Ankh;
+import com.qsr.customspd.items.EquipableItem;
+import com.qsr.customspd.items.Heap;
+import com.qsr.customspd.items.Item;
+import com.qsr.customspd.items.KindOfWeapon;
+import com.qsr.customspd.items.armor.Armor;
+import com.qsr.customspd.items.food.Food;
+import com.qsr.customspd.items.potions.Potion;
+import com.qsr.customspd.items.potions.PotionOfExperience;
+import com.qsr.customspd.items.potions.PotionOfHealing;
+import com.qsr.customspd.items.potions.PotionOfStrength;
+import com.qsr.customspd.items.rings.Ring;
+import com.qsr.customspd.items.scrolls.ScrollOfUpgrade;
+import com.qsr.customspd.items.wands.Wand;
+import com.qsr.customspd.items.weapon.SpiritBow;
+import com.qsr.customspd.items.weapon.melee.MeleeWeapon;
+import com.qsr.customspd.items.weapon.missiles.MissileWeapon;
+import com.qsr.customspd.scenes.GameScene;
+import com.qsr.customspd.scenes.InterlevelScene;
+import com.qsr.customspd.ui.Window;
+import com.watabou.noosa.Game;
+import com.watabou.noosa.Gizmo;
+import com.watabou.utils.PathFinder;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Locale;
+
+/**
+ * Jogador de testes que joga DE VERDADE (teste automático com JAMES_VITRINE=jogador e JAMES_CLASSE=<classe>):
+ * anda pelo mapa, explora as salas, abre portas e baús, pega o que está no chão, compra nas lojas quando
+ * tem ouro, luta com o que aparece (arma, varinhas, armas de arremesso), come, bebe poções, lê melhorias,
+ * troca de arma, armadura e anéis quando acha coisa melhor e desce as escadas, andar por andar.
+ * Morrer não acaba o teste: um Ankh abençoado na mochila ressuscita, a morte fica registrada e ele segue.
+ *
+ * Grava jogador_<classe>.csv (um andar por linha) e linhas JOGADOR/EVENTO no relatório.
+ */
+public class Explorador {
+
+	public static final boolean ON = System.getenv("JAMES_VITRINE") != null && System.getenv("JAMES_VITRINE").startsWith("jogador");
+
+	/** classe escolhida pelo teste (JAMES_CLASSE), Lutador se vazio */
+	public static HeroClass heroClass() {
+		String c = System.getenv("JAMES_CLASSE");
+		String v = System.getenv("JAMES_VITRINE");
+		if ((c == null || c.isEmpty()) && v != null && v.contains(":")) c = v.substring(v.indexOf(':') + 1);
+		if (c != null) {
+			for (HeroClass h : HeroClass.values()) if (h.name().equalsIgnoreCase(c.trim())) return h;
+		}
+		return HeroClass.FIGHTER;
+	}
+
+	private static boolean started = false;
+	private static long startMs, limitMs;
+	private static String dir;
+	private static StringBuilder csv;
+
+	// ---------- registro do andar atual ----------
+	private static String floor = null;
+	private static int floorNumber, kills0, xp0, deathsFloor, items, stuckEvents;
+	private static float turns0;
+	private static long dealt, taken, floorStartMs;
+	private static int lastHeroHP;
+	private static final HashMap<Integer, Integer> mobHP = new HashMap<>();
+	private static int deaths, firstDeath;
+	private static final StringBuilder floorEvents = new StringBuilder();
+
+	// ---------- para não travar ----------
+	private static int decisions, samePos, lastPos = -1, floorDecisions;
+	private static final HashMap<Integer, Integer> tried = new HashMap<>();
+	private static final HashSet<Integer> ignore = new HashSet<>();
+
+	private static Jogador judge;
+
+	public static boolean started() {
+		return started;
+	}
+
+	/** chamado quando o herói chega ao primeiro andar */
+	public static void start(String d) {
+		started = true;
+		dir = d;
+		startMs = System.currentTimeMillis();
+		int minutes = 40;
+		try { minutes = Integer.parseInt(System.getenv("JAMES_TEMPO").trim()); } catch (Throwable ignored) {}
+		limitMs = minutes * 60_000L;
+		for (int i = 0; i < Cheats.KEYS.length; i++) Cheats.set(i, false);
+		Game.fixedStep = 0.5f; //animações rápidas
+		csv = new StringBuilder("classe,andar,nome,profundidade,nivel,vida_max,forca,turnos,inimigos_mortos,dano_dado,dano_tomado,mortes,itens,ouro,xp,segundos,build,eventos\n");
+		judge = new Jogador(Dungeon.hero, Dungeon.hero.heroClass);
+		bagCount = bagSize(Dungeon.hero);
+		lastHeroHP = Dungeon.hero.HP;
+		AutoTest.log("JOGADOR inicio " + Dungeon.hero.heroClass + " limite " + minutes + " min");
+	}
+
+	public static void frame(String d) {
+		try {
+			step();
+		} catch (Throwable e) {
+			StackTraceElement top = null;
+			for (StackTraceElement el : e.getStackTrace()) if (el.getClassName().startsWith("com.qsr")) { top = el; break; }
+			event("erro do jogador: " + e + " em " + top);
+		}
+	}
+
+	private static void event(String what) {
+		AutoTest.log("EVENTO andar " + floorNumber + " (" + floor + "): " + what);
+		if (floorEvents.length() < 600) floorEvents.append(what.replace(',', ' ').replace('\n', ' ')).append(" / ");
+	}
+
+	private static void step() {
+		Hero hero = Dungeon.hero;
+		if (System.currentTimeMillis() - startMs > limitMs) {
+			finish("tempo acabou");
+			return;
+		}
+		if (!(Game.scene() instanceof GameScene) || hero == null || Dungeon.level == null) return;
+
+		// janelas abertas (história, níveis, lojas...): fecha
+		for (Gizmo g : Game.scene().snapshot()) if (g instanceof Window) ((Window) g).hide();
+
+		// novo andar
+		if (!Dungeon.levelName.equals(floor)) arrive();
+		track();
+
+		// morte: o Ankh abençoado ressuscitou
+		if (hero.belongings.getItem(Ankh.class) == null) {
+			deaths++;
+			deathsFloor++;
+			if (firstDeath == 0) firstDeath = floorNumber;
+			event("MORREU (vida " + hero.HP + "/" + hero.HT + ", nível " + hero.lvl + ")");
+			giveAnkh();
+		}
+
+		if (!hero.ready || hero.curAction != null) return;
+		if (++floorDecisions > 6000) {
+			stuck("andar longo demais");
+			return;
+		}
+		decisions++;
+		if (hero.pos == lastPos) samePos++; else samePos = 0;
+		lastPos = hero.pos;
+		if (samePos > 40) {
+			stuck("parado no mesmo lugar");
+			return;
+		}
+
+		if (maintenance(hero)) return;
+
+		Mob enemy = nearestEnemy(hero);
+		if (enemy != null) {
+			fight(hero, enemy);
+			return;
+		}
+
+		// sem inimigos à vista: descansa se estiver machucado
+		Hunger hunger = hero.buff(Hunger.class);
+		if (hero.HP < hero.HT * 0.6f && (hunger == null || !hunger.isStarving())) {
+			hero.rest(false);
+			return;
+		}
+
+		Integer target = heapTarget(hero);
+		if (target == null) target = frontier(hero);
+		if (target == null) target = Dungeon.level.exit();
+		go(hero, target);
+	}
+
+	// ---------- andares ----------
+
+	private static void arrive() {
+		if (floor != null) writeFloor();
+		floor = Dungeon.levelName;
+		floorNumber = Floors.number(floor);
+		kills0 = Statistics.enemiesSlain;
+		xp0 = totalXp(Dungeon.hero);
+		turns0 = Statistics.duration;
+		dealt = taken = 0;
+		deathsFloor = items = 0;
+		floorStartMs = System.currentTimeMillis();
+		floorDecisions = 0;
+		samePos = 0;
+		tried.clear();
+		ignore.clear();
+		mobHP.clear();
+		floorEvents.setLength(0);
+		lastHeroHP = Dungeon.hero.HP;
+		if (Dungeon.hero.belongings.getItem(Ankh.class) == null) giveAnkh();
+		if (floorNumber >= Floors.path().size() && Floors.path().size() > 0) {
+			AutoTest.log("JOGADOR chegou ao último andar " + floor);
+		}
+	}
+
+	private static void writeFloor() {
+		Hero h = Dungeon.hero;
+		int kills = Statistics.enemiesSlain - kills0;
+		int xp = totalXp(h) - xp0;
+		int turns = Math.round(Statistics.duration - turns0);
+		long secs = (System.currentTimeMillis() - floorStartMs) / 1000;
+		String build = judge == null ? "" : judge.build();
+		csv.append(h.heroClass).append(',').append(floorNumber).append(',').append(floor).append(',').append(Dungeon.depth).append(',')
+				.append(h.lvl).append(',').append(h.HT).append(',').append(h.STR).append(',').append(turns).append(',').append(kills).append(',')
+				.append(dealt).append(',').append(taken).append(',').append(deathsFloor).append(',').append(items).append(',')
+				.append(Dungeon.gold).append(',').append(xp).append(',').append(secs).append(',').append(build).append(',')
+				.append(floorEvents.toString().replace(',', ' ')).append('\n');
+		AutoTest.log(String.format(Locale.ROOT, "JOGADOR andar=%d nome=%s nivel=%d vida=%d turnos=%d mortos=%d dado=%d tomado=%d mortes=%d itens=%d ouro=%d seg=%d",
+				floorNumber, floor, h.lvl, h.HT, turns, kills, dealt, taken, deathsFloor, items, Dungeon.gold, secs));
+		Gdx.files.absolute(dir + "/jogador_" + h.heroClass.name().toLowerCase(Locale.ROOT) + ".csv").writeString(csv.toString(), false, "UTF-8");
+	}
+
+	private static void finish(String why) {
+		if (floor != null) writeFloor();
+		Hero h = Dungeon.hero;
+		AutoTest.log("JOGADOR fim (" + why + ") " + h.heroClass + " andar=" + floorNumber + " nivel=" + h.lvl + " mortes=" + deaths
+				+ " primeira_morte_andar=" + firstDeath + " minutos=" + (System.currentTimeMillis() - startMs) / 60000
+				+ " build=" + (judge == null ? "" : judge.build()));
+		AutoTest.finish();
+	}
+
+	private static int bagCount;
+
+	private static int bagSize(Hero h) {
+		int n = 0;
+		for (Item it : h.belongings.backpack.items) n += it.quantity();
+		return n;
+	}
+
+	/** dano dado e tomado: compara a vida de todo mundo a cada quadro */
+	private static void track() {
+		Hero h = Dungeon.hero;
+		int bag = bagSize(h);
+		if (bag > bagCount) items += bag - bagCount;
+		bagCount = bag;
+		if (h.HP < lastHeroHP) taken += lastHeroHP - h.HP;
+		lastHeroHP = h.HP;
+		HashSet<Integer> alive = new HashSet<>();
+		for (Mob m : Dungeon.level.mobs) {
+			if (m.alignment != Char.Alignment.ENEMY) continue;
+			alive.add(m.id());
+			Integer before = mobHP.get(m.id());
+			if (before != null && m.HP < before) dealt += before - m.HP;
+			mobHP.put(m.id(), m.HP);
+		}
+		for (Integer id : new ArrayList<>(mobHP.keySet())) {
+			if (!alive.contains(id)) {
+				dealt += Math.max(0, mobHP.get(id)); //morreu com o resto da vida
+				mobHP.remove(id);
+			}
+		}
+	}
+
+	private static void giveAnkh() {
+		Ankh a = new Ankh();
+		a.bless();
+		a.identify();
+		if (!a.collect(Dungeon.hero.belongings.backpack)) Dungeon.hero.belongings.backpack.items.add(a);
+	}
+
+	private static int totalXp(Hero h) {
+		int sum = h.exp;
+		for (int l = 1; l < h.lvl; l++) sum += Hero.maxExp(l);
+		return sum;
+	}
+
+	private static void stuck(String why) {
+		stuckEvents++;
+		event("TRAVOU (" + why + "): desce pela escada");
+		Hero hero = Dungeon.hero;
+		hero.curAction = null;
+		floorDecisions = 0;
+		samePos = 0;
+		try {
+			InterlevelScene.mode = InterlevelScene.Mode.DESCEND;
+			Game.switchScene(InterlevelScene.class);
+		} catch (Throwable e) {
+			event("não conseguiu descer: " + e);
+		}
+	}
+
+	// ---------- itens (não gasta turno, exceto comer e beber) ----------
+
+	private static boolean maintenance(Hero hero) {
+		ArrayList<Item> bag = new ArrayList<>(hero.belongings.backpack.items);
+		for (Item it : bag) {
+			if (!it.isIdentified()) {
+				try { it.identify(); } catch (Throwable ignored) {}
+			}
+		}
+		// comer
+		Hunger hunger = hero.buff(Hunger.class);
+		if (hunger != null && hunger.hunger() >= Hunger.HUNGRY) {
+			for (Item it : bag) {
+				if (it instanceof Food) {
+					event("comeu " + it.name());
+					it.execute(hero, Food.AC_EAT);
+					return true;
+				}
+			}
+		}
+		// beber força e experiência na hora
+		for (Item it : bag) {
+			if (it instanceof PotionOfStrength || it instanceof PotionOfExperience) {
+				event("bebeu " + it.name());
+				it.execute(hero, Potion.AC_DRINK);
+				return true;
+			}
+		}
+		// melhorias: arma ou armadura, a que estiver mais atrás
+		for (Item it : bag) {
+			if (it instanceof ScrollOfUpgrade) {
+				it.detach(hero.belongings.backpack);
+				Item w = hero.belongings.weapon instanceof Item ? (Item) hero.belongings.weapon : null;
+				Armor a = hero.belongings.armor;
+				Item target = a == null || (w != null && w.level() <= a.level()) ? w : a;
+				if (target == null) target = a;
+				if (target != null) {
+					target.upgrade();
+					event("melhorou " + target.name() + " para +" + target.level());
+				}
+				return false;
+			}
+		}
+		// equipamento melhor
+		for (Item it : bag) {
+			if (it.cursed) continue;
+			if (it instanceof MeleeWeapon || it instanceof SpiritBow) {
+				KindOfWeapon now = hero.belongings.weapon;
+				if (now == null || judge.weaponScore((KindOfWeapon) it) > judge.weaponScore(now) * 1.1f) {
+					event("trocou de arma: " + (now == null ? "nada" : ((Item) now).name()) + " -> " + it.name() + " +" + it.level());
+					it.execute(hero, EquipableItem.AC_EQUIP);
+					return true;
+				}
+			} else if (it instanceof Armor) {
+				Armor now = hero.belongings.armor;
+				if (now == null || judge.armorScore((Armor) it) > judge.armorScore(now) + 0.5f) {
+					event("trocou de armadura: " + (now == null ? "nada" : now.name()) + " -> " + it.name() + " +" + it.level());
+					it.execute(hero, EquipableItem.AC_EQUIP);
+					return true;
+				}
+			} else if (it instanceof Ring) {
+				if (hero.belongings.ring == null || hero.belongings.misc == null) {
+					event("colocou " + it.name());
+					it.execute(hero, EquipableItem.AC_EQUIP);
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
+	// ---------- luta ----------
+
+	private static Mob nearestEnemy(Hero hero) {
+		Mob best = null;
+		int bestD = Integer.MAX_VALUE;
+		for (Mob m : Dungeon.level.mobs) {
+			if (m.alignment != Char.Alignment.ENEMY || !m.isAlive() || m.invisible > 0) continue;
+			if (hero.fieldOfView == null || m.pos < 0 || m.pos >= hero.fieldOfView.length || !hero.fieldOfView[m.pos]) continue;
+			int d = Dungeon.level.distance(hero.pos, m.pos);
+			if (d < bestD) { bestD = d; best = m; }
+		}
+		return best;
+	}
+
+	private static void fight(Hero hero, Mob enemy) {
+		// cura quando a vida está baixa
+		if (hero.HP < hero.HT * 0.35f) {
+			for (Item it : new ArrayList<>(hero.belongings.backpack.items)) {
+				if (it instanceof PotionOfHealing) {
+					event("bebeu Poção de Cura com " + hero.HP + "/" + hero.HT + " contra " + enemy.name());
+					it.execute(hero, Potion.AC_DRINK);
+					return;
+				}
+			}
+		}
+		int d = Dungeon.level.distance(hero.pos, enemy.pos);
+		if (d > 1) {
+			// varinhas
+			for (Item it : new ArrayList<>(hero.belongings.backpack.items)) {
+				if (it instanceof Wand && ((Wand) it).curCharges > 0 && zap((Wand) it, hero, enemy.pos)) return;
+			}
+			// arma de arremesso
+			for (Item it : new ArrayList<>(hero.belongings.backpack.items)) {
+				if (it instanceof MissileWeapon) {
+					it.cast(hero, enemy.pos);
+					return;
+				}
+			}
+		}
+		go(hero, enemy.pos);
+	}
+
+	private static java.lang.reflect.Field zapper;
+
+	private static boolean zap(Wand w, Hero hero, int cell) {
+		try {
+			if (zapper == null) {
+				zapper = Wand.class.getDeclaredField("zapper");
+				zapper.setAccessible(true);
+			}
+			Item.curUser = hero;
+			Item.curItem = w;
+			((com.qsr.customspd.scenes.CellSelector.Listener) zapper.get(null)).onSelect(cell);
+			return true;
+		} catch (Throwable e) {
+			event("varinha falhou: " + e);
+			return false;
+		}
+	}
+
+	// ---------- andar pelo mapa ----------
+
+	private static void go(Hero hero, int cell) {
+		Integer n = tried.get(cell);
+		tried.put(cell, n == null ? 1 : n + 1);
+		if (n != null && n > 30) ignore.add(cell);
+		if (hero.handle(cell)) hero.next();
+		else hero.rest(false);
+	}
+
+	private static boolean[] known() {
+		int len = Dungeon.level.length();
+		boolean[] pass = new boolean[len];
+		for (int i = 0; i < len; i++) {
+			pass[i] = (Dungeon.level.passable[i] || Dungeon.level.avoid[i])
+					&& (Dungeon.level.visited[i] || Dungeon.level.mapped[i]);
+		}
+		return pass;
+	}
+
+	/** o item mais perto (loja: só se der para pagar) */
+	private static Integer heapTarget(Hero hero) {
+		boolean[] pass = known();
+		PathFinder.buildDistanceMap(hero.pos, pass);
+		Integer best = null;
+		int bestD = Integer.MAX_VALUE;
+		for (Heap h : Dungeon.level.heaps.valueList()) {
+			if (ignore.contains(h.pos) || h.isEmpty()) continue;
+			if (!(Dungeon.level.visited[h.pos] || Dungeon.level.mapped[h.pos])) continue;
+			if (h.type == Heap.Type.FOR_SALE) continue; //loja: a compra abre janela; fica para depois
+			int d = PathFinder.distance[h.pos];
+			if (d < bestD && d < Integer.MAX_VALUE) { bestD = d; best = h.pos; }
+		}
+		if (best != null && best == hero.pos) {
+			//está em cima e não pegou (mochila cheia ou baú trancado): esquece
+			ignore.add(best);
+			return heapTarget(hero);
+		}
+		return best;
+	}
+
+	/** a casa conhecida mais perto que encosta em algo ainda não visto */
+	private static Integer frontier(Hero hero) {
+		boolean[] pass = known();
+		PathFinder.buildDistanceMap(hero.pos, pass);
+		int w = Dungeon.level.width(), len = Dungeon.level.length();
+		Integer best = null;
+		int bestD = Integer.MAX_VALUE;
+		for (int i = 0; i < len; i++) {
+			if (!pass[i] || ignore.contains(i)) continue;
+			int d = PathFinder.distance[i];
+			if (d >= bestD || d == Integer.MAX_VALUE) continue;
+			boolean edge = false;
+			for (int o : PathFinder.NEIGHBOURS8) {
+				int c = i + o;
+				if (c >= 0 && c < len && !Dungeon.level.visited[c] && !Dungeon.level.mapped[c]
+						&& (Dungeon.level.passable[c] || Dungeon.level.avoid[c] || Dungeon.level.secret[c] || !Dungeon.level.solid[c])) {
+					edge = true;
+					break;
+				}
+			}
+			if (edge && i != hero.pos) { bestD = d; best = i; }
+		}
+		return best;
+	}
+}

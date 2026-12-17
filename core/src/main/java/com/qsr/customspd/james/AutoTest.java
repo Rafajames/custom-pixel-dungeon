@@ -473,6 +473,10 @@ public class AutoTest {
 			titleShots();
 			return;
 		}
+		if (Explorador.started()) {
+			Explorador.frame(DIR);
+			return;
+		}
 		if (index >= 0 && floors != null && index >= floors.size()) {
 			if (talentShot < TALENT_SHOTS.length) talentShots();
 			else if (fichas == null || ficha < fichas.size()) fichaShots();
@@ -492,7 +496,7 @@ public class AutoTest {
 			for (int i = 0; i < Cheats.KEYS.length; i++) Cheats.set(i, i == 0 || i == 1);
 			if (index < 0) {
 				SPDSettings.intro(false);
-				GamesInProgress.selectedClass = CopyShow.ON ? HeroClass.SUMMONER : FistShow.ON || DanoShow.ON ? HeroClass.FIGHTER : HeroClass.ARCHER;
+				GamesInProgress.selectedClass = Explorador.ON ? Explorador.heroClass() : CopyShow.ON ? HeroClass.SUMMONER : FistShow.ON || DanoShow.ON ? HeroClass.FIGHTER : HeroClass.ARCHER;
 				GamesInProgress.curSlot = 1;
 				Dungeon.hero = null;
 				Dungeon.daily = Dungeon.dailyReplay = false;
@@ -543,6 +547,10 @@ public class AutoTest {
 		frames++;
 		if (index < 0) {
 			if (frames < 30) return;
+			if (Explorador.ON) {
+				Explorador.start(DIR);
+				return;
+			}
 			floors = new ArrayList<>(Dungeon.layout.getDungeon().keySet());
 			//teste rápido: aldeia, um andar a cada 8, as lojas (6, 11, 16, 21) e um mercador; as checagens finais rodam igual
 			if (System.getenv("JAMES_QUICK") != null && !System.getenv("JAMES_QUICK").isEmpty()) {
