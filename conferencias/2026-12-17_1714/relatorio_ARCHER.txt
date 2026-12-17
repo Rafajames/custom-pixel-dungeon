@@ -1,0 +1,285 @@
+JOGADOR inicio ARCHER limite 10 min
+JOGADOR andar=1 nome=Town nivel=1 vida=20 turnos=113 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=2
+EVENTO andar 2 (1): bebeu potion of strength
+EVENTO andar 2 (1): erro do jogador: java.util.ConcurrentModificationException em com.qsr.customspd.james.Explorador.bagSize(Explorador.java:620)
+EVENTO andar 2 (1): comeu ration of food
+EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo pegar item, gás:ToxicGas Log chão:1)
+EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo pegar item, gás:ToxicGas Log chão:1)
+EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo pegar item, gás:ToxicGas Log chão:1)
+EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo pegar item, gás:ToxicGas Log chão:1)
+EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo pegar item, gás:ToxicGas Log chão:1)
+EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo pegar item, gás:ToxicGas Log chão:1)
+JOGADOR andar=2 nome=1 nivel=2 vida=25 turnos=586 mortos=8 dado=70 tomado=107 mortes=6 itens=4 ouro=110 seg=14
+EVENTO andar 3 (2): comeu ration of food
+EVENTO andar 3 (2): bebeu Poção de Cura com 8/25 contra Besta Tóxica
+EVENTO andar 3 (2): bebeu Poção de Cura com 8/30 contra Cockroach
+EVENTO andar 3 (2): comeu mystery meat
+EVENTO andar 3 (2): melhorou Adaga de Caça para +1
+EVENTO andar 3 (2): comeu ration of food
+JOGADOR andar=3 nome=2 nivel=4 vida=35 turnos=511 mortos=14 dado=216 tomado=79 mortes=0 itens=11 ouro=176 seg=12
+EVENTO andar 4 (3): melhorou cloth armor para +1
+EVENTO andar 4 (3): bebeu Poção de Cura com 3/40 contra slime
+EVENTO andar 4 (3): MORREU (nível 5, perto de ninguém, fazendo pegar item, Log chão:14)
+EVENTO andar 4 (3): MORREU (nível 5, perto de ninguém, fazendo descer, Sentry Log chão:14)
+EVENTO andar 4 (3): trocou de arma: Adaga de Caça -> dirk +1
+JOGADOR andar=4 nome=3 nivel=5 vida=40 turnos=221 mortos=14 dado=202 tomado=109 mortes=2 itens=12 ouro=452 seg=5
+EVENTO andar 5 (4): trocou de arma: dirk -> Adaga de Caça +1
+EVENTO andar 5 (4): comprou elixir of might por 450
+EVENTO andar 5 (4): bebeu Poção de Cura com 7/40 contra swarm of flies
+EVENTO andar 5 (4): trocou de arma: Adaga de Caça -> dirk +1
+EVENTO andar 5 (4): comeu candy cane
+EVENTO andar 5 (4): trocou de arma: dirk -> Adaga de Caça +1
+EVENTO andar 5 (4): trocou de arma: Adaga de Caça -> dirk +1
+EVENTO andar 5 (4): trocou de arma: dirk -> Adaga de Caça +1
+EVENTO andar 5 (4): trocou de arma: Adaga de Caça -> dirk +1
+EVENTO andar 5 (4): trocou de arma: dirk -> Adaga de Caça +1
+EVENTO andar 5 (4): trocou de arma: Adaga de Caça -> dirk +1
+EVENTO andar 5 (4): trocou de arma: dirk -> Adaga de Caça +1
+EVENTO andar 5 (4): trocou de arma: Adaga de Caça -> dirk +1
+EVENTO andar 5 (4): trocou de arma: dirk -> Adaga de Caça +1
+EVENTO andar 5 (4): trocou de arma: Adaga de Caça -> dirk +1
+EVENTO andar 5 (4): trocou de arma: dirk -> Adaga de Caça +1
+EVENTO andar 5 (4): MORREU (nível 6, perto de wraith, fazendo luta com wraith, Wraith Wraith Wraith Log chão:2)
+EVENTO andar 5 (4): MORREU (nível 6, perto de wraith, fazendo luta com wraith, Wraith Wraith Wraith Log chão:2)
+EVENTO andar 5 (4): MORREU (nível 6, perto de Cockroach, fazendo luta com Cockroach, CustomMob Wraith Wraith Wraith Log chão:2)
+EVENTO andar 5 (4): MORREU (nível 6, perto de wraith, fazendo luta com wraith, Wraith Wraith Wraith Log chão:2)
+EVENTO andar 5 (4): MORREU (nível 6, perto de wraith, fazendo luta com wraith, Wraith Log chão:2)
+EVENTO andar 5 (4): trocou de arma: Adaga de Caça -> dirk +1
+EVENTO andar 5 (4): trocou de arma: dirk -> Adaga de Caça +1
+EVENTO andar 5 (4): trocou de arma: Adaga de Caça -> dirk +1
+EVENTO andar 5 (4): trocou de arma: dirk -> Adaga de Caça +1
+JOGADOR andar=5 nome=4 nivel=6 vida=45 turnos=303 mortos=23 dado=286 tomado=113 mortes=5 itens=9 ouro=99 seg=8
+EVENTO andar 6 (4a): comeu ration of food
+EVENTO andar 6 (4a): trocou de arma: Adaga de Caça -> dirk +1
+EVENTO andar 6 (4a): trocou de arma: dirk -> Adaga de Caça +1
+EVENTO andar 6 (4a): melhorou Adaga de Caça para +2
+EVENTO andar 6 (4a): comeu ration of food
+EVENTO andar 6 (4a): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 6 (4a): comeu ration of food
+EVENTO andar 6 (4a): colocou ring of sorcery
+JOGADOR andar=6 nome=4a nivel=7 vida=50 turnos=818 mortos=33 dado=538 tomado=72 mortes=0 itens=24 ouro=99 seg=20
+EVENTO andar 7 (4b): comeu mystery meat
+EVENTO andar 7 (4b): TRAVOU (não achou a escada para 4c): desce pela escada
+JOGADOR andar=7 nome=4b nivel=7 vida=50 turnos=265 mortos=4 dado=41 tomado=5 mortes=0 itens=5 ouro=99 seg=4
+EVENTO andar 8 (4c): comeu ration of food
+JOGADOR andar=8 nome=4c nivel=7 vida=50 turnos=146 mortos=17 dado=360 tomado=27 mortes=0 itens=3 ouro=99 seg=3
+EVENTO andar 9 (4d): bebeu potion of strength
+EVENTO andar 9 (4d): comeu ration of food
+EVENTO andar 9 (4d): bebeu Poção de Cura com 15/55 contra Firefly
+EVENTO andar 9 (4d): trocou de armadura: cloth armor -> leather armor +0
+EVENTO andar 9 (4d): trocou de armadura: leather armor -> cloth armor +1
+JOGADOR andar=9 nome=4d nivel=8 vida=55 turnos=622 mortos=40 dado=952 tomado=114 mortes=0 itens=16 ouro=193 seg=17
+EVENTO andar 10 (4e): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 10 (4e): comeu ration of food
+EVENTO andar 10 (4e): trocou de armadura: cloth armor -> leather armor +0
+EVENTO andar 10 (4e): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 10 (4e): comeu ration of food
+EVENTO andar 10 (4e): melhorou leather armor para +1
+EVENTO andar 10 (4e): bebeu Poção de Cura com 19/60 contra giant piranha
+EVENTO andar 10 (4e): MORREU (nível 9, perto de giant piranha, fazendo luta com giant piranha, Piranha Piranha Piranha Log Healing chão:29)
+EVENTO andar 10 (4e): comeu mystery meat
+EVENTO andar 10 (4e): trocou de armadura: leather armor -> leather armor of swiftness +1
+EVENTO andar 10 (4e): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 10 (4e): comeu ration of food
+EVENTO andar 10 (4e): trocou de armadura: leather armor of swiftness -> leather armor +1
+JOGADOR andar=10 nome=4e nivel=10 vida=65 turnos=858 mortos=55 dado=1382 tomado=190 mortes=1 itens=6 ouro=323 seg=25
+EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of swiftness +1
+EVENTO andar 11 (4f): trocou de armadura: leather armor of swiftness -> leather armor +1
+EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of swiftness +1
+EVENTO andar 11 (4f): trocou de armadura: leather armor of swiftness -> leather armor +1
+EVENTO andar 11 (4f): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 11 (4f): comeu ration of food
+EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of swiftness +1
+EVENTO andar 11 (4f): trocou de armadura: leather armor of swiftness -> leather armor +1
+EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of swiftness +1
+EVENTO andar 11 (4f): comeu mystery meat
+EVENTO andar 11 (4f): trocou de armadura: leather armor of swiftness -> leather armor +1
+EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of swiftness +1
+EVENTO andar 11 (4f): MORREU (nível 10, perto de wraith, fazendo luta com wraith, Wraith Log chão:2)
+EVENTO andar 11 (4f): MORREU (nível 10, perto de wraith, fazendo luta com wraith, Wraith Wraith Wraith Wraith Log chão:2)
+EVENTO andar 11 (4f): MORREU (nível 10, perto de wraith, fazendo luta com wraith, Wraith Wraith Log chão:2)
+EVENTO andar 11 (4f): trocou de armadura: leather armor of swiftness -> leather armor +1
+EVENTO andar 11 (4f): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 11 (4f): comeu ration of food
+EVENTO andar 11 (4f): MORREU (nível 10, perto de wraith, fazendo luta com wraith, Wraith Wraith Wraith Log chão:2)
+EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of swiftness +1
+EVENTO andar 11 (4f): trocou de armadura: leather armor of swiftness -> leather armor +1
+EVENTO andar 11 (4f): MORREU (nível 10, perto de wraith, fazendo luta com wraith, Wraith Wraith Wraith Log chão:2)
+EVENTO andar 11 (4f): MORREU (nível 10, perto de wraith, fazendo luta com wraith, Wraith Wraith Wraith Log chão:2)
+EVENTO andar 11 (4f): MORREU (nível 10, perto de wraith, fazendo luta com wraith, Wraith Wraith Log chão:2)
+EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of swiftness +1
+EVENTO andar 11 (4f): MORREU (nível 10, perto de Firefly, fazendo luta com Firefly, CustomMob CustomMob CustomMob Log chão:1)
+EVENTO andar 11 (4f): trocou de armadura: leather armor of swiftness -> leather armor +1
+EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of swiftness +1
+EVENTO andar 11 (4f): trocou de armadura: leather armor of swiftness -> leather armor +1
+EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of swiftness +1
+EVENTO andar 11 (4f): trocou de armadura: leather armor of swiftness -> leather armor +1
+EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of swiftness +1
+EVENTO andar 11 (4f): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 11 (4f): comeu ration of food
+EVENTO andar 11 (4f): trocou de armadura: leather armor of swiftness -> leather armor +1
+EVENTO andar 11 (4f): trocou de armadura: leather armor -> leather armor of swiftness +1
+JOGADOR andar=11 nome=4f nivel=10 vida=65 turnos=1073 mortos=52 dado=1089 tomado=244 mortes=8 itens=4 ouro=533 seg=31
+EVENTO andar 12 (4g): trocou de armadura: leather armor of swiftness -> leather armor +1
+EVENTO andar 12 (4g): trocou de armadura: leather armor -> leather armor of swiftness +1
+EVENTO andar 12 (4g): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 12 (4g): comeu ration of food
+EVENTO andar 12 (4g): TRAVOU (não achou a escada para 4h): desce pela escada
+JOGADOR andar=12 nome=4g nivel=11 vida=70 turnos=178 mortos=7 dado=252 tomado=12 mortes=0 itens=0 ouro=533 seg=4
+EVENTO andar 13 (4h): colocou ring of haste
+EVENTO andar 13 (4h): trocou de armadura: leather armor of swiftness -> leather armor +1
+EVENTO andar 13 (4h): trocou de armadura: leather armor -> leather armor of swiftness +1
+EVENTO andar 13 (4h): trocou de armadura: leather armor of swiftness -> leather armor +1
+EVENTO andar 13 (4h): trocou de armadura: leather armor -> leather armor of swiftness +1
+JOGADOR andar=13 nome=4h nivel=11 vida=70 turnos=214 mortos=15 dado=288 tomado=25 mortes=0 itens=4 ouro=668 seg=6
+EVENTO andar 14 (4i): trocou de armadura: leather armor of swiftness -> leather armor +1
+EVENTO andar 14 (4i): trocou de armadura: leather armor -> leather armor of swiftness +1
+EVENTO andar 14 (4i): trocou de armadura: leather armor of swiftness -> leather armor +1
+EVENTO andar 14 (4i): subclasse MARKSMAN
+EVENTO andar 14 (4i): trocou de armadura: leather armor -> leather armor of swiftness +1
+EVENTO andar 14 (4i): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 14 (4i): comeu ration of food
+EVENTO andar 14 (4i): trocou de armadura: leather armor of swiftness -> leather armor +1
+EVENTO andar 14 (4i): trocou de armadura: leather armor -> leather armor of swiftness +1
+EVENTO andar 14 (4i): comeu mystery meat
+JOGADOR andar=14 nome=4i nivel=12 vida=75 turnos=258 mortos=13 dado=278 tomado=33 mortes=0 itens=3 ouro=772 seg=6
+EVENTO andar 15 (4j): comprou elixir of might por 450
+EVENTO andar 15 (4j): comprou Fragmentos por 175
+EVENTO andar 15 (4j): trocou de armadura: leather armor of swiftness -> leather armor +1
+EVENTO andar 15 (4j): trocou de armadura: leather armor -> leather armor of swiftness +1
+EVENTO andar 15 (4j): trocou de armadura: leather armor of swiftness -> leather armor +1
+EVENTO andar 15 (4j): comeu ration of food
+EVENTO andar 15 (4j): trocou de armadura: leather armor -> leather armor of swiftness +1
+EVENTO andar 15 (4j): trocou de armadura: leather armor of swiftness -> leather armor +1
+EVENTO andar 15 (4j): trocou de armadura: leather armor -> leather armor of swiftness +1
+JOGADOR andar=15 nome=4j nivel=12 vida=75 turnos=344 mortos=14 dado=299 tomado=51 mortes=0 itens=8 ouro=272 seg=10
+EVENTO andar 16 (4k): comeu mystery meat
+EVENTO andar 16 (4k): trocou de armadura: leather armor of swiftness -> leather armor +1
+EVENTO andar 16 (4k): comeu ration of food
+EVENTO andar 16 (4k): trocou de armadura: leather armor -> leather armor of swiftness +1
+EVENTO andar 16 (4k): trocou de armadura: leather armor of swiftness -> leather armor +1
+EVENTO andar 16 (4k): trocou de armadura: leather armor -> leather armor of swiftness +1
+EVENTO andar 16 (4k): trocou de armadura: leather armor of swiftness -> leather armor +1
+EVENTO andar 16 (4k): trocou de armadura: leather armor -> leather armor of swiftness +1
+JOGADOR andar=16 nome=4k nivel=12 vida=75 turnos=455 mortos=16 dado=377 tomado=61 mortes=0 itens=3 ouro=482 seg=12
+EVENTO andar 17 (4l): trocou de armadura: leather armor of swiftness -> leather armor +1
+EVENTO andar 17 (4l): trocou de armadura: leather armor -> leather armor of swiftness +1
+EVENTO andar 17 (4l): TRAVOU (não achou a escada para 4m): desce pela escada
+JOGADOR andar=17 nome=4l nivel=12 vida=75 turnos=44 mortos=4 dado=96 tomado=8 mortes=0 itens=0 ouro=482 seg=1
+EVENTO andar 18 (4m): comeu mystery meat
+EVENTO andar 18 (4m): trocou de armadura: leather armor of swiftness -> leather armor +1
+EVENTO andar 18 (4m): trocou de armadura: leather armor -> leather armor of swiftness +1
+EVENTO andar 18 (4m): MORREU (nível 12, perto de ninguém, fazendo pegar item, gás:ToxicGas Log Haste chão:29)
+EVENTO andar 18 (4m): comeu mystery meat
+EVENTO andar 18 (4m): MORREU (nível 12, perto de ninguém, fazendo fugir do gás/fogo, gás:ToxicGas Log Haste chão:6)
+EVENTO andar 18 (4m): trocou de armadura: leather armor of swiftness -> leather armor +1
+EVENTO andar 18 (4m): trocou de armadura: leather armor -> leather armor of swiftness +1
+EVENTO andar 18 (4m): trocou de armadura: leather armor of swiftness -> leather armor +1
+EVENTO andar 18 (4m): trocou de armadura: leather armor -> leather armor of swiftness +1
+EVENTO andar 18 (4m): trocou de armadura: leather armor of swiftness -> leather armor +1
+EVENTO andar 18 (4m): trocou de armadura: leather armor -> leather armor of swiftness +1
+EVENTO andar 18 (4m): trocou de armadura: leather armor of swiftness -> leather armor +1
+EVENTO andar 18 (4m): trocou de armadura: leather armor -> leather armor of swiftness +1
+EVENTO andar 18 (4m): trocou de armadura: leather armor of swiftness -> leather armor +1
+EVENTO andar 18 (4m): trocou de armadura: leather armor -> leather armor of swiftness +1
+EVENTO andar 18 (4m): comeu ration of food
+EVENTO andar 18 (4m): trocou de armadura: leather armor of swiftness -> leather armor +1
+EVENTO andar 18 (4m): trocou de armadura: leather armor -> leather armor of swiftness +1
+EVENTO andar 18 (4m): trocou de armadura: leather armor of swiftness -> leather armor +1
+EVENTO andar 18 (4m): trocou de armadura: leather armor -> leather armor of swiftness +1
+EVENTO andar 18 (4m): trocou de armadura: leather armor of swiftness -> leather armor +1
+EVENTO andar 18 (4m): trocou de armadura: leather armor -> leather armor of swiftness +1
+EVENTO andar 18 (4m): trocou de armadura: leather armor of swiftness -> leather armor +1
+EVENTO andar 18 (4m): trocou de armadura: leather armor -> leather armor of swiftness +1
+EVENTO andar 18 (4m): trocou de armadura: leather armor of swiftness -> leather armor +1
+EVENTO andar 18 (4m): trocou de armadura: leather armor -> leather armor of swiftness +1
+EVENTO andar 18 (4m): trocou de armadura: leather armor of swiftness -> leather armor +1
+EVENTO andar 18 (4m): trocou de arma: Adaga de Caça -> dirk +1
+EVENTO andar 18 (4m): trocou de armadura: leather armor -> leather armor of swiftness +1
+EVENTO andar 18 (4m): trocou de arma: dirk -> Adaga de Caça +2
+EVENTO andar 18 (4m): trocou de armadura: leather armor of swiftness -> leather armor +1
+EVENTO andar 18 (4m): trocou de armadura: leather armor -> leather armor of swiftness +1
+EVENTO andar 18 (4m): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 18 (4m): comeu ration of food
+JOGADOR andar=18 nome=4m nivel=12 vida=75 turnos=787 mortos=22 dado=446 tomado=133 mortes=2 itens=8 ouro=678 seg=21
+EVENTO andar 19 (4n): trocou de armadura: leather armor of swiftness -> leather armor +1
+JOGADOR andar=19 nome=4n nivel=12 vida=75 turnos=133 mortos=10 dado=212 tomado=16 mortes=0 itens=8 ouro=814 seg=3
+EVENTO andar 20 (4o): comeu ration of food
+EVENTO andar 20 (4o): trocou de armadura: leather armor -> leather armor of swiftness +1
+EVENTO andar 20 (4o): trocou de armadura: leather armor of swiftness -> leather armor +1
+EVENTO andar 20 (4o): trocou de armadura: leather armor -> leather armor of swiftness +1
+EVENTO andar 20 (4o): trocou de armadura: leather armor of swiftness -> mail armor +2
+EVENTO andar 20 (4o): trocou de armadura: mail armor -> leather armor of swiftness +1
+EVENTO andar 20 (4o): trocou de armadura: leather armor of swiftness -> leather armor +1
+EVENTO andar 20 (4o): trocou de armadura: leather armor -> leather armor of swiftness +1
+EVENTO andar 20 (4o): trocou de armadura: leather armor of swiftness -> leather armor +1
+EVENTO andar 20 (4o): trocou de armadura: leather armor -> mail armor +2
+EVENTO andar 20 (4o): trocou de armadura: mail armor -> leather armor +1
+EVENTO andar 20 (4o): trocou de armadura: leather armor -> leather armor of swiftness +1
+EVENTO andar 20 (4o): trocou de armadura: leather armor of swiftness -> leather armor +1
+EVENTO andar 20 (4o): comeu candy cane
+EVENTO andar 20 (4o): trocou de armadura: leather armor -> leather armor of swiftness +1
+EVENTO andar 20 (4o): trocou de armadura: leather armor of swiftness -> leather armor +1
+JOGADOR andar=20 nome=4o nivel=13 vida=80 turnos=344 mortos=12 dado=247 tomado=48 mortes=0 itens=6 ouro=907 seg=8
+EVENTO andar 21 (4p): trocou de armadura: leather armor -> leather armor of swiftness +1
+EVENTO andar 21 (4p): trocou de armadura: leather armor of swiftness -> leather armor +1
+JOGADOR andar=21 nome=4p nivel=13 vida=80 turnos=113 mortos=12 dado=245 tomado=4 mortes=0 itens=8 ouro=1121 seg=3
+EVENTO andar 22 (4q): trocou de armadura: leather armor -> mail armor +2
+EVENTO andar 22 (4q): trocou de armadura: mail armor -> leather armor of swiftness +1
+EVENTO andar 22 (4q): trocou de armadura: leather armor of swiftness -> leather armor +1
+EVENTO andar 22 (4q): TRAVOU (não achou a escada para 4r): desce pela escada
+JOGADOR andar=22 nome=4q nivel=13 vida=80 turnos=45 mortos=4 dado=52 tomado=3 mortes=0 itens=0 ouro=1121 seg=1
+EVENTO andar 23 (4r): melhorou leather armor para +2
+JOGADOR andar=23 nome=4r nivel=13 vida=80 turnos=88 mortos=9 dado=260 tomado=21 mortes=0 itens=8 ouro=1209 seg=3
+EVENTO andar 24 (4s): comeu ration of food
+EVENTO andar 24 (4s): comeu mystery meat
+EVENTO andar 24 (4s): comeu mystery meat
+EVENTO andar 24 (4s): comeu mystery meat
+EVENTO andar 24 (4s): comeu mystery meat
+JOGADOR andar=24 nome=4s nivel=13 vida=80 turnos=790 mortos=20 dado=547 tomado=108 mortes=0 itens=13 ouro=1834 seg=21
+EVENTO andar 25 (4t): comprou elixir of might por 450
+EVENTO andar 25 (4t): comprou Fragmentos por 175
+EVENTO andar 25 (4t): comeu candy cane
+EVENTO andar 25 (4t): melhorou Adaga de Caça para +3
+JOGADOR andar=25 nome=4t nivel=13 vida=80 turnos=156 mortos=12 dado=338 tomado=21 mortes=0 itens=7 ouro=1507 seg=4
+JOGADOR andar=26 nome=4z0 nivel=13 vida=80 turnos=187 mortos=19 dado=559 tomado=10 mortes=0 itens=1 ouro=1757 seg=5
+EVENTO andar 27 (5): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 27 (5): comeu ration of food
+EVENTO andar 27 (5): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 27 (5): comeu ration of food
+EVENTO andar 27 (5): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 27 (5): comeu ration of food
+EVENTO andar 27 (5): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 27 (5): comeu ration of food
+EVENTO andar 27 (5): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 27 (5): comeu ration of food
+EVENTO andar 27 (5): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 27 (5): comeu ration of food
+EVENTO andar 27 (5): TRAVOU (andar longo demais): desce pela escada
+JOGADOR andar=27 nome=5 nivel=13 vida=80 turnos=1947 mortos=1 dado=177 tomado=86 mortes=0 itens=0 ouro=1757 seg=137
+EVENTO andar 28 (6): foi ao povoado Carn Dubh
+JOGADOR andar=28 nome=6 nivel=13 vida=80 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1757 seg=0
+EVENTO andar 0 (CarnDubh): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 0 (CarnDubh): comeu ration of food
+EVENTO andar 0 (CarnDubh): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 0 (CarnDubh): comeu ration of food
+EVENTO andar 0 (CarnDubh): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 0 (CarnDubh): comeu ration of food
+EVENTO andar 0 (CarnDubh): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 0 (CarnDubh): comeu ration of food
+EVENTO andar 0 (CarnDubh): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 0 (CarnDubh): comeu ration of food
+EVENTO andar 0 (CarnDubh): TRAVOU (andar longo demais): desce pela escada
+JOGADOR andar=0 nome=CarnDubh nivel=13 vida=80 turnos=1512 mortos=0 dado=0 tomado=5 mortes=0 itens=0 ouro=1757 seg=104
+EVENTO andar 29 (7): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 29 (7): comeu ration of food
+EVENTO andar 29 (7): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 29 (7): comeu ration of food
+EVENTO andar 29 (7): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 29 (7): comeu ration of food
+EVENTO andar 29 (7): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 29 (7): comeu ration of food
+JOGADOR andar=29 nome=7 nivel=13 vida=80 turnos=986 mortos=0 dado=0 tomado=4 mortes=0 itens=0 ouro=1757 seg=94
+JOGADOR fim (tempo acabou) ARCHER andar=29 nivel=13 mortes=24 primeira_morte_andar=2 faltou_comida=25 missoes=0/0 gastou=1700 vendeu=0 runa=0 desmontou=0 forjou=0 minutos=10 build=Adaga de Caça +3 | leather armor +2
+AVISO erros registrados no teste: 0
+FIM
