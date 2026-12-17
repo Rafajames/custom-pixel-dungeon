@@ -169,7 +169,21 @@ public class Explorador {
 		if (Statistics.duration != watchTime) {
 			watchTime = Statistics.duration;
 			watchFrames = 0;
-		} else if (++watchFrames > 1800) {
+		} else if (++watchFrames == 600) {
+			// tentativa de destravar: algum boneco ficou "andando" para sempre e o turno espera por ele
+			int fixed = 0;
+			for (Char ch : Actor.chars()) {
+				if (ch.sprite == null) continue;
+				synchronized (ch.sprite) {
+					if (ch.sprite.isMoving) fixed++;
+					ch.sprite.isMoving = false;
+					ch.sprite.notifyAll();
+				}
+				ch.next();
+			}
+			unstuck++;
+			if (unstuck <= 5 || unstuck % 20 == 0) event("destravou o turno (" + fixed + " bonecos parados, " + unstuck + "ª vez)");
+		} else if (watchFrames > 1800) {
 			watchFrames = 0;
 			StringBuilder b = new StringBuilder();
 			for (Buff x : hero.buffs()) b.append(x.getClass().getSimpleName()).append(' ');
@@ -250,7 +264,7 @@ public class Explorador {
 				travel(back, "voltou do povoado");
 				return;
 			}
-		} else if (shopTarget(hero) != null) {
+		} else if (shopTarget(hero) != null || benchTask(hero)) {
 			return;
 		}
 
@@ -342,7 +356,7 @@ public class Explorador {
 	/** vende o que não usa e compra o que falta, como um jogador */
 	private static void shop(Hero hero, WndShop.Shop shop) {
 		// vender: armas e armaduras que não está usando, anéis sobrando, arremessos fracos
-		if (!(shopMob instanceof Merchant)) {
+		if (!(shopMob instanceof Merchant) && hero.belongings.backpack.items.size() > 15) {
 			for (Item it : new ArrayList<>(hero.belongings.backpack.items)) {
 				boolean junk = (it instanceof MeleeWeapon || it instanceof Armor || (it instanceof Ring && hero.belongings.ring != null && hero.belongings.misc != null))
 						&& !it.isEquipped(hero) && it.value() > 0;
@@ -395,6 +409,57 @@ public class Explorador {
 		if (it instanceof Fragments) return 5;
 		if (it instanceof com.qsr.customspd.items.wands.DamageWand) return countOf(hero, com.qsr.customspd.items.wands.DamageWand.class) < 3 ? 5 : 99;
 		return 99;
+	}
+
+	// ---------- bancada: desmontar e forjar ----------
+
+	private static final HashSet<Integer> benchDone = new HashSet<>();
+	private static int salvaged, forged;
+
+	/** vai à bancada (ao lado do caldeirão), desmonta o que não usa e forja a arma e a armadura */
+	private static boolean benchTask(Hero hero) {
+		Mob bench = null;
+		for (Mob m : Dungeon.level.mobs) {
+			if (m instanceof SalvageBench && !benchDone.contains(m.id()) && (Dungeon.level.visited[m.pos] || Dungeon.level.mapped[m.pos])) bench = m;
+		}
+		if (bench == null) return false;
+		if (!Dungeon.level.adjacent(hero.pos, bench.pos)) {
+			Integer n = tried.get(-bench.id());
+			tried.put(-bench.id(), n == null ? 1 : n + 1);
+			if (n != null && n > 80) {
+				benchDone.add(bench.id());
+				return false;
+			}
+			lastDoing = "ir à bancada";
+			if (!rune(hero, bench.pos)) go(hero, bench.pos);
+			return true;
+		}
+		benchDone.add(bench.id());
+		int got = 0;
+		for (Item it : new ArrayList<>(hero.belongings.backpack.items)) {
+			if (it instanceof Ring && (hero.belongings.ring == null || hero.belongings.misc == null)) continue;
+			if (it instanceof com.qsr.customspd.items.wands.DamageWand) continue;
+			if (!SalvageBench.canSalvage(it) || it instanceof MissileWeapon) continue;
+			int v = SalvageBench.value(it);
+			it.detachAll(hero.belongings.backpack);
+			Fragments.give(hero, v);
+			got += v;
+			salvaged++;
+		}
+		if (got > 0) event("desmontou itens: +" + got + " fragmentos (tem " + Forja.fragments(hero) + ")");
+		for (int i = 0; i < 6; i++) {
+			Item best = null;
+			for (Item c : Forja.candidates(hero)) {
+				if (!c.isEquipped(hero) || Forja.blocked(hero, c) != null) continue;
+				if (best == null || Forja.cost(c) < Forja.cost(best)) best = c;
+			}
+			if (best == null || !Forja.forge(hero, best)) break;
+			forged++;
+			event("FORJOU " + best.name() + " para " + Rarity.nameOf(best.rarity));
+		}
+		bagCount = bagSize(hero);
+		hero.spendAndNext(1f);
+		return true;
 	}
 
 	// ---------- povoados e missões ----------
@@ -496,6 +561,7 @@ public class Explorador {
 		ignore.clear();
 		refused.clear();
 		shopsDone.clear();
+		benchDone.clear();
 		talked.clear();
 		shopMob = null;
 		checkTowns();
@@ -531,7 +597,7 @@ public class Explorador {
 		if (floor != null) writeFloor();
 		Hero h = Dungeon.hero;
 		AutoTest.log("JOGADOR fim (" + why + ") " + h.heroClass + " andar=" + floorNumber + " nivel=" + h.lvl + " mortes=" + deaths
-				+ " primeira_morte_andar=" + firstDeath + " faltou_comida=" + noFood + " missoes=" + questsDone + "/" + questsTaken + " gastou=" + spent + " vendeu=" + earned + " runa=" + runeUses + " minutos=" + (System.currentTimeMillis() - startMs) / 60000
+				+ " primeira_morte_andar=" + firstDeath + " faltou_comida=" + noFood + " missoes=" + questsDone + "/" + questsTaken + " gastou=" + spent + " vendeu=" + earned + " runa=" + runeUses + " desmontou=" + salvaged + " forjou=" + forged + " minutos=" + (System.currentTimeMillis() - startMs) / 60000
 				+ " build=" + (judge == null ? "" : judge.build()));
 		AutoTest.finish();
 	}
@@ -840,7 +906,7 @@ public class Explorador {
 		}
 	}
 
-	private static int lastLvl, noTime, watchFrames;
+	private static int lastLvl, noTime, watchFrames, unstuck;
 	private static float watchTime = -1;
 	private static float lastDuration = -1;
 

@@ -76,7 +76,7 @@ public class SalvageBench extends NPC {
 		return true;
 	}
 
-	private static boolean canSalvage( Item item ) {
+	static boolean canSalvage( Item item ) {
 		//qualquer armadura, até as especiais, menos a vestida e a lendária
 		if (item instanceof Armor) return !item.isEquipped(Dungeon.hero) && item.rarity < Rarity.MAX;
 		return (item instanceof Weapon || item instanceof Armor || item instanceof Wand || item instanceof Ring)
@@ -84,7 +84,7 @@ public class SalvageBench extends NPC {
 	}
 
 	/** quantos fragmentos o item rende; cada nível de melhoria devolve metade de um pergaminho */
-	private static int value( Item item ) {
+	static int value( Item item ) {
 		int base = 1;
 		if (item instanceof MissileWeapon) base = 1;
 		else if (item instanceof MeleeWeapon) base = 1 + ((MeleeWeapon) item).tier / 2;
