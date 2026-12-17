@@ -154,12 +154,27 @@ public class Explorador {
 		}
 		decisions++;
 		Mob enemy = nearestEnemy(hero);
-		if (hero.pos == lastPos && enemy == null) samePos++; else samePos = 0;
+		if (hero.pos == lastPos && enemy == null && !"descanso".equals(lastDoing) && !"esperar".equals(lastDoing)) samePos++; else samePos = 0;
 		lastPos = hero.pos;
 		if (samePos > 60) {
 			stuck("parado no mesmo lugar, alvo " + lastTarget);
 			return;
 		}
+
+		if (hero.lvl != lastLvl) {
+			lastLvl = hero.lvl;
+			growUp(hero);
+		}
+
+		// preso (raízes, teia) ou o último passo não gastou tempo: espera um turno
+		if (hero.rooted || hero.paralysed > 0 || (Statistics.duration == lastDuration && ++noTime >= 3)) {
+			noTime = 0;
+			lastDoing = "esperar";
+			hero.rest(false);
+			return;
+		}
+		if (Statistics.duration != lastDuration) noTime = 0;
+		lastDuration = Statistics.duration;
 
 		if (maintenance(hero)) return;
 
@@ -485,6 +500,39 @@ public class Explorador {
 			ignore.add(cell);
 			hero.rest(false);
 		}
+	}
+
+	private static int lastLvl, noTime;
+	private static float lastDuration = -1;
+
+	/** pontos de talento gastos na ordem (como um jogador apressado); subclasse no 12 e habilidade da armadura no 18 */
+	private static void growUp(Hero hero) {
+		try {
+			if (hero.lvl >= 12 && hero.subClass == com.qsr.customspd.actors.hero.HeroSubClass.NONE && hero.heroClass.subClasses().length > 0) {
+				hero.subClass = hero.heroClass.subClasses()[0];
+				com.qsr.customspd.actors.hero.Talent.initSubclassTalents(hero);
+				event("subclasse " + hero.subClass);
+			}
+			if (hero.lvl >= 18 && hero.armorAbility == null && hero.heroClass.armorAbilities().length > 0) {
+				hero.armorAbility = hero.heroClass.armorAbilities()[0];
+				com.qsr.customspd.actors.hero.Talent.initArmorTalents(hero);
+			}
+		} catch (Throwable e) {
+			event("subclasse falhou: " + e);
+		}
+		for (int tier = 1; tier <= hero.talents.size(); tier++) {
+			for (com.qsr.customspd.actors.hero.Talent t : new java.util.LinkedHashMap<>(hero.talents.get(tier - 1)).keySet()) {
+				while (hero.talentPointsAvailable(tier) > 0 && hero.pointsInTalent(t) < t.maxPoints) {
+					try {
+						hero.upgradeTalent(t);
+					} catch (Throwable e) {
+						event("talento " + t + " falhou: " + e);
+						break;
+					}
+				}
+			}
+		}
+		hero.updateHT(false);
 	}
 
 	private static int lastTarget = -1, lastGoPos = -1, noMove;
