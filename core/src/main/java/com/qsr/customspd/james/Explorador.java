@@ -84,6 +84,8 @@ public class Explorador {
 	private static final HashSet<Integer> ignore = new HashSet<>();
 
 	private static Jogador judge;
+	private static long pulseMs;
+	private static int pulseFrames, pulseDecisions;
 
 	public static boolean started() {
 		return started;
@@ -170,6 +172,18 @@ public class Explorador {
 		}
 		ankhsBefore = hero.belongings.getAllItems(Ankh.class).size();
 		track();
+
+		// a cada minuto de relógio real: quantos quadros e decisões passaram (acha andar lento sem turno)
+		pulseFrames++;
+		if (System.currentTimeMillis() - pulseMs > 60_000) {
+			if (System.currentTimeMillis() - floorStartMs > 60_000) {
+				event("lento: " + pulseFrames + " quadros, " + (decisions - pulseDecisions) + " decisões, relógio " + (int) clock() + ", pronto=" + hero.ready
+						+ " ação=" + (hero.curAction == null ? "-" : hero.curAction.getClass().getSimpleName()) + " fazendo " + lastDoing + " alvo " + lastTarget + " herói em " + hero.pos);
+			}
+			pulseMs = System.currentTimeMillis();
+			pulseFrames = 0;
+			pulseDecisions = decisions;
+		}
 
 		// o jogo parou de andar (herói sem vez por muito tempo e o relógio parado): registra e segue
 		if (clock() != watchTime) {
@@ -581,7 +595,7 @@ public class Explorador {
 			doorsOpened++;
 			event("ABRIU porta trancada");
 			lastDoor = -1;
-		grassWalked = 0;
+		grassDone.clear();
 		lastGrass = -1;
 		}
 		boolean master = com.qsr.customspd.james.MasterKey.ready(hero) != null;
@@ -1258,18 +1272,25 @@ public class Explorador {
 	}
 
 	/** a casa conhecida mais perto que encosta em algo ainda não visto */
-	private static int grassWalked;
-
-	/** como um jogador: pisa no capim alto perto dele para achar sementes (até 12 por andar) */
+	/** como um jogador: pisa no capim alto perto dele para achar sementes (no máximo 12 moitas por andar, cada uma tentada uma vez) */
 	private static Integer grass(Hero hero) {
-		if (grassWalked >= 12) return null;
-		if (lastGrass >= 0 && lastGrass < Dungeon.level.length() && Dungeon.level.map[lastGrass] != com.qsr.customspd.levels.Terrain.HIGH_GRASS) { grassWalked++; lastGrass = -1; }
+		if (lastGrass >= 0) {
+			Integer n = tried.get(lastGrass);
+			// chegou, o capim baixou, ou já tentou demais: essa moita acabou
+			if (hero.pos == lastGrass || Dungeon.level.map[lastGrass] != com.qsr.customspd.levels.Terrain.HIGH_GRASS || (n != null && n > 8)) {
+				grassDone.add(lastGrass);
+				lastGrass = -1;
+			} else {
+				return lastGrass;
+			}
+		}
+		if (grassDone.size() >= 12) return null;
 		boolean[] pass = known();
 		PathFinder.buildDistanceMap(hero.pos, pass);
 		Integer best = null;
 		int bestD = 7;
 		for (int i = 0; i < Dungeon.level.length(); i++) {
-			if (Dungeon.level.map[i] != com.qsr.customspd.levels.Terrain.HIGH_GRASS || ignore.contains(i)) continue;
+			if (i == hero.pos || Dungeon.level.map[i] != com.qsr.customspd.levels.Terrain.HIGH_GRASS || ignore.contains(i) || grassDone.contains(i)) continue;
 			int d = PathFinder.distance[i];
 			if (d < bestD) { bestD = d; best = i; }
 		}
@@ -1277,6 +1298,7 @@ public class Explorador {
 		return best;
 	}
 
+	private static final HashSet<Integer> grassDone = new HashSet<>();
 	private static int lastGrass = -1;
 
 	private static Integer frontier(Hero hero) {
