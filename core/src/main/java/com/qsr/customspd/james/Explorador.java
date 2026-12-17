@@ -166,8 +166,8 @@ public class Explorador {
 		track();
 
 		// o jogo parou de andar (herói sem vez por muito tempo e o relógio parado): registra e segue
-		if (Statistics.duration != watchTime) {
-			watchTime = Statistics.duration;
+		if (clock() != watchTime) {
+			watchTime = clock();
 			watchFrames = 0;
 		} else if (++watchFrames == 600) {
 			// tentativa de destravar: algum boneco ficou "andando" para sempre e o turno espera por ele
@@ -215,14 +215,14 @@ public class Explorador {
 
 		// preso (raízes, teia) ou o último passo não gastou tempo: espera um turno
 		boolean adjacent = enemy != null && Dungeon.level.adjacent(hero.pos, enemy.pos);
-		if (!adjacent && (hero.rooted || hero.paralysed > 0) || (Statistics.duration == lastDuration && ++noTime >= 3)) {
+		if (!adjacent && (hero.rooted || hero.paralysed > 0) || (clock() == lastDuration && ++noTime >= 3)) {
 			noTime = 0;
 			lastDoing = "esperar";
 			hero.rest(false);
 			return;
 		}
-		if (Statistics.duration != lastDuration) noTime = 0;
-		lastDuration = Statistics.duration;
+		if (clock() != lastDuration) noTime = 0;
+		lastDuration = clock();
 
 		if (harmful(hero.pos)) {
 			Integer safe = safeCell(hero);
@@ -551,7 +551,7 @@ public class Explorador {
 		deepest = Math.max(deepest, floorNumber);
 		kills0 = Statistics.enemiesSlain;
 		xp0 = totalXp(Dungeon.hero);
-		turns0 = Statistics.duration;
+		turns0 = clock();
 		dealt = taken = 0;
 		deathsFloor = items = noFoodFloor = 0;
 		floorStartMs = System.currentTimeMillis();
@@ -580,7 +580,7 @@ public class Explorador {
 		Hero h = Dungeon.hero;
 		int kills = Statistics.enemiesSlain - kills0;
 		int xp = totalXp(h) - xp0;
-		int turns = Math.round(Statistics.duration - turns0);
+		int turns = Math.round(clock() - turns0);
 		long secs = (System.currentTimeMillis() - floorStartMs) / 1000;
 		String build = judge == null ? "" : judge.build();
 		csv.append(h.heroClass).append(',').append(floorNumber).append(',').append(floor).append(',').append(Dungeon.depth).append(',')
@@ -907,6 +907,11 @@ public class Explorador {
 	}
 
 	private static int lastLvl, noTime, watchFrames, unstuck;
+
+	/** relógio do jogo ao vivo (Statistics.duration só anda quando o jogo acerta o tempo, nas trocas de andar) */
+	private static float clock() {
+		return Statistics.duration + Actor.now();
+	}
 	private static float watchTime = -1;
 	private static float lastDuration = -1;
 
