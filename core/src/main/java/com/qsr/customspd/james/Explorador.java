@@ -215,6 +215,11 @@ public class Explorador {
 
 		// preso (raízes, teia) ou o último passo não gastou tempo: espera um turno
 		boolean adjacent = enemy != null && Dungeon.level.adjacent(hero.pos, enemy.pos);
+		if (adjacent && clock() == lastDuration && noTime >= 2 && waitLogs < 3) {
+			waitLogs++;
+			event("ATAQUE SEM EFEITO contra " + enemy.name() + " (herói " + hero.pos + ", inimigo " + enemy.pos + ", ação " + hero.curAction
+					+ ", arma " + (hero.belongings.weapon == null ? "nenhuma" : ((Item) hero.belongings.weapon).name()) + ", fazendo " + lastDoing + ")");
+		}
 		if (!adjacent && (hero.rooted || hero.paralysed > 0) || (clock() == lastDuration && ++noTime >= 3)) {
 			noTime = 0;
 			lastDoing = "esperar";
@@ -562,6 +567,7 @@ public class Explorador {
 		refused.clear();
 		shopsDone.clear();
 		benchDone.clear();
+		waitLogs = 0;
 		talked.clear();
 		shopMob = null;
 		checkTowns();
@@ -772,6 +778,23 @@ public class Explorador {
 				try { it.identify(); } catch (Throwable ignored) {}
 			}
 		}
+		// mochila quase cheia: larga o que não usa (armas, armaduras e arremessos sobrando)
+		if (hero.belongings.backpack.items.size() >= hero.belongings.backpack.capacity() - 1) {
+			Item worst = null;
+			for (Item it : bag) {
+				if (it.isEquipped(hero) || it.unique) continue;
+				if (it instanceof MeleeWeapon || it instanceof Armor || (it instanceof MissileWeapon && it != judge.missile)) {
+					if (worst == null || it.value() < worst.value()) worst = it;
+				}
+			}
+			if (worst != null) {
+				worst.detachAll(hero.belongings.backpack);
+				Dungeon.level.drop(worst, hero.pos);
+				ignore.add(hero.pos);
+				event("mochila cheia: largou " + worst.name());
+				return false;
+			}
+		}
 		// comer
 		Hunger hunger = hero.buff(Hunger.class);
 		if (hunger != null && hunger.hunger() >= Hunger.HUNGRY) {
@@ -783,7 +806,10 @@ public class Explorador {
 				noFood++;
 				noFoodFloor++;
 				event("FALTOU COMIDA (ganhou uma ração)");
-				new com.qsr.customspd.items.food.Food().collect(hero.belongings.backpack);
+				if (!new com.qsr.customspd.items.food.Food().collect(hero.belongings.backpack)) {
+					hunger.satisfy(new com.qsr.customspd.items.food.Food().energy);
+					event("mochila cheia: comeu a ração na hora");
+				}
 				bagCount = bagSize(hero);
 				return false;
 			}
@@ -906,7 +932,7 @@ public class Explorador {
 		}
 	}
 
-	private static int lastLvl, noTime, watchFrames, unstuck;
+	private static int lastLvl, noTime, watchFrames, unstuck, waitLogs;
 
 	/** relógio do jogo ao vivo (Statistics.duration só anda quando o jogo acerta o tempo, nas trocas de andar) */
 	private static float clock() {
