@@ -200,6 +200,10 @@ public class Explorador {
 			return;
 		}
 		if (!hero.ready || hero.curAction != null) return;
+		if (floorDecisions > 0 && floorDecisions % 700 == 0) {
+			event("situação: " + lastDoing + ", alvo " + lastTarget + ", herói em " + hero.pos + ", vida " + hero.HP + "/" + hero.HT
+					+ (Towns.isTown(floor) ? ", povoado: volta para " + returnTo : ""));
+		}
 		if (++floorDecisions > 6000) {
 			stuck("andar longo demais");
 			return;
