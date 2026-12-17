@@ -229,7 +229,7 @@ public class Explorador {
 		if (clock() != lastDuration) noTime = 0;
 		lastDuration = clock();
 
-		if (harmful(hero.pos)) {
+		if (harmful(hero.pos) && !adjacent) {
 			Integer safe = safeCell(hero);
 			if (safe != null) {
 				lastDoing = "fugir do gás/fogo";
@@ -861,7 +861,8 @@ public class Explorador {
 		Mob best = null;
 		int bestD = Integer.MAX_VALUE;
 		for (Mob m : Dungeon.level.mobs) {
-			if (m.alignment != Char.Alignment.ENEMY || !m.isAlive() || m.invisible > 0 || badMobs.contains(m.id())) continue;
+			if (m.alignment != Char.Alignment.ENEMY || !m.isAlive() || m.invisible > 0) continue;
+			if (badMobs.contains(m.id()) && Dungeon.level.distance(hero.pos, m.pos) > 1) continue;
 			if (hero.fieldOfView == null || m.pos < 0 || m.pos >= hero.fieldOfView.length || !hero.fieldOfView[m.pos]) continue;
 			int d = Dungeon.level.distance(hero.pos, m.pos);
 			if (d < bestD) { bestD = d; best = m; }
