@@ -141,7 +141,8 @@ public class Explorador {
 			deaths++;
 			deathsFloor++;
 			if (firstDeath == 0) firstDeath = floorNumber;
-			event("MORREU (vida " + hero.HP + "/" + hero.HT + ", nível " + hero.lvl + ")");
+			Mob e = nearestEnemy(hero);
+			event("MORREU (nível " + hero.lvl + ", perto de " + (e == null ? "ninguém" : e.name()) + ", fazendo " + lastDoing + ")");
 			giveAnkh();
 		}
 
@@ -151,17 +152,18 @@ public class Explorador {
 			return;
 		}
 		decisions++;
-		if (hero.pos == lastPos) samePos++; else samePos = 0;
+		Mob enemy = nearestEnemy(hero);
+		if (hero.pos == lastPos && enemy == null) samePos++; else samePos = 0;
 		lastPos = hero.pos;
-		if (samePos > 40) {
-			stuck("parado no mesmo lugar");
+		if (samePos > 60) {
+			stuck("parado no mesmo lugar, alvo " + lastTarget);
 			return;
 		}
 
 		if (maintenance(hero)) return;
 
-		Mob enemy = nearestEnemy(hero);
 		if (enemy != null) {
+			lastDoing = "luta com " + enemy.name();
 			fight(hero, enemy);
 			return;
 		}
@@ -169,13 +171,15 @@ public class Explorador {
 		// sem inimigos à vista: descansa se estiver machucado
 		Hunger hunger = hero.buff(Hunger.class);
 		if (hero.HP < hero.HT * 0.6f && (hunger == null || !hunger.isStarving())) {
+			lastDoing = "descanso";
 			hero.rest(false);
 			return;
 		}
 
 		Integer target = heapTarget(hero);
-		if (target == null) target = frontier(hero);
-		if (target == null) target = Dungeon.level.exit();
+		lastDoing = "pegar item";
+		if (target == null) { target = frontier(hero); lastDoing = "explorar"; }
+		if (target == null) { target = Dungeon.level.exit(); lastDoing = "descer"; }
 		go(hero, target);
 	}
 
@@ -195,6 +199,7 @@ public class Explorador {
 		samePos = 0;
 		tried.clear();
 		ignore.clear();
+		refused.clear();
 		mobHP.clear();
 		floorEvents.setLength(0);
 		lastHeroHP = Dungeon.hero.HP;
@@ -283,6 +288,14 @@ public class Explorador {
 		floorDecisions = 0;
 		samePos = 0;
 		try {
+			com.qsr.customspd.levels.features.LevelTransition t = Dungeon.level.getTransition(com.qsr.customspd.levels.features.LevelTransition.Type.REGULAR_EXIT);
+			if (t == null) {
+				event("andar sem escada de descida: fim");
+				finish("sem saída");
+				return;
+			}
+			com.qsr.customspd.levels.Level.beforeTransition();
+			InterlevelScene.curTransition = t;
 			InterlevelScene.mode = InterlevelScene.Mode.DESCEND;
 			Game.switchScene(InterlevelScene.class);
 		} catch (Throwable e) {
@@ -292,7 +305,28 @@ public class Explorador {
 
 	// ---------- itens (não gasta turno, exceto comer e beber) ----------
 
+	private static final java.util.Set<Item> refused = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<Item, Boolean>());
+	private static Item pending;
+	private static int pendingQty;
+
+	/** usa um item; se no quadro seguinte ele continuar igual na mochila, o jogo recusou: não tenta mais */
+	private static boolean use(Hero hero, Item it, String action, String what) {
+		if (refused.contains(it)) return false;
+		event(what);
+		pending = it;
+		pendingQty = it.quantity();
+		it.execute(hero, action);
+		return true;
+	}
+
 	private static boolean maintenance(Hero hero) {
+		if (pending != null) {
+			if (hero.belongings.backpack.items.contains(pending) && pending.quantity() == pendingQty) {
+				refused.add(pending);
+				event("o jogo não deixou usar " + pending.name());
+			}
+			pending = null;
+		}
 		ArrayList<Item> bag = new ArrayList<>(hero.belongings.backpack.items);
 		for (Item it : bag) {
 			if (!it.isIdentified()) {
@@ -303,20 +337,12 @@ public class Explorador {
 		Hunger hunger = hero.buff(Hunger.class);
 		if (hunger != null && hunger.hunger() >= Hunger.HUNGRY) {
 			for (Item it : bag) {
-				if (it instanceof Food) {
-					event("comeu " + it.name());
-					it.execute(hero, Food.AC_EAT);
-					return true;
-				}
+				if (it instanceof Food && use(hero, it, Food.AC_EAT, "comeu " + it.name())) return true;
 			}
 		}
 		// beber força e experiência na hora
 		for (Item it : bag) {
-			if (it instanceof PotionOfStrength || it instanceof PotionOfExperience) {
-				event("bebeu " + it.name());
-				it.execute(hero, Potion.AC_DRINK);
-				return true;
-			}
+			if ((it instanceof PotionOfStrength || it instanceof PotionOfExperience) && use(hero, it, Potion.AC_DRINK, "bebeu " + it.name())) return true;
 		}
 		// melhorias: arma ou armadura, a que estiver mais atrás
 		for (Item it : bag) {
@@ -335,26 +361,20 @@ public class Explorador {
 		}
 		// equipamento melhor
 		for (Item it : bag) {
-			if (it.cursed) continue;
+			if (it.cursed || refused.contains(it)) continue;
 			if (it instanceof MeleeWeapon || it instanceof SpiritBow) {
 				KindOfWeapon now = hero.belongings.weapon;
 				if (now == null || judge.weaponScore((KindOfWeapon) it) > judge.weaponScore(now) * 1.1f) {
-					event("trocou de arma: " + (now == null ? "nada" : ((Item) now).name()) + " -> " + it.name() + " +" + it.level());
-					it.execute(hero, EquipableItem.AC_EQUIP);
-					return true;
+					if (use(hero, it, EquipableItem.AC_EQUIP, "trocou de arma: " + (now == null ? "nada" : ((Item) now).name()) + " -> " + it.name() + " +" + it.level())) return true;
 				}
 			} else if (it instanceof Armor) {
 				Armor now = hero.belongings.armor;
 				if (now == null || judge.armorScore((Armor) it) > judge.armorScore(now) + 0.5f) {
-					event("trocou de armadura: " + (now == null ? "nada" : now.name()) + " -> " + it.name() + " +" + it.level());
-					it.execute(hero, EquipableItem.AC_EQUIP);
-					return true;
+					if (use(hero, it, EquipableItem.AC_EQUIP, "trocou de armadura: " + (now == null ? "nada" : now.name()) + " -> " + it.name() + " +" + it.level())) return true;
 				}
 			} else if (it instanceof Ring) {
 				if (hero.belongings.ring == null || hero.belongings.misc == null) {
-					event("colocou " + it.name());
-					it.execute(hero, EquipableItem.AC_EQUIP);
-					return true;
+					if (use(hero, it, EquipableItem.AC_EQUIP, "colocou " + it.name())) return true;
 				}
 			}
 		}
@@ -367,7 +387,7 @@ public class Explorador {
 		Mob best = null;
 		int bestD = Integer.MAX_VALUE;
 		for (Mob m : Dungeon.level.mobs) {
-			if (m.alignment != Char.Alignment.ENEMY || !m.isAlive() || m.invisible > 0) continue;
+			if (m.alignment != Char.Alignment.ENEMY || !m.isAlive() || m.invisible > 0 || ignore.contains(m.pos)) continue;
 			if (hero.fieldOfView == null || m.pos < 0 || m.pos >= hero.fieldOfView.length || !hero.fieldOfView[m.pos]) continue;
 			int d = Dungeon.level.distance(hero.pos, m.pos);
 			if (d < bestD) { bestD = d; best = m; }
@@ -379,11 +399,7 @@ public class Explorador {
 		// cura quando a vida está baixa
 		if (hero.HP < hero.HT * 0.35f) {
 			for (Item it : new ArrayList<>(hero.belongings.backpack.items)) {
-				if (it instanceof PotionOfHealing) {
-					event("bebeu Poção de Cura com " + hero.HP + "/" + hero.HT + " contra " + enemy.name());
-					it.execute(hero, Potion.AC_DRINK);
-					return;
-				}
+				if (it instanceof PotionOfHealing && use(hero, it, Potion.AC_DRINK, "bebeu Poção de Cura com " + hero.HP + "/" + hero.HT + " contra " + enemy.name())) return;
 			}
 		}
 		int d = Dungeon.level.distance(hero.pos, enemy.pos);
@@ -427,9 +443,16 @@ public class Explorador {
 		Integer n = tried.get(cell);
 		tried.put(cell, n == null ? 1 : n + 1);
 		if (n != null && n > 30) ignore.add(cell);
+		lastTarget = cell;
 		if (hero.handle(cell)) hero.next();
-		else hero.rest(false);
+		else {
+			ignore.add(cell);
+			hero.rest(false);
+		}
 	}
+
+	private static int lastTarget = -1;
+	private static String lastDoing = "";
 
 	private static boolean[] known() {
 		int len = Dungeon.level.length();
