@@ -103,7 +103,8 @@ public class Explorador {
 		judge = new Jogador(Dungeon.hero, Dungeon.hero.heroClass);
 		bagCount = bagSize(Dungeon.hero);
 		lastHeroHP = Dungeon.hero.HP;
-		AutoTest.log("JOGADOR inicio " + Dungeon.hero.heroClass + " limite " + minutes + " min");
+		TeleportRune r = Dungeon.hero.belongings.getItem(TeleportRune.class);
+		AutoTest.log("JOGADOR inicio " + Dungeon.hero.heroClass + " limite " + minutes + " min, runa: " + (r == null ? "não tem" : r.charges() + " cargas"));
 	}
 
 	public static void frame(String d) {
@@ -324,7 +325,7 @@ public class Explorador {
 		TeleportRune r = hero.belongings.getItem(TeleportRune.class);
 		if (r == null || r.charges() <= 0) return false;
 		PathFinder.buildDistanceMap(target, known());
-		if (PathFinder.distance[hero.pos] < 25 || PathFinder.distance[hero.pos] == Integer.MAX_VALUE) return false;
+		if (PathFinder.distance[hero.pos] < 20 || PathFinder.distance[hero.pos] == Integer.MAX_VALUE) return false;
 		// a casa livre e conhecida mais perto do alvo
 		int best = -1;
 		for (int i = 0; i < Dungeon.level.length(); i++) {
