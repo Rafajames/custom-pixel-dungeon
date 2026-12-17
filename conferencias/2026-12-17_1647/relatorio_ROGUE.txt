@@ -1,0 +1,561 @@
+JOGADOR inicio ROGUE limite 10 min
+JOGADOR andar=1 nome=Town nivel=1 vida=20 turnos=113 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=2
+EVENTO andar 2 (1): bebeu potion of strength
+EVENTO andar 2 (1): comeu ration of food
+JOGADOR andar=2 nome=1 nivel=2 vida=25 turnos=370 mortos=11 dado=104 tomado=31 mortes=0 itens=15 ouro=79 seg=8
+EVENTO andar 3 (2): melhorou dagger para +1
+EVENTO andar 3 (2): trocou de arma: dagger -> dirk +1
+EVENTO andar 3 (2): comeu candy cane
+JOGADOR andar=3 nome=2 nivel=4 vida=35 turnos=373 mortos=15 dado=200 tomado=34 mortes=0 itens=7 ouro=79 seg=9
+EVENTO andar 4 (3): bebeu Poção de Cura com 9/35 contra tormented spirit
+EVENTO andar 4 (3): MORREU (nível 4, perto de wraith, fazendo luta com wraith, Wraith Wraith Wraith cloakRecharge Log CachedRationsDropped chão:2)
+EVENTO andar 4 (3): MORREU (nível 4, perto de wraith, fazendo luta com wraith, Wraith Wraith cloakRecharge Log CachedRationsDropped chão:2)
+EVENTO andar 4 (3): MORREU (nível 4, perto de wraith, fazendo luta com wraith, Wraith Wraith cloakRecharge Log CachedRationsDropped chão:2)
+EVENTO andar 4 (3): MORREU (nível 4, perto de wraith, fazendo luta com wraith, Wraith Wraith cloakRecharge Log CachedRationsDropped chão:2)
+EVENTO andar 4 (3): MORREU (nível 4, perto de wraith, fazendo luta com Cockroach, Wraith Wraith cloakRecharge Log CachedRationsDropped chão:2)
+EVENTO andar 4 (3): comeu mystery meat
+EVENTO andar 4 (3): MORREU (nível 4, perto de ninguém, fazendo fugir do gás/fogo, gás:Fire cloakRecharge Log CachedRationsDropped Burning chão:2)
+EVENTO andar 4 (3): MORREU (nível 4, perto de ninguém, fazendo pegar item, cloakRecharge Log CachedRationsDropped Burning chão:9)
+EVENTO andar 4 (3): MORREU (nível 4, perto de wraith, fazendo luta com wraith, Wraith Wraith Wraith Wraith cloakRecharge Log CachedRationsDropped chão:9)
+EVENTO andar 4 (3): MORREU (nível 4, perto de wraith, fazendo luta com wraith, Wraith Wraith Wraith Wraith cloakRecharge Log CachedRationsDropped chão:9)
+EVENTO andar 4 (3): MORREU (nível 4, perto de wraith, fazendo luta com wraith, Wraith Wraith Wraith Wraith cloakRecharge Log CachedRationsDropped chão:9)
+EVENTO andar 4 (3): MORREU (nível 4, perto de wraith, fazendo luta com wraith, Wraith Wraith Wraith Wraith cloakRecharge Log CachedRationsDropped chão:9)
+EVENTO andar 4 (3): MORREU (nível 4, perto de wraith, fazendo luta com wraith, Wraith ToxicFrog Wraith Wraith Wraith cloakRecharge Log CachedRationsDropped chão:9)
+EVENTO andar 4 (3): MORREU (nível 4, perto de Besta Tóxica, fazendo luta com Besta Tóxica, ToxicFrog Wraith Wraith Wraith cloakRecharge Log CachedRationsDropped chão:9)
+EVENTO andar 4 (3): MORREU (nível 4, perto de swarm of flies, fazendo luta com swarm of flies, Swarm cloakRecharge Log CachedRationsDropped chão:9)
+EVENTO andar 4 (3): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 4 (3): comeu ration of food
+EVENTO andar 4 (3): MORREU (nível 5, perto de sewer crab, fazendo luta com sewer crab, Crab cloakRecharge Log CachedRationsDropped chão:2)
+EVENTO andar 4 (3): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 4 (3): comeu ration of food
+EVENTO andar 4 (3): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 4 (3): comeu ration of food
+EVENTO andar 4 (3): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 4 (3): comeu ration of food
+EVENTO andar 4 (3): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 4 (3): comeu ration of food
+JOGADOR andar=4 nome=3 nivel=7 vida=50 turnos=1685 mortos=56 dado=688 tomado=309 mortes=15 itens=5 ouro=542 seg=41
+EVENTO andar 5 (4): comprou elixir of might por 450
+EVENTO andar 5 (4): trocou de armadura: cloth armor -> leather armor +1
+EVENTO andar 5 (4): colocou ring of luck
+EVENTO andar 5 (4): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 5 (4): comeu ration of food
+EVENTO andar 5 (4): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 5 (4): comeu ration of food
+EVENTO andar 5 (4): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 5 (4): comeu ration of food
+EVENTO andar 5 (4): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 5 (4): comeu ration of food
+EVENTO andar 5 (4): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 5 (4): comeu ration of food
+EVENTO andar 5 (4): TRAVOU (andar longo demais): desce pela escada
+JOGADOR andar=5 nome=4 nivel=7 vida=50 turnos=1754 mortos=22 dado=278 tomado=31 mortes=0 itens=24 ouro=92 seg=153
+EVENTO andar 6 (4a): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 6 (4a): comeu ration of food
+EVENTO andar 6 (4a): comeu small food ration
+EVENTO andar 6 (4a): MORREU (nível 8, perto de ninguém, fazendo descanso, Sentry cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 8, perto de ninguém, fazendo descanso, Sentry cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 8, perto de ninguém, fazendo descanso, Sentry cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 8, perto de ninguém, fazendo descanso, Sentry cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 8, perto de ninguém, fazendo descanso, Sentry cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 8, perto de ninguém, fazendo descanso, Sentry cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 8, perto de ninguém, fazendo descanso, Sentry cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 8, perto de ninguém, fazendo descanso, Sentry cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 8, perto de ninguém, fazendo descanso, Sentry cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 8, perto de ninguém, fazendo descanso, Sentry cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 8, perto de ninguém, fazendo descanso, Sentry cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 8, perto de ninguém, fazendo descanso, Sentry cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 8, perto de ninguém, fazendo descanso, Sentry cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 8, perto de ninguém, fazendo descanso, Sentry cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 8, perto de ninguém, fazendo descanso, Sentry cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 8, perto de ninguém, fazendo descanso, Sentry cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 8, perto de ninguém, fazendo descanso, Sentry cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 8, perto de ninguém, fazendo descanso, Sentry cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 8, perto de ninguém, fazendo descanso, Sentry cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): comeu mystery meat
+EVENTO andar 6 (4a): MORREU (nível 8, perto de marsupial rat, fazendo luta com marsupial rat, Rat cloakRecharge Log CachedRationsDropped Burning chão:14)
+EVENTO andar 6 (4a): MORREU (nível 8, perto de ninguém, fazendo descanso, Sentry cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 8, perto de sewer crab, fazendo descanso, Sentry cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 8, perto de slime, fazendo luta com slime, Slime cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 8, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 8, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 8, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 8, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 8, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 8, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 8, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 8, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 8, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 8, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 8, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 8, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 8, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 8, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 8, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 8, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 8, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 8, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 8, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 8, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 8, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 8, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 8, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 8, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 8, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 8, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 8, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 8, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 8, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 8, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 8, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 8, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 8, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 8, perto de Cockroach, fazendo descanso, CustomMob cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 6 (4a): comeu ration of food
+EVENTO andar 6 (4a): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 6 (4a): comeu ration of food
+EVENTO andar 6 (4a): comeu mystery meat
+EVENTO andar 6 (4a): MORREU (nível 9, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 9, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 9, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 9, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 9, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 9, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 9, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 9, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 9, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 9, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 9, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 9, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 9, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 9, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 9, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 9, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 9, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 9, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 6 (4a): comeu ration of food
+EVENTO andar 6 (4a): MORREU (nível 9, perto de ninguém, fazendo pegar item, Sentry cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 9, perto de ninguém, fazendo descanso, Sentry cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 9, perto de slime, fazendo descanso, Sentry cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): bebeu Poção de Cura com 15/60 contra slime
+EVENTO andar 6 (4a): MORREU (nível 9, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 9, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 9, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 9, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 9, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 9, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 9, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 9, perto de Cockroach, fazendo luta com Cockroach, CustomMob cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 9, perto de Caranguejo Couraçado, fazendo luta com Caranguejo Couraçado, ArmoredCrab cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 9, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 9, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 9, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 9, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 6 (4a): comeu ration of food
+EVENTO andar 6 (4a): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 6 (4a): comeu ration of food
+EVENTO andar 6 (4a): MORREU (nível 9, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 9, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 9, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 9, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 9, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 9, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 9, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 9, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 9, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 9, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 9, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 9, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 9, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 9, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 9, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 9, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 9, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 9, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 9, perto de sewer crab, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo fugir do gás/fogo, gás:ToxicGas cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, gás:ToxicGas cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 6 (4a): comeu ration of food
+EVENTO andar 6 (4a): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 6 (4a): comeu ration of food
+EVENTO andar 6 (4a): comeu mystery meat
+EVENTO andar 6 (4a): comeu mystery meat
+EVENTO andar 6 (4a): comeu mystery meat
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de slime, fazendo descanso, Slime cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 6 (4a): comeu ration of food
+EVENTO andar 6 (4a): comeu mystery meat
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de marsupial rat, fazendo luta com marsupial rat, Rat cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 6 (4a): comeu ration of food
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped chão:14)
+EVENTO andar 6 (4a): colocou ring of tenacity
+EVENTO andar 6 (4a): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 6 (4a): comeu ration of food
+EVENTO andar 6 (4a): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 6 (4a): comeu ration of food
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped Tenacity chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped Tenacity chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped Tenacity chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped Tenacity chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped Tenacity chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped Tenacity chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped Tenacity chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped Tenacity chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped Tenacity chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped Tenacity chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped Tenacity chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped Tenacity chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped Tenacity chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped Tenacity chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped Tenacity chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped Tenacity chão:14)
+EVENTO andar 6 (4a): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 6 (4a): comeu ration of food
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descer, cloakRecharge Log CachedRationsDropped Tenacity ArtifactRecharge chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped Tenacity chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped Tenacity chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped Tenacity chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped Tenacity chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped Tenacity chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped Tenacity chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de ninguém, fazendo descanso, cloakRecharge Log CachedRationsDropped Tenacity chão:14)
+EVENTO andar 6 (4a): MORREU (nível 10, perto de slime, fazendo luta com slime, Slime cloakRecharge Log CachedRationsDropped Tenacity chão:1)
+EVENTO andar 6 (4a): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 6 (4a): comeu ration of food
+EVENTO andar 6 (4a): FALTOU COMIDA (ganhou uma ração)
+JOGADOR andar=6 nome=4a nivel=10 vida=65 turnos=5278 mortos=150 dado=2387 tomado=3569 mortes=206 itens=11 ouro=315 seg=131
+EVENTO andar 7 (4b): comeu ration of food
+EVENTO andar 7 (4b): TRAVOU (não achou a escada para 4c): desce pela escada
+JOGADOR andar=7 nome=4b nivel=10 vida=65 turnos=227 mortos=4 dado=67 tomado=10 mortes=0 itens=4 ouro=315 seg=4
+EVENTO andar 8 (4c): comeu mystery meat
+EVENTO andar 8 (4c): melhorou dirk para +2
+EVENTO andar 8 (4c): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 8 (4c): comeu ration of food
+EVENTO andar 8 (4c): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 8 (4c): comeu ration of food
+EVENTO andar 8 (4c): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 8 (4c): comeu ration of food
+EVENTO andar 8 (4c): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 8 (4c): comeu ration of food
+EVENTO andar 8 (4c): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 8 (4c): comeu ration of food
+EVENTO andar 8 (4c): comeu ration of food
+JOGADOR andar=8 nome=4c nivel=10 vida=65 turnos=1683 mortos=34 dado=904 tomado=175 mortes=0 itens=8 ouro=315 seg=41
+EVENTO andar 9 (4d): bebeu Poção de Cura com 22/65 contra Firefly
+EVENTO andar 9 (4d): comeu small food ration
+JOGADOR andar=9 nome=4d nivel=11 vida=70 turnos=265 mortos=24 dado=657 tomado=56 mortes=0 itens=5 ouro=315 seg=7
+EVENTO andar 10 (4e): trocou de arma: dirk -> spear +2
+EVENTO andar 10 (4e): trocou de arma: spear -> dirk +2
+EVENTO andar 10 (4e): comeu ration of food
+EVENTO andar 10 (4e): trocou de arma: dirk -> spear +2
+EVENTO andar 10 (4e): trocou de arma: spear -> dirk +2
+EVENTO andar 10 (4e): trocou de arma: dirk -> spear +2
+EVENTO andar 10 (4e): trocou de arma: spear -> dirk +2
+EVENTO andar 10 (4e): trocou de arma: dirk -> spear +2
+EVENTO andar 10 (4e): trocou de arma: spear -> dirk +2
+EVENTO andar 10 (4e): comeu mystery meat
+EVENTO andar 10 (4e): bebeu Poção de Cura com 23/70 contra Cockroach
+EVENTO andar 10 (4e): trocou de arma: dirk -> spear +2
+EVENTO andar 10 (4e): trocou de arma: spear -> dirk +2
+EVENTO andar 10 (4e): comeu mystery meat
+JOGADOR andar=10 nome=4e nivel=11 vida=70 turnos=589 mortos=40 dado=1084 tomado=98 mortes=0 itens=14 ouro=428 seg=15
+EVENTO andar 11 (4f): trocou de arma: dirk -> spear +2
+EVENTO andar 11 (4f): trocou de arma: spear -> dirk +2
+EVENTO andar 11 (4f): trocou de arma: dirk -> spear +2
+EVENTO andar 11 (4f): trocou de arma: spear -> dirk +2
+EVENTO andar 11 (4f): trocou de arma: dirk -> spear +2
+EVENTO andar 11 (4f): trocou de arma: spear -> dirk +2
+EVENTO andar 11 (4f): comeu mystery meat
+EVENTO andar 11 (4f): trocou de arma: dirk -> spear +2
+EVENTO andar 11 (4f): trocou de arma: spear -> dirk +2
+EVENTO andar 11 (4f): trocou de arma: dirk -> spear +2
+EVENTO andar 11 (4f): trocou de arma: spear -> dirk +2
+EVENTO andar 11 (4f): trocou de arma: dirk -> spear +2
+EVENTO andar 11 (4f): trocou de arma: spear -> dirk +2
+EVENTO andar 11 (4f): trocou de arma: dirk -> spear +2
+EVENTO andar 11 (4f): trocou de arma: spear -> dirk +2
+EVENTO andar 11 (4f): trocou de arma: dirk -> spear +2
+EVENTO andar 11 (4f): trocou de arma: spear -> dirk +2
+EVENTO andar 11 (4f): trocou de arma: dirk -> spear +2
+EVENTO andar 11 (4f): trocou de arma: spear -> dirk +2
+EVENTO andar 11 (4f): trocou de arma: dirk -> spear +2
+EVENTO andar 11 (4f): trocou de arma: spear -> dirk +2
+EVENTO andar 11 (4f): trocou de arma: dirk -> spear +2
+EVENTO andar 11 (4f): trocou de arma: spear -> dirk +2
+EVENTO andar 11 (4f): trocou de arma: dirk -> spear +2
+EVENTO andar 11 (4f): trocou de arma: spear -> dirk +2
+EVENTO andar 11 (4f): trocou de arma: dirk -> spear +2
+EVENTO andar 11 (4f): trocou de arma: spear -> dirk +2
+EVENTO andar 11 (4f): comeu candy cane
+EVENTO andar 11 (4f): trocou de arma: dirk -> spear +2
+EVENTO andar 11 (4f): trocou de arma: spear -> dirk +2
+EVENTO andar 11 (4f): trocou de arma: dirk -> spear +2
+EVENTO andar 11 (4f): trocou de arma: spear -> dirk +2
+EVENTO andar 11 (4f): trocou de arma: dirk -> spear +2
+EVENTO andar 11 (4f): trocou de arma: spear -> dirk +2
+EVENTO andar 11 (4f): trocou de arma: dirk -> spear +2
+EVENTO andar 11 (4f): trocou de arma: spear -> dirk +2
+EVENTO andar 11 (4f): trocou de arma: dirk -> spear +2
+EVENTO andar 11 (4f): trocou de arma: spear -> dirk +2
+EVENTO andar 11 (4f): trocou de arma: dirk -> spear +2
+EVENTO andar 11 (4f): trocou de arma: spear -> dirk +2
+EVENTO andar 11 (4f): trocou de arma: dirk -> spear +2
+EVENTO andar 11 (4f): trocou de arma: spear -> dirk +2
+EVENTO andar 11 (4f): trocou de arma: dirk -> spear +2
+EVENTO andar 11 (4f): trocou de arma: spear -> dirk +2
+JOGADOR andar=11 nome=4f nivel=11 vida=70 turnos=499 mortos=29 dado=774 tomado=24 mortes=0 itens=3 ouro=543 seg=30
+EVENTO andar 12 (4g): comeu ration of food
+EVENTO andar 12 (4g): trocou de arma: dirk -> spear +2
+EVENTO andar 12 (4g): trocou de arma: spear -> dirk +2
+EVENTO andar 12 (4g): TRAVOU (não achou a escada para 4h): desce pela escada
+JOGADOR andar=12 nome=4g nivel=11 vida=70 turnos=172 mortos=6 dado=169 tomado=22 mortes=0 itens=0 ouro=543 seg=4
+EVENTO andar 13 (4h): trocou de arma: dirk -> spear +2
+EVENTO andar 13 (4h): trocou de arma: spear -> dirk +2
+EVENTO andar 13 (4h): trocou de arma: dirk -> spear +2
+EVENTO andar 13 (4h): trocou de arma: spear -> dirk +2
+EVENTO andar 13 (4h): trocou de arma: dirk -> spear +2
+EVENTO andar 13 (4h): trocou de arma: spear -> dirk +2
+EVENTO andar 13 (4h): trocou de arma: dirk -> spear +2
+EVENTO andar 13 (4h): trocou de arma: spear -> dirk +2
+EVENTO andar 13 (4h): comeu small food ration
+EVENTO andar 13 (4h): trocou de arma: dirk -> spear +2
+EVENTO andar 13 (4h): trocou de arma: spear -> dirk +2
+EVENTO andar 13 (4h): trocou de arma: dirk -> spear +2
+EVENTO andar 13 (4h): trocou de arma: spear -> dirk +2
+EVENTO andar 13 (4h): trocou de arma: dirk -> spear +2
+EVENTO andar 13 (4h): trocou de arma: spear -> dirk +2
+EVENTO andar 13 (4h): trocou de arma: dirk -> spear +2
+EVENTO andar 13 (4h): trocou de arma: spear -> dirk +2
+EVENTO andar 13 (4h): trocou de arma: dirk -> spear +2
+EVENTO andar 13 (4h): trocou de arma: spear -> dirk +2
+EVENTO andar 13 (4h): trocou de arma: dirk -> spear +2
+EVENTO andar 13 (4h): trocou de arma: spear -> dirk +2
+EVENTO andar 13 (4h): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 13 (4h): comeu ration of food
+EVENTO andar 13 (4h): trocou de arma: dirk -> spear +2
+EVENTO andar 13 (4h): trocou de arma: spear -> dirk +2
+EVENTO andar 13 (4h): subclasse ASSASSIN
+EVENTO andar 13 (4h): trocou de arma: dirk -> spear +2
+EVENTO andar 13 (4h): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 13 (4h): trocou de arma: spear -> dirk +2
+EVENTO andar 13 (4h): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 13 (4h): trocou de arma: dirk -> spear +2
+EVENTO andar 13 (4h): trocou de arma: spear -> dirk +2
+EVENTO andar 13 (4h): trocou de arma: dirk -> spear +2
+EVENTO andar 13 (4h): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 13 (4h): trocou de arma: spear -> dirk +2
+EVENTO andar 13 (4h): trocou de arma: dirk -> spear +2
+EVENTO andar 13 (4h): trocou de arma: spear -> dirk +2
+EVENTO andar 13 (4h): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 13 (4h): trocou de arma: dirk -> spear +2
+EVENTO andar 13 (4h): trocou de arma: spear -> dirk +2
+EVENTO andar 13 (4h): trocou de arma: dirk -> spear +2
+EVENTO andar 13 (4h): trocou de arma: spear -> dirk +2
+EVENTO andar 13 (4h): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 13 (4h): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 13 (4h): trocou de arma: dirk -> spear +2
+EVENTO andar 13 (4h): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 13 (4h): trocou de arma: spear -> dirk +2
+EVENTO andar 13 (4h): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 13 (4h): comeu ration of food
+EVENTO andar 13 (4h): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 13 (4h): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 13 (4h): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 13 (4h): trocou de arma: dirk -> spear +2
+EVENTO andar 13 (4h): trocou de arma: spear -> dirk +2
+EVENTO andar 13 (4h): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 13 (4h): trocou de arma: dirk -> spear +2
+EVENTO andar 13 (4h): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 13 (4h): trocou de arma: spear -> dirk +2
+EVENTO andar 13 (4h): trocou de arma: dirk -> spear +2
+EVENTO andar 13 (4h): trocou de arma: spear -> dirk +2
+EVENTO andar 13 (4h): comeu mystery meat
+EVENTO andar 13 (4h): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 13 (4h): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 13 (4h): trocou de arma: dirk -> spear +2
+EVENTO andar 13 (4h): trocou de arma: spear -> dirk +2
+EVENTO andar 13 (4h): trocou de arma: dirk -> spear +2
+EVENTO andar 13 (4h): trocou de arma: spear -> dirk +2
+EVENTO andar 13 (4h): comeu ration of food
+EVENTO andar 13 (4h): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 13 (4h): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 13 (4h): trocou de arma: dirk -> spear +2
+EVENTO andar 13 (4h): trocou de arma: spear -> dirk +2
+JOGADOR andar=13 nome=4h nivel=12 vida=75 turnos=1154 mortos=33 dado=670 tomado=108 mortes=0 itens=7 ouro=794 seg=29
+EVENTO andar 14 (4i): trocou de arma: dirk -> spear +2
+EVENTO andar 14 (4i): trocou de arma: spear -> dirk +2
+EVENTO andar 14 (4i): trocou de arma: dirk -> spear +2
+EVENTO andar 14 (4i): trocou de arma: spear -> dirk +2
+EVENTO andar 14 (4i): trocou de arma: dirk -> spear +2
+EVENTO andar 14 (4i): trocou de arma: spear -> dirk +2
+EVENTO andar 14 (4i): trocou de arma: dirk -> spear +2
+EVENTO andar 14 (4i): trocou de arma: spear -> dirk +2
+EVENTO andar 14 (4i): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 14 (4i): trocou de arma: dirk -> spear +2
+EVENTO andar 14 (4i): trocou de arma: spear -> dirk +2
+EVENTO andar 14 (4i): trocou de arma: dirk -> spear +2
+EVENTO andar 14 (4i): trocou de arma: spear -> dirk +2
+EVENTO andar 14 (4i): trocou de arma: dirk -> spear +2
+EVENTO andar 14 (4i): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 14 (4i): trocou de arma: spear -> dirk +2
+EVENTO andar 14 (4i): trocou de arma: dirk -> spear +2
+EVENTO andar 14 (4i): comeu ration of food
+EVENTO andar 14 (4i): trocou de arma: spear -> dirk +2
+EVENTO andar 14 (4i): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 14 (4i): trocou de arma: dirk -> spear +2
+EVENTO andar 14 (4i): trocou de arma: spear -> dirk +2
+EVENTO andar 14 (4i): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 14 (4i): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 14 (4i): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 14 (4i): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 14 (4i): trocou de arma: dirk -> spear +2
+EVENTO andar 14 (4i): trocou de arma: spear -> dirk +2
+EVENTO andar 14 (4i): trocou de arma: dirk -> spear +2
+EVENTO andar 14 (4i): trocou de arma: spear -> dirk +2
+EVENTO andar 14 (4i): trocou de arma: dirk -> spear +2
+EVENTO andar 14 (4i): trocou de arma: spear -> dirk +2
+EVENTO andar 14 (4i): trocou de arma: dirk -> spear +2
+EVENTO andar 14 (4i): trocou de arma: spear -> dirk +2
+EVENTO andar 14 (4i): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 14 (4i): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 14 (4i): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 14 (4i): trocou de arma: dirk -> spear +2
+EVENTO andar 14 (4i): trocou de arma: spear -> dirk +2
+EVENTO andar 14 (4i): comeu mystery meat
+EVENTO andar 14 (4i): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 14 (4i): trocou de arma: dirk -> spear +2
+EVENTO andar 14 (4i): trocou de arma: spear -> dirk +2
+EVENTO andar 14 (4i): trocou de armadura: leather armor -> leather armor +1
+JOGADOR andar=14 nome=4i nivel=12 vida=75 turnos=767 mortos=22 dado=478 tomado=70 mortes=0 itens=3 ouro=983 seg=18
+EVENTO andar 15 (4j): comprou scroll of upgrade por 600
+EVENTO andar 15 (4j): melhorou leather armor para +2
+EVENTO andar 15 (4j): comeu mystery meat
+EVENTO andar 15 (4j): trocou de arma: dirk -> spear +2
+EVENTO andar 15 (4j): trocou de arma: spear -> dirk +2
+EVENTO andar 15 (4j): trocou de arma: dirk -> spear +2
+EVENTO andar 15 (4j): trocou de arma: spear -> dirk +2
+EVENTO andar 15 (4j): trocou de arma: dirk -> spear +2
+EVENTO andar 15 (4j): trocou de arma: spear -> dirk +2
+EVENTO andar 15 (4j): trocou de arma: dirk -> spear +2
+EVENTO andar 15 (4j): trocou de arma: spear -> dirk +2
+EVENTO andar 15 (4j): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 15 (4j): comeu ration of food
+EVENTO andar 15 (4j): trocou de arma: dirk -> spear +2
+EVENTO andar 15 (4j): trocou de arma: spear -> dirk +2
+EVENTO andar 15 (4j): trocou de arma: dirk -> spear +2
+EVENTO andar 15 (4j): trocou de arma: spear -> dirk +2
+EVENTO andar 15 (4j): trocou de arma: dirk -> spear +2
+EVENTO andar 15 (4j): trocou de arma: spear -> dirk +2
+EVENTO andar 15 (4j): trocou de arma: dirk -> spear +2
+EVENTO andar 15 (4j): trocou de arma: spear -> dirk +2
+EVENTO andar 15 (4j): trocou de arma: dirk -> spear +2
+EVENTO andar 15 (4j): trocou de arma: spear -> dirk +2
+EVENTO andar 15 (4j): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 15 (4j): comeu ration of food
+EVENTO andar 15 (4j): trocou de arma: dirk -> spear +2
+EVENTO andar 15 (4j): trocou de arma: spear -> dirk +2
+EVENTO andar 15 (4j): trocou de arma: dirk -> spear +2
+EVENTO andar 15 (4j): trocou de arma: spear -> dirk +2
+EVENTO andar 15 (4j): trocou de arma: dirk -> spear +2
+EVENTO andar 15 (4j): trocou de arma: spear -> dirk +2
+EVENTO andar 15 (4j): comeu mystery meat
+EVENTO andar 15 (4j): melhorou dirk para +3
+EVENTO andar 15 (4j): comeu ration of food
+JOGADOR andar=15 nome=4j nivel=12 vida=75 turnos=894 mortos=25 dado=557 tomado=92 mortes=0 itens=9 ouro=512 seg=19
+EVENTO andar 16 (4k): comeu mystery meat
+EVENTO andar 16 (4k): comeu mystery meat
+EVENTO andar 16 (4k): comeu mystery meat
+EVENTO andar 16 (4k): comeu mystery meat
+EVENTO andar 16 (4k): comeu mystery meat
+JOGADOR andar=16 nome=4k nivel=12 vida=75 turnos=864 mortos=27 dado=601 tomado=86 mortes=0 itens=8 ouro=727 seg=23
+EVENTO andar 17 (4l): comeu mystery meat
+EVENTO andar 17 (4l): TRAVOU (não achou a escada para 4m): desce pela escada
+JOGADOR andar=17 nome=4l nivel=12 vida=75 turnos=112 mortos=4 dado=96 tomado=9 mortes=0 itens=0 ouro=727 seg=2
+JOGADOR andar=18 nome=4m nivel=12 vida=75 turnos=162 mortos=12 dado=222 tomado=9 mortes=0 itens=2 ouro=921 seg=4
+EVENTO andar 19 (4n): comeu ration of food
+JOGADOR andar=19 nome=4n nivel=12 vida=75 turnos=218 mortos=12 dado=240 tomado=18 mortes=0 itens=3 ouro=1285 seg=4
+EVENTO andar 20 (4o): comeu ration of food
+EVENTO andar 20 (4o): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 20 (4o): mochila cheia: largou cloth armor
+EVENTO andar 20 (4o): comeu ration of food
+EVENTO andar 20 (4o): comeu mystery meat
+EVENTO andar 20 (4o): comeu mystery meat
+EVENTO andar 20 (4o): bebeu Poção de Cura com 6/80 contra Black Mamba
+JOGADOR andar=20 nome=4o nivel=13 vida=80 turnos=980 mortos=28 dado=726 tomado=157 mortes=0 itens=7 ouro=1693 seg=22
+EVENTO andar 21 (4p): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 21 (4p): comeu ration of food
+JOGADOR andar=21 nome=4p nivel=13 vida=80 turnos=271 mortos=2 dado=25 tomado=1 mortes=0 itens=0 ouro=1818 seg=21
+JOGADOR fim (tempo acabou) ROGUE andar=21 nivel=13 mortes=221 primeira_morte_andar=4 faltou_comida=36 missoes=0/0 gastou=1050 vendeu=0 runa=0 desmontou=0 forjou=0 minutos=10 build=dirk +3 | leather armor +2
+AVISO erros registrados no teste: 0
+FIM

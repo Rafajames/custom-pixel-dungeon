@@ -1,14 +1,11 @@
 Jogador de testes: um personagem por linha
 
 personagem   andar nível mortes sem comida 1a morte travou mortos dano dado  tomado itens
-ARCHER           4     2   1753         37        2      0      5        56    9836     0
-CLERIC           7    10     20         28        2      2    276      4141    1112    50
-MAGE            31    19    643      10953        2      4    666     16000    6743   156
-ROGUE           19    13    718         61        2      2    757     16330   14069   115
-SUMMONER        34    18    151        120        2      8    732     19157    4536   182
-WARRIOR         18    13     60         70        3      3    784     16367    3962   105
-JOGADOR fim (tempo acabou) ARCHER andar=4 nivel=2 mortes=1753 primeira_morte_andar=2 faltou_comida=37 missoes=0/0 gastou=0 vendeu=0 runa=0 desmontou=0 forjou=0 minutos=12 build=Adaga de Caça +0 | cloth armor +0
-JOGADOR fim (tempo acabou) MAGE andar=31 nivel=19 mortes=643 primeira_morte_andar=2 faltou_comida=10953 missoes=0/0 gastou=1550 vendeu=0 runa=0 desmontou=0 forjou=0 minutos=12 build=staff of magic missile +5 | leather armor +5
-JOGADOR fim (tempo acabou) ROGUE andar=19 nivel=13 mortes=718 primeira_morte_andar=2 faltou_comida=61 missoes=0/0 gastou=600 vendeu=0 runa=0 desmontou=0 forjou=0 minutos=12 build=dirk +1 | leather armor +2
-JOGADOR fim (tempo acabou) SUMMONER andar=34 nivel=18 mortes=151 primeira_morte_andar=2 faltou_comida=120 missoes=0/0 gastou=1225 vendeu=0 runa=0 desmontou=0 forjou=0 minutos=12 build=hand axe +4 | mail armor of swiftness +3
-JOGADOR fim (tempo acabou) WARRIOR andar=18 nivel=13 mortes=60 primeira_morte_andar=3 faltou_comida=70 missoes=0/0 gastou=1225 vendeu=0 runa=0 desmontou=0 forjou=0 minutos=12 build=sacrificial worn shortsword +4 | leather armor of bulk +3
+ARCHER           4     4   1802         30        2      0     25       435   10781     0
+FIGHTER         21    12    199         28        3      2    458      9354    3988   136
+MAGE            16    13    255         60        2      2    755     14581    6525    78
+ROGUE           21    13    221         36        4      4    556     10927    4909   135
+JOGADOR fim (tempo acabou) ARCHER andar=4 nivel=4 mortes=1802 primeira_morte_andar=2 faltou_comida=30 missoes=0/0 gastou=0 vendeu=0 runa=0 desmontou=0 forjou=0 minutos=10 build=Adaga de Caça +0 | cloth armor +0
+JOGADOR fim (tempo acabou) FIGHTER andar=21 nivel=12 mortes=199 primeira_morte_andar=3 faltou_comida=28 missoes=0/0 gastou=625 vendeu=0 runa=0 desmontou=0 forjou=0 minutos=10 build=Luvas de Combate +2 | leather armor of repulsion +3
+JOGADOR fim (tempo acabou) MAGE andar=16 nivel=13 mortes=255 primeira_morte_andar=2 faltou_comida=60 missoes=0/0 gastou=775 vendeu=0 runa=0 desmontou=0 forjou=0 minutos=10 build=hand axe venenosa +3 | leather armor of multiplicity +3
+JOGADOR fim (tempo acabou) ROGUE andar=21 nivel=13 mortes=221 primeira_morte_andar=4 faltou_comida=36 missoes=0/0 gastou=1050 vendeu=0 runa=0 desmontou=0 forjou=0 minutos=10 build=dirk +3 | leather armor +2
