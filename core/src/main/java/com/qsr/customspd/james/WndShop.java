@@ -58,8 +58,12 @@ public class WndShop extends Window {
 	private static final int COLS = 5, ROWS = 3, SLOT = 22, GAP = 2;
 	private static final int WIDTH = COLS * (SLOT + GAP) - GAP;
 
+	/** a loja desta janela (o jogador de testes compra por aqui) */
+	public final Shop shop;
+
 	public WndShop(final Shop shop, final int page, final int selected) {
 		super();
+		this.shop = shop;
 		final ArrayList<Entry> list = shop.entries();
 
 		IconTitle title = new IconTitle(shop.icon(), shop.title());

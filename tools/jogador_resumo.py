@@ -17,7 +17,7 @@ for r in rows:
 lines = ["Jogador de testes: um personagem por linha", ""]
 lines.append(f"{'personagem':<12} {'andar':>5} {'nível':>5} {'mortes':>6} {'sem comida':>10} {'1a morte':>8} {'travou':>6} {'mortos':>6} {'dano dado':>9} {'tomado':>7} {'itens':>5}")
 for c, rs in sorted(by.items()):
-    last = rs[-1]
+    last = max(rs, key=lambda r: int(r["andar"]))
     deaths = sum(int(r["mortes"]) for r in rs)
     first = next((r["andar"] for r in rs if int(r["mortes"]) > 0), "-")
     stuck = sum(1 for r in rs if "TRAVOU" in r.get("eventos", ""))
@@ -43,6 +43,9 @@ try:
     for i, (c, rs) in enumerate(sorted(by.items())):
         cor = cores[i % len(cores)]
         nome = NOMES.get(c, c)
+        rs = [r for r in rs if int(r["andar"]) > 0]  # povoados (andar 0) ficam fora do gráfico
+        if not rs:
+            continue
         x = [int(r["andar"]) for r in rs]
         series = [[int(r["nivel"]) for r in rs]]
         for col in ("mortes", "sem_comida"):

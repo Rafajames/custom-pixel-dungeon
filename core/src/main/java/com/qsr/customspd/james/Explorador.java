@@ -130,7 +130,15 @@ public class Explorador {
 		if (!(Game.scene() instanceof GameScene) || hero == null || Dungeon.level == null) return;
 
 		// janelas abertas (história, níveis, lojas...): fecha
-		for (Gizmo g : Game.scene().snapshot()) if (g instanceof Window) ((Window) g).hide();
+		for (Gizmo g : Game.scene().snapshot()) {
+			if (g instanceof WndShop && shopping == null) {
+				shopping = ((WndShop) g).shop;
+				try { shop(hero, shopping); } catch (Throwable e) { event("loja falhou: " + e); }
+				if (shopMob != null) shopsDone.add(shopMob.id());
+			}
+			if (g instanceof Window) ((Window) g).hide();
+		}
+		shopping = null;
 
 		// novo andar
 		if (!Dungeon.levelName.equals(floor)) arrive();
@@ -229,6 +237,23 @@ public class Explorador {
 			return;
 		}
 
+		if (pendingTown >= 0) {
+			travel(Towns.KEYS[pendingTown], "foi ao povoado " + Towns.NAMES[pendingTown]);
+			pendingTown = -1;
+			return;
+		}
+		if (Towns.isTown(floor) && Towns.index(floor) > 0) {
+			if (shopTarget(hero) != null || townTask(hero)) return;
+			if (returnTo != null) {
+				String back = returnTo;
+				returnTo = null;
+				travel(back, "voltou do povoado");
+				return;
+			}
+		} else if (shopTarget(hero) != null) {
+			return;
+		}
+
 		Integer target = heapTarget(hero);
 		lastDoing = "pegar item";
 		if (target == null) { target = frontier(hero); lastDoing = "explorar"; }
@@ -240,8 +265,215 @@ public class Explorador {
 			}
 			target = exit;
 			lastDoing = "descer";
+			// andar de chefe: a escada só abre com o chefe morto; vai atrás dele
+			Mob boss = boss();
+			if (boss != null) {
+				target = boss.pos;
+				lastDoing = "procurar o chefe " + boss.name();
+			}
 		}
+		// longe demais: usa a Runa de Teleporte para chegar perto
+		if (!lastDoing.startsWith("procurar") && rune(hero, target)) return;
 		go(hero, target);
+	}
+
+	// ---------- chefe ----------
+
+	private static Mob boss() {
+		if (!(Dungeon.level instanceof com.qsr.customspd.levels.BossFloor)) return null;
+		if (((com.qsr.customspd.levels.BossFloor) Dungeon.level).state == com.qsr.customspd.levels.BossFloor.WON) return null;
+		for (Mob m : Dungeon.level.mobs) {
+			if (m.isAlive() && m.alignment == Char.Alignment.ENEMY && m.properties().contains(Char.Property.BOSS)) return m;
+		}
+		return null;
+	}
+
+	// ---------- Runa de Teleporte ----------
+
+	private static int runeUses;
+
+	private static boolean rune(Hero hero, int target) {
+		TeleportRune r = hero.belongings.getItem(TeleportRune.class);
+		if (r == null || r.charges() <= 0) return false;
+		PathFinder.buildDistanceMap(target, known());
+		if (PathFinder.distance[hero.pos] < 25 || PathFinder.distance[hero.pos] == Integer.MAX_VALUE) return false;
+		// a casa livre e conhecida mais perto do alvo
+		int best = -1;
+		for (int i = 0; i < Dungeon.level.length(); i++) {
+			int d = PathFinder.distance[i];
+			if (d > 0 && d < 4 && Dungeon.level.passable[i] && !Dungeon.level.avoid[i] && Actor.findChar(i) == null
+					&& (Dungeon.level.visited[i] || Dungeon.level.mapped[i]) && (best < 0 || d < PathFinder.distance[best])) best = i;
+		}
+		if (best < 0) return false;
+		runeUses++;
+		if (runeUses <= 3 || runeUses % 25 == 0) event("usou a Runa de Teleporte (" + runeUses + "ª vez)");
+		r.teleport(hero, best);
+		hero.spendAndNext(1f);
+		return true;
+	}
+
+	// ---------- lojas e mercadores ----------
+
+	private static WndShop.Shop shopping;
+	private static Mob shopMob;
+	private static final HashSet<Integer> shopsDone = new HashSet<>();
+	private static int shopTries;
+	private static long spent, earned;
+
+	private static Mob shopTarget(Hero hero) {
+		Mob best = null;
+		for (Mob m : Dungeon.level.mobs) {
+			if (!(m instanceof com.qsr.customspd.actors.mobs.npcs.Shopkeeper || m instanceof Merchant)) continue;
+			if (shopsDone.contains(m.id()) || !(Dungeon.level.visited[m.pos] || Dungeon.level.mapped[m.pos])) continue;
+			if (best == null || Dungeon.level.distance(hero.pos, m.pos) < Dungeon.level.distance(hero.pos, best.pos)) best = m;
+		}
+		if (best == null) return null;
+		if (best != shopMob) { shopMob = best; shopTries = 0; }
+		if (++shopTries > 60) {
+			shopsDone.add(best.id());
+			event("não conseguiu chegar à loja");
+			return null;
+		}
+		lastDoing = "ir à loja";
+		if (!rune(hero, best.pos)) go(hero, best.pos);
+		return best;
+	}
+
+	/** vende o que não usa e compra o que falta, como um jogador */
+	private static void shop(Hero hero, WndShop.Shop shop) {
+		// vender: armas e armaduras que não está usando, anéis sobrando, arremessos fracos
+		if (!(shopMob instanceof Merchant)) {
+			for (Item it : new ArrayList<>(hero.belongings.backpack.items)) {
+				boolean junk = (it instanceof MeleeWeapon || it instanceof Armor || (it instanceof Ring && hero.belongings.ring != null && hero.belongings.misc != null))
+						&& !it.isEquipped(hero) && it.value() > 0;
+				if (!junk) continue;
+				int before = Dungeon.gold;
+				com.qsr.customspd.windows.WndTradeItem.sell(it);
+				earned += Dungeon.gold - before;
+				event("vendeu " + it.name() + " por " + (Dungeon.gold - before));
+			}
+		}
+		// comprar, na ordem de importância
+		for (int round = 0; round < 6; round++) {
+			WndShop.Entry pick = null;
+			int bestRank = 99;
+			for (WndShop.Entry e : shop.entries()) {
+				if (e.price > Dungeon.gold) continue;
+				int rank = want(hero, e.item);
+				if (rank < bestRank) { bestRank = rank; pick = e; }
+			}
+			if (pick == null) break;
+			Dungeon.gold -= pick.price;
+			spent += pick.price;
+			pick.bought.run();
+			if (!pick.item.collect()) Dungeon.level.drop(pick.item, hero.pos);
+			bagCount = bagSize(hero);
+			event("comprou " + pick.item.name() + " por " + pick.price);
+		}
+	}
+
+	private static int countOf(Hero hero, Class<?> c) {
+		int n = 0;
+		for (Item i : hero.belongings.backpack.items) if (c.isInstance(i)) n += i.quantity();
+		return n;
+	}
+
+	/** quanto quer o item: 0 mais importante; 99 não quer */
+	private static int want(Hero hero, Item it) {
+		if (it instanceof Food) return countOf(hero, Food.class) < 3 ? 0 : 99;
+		if (it instanceof PotionOfHealing) return countOf(hero, PotionOfHealing.class) < 3 ? 1 : 99;
+		if (it instanceof ScrollOfUpgrade || it instanceof PotionOfStrength || it instanceof com.qsr.customspd.items.potions.elixirs.ElixirOfMight) return 2;
+		if (it instanceof MeleeWeapon) {
+			KindOfWeapon now = hero.belongings.weapon;
+			return now == null || judge.weaponScore((KindOfWeapon) it) > judge.weaponScore(now) * 1.15f ? 3 : 99;
+		}
+		if (it instanceof Armor) {
+			Armor now = hero.belongings.armor;
+			return now == null || judge.armorScore((Armor) it) > judge.armorScore(now) + 1f ? 3 : 99;
+		}
+		if (it instanceof Ring) return hero.belongings.ring == null || hero.belongings.misc == null ? 4 : 99;
+		if (it instanceof Fragments) return 5;
+		if (it instanceof com.qsr.customspd.items.wands.DamageWand) return countOf(hero, com.qsr.customspd.items.wands.DamageWand.class) < 3 ? 5 : 99;
+		return 99;
+	}
+
+	// ---------- povoados e missões ----------
+
+	private static int pendingTown = -1;
+	private static String returnTo;
+	private static final boolean[] townSeen = new boolean[Towns.KEYS.length];
+	private static final int[] trips = new int[Towns.KEYS.length];
+	private static int questsTaken, questsDone;
+
+	/** ao chegar num andar comum: algum povoado novo aberto, ou missão pronta para entregar? */
+	private static void checkTowns() {
+		if (Towns.isTown(floor) || floorNumber <= 0) return;
+		Towns.Log log = Towns.log(Dungeon.hero);
+		for (int r = 1; r < Towns.KEYS.length; r++) {
+			if (!Towns.open(r)) continue;
+			boolean ready = false;
+			for (Towns.Folk f : Towns.FOLK) {
+				if (f.town != r || f.quest == null) continue;
+				int bit = 1 << f.quest.id;
+				if ((log.taken & bit) != 0 && (log.done & bit) == 0 && Towns.ready(Dungeon.hero, log, f.quest)) ready = true;
+			}
+			if (!townSeen[r] || (ready && trips[r] < 8)) {
+				townSeen[r] = true;
+				trips[r]++;
+				pendingTown = r;
+				returnTo = floor;
+				return;
+			}
+		}
+	}
+
+	/** no povoado: aceita as missões e entrega as prontas, falando com cada morador */
+	private static boolean townTask(Hero hero) {
+		Towns.Log log = Towns.log(hero);
+		Towns.TownFolk best = null;
+		for (Mob m : Dungeon.level.mobs) {
+			if (!(m instanceof Towns.TownFolk)) continue;
+			Towns.Quest q = ((Towns.TownFolk) m).folk().quest;
+			if (q == null) continue;
+			int bit = 1 << q.id;
+			boolean todo = (log.taken & bit) == 0 || ((log.done & bit) == 0 && Towns.ready(hero, log, q));
+			if (todo && !talked.contains(q.id * 2 + ((log.taken & bit) == 0 ? 0 : 1))
+					&& (best == null || Dungeon.level.distance(hero.pos, m.pos) < Dungeon.level.distance(hero.pos, best.pos))) best = (Towns.TownFolk) m;
+		}
+		if (best == null) return false;
+		Towns.Quest q = best.folk().quest;
+		int bit = 1 << q.id;
+		if (Dungeon.level.adjacent(hero.pos, best.pos)) {
+			if ((log.taken & bit) == 0) {
+				log.taken |= bit;
+				log.start[q.id] = Statistics.enemiesSlain;
+				questsTaken++;
+				talked.add(q.id * 2);
+				event("aceitou missão de " + best.folk().name + " (" + Towns.progress(hero, log, q) + ")");
+			} else {
+				Towns.complete(hero, log, q);
+				questsDone++;
+				talked.add(q.id * 2 + 1);
+				bagCount = bagSize(hero);
+				event("CUMPRIU missão de " + best.folk().name);
+			}
+			hero.spendAndNext(1f);
+			return true;
+		}
+		lastDoing = "falar com " + best.folk().name;
+		go(hero, best.pos);
+		return true;
+	}
+
+	private static final HashSet<Integer> talked = new HashSet<>();
+
+	private static void travel(String level, String why) {
+		event(why);
+		com.qsr.customspd.levels.Level.beforeTransition();
+		InterlevelScene.mode = InterlevelScene.Mode.RETURN;
+		InterlevelScene.returnLevel = level;
+		InterlevelScene.returnPos = -1;
+		Game.switchScene(InterlevelScene.class);
 	}
 
 	// ---------- andares ----------
@@ -263,6 +495,10 @@ public class Explorador {
 		tried.clear();
 		ignore.clear();
 		refused.clear();
+		shopsDone.clear();
+		talked.clear();
+		shopMob = null;
+		checkTowns();
 		badMobs.clear();
 		mobHP.clear();
 		floorEvents.setLength(0);
@@ -295,7 +531,7 @@ public class Explorador {
 		if (floor != null) writeFloor();
 		Hero h = Dungeon.hero;
 		AutoTest.log("JOGADOR fim (" + why + ") " + h.heroClass + " andar=" + floorNumber + " nivel=" + h.lvl + " mortes=" + deaths
-				+ " primeira_morte_andar=" + firstDeath + " faltou_comida=" + noFood + " minutos=" + (System.currentTimeMillis() - startMs) / 60000
+				+ " primeira_morte_andar=" + firstDeath + " faltou_comida=" + noFood + " missoes=" + questsDone + "/" + questsTaken + " gastou=" + spent + " vendeu=" + earned + " runa=" + runeUses + " minutos=" + (System.currentTimeMillis() - startMs) / 60000
 				+ " build=" + (judge == null ? "" : judge.build()));
 		AutoTest.finish();
 	}
