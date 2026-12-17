@@ -14,5 +14,6 @@
 - Aldric: braços precisam mexer de verdade (nada de só girar a espada), variações de golpe e golpe de longe.
 
 ## Falta
+- Saída em cima e entrada embaixo nas 21 arenas (17/12, branch `claude/project-thread-g1lzav`): aguardando o James aprovar a prévia.
 - Aldric: ele gostou dos golpes mas acha o desenho fraco (manteve por enquanto). Aguardando ele jogar.
 - Confirmar se os 3 chefes novos ficam nas mini regiões (hoje ainda há repetidos na tabela).
