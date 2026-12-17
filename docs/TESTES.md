@@ -67,3 +67,8 @@ bash gradlew android:assembleDebug --no-daemon
 - Rodar `teste.yml` com `vitrine=partida`. Os 12 personagens jogam os 137 andares em simulação (golpe comum,
   números reais do jogo, chefes das arenas e das regiões; Yog fica de fora). Resultado no branch `relatorio`:
   linhas `PARTIDA` em `relatorio.txt` e a tabela `partida.csv`.
+
+## Jogador de testes (17/12/2026)
+- `jogador.yml` (botão ou toda noite): cada personagem joga o jogo de verdade pelo `Explorador.java`.
+  Resultado no branch `jogador-resultados` (`ultimo/resumo.txt`, `ultimo/tudo.csv`, `ultimo/graficos.png`).
+- Teste rápido de um personagem: `teste.yml` com `vitrine=jogador:ARCHER` (20 minutos, resultado no `relatorio`).

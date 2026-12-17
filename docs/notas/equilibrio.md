@@ -46,5 +46,16 @@
   dão XP. Sobram pontos de talento no nível 50. Chefes novos quase não machucam com o golpe comum.
   Arquivos em `/mnt/project-files/partida/`.
 
+## Jogador de testes de verdade (17/12)
+- `Explorador.java` (`JAMES_VITRINE=jogador`, `JAMES_CLASSE=FIGHTER`..., `JAMES_TEMPO` minutos): joga o jogo real,
+  sem trapaça: explora o mapa, luta (arma, varinhas, arremesso), pega itens, come, bebe força/experiência/cura, lê
+  melhorias, troca arma/armadura/anel, gasta talentos (subclasse no 12, habilidade no 18), desce pela escada do
+  caminho principal. Morrer não para: Ankh abençoado revive e a morte fica registrada com a causa.
+- Grava `jogador_<classe>.csv` (andar, nível, turnos, mortos, dano dado/tomado, mortes, itens, ouro, build, eventos).
+- `jogador.yml`: os 12 em paralelo (toda noite às 03:00 de Brasília e pelo botão), junta em `tools/jogador_resumo.py`
+  e guarda no branch `jogador-resultados` (pasta `ultimo/`). O agendamento só vale com o arquivo no `main`.
+- Ainda não faz: comprar em loja, missões, alquimia, poderes ativos, aliados. Fome mata bastante (não compra comida).
+- Primeiros testes (Lutador, 20 min): chega ao andar ~100–117; morre muito com Slime no começo e por fome.
+
 ## Falta
 - Decidir com o James como suavizar o salto depois do andar 80 e o muro do 105+ (e o começo fácil).
