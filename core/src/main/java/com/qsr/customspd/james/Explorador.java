@@ -147,6 +147,21 @@ public class Explorador {
 		}
 		track();
 
+		// o jogo parou de andar (herói sem vez por muito tempo e o relógio parado): registra e segue
+		if (Statistics.duration != watchTime) {
+			watchTime = Statistics.duration;
+			watchFrames = 0;
+		} else if (++watchFrames > 1800) {
+			watchFrames = 0;
+			StringBuilder b = new StringBuilder();
+			for (Buff x : hero.buffs()) b.append(x.getClass().getSimpleName()).append(' ');
+			StringBuilder w = new StringBuilder();
+			for (Gizmo g : Game.scene().snapshot()) if (g instanceof Window) w.append(g.getClass().getSimpleName()).append(' ');
+			event("JOGO PAROU (pronto=" + hero.ready + " ação=" + hero.curAction + " paralisado=" + hero.paralysed
+					+ " movendo=" + (hero.sprite != null && hero.sprite.isMoving) + " efeitos=" + b + " janelas=" + w + ")");
+			stuck("o jogo parou");
+			return;
+		}
 		if (!hero.ready || hero.curAction != null) return;
 		if (++floorDecisions > 6000) {
 			stuck("andar longo demais");
@@ -502,7 +517,8 @@ public class Explorador {
 		}
 	}
 
-	private static int lastLvl, noTime;
+	private static int lastLvl, noTime, watchFrames;
+	private static float watchTime = -1;
 	private static float lastDuration = -1;
 
 	/** pontos de talento gastos na ordem (como um jogador apressado); subclasse no 12 e habilidade da armadura no 18 */
