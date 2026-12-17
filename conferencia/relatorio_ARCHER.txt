@@ -1,68 +1,81 @@
-JOGADOR inicio ARCHER limite 12 min, runa: não tem
-JOGADOR andar=1 nome=Town nivel=1 vida=20 turnos=112 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=2
-EVENTO andar 2 (1): melhorou Adaga de Caça para +1
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo pegar item, gás:ToxicGas Log chão:29)
-EVENTO andar 2 (1): comeu ration of food
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo pegar item, gás:ToxicGas Log chão:29)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo pegar item, gás:ToxicGas Log chão:29)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo pegar item, gás:ToxicGas Log chão:29)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo pegar item, gás:ToxicGas Log chão:29)
-EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo pegar item, gás:ToxicGas Log chão:29)
-EVENTO andar 2 (1): comeu ration of food
-JOGADOR andar=2 nome=1 nivel=2 vida=25 turnos=706 mortos=8 dado=56 tomado=98 mortes=6 itens=11 ouro=56 seg=14
-EVENTO andar 3 (2): usou o poder Tiro Perfurante pela primeira vez
+JOGADOR inicio ARCHER limite 6 min, runa: não tem
+JOGADOR andar=1 nome=Town nivel=1 vida=20 turnos=112 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=1
+EVENTO andar 2 (1): usou o poder Tiro Perfurante pela primeira vez
+JOGADOR andar=2 nome=1 nivel=2 vida=25 turnos=229 mortos=10 dado=88 tomado=20 mortes=0 itens=11 ouro=76 seg=3
+EVENTO andar 3 (2): leu Mapeamento
 EVENTO andar 3 (2): bebeu potion of strength
-EVENTO andar 3 (2): melhorou cloth armor para +1
 EVENTO andar 3 (2): comeu ration of food
-EVENTO andar 3 (2): leu scroll of terror contra Besta Tóxica
-EVENTO andar 3 (2): MORREU (nível 3, perto de ninguém, fazendo pegar item, Sentry Log chão:14)
-EVENTO andar 3 (2): MORREU (nível 3, perto de ninguém, fazendo descer, Sentry Log chão:14)
-EVENTO andar 3 (2): MORREU (nível 3, perto de ninguém, fazendo descer, Log chão:14)
-JOGADOR andar=3 nome=2 nivel=4 vida=35 turnos=361 mortos=13 dado=197 tomado=74 mortes=3 itens=14 ouro=219 seg=8
-EVENTO andar 4 (3): comeu ration of food
-EVENTO andar 4 (3): MORREU (nível 5, perto de giant piranha, fazendo luta com giant piranha, Piranha Piranha Piranha Log Burning chão:14)
-EVENTO andar 4 (3): MORREU (nível 5, perto de giant piranha, fazendo luta com giant piranha, Piranha Piranha Piranha Log chão:14)
-EVENTO andar 4 (3): MORREU (nível 5, perto de giant piranha, fazendo luta com giant piranha, Piranha Piranha Log chão:14)
-EVENTO andar 4 (3): usou potion of haste contra swarm of flies
-EVENTO andar 4 (3): MORREU (nível 5, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Piranha Piranha Log Haste chão:14)
-EVENTO andar 4 (3): MORREU (nível 5, perto de giant piranha, fazendo luta com swarm of flies, Piranha Swarm Swarm Piranha Log Haste chão:14)
-EVENTO andar 4 (3): MORREU (nível 5, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Piranha Log Haste chão:14)
-EVENTO andar 4 (3): MORREU (nível 5, perto de giant piranha, fazendo luta com giant piranha, Piranha Log Haste chão:14)
+EVENTO andar 3 (2): melhorou Adaga de Caça para +1
+EVENTO andar 3 (2): bebeu Poção de Cura com 10/30 contra slime
+JOGADOR andar=3 nome=2 nivel=4 vida=35 turnos=284 mortos=14 dado=228 tomado=51 mortes=0 itens=11 ouro=191 seg=4
+EVENTO andar 4 (3): leu Mapeamento
 EVENTO andar 4 (3): comeu ration of food
 EVENTO andar 4 (3): ABRIU porta trancada
-EVENTO andar 4 (3): desmontou itens: +15 fragmentos (tem 15)
 EVENTO andar 4 (3): bebeu potion of strength
-JOGADOR andar=4 nome=3 nivel=5 vida=40 turnos=696 mortos=20 dado=330 tomado=125 mortes=7 itens=8 ouro=450 seg=14
-EVENTO andar 5 (4): comprou ration of food por 150
-EVENTO andar 5 (4): comprou ration of food por 150
-EVENTO andar 5 (4): comeu candy cane
-EVENTO andar 5 (4): melhorou Adaga de Caça para +2
-EVENTO andar 5 (4): trocou de armadura: cloth armor -> leather armor +1
-JOGADOR andar=5 nome=4 nivel=6 vida=45 turnos=285 mortos=14 dado=210 tomado=27 mortes=0 itens=5 ouro=265 seg=5
-EVENTO andar 6 (4a): ABRIU porta trancada
+EVENTO andar 4 (3): ABRIU porta trancada
+EVENTO andar 4 (3): melhorou cloth armor para +1
+JOGADOR andar=4 nome=3 nivel=5 vida=40 turnos=340 mortos=15 dado=230 tomado=22 mortes=0 itens=11 ouro=329 seg=5
+EVENTO andar 5 (4): comprou Fragmentos por 175
+EVENTO andar 5 (4): comeu ration of food
+EVENTO andar 5 (4): comeu ration of food
+EVENTO andar 5 (4): MORREU (nível 6, perto de ninguém, fazendo pegar item, gás:ToxicGas Log chão:29)
+EVENTO andar 5 (4): bebeu Poção de Cura com 7/45 contra slime
+EVENTO andar 5 (4): jogou potion of frost em swarm of flies
+JOGADOR andar=5 nome=4 nivel=6 vida=45 turnos=653 mortos=17 dado=273 tomado=95 mortes=1 itens=8 ouro=365 seg=8
 EVENTO andar 6 (4a): comeu ration of food
-EVENTO andar 6 (4a): bebeu Poção de Cura com 15/45 contra wraith
-EVENTO andar 6 (4a): bebeu Invisibilidade para fugir de wraith
-EVENTO andar 6 (4a): comeu ration of food
-JOGADOR andar=6 nome=4a nivel=7 vida=50 turnos=468 mortos=23 dado=272 tomado=101 mortes=0 itens=12 ouro=265 seg=9
+EVENTO andar 6 (4a): jogou potion of toxic gas em slime
+EVENTO andar 6 (4a): jogou potion of toxic gas em swarm of flies
+EVENTO andar 6 (4a): jogou potion of paralytic gas em swarm of flies
+EVENTO andar 6 (4a): colocou ring of energy
+JOGADOR andar=6 nome=4a nivel=7 vida=50 turnos=173 mortos=15 dado=312 tomado=10 mortes=0 itens=11 ouro=485 seg=2
+EVENTO andar 7 (4b): comeu ration of food
 EVENTO andar 7 (4b): TRAVOU (não achou a escada para 4c): desce pela escada
-JOGADOR andar=7 nome=4b nivel=7 vida=50 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=265 seg=0
-EVENTO andar 8 (4c): jogou potion of toxic gas em swarm of flies
-EVENTO andar 8 (4c): jogou potion of liquid flame em swarm of flies
-EVENTO andar 8 (4c): ABRIU porta trancada
-EVENTO andar 8 (4c): ABRIU porta trancada
-EVENTO andar 8 (4c): ABRIU porta trancada
-EVENTO andar 8 (4c): ABRIU porta trancada
+JOGADOR andar=7 nome=4b nivel=7 vida=50 turnos=266 mortos=8 dado=124 tomado=5 mortes=0 itens=4 ouro=485 seg=2
+EVENTO andar 8 (4c): jogou potion of paralytic gas em Firefly
 EVENTO andar 8 (4c): comeu ration of food
-EVENTO andar 8 (4c): jogou potion of frost em swarm of flies
-JOGADOR andar=8 nome=4c nivel=7 vida=50 turnos=295 mortos=23 dado=522 tomado=20 mortes=0 itens=5 ouro=587 seg=5
-EVENTO andar 9 (4d): ABRIU porta trancada
-EVENTO andar 9 (4d): ABRIU porta trancada
+EVENTO andar 8 (4c): ABRIU porta trancada
+EVENTO andar 8 (4c): usou scroll of mirror image contra swarm of flies
+JOGADOR andar=8 nome=4c nivel=8 vida=55 turnos=348 mortos=24 dado=732 tomado=28 mortes=0 itens=8 ouro=485 seg=4
 EVENTO andar 9 (4d): comeu ration of food
-EVENTO andar 9 (4d): jogou potion of paralytic gas em swarm of flies
-EVENTO andar 9 (4d): desmontou itens: +13 fragmentos (tem 28)
+EVENTO andar 9 (4d): ABRIU porta trancada
+EVENTO andar 9 (4d): desmontou itens: +6 fragmentos (tem 16)
 EVENTO andar 9 (4d): FORJOU Adaga de Caça para Raro
-JOGADOR andar=9 nome=4d nivel=8 vida=55 turnos=385 mortos=31 dado=761 tomado=53 mortes=0 itens=9 ouro=587 seg=659
-JOGADOR fim (tempo acabou) ARCHER andar=9 nivel=8 mortes=16 primeira_morte_andar=2 faltou_comida=0 missoes=0/0 gastou=300 vendeu=0 runa=0 desmontou=4 forjou=1 poderes={Tiro Perfurante=30} alquimia={} portas=8 sementes=3 minutos=12 build=Adaga de Caça +2 | leather armor +1
+EVENTO andar 9 (4d): bebeu potion of strength
+JOGADOR andar=9 nome=4d nivel=8 vida=55 turnos=392 mortos=19 dado=413 tomado=35 mortes=0 itens=6 ouro=485 seg=5
+EVENTO andar 10 (4e): comeu ration of food
+EVENTO andar 10 (4e): usou potion of haste contra Firefly
+EVENTO andar 10 (4e): melhorou Adaga de Caça para +2
+EVENTO andar 10 (4e): bebeu Invisibilidade para fugir de Firefly
+EVENTO andar 10 (4e): leu Teleporte para fugir de Firefly
+EVENTO andar 10 (4e): leu scroll of terror contra Firefly
+EVENTO andar 10 (4e): comeu ration of food
+EVENTO andar 10 (4e): trocou de armadura: cloth armor -> leather armor +1
+EVENTO andar 10 (4e): jogou potion of liquid flame em swarm of flies
+EVENTO andar 10 (4e): ABRIU porta trancada
+EVENTO andar 10 (4e): ABRIU porta trancada
+EVENTO andar 10 (4e): ABRIU porta trancada
+EVENTO andar 10 (4e): comeu ration of food
+EVENTO andar 10 (4e): ABRIU porta trancada
+JOGADOR andar=10 nome=4e nivel=9 vida=60 turnos=664 mortos=29 dado=962 tomado=72 mortes=0 itens=12 ouro=557 seg=8
+EVENTO andar 11 (4f): jogou potion of liquid flame em Firefly
+EVENTO andar 11 (4f): jogou potion of frost em Firefly
+EVENTO andar 11 (4f): comeu ration of food
+JOGADOR andar=11 nome=4f nivel=10 vida=65 turnos=286 mortos=20 dado=642 tomado=11 mortes=0 itens=3 ouro=784 seg=3
+EVENTO andar 12 (4g): TRAVOU (não achou a escada para 4h): desce pela escada
+JOGADOR andar=12 nome=4g nivel=10 vida=65 turnos=51 mortos=4 dado=109 tomado=0 mortes=0 itens=2 ouro=784 seg=0
+EVENTO andar 13 (4h): melhorou leather armor para +2
+EVENTO andar 13 (4h): ABRIU porta trancada
+EVENTO andar 13 (4h): ABRIU porta trancada
+EVENTO andar 13 (4h): comeu mystery meat
+JOGADOR andar=13 nome=4h nivel=11 vida=70 turnos=276 mortos=12 dado=251 tomado=3 mortes=0 itens=8 ouro=898 seg=2
+EVENTO andar 14 (4i): comeu mystery meat
+EVENTO andar 14 (4i): subclasse MARKSMAN
+EVENTO andar 14 (4i): ABRIU porta trancada
+EVENTO andar 14 (4i): comeu mystery meat
+EVENTO andar 14 (4i): desmontou itens: +13 fragmentos (tem 14)
+EVENTO andar 14 (4i): ALQUIMIA: fez stewed meat
+EVENTO andar 14 (4i): ALQUIMIA: fez stewed meat
+JOGADOR andar=14 nome=4i nivel=12 vida=75 turnos=262 mortos=11 dado=241 tomado=12 mortes=0 itens=5 ouro=1004 seg=305
+JOGADOR fim (tempo acabou) ARCHER andar=14 nivel=12 mortes=1 primeira_morte_andar=5 faltou_comida=0 missoes=0/0 gastou=175 vendeu=0 runa=0 desmontou=5 forjou=1 poderes={Tiro Perfurante=55} alquimia={stewed meat=2} sem_tempo={pegar item=3; explorar=2; luta com Cockroach=1; luta com Firefly=2; luta com swarm of flies=2; ir à bancada=27} portas=11 sementes=4 minutos=6 build=Adaga de Caça +2 | leather armor +2
 AVISO erros registrados no teste: 0
 FIM

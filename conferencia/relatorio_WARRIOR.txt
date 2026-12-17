@@ -1,52 +1,169 @@
-JOGADOR inicio WARRIOR limite 12 min, runa: não tem
-JOGADOR andar=1 nome=Town nivel=1 vida=20 turnos=111 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=1
+JOGADOR inicio WARRIOR limite 6 min, runa: não tem
+JOGADOR andar=1 nome=Town nivel=1 vida=20 turnos=113 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=1
+EVENTO andar 2 (1): MORREU (nível 1, perto de marsupial rat, fazendo luta com marsupial rat, Rat Snake Log chão:14)
+EVENTO andar 2 (1): MORREU (nível 1, perto de sewer snake, fazendo luta com sewer snake, Snake Log chão:14)
 EVENTO andar 2 (1): melhorou worn shortsword para +1
-EVENTO andar 2 (1): bebeu potion of strength
-EVENTO andar 2 (1): MORREU (nível 1, perto de sewer snake, fazendo luta com sewer snake, Snake Log chão:1)
-JOGADOR andar=2 nome=1 nivel=2 vida=25 turnos=305 mortos=8 dado=56 tomado=30 mortes=1 itens=11 ouro=128 seg=5
+EVENTO andar 2 (1): bebeu Poção de Cura com 5/20 contra sewer snake
+EVENTO andar 2 (1): comeu ration of food
+EVENTO andar 2 (1): ABRIU porta trancada
+EVENTO andar 2 (1): usou scroll of retribution contra armored statue
+EVENTO andar 2 (1): MORREU (nível 2, perto de armored statue, fazendo luta com armored statue, ArmoredStatue Log chão:1)
+EVENTO andar 2 (1): MORREU (nível 2, perto de armored statue, fazendo luta com armored statue, ArmoredStatue Log chão:1)
+EVENTO andar 2 (1): MORREU (nível 2, perto de armored statue, fazendo luta com armored statue, ArmoredStatue Log chão:1)
+JOGADOR andar=2 nome=1 nivel=2 vida=25 turnos=520 mortos=9 dado=103 tomado=89 mortes=5 itens=12 ouro=0 seg=9
+EVENTO andar 3 (2): bebeu potion of strength
 EVENTO andar 3 (2): comeu ration of food
-EVENTO andar 3 (2): MORREU (nível 2, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm Swarm Swarm Log chão:6)
-EVENTO andar 3 (2): MORREU (nível 2, perto de Besta Tóxica, fazendo luta com Besta Tóxica, ToxicFrog Log chão:6)
-EVENTO andar 3 (2): melhorou cloth armor para +1
+EVENTO andar 3 (2): bebeu Poção de Cura com 10/30 contra slime
 EVENTO andar 3 (2): comeu ration of food
 EVENTO andar 3 (2): ABRIU porta trancada
-EVENTO andar 3 (2): bebeu Invisibilidade para fugir de Besta Tóxica
-JOGADOR andar=3 nome=2 nivel=4 vida=35 turnos=565 mortos=20 dado=273 tomado=89 mortes=2 itens=14 ouro=189 seg=11
-EVENTO andar 4 (3): comeu mystery meat
-EVENTO andar 4 (3): MORREU (nível 4, perto de sewer crab, fazendo luta com sewer crab, Crab Log chão:6)
+EVENTO andar 3 (2): melhorou cloth armor para +1
+JOGADOR andar=3 nome=2 nivel=4 vida=35 turnos=465 mortos=23 dado=345 tomado=70 mortes=0 itens=14 ouro=221 seg=6
 EVENTO andar 4 (3): comeu candy cane
-EVENTO andar 4 (3): melhorou worn shortsword para +2
-JOGADOR andar=4 nome=3 nivel=6 vida=45 turnos=591 mortos=22 dado=330 tomado=54 mortes=1 itens=6 ouro=274 seg=11
+EVENTO andar 4 (3): bebeu Poção de Cura com 13/40 contra Besta Tóxica
+EVENTO andar 4 (3): ABRIU porta trancada
+EVENTO andar 4 (3): comeu ration of food
+EVENTO andar 4 (3): ABRIU porta trancada
+EVENTO andar 4 (3): desmontou itens: +2 fragmentos (tem 2)
+EVENTO andar 4 (3): bebeu potion of strength
+JOGADOR andar=4 nome=3 nivel=6 vida=45 turnos=648 mortos=27 dado=402 tomado=98 mortes=0 itens=6 ouro=631 seg=9
 EVENTO andar 5 (4): comprou ration of food por 150
+EVENTO andar 5 (4): comprou ration of food por 150
+EVENTO andar 5 (4): comprou Fragmentos por 175
+EVENTO andar 5 (4): melhorou worn shortsword para +2
+EVENTO andar 5 (4): colocou ring of tenacity
 EVENTO andar 5 (4): comeu ration of food
-EVENTO andar 5 (4): bebeu potion of strength
-EVENTO andar 5 (4): jogou potion of toxic gas em swarm of flies
+EVENTO andar 5 (4): situação: esperar, alvo 231, herói em 853, vida 45/45
 EVENTO andar 5 (4): comeu ration of food
-JOGADOR andar=5 nome=4 nivel=6 vida=45 turnos=340 mortos=16 dado=257 tomado=40 mortes=0 itens=4 ouro=321 seg=6
-EVENTO andar 6 (4a): erro do jogador: java.util.ConcurrentModificationException em com.qsr.customspd.james.Explorador.addAll(Explorador.java:798)
+EVENTO andar 5 (4): situação: descer, alvo 231, herói em 853, vida 45/45
+EVENTO andar 5 (4): comeu mystery meat
+EVENTO andar 5 (4): situação: descer, alvo 231, herói em 853, vida 45/45
+EVENTO andar 5 (4): comeu mystery meat
+EVENTO andar 5 (4): situação: descer, alvo 231, herói em 853, vida 45/45
+EVENTO andar 5 (4): situação: descer, alvo 231, herói em 853, vida 45/45
+EVENTO andar 5 (4): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 5 (4): comeu ration of food
+EVENTO andar 5 (4): situação: descer, alvo 231, herói em 853, vida 45/45
+EVENTO andar 5 (4): situação: descer, alvo 231, herói em 853, vida 45/45
+EVENTO andar 5 (4): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 5 (4): comeu ration of food
+EVENTO andar 5 (4): situação: descer, alvo 231, herói em 853, vida 45/45
+EVENTO andar 5 (4): lento: 7949 quadros, 3991 decisões, relógio 3506, pronto=true ação=- fazendo descer alvo 231 herói em 853
+EVENTO andar 5 (4): TRAVOU (andar longo demais): desce pela escada
+JOGADOR andar=5 nome=4 nivel=6 vida=45 turnos=1760 mortos=7 dado=87 tomado=26 mortes=0 itens=5 ouro=156 seg=92
 EVENTO andar 6 (4a): melhorou cloth armor para +2
-EVENTO andar 6 (4a): trocou de armadura: cloth armor -> leather armor +3
-EVENTO andar 6 (4a): bebeu potion of strength
-EVENTO andar 6 (4a): comeu mystery meat
-EVENTO andar 6 (4a): usou potion of haste contra swarm of flies
-EVENTO andar 6 (4a): trocou de arma: worn shortsword -> dirk +0
-EVENTO andar 6 (4a): MORREU (nível 7, perto de ninguém, fazendo explorar, Log chão:14)
-EVENTO andar 6 (4a): trocou de arma: dirk -> worn shortsword +2
-EVENTO andar 6 (4a): bebeu Invisibilidade para fugir de Besta Tóxica
-EVENTO andar 6 (4a): trocou de arma: worn shortsword -> dirk +0
-EVENTO andar 6 (4a): trocou de arma: dirk -> worn shortsword +2
+EVENTO andar 6 (4a): FALTOU COMIDA (ganhou uma ração)
 EVENTO andar 6 (4a): comeu ration of food
-EVENTO andar 6 (4a): comeu mystery meat
-JOGADOR andar=6 nome=4a nivel=7 vida=50 turnos=620 mortos=28 dado=463 tomado=73 mortes=1 itens=12 ouro=436 seg=12
-EVENTO andar 7 (4b): comeu ration of food
-EVENTO andar 7 (4b): trocou de arma: worn shortsword -> dirk +0
+EVENTO andar 6 (4a): ABRIU porta trancada
+EVENTO andar 6 (4a): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 6 (4a): comeu ration of food
+JOGADOR andar=6 nome=4a nivel=7 vida=50 turnos=540 mortos=24 dado=383 tomado=62 mortes=0 itens=6 ouro=156 seg=7
+EVENTO andar 7 (4b): leu Mapeamento
 EVENTO andar 7 (4b): TRAVOU (não achou a escada para 4c): desce pela escada
-JOGADOR andar=7 nome=4b nivel=8 vida=55 turnos=275 mortos=4 dado=53 tomado=8 mortes=0 itens=4 ouro=436 seg=3
-EVENTO andar 8 (4c): trocou de arma: dirk -> worn shortsword +2
-EVENTO andar 8 (4c): ABRIU porta trancada
-EVENTO andar 8 (4c): desmontou itens: +15 fragmentos (tem 15)
-EVENTO andar 8 (4c): FORJOU worn shortsword para Raro
-JOGADOR andar=8 nome=4c nivel=8 vida=55 turnos=82 mortos=10 dado=193 tomado=9 mortes=0 itens=3 ouro=436 seg=666
-JOGADOR fim (tempo acabou) WARRIOR andar=8 nivel=8 mortes=5 primeira_morte_andar=2 faltou_comida=0 missoes=0/0 gastou=150 vendeu=0 runa=0 desmontou=3 forjou=1 poderes={} alquimia={} portas=2 sementes=3 minutos=12 build=worn shortsword +2 | leather armor +3
+JOGADOR andar=7 nome=4b nivel=7 vida=50 turnos=5 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=156 seg=0
+EVENTO andar 8 (4c): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 8 (4c): comeu ration of food
+EVENTO andar 8 (4c): bebeu Poção de Cura com 19/55 contra swarm of flies
+EVENTO andar 8 (4c): jogou potion of liquid flame em Firefly
+EVENTO andar 8 (4c): comeu ration of food
+EVENTO andar 8 (4c): bebeu Invisibilidade para fugir de Besta Tóxica
+EVENTO andar 8 (4c): MORREU (nível 8, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm Log Tenacity chão:2)
+EVENTO andar 8 (4c): comeu ration of food
+EVENTO andar 8 (4c): MORREU (nível 8, perto de Firefly, fazendo luta com Firefly, CustomMob Log Tenacity chão:2)
+EVENTO andar 8 (4c): MORREU (nível 8, perto de ninguém, fazendo pegar item, gás:ToxicGas Log Tenacity chão:2)
+EVENTO andar 8 (4c): MORREU (nível 9, perto de ninguém, fazendo pegar item, gás:ToxicGas Log Tenacity chão:2)
+EVENTO andar 8 (4c): situação: descanso, alvo 161, herói em 161, vida 4/60
+EVENTO andar 8 (4c): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 8 (4c): comeu ration of food
+EVENTO andar 8 (4c): MORREU (nível 9, perto de ninguém, fazendo explorar, gás:ToxicGas Log Tenacity chão:2)
+EVENTO andar 8 (4c): MORREU (nível 9, perto de ninguém, fazendo explorar, gás:ToxicGas Log Tenacity chão:2)
+EVENTO andar 8 (4c): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 8 (4c): comeu ration of food
+EVENTO andar 8 (4c): MORREU (nível 9, perto de ninguém, fazendo explorar, gás:ToxicGas Log Tenacity chão:2)
+EVENTO andar 8 (4c): MORREU (nível 9, perto de ninguém, fazendo explorar, gás:ToxicGas Log Tenacity chão:2)
+EVENTO andar 8 (4c): bebeu Poção de Cura com 12/60 contra swarm of flies
+EVENTO andar 8 (4c): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 8 (4c): comeu ration of food
+JOGADOR andar=8 nome=4c nivel=9 vida=60 turnos=1668 mortos=80 dado=1840 tomado=346 mortes=8 itens=8 ouro=156 seg=25
+EVENTO andar 9 (4d): ABRIU porta trancada
+EVENTO andar 9 (4d): comeu ration of food
+EVENTO andar 9 (4d): colocou o artefato master thieves' armband
+EVENTO andar 9 (4d): comeu candy cane
+EVENTO andar 9 (4d): ABRIU porta trancada
+EVENTO andar 9 (4d): trocou de armadura: cloth armor -> leather armor of corrosion +2
+EVENTO andar 9 (4d): colocou ring of luck
+EVENTO andar 9 (4d): situação: luta com sewer snake, alvo 242, herói em 277, vida 51/65
+EVENTO andar 9 (4d): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 9 (4d): comeu ration of food
+EVENTO andar 9 (4d): desmontou itens: +11 fragmentos (tem 23)
+EVENTO andar 9 (4d): FORJOU worn shortsword para Raro
+JOGADOR andar=9 nome=4d nivel=11 vida=70 turnos=978 mortos=48 dado=1328 tomado=147 mortes=0 itens=9 ouro=156 seg=16
+EVENTO andar 10 (4e): comeu mystery meat
+EVENTO andar 10 (4e): MORREU (nível 11, perto de Firefly, fazendo luta com Firefly, Log Tenacity Thievery chão:1)
+EVENTO andar 10 (4e): MORREU (nível 11, perto de Aranha tecelã, fazendo luta com Aranha tecelã, WebSpider Log Tenacity Thievery chão:29)
+EVENTO andar 10 (4e): ABRIU porta trancada
+EVENTO andar 10 (4e): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 10 (4e): comeu ration of food
+JOGADOR andar=10 nome=4e nivel=11 vida=70 turnos=475 mortos=35 dado=923 tomado=74 mortes=2 itens=9 ouro=322 seg=11
+EVENTO andar 11 (4f): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 11 (4f): comeu ration of food
+EVENTO andar 11 (4f): comeu ration of food
+EVENTO andar 11 (4f): situação: esperar, alvo 153, herói em 1378, vida 66/70
+EVENTO andar 11 (4f): comeu ration of food
+EVENTO andar 11 (4f): situação: descer, alvo 153, herói em 1379, vida 70/70
+EVENTO andar 11 (4f): situação: descer, alvo 153, herói em 1379, vida 70/70
+EVENTO andar 11 (4f): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 11 (4f): comeu ration of food
+EVENTO andar 11 (4f): situação: descer, alvo 153, herói em 1379, vida 70/70
+EVENTO andar 11 (4f): situação: esperar, alvo 153, herói em 1346, vida 58/70
+EVENTO andar 11 (4f): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 11 (4f): comeu ration of food
+EVENTO andar 11 (4f): situação: descer, alvo 153, herói em 1207, vida 65/70
+EVENTO andar 11 (4f): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 11 (4f): comeu ration of food
+EVENTO andar 11 (4f): situação: descer, alvo 153, herói em 1106, vida 70/70
+EVENTO andar 11 (4f): situação: descer, alvo 153, herói em 1139, vida 70/70
+EVENTO andar 11 (4f): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 11 (4f): comeu ration of food
+EVENTO andar 11 (4f): TRAVOU (andar longo demais): desce pela escada
+JOGADOR andar=11 nome=4f nivel=11 vida=70 turnos=1964 mortos=36 dado=1071 tomado=59 mortes=0 itens=4 ouro=322 seg=88
+EVENTO andar 12 (4g): TRAVOU (não achou a escada para 4h): desce pela escada
+JOGADOR andar=12 nome=4g nivel=11 vida=70 turnos=73 mortos=7 dado=265 tomado=30 mortes=0 itens=0 ouro=322 seg=1
+EVENTO andar 13 (4h): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 13 (4h): comeu ration of food
+EVENTO andar 13 (4h): melhorou worn shortsword para +3
+JOGADOR andar=13 nome=4h nivel=11 vida=70 turnos=363 mortos=13 dado=259 tomado=19 mortes=0 itens=5 ouro=322 seg=5
+EVENTO andar 14 (4i): subclasse BERSERKER
+EVENTO andar 14 (4i): comeu mystery meat
+EVENTO andar 14 (4i): comeu mystery meat
+EVENTO andar 14 (4i): comeu candy cane
+EVENTO andar 14 (4i): situação: descer, alvo 1567, herói em 511, vida 66/75
+EVENTO andar 14 (4i): situação: descer, alvo 1567, herói em 511, vida 75/75
+EVENTO andar 14 (4i): comeu ration of food
+EVENTO andar 14 (4i): situação: descer, alvo 1567, herói em 511, vida 75/75
+EVENTO andar 14 (4i): situação: descer, alvo 1567, herói em 511, vida 75/75
+EVENTO andar 14 (4i): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 14 (4i): comeu ration of food
+EVENTO andar 14 (4i): situação: esperar, alvo 1567, herói em 511, vida 75/75
+EVENTO andar 14 (4i): situação: esperar, alvo 1567, herói em 511, vida 75/75
+EVENTO andar 14 (4i): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 14 (4i): comeu ration of food
+EVENTO andar 14 (4i): situação: descer, alvo 1567, herói em 511, vida 75/75
+EVENTO andar 14 (4i): situação: descer, alvo 1567, herói em 511, vida 75/75
+EVENTO andar 14 (4i): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 14 (4i): comeu ration of food
+EVENTO andar 14 (4i): TRAVOU (andar longo demais): desce pela escada
+JOGADOR andar=14 nome=4i nivel=12 vida=75 turnos=1708 mortos=1 dado=24 tomado=49 mortes=0 itens=1 ouro=322 seg=75
+EVENTO andar 15 (4j): comprou ration of food por 150
+EVENTO andar 15 (4j): comprou ration of food por 150
+EVENTO andar 15 (4j): comeu ration of food
+EVENTO andar 15 (4j): bebeu Poção de Cura com 18/75 contra Fiddler Crab
+JOGADOR andar=15 nome=4j nivel=12 vida=75 turnos=309 mortos=12 dado=252 tomado=73 mortes=0 itens=5 ouro=190 seg=4
+EVENTO andar 16 (4k): ABRIU porta trancada
+EVENTO andar 16 (4k): comeu ration of food
+JOGADOR andar=16 nome=4k nivel=12 vida=75 turnos=264 mortos=13 dado=326 tomado=27 mortes=0 itens=6 ouro=190 seg=3
+EVENTO andar 17 (4l): TRAVOU (não achou a escada para 4m): desce pela escada
+JOGADOR andar=17 nome=4l nivel=12 vida=75 turnos=65 mortos=6 dado=104 tomado=19 mortes=0 itens=1 ouro=190 seg=0
+JOGADOR andar=18 nome=4m nivel=12 vida=75 turnos=4 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=190 seg=0
+JOGADOR fim (tempo acabou) WARRIOR andar=18 nivel=12 mortes=15 primeira_morte_andar=2 faltou_comida=19 missoes=0/0 gastou=775 vendeu=0 runa=0 desmontou=2 forjou=1 poderes={} alquimia={} sem_tempo={pegar item=6; descanso=1; explorar=2; luta com Cockroach=64; descer=4248; luta com swarm of flies=3} portas=9 sementes=3 minutos=6 build=worn shortsword +3 | leather armor of corrosion +2
 AVISO erros registrados no teste: 0
 FIM

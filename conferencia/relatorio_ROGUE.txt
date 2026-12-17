@@ -1,59 +1,301 @@
-JOGADOR inicio ROGUE limite 12 min, runa: não tem
-JOGADOR andar=1 nome=Town nivel=1 vida=20 turnos=113 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=1
-EVENTO andar 2 (1): MORREU (nível 1, perto de sewer snake, fazendo luta com sewer snake, Snake cloakRecharge Log chão:6)
+JOGADOR inicio ROGUE limite 6 min, runa: não tem
+JOGADOR andar=1 nome=Town nivel=1 vida=20 turnos=112 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=1
+EVENTO andar 2 (1): trocou de arma: dagger -> shortsword +1
+EVENTO andar 2 (1): ABRIU porta trancada
+EVENTO andar 2 (1): melhorou cloth armor para +1
+EVENTO andar 2 (1): trocou de arma: shortsword -> dagger +0
+EVENTO andar 2 (1): trocou de arma: dagger -> shortsword +1
+EVENTO andar 2 (1): trocou de arma: shortsword -> dagger +0
+EVENTO andar 2 (1): trocou de arma: dagger -> shortsword +1
+EVENTO andar 2 (1): trocou de arma: shortsword -> dagger +0
+EVENTO andar 2 (1): trocou de arma: dagger -> shortsword +1
+EVENTO andar 2 (1): trocou de arma: shortsword -> dagger +0
+EVENTO andar 2 (1): trocou de arma: dagger -> shortsword +1
+EVENTO andar 2 (1): trocou de arma: shortsword -> dagger +0
+EVENTO andar 2 (1): trocou de arma: dagger -> shortsword +1
+EVENTO andar 2 (1): trocou de arma: shortsword -> dagger +0
 EVENTO andar 2 (1): comeu ration of food
-JOGADOR andar=2 nome=1 nivel=2 vida=25 turnos=576 mortos=11 dado=94 tomado=65 mortes=1 itens=8 ouro=0 seg=11
-EVENTO andar 3 (2): MORREU (nível 2, perto de Besta Tóxica, fazendo luta com Besta Tóxica, ToxicFrog Crab cloakRecharge Log CachedRationsDropped chão:6)
-EVENTO andar 3 (2): MORREU (nível 2, perto de sewer crab, fazendo luta com sewer crab, Crab gás:ToxicGas cloakRecharge Log CachedRationsDropped chão:6)
-EVENTO andar 3 (2): jogou potion of toxic gas em slime
-EVENTO andar 3 (2): jogou potion of liquid flame em slime
-EVENTO andar 3 (2): comeu ration of food
-EVENTO andar 3 (2): MORREU (nível 3, perto de Besta Tóxica, fazendo luta com Cockroach, ToxicFrog CustomMob cloakRecharge Log CachedRationsDropped chão:1)
-EVENTO andar 3 (2): MORREU (nível 3, perto de Besta Tóxica, fazendo luta com Besta Tóxica, ToxicFrog CustomMob cloakRecharge Log CachedRationsDropped chão:1)
-EVENTO andar 3 (2): MORREU (nível 3, perto de Cockroach, fazendo luta com Besta Tóxica, CustomMob gás:ToxicGas cloakRecharge Log CachedRationsDropped chão:1)
-EVENTO andar 3 (2): MORREU (nível 3, perto de sewer crab, fazendo luta com sewer crab, Crab cloakRecharge Log CachedRationsDropped chão:1)
-EVENTO andar 3 (2): MORREU (nível 4, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm Swarm cloakRecharge Log CachedRationsDropped chão:1)
-EVENTO andar 3 (2): MORREU (nível 4, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm Swarm Swarm cloakRecharge Log CachedRationsDropped chão:1)
-EVENTO andar 3 (2): MORREU (nível 4, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm Swarm cloakRecharge Log CachedRationsDropped chão:1)
-EVENTO andar 3 (2): bebeu potion of experience
-EVENTO andar 3 (2): comeu candy cane
-EVENTO andar 3 (2): ABRIU porta trancada
+JOGADOR andar=2 nome=1 nivel=2 vida=25 turnos=348 mortos=8 dado=74 tomado=31 mortes=0 itens=11 ouro=0 seg=5
+EVENTO andar 3 (2): trocou de arma: dagger -> shortsword +1
+EVENTO andar 3 (2): usou scroll of retribution contra swarm of flies
+EVENTO andar 3 (2): trocou de arma: shortsword -> dagger +0
 EVENTO andar 3 (2): bebeu potion of strength
-EVENTO andar 3 (2): MORREU (nível 5, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm Swarm cloakRecharge Log CachedRationsDropped chão:1)
-EVENTO andar 3 (2): MORREU (nível 5, perto de sewer crab, fazendo luta com sewer crab, Crab gás:Vines cloakRecharge Log CachedRationsDropped Roots chão:29)
-EVENTO andar 3 (2): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 3 (2): trocou de arma: dagger -> shortsword +1
+EVENTO andar 3 (2): bebeu Poção de Cura com 8/25 contra Besta Tóxica
+EVENTO andar 3 (2): melhorou shortsword para +2
 EVENTO andar 3 (2): comeu ration of food
-EVENTO andar 3 (2): situação: descanso, alvo 1236, herói em 1236, vida 19/40
-EVENTO andar 3 (2): MORREU (nível 6, perto de Besta Tóxica, fazendo luta com Besta Tóxica, ToxicFrog CustomMob cloakRecharge Log CachedRationsDropped chão:2)
-EVENTO andar 3 (2): TRAVOU (morreu 12 vezes aqui (último: Besta Tóxica)): desce pela escada
-JOGADOR andar=3 nome=2 nivel=6 vida=45 turnos=1050 mortos=41 dado=519 tomado=219 mortes=12 itens=8 ouro=0 seg=23
-EVENTO andar 4 (3): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 4 (3): comeu ration of food
-EVENTO andar 4 (3): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 4 (3): comeu ration of food
-EVENTO andar 4 (3): jogou potion of toxic gas em swarm of flies
-EVENTO andar 4 (3): MORREU (nível 6, perto de ninguém, fazendo pegar item, gás:ToxicGas cloakRecharge Log CachedRationsDropped chão:2)
+EVENTO andar 3 (2): MORREU (nível 3, perto de ninguém, fazendo pegar item, gás:ToxicGas cloakRecharge Log CachedRationsDropped chão:29)
+EVENTO andar 3 (2): MORREU (nível 3, perto de ninguém, fazendo pegar item, gás:ToxicGas cloakRecharge Log CachedRationsDropped chão:29)
+EVENTO andar 3 (2): comeu ration of food
+EVENTO andar 3 (2): MORREU (nível 4, perto de slime, fazendo luta com slime, Slime cloakRecharge Log CachedRationsDropped chão:29)
+EVENTO andar 3 (2): comeu candy cane
+EVENTO andar 3 (2): situação: descanso, alvo 642, herói em 971, vida 26/35
+EVENTO andar 3 (2): MORREU (nível 4, perto de ninguém, fazendo pegar item, gás:ToxicGas cloakRecharge Log CachedRationsDropped chão:29)
+EVENTO andar 3 (2): MORREU (nível 4, perto de marsupial rat, fazendo luta com swarm of flies, Rat Rat cloakRecharge Log CachedRationsDropped chão:1)
+EVENTO andar 3 (2): comeu ration of food
+JOGADOR andar=3 nome=2 nivel=5 vida=40 turnos=1463 mortos=34 dado=494 tomado=187 mortes=5 itens=12 ouro=57 seg=28
 EVENTO andar 4 (3): comeu mystery meat
 EVENTO andar 4 (3): ABRIU porta trancada
-EVENTO andar 4 (3): comeu small food ration
-EVENTO andar 4 (3): situação: descanso, alvo 232, herói em 232, vida 22/45
+EVENTO andar 4 (3): melhorou cloth armor para +2
 EVENTO andar 4 (3): FALTOU COMIDA (ganhou uma ração)
 EVENTO andar 4 (3): comeu ration of food
-EVENTO andar 4 (3): MORREU (nível 7, perto de Cockroach, fazendo luta com Cockroach, CustomMob cloakRecharge Log CachedRationsDropped Ooze chão:6)
-EVENTO andar 4 (3): bebeu Poção de Cura com 15/50 contra sewer crab
-EVENTO andar 4 (3): melhorou dagger para +1
-EVENTO andar 4 (3): FALTOU COMIDA (ganhou uma ração)
 EVENTO andar 4 (3): ABRIU porta trancada
 EVENTO andar 4 (3): comeu ration of food
-EVENTO andar 4 (3): comeu candy cane
-JOGADOR andar=4 nome=3 nivel=7 vida=50 turnos=1464 mortos=38 dado=555 tomado=171 mortes=2 itens=17 ouro=185 seg=28
+EVENTO andar 4 (3): desmontou itens: +7 fragmentos (tem 7)
+EVENTO andar 4 (3): bebeu potion of strength
+JOGADOR andar=4 nome=3 nivel=7 vida=50 turnos=549 mortos=29 dado=430 tomado=62 mortes=0 itens=11 ouro=211 seg=10
 EVENTO andar 5 (4): comprou ration of food por 150
-EVENTO andar 5 (4): melhorou cloth armor para +1
-EVENTO andar 5 (4): usou scroll of mirror image contra slime
-EVENTO andar 5 (4): comeu ration of food
-EVENTO andar 5 (4): ABRIU porta trancada
-EVENTO andar 5 (4): desmontou itens: +14 fragmentos (tem 14)
-JOGADOR andar=5 nome=4 nivel=8 vida=55 turnos=340 mortos=16 dado=223 tomado=29 mortes=0 itens=9 ouro=35 seg=654
-JOGADOR fim (tempo acabou) ROGUE andar=5 nivel=8 mortes=15 primeira_morte_andar=2 faltou_comida=5 missoes=0/0 gastou=150 vendeu=0 runa=0 desmontou=4 forjou=0 poderes={} alquimia={} portas=4 sementes=8 minutos=12 build=dagger +1 | cloth armor +1
+EVENTO andar 5 (4): bebeu Poção de Cura com 16/50 contra swarm of flies
+EVENTO andar 5 (4): trocou de armadura: cloth armor -> leather armor of corrosion +1
+EVENTO andar 5 (4): bebeu potion of experience
+JOGADOR andar=5 nome=4 nivel=8 vida=55 turnos=195 mortos=15 dado=221 tomado=63 mortes=0 itens=6 ouro=146 seg=4
+EVENTO andar 6 (4a): comeu ration of food
+EVENTO andar 6 (4a): ABRIU porta trancada
+EVENTO andar 6 (4a): usou potion of haste contra animated statue
+EVENTO andar 6 (4a): comeu ration of food
+EVENTO andar 6 (4a): jogou potion of toxic gas em swarm of flies
+EVENTO andar 6 (4a): comeu ration of food
+JOGADOR andar=6 nome=4a nivel=9 vida=60 turnos=671 mortos=25 dado=384 tomado=42 mortes=0 itens=4 ouro=409 seg=12
+EVENTO andar 7 (4b): TRAVOU (não achou a escada para 4c): desce pela escada
+JOGADOR andar=7 nome=4b nivel=9 vida=60 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=409 seg=0
+EVENTO andar 8 (4c): MORREU (nível 9, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm Swarm cloakRecharge Log CachedRationsDropped chão:29)
+EVENTO andar 8 (4c): bebeu Poção de Cura com 6/60 contra Cockroach
+EVENTO andar 8 (4c): jogou potion of toxic gas em Firefly
+EVENTO andar 8 (4c): jogou potion of toxic gas em Firefly
+EVENTO andar 8 (4c): jogou potion of frost em Firefly
+EVENTO andar 8 (4c): MORREU (nível 9, perto de wraith, fazendo luta com wraith, Wraith Wraith Wraith Wraith cloakRecharge Log CachedRationsDropped Ooze chão:2)
+EVENTO andar 8 (4c): MORREU (nível 9, perto de wraith, fazendo luta com wraith, Wraith Wraith Wraith Wraith cloakRecharge Log CachedRationsDropped Ooze chão:2)
+EVENTO andar 8 (4c): MORREU (nível 9, perto de wraith, fazendo luta com wraith, Wraith Wraith cloakRecharge Log CachedRationsDropped Ooze chão:2)
+EVENTO andar 8 (4c): usou scroll of mirror image contra Firefly
+EVENTO andar 8 (4c): comeu chargrilled meat
+EVENTO andar 8 (4c): comeu mystery meat
+EVENTO andar 8 (4c): MORREU (nível 10, perto de Firefly, fazendo luta com Firefly, CustomMob ToxicFrog cloakRecharge Log CachedRationsDropped Ooze chão:6)
+EVENTO andar 8 (4c): comeu mystery meat
+EVENTO andar 8 (4c): MORREU (nível 10, perto de ninguém, fazendo pisar no capim (sementes), cloakRecharge Log CachedRationsDropped chão:2)
+EVENTO andar 8 (4c): ABRIU porta trancada
+EVENTO andar 8 (4c): ABRIU porta trancada
+EVENTO andar 8 (4c): jogou potion of paralytic gas em Firefly
+EVENTO andar 8 (4c): comeu mystery meat
+JOGADOR andar=8 nome=4c nivel=10 vida=65 turnos=692 mortos=49 dado=1001 tomado=252 mortes=6 itens=11 ouro=409 seg=16
+EVENTO andar 9 (4d): comeu mystery meat
+EVENTO andar 9 (4d): comeu small food ration
+EVENTO andar 9 (4d): comeu small food ration
+EVENTO andar 9 (4d): comeu ration of food
+EVENTO andar 9 (4d): bebeu Poção de Cura com 22/65 contra Cockroach
+EVENTO andar 9 (4d): ABRIU porta trancada
+EVENTO andar 9 (4d): desmontou itens: +13 fragmentos (tem 20)
+EVENTO andar 9 (4d): FORJOU shortsword para Raro
+EVENTO andar 9 (4d): ABRIU porta trancada
+JOGADOR andar=9 nome=4d nivel=11 vida=70 turnos=785 mortos=28 dado=672 tomado=52 mortes=0 itens=16 ouro=518 seg=15
+EVENTO andar 10 (4e): jogou potion of frost em swarm of flies
+EVENTO andar 10 (4e): jogou potion of paralytic gas em swarm of flies
+EVENTO andar 10 (4e): bebeu Poção de Cura com 18/70 contra Firefly
+EVENTO andar 10 (4e): comeu small food ration
+EVENTO andar 10 (4e): ABRIU porta trancada
+EVENTO andar 10 (4e): ABRIU porta trancada
+EVENTO andar 10 (4e): comeu small food ration
+EVENTO andar 10 (4e): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 10 (4e): comeu ration of food
+JOGADOR andar=10 nome=4e nivel=11 vida=70 turnos=702 mortos=37 dado=999 tomado=134 mortes=0 itens=6 ouro=777 seg=13
+EVENTO andar 11 (4f): comeu mystery meat
+EVENTO andar 11 (4f): bebeu Poção de Cura com 3/70 contra swarm of flies
+EVENTO andar 11 (4f): jogou potion of frost em Firefly
+EVENTO andar 11 (4f): comeu ration of food
+JOGADOR andar=11 nome=4f nivel=11 vida=70 turnos=225 mortos=16 dado=446 tomado=53 mortes=0 itens=4 ouro=777 seg=4
+EVENTO andar 12 (4g): TRAVOU (não achou a escada para 4h): desce pela escada
+JOGADOR andar=12 nome=4g nivel=11 vida=70 turnos=81 mortos=7 dado=178 tomado=5 mortes=0 itens=0 ouro=777 seg=1
+EVENTO andar 13 (4h): comeu ration of food
+EVENTO andar 13 (4h): bebeu Invisibilidade para fugir de giant piranha
+EVENTO andar 13 (4h): leu Teleporte para fugir de giant piranha
+EVENTO andar 13 (4h): subclasse ASSASSIN
+JOGADOR andar=13 nome=4h nivel=12 vida=75 turnos=343 mortos=19 dado=413 tomado=88 mortes=0 itens=10 ouro=905 seg=6
+EVENTO andar 14 (4i): comeu ration of food
+EVENTO andar 14 (4i): comeu mystery meat
+EVENTO andar 14 (4i): melhorou leather armor of corrosion para +2
+EVENTO andar 14 (4i): comeu mystery meat
+JOGADOR andar=14 nome=4i nivel=12 vida=75 turnos=684 mortos=15 dado=322 tomado=17 mortes=0 itens=9 ouro=1075 seg=12
+EVENTO andar 15 (4j): comprou ration of food por 150
+EVENTO andar 15 (4j): comprou ration of food por 150
+EVENTO andar 15 (4j): comprou scroll of upgrade por 600
+EVENTO andar 15 (4j): melhorou shortsword para +3
+EVENTO andar 15 (4j): comeu ration of food
+EVENTO andar 15 (4j): comeu ration of food
+JOGADOR andar=15 nome=4j nivel=12 vida=75 turnos=469 mortos=24 dado=354 tomado=41 mortes=0 itens=8 ouro=551 seg=8
+EVENTO andar 16 (4k): comeu ration of food
+EVENTO andar 16 (4k): comeu ration of food
+EVENTO andar 16 (4k): ABRIU porta trancada
+EVENTO andar 16 (4k): comeu ration of food
+EVENTO andar 16 (4k): situação: explorar, alvo 235, herói em 313, vida 59/75
+EVENTO andar 16 (4k): comeu mystery meat
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo explorar, cloakRecharge Log CachedRationsDropped Burning chão:9)
+EVENTO andar 16 (4k): comeu mystery meat
+EVENTO andar 16 (4k): comeu mystery meat
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo descer, cloakRecharge Log CachedRationsDropped chão:2)
+JOGADOR andar=16 nome=4k nivel=12 vida=75 turnos=1357 mortos=31 dado=711 tomado=205 mortes=2 itens=15 ouro=923 seg=26
+EVENTO andar 17 (4l): comeu mystery meat
+EVENTO andar 17 (4l): MORREU (nível 12, perto de ninguém, fazendo explorar, cloakRecharge Log CachedRationsDropped chão:1)
+EVENTO andar 17 (4l): comeu mystery meat
+EVENTO andar 17 (4l): comeu mystery meat
+EVENTO andar 17 (4l): TRAVOU (não achou a escada para 4m): desce pela escada
+JOGADOR andar=17 nome=4l nivel=12 vida=75 turnos=550 mortos=4 dado=85 tomado=33 mortes=1 itens=2 ouro=923 seg=9
+EVENTO andar 18 (4m): comeu mystery meat
+EVENTO andar 18 (4m): usou scroll of mirror image contra Firefly
+EVENTO andar 18 (4m): comeu mystery meat
+EVENTO andar 18 (4m): ABRIU porta trancada
+EVENTO andar 18 (4m): usou potion of haste contra Firefly
+EVENTO andar 18 (4m): comeu mystery meat
+EVENTO andar 18 (4m): ABRIU porta trancada
+EVENTO andar 18 (4m): ABRIU porta trancada
+EVENTO andar 18 (4m): ABRIU porta trancada
+EVENTO andar 18 (4m): ABRIU porta trancada
+EVENTO andar 18 (4m): bebeu potion of experience
+JOGADOR andar=18 nome=4m nivel=13 vida=80 turnos=480 mortos=19 dado=382 tomado=49 mortes=0 itens=15 ouro=1184 seg=8
+EVENTO andar 19 (4n): leu Mapeamento
+EVENTO andar 19 (4n): comeu candy cane
+EVENTO andar 19 (4n): ABRIU porta trancada
+EVENTO andar 19 (4n): comeu frozen carpaccio
+JOGADOR andar=19 nome=4n nivel=13 vida=80 turnos=317 mortos=13 dado=246 tomado=28 mortes=0 itens=7 ouro=1367 seg=8
+EVENTO andar 20 (4o): usou potion of haste contra Firefly
+EVENTO andar 20 (4o): ABRIU porta trancada
+EVENTO andar 20 (4o): melhorou leather armor of corrosion para +3
+EVENTO andar 20 (4o): comeu frozen carpaccio
+EVENTO andar 20 (4o): ABRIU porta trancada
+EVENTO andar 20 (4o): ABRIU porta trancada
+EVENTO andar 20 (4o): colocou ring of haste
+JOGADOR andar=20 nome=4o nivel=13 vida=80 turnos=247 mortos=13 dado=331 tomado=28 mortes=0 itens=9 ouro=1438 seg=4
+EVENTO andar 21 (4p): comeu ration of food
+EVENTO andar 21 (4p): ABRIU porta trancada
+EVENTO andar 21 (4p): comeu ration of food
+JOGADOR andar=21 nome=4p nivel=13 vida=80 turnos=366 mortos=17 dado=405 tomado=28 mortes=0 itens=8 ouro=1857 seg=7
+EVENTO andar 22 (4q): leu Mapeamento
+EVENTO andar 22 (4q): TRAVOU (não achou a escada para 4r): desce pela escada
+JOGADOR andar=22 nome=4q nivel=13 vida=80 turnos=30 mortos=4 dado=60 tomado=11 mortes=0 itens=0 ouro=1980 seg=0
+JOGADOR andar=23 nome=4r nivel=13 vida=80 turnos=142 mortos=15 dado=433 tomado=6 mortes=0 itens=4 ouro=2428 seg=3
+EVENTO andar 24 (4s): mochila cheia: largou mail armor of stench
+EVENTO andar 24 (4s): jogou potion of liquid flame em swarm of flies
+EVENTO andar 24 (4s): jogou potion of liquid flame em swarm of flies
+EVENTO andar 24 (4s): comeu candy cane
+EVENTO andar 24 (4s): leu Remover Maldição
+EVENTO andar 24 (4s): leu Remover Maldição
+EVENTO andar 24 (4s): leu Remover Maldição
+EVENTO andar 24 (4s): leu Remover Maldição
+EVENTO andar 24 (4s): ABRIU porta trancada
+JOGADOR andar=24 nome=4s nivel=13 vida=80 turnos=293 mortos=18 dado=385 tomado=60 mortes=0 itens=6 ouro=2848 seg=6
+EVENTO andar 25 (4t): comprou scroll of upgrade por 600
+EVENTO andar 25 (4t): comprou ring of tenacity por 1500
+EVENTO andar 25 (4t): comprou Fragmentos por 175
+EVENTO andar 25 (4t): melhorou sacrificial shortsword para +4
+EVENTO andar 25 (4t): colocou ring of tenacity
+EVENTO andar 25 (4t): comeu candy cane
+EVENTO andar 25 (4t): melhorou leather armor of corrosion para +4
+EVENTO andar 25 (4t): bebeu Poção de Cura com 24/80 contra gnoll scout
+EVENTO andar 25 (4t): bebeu Poção de Cura com 22/80 contra giant piranha
+EVENTO andar 25 (4t): leu Teleporte para fugir de giant piranha
+EVENTO andar 25 (4t): leu scroll of terror contra giant piranha
+EVENTO andar 25 (4t): comeu mystery meat
+EVENTO andar 25 (4t): usou scroll of mirror image contra swarm of flies
+EVENTO andar 25 (4t): comeu ration of food
+EVENTO andar 25 (4t): situação: descanso, alvo 201, herói em 163, vida 54/80
+EVENTO andar 25 (4t): comeu ration of food
+JOGADOR andar=25 nome=4t nivel=14 vida=85 turnos=957 mortos=34 dado=1043 tomado=212 mortes=0 itens=10 ouro=1268 seg=17
+EVENTO andar 26 (4z0): comeu ration of food
+EVENTO andar 26 (4z0): comeu ration of food
+EVENTO andar 26 (4z0): situação: descanso, alvo 573, herói em 543, vida 50/85
+EVENTO andar 26 (4z0): comeu ration of food
+EVENTO andar 26 (4z0): MORREU (nível 14, perto de ninguém, fazendo pegar item, cloakRecharge Log CachedRationsDropped Haste Tenacity Ooze Burning Bless chão:9)
+JOGADOR andar=26 nome=4z0 nivel=14 vida=85 turnos=1056 mortos=34 dado=941 tomado=146 mortes=1 itens=4 ouro=2012 seg=20
+EVENTO andar 27 (5): comeu frozen carpaccio
+EVENTO andar 27 (5): comeu chargrilled meat
+EVENTO andar 27 (5): comeu chargrilled meat
+EVENTO andar 27 (5): comeu ration of food
+EVENTO andar 27 (5): situação: descanso, alvo 720, herói em 720, vida 47/85
+EVENTO andar 27 (5): TRAVOU (não achou a escada para 6): desce pela escada
+JOGADOR andar=27 nome=5 nivel=14 vida=85 turnos=915 mortos=8 dado=315 tomado=84 mortes=0 itens=0 ouro=2012 seg=16
+EVENTO andar 28 (6): foi ao povoado Carn Dubh
+JOGADOR andar=28 nome=6 nivel=14 vida=85 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=2012 seg=0
+EVENTO andar 0 (CarnDubh): aceitou missão de Irmão Fergus (Você tem 0 de 1.)
+EVENTO andar 0 (CarnDubh): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 0 (CarnDubh): aceitou missão de Morag, a Coveira (Inimigos derrotados: 0 de 25.)
+EVENTO andar 0 (CarnDubh): comeu ration of food
+EVENTO andar 0 (CarnDubh): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 0 (CarnDubh): voltou do povoado
+JOGADOR andar=0 nome=CarnDubh nivel=14 vida=85 turnos=365 mortos=0 dado=0 tomado=13 mortes=0 itens=0 ouro=2012 seg=6
+EVENTO andar 28 (6): voltou para um andar já visitado
+EVENTO andar 28 (6): comeu ration of food
+EVENTO andar 28 (6): vendeu dirk por 40
+EVENTO andar 28 (6): vendeu sickle por 80
+EVENTO andar 28 (6): vendeu dirk por 40
+EVENTO andar 28 (6): vendeu shortsword por 80
+EVENTO andar 28 (6): vendeu spear por 80
+EVENTO andar 28 (6): vendeu runic blade por 80
+EVENTO andar 28 (6): vendeu scale armor por 80
+EVENTO andar 28 (6): vendeu leather armor por 80
+EVENTO andar 28 (6): vendeu ring of wealth por 37
+EVENTO andar 28 (6): vendeu ring of sorcery por 150
+EVENTO andar 28 (6): comprou small food ration por 100
+EVENTO andar 28 (6): comprou small food ration por 100
+EVENTO andar 28 (6): comprou potion of healing por 300
+EVENTO andar 28 (6): comprou potion of healing por 300
+EVENTO andar 28 (6): comprou potion of healing por 300
+EVENTO andar 28 (6): comeu small food ration
+EVENTO andar 28 (6): melhorou sacrificial shortsword para +5
+EVENTO andar 28 (6): comeu small food ration
+EVENTO andar 28 (6): bebeu Poção de Cura com 25/85 contra skeleton
+EVENTO andar 28 (6): bebeu potion of strength
+EVENTO andar 28 (6): comeu ration of food
+EVENTO andar 28 (6): comeu candy cane
+EVENTO andar 28 (6): bebeu Poção de Cura com 29/90 contra skeleton
+EVENTO andar 28 (6): situação: descanso, alvo 777, herói em 737, vida 33/90
+EVENTO andar 28 (6): MORREU (nível 15, perto de ninguém, fazendo descer, cloakRecharge Log CachedRationsDropped Haste Tenacity Ooze chão:2)
+EVENTO andar 28 (6): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 28 (6): comeu ration of food
+EVENTO andar 28 (6): MORREU (nível 15, perto de skeleton, fazendo luta com skeleton, Skeleton cloakRecharge Log CachedRationsDropped Haste Tenacity chão:9)
+EVENTO andar 28 (6): MORREU (nível 15, perto de ninguém, fazendo descer, cloakRecharge Log CachedRationsDropped Haste Tenacity Ooze chão:1)
+JOGADOR andar=28 nome=6 nivel=15 vida=90 turnos=1308 mortos=37 dado=1676 tomado=346 mortes=3 itens=8 ouro=1779 seg=27
+EVENTO andar 29 (7): foi ao povoado Carn Dubh
+JOGADOR andar=29 nome=7 nivel=15 vida=90 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1779 seg=0
+EVENTO andar 0 (CarnDubh): melhorou leather armor of corrosion para +5
+EVENTO andar 0 (CarnDubh): voltou do povoado
+JOGADOR andar=0 nome=CarnDubh nivel=15 vida=90 turnos=16 mortos=0 dado=0 tomado=5 mortes=0 itens=1 ouro=1779 seg=0
+EVENTO andar 29 (7): voltou para um andar já visitado
+EVENTO andar 29 (7): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 29 (7): comeu ration of food
+EVENTO andar 29 (7): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 29 (7): comeu ration of food
+EVENTO andar 29 (7): comeu candy cane
+EVENTO andar 29 (7): situação: descanso, alvo 521, herói em 521, vida 62/90
+EVENTO andar 29 (7): jogou potion of frost em prison guard
+EVENTO andar 29 (7): MORREU (nível 16, perto de ninguém, fazendo luta com DM-100, cloakRecharge Log CachedRationsDropped Haste Tenacity Recharging Ooze chão:1)
+EVENTO andar 29 (7): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 29 (7): comeu ration of food
+EVENTO andar 29 (7): MORREU (nível 16, perto de prison guard, fazendo luta com prison guard, Guard gás:ToxicGas cloakRecharge Log CachedRationsDropped Haste Tenacity chão:6)
+EVENTO andar 29 (7): MORREU (nível 16, perto de Master, fazendo luta com Master, CustomMob gás:ToxicGas cloakRecharge Log CachedRationsDropped Haste Tenacity chão:6)
+EVENTO andar 29 (7): MORREU (nível 16, perto de ninguém, fazendo pegar item, gás:ToxicGas cloakRecharge Log CachedRationsDropped Haste Tenacity chão:6)
+EVENTO andar 29 (7): MORREU (nível 16, perto de ninguém, fazendo pegar item, gás:ToxicGas cloakRecharge Log CachedRationsDropped Haste Tenacity chão:29)
+EVENTO andar 29 (7): MORREU (nível 16, perto de ninguém, fazendo pegar item, gás:ToxicGas cloakRecharge Log CachedRationsDropped Haste Tenacity chão:29)
+EVENTO andar 29 (7): MORREU (nível 16, perto de ninguém, fazendo pegar item, gás:ToxicGas cloakRecharge Log CachedRationsDropped Haste Tenacity chão:29)
+EVENTO andar 29 (7): usou scroll of mirror image contra Carcereiro das Correntes
+EVENTO andar 29 (7): MORREU (nível 17, perto de ninguém, fazendo pegar item, gás:ToxicGas cloakRecharge Log CachedRationsDropped Haste Tenacity Recharging chão:29)
+EVENTO andar 29 (7): MORREU (nível 17, perto de ninguém, fazendo pegar item, gás:ToxicGas cloakRecharge Log CachedRationsDropped Haste Tenacity FOME chão:29)
+EVENTO andar 29 (7): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 29 (7): comeu ration of food
+EVENTO andar 29 (7): jogou potion of liquid flame em prison guard
+EVENTO andar 29 (7): situação: descanso, alvo 763, herói em 762, vida 28/100
+EVENTO andar 29 (7): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 29 (7): comeu ration of food
+EVENTO andar 29 (7): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 29 (7): comeu ration of food
+EVENTO andar 29 (7): MORREU (nível 18, perto de crazy thief, fazendo luta com crazy thief, Thief Guard cloakRecharge Log CachedRationsDropped Haste Tenacity chão:1)
+EVENTO andar 29 (7): MORREU (nível 18, perto de DM-100, fazendo luta com DM-100, cloakRecharge Log CachedRationsDropped Haste Tenacity CircleBack chão:1)
+JOGADOR andar=29 nome=7 nivel=18 vida=105 turnos=2187 mortos=38 dado=1826 tomado=461 mortes=11 itens=11 ouro=1779 seg=43
+EVENTO andar 30 (8): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 30 (8): comeu ration of food
+EVENTO andar 30 (8): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 30 (8): comeu ration of food
+EVENTO andar 30 (8): MORREU (nível 18, perto de ninguém, fazendo explorar, cloakRecharge Log CachedRationsDropped Haste Tenacity chão:14)
+EVENTO andar 30 (8): leu Teleporte para fugir de prison guard
+EVENTO andar 30 (8): melhorou shortsword para +6
+JOGADOR andar=30 nome=8 nivel=19 vida=110 turnos=483 mortos=7 dado=372 tomado=90 mortes=1 itens=7 ouro=1779 seg=9
+JOGADOR fim (tempo acabou) ROGUE andar=30 nivel=19 mortes=30 primeira_morte_andar=3 faltou_comida=13 missoes=0/2 gastou=4425 vendeu=747 runa=0 desmontou=6 forjou=1 poderes={} alquimia={} sem_tempo={luta com skeleton=1; luta com crazy thief=2; pegar item=7; explorar=1; luta com Cockroach=1; luta com gnoll scout=1; luta com Firefly=6; luta com sewer crab=2; luta com Novice Wanderer=1; ir ao caldeirão=27; luta com prison guard=1; descanso=4; luta com Master=1; luta com slime=1; descer=2; luta com swarm of flies=3; ir à bancada=27; luta com Aranha tecelã=1; luta com Fiddler Crab=2} portas=22 sementes=14 minutos=6 build=shortsword +6 | leather armor of corrosion +5
 AVISO erros registrados no teste: 0
 FIM
