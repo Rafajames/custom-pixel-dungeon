@@ -192,7 +192,8 @@ public class Explorador {
 		}
 
 		// preso (raízes, teia) ou o último passo não gastou tempo: espera um turno
-		if (hero.rooted || hero.paralysed > 0 || (Statistics.duration == lastDuration && ++noTime >= 3)) {
+		boolean adjacent = enemy != null && Dungeon.level.adjacent(hero.pos, enemy.pos);
+		if (!adjacent && (hero.rooted || hero.paralysed > 0) || (Statistics.duration == lastDuration && ++noTime >= 3)) {
 			noTime = 0;
 			lastDoing = "esperar";
 			hero.rest(false);
@@ -214,7 +215,9 @@ public class Explorador {
 
 		if (enemy != null) {
 			lastDoing = "luta com " + enemy.name();
+			fighting = enemy;
 			fight(hero, enemy);
+			fighting = null;
 			return;
 		}
 
@@ -260,6 +263,7 @@ public class Explorador {
 		tried.clear();
 		ignore.clear();
 		refused.clear();
+		badMobs.clear();
 		mobHP.clear();
 		floorEvents.setLength(0);
 		lastHeroHP = Dungeon.hero.HP;
@@ -529,7 +533,7 @@ public class Explorador {
 		Mob best = null;
 		int bestD = Integer.MAX_VALUE;
 		for (Mob m : Dungeon.level.mobs) {
-			if (m.alignment != Char.Alignment.ENEMY || !m.isAlive() || m.invisible > 0 || ignore.contains(m.pos)) continue;
+			if (m.alignment != Char.Alignment.ENEMY || !m.isAlive() || m.invisible > 0 || badMobs.contains(m.id())) continue;
 			if (hero.fieldOfView == null || m.pos < 0 || m.pos >= hero.fieldOfView.length || !hero.fieldOfView[m.pos]) continue;
 			int d = Dungeon.level.distance(hero.pos, m.pos);
 			if (d < bestD) { bestD = d; best = m; }
@@ -595,7 +599,7 @@ public class Explorador {
 		lastTarget = cell;
 		if (hero.handle(cell)) hero.next();
 		else {
-			ignore.add(cell);
+			if (fighting != null) { if (!Dungeon.level.adjacent(hero.pos, fighting.pos)) badMobs.add(fighting.id()); } else ignore.add(cell);
 			hero.rest(false);
 		}
 	}
@@ -634,6 +638,8 @@ public class Explorador {
 		hero.updateHT(false);
 	}
 
+	private static Mob fighting;
+	private static final HashSet<Integer> badMobs = new HashSet<>();
 	private static int lastTarget = -1, lastGoPos = -1, noMove;
 	private static String lastDoing = "";
 
