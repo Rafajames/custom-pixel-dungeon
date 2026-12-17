@@ -1,0 +1,52 @@
+JOGADOR inicio WARRIOR limite 12 min, runa: não tem
+JOGADOR andar=1 nome=Town nivel=1 vida=20 turnos=111 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=1
+EVENTO andar 2 (1): melhorou worn shortsword para +1
+EVENTO andar 2 (1): bebeu potion of strength
+EVENTO andar 2 (1): MORREU (nível 1, perto de sewer snake, fazendo luta com sewer snake, Snake Log chão:1)
+JOGADOR andar=2 nome=1 nivel=2 vida=25 turnos=305 mortos=8 dado=56 tomado=30 mortes=1 itens=11 ouro=128 seg=5
+EVENTO andar 3 (2): comeu ration of food
+EVENTO andar 3 (2): MORREU (nível 2, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm Swarm Swarm Log chão:6)
+EVENTO andar 3 (2): MORREU (nível 2, perto de Besta Tóxica, fazendo luta com Besta Tóxica, ToxicFrog Log chão:6)
+EVENTO andar 3 (2): melhorou cloth armor para +1
+EVENTO andar 3 (2): comeu ration of food
+EVENTO andar 3 (2): ABRIU porta trancada
+EVENTO andar 3 (2): bebeu Invisibilidade para fugir de Besta Tóxica
+JOGADOR andar=3 nome=2 nivel=4 vida=35 turnos=565 mortos=20 dado=273 tomado=89 mortes=2 itens=14 ouro=189 seg=11
+EVENTO andar 4 (3): comeu mystery meat
+EVENTO andar 4 (3): MORREU (nível 4, perto de sewer crab, fazendo luta com sewer crab, Crab Log chão:6)
+EVENTO andar 4 (3): comeu candy cane
+EVENTO andar 4 (3): melhorou worn shortsword para +2
+JOGADOR andar=4 nome=3 nivel=6 vida=45 turnos=591 mortos=22 dado=330 tomado=54 mortes=1 itens=6 ouro=274 seg=11
+EVENTO andar 5 (4): comprou ration of food por 150
+EVENTO andar 5 (4): comeu ration of food
+EVENTO andar 5 (4): bebeu potion of strength
+EVENTO andar 5 (4): jogou potion of toxic gas em swarm of flies
+EVENTO andar 5 (4): comeu ration of food
+JOGADOR andar=5 nome=4 nivel=6 vida=45 turnos=340 mortos=16 dado=257 tomado=40 mortes=0 itens=4 ouro=321 seg=6
+EVENTO andar 6 (4a): erro do jogador: java.util.ConcurrentModificationException em com.qsr.customspd.james.Explorador.addAll(Explorador.java:798)
+EVENTO andar 6 (4a): melhorou cloth armor para +2
+EVENTO andar 6 (4a): trocou de armadura: cloth armor -> leather armor +3
+EVENTO andar 6 (4a): bebeu potion of strength
+EVENTO andar 6 (4a): comeu mystery meat
+EVENTO andar 6 (4a): usou potion of haste contra swarm of flies
+EVENTO andar 6 (4a): trocou de arma: worn shortsword -> dirk +0
+EVENTO andar 6 (4a): MORREU (nível 7, perto de ninguém, fazendo explorar, Log chão:14)
+EVENTO andar 6 (4a): trocou de arma: dirk -> worn shortsword +2
+EVENTO andar 6 (4a): bebeu Invisibilidade para fugir de Besta Tóxica
+EVENTO andar 6 (4a): trocou de arma: worn shortsword -> dirk +0
+EVENTO andar 6 (4a): trocou de arma: dirk -> worn shortsword +2
+EVENTO andar 6 (4a): comeu ration of food
+EVENTO andar 6 (4a): comeu mystery meat
+JOGADOR andar=6 nome=4a nivel=7 vida=50 turnos=620 mortos=28 dado=463 tomado=73 mortes=1 itens=12 ouro=436 seg=12
+EVENTO andar 7 (4b): comeu ration of food
+EVENTO andar 7 (4b): trocou de arma: worn shortsword -> dirk +0
+EVENTO andar 7 (4b): TRAVOU (não achou a escada para 4c): desce pela escada
+JOGADOR andar=7 nome=4b nivel=8 vida=55 turnos=275 mortos=4 dado=53 tomado=8 mortes=0 itens=4 ouro=436 seg=3
+EVENTO andar 8 (4c): trocou de arma: dirk -> worn shortsword +2
+EVENTO andar 8 (4c): ABRIU porta trancada
+EVENTO andar 8 (4c): desmontou itens: +15 fragmentos (tem 15)
+EVENTO andar 8 (4c): FORJOU worn shortsword para Raro
+JOGADOR andar=8 nome=4c nivel=8 vida=55 turnos=82 mortos=10 dado=193 tomado=9 mortes=0 itens=3 ouro=436 seg=666
+JOGADOR fim (tempo acabou) WARRIOR andar=8 nivel=8 mortes=5 primeira_morte_andar=2 faltou_comida=0 missoes=0/0 gastou=150 vendeu=0 runa=0 desmontou=3 forjou=1 poderes={} alquimia={} portas=2 sementes=3 minutos=12 build=worn shortsword +2 | leather armor +3
+AVISO erros registrados no teste: 0
+FIM

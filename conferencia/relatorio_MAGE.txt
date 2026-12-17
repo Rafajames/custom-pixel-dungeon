@@ -1,181 +1,332 @@
 JOGADOR inicio MAGE limite 12 min, runa: não tem
-JOGADOR andar=1 nome=Town nivel=1 vida=20 turnos=112 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=2
-EVENTO andar 2 (1): MORREU (nível 1, perto de sewer snake, fazendo luta com sewer snake, Snake Rat Log chão:1)
-EVENTO andar 2 (1): MORREU (nível 1, perto de marsupial rat, fazendo luta com sewer snake, Rat Log chão:1)
-EVENTO andar 2 (1): MORREU (nível 1, perto de Besta Tóxica, fazendo luta com Besta Tóxica, ToxicFrog Log chão:6)
+JOGADOR andar=1 nome=Town nivel=1 vida=20 turnos=113 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=2
+EVENTO andar 2 (1): MORREU (nível 1, perto de Besta Tóxica, fazendo luta com Besta Tóxica, ToxicFrog Log chão:29)
+EVENTO andar 2 (1): MORREU (nível 1, perto de Besta Tóxica, fazendo luta com Besta Tóxica, ToxicFrog Log chão:29)
 EVENTO andar 2 (1): bebeu potion of strength
+EVENTO andar 2 (1): MORREU (nível 1, perto de sewer snake, fazendo luta com sewer snake, Snake Rat Log chão:6)
+EVENTO andar 2 (1): jogou potion of frost em Besta Tóxica
 EVENTO andar 2 (1): comeu ration of food
-JOGADOR andar=2 nome=1 nivel=2 vida=25 turnos=435 mortos=8 dado=67 tomado=51 mortes=3 itens=12 ouro=113 seg=8
-EVENTO andar 3 (2): MORREU (nível 2, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm Log WandEmpower chão:6)
-EVENTO andar 3 (2): MORREU (nível 2, perto de slime, fazendo luta com slime, Slime Log WandEmpower chão:2)
-EVENTO andar 3 (2): MORREU (nível 2, perto de slime, fazendo luta com slime, Slime Log WandEmpower chão:2)
-EVENTO andar 3 (2): MORREU (nível 2, perto de slime, fazendo luta com slime, Slime Log WandEmpower chão:1)
-EVENTO andar 3 (2): MORREU (nível 3, perto de Cockroach, fazendo luta com Cockroach, CustomMob Log WandEmpower chão:29)
-EVENTO andar 3 (2): MORREU (nível 3, perto de Besta Tóxica, fazendo luta com Besta Tóxica, ToxicFrog Log WandEmpower chão:1)
+EVENTO andar 2 (1): MORREU (nível 2, perto de Besta Tóxica, fazendo luta com Besta Tóxica, ToxicFrog Log WandEmpower chão:29)
+EVENTO andar 2 (1): MORREU (nível 2, perto de Besta Tóxica, fazendo luta com Besta Tóxica, ToxicFrog Log WandEmpower chão:1)
+EVENTO andar 2 (1): MORREU (nível 2, perto de Besta Tóxica, fazendo luta com Besta Tóxica, ToxicFrog Log WandEmpower chão:1)
+EVENTO andar 2 (1): comeu ration of food
+JOGADOR andar=2 nome=1 nivel=2 vida=25 turnos=637 mortos=8 dado=77 tomado=95 mortes=6 itens=6 ouro=53 seg=16
+EVENTO andar 3 (2): usou potion of haste contra sewer crab
+EVENTO andar 3 (2): MORREU (nível 2, perto de slime, fazendo luta com slime, Slime CustomMob Crab Log WandEmpower Haste chão:29)
+EVENTO andar 3 (2): MORREU (nível 2, perto de Cockroach, fazendo luta com Cockroach, CustomMob Crab Log WandEmpower Haste chão:29)
+EVENTO andar 3 (2): MORREU (nível 2, perto de Cockroach, fazendo luta com Cockroach, CustomMob Crab Log WandEmpower Haste chão:29)
+EVENTO andar 3 (2): MORREU (nível 3, perto de sewer crab, fazendo luta com sewer crab, Crab Log WandEmpower chão:29)
 EVENTO andar 3 (2): melhorou staff of magic missile para +1
 EVENTO andar 3 (2): comeu ration of food
-EVENTO andar 3 (2): MORREU (nível 3, perto de Cockroach, fazendo luta com Cockroach, CustomMob Log WandEmpower chão:20)
-EVENTO andar 3 (2): MORREU (nível 3, perto de marsupial rat, fazendo luta com marsupial rat, Rat Log WandEmpower chão:14)
-EVENTO andar 3 (2): MORREU (nível 3, perto de sewer crab, fazendo luta com sewer crab, Crab Log WandEmpower chão:14)
-EVENTO andar 3 (2): MORREU (nível 4, perto de ninguém, fazendo abrir porta trancada, Log WandEmpower Ooze chão:1)
-EVENTO andar 3 (2): ABRIU porta trancada
-EVENTO andar 3 (2): desmontou itens: +2 fragmentos (tem 2)
-EVENTO andar 3 (2): MORREU (nível 4, perto de slime, fazendo luta com slime, Slime Log WandEmpower chão:1)
-JOGADOR andar=3 nome=2 nivel=4 vida=35 turnos=401 mortos=18 dado=238 tomado=132 mortes=11 itens=7 ouro=180 seg=8
+EVENTO andar 3 (2): situação: descer, alvo 176, herói em 1193, vida 30/30
+EVENTO andar 3 (2): situação: descer, alvo 176, herói em 1193, vida 30/30
+EVENTO andar 3 (2): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 3 (2): comeu ration of food
+EVENTO andar 3 (2): situação: descer, alvo 176, herói em 1193, vida 30/30
+EVENTO andar 3 (2): situação: descer, alvo 176, herói em 1193, vida 30/30
+EVENTO andar 3 (2): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 3 (2): comeu ration of food
+EVENTO andar 3 (2): situação: descer, alvo 176, herói em 1193, vida 30/30
+EVENTO andar 3 (2): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 3 (2): comeu ration of food
+EVENTO andar 3 (2): situação: descer, alvo 176, herói em 1193, vida 30/30
+EVENTO andar 3 (2): lento: 5495 quadros, 2754 decisões, relógio 2142, pronto=true ação=- fazendo esperar alvo 176 herói em 1193
+EVENTO andar 3 (2): situação: descer, alvo 176, herói em 1193, vida 30/30
+EVENTO andar 3 (2): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 3 (2): comeu ration of food
+EVENTO andar 3 (2): situação: descer, alvo 176, herói em 1193, vida 30/30
+EVENTO andar 3 (2): TRAVOU (andar longo demais): desce pela escada
+JOGADOR andar=3 nome=2 nivel=3 vida=30 turnos=1786 mortos=3 dado=42 tomado=66 mortes=4 itens=3 ouro=53 seg=134
+EVENTO andar 4 (3): comeu mystery meat
+EVENTO andar 4 (3): MORREU (nível 3, perto de slime, fazendo luta com Cockroach, Log WandEmpower chão:19)
+EVENTO andar 4 (3): MORREU (nível 3, perto de slime, fazendo luta com slime, Slime Log WandEmpower chão:14)
+EVENTO andar 4 (3): FALTOU COMIDA (ganhou uma ração)
 EVENTO andar 4 (3): comeu ration of food
-EVENTO andar 4 (3): MORREU (nível 4, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm CustomMob Swarm Log WandEmpower chão:1)
-EVENTO andar 4 (3): MORREU (nível 4, perto de slime, fazendo luta com Cockroach, Slime CustomMob Log WandEmpower chão:6)
-EVENTO andar 4 (3): comeu candy cane
-EVENTO andar 4 (3): MORREU (nível 5, perto de Besta Tóxica, fazendo luta com Besta Tóxica, ToxicFrog Log WandEmpower Recharging chão:1)
-EVENTO andar 4 (3): MORREU (nível 5, perto de Besta Tóxica, fazendo luta com Besta Tóxica, ToxicFrog Log WandEmpower chão:29)
-EVENTO andar 4 (3): MORREU (nível 5, perto de sewer crab, fazendo luta com sewer crab, Crab gás:Foliage Log WandEmpower chão:2)
-EVENTO andar 4 (3): situação: descanso, alvo 968, herói em 968, vida 21/40
+EVENTO andar 4 (3): jogou potion of liquid flame em swarm of flies
+EVENTO andar 4 (3): bebeu Poção de Cura com 10/35 contra swarm of flies
+EVENTO andar 4 (3): MORREU (nível 4, perto de sewer crab, fazendo luta com sewer crab, Crab Log WandEmpower chão:1)
+EVENTO andar 4 (3): MORREU (nível 4, perto de ninguém, fazendo pegar item, gás:ToxicGas Log WandEmpower chão:29)
+EVENTO andar 4 (3): MORREU (nível 4, perto de slime, fazendo luta com slime, Slime Log WandEmpower chão:1)
+EVENTO andar 4 (3): FALTOU COMIDA (ganhou uma ração)
 EVENTO andar 4 (3): comeu ration of food
-EVENTO andar 4 (3): MORREU (nível 5, perto de Besta Tóxica, fazendo luta com Besta Tóxica, ToxicFrog Slime Log WandEmpower chão:1)
-EVENTO andar 4 (3): MORREU (nível 5, perto de marsupial rat, fazendo luta com marsupial rat, Rat Slime CustomMob Rat gás:ToxicGas Log WandEmpower chão:1)
-EVENTO andar 4 (3): MORREU (nível 6, perto de Cockroach, fazendo luta com Cockroach, CustomMob Rat Log WandEmpower chão:1)
+EVENTO andar 4 (3): MORREU (nível 5, perto de ninguém, fazendo pegar item, gás:ToxicGas Log WandEmpower chão:29)
+EVENTO andar 4 (3): MORREU (nível 5, perto de Besta Tóxica, fazendo luta com Besta Tóxica, ToxicFrog Log WandEmpower chão:1)
 EVENTO andar 4 (3): jogou potion of toxic gas em swarm of flies
-EVENTO andar 4 (3): jogou potion of frost em swarm of flies
-EVENTO andar 4 (3): comeu blandfruit
-EVENTO andar 4 (3): o jogo não deixou usar blandfruit
+EVENTO andar 4 (3): MORREU (nível 5, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm gás:ToxicGas Log WandEmpower chão:1)
+EVENTO andar 4 (3): MORREU (nível 5, perto de ninguém, fazendo fugir do gás/fogo, gás:ToxicGas Log WandEmpower chão:1)
+EVENTO andar 4 (3): MORREU (nível 5, perto de caustic slime, fazendo luta com caustic slime, CausticSlime Log WandEmpower chão:6)
+EVENTO andar 4 (3): FALTOU COMIDA (ganhou uma ração)
 EVENTO andar 4 (3): comeu ration of food
-EVENTO andar 4 (3): MORREU (nível 6, perto de slime, fazendo luta com slime, Slime Log WandEmpower chão:2)
-JOGADOR andar=4 nome=3 nivel=6 vida=45 turnos=1183 mortos=34 dado=458 tomado=217 mortes=9 itens=11 ouro=180 seg=21
-EVENTO andar 5 (4): comeu blandfruit
-EVENTO andar 5 (4): o jogo não deixou usar blandfruit
-EVENTO andar 5 (4): comprou ration of food por 150
+EVENTO andar 4 (3): MORREU (nível 5, perto de slime, fazendo luta com slime, Slime Log WandEmpower chão:6)
+EVENTO andar 4 (3): situação: luta com slime, alvo 834, herói em 868, vida 10/40
+EVENTO andar 4 (3): MORREU (nível 6, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm Swarm Log WandEmpower chão:6)
+EVENTO andar 4 (3): TRAVOU (morreu 12 vezes aqui (último: swarm of flies)): desce pela escada
+JOGADOR andar=4 nome=3 nivel=6 vida=45 turnos=998 mortos=34 dado=545 tomado=259 mortes=12 itens=10 ouro=129 seg=25
+EVENTO andar 5 (4): comeu mystery meat
+EVENTO andar 5 (4): MORREU (nível 6, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm Swarm Log WandEmpower chão:29)
+EVENTO andar 5 (4): MORREU (nível 6, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm Swarm Log WandEmpower chão:29)
+EVENTO andar 5 (4): MORREU (nível 6, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm Swarm Log WandEmpower chão:29)
+EVENTO andar 5 (4): MORREU (nível 6, perto de slime, fazendo luta com slime, Slime Crab Log WandEmpower chão:1)
+EVENTO andar 5 (4): MORREU (nível 6, perto de sewer crab, fazendo luta com slime, Crab Log WandEmpower chão:1)
 EVENTO andar 5 (4): comeu ration of food
 EVENTO andar 5 (4): bebeu potion of strength
-EVENTO andar 5 (4): melhorou cloth armor para +1
-EVENTO andar 5 (4): trocou de arma: staff of magic missile -> sickle +0
-EVENTO andar 5 (4): trocou de arma: sickle -> staff of magic missile +1
-EVENTO andar 5 (4): trocou de arma: staff of magic missile -> sickle +0
-EVENTO andar 5 (4): trocou de arma: sickle -> staff of magic missile +1
-EVENTO andar 5 (4): ABRIU porta trancada
-EVENTO andar 5 (4): comeu mystery meat
-EVENTO andar 5 (4): MORREU (nível 7, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm Swarm Swarm Log WandEmpower chão:1)
-EVENTO andar 5 (4): bebeu Poção de Cura com 13/50 contra Besta Tóxica
-EVENTO andar 5 (4): jogou potion of liquid flame em swarm of flies
-EVENTO andar 5 (4): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 5 (4): trocou de arma: staff of magic missile -> hand axe +0
+EVENTO andar 5 (4): comeu candy cane
+EVENTO andar 5 (4): usou potion of haste contra swarm of flies
+EVENTO andar 5 (4): bebeu Invisibilidade para fugir de swarm of flies
 EVENTO andar 5 (4): comeu ration of food
-EVENTO andar 5 (4): ABRIU porta trancada
-EVENTO andar 5 (4): situação: descanso, alvo 508, herói em 508, vida 29/50
-EVENTO andar 5 (4): trocou de arma: staff of magic missile -> sickle +0
-EVENTO andar 5 (4): trocou de arma: sickle -> staff of magic missile +1
-JOGADOR andar=5 nome=4 nivel=7 vida=50 turnos=979 mortos=33 dado=472 tomado=116 mortes=1 itens=12 ouro=428 seg=19
-EVENTO andar 6 (4a): comeu blandfruit
-EVENTO andar 6 (4a): o jogo não deixou usar blandfruit
-EVENTO andar 6 (4a): trocou de arma: staff of magic missile -> sickle +0
-EVENTO andar 6 (4a): trocou de arma: sickle -> staff of magic missile +1
-EVENTO andar 6 (4a): trocou de arma: staff of magic missile -> sickle +0
-EVENTO andar 6 (4a): trocou de arma: sickle -> staff of magic missile +1
+EVENTO andar 5 (4): MORREU (nível 7, perto de Cockroach, fazendo luta com Cockroach, Crab CustomMob Rat Swarm Log WandEmpower Haste chão:1)
+EVENTO andar 5 (4): situação: luta com marsupial rat, alvo 638, herói em 669, vida 12/50
+EVENTO andar 5 (4): MORREU (nível 7, perto de sewer crab, fazendo luta com sewer crab, Crab Rat Swarm Log WandEmpower chão:1)
+EVENTO andar 5 (4): trocou de arma: hand axe -> sickle +1
+EVENTO andar 5 (4): trocou de arma: sickle -> hand axe +0
+EVENTO andar 5 (4): MORREU (nível 7, perto de giant piranha, fazendo luta com giant piranha, Piranha Piranha Piranha Log WandEmpower chão:14)
+EVENTO andar 5 (4): MORREU (nível 7, perto de giant piranha, fazendo luta com giant piranha, Piranha Piranha Piranha Log WandEmpower chão:14)
+EVENTO andar 5 (4): MORREU (nível 7, perto de giant piranha, fazendo luta com giant piranha, Piranha Piranha Log WandEmpower chão:14)
+EVENTO andar 5 (4): MORREU (nível 7, perto de giant piranha, fazendo luta com giant piranha, Piranha Piranha Log WandEmpower chão:14)
+EVENTO andar 5 (4): comeu mystery meat
+EVENTO andar 5 (4): MORREU (nível 7, perto de giant piranha, fazendo luta com giant piranha, Piranha Piranha Log WandEmpower chão:14)
+EVENTO andar 5 (4): TRAVOU (morreu 12 vezes aqui (último: giant piranha)): desce pela escada
+JOGADOR andar=5 nome=4 nivel=7 vida=50 turnos=1078 mortos=43 dado=596 tomado=247 mortes=12 itens=8 ouro=200 seg=27
+EVENTO andar 6 (4a): trocou de arma: hand axe -> sickle +1
+EVENTO andar 6 (4a): trocou de arma: sickle -> hand axe +0
+EVENTO andar 6 (4a): trocou de arma: hand axe -> sickle +1
+EVENTO andar 6 (4a): trocou de arma: sickle -> hand axe +0
+EVENTO andar 6 (4a): trocou de arma: hand axe -> sickle +1
+EVENTO andar 6 (4a): trocou de arma: sickle -> hand axe +0
+EVENTO andar 6 (4a): trocou de arma: hand axe -> sickle +1
+EVENTO andar 6 (4a): trocou de arma: sickle -> hand axe +0
+EVENTO andar 6 (4a): trocou de arma: hand axe -> sickle +1
+EVENTO andar 6 (4a): trocou de arma: sickle -> hand axe +0
+EVENTO andar 6 (4a): trocou de arma: hand axe -> sickle +1
+EVENTO andar 6 (4a): trocou de arma: sickle -> hand axe +0
+EVENTO andar 6 (4a): trocou de arma: hand axe -> sickle +1
+EVENTO andar 6 (4a): trocou de arma: sickle -> hand axe +0
+EVENTO andar 6 (4a): trocou de arma: hand axe -> sickle +1
+EVENTO andar 6 (4a): trocou de arma: sickle -> hand axe +0
+EVENTO andar 6 (4a): trocou de arma: hand axe -> sickle +1
+EVENTO andar 6 (4a): trocou de arma: sickle -> hand axe +0
+EVENTO andar 6 (4a): trocou de arma: hand axe -> sickle +1
+EVENTO andar 6 (4a): trocou de arma: sickle -> hand axe +0
+EVENTO andar 6 (4a): trocou de arma: hand axe -> sickle +1
+EVENTO andar 6 (4a): trocou de arma: sickle -> hand axe +0
+EVENTO andar 6 (4a): trocou de arma: hand axe -> sickle +1
+EVENTO andar 6 (4a): trocou de arma: sickle -> hand axe +0
+EVENTO andar 6 (4a): trocou de arma: hand axe -> sickle +1
+EVENTO andar 6 (4a): trocou de arma: sickle -> hand axe +0
+EVENTO andar 6 (4a): trocou de arma: hand axe -> sickle +1
+EVENTO andar 6 (4a): trocou de arma: sickle -> hand axe +0
+EVENTO andar 6 (4a): trocou de arma: hand axe -> sickle +1
+EVENTO andar 6 (4a): trocou de arma: sickle -> hand axe +0
 EVENTO andar 6 (4a): FALTOU COMIDA (ganhou uma ração)
 EVENTO andar 6 (4a): comeu ration of food
-EVENTO andar 6 (4a): trocou de arma: staff of magic missile -> sickle +0
-EVENTO andar 6 (4a): trocou de arma: sickle -> staff of magic missile +1
-EVENTO andar 6 (4a): trocou de arma: staff of magic missile -> sickle +0
-EVENTO andar 6 (4a): trocou de arma: sickle -> staff of magic missile +1
-EVENTO andar 6 (4a): usou scroll of mirror image contra swarm of flies
+EVENTO andar 6 (4a): trocou de arma: hand axe -> sickle +1
+EVENTO andar 6 (4a): trocou de arma: sickle -> hand axe +0
+EVENTO andar 6 (4a): trocou de arma: hand axe -> sickle +1
+EVENTO andar 6 (4a): trocou de arma: sickle -> hand axe +0
+EVENTO andar 6 (4a): trocou de arma: hand axe -> sickle +1
+EVENTO andar 6 (4a): trocou de arma: sickle -> hand axe +0
+EVENTO andar 6 (4a): trocou de arma: hand axe -> sickle +1
+EVENTO andar 6 (4a): trocou de arma: sickle -> hand axe +0
+EVENTO andar 6 (4a): trocou de arma: hand axe -> sickle +1
+EVENTO andar 6 (4a): trocou de arma: sickle -> hand axe +0
+EVENTO andar 6 (4a): trocou de arma: hand axe -> sickle +1
+EVENTO andar 6 (4a): trocou de arma: sickle -> hand axe +0
+EVENTO andar 6 (4a): trocou de arma: hand axe -> quarterstaff +3
+EVENTO andar 6 (4a): ABRIU porta trancada
 EVENTO andar 6 (4a): FALTOU COMIDA (ganhou uma ração)
 EVENTO andar 6 (4a): comeu ration of food
-EVENTO andar 6 (4a): situação: descer, alvo 253, herói em 810, vida 47/55
+EVENTO andar 6 (4a): situação: descanso, alvo 965, herói em 923, vida 39/55
 EVENTO andar 6 (4a): FALTOU COMIDA (ganhou uma ração)
 EVENTO andar 6 (4a): comeu ration of food
-EVENTO andar 6 (4a): situação: descer, alvo 253, herói em 886, vida 55/55
-EVENTO andar 6 (4a): trocou de arma: staff of magic missile -> sickle +0
-EVENTO andar 6 (4a): trocou de arma: sickle -> staff of magic missile +1
-EVENTO andar 6 (4a): trocou de arma: staff of magic missile -> sickle +0
-EVENTO andar 6 (4a): trocou de arma: sickle -> staff of magic missile +1
-EVENTO andar 6 (4a): trocou de arma: staff of magic missile -> sickle +0
-EVENTO andar 6 (4a): trocou de arma: sickle -> staff of magic missile +1
-EVENTO andar 6 (4a): trocou de arma: staff of magic missile -> sickle +0
-EVENTO andar 6 (4a): trocou de arma: sickle -> quarterstaff +0
-EVENTO andar 6 (4a): trocou de arma: quarterstaff -> staff of magic missile +1
-EVENTO andar 6 (4a): trocou de arma: staff of magic missile -> sickle +0
-EVENTO andar 6 (4a): trocou de arma: sickle -> staff of magic missile +1
-EVENTO andar 6 (4a): situação: descer, alvo 253, herói em 886, vida 55/55
-EVENTO andar 6 (4a): trocou de arma: staff of magic missile -> sickle +0
-EVENTO andar 6 (4a): trocou de arma: sickle -> quarterstaff +0
-EVENTO andar 6 (4a): trocou de arma: quarterstaff -> staff of magic missile +1
-EVENTO andar 6 (4a): FALTOU COMIDA (ganhou uma ração)
 EVENTO andar 6 (4a): comeu ration of food
-EVENTO andar 6 (4a): trocou de arma: staff of magic missile -> sickle +0
-EVENTO andar 6 (4a): trocou de arma: sickle -> staff of magic missile +1
-EVENTO andar 6 (4a): trocou de arma: staff of magic missile -> sickle +0
-EVENTO andar 6 (4a): trocou de arma: sickle -> staff of magic missile +1
-EVENTO andar 6 (4a): trocou de arma: staff of magic missile -> sickle +0
-EVENTO andar 6 (4a): trocou de arma: sickle -> staff of magic missile +1
-EVENTO andar 6 (4a): situação: descer, alvo 253, herói em 886, vida 55/55
-EVENTO andar 6 (4a): trocou de arma: staff of magic missile -> sickle +0
-EVENTO andar 6 (4a): trocou de arma: sickle -> staff of magic missile +1
-EVENTO andar 6 (4a): trocou de arma: staff of magic missile -> sickle +0
-EVENTO andar 6 (4a): trocou de arma: sickle -> staff of magic missile +1
-EVENTO andar 6 (4a): trocou de arma: staff of magic missile -> sickle +0
-EVENTO andar 6 (4a): trocou de arma: sickle -> staff of magic missile +1
-EVENTO andar 6 (4a): trocou de arma: staff of magic missile -> sickle +0
-EVENTO andar 6 (4a): trocou de arma: sickle -> staff of magic missile +1
-EVENTO andar 6 (4a): trocou de arma: staff of magic missile -> sickle +0
-EVENTO andar 6 (4a): trocou de arma: sickle -> staff of magic missile +1
-EVENTO andar 6 (4a): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 6 (4a): comeu ration of food
-EVENTO andar 6 (4a): situação: descer, alvo 253, herói em 886, vida 55/55
-EVENTO andar 6 (4a): trocou de arma: staff of magic missile -> sickle +0
-EVENTO andar 6 (4a): trocou de arma: sickle -> staff of magic missile +1
-EVENTO andar 6 (4a): trocou de arma: staff of magic missile -> sickle +0
-EVENTO andar 6 (4a): trocou de arma: sickle -> staff of magic missile +1
-EVENTO andar 6 (4a): trocou de arma: staff of magic missile -> sickle +0
-EVENTO andar 6 (4a): trocou de arma: sickle -> staff of magic missile +1
-EVENTO andar 6 (4a): situação: descer, alvo 253, herói em 886, vida 55/55
-EVENTO andar 6 (4a): trocou de arma: staff of magic missile -> sickle +0
-EVENTO andar 6 (4a): trocou de arma: sickle -> staff of magic missile +1
-EVENTO andar 6 (4a): trocou de arma: staff of magic missile -> sickle +0
-EVENTO andar 6 (4a): trocou de arma: sickle -> staff of magic missile +1
-EVENTO andar 6 (4a): trocou de arma: staff of magic missile -> sickle +0
-EVENTO andar 6 (4a): trocou de arma: sickle -> staff of magic missile +1
-EVENTO andar 6 (4a): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 6 (4a): comeu ration of food
-EVENTO andar 6 (4a): trocou de arma: staff of magic missile -> sickle +0
-EVENTO andar 6 (4a): trocou de arma: sickle -> staff of magic missile +1
-EVENTO andar 6 (4a): trocou de arma: staff of magic missile -> sickle +0
-EVENTO andar 6 (4a): trocou de arma: sickle -> quarterstaff +0
-EVENTO andar 6 (4a): trocou de arma: quarterstaff -> staff of magic missile +1
-EVENTO andar 6 (4a): trocou de arma: staff of magic missile -> sickle +0
-EVENTO andar 6 (4a): trocou de arma: sickle -> staff of magic missile +1
-EVENTO andar 6 (4a): trocou de arma: staff of magic missile -> sickle +0
-EVENTO andar 6 (4a): trocou de arma: sickle -> staff of magic missile +1
-EVENTO andar 6 (4a): situação: esperar, alvo 253, herói em 886, vida 55/55
-EVENTO andar 6 (4a): trocou de arma: staff of magic missile -> sickle +0
-EVENTO andar 6 (4a): trocou de arma: sickle -> staff of magic missile +1
-EVENTO andar 6 (4a): trocou de arma: staff of magic missile -> sickle +0
-EVENTO andar 6 (4a): trocou de arma: sickle -> staff of magic missile +1
-EVENTO andar 6 (4a): situação: descer, alvo 253, herói em 886, vida 55/55
-EVENTO andar 6 (4a): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 6 (4a): comeu ration of food
-EVENTO andar 6 (4a): trocou de arma: staff of magic missile -> sickle +0
-EVENTO andar 6 (4a): trocou de arma: sickle -> staff of magic missile +1
-EVENTO andar 6 (4a): TRAVOU (andar longo demais): desce pela escada
-JOGADOR andar=6 nome=4a nivel=8 vida=55 turnos=2005 mortos=17 dado=249 tomado=48 mortes=0 itens=1 ouro=513 seg=113
+JOGADOR andar=6 nome=4a nivel=9 vida=60 turnos=1429 mortos=38 dado=601 tomado=121 mortes=0 itens=4 ouro=551 seg=34
+EVENTO andar 7 (4b): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 7 (4b): comeu ration of food
 EVENTO andar 7 (4b): TRAVOU (não achou a escada para 4c): desce pela escada
-JOGADOR andar=7 nome=4b nivel=8 vida=55 turnos=1 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=513 seg=0
-EVENTO andar 8 (4c): trocou de arma: staff of magic missile -> sickle +0
-EVENTO andar 8 (4c): trocou de arma: sickle -> staff of magic missile +1
-EVENTO andar 8 (4c): comeu blandfruit
-EVENTO andar 8 (4c): o jogo não deixou usar blandfruit
-EVENTO andar 8 (4c): jogou potion of toxic gas em Firefly
-EVENTO andar 8 (4c): usou scroll of retribution contra Firefly
-EVENTO andar 8 (4c): MORREU (nível 8, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm Swarm Swarm Log WandEmpower chão:6)
-EVENTO andar 8 (4c): melhorou staff of magic missile para +2
+JOGADOR andar=7 nome=4b nivel=9 vida=60 turnos=375 mortos=6 dado=106 tomado=3 mortes=0 itens=4 ouro=551 seg=6
 EVENTO andar 8 (4c): FALTOU COMIDA (ganhou uma ração)
 EVENTO andar 8 (4c): comeu ration of food
 EVENTO andar 8 (4c): ABRIU porta trancada
-EVENTO andar 8 (4c): MORREU (nível 9, perto de animated statue, fazendo luta com animated statue, Statue Log WandEmpower chão:1)
-EVENTO andar 8 (4c): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 8 (4c): desmontou itens: +16 fragmentos (tem 16)
+EVENTO andar 8 (4c): FORJOU quarterstaff para Raro
 EVENTO andar 8 (4c): comeu ration of food
-EVENTO andar 8 (4c): comeu ration of food
-EVENTO andar 8 (4c): situação: luta com Cockroach, alvo 959, herói em 999, vida 34/60
 EVENTO andar 8 (4c): ABRIU porta trancada
-EVENTO andar 8 (4c): desmontou itens: +8 fragmentos (tem 10)
-JOGADOR andar=8 nome=4c nivel=9 vida=60 turnos=982 mortos=48 dado=1156 tomado=128 mortes=2 itens=7 ouro=513 seg=546
-JOGADOR fim (tempo acabou) MAGE andar=8 nivel=9 mortes=26 primeira_morte_andar=2 faltou_comida=10 missoes=0/0 gastou=150 vendeu=0 runa=0 desmontou=5 forjou=0 poderes={} alquimia={} portas=5 sementes=6 minutos=12 build=staff of magic missile +2 | cloth armor +1
+EVENTO andar 8 (4c): colocou ring of arcana
+EVENTO andar 8 (4c): colocou ring of luck
+EVENTO andar 8 (4c): jogou potion of liquid flame em swarm of flies
+EVENTO andar 8 (4c): MORREU (nível 9, perto de ninguém, fazendo explorar, Log WandEmpower Arcana Burning chão:9)
+JOGADOR andar=8 nome=4c nivel=9 vida=60 turnos=371 mortos=23 dado=691 tomado=81 mortes=1 itens=8 ouro=551 seg=9
+EVENTO andar 9 (4d): bebeu Invisibilidade para fugir de Firefly
+EVENTO andar 9 (4d): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 9 (4d): comeu ration of food
+EVENTO andar 9 (4d): comeu ration of food
+EVENTO andar 9 (4d): trocou de armadura: cloth armor -> leather armor +1
+EVENTO andar 9 (4d): comeu ration of food
+EVENTO andar 9 (4d): MORREU (nível 10, perto de ninguém, fazendo pegar item, Log WandEmpower Arcana chão:29)
+EVENTO andar 9 (4d): melhorou leather armor para +2
+EVENTO andar 9 (4d): situação: descanso, alvo 680, herói em 680, vida 19/65
+EVENTO andar 9 (4d): ABRIU porta trancada
+JOGADOR andar=9 nome=4d nivel=11 vida=70 turnos=1085 mortos=39 dado=1272 tomado=125 mortes=1 itens=9 ouro=632 seg=25
+EVENTO andar 10 (4e): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 10 (4e): comeu ration of food
+EVENTO andar 10 (4e): MORREU (nível 11, perto de swarm of flies, fazendo fugir do gás/fogo, gás:Electricity Log WandEmpower Arcana Recharging chão:29)
+EVENTO andar 10 (4e): MORREU (nível 11, perto de swarm of flies, fazendo luta com swarm of flies, Log WandEmpower Arcana Recharging Burning chão:9)
+EVENTO andar 10 (4e): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 10 (4e): comeu ration of food
+EVENTO andar 10 (4e): MORREU (nível 11, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm CustomMob Log WandEmpower Arcana Recharging chão:1)
+EVENTO andar 10 (4e): MORREU (nível 11, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm CustomMob ToxicFrog Swarm Log WandEmpower Arcana chão:1)
+EVENTO andar 10 (4e): usou scroll of mirror image contra Firefly
+EVENTO andar 10 (4e): MORREU (nível 11, perto de swarm of flies, fazendo luta com sewer snake, gás:Fire Log WandEmpower Arcana Recharging Burning chão:9)
+EVENTO andar 10 (4e): comeu chargrilled meat
+EVENTO andar 10 (4e): ABRIU porta trancada
+EVENTO andar 10 (4e): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 10 (4e): ABRIU porta trancada
+EVENTO andar 10 (4e): comeu ration of food
+EVENTO andar 10 (4e): ABRIU porta trancada
+EVENTO andar 10 (4e): situação: descanso, alvo 773, herói em 734, vida 24/70
+EVENTO andar 10 (4e): ABRIU porta trancada
+EVENTO andar 10 (4e): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 10 (4e): comeu ration of food
+EVENTO andar 10 (4e): MORREU (nível 11, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Log WandEmpower Arcana Burning chão:9)
+EVENTO andar 10 (4e): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 10 (4e): comeu ration of food
+EVENTO andar 10 (4e): situação: descanso, alvo 147, herói em 146, vida 31/70
+EVENTO andar 10 (4e): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 10 (4e): comeu ration of food
+EVENTO andar 10 (4e): MORREU (nível 11, perto de Firefly, fazendo luta com Firefly, CustomMob Log WandEmpower Arcana chão:9)
+EVENTO andar 10 (4e): trocou de arma: wayward quarterstaff -> staff of magic missile +1
+EVENTO andar 10 (4e): o jogo não deixou usar staff of magic missile
+EVENTO andar 10 (4e): MORREU (nível 11, perto de ninguém, fazendo descer, gás:ToxicGas Log WandEmpower Arcana chão:29)
+EVENTO andar 10 (4e): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 10 (4e): comeu ration of food
+EVENTO andar 10 (4e): MORREU (nível 11, perto de swarm of flies, fazendo luta com swarm of flies, CaptiveEila Swarm Swarm Log WandEmpower Arcana WaywardBuff chão:29)
+EVENTO andar 10 (4e): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 10 (4e): comeu ration of food
+EVENTO andar 10 (4e): situação: descanso, alvo 147, herói em 146, vida 11/70
+EVENTO andar 10 (4e): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 10 (4e): comeu ration of food
+EVENTO andar 10 (4e): situação: descanso, alvo 147, herói em 185, vida 44/70
+EVENTO andar 10 (4e): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 10 (4e): comeu ration of food
+EVENTO andar 10 (4e): lento: 5718 quadros, 2444 decisões, relógio 10878, pronto=true ação=- fazendo luta com swarm of flies alvo 144 herói em 183
+EVENTO andar 10 (4e): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 10 (4e): comeu ration of food
+EVENTO andar 10 (4e): situação: descer, alvo 147, herói em 146, vida 64/70
+EVENTO andar 10 (4e): situação: descer, alvo 147, herói em 185, vida 68/70
+EVENTO andar 10 (4e): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 10 (4e): comeu ration of food
+EVENTO andar 10 (4e): situação: descer, alvo 147, herói em 186, vida 67/70
+EVENTO andar 10 (4e): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 10 (4e): comeu ration of food
+EVENTO andar 10 (4e): situação: descer, alvo 147, herói em 186, vida 69/70
+EVENTO andar 10 (4e): lento: 5886 quadros, 2821 decisões, relógio 11787, pronto=true ação=Interact fazendo descer alvo 147 herói em 186
+EVENTO andar 10 (4e): TRAVOU (andar longo demais): desce pela escada
+JOGADOR andar=10 nome=4e nivel=11 vida=70 turnos=3986 mortos=167 dado=4507 tomado=480 mortes=9 itens=8 ouro=820 seg=142
+EVENTO andar 11 (4f): trocou de arma: wayward quarterstaff -> staff of magic missile +1
+EVENTO andar 11 (4f): o jogo não deixou usar staff of magic missile
+EVENTO andar 11 (4f): comeu ration of food
+EVENTO andar 11 (4f): jogou potion of toxic gas em swarm of flies
+JOGADOR andar=11 nome=4f nivel=11 vida=70 turnos=108 mortos=13 dado=344 tomado=25 mortes=0 itens=4 ouro=820 seg=3
+EVENTO andar 12 (4g): trocou de arma: wayward quarterstaff -> staff of magic missile +1
+EVENTO andar 12 (4g): o jogo não deixou usar staff of magic missile
+EVENTO andar 12 (4g): TRAVOU (não achou a escada para 4h): desce pela escada
+JOGADOR andar=12 nome=4g nivel=11 vida=70 turnos=64 mortos=9 dado=214 tomado=39 mortes=0 itens=0 ouro=820 seg=2
+EVENTO andar 13 (4h): trocou de arma: wayward quarterstaff -> staff of magic missile +1
+EVENTO andar 13 (4h): o jogo não deixou usar staff of magic missile
+EVENTO andar 13 (4h): MORREU (nível 11, perto de gnoll scout, fazendo explorar, Log WandEmpower Arcana Ooze chão:6)
+EVENTO andar 13 (4h): leu Remover Maldição
+JOGADOR andar=13 nome=4h nivel=11 vida=70 turnos=164 mortos=10 dado=212 tomado=38 mortes=1 itens=5 ouro=820 seg=4
+EVENTO andar 14 (4i): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 14 (4i): comeu ration of food
+EVENTO andar 14 (4i): trocou de arma: wayward quarterstaff -> staff of magic missile +1
+EVENTO andar 14 (4i): o jogo não deixou usar staff of magic missile
+EVENTO andar 14 (4i): subclasse BATTLEMAGE
+EVENTO andar 14 (4i): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 14 (4i): comeu ration of food
+EVENTO andar 14 (4i): MORREU (nível 12, perto de ninguém, fazendo explorar, Log WandEmpower Arcana Ooze chão:6)
+EVENTO andar 14 (4i): comeu ration of food
+EVENTO andar 14 (4i): situação: descanso, alvo 801, herói em 801, vida 33/75
+EVENTO andar 14 (4i): bebeu potion of strength
+EVENTO andar 14 (4i): trocou de armadura: leather armor of corrosion -> mail armor +1
+EVENTO andar 14 (4i): o jogo não deixou usar mail armor
+EVENTO andar 14 (4i): comeu ration of food
+EVENTO andar 14 (4i): leu scroll of terror contra sewer crab
+EVENTO andar 14 (4i): ABRIU porta trancada
+EVENTO andar 14 (4i): MORREU (nível 12, perto de wraith, fazendo luta com wraith, Wraith Wraith Wraith Log WandEmpower Arcana WaywardBuff chão:29)
+EVENTO andar 14 (4i): trocou de armadura: leather armor of corrosion -> mail armor of viscosity +2
+EVENTO andar 14 (4i): o jogo não deixou usar mail armor of viscosity
+JOGADOR andar=14 nome=4i nivel=12 vida=75 turnos=1183 mortos=44 dado=608 tomado=150 mortes=2 itens=19 ouro=1264 seg=30
+EVENTO andar 15 (4j): trocou de armadura: leather armor of corrosion -> mail armor of viscosity +2
+EVENTO andar 15 (4j): o jogo não deixou usar mail armor of viscosity
+EVENTO andar 15 (4j): trocou de armadura: leather armor of corrosion -> mail armor +1
+EVENTO andar 15 (4j): o jogo não deixou usar mail armor
+EVENTO andar 15 (4j): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 15 (4j): comprou ration of food por 150
+EVENTO andar 15 (4j): comprou ration of food por 150
+EVENTO andar 15 (4j): comprou scroll of upgrade por 600
+EVENTO andar 15 (4j): comeu ration of food
+EVENTO andar 15 (4j): melhorou leather armor of corrosion para +3
+EVENTO andar 15 (4j): trocou de arma: wayward quarterstaff -> staff of magic missile +1
+EVENTO andar 15 (4j): o jogo não deixou usar staff of magic missile
+EVENTO andar 15 (4j): comeu ration of food
+EVENTO andar 15 (4j): MORREU (nível 12, perto de ninguém, fazendo explorar, gás:Fire Log WandEmpower Arcana Burning chão:19)
+EVENTO andar 15 (4j): comeu ration of food
+EVENTO andar 15 (4j): situação: descanso, alvo 176, herói em 175, vida 24/75
+EVENTO andar 15 (4j): ABRIU porta trancada
+EVENTO andar 15 (4j): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 15 (4j): comeu ration of food
+EVENTO andar 15 (4j): comeu mystery meat
+EVENTO andar 15 (4j): comeu candy cane
+JOGADOR andar=15 nome=4j nivel=12 vida=75 turnos=1400 mortos=31 dado=696 tomado=130 mortes=1 itens=5 ouro=438 seg=30
+EVENTO andar 16 (4k): trocou de armadura: leather armor of corrosion -> mail armor of viscosity +2
+EVENTO andar 16 (4k): trocou de armadura: mail armor of viscosity -> leather armor of corrosion +3
+EVENTO andar 16 (4k): trocou de armadura: leather armor of corrosion -> mail armor of viscosity +2
+EVENTO andar 16 (4k): trocou de armadura: mail armor of viscosity -> leather armor of corrosion +3
+EVENTO andar 16 (4k): trocou de armadura: leather armor of corrosion -> mail armor of viscosity +2
+EVENTO andar 16 (4k): trocou de arma: wayward quarterstaff -> staff of magic missile +1
+EVENTO andar 16 (4k): o jogo não deixou usar staff of magic missile
+EVENTO andar 16 (4k): comeu chargrilled meat
+EVENTO andar 16 (4k): trocou de armadura: mail armor of viscosity -> leather armor of corrosion +3
+EVENTO andar 16 (4k): trocou de armadura: leather armor of corrosion -> mail armor of viscosity +2
+EVENTO andar 16 (4k): comeu mystery meat
+EVENTO andar 16 (4k): MORREU (nível 12, perto de sewer crab, fazendo luta com sewer crab, Log WandEmpower Arcana WaywardBuff chão:29)
+EVENTO andar 16 (4k): trocou de arma: wayward quarterstaff -> hand axe +0
+EVENTO andar 16 (4k): o jogo não deixou usar hand axe
+EVENTO andar 16 (4k): trocou de armadura: mail armor of viscosity -> leather armor of corrosion +3
+EVENTO andar 16 (4k): trocou de armadura: leather armor of corrosion -> mail armor of viscosity +2
+EVENTO andar 16 (4k): trocou de armadura: mail armor of viscosity -> leather armor of corrosion +3
+EVENTO andar 16 (4k): trocou de armadura: leather armor of corrosion -> mail armor of viscosity +2
+EVENTO andar 16 (4k): comeu mystery meat
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo explorar, Log WandEmpower Arcana Recharging chão:2)
+EVENTO andar 16 (4k): trocou de armadura: mail armor of viscosity -> leather armor of corrosion +3
+EVENTO andar 16 (4k): trocou de armadura: leather armor of corrosion -> mail armor of viscosity +2
+EVENTO andar 16 (4k): trocou de armadura: mail armor of viscosity -> leather armor of corrosion +3
+EVENTO andar 16 (4k): trocou de armadura: leather armor of corrosion -> mail armor of viscosity +2
+JOGADOR andar=16 nome=4k nivel=12 vida=75 turnos=802 mortos=16 dado=374 tomado=98 mortes=2 itens=3 ouro=620 seg=17
+EVENTO andar 17 (4l): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 17 (4l): comeu ration of food
+EVENTO andar 17 (4l): trocou de arma: wayward quarterstaff -> staff of magic missile +1
+EVENTO andar 17 (4l): o jogo não deixou usar staff of magic missile
+EVENTO andar 17 (4l): trocou de arma: wayward quarterstaff -> hand axe +0
+EVENTO andar 17 (4l): o jogo não deixou usar hand axe
+EVENTO andar 17 (4l): trocou de armadura: mail armor of viscosity -> leather armor of corrosion +3
+EVENTO andar 17 (4l): trocou de armadura: leather armor of corrosion -> mail armor of viscosity +2
+EVENTO andar 17 (4l): TRAVOU (não achou a escada para 4m): desce pela escada
+JOGADOR andar=17 nome=4l nivel=12 vida=75 turnos=143 mortos=4 dado=94 tomado=1 mortes=0 itens=0 ouro=620 seg=2
+EVENTO andar 18 (4m): trocou de arma: wayward quarterstaff -> staff of magic missile +1
+EVENTO andar 18 (4m): o jogo não deixou usar staff of magic missile
+EVENTO andar 18 (4m): trocou de arma: wayward quarterstaff -> hand axe +0
+EVENTO andar 18 (4m): o jogo não deixou usar hand axe
+EVENTO andar 18 (4m): trocou de arma: wayward quarterstaff -> sai +1
+EVENTO andar 18 (4m): o jogo não deixou usar sai
+EVENTO andar 18 (4m): comeu ration of food
+EVENTO andar 18 (4m): trocou de armadura: mail armor of viscosity -> leather armor of corrosion +3
+EVENTO andar 18 (4m): trocou de armadura: leather armor of corrosion -> mail armor of viscosity +2
+EVENTO andar 18 (4m): ABRIU porta trancada
+EVENTO andar 18 (4m): desmontou itens: +82 fragmentos (tem 83)
+EVENTO andar 18 (4m): FORJOU mail armor of viscosity para Raro
+JOGADOR andar=18 nome=4m nivel=12 vida=75 turnos=336 mortos=13 dado=234 tomado=35 mortes=0 itens=6 ouro=754 seg=202
+JOGADOR fim (tempo acabou) MAGE andar=18 nivel=12 mortes=51 primeira_morte_andar=2 faltou_comida=31 missoes=0/0 gastou=900 vendeu=0 runa=0 desmontou=14 forjou=2 poderes={} alquimia={} portas=11 sementes=8 minutos=12 build=wayward quarterstaff +3 | mail armor of viscosity +2
 AVISO erros registrados no teste: 0
 FIM

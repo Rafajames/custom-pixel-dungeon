@@ -1,0 +1,23 @@
+JOGADOR inicio SUMMONER limite 12 min, runa: não tem
+JOGADOR andar=1 nome=Town nivel=1 vida=20 turnos=112 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=2
+EVENTO andar 2 (1): MORREU (nível 1, perto de sewer snake, fazendo luta com sewer snake, Snake Log chão:1)
+EVENTO andar 2 (1): MORREU (nível 1, perto de marsupial rat, fazendo luta com marsupial rat, Rat Rat Log chão:1)
+EVENTO andar 2 (1): melhorou staff of magic missile para +1
+EVENTO andar 2 (1): ABRIU porta trancada
+EVENTO andar 2 (1): comeu ration of food
+EVENTO andar 2 (1): jogou potion of liquid flame em animated statue
+EVENTO andar 2 (1): usou o poder Invocar Aliado pela primeira vez
+EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo descer, Log chão:14)
+JOGADOR andar=2 nome=1 nivel=2 vida=25 turnos=368 mortos=9 dado=76 tomado=64 mortes=3 itens=9 ouro=0 seg=8
+EVENTO andar 3 (2): comeu ration of food
+JOGADOR andar=3 nome=2 nivel=4 vida=35 turnos=404 mortos=19 dado=231 tomado=35 mortes=0 itens=4 ouro=70 seg=12
+EVENTO andar 4 (3): bebeu Poção de Cura com 12/35 contra Cockroach
+EVENTO andar 4 (3): bebeu potion of strength
+EVENTO andar 4 (3): melhorou cloth armor para +1
+EVENTO andar 4 (3): jogou potion of frost em slime
+EVENTO andar 4 (3): comeu ration of food
+EVENTO andar 4 (3): desmontou itens: +6 fragmentos (tem 6)
+JOGADOR andar=4 nome=3 nivel=5 vida=40 turnos=268 mortos=14 dado=221 tomado=41 mortes=0 itens=13 ouro=286 seg=696
+JOGADOR fim (tempo acabou) SUMMONER andar=4 nivel=5 mortes=3 primeira_morte_andar=2 faltou_comida=0 missoes=0/0 gastou=0 vendeu=0 runa=0 desmontou=3 forjou=0 poderes={Invocar Aliado=10} alquimia={} portas=1 sementes=3 minutos=12 build=staff of magic missile +1 | cloth armor +1
+AVISO erros registrados no teste: 0
+FIM

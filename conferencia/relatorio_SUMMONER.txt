@@ -1,41 +1,23 @@
 JOGADOR inicio SUMMONER limite 12 min, runa: não tem
-JOGADOR andar=1 nome=Town nivel=1 vida=20 turnos=113 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=2
-EVENTO andar 2 (1): MORREU (nível 1, perto de marsupial rat, fazendo luta com marsupial rat, Rat RatQueen Log chão:1)
-EVENTO andar 2 (1): trocou de arma: staff of magic missile -> quarterstaff pressurizada +1
-EVENTO andar 2 (1): MORREU (nível 1, perto de Caranguejo Couraçado, fazendo luta com Caranguejo Couraçado, ArmoredCrab Snake Log chão:6)
-EVENTO andar 2 (1): usou o poder Invocar Aliado pela primeira vez
-EVENTO andar 2 (1): MORREU (nível 2, perto de sewer snake, fazendo luta com sewer snake, Snake PactCopy Log chão:6)
-EVENTO andar 2 (1): MORREU (nível 2, perto de sewer snake, fazendo luta com sewer snake, Snake PactCopy Log chão:6)
-EVENTO andar 2 (1): comeu ration of food
+JOGADOR andar=1 nome=Town nivel=1 vida=20 turnos=112 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=2
+EVENTO andar 2 (1): MORREU (nível 1, perto de sewer snake, fazendo luta com sewer snake, Snake Log chão:1)
+EVENTO andar 2 (1): MORREU (nível 1, perto de marsupial rat, fazendo luta com marsupial rat, Rat Rat Log chão:1)
+EVENTO andar 2 (1): melhorou staff of magic missile para +1
 EVENTO andar 2 (1): ABRIU porta trancada
-JOGADOR andar=2 nome=1 nivel=2 vida=25 turnos=416 mortos=10 dado=97 tomado=56 mortes=4 itens=5 ouro=0 seg=10
-EVENTO andar 3 (2): trocou de arma: quarterstaff pressurizada -> hand axe +1
-EVENTO andar 3 (2): melhorou cloth armor para +1
-EVENTO andar 3 (2): usou scroll of retribution contra swarm of flies
-JOGADOR andar=3 nome=2 nivel=4 vida=35 turnos=191 mortos=10 dado=158 tomado=29 mortes=0 itens=10 ouro=60 seg=5
-EVENTO andar 4 (3): comeu candy cane
+EVENTO andar 2 (1): comeu ration of food
+EVENTO andar 2 (1): jogou potion of liquid flame em animated statue
+EVENTO andar 2 (1): usou o poder Invocar Aliado pela primeira vez
+EVENTO andar 2 (1): MORREU (nível 2, perto de ninguém, fazendo descer, Log chão:14)
+JOGADOR andar=2 nome=1 nivel=2 vida=25 turnos=368 mortos=9 dado=76 tomado=64 mortes=3 itens=9 ouro=0 seg=8
+EVENTO andar 3 (2): comeu ration of food
+JOGADOR andar=3 nome=2 nivel=4 vida=35 turnos=404 mortos=19 dado=231 tomado=35 mortes=0 itens=4 ouro=70 seg=12
+EVENTO andar 4 (3): bebeu Poção de Cura com 12/35 contra Cockroach
 EVENTO andar 4 (3): bebeu potion of strength
-JOGADOR andar=4 nome=3 nivel=4 vida=35 turnos=91 mortos=11 dado=147 tomado=4 mortes=0 itens=1 ouro=60 seg=3
-EVENTO andar 5 (4): comeu ration of food
-EVENTO andar 5 (4): bebeu Invisibilidade para fugir de wraith
-EVENTO andar 5 (4): MORREU (nível 5, perto de wraith, fazendo luta com wraith, Wraith Rat PactCopy Log chão:29)
-JOGADOR andar=5 nome=4 nivel=6 vida=45 turnos=524 mortos=22 dado=261 tomado=54 mortes=1 itens=2 ouro=60 seg=21
-EVENTO andar 6 (4a): comeu ration of food
-EVENTO andar 6 (4a): colocou ring of evasion
-JOGADOR andar=6 nome=4a nivel=6 vida=45 turnos=123 mortos=16 dado=240 tomado=2 mortes=0 itens=3 ouro=60 seg=4
-EVENTO andar 7 (4b): TRAVOU (não achou a escada para 4c): desce pela escada
-JOGADOR andar=7 nome=4b nivel=6 vida=45 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=60 seg=0
-EVENTO andar 8 (4c): bebeu potion of strength
-EVENTO andar 8 (4c): melhorou hand axe para +2
-EVENTO andar 8 (4c): melhorou cloth armor para +2
-EVENTO andar 8 (4c): jogou potion of toxic gas em Firefly
-EVENTO andar 8 (4c): melhorou hand axe para +3
-EVENTO andar 8 (4c): colocou ring of luck
-EVENTO andar 8 (4c): jogou potion of toxic gas em Firefly
-EVENTO andar 8 (4c): jogou potion of toxic gas em swarm of flies
-EVENTO andar 8 (4c): desmontou itens: +23 fragmentos (tem 23)
-EVENTO andar 8 (4c): FORJOU hand axe para Raro
-JOGADOR andar=8 nome=4c nivel=7 vida=50 turnos=138 mortos=21 dado=424 tomado=5 mortes=0 itens=28 ouro=942 seg=672
-JOGADOR fim (tempo acabou) SUMMONER andar=8 nivel=7 mortes=5 primeira_morte_andar=2 faltou_comida=0 missoes=0/0 gastou=0 vendeu=0 runa=0 desmontou=4 forjou=1 poderes={Invocar Aliado=14} alquimia={} portas=1 sementes=4 minutos=12 build=hand axe +3 | cloth armor +2
+EVENTO andar 4 (3): melhorou cloth armor para +1
+EVENTO andar 4 (3): jogou potion of frost em slime
+EVENTO andar 4 (3): comeu ration of food
+EVENTO andar 4 (3): desmontou itens: +6 fragmentos (tem 6)
+JOGADOR andar=4 nome=3 nivel=5 vida=40 turnos=268 mortos=14 dado=221 tomado=41 mortes=0 itens=13 ouro=286 seg=696
+JOGADOR fim (tempo acabou) SUMMONER andar=4 nivel=5 mortes=3 primeira_morte_andar=2 faltou_comida=0 missoes=0/0 gastou=0 vendeu=0 runa=0 desmontou=3 forjou=0 poderes={Invocar Aliado=10} alquimia={} portas=1 sementes=3 minutos=12 build=staff of magic missile +1 | cloth armor +1
 AVISO erros registrados no teste: 0
 FIM

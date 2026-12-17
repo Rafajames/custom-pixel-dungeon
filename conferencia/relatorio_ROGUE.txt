@@ -1,82 +1,59 @@
 JOGADOR inicio ROGUE limite 12 min, runa: não tem
-JOGADOR andar=1 nome=Town nivel=1 vida=20 turnos=112 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=1
-EVENTO andar 2 (1): ABRIU porta trancada
-EVENTO andar 2 (1): ABRIU porta trancada
-EVENTO andar 2 (1): bebeu Poção de Cura com 8/25 contra wraith
-EVENTO andar 2 (1): MORREU (nível 2, perto de wraith, fazendo luta com wraith, Wraith cloakRecharge Log chão:1)
+JOGADOR andar=1 nome=Town nivel=1 vida=20 turnos=113 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=1
+EVENTO andar 2 (1): MORREU (nível 1, perto de sewer snake, fazendo luta com sewer snake, Snake cloakRecharge Log chão:6)
 EVENTO andar 2 (1): comeu ration of food
-EVENTO andar 2 (1): bebeu potion of strength
-JOGADOR andar=2 nome=1 nivel=2 vida=25 turnos=435 mortos=14 dado=81 tomado=64 mortes=1 itens=19 ouro=0 seg=7
-EVENTO andar 3 (2): melhorou dagger para +1
+JOGADOR andar=2 nome=1 nivel=2 vida=25 turnos=576 mortos=11 dado=94 tomado=65 mortes=1 itens=8 ouro=0 seg=11
+EVENTO andar 3 (2): MORREU (nível 2, perto de Besta Tóxica, fazendo luta com Besta Tóxica, ToxicFrog Crab cloakRecharge Log CachedRationsDropped chão:6)
+EVENTO andar 3 (2): MORREU (nível 2, perto de sewer crab, fazendo luta com sewer crab, Crab gás:ToxicGas cloakRecharge Log CachedRationsDropped chão:6)
+EVENTO andar 3 (2): jogou potion of toxic gas em slime
+EVENTO andar 3 (2): jogou potion of liquid flame em slime
 EVENTO andar 3 (2): comeu ration of food
-EVENTO andar 3 (2): MORREU (nível 3, perto de ninguém, fazendo pegar item, gás:ToxicGas cloakRecharge Log CachedRationsDropped chão:2)
-EVENTO andar 3 (2): MORREU (nível 3, perto de ninguém, fazendo pegar item, gás:ToxicGas cloakRecharge Log CachedRationsDropped chão:2)
-EVENTO andar 3 (2): MORREU (nível 3, perto de ninguém, fazendo pegar item, gás:ToxicGas cloakRecharge Log CachedRationsDropped chão:2)
-EVENTO andar 3 (2): MORREU (nível 3, perto de sewer crab, fazendo luta com sewer crab, Crab gás:ToxicGas cloakRecharge Log CachedRationsDropped chão:6)
-EVENTO andar 3 (2): MORREU (nível 3, perto de ninguém, fazendo fugir do gás/fogo, gás:ToxicGas cloakRecharge Log CachedRationsDropped chão:2)
-EVENTO andar 3 (2): MORREU (nível 3, perto de ninguém, fazendo pegar item, gás:ToxicGas cloakRecharge Log CachedRationsDropped chão:2)
-EVENTO andar 3 (2): comeu ration of food
-EVENTO andar 3 (2): jogou potion of paralytic gas em swarm of flies
-EVENTO andar 3 (2): jogou potion of toxic gas em swarm of flies
-EVENTO andar 3 (2): MORREU (nível 4, perto de swarm of flies, fazendo luta com swarm of flies, Swarm gás:ToxicGas cloakRecharge Log CachedRationsDropped chão:2)
-EVENTO andar 3 (2): MORREU (nível 4, perto de marsupial rat, fazendo luta com marsupial rat, Rat cloakRecharge Log CachedRationsDropped chão:19)
-EVENTO andar 3 (2): usou scroll of mirror image contra swarm of flies
-EVENTO andar 3 (2): MORREU (nível 4, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm Swarm cloakRecharge Log CachedRationsDropped chão:2)
+EVENTO andar 3 (2): MORREU (nível 3, perto de Besta Tóxica, fazendo luta com Cockroach, ToxicFrog CustomMob cloakRecharge Log CachedRationsDropped chão:1)
+EVENTO andar 3 (2): MORREU (nível 3, perto de Besta Tóxica, fazendo luta com Besta Tóxica, ToxicFrog CustomMob cloakRecharge Log CachedRationsDropped chão:1)
+EVENTO andar 3 (2): MORREU (nível 3, perto de Cockroach, fazendo luta com Besta Tóxica, CustomMob gás:ToxicGas cloakRecharge Log CachedRationsDropped chão:1)
+EVENTO andar 3 (2): MORREU (nível 3, perto de sewer crab, fazendo luta com sewer crab, Crab cloakRecharge Log CachedRationsDropped chão:1)
+EVENTO andar 3 (2): MORREU (nível 4, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm Swarm cloakRecharge Log CachedRationsDropped chão:1)
+EVENTO andar 3 (2): MORREU (nível 4, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm Swarm Swarm cloakRecharge Log CachedRationsDropped chão:1)
+EVENTO andar 3 (2): MORREU (nível 4, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm Swarm cloakRecharge Log CachedRationsDropped chão:1)
+EVENTO andar 3 (2): bebeu potion of experience
+EVENTO andar 3 (2): comeu candy cane
 EVENTO andar 3 (2): ABRIU porta trancada
-EVENTO andar 3 (2): MORREU (nível 4, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm Swarm cloakRecharge Log CachedRationsDropped chão:29)
-EVENTO andar 3 (2): MORREU (nível 4, perto de Besta Tóxica, fazendo luta com Besta Tóxica, ToxicFrog cloakRecharge Log CachedRationsDropped chão:29)
-EVENTO andar 3 (2): MORREU (nível 4, perto de slime, fazendo luta com slime, Slime gás:ToxicGas cloakRecharge Log CachedRationsDropped chão:29)
-EVENTO andar 3 (2): TRAVOU (morreu 12 vezes aqui (último: slime)): desce pela escada
-JOGADOR andar=3 nome=2 nivel=4 vida=35 turnos=663 mortos=28 dado=430 tomado=164 mortes=12 itens=10 ouro=0 seg=10
+EVENTO andar 3 (2): bebeu potion of strength
+EVENTO andar 3 (2): MORREU (nível 5, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm Swarm cloakRecharge Log CachedRationsDropped chão:1)
+EVENTO andar 3 (2): MORREU (nível 5, perto de sewer crab, fazendo luta com sewer crab, Crab gás:Vines cloakRecharge Log CachedRationsDropped Roots chão:29)
+EVENTO andar 3 (2): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 3 (2): comeu ration of food
+EVENTO andar 3 (2): situação: descanso, alvo 1236, herói em 1236, vida 19/40
+EVENTO andar 3 (2): MORREU (nível 6, perto de Besta Tóxica, fazendo luta com Besta Tóxica, ToxicFrog CustomMob cloakRecharge Log CachedRationsDropped chão:2)
+EVENTO andar 3 (2): TRAVOU (morreu 12 vezes aqui (último: Besta Tóxica)): desce pela escada
+JOGADOR andar=3 nome=2 nivel=6 vida=45 turnos=1050 mortos=41 dado=519 tomado=219 mortes=12 itens=8 ouro=0 seg=23
+EVENTO andar 4 (3): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 4 (3): comeu ration of food
+EVENTO andar 4 (3): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 4 (3): comeu ration of food
+EVENTO andar 4 (3): jogou potion of toxic gas em swarm of flies
+EVENTO andar 4 (3): MORREU (nível 6, perto de ninguém, fazendo pegar item, gás:ToxicGas cloakRecharge Log CachedRationsDropped chão:2)
+EVENTO andar 4 (3): comeu mystery meat
+EVENTO andar 4 (3): ABRIU porta trancada
+EVENTO andar 4 (3): comeu small food ration
+EVENTO andar 4 (3): situação: descanso, alvo 232, herói em 232, vida 22/45
+EVENTO andar 4 (3): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 4 (3): comeu ration of food
+EVENTO andar 4 (3): MORREU (nível 7, perto de Cockroach, fazendo luta com Cockroach, CustomMob cloakRecharge Log CachedRationsDropped Ooze chão:6)
+EVENTO andar 4 (3): bebeu Poção de Cura com 15/50 contra sewer crab
+EVENTO andar 4 (3): melhorou dagger para +1
 EVENTO andar 4 (3): FALTOU COMIDA (ganhou uma ração)
 EVENTO andar 4 (3): ABRIU porta trancada
 EVENTO andar 4 (3): comeu ration of food
-EVENTO andar 4 (3): melhorou cloth armor para +1
 EVENTO andar 4 (3): comeu candy cane
-EVENTO andar 4 (3): jogou potion of frost em swarm of flies
-EVENTO andar 4 (3): comeu ration of food
-EVENTO andar 4 (3): situação: luta com marsupial rat, alvo 1202, herói em 1203, vida 21/45
-EVENTO andar 4 (3): desmontou itens: +16 fragmentos (tem 16)
-EVENTO andar 4 (3): bebeu potion of strength
-JOGADOR andar=4 nome=3 nivel=6 vida=45 turnos=953 mortos=32 dado=496 tomado=87 mortes=0 itens=7 ouro=174 seg=14
+JOGADOR andar=4 nome=3 nivel=7 vida=50 turnos=1464 mortos=38 dado=555 tomado=171 mortes=2 itens=17 ouro=185 seg=28
 EVENTO andar 5 (4): comprou ration of food por 150
+EVENTO andar 5 (4): melhorou cloth armor para +1
+EVENTO andar 5 (4): usou scroll of mirror image contra slime
 EVENTO andar 5 (4): comeu ration of food
-EVENTO andar 5 (4): comeu mystery meat
-JOGADOR andar=5 nome=4 nivel=7 vida=50 turnos=501 mortos=21 dado=272 tomado=59 mortes=0 itens=3 ouro=132 seg=7
-EVENTO andar 6 (4a): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 6 (4a): comeu ration of food
-EVENTO andar 6 (4a): comeu mystery meat
-EVENTO andar 6 (4a): MORREU (nível 7, perto de ninguém, fazendo explorar, CustomMob cloakRecharge Log CachedRationsDropped chão:14)
-EVENTO andar 6 (4a): MORREU (nível 7, perto de Besta Tóxica, fazendo luta com Besta Tóxica, ToxicFrog cloakRecharge Log CachedRationsDropped chão:8)
-EVENTO andar 6 (4a): MORREU (nível 8, perto de slime, fazendo luta com slime, Slime Rat cloakRecharge Log CachedRationsDropped chão:2)
-EVENTO andar 6 (4a): comeu ration of food
-EVENTO andar 6 (4a): trocou de armadura: cloth armor -> leather armor +0
-EVENTO andar 6 (4a): melhorou leather armor para +1
-EVENTO andar 6 (4a): situação: descanso, alvo 446, herói em 400, vida 38/55
-EVENTO andar 6 (4a): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 6 (4a): comeu ration of food
-EVENTO andar 6 (4a): ABRIU porta trancada
-EVENTO andar 6 (4a): comeu small food ration
-EVENTO andar 6 (4a): ABRIU porta trancada
-JOGADOR andar=6 nome=4a nivel=8 vida=55 turnos=1149 mortos=39 dado=581 tomado=111 mortes=3 itens=14 ouro=253 seg=17
-EVENTO andar 7 (4b): TRAVOU (não achou a escada para 4c): desce pela escada
-JOGADOR andar=7 nome=4b nivel=8 vida=55 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=253 seg=0
-EVENTO andar 8 (4c): comeu mystery meat
-EVENTO andar 8 (4c): MORREU (nível 8, perto de ninguém, fazendo explorar, cloakRecharge Log CachedRationsDropped chão:20)
-EVENTO andar 8 (4c): bebeu Poção de Cura com 15/55 contra sewer snake
-EVENTO andar 8 (4c): jogou potion of frost em swarm of flies
-EVENTO andar 8 (4c): comeu ration of food
-EVENTO andar 8 (4c): ABRIU porta trancada
-EVENTO andar 8 (4c): bebeu Poção de Cura com 18/60 contra swarm of flies
-EVENTO andar 8 (4c): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 8 (4c): comeu ration of food
-JOGADOR andar=8 nome=4c nivel=9 vida=60 turnos=696 mortos=61 dado=1297 tomado=171 mortes=1 itens=7 ouro=726 seg=13
-EVENTO andar 9 (4d): trocou de arma: dagger -> sword +3
-EVENTO andar 9 (4d): ABRIU porta trancada
-EVENTO andar 9 (4d): comeu ration of food
-EVENTO andar 9 (4d): desmontou itens: +12 fragmentos (tem 28)
-EVENTO andar 9 (4d): FORJOU sword para Raro
-JOGADOR andar=9 nome=4d nivel=10 vida=65 turnos=295 mortos=22 dado=689 tomado=19 mortes=0 itens=8 ouro=726 seg=646
-JOGADOR fim (tempo acabou) ROGUE andar=9 nivel=10 mortes=17 primeira_morte_andar=2 faltou_comida=4 missoes=0/0 gastou=150 vendeu=0 runa=0 desmontou=4 forjou=1 poderes={} alquimia={} portas=8 sementes=6 minutos=12 build=sword +3 | leather armor +1
+EVENTO andar 5 (4): ABRIU porta trancada
+EVENTO andar 5 (4): desmontou itens: +14 fragmentos (tem 14)
+JOGADOR andar=5 nome=4 nivel=8 vida=55 turnos=340 mortos=16 dado=223 tomado=29 mortes=0 itens=9 ouro=35 seg=654
+JOGADOR fim (tempo acabou) ROGUE andar=5 nivel=8 mortes=15 primeira_morte_andar=2 faltou_comida=5 missoes=0/0 gastou=150 vendeu=0 runa=0 desmontou=4 forjou=0 poderes={} alquimia={} portas=4 sementes=8 minutos=12 build=dagger +1 | cloth armor +1
 AVISO erros registrados no teste: 0
 FIM
