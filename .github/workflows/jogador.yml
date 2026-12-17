@@ -53,7 +53,7 @@ jobs:
           export JAMES_AUTOTEST="$GITHUB_WORKSPACE/resultado"
           export JAMES_VITRINE=jogador
           export JAMES_CLASSE=${{ matrix.classe }}
-          M="${{ github.event.inputs.minutos }}"; [ -z "$M" ] && M=120; [ "$M" -gt 330 ] && M=330
+          M="${{ github.event.inputs.minutos }}"; [ -z "$M" ] && M=120; [ "$M" -lt 1 ] && M=1; [ "$M" -gt 330 ] && M=330
           export JAMES_TEMPO=$M
           timeout $(( M * 60 + 600 )) xvfb-run -a -s "-screen 0 1280x800x24" bash gradlew desktop:debug --no-daemon > resultado/log.txt 2>&1 || true
           mv resultado/relatorio.txt resultado/relatorio_${{ matrix.classe }}.txt 2>/dev/null || true
@@ -86,8 +86,10 @@ jobs:
           url="https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git"
           git clone -q --depth 1 -b jogador-resultados "$url" r 2>/dev/null || { mkdir r; cd r; git init -q -b jogador-resultados; cd ..; }
           cd r
-          rm -rf ultimo && mkdir -p "rodadas/$dia" ultimo
-          cp -r ../saida/. ../partes/. "rodadas/$dia/"; cp -r ../saida/. ../partes/. ultimo/
+          # rodada de conferência (fora do main) vai para "conferencia", sem mexer no "ultimo"
+          if [ "${{ github.ref_name }}" = main ]; then pasta=ultimo; hist="rodadas/$dia"; else pasta=conferencia; hist="conferencias/$dia"; fi
+          rm -rf "$pasta" && mkdir -p "$hist" "$pasta"
+          cp -r ../saida/. ../partes/. "$hist/"; cp -r ../saida/. ../partes/. "$pasta/"
           git config user.name teste && git config user.email teste@users.noreply.github.com
           git add -A && git commit -qm "Jogador de testes $dia"
           git push -q "$url" HEAD:jogador-resultados

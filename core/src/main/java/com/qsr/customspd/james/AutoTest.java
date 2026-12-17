@@ -474,7 +474,7 @@ public class AutoTest {
 	}
 
 	private static void step() {
-		if (titleFrames < TITLE_END) {
+		if (titleFrames < TITLE_END && !Explorador.ON) {
 			titleShots();
 			return;
 		}
