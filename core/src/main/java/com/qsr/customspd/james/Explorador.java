@@ -285,6 +285,7 @@ public class Explorador {
 
 		Integer target = heapTarget(hero);
 		lastDoing = "pegar item";
+		if (target == null && (target = grass(hero)) != null) lastDoing = "pisar no capim (sementes)";
 		if (target == null) { target = frontier(hero); lastDoing = "explorar"; }
 		if (target == null) {
 			int exit = exitCell();
@@ -580,6 +581,8 @@ public class Explorador {
 			doorsOpened++;
 			event("ABRIU porta trancada");
 			lastDoor = -1;
+		grassWalked = 0;
+		lastGrass = -1;
 		}
 		boolean master = com.qsr.customspd.james.MasterKey.ready(hero) != null;
 		boolean iron = master || com.qsr.customspd.journal.Notes.keyCount(new com.qsr.customspd.items.keys.IronKey(Dungeon.levelName)) > 0;
@@ -1241,6 +1244,27 @@ public class Explorador {
 	}
 
 	/** a casa conhecida mais perto que encosta em algo ainda não visto */
+	private static int grassWalked;
+
+	/** como um jogador: pisa no capim alto perto dele para achar sementes (até 12 por andar) */
+	private static Integer grass(Hero hero) {
+		if (grassWalked >= 12) return null;
+		if (lastGrass >= 0 && lastGrass < Dungeon.level.length() && Dungeon.level.map[lastGrass] != com.qsr.customspd.levels.Terrain.HIGH_GRASS) { grassWalked++; lastGrass = -1; }
+		boolean[] pass = known();
+		PathFinder.buildDistanceMap(hero.pos, pass);
+		Integer best = null;
+		int bestD = 7;
+		for (int i = 0; i < Dungeon.level.length(); i++) {
+			if (Dungeon.level.map[i] != com.qsr.customspd.levels.Terrain.HIGH_GRASS || ignore.contains(i)) continue;
+			int d = PathFinder.distance[i];
+			if (d < bestD) { bestD = d; best = i; }
+		}
+		if (best != null) lastGrass = best;
+		return best;
+	}
+
+	private static int lastGrass = -1;
+
 	private static Integer frontier(Hero hero) {
 		boolean[] pass = known();
 		PathFinder.buildDistanceMap(hero.pos, pass);
