@@ -1,10 +1,12 @@
 # Itens, ferreiro e armas
 
 ## Pronto (main)
-- **Evolução e raridade** dos itens (`Evolution.java`, `Rarity.java`): fragmentos ao desmontar itens.
-  Detalhe em `docs/EVOLUCAO_COMPLETA.md`.
-- **Forja do Ferreiro** (`Forge.java`): sobe a arma exclusiva do herói de comum a raro, épico e
-  lendário, com fragmentos e andar mínimo. Cajados voltam com 30% do nível.
+- **Forja única (16/12, PR 5):** grau Comum/Raro/Épico/Lendário para armas, armaduras, varinhas e exclusivas
+  (`Rarity.java` tabelas e poderes, `Forja.java` regras e "de onde vem o dano", `WndForja.java`). Abre no Ferreiro da
+  aldeia e na Bancada. Armas/armaduras +15/30/50% (15/30/60 frag., andar 5/25/50); mágicas +35/75/150% (40/80/150,
+  andar 30/60/100). Evolução com peças iguais e `Forge.java` foram removidos. Cajado volta com 30% do nível.
+- **Runa de Afiar:** só dos chefes de região (`Bosses.reward`) e rara no mercador (1 em 5, 400 ouro).
+- **Bracelete do Mestre Ladrão:** botão Roubar no `WndShop` (lojas e mercador; falha = vendedor foge).
 - **Armas elementais** (Katana de Gelo, Lâmina Trovejante, Martelo Sísmico, Foice Vampírica): ficam,
   exclusivas; desenhos recoloridos do Shattered.
 - Bugigangas do Shattered 4.0 portadas. Encantamentos do SPD 4.0 ajustados.
@@ -17,4 +19,4 @@
 ## Falta (ROADMAP)
 - Testar no celular as correções de evolução/fragmentos.
 - Armas de arremesso em conjuntos (SPD 3.2), depois cristal no estilo 4.0.
-- Testes de `Evolution` (custos e bônus).
+- Mais testes da Forja (custos por grupo).

@@ -449,6 +449,8 @@ public abstract class Level implements Bundlable {
 		collection = bundle.getCollection( MOBS );
 		for (Bundlable m : collection) {
 			Mob mob = (Mob)m;
+			//inimigo de um mod que foi desligado: fica de fora em vez de travar o save
+			if (mob instanceof CustomMob && ((CustomMob) mob).isMissing()) continue;
 			if (mob != null) {
 				mobs.add( mob );
 			}

@@ -121,7 +121,6 @@ public class Merchant extends NPC {
 		}
 		//exclusivos: alguns por visita, um de cada
 		ArrayList<Item> pool = new ArrayList<>();
-		pool.add(new SharpenRune());
 		pool.add(new Fragments().quantity(10));
 		pool.add(new com.qsr.customspd.items.potions.elixirs.ElixirOfMight());
 		pool.add(new com.qsr.customspd.items.scrolls.ScrollOfUpgrade().identify(false));
@@ -130,16 +129,28 @@ public class Merchant extends NPC {
 		//novo-item: mercador (não apague esta linha)
 		java.util.Collections.shuffle(pool, new java.util.Random(Random.Long()));
 		for (int i = 0; i < 3 + Math.min(1, tier); i++) special.add(pool.get(i));
+		//Runa de Afiar: rara no mercador (1 em 5 visitas); fora isso só cai dos chefes de região
+		if (Random.Int(5) == 0) special.add(new SharpenRune());
 	}
 
 	private static int base(Item item) {
-		if (item instanceof SharpenRune) return 250;
+		if (item instanceof SharpenRune) return 400;
 		if (item instanceof Fragments) return 175;
 		if (item instanceof com.qsr.customspd.items.potions.elixirs.ElixirOfMight) return 450;
 		if (item instanceof com.qsr.customspd.items.scrolls.ScrollOfUpgrade) return 600;
 		if (item instanceof Arrows) return 15 * item.quantity();
 		if (item instanceof com.qsr.customspd.items.Ankh) return 750;
 		return Math.max(150, item.value() * 5);
+	}
+
+	/** pego roubando: some com as mercadorias */
+	public void flee() {
+		yell("Ladrão! Nunca mais volto aqui!");
+		destroy();
+		if (sprite != null) {
+			sprite.killAndErase();
+			com.qsr.customspd.effects.CellEmitter.get(pos).burst(com.qsr.customspd.effects.particles.ElmoParticle.FACTORY, 6);
+		}
 	}
 
 	@Override
@@ -153,6 +164,7 @@ public class Merchant extends NPC {
 					@Override public String title() { return NAMES[tier]; }
 					@Override public com.watabou.noosa.Image icon() { return self.sprite(); }
 					@Override public void sell() { Shopkeeper.sell(); }
+					@Override public void caught() { self.flee(); }
 					@Override public ArrayList<WndShop.Entry> entries() {
 						ArrayList<WndShop.Entry> list = new ArrayList<>();
 						for (final Item item : new ArrayList<>(special)) {

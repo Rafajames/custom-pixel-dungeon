@@ -287,8 +287,13 @@ public class MasterThievesArmband extends Artifact {
 		}
 		
 		public boolean steal(Item item){
-			int chargesUsed = chargesToUse(item);
-			float stealChance = stealChance(item);
+			return steal(item, item.value());
+		}
+
+		/** roubo pelo valor dado (o mercador viajante usa o próprio preço) */
+		public boolean steal(Item item, int value){
+			int chargesUsed = chargesToUse(value);
+			float stealChance = stealChance(value);
 			if (Random.Float() > stealChance){
 				return false;
 			} else {
@@ -307,13 +312,20 @@ public class MasterThievesArmband extends Artifact {
 		}
 
 		public float stealChance(Item item){
-			int chargesUsed = chargesToUse(item);
+			return stealChance(item.value());
+		}
+
+		public float stealChance(int value){
+			int chargesUsed = chargesToUse(value);
 			float val = chargesUsed * (10 + level()/2f);
-			return Math.min(1f, val/item.value());
+			return Math.min(1f, val/Math.max(1, value));
 		}
 
 		public int chargesToUse(Item item){
-			int value = item.value();
+			return chargesToUse(item.value());
+		}
+
+		public int chargesToUse(int value){
 			float valUsing = 0;
 			int chargesUsed = 0;
 			while (valUsing < value && chargesUsed < charge){

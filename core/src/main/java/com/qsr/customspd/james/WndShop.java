@@ -35,6 +35,8 @@ public class WndShop extends Window {
 		ArrayList<Entry> entries();
 		/** abre a venda de itens do jogador; null se não compra */
 		void sell();
+		/** pego roubando: o vendedor foge */
+		void caught();
 	}
 
 	/** multiplicador do jogo original: sobe a cada chefe (a cada 5 andares) */
@@ -42,7 +44,9 @@ public class WndShop extends Window {
 		int layout = 1;
 		try {
 			layout = Dungeon.layout.getDungeon().get(Dungeon.levelName).getPriceMultiplier();
-		} catch (Exception ignored) {}
+		} catch (Exception e) {
+			com.watabou.noosa.Game.reportException(e);
+		}
 		return Math.max(layout, Dungeon.depth / 5 + 1);
 	}
 
@@ -170,6 +174,31 @@ public class WndShop extends Window {
 			buy.enable(Dungeon.gold >= e.price);
 			add(buy);
 			top = buy.bottom();
+			//Bracelete do Mestre Ladrão: roubar pelo valor do item (preço sem o aumento da região)
+			final com.qsr.customspd.items.artifacts.MasterThievesArmband.Thievery thievery =
+					Dungeon.hero.buff(com.qsr.customspd.items.artifacts.MasterThievesArmband.Thievery.class);
+			final int value = Math.max(1, e.price / (5 * regionMultiplier()));
+			if (thievery != null && !thievery.isCursed() && thievery.chargesToUse(value) > 0) {
+				int chance = Math.min(100, Math.round(thievery.stealChance(value) * 100));
+				RedButton steal = new RedButton("Roubar: " + chance + "% (" + thievery.chargesToUse(value) + " cargas)", 7) {
+					@Override
+					protected void onClick() {
+						hide();
+						if (thievery.steal(e.item, value)) {
+							e.bought.run();
+							if (!e.item.collect()) Dungeon.level.drop(e.item, Dungeon.hero.pos).sprite.drop();
+							Item.updateQuickslot();
+							GameScene.show(new WndShop(shop, pg, -1));
+						} else {
+							GLog.n("Pego roubando! O vendedor foge com as coisas dele.");
+							shop.caught();
+						}
+					}
+				};
+				steal.setRect(0, top + 2, WIDTH, 16);
+				add(steal);
+				top = steal.bottom();
+			}
 		} else {
 			RenderedTextBlock hint = PixelScene.renderTextBlock("Toque num item para ver e comprar.", 6);
 			hint.maxWidth(WIDTH);

@@ -43,6 +43,7 @@ public class AbyssChanges {
 		try {
 			md = Gdx.files.internal(FILE).readString("UTF-8");
 		} catch (Exception e) {
+			com.watabou.noosa.Game.reportException(e);
 			return;
 		}
 

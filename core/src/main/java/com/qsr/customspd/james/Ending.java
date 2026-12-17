@@ -155,9 +155,8 @@ public class Ending {
 			case 1: armor = new StormArmor(); break;
 			default: armor = new VampireArmor();
 		}
-		for (Item item : new Item[]{new SharpenRune(), armor}) {
-			Dungeon.level.drop(item, boss.pos).sprite.drop();
-		}
+		//a Runa de Afiar só cai dos chefes de região (Bosses.reward, James 16/12)
+		Dungeon.level.drop(armor, boss.pos).sprite.drop();
 	}
 
 	// ---------- escolhas

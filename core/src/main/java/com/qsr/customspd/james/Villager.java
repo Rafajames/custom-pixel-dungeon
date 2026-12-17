@@ -80,12 +80,12 @@ public abstract class Villager extends NPC {
 	}
 
 	private void talk(final Hero hero) {
-		//o Ferreiro tem a missão do martelo e a forja de raridade, além da missão comum
+		//o Ferreiro tem a missão do martelo e a forja, além da missão comum
 		if (this instanceof Smith) {
 			final ArrayList<String> options = new ArrayList<>();
 			if (!HammerQuest.done(hero)) options.add("Martelo roubado");
 			options.add("Missão");
-			if (Forge.hasAny(hero)) options.add("Forja de raridade");
+			options.add("Forja");
 			options.add("Nada");
 			if (options.size() > 2) {
 				GameScene.show(new WndOptions(label(), "O que precisa?", options.toArray(new String[0])) {
@@ -94,7 +94,7 @@ public abstract class Villager extends NPC {
 						String o = options.get(index);
 						if (o.equals("Martelo roubado")) HammerQuest.talk(hero);
 						else if (o.equals("Missão")) questTalk(hero);
-						else if (o.equals("Forja de raridade")) Forge.open(hero);
+						else if (o.equals("Forja")) Forja.open(hero);
 					}
 				});
 				return;

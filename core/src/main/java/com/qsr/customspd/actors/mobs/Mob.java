@@ -928,7 +928,7 @@ public abstract class Mob extends Char {
 			}
 		}
 		
-		//chefes deixam uma Runa de Afiar e uma armadura com poder
+		//chefes deixam uma armadura com poder
 		if (properties.contains(Property.BOSS) && alignment == Alignment.ENEMY) {
 			com.qsr.customspd.james.Ending.bossLoot(this);
 		}

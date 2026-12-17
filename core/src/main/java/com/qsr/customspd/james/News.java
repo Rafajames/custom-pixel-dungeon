@@ -60,6 +60,7 @@ public class News {
 			try {
 				cache = read();
 			} catch (Throwable e) {
+				com.watabou.noosa.Game.reportException(e);
 				cache = null;
 			}
 		}

@@ -33,8 +33,8 @@ public class SalvageBench extends NPC {
 
 	@Override public String name() { return "Bancada de Desmonte"; }
 	@Override public String description() {
-		return "Toque para desmontar itens que não usa, ou para evoluir armas, armaduras e varinhas juntando peças iguais. "
-				+ "Os fragmentos pagam evoluções; " + Fragments.PER_SCROLL + " deles podem ser trocados por um Pergaminho de Melhoria.";
+		return "Toque para desmontar itens que não usa, ou para abrir a forja. "
+				+ "Os fragmentos pagam a forja (subir o grau de armas, armaduras e varinhas); " + Fragments.PER_SCROLL + " deles podem ser trocados por um Pergaminho de Melhoria.";
 	}
 	@Override public int defenseSkill( Char enemy ) { return INFINITE_EVASION; }
 	@Override protected Char chooseEnemy() { return null; }
@@ -77,8 +77,8 @@ public class SalvageBench extends NPC {
 	}
 
 	private static boolean canSalvage( Item item ) {
-		//qualquer armadura, até as especiais, menos a vestida e a evoluída ao máximo
-		if (item instanceof Armor) return !item.isEquipped(Dungeon.hero) && item.evolution < Evolution.MAX;
+		//qualquer armadura, até as especiais, menos a vestida e a lendária
+		if (item instanceof Armor) return !item.isEquipped(Dungeon.hero) && item.rarity < Rarity.MAX;
 		return (item instanceof Weapon || item instanceof Armor || item instanceof Wand || item instanceof Ring)
 				&& !item.unique && !item.isEquipped(Dungeon.hero);
 	}
@@ -91,7 +91,8 @@ public class SalvageBench extends NPC {
 		else if (item instanceof Armor) base = 1 + ((Armor) item).tier / 2;
 		else if (item instanceof Wand) base = 3;
 		else if (item instanceof Ring) base = 4;
-		return base + Fragments.PER_SCROLL / 2 * Math.max(0, item.trueLevel());
+		//e metade dos fragmentos gastos na forja
+		return base + Fragments.PER_SCROLL / 2 * Math.max(0, item.trueLevel()) + Forja.spent(item) / 2;
 	}
 
 	@Override
@@ -102,11 +103,11 @@ public class SalvageBench extends NPC {
 		com.watabou.noosa.Game.runOnRenderThread(new com.watabou.utils.Callback() {
 			@Override
 			public void call() {
-				GameScene.show(new WndOptions("Bancada", "O que você quer fazer?", "Desmontar", "Evoluir") {
+				GameScene.show(new WndOptions("Bancada", "O que você quer fazer?", "Desmontar", "Forja") {
 					@Override
 					protected void onSelect( int index ) {
 						if (index == 0) openSelector(hero);
-						else Evolution.open(hero);
+						else Forja.open(hero);
 					}
 				});
 			}
