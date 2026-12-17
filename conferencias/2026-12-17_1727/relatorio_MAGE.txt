@@ -1,0 +1,480 @@
+JOGADOR inicio MAGE limite 10 min
+JOGADOR andar=1 nome=Town nivel=1 vida=20 turnos=113 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=1
+EVENTO andar 2 (1): MORREU (nível 1, perto de Besta Tóxica, fazendo luta com Besta Tóxica, ToxicFrog Log chão:1)
+EVENTO andar 2 (1): MORREU (nível 1, perto de Besta Tóxica, fazendo luta com Besta Tóxica, ToxicFrog Log chão:1)
+EVENTO andar 2 (1): MORREU (nível 1, perto de Besta Tóxica, fazendo luta com Besta Tóxica, ToxicFrog Log chão:1)
+EVENTO andar 2 (1): bebeu potion of strength
+EVENTO andar 2 (1): melhorou staff of magic missile para +1
+JOGADOR andar=2 nome=1 nivel=2 vida=25 turnos=270 mortos=9 dado=71 tomado=42 mortes=3 itens=5 ouro=47 seg=5
+EVENTO andar 3 (2): comeu ration of food
+EVENTO andar 3 (2): usou scroll of retribution contra swarm of flies
+EVENTO andar 3 (2): MORREU (nível 3, perto de slime, fazendo luta com slime, Slime Log WandEmpower chão:1)
+EVENTO andar 3 (2): MORREU (nível 3, perto de Caranguejo Couraçado, fazendo luta com Caranguejo Couraçado, ArmoredCrab Crab Log WandEmpower chão:29)
+EVENTO andar 3 (2): MORREU (nível 3, perto de Caranguejo Couraçado, fazendo luta com Caranguejo Couraçado, ArmoredCrab Crab Log WandEmpower chão:29)
+EVENTO andar 3 (2): MORREU (nível 3, perto de Caranguejo Couraçado, fazendo luta com Caranguejo Couraçado, ArmoredCrab Crab Log WandEmpower chão:29)
+EVENTO andar 3 (2): MORREU (nível 3, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm Swarm Slime Log WandEmpower chão:29)
+EVENTO andar 3 (2): MORREU (nível 3, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm Slime Log WandEmpower chão:29)
+EVENTO andar 3 (2): MORREU (nível 3, perto de Cockroach, fazendo luta com Cockroach, CustomMob Slime Log WandEmpower chão:29)
+EVENTO andar 3 (2): MORREU (nível 3, perto de Cockroach, fazendo luta com Cockroach, CustomMob Slime Log WandEmpower chão:29)
+EVENTO andar 3 (2): MORREU (nível 4, perto de sewer crab, fazendo luta com sewer crab, Crab Log WandEmpower chão:2)
+EVENTO andar 3 (2): comeu ration of food
+EVENTO andar 3 (2): MORREU (nível 4, perto de Besta Tóxica, fazendo luta com Besta Tóxica, ToxicFrog Log WandEmpower chão:29)
+EVENTO andar 3 (2): MORREU (nível 4, perto de sewer crab, fazendo luta com sewer crab, Crab Log WandEmpower chão:29)
+EVENTO andar 3 (2): melhorou cloth armor para +1
+EVENTO andar 3 (2): MORREU (nível 4, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm Swarm Swarm Log WandEmpower chão:29)
+EVENTO andar 3 (2): TRAVOU (morreu 12 vezes aqui (último: swarm of flies)): desce pela escada
+JOGADOR andar=3 nome=2 nivel=4 vida=35 turnos=529 mortos=20 dado=335 tomado=161 mortes=12 itens=8 ouro=47 seg=11
+EVENTO andar 4 (3): leu Mapeamento
+EVENTO andar 4 (3): comeu mystery meat
+EVENTO andar 4 (3): comeu ration of food
+EVENTO andar 4 (3): trocou de arma: staff of magic missile -> hand axe +0
+EVENTO andar 4 (3): trocou de arma: hand axe -> staff of magic missile +1
+EVENTO andar 4 (3): situação: pegar item, alvo 1074, herói em 432, vida 3/40
+EVENTO andar 4 (3): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 4 (3): comeu ration of food
+EVENTO andar 4 (3): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 4 (3): comeu ration of food
+EVENTO andar 4 (3): jogou potion of toxic gas em slime
+EVENTO andar 4 (3): comeu ration of food
+JOGADOR andar=4 nome=3 nivel=6 vida=45 turnos=1251 mortos=15 dado=197 tomado=112 mortes=0 itens=3 ouro=145 seg=27
+EVENTO andar 5 (4): colocou ring of evasion
+EVENTO andar 5 (4): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 5 (4): comeu ration of food
+EVENTO andar 5 (4): jogou potion of paralytic gas em slime
+EVENTO andar 5 (4): comeu ration of food
+EVENTO andar 5 (4): MORREU (nível 7, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm Swarm Log WandEmpower Evasion chão:1)
+EVENTO andar 5 (4): MORREU (nível 7, perto de sewer crab, fazendo luta com sewer crab, Crab Log WandEmpower Evasion chão:1)
+EVENTO andar 5 (4): situação: descanso, alvo 863, herói em 864, vida 23/50
+EVENTO andar 5 (4): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 5 (4): comeu ration of food
+EVENTO andar 5 (4): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 5 (4): comeu ration of food
+JOGADOR andar=5 nome=4 nivel=7 vida=50 turnos=1283 mortos=42 dado=546 tomado=161 mortes=2 itens=4 ouro=145 seg=26
+EVENTO andar 6 (4a): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 6 (4a): comeu ration of food
+EVENTO andar 6 (4a): comeu candy cane
+EVENTO andar 6 (4a): jogou potion of liquid flame em sewer crab
+JOGADOR andar=6 nome=4a nivel=8 vida=55 turnos=677 mortos=23 dado=323 tomado=62 mortes=0 itens=4 ouro=220 seg=12
+EVENTO andar 7 (4b): TRAVOU (não achou a escada para 4c): desce pela escada
+JOGADOR andar=7 nome=4b nivel=8 vida=55 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=220 seg=0
+EVENTO andar 8 (4c): jogou potion of liquid flame em Firefly
+EVENTO andar 8 (4c): MORREU (nível 8, perto de Firefly, fazendo luta com Firefly, CustomMob Swarm Log WandEmpower Evasion Burning chão:9)
+EVENTO andar 8 (4c): MORREU (nível 8, perto de wraith, fazendo luta com wraith, Wraith Log WandEmpower Evasion chão:9)
+EVENTO andar 8 (4c): MORREU (nível 8, perto de wraith, fazendo luta com wraith, Wraith Log WandEmpower Evasion chão:9)
+EVENTO andar 8 (4c): usou potion of haste contra Firefly
+EVENTO andar 8 (4c): MORREU (nível 8, perto de wraith, fazendo luta com wraith, Wraith Wraith Wraith Wraith Log WandEmpower Evasion chão:9)
+EVENTO andar 8 (4c): MORREU (nível 8, perto de wraith, fazendo luta com wraith, Wraith Wraith Wraith Log WandEmpower Evasion chão:9)
+EVENTO andar 8 (4c): MORREU (nível 8, perto de wraith, fazendo luta com wraith, Wraith Wraith Log WandEmpower Evasion chão:9)
+EVENTO andar 8 (4c): MORREU (nível 8, perto de wraith, fazendo luta com wraith, Wraith Log WandEmpower Evasion chão:9)
+EVENTO andar 8 (4c): MORREU (nível 8, perto de ninguém, fazendo luta com swarm of flies, gás:CorrosiveGas Log WandEmpower Evasion Corrosion chão:9)
+EVENTO andar 8 (4c): MORREU (nível 8, perto de ninguém, fazendo fugir do gás/fogo, Log WandEmpower Evasion Corrosion chão:1)
+EVENTO andar 8 (4c): MORREU (nível 8, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm Swarm gás:ToxicGas Log WandEmpower Evasion chão:1)
+EVENTO andar 8 (4c): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 8 (4c): comeu ration of food
+EVENTO andar 8 (4c): MORREU (nível 8, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm gás:ToxicGas Log WandEmpower Evasion chão:1)
+EVENTO andar 8 (4c): jogou potion of toxic gas em swarm of flies
+EVENTO andar 8 (4c): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 8 (4c): comeu ration of food
+EVENTO andar 8 (4c): MORREU (nível 9, perto de ninguém, fazendo pegar item, Log WandEmpower Evasion Corrosion chão:2)
+EVENTO andar 8 (4c): TRAVOU (morreu 12 vezes aqui (último: algo que não via)): desce pela escada
+JOGADOR andar=8 nome=4c nivel=9 vida=60 turnos=582 mortos=51 dado=908 tomado=214 mortes=12 itens=9 ouro=352 seg=16
+EVENTO andar 9 (4d): comeu ration of food
+EVENTO andar 9 (4d): MORREU (nível 9, perto de Caranguejo Couraçado, fazendo luta com Caranguejo Couraçado, ArmoredCrab Log WandEmpower Evasion chão:29)
+EVENTO andar 9 (4d): MORREU (nível 9, perto de Firefly, fazendo luta com Firefly, CustomMob gás:CorrosiveGas Log WandEmpower Evasion Corrosion chão:2)
+EVENTO andar 9 (4d): MORREU (nível 10, perto de swarm of flies, fazendo explorar, Log WandEmpower Evasion chão:6)
+EVENTO andar 9 (4d): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 9 (4d): comeu ration of food
+EVENTO andar 9 (4d): MORREU (nível 10, perto de Firefly, fazendo luta com Firefly, CustomMob Swarm Swarm Log WandEmpower Evasion Corrosion chão:29)
+EVENTO andar 9 (4d): MORREU (nível 10, perto de Firefly, fazendo luta com Firefly, CustomMob gás:AcidPuddle Log WandEmpower Evasion Corrosion chão:29)
+EVENTO andar 9 (4d): MORREU (nível 10, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm Swarm Log WandEmpower Evasion chão:6)
+EVENTO andar 9 (4d): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 9 (4d): comeu ration of food
+EVENTO andar 9 (4d): situação: luta com swarm of flies, alvo 277, herói em 276, vida 17/65
+JOGADOR andar=9 nome=4d nivel=10 vida=65 turnos=870 mortos=54 dado=1264 tomado=182 mortes=6 itens=2 ouro=453 seg=20
+EVENTO andar 10 (4e): MORREU (nível 10, perto de Firefly, fazendo luta com Firefly, CustomMob Log WandEmpower Evasion chão:6)
+EVENTO andar 10 (4e): bebeu Poção de Cura com 14/65 contra Aranha tecelã
+EVENTO andar 10 (4e): comeu ration of food
+EVENTO andar 10 (4e): MORREU (nível 11, perto de Firefly, fazendo luta com Firefly, CustomMob gás:CorrosiveGas Log WandEmpower Evasion Corrosion chão:6)
+EVENTO andar 10 (4e): MORREU (nível 11, perto de ninguém, fazendo pegar item, Log WandEmpower Evasion chão:29)
+EVENTO andar 10 (4e): MORREU (nível 11, perto de ninguém, fazendo fugir do gás/fogo, Log WandEmpower Evasion chão:6)
+EVENTO andar 10 (4e): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 10 (4e): comeu ration of food
+EVENTO andar 10 (4e): MORREU (nível 11, perto de ninguém, fazendo fugir do gás/fogo, Log WandEmpower Evasion chão:1)
+EVENTO andar 10 (4e): situação: descanso, alvo 469, herói em 469, vida 21/70
+EVENTO andar 10 (4e): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 10 (4e): comeu ration of food
+EVENTO andar 10 (4e): leu scroll of terror contra sewer snake
+EVENTO andar 10 (4e): leu scroll of terror contra Cockroach
+EVENTO andar 10 (4e): MORREU (nível 11, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm Swarm Swarm Log WandEmpower Evasion chão:1)
+EVENTO andar 10 (4e): MORREU (nível 11, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm Swarm Log WandEmpower Evasion chão:1)
+EVENTO andar 10 (4e): MORREU (nível 11, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Log WandEmpower Evasion chão:6)
+JOGADOR andar=10 nome=4e nivel=11 vida=70 turnos=970 mortos=84 dado=1957 tomado=274 mortes=8 itens=6 ouro=453 seg=25
+EVENTO andar 11 (4f): leu Mapeamento
+EVENTO andar 11 (4f): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 11 (4f): comeu ration of food
+EVENTO andar 11 (4f): MORREU (nível 11, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Log WandEmpower Evasion chão:6)
+EVENTO andar 11 (4f): comeu mystery meat
+EVENTO andar 11 (4f): MORREU (nível 11, perto de ninguém, fazendo descer, Log WandEmpower Evasion Recharging chão:14)
+EVENTO andar 11 (4f): jogou potion of liquid flame em swarm of flies
+EVENTO andar 11 (4f): MORREU (nível 11, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm gás:ToxicGas Log WandEmpower Evasion chão:14)
+EVENTO andar 11 (4f): MORREU (nível 11, perto de Firefly, fazendo luta com Firefly, CustomMob CustomMob Log WandEmpower Evasion chão:29)
+JOGADOR andar=11 nome=4f nivel=11 vida=70 turnos=482 mortos=37 dado=851 tomado=119 mortes=4 itens=4 ouro=538 seg=10
+EVENTO andar 12 (4g): comeu ration of food
+EVENTO andar 12 (4g): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 12 (4g): comeu ration of food
+EVENTO andar 12 (4g): TRAVOU (não achou a escada para 4h): desce pela escada
+JOGADOR andar=12 nome=4g nivel=11 vida=70 turnos=516 mortos=7 dado=189 tomado=8 mortes=0 itens=0 ouro=538 seg=9
+EVENTO andar 13 (4h): comeu ration of food
+EVENTO andar 13 (4h): MORREU (nível 11, perto de sewer crab, fazendo luta com sewer crab, Crab Log WandEmpower Evasion chão:1)
+EVENTO andar 13 (4h): usou potion of haste contra sewer crab
+EVENTO andar 13 (4h): comeu mystery meat
+EVENTO andar 13 (4h): MORREU (nível 11, perto de sewer crab, fazendo luta com sewer crab, Crab Log WandEmpower Evasion Haste Burning Recharging chão:1)
+EVENTO andar 13 (4h): subclasse BATTLEMAGE
+EVENTO andar 13 (4h): comeu mystery meat
+EVENTO andar 13 (4h): MORREU (nível 12, perto de ninguém, fazendo pegar item, Log WandEmpower Evasion chão:29)
+EVENTO andar 13 (4h): MORREU (nível 12, perto de Fiddler Crab, fazendo fugir do gás/fogo, CustomMob Log WandEmpower Evasion Corrosion chão:29)
+EVENTO andar 13 (4h): comeu mystery meat
+EVENTO andar 13 (4h): MORREU (nível 12, perto de ninguém, fazendo fugir do gás/fogo, gás:ToxicGas Log WandEmpower Evasion chão:1)
+EVENTO andar 13 (4h): MORREU (nível 12, perto de ninguém, fazendo explorar, gás:CorrosiveGas Log WandEmpower Evasion Corrosion chão:1)
+EVENTO andar 13 (4h): situação: descanso, alvo 405, herói em 405, vida 26/75
+EVENTO andar 13 (4h): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 13 (4h): comeu ration of food
+EVENTO andar 13 (4h): comeu mystery meat
+JOGADOR andar=13 nome=4h nivel=12 vida=75 turnos=1136 mortos=31 dado=642 tomado=263 mortes=6 itens=7 ouro=910 seg=23
+EVENTO andar 14 (4i): MORREU (nível 12, perto de Besta Tóxica, fazendo luta com sewer crab, ToxicFrog CustomMob Log WandEmpower Evasion chão:29)
+EVENTO andar 14 (4i): MORREU (nível 12, perto de ninguém, fazendo pegar item, Log WandEmpower Evasion Corrosion chão:29)
+EVENTO andar 14 (4i): MORREU (nível 12, perto de ninguém, fazendo fugir do gás/fogo, Log WandEmpower Evasion Corrosion chão:29)
+EVENTO andar 14 (4i): MORREU (nível 12, perto de ninguém, fazendo explorar, Log WandEmpower Evasion Corrosion chão:29)
+EVENTO andar 14 (4i): MORREU (nível 12, perto de mimic, fazendo luta com mimic, Mimic gás:AcidPuddle Log WandEmpower Evasion Corrosion chão:29)
+EVENTO andar 14 (4i): MORREU (nível 12, perto de ninguém, fazendo pegar item, Log WandEmpower Evasion chão:29)
+EVENTO andar 14 (4i): MORREU (nível 12, perto de ninguém, fazendo fugir do gás/fogo, Log WandEmpower Evasion Corrosion chão:29)
+EVENTO andar 14 (4i): MORREU (nível 12, perto de ninguém, fazendo pegar item, gás:AcidPuddle Log WandEmpower Evasion Corrosion chão:29)
+EVENTO andar 14 (4i): MORREU (nível 12, perto de sewer crab, fazendo fugir do gás/fogo, gás:Fire Log WandEmpower Evasion Burning chão:2)
+EVENTO andar 14 (4i): MORREU (nível 12, perto de sewer crab, fazendo luta com sewer crab, Crab Log WandEmpower Evasion chão:1)
+EVENTO andar 14 (4i): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 14 (4i): comeu ration of food
+EVENTO andar 14 (4i): MORREU (nível 12, perto de Caranguejo Couraçado, fazendo luta com Caranguejo Couraçado, ArmoredCrab Log WandEmpower Evasion chão:2)
+EVENTO andar 14 (4i): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 14 (4i): comeu ration of food
+EVENTO andar 14 (4i): MORREU (nível 12, perto de wraith, fazendo luta com wraith, Wraith Wraith Wraith Wraith Log WandEmpower Evasion chão:2)
+EVENTO andar 14 (4i): TRAVOU (morreu 12 vezes aqui (último: wraith)): desce pela escada
+JOGADOR andar=14 nome=4i nivel=12 vida=75 turnos=607 mortos=23 dado=440 tomado=266 mortes=12 itens=1 ouro=987 seg=13
+EVENTO andar 15 (4j): comprou leather armor por 600
+EVENTO andar 15 (4j): comprou Fragmentos por 175
+EVENTO andar 15 (4j): trocou de armadura: cloth armor of displacement -> leather armor +2
+EVENTO andar 15 (4j): o jogo não deixou usar leather armor
+EVENTO andar 15 (4j): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 15 (4j): comeu ration of food
+EVENTO andar 15 (4j): MORREU (nível 12, perto de Besta Tóxica, fazendo luta com Besta Tóxica, ToxicFrog Crab Log WandEmpower Evasion chão:6)
+EVENTO andar 15 (4j): colocou o artefato timekeeper's hourglass
+EVENTO andar 15 (4j): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 15 (4j): comeu ration of food
+EVENTO andar 15 (4j): situação: descanso, alvo 1131, herói em 1131, vida 32/75
+EVENTO andar 15 (4j): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 15 (4j): comeu ration of food
+EVENTO andar 15 (4j): MORREU (nível 12, perto de sewer crab, fazendo luta com sewer crab, Merchant Crab Log WandEmpower Evasion hourglassRecharge chão:2)
+EVENTO andar 15 (4j): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 15 (4j): comeu ration of food
+EVENTO andar 15 (4j): MORREU (nível 12, perto de ninguém, fazendo pegar item, Log WandEmpower Evasion hourglassRecharge chão:1)
+EVENTO andar 15 (4j): MORREU (nível 12, perto de ninguém, fazendo pegar item, Log WandEmpower Evasion hourglassRecharge Corrosion chão:29)
+EVENTO andar 15 (4j): comeu mystery meat
+EVENTO andar 15 (4j): MORREU (nível 12, perto de ninguém, fazendo pegar item, Log WandEmpower Evasion hourglassRecharge Burning Recharging chão:1)
+EVENTO andar 15 (4j): MORREU (nível 12, perto de ninguém, fazendo luta com Fiddler Crab, gás:AcidPuddle Log WandEmpower Evasion hourglassRecharge Corrosion chão:29)
+EVENTO andar 15 (4j): MORREU (nível 12, perto de Fiddler Crab, fazendo luta com Fiddler Crab, Log WandEmpower Evasion hourglassRecharge chão:29)
+EVENTO andar 15 (4j): MORREU (nível 12, perto de ninguém, fazendo fugir do gás/fogo, Log WandEmpower Evasion hourglassRecharge Corrosion chão:29)
+EVENTO andar 15 (4j): MORREU (nível 12, perto de ninguém, fazendo luta com slime, gás:AcidPuddle Log WandEmpower Evasion hourglassRecharge Corrosion chão:29)
+EVENTO andar 15 (4j): situação: fugir do gás/fogo, alvo 210, herói em 210, vida 8/75
+EVENTO andar 15 (4j): MORREU (nível 12, perto de Besta Tóxica, fazendo luta com Besta Tóxica, ToxicFrog Log WandEmpower Evasion hourglassRecharge chão:29)
+EVENTO andar 15 (4j): MORREU (nível 12, perto de ninguém, fazendo pegar item, Log WandEmpower Evasion hourglassRecharge Burning chão:1)
+EVENTO andar 15 (4j): MORREU (nível 12, perto de sewer crab, fazendo luta com sewer crab, Crab Log WandEmpower Evasion hourglassRecharge chão:29)
+EVENTO andar 15 (4j): TRAVOU (morreu 12 vezes aqui (último: sewer crab)): desce pela escada
+JOGADOR andar=15 nome=4j nivel=12 vida=75 turnos=1631 mortos=34 dado=746 tomado=360 mortes=12 itens=5 ouro=460 seg=36
+EVENTO andar 16 (4k): trocou de armadura: cloth armor of displacement -> leather armor +2
+EVENTO andar 16 (4k): o jogo não deixou usar leather armor
+EVENTO andar 16 (4k): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 16 (4k): comeu ration of food
+EVENTO andar 16 (4k): comeu ration of food
+EVENTO andar 16 (4k): MORREU (nível 12, perto de Fiddler Crab, fazendo luta com Fiddler Crab, CustomMob gás:AcidPuddle Log WandEmpower Evasion hourglassRecharge Corrosion chão:29)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo luta com slime, Log WandEmpower Evasion hourglassRecharge chão:1)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de sewer crab, fazendo luta com sewer crab, Crab CustomMob Log WandEmpower Evasion hourglassRecharge chão:2)
+EVENTO andar 16 (4k): comeu mystery meat
+EVENTO andar 16 (4k): MORREU (nível 12, perto de Besta Tóxica, fazendo luta com Besta Tóxica, ToxicFrog gás:ToxicGas Log WandEmpower Evasion hourglassRecharge chão:2)
+EVENTO andar 16 (4k): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 16 (4k): comeu ration of food
+EVENTO andar 16 (4k): situação: descanso, alvo 318, herói em 318, vida 23/75
+EVENTO andar 16 (4k): colocou ring of arcana
+EVENTO andar 16 (4k): FALTOU COMIDA (ganhou uma ração)
+JOGADOR andar=16 nome=4k nivel=12 vida=75 turnos=1054 mortos=28 dado=598 tomado=155 mortes=4 itens=8 ouro=696 seg=23
+EVENTO andar 17 (4l): comeu ration of food
+EVENTO andar 17 (4l): trocou de armadura: cloth armor of displacement -> leather armor +2
+EVENTO andar 17 (4l): o jogo não deixou usar leather armor
+EVENTO andar 17 (4l): MORREU (nível 12, perto de ninguém, fazendo explorar, gás:AcidPuddle Log WandEmpower Evasion hourglassRecharge Arcana Corrosion chão:29)
+EVENTO andar 17 (4l): MORREU (nível 12, perto de ninguém, fazendo fugir do gás/fogo, Log WandEmpower Evasion hourglassRecharge Arcana Corrosion chão:20)
+EVENTO andar 17 (4l): MORREU (nível 12, perto de ninguém, fazendo explorar, gás:AcidPuddle Log WandEmpower Evasion hourglassRecharge Arcana Corrosion chão:29)
+EVENTO andar 17 (4l): MORREU (nível 12, perto de ninguém, fazendo fugir do gás/fogo, Log WandEmpower Evasion hourglassRecharge Arcana chão:29)
+EVENTO andar 17 (4l): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 17 (4l): TRAVOU (não achou a escada para 4m): desce pela escada
+JOGADOR andar=17 nome=4l nivel=12 vida=75 turnos=296 mortos=4 dado=94 tomado=130 mortes=4 itens=0 ouro=696 seg=5
+EVENTO andar 18 (4m): comeu ration of food
+EVENTO andar 18 (4m): trocou de armadura: cloth armor of displacement -> leather armor +2
+EVENTO andar 18 (4m): o jogo não deixou usar leather armor
+EVENTO andar 18 (4m): melhorou staff of magic missile para +2
+EVENTO andar 18 (4m): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 18 (4m): comeu ration of food
+EVENTO andar 18 (4m): MORREU (nível 12, perto de Black Mamba, fazendo luta com Black Mamba, CustomMob CustomMob Gnoll Log WandEmpower Evasion hourglassRecharge Arcana Recharging chão:1)
+EVENTO andar 18 (4m): MORREU (nível 12, perto de Firefly, fazendo luta com Firefly, Log WandEmpower Evasion hourglassRecharge Arcana chão:1)
+EVENTO andar 18 (4m): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 18 (4m): comeu ration of food
+EVENTO andar 18 (4m): leu Remover Maldição
+EVENTO andar 18 (4m): situação: descanso, alvo 1027, herói em 996, vida 51/75
+EVENTO andar 18 (4m): jogou potion of paralytic gas em Firefly
+EVENTO andar 18 (4m): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 18 (4m): comeu ration of food
+EVENTO andar 18 (4m): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 18 (4m): comeu ration of food
+EVENTO andar 18 (4m): comeu candy cane
+JOGADOR andar=18 nome=4m nivel=12 vida=75 turnos=1397 mortos=28 dado=560 tomado=136 mortes=2 itens=10 ouro=974 seg=27
+EVENTO andar 19 (4n): trocou de armadura: cloth armor of displacement -> leather armor +2
+EVENTO andar 19 (4n): o jogo não deixou usar leather armor
+EVENTO andar 19 (4n): comeu ration of food
+JOGADOR andar=19 nome=4n nivel=12 vida=75 turnos=547 mortos=20 dado=412 tomado=58 mortes=0 itens=13 ouro=1524 seg=10
+EVENTO andar 20 (4o): trocou de armadura: cloth armor of displacement -> leather armor +2
+EVENTO andar 20 (4o): o jogo não deixou usar leather armor
+EVENTO andar 20 (4o): comeu ration of food
+EVENTO andar 20 (4o): jogou potion of liquid flame em Firefly
+JOGADOR andar=20 nome=4o nivel=12 vida=75 turnos=193 mortos=9 dado=192 tomado=27 mortes=0 itens=5 ouro=1689 seg=3
+EVENTO andar 21 (4p): trocou de armadura: cloth armor of displacement -> leather armor +2
+EVENTO andar 21 (4p): o jogo não deixou usar leather armor
+EVENTO andar 21 (4p): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 21 (4p): comeu ration of food
+EVENTO andar 21 (4p): bebeu potion of strength
+EVENTO andar 21 (4p): trocou de arma: staff of magic missile -> dirk +0
+EVENTO andar 21 (4p): trocou de armadura: cloth armor of displacement -> leather armor +0
+EVENTO andar 21 (4p): o jogo não deixou usar leather armor
+EVENTO andar 21 (4p): trocou de armadura: cloth armor of displacement -> leather armor +0
+EVENTO andar 21 (4p): o jogo não deixou usar leather armor
+EVENTO andar 21 (4p): trocou de arma: dirk -> hand axe +0
+EVENTO andar 21 (4p): trocou de arma: hand axe -> staff of magic missile +2
+EVENTO andar 21 (4p): trocou de arma: staff of magic missile -> dirk +0
+EVENTO andar 21 (4p): trocou de arma: dirk -> shocking mace +1
+EVENTO andar 21 (4p): trocou de arma: shocking mace -> hand axe +0
+EVENTO andar 21 (4p): trocou de arma: hand axe -> staff of magic missile +2
+EVENTO andar 21 (4p): trocou de arma: staff of magic missile -> hand axe +0
+EVENTO andar 21 (4p): trocou de arma: hand axe -> staff of magic missile +2
+EVENTO andar 21 (4p): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 21 (4p): comeu ration of food
+EVENTO andar 21 (4p): trocou de arma: staff of magic missile -> dirk +0
+EVENTO andar 21 (4p): trocou de arma: dirk -> quarterstaff +0
+EVENTO andar 21 (4p): trocou de arma: quarterstaff -> shocking mace +1
+EVENTO andar 21 (4p): trocou de arma: shocking mace -> staff of magic missile +2
+EVENTO andar 21 (4p): bebeu Poção de Cura com 11/80 contra gnoll scout
+JOGADOR andar=21 nome=4p nivel=13 vida=80 turnos=674 mortos=22 dado=455 tomado=142 mortes=0 itens=8 ouro=1914 seg=14
+EVENTO andar 22 (4q): trocou de armadura: cloth armor of displacement -> leather armor +2
+EVENTO andar 22 (4q): o jogo não deixou usar leather armor
+EVENTO andar 22 (4q): comeu ration of food
+EVENTO andar 22 (4q): trocou de armadura: cloth armor of displacement -> leather armor +0
+EVENTO andar 22 (4q): o jogo não deixou usar leather armor
+EVENTO andar 22 (4q): TRAVOU (não achou a escada para 4r): desce pela escada
+JOGADOR andar=22 nome=4q nivel=13 vida=80 turnos=60 mortos=4 dado=44 tomado=9 mortes=0 itens=1 ouro=1914 seg=0
+EVENTO andar 23 (4r): trocou de armadura: cloth armor of displacement -> leather armor +2
+EVENTO andar 23 (4r): o jogo não deixou usar leather armor
+EVENTO andar 23 (4r): trocou de arma: staff of magic missile -> dirk +0
+EVENTO andar 23 (4r): trocou de arma: dirk -> hand axe +0
+EVENTO andar 23 (4r): trocou de arma: hand axe -> staff of magic missile +2
+EVENTO andar 23 (4r): trocou de arma: staff of magic missile -> dirk +0
+EVENTO andar 23 (4r): trocou de arma: dirk -> shocking mace +1
+EVENTO andar 23 (4r): trocou de arma: shocking mace -> staff of magic missile +2
+EVENTO andar 23 (4r): trocou de armadura: cloth armor of displacement -> leather armor +0
+EVENTO andar 23 (4r): o jogo não deixou usar leather armor
+EVENTO andar 23 (4r): trocou de arma: staff of magic missile -> dirk +0
+EVENTO andar 23 (4r): trocou de armadura: cloth armor of displacement -> leather armor +0
+EVENTO andar 23 (4r): o jogo não deixou usar leather armor
+EVENTO andar 23 (4r): comeu chargrilled meat
+EVENTO andar 23 (4r): leu Teleporte para fugir de Besta Tóxica
+EVENTO andar 23 (4r): trocou de arma: dirk -> hand axe +0
+EVENTO andar 23 (4r): trocou de arma: hand axe -> staff of magic missile +2
+EVENTO andar 23 (4r): MORREU (nível 13, perto de marsupial rat, fazendo pegar item, gás:AcidPuddle Log WandEmpower Evasion hourglassRecharge Arcana Corrosion chão:29)
+EVENTO andar 23 (4r): jogou potion of frost em swarm of flies
+EVENTO andar 23 (4r): MORREU (nível 13, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Log WandEmpower Evasion hourglassRecharge Arcana chão:1)
+EVENTO andar 23 (4r): trocou de arma: staff of magic missile -> hand axe +0
+EVENTO andar 23 (4r): trocou de arma: hand axe -> dirk +0
+EVENTO andar 23 (4r): MORREU (nível 13, perto de ninguém, fazendo pegar item, gás:AcidPuddle Log WandEmpower Evasion hourglassRecharge Arcana Corrosion chão:29)
+EVENTO andar 23 (4r): trocou de arma: dirk -> shocking mace +1
+EVENTO andar 23 (4r): MORREU (nível 13, perto de Besta Tóxica, fazendo luta com Besta Tóxica, ToxicFrog Log WandEmpower Evasion hourglassRecharge Arcana chão:20)
+EVENTO andar 23 (4r): trocou de arma: shocking mace -> staff of magic missile +2
+EVENTO andar 23 (4r): trocou de arma: staff of magic missile -> hand axe +0
+EVENTO andar 23 (4r): trocou de arma: hand axe -> staff of magic missile +2
+EVENTO andar 23 (4r): trocou de arma: staff of magic missile -> hand axe +0
+EVENTO andar 23 (4r): trocou de arma: hand axe -> staff of magic missile +2
+EVENTO andar 23 (4r): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 23 (4r): comeu ration of food
+EVENTO andar 23 (4r): trocou de arma: staff of magic missile -> dirk +0
+EVENTO andar 23 (4r): situação: descanso, alvo 1539, herói em 1539, vida 31/80
+EVENTO andar 23 (4r): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 23 (4r): comeu ration of food
+EVENTO andar 23 (4r): trocou de arma: dirk -> quarterstaff +0
+EVENTO andar 23 (4r): trocou de arma: quarterstaff -> shocking mace +1
+EVENTO andar 23 (4r): trocou de arma: shocking mace -> hand axe +0
+EVENTO andar 23 (4r): trocou de arma: hand axe -> staff of magic missile +2
+EVENTO andar 23 (4r): trocou de arma: staff of magic missile -> hand axe +0
+EVENTO andar 23 (4r): trocou de arma: hand axe -> staff of magic missile +2
+EVENTO andar 23 (4r): trocou de arma: staff of magic missile -> dirk +0
+EVENTO andar 23 (4r): trocou de arma: dirk -> shocking mace +1
+EVENTO andar 23 (4r): trocou de arma: shocking mace -> staff of magic missile +2
+EVENTO andar 23 (4r): trocou de arma: staff of magic missile -> dirk +0
+EVENTO andar 23 (4r): trocou de arma: dirk -> hand axe +0
+EVENTO andar 23 (4r): trocou de arma: hand axe -> staff of magic missile +2
+EVENTO andar 23 (4r): MORREU (nível 13, perto de ninguém, fazendo pegar item, gás:CorrosiveGas Log WandEmpower Evasion hourglassRecharge Arcana Corrosion chão:2)
+EVENTO andar 23 (4r): MORREU (nível 13, perto de ninguém, fazendo pegar item, Log WandEmpower Evasion hourglassRecharge Arcana Recharging chão:1)
+EVENTO andar 23 (4r): MORREU (nível 13, perto de ninguém, fazendo pegar item, gás:Ice Log WandEmpower Evasion hourglassRecharge Arcana chão:29)
+EVENTO andar 23 (4r): comeu mystery meat
+EVENTO andar 23 (4r): MORREU (nível 13, perto de ninguém, fazendo pegar item, Log WandEmpower Evasion hourglassRecharge Arcana Recharging chão:1)
+EVENTO andar 23 (4r): bebeu potion of experience
+EVENTO andar 23 (4r): trocou de arma: staff of magic missile -> dirk +0
+EVENTO andar 23 (4r): trocou de arma: dirk -> shocking mace +1
+EVENTO andar 23 (4r): trocou de arma: shocking mace -> hand axe +0
+EVENTO andar 23 (4r): leu scroll of lullaby contra marsupial rat
+EVENTO andar 23 (4r): trocou de arma: hand axe -> staff of magic missile +2
+EVENTO andar 23 (4r): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 23 (4r): comeu ration of food
+EVENTO andar 23 (4r): trocou de arma: staff of magic missile -> hand axe +0
+EVENTO andar 23 (4r): trocou de arma: hand axe -> dirk +0
+EVENTO andar 23 (4r): trocou de arma: dirk -> shocking mace +1
+EVENTO andar 23 (4r): trocou de arma: shocking mace -> staff of magic missile +2
+EVENTO andar 23 (4r): trocou de arma: staff of magic missile -> dirk +0
+EVENTO andar 23 (4r): trocou de arma: dirk -> hand axe +0
+EVENTO andar 23 (4r): trocou de arma: hand axe -> staff of magic missile +2
+JOGADOR andar=23 nome=4r nivel=14 vida=85 turnos=1441 mortos=38 dado=1001 tomado=383 mortes=8 itens=6 ouro=2712 seg=31
+EVENTO andar 24 (4s): trocou de arma: staff of magic missile -> hand axe +0
+EVENTO andar 24 (4s): trocou de armadura: cloth armor of displacement -> leather armor +2
+EVENTO andar 24 (4s): o jogo não deixou usar leather armor
+EVENTO andar 24 (4s): trocou de arma: hand axe -> staff of magic missile +2
+EVENTO andar 24 (4s): trocou de armadura: cloth armor of displacement -> leather armor +0
+EVENTO andar 24 (4s): o jogo não deixou usar leather armor
+EVENTO andar 24 (4s): trocou de armadura: cloth armor of displacement -> leather armor +0
+EVENTO andar 24 (4s): o jogo não deixou usar leather armor
+EVENTO andar 24 (4s): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 24 (4s): comeu ration of food
+EVENTO andar 24 (4s): trocou de arma: staff of magic missile -> dirk +0
+EVENTO andar 24 (4s): MORREU (nível 14, perto de Novice Wanderer, fazendo luta com Novice Wanderer, CustomMob Log WandEmpower Evasion hourglassRecharge Arcana chão:2)
+EVENTO andar 24 (4s): trocou de arma: dirk -> shocking mace +1
+EVENTO andar 24 (4s): trocou de arma: shocking mace -> hand axe +0
+EVENTO andar 24 (4s): trocou de arma: hand axe -> staff of magic missile +2
+EVENTO andar 24 (4s): trocou de arma: staff of magic missile -> dirk +0
+EVENTO andar 24 (4s): trocou de arma: dirk -> shocking mace +1
+EVENTO andar 24 (4s): trocou de arma: shocking mace -> staff of magic missile +2
+EVENTO andar 24 (4s): trocou de arma: staff of magic missile -> dirk +0
+EVENTO andar 24 (4s): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 24 (4s): comeu ration of food
+EVENTO andar 24 (4s): trocou de arma: dirk -> hand axe +0
+EVENTO andar 24 (4s): trocou de arma: hand axe -> staff of magic missile +2
+EVENTO andar 24 (4s): trocou de arma: staff of magic missile -> hand axe +0
+EVENTO andar 24 (4s): trocou de arma: hand axe -> staff of magic missile +2
+EVENTO andar 24 (4s): situação: descanso, alvo 237, herói em 237, vida 32/85
+EVENTO andar 24 (4s): trocou de arma: staff of magic missile -> hand axe +0
+EVENTO andar 24 (4s): jogou potion of frost em gnoll scout
+EVENTO andar 24 (4s): trocou de arma: hand axe -> staff of magic missile +2
+EVENTO andar 24 (4s): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 24 (4s): comeu ration of food
+EVENTO andar 24 (4s): trocou de arma: staff of magic missile -> dirk +0
+EVENTO andar 24 (4s): trocou de arma: friendly dirk -> shocking mace +1
+EVENTO andar 24 (4s): o jogo não deixou usar shocking mace
+EVENTO andar 24 (4s): trocou de arma: friendly dirk -> hand axe +0
+EVENTO andar 24 (4s): o jogo não deixou usar hand axe
+EVENTO andar 24 (4s): trocou de arma: friendly dirk -> staff of magic missile +2
+EVENTO andar 24 (4s): o jogo não deixou usar staff of magic missile
+EVENTO andar 24 (4s): trocou de arma: friendly dirk -> quarterstaff +0
+EVENTO andar 24 (4s): o jogo não deixou usar quarterstaff
+EVENTO andar 24 (4s): ATAQUE SEM EFEITO contra Novice Scout (herói 1168, inimigo 1207, ação null, arma friendly dirk, fazendo luta com Novice Scout)
+EVENTO andar 24 (4s): ATAQUE SEM EFEITO contra Novice Scout (herói 1168, inimigo 1207, ação null, arma friendly dirk, fazendo luta com Novice Scout)
+EVENTO andar 24 (4s): ATAQUE SEM EFEITO contra Novice Scout (herói 1168, inimigo 1207, ação null, arma friendly dirk, fazendo luta com Novice Scout)
+EVENTO andar 24 (4s): MORREU (nível 14, perto de Novice Scout, fazendo esperar, CustomMob Log WandEmpower Evasion hourglassRecharge Arcana chão:6)
+EVENTO andar 24 (4s): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 24 (4s): comeu ration of food
+EVENTO andar 24 (4s): comeu ration of food
+EVENTO andar 24 (4s): MORREU (nível 14, perto de ninguém, fazendo pegar item, gás:AcidPuddle Log WandEmpower Evasion hourglassRecharge Arcana Corrosion chão:29)
+EVENTO andar 24 (4s): MORREU (nível 14, perto de ninguém, fazendo explorar, Log WandEmpower Evasion hourglassRecharge Arcana chão:20)
+EVENTO andar 24 (4s): situação: descanso, alvo 1211, herói em 1549, vida 26/85
+JOGADOR andar=24 nome=4s nivel=14 vida=85 turnos=1544 mortos=31 dado=917 tomado=235 mortes=4 itens=5 ouro=3322 seg=31
+EVENTO andar 25 (4t): trocou de armadura: cloth armor of displacement -> leather armor +2
+EVENTO andar 25 (4t): o jogo não deixou usar leather armor
+EVENTO andar 25 (4t): comprou elixir of might por 450
+EVENTO andar 25 (4t): comprou scroll of upgrade por 600
+EVENTO andar 25 (4t): comprou hand axe por 600
+EVENTO andar 25 (4t): melhorou friendly dirk para +1
+EVENTO andar 25 (4t): trocou de arma: friendly dirk -> hand axe +2
+EVENTO andar 25 (4t): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 25 (4t): comeu ration of food
+EVENTO andar 25 (4t): trocou de armadura: cloth armor of displacement -> leather armor +0
+EVENTO andar 25 (4t): o jogo não deixou usar leather armor
+EVENTO andar 25 (4t): trocou de armadura: cloth armor of displacement -> leather armor +0
+EVENTO andar 25 (4t): o jogo não deixou usar leather armor
+EVENTO andar 25 (4t): MORREU (nível 14, perto de gnoll scout, fazendo luta com gnoll scout, Log WandEmpower Evasion hourglassRecharge Arcana Burning chão:1)
+EVENTO andar 25 (4t): usou potion of haste contra swarm of flies
+EVENTO andar 25 (4t): MORREU (nível 14, perto de swarm of flies, fazendo luta com swarm of flies, Swarm gás:Regrowth Log WandEmpower Evasion hourglassRecharge Arcana Haste chão:2)
+EVENTO andar 25 (4t): melhorou cloth armor of displacement para +2
+EVENTO andar 25 (4t): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 25 (4t): comeu ration of food
+EVENTO andar 25 (4t): MORREU (nível 14, perto de ninguém, fazendo fugir do gás/fogo, Log WandEmpower Evasion hourglassRecharge Arcana chão:2)
+EVENTO andar 25 (4t): MORREU (nível 14, perto de swarm of flies, fazendo fugir do gás/fogo, gás:CorrosiveGas Log WandEmpower Evasion hourglassRecharge Arcana Corrosion chão:29)
+EVENTO andar 25 (4t): situação: descanso, alvo 410, herói em 410, vida 38/85
+EVENTO andar 25 (4t): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 25 (4t): comeu ration of food
+EVENTO andar 25 (4t): bebeu Poção de Cura com 16/85 contra Undead Gnoll
+EVENTO andar 25 (4t): comeu candy cane
+JOGADOR andar=25 nome=4t nivel=14 vida=85 turnos=990 mortos=38 dado=1018 tomado=268 mortes=4 itens=7 ouro=2062 seg=20
+EVENTO andar 26 (4z0): trocou de armadura: cloth armor of displacement -> leather armor +2
+EVENTO andar 26 (4z0): MORREU (nível 14, perto de ninguém, fazendo pegar item, gás:Fire Log WandEmpower Evasion hourglassRecharge Arcana Burning chão:2)
+EVENTO andar 26 (4z0): MORREU (nível 14, perto de Besta Tóxica, fazendo luta com Novice Scout, CustomMob Gnoll ToxicFrog Log WandEmpower Evasion hourglassRecharge Arcana chão:9)
+EVENTO andar 26 (4z0): bebeu Poção de Cura com 11/85 contra swarm of flies
+EVENTO andar 26 (4z0): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 26 (4z0): comeu ration of food
+EVENTO andar 26 (4z0): comeu ration of food
+EVENTO andar 26 (4z0): MORREU (nível 14, perto de gnoll scout, fazendo luta com gnoll scout, Log WandEmpower Evasion hourglassRecharge Arcana chão:1)
+EVENTO andar 26 (4z0): leu scroll of lullaby contra gnoll scout
+EVENTO andar 26 (4z0): jogou potion of paralytic gas em Novice Scout
+JOGADOR andar=26 nome=4z0 nivel=14 vida=85 turnos=796 mortos=28 dado=846 tomado=211 mortes=3 itens=9 ouro=2388 seg=17
+EVENTO andar 27 (5): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 27 (5): comeu ration of food
+EVENTO andar 27 (5): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 27 (5): comeu ration of food
+EVENTO andar 27 (5): MORREU (nível 14, perto de Goo, fazendo luta com Goo, Goo Log WandEmpower Evasion hourglassRecharge Arcana LockedFloor Ooze chão:14)
+EVENTO andar 27 (5): situação: descanso, alvo 282, herói em 282, vida 38/85
+EVENTO andar 27 (5): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 27 (5): comeu ration of food
+EVENTO andar 27 (5): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 27 (5): comeu ration of food
+EVENTO andar 27 (5): situação: descer, alvo 356, herói em 396, vida 78/85
+EVENTO andar 27 (5): situação: descer, alvo 356, herói em 396, vida 85/85
+EVENTO andar 27 (5): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 27 (5): comeu ration of food
+EVENTO andar 27 (5): situação: esperar, alvo 356, herói em 396, vida 85/85
+EVENTO andar 27 (5): situação: esperar, alvo 356, herói em 396, vida 85/85
+EVENTO andar 27 (5): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 27 (5): comeu ration of food
+EVENTO andar 27 (5): situação: descer, alvo 356, herói em 396, vida 85/85
+EVENTO andar 27 (5): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 27 (5): comeu ration of food
+EVENTO andar 27 (5): situação: esperar, alvo 356, herói em 396, vida 85/85
+EVENTO andar 27 (5): situação: esperar, alvo 356, herói em 396, vida 85/85
+EVENTO andar 27 (5): TRAVOU (andar longo demais): desce pela escada
+JOGADOR andar=27 nome=5 nivel=14 vida=85 turnos=2307 mortos=1 dado=174 tomado=72 mortes=1 itens=0 ouro=2388 seg=115
+EVENTO andar 28 (6): foi ao povoado Carn Dubh
+JOGADOR andar=28 nome=6 nivel=14 vida=85 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=2388 seg=0
+EVENTO andar 0 (CarnDubh): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 0 (CarnDubh): comeu ration of food
+EVENTO andar 0 (CarnDubh): situação: falar com Irmão Fergus, alvo 306, herói em 63, vida 85/85, povoado: volta para 6
+EVENTO andar 0 (CarnDubh): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 0 (CarnDubh): comeu ration of food
+EVENTO andar 0 (CarnDubh): situação: falar com Irmão Fergus, alvo 306, herói em 63, vida 85/85, povoado: volta para 6
+EVENTO andar 0 (CarnDubh): situação: falar com Irmão Fergus, alvo 306, herói em 63, vida 85/85, povoado: volta para 6
+EVENTO andar 0 (CarnDubh): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 0 (CarnDubh): comeu ration of food
+EVENTO andar 0 (CarnDubh): situação: falar com Irmão Fergus, alvo 306, herói em 63, vida 85/85, povoado: volta para 6
+EVENTO andar 0 (CarnDubh): situação: falar com Irmão Fergus, alvo 306, herói em 63, vida 85/85, povoado: volta para 6
+EVENTO andar 0 (CarnDubh): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 0 (CarnDubh): comeu ration of food
+JOGADOR andar=0 nome=CarnDubh nivel=14 vida=85 turnos=1033 mortos=0 dado=0 tomado=4 mortes=0 itens=0 ouro=2388 seg=56
+JOGADOR fim (tempo acabou) MAGE andar=0 nivel=14 mortes=107 primeira_morte_andar=2 faltou_comida=53 missoes=0/0 gastou=2425 vendeu=0 runa=0 desmontou=0 forjou=0 poderes={} minutos=10 build=hand axe prodigiosa +2 | leather armor +2
+AVISO erros registrados no teste: 0
+FIM
