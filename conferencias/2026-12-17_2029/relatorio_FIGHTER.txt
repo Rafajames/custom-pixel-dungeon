@@ -1,0 +1,85 @@
+JOGADOR inicio FIGHTER limite 12 min, runa: não tem
+JOGADOR andar=1 nome=Town nivel=1 vida=20 turnos=113 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=2
+EVENTO andar 2 (1): melhorou Luvas de Combate para +1
+EVENTO andar 2 (1): ABRIU porta trancada
+EVENTO andar 2 (1): usou o poder Punho de Fogo pela primeira vez
+EVENTO andar 2 (1): comeu ration of food
+JOGADOR andar=2 nome=1 nivel=2 vida=25 turnos=332 mortos=13 dado=80 tomado=18 mortes=0 itens=18 ouro=123 seg=5
+EVENTO andar 3 (2): colocou ring of might
+EVENTO andar 3 (2): trocou de armadura: cloth armor -> leather armor +1
+EVENTO andar 3 (2): melhorou Luvas de Combate para +2
+JOGADOR andar=3 nome=2 nivel=4 vida=37 turnos=264 mortos=12 dado=173 tomado=18 mortes=0 itens=14 ouro=198 seg=4
+EVENTO andar 4 (3): comeu ration of food
+EVENTO andar 4 (3): ABRIU porta trancada
+EVENTO andar 4 (3): ABRIU porta trancada
+EVENTO andar 4 (3): comeu ration of food
+JOGADOR andar=4 nome=3 nivel=5 vida=43 turnos=408 mortos=16 dado=284 tomado=9 mortes=0 itens=25 ouro=198 seg=6
+EVENTO andar 5 (4): comprou ration of food por 150
+EVENTO andar 5 (4): bebeu potion of strength
+JOGADOR andar=5 nome=4 nivel=6 vida=48 turnos=123 mortos=8 dado=143 tomado=9 mortes=0 itens=4 ouro=162 seg=2
+EVENTO andar 6 (4a): comeu ration of food
+JOGADOR andar=6 nome=4a nivel=6 vida=48 turnos=127 mortos=2 dado=16 tomado=0 mortes=0 itens=9 ouro=162 seg=1
+EVENTO andar 7 (4b): leu Mapeamento
+EVENTO andar 7 (4b): TRAVOU (não achou a escada para 4c): desce pela escada
+JOGADOR andar=7 nome=4b nivel=6 vida=48 turnos=38 mortos=2 dado=23 tomado=2 mortes=0 itens=4 ouro=162 seg=0
+EVENTO andar 8 (4c): ABRIU porta trancada
+EVENTO andar 8 (4c): MORREU (nível 6, perto de ninguém, fazendo fugir do gás/fogo, gás:Fire Log Might Burning chão:1)
+EVENTO andar 8 (4c): MORREU (nível 6, perto de ninguém, fazendo ir à bancada, SalvageBench Log Might Burning chão:14)
+EVENTO andar 8 (4c): desmontou itens: +5 fragmentos (tem 5)
+EVENTO andar 8 (4c): bebeu Poção de Cura com 16/48 contra Firefly
+EVENTO andar 8 (4c): comeu ration of food
+EVENTO andar 8 (4c): ABRIU porta trancada
+EVENTO andar 8 (4c): ABRIU porta trancada
+JOGADOR andar=8 nome=4c nivel=7 vida=54 turnos=261 mortos=15 dado=615 tomado=72 mortes=2 itens=8 ouro=280 seg=5
+EVENTO andar 9 (4d): ABRIU porta trancada
+EVENTO andar 9 (4d): ABRIU porta trancada
+JOGADOR andar=9 nome=4d nivel=7 vida=54 turnos=223 mortos=6 dado=177 tomado=2 mortes=0 itens=7 ouro=575 seg=3
+EVENTO andar 10 (4e): comeu ration of food
+EVENTO andar 10 (4e): erro do jogador: java.util.ConcurrentModificationException em com.qsr.customspd.james.Explorador.addAll(Explorador.java:784)
+EVENTO andar 10 (4e): ABRIU porta trancada
+EVENTO andar 10 (4e): ABRIU porta trancada
+EVENTO andar 10 (4e): ABRIU porta trancada
+EVENTO andar 10 (4e): comeu ration of food
+EVENTO andar 10 (4e): ABRIU porta trancada
+JOGADOR andar=10 nome=4e nivel=8 vida=59 turnos=376 mortos=18 dado=625 tomado=35 mortes=0 itens=9 ouro=683 seg=6
+EVENTO andar 11 (4f): comeu ration of food
+EVENTO andar 11 (4f): comeu ration of food
+EVENTO andar 11 (4f): comeu ration of food
+EVENTO andar 11 (4f): situação: descanso, alvo 337, herói em 337, vida 38/64
+EVENTO andar 11 (4f): comeu ration of food
+EVENTO andar 11 (4f): bebeu Poção de Cura com 20/64 contra sewer snake
+EVENTO andar 11 (4f): ABRIU porta trancada
+JOGADOR andar=11 nome=4f nivel=9 vida=64 turnos=1332 mortos=37 dado=1402 tomado=153 mortes=0 itens=7 ouro=1099 seg=25
+EVENTO andar 12 (4g): TRAVOU (não achou a escada para 4h): desce pela escada
+JOGADOR andar=12 nome=4g nivel=9 vida=64 turnos=58 mortos=5 dado=173 tomado=1 mortes=0 itens=1 ouro=1099 seg=1
+EVENTO andar 13 (4h): comeu ration of food
+JOGADOR andar=13 nome=4h nivel=10 vida=70 turnos=195 mortos=11 dado=213 tomado=4 mortes=0 itens=10 ouro=1310 seg=3
+EVENTO andar 14 (4i): ABRIU porta trancada
+EVENTO andar 14 (4i): comeu ration of food
+JOGADOR andar=14 nome=4i nivel=11 vida=75 turnos=189 mortos=11 dado=276 tomado=3 mortes=0 itens=7 ouro=1382 seg=3
+EVENTO andar 15 (4j): leu Mapeamento
+EVENTO andar 15 (4j): comprou elixir of might por 450
+EVENTO andar 15 (4j): subclasse PUGILIST
+JOGADOR andar=15 nome=4j nivel=12 vida=80 turnos=83 mortos=8 dado=189 tomado=0 mortes=0 itens=7 ouro=1031 seg=1
+EVENTO andar 16 (4k): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 16 (4k): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 16 (4k): trocou de armadura: leather armor -> leather armor +1
+EVENTO andar 16 (4k): trocou de armadura: leather armor -> mail armor of anti-magic +1
+EVENTO andar 16 (4k): bebeu Poção de Cura com 15/80 contra Fiddler Crab
+EVENTO andar 16 (4k): comeu ration of food
+JOGADOR andar=16 nome=4k nivel=12 vida=80 turnos=274 mortos=15 dado=338 tomado=86 mortes=0 itens=7 ouro=1167 seg=4
+EVENTO andar 17 (4l): TRAVOU (não achou a escada para 4m): desce pela escada
+JOGADOR andar=17 nome=4l nivel=12 vida=80 turnos=95 mortos=4 dado=90 tomado=0 mortes=0 itens=0 ouro=1167 seg=1
+EVENTO andar 18 (4m): colocou ring of wealth
+EVENTO andar 18 (4m): ABRIU porta trancada
+EVENTO andar 18 (4m): ABRIU porta trancada
+EVENTO andar 18 (4m): comeu ration of food
+EVENTO andar 18 (4m): melhorou mail armor of anti-magic para +2
+EVENTO andar 18 (4m): desmontou itens: +45 fragmentos (tem 50)
+EVENTO andar 18 (4m): FORJOU mail armor of anti-magic para Raro
+EVENTO andar 18 (4m): ALQUIMIA: fez stewed meat
+EVENTO andar 18 (4m): ALQUIMIA: fez stewed meat
+JOGADOR andar=18 nome=4m nivel=12 vida=80 turnos=264 mortos=16 dado=247 tomado=15 mortes=0 itens=10 ouro=1455 seg=639
+JOGADOR fim (tempo acabou) FIGHTER andar=18 nivel=12 mortes=2 primeira_morte_andar=8 faltou_comida=0 missoes=0/0 gastou=600 vendeu=0 runa=0 desmontou=11 forjou=1 poderes={Punho de Fogo=126} alquimia={stewed meat=2} portas=16 sementes=7 minutos=12 build=Luvas de Combate pressurizada +2 | mail armor of anti-magic +2
+AVISO erros registrados no teste: 0
+FIM
