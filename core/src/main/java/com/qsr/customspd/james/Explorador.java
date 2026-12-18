@@ -184,11 +184,9 @@ public class Explorador {
 			return;
 		}
 		// morte: o Ankh abençoado ressuscitou (sempre leva 2, para não ficar sem nenhum entre dois quadros)
+		// (4 Ankhs: no gás ele morria duas vezes entre dois quadros e a 2ª morte era de verdade)
 		int ankhs = hero.belongings.getAllItems(Ankh.class).size();
-		if (ankhs < 2) {
-			giveAnkh();
-			if (ankhs == 0) giveAnkh();
-		}
+		for (int k = ankhs; k < 4; k++) giveAnkh();
 		if (ankhs < ankhsBefore) {
 			taken += lastHeroHP; //a vida que tinha até zerar
 			lastHeroHP = hero.HP;
