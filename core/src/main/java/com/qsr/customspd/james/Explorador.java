@@ -167,6 +167,11 @@ public class Explorador {
 				try { shop(hero, shopping); } catch (Throwable e) { event("loja falhou: " + e); }
 				if (shopMob != null) shopsDone.add(shopMob.id());
 			}
+			// só o diálogo do próprio aldeão (classe Villager), não outra janela de escolha
+			if (g instanceof com.qsr.customspd.windows.WndOptions && runistaAsk && g.getClass().getEnclosingClass() == Villager.class) {
+				runistaAsk = false;
+				acceptRunista((com.qsr.customspd.windows.WndOptions) g);
+			}
 			if (g instanceof Window) ((Window) g).hide();
 		}
 		shopping = null;
@@ -330,7 +335,7 @@ public class Explorador {
 				travel(back, "voltou do povoado");
 				return;
 			}
-		} else if (shopTarget(hero) != null || benchTask(hero) || alchemyTask(hero) || doorTask(hero)) {
+		} else if (shopTarget(hero) != null || benchTask(hero) || alchemyTask(hero) || doorTask(hero) || runistaTask(hero)) {
 			return;
 		}
 
@@ -627,6 +632,68 @@ public class Explorador {
 			}
 		}
 		return false;
+	}
+
+	// ---------- runista: a runa de teleporte ----------
+
+	private static boolean runistaAsk;
+	private static int runistaTries, runistaTrips;
+
+	private static int runestonesIn(Hero hero) {
+		int n = 0;
+		for (Item i : items(hero)) if (i instanceof com.qsr.customspd.items.stones.Runestone) n += i.quantity();
+		return n;
+	}
+
+	/** o Mestre Teobaldo (aldeia) dá a runa de teleporte por 2 pedras rúnicas: aceita e entrega, como um jogador */
+	private static boolean runistaTask(Hero hero) {
+		if (hero.belongings.getItem(TeleportRune.class) != null) return false;
+		Ending.State s = Ending.state(hero);
+		if ((s.questsDone & (1 << 6)) != 0) return false;
+		boolean taken = (s.questsTaken & (1 << 6)) != 0;
+		int stones = runestonesIn(hero);
+		boolean inTown = Towns.KEYS[0].equals(floor);
+		if (!inTown) {
+			// com as pedras na mão, volta à aldeia (pelo menu de viagem)
+			if (stones >= 2 && taken && runistaTrips < 6) {
+				runistaTrips++;
+				lastDoing = "voltar à aldeia para o runista";
+				travel(Towns.KEYS[0], "voltou à aldeia com as pedras rúnicas");
+				return true;
+			}
+			return false;
+		}
+		Villager runista = null;
+		for (Mob m : Dungeon.level.mobs) if (m instanceof Villager && ((Villager) m).quest() == 6) runista = (Villager) m;
+		if (runista == null) return false;
+		if (taken && stones < 2) return false;
+		if (++runistaTries > 40) return false;
+		lastDoing = "falar com o Mestre Teobaldo";
+		if (Dungeon.level.adjacent(hero.pos, runista.pos)) {
+			runistaAsk = true;
+			if (hero.handle(runista.pos)) hero.next();
+			return true;
+		}
+		go(hero, runista.pos);
+		return true;
+	}
+
+	/** o diálogo da missão: a primeira fala tem o botão "Aceitar missão" (o teste clica nele) */
+	private static void acceptRunista(com.qsr.customspd.windows.WndOptions w) {
+		try {
+			for (Class<?> c = w.getClass(); c != null; c = c.getSuperclass()) {
+				try {
+					java.lang.reflect.Method m = c.getDeclaredMethod("onSelect", int.class);
+					m.setAccessible(true);
+					m.invoke(w, 0);
+					event("aceitou a missão do runista");
+					return;
+				} catch (NoSuchMethodException ignored) {
+				}
+			}
+		} catch (Throwable e) {
+			event("runista: não consegui aceitar " + e);
+		}
 	}
 
 	// ---------- portas trancadas ----------
