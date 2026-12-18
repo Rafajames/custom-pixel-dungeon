@@ -64,3 +64,15 @@
 
 ## Falta
 - Decidir com o James como suavizar o salto depois do andar 80 e o muro do 105+ (e o começo fácil).
+
+## Comida e jogador de testes completo (18/12)
+- Por que faltava comida: o herói gasta ~600 de fome por andar (mediana 375) e cada andar dava 1 comida (300);
+  lojas fixas só até o andar ~21. Agora metade dos andares traz mais uma comida e o mercador viajante vende 2
+  rações (Level.create, Merchant.fill). Falta caiu ~25% no teste; o resto vem de andares com muitas mortes.
+- Jogador de testes agora: abre portas trancadas (o laboratório do caldeirão fica atrás de uma), pisa no capim
+  para achar sementes, enxerga o que está nas bolsas (antes ignorava poções, pergaminhos, sementes e varinhas
+  guardadas), faz alquimia (fruta, carne cozida; poção de 3 sementes ainda rara) e sai da tela de alquimia.
+- O resumo mostra `portas=`, `sementes=`, `sem_tempo={...}` (o que tentava quando a ação não gastou tempo) e
+  eventos `lento:` / `PRESO FORA DO JOGO` (onde o jogo ficou preso). O jogador.yml joga de novo quando a
+  textura não carrega.
+- Achado: fechamento do jogo em Dungeon.findPath (vis nulo na troca de andar), corrigido.

@@ -1,5 +1,11 @@
 # Changelog
 
+## Mais comida
+
+- **Metade dos andares** agora traz **uma comida a mais**. Com 137 andares, uma por andar não dava.
+- O **mercador viajante** sempre vende **duas rações**. As lojas fixas só existem até o andar 21.
+- Corrigido um fechamento do jogo que podia acontecer ao trocar de andar.
+
 ## Salas dos chefes: entrada embaixo, saída em cima
 
 - Ao vencer um chefe, a escada de subir (entrada) fica **embaixo** da sala e a de descer (saída) **em cima**,

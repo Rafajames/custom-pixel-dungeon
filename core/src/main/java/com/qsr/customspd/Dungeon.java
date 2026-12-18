@@ -973,7 +973,8 @@ public class Dungeon {
 
 		if (chars) {
 			for (Char c : Actor.chars()) {
-				if (vis[c.pos]) {
+				//vis pode faltar no meio de uma troca de andar (o jogo fechava)
+				if (vis != null && c.pos >= 0 && c.pos < vis.length && vis[c.pos]) {
 					passable[c.pos] = false;
 				}
 			}
