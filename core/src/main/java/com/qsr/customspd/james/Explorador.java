@@ -11,6 +11,7 @@ import com.qsr.customspd.actors.hero.Hero;
 import com.qsr.customspd.actors.hero.HeroClass;
 import com.qsr.customspd.actors.mobs.Mob;
 import com.qsr.customspd.items.Ankh;
+import com.qsr.customspd.items.bags.Bag;
 import com.qsr.customspd.items.EquipableItem;
 import com.qsr.customspd.items.Heap;
 import com.qsr.customspd.items.Item;
@@ -1042,6 +1043,11 @@ public class Explorador {
 				noFood++;
 				noFoodFloor++;
 				event("FALTOU COMIDA (ganhou uma ração)");
+				if (noFoodFloor <= 3) {
+					StringBuilder b = new StringBuilder("mochila (" + hero.belongings.backpack.items.size() + "/" + hero.belongings.backpack.capacity() + "):");
+					for (Item x : hero.belongings.backpack.items) b.append(' ').append(x.getClass().getSimpleName()).append(x instanceof Bag ? "(" + ((Bag) x).items.size() + ")" : "");
+					event(b.toString() + " fome=" + hunger.hunger());
+				}
 				if (!new com.qsr.customspd.items.food.Food().collect(hero.belongings.backpack)) {
 					hunger.satisfy(new com.qsr.customspd.items.food.Food().energy);
 					event("mochila cheia: comeu a ração na hora");
