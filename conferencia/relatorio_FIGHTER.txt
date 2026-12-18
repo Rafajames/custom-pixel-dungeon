@@ -1,0 +1,46 @@
+JOGADOR inicio FIGHTER limite 6 min, runa: não tem
+JOGADOR andar=1 nome=Town nivel=1 vida=20 turnos=112 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=2
+EVENTO andar 2 (1): melhorou Luvas de Combate para +1
+EVENTO andar 2 (1): usou o poder Punho de Fogo pela primeira vez
+EVENTO andar 2 (1): ABRIU porta trancada
+JOGADOR andar=2 nome=1 nivel=2 vida=25 turnos=222 mortos=8 dado=70 tomado=16 mortes=0 itens=14 ouro=268 seg=4
+EVENTO andar 3 (2): melhorou cloth armor para +1
+EVENTO andar 3 (2): comeu ration of food
+EVENTO andar 3 (2): MORREU (nível 3, perto de ninguém, fazendo explorar, Log Burning chão:9)
+EVENTO andar 3 (2): MORREU (nível 3, perto de ninguém, fazendo explorar, Log Burning chão:1)
+JOGADOR andar=3 nome=2 nivel=4 vida=35 turnos=320 mortos=12 dado=186 tomado=52 mortes=2 itens=14 ouro=268 seg=5
+EVENTO andar 4 (3): comeu ration of food
+EVENTO andar 4 (3): bebeu potion of strength
+EVENTO andar 4 (3): comeu mystery meat
+EVENTO andar 4 (3): MORREU (nível 5, perto de ninguém, fazendo esperar, Log Roots chão:14)
+EVENTO andar 4 (3): MORREU (nível 5, perto de ninguém, fazendo pegar item, Log chão:14)
+EVENTO andar 4 (3): MORREU (nível 5, perto de ninguém, fazendo explorar, Log chão:14)
+EVENTO andar 4 (3): comeu mystery meat
+EVENTO andar 4 (3): MORREU (nível 6, perto de slime, fazendo luta com slime, Slime Log chão:1)
+EVENTO andar 4 (3): comeu mystery meat
+JOGADOR andar=4 nome=3 nivel=6 vida=45 turnos=662 mortos=19 dado=276 tomado=121 mortes=4 itens=11 ouro=456 seg=10
+EVENTO andar 5 (4): comprou ration of food por 150
+EVENTO andar 5 (4): comprou ration of food por 150
+EVENTO andar 5 (4): comeu ration of food
+EVENTO andar 5 (4): bebeu Poção de Cura com 10/45 contra Cockroach
+EVENTO andar 5 (4): melhorou Luvas de Combate para +2
+JOGADOR andar=5 nome=4 nivel=6 vida=45 turnos=314 mortos=15 dado=255 tomado=33 mortes=0 itens=11 ouro=233 seg=5
+EVENTO andar 6 (4a): comeu ration of food
+EVENTO andar 6 (4a): bebeu Poção de Cura com 16/50 contra giant piranha
+JOGADOR andar=6 nome=4a nivel=7 vida=50 turnos=258 mortos=14 dado=289 tomado=49 mortes=0 itens=10 ouro=308 seg=3
+EVENTO andar 7 (4b): comeu ration of food
+EVENTO andar 7 (4b): TRAVOU (não achou a escada para 4c): desce pela escada
+JOGADOR andar=7 nome=4b nivel=7 vida=50 turnos=196 mortos=5 dado=101 tomado=8 mortes=0 itens=6 ouro=308 seg=2
+EVENTO andar 8 (4c): ABRIU porta trancada
+EVENTO andar 8 (4c): comeu ration of food
+EVENTO andar 8 (4c): comeu ration of food
+EVENTO andar 8 (4c): desmontou itens: +30 fragmentos (tem 30)
+EVENTO andar 8 (4c): FORJOU Luvas de Combate para Raro
+EVENTO andar 8 (4c): FORJOU cloth armor para Raro
+EVENTO PRESO FORA DO JOGO em AlchemyScene: [SHPD Actor Thread] actors.Actor.process:309 scenes.GameScene$2.run:716 [SHPD Render Thread] james.Explorador.step:143 james.Explorador.frame:117 james.AutoTest.step:483 james.AutoTest.frame:52
+EVENTO PRESO FORA DO JOGO em AlchemyScene: [SHPD Actor Thread] actors.Actor.process:309 scenes.GameScene$2.run:716 [SHPD Render Thread] james.Explorador.step:143 james.Explorador.frame:117 james.AutoTest.step:483 james.AutoTest.frame:52
+EVENTO PRESO FORA DO JOGO em AlchemyScene: [SHPD Actor Thread] actors.Actor.process:309 scenes.GameScene$2.run:716 [SHPD Render Thread] james.Explorador.step:143 james.Explorador.frame:117 james.AutoTest.step:483 james.AutoTest.frame:52
+JOGADOR andar=8 nome=4c nivel=8 vida=55 turnos=852 mortos=25 dado=875 tomado=83 mortes=0 itens=8 ouro=532 seg=325
+JOGADOR fim (tempo acabou) FIGHTER andar=8 nivel=8 mortes=6 primeira_morte_andar=3 faltou_comida=0 missoes=0/0 gastou=300 vendeu=0 runa=0 desmontou=4 forjou=2 poderes={Punho de Fogo=70} alquimia={} sem_tempo={pegar item=1} portas=2 sementes=8 minutos=6 build=Luvas de Combate +2 | cloth armor +1
+AVISO erros registrados no teste: 0
+FIM
