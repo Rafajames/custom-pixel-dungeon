@@ -106,4 +106,26 @@ final class FighterPowers {
 		Sample.INSTANCE.play(Assets.Sounds.CHARGEUP);
 		GLog.p("Aura Suprema! Mais dano e velocidade por 15 turnos.");
 	}
+
+	static boolean choose(Fists core, Hero hero, int power){
+		if (power == 4){
+			FighterPowers.shockwave(core, hero);
+			core.finish(hero, power, 1f);
+			return true;
+		}
+		if (power == 8){
+			FighterPowers.aura(hero);
+			core.finish(hero, power, 1f);
+			return true;
+		}
+		if (power == 45){
+			Buff.prolong(hero, Counter.class, FighterTalents.counterTurns(hero));
+			Fx.ring(hero.pos, 0xFFAA33, 1.2f);
+			Sample.INSTANCE.play(Assets.Sounds.HIT_PARRY);
+			hero.sprite.showStatus(0xFFAA33, "Em guarda");
+			core.finish(hero, power, 1f);
+			return true;
+		}
+		return false;
+	}
 }

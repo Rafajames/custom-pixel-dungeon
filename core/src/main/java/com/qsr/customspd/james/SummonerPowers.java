@@ -52,4 +52,25 @@ final class SummonerPowers {
 		if (made == 0) GLog.w("Não há espaço para invocar.");
 		return made > 0;
 	}
+
+	static boolean choose(Fists core, Hero hero, int power){
+		if (power == 33){
+			hero.HP = Math.min(hero.HT, hero.HP + 10 + hero.lvl * 2);
+			Buff.prolong(hero, HolyWeapon.class, 30f);
+			for (Char ch : Dungeon.level.mobs){
+				if (ch.alignment != Char.Alignment.ALLY) continue;
+				ch.HP = ch.HT;
+				Buff.prolong(ch, Adrenaline.class, 20f);
+				Fx.burst(ch.pos, 0xFF5555, 12);
+			}
+			Fx.ring(hero.pos, 0xDD3333, 2f);
+			core.finish(hero, power, 1f);
+			return true;
+		}
+		if (power == 9 || power == 10){
+			if (SummonerPowers.summon(hero, power == 9 ? 1 : 3)) core.finish(hero, power, 1f);
+			return true;
+		}
+		return false;
+	}
 }

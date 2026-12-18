@@ -79,4 +79,20 @@ final class SpectralPowers {
 			ch.damage(punch(hero) * 2, core);
 		}
 	}
+
+	static boolean choose(Fists core, Hero hero, int power){
+		if (power == 32){
+			Buff.prolong(hero, com.qsr.customspd.actors.buffs.Invisibility.class, 10f);
+			Buff.affect(hero, Barrier.class).setShield(10 + hero.lvl * 2);
+			Fx.vortex(hero.pos, 0xAAEEFF, 1.5f);
+			core.finish(hero, power, 1f);
+			return true;
+		}
+		if (power == 40){
+			if (SpectralDouble.create(hero)) core.finish(hero, power, 1f);
+			else GLog.w("Não há espaço ao seu lado.");
+			return true;
+		}
+		return false;
+	}
 }

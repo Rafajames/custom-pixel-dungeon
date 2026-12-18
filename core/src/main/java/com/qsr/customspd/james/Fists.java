@@ -540,6 +540,7 @@ public class Fists extends Item {
 			ArcherShots.leap(this, hero);
 			return;
 		}
+		if (FighterPowers.choose(this, hero, power) || SpectralPowers.choose(this, hero, power) || SummonerPowers.choose(this, hero, power) || HolyPowers.choose(this, hero, power)) return;
 		if (power == 14){
 			ElementalPowers.frostNova(this, hero);
 			finish(hero, power, 1f);
@@ -563,63 +564,6 @@ public class Fists extends Item {
 					return "Escolha o alvo";
 				}
 			});
-		} else if (power == 16){
-			Buff.prolong(hero, HolyWeapon.class, 50f);
-			holyFx(hero);
-			GLog.p("Sua arma brilha com luz sagrada.");
-			finish(hero, power, 1f);
-		} else if (power == 17){
-			Buff.prolong(hero, HolyWard.class, 50f);
-			holyFx(hero);
-			GLog.p("Uma proteção sagrada envolve você.");
-			finish(hero, power, 1f);
-		} else if (power == 18){
-			GameScene.selectItem(new WndBag.ItemSelector() {
-				@Override
-				public String textPrompt() { return "Escolha um item"; }
-
-				@Override
-				public boolean itemSelectable(Item item) {
-					return !item.cursedKnown && !item.isIdentified();
-				}
-
-				@Override
-				public void onSelect(Item item) {
-					if (item == null) return;
-					item.cursedKnown = true;
-					if (item.cursed) GLog.w("Este item está amaldiçoado.");
-					else GLog.p("Este item não está amaldiçoado.");
-					holyFx(hero);
-					finish(hero, power, 1f);
-				}
-			});
-		} else if (power == 19){
-			Buff.affect(hero, Barrier.class).setShield(10 + hero.lvl * 3);
-			holyFx(hero);
-			finish(hero, power, 1f);
-		} else if (power == 21){
-			for (Buff b : hero.buffs()){
-				if (b.type == Buff.buffType.NEGATIVE) b.detach();
-			}
-			holyFx(hero);
-			finish(hero, power, 1f);
-		} else if (power == 24){
-			int heal = 10 + hero.lvl * 3;
-			hero.HP = Math.min(hero.HT, hero.HP + heal);
-			hero.sprite.showStatus(0x00FF00, "+" + heal);
-			holyFx(hero);
-			finish(hero, power, 1f);
-		} else if (power == 22){
-			Camera.main.shake(4f, 0.5f);
-			Sample.INSTANCE.play(Assets.Sounds.BLAST);
-			Fx.ring(hero.pos, 0xFFFFDD, 3f);
-			for (Char ch : Dungeon.level.mobs.toArray(new Char[0])){
-				if (ch.alignment != Char.Alignment.ENEMY || !Dungeon.level.heroFOV[ch.pos]) continue;
-				Fx.burst(ch.pos, 0xFFFFAA, 20);
-				ch.damage(hero.lvl + 5 + might(hero), this);
-				if (ch.isAlive()) Buff.prolong(ch, Paralysis.class, 3f);
-			}
-			finish(hero, power, 1f);
 		} else if (power == 27){
 			if (Servant.count(Servant.class) >= 2 + hero.lvl / 6) GLog.w("Você já tem servos demais.");
 			else if (Servant.raise(new Servant(), 0)) finish(hero, power, 1f);
@@ -652,22 +596,6 @@ public class Fists extends Item {
 				ch.damage(punch(hero), this);
 			}
 			finish(hero, power, 1f);
-		} else if (power == 32){
-			Buff.prolong(hero, com.qsr.customspd.actors.buffs.Invisibility.class, 10f);
-			Buff.affect(hero, Barrier.class).setShield(10 + hero.lvl * 2);
-			Fx.vortex(hero.pos, 0xAAEEFF, 1.5f);
-			finish(hero, power, 1f);
-		} else if (power == 33){
-			hero.HP = Math.min(hero.HT, hero.HP + 10 + hero.lvl * 2);
-			Buff.prolong(hero, HolyWeapon.class, 30f);
-			for (Char ch : Dungeon.level.mobs){
-				if (ch.alignment != Char.Alignment.ALLY) continue;
-				ch.HP = ch.HT;
-				Buff.prolong(ch, Adrenaline.class, 20f);
-				Fx.burst(ch.pos, 0xFF5555, 12);
-			}
-			Fx.ring(hero.pos, 0xDD3333, 2f);
-			finish(hero, power, 1f);
 		} else if (power == 34){
 			int total = 0;
 			Camera.main.shake(4f, 0.4f);
@@ -681,34 +609,6 @@ public class Fists extends Item {
 			}
 			hero.HP = Math.min(hero.HT, hero.HP + total / 4);
 			finish(hero, power, 1f);
-		} else if (power == 26){
-			Buff.prolong(hero, HolyWard.class, 30f);
-			Buff.affect(hero, Barrier.class).setShield(10 + hero.lvl * 2);
-			Fx.ring(hero.pos, 0xBB9966, 1.5f);
-			Sample.INSTANCE.play(Assets.Sounds.ROCKS);
-			GLog.p("Sua pele endurece como pedra.");
-			finish(hero, power, 1f);
-		} else if (power == 40){
-			if (SpectralDouble.create(hero)) finish(hero, power, 1f);
-			else GLog.w("Não há espaço ao seu lado.");
-		} else if (power == 42){
-			HolyGround.create(hero);
-			holyFx(hero);
-			finish(hero, power, 1f);
-		} else if (power == 4){
-			FighterPowers.shockwave(this, hero);
-			finish(hero, power, 1f);
-		} else if (power == 8){
-			FighterPowers.aura(hero);
-			finish(hero, power, 1f);
-		} else if (power == 45){
-			Buff.prolong(hero, Counter.class, FighterTalents.counterTurns(hero));
-			Fx.ring(hero.pos, 0xFFAA33, 1.2f);
-			Sample.INSTANCE.play(Assets.Sounds.HIT_PARRY);
-			hero.sprite.showStatus(0xFFAA33, "Em guarda");
-			finish(hero, power, 1f);
-		} else if (power == 9 || power == 10){
-			if (SummonerPowers.summon(hero, power == 9 ? 1 : 3)) finish(hero, power, 1f);
 		} else {
 			GameScene.selectCell(new CellSelector.Listener() {
 				@Override
@@ -899,7 +799,7 @@ public class Fists extends Item {
 	}
 
 
-	private void holyFx(Hero hero){
+	static void holyFx(Hero hero){
 		hero.sprite.operate(hero.pos);
 		Fx.ring(hero.pos, 0xFFEE88, 1.2f);
 		Sample.INSTANCE.play(Assets.Sounds.READ);
