@@ -133,6 +133,11 @@ public class Explorador {
 			finish("tempo acabou");
 			return;
 		}
+		// o caldeirão abriu a tela de alquimia: ele faz a alquimia sozinho, então volta para o andar
+		if (Game.scene() instanceof com.qsr.customspd.scenes.AlchemyScene) {
+			Game.switchScene(GameScene.class);
+			return;
+		}
 		if (!(Game.scene() instanceof GameScene) || hero == null || Dungeon.level == null) {
 			// fora do jogo por muito tempo (tela de carregar andar presa?): conta onde cada linha de execução está
 			if (outsideMs == 0) outsideMs = System.currentTimeMillis();
@@ -563,7 +568,15 @@ public class Explorador {
 			tried.put(-pot - 100000, n == null ? 1 : n + 1);
 			if (n != null && n > 80) { alchemyDone = true; return false; }
 			lastDoing = "ir ao caldeirão";
-			if (!rune(hero, pot)) go(hero, pot);
+			// vai para o lado do caldeirão (tocar nele abre a tela de alquimia)
+			PathFinder.buildDistanceMap(hero.pos, known());
+			int side = -1;
+			for (int o : PathFinder.NEIGHBOURS8) {
+				int c = pot + o;
+				if (c >= 0 && c < Dungeon.level.length() && PathFinder.distance[c] != Integer.MAX_VALUE && (side < 0 || PathFinder.distance[c] < PathFinder.distance[side])) side = c;
+			}
+			if (side < 0) { alchemyDone = true; return false; }
+			if (!rune(hero, side)) go(hero, side);
 			return true;
 		}
 		alchemyDone = true;
