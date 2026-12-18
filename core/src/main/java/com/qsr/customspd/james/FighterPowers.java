@@ -41,6 +41,8 @@ import com.qsr.customspd.tiles.DungeonTilemap;
 import com.qsr.customspd.actors.buffs.Barrier;
 import com.qsr.customspd.actors.buffs.Blindness;
 import static com.qsr.customspd.james.Fists.*;
+import java.util.ArrayList;
+import java.util.HashSet;
 
 /** poderes de FighterPowers (separados do Fists: o código é o mesmo) */
 final class FighterPowers {

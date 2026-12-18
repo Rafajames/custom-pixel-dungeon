@@ -553,8 +553,8 @@ public class Fists extends Item {
 						return;
 					}
 					hero.sprite.zap(cell);
-					if (power == 12) ElementalPowers.meteors(this, cell);
-					else ElementalPowers.blackHole(this, cell);
+					if (power == 12) ElementalPowers.meteors(Fists.this, cell);
+					else ElementalPowers.blackHole(Fists.this, cell);
 					finish(hero, power, 1f);
 				}
 
