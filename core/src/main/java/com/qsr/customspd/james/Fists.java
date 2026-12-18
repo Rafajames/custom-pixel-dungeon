@@ -47,11 +47,11 @@ import java.util.HashSet;
 /** Marca o personagem Lutador e guarda a energia e os poderes dele. */
 public class Fists extends Item {
 
-	private static final String AC_USE = "USE";
-	private static final String ENERGY = "energy";
+	static final String AC_USE = "USE";
+	static final String ENERGY = "energy";
 
 	//0-8 corpo a corpo, 9-11 aliados e gelo, 12-14 arcanos, 15-24 sagrados (do Clérigo)
-	private static final String[] NAMES = {"Punho de Fogo", "Rajada", "Palma do Trovão", "Chute Tornado",
+	static final String[] NAMES = {"Punho de Fogo", "Rajada", "Palma do Trovão", "Chute Tornado",
 			"Onda de Impacto", "Passo Sombra", "Onda Ancestral", "Lâmina Esmeralda", "Aura Suprema",
 			"Invocar Aliado", "Exército", "Golpe de Gelo",
 			"Chuva de Meteoros", "Buraco Negro", "Nova de Gelo",
@@ -91,7 +91,7 @@ public class Fists extends Item {
 			"Pula 3 casas para longe do inimigo mais perto e atira nele com o dobro do dano.",
 			"Fica em guarda por 6 turnos: o próximo golpe corpo a corpo que você levar é bloqueado e devolvido com o dobro do soco.",
 			"Agarra o inimigo ao lado e arremessa a até 3 casas. Se ele bater numa parede ou noutro inimigo, os dois se machucam e ficam atordoados."};
-	private static final int[] COSTS = {20, 30, 30, 25, 40, 30, 60, 50, 70, 40, 80, 25,
+	static final int[] COSTS = {20, 30, 30, 25, 40, 30, 60, 50, 70, 40, 80, 25,
 			50, 45, 40,
 			15, 30, 20, 20, 25, 25, 30, 45, 30, 35,
 			60, 30,
@@ -105,7 +105,7 @@ public class Fists extends Item {
 	private int energy = 100;
 
 	/** poderes de cada classe, separados pela faixa de talentos (1 a 6) que os libera */
-	private static int[][] tiersOf(HeroClass cls){
+	static int[][] tiersOf(HeroClass cls){
 		switch (cls){
 			case FIGHTER:     return new int[][]{{0}, {1}, {3}, {45}, {46}, {8}};
 			case ARCHER:      return new int[][]{{31}, {35}, {36}, {37}, {43}, {44}};
@@ -195,7 +195,7 @@ public class Fists extends Item {
 		return out;
 	}
 
-	private static HeroClass cls(){
+	static HeroClass cls(){
 		return Dungeon.hero == null ? HeroClass.FIGHTER : Dungeon.hero.heroClass;
 	}
 
@@ -263,7 +263,7 @@ public class Fists extends Item {
 	/** comeu com o talento Banquete: o próximo poder vem mais forte */
 	public static class Feast extends com.qsr.customspd.actors.buffs.Buff {}
 
-	private static int points(Talent talent){
+	static int points(Talent talent){
 		return Dungeon.hero == null ? 0 : Dungeon.hero.pointsInTalent(talent);
 	}
 
@@ -306,11 +306,11 @@ public class Fists extends Item {
 	}
 
 	/** força acima da inicial, soma no dano dos poderes */
-	private static int might(Hero hero){
+	static int might(Hero hero){
 		return Math.max(0, hero.STR() - 10);
 	}
 
-	private static int weaponLevel(Hero hero){
+	static int weaponLevel(Hero hero){
 		Object weapon = hero.belongings.weapon;
 		return weapon instanceof com.qsr.customspd.items.weapon.Weapon
 				? Math.max(0, ((com.qsr.customspd.items.weapon.Weapon) weapon).buffedLvl()) : 0;
@@ -384,7 +384,7 @@ public class Fists extends Item {
 	}
 
 	/** nível em que cada faixa de talentos começa */
-	private static final int[] TIER_LEVEL = {2, 7, 13, 21, 30, 40};
+	static final int[] TIER_LEVEL = {2, 7, 13, 21, 30, 40};
 
 	/** faixa (1 a 6) que libera o poder */
 	static int tier(int power){
@@ -490,11 +490,11 @@ public class Fists extends Item {
 		int dmg = bow == null ? punch(hero) : bow.damageRoll(hero);
 		return boost(ArcaneBow.damage(hero, target, dmg));
 	}
-	private static int bowLo(Hero hero){
+	static int bowLo(Hero hero){
 		com.qsr.customspd.items.weapon.SpiritBow bow = hero.belongings.getItem(com.qsr.customspd.items.weapon.SpiritBow.class);
 		return bow == null ? 2 + hero.lvl : bow.min();
 	}
-	private static int bowHi(Hero hero){
+	static int bowHi(Hero hero){
 		com.qsr.customspd.items.weapon.SpiritBow bow = hero.belongings.getItem(com.qsr.customspd.items.weapon.SpiritBow.class);
 		return bow == null ? 8 + 2 * hero.lvl : bow.max();
 	}
@@ -537,11 +537,11 @@ public class Fists extends Item {
 			return;
 		}
 		if (power == 44){
-			leap(hero);
+			ArcherShots.leap(this, hero);
 			return;
 		}
 		if (power == 14){
-			frostNova(hero);
+			ElementalPowers.frostNova(this, hero);
 			finish(hero, power, 1f);
 		} else if (power == 12 || power == 13){
 			GameScene.selectCell(new CellSelector.Listener() {
@@ -553,8 +553,8 @@ public class Fists extends Item {
 						return;
 					}
 					hero.sprite.zap(cell);
-					if (power == 12) meteors(cell);
-					else blackHole(cell);
+					if (power == 12) ElementalPowers.meteors(this, cell);
+					else ElementalPowers.blackHole(this, cell);
 					finish(hero, power, 1f);
 				}
 
@@ -696,10 +696,10 @@ public class Fists extends Item {
 			holyFx(hero);
 			finish(hero, power, 1f);
 		} else if (power == 4){
-			shockwave(hero);
+			FighterPowers.shockwave(this, hero);
 			finish(hero, power, 1f);
 		} else if (power == 8){
-			aura(hero);
+			FighterPowers.aura(hero);
 			finish(hero, power, 1f);
 		} else if (power == 45){
 			Buff.prolong(hero, Counter.class, FighterTalents.counterTurns(hero));
@@ -708,7 +708,7 @@ public class Fists extends Item {
 			hero.sprite.showStatus(0xFFAA33, "Em guarda");
 			finish(hero, power, 1f);
 		} else if (power == 9 || power == 10){
-			if (summon(hero, power == 9 ? 1 : 3)) finish(hero, power, 1f);
+			if (SummonerPowers.summon(hero, power == 9 ? 1 : 3)) finish(hero, power, 1f);
 		} else {
 			GameScene.selectCell(new CellSelector.Listener() {
 				@Override
@@ -727,12 +727,12 @@ public class Fists extends Item {
 	/** usa o poder direto numa casa, sem pedir o alvo (prévia automática) */
 	void cast(Hero hero, int power, int cell){
 		if (!unlocked(power) || !canPay(power)) return;
-		if (power == 44) leap(hero);
+		if (power == 44) ArcherShots.leap(this, hero);
 		else if (!aims(power)) choose(hero, power);
 		else aimed(hero, power, cell);
 	}
 
-	private void finish(Hero hero, int power, float time){
+	void finish(Hero hero, int power, float time){
 		if (!Cheats.charges()) energy -= cost(power);
 		if (hero.heroClass == HeroClass.ARCHER){
 			Arrows.spend(hero);
@@ -749,14 +749,14 @@ public class Fists extends Item {
 		hero.spendAndNext(time);
 	}
 
-	private void aimed(Hero hero, int power, int cell){
+	void aimed(Hero hero, int power, int cell){
 		if (cell == hero.pos || !Dungeon.level.heroFOV[cell]){
 			GLog.w("Escolha um alvo que você esteja vendo.");
 			return;
 		}
 		if (power == 38){
 			hero.sprite.zap(cell);
-			fireWall(hero, cell);
+			ElementalPowers.fireWall(this, hero, cell);
 			finish(hero, power, 1f);
 			return;
 		}
@@ -768,13 +768,13 @@ public class Fists extends Item {
 			return;
 		}
 		if (power == 31 || power == 35 || power == 36 || power == 37 || power == 43){
-			archerShot(hero, power, cell);
+			ArcherShots.archerShot(this, hero, power, cell);
 			return;
 		}
 		if (power == 6 || power == 7){
 			hero.sprite.zap(cell);
-			if (power == 6) beam(hero, cell);
-			else blade(hero, cell);
+			if (power == 6) ElementalPowers.beam(this, hero, cell);
+			else SpectralPowers.blade(this, hero, cell);
 			finish(hero, power, power == 6 ? 2f : 1f);
 			return;
 		}
@@ -818,7 +818,7 @@ public class Fists extends Item {
 			return;
 		}
 		if (power == 5){
-			if (!shadowStep(hero, target)) return;
+			if (!SpectralPowers.shadowStep(hero, target)) return;
 		} else if (power != 2 && power != 15 && power != 20 && !Dungeon.level.adjacent(hero.pos, target.pos)){
 			GLog.w("Esse poder só alcança um inimigo ao seu lado.");
 			return;
@@ -869,7 +869,7 @@ public class Fists extends Item {
 			target.damage(punch(hero) * 3 / 2, this);
 			if (target.isAlive()) Buff.affect(target, com.qsr.customspd.actors.buffs.Terror.class, 8f).object = hero.id();
 		} else if (power == 46){
-			hurl(hero, target);
+			FighterPowers.hurl(this, hero, target);
 		} else if (power == 3){
 			Fx.vortex(target.pos, 0xAAEEFF, 1.5f);
 			Sample.INSTANCE.play(Assets.Sounds.HIT_CRUSH);
@@ -898,28 +898,6 @@ public class Fists extends Item {
 		return cells;
 	}
 
-	private void fireWall(Hero hero, int cell){
-		Sample.INSTANCE.play(Assets.Sounds.BURNING);
-		Camera.main.shake(2f, 0.3f);
-		ArrayList<Integer> cells = line(hero.pos, cell, 2);
-		HashSet<Char> near = new HashSet<>();
-		for (int c : cells){
-			if (c == hero.pos) continue;
-			GameScene.add(Blob.seed(c, 6, Fire.class));
-			Fx.burst(c, 0xFF6600, 14);
-			Char ch = Actor.findChar(c);
-			if (ch != null && ch.alignment == Char.Alignment.ENEMY){
-				ch.damage(punch(hero), this);
-				if (ch.isAlive()) Buff.affect(ch, Burning.class).reignite(ch);
-			}
-			near.addAll(Hit.enemiesNear(c, 1));
-		}
-		if (Random.Float() < 0.5f * points(Talent.LIVING_FLAMES)){
-			for (Char ch : near){
-				if (ch.isAlive()) Buff.affect(ch, Burning.class).reignite(ch);
-			}
-		}
-	}
 
 	private void holyFx(Hero hero){
 		hero.sprite.operate(hero.pos);
@@ -927,368 +905,17 @@ public class Fists extends Item {
 		Sample.INSTANCE.play(Assets.Sounds.READ);
 	}
 
-	private void meteors(int cell){
-		for (int n : PathFinder.NEIGHBOURS9){
-			if (!Dungeon.level.solid[cell + n]) Fx.meteor(cell + n);
-		}
-		Fx.ring(cell, 0xFF8833, 2f);
-		Camera.main.shake(5f, 0.6f);
-		Sample.INSTANCE.play(Assets.Sounds.BLAST);
-		for (Char ch : Hit.enemiesNear(cell, 1)){
-			Fx.burst(ch.pos, 0xFF5500, 25);
-			ch.damage(20 + 2*Dungeon.depth + Dungeon.hero.lvl + might(Dungeon.hero), this);
-		}
-	}
 
-	private void blackHole(int cell){
-		Fx.vortex(cell, 0x9944FF, 4f);
-		Sample.INSTANCE.play(Assets.Sounds.CHARGEUP);
-		for (Char ch : Hit.enemiesNear(cell, 4)){
-			if (!Char.hasProp(ch, Char.Property.IMMOVABLE) && !Char.hasProp(ch, Char.Property.BOSS)){
-				//puxa até duas casas em direção ao centro
-				for (int step = 0; step < 2; step++){
-					int w = Dungeon.level.width();
-					int dx = Integer.signum(cell % w - ch.pos % w);
-					int dy = Integer.signum(cell / w - ch.pos / w);
-					int next = ch.pos + dx + dy * w;
-					if (next == ch.pos || !Dungeon.level.passable[next] || Actor.findChar(next) != null) break;
-					Actor.addDelayed(new Pushing(ch, ch.pos, next), -1);
-					ch.pos = next;
-					Dungeon.level.occupyCell(ch);
-				}
-			}
-			if (ch.isAlive()) ch.damage(8 + Dungeon.depth + (Dungeon.hero.lvl + might(Dungeon.hero)) / 2, this);
-		}
-		Dungeon.observe();
-	}
 
-	private void frostNova(Hero hero){
-		Fx.ring(hero.pos, 0x99EEFF, 3f);
-		Fx.ring(hero.pos, 0xFFFFFF, 1.5f);
-		Camera.main.shake(2f, 0.3f);
-		Sample.INSTANCE.play(Assets.Sounds.SHATTER);
-		for (Char ch : Hit.enemiesNear(hero.pos, 3)){
-			if (!Dungeon.level.heroFOV[ch.pos]) continue;
-			Fx.burst(ch.pos, 0xCCF4FF, 15);
-			ch.damage(Math.round((5 + Dungeon.depth + (hero.lvl + might(hero)) / 2) * (1f + 0.2f * points(Talent.DEEP_WINTER))), this);
-			if (ch.isAlive()) Buff.affect(ch, Frost.class, 5f + 2 * points(Talent.DEEP_WINTER));
-		}
-	}
 
-	/** cor da flecha de cada poder do arco */
-	private static int arrowColor(int power){
-		switch (power){
-			case 35: return 0x99E6FF; //gelo
-			case 36: return StuckArrow.GOLD; //chuva: faíscas douradas
-			case 37: return 0xFF7722; //fogo
-			case 43: return 0xFF3344; //marca: sangue
-			case 44: return 0xCC77FF; //salto: arcano roxo
-			default: return 0x66EE55; //perfurante: verde
-		}
-	}
 
-	/** rastro do elemento atrás da flecha */
-	private static com.watabou.noosa.particles.Emitter.Factory arrowTrail(int power){
-		switch (power){
-			case 35: return com.qsr.customspd.effects.particles.SnowParticle.FACTORY;
-			case 37: return com.qsr.customspd.effects.particles.FlameParticle.FACTORY;
-			case 43: return com.qsr.customspd.effects.particles.BloodParticle.FACTORY;
-			case 44: return com.qsr.customspd.effects.particles.PurpleParticle.MISSILE;
-			case 36: return com.qsr.customspd.effects.particles.SparkParticle.FACTORY;
-			default: return com.qsr.customspd.effects.particles.EnergyParticle.FACTORY;
-		}
-	}
 
-	/** pinta a flecha e prende o rastro nela; devolve o aviso de chegada que desliga tudo */
-	private static Callback element(Hero hero, final MissileSprite ms, int power, final Callback onHit){
-		StuckArrow.paint(ms, arrowColor(power));
-		final com.watabou.noosa.particles.Emitter trail = new com.watabou.noosa.particles.Emitter();
-		hero.sprite.parent.add(trail);
-		trail.pos(ms);
-		if (power != 31) trail.pour(arrowTrail(power), power == 37 ? 0.008f : power == 36 ? 0.05f : 0.015f);
-		//Tiro Perfurante: redemoinho de luz girando em volta da flecha
-		final Spiral spiral = power == 31 ? new Spiral(ms, arrowColor(power)) : null;
-		if (spiral != null) hero.sprite.parent.add(spiral);
-		return new Callback() {
-			@Override
-			public void call() {
-				if (spiral != null) spiral.killAndErase();
-				trail.on = false;
-				trail.autoKill = true;
-				//a mesma figura volta para o tiro comum: tira a cor
-				ms.resetColor();
-				if (onHit != null) onHit.call();
-			}
-		};
-	}
 
-	/** dois fios de luz girando em hélice em volta da flecha; os pontos ficam um instante e somem */
-	private static class Spiral extends com.watabou.noosa.Gizmo {
-		private final MissileSprite arrow;
-		private final int color;
-		private PointF last = null;
-		private float travelled = 0;
 
-		Spiral(MissileSprite arrow, int color){
-			this.arrow = arrow;
-			this.color = color;
-		}
 
-		@Override
-		public void update() {
-			super.update();
-			if (parent == null || arrow.speed == null) return;
-			PointF c = arrow.center();
-			if (last == null){ last = c; return; }
-			float dx = c.x - last.x, dy = c.y - last.y;
-			float len = (float) Math.sqrt(dx * dx + dy * dy);
-			if (len < 0.01f) return;
-			//perpendicular ao voo
-			float px = -dy / len, py = dx / len;
-			//pontos a cada 1 pixel do caminho, girando pela distância: a hélice fica contínua
-			for (float d = 0; d < len; d += 1f){
-				float t = travelled + d;
-				float ax = last.x + dx * d / len, ay = last.y + dy * d / len;
-				for (int k = 0; k < 2; k++){
-					float off = 4f * (float) Math.sin(t * 0.45f + k * Math.PI);
-					com.watabou.noosa.particles.PixelParticle p = (com.watabou.noosa.particles.PixelParticle)
-							parent.recycle(com.watabou.noosa.particles.PixelParticle.Shrinking.class);
-					p.reset(ax + px * off, ay + py * off, k == 0 ? 0xFFFFFF : color, 1.5f, 0.3f);
-					parent.add(p);
-				}
-			}
-			travelled += len;
-			last = c;
-		}
-	}
 
-	/** flecha voando do herói até a casa; o efeito acontece quando ela chega */
-	private static void fly(Hero hero, int cell, int power, Callback onHit){
-		com.qsr.customspd.items.weapon.SpiritBow bow = hero.belongings.getItem(com.qsr.customspd.items.weapon.SpiritBow.class);
-		if (bow == null || hero.sprite == null || hero.sprite.parent == null){
-			onHit.call();
-			return;
-		}
-		hero.busy();
-		hero.sprite.zap(cell);
-		Sample.INSTANCE.play(Assets.Sounds.ATK_SPIRITBOW);
-		MissileSprite ms = (MissileSprite) hero.sprite.parent.recycle(MissileSprite.class);
-		ms.reset(hero.sprite, cell, bow.knockArrow(), null);
-		ms.callback = element(hero, ms, power, onHit);
-	}
 
-	/** uma flecha da Chuva caindo do céu na casa; ao chegar crava no inimigo (e fere) ou no chão.
-	 *  landed é chamado quando ela chega (ou na hora, se não der para desenhar). */
-	private void fall(final Hero hero, final int cell, final Callback landed){
-		com.qsr.customspd.items.weapon.SpiritBow bow = hero.belongings.getItem(com.qsr.customspd.items.weapon.SpiritBow.class);
-		if (bow == null || hero.sprite == null || hero.sprite.parent == null){
-			landed.call();
-			return;
-		}
-		final PointF to = DungeonTilemap.raisedTileCenterToWorld(cell);
-		final Char aim = Actor.findChar(cell);
-		//no chão cai em qualquer ponto da casa; no inimigo, no corpo dele
-		if (aim == null){
-			to.x += Random.Float(-6, 6);
-			to.y += Random.Float(-5, 5);
-		}
-		final float tilt = Random.Float(-8, 8);
-		//alturas bem diferentes: as flechas chegam espalhadas no tempo, como uma saraivada
-		PointF from = new PointF(to.x - tilt, to.y - 50 - Random.Int(90));
-		final com.watabou.noosa.Group parent = hero.sprite.parent;
-		MissileSprite ms = (MissileSprite) parent.recycle(MissileSprite.class);
-		ms.reset(from, to, bow.knockArrow(), null);
-		ms.callback = element(hero, ms, 36, new Callback() {
-			@Override
-			public void call() {
-				Char ch = Actor.findChar(cell);
-				if (ch != null && ch.alignment == Char.Alignment.ENEMY && ch.isAlive()){
-					StuckArrow.stickFrom(ch, tilt, 60, arrowColor(36));
-					ch.damage(bowDamage(hero, ch) * 3 / 2, Fists.this);
-				} else if (ch == null || ch != hero){
-					StuckArrow.ground(parent, to.x, to.y + 4, tilt, 60, arrowColor(36));
-				}
-				landed.call();
-			}
-		});
-	}
 
-	/** os poderes do arco do Arqueiro: a flecha voa e o efeito vem quando ela chega */
-	private void archerShot(final Hero hero, final int power, final int cell){
-		final Char target = Actor.findChar(cell);
-		if ((power == 35 || power == 43) && (target == null || target.alignment != Char.Alignment.ENEMY)){
-			GLog.w("Escolha um inimigo.");
-			return;
-		}
-		int dest = cell;
-		if (power == 31 || power == 37) dest = new Ballistica(hero.pos, cell, Ballistica.STOP_SOLID).collisionPos;
-		fly(hero, dest, power, new Callback() {
-			@Override
-			public void call() {
-				archerHit(hero, power, cell, target);
-			}
-		});
-	}
-
-	private void archerHit(Hero hero, int power, int cell, Char target){
-		if (power == 31){
-			//Tiro Perfurante: atravessa todos na linha
-			Sample.INSTANCE.play(Assets.Sounds.HIT_ARROW);
-			HashSet<Char> hit = new HashSet<>();
-			int last = hero.pos;
-			for (int c : new Ballistica(hero.pos, cell, Ballistica.STOP_SOLID).path){
-				if (c == hero.pos) continue;
-				if (Dungeon.level.solid[c]) break;
-				last = c;
-				Char ch = Actor.findChar(c);
-				if (ch != null && ch.alignment == Char.Alignment.ENEMY) hit.add(ch);
-			}
-
-			//uma flecha só: fica cravada no último inimigo da linha
-			StuckArrow.stick(hero, farthest(hero, hit), arrowColor(power));
-			for (Char ch : hit) ch.damage(bowDamage(hero, ch) * 2, this);
-			ArcaneBow.afterShot(hero, hit.isEmpty() ? null : hit.iterator().next());
-			finish(hero, power, 1f);
-		} else if (power == 35){
-			//Flecha de Gelo: congela, e a próxima flechada não quebra o gelo
-			Sample.INSTANCE.play(Assets.Sounds.SHATTER);
-			Fx.burst(target.pos, 0xCCF4FF, 30);
-			StuckArrow.stick(hero, target, arrowColor(power));
-			target.damage(bowDamage(hero, target) * 3 / 2, this);
-			if (target.isAlive()){
-				if (!target.isImmune(Frost.class)) Buff.affect(target, Frost.class, 6f);
-				if (target.buff(Frost.class) != null) Buff.affect(target, FrostLock.class, 6f);
-				else Buff.prolong(target, com.qsr.customspd.actors.buffs.Slow.class, 8f);
-			}
-			ArcaneBow.afterShot(hero, target);
-			finish(hero, power, 1f);
-		} else if (power == 36){
-			//Chuva de Flechas: a área redonda é só o limite. Dentro dela as flechas caem espalhadas,
-			//em pontos e tempos diferentes; todo inimigo dentro leva ao menos uma, o chão leva umas aqui e ali
-			//O turno do herói só acaba quando a ÚLTIMA flecha cai: antes ele acabava na hora e os
-			//inimigos andavam enquanto as flechas ainda feriam/matavam, o que às vezes travava o jogo.
-			Camera.main.shake(3f, 0.4f);
-			int w = Dungeon.level.width();
-			int cx = cell % w, cy = cell / w;
-			final ArrayList<Integer> cells = new ArrayList<>();
-			for (int y = cy - 2; y <= cy + 2; y++){
-				for (int x = cx - 2; x <= cx + 2; x++){
-					if (x < 0 || y < 0 || x >= w || y >= Dungeon.level.height()) continue;
-					if ((x - cx) * (x - cx) + (y - cy) * (y - cy) > 5) continue; //redondo
-					int c = x + y * w;
-					if (Dungeon.level.solid[c]) continue;
-					Char ch = Actor.findChar(c);
-					if (ch != null && ch.alignment == Char.Alignment.ENEMY) cells.add(c);
-					else if (ch == null && Random.Int(10) < 6) cells.add(c);
-				}
-			}
-			if (cells.isEmpty()){
-				finish(hero, power, 1f);
-				return;
-			}
-			hero.busy();
-			final int[] left = {cells.size()};
-			final Hero h = hero;
-			Callback landed = new Callback() {
-				@Override
-				public void call() {
-					if (--left[0] == 0) finish(h, 36, 1f);
-				}
-			};
-			for (int c : cells) fall(hero, c, landed);
-		} else if (power == 37){
-			//Flecha do Dragão: linha em chamas
-			Sample.INSTANCE.play(Assets.Sounds.BLAST);
-			Camera.main.shake(5f, 0.5f);
-			HashSet<Char> hit = new HashSet<>();
-			for (int c : new Ballistica(hero.pos, cell, Ballistica.STOP_SOLID).path){
-				if (c == hero.pos) continue;
-				if (Dungeon.level.solid[c]) break;
-				Fx.burst(c, 0xFF6600, 12);
-				hit.addAll(Hit.enemiesNear(c, 1));
-			}
-			StuckArrow.stick(hero, farthest(hero, hit), arrowColor(power));
-			for (Char ch : hit){
-				ch.damage(bowDamage(hero, ch) * 4, this);
-				if (ch.isAlive()) Buff.affect(ch, Burning.class).reignite(ch);
-			}
-			finish(hero, power, 2f);
-		} else if (power == 43){
-			//Marca do Caçador
-			Sample.INSTANCE.play(Assets.Sounds.HIT_ARROW);
-			Fx.burst(target.pos, 0xFF3344, 16);
-			StuckArrow.stick(hero, target, arrowColor(power));
-			target.damage(bowDamage(hero, target), this);
-			if (target.isAlive()){
-				Buff.prolong(target, HunterMark.class, 10f);
-				if (target.sprite != null) target.sprite.showStatus(0xFF3344, "Marcado");
-			}
-			ArcaneBow.afterShot(hero, target);
-			finish(hero, power, 1f);
-		}
-	}
-
-	/** o inimigo mais longe do herói (onde a flecha que atravessa a linha para) */
-	private static Char farthest(Hero hero, java.util.Collection<Char> chars){
-		Char far = null;
-		for (Char ch : chars){
-			if (far == null || Dungeon.level.trueDistance(hero.pos, ch.pos) > Dungeon.level.trueDistance(hero.pos, far.pos)) far = ch;
-		}
-		return far;
-	}
-
-	/** Salto Arcano: pula para longe do inimigo mais perto e atira nele */
-	private void leap(final Hero hero){
-		Char near = null;
-		for (Char ch : Dungeon.level.mobs){
-			if (ch.alignment != Char.Alignment.ENEMY || !Dungeon.level.heroFOV[ch.pos] || ch.invisible > 0) continue;
-			if (near == null || Dungeon.level.distance(hero.pos, ch.pos) < Dungeon.level.distance(hero.pos, near.pos)) near = ch;
-		}
-		if (near == null){
-			GLog.w("Nenhum inimigo à vista.");
-			return;
-		}
-		int w = Dungeon.level.width();
-		int dx = Integer.signum(hero.pos % w - near.pos % w);
-		int dy = Integer.signum(hero.pos / w - near.pos / w);
-		int dest = hero.pos;
-		for (int i = 0; i < 3; i++){
-			int c = dest + dx + dy * w;
-			if (c < 0 || c >= Dungeon.level.length() || !Dungeon.level.passable[c] || Dungeon.level.pit[c]
-					|| Actor.findChar(c) != null) break;
-			dest = c;
-		}
-		if (dest == hero.pos){
-			GLog.w("Não há espaço para saltar.");
-			return;
-		}
-		final int to = dest;
-		final Char enemy = near;
-		hero.busy();
-		hero.sprite.jump(hero.pos, to, new Callback() {
-			@Override
-			public void call() {
-				hero.move(to);
-				Dungeon.level.occupyCell(hero);
-				Dungeon.observe();
-				GameScene.updateFog();
-				if (!enemy.isAlive() || !Dungeon.level.heroFOV[enemy.pos]){
-					finish(hero, 44, 1f);
-					return;
-				}
-				fly(hero, enemy.pos, 44, new Callback() {
-					@Override
-					public void call() {
-						Fx.burst(enemy.pos, 0xCC66FF, 16);
-						StuckArrow.stick(hero, enemy, arrowColor(44));
-						enemy.damage(bowDamage(hero, enemy) * 2, Fists.this);
-						ArcaneBow.afterShot(hero, enemy);
-						finish(hero, 44, 1f);
-					}
-				});
-			}
-		});
-	}
 
 	/** Flecha de Gelo: o primeiro golpe depois não quebra o gelo */
 	public static class FrostLock extends FlavourBuff {}
@@ -1324,50 +951,13 @@ public class Fists extends Item {
 		return 0;
 	}
 
-	/** Arremesso do Lutador: joga o inimigo longe; batendo em algo, machuca e atordoa */
-	private void hurl(Hero hero, Char target){
-		Sample.INSTANCE.play(Assets.Sounds.HIT_CRUSH);
-		Camera.main.shake(4f, 0.3f);
-		target.damage(punch(hero) * 3 / 2, this);
-		if (!target.isAlive()) return;
-		if (Char.hasProp(target, Char.Property.IMMOVABLE) || Char.hasProp(target, Char.Property.BOSS)){
-			Buff.prolong(target, Paralysis.class, 1f);
-			return;
-		}
-		int w = Dungeon.level.width();
-		int dx = Integer.signum(target.pos % w - hero.pos % w);
-		int dy = Integer.signum(target.pos / w - hero.pos / w);
-		Char hit = null;
-		boolean wall = false;
-		for (int i = 0; i < 3; i++){
-			int next = target.pos + dx + dy * w;
-			if (!Dungeon.level.passable[next]) { wall = Dungeon.level.solid[next]; break; }
-			Char other = Actor.findChar(next);
-			if (other != null) { hit = other; break; }
-			Actor.addDelayed(new Pushing(target, target.pos, next), -1);
-			target.pos = next;
-			Dungeon.level.occupyCell(target);
-		}
-		Fx.vortex(target.pos, 0xFFCC66, 1f);
-		FighterTalents.onPush(target);
-		if (hit != null || wall){
-			Fx.burst(target.pos, 0xFFFFFF, 25);
-			Sample.INSTANCE.play(Assets.Sounds.BLAST);
-			target.damage(punch(hero), this);
-			if (target.isAlive()) Buff.prolong(target, Paralysis.class, 2f);
-			if (hit != null && hit.alignment == Char.Alignment.ENEMY){
-				hit.damage(punch(hero), this);
-				if (hit.isAlive()) Buff.prolong(hit, Paralysis.class, 2f);
-			}
-		}
-	}
 
 	/** empurra o inimigo para longe de uma casa */
 	public static void knock(Char ch, int from, int cells){
 		push(ch, from, cells);
 	}
 
-	private static void push(Char ch, int from, int cells){
+	static void push(Char ch, int from, int cells){
 		if (Char.hasProp(ch, Char.Property.IMMOVABLE) || Char.hasProp(ch, Char.Property.BOSS)) return;
 		int w = Dungeon.level.width();
 		int dx = Integer.signum(ch.pos % w - from % w);
@@ -1382,82 +972,11 @@ public class Fists extends Item {
 		FighterTalents.onPush(ch);
 	}
 
-	private void shockwave(Hero hero){
-		Fx.ring(hero.pos, 0xFFFFFF, 2.5f);
-		Fx.ring(hero.pos, 0x66CCFF, 1.5f);
-		Camera.main.shake(5f, 0.4f);
-		Sample.INSTANCE.play(Assets.Sounds.ROCKS);
-		for (Char ch : Hit.enemiesNear(hero.pos, 2)){
-			push(ch, hero.pos, 2);
-			ch.damage(punch(hero) * 3 / 2, this);
-		}
-		Dungeon.observe();
-	}
 
-	private boolean shadowStep(Hero hero, Char target){
-		for (int n : PathFinder.NEIGHBOURS8){
-			int c = target.pos + n;
-			if (c == hero.pos) return true;
-			if (Dungeon.level.passable[c] && Actor.findChar(c) == null){
-				Fx.vortex(hero.pos, 0x7733AA, 1f);
-				ScrollOfTeleportation.appear(hero, c);
-				Dungeon.level.occupyCell(hero);
-				Dungeon.observe();
-				GameScene.updateFog();
-				return true;
-			}
-		}
-		GLog.w("Não há espaço ao lado do alvo.");
-		return false;
-	}
 
-	private void beam(Hero hero, int cell){
-		Camera.main.shake(6f, 0.7f);
-		Sample.INSTANCE.play(Assets.Sounds.CHARGEUP);
-		Fx.vortex(hero.pos, 0xFFDD44, 2f);
-		int dmg = punch(hero) * 4;
-		for (int c : new Ballistica(hero.pos, cell, Ballistica.STOP_SOLID).path){
-			if (c == hero.pos) continue;
-			if (Dungeon.level.solid[c]) break;
-			Fx.burst(c, 0xFFD633, 16);
-			Fx.ring(c, 0xFFFFCC, 0.6f);
-			Char ch = Actor.findChar(c);
-			if (ch != null && ch.alignment == Char.Alignment.ENEMY) ch.damage(dmg, this);
-		}
-		Sample.INSTANCE.play(Assets.Sounds.BLAST);
-	}
 
-	private void blade(Hero hero, int cell){
-		Camera.main.shake(3f, 0.3f);
-		Sample.INSTANCE.play(Assets.Sounds.HIT_SLASH);
-		HashSet<Char> hit = new HashSet<>();
-		for (int c : new Ballistica(hero.pos, cell, Ballistica.STOP_SOLID).path){
-			if (c == hero.pos) continue;
-			if (Dungeon.level.solid[c]) break;
-			Fx.slash(c, 0x33FF88);
-			Fx.slash(c, 0xCCFFDD);
-			hit.addAll(Hit.enemiesNear(c, 1));
-		}
-		for (Char ch : hit){
-			ch.damage(punch(hero) * 2, this);
-		}
-	}
 
-	private boolean summon(Hero hero, int amount){
-		int made = PactCopy.create(hero, amount);
-		if (made == 0) GLog.w("Não há espaço para invocar.");
-		return made > 0;
-	}
 
-	private void aura(Hero hero){
-		Buff.prolong(hero, Aura.class, 15f);
-		Buff.prolong(hero, Adrenaline.class, 15f);
-		Fx.ring(hero.pos, 0xFFDD33, 2f);
-		Fx.vortex(hero.pos, 0xFFEE88, 2f);
-		Camera.main.shake(4f, 0.5f);
-		Sample.INSTANCE.play(Assets.Sounds.CHARGEUP);
-		GLog.p("Aura Suprema! Mais dano e velocidade por 15 turnos.");
-	}
 
 	@Override
 	public void storeInBundle(Bundle bundle) {

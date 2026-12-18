@@ -1,0 +1,53 @@
+package com.qsr.customspd.james;
+
+import com.qsr.customspd.Assets;
+import com.qsr.customspd.windows.WndBag;
+import com.qsr.customspd.actors.buffs.Daze;
+import com.qsr.customspd.assets.Asset;
+import com.qsr.customspd.Dungeon;
+import com.qsr.customspd.actors.Actor;
+import com.qsr.customspd.actors.Char;
+import com.qsr.customspd.actors.blobs.Blob;
+import com.qsr.customspd.actors.blobs.Fire;
+import com.qsr.customspd.actors.buffs.Adrenaline;
+import com.qsr.customspd.actors.buffs.Buff;
+import com.qsr.customspd.actors.buffs.Burning;
+import com.qsr.customspd.actors.buffs.FlavourBuff;
+import com.qsr.customspd.actors.buffs.Paralysis;
+import com.qsr.customspd.actors.buffs.Frost;
+import com.qsr.customspd.actors.hero.Hero;
+import com.qsr.customspd.actors.hero.HeroClass;
+import com.qsr.customspd.actors.hero.Talent;
+import com.qsr.customspd.actors.mobs.npcs.MirrorImage;
+import com.qsr.customspd.assets.GeneralAsset;
+import com.qsr.customspd.effects.Lightning;
+import com.qsr.customspd.effects.Pushing;
+import com.qsr.customspd.items.Item;
+import com.qsr.customspd.items.scrolls.ScrollOfTeleportation;
+import com.qsr.customspd.mechanics.Ballistica;
+import com.qsr.customspd.scenes.CellSelector;
+import com.qsr.customspd.scenes.GameScene;
+import com.qsr.customspd.sprites.ItemSprite;
+import com.qsr.customspd.utils.GLog;
+import com.watabou.noosa.Camera;
+import com.watabou.noosa.audio.Sample;
+import com.watabou.utils.Bundle;
+import com.watabou.utils.PathFinder;
+import com.watabou.utils.Random;
+import com.watabou.utils.Callback;
+import com.watabou.utils.PointF;
+import com.qsr.customspd.sprites.MissileSprite;
+import com.qsr.customspd.tiles.DungeonTilemap;
+import com.qsr.customspd.actors.buffs.Barrier;
+import com.qsr.customspd.actors.buffs.Blindness;
+import static com.qsr.customspd.james.Fists.*;
+
+/** poderes de SummonerPowers (separados do Fists: o código é o mesmo) */
+final class SummonerPowers {
+
+	static boolean summon(Hero hero, int amount){
+		int made = PactCopy.create(hero, amount);
+		if (made == 0) GLog.w("Não há espaço para invocar.");
+		return made > 0;
+	}
+}

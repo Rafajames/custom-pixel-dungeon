@@ -23,3 +23,8 @@
 - Espectral, Invocador e Necromante: poderes ainda usam o soco; faltam poderes nas faixas vazias;
   talentos ainda genéricos (`ClassTalents.E`). Ver cada personagem em [personagens/](personagens/).
 - Com a Máscara do Espectral ligada nenhum poder funciona (`Fists.choose`).
+
+## Código (reorganização, sem mudar o jogo)
+- `Fists.java` ficou com o soco, os ganchos de dano (`boost`, `counter`, `knock`), o despacho e os saves.
+- Efeitos por personagem: `ArcherShots` (Arqueiro), `FighterPowers` (Lutador), `SpectralPowers`,
+  `ElementalPowers`, `SummonerPowers`. Nomes das classes de buff continuam dentro de `Fists` (vão no save).

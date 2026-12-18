@@ -1,0 +1,134 @@
+package com.qsr.customspd.james;
+
+import com.qsr.customspd.Assets;
+import com.qsr.customspd.windows.WndBag;
+import com.qsr.customspd.actors.buffs.Daze;
+import com.qsr.customspd.assets.Asset;
+import com.qsr.customspd.Dungeon;
+import com.qsr.customspd.actors.Actor;
+import com.qsr.customspd.actors.Char;
+import com.qsr.customspd.actors.blobs.Blob;
+import com.qsr.customspd.actors.blobs.Fire;
+import com.qsr.customspd.actors.buffs.Adrenaline;
+import com.qsr.customspd.actors.buffs.Buff;
+import com.qsr.customspd.actors.buffs.Burning;
+import com.qsr.customspd.actors.buffs.FlavourBuff;
+import com.qsr.customspd.actors.buffs.Paralysis;
+import com.qsr.customspd.actors.buffs.Frost;
+import com.qsr.customspd.actors.hero.Hero;
+import com.qsr.customspd.actors.hero.HeroClass;
+import com.qsr.customspd.actors.hero.Talent;
+import com.qsr.customspd.actors.mobs.npcs.MirrorImage;
+import com.qsr.customspd.assets.GeneralAsset;
+import com.qsr.customspd.effects.Lightning;
+import com.qsr.customspd.effects.Pushing;
+import com.qsr.customspd.items.Item;
+import com.qsr.customspd.items.scrolls.ScrollOfTeleportation;
+import com.qsr.customspd.mechanics.Ballistica;
+import com.qsr.customspd.scenes.CellSelector;
+import com.qsr.customspd.scenes.GameScene;
+import com.qsr.customspd.sprites.ItemSprite;
+import com.qsr.customspd.utils.GLog;
+import com.watabou.noosa.Camera;
+import com.watabou.noosa.audio.Sample;
+import com.watabou.utils.Bundle;
+import com.watabou.utils.PathFinder;
+import com.watabou.utils.Random;
+import com.watabou.utils.Callback;
+import com.watabou.utils.PointF;
+import com.qsr.customspd.sprites.MissileSprite;
+import com.qsr.customspd.tiles.DungeonTilemap;
+import com.qsr.customspd.actors.buffs.Barrier;
+import com.qsr.customspd.actors.buffs.Blindness;
+import static com.qsr.customspd.james.Fists.*;
+
+/** poderes de ElementalPowers (separados do Fists: o código é o mesmo) */
+final class ElementalPowers {
+
+	static void beam(Fists core, Hero hero, int cell){
+		Camera.main.shake(6f, 0.7f);
+		Sample.INSTANCE.play(Assets.Sounds.CHARGEUP);
+		Fx.vortex(hero.pos, 0xFFDD44, 2f);
+		int dmg = punch(hero) * 4;
+		for (int c : new Ballistica(hero.pos, cell, Ballistica.STOP_SOLID).path){
+			if (c == hero.pos) continue;
+			if (Dungeon.level.solid[c]) break;
+			Fx.burst(c, 0xFFD633, 16);
+			Fx.ring(c, 0xFFFFCC, 0.6f);
+			Char ch = Actor.findChar(c);
+			if (ch != null && ch.alignment == Char.Alignment.ENEMY) ch.damage(dmg, core);
+		}
+		Sample.INSTANCE.play(Assets.Sounds.BLAST);
+	}
+
+	static void fireWall(Fists core, Hero hero, int cell){
+		Sample.INSTANCE.play(Assets.Sounds.BURNING);
+		Camera.main.shake(2f, 0.3f);
+		ArrayList<Integer> cells = line(hero.pos, cell, 2);
+		HashSet<Char> near = new HashSet<>();
+		for (int c : cells){
+			if (c == hero.pos) continue;
+			GameScene.add(Blob.seed(c, 6, Fire.class));
+			Fx.burst(c, 0xFF6600, 14);
+			Char ch = Actor.findChar(c);
+			if (ch != null && ch.alignment == Char.Alignment.ENEMY){
+				ch.damage(punch(hero), core);
+				if (ch.isAlive()) Buff.affect(ch, Burning.class).reignite(ch);
+			}
+			near.addAll(Hit.enemiesNear(c, 1));
+		}
+		if (Random.Float() < 0.5f * points(Talent.LIVING_FLAMES)){
+			for (Char ch : near){
+				if (ch.isAlive()) Buff.affect(ch, Burning.class).reignite(ch);
+			}
+		}
+	}
+
+	static void meteors(Fists core, int cell){
+		for (int n : PathFinder.NEIGHBOURS9){
+			if (!Dungeon.level.solid[cell + n]) Fx.meteor(cell + n);
+		}
+		Fx.ring(cell, 0xFF8833, 2f);
+		Camera.main.shake(5f, 0.6f);
+		Sample.INSTANCE.play(Assets.Sounds.BLAST);
+		for (Char ch : Hit.enemiesNear(cell, 1)){
+			Fx.burst(ch.pos, 0xFF5500, 25);
+			ch.damage(20 + 2*Dungeon.depth + Dungeon.hero.lvl + might(Dungeon.hero), core);
+		}
+	}
+
+	static void blackHole(Fists core, int cell){
+		Fx.vortex(cell, 0x9944FF, 4f);
+		Sample.INSTANCE.play(Assets.Sounds.CHARGEUP);
+		for (Char ch : Hit.enemiesNear(cell, 4)){
+			if (!Char.hasProp(ch, Char.Property.IMMOVABLE) && !Char.hasProp(ch, Char.Property.BOSS)){
+				//puxa até duas casas em direção ao centro
+				for (int step = 0; step < 2; step++){
+					int w = Dungeon.level.width();
+					int dx = Integer.signum(cell % w - ch.pos % w);
+					int dy = Integer.signum(cell / w - ch.pos / w);
+					int next = ch.pos + dx + dy * w;
+					if (next == ch.pos || !Dungeon.level.passable[next] || Actor.findChar(next) != null) break;
+					Actor.addDelayed(new Pushing(ch, ch.pos, next), -1);
+					ch.pos = next;
+					Dungeon.level.occupyCell(ch);
+				}
+			}
+			if (ch.isAlive()) ch.damage(8 + Dungeon.depth + (Dungeon.hero.lvl + might(Dungeon.hero)) / 2, core);
+		}
+		Dungeon.observe();
+	}
+
+	static void frostNova(Fists core, Hero hero){
+		Fx.ring(hero.pos, 0x99EEFF, 3f);
+		Fx.ring(hero.pos, 0xFFFFFF, 1.5f);
+		Camera.main.shake(2f, 0.3f);
+		Sample.INSTANCE.play(Assets.Sounds.SHATTER);
+		for (Char ch : Hit.enemiesNear(hero.pos, 3)){
+			if (!Dungeon.level.heroFOV[ch.pos]) continue;
+			Fx.burst(ch.pos, 0xCCF4FF, 15);
+			ch.damage(Math.round((5 + Dungeon.depth + (hero.lvl + might(hero)) / 2) * (1f + 0.2f * points(Talent.DEEP_WINTER))), core);
+			if (ch.isAlive()) Buff.affect(ch, Frost.class, 5f + 2 * points(Talent.DEEP_WINTER));
+		}
+	}
+}
