@@ -1,124 +1,423 @@
-JOGADOR inicio MAGE limite 6 min, runa: não tem
-JOGADOR andar=1 nome=Town nivel=1 vida=20 turnos=115 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=2
-EVENTO andar 2 (1): MORREU (nível 1, perto de sewer snake, fazendo luta com sewer snake, Snake Rat Log chão:2)
-EVENTO andar 2 (1): melhorou staff of magic missile para +1
-JOGADOR andar=2 nome=1 nivel=2 vida=25 turnos=244 mortos=6 dado=47 tomado=44 mortes=1 itens=2 ouro=0 seg=6
-EVENTO andar 3 (2): comeu ration of food
-EVENTO andar 3 (2): MORREU (nível 2, perto de Cockroach, fazendo luta com Cockroach, CustomMob Swarm Swarm Log WandEmpower chão:1)
-EVENTO andar 3 (2): MORREU (nível 2, perto de Cockroach, fazendo luta com Cockroach, CustomMob Swarm Swarm Log WandEmpower chão:1)
-EVENTO andar 3 (2): MORREU (nível 2, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm Log WandEmpower chão:1)
-EVENTO andar 3 (2): MORREU (nível 2, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm Swarm Log WandEmpower chão:1)
-EVENTO andar 3 (2): MORREU (nível 3, perto de sewer crab, fazendo luta com sewer crab, Crab Log WandEmpower chão:6)
-EVENTO andar 3 (2): MORREU (nível 3, perto de sewer crab, fazendo luta com sewer crab, Crab Log WandEmpower chão:1)
-EVENTO andar 3 (2): comeu ration of food
-EVENTO andar 3 (2): melhorou cloth armor para +1
-EVENTO andar 3 (2): jogou potion of liquid flame em swarm of flies
-EVENTO andar 3 (2): MORREU (nível 4, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm Swarm Swarm Log WandEmpower chão:14)
-EVENTO andar 3 (2): MORREU (nível 4, perto de slime, fazendo luta com slime, Slime Swarm Swarm Log WandEmpower chão:14)
-EVENTO andar 3 (2): comeu ration of food
-EVENTO andar 3 (2): situação: descanso, alvo 543, herói em 543, vida 26/35
+JOGADOR inicio MAGE limite 12 min, runa: não tem
+JOGADOR andar=1 nome=Town nivel=1 vida=20 turnos=112 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=2
+EVENTO andar 2 (1): bebeu potion of strength
+EVENTO andar 2 (1): ABRIU porta trancada
+EVENTO andar 2 (1): MORREU (nível 1, perto de sewer snake, fazendo luta com sewer snake, Snake Log chão:6)
+EVENTO andar 2 (1): comeu ration of food
+EVENTO andar 2 (1): MORREU (nível 1, perto de sewer snake, fazendo luta com sewer snake, Snake Log chão:6)
+EVENTO andar 2 (1): MORREU (nível 1, perto de sewer snake, fazendo luta com sewer snake, Snake Log chão:6)
+EVENTO andar 2 (1): trocou de arma: staff of magic missile -> shortsword +2
+EVENTO andar 2 (1): melhorou cloth armor para +1
+JOGADOR andar=2 nome=1 nivel=2 vida=25 turnos=468 mortos=8 dado=56 tomado=58 mortes=3 itens=8 ouro=45 seg=10
+EVENTO andar 3 (2): comeu candy cane
 EVENTO andar 3 (2): ABRIU porta trancada
-JOGADOR andar=3 nome=2 nivel=5 vida=40 turnos=938 mortos=30 dado=421 tomado=154 mortes=8 itens=8 ouro=93 seg=30
-EVENTO andar 4 (3): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 3 (2): ABRIU porta trancada
+JOGADOR andar=3 nome=2 nivel=3 vida=30 turnos=401 mortos=17 dado=266 tomado=36 mortes=0 itens=8 ouro=115 seg=9
 EVENTO andar 4 (3): comeu ration of food
-EVENTO andar 4 (3): bebeu Poção de Cura com 12/40 contra slime
-EVENTO andar 4 (3): MORREU (nível 6, perto de Besta Tóxica, fazendo luta com Cockroach, ToxicFrog Swarm Swarm Log WandEmpower chão:29)
-EVENTO andar 4 (3): MORREU (nível 6, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm Log WandEmpower chão:29)
-EVENTO andar 4 (3): MORREU (nível 6, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm Swarm Log WandEmpower chão:29)
+EVENTO andar 4 (3): melhorou cloth armor para +2
+EVENTO andar 4 (3): leu Remover Maldição
+EVENTO andar 4 (3): bebeu Poção de Cura com 10/40 contra Cockroach
 EVENTO andar 4 (3): ABRIU porta trancada
-EVENTO andar 4 (3): ABRIU porta trancada
-EVENTO andar 4 (3): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 4 (3): comeu ration of food
-EVENTO andar 4 (3): comeu candy cane
-EVENTO andar 4 (3): ABRIU porta trancada
+EVENTO andar 4 (3): desmontou itens: +3 fragmentos (tem 3)
 EVENTO andar 4 (3): bebeu potion of strength
-JOGADOR andar=4 nome=3 nivel=6 vida=45 turnos=801 mortos=31 dado=390 tomado=116 mortes=3 itens=7 ouro=192 seg=25
+EVENTO andar 4 (3): ABRIU porta trancada
+EVENTO andar 4 (3): comeu ration of food
+EVENTO andar 4 (3): comeu ration of food
+EVENTO andar 4 (3): bebeu Poção de Cura com 3/45 contra Cockroach
+EVENTO andar 4 (3): comeu candy cane
+EVENTO andar 4 (3): situação: descanso, alvo 749, herói em 749, vida 31/45
+JOGADOR andar=4 nome=3 nivel=7 vida=50 turnos=1016 mortos=48 dado=776 tomado=179 mortes=0 itens=15 ouro=481 seg=23
 EVENTO andar 5 (4): comprou ration of food por 150
-EVENTO andar 5 (4): melhorou staff of magic missile para +2
+EVENTO andar 5 (4): comprou ration of food por 150
+EVENTO andar 5 (4): comprou Fragmentos por 175
+EVENTO andar 5 (4): usou scroll of mirror image contra swarm of flies
+EVENTO andar 5 (4): comeu frozen carpaccio
+EVENTO andar 5 (4): MORREU (nível 7, perto de Cockroach, fazendo luta com Cockroach, CustomMob gás:Fire gás:Regrowth Log WandEmpower Burning Roots chão:2)
+EVENTO andar 5 (4): MORREU (nível 7, perto de ninguém, fazendo explorar, Log WandEmpower Burning chão:9)
 EVENTO andar 5 (4): comeu ration of food
-EVENTO andar 5 (4): ABRIU porta trancada
-EVENTO andar 5 (4): MORREU (nível 7, perto de giant piranha, fazendo luta com giant piranha, Piranha Piranha Log chão:14)
-EVENTO andar 5 (4): MORREU (nível 7, perto de giant piranha, fazendo luta com giant piranha, Piranha Piranha Piranha Log chão:14)
-EVENTO andar 5 (4): MORREU (nível 7, perto de giant piranha, fazendo luta com giant piranha, Piranha Piranha Log chão:14)
-EVENTO andar 5 (4): MORREU (nível 7, perto de giant piranha, fazendo luta com giant piranha, Piranha Log chão:14)
-EVENTO andar 5 (4): MORREU (nível 7, perto de giant piranha, fazendo luta com giant piranha, Piranha Log chão:14)
-EVENTO andar 5 (4): comeu mystery meat
-EVENTO andar 5 (4): MORREU (nível 8, perto de ninguém, fazendo descer, Log WandEmpower chão:9)
-EVENTO andar 5 (4): bebeu Invisibilidade para fugir de marsupial rat
-JOGADOR andar=5 nome=4 nivel=8 vida=55 turnos=567 mortos=27 dado=468 tomado=164 mortes=6 itens=17 ouro=125 seg=17
+EVENTO andar 5 (4): melhorou shortsword para +3
+EVENTO andar 5 (4): comeu ration of food
+EVENTO andar 5 (4): colocou o artefato talisman of foresight
+EVENTO andar 5 (4): situação: descer, alvo 944, herói em 602, vida 5/55
+JOGADOR andar=5 nome=4 nivel=9 vida=60 turnos=932 mortos=35 dado=591 tomado=140 mortes=2 itens=6 ouro=6 seg=22
+EVENTO andar 6 (4a): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 6 (4a): comeu ration of food
+EVENTO andar 6 (4a): destravou o turno (0 bonecos parados, 1ª vez)
+EVENTO andar 6 (4a): comeu ration of food
+EVENTO andar 6 (4a): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 6 (4a): ABRIU porta trancada
+EVENTO andar 6 (4a): comeu ration of food
+EVENTO andar 6 (4a): situação: descanso, alvo 788, herói em 748, vida 24/65
+EVENTO andar 6 (4a): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 6 (4a): ABRIU porta trancada
+EVENTO andar 6 (4a): comeu ration of food
+EVENTO andar 6 (4a): comeu ration of food
+EVENTO andar 6 (4a): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 6 (4a): comeu ration of food
 EVENTO andar 6 (4a): comeu mystery meat
-EVENTO andar 6 (4a): trocou de arma: staff of magic missile -> shortsword +1
-EVENTO andar 6 (4a): melhorou shortsword para +2
-EVENTO andar 6 (4a): comeu ration of food
-EVENTO andar 6 (4a): comeu ration of food
-EVENTO andar 6 (4a): situação: descer, alvo 379, herói em 555, vida 42/60
-EVENTO andar 6 (4a): situação: descer, alvo 379, herói em 486, vida 60/60
-EVENTO andar 6 (4a): jogou potion of liquid flame em slime
-EVENTO andar 6 (4a): situação: descer, alvo 379, herói em 486, vida 60/60
-EVENTO andar 6 (4a): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 6 (4a): comeu ration of food
-EVENTO andar 6 (4a): situação: descer, alvo 379, herói em 486, vida 60/60
-EVENTO andar 6 (4a): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 6 (4a): comeu ration of food
-EVENTO andar 6 (4a): situação: descer, alvo 379, herói em 486, vida 60/60
-EVENTO andar 6 (4a): lento: 4761 quadros, 2389 decisões, relógio 4081, pronto=false ação=- fazendo esperar alvo 379 herói em 486
-EVENTO andar 6 (4a): situação: esperar, alvo 379, herói em 486, vida 60/60
-EVENTO andar 6 (4a): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 6 (4a): comeu ration of food
-EVENTO andar 6 (4a): situação: descer, alvo 379, herói em 486, vida 60/60
-EVENTO andar 6 (4a): situação: esperar, alvo 379, herói em 486, vida 60/60
-EVENTO andar 6 (4a): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 6 (4a): comeu ration of food
-EVENTO andar 6 (4a): TRAVOU (andar longo demais): desce pela escada
-JOGADOR andar=6 nome=4a nivel=9 vida=60 turnos=1993 mortos=29 dado=548 tomado=51 mortes=0 itens=10 ouro=253 seg=155
+JOGADOR andar=6 nome=4a nivel=10 vida=65 turnos=1579 mortos=48 dado=727 tomado=151 mortes=0 itens=8 ouro=350 seg=42
 EVENTO andar 7 (4b): TRAVOU (não achou a escada para 4c): desce pela escada
-JOGADOR andar=7 nome=4b nivel=9 vida=60 turnos=168 mortos=3 dado=82 tomado=17 mortes=0 itens=4 ouro=253 seg=3
+JOGADOR andar=7 nome=4b nivel=10 vida=65 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=350 seg=0
 EVENTO andar 8 (4c): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 8 (4c): comeu ration of food
-EVENTO andar 8 (4c): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 8 (4c): comeu ration of food
 EVENTO andar 8 (4c): comeu ration of food
 EVENTO andar 8 (4c): ABRIU porta trancada
-EVENTO andar 8 (4c): jogou potion of frost em swarm of flies
-EVENTO andar 8 (4c): situação: descanso, alvo 560, herói em 590, vida 12/65
-JOGADOR andar=8 nome=4c nivel=10 vida=65 turnos=755 mortos=38 dado=1058 tomado=116 mortes=0 itens=3 ouro=333 seg=24
+EVENTO andar 8 (4c): comeu ration of food
+JOGADOR andar=8 nome=4c nivel=10 vida=65 turnos=407 mortos=30 dado=738 tomado=67 mortes=0 itens=6 ouro=350 seg=10
+EVENTO andar 9 (4d): bebeu Poção de Cura com 20/65 contra Firefly
 EVENTO andar 9 (4d): FALTOU COMIDA (ganhou uma ração)
 EVENTO andar 9 (4d): comeu ration of food
-EVENTO andar 9 (4d): colocou ring of sharpshooting
-EVENTO andar 9 (4d): comeu candy cane
-EVENTO andar 9 (4d): bebeu potion of strength
-EVENTO andar 9 (4d): MORREU (nível 10, perto de ninguém, fazendo explorar, Sentry Log Aim chão:14)
-EVENTO andar 9 (4d): bebeu Poção de Cura com 13/65 contra Firefly
-EVENTO andar 9 (4d): jogou potion of toxic gas em Firefly
-EVENTO andar 9 (4d): usou potion of haste contra Firefly
-EVENTO andar 9 (4d): trocou de armadura: cloth armor -> leather armor +0
-JOGADOR andar=9 nome=4d nivel=10 vida=65 turnos=658 mortos=17 dado=453 tomado=81 mortes=1 itens=6 ouro=333 seg=17
-EVENTO andar 10 (4e): comeu ration of food
-EVENTO andar 10 (4e): trocou de armadura: leather armor -> cloth armor +1
+EVENTO andar 9 (4d): leu Remover Maldição
+EVENTO andar 9 (4d): ABRIU porta trancada
+EVENTO andar 9 (4d): comeu ration of food
+EVENTO andar 9 (4d): desmontou itens: +32 fragmentos (tem 45)
+EVENTO andar 9 (4d): jogou potion of frost em Firefly
+EVENTO andar 9 (4d): jogou potion of frost em Firefly
+EVENTO andar 9 (4d): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 9 (4d): comeu ration of food
+JOGADOR andar=9 nome=4d nivel=11 vida=70 turnos=659 mortos=41 dado=1198 tomado=146 mortes=0 itens=9 ouro=561 seg=17
 EVENTO andar 10 (4e): FALTOU COMIDA (ganhou uma ração)
 EVENTO andar 10 (4e): comeu ration of food
-EVENTO andar 10 (4e): trocou de armadura: cloth armor -> leather armor +0
-EVENTO andar 10 (4e): MORREU (nível 11, perto de ninguém, fazendo pegar item, gás:ToxicGas Log Aim WandEmpower FOME chão:1)
 EVENTO andar 10 (4e): FALTOU COMIDA (ganhou uma ração)
 EVENTO andar 10 (4e): comeu ration of food
-EVENTO andar 10 (4e): situação: luta com Firefly, alvo 1301, herói em 1340, vida 8/70
-EVENTO andar 10 (4e): bebeu Poção de Cura com 10/70 contra Firefly
-JOGADOR andar=10 nome=4e nivel=11 vida=70 turnos=1001 mortos=36 dado=1100 tomado=191 mortes=1 itens=3 ouro=333 seg=28
-EVENTO andar 11 (4f): trocou de armadura: leather armor -> cloth armor +1
+EVENTO andar 10 (4e): ABRIU porta trancada
+EVENTO andar 10 (4e): comeu ration of food
+EVENTO andar 10 (4e): comeu ration of food
+EVENTO andar 10 (4e): usou scroll of retribution contra giant piranha
+EVENTO andar 10 (4e): MORREU (nível 11, perto de giant piranha, fazendo luta com giant piranha, Piranha Piranha Log WandEmpower Foresight chão:29)
+EVENTO andar 10 (4e): situação: descanso, alvo 744, herói em 715, vida 16/70
+EVENTO andar 10 (4e): MORREU (nível 11, perto de ninguém, fazendo fugir do gás/fogo, Log WandEmpower Foresight Corrosion chão:29)
+EVENTO andar 10 (4e): comeu mystery meat
+EVENTO andar 10 (4e): MORREU (nível 11, perto de ninguém, fazendo explorar, Log WandEmpower Foresight Recharging chão:2)
+EVENTO andar 10 (4e): MORREU (nível 11, perto de Besta Tóxica, fazendo luta com Besta Tóxica, Log WandEmpower Foresight Burning chão:1)
+EVENTO andar 10 (4e): MORREU (nível 11, perto de ninguém, fazendo fugir do gás/fogo, Log WandEmpower Foresight Burning chão:1)
+EVENTO andar 10 (4e): MORREU (nível 11, perto de ninguém, fazendo explorar, gás:Fire Log WandEmpower Foresight Burning chão:6)
+EVENTO andar 10 (4e): MORREU (nível 11, perto de ninguém, fazendo fugir do gás/fogo, Log WandEmpower Foresight Burning chão:9)
+JOGADOR andar=10 nome=4e nivel=11 vida=70 turnos=1058 mortos=39 dado=1050 tomado=254 mortes=7 itens=8 ouro=682 seg=22
+EVENTO andar 11 (4f): comeu chargrilled meat
+EVENTO andar 11 (4f): comeu chargrilled meat
 EVENTO andar 11 (4f): FALTOU COMIDA (ganhou uma ração)
 EVENTO andar 11 (4f): comeu ration of food
-EVENTO andar 11 (4f): trocou de armadura: cloth armor -> leather armor +0
-EVENTO andar 11 (4f): trocou de armadura: leather armor -> cloth armor +1
-EVENTO andar 11 (4f): situação: descer, alvo 389, herói em 402, vida 69/70
-EVENTO andar 11 (4f): trocou de armadura: cloth armor -> leather armor +0
+EVENTO andar 11 (4f): MORREU (nível 11, perto de swarm of flies, fazendo luta com swarm of flies, Log WandEmpower Foresight chão:14)
 EVENTO andar 11 (4f): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 11 (4f): ABRIU porta trancada
 EVENTO andar 11 (4f): comeu ration of food
-EVENTO andar 11 (4f): trocou de armadura: leather armor -> cloth armor +1
-EVENTO andar 11 (4f): trocou de armadura: cloth armor -> leather armor +0
-EVENTO andar 11 (4f): situação: descer, alvo 389, herói em 439, vida 70/70
-EVENTO andar 11 (4f): trocou de armadura: leather armor -> cloth armor +1
-EVENTO andar 11 (4f): trocou de armadura: cloth armor -> leather armor +0
-JOGADOR andar=11 nome=4f nivel=11 vida=70 turnos=586 mortos=3 dado=143 tomado=3 mortes=0 itens=1 ouro=333 seg=48
-JOGADOR fim (tempo acabou) MAGE andar=11 nivel=11 mortes=20 primeira_morte_andar=2 faltou_comida=13 missoes=0/0 gastou=150 vendeu=0 runa=0 desmontou=0 forjou=0 poderes={} alquimia={} sem_tempo={descer=1832; luta com Firefly=1; luta com Caranguejo Couraçado=1; ir à bancada=24} portas=6 sementes=2 minutos=6 build=shortsword +2 | leather armor +0
+EVENTO andar 11 (4f): situação: luta com Firefly, alvo 684, herói em 646, vida 23/70
+EVENTO andar 11 (4f): bebeu Poção de Cura com 18/70 contra Firefly
+EVENTO andar 11 (4f): comeu ration of food
+JOGADOR andar=11 nome=4f nivel=11 vida=70 turnos=1202 mortos=39 dado=1190 tomado=175 mortes=1 itens=14 ouro=798 seg=29
+EVENTO andar 12 (4g): MORREU (nível 11, perto de ninguém, fazendo explorar, Log WandEmpower Foresight chão:1)
+EVENTO andar 12 (4g): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 12 (4g): comeu ration of food
+EVENTO andar 12 (4g): MORREU (nível 11, perto de Firefly, fazendo luta com Firefly, gás:Fire Log WandEmpower Foresight Recharging Burning chão:1)
+EVENTO andar 12 (4g): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 12 (4g): comeu ration of food
+EVENTO andar 12 (4g): TRAVOU (não achou a escada para 4h): desce pela escada
+JOGADOR andar=12 nome=4g nivel=11 vida=70 turnos=524 mortos=8 dado=330 tomado=72 mortes=2 itens=0 ouro=798 seg=12
+EVENTO andar 13 (4h): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 13 (4h): comeu ration of food
+EVENTO andar 13 (4h): ABRIU porta trancada
+EVENTO andar 13 (4h): comeu mystery meat
+EVENTO andar 13 (4h): comeu ration of food
+EVENTO andar 13 (4h): subclasse BATTLEMAGE
+JOGADOR andar=13 nome=4h nivel=12 vida=75 turnos=458 mortos=16 dado=307 tomado=82 mortes=0 itens=12 ouro=879 seg=9
+EVENTO andar 14 (4i): comeu mystery meat
+EVENTO andar 14 (4i): comeu mystery meat
+EVENTO andar 14 (4i): MORREU (nível 12, perto de slime, fazendo fugir do gás/fogo, Slime Log WandEmpower Foresight Burning chão:20)
+EVENTO andar 14 (4i): MORREU (nível 12, perto de ninguém, fazendo luta com slime, gás:AcidPuddle Log WandEmpower Foresight Corrosion chão:29)
+EVENTO andar 14 (4i): comeu candy cane
+EVENTO andar 14 (4i): MORREU (nível 12, perto de ninguém, fazendo pegar item, gás:Fire gás:AcidPuddle Log WandEmpower Foresight Corrosion chão:29)
+EVENTO andar 14 (4i): MORREU (nível 12, perto de Fiddler Crab, fazendo luta com Fiddler Crab, Log WandEmpower Foresight Recharging chão:1)
+EVENTO andar 14 (4i): MORREU (nível 12, perto de Fiddler Crab, fazendo luta com giant piranha, Log WandEmpower Foresight Recharging Burning chão:1)
+EVENTO andar 14 (4i): MORREU (nível 12, perto de ninguém, fazendo pegar item, Log WandEmpower Foresight chão:29)
+EVENTO andar 14 (4i): comeu mystery meat
+EVENTO andar 14 (4i): MORREU (nível 12, perto de ninguém, fazendo pegar item, gás:CorrosiveGas Log WandEmpower Foresight Corrosion chão:9)
+EVENTO andar 14 (4i): comeu mystery meat
+EVENTO andar 14 (4i): MORREU (nível 12, perto de ninguém, fazendo luta com Fiddler Crab, gás:Electricity Log WandEmpower Foresight Recharging chão:29)
+EVENTO andar 14 (4i): situação: fugir do gás/fogo, alvo 334, herói em 334, vida 14/75
+EVENTO andar 14 (4i): MORREU (nível 12, perto de ninguém, fazendo pegar item, gás:ToxicGas Log WandEmpower Foresight chão:29)
+EVENTO andar 14 (4i): MORREU (nível 12, perto de ninguém, fazendo luta com Fiddler Crab, gás:CorrosiveGas Log WandEmpower Foresight Corrosion chão:29)
+EVENTO andar 14 (4i): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 14 (4i): comeu ration of food
+EVENTO andar 14 (4i): MORREU (nível 12, perto de ninguém, fazendo luta com sewer crab, gás:ToxicGas Log WandEmpower Foresight chão:6)
+EVENTO andar 14 (4i): MORREU (nível 12, perto de ninguém, fazendo fugir do gás/fogo, Log WandEmpower Foresight chão:29)
+EVENTO andar 14 (4i): TRAVOU (morreu 12 vezes aqui (último: algo que não via)): desce pela escada
+JOGADOR andar=14 nome=4i nivel=12 vida=75 turnos=1292 mortos=29 dado=680 tomado=346 mortes=12 itens=7 ouro=974 seg=28
+EVENTO andar 15 (4j): comprou ration of food por 150
+EVENTO andar 15 (4j): comprou ration of food por 150
+EVENTO andar 15 (4j): comprou scroll of upgrade por 600
+EVENTO andar 15 (4j): comeu ration of food
+EVENTO andar 15 (4j): melhorou cloth armor of metabolism para +3
+EVENTO andar 15 (4j): bebeu Invisibilidade para fugir de Rainha Ratazana
+EVENTO andar 15 (4j): trocou de arma: shortsword pressurizada -> quarterstaff +3
+EVENTO andar 15 (4j): o jogo não deixou usar quarterstaff
+EVENTO andar 15 (4j): comeu ration of food
+EVENTO andar 15 (4j): colocou ring of sorcery
+EVENTO andar 15 (4j): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 15 (4j): comeu ration of food
+EVENTO andar 15 (4j): melhorou shortsword pressurizada para +4
+EVENTO andar 15 (4j): situação: descanso, alvo 785, herói em 749, vida 42/75
+EVENTO andar 15 (4j): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 15 (4j): comeu ration of food
+EVENTO andar 15 (4j): ABRIU porta trancada
+EVENTO andar 15 (4j): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 15 (4j): comeu ration of food
+EVENTO andar 15 (4j): ABRIU porta trancada
+EVENTO andar 15 (4j): MORREU (nível 12, perto de ninguém, fazendo luta com Fiddler Crab, gás:Fire Log WandEmpower Foresight chão:9)
+EVENTO andar 15 (4j): comeu chargrilled meat
+EVENTO andar 15 (4j): MORREU (nível 12, perto de wraith, fazendo luta com wraith, Wraith Wraith Log WandEmpower Foresight chão:2)
+EVENTO andar 15 (4j): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 15 (4j): comeu ration of food
+EVENTO andar 15 (4j): ABRIU porta trancada
+EVENTO andar 15 (4j): MORREU (nível 12, perto de ninguém, fazendo fugir do gás/fogo, gás:ConfusionGas gás:ToxicGas Log WandEmpower Foresight Vertigo chão:1)
+EVENTO andar 15 (4j): comeu ration of food
+EVENTO andar 15 (4j): situação: descanso, alvo 754, herói em 720, vida 22/75
+EVENTO andar 15 (4j): MORREU (nível 12, perto de ninguém, fazendo fugir do gás/fogo, Log WandEmpower Foresight chão:9)
+EVENTO andar 15 (4j): comeu mystery meat
+EVENTO andar 15 (4j): trocou de armadura: cloth armor of metabolism -> leather armor +2
+JOGADOR andar=15 nome=4j nivel=12 vida=75 turnos=1899 mortos=48 dado=914 tomado=302 mortes=4 itens=14 ouro=351 seg=46
+EVENTO andar 16 (4k): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 16 (4k): comeu ration of food
+EVENTO andar 16 (4k): melhorou leather armor para +3
+EVENTO andar 16 (4k): leu Teleporte para fugir de Besta Tóxica
+EVENTO andar 16 (4k): comeu ration of food
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo explorar, Log WandEmpower Foresight Burning chão:14)
+EVENTO andar 16 (4k): comeu ration of food
+EVENTO andar 16 (4k): MORREU (nível 12, perto de Besta Tóxica, fazendo luta com Besta Tóxica, Log WandEmpower Foresight chão:14)
+JOGADOR andar=16 nome=4k nivel=12 vida=75 turnos=754 mortos=22 dado=485 tomado=98 mortes=2 itens=8 ouro=687 seg=17
+EVENTO andar 17 (4l): comeu frozen carpaccio
+EVENTO andar 17 (4l): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 17 (4l): comeu ration of food
+EVENTO andar 17 (4l): TRAVOU (não achou a escada para 4m): desce pela escada
+JOGADOR andar=17 nome=4l nivel=12 vida=75 turnos=598 mortos=4 dado=90 tomado=36 mortes=0 itens=0 ouro=821 seg=13
+EVENTO andar 18 (4m): TRAVOU (não conseguiu chegar à escada (alvo 1044, herói em 346)): desce pela escada
+JOGADOR andar=18 nome=4m nivel=12 vida=75 turnos=53 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=821 seg=3
+EVENTO andar 19 (4n): ABRIU porta trancada
+EVENTO andar 19 (4n): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 19 (4n): desmontou itens: +69 fragmentos (tem 114)
+EVENTO andar 19 (4n): FORJOU leather armor para Raro
+EVENTO andar 19 (4n): comeu ration of food
+EVENTO andar 19 (4n): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 19 (4n): comeu ration of food
+JOGADOR andar=19 nome=4n nivel=12 vida=75 turnos=509 mortos=8 dado=212 tomado=59 mortes=0 itens=1 ouro=1019 seg=10
+EVENTO andar 20 (4o): MORREU (nível 12, perto de ninguém, fazendo pegar item, Log WandEmpower Foresight chão:29)
+EVENTO andar 20 (4o): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 20 (4o): comeu ration of food
+EVENTO andar 20 (4o): MORREU (nível 12, perto de ninguém, fazendo fugir do gás/fogo, gás:Fire Log WandEmpower Foresight Burning chão:2)
+EVENTO andar 20 (4o): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 20 (4o): comeu ration of food
+EVENTO andar 20 (4o): MORREU (nível 12, perto de ninguém, fazendo fugir do gás/fogo, Sheep Log WandEmpower Foresight Recharging Burning chão:9)
+EVENTO andar 20 (4o): comeu ration of food
+EVENTO andar 20 (4o): situação: explorar, alvo 575, herói em 457, vida 3/75
+EVENTO andar 20 (4o): comeu blandfruit
+EVENTO andar 20 (4o): o jogo não deixou usar blandfruit
+EVENTO andar 20 (4o): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 20 (4o): comeu ration of food
+JOGADOR andar=20 nome=4o nivel=12 vida=75 turnos=1281 mortos=31 dado=596 tomado=194 mortes=3 itens=11 ouro=1112 seg=24
+EVENTO andar 21 (4p): comeu blandfruit
+EVENTO andar 21 (4p): o jogo não deixou usar blandfruit
+EVENTO andar 21 (4p): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 21 (4p): comeu ration of food
+EVENTO andar 21 (4p): comeu ration of food
+EVENTO andar 21 (4p): ABRIU porta trancada
+EVENTO andar 21 (4p): colocou ring of arcana
+EVENTO andar 21 (4p): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 21 (4p): comeu ration of food
+JOGADOR andar=21 nome=4p nivel=13 vida=80 turnos=785 mortos=16 dado=358 tomado=23 mortes=0 itens=11 ouro=1597 seg=15
+EVENTO andar 22 (4q): bebeu Poção de Cura com 26/80 contra gnoll scout
+EVENTO andar 22 (4q): TRAVOU (não achou a escada para 4r): desce pela escada
+JOGADOR andar=22 nome=4q nivel=13 vida=80 turnos=75 mortos=4 dado=55 tomado=58 mortes=0 itens=1 ouro=1709 seg=1
+EVENTO andar 23 (4r): comeu blandfruit
+EVENTO andar 23 (4r): o jogo não deixou usar blandfruit
+EVENTO andar 23 (4r): comeu mystery meat
+JOGADOR andar=23 nome=4r nivel=13 vida=80 turnos=63 mortos=4 dado=176 tomado=48 mortes=0 itens=1 ouro=1709 seg=1
+EVENTO andar 24 (4s): MORREU (nível 13, perto de ninguém, fazendo explorar, Log WandEmpower Foresight Arcana Recharging chão:1)
+EVENTO andar 24 (4s): comeu blandfruit
+EVENTO andar 24 (4s): o jogo não deixou usar blandfruit
+EVENTO andar 24 (4s): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 24 (4s): comeu ration of food
+EVENTO andar 24 (4s): comeu ration of food
+JOGADOR andar=24 nome=4s nivel=13 vida=80 turnos=423 mortos=9 dado=156 tomado=31 mortes=1 itens=2 ouro=1846 seg=8
+EVENTO andar 23 (4r): voltou para um andar já visitado
+EVENTO andar 23 (4r): bebeu potion of strength
+EVENTO andar 23 (4r): MORREU (nível 13, perto de gnoll scout, fazendo luta com gnoll scout, Log WandEmpower Foresight Arcana chão:29)
+EVENTO andar 23 (4r): comeu blandfruit
+EVENTO andar 23 (4r): o jogo não deixou usar blandfruit
+EVENTO andar 23 (4r): comeu candy cane
+EVENTO andar 23 (4r): MORREU (nível 13, perto de swarm of flies, fazendo luta com gnoll scout, Swarm Gnoll Rat gás:ToxicGas Log WandEmpower Foresight Arcana chão:1)
+EVENTO andar 23 (4r): MORREU (nível 13, perto de Novice Wanderer, fazendo luta com Novice Wanderer, CustomMob Log WandEmpower Foresight Arcana chão:1)
+EVENTO andar 23 (4r): melhorou leather armor para +4
+EVENTO andar 23 (4r): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 23 (4r): comeu ration of food
+EVENTO andar 23 (4r): situação: luta com Novice Scout, alvo 732, herói em 706, vida 8/80
+EVENTO andar 23 (4r): MORREU (nível 13, perto de Novice Scout, fazendo esperar, CustomMob Log WandEmpower Foresight Arcana chão:29)
+EVENTO andar 23 (4r): situação: luta com Novice Scout, alvo 732, herói em 706, vida 7/80
+EVENTO andar 23 (4r): MORREU (nível 13, perto de Novice Scout, fazendo esperar, CustomMob Log WandEmpower Foresight Arcana chão:29)
+EVENTO andar 23 (4r): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 23 (4r): comeu ration of food
+EVENTO andar 23 (4r): MORREU (nível 13, perto de Novice Scout, fazendo esperar, CustomMob Log WandEmpower Foresight Arcana chão:29)
+EVENTO andar 23 (4r): situação: esperar, alvo 732, herói em 706, vida 19/80
+EVENTO andar 23 (4r): MORREU (nível 13, perto de Novice Scout, fazendo esperar, CustomMob Log WandEmpower Foresight Arcana chão:29)
+EVENTO andar 23 (4r): situação: esperar, alvo 732, herói em 706, vida 19/80
+EVENTO andar 23 (4r): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 23 (4r): comeu ration of food
+EVENTO andar 23 (4r): MORREU (nível 13, perto de Novice Scout, fazendo esperar, CustomMob Log WandEmpower Foresight Arcana chão:29)
+EVENTO andar 23 (4r): MORREU (nível 13, perto de Novice Scout, fazendo esperar, CustomMob Log WandEmpower Foresight Arcana chão:29)
+EVENTO andar 23 (4r): situação: luta com Novice Scout, alvo 732, herói em 706, vida 16/80
+EVENTO andar 23 (4r): MORREU (nível 13, perto de Novice Scout, fazendo esperar, CustomMob Log WandEmpower Foresight Arcana chão:29)
+EVENTO andar 23 (4r): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 23 (4r): comeu ration of food
+EVENTO andar 23 (4r): situação: esperar, alvo 732, herói em 706, vida 7/80
+EVENTO andar 23 (4r): MORREU (nível 13, perto de Novice Scout, fazendo esperar, CustomMob Log WandEmpower Foresight Arcana chão:29)
+EVENTO andar 23 (4r): situação: esperar, alvo 732, herói em 706, vida 3/80
+EVENTO andar 23 (4r): MORREU (nível 13, perto de Novice Scout, fazendo esperar, CustomMob Log WandEmpower Foresight Arcana chão:29)
+EVENTO andar 23 (4r): TRAVOU (morreu 12 vezes aqui (último: Novice Scout)): desce pela escada
+JOGADOR andar=23 nome=4r nivel=13 vida=80 turnos=1832 mortos=42 dado=1091 tomado=427 mortes=12 itens=9 ouro=2310 seg=79
+EVENTO andar 25 (4t): comeu blandfruit
+EVENTO andar 25 (4t): o jogo não deixou usar blandfruit
+EVENTO andar 25 (4t): comprou ration of food por 150
+EVENTO andar 25 (4t): comprou ration of food por 150
+EVENTO andar 25 (4t): comprou elixir of might por 450
+EVENTO andar 25 (4t): comprou Fragmentos por 175
+EVENTO andar 25 (4t): comeu ration of food
+EVENTO andar 25 (4t): comeu ration of food
+JOGADOR andar=25 nome=4t nivel=13 vida=80 turnos=407 mortos=0 dado=21 tomado=0 mortes=0 itens=0 ouro=1385 seg=7
+EVENTO andar 26 (4z0): MORREU (nível 13, perto de ninguém, fazendo luta com Novice Scout, Log WandEmpower Foresight Arcana chão:6)
+EVENTO andar 26 (4z0): comeu blandfruit
+EVENTO andar 26 (4z0): o jogo não deixou usar blandfruit
+EVENTO andar 26 (4z0): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 26 (4z0): comeu ration of food
+EVENTO andar 26 (4z0): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 26 (4z0): comeu ration of food
+EVENTO andar 26 (4z0): comeu candy cane
+EVENTO andar 26 (4z0): situação: luta com swarm of flies, alvo 821, herói em 858, vida 59/80
+EVENTO andar 26 (4z0): ABRIU porta trancada
+EVENTO andar 26 (4z0): jogou potion of paralytic gas em swarm of flies
+EVENTO andar 26 (4z0): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 26 (4z0): comeu ration of food
+EVENTO andar 26 (4z0): ABRIU porta trancada
+EVENTO andar 26 (4z0): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 26 (4z0): comeu ration of food
+EVENTO andar 26 (4z0): ABRIU porta trancada
+EVENTO andar 26 (4z0): situação: descanso, alvo 1711, herói em 1711, vida 63/85
+EVENTO andar 26 (4z0): ABRIU porta trancada
+EVENTO andar 26 (4z0): ABRIU porta trancada
+EVENTO andar 26 (4z0): bebeu potion of experience
+EVENTO andar 26 (4z0): jogou potion of frost em swarm of flies
+EVENTO andar 26 (4z0): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 26 (4z0): comeu ration of food
+JOGADOR andar=26 nome=4z0 nivel=15 vida=90 turnos=1849 mortos=59 dado=1752 tomado=213 mortes=1 itens=6 ouro=2346 seg=42
+EVENTO andar 27 (5): comeu blandfruit
+EVENTO andar 27 (5): o jogo não deixou usar blandfruit
+EVENTO andar 27 (5): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 27 (5): comeu ration of food
+EVENTO andar 27 (5): TRAVOU (não achou a escada para 6): desce pela escada
+JOGADOR andar=27 nome=5 nivel=15 vida=90 turnos=280 mortos=7 dado=223 tomado=61 mortes=0 itens=0 ouro=2346 seg=6
+EVENTO andar 28 (6): foi ao povoado Carn Dubh
+JOGADOR andar=28 nome=6 nivel=15 vida=90 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=2346 seg=0
+EVENTO andar 0 (CarnDubh): comeu blandfruit
+EVENTO andar 0 (CarnDubh): o jogo não deixou usar blandfruit
+EVENTO andar 0 (CarnDubh): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 0 (CarnDubh): comeu ration of food
+EVENTO andar 0 (CarnDubh): aceitou missão de Irmão Fergus (Você tem 0 de 1.)
+EVENTO andar 0 (CarnDubh): aceitou missão de Morag, a Coveira (Inimigos derrotados: 0 de 25.)
+EVENTO andar 0 (CarnDubh): voltou do povoado
+JOGADOR andar=0 nome=CarnDubh nivel=15 vida=90 turnos=452 mortos=0 dado=0 tomado=1 mortes=0 itens=0 ouro=2346 seg=8
+EVENTO andar 28 (6): voltou para um andar já visitado
+EVENTO andar 28 (6): comeu blandfruit
+EVENTO andar 28 (6): o jogo não deixou usar blandfruit
+EVENTO andar 28 (6): comprou small food ration por 100
+EVENTO andar 28 (6): comprou small food ration por 100
+EVENTO andar 28 (6): comprou potion of healing por 300
+EVENTO andar 28 (6): comprou potion of healing por 300
+EVENTO andar 28 (6): comeu small food ration
+EVENTO andar 28 (6): destravou o turno (0 bonecos parados, 2ª vez)
+EVENTO andar 28 (6): bebeu potion of experience
+EVENTO andar 28 (6): comeu small food ration
+EVENTO andar 28 (6): bebeu Poção de Cura com 33/95 contra swarm of flies
+EVENTO andar 28 (6): ABRIU porta trancada
+EVENTO andar 28 (6): comeu ration of food
+EVENTO andar 28 (6): destravou o turno (0 bonecos parados, 3ª vez)
+EVENTO andar 28 (6): comeu ration of food
+EVENTO andar 28 (6): MORREU (nível 16, perto de ninguém, fazendo luta com skeleton, Log WandEmpower Foresight Arcana Recharging CharAwareness CharAwareness chão:29)
+EVENTO andar 28 (6): MORREU (nível 16, perto de golden mimic, fazendo luta com skeleton, Skeleton GoldenMimic Log WandEmpower Foresight Arcana chão:29)
+EVENTO andar 28 (6): MORREU (nível 16, perto de skeleton, fazendo luta com skeleton, Log WandEmpower Foresight Arcana CharAwareness chão:9)
+EVENTO andar 28 (6): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 28 (6): comeu ration of food
+EVENTO andar 28 (6): MORREU (nível 16, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Skeleton Skeleton Swarm Swarm Skeleton Skeleton Skeleton Thief Log Foresight Arcana WandEmpower Recharging CharAwareness chão:29)
+EVENTO andar 28 (6): situação: luta com skeleton, alvo 1563, herói em 1302, vida 14/95
+EVENTO andar 28 (6): MORREU (nível 16, perto de swarm of flies, fazendo luta com swarm of flies, Log Foresight Arcana WandEmpower Recharging CharAwareness CharAwareness CharAwareness CharAwareness chão:6)
+EVENTO andar 28 (6): MORREU (nível 16, perto de skeleton, fazendo luta com skeleton, gás:Fire Log Foresight Arcana Recharging CharAwareness CharAwareness CharAwareness CharAwareness chão:1)
+EVENTO andar 28 (6): MORREU (nível 16, perto de skeleton, fazendo luta com skeleton, Skeleton Swarm Skeleton Skeleton Skeleton Log Foresight Arcana Recharging chão:29)
+EVENTO andar 28 (6): MORREU (nível 16, perto de crazy thief, fazendo luta com crazy thief, Thief Skeleton Jailer Skeleton Skeleton Skeleton Log Foresight Arcana Recharging chão:29)
+EVENTO andar 28 (6): MORREU (nível 16, perto de ninguém, fazendo luta com crazy thief, Log Foresight Arcana chão:9)
+EVENTO andar 28 (6): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 28 (6): comeu ration of food
+EVENTO andar 28 (6): leu scroll of lullaby contra swarm of flies
+EVENTO andar 28 (6): comeu candy cane
+EVENTO andar 28 (6): MORREU (nível 16, perto de ninguém, fazendo pegar item, Sentry Log Foresight Arcana WandEmpower chão:14)
+EVENTO andar 28 (6): situação: descanso, alvo 1624, herói em 1667, vida 50/95
+EVENTO andar 28 (6): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 28 (6): comeu ration of food
+EVENTO andar 28 (6): lento: 4808 quadros, 1453 decisões, relógio 23606, pronto=true ação=- fazendo descanso alvo 599 herói em 556
+EVENTO andar 28 (6): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 28 (6): comeu ration of food
+EVENTO andar 28 (6): melhorou shortsword pressurizada para +5
+EVENTO andar 28 (6): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 28 (6): comeu ration of food
+EVENTO andar 28 (6): ABRIU porta trancada
+EVENTO andar 28 (6): ABRIU porta trancada
+EVENTO andar 28 (6): situação: luta com swarm of flies, alvo 807, herói em 806, vida 70/95
+EVENTO andar 28 (6): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 28 (6): comeu ration of food
+JOGADOR andar=28 nome=6 nivel=16 vida=95 turnos=2900 mortos=115 dado=4740 tomado=616 mortes=10 itens=21 ouro=1672 seg=91
+EVENTO andar 29 (7): foi ao povoado Carn Dubh
+JOGADOR andar=29 nome=7 nivel=16 vida=95 turnos=141 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1672 seg=3
+EVENTO andar 0 (CarnDubh): CUMPRIU missão de Morag, a Coveira
+EVENTO andar 0 (CarnDubh): melhorou leather armor of displacement para +5
+EVENTO andar 0 (CarnDubh): voltou do povoado
+JOGADOR andar=0 nome=CarnDubh nivel=16 vida=95 turnos=21 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1672 seg=0
+EVENTO andar 29 (7): voltou para um andar já visitado
+EVENTO andar 29 (7): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 29 (7): comeu ration of food
+JOGADOR andar=29 nome=7 nivel=16 vida=95 turnos=231 mortos=7 dado=296 tomado=57 mortes=0 itens=3 ouro=1672 seg=6
+EVENTO andar 30 (8): MORREU (nível 16, perto de DM-101, fazendo luta com DM-101, CustomMob Guard Jailer Log Foresight Arcana chão:2)
+EVENTO andar 30 (8): comeu ration of food
+EVENTO andar 30 (8): MORREU (nível 17, perto de crazy thief, fazendo luta com crazy thief, Log Foresight Arcana Burning WandEmpower Recharging CharAwareness chão:9)
+EVENTO andar 30 (8): MORREU (nível 17, perto de Ghostly Guard, fazendo luta com Ghostly Guard, CustomMob Log Foresight Arcana CharAwareness chão:1)
+EVENTO andar 30 (8): comeu ration of food
+EVENTO andar 30 (8): comeu candy cane
+EVENTO andar 30 (8): situação: descanso, alvo 864, herói em 824, vida 73/105
+EVENTO andar 30 (8): usou scroll of mirror image contra Senhor dos Ossos
+EVENTO andar 30 (8): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 30 (8): comeu ration of food
+EVENTO andar 30 (8): melhorou shortsword pressurizada para +6
+EVENTO andar 30 (8): ABRIU porta trancada
+EVENTO andar 30 (8): MORREU (nível 19, perto de crazy thief, fazendo luta com crazy thief, Thief Guard Log Foresight Arcana chão:6)
+EVENTO andar 30 (8): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 30 (8): comeu ration of food
+JOGADOR andar=30 nome=8 nivel=19 vida=110 turnos=1453 mortos=43 dado=1719 tomado=318 mortes=4 itens=25 ouro=1964 seg=33
+EVENTO andar 31 (9): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 31 (9): comeu ration of food
+JOGADOR andar=31 nome=9 nivel=19 vida=110 turnos=243 mortos=5 dado=199 tomado=35 mortes=0 itens=2 ouro=1964 seg=6
+EVENTO andar 32 (9a): MORREU (nível 19, perto de Ghostly Guard, fazendo luta com Ghostly Guard, Log Foresight Arcana CharAwareness CharAwareness CharAwareness CharAwareness CharAwareness chão:1)
+EVENTO andar 32 (9a): comeu ration of food
+EVENTO andar 32 (9a): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 32 (9a): comeu ration of food
+EVENTO andar 32 (9a): TRAVOU (não achou a escada para 9b): desce pela escada
+JOGADOR andar=32 nome=9a nivel=19 vida=110 turnos=577 mortos=4 dado=158 tomado=26 mortes=1 itens=1 ouro=1964 seg=14
+EVENTO andar 33 (9b): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 33 (9b): comeu ration of food
+EVENTO andar 33 (9b): MORREU (nível 19, perto de wraith, fazendo luta com wraith, Wraith Wraith Wraith Wraith Log Foresight Arcana chão:29)
+EVENTO andar 33 (9b): MORREU (nível 19, perto de giant piranha, fazendo luta com giant piranha, Piranha Log Foresight Arcana CharAwareness chão:14)
+EVENTO andar 33 (9b): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 33 (9b): comeu ration of food
+EVENTO andar 33 (9b): situação: descanso, alvo 592, herói em 592, vida 37/110
+EVENTO andar 33 (9b): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 33 (9b): comeu ration of food
+EVENTO andar 33 (9b): bebeu Invisibilidade para fugir de skeleton
+EVENTO andar 33 (9b): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 33 (9b): comeu ration of food
+JOGADOR andar=33 nome=9b nivel=20 vida=115 turnos=1375 mortos=51 dado=2329 tomado=265 mortes=2 itens=9 ouro=2389 seg=37
+JOGADOR fim (tempo acabou) MAGE andar=33 nivel=20 mortes=67 primeira_morte_andar=2 faltou_comida=55 missoes=1/2 gastou=3100 vendeu=0 runa=0 desmontou=15 forjou=1 poderes={} alquimia={} sem_tempo={luta com crazy thief=2; luta com skeleton=8; pegar item=4; luta com necromancer=1; luta com Cockroach=3; explorar=5; fugir do gás/fogo=9; luta com gnoll scout=4; luta com Firefly=4; luta com sewer crab=2; luta com sewer snake=3; ir ao caldeirão=29; descanso=1; luta com slime=9; luta com Novice Scout=1114; descer=40; luta com Undead Gnoll=1; luta com marsupial rat=2; luta com swarm of flies=6; luta com Caranguejo Couraçado=1; luta com Besta Tóxica=10; luta com Haunted Corpse=5; luta com Fiddler Crab=4} portas=26 sementes=15 minutos=12 build=shortsword pressurizada +6 | leather armor of displacement +5
 AVISO erros registrados no teste: 0
 FIM

@@ -1,78 +1,58 @@
-JOGADOR inicio ROGUE limite 6 min, runa: não tem
+JOGADOR inicio ROGUE limite 12 min, runa: não tem
 JOGADOR andar=1 nome=Town nivel=1 vida=20 turnos=112 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=1
 EVENTO andar 2 (1): melhorou dagger para +1
-JOGADOR andar=2 nome=1 nivel=2 vida=25 turnos=155 mortos=8 dado=67 tomado=15 mortes=0 itens=15 ouro=0 seg=2
-EVENTO andar 3 (2): melhorou cloth armor para +1
-EVENTO andar 3 (2): jogou potion of liquid flame em swarm of flies
-EVENTO andar 3 (2): usou potion of haste contra swarm of flies
-EVENTO andar 3 (2): usou scroll of mirror image contra swarm of flies
-EVENTO andar 3 (2): ABRIU porta trancada
+JOGADOR andar=2 nome=1 nivel=2 vida=25 turnos=313 mortos=8 dado=67 tomado=27 mortes=0 itens=13 ouro=114 seg=5
 EVENTO andar 3 (2): comeu ration of food
-EVENTO andar 3 (2): MORREU (nível 3, perto de swarm of flies, fazendo luta com swarm of flies, Swarm cloakRecharge Log CachedRationsDropped chão:1)
-EVENTO andar 3 (2): ABRIU porta trancada
-EVENTO andar 3 (2): comeu mystery meat
-EVENTO andar 3 (2): MORREU (nível 4, perto de slime, fazendo luta com slime, Slime cloakRecharge Log CachedRationsDropped chão:14)
-EVENTO andar 3 (2): comeu small food ration
-EVENTO andar 3 (2): jogou potion of liquid flame em swarm of flies
+EVENTO andar 3 (2): leu scroll of lullaby contra marsupial rat
+EVENTO andar 3 (2): MORREU (nível 2, perto de slime, fazendo luta com slime, Slime cloakRecharge Log CachedRationsDropped chão:29)
+EVENTO andar 3 (2): jogou potion of frost em slime
+EVENTO andar 3 (2): jogou potion of liquid flame em slime
+EVENTO andar 3 (2): MORREU (nível 3, perto de Besta Tóxica, fazendo luta com Besta Tóxica, ToxicFrog cloakRecharge Log CachedRationsDropped chão:29)
 EVENTO andar 3 (2): comeu ration of food
-EVENTO andar 3 (2): situação: descanso, alvo 312, herói em 312, vida 22/40
-JOGADOR andar=3 nome=2 nivel=5 vida=40 turnos=957 mortos=35 dado=515 tomado=110 mortes=2 itens=30 ouro=81 seg=12
-EVENTO andar 4 (3): bebeu Poção de Cura com 13/40 contra swarm of flies
-EVENTO andar 4 (3): comeu candy cane
+EVENTO andar 3 (2): bebeu potion of strength
+EVENTO andar 3 (2): jogou potion of toxic gas em swarm of flies
+EVENTO andar 3 (2): MORREU (nível 4, perto de swarm of flies, fazendo luta com swarm of flies, Swarm gás:ToxicGas cloakRecharge Log CachedRationsDropped chão:6)
+EVENTO andar 3 (2): bebeu Poção de Cura com 4/35 contra marsupial rat
+EVENTO andar 3 (2): comeu ration of food
+JOGADOR andar=3 nome=2 nivel=4 vida=35 turnos=594 mortos=20 dado=282 tomado=103 mortes=3 itens=15 ouro=172 seg=11
 EVENTO andar 4 (3): ABRIU porta trancada
-EVENTO andar 4 (3): melhorou dagger para +2
-EVENTO andar 4 (3): bebeu Poção de Cura com 13/45 contra Besta Tóxica
-JOGADOR andar=4 nome=3 nivel=6 vida=45 turnos=397 mortos=21 dado=336 tomado=85 mortes=0 itens=9 ouro=627 seg=6
-EVENTO andar 5 (4): comeu ration of food
+EVENTO andar 4 (3): comeu small food ration
+EVENTO andar 4 (3): ABRIU porta trancada
+EVENTO andar 4 (3): bebeu potion of experience
+EVENTO andar 4 (3): comeu small food ration
+EVENTO andar 4 (3): comeu ration of food
+EVENTO andar 4 (3): jogou potion of paralytic gas em slime
+EVENTO andar 4 (3): usou scroll of retribution contra swarm of flies
+EVENTO andar 4 (3): bebeu Poção de Cura com 8/50 contra Cockroach
+EVENTO andar 4 (3): ABRIU porta trancada
+EVENTO andar 4 (3): leu scroll of terror contra Caranguejo Couraçado
+EVENTO andar 4 (3): trocou de armadura: cloth armor -> leather armor of multiplicity +1
+EVENTO andar 4 (3): comeu ration of food
+EVENTO andar 4 (3): situação: descanso, alvo 353, herói em 353, vida 34/50
+EVENTO andar 4 (3): comeu ration of food
+EVENTO andar 4 (3): MORREU (nível 8, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm cloakRecharge Log CachedRationsDropped chão:29)
+JOGADOR andar=4 nome=3 nivel=8 vida=55 turnos=1567 mortos=69 dado=1048 tomado=196 mortes=1 itens=24 ouro=382 seg=32
 EVENTO andar 5 (4): comprou ration of food por 150
-EVENTO andar 5 (4): bebeu potion of strength
-EVENTO andar 5 (4): trocou de arma: dagger -> hand axe +1
-EVENTO andar 5 (4): bebeu Poção de Cura com 16/50 contra slime
+EVENTO andar 5 (4): comprou ration of food por 150
+EVENTO andar 5 (4): comeu ration of food
+EVENTO andar 5 (4): colocou ring of energy
+EVENTO andar 5 (4): comeu ration of food
 EVENTO andar 5 (4): ABRIU porta trancada
-EVENTO andar 5 (4): trocou de arma: hand axe -> dagger +2
-EVENTO andar 5 (4): trocou de arma: dagger -> hand axe +1
+EVENTO andar 5 (4): MORREU (nível 9, perto de ninguém, fazendo explorar, cloakRecharge Log CachedRationsDropped Energy chão:20)
 EVENTO andar 5 (4): comeu ration of food
-EVENTO andar 5 (4): situação: descer, alvo 222, herói em 616, vida 50/50
-EVENTO andar 5 (4): situação: descer, alvo 222, herói em 650, vida 50/50
-EVENTO andar 5 (4): comeu ration of food
-EVENTO andar 5 (4): situação: esperar, alvo 222, herói em 721, vida 50/50
-EVENTO andar 5 (4): situação: esperar, alvo 222, herói em 721, vida 50/50
-EVENTO andar 5 (4): comeu ration of food
-EVENTO andar 5 (4): situação: descer, alvo 222, herói em 721, vida 50/50
-EVENTO andar 5 (4): comeu small food ration
-EVENTO andar 5 (4): situação: descer, alvo 222, herói em 721, vida 50/50
-EVENTO andar 5 (4): comeu mystery meat
-EVENTO andar 5 (4): situação: descer, alvo 222, herói em 721, vida 50/50
-EVENTO andar 5 (4): comeu mystery meat
-EVENTO andar 5 (4): situação: esperar, alvo 222, herói em 721, vida 50/50
-EVENTO andar 5 (4): comeu mystery meat
-EVENTO andar 5 (4): TRAVOU (andar longo demais): desce pela escada
-JOGADOR andar=5 nome=4 nivel=7 vida=50 turnos=1679 mortos=14 dado=241 tomado=61 mortes=0 itens=9 ouro=477 seg=81
-EVENTO andar 6 (4a): leu Mapeamento
-EVENTO andar 6 (4a): ABRIU porta trancada
-EVENTO andar 6 (4a): comeu candy cane
-EVENTO andar 6 (4a): trocou de arma: hand axe -> dagger +2
-EVENTO andar 6 (4a): trocou de arma: dagger -> hand axe +1
-EVENTO andar 6 (4a): trocou de arma: hand axe -> dagger +2
-EVENTO andar 6 (4a): trocou de arma: dagger -> hand axe +1
-EVENTO andar 6 (4a): trocou de arma: hand axe -> dagger +2
-EVENTO andar 6 (4a): trocou de arma: dagger -> hand axe +1
-EVENTO andar 6 (4a): trocou de arma: hand axe -> dagger +2
-EVENTO andar 6 (4a): trocou de arma: dagger -> hand axe +1
-EVENTO andar 6 (4a): ABRIU porta trancada
-EVENTO andar 6 (4a): trocou de arma: hand axe -> dagger +2
-EVENTO andar 6 (4a): trocou de arma: dagger -> hand axe +1
-EVENTO andar 6 (4a): MORREU (nível 8, perto de wraith, fazendo luta com wraith, Wraith Wraith Wraith cloakRecharge Log CachedRationsDropped chão:1)
-EVENTO andar 6 (4a): MORREU (nível 8, perto de swarm of flies, fazendo luta com swarm of flies, Swarm cloakRecharge Log CachedRationsDropped chão:14)
-EVENTO andar 6 (4a): comeu small food ration
-EVENTO andar 6 (4a): trocou de arma: hand axe -> dagger +2
-EVENTO andar 6 (4a): trocou de arma: dagger -> hand axe +1
-EVENTO andar 6 (4a): trocou de arma: hand axe -> dagger +2
-EVENTO andar 6 (4a): trocou de arma: dagger -> hand axe +1
+EVENTO andar 5 (4): ABRIU porta trancada
+EVENTO andar 5 (4): leu Teleporte para fugir de marsupial rat
+EVENTO andar 5 (4): comeu chargrilled meat
+EVENTO andar 5 (4): situação: descanso, alvo 796, herói em 795, vida 35/60
+EVENTO andar 5 (4): usou potion of haste contra swarm of flies
+JOGADOR andar=5 nome=4 nivel=9 vida=60 turnos=1055 mortos=32 dado=514 tomado=121 mortes=1 itens=11 ouro=82 seg=20
 EVENTO andar 6 (4a): FALTOU COMIDA (ganhou uma ração)
 EVENTO andar 6 (4a): comeu ration of food
-EVENTO andar 6 (4a): trocou de arma: hand axe -> dagger +2
-EVENTO andar 6 (4a): trocou de arma: dagger -> hand axe +1
-EVENTO andar 6 (4a): situação: descanso, alvo 1468, herói em 1468, vida 20/55
+EVENTO andar 6 (4a): ABRIU porta trancada
+EVENTO andar 6 (4a): FALTOU COMIDA (ganhou uma ração)
 EVENTO andar 6 (4a): comeu ration of food
-JOGADOR andar=6 nome=4a nivel=8 vida=55 turnos=955 mortos=38 dado=548 tomado=137 mortes=2 itens=5 ouro=807 seg=14
+EVENTO andar 6 (4a): ABRIU porta trancada
+EVENTO andar 6 (4a): ABRIU porta trancada
+EVENTO andar 6 (4a): ABRIU porta trancada
+EVENTO andar 6 (4a): jogou potion of liquid flame em slime
+JOGADOR andar=6 nome=4a nivel=10 vida=65 turnos=476 mortos=23 dado=370 tomado=33 mortes=0 itens=7 ouro=216 seg=8
