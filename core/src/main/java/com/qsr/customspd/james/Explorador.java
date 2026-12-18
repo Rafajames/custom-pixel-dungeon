@@ -316,7 +316,9 @@ public class Explorador {
 
 		// sem inimigos à vista: descansa se estiver machucado
 		Hunger hunger = hero.buff(Hunger.class);
-		if (hero.HP < hero.HT * 0.75f && (hunger == null || !hunger.isStarving()) && !hurtingBuff(hero) && !harmful(hero.pos) && hurtFrames > 20) {
+		// (no máximo 150 descansos por andar: se a vida não sobe, segue em frente)
+		if (hero.HP < hero.HT * 0.75f && (hunger == null || !hunger.isStarving()) && !hurtingBuff(hero) && !harmful(hero.pos) && hurtFrames > 20 && restsFloor < 150) {
+			restsFloor++;
 			lastDoing = "descanso";
 			hero.rest(false);
 			return;
@@ -637,6 +639,7 @@ public class Explorador {
 	// ---------- runista: a runa de teleporte ----------
 
 	private static boolean runistaAsk;
+	private static int restsFloor;
 	private static int runistaTries, runistaTrips;
 
 	private static int runestonesIn(Hero hero) {
@@ -708,6 +711,7 @@ public class Explorador {
 			event("ABRIU porta trancada");
 			lastDoor = -1;
 		grassDone.clear();
+		restsFloor = 0;
 		exitBlocked = 0;
 		lastGrass = -1;
 		}
