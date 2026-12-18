@@ -1,0 +1,298 @@
+JOGADOR inicio ARCHER limite 8 min, runa: não tem
+EVENTO andar 1 (Town): aceitou a missão do runista
+JOGADOR andar=1 nome=Town nivel=1 vida=20 turnos=98 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=2
+EVENTO andar 2 (1): usou o poder Tiro Perfurante pela primeira vez
+EVENTO andar 2 (1): bebeu potion of experience
+EVENTO andar 2 (1): ABRIU porta trancada
+EVENTO andar 2 (1): comeu ration of food
+EVENTO andar 2 (1): voltou à aldeia com as pedras rúnicas
+JOGADOR andar=2 nome=1 nivel=3 vida=30 turnos=322 mortos=8 dado=63 tomado=20 mortes=0 itens=8 ouro=0 seg=6
+EVENTO andar 1 (Town): voltou para um andar já visitado
+EVENTO andar 1 (Town): TRAVOU (não achou a escada para 2): desce pela escada
+JOGADOR andar=1 nome=Town nivel=3 vida=30 turnos=31 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=0
+EVENTO andar 3 (2): jogou potion of liquid flame em slime
+EVENTO andar 3 (2): usou scroll of retribution contra slime
+EVENTO andar 3 (2): melhorou Adaga de Caça para +1
+EVENTO andar 3 (2): MORREU (nível 3, perto de Caranguejo Couraçado, fazendo luta com Caranguejo Couraçado, ArmoredCrab Log chão:1)
+EVENTO andar 3 (2): usou potion of haste contra Caranguejo Couraçado
+EVENTO andar 3 (2): bebeu Invisibilidade para fugir de Caranguejo Couraçado
+EVENTO andar 3 (2): comeu mystery meat
+EVENTO andar 3 (2): comeu mystery meat
+EVENTO andar 3 (2): jogou potion of toxic gas em swarm of flies
+EVENTO andar 3 (2): ABRIU porta trancada
+EVENTO andar 3 (2): usou a Runa de Teleporte (1ª vez)
+JOGADOR andar=3 nome=2 nivel=5 vida=40 turnos=577 mortos=21 dado=334 tomado=73 mortes=1 itens=15 ouro=149 seg=13
+EVENTO andar 4 (3): comeu mystery meat
+EVENTO andar 4 (3): ABRIU porta trancada
+EVENTO andar 4 (3): usou a Runa de Teleporte (2ª vez)
+EVENTO andar 4 (3): comeu mystery meat
+EVENTO andar 4 (3): jogou potion of paralytic gas em swarm of flies
+EVENTO andar 4 (3): comeu ration of food
+EVENTO andar 4 (3): bebeu Poção de Cura com 11/40 contra slime
+EVENTO andar 4 (3): usou a Runa de Teleporte (3ª vez)
+EVENTO andar 4 (3): ABRIU porta trancada
+EVENTO andar 4 (3): melhorou cloth armor para +1
+EVENTO andar 4 (3): desmontou itens: +18 fragmentos (tem 18)
+EVENTO andar 4 (3): bebeu potion of strength
+JOGADOR andar=4 nome=3 nivel=6 vida=45 turnos=560 mortos=22 dado=318 tomado=112 mortes=0 itens=12 ouro=221 seg=14
+EVENTO andar 5 (4): comeu ration of food
+EVENTO andar 5 (4): comprou ration of food por 150
+EVENTO andar 5 (4): erro do jogador: java.lang.IndexOutOfBoundsException: Index 13 out of bounds for length 13 em com.qsr.customspd.items.bags.Bag$ItemIterator.next(Bag.java:217)
+EVENTO andar 5 (4): jogou potion of frost em swarm of flies
+EVENTO andar 5 (4): jogou potion of frost em swarm of flies
+JOGADOR andar=5 nome=4 nivel=6 vida=45 turnos=205 mortos=11 dado=146 tomado=21 mortes=0 itens=4 ouro=174 seg=3
+EVENTO andar 6 (4a): comeu candy cane
+EVENTO andar 6 (4a): bebeu potion of strength
+EVENTO andar 6 (4a): bebeu Poção de Cura com 15/50 contra wraith
+EVENTO andar 6 (4a): MORREU (nível 7, perto de wraith, fazendo luta com wraith, Wraith Wraith Log chão:2)
+EVENTO andar 6 (4a): MORREU (nível 7, perto de wraith, fazendo luta com wraith, Wraith Wraith Log chão:2)
+EVENTO andar 6 (4a): MORREU (nível 7, perto de wraith, fazendo luta com wraith, Wraith Log chão:2)
+EVENTO andar 6 (4a): comeu ration of food
+JOGADOR andar=6 nome=4a nivel=7 vida=50 turnos=515 mortos=28 dado=288 tomado=140 mortes=3 itens=10 ouro=174 seg=14
+EVENTO andar 7 (4b): TRAVOU (não achou a escada para 4c): desce pela escada
+JOGADOR andar=7 nome=4b nivel=7 vida=50 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=174 seg=0
+EVENTO andar 8 (4c): MORREU (nível 7, perto de wraith, fazendo luta com wraith, Wraith ToxicFrog Log chão:6)
+EVENTO andar 8 (4c): MORREU (nível 7, perto de wraith, fazendo luta com wraith, Wraith ToxicFrog Log chão:6)
+EVENTO andar 8 (4c): MORREU (nível 7, perto de wraith, fazendo luta com wraith, Wraith ToxicFrog Log chão:6)
+EVENTO andar 8 (4c): MORREU (nível 7, perto de wraith, fazendo luta com wraith, Wraith ToxicFrog Log chão:6)
+EVENTO andar 8 (4c): MORREU (nível 7, perto de wraith, fazendo luta com wraith, Wraith Wraith Log chão:2)
+EVENTO andar 8 (4c): MORREU (nível 7, perto de wraith, fazendo luta com wraith, Wraith Wraith Log chão:2)
+EVENTO andar 8 (4c): MORREU (nível 7, perto de wraith, fazendo luta com wraith, Wraith Wraith Log chão:2)
+EVENTO andar 8 (4c): MORREU (nível 7, perto de wraith, fazendo luta com wraith, Wraith Wraith Log chão:2)
+EVENTO andar 8 (4c): MORREU (nível 7, perto de wraith, fazendo luta com wraith, Wraith Wraith Log chão:2)
+EVENTO andar 8 (4c): bebeu Poção de Cura com 11/50 contra wraith
+EVENTO andar 8 (4c): MORREU (nível 7, perto de wraith, fazendo luta com wraith, Wraith Wraith Wraith Log chão:2)
+EVENTO andar 8 (4c): MORREU (nível 7, perto de wraith, fazendo luta com wraith, Wraith Wraith Wraith Log chão:2)
+EVENTO andar 8 (4c): MORREU (nível 7, perto de wraith, fazendo luta com wraith, Wraith Wraith Wraith Log chão:2)
+EVENTO andar 8 (4c): TRAVOU (morreu 12 vezes aqui (último: wraith)): desce pela escada
+JOGADOR andar=8 nome=4c nivel=7 vida=50 turnos=136 mortos=7 dado=30 tomado=219 mortes=12 itens=1 ouro=303 seg=6
+EVENTO andar 9 (4d): comeu ration of food
+EVENTO andar 9 (4d): usou potion of haste contra Firefly
+EVENTO andar 9 (4d): ABRIU porta trancada
+EVENTO andar 9 (4d): comeu ration of food
+EVENTO andar 9 (4d): ABRIU porta trancada
+EVENTO andar 9 (4d): desmontou itens: +8 fragmentos (tem 26)
+EVENTO andar 9 (4d): FORJOU Adaga de Caça para Raro
+JOGADOR andar=9 nome=4d nivel=8 vida=55 turnos=501 mortos=30 dado=820 tomado=33 mortes=0 itens=9 ouro=600 seg=15
+EVENTO andar 10 (4e): bebeu Poção de Cura com 20/60 contra Firefly
+EVENTO andar 10 (4e): trocou de armadura: cloth armor -> leather armor +1
+EVENTO andar 10 (4e): comeu ration of food
+EVENTO andar 10 (4e): comeu ration of food
+EVENTO andar 10 (4e): MORREU (nível 9, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm Log chão:29)
+EVENTO andar 10 (4e): comeu mystery meat
+EVENTO andar 10 (4e): situação: luta com Firefly, alvo 1311, herói em 1312, vida 36/60
+EVENTO andar 10 (4e): comeu mystery meat
+JOGADOR andar=10 nome=4e nivel=10 vida=65 turnos=950 mortos=45 dado=1282 tomado=201 mortes=1 itens=11 ouro=600 seg=23
+EVENTO andar 11 (4f): comeu chargrilled meat
+EVENTO andar 11 (4f): comeu ration of food
+EVENTO andar 11 (4f): melhorou Adaga de Caça para +2
+EVENTO andar 11 (4f): ABRIU porta trancada
+JOGADOR andar=11 nome=4f nivel=10 vida=65 turnos=474 mortos=30 dado=691 tomado=27 mortes=0 itens=7 ouro=950 seg=11
+EVENTO andar 12 (4g): TRAVOU (não achou a escada para 4h): desce pela escada
+JOGADOR andar=12 nome=4g nivel=10 vida=65 turnos=84 mortos=9 dado=147 tomado=3 mortes=0 itens=2 ouro=950 seg=2
+EVENTO andar 13 (4h): comeu ration of food
+EVENTO andar 13 (4h): ABRIU porta trancada
+EVENTO andar 13 (4h): ABRIU porta trancada
+EVENTO andar 13 (4h): bebeu potion of strength
+EVENTO andar 13 (4h): comeu frozen carpaccio
+EVENTO andar 13 (4h): ABRIU porta trancada
+EVENTO andar 13 (4h): comeu frozen carpaccio
+JOGADOR andar=13 nome=4h nivel=11 vida=70 turnos=505 mortos=15 dado=324 tomado=58 mortes=0 itens=9 ouro=1577 seg=11
+EVENTO andar 14 (4i): subclasse MARKSMAN
+EVENTO andar 14 (4i): comeu frozen carpaccio
+JOGADOR andar=14 nome=4i nivel=12 vida=75 turnos=220 mortos=15 dado=324 tomado=30 mortes=0 itens=5 ouro=1769 seg=5
+EVENTO andar 15 (4j): comprou elixir of might por 450
+EVENTO andar 15 (4j): comprou scroll of upgrade por 600
+EVENTO andar 15 (4j): melhorou leather armor para +2
+EVENTO andar 15 (4j): comeu mystery meat
+JOGADOR andar=15 nome=4j nivel=12 vida=75 turnos=159 mortos=11 dado=235 tomado=17 mortes=0 itens=6 ouro=970 seg=3
+EVENTO andar 16 (4k): comeu mystery meat
+EVENTO andar 16 (4k): comeu mystery meat
+EVENTO andar 16 (4k): bebeu Poção de Cura com 6/75 contra Fiddler Crab
+EVENTO andar 16 (4k): bebeu Poção de Cura com 25/75 contra Fiddler Crab
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo fugir do gás/fogo, Log RockArmor chão:29)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo fugir do gás/fogo, Log RockArmor Corrosion chão:6)
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo pegar item, Log RockArmor chão:29)
+EVENTO andar 16 (4k): comeu mystery meat
+EVENTO andar 16 (4k): comeu mystery meat
+EVENTO andar 16 (4k): MORREU (nível 12, perto de sewer crab, fazendo pegar item, gás:CorrosiveGas Log RockArmor chão:6)
+EVENTO andar 16 (4k): comeu ration of food
+EVENTO andar 16 (4k): situação: descanso, alvo 821, herói em 821, vida 38/75
+EVENTO andar 16 (4k): comeu ration of food
+JOGADOR andar=16 nome=4k nivel=12 vida=75 turnos=955 mortos=21 dado=492 tomado=281 mortes=4 itens=6 ouro=1208 seg=22
+EVENTO andar 17 (4l): TRAVOU (não achou a escada para 4m): desce pela escada
+JOGADOR andar=17 nome=4l nivel=12 vida=75 turnos=60 mortos=4 dado=91 tomado=5 mortes=0 itens=1 ouro=1208 seg=1
+EVENTO andar 18 (4m): jogou potion of liquid flame em Firefly
+EVENTO andar 18 (4m): jogou potion of liquid flame em Firefly
+EVENTO andar 18 (4m): usou scroll of mirror image contra Firefly
+EVENTO andar 18 (4m): melhorou Adaga de Caça para +3
+EVENTO andar 18 (4m): ABRIU porta trancada
+EVENTO andar 18 (4m): usou a Runa de Teleporte (25ª vez)
+EVENTO andar 18 (4m): comeu ration of food
+JOGADOR andar=18 nome=4m nivel=12 vida=75 turnos=246 mortos=14 dado=338 tomado=2 mortes=0 itens=17 ouro=1413 seg=5
+EVENTO andar 19 (4n): ABRIU porta trancada
+EVENTO andar 19 (4n): comeu ration of food
+EVENTO andar 19 (4n): desmontou itens: +42 fragmentos (tem 53)
+EVENTO andar 19 (4n): FORJOU leather armor para Raro
+JOGADOR andar=19 nome=4n nivel=12 vida=75 turnos=356 mortos=14 dado=323 tomado=36 mortes=0 itens=7 ouro=1648 seg=10
+EVENTO andar 20 (4o): ABRIU porta trancada
+EVENTO andar 20 (4o): ABRIU porta trancada
+EVENTO andar 20 (4o): colocou ring of sharpshooting
+EVENTO andar 20 (4o): comeu ration of food
+JOGADOR andar=20 nome=4o nivel=12 vida=75 turnos=280 mortos=13 dado=384 tomado=5 mortes=0 itens=10 ouro=1648 seg=5
+EVENTO andar 21 (4p): melhorou leather armor para +3
+JOGADOR andar=21 nome=4p nivel=13 vida=80 turnos=145 mortos=8 dado=111 tomado=13 mortes=0 itens=6 ouro=1754 seg=2
+EVENTO andar 22 (4q): usou potion of haste contra Firefly
+EVENTO andar 22 (4q): jogou potion of paralytic gas em Firefly
+EVENTO andar 22 (4q): TRAVOU (não achou a escada para 4r): desce pela escada
+JOGADOR andar=22 nome=4q nivel=13 vida=80 turnos=97 mortos=4 dado=139 tomado=7 mortes=0 itens=2 ouro=1754 seg=2
+EVENTO andar 23 (4r): comeu ration of food
+EVENTO andar 23 (4r): ABRIU porta trancada
+EVENTO andar 23 (4r): comeu ration of food
+JOGADOR andar=23 nome=4r nivel=13 vida=80 turnos=353 mortos=19 dado=451 tomado=47 mortes=0 itens=5 ouro=2077 seg=8
+EVENTO andar 24 (4s): jogou potion of toxic gas em swarm of flies
+EVENTO andar 24 (4s): ABRIU porta trancada
+EVENTO andar 24 (4s): desmontou itens: +23 fragmentos (tem 61)
+EVENTO andar 24 (4s): comeu ration of food
+JOGADOR andar=24 nome=4s nivel=13 vida=80 turnos=311 mortos=14 dado=463 tomado=24 mortes=0 itens=6 ouro=2543 seg=8
+EVENTO andar 25 (4t): comprou elixir of might por 450
+EVENTO andar 25 (4t): comprou Fragmentos por 175
+EVENTO andar 25 (4t): jogou potion of paralytic gas em swarm of flies
+JOGADOR andar=25 nome=4t nivel=13 vida=80 turnos=121 mortos=13 dado=393 tomado=12 mortes=0 itens=1 ouro=1918 seg=3
+EVENTO andar 26 (4z0): bebeu Poção de Cura com 27/80 contra Undead Gnoll
+EVENTO andar 26 (4z0): comeu ration of food
+EVENTO andar 26 (4z0): comeu ration of food
+JOGADOR andar=26 nome=4z0 nivel=13 vida=80 turnos=557 mortos=10 dado=342 tomado=176 mortes=0 itens=7 ouro=2095 seg=13
+EVENTO andar 27 (5): leu Mapeamento
+EVENTO andar 27 (5): comeu ration of food
+EVENTO andar 27 (5): comeu frozen carpaccio
+EVENTO andar 27 (5): TRAVOU (não conseguiu chegar à escada (alvo 427, herói em 461)): desce pela escada
+JOGADOR andar=27 nome=5 nivel=13 vida=80 turnos=484 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=2350 seg=12
+EVENTO andar 28 (6): foi ao povoado Carn Dubh
+JOGADOR andar=28 nome=6 nivel=13 vida=80 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=2350 seg=0
+EVENTO andar 0 (CarnDubh): aceitou missão de Irmão Fergus (Você tem 1 de 1.)
+EVENTO andar 0 (CarnDubh): colocou ring of might
+EVENTO andar 0 (CarnDubh): aceitou missão de Morag, a Coveira (Inimigos derrotados: 0 de 25.)
+EVENTO andar 0 (CarnDubh): voltou do povoado
+JOGADOR andar=0 nome=CarnDubh nivel=13 vida=83 turnos=38 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=2350 seg=0
+EVENTO andar 28 (6): voltou para um andar já visitado
+EVENTO andar 28 (6): vendeu chilling hand axe por 120
+EVENTO andar 28 (6): comeu frozen carpaccio
+EVENTO andar 28 (6): ABRIU porta trancada
+EVENTO andar 28 (6): bebeu potion of strength
+EVENTO andar 28 (6): ABRIU porta trancada
+EVENTO andar 28 (6): ABRIU porta trancada
+EVENTO andar 28 (6): comeu frozen carpaccio
+EVENTO andar 28 (6): bebeu Poção de Cura com 27/88 contra wraith
+JOGADOR andar=28 nome=6 nivel=14 vida=88 turnos=311 mortos=17 dado=562 tomado=82 mortes=0 itens=10 ouro=2641 seg=8
+EVENTO andar 29 (7): comeu mystery meat
+EVENTO andar 29 (7): jogou potion of liquid flame em crazy thief
+EVENTO andar 29 (7): ABRIU porta trancada
+EVENTO andar 29 (7): melhorou Adaga de Caça para +4
+EVENTO andar 29 (7): desmontou itens: +23 fragmentos (tem 94)
+EVENTO andar 29 (7): FORJOU Adaga de Caça para Épico
+EVENTO andar 29 (7): FORJOU leather armor para Épico
+EVENTO andar 29 (7): comeu mystery meat
+JOGADOR andar=29 nome=7 nivel=15 vida=93 turnos=252 mortos=10 dado=470 tomado=6 mortes=0 itens=9 ouro=3124 seg=6
+EVENTO andar 30 (8): foi ao povoado Carn Dubh
+JOGADOR andar=30 nome=8 nivel=15 vida=93 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=3124 seg=0
+EVENTO andar 0 (CarnDubh): CUMPRIU missão de Morag, a Coveira
+EVENTO andar 0 (CarnDubh): melhorou leather armor para +4
+EVENTO andar 0 (CarnDubh): voltou do povoado
+JOGADOR andar=0 nome=CarnDubh nivel=15 vida=93 turnos=19 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=3124 seg=0
+EVENTO andar 30 (8): voltou para um andar já visitado
+EVENTO andar 30 (8): comeu mystery meat
+EVENTO andar 30 (8): melhorou Adaga de Caça para +5
+EVENTO andar 30 (8): comeu mystery meat
+EVENTO andar 30 (8): MORREU (nível 16, perto de ninguém, fazendo explorar, Log Aim Might RockArmor chão:9)
+EVENTO andar 30 (8): bebeu Poção de Cura com 24/98 contra Tengu's Shadow Copy
+EVENTO andar 30 (8): ABRIU porta trancada
+EVENTO andar 30 (8): ABRIU porta trancada
+EVENTO andar 30 (8): ABRIU porta trancada
+EVENTO andar 30 (8): ABRIU porta trancada
+JOGADOR andar=30 nome=8 nivel=16 vida=98 turnos=411 mortos=13 dado=599 tomado=125 mortes=1 itens=9 ouro=3241 seg=8
+EVENTO andar 31 (9): comeu mystery meat
+EVENTO andar 31 (9): ABRIU porta trancada
+EVENTO andar 31 (9): ABRIU porta trancada
+EVENTO andar 31 (9): mochila cheia: largou mail armor of corrosion
+EVENTO andar 31 (9): comeu mystery meat
+EVENTO andar 31 (9): usou scroll of mirror image contra rot lasher
+EVENTO andar 31 (9): jogou potion of toxic gas em rot lasher
+EVENTO andar 31 (9): leu Remover Maldição
+EVENTO andar 31 (9): leu Remover Maldição
+EVENTO andar 31 (9): leu Remover Maldição
+EVENTO andar 31 (9): comeu candy cane
+EVENTO andar 31 (9): bebeu potion of strength
+EVENTO andar 31 (9): ABRIU porta trancada
+EVENTO andar 31 (9): comeu candy cane
+EVENTO andar 31 (9): melhorou leather armor of overgrowth para +5
+EVENTO andar 31 (9): usou a Runa de Teleporte (50ª vez)
+JOGADOR andar=31 nome=9 nivel=18 vida=109 turnos=625 mortos=26 dado=1764 tomado=101 mortes=0 itens=36 ouro=3415 seg=15
+EVENTO andar 32 (9a): TRAVOU (não achou a escada para 9b): desce pela escada
+JOGADOR andar=32 nome=9a nivel=18 vida=109 turnos=108 mortos=4 dado=161 tomado=31 mortes=0 itens=1 ouro=3415 seg=2
+EVENTO andar 33 (9b): mochila cheia: largou friendly glaive
+EVENTO andar 33 (9b): mochila cheia: largou mail armor
+EVENTO andar 33 (9b): bebeu Poção de Cura com 37/109 contra Ghostly Guard
+EVENTO andar 33 (9b): mochila cheia: largou bolas
+EVENTO andar 33 (9b): mochila cheia: largou katana
+EVENTO andar 33 (9b): melhorou Adaga de Caça para +6
+EVENTO andar 33 (9b): comeu candy cane
+EVENTO andar 33 (9b): ABRIU porta trancada
+EVENTO andar 33 (9b): mochila cheia: largou scale armor
+EVENTO andar 33 (9b): mochila cheia: largou round shield
+EVENTO andar 33 (9b): mochila cheia: largou leather armor of entanglement
+EVENTO andar 33 (9b): ABRIU porta trancada
+EVENTO andar 33 (9b): bebeu Poção de Cura com 39/114 contra Haunted Corpse
+JOGADOR andar=33 nome=9b nivel=19 vida=114 turnos=466 mortos=23 dado=1188 tomado=161 mortes=0 itens=18 ouro=3591 seg=10
+EVENTO andar 34 (9c): comeu candy cane
+EVENTO andar 34 (9c): ABRIU porta trancada
+EVENTO andar 34 (9c): desmontou itens: +36 fragmentos (tem 70)
+JOGADOR andar=34 nome=9c nivel=19 vida=114 turnos=251 mortos=18 dado=941 tomado=10 mortes=0 itens=5 ouro=3737 seg=5
+EVENTO andar 35 (9d): comprou elixir of might por 900
+EVENTO andar 35 (9d): comprou scroll of upgrade por 1200
+EVENTO andar 35 (9d): comprou Fragmentos por 350
+EVENTO andar 35 (9d): melhorou leather armor of overgrowth para +6
+EVENTO andar 35 (9d): mochila cheia: largou javelin
+EVENTO andar 35 (9d): bebeu potion of strength
+EVENTO andar 35 (9d): comeu ration of food
+EVENTO andar 35 (9d): leu Remover Maldição
+EVENTO andar 35 (9d): leu Remover Maldição
+EVENTO andar 35 (9d): comeu ration of food
+EVENTO andar 35 (9d): MORREU (nível 20, perto de ninguém, fazendo pegar item, gás:ToxicGas Log Aim Might RockArmor chão:1)
+EVENTO andar 35 (9d): MORREU (nível 20, perto de ninguém, fazendo fugir do gás/fogo, gás:ToxicGas Log Aim Might RockArmor chão:1)
+EVENTO andar 35 (9d): bebeu Poção de Cura com 29/119 contra Haunted Corpse
+EVENTO andar 35 (9d): ABRIU porta trancada
+EVENTO andar 35 (9d): ATAQUE SEM EFEITO contra Ghostly Guard (herói 1570, inimigo 1608, ação null, arma dazzling Adaga de Caça, fazendo luta com Ghostly Guard)
+EVENTO andar 35 (9d): ATAQUE SEM EFEITO contra Ghostly Guard (herói 1570, inimigo 1608, ação null, arma dazzling Adaga de Caça, fazendo luta com Ghostly Guard)
+EVENTO andar 35 (9d): ATAQUE SEM EFEITO contra Ghostly Guard (herói 1570, inimigo 1608, ação null, arma dazzling Adaga de Caça, fazendo luta com Ghostly Guard)
+EVENTO andar 35 (9d): comeu ration of food
+EVENTO andar 35 (9d): situação: luta com Ghostly Guard, alvo 1570, herói em 1602, vida 85/119
+EVENTO andar 35 (9d): situação: luta com skeleton, alvo 1570, herói em 1602, vida 116/119
+EVENTO andar 35 (9d): comeu ration of food
+EVENTO andar 35 (9d): situação: luta com skeleton, alvo 1570, herói em 1602, vida 119/119
+EVENTO andar 35 (9d): situação: luta com skeleton, alvo 1570, herói em 1602, vida 119/119
+EVENTO andar 35 (9d): lento: 6111 quadros, 2756 decisões, relógio 13022, pronto=false ação=- fazendo esperar alvo 1570 herói em 1603
+EVENTO andar 35 (9d): comeu ration of food
+EVENTO andar 35 (9d): situação: luta com Ghostly Guard, alvo 1570, herói em 447, vida 40/119
+EVENTO andar 35 (9d): bebeu Invisibilidade para fugir de Ghostly Guard
+EVENTO andar 35 (9d): situação: esperar, alvo 1570, herói em 447, vida 61/119
+EVENTO andar 35 (9d): comeu ration of food
+EVENTO andar 35 (9d): situação: luta com skeleton, alvo 1570, herói em 325, vida 119/119
+EVENTO andar 35 (9d): lento: 4772 quadros, 2246 decisões, relógio 13601, pronto=false ação=- fazendo esperar alvo 1570 herói em 325
+EVENTO andar 35 (9d): comeu ration of food
+EVENTO andar 35 (9d): situação: luta com Carcereiro Incendiário, alvo 1570, herói em 1339, vida 119/119
+EVENTO andar 35 (9d): TRAVOU (andar longo demais): desce pela escada
+JOGADOR andar=35 nome=9d nivel=20 vida=119 turnos=2010 mortos=36 dado=1927 tomado=652 mortes=2 itens=6 ouro=1749 seg=150
+EVENTO andar 36 (9e): comeu ration of food
+EVENTO andar 36 (9e): ABRIU porta trancada
+JOGADOR andar=36 nome=9e nivel=20 vida=119 turnos=401 mortos=26 dado=1419 tomado=55 mortes=0 itens=5 ouro=2298 seg=11
+EVENTO andar 37 (9f): comeu chargrilled meat
+EVENTO andar 37 (9f): comeu chargrilled meat
+EVENTO andar 37 (9f): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 37 (9f): mochila (25/41): Scimitar WandOfBlastWave WandOfFrost WandOfLivingEarth Vampire WandOfDisintegration WandOfBlastWave WandOfDisintegration TimekeepersHourglass ElixirOfMight PotionOfInvisibility Ankh Ankh Stylus Torch Honeypot TeleportRune Fragments Bomb Flashbang SpiritBow LiquidMetal FeatherFall Waterskin VelvetPouch(18) fome=450
+EVENTO andar 37 (9f): comeu ration of food
+EVENTO andar 37 (9f): ABRIU porta trancada
+JOGADOR andar=37 nome=9f nivel=20 vida=119 turnos=786 mortos=41 dado=270 tomado=128 mortes=0 itens=4 ouro=2766 seg=27
+JOGADOR fim (tempo acabou) ARCHER andar=37 nivel=20 mortes=24 primeira_morte_andar=3 faltou_comida=1 missoes=1/2 gastou=4275 vendeu=120 runa=60 desmontou=22 forjou=4 poderes={Tiro Perfurante=4303} alquimia={} sem_tempo={luta com skeleton=867; pegar item=9; luta com necromancer=6; explorar=3; luta com Cockroach=1; luta com rot lasher=1; luta com sewer crab=4; luta com Ghostly Guard=481; luta com giant piranha=23; luta com Carcereiro Incendiário=21; ir ao caldeirão=135; luta com prison guard=2; luta com necromancer's skeleton=6; descanso=1; luta com slime=3; descer=40; explorar o povoado=1; luta com swarm of flies=6; luta com Haunted Corpse=30; luta com Black Mamba=2; luta com DM-101=2; luta com Fiddler Crab=4; luta com DM-100=1} portas=33 sementes=22 minutos=8 build=dazzling Adaga de Caça +6 | leather armor of overgrowth +6
+AVISO erros registrados no teste: 0
+FIM
