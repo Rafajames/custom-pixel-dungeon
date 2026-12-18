@@ -1,1487 +1,281 @@
 JOGADOR inicio SUMMONER limite 120 min, runa: não tem
-JOGADOR andar=1 nome=Town nivel=1 vida=20 turnos=121 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=1
-EVENTO andar 2 (1): MORREU (nível 1, perto de Besta Tóxica, fazendo luta com Besta Tóxica, Snake ToxicFrog Log chão:2)
-EVENTO andar 2 (1): MORREU (nível 1, perto de sewer snake, fazendo luta com sewer snake, Snake Log chão:2)
-EVENTO andar 2 (1): MORREU (nível 1, perto de sewer snake, fazendo luta com sewer snake, Snake Log chão:2)
-EVENTO andar 2 (1): MORREU (nível 1, perto de Besta Tóxica, fazendo luta com Besta Tóxica, ToxicFrog Log chão:29)
-EVENTO andar 2 (1): MORREU (nível 1, perto de Besta Tóxica, fazendo luta com Besta Tóxica, ToxicFrog Log chão:29)
-EVENTO andar 2 (1): melhorou staff of magic missile para +1
-EVENTO andar 2 (1): comeu ration of food
+JOGADOR andar=1 nome=Town nivel=1 vida=20 turnos=112 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=2
+EVENTO andar 2 (1): MORREU (nível 1, perto de Besta Tóxica, fazendo luta com Besta Tóxica, ToxicFrog Snake Log chão:29)
+EVENTO andar 2 (1): MORREU (nível 1, perto de sewer snake, fazendo luta com Besta Tóxica, Snake gás:ToxicGas Log chão:29)
+EVENTO andar 2 (1): MORREU (nível 1, perto de Besta Tóxica, fazendo luta com Besta Tóxica, ToxicFrog Log chão:1)
+EVENTO andar 2 (1): bebeu Poção de Cura com 8/25 contra marsupial rat
 EVENTO andar 2 (1): usou o poder Invocar Aliado pela primeira vez
-EVENTO andar 2 (1): TRAVOU (não conseguiu chegar à escada (alvo 240, herói em 909)): desce pela escada
-JOGADOR andar=2 nome=1 nivel=2 vida=25 turnos=410 mortos=8 dado=70 tomado=62 mortes=5 itens=8 ouro=212 seg=8
-EVENTO andar 3 (2): comeu mystery meat
-JOGADOR andar=3 nome=2 nivel=3 vida=30 turnos=226 mortos=8 dado=100 tomado=46 mortes=0 itens=1 ouro=212 seg=3
-EVENTO andar 4 (3): comeu ration of food
-EVENTO andar 4 (3): MORREU (nível 5, perto de giant piranha, fazendo luta com giant piranha, Piranha Piranha Piranha Log chão:14)
-EVENTO andar 4 (3): MORREU (nível 5, perto de giant piranha, fazendo luta com giant piranha, Piranha Piranha Piranha Log chão:14)
-EVENTO andar 4 (3): MORREU (nível 5, perto de giant piranha, fazendo luta com giant piranha, Piranha Piranha Log chão:14)
-EVENTO andar 4 (3): MORREU (nível 5, perto de giant piranha, fazendo luta com giant piranha, Piranha Piranha PactCopy Log chão:14)
-EVENTO andar 4 (3): MORREU (nível 5, perto de giant piranha, fazendo luta com giant piranha, Piranha Piranha PactCopy Log chão:14)
-EVENTO andar 4 (3): MORREU (nível 5, perto de giant piranha, fazendo luta com giant piranha, Piranha ToxicFrog Piranha PactCopy Log chão:14)
-EVENTO andar 4 (3): MORREU (nível 5, perto de giant piranha, fazendo luta com giant piranha, Piranha PactCopy gás:ToxicGas Log chão:14)
-EVENTO andar 4 (3): MORREU (nível 5, perto de giant piranha, fazendo luta com giant piranha, Piranha PactCopy Log chão:14)
-EVENTO andar 4 (3): MORREU (nível 5, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm PactCopy Swarm PactCopy Log chão:6)
-EVENTO andar 4 (3): MORREU (nível 5, perto de swarm of flies, fazendo luta com swarm of flies, PactCopy PactCopy Swarm Log chão:6)
+EVENTO andar 2 (1): ABRIU porta trancada
+EVENTO andar 2 (1): comeu ration of food
+EVENTO andar 2 (1): ABRIU porta trancada
+EVENTO andar 2 (1): ABRIU porta trancada
+EVENTO andar 2 (1): ABRIU porta trancada
+EVENTO andar 2 (1): bebeu potion of strength
+JOGADOR andar=2 nome=1 nivel=2 vida=25 turnos=349 mortos=8 dado=74 tomado=63 mortes=3 itens=10 ouro=84 seg=9
+EVENTO andar 3 (2): jogou potion of liquid flame em swarm of flies
+EVENTO andar 3 (2): usou scroll of mirror image contra slime
+EVENTO andar 3 (2): MORREU (nível 2, perto de Besta Tóxica, fazendo luta com Besta Tóxica, Slime ToxicFrog Log chão:29)
+EVENTO andar 3 (2): MORREU (nível 3, perto de slime, fazendo luta com slime, Slime Crab PactCopy Log chão:2)
+JOGADOR andar=3 nome=2 nivel=4 vida=35 turnos=215 mortos=11 dado=151 tomado=59 mortes=2 itens=0 ouro=84 seg=8
 EVENTO andar 4 (3): comeu candy cane
-EVENTO andar 4 (3): bebeu Poção de Cura com 13/40 contra slime
-JOGADOR andar=4 nome=3 nivel=5 vida=40 turnos=574 mortos=26 dado=362 tomado=154 mortes=10 itens=8 ouro=279 seg=10
-EVENTO andar 5 (4): comeu ration of food
+EVENTO andar 4 (3): MORREU (nível 4, perto de sewer crab, fazendo luta com sewer crab, Crab Log chão:14)
+EVENTO andar 4 (3): MORREU (nível 4, perto de swarm of flies, fazendo luta com sewer crab, Swarm Crab ToxicFrog Log chão:14)
+EVENTO andar 4 (3): MORREU (nível 4, perto de sewer crab, fazendo luta com sewer crab, PactCopy Crab ToxicFrog Swarm Log chão:14)
+EVENTO andar 4 (3): MORREU (nível 4, perto de Besta Tóxica, fazendo luta com Besta Tóxica, PactCopy ToxicFrog Swarm Log chão:14)
+EVENTO andar 4 (3): MORREU (nível 4, perto de Cockroach, fazendo luta com Cockroach, PactCopy CustomMob ToxicFrog Log chão:2)
+EVENTO andar 4 (3): MORREU (nível 4, perto de Cockroach, fazendo luta com Cockroach, CustomMob Log chão:14)
+EVENTO andar 4 (3): melhorou staff of magic missile para +1
+EVENTO andar 4 (3): comeu mystery meat
+EVENTO andar 4 (3): MORREU (nível 5, perto de ninguém, fazendo pisar no capim (sementes), PactCopy PactCopy Log Burning chão:9)
+EVENTO andar 4 (3): leu scroll of lullaby contra golden mimic
+EVENTO andar 4 (3): erro do jogador: java.lang.NullPointerException: Cannot invoke "com.qsr.customspd.items.Item.image()" because "item" is null em com.qsr.customspd.items.Generator$Category.order(Generator.java:255)
+EVENTO andar 4 (3): jogou potion of liquid flame em slime
+EVENTO andar 4 (3): comeu ration of food
+JOGADOR andar=4 nome=3 nivel=5 vida=40 turnos=585 mortos=29 dado=385 tomado=100 mortes=7 itens=15 ouro=695 seg=19
+EVENTO andar 5 (4): comprou ration of food por 150
 EVENTO andar 5 (4): comprou ration of food por 150
 EVENTO andar 5 (4): comeu ration of food
-EVENTO andar 5 (4): TRAVOU (não conseguiu chegar à escada (alvo 693, herói em 1493)): desce pela escada
-JOGADOR andar=5 nome=4 nivel=7 vida=50 turnos=451 mortos=25 dado=319 tomado=55 mortes=0 itens=0 ouro=129 seg=9
-EVENTO andar 6 (4a): leu scroll of terror contra sewer crab
-EVENTO andar 6 (4a): usou o poder Onda de Impacto pela primeira vez
+EVENTO andar 5 (4): TRAVOU (não conseguiu chegar à escada (alvo 449, herói em 1098)): desce pela escada
+JOGADOR andar=5 nome=4 nivel=6 vida=45 turnos=321 mortos=15 dado=203 tomado=26 mortes=0 itens=2 ouro=512 seg=13
+EVENTO andar 6 (4a): MORREU (nível 6, perto de wraith, fazendo luta com wraith, Wraith Wraith Wraith Log chão:2)
+EVENTO andar 6 (4a): MORREU (nível 6, perto de wraith, fazendo luta com wraith, Wraith Wraith Log chão:2)
+EVENTO andar 6 (4a): MORREU (nível 6, perto de wraith, fazendo luta com wraith, PactCopy Wraith Log chão:2)
 EVENTO andar 6 (4a): comeu ration of food
-EVENTO andar 6 (4a): situação: esperar, alvo 592, herói em 656, vida 38/50
-EVENTO andar 6 (4a): TRAVOU (não conseguiu chegar à escada (alvo 1046, herói em 656)): desce pela escada
-JOGADOR andar=6 nome=4a nivel=7 vida=50 turnos=524 mortos=23 dado=298 tomado=50 mortes=0 itens=2 ouro=129 seg=12
-EVENTO andar 7 (4b): comeu ration of food
+EVENTO andar 6 (4a): usou o poder Onda de Impacto pela primeira vez
+EVENTO andar 6 (4a): TRAVOU (não conseguiu chegar à escada (alvo 767, herói em 630)): desce pela escada
+JOGADOR andar=6 nome=4a nivel=7 vida=50 turnos=433 mortos=23 dado=265 tomado=72 mortes=3 itens=1 ouro=739 seg=16
 EVENTO andar 7 (4b): TRAVOU (não achou a escada para 4c): desce pela escada
-JOGADOR andar=7 nome=4b nivel=7 vida=50 turnos=122 mortos=4 dado=39 tomado=1 mortes=0 itens=0 ouro=767 seg=2
-EVENTO andar 8 (4c): bebeu potion of strength
-EVENTO andar 8 (4c): bebeu potion of strength
-EVENTO andar 8 (4c): melhorou cloth armor para +1
-EVENTO andar 8 (4c): melhorou staff of magic missile para +2
-EVENTO andar 8 (4c): trocou de arma: staff of magic missile -> dirk +0
-EVENTO andar 8 (4c): trocou de arma: dirk -> staff of magic missile +2
-EVENTO andar 8 (4c): jogou potion of toxic gas em swarm of flies
-EVENTO andar 8 (4c): jogou potion of toxic gas em swarm of flies
-EVENTO andar 8 (4c): jogou potion of toxic gas em swarm of flies
-EVENTO andar 8 (4c): trocou de arma: staff of magic missile -> dirk +0
-EVENTO andar 8 (4c): jogou potion of toxic gas em Firefly
-EVENTO andar 8 (4c): trocou de arma: dirk -> staff of magic missile +2
-EVENTO andar 8 (4c): TRAVOU (não conseguiu chegar à escada (alvo 475, herói em 426)): desce pela escada
-JOGADOR andar=8 nome=4c nivel=8 vida=55 turnos=193 mortos=28 dado=526 tomado=30 mortes=0 itens=40 ouro=767 seg=4
-EVENTO andar 9 (4d): trocou de arma: staff of magic missile -> dirk +0
-EVENTO andar 9 (4d): trocou de arma: dirk -> staff of magic missile +2
-EVENTO andar 9 (4d): trocou de arma: staff of magic missile -> dirk +0
-EVENTO andar 9 (4d): trocou de arma: dirk -> staff of magic missile +2
-EVENTO andar 9 (4d): comeu ration of food
-EVENTO andar 9 (4d): trocou de armadura: cloth armor -> leather armor of potential +2
-EVENTO andar 9 (4d): jogou potion of paralytic gas em swarm of flies
-EVENTO andar 9 (4d): trocou de arma: staff of magic missile -> dirk +0
-JOGADOR andar=9 nome=4d nivel=8 vida=55 turnos=200 mortos=27 dado=522 tomado=17 mortes=0 itens=12 ouro=861 seg=4
-EVENTO andar 10 (4e): trocou de arma: dirk -> shortsword +0
-EVENTO andar 10 (4e): trocou de arma: shortsword -> staff of magic missile +2
-EVENTO andar 10 (4e): trocou de arma: staff of magic missile -> dirk +0
-EVENTO andar 10 (4e): trocou de arma: dirk -> shortsword +0
-EVENTO andar 10 (4e): trocou de arma: shortsword -> staff of magic missile +2
-EVENTO andar 10 (4e): trocou de arma: staff of magic missile -> dirk +0
-EVENTO andar 10 (4e): trocou de arma: dirk -> shortsword +0
-EVENTO andar 10 (4e): trocou de arma: shortsword -> staff of magic missile +2
-EVENTO andar 10 (4e): trocou de arma: staff of magic missile -> dirk +0
-EVENTO andar 10 (4e): TRAVOU (não conseguiu chegar à escada (alvo 454, herói em 157)): desce pela escada
-JOGADOR andar=10 nome=4e nivel=9 vida=60 turnos=145 mortos=30 dado=592 tomado=4 mortes=0 itens=3 ouro=999 seg=4
-EVENTO andar 11 (4f): trocou de arma: dirk -> staff of magic missile +2
-EVENTO andar 11 (4f): comeu ration of food
-EVENTO andar 11 (4f): trocou de arma: staff of magic missile -> dirk +0
-EVENTO andar 11 (4f): trocou de arma: dirk -> shortsword +0
-EVENTO andar 11 (4f): trocou de arma: shortsword -> staff of magic missile +2
-EVENTO andar 11 (4f): trocou de arma: staff of magic missile -> dirk +0
-EVENTO andar 11 (4f): trocou de arma: dirk -> wayward sword +1
-EVENTO andar 11 (4f): trocou de arma: wayward sword -> staff of magic missile +2
-EVENTO andar 11 (4f): trocou de arma: staff of magic missile -> dirk +0
-EVENTO andar 11 (4f): comeu ration of food
-EVENTO andar 11 (4f): trocou de arma: dirk -> shortsword +0
-EVENTO andar 11 (4f): trocou de arma: shortsword -> staff of magic missile +2
-EVENTO andar 11 (4f): ABRIU porta trancada
-EVENTO andar 11 (4f): comeu ration of food
-EVENTO andar 11 (4f): trocou de arma: staff of magic missile -> dirk +0
-EVENTO andar 11 (4f): trocou de arma: dirk -> wayward sword +1
-EVENTO andar 11 (4f): trocou de arma: wayward sword -> shortsword +0
-EVENTO andar 11 (4f): trocou de arma: shortsword -> staff of magic missile +2
-JOGADOR andar=11 nome=4f nivel=10 vida=65 turnos=650 mortos=52 dado=1210 tomado=68 mortes=0 itens=8 ouro=1101 seg=11
-EVENTO andar 12 (4g): trocou de arma: staff of magic missile -> dirk +0
-EVENTO andar 12 (4g): trocou de arma: dirk -> wayward sword +1
-EVENTO andar 12 (4g): trocou de arma: wayward sword -> staff of magic missile +2
-EVENTO andar 12 (4g): trocou de arma: staff of magic missile -> dirk +0
+JOGADOR andar=7 nome=4b nivel=7 vida=50 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=739 seg=0
+EVENTO andar 8 (4c): comeu ration of food
+EVENTO andar 8 (4c): jogou potion of liquid flame em swarm of flies
+EVENTO andar 8 (4c): jogou potion of paralytic gas em swarm of flies
+EVENTO andar 8 (4c): desmontou itens: +4 fragmentos (tem 4)
+EVENTO andar 8 (4c): comeu ration of food
+JOGADOR andar=8 nome=4c nivel=8 vida=55 turnos=364 mortos=28 dado=427 tomado=39 mortes=0 itens=2 ouro=856 seg=10
+EVENTO andar 9 (4d): bebeu potion of strength
+EVENTO andar 9 (4d): usou scroll of mirror image contra swarm of flies
+EVENTO andar 9 (4d): TRAVOU (não conseguiu chegar à escada (alvo 299, herói em 444)): desce pela escada
+JOGADOR andar=9 nome=4d nivel=8 vida=55 turnos=207 mortos=26 dado=565 tomado=3 mortes=0 itens=15 ouro=945 seg=10
+EVENTO andar 10 (4e): ABRIU porta trancada
+EVENTO andar 10 (4e): melhorou cloth armor para +1
+EVENTO andar 10 (4e): comeu chargrilled meat
+EVENTO andar 10 (4e): comeu chargrilled meat
+JOGADOR andar=10 nome=4e nivel=9 vida=60 turnos=336 mortos=39 dado=760 tomado=38 mortes=0 itens=8 ouro=945 seg=12
+EVENTO andar 11 (4f): jogou potion of frost em swarm of flies
+EVENTO andar 11 (4f): comeu mystery meat
+JOGADOR andar=11 nome=4f nivel=9 vida=60 turnos=147 mortos=26 dado=545 tomado=5 mortes=0 itens=14 ouro=1143 seg=7
+EVENTO andar 12 (4g): comeu ration of food
+EVENTO andar 12 (4g): usou scroll of retribution contra swarm of flies
+EVENTO andar 12 (4g): trocou de arma: staff of magic missile -> blazing hand axe +0
 EVENTO andar 12 (4g): TRAVOU (não achou a escada para 4h): desce pela escada
-JOGADOR andar=12 nome=4g nivel=10 vida=65 turnos=72 mortos=5 dado=189 tomado=12 mortes=0 itens=0 ouro=1101 seg=1
-EVENTO andar 13 (4h): trocou de arma: dirk -> shortsword +0
-EVENTO andar 13 (4h): trocou de arma: shortsword -> staff of magic missile +2
-EVENTO andar 13 (4h): trocou de arma: staff of magic missile -> dirk +0
-EVENTO andar 13 (4h): trocou de arma: dirk -> shortsword +0
-EVENTO andar 13 (4h): trocou de arma: shortsword -> staff of magic missile +2
-EVENTO andar 13 (4h): trocou de arma: staff of magic missile -> dirk +0
-EVENTO andar 13 (4h): MORREU (nível 10, perto de ninguém, fazendo ir à bancada, Log Burning chão:9)
-EVENTO andar 13 (4h): bebeu Invisibilidade para fugir de slime
-EVENTO andar 13 (4h): trocou de arma: dirk -> shortsword +0
-EVENTO andar 13 (4h): trocou de arma: shortsword -> staff of magic missile +2
-EVENTO andar 13 (4h): desmontou itens: +29 fragmentos (tem 29)
-EVENTO andar 13 (4h): FORJOU leather armor of potential para Raro
-EVENTO andar 13 (4h): comeu ration of food
-EVENTO andar 13 (4h): comeu ration of food
-EVENTO andar 13 (4h): trocou de arma: staff of magic missile -> dirk +0
-JOGADOR andar=13 nome=4h nivel=11 vida=70 turnos=548 mortos=18 dado=382 tomado=67 mortes=1 itens=13 ouro=1428 seg=9
-EVENTO andar 14 (4i): trocou de arma: dirk -> staff of magic missile +2
-EVENTO andar 14 (4i): subclasse COMMANDER
-EVENTO andar 14 (4i): trocou de arma: staff of magic missile -> dirk +0
-JOGADOR andar=14 nome=4i nivel=12 vida=75 turnos=113 mortos=8 dado=186 tomado=15 mortes=0 itens=0 ouro=1428 seg=2
-EVENTO andar 15 (4j): trocou de arma: dirk -> staff of magic missile +2
-EVENTO andar 15 (4j): trocou de arma: staff of magic missile -> dirk +0
-EVENTO andar 15 (4j): trocou de arma: dirk -> staff of magic missile +2
-EVENTO andar 15 (4j): comprou scroll of upgrade por 600
-EVENTO andar 15 (4j): melhorou staff of magic missile para +3
-EVENTO andar 15 (4j): jogou potion of liquid flame em giant piranha
-EVENTO andar 15 (4j): bebeu Invisibilidade para fugir de giant piranha
-EVENTO andar 15 (4j): MORREU (nível 12, perto de giant piranha, fazendo luta com giant piranha, Piranha PactCopy Piranha Piranha Log chão:14)
+JOGADOR andar=12 nome=4g nivel=9 vida=60 turnos=139 mortos=9 dado=192 tomado=15 mortes=0 itens=2 ouro=1143 seg=3
+JOGADOR andar=13 nome=4h nivel=10 vida=65 turnos=124 mortos=11 dado=217 tomado=13 mortes=0 itens=0 ouro=1276 seg=4
+EVENTO andar 14 (4i): comeu ration of food
+EVENTO andar 14 (4i): ABRIU porta trancada
+EVENTO andar 14 (4i): jogou potion of toxic gas em slime
+JOGADOR andar=14 nome=4i nivel=11 vida=70 turnos=261 mortos=14 dado=302 tomado=7 mortes=0 itens=23 ouro=1763 seg=6
+EVENTO andar 15 (4j): usou scroll of retribution contra slime
+EVENTO andar 15 (4j): subclasse COMMANDER
 EVENTO andar 15 (4j): comeu ration of food
-JOGADOR andar=15 nome=4j nivel=12 vida=75 turnos=393 mortos=18 dado=453 tomado=75 mortes=1 itens=0 ouro=828 seg=6
+EVENTO andar 15 (4j): comprou elixir of might por 450
+EVENTO andar 15 (4j): comprou sickle por 600
+EVENTO andar 15 (4j): trocou de arma: blazing hand axe -> sickle +2
+EVENTO andar 15 (4j): trocou de arma: sickle -> shortsword +1
+EVENTO andar 15 (4j): trocou de arma: shortsword -> sickle +2
+EVENTO andar 15 (4j): trocou de arma: sickle -> shortsword +1
+EVENTO andar 15 (4j): trocou de arma: shortsword -> sickle +2
+JOGADOR andar=15 nome=4j nivel=12 vida=75 turnos=321 mortos=17 dado=437 tomado=52 mortes=0 itens=12 ouro=982 seg=10
+EVENTO andar 16 (4k): trocou de arma: sickle -> shortsword +1
+EVENTO andar 16 (4k): trocou de arma: shortsword -> sickle +2
+EVENTO andar 16 (4k): trocou de arma: sickle -> shortsword +1
 EVENTO andar 16 (4k): comeu ration of food
-JOGADOR andar=16 nome=4k nivel=12 vida=75 turnos=175 mortos=12 dado=271 tomado=0 mortes=0 itens=3 ouro=828 seg=2
-EVENTO andar 17 (4l): bebeu potion of strength
-EVENTO andar 17 (4l): trocou de arma: staff of magic missile -> hand axe +1
+EVENTO andar 16 (4k): bebeu potion of experience
+EVENTO andar 16 (4k): trocou de arma: shortsword -> sickle +2
+EVENTO andar 16 (4k): trocou de arma: sickle -> shortsword +1
+EVENTO andar 16 (4k): ABRIU porta trancada
+EVENTO andar 16 (4k): ABRIU porta trancada
+JOGADOR andar=16 nome=4k nivel=13 vida=80 turnos=211 mortos=12 dado=268 tomado=0 mortes=0 itens=9 ouro=1166 seg=6
 EVENTO andar 17 (4l): TRAVOU (não achou a escada para 4m): desce pela escada
-JOGADOR andar=17 nome=4l nivel=12 vida=75 turnos=58 mortos=3 dado=69 tomado=0 mortes=0 itens=29 ouro=1365 seg=1
-EVENTO andar 18 (4m): trocou de arma: hand axe -> staff of magic missile +3
-EVENTO andar 18 (4m): trocou de arma: staff of magic missile -> hand axe +1
-EVENTO andar 18 (4m): jogou potion of liquid flame em Firefly
-EVENTO andar 18 (4m): jogou potion of frost em Firefly
-EVENTO andar 18 (4m): trocou de arma: hand axe -> staff of magic missile +3
-EVENTO andar 18 (4m): jogou potion of frost em Firefly
-JOGADOR andar=18 nome=4m nivel=12 vida=75 turnos=80 mortos=10 dado=189 tomado=5 mortes=0 itens=8 ouro=1553 seg=2
-EVENTO andar 19 (4n): comeu candy cane
-EVENTO andar 19 (4n): trocou de arma: staff of magic missile -> hand axe +1
-EVENTO andar 19 (4n): trocou de arma: hand axe -> staff of magic missile +3
-EVENTO andar 19 (4n): trocou de arma: staff of magic missile -> hand axe +1
-EVENTO andar 19 (4n): colocou ring of accuracy
-JOGADOR andar=19 nome=4n nivel=12 vida=75 turnos=119 mortos=13 dado=273 tomado=2 mortes=0 itens=10 ouro=1879 seg=2
-EVENTO andar 20 (4o): melhorou hand axe para +2
-EVENTO andar 20 (4o): bebeu potion of experience
-EVENTO andar 20 (4o): leu Remover Maldição
-EVENTO andar 20 (4o): comeu candy cane
-EVENTO andar 20 (4o): jogou potion of liquid flame em Firefly
-EVENTO andar 20 (4o): leu Remover Maldição
-JOGADOR andar=20 nome=4o nivel=13 vida=80 turnos=330 mortos=18 dado=384 tomado=97 mortes=0 itens=23 ouro=2290 seg=5
-EVENTO andar 21 (4p): melhorou hand axe para +3
-EVENTO andar 21 (4p): TRAVOU (não conseguiu chegar à escada (alvo 699, herói em 941)): desce pela escada
-JOGADOR andar=21 nome=4p nivel=13 vida=80 turnos=163 mortos=10 dado=215 tomado=8 mortes=0 itens=7 ouro=2290 seg=4
-EVENTO andar 22 (4q): comeu candy cane
+JOGADOR andar=17 nome=4l nivel=13 vida=80 turnos=21 mortos=3 dado=71 tomado=0 mortes=0 itens=0 ouro=1166 seg=0
+EVENTO andar 18 (4m): trocou de arma: shortsword -> sickle +2
+EVENTO andar 18 (4m): trocou de arma: sickle -> shortsword +1
+EVENTO andar 18 (4m): trocou de arma: shortsword -> sickle +2
+EVENTO andar 18 (4m): trocou de arma: sickle -> shortsword +1
+EVENTO andar 18 (4m): trocou de arma: shortsword -> sickle +2
+EVENTO andar 18 (4m): trocou de arma: sickle -> shortsword +1
+EVENTO andar 18 (4m): trocou de arma: shortsword -> sickle +2
+EVENTO andar 18 (4m): trocou de arma: sickle -> shortsword +1
+EVENTO andar 18 (4m): comeu ration of food
+JOGADOR andar=18 nome=4m nivel=13 vida=80 turnos=191 mortos=10 dado=188 tomado=32 mortes=0 itens=1 ouro=1166 seg=7
+EVENTO andar 19 (4n): trocou de arma: shortsword -> sickle +2
+EVENTO andar 19 (4n): trocou de arma: sickle -> shortsword +1
+JOGADOR andar=19 nome=4n nivel=13 vida=80 turnos=127 mortos=10 dado=276 tomado=10 mortes=0 itens=1 ouro=1288 seg=3
+EVENTO andar 20 (4o): trocou de arma: shortsword -> sickle +2
+EVENTO andar 20 (4o): trocou de arma: sickle -> shortsword +1
+EVENTO andar 20 (4o): comeu ration of food
+EVENTO andar 20 (4o): trocou de arma: shortsword -> sickle +2
+EVENTO andar 20 (4o): trocou de arma: sickle -> shortsword +1
+EVENTO andar 20 (4o): trocou de arma: shortsword -> sickle +2
+EVENTO andar 20 (4o): trocou de arma: sickle -> shortsword +1
+EVENTO andar 20 (4o): TRAVOU (não conseguiu chegar à escada (alvo 274, herói em 481)): desce pela escada
+JOGADOR andar=20 nome=4o nivel=13 vida=80 turnos=279 mortos=14 dado=285 tomado=11 mortes=0 itens=6 ouro=1514 seg=10
+EVENTO andar 21 (4p): melhorou shortsword para +2
+JOGADOR andar=21 nome=4p nivel=13 vida=80 turnos=83 mortos=10 dado=160 tomado=0 mortes=0 itens=20 ouro=2188 seg=2
+EVENTO andar 22 (4q): jogou potion of frost em Firefly
+EVENTO andar 22 (4q): jogou potion of toxic gas em Firefly
 EVENTO andar 22 (4q): TRAVOU (não achou a escada para 4r): desce pela escada
-JOGADOR andar=22 nome=4q nivel=13 vida=80 turnos=45 mortos=4 dado=145 tomado=0 mortes=0 itens=0 ouro=2290 seg=0
-EVENTO andar 23 (4r): comeu candy cane
-EVENTO andar 23 (4r): trocou de armadura: leather armor of potential -> mail armor +2
-EVENTO andar 23 (4r): o jogo não deixou usar mail armor
-JOGADOR andar=23 nome=4r nivel=13 vida=80 turnos=525 mortos=23 dado=599 tomado=49 mortes=0 itens=2 ouro=2475 seg=8
-EVENTO andar 24 (4s): trocou de armadura: leather armor of potential -> mail armor +2
-EVENTO andar 24 (4s): o jogo não deixou usar mail armor
-EVENTO andar 24 (4s): comeu mystery meat
-EVENTO andar 24 (4s): comeu mystery meat
-EVENTO andar 24 (4s): comeu chargrilled meat
-EVENTO andar 24 (4s): TRAVOU (não conseguiu chegar à escada (alvo 709, herói em 915)): desce pela escada
-JOGADOR andar=24 nome=4s nivel=14 vida=85 turnos=385 mortos=15 dado=471 tomado=36 mortes=0 itens=4 ouro=2850 seg=5
-EVENTO andar 25 (4t): trocou de armadura: leather armor of potential -> mail armor +2
-EVENTO andar 25 (4t): o jogo não deixou usar mail armor
-EVENTO andar 25 (4t): comprou scroll of upgrade por 600
+JOGADOR andar=22 nome=4q nivel=13 vida=80 turnos=30 mortos=4 dado=137 tomado=2 mortes=0 itens=2 ouro=2367 seg=1
+EVENTO andar 23 (4r): comeu ration of food
+EVENTO andar 23 (4r): trocou de armadura: cloth armor -> leather armor +0
+EVENTO andar 23 (4r): colocou ring of might
+EVENTO andar 23 (4r): trocou de armadura: leather armor -> mail armor +0
+EVENTO andar 23 (4r): trocou de armadura: mail armor -> mail armor of viscosity +0
+EVENTO andar 23 (4r): jogou potion of liquid flame em Novice Scout
+JOGADOR andar=23 nome=4r nivel=13 vida=86 turnos=178 mortos=15 dado=402 tomado=36 mortes=0 itens=25 ouro=2691 seg=5
+EVENTO andar 24 (4s): trocou de armadura: mail armor of viscosity -> mail armor +0
+EVENTO andar 24 (4s): trocou de armadura: mail armor -> mail armor of viscosity +0
+EVENTO andar 24 (4s): trocou de armadura: mail armor of viscosity -> mail armor +0
+EVENTO andar 24 (4s): trocou de armadura: mail armor -> mail armor of viscosity +0
+EVENTO andar 24 (4s): trocou de armadura: mail armor of viscosity -> mail armor +0
+EVENTO andar 24 (4s): trocou de armadura: mail armor -> mail armor of viscosity +0
+EVENTO andar 24 (4s): trocou de armadura: mail armor of viscosity -> mail armor +0
+EVENTO andar 24 (4s): trocou de armadura: mail armor -> mail armor of viscosity +0
+EVENTO andar 24 (4s): trocou de armadura: mail armor of viscosity -> mail armor +0
+EVENTO andar 24 (4s): trocou de armadura: mail armor -> mail armor of viscosity +0
+EVENTO andar 24 (4s): trocou de armadura: mail armor of viscosity -> mail armor +0
+EVENTO andar 24 (4s): bebeu potion of strength
+EVENTO andar 24 (4s): comeu ration of food
+EVENTO andar 24 (4s): melhorou mail armor para +1
+EVENTO andar 24 (4s): ABRIU porta trancada
+JOGADOR andar=24 nome=4s nivel=13 vida=86 turnos=227 mortos=11 dado=270 tomado=25 mortes=0 itens=6 ouro=3352 seg=5
+EVENTO andar 25 (4t): comprou elixir of might por 450
+EVENTO andar 25 (4t): comprou ring of sharpshooting por 1500
 EVENTO andar 25 (4t): comprou Fragmentos por 175
-EVENTO andar 25 (4t): melhorou leather armor of potential para +3
-EVENTO andar 25 (4t): comeu chargrilled meat
-EVENTO andar 25 (4t): jogou potion of frost em Besta Tóxica
-JOGADOR andar=25 nome=4t nivel=14 vida=85 turnos=146 mortos=12 dado=324 tomado=15 mortes=0 itens=0 ouro=2512 seg=2
-EVENTO andar 26 (4z0): comeu chargrilled meat
-EVENTO andar 26 (4z0): TRAVOU (não conseguiu chegar à escada (alvo 157, herói em 997)): desce pela escada
-JOGADOR andar=26 nome=4z0 nivel=14 vida=85 turnos=126 mortos=9 dado=209 tomado=10 mortes=0 itens=2 ouro=2622 seg=1
-EVENTO andar 27 (5): leu Mapeamento
-EVENTO andar 27 (5): TRAVOU (não achou a escada para 6): desce pela escada
-JOGADOR andar=27 nome=5 nivel=14 vida=85 turnos=3 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=3261 seg=0
-EVENTO andar 28 (6): melhorou hand axe para +4
+EVENTO andar 25 (4t): colocou ring of sharpshooting
+EVENTO andar 25 (4t): ABRIU porta trancada
+EVENTO andar 25 (4t): mochila cheia: largou displacing hand axe
+EVENTO andar 25 (4t): bebeu potion of strength
+EVENTO andar 25 (4t): trocou de arma: shortsword -> assassin's blade +0
+EVENTO andar 25 (4t): jogou potion of frost em swarm of flies
+EVENTO andar 25 (4t): trocou de arma: assassin's blade -> blazing hand axe +0
+EVENTO andar 25 (4t): trocou de arma: blazing hand axe -> shortsword +2
+EVENTO andar 25 (4t): melhorou mail armor para +2
+JOGADOR andar=25 nome=4t nivel=13 vida=86 turnos=239 mortos=19 dado=529 tomado=28 mortes=0 itens=27 ouro=1547 seg=6
+EVENTO andar 26 (4z0): trocou de arma: shortsword -> assassin's blade +0
+EVENTO andar 26 (4z0): comeu ration of food
+EVENTO andar 26 (4z0): trocou de arma: assassin's blade -> shortsword +2
+EVENTO andar 26 (4z0): trocou de arma: shortsword -> assassin's blade +0
+EVENTO andar 26 (4z0): trocou de arma: assassin's blade -> staff of magic missile +1
+EVENTO andar 26 (4z0): trocou de arma: staff of magic missile -> shortsword +2
+EVENTO andar 26 (4z0): jogou potion of paralytic gas em swarm of flies
+EVENTO andar 26 (4z0): trocou de arma: shortsword -> assassin's blade +0
+EVENTO andar 26 (4z0): mochila cheia: largou displacing hand axe
+EVENTO andar 26 (4z0): trocou de arma: assassin's blade -> shortsword +2
+JOGADOR andar=26 nome=4z0 nivel=13 vida=86 turnos=261 mortos=24 dado=515 tomado=0 mortes=0 itens=15 ouro=1829 seg=9
+EVENTO andar 27 (5): jogou potion of frost em Goo
+EVENTO andar 27 (5): trocou de arma: shortsword -> assassin's blade +0
+EVENTO andar 27 (5): comeu ration of food
+EVENTO andar 27 (5): trocou de arma: assassin's blade -> shortsword +2
+EVENTO andar 27 (5): TRAVOU (não conseguiu chegar à escada (alvo 911, herói em 937)): desce pela escada
+JOGADOR andar=27 nome=5 nivel=14 vida=91 turnos=200 mortos=1 dado=207 tomado=19 mortes=0 itens=3 ouro=1829 seg=7
 EVENTO andar 28 (6): foi ao povoado Carn Dubh
-JOGADOR andar=28 nome=6 nivel=14 vida=85 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=11 ouro=3261 seg=0
-EVENTO andar 0 (CarnDubh): aceitou missão de Morag, a Coveira (Inimigos derrotados: 0 de 25.)
+JOGADOR andar=28 nome=6 nivel=14 vida=91 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1829 seg=0
+EVENTO andar 0 (CarnDubh): aceitou missão de Irmão Fergus (Você tem 0 de 1.)
 EVENTO andar 0 (CarnDubh): comprou elixir of might por 450
 EVENTO andar 0 (CarnDubh): comprou scroll of upgrade por 600
-EVENTO andar 0 (CarnDubh): comprou ring of tenacity por 1500
-EVENTO andar 0 (CarnDubh): comprou Fragmentos por 175
-EVENTO andar 0 (CarnDubh): melhorou leather armor of potential para +4
-EVENTO andar 0 (CarnDubh): colocou ring of tenacity
-EVENTO andar 0 (CarnDubh): aceitou missão de Irmão Fergus (Você tem 0 de 1.)
+EVENTO andar 0 (CarnDubh): melhorou shortsword para +3
+EVENTO andar 0 (CarnDubh): aceitou missão de Morag, a Coveira (Inimigos derrotados: 0 de 25.)
 EVENTO andar 0 (CarnDubh): voltou do povoado
-JOGADOR andar=0 nome=CarnDubh nivel=14 vida=85 turnos=75 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=536 seg=0
+JOGADOR andar=0 nome=CarnDubh nivel=14 vida=91 turnos=45 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=779 seg=0
 EVENTO andar 28 (6): voltou para um andar já visitado
-EVENTO andar 28 (6): vendeu dirk por 40
-EVENTO andar 28 (6): vendeu dirk por 40
-EVENTO andar 28 (6): vendeu quarterstaff por 80
-EVENTO andar 28 (6): vendeu shortsword por 120
-EVENTO andar 28 (6): vendeu leather armor of stench por 20
+EVENTO andar 28 (6): mochila cheia: largou displacing hand axe
+EVENTO andar 28 (6): vendeu spear por 40
+EVENTO andar 28 (6): vendeu sickle por 120
+EVENTO andar 28 (6): vendeu blazing hand axe por 60
+EVENTO andar 28 (6): vendeu sacrificial quarterstaff por 40
+EVENTO andar 28 (6): vendeu assassin's blade por 80
+EVENTO andar 28 (6): vendeu mail armor of overgrowth por 60
+EVENTO andar 28 (6): vendeu scale armor of anti-entropy por 40
+EVENTO andar 28 (6): vendeu cloth armor por 40
 EVENTO andar 28 (6): vendeu leather armor por 40
-EVENTO andar 28 (6): vendeu mail armor por 180
+EVENTO andar 28 (6): vendeu mail armor of viscosity por 90
+EVENTO andar 28 (6): vendeu leather armor of metabolism por 40
+EVENTO andar 28 (6): vendeu mail armor of anti-entropy por 30
+EVENTO andar 28 (6): vendeu ring of luck por 74
+EVENTO andar 28 (6): vendeu ring of energy por 37
+EVENTO andar 28 (6): vendeu ring of evasion por 74
+EVENTO andar 28 (6): vendeu ring of elements por 75
 EVENTO andar 28 (6): comprou potion of healing por 300
 EVENTO andar 28 (6): comprou potion of healing por 300
-EVENTO andar 28 (6): comprou potion of healing por 300
+EVENTO andar 28 (6): comeu ration of food
+EVENTO andar 28 (6): usou o poder Exército pela primeira vez
 EVENTO andar 28 (6): jogou potion of liquid flame em skeleton
-EVENTO andar 28 (6): comeu chargrilled meat
-EVENTO andar 28 (6): jogou potion of toxic gas em swarm of flies
-EVENTO andar 28 (6): jogou potion of toxic gas em swarm of flies
-EVENTO andar 28 (6): comeu chargrilled meat
-EVENTO andar 28 (6): desmontou itens: +2 fragmentos (tem 36)
-EVENTO andar 28 (6): FORJOU hand axe para Raro
-EVENTO andar 28 (6): melhorou hand axe para +5
-JOGADOR andar=28 nome=6 nivel=14 vida=85 turnos=328 mortos=8 dado=351 tomado=35 mortes=0 itens=4 ouro=156 seg=5
-EVENTO andar 29 (7): comeu chargrilled meat
-EVENTO andar 29 (7): comeu chargrilled meat
-EVENTO andar 29 (7): bebeu potion of strength
-EVENTO andar 29 (7): comeu chargrilled meat
-JOGADOR andar=29 nome=7 nivel=16 vida=95 turnos=349 mortos=17 dado=581 tomado=79 mortes=0 itens=8 ouro=654 seg=6
+JOGADOR andar=28 nome=6 nivel=14 vida=91 turnos=204 mortos=15 dado=548 tomado=9 mortes=0 itens=20 ouro=1119 seg=6
+EVENTO andar 29 (7): bebeu Poção de Cura com 31/91 contra giant piranha
+EVENTO andar 29 (7): comeu ration of food
+EVENTO andar 29 (7): usou scroll of mirror image contra Ghostly Guard
+EVENTO andar 29 (7): comeu ration of food
+EVENTO andar 29 (7): situação: descanso, alvo 406, herói em 525, vida 73/102
+EVENTO andar 29 (7): comeu ration of food
+EVENTO andar 29 (7): TRAVOU (não conseguiu chegar à escada (alvo 436, herói em 740)): desce pela escada
+JOGADOR andar=29 nome=7 nivel=16 vida=102 turnos=867 mortos=22 dado=1114 tomado=238 mortes=0 itens=23 ouro=1478 seg=27
 EVENTO andar 30 (8): foi ao povoado Carn Dubh
-JOGADOR andar=30 nome=8 nivel=16 vida=95 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=654 seg=0
-EVENTO andar 0 (CarnDubh): CUMPRIU missão de Morag, a Coveira
-EVENTO andar 0 (CarnDubh): melhorou leather armor of potential para +5
+JOGADOR andar=30 nome=8 nivel=16 vida=102 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1478 seg=0
+EVENTO andar 0 (CarnDubh): melhorou mail armor para +3
 EVENTO andar 0 (CarnDubh): voltou do povoado
-JOGADOR andar=0 nome=CarnDubh nivel=16 vida=95 turnos=32 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=654 seg=0
+JOGADOR andar=0 nome=CarnDubh nivel=16 vida=102 turnos=30 mortos=0 dado=0 tomado=0 mortes=0 itens=1 ouro=1478 seg=0
 EVENTO andar 30 (8): voltou para um andar já visitado
-EVENTO andar 30 (8): jogou potion of frost em giant piranha
-EVENTO andar 30 (8): comeu chargrilled meat
-EVENTO andar 30 (8): bebeu potion of strength
-EVENTO andar 30 (8): comeu chargrilled meat
-JOGADOR andar=30 nome=8 nivel=16 vida=95 turnos=269 mortos=10 dado=600 tomado=13 mortes=0 itens=15 ouro=654 seg=4
-EVENTO andar 31 (9): usou o poder Exército pela primeira vez
-EVENTO andar 31 (9): comeu chargrilled meat
-EVENTO andar 31 (9): comeu chargrilled meat
-EVENTO andar 31 (9): usou scroll of mirror image contra Master
-EVENTO andar 31 (9): ABRIU porta trancada
-EVENTO andar 31 (9): mochila cheia: largou mail armor of thorns
-EVENTO andar 31 (9): mochila cheia: largou sickle
-EVENTO andar 31 (9): comeu chargrilled meat
-EVENTO andar 31 (9): TRAVOU (não conseguiu chegar à escada (alvo 905, herói em 721)): desce pela escada
-JOGADOR andar=31 nome=9 nivel=17 vida=100 turnos=429 mortos=17 dado=909 tomado=46 mortes=0 itens=10 ouro=971 seg=11
-EVENTO andar 32 (9a): leu Mapeamento
-EVENTO andar 32 (9a): comeu chargrilled meat
-EVENTO andar 32 (9a): comeu ration of food
+JOGADOR andar=30 nome=8 nivel=16 vida=102 turnos=206 mortos=10 dado=466 tomado=44 mortes=0 itens=0 ouro=1478 seg=8
+EVENTO andar 31 (9): comeu ration of food
+EVENTO andar 31 (9): bebeu potion of strength
+EVENTO andar 31 (9): melhorou shortsword para +4
+EVENTO andar 31 (9): melhorou mail armor para +4
+EVENTO andar 31 (9): bebeu potion of strength
+EVENTO andar 31 (9): jogou potion of toxic gas em Carcereiro das Correntes
+EVENTO andar 31 (9): comeu ration of food
+EVENTO andar 31 (9): usou scroll of mirror image contra prison guard
+EVENTO andar 31 (9): situação: luta com prison guard, alvo 914, herói em 989, vida 78/107
+EVENTO andar 31 (9): TRAVOU (não conseguiu chegar à escada (alvo 1058, herói em 952)): desce pela escada
+JOGADOR andar=31 nome=9 nivel=17 vida=107 turnos=389 mortos=14 dado=672 tomado=61 mortes=0 itens=28 ouro=1720 seg=18
 EVENTO andar 32 (9a): TRAVOU (não achou a escada para 9b): desce pela escada
-JOGADOR andar=32 nome=9a nivel=18 vida=105 turnos=320 mortos=4 dado=159 tomado=62 mortes=0 itens=0 ouro=1132 seg=4
-EVENTO andar 33 (9b): jogou potion of frost em necromancer
-EVENTO andar 33 (9b): comeu ration of food
-EVENTO andar 33 (9b): ABRIU porta trancada
-JOGADOR andar=33 nome=9b nivel=18 vida=105 turnos=332 mortos=16 dado=756 tomado=56 mortes=0 itens=0 ouro=1343 seg=6
+JOGADOR andar=32 nome=9a nivel=18 vida=112 turnos=24 mortos=4 dado=203 tomado=0 mortes=0 itens=1 ouro=1720 seg=1
+JOGADOR andar=33 nome=9b nivel=18 vida=112 turnos=140 mortos=10 dado=477 tomado=0 mortes=0 itens=1 ouro=1720 seg=5
 EVENTO andar 34 (9c): comeu ration of food
-EVENTO andar 34 (9c): TRAVOU (não conseguiu chegar à escada (alvo 251, herói em 223)): desce pela escada
-JOGADOR andar=34 nome=9c nivel=18 vida=105 turnos=246 mortos=14 dado=672 tomado=64 mortes=0 itens=3 ouro=1479 seg=5
+EVENTO andar 34 (9c): TRAVOU (não conseguiu chegar à escada (alvo 935, herói em 526)): desce pela escada
+JOGADOR andar=34 nome=9c nivel=18 vida=112 turnos=124 mortos=5 dado=230 tomado=34 mortes=0 itens=1 ouro=1950 seg=3
 EVENTO andar 35 (9d): comprou scroll of upgrade por 1200
-EVENTO andar 35 (9d): melhorou hand axe para +6
-EVENTO andar 35 (9d): bebeu potion of strength
-EVENTO andar 35 (9d): melhorou leather armor of potential para +6
+EVENTO andar 35 (9d): melhorou shortsword para +5
+EVENTO andar 35 (9d): bebeu potion of experience
 EVENTO andar 35 (9d): comeu ration of food
-EVENTO andar 35 (9d): TRAVOU (não conseguiu chegar à escada (alvo 1236, herói em 206)): desce pela escada
-JOGADOR andar=35 nome=9d nivel=19 vida=110 turnos=295 mortos=16 dado=891 tomado=32 mortes=0 itens=10 ouro=279 seg=4
-EVENTO andar 36 (9e): TRAVOU (não conseguiu chegar à escada (alvo 332, herói em 617)): desce pela escada
-JOGADOR andar=36 nome=9e nivel=19 vida=110 turnos=63 mortos=1 dado=48 tomado=6 mortes=0 itens=0 ouro=279 seg=0
-EVENTO andar 37 (9f): comeu ration of food
+EVENTO andar 35 (9d): ABRIU porta trancada
+EVENTO andar 35 (9d): ABRIU porta trancada
+EVENTO andar 35 (9d): comeu ration of food
+EVENTO andar 35 (9d): situação: esperar, alvo 684, herói em 389, vida 108/123
+JOGADOR andar=35 nome=9d nivel=20 vida=123 turnos=718 mortos=28 dado=1492 tomado=138 mortes=0 itens=7 ouro=1056 seg=23
+EVENTO andar 36 (9e): comeu ration of food
+EVENTO andar 36 (9e): situação: luta com necromancer's skeleton, alvo 906, herói em 1339, vida 123/123
+EVENTO andar 36 (9e): comeu ration of food
+EVENTO andar 36 (9e): TRAVOU (não conseguiu chegar à escada (alvo 379, herói em 1144)): desce pela escada
+JOGADOR andar=36 nome=9e nivel=20 vida=123 turnos=517 mortos=19 dado=2467 tomado=17 mortes=0 itens=1 ouro=1056 seg=32
+EVENTO andar 37 (9f): mochila cheia: largou displacing hand axe
+EVENTO andar 37 (9f): mochila cheia: largou wayward scimitar
+EVENTO andar 37 (9f): melhorou mail armor para +5
+EVENTO andar 37 (9f): trocou de arma: shortsword -> sai +2
+EVENTO andar 37 (9f): mochila cheia: largou annoying mace
+EVENTO andar 37 (9f): mochila cheia: largou annoying mace
 EVENTO andar 37 (9f): ABRIU porta trancada
 EVENTO andar 37 (9f): TRAVOU (não achou a escada para 9g): desce pela escada
-JOGADOR andar=37 nome=9f nivel=19 vida=110 turnos=254 mortos=43 dado=274 tomado=20 mortes=0 itens=4 ouro=487 seg=6
-EVENTO andar 38 (9g): mochila cheia: largou throwing club
-EVENTO andar 38 (9g): mochila cheia: largou quarterstaff
+JOGADOR andar=37 nome=9f nivel=20 vida=123 turnos=162 mortos=36 dado=407 tomado=31 mortes=0 itens=7 ouro=1668 seg=10
 EVENTO andar 38 (9g): comeu ration of food
-JOGADOR andar=38 nome=9g nivel=20 vida=115 turnos=406 mortos=27 dado=1919 tomado=54 mortes=0 itens=13 ouro=1010 seg=9
-EVENTO andar 39 (9h): jogou potion of paralytic gas em necromancer
+EVENTO andar 38 (9g): ABRIU porta trancada
+EVENTO andar 38 (9g): desmontou itens: +87 fragmentos (tem 101)
+EVENTO andar 38 (9g): FORJOU sai para Raro
+EVENTO andar 38 (9g): FORJOU mail armor para Raro
+EVENTO andar 38 (9g): FORJOU sai para Épico
+EVENTO andar 38 (9g): FORJOU mail armor para Épico
+JOGADOR andar=38 nome=9g nivel=20 vida=123 turnos=252 mortos=21 dado=916 tomado=40 mortes=0 itens=1 ouro=1668 seg=14
+EVENTO andar 39 (9h): jogou potion of frost em necromancer
 EVENTO andar 39 (9h): comeu ration of food
-EVENTO andar 39 (9h): destravou o turno (0 bonecos parados, 1ª vez)
+EVENTO andar 39 (9h): situação: fugir do gás/fogo, alvo 545, herói em 545, vida 123/123
 EVENTO andar 39 (9h): comeu ration of food
-JOGADOR andar=39 nome=9h nivel=21 vida=120 turnos=493 mortos=27 dado=1767 tomado=56 mortes=0 itens=5 ouro=2074 seg=11
-EVENTO andar 40 (9i): mochila cheia: largou throwing club
-EVENTO andar 40 (9i): mochila cheia: largou fishing spear
-EVENTO andar 40 (9i): mochila cheia: largou javelin
-JOGADOR andar=40 nome=9i nivel=21 vida=120 turnos=208 mortos=17 dado=1017 tomado=72 mortes=0 itens=10 ouro=2074 seg=4
-EVENTO andar 41 (9j): jogou potion of liquid flame em necromancer
-EVENTO andar 41 (9j): usou o poder Pacto de Sangue pela primeira vez
-EVENTO andar 41 (9j): comeu ration of food
-EVENTO andar 41 (9j): mochila cheia: largou scimitar
-EVENTO andar 41 (9j): ABRIU porta trancada
-EVENTO andar 41 (9j): ABRIU porta trancada
-EVENTO andar 41 (9j): mochila cheia: largou leather armor
-EVENTO andar 41 (9j): jogou potion of toxic gas em swarm of flies
-EVENTO andar 41 (9j): mochila cheia: largou quarterstaff
-EVENTO andar 41 (9j): mochila cheia: largou javelin
-EVENTO andar 41 (9j): mochila cheia: largou leather armor
-JOGADOR andar=41 nome=9j nivel=21 vida=120 turnos=340 mortos=19 dado=1231 tomado=28 mortes=0 itens=18 ouro=2923 seg=7
-EVENTO andar 42 (9k): mochila cheia: largou mail armor of entanglement
-EVENTO andar 42 (9k): jogou potion of paralytic gas em necromancer's skeleton
-EVENTO andar 42 (9k): comeu ration of food
-EVENTO andar 42 (9k): mochila cheia: largou fishing spear
-EVENTO andar 42 (9k): mochila cheia: largou throwing club
-EVENTO andar 42 (9k): mochila cheia: largou scimitar
-EVENTO andar 42 (9k): mochila cheia: largou war hammer
-EVENTO andar 42 (9k): TRAVOU (não achou a escada para 9l): desce pela escada
-JOGADOR andar=42 nome=9k nivel=21 vida=120 turnos=68 mortos=8 dado=686 tomado=5 mortes=0 itens=9 ouro=2923 seg=1
-EVENTO andar 43 (9l): mochila cheia: largou fishing spear
-EVENTO andar 43 (9l): mochila cheia: largou throwing club
-EVENTO andar 43 (9l): mochila cheia: largou war hammer
-EVENTO andar 43 (9l): comeu ration of food
-EVENTO andar 43 (9l): comeu ration of food
-JOGADOR andar=43 nome=9l nivel=22 vida=125 turnos=648 mortos=27 dado=1852 tomado=117 mortes=0 itens=10 ouro=2923 seg=13
-EVENTO andar 44 (9m): mochila cheia: largou mail armor of entanglement
-EVENTO andar 44 (9m): mochila cheia: largou corrupting crossbow
-EVENTO andar 44 (9m): mochila cheia: largou mail armor of entanglement
-EVENTO andar 44 (9m): comeu ration of food
-JOGADOR andar=44 nome=9m nivel=22 vida=125 turnos=263 mortos=16 dado=1210 tomado=0 mortes=0 itens=6 ouro=3068 seg=5
-EVENTO andar 45 (9n): comprou elixir of might por 900
-EVENTO andar 45 (9n): comprou scroll of upgrade por 1200
-EVENTO andar 45 (9n): comprou Fragmentos por 350
-EVENTO andar 45 (9n): mochila cheia: largou scale armor of anti-magic
-EVENTO andar 45 (9n): melhorou hand axe prodigiosa para +7
-EVENTO andar 45 (9n): comeu ration of food
-JOGADOR andar=45 nome=9n nivel=22 vida=125 turnos=400 mortos=28 dado=2031 tomado=78 mortes=0 itens=4 ouro=618 seg=6
-EVENTO andar 46 (9o): mochila cheia: largou mail armor of entanglement
-EVENTO andar 46 (9o): jogou potion of liquid flame em giant piranha
-EVENTO andar 46 (9o): comeu ration of food
-EVENTO andar 46 (9o): mochila cheia: largou scale armor of anti-magic
-EVENTO andar 46 (9o): bebeu potion of experience
-JOGADOR andar=46 nome=9o nivel=23 vida=130 turnos=245 mortos=19 dado=1585 tomado=11 mortes=0 itens=6 ouro=618 seg=4
-EVENTO andar 47 (9p): jogou potion of liquid flame em Senhor das Trevas
-EVENTO andar 47 (9p): comeu ration of food
-EVENTO andar 47 (9p): mochila cheia: largou Armadura da Tempestade
-EVENTO andar 47 (9p): mochila cheia: largou mail armor of entanglement
-JOGADOR andar=47 nome=9p nivel=24 vida=135 turnos=246 mortos=35 dado=3025 tomado=48 mortes=0 itens=15 ouro=1083 seg=7
-EVENTO andar 48 (9q): jogou potion of frost em Carcereiro das Correntes
-EVENTO andar 48 (9q): mochila cheia: largou scale armor of anti-magic
-EVENTO andar 48 (9q): mochila cheia: largou whip
-EVENTO andar 48 (9q): ABRIU porta trancada
-EVENTO andar 48 (9q): desmontou itens: +27 fragmentos (tem 64)
-EVENTO andar 48 (9q): FORJOU hand axe prodigiosa para Épico
-EVENTO andar 48 (9q): FORJOU leather armor of potential para Épico
-EVENTO andar 48 (9q): ALQUIMIA: fez meat pie
-EVENTO andar 48 (9q): comeu ration of food
-JOGADOR andar=48 nome=9q nivel=24 vida=135 turnos=271 mortos=13 dado=931 tomado=0 mortes=0 itens=10 ouro=1323 seg=6
-JOGADOR andar=49 nome=9r nivel=24 vida=135 turnos=191 mortos=11 dado=623 tomado=22 mortes=0 itens=0 ouro=1323 seg=4
-EVENTO andar 50 (9s): comeu ration of food
-EVENTO andar 50 (9s): mochila cheia: largou throwing spear
-EVENTO andar 50 (9s): melhorou leather armor of potential para +7
-EVENTO andar 50 (9s): ABRIU porta trancada
-EVENTO andar 50 (9s): usou scroll of mirror image contra Carcereiro das Correntes
-EVENTO andar 50 (9s): mochila cheia: largou leather armor
-JOGADOR andar=50 nome=9s nivel=24 vida=135 turnos=302 mortos=13 dado=809 tomado=43 mortes=0 itens=14 ouro=2467 seg=4
-EVENTO andar 51 (9z1): mochila cheia: largou whip
-EVENTO andar 51 (9z1): melhorou hand axe para +8
-EVENTO andar 51 (9z1): melhorou leather armor para +8
-EVENTO andar 51 (9z1): comeu ration of food
-EVENTO andar 51 (9z1): mochila cheia: largou leather armor
-EVENTO andar 51 (9z1): mochila cheia: largou whip
-EVENTO andar 51 (9z1): mochila cheia: largou whip
-EVENTO andar 51 (9z1): mochila cheia: largou corrupting crossbow
-EVENTO andar 51 (9z1): trocou de arma: wayward hand axe -> staff of magic missile +3
-EVENTO andar 51 (9z1): o jogo não deixou usar staff of magic missile
-EVENTO andar 51 (9z1): jogou potion of liquid flame em prison guard
-EVENTO andar 51 (9z1): TRAVOU (não conseguiu chegar à escada (alvo 577, herói em 1062)): desce pela escada
-JOGADOR andar=51 nome=9z1 nivel=24 vida=135 turnos=383 mortos=16 dado=1024 tomado=148 mortes=0 itens=11 ouro=2861 seg=9
-EVENTO andar 52 (10): comeu ration of food
-EVENTO andar 52 (10): TRAVOU (não achou a escada para 11): desce pela escada
-JOGADOR andar=52 nome=10 nivel=24 vida=135 turnos=81 mortos=5 dado=339 tomado=0 mortes=0 itens=0 ouro=3496 seg=1
-EVENTO andar 53 (11): mochila cheia: largou whip
-EVENTO andar 53 (11): foi ao povoado Caer Rhew
-JOGADOR andar=53 nome=11 nivel=24 vida=135 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=6 ouro=3496 seg=0
-EVENTO andar 0 (CaerRhew): mochila cheia: largou mail armor of overgrowth
-EVENTO andar 0 (CaerRhew): aceitou missão de Eithne, a Ferreira (Você tem 4 de 15.)
-EVENTO andar 0 (CaerRhew): comprou elixir of might por 450
-EVENTO andar 0 (CaerRhew): comprou scroll of upgrade por 600
-EVENTO andar 0 (CaerRhew): comprou Fragmentos por 175
-EVENTO andar 0 (CaerRhew): melhorou wayward hand axe para +9
-EVENTO andar 0 (CaerRhew): aceitou missão de Lorcan, o Caçador (Inimigos derrotados: 0 de 40.)
-EVENTO andar 0 (CaerRhew): aceitou missão de Saoirse, a Curandeira (Você tem 3 de 3.)
-EVENTO andar 0 (CaerRhew): CUMPRIU missão de Saoirse, a Curandeira
-EVENTO andar 0 (CaerRhew): voltou do povoado
-JOGADOR andar=0 nome=CaerRhew nivel=24 vida=135 turnos=73 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=2271 seg=0
-EVENTO andar 53 (11): voltou para um andar já visitado
-EVENTO andar 53 (11): vendeu ring of luck por 225
-EVENTO andar 53 (11): comprou potion of healing por 450
-EVENTO andar 53 (11): jogou potion of liquid flame em armored brute
-EVENTO andar 53 (11): trocou de arma: wayward hand axe -> staff of magic missile +3
-EVENTO andar 53 (11): trocou de arma: staff of magic missile -> wayward hand axe +9
-EVENTO andar 53 (11): melhorou leather armor para +9
-EVENTO andar 53 (11): mochila cheia: largou whip
-EVENTO andar 53 (11): trocou de arma: wayward hand axe -> staff of magic missile +3
-EVENTO andar 53 (11): trocou de arma: staff of magic missile -> wayward hand axe +9
-EVENTO andar 53 (11): comeu ration of food
-EVENTO andar 53 (11): ABRIU porta trancada
-EVENTO andar 53 (11): trocou de arma: wayward hand axe -> staff of magic missile +3
-EVENTO andar 53 (11): trocou de arma: staff of magic missile -> wayward hand axe +9
-EVENTO andar 53 (11): desmontou itens: +15 fragmentos (tem 29)
-EVENTO andar 53 (11): ABRIU porta trancada
-EVENTO andar 53 (11): ABRIU porta trancada
-EVENTO andar 53 (11): bebeu potion of experience
-EVENTO andar 53 (11): trocou de arma: wayward hand axe -> staff of magic missile +3
-EVENTO andar 53 (11): trocou de arma: staff of magic missile -> wayward hand axe +9
-EVENTO andar 53 (11): trocou de arma: wayward hand axe -> staff of magic missile +3
-EVENTO andar 53 (11): usou scroll of retribution contra gnoll shaman
-EVENTO andar 53 (11): trocou de arma: staff of magic missile -> wayward hand axe +9
-EVENTO andar 53 (11): mochila cheia: largou whip
-EVENTO andar 53 (11): mochila cheia: largou scale armor
-EVENTO andar 53 (11): comeu ration of food
-EVENTO andar 53 (11): jogou potion of frost em armored statue
-EVENTO andar 53 (11): mochila cheia: largou whip
-EVENTO andar 53 (11): trocou de arma: wayward hand axe -> staff of magic missile +3
-EVENTO andar 53 (11): mochila cheia: largou shocking round shield
-EVENTO andar 53 (11): trocou de arma: staff of magic missile -> wayward hand axe +9
-EVENTO andar 53 (11): trocou de arma: wayward hand axe -> staff of magic missile +3
-JOGADOR andar=53 nome=11 nivel=26 vida=145 turnos=559 mortos=21 dado=1795 tomado=189 mortes=0 itens=17 ouro=3127 seg=12
-EVENTO andar 54 (12): trocou de arma: staff of magic missile -> wayward hand axe +9
-EVENTO andar 54 (12): foi ao povoado Caer Rhew
-JOGADOR andar=54 nome=12 nivel=26 vida=145 turnos=9 mortos=0 dado=43 tomado=3 mortes=0 itens=0 ouro=3127 seg=0
-EVENTO andar 0 (CaerRhew): CUMPRIU missão de Eithne, a Ferreira
-EVENTO andar 0 (CaerRhew): mochila cheia: largou plate armor of displacement
-EVENTO andar 0 (CaerRhew): voltou do povoado
-JOGADOR andar=0 nome=CaerRhew nivel=26 vida=145 turnos=42 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=3127 seg=0
-EVENTO andar 54 (12): voltou para um andar já visitado
-EVENTO andar 54 (12): melhorou wayward hand axe para +10
-EVENTO andar 54 (12): mochila cheia: largou scale armor
-EVENTO andar 54 (12): bebeu potion of strength
-EVENTO andar 54 (12): trocou de arma: wayward hand axe -> staff of magic missile +3
-EVENTO andar 54 (12): trocou de arma: staff of magic missile -> wayward hand axe +10
-EVENTO andar 54 (12): trocou de arma: wayward hand axe -> staff of magic missile +3
-EVENTO andar 54 (12): trocou de arma: staff of magic missile -> wayward hand axe +10
-EVENTO andar 54 (12): comeu ration of food
-EVENTO andar 54 (12): mochila cheia: largou scale armor of anti-entropy
-EVENTO andar 54 (12): mochila cheia: largou scale armor
-EVENTO andar 54 (12): mochila cheia: largou scale armor
-EVENTO andar 54 (12): trocou de arma: wayward hand axe -> staff of magic missile +3
-EVENTO andar 54 (12): trocou de arma: staff of magic missile -> wayward hand axe +10
-EVENTO andar 54 (12): jogou potion of frost em DM-200
-EVENTO andar 54 (12): trocou de arma: wayward hand axe -> staff of magic missile +3
-EVENTO andar 54 (12): trocou de arma: staff of magic missile -> wayward hand axe +10
-JOGADOR andar=54 nome=12 nivel=27 vida=150 turnos=357 mortos=12 dado=1503 tomado=116 mortes=0 itens=7 ouro=3487 seg=5
-EVENTO andar 55 (13): comprou scroll of upgrade por 1800
-EVENTO andar 55 (13): comprou elixir of might por 1350
-EVENTO andar 55 (13): melhorou leather armor para +10
-EVENTO andar 55 (13): trocou de arma: wayward hand axe -> staff of magic missile +3
-EVENTO andar 55 (13): trocou de arma: staff of magic missile -> wayward hand axe +10
-EVENTO andar 55 (13): trocou de arma: wayward hand axe -> staff of magic missile +3
-EVENTO andar 55 (13): trocou de arma: staff of magic missile -> wayward hand axe +10
-EVENTO andar 55 (13): mochila cheia: largou scale armor
-EVENTO andar 55 (13): mochila cheia: largou scale armor
-EVENTO andar 55 (13): melhorou wayward hand axe para +11
-EVENTO andar 55 (13): trocou de arma: wayward hand axe -> staff of magic missile +3
-EVENTO andar 55 (13): trocou de arma: staff of magic missile -> wayward hand axe +11
-EVENTO andar 55 (13): comeu ration of food
-EVENTO andar 55 (13): trocou de arma: wayward hand axe -> staff of magic missile +3
-EVENTO andar 55 (13): trocou de arma: staff of magic missile -> wayward hand axe +11
-EVENTO andar 55 (13): trocou de arma: wayward hand axe -> staff of magic missile +3
-EVENTO andar 55 (13): mochila cheia: largou scale armor
-EVENTO andar 55 (13): mochila cheia: largou lucky flail
-EVENTO andar 55 (13): trocou de arma: staff of magic missile -> wayward hand axe +11
-EVENTO andar 55 (13): trocou de arma: wayward hand axe -> staff of magic missile +3
-EVENTO andar 55 (13): mochila cheia: largou wayward hand axe
-EVENTO andar 55 (13): comeu ration of food
-EVENTO andar 55 (13): situação: descanso, alvo 953, herói em 996, vida 96/150
-EVENTO andar 55 (13): comeu ration of food
-EVENTO andar 55 (13): ABRIU porta trancada
-EVENTO andar 55 (13): mochila cheia: largou scale armor of anti-entropy
-EVENTO andar 55 (13): mochila cheia: largou mail armor of anti-magic
-EVENTO andar 55 (13): mochila cheia: largou heavy boomerang
-EVENTO andar 55 (13): mochila cheia: largou scale armor
-EVENTO andar 55 (13): mochila cheia: largou wayward hand axe
-JOGADOR andar=55 nome=13 nivel=28 vida=155 turnos=983 mortos=20 dado=2262 tomado=165 mortes=0 itens=22 ouro=1388 seg=15
-EVENTO andar 56 (14): foi ao povoado Caer Rhew
-JOGADOR andar=56 nome=14 nivel=28 vida=155 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1388 seg=0
-EVENTO andar 0 (CaerRhew): comeu ration of food
-EVENTO andar 0 (CaerRhew): CUMPRIU missão de Lorcan, o Caçador
-EVENTO andar 0 (CaerRhew): mochila cheia: largou scale armor
-EVENTO andar 0 (CaerRhew): voltou do povoado
-JOGADOR andar=0 nome=CaerRhew nivel=28 vida=155 turnos=37 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1388 seg=0
-EVENTO andar 56 (14): voltou para um andar já visitado
-EVENTO andar 56 (14): mochila cheia: largou plate armor of displacement
-EVENTO andar 56 (14): comeu ration of food
-EVENTO andar 56 (14): ABRIU porta trancada
-JOGADOR andar=56 nome=14 nivel=28 vida=155 turnos=550 mortos=21 dado=2751 tomado=285 mortes=0 itens=4 ouro=1388 seg=10
-EVENTO andar 57 (14a): comeu ration of food
-EVENTO andar 57 (14a): TRAVOU (não achou a escada para 14b): desce pela escada
-JOGADOR andar=57 nome=14a nivel=29 vida=160 turnos=50 mortos=5 dado=643 tomado=28 mortes=0 itens=0 ouro=1388 seg=1
-EVENTO andar 58 (14b): desmontou itens: +26 fragmentos (tem 40)
-EVENTO andar 58 (14b): FORJOU staff of magic missile para Raro
-EVENTO andar 58 (14b): comeu ration of food
-EVENTO andar 58 (14b): melhorou staff of magic missile para +2
-EVENTO andar 58 (14b): MORREU (nível 29, perto de ninguém, fazendo descer, Log Accuracy Tenacity chão:14)
-EVENTO andar 58 (14b): bebeu Poção de Cura com 41/160 contra DM-200
-EVENTO andar 58 (14b): comeu ration of food
-EVENTO andar 58 (14b): situação: luta com DM-200, alvo 450, herói em 528, vida 158/160
-JOGADOR andar=58 nome=14b nivel=29 vida=160 turnos=665 mortos=28 dado=3119 tomado=313 mortes=1 itens=8 ouro=1388 seg=15
-EVENTO andar 59 (14c): ABRIU porta trancada
-EVENTO andar 59 (14c): mochila cheia: largou heavy boomerang
-EVENTO andar 59 (14c): comeu ration of food
-JOGADOR andar=59 nome=14c nivel=29 vida=160 turnos=250 mortos=14 dado=1572 tomado=25 mortes=0 itens=6 ouro=2365 seg=6
-JOGADOR andar=60 nome=14d nivel=29 vida=160 turnos=228 mortos=14 dado=1901 tomado=49 mortes=0 itens=2 ouro=2365 seg=5
-EVENTO andar 61 (14e): comeu ration of food
-EVENTO andar 61 (14e): ABRIU porta trancada
-EVENTO andar 61 (14e): comeu ration of food
-JOGADOR andar=61 nome=14e nivel=29 vida=160 turnos=475 mortos=23 dado=3010 tomado=127 mortes=0 itens=2 ouro=3340 seg=15
-EVENTO andar 62 (14f): TRAVOU (não achou a escada para 14g): desce pela escada
-JOGADOR andar=62 nome=14f nivel=29 vida=160 turnos=76 mortos=5 dado=538 tomado=0 mortes=0 itens=0 ouro=3340 seg=2
-EVENTO andar 63 (14g): comeu ration of food
-EVENTO andar 63 (14g): mochila cheia: largou sai
-EVENTO andar 63 (14g): mochila cheia: largou scale armor of multiplicity
-EVENTO andar 63 (14g): ABRIU porta trancada
-EVENTO andar 63 (14g): ABRIU porta trancada
-EVENTO andar 63 (14g): ABRIU porta trancada
-EVENTO andar 63 (14g): ABRIU porta trancada
-EVENTO andar 63 (14g): ABRIU porta trancada
-JOGADOR andar=63 nome=14g nivel=29 vida=160 turnos=364 mortos=14 dado=1852 tomado=68 mortes=0 itens=5 ouro=4090 seg=11
-EVENTO andar 64 (14h): comeu candy cane
-EVENTO andar 64 (14h): ABRIU porta trancada
-EVENTO andar 64 (14h): comeu candy cane
-JOGADOR andar=64 nome=14h nivel=29 vida=160 turnos=357 mortos=12 dado=1563 tomado=127 mortes=0 itens=0 ouro=4090 seg=10
-EVENTO andar 65 (14i): bebeu Poção de Cura com 55/160 contra Goblin
-EVENTO andar 65 (14i): TRAVOU (não conseguiu chegar à escada (alvo 168, herói em 223)): desce pela escada
-JOGADOR andar=65 nome=14i nivel=30 vida=165 turnos=61 mortos=1 dado=110 tomado=105 mortes=0 itens=2 ouro=4090 seg=3
-EVENTO andar 66 (14j): comeu candy cane
-JOGADOR andar=66 nome=14j nivel=30 vida=165 turnos=409 mortos=20 dado=2640 tomado=189 mortes=0 itens=2 ouro=4090 seg=9
-EVENTO andar 67 (14k): ABRIU porta trancada
-EVENTO andar 67 (14k): comeu candy cane
-EVENTO andar 67 (14k): TRAVOU (não achou a escada para 14l): desce pela escada
-JOGADOR andar=67 nome=14k nivel=30 vida=165 turnos=101 mortos=6 dado=664 tomado=53 mortes=0 itens=5 ouro=4090 seg=2
-EVENTO andar 68 (14l): ABRIU porta trancada
-EVENTO andar 68 (14l): desmontou itens: +23 fragmentos (tem 23)
-EVENTO andar 68 (14l): comeu candy cane
-EVENTO andar 68 (14l): TRAVOU (não conseguiu chegar à escada (alvo 552, herói em 849)): desce pela escada
-JOGADOR andar=68 nome=14l nivel=30 vida=165 turnos=548 mortos=20 dado=2527 tomado=191 mortes=0 itens=4 ouro=4409 seg=13
-EVENTO andar 69 (14m): comeu candy cane
-JOGADOR andar=69 nome=14m nivel=30 vida=165 turnos=199 mortos=8 dado=994 tomado=126 mortes=0 itens=2 ouro=4409 seg=4
-EVENTO andar 70 (14n): comeu candy cane
-JOGADOR andar=70 nome=14n nivel=30 vida=165 turnos=289 mortos=15 dado=1520 tomado=66 mortes=0 itens=0 ouro=4741 seg=6
-EVENTO andar 71 (14o): comeu chargrilled meat
-EVENTO andar 71 (14o): bebeu Poção de Cura com 37/165 contra Goblin
-EVENTO andar 71 (14o): comeu chargrilled meat
-JOGADOR andar=71 nome=14o nivel=30 vida=165 turnos=435 mortos=19 dado=2361 tomado=377 mortes=0 itens=3 ouro=6834 seg=12
-EVENTO andar 72 (14p): comeu chargrilled meat
-EVENTO andar 72 (14p): TRAVOU (não achou a escada para 14q): desce pela escada
-JOGADOR andar=72 nome=14p nivel=30 vida=165 turnos=72 mortos=4 dado=442 tomado=0 mortes=0 itens=0 ouro=6834 seg=1
-EVENTO andar 73 (14q): comeu chargrilled meat
-EVENTO andar 73 (14q): mochila cheia: largou scale armor
-JOGADOR andar=73 nome=14q nivel=31 vida=170 turnos=229 mortos=8 dado=1061 tomado=53 mortes=0 itens=1 ouro=8452 seg=6
-EVENTO andar 74 (14r): bebeu Poção de Cura com 53/170 contra Tarantula
-EVENTO andar 74 (14r): comeu chargrilled meat
-EVENTO andar 74 (14r): jogou potion of paralytic gas em Vampire
-EVENTO andar 74 (14r): jogou potion of paralytic gas em Vampire
-EVENTO andar 74 (14r): comeu chargrilled meat
-EVENTO andar 74 (14r): comeu chargrilled meat
-EVENTO andar 74 (14r): comeu chargrilled meat
-EVENTO andar 74 (14r): ABRIU porta trancada
-EVENTO andar 74 (14r): comeu chargrilled meat
-EVENTO andar 74 (14r): situação: descer, alvo 315, herói em 414, vida 145/170
-EVENTO andar 74 (14r): TRAVOU (não conseguiu chegar à escada (alvo 315, herói em 414)): desce pela escada
-JOGADOR andar=74 nome=14r nivel=31 vida=170 turnos=708 mortos=23 dado=2879 tomado=325 mortes=0 itens=10 ouro=9200 seg=16
-EVENTO andar 75 (14s): comprou elixir of might por 1350
-EVENTO andar 75 (14s): comprou scroll of upgrade por 1800
-EVENTO andar 75 (14s): comprou Fragmentos por 525
-EVENTO andar 75 (14s): comeu chargrilled meat
-EVENTO andar 75 (14s): comeu chargrilled meat
-EVENTO andar 75 (14s): comeu chargrilled meat
-EVENTO andar 75 (14s): comeu chargrilled meat
-EVENTO andar 75 (14s): TRAVOU (não conseguiu chegar à escada (alvo 414, herói em 1068)): desce pela escada
-JOGADOR andar=75 nome=14s nivel=31 vida=170 turnos=535 mortos=7 dado=1036 tomado=150 mortes=0 itens=0 ouro=5525 seg=8
-EVENTO andar 76 (14t): comeu chargrilled meat
-EVENTO andar 76 (14t): ABRIU porta trancada
-EVENTO andar 76 (14t): comeu chargrilled meat
-EVENTO andar 76 (14t): TRAVOU (não conseguiu chegar à escada (alvo 358, herói em 241)): desce pela escada
-JOGADOR andar=76 nome=14t nivel=31 vida=170 turnos=384 mortos=14 dado=2121 tomado=238 mortes=0 itens=4 ouro=5525 seg=9
-EVENTO andar 77 (14u): mochila cheia: largou sai
-EVENTO andar 77 (14u): comeu meat pie
-EVENTO andar 77 (14u): bebeu potion of strength
-EVENTO andar 77 (14u): bebeu potion of strength
-EVENTO andar 77 (14u): jogou potion of toxic gas em gnoll shaman
-EVENTO andar 77 (14u): jogou potion of toxic gas em gnoll shaman
-EVENTO andar 77 (14u): MORREU (nível 31, perto de gnoll shaman, fazendo esperar, PactCopy Log Accuracy Tenacity WellFed chão:9)
-EVENTO andar 77 (14u): MORREU (nível 31, perto de gnoll shaman, fazendo esperar, BlueShaman PactCopy Log Accuracy Tenacity WellFed chão:9)
-EVENTO andar 77 (14u): ABRIU porta trancada
-EVENTO andar 77 (14u): ABRIU porta trancada
-EVENTO andar 77 (14u): situação: luta com giant piranha, alvo 1585, herói em 1428, vida 167/170
-JOGADOR andar=77 nome=14u nivel=31 vida=170 turnos=626 mortos=34 dado=4262 tomado=492 mortes=2 itens=13 ouro=6028 seg=17
-EVENTO andar 78 (15): MORREU (nível 31, perto de DM-300, fazendo luta com DM-300, DM300 Log Accuracy Tenacity LockedFloor chão:20)
-EVENTO andar 78 (15): MORREU (nível 31, perto de DM-300, fazendo luta com DM-300, DM300 Log Accuracy Tenacity LockedFloor chão:20)
-EVENTO andar 78 (15): MORREU (nível 31, perto de DM-300, fazendo luta com DM-300, DM300 Log Accuracy Tenacity LockedFloor chão:20)
-EVENTO andar 78 (15): MORREU (nível 31, perto de DM-300, fazendo luta com DM-300, DM300 Log Accuracy Tenacity LockedFloor chão:20)
-EVENTO andar 78 (15): MORREU (nível 31, perto de DM-300, fazendo luta com DM-300, DM300 Log Accuracy Tenacity LockedFloor chão:20)
-EVENTO andar 78 (15): MORREU (nível 31, perto de DM-300, fazendo luta com DM-300, DM300 Log Accuracy Tenacity LockedFloor chão:20)
-EVENTO andar 78 (15): MORREU (nível 31, perto de DM-300, fazendo luta com DM-300, DM300 Log Accuracy Tenacity LockedFloor chão:20)
-EVENTO andar 78 (15): MORREU (nível 31, perto de DM-300, fazendo luta com DM-300, DM300 Log Accuracy Tenacity LockedFloor chão:20)
-EVENTO andar 78 (15): MORREU (nível 31, perto de DM-300, fazendo luta com DM-300, DM300 Log Accuracy Tenacity LockedFloor chão:20)
-EVENTO andar 78 (15): MORREU (nível 31, perto de DM-300, fazendo luta com DM-300, DM300 Log Accuracy Tenacity LockedFloor chão:20)
-EVENTO andar 78 (15): MORREU (nível 31, perto de DM-300, fazendo luta com DM-300, DM300 Log Accuracy Tenacity LockedFloor chão:20)
-EVENTO andar 78 (15): MORREU (nível 31, perto de DM-300, fazendo luta com DM-300, DM300 Log Accuracy Tenacity LockedFloor chão:20)
-EVENTO andar 78 (15): TRAVOU (morreu 12 vezes aqui (último: DM-300)): desce pela escada
-JOGADOR andar=78 nome=15 nivel=31 vida=170 turnos=330 mortos=0 dado=317 tomado=617 mortes=12 itens=0 ouro=6028 seg=8
-EVENTO andar 79 (16): foi ao povoado Camulodun
-JOGADOR andar=79 nome=16 nivel=31 vida=170 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=6028 seg=0
-EVENTO andar 0 (Camulodun): comeu ration of food
-EVENTO andar 0 (Camulodun): comeu ration of food
-EVENTO andar 0 (Camulodun): situação: descanso, alvo 400, herói em 400, vida 114/170, povoado: volta para 16
-EVENTO andar 0 (Camulodun): comeu ration of food
-EVENTO andar 0 (Camulodun): aceitou missão de Capitão Cathal (Inimigos derrotados: 0 de 50.)
-EVENTO andar 0 (Camulodun): aceitou missão de Dama Fionnuala (Você tem 6028 de ouro.)
-EVENTO andar 0 (Camulodun): CUMPRIU missão de Dama Fionnuala
-EVENTO andar 0 (Camulodun): bebeu potion of strength
-EVENTO andar 0 (Camulodun): comprou elixir of might por 450
-EVENTO andar 0 (Camulodun): comprou Fragmentos por 175
-EVENTO andar 0 (Camulodun): aceitou missão de Orla, a Bibliotecária (Você tem 0 de 3.)
-EVENTO andar 0 (Camulodun): voltou do povoado
-JOGADOR andar=0 nome=Camulodun nivel=31 vida=170 turnos=922 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=4803 seg=11
-EVENTO andar 79 (16): voltou para um andar já visitado
-EVENTO andar 79 (16): comprou potion of healing por 600
-EVENTO andar 79 (16): comprou potion of healing por 600
-EVENTO andar 79 (16): comeu ration of food
-EVENTO andar 79 (16): comeu ration of food
-EVENTO andar 79 (16): comeu ration of food
-EVENTO andar 79 (16): situação: descanso, alvo 1537, herói em 1599, vida 128/175
-EVENTO andar 79 (16): bebeu Poção de Cura com 48/175 contra dwarven ghoul
-EVENTO andar 79 (16): bebeu Poção de Cura com 64/189 contra dwarven ghoul
-EVENTO andar 79 (16): comeu ration of food
-EVENTO andar 79 (16): MORREU (nível 33, perto de Monge Gélido, fazendo luta com Monge Gélido, PactCopy FrostMonk PactCopy BronzeColossus PactCopy Log Accuracy Tenacity HolyWeapon Chill chão:6)
-EVENTO andar 79 (16): MORREU (nível 33, perto de Monge Gélido, fazendo luta com Monge Gélido, PactCopy FrostMonk PactCopy BronzeColossus PactCopy Log Accuracy Tenacity HolyWeapon Chill chão:6)
-EVENTO andar 79 (16): ABRIU porta trancada
-EVENTO andar 79 (16): mochila cheia: largou flail
-EVENTO andar 79 (16): comeu ration of food
-EVENTO andar 79 (16): bebeu Poção de Cura com 71/213 contra dwarf warlock
-JOGADOR andar=79 nome=16 nivel=34 vida=213 turnos=1434 mortos=49 dado=9448 tomado=1584 mortes=2 itens=4 ouro=5698 seg=30
-EVENTO andar 80 (17): mochila cheia: largou greatshield pressurizada
-EVENTO andar 80 (17): melhorou staff of magic missile para +3
-EVENTO andar 80 (17): mochila cheia: largou flail
-EVENTO andar 80 (17): mochila cheia: largou throwing spear
-EVENTO andar 80 (17): ABRIU porta trancada
-EVENTO andar 80 (17): mochila cheia: largou war scythe
-EVENTO andar 80 (17): mochila cheia: largou force cube
-EVENTO andar 80 (17): comeu ration of food
-EVENTO andar 80 (17): mochila cheia: largou flail
-EVENTO andar 80 (17): comeu ration of food
-EVENTO andar 80 (17): mochila cheia: largou force cube
-JOGADOR andar=80 nome=17 nivel=35 vida=219 turnos=769 mortos=21 dado=4453 tomado=303 mortes=0 itens=24 ouro=7181 seg=16
-EVENTO andar 81 (18): foi ao povoado Carn Dubh
-JOGADOR andar=81 nome=18 nivel=35 vida=219 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=7181 seg=0
-EVENTO andar 0 (CarnDubh): comeu ration of food
-EVENTO andar 0 (CarnDubh): situação: falar com Irmão Fergus, alvo 306, herói em 503, vida 219/219, povoado: volta para 18
-EVENTO andar 0 (CarnDubh): comeu ration of food
-EVENTO andar 0 (CarnDubh): situação: falar com Irmão Fergus, alvo 306, herói em 503, vida 219/219, povoado: volta para 18
-EVENTO andar 0 (CarnDubh): situação: falar com Irmão Fergus, alvo 306, herói em 503, vida 219/219, povoado: volta para 18
-EVENTO andar 0 (CarnDubh): comeu ration of food
-EVENTO andar 0 (CarnDubh): situação: esperar, alvo 306, herói em 503, vida 219/219, povoado: volta para 18
-EVENTO andar 0 (CarnDubh): situação: esperar, alvo 306, herói em 503, vida 219/219, povoado: volta para 18
-EVENTO andar 0 (CarnDubh): comeu ration of food
-EVENTO andar 0 (CarnDubh): situação: falar com Irmão Fergus, alvo 306, herói em 503, vida 219/219, povoado: volta para 18
-EVENTO andar 0 (CarnDubh): comeu candy cane
-EVENTO andar 0 (CarnDubh): situação: falar com Irmão Fergus, alvo 306, herói em 503, vida 219/219, povoado: volta para 18
-EVENTO andar 0 (CarnDubh): situação: falar com Irmão Fergus, alvo 306, herói em 503, vida 219/219, povoado: volta para 18
-EVENTO andar 0 (CarnDubh): comeu candy cane
-EVENTO andar 0 (CarnDubh): TRAVOU (andar longo demais): desce pela escada
-JOGADOR andar=0 nome=CarnDubh nivel=35 vida=219 turnos=1538 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=7181 seg=69
-EVENTO andar 82 (19): foi ao povoado Carn Dubh
-JOGADOR andar=82 nome=19 nivel=35 vida=219 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=7181 seg=0
-EVENTO andar 0 (CarnDubh): comprou ration of food por 150
-EVENTO andar 0 (CarnDubh): comprou ration of food por 150
-EVENTO andar 0 (CarnDubh): situação: falar com Irmão Fergus, alvo 306, herói em 503, vida 219/219, povoado: volta para 19
-EVENTO andar 0 (CarnDubh): comeu candy cane
-EVENTO andar 0 (CarnDubh): situação: falar com Irmão Fergus, alvo 306, herói em 503, vida 219/219, povoado: volta para 19
-EVENTO andar 0 (CarnDubh): situação: falar com Irmão Fergus, alvo 306, herói em 503, vida 219/219, povoado: volta para 19
-EVENTO andar 0 (CarnDubh): comeu candy cane
-EVENTO andar 0 (CarnDubh): situação: falar com Irmão Fergus, alvo 306, herói em 503, vida 219/219, povoado: volta para 19
-EVENTO andar 0 (CarnDubh): comeu ration of food
-EVENTO andar 0 (CarnDubh): situação: esperar, alvo 306, herói em 503, vida 219/219, povoado: volta para 19
-EVENTO andar 0 (CarnDubh): situação: esperar, alvo 306, herói em 503, vida 219/219, povoado: volta para 19
-EVENTO andar 0 (CarnDubh): comeu ration of food
-EVENTO andar 0 (CarnDubh): situação: falar com Irmão Fergus, alvo 306, herói em 503, vida 219/219, povoado: volta para 19
-EVENTO andar 0 (CarnDubh): situação: falar com Irmão Fergus, alvo 306, herói em 503, vida 219/219, povoado: volta para 19
-EVENTO andar 0 (CarnDubh): TRAVOU (andar longo demais): desce pela escada
-JOGADOR andar=0 nome=CarnDubh nivel=35 vida=219 turnos=1532 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=6881 seg=70
-EVENTO andar 83 (19a): foi ao povoado Carn Dubh
-JOGADOR andar=83 nome=19a nivel=35 vida=219 turnos=1 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=6881 seg=0
-EVENTO andar 0 (CarnDubh): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 0 (CarnDubh): mochila (39/41): WandOfFireblast Vampire WandOfBlastWave Vampire WandOfLightning WandOfLightning WandOfMagicMissile Void WindWand WandOfFireblast WandOfLivingEarth WandOfPrismaticLight WandOfMagicMissile WandOfLightning WandOfMagicMissile ChaliceOfBlood SandalsOfNature UnstableSpellbook PotionOfLevitation ElixirOfMight PotionOfMindVision PotionOfPurity Seed ScrollOfRemoveCurse StoneOfEnchantment Ankh Ankh Stylus Torch TrinketCatalyst Fragments Bomb DoubleBomb Flashbang Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
-EVENTO andar 0 (CarnDubh): comeu ration of food
-EVENTO andar 0 (CarnDubh): situação: falar com Irmão Fergus, alvo 306, herói em 503, vida 219/219, povoado: volta para 19a
-EVENTO andar 0 (CarnDubh): situação: falar com Irmão Fergus, alvo 306, herói em 503, vida 219/219, povoado: volta para 19a
-EVENTO andar 0 (CarnDubh): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 0 (CarnDubh): mochila (39/41): WandOfFireblast Vampire WandOfBlastWave Vampire WandOfLightning WandOfLightning WandOfMagicMissile Void WindWand WandOfFireblast WandOfLivingEarth WandOfPrismaticLight WandOfMagicMissile WandOfLightning WandOfMagicMissile ChaliceOfBlood SandalsOfNature UnstableSpellbook PotionOfLevitation ElixirOfMight PotionOfMindVision PotionOfPurity Seed ScrollOfRemoveCurse StoneOfEnchantment Ankh Ankh Stylus Torch TrinketCatalyst Fragments Bomb DoubleBomb Flashbang Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
-EVENTO andar 0 (CarnDubh): comeu ration of food
-EVENTO andar 0 (CarnDubh): situação: falar com Irmão Fergus, alvo 306, herói em 503, vida 219/219, povoado: volta para 19a
-EVENTO andar 0 (CarnDubh): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 0 (CarnDubh): mochila (39/41): WandOfFireblast Vampire WandOfBlastWave Vampire WandOfLightning WandOfLightning WandOfMagicMissile Void WindWand WandOfFireblast WandOfLivingEarth WandOfPrismaticLight WandOfMagicMissile WandOfLightning WandOfMagicMissile ChaliceOfBlood SandalsOfNature UnstableSpellbook PotionOfLevitation ElixirOfMight PotionOfMindVision PotionOfPurity Seed ScrollOfRemoveCurse StoneOfEnchantment Ankh Ankh Stylus Torch TrinketCatalyst Fragments Bomb DoubleBomb Flashbang Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
-EVENTO andar 0 (CarnDubh): comeu ration of food
-EVENTO andar 0 (CarnDubh): situação: falar com Irmão Fergus, alvo 306, herói em 503, vida 219/219, povoado: volta para 19a
-EVENTO andar 0 (CarnDubh): situação: falar com Irmão Fergus, alvo 306, herói em 503, vida 219/219, povoado: volta para 19a
-EVENTO andar 0 (CarnDubh): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 0 (CarnDubh): comeu ration of food
-EVENTO andar 0 (CarnDubh): situação: falar com Irmão Fergus, alvo 306, herói em 503, vida 219/219, povoado: volta para 19a
-EVENTO andar 0 (CarnDubh): situação: falar com Irmão Fergus, alvo 306, herói em 503, vida 219/219, povoado: volta para 19a
-EVENTO andar 0 (CarnDubh): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 0 (CarnDubh): comeu ration of food
-EVENTO andar 0 (CarnDubh): lento: 10359 quadros, 5178 decisões, relógio 32030, pronto=false ação=- fazendo esperar alvo 306 herói em 503
-EVENTO andar 0 (CarnDubh): situação: falar com Irmão Fergus, alvo 306, herói em 503, vida 219/219, povoado: volta para 19a
-EVENTO andar 0 (CarnDubh): TRAVOU (andar longo demais): desce pela escada
-JOGADOR andar=0 nome=CarnDubh nivel=35 vida=219 turnos=1534 mortos=0 dado=0 tomado=5 mortes=0 itens=0 ouro=6881 seg=69
-EVENTO andar 84 (19b): foi ao povoado Carn Dubh
-JOGADOR andar=84 nome=19b nivel=35 vida=219 turnos=13 mortos=0 dado=48 tomado=0 mortes=0 itens=0 ouro=6881 seg=0
-EVENTO andar 0 (CarnDubh): CUMPRIU missão de Irmão Fergus
-EVENTO andar 0 (CarnDubh): voltou do povoado
-JOGADOR andar=0 nome=CarnDubh nivel=35 vida=219 turnos=43 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=6881 seg=0
-EVENTO andar 84 (19b): voltou para um andar já visitado
-EVENTO andar 84 (19b): foi ao povoado Camulodun
-JOGADOR andar=84 nome=19b nivel=35 vida=219 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=6881 seg=0
-EVENTO andar 0 (Camulodun): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 0 (Camulodun): mochila (40/41): WandOfFireblast Vampire WandOfBlastWave Vampire WandOfLightning WandOfLightning WandOfMagicMissile Void WindWand WandOfFireblast WandOfLivingEarth WandOfPrismaticLight WandOfMagicMissile WandOfLightning WandOfMagicMissile RingOfEvasion ChaliceOfBlood SandalsOfNature UnstableSpellbook PotionOfLevitation ElixirOfMight PotionOfMindVision PotionOfPurity Seed ScrollOfRemoveCurse StoneOfEnchantment Ankh Ankh Stylus Torch TrinketCatalyst Fragments Bomb DoubleBomb Flashbang Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
-EVENTO andar 0 (Camulodun): comeu ration of food
-EVENTO andar 0 (Camulodun): comprou ration of food por 150
-EVENTO andar 0 (Camulodun): comprou ration of food por 150
-EVENTO andar 0 (Camulodun): CUMPRIU missão de Capitão Cathal
-EVENTO andar 0 (Camulodun): voltou do povoado
-JOGADOR andar=0 nome=Camulodun nivel=35 vida=219 turnos=42 mortos=0 dado=0 tomado=3 mortes=0 itens=0 ouro=6581 seg=0
-EVENTO andar 84 (19b): voltou para um andar já visitado
-EVENTO andar 84 (19b): MORREU (nível 35, perto de Pukharj Guard, fazendo luta com Pukharj Guard, CustomMob CustomMob FrostMonk PactCopy PactCopy PactCopy Log Accuracy Tenacity HolyWeapon Chill chão:1)
-EVENTO andar 84 (19b): comeu ration of food
-EVENTO andar 84 (19b): TRAVOU (não achou a escada para 19c): desce pela escada
-JOGADOR andar=84 nome=19b nivel=36 vida=224 turnos=242 mortos=8 dado=1703 tomado=314 mortes=1 itens=2 ouro=8605 seg=5
-EVENTO andar 85 (19c): comprou ration of food por 600
-EVENTO andar 85 (19c): comprou ration of food por 600
-EVENTO andar 85 (19c): comprou elixir of might por 1800
-EVENTO andar 85 (19c): comprou scroll of upgrade por 2400
-EVENTO andar 85 (19c): comprou Fragmentos por 700
-EVENTO andar 85 (19c): bebeu Invisibilidade para fugir de dwarf warlock
-EVENTO andar 85 (19c): comeu ration of food
-EVENTO andar 85 (19c): comeu ration of food
-EVENTO andar 85 (19c): ABRIU porta trancada
-EVENTO andar 85 (19c): situação: luta com dwarf warlock, alvo 1591, herói em 1344, vida 87/224
-EVENTO andar 85 (19c): comeu ration of food
-EVENTO andar 85 (19c): MORREU (nível 36, perto de ninguém, fazendo luta com Master Warlock, Log Accuracy Tenacity Degrade HolyWeapon chão:1)
-EVENTO andar 85 (19c): MORREU (nível 36, perto de Master Warlock, fazendo luta com Master Warlock, Log Accuracy Tenacity chão:9)
-EVENTO andar 85 (19c): MORREU (nível 36, perto de Master Warlock, fazendo luta com Master Warlock, Log Accuracy Tenacity chão:9)
-EVENTO andar 85 (19c): comeu ration of food
-EVENTO andar 85 (19c): mochila cheia: largou flail
-EVENTO andar 85 (19c): comeu candy cane
-EVENTO andar 85 (19c): situação: descanso, alvo 1626, herói em 2467, vida 128/224
-EVENTO andar 85 (19c): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 85 (19c): mochila (39/41): WandOfFireblast Vampire WandOfBlastWave Vampire WandOfLightning WandOfLightning WandOfMagicMissile Void WindWand WandOfFireblast WandOfLivingEarth WandOfPrismaticLight WandOfMagicMissile WandOfLightning WandOfMagicMissile RingOfEvasion ChaliceOfBlood SandalsOfNature UnstableSpellbook PotionOfLevitation ElixirOfMight PotionOfMindVision PotionOfPurity Seed StoneOfEnchantment Ankh Ankh Stylus Torch TrinketCatalyst Fragments Bomb DoubleBomb Flashbang Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
-EVENTO andar 85 (19c): comeu ration of food
-EVENTO andar 85 (19c): MORREU (nível 36, perto de Master Warlock, fazendo luta com Master Warlock, Log Accuracy Tenacity Degrade chão:14)
-EVENTO andar 85 (19c): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 85 (19c): mochila (40/41): WandOfFireblast Vampire WandOfBlastWave Vampire WandOfLightning WandOfLightning WandOfMagicMissile Void WindWand WandOfFireblast WandOfLivingEarth WandOfPrismaticLight WandOfMagicMissile WandOfLightning WandOfMagicMissile RingOfEvasion ChaliceOfBlood SandalsOfNature UnstableSpellbook PotionOfLevitation ElixirOfMight PotionOfMindVision PotionOfPurity Seed ScrollOfRecharging StoneOfEnchantment Ankh Ankh Stylus Torch TrinketCatalyst Fragments Bomb DoubleBomb Flashbang Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
-EVENTO andar 85 (19c): comeu ration of food
-EVENTO andar 85 (19c): MORREU (nível 36, perto de dwarf warlock, fazendo luta com dwarf warlock, Log Accuracy Tenacity Degrade chão:29)
-EVENTO andar 85 (19c): situação: luta com Multi Elemental, alvo 999, herói em 1049, vida 82/224
-EVENTO andar 85 (19c): jogou potion of toxic gas em Multi Elemental
-JOGADOR andar=85 nome=19c nivel=36 vida=224 turnos=2349 mortos=54 dado=12595 tomado=2126 mortes=5 itens=14 ouro=2792 seg=45
-EVENTO andar 86 (19d): comeu ration of food
-EVENTO andar 86 (19d): jogou potion of liquid flame em giant piranha
-EVENTO andar 86 (19d): jogou potion of liquid flame em giant piranha
-EVENTO andar 86 (19d): MORREU (nível 36, perto de Arquibruxo Sombrio, fazendo luta com Arquibruxo Sombrio, Log Accuracy Tenacity Degrade chão:9)
-EVENTO andar 86 (19d): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 86 (19d): mochila (39/41): WandOfFireblast Vampire WandOfBlastWave Vampire WandOfLightning WandOfLightning WandOfMagicMissile Void WindWand WandOfFireblast WandOfLivingEarth WandOfPrismaticLight WandOfMagicMissile WandOfLightning WandOfMagicMissile RingOfEvasion ChaliceOfBlood SandalsOfNature UnstableSpellbook PotionOfLevitation ElixirOfMight PotionOfMindVision PotionOfPurity Seed StoneOfEnchantment Ankh Ankh Stylus Torch TrinketCatalyst Fragments Bomb DoubleBomb Flashbang Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
-EVENTO andar 86 (19d): comeu ration of food
-EVENTO andar 86 (19d): mochila cheia: largou plate armor
-EVENTO andar 86 (19d): MORREU (nível 36, perto de dwarf warlock, fazendo luta com dwarf warlock, PactCopy Log Accuracy Tenacity Degrade chão:9)
-EVENTO andar 86 (19d): MORREU (nível 36, perto de chaos elemental, fazendo luta com chaos elemental, ChaosElemental PactCopy gás:Regrowth gás:CorrosiveGas gás:ToxicGas Log Accuracy Tenacity Degrade Corrosion Roots chão:29)
-EVENTO andar 86 (19d): mochila cheia: largou war scythe
-EVENTO andar 86 (19d): comeu ration of food
-EVENTO andar 86 (19d): melhorou staff of magic missile para +4
-EVENTO andar 86 (19d): situação: descanso, alvo 124, herói em 124, vida 147/224
-EVENTO andar 86 (19d): comeu ration of food
-EVENTO andar 86 (19d): ABRIU porta trancada
-EVENTO andar 86 (19d): MORREU (nível 36, perto de dwarf warlock, fazendo luta com dwarf warlock, Log Accuracy Tenacity Degrade chão:20)
-EVENTO andar 86 (19d): MORREU (nível 36, perto de dwarf monk, fazendo luta com dwarf monk, Monk Log Accuracy Tenacity Degrade chão:9)
-EVENTO andar 86 (19d): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 86 (19d): mochila (41/41): WandOfFireblast Vampire WandOfBlastWave Vampire WandOfLightning WandOfLightning WandOfMagicMissile Void WindWand WandOfFireblast WandOfLivingEarth WandOfPrismaticLight WandOfMagicMissile WandOfLightning WandOfMagicMissile RingOfEvasion RingOfLuck ChaliceOfBlood SandalsOfNature UnstableSpellbook PotionOfLevitation ElixirOfMight PotionOfMindVision PotionOfPurity Seed ScrollOfTransmutation StoneOfEnchantment Ankh Ankh Stylus Torch TrinketCatalyst Fragments Bomb DoubleBomb Flashbang Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
-EVENTO andar 86 (19d): mochila cheia: comeu a ração na hora
-EVENTO andar 86 (19d): ABRIU porta trancada
-EVENTO andar 86 (19d): MORREU (nível 36, perto de dwarf monk, fazendo luta com dwarf monk, Monk PactCopy Log Accuracy Tenacity chão:1)
-EVENTO andar 86 (19d): mochila cheia: largou plate armor
-JOGADOR andar=86 nome=19d nivel=36 vida=224 turnos=1454 mortos=34 dado=8437 tomado=1575 mortes=6 itens=14 ouro=2792 seg=27
-EVENTO andar 87 (19e): TRAVOU (não conseguiu chegar à escada (alvo 275, herói em 948)): desce pela escada
-JOGADOR andar=87 nome=19e nivel=36 vida=224 turnos=106 mortos=1 dado=251 tomado=98 mortes=0 itens=1 ouro=2792 seg=2
-EVENTO andar 88 (19f): jogou potion of frost em Colosso de Bronze
-EVENTO andar 88 (19f): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 88 (19f): mochila (40/41): WandOfFireblast Vampire WandOfBlastWave Vampire WandOfLightning WandOfLightning WandOfMagicMissile Void WindWand WandOfFireblast WandOfLivingEarth WandOfPrismaticLight WandOfMagicMissile WandOfLightning WandOfMagicMissile RingOfEvasion RingOfLuck ChaliceOfBlood SandalsOfNature UnstableSpellbook PotionOfLevitation ElixirOfMight PotionOfMindVision PotionOfPurity Seed StoneOfEnchantment Ankh Ankh Stylus Torch TrinketCatalyst Fragments Bomb DoubleBomb Flashbang Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
-EVENTO andar 88 (19f): comeu ration of food
-EVENTO andar 88 (19f): MORREU (nível 36, perto de dwarf warlock, fazendo luta com dwarf warlock, Log Accuracy Tenacity Degrade chão:14)
-EVENTO andar 88 (19f): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 88 (19f): mochila (41/41): WandOfFireblast Vampire WandOfBlastWave Vampire WandOfLightning WandOfLightning WandOfMagicMissile Void WindWand WandOfFireblast WandOfLivingEarth WandOfPrismaticLight WandOfMagicMissile WandOfLightning WandOfMagicMissile RingOfEvasion RingOfLuck RingOfArcana ChaliceOfBlood SandalsOfNature UnstableSpellbook PotionOfLevitation ElixirOfMight PotionOfMindVision PotionOfPurity Seed StoneOfEnchantment Ankh Ankh Stylus Torch TrinketCatalyst Fragments Bomb DoubleBomb Flashbang Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
-EVENTO andar 88 (19f): mochila cheia: comeu a ração na hora
-EVENTO andar 88 (19f): MORREU (nível 36, perto de frost elemental, fazendo luta com frost elemental, FrostElemental Warlock Log Accuracy Tenacity Degrade chão:9)
-EVENTO andar 88 (19f): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 88 (19f): mochila (41/41): WandOfFireblast Vampire WandOfBlastWave Vampire WandOfLightning WandOfLightning WandOfMagicMissile Void WindWand WandOfFireblast WandOfLivingEarth WandOfPrismaticLight WandOfMagicMissile WandOfLightning WandOfMagicMissile RingOfEvasion RingOfLuck RingOfArcana ChaliceOfBlood SandalsOfNature UnstableSpellbook PotionOfLevitation ElixirOfMight PotionOfMindVision PotionOfPurity Seed StoneOfEnchantment Ankh Ankh Stylus Torch TrinketCatalyst Fragments Bomb DoubleBomb Flashbang Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
-EVENTO andar 88 (19f): mochila cheia: comeu a ração na hora
-EVENTO andar 88 (19f): MORREU (nível 36, perto de Monge Gélido, fazendo luta com Monge Gélido, Warlock FrostMonk Log Accuracy Tenacity Degrade Chill chão:1)
-EVENTO andar 88 (19f): MORREU (nível 36, perto de Master Warlock, fazendo luta com Master Warlock, CustomMob FrostElemental PactCopy FrostMonk Log Accuracy Tenacity Degrade Chill chão:1)
-EVENTO andar 88 (19f): MORREU (nível 36, perto de frost elemental, fazendo luta com frost elemental, FrostElemental PactCopy FrostMonk Log Accuracy Tenacity Degrade Chill chão:1)
-EVENTO andar 88 (19f): situação: descanso, alvo 167, herói em 204, vida 139/224
-EVENTO andar 88 (19f): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 88 (19f): mochila cheia: comeu a ração na hora
-EVENTO andar 88 (19f): MORREU (nível 36, perto de dwarf warlock, fazendo esperar, Warlock Log Accuracy Tenacity Degrade chão:29)
-EVENTO andar 88 (19f): MORREU (nível 36, perto de dwarf warlock, fazendo esperar, Warlock Log Accuracy Tenacity Degrade chão:29)
-EVENTO andar 88 (19f): MORREU (nível 36, perto de dwarf warlock, fazendo esperar, Warlock Log Accuracy Tenacity Degrade chão:29)
-EVENTO andar 88 (19f): MORREU (nível 36, perto de dwarf warlock, fazendo esperar, Warlock Log Accuracy Tenacity Degrade chão:29)
-EVENTO andar 88 (19f): MORREU (nível 36, perto de dwarf warlock, fazendo esperar, Warlock Log Accuracy Tenacity Degrade chão:29)
-EVENTO andar 88 (19f): MORREU (nível 36, perto de Multi Elemental, fazendo luta com Multi Elemental, CustomMob Warlock Log Accuracy Tenacity Degrade chão:29)
-EVENTO andar 88 (19f): MORREU (nível 36, perto de dwarf warlock, fazendo esperar, Warlock Log Accuracy Tenacity Degrade HolyWeapon chão:29)
-EVENTO andar 88 (19f): TRAVOU (morreu 12 vezes aqui (último: dwarf warlock)): desce pela escada
-JOGADOR andar=88 nome=19f nivel=36 vida=224 turnos=1044 mortos=29 dado=7679 tomado=1912 mortes=12 itens=4 ouro=2792 seg=28
-EVENTO andar 89 (19g): MORREU (nível 36, perto de dwarf warlock, fazendo esperar, Warlock Log Accuracy Tenacity Degrade chão:9)
-EVENTO andar 89 (19g): MORREU (nível 36, perto de dwarf warlock, fazendo esperar, Warlock Log Accuracy Tenacity Degrade chão:9)
-EVENTO andar 89 (19g): MORREU (nível 36, perto de dwarf warlock, fazendo esperar, Warlock Log Accuracy Tenacity Degrade chão:9)
-EVENTO andar 89 (19g): MORREU (nível 36, perto de dwarf warlock, fazendo esperar, Warlock Log Accuracy Tenacity Degrade chão:9)
-EVENTO andar 89 (19g): MORREU (nível 36, perto de dwarf warlock, fazendo esperar, Warlock Log Accuracy Tenacity Degrade chão:9)
-EVENTO andar 89 (19g): MORREU (nível 36, perto de dwarf warlock, fazendo esperar, Warlock Log Accuracy Tenacity Degrade chão:9)
-EVENTO andar 89 (19g): MORREU (nível 36, perto de dwarf warlock, fazendo esperar, Warlock Log Accuracy Tenacity Degrade chão:9)
-EVENTO andar 89 (19g): MORREU (nível 36, perto de dwarf warlock, fazendo esperar, Warlock Log Accuracy Tenacity Degrade chão:9)
-EVENTO andar 89 (19g): MORREU (nível 36, perto de dwarf warlock, fazendo esperar, Warlock Log Accuracy Tenacity Degrade chão:9)
-EVENTO andar 89 (19g): MORREU (nível 36, perto de dwarf warlock, fazendo luta com fire elemental, Warlock Warlock FireElemental Log Accuracy Tenacity Degrade Burning chão:9)
-EVENTO andar 89 (19g): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 89 (19g): mochila (41/41): WandOfFireblast Vampire WandOfBlastWave Vampire WandOfLightning WandOfLightning WandOfMagicMissile Void WindWand WandOfFireblast WandOfLivingEarth WandOfPrismaticLight WandOfMagicMissile WandOfLightning WandOfMagicMissile RingOfEvasion RingOfLuck RingOfArcana ChaliceOfBlood SandalsOfNature UnstableSpellbook PotionOfLevitation ElixirOfMight PotionOfMindVision PotionOfPurity Seed StoneOfEnchantment Ankh Ankh Stylus Torch TrinketCatalyst Fragments Bomb DoubleBomb Flashbang Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
-EVENTO andar 89 (19g): mochila cheia: comeu a ração na hora
-EVENTO andar 89 (19g): MORREU (nível 36, perto de Multi Elemental, fazendo luta com Multi Elemental, CustomMob Warlock Warlock FireElemental Log Accuracy Tenacity Degrade Chill chão:9)
-EVENTO andar 89 (19g): MORREU (nível 36, perto de dwarf warlock, fazendo luta com dwarf warlock, Log Accuracy Tenacity Degrade chão:29)
-EVENTO andar 89 (19g): TRAVOU (morreu 12 vezes aqui (último: dwarf warlock)): desce pela escada
-JOGADOR andar=89 nome=19g nivel=36 vida=224 turnos=302 mortos=9 dado=2351 tomado=876 mortes=12 itens=0 ouro=3172 seg=12
-EVENTO andar 90 (19h): MORREU (nível 36, perto de Multi Elemental, fazendo luta com Multi Elemental, PactCopy CustomMob Monk Log Accuracy Tenacity Degrade chão:1)
-EVENTO andar 90 (19h): TRAVOU (não achou a escada para 19i): desce pela escada
-JOGADOR andar=90 nome=19h nivel=36 vida=224 turnos=138 mortos=5 dado=1382 tomado=200 mortes=1 itens=0 ouro=3172 seg=3
-EVENTO andar 91 (19i): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 91 (19i): mochila (41/41): WandOfFireblast Vampire WandOfBlastWave Vampire WandOfLightning WandOfLightning WandOfMagicMissile Void WindWand WandOfFireblast WandOfLivingEarth WandOfPrismaticLight WandOfMagicMissile WandOfLightning WandOfMagicMissile RingOfEvasion RingOfLuck RingOfArcana ChaliceOfBlood SandalsOfNature UnstableSpellbook PotionOfLevitation ElixirOfMight PotionOfMindVision PotionOfPurity Seed StoneOfEnchantment Ankh Ankh Stylus Torch TrinketCatalyst Fragments Bomb DoubleBomb Flashbang Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
-EVENTO andar 91 (19i): mochila cheia: comeu a ração na hora
-EVENTO andar 91 (19i): MORREU (nível 37, perto de dwarf monk, fazendo luta com dwarf monk, PactCopy PactCopy Monk CustomMob Log Accuracy Tenacity HolyWeapon chão:14)
-EVENTO andar 91 (19i): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 91 (19i): mochila (41/41): WandOfFireblast Vampire WandOfBlastWave Vampire WandOfLightning WandOfLightning WandOfMagicMissile Void WindWand WandOfFireblast WandOfLivingEarth WandOfPrismaticLight WandOfMagicMissile WandOfLightning WandOfMagicMissile RingOfEvasion RingOfLuck RingOfArcana ChaliceOfBlood SandalsOfNature UnstableSpellbook PotionOfLevitation ElixirOfMight PotionOfMindVision PotionOfPurity Seed StoneOfEnchantment Ankh Ankh Stylus Torch TrinketCatalyst Fragments Bomb DoubleBomb Flashbang Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
-EVENTO andar 91 (19i): mochila cheia: comeu a ração na hora
-EVENTO andar 91 (19i): situação: luta com frost elemental, alvo 999, herói em 998, vida 205/230
-EVENTO andar 91 (19i): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 91 (19i): mochila (41/41): WandOfFireblast Vampire WandOfBlastWave Vampire WandOfLightning WandOfLightning WandOfMagicMissile Void WindWand WandOfFireblast WandOfLivingEarth WandOfPrismaticLight WandOfMagicMissile WandOfLightning WandOfMagicMissile RingOfEvasion RingOfLuck RingOfArcana ChaliceOfBlood SandalsOfNature UnstableSpellbook PotionOfLevitation ElixirOfMight PotionOfMindVision PotionOfPurity Seed StoneOfEnchantment Ankh Ankh Stylus Torch TrinketCatalyst Fragments Bomb DoubleBomb Flashbang Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
-EVENTO andar 91 (19i): mochila cheia: comeu a ração na hora
-EVENTO andar 91 (19i): ABRIU porta trancada
-EVENTO andar 91 (19i): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 91 (19i): mochila cheia: comeu a ração na hora
-EVENTO andar 91 (19i): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 91 (19i): mochila cheia: comeu a ração na hora
-EVENTO andar 91 (19i): situação: descanso, alvo 220, herói em 219, vida 129/236
-EVENTO andar 91 (19i): MORREU (nível 38, perto de Colosso de Bronze, fazendo luta com Colosso de Bronze, BronzeColossus PactCopy PactCopy CustomMob Log Accuracy Tenacity HolyWeapon chão:1)
-EVENTO andar 91 (19i): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 91 (19i): mochila cheia: comeu a ração na hora
-JOGADOR andar=91 nome=19i nivel=38 vida=236 turnos=1738 mortos=55 dado=16323 tomado=2251 mortes=2 itens=4 ouro=7811 seg=49
-EVENTO andar 92 (19j): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 92 (19j): mochila (41/41): WandOfFireblast Vampire WandOfBlastWave Vampire WandOfLightning WandOfLightning WandOfMagicMissile Void WindWand WandOfFireblast WandOfLivingEarth WandOfPrismaticLight WandOfMagicMissile WandOfLightning WandOfMagicMissile RingOfEvasion RingOfLuck RingOfArcana ChaliceOfBlood SandalsOfNature UnstableSpellbook PotionOfLevitation ElixirOfMight PotionOfMindVision PotionOfPurity Seed StoneOfEnchantment Ankh Ankh Stylus Torch TrinketCatalyst Fragments Bomb DoubleBomb Flashbang Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
-EVENTO andar 92 (19j): mochila cheia: comeu a ração na hora
-EVENTO andar 92 (19j): MORREU (nível 38, perto de dwarf monk, fazendo luta com dwarf monk, Monk CustomMob PactCopy CustomMob PactCopy Monk CustomMob FireElemental Log Accuracy Tenacity HolyWeapon chão:14)
-EVENTO andar 92 (19j): MORREU (nível 38, perto de Pukharj Guard, fazendo luta com dwarf monk, CustomMob PactCopy CustomMob PactCopy Monk CustomMob FireElemental Log Accuracy Tenacity HolyWeapon chão:14)
-EVENTO andar 92 (19j): MORREU (nível 38, perto de Pukharj Guard, fazendo luta com Pukharj Guard, PactCopy CustomMob PactCopy PactCopy Monk Log Accuracy Tenacity HolyWeapon chão:14)
-EVENTO andar 92 (19j): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 92 (19j): mochila (41/41): WandOfFireblast Vampire WandOfBlastWave Vampire WandOfLightning WandOfLightning WandOfMagicMissile Void WindWand WandOfFireblast WandOfLivingEarth WandOfPrismaticLight WandOfMagicMissile WandOfLightning WandOfMagicMissile RingOfEvasion RingOfLuck RingOfArcana ChaliceOfBlood SandalsOfNature UnstableSpellbook PotionOfLevitation ElixirOfMight PotionOfMindVision PotionOfPurity Seed StoneOfEnchantment Ankh Ankh Stylus Torch TrinketCatalyst Fragments Bomb DoubleBomb Flashbang Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
-EVENTO andar 92 (19j): mochila cheia: comeu a ração na hora
-EVENTO andar 92 (19j): ABRIU porta trancada
-EVENTO andar 92 (19j): ABRIU porta trancada
-EVENTO andar 92 (19j): TRAVOU (não conseguiu chegar à escada (alvo 359, herói em 1521)): desce pela escada
-JOGADOR andar=92 nome=19j nivel=38 vida=236 turnos=485 mortos=17 dado=4747 tomado=705 mortes=3 itens=0 ouro=8788 seg=18
-EVENTO andar 93 (19k): ABRIU porta trancada
-EVENTO andar 93 (19k): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 93 (19k): mochila (41/41): WandOfFireblast Vampire WandOfBlastWave Vampire WandOfLightning WandOfLightning WandOfMagicMissile Void WindWand WandOfFireblast WandOfLivingEarth WandOfPrismaticLight WandOfMagicMissile WandOfLightning WandOfMagicMissile RingOfEvasion RingOfLuck RingOfArcana ChaliceOfBlood SandalsOfNature UnstableSpellbook PotionOfLevitation ElixirOfMight PotionOfMindVision PotionOfPurity Seed StoneOfEnchantment Ankh Ankh Stylus Torch TrinketCatalyst Fragments Bomb DoubleBomb Flashbang Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
-EVENTO andar 93 (19k): mochila cheia: comeu a ração na hora
-EVENTO andar 93 (19k): ABRIU porta trancada
-EVENTO andar 93 (19k): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 93 (19k): mochila (41/41): WandOfFireblast Vampire WandOfBlastWave Vampire WandOfLightning WandOfLightning WandOfMagicMissile Void WindWand WandOfFireblast WandOfLivingEarth WandOfPrismaticLight WandOfMagicMissile WandOfLightning WandOfMagicMissile RingOfEvasion RingOfLuck RingOfArcana ChaliceOfBlood SandalsOfNature UnstableSpellbook PotionOfLevitation ElixirOfMight PotionOfMindVision PotionOfPurity Seed StoneOfEnchantment Ankh Ankh Stylus Torch TrinketCatalyst Fragments Bomb DoubleBomb Flashbang Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
-EVENTO andar 93 (19k): mochila cheia: comeu a ração na hora
-EVENTO andar 93 (19k): desmontou itens: +37 fragmentos (tem 90)
-EVENTO andar 93 (19k): FORJOU leather armor para Lendário
-JOGADOR andar=93 nome=19k nivel=38 vida=236 turnos=651 mortos=19 dado=5851 tomado=626 mortes=0 itens=0 ouro=9980 seg=18
-EVENTO andar 94 (19l): trocou de arma: staff of magic missile -> greataxe +1
-EVENTO andar 94 (19l): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 94 (19l): mochila (39/41): MagesStaff WandOfFireblast Vampire WandOfBlastWave Vampire WandOfLightning WandOfLightning WandOfMagicMissile Void WindWand WandOfFireblast WandOfLivingEarth WandOfPrismaticLight WandOfMagicMissile WandOfLightning WandOfMagicMissile ChaliceOfBlood SandalsOfNature UnstableSpellbook PotionOfLevitation ElixirOfMight PotionOfMindVision PotionOfPurity Seed StoneOfEnchantment Ankh Ankh Stylus Torch TrinketCatalyst Fragments Bomb DoubleBomb Flashbang Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
-EVENTO andar 94 (19l): TRAVOU (não achou a escada para 19m): desce pela escada
-JOGADOR andar=94 nome=19l nivel=38 vida=236 turnos=168 mortos=5 dado=1363 tomado=274 mortes=0 itens=1 ouro=9980 seg=4
-EVENTO andar 95 (19m): comeu ration of food
-EVENTO andar 95 (19m): comprou ration of food por 600
-EVENTO andar 95 (19m): comprou ration of food por 600
-EVENTO andar 95 (19m): comprou scroll of upgrade por 2400
-EVENTO andar 95 (19m): comprou elixir of might por 1800
-EVENTO andar 95 (19m): comprou Fragmentos por 700
-EVENTO andar 95 (19m): melhorou greataxe para +2
-EVENTO andar 95 (19m): mochila cheia: largou greatsword
-EVENTO andar 95 (19m): TRAVOU (não conseguiu chegar à escada (alvo 1318, herói em 474)): desce pela escada
-JOGADOR andar=95 nome=19m nivel=38 vida=236 turnos=119 mortos=7 dado=999 tomado=87 mortes=0 itens=14 ouro=6412 seg=5
-EVENTO andar 96 (19n): comeu ration of food
-EVENTO andar 96 (19n): comeu ration of food
-EVENTO andar 96 (19n): comeu ration of food
-EVENTO andar 96 (19n): TRAVOU (não conseguiu chegar à escada (alvo 1315, herói em 530)): desce pela escada
-JOGADOR andar=96 nome=19n nivel=39 vida=242 turnos=676 mortos=28 dado=5909 tomado=651 mortes=0 itens=4 ouro=9114 seg=19
-EVENTO andar 97 (19o): MORREU (nível 39, perto de giant piranha, fazendo luta com giant piranha, Piranha PactCopy CustomMob Log Accuracy Tenacity chão:9)
-EVENTO andar 97 (19o): comeu ration of food
-EVENTO andar 97 (19o): ABRIU porta trancada
-EVENTO andar 97 (19o): ABRIU porta trancada
-EVENTO andar 97 (19o): ABRIU porta trancada
-EVENTO andar 97 (19o): comeu ration of food
-EVENTO andar 97 (19o): situação: luta com Taur, alvo 608, herói em 609, vida 180/242
-JOGADOR andar=97 nome=19o nivel=39 vida=242 turnos=851 mortos=33 dado=7542 tomado=938 mortes=1 itens=4 ouro=10051 seg=23
-EVENTO andar 98 (19p): comeu ration of food
-EVENTO andar 98 (19p): MORREU (nível 39, perto de dwarf warlock, fazendo luta com dwarf warlock, PactCopy Log Accuracy Tenacity Degrade chão:1)
-EVENTO andar 98 (19p): comeu ration of food
-EVENTO andar 98 (19p): FORJOU greataxe para Raro
-EVENTO andar 98 (19p): MORREU (nível 39, perto de Armored Dwarf, fazendo luta com Armored Dwarf, CustomMob Piranha Piranha PactCopy Log Accuracy Tenacity chão:1)
-EVENTO andar 98 (19p): comeu ration of food
-EVENTO andar 98 (19p): situação: descanso, alvo 1394, herói em 1153, vida 179/242
-EVENTO andar 98 (19p): ABRIU porta trancada
-JOGADOR andar=98 nome=19p nivel=39 vida=242 turnos=884 mortos=31 dado=7327 tomado=1122 mortes=2 itens=8 ouro=11311 seg=21
-EVENTO andar 99 (19q): comeu ration of food
-EVENTO andar 99 (19q): MORREU (nível 39, perto de Armored Dwarf, fazendo luta com Armored Dwarf, Warlock PactCopy CustomMob Log Accuracy Tenacity Degrade chão:14)
-EVENTO andar 99 (19q): MORREU (nível 39, perto de dwarven ghoul, fazendo luta com dwarven ghoul, Ghoul PactCopy Ghoul Log Accuracy Tenacity Degrade chão:14)
-EVENTO andar 99 (19q): comeu ration of food
-EVENTO andar 99 (19q): comeu ration of food
-EVENTO andar 99 (19q): situação: luta com Old Dwarf, alvo 273, herói em 1481, vida 242/242
-EVENTO andar 99 (19q): comeu ration of food
-JOGADOR andar=99 nome=19q nivel=39 vida=242 turnos=1104 mortos=33 dado=7184 tomado=1026 mortes=2 itens=3 ouro=14793 seg=23
-EVENTO andar 100 (19r): ABRIU porta trancada
-EVENTO andar 100 (19r): comeu ration of food
-EVENTO andar 100 (19r): TRAVOU (não achou a escada para 19s): desce pela escada
-JOGADOR andar=100 nome=19r nivel=39 vida=242 turnos=181 mortos=6 dado=1328 tomado=165 mortes=0 itens=0 ouro=15263 seg=4
-EVENTO andar 101 (19s): comeu ration of food
-EVENTO andar 101 (19s): ABRIU porta trancada
-EVENTO andar 101 (19s): comeu ration of food
-EVENTO andar 101 (19s): ABRIU porta trancada
-JOGADOR andar=101 nome=19s nivel=40 vida=247 turnos=774 mortos=24 dado=5606 tomado=425 mortes=0 itens=2 ouro=17465 seg=15
-EVENTO andar 102 (19t): comeu ration of food
-EVENTO andar 102 (19t): ABRIU porta trancada
-EVENTO andar 102 (19t): comeu ration of food
-JOGADOR andar=102 nome=19t nivel=40 vida=247 turnos=474 mortos=29 dado=6525 tomado=424 mortes=0 itens=6 ouro=20757 seg=11
-EVENTO andar 103 (19u): comeu ration of food
-EVENTO andar 103 (19u): ABRIU porta trancada
-JOGADOR andar=103 nome=19u nivel=40 vida=247 turnos=336 mortos=18 dado=4502 tomado=397 mortes=0 itens=1 ouro=21515 seg=9
-EVENTO andar 104 (19z2): comeu ration of food
-EVENTO andar 104 (19z2): comeu ration of food
-EVENTO andar 104 (19z2): situação: esperar, alvo 522, herói em 522, vida 180/247
-JOGADOR andar=104 nome=19z2 nivel=40 vida=247 turnos=732 mortos=25 dado=6537 tomado=630 mortes=0 itens=5 ouro=25263 seg=15
-EVENTO andar 105 (20): comeu ration of food
-EVENTO andar 105 (20): TRAVOU (não achou a escada para 21): desce pela escada
-JOGADOR andar=105 nome=20 nivel=41 vida=253 turnos=132 mortos=8 dado=2011 tomado=285 mortes=0 itens=0 ouro=25610 seg=3
-EVENTO andar 106 (21): foi ao povoado Emain Ard
-JOGADOR andar=106 nome=21 nivel=41 vida=253 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=25610 seg=0
-EVENTO andar 0 (EmainArd): aceitou missão de Cathbad, o Druida (Você tem 3 de 3.)
-EVENTO andar 0 (EmainArd): CUMPRIU missão de Cathbad, o Druida
-EVENTO andar 0 (EmainArd): comeu ration of food
-EVENTO andar 0 (EmainArd): comeu ration of food
-EVENTO andar 0 (EmainArd): situação: descanso, alvo 134, herói em 164, vida 187/253, povoado: volta para 21
-EVENTO andar 0 (EmainArd): comprou scroll of upgrade por 600
-EVENTO andar 0 (EmainArd): comprou elixir of might por 450
-EVENTO andar 0 (EmainArd): comeu ration of food
-EVENTO andar 0 (EmainArd): situação: falar com Scáthach, a Mestra de Armas, alvo 446, herói em 594, vida 208/253, povoado: volta para 21
-EVENTO andar 0 (EmainArd): comeu ration of food
-EVENTO andar 0 (EmainArd): situação: falar com Scáthach, a Mestra de Armas, alvo 386, herói em 594, vida 226/253, povoado: volta para 21
-EVENTO andar 0 (EmainArd): situação: falar com Scáthach, a Mestra de Armas, alvo 385, herói em 594, vida 243/253, povoado: volta para 21
-EVENTO andar 0 (EmainArd): comeu ration of food
-EVENTO andar 0 (EmainArd): situação: falar com Scáthach, a Mestra de Armas, alvo 384, herói em 594, vida 253/253, povoado: volta para 21
-EVENTO andar 0 (EmainArd): situação: falar com Scáthach, a Mestra de Armas, alvo 446, herói em 594, vida 253/253, povoado: volta para 21
-EVENTO andar 0 (EmainArd): comeu ration of food
-EVENTO andar 0 (EmainArd): situação: esperar, alvo 385, herói em 594, vida 253/253, povoado: volta para 21
-EVENTO andar 0 (EmainArd): comeu ration of food
-EVENTO andar 0 (EmainArd): situação: falar com Scáthach, a Mestra de Armas, alvo 386, herói em 594, vida 253/253, povoado: volta para 21
-EVENTO andar 0 (EmainArd): TRAVOU (andar longo demais): desce pela escada
-JOGADOR andar=0 nome=EmainArd nivel=41 vida=253 turnos=2091 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=24560 seg=73
-EVENTO andar 107 (22): mochila cheia: largou tomahawk
-EVENTO andar 107 (22): ATAQUE SEM EFEITO contra succubus (herói 1541, inimigo 1502, ação null, arma greataxe, fazendo luta com succubus)
-EVENTO andar 107 (22): ATAQUE SEM EFEITO contra succubus (herói 1541, inimigo 1502, ação null, arma greataxe, fazendo luta com succubus)
-EVENTO andar 107 (22): ATAQUE SEM EFEITO contra succubus (herói 1541, inimigo 1502, ação null, arma greataxe, fazendo luta com succubus)
-EVENTO andar 107 (22): MORREU (nível 41, perto de Dark Mimic, fazendo luta com Dark Mimic, PactCopy CustomMob Succubus PactCopy Acidic Log Accuracy Tenacity Light chão:9)
-EVENTO andar 107 (22): MORREU (nível 41, perto de ripper demon, fazendo luta com ripper demon, RipperDemon CustomMob Succubus Log Accuracy Tenacity HolyWeapon chão:9)
-EVENTO andar 107 (22): MORREU (nível 41, perto de Dark Mimic, fazendo luta com Dark Mimic, PactCopy CustomMob Succubus PactCopy Log Accuracy Tenacity HolyWeapon chão:9)
-EVENTO andar 107 (22): MORREU (nível 41, perto de Dark Mimic, fazendo luta com Dark Mimic, PactCopy CustomMob Succubus PactCopy Log Accuracy Tenacity HolyWeapon chão:9)
-EVENTO andar 107 (22): MORREU (nível 41, perto de Dark Mimic, fazendo luta com Dark Mimic, PactCopy PactCopy CustomMob Succubus PactCopy Log Accuracy Tenacity HolyWeapon chão:9)
-EVENTO andar 107 (22): comeu candy cane
-EVENTO andar 107 (22): MORREU (nível 41, perto de ripper demon, fazendo luta com ripper demon, RipperDemon Log Accuracy Tenacity chão:9)
-EVENTO andar 107 (22): MORREU (nível 41, perto de acidic scorpio, fazendo luta com acidic scorpio, PactCopy Log Accuracy Tenacity Light HolyWeapon Ooze chão:9)
-EVENTO andar 107 (22): MORREU (nível 41, perto de ninguém, fazendo pegar item, Log Accuracy Tenacity Ooze chão:2)
-EVENTO andar 107 (22): MORREU (nível 41, perto de Devorador, fazendo luta com Devorador, Log Accuracy Tenacity Light chão:29)
-EVENTO andar 107 (22): melhorou greataxe para +3
-EVENTO andar 107 (22): mochila cheia: largou plate armor
-EVENTO andar 107 (22): MORREU (nível 42, perto de Dark Mimic, fazendo luta com Dark Mimic, CustomMob PactCopy Log Accuracy Tenacity HolyWeapon chão:29)
-EVENTO andar 107 (22): bebeu potion of experience
-EVENTO andar 107 (22): comeu candy cane
-EVENTO andar 107 (22): MORREU (nível 43, perto de ripper demon, fazendo luta com ripper demon, RipperDemon Log Accuracy Tenacity chão:1)
-EVENTO andar 107 (22): MORREU (nível 43, perto de scorpio, fazendo luta com scorpio, Log Accuracy Tenacity chão:1)
-EVENTO andar 107 (22): TRAVOU (morreu 12 vezes aqui (último: scorpio)): desce pela escada
-JOGADOR andar=107 nome=22 nivel=43 vida=265 turnos=701 mortos=34 dado=9172 tomado=2249 mortes=12 itens=12 ouro=25565 seg=20
-EVENTO andar 108 (23): comeu candy cane
-EVENTO andar 108 (23): ATAQUE SEM EFEITO contra succubus (herói 648, inimigo 687, ação null, arma greataxe, fazendo luta com succubus)
-EVENTO andar 108 (23): ATAQUE SEM EFEITO contra succubus (herói 1081, inimigo 1121, ação null, arma greataxe, fazendo luta com succubus)
-EVENTO andar 108 (23): MORREU (nível 44, perto de Dark Mimic, fazendo luta com Dark Mimic, CustomMob Log Accuracy Tenacity HolyWeapon chão:9)
-EVENTO andar 108 (23): MORREU (nível 44, perto de Dark Mimic, fazendo luta com Dark Mimic, PactCopy PactCopy CustomMob Log Accuracy Tenacity HolyWeapon chão:9)
-EVENTO andar 108 (23): MORREU (nível 44, perto de Dark Mimic, fazendo luta com Dark Mimic, PactCopy PactCopy CustomMob Log Accuracy Tenacity HolyWeapon chão:9)
-EVENTO andar 108 (23): comeu candy cane
-EVENTO andar 108 (23): MORREU (nível 44, perto de scorpio, fazendo luta com scorpio, Scorpio Log Accuracy Tenacity chão:9)
-EVENTO andar 108 (23): MORREU (nível 44, perto de scorpio, fazendo luta com scorpio, Scorpio Log Accuracy Tenacity Light chão:9)
-EVENTO andar 108 (23): MORREU (nível 44, perto de scorpio, fazendo luta com scorpio, Scorpio Log Accuracy Tenacity Light MagicCharge chão:9)
-EVENTO andar 108 (23): MORREU (nível 44, perto de ripper demon, fazendo luta com ripper demon, RipperDemon Log Accuracy Tenacity HolyWeapon Light chão:9)
-EVENTO andar 108 (23): MORREU (nível 44, perto de ninguém, fazendo pegar item, Log Accuracy Tenacity HolyWeapon chão:1)
-EVENTO andar 108 (23): MORREU (nível 44, perto de Devorador, fazendo luta com Devorador, Log Accuracy Tenacity Light chão:1)
-EVENTO andar 108 (23): MORREU (nível 44, perto de Devorador, fazendo luta com Devorador, Devourer Log Accuracy Tenacity chão:14)
-EVENTO andar 108 (23): MORREU (nível 44, perto de ripper demon, fazendo luta com ripper demon, RipperDemon Log Accuracy Tenacity chão:14)
-EVENTO andar 108 (23): MORREU (nível 44, perto de giant piranha, fazendo luta com giant piranha, Piranha PactCopy PactCopy PactCopy Log Accuracy Tenacity chão:14)
-EVENTO andar 108 (23): TRAVOU (morreu 12 vezes aqui (último: giant piranha)): desce pela escada
-JOGADOR andar=108 nome=23 nivel=44 vida=270 turnos=523 mortos=24 dado=9067 tomado=1677 mortes=12 itens=1 ouro=25565 seg=15
-EVENTO andar 109 (24): ATAQUE SEM EFEITO contra succubus (herói 1619, inimigo 1576, ação null, arma greataxe, fazendo luta com succubus)
-EVENTO andar 109 (24): ATAQUE SEM EFEITO contra succubus (herói 1619, inimigo 1576, ação null, arma greataxe, fazendo luta com succubus)
-EVENTO andar 109 (24): comeu candy cane
-EVENTO andar 109 (24): MORREU (nível 44, perto de scorpio, fazendo luta com scorpio, Log Accuracy Tenacity Light MagicCharge chão:14)
-EVENTO andar 109 (24): MORREU (nível 44, perto de ninguém, fazendo pegar item, Log Accuracy Tenacity chão:14)
-EVENTO andar 109 (24): ATAQUE SEM EFEITO contra succubus (herói 1494, inimigo 1493, ação null, arma greataxe, fazendo luta com succubus)
-EVENTO andar 109 (24): MORREU (nível 44, perto de succubus, fazendo luta com succubus, PactCopy Succubus Log Accuracy Tenacity chão:14)
-EVENTO andar 109 (24): comeu candy cane
-EVENTO andar 109 (24): ABRIU porta trancada
-EVENTO andar 109 (24): MORREU (nível 45, perto de scorpio, fazendo luta com scorpio, Scorpio Log Accuracy Tenacity HolyWeapon chão:14)
-EVENTO andar 109 (24): MORREU (nível 45, perto de scorpio, fazendo luta com scorpio, Scorpio Log Accuracy Tenacity HolyWeapon chão:14)
-EVENTO andar 109 (24): MORREU (nível 45, perto de scorpio, fazendo luta com scorpio, Scorpio Log Accuracy Tenacity chão:14)
-EVENTO andar 109 (24): MORREU (nível 45, perto de Dark Mimic, fazendo luta com Dark Mimic, PactCopy CustomMob Log Accuracy Tenacity Light chão:9)
-EVENTO andar 109 (24): MORREU (nível 45, perto de Dark Mimic, fazendo luta com Dark Mimic, CustomMob Log Accuracy Tenacity Light chão:9)
-EVENTO andar 109 (24): MORREU (nível 45, perto de Dark Mimic, fazendo luta com Dark Mimic, CustomMob Log Accuracy Tenacity Light HolyWeapon chão:9)
-JOGADOR andar=109 nome=24 nivel=45 vida=276 turnos=712 mortos=32 dado=9801 tomado=1911 mortes=9 itens=3 ouro=25565 seg=20
-EVENTO andar 110 (24a): ATAQUE SEM EFEITO contra succubus (herói 675, inimigo 640, ação null, arma greataxe, fazendo luta com succubus)
-EVENTO andar 110 (24a): comeu ration of food
-EVENTO andar 110 (24a): MORREU (nível 45, perto de scorpio, fazendo luta com scorpio, Log Accuracy Tenacity HolyWeapon Burning chão:9)
-EVENTO andar 110 (24a): MORREU (nível 45, perto de scorpio, fazendo luta com scorpio, Log Accuracy Tenacity HolyWeapon chão:9)
-EVENTO andar 110 (24a): MORREU (nível 45, perto de scorpio, fazendo luta com scorpio, Log Accuracy Tenacity HolyWeapon Light chão:9)
-EVENTO andar 110 (24a): MORREU (nível 45, perto de scorpio, fazendo luta com scorpio, Log Accuracy Tenacity Light HolyWeapon chão:9)
-EVENTO andar 110 (24a): MORREU (nível 45, perto de scorpio, fazendo luta com scorpio, Log Accuracy Tenacity Light HolyWeapon MagicCharge chão:9)
-EVENTO andar 110 (24a): MORREU (nível 45, perto de ninguém, fazendo pegar item, Log Accuracy Tenacity chão:9)
-EVENTO andar 110 (24a): MORREU (nível 45, perto de scorpio, fazendo pegar item, Scorpio Log Accuracy Tenacity chão:9)
-EVENTO andar 110 (24a): bebeu Poção de Cura com 69/276 contra scorpio
-EVENTO andar 110 (24a): MORREU (nível 46, perto de ninguém, fazendo pegar item, Log Accuracy Tenacity chão:9)
-EVENTO andar 110 (24a): mochila cheia: largou flail
-EVENTO andar 110 (24a): MORREU (nível 46, perto de ripper demon, fazendo luta com Devorador, Log Accuracy Tenacity chão:9)
-EVENTO andar 110 (24a): MORREU (nível 46, perto de Fdragon, fazendo luta com Devorador, Log Accuracy Tenacity MagicCharge chão:9)
-EVENTO andar 110 (24a): MORREU (nível 46, perto de Devorador, fazendo esperar, Devourer Log Accuracy Tenacity chão:9)
-EVENTO andar 110 (24a): MORREU (nível 46, perto de ripper demon, fazendo luta com ripper demon, RipperDemon Devourer Log Accuracy Tenacity chão:9)
-EVENTO andar 110 (24a): TRAVOU (morreu 12 vezes aqui (último: ripper demon)): desce pela escada
-JOGADOR andar=110 nome=24a nivel=46 vida=282 turnos=453 mortos=23 dado=7606 tomado=2197 mortes=12 itens=6 ouro=25565 seg=16
-EVENTO andar 111 (24b): MORREU (nível 46, perto de Dark Mimic, fazendo luta com Dark Mimic, PactCopy CustomMob Log Accuracy Tenacity chão:7)
-EVENTO andar 111 (24b): MORREU (nível 46, perto de Dark Mimic, fazendo luta com Dark Mimic, CustomMob PactCopy PactCopy CustomMob Log Accuracy Tenacity chão:7)
-EVENTO andar 111 (24b): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 111 (24b): mochila (40/41): MagesStaff WandOfFireblast Vampire WandOfBlastWave Vampire WandOfLightning WandOfLightning WandOfMagicMissile Void WindWand WandOfFireblast WandOfLivingEarth WandOfPrismaticLight WandOfMagicMissile WandOfLightning WandOfMagicMissile RingOfEnergy ChaliceOfBlood SandalsOfNature UnstableSpellbook PotionOfLevitation ElixirOfMight PotionOfMindVision PotionOfPurity Seed StoneOfEnchantment Ankh Ankh Stylus Torch TrinketCatalyst Fragments Bomb DoubleBomb Flashbang Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
-EVENTO andar 111 (24b): comeu ration of food
-EVENTO andar 111 (24b): ATAQUE SEM EFEITO contra succubus (herói 630, inimigo 661, ação null, arma greataxe, fazendo luta com succubus)
-EVENTO andar 111 (24b): ATAQUE SEM EFEITO contra succubus (herói 630, inimigo 661, ação null, arma greataxe, fazendo luta com succubus)
-EVENTO andar 111 (24b): ATAQUE SEM EFEITO contra succubus (herói 630, inimigo 661, ação null, arma greataxe, fazendo luta com succubus)
-EVENTO andar 111 (24b): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 111 (24b): mochila (40/41): MagesStaff WandOfFireblast Vampire WandOfBlastWave Vampire WandOfLightning WandOfLightning WandOfMagicMissile Void WindWand WandOfFireblast WandOfLivingEarth WandOfPrismaticLight WandOfMagicMissile WandOfLightning WandOfMagicMissile RingOfEnergy ChaliceOfBlood SandalsOfNature UnstableSpellbook PotionOfLevitation ElixirOfMight PotionOfMindVision PotionOfPurity Seed StoneOfEnchantment Ankh Ankh Stylus Torch TrinketCatalyst Fragments Bomb DoubleBomb Flashbang Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
-EVENTO andar 111 (24b): comeu ration of food
-EVENTO andar 111 (24b): situação: descanso, alvo 293, herói em 293, vida 209/282
-EVENTO andar 111 (24b): TRAVOU (não achou a escada para 24c): desce pela escada
-JOGADOR andar=111 nome=24b nivel=46 vida=282 turnos=611 mortos=7 dado=2726 tomado=394 mortes=2 itens=1 ouro=26259 seg=12
-EVENTO andar 112 (24c): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 112 (24c): mochila (40/41): MagesStaff WandOfFireblast Vampire WandOfBlastWave Vampire WandOfLightning WandOfLightning WandOfMagicMissile Void WindWand WandOfFireblast WandOfLivingEarth WandOfPrismaticLight WandOfMagicMissile WandOfLightning WandOfMagicMissile RingOfEnergy ChaliceOfBlood SandalsOfNature UnstableSpellbook PotionOfLevitation ElixirOfMight PotionOfMindVision PotionOfPurity Seed StoneOfEnchantment Ankh Ankh Stylus Torch TrinketCatalyst Fragments Bomb DoubleBomb Flashbang Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
-EVENTO andar 112 (24c): comeu ration of food
-EVENTO andar 112 (24c): ATAQUE SEM EFEITO contra succubus (herói 809, inimigo 841, ação null, arma greataxe, fazendo luta com succubus)
-EVENTO andar 112 (24c): jogou potion of liquid flame em Lorde Demônio errante
-EVENTO andar 112 (24c): mochila cheia: largou scale armor
-EVENTO andar 112 (24c): MORREU (nível 46, perto de Dark Mimic, fazendo luta com Dark Mimic, PactCopy CustomMob AbyssEye Log Accuracy Tenacity Light chão:20)
-EVENTO andar 112 (24c): MORREU (nível 46, perto de Dark Mimic, fazendo luta com Dark Mimic, PactCopy CustomMob AbyssEye Log Accuracy Tenacity HolyWeapon chão:20)
-EVENTO andar 112 (24c): MORREU (nível 46, perto de Dark Mimic, fazendo luta com Dark Mimic, PactCopy PactCopy PactCopy CustomMob AbyssEye Log Accuracy Tenacity HolyWeapon chão:20)
-EVENTO andar 112 (24c): ATAQUE SEM EFEITO contra succubus (herói 168, inimigo 201, ação null, arma greataxe, fazendo luta com succubus)
-EVENTO andar 112 (24c): mochila cheia: largou scale armor
-EVENTO andar 112 (24c): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 112 (24c): mochila (40/41): MagesStaff WandOfFireblast Vampire WandOfBlastWave Vampire WandOfLightning WandOfLightning WandOfMagicMissile Void WindWand WandOfFireblast WandOfLivingEarth WandOfPrismaticLight WandOfMagicMissile WandOfLightning WandOfMagicMissile RingOfEnergy ChaliceOfBlood SandalsOfNature UnstableSpellbook PotionOfLevitation ElixirOfMight PotionOfMindVision PotionOfPurity Seed StoneOfEnchantment Ankh Ankh Stylus Torch TrinketCatalyst Fragments Bomb DoubleBomb Flashbang Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
-EVENTO andar 112 (24c): comeu ration of food
-EVENTO andar 112 (24c): MORREU (nível 46, perto de scorpio, fazendo luta com scorpio, Scorpio Log Accuracy Tenacity HolyWeapon Light chão:20)
-EVENTO andar 112 (24c): MORREU (nível 46, perto de Dark Mimic, fazendo luta com Dark Mimic, PactCopy PactCopy PactCopy CustomMob Log Accuracy Tenacity HolyWeapon chão:1)
-EVENTO andar 112 (24c): MORREU (nível 46, perto de ripper demon, fazendo luta com ripper demon, PactCopy RipperDemon RipperDemon PactCopy CustomMob Log Accuracy Tenacity HolyWeapon chão:1)
-EVENTO andar 112 (24c): MORREU (nível 46, perto de Dark Mimic, fazendo luta com Dark Mimic, PactCopy PactCopy CustomMob Log Accuracy Tenacity HolyWeapon chão:1)
-EVENTO andar 112 (24c): ABRIU porta trancada
-EVENTO andar 112 (24c): situação: luta com animated statue, alvo 819, herói em 818, vida 125/282
-EVENTO andar 112 (24c): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 112 (24c): mochila (40/41): MagesStaff WandOfFireblast Vampire WandOfBlastWave Vampire WandOfLightning WandOfLightning WandOfMagicMissile Void WindWand WandOfFireblast WandOfLivingEarth WandOfPrismaticLight WandOfMagicMissile WandOfLightning WandOfMagicMissile RingOfEnergy ChaliceOfBlood SandalsOfNature UnstableSpellbook PotionOfLevitation ElixirOfMight PotionOfMindVision PotionOfPurity Seed StoneOfEnchantment Ankh Ankh Stylus Torch TrinketCatalyst Fragments Bomb DoubleBomb Flashbang Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
-EVENTO andar 112 (24c): comeu ration of food
-EVENTO andar 112 (24c): mochila cheia: largou elastic longsword
-EVENTO andar 112 (24c): MORREU (nível 46, perto de Dark Mimic, fazendo luta com Dark Mimic, CustomMob Scorpio Log Accuracy Tenacity chão:1)
-EVENTO andar 112 (24c): MORREU (nível 46, perto de Dark Mimic, fazendo luta com Dark Mimic, CustomMob RipperDemon PactCopy Wanderer Log Accuracy Tenacity HolyWeapon chão:1)
-EVENTO andar 112 (24c): MORREU (nível 46, perto de Dark Mimic, fazendo luta com Dark Mimic, PactCopy CustomMob PactCopy Wanderer PactCopy Log Accuracy Tenacity HolyWeapon chão:1)
-EVENTO andar 112 (24c): MORREU (nível 46, perto de Lorde Demônio errante, fazendo luta com Lorde Demônio errante, PactCopy PactCopy Wanderer PactCopy Log Accuracy Tenacity HolyWeapon chão:1)
-EVENTO andar 112 (24c): mochila cheia: largou glaive
-EVENTO andar 112 (24c): MORREU (nível 47, perto de ninguém, fazendo explorar, Log Accuracy Tenacity chão:1)
-EVENTO andar 112 (24c): TRAVOU (morreu 12 vezes aqui (último: algo que não via)): desce pela escada
-JOGADOR andar=112 nome=24c nivel=47 vida=288 turnos=722 mortos=47 dado=15726 tomado=3114 mortes=12 itens=9 ouro=28550 seg=20
-JOGADOR andar=113 nome=24d nivel=47 vida=288 turnos=78 mortos=4 dado=2166 tomado=142 mortes=0 itens=0 ouro=28550 seg=1
-EVENTO andar 114 (24e): MORREU (nível 47, perto de Tentacle, fazendo luta com Tentacle, CustomMob Log Accuracy Tenacity HolyWeapon chão:1)
-EVENTO andar 114 (24e): mochila cheia: largou crossbow
-EVENTO andar 114 (24e): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 114 (24e): mochila (40/41): MagesStaff WandOfFireblast Vampire WandOfBlastWave Vampire WandOfLightning WandOfLightning WandOfMagicMissile Void WindWand WandOfFireblast WandOfLivingEarth WandOfPrismaticLight WandOfMagicMissile WandOfLightning WandOfMagicMissile RingOfEnergy ChaliceOfBlood SandalsOfNature UnstableSpellbook PotionOfLevitation ElixirOfMight PotionOfMindVision PotionOfPurity Seed StoneOfEnchantment Ankh Ankh Stylus Torch TrinketCatalyst Fragments Bomb DoubleBomb Flashbang Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
-EVENTO andar 114 (24e): comeu ration of food
-EVENTO andar 114 (24e): mochila cheia: largou crossbow
-EVENTO andar 114 (24e): bebeu potion of experience
-EVENTO andar 114 (24e): ATAQUE SEM EFEITO contra succubus (herói 772, inimigo 771, ação null, arma greataxe, fazendo luta com succubus)
-EVENTO andar 114 (24e): ATAQUE SEM EFEITO contra succubus (herói 772, inimigo 771, ação null, arma greataxe, fazendo luta com succubus)
-EVENTO andar 114 (24e): MORREU (nível 48, perto de ninguém, fazendo pegar item, Log Accuracy Tenacity chão:9)
-EVENTO andar 114 (24e): leu Teleporte para fugir de Tentacle
-EVENTO andar 114 (24e): MORREU (nível 48, perto de White Eye, fazendo luta com White Eye, PactCopy PactCopy PactCopy CustomMob Log Accuracy Tenacity HolyWeapon chão:1)
-EVENTO andar 114 (24e): ATAQUE SEM EFEITO contra succubus (herói 654, inimigo 687, ação null, arma greataxe, fazendo luta com succubus)
-EVENTO andar 114 (24e): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 114 (24e): mochila (41/41): MagesStaff WandOfFireblast Vampire WandOfBlastWave Vampire WandOfLightning WandOfLightning WandOfMagicMissile Void WindWand WandOfFireblast WandOfLivingEarth WandOfPrismaticLight WandOfMagicMissile WandOfLightning WandOfMagicMissile RingOfEnergy RingOfSharpshooting ChaliceOfBlood SandalsOfNature UnstableSpellbook PotionOfLevitation ElixirOfMight PotionOfMindVision PotionOfPurity Seed StoneOfEnchantment Ankh Ankh Stylus Torch TrinketCatalyst Fragments Bomb DoubleBomb Flashbang Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
-EVENTO andar 114 (24e): mochila cheia: comeu a ração na hora
-EVENTO andar 114 (24e): MORREU (nível 49, perto de ninguém, fazendo pegar item, Log Accuracy Tenacity chão:9)
-EVENTO andar 114 (24e): MORREU (nível 49, perto de ninguém, fazendo pegar item, Log Accuracy Tenacity HolyWeapon chão:9)
-EVENTO andar 114 (24e): MORREU (nível 49, perto de ninguém, fazendo pegar item, Log Accuracy Tenacity chão:1)
-EVENTO andar 114 (24e): MORREU (nível 49, perto de ninguém, fazendo explorar, Log Accuracy Tenacity chão:1)
-EVENTO andar 114 (24e): MORREU (nível 49, perto de ninguém, fazendo luta com Devorador, gás:Electricity Log Accuracy Tenacity Paralysis ParalysisResist chão:9)
-EVENTO andar 114 (24e): MORREU (nível 49, perto de ripper demon, fazendo luta com ripper demon, PactCopy RipperDemon Log Accuracy Tenacity chão:9)
-EVENTO andar 114 (24e): MORREU (nível 49, perto de ripper demon, fazendo luta com ripper demon, PactCopy PactCopy RipperDemon Log Accuracy Tenacity HolyWeapon chão:9)
-EVENTO andar 114 (24e): MORREU (nível 49, perto de Dark Mimic, fazendo luta com Dark Mimic, Log Accuracy Tenacity HolyWeapon chão:9)
-EVENTO andar 114 (24e): MORREU (nível 49, perto de succubus, fazendo luta com succubus, Succubus Log Accuracy Tenacity Charm ParalysisResist chão:9)
-EVENTO andar 114 (24e): TRAVOU (morreu 12 vezes aqui (último: succubus)): desce pela escada
-JOGADOR andar=114 nome=24e nivel=49 vida=299 turnos=643 mortos=32 dado=12137 tomado=2545 mortes=12 itens=5 ouro=28910 seg=17
-EVENTO andar 115 (24f): comprou ration of food por 750
-EVENTO andar 115 (24f): comprou ration of food por 750
-EVENTO andar 115 (24f): comprou elixir of might por 2250
-EVENTO andar 115 (24f): comprou Fragmentos por 875
-EVENTO andar 115 (24f): MORREU (nível 49, perto de succubus, fazendo luta com succubus, PactCopy Succubus RipperDemon Log Accuracy Tenacity chão:1)
-EVENTO andar 115 (24f): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 115 (24f): mochila (41/41): MagesStaff WandOfFireblast Vampire WandOfBlastWave Vampire WandOfLightning WandOfLightning WandOfMagicMissile Void WindWand WandOfFireblast WandOfLivingEarth WandOfPrismaticLight WandOfMagicMissile WandOfLightning WandOfMagicMissile RingOfEnergy RingOfSharpshooting ChaliceOfBlood SandalsOfNature UnstableSpellbook PotionOfLevitation ElixirOfMight PotionOfMindVision PotionOfPurity Seed StoneOfEnchantment Ankh Ankh Stylus Torch TrinketCatalyst Fragments Bomb DoubleBomb Flashbang Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
-EVENTO andar 115 (24f): mochila cheia: comeu a ração na hora
-EVENTO andar 115 (24f): ATAQUE SEM EFEITO contra succubus (herói 223, inimigo 273, ação null, arma greataxe, fazendo luta com succubus)
-EVENTO andar 115 (24f): MORREU (nível 49, perto de Tentacle, fazendo luta com Tentacle, PactCopy PactCopy CustomMob PactCopy Devourer Log Accuracy Tenacity HolyWeapon chão:29)
-EVENTO andar 115 (24f): MORREU (nível 49, perto de Dark Mimic, fazendo luta com Dark Mimic, CustomMob PactCopy Log Accuracy Tenacity chão:1)
-EVENTO andar 115 (24f): MORREU (nível 49, perto de Dark Mimic, fazendo luta com Dark Mimic, CustomMob Log Accuracy Tenacity HolyWeapon chão:1)
-EVENTO andar 115 (24f): MORREU (nível 49, perto de Dark Mimic, fazendo luta com Dark Mimic, CustomMob Log Accuracy Tenacity HolyWeapon chão:1)
-EVENTO andar 115 (24f): MORREU (nível 49, perto de Dark Mimic, fazendo luta com Dark Mimic, CustomMob Log Accuracy Tenacity HolyWeapon chão:1)
-EVENTO andar 115 (24f): MORREU (nível 49, perto de Dark Mimic, fazendo luta com Dark Mimic, CustomMob PactCopy PactCopy PactCopy Log Accuracy Tenacity HolyWeapon chão:1)
-EVENTO andar 115 (24f): MORREU (nível 49, perto de scorpio, fazendo luta com scorpio, Log Accuracy Tenacity chão:1)
-EVENTO andar 115 (24f): MORREU (nível 49, perto de White Eye, fazendo luta com White Eye, PactCopy CustomMob RipperDemon Log Accuracy Tenacity HolyWeapon chão:1)
-EVENTO andar 115 (24f): MORREU (nível 49, perto de scorpio, fazendo luta com scorpio, PactCopy PactCopy Log Accuracy Tenacity HolyWeapon chão:1)
-EVENTO andar 115 (24f): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 115 (24f): mochila (41/41): MagesStaff WandOfFireblast Vampire WandOfBlastWave Vampire WandOfLightning WandOfLightning WandOfMagicMissile Void WindWand WandOfFireblast WandOfLivingEarth WandOfPrismaticLight WandOfMagicMissile WandOfLightning WandOfMagicMissile RingOfEnergy RingOfSharpshooting ChaliceOfBlood SandalsOfNature UnstableSpellbook PotionOfLevitation ElixirOfMight PotionOfMindVision PotionOfPurity Seed StoneOfEnchantment Ankh Ankh Stylus Torch TrinketCatalyst Fragments Bomb DoubleBomb Flashbang Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
-EVENTO andar 115 (24f): mochila cheia: comeu a ração na hora
-EVENTO andar 115 (24f): MORREU (nível 49, perto de Dark Mimic, fazendo luta com Dark Mimic, PactCopy CustomMob PactCopy PactCopy Log Accuracy Tenacity HolyWeapon chão:6)
-EVENTO andar 115 (24f): MORREU (nível 49, perto de ninguém, fazendo descanso, Log Accuracy Tenacity chão:1)
-EVENTO andar 115 (24f): TRAVOU (morreu 12 vezes aqui (último: algo que não via)): desce pela escada
-JOGADOR andar=115 nome=24f nivel=49 vida=299 turnos=467 mortos=21 dado=8457 tomado=1957 mortes=12 itens=1 ouro=24285 seg=13
-EVENTO andar 116 (24g): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 116 (24g): mochila (41/41): MagesStaff WandOfFireblast Vampire WandOfBlastWave Vampire WandOfLightning WandOfLightning WandOfMagicMissile Void WindWand WandOfFireblast WandOfLivingEarth WandOfPrismaticLight WandOfMagicMissile WandOfLightning WandOfMagicMissile RingOfEnergy RingOfSharpshooting ChaliceOfBlood SandalsOfNature UnstableSpellbook PotionOfLevitation ElixirOfMight PotionOfMindVision PotionOfPurity Seed StoneOfEnchantment Ankh Ankh Stylus Torch TrinketCatalyst Fragments Bomb DoubleBomb Flashbang Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
-EVENTO andar 116 (24g): mochila cheia: comeu a ração na hora
-EVENTO andar 116 (24g): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 116 (24g): mochila (41/41): MagesStaff WandOfFireblast Vampire WandOfBlastWave Vampire WandOfLightning WandOfLightning WandOfMagicMissile Void WindWand WandOfFireblast WandOfLivingEarth WandOfPrismaticLight WandOfMagicMissile WandOfLightning WandOfMagicMissile RingOfEnergy RingOfSharpshooting ChaliceOfBlood SandalsOfNature UnstableSpellbook PotionOfLevitation ElixirOfMight PotionOfMindVision PotionOfPurity Seed StoneOfEnchantment Ankh Ankh Stylus Torch TrinketCatalyst Fragments Bomb DoubleBomb Flashbang Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
-EVENTO andar 116 (24g): mochila cheia: comeu a ração na hora
-EVENTO andar 116 (24g): situação: descanso, alvo 625, herói em 625, vida 144/299
-EVENTO andar 116 (24g): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 116 (24g): mochila (41/41): MagesStaff WandOfFireblast Vampire WandOfBlastWave Vampire WandOfLightning WandOfLightning WandOfMagicMissile Void WindWand WandOfFireblast WandOfLivingEarth WandOfPrismaticLight WandOfMagicMissile WandOfLightning WandOfMagicMissile RingOfEnergy RingOfSharpshooting ChaliceOfBlood SandalsOfNature UnstableSpellbook PotionOfLevitation ElixirOfMight PotionOfMindVision PotionOfPurity Seed StoneOfEnchantment Ankh Ankh Stylus Torch TrinketCatalyst Fragments Bomb DoubleBomb Flashbang Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
-EVENTO andar 116 (24g): mochila cheia: comeu a ração na hora
-EVENTO andar 116 (24g): MORREU (nível 49, perto de Devorador, fazendo luta com Devorador, Log Accuracy Tenacity HolyWeapon chão:1)
-EVENTO andar 116 (24g): MORREU (nível 49, perto de scorpio, fazendo luta com scorpio, Log Accuracy Tenacity HolyWeapon chão:1)
-EVENTO andar 116 (24g): MORREU (nível 49, perto de scorpio, fazendo luta com scorpio, Log Accuracy Tenacity HolyWeapon chão:1)
-EVENTO andar 116 (24g): MORREU (nível 49, perto de Dark Mimic, fazendo luta com Dark Mimic, CustomMob PactCopy Log Accuracy Tenacity chão:1)
-EVENTO andar 116 (24g): TRAVOU (não achou a escada para 24h): desce pela escada
-JOGADOR andar=116 nome=24g nivel=49 vida=299 turnos=890 mortos=3 dado=2188 tomado=699 mortes=4 itens=0 ouro=24285 seg=13
-EVENTO andar 117 (24h): MORREU (nível 49, perto de Tentacle, fazendo luta com Tentacle, PactCopy CustomMob Log Accuracy Tenacity chão:29)
-EVENTO andar 117 (24h): MORREU (nível 49, perto de evil eye, fazendo luta com evil eye, PactCopy Log Accuracy Tenacity chão:6)
-EVENTO andar 117 (24h): MORREU (nível 49, perto de Dark Mimic, fazendo luta com Dark Mimic, CustomMob Log Accuracy Tenacity chão:29)
-EVENTO andar 117 (24h): MORREU (nível 49, perto de ripper demon, fazendo luta com Dark Mimic, RipperDemon PactCopy CustomMob Log Accuracy Tenacity chão:29)
-EVENTO andar 117 (24h): MORREU (nível 49, perto de Dark Mimic, fazendo luta com Dark Mimic, PactCopy PactCopy PactCopy CustomMob Log Accuracy Tenacity HolyWeapon chão:29)
-EVENTO andar 117 (24h): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 117 (24h): mochila (41/41): MagesStaff WandOfFireblast Vampire WandOfBlastWave Vampire WandOfLightning WandOfLightning WandOfMagicMissile Void WindWand WandOfFireblast WandOfLivingEarth WandOfPrismaticLight WandOfMagicMissile WandOfLightning WandOfMagicMissile RingOfEnergy RingOfSharpshooting ChaliceOfBlood SandalsOfNature UnstableSpellbook PotionOfLevitation ElixirOfMight PotionOfMindVision PotionOfPurity Seed StoneOfEnchantment Ankh Ankh Stylus Torch TrinketCatalyst Fragments Bomb DoubleBomb Flashbang Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
-EVENTO andar 117 (24h): mochila cheia: comeu a ração na hora
-EVENTO andar 117 (24h): MORREU (nível 49, perto de evil eye, fazendo luta com evil eye, Eye Log Accuracy Tenacity chão:29)
-EVENTO andar 117 (24h): MORREU (nível 49, perto de Devorador, fazendo luta com Devorador, Log Accuracy Tenacity HolyWeapon chão:29)
-EVENTO andar 117 (24h): MORREU (nível 49, perto de Devorador, fazendo luta com White Eye, Log Accuracy Tenacity HolyWeapon Light chão:29)
-EVENTO andar 117 (24h): MORREU (nível 49, perto de succubus, fazendo luta com succubus, PactCopy Succubus Log Accuracy Tenacity HolyWeapon ParalysisResist chão:29)
-EVENTO andar 117 (24h): MORREU (nível 49, perto de Dark Mimic, fazendo luta com Dark Mimic, CustomMob Log Accuracy Tenacity Light chão:1)
-EVENTO andar 117 (24h): MORREU (nível 49, perto de White Eye, fazendo luta com White Eye, CustomMob CustomMob Log Accuracy Tenacity Light HolyWeapon chão:1)
-EVENTO andar 117 (24h): MORREU (nível 49, perto de Dark Mimic, fazendo luta com White Eye, PactCopy CustomMob PactCopy Log Accuracy Tenacity HolyWeapon chão:1)
-EVENTO andar 117 (24h): TRAVOU (morreu 12 vezes aqui (último: Dark Mimic)): desce pela escada
-JOGADOR andar=117 nome=24h nivel=49 vida=299 turnos=381 mortos=22 dado=9618 tomado=2124 mortes=12 itens=0 ouro=24975 seg=11
-EVENTO andar 118 (24i): ATAQUE SEM EFEITO contra succubus (herói 765, inimigo 798, ação null, arma greataxe, fazendo luta com succubus)
-EVENTO andar 118 (24i): ATAQUE SEM EFEITO contra succubus (herói 765, inimigo 798, ação null, arma greataxe, fazendo luta com succubus)
-EVENTO andar 118 (24i): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 118 (24i): mochila (41/41): MagesStaff WandOfFireblast Vampire WandOfBlastWave Vampire WandOfLightning WandOfLightning WandOfMagicMissile Void WindWand WandOfFireblast WandOfLivingEarth WandOfPrismaticLight WandOfMagicMissile WandOfLightning WandOfMagicMissile RingOfEnergy RingOfSharpshooting ChaliceOfBlood SandalsOfNature UnstableSpellbook PotionOfLevitation ElixirOfMight PotionOfMindVision PotionOfPurity Seed StoneOfEnchantment Ankh Ankh Stylus Torch TrinketCatalyst Fragments Bomb DoubleBomb Flashbang Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
-EVENTO andar 118 (24i): mochila cheia: comeu a ração na hora
-EVENTO andar 118 (24i): MORREU (nível 49, perto de evil eye, fazendo luta com evil eye, Eye RipperDemon CustomMob Log Accuracy Tenacity chão:20)
-EVENTO andar 118 (24i): MORREU (nível 49, perto de evil eye, fazendo luta com evil eye, Eye RipperDemon CustomMob Log Accuracy Tenacity HolyWeapon chão:20)
-EVENTO andar 118 (24i): MORREU (nível 49, perto de Dark Mimic, fazendo luta com Dark Mimic, PactCopy PactCopy CustomMob PactCopy Log Accuracy Tenacity HolyWeapon chão:20)
-EVENTO andar 118 (24i): MORREU (nível 49, perto de Dark Mimic, fazendo luta com Dark Mimic, CustomMob Log Accuracy Tenacity HolyWeapon chão:20)
-EVENTO andar 118 (24i): MORREU (nível 49, perto de Dark Mimic, fazendo luta com Dark Mimic, PactCopy PactCopy PactCopy CustomMob Log Accuracy Tenacity HolyWeapon chão:20)
-EVENTO andar 118 (24i): ATAQUE SEM EFEITO contra succubus (herói 629, inimigo 596, ação null, arma greataxe, fazendo luta com succubus)
-EVENTO andar 118 (24i): MORREU (nível 49, perto de Devorador, fazendo luta com Devorador, Devourer Log Accuracy Tenacity HolyWeapon Light MagicCharge chão:14)
-EVENTO andar 118 (24i): MORREU (nível 49, perto de Devorador, fazendo luta com Devorador, Log Accuracy Tenacity Light MagicCharge chão:9)
-EVENTO andar 118 (24i): MORREU (nível 49, perto de evil eye, fazendo luta com evil eye, Eye Log Accuracy Tenacity chão:11)
-EVENTO andar 118 (24i): MORREU (nível 49, perto de evil eye, fazendo luta com evil eye, PactCopy Eye Log Accuracy Tenacity chão:14)
-EVENTO andar 118 (24i): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 118 (24i): mochila (41/41): MagesStaff WandOfFireblast Vampire WandOfBlastWave Vampire WandOfLightning WandOfLightning WandOfMagicMissile Void WindWand WandOfFireblast WandOfLivingEarth WandOfPrismaticLight WandOfMagicMissile WandOfLightning WandOfMagicMissile RingOfEnergy RingOfSharpshooting ChaliceOfBlood SandalsOfNature UnstableSpellbook PotionOfLevitation ElixirOfMight PotionOfMindVision PotionOfPurity Seed StoneOfEnchantment Ankh Ankh Stylus Torch TrinketCatalyst Fragments Bomb DoubleBomb Flashbang Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
-EVENTO andar 118 (24i): mochila cheia: comeu a ração na hora
-EVENTO andar 118 (24i): MORREU (nível 49, perto de White Eye, fazendo luta com White Eye, CustomMob CustomMob PactCopy Devourer Log Accuracy Tenacity Light chão:14)
-EVENTO andar 118 (24i): situação: esperar, alvo 688, herói em 997, vida 133/299
-EVENTO andar 118 (24i): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 118 (24i): mochila (41/41): MagesStaff WandOfFireblast Vampire WandOfBlastWave Vampire WandOfLightning WandOfLightning WandOfMagicMissile Void WindWand WandOfFireblast WandOfLivingEarth WandOfPrismaticLight WandOfMagicMissile WandOfLightning WandOfMagicMissile RingOfEnergy RingOfSharpshooting ChaliceOfBlood SandalsOfNature UnstableSpellbook PotionOfLevitation ElixirOfMight PotionOfMindVision PotionOfPurity Seed StoneOfEnchantment Ankh Ankh Stylus Torch TrinketCatalyst Fragments Bomb DoubleBomb Flashbang Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
-EVENTO andar 118 (24i): mochila cheia: comeu a ração na hora
-EVENTO andar 118 (24i): desmontou itens: +18 fragmentos (tem 53)
-EVENTO andar 118 (24i): FORJOU greataxe para Épico
-EVENTO andar 118 (24i): MORREU (nível 49, perto de Dark Mimic, fazendo luta com Dark Mimic, CustomMob SalvageBench PactCopy Log Accuracy Tenacity chão:14)
-EVENTO andar 118 (24i): MORREU (nível 49, perto de Dark Mimic, fazendo luta com ripper demon, CustomMob SalvageBench Log Accuracy Tenacity HolyWeapon chão:14)
-EVENTO andar 118 (24i): TRAVOU (morreu 12 vezes aqui (último: Dark Mimic)): desce pela escada
-JOGADOR andar=118 nome=24i nivel=49 vida=299 turnos=886 mortos=49 dado=15303 tomado=3070 mortes=12 itens=6 ouro=26924 seg=25
-EVENTO andar 119 (24j): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 119 (24j): mochila (39/41): MagesStaff WandOfFireblast Vampire WandOfBlastWave Vampire WandOfLightning WandOfLightning WandOfMagicMissile Void WindWand WandOfFireblast WandOfLivingEarth WandOfPrismaticLight WandOfMagicMissile WandOfLightning WandOfMagicMissile ChaliceOfBlood SandalsOfNature UnstableSpellbook PotionOfLevitation ElixirOfMight PotionOfMindVision PotionOfPurity Seed StoneOfEnchantment Ankh Ankh Stylus Torch TrinketCatalyst Fragments Bomb DoubleBomb Flashbang Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
-EVENTO andar 119 (24j): comeu ration of food
-EVENTO andar 119 (24j): MORREU (nível 49, perto de Dark Mimic, fazendo luta com Dark Mimic, CustomMob PactCopy Succubus PactCopy Log Accuracy Tenacity HolyWeapon chão:1)
-EVENTO andar 119 (24j): MORREU (nível 49, perto de ninguém, fazendo pegar item, Log Accuracy Tenacity HolyWeapon chão:1)
-EVENTO andar 119 (24j): MORREU (nível 49, perto de ninguém, fazendo explorar, Log Accuracy Tenacity chão:1)
-EVENTO andar 119 (24j): comeu ration of food
-EVENTO andar 119 (24j): MORREU (nível 49, perto de ninguém, fazendo pegar item, Devourer Log Accuracy Tenacity chão:1)
-EVENTO andar 119 (24j): MORREU (nível 49, perto de Tentacle, fazendo luta com Tentacle, PactCopy CustomMob Log Accuracy Tenacity HolyWeapon chão:1)
-EVENTO andar 119 (24j): ABRIU porta trancada
-EVENTO andar 119 (24j): MORREU (nível 49, perto de Sombra do amuleto, fazendo luta com Sombra do amuleto, TamShadow TamShadow TamShadow TamShadow Log Accuracy Tenacity HolyWeapon chão:1)
-EVENTO andar 119 (24j): MORREU (nível 49, perto de Sombra do amuleto, fazendo luta com Sombra do amuleto, PactCopy TamShadow TamShadow TamShadow CustomMob Log Accuracy Tenacity HolyWeapon chão:1)
-EVENTO andar 119 (24j): MORREU (nível 49, perto de Sombra do amuleto, fazendo luta com Sombra do amuleto, PactCopy TamShadow TamShadow CustomMob Log Accuracy Tenacity chão:1)
-EVENTO andar 119 (24j): MORREU (nível 49, perto de Dark Mimic, fazendo luta com Dark Mimic, CustomMob Log Accuracy Tenacity HolyWeapon chão:1)
-EVENTO andar 119 (24j): MORREU (nível 49, perto de Dark Mimic, fazendo luta com Dark Mimic, CustomMob PactCopy PactCopy PactCopy Log Accuracy Tenacity HolyWeapon chão:1)
-EVENTO andar 119 (24j): comeu candy cane
-EVENTO andar 119 (24j): mochila cheia: largou plate armor
-EVENTO andar 119 (24j): situação: luta com evil eye, alvo 954, herói em 1789, vida 192/299
-EVENTO andar 119 (24j): mochila cheia: largou scale armor of metabolism
-JOGADOR andar=119 nome=24j nivel=49 vida=299 turnos=751 mortos=40 dado=13637 tomado=2791 mortes=10 itens=6 ouro=26924 seg=22
-EVENTO andar 120 (24k): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 120 (24k): mochila (39/41): MagesStaff WandOfFireblast Vampire WandOfBlastWave Vampire WandOfLightning WandOfLightning WandOfMagicMissile Void WindWand WandOfFireblast WandOfLivingEarth WandOfPrismaticLight WandOfMagicMissile WandOfLightning WandOfMagicMissile ChaliceOfBlood SandalsOfNature UnstableSpellbook PotionOfLevitation ElixirOfMight PotionOfMindVision PotionOfPurity Seed StoneOfEnchantment Ankh Ankh Stylus Torch TrinketCatalyst Fragments Bomb DoubleBomb Flashbang Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
-EVENTO andar 120 (24k): comeu ration of food
-EVENTO andar 120 (24k): MORREU (nível 49, perto de Devorador, fazendo luta com Devorador, Log Accuracy Tenacity Light chão:1)
-EVENTO andar 120 (24k): situação: luta com Devorador, alvo 472, herói em 426, vida 63/299
-EVENTO andar 120 (24k): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 120 (24k): mochila (39/41): MagesStaff WandOfFireblast Vampire WandOfBlastWave Vampire WandOfLightning WandOfLightning WandOfMagicMissile Void WindWand WandOfFireblast WandOfLivingEarth WandOfPrismaticLight WandOfMagicMissile WandOfLightning WandOfMagicMissile ChaliceOfBlood SandalsOfNature UnstableSpellbook PotionOfLevitation ElixirOfMight PotionOfMindVision PotionOfPurity Seed StoneOfEnchantment Ankh Ankh Stylus Torch TrinketCatalyst Fragments Bomb DoubleBomb Flashbang Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
-EVENTO andar 120 (24k): comeu ration of food
-EVENTO andar 120 (24k): jogou potion of liquid flame em Devorador
-EVENTO andar 120 (24k): ABRIU porta trancada
-EVENTO andar 120 (24k): comeu ration of food
-EVENTO andar 120 (24k): MORREU (nível 50, perto de Dark Mimic, fazendo luta com Dark Mimic, CustomMob PactCopy Log Accuracy Tenacity HolyWeapon chão:1)
-EVENTO andar 120 (24k): MORREU (nível 50, perto de Dark Mimic, fazendo luta com Dark Mimic, CustomMob PactCopy Log Accuracy Tenacity HolyWeapon chão:1)
-EVENTO andar 120 (24k): MORREU (nível 50, perto de ripper demon, fazendo luta com ripper demon, RipperDemon CustomMob Succubus Log Accuracy Tenacity HolyWeapon chão:1)
-EVENTO andar 120 (24k): MORREU (nível 50, perto de evil eye, fazendo luta com Devorador, Log Accuracy Tenacity HolyWeapon chão:9)
-EVENTO andar 120 (24k): MORREU (nível 50, perto de Devorador, fazendo luta com Devorador, Log Accuracy Tenacity HolyWeapon chão:9)
-EVENTO andar 120 (24k): MORREU (nível 50, perto de Devorador, fazendo luta com Devorador, Devourer Log Accuracy Tenacity Light chão:9)
-EVENTO andar 120 (24k): MORREU (nível 50, perto de ninguém, fazendo pegar item, Devourer Log Accuracy Tenacity chão:9)
-EVENTO andar 120 (24k): MORREU (nível 50, perto de Devorador, fazendo luta com Devorador, Devourer Log Accuracy Tenacity Light chão:9)
-EVENTO andar 120 (24k): MORREU (nível 50, perto de Devorador, fazendo luta com Devorador, Devourer Log Accuracy Tenacity chão:9)
-EVENTO andar 120 (24k): situação: luta com Dark Mimic, alvo 775, herói em 776, vida 96/305
-EVENTO andar 120 (24k): MORREU (nível 50, perto de Dark Mimic, fazendo luta com Dark Mimic, PactCopy CustomMob PactCopy PactCopy Log Accuracy Tenacity HolyWeapon chão:9)
-EVENTO andar 120 (24k): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 120 (24k): mochila (40/41): MagesStaff WandOfFireblast Vampire WandOfBlastWave Vampire WandOfLightning WandOfLightning WandOfMagicMissile Void WindWand WandOfFireblast WandOfLivingEarth WandOfPrismaticLight WandOfMagicMissile WandOfLightning WandOfMagicMissile RingOfEvasion ChaliceOfBlood SandalsOfNature UnstableSpellbook PotionOfLevitation ElixirOfMight PotionOfMindVision PotionOfPurity Seed StoneOfEnchantment Ankh Ankh Stylus Torch TrinketCatalyst Fragments Bomb DoubleBomb Flashbang Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
-EVENTO andar 120 (24k): comeu ration of food
-JOGADOR andar=120 nome=24k nivel=50 vida=305 turnos=1562 mortos=53 dado=21436 tomado=3544 mortes=11 itens=6 ouro=29638 seg=38
-EVENTO andar 121 (24u): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 121 (24u): mochila (40/41): MagesStaff WandOfFireblast Vampire WandOfBlastWave Vampire WandOfLightning WandOfLightning WandOfMagicMissile Void WindWand WandOfFireblast WandOfLivingEarth WandOfPrismaticLight WandOfMagicMissile WandOfLightning WandOfMagicMissile RingOfEvasion ChaliceOfBlood SandalsOfNature UnstableSpellbook PotionOfLevitation ElixirOfMight PotionOfMindVision PotionOfPurity Seed StoneOfEnchantment Ankh Ankh Stylus Torch TrinketCatalyst Fragments Bomb DoubleBomb Flashbang Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
-EVENTO andar 121 (24u): comeu ration of food
-EVENTO andar 121 (24u): MORREU (nível 50, perto de evil eye, fazendo luta com evil eye, PactCopy Eye Log Accuracy Tenacity HolyWeapon chão:1)
-EVENTO andar 121 (24u): MORREU (nível 50, perto de Tentacle, fazendo luta com Tentacle, CustomMob Log Accuracy Tenacity HolyWeapon chão:1)
-EVENTO andar 121 (24u): MORREU (nível 50, perto de Tentacle, fazendo luta com Tentacle, PactCopy PactCopy PactCopy CustomMob Log Accuracy Tenacity HolyWeapon chão:1)
-EVENTO andar 121 (24u): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 121 (24u): mochila (40/41): MagesStaff WandOfFireblast Vampire WandOfBlastWave Vampire WandOfLightning WandOfLightning WandOfMagicMissile Void WindWand WandOfFireblast WandOfLivingEarth WandOfPrismaticLight WandOfMagicMissile WandOfLightning WandOfMagicMissile RingOfEvasion ChaliceOfBlood SandalsOfNature UnstableSpellbook PotionOfLevitation ElixirOfMight PotionOfMindVision PotionOfPurity Seed StoneOfEnchantment Ankh Ankh Stylus Torch TrinketCatalyst Fragments Bomb DoubleBomb Flashbang Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
-EVENTO andar 121 (24u): TRAVOU (não achou a escada para 24v): desce pela escada
-JOGADOR andar=121 nome=24u nivel=50 vida=305 turnos=306 mortos=6 dado=2900 tomado=826 mortes=3 itens=0 ouro=29638 seg=6
-EVENTO andar 122 (24v): comeu ration of food
-EVENTO andar 122 (24v): TRAVOU (não conseguiu chegar à escada (alvo 157, herói em 1146)): desce pela escada
-JOGADOR andar=122 nome=24v nivel=50 vida=305 turnos=117 mortos=2 dado=1053 tomado=8 mortes=0 itens=1 ouro=29638 seg=5
-EVENTO andar 123 (24l): jogou potion of liquid flame em demon spawner
-EVENTO andar 123 (24l): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 123 (24l): mochila (40/41): MagesStaff WandOfFireblast Vampire WandOfBlastWave Vampire WandOfLightning WandOfLightning WandOfMagicMissile Void WindWand WandOfFireblast WandOfLivingEarth WandOfPrismaticLight WandOfMagicMissile WandOfLightning WandOfMagicMissile RingOfEvasion ChaliceOfBlood SandalsOfNature UnstableSpellbook PotionOfLevitation ElixirOfMight PotionOfMindVision PotionOfPurity Seed StoneOfEnchantment Ankh Ankh Stylus Torch TrinketCatalyst Fragments Bomb DoubleBomb Flashbang Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
-EVENTO andar 123 (24l): comeu ration of food
-EVENTO andar 123 (24l): ABRIU porta trancada
-EVENTO andar 123 (24l): MORREU (nível 50, perto de Olho do Abismo, fazendo luta com Olho do Abismo, AbyssEye CustomMob CustomMob Log Accuracy Tenacity HolyWeapon chão:1)
-EVENTO andar 123 (24l): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 123 (24l): mochila (41/41): MagesStaff WandOfFireblast Vampire WandOfBlastWave Vampire WandOfLightning WandOfLightning WandOfMagicMissile Void WindWand WandOfFireblast WandOfLivingEarth WandOfPrismaticLight WandOfMagicMissile WandOfLightning WandOfMagicMissile WandOfCorrosion RingOfEvasion ChaliceOfBlood SandalsOfNature UnstableSpellbook PotionOfLevitation ElixirOfMight PotionOfMindVision PotionOfPurity Seed StoneOfEnchantment Ankh Ankh Stylus Torch TrinketCatalyst Fragments Bomb DoubleBomb Flashbang Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
-EVENTO andar 123 (24l): mochila cheia: comeu a ração na hora
-EVENTO andar 123 (24l): situação: luta com Devorador, alvo 435, herói em 266, vida 195/305
-EVENTO andar 123 (24l): MORREU (nível 50, perto de ripper demon, fazendo luta com Soldado, RipperDemon CustomMob RipperDemon Log Accuracy Tenacity HolyWeapon chão:1)
-EVENTO andar 123 (24l): desmontou itens: +147 fragmentos (tem 170)
-EVENTO andar 123 (24l): FORJOU greataxe para Lendário
-EVENTO andar 123 (24l): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 123 (24l): mochila (39/41): MagesStaff WandOfFireblast Vampire WandOfBlastWave Vampire WandOfLightning WandOfLightning WandOfMagicMissile Void WindWand WandOfFireblast WandOfLivingEarth WandOfPrismaticLight WandOfMagicMissile WandOfLightning WandOfMagicMissile ChaliceOfBlood SandalsOfNature UnstableSpellbook PotionOfLevitation ElixirOfMight PotionOfMindVision PotionOfPurity Seed StoneOfEnchantment Ankh Ankh Stylus Torch TrinketCatalyst Fragments Bomb DoubleBomb Flashbang Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
-EVENTO andar 123 (24l): comeu ration of food
-EVENTO andar 123 (24l): MORREU (nível 50, perto de ninguém, fazendo esperar, SalvageBench Log Accuracy Tenacity chão:14)
-EVENTO andar 123 (24l): MORREU (nível 50, perto de ninguém, fazendo esperar, SalvageBench Log Accuracy Tenacity chão:14)
-EVENTO andar 123 (24l): MORREU (nível 50, perto de ninguém, fazendo descanso, SalvageBench Log Accuracy Tenacity chão:14)
-EVENTO andar 123 (24l): MORREU (nível 50, perto de ninguém, fazendo esperar, SalvageBench Log Accuracy Tenacity chão:14)
-EVENTO andar 123 (24l): MORREU (nível 50, perto de ninguém, fazendo pegar item, SalvageBench Log Accuracy Tenacity chão:14)
-EVENTO andar 123 (24l): jogou potion of liquid flame em Médico
-EVENTO andar 123 (24l): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 123 (24l): comeu ration of food
-EVENTO andar 123 (24l): MORREU (nível 50, perto de ripper demon, fazendo explorar, RipperDemon CustomMob Log Accuracy Tenacity chão:1)
-EVENTO andar 123 (24l): MORREU (nível 50, perto de ninguém, fazendo explorar, CustomMob Devourer Log Accuracy Tenacity HolyWeapon Bless chão:1)
-EVENTO andar 123 (24l): MORREU (nível 50, perto de Devorador, fazendo luta com Devorador, Devourer Log Accuracy Tenacity HolyWeapon chão:1)
-EVENTO andar 123 (24l): situação: luta com ripper demon, alvo 1695, herói em 1695, vida 231/305
-JOGADOR andar=123 nome=24l nivel=50 vida=305 turnos=1213 mortos=65 dado=26743 tomado=4536 mortes=10 itens=2 ouro=30403 seg=39
-JOGADOR andar=124 nome=24m nivel=50 vida=305 turnos=61 mortos=4 dado=2013 tomado=161 mortes=0 itens=0 ouro=30403 seg=1
-EVENTO andar 125 (24n): mochila cheia: largou greatsword
-EVENTO andar 125 (24n): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 125 (24n): mochila (39/41): MagesStaff WandOfFireblast Vampire WandOfBlastWave Vampire WandOfLightning WandOfLightning WandOfMagicMissile Void WindWand WandOfFireblast WandOfLivingEarth WandOfPrismaticLight WandOfMagicMissile WandOfLightning WandOfMagicMissile ChaliceOfBlood SandalsOfNature UnstableSpellbook PotionOfLevitation ElixirOfMight PotionOfMindVision PotionOfPurity Seed StoneOfEnchantment Ankh Ankh Stylus Torch TrinketCatalyst Fragments Bomb DoubleBomb Flashbang Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
-EVENTO andar 125 (24n): comeu ration of food
-JOGADOR andar=125 nome=24n nivel=50 vida=305 turnos=116 mortos=5 dado=1635 tomado=252 mortes=0 itens=1 ouro=30403 seg=2
-EVENTO andar 126 (24o): mochila cheia: largou war scythe
-EVENTO andar 126 (24o): MORREU (nível 50, perto de Supressor, fazendo luta com Supressor, CustomMob Log Accuracy Tenacity chão:1)
-EVENTO andar 126 (24o): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 126 (24o): mochila (39/41): MagesStaff WandOfFireblast Vampire WandOfBlastWave Vampire WandOfLightning WandOfLightning WandOfMagicMissile Void WindWand WandOfFireblast WandOfLivingEarth WandOfPrismaticLight WandOfMagicMissile WandOfLightning WandOfMagicMissile ChaliceOfBlood SandalsOfNature UnstableSpellbook PotionOfLevitation ElixirOfMight PotionOfMindVision PotionOfPurity Seed StoneOfEnchantment Ankh Ankh Stylus Torch TrinketCatalyst Fragments Bomb DoubleBomb Flashbang Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
-EVENTO andar 126 (24o): comeu ration of food
-EVENTO andar 126 (24o): TRAVOU (não achou a escada para 24p): desce pela escada
-JOGADOR andar=126 nome=24o nivel=50 vida=305 turnos=314 mortos=6 dado=3219 tomado=564 mortes=1 itens=1 ouro=30403 seg=6
-EVENTO andar 127 (24p): MORREU (nível 50, perto de giant piranha, fazendo luta com giant piranha, Piranha PactCopy Piranha Log Accuracy Tenacity chão:14)
-EVENTO andar 127 (24p): MORREU (nível 50, perto de giant piranha, fazendo luta com giant piranha, Piranha Piranha Log Accuracy Tenacity HolyWeapon chão:14)
-EVENTO andar 127 (24p): MORREU (nível 50, perto de giant piranha, fazendo luta com giant piranha, Piranha Piranha Log Accuracy Tenacity HolyWeapon chão:14)
-EVENTO andar 127 (24p): MORREU (nível 50, perto de giant piranha, fazendo luta com giant piranha, Piranha Piranha Log Accuracy Tenacity HolyWeapon chão:14)
-EVENTO andar 127 (24p): MORREU (nível 50, perto de giant piranha, fazendo luta com giant piranha, Piranha PactCopy Piranha Log Accuracy Tenacity HolyWeapon chão:14)
-EVENTO andar 127 (24p): MORREU (nível 50, perto de giant piranha, fazendo luta com giant piranha, Piranha Piranha Log Accuracy Tenacity HolyWeapon chão:14)
-EVENTO andar 127 (24p): MORREU (nível 50, perto de giant piranha, fazendo luta com giant piranha, Piranha Piranha Log Accuracy Tenacity HolyWeapon chão:14)
-EVENTO andar 127 (24p): MORREU (nível 50, perto de giant piranha, fazendo luta com giant piranha, Piranha PactCopy Piranha Log Accuracy Tenacity HolyWeapon chão:14)
-EVENTO andar 127 (24p): MORREU (nível 50, perto de giant piranha, fazendo luta com giant piranha, Piranha PactCopy CustomMob Log Accuracy Tenacity chão:14)
-EVENTO andar 127 (24p): MORREU (nível 50, perto de giant piranha, fazendo luta com giant piranha, Piranha PactCopy CustomMob Piranha PactCopy PactCopy Log Accuracy Tenacity HolyWeapon Bless chão:14)
-EVENTO andar 127 (24p): MORREU (nível 50, perto de giant piranha, fazendo luta com giant piranha, Piranha PactCopy CustomMob Piranha PactCopy Log Accuracy Tenacity HolyWeapon Bless chão:14)
-EVENTO andar 127 (24p): MORREU (nível 50, perto de giant piranha, fazendo luta com giant piranha, PactCopy PactCopy Piranha PactCopy Log Accuracy Tenacity HolyWeapon Bless chão:14)
-EVENTO andar 127 (24p): TRAVOU (morreu 12 vezes aqui (último: giant piranha)): desce pela escada
-JOGADOR andar=127 nome=24p nivel=50 vida=305 turnos=199 mortos=10 dado=4654 tomado=1494 mortes=12 itens=0 ouro=30403 seg=6
-EVENTO andar 128 (24q): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 128 (24q): mochila (39/41): MagesStaff WandOfFireblast Vampire WandOfBlastWave Vampire WandOfLightning WandOfLightning WandOfMagicMissile Void WindWand WandOfFireblast WandOfLivingEarth WandOfPrismaticLight WandOfMagicMissile WandOfLightning WandOfMagicMissile ChaliceOfBlood SandalsOfNature UnstableSpellbook PotionOfLevitation ElixirOfMight PotionOfMindVision PotionOfPurity Seed StoneOfEnchantment Ankh Ankh Stylus Torch TrinketCatalyst Fragments Bomb DoubleBomb Flashbang Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
-EVENTO andar 128 (24q): comeu ration of food
-EVENTO andar 128 (24q): MORREU (nível 50, perto de ripper demon, fazendo luta com ripper demon, PactCopy RipperDemon CustomMob Log Accuracy Tenacity HolyWeapon chão:1)
-EVENTO andar 128 (24q): MORREU (nível 50, perto de Tentacle, fazendo luta com Tentacle, PactCopy CustomMob Log Accuracy Tenacity HolyWeapon chão:1)
-EVENTO andar 128 (24q): comeu ration of food
-EVENTO andar 128 (24q): bebeu Poção de Cura com 104/305 contra Pesquisador
-EVENTO andar 128 (24q): mochila cheia: largou scale armor
-EVENTO andar 128 (24q): comeu ration of food
-EVENTO andar 128 (24q): MORREU (nível 50, perto de Tentacle, fazendo luta com Tentacle, CustomMob PactCopy PactCopy Log Accuracy Tenacity chão:9)
-EVENTO andar 128 (24q): MORREU (nível 50, perto de ninguém, fazendo pegar item, PactCopy Log Accuracy Tenacity HolyWeapon chão:1)
-JOGADOR andar=128 nome=24q nivel=50 vida=305 turnos=565 mortos=39 dado=13950 tomado=2664 mortes=4 itens=4 ouro=30403 seg=16
-EVENTO andar 129 (24r): MORREU (nível 50, perto de Pesquisador, fazendo esperar, CustomMob Log Accuracy Tenacity chão:1)
-EVENTO andar 129 (24r): MORREU (nível 50, perto de Pesquisador, fazendo esperar, CustomMob Log Accuracy Tenacity chão:1)
-EVENTO andar 129 (24r): MORREU (nível 50, perto de Pesquisador, fazendo esperar, CustomMob Log Accuracy Tenacity chão:1)
-EVENTO andar 129 (24r): MORREU (nível 50, perto de Pesquisador, fazendo esperar, CustomMob Log Accuracy Tenacity chão:1)
-EVENTO andar 129 (24r): MORREU (nível 50, perto de Pesquisador, fazendo esperar, CustomMob Log Accuracy Tenacity chão:1)
-EVENTO andar 129 (24r): MORREU (nível 50, perto de Pesquisador, fazendo esperar, CustomMob Log Accuracy Tenacity chão:1)
-EVENTO andar 129 (24r): MORREU (nível 50, perto de Pesquisador, fazendo esperar, CustomMob Log Accuracy Tenacity chão:1)
-EVENTO andar 129 (24r): MORREU (nível 50, perto de Pesquisador, fazendo esperar, CustomMob Log Accuracy Tenacity chão:1)
-EVENTO andar 129 (24r): MORREU (nível 50, perto de Pesquisador, fazendo esperar, CustomMob Log Accuracy Tenacity chão:1)
-EVENTO andar 129 (24r): MORREU (nível 50, perto de Pesquisador, fazendo esperar, CustomMob Log Accuracy Tenacity chão:1)
-EVENTO andar 129 (24r): MORREU (nível 50, perto de Pesquisador, fazendo esperar, CustomMob Log Accuracy Tenacity chão:1)
-EVENTO andar 129 (24r): MORREU (nível 50, perto de Pesquisador, fazendo esperar, CustomMob Log Accuracy Tenacity chão:1)
-EVENTO andar 129 (24r): TRAVOU (morreu 12 vezes aqui (último: Pesquisador)): desce pela escada
-JOGADOR andar=129 nome=24r nivel=50 vida=305 turnos=139 mortos=0 dado=207 tomado=933 mortes=12 itens=0 ouro=30403 seg=7
-EVENTO andar 130 (24s): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 130 (24s): mochila (39/41): MagesStaff WandOfFireblast Vampire WandOfBlastWave Vampire WandOfLightning WandOfLightning WandOfMagicMissile Void WindWand WandOfFireblast WandOfLivingEarth WandOfPrismaticLight WandOfMagicMissile WandOfLightning WandOfMagicMissile ChaliceOfBlood SandalsOfNature UnstableSpellbook PotionOfLevitation ElixirOfMight PotionOfMindVision PotionOfPurity Seed StoneOfEnchantment Ankh Ankh Stylus Torch TrinketCatalyst Fragments Bomb DoubleBomb Flashbang Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
-EVENTO andar 130 (24s): comeu ration of food
-EVENTO andar 130 (24s): MORREU (nível 50, perto de ninguém, fazendo explorar, Log Accuracy Tenacity chão:1)
-EVENTO andar 130 (24s): MORREU (nível 50, perto de Unknown, fazendo luta com Unknown, PactCopy CustomMob Log Accuracy Tenacity chão:9)
-EVENTO andar 130 (24s): situação: descanso, alvo 1043, herói em 502, vida 153/305
-EVENTO andar 130 (24s): MORREU (nível 50, perto de ninguém, fazendo pegar item, Log Accuracy Tenacity HolyWeapon chão:1)
-EVENTO andar 130 (24s): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 130 (24s): mochila (39/41): MagesStaff WandOfFireblast Vampire WandOfBlastWave Vampire WandOfLightning WandOfLightning WandOfMagicMissile Void WindWand WandOfFireblast WandOfLivingEarth WandOfPrismaticLight WandOfMagicMissile WandOfLightning WandOfMagicMissile ChaliceOfBlood SandalsOfNature UnstableSpellbook PotionOfLevitation ElixirOfMight PotionOfMindVision PotionOfPurity Seed StoneOfEnchantment Ankh Ankh Stylus Torch TrinketCatalyst Fragments Bomb DoubleBomb Flashbang Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
-EVENTO andar 130 (24s): comeu ration of food
-EVENTO andar 130 (24s): MORREU (nível 50, perto de ninguém, fazendo pegar item, Log Accuracy Tenacity chão:1)
-EVENTO andar 130 (24s): ABRIU porta trancada
-EVENTO andar 130 (24s): MORREU (nível 50, perto de Escorpião Infernal, fazendo luta com Escorpião Infernal, HellScorpion Log Accuracy Tenacity chão:1)
-EVENTO andar 130 (24s): MORREU (nível 50, perto de Escorpião Infernal, fazendo luta com Escorpião Infernal, HellScorpion Log Accuracy Tenacity chão:1)
-EVENTO andar 130 (24s): MORREU (nível 50, perto de Escorpião Infernal, fazendo luta com Escorpião Infernal, HellScorpion Log Accuracy Tenacity chão:1)
-EVENTO andar 130 (24s): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 130 (24s): mochila (39/41): MagesStaff WandOfFireblast Vampire WandOfBlastWave Vampire WandOfLightning WandOfLightning WandOfMagicMissile Void WindWand WandOfFireblast WandOfLivingEarth WandOfPrismaticLight WandOfMagicMissile WandOfLightning WandOfMagicMissile ChaliceOfBlood SandalsOfNature UnstableSpellbook PotionOfLevitation ElixirOfMight PotionOfMindVision PotionOfPurity Seed StoneOfEnchantment Ankh Ankh Stylus Torch TrinketCatalyst Fragments Bomb DoubleBomb Flashbang Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
-EVENTO andar 130 (24s): comeu ration of food
-EVENTO andar 130 (24s): MORREU (nível 50, perto de ripper demon, fazendo pegar item, RipperDemon Log Accuracy Tenacity chão:1)
-EVENTO andar 130 (24s): MORREU (nível 50, perto de ninguém, fazendo pegar item, Log Accuracy Tenacity HolyWeapon chão:1)
-EVENTO andar 130 (24s): MORREU (nível 50, perto de ninguém, fazendo pegar item, Log Accuracy Tenacity HolyWeapon chão:1)
-EVENTO andar 130 (24s): MORREU (nível 50, perto de Escorpião Infernal, fazendo esperar, HellScorpion PactCopy Log Accuracy Tenacity HolyWeapon chão:1)
-EVENTO andar 130 (24s): MORREU (nível 50, perto de Escorpião Infernal, fazendo esperar, HellScorpion PactCopy Log Accuracy Tenacity chão:1)
-EVENTO andar 130 (24s): TRAVOU (morreu 12 vezes aqui (último: Escorpião Infernal)): desce pela escada
-JOGADOR andar=130 nome=24s nivel=50 vida=305 turnos=984 mortos=26 dado=10038 tomado=2582 mortes=12 itens=1 ouro=30403 seg=22
-EVENTO andar 131 (24t): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 131 (24t): mochila (39/41): MagesStaff WandOfFireblast Vampire WandOfBlastWave Vampire WandOfLightning WandOfLightning WandOfMagicMissile Void WindWand WandOfFireblast WandOfLivingEarth WandOfPrismaticLight WandOfMagicMissile WandOfLightning WandOfMagicMissile ChaliceOfBlood SandalsOfNature UnstableSpellbook PotionOfLevitation ElixirOfMight PotionOfMindVision PotionOfPurity Seed StoneOfEnchantment Ankh Ankh Stylus Torch TrinketCatalyst Fragments Bomb DoubleBomb Flashbang Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
-EVENTO andar 131 (24t): comeu ration of food
-EVENTO andar 131 (24t): MORREU (nível 50, perto de Dark Mimic, fazendo luta com Dark Mimic, PactCopy CustomMob Log Accuracy Tenacity HolyWeapon chão:1)
-EVENTO andar 131 (24t): TRAVOU (não achou a escada para 24z3): desce pela escada
-JOGADOR andar=131 nome=24t nivel=50 vida=305 turnos=375 mortos=3 dado=2345 tomado=679 mortes=1 itens=0 ouro=30403 seg=5
-EVENTO andar 132 (24z3): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 132 (24z3): mochila (39/41): MagesStaff WandOfFireblast Vampire WandOfBlastWave Vampire WandOfLightning WandOfLightning WandOfMagicMissile Void WindWand WandOfFireblast WandOfLivingEarth WandOfPrismaticLight WandOfMagicMissile WandOfLightning WandOfMagicMissile ChaliceOfBlood SandalsOfNature UnstableSpellbook PotionOfLevitation ElixirOfMight PotionOfMindVision PotionOfPurity Seed StoneOfEnchantment Ankh Ankh Stylus Torch TrinketCatalyst Fragments Bomb DoubleBomb Flashbang Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
-EVENTO andar 132 (24z3): comeu ration of food
-EVENTO andar 132 (24z3): MORREU (nível 50, perto de ripper demon, fazendo luta com ripper demon, RipperDemon AbyssEye PactCopy Log Accuracy Tenacity chão:9)
-EVENTO andar 132 (24z3): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 132 (24z3): mochila (39/41): MagesStaff WandOfFireblast Vampire WandOfBlastWave Vampire WandOfLightning WandOfLightning WandOfMagicMissile Void WindWand WandOfFireblast WandOfLivingEarth WandOfPrismaticLight WandOfMagicMissile WandOfLightning WandOfMagicMissile ChaliceOfBlood SandalsOfNature UnstableSpellbook PotionOfLevitation ElixirOfMight PotionOfMindVision PotionOfPurity Seed StoneOfEnchantment Ankh Ankh Stylus Torch TrinketCatalyst Fragments Bomb DoubleBomb Flashbang Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
-EVENTO andar 132 (24z3): comeu ration of food
-EVENTO andar 132 (24z3): MORREU (nível 50, perto de scorpio, fazendo luta com scorpio, Log Accuracy Tenacity Light chão:1)
-EVENTO andar 132 (24z3): MORREU (nível 50, perto de scorpio, fazendo luta com scorpio, Log Accuracy Tenacity Light MagicCharge chão:1)
-EVENTO andar 132 (24z3): MORREU (nível 50, perto de ninguém, fazendo pegar item, Log Accuracy Tenacity MagicCharge chão:1)
-EVENTO andar 132 (24z3): MORREU (nível 50, perto de ninguém, fazendo pegar item, Log Accuracy Tenacity chão:1)
-EVENTO andar 132 (24z3): jogou potion of liquid flame em scorpio
-EVENTO andar 132 (24z3): MORREU (nível 50, perto de scorpio, fazendo luta com scorpio, Scorpio Log Accuracy Tenacity chão:1)
-EVENTO andar 132 (24z3): MORREU (nível 50, perto de ripper demon, fazendo luta com ripper demon, Scorpio RipperDemon Log Accuracy Tenacity chão:1)
-EVENTO andar 132 (24z3): comeu ration of food
-EVENTO andar 132 (24z3): MORREU (nível 50, perto de scorpio, fazendo luta com scorpio, Scorpio PactCopy PactCopy Log Accuracy Tenacity HolyWeapon chão:9)
-EVENTO andar 132 (24z3): MORREU (nível 50, perto de evil eye, fazendo luta com evil eye, Scorpio PactCopy Eye PactCopy Log Accuracy Tenacity HolyWeapon chão:9)
-EVENTO andar 132 (24z3): situação: esperar, alvo 775, herói em 823, vida 33/305
-EVENTO andar 132 (24z3): MORREU (nível 50, perto de Devorador, fazendo esperar, Devourer Log Accuracy Tenacity chão:1)
-EVENTO andar 132 (24z3): MORREU (nível 50, perto de Devorador, fazendo esperar, Devourer Log Accuracy Tenacity chão:1)
-EVENTO andar 132 (24z3): MORREU (nível 50, perto de ninguém, fazendo abrir porta trancada, Log Accuracy Tenacity chão:1)
-EVENTO andar 132 (24z3): TRAVOU (morreu 12 vezes aqui (último: algo que não via)): desce pela escada
-JOGADOR andar=132 nome=24z3 nivel=50 vida=305 turnos=703 mortos=24 dado=7703 tomado=1967 mortes=12 itens=3 ouro=31102 seg=16
-EVENTO andar 133 (24z4): ABRIU porta trancada
-EVENTO andar 133 (24z4): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 133 (24z4): mochila (39/41): MagesStaff WandOfFireblast Vampire WandOfBlastWave Vampire WandOfLightning WandOfLightning WandOfMagicMissile Void WindWand WandOfFireblast WandOfLivingEarth WandOfPrismaticLight WandOfMagicMissile WandOfLightning WandOfMagicMissile ChaliceOfBlood SandalsOfNature UnstableSpellbook PotionOfLevitation ElixirOfMight PotionOfMindVision PotionOfPurity Seed StoneOfEnchantment Ankh Ankh Stylus Torch TrinketCatalyst Fragments Bomb DoubleBomb Flashbang Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
-EVENTO andar 133 (24z4): comeu ration of food
-EVENTO andar 133 (24z4): MORREU (nível 50, perto de Dark Mimic, fazendo luta com Dark Mimic, CustomMob Log Accuracy Tenacity chão:1)
-EVENTO andar 133 (24z4): MORREU (nível 50, perto de Dark Mimic, fazendo luta com Dark Mimic, PactCopy CustomMob Log Accuracy Tenacity chão:1)
-EVENTO andar 133 (24z4): MORREU (nível 50, perto de Dark Mimic, fazendo luta com Dark Mimic, PactCopy CustomMob Log Accuracy Tenacity HolyWeapon chão:1)
-EVENTO andar 133 (24z4): MORREU (nível 50, perto de Dark Mimic, fazendo luta com Dark Mimic, PactCopy CustomMob Log Accuracy Tenacity HolyWeapon chão:1)
-EVENTO andar 133 (24z4): situação: descanso, alvo 829, herói em 790, vida 121/305
-EVENTO andar 133 (24z4): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 133 (24z4): mochila (39/41): MagesStaff WandOfFireblast Vampire WandOfBlastWave Vampire WandOfLightning WandOfLightning WandOfMagicMissile Void WindWand WandOfFireblast WandOfLivingEarth WandOfPrismaticLight WandOfMagicMissile WandOfLightning WandOfMagicMissile ChaliceOfBlood SandalsOfNature UnstableSpellbook PotionOfLevitation ElixirOfMight PotionOfMindVision PotionOfPurity Seed StoneOfEnchantment Ankh Ankh Stylus Torch TrinketCatalyst Fragments Bomb DoubleBomb Flashbang Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
-EVENTO andar 133 (24z4): comeu ration of food
-EVENTO andar 133 (24z4): MORREU (nível 50, perto de ripper demon, fazendo luta com ripper demon, PactCopy PactCopy RipperDemon RipperDemon Log Accuracy Tenacity HolyWeapon chão:9)
-EVENTO andar 133 (24z4): MORREU (nível 50, perto de ripper demon, fazendo pegar item, RipperDemon Log Accuracy Tenacity HolyWeapon chão:1)
-EVENTO andar 133 (24z4): MORREU (nível 50, perto de ninguém, fazendo descanso, Log Accuracy Tenacity HolyWeapon chão:1)
-EVENTO andar 133 (24z4): MORREU (nível 50, perto de summoned guardian, fazendo luta com summoned guardian, Guardian Log Accuracy Tenacity HolyWeapon chão:1)
-EVENTO andar 133 (24z4): MORREU (nível 50, perto de ninguém, fazendo luta com ripper demon, Log Accuracy Tenacity HolyWeapon chão:1)
-EVENTO andar 133 (24z4): MORREU (nível 50, perto de ripper demon, fazendo luta com ripper demon, RipperDemon CustomMob CustomMob RipperDemon Log Accuracy Tenacity HolyWeapon chão:1)
-EVENTO andar 133 (24z4): MORREU (nível 50, perto de Dark Mimic, fazendo luta com ripper demon, CustomMob CustomMob RipperDemon Log Accuracy Tenacity HolyWeapon chão:1)
-EVENTO andar 133 (24z4): MORREU (nível 50, perto de Dark Mimic, fazendo luta com Dark Mimic, PactCopy PactCopy CustomMob Log Accuracy Tenacity HolyWeapon Bless chão:1)
-EVENTO andar 133 (24z4): TRAVOU (morreu 12 vezes aqui (último: Dark Mimic)): desce pela escada
-JOGADOR andar=133 nome=24z4 nivel=50 vida=305 turnos=780 mortos=37 dado=16050 tomado=3183 mortes=12 itens=2 ouro=32760 seg=21
-EVENTO andar 134 (24z5): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 134 (24z5): mochila (40/41): MagesStaff WandOfFireblast Vampire WandOfBlastWave Vampire WandOfLightning WandOfLightning WandOfMagicMissile Void WindWand WandOfFireblast WandOfLivingEarth WandOfPrismaticLight WandOfMagicMissile WandOfLightning WandOfMagicMissile Void ChaliceOfBlood SandalsOfNature UnstableSpellbook PotionOfLevitation ElixirOfMight PotionOfMindVision PotionOfPurity Seed StoneOfEnchantment Ankh Ankh Stylus Torch TrinketCatalyst Fragments Bomb DoubleBomb Flashbang Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
-EVENTO andar 134 (24z5): comeu ration of food
-EVENTO andar 134 (24z5): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 134 (24z5): mochila (40/41): MagesStaff WandOfFireblast Vampire WandOfBlastWave Vampire WandOfLightning WandOfLightning WandOfMagicMissile Void WindWand WandOfFireblast WandOfLivingEarth WandOfPrismaticLight WandOfMagicMissile WandOfLightning WandOfMagicMissile Void ChaliceOfBlood SandalsOfNature UnstableSpellbook PotionOfLevitation ElixirOfMight PotionOfMindVision PotionOfPurity Seed StoneOfEnchantment Ankh Ankh Stylus Torch TrinketCatalyst Fragments Bomb DoubleBomb Flashbang Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
-EVENTO andar 134 (24z5): comeu ration of food
-EVENTO andar 134 (24z5): situação: descanso, alvo 189, herói em 189, vida 210/305
-EVENTO andar 134 (24z5): comeu ration of food
-EVENTO andar 134 (24z5): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 134 (24z5): mochila (40/41): MagesStaff WandOfFireblast Vampire WandOfBlastWave Vampire WandOfLightning WandOfLightning WandOfMagicMissile Void WindWand WandOfFireblast WandOfLivingEarth WandOfPrismaticLight WandOfMagicMissile WandOfLightning WandOfMagicMissile Void ChaliceOfBlood SandalsOfNature UnstableSpellbook PotionOfLevitation ElixirOfMight PotionOfMindVision PotionOfPurity Seed StoneOfEnchantment Ankh Ankh Stylus Torch TrinketCatalyst Fragments Bomb DoubleBomb Flashbang Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
-EVENTO andar 134 (24z5): comeu ration of food
-EVENTO andar 134 (24z5): TRAVOU (não conseguiu chegar à escada (alvo 1036, herói em 189)): desce pela escada
-JOGADOR andar=134 nome=24z5 nivel=50 vida=305 turnos=1215 mortos=5 dado=2216 tomado=163 mortes=0 itens=2 ouro=33237 seg=19
-EVENTO andar 135 (24z6): comprou ration of food por 750
-EVENTO andar 135 (24z6): comprou ration of food por 750
-EVENTO andar 135 (24z6): comprou scroll of upgrade por 3000
-EVENTO andar 135 (24z6): comprou elixir of might por 2250
-EVENTO andar 135 (24z6): comeu ration of food
-EVENTO andar 135 (24z6): ABRIU porta trancada
-EVENTO andar 135 (24z6): MORREU (nível 50, perto de Dark Mimic, fazendo luta com Dark Mimic, PactCopy CustomMob Log Accuracy Tenacity HolyWeapon chão:1)
-EVENTO andar 135 (24z6): MORREU (nível 50, perto de Dark Mimic, fazendo luta com Dark Mimic, PactCopy CustomMob PactCopy Log Accuracy Tenacity HolyWeapon chão:1)
-EVENTO andar 135 (24z6): comeu ration of food
-EVENTO andar 135 (24z6): MORREU (nível 50, perto de giant piranha, fazendo luta com giant piranha, Piranha PactCopy Piranha Piranha Log Accuracy Tenacity HolyWeapon chão:29)
-EVENTO andar 135 (24z6): MORREU (nível 50, perto de giant piranha, fazendo luta com giant piranha, Piranha PactCopy Piranha Piranha Log Accuracy Tenacity HolyWeapon chão:29)
-EVENTO andar 135 (24z6): MORREU (nível 50, perto de giant piranha, fazendo luta com giant piranha, Piranha PactCopy Piranha Piranha Log Accuracy Tenacity chão:29)
-EVENTO andar 135 (24z6): MORREU (nível 50, perto de giant piranha, fazendo luta com giant piranha, Piranha PactCopy Piranha Piranha Log Accuracy Tenacity chão:29)
-EVENTO andar 135 (24z6): MORREU (nível 50, perto de giant piranha, fazendo luta com giant piranha, Piranha PactCopy Piranha Piranha Log Accuracy Tenacity HolyWeapon chão:29)
-EVENTO andar 135 (24z6): comeu ration of food
-EVENTO andar 135 (24z6): MORREU (nível 50, perto de giant piranha, fazendo luta com giant piranha, Piranha PactCopy PactCopy Piranha Piranha Log Accuracy Tenacity HolyWeapon chão:29)
-EVENTO andar 135 (24z6): situação: descanso, alvo 1110, herói em 1581, vida 48/305
-EVENTO andar 135 (24z6): ATAQUE SEM EFEITO contra succubus (herói 1095, inimigo 1042, ação null, arma greataxe, fazendo luta com succubus)
-EVENTO andar 135 (24z6): ATAQUE SEM EFEITO contra succubus (herói 1095, inimigo 1042, ação null, arma greataxe, fazendo luta com succubus)
-EVENTO andar 135 (24z6): ATAQUE SEM EFEITO contra succubus (herói 1095, inimigo 1042, ação null, arma greataxe, fazendo luta com succubus)
-EVENTO andar 135 (24z6): mochila cheia: largou plate armor
-EVENTO andar 135 (24z6): mochila cheia: largou plate armor
-EVENTO andar 135 (24z6): MORREU (nível 50, perto de scorpio, fazendo esperar, Scorpio Log Accuracy Tenacity chão:1)
-EVENTO andar 135 (24z6): MORREU (nível 50, perto de scorpio, fazendo esperar, Scorpio Log Accuracy Tenacity chão:1)
-EVENTO andar 135 (24z6): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 135 (24z6): mochila (40/41): MagesStaff WandOfFireblast Vampire WandOfBlastWave Vampire WandOfLightning WandOfLightning WandOfMagicMissile Void WindWand WandOfFireblast WandOfLivingEarth WandOfPrismaticLight WandOfMagicMissile WandOfLightning WandOfMagicMissile Void ChaliceOfBlood SandalsOfNature UnstableSpellbook PotionOfLevitation ElixirOfMight PotionOfMindVision PotionOfPurity Seed StoneOfEnchantment Ankh Ankh Stylus Torch TrinketCatalyst Fragments Bomb DoubleBomb Flashbang Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
-EVENTO andar 135 (24z6): comeu ration of food
-EVENTO andar 135 (24z6): MORREU (nível 50, perto de Tentacle, fazendo luta com Tentacle, PactCopy CustomMob Log Accuracy Tenacity HolyWeapon chão:1)
-EVENTO andar 135 (24z6): MORREU (nível 50, perto de Tentacle, fazendo luta com Tentacle, PactCopy CustomMob Log Accuracy Tenacity HolyWeapon chão:1)
-EVENTO andar 135 (24z6): TRAVOU (morreu 12 vezes aqui (último: Tentacle)): desce pela escada
-JOGADOR andar=135 nome=24z6 nivel=50 vida=305 turnos=1086 mortos=40 dado=16524 tomado=3660 mortes=12 itens=98 ouro=26487 seg=27
-EVENTO andar 136 (25): MORREU (nível 50, perto de dark fist, fazendo luta com dark fist, DarkFist YogDzewa PactCopy PactCopy PactCopy Log Accuracy Tenacity LockedFloor HolyWeapon chão:14)
-EVENTO andar 136 (25): MORREU (nível 50, perto de dark fist, fazendo luta com dark fist, YogRipper DarkFist YogDzewa PactCopy PactCopy Log Accuracy Tenacity LockedFloor chão:14)
-EVENTO andar 136 (25): MORREU (nível 50, perto de dark fist, fazendo luta com dark fist, DarkFist PactCopy YogDzewa Log Accuracy Tenacity LockedFloor chão:14)
-EVENTO andar 136 (25): MORREU (nível 50, perto de dark fist, fazendo luta com dark fist, DarkFist PactCopy YogDzewa Log Accuracy Tenacity LockedFloor chão:14)
-EVENTO andar 136 (25): MORREU (nível 50, perto de dark fist, fazendo luta com dark fist, DarkFist YogRipper PactCopy YogDzewa Log Accuracy Tenacity LockedFloor chão:14)
-EVENTO andar 136 (25): MORREU (nível 50, perto de dark fist, fazendo luta com dark fist, DarkFist YogRipper PactCopy YogDzewa Log Accuracy Tenacity LockedFloor chão:14)
-EVENTO andar 136 (25): MORREU (nível 50, perto de dark fist, fazendo luta com dark fist, DarkFist PactCopy PactCopy YogDzewa Log Accuracy Tenacity LockedFloor chão:14)
-EVENTO andar 136 (25): MORREU (nível 50, perto de dark fist, fazendo luta com dark fist, DarkFist YogRipper PactCopy YogDzewa Log Accuracy Tenacity LockedFloor chão:14)
-EVENTO andar 136 (25): MORREU (nível 50, perto de dark fist, fazendo luta com dark fist, DarkFist YogRipper YogDzewa Log Accuracy Tenacity LockedFloor chão:14)
-EVENTO andar 136 (25): MORREU (nível 50, perto de dark fist, fazendo luta com dark fist, DarkFist YogRipper PactCopy YogDzewa Log Accuracy Tenacity LockedFloor chão:14)
-EVENTO andar 136 (25): MORREU (nível 50, perto de dark fist, fazendo luta com dark fist, DarkFist PactCopy YogRipper YogDzewa Log Accuracy Tenacity LockedFloor chão:14)
-EVENTO andar 136 (25): MORREU (nível 50, perto de dark fist, fazendo luta com dark fist, DarkFist PactCopy YogRipper YogDzewa Log Accuracy Tenacity LockedFloor chão:14)
-EVENTO andar 136 (25): TRAVOU (morreu 12 vezes aqui (último: dark fist)): desce pela escada
-JOGADOR andar=136 nome=25 nivel=50 vida=305 turnos=393 mortos=30 dado=11391 tomado=2250 mortes=12 itens=0 ouro=26487 seg=14
-JOGADOR chegou ao último andar 26
-EVENTO andar 137 (26): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 137 (26): mochila (40/41): MagesStaff WandOfFireblast Vampire WandOfBlastWave Vampire WandOfLightning WandOfLightning WandOfMagicMissile Void WindWand WandOfFireblast WandOfLivingEarth WandOfPrismaticLight WandOfMagicMissile WandOfLightning WandOfMagicMissile Void ChaliceOfBlood SandalsOfNature UnstableSpellbook PotionOfLevitation ElixirOfMight PotionOfMindVision PotionOfPurity Seed StoneOfEnchantment Ankh Ankh Stylus Torch TrinketCatalyst Fragments Bomb DoubleBomb Flashbang Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
-EVENTO andar 137 (26): comeu ration of food
-EVENTO andar 137 (26): TRAVOU (não achou a escada para null): desce pela escada
-JOGADOR andar=137 nome=26 nivel=50 vida=305 turnos=295 mortos=0 dado=0 tomado=6 mortes=0 itens=0 ouro=26487 seg=3
-JOGADOR fim (acabaram os andares) SUMMONER andar=137 nivel=50 mortes=316 primeira_morte_andar=2 faltou_comida=68 missoes=8/9 gastou=44350 vendeu=745 runa=0 desmontou=25 forjou=9 poderes={Pacto de Sangue=474; Onda de Impacto=758; Exército=286; Invocar Aliado=944} alquimia={meat pie=1} sem_tempo={luta com Werebat=131; luta com necromancer=68; luta com Hunter Gnoll=11; luta com Tanque=1; luta com sewer crab=30; luta com Firefly=26; luta com sewer snake=3; luta com Colosso de Bronze=21; luta com Carcereiro Incendiário=40; luta com scorpio=116; luta com DM-300=5; luta com Fdragon=34; luta com Besta Tóxica=61; luta com Taur=79; pegar item=92; luta com Tarantula=15; luta com Armored Dwarf=45; luta com vampire bat=27; luta com fire elemental=14; luta com Fighter=6; luta com prison guard=23; luta com Oficial anão=5; luta com Black Mamba=13; luta com Fiddler Crab=33; luta com gnoll shaman=108; luta com Multi Elemental=37; luta com Médico=3; ir à loja=3; luta com demon spawner=8; luta com Master Warlock=32; luta com Tentacle=25; luta com armored statue=13; luta com Escorpião Infernal=21; ir ao caldeirão=326; luta com wraith=33; luta com Novice Scout=2; luta com dwarven ghoul=42; luta com Senhor dos Ossos=14; luta com Pesquisador=139; luta com Supressor=49; luta com gnoll scout=15; luta com dwarf monk=49; luta com Prospector=26; luta com Novice Wanderer=1; luta com evil eye=65; luta com Devorador=175; luta com necromancer's skeleton=11; abrir porta trancada=13; luta com slime=23; pisar no capim (sementes)=23; luta com swarm of flies=63; luta com Little Fire Dragon=6; luta com Caranguejo Couraçado=21; luta com Olho do Abismo=15; luta com Rainha Ratazana=8; luta com Carcereiro das Correntes=33; luta com Goblin=15; luta com skeleton=55; luta com golem=31; fugir do gás/fogo=33; luta com Capataz=4; luta com Quebra-Rochas=95; luta com giant piranha=158; luta com chaos elemental=4; descer=623; luta com Undead Gnoll=9; luta com dwarf warlock=228; luta com DM-101=1; luta com cave spinner=57; luta com DM-100=52; luta com Old Dwarf=51; luta com Dark Mimic=11; luta com Magical Turret=3; luta com ripper demon=157; luta com White Eye=14; ir à bancada=78; luta com crazy thief=25; luta com frost elemental=22; luta com Soldado=12; explorar=76; luta com Tengu's Shadow Copy=4; luta com Monge Gélido=57; luta com succubus=84; luta com Matriarca das Teias=19; luta com acidic scorpio=1; falar com Irmão Fergus=4494; falar com Scáthach; a Mestra de Armas=1318; luta com marsupial rat=39; luta com Unknown=51; luta com Haunted Corpse=45; luta com DM-200=76; luta com senior monk=15; luta com caustic slime=2; luta com animated statue=11; luta com Cockroach=39; luta com Ghostly Guard=6; luta com Yog-Dzewa=1; luta com Pukharj Guard=32; luta com Lizard Man=12; luta com Lorde Demônio errante=15; luta com gnoll brute=58; luta com summoned guardian=30} portas=54 sementes=61 minutos=28 build=greataxe +3 | leather armor +10
-AVISO erros registrados no teste: 0
-FIM
+EVENTO andar 39 (9h): lento: 2889 quadros, 1201 decisões, relógio 10124, pronto=false ação=Move fazendo explorar alvo 357 herói em 454
