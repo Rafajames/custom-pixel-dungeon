@@ -1325,6 +1325,7 @@ public class Explorador {
 	/** a casa conhecida mais perto que encosta em algo ainda não visto */
 	/** como um jogador: pisa no capim alto perto dele para achar sementes (no máximo 12 moitas por andar, cada uma tentada uma vez) */
 	private static Integer grass(Hero hero) {
+		if (lastGrass >= Dungeon.level.length()) lastGrass = -1; //moita de outro andar
 		if (lastGrass >= 0) {
 			Integer n = tried.get(lastGrass);
 			// chegou, o capim baixou, ou já tentou demais: essa moita acabou
