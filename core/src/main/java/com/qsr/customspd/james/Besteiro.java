@@ -143,6 +143,7 @@ public final class Besteiro {
 		Buff.affect(hero, Vigil.class);
 		hero.sprite.operate(hero.pos);
 		Fx.ring(hero.pos, 0x66EE88, 2f);
+		hero.sprite.showStatus(0x66EE88, "Vigília");
 		Sample.INSTANCE.play(Assets.Sounds.READ);
 		GLog.p("Vigília: enquanto você não se mexer, cada tiro comum causa o dobro.");
 		core.finish(hero, VIGILIA, 1f);
