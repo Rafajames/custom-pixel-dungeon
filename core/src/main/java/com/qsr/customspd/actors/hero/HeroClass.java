@@ -100,8 +100,8 @@ public enum HeroClass {
 		switch (this) {
 			case FIGHTER: return new String[]{"lutador",
 					"Luta de mãos vazias com golpes que são poderes.", "Poderes: Punho de Fogo, Rajada, Chute Tornado, Contra-Ataque, Arremesso e Aura Suprema."};
-			case ARCHER: return new String[]{"arqueiro arcano",
-					"Um arco que evolui a cada faixa e libera poderes que gastam flechas.", "Arco Espiritual, adaga de caça, 10 flechas e a Aljava Encantada."};
+			case ARCHER: return new String[]{"besteiro",
+					"Uma besta mecânica dos anões que evolui a cada faixa e libera poderes que gastam virotes.", "Besta de Anão, adaga de caça, 10 virotes e a Aljava de Virotes."};
 			case SPECTRAL: return new String[]{"espadachim espectral",
 					"Katana de gelo, passos sombrios e cortes à distância.", "Poderes: Passo Sombra, Lâmina Esmeralda, Toque do Além e Duplo Espectral."};
 			case SUMMONER: return new String[]{"invocador",

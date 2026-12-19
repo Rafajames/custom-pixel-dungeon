@@ -232,12 +232,12 @@ public class Powers {
 	}
 
 	public static class Rain extends Power {
-		public Rain() { super("Chuva de Flechas", "Flechas caem em todos os inimigos à vista.", Kind.VOLLEY, 0, 2.0f, Status.NONE, HeroIcon.SHOCKWAVE,
+		public Rain() { super("Chuva de Virotes", "Virotes caem em todos os inimigos à vista.", Kind.VOLLEY, 0, 2.0f, Status.NONE, HeroIcon.SHOCKWAVE,
 				Talent.AB_RAIN_A, Talent.AB_RAIN_B, Talent.AB_RAIN_C); }
 	}
 
 	public static class Piercer extends Power {
-		public Piercer() { super("Flecha Perfurante", "Atravessa todos os inimigos em linha.", Kind.LINE, 0, 4.0f, Status.BLEED, HeroIcon.SHOCKWAVE,
+		public Piercer() { super("Virote Perfurante", "Atravessa todos os inimigos em linha.", Kind.LINE, 0, 4.0f, Status.BLEED, HeroIcon.SHOCKWAVE,
 				Talent.AB_PIERCER_A, Talent.AB_PIERCER_B, Talent.AB_PIERCER_C); }
 	}
 

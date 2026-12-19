@@ -60,7 +60,7 @@ public class Fists extends Item {
 			"Tempestade", "Pele de Pedra",
 			"Erguer Mortos", "Dreno", "Explosão de Ossos", "Maldição",
 			"Tiro Perfurante", "Forma Fantasma", "Pacto de Sangue", "Ceifa",
-			"Flecha de Gelo", "Chuva de Flechas", "Flecha do Dragão",
+			"Virote de Gelo", "Chuva de Virotes", "Virote do Dragão",
 			"Muro de Chamas", "Toque do Além", "Duplo Espectral", "Muralha de Pedra", "Solo Sagrado",
 			"Marca do Caçador", "Salto Arcano",
 			"Contra-Ataque", "Arremesso"};
@@ -80,14 +80,14 @@ public class Fists extends Item {
 			"Raios caem em todos os inimigos à vista.", "Sua pele endurece: menos dano por 30 turnos e um escudo.",
 			"Ergue um esqueleto para lutar por você.", "Rouba a vida de um inimigo à vista. O dano cresce com sua arma.",
 			"Um servo explode e fere todos em volta dele.", "O inimigo e quem está ao lado causam menos dano e sofrem mais.",
-			"Flecha que atravessa tudo no caminho.", "Fica invisível e ganha um escudo.",
+			"Virote que atravessa tudo no caminho.", "Fica invisível e ganha um escudo.",
 			"Cura você, fortalece os aliados e abençoa sua arma.", "Ceifa todos os inimigos à vista e devolve vida.",
-			"Flecha que congela o inimigo à distância.", "Flechas caem numa área à sua escolha.",
+			"Virote que congela o inimigo à distância.", "Virotes caem numa área à sua escolha.",
 			"Disparo em linha, enorme e em chamas.",
 			"Ergue uma barreira de fogo no lugar escolhido.", "Toca o inimigo ao lado: machuca e causa medo.",
 			"Cria uma cópia sua que atrai os inimigos por 12 turnos.", "Ergue pedras que bloqueiam a passagem por 10 turnos.",
 			"O chão ao redor fica sagrado por 10 turnos: cura você e queima mortos-vivos e demônios.",
-			"Flecha que marca o inimigo: ele leva 30% mais dano de tudo por 10 turnos.",
+			"Virote que marca o inimigo: ele leva 30% mais dano de tudo por 10 turnos.",
 			"Pula 3 casas para longe do inimigo mais perto e atira nele com o dobro do dano.",
 			"Fica em guarda por 6 turnos: o próximo golpe corpo a corpo que você levar é bloqueado e devolvido com o dobro do soco.",
 			"Agarra o inimigo ao lado e arremessa a até 3 casas. Se ele bater numa parede ou noutro inimigo, os dois se machucam e ficam atordoados."};
@@ -433,7 +433,7 @@ public class Fists extends Item {
 			case 24: now = "Cura: " + (10 + lvl*3); break;
 			case 25: now = "Dano: " + lo + " a " + hi + " em cada um"; break;
 			case 26: now = "Escudo: " + (10 + lvl*2); break;
-			case 35: now = "Dano: " + bowLo(hero)*3/2 + " a " + bowHi(hero)*3/2 + ". Congela 6 turnos e a próxima flechada não quebra o gelo (dano extra). Quem não congela fica lento"; break;
+			case 35: now = "Dano: " + bowLo(hero)*3/2 + " a " + bowHi(hero)*3/2 + ". Congela 6 turnos e o próximo tiro não quebra o gelo (dano extra). Quem não congela fica lento"; break;
 			case 36: now = "Dano: " + bowLo(hero)*3/2 + " a " + bowHi(hero)*3/2 + " em cada um"; break;
 			case 37: now = "Dano: " + bowLo(hero)*4 + " a " + bowHi(hero)*4; break;
 			case 38: now = "Dano ao erguer: " + lo + " a " + hi + ", e o fogo queima quem passar"; break;
@@ -451,8 +451,8 @@ public class Fists extends Item {
 		}
 		if (hero.heroClass == HeroClass.ARCHER){
 			String text = INFO[power] + (now == null ? "" : "\n\n" + now)
-					+ "\n\nGasta 1 flecha" + (COSTS[power] > 0 ? " e " + cost(power) + " de energia." : ".");
-			if (!unlocked(power)) text += "\n\nO arco libera este poder no nível " + ArcaneBow.level(tier(power)) + ".";
+					+ "\n\nGasta 1 virote" + (COSTS[power] > 0 ? " e " + cost(power) + " de energia." : ".");
+			if (!unlocked(power)) text += "\n\nA besta libera este poder no nível " + ArcaneBow.level(tier(power)) + ".";
 			return text;
 		}
 		if (byLevel(hero.heroClass)){
@@ -529,7 +529,7 @@ public class Fists extends Item {
 			return;
 		}
 		if (!Cheats.charges() && hero.heroClass == HeroClass.ARCHER && Arrows.count(hero) < 1){
-			GLog.w("Sem flechas. Cada poder do arco gasta uma.");
+			GLog.w("Sem virotes. Cada poder da besta gasta um.");
 			return;
 		}
 		if (!Cheats.charges() && energy < cost(power)){
@@ -825,7 +825,7 @@ public class Fists extends Item {
 		{ type = buffType.NEGATIVE; announced = true; }
 		@Override public kotlin.Pair<Asset, Asset> icon() { return com.qsr.customspd.ui.BuffIndicator.MARK; }
 		@Override public String name() { return "Marca do Caçador"; }
-		@Override public String desc() { return "Marcado pelo Arqueiro: leva 30% mais dano.\n\nTurnos restantes: " + dispTurns(); }
+		@Override public String desc() { return "Marcado pelo Besteiro: leva 30% mais dano.\n\nTurnos restantes: " + dispTurns(); }
 	}
 
 	/** Contra-Ataque do Lutador: o próximo golpe corpo a corpo recebido volta para quem bateu */

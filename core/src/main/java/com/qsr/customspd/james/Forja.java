@@ -166,9 +166,9 @@ public class Forja {
 			bow.rarity = 0;
 			int a = bow.min(), b = bow.max();
 			bow.rarity = old;
-			out.add(new Line("Arco (herói nv " + hero.lvl + ", +" + Math.max(0, bow.trueLevel()) + ")", range(a, b), false));
+			out.add(new Line((com.qsr.customspd.items.weapon.SpiritBow.besteiro() ? "Besta" : "Arco") + " (herói nv " + hero.lvl + ", +" + Math.max(0, bow.trueLevel()) + ")", range(a, b), false));
 			out.add(new Line(grade, pct(m), false));
-			out.add(new Line("Dano da flecha", range(bow.min(), bow.max()), true));
+			out.add(new Line(com.qsr.customspd.items.weapon.SpiritBow.besteiro() ? "Dano do virote" : "Dano da flecha", range(bow.min(), bow.max()), true));
 		} else if (item instanceof DamageWand) {
 			DamageWand d = (DamageWand) item;
 			out.add(new Line("Varinha (+" + d.buffedLvl() + ")", range(d.min(), d.max()), false));

@@ -30,7 +30,7 @@ public class AbyssChanges {
 
 	static final String DIFF =
 			"_-_ _Masmorra muito maior_: 136 andares, com inimigos por tema que ficam mais fortes dentro de cada região, e uma aldeia.\n" +
-			"_-_ _7 classes novas_: Lutador, Arqueiro, Espectral, Invocador, Elemental, Clérigo e Necromante, cada uma com suas subclasses.\n" +
+			"_-_ _7 classes novas_: Lutador, Besteiro, Espectral, Invocador, Elemental, Clérigo e Necromante, cada uma com suas subclasses.\n" +
 			"_-_ _Elementos_: fogo, gelo, raio, água, vapor e gás que se misturam (o fogo derrete o gelo, o raio corre na água, o gelo faz escorregar).\n" +
 			"_-_ _17 chefes novos_, cada um com arena própria e três fases.\n" +
 			"_-_ _Armas mágicas_: Varinha do Vento, Varinha de Terra com pedras, cajados de Meteoro, Vampiro, Tempestade e Vazio, arcos novos e o Orbe dos Elementos.\n" +

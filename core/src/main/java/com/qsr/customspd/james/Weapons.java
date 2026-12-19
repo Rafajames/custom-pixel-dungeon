@@ -198,7 +198,7 @@ public class Weapons {
 	public static class HunterDagger extends Base {
 		{ image = GeneralAsset.JAMES_HUNTER_DAGGER; hitSound = Assets.Sounds.HIT_STAB; }
 		String label() { return "Adaga de Caça"; }
-		String text()  { return "Lâmina curta do Arqueiro: acerta com mais facilidade."; }
+		String text()  { return "Lâmina curta do Besteiro: acerta com mais facilidade."; }
 		int color()    { return 0x88CC55; }
 		@Override public ItemSprite.Glowing glowing() { return null; }
 		{ ACC = 1.2f; }

@@ -82,10 +82,34 @@ public class SpiritBow extends Weapon {
 	@Override
 	public boolean doEquip(Hero hero) {
 		if (!canWield(hero)) {
-			com.qsr.customspd.utils.GLog.w("O arco só pode ir para a mão a partir do nível " + MAIN_LEVEL + ".");
+			com.qsr.customspd.utils.GLog.w((besteiro() ? "A besta" : "O arco") + " só pode ir para a mão a partir do nível " + MAIN_LEVEL + ".");
 			return false;
 		}
 		return super.doEquip(hero);
+	}
+
+	/** Besteiro (classe ARCHER): o Arco Espiritual vira a Besta de Anão (nome, desenho e virotes) */
+	public static boolean besteiro() {
+		return Dungeon.hero != null && Dungeon.hero.heroClass == com.qsr.customspd.actors.hero.HeroClass.ARCHER;
+	}
+
+	@Override
+	public com.qsr.customspd.assets.Asset image() {
+		return besteiro() ? GeneralAsset.JAMES_CROSSBOW : super.image();
+	}
+
+	@Override
+	public String name() {
+		if (!besteiro()) return super.name();
+		String n = "Besta de Anão";
+		return enchantment != null && (cursedKnown || !enchantment.curse()) ? enchantment.name( n ) : n;
+	}
+
+	@Override
+	public String desc() {
+		if (!besteiro()) return super.desc();
+		return "Uma besta mecânica feita nas oficinas dos anões, de madeira escura, ferro e bronze. "
+				+ "Não precisa recarregar: o tiro comum sai no toque e não gasta virote. Os poderes gastam virotes da aljava.";
 	}
 
 	@Override
@@ -226,8 +250,9 @@ public class SpiritBow extends Weapon {
 		info += "\n\n" + Messages.get(MissileWeapon.class, "distance");
 
 		info += "\n\n" + (canWield(Dungeon.hero)
-				? "Você já pode equipar o arco como arma principal: com ele na mão, tocar num inimigo atira uma flecha."
-				: "A partir do nível " + MAIN_LEVEL + " o arco pode ser equipado como arma principal.");
+				? (besteiro() ? "Você já pode equipar a besta como arma principal: com ela na mão, tocar num inimigo atira um virote."
+						: "Você já pode equipar o arco como arma principal: com ele na mão, tocar num inimigo atira uma flecha.")
+				: "A partir do nível " + MAIN_LEVEL + (besteiro() ? " a besta pode ser equipada" : " o arco pode ser equipado") + " como arma principal.");
 		
 		return info;
 	}
@@ -357,6 +382,12 @@ public class SpiritBow extends Weapon {
 			image = GeneralAsset.SPIRIT_ARROW;
 
 			hitSound = Assets.Sounds.HIT_ARROW;
+		}
+
+		//Besteiro: o tiro é um virote
+		@Override
+		public com.qsr.customspd.assets.Asset image() {
+			return besteiro() ? GeneralAsset.JAMES_BOLT_FLY : super.image();
 		}
 
 		@Override

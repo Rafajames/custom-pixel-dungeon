@@ -19,15 +19,15 @@ import com.watabou.utils.Random;
  */
 public class ArcaneBow {
 
-	public static final String[] PROPS = {"Flecha Arcana", "Ponta Gelada", "Corda Leve",
-			"Escama de Dragão", "Olho de Águia", "Flecha Gêmea"};
+	public static final String[] PROPS = {"Virote Teleguiado", "Ponta Gelada", "Gatilho Leve",
+			"Escama de Dragão", "Olho de Águia", "Virote Gêmeo"};
 	public static final String[] PROP_INFO = {
-			"a flecha persegue o alvo e quase não erra",
-			"1 em 4 flechas deixa o alvo lento",
+			"o virote persegue o alvo e quase não erra",
+			"1 em 4 virotes deixa o alvo lento",
 			"atira 20% mais rápido",
-			"1 em 5 flechas incendeia o alvo",
+			"1 em 5 virotes incendeia o alvo",
 			"+5% de dano por casa de distância (até +40%)",
-			"1 em 4 flechas acerta uma segunda vez"};
+			"1 em 4 virotes acerta uma segunda vez"};
 	/** brilho do arco em cada faixa */
 	private static final int[] GLOW = {0x66CCFF, 0x99EEFF, 0x66FF99, 0xFF7722, 0xFFDD44, 0xCC66FF};
 
@@ -128,8 +128,8 @@ public class ArcaneBow {
 		if (hero.heroClass != HeroClass.ARCHER) return;
 		for (int t = 1; t <= 6; t++) {
 			if (hero.lvl == level(t)) {
-				GLog.p("Seu arco evoluiu! " + PROPS[t - 1] + ": " + PROP_INFO[t - 1] + ".");
-				GLog.p("Novo poder do arco: " + Fists.title(POWERS[t - 1]) + ".");
+				GLog.p("Sua besta evoluiu! " + PROPS[t - 1] + ": " + PROP_INFO[t - 1] + ".");
+				GLog.p("Novo poder da besta: " + Fists.title(POWERS[t - 1]) + ".");
 				if (hero.sprite != null) Fx.burst(hero.pos, GLOW[t - 1], 20);
 				//a aljava ganha a pena do tipo novo
 				com.qsr.customspd.items.Item.updateQuickslot();
@@ -139,13 +139,13 @@ public class ArcaneBow {
 
 	/** texto do arco: o que ele já ganhou e o que vem */
 	public static String info(Hero hero) {
-		StringBuilder sb = new StringBuilder("\n\nO arco evolui a cada faixa de talento:");
+		StringBuilder sb = new StringBuilder("\n\nA besta evolui a cada faixa de talento:");
 		int t = tier(hero);
 		for (int i = 1; i <= 6; i++) {
 			sb.append("\n").append(i <= t ? "_" : "").append(PROPS[i - 1]).append(i <= t ? "_" : "")
 					.append(i <= t ? ": " + PROP_INFO[i - 1] : " (nível " + level(i) + ")");
 		}
-		sb.append("\n\nFlechas na aljava: ").append(Arrows.count(hero)).append(". Cada poder gasta uma.");
+		sb.append("\n\nVirotes na aljava: ").append(Arrows.count(hero)).append(". Cada poder gasta um.");
 		return sb.toString();
 	}
 }
