@@ -214,7 +214,7 @@ public class Fists extends Item {
 		if (power == 46) return GeneralAsset.JAMES_POWER_46;
 		if (power == 47) return GeneralAsset.JAMES_POWER_47;
 		if (power == 48) return GeneralAsset.JAMES_POWER_48;
-		if (power == 44) return GeneralAsset.HERO_ICON_HEROIC_LEAP;
+		if (power == 44) return GeneralAsset.JAMES_POWER_44;
 		if (power == 38) return GeneralAsset.JAMES_POWER_38;
 		if (power == 39) return GeneralAsset.JAMES_POWER_39;
 		if (power == 40) return GeneralAsset.JAMES_POWER_40;

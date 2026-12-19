@@ -28,4 +28,4 @@
 
 ## Falta
 - Retorno do James depois de testar no jogo.
-- Ícones dos poderes antigos ainda mostram flechas.
+- Ícones dos poderes da besta viraram virotes (tools/make_bolt_icons.py); falta o ok do James.
