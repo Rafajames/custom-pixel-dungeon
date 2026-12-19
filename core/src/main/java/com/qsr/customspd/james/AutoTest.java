@@ -944,7 +944,7 @@ public class AutoTest {
 		com.qsr.customspd.actors.hero.HeroSubClass old = hero.subClass;
 		boolean ok = Besteiro.subPower(hero) < 0 || old != com.qsr.customspd.actors.hero.HeroSubClass.NONE;
 		hero.subClass = com.qsr.customspd.actors.hero.HeroSubClass.MARKSMAN;
-		ok &= Besteiro.visionBonus(hero) >= 2 && Fists.unlocked(Besteiro.VIGILIA) && !Fists.unlocked(Besteiro.TORRE);
+		ok &= Besteiro.visionBonus(hero) >= 4 && Besteiro.senseRange(hero) >= 6 && Fists.unlocked(Besteiro.VIGILIA) && !Fists.unlocked(Besteiro.TORRE);
 		ok &= !hero.heroClass.subClasses()[0].title().contains("Franco") && hero.heroClass.subClasses()[0].title().equals("Sentinela");
 		int far = Besteiro.shot(hero, null, 100);
 		ok &= far == 100;

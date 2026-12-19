@@ -92,7 +92,7 @@ public class Fists extends Item {
 			"Pula 3 casas para longe do inimigo mais perto e atira nele com o dobro do dano.",
 			"Fica em guarda por 6 turnos: o próximo golpe corpo a corpo que você levar é bloqueado e devolvido com o dobro do soco.",
 			"Agarra o inimigo ao lado e arremessa a até 3 casas. Se ele bater numa parede ou noutro inimigo, os dois se machucam e ficam atordoados.",
-			"Enquanto você não se mexer: enxerga 3 casas mais longe e cada tiro comum causa o dobro de dano.",
+			"Enquanto você não se mexer: enxerga 4 casas mais longe, vê inimigos no escuro ainda mais longe e cada tiro comum causa o dobro de dano.",
 			"Monta uma besta no chão, a até 3 casas, que atira sozinha no inimigo mais perto (até 6 casas) por 10 turnos, com metade do dano do seu tiro."};
 	static final int[] COSTS = {20, 30, 30, 25, 40, 30, 60, 50, 70, 40, 80, 25,
 			50, 45, 40,

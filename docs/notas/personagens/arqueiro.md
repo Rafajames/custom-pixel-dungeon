@@ -10,9 +10,11 @@
 - Poderes: Tiro Perfurante, Virote de Gelo, Chuva de Virotes, Virote do Dragão, Marca do Caçador, Salto Arcano;
   cada um com a cor do seu elemento. Virote cravado no inimigo (máx. 3).
 - **Subclasses** (`james/Besteiro.java`; nomes internos MARKSMAN/HUNTER mantidos):
-  - **Sentinela**: +2 de visão; tiro comum +20% em quem está a 4+ casas. Talentos: Posto de Vigia (parado:
-    +1/2/3 de visão e sente inimigos perto), Tiro Paciente (+10/20/30% por turno parado, até 3), Olho de Falcão
-    (tiro em quem não te viu: +30/60/100%). Poder **Vigília** (47): parado, +3 de visão e tiro comum em dobro.
+  - **Sentinela**: +4 de visão e vê inimigos a até 6 casas mesmo no escuro/atrás de paredes (James 19/12: o
+    forte dela é enxergar, não atirar no escuro); tiro comum +20% em quem está a 4+ casas. Talentos: Posto de
+    Vigia (parado: +2/4/6 de visão e de alcance no escuro), Tiro Paciente (+10/20/30% por turno parado, até 3),
+    Olho de Falcão (tiro em quem não te viu: +30/60/100%). Poder **Vigília** (47): parado, +4 de visão e de
+    alcance no escuro, tiro comum em dobro.
   - **Artífice**: poderes 20% mais baratos. Talentos: Virotes Reaproveitados (15/30/45% de o virote voltar),
     Mecanismo de Repetição (10/20/30% de segundo virote), Placas de Bronze (-10/20/30% de dano de longe).
     Poder **Torre de Besta** (48): besta no chão (até 3 casas) atira sozinha 10 turnos, metade do dano.

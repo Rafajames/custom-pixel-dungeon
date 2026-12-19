@@ -70,17 +70,19 @@ public final class Besteiro {
 	/** casas a mais de visão */
 	public static int visionBonus(Hero hero) {
 		if (!sentinela(hero)) return 0;
-		int bonus = 2;
-		if (!hero.justMoved) bonus += hero.pointsInTalent(Talent.SC_MARKSMAN_1);
-		if (hero.buff(Vigil.class) != null) bonus += 3;
+		int bonus = 4;
+		if (!hero.justMoved) bonus += 2 * hero.pointsInTalent(Talent.SC_MARKSMAN_1);
+		if (hero.buff(Vigil.class) != null) bonus += 4;
 		return bonus;
 	}
 
-	/** Posto de Vigia: sente inimigos por perto, mesmo atrás de paredes */
+	/** a Sentinela vê inimigos por perto mesmo no escuro ou atrás de paredes; parada (Posto de Vigia) vê mais longe */
 	public static int senseRange(Hero hero) {
-		if (!sentinela(hero) || hero.justMoved) return 0;
-		int pts = hero.pointsInTalent(Talent.SC_MARKSMAN_1);
-		return pts == 0 ? 0 : 1 + pts;
+		if (!sentinela(hero)) return 0;
+		int range = 6;
+		if (!hero.justMoved) range += 2 * hero.pointsInTalent(Talent.SC_MARKSMAN_1);
+		if (hero.buff(Vigil.class) != null) range += 4;
+		return range;
 	}
 
 	// ---------- tiro comum ----------
@@ -232,7 +234,7 @@ public final class Besteiro {
 
 		@Override
 		public String desc() {
-			return "Parado, você enxerga mais longe e cada tiro comum causa o dobro de dano. Acaba quando você se mexer.";
+			return "Parado, você enxerga 4 casas mais longe, vê inimigos no escuro ainda mais longe e cada tiro comum causa o dobro de dano. Acaba quando você se mexer.";
 		}
 	}
 
