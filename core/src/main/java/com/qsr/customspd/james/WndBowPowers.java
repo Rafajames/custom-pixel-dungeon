@@ -84,6 +84,12 @@ public class WndBowPowers extends Window {
 			top += 18 + 4;
 		}
 		int[] powers = ArcaneBow.POWERS;
+		//poder da subclasse (Sentinela ou Artífice) numa linha própria, embaixo
+		int sub = Besteiro.subPower(hero);
+		if (sub >= 0){
+			powers = java.util.Arrays.copyOf(powers, powers.length + 1);
+			powers[powers.length - 1] = sub;
+		}
 		for (int row = 0; row * PER_ROW < powers.length; row++){
 			if (row > 0){
 				top += BTN_SIZE + 2;

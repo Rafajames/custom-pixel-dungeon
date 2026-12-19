@@ -63,7 +63,8 @@ public class Fists extends Item {
 			"Virote de Gelo", "Chuva de Virotes", "Virote do Dragão",
 			"Muro de Chamas", "Toque do Além", "Duplo Espectral", "Muralha de Pedra", "Solo Sagrado",
 			"Marca do Caçador", "Salto Arcano",
-			"Contra-Ataque", "Arremesso"};
+			"Contra-Ataque", "Arremesso",
+			"Vigília", "Torre de Besta"};
 	static final String[] INFO = {
 			"Soco em chamas num inimigo ao lado: dano dobrado e fogo.", "Cinco golpes seguidos num inimigo ao lado.",
 			"Raio que atinge o alvo e os inimigos próximos.", "Joga o inimigo ao lado para longe e paralisa.",
@@ -90,7 +91,9 @@ public class Fists extends Item {
 			"Virote que marca o inimigo: ele leva 30% mais dano de tudo por 10 turnos.",
 			"Pula 3 casas para longe do inimigo mais perto e atira nele com o dobro do dano.",
 			"Fica em guarda por 6 turnos: o próximo golpe corpo a corpo que você levar é bloqueado e devolvido com o dobro do soco.",
-			"Agarra o inimigo ao lado e arremessa a até 3 casas. Se ele bater numa parede ou noutro inimigo, os dois se machucam e ficam atordoados."};
+			"Agarra o inimigo ao lado e arremessa a até 3 casas. Se ele bater numa parede ou noutro inimigo, os dois se machucam e ficam atordoados.",
+			"Enquanto você não se mexer: enxerga 3 casas mais longe e cada tiro comum causa o dobro de dano.",
+			"Monta uma besta no chão, a até 3 casas, que atira sozinha no inimigo mais perto (até 6 casas) por 10 turnos, com metade do dano do seu tiro."};
 	static final int[] COSTS = {20, 30, 30, 25, 40, 30, 60, 50, 70, 40, 80, 25,
 			50, 45, 40,
 			15, 30, 20, 20, 25, 25, 30, 45, 30, 35,
@@ -100,7 +103,8 @@ public class Fists extends Item {
 			0, 45, 60,
 			25, 30, 40, 30, 40,
 			0, 40,
-			25, 45};
+			25, 45,
+			30, 50};
 
 	private int energy = 100;
 
@@ -208,6 +212,8 @@ public class Fists extends Item {
 		if (power == 43) return GeneralAsset.HERO_ICON_SNIPERS_MARK;
 		if (power == 45) return GeneralAsset.JAMES_POWER_45;
 		if (power == 46) return GeneralAsset.JAMES_POWER_46;
+		if (power == 47) return GeneralAsset.JAMES_POWER_47;
+		if (power == 48) return GeneralAsset.JAMES_POWER_48;
 		if (power == 44) return GeneralAsset.HERO_ICON_HEROIC_LEAP;
 		if (power == 38) return GeneralAsset.JAMES_POWER_38;
 		if (power == 39) return GeneralAsset.JAMES_POWER_39;
@@ -401,6 +407,8 @@ public class Fists extends Item {
 	}
 
 	static boolean unlocked(int power){
+		if (power == Besteiro.VIGILIA || power == Besteiro.TORRE)
+			return Dungeon.hero != null && Besteiro.subPower(Dungeon.hero) == power;
 		if (Dungeon.hero != null && byLevel(Dungeon.hero.heroClass))
 			return Dungeon.hero.lvl >= ArcaneBow.level(tier(power));
 		Talent t = Talent.ofPower(power);
@@ -452,7 +460,9 @@ public class Fists extends Item {
 		if (hero.heroClass == HeroClass.ARCHER){
 			String text = INFO[power] + (now == null ? "" : "\n\n" + now)
 					+ "\n\nGasta 1 virote" + (COSTS[power] > 0 ? " e " + cost(power) + " de energia." : ".");
-			if (!unlocked(power)) text += "\n\nA besta libera este poder no nível " + ArcaneBow.level(tier(power)) + ".";
+			if (power == Besteiro.VIGILIA) text += "\n\nPoder da Sentinela.";
+			else if (power == Besteiro.TORRE) text += "\n\nPoder do Artífice.";
+			else if (!unlocked(power)) text += "\n\nA besta libera este poder no nível " + ArcaneBow.level(tier(power)) + ".";
 			return text;
 		}
 		if (byLevel(hero.heroClass)){
@@ -472,7 +482,7 @@ public class Fists extends Item {
 		return NAMES[power] + (Cheats.charges() ? "" : " (" + cost(power) + ")");
 	}
 	static int cost(int power){
-		return com.qsr.customspd.items.rings.RingOfSorcery.energy(Dungeon.hero, COSTS[power]);
+		return com.qsr.customspd.items.rings.RingOfSorcery.energy(Dungeon.hero, Besteiro.cost(Dungeon.hero, COSTS[power]));
 	}
 	public static String title(int power){ return NAMES[power]; }
 
@@ -503,7 +513,7 @@ public class Fists extends Item {
 	static boolean aims(int power){
 		switch (power){
 			case 0: case 1: case 2: case 3: case 5: case 6: case 7: case 11: case 12: case 13:
-			case 15: case 20: case 23: case 28: case 30: case 31: case 35: case 36: case 37: case 38: case 39: case 41: case 43: case 46: return true;
+			case 15: case 20: case 23: case 28: case 30: case 31: case 35: case 36: case 37: case 38: case 39: case 41: case 43: case 46: case 48: return true;
 			default: return false;
 		}
 	}
@@ -519,6 +529,7 @@ public class Fists extends Item {
 		boolean mine = false;
 		int[] own = powersOf(hero.heroClass);
 		if (own != null) for (int p : own) mine |= p == power;
+		mine |= power == Besteiro.subPower(hero);
 		if (!mine){
 			GLog.w(NAMES[power] + " foi trocado. Tire o atalho e abra o livro.");
 			return;
@@ -538,6 +549,10 @@ public class Fists extends Item {
 		}
 		if (power == 44){
 			ArcherShots.leap(this, hero);
+			return;
+		}
+		if (power == Besteiro.VIGILIA){
+			Besteiro.vigil(this, hero);
 			return;
 		}
 		if (FighterPowers.choose(this, hero, power) || SpectralPowers.choose(this, hero, power) || SummonerPowers.choose(this, hero, power) || HolyPowers.choose(this, hero, power)) return;
@@ -628,6 +643,7 @@ public class Fists extends Item {
 	void cast(Hero hero, int power, int cell){
 		if (!unlocked(power) || !canPay(power)) return;
 		if (power == 44) ArcherShots.leap(this, hero);
+		else if (power == Besteiro.VIGILIA) Besteiro.vigil(this, hero);
 		else if (!aims(power)) choose(hero, power);
 		else aimed(hero, power, cell);
 	}
@@ -636,6 +652,7 @@ public class Fists extends Item {
 		if (!Cheats.charges()) energy -= cost(power);
 		if (hero.heroClass == HeroClass.ARCHER){
 			Arrows.spend(hero);
+			Besteiro.afterPower(hero);
 			ArcaneBow.afterShot(hero, null);
 		}
 		//o banquete vale para um poder que causa dano
@@ -665,6 +682,10 @@ public class Fists extends Item {
 				hero.sprite.zap(cell);
 				finish(hero, power, 1f);
 			} else GLog.w("Não há espaço para as pedras.");
+			return;
+		}
+		if (power == Besteiro.TORRE){
+			Besteiro.tower(this, hero, cell);
 			return;
 		}
 		if (power == 31 || power == 35 || power == 36 || power == 37 || power == 43){
