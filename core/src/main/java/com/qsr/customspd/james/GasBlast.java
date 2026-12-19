@@ -116,16 +116,26 @@ public class GasBlast {
 		}
 
 		//dano de bomba em quem estiver na nuvem; itens no chão não são destruídos
-		for (int cell : cloud) {
-			Char ch = Actor.findChar(cell);
-			if (ch == null || !ch.isAlive()) continue;
-			int dmg = Random.NormalIntRange(5 + Dungeon.scalingDepth(), 10 + Dungeon.scalingDepth()*2) - ch.drRoll();
-			if (dmg > 0) ch.damage(dmg, new Bomb());
-			if (electric && ch.isAlive()) com.qsr.customspd.actors.buffs.Buff.prolong(ch, com.qsr.customspd.actors.buffs.Paralysis.class, 1f);
-			if (ch == Dungeon.hero && !ch.isAlive()) {
-				GLog.n("A explosão de gás matou você...");
-				Dungeon.fail(Bomb.class);
+		Char atual = null;
+		try {
+			for (int cell : cloud) {
+				Char ch = Actor.findChar(cell);
+				atual = ch;
+				if (ch == null || !ch.isAlive()) continue;
+				int dmg = Random.NormalIntRange(5 + Dungeon.scalingDepth(), 10 + Dungeon.scalingDepth()*2) - ch.drRoll();
+				if (dmg > 0) ch.damage(dmg, new Bomb());
+				if (electric && ch.isAlive()) com.qsr.customspd.actors.buffs.Buff.prolong(ch, com.qsr.customspd.actors.buffs.Paralysis.class, 1f);
+				if (ch == Dungeon.hero && !ch.isAlive()) {
+					GLog.n("A explosão de gás matou você...");
+					Dungeon.fail(Bomb.class);
+				}
 			}
+		} catch (RuntimeException e) {
+			// diagnóstico do teste de jogador: onde a explosão quebrou (alvo atual da explosão)
+			if (System.getenv("JAMES_AUTOTEST") != null) {
+				System.out.println("GASBLAST ERRO no dano, alvo " + (atual == null ? "nenhum" : atual.getClass().getName()) + ": " + e);
+			}
+			throw e;
 		}
 	}
 
