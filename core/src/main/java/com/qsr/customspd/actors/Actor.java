@@ -282,7 +282,16 @@ public abstract class Actor implements Bundlable {
 					doNext = false;
 					current = null;
 				} else {
-					doNext = acting.act();
+					try {
+						doNext = acting.act();
+					} catch (RuntimeException e) {
+						// diagnóstico do teste de jogador: diz qual ator estava agindo quando a exceção saiu
+						// (a pilha de chamadas vem vazia nessa exceção, então o nome do ator é a pista)
+						if (System.getenv("JAMES_AUTOTEST") != null) {
+							System.out.println("ATOR ERRO " + acting.getClass().getName() + " em andar " + Dungeon.levelName + ": " + e);
+						}
+						throw e;
+					}
 					if (doNext && (Dungeon.hero == null || !Dungeon.hero.isAlive())) {
 						doNext = false;
 						current = null;
