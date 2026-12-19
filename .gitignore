@@ -19,3 +19,12 @@ local.properties
 *.iml
 *.idea
 core/src/main/assets/novidades.md
+
+# Segredos: nunca commitar (o keystore de debug já existente fica no repo de propósito, para a atualização continuar assinada)
+.env
+.env.*
+*.jks
+*.p12
+*.pem
+*.key
+.claude/settings.local.json

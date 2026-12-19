@@ -1,12 +1,22 @@
 # Notas para o Claude
 
-- O dono (James) fala português. Responda simples.
-- **Comece por `docs/notas/README.md`**: um arquivo curto por assunto (personagens, poderes, arte,
-  equilíbrio, chefes, povoados, varinhas, regiões, itens, publicação, regras de trabalho), com o
-  que está pronto, o que o James prefere e o que falta. Leia só o do assunto da conversa e
-  atualize-o quando algo for decidido ou publicado.
-- Antes de mexer nos personagens novos (Lutador, Arqueiro Arcano, Espectral, Invocador,
-  Necromante, Elemental), leia também `docs/personagens/CRITICA.md`.
-- Toda mudança nova precisa de prévia (imagem/GIF) aprovada pelo James antes do `main`.
-- Arte só no estilo exato do Shattered Pixel Dungeon, com referência real antes de desenhar.
-- Documentação geral em `docs/README.md`.
+Projeto: Custom Pixel Dungeon, jogo Android do James (repo `Rafajames/custom-pixel-dungeon`).
+
+- **Responda em português simples, sem código.** O James não é programador; ele precisa entender o resultado.
+- **Comece por `docs/notas/README.md`** e leia só o arquivo do assunto da conversa. Ele tem o que está pronto,
+  o que o James prefere e o que falta. Atualize esse arquivo quando algo for decidido ou publicado, para a
+  próxima conversa não precisar reler o histórico.
+- **Toda mudança nova precisa de prévia (imagem ou GIF) aprovada pelo James antes de ir ao `main`.** Ele
+  decide pelo visual; sem prévia ele não consegue dizer se o resultado está certo.
+- **Arte só no estilo exato do Shattered Pixel Dungeon, com referência real antes de desenhar.** Arte sem
+  referência sai com cara de outro jogo e ele já rejeitou isso.
+- **Antes de mexer nos personagens novos** (Lutador, Arqueiro Arcano, Espectral, Invocador, Necromante,
+  Elemental), leia também `docs/personagens/CRITICA.md`: as decisões de equilíbrio estão lá.
+- **Só o `main` publica o APK** (release `latest`, que o botão de atualizar do app usa). Não mude o nome do
+  release nem de `pixel-james.apk`, nem o pacote `com.qsr.customspd`: isso quebra a atualização. Pergunte antes.
+- **Não existem saves antigos.** Não escreva código de compatibilidade de save.
+- **O Clérigo não é do James:** fica igual ao do Shattered.
+- **Antes de encerrar, rode `bash scripts/check.sh`** (um hook também roda sozinho). É rápido e pega erro de
+  script, JSON e link quebrado nas notas. Os testes Java rodam no CI, porque a nuvem não alcança o Maven.
+- **Publicar no `main` (`tools/ciclo.sh ... publicar`) só com o ok do James na conversa.**
+- Documentação geral: `docs/README.md`. Fluxo de branch e PR: `docs/FLUXO.md`.
