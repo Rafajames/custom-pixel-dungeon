@@ -40,6 +40,7 @@ import com.qsr.customspd.actors.mobs.npcs.Imp;
 import com.qsr.customspd.actors.mobs.npcs.Wandmaker;
 import com.qsr.customspd.modding.DungeonLayout;
 import com.qsr.customspd.modding.JsonConfigRetriever;
+import com.qsr.customspd.modding.LevelScheme;
 import com.qsr.customspd.modding.LevelType;
 import com.qsr.customspd.items.Amulet;
 import com.qsr.customspd.items.Generator;
@@ -413,7 +414,9 @@ public class Dungeon {
 	}
 
 	public static boolean bossLevel(String level) {
-		return layout.getDungeon().get(level).getBoss();
+		// andar que não está no mapa do jogo (ex.: nome de mod estragado) não é chefe; não quebra o jogo
+		LevelScheme s = layout.getDungeon().get(level);
+		return s != null && s.getBoss();
 	}
 
 	//value used for scaling of damage values and other effects.
