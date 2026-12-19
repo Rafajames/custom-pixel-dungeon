@@ -1,6 +1,6 @@
 # Besteiro (antigo Arqueiro Arcano; classe `ARCHER` no código)
 
-## Pronto (etapa 1 e 2 no branch `claude/project-thread-ui7bli`, 19/12; ainda não no main)
+## Pronto (main, 19/12: visual, nomes e subclasses)
 - **Visual:** repintura do Ladino de couro do Shattered, com o sombreamento dele: cabelo preto (tons do Duelista)
   com franja, olhos pretos, gibão de couro, calça verde escura, bota marrom. Sem arma no sprite. Gerador:
   `tools/make_besteiro.py` (`make_hero_sprites.py` pula o `archer`). Arte da tela de escolha: arte conceitual do Gemini.
@@ -27,5 +27,5 @@
   sem sombreamento e olho azul foram rejeitados).
 
 ## Falta
-- James aprovar a prévia das subclasses e dar o ok para publicar no main.
+- Retorno do James depois de testar no jogo.
 - Ícones dos poderes antigos ainda mostram flechas.
