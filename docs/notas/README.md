@@ -22,7 +22,7 @@ Atualize o arquivo do assunto quando algo mudar (curto, sem histórico).
 | Mods | [mods.md](mods.md) |
 | Publicação, CI e testes | [publicacao-ci.md](publicacao-ci.md) |
 
-Personagens: [Lutador](personagens/lutador.md) · [Arqueiro Arcano](personagens/arqueiro.md) ·
+Personagens: [Lutador](personagens/lutador.md) · [Besteiro](personagens/arqueiro.md) ·
 [Espadachim Espectral](personagens/espectral.md) · [Invocador](personagens/invocador.md) ·
 [Necromante](personagens/necromante.md) · [Elemental](personagens/elemental.md)
 

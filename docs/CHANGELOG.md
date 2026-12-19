@@ -1,5 +1,13 @@
 # Changelog
 
+## Besteiro no lugar do Arqueiro Arcano
+
+- O **Arqueiro Arcano** virou o **Besteiro**: cabelo preto, gibão de couro, calça verde e bota marrom, e arte nova na tela de escolha.
+- O Arco Espiritual dele virou a **Besta de Anão** (madeira escura, ferro e bronze). Sem recarga: o tiro comum sai no toque.
+  A Caçadora continua com o arco.
+- **Flechas** viraram **Virotes**, e a Aljava Encantada virou a **Aljava de Virotes**.
+- Poderes com nome de virote: Virote de Gelo, Chuva de Virotes e Virote do Dragão. Tudo funciona como antes.
+
 ## Mais comida
 
 - **Metade dos andares** agora traz **uma comida a mais**. Com 137 andares, uma por andar não dava.
