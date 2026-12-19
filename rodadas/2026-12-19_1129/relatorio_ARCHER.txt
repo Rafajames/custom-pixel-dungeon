@@ -1,0 +1,19 @@
+JOGADOR inicio ARCHER limite 120 min, runa: não tem
+EVENTO andar 1 (Town): aceitou a missão do runista
+JOGADOR andar=1 nome=Town nivel=1 vida=20 turnos=98 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=2
+EVENTO andar 2 (1): usou o poder Tiro Perfurante pela primeira vez
+JOGADOR andar=2 nome=1 nivel=2 vida=25 turnos=133 mortos=10 dado=72 tomado=4 mortes=0 itens=10 ouro=0 seg=3
+EVENTO andar 3 (2): leu Mapeamento
+EVENTO andar 3 (2): bebeu potion of strength
+EVENTO andar 3 (2): comeu ration of food
+EVENTO andar 3 (2): ABRIU porta trancada
+EVENTO andar 3 (2): voltou à aldeia com as pedras rúnicas
+JOGADOR andar=3 nome=2 nivel=3 vida=30 turnos=193 mortos=7 dado=123 tomado=30 mortes=0 itens=8 ouro=0 seg=4
+EVENTO andar 1 (Town): voltou para um andar já visitado
+EVENTO andar 1 (Town): TRAVOU (não achou a escada para 3): desce pela escada
+JOGADOR andar=1 nome=Town nivel=3 vida=30 turnos=181 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=6
+EVENTO andar 4 (3): MORREU (nível 4, perto de mimic, fazendo explorar, Mimic Log chão:1)
+EVENTO andar 4 (3): usou potion of haste contra mimic
+EVENTO andar 4 (3): ABRIU porta trancada
+EVENTO andar 4 (3): MORREU (nível 4, perto de animated statue, fazendo luta com animated statue, Statue Log Haste Burning chão:6)
+EVENTO andar 4 (3): MORREU (nível 4, perto de animated statue, fazendo luta com animated statue, Rat Statue Log Burning chão:9)
