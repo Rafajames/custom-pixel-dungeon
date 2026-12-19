@@ -213,10 +213,17 @@ public class SpiritBow extends Weapon {
 			info += com.qsr.customspd.james.ArcaneBow.info(Dungeon.hero);
 		}
 		
-		info += "\n\n" + Messages.get( SpiritBow.class, "stats",
-				Math.round(augment.damageFactor(min())),
-				Math.round(augment.damageFactor(max())),
-				STRReq());
+		if (besteiro()) {
+			info += "\n\nA besta fica mais forte conforme você sobe de nível, e os Pergaminhos de Melhoria também funcionam nela: "
+					+ "cada um soma mais dano quanto mais forte você for. Agora os virotes causam _"
+					+ Math.round(augment.damageFactor(min())) + "-" + Math.round(augment.damageFactor(max()))
+					+ " de dano_ e pedem _" + STRReq() + " de força_.";
+		} else {
+			info += "\n\n" + Messages.get( SpiritBow.class, "stats",
+					Math.round(augment.damageFactor(min())),
+					Math.round(augment.damageFactor(max())),
+					STRReq());
+		}
 		
 		if (STRReq() > Dungeon.hero.STR()) {
 			info += " " + Messages.get(Weapon.class, "too_heavy");
@@ -247,7 +254,8 @@ public class SpiritBow extends Weapon {
 			info += "\n\n" + Messages.get(Weapon.class, "not_cursed");
 		}
 		
-		info += "\n\n" + Messages.get(MissileWeapon.class, "distance");
+		info += "\n\n" + (besteiro() ? "Feita para atirar de longe: acerta mais em inimigos distantes e bem menos em quem está colado."
+				: Messages.get(MissileWeapon.class, "distance"));
 
 		info += "\n\n" + (canWield(Dungeon.hero)
 				? (besteiro() ? "Você já pode equipar a besta como arma principal: com ela na mão, tocar num inimigo atira um virote."
