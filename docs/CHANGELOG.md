@@ -7,6 +7,9 @@
   A Caçadora continua com o arco.
 - **Flechas** viraram **Virotes**, e a Aljava Encantada virou a **Aljava de Virotes**.
 - Poderes com nome de virote: Virote de Gelo, Chuva de Virotes e Virote do Dragão. Tudo funciona como antes.
+- Subclasses novas: **Sentinela** (enxerga mais longe e acerta forte parado; poder **Vigília**) e **Artífice**
+  (engenhocas anãs: poderes mais baratos; poder **Torre de Besta**, uma besta no chão que atira sozinha).
+  Cada uma tem três talentos próprios com ícones novos.
 
 ## Mais comida
 
