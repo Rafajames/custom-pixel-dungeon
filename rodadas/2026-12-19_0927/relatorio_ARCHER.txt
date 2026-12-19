@@ -1,0 +1,1522 @@
+JOGADOR inicio ARCHER limite 120 min, runa: não tem
+EVENTO andar 1 (Town): aceitou a missão do runista
+JOGADOR andar=1 nome=Town nivel=1 vida=20 turnos=99 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=2
+EVENTO andar 2 (1): bebeu potion of strength
+EVENTO andar 2 (1): ABRIU porta trancada
+EVENTO andar 2 (1): melhorou Adaga de Caça para +1
+JOGADOR andar=2 nome=1 nivel=2 vida=25 turnos=282 mortos=8 dado=56 tomado=11 mortes=0 itens=9 ouro=233 seg=4
+EVENTO andar 3 (2): comeu ration of food
+EVENTO andar 3 (2): usou o poder Tiro Perfurante pela primeira vez
+EVENTO andar 3 (2): melhorou cloth armor para +1
+EVENTO andar 3 (2): ABRIU porta trancada
+JOGADOR andar=3 nome=2 nivel=3 vida=30 turnos=250 mortos=11 dado=170 tomado=15 mortes=0 itens=9 ouro=233 seg=3
+EVENTO andar 4 (3): comeu ration of food
+EVENTO andar 4 (3): ABRIU porta trancada
+EVENTO andar 4 (3): comeu ration of food
+EVENTO andar 4 (3): ABRIU porta trancada
+EVENTO andar 4 (3): ABRIU porta trancada
+EVENTO andar 4 (3): ABRIU porta trancada
+EVENTO andar 4 (3): bebeu potion of experience
+EVENTO andar 4 (3): jogou potion of paralytic gas em swarm of flies
+EVENTO andar 4 (3): usou scroll of retribution contra swarm of flies
+JOGADOR andar=4 nome=3 nivel=7 vida=50 turnos=474 mortos=25 dado=393 tomado=57 mortes=0 itens=13 ouro=449 seg=9
+EVENTO andar 5 (4): leu Mapeamento
+EVENTO andar 5 (4): comprou leather armor of bulk por 300
+EVENTO andar 5 (4): trocou de armadura: cloth armor -> leather armor of bulk +2
+EVENTO andar 5 (4): trocou de arma: Adaga de Caça -> shortsword +2
+EVENTO andar 5 (4): melhorou shortsword para +3
+JOGADOR andar=5 nome=4 nivel=7 vida=50 turnos=187 mortos=8 dado=124 tomado=6 mortes=0 itens=8 ouro=241 seg=4
+EVENTO andar 6 (4a): comeu ration of food
+EVENTO andar 6 (4a): leu Mapeamento
+EVENTO andar 6 (4a): melhorou leather armor of bulk para +3
+JOGADOR andar=6 nome=4a nivel=8 vida=55 turnos=236 mortos=14 dado=217 tomado=9 mortes=0 itens=16 ouro=427 seg=3
+EVENTO andar 7 (4b): comeu ration of food
+EVENTO andar 7 (4b): usou scroll of retribution contra swarm of flies
+EVENTO andar 7 (4b): TRAVOU (não achou a escada para 4c): desce pela escada
+JOGADOR andar=7 nome=4b nivel=8 vida=55 turnos=198 mortos=7 dado=116 tomado=3 mortes=0 itens=7 ouro=427 seg=3
+EVENTO andar 8 (4c): comeu ration of food
+EVENTO andar 8 (4c): MORREU (nível 8, perto de ninguém, fazendo pegar item, gás:ToxicGas Log chão:1)
+EVENTO andar 8 (4c): bebeu Poção de Cura com 11/55 contra Firefly
+EVENTO andar 8 (4c): comeu ration of food
+EVENTO andar 8 (4c): MORREU (nível 8, perto de ninguém, fazendo pegar item, gás:ToxicGas Log chão:1)
+EVENTO andar 8 (4c): MORREU (nível 8, perto de ninguém, fazendo pegar item, gás:ToxicGas Log chão:1)
+EVENTO andar 8 (4c): MORREU (nível 8, perto de ninguém, fazendo pegar item, gás:ToxicGas Log chão:1)
+EVENTO andar 8 (4c): bebeu Poção de Cura com 9/55 contra Cockroach
+EVENTO andar 8 (4c): comeu mystery meat
+EVENTO andar 8 (4c): MORREU (nível 8, perto de ninguém, fazendo pisar no capim (sementes), gás:ToxicGas Log chão:1)
+EVENTO andar 8 (4c): MORREU (nível 8, perto de ninguém, fazendo pisar no capim (sementes), gás:ToxicGas Log chão:1)
+EVENTO andar 8 (4c): comeu mystery meat
+EVENTO andar 8 (4c): comeu mystery meat
+EVENTO andar 8 (4c): MORREU (nível 8, perto de ninguém, fazendo explorar, gás:ToxicGas Log chão:1)
+EVENTO andar 8 (4c): MORREU (nível 8, perto de ninguém, fazendo explorar, gás:ToxicGas Log chão:1)
+EVENTO andar 8 (4c): bebeu Poção de Cura com 11/55 contra Cockroach
+EVENTO andar 8 (4c): comeu candy cane
+EVENTO andar 8 (4c): MORREU (nível 8, perto de ninguém, fazendo explorar, gás:ToxicGas Log chão:1)
+EVENTO andar 8 (4c): MORREU (nível 8, perto de ninguém, fazendo explorar, gás:ToxicGas Log chão:1)
+EVENTO andar 8 (4c): MORREU (nível 8, perto de ninguém, fazendo explorar, gás:ToxicGas Log chão:1)
+EVENTO andar 8 (4c): MORREU (nível 8, perto de ninguém, fazendo explorar, gás:ToxicGas Log chão:1)
+EVENTO andar 8 (4c): TRAVOU (morreu 12 vezes aqui (último: algo que não via)): desce pela escada
+JOGADOR andar=8 nome=4c nivel=8 vida=55 turnos=1547 mortos=5 dado=113 tomado=477 mortes=12 itens=1 ouro=427 seg=16
+EVENTO andar 9 (4d): jogou potion of paralytic gas em Firefly
+EVENTO andar 9 (4d): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 9 (4d): mochila (19/41): Shortsword HunterDagger ClothArmor PotionOfMindVision PotionOfLevitation ScrollOfIdentify ScrollOfTransmutation ScrollOfRecharging Ankh Ankh Ankh Ankh Stylus Torch TrinketCatalyst SpiritBow Bait Waterskin VelvetPouch(3) fome=450
+EVENTO andar 9 (4d): comeu ration of food
+EVENTO andar 9 (4d): ABRIU porta trancada
+EVENTO andar 9 (4d): comeu ration of food
+EVENTO andar 9 (4d): voltou à aldeia com as pedras rúnicas
+JOGADOR andar=9 nome=4d nivel=9 vida=60 turnos=314 mortos=10 dado=219 tomado=9 mortes=0 itens=4 ouro=548 seg=4
+EVENTO andar 1 (Town): voltou para um andar já visitado
+EVENTO andar 1 (Town): vendeu wayward shortsword por 20
+EVENTO andar 1 (Town): vendeu Adaga de Caça por 80
+EVENTO andar 1 (Town): vendeu dirk por 40
+EVENTO andar 1 (Town): vendeu cloth armor por 40
+EVENTO andar 1 (Town): comprou small food ration por 50
+EVENTO andar 1 (Town): comprou small food ration por 50
+EVENTO andar 1 (Town): comprou potion of healing por 150
+EVENTO andar 1 (Town): comprou potion of healing por 150
+EVENTO andar 1 (Town): TRAVOU (não achou a escada para 4e): desce pela escada
+JOGADOR andar=1 nome=Town nivel=9 vida=60 turnos=36 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=328 seg=0
+EVENTO andar 10 (4e): comeu small food ration
+EVENTO andar 10 (4e): ABRIU porta trancada
+EVENTO andar 10 (4e): desmontou itens: +9 fragmentos (tem 9)
+JOGADOR andar=10 nome=4e nivel=10 vida=65 turnos=417 mortos=30 dado=817 tomado=43 mortes=0 itens=4 ouro=423 seg=8
+EVENTO andar 11 (4f): comeu small food ration
+EVENTO andar 11 (4f): usou potion of haste contra swarm of flies
+EVENTO andar 11 (4f): ABRIU porta trancada
+EVENTO andar 11 (4f): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 11 (4f): mochila (22/41): ScaleArmor PotionOfMindVision PotionOfLevitation PotionOfHealing ScrollOfIdentify ScrollOfTransmutation ScrollOfRecharging ScrollOfRage ScrollOfLullaby Ankh Ankh Ankh Ankh Stylus Torch TrinketCatalyst TeleportRune Fragments SpiritBow Bait Waterskin VelvetPouch(3) fome=450
+EVENTO andar 11 (4f): comeu ration of food
+EVENTO andar 11 (4f): bebeu Poção de Cura com 20/65 contra Firefly
+EVENTO andar 11 (4f): bebeu Poção de Cura com 18/65 contra swarm of flies
+EVENTO andar 11 (4f): melhorou shortsword para +4
+JOGADOR andar=11 nome=4f nivel=10 vida=65 turnos=407 mortos=29 dado=662 tomado=140 mortes=0 itens=8 ouro=423 seg=8
+EVENTO andar 12 (4g): comeu ration of food
+EVENTO andar 12 (4g): usou a Runa de Teleporte (1ª vez)
+EVENTO andar 12 (4g): TRAVOU (não achou a escada para 4h): desce pela escada
+JOGADOR andar=12 nome=4g nivel=10 vida=65 turnos=139 mortos=6 dado=204 tomado=17 mortes=0 itens=0 ouro=423 seg=2
+EVENTO andar 13 (4h): usou a Runa de Teleporte (2ª vez)
+JOGADOR andar=13 nome=4h nivel=11 vida=70 turnos=192 mortos=12 dado=304 tomado=7 mortes=0 itens=10 ouro=680 seg=3
+EVENTO andar 14 (4i): comeu mystery meat
+EVENTO andar 14 (4i): ABRIU porta trancada
+EVENTO andar 14 (4i): usou a Runa de Teleporte (3ª vez)
+EVENTO andar 14 (4i): subclasse MARKSMAN
+EVENTO andar 14 (4i): melhorou leather armor of bulk para +4
+EVENTO andar 14 (4i): comeu mystery meat
+JOGADOR andar=14 nome=4i nivel=12 vida=75 turnos=301 mortos=13 dado=278 tomado=27 mortes=0 itens=12 ouro=896 seg=4
+EVENTO andar 15 (4j): comeu mystery meat
+EVENTO andar 15 (4j): bebeu Poção de Cura com 24/75 contra wraith
+EVENTO andar 15 (4j): comeu mystery meat
+EVENTO andar 15 (4j): bebeu Poção de Cura com 26/75 contra wraith
+EVENTO andar 15 (4j): ABRIU porta trancada
+EVENTO andar 15 (4j): comeu mystery meat
+EVENTO andar 15 (4j): comprou scroll of upgrade por 600
+EVENTO andar 15 (4j): comprou Fragmentos por 175
+EVENTO andar 15 (4j): melhorou shortsword para +5
+EVENTO andar 15 (4j): desmontou itens: +10 fragmentos (tem 29)
+EVENTO andar 15 (4j): FORJOU shortsword para Raro
+JOGADOR andar=15 nome=4j nivel=12 vida=75 turnos=401 mortos=26 dado=325 tomado=156 mortes=0 itens=4 ouro=220 seg=11
+EVENTO andar 16 (4k): comeu mystery meat
+JOGADOR andar=16 nome=4k nivel=12 vida=75 turnos=149 mortos=9 dado=204 tomado=7 mortes=0 itens=5 ouro=328 seg=2
+EVENTO andar 17 (4l): comeu mystery meat
+EVENTO andar 17 (4l): TRAVOU (não achou a escada para 4m): desce pela escada
+JOGADOR andar=17 nome=4l nivel=12 vida=75 turnos=64 mortos=4 dado=90 tomado=0 mortes=0 itens=0 ouro=328 seg=1
+EVENTO andar 18 (4m): jogou potion of toxic gas em Firefly
+EVENTO andar 18 (4m): comeu mystery meat
+JOGADOR andar=18 nome=4m nivel=12 vida=75 turnos=152 mortos=9 dado=199 tomado=26 mortes=0 itens=4 ouro=417 seg=2
+EVENTO andar 19 (4n): comeu ration of food
+EVENTO andar 19 (4n): jogou potion of frost em Firefly
+EVENTO andar 19 (4n): comeu ration of food
+EVENTO andar 19 (4n): ABRIU porta trancada
+EVENTO andar 19 (4n): ABRIU porta trancada
+EVENTO andar 19 (4n): colocou ring of energy
+JOGADOR andar=19 nome=4n nivel=12 vida=75 turnos=465 mortos=28 dado=437 tomado=58 mortes=0 itens=10 ouro=905 seg=8
+JOGADOR andar=20 nome=4o nivel=13 vida=80 turnos=167 mortos=9 dado=215 tomado=4 mortes=0 itens=4 ouro=1228 seg=2
+EVENTO andar 21 (4p): melhorou leather armor para +5
+EVENTO andar 21 (4p): comeu ration of food
+EVENTO andar 21 (4p): usou scroll of retribution contra Firefly
+JOGADOR andar=21 nome=4p nivel=13 vida=80 turnos=171 mortos=10 dado=243 tomado=7 mortes=0 itens=12 ouro=1436 seg=2
+EVENTO andar 22 (4q): TRAVOU (não achou a escada para 4r): desce pela escada
+JOGADOR andar=22 nome=4q nivel=13 vida=80 turnos=55 mortos=4 dado=47 tomado=5 mortes=0 itens=0 ouro=1436 seg=1
+EVENTO andar 23 (4r): comeu ration of food
+JOGADOR andar=23 nome=4r nivel=13 vida=80 turnos=199 mortos=15 dado=422 tomado=6 mortes=0 itens=6 ouro=1774 seg=3
+EVENTO andar 24 (4s): ABRIU porta trancada
+JOGADOR andar=24 nome=4s nivel=13 vida=80 turnos=176 mortos=16 dado=482 tomado=16 mortes=0 itens=6 ouro=2136 seg=3
+EVENTO andar 25 (4t): comprou elixir of might por 450
+EVENTO andar 25 (4t): comprou ring of accuracy por 1125
+EVENTO andar 25 (4t): comprou Fragmentos por 175
+EVENTO andar 25 (4t): colocou ring of accuracy
+EVENTO andar 25 (4t): comeu ration of food
+EVENTO andar 25 (4t): ABRIU porta trancada
+EVENTO andar 25 (4t): desmontou itens: +7 fragmentos (tem 31)
+EVENTO andar 25 (4t): FORJOU leather armor para Raro
+EVENTO andar 25 (4t): bebeu potion of experience
+JOGADOR andar=25 nome=4t nivel=14 vida=85 turnos=237 mortos=19 dado=486 tomado=27 mortes=0 itens=8 ouro=580 seg=6
+EVENTO andar 26 (4z0): comeu ration of food
+EVENTO andar 26 (4z0): comeu candy cane
+EVENTO andar 26 (4z0): jogou potion of frost em swarm of flies
+EVENTO andar 26 (4z0): jogou potion of liquid flame em swarm of flies
+EVENTO andar 26 (4z0): jogou potion of liquid flame em swarm of flies
+EVENTO andar 26 (4z0): usou a Runa de Teleporte (25ª vez)
+JOGADOR andar=26 nome=4z0 nivel=14 vida=85 turnos=735 mortos=28 dado=531 tomado=110 mortes=0 itens=1 ouro=1208 seg=14
+EVENTO andar 27 (5): comeu candy cane
+EVENTO andar 27 (5): TRAVOU (não achou a escada para 6): desce pela escada
+JOGADOR andar=27 nome=5 nivel=14 vida=85 turnos=74 mortos=7 dado=231 tomado=1 mortes=0 itens=1 ouro=1367 seg=1
+EVENTO andar 28 (6): foi ao povoado Carn Dubh
+JOGADOR andar=28 nome=6 nivel=14 vida=85 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1367 seg=0
+EVENTO andar 0 (CarnDubh): aceitou missão de Irmão Fergus (Você tem 1 de 1.)
+EVENTO andar 0 (CarnDubh): CUMPRIU missão de Irmão Fergus
+EVENTO andar 0 (CarnDubh): aceitou missão de Morag, a Coveira (Inimigos derrotados: 0 de 25.)
+EVENTO andar 0 (CarnDubh): voltou do povoado
+JOGADOR andar=0 nome=CarnDubh nivel=14 vida=85 turnos=35 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1367 seg=0
+EVENTO andar 28 (6): voltou para um andar já visitado
+EVENTO andar 28 (6): vendeu ring of luck por 75
+EVENTO andar 28 (6): comprou potion of healing por 300
+JOGADOR andar=28 nome=6 nivel=14 vida=85 turnos=149 mortos=6 dado=242 tomado=15 mortes=0 itens=4 ouro=1142 seg=2
+EVENTO andar 29 (7): ABRIU porta trancada
+EVENTO andar 29 (7): comeu candy cane
+EVENTO andar 29 (7): melhorou shortsword para +6
+EVENTO andar 29 (7): bebeu Poção de Cura com 31/90 contra prison guard
+JOGADOR andar=29 nome=7 nivel=16 vida=95 turnos=223 mortos=13 dado=450 tomado=74 mortes=0 itens=6 ouro=1334 seg=4
+EVENTO andar 30 (8): usou scroll of mirror image contra prison guard
+EVENTO andar 30 (8): melhorou leather armor para +6
+EVENTO andar 30 (8): bebeu Poção de Cura com 29/95 contra giant piranha
+EVENTO andar 30 (8): ABRIU porta trancada
+EVENTO andar 30 (8): desmontou itens: +14 fragmentos (tem 30)
+EVENTO andar 30 (8): FORJOU shortsword para Épico
+EVENTO andar 30 (8): comeu mystery meat
+EVENTO andar 30 (8): bebeu potion of strength
+EVENTO andar 30 (8): comeu mystery meat
+JOGADOR andar=30 nome=8 nivel=16 vida=95 turnos=420 mortos=15 dado=851 tomado=150 mortes=0 itens=9 ouro=1514 seg=9
+EVENTO andar 31 (9): foi ao povoado Carn Dubh
+JOGADOR andar=31 nome=9 nivel=16 vida=95 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1514 seg=0
+EVENTO andar 0 (CarnDubh): comeu mystery meat
+EVENTO andar 0 (CarnDubh): CUMPRIU missão de Morag, a Coveira
+EVENTO andar 0 (CarnDubh): melhorou shortsword para +7
+EVENTO andar 0 (CarnDubh): voltou do povoado
+JOGADOR andar=0 nome=CarnDubh nivel=16 vida=95 turnos=31 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1514 seg=0
+EVENTO andar 31 (9): voltou para um andar já visitado
+EVENTO andar 31 (9): bebeu Invisibilidade para fugir de wraith
+EVENTO andar 31 (9): leu scroll of lullaby contra wraith
+EVENTO andar 31 (9): leu Teleporte para fugir de wraith
+EVENTO andar 31 (9): bebeu Poção de Cura com 8/100 contra Tengu's Shadow Copy
+EVENTO andar 31 (9): comeu mystery meat
+EVENTO andar 31 (9): comeu mystery meat
+EVENTO andar 31 (9): situação: luta com wraith, alvo 1629, herói em 2082, vida 100/100
+EVENTO andar 31 (9): MORREU (nível 17, perto de wraith, fazendo esperar, Log Energy Accuracy chão:14)
+EVENTO andar 31 (9): MORREU (nível 17, perto de wraith, fazendo esperar, Log Energy Accuracy chão:14)
+EVENTO andar 31 (9): MORREU (nível 17, perto de wraith, fazendo esperar, Log Energy Accuracy chão:14)
+EVENTO andar 31 (9): MORREU (nível 17, perto de wraith, fazendo esperar, Log Energy Accuracy chão:14)
+EVENTO andar 31 (9): MORREU (nível 17, perto de DM-101, fazendo esperar, Log Energy Accuracy chão:14)
+EVENTO andar 31 (9): MORREU (nível 17, perto de wraith, fazendo esperar, Log Energy Accuracy chão:14)
+EVENTO andar 31 (9): comeu mystery meat
+EVENTO andar 31 (9): MORREU (nível 17, perto de wraith, fazendo luta com wraith, Log Energy Accuracy chão:14)
+EVENTO andar 31 (9): MORREU (nível 17, perto de wraith, fazendo esperar, Log Energy Accuracy chão:14)
+EVENTO andar 31 (9): MORREU (nível 17, perto de DM-101, fazendo esperar, Log Energy Accuracy chão:14)
+EVENTO andar 31 (9): MORREU (nível 17, perto de wraith, fazendo esperar, Log Energy Accuracy chão:14)
+EVENTO andar 31 (9): MORREU (nível 17, perto de wraith, fazendo esperar, Log Energy Accuracy chão:14)
+EVENTO andar 31 (9): MORREU (nível 17, perto de wraith, fazendo esperar, Log Energy Accuracy chão:14)
+EVENTO andar 31 (9): TRAVOU (morreu 12 vezes aqui (último: wraith)): desce pela escada
+JOGADOR andar=31 nome=9 nivel=17 vida=100 turnos=503 mortos=10 dado=520 tomado=502 mortes=12 itens=3 ouro=1731 seg=32
+EVENTO andar 32 (9a): TRAVOU (não achou a escada para 9b): desce pela escada
+JOGADOR andar=32 nome=9a nivel=17 vida=100 turnos=18 mortos=4 dado=188 tomado=0 mortes=0 itens=0 ouro=1731 seg=0
+EVENTO andar 33 (9b): comeu ration of food
+JOGADOR andar=33 nome=9b nivel=18 vida=105 turnos=118 mortos=12 dado=368 tomado=21 mortes=0 itens=5 ouro=1731 seg=2
+EVENTO andar 34 (9c): melhorou leather armor para +7
+EVENTO andar 34 (9c): ABRIU porta trancada
+EVENTO andar 34 (9c): comeu ration of food
+EVENTO andar 34 (9c): ABRIU porta trancada
+EVENTO andar 34 (9c): ABRIU porta trancada
+EVENTO andar 34 (9c): comeu ration of food
+JOGADOR andar=34 nome=9c nivel=18 vida=105 turnos=590 mortos=22 dado=1204 tomado=17 mortes=0 itens=8 ouro=2226 seg=12
+EVENTO andar 35 (9d): comprou ration of food por 300
+EVENTO andar 35 (9d): comprou ration of food por 300
+EVENTO andar 35 (9d): comprou scroll of upgrade por 1200
+EVENTO andar 35 (9d): melhorou shortsword para +8
+EVENTO andar 35 (9d): comeu candy cane
+JOGADOR andar=35 nome=9d nivel=19 vida=110 turnos=264 mortos=19 dado=1019 tomado=35 mortes=0 itens=3 ouro=550 seg=6
+JOGADOR andar=36 nome=9e nivel=19 vida=110 turnos=261 mortos=14 dado=724 tomado=44 mortes=0 itens=8 ouro=550 seg=5
+EVENTO andar 37 (9f): comeu ration of food
+EVENTO andar 37 (9f): bebeu Poção de Cura com 33/110 contra Ghostly Guard
+EVENTO andar 37 (9f): ABRIU porta trancada
+EVENTO andar 37 (9f): TRAVOU (não achou a escada para 9g): desce pela escada
+JOGADOR andar=37 nome=9f nivel=19 vida=110 turnos=191 mortos=39 dado=266 tomado=117 mortes=0 itens=12 ouro=853 seg=6
+EVENTO andar 38 (9g): leu Mapeamento
+EVENTO andar 38 (9g): desmontou itens: +26 fragmentos (tem 26)
+EVENTO andar 38 (9g): comeu ration of food
+EVENTO andar 38 (9g): melhorou leather armor para +8
+EVENTO andar 38 (9g): ABRIU porta trancada
+JOGADOR andar=38 nome=9g nivel=20 vida=115 turnos=434 mortos=11 dado=740 tomado=14 mortes=0 itens=23 ouro=1076 seg=8
+EVENTO andar 39 (9h): comeu ration of food
+EVENTO andar 39 (9h): TRAVOU (não conseguiu chegar à escada (alvo 412, herói em 1432)): desce pela escada
+JOGADOR andar=39 nome=9h nivel=20 vida=115 turnos=60 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1076 seg=3
+EVENTO andar 40 (9i): ABRIU porta trancada
+EVENTO andar 40 (9i): ABRIU porta trancada
+EVENTO andar 40 (9i): comeu ration of food
+EVENTO andar 40 (9i): jogou potion of liquid flame em necromancer
+EVENTO andar 40 (9i): bebeu Poção de Cura com 40/115 contra necromancer's skeleton
+EVENTO andar 40 (9i): bebeu Poção de Cura com 38/115 contra Master
+EVENTO andar 40 (9i): comeu ration of food
+EVENTO andar 40 (9i): jogou potion of liquid flame em necromancer
+EVENTO andar 40 (9i): bebeu Poção de Cura com 39/120 contra necromancer's skeleton
+EVENTO andar 40 (9i): situação: esperar, alvo 940, herói em 898, vida 114/120
+EVENTO andar 40 (9i): jogou potion of paralytic gas em necromancer
+EVENTO andar 40 (9i): comeu ration of food
+EVENTO andar 40 (9i): situação: luta com necromancer, alvo 898, herói em 856, vida 69/120
+EVENTO andar 40 (9i): comeu ration of food
+EVENTO andar 40 (9i): comeu ration of food
+EVENTO andar 40 (9i): desmontou itens: +6 fragmentos (tem 32)
+EVENTO andar 40 (9i): FORJOU leather armor para Épico
+JOGADOR andar=40 nome=9i nivel=21 vida=120 turnos=1493 mortos=216 dado=13685 tomado=460 mortes=0 itens=15 ouro=1609 seg=51
+EVENTO andar 41 (9j): ABRIU porta trancada
+EVENTO andar 41 (9j): comeu candy cane
+JOGADOR andar=41 nome=9j nivel=21 vida=120 turnos=533 mortos=75 dado=4840 tomado=47 mortes=0 itens=4 ouro=1820 seg=15
+EVENTO andar 42 (9k): comeu ration of food
+EVENTO andar 42 (9k): TRAVOU (não achou a escada para 9l): desce pela escada
+JOGADOR andar=42 nome=9k nivel=21 vida=120 turnos=41 mortos=7 dado=456 tomado=41 mortes=0 itens=0 ouro=1820 seg=1
+EVENTO andar 43 (9l): MORREU (nível 21, perto de ninguém, fazendo pegar item, Log Energy Accuracy chão:14)
+EVENTO andar 43 (9l): bebeu potion of strength
+EVENTO andar 43 (9l): bebeu Invisibilidade para fugir de skeleton
+EVENTO andar 43 (9l): leu Teleporte para fugir de skeleton
+EVENTO andar 43 (9l): leu Teleporte para fugir de Haunted Corpse
+EVENTO andar 43 (9l): ABRIU porta trancada
+EVENTO andar 43 (9l): comeu ration of food
+EVENTO andar 43 (9l): usou a Runa de Teleporte (50ª vez)
+JOGADOR andar=43 nome=9l nivel=22 vida=125 turnos=393 mortos=12 dado=697 tomado=51 mortes=1 itens=9 ouro=1820 seg=6
+EVENTO andar 44 (9m): ABRIU porta trancada
+EVENTO andar 44 (9m): comeu ration of food
+JOGADOR andar=44 nome=9m nivel=22 vida=125 turnos=308 mortos=17 dado=1054 tomado=23 mortes=0 itens=12 ouro=2047 seg=5
+EVENTO andar 45 (9n): leu Mapeamento
+EVENTO andar 45 (9n): comprou ration of food por 300
+EVENTO andar 45 (9n): comprou scroll of upgrade por 1200
+EVENTO andar 45 (9n): comprou Fragmentos por 350
+EVENTO andar 45 (9n): mochila cheia: largou scale armor of corrosion
+EVENTO andar 45 (9n): melhorou shortsword para +9
+EVENTO andar 45 (9n): comeu mystery meat
+EVENTO andar 45 (9n): ABRIU porta trancada
+JOGADOR andar=45 nome=9n nivel=22 vida=125 turnos=237 mortos=56 dado=627 tomado=4 mortes=0 itens=3 ouro=317 seg=8
+EVENTO andar 46 (9o): comeu mystery meat
+EVENTO andar 46 (9o): usou potion of haste contra Carcereiro das Correntes
+EVENTO andar 46 (9o): jogou potion of liquid flame em giant piranha
+EVENTO andar 46 (9o): jogou potion of liquid flame em necromancer
+EVENTO andar 46 (9o): comeu mystery meat
+EVENTO andar 46 (9o): comeu ration of food
+JOGADOR andar=46 nome=9o nivel=22 vida=125 turnos=533 mortos=120 dado=8521 tomado=83 mortes=0 itens=4 ouro=471 seg=18
+EVENTO andar 47 (9p): jogou potion of frost em Senhor das Trevas
+EVENTO andar 47 (9p): TRAVOU (não achou a escada para 9q): desce pela escada
+JOGADOR andar=47 nome=9p nivel=22 vida=125 turnos=207 mortos=4 dado=428 tomado=2 mortes=0 itens=0 ouro=471 seg=3
+EVENTO andar 48 (9q): comeu ration of food
+JOGADOR andar=48 nome=9q nivel=23 vida=130 turnos=272 mortos=13 dado=722 tomado=79 mortes=0 itens=13 ouro=471 seg=5
+EVENTO andar 49 (9r): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 49 (9r): mochila (36/41): Sai Crossbow ScaleArmor ScaleArmor MailArmor Bolas WandOfBlastWave WandOfMagicMissile ChaliceOfBlood PotionOfMindVision PotionOfLevitation PotionOfPurity ElixirOfMight PotionOfInvisibility PotionOfFrost PotionOfHealing ScrollOfIdentify ScrollOfRemoveCurse ScrollOfMirrorImage Ankh Ankh Ankh Ankh Stylus Torch TrinketCatalyst TeleportRune Fragments Bomb Flashbang SpiritBow LiquidMetal Bait CeremonialCandle Waterskin VelvetPouch(14) fome=450
+EVENTO andar 49 (9r): comeu ration of food
+JOGADOR andar=49 nome=9r nivel=23 vida=130 turnos=170 mortos=18 dado=421 tomado=55 mortes=0 itens=7 ouro=1107 seg=4
+EVENTO andar 50 (9s): bebeu Poção de Cura com 32/130 contra DM-100
+EVENTO andar 50 (9s): melhorou leather armor para +9
+EVENTO andar 50 (9s): comeu candy cane
+EVENTO andar 50 (9s): ABRIU porta trancada
+EVENTO andar 50 (9s): desmontou itens: +18 fragmentos (tem 30)
+JOGADOR andar=50 nome=9s nivel=23 vida=130 turnos=192 mortos=11 dado=621 tomado=55 mortes=0 itens=11 ouro=1107 seg=4
+EVENTO andar 51 (9z1): melhorou shortsword para +10
+EVENTO andar 51 (9z1): ABRIU porta trancada
+EVENTO andar 51 (9z1): MORREU (nível 23, perto de ninguém, fazendo esperar, DM100 Log Energy Accuracy chão:1)
+EVENTO andar 51 (9z1): bebeu Invisibilidade para fugir de Fighter
+EVENTO andar 51 (9z1): comeu ration of food
+EVENTO andar 51 (9z1): MORREU (nível 23, perto de Fighter, fazendo luta com Fighter, CustomMob Log Energy Accuracy chão:2)
+JOGADOR andar=51 nome=9z1 nivel=23 vida=130 turnos=413 mortos=14 dado=854 tomado=193 mortes=2 itens=9 ouro=1107 seg=10
+EVENTO andar 52 (10): ABRIU porta trancada
+EVENTO andar 52 (10): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 52 (10): mochila (31/41): Bolas WandOfBlastWave WandOfMagicMissile ChaliceOfBlood PotionOfMindVision PotionOfLevitation PotionOfPurity ElixirOfMight PotionOfFrost PotionOfHaste ScrollOfIdentify ScrollOfRemoveCurse ScrollOfMirrorImage ScrollOfRetribution Ankh Ankh Ankh Ankh Stylus Torch TrinketCatalyst TeleportRune Fragments Bomb Flashbang SpiritBow LiquidMetal Bait CeremonialCandle Waterskin VelvetPouch(16) fome=450
+EVENTO andar 52 (10): comeu ration of food
+EVENTO andar 52 (10): TRAVOU (não achou a escada para 11): desce pela escada
+JOGADOR andar=52 nome=10 nivel=23 vida=130 turnos=264 mortos=6 dado=426 tomado=0 mortes=0 itens=2 ouro=1357 seg=4
+EVENTO andar 53 (11): foi ao povoado Caer Rhew
+JOGADOR andar=53 nome=11 nivel=23 vida=130 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1357 seg=0
+EVENTO andar 0 (CaerRhew): aceitou missão de Eithne, a Ferreira (Você tem 15 de 15.)
+EVENTO andar 0 (CaerRhew): CUMPRIU missão de Eithne, a Ferreira
+EVENTO andar 0 (CaerRhew): melhorou leather armor para +10
+EVENTO andar 0 (CaerRhew): aceitou missão de Saoirse, a Curandeira (Você tem 3 de 3.)
+EVENTO andar 0 (CaerRhew): CUMPRIU missão de Saoirse, a Curandeira
+EVENTO andar 0 (CaerRhew): aceitou missão de Lorcan, o Caçador (Inimigos derrotados: 0 de 40.)
+EVENTO andar 0 (CaerRhew): voltou do povoado
+JOGADOR andar=0 nome=CaerRhew nivel=23 vida=130 turnos=68 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1357 seg=0
+EVENTO andar 53 (11): voltou para um andar já visitado
+EVENTO andar 53 (11): MORREU (nível 23, perto de ninguém, fazendo pegar item, gás:ToxicGas Log Energy Accuracy chão:29)
+EVENTO andar 53 (11): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 53 (11): mochila (32/41): Bolas WandOfBlastWave WandOfMagicMissile ChaliceOfBlood PotionOfMindVision PotionOfLevitation PotionOfPurity ElixirOfMight PotionOfFrost PotionOfHaste PotionOfHealing ScrollOfIdentify ScrollOfRemoveCurse ScrollOfMirrorImage ScrollOfRetribution Ankh Ankh Ankh Ankh Stylus Torch TrinketCatalyst TeleportRune Fragments Bomb Flashbang SpiritBow LiquidMetal Bait CeremonialCandle Waterskin VelvetPouch(15) fome=450
+EVENTO andar 53 (11): comeu ration of food
+EVENTO andar 53 (11): MORREU (nível 23, perto de ninguém, fazendo pegar item, gás:ToxicGas Log Energy Accuracy chão:29)
+EVENTO andar 53 (11): MORREU (nível 23, perto de ninguém, fazendo pegar item, gás:ToxicGas Log Energy Accuracy chão:29)
+EVENTO andar 53 (11): MORREU (nível 23, perto de ninguém, fazendo pegar item, gás:ToxicGas Log Energy Accuracy chão:29)
+EVENTO andar 53 (11): MORREU (nível 23, perto de ninguém, fazendo pegar item, gás:ToxicGas Log Energy Accuracy chão:29)
+EVENTO andar 53 (11): comprou small food ration por 150
+EVENTO andar 53 (11): comprou small food ration por 150
+EVENTO andar 53 (11): comeu small food ration
+EVENTO andar 53 (11): bebeu Poção de Cura com 26/130 contra gnoll shaman
+EVENTO andar 53 (11): ABRIU porta trancada
+EVENTO andar 53 (11): comeu small food ration
+EVENTO andar 53 (11): melhorou shortsword para +11
+EVENTO andar 53 (11): jogou potion of frost em animated statue
+JOGADOR andar=53 nome=11 nivel=24 vida=135 turnos=656 mortos=8 dado=881 tomado=374 mortes=5 itens=6 ouro=1236 seg=12
+EVENTO andar 54 (12): usou potion of haste contra Xamã da Tempestade
+EVENTO andar 54 (12): comeu ration of food
+EVENTO andar 54 (12): bebeu Poção de Cura com 42/135 contra DM-201
+EVENTO andar 54 (12): usou potion of haste contra DM-201
+EVENTO andar 54 (12): usou scroll of mirror image contra DM-201
+EVENTO andar 54 (12): usou scroll of retribution contra DM-201
+EVENTO andar 54 (12): ABRIU porta trancada
+EVENTO andar 54 (12): melhorou leather armor para +11
+EVENTO andar 54 (12): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 54 (12): mochila (29/41): Scimitar Katana WandOfBlastWave WandOfMagicMissile ChaliceOfBlood PotionOfMindVision PotionOfLevitation PotionOfPurity ElixirOfMight PotionOfHealing ScrollOfIdentify ScrollOfRemoveCurse Ankh Ankh Ankh Ankh Stylus Torch TrinketCatalyst TeleportRune Fragments Bomb Flashbang SpiritBow LiquidMetal Bait CeremonialCandle Waterskin VelvetPouch(16) fome=450
+EVENTO andar 54 (12): comeu ration of food
+EVENTO andar 54 (12): bebeu Poção de Cura com 23/140 contra Goblin
+JOGADOR andar=54 nome=12 nivel=26 vida=145 turnos=501 mortos=12 dado=1592 tomado=213 mortes=0 itens=9 ouro=1637 seg=10
+EVENTO andar 55 (13): bebeu Poção de Cura com 49/145 contra DM-200
+EVENTO andar 55 (13): usou potion of haste contra DM-200
+EVENTO andar 55 (13): comeu ration of food
+EVENTO andar 55 (13): ABRIU porta trancada
+EVENTO andar 55 (13): comeu candy cane
+EVENTO andar 55 (13): comprou ration of food por 450
+EVENTO andar 55 (13): comprou ration of food por 450
+EVENTO andar 55 (13): bebeu potion of experience
+EVENTO andar 55 (13): ABRIU porta trancada
+EVENTO andar 55 (13): usou a Runa de Teleporte (75ª vez)
+EVENTO andar 55 (13): desmontou itens: +26 fragmentos (tem 41)
+EVENTO andar 55 (13): bebeu potion of strength
+JOGADOR andar=55 nome=13 nivel=28 vida=155 turnos=698 mortos=19 dado=2263 tomado=207 mortes=0 itens=15 ouro=1148 seg=16
+EVENTO andar 56 (14): comeu ration of food
+EVENTO andar 56 (14): MORREU (nível 28, perto de giant piranha, fazendo luta com giant piranha, Piranha Log Energy Accuracy chão:14)
+EVENTO andar 56 (14): bebeu Invisibilidade para fugir de Magical Turret
+EVENTO andar 56 (14): ABRIU porta trancada
+EVENTO andar 56 (14): comeu ration of food
+EVENTO andar 56 (14): jogou potion of toxic gas em DM-200
+EVENTO andar 56 (14): TRAVOU (não conseguiu chegar à escada (alvo 496, herói em 1182)): desce pela escada
+JOGADOR andar=56 nome=14 nivel=29 vida=160 turnos=539 mortos=34 dado=2359 tomado=234 mortes=1 itens=13 ouro=2059 seg=14
+EVENTO andar 57 (14a): foi ao povoado Caer Rhew
+JOGADOR andar=57 nome=14a nivel=29 vida=160 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=2059 seg=0
+EVENTO andar 0 (CaerRhew): CUMPRIU missão de Lorcan, o Caçador
+EVENTO andar 0 (CaerRhew): voltou do povoado
+JOGADOR andar=0 nome=CaerRhew nivel=29 vida=160 turnos=24 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=2059 seg=0
+EVENTO andar 57 (14a): voltou para um andar já visitado
+EVENTO andar 57 (14a): usou scroll of mirror image contra DM-200
+EVENTO andar 57 (14a): comeu ration of food
+EVENTO andar 57 (14a): jogou potion of toxic gas em DM-200
+EVENTO andar 57 (14a): MORREU (nível 29, perto de ninguém, fazendo luta com Xamã da Tempestade, Log Energy Accuracy LightStep chão:29)
+JOGADOR andar=57 nome=14a nivel=29 vida=160 turnos=214 mortos=9 dado=1134 tomado=49 mortes=1 itens=4 ouro=2059 seg=4
+EVENTO andar 58 (14b): leu scroll of lullaby contra vampire bat
+EVENTO andar 58 (14b): MORREU (nível 29, perto de ninguém, fazendo explorar, Log Energy Accuracy chão:1)
+EVENTO andar 58 (14b): TRAVOU (não achou a escada para 14c): desce pela escada
+JOGADOR andar=58 nome=14b nivel=29 vida=160 turnos=69 mortos=3 dado=334 tomado=44 mortes=1 itens=0 ouro=2059 seg=1
+EVENTO andar 59 (14c): comeu ration of food
+EVENTO andar 59 (14c): ABRIU porta trancada
+EVENTO andar 59 (14c): jogou potion of frost em Xamã da Tempestade
+EVENTO andar 59 (14c): MORREU (nível 29, perto de ninguém, fazendo luta com Xamã da Tempestade, Log Energy Accuracy MagicCharge chão:20)
+EVENTO andar 59 (14c): comeu ration of food
+JOGADOR andar=59 nome=14c nivel=29 vida=160 turnos=525 mortos=27 dado=1751 tomado=127 mortes=1 itens=5 ouro=3216 seg=11
+EVENTO andar 60 (14d): erro do jogador: java.util.ConcurrentModificationException em com.qsr.customspd.james.Explorador.nearestEnemy(Explorador.java:1183)
+EVENTO andar 60 (14d): MORREU (nível 29, perto de ninguém, fazendo pegar item, Log Energy Accuracy chão:1)
+EVENTO andar 60 (14d): MORREU (nível 29, perto de ninguém, fazendo esperar, StormShaman Log Energy Accuracy chão:1)
+EVENTO andar 60 (14d): MORREU (nível 29, perto de gnoll brute, fazendo luta com cave spinner, Brute Log Energy Accuracy chão:20)
+EVENTO andar 60 (14d): MORREU (nível 29, perto de cave spinner, fazendo luta com cave spinner, Spinner StormShaman Log Energy Accuracy chão:1)
+EVENTO andar 60 (14d): MORREU (nível 29, perto de ninguém, fazendo explorar, Log Energy Accuracy chão:6)
+EVENTO andar 60 (14d): MORREU (nível 29, perto de ninguém, fazendo fugir do gás/fogo, gás:CorrosiveGas Log Energy Accuracy chão:1)
+EVENTO andar 60 (14d): comeu ration of food
+EVENTO andar 60 (14d): MORREU (nível 29, perto de ninguém, fazendo explorar, StormShaman Log Energy Accuracy chão:1)
+EVENTO andar 60 (14d): MORREU (nível 29, perto de ninguém, fazendo pegar item, Log Energy Accuracy Burning chão:20)
+EVENTO andar 60 (14d): MORREU (nível 29, perto de ninguém, fazendo pegar item, Log Energy Accuracy chão:1)
+EVENTO andar 60 (14d): mochila cheia: largou dazzling battle axe
+EVENTO andar 60 (14d): leu Teleporte para fugir de armored brute
+EVENTO andar 60 (14d): ABRIU porta trancada
+EVENTO andar 60 (14d): bebeu Poção de Cura com 44/160 contra armored brute
+EVENTO andar 60 (14d): mochila cheia: largou wayward flail
+EVENTO andar 60 (14d): mochila cheia: largou sacrificial assassin's blade
+EVENTO andar 60 (14d): TRAVOU (não conseguiu chegar à escada (alvo 1651, herói em 2367)): desce pela escada
+JOGADOR andar=60 nome=14d nivel=29 vida=160 turnos=426 mortos=19 dado=2117 tomado=446 mortes=10 itens=21 ouro=3216 seg=12
+EVENTO andar 61 (14e): comeu ration of food
+JOGADOR andar=61 nome=14e nivel=29 vida=160 turnos=150 mortos=7 dado=680 tomado=26 mortes=0 itens=4 ouro=3216 seg=2
+EVENTO andar 62 (14f): comeu ration of food
+EVENTO andar 62 (14f): ABRIU porta trancada
+EVENTO andar 62 (14f): comeu ration of food
+EVENTO andar 62 (14f): MORREU (nível 29, perto de ninguém, fazendo explorar, gás:ToxicGas Log Energy Accuracy chão:20)
+EVENTO andar 62 (14f): MORREU (nível 29, perto de ninguém, fazendo explorar, gás:ToxicGas Log Energy Accuracy chão:20)
+EVENTO andar 62 (14f): MORREU (nível 29, perto de ninguém, fazendo explorar, gás:ToxicGas Log Energy Accuracy chão:20)
+EVENTO andar 62 (14f): comeu ration of food
+EVENTO andar 62 (14f): MORREU (nível 29, perto de ninguém, fazendo explorar, gás:ToxicGas Log Energy Accuracy chão:1)
+EVENTO andar 62 (14f): situação: fugir do gás/fogo, alvo 317, herói em 317, vida 22/160
+EVENTO andar 62 (14f): MORREU (nível 29, perto de Vampire, fazendo luta com Vampire, gás:ToxicGas Log Energy Accuracy chão:6)
+EVENTO andar 62 (14f): MORREU (nível 29, perto de ninguém, fazendo explorar, gás:ToxicGas Log Energy Accuracy chão:1)
+EVENTO andar 62 (14f): MORREU (nível 29, perto de ninguém, fazendo explorar, gás:ToxicGas Log Energy Accuracy chão:1)
+EVENTO andar 62 (14f): comeu mystery meat
+EVENTO andar 62 (14f): MORREU (nível 29, perto de ninguém, fazendo explorar, gás:ToxicGas Log Energy Accuracy chão:6)
+EVENTO andar 62 (14f): MORREU (nível 29, perto de ninguém, fazendo explorar, gás:ToxicGas Log Energy Accuracy chão:1)
+EVENTO andar 62 (14f): comeu mystery meat
+EVENTO andar 62 (14f): MORREU (nível 29, perto de ninguém, fazendo explorar, gás:ToxicGas Log Energy Accuracy chão:1)
+EVENTO andar 62 (14f): MORREU (nível 29, perto de Werebat, fazendo luta com Werebat, Log Energy Accuracy chão:6)
+EVENTO andar 62 (14f): comeu mystery meat
+EVENTO andar 62 (14f): MORREU (nível 29, perto de ninguém, fazendo fugir do gás/fogo, Log Energy Accuracy chão:20)
+EVENTO andar 62 (14f): TRAVOU (morreu 12 vezes aqui (último: algo que não via)): desce pela escada
+JOGADOR andar=62 nome=14f nivel=29 vida=160 turnos=1366 mortos=35 dado=3924 tomado=797 mortes=12 itens=4 ouro=3686 seg=29
+EVENTO andar 63 (14g): ABRIU porta trancada
+EVENTO andar 63 (14g): MORREU (nível 29, perto de Rei de Diamante, fazendo luta com Rei de Diamante, DiamondKing Log Energy Accuracy MagicCharge chão:1)
+EVENTO andar 63 (14g): MORREU (nível 29, perto de Rei de Diamante, fazendo luta com Rei de Diamante, DiamondKing Log Energy Accuracy chão:1)
+EVENTO andar 63 (14g): MORREU (nível 29, perto de Rei de Diamante, fazendo luta com Rei de Diamante, DiamondKing Log Energy Accuracy chão:1)
+EVENTO andar 63 (14g): MORREU (nível 29, perto de Rei de Diamante, fazendo luta com Rei de Diamante, DiamondKing Log Energy Accuracy chão:1)
+EVENTO andar 63 (14g): MORREU (nível 29, perto de Rei de Diamante, fazendo luta com Rei de Diamante, DiamondKing Log Energy Accuracy chão:1)
+EVENTO andar 63 (14g): MORREU (nível 29, perto de Rei de Diamante, fazendo luta com Rei de Diamante, DiamondKing Log Energy Accuracy chão:1)
+EVENTO andar 63 (14g): comeu chargrilled meat
+JOGADOR andar=63 nome=14g nivel=29 vida=160 turnos=284 mortos=7 dado=1314 tomado=250 mortes=6 itens=0 ouro=3686 seg=5
+EVENTO andar 64 (14h): MORREU (nível 29, perto de ninguém, fazendo pegar item, PurpleShaman Log Energy Accuracy Burning Hex chão:9)
+EVENTO andar 64 (14h): comeu ration of food
+EVENTO andar 64 (14h): MORREU (nível 29, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm Log Energy Accuracy Hex chão:1)
+EVENTO andar 64 (14h): MORREU (nível 29, perto de ninguém, fazendo pegar item, Log Energy Accuracy chão:1)
+EVENTO andar 64 (14h): TRAVOU (não conseguiu chegar à escada (alvo 1606, herói em 1386)): desce pela escada
+JOGADOR andar=64 nome=14h nivel=29 vida=160 turnos=152 mortos=4 dado=501 tomado=167 mortes=3 itens=1 ouro=3686 seg=5
+EVENTO andar 65 (14i): comprou ration of food por 450
+EVENTO andar 65 (14i): comprou ration of food por 450
+EVENTO andar 65 (14i): comprou scroll of upgrade por 1800
+EVENTO andar 65 (14i): comprou Fragmentos por 525
+EVENTO andar 65 (14i): melhorou shortsword para +12
+EVENTO andar 65 (14i): MORREU (nível 29, perto de gnoll shaman, fazendo luta com gnoll shaman, Log Energy Accuracy MagicCharge Hex chão:1)
+JOGADOR andar=65 nome=14i nivel=29 vida=160 turnos=70 mortos=2 dado=254 tomado=52 mortes=1 itens=1 ouro=679 seg=1
+EVENTO andar 66 (14j): MORREU (nível 29, perto de giant piranha, fazendo luta com giant piranha, Piranha Brute Log Energy Accuracy chão:14)
+EVENTO andar 66 (14j): MORREU (nível 29, perto de giant piranha, fazendo luta com giant piranha, Piranha Brute Log Energy Accuracy chão:14)
+EVENTO andar 66 (14j): MORREU (nível 29, perto de Hunter Gnoll, fazendo esperar, CustomMob BlueShaman Log Energy Accuracy chão:20)
+EVENTO andar 66 (14j): MORREU (nível 29, perto de Hunter Gnoll, fazendo esperar, CustomMob BlueShaman Log Energy Accuracy chão:20)
+EVENTO andar 66 (14j): MORREU (nível 29, perto de gnoll shaman, fazendo luta com Hunter Gnoll, Log Energy Accuracy chão:20)
+EVENTO andar 66 (14j): comeu ration of food
+EVENTO andar 66 (14j): TRAVOU (não conseguiu chegar à escada (alvo 471, herói em 981)): desce pela escada
+JOGADOR andar=66 nome=14j nivel=29 vida=160 turnos=101 mortos=4 dado=664 tomado=207 mortes=5 itens=1 ouro=898 seg=5
+EVENTO andar 67 (14k): MORREU (nível 29, perto de gnoll brute, fazendo luta com gnoll brute, Brute Log Energy Accuracy chão:2)
+EVENTO andar 67 (14k): MORREU (nível 29, perto de ninguém, fazendo luta com Goblin, StormShaman Log Energy Accuracy Burning chão:1)
+EVENTO andar 67 (14k): MORREU (nível 30, perto de gnoll brute, fazendo luta com gnoll brute, Brute Log Energy Accuracy chão:1)
+EVENTO andar 67 (14k): MORREU (nível 30, perto de ninguém, fazendo pegar item, RedShaman Log Energy Accuracy chão:29)
+EVENTO andar 67 (14k): MORREU (nível 30, perto de ninguém, fazendo pegar item, Log Energy Accuracy chão:1)
+EVENTO andar 67 (14k): MORREU (nível 30, perto de Goblin, fazendo luta com Goblin, CustomMob Log Energy Accuracy LightStep chão:1)
+EVENTO andar 67 (14k): MORREU (nível 30, perto de giant piranha, fazendo luta com giant piranha, Log Energy Accuracy MagicCharge chão:6)
+EVENTO andar 67 (14k): MORREU (nível 30, perto de giant piranha, fazendo luta com giant piranha, Piranha Piranha BlueShaman Log Energy Accuracy chão:1)
+EVENTO andar 67 (14k): MORREU (nível 30, perto de giant piranha, fazendo luta com giant piranha, Piranha Piranha BlueShaman Log Energy Accuracy chão:1)
+EVENTO andar 67 (14k): MORREU (nível 30, perto de ninguém, fazendo pegar item, Log Energy Accuracy chão:29)
+EVENTO andar 67 (14k): TRAVOU (não conseguiu chegar à escada (alvo 472, herói em 1370)): desce pela escada
+JOGADOR andar=67 nome=14k nivel=30 vida=165 turnos=234 mortos=12 dado=1913 tomado=453 mortes=10 itens=3 ouro=898 seg=6
+EVENTO andar 68 (14l): ABRIU porta trancada
+EVENTO andar 68 (14l): MORREU (nível 30, perto de Goblin, fazendo descanso, CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 68 (14l): comeu ration of food
+EVENTO andar 68 (14l): MORREU (nível 30, perto de ninguém, fazendo explorar, Log Energy Accuracy chão:1)
+EVENTO andar 68 (14l): MORREU (nível 30, perto de ninguém, fazendo explorar, Log Energy Accuracy chão:1)
+EVENTO andar 68 (14l): TRAVOU (não achou a escada para 14m): desce pela escada
+JOGADOR andar=68 nome=14l nivel=30 vida=165 turnos=243 mortos=4 dado=558 tomado=174 mortes=3 itens=0 ouro=898 seg=5
+EVENTO andar 69 (14m): jogou potion of frost em gnoll shaman
+EVENTO andar 69 (14m): MORREU (nível 30, perto de ninguém, fazendo luta com gnoll shaman, Log Energy Accuracy LightStep chão:6)
+EVENTO andar 69 (14m): comeu ration of food
+EVENTO andar 69 (14m): mochila cheia: largou mail armor of metabolism
+EVENTO andar 69 (14m): MORREU (nível 30, perto de Goblin, fazendo luta com gnoll shaman, CustomMob RedShaman Log Energy Accuracy chão:14)
+EVENTO andar 69 (14m): MORREU (nível 30, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm Log Energy Accuracy chão:29)
+EVENTO andar 69 (14m): ABRIU porta trancada
+EVENTO andar 69 (14m): comeu ration of food
+EVENTO andar 69 (14m): ABRIU porta trancada
+EVENTO andar 69 (14m): mochila cheia: largou round shield
+JOGADOR andar=69 nome=14m nivel=30 vida=165 turnos=630 mortos=17 dado=2013 tomado=166 mortes=3 itens=8 ouro=1153 seg=12
+EVENTO andar 70 (14n): comeu ration of food
+EVENTO andar 70 (14n): TRAVOU (não conseguiu chegar à escada (alvo 797, herói em 229)): desce pela escada
+JOGADOR andar=70 nome=14n nivel=30 vida=165 turnos=147 mortos=6 dado=629 tomado=39 mortes=0 itens=0 ouro=1642 seg=5
+EVENTO andar 71 (14o): MORREU (nível 30, perto de Lizard Man, fazendo luta com gnoll shaman, CustomMob Log Energy Accuracy chão:20)
+EVENTO andar 71 (14o): ABRIU porta trancada
+EVENTO andar 71 (14o): comeu candy cane
+EVENTO andar 71 (14o): mochila cheia: largou dazzling battle axe
+EVENTO andar 71 (14o): mochila cheia: largou sai
+EVENTO andar 71 (14o): bebeu potion of experience
+EVENTO andar 71 (14o): melhorou leather armor para +12
+EVENTO andar 71 (14o): mochila cheia: largou tomahawk
+EVENTO andar 71 (14o): mochila cheia: largou mail armor
+EVENTO andar 71 (14o): jogou potion of liquid flame em gnoll brute
+EVENTO andar 71 (14o): ABRIU porta trancada
+EVENTO andar 71 (14o): jogou potion of frost em gnoll brute
+EVENTO andar 71 (14o): comeu mystery meat
+EVENTO andar 71 (14o): ABRIU porta trancada
+EVENTO andar 71 (14o): ABRIU porta trancada
+EVENTO andar 71 (14o): bebeu Poção de Cura com 24/170 contra Quebra-Rochas
+JOGADOR andar=71 nome=14o nivel=31 vida=170 turnos=609 mortos=28 dado=2252 tomado=190 mortes=1 itens=14 ouro=3232 seg=11
+EVENTO andar 72 (14p): comeu ration of food
+EVENTO andar 72 (14p): usou potion of haste contra Werebat
+JOGADOR andar=72 nome=14p nivel=31 vida=170 turnos=368 mortos=14 dado=1479 tomado=75 mortes=0 itens=9 ouro=3791 seg=7
+EVENTO andar 73 (14q): TRAVOU (não achou a escada para 14r): desce pela escada
+JOGADOR andar=73 nome=14q nivel=31 vida=170 turnos=29 mortos=5 dado=530 tomado=24 mortes=0 itens=0 ouro=3791 seg=0
+EVENTO andar 74 (14r): usou potion of haste contra cave spinner
+EVENTO andar 74 (14r): usou potion of haste contra Tarantula
+EVENTO andar 74 (14r): usou potion of haste contra Tarantula
+EVENTO andar 74 (14r): jogou potion of paralytic gas em Tarantula
+EVENTO andar 74 (14r): MORREU (nível 31, perto de vampire bat, fazendo luta com vampire bat, Bat CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 74 (14r): MORREU (nível 31, perto de Tarantula, fazendo luta com Tarantula, CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 74 (14r): comeu ration of food
+EVENTO andar 74 (14r): MORREU (nível 31, perto de ninguém, fazendo pegar item, gás:ToxicGas Log Energy Accuracy chão:29)
+EVENTO andar 74 (14r): comeu candy cane
+EVENTO andar 74 (14r): MORREU (nível 31, perto de ninguém, fazendo pegar item, gás:ToxicGas Log Energy Accuracy chão:29)
+EVENTO andar 74 (14r): MORREU (nível 31, perto de ninguém, fazendo pegar item, gás:ToxicGas Log Energy Accuracy chão:29)
+EVENTO andar 74 (14r): MORREU (nível 31, perto de ninguém, fazendo pegar item, gás:ToxicGas Log Energy Accuracy chão:29)
+EVENTO andar 74 (14r): MORREU (nível 31, perto de ninguém, fazendo pegar item, gás:ToxicGas Log Energy Accuracy chão:29)
+EVENTO andar 74 (14r): MORREU (nível 31, perto de Tarantula, fazendo luta com Tarantula, CustomMob Log Energy Accuracy chão:30)
+EVENTO andar 74 (14r): ABRIU porta trancada
+EVENTO andar 74 (14r): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 74 (14r): mochila (36/41): Sword Crossbow Scimitar PlateArmor MailArmor ScaleArmor WandOfBlastWave WandOfMagicMissile WandOfWarding ChaliceOfBlood HornOfPlenty PotionOfMindVision PotionOfLevitation PotionOfPurity ElixirOfMight Seed ScrollOfIdentify ScrollOfRemoveCurse Ankh Ankh Ankh Ankh Stylus Torch TrinketCatalyst TeleportRune Fragments Bomb Flashbang SpiritBow LiquidMetal Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
+EVENTO andar 74 (14r): comeu ration of food
+EVENTO andar 74 (14r): situação: luta com cave spinner, alvo 1344, herói em 1159, vida 61/170
+JOGADOR andar=74 nome=14r nivel=31 vida=170 turnos=994 mortos=26 dado=4051 tomado=530 mortes=8 itens=7 ouro=4101 seg=21
+EVENTO andar 75 (14s): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 75 (14s): mochila (36/41): Sword Crossbow Scimitar PlateArmor MailArmor ScaleArmor WandOfBlastWave WandOfMagicMissile WandOfWarding ChaliceOfBlood HornOfPlenty PotionOfMindVision PotionOfLevitation PotionOfPurity ElixirOfMight Seed ScrollOfIdentify ScrollOfRemoveCurse Ankh Ankh Ankh Ankh Stylus Torch TrinketCatalyst TeleportRune Fragments Bomb Flashbang SpiritBow LiquidMetal Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
+EVENTO andar 75 (14s): comeu ration of food
+EVENTO andar 75 (14s): MORREU (nível 31, perto de gnoll shaman, fazendo luta com gnoll shaman, Log Energy Accuracy Burning MagicCharge chão:9)
+EVENTO andar 75 (14s): usou scroll of mirror image contra Tarantula
+EVENTO andar 75 (14s): MORREU (nível 31, perto de Tarantula, fazendo esperar, CustomMob Log Energy Accuracy Roots chão:20)
+EVENTO andar 75 (14s): MORREU (nível 31, perto de Tarantula, fazendo luta com Tarantula, CustomMob Log Energy Accuracy chão:20)
+EVENTO andar 75 (14s): MORREU (nível 31, perto de ninguém, fazendo pegar item, Log Energy Accuracy Burning chão:9)
+JOGADOR andar=75 nome=14s nivel=31 vida=170 turnos=200 mortos=9 dado=1461 tomado=216 mortes=4 itens=1 ouro=4371 seg=4
+EVENTO andar 76 (14t): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 76 (14t): mochila (36/41): Sword Crossbow Scimitar PlateArmor MailArmor ScaleArmor MailArmor WandOfBlastWave WandOfMagicMissile WandOfWarding ChaliceOfBlood HornOfPlenty PotionOfMindVision PotionOfLevitation PotionOfPurity ElixirOfMight Seed ScrollOfIdentify Ankh Ankh Ankh Ankh Stylus Torch TrinketCatalyst TeleportRune Fragments Bomb Flashbang SpiritBow LiquidMetal Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
+EVENTO andar 76 (14t): comeu ration of food
+EVENTO andar 76 (14t): MORREU (nível 31, perto de ninguém, fazendo pegar item, Log Energy Accuracy Burning chão:9)
+EVENTO andar 76 (14t): usou a Runa de Teleporte (100ª vez)
+JOGADOR andar=76 nome=14t nivel=31 vida=170 turnos=238 mortos=8 dado=1210 tomado=105 mortes=1 itens=4 ouro=5077 seg=4
+EVENTO andar 77 (14u): MORREU (nível 31, perto de Quebra-Rochas, fazendo pegar item, Log Energy Accuracy chão:1)
+EVENTO andar 77 (14u): leu scroll of lullaby contra Tarantula
+EVENTO andar 77 (14u): MORREU (nível 31, perto de Tarantula, fazendo luta com Quebra-Rochas, CustomMob CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 77 (14u): comeu ration of food
+EVENTO andar 77 (14u): MORREU (nível 31, perto de Tarantula, fazendo luta com Tarantula, CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 77 (14u): MORREU (nível 31, perto de ninguém, fazendo explorar, Log Energy Accuracy chão:14)
+EVENTO andar 77 (14u): MORREU (nível 31, perto de ninguém, fazendo luta com Quebra-Rochas, RockWorm Log Energy Accuracy MagicCharge chão:14)
+EVENTO andar 77 (14u): bebeu Poção de Cura com 44/170 contra gnoll shaman
+EVENTO andar 77 (14u): ABRIU porta trancada
+EVENTO andar 77 (14u): mochila cheia: largou scimitar prodigiosa
+EVENTO andar 77 (14u): mochila cheia: largou crossbow sinistra
+EVENTO andar 77 (14u): mochila cheia: largou mail armor
+JOGADOR andar=77 nome=14u nivel=31 vida=170 turnos=312 mortos=15 dado=2524 tomado=254 mortes=5 itens=14 ouro=5929 seg=6
+EVENTO andar 78 (15): leu Mapeamento
+EVENTO andar 78 (15): comeu candy cane
+EVENTO andar 78 (15): TRAVOU (não conseguiu chegar à escada (alvo 82, herói em 809)): desce pela escada
+JOGADOR andar=78 nome=15 nivel=31 vida=170 turnos=45 mortos=0 dado=0 tomado=0 mortes=0 itens=1 ouro=5929 seg=3
+EVENTO andar 79 (16): foi ao povoado Camulodun
+JOGADOR andar=79 nome=16 nivel=31 vida=170 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=5929 seg=0
+EVENTO andar 0 (Camulodun): aceitou missão de Capitão Cathal (Inimigos derrotados: 0 de 50.)
+EVENTO andar 0 (Camulodun): aceitou missão de Dama Fionnuala (Você tem 5929 de ouro.)
+EVENTO andar 0 (Camulodun): CUMPRIU missão de Dama Fionnuala
+EVENTO andar 0 (Camulodun): bebeu potion of strength
+EVENTO andar 0 (Camulodun): comprou ration of food por 150
+EVENTO andar 0 (Camulodun): comprou scroll of upgrade por 600
+EVENTO andar 0 (Camulodun): comprou elixir of might por 450
+EVENTO andar 0 (Camulodun): comprou Fragmentos por 175
+EVENTO andar 0 (Camulodun): melhorou shortsword para +13
+EVENTO andar 0 (Camulodun): aceitou missão de Orla, a Bibliotecária (Você tem 2 de 3.)
+EVENTO andar 0 (Camulodun): voltou do povoado
+JOGADOR andar=0 nome=Camulodun nivel=31 vida=170 turnos=82 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=3954 seg=1
+EVENTO andar 79 (16): voltou para um andar já visitado
+EVENTO andar 79 (16): leu Teleporte para fugir de dwarf warlock
+EVENTO andar 79 (16): MORREU (nível 31, perto de shock elemental, fazendo luta com shock elemental, ShockElemental Log Energy Accuracy Degrade MagicCharge chão:1)
+EVENTO andar 79 (16): MORREU (nível 31, perto de ninguém, fazendo explorar, Log Energy Accuracy Degrade chão:29)
+EVENTO andar 79 (16): comeu mystery meat
+EVENTO andar 79 (16): MORREU (nível 31, perto de ninguém, fazendo pegar item, Log Energy Accuracy chão:14)
+EVENTO andar 79 (16): MORREU (nível 31, perto de dwarven ghoul, fazendo luta com dwarven ghoul, Ghoul Log Energy Accuracy chão:1)
+EVENTO andar 79 (16): ABRIU porta trancada
+EVENTO andar 79 (16): MORREU (nível 31, perto de dwarven ghoul, fazendo luta com dwarven ghoul, Warlock Ghoul Ghoul Log Energy Accuracy chão:29)
+EVENTO andar 79 (16): MORREU (nível 31, perto de dwarf warlock, fazendo luta com dwarf warlock, Warlock Log Energy Accuracy Degrade MagicCharge chão:29)
+EVENTO andar 79 (16): MORREU (nível 31, perto de ninguém, fazendo luta com dwarf warlock, Warlock Log Energy Accuracy Degrade MagicCharge LightStep chão:29)
+EVENTO andar 79 (16): MORREU (nível 31, perto de dwarf warlock, fazendo luta com dwarf warlock, Log Energy Accuracy Degrade chão:29)
+EVENTO andar 79 (16): MORREU (nível 31, perto de dwarven ghoul, fazendo luta com dwarven ghoul, Log Energy Accuracy Degrade chão:1)
+EVENTO andar 79 (16): MORREU (nível 31, perto de dwarven ghoul, fazendo luta com dwarven ghoul, Ghoul Ghoul Log Energy Accuracy Degrade chão:9)
+EVENTO andar 79 (16): MORREU (nível 31, perto de dwarf warlock, fazendo luta com dwarf warlock, Warlock Ghoul Log Energy Accuracy Degrade chão:9)
+EVENTO andar 79 (16): MORREU (nível 32, perto de wraith, fazendo luta com wraith, Wraith Wraith Wraith Wraith Log Energy Accuracy Degrade chão:9)
+EVENTO andar 79 (16): TRAVOU (morreu 12 vezes aqui (último: wraith)): desce pela escada
+JOGADOR andar=79 nome=16 nivel=32 vida=175 turnos=312 mortos=10 dado=1824 tomado=660 mortes=12 itens=0 ouro=4196 seg=9
+EVENTO andar 80 (17): comeu mystery meat
+EVENTO andar 80 (17): comeu ration of food
+EVENTO andar 80 (17): MORREU (nível 32, perto de dwarven ghoul, fazendo luta com Monge Gélido, Ghoul Ghoul Log Energy Accuracy chão:6)
+EVENTO andar 80 (17): MORREU (nível 32, perto de dwarven ghoul, fazendo luta com dwarven ghoul, Ghoul Ghoul Log Energy Accuracy chão:6)
+EVENTO andar 80 (17): jogou potion of liquid flame em Pukharj Guard
+EVENTO andar 80 (17): MORREU (nível 32, perto de Pukharj Guard, fazendo luta com Pukharj Guard, CustomMob Log Energy Accuracy MagicCharge chão:29)
+EVENTO andar 80 (17): ABRIU porta trancada
+EVENTO andar 80 (17): desmontou itens: +42 fragmentos (tem 103)
+EVENTO andar 80 (17): FORJOU shortsword para Lendário
+EVENTO andar 80 (17): bebeu potion of strength
+EVENTO andar 80 (17): MORREU (nível 32, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk CustomMob Log Energy Accuracy MagicCharge chão:6)
+EVENTO andar 80 (17): MORREU (nível 32, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk CustomMob Log Energy Accuracy Chill chão:6)
+EVENTO andar 80 (17): MORREU (nível 33, perto de golem, fazendo luta com golem, Golem Log Energy Accuracy chão:20)
+EVENTO andar 80 (17): comeu chargrilled meat
+EVENTO andar 80 (17): ABRIU porta trancada
+EVENTO andar 80 (17): comeu ration of food
+EVENTO andar 80 (17): situação: luta com dwarven ghoul, alvo 240, herói em 208, vida 113/204
+EVENTO andar 80 (17): MORREU (nível 34, perto de Colosso de Bronze, fazendo luta com Colosso de Bronze, BronzeColossus Log Energy Accuracy chão:1)
+EVENTO andar 80 (17): MORREU (nível 34, perto de golem, fazendo luta com golem, Golem Log Energy Accuracy MagicCharge chão:6)
+EVENTO andar 80 (17): melhorou leather armor para +13
+JOGADOR andar=80 nome=17 nivel=34 vida=204 turnos=838 mortos=21 dado=5097 tomado=504 mortes=8 itens=8 ouro=4823 seg=19
+EVENTO andar 81 (18): MORREU (nível 34, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Log Energy Accuracy Chill chão:6)
+EVENTO andar 81 (18): melhorou shortsword para +14
+EVENTO andar 81 (18): bebeu potion of strength
+EVENTO andar 81 (18): leu Teleporte para fugir de dwarven ghoul
+EVENTO andar 81 (18): MORREU (nível 34, perto de golem, fazendo luta com golem, Golem CustomMob Log Energy Accuracy chão:2)
+EVENTO andar 81 (18): comeu ration of food
+EVENTO andar 81 (18): jogou potion of frost em Monge Gélido
+EVENTO andar 81 (18): jogou potion of frost em Monge Gélido
+EVENTO andar 81 (18): MORREU (nível 35, perto de Armored Dwarf, fazendo luta com Armored Dwarf, CustomMob CustomMob Log Energy Accuracy chão:6)
+EVENTO andar 81 (18): jogou potion of liquid flame em Armored Dwarf
+EVENTO andar 81 (18): ABRIU porta trancada
+EVENTO andar 81 (18): comeu ration of food
+EVENTO andar 81 (18): ABRIU porta trancada
+EVENTO andar 81 (18): comeu mystery meat
+EVENTO andar 81 (18): bebeu Invisibilidade para fugir de Pukharj Guard
+EVENTO andar 81 (18): leu scroll of terror contra Pukharj Guard
+JOGADOR andar=81 nome=18 nivel=36 vida=224 turnos=811 mortos=32 dado=8070 tomado=348 mortes=3 itens=29 ouro=5189 seg=17
+EVENTO andar 82 (19): foi ao povoado Camulodun
+JOGADOR andar=82 nome=19 nivel=36 vida=224 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=5189 seg=0
+EVENTO andar 0 (Camulodun): comprou ration of food por 150
+EVENTO andar 0 (Camulodun): CUMPRIU missão de Capitão Cathal
+EVENTO andar 0 (Camulodun): voltou do povoado
+JOGADOR andar=0 nome=Camulodun nivel=36 vida=224 turnos=22 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=5039 seg=0
+EVENTO andar 82 (19): voltou para um andar já visitado
+EVENTO andar 82 (19): comeu mystery meat
+EVENTO andar 82 (19): MORREU (nível 36, perto de ninguém, fazendo pisar no capim (sementes), Log Energy Accuracy chão:9)
+EVENTO andar 82 (19): ABRIU porta trancada
+EVENTO andar 82 (19): comeu ration of food
+EVENTO andar 82 (19): MORREU (nível 36, perto de dwarven ghoul, fazendo luta com dwarven ghoul, Ghoul Log Energy Accuracy chão:6)
+EVENTO andar 82 (19): MORREU (nível 36, perto de golem, fazendo luta com golem, Golem Ghoul Log Energy Accuracy chão:6)
+EVENTO andar 82 (19): MORREU (nível 36, perto de dwarven ghoul, fazendo luta com dwarven ghoul, Ghoul Ghoul Ghoul Log Energy Accuracy chão:6)
+EVENTO andar 82 (19): ABRIU porta trancada
+EVENTO andar 82 (19): comeu ration of food
+EVENTO andar 82 (19): MORREU (nível 36, perto de Monge Gélido, fazendo luta com Armored Dwarf, FrostMonk Log Energy Accuracy Chill chão:9)
+EVENTO andar 82 (19): ABRIU porta trancada
+EVENTO andar 82 (19): comeu ration of food
+EVENTO andar 82 (19): usou scroll of mirror image contra Pukharj Guard
+EVENTO andar 82 (19): MORREU (nível 36, perto de golem, fazendo luta com golem, Golem Log Energy Accuracy chão:6)
+EVENTO andar 82 (19): situação: pegar item, alvo 349, herói em 349, vida 57/224
+EVENTO andar 82 (19): melhorou leather armor para +14
+EVENTO andar 82 (19): ABRIU porta trancada
+JOGADOR andar=82 nome=19 nivel=36 vida=224 turnos=926 mortos=33 dado=8488 tomado=478 mortes=6 itens=8 ouro=6188 seg=18
+EVENTO andar 83 (19a): MORREU (nível 36, perto de dwarven ghoul, fazendo luta com dwarven ghoul, Ghoul Ghoul Log Energy Accuracy chão:7)
+EVENTO andar 83 (19a): comeu ration of food
+EVENTO andar 83 (19a): MORREU (nível 36, perto de ninguém, fazendo pegar item, gás:ToxicGas Log Energy Accuracy chão:29)
+EVENTO andar 83 (19a): MORREU (nível 36, perto de ninguém, fazendo pegar item, gás:ToxicGas Log Energy Accuracy chão:29)
+EVENTO andar 83 (19a): MORREU (nível 36, perto de ninguém, fazendo pegar item, gás:ToxicGas Log Energy Accuracy chão:29)
+EVENTO andar 83 (19a): comeu mystery meat
+EVENTO andar 83 (19a): MORREU (nível 36, perto de Colosso de Bronze, fazendo fugir do gás/fogo, CustomMob BronzeColossus Log Energy Accuracy chão:6)
+EVENTO andar 83 (19a): MORREU (nível 36, perto de Pukharj Guard, fazendo luta com Pukharj Guard, CustomMob BronzeColossus Log Energy Accuracy chão:6)
+EVENTO andar 83 (19a): MORREU (nível 36, perto de ninguém, fazendo luta com Pukharj Guard, BronzeColossus Log Energy Accuracy chão:6)
+EVENTO andar 83 (19a): MORREU (nível 36, perto de dwarven ghoul, fazendo luta com dwarven ghoul, Ghoul Log Energy Accuracy MagicCharge chão:14)
+EVENTO andar 83 (19a): comeu ration of food
+EVENTO andar 83 (19a): MORREU (nível 36, perto de ninguém, fazendo explorar, gás:ToxicGas Log Energy Accuracy chão:29)
+EVENTO andar 83 (19a): MORREU (nível 36, perto de ninguém, fazendo explorar, gás:ToxicGas Log Energy Accuracy chão:29)
+EVENTO andar 83 (19a): MORREU (nível 36, perto de ninguém, fazendo luta com Armored Dwarf, gás:ToxicGas Log Energy Accuracy chão:6)
+EVENTO andar 83 (19a): MORREU (nível 36, perto de ninguém, fazendo explorar, gás:ToxicGas Log Energy Accuracy chão:29)
+EVENTO andar 83 (19a): TRAVOU (morreu 12 vezes aqui (último: algo que não via)): desce pela escada
+JOGADOR andar=83 nome=19a nivel=36 vida=224 turnos=789 mortos=9 dado=2184 tomado=724 mortes=12 itens=4 ouro=6188 seg=16
+EVENTO andar 84 (19b): foi ao povoado Camulodun
+JOGADOR andar=84 nome=19b nivel=36 vida=224 turnos=1 mortos=0 dado=6 tomado=0 mortes=0 itens=0 ouro=6188 seg=0
+EVENTO andar 0 (Camulodun): CUMPRIU missão de Orla, a Bibliotecária
+EVENTO andar 0 (Camulodun): melhorou shortsword para +15
+EVENTO andar 0 (Camulodun): voltou do povoado
+JOGADOR andar=0 nome=Camulodun nivel=36 vida=224 turnos=13 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=6188 seg=0
+EVENTO andar 84 (19b): voltou para um andar já visitado
+EVENTO andar 84 (19b): MORREU (nível 36, perto de Pukharj Guard, fazendo luta com Armored Dwarf, CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 84 (19b): MORREU (nível 36, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Log Energy Accuracy Chill chão:1)
+EVENTO andar 84 (19b): MORREU (nível 36, perto de ninguém, fazendo pegar item, Log Energy Accuracy chão:1)
+EVENTO andar 84 (19b): TRAVOU (não achou a escada para 19c): desce pela escada
+JOGADOR andar=84 nome=19b nivel=36 vida=224 turnos=99 mortos=7 dado=1493 tomado=178 mortes=3 itens=1 ouro=6188 seg=2
+EVENTO andar 85 (19c): comprou ration of food por 600
+EVENTO andar 85 (19c): comprou ration of food por 600
+EVENTO andar 85 (19c): comprou elixir of might por 1800
+EVENTO andar 85 (19c): comprou Fragmentos por 700
+EVENTO andar 85 (19c): comeu ration of food
+EVENTO andar 85 (19c): MORREU (nível 36, perto de fire elemental, fazendo luta com fire elemental, FireElemental FireElemental Log Energy Accuracy Burning chão:14)
+EVENTO andar 85 (19c): MORREU (nível 36, perto de ninguém, fazendo luta com Master Warlock, Log Energy Accuracy MagicCharge Degrade chão:6)
+EVENTO andar 85 (19c): MORREU (nível 36, perto de ninguém, fazendo fugir do gás/fogo, Log Energy Accuracy Degrade Burning chão:1)
+EVENTO andar 85 (19c): MORREU (nível 36, perto de dwarf warlock, fazendo luta com dwarf warlock, Warlock CustomMob Log Energy Accuracy Degrade Burning chão:9)
+EVENTO andar 85 (19c): bebeu Poção de Cura com 57/224 contra wraith
+EVENTO andar 85 (19c): MORREU (nível 36, perto de dwarf monk, fazendo luta com dwarf monk, Merchant Monk Log Energy Accuracy Degrade chão:2)
+EVENTO andar 85 (19c): MORREU (nível 36, perto de ninguém, fazendo esperar, Merchant Log Energy Accuracy Degrade chão:2)
+EVENTO andar 85 (19c): TRAVOU (não conseguiu chegar à escada (alvo 1134, herói em 505)): desce pela escada
+JOGADOR andar=85 nome=19c nivel=36 vida=224 turnos=194 mortos=12 dado=1410 tomado=526 mortes=6 itens=2 ouro=2870 seg=7
+EVENTO andar 86 (19d): MORREU (nível 36, perto de Arquibruxo Sombrio, fazendo luta com Arquibruxo Sombrio, Log Energy Accuracy Degrade chão:6)
+EVENTO andar 86 (19d): MORREU (nível 36, perto de Arquibruxo Sombrio, fazendo luta com Arquibruxo Sombrio, DarkArchwarlock Log Energy Accuracy Degrade chão:14)
+EVENTO andar 86 (19d): bebeu Poção de Cura com 57/224 contra Monge Gélido
+EVENTO andar 86 (19d): jogou potion of toxic gas em Monge Gélido
+EVENTO andar 86 (19d): comeu ration of food
+EVENTO andar 86 (19d): MORREU (nível 36, perto de ninguém, fazendo pegar item, Log Energy Accuracy Degrade chão:29)
+EVENTO andar 86 (19d): MORREU (nível 36, perto de dwarf warlock, fazendo pegar item, Warlock Log Energy Accuracy Degrade chão:1)
+EVENTO andar 86 (19d): bebeu Poção de Cura com 59/224 contra frost elemental
+EVENTO andar 86 (19d): ABRIU porta trancada
+EVENTO andar 86 (19d): MORREU (nível 36, perto de fire elemental, fazendo luta com Multi Elemental, Warlock FireElemental CustomMob Log Energy Accuracy Degrade chão:29)
+EVENTO andar 86 (19d): MORREU (nível 36, perto de Multi Elemental, fazendo luta com Multi Elemental, Warlock CustomMob Log Energy Accuracy Degrade chão:29)
+EVENTO andar 86 (19d): jogou potion of frost em dwarf warlock
+EVENTO andar 86 (19d): MORREU (nível 36, perto de ninguém, fazendo pegar item, Log Energy Accuracy Degrade chão:2)
+EVENTO andar 86 (19d): MORREU (nível 36, perto de ninguém, fazendo explorar, Log Energy Accuracy Degrade chão:1)
+EVENTO andar 86 (19d): usou potion of haste contra Multi Elemental
+EVENTO andar 86 (19d): MORREU (nível 36, perto de Multi Elemental, fazendo luta com Multi Elemental, CustomMob Log Energy Accuracy Degrade Haste Burning chão:1)
+EVENTO andar 86 (19d): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 86 (19d): mochila (35/41): WarHammer Greatshield PlateArmor WandOfBlastWave WandOfMagicMissile WandOfMagicMissile RingOfEvasion ChaliceOfBlood HornOfPlenty UnstableSpellbook PotionOfMindVision PotionOfLevitation PotionOfPurity ElixirOfMight Seed Seed Ankh Ankh Ankh Ankh Stylus Torch TrinketCatalyst Gear TeleportRune Fragments Bomb Flashbang SpiritBow LiquidMetal Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
+EVENTO andar 86 (19d): comeu ration of food
+JOGADOR andar=86 nome=19d nivel=36 vida=224 turnos=566 mortos=19 dado=3656 tomado=868 mortes=9 itens=8 ouro=2870 seg=13
+EVENTO andar 87 (19e): jogou potion of liquid flame em fire elemental
+EVENTO andar 87 (19e): MORREU (nível 36, perto de ninguém, fazendo explorar, gás:Fire Log Energy Accuracy Burning chão:6)
+EVENTO andar 87 (19e): MORREU (nível 36, perto de ninguém, fazendo fugir do gás/fogo, Log Energy Accuracy Burning chão:1)
+EVENTO andar 87 (19e): MORREU (nível 36, perto de Cristal de runa, fazendo pegar item, RuneCrystal Log Energy Accuracy MagicCharge Degrade chão:1)
+EVENTO andar 87 (19e): MORREU (nível 36, perto de ninguém, fazendo explorar, Log Energy Accuracy Degrade chão:1)
+EVENTO andar 87 (19e): jogou potion of frost em Master Warlock
+EVENTO andar 87 (19e): MORREU (nível 36, perto de ninguém, fazendo luta com Master Warlock, Log Energy Accuracy LightStep chão:14)
+EVENTO andar 87 (19e): bebeu Poção de Cura com 78/224 contra dwarf warlock
+JOGADOR andar=87 nome=19e nivel=36 vida=224 turnos=233 mortos=12 dado=2673 tomado=324 mortes=5 itens=5 ouro=2870 seg=5
+EVENTO andar 88 (19f): MORREU (nível 36, perto de ninguém, fazendo explorar, Log Energy Accuracy Degrade chão:6)
+EVENTO andar 88 (19f): MORREU (nível 36, perto de ninguém, fazendo explorar, Log Energy Accuracy Degrade chão:1)
+EVENTO andar 88 (19f): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 88 (19f): mochila (36/41): WarHammer Greatshield PlateArmor PlateArmor WandOfBlastWave WandOfMagicMissile WandOfMagicMissile RingOfEvasion ChaliceOfBlood HornOfPlenty UnstableSpellbook PotionOfMindVision PotionOfLevitation PotionOfPurity ElixirOfMight Seed Seed Ankh Ankh Ankh Ankh Stylus Torch TrinketCatalyst Gear TeleportRune Fragments Bomb Flashbang SpiritBow LiquidMetal Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
+EVENTO andar 88 (19f): comeu ration of food
+EVENTO andar 88 (19f): MORREU (nível 36, perto de dwarf warlock, fazendo luta com dwarf warlock, Warlock Log Energy Accuracy Degrade MagicCharge chão:2)
+EVENTO andar 88 (19f): MORREU (nível 36, perto de dwarf warlock, fazendo luta com dwarf monk, Warlock Log Energy Accuracy Degrade chão:2)
+EVENTO andar 88 (19f): ABRIU porta trancada
+EVENTO andar 88 (19f): jogou potion of frost em fire elemental
+EVENTO andar 88 (19f): jogou potion of frost em Multi Elemental
+EVENTO andar 88 (19f): MORREU (nível 36, perto de Multi Elemental, fazendo luta com Multi Elemental, CustomMob Log Energy Accuracy MagicCharge Burning chão:14)
+EVENTO andar 88 (19f): MORREU (nível 36, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Log Energy Accuracy Chill chão:14)
+EVENTO andar 88 (19f): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 88 (19f): mochila (36/41): WarHammer Greatshield PlateArmor PlateArmor WandOfBlastWave WandOfMagicMissile WandOfMagicMissile RingOfEvasion ChaliceOfBlood HornOfPlenty UnstableSpellbook PotionOfMindVision PotionOfLevitation PotionOfPurity ElixirOfMight Seed Seed Ankh Ankh Ankh Ankh Stylus Torch TrinketCatalyst Gear TeleportRune Fragments Bomb Flashbang SpiritBow LiquidMetal Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
+EVENTO andar 88 (19f): comeu ration of food
+EVENTO andar 88 (19f): leu scroll of lullaby contra dwarf warlock
+EVENTO andar 88 (19f): MORREU (nível 36, perto de dwarf warlock, fazendo luta com dwarf warlock, Warlock Log Energy Accuracy Degrade MagicCharge chão:30)
+EVENTO andar 88 (19f): MORREU (nível 36, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Warlock Log Energy Accuracy Degrade Chill chão:14)
+EVENTO andar 88 (19f): MORREU (nível 36, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Warlock Log Energy Accuracy Degrade Chill chão:14)
+EVENTO andar 88 (19f): MORREU (nível 36, perto de Master Warlock, fazendo luta com Master Warlock, CustomMob Warlock Log Energy Accuracy Degrade chão:6)
+EVENTO andar 88 (19f): MORREU (nível 36, perto de ninguém, fazendo luta com dwarf warlock, Warlock Warlock Log Energy Accuracy Degrade MagicCharge chão:6)
+EVENTO andar 88 (19f): MORREU (nível 36, perto de dwarf warlock, fazendo luta com dwarf warlock, Warlock Warlock Log Energy Accuracy Degrade chão:14)
+EVENTO andar 88 (19f): TRAVOU (morreu 12 vezes aqui (último: dwarf warlock)): desce pela escada
+JOGADOR andar=88 nome=19f nivel=36 vida=224 turnos=487 mortos=14 dado=3625 tomado=877 mortes=12 itens=6 ouro=3407 seg=12
+EVENTO andar 89 (19g): comeu candy cane
+EVENTO andar 89 (19g): MORREU (nível 36, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Log Energy Accuracy MagicCharge Chill chão:6)
+EVENTO andar 89 (19g): MORREU (nível 36, perto de dwarf warlock, fazendo explorar, Log Energy Accuracy Degrade chão:6)
+EVENTO andar 89 (19g): TRAVOU (não achou a escada para 19h): desce pela escada
+JOGADOR andar=89 nome=19g nivel=36 vida=224 turnos=75 mortos=5 dado=1161 tomado=156 mortes=2 itens=1 ouro=3407 seg=1
+EVENTO andar 90 (19h): MORREU (nível 36, perto de shock elemental, fazendo luta com shock elemental, ShockElemental CustomMob Log Energy Accuracy Degrade chão:6)
+EVENTO andar 90 (19h): MORREU (nível 36, perto de Multi Elemental, fazendo luta com Multi Elemental, CustomMob Log Energy Accuracy Degrade chão:6)
+EVENTO andar 90 (19h): jogou potion of toxic gas em Multi Elemental
+EVENTO andar 90 (19h): MORREU (nível 36, perto de dwarf warlock, fazendo luta com Multi Elemental, Log Energy Accuracy Burning chão:9)
+EVENTO andar 90 (19h): MORREU (nível 36, perto de dwarf warlock, fazendo luta com dwarf warlock, Warlock Log Energy Accuracy Degrade chão:29)
+EVENTO andar 90 (19h): leu Teleporte para fugir de shock elemental
+EVENTO andar 90 (19h): usou potion of haste contra Master Warlock
+EVENTO andar 90 (19h): MORREU (nível 36, perto de ninguém, fazendo luta com Master Warlock, Log Energy Accuracy Haste chão:14)
+EVENTO andar 90 (19h): bebeu Poção de Cura com 14/224 contra Multi Elemental
+JOGADOR andar=90 nome=19h nivel=36 vida=224 turnos=193 mortos=8 dado=2409 tomado=504 mortes=5 itens=4 ouro=3775 seg=4
+EVENTO andar 91 (19i): MORREU (nível 36, perto de Taur, fazendo luta com Taur, CustomMob Log Energy Accuracy Degrade MagicCharge chão:14)
+EVENTO andar 91 (19i): MORREU (nível 37, perto de Pukharj Guard, fazendo luta com Pukharj Guard, CustomMob Log Energy Accuracy MagicCharge chão:14)
+EVENTO andar 91 (19i): comeu ration of food
+EVENTO andar 91 (19i): MORREU (nível 37, perto de giant piranha, fazendo luta com giant piranha, Piranha Piranha Piranha Log Energy Accuracy chão:29)
+EVENTO andar 91 (19i): MORREU (nível 37, perto de giant piranha, fazendo luta com giant piranha, Piranha Piranha Piranha Log Energy Accuracy chão:29)
+EVENTO andar 91 (19i): MORREU (nível 37, perto de giant piranha, fazendo luta com giant piranha, Piranha Piranha Log Energy Accuracy chão:29)
+EVENTO andar 91 (19i): MORREU (nível 37, perto de giant piranha, fazendo luta com giant piranha, Piranha Log Energy Accuracy chão:29)
+EVENTO andar 91 (19i): TRAVOU (não conseguiu chegar à escada (alvo 305, herói em 670)): desce pela escada
+JOGADOR andar=91 nome=19i nivel=37 vida=230 turnos=129 mortos=6 dado=2248 tomado=319 mortes=6 itens=1 ouro=3775 seg=5
+EVENTO andar 92 (19j): MORREU (nível 37, perto de Colosso de Bronze, fazendo luta com Colosso de Bronze, BronzeColossus Monk Log Energy Accuracy chão:29)
+EVENTO andar 92 (19j): MORREU (nível 37, perto de Colosso de Bronze, fazendo luta com Colosso de Bronze, BronzeColossus Monk Monk Log Energy Accuracy chão:29)
+EVENTO andar 92 (19j): MORREU (nível 37, perto de dwarf monk, fazendo luta com dwarf monk, Monk Monk Log Energy Accuracy chão:29)
+EVENTO andar 92 (19j): ABRIU porta trancada
+EVENTO andar 92 (19j): MORREU (nível 37, perto de dwarf monk, fazendo luta com dwarf monk, Monk Log Energy Accuracy chão:29)
+EVENTO andar 92 (19j): MORREU (nível 37, perto de golem, fazendo luta com Taur, Golem Log Energy Accuracy chão:29)
+EVENTO andar 92 (19j): MORREU (nível 37, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Monk Log Energy Accuracy Chill chão:2)
+EVENTO andar 92 (19j): comeu candy cane
+EVENTO andar 92 (19j): MORREU (nível 37, perto de dwarf monk, fazendo luta com dwarf monk, Monk Log Energy Accuracy chão:29)
+EVENTO andar 92 (19j): MORREU (nível 37, perto de dwarf monk, fazendo luta com dwarf monk, Monk Log Energy Accuracy chão:29)
+EVENTO andar 92 (19j): ABRIU porta trancada
+EVENTO andar 92 (19j): comeu ration of food
+EVENTO andar 92 (19j): MORREU (nível 37, perto de Pukharj Guard, fazendo luta com Pukharj Guard, CustomMob Golem Log Energy Accuracy chão:9)
+EVENTO andar 92 (19j): MORREU (nível 37, perto de Pukharj Guard, fazendo luta com Pukharj Guard, CustomMob Golem Log Energy Accuracy chão:9)
+EVENTO andar 92 (19j): MORREU (nível 38, perto de Taur, fazendo luta com Taur, CustomMob Log Energy Accuracy chão:14)
+EVENTO andar 92 (19j): MORREU (nível 38, perto de golem, fazendo luta com golem, Golem Log Energy Accuracy chão:6)
+EVENTO andar 92 (19j): TRAVOU (morreu 12 vezes aqui (último: golem)): desce pela escada
+JOGADOR andar=92 nome=19j nivel=38 vida=236 turnos=639 mortos=19 dado=5912 tomado=800 mortes=12 itens=2 ouro=5348 seg=15
+EVENTO andar 93 (19k): bebeu potion of strength
+EVENTO andar 93 (19k): jogou potion of toxic gas em Pukharj Guard
+EVENTO andar 93 (19k): MORREU (nível 38, perto de ninguém, fazendo explorar, gás:ToxicGas Log Energy Accuracy chão:14)
+EVENTO andar 93 (19k): MORREU (nível 38, perto de Taur, fazendo luta com Taur, CustomMob gás:ToxicGas Log Energy Accuracy chão:6)
+EVENTO andar 93 (19k): MORREU (nível 38, perto de ninguém, fazendo pegar item, gás:ToxicGas Log Energy Accuracy chão:29)
+EVENTO andar 93 (19k): MORREU (nível 38, perto de ninguém, fazendo pegar item, gás:ToxicGas Log Energy Accuracy chão:29)
+EVENTO andar 93 (19k): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 93 (19k): mochila (36/41): WarHammer Greatshield PlateArmor PlateArmor WandOfBlastWave WandOfMagicMissile WandOfMagicMissile RingOfEvasion ChaliceOfBlood HornOfPlenty UnstableSpellbook PotionOfMindVision PotionOfLevitation PotionOfPurity ElixirOfMight Seed Seed Ankh Ankh Ankh Ankh Stylus Torch TrinketCatalyst Gear TeleportRune Fragments Bomb Flashbang SpiritBow LiquidMetal Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
+EVENTO andar 93 (19k): comeu ration of food
+EVENTO andar 93 (19k): MORREU (nível 38, perto de ninguém, fazendo pegar item, gás:ToxicGas Log Energy Accuracy chão:29)
+EVENTO andar 93 (19k): MORREU (nível 38, perto de ninguém, fazendo pegar item, gás:ToxicGas Log Energy Accuracy chão:29)
+EVENTO andar 93 (19k): MORREU (nível 38, perto de ninguém, fazendo pegar item, gás:ToxicGas Log Energy Accuracy chão:29)
+EVENTO andar 93 (19k): MORREU (nível 38, perto de frost elemental, fazendo luta com frost elemental, FrostElemental Monk Log Energy Accuracy chão:29)
+EVENTO andar 93 (19k): MORREU (nível 38, perto de dwarf monk, fazendo luta com dwarf monk, Monk Log Energy Accuracy chão:14)
+EVENTO andar 93 (19k): comeu ration of food
+EVENTO andar 93 (19k): MORREU (nível 38, perto de senior monk, fazendo luta com senior monk, Senior Log Energy Accuracy chão:14)
+EVENTO andar 93 (19k): MORREU (nível 38, perto de dwarf monk, fazendo luta com dwarf monk, Monk Log Energy Accuracy MagicCharge chão:6)
+EVENTO andar 93 (19k): usou a Runa de Teleporte (125ª vez)
+EVENTO andar 93 (19k): ABRIU porta trancada
+EVENTO andar 93 (19k): MORREU (nível 38, perto de ninguém, fazendo luta com fire elemental, Log Energy Accuracy Burning chão:14)
+EVENTO andar 93 (19k): TRAVOU (morreu 12 vezes aqui (último: algo que não via)): desce pela escada
+JOGADOR andar=93 nome=19k nivel=38 vida=236 turnos=888 mortos=18 dado=5224 tomado=802 mortes=12 itens=12 ouro=5858 seg=19
+EVENTO andar 94 (19l): MORREU (nível 38, perto de dwarf monk, fazendo luta com dwarf monk, Monk CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 94 (19l): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 94 (19l): mochila (38/41): WarHammer Greatshield PlateArmor PlateArmor PlateArmor WandOfBlastWave WandOfMagicMissile WandOfMagicMissile RingOfEvasion RingOfSharpshooting ChaliceOfBlood HornOfPlenty UnstableSpellbook PotionOfMindVision PotionOfLevitation PotionOfPurity ElixirOfMight Seed Seed Ankh Ankh Ankh Ankh Stylus Torch TrinketCatalyst Gear TeleportRune Fragments Bomb Flashbang SpiritBow LiquidMetal Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
+EVENTO andar 94 (19l): comeu ration of food
+EVENTO andar 94 (19l): MORREU (nível 38, perto de golem, fazendo luta com Taur, Golem Log Energy Accuracy chão:1)
+EVENTO andar 94 (19l): TRAVOU (não achou a escada para 19m): desce pela escada
+JOGADOR andar=94 nome=19l nivel=38 vida=236 turnos=49 mortos=5 dado=1363 tomado=137 mortes=2 itens=0 ouro=6379 seg=1
+EVENTO andar 95 (19m): comprou ration of food por 600
+EVENTO andar 95 (19m): comprou ration of food por 600
+EVENTO andar 95 (19m): comprou scroll of upgrade por 2400
+EVENTO andar 95 (19m): comprou Fragmentos por 700
+EVENTO andar 95 (19m): mochila cheia: largou plate armor of stench
+EVENTO andar 95 (19m): melhorou leather armor para +15
+EVENTO andar 95 (19m): MORREU (nível 38, perto de dwarf monk, fazendo luta com dwarf monk, Monk Log Energy Accuracy chão:1)
+EVENTO andar 95 (19m): mochila cheia: largou throwing spear
+EVENTO andar 95 (19m): bebeu Invisibilidade para fugir de dwarf monk
+EVENTO andar 95 (19m): MORREU (nível 38, perto de Taur, fazendo luta com Taur, CustomMob Monk Log Energy Accuracy chão:6)
+EVENTO andar 95 (19m): ABRIU porta trancada
+EVENTO andar 95 (19m): MORREU (nível 38, perto de Pukharj Guard, fazendo luta com Pukharj Guard, CustomMob Log Energy Accuracy MagicCharge chão:14)
+EVENTO andar 95 (19m): MORREU (nível 38, perto de Taur, fazendo luta com Taur, CustomMob Log Energy Accuracy MagicCharge chão:14)
+EVENTO andar 95 (19m): comeu ration of food
+EVENTO andar 95 (19m): MORREU (nível 38, perto de Colosso de Bronze, fazendo luta com Colosso de Bronze, BronzeColossus Log Energy Accuracy chão:14)
+EVENTO andar 95 (19m): MORREU (nível 38, perto de Colosso de Bronze, fazendo luta com Colosso de Bronze, BronzeColossus Log Energy Accuracy chão:14)
+EVENTO andar 95 (19m): mochila cheia: largou war hammer
+EVENTO andar 95 (19m): mochila cheia: largou greatshield
+EVENTO andar 95 (19m): MORREU (nível 39, perto de Taur, fazendo luta com Taur, CustomMob Log Energy Accuracy chão:14)
+EVENTO andar 95 (19m): MORREU (nível 39, perto de dwarf monk, fazendo luta com dwarf monk, Monk Log Energy Accuracy chão:1)
+EVENTO andar 95 (19m): comeu ration of food
+EVENTO andar 95 (19m): MORREU (nível 39, perto de frost elemental, fazendo luta com frost elemental, FrostElemental Log Energy Accuracy chão:9)
+EVENTO andar 95 (19m): mochila cheia: largou plate armor of stench
+EVENTO andar 95 (19m): MORREU (nível 39, perto de ninguém, fazendo explorar, Sentry Log Energy Accuracy chão:14)
+JOGADOR andar=95 nome=19m nivel=39 vida=242 turnos=567 mortos=18 dado=6066 tomado=693 mortes=10 itens=10 ouro=3042 seg=12
+EVENTO andar 96 (19n): MORREU (nível 39, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk CustomMob Log Energy Accuracy Chill chão:6)
+EVENTO andar 96 (19n): MORREU (nível 39, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Log Energy Accuracy chão:14)
+EVENTO andar 96 (19n): MORREU (nível 39, perto de dwarven ghoul, fazendo luta com dwarven ghoul, Log Energy Accuracy Degrade chão:29)
+EVENTO andar 96 (19n): MORREU (nível 39, perto de dwarven ghoul, fazendo luta com dwarven ghoul, Ghoul Ghoul Log Energy Accuracy Degrade chão:14)
+EVENTO andar 96 (19n): MORREU (nível 39, perto de dwarf warlock, fazendo luta com dwarf warlock, Warlock Log Energy Accuracy Degrade chão:29)
+EVENTO andar 96 (19n): mochila cheia: largou plate armor
+EVENTO andar 96 (19n): comeu ration of food
+EVENTO andar 96 (19n): jogou potion of toxic gas em dwarf monk
+EVENTO andar 96 (19n): MORREU (nível 39, perto de dwarf monk, fazendo luta com dwarf monk, Monk gás:ToxicGas Log Energy Accuracy chão:2)
+EVENTO andar 96 (19n): jogou potion of liquid flame em dwarf warlock
+JOGADOR andar=96 nome=19n nivel=39 vida=242 turnos=335 mortos=15 dado=3256 tomado=439 mortes=6 itens=3 ouro=3981 seg=7
+EVENTO andar 97 (19o): MORREU (nível 39, perto de dwarf warlock, fazendo luta com dwarf warlock, Warlock Log Energy Accuracy MagicCharge chão:14)
+EVENTO andar 97 (19o): MORREU (nível 39, perto de dwarven ghoul, fazendo luta com dwarven ghoul, Ghoul Ghoul Log Energy Accuracy Degrade chão:14)
+EVENTO andar 97 (19o): ABRIU porta trancada
+EVENTO andar 97 (19o): comeu candy cane
+EVENTO andar 97 (19o): MORREU (nível 39, perto de Armored Dwarf, fazendo luta com Monge Gélido, Warlock CustomMob Log Energy Accuracy Degrade chão:29)
+EVENTO andar 97 (19o): MORREU (nível 39, perto de Armored Dwarf, fazendo luta com Armored Dwarf, Warlock CustomMob CustomMob Log Energy Accuracy Degrade chão:29)
+EVENTO andar 97 (19o): MORREU (nível 39, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Warlock CustomMob Log Energy Accuracy Degrade chão:29)
+EVENTO andar 97 (19o): MORREU (nível 39, perto de dwarf warlock, fazendo luta com Armored Dwarf, Warlock Log Energy Accuracy Degrade Chill chão:29)
+EVENTO andar 97 (19o): MORREU (nível 39, perto de dwarf warlock, fazendo esperar, Warlock Log Energy Accuracy Degrade chão:29)
+EVENTO andar 97 (19o): MORREU (nível 39, perto de dwarf monk, fazendo luta com dwarf monk, Monk Warlock Log Energy Accuracy Degrade chão:29)
+EVENTO andar 97 (19o): MORREU (nível 39, perto de dwarf warlock, fazendo esperar, Warlock Log Energy Accuracy Degrade chão:29)
+EVENTO andar 97 (19o): MORREU (nível 39, perto de Old Dwarf, fazendo luta com Old Dwarf, Warlock CustomMob Log Energy Accuracy Degrade chão:29)
+EVENTO andar 97 (19o): MORREU (nível 39, perto de dwarf warlock, fazendo esperar, Warlock Log Energy Accuracy Degrade chão:29)
+EVENTO andar 97 (19o): MORREU (nível 39, perto de dwarf warlock, fazendo esperar, Warlock Log Energy Accuracy Degrade chão:29)
+EVENTO andar 97 (19o): TRAVOU (morreu 12 vezes aqui (último: dwarf warlock)): desce pela escada
+JOGADOR andar=97 nome=19o nivel=39 vida=242 turnos=387 mortos=15 dado=3195 tomado=722 mortes=12 itens=0 ouro=5281 seg=10
+EVENTO andar 98 (19p): MORREU (nível 39, perto de Old Dwarf, fazendo luta com Old Dwarf, CustomMob Log Energy Accuracy Degrade chão:1)
+EVENTO andar 98 (19p): MORREU (nível 39, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Log Energy Accuracy Chill chão:6)
+EVENTO andar 98 (19p): comeu ration of food
+EVENTO andar 98 (19p): MORREU (nível 39, perto de Armored Dwarf, fazendo luta com Monge Gélido, CustomMob FrostMonk Log Energy Accuracy chão:6)
+EVENTO andar 98 (19p): MORREU (nível 39, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk CustomMob Log Energy Accuracy Chill chão:6)
+EVENTO andar 98 (19p): MORREU (nível 39, perto de dwarf monk, fazendo luta com dwarf monk, Monk Log Energy Accuracy chão:1)
+EVENTO andar 98 (19p): MORREU (nível 39, perto de dwarf warlock, fazendo luta com dwarf warlock, Log Energy Accuracy Degrade MagicCharge chão:1)
+EVENTO andar 98 (19p): MORREU (nível 39, perto de ninguém, fazendo pisar no capim (sementes), Warlock gás:Fire Log Energy Accuracy Degrade Burning chão:2)
+EVENTO andar 98 (19p): MORREU (nível 39, perto de dwarven ghoul, fazendo luta com dwarven ghoul, Ghoul Ghoul Log Energy Accuracy Degrade MagicCharge chão:1)
+EVENTO andar 98 (19p): MORREU (nível 39, perto de dwarf monk, fazendo luta com dwarf monk, Monk Log Energy Accuracy Degrade chão:1)
+EVENTO andar 98 (19p): MORREU (nível 39, perto de dwarf monk, fazendo luta com dwarf monk, Monk Log Energy Accuracy Degrade chão:1)
+EVENTO andar 98 (19p): jogou potion of paralytic gas em Old Dwarf
+JOGADOR andar=98 nome=19p nivel=39 vida=242 turnos=243 mortos=13 dado=2909 tomado=623 mortes=10 itens=2 ouro=5281 seg=6
+EVENTO andar 99 (19q): MORREU (nível 39, perto de Colosso de Bronze, fazendo luta com Colosso de Bronze, BronzeColossus Log Energy Accuracy chão:1)
+EVENTO andar 99 (19q): MORREU (nível 39, perto de dwarf warlock, fazendo esperar, Log Energy Accuracy Degrade chão:1)
+EVENTO andar 99 (19q): MORREU (nível 39, perto de dwarf warlock, fazendo esperar, Log Energy Accuracy Degrade chão:1)
+EVENTO andar 99 (19q): MORREU (nível 39, perto de dwarf warlock, fazendo esperar, Log Energy Accuracy Degrade chão:1)
+EVENTO andar 99 (19q): MORREU (nível 39, perto de dwarf warlock, fazendo esperar, Log Energy Accuracy Degrade chão:1)
+EVENTO andar 99 (19q): MORREU (nível 39, perto de dwarf warlock, fazendo esperar, Log Energy Accuracy Degrade chão:1)
+EVENTO andar 99 (19q): MORREU (nível 39, perto de dwarf warlock, fazendo esperar, Log Energy Accuracy Degrade chão:1)
+EVENTO andar 99 (19q): MORREU (nível 39, perto de dwarf warlock, fazendo esperar, Log Energy Accuracy Degrade chão:1)
+EVENTO andar 99 (19q): MORREU (nível 39, perto de dwarf warlock, fazendo esperar, Log Energy Accuracy Degrade chão:1)
+EVENTO andar 99 (19q): MORREU (nível 39, perto de dwarf warlock, fazendo esperar, Log Energy Accuracy Degrade chão:1)
+EVENTO andar 99 (19q): MORREU (nível 39, perto de dwarf warlock, fazendo esperar, Log Energy Accuracy Degrade chão:1)
+EVENTO andar 99 (19q): MORREU (nível 39, perto de dwarf warlock, fazendo esperar, Log Energy Accuracy Degrade chão:1)
+EVENTO andar 99 (19q): TRAVOU (morreu 12 vezes aqui (último: dwarf warlock)): desce pela escada
+JOGADOR andar=99 nome=19q nivel=39 vida=242 turnos=193 mortos=5 dado=1532 tomado=743 mortes=12 itens=0 ouro=6256 seg=6
+EVENTO andar 100 (19r): MORREU (nível 39, perto de dwarf warlock, fazendo luta com dwarf warlock, Monk Warlock Log Energy Accuracy Degrade chão:6)
+EVENTO andar 100 (19r): ABRIU porta trancada
+EVENTO andar 100 (19r): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 100 (19r): mochila (35/41): WandOfBlastWave WandOfMagicMissile WandOfMagicMissile RingOfEvasion RingOfSharpshooting RingOfMight ChaliceOfBlood HornOfPlenty UnstableSpellbook PotionOfMindVision PotionOfLevitation PotionOfPurity ElixirOfMight Seed Seed StoneOfFlock Ankh Ankh Ankh Ankh Stylus Torch TrinketCatalyst Gear TeleportRune Fragments Bomb Flashbang SpiritBow LiquidMetal Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
+EVENTO andar 100 (19r): comeu ration of food
+EVENTO andar 100 (19r): MORREU (nível 39, perto de Old Dwarf, fazendo luta com Old Dwarf, CustomMob FrostMonk Log Energy Accuracy Chill chão:6)
+EVENTO andar 100 (19r): MORREU (nível 39, perto de Taur, fazendo luta com Taur, CustomMob Log Energy Accuracy chão:6)
+EVENTO andar 100 (19r): MORREU (nível 39, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Log Energy Accuracy chão:6)
+EVENTO andar 100 (19r): MORREU (nível 39, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Log Energy Accuracy Chill chão:6)
+EVENTO andar 100 (19r): ABRIU porta trancada
+EVENTO andar 100 (19r): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 100 (19r): mochila (37/41): Gauntlet WandOfBlastWave WandOfMagicMissile WandOfMagicMissile RingOfEvasion RingOfSharpshooting RingOfMight ChaliceOfBlood HornOfPlenty UnstableSpellbook PotionOfMindVision PotionOfLevitation PotionOfPurity ElixirOfMight PotionOfFrost Seed Seed StoneOfFlock Ankh Ankh Ankh Ankh Stylus Torch TrinketCatalyst Gear TeleportRune Fragments Bomb Flashbang SpiritBow LiquidMetal Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
+EVENTO andar 100 (19r): comeu ration of food
+EVENTO andar 100 (19r): desmontou itens: +40 fragmentos (tem 103)
+EVENTO andar 100 (19r): FORJOU leather armor para Lendário
+EVENTO andar 100 (19r): jogou potion of frost em Old Dwarf
+EVENTO andar 100 (19r): jogou potion of liquid flame em dwarf warlock
+JOGADOR andar=100 nome=19r nivel=39 vida=242 turnos=598 mortos=21 dado=4684 tomado=345 mortes=5 itens=7 ouro=7213 seg=14
+EVENTO andar 101 (19s): TRAVOU (não conseguiu chegar à escada (alvo 453, herói em 1061)): desce pela escada
+JOGADOR andar=101 nome=19s nivel=39 vida=242 turnos=48 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=7213 seg=3
+EVENTO andar 102 (19t): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 102 (19t): mochila (33/41): WandOfBlastWave WandOfMagicMissile WandOfMagicMissile ChaliceOfBlood HornOfPlenty UnstableSpellbook PotionOfMindVision PotionOfLevitation PotionOfPurity ElixirOfMight PotionOfHealing Seed Seed StoneOfFlock Ankh Ankh Ankh Ankh Stylus Torch TrinketCatalyst Gear TeleportRune Fragments Bomb Flashbang SpiritBow LiquidMetal Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
+EVENTO andar 102 (19t): comeu ration of food
+EVENTO andar 102 (19t): bebeu Poção de Cura com 69/242 contra Arquibruxo Sombrio
+EVENTO andar 102 (19t): MORREU (nível 39, perto de ninguém, fazendo luta com Arquibruxo Sombrio, Log Energy Accuracy Degrade LightStep chão:14)
+EVENTO andar 102 (19t): MORREU (nível 39, perto de giant piranha, fazendo luta com giant piranha, Piranha Piranha Piranha Log Energy Accuracy Degrade chão:14)
+EVENTO andar 102 (19t): MORREU (nível 39, perto de giant piranha, fazendo luta com giant piranha, Piranha DarkArchwarlock Piranha Piranha Log Energy Accuracy Degrade chão:14)
+EVENTO andar 102 (19t): MORREU (nível 39, perto de giant piranha, fazendo luta com giant piranha, FrostMonk Piranha DarkArchwarlock Piranha Piranha Log Energy Accuracy Degrade chão:14)
+EVENTO andar 102 (19t): MORREU (nível 39, perto de Arquibruxo Sombrio, fazendo luta com Arquibruxo Sombrio, FrostMonk DarkArchwarlock Piranha Piranha Log Energy Accuracy Degrade chão:14)
+EVENTO andar 102 (19t): MORREU (nível 39, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Piranha Piranha Log Energy Accuracy Chill chão:14)
+EVENTO andar 102 (19t): MORREU (nível 39, perto de giant piranha, fazendo luta com Monge Gélido, Piranha Piranha Log Energy Accuracy chão:14)
+EVENTO andar 102 (19t): MORREU (nível 39, perto de giant piranha, fazendo luta com giant piranha, Piranha Piranha Log Energy Accuracy chão:14)
+EVENTO andar 102 (19t): MORREU (nível 39, perto de dwarf monk, fazendo luta com dwarf monk, Monk Log Energy Accuracy Degrade chão:14)
+EVENTO andar 102 (19t): MORREU (nível 39, perto de ninguém, fazendo luta com dwarf monk, Log Energy Accuracy Degrade chão:14)
+EVENTO andar 102 (19t): MORREU (nível 39, perto de ninguém, fazendo explorar, Log Energy Accuracy Degrade chão:6)
+EVENTO andar 102 (19t): comeu mystery meat
+EVENTO andar 102 (19t): MORREU (nível 39, perto de dwarven ghoul, fazendo luta com dwarven ghoul, Ghoul Ghoul Log Energy Accuracy Degrade Roots chão:6)
+EVENTO andar 102 (19t): TRAVOU (morreu 12 vezes aqui (último: dwarven ghoul)): desce pela escada
+JOGADOR andar=102 nome=19t nivel=39 vida=242 turnos=170 mortos=12 dado=3623 tomado=1005 mortes=12 itens=2 ouro=8274 seg=5
+EVENTO andar 103 (19u): MORREU (nível 39, perto de dwarven ghoul, fazendo luta com dwarven ghoul, Ghoul Log Energy Accuracy Degrade chão:30)
+EVENTO andar 103 (19u): MORREU (nível 39, perto de Taur, fazendo luta com Taur, CustomMob Ghoul Warlock Log Energy Accuracy Degrade chão:6)
+EVENTO andar 103 (19u): MORREU (nível 39, perto de dwarven ghoul, fazendo luta com dwarven ghoul, Ghoul Warlock Ghoul Log Energy Accuracy Degrade chão:6)
+EVENTO andar 103 (19u): MORREU (nível 39, perto de dwarf warlock, fazendo luta com dwarf warlock, Warlock Ghoul Monk Log Energy Accuracy Degrade chão:6)
+EVENTO andar 103 (19u): MORREU (nível 39, perto de dwarf monk, fazendo luta com dwarf monk, Monk Log Energy Accuracy Degrade chão:6)
+EVENTO andar 103 (19u): comeu ration of food
+EVENTO andar 103 (19u): MORREU (nível 39, perto de ninguém, fazendo pegar item, gás:ToxicGas Log Energy Accuracy chão:30)
+EVENTO andar 103 (19u): MORREU (nível 39, perto de ninguém, fazendo pegar item, gás:ToxicGas Log Energy Accuracy chão:30)
+EVENTO andar 103 (19u): MORREU (nível 39, perto de ninguém, fazendo pegar item, gás:ToxicGas Log Energy Accuracy chão:30)
+EVENTO andar 103 (19u): MORREU (nível 39, perto de ninguém, fazendo pegar item, gás:ToxicGas Log Energy Accuracy chão:30)
+EVENTO andar 103 (19u): MORREU (nível 39, perto de dwarven ghoul, fazendo fugir do gás/fogo, Ghoul gás:ToxicGas Log Energy Accuracy chão:6)
+EVENTO andar 103 (19u): MORREU (nível 39, perto de ninguém, fazendo pegar item, gás:ToxicGas Log Energy Accuracy chão:30)
+EVENTO andar 103 (19u): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 103 (19u): mochila (35/41): WarHammer WandOfBlastWave WandOfMagicMissile WandOfMagicMissile ChaliceOfBlood HornOfPlenty UnstableSpellbook PotionOfMindVision PotionOfLevitation PotionOfPurity ElixirOfMight Seed Seed Seed ScrollOfRemoveCurse StoneOfFlock Ankh Ankh Ankh Ankh Stylus Torch TrinketCatalyst Gear TeleportRune Fragments Bomb Flashbang SpiritBow LiquidMetal Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
+EVENTO andar 103 (19u): comeu ration of food
+EVENTO andar 103 (19u): MORREU (nível 39, perto de dwarf warlock, fazendo luta com dwarf warlock, gás:Trodden Log Energy Accuracy chão:2)
+EVENTO andar 103 (19u): TRAVOU (morreu 12 vezes aqui (último: dwarf warlock)): desce pela escada
+JOGADOR andar=103 nome=19u nivel=39 vida=242 turnos=611 mortos=23 dado=3725 tomado=813 mortes=12 itens=5 ouro=10687 seg=12
+EVENTO andar 104 (19z2): leu scroll of terror contra golem
+EVENTO andar 104 (19z2): MORREU (nível 39, perto de dwarf monk, fazendo luta com dwarf monk, CustomMob Monk Ghoul Log Energy Accuracy chão:6)
+EVENTO andar 104 (19z2): MORREU (nível 40, perto de dwarven ghoul, fazendo luta com dwarven ghoul, Ghoul Ghoul Log Energy Accuracy Degrade chão:6)
+EVENTO andar 104 (19z2): MORREU (nível 40, perto de dwarven ghoul, fazendo luta com dwarven ghoul, Ghoul Log Energy Accuracy Degrade chão:6)
+EVENTO andar 104 (19z2): MORREU (nível 40, perto de dwarf warlock, fazendo luta com dwarf warlock, Log Energy Accuracy Degrade MagicCharge chão:2)
+EVENTO andar 104 (19z2): MORREU (nível 40, perto de dwarven ghoul, fazendo esperar, Log Energy Accuracy Degrade chão:2)
+EVENTO andar 104 (19z2): MORREU (nível 40, perto de dwarven ghoul, fazendo esperar, Log Energy Accuracy Degrade chão:2)
+EVENTO andar 104 (19z2): MORREU (nível 40, perto de dwarven ghoul, fazendo esperar, Log Energy Accuracy Degrade chão:2)
+EVENTO andar 104 (19z2): MORREU (nível 40, perto de dwarven ghoul, fazendo esperar, Log Energy Accuracy Degrade chão:2)
+EVENTO andar 104 (19z2): MORREU (nível 40, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Log Energy Accuracy Degrade Chill chão:2)
+EVENTO andar 104 (19z2): MORREU (nível 40, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Log Energy Accuracy Degrade Chill chão:2)
+EVENTO andar 104 (19z2): MORREU (nível 40, perto de dwarven ghoul, fazendo esperar, Log Energy Accuracy Degrade chão:2)
+EVENTO andar 104 (19z2): MORREU (nível 40, perto de dwarf monk, fazendo luta com dwarf monk, Monk Log Energy Accuracy Degrade chão:2)
+EVENTO andar 104 (19z2): TRAVOU (morreu 12 vezes aqui (último: dwarf monk)): desce pela escada
+JOGADOR andar=104 nome=19z2 nivel=40 vida=247 turnos=128 mortos=8 dado=2201 tomado=747 mortes=12 itens=2 ouro=10687 seg=8
+EVENTO andar 105 (20): comeu ration of food
+EVENTO andar 105 (20): MORREU (nível 40, perto de dwarven ghoul, fazendo luta com King of Dwarves, DwarfKing DKGhoul DKGhoul DKWarlock DKGhoul DKGhoul Log Energy Accuracy LockedFloor chão:1)
+EVENTO andar 105 (20): TRAVOU (não conseguiu chegar à escada (alvo 127, herói em 517)): desce pela escada
+JOGADOR andar=105 nome=20 nivel=40 vida=247 turnos=75 mortos=18 dado=4582 tomado=97 mortes=1 itens=0 ouro=10687 seg=2
+EVENTO andar 106 (21): foi ao povoado Emain Ard
+JOGADOR andar=106 nome=21 nivel=40 vida=247 turnos=1 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=10687 seg=0
+EVENTO andar 0 (EmainArd): aceitou missão de Cathbad, o Druida (Você tem 3 de 3.)
+EVENTO andar 0 (EmainArd): CUMPRIU missão de Cathbad, o Druida
+EVENTO andar 0 (EmainArd): aceitou missão de Scáthach, a Mestra de Armas (Inimigos derrotados: 0 de 60.)
+EVENTO andar 0 (EmainArd): comprou ration of food por 150
+EVENTO andar 0 (EmainArd): comprou ration of food por 150
+EVENTO andar 0 (EmainArd): comprou scroll of upgrade por 600
+EVENTO andar 0 (EmainArd): comprou Fragmentos por 175
+EVENTO andar 0 (EmainArd): melhorou shortsword para +16
+EVENTO andar 0 (EmainArd): aceitou missão de Rei Conaire (Andar mais fundo alcançado: 106.)
+EVENTO andar 0 (EmainArd): voltou do povoado
+JOGADOR andar=0 nome=EmainArd nivel=40 vida=247 turnos=77 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=9612 seg=0
+EVENTO andar 106 (21): voltou para um andar já visitado
+EVENTO andar 106 (21): ATAQUE SEM EFEITO contra succubus (herói 1840, inimigo 1789, ação null, arma shortsword, fazendo luta com succubus)
+EVENTO andar 106 (21): ATAQUE SEM EFEITO contra succubus (herói 1840, inimigo 1789, ação null, arma shortsword, fazendo luta com succubus)
+EVENTO andar 106 (21): ATAQUE SEM EFEITO contra succubus (herói 1840, inimigo 1789, ação null, arma shortsword, fazendo luta com succubus)
+EVENTO andar 106 (21): MORREU (nível 40, perto de succubus, fazendo esperar, RipperDemon Succubus Log Energy Accuracy chão:1)
+EVENTO andar 106 (21): bebeu potion of strength
+EVENTO andar 106 (21): MORREU (nível 40, perto de Devorador, fazendo explorar, Log Energy Accuracy chão:29)
+EVENTO andar 106 (21): vendeu war hammer por 130
+EVENTO andar 106 (21): vendeu plate armor por 260
+EVENTO andar 106 (21): vendeu ring of energy por 98
+EVENTO andar 106 (21): comprou small food ration por 250
+EVENTO andar 106 (21): comprou small food ration por 250
+EVENTO andar 106 (21): comprou potion of healing por 750
+EVENTO andar 106 (21): bebeu Poção de Cura com 35/247 contra Devorador
+EVENTO andar 106 (21): MORREU (nível 40, perto de ripper demon, fazendo luta com ripper demon, Devourer RipperDemon Eye Log Energy Accuracy Healing MagicCharge chão:9)
+EVENTO andar 106 (21): MORREU (nível 40, perto de evil eye, fazendo luta com evil eye, Devourer Eye Log Energy Accuracy chão:9)
+EVENTO andar 106 (21): MORREU (nível 40, perto de Devorador, fazendo luta com Devorador, Devourer Log Energy Accuracy MagicCharge chão:9)
+EVENTO andar 106 (21): MORREU (nível 40, perto de giant piranha, fazendo luta com giant piranha, Piranha Log Energy Accuracy chão:14)
+EVENTO andar 106 (21): MORREU (nível 40, perto de ninguém, fazendo luta com ripper demon, Log Energy Accuracy chão:29)
+EVENTO andar 106 (21): MORREU (nível 40, perto de ninguém, fazendo pegar item, Devourer Log Energy Accuracy chão:1)
+EVENTO andar 106 (21): comeu ration of food
+EVENTO andar 106 (21): MORREU (nível 40, perto de ninguém, fazendo pegar item, Log Energy Accuracy chão:2)
+EVENTO andar 106 (21): MORREU (nível 40, perto de ninguém, fazendo explorar, Log Energy Accuracy chão:1)
+EVENTO andar 106 (21): MORREU (nível 40, perto de succubus, fazendo luta com succubus, Succubus Log Energy Accuracy chão:1)
+EVENTO andar 106 (21): MORREU (nível 40, perto de succubus, fazendo esperar, Succubus Succubus Log Energy Accuracy Charm chão:1)
+EVENTO andar 106 (21): TRAVOU (morreu 12 vezes aqui (último: succubus)): desce pela escada
+JOGADOR andar=106 nome=21 nivel=40 vida=247 turnos=297 mortos=16 dado=5247 tomado=894 mortes=12 itens=7 ouro=9388 seg=8
+EVENTO andar 107 (22): ATAQUE SEM EFEITO contra succubus (herói 1239, inimigo 1202, ação null, arma shortsword, fazendo luta com succubus)
+EVENTO andar 107 (22): MORREU (nível 40, perto de succubus, fazendo esperar, Succubus RipperDemon Log Energy Accuracy chão:1)
+EVENTO andar 107 (22): ATAQUE SEM EFEITO contra succubus (herói 1239, inimigo 1202, ação null, arma shortsword, fazendo luta com succubus)
+EVENTO andar 107 (22): MORREU (nível 40, perto de succubus, fazendo esperar, Succubus RipperDemon Log Energy Accuracy Charm chão:1)
+EVENTO andar 107 (22): ATAQUE SEM EFEITO contra succubus (herói 1239, inimigo 1202, ação null, arma shortsword, fazendo luta com succubus)
+EVENTO andar 107 (22): MORREU (nível 40, perto de succubus, fazendo esperar, Succubus Log Energy Accuracy chão:14)
+EVENTO andar 107 (22): MORREU (nível 41, perto de ripper demon, fazendo luta com ripper demon, RipperDemon Log Energy Accuracy MagicCharge chão:6)
+EVENTO andar 107 (22): MORREU (nível 41, perto de demon spawner, fazendo luta com demon spawner, DemonSpawner RipperDemon RipperDemon RipperDemon Log Energy Accuracy chão:1)
+EVENTO andar 107 (22): MORREU (nível 41, perto de ripper demon, fazendo luta com ripper demon, RipperDemon RipperDemon RipperDemon RipperDemon RipperDemon Log Energy Accuracy chão:1)
+EVENTO andar 107 (22): MORREU (nível 41, perto de ripper demon, fazendo luta com ripper demon, RipperDemon RipperDemon Log Energy Accuracy chão:1)
+EVENTO andar 107 (22): MORREU (nível 41, perto de ninguém, fazendo pegar item, Log Energy Accuracy chão:14)
+EVENTO andar 107 (22): MORREU (nível 41, perto de ninguém, fazendo luta com Devorador, Log Energy Accuracy MagicCharge LightStep chão:14)
+EVENTO andar 107 (22): MORREU (nível 41, perto de ninguém, fazendo pegar item, Log Energy Accuracy chão:14)
+EVENTO andar 107 (22): MORREU (nível 41, perto de scorpio, fazendo luta com scorpio, Log Energy Accuracy chão:1)
+EVENTO andar 107 (22): MORREU (nível 41, perto de ninguém, fazendo explorar, Log Energy Accuracy chão:1)
+EVENTO andar 107 (22): TRAVOU (morreu 12 vezes aqui (último: algo que não via)): desce pela escada
+JOGADOR andar=107 nome=22 nivel=41 vida=253 turnos=152 mortos=12 dado=3568 tomado=803 mortes=12 itens=0 ouro=9388 seg=5
+EVENTO andar 108 (23): comeu ration of food
+EVENTO andar 108 (23): bebeu potion of strength
+EVENTO andar 108 (23): MORREU (nível 41, perto de mimic, fazendo explorar, Mimic Log Energy Accuracy chão:29)
+EVENTO andar 108 (23): MORREU (nível 41, perto de ripper demon, fazendo luta com ripper demon, RipperDemon Eye Log Energy Accuracy chão:29)
+EVENTO andar 108 (23): MORREU (nível 41, perto de mimic, fazendo luta com evil eye, Mimic Log Energy Accuracy chão:29)
+EVENTO andar 108 (23): MORREU (nível 41, perto de succubus, fazendo luta com succubus, Succubus Log Energy Accuracy chão:29)
+EVENTO andar 108 (23): MORREU (nível 41, perto de scorpio, fazendo luta com scorpio, Scorpio Log Energy Accuracy chão:1)
+EVENTO andar 108 (23): MORREU (nível 41, perto de ninguém, fazendo luta com scorpio, Scorpio Log Energy Accuracy LightStep chão:29)
+EVENTO andar 108 (23): MORREU (nível 41, perto de scorpio, fazendo luta com scorpio, Scorpio Scorpio Log Energy Accuracy chão:29)
+EVENTO andar 108 (23): MORREU (nível 41, perto de ninguém, fazendo luta com Devorador, Devourer Log Energy Accuracy MagicCharge LightStep chão:1)
+EVENTO andar 108 (23): MORREU (nível 41, perto de ripper demon, fazendo luta com ripper demon, RipperDemon Log Energy Accuracy LightStep chão:1)
+EVENTO andar 108 (23): MORREU (nível 41, perto de ninguém, fazendo pegar item, Log Energy Accuracy chão:1)
+EVENTO andar 108 (23): MORREU (nível 41, perto de wraith, fazendo luta com wraith, Wraith Wraith Wraith Wraith Log Energy Accuracy chão:9)
+EVENTO andar 108 (23): MORREU (nível 41, perto de ninguém, fazendo explorar, Devourer Log Energy Accuracy chão:1)
+EVENTO andar 108 (23): TRAVOU (morreu 12 vezes aqui (último: algo que não via)): desce pela escada
+JOGADOR andar=108 nome=23 nivel=41 vida=253 turnos=198 mortos=17 dado=2915 tomado=845 mortes=12 itens=3 ouro=9879 seg=5
+EVENTO andar 109 (24): jogou potion of frost em evil eye
+EVENTO andar 109 (24): MORREU (nível 41, perto de evil eye, fazendo luta com evil eye, Eye Log Energy Accuracy chão:1)
+EVENTO andar 109 (24): MORREU (nível 41, perto de ripper demon, fazendo luta com ripper demon, RipperDemon Succubus Succubus Log Energy Accuracy chão:1)
+EVENTO andar 109 (24): ABRIU porta trancada
+EVENTO andar 109 (24): MORREU (nível 42, perto de ninguém, fazendo pegar item, Log Energy Accuracy chão:1)
+EVENTO andar 109 (24): comeu ration of food
+EVENTO andar 109 (24): MORREU (nível 42, perto de ninguém, fazendo pegar item, Log Energy Accuracy chão:1)
+EVENTO andar 109 (24): MORREU (nível 42, perto de ninguém, fazendo explorar, Log Energy Accuracy chão:1)
+EVENTO andar 109 (24): MORREU (nível 42, perto de Escorpião Infernal, fazendo esperar, HellScorpion Log Energy Accuracy chão:1)
+EVENTO andar 109 (24): MORREU (nível 42, perto de Escorpião Infernal, fazendo esperar, HellScorpion Log Energy Accuracy chão:1)
+EVENTO andar 109 (24): MORREU (nível 42, perto de Escorpião Infernal, fazendo esperar, HellScorpion Log Energy Accuracy chão:1)
+EVENTO andar 109 (24): MORREU (nível 42, perto de Escorpião Infernal, fazendo esperar, HellScorpion Log Energy Accuracy chão:1)
+EVENTO andar 109 (24): MORREU (nível 42, perto de Escorpião Infernal, fazendo esperar, HellScorpion Log Energy Accuracy chão:1)
+EVENTO andar 109 (24): MORREU (nível 42, perto de ripper demon, fazendo esperar, RipperDemon HellScorpion Log Energy Accuracy chão:1)
+EVENTO andar 109 (24): MORREU (nível 42, perto de Escorpião Infernal, fazendo esperar, HellScorpion Log Energy Accuracy chão:1)
+EVENTO andar 109 (24): TRAVOU (morreu 12 vezes aqui (último: Escorpião Infernal)): desce pela escada
+JOGADOR andar=109 nome=24 nivel=42 vida=259 turnos=215 mortos=9 dado=2579 tomado=901 mortes=12 itens=4 ouro=10476 seg=6
+EVENTO andar 110 (24a): MORREU (nível 42, perto de ninguém, fazendo descanso, Log Energy Accuracy chão:20)
+EVENTO andar 110 (24a): MORREU (nível 42, perto de Escorpião Infernal, fazendo luta com Escorpião Infernal, HellScorpion Log Energy Accuracy chão:1)
+EVENTO andar 110 (24a): MORREU (nível 42, perto de Escorpião Infernal, fazendo luta com Escorpião Infernal, HellScorpion Log Energy Accuracy MagicCharge chão:1)
+EVENTO andar 110 (24a): MORREU (nível 42, perto de Dark Mimic, fazendo luta com Dark Mimic, HellScorpion CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 110 (24a): MORREU (nível 42, perto de Dark Mimic, fazendo luta com Dark Mimic, HellScorpion CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 110 (24a): MORREU (nível 42, perto de ninguém, fazendo luta com Escorpião Infernal, HellScorpion Log Energy Accuracy LightStep chão:1)
+EVENTO andar 110 (24a): MORREU (nível 42, perto de ninguém, fazendo explorar, Log Energy Accuracy chão:1)
+EVENTO andar 110 (24a): comeu ration of food
+EVENTO andar 110 (24a): MORREU (nível 42, perto de ninguém, fazendo pegar item, HellScorpion Log Energy Accuracy chão:14)
+EVENTO andar 110 (24a): MORREU (nível 42, perto de ninguém, fazendo explorar, Log Energy Accuracy chão:14)
+EVENTO andar 110 (24a): MORREU (nível 42, perto de Dark Mimic, fazendo luta com Dark Mimic, CustomMob Log Energy Accuracy chão:14)
+EVENTO andar 110 (24a): MORREU (nível 42, perto de Dark Mimic, fazendo luta com Dark Mimic, CustomMob Log Energy Accuracy chão:14)
+EVENTO andar 110 (24a): MORREU (nível 42, perto de ninguém, fazendo pegar item, Log Energy Accuracy chão:14)
+EVENTO andar 110 (24a): TRAVOU (morreu 12 vezes aqui (último: algo que não via)): desce pela escada
+JOGADOR andar=110 nome=24a nivel=42 vida=259 turnos=266 mortos=3 dado=2440 tomado=924 mortes=12 itens=1 ouro=10476 seg=6
+EVENTO andar 111 (24b): MORREU (nível 42, perto de Oficial anão, fazendo luta com Oficial anão, Log Energy Accuracy chão:7)
+EVENTO andar 111 (24b): MORREU (nível 42, perto de scorpio, fazendo luta com scorpio, Log Energy Accuracy MagicCharge chão:1)
+EVENTO andar 111 (24b): MORREU (nível 42, perto de ninguém, fazendo luta com scorpio, Log Energy Accuracy chão:1)
+EVENTO andar 111 (24b): ATAQUE SEM EFEITO contra succubus (herói 651, inimigo 620, ação null, arma shortsword, fazendo luta com succubus)
+EVENTO andar 111 (24b): MORREU (nível 42, perto de succubus, fazendo esperar, Scorpio Succubus Log Energy Accuracy chão:1)
+EVENTO andar 111 (24b): MORREU (nível 42, perto de evil eye, fazendo luta com evil eye, Scorpio Log Energy Accuracy MagicCharge chão:1)
+EVENTO andar 111 (24b): MORREU (nível 42, perto de evil eye, fazendo luta com evil eye, Eye CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 111 (24b): MORREU (nível 42, perto de Dark Mimic, fazendo luta com Dark Mimic, CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 111 (24b): MORREU (nível 42, perto de Dark Mimic, fazendo luta com Dark Mimic, CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 111 (24b): MORREU (nível 42, perto de Dark Mimic, fazendo luta com Dark Mimic, CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 111 (24b): MORREU (nível 43, perto de ninguém, fazendo luta com scorpio, Log Energy Accuracy chão:1)
+EVENTO andar 111 (24b): MORREU (nível 43, perto de ninguém, fazendo explorar, Devourer Log Energy Accuracy chão:1)
+EVENTO andar 111 (24b): MORREU (nível 43, perto de Devorador, fazendo luta com scorpio, Scorpio Devourer Log Energy Accuracy chão:1)
+EVENTO andar 111 (24b): TRAVOU (morreu 12 vezes aqui (último: Devorador)): desce pela escada
+JOGADOR andar=111 nome=24b nivel=43 vida=265 turnos=95 mortos=4 dado=2260 tomado=914 mortes=12 itens=0 ouro=10476 seg=2
+EVENTO andar 112 (24c): foi ao povoado Emain Ard
+JOGADOR andar=112 nome=24c nivel=43 vida=265 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=10476 seg=0
+EVENTO andar 0 (EmainArd): CUMPRIU missão de Scáthach, a Mestra de Armas
+EVENTO andar 0 (EmainArd): voltou do povoado
+JOGADOR andar=0 nome=EmainArd nivel=43 vida=265 turnos=19 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=10476 seg=0
+EVENTO andar 112 (24c): voltou para um andar já visitado
+EVENTO andar 112 (24c): MORREU (nível 43, perto de Tentacle, fazendo luta com Tentacle, CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 112 (24c): MORREU (nível 43, perto de ninguém, fazendo explorar, Log Energy Accuracy chão:20)
+EVENTO andar 112 (24c): MORREU (nível 43, perto de scorpio, fazendo luta com scorpio, Scorpio Log Energy Accuracy chão:1)
+EVENTO andar 112 (24c): MORREU (nível 43, perto de ninguém, fazendo explorar, Log Energy Accuracy chão:6)
+EVENTO andar 112 (24c): MORREU (nível 43, perto de ninguém, fazendo explorar, Log Energy Accuracy chão:1)
+EVENTO andar 112 (24c): MORREU (nível 43, perto de ninguém, fazendo esperar, Log Energy Accuracy chão:1)
+EVENTO andar 112 (24c): MORREU (nível 43, perto de ninguém, fazendo esperar, Log Energy Accuracy chão:1)
+EVENTO andar 112 (24c): MORREU (nível 43, perto de ninguém, fazendo esperar, Log Energy Accuracy chão:1)
+EVENTO andar 112 (24c): MORREU (nível 43, perto de ninguém, fazendo esperar, Log Energy Accuracy chão:1)
+EVENTO andar 112 (24c): MORREU (nível 43, perto de ninguém, fazendo esperar, Log Energy Accuracy chão:1)
+EVENTO andar 112 (24c): MORREU (nível 43, perto de ninguém, fazendo esperar, Log Energy Accuracy chão:1)
+EVENTO andar 112 (24c): MORREU (nível 43, perto de ninguém, fazendo esperar, Log Energy Accuracy chão:1)
+EVENTO andar 112 (24c): TRAVOU (morreu 12 vezes aqui (último: algo que não via)): desce pela escada
+JOGADOR andar=112 nome=24c nivel=43 vida=265 turnos=111 mortos=1 dado=573 tomado=840 mortes=12 itens=0 ouro=10476 seg=4
+EVENTO andar 113 (24d): MORREU (nível 43, perto de Dark Mimic, fazendo luta com Dark Mimic, CustomMob Log Energy Accuracy chão:20)
+EVENTO andar 113 (24d): MORREU (nível 43, perto de Dark Mimic, fazendo luta com Dark Mimic, CustomMob Log Energy Accuracy chão:20)
+EVENTO andar 113 (24d): MORREU (nível 43, perto de Dark Mimic, fazendo luta com Dark Mimic, CustomMob Log Energy Accuracy chão:20)
+EVENTO andar 113 (24d): MORREU (nível 43, perto de Dark Mimic, fazendo luta com Dark Mimic, CustomMob Log Energy Accuracy chão:20)
+EVENTO andar 113 (24d): comeu ration of food
+EVENTO andar 113 (24d): MORREU (nível 43, perto de scorpio, fazendo luta com scorpio, Scorpio Log Energy Accuracy chão:1)
+EVENTO andar 113 (24d): MORREU (nível 43, perto de scorpio, fazendo luta com scorpio, Scorpio Log Energy Accuracy MagicCharge chão:1)
+EVENTO andar 113 (24d): MORREU (nível 43, perto de scorpio, fazendo luta com scorpio, Scorpio Log Energy Accuracy chão:1)
+EVENTO andar 113 (24d): MORREU (nível 43, perto de White Eye, fazendo luta com White Eye, CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 113 (24d): bebeu potion of experience
+EVENTO andar 113 (24d): MORREU (nível 44, perto de Tentacle, fazendo luta com Tentacle, CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 113 (24d): leu Teleporte para fugir de scorpio
+EVENTO andar 113 (24d): MORREU (nível 44, perto de ninguém, fazendo explorar, Log Energy Accuracy Ooze chão:1)
+EVENTO andar 113 (24d): MORREU (nível 44, perto de acidic scorpio, fazendo luta com acidic scorpio, Acidic Log Energy Accuracy Ooze MagicCharge chão:1)
+EVENTO andar 113 (24d): MORREU (nível 44, perto de ninguém, fazendo luta com acidic scorpio, Acidic Log Energy Accuracy Ooze chão:1)
+EVENTO andar 113 (24d): TRAVOU (morreu 12 vezes aqui (último: algo que não via)): desce pela escada
+JOGADOR andar=113 nome=24d nivel=44 vida=270 turnos=140 mortos=6 dado=2888 tomado=985 mortes=12 itens=5 ouro=10476 seg=3
+EVENTO andar 114 (24e): MORREU (nível 44, perto de giant piranha, fazendo luta com giant piranha, Piranha Log Energy Accuracy chão:29)
+EVENTO andar 114 (24e): MORREU (nível 44, perto de giant piranha, fazendo luta com giant piranha, Piranha Log Energy Accuracy chão:29)
+EVENTO andar 114 (24e): MORREU (nível 44, perto de giant piranha, fazendo luta com giant piranha, Piranha Log Energy Accuracy chão:29)
+EVENTO andar 114 (24e): mochila cheia: largou war hammer
+EVENTO andar 114 (24e): melhorou leather armor para +16
+EVENTO andar 114 (24e): MORREU (nível 45, perto de Dark Mimic, fazendo luta com Dark Mimic, CustomMob Scorpio Log Energy Accuracy chão:6)
+EVENTO andar 114 (24e): MORREU (nível 45, perto de Dark Mimic, fazendo luta com Dark Mimic, CustomMob CustomMob Log Energy Accuracy chão:6)
+EVENTO andar 114 (24e): MORREU (nível 45, perto de Dark Mimic, fazendo luta com Dark Mimic, CustomMob CustomMob Log Energy Accuracy chão:6)
+EVENTO andar 114 (24e): MORREU (nível 45, perto de Dark Mimic, fazendo luta com Dark Mimic, CustomMob Log Energy Accuracy chão:6)
+EVENTO andar 114 (24e): bebeu Poção de Cura com 79/276 contra evil eye
+EVENTO andar 114 (24e): MORREU (nível 45, perto de ripper demon, fazendo luta com ripper demon, CustomMob RipperDemon CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 114 (24e): MORREU (nível 45, perto de Tentacle, fazendo luta com Tentacle, CustomMob CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 114 (24e): comeu small food ration
+EVENTO andar 114 (24e): MORREU (nível 46, perto de White Eye, fazendo luta com White Eye, CustomMob RipperDemon Log Energy Accuracy chão:6)
+EVENTO andar 114 (24e): usou scroll of mirror image contra demon spawner
+EVENTO andar 114 (24e): ATAQUE SEM EFEITO contra succubus (herói 1316, inimigo 1260, ação null, arma shortsword, fazendo luta com succubus)
+EVENTO andar 114 (24e): MORREU (nível 46, perto de Tentacle, fazendo luta com Tentacle, DemonSpawner CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 114 (24e): MORREU (nível 46, perto de ripper demon, fazendo luta com ripper demon, RipperDemon RipperDemon Log Energy Accuracy chão:1)
+EVENTO andar 114 (24e): TRAVOU (morreu 12 vezes aqui (último: ripper demon)): desce pela escada
+JOGADOR andar=114 nome=24e nivel=46 vida=282 turnos=286 mortos=28 dado=10439 tomado=1507 mortes=12 itens=9 ouro=10990 seg=10
+EVENTO andar 115 (24f): comprou scroll of upgrade por 3000
+EVENTO andar 115 (24f): comprou elixir of might por 2250
+EVENTO andar 115 (24f): comprou Fragmentos por 875
+EVENTO andar 115 (24f): melhorou shortsword para +17
+EVENTO andar 115 (24f): MORREU (nível 46, perto de ninguém, fazendo explorar, Log Energy Accuracy chão:1)
+EVENTO andar 115 (24f): MORREU (nível 46, perto de Dark Mimic, fazendo luta com Dark Mimic, CustomMob Log Energy Accuracy chão:2)
+EVENTO andar 115 (24f): MORREU (nível 46, perto de Dark Mimic, fazendo luta com Dark Mimic, CustomMob Log Energy Accuracy chão:2)
+EVENTO andar 115 (24f): MORREU (nível 46, perto de Dark Mimic, fazendo luta com Dark Mimic, CustomMob Log Energy Accuracy chão:2)
+EVENTO andar 115 (24f): comeu small food ration
+EVENTO andar 115 (24f): MORREU (nível 46, perto de evil eye, fazendo luta com evil eye, Eye Log Energy Accuracy chão:9)
+EVENTO andar 115 (24f): mochila cheia: largou plate armor
+EVENTO andar 115 (24f): MORREU (nível 46, perto de ninguém, fazendo explorar, Log Energy Accuracy chão:1)
+EVENTO andar 115 (24f): MORREU (nível 46, perto de ninguém, fazendo explorar, Log Energy Accuracy chão:1)
+EVENTO andar 115 (24f): leu Teleporte para fugir de scorpio
+EVENTO andar 115 (24f): comeu candy cane
+EVENTO andar 115 (24f): MORREU (nível 46, perto de ripper demon, fazendo luta com ripper demon, RipperDemon Log Energy Accuracy chão:14)
+EVENTO andar 115 (24f): ATAQUE SEM EFEITO contra succubus (herói 2260, inimigo 2259, ação null, arma shortsword, fazendo luta com succubus)
+EVENTO andar 115 (24f): ATAQUE SEM EFEITO contra succubus (herói 2260, inimigo 2259, ação null, arma shortsword, fazendo luta com succubus)
+EVENTO andar 115 (24f): MORREU (nível 47, perto de ripper demon, fazendo luta com ripper demon, RipperDemon RipperDemon RipperDemon Log Energy Accuracy chão:1)
+EVENTO andar 115 (24f): ABRIU porta trancada
+EVENTO andar 115 (24f): desmontou itens: +13 fragmentos (tem 76)
+EVENTO andar 115 (24f): bebeu Poção de Cura com 34/288 contra Dark Mimic
+EVENTO andar 115 (24f): MORREU (nível 47, perto de Dark Mimic, fazendo luta com Dark Mimic, SalvageBench CustomMob Log Energy Accuracy Healing chão:14)
+EVENTO andar 115 (24f): ATAQUE SEM EFEITO contra succubus (herói 1219, inimigo 1218, ação null, arma shortsword, fazendo luta com succubus)
+EVENTO andar 115 (24f): comeu chargrilled meat
+EVENTO andar 115 (24f): usou potion of haste contra White Eye
+EVENTO andar 115 (24f): MORREU (nível 47, perto de White Eye, fazendo luta com White Eye, CustomMob Log Energy Accuracy Haste chão:1)
+EVENTO andar 115 (24f): MORREU (nível 47, perto de Tentacle, fazendo luta com Tentacle, CustomMob Log Energy Accuracy Haste chão:6)
+EVENTO andar 115 (24f): TRAVOU (morreu 12 vezes aqui (último: Tentacle)): desce pela escada
+JOGADOR andar=115 nome=24f nivel=47 vida=288 turnos=576 mortos=30 dado=10669 tomado=1519 mortes=12 itens=10 ouro=5276 seg=16
+EVENTO andar 116 (24g): MORREU (nível 47, perto de acidic scorpio, fazendo luta com acidic scorpio, Acidic Log Energy Accuracy Ooze chão:1)
+EVENTO andar 116 (24g): MORREU (nível 47, perto de ninguém, fazendo explorar, Log Energy Accuracy Ooze chão:1)
+EVENTO andar 116 (24g): MORREU (nível 47, perto de ninguém, fazendo explorar, Log Energy Accuracy chão:1)
+EVENTO andar 116 (24g): MORREU (nível 47, perto de White Eye, fazendo luta com White Eye, AbyssEye CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 116 (24g): MORREU (nível 47, perto de Olho do Abismo, fazendo luta com Olho do Abismo, AbyssEye CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 116 (24g): comeu ration of food
+EVENTO andar 116 (24g): TRAVOU (não achou a escada para 24h): desce pela escada
+JOGADOR andar=116 nome=24g nivel=47 vida=288 turnos=110 mortos=5 dado=2609 tomado=490 mortes=5 itens=0 ouro=5276 seg=2
+EVENTO andar 117 (24h): MORREU (nível 47, perto de ninguém, fazendo fugir do gás/fogo, gás:CorrosiveGas Log Energy Accuracy Corrosion chão:1)
+EVENTO andar 117 (24h): MORREU (nível 47, perto de ripper demon, fazendo explorar, RipperDemon Log Energy Accuracy chão:1)
+EVENTO andar 117 (24h): MORREU (nível 47, perto de Devorador, fazendo luta com Devorador, Devourer Log Energy Accuracy chão:6)
+EVENTO andar 117 (24h): MORREU (nível 47, perto de succubus, fazendo luta com succubus, Succubus CustomMob Devourer Log Energy Accuracy chão:6)
+EVENTO andar 117 (24h): MORREU (nível 47, perto de Tentacle, fazendo luta com Tentacle, CustomMob Devourer Log Energy Accuracy chão:6)
+EVENTO andar 117 (24h): MORREU (nível 47, perto de Devorador, fazendo luta com Devorador, Devourer Log Energy Accuracy MagicCharge chão:6)
+EVENTO andar 117 (24h): MORREU (nível 47, perto de ninguém, fazendo explorar, Devourer Log Energy Accuracy chão:29)
+EVENTO andar 117 (24h): MORREU (nível 47, perto de ninguém, fazendo explorar, Devourer Log Energy Accuracy chão:29)
+EVENTO andar 117 (24h): MORREU (nível 47, perto de evil eye, fazendo luta com evil eye, Eye Log Energy Accuracy chão:1)
+EVENTO andar 117 (24h): comeu ration of food
+EVENTO andar 117 (24h): MORREU (nível 47, perto de Dark Mimic, fazendo luta com Dark Mimic, CustomMob Log Energy Accuracy LightStep chão:9)
+EVENTO andar 117 (24h): MORREU (nível 47, perto de ninguém, fazendo explorar, Devourer Log Energy Accuracy chão:29)
+EVENTO andar 117 (24h): MORREU (nível 47, perto de ninguém, fazendo explorar, Log Energy Accuracy chão:6)
+EVENTO andar 117 (24h): TRAVOU (morreu 12 vezes aqui (último: algo que não via)): desce pela escada
+JOGADOR andar=117 nome=24h nivel=47 vida=288 turnos=337 mortos=26 dado=9471 tomado=1364 mortes=12 itens=2 ouro=5276 seg=9
+EVENTO andar 118 (24i): bebeu Poção de Cura com 73/288 contra White Eye
+EVENTO andar 118 (24i): jogou potion of liquid flame em Tentacle
+EVENTO andar 118 (24i): MORREU (nível 47, perto de Tentacle, fazendo luta com Tentacle, CustomMob Eye Wanderer Log Energy Accuracy chão:29)
+EVENTO andar 118 (24i): MORREU (nível 48, perto de Unknown, fazendo luta com Unknown, CustomMob Log Energy Accuracy chão:8)
+EVENTO andar 118 (24i): ATAQUE SEM EFEITO contra succubus (herói 997, inimigo 1040, ação null, arma shortsword, fazendo luta com succubus)
+EVENTO andar 118 (24i): MORREU (nível 48, perto de evil eye, fazendo luta com evil eye, Eye CustomMob Log Energy Accuracy chão:14)
+EVENTO andar 118 (24i): MORREU (nível 48, perto de Dark Mimic, fazendo luta com Dark Mimic, CustomMob Log Energy Accuracy chão:14)
+EVENTO andar 118 (24i): comeu ration of food
+EVENTO andar 118 (24i): ABRIU porta trancada
+EVENTO andar 118 (24i): usou scroll of retribution contra ripper demon
+EVENTO andar 118 (24i): MORREU (nível 48, perto de White Eye, fazendo luta com White Eye, CustomMob RipperDemon Log Energy Accuracy chão:14)
+EVENTO andar 118 (24i): MORREU (nível 48, perto de Tentacle, fazendo luta com Tentacle, CustomMob Log Energy Accuracy chão:2)
+EVENTO andar 118 (24i): MORREU (nível 48, perto de Dark Mimic, fazendo luta com Dark Mimic, DemonSpawner CustomMob Log Energy Accuracy MagicCharge chão:1)
+EVENTO andar 118 (24i): MORREU (nível 48, perto de Dark Mimic, fazendo luta com Dark Mimic, DemonSpawner CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 118 (24i): comeu candy cane
+EVENTO andar 118 (24i): MORREU (nível 48, perto de Dark Mimic, fazendo luta com Dark Mimic, DemonSpawner CustomMob Log Energy Accuracy Recharging chão:1)
+EVENTO andar 118 (24i): MORREU (nível 48, perto de Dark Mimic, fazendo luta com Dark Mimic, DemonSpawner CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 118 (24i): bebeu Poção de Cura com 73/293 contra White Eye
+EVENTO andar 118 (24i): MORREU (nível 48, perto de Dark Mimic, fazendo luta com Dark Mimic, CustomMob Log Energy Accuracy Healing chão:1)
+EVENTO andar 118 (24i): MORREU (nível 48, perto de Dark Mimic, fazendo luta com Dark Mimic, CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 118 (24i): TRAVOU (morreu 12 vezes aqui (último: Dark Mimic)): desce pela escada
+JOGADOR andar=118 nome=24i nivel=48 vida=293 turnos=612 mortos=42 dado=15571 tomado=2106 mortes=12 itens=8 ouro=6591 seg=16
+EVENTO andar 119 (24j): TRAVOU (não conseguiu chegar à escada (alvo 223, herói em 1407)): desce pela escada
+JOGADOR andar=119 nome=24j nivel=48 vida=293 turnos=57 mortos=0 dado=40 tomado=0 mortes=0 itens=2 ouro=6591 seg=3
+EVENTO andar 120 (24k): TRAVOU (não conseguiu chegar à escada (alvo 280, herói em 1003)): desce pela escada
+JOGADOR andar=120 nome=24k nivel=48 vida=293 turnos=6 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=6591 seg=0
+EVENTO andar 121 (24u): jogou potion of frost em evil eye
+EVENTO andar 121 (24u): MORREU (nível 48, perto de evil eye, fazendo luta com evil eye, Eye Log Energy Accuracy chão:1)
+EVENTO andar 121 (24u): TRAVOU (não achou a escada para 24v): desce pela escada
+JOGADOR andar=121 nome=24u nivel=48 vida=293 turnos=80 mortos=6 dado=2616 tomado=139 mortes=1 itens=0 ouro=6591 seg=1
+EVENTO andar 122 (24v): MORREU (nível 48, perto de ninguém, fazendo explorar, Log Energy Accuracy chão:1)
+EVENTO andar 122 (24v): MORREU (nível 48, perto de Pesquisador, fazendo luta com Pesquisador, CustomMob CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 122 (24v): MORREU (nível 48, perto de Soldado, fazendo luta com Soldado, CustomMob CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 122 (24v): MORREU (nível 48, perto de Pesquisador, fazendo luta com Pesquisador, CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 122 (24v): MORREU (nível 48, perto de Soldado, fazendo luta com Soldado, CustomMob Log Energy Accuracy MagicCharge chão:1)
+EVENTO andar 122 (24v): MORREU (nível 49, perto de ninguém, fazendo luta com Devorador, Devourer Log Energy Accuracy chão:1)
+EVENTO andar 122 (24v): MORREU (nível 49, perto de ninguém, fazendo explorar, Log Energy Accuracy chão:6)
+EVENTO andar 122 (24v): MORREU (nível 49, perto de Soldado, fazendo luta com Soldado, CustomMob Log Energy Accuracy MagicCharge chão:1)
+EVENTO andar 122 (24v): MORREU (nível 49, perto de Máquina de Guerra avariada, fazendo luta com Supressor, CustomMob Wanderer Log Energy Accuracy chão:1)
+EVENTO andar 122 (24v): MORREU (nível 49, perto de ripper demon, fazendo luta com ripper demon, CustomMob RipperDemon Wanderer Log Energy Accuracy chão:1)
+EVENTO andar 122 (24v): MORREU (nível 49, perto de Máquina de Guerra avariada, fazendo luta com Máquina de Guerra avariada, CustomMob Wanderer Log Energy Accuracy chão:1)
+EVENTO andar 122 (24v): MORREU (nível 49, perto de Supressor, fazendo luta com Supressor, CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 122 (24v): TRAVOU (morreu 12 vezes aqui (último: Supressor)): desce pela escada
+JOGADOR andar=122 nome=24v nivel=49 vida=299 turnos=115 mortos=7 dado=3318 tomado=1094 mortes=12 itens=0 ouro=6591 seg=5
+EVENTO andar 123 (24l): bebeu potion of strength
+EVENTO andar 123 (24l): MORREU (nível 50, perto de Soldado, fazendo luta com Soldado, CustomMob RipperDemon Log Energy Accuracy chão:6)
+EVENTO andar 123 (24l): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 123 (24l): mochila (38/41): ScaleArmor PlateArmor ForceCube WandOfBlastWave WandOfMagicMissile WandOfMagicMissile Vampire ChaliceOfBlood HornOfPlenty UnstableSpellbook PotionOfMindVision PotionOfLevitation PotionOfPurity ElixirOfMight Seed Seed Seed ScrollOfRemoveCurse StoneOfFlock Ankh Ankh Ankh Ankh Stylus Torch TrinketCatalyst Gear TeleportRune Fragments Bomb Flashbang SpiritBow LiquidMetal Recycle Bait CeremonialCandle Waterskin VelvetPouch(19) fome=450
+EVENTO andar 123 (24l): comeu ration of food
+EVENTO andar 123 (24l): MORREU (nível 50, perto de Soldado, fazendo luta com Soldado, CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 123 (24l): MORREU (nível 50, perto de ripper demon, fazendo explorar, RipperDemon Log Energy Accuracy chão:1)
+EVENTO andar 123 (24l): MORREU (nível 50, perto de Supressor, fazendo luta com Supressor, CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 123 (24l): MORREU (nível 50, perto de Supressor, fazendo luta com Supressor, CustomMob Log Energy Accuracy MagicCharge chão:1)
+EVENTO andar 123 (24l): MORREU (nível 50, perto de Supressor, fazendo luta com Supressor, CustomMob Log Energy Accuracy MagicCharge chão:1)
+EVENTO andar 123 (24l): MORREU (nível 50, perto de Supressor, fazendo luta com Supressor, CustomMob CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 123 (24l): MORREU (nível 50, perto de Supressor, fazendo luta com Supressor, CustomMob CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 123 (24l): MORREU (nível 50, perto de ninguém, fazendo explorar, Log Energy Accuracy Bless chão:1)
+EVENTO andar 123 (24l): MORREU (nível 50, perto de Soldado, fazendo luta com Soldado, CustomMob Log Energy Accuracy Bless chão:1)
+EVENTO andar 123 (24l): comeu ration of food
+EVENTO andar 123 (24l): MORREU (nível 50, perto de ninguém, fazendo explorar, Log Energy Accuracy Bless chão:20)
+EVENTO andar 123 (24l): MORREU (nível 50, perto de ripper demon, fazendo luta com demon spawner, RipperDemon RipperDemon RipperDemon Log Energy Accuracy chão:1)
+EVENTO andar 123 (24l): TRAVOU (morreu 12 vezes aqui (último: ripper demon)): desce pela escada
+JOGADOR andar=123 nome=24l nivel=50 vida=305 turnos=329 mortos=30 dado=11873 tomado=1465 mortes=12 itens=9 ouro=7293 seg=11
+EVENTO andar 124 (24m): MORREU (nível 50, perto de Tanque, fazendo luta com Tanque, CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 124 (24m): MORREU (nível 50, perto de ninguém, fazendo explorar, Log Energy Accuracy chão:1)
+EVENTO andar 124 (24m): MORREU (nível 50, perto de ninguém, fazendo explorar, Log Energy Accuracy Bless chão:1)
+EVENTO andar 124 (24m): MORREU (nível 50, perto de Devorador, fazendo luta com Devorador, Devourer Log Energy Accuracy Bless chão:29)
+EVENTO andar 124 (24m): MORREU (nível 50, perto de Devorador, fazendo luta com Devorador, Devourer Log Energy Accuracy Bless MagicCharge chão:29)
+EVENTO andar 124 (24m): MORREU (nível 50, perto de Devorador, fazendo luta com Devorador, Devourer Log Energy Accuracy chão:29)
+EVENTO andar 124 (24m): MORREU (nível 50, perto de ripper demon, fazendo explorar, RipperDemon Log Energy Accuracy chão:1)
+EVENTO andar 124 (24m): MORREU (nível 50, perto de ripper demon, fazendo luta com ripper demon, RipperDemon RipperDemon Log Energy Accuracy chão:1)
+EVENTO andar 124 (24m): MORREU (nível 50, perto de Tanque, fazendo luta com Tanque, Devourer CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 124 (24m): comeu ration of food
+EVENTO andar 124 (24m): MORREU (nível 50, perto de Soldado, fazendo luta com Soldado, CustomMob Log Energy Accuracy chão:6)
+EVENTO andar 124 (24m): MORREU (nível 50, perto de ninguém, fazendo pegar item, Log Energy Accuracy chão:1)
+EVENTO andar 124 (24m): MORREU (nível 50, perto de ninguém, fazendo luta com Supressor, CustomMob Log Energy Accuracy chão:29)
+EVENTO andar 124 (24m): TRAVOU (morreu 12 vezes aqui (último: algo que não via)): desce pela escada
+JOGADOR andar=124 nome=24m nivel=50 vida=305 turnos=307 mortos=19 dado=9127 tomado=1326 mortes=12 itens=4 ouro=8424 seg=9
+EVENTO andar 125 (24n): comprou ration of food por 750
+EVENTO andar 125 (24n): comprou ration of food por 750
+EVENTO andar 125 (24n): comprou elixir of might por 2250
+EVENTO andar 125 (24n): comprou scroll of upgrade por 3000
+EVENTO andar 125 (24n): comprou Fragmentos por 875
+EVENTO andar 125 (24n): mochila cheia: largou plate armor of swiftness
+EVENTO andar 125 (24n): melhorou leather armor para +17
+EVENTO andar 125 (24n): ABRIU porta trancada
+EVENTO andar 125 (24n): bebeu potion of strength
+EVENTO andar 125 (24n): desmontou itens: +13 fragmentos (tem 99)
+EVENTO andar 125 (24n): MORREU (nível 50, perto de ninguém, fazendo esperar, SalvageBench Log Energy Accuracy chão:14)
+EVENTO andar 125 (24n): MORREU (nível 50, perto de ripper demon, fazendo luta com ripper demon, RipperDemon SalvageBench Log Energy Accuracy chão:14)
+EVENTO andar 125 (24n): comeu ration of food
+EVENTO andar 125 (24n): MORREU (nível 50, perto de ripper demon, fazendo luta com ripper demon, RipperDemon RipperDemon Log Energy Accuracy ParalysisResist chão:6)
+EVENTO andar 125 (24n): jogou potion of liquid flame em demon spawner
+EVENTO andar 125 (24n): MORREU (nível 50, perto de demon spawner, fazendo luta com ripper demon, DemonSpawner CustomMob Log Energy Accuracy MagicCharge chão:1)
+EVENTO andar 125 (24n): MORREU (nível 50, perto de demon spawner, fazendo luta com demon spawner, DemonSpawner CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 125 (24n): MORREU (nível 50, perto de ninguém, fazendo esperar, DemonSpawner CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 125 (24n): MORREU (nível 50, perto de ninguém, fazendo esperar, DemonSpawner CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 125 (24n): MORREU (nível 50, perto de ninguém, fazendo esperar, DemonSpawner CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 125 (24n): MORREU (nível 50, perto de ninguém, fazendo esperar, DemonSpawner CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 125 (24n): MORREU (nível 50, perto de ninguém, fazendo esperar, DemonSpawner CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 125 (24n): MORREU (nível 50, perto de ninguém, fazendo esperar, DemonSpawner CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 125 (24n): MORREU (nível 50, perto de ripper demon, fazendo luta com ripper demon, DemonSpawner RipperDemon CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 125 (24n): TRAVOU (morreu 12 vezes aqui (último: ripper demon)): desce pela escada
+JOGADOR andar=125 nome=24n nivel=50 vida=305 turnos=385 mortos=18 dado=5785 tomado=1273 mortes=12 itens=2 ouro=799 seg=18
+EVENTO andar 126 (24o): MORREU (nível 50, perto de Pesquisador, fazendo esperar, CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 126 (24o): MORREU (nível 50, perto de Pesquisador, fazendo esperar, CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 126 (24o): MORREU (nível 50, perto de Pesquisador, fazendo esperar, CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 126 (24o): MORREU (nível 50, perto de Pesquisador, fazendo esperar, CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 126 (24o): MORREU (nível 50, perto de Pesquisador, fazendo esperar, CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 126 (24o): MORREU (nível 50, perto de Pesquisador, fazendo esperar, CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 126 (24o): MORREU (nível 50, perto de Pesquisador, fazendo esperar, CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 126 (24o): MORREU (nível 50, perto de Pesquisador, fazendo esperar, CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 126 (24o): MORREU (nível 50, perto de Pesquisador, fazendo esperar, CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 126 (24o): MORREU (nível 50, perto de Pesquisador, fazendo esperar, CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 126 (24o): MORREU (nível 50, perto de Pesquisador, fazendo esperar, CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 126 (24o): MORREU (nível 50, perto de Pesquisador, fazendo esperar, CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 126 (24o): TRAVOU (morreu 12 vezes aqui (último: Pesquisador)): desce pela escada
+JOGADOR andar=126 nome=24o nivel=50 vida=305 turnos=78 mortos=0 dado=0 tomado=919 mortes=12 itens=0 ouro=799 seg=6
+EVENTO andar 127 (24p): MORREU (nível 50, perto de evil eye, fazendo luta com evil eye, Eye RipperDemon Log Energy Accuracy chão:9)
+EVENTO andar 127 (24p): MORREU (nível 50, perto de Unknown, fazendo luta com Unknown, CustomMob Log Energy Accuracy chão:29)
+EVENTO andar 127 (24p): comeu ration of food
+EVENTO andar 127 (24p): MORREU (nível 50, perto de demon spawner, fazendo luta com demon spawner, DemonSpawner RipperDemon RipperDemon RipperDemon Log Energy Accuracy chão:1)
+EVENTO andar 127 (24p): MORREU (nível 50, perto de ripper demon, fazendo luta com ripper demon, RipperDemon RipperDemon Log Energy Accuracy Bless chão:1)
+EVENTO andar 127 (24p): MORREU (nível 50, perto de ninguém, fazendo pegar item, Log Energy Accuracy Bless chão:1)
+EVENTO andar 127 (24p): MORREU (nível 50, perto de ninguém, fazendo explorar, Log Energy Accuracy Bless chão:1)
+EVENTO andar 127 (24p): MORREU (nível 50, perto de ninguém, fazendo explorar, Log Energy Accuracy Bless chão:1)
+EVENTO andar 127 (24p): MORREU (nível 50, perto de Tentacle, fazendo luta com Tentacle, CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 127 (24p): MORREU (nível 50, perto de Dark Mimic, fazendo luta com summoned guardian, CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 127 (24p): MORREU (nível 50, perto de Dark Mimic, fazendo luta com Dark Mimic, CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 127 (24p): MORREU (nível 50, perto de Dark Mimic, fazendo luta com Dark Mimic, CustomMob CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 127 (24p): MORREU (nível 50, perto de Dark Mimic, fazendo luta com Dark Mimic, CustomMob CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 127 (24p): TRAVOU (morreu 12 vezes aqui (último: Dark Mimic)): desce pela escada
+JOGADOR andar=127 nome=24p nivel=50 vida=305 turnos=194 mortos=23 dado=9049 tomado=1375 mortes=12 itens=1 ouro=799 seg=7
+EVENTO andar 128 (24q): MORREU (nível 50, perto de Unknown, fazendo luta com Unknown, CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 128 (24q): MORREU (nível 50, perto de Unknown, fazendo luta com Unknown, CustomMob RipperDemon Log Energy Accuracy chão:1)
+EVENTO andar 128 (24q): jogou potion of liquid flame em evil eye
+EVENTO andar 128 (24q): jogou potion of frost em evil eye
+EVENTO andar 128 (24q): comeu ration of food
+EVENTO andar 128 (24q): MORREU (nível 50, perto de Dark Mimic, fazendo luta com Dark Mimic, CustomMob Log Energy Accuracy LightStep chão:1)
+EVENTO andar 128 (24q): MORREU (nível 50, perto de Dark Mimic, fazendo luta com Dark Mimic, CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 128 (24q): MORREU (nível 50, perto de Unknown, fazendo luta com Unknown, CustomMob CustomMob Log Energy Accuracy chão:6)
+EVENTO andar 128 (24q): MORREU (nível 50, perto de Dark Mimic, fazendo luta com Dark Mimic, CustomMob Log Energy Accuracy chão:6)
+EVENTO andar 128 (24q): MORREU (nível 50, perto de Dark Mimic, fazendo luta com Dark Mimic, CustomMob Log Energy Accuracy chão:6)
+EVENTO andar 128 (24q): MORREU (nível 50, perto de mimic, fazendo luta com mimic, Mimic CustomMob CustomMob Log Energy Accuracy chão:19)
+EVENTO andar 128 (24q): MORREU (nível 50, perto de mimic, fazendo luta com mimic, Mimic CustomMob CustomMob Log Energy Accuracy chão:19)
+EVENTO andar 128 (24q): MORREU (nível 50, perto de Pesquisador, fazendo luta com Pesquisador, CustomMob Log Energy Accuracy chão:19)
+EVENTO andar 128 (24q): MORREU (nível 50, perto de ripper demon, fazendo luta com demon spawner, DemonSpawner RipperDemon Log Energy Accuracy MagicCharge chão:1)
+EVENTO andar 128 (24q): MORREU (nível 50, perto de ripper demon, fazendo luta com demon spawner, RipperDemon RipperDemon RipperDemon RipperDemon RipperDemon RipperDemon Log Energy Accuracy chão:1)
+EVENTO andar 128 (24q): TRAVOU (morreu 12 vezes aqui (último: ripper demon)): desce pela escada
+JOGADOR andar=128 nome=24q nivel=50 vida=305 turnos=407 mortos=28 dado=12008 tomado=1492 mortes=12 itens=7 ouro=1489 seg=10
+EVENTO andar 129 (24r): MORREU (nível 50, perto de Unknown, fazendo luta com Unknown, CustomMob Log Energy Accuracy MagicCharge chão:1)
+EVENTO andar 129 (24r): MORREU (nível 50, perto de Dark Mimic, fazendo luta com Dark Mimic, CustomMob Log Energy Accuracy chão:19)
+EVENTO andar 129 (24r): comeu ration of food
+EVENTO andar 129 (24r): MORREU (nível 50, perto de Dark Mimic, fazendo luta com Dark Mimic, CustomMob Log Energy Accuracy chão:19)
+EVENTO andar 129 (24r): MORREU (nível 50, perto de Dark Mimic, fazendo luta com Dark Mimic, CustomMob Log Energy Accuracy chão:19)
+EVENTO andar 129 (24r): MORREU (nível 50, perto de ripper demon, fazendo luta com Unknown, RipperDemon Log Energy Accuracy chão:1)
+EVENTO andar 129 (24r): MORREU (nível 50, perto de Tentacle, fazendo luta com Tentacle, CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 129 (24r): MORREU (nível 50, perto de evil eye, fazendo luta com evil eye, Eye Log Energy Accuracy chão:1)
+EVENTO andar 129 (24r): MORREU (nível 50, perto de ninguém, fazendo pegar item, Log Energy Accuracy chão:1)
+EVENTO andar 129 (24r): MORREU (nível 50, perto de Dark Mimic, fazendo luta com Dark Mimic, Mimic CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 129 (24r): MORREU (nível 50, perto de ripper demon, fazendo luta com ripper demon, Mimic RipperDemon CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 129 (24r): MORREU (nível 50, perto de Dark Mimic, fazendo luta com Dark Mimic, Mimic CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 129 (24r): MORREU (nível 50, perto de Dark Mimic, fazendo luta com Dark Mimic, Mimic CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 129 (24r): TRAVOU (morreu 12 vezes aqui (último: Dark Mimic)): desce pela escada
+JOGADOR andar=129 nome=24r nivel=50 vida=305 turnos=230 mortos=11 dado=5914 tomado=1191 mortes=12 itens=2 ouro=1489 seg=7
+EVENTO andar 130 (24s): foi ao povoado Emain Ard
+JOGADOR andar=130 nome=24s nivel=50 vida=305 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1489 seg=0
+EVENTO andar 0 (EmainArd): CUMPRIU missão de Rei Conaire
+EVENTO andar 0 (EmainArd): melhorou shortsword para +18
+EVENTO andar 0 (EmainArd): voltou do povoado
+JOGADOR andar=0 nome=EmainArd nivel=50 vida=305 turnos=23 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1489 seg=0
+EVENTO andar 130 (24s): voltou para um andar já visitado
+EVENTO andar 130 (24s): melhorou leather armor para +18
+EVENTO andar 130 (24s): MORREU (nível 50, perto de ripper demon, fazendo luta com ripper demon, DemonSpawner RipperDemon RipperDemon RipperDemon Log Energy Accuracy chão:6)
+EVENTO andar 130 (24s): MORREU (nível 50, perto de ripper demon, fazendo luta com ripper demon, RipperDemon RipperDemon RipperDemon RipperDemon RipperDemon Log Energy Accuracy chão:20)
+EVENTO andar 130 (24s): comeu mystery meat
+EVENTO andar 130 (24s): MORREU (nível 50, perto de ripper demon, fazendo luta com ripper demon, RipperDemon RipperDemon RipperDemon Eye RipperDemon Log Energy Accuracy chão:20)
+EVENTO andar 130 (24s): MORREU (nível 50, perto de ripper demon, fazendo luta com ripper demon, RipperDemon RipperDemon Eye Log Energy Accuracy chão:20)
+EVENTO andar 130 (24s): MORREU (nível 50, perto de ninguém, fazendo explorar, Log Energy Accuracy chão:1)
+EVENTO andar 130 (24s): MORREU (nível 50, perto de Unknown, fazendo luta com Unknown, CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 130 (24s): MORREU (nível 50, perto de Unknown, fazendo luta com Unknown, CustomMob Log Energy Accuracy chão:29)
+EVENTO andar 130 (24s): ABRIU porta trancada
+EVENTO andar 130 (24s): comeu ration of food
+EVENTO andar 130 (24s): MORREU (nível 50, perto de Pesquisador, fazendo luta com Pesquisador, CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 130 (24s): MORREU (nível 50, perto de Pesquisador, fazendo luta com Pesquisador, CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 130 (24s): MORREU (nível 50, perto de Pesquisador, fazendo luta com Pesquisador, CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 130 (24s): MORREU (nível 50, perto de ninguém, fazendo pegar item, Log Energy Accuracy chão:1)
+EVENTO andar 130 (24s): MORREU (nível 50, perto de ninguém, fazendo explorar, Log Energy Accuracy chão:1)
+EVENTO andar 130 (24s): TRAVOU (morreu 12 vezes aqui (último: algo que não via)): desce pela escada
+JOGADOR andar=130 nome=24s nivel=50 vida=305 turnos=297 mortos=21 dado=7309 tomado=1295 mortes=12 itens=2 ouro=2118 seg=9
+EVENTO andar 131 (24t): MORREU (nível 50, perto de Unknown, fazendo luta com Unknown, CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 131 (24t): MORREU (nível 50, perto de evil eye, fazendo luta com evil eye, Eye Log Energy Accuracy chão:1)
+EVENTO andar 131 (24t): MORREU (nível 50, perto de Dark Mimic, fazendo luta com Dark Mimic, CustomMob Log Energy Accuracy MagicCharge chão:1)
+EVENTO andar 131 (24t): MORREU (nível 50, perto de Dark Mimic, fazendo luta com Dark Mimic, CustomMob CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 131 (24t): MORREU (nível 50, perto de Dark Mimic, fazendo luta com Dark Mimic, CustomMob CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 131 (24t): MORREU (nível 50, perto de Dark Mimic, fazendo luta com Dark Mimic, CustomMob CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 131 (24t): MORREU (nível 50, perto de Tentacle, fazendo luta com Tentacle, CustomMob Log Energy Accuracy MagicCharge chão:1)
+EVENTO andar 131 (24t): MORREU (nível 50, perto de Pesquisador, fazendo luta com Pesquisador, Log Energy Accuracy chão:1)
+EVENTO andar 131 (24t): MORREU (nível 50, perto de Pesquisador, fazendo luta com Pesquisador, CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 131 (24t): TRAVOU (não achou a escada para 24z3): desce pela escada
+JOGADOR andar=131 nome=24t nivel=50 vida=305 turnos=200 mortos=6 dado=3415 tomado=895 mortes=9 itens=0 ouro=2118 seg=4
+EVENTO andar 132 (24z3): MORREU (nível 50, perto de Devorador, fazendo luta com Devorador, Devourer Log Energy Accuracy MagicCharge chão:1)
+EVENTO andar 132 (24z3): MORREU (nível 50, perto de ninguém, fazendo pisar no capim (sementes), Log Energy Accuracy chão:2)
+EVENTO andar 132 (24z3): MORREU (nível 50, perto de ninguém, fazendo esperar, Devourer Log Energy Accuracy chão:1)
+EVENTO andar 132 (24z3): MORREU (nível 50, perto de ninguém, fazendo esperar, Devourer Log Energy Accuracy chão:1)
+EVENTO andar 132 (24z3): MORREU (nível 50, perto de ninguém, fazendo esperar, Devourer Log Energy Accuracy chão:1)
+EVENTO andar 132 (24z3): MORREU (nível 50, perto de ninguém, fazendo esperar, Devourer Log Energy Accuracy chão:1)
+EVENTO andar 132 (24z3): comeu candy cane
+EVENTO andar 132 (24z3): MORREU (nível 50, perto de ninguém, fazendo esperar, Devourer Log Energy Accuracy chão:1)
+EVENTO andar 132 (24z3): MORREU (nível 50, perto de ninguém, fazendo esperar, Devourer Log Energy Accuracy chão:1)
+EVENTO andar 132 (24z3): TRAVOU (não conseguiu chegar à escada (alvo 826, herói em 842)): desce pela escada
+JOGADOR andar=132 nome=24z3 nivel=50 vida=305 turnos=68 mortos=0 dado=182 tomado=636 mortes=8 itens=0 ouro=2118 seg=3
+EVENTO andar 133 (24z4): MORREU (nível 50, perto de giant piranha, fazendo luta com giant piranha, Piranha Piranha Log Energy Accuracy chão:14)
+EVENTO andar 133 (24z4): MORREU (nível 50, perto de giant piranha, fazendo luta com giant piranha, Piranha Piranha Log Energy Accuracy chão:14)
+EVENTO andar 133 (24z4): MORREU (nível 50, perto de giant piranha, fazendo luta com giant piranha, Piranha Piranha Log Energy Accuracy chão:14)
+EVENTO andar 133 (24z4): MORREU (nível 50, perto de giant piranha, fazendo luta com giant piranha, Piranha Piranha Piranha Log Energy Accuracy chão:14)
+EVENTO andar 133 (24z4): MORREU (nível 50, perto de giant piranha, fazendo luta com giant piranha, Piranha Piranha Log Energy Accuracy chão:14)
+EVENTO andar 133 (24z4): MORREU (nível 50, perto de giant piranha, fazendo luta com giant piranha, Piranha Piranha Log Energy Accuracy chão:14)
+EVENTO andar 133 (24z4): MORREU (nível 50, perto de giant piranha, fazendo luta com giant piranha, Piranha Piranha Log Energy Accuracy chão:14)
+EVENTO andar 133 (24z4): MORREU (nível 50, perto de giant piranha, fazendo luta com giant piranha, Piranha Piranha Log Energy Accuracy chão:14)
+EVENTO andar 133 (24z4): MORREU (nível 50, perto de giant piranha, fazendo luta com giant piranha, Piranha Log Energy Accuracy chão:14)
+EVENTO andar 133 (24z4): MORREU (nível 50, perto de Dark Mimic, fazendo luta com Dark Mimic, CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 133 (24z4): MORREU (nível 50, perto de Dark Mimic, fazendo luta com Dark Mimic, CustomMob Log Energy Accuracy chão:1)
+EVENTO andar 133 (24z4): MORREU (nível 50, perto de Dark Mimic, fazendo luta com Dark Mimic, CustomMob RipperDemon Log Energy Accuracy chão:1)
+EVENTO andar 133 (24z4): TRAVOU (morreu 12 vezes aqui (último: Dark Mimic)): desce pela escada
+JOGADOR andar=133 nome=24z4 nivel=50 vida=305 turnos=187 mortos=13 dado=5856 tomado=1216 mortes=12 itens=1 ouro=2118 seg=6
+EVENTO andar 134 (24z5): MORREU (nível 50, perto de Fdragon, fazendo fugir do gás/fogo, Log Energy Accuracy chão:1)
+EVENTO andar 134 (24z5): MORREU (nível 50, perto de Dark Mimic, fazendo luta com Dark Mimic, RipperDemon CustomMob Log Energy Accuracy chão:6)
+EVENTO andar 134 (24z5): comeu candy cane
+EVENTO andar 134 (24z5): MORREU (nível 50, perto de ripper demon, fazendo luta com ripper demon, RipperDemon RipperDemon CustomMob Log Energy Accuracy Recharging chão:6)
+EVENTO andar 134 (24z5): MORREU (nível 50, perto de ripper demon, fazendo luta com ripper demon, RipperDemon RipperDemon RipperDemon CustomMob Log Energy Accuracy chão:6)
+EVENTO andar 134 (24z5): MORREU (nível 50, perto de Dark Mimic, fazendo luta com Dark Mimic, RipperDemon CustomMob Log Energy Accuracy chão:6)
+EVENTO andar 134 (24z5): MORREU (nível 50, perto de Dark Mimic, fazendo luta com Dark Mimic, RipperDemon CustomMob Log Energy Accuracy chão:6)
+EVENTO andar 134 (24z5): MORREU (nível 50, perto de ripper demon, fazendo luta com demon spawner, RipperDemon RipperDemon RipperDemon RipperDemon RipperDemon RipperDemon RipperDemon Log Energy Accuracy chão:1)
+EVENTO andar 134 (24z5): MORREU (nível 50, perto de ripper demon, fazendo luta com ripper demon, RipperDemon RipperDemon RipperDemon RipperDemon RipperDemon RipperDemon RipperDemon Log Energy Accuracy chão:1)
+EVENTO andar 134 (24z5): MORREU (nível 50, perto de ripper demon, fazendo luta com ripper demon, RipperDemon RipperDemon Log Energy Accuracy chão:1)
+EVENTO andar 134 (24z5): MORREU (nível 50, perto de ninguém, fazendo explorar, Log Energy Accuracy chão:1)
+EVENTO andar 134 (24z5): MORREU (nível 50, perto de ninguém, fazendo pegar item, Log Energy Accuracy chão:1)
+EVENTO andar 134 (24z5): MORREU (nível 50, perto de ninguém, fazendo explorar, Log Energy Accuracy chão:2)
+EVENTO andar 134 (24z5): TRAVOU (morreu 12 vezes aqui (último: algo que não via)): desce pela escada
+JOGADOR andar=134 nome=24z5 nivel=50 vida=305 turnos=238 mortos=21 dado=7403 tomado=1265 mortes=12 itens=2 ouro=2477 seg=8
+EVENTO andar 135 (24z6): comprou ration of food por 750
+EVENTO andar 135 (24z6): comprou ration of food por 750
+EVENTO andar 135 (24z6): comprou Fragmentos por 875
+EVENTO andar 135 (24z6): MORREU (nível 50, perto de scorpio, fazendo luta com scorpio, Scorpio Log Energy Accuracy chão:1)
+EVENTO andar 135 (24z6): MORREU (nível 50, perto de scorpio, fazendo luta com scorpio, Scorpio Log Energy Accuracy chão:1)
+EVENTO andar 135 (24z6): MORREU (nível 50, perto de ninguém, fazendo explorar, Scorpio Log Energy Accuracy chão:1)
+EVENTO andar 135 (24z6): MORREU (nível 50, perto de ninguém, fazendo explorar, Scorpio Log Energy Accuracy chão:1)
+EVENTO andar 135 (24z6): MORREU (nível 50, perto de Olho do Abismo, fazendo luta com Olho do Abismo, AbyssEye Log Energy Accuracy chão:1)
+EVENTO andar 135 (24z6): MORREU (nível 50, perto de Olho do Abismo, fazendo luta com Olho do Abismo, AbyssEye Log Energy Accuracy chão:1)
+EVENTO andar 135 (24z6): MORREU (nível 50, perto de ninguém, fazendo luta com Fdragon, Log Energy Accuracy chão:1)
+EVENTO andar 135 (24z6): MORREU (nível 50, perto de evil eye, fazendo luta com evil eye, Eye Log Energy Accuracy chão:1)
+EVENTO andar 135 (24z6): MORREU (nível 50, perto de ripper demon, fazendo luta com ripper demon, RipperDemon Log Energy Accuracy chão:20)
+EVENTO andar 135 (24z6): MORREU (nível 50, perto de ripper demon, fazendo luta com ripper demon, RipperDemon RipperDemon Log Energy Accuracy chão:20)
+EVENTO andar 135 (24z6): MORREU (nível 50, perto de ripper demon, fazendo luta com ripper demon, RipperDemon Log Energy Accuracy chão:1)
+EVENTO andar 135 (24z6): MORREU (nível 50, perto de Dark Mimic, fazendo luta com Dark Mimic, CustomMob Log Energy Accuracy chão:20)
+EVENTO andar 135 (24z6): TRAVOU (morreu 12 vezes aqui (último: Dark Mimic)): desce pela escada
+JOGADOR andar=135 nome=24z6 nivel=50 vida=305 turnos=147 mortos=8 dado=3735 tomado=1139 mortes=12 itens=1 ouro=102 seg=4
+EVENTO andar 136 (25): MORREU (nível 50, perto de ninguém, fazendo explorar, BrightFist YogDzewa Log Energy Accuracy LockedFloor Blindness chão:14)
+EVENTO andar 136 (25): MORREU (nível 50, perto de bright fist, fazendo luta com bright fist, BrightFist YogDzewa YogRipper Log Energy Accuracy LockedFloor chão:1)
+EVENTO andar 136 (25): MORREU (nível 50, perto de bright fist, fazendo luta com bright fist, BrightFist YogDzewa YogRipper Log Energy Accuracy LockedFloor chão:1)
+EVENTO andar 136 (25): MORREU (nível 50, perto de bright fist, fazendo luta com bright fist, BrightFist YogDzewa YogRipper Log Energy Accuracy LockedFloor chão:1)
+EVENTO andar 136 (25): MORREU (nível 50, perto de bright fist, fazendo luta com bright fist, BrightFist YogDzewa YogRipper Log Energy Accuracy LockedFloor chão:1)
+EVENTO andar 136 (25): MORREU (nível 50, perto de ripper demon, fazendo luta com ripper demon, YogRipper BrightFist YogDzewa YogRipper Log Energy Accuracy LockedFloor chão:1)
+EVENTO andar 136 (25): MORREU (nível 50, perto de bright fist, fazendo luta com bright fist, BrightFist YogDzewa YogRipper Log Energy Accuracy LockedFloor chão:1)
+EVENTO andar 136 (25): MORREU (nível 50, perto de bright fist, fazendo luta com bright fist, BrightFist YogDzewa YogRipper Log Energy Accuracy LockedFloor chão:1)
+EVENTO andar 136 (25): MORREU (nível 50, perto de bright fist, fazendo luta com bright fist, BrightFist YogDzewa YogRipper YogRipper Log Energy Accuracy LockedFloor chão:1)
+EVENTO andar 136 (25): MORREU (nível 50, perto de bright fist, fazendo luta com bright fist, BrightFist YogDzewa YogRipper YogRipper Log Energy Accuracy LockedFloor chão:1)
+EVENTO andar 136 (25): MORREU (nível 50, perto de bright fist, fazendo luta com bright fist, BrightFist YogDzewa YogRipper YogRipper Log Energy Accuracy LockedFloor chão:1)
+EVENTO andar 136 (25): MORREU (nível 50, perto de bright fist, fazendo luta com bright fist, BrightFist YogDzewa YogRipper YogRipper Log Energy Accuracy LockedFloor chão:1)
+EVENTO andar 136 (25): TRAVOU (morreu 12 vezes aqui (último: bright fist)): desce pela escada
+JOGADOR andar=136 nome=25 nivel=50 vida=305 turnos=121 mortos=5 dado=1843 tomado=1039 mortes=12 itens=0 ouro=102 seg=5
+JOGADOR chegou ao último andar 26
+EVENTO andar 137 (26): comeu ration of food
+EVENTO PRESO FORA DO JOGO em AmuletScene: [SHPD Render Thread] james.Explorador.step:149 james.Explorador.frame:118 james.AutoTest.step:483 james.AutoTest.frame:52 [SHPD Actor Thread] actors.Actor.process:309 scenes.GameScene$2.run:716
+EVENTO PRESO FORA DO JOGO em AmuletScene: [SHPD Render Thread] james.Explorador.step:149 james.Explorador.frame:118 james.AutoTest.step:483 james.AutoTest.frame:52 [SHPD Actor Thread] actors.Actor.process:309 scenes.GameScene$2.run:716
+EVENTO PRESO FORA DO JOGO em AmuletScene: [SHPD Render Thread] james.Explorador.step:149 james.Explorador.frame:118 james.AutoTest.step:483 james.AutoTest.frame:52 [SHPD Actor Thread] actors.Actor.process:309 scenes.GameScene$2.run:716
+JOGADOR andar=137 nome=26 nivel=50 vida=305 turnos=35 mortos=0 dado=0 tomado=0 mortes=0 itens=1 ouro=102 seg=6108
+JOGADOR fim (tempo acabou) ARCHER andar=137 nivel=50 mortes=638 primeira_morte_andar=8 faltou_comida=19 missoes=11/11 gastou=39575 vendeu=743 runa=141 desmontou=40 forjou=6 poderes={Tiro Perfurante=351} alquimia={} sem_tempo={luta com golem=1; luta com Médico=2; luta com necromancer=153; luta com Hunter Gnoll=19; explorar=74; fugir do gás/fogo=4; luta com Monge Gélido=3; luta com succubus=25; luta com Matriarca das Teias=1; luta com Colosso de Bronze=1; luta com Quebra-Rochas=1; luta com Tentacle=3; luta com giant piranha=11; luta com Carcereiro Incendiário=26; luta com Escorpião Infernal=34; ir ao caldeirão=237; luta com wraith=277; descer=514; luta com marsupial rat=1; luta com dwarven ghoul=40; luta com dwarf warlock=114; luta com DM-101=7; luta com cave spinner=7; luta com Pesquisador=72; luta com Taur=3; luta com Old Dwarf=1; pegar item=37; luta com dwarf monk=5; luta com Ghostly Guard=1; luta com Vampire=7; luta com vampire bat=2; luta com ripper demon=3; luta com Fighter=1; luta com evil eye=5; luta com prison guard=1; luta com necromancer's skeleton=2; luta com Lizard Man=1; luta com Master=1; abrir porta trancada=1; pisar no capim (sementes)=5; luta com swarm of flies=11; luta com gnoll brute=1; ir à bancada=54; luta com Aranha tecelã=2; luta com Goblin=5} portas=72 sementes=27 minutos=120 build=shortsword +18 | leather armor +18
+AVISO erros registrados no teste: 0
+FIM
