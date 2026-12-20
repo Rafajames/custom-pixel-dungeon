@@ -131,7 +131,7 @@ public class InterlevelScene extends PixelScene {
 					loadingDepth = Dungeon.layout.getDungeon().get(curTransition.destLevel).getDepth();
 					if (Statistics.deepestFloor >= loadingDepth) {
 						fadeTime = FAST_FADE;
-					} else if (Dungeon.layout.getDungeon().get(Dungeon.levelName).getBoss()) {
+					} else if (Dungeon.bossLevel()) {
 						fadeTime = SLOW_FADE;
 					}
 				}
@@ -431,11 +431,23 @@ public class InterlevelScene extends PixelScene {
 				addLevelToVisited();
 			}
 
-			LevelTransition destTransition = level.getTransition(curTransition.destType, curTransition.departLevel);
+			int arrival = arrivalCell(level, curTransition.destType, curTransition.departLevel);
 			curTransition = null;
-			Dungeon.switchLevel( level, destTransition.cell() );
+			Dungeon.switchLevel( level, arrival );
 		}
 
+	}
+
+	// Acha onde o herói aparece no andar de destino. Se o andar não tem a saída exata
+	// (ex.: nível carregado de outra origem), usa a entrada mais próxima do mesmo tipo
+	// em vez de quebrar o jogo com NullPointerException.
+	private static int arrivalCell(Level level, LevelTransition.Type type, String from) {
+		LevelTransition t = level.getTransition(type, from);
+		if (t == null) t = level.getTransition(type);
+		if (t == null) t = level.getTransition(null);
+		if (t != null) return t.cell();
+		System.out.println("TRANSICAO sem saida em " + Dungeon.levelName + " (tipo " + type + ", vinha de " + from + "): usa a entrada padrão");
+		return level.entrance();
 	}
 
 	private void fall() throws IOException {
@@ -472,9 +484,9 @@ public class InterlevelScene extends PixelScene {
 			addLevelToVisited();
 		}
 
-		LevelTransition destTransition = level.getTransition(curTransition.destType, curTransition.departLevel);
+		int arrival = arrivalCell(level, curTransition.destType, curTransition.departLevel);
 		curTransition = null;
-		Dungeon.switchLevel( level, destTransition.cell() );
+		Dungeon.switchLevel( level, arrival );
 	}
 
 	private void returnTo() throws IOException {

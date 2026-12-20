@@ -245,6 +245,8 @@ public class Generator {
 		}
 		
 		public static int order( Item item ) {
+			// slot vazio na lista de itens (ex.: mochila com um espaço nulo): vai para o fim, sem quebrar o jogo
+			if (item == null) return Short.MAX_VALUE * 2;
 			for (int i=0; i < values().length; i++) {
 				if (values()[i].superClass.isInstance( item )) {
 					return i;
