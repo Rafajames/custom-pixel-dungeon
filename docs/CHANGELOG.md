@@ -1,5 +1,13 @@
 # Changelog
 
+## Comidas novas do Shattered
+
+- **Comidas comemorativas** do Shattered, valendo o ano todo, **só para comprar** (uma por loja e no mercador viajante):
+  peixe ao vapor (deixa sobras de peixe), amuleto de chocolate e ovo de páscoa (carga de artefato e varinha),
+  poção arco-íris (acalma um inimigo vizinho), bolo verde e bolo azul (experiência), torta de abóbora (cura),
+  bengala doce (carga de varinha) e poção espumante (escudo).
+- **Ração de suprimento**: cai no chão como as outras comidas e o mercador também vende. Come em 1 turno e cura 5.
+
 ## Fera Ratazana e isca de carne
 
 - A **Fera Ratazana** agora só pode ser ferida **enquanto come a isca de carne**. Jogue a isca no chão perto dela e ataque

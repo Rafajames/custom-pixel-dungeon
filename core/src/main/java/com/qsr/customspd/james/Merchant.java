@@ -122,6 +122,9 @@ public class Merchant extends NPC {
 		//comida: o mercador sempre tem duas rações (as lojas fixas só existem até o andar 21)
 		stock.add(new com.qsr.customspd.items.food.Food());
 		stock.add(new com.qsr.customspd.items.food.Food());
+		//comidas do Shattered: uma comemorativa (só se compra) e a ração de suprimento
+		stock.add(com.qsr.customspd.james.Comidas.randomTreat());
+		stock.add(new com.qsr.customspd.james.Comidas.SupplyRation());
 		//exclusivos: alguns por visita, um de cada
 		ArrayList<Item> pool = new ArrayList<>();
 		pool.add(new Fragments().quantity(10));

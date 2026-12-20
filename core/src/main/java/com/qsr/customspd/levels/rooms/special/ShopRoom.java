@@ -219,6 +219,8 @@ public class ShopRoom extends SpecialRoom {
 
 		itemsToSpawn.add( new SmallRation() );
 		itemsToSpawn.add( new SmallRation() );
+		//comida comemorativa do Shattered (só se compra)
+		itemsToSpawn.add( com.qsr.customspd.james.Comidas.randomTreat() );
 		
 		switch (Random.Int(4)){
 			case 0:
