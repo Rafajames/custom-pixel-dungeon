@@ -8,7 +8,7 @@
   (`james_pebble.png` = pedra de arremesso do jogo em outra cor) sem gastar munição. Por ora só no
   mercador viajante, para testar.
 
-- **Boneco da Druida** (`sprites/chars/james_druid.png`, aprovado em 20/12, ainda sem uso no código):
+- **Boneco da Druida** (olhos verdes desde 20/12) (`sprites/chars/james_druid.png`, aprovado em 20/12, ainda sem uso no código):
   repintura da Duelista do Shattered. Cabelo comprido verde (um verde + mechas mais escuras), folhinha
   deitada no alto à esquerda (espelha sozinha ao virar), franja, orelha pontuda, pele clara. Roupa por
   armadura: sem armadura = só túnica verde; pano = + cinto; couro = + ombreira e braçadeira marrons;
