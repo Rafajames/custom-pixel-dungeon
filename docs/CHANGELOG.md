@@ -1,5 +1,9 @@
 # Changelog
 
+## Placa do chefe não tapa mais a passagem
+
+- A placa (sólida) podia cair logo na frente da entrada, no único caminho até a porta do chefe (andar da Fera Ratazana e salas geradas). Agora ela só aparece onde a porta continua alcançável.
+
 ## Besteiro: aljava com os poderes
 
 - **Aljava de Virotes** agora abre o menu de poderes (Perfurante, Gelo, Chuva, Dragão, Marca e Salto), como o domo do Clérigo. Segure um poder para deixá-lo no botão de ação.
