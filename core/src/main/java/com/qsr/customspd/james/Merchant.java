@@ -129,6 +129,7 @@ public class Merchant extends NPC {
 		pool.add(new com.qsr.customspd.items.scrolls.ScrollOfUpgrade().identify(false));
 		pool.add(new Arrows(10));
 		pool.add(new com.qsr.customspd.items.Ankh());
+		pool.add(new Slingshot());
 		//novo-item: mercador (não apague esta linha)
 		java.util.Collections.shuffle(pool, new java.util.Random(Random.Long()));
 		for (int i = 0; i < 3 + Math.min(1, tier); i++) special.add(pool.get(i));

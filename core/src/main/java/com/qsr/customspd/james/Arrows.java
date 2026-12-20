@@ -11,7 +11,7 @@ public class Arrows extends Item {
 	public static final int PACK = 5;
 
 	{
-		image = GeneralAsset.JAMES_ARROWS;
+		image = GeneralAsset.JAMES_BOLTS;
 		stackable = true;
 		levelKnown = true;
 		cursedKnown = true;
@@ -21,9 +21,9 @@ public class Arrows extends Item {
 
 	public Arrows(int amount) { quantity = amount; }
 
-	@Override public String name() { return "Flechas"; }
+	@Override public String name() { return "Virotes"; }
 	@Override public String desc() {
-		return "Flechas comuns. Passam sozinhas para a Aljava do Arqueiro quando há espaço nela. Cada poder do arco gasta uma flecha da aljava; o tiro comum não gasta.";
+		return "Virotes de besta, curtos e pesados, feitos pelos anões. Passam sozinhos para a Aljava de Virotes quando há espaço nela. Cada poder da besta gasta um virote da aljava; o tiro comum não gasta.";
 	}
 	@Override public boolean isUpgradable() { return false; }
 	@Override public boolean isIdentified() { return true; }

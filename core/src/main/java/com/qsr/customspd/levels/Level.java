@@ -1325,6 +1325,7 @@ public abstract class Level implements Bundlable {
 			if (c instanceof Hero){
 				viewDist *= 1f + 0.25f*((Hero) c).pointsInTalent(Talent.FARSIGHT);
 				viewDist *= com.qsr.customspd.items.trinkets.EyeOfNewt.visionRangeMultiplier();
+				viewDist += com.qsr.customspd.james.Besteiro.visionBonus((Hero) c);
 			}
 			
 			ShadowCaster.castShadow( cx, cy, fieldOfView, blocking, viewDist );
@@ -1396,7 +1397,8 @@ public abstract class Level implements Bundlable {
 					}
 				}
 			} else if (((Hero) c).hasTalent(Talent.HEIGHTENED_SENSES) || com.qsr.customspd.items.trinkets.EyeOfNewt.mindVisionRange() > 0
-					|| c.buff(com.qsr.customspd.actors.hero.spells.DivineSense.DivineSenseTracker.class) != null) {
+					|| c.buff(com.qsr.customspd.actors.hero.spells.DivineSense.DivineSenseTracker.class) != null
+					|| com.qsr.customspd.james.Besteiro.senseRange((Hero) c) > 0) {
 				Hero h = (Hero) c;
 				int range = h.hasTalent(Talent.HEIGHTENED_SENSES) ? 1+h.pointsInTalent(Talent.HEIGHTENED_SENSES) : 0;
 				//sentido divino do Clérigo
@@ -1408,6 +1410,7 @@ public abstract class Level implements Bundlable {
 					}
 				}
 				range = Math.max(range, com.qsr.customspd.items.trinkets.EyeOfNewt.mindVisionRange());
+				range = Math.max(range, com.qsr.customspd.james.Besteiro.senseRange(h));
 				for (Mob mob : mobs) {
 					int p = mob.pos;
 					if (!fieldOfView[p] && distance(c.pos, p) <= range) {

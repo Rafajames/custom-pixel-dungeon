@@ -188,4 +188,5 @@ def full(name,narrow):
     out.save(OUT+'james_'+name+'.png')
     return out
 for n in C:
+    if n=='archer': continue   # o Besteiro (classe ARCHER) vem de tools/make_besteiro.py
     full(n,build(n))

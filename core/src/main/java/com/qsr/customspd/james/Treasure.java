@@ -192,15 +192,15 @@ public abstract class Treasure extends Artifact {
 		/** quantas flechas cabem: 10 e mais 5 por nível */
 		public int capacity() { return 10 + 5 * level(); }
 
-		String label() { return "Aljava Encantada"; }
+		String label() { return "Aljava de Virotes"; }
 		@Override String verb() { return null; }
 		@Override float regen() { return 0; }
 		String text() {
-			return "Guarda as flechas que os poderes do arco usam: cada poder gasta uma flecha daqui. "
-					+ "As flechas que você acha ficam na mochila e passam sozinhas para a aljava quando há espaço.\n\n"
-					+ "Flechas: " + arrows + " de " + capacity() + ". "
-					+ "A cada " + USES_PER_LEVEL + " flechas gastas ela sobe de nível e cabe mais 5.\n\n"
-					+ "As penas que aparecem nela mostram os tipos de flecha que o seu arco já liberou.";
+			return "Guarda os virotes que os poderes da besta usam: cada poder gasta um virote daqui. "
+					+ "Os virotes que você acha ficam na mochila e passam sozinhos para a aljava quando há espaço.\n\n"
+					+ "Virotes: " + arrows + " de " + capacity() + ". "
+					+ "A cada " + USES_PER_LEVEL + " virotes gastos ela sobe de nível e cabe mais 5.\n\n"
+					+ "As penas que aparecem nela mostram os tipos de virote que a sua besta já liberou.";
 		}
 
 		@Override
@@ -237,7 +237,7 @@ public abstract class Treasure extends Artifact {
 			if (++used >= USES_PER_LEVEL && level() < levelCap) {
 				used = 0;
 				upgrade();
-				GLog.p("A aljava ficou maior! Agora cabem " + capacity() + " flechas.");
+				GLog.p("A aljava ficou maior! Agora cabem " + capacity() + " virotes.");
 			}
 			refill(hero);
 			updateQuickslot();

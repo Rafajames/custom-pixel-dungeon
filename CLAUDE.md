@@ -10,7 +10,7 @@ Projeto: Custom Pixel Dungeon, jogo Android do James (repo `Rafajames/custom-pix
   decide pelo visual; sem prévia ele não consegue dizer se o resultado está certo.
 - **Arte só no estilo exato do Shattered Pixel Dungeon, com referência real antes de desenhar.** Arte sem
   referência sai com cara de outro jogo e ele já rejeitou isso.
-- **Antes de mexer nos personagens novos** (Lutador, Arqueiro Arcano, Espectral, Invocador, Necromante,
+- **Antes de mexer nos personagens novos** (Lutador, Besteiro, Espectral, Invocador, Necromante,
   Elemental), leia também `docs/personagens/CRITICA.md`: as decisões de equilíbrio estão lá.
 - **Só o `main` publica o APK** (release `latest`, que o botão de atualizar do app usa). Não mude o nome do
   release nem de `pixel-james.apk`, nem o pacote `com.qsr.customspd`: isso quebra a atualização. Pergunte antes.

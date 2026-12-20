@@ -37,7 +37,7 @@ public class StuckArrow extends Image {
 
 	/** desenho e ângulo; dx/dy = direção em que a flecha vinha */
 	private StuckArrow(float dx, float dy, int color) {
-		super(Asset.getAssetFilePath(GeneralAsset.JAMES_ARROW_HALF));
+		super(Asset.getAssetFilePath(com.qsr.customspd.items.weapon.SpiritBow.besteiro() ? GeneralAsset.JAMES_BOLT_HALF : GeneralAsset.JAMES_ARROW_HALF));
 		origin.set(width / 2f, height / 2f);
 		scale.set(0.8f);
 		//mesma conta de ângulo da flecha voando (MissileSprite), para ela ficar apontada para onde veio

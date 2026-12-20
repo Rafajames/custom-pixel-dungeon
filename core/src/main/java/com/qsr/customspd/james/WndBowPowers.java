@@ -37,7 +37,7 @@ public class WndBowPowers extends Window {
 	public WndBowPowers(final SpiritBow bow, final Hero hero, final boolean info){
 
 		IconTitle title;
-		if (!info) title = new IconTitle(new ItemSprite(bow), "Poderes do Arco");
+		if (!info) title = new IconTitle(new ItemSprite(bow), "Poderes da Besta");
 		else title = new IconTitle(new Image(Asset.getAssetFilePath(GeneralAsset.ICON_INFO)), "O que cada poder faz");
 		title.setRect(0, 0, WIDTH, 0);
 		add(title);
@@ -55,12 +55,12 @@ public class WndBowPowers extends Window {
 		Fists book = Fists.of(hero);
 		String text;
 		if (info) {
-			text = "Toque num poder para ver o que ele faz. O arco libera um poder novo a cada faixa de talento.";
+			text = "Toque num poder para ver o que ele faz. A besta libera um poder novo a cada faixa de talento.";
 		} else {
 			Treasure.Quiver q = Arrows.quiver(hero);
-			text = "Flechas na aljava: _" + Arrows.count(hero) + (q == null ? "" : "/" + q.capacity()) + "_"
+			text = "Virotes na aljava: _" + Arrows.count(hero) + (q == null ? "" : "/" + q.capacity()) + "_"
 					+ (book == null || Cheats.charges() ? "" : "   Energia: _" + book.energy() + "%_")
-					+ "\nCada poder gasta uma flecha da aljava; o tiro comum não gasta. Segure um poder para deixá-lo no botão de ação, no canto direito.";
+					+ "\nCada poder gasta um virote da aljava; o tiro comum não gasta. Segure um poder para deixá-lo no botão de ação, no canto direito.";
 		}
 		RenderedTextBlock msg = PixelScene.renderTextBlock(text, 6);
 		msg.maxWidth(WIDTH);
@@ -84,6 +84,12 @@ public class WndBowPowers extends Window {
 			top += 18 + 4;
 		}
 		int[] powers = ArcaneBow.POWERS;
+		//poder da subclasse (Sentinela ou Artífice) numa linha própria, embaixo
+		int sub = Besteiro.subPower(hero);
+		if (sub >= 0){
+			powers = java.util.Arrays.copyOf(powers, powers.length + 1);
+			powers[powers.length - 1] = sub;
+		}
 		for (int row = 0; row * PER_ROW < powers.length; row++){
 			if (row > 0){
 				top += BTN_SIZE + 2;

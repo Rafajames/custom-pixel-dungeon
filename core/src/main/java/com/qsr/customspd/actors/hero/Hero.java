@@ -1497,6 +1497,8 @@ public class Hero extends Char {
 		}
 
 		dmg = (int)Math.ceil(dmg * RingOfTenacity.damageMultiplier( this ));
+		//Placas de Bronze do Artífice
+		dmg = com.qsr.customspd.james.Besteiro.armor(this, src, dmg);
 
 		//TODO improve this when I have proper damage source logic
 		if (belongings.armor() != null && belongings.armor().hasGlyph(AntiMagic.class, this)

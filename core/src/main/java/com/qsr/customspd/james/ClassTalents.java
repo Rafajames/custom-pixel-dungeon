@@ -42,8 +42,6 @@ public class ClassTalents {
 			case FROSTLORD: return new Object[][]{{E.HIT_SLOW, 25}, {E.DEF_SHIELD, 20}};
 			case REAPER: return new Object[][]{{E.FURY, 35}, {E.KILL_SHIELD, 6}};
 			case VEILWALKER: return new Object[][]{{E.DEF_DAZE, 25}, {E.CAST_HASTE, 2}};
-			case MARKSMAN: return new Object[][]{{E.POWER, 25}, {E.HIT_BLIND, 10}};
-			case HUNTER: return new Object[][]{{E.HIT_POISON, 25}, {E.KILL_HEAL, 4}};
 			case COMMANDER: return new Object[][]{{E.ALLY, 25}, {E.KILL_ENERGY, 6}};
 			case OCCULTIST: return new Object[][]{{E.HIT_WEAK, 25}, {E.CAST_SHIELD, 8}};
 			case LICH: return new Object[][]{{E.POWER, 25}, {E.KILL_ENERGY, 10}};
@@ -67,12 +65,7 @@ public class ClassTalents {
 		add(Talent.SC_VEILWALKER_1, E.DEF_DAZE, 8);
 		add(Talent.SC_VEILWALKER_2, E.CAST_HASTE, 1);
 		add(Talent.SC_VEILWALKER_3, E.DEF_REDUCE, 1);
-		add(Talent.SC_MARKSMAN_1, E.HIT_BONUS, 10);
-		add(Talent.SC_MARKSMAN_2, E.HIT_WEAK, 8);
-		add(Talent.SC_MARKSMAN_3, E.POWER, 10);
-		add(Talent.SC_HUNTER_1, E.HIT_POISON, 8);
-		add(Talent.SC_HUNTER_2, E.HIT_BLEED, 8);
-		add(Talent.SC_HUNTER_3, E.KILL_ENERGY, 6);
+		//Sentinela e Artífice (Besteiro): efeitos próprios em Besteiro.java
 		add(Talent.SC_COMMANDER_1, E.ALLY, 10);
 		add(Talent.SC_COMMANDER_2, E.HIT_BONUS, 10);
 		add(Talent.SC_COMMANDER_3, E.KILL_ENERGY, 6);

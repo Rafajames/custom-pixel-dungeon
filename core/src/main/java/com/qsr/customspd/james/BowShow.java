@@ -7,6 +7,7 @@ import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Actor;
 import com.qsr.customspd.actors.Char;
 import com.qsr.customspd.actors.hero.Hero;
+import com.qsr.customspd.actors.hero.HeroSubClass;
 import com.qsr.customspd.actors.mobs.Mob;
 import com.qsr.customspd.actors.mobs.Rat;
 import com.qsr.customspd.items.weapon.SpiritBow;
@@ -34,8 +35,8 @@ public class BowShow {
 
 	public static final boolean ON = "arco".equals(System.getenv("JAMES_VITRINE"));
 
-	private static final String[] SCENES = {"perfurante", "gelo", "chuva", "dragao", "marca", "salto"};
-	private static final int[] POWER = {31, 35, 36, 37, 43, 44};
+	private static final String[] SCENES = {"perfurante", "gelo", "chuva", "dragao", "marca", "salto", "vigilia", "torre"};
+	private static final int[] POWER = {31, 35, 36, 37, 43, 44, 47, 48};
 	private static final int W = 9, H = 5, ZOOM = 3, LENGTH = 110;
 
 	private static int step = -1, frame = 0, x0 = -1, y0, wait = 0;
@@ -118,6 +119,46 @@ public class BowShow {
 		if (frame == 220) shot("arco_7_mochila");
 		if (frame == 222) {
 			closeAll();
+			show(new com.qsr.customspd.windows.WndChooseSubclass(new com.qsr.customspd.items.TengusMask(), hero));
+		}
+		if (frame == 250) shot("arco_8_subclasses");
+		if (frame == 252) {
+			closeAll();
+			show(new com.qsr.customspd.windows.WndInfoSubclass(hero.heroClass, HeroSubClass.MARKSMAN));
+		}
+		if (frame == 280) shot("arco_9_sentinela");
+		if (frame == 282) {
+			closeAll();
+			show(new com.qsr.customspd.windows.WndInfoSubclass(hero.heroClass, HeroSubClass.HUNTER));
+		}
+		if (frame == 310) shot("arco_10_artifice");
+		if (frame == 312) {
+			closeAll();
+			hero.subClass = HeroSubClass.MARKSMAN;
+			show(new WndBowPowers(bow, hero));
+		}
+		if (frame == 340) shot("arco_11_menu_sentinela");
+		if (frame == 342) {
+			closeAll();
+			show(new WndTitledMessage(new Image(com.qsr.customspd.assets.Asset.getAssetFilePath(Fists.icon(Besteiro.VIGILIA))),
+					Fists.title(Besteiro.VIGILIA), Fists.describe(Besteiro.VIGILIA)));
+		}
+		if (frame == 370) shot("arco_12_vigilia");
+		if (frame == 372) {
+			closeAll();
+			hero.subClass = HeroSubClass.HUNTER;
+			show(new WndBowPowers(bow, hero));
+		}
+		if (frame == 400) shot("arco_13_menu_artifice");
+		if (frame == 402) {
+			closeAll();
+			show(new WndTitledMessage(new Image(com.qsr.customspd.assets.Asset.getAssetFilePath(Fists.icon(Besteiro.TORRE))),
+					Fists.title(Besteiro.TORRE), Fists.describe(Besteiro.TORRE)));
+		}
+		if (frame == 430) shot("arco_14_torre");
+		if (frame == 432) {
+			closeAll();
+			hero.subClass = HeroSubClass.NONE;
 			step++;
 			frame = 0;
 		}
@@ -130,7 +171,11 @@ public class BowShow {
 			setup(l, hero, row, left);
 			book.gain(100);
 			String name = SCENES[s];
-			if (name.equals("perfurante") || name.equals("dragao")) {
+			hero.subClass = name.equals("vigilia") ? HeroSubClass.MARKSMAN : name.equals("torre") ? HeroSubClass.HUNTER : HeroSubClass.NONE;
+			if (name.equals("torre")) {
+				rat(cell(left + 6, row - 1));
+				rat(cell(left + 7, row + 1));
+			} else if (name.equals("perfurante") || name.equals("dragao")) {
 				rat(cell(left + 3, row));
 				rat(cell(left + 5, row));
 				rat(cell(left + 7, row));
@@ -160,6 +205,7 @@ public class BowShow {
 			wait = 0;
 			int target = SCENES[s].equals("chuva") ? cell(left + 6, row) : cell(left + (SCENES[s].equals("salto") ? 5 : 5), row);
 			if (SCENES[s].equals("perfurante") || SCENES[s].equals("dragao")) target = cell(left + 7, row);
+			if (SCENES[s].equals("torre")) target = cell(left + 2, row);
 			book.cast(hero, POWER[s], target);
 		}
 		//gelo: um tiro comum depois, que não quebra o gelo
@@ -167,6 +213,13 @@ public class BowShow {
 			Char rat = Actor.findChar(cell(left + 5, row));
 			if (rat != null) bow.knockArrow().cast(hero, rat.pos);
 		}
+		//vigília: um tiro comum parado, com o dobro do dano
+		if (SCENES[s].equals("vigilia") && frame == 50 && hero.ready) {
+			Char rat = Actor.findChar(cell(left + 5, row));
+			if (rat != null) bow.knockArrow().cast(hero, rat.pos);
+		}
+		//torre: o herói espera e a besta do chão atira sozinha
+		if (SCENES[s].equals("torre") && frame > 30 && frame % 12 == 0 && hero.ready) hero.rest(false);
 		//marca: um tiro comum no marcado, para ver o dano maior
 		if (SCENES[s].equals("marca") && frame == 55 && hero.ready) {
 			Char rat = Actor.findChar(cell(left + 5, row));

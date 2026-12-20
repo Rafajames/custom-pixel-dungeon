@@ -939,6 +939,23 @@ public class AutoTest {
 		log((points >= capacity ? "OK" : "FALHA") + " talentos nivel50 " + hero.heroClass.name() + " pontos=" + points + " capacidade=" + capacity);
 	}
 
+	/** Sentinela e Artífice: visão, dano do tiro, custo e poderes próprios */
+	private static void besteiroSubclasses(Hero hero) {
+		com.qsr.customspd.actors.hero.HeroSubClass old = hero.subClass;
+		boolean ok = Besteiro.subPower(hero) < 0 || old != com.qsr.customspd.actors.hero.HeroSubClass.NONE;
+		hero.subClass = com.qsr.customspd.actors.hero.HeroSubClass.MARKSMAN;
+		ok &= Besteiro.visionBonus(hero) >= 4 && Besteiro.senseRange(hero) >= 6 && Fists.unlocked(Besteiro.VIGILIA) && !Fists.unlocked(Besteiro.TORRE);
+		ok &= !hero.heroClass.subClasses()[0].title().contains("Franco") && hero.heroClass.subClasses()[0].title().equals("Sentinela");
+		int far = Besteiro.shot(hero, null, 100);
+		ok &= far == 100;
+		hero.subClass = com.qsr.customspd.actors.hero.HeroSubClass.HUNTER;
+		ok &= Besteiro.cost(hero, 50) == 40 && Fists.unlocked(Besteiro.TORRE) && !Fists.unlocked(Besteiro.VIGILIA);
+		ok &= hero.heroClass.subClasses()[1].title().equals("Artífice");
+		ok &= Fists.title(Besteiro.VIGILIA).equals("Vigília") && Fists.title(Besteiro.TORRE).equals("Torre de Besta");
+		hero.subClass = old;
+		log((ok ? "OK" : "FALHA") + " besteiro subclasses sentinela e artifice");
+	}
+
 	/** poderes dos personagens novos: saíram do livro e viraram talentos, um por faixa */
 	private static void poderes() {
 		try {
@@ -960,6 +977,7 @@ public class AutoTest {
 				ok &= Arrows.spend(hero) && (Cheats.charges() || Arrows.count(hero) == before - 1);
 				Arrows.give(hero, 1);
 				log((ok ? "OK" : "FALHA") + " arco do arqueiro libera poderes por nivel e gasta flecha");
+				besteiroSubclasses(hero);
 			} else if (own != null && Fists.byLevel(cls)) {
 				//Lutador, Espectral, Invocador, Necromante: poderes liberam pelo nível, fora da árvore
 				int oldLvl = hero.lvl;

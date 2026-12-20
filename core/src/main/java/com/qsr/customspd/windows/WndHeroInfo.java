@@ -69,7 +69,8 @@ public class WndHeroInfo extends WndTabbed {
 				tabIcon = new ItemSprite(GeneralAsset.ARTIFACT_CLOAK, null);
 				break;
 			case HUNTRESS:
-				tabIcon = new ItemSprite(GeneralAsset.SPIRIT_BOW, null);
+				//Besteiro (classe ARCHER): a besta de anão no lugar do arco
+				tabIcon = new ItemSprite(cl == HeroClass.ARCHER ? GeneralAsset.JAMES_CROSSBOW : GeneralAsset.SPIRIT_BOW, null);
 				break;
 			case DUELIST:
 				tabIcon = new ItemSprite(GeneralAsset.RAPIER, null);
@@ -188,7 +189,7 @@ public class WndHeroInfo extends WndTabbed {
 							new ItemSprite(GeneralAsset.SCROLL_ISAZ)};
 					break;
 				case HUNTRESS:
-					icons = new Image[]{ new ItemSprite(GeneralAsset.SPIRIT_BOW),
+					icons = new Image[]{ new ItemSprite(cls == HeroClass.ARCHER ? GeneralAsset.JAMES_CROSSBOW : GeneralAsset.SPIRIT_BOW),
 							new Image(Assets.Environment.TILES_SEWERS, 112, 96, 16, 16),
 							new ItemSprite(GeneralAsset.GLOVES),
 							new ItemSprite(GeneralAsset.SCROLL_ISAZ)};

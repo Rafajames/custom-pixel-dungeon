@@ -1,5 +1,22 @@
 # Changelog
 
+## Estilingue (arma do Druida)
+
+- Arma nova: o **Estilingue**, um galho em Y com um cipó no lugar do elástico. Atira pedrinhas sem gastar munição.
+- O alcance é curto e cresce com a força: **5 casas** com 10 de força, até **10 casas** com 15 ou mais.
+- Por enquanto aparece à venda no **mercador viajante**, para testar. O Druida, dono dele, ainda vai ser feito.
+
+## Besteiro no lugar do Arqueiro Arcano
+
+- O **Arqueiro Arcano** virou o **Besteiro**: cabelo preto, gibão de couro, calça verde e bota marrom, e arte nova na tela de escolha.
+- O Arco Espiritual dele virou a **Besta de Anão** (madeira escura, ferro e bronze). Sem recarga: o tiro comum sai no toque.
+  A Caçadora continua com o arco.
+- **Flechas** viraram **Virotes**, e a Aljava Encantada virou a **Aljava de Virotes**.
+- Poderes com nome de virote: Virote de Gelo, Chuva de Virotes e Virote do Dragão. Tudo funciona como antes.
+- Subclasses novas: **Sentinela** (enxerga mais longe e acerta forte parado; poder **Vigília**) e **Artífice**
+  (engenhocas anãs: poderes mais baratos; poder **Torre de Besta**, uma besta no chão que atira sozinha).
+  Cada uma tem três talentos próprios com ícones novos.
+
 ## Mais comida
 
 - **Metade dos andares** agora traz **uma comida a mais**. Com 137 andares, uma por andar não dava.
