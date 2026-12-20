@@ -471,8 +471,9 @@ public class Generator {
 			FOOD.classes = new Class<?>[]{
 					Food.class,
 					Pasty.class,
-					MysteryMeat.class };
-			FOOD.defaultProbs = new float[]{ 4, 1, 0 };
+					MysteryMeat.class,
+					com.qsr.customspd.james.Comidas.SupplyRation.class };
+			FOOD.defaultProbs = new float[]{ 4, 1, 0, 1 };
 			FOOD.probs = FOOD.defaultProbs.clone();
 			
 			RING.classes = new Class<?>[]{

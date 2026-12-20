@@ -1,5 +1,23 @@
 # Changelog
 
+## Comidas novas
+
+- **Bolo verde, bolo azul e torta de abóbora** (desenhos do Shattered): sempre à venda, um por loja e no mercador.
+  Bolos dão um pouco de experiência; a torta cura um pouco.
+- **Comidas de festa** do Shattered aparecem **só nas datas certas**, à venda além das comidas normais: peixe ao vapor
+  (Ano Novo Lunar), amuleto de chocolate (1º de abril), ovo de páscoa (Páscoa), poção arco-íris (fim de junho),
+  bengala doce (Natal) e poção espumante (Ano Novo). O pastel não muda mais de forma nas festas.
+- **Ração de suprimento**: cai no chão e o mercador vende. Come em 1 turno e cura 5.
+- **Frutas** (maçã verde, banana, abacaxi e melancia): caem do mato alto e são vendidas na loja da vila, com as
+  **tortas de maçã e de frutas vermelhas**. O mercador viajante não vende frutas.
+
+## Fera Ratazana e isca de carne
+
+- A **Fera Ratazana** agora só pode ser ferida **enquanto come a isca de carne**. Jogue a isca no chão perto dela e ataque
+  enquanto ela come (5 turnos). Se a isca acabar, uma nova cai na arena.
+- A **isca de carne** ganhou um brilho verde para não ser confundida com a carne comum. Ela não é comida:
+  serve só para a luta contra a Fera.
+
 ## Estilingue (arma do Druida)
 
 - Arma nova: o **Estilingue**, um galho em Y com um cipó no lugar do elástico. Atira pedrinhas sem gastar munição.

@@ -219,6 +219,8 @@ public class ShopRoom extends SpecialRoom {
 
 		itemsToSpawn.add( new SmallRation() );
 		itemsToSpawn.add( new SmallRation() );
+		//bolo ou torta do Shattered e, em dia de festa, a comida da festa (só se compram)
+		com.qsr.customspd.james.Comidas.addTreats( itemsToSpawn );
 		
 		switch (Random.Int(4)){
 			case 0:

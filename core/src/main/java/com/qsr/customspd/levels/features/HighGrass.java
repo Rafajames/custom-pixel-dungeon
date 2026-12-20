@@ -129,6 +129,11 @@ public class HighGrass {
 				if (Random.Int(6 - naturalismLevel/2) == 0) {
 					level.drop(new Dewdrop(), pos).sprite.drop();
 				}
+
+				//frutas no mato alto (maçã verde, banana, abacaxi, melancia)
+				if (Random.Int(50) == 0) {
+					level.drop(com.qsr.customspd.james.Comidas.randomFruit(), pos).sprite.drop();
+				}
 			}
 
 			//Camouflage

@@ -12,9 +12,16 @@
 - Bugigangas do Shattered 4.0 portadas. Encantamentos do SPD 4.0 ajustados.
 - Item novo: `tools/novo-item.py arma|cajado|uso`; receita em `docs/RECEITAS.md`.
 
+- **Comidas (20/12, publicado):** `james/Comidas.java` + `james/Festas.java` (datas do Shattered). Bolos e torta de
+  abóbora sempre à venda (loja/mercador), sem texto de festa. Comidas de festa só nas datas, sem substituir nada
+  (Pasty fixo). Ração de suprimento cai e é vendida. Frutas (`tools/make_frutas.py`) caem do mato alto (1 em 50) e
+  são vendidas na loja da vila com tortas de fruta. A isca de carne não é comida (é da Fera Ratazana).
+
 ## Preferências do James
 - Item tem que fazer sentido (ex.: a aljava que atacava não fazia).
 - Não cortar Pergaminhos de Melhoria.
+- Comidas: de festa só nas datas, sem substituir as do jogo e sem texto de festa nos bolos/torta; frutas na vila,
+  não no mercador.
 
 ## Falta (ROADMAP)
 - Testar no celular as correções de evolução/fragmentos.

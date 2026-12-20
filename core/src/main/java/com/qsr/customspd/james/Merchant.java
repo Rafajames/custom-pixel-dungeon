@@ -82,6 +82,8 @@ public class Merchant extends NPC {
 				((Shopkeeper) mob).stock.addAll(h.items);
 				h.destroy();
 			}
+			//loja da vila: frutas e tortas de fruta (o mercador viajante não vende)
+			Comidas.addVillageFood(((Shopkeeper) mob).stock);
 			return;
 		}
 	}
@@ -122,6 +124,9 @@ public class Merchant extends NPC {
 		//comida: o mercador sempre tem duas rações (as lojas fixas só existem até o andar 21)
 		stock.add(new com.qsr.customspd.items.food.Food());
 		stock.add(new com.qsr.customspd.items.food.Food());
+		//comidas do Shattered: um bolo ou torta, a comida da festa (só nas datas) e a ração de suprimento
+		com.qsr.customspd.james.Comidas.addTreats(stock);
+		stock.add(new com.qsr.customspd.james.Comidas.SupplyRation());
 		//exclusivos: alguns por visita, um de cada
 		ArrayList<Item> pool = new ArrayList<>();
 		pool.add(new Fragments().quantity(10));
