@@ -10,8 +10,8 @@
 - **Chefe final: Aldric, o Cavaleiro Caído** (`Guardian.java`), de lado como o herói, vários golpes + onda de corte.
   Deixa a **Lâmina de Aldric** (+3), que vai junto na volta no tempo e sobe com o nível do herói.
 
-- **Fera Ratazana (20/12, branch):** só sente dano enquanto come a isca (`ArenaStuff.Bait`, item da arena, não é comida);
-  isca nova cai na arena se não houver nenhuma. Isca com brilho verde. Esperando prévia/ok do James.
+- **Fera Ratazana (20/12, publicado):** só sente dano enquanto come a isca (`ArenaStuff.Bait`, item da arena, não é comida);
+  isca nova cai na arena se não houver nenhuma. Isca com brilho verde.
 
 ## Preferências do James
 - Chefes não podem ser fáceis nem iguais. Só arte do próprio jogo.
