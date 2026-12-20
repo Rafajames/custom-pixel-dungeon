@@ -193,6 +193,45 @@ public abstract class Treasure extends Artifact {
 		public int capacity() { return 10 + 5 * level(); }
 
 		String label() { return "Aljava de Virotes"; }
+
+		/** James (20/12): os poderes da besta moram na aljava. Tocar na aljava abre o menu, como o domo do Clérigo. */
+		public static final String AC_POWERS = "PODERES";
+
+		/** a besta do herói (equipada ou na mochila), ou null */
+		private static com.qsr.customspd.items.weapon.SpiritBow bow(Hero hero) {
+			return hero == null || hero.belongings == null ? null
+					: hero.belongings.getItem(com.qsr.customspd.items.weapon.SpiritBow.class);
+		}
+
+		private static boolean powers(Hero hero) {
+			return hero != null && hero.heroClass == com.qsr.customspd.actors.hero.HeroClass.ARCHER && bow(hero) != null;
+		}
+
+		@Override
+		public String defaultAction() {
+			return powers(Dungeon.hero) ? AC_POWERS : super.defaultAction();
+		}
+
+		@Override
+		public ArrayList<String> actions(Hero hero) {
+			ArrayList<String> actions = super.actions(hero);
+			if (powers(hero)) actions.add(AC_POWERS);
+			return actions;
+		}
+
+		@Override
+		public String actionName(String action, Hero hero) {
+			return AC_POWERS.equals(action) ? "PODERES" : super.actionName(action, hero);
+		}
+
+		@Override
+		public void execute(Hero hero, String action) {
+			super.execute(hero, action);
+			if (AC_POWERS.equals(action) && powers(hero)) {
+				GameScene.show(new WndBowPowers(bow(hero), hero));
+			}
+		}
+
 		@Override String verb() { return null; }
 		@Override float regen() { return 0; }
 		String text() {
