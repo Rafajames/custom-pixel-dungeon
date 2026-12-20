@@ -27,3 +27,9 @@
 
 ## Falta
 - Criar a classe do Druida, atirar sementes pelo estilingue, mato mais generoso, decisões da proposta.
+
+## Ideias do James (20/12, ainda não decididas)
+- Ataque principal: arremessar sementes. Corpo a corpo: uma arma de reserva, como a caçadora tem o arco.
+- Mais sementes para ela, porque ela gasta sementes para atacar: mais drop de semente (mato e geral, só para o Druida).
+- Ataque com runas também, e mais drop de runa. Falta: qual arma corpo a corpo, quanto mais, e se a runa gasta ao usar.
+- Proposta e decisões ficam na conversa própria do Druida (ver o documento da proposta acima).
