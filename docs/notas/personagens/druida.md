@@ -25,5 +25,8 @@
 - Arte: James só aprova olhando. Mandar sempre a prévia **ampliada** (o celular borra a de 16 px).
   Desenho feito à mão pixel a pixel a partir da referência dele deu certo; prompts do Gemini não.
 
+## Metamorfa (subclasse)
+- Design dos animais (Lobo, Urso, Pássaro) em [druida-metamorfa.md](druida-metamorfa.md). Sem código.
+
 ## Falta
 - Criar a classe do Druida, atirar sementes pelo estilingue, mato mais generoso, decisões da proposta.
