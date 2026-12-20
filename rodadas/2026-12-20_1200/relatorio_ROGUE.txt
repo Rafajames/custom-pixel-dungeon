@@ -1,0 +1,520 @@
+JOGADOR inicio ROGUE limite 120 min, runa: não tem
+EVENTO andar 1 (Town): aceitou a missão do runista
+JOGADOR andar=1 nome=Town nivel=1 vida=20 turnos=98 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=2
+EVENTO andar 2 (1): MORREU (nível 1, perto de Besta Tóxica, fazendo luta com Besta Tóxica, ToxicFrog cloakRecharge Log chão:29)
+EVENTO andar 2 (1): comeu ration of food
+JOGADOR andar=2 nome=1 nivel=2 vida=25 turnos=339 mortos=8 dado=84 tomado=43 mortes=1 itens=11 ouro=0 seg=6
+EVENTO andar 3 (2): bebeu Invisibilidade para fugir de Besta Tóxica
+EVENTO andar 3 (2): MORREU (nível 2, perto de Besta Tóxica, fazendo luta com Besta Tóxica, ToxicFrog cloakRecharge Log CachedRationsDropped chão:6)
+EVENTO andar 3 (2): MORREU (nível 2, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm Swarm Swarm Swarm Swarm cloakRecharge Log CachedRationsDropped chão:1)
+EVENTO andar 3 (2): MORREU (nível 2, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm Swarm cloakRecharge Log CachedRationsDropped chão:1)
+EVENTO andar 3 (2): ABRIU porta trancada
+EVENTO andar 3 (2): bebeu potion of strength
+EVENTO andar 3 (2): comeu ration of food
+EVENTO andar 3 (2): MORREU (nível 3, perto de sewer crab, fazendo luta com sewer crab, Crab cloakRecharge Log CachedRationsDropped chão:29)
+EVENTO andar 3 (2): usou potion of haste contra Besta Tóxica
+EVENTO andar 3 (2): MORREU (nível 3, perto de Besta Tóxica, fazendo luta com Besta Tóxica, ToxicFrog cloakRecharge Log CachedRationsDropped Haste chão:1)
+EVENTO andar 3 (2): MORREU (nível 3, perto de Besta Tóxica, fazendo luta com Besta Tóxica, ToxicFrog cloakRecharge Log CachedRationsDropped Haste chão:1)
+EVENTO andar 3 (2): MORREU (nível 4, perto de ninguém, fazendo pegar item, cloakRecharge Log CachedRationsDropped chão:19)
+EVENTO andar 3 (2): voltou à aldeia com as pedras rúnicas
+JOGADOR andar=3 nome=2 nivel=4 vida=35 turnos=395 mortos=16 dado=180 tomado=99 mortes=7 itens=7 ouro=347 seg=9
+EVENTO andar 1 (Town): voltou para um andar já visitado
+EVENTO andar 1 (Town): comprou small food ration por 50
+EVENTO andar 1 (Town): comprou bistre potion por 150
+EVENTO andar 1 (Town): comprou dagger por 100
+EVENTO andar 1 (Town): trocou de arma: dagger -> dagger +1
+EVENTO andar 1 (Town): TRAVOU (não achou a escada para 3): desce pela escada
+JOGADOR andar=1 nome=Town nivel=4 vida=35 turnos=33 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=47 seg=0
+EVENTO andar 4 (3): bebeu Poção de Cura com 10/35 contra Cockroach
+EVENTO andar 4 (3): MORREU (nível 4, perto de wraith, fazendo luta com wraith, Wraith cloakRecharge Log CachedRationsDropped chão:6)
+EVENTO andar 4 (3): MORREU (nível 4, perto de wraith, fazendo luta com wraith, Wraith Wraith Wraith Wraith cloakRecharge Log CachedRationsDropped chão:2)
+EVENTO andar 4 (3): MORREU (nível 4, perto de wraith, fazendo luta com wraith, CustomMob Wraith Wraith Wraith Wraith cloakRecharge Log CachedRationsDropped chão:2)
+EVENTO andar 4 (3): MORREU (nível 4, perto de Cockroach, fazendo luta com Cockroach, CustomMob Wraith Wraith Wraith Wraith cloakRecharge Log CachedRationsDropped chão:2)
+EVENTO andar 4 (3): MORREU (nível 5, perto de wraith, fazendo luta com wraith, Wraith Wraith Wraith Wraith cloakRecharge Log CachedRationsDropped chão:2)
+EVENTO andar 4 (3): MORREU (nível 5, perto de wraith, fazendo luta com wraith, Wraith Wraith Wraith cloakRecharge Log CachedRationsDropped chão:2)
+EVENTO andar 4 (3): MORREU (nível 5, perto de wraith, fazendo luta com wraith, Wraith Wraith Wraith cloakRecharge Log CachedRationsDropped chão:2)
+EVENTO andar 4 (3): MORREU (nível 5, perto de wraith, fazendo luta com wraith, Wraith cloakRecharge Log CachedRationsDropped chão:2)
+EVENTO andar 4 (3): comeu small food ration
+EVENTO andar 4 (3): MORREU (nível 5, perto de wraith, fazendo luta com wraith, Wraith Wraith Wraith Wraith cloakRecharge Log CachedRationsDropped chão:2)
+EVENTO andar 4 (3): MORREU (nível 5, perto de wraith, fazendo luta com wraith, Wraith Wraith Wraith Wraith cloakRecharge Log CachedRationsDropped chão:2)
+EVENTO andar 4 (3): MORREU (nível 5, perto de wraith, fazendo luta com wraith, Wraith Wraith Wraith Wraith cloakRecharge Log CachedRationsDropped chão:2)
+EVENTO andar 4 (3): MORREU (nível 5, perto de wraith, fazendo luta com wraith, Rat Wraith Wraith Wraith cloakRecharge Log CachedRationsDropped chão:2)
+EVENTO andar 4 (3): TRAVOU (morreu 12 vezes aqui (último: wraith)): desce pela escada
+JOGADOR andar=4 nome=3 nivel=5 vida=40 turnos=172 mortos=13 dado=84 tomado=156 mortes=12 itens=1 ouro=226 seg=6
+EVENTO andar 5 (4): comprou Fragmentos por 175
+EVENTO andar 5 (4): MORREU (nível 5, perto de slime, fazendo luta com slime, Slime cloakRecharge Log CachedRationsDropped chão:29)
+EVENTO andar 5 (4): jogou potion of paralytic gas em swarm of flies
+EVENTO andar 5 (4): MORREU (nível 5, perto de swarm of flies, fazendo luta com swarm of flies, Ghost Swarm Swarm cloakRecharge Log CachedRationsDropped chão:29)
+EVENTO andar 5 (4): comeu small food ration
+JOGADOR andar=5 nome=4 nivel=5 vida=40 turnos=159 mortos=16 dado=233 tomado=35 mortes=2 itens=4 ouro=149 seg=3
+EVENTO andar 6 (4a): jogou potion of frost em swarm of flies
+EVENTO andar 6 (4a): MORREU (nível 5, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Slime Swarm cloakRecharge Log CachedRationsDropped chão:1)
+EVENTO andar 6 (4a): MORREU (nível 5, perto de sewer crab, fazendo luta com sewer crab, Crab Swarm Slime Swarm cloakRecharge Log CachedRationsDropped chão:1)
+EVENTO andar 6 (4a): bebeu Poção de Cura com 11/45 contra marsupial rat
+EVENTO andar 6 (4a): comeu ração de suprimento
+EVENTO andar 6 (4a): usou a Runa de Teleporte (1ª vez)
+EVENTO andar 6 (4a): leu Teleporte para fugir de giant piranha
+EVENTO andar 6 (4a): usou a Runa de Teleporte (2ª vez)
+EVENTO andar 6 (4a): MORREU (nível 6, perto de giant piranha, fazendo luta com giant piranha, Piranha Piranha Piranha cloakRecharge Log CachedRationsDropped chão:29)
+EVENTO andar 6 (4a): usou scroll of retribution contra giant piranha
+EVENTO andar 6 (4a): MORREU (nível 6, perto de giant piranha, fazendo luta com giant piranha, Piranha Piranha Piranha cloakRecharge Log CachedRationsDropped chão:29)
+EVENTO andar 6 (4a): MORREU (nível 6, perto de giant piranha, fazendo luta com giant piranha, Piranha cloakRecharge Log CachedRationsDropped chão:29)
+EVENTO andar 6 (4a): usou a Runa de Teleporte (3ª vez)
+JOGADOR andar=6 nome=4a nivel=6 vida=45 turnos=199 mortos=18 dado=333 tomado=110 mortes=5 itens=8 ouro=149 seg=4
+EVENTO andar 7 (4b): comeu ração de suprimento
+EVENTO andar 7 (4b): TRAVOU (não achou a escada para 4c): desce pela escada
+JOGADOR andar=7 nome=4b nivel=7 vida=50 turnos=194 mortos=4 dado=53 tomado=18 mortes=0 itens=5 ouro=149 seg=3
+EVENTO andar 8 (4c): MORREU (nível 7, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Snake Swarm cloakRecharge Log CachedRationsDropped chão:29)
+EVENTO andar 8 (4c): MORREU (nível 7, perto de Cockroach, fazendo luta com Cockroach, CustomMob cloakRecharge Log CachedRationsDropped chão:1)
+EVENTO andar 8 (4c): MORREU (nível 7, perto de giant piranha, fazendo luta com giant piranha, Piranha ToxicFrog cloakRecharge Log CachedRationsDropped chão:29)
+EVENTO andar 8 (4c): MORREU (nível 7, perto de giant piranha, fazendo luta com giant piranha, Piranha ToxicFrog cloakRecharge Log CachedRationsDropped chão:29)
+EVENTO andar 8 (4c): MORREU (nível 7, perto de Besta Tóxica, fazendo luta com Besta Tóxica, ToxicFrog cloakRecharge Log CachedRationsDropped chão:29)
+EVENTO andar 8 (4c): MORREU (nível 7, perto de Cockroach, fazendo luta com Cockroach, CustomMob cloakRecharge Log CachedRationsDropped chão:29)
+EVENTO andar 8 (4c): comeu ration of food
+EVENTO andar 8 (4c): MORREU (nível 7, perto de Firefly, fazendo luta com Firefly, CustomMob gás:ToxicGas cloakRecharge Log CachedRationsDropped chão:6)
+EVENTO andar 8 (4c): MORREU (nível 7, perto de Firefly, fazendo luta com Firefly, CustomMob CustomMob cloakRecharge Log CachedRationsDropped chão:6)
+EVENTO andar 8 (4c): MORREU (nível 7, perto de Firefly, fazendo luta com Firefly, CustomMob CustomMob cloakRecharge Log CachedRationsDropped chão:2)
+EVENTO andar 8 (4c): bebeu Poção de Cura com 3/50 contra swarm of flies
+EVENTO andar 8 (4c): comeu ration of food
+EVENTO andar 8 (4c): MORREU (nível 8, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm cloakRecharge Log CachedRationsDropped chão:1)
+EVENTO andar 8 (4c): MORREU (nível 8, perto de ninguém, fazendo pegar item, gás:ToxicGas cloakRecharge Log CachedRationsDropped chão:1)
+EVENTO andar 8 (4c): MORREU (nível 8, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm Swarm Swarm cloakRecharge Log CachedRationsDropped chão:1)
+EVENTO andar 8 (4c): TRAVOU (morreu 12 vezes aqui (último: swarm of flies)): desce pela escada
+JOGADOR andar=8 nome=4c nivel=8 vida=55 turnos=713 mortos=43 dado=1034 tomado=262 mortes=12 itens=7 ouro=149 seg=18
+EVENTO andar 9 (4d): MORREU (nível 8, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm Swarm cloakRecharge Log CachedRationsDropped chão:29)
+EVENTO andar 9 (4d): comeu ration of food
+EVENTO andar 9 (4d): ABRIU porta trancada
+EVENTO andar 9 (4d): bebeu potion of strength
+EVENTO andar 9 (4d): trocou de arma: dagger -> hand axe +0
+EVENTO andar 9 (4d): trocou de armadura: cloth armor -> leather armor +0
+EVENTO andar 9 (4d): trocou de arma: hand axe -> dagger +1
+EVENTO andar 9 (4d): desmontou itens: +11 fragmentos (tem 21)
+EVENTO andar 9 (4d): FORJOU dagger para Raro
+EVENTO andar 9 (4d): usou potion of haste contra swarm of flies
+EVENTO andar 9 (4d): MORREU (nível 8, perto de swarm of flies, fazendo luta com swarm of flies, EarthGuardian Swarm Swarm Swarm gás:ToxicGas cloakRecharge Log CachedRationsDropped chão:1)
+EVENTO andar 9 (4d): leu Teleporte para fugir de Besta Tóxica
+EVENTO andar 9 (4d): comeu pasty
+EVENTO andar 9 (4d): colocou ring of arcana
+EVENTO andar 9 (4d): MORREU (nível 9, perto de ninguém, fazendo pegar item, Sentry cloakRecharge Log CachedRationsDropped Arcana RockArmor chão:14)
+JOGADOR andar=9 nome=4d nivel=9 vida=60 turnos=467 mortos=29 dado=755 tomado=86 mortes=3 itens=8 ouro=264 seg=11
+EVENTO andar 10 (4e): MORREU (nível 9, perto de swarm of flies, fazendo luta com Aranha tecelã, Swarm WebSpider Swarm Swarm cloakRecharge Log CachedRationsDropped Arcana chão:6)
+EVENTO andar 10 (4e): MORREU (nível 9, perto de Aranha tecelã, fazendo luta com Aranha tecelã, WebSpider WebSpider cloakRecharge Log CachedRationsDropped Arcana chão:2)
+EVENTO andar 10 (4e): jogou potion of frost em swarm of flies
+EVENTO andar 10 (4e): leu scroll of lullaby contra swarm of flies
+EVENTO andar 10 (4e): comeu pasty
+EVENTO andar 10 (4e): bebeu Poção de Cura com 4/60 contra Firefly
+EVENTO andar 10 (4e): jogou potion of paralytic gas em Firefly
+EVENTO andar 10 (4e): ABRIU porta trancada
+EVENTO andar 10 (4e): MORREU (nível 9, perto de wraith, fazendo luta com wraith, CustomMob Wraith Wraith CustomMob Wraith cloakRecharge Log CachedRationsDropped Arcana chão:1)
+EVENTO andar 10 (4e): MORREU (nível 9, perto de Firefly, fazendo luta com Firefly, CustomMob Wraith Wraith CustomMob Wraith cloakRecharge Log CachedRationsDropped Arcana chão:1)
+EVENTO andar 10 (4e): MORREU (nível 9, perto de Firefly, fazendo luta com Firefly, CustomMob Wraith Wraith CustomMob Wraith cloakRecharge Log CachedRationsDropped Arcana chão:1)
+EVENTO andar 10 (4e): MORREU (nível 10, perto de Cockroach, fazendo luta com Cockroach, CustomMob Wraith cloakRecharge Log CachedRationsDropped Arcana chão:1)
+EVENTO andar 10 (4e): comeu pasty
+JOGADOR andar=10 nome=4e nivel=10 vida=65 turnos=585 mortos=41 dado=896 tomado=184 mortes=6 itens=7 ouro=338 seg=14
+EVENTO andar 11 (4f): MORREU (nível 10, perto de giant piranha, fazendo luta com giant piranha, Piranha Piranha Swarm CustomMob gás:MudPuddle cloakRecharge Log CachedRationsDropped Arcana chão:29)
+EVENTO andar 11 (4f): MORREU (nível 10, perto de giant piranha, fazendo luta com giant piranha, Piranha Piranha Swarm CustomMob cloakRecharge Log CachedRationsDropped Arcana chão:29)
+EVENTO andar 11 (4f): MORREU (nível 10, perto de giant piranha, fazendo luta com giant piranha, Piranha Swarm CustomMob cloakRecharge Log CachedRationsDropped Arcana chão:29)
+EVENTO andar 11 (4f): MORREU (nível 10, perto de Cockroach, fazendo luta com Cockroach, CustomMob cloakRecharge Log CachedRationsDropped Arcana chão:29)
+EVENTO andar 11 (4f): comeu mystery meat
+EVENTO andar 11 (4f): ABRIU porta trancada
+EVENTO andar 11 (4f): MORREU (nível 10, perto de animated statue, fazendo luta com animated statue, Statue cloakRecharge Log CachedRationsDropped Arcana Chill chão:29)
+EVENTO andar 11 (4f): MORREU (nível 10, perto de animated statue, fazendo luta com animated statue, Statue cloakRecharge Log CachedRationsDropped Arcana Chill chão:29)
+EVENTO andar 11 (4f): comeu mystery meat
+EVENTO andar 11 (4f): MORREU (nível 10, perto de swarm of flies, fazendo explorar, cloakRecharge Log CachedRationsDropped Arcana chão:1)
+EVENTO andar 11 (4f): comeu mystery meat
+EVENTO andar 11 (4f): MORREU (nível 10, perto de Firefly, fazendo luta com Firefly, CustomMob cloakRecharge Log CachedRationsDropped Arcana chão:9)
+EVENTO andar 11 (4f): MORREU (nível 10, perto de Firefly, fazendo luta com Firefly, CustomMob cloakRecharge Log CachedRationsDropped Arcana chão:19)
+JOGADOR andar=11 nome=4f nivel=10 vida=65 turnos=616 mortos=39 dado=1081 tomado=209 mortes=9 itens=10 ouro=415 seg=15
+EVENTO andar 12 (4g): comeu ration of food
+EVENTO andar 12 (4g): jogou potion of liquid flame em swarm of flies
+EVENTO andar 12 (4g): TRAVOU (não achou a escada para 4h): desce pela escada
+JOGADOR andar=12 nome=4g nivel=11 vida=70 turnos=100 mortos=7 dado=255 tomado=15 mortes=0 itens=10 ouro=415 seg=2
+EVENTO andar 13 (4h): MORREU (nível 11, perto de sewer crab, fazendo luta com sewer crab, CustomMob Crab cloakRecharge Log CachedRationsDropped Arcana RockArmor Burning chão:9)
+JOGADOR andar=13 nome=4h nivel=11 vida=70 turnos=133 mortos=8 dado=168 tomado=42 mortes=1 itens=9 ouro=415 seg=2
+EVENTO andar 14 (4i): comeu ration of food
+EVENTO andar 14 (4i): subclasse ASSASSIN
+EVENTO andar 14 (4i): ABRIU porta trancada
+EVENTO andar 14 (4i): ABRIU porta trancada
+EVENTO andar 14 (4i): comeu ration of food
+EVENTO andar 14 (4i): desmontou itens: +11 fragmentos (tem 17)
+EVENTO andar 14 (4i): FORJOU leather armor para Raro
+JOGADOR andar=14 nome=4i nivel=12 vida=75 turnos=638 mortos=18 dado=378 tomado=47 mortes=0 itens=11 ouro=669 seg=14
+EVENTO andar 15 (4j): comprou scroll of upgrade por 600
+EVENTO andar 15 (4j): melhorou leather armor para +1
+EVENTO andar 15 (4j): bebeu potion of strength
+EVENTO andar 15 (4j): comeu ration of food
+EVENTO andar 15 (4j): bebeu Poção de Cura com 24/75 contra Besta Tóxica
+EVENTO andar 15 (4j): ABRIU porta trancada
+JOGADOR andar=15 nome=4j nivel=12 vida=75 turnos=226 mortos=11 dado=231 tomado=33 mortes=0 itens=4 ouro=448 seg=4
+EVENTO andar 16 (4k): melhorou dagger para +2
+EVENTO andar 16 (4k): comeu small food ration
+EVENTO andar 16 (4k): ABRIU porta trancada
+EVENTO andar 16 (4k): ABRIU porta trancada
+EVENTO andar 16 (4k): ABRIU porta trancada
+EVENTO andar 16 (4k): ABRIU porta trancada
+JOGADOR andar=16 nome=4k nivel=12 vida=75 turnos=193 mortos=12 dado=270 tomado=25 mortes=0 itens=8 ouro=647 seg=4
+EVENTO andar 17 (4l): TRAVOU (não achou a escada para 4m): desce pela escada
+JOGADOR andar=17 nome=4l nivel=12 vida=75 turnos=54 mortos=4 dado=91 tomado=8 mortes=0 itens=0 ouro=647 seg=1
+EVENTO andar 18 (4m): comeu small food ration
+EVENTO andar 18 (4m): jogou potion of liquid flame em Firefly
+EVENTO andar 18 (4m): usou scroll of mirror image contra Firefly
+EVENTO andar 18 (4m): bebeu Poção de Cura com 23/75 contra giant piranha
+EVENTO andar 18 (4m): bebeu Poção de Cura com 26/75 contra giant piranha
+EVENTO andar 18 (4m): bebeu Invisibilidade para fugir de giant piranha
+EVENTO andar 18 (4m): leu scroll of terror contra giant piranha
+EVENTO andar 18 (4m): MORREU (nível 12, perto de giant piranha, fazendo luta com giant piranha, Piranha cloakRecharge Log CachedRationsDropped Arcana chão:29)
+EVENTO andar 18 (4m): comeu maçã verde
+EVENTO andar 18 (4m): comeu blandfruit
+EVENTO andar 18 (4m): o jogo não deixou usar blandfruit
+EVENTO andar 18 (4m): comeu pasty
+EVENTO andar 18 (4m): melhorou leather armor para +2
+EVENTO andar 18 (4m): bebeu Invisibilidade para fugir de Black Mamba
+JOGADOR andar=18 nome=4m nivel=12 vida=75 turnos=396 mortos=17 dado=441 tomado=165 mortes=1 itens=8 ouro=823 seg=9
+EVENTO andar 19 (4n): usou scroll of mirror image contra Firefly
+EVENTO andar 19 (4n): comeu blandfruit
+EVENTO andar 19 (4n): o jogo não deixou usar blandfruit
+EVENTO andar 19 (4n): comeu pasty
+EVENTO andar 19 (4n): MORREU (nível 12, perto de giant piranha, fazendo luta com giant piranha, Piranha Gnoll cloakRecharge Log CachedRationsDropped Arcana chão:14)
+EVENTO andar 19 (4n): MORREU (nível 12, perto de giant piranha, fazendo luta com giant piranha, Piranha Gnoll cloakRecharge Log CachedRationsDropped Arcana chão:14)
+JOGADOR andar=19 nome=4n nivel=12 vida=75 turnos=223 mortos=13 dado=270 tomado=74 mortes=2 itens=5 ouro=956 seg=5
+EVENTO andar 20 (4o): bebeu potion of strength
+EVENTO andar 20 (4o): ABRIU porta trancada
+EVENTO andar 20 (4o): comeu blandfruit
+EVENTO andar 20 (4o): o jogo não deixou usar blandfruit
+EVENTO andar 20 (4o): comeu mystery meat
+EVENTO andar 20 (4o): MORREU (nível 12, perto de ninguém, fazendo explorar, cloakRecharge Log CachedRationsDropped Arcana ArtifactRecharge chão:6)
+EVENTO andar 20 (4o): melhorou dagger para +3
+JOGADOR andar=20 nome=4o nivel=12 vida=75 turnos=325 mortos=14 dado=292 tomado=36 mortes=1 itens=9 ouro=1132 seg=6
+EVENTO andar 21 (4p): comeu blandfruit
+EVENTO andar 21 (4p): o jogo não deixou usar blandfruit
+EVENTO andar 21 (4p): comeu ration of food
+EVENTO andar 21 (4p): MORREU (nível 12, perto de ninguém, fazendo pegar item, gás:ToxicGas cloakRecharge Log CachedRationsDropped Arcana RockArmor chão:29)
+EVENTO andar 21 (4p): MORREU (nível 12, perto de ninguém, fazendo pegar item, gás:ToxicGas cloakRecharge Log CachedRationsDropped Arcana RockArmor chão:29)
+EVENTO andar 21 (4p): comeu ration of food
+EVENTO andar 21 (4p): MORREU (nível 13, perto de ninguém, fazendo pegar item, cloakRecharge Log CachedRationsDropped Arcana RockArmor Burning chão:14)
+EVENTO andar 21 (4p): leu scroll of lullaby contra Black Mamba
+EVENTO andar 21 (4p): ABRIU porta trancada
+JOGADOR andar=21 nome=4p nivel=13 vida=80 turnos=638 mortos=13 dado=239 tomado=140 mortes=3 itens=11 ouro=1460 seg=11
+EVENTO andar 22 (4q): comeu blandfruit
+EVENTO andar 22 (4q): o jogo não deixou usar blandfruit
+EVENTO andar 22 (4q): comeu ration of food
+EVENTO andar 22 (4q): TRAVOU (não achou a escada para 4r): desce pela escada
+JOGADOR andar=22 nome=4q nivel=13 vida=80 turnos=76 mortos=4 dado=124 tomado=3 mortes=0 itens=2 ouro=1460 seg=2
+EVENTO andar 23 (4r): MORREU (nível 13, perto de wraith, fazendo luta com wraith, Wraith Wraith Wraith Wraith cloakRecharge Log CachedRationsDropped Arcana chão:2)
+EVENTO andar 23 (4r): MORREU (nível 13, perto de wraith, fazendo luta com wraith, Wraith Gnoll Wraith cloakRecharge Log CachedRationsDropped Arcana chão:2)
+EVENTO andar 23 (4r): MORREU (nível 13, perto de wraith, fazendo luta com wraith, Wraith Gnoll Wraith cloakRecharge Log CachedRationsDropped Arcana chão:2)
+EVENTO andar 23 (4r): comeu blandfruit
+EVENTO andar 23 (4r): o jogo não deixou usar blandfruit
+EVENTO andar 23 (4r): comeu ration of food
+JOGADOR andar=23 nome=4r nivel=13 vida=80 turnos=486 mortos=26 dado=342 tomado=145 mortes=3 itens=8 ouro=2271 seg=12
+EVENTO andar 24 (4s): comeu blandfruit
+EVENTO andar 24 (4s): o jogo não deixou usar blandfruit
+EVENTO andar 24 (4s): comeu ração de suprimento
+EVENTO andar 24 (4s): TRAVOU (não conseguiu chegar à escada (alvo 572, herói em 452)): desce pela escada
+JOGADOR andar=24 nome=4s nivel=13 vida=80 turnos=90 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=2271 seg=4
+EVENTO andar 25 (4t): comprou elixir of might por 450
+EVENTO andar 25 (4t): ABRIU porta trancada
+EVENTO andar 25 (4t): comeu blandfruit
+EVENTO andar 25 (4t): o jogo não deixou usar blandfruit
+EVENTO andar 25 (4t): comeu ração de suprimento
+EVENTO andar 25 (4t): jogou potion of frost em Novice Scout
+EVENTO andar 25 (4t): usou potion of haste contra swarm of flies
+EVENTO andar 25 (4t): comeu chargrilled meat
+EVENTO andar 25 (4t): usou a Runa de Teleporte (25ª vez)
+JOGADOR andar=25 nome=4t nivel=13 vida=80 turnos=418 mortos=27 dado=583 tomado=64 mortes=0 itens=9 ouro=2110 seg=9
+EVENTO andar 26 (4z0): melhorou leather armor para +3
+EVENTO andar 26 (4z0): comeu blandfruit
+EVENTO andar 26 (4z0): o jogo não deixou usar blandfruit
+EVENTO andar 26 (4z0): comeu pasty
+EVENTO andar 26 (4z0): ABRIU porta trancada
+EVENTO andar 26 (4z0): comeu ration of food
+JOGADOR andar=26 nome=4z0 nivel=13 vida=80 turnos=441 mortos=25 dado=720 tomado=24 mortes=0 itens=9 ouro=2787 seg=8
+EVENTO andar 27 (5): jogou potion of paralytic gas em Goo
+EVENTO andar 27 (5): TRAVOU (não conseguiu chegar à escada (alvo 991, herói em 1024)): desce pela escada
+JOGADOR andar=27 nome=5 nivel=14 vida=85 turnos=162 mortos=1 dado=205 tomado=65 mortes=0 itens=1 ouro=2787 seg=5
+EVENTO andar 28 (6): foi ao povoado Carn Dubh
+JOGADOR andar=28 nome=6 nivel=14 vida=85 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=2787 seg=0
+EVENTO andar 0 (CarnDubh): aceitou missão de Irmão Fergus (Você tem 1 de 1.)
+EVENTO andar 0 (CarnDubh): CUMPRIU missão de Irmão Fergus
+EVENTO andar 0 (CarnDubh): colocou ring of luck
+EVENTO andar 0 (CarnDubh): aceitou missão de Morag, a Coveira (Inimigos derrotados: 0 de 25.)
+EVENTO andar 0 (CarnDubh): voltou do povoado
+JOGADOR andar=0 nome=CarnDubh nivel=14 vida=85 turnos=37 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=2787 seg=0
+EVENTO andar 28 (6): voltou para um andar já visitado
+EVENTO andar 28 (6): bebeu potion of strength
+EVENTO andar 28 (6): ABRIU porta trancada
+EVENTO andar 28 (6): comeu blandfruit
+EVENTO andar 28 (6): o jogo não deixou usar blandfruit
+EVENTO andar 28 (6): comeu ration of food
+EVENTO andar 28 (6): vendeu quarterstaff por 40
+EVENTO andar 28 (6): vendeu unstable spear por 60
+EVENTO andar 28 (6): vendeu mail armor of bulk por 60
+EVENTO andar 28 (6): vendeu mail armor por 60
+EVENTO andar 28 (6): comprou potion of healing por 300
+EVENTO andar 28 (6): comprou potion of healing por 300
+EVENTO andar 28 (6): comprou potion of healing por 300
+EVENTO andar 28 (6): ABRIU porta trancada
+EVENTO andar 28 (6): melhorou dagger para +4
+JOGADOR andar=28 nome=6 nivel=14 vida=85 turnos=451 mortos=16 dado=559 tomado=10 mortes=0 itens=8 ouro=2255 seg=9
+EVENTO andar 29 (7): comeu blandfruit
+EVENTO andar 29 (7): o jogo não deixou usar blandfruit
+EVENTO andar 29 (7): comeu ration of food
+EVENTO andar 29 (7): jogou potion of liquid flame em prison guard
+EVENTO andar 29 (7): comeu mystery meat
+JOGADOR andar=29 nome=7 nivel=15 vida=90 turnos=302 mortos=9 dado=442 tomado=60 mortes=0 itens=4 ouro=2409 seg=6
+EVENTO andar 30 (8): foi ao povoado Carn Dubh
+JOGADOR andar=30 nome=8 nivel=15 vida=90 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=2409 seg=0
+EVENTO andar 0 (CarnDubh): MORREU (nível 15, perto de ninguém, fazendo falar com Morag, a Coveira, cloakRecharge Log CachedRationsDropped Arcana chão:20)
+EVENTO andar 0 (CarnDubh): CUMPRIU missão de Morag, a Coveira
+EVENTO andar 0 (CarnDubh): melhorou leather armor para +4
+EVENTO andar 0 (CarnDubh): voltou do povoado
+JOGADOR andar=0 nome=CarnDubh nivel=15 vida=90 turnos=17 mortos=0 dado=0 tomado=39 mortes=1 itens=0 ouro=2409 seg=0
+EVENTO andar 30 (8): voltou para um andar já visitado
+EVENTO andar 30 (8): bebeu Poção de Cura com 23/90 contra prison guard
+EVENTO andar 30 (8): jogou potion of frost em prison guard
+EVENTO andar 30 (8): ABRIU porta trancada
+EVENTO andar 30 (8): bebeu potion of strength
+EVENTO andar 30 (8): usou scroll of mirror image contra prison guard
+EVENTO andar 30 (8): comeu blandfruit
+EVENTO andar 30 (8): o jogo não deixou usar blandfruit
+EVENTO andar 30 (8): comeu mystery meat
+EVENTO andar 30 (8): comeu mystery meat
+EVENTO andar 30 (8): ABRIU porta trancada
+EVENTO andar 30 (8): comeu pasty
+EVENTO andar 30 (8): bebeu Poção de Cura com 22/100 contra rot heart
+EVENTO andar 30 (8): bebeu Poção de Cura com 34/100 contra rot heart
+EVENTO andar 30 (8): ABRIU porta trancada
+JOGADOR andar=30 nome=8 nivel=17 vida=100 turnos=655 mortos=21 dado=1260 tomado=158 mortes=0 itens=10 ouro=2815 seg=14
+EVENTO andar 31 (9): comeu blandfruit
+EVENTO andar 31 (9): o jogo não deixou usar blandfruit
+EVENTO andar 31 (9): comeu ration of food
+EVENTO andar 31 (9): jogou potion of frost em Master
+EVENTO andar 31 (9): bebeu Poção de Cura com 34/105 contra Ghostly Guard
+EVENTO andar 31 (9): comeu ration of food
+EVENTO andar 31 (9): ABRIU porta trancada
+EVENTO andar 31 (9): ABRIU porta trancada
+EVENTO andar 31 (9): leu Teleporte para fugir de Tengu's Shadow Copy
+EVENTO andar 31 (9): ABRIU porta trancada
+EVENTO andar 31 (9): comeu pasty
+EVENTO andar 31 (9): situação: pisar no capim (sementes), alvo 803, herói em 718, vida 54/110
+JOGADOR andar=31 nome=9 nivel=19 vida=110 turnos=872 mortos=24 dado=1174 tomado=259 mortes=0 itens=22 ouro=3186 seg=20
+EVENTO andar 32 (9a): MORREU (nível 19, perto de crazy thief, fazendo luta com crazy thief, Thief cloakRecharge Log CachedRationsDropped Arcana chão:14)
+EVENTO andar 32 (9a): leu Teleporte para fugir de Tengu's Shadow Copy
+EVENTO andar 32 (9a): TRAVOU (não achou a escada para 9b): desce pela escada
+JOGADOR andar=32 nome=9a nivel=19 vida=110 turnos=30 mortos=3 dado=139 tomado=45 mortes=1 itens=0 ouro=3186 seg=0
+EVENTO andar 33 (9b): leu scroll of terror contra Ghostly Guard
+EVENTO andar 33 (9b): comeu blandfruit
+EVENTO andar 33 (9b): o jogo não deixou usar blandfruit
+EVENTO andar 33 (9b): comeu ração de suprimento
+EVENTO andar 33 (9b): MORREU (nível 19, perto de skeleton, fazendo luta com skeleton, Skeleton BoneLord NecroSkeleton cloakRecharge Log CachedRationsDropped Arcana chão:1)
+EVENTO andar 33 (9b): MORREU (nível 19, perto de ninguém, fazendo luta com Carcereiro Incendiário, cloakRecharge Log CachedRationsDropped Arcana Burning chão:14)
+EVENTO andar 33 (9b): ABRIU porta trancada
+EVENTO andar 33 (9b): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 33 (9b): mochila (30/41): ScaleArmor LeatherArmor WandOfLivingEarth WandOfCorruption Void WandOfBlastWave WandOfCorruption WandOfPrismaticLight WandOfFireblast EtherealChains Blandfruit PotionOfLevitation PotionOfPurity PotionOfMindVision ElixirOfMight ScrollOfIdentify ScrollOfRemoveCurse ScrollOfTransmutation Ankh Ankh Ankh Ankh Stylus TrinketCatalyst TeleportRune Fragments LiquidMetal Bait Waterskin VelvetPouch(11) fome=450
+EVENTO andar 33 (9b): comeu ration of food
+EVENTO andar 33 (9b): MORREU (nível 19, perto de giant piranha, fazendo luta com giant piranha, Piranha cloakRecharge Log CachedRationsDropped Arcana chão:29)
+EVENTO andar 33 (9b): MORREU (nível 19, perto de giant piranha, fazendo luta com giant piranha, Piranha Piranha cloakRecharge Log CachedRationsDropped Arcana chão:1)
+EVENTO andar 33 (9b): MORREU (nível 19, perto de giant piranha, fazendo luta com giant piranha, Piranha Piranha cloakRecharge Log CachedRationsDropped Arcana chão:1)
+EVENTO andar 33 (9b): MORREU (nível 19, perto de giant piranha, fazendo luta com giant piranha, Piranha Piranha cloakRecharge Log CachedRationsDropped Arcana chão:1)
+EVENTO andar 33 (9b): MORREU (nível 19, perto de giant piranha, fazendo luta com giant piranha, Piranha Piranha cloakRecharge Log CachedRationsDropped Arcana chão:1)
+EVENTO andar 33 (9b): MORREU (nível 19, perto de skeleton, fazendo luta com giant piranha, Skeleton Piranha cloakRecharge Log CachedRationsDropped Arcana chão:1)
+EVENTO andar 33 (9b): MORREU (nível 19, perto de skeleton, fazendo luta com Haunted Corpse, Skeleton Piranha cloakRecharge Log CachedRationsDropped Arcana chão:1)
+EVENTO andar 33 (9b): MORREU (nível 19, perto de giant piranha, fazendo luta com giant piranha, Piranha cloakRecharge Log CachedRationsDropped Arcana chão:1)
+EVENTO andar 33 (9b): MORREU (nível 19, perto de giant piranha, fazendo luta com giant piranha, Piranha cloakRecharge Log CachedRationsDropped Arcana chão:1)
+EVENTO andar 33 (9b): MORREU (nível 19, perto de giant piranha, fazendo luta com giant piranha, Piranha cloakRecharge Log CachedRationsDropped Arcana chão:1)
+EVENTO andar 33 (9b): TRAVOU (morreu 12 vezes aqui (último: giant piranha)): desce pela escada
+JOGADOR andar=33 nome=9b nivel=19 vida=110 turnos=635 mortos=29 dado=1801 tomado=391 mortes=12 itens=7 ouro=3307 seg=16
+EVENTO andar 34 (9c): comeu blandfruit
+EVENTO andar 34 (9c): o jogo não deixou usar blandfruit
+EVENTO andar 34 (9c): melhorou dagger para +5
+EVENTO andar 34 (9c): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 34 (9c): mochila (33/41): Scimitar Glaive ScaleArmor LeatherArmor LeatherArmor WandOfLivingEarth WandOfCorruption Void WandOfBlastWave WandOfCorruption WandOfPrismaticLight WandOfFireblast EtherealChains Blandfruit PotionOfLevitation PotionOfPurity PotionOfMindVision ElixirOfMight ScrollOfIdentify ScrollOfRemoveCurse ScrollOfTransmutation Ankh Ankh Ankh Ankh Stylus TrinketCatalyst TeleportRune Fragments LiquidMetal Bait Waterskin VelvetPouch(11) fome=450
+EVENTO andar 34 (9c): comeu ration of food
+EVENTO andar 34 (9c): ABRIU porta trancada
+EVENTO andar 34 (9c): bebeu Poção de Cura com 33/110 contra skeleton
+EVENTO andar 34 (9c): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 34 (9c): mochila (33/41): Scimitar Glaive ScaleArmor LeatherArmor LeatherArmor WandOfLivingEarth WandOfCorruption Void WandOfBlastWave WandOfCorruption WandOfPrismaticLight WandOfFireblast EtherealChains Blandfruit PotionOfLevitation PotionOfPurity PotionOfMindVision ElixirOfMight ScrollOfIdentify ScrollOfRemoveCurse ScrollOfTransmutation Ankh Ankh Ankh Ankh Stylus TrinketCatalyst TeleportRune Fragments LiquidMetal Bait Waterskin VelvetPouch(11) fome=450
+EVENTO andar 34 (9c): comeu ration of food
+EVENTO andar 34 (9c): comeu ration of food
+EVENTO andar 34 (9c): MORREU (nível 20, perto de ninguém, fazendo pegar item, gás:ToxicGas cloakRecharge Log CachedRationsDropped Arcana chão:1)
+EVENTO andar 34 (9c): MORREU (nível 20, perto de ninguém, fazendo pegar item, gás:ToxicGas cloakRecharge Log CachedRationsDropped Arcana chão:1)
+EVENTO andar 34 (9c): MORREU (nível 20, perto de ninguém, fazendo pegar item, gás:ToxicGas cloakRecharge Log CachedRationsDropped Arcana chão:1)
+EVENTO andar 34 (9c): MORREU (nível 20, perto de Haunted Corpse, fazendo luta com Haunted Corpse, CustomMob NecroSkeleton Necromancer cloakRecharge Log CachedRationsDropped Arcana chão:29)
+EVENTO andar 34 (9c): situação: luta com necromancer's skeleton, alvo 1108, herói em 1064, vida 14/115
+EVENTO andar 34 (9c): MORREU (nível 20, perto de Haunted Corpse, fazendo luta com necromancer's skeleton, Necromancer cloakRecharge Log CachedRationsDropped Arcana chão:1)
+EVENTO andar 34 (9c): desmontou itens: +53 fragmentos (tem 55)
+EVENTO andar 34 (9c): FORJOU dagger para Épico
+JOGADOR andar=34 nome=9c nivel=20 vida=115 turnos=941 mortos=38 dado=2506 tomado=289 mortes=5 itens=7 ouro=3533 seg=28
+EVENTO andar 35 (9d): comeu blandfruit
+EVENTO andar 35 (9d): o jogo não deixou usar blandfruit
+EVENTO andar 35 (9d): leu Mapeamento
+EVENTO andar 35 (9d): comprou ration of food por 300
+EVENTO andar 35 (9d): comprou ration of food por 300
+EVENTO andar 35 (9d): comprou bolo verde por 300
+EVENTO andar 35 (9d): comprou elixir of might por 900
+EVENTO andar 35 (9d): comprou Fragmentos por 350
+EVENTO andar 35 (9d): comeu ration of food
+EVENTO andar 35 (9d): ABRIU porta trancada
+EVENTO andar 35 (9d): comeu ration of food
+EVENTO andar 35 (9d): bebeu potion of strength
+EVENTO andar 35 (9d): MORREU (nível 20, perto de ninguém, fazendo pegar item, cloakRecharge Log CachedRationsDropped Arcana chão:14)
+JOGADOR andar=35 nome=9d nivel=20 vida=115 turnos=395 mortos=21 dado=1070 tomado=100 mortes=1 itens=11 ouro=1383 seg=9
+EVENTO andar 36 (9e): jogou potion of liquid flame em necromancer
+EVENTO andar 36 (9e): usou potion of haste contra necromancer
+EVENTO andar 36 (9e): comeu blandfruit
+EVENTO andar 36 (9e): o jogo não deixou usar blandfruit
+EVENTO andar 36 (9e): comeu bolo verde
+EVENTO andar 36 (9e): bebeu Poção de Cura com 15/115 contra skeleton
+JOGADOR andar=36 nome=9e nivel=20 vida=115 turnos=235 mortos=14 dado=899 tomado=38 mortes=0 itens=2 ouro=1531 seg=5
+EVENTO andar 37 (9f): MORREU (nível 20, perto de Ghostly Guard, fazendo luta com Ghostly Guard, CustomMob cloakRecharge Log CachedRationsDropped Arcana chão:1)
+EVENTO andar 37 (9f): MORREU (nível 20, perto de wraith, fazendo luta com wraith, Wraith Wraith Wraith Wraith cloakRecharge Log CachedRationsDropped Arcana chão:1)
+EVENTO andar 37 (9f): leu scroll of terror contra wraith
+EVENTO andar 37 (9f): leu Teleporte para fugir de wraith
+EVENTO andar 37 (9f): comeu blandfruit
+EVENTO andar 37 (9f): o jogo não deixou usar blandfruit
+EVENTO andar 37 (9f): comeu ration of food
+EVENTO andar 37 (9f): MORREU (nível 20, perto de wraith, fazendo luta com wraith, Wraith Wraith Wraith cloakRecharge Log CachedRationsDropped Arcana chão:1)
+EVENTO andar 37 (9f): MORREU (nível 20, perto de wraith, fazendo luta com wraith, Wraith Wraith cloakRecharge Log CachedRationsDropped Arcana chão:1)
+EVENTO andar 37 (9f): ABRIU porta trancada
+EVENTO andar 37 (9f): bebeu Poção de Cura com 33/115 contra wraith
+EVENTO andar 37 (9f): TRAVOU (não achou a escada para 9g): desce pela escada
+JOGADOR andar=37 nome=9f nivel=20 vida=115 turnos=332 mortos=49 dado=286 tomado=311 mortes=4 itens=10 ouro=2076 seg=9
+EVENTO andar 38 (9g): comeu blandfruit
+EVENTO andar 38 (9g): o jogo não deixou usar blandfruit
+EVENTO andar 38 (9g): comeu pasty
+EVENTO andar 38 (9g): ABRIU porta trancada
+EVENTO andar 38 (9g): jogou potion of toxic gas em animated statue
+EVENTO andar 38 (9g): MORREU (nível 20, perto de animated statue, fazendo luta com animated statue, Statue cloakRecharge Log CachedRationsDropped Arcana chão:29)
+EVENTO andar 38 (9g): MORREU (nível 20, perto de animated statue, fazendo luta com animated statue, Statue CustomMob gás:ToxicGas cloakRecharge Log CachedRationsDropped Arcana chão:29)
+EVENTO andar 38 (9g): comeu ration of food
+EVENTO andar 38 (9g): MORREU (nível 20, perto de necromancer's skeleton, fazendo luta com necromancer's skeleton, Necromancer NecroSkeleton NecroSkeleton cloakRecharge Log CachedRationsDropped Arcana chão:6)
+EVENTO andar 38 (9g): MORREU (nível 20, perto de necromancer's skeleton, fazendo luta com necromancer's skeleton, Necromancer NecroSkeleton NecroSkeleton cloakRecharge Log CachedRationsDropped Arcana chão:6)
+EVENTO andar 38 (9g): MORREU (nível 20, perto de necromancer's skeleton, fazendo luta com necromancer's skeleton, Necromancer NecroSkeleton NecroSkeleton cloakRecharge Log CachedRationsDropped Arcana chão:6)
+EVENTO andar 38 (9g): MORREU (nível 20, perto de necromancer's skeleton, fazendo luta com necromancer's skeleton, Necromancer NecroSkeleton cloakRecharge Log CachedRationsDropped Arcana chão:6)
+EVENTO andar 38 (9g): MORREU (nível 20, perto de necromancer's skeleton, fazendo luta com necromancer's skeleton, Necromancer NecroSkeleton NecroSkeleton cloakRecharge Log CachedRationsDropped Arcana chão:6)
+EVENTO andar 38 (9g): MORREU (nível 20, perto de necromancer's skeleton, fazendo luta com necromancer's skeleton, Necromancer NecroSkeleton NecroSkeleton cloakRecharge Log CachedRationsDropped Arcana chão:6)
+EVENTO andar 38 (9g): MORREU (nível 20, perto de necromancer's skeleton, fazendo luta com necromancer's skeleton, Necromancer NecroSkeleton NecroSkeleton cloakRecharge Log CachedRationsDropped Arcana chão:6)
+EVENTO andar 38 (9g): MORREU (nível 20, perto de necromancer's skeleton, fazendo luta com necromancer's skeleton, Necromancer NecroSkeleton NecroSkeleton cloakRecharge Log CachedRationsDropped Arcana chão:6)
+EVENTO andar 38 (9g): MORREU (nível 20, perto de necromancer's skeleton, fazendo luta com necromancer's skeleton, NecroSkeleton Necromancer NecroSkeleton cloakRecharge Log CachedRationsDropped Arcana chão:6)
+EVENTO andar 38 (9g): MORREU (nível 20, perto de Master, fazendo fugir do gás/fogo, CustomMob Jailer CustomMob Skeleton gás:Electricity cloakRecharge Log CachedRationsDropped Arcana Light Recharging chão:1)
+EVENTO andar 38 (9g): TRAVOU (morreu 12 vezes aqui (último: Master)): desce pela escada
+JOGADOR andar=38 nome=9g nivel=20 vida=115 turnos=774 mortos=46 dado=4848 tomado=415 mortes=12 itens=5 ouro=2240 seg=25
+EVENTO andar 39 (9h): comeu blandfruit
+EVENTO andar 39 (9h): o jogo não deixou usar blandfruit
+EVENTO andar 39 (9h): jogou potion of frost em necromancer
+EVENTO andar 39 (9h): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 39 (9h): mochila (37/41): Whip Longsword Mace ScaleArmor LeatherArmor Kunai WandOfLivingEarth Void WandOfBlastWave WandOfPrismaticLight WandOfFireblast WandOfCorruption WandOfMagicMissile EtherealChains DriedRose Blandfruit PotionOfLevitation PotionOfPurity PotionOfMindVision ElixirOfMight ScrollOfIdentify ScrollOfRemoveCurse ScrollOfTransmutation ScrollOfRecharging Ankh Ankh Ankh Ankh Stylus Torch TrinketCatalyst TeleportRune Fragments LiquidMetal Bait Waterskin VelvetPouch(12) fome=450
+EVENTO andar 39 (9h): comeu ration of food
+EVENTO andar 39 (9h): MORREU (nível 20, perto de necromancer's skeleton, fazendo luta com necromancer's skeleton, NecroSkeleton Necromancer NecroSkeleton cloakRecharge Log CachedRationsDropped Arcana Light ArtifactRecharge chão:1)
+EVENTO andar 39 (9h): usou scroll of mirror image contra Fighter
+EVENTO andar 39 (9h): MORREU (nível 21, perto de Carcereiro Incendiário, fazendo luta com Carcereiro Incendiário, Jailer cloakRecharge Log CachedRationsDropped Arcana Light chão:29)
+EVENTO andar 39 (9h): usou a Runa de Teleporte (50ª vez)
+JOGADOR andar=39 nome=9h nivel=21 vida=120 turnos=298 mortos=31 dado=2000 tomado=88 mortes=2 itens=7 ouro=2377 seg=8
+EVENTO andar 40 (9i): comeu blandfruit
+EVENTO andar 40 (9i): o jogo não deixou usar blandfruit
+EVENTO andar 40 (9i): comeu mystery meat
+EVENTO andar 40 (9i): comeu ração de suprimento
+EVENTO andar 40 (9i): MORREU (nível 21, perto de Master, fazendo luta com Master, CustomMob Necromancer NecroSkeleton cloakRecharge Log CachedRationsDropped Arcana chão:6)
+EVENTO andar 40 (9i): MORREU (nível 21, perto de wraith, fazendo luta com wraith, Wraith Wraith Wraith Wraith cloakRecharge Log CachedRationsDropped Arcana chão:2)
+EVENTO andar 40 (9i): MORREU (nível 21, perto de Carcereiro Incendiário, fazendo luta com Carcereiro Incendiário, Jailer Wraith Wraith cloakRecharge Log CachedRationsDropped Arcana chão:2)
+EVENTO andar 40 (9i): ABRIU porta trancada
+EVENTO andar 40 (9i): mochila cheia: largou sacrificial whip
+EVENTO andar 40 (9i): jogou potion of toxic gas em necromancer
+EVENTO andar 40 (9i): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 40 (9i): mochila (38/41): Longsword Mace Sai ScaleArmor LeatherArmor Kunai WandOfLivingEarth Void WandOfBlastWave WandOfPrismaticLight WandOfFireblast WandOfCorruption WandOfMagicMissile EtherealChains DriedRose Blandfruit PotionOfLevitation PotionOfPurity PotionOfMindVision ElixirOfMight ScrollOfIdentify ScrollOfRemoveCurse ScrollOfTransmutation ScrollOfRecharging Ankh Ankh Ankh Ankh Stylus Torch TrinketCatalyst TeleportRune Fragments Flashbang LiquidMetal Bait Waterskin VelvetPouch(14) fome=450
+EVENTO andar 40 (9i): comeu ration of food
+JOGADOR andar=40 nome=9i nivel=21 vida=120 turnos=501 mortos=28 dado=1438 tomado=159 mortes=3 itens=15 ouro=2532 seg=12
+EVENTO andar 41 (9j): leu Remover Maldição
+EVENTO andar 41 (9j): leu Remover Maldição
+EVENTO andar 41 (9j): leu Remover Maldição
+EVENTO andar 41 (9j): leu Remover Maldição
+EVENTO andar 41 (9j): ABRIU porta trancada
+EVENTO andar 41 (9j): comeu blandfruit
+EVENTO andar 41 (9j): o jogo não deixou usar blandfruit
+EVENTO andar 41 (9j): comeu ration of food
+EVENTO andar 41 (9j): MORREU (nível 21, perto de necromancer's skeleton, fazendo luta com necromancer's skeleton, Necromancer NecroSkeleton Swarm Jailer cloakRecharge Log CachedRationsDropped Arcana chão:1)
+EVENTO andar 41 (9j): ABRIU porta trancada
+EVENTO andar 41 (9j): leu scroll of lullaby contra Master
+EVENTO andar 41 (9j): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 41 (9j): mochila (36/41): Longsword Mace Sai ScaleArmor LeatherArmor Kunai WandOfLivingEarth Void WandOfBlastWave WandOfPrismaticLight WandOfFireblast WandOfCorruption WandOfMagicMissile EtherealChains DriedRose Blandfruit PotionOfLevitation PotionOfPurity PotionOfMindVision ElixirOfMight ScrollOfRecharging ScrollOfRage Ankh Ankh Ankh Ankh Stylus Torch TrinketCatalyst TeleportRune Fragments Flashbang LiquidMetal Bait Waterskin VelvetPouch(14) fome=450
+EVENTO andar 41 (9j): comeu ration of food
+EVENTO andar 41 (9j): MORREU (nível 21, perto de Fighter, fazendo luta com Fighter, CustomMob cloakRecharge Log CachedRationsDropped Arcana chão:1)
+EVENTO andar 41 (9j): ABRIU porta trancada
+EVENTO andar 41 (9j): comeu ration of food
+EVENTO andar 41 (9j): situação: descanso, alvo 626, herói em 626, vida 42/120
+EVENTO andar 41 (9j): MORREU (nível 21, perto de Fighter, fazendo luta com necromancer's skeleton, CustomMob NecroSkeleton cloakRecharge Log CachedRationsDropped Arcana chão:9)
+EVENTO andar 41 (9j): ABRIU porta trancada
+EVENTO andar 41 (9j): comeu abacaxi
+EVENTO andar 41 (9j): bebeu Poção de Cura com 39/120 contra necromancer's skeleton
+EVENTO andar 41 (9j): comeu mystery meat
+EVENTO andar 41 (9j): ABRIU porta trancada
+JOGADOR andar=41 nome=9j nivel=22 vida=125 turnos=1468 mortos=70 dado=5748 tomado=297 mortes=3 itens=13 ouro=3139 seg=40
+EVENTO andar 42 (9k): comeu blandfruit
+EVENTO andar 42 (9k): o jogo não deixou usar blandfruit
+EVENTO andar 42 (9k): TRAVOU (não achou a escada para 9l): desce pela escada
+JOGADOR andar=42 nome=9k nivel=22 vida=125 turnos=42 mortos=5 dado=389 tomado=54 mortes=0 itens=0 ouro=3139 seg=1
+EVENTO andar 43 (9l): comeu blandfruit
+EVENTO andar 43 (9l): o jogo não deixou usar blandfruit
+EVENTO andar 43 (9l): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 43 (9l): mochila (35/41): Longsword Mace Sai ScaleArmor LeatherArmor Kunai Bolas WandOfLivingEarth Void WandOfBlastWave WandOfPrismaticLight WandOfFireblast WandOfCorruption WandOfMagicMissile EtherealChains DriedRose Blandfruit PotionOfLevitation PotionOfPurity PotionOfMindVision ElixirOfMight Ankh Ankh Ankh Ankh Stylus Torch TrinketCatalyst TeleportRune Fragments Flashbang LiquidMetal Bait Waterskin VelvetPouch(15) fome=450
+EVENTO andar 43 (9l): comeu ration of food
+EVENTO andar 43 (9l): MORREU (nível 22, perto de Ghostly Guard, fazendo luta com Ghostly Guard, CustomMob cloakRecharge Log CachedRationsDropped Arcana chão:6)
+EVENTO andar 43 (9l): MORREU (nível 22, perto de Haunted Corpse, fazendo luta com skeleton, CustomMob Skeleton NecroSkeleton cloakRecharge Log CachedRationsDropped Arcana chão:6)
+EVENTO andar 43 (9l): MORREU (nível 22, perto de necromancer's skeleton, fazendo luta com necromancer's skeleton, EarthGuardian NecroSkeleton cloakRecharge Log CachedRationsDropped Arcana chão:9)
+EVENTO andar 43 (9l): comeu abacaxi
+EVENTO andar 43 (9l): bebeu Poção de Cura com 30/125 contra Haunted Corpse
+EVENTO andar 43 (9l): ABRIU porta trancada
+EVENTO andar 43 (9l): ABRIU porta trancada
+EVENTO andar 43 (9l): ABRIU porta trancada
+EVENTO andar 43 (9l): comeu ration of food
+JOGADOR andar=43 nome=9l nivel=22 vida=125 turnos=371 mortos=19 dado=1499 tomado=108 mortes=3 itens=7 ouro=3356 seg=8
+EVENTO andar 44 (9m): usou scroll of retribution contra giant piranha
+EVENTO andar 44 (9m): MORREU (nível 22, perto de giant piranha, fazendo luta com giant piranha, Piranha Piranha Piranha cloakRecharge Log CachedRationsDropped Arcana chão:29)
+EVENTO andar 44 (9m): MORREU (nível 22, perto de giant piranha, fazendo luta com giant piranha, Piranha CustomMob Piranha Piranha cloakRecharge Log CachedRationsDropped Arcana chão:29)
+EVENTO andar 44 (9m): MORREU (nível 22, perto de giant piranha, fazendo luta com giant piranha, CustomMob Piranha CustomMob Piranha Piranha cloakRecharge Log CachedRationsDropped Arcana chão:29)
+EVENTO andar 44 (9m): MORREU (nível 22, perto de Ghostly Guard, fazendo luta com Ghostly Guard, CustomMob CustomMob Piranha Piranha cloakRecharge Log CachedRationsDropped Arcana chão:29)
+EVENTO andar 44 (9m): MORREU (nível 22, perto de Ghostly Guard, fazendo luta com Ghostly Guard, CustomMob CustomMob CustomMob Piranha Piranha cloakRecharge Log CachedRationsDropped Arcana chão:29)
+EVENTO andar 44 (9m): MORREU (nível 22, perto de Ghostly Guard, fazendo luta com Ghostly Guard, CustomMob CustomMob Piranha Piranha cloakRecharge Log CachedRationsDropped Arcana chão:29)
+EVENTO andar 44 (9m): MORREU (nível 22, perto de Haunted Corpse, fazendo luta com Haunted Corpse, CustomMob Piranha Piranha cloakRecharge Log CachedRationsDropped Arcana chão:29)
+EVENTO andar 44 (9m): MORREU (nível 22, perto de Haunted Corpse, fazendo luta com Haunted Corpse, CustomMob Piranha Piranha cloakRecharge Log CachedRationsDropped Arcana chão:29)
+EVENTO andar 44 (9m): MORREU (nível 22, perto de giant piranha, fazendo luta com giant piranha, Piranha Piranha cloakRecharge Log CachedRationsDropped Arcana chão:29)
+EVENTO andar 44 (9m): MORREU (nível 22, perto de giant piranha, fazendo luta com giant piranha, Piranha cloakRecharge Log CachedRationsDropped Arcana chão:29)
+EVENTO andar 44 (9m): MORREU (nível 22, perto de giant piranha, fazendo luta com giant piranha, Piranha cloakRecharge Log CachedRationsDropped Arcana chão:29)
+EVENTO andar 44 (9m): MORREU (nível 22, perto de skeleton, fazendo luta com skeleton, CustomMob Skeleton Skeleton CustomMob cloakRecharge Log CachedRationsDropped Arcana Burning chão:9)
+EVENTO andar 44 (9m): TRAVOU (morreu 12 vezes aqui (último: skeleton)): desce pela escada
+JOGADOR andar=44 nome=9m nivel=22 vida=125 turnos=183 mortos=15 dado=1269 tomado=477 mortes=12 itens=2 ouro=3356 seg=7
+EVENTO andar 45 (9n): comprou ration of food por 300
+EVENTO andar 45 (9n): comprou ration of food por 300
+EVENTO andar 45 (9n): comprou bolo azul por 300
+EVENTO andar 45 (9n): comprou scroll of upgrade por 1200
+EVENTO andar 45 (9n): comprou elixir of might por 900
+EVENTO andar 45 (9n): comprou Fragmentos por 350
+EVENTO andar 45 (9n): mochila cheia: largou kunai
+EVENTO andar 45 (9n): melhorou leather armor para +5
+EVENTO andar 45 (9n): comeu blandfruit
+EVENTO andar 45 (9n): o jogo não deixou usar blandfruit
+EVENTO andar 45 (9n): comeu ration of food
+EVENTO andar 45 (9n): MORREU (nível 22, perto de necromancer's skeleton, fazendo luta com necromancer's skeleton, NecroSkeleton CustomMob Skeleton NecroSkeleton cloakRecharge Log CachedRationsDropped Arcana chão:14)
+EVENTO andar 45 (9n): MORREU (nível 22, perto de necromancer's skeleton, fazendo luta com necromancer's skeleton, NecroSkeleton CustomMob Skeleton NecroSkeleton cloakRecharge Log CachedRationsDropped Arcana chão:14)
+EVENTO andar 45 (9n): MORREU (nível 22, perto de necromancer's skeleton, fazendo luta com necromancer's skeleton, NecroSkeleton NecroSkeleton CustomMob cloakRecharge Log CachedRationsDropped Arcana chão:14)
+EVENTO andar 45 (9n): MORREU (nível 22, perto de necromancer's skeleton, fazendo luta com necromancer's skeleton, NecroSkeleton CustomMob cloakRecharge Log CachedRationsDropped Arcana chão:14)
+EVENTO andar 45 (9n): MORREU (nível 22, perto de Ghostly Guard, fazendo luta com Ghostly Guard, CustomMob NecroSkeleton NecroSkeleton cloakRecharge Log CachedRationsDropped Arcana chão:14)
+EVENTO andar 45 (9n): comeu ration of food
+EVENTO andar 45 (9n): MORREU (nível 22, perto de necromancer's skeleton, fazendo luta com skeleton, NecroSkeleton NecroSkeleton cloakRecharge Log CachedRationsDropped Arcana chão:14)
+EVENTO andar 45 (9n): MORREU (nível 22, perto de necromancer's skeleton, fazendo luta com necromancer's skeleton, NecroSkeleton NecroSkeleton cloakRecharge Log CachedRationsDropped Arcana chão:14)
+EVENTO andar 45 (9n): MORREU (nível 22, perto de necromancer's skeleton, fazendo luta com necromancer's skeleton, NecroSkeleton NecroSkeleton cloakRecharge Log CachedRationsDropped Arcana chão:14)
+EVENTO andar 45 (9n): MORREU (nível 22, perto de necromancer's skeleton, fazendo luta com necromancer's skeleton, NecroSkeleton NecroSkeleton cloakRecharge Log CachedRationsDropped Arcana chão:14)
+EVENTO andar 45 (9n): MORREU (nível 22, perto de necromancer's skeleton, fazendo luta com necromancer's skeleton, NecroSkeleton NecroSkeleton NecroSkeleton cloakRecharge Log CachedRationsDropped Arcana chão:14)
+EVENTO andar 45 (9n): MORREU (nível 22, perto de necromancer's skeleton, fazendo luta com necromancer's skeleton, NecroSkeleton NecroSkeleton cloakRecharge Log CachedRationsDropped Arcana chão:14)
+EVENTO andar 45 (9n): MORREU (nível 22, perto de necromancer's skeleton, fazendo luta com necromancer's skeleton, NecroSkeleton NecroSkeleton NecroSkeleton cloakRecharge Log CachedRationsDropped Arcana chão:14)
+EVENTO andar 45 (9n): TRAVOU (morreu 12 vezes aqui (último: necromancer's skeleton)): desce pela escada
+JOGADOR andar=45 nome=9n nivel=22 vida=125 turnos=608 mortos=47 dado=6282 tomado=428 mortes=12 itens=0 ouro=6 seg=33
+EVENTO andar 46 (9o): comeu blandfruit
+EVENTO andar 46 (9o): o jogo não deixou usar blandfruit
+EVENTO andar 46 (9o): comeu bolo azul
+EVENTO andar 46 (9o): MORREU (nível 22, perto de ninguém, fazendo pegar item, gás:ToxicGas cloakRecharge Log CachedRationsDropped Arcana chão:2)
+EVENTO andar 46 (9o): MORTE DE VERDADE (o Ankh não segurou)
+JOGADOR andar=46 nome=9o nivel=22 vida=125 turnos=216 mortos=2 dado=213 tomado=81 mortes=1 itens=0 ouro=6 seg=4
+JOGADOR fim (morreu de verdade) ROGUE andar=46 nivel=22 mortes=140 primeira_morte_andar=2 faltou_comida=7 missoes=2/2 gastou=7925 vendeu=220 runa=56 desmontou=13 forjou=3 poderes={} alquimia={} sem_tempo={luta com skeleton=4; pegar item=11; explorar=4; luta com Cockroach=6; fugir do gás/fogo=8; luta com gnoll scout=1; luta com Tengu's Shadow Copy=15; luta com Carcereiro Incendiário=2; ir ao caldeirão=54; luta com prison guard=1; abrir porta trancada=1; pisar no capim (sementes)=1; descer=80; luta com Haunted Corpse=2; luta com Black Mamba=17; luta com DM-101=1; luta com Aranha tecelã=3} portas=37 sementes=18 minutos=7 build=annoying dagger +5 | leather armor +5
+AVISO erros registrados no teste: 0
+FIM

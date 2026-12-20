@@ -1,0 +1,3809 @@
+
+Welcome to Gradle 8.5!
+
+Here are the highlights of this release:
+ - Support for running on Java 21
+ - Faster first use with Kotlin DSL
+ - Improved error and warning messages
+
+For more details see https://docs.gradle.org/8.5/release-notes.html
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.5/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :android
+Configuration 'natives' was resolved during configuration time.
+This is a build performance and scalability issue.
+See https://github.com/gradle/gradle/issues/2298
+Run with --info for a stacktrace.
+
+The Kotlin Gradle plugin was loaded multiple times in different subprojects, which is not supported and may break the build. 
+This might happen in subprojects that apply the Kotlin plugins with the Gradle 'plugins { ... }' DSL if they specify explicit versions, even if the versions are equal.
+Please add the Kotlin plugin to the common parent project or the root project, then remove the versions in the subprojects.
+If the parent project does not need the plugin, add 'apply false' to the plugin line.
+See: https://docs.gradle.org/current/userguide/plugins.html#sec:subprojects_plugins_dsl
+The Kotlin plugin was loaded in the following projects: ':android', ':core'
+
+> Task :core:processResources NO-SOURCE
+> Task :services:news:shatteredNews:processResources NO-SOURCE
+> Task :services:updates:githubUpdates:processResources NO-SOURCE
+> Task :services:compileJava
+> Task :services:processResources NO-SOURCE
+> Task :services:classes
+> Task :services:jar
+> Task :desktop:processResources
+
+> Task :SPD-classes:compileJava
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :SPD-classes:processResources NO-SOURCE
+> Task :SPD-classes:classes
+> Task :SPD-classes:jar
+> Task :services:news:shatteredNews:compileJava
+> Task :services:news:shatteredNews:classes
+> Task :services:updates:githubUpdates:compileJava
+> Task :services:updates:githubUpdates:classes
+> Task :services:updates:githubUpdates:jar
+> Task :services:news:shatteredNews:jar
+> Task :core:compileKotlin
+
+> Task :core:compileJava
+Note: /home/runner/work/custom-pixel-dungeon/custom-pixel-dungeon/core/src/main/java/com/qsr/customspd/james/AutoTest.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :core:classes
+> Task :core:jar
+> Task :core:inspectClassesForKotlinIC
+> Task :desktop:compileJava
+> Task :desktop:classes
+
+> Task :desktop:debug
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ You descend to floor 1.
+AUTOTESTE JOGADOR inicio FIGHTER limite 120 min, runa: não tem
+[GAME] ++ Missão aceita.
+AUTOTESTE EVENTO andar 1 (Town): aceitou a missão do runista
+[GAME] @@ You descend to floor 2.
+AUTOTESTE JOGADOR andar=1 nome=Town nivel=1 vida=20 turnos=98 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=1
+[GAME] You defeated marsupial rat.
+[GAME] You defeated marsupial rat.
+[GAME] You defeated marsupial rat.
+[GAME] You defeated marsupial rat.
+[GAME] You picked up: throwing stone.
+[GAME] You picked up: throwing stone.
+[GAME] You picked up: throwing stone.
+[GAME] You picked up: scroll of ODAL.
+AUTOTESTE EVENTO andar 2 (1): melhorou Luvas de Combate para +1
+[GAME] You picked up: ration of food.
+[GAME] ** Your thrown weapon is about to break.
+[GAME] ++ Caranguejo Couraçado deixou um item bom!
+[GAME] ++ Poder novo liberado: Punho de Fogo. Toque em Faixa do Campeão para usar.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] You defeated Caranguejo Couraçado.
+AUTOTESTE EVENTO andar 2 (1): usou o poder Punho de Fogo pela primeira vez
+[GAME] You picked up: throwing stone.
+[GAME] You picked up: throwing stone.
+[GAME] You picked up: scroll of GYFU.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] You picked up: seed of mageroyal.
+[GAME] You picked up: throwing stone.
+[GAME] You picked up: throwing stone.
+AUTOTESTE EVENTO andar 2 (1): ABRIU porta trancada
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 2 (1): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] You defeated marsupial rat.
+[GAME] You picked up: magical catalyst.
+[GAME] You picked up: throwing stone.
+[GAME] You picked up: amber potion.
+[GAME] You picked up: throwing stone.
+[GAME] You picked up: spear.
+AUTOTESTE EVENTO andar 2 (1): ABRIU porta trancada
+AUTOTESTE EVENTO andar 2 (1): ABRIU porta trancada
+[GAME] You picked up: golden potion.
+[GAME] You picked up: gold.
+[GAME] You picked up: scroll of MANNAZ.
+AUTOTESTE EVENTO andar 2 (1): ABRIU porta trancada
+[GAME] You picked up: scroll of transmutation.
+[GAME] @@ You descend to floor 3.
+[GAME] ** You can hear enemies moving in the darkness.
+AUTOTESTE JOGADOR andar=2 nome=1 nivel=2 vida=25 turnos=446 mortos=8 dado=72 tomado=18 mortes=0 itens=19 ouro=66 seg=6
+[GAME] ** Your thrown weapon is about to break.
+[GAME] @@ Badge unlocked: Huntress Unlocked! (Unlock the Huntress by hitting enemies with thrown weapons 10 times in one game).
+[GAME] You picked up: scroll of TIWAZ.
+[GAME] @@ Badge unlocked: Novice Monster Hunter (Defeat 10 enemies in one game).
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] You picked up: throwing stone.
+[GAME] ** You noticed something.
+[GAME] You picked up: ivory potion.
+AUTOTESTE EVENTO andar 3 (2): bebeu potion of strength
+[GAME] ++ Newfound strength surges through your body.
+[GAME] You picked up: throwing stone.
+[GAME] ++ +2 fragmentos.
+AUTOTESTE EVENTO andar 3 (2): desmontou itens: +2 fragmentos (tem 2)
+[GAME] You picked up: energy crystal.
+[GAME] You picked up: energy crystal.
+[GAME] You picked up: bistre potion.
+[GAME] You picked up: charcoal potion.
+[GAME] You defeated marsupial rat.
+[GAME] You picked up: throwing stone.
+[GAME] You picked up: throwing stone.
+[GAME] ** You noticed something.
+[GAME] You picked up: throwing stone.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 3 (2): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] ** You noticed something.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] You defeated Cockroach.
+[GAME] You picked up: magenta potion.
+[GAME] ** You noticed something.
+[GAME] A hidden burning trap activates!
+[GAME] ** You catch fire!
+[GAME] ** You noticed something.
+[GAME] ** You noticed something.
+[GAME] ** Scroll of transmutation burns up!
+[GAME] ** Scroll of teleportation burns up!
+[GAME] You picked up: gold.
+[GAME] You picked up: stone of flock.
+[GAME] You picked up: pasty.
+AUTOTESTE EVENTO andar 3 (2): TRAVOU (não conseguiu chegar à escada (alvo 143, herói em 612)): desce pela escada
+[GAME] @@ You return to floor 4.
+AUTOTESTE JOGADOR andar=3 nome=2 nivel=4 vida=35 turnos=271 mortos=11 dado=173 tomado=25 mortes=0 itens=12 ouro=125 seg=7
+[GAME] You defeated Cockroach.
+[GAME] You defeated Besta Tóxica.
+[GAME] ++ You picked up: scroll of upgrade.
+AUTOTESTE EVENTO andar 4 (3): melhorou cloth armor para +1
+[GAME] You defeated marsupial rat.
+AUTOTESTE EVENTO andar 4 (3): ABRIU porta trancada
+[GAME] You picked up: potion of healing.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] You picked up: ration of food.
+[GAME] You picked up: seed of sorrowmoss.
+[GAME] You defeated Cockroach.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 4 (3): comeu pasty
+[GAME] That food tasted delicious!
+[GAME] You picked up: gold.
+[GAME] ** You noticed something.
+[GAME] ** You noticed something.
+[GAME] You defeated swarm of flies.
+[GAME] You picked up: ration of food.
+[GAME] You defeated slime.
+[GAME] ++ Rainha Ratazana deixou um item bom!
+[GAME] You picked up: leather armor of anti-entropy.
+AUTOTESTE EVENTO andar 4 (3): trocou de armadura: cloth armor -> leather armor of anti-entropy +2
+[GAME] You defeated wraith.
+[GAME] You defeated wraith.
+[GAME] You picked up: mail armor of potential.
+[GAME] You defeated marsupial rat.
+[GAME] ++ Um mercador viajante está neste andar.
+[GAME] @@ You descend to floor 5.
+[GAME] ** This dungeon floor seems unusually large.
+AUTOTESTE JOGADOR andar=4 nome=3 nivel=5 vida=40 turnos=454 mortos=22 dado=316 tomado=45 mortes=0 itens=7 ouro=215 seg=7
+AUTOTESTE EVENTO andar 5 (4): comprou ration of food por 150
+[GAME] ** You noticed something.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 5 (4): comeu ration of food
+[GAME] That food tasted delicious!
+AUTOTESTE EVENTO andar 5 (4): ABRIU porta trancada
+[GAME] You picked up: gold.
+[GAME] @@ Badge unlocked: Novice Treasure Hunter (Collect 250 gold in one game).
+[GAME] You picked up: gold.
+[GAME] You picked up: gold.
+[GAME] You picked up: gold.
+[GAME] You picked up: gold.
+[GAME] You picked up: gold.
+[GAME] You picked up: gold.
+[GAME] You picked up: gold.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge unlocked: Novice Adventurer (Reach level 6).
+[GAME] You defeated Besta Tóxica.
+[GAME] You picked up: gold.
+[GAME] ++ Rainha Ratazana deixou um item bom!
+[GAME] You defeated Rainha Ratazana.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] You picked up: dirk.
+[GAME] You defeated marsupial rat.
+[GAME] You collect the dewdrop into your waterskin.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** You catch fire!
+[GAME] @@ Badge unlocked: Adept Monster Hunter (Defeat 50 enemies in one game).
+[GAME] You defeated swarm of flies.
+[GAME] ** Scroll of transmutation burns up!
+[GAME] ** You noticed something.
+[GAME] ** Você ouve um chiado de gás...
+AUTOTESTE EVENTO andar 5 (4): ABRIU porta trancada
+[GAME] You collect the dewdrop into your waterskin.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** Você ouve um chiado de gás...
+[GAME] You defeated slime.
+[GAME] You picked up: potion of healing.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] You collect the dewdrop into your waterskin.
+[GAME] You picked up: leather armor.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** Você ouve um chiado de gás...
+[GAME] You defeated Cockroach.
+[GAME] ** You catch fire!
+[GAME] ** Scroll of remove curse burns up!
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** Você ouve um chiado de gás...
+[GAME] You defeated Besta Tóxica.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 5 (4): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] ** You catch fire!
+[GAME] ++ +7 fragmentos.
+[GAME] ++ +6 fragmentos.
+[GAME] ++ +7 fragmentos.
+[GAME] ++ +2 fragmentos.
+AUTOTESTE EVENTO andar 5 (4): desmontou itens: +22 fragmentos (tem 24)
+[GAME] ++ O Ferreiro forjou: Luvas de Combate [Raro] +1 agora é Raro!
+AUTOTESTE EVENTO andar 5 (4): FORJOU Luvas de Combate para Raro
+[GAME] ** Você ouve um chiado de gás...
+[GAME] You picked up: energy crystal.
+[GAME] You defeated sewer crab.
+[GAME] You picked up: pasty.
+[GAME] ++ You picked up: scroll of upgrade.
+AUTOTESTE EVENTO andar 5 (4): melhorou Luvas de Combate para +2
+[GAME] You picked up: scroll of rage.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ++ Poder novo liberado: Rajada. Toque em Faixa do Campeão para usar.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] You defeated swarm of flies.
+[GAME] You picked up: ration of food.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+AUTOTESTE EVENTO andar 5 (4): ABRIU porta trancada
+[GAME] You defeated slime.
+[GAME] ** You catch fire!
+[GAME] ** Scroll of rage burns up!
+AUTOTESTE EVENTO andar 5 (4): ABRIU porta trancada
+[GAME] You picked up: sickle.
+[GAME] ** You noticed something.
+AUTOTESTE EVENTO andar 5 (4): bebeu Poção de Cura com 17/50 contra Cockroach
+[GAME] ++ Your wounds begin to close.
+[GAME] @@ You descend to floor 6.
+[GAME] ** Your steps echo across the dungeon.
+AUTOTESTE JOGADOR andar=5 nome=4 nivel=7 vida=50 turnos=600 mortos=23 dado=362 tomado=79 mortes=0 itens=8 ouro=466 seg=12
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 6 (4a): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] You defeated marsupial rat.
+[GAME] You defeated Cockroach.
+[GAME] You picked up: ration of food.
+[GAME] ++ You picked up: potion of strength.
+AUTOTESTE EVENTO andar 6 (4a): bebeu potion of strength
+[GAME] ++ Newfound strength surges through your body.
+[GAME] @@ Badge unlocked: Novice Bodybuilder (Reach 12 base points of strength).
+[GAME] You defeated Besta Tóxica.
+[GAME] You defeated sewer crab.
+[GAME] You picked up: wand of fireblast.
+AUTOTESTE EVENTO andar 6 (4a): ABRIU porta trancada
+[GAME] You defeated animated statue.
+[GAME] You picked up: blazing sword.
+[GAME] A hidden gateway trap activates!
+[GAME] In a blink of an eye you were teleported to another location of the level.
+[GAME] ** That chest is a mimic!
+[GAME] ** You catch fire!
+[GAME] You picked up: sickle.
+[GAME] You picked up: scroll of teleportation.
+[GAME] @@ You descend to floor 7.
+AUTOTESTE JOGADOR andar=6 nome=4a nivel=7 vida=50 turnos=212 mortos=14 dado=296 tomado=12 mortes=0 itens=6 ouro=466 seg=3
+AUTOTESTE EVENTO andar 7 (4b): TRAVOU (não achou a escada para 4c): desce pela escada
+[GAME] @@ You return to floor 8.
+[GAME] ** The smell of vegetation is thick in the air.
+AUTOTESTE JOGADOR andar=7 nome=4b nivel=7 vida=50 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=466 seg=0
+[GAME] You defeated Besta Tóxica.
+[GAME] You picked up: crimson potion.
+[GAME] ** You noticed something.
+[GAME] You defeated swarm of flies.
+[GAME] ** You catch fire!
+[GAME] You picked up: azure potion.
+[GAME] ** You noticed something.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] You defeated swarm of flies.
+[GAME] ** You noticed something.
+[GAME] You defeated Cockroach.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 8 (4c): comeu ration of food
+[GAME] That food tasted delicious!
+AUTOTESTE EVENTO andar 8 (4c): ABRIU porta trancada
+[GAME] You picked up: honeypot.
+[GAME] ++ You picked up: scroll of upgrade.
+AUTOTESTE EVENTO andar 8 (4c): melhorou Luvas de Combate para +3
+[GAME] You picked up: ração de suprimento.
+[GAME] You picked up: scroll of identify.
+[GAME] You picked up: scroll of identify.
+[GAME] A hidden explosive trap activates!
+[GAME] ** A Rainha Ratazana chama a ninhada!
+[GAME] @@ Badge unlocked: Rogue Unlocked! (Unlock the Rogue by performing 10 surprise attacks in one game).
+[GAME] You defeated marsupial rat.
+[GAME] ++ Rainha Ratazana deixou um item bom!
+[GAME] You defeated marsupial rat.
+[GAME] You picked up: shortsword.
+[GAME] You defeated Firefly.
+[GAME] ** You catch fire!
+[GAME] ** Scroll of teleportation burns up!
+[GAME] ** Scroll of identify burns up!
+[GAME] ** Scroll of identify burns up!
+[GAME] @@ You descend to floor 9.
+[GAME] ** The smell of vegetation is thick in the air.
+AUTOTESTE JOGADOR andar=8 nome=4c nivel=8 vida=55 turnos=273 mortos=15 dado=393 tomado=55 mortes=0 itens=8 ouro=466 seg=4
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 9 (4d): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] ** You noticed something.
+[GAME] You picked up: potion of healing.
+[GAME] You picked up: potion of healing.
+[GAME] ++ Caranguejo Couraçado deixou um item bom!
+[GAME] You defeated Caranguejo Couraçado.
+[GAME] You picked up: ring of furor.
+AUTOTESTE EVENTO andar 9 (4d): colocou ring of furor
+[GAME] You defeated Besta Tóxica.
+[GAME] You picked up: gold.
+[GAME] A hidden gateway trap activates!
+[GAME] In a blink of an eye you were teleported to another location of the level.
+[GAME] @@ Badge unlocked: Expert Monster Hunter (Defeat 100 enemies in one game).
+[GAME] You picked up: potion of healing.
+AUTOTESTE EVENTO andar 9 (4d): ABRIU porta trancada
+[GAME] ** You catch fire!
+[GAME] You defeated swarm of flies.
+[GAME] ++ You picked up: scroll of upgrade.
+AUTOTESTE EVENTO andar 9 (4d): melhorou leather armor para +3
+[GAME] You picked up: jade potion.
+[GAME] You picked up: gold.
+[GAME] ++ Rainha Ratazana deixou um item bom!
+[GAME] ** You catch fire!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+AUTOTESTE EVENTO andar 9 (4d): bebeu Poção de Cura com 17/60 contra wraith
+[GAME] ++ Your wounds begin to close.
+[GAME] You defeated wraith.
+[GAME] You defeated wraith.
+[GAME] You picked up: ring of sharpshooting.
+AUTOTESTE EVENTO andar 9 (4d): colocou ring of sharpshooting
+[GAME] You defeated wraith.
+[GAME] You picked up: wand of disintegration.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] You defeated swarm of flies.
+[GAME] @@ You descend to floor 10.
+AUTOTESTE JOGADOR andar=9 nome=4d nivel=9 vida=60 turnos=431 mortos=22 dado=590 tomado=34 mortes=0 itens=8 ouro=690 seg=8
+AUTOTESTE EVENTO andar 10 (4e): ABRIU porta trancada
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 10 (4e): comeu pasty
+[GAME] That food tasted delicious!
+[GAME] ** You catch fire!
+[GAME] You defeated Aranha tecelã.
+[GAME] ++ A última aranha caiu. Agora dá para cortar a teia de Eila.
+[GAME] ** You can't move!
+[GAME] You defeated swarm of flies.
+[GAME] You picked up: potion of haste.
+[GAME] You picked up: arcane stylus.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] You picked up: ration of food.
+[GAME] ** You noticed something.
+[GAME] You picked up: sai.
+AUTOTESTE EVENTO andar 10 (4e): bebeu Poção de Cura com 17/60 contra swarm of flies
+[GAME] ++ Your wounds begin to close.
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+AUTOTESTE EVENTO andar 10 (4e): bebeu Poção de Cura com 15/60 contra sewer snake
+[GAME] ++ Your wounds begin to close.
+[GAME] You picked up: potion of levitation.
+[GAME] You picked up: scroll of KAUNAN.
+[GAME] You picked up: gold.
+[GAME] You picked up: seed of sorrowmoss.
+[GAME] ** You noticed something.
+[GAME] You defeated Cockroach.
+[GAME] You picked up: potion of healing.
+[GAME] ++ +2 fragmentos.
+[GAME] ++ +2 fragmentos.
+[GAME] ++ +2 fragmentos.
+[GAME] ++ +7 fragmentos.
+[GAME] ++ +7 fragmentos.
+AUTOTESTE EVENTO andar 10 (4e): desmontou itens: +20 fragmentos (tem 29)
+[GAME] ++ O Ferreiro forjou: leather armor [Raro] +3 agora é Raro!
+AUTOTESTE EVENTO andar 10 (4e): FORJOU leather armor para Raro
+[GAME] You picked up: potion of healing.
+[GAME] You picked up: stone of disarming.
+AUTOTESTE EVENTO andar 10 (4e): voltou à aldeia com as pedras rúnicas
+[GAME] @@ You return to floor 1.
+AUTOTESTE JOGADOR andar=10 nome=4e nivel=9 vida=60 turnos=253 mortos=18 dado=645 tomado=83 mortes=0 itens=10 ouro=769 seg=6
+AUTOTESTE EVENTO andar 1 (Town): voltou para um andar já visitado
+AUTOTESTE EVENTO andar 1 (Town): leu Mapeamento
+[GAME] You are now aware of the level layout.
+AUTOTESTE EVENTO andar 1 (Town): comprou small food ration por 50
+AUTOTESTE EVENTO andar 1 (Town): comprou small food ration por 50
+[GAME] ++ Você recebeu: Runa de Teleporte
+AUTOTESTE EVENTO andar 1 (Town): TRAVOU (não achou a escada para 4f): desce pela escada
+[GAME] @@ You return to floor 11.
+AUTOTESTE JOGADOR andar=1 nome=Town nivel=9 vida=60 turnos=32 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=669 seg=0
+[GAME] You defeated swarm of flies.
+[GAME] You defeated sewer snake.
+[GAME] You defeated Firefly.
+[GAME] You defeated Cockroach.
+[GAME] ** You noticed something.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ** You are hungry.
+[GAME] You picked up: ration of food.
+AUTOTESTE EVENTO andar 11 (4f): comeu ração de suprimento
+[GAME] That food tasted delicious!
+[GAME] @@ Badge unlocked: Novice Gourmet (Eat food 10 times in one game).
+[GAME] You picked up: potion of toxic gas.
+AUTOTESTE EVENTO andar 11 (4f): usou a Runa de Teleporte (1ª vez)
+[GAME] You defeated Besta Tóxica.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 11 (4f): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] You picked up: potion of healing.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 11 (4f): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] You defeated swarm of flies.
+[GAME] You picked up: potion of purity.
+AUTOTESTE EVENTO andar 11 (4f): usou a Runa de Teleporte (2ª vez)
+[GAME] ** A Rainha Ratazana chama a ninhada!
+[GAME] ++ Rainha Ratazana deixou um item bom!
+[GAME] You defeated marsupial rat.
+[GAME] You hear something die in the distance.
+[GAME] You picked up: scroll of BERKANAN.
+[GAME] You picked up: ring of sharpshooting.
+[GAME] You picked up: ração de suprimento.
+[GAME] You picked up: potion of frost.
+AUTOTESTE EVENTO andar 11 (4f): usou a Runa de Teleporte (3ª vez)
+[GAME] @@ You descend to floor 12.
+AUTOTESTE JOGADOR andar=11 nome=4f nivel=10 vida=65 turnos=741 mortos=25 dado=843 tomado=68 mortes=0 itens=8 ouro=669 seg=15
+[GAME] You hear something die in the distance.
+[GAME] You defeated Firefly.
+[GAME] You defeated Cockroach.
+AUTOTESTE EVENTO andar 12 (4g): TRAVOU (não achou a escada para 4h): desce pela escada
+[GAME] @@ You return to floor 13.
+AUTOTESTE JOGADOR andar=12 nome=4g nivel=10 vida=65 turnos=69 mortos=4 dado=98 tomado=1 mortes=0 itens=0 ouro=669 seg=1
+[GAME] You picked up: mystery meat.
+[GAME] You defeated sewer crab.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] You defeated Fiddler Crab.
+[GAME] You picked up: scroll of NAUDIZ.
+[GAME] You picked up: gold.
+[GAME] @@ Badge unlocked: Adept Treasure Hunter (Collect 1000 gold in one game).
+[GAME] You picked up: gold.
+[GAME] You defeated Fiddler Crab.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 13 (4h): comeu small food ration
+[GAME] That food tasted ok.
+[GAME] You defeated Fiddler Crab.
+[GAME] You picked up: ration of food.
+[GAME] You picked up: wand of regrowth.
+[GAME] You picked up: gold.
+[GAME] You picked up: ração de suprimento.
+[GAME] A hidden chilling trap activates!
+[GAME] ** Você escorregou no gelo!
+[GAME] ++ A runa agora guarda 4 cargas.
+[GAME] ** Você ouve algo atrás da parede...
+[GAME] @@ You descend to floor 14.
+AUTOTESTE JOGADOR andar=13 nome=4h nivel=11 vida=70 turnos=188 mortos=10 dado=205 tomado=0 mortes=0 itens=5 ouro=917 seg=3
+[GAME] You defeated sewer crab.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 14 (4i): comeu small food ration
+[GAME] That food tasted ok.
+[GAME] ** You noticed something.
+[GAME] ** You can't move!
+[GAME] You defeated Fiddler Crab.
+[GAME] You defeated Fiddler Crab.
+[GAME] You picked up: mystery meat.
+[GAME] You picked up: potion of invisibility.
+[GAME] You picked up: ration of food.
+[GAME] ** You catch fire!
+[GAME] ** Mystery meat burns up!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge unlocked: Adept Adventurer (Reach level 12).
+AUTOTESTE EVENTO andar 14 (4i): subclasse PUGILIST
+[GAME] You defeated sewer crab.
+[GAME] You picked up: mystery meat.
+[GAME] ** You noticed something.
+[GAME] ++ You picked up: scroll of upgrade.
+AUTOTESTE EVENTO andar 14 (4i): melhorou Luvas de Combate para +4
+[GAME] ++ You picked up: potion of strength.
+AUTOTESTE EVENTO andar 14 (4i): bebeu potion of strength
+[GAME] ++ Newfound strength surges through your body.
+[GAME] You defeated Fiddler Crab.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] You picked up: seed of sorrowmoss.
+[GAME] You collect the dewdrop into your waterskin.
+[GAME] ** You can't move!
+[GAME] You defeated giant piranha.
+[GAME] You picked up: mystery meat.
+[GAME] ** You are hungry.
+[GAME] You picked up: mystery meat.
+AUTOTESTE EVENTO andar 14 (4i): comeu ração de suprimento
+[GAME] That food tasted delicious!
+[GAME] You picked up: mystery meat.
+[GAME] You picked up: ration of food.
+[GAME] ++ Um mercador viajante está neste andar.
+[GAME] @@ You descend to floor 15.
+[GAME] ** You can hear enemies moving in the darkness.
+AUTOTESTE JOGADOR andar=14 nome=4i nivel=12 vida=75 turnos=184 mortos=14 dado=359 tomado=23 mortes=0 itens=11 ouro=917 seg=3
+AUTOTESTE EVENTO andar 15 (4j): comprou scroll of upgrade por 600
+AUTOTESTE EVENTO andar 15 (4j): melhorou leather armor para +4
+[GAME] ** You noticed something.
+[GAME] You picked up: torch.
+[GAME] You defeated sewer crab.
+[GAME] You picked up: mystery meat.
+[GAME] You defeated Fiddler Crab.
+[GAME] ++ Caranguejo Couraçado deixou um item bom!
+[GAME] You defeated Caranguejo Couraçado.
+[GAME] You picked up: leather armor.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] You picked up: mystery meat.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] You feel refreshed.
+[GAME] You defeated sewer crab.
+[GAME] ** You can't move!
+[GAME] You picked up: potion of mind vision.
+[GAME] ** You can't move!
+[GAME] You picked up: mystery meat.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] You picked up: seed of earthroot.
+[GAME] You picked up: scroll of identify.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] You picked up: potion of liquid flame.
+[GAME] You picked up: pasty.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] @@ You descend to floor 16.
+[GAME] ** This dungeon floor seems unusually large.
+AUTOTESTE JOGADOR andar=15 nome=4j nivel=12 vida=75 turnos=108 mortos=10 dado=227 tomado=0 mortes=0 itens=10 ouro=317 seg=2
+[GAME] A hidden confusion gas trap activates!
+[GAME] You collect the dewdrop into your waterskin.
+[GAME] You defeated Besta Tóxica.
+[GAME] You picked up: fishing spear.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ++ Caranguejo Couraçado deixou um item bom!
+[GAME] You picked up: ring of might.
+[GAME] You picked up: wand of warding.
+[GAME] You picked up: potion of liquid flame.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 16 (4k): comeu ração de suprimento
+[GAME] That food tasted delicious!
+[GAME] ** A Rainha Ratazana chama a ninhada!
+[GAME] You defeated marsupial rat.
+[GAME] ** You catch fire!
+[GAME] ++ Rainha Ratazana deixou um item bom!
+[GAME] ** Scroll of retribution burns up!
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** Scroll of mirror image burns up!
+[GAME] ** You catch fire!
+[GAME] ** Mystery meat burns up!
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** Mystery meat burns up!
+[GAME] ** Scroll of identify burns up!
+[GAME] ** Você ouve um chiado de gás...
+AUTOTESTE EVENTO andar 16 (4k): bebeu Poção de Cura com 25/75 contra slime
+[GAME] ++ Your wounds begin to close.
+[GAME] You defeated slime.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** You catch fire!
+[GAME] ** Mystery meat burns up!
+[GAME] You defeated Besta Tóxica.
+[GAME] ** You catch fire!
+[GAME] ** Mystery meat burns up!
+[GAME] A hidden chilling trap activates!
+[GAME] ** Você escorregou no gelo!
+[GAME] ** Potion of healing freezes!
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] You picked up: fishing spear.
+[GAME] You defeated Fiddler Crab.
+[GAME] You picked up: gold.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** Você ouve um chiado de gás...
+AUTOTESTE EVENTO andar 16 (4k): ABRIU porta trancada
+[GAME] ** Você ouve um chiado de gás...
+[GAME] You picked up: stone of aggression.
+[GAME] You picked up: stone of shock.
+[GAME] You picked up: stone of flock.
+[GAME] ++ A runa agora guarda 5 cargas.
+[GAME] You hear something die in the distance.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] You defeated Fiddler Crab.
+[GAME] You picked up: mystery meat.
+[GAME] You picked up: chargrilled meat.
+[GAME] You picked up: fishing spear.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** You noticed something.
+[GAME] You picked up: fishing spear.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] You picked up: scroll of YNGVI.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 16 (4k): comeu mystery meat
+[GAME] ** Oh it's hot!
+[GAME] ** You catch fire!
+[GAME] That food tasted... strange.
+[GAME] ** Scroll of terror burns up!
+[GAME] ** Mystery meat burns up!
+[GAME] ** You noticed something.
+[GAME] You defeated Fiddler Crab.
+[GAME] @@ You descend to floor 17.
+AUTOTESTE JOGADOR andar=16 nome=4k nivel=12 vida=75 turnos=418 mortos=21 dado=474 tomado=103 mortes=0 itens=14 ouro=453 seg=8
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 17 (4l): comeu mystery meat
+[GAME] ** You can't feel your legs!
+[GAME] ** You can't move!
+[GAME] That food tasted... strange.
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+AUTOTESTE EVENTO andar 17 (4l): TRAVOU (não achou a escada para 4m): desce pela escada
+[GAME] @@ You return to floor 18.
+[GAME] ** The ground seems especially treacherous here.
+AUTOTESTE JOGADOR andar=17 nome=4l nivel=12 vida=75 turnos=74 mortos=4 dado=96 tomado=0 mortes=0 itens=0 ouro=453 seg=1
+[GAME] You defeated Black Mamba.
+[GAME] ** Você ouve um chiado de gás...
+AUTOTESTE EVENTO andar 18 (4m): destravou o turno (0 bonecos parados, 1ª vez)
+[GAME] You defeated Black Mamba.
+[GAME] You picked up: gold.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] You picked up: fishing spear.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** Potion of purity freezes!
+[GAME] You feel uncommon freshness in the air.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 18 (4m): comeu mystery meat
+[GAME] ** You are stuffed.
+[GAME] That food tasted... strange.
+[GAME] ** Você ouve um chiado de gás...
+AUTOTESTE EVENTO andar 18 (4m): ABRIU porta trancada
+AUTOTESTE EVENTO andar 18 (4m): ABRIU porta trancada
+[GAME] You picked up: scroll of identify.
+[GAME] You picked up: scroll of LAGUZ.
+[GAME] You picked up: scroll of identify.
+[GAME] A hidden burning trap activates!
+[GAME] ** You catch fire!
+[GAME] ** Scroll of identify burns up!
+[GAME] ** Scroll of recharging burns up!
+[GAME] You picked up: scroll of mirror image.
+[GAME] In a blink of an eye you were teleported to another location of the level.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] You picked up: seed of fadeleaf.
+[GAME] You picked up: seed of stormvine.
+[GAME] You defeated sewer snake.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** You are paralysed!
+[GAME] ** Você ouve um chiado de gás...
+[GAME] You picked up: ration of food.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** You are hungry.
+[GAME] @@ You descend to floor 19.
+AUTOTESTE JOGADOR andar=18 nome=4m nivel=12 vida=75 turnos=238 mortos=11 dado=276 tomado=21 mortes=0 itens=8 ouro=575 seg=10
+AUTOTESTE EVENTO andar 19 (4n): comeu mystery meat
+[GAME] ** You are stuffed.
+[GAME] That food tasted... strange.
+[GAME] @@ Badge unlocked: Adept Gourmet (Eat food 20 times in one game).
+[GAME] You picked up: ration of food.
+[GAME] You picked up: potion of mind vision.
+[GAME] You picked up: kinetic mace.
+[GAME] You picked up: potion of frost.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** Você ouve um chiado de gás...
+[GAME] You picked up: potion of purity.
+AUTOTESTE EVENTO andar 19 (4n): ABRIU porta trancada
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** Você ouve um chiado de gás...
+[GAME] You defeated wraith.
+[GAME] You picked up: mail armor of anti-entropy.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] You picked up: wand of transfusion.
+[GAME] A hidden flock trap activates!
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 19 (4n): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] You defeated gnoll scout.
+[GAME] ** A Rainha Ratazana chama a ninhada!
+[GAME] ++ Rainha Ratazana deixou um item bom!
+[GAME] You defeated Black Mamba.
+[GAME] You defeated marsupial rat.
+[GAME] You picked up: ring of wealth.
+[GAME] ++ A runa agora guarda 6 cargas.
+[GAME] @@ You descend to floor 20.
+AUTOTESTE JOGADOR andar=19 nome=4n nivel=12 vida=75 turnos=195 mortos=16 dado=159 tomado=11 mortes=0 itens=8 ouro=575 seg=4
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ++ Your guidebook has advice for you!
+[GAME] @@ Badge unlocked: Master Monster Hunter (Defeat 250 enemies in one game).
+[GAME] You defeated sewer snake.
+[GAME] You picked up: gold.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** You noticed something.
+AUTOTESTE EVENTO andar 20 (4o): ABRIU porta trancada
+[GAME] ++ +7 fragmentos.
+[GAME] ++ +7 fragmentos.
+[GAME] ++ +7 fragmentos.
+[GAME] ++ +3 fragmentos.
+[GAME] ++ +63 fragmentos.
+[GAME] ++ +23 fragmentos.
+[GAME] ++ +9 fragmentos.
+[GAME] ++ +9 fragmentos.
+[GAME] ++ +9 fragmentos.
+AUTOTESTE EVENTO andar 20 (4o): desmontou itens: +137 fragmentos (tem 151)
+[GAME] You picked up: energy crystal.
+[GAME] You picked up: potion of liquid flame.
+[GAME] You defeated Besta Tóxica.
+[GAME] ** You catch fire!
+[GAME] ** Você ouve um chiado de gás...
+[GAME] You picked up: gold.
+[GAME] You collect the dewdrop into your waterskin.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] You picked up: seed of sorrowmoss.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] @@ You descend to floor 21.
+AUTOTESTE JOGADOR andar=20 nome=4o nivel=12 vida=75 turnos=168 mortos=10 dado=223 tomado=0 mortes=0 itens=2 ouro=799 seg=4
+[GAME] ** You noticed something.
+[GAME] ** You catch fire!
+[GAME] You defeated Besta Tóxica.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** Scroll of identify burns up!
+[GAME] ** Scroll of mirror image burns up!
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** Você ouve um chiado de gás...
+[GAME] You picked up: stone of blink.
+AUTOTESTE EVENTO andar 21 (4p): ABRIU porta trancada
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** You catch fire!
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 21 (4p): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] ** You are bleeding!
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** You catch fire!
+[GAME] ** Você ouve um chiado de gás...
+[GAME] You picked up: fishing spear.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** Você ouve um chiado de gás...
+AUTOTESTE EVENTO andar 21 (4p): bebeu Poção de Cura com 14/75 contra Black Mamba
+[GAME] ++ Your wounds begin to close.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** You catch fire!
+[GAME] You picked up: gold.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] You picked up: fishing spear.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] You picked up: fishing spear.
+[GAME] You picked up: leather armor.
+[GAME] You picked up: ração de suprimento.
+[GAME] You picked up: gold.
+[GAME] ** You noticed something.
+[GAME] You defeated sewer snake.
+[GAME] You picked up: fishing spear.
+AUTOTESTE EVENTO andar 21 (4p): ABRIU porta trancada
+[GAME] You picked up: scroll of identify.
+[GAME] You picked up: scroll of teleportation.
+[GAME] @@ You descend to floor 22.
+AUTOTESTE JOGADOR andar=21 nome=4p nivel=12 vida=75 turnos=257 mortos=11 dado=288 tomado=77 mortes=0 itens=11 ouro=1025 seg=4
+[GAME] ++ Poder novo liberado: Chute Tornado. Toque em Faixa do Campeão para usar.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] You defeated Little Fire Dragon.
+[GAME] You picked up: fishing spear.
+[GAME] You defeated gnoll scout.
+[GAME] You picked up: fishing spear.
+[GAME] ++ A runa agora guarda 7 cargas.
+AUTOTESTE EVENTO andar 22 (4q): TRAVOU (não achou a escada para 4r): desce pela escada
+[GAME] @@ You return to floor 23.
+[GAME] ** The ground seems especially treacherous here.
+AUTOTESTE JOGADOR andar=22 nome=4q nivel=13 vida=80 turnos=45 mortos=4 dado=65 tomado=0 mortes=0 itens=3 ouro=1025 seg=0
+[GAME] You defeated gnoll scout.
+[GAME] You picked up: fishing spear.
+[GAME] ++ You picked up: potion of strength.
+AUTOTESTE EVENTO andar 23 (4r): bebeu potion of strength
+[GAME] ++ Newfound strength surges through your body.
+[GAME] @@ Badge unlocked: Adept Bodybuilder (Reach 14 base points of strength).
+[GAME] You picked up: gold.
+[GAME] You picked up: scroll of remove curse.
+[GAME] You picked up: mystery meat.
+[GAME] You picked up: potion of levitation.
+[GAME] You picked up: potion of healing.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 23 (4r): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] You picked up: scroll of recharging.
+[GAME] ** You noticed something.
+[GAME] A hidden flock trap activates!
+[GAME] ** The trap emits a piercing sound that echoes throughout the dungeon!
+[GAME] You defeated gnoll scout.
+[GAME] You picked up: gold.
+[GAME] You defeated gnoll scout.
+[GAME] You picked up: gold.
+[GAME] @@ You descend to floor 24.
+[GAME] ** You hear water splashing around you.
+AUTOTESTE JOGADOR andar=23 nome=4r nivel=13 vida=80 turnos=170 mortos=11 dado=329 tomado=0 mortes=0 itens=8 ouro=1332 seg=3
+[GAME] You defeated Besta Tóxica.
+[GAME] You picked up: ration of food.
+[GAME] You picked up: potion of healing.
+[GAME] You picked up: potion of haste.
+[GAME] You picked up: grim scimitar.
+[GAME] ** You noticed something.
+[GAME] You defeated Novice Wanderer.
+[GAME] You picked up: gold.
+[GAME] You picked up: ration of food.
+[GAME] You defeated swarm of flies.
+[GAME] You picked up: mystery meat.
+[GAME] ++ You picked up: scroll of upgrade.
+AUTOTESTE EVENTO andar 24 (4s): melhorou Luvas de Combate para +5
+[GAME] @@ Badge unlocked: Expert Treasure Hunter (Collect 2500 gold in one game).
+[GAME] You picked up: gold.
+[GAME] You defeated gnoll scout.
+[GAME] You picked up: gold.
+[GAME] You picked up: scroll of identify.
+[GAME] You picked up: arcane stylus.
+[GAME] ++ Um mercador viajante está neste andar.
+[GAME] @@ You descend to floor 25.
+AUTOTESTE JOGADOR andar=24 nome=4s nivel=13 vida=80 turnos=143 mortos=10 dado=293 tomado=24 mortes=0 itens=9 ouro=1752 seg=2
+AUTOTESTE EVENTO andar 25 (4t): comprou scroll of upgrade por 600
+AUTOTESTE EVENTO andar 25 (4t): melhorou leather armor para +5
+[GAME] You picked up: arcane stylus.
+[GAME] You picked up: scroll of ISAZ.
+[GAME] @@ Badge unlocked: Scroll Researcher (Identify all scrolls in your journal).
+[GAME] ++ You picked up: scroll of upgrade.
+AUTOTESTE EVENTO andar 25 (4t): melhorou Luvas de Combate para +6
+[GAME] A hidden summoning trap activates!
+[GAME] You defeated gnoll scout.
+[GAME] You picked up: gold.
+[GAME] You picked up: gold.
+[GAME] You defeated Undead Gnoll.
+[GAME] You defeated gnoll scout.
+AUTOTESTE EVENTO andar 25 (4t): ABRIU porta trancada
+[GAME] You picked up: stone of clairvoyance.
+[GAME] ++ +7 fragmentos.
+[GAME] ++ +2 fragmentos.
+AUTOTESTE EVENTO andar 25 (4t): desmontou itens: +9 fragmentos (tem 160)
+[GAME] ++ O Ferreiro forjou: Luvas de Combate [Épico] +6 agora é Épico!
+AUTOTESTE EVENTO andar 25 (4t): FORJOU Luvas de Combate para Épico
+[GAME] ++ O Ferreiro forjou: leather armor [Épico] +5 agora é Épico!
+AUTOTESTE EVENTO andar 25 (4t): FORJOU leather armor para Épico
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 25 (4t): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] You picked up: stone of fear.
+[GAME] You picked up: energy crystal.
+[GAME] You picked up: gold.
+[GAME] You picked up: gold.
+[GAME] You defeated swarm of flies.
+[GAME] You collect the dewdrop into your waterskin.
+[GAME] You defeated Novice Scout.
+[GAME] ++ Caranguejo Couraçado deixou um item bom!
+[GAME] You picked up: gold.
+[GAME] You picked up: hand axe.
+[GAME] You picked up: scroll of rage.
+[GAME] ** You noticed something.
+[GAME] You defeated Novice Wanderer.
+[GAME] You picked up: ration of food.
+AUTOTESTE EVENTO andar 25 (4t): usou a Runa de Teleporte (25ª vez)
+[GAME] ++ A runa agora guarda 8 cargas.
+[GAME] @@ You descend to floor 26.
+[GAME] ** Your steps echo across the dungeon.
+AUTOTESTE JOGADOR andar=25 nome=4t nivel=13 vida=80 turnos=230 mortos=14 dado=391 tomado=0 mortes=0 itens=8 ouro=1837 seg=5
+[GAME] You defeated Undead Gnoll.
+[GAME] You picked up: gold.
+[GAME] You picked up: ração de suprimento.
+[GAME] You picked up: gold.
+[GAME] ++ Caranguejo Couraçado deixou um item bom!
+[GAME] You defeated Caranguejo Couraçado.
+[GAME] You picked up: ring of energy.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated Novice Wanderer.
+[GAME] You picked up: potion of purity.
+[GAME] You picked up: gold.
+[GAME] ** You noticed something.
+[GAME] You picked up: ration of food.
+[GAME] A hidden burning trap activates!
+[GAME] ** You catch fire!
+[GAME] ** You noticed something.
+[GAME] ** Scroll of identify burns up!
+[GAME] You defeated swarm of flies.
+[GAME] ** You noticed something.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] You defeated Undead Gnoll.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 26 (4z0): comeu ration of food
+[GAME] That food tasted delicious!
+AUTOTESTE EVENTO andar 26 (4z0): bebeu Poção de Cura com 21/80 contra gnoll scout
+[GAME] ++ Your wounds begin to close.
+[GAME] You defeated Novice Wanderer.
+[GAME] You picked up: gold.
+[GAME] You collect the dewdrop into your waterskin.
+[GAME] @@ You descend to floor 27.
+AUTOTESTE JOGADOR andar=26 nome=4z0 nivel=13 vida=80 turnos=360 mortos=16 dado=522 tomado=93 mortes=0 itens=4 ouro=2331 seg=7
+[GAME] You defeated gnoll scout.
+[GAME] You picked up: mystery meat.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] You picked up: blob of goo.
+AUTOTESTE EVENTO andar 27 (5): TRAVOU (não achou a escada para 6): desce pela escada
+[GAME] @@ You return to floor 28.
+[GAME] ** The smell of vegetation is thick in the air.
+AUTOTESTE JOGADOR andar=27 nome=5 nivel=14 vida=85 turnos=63 mortos=4 dado=117 tomado=0 mortes=0 itens=2 ouro=2331 seg=1
+AUTOTESTE EVENTO andar 28 (6): foi ao povoado Carn Dubh
+[GAME] @@ You return to floor Carn Dubh.
+AUTOTESTE JOGADOR andar=28 nome=6 nivel=14 vida=85 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=2331 seg=0
+AUTOTESTE EVENTO andar 0 (CarnDubh): aceitou missão de Irmão Fergus (Você tem 1 de 1.)
+[GAME] ** You are hungry.
+[GAME] ++ Você recebeu: ring of luck
+AUTOTESTE EVENTO andar 0 (CarnDubh): comeu ration of food
+[GAME] That food tasted delicious!
+AUTOTESTE EVENTO andar 0 (CarnDubh): aceitou missão de Morag, a Coveira (Inimigos derrotados: 0 de 25.)
+AUTOTESTE EVENTO andar 0 (CarnDubh): voltou do povoado
+[GAME] @@ You return to floor 28.
+[GAME] ** The smell of vegetation is thick in the air.
+AUTOTESTE JOGADOR andar=0 nome=CarnDubh nivel=14 vida=85 turnos=38 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=2331 seg=0
+AUTOTESTE EVENTO andar 28 (6): voltou para um andar já visitado
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] You picked up: scroll of lullaby.
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] You picked up: spear.
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] You picked up: arcane stylus.
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] You picked up: banana.
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] @@ Badge unlocked: Unconventional Angler (Kill 6 piranhas in one game).
+[GAME] You picked up: mystery meat.
+[GAME] You picked up: mystery meat.
+[GAME] ++ You picked up: potion of strength.
+AUTOTESTE EVENTO andar 28 (6): bebeu potion of strength
+[GAME] ++ Newfound strength surges through your body.
+[GAME] You picked up: mystery meat.
+[GAME] ** As fendas no chão estão esquentando...
+AUTOTESTE EVENTO andar 28 (6): vendeu hand axe por 80
+AUTOTESTE EVENTO andar 28 (6): vendeu spear por 40
+AUTOTESTE EVENTO andar 28 (6): vendeu ring of energy por 150
+AUTOTESTE EVENTO andar 28 (6): vendeu ring of luck por 75
+AUTOTESTE EVENTO andar 28 (6): comprou potion of healing por 300
+[GAME] ++ A runa agora guarda 9 cargas.
+[GAME] ** You noticed something.
+[GAME] ++ You picked up: scroll of upgrade.
+AUTOTESTE EVENTO andar 28 (6): melhorou leather armor para +6
+[GAME] You picked up: throwing spear.
+[GAME] You picked up: seed of blindweed.
+[GAME] -- Carcereiro Das Correntes: "Get over here!" 
+[GAME] ** You are crippled!
+[GAME] ++ Carcereiro das Correntes deixou um item bom!
+[GAME] You picked up: dirk.
+[GAME] You picked up: potion of invisibility.
+[GAME] You defeated skeleton.
+[GAME] ** You catch fire!
+[GAME] ** Scroll of recharging burns up!
+[GAME] ** Mystery meat burns up!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** Scroll of identify burns up!
+[GAME] You picked up: ration of food.
+[GAME] ** You noticed something.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 28 (6): comeu ration of food
+[GAME] That food tasted delicious!
+AUTOTESTE EVENTO andar 28 (6): ABRIU porta trancada
+[GAME] You defeated skeleton.
+[GAME] You defeated crazy thief.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] You picked up: throwing spear.
+[GAME] You picked up: throwing spear.
+[GAME] You picked up: maçã verde.
+[GAME] You collect the dewdrop into your waterskin.
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] You collect the dewdrop into your waterskin.
+[GAME] ** You noticed something.
+[GAME] ** As fendas no chão estão esquentando...
+AUTOTESTE EVENTO andar 28 (6): ABRIU porta trancada
+AUTOTESTE EVENTO andar 28 (6): ABRIU porta trancada
+AUTOTESTE EVENTO andar 28 (6): ABRIU porta trancada
+[GAME] You picked up: scroll of lullaby.
+[GAME] You picked up: seed of starflower.
+[GAME] You picked up: potion of mind vision.
+[GAME] You picked up: gold.
+[GAME] @@ You descend to floor 29.
+AUTOTESTE JOGADOR andar=28 nome=6 nivel=15 vida=90 turnos=544 mortos=16 dado=810 tomado=47 mortes=0 itens=23 ouro=2488 seg=9
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] You picked up: gold.
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] You picked up: throwing spear.
+[GAME] ** You are hungry.
+[GAME] You picked up: gold.
+[GAME] ** As fendas no chão estão esquentando...
+AUTOTESTE EVENTO andar 29 (7): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] You picked up: stone of clairvoyance.
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] ** You noticed something.
+[GAME] You picked up: throwing spear.
+[GAME] You picked up: pasty.
+[GAME] ++ Senhor dos Ossos deixou um item bom!
+[GAME] You picked up: annoying war hammer.
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] You picked up: throwing spear.
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] You feel uncommon freshness in the air.
+[GAME] -- Ghostly Guard: "ghostlyguard.death_yell" 
+[GAME] You defeated DM-100.
+[GAME] You picked up: throwing spear.
+[GAME] -- Prison Guard: "Get over here!" 
+[GAME] ** You are crippled!
+[GAME] ** You noticed something.
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] ** You catch fire!
+[GAME] ** Scroll of lullaby burns up!
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] @@ You descend to floor 30.
+[GAME] ** The smell of vegetation is thick in the air.
+AUTOTESTE JOGADOR andar=29 nome=7 nivel=15 vida=90 turnos=197 mortos=9 dado=416 tomado=22 mortes=0 itens=9 ouro=2834 seg=3
+AUTOTESTE EVENTO andar 30 (8): foi ao povoado Carn Dubh
+[GAME] @@ You return to floor Carn Dubh.
+AUTOTESTE JOGADOR andar=30 nome=8 nivel=15 vida=90 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=2834 seg=0
+[GAME] ++ Você recebeu: scroll of upgrade
+AUTOTESTE EVENTO andar 0 (CarnDubh): CUMPRIU missão de Morag, a Coveira
+AUTOTESTE EVENTO andar 0 (CarnDubh): melhorou Luvas de Combate para +7
+AUTOTESTE EVENTO andar 0 (CarnDubh): voltou do povoado
+[GAME] @@ You return to floor 30.
+[GAME] ** The smell of vegetation is thick in the air.
+AUTOTESTE JOGADOR andar=0 nome=CarnDubh nivel=15 vida=90 turnos=20 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=2834 seg=0
+AUTOTESTE EVENTO andar 30 (8): voltou para um andar já visitado
+[GAME] You collect the dewdrop into your waterskin.
+[GAME] -- Prison Guard: "Get over here!" 
+[GAME] ** You are crippled!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] -- Prison Guard: "Get over here!" 
+[GAME] ** You are crippled!
+[GAME] ++ You picked up: scroll of upgrade.
+AUTOTESTE EVENTO andar 30 (8): melhorou leather armor para +7
+[GAME] You picked up: throwing spear.
+[GAME] You picked up: timekeeper's hourglass.
+[GAME] You picked up: gold.
+[GAME] ** You noticed something.
+AUTOTESTE EVENTO andar 30 (8): ABRIU porta trancada
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] You defeated crazy thief.
+[GAME] A hidden toxic gas trap activates!
+AUTOTESTE EVENTO andar 30 (8): ABRIU porta trancada
+[GAME] You picked up: maçã verde.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 30 (8): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] You picked up: throwing spear.
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] -- Ghostly Guard: "ghostlyguard.death_yell" 
+[GAME] You picked up: feather fall.
+[GAME] You picked up: ration of food.
+[GAME] You picked up: pasty.
+[GAME] You picked up: potion of haste.
+[GAME] You collect the dewdrop into your waterskin.
+[GAME] ** Your thrown weapon is about to break.
+[GAME] -- Prison Guard: "Get over here!" 
+[GAME] ** You are crippled!
+[GAME] You picked up: throwing spear.
+[GAME] ++ +7 fragmentos.
+[GAME] ++ +8 fragmentos.
+AUTOTESTE EVENTO andar 30 (8): desmontou itens: +15 fragmentos (tem 115)
+[GAME] You picked up: indigo potion.
+[GAME] You picked up: energy crystal.
+[GAME] You defeated DM-100.
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** Scroll of rage burns up!
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] -- Ghostly Guard: "ghostlyguard.death_yell" 
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] -- Prison Guard: "Get over here!" 
+[GAME] ** You are crippled!
+[GAME] You picked up: throwing spear.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 30 (8): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] @@ Badge unlocked: Expert Gourmet (Eat food 30 times in one game).
+[GAME] You picked up: flashbang.
+[GAME] @@ You descend to floor 31.
+[GAME] ** The smell of vegetation is thick in the air.
+AUTOTESTE JOGADOR andar=30 nome=8 nivel=17 vida=100 turnos=426 mortos=20 dado=1092 tomado=65 mortes=0 itens=15 ouro=2990 seg=10
+[GAME] ++ Carcereiro das Correntes deixou um item bom!
+[GAME] You picked up: seed of blindweed.
+[GAME] You picked up: wand of blast wave.
+[GAME] You picked up: flashbang.
+[GAME] ++ You picked up: potion of strength.
+AUTOTESTE EVENTO andar 31 (9): bebeu potion of strength
+[GAME] ++ Newfound strength surges through your body.
+[GAME] @@ Badge unlocked: Expert Bodybuilder (Reach 16 base points of strength).
+[GAME] ** You catch fire!
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] ** Scroll of teleportation burns up!
+[GAME] ** Mystery meat burns up!
+[GAME] -- Prison Guard: "Get over here!" 
+[GAME] ** You are crippled!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge unlocked: Expert Adventurer (Reach level 18).
+[GAME] -- Carcereiro Das Correntes: "Get over here!" 
+[GAME] ++ Carcereiro das Correntes deixou um item bom!
+[GAME] -- Prison Guard: "Get over here!" 
+AUTOTESTE EVENTO andar 31 (9): bebeu Poção de Cura com 36/105 contra DM-100
+[GAME] ++ Your wounds begin to close.
+[GAME] You defeated DM-100.
+[GAME] @@ Badge unlocked: Novice Enchanter (Acquire an item of level 3 or higher).
+[GAME] You picked up: greataxe.
+[GAME] You picked up: flashbang.
+[GAME] You picked up: throwing spear.
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] You picked up: Varinha do Vento.
+[GAME] You picked up: scroll of transmutation.
+AUTOTESTE EVENTO andar 31 (9): mochila cheia: largou throwing spear
+[GAME] You collect the dewdrop into your waterskin.
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] ** You catch fire!
+[GAME] ** You noticed something.
+[GAME] ** Scroll of lullaby burns up!
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] ** Scroll of transmutation burns up!
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] ** You noticed something.
+[GAME] -- Your worn equipment becomes cursed!
+[GAME] You collect the dewdrop into your waterskin.
+[GAME] You picked up: ration of food.
+[GAME] ++ A runa agora guarda 10 cargas.
+[GAME] @@ You descend to floor 32.
+AUTOTESTE JOGADOR andar=31 nome=9 nivel=18 vida=105 turnos=177 mortos=11 dado=657 tomado=59 mortes=0 itens=10 ouro=2990 seg=3
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+AUTOTESTE EVENTO andar 32 (9a): bebeu Poção de Cura com 35/105 contra Tengu's Shadow Copy
+[GAME] ++ Your wounds begin to close.
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 32 (9a): comeu ration of food
+[GAME] That food tasted delicious!
+AUTOTESTE EVENTO andar 32 (9a): bebeu Poção de Cura com 33/105 contra Tengu's Shadow Copy
+[GAME] ++ Your wounds begin to close.
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+AUTOTESTE EVENTO andar 32 (9a): situação: luta com Tengu's Shadow Copy, alvo 430, herói em 495, vida 33/105
+AUTOTESTE EVENTO andar 32 (9a): bebeu Invisibilidade para fugir de Tengu's Shadow Copy
+[GAME] You see your hands turn invisible!
+AUTOTESTE EVENTO andar 32 (9a): bebeu Invisibilidade para fugir de Tengu's Shadow Copy
+[GAME] You see your hands turn invisible!
+AUTOTESTE EVENTO andar 32 (9a): bebeu Invisibilidade para fugir de Tengu's Shadow Copy
+[GAME] You see your hands turn invisible!
+AUTOTESTE EVENTO andar 32 (9a): leu scroll of lullaby contra Tengu's Shadow Copy
+[GAME] The scroll utters a soothing melody. You feel very sleepy.
+[GAME] ** The pain helps you resist the urge to sleep.
+[GAME] -- Prison Guard: "Get over here!" 
+[GAME] ** You are crippled!
+AUTOTESTE EVENTO andar 32 (9a): TRAVOU (não achou a escada para 9b): desce pela escada
+[GAME] @@ You return to floor 33.
+AUTOTESTE JOGADOR andar=32 nome=9a nivel=18 vida=105 turnos=194 mortos=4 dado=168 tomado=252 mortes=0 itens=0 ouro=2990 seg=11
+[GAME] You picked up: scroll of identify.
+[GAME] -- Ghostly Guard: "ghostlyguard.death_yell" 
+[GAME] ** You catch fire!
+[GAME] ** Mystery meat burns up!
+[GAME] ** Mystery meat burns up!
+[GAME] You picked up: gold.
+[GAME] ++ Senhor dos Ossos deixou um item bom!
+[GAME] You picked up: mail armor.
+[GAME] ** You are paralysed!
+[GAME] You defeated necromancer's skeleton.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] You picked up: gold.
+[GAME] -- Ghostly Guard: "ghostlyguard.death_yell" 
+[GAME] You picked up: ração de suprimento.
+[GAME] -- Ghostly Guard: "ghostlyguard.death_yell" 
+AUTOTESTE EVENTO andar 33 (9b): ABRIU porta trancada
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 33 (9b): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] -- Ghostly Guard: "ghostlyguard.death_yell" 
+[GAME] ++ Senhor dos Ossos deixou um item bom!
+[GAME] You picked up: sword.
+[GAME] You picked up: shuriken.
+[GAME] -- Carcereiro Das Correntes: "Get over here!" 
+[GAME] ** You are crippled!
+[GAME] ++ Carcereiro das Correntes deixou um item bom!
+[GAME] You picked up: wand of transfusion.
+[GAME] @@ You descend to floor 34.
+AUTOTESTE JOGADOR andar=33 nome=9b nivel=19 vida=110 turnos=396 mortos=21 dado=1127 tomado=22 mortes=0 itens=7 ouro=3394 seg=7
+[GAME] A hidden chilling trap activates!
+[GAME] ** You noticed something.
+[GAME] ** Você escorregou no gelo!
+[GAME] -- Ghostly Guard: "ghostlyguard.death_yell" 
+[GAME] ** You are paralysed!
+[GAME] You defeated Haunted Corpse.
+[GAME] You picked up: gold.
+[GAME] You picked up: pasty.
+[GAME] You hear something die in the distance.
+[GAME] You picked up: assassin's blade.
+AUTOTESTE EVENTO andar 34 (9c): mochila cheia: largou shuriken
+[GAME] ** You are poisoned!
+[GAME] ** Potion of frost freezes!
+[GAME] ** Potion of levitation freezes!
+[GAME] You picked up: potion of toxic gas.
+[GAME] You picked up: potion of healing.
+AUTOTESTE EVENTO andar 34 (9c): mochila cheia: largou sword
+[GAME] You picked up: ration of food.
+AUTOTESTE EVENTO andar 34 (9c): mochila cheia: largou mail armor
+AUTOTESTE EVENTO andar 34 (9c): bebeu Poção de Cura com 18/110 contra Carcereiro Incendiário
+[GAME] ++ Your wounds begin to close.
+[GAME] ** Your wand transmogrifies into a different item!
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 34 (9c): comeu chargrilled meat
+[GAME] That food tasted delicious!
+[GAME] ** Você ouve um chiado de gás...
+[GAME] You picked up: potion of healing.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ++ Senhor dos Ossos deixou um item bom!
+[GAME] -- Ghostly Guard: "ghostlyguard.death_yell" 
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** Você ouve um chiado de gás...
+AUTOTESTE EVENTO andar 34 (9c): ABRIU porta trancada
+[GAME] You picked up: potion of healing.
+[GAME] ** Você ouve um chiado de gás...
+AUTOTESTE EVENTO andar 34 (9c): ABRIU porta trancada
+[GAME] You picked up: potion of levitation.
+[GAME] You picked up: scroll of magic mapping.
+[GAME] You picked up: potion of toxic gas.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ++ Um mercador viajante está neste andar.
+[GAME] @@ You descend to floor 35.
+[GAME] ** The ground seems especially treacherous here.
+AUTOTESTE JOGADOR andar=34 nome=9c nivel=19 vida=110 turnos=230 mortos=13 dado=654 tomado=37 mortes=0 itens=10 ouro=3621 seg=4
+AUTOTESTE EVENTO andar 35 (9d): leu Mapeamento
+[GAME] You are now aware of the level layout.
+AUTOTESTE EVENTO andar 35 (9d): comprou scroll of upgrade por 1200
+AUTOTESTE EVENTO andar 35 (9d): comprou elixir of might por 900
+AUTOTESTE EVENTO andar 35 (9d): mochila cheia: largou assassin's blade
+AUTOTESTE EVENTO andar 35 (9d): melhorou Luvas de Combate para +8
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 35 (9d): comeu chargrilled meat
+[GAME] That food tasted delicious!
+[GAME] You picked up: ration of food.
+[GAME] ** You catch fire!
+AUTOTESTE EVENTO andar 35 (9d): ABRIU porta trancada
+[GAME] You picked up: potion of invisibility.
+[GAME] You picked up: stone of aggression.
+[GAME] You picked up: energy crystal.
+[GAME] -- Ghostly Guard: "ghostlyguard.death_yell" 
+[GAME] You picked up: scroll of recharging.
+[GAME] ** You catch fire!
+[GAME] ** Mystery meat burns up!
+AUTOTESTE EVENTO andar 35 (9d): mochila cheia: largou greataxe
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** Scroll of recharging burns up!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] You defeated skeleton.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] You defeated skeleton.
+[GAME] You picked up: potion of healing.
+[GAME] You picked up: gold.
+[GAME] ++ You picked up: scroll of upgrade.
+AUTOTESTE EVENTO andar 35 (9d): melhorou leather armor of corrosion para +8
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] -- Ghostly Guard: "ghostlyguard.death_yell" 
+[GAME] You picked up: gold.
+[GAME] You picked up: round shield.
+[GAME] @@ You descend to floor 36.
+[GAME] ** You can hear enemies moving in the darkness.
+AUTOTESTE JOGADOR andar=35 nome=9d nivel=20 vida=115 turnos=173 mortos=23 dado=783 tomado=17 mortes=0 itens=7 ouro=1886 seg=4
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 36 (9e): comeu chargrilled meat
+[GAME] That food tasted delicious!
+[GAME] -- Ghostly Guard: "ghostlyguard.death_yell" 
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] -- Ghostly Guard: "ghostlyguard.death_yell" 
+[GAME] ** Mystery meat burns up!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] You picked up: torch.
+[GAME] You picked up: ration of food.
+[GAME] A hidden chilling trap activates!
+[GAME] ** Você escorregou no gelo!
+[GAME] ** Potion of levitation freezes!
+[GAME] ** Potion of toxic gas freezes!
+[GAME] You defeated Carcereiro Incendiário.
+[GAME] ** You noticed something.
+AUTOTESTE EVENTO andar 36 (9e): bebeu Poção de Cura com 40/115 contra Haunted Corpse
+[GAME] ++ Your wounds begin to close.
+[GAME] You picked up: gold.
+[GAME] -- Ghostly Guard: "ghostlyguard.death_yell" 
+[GAME] -- Ghostly Guard: "ghostlyguard.death_yell" 
+[GAME] You picked up: scimitar.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] You picked up: mystery meat.
+AUTOTESTE EVENTO andar 36 (9e): mochila cheia: largou round shield
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 36 (9e): comeu chargrilled meat
+[GAME] That food tasted delicious!
+AUTOTESTE EVENTO andar 36 (9e): ABRIU porta trancada
+[GAME] You picked up: stone of deep sleep.
+[GAME] You picked up: stone of deep sleep.
+[GAME] You picked up: stone of blast.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** You noticed something.
+[GAME] @@ You descend to floor 37.
+AUTOTESTE JOGADOR andar=36 nome=9e nivel=20 vida=115 turnos=252 mortos=15 dado=805 tomado=72 mortes=0 itens=7 ouro=2015 seg=4
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] You defeated skeleton.
+[GAME] -- Ghostly Guard: "ghostlyguard.death_yell" 
+[GAME] You picked up: gold.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 37 (9f): comeu chargrilled meat
+[GAME] That food tasted delicious!
+[GAME] You picked up: potion of invisibility.
+[GAME] You defeated wraith.
+[GAME] You picked up: scroll of lullaby.
+AUTOTESTE EVENTO andar 37 (9f): mochila cheia: largou dazzling scimitar
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] You defeated wraith.
+[GAME] You picked up: potion of paralytic gas.
+[GAME] You picked up: scroll of identify.
+AUTOTESTE EVENTO andar 37 (9f): ABRIU porta trancada
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 37 (9f): comeu chargrilled meat
+[GAME] That food tasted delicious!
+[GAME] @@ Badge unlocked: Grandmaster Monster Hunter (Defeat 500 enemies in one game).
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+AUTOTESTE EVENTO andar 37 (9f): TRAVOU (não achou a escada para 9g): desce pela escada
+[GAME] @@ You return to floor 38.
+[GAME] ** Your steps echo across the dungeon.
+AUTOTESTE JOGADOR andar=37 nome=9f nivel=20 vida=115 turnos=234 mortos=42 dado=272 tomado=42 mortes=0 itens=4 ouro=2141 seg=5
+[GAME] ** You catch fire!
+[GAME] ** Scroll of identify burns up!
+AUTOTESTE EVENTO andar 38 (9g): bebeu Poção de Cura com 37/115 contra necromancer
+[GAME] ++ Your wounds begin to close.
+[GAME] You defeated necromancer's skeleton.
+[GAME] You picked up: potion of healing.
+[GAME] You defeated necromancer.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] You picked up: gold.
+[GAME] You picked up: seed of stormvine.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 38 (9g): comeu chargrilled meat
+[GAME] That food tasted delicious!
+[GAME] A hidden chilling trap activates!
+AUTOTESTE EVENTO andar 38 (9g): ABRIU porta trancada
+[GAME] ** You noticed something.
+[GAME] A hidden gateway trap activates!
+[GAME] In a blink of an eye you were teleported to another location of the level.
+[GAME] A hidden burning trap activates!
+[GAME] ** You catch fire!
+[GAME] ** Mystery meat burns up!
+[GAME] ** Scroll of lullaby burns up!
+[GAME] You picked up: potion of liquid flame.
+[GAME] You picked up: blazing mace.
+[GAME] @@ You descend to floor 39.
+[GAME] ** You can hear enemies moving in the darkness.
+AUTOTESTE JOGADOR andar=38 nome=9g nivel=20 vida=115 turnos=270 mortos=25 dado=1506 tomado=76 mortes=0 itens=4 ouro=2352 seg=5
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 39 (9h): comeu chargrilled meat
+[GAME] That food tasted delicious!
+[GAME] @@ Badge unlocked: Master Gourmet (Eat food 40 times in one game).
+[GAME] ** You noticed something.
+[GAME] You defeated necromancer's skeleton.
+[GAME] You picked up: potion of healing.
+[GAME] You picked up: ration of food.
+[GAME] ** You noticed something.
+[GAME] You picked up: abacaxi.
+[GAME] You picked up: seed of sungrass.
+AUTOTESTE EVENTO andar 39 (9h): ABRIU porta trancada
+[GAME] You picked up: scroll of identify.
+[GAME] You picked up: scroll of terror.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 39 (9h): mochila cheia: largou blazing mace
+AUTOTESTE EVENTO andar 39 (9h): comeu chargrilled meat
+[GAME] That food tasted delicious!
+[GAME] ** You noticed something.
+[GAME] ** You catch fire!
+[GAME] ** Scroll of identify burns up!
+[GAME] ** Scroll of terror burns up!
+[GAME] ** Scroll of identify burns up!
+[GAME] ** You noticed something.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 39 (9h): comeu chargrilled meat
+[GAME] That food tasted delicious!
+[GAME] You defeated Fighter.
+AUTOTESTE EVENTO andar 39 (9h): TRAVOU (não conseguiu chegar à escada (alvo 524, herói em 907)): desce pela escada
+[GAME] @@ You return to floor 40.
+[GAME] ** The ground seems especially treacherous here.
+AUTOTESTE JOGADOR andar=39 nome=9h nivel=20 vida=115 turnos=428 mortos=18 dado=1078 tomado=72 mortes=0 itens=6 ouro=2352 seg=11
+[GAME] ++ Poder novo liberado: Contra-Ataque. Toque em Faixa do Campeão para usar.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] You picked up: potion of haste.
+AUTOTESTE EVENTO andar 40 (9i): usou o poder Contra-Ataque pela primeira vez
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 40 (9i): comeu chargrilled meat
+[GAME] That food tasted delicious!
+[GAME] You defeated Fighter.
+[GAME] -- Carcereiro Das Correntes: "Get over here!" 
+[GAME] ** You are crippled!
+[GAME] ++ Carcereiro das Correntes deixou um item bom!
+[GAME] You picked up: leather armor.
+[GAME] You defeated necromancer's skeleton.
+[GAME] You picked up: ration of food.
+[GAME] You picked up: potion of healing.
+AUTOTESTE EVENTO andar 40 (9i): ABRIU porta trancada
+[GAME] A hidden burning trap activates!
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 40 (9i): comeu chargrilled meat
+[GAME] That food tasted delicious!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** You noticed something.
+[GAME] ++ +7 fragmentos.
+[GAME] ++ +33 fragmentos.
+AUTOTESTE EVENTO andar 40 (9i): desmontou itens: +40 fragmentos (tem 155)
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 40 (9i): comeu chargrilled meat
+[GAME] That food tasted delicious!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] You defeated necromancer's skeleton.
+[GAME] You picked up: gold.
+[GAME] @@ You descend to floor 41.
+[GAME] ** Your steps echo across the dungeon.
+AUTOTESTE JOGADOR andar=40 nome=9i nivel=21 vida=120 turnos=392 mortos=23 dado=1502 tomado=49 mortes=0 itens=4 ouro=2556 seg=8
+[GAME] You picked up: seed of fadeleaf.
+[GAME] You picked up: ration of food.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] You defeated swarm of flies.
+[GAME] You picked up: ração de suprimento.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 41 (9j): comeu chargrilled meat
+[GAME] That food tasted delicious!
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** Você ouve um chiado de gás...
+[GAME] You defeated Fighter.
+[GAME] ** You noticed something.
+AUTOTESTE EVENTO andar 41 (9j): usou a Runa de Teleporte (50ª vez)
+[GAME] You picked up: scroll of recharging.
+[GAME] You picked up: mail armor.
+[GAME] ++ You picked up: scroll of upgrade.
+AUTOTESTE EVENTO andar 41 (9j): melhorou Luvas de Combate para +9
+[GAME] ** You noticed something.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] @@ You descend to floor 42.
+AUTOTESTE JOGADOR andar=41 nome=9j nivel=21 vida=120 turnos=157 mortos=11 dado=747 tomado=0 mortes=0 itens=6 ouro=2556 seg=2
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+AUTOTESTE EVENTO andar 42 (9k): TRAVOU (não achou a escada para 9l): desce pela escada
+[GAME] @@ You return to floor 43.
+AUTOTESTE JOGADOR andar=42 nome=9k nivel=21 vida=120 turnos=45 mortos=4 dado=288 tomado=16 mortes=0 itens=0 ouro=2556 seg=0
+[GAME] A hidden alarm trap activates!
+[GAME] ** The trap emits a piercing sound that echoes throughout the dungeon!
+[GAME] -- Ghostly Guard: "ghostlyguard.death_yell" 
+[GAME] ** You catch fire!
+[GAME] ** Scroll of recharging burns up!
+[GAME] You defeated Carcereiro Incendiário.
+[GAME] ** You are poisoned!
+[GAME] -- Ghostly Guard: "ghostlyguard.death_yell" 
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 43 (9l): comeu pasty
+[GAME] That food tasted delicious!
+[GAME] You picked up: ration of food.
+[GAME] You picked up: gold.
+[GAME] You picked up: seed of swiftthistle.
+AUTOTESTE EVENTO andar 43 (9l): bebeu Poção de Cura com 35/120 contra skeleton
+[GAME] ++ Your wounds begin to close.
+[GAME] You picked up: seed of fadeleaf.
+[GAME] You defeated Carcereiro Incendiário.
+[GAME] You picked up: seed of sungrass.
+[GAME] You picked up: ration of food.
+[GAME] You collect the dewdrop into your waterskin.
+[GAME] ** You noticed something.
+[GAME] You picked up: potion of haste.
+[GAME] You picked up: mail armor of brimstone.
+[GAME] ** You noticed something.
+[GAME] @@ You descend to floor 44.
+AUTOTESTE JOGADOR andar=43 nome=9l nivel=21 vida=120 turnos=217 mortos=12 dado=665 tomado=97 mortes=0 itens=7 ouro=2750 seg=3
+[GAME] You defeated Carcereiro Incendiário.
+[GAME] You picked up: ration of food.
+[GAME] You picked up: bolas.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 44 (9m): comeu pasty
+[GAME] That food tasted delicious!
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 44 (9m): MORREU (nível 21, perto de ninguém, fazendo pegar item, gás:ToxicGas Log Furor Aim Feast chão:1)
+AUTOTESTE EVENTO andar 44 (9m): bebeu Poção de Cura com 13/120 contra skeleton
+[GAME] ++ Your wounds begin to close.
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+AUTOTESTE EVENTO andar 44 (9m): bebeu Poção de Cura com 38/120 contra skeleton
+[GAME] ++ Your wounds begin to close.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 44 (9m): comeu pasty
+[GAME] That food tasted delicious!
+AUTOTESTE EVENTO andar 44 (9m): bebeu Poção de Cura com 34/120 contra Ghostly Guard
+[GAME] ++ Your wounds begin to close.
+[GAME] -- Ghostly Guard: "ghostlyguard.death_yell" 
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 44 (9m): comeu pasty
+[GAME] That food tasted delicious!
+[GAME] @@ Badge unlocked: Grandmaster Gourmet (Eat food 50 times in one game).
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 44 (9m): MORREU (nível 21, perto de ninguém, fazendo explorar, gás:ToxicGas Log Furor Aim Feast chão:1)
+AUTOTESTE EVENTO andar 44 (9m): bebeu Invisibilidade para fugir de Haunted Corpse
+[GAME] You see your hands turn invisible!
+AUTOTESTE EVENTO andar 44 (9m): bebeu Invisibilidade para fugir de Haunted Corpse
+[GAME] You see your hands turn invisible!
+[GAME] You picked up: gold.
+[GAME] -- Ghostly Guard: "ghostlyguard.death_yell" 
+[GAME] You picked up: bolas.
+[GAME] -- Ghostly Guard: "ghostlyguard.death_yell" 
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] You picked up: ration of food.
+[GAME] You picked up: potion of purity.
+[GAME] You collect the dewdrop into your waterskin.
+[GAME] You collect the dewdrop into your waterskin.
+[GAME] You collect the dewdrop into your waterskin.
+[GAME] You picked up: potion of frost.
+[GAME] A hidden shocking trap activates!
+[GAME] You picked up: bolas.
+[GAME] You picked up: seed of sorrowmoss.
+[GAME] ** Your thrown weapon is about to break.
+[GAME] You picked up: bolas.
+[GAME] You picked up: mystery meat.
+[GAME] ++ Um mercador viajante está neste andar.
+[GAME] @@ You descend to floor 45.
+AUTOTESTE JOGADOR andar=44 nome=9m nivel=22 vida=125 turnos=936 mortos=22 dado=1287 tomado=355 mortes=2 itens=14 ouro=2927 seg=17
+AUTOTESTE EVENTO andar 45 (9n): comprou elixir of might por 900
+[GAME] You collect the dewdrop into your waterskin.
+[GAME] -- Carcereiro Das Correntes: "Get over here!" 
+[GAME] ** You are crippled!
+[GAME] ++ Carcereiro das Correntes deixou um item bom!
+[GAME] You picked up: bolas.
+[GAME] You picked up: gold.
+[GAME] You picked up: wand of frost.
+[GAME] ++ Senhor dos Ossos deixou um item bom!
+[GAME] You picked up: mail armor.
+[GAME] You picked up: seed of blindweed.
+[GAME] ** You are hungry.
+[GAME] You picked up: pasty.
+AUTOTESTE EVENTO andar 45 (9n): comeu ração de suprimento
+[GAME] That food tasted delicious!
+[GAME] You picked up: scroll of teleportation.
+[GAME] -- Ghostly Guard: "ghostlyguard.death_yell" 
+[GAME] You picked up: potion of invisibility.
+AUTOTESTE EVENTO andar 45 (9n): mochila cheia: largou mail armor
+[GAME] You picked up: scroll of identify.
+AUTOTESTE EVENTO andar 45 (9n): mochila cheia: largou mail armor
+[GAME] ** You noticed something.
+[GAME] You defeated giant piranha.
+[GAME] You picked up: mystery meat.
+[GAME] You picked up: mystery meat.
+[GAME] You picked up: frozen carpaccio.
+AUTOTESTE EVENTO andar 45 (9n): mochila cheia: largou mail armor of brimstone
+AUTOTESTE EVENTO andar 45 (9n): ABRIU porta trancada
+[GAME] ** You catch fire!
+[GAME] ** Frozen carpaccio burns up!
+[GAME] ** Scroll of teleportation burns up!
+[GAME] ** Scroll of identify burns up!
+[GAME] ** Mystery meat burns up!
+AUTOTESTE EVENTO andar 45 (9n): bebeu Invisibilidade para fugir de Carcereiro Incendiário
+[GAME] You see your hands turn invisible!
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 45 (9n): comeu ração de suprimento
+[GAME] That food tasted delicious!
+[GAME] -- Ghostly Guard: "ghostlyguard.death_yell" 
+[GAME] -- Carcereiro Das Correntes: "Get over here!" 
+[GAME] ** You are crippled!
+[GAME] ++ Carcereiro das Correntes deixou um item bom!
+[GAME] You defeated Carcereiro das Correntes.
+[GAME] -- Ghostly Guard: "ghostlyguard.death_yell" 
+[GAME] You picked up: feather fall.
+[GAME] You picked up: stone of blast.
+[GAME] You picked up: ring of sorcery.
+[GAME] You picked up: energy crystal.
+[GAME] You picked up: potion of mind vision.
+[GAME] @@ You descend to floor 46.
+[GAME] ** The atmosphere hints that this floor hides many secrets.
+AUTOTESTE JOGADOR andar=45 nome=9n nivel=22 vida=125 turnos=449 mortos=19 dado=1534 tomado=36 mortes=0 itens=15 ouro=2216 seg=10
+[GAME] -- Ghostly Guard: "ghostlyguard.death_yell" 
+[GAME] You picked up: potion of frost.
+[GAME] ** You noticed something.
+[GAME] ** You noticed something.
+[GAME] ** You catch fire!
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 46 (9o): comeu ração de suprimento
+[GAME] That food tasted delicious!
+[GAME] You picked up: scroll of remove curse.
+[GAME] You picked up: scroll of rage.
+[GAME] You defeated necromancer's skeleton.
+[GAME] A hidden alarm trap activates!
+[GAME] ** The trap emits a piercing sound that echoes throughout the dungeon!
+[GAME] You defeated Fighter.
+[GAME] ** Potion of levitation freezes!
+[GAME] -- Ghostly Guard: "ghostlyguard.death_yell" 
+[GAME] You picked up: sai.
+AUTOTESTE EVENTO andar 46 (9o): mochila cheia: largou sai
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] You defeated Carcereiro Incendiário.
+[GAME] @@ You descend to floor 47.
+AUTOTESTE JOGADOR andar=46 nome=9o nivel=22 vida=125 turnos=167 mortos=33 dado=1052 tomado=30 mortes=0 itens=4 ouro=2216 seg=3
+[GAME] -- A porta se fecha atrás de você! Senhor das Trevas!
+[GAME] ** Só perto de um braseiro aceso o Senhor das Trevas se fere. Os braseiros apagam sozinhos e ele apaga o mais perto dele: corra pela catedral reacendendo.
+AUTOTESTE EVENTO andar 47 (9p): jogou potion of frost em Senhor das Trevas
+AUTOTESTE EVENTO andar 47 (9p): usou potion of haste contra Senhor das Trevas
+[GAME] ** You feel energetic!
+AUTOTESTE EVENTO andar 47 (9p): usou potion of haste contra Senhor das Trevas
+[GAME] ** You feel energetic!
+AUTOTESTE EVENTO andar 47 (9p): usou potion of haste contra Senhor das Trevas
+[GAME] ** You feel energetic!
+AUTOTESTE EVENTO andar 47 (9p): jogou potion of frost em Senhor das Trevas
+AUTOTESTE EVENTO andar 47 (9p): jogou potion of frost em Senhor das Trevas
+AUTOTESTE EVENTO andar 47 (9p): usou potion of haste contra Senhor das Trevas
+[GAME] ** You feel energetic!
+AUTOTESTE EVENTO andar 47 (9p): usou potion of haste contra Senhor das Trevas
+[GAME] ** You feel energetic!
+AUTOTESTE EVENTO andar 47 (9p): usou potion of haste contra Senhor das Trevas
+[GAME] ** You feel energetic!
+[GAME] ** O Senhor das Trevas chama os morcegos!
+[GAME] ** O frio da catedral aumenta: os braseiros duram metade do tempo!
+[GAME] ++ O chefe deixou um item raro!
+[GAME] ++ Senhor das Trevas foi derrotado! A escada para baixo apareceu.
+[GAME] You defeated Senhor das Trevas.
+[GAME] You picked up: Fragmentos.
+[GAME] ** Você escorregou no gelo!
+[GAME] You picked up: scale armor of anti-magic.
+[GAME] ** Potion of liquid flame freezes!
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 47 (9p): comeu ração de suprimento
+[GAME] That food tasted delicious!
+[GAME] ** Você ouve algo atrás da parede...
+[GAME] @@ You descend to floor 48.
+[GAME] ** You hear water splashing around you.
+AUTOTESTE JOGADOR andar=47 nome=9p nivel=22 vida=125 turnos=122 mortos=5 dado=503 tomado=0 mortes=0 itens=7 ouro=2216 seg=2
+[GAME] ** Você escorregou no gelo!
+[GAME] ** Você escorregou no gelo!
+[GAME] You defeated Master.
+[GAME] ** Você escorregou no gelo!
+[GAME] ** That chest is a mimic!
+[GAME] -- Prison Guard: "Get over here!" 
+[GAME] ** You are crippled!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] You picked up: throwing spear.
+[GAME] You defeated DM-101.
+[GAME] You picked up: ration of food.
+[GAME] ** Você escorregou no gelo!
+AUTOTESTE EVENTO andar 48 (9q): ABRIU porta trancada
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 48 (9q): comeu banana
+[GAME] That food tasted delicious!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] ** You are hungry.
+[GAME] You picked up: throwing spear.
+AUTOTESTE EVENTO andar 48 (9q): comeu maçã verde
+[GAME] That food tasted delicious!
+[GAME] You picked up: throwing spear.
+[GAME] You picked up: stone of disarming.
+[GAME] You picked up: gold.
+[GAME] You picked up: gold.
+[GAME] You picked up: gold.
+[GAME] You picked up: gold.
+[GAME] You picked up: gold.
+[GAME] You picked up: gold.
+[GAME] You picked up: gold.
+[GAME] You picked up: gold.
+[GAME] @@ Badge unlocked: Master Treasure Hunter (Collect 7500 gold in one game).
+[GAME] You picked up: gold.
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 48 (9q): MORREU (nível 23, perto de DM-100, fazendo esperar, DM100 Log Furor Aim Feast chão:1)
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 48 (9q): comeu maçã verde
+[GAME] That food tasted delicious!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 48 (9q): MORREU (nível 23, perto de DM-100, fazendo esperar, DM100 Log Furor Aim Feast chão:1)
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 48 (9q): MORREU (nível 23, perto de DM-100, fazendo esperar, DM100 Log Furor Aim Feast chão:1)
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 48 (9q): MORREU (nível 23, perto de DM-100, fazendo esperar, DM100 Log Furor Aim Feast chão:1)
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 48 (9q): MORREU (nível 23, perto de DM-100, fazendo esperar, DM100 Log Furor Aim Feast chão:1)
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 48 (9q): MORREU (nível 23, perto de DM-100, fazendo esperar, DM100 Log Furor Aim Feast chão:1)
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 48 (9q): MORREU (nível 23, perto de DM-100, fazendo esperar, DM100 Log Furor Aim Feast chão:1)
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 48 (9q): MORREU (nível 23, perto de DM-100, fazendo esperar, DM100 Log Furor Aim Feast chão:1)
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] ++ Senhor dos Ossos deixou um item bom!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+AUTOTESTE EVENTO andar 48 (9q): situação: luta com DM-100, alvo 111, herói em 143, vida 32/130
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 48 (9q): MORREU (nível 23, perto de DM-100, fazendo esperar, DM100 Log Furor Aim chão:1)
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 48 (9q): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 48 (9q): MORREU (nível 23, perto de DM-100, fazendo esperar, DM100 Log Furor Aim Feast chão:1)
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You defeated crazy thief.
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 48 (9q): MORREU (nível 23, perto de DM-100, fazendo esperar, DM100 Log Furor Aim Counter chão:1)
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 48 (9q): MORREU (nível 23, perto de DM-100, fazendo esperar, DM100 Log Furor Aim Ooze chão:1)
+AUTOTESTE EVENTO andar 48 (9q): TRAVOU (morreu 12 vezes aqui (último: DM-100)): desce pela escada
+[GAME] @@ You return to floor 49.
+[GAME] ** Your steps echo across the dungeon.
+AUTOTESTE JOGADOR andar=48 nome=9q nivel=23 vida=130 turnos=542 mortos=16 dado=974 tomado=469 mortes=12 itens=6 ouro=2824 seg=15
+[GAME] ** You catch fire!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] ** Mystery meat burns up!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You defeated Master.
+[GAME] You defeated Carcereiro Incendiário.
+AUTOTESTE EVENTO andar 49 (9r): ABRIU porta trancada
+[GAME] -- Prison Guard: "Get over here!" 
+[GAME] A hidden chilling trap activates!
+[GAME] ** You are crippled!
+[GAME] ** Potion of purity freezes!
+[GAME] You feel uncommon freshness in the air.
+[GAME] -- Prison Guard: "Get over here!" 
+[GAME] ** You are crippled!
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 49 (9r): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] You picked up: scroll of rage.
+[GAME] You picked up: potion of liquid flame.
+[GAME] You picked up: topaz ring.
+[GAME] You picked up: throwing spear.
+[GAME] You picked up: throwing spear.
+[GAME] You picked up: leather armor.
+[GAME] You picked up: stone of blast.
+[GAME] You picked up: stone of clairvoyance.
+[GAME] You hear something die in the distance.
+[GAME] You defeated DM-100.
+[GAME] You picked up: throwing spear.
+[GAME] You picked up: throwing spear.
+[GAME] You picked up: potion of mind vision.
+[GAME] @@ You descend to floor 50.
+[GAME] ** This dungeon floor seems unusually large.
+AUTOTESTE JOGADOR andar=49 nome=9r nivel=23 vida=130 turnos=404 mortos=15 dado=964 tomado=25 mortes=0 itens=11 ouro=2824 seg=7
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] You picked up: gold.
+[GAME] You picked up: gold.
+[GAME] You picked up: scroll of magic mapping.
+AUTOTESTE EVENTO andar 50 (9s): mochila cheia: largou leather armor of multiplicity
+[GAME] You defeated Carcereiro Incendiário.
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] You picked up: ration of food.
+[GAME] ** Você escorregou no gelo!
+[GAME] You picked up: throwing spear.
+[GAME] You picked up: throwing spear.
+AUTOTESTE EVENTO andar 50 (9s): ABRIU porta trancada
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 50 (9s): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] You defeated DM-100.
+AUTOTESTE EVENTO andar 50 (9s): ABRIU porta trancada
+[GAME] You picked up: throwing spear.
+[GAME] You defeated DM-101.
+[GAME] You defeated Fighter.
+[GAME] You picked up: throwing spear.
+AUTOTESTE EVENTO andar 50 (9s): ABRIU porta trancada
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 50 (9s): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] ++ +8 fragmentos.
+[GAME] ++ +9 fragmentos.
+[GAME] ++ +4 fragmentos.
+AUTOTESTE EVENTO andar 50 (9s): desmontou itens: +21 fragmentos (tem 182)
+[GAME] ++ O Ferreiro forjou: Punhos do Titã (Luvas de Combate) +9 agora é Lendário!
+AUTOTESTE EVENTO andar 50 (9s): FORJOU Luvas de Combate para Lendário
+[GAME] ++ O Ferreiro forjou: Égide Eterna (leather armor of corrosion) +8 agora é Lendário!
+AUTOTESTE EVENTO andar 50 (9s): FORJOU leather armor of corrosion para Lendário
+[GAME] You picked up: energy crystal.
+[GAME] ** You noticed something.
+[GAME] You picked up: scale armor of camouflage.
+[GAME] ** Você escorregou no gelo!
+[GAME] ** Você escorregou no gelo!
+[GAME] ++ Senhor dos Ossos deixou um item bom!
+[GAME] You picked up: wand of warding.
+[GAME] You picked up: potion of healing.
+[GAME] You collect the dewdrop into your waterskin.
+[GAME] ++ Your waterskin is full!
+[GAME] ** You are paralysed!
+[GAME] You defeated crazy thief.
+[GAME] You picked up: throwing spear.
+[GAME] You picked up: scroll of retribution.
+AUTOTESTE EVENTO andar 50 (9s): mochila cheia: largou throwing spear
+[GAME] A hidden gateway trap activates!
+[GAME] In a blink of an eye you were teleported to another location of the level.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 50 (9s): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] ** You are paralysed!
+[GAME] @@ You descend to floor 51.
+[GAME] ** You hear water splashing around you.
+AUTOTESTE JOGADOR andar=50 nome=9s nivel=23 vida=130 turnos=785 mortos=27 dado=1405 tomado=19 mortes=0 itens=13 ouro=3075 seg=17
+AUTOTESTE EVENTO andar 51 (9z1): leu Mapeamento
+[GAME] You are now aware of the level layout.
+[GAME] ** You catch fire!
+[GAME] You picked up: gold.
+AUTOTESTE EVENTO andar 51 (9z1): ABRIU porta trancada
+[GAME] You picked up: scroll of identify.
+[GAME] You picked up: shuriken.
+AUTOTESTE EVENTO andar 51 (9z1): mochila cheia: largou shuriken
+[GAME] -- Prison Guard: "Get over here!" 
+[GAME] ** You are crippled!
+[GAME] You hear something die in the distance.
+AUTOTESTE EVENTO andar 51 (9z1): ABRIU porta trancada
+[GAME] You picked up: seed of sungrass.
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] You picked up: flashbang.
+[GAME] You picked up: ration of food.
+[GAME] You picked up: wand of regrowth.
+AUTOTESTE EVENTO andar 51 (9z1): mochila cheia: largou scale armor of camouflage
+[GAME] @@ You descend to floor 52.
+AUTOTESTE JOGADOR andar=51 nome=9z1 nivel=23 vida=130 turnos=135 mortos=8 dado=544 tomado=3 mortes=0 itens=7 ouro=3300 seg=2
+[GAME] You picked up: gold.
+[GAME] You picked up: gold.
+[GAME] You picked up: gold.
+[GAME] You picked up: gold.
+[GAME] You picked up: gold.
+[GAME] You picked up: gold.
+[GAME] ** You catch fire!
+[GAME] ** Scroll of identify burns up!
+[GAME] You defeated necromancer's skeleton.
+[GAME] ** Scroll of rage burns up!
+AUTOTESTE EVENTO andar 52 (10): ABRIU porta trancada
+[GAME] ** You catch fire!
+[GAME] ** Mystery meat burns up!
+[GAME] ** Scroll of remove curse burns up!
+[GAME] ** Scroll of rage burns up!
+[GAME] You picked up: gold.
+[GAME] You picked up: gold.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 52 (10): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] You picked up: gold.
+[GAME] You picked up: gold.
+AUTOTESTE EVENTO andar 52 (10): TRAVOU (não achou a escada para 11): desce pela escada
+[GAME] @@ You return to floor 53.
+[GAME] ** Your steps echo across the dungeon.
+AUTOTESTE JOGADOR andar=52 nome=10 nivel=23 vida=130 turnos=158 mortos=15 dado=1023 tomado=33 mortes=0 itens=0 ouro=3550 seg=3
+AUTOTESTE EVENTO andar 53 (11): foi ao povoado Caer Rhew
+[GAME] @@ You return to floor Caer Rhew.
+AUTOTESTE JOGADOR andar=53 nome=11 nivel=23 vida=130 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=3550 seg=0
+AUTOTESTE EVENTO andar 0 (CaerRhew): aceitou missão de Eithne, a Ferreira (Você tem 15 de 15.)
+[GAME] ++ Você recebeu: scroll of upgrade
+AUTOTESTE EVENTO andar 0 (CaerRhew): melhorou leather armor para +9
+AUTOTESTE EVENTO andar 0 (CaerRhew): aceitou missão de Saoirse, a Curandeira (Você tem 3 de 3.)
+[GAME] ++ Você recebeu: potion of healing
+[GAME] ++ Você recebeu: potion of healing
+AUTOTESTE EVENTO andar 0 (CaerRhew): CUMPRIU missão de Saoirse, a Curandeira
+AUTOTESTE EVENTO andar 0 (CaerRhew): aceitou missão de Lorcan, o Caçador (Inimigos derrotados: 0 de 40.)
+AUTOTESTE EVENTO andar 0 (CaerRhew): voltou do povoado
+[GAME] @@ You return to floor 53.
+[GAME] ** Your steps echo across the dungeon.
+AUTOTESTE JOGADOR andar=0 nome=CaerRhew nivel=23 vida=130 turnos=66 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=3550 seg=0
+AUTOTESTE EVENTO andar 53 (11): voltou para um andar já visitado
+[GAME] ** You noticed something.
+[GAME] ** You catch fire!
+[GAME] ** Scroll of retribution burns up!
+AUTOTESTE EVENTO andar 53 (11): ABRIU porta trancada
+[GAME] You picked up: potion of levitation.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge unlocked: Master Adventurer (Reach level 24).
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 53 (11): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] You picked up: potion of healing.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] You picked up: ration of food.
+[GAME] You picked up: ration of food.
+[GAME] You defeated gnoll brute.
+[GAME] You picked up: gold.
+[GAME] You already have full health.
+[GAME] ** You noticed something.
+[GAME] You picked up: gold.
+[GAME] ** You feel fragile!
+[GAME] @@ You descend to floor 54.
+AUTOTESTE JOGADOR andar=53 nome=11 nivel=24 vida=135 turnos=406 mortos=10 dado=850 tomado=70 mortes=0 itens=4 ouro=3990 seg=8
+[GAME] ** The DM-200 fires a jet of toxic exhaust!
+[GAME] ** You can't move!
+[GAME] You picked up: ration of food.
+[GAME] You defeated Prospector.
+[GAME] ** You can't place a ward there.
+[GAME] ** You can't move!
+[GAME] You picked up: scroll of terror.
+[GAME] ** You are poisoned!
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 54 (12): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] You picked up: scroll of remove curse.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] You defeated Quebra-Rochas.
+[GAME] You picked up: seed of stormvine.
+[GAME] You picked up: seed of swiftthistle.
+[GAME] You picked up: seed of fadeleaf.
+[GAME] You picked up: scroll of terror.
+[GAME] ** The DM-200 fires a jet of toxic exhaust!
+[GAME] You picked up: war hammer.
+[GAME] ** Você escorregou no gelo!
+[GAME] ** You can't move!
+[GAME] ++ You picked up: scroll of upgrade.
+AUTOTESTE EVENTO andar 54 (12): melhorou Luvas de Combate para +10
+[GAME] You picked up: gold.
+AUTOTESTE EVENTO andar 54 (12): usou a Runa de Teleporte (75ª vez)
+[GAME] You defeated DM-200.
+[GAME] ** You catch fire!
+[GAME] A hidden burning trap activates!
+[GAME] ** Você escorregou no gelo!
+[GAME] ** Scroll of remove curse burns up!
+[GAME] ** Scroll of terror burns up!
+[GAME] ** You can't move!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] You defeated gnoll brute.
+[GAME] You picked up: recycle.
+[GAME] You picked up: gold.
+[GAME] You picked up: potion of haste.
+[GAME] You picked up: seed of firebloom.
+[GAME] You picked up: seed of icecap.
+[GAME] You picked up: arcane stylus.
+[GAME] You picked up: scale armor.
+AUTOTESTE EVENTO andar 54 (12): mochila cheia: largou scale armor of stench
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 54 (12): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] ++ Um mercador viajante está neste andar.
+[GAME] @@ You descend to floor 55.
+AUTOTESTE JOGADOR andar=54 nome=12 nivel=26 vida=145 turnos=427 mortos=11 dado=1338 tomado=66 mortes=0 itens=15 ouro=4344 seg=8
+AUTOTESTE EVENTO andar 55 (13): comprou elixir of might por 1350
+AUTOTESTE EVENTO andar 55 (13): comprou Fragmentos por 525
+[GAME] ++ Matriarca das Teias deixou um item bom!
+[GAME] ** You noticed something.
+[GAME] You picked up: gold.
+[GAME] ** You noticed something.
+[GAME] You defeated DM-200.
+[GAME] You picked up: potion of levitation.
+[GAME] ** The DM-200 fires a jet of toxic exhaust!
+[GAME] You picked up: gold.
+[GAME] You picked up: potion of paralytic gas.
+[GAME] You picked up: potion of purity.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] You defeated Magical Turret.
+[GAME] @@ You descend to floor 56.
+[GAME] ** Your steps echo across the dungeon.
+AUTOTESTE JOGADOR andar=55 nome=13 nivel=26 vida=145 turnos=129 mortos=4 dado=664 tomado=0 mortes=0 itens=3 ouro=2884 seg=2
+[GAME] ** You noticed something.
+[GAME] ++ Matriarca das Teias deixou um item bom!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] You picked up: gold.
+[GAME] You picked up: mystery meat.
+AUTOTESTE EVENTO andar 56 (14): mochila cheia: largou war hammer
+[GAME] ** You can't move!
+[GAME] You picked up: mystery meat.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 56 (14): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] You picked up: scale armor of swiftness.
+AUTOTESTE EVENTO andar 56 (14): mochila cheia: largou scale armor of swiftness
+AUTOTESTE EVENTO andar 56 (14): TRAVOU (não conseguiu chegar à escada (alvo 310, herói em 1132)): desce pela escada
+[GAME] @@ You return to floor 57.
+[GAME] ** This dungeon floor seems unusually large.
+AUTOTESTE JOGADOR andar=56 nome=14 nivel=27 vida=150 turnos=194 mortos=5 dado=877 tomado=22 mortes=0 itens=3 ouro=3127 seg=9
+[GAME] You picked up: gold.
+[GAME] You picked up: potion of haste.
+[GAME] ** Você escorregou no gelo!
+[GAME] ** You noticed something.
+[GAME] You picked up: potion of frost.
+[GAME] You picked up: seed of earthroot.
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You picked up: gold.
+[GAME] You picked up: gold.
+[GAME] You picked up: wand of disintegration.
+[GAME] You picked up: recycle.
+[GAME] You defeated Quebra-Rochas.
+[GAME] You already have full health.
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You defeated gnoll brute.
+[GAME] You already have full health.
+[GAME] You picked up: gold.
+[GAME] ** You noticed something.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 57 (14a): comeu ration of food
+[GAME] That food tasted delicious!
+AUTOTESTE EVENTO andar 57 (14a): ABRIU porta trancada
+[GAME] You picked up: kunai.
+AUTOTESTE EVENTO andar 57 (14a): mochila cheia: largou kunai
+[GAME] You picked up: battle axe.
+AUTOTESTE EVENTO andar 57 (14a): mochila cheia: largou battle axe
+[GAME] You picked up: banana.
+[GAME] ** Você escorregou no gelo!
+[GAME] ** Você escorregou no gelo!
+[GAME] ** Você escorregou no gelo!
+[GAME] ** Você escorregou no gelo!
+[GAME] You picked up: seed of sungrass.
+[GAME] ** Você escorregou no gelo!
+[GAME] ** The DM-200 fires a jet of toxic exhaust!
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] You hear something die in the distance.
+[GAME] ** That chest is a mimic!
+[GAME] You defeated DM-200.
+[GAME] ** You can't move!
+[GAME] You picked up: seed of swiftthistle.
+[GAME] You picked up: seed of sungrass.
+[GAME] You picked up: seed of blindweed.
+[GAME] ** Você escorregou no gelo!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ** Você escorregou no gelo!
+[GAME] ** Você escorregou no gelo!
+AUTOTESTE EVENTO andar 57 (14a): ABRIU porta trancada
+[GAME] You picked up: gold.
+[GAME] You picked up: gold.
+[GAME] You picked up: gold.
+[GAME] You picked up: gold.
+[GAME] You picked up: gold.
+[GAME] You picked up: gold.
+[GAME] You defeated DM-200.
+[GAME] @@ You descend to floor 58.
+AUTOTESTE JOGADOR andar=57 nome=14a nivel=28 vida=155 turnos=539 mortos=16 dado=1894 tomado=0 mortes=0 itens=14 ouro=4587 seg=9
+AUTOTESTE EVENTO andar 58 (14b): foi ao povoado Caer Rhew
+[GAME] @@ You return to floor Caer Rhew.
+AUTOTESTE JOGADOR andar=58 nome=14b nivel=28 vida=155 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=4587 seg=0
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 0 (CaerRhew): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] ++ Você recebeu: wand of corrosion
+AUTOTESTE EVENTO andar 0 (CaerRhew): CUMPRIU missão de Lorcan, o Caçador
+AUTOTESTE EVENTO andar 0 (CaerRhew): voltou do povoado
+[GAME] @@ You return to floor 58.
+AUTOTESTE JOGADOR andar=0 nome=CaerRhew nivel=28 vida=155 turnos=25 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=4587 seg=0
+AUTOTESTE EVENTO andar 58 (14b): voltou para um andar já visitado
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] ** You are paralysed!
+[GAME] You defeated Goblin.
+[GAME] ** You catch fire!
+[GAME] ** Scroll of terror burns up!
+[GAME] ** Mystery meat burns up!
+AUTOTESTE EVENTO andar 58 (14b): TRAVOU (não achou a escada para 14c): desce pela escada
+[GAME] @@ You return to floor 59.
+[GAME] ** This dungeon floor seems unusually large.
+AUTOTESTE JOGADOR andar=58 nome=14b nivel=28 vida=155 turnos=55 mortos=5 dado=475 tomado=31 mortes=0 itens=0 ouro=4587 seg=1
+[GAME] You defeated Werebat.
+[GAME] -- CAN WE TAKE A BREAK!?
+[GAME] ** You are paralysed!
+[GAME] ** You catch fire!
+[GAME] ** Mystery meat burns up!
+[GAME] You defeated Vampire.
+[GAME] You picked up: gold.
+[GAME] You picked up: pasty.
+[GAME] A hidden pitfall trap activates!
+[GAME] -- The ground starts to give way around the triggered trap!
+[GAME] ** You catch fire!
+[GAME] ** Você escorregou no gelo!
+[GAME] You defeated Werebat.
+[GAME] You hear something die in the distance.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 59 (14c): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] ** You can't place a ward there.
+[GAME] ++ Matriarca das Teias deixou um item bom!
+[GAME] You picked up: ring of luck.
+AUTOTESTE EVENTO andar 59 (14c): ABRIU porta trancada
+[GAME] ** You feel fragile!
+AUTOTESTE EVENTO andar 59 (14c): bebeu Poção de Cura com 47/155 contra Xamã da Tempestade
+[GAME] ++ Your wounds begin to close.
+[GAME] ++ Xamã da Tempestade deixou um item bom!
+[GAME] You hear something die in the distance.
+[GAME] You picked up: mail armor of bulk.
+AUTOTESTE EVENTO andar 59 (14c): mochila cheia: largou mail armor of bulk
+[GAME] You already have full health.
+[GAME] You already have full health.
+[GAME] You picked up: potion of purity.
+AUTOTESTE EVENTO andar 59 (14c): ABRIU porta trancada
+AUTOTESTE EVENTO andar 59 (14c): ABRIU porta trancada
+[GAME] You picked up: stone of blink.
+[GAME] You picked up: stone of aggression.
+[GAME] ** You are hungry.
+[GAME] You picked up: stone of blast.
+AUTOTESTE EVENTO andar 59 (14c): comeu ration of food
+[GAME] That food tasted delicious!
+AUTOTESTE EVENTO andar 59 (14c): ABRIU porta trancada
+[GAME] You picked up: scroll of rage.
+[GAME] You picked up: potion of healing.
+[GAME] You picked up: potion of frost.
+[GAME] You picked up: potion of mind vision.
+[GAME] You picked up: arcane stylus.
+[GAME] You picked up: gold.
+[GAME] You picked up: potion of healing.
+[GAME] ** You are poisoned!
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 59 (14c): comeu ration of food
+[GAME] That food tasted delicious!
+AUTOTESTE EVENTO andar 59 (14c): situação: pegar item, alvo 2073, herói em 2036, vida 66/155
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 59 (14c): MORREU (nível 28, perto de ninguém, fazendo pegar item, gás:ToxicGas Log Furor Aim chão:20)
+AUTOTESTE EVENTO andar 59 (14c): bebeu Poção de Cura com 28/155 contra Werebat
+[GAME] ++ Your wounds begin to close.
+[GAME] You defeated Werebat.
+[GAME] You defeated Vampire.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 59 (14c): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] You feel refreshed.
+[GAME] @@ You descend to floor 60.
+AUTOTESTE JOGADOR andar=59 nome=14c nivel=28 vida=155 turnos=1181 mortos=36 dado=3590 tomado=419 mortes=1 itens=13 ouro=5080 seg=26
+[GAME] You picked up: ring of accuracy.
+[GAME] You defeated Werebat.
+[GAME] ** You feel fragile!
+[GAME] ++ Xamã da Tempestade deixou um item bom!
+[GAME] You hear something die in the distance.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] You picked up: seed of earthroot.
+[GAME] You picked up: gold.
+[GAME] A hidden storm trap activates!
+[GAME] ** You are paralysed!
+[GAME] ** You noticed something.
+[GAME] @@ You descend to floor 61.
+AUTOTESTE JOGADOR andar=60 nome=14d nivel=28 vida=155 turnos=142 mortos=8 dado=917 tomado=21 mortes=0 itens=2 ouro=5255 seg=2
+[GAME] ** You can't move!
+[GAME] -- You can't carry: crossbow.
+[GAME] You picked up: potion of haste.
+[GAME] ** You noticed something.
+AUTOTESTE EVENTO andar 61 (14e): ABRIU porta trancada
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 61 (14e): comeu abacaxi
+[GAME] That food tasted delicious!
+[GAME] You defeated wraith.
+[GAME] ** You catch fire!
+[GAME] You defeated gnoll brute.
+[GAME] ** Scroll of rage burns up!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You defeated cave spinner.
+[GAME] ++ O fogo derreteu o gelo em volta de Ronan!
+[GAME] You defeated Quebra-Rochas.
+[GAME] You picked up: gold.
+AUTOTESTE EVENTO andar 61 (14e): ABRIU porta trancada
+[GAME] You defeated animated statue.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 61 (14e): comeu pasty
+[GAME] That food tasted delicious!
+[GAME] You picked up: gold.
+[GAME] You picked up: stone gauntlet venenosa.
+AUTOTESTE EVENTO andar 61 (14e): mochila cheia: largou stone gauntlet venenosa
+[GAME] You defeated Werebat.
+[GAME] You picked up: scroll of rage.
+[GAME] You picked up: scroll of remove curse.
+[GAME] -- You can't carry: scroll of recharging.
+[GAME] You picked up: scroll of remove curse.
+[GAME] A hidden guardian trap activates!
+[GAME] ** The trap emits a piercing sound that echoes throughout the dungeon!
+[GAME] You picked up: gold.
+[GAME] -- You can't carry: scale armor.
+[GAME] You picked up: potion of toxic gas.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] You defeated summoned guardian.
+[GAME] -- You can't carry: glaive.
+[GAME] You picked up: seed of fadeleaf.
+[GAME] ** Você escorregou no gelo!
+[GAME] You picked up: seed of fadeleaf.
+[GAME] A hidden gripping trap activates!
+[GAME] ** You are bleeding!
+[GAME] ** You are crippled!
+[GAME] ** You catch fire!
+[GAME] ** Scroll of remove curse burns up!
+[GAME] ** Você escorregou no gelo!
+[GAME] -- You can't carry: ration of food.
+AUTOTESTE EVENTO andar 61 (14e): bebeu Poção de Cura com 12/155 contra vampire bat
+[GAME] ++ Your wounds begin to close.
+AUTOTESTE EVENTO andar 61 (14e): bebeu Poção de Cura com 47/155 contra vampire bat
+[GAME] ++ Your wounds begin to close.
+[GAME] You defeated vampire bat.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 61 (14e): comeu pasty
+[GAME] That food tasted delicious!
+[GAME] ** You noticed something.
+AUTOTESTE EVENTO andar 61 (14e): TRAVOU (não conseguiu chegar à escada (alvo 717, herói em 516)): desce pela escada
+[GAME] @@ You return to floor 62.
+AUTOTESTE JOGADOR andar=61 nome=14e nivel=28 vida=155 turnos=657 mortos=25 dado=2508 tomado=187 mortes=0 itens=8 ouro=5970 seg=16
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You defeated Vampire.
+[GAME] You picked up: scroll of identify.
+[GAME] -- You can't carry: ration of food.
+[GAME] -- You can't carry: pasty.
+[GAME] You picked up: gold.
+[GAME] You picked up: gold.
+[GAME] You picked up: gold.
+[GAME] You defeated gnoll brute.
+[GAME] You picked up: gold.
+[GAME] A hidden pitfall trap activates!
+[GAME] ++ Matriarca das Teias deixou um item bom!
+[GAME] You hear something die in the distance.
+[GAME] You picked up: gold.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] -- You can't carry: mail armor.
+[GAME] You defeated Lizard Man.
+[GAME] ** You can't place a ward there.
+[GAME] ** You can't move!
+[GAME] You picked up: potion of levitation.
+[GAME] @@ You descend to floor 63.
+AUTOTESTE JOGADOR andar=62 nome=14f nivel=28 vida=155 turnos=215 mortos=22 dado=1299 tomado=12 mortes=0 itens=2 ouro=7326 seg=5
+[GAME] You picked up: seed of firebloom.
+AUTOTESTE EVENTO andar 63 (14g): ABRIU porta trancada
+[GAME] -- A porta se fecha atrás de você! Rei de Diamante!
+[GAME] ** Fique atrás de um cristal: quando o Rei investir e bater nele, a armadura racha. Cada cristal quebrado nasce de novo do outro lado do salão.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 63 (14g): comeu chargrilled meat
+[GAME] That food tasted delicious!
+[GAME] ** O Rei de Diamante vai investir!
+AUTOTESTE EVENTO andar 63 (14g): usou potion of haste contra Rei de Diamante
+[GAME] ** You feel energetic!
+[GAME] ** You are paralysed!
+AUTOTESTE EVENTO andar 63 (14g): usou potion of haste contra Rei de Diamante
+[GAME] ** You feel energetic!
+AUTOTESTE EVENTO andar 63 (14g): usou potion of haste contra Rei de Diamante
+[GAME] ** You feel energetic!
+[GAME] ** O Rei de Diamante investe mais rápido!
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** You are paralysed!
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** You are paralysed!
+[GAME] ** O Rei não para mais quando erra a investida!
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** You are paralysed!
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ++ O chefe deixou um item raro!
+[GAME] ++ Rei de Diamante foi derrotado! A escada para baixo apareceu.
+[GAME] You defeated Rei de Diamante.
+[GAME] You defeated Pilar de cristal.
+[GAME] You defeated Pilar de cristal.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 63 (14g): comeu chargrilled meat
+[GAME] That food tasted delicious!
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] @@ You descend to floor 64.
+[GAME] ** You hear water splashing around you.
+AUTOTESTE JOGADOR andar=63 nome=14g nivel=28 vida=155 turnos=288 mortos=12 dado=1484 tomado=90 mortes=0 itens=1 ouro=7326 seg=6
+[GAME] ** You can't move!
+AUTOTESTE EVENTO andar 64 (14h): bebeu Poção de Cura com 52/155 contra gnoll shaman
+[GAME] ++ Your wounds begin to close.
+[GAME] ** You feel fragile!
+[GAME] In a blink of an eye you were teleported to another location of the level.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ** You can't move!
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 64 (14h): comeu chargrilled meat
+[GAME] That food tasted delicious!
+[GAME] ** You can't move!
+[GAME] ** You catch fire!
+[GAME] ** Scroll of identify burns up!
+[GAME] ** You noticed something.
+[GAME] You picked up: whip.
+AUTOTESTE EVENTO andar 64 (14h): mochila cheia: largou whip
+[GAME] You defeated Quebra-Rochas.
+[GAME] ** You catch fire!
+[GAME] ** You can't move!
+[GAME] ** You feel fragile!
+AUTOTESTE EVENTO andar 64 (14h): bebeu Poção de Cura com 20/160 contra gnoll shaman
+[GAME] ++ Your wounds begin to close.
+[GAME] ** You feel fragile!
+[GAME] ** You can't move!
+[GAME] You picked up: wand of corrosion.
+[GAME] You picked up: arcane stylus.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 64 (14h): comeu chargrilled meat
+[GAME] That food tasted delicious!
+[GAME] A hidden burning trap activates!
+[GAME] A hidden burning trap activates!
+[GAME] A hidden burning trap activates!
+[GAME] ++ Um mercador viajante está neste andar.
+[GAME] @@ You descend to floor 65.
+[GAME] ** Your steps echo across the dungeon.
+AUTOTESTE JOGADOR andar=64 nome=14h nivel=29 vida=160 turnos=226 mortos=9 dado=1035 tomado=276 mortes=0 itens=3 ouro=7326 seg=5
+[GAME] ** You are crippled!
+[GAME] ** You are bleeding!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] ** You are paralysed!
+[GAME] ** You are melting!
+[GAME] You defeated gnoll brute.
+AUTOTESTE EVENTO andar 65 (14i): comprou ration of food por 450
+AUTOTESTE EVENTO andar 65 (14i): comprou scroll of upgrade por 1800
+AUTOTESTE EVENTO andar 65 (14i): comprou elixir of might por 1350
+AUTOTESTE EVENTO andar 65 (14i): comprou Fragmentos por 525
+AUTOTESTE EVENTO andar 65 (14i): melhorou leather armor para +10
+[GAME] You picked up: gold.
+[GAME] You picked up: potion of mind vision.
+[GAME] You picked up: scroll of teleportation.
+AUTOTESTE EVENTO andar 65 (14i): leu Teleporte para fugir de Goblin
+[GAME] In a blink of an eye you were teleported to another location of the level.
+[GAME] You hear something die in the distance.
+AUTOTESTE EVENTO andar 65 (14i): ABRIU porta trancada
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 65 (14i): comeu chargrilled meat
+[GAME] That food tasted delicious!
+[GAME] You defeated gnoll brute.
+AUTOTESTE EVENTO andar 65 (14i): ABRIU porta trancada
+[GAME] You picked up: gold.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 65 (14i): comeu chargrilled meat
+[GAME] That food tasted delicious!
+[GAME] You picked up: potion of toxic gas.
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] @@ You descend to floor 66.
+AUTOTESTE JOGADOR andar=65 nome=14i nivel=29 vida=160 turnos=414 mortos=8 dado=958 tomado=74 mortes=0 itens=3 ouro=3770 seg=9
+[GAME] ** You are crippled!
+[GAME] ** You are bleeding!
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 66 (14j): MORREU (nível 29, perto de ninguém, fazendo pegar item, Log Furor Aim Counter chão:29)
+[GAME] You picked up: gold.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 66 (14j): comeu banana
+[GAME] That food tasted delicious!
+[GAME] ** You have been hexed!
+[GAME] A hidden corrosive gas trap activates!
+[GAME] ** You are melting!
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 66 (14j): MORREU (nível 29, perto de gnoll shaman, fazendo fugir do gás/fogo, gás:CorrosiveGas Log Furor Aim Feast Hex chão:1)
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 66 (14j): MORREU (nível 29, perto de gnoll shaman, fazendo esperar, Log Furor Aim Feast Hex chão:9)
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ++ You picked up: scroll of upgrade.
+AUTOTESTE EVENTO andar 66 (14j): melhorou Luvas de Combate para +11
+[GAME] @@ Badge unlocked: Grandmaster Treasure Hunter (Collect 15,000 gold in one game).
+[GAME] You picked up: gold.
+[GAME] You picked up: potion of invisibility.
+AUTOTESTE EVENTO andar 66 (14j): bebeu Invisibilidade para fugir de Goblin
+[GAME] You see your hands turn invisible!
+[GAME] You defeated Goblin.
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 66 (14j): MORREU (nível 29, perto de Hunter Gnoll, fazendo luta com Goblin, Log Furor Aim chão:29)
+[GAME] ** You can't move!
+[GAME] ** You catch fire!
+[GAME] ** Scroll of remove curse burns up!
+[GAME] ** You noticed something.
+[GAME] You picked up: gold.
+[GAME] You picked up: mystery meat.
+[GAME] You picked up: mystery meat.
+[GAME] You picked up: mystery meat.
+[GAME] You picked up: ration of food.
+[GAME] ** You feel fragile!
+[GAME] You defeated gnoll brute.
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 66 (14j): MORREU (nível 29, perto de gnoll shaman, fazendo luta com gnoll brute, BlueShaman Log Furor Aim chão:2)
+[GAME] ** You feel fragile!
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 66 (14j): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge unlocked: Grandmaster Adventurer (Reach level 30).
+[GAME] You picked up: gold.
+[GAME] ** You noticed something.
+[GAME] You defeated Goblin.
+[GAME] You picked up: potion of haste.
+[GAME] You picked up: javelin.
+AUTOTESTE EVENTO andar 66 (14j): mochila cheia: largou javelin
+[GAME] ** You can't move!
+[GAME] ** You feel fragile!
+[GAME] ** You are melting!
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 66 (14j): MORREU (nível 30, perto de Quebra-Rochas, fazendo fugir do gás/fogo, RockWorm Log Furor Aim Counter Corrosion chão:2)
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] ** You feel fragile!
+[GAME] ** You are melting!
+[GAME] A hidden guardian trap activates!
+[GAME] ** The trap emits a piercing sound that echoes throughout the dungeon!
+AUTOTESTE EVENTO andar 66 (14j): ABRIU porta trancada
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 66 (14j): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] ** You can't move!
+[GAME] You defeated Goblin.
+[GAME] You picked up: round shield.
+[GAME] You picked up: kunai.
+AUTOTESTE EVENTO andar 66 (14j): mochila cheia: largou kunai
+[GAME] You picked up: katana.
+AUTOTESTE EVENTO andar 66 (14j): mochila cheia: largou round shield
+[GAME] You picked up: two bombs.
+AUTOTESTE EVENTO andar 66 (14j): mochila cheia: largou katana
+[GAME] @@ You descend to floor 67.
+AUTOTESTE JOGADOR andar=66 nome=14j nivel=30 vida=165 turnos=569 mortos=22 dado=2848 tomado=293 mortes=6 itens=15 ouro=4939 seg=12
+[GAME] ** You are paralysed!
+[GAME] You defeated Hunter Gnoll.
+[GAME] You picked up: pasty.
+[GAME] You picked up: ration of food.
+[GAME] You picked up: potion of frost.
+[GAME] -- You can't carry: blazing runic blade.
+[GAME] ** You feel weakened!
+[GAME] You hear something die in the distance.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** You are melting!
+[GAME] ** You are melting!
+[GAME] ** You are melting!
+[GAME] @@ You descend to floor 68.
+AUTOTESTE JOGADOR andar=67 nome=14k nivel=30 vida=165 turnos=136 mortos=6 dado=866 tomado=15 mortes=0 itens=3 ouro=4939 seg=2
+[GAME] ** You are crippled!
+[GAME] ** You are bleeding!
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 68 (14l): MORREU (nível 30, perto de gnoll brute, fazendo luta com gnoll brute, Ward Brute CustomMob Log Furor Aim chão:1)
+[GAME] You defeated gnoll brute.
+[GAME] You defeated Quebra-Rochas.
+[GAME] -- Capataz: "Get over here!" 
+[GAME] ** You are crippled!
+[GAME] ++ Capataz deixou cair uma chave!
+AUTOTESTE EVENTO andar 68 (14l): ABRIU porta trancada
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 68 (14l): comeu mystery meat
+[GAME] ** You are not feeling well.
+[GAME] ** You are poisoned!
+[GAME] That food tasted... strange.
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 68 (14l): MORREU (nível 30, perto de ninguém, fazendo pegar item, Log Furor Aim Feast chão:1)
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 68 (14l): comeu mystery meat
+[GAME] That food tasted... strange.
+AUTOTESTE EVENTO andar 68 (14l): TRAVOU (não achou a escada para 14m): desce pela escada
+[GAME] @@ You return to floor 69.
+[GAME] ** The atmosphere hints that this floor hides many secrets.
+AUTOTESTE JOGADOR andar=68 nome=14l nivel=30 vida=165 turnos=239 mortos=6 dado=670 tomado=81 mortes=2 itens=0 ouro=4939 seg=4
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 69 (14m): comeu mystery meat
+[GAME] ** You are not feeling well.
+[GAME] ** You are poisoned!
+[GAME] That food tasted... strange.
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 69 (14m): MORREU (nível 30, perto de ninguém, fazendo fugir do gás/fogo, Log Furor Aim Feast chão:1)
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 69 (14m): MORREU (nível 30, perto de ninguém, fazendo pegar item, gás:ToxicGas Log Furor Aim Feast chão:2)
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 69 (14m): MORREU (nível 30, perto de ninguém, fazendo pegar item, gás:ToxicGas Log Furor Aim Feast chão:2)
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 69 (14m): comeu pasty
+[GAME] That food tasted delicious!
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 69 (14m): MORREU (nível 30, perto de ninguém, fazendo pegar item, gás:ToxicGas Log Furor Aim chão:2)
+[GAME] You picked up: stone of blast.
+[GAME] A hidden burning trap activates!
+[GAME] ** You catch fire!
+[GAME] You defeated Lizard Man.
+[GAME] ** Scroll of rage burns up!
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] ** Your wand can't sustain any more wards.
+[GAME] You defeated Lizard Man.
+[GAME] ** You feel fragile!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You picked up: maçã verde.
+[GAME] You picked up: pasty.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] You picked up: potion of purity.
+[GAME] You feel refreshed.
+[GAME] You picked up: seed of icecap.
+[GAME] You picked up: seed of stormvine.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 69 (14m): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] You picked up: scale armor.
+AUTOTESTE EVENTO andar 69 (14m): mochila cheia: largou scale armor
+[GAME] You picked up: potion of healing.
+AUTOTESTE EVENTO andar 69 (14m): ABRIU porta trancada
+AUTOTESTE EVENTO andar 69 (14m): bebeu Poção de Cura com 49/165 contra Goblin
+[GAME] ++ Your wounds begin to close.
+[GAME] You picked up: stone of intuition.
+[GAME] You picked up: stone of blink.
+[GAME] You defeated gnoll brute.
+[GAME] ** You can't place a ward there.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 69 (14m): comeu maçã verde
+[GAME] That food tasted delicious!
+AUTOTESTE EVENTO andar 69 (14m): situação: descanso, alvo 232, herói em 232, vida 60/165
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 69 (14m): comeu pasty
+[GAME] That food tasted delicious!
+[GAME] You defeated Lizard Man.
+[GAME] ** You feel fragile!
+[GAME] ** You can't place a ward there.
+[GAME] ** You are paralysed!
+[GAME] You defeated Quebra-Rochas.
+[GAME] ** You have been hexed!
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 69 (14m): MORREU (nível 30, perto de gnoll shaman, fazendo luta com gnoll shaman, PurpleShaman CustomMob Log Furor Aim Counter Hex chão:1)
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 69 (14m): MORREU (nível 30, perto de ninguém, fazendo pisar no capim (sementes), gás:ToxicGas Log Furor Aim chão:2)
+AUTOTESTE EVENTO andar 69 (14m): MORTE DE VERDADE (o Ankh não segurou)
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE JOGADOR andar=69 nome=14m nivel=30 vida=165 turnos=1202 mortos=23 dado=2497 tomado=601 mortes=6 itens=10 ouro=4939 seg=24
+AUTOTESTE JOGADOR fim (morreu de verdade) FIGHTER andar=69 nivel=30 mortes=29 primeira_morte_andar=44 faltou_comida=0 missoes=3/5 gastou=10750 vendeu=345 runa=94 desmontou=28 forjou=6 poderes={Contra-Ataque=97; Punho de Fogo=591} alquimia={} sem_tempo={luta com crazy thief=1; luta com Werebat=6; luta com Hunter Gnoll=5; explorar=12; luta com Tengu's Shadow Copy=169; luta com Matriarca das Teias=59; luta com Quebra-Rochas=10; luta com giant piranha=1; luta com Carcereiro Incendiário=7; ir ao caldeirão=186; descer=161; luta com Besta Tóxica=1; luta com DM-200=9; luta com DM-100=162; pegar item=23; luta com Prospector=1; luta com Pilar de cristal=6; luta com Vampire=4; luta com Magical Turret=1; luta com vampire bat=3; luta com Lizard Man=1; luta com Master=4; pisar no capim (sementes)=1; luta com swarm of flies=7; luta com Caranguejo Couraçado=1; luta com gnoll brute=7; luta com summoned guardian=3; ir à bancada=27; luta com Fiddler Crab=2; luta com gnoll shaman=8; luta com Goblin=1} portas=60 sementes=33 minutos=7 build=Luvas de Combate +11 | leather armor +10
+AUTOTESTE AVISO erros registrados no teste: 0
+AUTOTESTE FIM
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.5/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 8m 51s
+15 actionable tasks: 15 executed
