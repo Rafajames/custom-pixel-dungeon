@@ -1,4 +1,4 @@
-# Druida (personagem novo, ainda não existe no código)
+# Druida (personagem novo: é mulher; ainda não existe no código)
 
 ## Pronto
 - Proposta das sementes (19/12): Claude Doc https://claude.ai/artifact/K8s9QMiiuSNYiS1W2MDtib
@@ -7,6 +7,13 @@
   Galho claro em Y, cipó verde no lugar do elástico, bolsinha de couro, cabo escuro. Atira pedrinhas
   (`james_pebble.png` = pedra de arremesso do jogo em outra cor) sem gastar munição. Por ora só no
   mercador viajante, para testar.
+
+- **Boneco da Druida** (`sprites/chars/james_druid.png`, aprovado em 20/12, ainda sem uso no código):
+  repintura da Duelista do Shattered. Cabelo comprido verde (um verde + mechas mais escuras), folhinha
+  deitada no alto à esquerda (espelha sozinha ao virar), franja, orelha pontuda, pele clara. Roupa por
+  armadura: sem armadura = só túnica verde; pano = + cinto; couro = + ombreira e braçadeira marrons;
+  short marrom, joelho de fora, bota verde; armadura de classe = casca e folhas. Gerador em
+  /mnt/project-files/druida/sprite/gerar_druida.py (âncora pelo alto do cabelo, não pelos olhos).
 
 ## Preferências do James
 - Ataque principal: **arremessar sementes** (tipo o Pop Green do Usopp): o efeito acontece onde a semente
