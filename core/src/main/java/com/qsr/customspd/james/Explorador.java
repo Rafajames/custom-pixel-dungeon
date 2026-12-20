@@ -1013,9 +1013,37 @@ public class Explorador {
 		return sum;
 	}
 
+	/** mapa do andar em texto para o log (quando trava): # parede, . chão, Z placa, < > escada, @ herói */
+	private static void dumpMap() {
+		try {
+			com.qsr.customspd.levels.Level lv = Dungeon.level;
+			int w = lv.width(), h = lv.height();
+			AutoTest.log("MAPA andar " + floorNumber + " (" + w + "x" + h + ") herói em " + Dungeon.hero.pos);
+			for (int y = 0; y < h; y++) {
+				StringBuilder sb = new StringBuilder();
+				for (int x = 0; x < w; x++) {
+					int c = x + y * w, t = lv.map[c];
+					char ch;
+					if (c == Dungeon.hero.pos) ch = '@';
+					else if (t == com.qsr.customspd.levels.Terrain.EXIT) ch = '>';
+					else if (t == com.qsr.customspd.levels.Terrain.ENTRANCE) ch = '<';
+					else if (t == com.qsr.customspd.levels.Terrain.SIGN) ch = 'Z';
+					else if (lv.solid[c]) ch = '#';
+					else if (lv.passable[c]) ch = '.';
+					else ch = '?';
+					sb.append(ch);
+				}
+				AutoTest.log(sb.toString());
+			}
+		} catch (Exception e) {
+			AutoTest.log("MAPA falhou: " + e);
+		}
+	}
+
 	private static void stuck(String why) {
 		stuckEvents++;
 		event("TRAVOU (" + why + "): desce pela escada");
+		dumpMap();
 		Hero hero = Dungeon.hero;
 		hero.curAction = null;
 		floorDecisions = 0;
