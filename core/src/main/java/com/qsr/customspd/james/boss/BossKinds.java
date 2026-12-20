@@ -1021,8 +1021,8 @@ public class BossKinds {
 		{ spriteClass = BossSprites.RatBeast.class; }
 		private int hiddenTurns = 0, eating = 0, fled = 0;
 		@Override public String name() { return "Fera Ratazana"; }
-		@Override public String description() { return "Foge para as tocas quando se machuca. A comida a distrai."; }
-		@Override public String hint() { return "A Fera foge para as tocas quando se machuca. Fique 2 turnos ao lado de uma toca para tapá-la. A isca no chão também a distrai."; }
+		@Override public String description() { return "Só pode ser ferida enquanto come a isca. Foge para as tocas quando se machuca."; }
+		@Override public String hint() { return "A Fera só sente dano enquanto come uma isca de carne: jogue a isca no chão e ataque enquanto ela come. Se acabar a isca, outra aparece na arena. Fique 2 turnos ao lado de uma toca para tapá-la."; }
 		@Override public String hint2() { return "A Fera chama a ninhada pelas tocas abertas!"; }
 		@Override public String hint3() { return "A Fera está furiosa e morde mais forte!"; }
 		@Override protected boolean threePhases() { return true; }
@@ -1046,15 +1046,20 @@ public class BossKinds {
 			plugCell = -1;
 			plugTurns = 0;
 		}
-		@Override protected float takenMul(Object src) { return hiddenTurns > 0 ? 0f : eating > 0 ? 1.5f : 1f; }
-		@Override
-		public void damage(int dmg, Object src) {
-			super.damage(dmg, src);
+		/** só sente dano enquanto come a isca */
+		@Override protected float takenMul(Object src) { return hiddenTurns > 0 ? 0f : eating > 0 ? 1.5f : 0f; }
+		/** foge para a toca a cada quarto de vida perdido */
+		void checkFlee() {
 			int stage = HP * 4 / Math.max(1, HT);
 			if (isAlive() && eating == 0 && hiddenTurns == 0 && 3 - stage > fled) {
 				fled = 3 - stage;
 				hideInBurrow();
 			}
+		}
+		@Override
+		public void damage(int dmg, Object src) {
+			super.damage(dmg, src);
+			checkFlee();
 		}
 		void hideInBurrow() {
 			BossFloor f = floor();
@@ -1086,16 +1091,25 @@ public class BossKinds {
 			}
 			if (eating > 0) {
 				eating--;
-				if (sprite != null) sprite.showStatus(CharSprite.POSITIVE, "comendo");
+				if (eating == 0) checkFlee();
+				else if (sprite != null) sprite.showStatus(CharSprite.POSITIVE, "comendo");
 				return true;
 			}
 			Heap bait = null;
 			for (Heap h : Dungeon.level.heaps.valueList()) if (h.peek() instanceof ArenaStuff.Bait) bait = h;
+			//sem isca no chão nem na mochila, a luta não teria fim: uma isca nova cai na arena
+			if (bait == null && Dungeon.hero.belongings.getItem(ArenaStuff.Bait.class) == null && turn % 6 == 0) {
+				int c = randomFloor(2);
+				if (c >= 0) {
+					Dungeon.level.drop(new ArenaStuff.Bait(), c).sprite.drop();
+					GLog.p("Uma isca de carne caiu na arena!");
+				}
+			}
 			if (bait != null) {
 				if (Dungeon.level.distance(pos, bait.pos) <= 1) {
 					bait.pickUp();
 					if (bait.isEmpty()) bait.destroy();
-					eating = 4;
+					eating = 5;
 					GLog.p("A Fera está comendo a isca! Ataque agora.");
 					return true;
 				}

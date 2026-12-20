@@ -29,7 +29,9 @@ public class ArenaStuff {
 			stackable = true;
 		}
 		@Override public String name() { return "Isca de carne"; }
-		@Override public String desc() { return "Cheira muito forte. Jogue no chão perto da Fera Ratazana: enquanto come, ela não foge."; }
+		@Override public String desc() { return "Carne velha e esverdeada, com cheiro muito forte. Não serve para comer. Jogue no chão perto da Fera Ratazana: ela só pode ser ferida enquanto come a isca."; }
+		/** brilho verde, para não parecer a carne comum */
+		@Override public com.qsr.customspd.sprites.ItemSprite.Glowing glowing() { return new com.qsr.customspd.sprites.ItemSprite.Glowing(0x77CC33, 2f); }
 		@Override public boolean isUpgradable() { return false; }
 		@Override public boolean isIdentified() { return true; }
 	}

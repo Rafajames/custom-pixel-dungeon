@@ -1,5 +1,12 @@
 # Changelog
 
+## Fera Ratazana e isca de carne
+
+- A **Fera Ratazana** agora só pode ser ferida **enquanto come a isca de carne**. Jogue a isca no chão perto dela e ataque
+  enquanto ela come (5 turnos). Se a isca acabar, uma nova cai na arena.
+- A **isca de carne** ganhou um brilho verde para não ser confundida com a carne comum. Ela não é comida:
+  serve só para a luta contra a Fera.
+
 ## Estilingue (arma do Druida)
 
 - Arma nova: o **Estilingue**, um galho em Y com um cipó no lugar do elástico. Atira pedrinhas sem gastar munição.
