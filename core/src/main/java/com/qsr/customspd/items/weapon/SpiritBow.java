@@ -129,9 +129,9 @@ public class SpiritBow extends Weapon {
 	
 	@Override
 	public String defaultAction() {
-		//Arqueiro: tocar no arco abre o menu de ataques (como o Livro Sagrado do Clérigo)
+		//James (20/12): tocar na besta dá o tiro comum; os poderes ficam na aljava
 		Hero h = com.qsr.customspd.Dungeon.hero;
-		if (h != null && h.heroClass == com.qsr.customspd.actors.hero.HeroClass.ARCHER) return AC_POWERS;
+		if (h != null && h.heroClass == com.qsr.customspd.actors.hero.HeroClass.ARCHER) return AC_SHOOT;
 		return super.defaultAction();
 	}
 
