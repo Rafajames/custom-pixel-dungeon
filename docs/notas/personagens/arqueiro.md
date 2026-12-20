@@ -6,6 +6,7 @@
   `tools/make_besteiro.py` (`make_hero_sprites.py` pula o `archer`). Arte da tela de escolha: arte conceitual do Gemini.
 - **Besta de Anão** = o Arco Espiritual com outro nome e ícone, só para o Besteiro (`SpiritBow.besteiro()`); a
   Caçadora continua com o arco. Sem recarga. Evolui por faixa (`ArcaneBow.java`), menu `WndBowPowers.java`.
+- **Menu de poderes na aljava** (20/12, publicado): tocar na Aljava de Virotes abre o menu; a besta só dá o tiro comum.
 - **Virotes** = item `Arrows` (pacote de 5, começa com 10). **Aljava de Virotes** guarda (10 +5 por nível).
 - Poderes: Tiro Perfurante, Virote de Gelo, Chuva de Virotes, Virote do Dragão, Marca do Caçador, Salto Arcano;
   cada um com a cor do seu elemento. Virote cravado no inimigo (máx. 3).

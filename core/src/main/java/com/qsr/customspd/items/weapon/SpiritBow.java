@@ -141,7 +141,7 @@ public class SpiritBow extends Weapon {
 		//arma principal (James 16/12): a partir do nível MAIN_LEVEL o arco pode ir para a mão
 		if (!canWield(hero)) actions.remove(AC_EQUIP);
 		actions.add(AC_SHOOT);
-		if (hero.heroClass == com.qsr.customspd.actors.hero.HeroClass.ARCHER) actions.add(AC_POWERS);
+		//James (20/12): o menu de poderes agora fica na aljava
 		return actions;
 	}
 	

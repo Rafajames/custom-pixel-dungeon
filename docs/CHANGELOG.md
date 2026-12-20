@@ -1,5 +1,10 @@
 # Changelog
 
+## Besteiro: aljava com os poderes
+
+- **Aljava de Virotes** agora abre o menu de poderes (Perfurante, Gelo, Chuva, Dragão, Marca e Salto), como o domo do Clérigo. Segure um poder para deixá-lo no botão de ação.
+- **Besta** só faz o tiro comum, que não gasta virote. O botão PODERES saiu dela.
+
 ## Comidas novas
 
 - **Bolo verde, bolo azul e torta de abóbora** (desenhos do Shattered): sempre à venda, um por loja e no mercador.

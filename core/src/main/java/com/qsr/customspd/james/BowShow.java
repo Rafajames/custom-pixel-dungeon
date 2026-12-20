@@ -92,7 +92,11 @@ public class BowShow {
 	/** as janelas: menu do arco (nível 25: faixas 5 e 6 ainda apagadas), o "i", um poder e a ficha do arco */
 	private static void windows(Hero hero, SpiritBow bow) {
 		if (frame == 2) hero.lvl = 25;
-		if (frame == 10) show(new WndBowPowers(bow, hero));
+		//James (20/12): tocar na aljava é que abre o menu de poderes
+		if (frame == 10) {
+			Treasure.Quiver aljava = Arrows.quiver(hero);
+			if (aljava != null) show(new WndUseItem(null, aljava));
+		}
 		if (frame == 40) shot("arco_1_menu");
 		if (frame == 42) show(new WndBowPowers(bow, hero, true));
 		if (frame == 70) shot("arco_2_info");
