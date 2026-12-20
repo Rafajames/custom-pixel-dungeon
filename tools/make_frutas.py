@@ -25,18 +25,20 @@ for y in range(apple.height):
 apple.save(D + 'james_food_green_apple.png')
 
 grid([
-    '.........aa.',
-    '........abba',
-    '.......acca.',
-    '......aceda.',
-    '.....acccda.',
-    '..aaacccdda.',
-    '.acccccccda.',
-    'aeccccccddaa',
-    'adcccccddda.',
-    '.addddddaa..',
-    '..aaaaaaa...',
-], {'a': O, 'b': (103, 88, 61, 255), 'c': (246, 214, 66, 255), 'd': (206, 160, 34, 255), 'e': (255, 248, 178, 255)}, 'james_food_banana')
+    '...........aa.',
+    '..........abba',
+    '.........afbba',
+    '........acgda.',
+    '.......aecgda.',
+    '......aecgdda.',
+    '....aaecgcdda.',
+    '.aaaeecgccdda.',
+    'aeeeccgcscdda.',
+    'abcgggcccddda.',
+    '.adddddddddaa.',
+    '..aaaaaaaaa...',
+], {'a': O, 'b': (92, 70, 40, 255), 'f': (130, 104, 58, 255), 'c': (246, 214, 66, 255), 'g': (226, 188, 48, 255),
+    'd': (196, 146, 30, 255), 'e': (255, 246, 170, 255), 's': (150, 112, 44, 255)}, 'james_food_banana')
 
 grid([
     '..a..a..a..',
@@ -72,8 +74,9 @@ grid([
 
 # tortas: a torta de abóbora do Shattered com outro recheio
 pie = Image.open(D + 'pumpkin_pie.png').convert('RGBA')
-def recheio(rgb_hue, sat_mul, val_mul, name):
+def recheio(rgb_hue, sat_mul, val_mul, name, chunk1, chunk2):
     im = pie.copy()
+    fill = []
     for y in range(im.height):
         for x in range(im.width):
             r, g, b, a = im.getpixel((x, y))
@@ -82,7 +85,15 @@ def recheio(rgb_hue, sat_mul, val_mul, name):
             if 0.04 < h < 0.11 and s > 0.75:  # laranja do recheio (a massa é mais clara e menos saturada)
                 r2, g2, b2 = colorsys.hsv_to_rgb(rgb_hue, min(1, s * sat_mul), min(1, v * val_mul))
                 im.putpixel((x, y), (int(r2 * 255), int(g2 * 255), int(b2 * 255), 255))
+                fill.append((x, y))
+    for x, y in fill:
+        if y <= 6:  # parte de cima: treliça de massa (cores da borda da torta)
+            if (x + y) % 4 == 0: im.putpixel((x, y), (229, 183, 96, 255))
+            elif (x - y) % 4 == 0: im.putpixel((x, y), (209, 167, 86, 255))
+        else:  # lateral: pedaços da fruta
+            if (x * 3 + y) % 5 == 0: im.putpixel((x, y), chunk1)
+            elif (x + y * 2) % 7 == 0: im.putpixel((x, y), chunk2)
     im.save(D + name + '.png')
-recheio(0.12, 0.8, 1.1, 'james_food_apple_pie')
-recheio(0.93, 0.9, 0.8, 'james_food_berry_pie')
+recheio(0.12, 0.8, 1.1, 'james_food_apple_pie', (246, 232, 170, 255), (140, 88, 40, 255))
+recheio(0.93, 0.9, 0.8, 'james_food_berry_pie', (90, 10, 56, 255), (236, 70, 110, 255))
 print('ok')
