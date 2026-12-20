@@ -10,6 +10,7 @@ Atualize o arquivo do assunto quando algo mudar (curto, sem histórico).
 | Arte (estilo Shattered, referências, ícones) | [arte.md](arte.md) |
 | Poderes, talentos e menu de botão | [poderes-talentos.md](poderes-talentos.md) |
 | Personagens (um por um) | [personagens/](personagens/) |
+| Criar personagem novo (molde) | [../personagens/MOLDE.md](../personagens/MOLDE.md) |
 | Equilíbrio, dano e modos (Difícil, Cargas infinitas) | [equilibrio.md](equilibrio.md) |
 | Chefes, mini chefes e chefe final | [chefes.md](chefes.md) |
 | História (Sacerdotisa, amuleto falso, resgates) | [historia.md](historia.md) |
