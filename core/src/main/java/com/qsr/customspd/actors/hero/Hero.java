@@ -144,6 +144,7 @@ import com.qsr.customspd.messages.Messages;
 import com.qsr.customspd.assets.GeneralAsset;
 import com.qsr.customspd.scenes.AlchemyScene;
 import com.qsr.customspd.scenes.GameScene;
+import com.qsr.customspd.windows.WndInfoCell;
 import com.qsr.customspd.scenes.InterlevelScene;
 import com.qsr.customspd.scenes.SurfaceScene;
 import com.qsr.customspd.sprites.CharSprite;
@@ -953,6 +954,10 @@ public class Hero extends Char {
 			spendAndNext( 1 / speed() );
 			return false;
 		} else {
+			//placa é sólida: ao encostar nela, abre o texto (antes só aparecia pela lupa)
+			if (Dungeon.level.map[action.dst] == Terrain.SIGN && Dungeon.level.adjacent(pos, action.dst)) {
+				GameScene.show(new WndInfoCell(action.dst));
+			}
 			ready();
 			return false;
 		}
