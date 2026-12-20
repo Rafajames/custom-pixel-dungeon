@@ -1,0 +1,207 @@
+package com.qsr.customspd.james;
+
+import com.qsr.customspd.Assets;
+import com.qsr.customspd.Dungeon;
+import com.qsr.customspd.actors.Actor;
+import com.qsr.customspd.actors.Char;
+import com.qsr.customspd.actors.hero.Hero;
+import com.qsr.customspd.assets.GeneralAsset;
+import com.qsr.customspd.items.weapon.Weapon;
+import com.qsr.customspd.items.weapon.missiles.MissileWeapon;
+import com.qsr.customspd.mechanics.Ballistica;
+import com.qsr.customspd.scenes.CellSelector;
+import com.qsr.customspd.scenes.GameScene;
+import com.watabou.utils.Random;
+
+import java.util.ArrayList;
+
+/**
+ * Estilingue, a arma do Druida (desenho aprovado por James em 20/12: galho em Y, cipó no lugar do
+ * elástico e bolsinha de couro). Atira pedrinhas sem gastar munição, como o tiro comum do arco.
+ * Diferente da varinha, o alcance é curto e cresce com a força (James 19/12): 5 casas com 10 de
+ * força, uma casa a mais por ponto de força, até 10 casas com 15 ou mais.
+ * Atirar sementes com efeito na hora fica para quando o Druida existir.
+ */
+public class Slingshot extends Weapon {
+
+	public static final String AC_SHOOT = "SHOOT";
+
+	public static final int BASE_RANGE = 5;
+	public static final int MAX_RANGE = 10;
+
+	{
+		image = GeneralAsset.JAMES_SLINGSHOT;
+
+		defaultAction = AC_SHOOT;
+		usesTargeting = true;
+
+		bones = false;
+	}
+
+	/** alcance em casas: 5 com 10 de força, até 10 com 15 de força ou mais */
+	public static int range(Hero hero) {
+		int extra = hero == null ? 0 : hero.STR() - 10;
+		return Math.min(MAX_RANGE, BASE_RANGE + Math.max(0, extra));
+	}
+
+	@Override
+	public String name() {
+		String n = "Estilingue";
+		return enchantment != null && (cursedKnown || !enchantment.curse()) ? enchantment.name(n) : n;
+	}
+
+	@Override
+	public String desc() {
+		String d = "Um galho em forquilha, com um cipó no lugar do elástico e uma bolsinha de couro. "
+				+ "Atira pedrinhas sem gastar munição. O alcance é curto e cresce com a força: "
+				+ "5 casas com 10 de força, até 10 casas com 15 ou mais.";
+		if (Dungeon.hero != null) d += " Agora ele alcança _" + range(Dungeon.hero) + " casas_.";
+		return d;
+	}
+
+	@Override
+	public String actionName(String action, Hero hero) {
+		return AC_SHOOT.equals(action) ? "ATIRAR" : super.actionName(action, hero);
+	}
+
+	@Override
+	public ArrayList<String> actions(Hero hero) {
+		ArrayList<String> actions = super.actions(hero);
+		//como o arco: atira da mochila, não vai para a mão
+		actions.remove(AC_EQUIP);
+		actions.add(AC_SHOOT);
+		return actions;
+	}
+
+	@Override
+	public void execute(Hero hero, String action) {
+		super.execute(hero, action);
+		if (action.equals(AC_SHOOT)) {
+			curUser = hero;
+			curItem = this;
+			GameScene.selectCell(shooter);
+		}
+	}
+
+	@Override
+	public int STRReq(int lvl) {
+		return STRReq(1, lvl); //tier 1
+	}
+
+	private static int heroLevel() {
+		return Dungeon.hero == null ? 1 : Dungeon.hero.lvl;
+	}
+
+	/** mais fraco que o arco: é um tiro curto e de pedra */
+	@Override
+	public int min(int lvl) {
+		int dmg = 1 + heroLevel() / 6 + Math.max(0, lvl);
+		return Math.max(0, Rarity.apply(this, dmg));
+	}
+
+	@Override
+	public int max(int lvl) {
+		int dmg = 4 + heroLevel() / 3 + 2 * Math.max(0, lvl);
+		return Math.max(0, Rarity.apply(this, dmg));
+	}
+
+	@Override
+	public int damageRoll(Char owner) {
+		int damage = augment.damageFactor(super.damageRoll(owner));
+		if (owner instanceof Hero) {
+			int exStr = ((Hero) owner).STR() - STRReq();
+			if (exStr > 0) damage += Random.IntRange(0, exStr);
+		}
+		return damage;
+	}
+
+	@Override
+	public int targetingPos(Hero user, int dst) {
+		return new Pebble().targetingPos(user, dst);
+	}
+
+	/** a pedrinha que o estilingue atira (a pedra de arremesso do jogo, em outra cor) */
+	public class Pebble extends MissileWeapon {
+
+		{
+			image = GeneralAsset.JAMES_PEBBLE;
+			hitSound = Assets.Sounds.HIT;
+			hitSoundPitch = 1.1f;
+		}
+
+		@Override
+		public String name() {
+			return "pedrinha";
+		}
+
+		@Override
+		public String desc() {
+			return "Uma pedrinha atirada pelo estilingue.";
+		}
+
+		/** corta o tiro no alcance do estilingue: a pedrinha cai antes se o alvo estiver longe */
+		@Override
+		public int throwPos(Hero user, int dst) {
+			int full = super.throwPos(user, dst);
+			int r = range(user);
+			if (Dungeon.level.distance(user.pos, full) <= r) return full;
+			Ballistica path = new Ballistica(user.pos, full, Ballistica.STOP_TARGET);
+			int last = user.pos;
+			for (int cell : path.path) {
+				if (cell == user.pos) continue;
+				if (Dungeon.level.distance(user.pos, cell) > r) break;
+				last = cell;
+				if (cell == full) break;
+			}
+			return last;
+		}
+
+		@Override
+		public int damageRoll(Char owner) {
+			return Slingshot.this.damageRoll(owner);
+		}
+
+		@Override
+		public boolean hasEnchant(Class<? extends Enchantment> type, Char owner) {
+			return Slingshot.this.hasEnchant(type, owner);
+		}
+
+		@Override
+		public int proc(Char attacker, Char defender, int damage) {
+			return Slingshot.this.proc(attacker, defender, damage);
+		}
+
+		@Override
+		public float delayFactor(Char user) {
+			return Slingshot.this.delayFactor(user);
+		}
+
+		@Override
+		public int STRReq(int lvl) {
+			return Slingshot.this.STRReq();
+		}
+
+		@Override
+		protected void onThrow(int cell) {
+			//a pedrinha não fica no chão: o estilingue não gasta munição
+			Char enemy = Actor.findChar(cell);
+			if (enemy == null || enemy == curUser) {
+				parent = null;
+			} else {
+				curUser.shoot(enemy, this);
+			}
+		}
+	}
+
+	private final CellSelector.Listener shooter = new CellSelector.Listener() {
+		@Override
+		public void onSelect(Integer target) {
+			if (target != null) new Pebble().cast(curUser, target);
+		}
+
+		@Override
+		public String prompt() {
+			return "Escolha onde atirar";
+		}
+	};
+}
