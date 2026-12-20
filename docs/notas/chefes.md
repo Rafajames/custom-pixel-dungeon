@@ -14,10 +14,11 @@
   isca nova cai na arena se não houver nenhuma. Isca com brilho verde.
 
 ## Preferências do James
+- Placa (20/12, publicada): não tapa mais a passagem; ao encostar nela, o texto abre sozinho (antes só pela lupa).
+- Andares que o robô de testes não consegue sair (7, 12, 17... 27): causa ainda não achada. O teste agora grava o mapa em texto quando trava (publicado junto com a placa).
 - Chefes não podem ser fáceis nem iguais. Só arte do próprio jogo.
 - Aldric: braços precisam mexer de verdade (nada de só girar a espada), variações de golpe e golpe de longe.
 
 ## Falta
-- Placa (Z) tapava a passagem no andar do chefe (corredor da Fera Ratazana e salas geradas): corrigido no branch `claude/project-thread-kypx8a`, aguardando prévia e ok do James para o main.
 - Aldric: ele gostou dos golpes mas acha o desenho fraco (manteve por enquanto). Aguardando ele jogar.
 - Confirmar se os 3 chefes novos ficam nas mini regiões (hoje ainda há repetidos na tabela).
