@@ -68,6 +68,8 @@ public class Pasty extends Food {
 					holiday = Holiday.XMAS;
 				break;
 		}
+		//James (20/12): as comidas de festa não substituem as do jogo; elas aparecem à parte (james/Comidas, Festas)
+		holiday = Holiday.NONE;
 	}
 
 	{

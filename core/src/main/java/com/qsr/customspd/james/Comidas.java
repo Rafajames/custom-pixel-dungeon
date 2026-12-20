@@ -23,27 +23,42 @@ import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.Random;
 
 /**
- * Comidas do Shattered que o jogo não tinha: as comemorativas (só na loja e no mercador, valem o ano todo)
- * e a ração de suprimento (cai no chão e também é vendida). Desenhos originais: tools/make_comidas.py.
+ * Comidas do Shattered que o jogo não tinha. Bolos e torta de abóbora: sempre à venda (loja e mercador), sem texto
+ * de festa. Comidas de festa: só nas datas do Shattered (Festas.java), além das comidas normais.
+ * Ração de suprimento: cai no chão e também é vendida. Desenhos originais: tools/make_comidas.py.
  */
 public class Comidas {
 
-	/** comemorativas: a loja e o mercador vendem uma destas por visita */
-	public static Item randomTreat() {
-		switch (Random.Int(10)) {
-			case 0: return new SteamedFish();
-			case 1: return new ChocAmulet();
-			case 2: return new EasterEgg();
-			case 3: return new RainbowPotion();
-			case 4: return new GreenCake();
-			case 5: return new PumpkinPie();
-			case 6: return new BlueCake();
-			case 7: return new CandyCane();
-			default: return new SparklingPotion();
+	/** sempre à venda (loja e mercador): os bolos e as tortas */
+	public static Item permanentTreat() {
+		switch (Random.Int(3)) {
+			case 0: return new GreenCake();
+			case 1: return new BlueCake();
+			default: return new PumpkinPie();
 		}
 	}
 
-	/** base das comemorativas: sacia por completo, como o pastel */
+	/** comida da festa de hoje (só nas datas do Shattered), ou null fora delas. Não substitui nenhuma comida do jogo. */
+	public static Item holidayTreat() {
+		switch (Festas.hoje()) {
+			case ANO_NOVO_LUNAR: return new SteamedFish();
+			case PRIMEIRO_DE_ABRIL: return new ChocAmulet();
+			case PASCOA: return new EasterEgg();
+			case ORGULHO: return new RainbowPotion();
+			case NATAL: return new CandyCane();
+			case ANO_NOVO: return new SparklingPotion();
+			default: return null;
+		}
+	}
+
+	/** põe na lista da loja um bolo ou torta e, se for dia de festa, a comida da festa */
+	public static void addTreats(java.util.List<Item> stock) {
+		stock.add(permanentTreat());
+		Item h = holidayTreat();
+		if (h != null) stock.add(h);
+	}
+
+	/** base dos bolos, tortas e comidas de festa: sacia por completo, como o pastel */
 	public static abstract class Treat extends Food {
 		{
 			energy = Hunger.STARVING;
@@ -138,21 +153,21 @@ public class Comidas {
 	public static class GreenCake extends Treat {
 		{ image = GeneralAsset.JAMES_FOOD_GREEN_CAKE; }
 		@Override public String name() { return "bolo verde"; }
-		@Override public String desc() { return "Esta fatia grande de bolo de baunilha tem granulados coloridos e cobertura verde. O bolo foi feito para comemorar anos de experiência e vai lhe conceder um pouco dessa experiência quando comido.\n\nShattered Pixel Dungeon foi lançado pela primeira vez em 5 de agosto de 2014. Feliz aniversário, Shattered Pixel Dungeon!"; }
+		@Override public String desc() { return "Esta fatia grande de bolo de baunilha tem granulados coloridos e cobertura verde. O bolo foi feito para comemorar anos de experiência e vai lhe conceder um pouco dessa experiência quando comido."; }
 		@Override protected void satisfy(Hero hero) { super.satisfy(hero); cakeExp(hero); }
 	}
 
 	public static class BlueCake extends Treat {
 		{ image = GeneralAsset.JAMES_FOOD_BLUE_CAKE; }
 		@Override public String name() { return "bolo azul"; }
-		@Override public String desc() { return "Esta fatia grande de bolo de baunilha tem granulados coloridos e cobertura azul. O bolo foi feito para comemorar anos de experiência e vai lhe conceder um pouco dessa experiência quando comido.\n\nO Pixel Dungeon original foi lançado em 4 de dezembro de 2012. Feliz aniversário, Pixel Dungeon!"; }
+		@Override public String desc() { return "Esta fatia grande de bolo de baunilha tem granulados coloridos e cobertura azul. O bolo foi feito para comemorar anos de experiência e vai lhe conceder um pouco dessa experiência quando comido."; }
 		@Override protected void satisfy(Hero hero) { super.satisfy(hero); cakeExp(hero); }
 	}
 
 	public static class PumpkinPie extends Treat {
 		{ image = GeneralAsset.PUMPKIN_PIE; }
 		@Override public String name() { return "torta de abóbora"; }
-		@Override public String desc() { return "Um pedaço bem grande de torta de abóbora! Seu sabor doce e apimentado irá deixar você cheio e lhe dará um pouco de cura.\n\nFeliz Dia das Bruxas!"; }
+		@Override public String desc() { return "Um pedaço bem grande de torta de abóbora! Seu sabor doce e apimentado irá deixar você cheio e lhe dará um pouco de cura."; }
 		@Override
 		protected void satisfy(Hero hero) {
 			super.satisfy(hero);
@@ -205,5 +220,72 @@ public class Comidas {
 		}
 		@Override public int value() { return 10 * quantity; }
 		@Override public boolean isIdentified() { return true; }
+	}
+
+	// ---------- frutas e tortas de fruta: caem do mato alto e são vendidas na loja da vila (não no mercador) ----------
+
+	public static Item randomFruit() {
+		switch (Random.chances(new float[]{4, 3, 2, 1})) {
+			case 0: return new GreenApple();
+			case 1: return new Banana();
+			case 2: return new Pineapple();
+			default: return new Watermelon();
+		}
+	}
+
+	public static Item randomFruitPie() {
+		return Random.Int(2) == 0 ? new ApplePie() : new BerryPie();
+	}
+
+	/** loja da vila: duas frutas e uma torta de fruta */
+	public static void addVillageFood(java.util.List<Item> stock) {
+		stock.add(randomFruit());
+		stock.add(randomFruit());
+		stock.add(randomFruitPie());
+	}
+
+	public static abstract class Fruit extends Food {
+		{ bones = false; }
+		@Override public boolean isIdentified() { return true; }
+	}
+
+	public static class GreenApple extends Fruit {
+		{ image = GeneralAsset.JAMES_FOOD_GREEN_APPLE; energy = Hunger.HUNGRY / 3f; }
+		@Override public String name() { return "maçã verde"; }
+		@Override public String desc() { return "Uma maçã verde e azedinha, colhida no mato alto. Mata só um pouco da fome, mas é fácil de achar."; }
+		@Override public int value() { return 5 * quantity; }
+	}
+
+	public static class Banana extends Fruit {
+		{ image = GeneralAsset.JAMES_FOOD_BANANA; energy = Hunger.HUNGRY / 2f; }
+		@Override public String name() { return "banana"; }
+		@Override public String desc() { return "Uma banana madura e doce. Sacia metade de uma ração."; }
+		@Override public int value() { return 8 * quantity; }
+	}
+
+	public static class Pineapple extends Fruit {
+		{ image = GeneralAsset.JAMES_FOOD_PINEAPPLE; energy = 2 * Hunger.HUNGRY / 3f; }
+		@Override public String name() { return "abacaxi"; }
+		@Override public String desc() { return "Um abacaxi inteiro, espinhoso por fora e suculento por dentro. Sacia bem a fome."; }
+		@Override public int value() { return 10 * quantity; }
+	}
+
+	public static class Watermelon extends Fruit {
+		{ image = GeneralAsset.JAMES_FOOD_WATERMELON; energy = Hunger.HUNGRY; }
+		@Override public String name() { return "melancia"; }
+		@Override public String desc() { return "Uma melancia enorme e pesada. Sozinha, vale uma ração inteira."; }
+		@Override public int value() { return 15 * quantity; }
+	}
+
+	public static class ApplePie extends Treat {
+		{ image = GeneralAsset.JAMES_FOOD_APPLE_PIE; }
+		@Override public String name() { return "torta de maçã"; }
+		@Override public String desc() { return "Uma fatia grande de torta de maçã com canela, ainda morna. Vai deixar você cheio."; }
+	}
+
+	public static class BerryPie extends Treat {
+		{ image = GeneralAsset.JAMES_FOOD_BERRY_PIE; }
+		@Override public String name() { return "torta de frutas vermelhas"; }
+		@Override public String desc() { return "Uma fatia de torta recheada de frutas vermelhas da masmorra. Doce e azedinha, vai deixar você cheio."; }
 	}
 }

@@ -1,12 +1,15 @@
 # Changelog
 
-## Comidas novas do Shattered
+## Comidas novas
 
-- **Comidas comemorativas** do Shattered, valendo o ano todo, **só para comprar** (uma por loja e no mercador viajante):
-  peixe ao vapor (deixa sobras de peixe), amuleto de chocolate e ovo de páscoa (carga de artefato e varinha),
-  poção arco-íris (acalma um inimigo vizinho), bolo verde e bolo azul (experiência), torta de abóbora (cura),
-  bengala doce (carga de varinha) e poção espumante (escudo).
-- **Ração de suprimento**: cai no chão como as outras comidas e o mercador também vende. Come em 1 turno e cura 5.
+- **Bolo verde, bolo azul e torta de abóbora** (desenhos do Shattered): sempre à venda, um por loja e no mercador.
+  Bolos dão um pouco de experiência; a torta cura um pouco.
+- **Comidas de festa** do Shattered aparecem **só nas datas certas**, à venda além das comidas normais: peixe ao vapor
+  (Ano Novo Lunar), amuleto de chocolate (1º de abril), ovo de páscoa (Páscoa), poção arco-íris (fim de junho),
+  bengala doce (Natal) e poção espumante (Ano Novo). O pastel não muda mais de forma nas festas.
+- **Ração de suprimento**: cai no chão e o mercador vende. Come em 1 turno e cura 5.
+- **Frutas** (maçã verde, banana, abacaxi e melancia): caem do mato alto e são vendidas na loja da vila, com as
+  **tortas de maçã e de frutas vermelhas**. O mercador viajante não vende frutas.
 
 ## Fera Ratazana e isca de carne
 
