@@ -18,5 +18,6 @@
 - Aldric: braços precisam mexer de verdade (nada de só girar a espada), variações de golpe e golpe de longe.
 
 ## Falta
+- Placa (Z) tapava a passagem no andar do chefe (corredor da Fera Ratazana e salas geradas): corrigido no branch `claude/project-thread-kypx8a`, aguardando prévia e ok do James para o main.
 - Aldric: ele gostou dos golpes mas acha o desenho fraco (manteve por enquanto). Aguardando ele jogar.
 - Confirmar se os 3 chefes novos ficam nas mini regiões (hoje ainda há repetidos na tabela).

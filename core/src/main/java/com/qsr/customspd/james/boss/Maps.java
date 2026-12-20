@@ -649,6 +649,18 @@ public class Maps {
 		}
 	}
 
+	/** placa (Z) é sólida: só fica onde a porta ainda pode ser alcançada (antes podia tapar a entrada) */
+	static void putSign(char[][] g, int[] r) {
+		ArrayList<int[]> f = r == null ? floorAll(g) : floor(g, r);
+		for (int t = 0; t < 80 && !f.isEmpty(); t++) {
+			int[] p = Random.element(f);
+			if (g[p[1]][p[0]] != '.') continue;
+			g[p[1]][p[0]] = 'Z';
+			if (pathToDoor(g)) return;
+			g[p[1]][p[0]] = '.';
+		}
+	}
+
 	/** salas ligadas por corredores; a porta do chefe fica na parede de cima */
 	static String[] rooms(String kind) {
 		char[][] g = blank(GW, GH, ' ');
@@ -673,7 +685,7 @@ public class Maps {
 		int[] far = top;
 		for (int[] r : R) if (Math.abs(r[0] - bx) + r[1] > Math.abs(far[0] - bx) + far[1]) far = r;
 		put(g, far, 'E');
-		put(g, far, 'Z');
+		putSign(g, far);
 		ArrayList<int[]> others = new ArrayList<>(R);
 		others.remove(far);
 		if (others.isEmpty()) others.add(far);
@@ -733,7 +745,7 @@ public class Maps {
 				int x = p % w + q[0], y = p / w + q[1];
 				if (x < 0 || y < 0 || x >= w || y >= h || seen[x + y * w]) continue;
 				char c = g[y][x];
-				if (c == '#' || c == ' ' || c == '|') continue;
+				if (c == '#' || c == ' ' || c == '|' || c == 'Z') continue;
 				seen[x + y * w] = true;
 				st.add(x + y * w);
 			}
@@ -791,7 +803,7 @@ public class Maps {
 		g[ey][ex] = 'E';
 		if (kind.equals("dragaov")) { putAny(g, 'v', 6); putAny(g, ',', 12); putAny(g, '~', 0); }
 		else { putAny(g, 'R', 5); putAny(g, ',', 14); }
-		putAny(g, 'Z', 1);
+		putSign(g, null);
 		walls(g);
 		return rows(g);
 	}
@@ -839,13 +851,14 @@ public class Maps {
 		java.util.Collections.shuffle(dead, new java.util.Random(Random.Long()));
 		for (int i = 0; i < Math.min(6, dead.size()); i++) g[dead.get(i)[1]][dead.get(i)[0]] = 'O';
 		g[h - 2][1] = 'E';
-		if (g[h - 2][2] == '.') g[h - 2][2] = 'Z';
 		//porta no alto, perto do meio
 		int bx = w / 2;
 		while (g[1][bx] != '.' && bx < w - 2) bx++;
 		g[0][bx] = 'B';
 		putAny(g, 'I', 2);
 		putAny(g, ',', 8);
+		//placa: antes ficava logo na frente da entrada, na única passagem (James: parava na placa)
+		putSign(g, null);
 		//moldura de espaço para centralizar
 		char[][] o = blank(w, h + 1, ' ');
 		for (int y = 0; y < h; y++) System.arraycopy(g[y], 0, o[y + 1], 0, w);

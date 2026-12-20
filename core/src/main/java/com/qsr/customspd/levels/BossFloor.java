@@ -775,7 +775,7 @@ public class BossFloor extends Level {
 					int nx = px + q[0], ny = py + q[1];
 					if (nx < 0 || ny < 0 || nx >= w || ny >= h || nx >= rows[ny].length()) continue;
 					char c = rows[ny].charAt(nx);
-					if (c == '#' || c == ' ' || c == '|' || seen[nx + ny * w]) continue;
+					if (c == '#' || c == ' ' || c == '|' || c == 'Z' || seen[nx + ny * w]) continue;
 					seen[nx + ny * w] = true;
 					st.add(nx + ny * w);
 				}
