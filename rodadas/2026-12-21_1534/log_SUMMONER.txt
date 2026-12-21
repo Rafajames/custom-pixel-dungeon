@@ -1,0 +1,4416 @@
+
+Welcome to Gradle 8.5!
+
+Here are the highlights of this release:
+ - Support for running on Java 21
+ - Faster first use with Kotlin DSL
+ - Improved error and warning messages
+
+For more details see https://docs.gradle.org/8.5/release-notes.html
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.5/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :android
+Configuration 'natives' was resolved during configuration time.
+This is a build performance and scalability issue.
+See https://github.com/gradle/gradle/issues/2298
+Run with --info for a stacktrace.
+
+The Kotlin Gradle plugin was loaded multiple times in different subprojects, which is not supported and may break the build. 
+This might happen in subprojects that apply the Kotlin plugins with the Gradle 'plugins { ... }' DSL if they specify explicit versions, even if the versions are equal.
+Please add the Kotlin plugin to the common parent project or the root project, then remove the versions in the subprojects.
+If the parent project does not need the plugin, add 'apply false' to the plugin line.
+See: https://docs.gradle.org/current/userguide/plugins.html#sec:subprojects_plugins_dsl
+The Kotlin plugin was loaded in the following projects: ':android', ':core'
+
+> Task :core:processResources NO-SOURCE
+> Task :services:news:shatteredNews:processResources NO-SOURCE
+> Task :services:updates:githubUpdates:processResources NO-SOURCE
+> Task :services:compileJava
+> Task :services:processResources NO-SOURCE
+> Task :services:classes
+> Task :services:jar
+> Task :desktop:processResources
+
+> Task :SPD-classes:compileJava
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :SPD-classes:processResources NO-SOURCE
+> Task :SPD-classes:classes
+> Task :SPD-classes:jar
+> Task :services:news:shatteredNews:compileJava
+> Task :services:news:shatteredNews:classes
+> Task :services:updates:githubUpdates:compileJava
+> Task :services:updates:githubUpdates:classes
+> Task :services:news:shatteredNews:jar
+> Task :services:updates:githubUpdates:jar
+> Task :core:compileKotlin
+
+> Task :core:compileJava
+Note: /home/runner/work/custom-pixel-dungeon/custom-pixel-dungeon/core/src/main/java/com/qsr/customspd/james/AutoTest.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :core:classes
+> Task :core:jar
+> Task :core:inspectClassesForKotlinIC
+> Task :desktop:compileJava
+> Task :desktop:classes
+
+> Task :desktop:debug
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ You descend to floor 1.
+AUTOTESTE JOGADOR inicio SUMMONER limite 120 min, runa: não tem
+[GAME] ++ Missão aceita.
+AUTOTESTE EVENTO andar 1 (Town): aceitou a missão do runista
+[GAME] @@ You descend to floor 2.
+AUTOTESTE JOGADOR andar=1 nome=Town nivel=1 vida=20 turnos=99 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=1
+[GAME] ** You are bleeding!
+[GAME] You defeated albino rat.
+[GAME] You picked up: pasty.
+[GAME] ++ Your guidebook has advice for you!
+[GAME] You defeated sewer snake.
+[GAME] You defeated marsupial rat.
+[GAME] You picked up: ration of food.
+[GAME] You picked up: leather armor.
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 2 (1): MORREU (nível 1, perto de Besta Tóxica, fazendo luta com Besta Tóxica, ToxicFrog Log chão:1)
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 2 (1): MORREU (nível 1, perto de Besta Tóxica, fazendo luta com Besta Tóxica, ToxicFrog Log chão:1)
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 2 (1): MORREU (nível 1, perto de Besta Tóxica, fazendo luta com Besta Tóxica, ToxicFrog Log chão:1)
+[GAME] You defeated Besta Tóxica.
+[GAME] ++ Poder novo liberado: Invocar Aliado. Toque em Sino dos Pactos para usar.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] You defeated marsupial rat.
+AUTOTESTE EVENTO andar 2 (1): usou o poder Invocar Aliado pela primeira vez
+[GAME] ++ Your guidebook has advice for you!
+[GAME] You defeated sewer snake.
+[GAME] Sua cópia pegou: scroll of TIWAZ.
+[GAME] Sua cópia pegou: turquoise potion.
+[GAME] Sua cópia pegou: seed of mageroyal.
+[GAME] Sua cópia pegou: mystery meat.
+[GAME] Sua cópia pegou: seed of icecap.
+[GAME] You defeated marsupial rat.
+[GAME] Sua cópia pegou: seed of icecap.
+[GAME] Sua cópia pegou: mystery meat.
+[GAME] ** You are hungry.
+[GAME] Sua cópia pegou: seed of mageroyal.
+AUTOTESTE EVENTO andar 2 (1): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] Sua cópia pegou: turquoise potion.
+[GAME] Sua cópia pegou: scroll of TIWAZ.
+[GAME] Sua cópia pegou: silver potion.
+[GAME] Sua cópia pegou: amber potion.
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 2 (1): MORREU (nível 2, perto de giant piranha, fazendo luta com giant piranha, Piranha PhantomPiranha Piranha Log chão:29)
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 2 (1): MORREU (nível 2, perto de giant piranha, fazendo luta com giant piranha, Piranha PhantomPiranha Piranha Log chão:29)
+[GAME] You defeated giant piranha.
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 2 (1): MORREU (nível 2, perto de phantom piranha, fazendo luta com phantom piranha, PhantomPiranha Piranha Log chão:29)
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 2 (1): MORREU (nível 2, perto de phantom piranha, fazendo luta com phantom piranha, PhantomPiranha Piranha Log chão:29)
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 2 (1): MORREU (nível 2, perto de phantom piranha, fazendo luta com phantom piranha, PhantomPiranha Piranha Log chão:29)
+[GAME] @@ Badge unlocked: Novice Monster Hunter (Defeat 10 enemies in one game).
+[GAME] You defeated phantom piranha.
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 2 (1): MORREU (nível 2, perto de giant piranha, fazendo luta com giant piranha, Piranha PactCopy Log chão:29)
+[GAME] You defeated giant piranha.
+[GAME] Sua cópia pegou: mystery meat.
+[GAME] Sua cópia pegou: mystery meat.
+[GAME] You picked up: amber potion.
+[GAME] Sua cópia pegou: phantom meat.
+[GAME] Sua cópia pegou: silver potion.
+[GAME] Sua cópia pegou: scroll of TIWAZ.
+[GAME] Sua cópia pegou: turquoise potion.
+[GAME] Sua cópia pegou: seed of mageroyal.
+[GAME] Sua cópia pegou: mystery meat.
+[GAME] You picked up: dirk.
+[GAME] Sua cópia pegou: seed of icecap.
+[GAME] @@ You descend to floor 3.
+AUTOTESTE JOGADOR andar=2 nome=1 nivel=2 vida=25 turnos=398 mortos=11 dado=115 tomado=102 mortes=9 itens=5 ouro=0 seg=9
+[GAME] You defeated marsupial rat.
+[GAME] You picked up: magical catalyst.
+[GAME] You picked up: seed of icecap.
+[GAME] You picked up: ração de suprimento.
+[GAME] You picked up: ration of food.
+[GAME] You picked up: scroll of LAGUZ.
+[GAME] You picked up: stone of intuition.
+AUTOTESTE EVENTO andar 3 (2): jogou potion of frost em Besta Tóxica
+AUTOTESTE EVENTO andar 3 (2): leu scroll of lullaby contra Besta Tóxica
+[GAME] The scroll utters a soothing melody. You feel very sleepy.
+[GAME] ** The pain helps you resist the urge to sleep.
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 3 (2): MORREU (nível 2, perto de Besta Tóxica, fazendo luta com Besta Tóxica, PactCopy ToxicFrog Log chão:1)
+[GAME] You picked up: stone of disarming.
+AUTOTESTE EVENTO andar 3 (2): voltou à aldeia com as pedras rúnicas
+[GAME] @@ You return to floor 1.
+AUTOTESTE JOGADOR andar=3 nome=2 nivel=2 vida=25 turnos=75 mortos=3 dado=31 tomado=16 mortes=1 itens=7 ouro=0 seg=1
+AUTOTESTE EVENTO andar 1 (Town): voltou para um andar já visitado
+[GAME] ++ Você recebeu: Runa de Teleporte
+AUTOTESTE EVENTO andar 1 (Town): TRAVOU (não achou a escada para 3): desce pela escada
+AUTOTESTE MAPA andar 1 (32x32) herói em 564
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ########....############..#...##
+AUTOTESTE #######.....##.########.....>.##
+AUTOTESTE #######....#..#########...#...##
+AUTOTESTE #####.........#########......###
+AUTOTESTE #####..###############........##
+AUTOTESTE #####.##...#.##.#####.......#..#
+AUTOTESTE #####..#...#..#.....#..........#
+AUTOTESTE #####..#...#........##..######.#
+AUTOTESTE ######.#...##..#...#.........###
+AUTOTESTE #####..#...#..#...#.#........###
+AUTOTESTE #####..#...#..#...#............#
+AUTOTESTE #####..#...#...................#
+AUTOTESTE ###....#...##..................#
+AUTOTESTE ###....#####...................#
+AUTOTESTE ###............................#
+AUTOTESTE ###.................@..........#
+AUTOTESTE #.................#######......#
+AUTOTESTE #.................#.....#......#
+AUTOTESTE #.................#.....#......#
+AUTOTESTE #..#######........#.....#......#
+AUTOTESTE #..###..##........#.....##.#####
+AUTOTESTE #..#..#..#........#.....#......#
+AUTOTESTE #..#.....#........#######...#..#
+AUTOTESTE ##.############............#...#
+AUTOTESTE #.##.....................#.#####
+AUTOTESTE #####.....#...#......###########
+AUTOTESTE #####..........#################
+AUTOTESTE #####.....#...##################
+AUTOTESTE ################################
+AUTOTESTE ################################
+[GAME] @@ You return to floor 4.
+[GAME] ** Your steps echo across the dungeon.
+AUTOTESTE JOGADOR andar=1 nome=Town nivel=2 vida=25 turnos=31 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=0
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 4 (3): MORREU (nível 2, perto de sewer crab, fazendo luta com sewer crab, Crab PactCopy PactCopy Swarm Log chão:29)
+[GAME] You defeated sewer crab.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 4 (3): MORREU (nível 3, perto de swarm of flies, fazendo luta com swarm of flies, PactCopy PactCopy Swarm Swarm Log chão:29)
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] ** A Rainha Ratazana chama a ninhada!
+[GAME] ++ Rainha Ratazana deixou um item bom!
+[GAME] You defeated marsupial rat.
+[GAME] You defeated slime.
+[GAME] You picked up: ring of tenacity.
+AUTOTESTE EVENTO andar 4 (3): colocou ring of tenacity
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] You picked up: ration of food.
+[GAME] You picked up: seed of earthroot.
+[GAME] ** You noticed something.
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 4 (3): MORREU (nível 3, perto de slime, fazendo luta com slime, Slime Log Tenacity chão:1)
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 4 (3): MORREU (nível 3, perto de slime, fazendo luta com slime, PactCopy Slime ToxicFrog Log Tenacity chão:1)
+[GAME] You defeated slime.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 4 (3): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 4 (3): MORREU (nível 3, perto de Besta Tóxica, fazendo luta com Besta Tóxica, PactCopy ToxicFrog Log Tenacity chão:1)
+[GAME] You defeated Besta Tóxica.
+[GAME] Sua cópia pegou: arcane stylus.
+[GAME] ++ Sua cópia te entregou 1 item.
+[GAME] Sua cópia pegou: indigo potion.
+[GAME] Sua cópia pegou: golden key.
+[GAME] Sua cópia pegou: iron key.
+[GAME] Sua cópia pegou: scroll of upgrade.
+[GAME] You picked up: gold.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] You defeated sewer crab.
+[GAME] ++ You picked up: scroll of upgrade.
+AUTOTESTE EVENTO andar 4 (3): melhorou staff of magic missile para +1
+[GAME] ** You noticed something.
+[GAME] You defeated marsupial rat.
+[GAME] You defeated Cockroach.
+[GAME] Sua cópia pegou: iron key.
+[GAME] Sua cópia pegou: golden key.
+[GAME] Sua cópia pegou: indigo potion.
+[GAME] You defeated Cockroach.
+[GAME] Sua cópia pegou: 72x gold.
+[GAME] Sua cópia pegou: alchemist's toolkit.
+[GAME] Sua cópia destrancou uma porta.
+[GAME] Sua cópia pegou: stone of disarming.
+[GAME] ++ Um mercador viajante está neste andar.
+[GAME] @@ You descend to floor 5.
+AUTOTESTE JOGADOR andar=4 nome=3 nivel=4 vida=35 turnos=198 mortos=21 dado=249 tomado=55 mortes=5 itens=5 ouro=116 seg=5
+[GAME] You defeated Cockroach.
+[GAME] Sua cópia pegou: ration of food.
+[GAME] You defeated Besta Tóxica.
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 5 (4): MORREU (nível 4, perto de giant piranha, fazendo luta com giant piranha, Piranha Log Tenacity chão:14)
+[GAME] Sua cópia pegou: Crystal key.
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 5 (4): MORREU (nível 4, perto de giant piranha, fazendo luta com giant piranha, PactCopy Piranha Log Tenacity chão:14)
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 5 (4): MORREU (nível 4, perto de giant piranha, fazendo luta com giant piranha, PactCopy Piranha PactCopy Log Tenacity chão:14)
+[GAME] You defeated giant piranha.
+[GAME] Sua cópia pegou: mystery meat.
+[GAME] Sua cópia pegou: 115x gold.
+[GAME] You collect the dewdrop into your waterskin.
+[GAME] Sua cópia pegou: Crystal key.
+[GAME] Sua cópia pegou: jade potion.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] Sua cópia pegou: 187x gold.
+[GAME] Sua cópia pegou: 2x Crystal key.
+[GAME] Sua cópia pegou: ration of food.
+[GAME] Sua cópia pegou: stone of disarming.
+[GAME] Sua cópia pegou: alchemist's toolkit.
+[GAME] Sua cópia pegou: indigo potion.
+[GAME] Sua cópia pegou: jade potion.
+AUTOTESTE EVENTO andar 5 (4): usou a Runa de Teleporte (1ª vez)
+[GAME] You collect the dewdrop into your waterskin.
+AUTOTESTE EVENTO andar 5 (4): usou a Runa de Teleporte (2ª vez)
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 5 (4): MORREU (nível 5, perto de slime, fazendo luta com slime, Slime PactCopy ArmoredCrab Log Tenacity chão:2)
+[GAME] You defeated slime.
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 5 (4): MORREU (nível 5, perto de Caranguejo Couraçado, fazendo luta com Caranguejo Couraçado, PactCopy ArmoredCrab Log Tenacity chão:2)
+[GAME] ++ Caranguejo Couraçado deixou um item bom!
+[GAME] You defeated Caranguejo Couraçado.
+[GAME] Sua cópia pegou: assassin's blade pressurizada.
+[GAME] Sua cópia pegou: 187x gold.
+[GAME] Sua cópia pegou: jade potion.
+[GAME] Sua cópia pegou: indigo potion.
+[GAME] You defeated marsupial rat.
+[GAME] Sua cópia pegou: alchemist's toolkit.
+[GAME] Sua cópia pegou: stone of disarming.
+[GAME] Sua cópia pegou: ration of food.
+[GAME] ++ Sua cópia te entregou 1 item.
+[GAME] Sua cópia pegou: 2x Crystal key.
+[GAME] Sua cópia pegou: 123x gold.
+[GAME] Sua cópia pegou: mystery meat.
+[GAME] ** You noticed something.
+[GAME] You defeated sewer crab.
+[GAME] Sua cópia pegou: iron key.
+[GAME] You collect the dewdrop into your waterskin.
+[GAME] ** Você escorregou no gelo!
+[GAME] ** Você escorregou no gelo!
+[GAME] ** You noticed something.
+[GAME] ** Você escorregou no gelo!
+[GAME] Sua cópia pegou: Crystal key.
+[GAME] ++ You picked up: scroll of upgrade.
+[GAME] Sua cópia pegou: 83x gold.
+AUTOTESTE EVENTO andar 5 (4): melhorou cloth armor para +1
+[GAME] ** Você escorregou no gelo!
+[GAME] You defeated marsupial rat.
+[GAME] Sua cópia pegou: 123x gold.
+[GAME] You picked up: potion of liquid flame.
+[GAME] @@ You descend to floor 6.
+[GAME] ** The smell of vegetation is thick in the air.
+AUTOTESTE JOGADOR andar=5 nome=4 nivel=5 vida=40 turnos=199 mortos=12 dado=184 tomado=72 mortes=5 itens=3 ouro=116 seg=6
+[GAME] You collect the dewdrop into your waterskin.
+AUTOTESTE EVENTO andar 6 (4a): jogou potion of liquid flame em slime
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge unlocked: Novice Adventurer (Reach level 6).
+[GAME] Sua cópia pegou: ration of food.
+[GAME] Sua cópia pegou: 2x throwing club.
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 6 (4a): MORREU (nível 6, perto de ninguém, fazendo pegar item, Log Tenacity Burning chão:9)
+[GAME] Sua cópia pegou: dewdrop.
+AUTOTESTE EVENTO andar 6 (4a): usou a Runa de Teleporte (3ª vez)
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 6 (4a): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] Sua cópia pegou: 83x gold.
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] Sua cópia pegou: scroll of upgrade.
+[GAME] @@ Badge unlocked: Adept Monster Hunter (Defeat 50 enemies in one game).
+[GAME] Sua cópia pegou: maçã verde.
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] Sua cópia pegou: 270x gold.
+[GAME] Sua cópia pegou: maçã verde.
+[GAME] Sua cópia pegou: 2x throwing club.
+[GAME] Sua cópia pegou: iron key.
+[GAME] Sua cópia pegou: mystery meat.
+[GAME] Sua cópia pegou: azure potion.
+[GAME] Sua cópia pegou: 2x Crystal key.
+[GAME] ++ Sua cópia te entregou 7 itens.
+[GAME] Sua cópia pegou: ration of food.
+[GAME] ++ Sua cópia te entregou 1 item.
+[GAME] Sua cópia pegou: stone of disarming.
+[GAME] Sua cópia pegou: alchemist's toolkit.
+[GAME] Sua cópia pegou: indigo potion.
+[GAME] ++ Sua cópia te entregou 3 itens.
+[GAME] Sua cópia pegou: jade potion.
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] ++ Sua cópia te entregou 2 itens.
+AUTOTESTE EVENTO andar 6 (4a): melhorou staff of magic missile para +2
+[GAME] You defeated Besta Tóxica.
+[GAME] Sua cópia pegou: throwing club.
+[GAME] Sua cópia pegou: throwing club.
+[GAME] Sua cópia pegou: 2x throwing club.
+[GAME] Sua cópia pegou: jade potion.
+[GAME] You defeated wraith.
+[GAME] Sua cópia pegou: iron key.
+[GAME] Sua cópia pegou: scroll of identify.
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 6 (4a): MORREU (nível 6, perto de wraith, fazendo luta com wraith, TormentedSpirit PactCopy Wraith PactCopy PactCopy Wraith Log Tenacity chão:2)
+[GAME] You defeated tormented spirit.
+[GAME] You defeated wraith.
+[GAME] Sua cópia pegou: scroll of identify.
+[GAME] Sua cópia pegou: iron key.
+[GAME] ++ Sua cópia te entregou 1 item.
+[GAME] Sua cópia pegou: scroll of KAUNAN.
+[GAME] Sua cópia pegou: jade potion.
+[GAME] Sua cópia pegou: 2x throwing club.
+[GAME] Sua cópia pegou: ration of food.
+[GAME] Sua cópia pegou: 91x gold.
+[GAME] ** You noticed something.
+[GAME] You defeated Cockroach.
+[GAME] @@ You descend to floor 7.
+AUTOTESTE JOGADOR andar=6 nome=4a nivel=6 vida=45 turnos=161 mortos=23 dado=198 tomado=45 mortes=2 itens=11 ouro=592 seg=6
+[GAME] Sua cópia pegou: 2x Isca de carne.
+AUTOTESTE EVENTO andar 7 (4b): jogou potion of paralytic gas em slime
+[GAME] ** You are paralysed!
+[GAME] Sua cópia pegou: 91x gold.
+[GAME] Sua cópia pegou: 2x throwing club.
+[GAME] Sua cópia pegou: jade potion.
+[GAME] ++ A runa agora guarda 4 cargas.
+[GAME] Sua cópia pegou: bistre potion.
+[GAME] ++ Sua cópia te entregou 6 itens.
+[GAME] Sua cópia bebeu: potion of healing.
+AUTOTESTE EVENTO andar 7 (4b): bebeu potion of experience
+[GAME] ++ Poder novo liberado: Onda de Impacto. Toque em Sino dos Pactos para usar.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] Sua cópia pegou: 2x Isca de carne.
+[GAME] ++ Sua cópia te entregou 1 item.
+AUTOTESTE EVENTO andar 7 (4b): TRAVOU (não achou a escada para 4c): desce pela escada
+AUTOTESTE MAPA andar 7 (32x32) herói em 247
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ###.#..................@....####
+AUTOTESTE ###.#.#######.###.#########.####
+AUTOTESTE ###.#.#.....#.#...#...#.....####
+AUTOTESTE ###...#.#####.###.#.#.##########
+AUTOTESTE ###.#...#.....#.....#.......####
+AUTOTESTE ###.##..#.###.#.###########.####
+AUTOTESTE ###.....#...#.#.#.....#...#.####
+AUTOTESTE ###.#######.###.#####.#.#.#.####
+AUTOTESTE ###.#...#.#...#.....#.#.#...####
+AUTOTESTE ###.#.#.#.###.#####.#.#.###.####
+AUTOTESTE ###...#.#...#.......#.#...#.####
+AUTOTESTE #######.#.#.##.######.###.#Z####
+AUTOTESTE ###.......#.....#.....#...#.####
+AUTOTESTE ###.#####.#####.###.###.###.####
+AUTOTESTE ###.......#.........#...#...####
+AUTOTESTE ###.#####.###########.###.######
+AUTOTESTE ###...#.#.............#...#.####
+AUTOTESTE #####.#.###############.###.####
+AUTOTESTE ###<..#.....................####
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+[GAME] ** Você ouve algo atrás da parede...
+[GAME] @@ You return to floor 8.
+AUTOTESTE JOGADOR andar=7 nome=4b nivel=7 vida=50 turnos=145 mortos=7 dado=133 tomado=0 mortes=0 itens=10 ouro=683 seg=2
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 8 (4c): comeu ration of food
+[GAME] That food tasted delicious!
+AUTOTESTE EVENTO andar 8 (4c): usou o poder Onda de Impacto pela primeira vez
+[GAME] You defeated Firefly.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] Sua cópia pegou: potion of healing.
+[GAME] A hidden chilling trap activates!
+[GAME] ** Você escorregou no gelo!
+[GAME] Sua cópia pegou: shortsword.
+[GAME] Sua cópia pegou: pasty.
+[GAME] You defeated sewer snake.
+[GAME] Sua cópia pegou: iron key.
+[GAME] ** You noticed something.
+[GAME] Sua cópia pegou: 111x gold.
+[GAME] Sua cópia pegou: 2x throwing club.
+[GAME] ++ Caranguejo Couraçado deixou um item bom!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] Sua cópia pegou: leather armor.
+[GAME] Sua cópia pegou: silver potion.
+[GAME] Sua cópia pegou: wand of regrowth.
+[GAME] Sua cópia bebeu: potion of healing.
+[GAME] You defeated Firefly.
+[GAME] Sua cópia pegou: seed of sungrass.
+[GAME] ** Mystery meat freezes!
+[GAME] Sua cópia destrancou uma porta.
+[GAME] ** You are blinded!
+[GAME] ** You are crippled!
+[GAME] Sua cópia pegou: scroll of identify.
+[GAME] Sua cópia pegou: scroll of identify.
+[GAME] You collect the dewdrop into your waterskin.
+[GAME] Sua cópia pegou: seed of sorrowmoss.
+[GAME] You collect the dewdrop into your waterskin.
+[GAME] @@ Badge unlocked: Expert Monster Hunter (Defeat 100 enemies in one game).
+[GAME] Sua cópia pegou: potion of healing.
+[GAME] Sua cópia pegou: Crystal key.
+[GAME] You defeated swarm of flies.
+[GAME] Sua cópia pegou: 111x gold.
+[GAME] Sua cópia pegou: Crystal key.
+[GAME] You defeated swarm of flies.
+[GAME] Sua cópia pegou: 2x scroll of identify.
+[GAME] Sua cópia pegou: wand of regrowth.
+[GAME] Sua cópia pegou: silver potion.
+[GAME] You defeated swarm of flies.
+[GAME] Sua cópia pegou: leather armor.
+[GAME] Sua cópia pegou: 2x throwing club.
+[GAME] Sua cópia pegou: pasty.
+[GAME] Sua cópia pegou: shortsword.
+[GAME] Sua cópia pegou: dewdrop.
+AUTOTESTE EVENTO andar 8 (4c): ABRIU porta trancada
+AUTOTESTE EVENTO andar 8 (4c): TRAVOU (não conseguiu chegar à escada (alvo 523, herói em 790)): desce pela escada
+AUTOTESTE MAPA andar 8 (26x38) herói em 790
+AUTOTESTE ##########################
+AUTOTESTE ##########################
+AUTOTESTE #############..###########
+AUTOTESTE #####.......#..###########
+AUTOTESTE ####.......##?.#....######
+AUTOTESTE ###...?.?...#??#....######
+AUTOTESTE ###..??.??..####..<.######
+AUTOTESTE ###.........####....######
+AUTOTESTE ###..??.??..##############
+AUTOTESTE ###...?.?...#..........###
+AUTOTESTE ###........##..........###
+AUTOTESTE ###.#.....###..........###
+AUTOTESTE ######....###..........###
+AUTOTESTE ###.##?.....#..........###
+AUTOTESTE ###.##......#..........###
+AUTOTESTE ##..##..##..#..........###
+AUTOTESTE ##.###......#..........###
+AUTOTESTE ##.###.?....#..........###
+AUTOTESTE #############..........###
+AUTOTESTE ##...#####################
+AUTOTESTE ##.>.#########.######.####
+AUTOTESTE ##...#######...######.####
+AUTOTESTE ############.#######..####
+AUTOTESTE ###.####.....#######.#####
+AUTOTESTE ###........#########.#####
+AUTOTESTE ##########.###############
+AUTOTESTE ##########.#########.#####
+AUTOTESTE ##########.######.......##
+AUTOTESTE #################.......##
+AUTOTESTE #####........####.......##
+AUTOTESTE #####.....@..####.......##
+AUTOTESTE #################.......##
+AUTOTESTE #####...#....#############
+AUTOTESTE #####...#....#############
+AUTOTESTE #####...#....#############
+AUTOTESTE #####...#....#############
+AUTOTESTE ##########################
+AUTOTESTE ##########################
+[GAME] @@ You return to floor 9.
+AUTOTESTE JOGADOR andar=8 nome=4c nivel=8 vida=55 turnos=226 mortos=29 dado=566 tomado=6 mortes=0 itens=0 ouro=683 seg=9
+[GAME] Sua cópia bebeu: potion of healing.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] Sua cópia pegou: seed of sorrowmoss.
+[GAME] ++ Sua cópia te entregou 1 item.
+[GAME] Sua cópia pegou: golden potion.
+[GAME] Sua cópia bebeu: potion of haste.
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] You defeated Cockroach.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] Sua cópia pegou: golden key.
+[GAME] Sua cópia pegou: 138x gold.
+[GAME] Sua cópia pegou: iron key.
+[GAME] Sua cópia pegou: potion of healing.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 9 (4d): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] ++ Your guidebook has advice for you!
+[GAME] ++ Your guidebook has advice for you!
+[GAME] Sua cópia pegou: iron key.
+[GAME] ++ Your guidebook has advice for you!
+[GAME] Sua cópia pegou: golden key.
+[GAME] Sua cópia pegou: 249x gold.
+[GAME] Sua cópia pegou: shortsword.
+[GAME] Sua cópia pegou: pasty.
+[GAME] Sua cópia pegou: 2x throwing club.
+[GAME] Sua cópia pegou: leather armor.
+[GAME] Sua cópia pegou: silver potion.
+[GAME] Sua cópia pegou: wand of regrowth.
+[GAME] Sua cópia pegou: 4x throwing spear.
+[GAME] Sua cópia pegou: 2x scroll of identify.
+[GAME] ++ Sua cópia te entregou 2 itens.
+[GAME] Sua cópia pegou: Crystal key.
+[GAME] Sua cópia pegou: seed of sungrass.
+AUTOTESTE EVENTO andar 9 (4d): ABRIU porta trancada
+[GAME] Sua cópia pegou: 4x energy crystal.
+[GAME] Sua cópia pegou: potion of frost.
+[GAME] ++ +2 fragmentos.
+[GAME] ++ +13 fragmentos.
+[GAME] ++ +7 fragmentos.
+AUTOTESTE EVENTO andar 9 (4d): desmontou itens: +22 fragmentos (tem 22)
+[GAME] ++ O Ferreiro forjou: cloth armor [Raro] +1 agora é Raro!
+AUTOTESTE EVENTO andar 9 (4d): FORJOU cloth armor para Raro
+[GAME] You picked up: throwing spear.
+[GAME] @@ You descend to floor 10.
+AUTOTESTE JOGADOR andar=9 nome=4d nivel=8 vida=55 turnos=194 mortos=24 dado=483 tomado=1 mortes=0 itens=6 ouro=683 seg=9
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] Sua cópia pegou: 2x throwing spear.
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] Sua cópia bebeu: potion of healing.
+[GAME] You defeated Firefly.
+[GAME] Sua cópia pegou: throwing spear.
+[GAME] Sua cópia pegou: ivory potion.
+[GAME] You picked up: throwing spear.
+[GAME] Sua cópia pegou: 2x throwing spear.
+[GAME] Sua cópia pegou: potion of frost.
+[GAME] Sua cópia pegou: 4x energy crystal.
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] Sua cópia pegou: potion of healing.
+[GAME] Sua cópia pegou: mystery meat.
+[GAME] Sua cópia bebeu: potion of healing.
+[GAME] Sua cópia pegou: scroll of lullaby.
+[GAME] You picked up: ração de suprimento.
+[GAME] ** You are poisoned!
+[GAME] ** You can't move!
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] Sua cópia pegou: throwing spear.
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] ** You can't move!
+[GAME] Sua cópia pegou: potion of haste.
+[GAME] ** You can't move!
+[GAME] ++ A última aranha caiu. Agora dá para cortar a teia de Eila.
+[GAME] You defeated Aranha tecelã.
+[GAME] Sua cópia bebeu: potion of haste.
+[GAME] ++ Your guidebook has advice for you!
+[GAME] ++ Your guidebook has advice for you!
+[GAME] Sua cópia pegou: iron key.
+[GAME] Sua cópia destrancou uma porta.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] Sua cópia pegou: ration of food.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 10 (4e): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] You picked up: arcane stylus.
+[GAME] @@ Badge unlocked: Novice Treasure Hunter (Collect 250 gold in one game).
+[GAME] You picked up: gold.
+[GAME] You picked up: gold.
+[GAME] Sua cópia pegou: 6x gold.
+[GAME] You picked up: gold.
+[GAME] Sua cópia pegou: 15x gold.
+AUTOTESTE EVENTO andar 10 (4e): TRAVOU (não conseguiu chegar à escada (alvo 732, herói em 511)): desce pela escada
+AUTOTESTE MAPA andar 10 (38x38) herói em 511
+AUTOTESTE ######################################
+AUTOTESTE ######################################
+AUTOTESTE #########......#######################
+AUTOTESTE #########......#..####################
+AUTOTESTE #########..##..##......######.......##
+AUTOTESTE #########..##..#######......#.......##
+AUTOTESTE #########..##..############.#.......##
+AUTOTESTE ######..#......############.#.<.....##
+AUTOTESTE ######.##......############.#.......##
+AUTOTESTE #####..####################.#.......##
+AUTOTESTE #####.################################
+AUTOTESTE #####.#########...#....?......########
+AUTOTESTE ###############.#.#...........########
+AUTOTESTE ####...###....#..@#.....????..########
+AUTOTESTE ####...#...########...?????...########
+AUTOTESTE ####...############...??????..########
+AUTOTESTE ####...#.....######..???????..########
+AUTOTESTE ####...#.....######..???????..########
+AUTOTESTE ########.#...######...?????...########
+AUTOTESTE ########..>..#....#...?????...########
+AUTOTESTE ########.....#???.#..?.?..?...########
+AUTOTESTE ########.....#???.#...........########
+AUTOTESTE ########.....#???.#...........########
+AUTOTESTE ########.....#.??.####################
+AUTOTESTE ##############....####################
+AUTOTESTE ##############.#.?####################
+AUTOTESTE ##############...?##.......###########
+AUTOTESTE ##############.?..#..##.##.###########
+AUTOTESTE ####################.#...#.###########
+AUTOTESTE ########...#...#####.......###########
+AUTOTESTE ########...#...#####.#...#.###########
+AUTOTESTE ########...#...#####.##.##.###########
+AUTOTESTE ########...#...#####.......###########
+AUTOTESTE ########...#...#######################
+AUTOTESTE ########.......#######################
+AUTOTESTE ########.......#######################
+AUTOTESTE ######################################
+AUTOTESTE ######################################
+[GAME] @@ You return to floor 11.
+AUTOTESTE JOGADOR andar=10 nome=4e nivel=9 vida=60 turnos=270 mortos=31 dado=613 tomado=7 mortes=0 itens=3 ouro=904 seg=12
+[GAME] Sua cópia pegou: seed of mageroyal.
+[GAME] Sua cópia pegou: scroll of BERKANAN.
+[GAME] @@ Badge unlocked: Adept Treasure Hunter (Collect 1000 gold in one game).
+[GAME] You picked up: gold.
+[GAME] Sua cópia pegou: mystery meat.
+[GAME] Sua cópia pegou: ration of food.
+[GAME] Sua cópia pegou: 3x throwing spear.
+[GAME] Sua cópia pegou: 4x energy crystal.
+[GAME] Sua cópia pegou: potion of frost.
+[GAME] Sua cópia pegou: seed of sungrass.
+[GAME] Sua cópia pegou: Crystal key.
+[GAME] Sua cópia pegou: 2x scroll of identify.
+[GAME] Sua cópia pegou: wand of regrowth.
+[GAME] Sua cópia pegou: silver potion.
+[GAME] Sua cópia pegou: leather armor.
+[GAME] Sua cópia pegou: 2x throwing club.
+[GAME] Sua cópia pegou: pasty.
+[GAME] Sua cópia pegou: shortsword.
+[GAME] Sua cópia pegou: potion of healing.
+[GAME] Sua cópia pegou: pasty.
+[GAME] Sua cópia pegou: scroll of identify.
+[GAME] Sua cópia pegou: wand of living earth.
+[GAME] Sua cópia bebeu: potion of healing.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] Sua cópia pegou: 21x gold.
+[GAME] Sua cópia pegou: shortsword.
+[GAME] Sua cópia pegou: pasty.
+[GAME] Sua cópia pegou: 2x throwing club.
+[GAME] Sua cópia pegou: leather armor.
+[GAME] Sua cópia pegou: silver potion.
+[GAME] Sua cópia pegou: wand of regrowth.
+[GAME] Sua cópia pegou: 2x scroll of identify.
+[GAME] Sua cópia pegou: Crystal key.
+[GAME] Sua cópia pegou: seed of sungrass.
+[GAME] Sua cópia pegou: potion of frost.
+[GAME] Sua cópia pegou: 4x energy crystal.
+[GAME] Sua cópia pegou: 4x throwing spear.
+[GAME] Sua cópia pegou: ration of food.
+[GAME] Sua cópia pegou: scroll of BERKANAN.
+[GAME] Sua cópia pegou: seed of mageroyal.
+[GAME] Sua cópia pegou: scroll of lullaby.
+[GAME] Sua cópia pegou: mystery meat.
+[GAME] Sua cópia pegou: ivory potion.
+[GAME] Sua cópia pegou: scroll of identify.
+[GAME] Sua cópia pegou: pasty.
+[GAME] Sua cópia pegou: wand of living earth.
+[GAME] Sua cópia pegou: mystery meat.
+[GAME] ++ A runa agora guarda 5 cargas.
+[GAME] You collect the dewdrop into your waterskin.
+[GAME] You defeated swarm of flies.
+[GAME] Sua cópia pegou: potion of healing.
+[GAME] Sua cópia pegou: seed of starflower.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 11 (4f): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] @@ You descend to floor 12.
+AUTOTESTE JOGADOR andar=11 nome=4f nivel=9 vida=60 turnos=322 mortos=45 dado=1014 tomado=36 mortes=0 itens=0 ouro=1153 seg=11
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] Sua cópia pegou: 21x gold.
+[GAME] Sua cópia pegou: 2x mystery meat.
+[GAME] Sua cópia pegou: wand of living earth.
+[GAME] ++ Sua cópia te entregou 3 itens.
+[GAME] Sua cópia pegou: 2x pasty.
+[GAME] Sua cópia pegou: 3x scroll of identify.
+[GAME] Sua cópia pegou: ivory potion.
+[GAME] ++ Sua cópia te entregou 3 itens.
+[GAME] Sua cópia pegou: scroll of lullaby.
+[GAME] Sua cópia pegou: seed of mageroyal.
+[GAME] Sua cópia pegou: scroll of BERKANAN.
+[GAME] ++ Sua cópia te entregou 3 itens.
+[GAME] Sua cópia pegou: ration of food.
+[GAME] Sua cópia pegou: 4x throwing spear.
+[GAME] Sua cópia pegou: 4x energy crystal.
+[GAME] ++ Sua cópia te entregou 3 itens.
+[GAME] Sua cópia pegou: potion of frost.
+[GAME] Sua cópia pegou: seed of sungrass.
+[GAME] Sua cópia pegou: Crystal key.
+[GAME] ++ Sua cópia te entregou 3 itens.
+[GAME] Sua cópia pegou: wand of regrowth.
+[GAME] Sua cópia pegou: silver potion.
+AUTOTESTE EVENTO andar 12 (4g): TRAVOU (não achou a escada para 4h): desce pela escada
+AUTOTESTE MAPA andar 12 (32x32) herói em 390
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ######.#########################
+AUTOTESTE ####....########################
+AUTOTESTE ####....###.....##.......#######
+AUTOTESTE ####....###..............#######
+AUTOTESTE ####....###.....#........#######
+AUTOTESTE ####..@.#####.###.#.############
+AUTOTESTE ######.######.###.#.############
+AUTOTESTE ######.######.#.....############
+AUTOTESTE ######.#....#.#.....############
+AUTOTESTE ######.#....#.#.....############
+AUTOTESTE ######........###.#.############
+AUTOTESTE ######......#####.#.############
+AUTOTESTE ######..########..Z.<.##########
+AUTOTESTE ######..########......##########
+AUTOTESTE ######..########......##########
+AUTOTESTE ####.......#####......##########
+AUTOTESTE ####.......#####......##########
+AUTOTESTE ####.......#####################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+[GAME] @@ You return to floor 13.
+AUTOTESTE JOGADOR andar=12 nome=4g nivel=10 vida=65 turnos=74 mortos=11 dado=226 tomado=0 mortes=0 itens=20 ouro=1174 seg=4
+AUTOTESTE EVENTO andar 13 (4h): jogou potion of frost em giant piranha
+[GAME] ** Você escorregou no gelo!
+[GAME] You defeated sewer crab.
+[GAME] Sua cópia pegou: throwing spear.
+[GAME] Sua cópia bebeu: potion of healing.
+[GAME] Sua cópia pegou: 2x throwing spear.
+[GAME] Sua cópia pegou: mystery meat.
+[GAME] Sua cópia pegou: throwing spear.
+[GAME] @@ Badge unlocked: Unconventional Angler (Kill 6 piranhas in one game).
+[GAME] You defeated giant piranha.
+[GAME] ** You noticed something.
+[GAME] You defeated gnoll scout.
+[GAME] You picked up: mystery meat.
+[GAME] You picked up: throwing spear.
+[GAME] You picked up: pasty.
+[GAME] You picked up: potion of levitation.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 13 (4h): comeu pasty
+[GAME] That food tasted delicious!
+[GAME] You picked up: gold.
+[GAME] You picked up: throwing spear.
+[GAME] You defeated Fiddler Crab.
+[GAME] You picked up: throwing spear.
+[GAME] Sua cópia pegou: mystery meat.
+[GAME] Sua cópia pegou: silver potion.
+[GAME] Sua cópia pegou: wand of regrowth.
+[GAME] Sua cópia pegou: mystery meat.
+[GAME] Sua cópia pegou: 75x gold.
+[GAME] You defeated earthen guardian.
+[GAME] You defeated Fiddler Crab.
+[GAME] Sua cópia pegou: throwing spear.
+[GAME] ++ Sua cópia te entregou 5 itens.
+AUTOTESTE EVENTO andar 13 (4h): bebeu potion of strength
+[GAME] ++ Newfound strength surges through your body.
+[GAME] ** You can't move!
+[GAME] Sua cópia pegou: 3x throwing spear.
+[GAME] You collect the dewdrop into your waterskin.
+[GAME] You collect the dewdrop into your waterskin.
+[GAME] Sua cópia pegou: iron key.
+[GAME] You picked up: mystery meat.
+[GAME] Sua cópia pegou: 71x gold.
+[GAME] @@ Badge unlocked: Huntress Unlocked! (Unlock the Huntress by hitting enemies with thrown weapons 10 times in one game).
+[GAME] ** Your thrown weapon is about to break.
+[GAME] ++ Caranguejo Couraçado deixou um item bom!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] Sua cópia pegou: throwing spear.
+[GAME] Sua cópia pegou: banana.
+[GAME] Sua cópia pegou: round shield.
+[GAME] You picked up: gold.
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] Sua cópia pegou: abacaxi.
+[GAME] Sua cópia destrancou uma porta.
+[GAME] You defeated wraith.
+[GAME] You defeated wraith.
+[GAME] You defeated wraith.
+[GAME] Sua cópia pegou: 71x gold.
+[GAME] Sua cópia pegou: abacaxi.
+[GAME] Sua cópia pegou: round shield.
+[GAME] Sua cópia pegou: banana.
+[GAME] ++ Sua cópia te entregou 3 itens.
+[GAME] Sua cópia pegou: 4x throwing spear.
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] Sua cópia pegou: mail armor of stench.
+[GAME] Sua cópia pegou: banana.
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] @@ You descend to floor 14.
+[GAME] ** This dungeon floor seems unusually large.
+AUTOTESTE JOGADOR andar=13 nome=4h nivel=11 vida=70 turnos=345 mortos=19 dado=362 tomado=29 mortes=0 itens=19 ouro=1495 seg=8
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] Sua cópia pegou: 98x gold.
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You defeated gnoll scout.
+[GAME] You picked up: gold.
+[GAME] You picked up: gold.
+[GAME] Sua cópia pegou: banana.
+[GAME] Sua cópia pegou: mail armor of stench.
+[GAME] Sua cópia pegou: 4x throwing spear.
+[GAME] ++ Caranguejo Couraçado deixou um item bom!
+[GAME] Sua cópia pegou: scroll of MANNAZ.
+[GAME] Sua cópia vestiu: leather armor of multiplicity.
+[GAME] Sua cópia pegou: leather armor of multiplicity.
+[GAME] You defeated Fiddler Crab.
+[GAME] Sua cópia pegou: 86x gold.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 14 (4i): comeu pasty
+[GAME] That food tasted delicious!
+[GAME] Sua cópia pegou: 138x gold.
+[GAME] You defeated sewer crab.
+[GAME] Sua cópia pegou: iron key.
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] Sua cópia pegou: mystery meat.
+[GAME] Sua cópia pegou: seed of firebloom.
+[GAME] Sua cópia pegou: seed of earthroot.
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] Sua cópia destrancou uma porta.
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge unlocked: Adept Adventurer (Reach level 12).
+AUTOTESTE EVENTO andar 14 (4i): subclasse COMMANDER
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You defeated Fiddler Crab.
+AUTOTESTE EVENTO andar 14 (4i): ABRIU porta trancada
+[GAME] Sua cópia pegou: mystery meat.
+[GAME] ** You are poisoned!
+[GAME] @@ Badge unlocked: Master Monster Hunter (Defeat 250 enemies in one game).
+[GAME] You defeated Besta Tóxica.
+[GAME] Sua cópia pegou: seed of stormvine.
+[GAME] ++ Sua cópia te entregou 1 item.
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] Sua cópia pegou: mystery meat.
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] Sua cópia pegou: ração de suprimento.
+[GAME] Sua cópia pegou: 104x gold.
+AUTOTESTE EVENTO andar 14 (4i): ABRIU porta trancada
+[GAME] ++ +7 fragmentos.
+[GAME] ++ +3 fragmentos.
+AUTOTESTE EVENTO andar 14 (4i): desmontou itens: +10 fragmentos (tem 17)
+AUTOTESTE EVENTO andar 14 (4i): ALQUIMIA: fez stewed meat
+AUTOTESTE EVENTO andar 14 (4i): ALQUIMIA: fez stewed meat
+[GAME] You picked up: energy crystal.
+[GAME] You picked up: stone of intuition.
+[GAME] ++ Um mercador viajante está neste andar.
+[GAME] @@ You descend to floor 15.
+AUTOTESTE JOGADOR andar=14 nome=4i nivel=12 vida=75 turnos=282 mortos=14 dado=314 tomado=12 mortes=0 itens=2 ouro=1711 seg=9
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] You defeated gnoll scout.
+[GAME] Sua cópia pegou: 104x gold.
+[GAME] Sua cópia pegou: ração de suprimento.
+[GAME] Sua cópia pegou: mystery meat.
+[GAME] Sua cópia pegou: maçã verde.
+[GAME] ++ Sua cópia te entregou 8 itens.
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] Sua cópia pegou: scroll of ODAL.
+[GAME] Sua cópia pegou: ration of food.
+[GAME] Sua cópia pegou: dewdrop.
+AUTOTESTE EVENTO andar 15 (4j): comprou elixir of might por 450
+AUTOTESTE EVENTO andar 15 (4j): comprou hand axe por 600
+AUTOTESTE EVENTO andar 15 (4j): trocou de arma: staff of magic missile -> hand axe +2
+[GAME] @@ Badge unlocked: Duelist Unlocked! (Unlock the Duelist by equipping a tier 2 or higher weapon with no strength penalty).
+[GAME] Sua cópia pegou: ration of food.
+[GAME] You defeated Cópia do Pacto.
+[GAME] Sua cópia pegou: throwing spear.
+[GAME] Sua cópia pegou: 104x gold.
+[GAME] You collect the dewdrop into your waterskin.
+[GAME] Sua cópia pegou: 2x mystery meat.
+[GAME] Sua cópia pegou: ração de suprimento.
+[GAME] Sua cópia pegou: throwing spear.
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] Sua cópia pegou: iron key.
+[GAME] Sua cópia pegou: iron key.
+[GAME] ** Você escorregou no gelo!
+[GAME] Sua cópia destrancou uma porta.
+[GAME] ** Você escorregou no gelo!
+[GAME] Sua cópia pegou: leather armor.
+[GAME] Sua cópia pegou: bomb.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 15 (4j): comeu pasty
+[GAME] That food tasted delicious!
+[GAME] @@ Badge unlocked: Novice Gourmet (Eat food 10 times in one game).
+[GAME] A hidden chilling trap activates!
+[GAME] ** Você escorregou no gelo!
+[GAME] ** Potion of mind vision freezes!
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] Sua cópia pegou: mystery meat.
+[GAME] ++ Rainha Ratazana deixou um item bom!
+[GAME] Sua cópia pegou: throwing spear.
+[GAME] Sua cópia equipou: dirk.
+[GAME] Sua cópia pegou: dirk.
+[GAME] ++ Sua cópia te entregou 1 item.
+[GAME] Sua cópia pegou: potion of haste.
+[GAME] Sua cópia pegou: mail armor.
+[GAME] ** Você escorregou no gelo!
+[GAME] Sua cópia bebeu: potion of haste.
+[GAME] Sua cópia pegou: throwing spear.
+[GAME] Sua cópia destrancou uma porta.
+[GAME] Sua cópia pegou: stone of fear.
+[GAME] ++ A runa agora guarda 6 cargas.
+[GAME] Sua cópia pegou: stone of clairvoyance.
+[GAME] ++ Sua cópia te entregou 7 itens.
+[GAME] Sua cópia pegou: stone of aggression.
+[GAME] @@ You descend to floor 16.
+AUTOTESTE JOGADOR andar=15 nome=4j nivel=12 vida=75 turnos=146 mortos=10 dado=205 tomado=1 mortes=0 itens=20 ouro=989 seg=6
+AUTOTESTE EVENTO andar 16 (4k): leu Mapeamento
+[GAME] You are now aware of the level layout.
+[GAME] You defeated Besta Tóxica.
+[GAME] You picked up: crimson potion.
+[GAME] You defeated Fiddler Crab.
+[GAME] You picked up: throwing spear.
+[GAME] Sua cópia pegou: ration of food.
+[GAME] Sua cópia pegou: 87x gold.
+[GAME] Sua cópia vestiu: leather armor of multiplicity.
+[GAME] Sua cópia pegou: leather armor of multiplicity.
+[GAME] Sua cópia pegou: stone of aggression.
+[GAME] You picked up: potion of healing.
+[GAME] Sua cópia pegou: 123x gold.
+[GAME] Sua cópia pegou: 258x gold.
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] Sua cópia pegou: 124x gold.
+[GAME] You defeated sewer crab.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated sewer crab.
+[GAME] You defeated Fiddler Crab.
+[GAME] ++ You picked up: scroll of upgrade.
+AUTOTESTE EVENTO andar 16 (4k): melhorou cloth armor para +2
+[GAME] You picked up: ration of food.
+AUTOTESTE EVENTO andar 16 (4k): TRAVOU (não conseguiu chegar à escada (alvo 843, herói em 1063)): desce pela escada
+AUTOTESTE MAPA andar 16 (27x43) herói em 1063
+AUTOTESTE ###########################
+AUTOTESTE ###########################
+AUTOTESTE ################.......####
+AUTOTESTE ################.......####
+AUTOTESTE ################.......####
+AUTOTESTE ################.......####
+AUTOTESTE ###########?..##.......####
+AUTOTESTE ###########.#..#....<..####
+AUTOTESTE #########.....##.......####
+AUTOTESTE ###########################
+AUTOTESTE #######......#####.......##
+AUTOTESTE #######......#####.......##
+AUTOTESTE #######..##..#####..###..##
+AUTOTESTE #######..##..#####..###..##
+AUTOTESTE #######......#####..###..##
+AUTOTESTE #######......#####.......##
+AUTOTESTE ########.....#####.......##
+AUTOTESTE ########.......############
+AUTOTESTE ########.......##...#######
+AUTOTESTE ########..###..##.#########
+AUTOTESTE ########..###..#..#########
+AUTOTESTE ########.......############
+AUTOTESTE ####...#.......############
+AUTOTESTE ###########################
+AUTOTESTE ###...######.##############
+AUTOTESTE ###......###.##############
+AUTOTESTE ###......###.##############
+AUTOTESTE ###......###.##############
+AUTOTESTE ######...###.##############
+AUTOTESTE ############.##############
+AUTOTESTE #####...####.##############
+AUTOTESTE #####.>.##...##############
+AUTOTESTE #####...#..#.##############
+AUTOTESTE #####...####.##############
+AUTOTESTE #####...#..?.##############
+AUTOTESTE ###########.###############
+AUTOTESTE ##......###################
+AUTOTESTE ##......##....#############
+AUTOTESTE ##...#.?##.??.#############
+AUTOTESTE ##......##@?..#############
+AUTOTESTE ##......##....#############
+AUTOTESTE ###########################
+AUTOTESTE ###########################
+[GAME] @@ You return to floor 17.
+AUTOTESTE JOGADOR andar=16 nome=4k nivel=12 vida=75 turnos=117 mortos=8 dado=176 tomado=0 mortes=0 itens=5 ouro=989 seg=4
+[GAME] Sua cópia vestiu: leather armor of multiplicity.
+[GAME] Sua cópia pegou: leather armor of multiplicity.
+[GAME] Sua cópia pegou: 87x gold.
+[GAME] Sua cópia pegou: stone of aggression.
+[GAME] Sua cópia pegou: 3x ration of food.
+[GAME] Sua cópia pegou: bomb.
+[GAME] Sua cópia pegou: leather armor.
+[GAME] Sua cópia pegou: throwing spear.
+[GAME] You picked up: throwing spear.
+[GAME] You picked up: throwing spear.
+[GAME] You picked up: throwing spear.
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+AUTOTESTE EVENTO andar 17 (4l): usou scroll of mirror image contra slime
+[GAME] The scroll forms mirror images of you.
+AUTOTESTE EVENTO andar 17 (4l): TRAVOU (não achou a escada para 4m): desce pela escada
+AUTOTESTE MAPA andar 17 (32x32) herói em 494
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ###########.####################
+AUTOTESTE #########....###################
+AUTOTESTE #########....###################
+AUTOTESTE #########....###################
+AUTOTESTE #########....######.....########
+AUTOTESTE #########....######.....########
+AUTOTESTE ###########.#######.....########
+AUTOTESTE ###########.#########.##########
+AUTOTESTE ####....##....@..####.##########
+AUTOTESTE ####....##.......####.##########
+AUTOTESTE ####....##.......####.##########
+AUTOTESTE ####....###.#.#######.##########
+AUTOTESTE ####....###.#.#######.##########
+AUTOTESTE ######.####.#.##.......#########
+AUTOTESTE ######.####.#..........#########
+AUTOTESTE ######.#.....###.......#########
+AUTOTESTE ######....Z<.###################
+AUTOTESTE ########.....###################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+[GAME] @@ You return to floor 18.
+AUTOTESTE JOGADOR andar=17 nome=4l nivel=12 vida=75 turnos=46 mortos=4 dado=92 tomado=0 mortes=0 itens=3 ouro=989 seg=2
+[GAME] ++ Your guidebook has advice for you!
+[GAME] Sua cópia pegou: wand of blast wave.
+[GAME] Sua cópia pegou: seed of earthroot.
+[GAME] Sua cópia pegou: arcane stylus.
+[GAME] Sua cópia pegou: Crystal key.
+[GAME] Sua cópia pegou: potion of purity.
+[GAME] Sua cópia pegou: turquoise potion.
+[GAME] Sua cópia pegou: iron key.
+[GAME] ++ Sua cópia te entregou 4 itens.
+[GAME] Sua cópia pegou: scroll of TIWAZ.
+[GAME] Sua cópia pegou: 91x gold.
+[GAME] Sua cópia vestiu: leather armor of multiplicity.
+[GAME] Sua cópia pegou: leather armor of multiplicity.
+[GAME] Sua cópia equipou: dirk.
+[GAME] Sua cópia pegou: dirk.
+[GAME] Sua cópia pegou: mystery meat.
+[GAME] Sua cópia pegou: 211x gold.
+[GAME] You picked up: quarterstaff.
+[GAME] Sua cópia pegou: mystery meat.
+[GAME] Sua cópia pegou: arcane stylus.
+[GAME] Sua cópia pegou: seed of earthroot.
+[GAME] Sua cópia pegou: 2x throwing spear.
+[GAME] Sua cópia pegou: leather armor.
+[GAME] Sua cópia pegou: bomb.
+[GAME] Sua cópia pegou: mystery meat.
+[GAME] Sua cópia pegou: 3x ration of food.
+[GAME] Sua cópia pegou: stone of aggression.
+[GAME] Sua cópia pegou: mail armor.
+[GAME] ++ Sua cópia te entregou 8 itens.
+[GAME] You picked up: pasty.
+[GAME] Sua cópia pegou: throwing spear.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 18 (4m): comeu pasty
+[GAME] That food tasted delicious!
+[GAME] ** Você escorregou no gelo!
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] Sua cópia pegou: seed of blindweed.
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] Sua cópia pegou: throwing spear.
+[GAME] You defeated Firefly.
+[GAME] Sua cópia pegou: seed of stormvine.
+AUTOTESTE EVENTO andar 18 (4m): ABRIU porta trancada
+[GAME] Sua cópia pegou: 101x gold.
+[GAME] You defeated Black Mamba.
+[GAME] Sua cópia pegou: Crystal key.
+[GAME] Sua cópia pegou: scroll of NAUDIZ.
+[GAME] Sua cópia pegou: potion of strength.
+[GAME] Sua cópia pegou: 115x gold.
+[GAME] Sua cópia pegou: ration of food.
+[GAME] Sua cópia pegou: Crystal key.
+AUTOTESTE EVENTO andar 18 (4m): ABRIU porta trancada
+[GAME] You picked up: potion of frost.
+[GAME] Sua cópia destrancou uma porta.
+[GAME] Sua cópia pegou: scroll of SOWILO.
+[GAME] Sua cópia destrancou uma porta.
+[GAME] Sua cópia pegou: stone of augmentation.
+[GAME] @@ You descend to floor 19.
+AUTOTESTE JOGADOR andar=18 nome=4m nivel=12 vida=75 turnos=165 mortos=13 dado=393 tomado=0 mortes=0 itens=16 ouro=1581 seg=4
+[GAME] Sua cópia pegou: 115x gold.
+[GAME] Sua cópia pegou: 118x gold.
+[GAME] Sua cópia pegou: stone of augmentation.
+[GAME] ++ Sua cópia te entregou 3 itens.
+[GAME] Sua cópia pegou: scroll of SOWILO.
+[GAME] Sua cópia pegou: ração de suprimento.
+[GAME] ++ Your guidebook has advice for you!
+[GAME] ++ Your guidebook has advice for you!
+[GAME] Sua cópia pegou: ration of food.
+[GAME] Sua cópia pegou: potion of purity.
+[GAME] Sua cópia pegou: seed of sorrowmoss.
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] Sua cópia pegou: scroll of upgrade.
+[GAME] Sua cópia pegou: sickle.
+[GAME] Sua cópia pegou: potion of frost.
+[GAME] Sua cópia pegou: throwing spear.
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] Sua cópia pegou: potion of levitation.
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] @@ You descend to floor 20.
+[GAME] ** The smell of vegetation is thick in the air.
+AUTOTESTE JOGADOR andar=19 nome=4n nivel=12 vida=75 turnos=146 mortos=10 dado=193 tomado=0 mortes=0 itens=3 ouro=1696 seg=3
+[GAME] ** You catch fire!
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] ** Scroll of recharging burns up!
+[GAME] Sua cópia pegou: seed of mageroyal.
+[GAME] ** Frozen carpaccio burns up!
+[GAME] Sua cópia vestiu: leather armor of multiplicity.
+[GAME] Sua cópia pegou: leather armor of multiplicity.
+[GAME] Sua cópia equipou: dirk.
+[GAME] Sua cópia pegou: dirk.
+[GAME] Sua cópia pegou: throwing spear.
+[GAME] Sua cópia pegou: sickle.
+[GAME] Sua cópia pegou: seed of sorrowmoss.
+[GAME] Sua cópia pegou: scroll of SOWILO.
+[GAME] ** Scroll of terror burns up!
+[GAME] ** Scroll of lullaby burns up!
+[GAME] Sua cópia pegou: 310x gold.
+[GAME] Sua cópia pegou: seed of mageroyal.
+[GAME] Sua cópia pegou: potion of levitation.
+[GAME] Sua cópia pegou: ration of food.
+[GAME] Sua cópia pegou: ração de suprimento.
+[GAME] Sua cópia pegou: potion of strength.
+[GAME] Sua cópia pegou: seed of stormvine.
+[GAME] ** Mystery meat burns up!
+[GAME] Sua cópia pegou: seed of blindweed.
+[GAME] Sua cópia pegou: throwing spear.
+[GAME] Sua cópia pegou: 3x chargrilled meat.
+[GAME] Sua cópia pegou: wand of blast wave.
+[GAME] ** Mystery meat burns up!
+AUTOTESTE EVENTO andar 20 (4o): bebeu Poção de Cura com 3/75 contra Black Mamba
+[GAME] ++ Your wounds begin to close.
+AUTOTESTE EVENTO andar 20 (4o): bebeu Invisibilidade para fugir de Black Mamba
+[GAME] You see your hands turn invisible!
+[GAME] You defeated Black Mamba.
+[GAME] ** Mystery meat burns up!
+[GAME] Sua cópia pegou: abacaxi.
+[GAME] ++ A runa agora guarda 7 cargas.
+[GAME] ** Scroll of identify burns up!
+[GAME] @@ Badge unlocked: Expert Treasure Hunter (Collect 2500 gold in one game).
+[GAME] You picked up: gold.
+[GAME] ** You catch fire!
+[GAME] ** Mystery meat burns up!
+[GAME] You defeated gnoll scout.
+[GAME] Sua cópia pegou: 109x gold.
+[GAME] Sua cópia pegou: potion of paralytic gas.
+[GAME] ** Scroll of identify burns up!
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 20 (4o): comeu pasty
+[GAME] That food tasted delicious!
+[GAME] Sua cópia pegou: seed of stormvine.
+[GAME] Sua cópia pegou: potion of liquid flame.
+[GAME] ** Você escorregou no gelo!
+[GAME] You collect the dewdrop into your waterskin.
+[GAME] Sua cópia pegou: seed of swiftthistle.
+[GAME] Sua cópia pegou: maçã verde.
+[GAME] ** Você escorregou no gelo!
+[GAME] ** Você escorregou no gelo!
+[GAME] @@ You descend to floor 21.
+[GAME] ** You hear water splashing around you.
+AUTOTESTE JOGADOR andar=20 nome=4o nivel=12 vida=75 turnos=214 mortos=12 dado=235 tomado=98 mortes=0 itens=0 ouro=1897 seg=5
+[GAME] Sua cópia pegou: Crystal key.
+[GAME] Sua cópia pegou: pasty.
+[GAME] Sua cópia pegou: ration of food.
+AUTOTESTE EVENTO andar 21 (4p): jogou potion of frost em Firefly
+[GAME] ** Mystery meat freezes!
+[GAME] Sua cópia pegou: tourmaline ring.
+[GAME] Sua cópia pegou: 93x gold.
+[GAME] Sua cópia pegou: scroll of YNGVI.
+[GAME] Sua cópia pegou: iron key.
+[GAME] Sua cópia pegou: iron key.
+[GAME] Sua cópia destrancou uma porta.
+[GAME] Sua cópia pegou: arcane stylus.
+[GAME] Sua cópia destrancou uma porta.
+[GAME] Sua cópia destrancou uma porta.
+[GAME] Sua cópia pegou: scroll of identify.
+[GAME] Sua cópia pegou: scroll of identify.
+[GAME] Sua cópia pegou: scroll of mirror image.
+[GAME] You picked up: scroll of identify.
+[GAME] You picked up: scroll of SOWILO.
+[GAME] You picked up: scroll of magic mapping.
+[GAME] @@ You descend to floor 22.
+AUTOTESTE JOGADOR andar=21 nome=4p nivel=12 vida=75 turnos=98 mortos=8 dado=186 tomado=0 mortes=0 itens=3 ouro=1897 seg=2
+AUTOTESTE EVENTO andar 22 (4q): leu Mapeamento
+[GAME] You are now aware of the level layout.
+AUTOTESTE EVENTO andar 22 (4q): TRAVOU (não achou a escada para 4r): desce pela escada
+AUTOTESTE MAPA andar 22 (32x32) herói em 467
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ####........................####
+AUTOTESTE ####..#....#........#....#..####
+AUTOTESTE ####........................####
+AUTOTESTE ####........................####
+AUTOTESTE ####...............@........####
+AUTOTESTE ####........................####
+AUTOTESTE ####........................####
+AUTOTESTE ####........................####
+AUTOTESTE ####........................####
+AUTOTESTE ####..#..................#..####
+AUTOTESTE ####........................####
+AUTOTESTE ####..........Z<............####
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+[GAME] @@ You return to floor 23.
+AUTOTESTE JOGADOR andar=22 nome=4q nivel=12 vida=75 turnos=13 mortos=2 dado=30 tomado=0 mortes=0 itens=0 ouro=1897 seg=0
+[GAME] Sua cópia pegou: 121x gold.
+[GAME] You defeated Novice Wanderer.
+[GAME] Sua cópia pegou: golden key.
+[GAME] Sua cópia pegou: 74x gold.
+[GAME] Sua cópia pegou: 4x throwing spear.
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] Sua cópia pegou: potion of paralytic gas.
+[GAME] ++ Poder novo liberado: Exército. Toque em Sino dos Pactos para usar.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ** You are hungry.
+[GAME] Sua cópia pegou: Crystal key.
+[GAME] Sua cópia pegou: scroll of terror.
+[GAME] Sua cópia pegou: 121x gold.
+[GAME] Sua cópia pegou: ration of food.
+[GAME] Sua cópia pegou: scroll of ISAZ.
+[GAME] Sua cópia pegou: pasty.
+[GAME] Sua cópia pegou: maçã verde.
+[GAME] Sua cópia pegou: seed of swiftthistle.
+AUTOTESTE EVENTO andar 23 (4r): comeu ração de suprimento
+[GAME] That food tasted delicious!
+AUTOTESTE EVENTO andar 23 (4r): usou a Runa de Teleporte (25ª vez)
+[GAME] ++ A runa agora guarda 8 cargas.
+[GAME] Sua cópia pegou: charcoal potion.
+[GAME] ++ Sua cópia te entregou 1 item.
+[GAME] @@ Badge unlocked: Potion Researcher (Identify all potions in your journal).
+[GAME] You defeated Undead Gnoll.
+[GAME] Sua cópia pegou: potion of paralytic gas.
+[GAME] ++ Sua cópia te entregou 1 item.
+[GAME] You defeated Novice Wanderer.
+[GAME] Sua cópia pegou: pasty.
+[GAME] You defeated marsupial rat.
+[GAME] Sua cópia pegou: iron key.
+[GAME] Sua cópia pegou: ration of food.
+[GAME] ++ Sua cópia te entregou 1 item.
+[GAME] Sua cópia pegou: seed of sorrowmoss.
+[GAME] Sua cópia pegou: potion of haste.
+[GAME] @@ You descend to floor 24.
+AUTOTESTE JOGADOR andar=23 nome=4r nivel=13 vida=80 turnos=109 mortos=10 dado=229 tomado=5 mortes=0 itens=3 ouro=1897 seg=3
+[GAME] Sua cópia pegou: dewdrop.
+AUTOTESTE EVENTO andar 24 (4s): jogou potion of toxic gas em swarm of flies
+[GAME] Sua cópia pegou: quarterstaff.
+AUTOTESTE EVENTO andar 24 (4s): jogou potion of paralytic gas em swarm of flies
+[GAME] Sua cópia bebeu: potion of haste.
+[GAME] Sua cópia pegou: 214x gold.
+[GAME] Sua cópia pegou: quarterstaff.
+[GAME] Sua cópia pegou: 2x pasty.
+[GAME] Sua cópia pegou: seed of swiftthistle.
+[GAME] Sua cópia pegou: maçã verde.
+[GAME] Sua cópia pegou: ration of food.
+[GAME] Sua cópia pegou: Crystal key.
+[GAME] Sua cópia pegou: 4x throwing spear.
+[GAME] Sua cópia pegou: scroll of mirror image.
+[GAME] Sua cópia pegou: 2x scroll of identify.
+[GAME] Sua cópia pegou: arcane stylus.
+[GAME] Sua cópia pegou: wand of transfusion.
+[GAME] Sua cópia pegou: potion of paralytic gas.
+[GAME] You defeated Undead Gnoll.
+[GAME] Sua cópia pegou: 234x gold.
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] Sua cópia pegou: ração de suprimento.
+[GAME] Sua cópia pegou: leather armor.
+AUTOTESTE EVENTO andar 24 (4s): ABRIU porta trancada
+[GAME] ++ +7 fragmentos.
+[GAME] ++ +7 fragmentos.
+[GAME] ++ +2 fragmentos.
+[GAME] ++ +7 fragmentos.
+AUTOTESTE EVENTO andar 24 (4s): desmontou itens: +23 fragmentos (tem 40)
+[GAME] ++ O Ferreiro forjou: hand axe [Raro] +2 agora é Raro!
+AUTOTESTE EVENTO andar 24 (4s): FORJOU hand axe para Raro
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] Sua cópia pegou: 6x energy crystal.
+[GAME] Sua cópia pegou: potion of frost.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 24 (4s): comeu ração de suprimento
+[GAME] That food tasted delicious!
+[GAME] Sua cópia pegou: scroll of recharging.
+[GAME] Sua cópia pegou: stone of flock.
+[GAME] Sua cópia vestiu: leather armor of multiplicity.
+[GAME] Sua cópia pegou: leather armor of multiplicity.
+[GAME] Sua cópia equipou: dirk.
+[GAME] Sua cópia pegou: dirk.
+[GAME] Sua cópia pegou: 598x gold.
+[GAME] Sua cópia pegou: stone of flock.
+[GAME] Sua cópia pegou: 2x potion of frost.
+[GAME] ++ Sua cópia te entregou 5 itens.
+[GAME] Sua cópia pegou: 2x potion of paralytic gas.
+[GAME] Sua cópia pegou: arcane stylus.
+[GAME] Sua cópia pegou: 2x scroll of identify.
+[GAME] ++ Sua cópia te entregou 3 itens.
+[GAME] Sua cópia pegou: scroll of mirror image.
+[GAME] Sua cópia pegou: 6x throwing spear.
+[GAME] Sua cópia pegou: Crystal key.
+[GAME] ++ Sua cópia te entregou 3 itens.
+[GAME] Sua cópia pegou: 2x ration of food.
+[GAME] Sua cópia pegou: maçã verde.
+[GAME] Sua cópia pegou: seed of swiftthistle.
+[GAME] ++ Sua cópia te entregou 3 itens.
+[GAME] Sua cópia pegou: 2x pasty.
+[GAME] Sua cópia pegou: quarterstaff.
+[GAME] Sua cópia pegou: 2x seed of sorrowmoss.
+[GAME] ++ Sua cópia te entregou 3 itens.
+[GAME] Sua cópia pegou: iron key.
+[GAME] Sua cópia pegou: scroll of ISAZ.
+[GAME] Sua cópia pegou: scroll of terror.
+[GAME] Sua cópia pegou: scroll of YNGVI.
+[GAME] Sua cópia pegou: tourmaline ring.
+[GAME] Sua cópia pegou: potion of liquid flame.
+[GAME] ++ Um mercador viajante está neste andar.
+[GAME] @@ You descend to floor 25.
+[GAME] ** Your steps echo across the dungeon.
+AUTOTESTE JOGADOR andar=24 nome=4s nivel=13 vida=80 turnos=175 mortos=19 dado=412 tomado=0 mortes=0 itens=26 ouro=2729 seg=6
+[GAME] You defeated earthen guardian.
+[GAME] ** Your thrown weapon is about to break.
+AUTOTESTE EVENTO andar 25 (4t): usou o poder Exército pela primeira vez
+[GAME] Sua cópia pegou: leather armor.
+[GAME] Sua cópia pegou: ração de suprimento.
+[GAME] Sua cópia pegou: throwing spear.
+[GAME] ++ Sua cópia te entregou 3 itens.
+[GAME] Sua cópia pegou: 5x throwing spear.
+[GAME] Sua cópia pegou: ration of food.
+[GAME] ++ Sua cópia te entregou 1 item.
+[GAME] Sua cópia pegou: maçã verde.
+[GAME] Sua cópia pegou: 163x gold.
+[GAME] Sua cópia pegou: 106x gold.
+[GAME] Sua cópia pegou: iron key.
+[GAME] Sua cópia pegou: potion of strength.
+[GAME] ** A Rainha Ratazana chama a ninhada!
+[GAME] Sua cópia pegou: 3x throwing spear.
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] ++ Rainha Ratazana deixou um item bom!
+[GAME] Sua cópia pegou: 2x throwing spear.
+[GAME] Sua cópia pegou: throwing spear.
+[GAME] You defeated Novice Wanderer.
+[GAME] Sua cópia pegou: 6x throwing spear.
+[GAME] Sua cópia pegou: maçã verde.
+AUTOTESTE EVENTO andar 25 (4t): comprou scroll of upgrade por 600
+AUTOTESTE EVENTO andar 25 (4t): comprou leather armor por 600
+AUTOTESTE EVENTO andar 25 (4t): melhorou hand axe para +3
+[GAME] Sua cópia pegou: 106x gold.
+[GAME] ++ Sua cópia te entregou 10 itens.
+[GAME] Sua cópia pegou: potion of strength.
+AUTOTESTE EVENTO andar 25 (4t): mochila cheia: largou quarterstaff
+[GAME] Sua cópia pegou: ring of might.
+[GAME] ** You noticed something.
+AUTOTESTE EVENTO andar 25 (4t): mochila cheia: largou leather armor
+[GAME] Sua cópia pegou: potion of toxic gas.
+AUTOTESTE EVENTO andar 25 (4t): trocou de armadura: cloth armor -> leather armor +2
+[GAME] Sua cópia pegou: potion of liquid flame.
+[GAME] Sua cópia pegou: quarterstaff.
+[GAME] Sua cópia pegou: 6x throwing spear.
+[GAME] Sua cópia pegou: potion of liquid flame.
+[GAME] Sua cópia pegou: tourmaline ring.
+[GAME] Sua cópia pegou: leather armor.
+[GAME] You defeated marsupial rat.
+[GAME] Sua cópia pegou: ration of food.
+[GAME] You defeated Undead Gnoll.
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] Sua cópia pegou: scroll of remove curse.
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] Sua cópia pegou: scroll of rage.
+AUTOTESTE EVENTO andar 25 (4t): ABRIU porta trancada
+[GAME] You picked up: gold.
+[GAME] ++ A runa agora guarda 9 cargas.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 25 (4t): comeu ração de suprimento
+[GAME] That food tasted delicious!
+[GAME] Sua cópia pegou: maçã verde.
+[GAME] @@ You descend to floor 26.
+AUTOTESTE JOGADOR andar=25 nome=4t nivel=13 vida=80 turnos=183 mortos=12 dado=281 tomado=4 mortes=0 itens=13 ouro=1909 seg=8
+[GAME] Sua cópia pegou: mystery meat.
+[GAME] Sua cópia pegou: ration of food.
+[GAME] You defeated Novice Wanderer.
+[GAME] Sua cópia pegou: 130x gold.
+[GAME] Sua cópia pegou: scroll of upgrade.
+AUTOTESTE EVENTO andar 26 (4z0): jogou potion of frost em Undead Gnoll
+[GAME] ** Potion of frost freezes!
+[GAME] Sua cópia pegou: iron key.
+[GAME] Sua cópia vestiu: leather armor of multiplicity.
+[GAME] Sua cópia pegou: leather armor of multiplicity.
+[GAME] Sua cópia pegou: dirk.
+[GAME] You defeated Undead Gnoll.
+[GAME] Sua cópia pegou: mystery meat.
+[GAME] Sua cópia pegou: ration of food.
+[GAME] Sua cópia pegou: leather armor.
+[GAME] Sua cópia pegou: tourmaline ring.
+[GAME] Sua cópia pegou: 2x potion of liquid flame.
+[GAME] Sua cópia pegou: 6x throwing spear.
+[GAME] Sua cópia pegou: quarterstaff.
+[GAME] Sua cópia pegou: potion of toxic gas.
+[GAME] Sua cópia pegou: ring of might.
+[GAME] Sua cópia pegou: potion of strength.
+[GAME] Sua cópia equipou: shortsword.
+[GAME] Sua cópia pegou: shortsword.
+[GAME] Sua cópia pegou: 129x gold.
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] Sua cópia pegou: 87x gold.
+[GAME] Sua cópia pegou: 180x gold.
+[GAME] ** You noticed something.
+[GAME] Sua cópia destrancou uma porta.
+[GAME] A hidden shocking trap activates!
+[GAME] ** You are paralysed!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] Sua cópia pegou: potion of paralytic gas.
+[GAME] Sua cópia vestiu: leather armor of multiplicity.
+[GAME] Sua cópia pegou: leather armor of multiplicity.
+[GAME] Sua cópia equipou: shortsword.
+[GAME] Sua cópia pegou: shortsword.
+[GAME] Sua cópia pegou: 130x gold.
+[GAME] Sua cópia pegou: potion of strength.
+[GAME] Sua cópia pegou: ring of might.
+[GAME] Sua cópia pegou: potion of toxic gas.
+[GAME] You defeated gnoll scout.
+[GAME] Sua cópia pegou: quarterstaff.
+[GAME] Sua cópia pegou: 6x throwing spear.
+[GAME] Sua cópia pegou: 2x potion of liquid flame.
+[GAME] Sua cópia pegou: tourmaline ring.
+[GAME] Sua cópia pegou: leather armor.
+[GAME] Sua cópia pegou: ration of food.
+[GAME] Sua cópia pegou: mystery meat.
+[GAME] Sua cópia pegou: dirk.
+[GAME] Sua cópia pegou: mail armor of multiplicity.
+[GAME] ++ Sua cópia te entregou 13 itens.
+AUTOTESTE EVENTO andar 26 (4z0): mochila cheia: largou cloth armor
+[GAME] Sua cópia pegou: cloth armor.
+AUTOTESTE EVENTO andar 26 (4z0): bebeu potion of strength
+[GAME] ++ Newfound strength surges through your body.
+[GAME] @@ Badge unlocked: Novice Bodybuilder (Reach 12 base points of strength).
+[GAME] Sua cópia pegou: mail armor of multiplicity.
+[GAME] Sua cópia pegou: dirk.
+AUTOTESTE EVENTO andar 26 (4z0): colocou ring of might
+[GAME] Sua cópia pegou: leather armor.
+[GAME] Sua cópia pegou: tourmaline ring.
+[GAME] Sua cópia pegou: 2x potion of liquid flame.
+[GAME] Sua cópia pegou: 6x throwing spear.
+[GAME] @@ You descend to floor 27.
+AUTOTESTE JOGADOR andar=26 nome=4z0 nivel=13 vida=89 turnos=175 mortos=14 dado=253 tomado=4 mortes=0 itens=6 ouro=2039 seg=5
+AUTOTESTE EVENTO andar 27 (5): jogou potion of paralytic gas em swarm of flies
+[GAME] ** You are paralysed!
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 27 (5): comeu ração de suprimento
+[GAME] That food tasted delicious!
+AUTOTESTE EVENTO andar 27 (5): TRAVOU (não achou a escada para 6): desce pela escada
+AUTOTESTE MAPA andar 27 (32x32) herói em 711
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ####################.###########
+AUTOTESTE ####################.###########
+AUTOTESTE ##################.....#########
+AUTOTESTE ########.....#####.....#########
+AUTOTESTE ########.....#####.........#####
+AUTOTESTE ########...............###.#####
+AUTOTESTE ########.....#####.....###.#####
+AUTOTESTE ##########.#######.#######.#####
+AUTOTESTE ##########.#######.#######.#####
+AUTOTESTE ##########.####......#####.#####
+AUTOTESTE ##########.####......###....####
+AUTOTESTE #######.....................####
+AUTOTESTE #######.##.#######.#####....####
+AUTOTESTE ######.....#######.#####....####
+AUTOTESTE ######...Z.#####....####....####
+AUTOTESTE ######<@...#####....############
+AUTOTESTE ################....############
+AUTOTESTE ################....############
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+[GAME] @@ You return to floor 28.
+[GAME] ** This dungeon floor seems unusually large.
+AUTOTESTE JOGADOR andar=27 nome=5 nivel=13 vida=89 turnos=75 mortos=9 dado=255 tomado=0 mortes=0 itens=0 ouro=2039 seg=1
+AUTOTESTE EVENTO andar 28 (6): foi ao povoado Carn Dubh
+[GAME] @@ You return to floor Carn Dubh.
+AUTOTESTE JOGADOR andar=28 nome=6 nivel=13 vida=89 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=2039 seg=0
+AUTOTESTE EVENTO andar 0 (CarnDubh): aceitou missão de Morag, a Coveira (Inimigos derrotados: 0 de 25.)
+AUTOTESTE EVENTO andar 0 (CarnDubh): aceitou missão de Irmão Fergus (Você tem 1 de 1.)
+AUTOTESTE EVENTO andar 0 (CarnDubh): comprou scroll of upgrade por 600
+AUTOTESTE EVENTO andar 0 (CarnDubh): comprou Fragmentos por 175
+AUTOTESTE EVENTO andar 0 (CarnDubh): melhorou leather armor para +3
+[GAME] ++ Você recebeu: ring of sharpshooting +1
+AUTOTESTE EVENTO andar 0 (CarnDubh): CUMPRIU missão de Irmão Fergus
+AUTOTESTE EVENTO andar 0 (CarnDubh): voltou do povoado
+[GAME] @@ You return to floor 28.
+[GAME] ** This dungeon floor seems unusually large.
+AUTOTESTE JOGADOR andar=0 nome=CarnDubh nivel=13 vida=89 turnos=57 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1264 seg=0
+AUTOTESTE EVENTO andar 28 (6): voltou para um andar já visitado
+AUTOTESTE EVENTO andar 28 (6): vendeu ring of sharpshooting por 150
+AUTOTESTE EVENTO andar 28 (6): comprou potion of healing por 300
+AUTOTESTE EVENTO andar 28 (6): comprou potion of healing por 300
+[GAME] Sua cópia pegou: wand of prismatic light.
+[GAME] Sua cópia pegou: longsword.
+[GAME] Sua cópia pegou: scroll of upgrade.
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] Sua cópia pegou: 161x gold.
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] ++ Sua cópia te entregou 9 itens.
+[GAME] Sua cópia pegou: glaive.
+AUTOTESTE EVENTO andar 28 (6): mochila cheia: largou leather armor
+[GAME] Sua cópia pegou: scroll of upgrade.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] Sua cópia pegou: longsword.
+[GAME] Sua cópia pegou: leather armor.
+[GAME] Sua cópia pegou: 6x throwing spear.
+[GAME] Sua cópia pegou: 2x potion of liquid flame.
+[GAME] Sua cópia pegou: ring of sharpshooting.
+AUTOTESTE EVENTO andar 28 (6): mochila cheia: largou cloth armor
+[GAME] Sua cópia pegou: cloth armor.
+[GAME] You defeated Carcereiro Incendiário.
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+AUTOTESTE EVENTO andar 28 (6): jogou potion of paralytic gas em skeleton
+[GAME] ** You are paralysed!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ** You are hungry.
+[GAME] Sua cópia equipou: crossbow.
+[GAME] Sua cópia pegou: crossbow.
+[GAME] Sua cópia pegou: 557x gold.
+[GAME] Sua cópia pegou: wand of prismatic light.
+[GAME] Sua cópia pegou: scroll of upgrade.
+[GAME] Sua cópia pegou: ration of food.
+[GAME] Sua cópia pegou: wand of fireblast.
+[GAME] Sua cópia pegou: maçã verde.
+[GAME] Sua cópia pegou: scroll of rage.
+[GAME] Sua cópia pegou: scroll of remove curse.
+[GAME] Sua cópia pegou: potion of strength.
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] Sua cópia pegou: seed of blindweed.
+[GAME] Sua cópia pegou: iron key.
+[GAME] Sua cópia pegou: ration of food.
+[GAME] Sua cópia destrancou uma porta.
+[GAME] Sua cópia pegou: banana.
+[GAME] Sua cópia pegou: crossbow.
+[GAME] -- You are starving!
+AUTOTESTE EVENTO andar 28 (6): comeu maçã verde
+[GAME] That food tasted delicious!
+AUTOTESTE EVENTO andar 28 (6): comeu maçã verde
+[GAME] That food tasted delicious!
+[GAME] You defeated swarm of flies.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 28 (6): comeu maçã verde
+[GAME] That food tasted delicious!
+AUTOTESTE EVENTO andar 28 (6): ABRIU porta trancada
+[GAME] @@ Badge unlocked: Novice Enchanter (Acquire an item of level 3 or higher).
+[GAME] You picked up: leather armor of multiplicity.
+AUTOTESTE EVENTO andar 28 (6): mochila cheia: largou dirk
+[GAME] Sua cópia pegou: dirk.
+[GAME] Sua cópia equipou: shortsword.
+[GAME] Sua cópia pegou: shortsword.
+[GAME] Sua cópia pegou: 557x gold.
+[GAME] You picked up: pasty.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] Sua cópia equipou: crossbow.
+[GAME] Sua cópia pegou: crossbow.
+[GAME] Sua cópia pegou: potion of strength.
+[GAME] ++ A runa agora guarda 10 cargas.
+[GAME] Sua cópia pegou: scroll of remove curse.
+[GAME] Sua cópia pegou: scroll of rage.
+[GAME] Sua cópia pegou: maçã verde.
+[GAME] Sua cópia pegou: 2x ration of food.
+[GAME] Sua cópia pegou: 2x scroll of upgrade.
+[GAME] Sua cópia pegou: wand of prismatic light.
+[GAME] Sua cópia pegou: ring of sharpshooting.
+[GAME] Sua cópia pegou: 2x potion of liquid flame.
+[GAME] You picked up: stone of blink.
+[GAME] Sua cópia pegou: 6x throwing spear.
+[GAME] Sua cópia pegou: longsword.
+[GAME] Sua cópia pegou: banana.
+[GAME] Sua cópia pegou: seed of blindweed.
+[GAME] Sua cópia pegou: wand of fireblast.
+[GAME] You picked up: stone of deep sleep.
+[GAME] Sua cópia pegou: cloth armor.
+[GAME] Sua cópia pegou: leather armor.
+[GAME] Sua cópia pegou: glaive.
+[GAME] @@ You descend to floor 29.
+[GAME] ** The smell of vegetation is thick in the air.
+AUTOTESTE JOGADOR andar=28 nome=6 nivel=14 vida=94 turnos=328 mortos=16 dado=661 tomado=1 mortes=0 itens=8 ouro=814 seg=6
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] Sua cópia pegou: iron key.
+[GAME] Sua cópia pegou: maçã verde.
+[GAME] You collect the dewdrop into your waterskin.
+[GAME] ** You noticed something.
+[GAME] Sua cópia pegou: dewdrop.
+AUTOTESTE EVENTO andar 29 (7): trocou de armadura: leather armor -> leather armor of multiplicity +3
+[GAME] ** Você ouve um chiado de gás...
+AUTOTESTE EVENTO andar 29 (7): trocou de armadura: leather armor of multiplicity -> leather armor +3
+[GAME] ** Você ouve um chiado de gás...
+AUTOTESTE EVENTO andar 29 (7): trocou de armadura: leather armor -> leather armor of multiplicity +3
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] Sua cópia pegou: 9x liquid metal.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] Sua cópia equipou: crossbow.
+[GAME] Sua cópia pegou: crossbow.
+[GAME] ** You are hungry.
+[GAME] Sua cópia pegou: 557x gold.
+[GAME] Sua cópia pegou: 2x maçã verde.
+[GAME] You collect the dewdrop into your waterskin.
+[GAME] Sua cópia pegou: glaive.
+[GAME] Sua cópia pegou: leather armor.
+AUTOTESTE EVENTO andar 29 (7): comeu maçã verde
+[GAME] That food tasted delicious!
+[GAME] @@ Badge unlocked: Adept Gourmet (Eat food 20 times in one game).
+[GAME] Sua cópia pegou: cloth armor.
+[GAME] Sua cópia pegou: wand of fireblast.
+[GAME] Sua cópia pegou: seed of blindweed.
+[GAME] Sua cópia pegou: banana.
+[GAME] Sua cópia pegou: longsword.
+[GAME] Sua cópia pegou: 6x throwing spear.
+[GAME] Sua cópia pegou: 2x potion of liquid flame.
+[GAME] Sua cópia pegou: ring of sharpshooting.
+[GAME] Sua cópia pegou: wand of prismatic light.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] Sua cópia pegou: 2x scroll of upgrade.
+[GAME] Sua cópia pegou: 2x ration of food.
+[GAME] Sua cópia pegou: scroll of rage.
+[GAME] Sua cópia pegou: scroll of remove curse.
+[GAME] Sua cópia pegou: potion of strength.
+[GAME] Sua cópia pegou: shortsword.
+[GAME] Sua cópia pegou: dirk.
+[GAME] Sua cópia pegou: 147x gold.
+[GAME] ++ Sua cópia te entregou 21 itens.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] Sua cópia pegou: scroll of upgrade.
+AUTOTESTE EVENTO andar 29 (7): mochila cheia: largou mail armor of multiplicity
+[GAME] Sua cópia pegou: dirk.
+[GAME] Sua cópia pegou: shortsword.
+[GAME] Sua cópia pegou: potion of strength.
+[GAME] Sua cópia pegou: scroll of remove curse.
+[GAME] Sua cópia pegou: 2x scroll of upgrade.
+[GAME] Sua cópia pegou: wand of prismatic light.
+[GAME] Sua cópia pegou: ring of sharpshooting.
+[GAME] Sua cópia pegou: 2x potion of liquid flame.
+[GAME] Sua cópia pegou: 6x throwing spear.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] Sua cópia pegou: longsword.
+[GAME] Sua cópia pegou: wand of fireblast.
+[GAME] Sua cópia pegou: cloth armor.
+[GAME] Sua cópia pegou: leather armor.
+[GAME] Sua cópia pegou: mail armor of multiplicity.
+AUTOTESTE EVENTO andar 29 (7): mochila cheia: largou glaive
+AUTOTESTE EVENTO andar 29 (7): trocou de armadura: leather armor of multiplicity -> leather armor +3
+AUTOTESTE EVENTO andar 29 (7): trocou de armadura: leather armor -> leather armor of multiplicity +3
+[GAME] ** Você ouve um chiado de gás...
+AUTOTESTE EVENTO andar 29 (7): trocou de armadura: leather armor of multiplicity -> leather armor +3
+[GAME] Sua cópia pegou: glaive.
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] You picked up: maçã verde.
+[GAME] You collect the dewdrop into your waterskin.
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] Sua cópia pegou: potion of healing.
+[GAME] Sua cópia pegou: iron key.
+[GAME] Sua cópia pegou: seed of sungrass.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 29 (7): comeu mystery meat
+[GAME] ** You can't feel your legs!
+[GAME] ** You can't move!
+[GAME] That food tasted... strange.
+[GAME] -- Ghostly Guard: "ghostlyguard.death_yell" 
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] -- Ghostly Guard: "ghostlyguard.death_yell" 
+[GAME] You hear something die in the distance.
+[GAME] You picked up: crossbow.
+AUTOTESTE EVENTO andar 29 (7): mochila cheia: largou leather armor of multiplicity
+[GAME] You collect the dewdrop into your waterskin.
+[GAME] Sua cópia vestiu: leather armor of multiplicity.
+[GAME] Sua cópia pegou: leather armor of multiplicity.
+[GAME] Sua cópia pegou: iron key.
+[GAME] Sua cópia pegou: glaive.
+[GAME] Sua cópia pegou: pasty.
+[GAME] Sua cópia pegou: mail armor of multiplicity.
+AUTOTESTE EVENTO andar 29 (7): jogou potion of paralytic gas em prison guard
+[GAME] ** You are paralysed!
+[GAME] Sua cópia bebeu: potion of healing.
+[GAME] Sua cópia pegou: plate armor.
+[GAME] Sua cópia pegou: leather armor.
+[GAME] Sua cópia pegou: cloth armor.
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] Sua cópia pegou: wand of fireblast.
+[GAME] You collect the dewdrop into your waterskin.
+[GAME] Sua cópia pegou: longsword.
+[GAME] Sua cópia pegou: 6x throwing spear.
+[GAME] Sua cópia pegou: 2x potion of liquid flame.
+[GAME] Sua cópia pegou: ring of sharpshooting.
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] Sua cópia pegou: wand of prismatic light.
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] Sua cópia pegou: 3x scroll of upgrade.
+[GAME] Sua cópia pegou: scroll of remove curse.
+[GAME] Sua cópia pegou: potion of strength.
+[GAME] Sua cópia equipou: shortsword.
+[GAME] Sua cópia pegou: shortsword.
+[GAME] Sua cópia pegou: dirk.
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] ** You are blinded!
+[GAME] You hear something die in the distance.
+[GAME] Sua cópia destrancou uma porta.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] Sua cópia pegou: stone of flock.
+[GAME] Sua cópia pegou: melancia.
+[GAME] ++ +8 fragmentos.
+[GAME] ++ +63 fragmentos.
+AUTOTESTE EVENTO andar 29 (7): desmontou itens: +71 fragmentos (tem 106)
+[GAME] ++ O Ferreiro forjou: leather armor [Raro] +3 agora é Raro!
+AUTOTESTE EVENTO andar 29 (7): FORJOU leather armor para Raro
+[GAME] ++ O Ferreiro forjou: hand axe [Épico] +3 agora é Épico!
+AUTOTESTE EVENTO andar 29 (7): FORJOU hand axe para Épico
+[GAME] ++ O Ferreiro forjou: leather armor [Épico] +3 agora é Épico!
+AUTOTESTE EVENTO andar 29 (7): FORJOU leather armor para Épico
+[GAME] Sua cópia pegou: 4x energy crystal.
+[GAME] Sua cópia pegou: potion of toxic gas.
+[GAME] Sua cópia pegou: seed of swiftthistle.
+[GAME] Sua cópia pegou: maçã verde.
+[GAME] -- Prison Guard: "Get over here!" 
+[GAME] Sua cópia pegou: 137x gold.
+[GAME] You defeated prison guard.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] Sua cópia pegou: plate armor.
+[GAME] Sua cópia pegou: pasty.
+[GAME] Sua cópia pegou: seed of sungrass.
+[GAME] Sua cópia pegou: dewdrop.
+AUTOTESTE EVENTO andar 29 (7): ALQUIMIA: fez meat pie
+[GAME] You collect the dewdrop into your waterskin.
+AUTOTESTE EVENTO andar 29 (7): ABRIU porta trancada
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] ++ Senhor dos Ossos deixou um item bom!
+[GAME] Sua cópia pegou: ring of energy.
+[GAME] ++ Sua cópia te entregou 22 itens.
+AUTOTESTE EVENTO andar 29 (7): mochila cheia: largou leather armor
+AUTOTESTE EVENTO andar 29 (7): mochila cheia: largou cloth armor
+[GAME] Sua cópia pegou: leather armor.
+[GAME] Sua cópia pegou: ring of energy.
+[GAME] Sua cópia pegou: plate armor.
+[GAME] ** You are hungry.
+[GAME] Sua cópia pegou: dirk.
+[GAME] Sua cópia pegou: potion of strength.
+AUTOTESTE EVENTO andar 29 (7): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] Sua cópia pegou: scroll of remove curse.
+[GAME] Sua cópia pegou: 3x scroll of upgrade.
+[GAME] Sua cópia pegou: wand of prismatic light.
+[GAME] Sua cópia pegou: ring of sharpshooting.
+[GAME] Sua cópia pegou: 2x potion of liquid flame.
+[GAME] Sua cópia pegou: 6x throwing spear.
+[GAME] Sua cópia pegou: longsword.
+[GAME] Sua cópia pegou: cloth armor.
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] In a blink of an eye you were teleported to another location of the level.
+[GAME] ** You noticed something.
+[GAME] -- Prison Guard: "Get over here!" 
+[GAME] You collect the dewdrop into your waterskin.
+[GAME] You collect the dewdrop into your waterskin.
+[GAME] You picked up: leather armor of multiplicity.
+AUTOTESTE EVENTO andar 29 (7): mochila cheia: largou leather armor of multiplicity
+[GAME] You defeated prison guard.
+[GAME] You collect the dewdrop into your waterskin.
+[GAME] ++ Your waterskin is full!
+[GAME] Sua cópia pegou: banana.
+[GAME] You already have full health.
+[GAME] You already have full health.
+[GAME] ** Potion of purity freezes!
+[GAME] You feel uncommon freshness in the air.
+[GAME] Sua cópia pegou: scroll of NAUDIZ.
+[GAME] Sua cópia vestiu: leather armor of multiplicity.
+[GAME] Sua cópia pegou: leather armor of multiplicity.
+[GAME] Sua cópia equipou: shortsword.
+[GAME] Sua cópia pegou: shortsword.
+[GAME] Sua cópia pegou: cloth armor.
+[GAME] Sua cópia pegou: longsword.
+[GAME] Sua cópia pegou: 6x throwing spear.
+[GAME] Sua cópia pegou: 2x potion of liquid flame.
+[GAME] Sua cópia pegou: ring of sharpshooting.
+[GAME] Sua cópia pegou: wand of prismatic light.
+[GAME] Sua cópia pegou: 3x scroll of upgrade.
+[GAME] Sua cópia pegou: scroll of remove curse.
+[GAME] Sua cópia pegou: potion of strength.
+[GAME] Sua cópia pegou: dirk.
+[GAME] Sua cópia pegou: plate armor.
+[GAME] Sua cópia pegou: ring of energy.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] In a blink of an eye you were teleported to another location of the level.
+[GAME] Sua cópia pegou: leather armor.
+[GAME] You hear something die in the distance.
+AUTOTESTE EVENTO andar 29 (7): jogou potion of toxic gas em prison guard
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ** Você ouve um chiado de gás...
+[GAME] You defeated Tengu's Shadow Copy.
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] You picked up: kunai.
+AUTOTESTE EVENTO andar 29 (7): mochila cheia: largou kunai
+[GAME] You picked up: two bombs.
+[GAME] Sua cópia pegou: maçã verde.
+[GAME] Sua cópia pegou: melancia.
+[GAME] You picked up: scimitar.
+AUTOTESTE EVENTO andar 29 (7): mochila cheia: largou displacing scimitar
+[GAME] ** Você ouve um chiado de gás...
+[GAME] @@ You descend to floor 30.
+AUTOTESTE JOGADOR andar=29 nome=7 nivel=16 vida=105 turnos=444 mortos=16 dado=779 tomado=43 mortes=0 itens=35 ouro=1655 seg=10
+AUTOTESTE EVENTO andar 30 (8): foi ao povoado Carn Dubh
+[GAME] @@ You return to floor Carn Dubh.
+AUTOTESTE JOGADOR andar=30 nome=8 nivel=16 vida=105 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1655 seg=0
+[GAME] ++ Você recebeu: scroll of upgrade
+AUTOTESTE EVENTO andar 0 (CarnDubh): CUMPRIU missão de Morag, a Coveira
+AUTOTESTE EVENTO andar 0 (CarnDubh): mochila cheia: largou mail armor of multiplicity
+AUTOTESTE EVENTO andar 0 (CarnDubh): voltou do povoado
+[GAME] @@ You return to floor 30.
+AUTOTESTE JOGADOR andar=0 nome=CarnDubh nivel=16 vida=105 turnos=9 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1655 seg=0
+AUTOTESTE EVENTO andar 30 (8): voltou para um andar já visitado
+AUTOTESTE EVENTO andar 30 (8): melhorou hand axe para +4
+AUTOTESTE EVENTO andar 30 (8): TRAVOU (não conseguiu chegar à escada (alvo 1444, herói em 474)): desce pela escada
+AUTOTESTE MAPA andar 30 (52x38) herói em 474
+AUTOTESTE ####################################################
+AUTOTESTE ####################################################
+AUTOTESTE ##############.......###############################
+AUTOTESTE ##############.......###############################
+AUTOTESTE ##############.......###############################
+AUTOTESTE ##############.###...###############################
+AUTOTESTE ##????.......#.#.#...###############################
+AUTOTESTE ##????.#####.#.###...###############################
+AUTOTESTE ##????.#####.#.......###########.??..###############
+AUTOTESTE ##????@#######.......###########....?###############
+AUTOTESTE ##????.#########.....###########???..###############
+AUTOTESTE ##????.#########...........#####.????###############
+AUTOTESTE ##????.#.......#...........#####?....###############
+AUTOTESTE ########..<....#..#######..#########################
+AUTOTESTE ########.......#..#..#..#..#.....#..........########
+AUTOTESTE ########.......#..#..#..#..#.###.#..........########
+AUTOTESTE ########.......#..#..#..#..#.#####..........########
+AUTOTESTE ################..#..#..#..#######..........########
+AUTOTESTE ################..#######..#######..........########
+AUTOTESTE ########.......#...........#######..........########
+AUTOTESTE ########.......#...........#######..........########
+AUTOTESTE ########.......#########...#######..........########
+AUTOTESTE ########.......#.?????##.......###..........########
+AUTOTESTE ########...#...#.?????##.#...#.###..........########
+AUTOTESTE ########.......#.??#??##.......###..........########
+AUTOTESTE ########.......#.....?##.......#####################
+AUTOTESTE ########.......#?#...###.#...#.######.....#.########
+AUTOTESTE ################??...?##.......#....#...>.#.########
+AUTOTESTE ################???#??###############.....#.########
+AUTOTESTE ################??????###############.....#.########
+AUTOTESTE #####################################.....##########
+AUTOTESTE #####################################.....#...#...##
+AUTOTESTE #####################################.....#...#...##
+AUTOTESTE ####################################################
+AUTOTESTE ###########################################...#...##
+AUTOTESTE ###########################################...#...##
+AUTOTESTE ####################################################
+AUTOTESTE ####################################################
+[GAME] @@ You return to floor 31.
+[GAME] ** The atmosphere hints that this floor hides many secrets.
+AUTOTESTE JOGADOR andar=30 nome=8 nivel=16 vida=105 turnos=49 mortos=0 dado=14 tomado=0 mortes=0 itens=0 ouro=1655 seg=3
+[GAME] You can't target yourself!
+AUTOTESTE EVENTO andar 31 (9): jogou potion of toxic gas em prison guard
+AUTOTESTE EVENTO andar 31 (9): usou scroll of mirror image contra prison guard
+[GAME] The scroll forms mirror images of you.
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] -- Your worn equipment becomes cursed!
+[GAME] -- Prison Guard: "Get over here!" 
+[GAME] ** You are crippled!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] ++ Carcereiro das Correntes deixou um item bom!
+[GAME] You picked up: ration of food.
+[GAME] Sua cópia pegou: wand of disintegration.
+[GAME] Sua cópia pegou: scroll of upgrade.
+[GAME] Sua cópia vestiu: leather armor of multiplicity.
+[GAME] Sua cópia pegou: leather armor of multiplicity.
+[GAME] Sua cópia pegou: shortsword.
+[GAME] Sua cópia pegou: melancia.
+[GAME] ** Potion of healing freezes!
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] ** You are blinded!
+[GAME] You picked up: leather armor of multiplicity.
+[GAME] ** You noticed something.
+AUTOTESTE EVENTO andar 31 (9): ABRIU porta trancada
+[GAME] You picked up: scroll of remove curse.
+AUTOTESTE EVENTO andar 31 (9): leu Remover Maldição
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 31 (9): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] Sua cópia pegou: melancia.
+[GAME] Sua cópia pegou: shortsword.
+[GAME] Sua cópia pegou: scroll of upgrade.
+[GAME] Sua cópia pegou: wand of disintegration.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] You already have full health.
+[GAME] Sua cópia pegou: maçã verde.
+[GAME] Sua cópia pegou: leather armor.
+[GAME] Sua cópia pegou: ring of energy.
+[GAME] Sua cópia pegou: plate armor.
+[GAME] You already have full health.
+[GAME] Sua cópia pegou: dirk.
+[GAME] Sua cópia pegou: potion of strength.
+[GAME] Sua cópia pegou: scroll of remove curse.
+[GAME] Sua cópia pegou: 3x scroll of upgrade.
+[GAME] Sua cópia pegou: wand of prismatic light.
+[GAME] Sua cópia pegou: ring of sharpshooting.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] Sua cópia pegou: 2x potion of liquid flame.
+[GAME] Sua cópia pegou: 6x throwing spear.
+[GAME] Sua cópia pegou: longsword.
+[GAME] Sua cópia pegou: cloth armor.
+[GAME] Sua cópia pegou: scroll of NAUDIZ.
+[GAME] Sua cópia pegou: banana.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] -- Your worn equipment becomes cursed!
+[GAME] In a blink of an eye you were teleported to another location of the level.
+AUTOTESTE EVENTO andar 31 (9): trocou de arma: wayward hand axe -> staff of magic missile +2
+[GAME] ** You can't remove a cursed item!
+AUTOTESTE EVENTO andar 31 (9): o jogo não deixou usar staff of magic missile
+[GAME] @@ Badge unlocked: Rogue Unlocked! (Unlock the Rogue by performing 10 surprise attacks in one game).
+[GAME] You defeated DM-100.
+[GAME] ** You are paralysed!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] Sua cópia pegou: potion of invisibility.
+[GAME] Sua cópia pegou: scroll of identify.
+[GAME] You picked up: scroll of terror.
+AUTOTESTE EVENTO andar 31 (9): TRAVOU (não conseguiu chegar à escada (alvo 194, herói em 842)): desce pela escada
+AUTOTESTE MAPA andar 31 (35x45) herói em 842
+AUTOTESTE ###################################
+AUTOTESTE ###################################
+AUTOTESTE #################.....#############
+AUTOTESTE #################.....#############
+AUTOTESTE #################.....#############
+AUTOTESTE ##########?????.#..>..#.....#######
+AUTOTESTE ##########?????.#.....#.....#######
+AUTOTESTE ##########?????.#.....#.....#######
+AUTOTESTE ##########???...#.....#.....#######
+AUTOTESTE #############.#####################
+AUTOTESTE #############....####....##########
+AUTOTESTE ################.#######.##########
+AUTOTESTE ################.##################
+AUTOTESTE ################.#.........########
+AUTOTESTE ################.#....##...########
+AUTOTESTE ##################....##...########
+AUTOTESTE ##################.##......########
+AUTOTESTE ##################.##...##.########
+AUTOTESTE ##################......##.########
+AUTOTESTE #############........##....########
+AUTOTESTE #############.####.?.##....#.######
+AUTOTESTE ##..#..#....#.####.........#.######
+AUTOTESTE ##..#..#....######.....#####.######
+AUTOTESTE ##..#.......###........#####.######
+AUTOTESTE ##@.#.......###........#####.######
+AUTOTESTE ##..####..#####..####..#...#.######
+AUTOTESTE ##.....#....###..#..#..#...#.######
+AUTOTESTE ##.....#....###..#..#..############
+AUTOTESTE ##..#.......###..#..#..#.....######
+AUTOTESTE ##..#.......###..#..#..#.....######
+AUTOTESTE ##..#..#....###..####..#.....######
+AUTOTESTE ###############........#.<...######
+AUTOTESTE ###############........#.....######
+AUTOTESTE ########################.....######
+AUTOTESTE ###################################
+AUTOTESTE ############################.....##
+AUTOTESTE ############################.....##
+AUTOTESTE ############################.....##
+AUTOTESTE ############################.....##
+AUTOTESTE ############################.....##
+AUTOTESTE ############################.....##
+AUTOTESTE ############################.....##
+AUTOTESTE ############################.....##
+AUTOTESTE ###################################
+AUTOTESTE ###################################
+[GAME] @@ You return to floor 32.
+AUTOTESTE JOGADOR andar=31 nome=9 nivel=17 vida=111 turnos=225 mortos=7 dado=372 tomado=2 mortes=0 itens=4 ouro=1655 seg=7
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] -- Prison Guard: "Get over here!" 
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] ** You are blinded!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] ** You are paralysed!
+[GAME] ++ Grass erupts around you!
+[GAME] ** You smell burning...
+[GAME] ** You can't move!
+[GAME] The flask shatters and the liquid splashes harmlessly.
+AUTOTESTE EVENTO andar 32 (9a): trocou de arma: wayward hand axe -> staff of magic missile +2
+[GAME] ** You can't remove a cursed item!
+AUTOTESTE EVENTO andar 32 (9a): o jogo não deixou usar staff of magic missile
+[GAME] You defeated prison guard.
+[GAME] You picked up: banana.
+AUTOTESTE EVENTO andar 32 (9a): TRAVOU (não achou a escada para 9b): desce pela escada
+AUTOTESTE MAPA andar 32 (32x32) herói em 398
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ###############.################
+AUTOTESTE ##########...........###########
+AUTOTESTE ##########....@......###########
+AUTOTESTE ##########...........###########
+AUTOTESTE ###############.################
+AUTOTESTE ###############.################
+AUTOTESTE ###############.################
+AUTOTESTE ###############.################
+AUTOTESTE ###############.################
+AUTOTESTE ###############.################
+AUTOTESTE ##########.....<....Z###########
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+[GAME] @@ You return to floor 33.
+[GAME] ** The smell of vegetation is thick in the air.
+AUTOTESTE JOGADOR andar=32 nome=9a nivel=17 vida=111 turnos=65 mortos=4 dado=205 tomado=6 mortes=0 itens=1 ouro=1655 seg=2
+[GAME] In a blink of an eye you were teleported to another location of the level.
+[GAME] Sua cópia pegou: Crystal key.
+AUTOTESTE EVENTO andar 33 (9b): trocou de arma: wayward hand axe -> staff of magic missile +2
+[GAME] ** You can't remove a cursed item!
+AUTOTESTE EVENTO andar 33 (9b): o jogo não deixou usar staff of magic missile
+[GAME] Sua cópia pegou: 3x bolas.
+[GAME] You picked up: potion of levitation.
+[GAME] Sua cópia pegou: scroll of magic mapping.
+AUTOTESTE EVENTO andar 33 (9b): usou a Runa de Teleporte (50ª vez)
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] You defeated Haunted Corpse.
+[GAME] -- Ghostly Guard: "ghostlyguard.death_yell" 
+[GAME] Sua cópia pegou: abacaxi.
+[GAME] Sua cópia pegou: iron key.
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] -- Ghostly Guard: "ghostlyguard.death_yell" 
+[GAME] Sua cópia pegou: iron key.
+[GAME] Sua cópia pegou: Crystal key.
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] ** You are hungry.
+[GAME] Sua cópia pegou: dewdrop.
+AUTOTESTE EVENTO andar 33 (9b): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] Sua cópia pegou: scroll of TIWAZ.
+[GAME] ** You can't move!
+[GAME] Sua cópia pegou: Crystal key.
+[GAME] Sua cópia pegou: iron key.
+[GAME] Sua cópia pegou: abacaxi.
+[GAME] Sua cópia pegou: ration of food.
+[GAME] Sua cópia destrancou uma porta.
+[GAME] Sua cópia pegou: timekeeper's hourglass.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] @@ You descend to floor 34.
+[GAME] ** The smell of vegetation is thick in the air.
+AUTOTESTE JOGADOR andar=33 nome=9b nivel=17 vida=111 turnos=147 mortos=9 dado=410 tomado=27 mortes=0 itens=1 ouro=1655 seg=4
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+AUTOTESTE EVENTO andar 34 (9c): trocou de arma: wayward hand axe -> staff of magic missile +2
+[GAME] ** You can't remove a cursed item!
+AUTOTESTE EVENTO andar 34 (9c): o jogo não deixou usar staff of magic missile
+[GAME] -- Ghostly Guard: "ghostlyguard.death_yell" 
+[GAME] ** You noticed something.
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You picked up: timekeeper's hourglass.
+[GAME] Sua cópia pegou: ration of food.
+[GAME] Sua cópia pegou: ration of food.
+[GAME] Sua cópia pegou: abacaxi.
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] ** You are paralysed!
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] ** You are paralysed!
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] Sua cópia pegou: sai.
+[GAME] Sua cópia pegou: scroll of identify.
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] Sua cópia pegou: iron key.
+[GAME] Sua cópia destrancou uma porta.
+[GAME] You defeated skeleton.
+[GAME] ** You can't move!
+[GAME] ** Potion of levitation freezes!
+[GAME] ** You catch fire!
+[GAME] You defeated necromancer's skeleton.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge unlocked: Expert Adventurer (Reach level 18).
+[GAME] -- Ghostly Guard: "ghostlyguard.death_yell" 
+[GAME] You defeated Ghostly Guard.
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] You picked up: scroll of identify.
+[GAME] Sua cópia pegou: potion of liquid flame.
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] Sua cópia pegou: banana.
+[GAME] Sua cópia pegou: sai.
+[GAME] Sua cópia pegou: abacaxi.
+[GAME] Sua cópia pegou: 2x ration of food.
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] ++ Sua cópia te entregou 5 itens.
+AUTOTESTE EVENTO andar 34 (9c): mochila cheia: largou leather armor of multiplicity
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] ++ +3 fragmentos.
+[GAME] ++ +12 fragmentos.
+AUTOTESTE EVENTO andar 34 (9c): desmontou itens: +15 fragmentos (tem 46)
+[GAME] Sua cópia vestiu: leather armor of multiplicity.
+[GAME] Sua cópia pegou: leather armor of multiplicity.
+[GAME] Sua cópia pegou: potion of liquid flame.
+[GAME] Sua cópia pegou: potion of liquid flame.
+[GAME] Sua cópia pegou: 4x energy crystal.
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] -- Ghostly Guard: "ghostlyguard.death_yell" 
+[GAME] You already have full health.
+[GAME] You already have full health.
+AUTOTESTE EVENTO andar 34 (9c): TRAVOU (não conseguiu chegar à escada (alvo 571, herói em 663)): desce pela escada
+AUTOTESTE MAPA andar 34 (24x40) herói em 663
+AUTOTESTE ########################
+AUTOTESTE ########################
+AUTOTESTE ########??????##########
+AUTOTESTE ########??????##########
+AUTOTESTE ########??????##########
+AUTOTESTE ########??????##########
+AUTOTESTE ########??????##########
+AUTOTESTE ##.....#.....?##########
+AUTOTESTE ##.....#####.###########
+AUTOTESTE ##..<..#...#.###########
+AUTOTESTE ##.....#.?.#.###########
+AUTOTESTE ##.....#...#.###########
+AUTOTESTE #####.##################
+AUTOTESTE #####..........#########
+AUTOTESTE #####..........#....####
+AUTOTESTE #####....##....#.....###
+AUTOTESTE #####....##....#.....###
+AUTOTESTE #####..##..##..#.....###
+AUTOTESTE #####..##..##..#.....###
+AUTOTESTE #####....##....#.....###
+AUTOTESTE #####....##....#.....###
+AUTOTESTE #####..........#########
+AUTOTESTE #####.................##
+AUTOTESTE ################...>..##
+AUTOTESTE ########.#######......##
+AUTOTESTE #################.######
+AUTOTESTE ######..........#.######
+AUTOTESTE ######.........@#.######
+AUTOTESTE ######..######....######
+AUTOTESTE ######..#....#..#...####
+AUTOTESTE ######..#.......########
+AUTOTESTE ######..#....#..#.....##
+AUTOTESTE ######..######..#.....##
+AUTOTESTE ######..........#.....##
+AUTOTESTE ######..........#.....##
+AUTOTESTE #################.....##
+AUTOTESTE #################.....##
+AUTOTESTE #################.....##
+AUTOTESTE ########################
+AUTOTESTE ########################
+[GAME] ++ Um mercador viajante está neste andar.
+[GAME] @@ You return to floor 35.
+AUTOTESTE JOGADOR andar=34 nome=9c nivel=18 vida=116 turnos=243 mortos=15 dado=879 tomado=38 mortes=0 itens=8 ouro=1655 seg=8
+AUTOTESTE EVENTO andar 35 (9d): comprou elixir of might por 900
+[GAME] ** You catch fire!
+[GAME] ** Scroll of recharging burns up!
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] ** You are hungry.
+[GAME] -- Ghostly Guard: "ghostlyguard.death_yell" 
+[GAME] Sua cópia pegou: potion of toxic gas.
+[GAME] Sua cópia pegou: 3x heavy boomerang.
+AUTOTESTE EVENTO andar 35 (9d): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] Sua cópia pegou: Crystal key.
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+AUTOTESTE EVENTO andar 35 (9d): trocou de arma: wayward hand axe -> staff of magic missile +2
+[GAME] ** You can't remove a cursed item!
+AUTOTESTE EVENTO andar 35 (9d): o jogo não deixou usar staff of magic missile
+[GAME] -- Ghostly Guard: "ghostlyguard.death_yell" 
+[GAME] You defeated Ghostly Guard.
+[GAME] Sua cópia pegou: potion of toxic gas.
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] ** Potion of healing freezes!
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] Sua cópia pegou: potion of toxic gas.
+[GAME] Sua cópia pegou: iron key.
+[GAME] In a blink of an eye you were teleported to another location of the level.
+AUTOTESTE EVENTO andar 35 (9d): jogou potion of liquid flame em necromancer
+[GAME] ** You catch fire!
+[GAME] ** Frozen carpaccio burns up!
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] You defeated necromancer's skeleton.
+[GAME] You defeated Haunted Corpse.
+[GAME] ++ Senhor dos Ossos deixou um item bom!
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] Sua cópia pegou: wand of corrosion.
+[GAME] Sua cópia pegou: potion of frost.
+[GAME] Sua cópia pegou: 152x gold.
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] You picked up: leather armor of multiplicity.
+[GAME] Sua cópia pegou: iron key.
+[GAME] Sua cópia pegou: potion of toxic gas.
+[GAME] Sua cópia pegou: Crystal key.
+[GAME] Sua cópia pegou: 3x heavy boomerang.
+[GAME] Sua cópia pegou: 4x energy crystal.
+[GAME] Sua cópia pegou: 2x potion of liquid flame.
+[GAME] You already have full health.
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] Sua cópia destrancou uma porta.
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] Sua cópia destrancou uma porta.
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] Sua cópia pegou: ring of tenacity.
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] -- Ghostly Guard: "ghostlyguard.death_yell" 
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] Sua cópia pegou: potion of frost.
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] ** You catch fire!
+[GAME] ++ Sua cópia te entregou 6 itens.
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] @@ You descend to floor 36.
+[GAME] ** You can hear enemies moving in the darkness.
+AUTOTESTE JOGADOR andar=35 nome=9d nivel=18 vida=116 turnos=209 mortos=15 dado=779 tomado=22 mortes=0 itens=9 ouro=907 seg=6
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+AUTOTESTE EVENTO andar 36 (9e): jogou potion of toxic gas em Senhor dos Ossos
+[GAME] ++ Senhor dos Ossos deixou um item bom!
+[GAME] Sua cópia vestiu: leather armor of brimstone.
+[GAME] Sua cópia pegou: leather armor of brimstone.
+[GAME] Sua cópia pegou: potion of frost.
+[GAME] Sua cópia pegou: torch.
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+AUTOTESTE EVENTO andar 36 (9e): jogou potion of liquid flame em necromancer
+[GAME] ** You catch fire!
+AUTOTESTE EVENTO andar 36 (9e): jogou potion of liquid flame em necromancer
+[GAME] ** You catch fire!
+[GAME] ** Scroll of identify burns up!
+[GAME] ** Scroll of identify burns up!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] In a blink of an eye you were teleported to another location of the level.
+[GAME] ** You catch fire!
+[GAME] ** Scroll of rage burns up!
+[GAME] -- Ghostly Guard: "ghostlyguard.death_yell" 
+[GAME] You defeated Ghostly Guard.
+[GAME] ** As fendas no chão estão esquentando...
+AUTOTESTE EVENTO andar 36 (9e): trocou de arma: wayward hand axe -> staff of magic missile +2
+[GAME] ** You can't remove a cursed item!
+AUTOTESTE EVENTO andar 36 (9e): o jogo não deixou usar staff of magic missile
+[GAME] ** Scroll of terror burns up!
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] ** You are melting!
+[GAME] ** You noticed something.
+AUTOTESTE EVENTO andar 36 (9e): leu Teleporte para fugir de skeleton
+[GAME] In a blink of an eye you were teleported to another location of the level.
+AUTOTESTE EVENTO andar 36 (9e): leu scroll of terror contra skeleton
+[GAME] The scroll emits a brilliant flash of red light and the monsters flee!
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 36 (9e): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] ** You are paralysed!
+[GAME] You hear something die in the distance.
+[GAME] ** You catch fire!
+[GAME] ** You are paralysed!
+[GAME] ** Scroll of rage burns up!
+[GAME] ** Scroll of identify burns up!
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 36 (9e): MORREU (nível 18, perto de wraith, fazendo luta com wraith, Wraith Wraith TormentedSpirit gás:Fire Log Tenacity Might Recharging Burning chão:9)
+[GAME] You defeated wraith.
+[GAME] ** Scroll of identify burns up!
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 36 (9e): MORREU (nível 18, perto de wraith, fazendo luta com wraith, Wraith TormentedSpirit Log Tenacity Might Recharging WaywardBuff chão:9)
+[GAME] You defeated wraith.
+[GAME] You picked up: gold.
+[GAME] Sua cópia pegou: heavy boomerang.
+[GAME] Sua cópia pegou: 215x gold.
+[GAME] -- Ghostly Guard: "ghostlyguard.death_yell" 
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] Sua cópia pegou: 159x gold.
+[GAME] ** You are melting!
+[GAME] ** You are melting!
+[GAME] You defeated skeleton.
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] Sua cópia pegou: 374x gold.
+[GAME] Sua cópia pegou: heavy boomerang.
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] ** Não há espaço para invocar.
+[GAME] -- Ghostly Guard: "ghostlyguard.death_yell" 
+[GAME] Sua cópia pegou: heavy boomerang.
+[GAME] You picked up: leather armor of brimstone.
+[GAME] Sua cópia pegou: torch.
+[GAME] You picked up: pasty.
+[GAME] Sua cópia pegou: potion of frost.
+[GAME] Sua cópia pegou: arcane stylus.
+[GAME] Sua cópia pegou: potion of experience.
+[GAME] Sua cópia pegou: iron key.
+[GAME] Sua cópia pegou: potion of paralytic gas.
+[GAME] Sua cópia pegou: 153x gold.
+[GAME] Sua cópia pegou: potion of haste.
+[GAME] You defeated skeleton.
+[GAME] Sua cópia destrancou uma porta.
+[GAME] Sua cópia bebeu: potion of haste.
+[GAME] ** You are melting!
+[GAME] ** You are melting!
+[GAME] You hear something die in the distance.
+[GAME] You hear something die in the distance.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 36 (9e): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] You defeated skeleton.
+[GAME] ** You catch fire!
+[GAME] ** Scroll of identify burns up!
+[GAME] ** Scroll of identify burns up!
+[GAME] @@ Badge unlocked: Grandmaster Monster Hunter (Defeat 500 enemies in one game).
+[GAME] Sua cópia pegou: potion of healing.
+[GAME] Sua cópia pegou: 153x gold.
+[GAME] Sua cópia pegou: arcane stylus.
+[GAME] Sua cópia pegou: potion of frost.
+[GAME] Sua cópia pegou: torch.
+[GAME] Sua cópia pegou: heavy boomerang.
+[GAME] Sua cópia pegou: 374x gold.
+[GAME] Sua cópia pegou: potion of paralytic gas.
+[GAME] Sua cópia pegou: potion of experience.
+[GAME] Sua cópia pegou: heavy boomerang.
+[GAME] Sua cópia pegou: scale armor of metabolism.
+[GAME] ++ Sua cópia te entregou 8 itens.
+AUTOTESTE EVENTO andar 36 (9e): bebeu potion of experience
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ** You are melting!
+[GAME] Sua cópia vestiu: mail armor of viscosity.
+[GAME] Sua cópia pegou: mail armor of viscosity.
+[GAME] You defeated Carcereiro Incendiário.
+[GAME] Sua cópia pegou: 2x heavy boomerang.
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] @@ You descend to floor 37.
+AUTOTESTE JOGADOR andar=36 nome=9e nivel=20 vida=128 turnos=495 mortos=41 dado=1769 tomado=250 mortes=2 itens=16 ouro=1626 seg=16
+[GAME] Sua cópia bebeu: potion of healing.
+AUTOTESTE EVENTO andar 37 (9f): jogou potion of frost em skeleton
+[GAME] Sua cópia pegou: 198x gold.
+[GAME] ** You are melting!
+[GAME] ** You are melting!
+[GAME] ** You are melting!
+[GAME] ** You are paralysed!
+[GAME] Sua cópia vestiu: mail armor of viscosity.
+[GAME] Sua cópia pegou: mail armor of viscosity.
+[GAME] Sua cópia pegou: 198x gold.
+[GAME] Sua cópia pegou: scroll of teleportation.
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You picked up: mail armor of viscosity.
+[GAME] You picked up: mail armor.
+[GAME] You defeated wraith.
+AUTOTESTE EVENTO andar 37 (9f): trocou de arma: wayward hand axe -> staff of magic missile +2
+[GAME] ** You can't remove a cursed item!
+AUTOTESTE EVENTO andar 37 (9f): o jogo não deixou usar staff of magic missile
+[GAME] Sua cópia pegou: scroll of identify.
+[GAME] Sua cópia pegou: potion of healing.
+[GAME] Sua cópia pegou: 132x gold.
+[GAME] Sua cópia pegou: 198x gold.
+[GAME] Sua cópia pegou: scroll of teleportation.
+[GAME] Sua cópia pegou: 2x heavy boomerang.
+[GAME] You defeated wraith.
+[GAME] Sua cópia pegou: stone of clairvoyance.
+[GAME] Sua cópia equipou: runic blade.
+[GAME] Sua cópia pegou: runic blade.
+[GAME] ** You are paralysed!
+[GAME] Sua cópia bebeu: potion of healing.
+[GAME] ** You catch fire!
+[GAME] -- Ghostly Guard: "ghostlyguard.death_yell" 
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+AUTOTESTE EVENTO andar 37 (9f): jogou potion of paralytic gas em necromancer
+[GAME] ** You are paralysed!
+[GAME] ** You can't move!
+[GAME] ** You are paralysed!
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 37 (9f): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] You defeated necromancer's skeleton.
+[GAME] ** You can't move!
+[GAME] ** You are paralysed!
+[GAME] Sua cópia pegou: iron key.
+[GAME] ** Potion of purity freezes!
+[GAME] You feel uncommon freshness in the air.
+[GAME] Sua cópia pegou: 181x gold.
+[GAME] ** You are paralysed!
+[GAME] Sua cópia pegou: 181x gold.
+[GAME] Sua cópia pegou: 191x gold.
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You picked up: runic blade.
+[GAME] You picked up: gold.
+AUTOTESTE EVENTO andar 37 (9f): TRAVOU (não achou a escada para 9g): desce pela escada
+AUTOTESTE MAPA andar 37 (32x32) herói em 679
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ############.###################
+AUTOTESTE ##########....##################
+AUTOTESTE ##########....##################
+AUTOTESTE ##########.....#################
+AUTOTESTE ##########.....#######......####
+AUTOTESTE ###.....####.#.######.......####
+AUTOTESTE ###............#............####
+AUTOTESTE ###.....####.....######.########
+AUTOTESTE ###.....####.#...######.########
+AUTOTESTE ###.....####.....######.########
+AUTOTESTE #######.####.....######.########
+AUTOTESTE #######.####.#.########.########
+AUTOTESTE #######.####.#..#######.########
+AUTOTESTE #####....###.#..####...<...#####
+AUTOTESTE #####..@...................#####
+AUTOTESTE #####....###.....###Z......#####
+AUTOTESTE ############.....###############
+AUTOTESTE ############.....###############
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+[GAME] @@ You return to floor 38.
+[GAME] ** The atmosphere hints that this floor hides many secrets.
+AUTOTESTE JOGADOR andar=37 nome=9f nivel=20 vida=128 turnos=315 mortos=40 dado=426 tomado=104 mortes=0 itens=3 ouro=1998 seg=11
+[GAME] ** You catch fire!
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 38 (9g): MORREU (nível 20, perto de ninguém, fazendo explorar, gás:Fire Log Tenacity Might Burning RockArmor chão:2)
+AUTOTESTE EVENTO andar 38 (9g): trocou de arma: wayward hand axe -> staff of magic missile +2
+[GAME] ** You can't remove a cursed item!
+AUTOTESTE EVENTO andar 38 (9g): o jogo não deixou usar staff of magic missile
+AUTOTESTE EVENTO andar 38 (9g): trocou de arma: wayward hand axe -> runic blade +1
+[GAME] ** You can't remove a cursed item!
+AUTOTESTE EVENTO andar 38 (9g): o jogo não deixou usar runic blade
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 38 (9g): MORREU (nível 20, perto de Fighter, fazendo luta com Fighter, CustomMob gás:Fire Log Tenacity Might Burning WaywardBuff chão:20)
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 38 (9g): MORREU (nível 20, perto de Fighter, fazendo luta com Fighter, CustomMob Log Tenacity Might Burning chão:20)
+[GAME] You defeated Fighter.
+[GAME] -- Your worn equipment becomes cursed!
+[GAME] ** Potion of levitation freezes!
+[GAME] You defeated necromancer's skeleton.
+[GAME] You defeated necromancer's skeleton.
+[GAME] Sua cópia pegou: iron key.
+[GAME] Sua cópia destrancou uma porta.
+[GAME] Sua cópia pegou: 151x gold.
+[GAME] Sua cópia pegou: 175x gold.
+[GAME] Sua cópia pegou: seed of swiftthistle.
+[GAME] Sua cópia pegou: 203x gold.
+[GAME] Sua cópia pegou: 3x bolas.
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] ** You are paralysed!
+[GAME] ** Não há espaço para invocar.
+[GAME] ** You are paralysed!
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] Sua cópia pegou: ration of food.
+[GAME] You defeated Master.
+[GAME] Sua cópia pegou: 203x gold.
+[GAME] Sua cópia pegou: 3x bolas.
+[GAME] Sua cópia pegou: potion of healing.
+[GAME] Sua cópia pegou: seed of swiftthistle.
+[GAME] Sua cópia pegou: ration of food.
+AUTOTESTE EVENTO andar 38 (9g): TRAVOU (não conseguiu chegar à escada (alvo 750, herói em 443)): desce pela escada
+AUTOTESTE MAPA andar 38 (51x43) herói em 443
+AUTOTESTE ###################################################
+AUTOTESTE ###################################################
+AUTOTESTE ###########################.....?.#################
+AUTOTESTE ###########################.......#################
+AUTOTESTE ###########################..###..#################
+AUTOTESTE ###########################....#..#################
+AUTOTESTE ###########################....#..#################
+AUTOTESTE ###########################....#..#.###############
+AUTOTESTE ###################################@###############
+AUTOTESTE ###########################...........#############
+AUTOTESTE ###########################.#######################
+AUTOTESTE ###########################.#######......##########
+AUTOTESTE ###########################.#######......##########
+AUTOTESTE ##########.....############...#####......##########
+AUTOTESTE ##########..#..##############.#####.>....##########
+AUTOTESTE ##########.....#...............####......##########
+AUTOTESTE ################...............####......##########
+AUTOTESTE ################...###.........####################
+AUTOTESTE ################...###....###..#....#......########
+AUTOTESTE ########..#....#...###....###..#.####.?....########
+AUTOTESTE ########.......#..........###..######.??...########
+AUTOTESTE ########.......#...............######???..?########
+AUTOTESTE ########..#....#...............######??????########
+AUTOTESTE ###########..###..###..........######??????########
+AUTOTESTE ########..#.......###....###...######??????########
+AUTOTESTE ########..........###....###...####################
+AUTOTESTE ########.................###...####################
+AUTOTESTE ################...............####################
+AUTOTESTE ##........######...............##.#...#....#.#...##
+AUTOTESTE ##..<.....#############.#########.#.#####.##...#.##
+AUTOTESTE ##........#................#....#.#..#..#..#.######
+AUTOTESTE ##########################.#....#...##..#........##
+AUTOTESTE ############################....##...##.#.#########
+AUTOTESTE ############################....#..#.#..#..#.#...##
+AUTOTESTE ############################....#..#....##.#.#.####
+AUTOTESTE #######################################..........##
+AUTOTESTE #################################.......#.#.#######
+AUTOTESTE ###################################.#####.#......##
+AUTOTESTE #################################.......#####.#..##
+AUTOTESTE #################################.##.##...#.#.#.###
+AUTOTESTE #################################..#.#..#.#...#..##
+AUTOTESTE ###################################################
+AUTOTESTE ###################################################
+[GAME] @@ You return to floor 39.
+AUTOTESTE JOGADOR andar=38 nome=9g nivel=20 vida=128 turnos=176 mortos=20 dado=1122 tomado=108 mortes=3 itens=0 ouro=2324 seg=6
+AUTOTESTE EVENTO andar 39 (9h): trocou de arma: wayward hand axe -> staff of magic missile +2
+[GAME] ** You can't remove a cursed item!
+AUTOTESTE EVENTO andar 39 (9h): o jogo não deixou usar staff of magic missile
+AUTOTESTE EVENTO andar 39 (9h): trocou de arma: wayward hand axe -> runic blade +1
+[GAME] ** You can't remove a cursed item!
+AUTOTESTE EVENTO andar 39 (9h): o jogo não deixou usar runic blade
+[GAME] ** You catch fire!
+[GAME] In a blink of an eye you were teleported to another location of the level.
+[GAME] ** You are blinded!
+[GAME] ++ Poder novo liberado: Pacto de Sangue. Toque em Sino dos Pactos para usar.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] You defeated necromancer.
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] ** You are paralysed!
+[GAME] Sua cópia pegou: potion of frost.
+[GAME] Sua cópia pegou: flashbang.
+[GAME] ** As fendas no chão estão esquentando...
+AUTOTESTE EVENTO andar 39 (9h): usou o poder Pacto de Sangue pela primeira vez
+[GAME] You defeated Fighter.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 39 (9h): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] Sua cópia pegou: ração de suprimento.
+[GAME] Sua cópia pegou: iron key.
+[GAME] ++ Sua cópia te entregou 2 itens.
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] In a blink of an eye you were teleported to another location of the level.
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] You picked up: gold.
+[GAME] In a blink of an eye you were teleported to another location of the level.
+[GAME] Sua cópia pegou: 225x gold.
+[GAME] Sua cópia pegou: iron key.
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] Sua cópia pegou: flashbang.
+[GAME] Sua cópia pegou: 180x gold.
+[GAME] Sua cópia pegou: potion of healing.
+[GAME] ** You noticed something.
+[GAME] Sua cópia pegou: seed of earthroot.
+[GAME] ** You catch fire!
+[GAME] Sua cópia pegou: arcane stylus.
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] @@ You descend to floor 40.
+AUTOTESTE JOGADOR andar=39 nome=9h nivel=21 vida=133 turnos=63 mortos=16 dado=676 tomado=27 mortes=0 itens=1 ouro=2541 seg=2
+[GAME] ** You are melting!
+[GAME] Sua cópia pegou: maçã verde.
+[GAME] ** You are melting!
+[GAME] In a blink of an eye you were teleported to another location of the level.
+AUTOTESTE EVENTO andar 40 (9i): trocou de arma: wayward hand axe -> staff of magic missile +2
+[GAME] ** You can't remove a cursed item!
+AUTOTESTE EVENTO andar 40 (9i): o jogo não deixou usar staff of magic missile
+AUTOTESTE EVENTO andar 40 (9i): trocou de arma: wayward hand axe -> runic blade +1
+[GAME] ** You can't remove a cursed item!
+AUTOTESTE EVENTO andar 40 (9i): o jogo não deixou usar runic blade
+[GAME] Sua cópia pegou: ration of food.
+[GAME] A hidden ooze trap activates!
+[GAME] Sua cópia pegou: banana.
+[GAME] Sua cópia pegou: seed of swiftthistle.
+[GAME] ** You noticed something.
+[GAME] ** You are melting!
+[GAME] You defeated swarm of flies.
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] Sua cópia pegou: 405x gold.
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] Sua cópia pegou: ration of food.
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] Sua cópia pegou: arcane stylus.
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] Sua cópia pegou: iron key.
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] Sua cópia pegou: scroll of NAUDIZ.
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] Sua cópia pegou: iron key.
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] Sua cópia pegou: potion of healing.
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] ** Não há espaço para invocar.
+[GAME] Sua cópia bebeu: potion of healing.
+[GAME] Sua cópia bebeu: potion of healing.
+[GAME] Sua cópia pegou: seed of swiftthistle.
+[GAME] You defeated necromancer's skeleton.
+[GAME] Sua cópia pegou: 203x gold.
+[GAME] Sua cópia pegou: iron key.
+[GAME] Sua cópia pegou: scroll of NAUDIZ.
+[GAME] Sua cópia pegou: banana.
+[GAME] Sua cópia pegou: potion of frost.
+[GAME] Sua cópia pegou: ration of food.
+[GAME] Sua cópia pegou: seed of swiftthistle.
+[GAME] Sua cópia pegou: 3x bolas.
+[GAME] ** You are paralysed!
+[GAME] You defeated necromancer's skeleton.
+[GAME] Sua cópia destrancou uma porta.
+[GAME] Sua cópia pegou: plate armor.
+[GAME] Sua cópia pegou: assassin's blade.
+[GAME] Sua cópia pegou: bomb.
+[GAME] ** You are melting!
+[GAME] Sua cópia pegou: ration of food.
+[GAME] Sua cópia pegou: potion of purity.
+[GAME] ++ Sua cópia te entregou 9 itens.
+[GAME] Sua cópia pegou: iron key.
+AUTOTESTE EVENTO andar 40 (9i): mochila cheia: largou mail armor
+[GAME] ** You noticed something.
+[GAME] Sua cópia pegou: arcane stylus.
+[GAME] Sua cópia vestiu: mail armor.
+[GAME] Sua cópia pegou: mail armor.
+[GAME] ++ Sua cópia te entregou 11 itens.
+AUTOTESTE EVENTO andar 40 (9i): mochila cheia: largou leather armor of multiplicity
+[GAME] Sua cópia vestiu: leather armor of multiplicity.
+[GAME] Sua cópia pegou: leather armor of multiplicity.
+[GAME] Sua cópia pegou: assassin's blade.
+[GAME] Sua cópia pegou: plate armor.
+AUTOTESTE EVENTO andar 40 (9i): mochila cheia: largou scale armor of metabolism
+AUTOTESTE EVENTO andar 40 (9i): ABRIU porta trancada
+[GAME] Sua cópia pegou: 3x bolas.
+[GAME] Sua cópia pegou: scale armor of metabolism.
+[GAME] You picked up: stone of flock.
+[GAME] You picked up: stone of intuition.
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] @@ You descend to floor 41.
+AUTOTESTE JOGADOR andar=40 nome=9i nivel=21 vida=133 turnos=199 mortos=16 dado=959 tomado=51 mortes=0 itens=17 ouro=3149 seg=6
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+AUTOTESTE EVENTO andar 41 (9j): jogou potion of frost em skeleton
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] ** Potion of levitation freezes!
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] You defeated Carcereiro Incendiário.
+[GAME] ** As fendas no chão estão esquentando...
+AUTOTESTE EVENTO andar 41 (9j): trocou de arma: wayward hand axe -> staff of magic missile +2
+[GAME] ** You can't remove a cursed item!
+AUTOTESTE EVENTO andar 41 (9j): o jogo não deixou usar staff of magic missile
+AUTOTESTE EVENTO andar 41 (9j): trocou de arma: wayward hand axe -> runic blade +1
+[GAME] ** You can't remove a cursed item!
+AUTOTESTE EVENTO andar 41 (9j): o jogo não deixou usar runic blade
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] Sua cópia pegou: Crystal key.
+[GAME] ** Potion of purity freezes!
+[GAME] You feel uncommon freshness in the air.
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 41 (9j): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] @@ Badge unlocked: Expert Gourmet (Eat food 30 times in one game).
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] ** You are paralysed!
+[GAME] You hear something die in the distance.
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] ** You catch fire!
+[GAME] ** You can't move!
+[GAME] ** Scroll of transmutation burns up!
+[GAME] In a blink of an eye you were teleported to another location of the level.
+[GAME] ** You are blinded!
+[GAME] Sua cópia pegou: potion of liquid flame.
+[GAME] In a blink of an eye you were teleported to another location of the level.
+[GAME] Sua cópia pegou: Crystal key.
+[GAME] -- Your worn equipment becomes cursed!
+[GAME] Sua cópia pegou: scroll of identify.
+[GAME] Sua cópia pegou: ration of food.
+[GAME] Sua cópia pegou: Crystal key.
+[GAME] ** You are melting!
+[GAME] ** You are blinded!
+[GAME] Sua cópia pegou: iron key.
+[GAME] Sua cópia vestiu: mail armor.
+[GAME] Sua cópia pegou: mail armor.
+[GAME] Sua cópia pegou: Crystal key.
+[GAME] Sua cópia pegou: scale armor of metabolism.
+[GAME] Sua cópia vestiu: leather armor of multiplicity.
+[GAME] Sua cópia pegou: leather armor of multiplicity.
+[GAME] Sua cópia pegou: 3x bolas.
+[GAME] Sua cópia pegou: plate armor.
+[GAME] Sua cópia pegou: assassin's blade.
+[GAME] You defeated necromancer's skeleton.
+[GAME] Sua cópia destrancou uma porta.
+[GAME] You defeated necromancer.
+[GAME] Sua cópia pegou: potion of strength.
+[GAME] Sua cópia pegou: 137x gold.
+[GAME] Sua cópia destrancou uma porta.
+[GAME] Sua cópia pegou: potion of healing.
+[GAME] Sua cópia pegou: potion of purity.
+[GAME] Sua cópia destrancou uma porta.
+[GAME] Sua cópia pegou: scroll of recharging.
+[GAME] Sua cópia destrancou uma porta.
+[GAME] Sua cópia pegou: scroll of transmutation.
+[GAME] ++ Sua cópia te entregou 11 itens.
+AUTOTESTE EVENTO andar 41 (9j): mochila cheia: largou bolas
+AUTOTESTE EVENTO andar 41 (9j): mochila cheia: largou mail armor
+[GAME] Sua cópia pegou: 3x bolas.
+[GAME] -- Your worn equipment becomes cursed!
+[GAME] Sua cópia pegou: scroll of transmutation.
+[GAME] Sua cópia pegou: scroll of recharging.
+[GAME] Sua cópia pegou: potion of purity.
+[GAME] ** You are melting!
+[GAME] Sua cópia pegou: assassin's blade.
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] ** You are melting!
+[GAME] ** You are melting!
+[GAME] Sua cópia pegou: flashbang.
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] ++ Sua cópia te entregou 2 itens.
+AUTOTESTE EVENTO andar 41 (9j): mochila cheia: largou scale armor of metabolism
+AUTOTESTE EVENTO andar 41 (9j): bebeu potion of strength
+[GAME] ++ Newfound strength surges through your body.
+[GAME] Sua cópia vestiu: mail armor.
+[GAME] Sua cópia pegou: mail armor.
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] Sua cópia pegou: scale armor of metabolism.
+AUTOTESTE EVENTO andar 41 (9j): jogou potion of liquid flame em swarm of flies
+[GAME] ** You catch fire!
+[GAME] ** Scroll of identify burns up!
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] Sua cópia bebeu: potion of healing.
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] ** You can't move!
+[GAME] ** You can't move!
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] ** You are melting!
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] ** Não há espaço para invocar.
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 41 (9j): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] Sua cópia vestiu: leather armor of multiplicity.
+[GAME] Sua cópia pegou: leather armor of multiplicity.
+[GAME] Sua cópia pegou: scale armor of metabolism.
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] ** Não há espaço para invocar.
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] You picked up: leather armor of multiplicity.
+[GAME] Sua cópia pegou: scale armor of metabolism.
+[GAME] Sua cópia vestiu: mail armor.
+[GAME] Sua cópia pegou: mail armor.
+[GAME] Sua cópia equipou: assassin's blade.
+[GAME] Sua cópia pegou: assassin's blade.
+[GAME] Sua cópia pegou: potion of purity.
+[GAME] Sua cópia pegou: scroll of recharging.
+[GAME] Sua cópia pegou: scroll of transmutation.
+[GAME] Sua cópia pegou: 3x bolas.
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] @@ You descend to floor 42.
+AUTOTESTE JOGADOR andar=41 nome=9j nivel=21 vida=133 turnos=432 mortos=27 dado=2358 tomado=100 mortes=0 itens=12 ouro=3286 seg=16
+[GAME] ** You are paralysed!
+[GAME] ** You are blinded!
+[GAME] You defeated swarm of flies.
+AUTOTESTE EVENTO andar 42 (9k): trocou de arma: wayward hand axe -> staff of magic missile +2
+[GAME] ** You can't remove a cursed item!
+AUTOTESTE EVENTO andar 42 (9k): o jogo não deixou usar staff of magic missile
+AUTOTESTE EVENTO andar 42 (9k): trocou de arma: wayward hand axe -> runic blade +1
+[GAME] ** You can't remove a cursed item!
+AUTOTESTE EVENTO andar 42 (9k): o jogo não deixou usar runic blade
+[GAME] ++ Grass erupts around you!
+[GAME] ** You smell burning...
+[GAME] ** You can't move!
+[GAME] ** You are paralysed!
+[GAME] Sua cópia vestiu: mail armor.
+[GAME] Sua cópia pegou: mail armor.
+[GAME] Sua cópia equipou: assassin's blade.
+[GAME] Sua cópia pegou: assassin's blade.
+[GAME] Sua cópia pegou: 3x bolas.
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+AUTOTESTE EVENTO andar 42 (9k): TRAVOU (não achou a escada para 9l): desce pela escada
+AUTOTESTE MAPA andar 42 (32x32) herói em 455
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ###############.################
+AUTOTESTE ####.......................#####
+AUTOTESTE ####.......................#####
+AUTOTESTE ####.......................#####
+AUTOTESTE ####.......................#####
+AUTOTESTE ####.......................#####
+AUTOTESTE ####...@...................#####
+AUTOTESTE ####.......................#####
+AUTOTESTE ####.......................#####
+AUTOTESTE ####.......................#####
+AUTOTESTE ####.......................#####
+AUTOTESTE ####.......................#####
+AUTOTESTE ############.......#############
+AUTOTESTE ############Z..<...#############
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+[GAME] @@ You return to floor 43.
+[GAME] ** You hear water splashing around you.
+AUTOTESTE JOGADOR andar=42 nome=9k nivel=21 vida=133 turnos=109 mortos=8 dado=666 tomado=24 mortes=0 itens=0 ouro=3286 seg=3
+AUTOTESTE EVENTO andar 43 (9l): trocou de arma: wayward hand axe -> staff of magic missile +2
+[GAME] ** You can't remove a cursed item!
+AUTOTESTE EVENTO andar 43 (9l): o jogo não deixou usar staff of magic missile
+AUTOTESTE EVENTO andar 43 (9l): trocou de arma: wayward hand axe -> runic blade +1
+[GAME] ** You can't remove a cursed item!
+AUTOTESTE EVENTO andar 43 (9l): o jogo não deixou usar runic blade
+[GAME] ** You are melting!
+[GAME] ** You noticed something.
+[GAME] You picked up: scroll of teleportation.
+[GAME] -- Your worn equipment becomes cursed!
+[GAME] ** You are melting!
+[GAME] -- Carcereiro Das Correntes: "Get over here!" 
+[GAME] ** You are crippled!
+[GAME] ++ Carcereiro das Correntes deixou um item bom!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] You defeated Carcereiro das Correntes.
+[GAME] -- Ghostly Guard: "ghostlyguard.death_yell" 
+[GAME] You defeated skeleton.
+[GAME] Sua cópia vestiu: leather armor.
+[GAME] Sua cópia pegou: leather armor.
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] Sua cópia pegou: potion of purity.
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] Sua cópia pegou: 174x gold.
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 43 (9l): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] -- Your worn equipment becomes cursed!
+[GAME] ** You are paralysed!
+[GAME] Sua cópia pegou: ration of food.
+[GAME] Sua cópia pegou: ração de suprimento.
+[GAME] Sua cópia pegou: potion of healing.
+[GAME] Sua cópia pegou: golden key.
+[GAME] Sua cópia pegou: wand of frost.
+[GAME] Sua cópia pegou: 168x gold.
+[GAME] Sua cópia bebeu: potion of healing.
+[GAME] Sua cópia pegou: 159x gold.
+[GAME] A hidden ooze trap activates!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] Sua cópia pegou: 356x gold.
+[GAME] You defeated Fighter.
+[GAME] You picked up: emerald ring.
+[GAME] Sua cópia pegou: 130x gold.
+[GAME] ** You are poisoned!
+[GAME] Sua cópia pegou: 130x gold.
+[GAME] Sua cópia vestiu: scale armor.
+[GAME] Sua cópia pegou: scale armor.
+[GAME] ++ Sua cópia te entregou 3 itens.
+AUTOTESTE EVENTO andar 43 (9l): mochila cheia: largou leather armor of multiplicity
+[GAME] Sua cópia vestiu: leather armor of multiplicity.
+[GAME] Sua cópia pegou: leather armor of multiplicity.
+[GAME] @@ You descend to floor 44.
+[GAME] ** Your steps echo across the dungeon.
+AUTOTESTE JOGADOR andar=43 nome=9l nivel=22 vida=139 turnos=209 mortos=17 dado=756 tomado=96 mortes=0 itens=5 ouro=3969 seg=6
+[GAME] Sua cópia pegou: seed of swiftthistle.
+[GAME] -- Your worn equipment becomes cursed!
+[GAME] ** You catch fire!
+[GAME] ** Scroll of teleportation burns up!
+[GAME] Sua cópia pegou: iron key.
+[GAME] ** You are melting!
+[GAME] Sua cópia vestiu: leather armor of multiplicity.
+[GAME] Sua cópia pegou: leather armor of multiplicity.
+[GAME] Sua cópia pegou: 130x gold.
+[GAME] Sua cópia pegou: scale armor.
+[GAME] ** You are melting!
+[GAME] Sua cópia pegou: leather armor.
+[GAME] Sua cópia pegou: 174x gold.
+[GAME] Sua cópia pegou: potion of purity.
+AUTOTESTE EVENTO andar 44 (9m): trocou de arma: wayward hand axe -> staff of magic missile +2
+[GAME] ** You can't remove a cursed item!
+AUTOTESTE EVENTO andar 44 (9m): o jogo não deixou usar staff of magic missile
+AUTOTESTE EVENTO andar 44 (9m): trocou de arma: wayward hand axe -> runic blade +1
+[GAME] ** You can't remove a cursed item!
+AUTOTESTE EVENTO andar 44 (9m): o jogo não deixou usar runic blade
+[GAME] You defeated Haunted Corpse.
+[GAME] You picked up: scroll of lullaby.
+[GAME] ++ Sua cópia te entregou 5 itens.
+[GAME] Sua cópia equipou: sword.
+[GAME] Sua cópia pegou: sword.
+AUTOTESTE EVENTO andar 44 (9m): mochila cheia: largou scale armor
+[GAME] Sua cópia pegou: ration of food.
+AUTOTESTE EVENTO andar 44 (9m): mochila cheia: largou leather armor
+[GAME] Sua cópia pegou: leather armor.
+[GAME] Sua cópia pegou: scale armor.
+[GAME] ** You catch fire!
+[GAME] ** Scroll of lullaby burns up!
+[GAME] You defeated necromancer's skeleton.
+[GAME] A hidden summoning trap activates!
+[GAME] Sua cópia pegou: potion of healing.
+[GAME] ++ Carcereiro das Correntes deixou um item bom!
+[GAME] Sua cópia pegou: mail armor of camouflage.
+[GAME] Sua cópia pegou: potion of levitation.
+[GAME] Sua cópia pegou: potion of purity.
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] ** You noticed something.
+[GAME] Sua cópia bebeu: potion of healing.
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] -- Your worn equipment becomes cursed!
+[GAME] ** You can't move!
+[GAME] ** You are melting!
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] ** You noticed something.
+AUTOTESTE EVENTO andar 44 (9m): ABRIU porta trancada
+[GAME] Sua cópia pegou: 6x energy crystal.
+[GAME] ++ +8 fragmentos.
+[GAME] ++ +7 fragmentos.
+[GAME] ++ +7 fragmentos.
+[GAME] ++ +3 fragmentos.
+[GAME] ++ +8 fragmentos.
+[GAME] ++ +4 fragmentos.
+[GAME] ++ +9 fragmentos.
+AUTOTESTE EVENTO andar 44 (9m): desmontou itens: +46 fragmentos (tem 92)
+[GAME] Sua cópia pegou: stone of flock.
+[GAME] ++ Um mercador viajante está neste andar.
+[GAME] @@ You descend to floor 45.
+AUTOTESTE JOGADOR andar=44 nome=9m nivel=22 vida=139 turnos=207 mortos=13 dado=941 tomado=89 mortes=0 itens=4 ouro=4273 seg=7
+AUTOTESTE EVENTO andar 45 (9n): comprou scroll of upgrade por 1200
+AUTOTESTE EVENTO andar 45 (9n): melhorou leather armor of stench para +4
+[GAME] ** You noticed something.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 45 (9n): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] Sua cópia pegou: 182x gold.
+[GAME] ** You are paralysed!
+[GAME] -- Ghostly Guard: "ghostlyguard.death_yell" 
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+AUTOTESTE EVENTO andar 45 (9n): trocou de arma: wayward hand axe -> staff of magic missile +2
+[GAME] ** You can't remove a cursed item!
+AUTOTESTE EVENTO andar 45 (9n): o jogo não deixou usar staff of magic missile
+[GAME] -- Ghostly Guard: "ghostlyguard.death_yell" 
+[GAME] Sua cópia pegou: 182x gold.
+[GAME] Sua cópia pegou: potion of levitation.
+[GAME] Sua cópia vestiu: leather armor of multiplicity.
+[GAME] Sua cópia pegou: leather armor of multiplicity.
+[GAME] Sua cópia equipou: sword.
+[GAME] Sua cópia pegou: sword.
+[GAME] Sua cópia pegou: stone of flock.
+[GAME] Sua cópia pegou: 6x energy crystal.
+[GAME] Sua cópia pegou: potion of purity.
+[GAME] ++ Sua cópia te entregou 3 itens.
+[GAME] Sua cópia pegou: mail armor of camouflage.
+[GAME] Sua cópia pegou: scroll of identify.
+[GAME] Sua cópia pegou: scale armor.
+[GAME] Sua cópia pegou: leather armor.
+[GAME] ++ Sua cópia te entregou 3 itens.
+[GAME] Sua cópia pegou: ration of food.
+[GAME] Sua cópia pegou: ration of food.
+[GAME] ** Potion of purity freezes!
+[GAME] You feel uncommon freshness in the air.
+[GAME] ** You can't move!
+[GAME] A hidden chilling trap activates!
+[GAME] You defeated Haunted Corpse.
+[GAME] Sua cópia pegou: 182x gold.
+[GAME] Sua cópia pegou: ration of food.
+[GAME] Sua cópia pegou: scroll of identify.
+[GAME] Sua cópia pegou: potion of levitation.
+[GAME] Sua cópia pegou: scroll of teleportation.
+[GAME] Sua cópia pegou: iron key.
+[GAME] Sua cópia pegou: Crystal key.
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You picked up: potion of invisibility.
+[GAME] Sua cópia vestiu: leather armor of multiplicity.
+[GAME] Sua cópia pegou: leather armor of multiplicity.
+[GAME] Sua cópia equipou: sword.
+[GAME] Sua cópia pegou: sword.
+[GAME] Sua cópia pegou: 182x gold.
+[GAME] Sua cópia pegou: Crystal key.
+[GAME] Sua cópia pegou: iron key.
+[GAME] Sua cópia pegou: scroll of teleportation.
+[GAME] Sua cópia pegou: potion of levitation.
+[GAME] Sua cópia pegou: scroll of identify.
+[GAME] Sua cópia pegou: 2x ration of food.
+[GAME] -- Your worn equipment becomes cursed!
+[GAME] In a blink of an eye you were teleported to another location of the level.
+AUTOTESTE EVENTO andar 45 (9n): bebeu Invisibilidade para fugir de giant piranha
+[GAME] You see your hands turn invisible!
+[GAME] You defeated giant piranha.
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 45 (9n): MORREU (nível 22, perto de giant piranha, fazendo luta com giant piranha, PactCopy Piranha PactCopy Piranha gás:ToxicGas Log Tenacity Might HolyWeapon WaywardBuff chão:29)
+[GAME] You defeated giant piranha.
+[GAME] Sua cópia pegou: mystery meat.
+[GAME] Sua cópia pegou: mystery meat.
+[GAME] Sua cópia pegou: iron key.
+[GAME] Sua cópia pegou: mystery meat.
+AUTOTESTE EVENTO andar 45 (9n): usou a Runa de Teleporte (75ª vez)
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] Sua cópia destrancou uma porta.
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 45 (9n): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] You picked up: leather armor of multiplicity.
+[GAME] ** You catch fire!
+[GAME] In a blink of an eye you were teleported to another location of the level.
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 45 (9n): MORREU (nível 22, perto de Fighter, fazendo luta com Fighter, Log Tenacity Might chão:9)
+[GAME] -- Ghostly Guard: "ghostlyguard.death_yell" 
+[GAME] You defeated Ghostly Guard.
+[GAME] ** You can't move!
+[GAME] You defeated wraith.
+[GAME] Sua cópia equipou: sword.
+[GAME] Sua cópia pegou: sword.
+[GAME] Sua cópia pegou: 182x gold.
+[GAME] Sua cópia pegou: iron key.
+[GAME] -- Ghostly Guard: "ghostlyguard.death_yell" 
+[GAME] You defeated Ghostly Guard.
+[GAME] Sua cópia pegou: mystery meat.
+[GAME] Sua cópia pegou: 2x ration of food.
+[GAME] Sua cópia pegou: scroll of identify.
+[GAME] Sua cópia pegou: potion of levitation.
+[GAME] Sua cópia pegou: scroll of teleportation.
+[GAME] Sua cópia pegou: Crystal key.
+[GAME] Sua cópia pegou: 2x mystery meat.
+[GAME] Sua cópia pegou: mail armor of displacement.
+[GAME] Sua cópia destrancou uma porta.
+[GAME] ** Você ouve algo atrás da parede...
+[GAME] @@ You descend to floor 46.
+[GAME] ** The smell of vegetation is thick in the air.
+AUTOTESTE JOGADOR andar=45 nome=9n nivel=22 vida=139 turnos=464 mortos=26 dado=1558 tomado=290 mortes=2 itens=7 ouro=3073 seg=13
+AUTOTESTE EVENTO andar 46 (9o): trocou de arma: wayward hand axe -> staff of magic missile +2
+[GAME] ** You can't remove a cursed item!
+AUTOTESTE EVENTO andar 46 (9o): o jogo não deixou usar staff of magic missile
+[GAME] Sua cópia pegou: seed of blindweed.
+[GAME] You defeated Haunted Corpse.
+[GAME] -- Ghostly Guard: "ghostlyguard.death_yell" 
+[GAME] Sua cópia pegou: potion of invisibility.
+[GAME] You picked up: ração de suprimento.
+[GAME] ** You noticed something.
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] ** You are paralysed!
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] ** You are paralysed!
+[GAME] -- Ghostly Guard: "ghostlyguard.death_yell" 
+[GAME] Sua cópia pegou: potion of strength.
+[GAME] ** You can't move!
+[GAME] ** You are paralysed!
+[GAME] You defeated Fighter.
+[GAME] You hear something die in the distance.
+[GAME] You defeated necromancer's skeleton.
+[GAME] You defeated necromancer's skeleton.
+[GAME] You defeated necromancer's skeleton.
+[GAME] Sua cópia pegou: banana.
+[GAME] ++ You picked up: potion of strength.
+AUTOTESTE EVENTO andar 46 (9o): bebeu potion of strength
+[GAME] ++ Newfound strength surges through your body.
+[GAME] @@ Badge unlocked: Adept Bodybuilder (Reach 14 base points of strength).
+[GAME] Sua cópia equipou: sword.
+[GAME] Sua cópia pegou: sword.
+[GAME] Sua cópia pegou: 182x gold.
+[GAME] You already have full health.
+[GAME] Sua cópia pegou: mail armor of displacement.
+[GAME] Sua cópia pegou: potion of invisibility.
+[GAME] Sua cópia pegou: 3x mystery meat.
+[GAME] Sua cópia pegou: seed of blindweed.
+[GAME] Sua cópia pegou: Crystal key.
+[GAME] ++ Sua cópia te entregou 3 itens.
+[GAME] Sua cópia pegou: scroll of teleportation.
+[GAME] Sua cópia pegou: potion of levitation.
+[GAME] Sua cópia pegou: scroll of identify.
+[GAME] ++ Sua cópia te entregou 3 itens.
+[GAME] Sua cópia pegou: 2x ration of food.
+AUTOTESTE EVENTO andar 46 (9o): mochila cheia: largou mail armor of displacement
+[GAME] Sua cópia equipou: sword.
+[GAME] Sua cópia pegou: sword.
+[GAME] You defeated Haunted Corpse.
+[GAME] ** You are paralysed!
+[GAME] Sua cópia pegou: 2x ration of food.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 46 (9o): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] ** Mystery meat freezes!
+[GAME] ** You noticed something.
+[GAME] ++ Senhor dos Ossos deixou um item bom!
+AUTOTESTE EVENTO andar 46 (9o): mochila cheia: largou scale armor
+[GAME] Sua cópia pegou: ring of haste.
+[GAME] You defeated necromancer's skeleton.
+[GAME] Sua cópia pegou: mail armor of displacement.
+[GAME] Sua cópia vestiu: scale armor.
+[GAME] Sua cópia pegou: scale armor.
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] You picked up: banana.
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] ** You catch fire!
+[GAME] ** Mystery meat freezes!
+[GAME] Sua cópia vestiu: scale armor.
+[GAME] Sua cópia pegou: scale armor.
+[GAME] Sua cópia pegou: mail armor of displacement.
+[GAME] Sua cópia pegou: pasty.
+[GAME] You picked up: scale armor.
+AUTOTESTE EVENTO andar 46 (9o): mochila cheia: largou leather armor
+[GAME] ** You are paralysed!
+[GAME] ** You noticed something.
+[GAME] ** Mystery meat freezes!
+[GAME] @@ You descend to floor 47.
+AUTOTESTE JOGADOR andar=46 nome=9o nivel=22 vida=139 turnos=316 mortos=22 dado=1740 tomado=52 mortes=0 itens=11 ouro=3255 seg=9
+[GAME] -- A porta se fecha atrás de você! Senhor das Trevas!
+[GAME] ** Só perto de um braseiro aceso o Senhor das Trevas se fere. Os braseiros apagam sozinhos e ele apaga o mais perto dele: corra pela catedral reacendendo.
+[GAME] You hear something die in the distance.
+AUTOTESTE EVENTO andar 47 (9p): TRAVOU (não achou a escada para 9q): desce pela escada
+AUTOTESTE MAPA andar 47 (32x32) herói em 676
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ####.......................#####
+AUTOTESTE ####.......................#####
+AUTOTESTE ####.....#...........#.....#####
+AUTOTESTE ####.......................#####
+AUTOTESTE ####.......................#####
+AUTOTESTE ####.....#...........#.....#####
+AUTOTESTE ####.......................#####
+AUTOTESTE ####.......................#####
+AUTOTESTE ####.....#...........#.....#####
+AUTOTESTE ####.......................#####
+AUTOTESTE ####.......................#####
+AUTOTESTE ####.....#...........#.....#####
+AUTOTESTE ####.......................#####
+AUTOTESTE ####.......................#####
+AUTOTESTE ####.....#...........#.....#####
+AUTOTESTE ####@......................#####
+AUTOTESTE ####.......................#####
+AUTOTESTE ####.......................#####
+AUTOTESTE ####.......................#####
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+[GAME] @@ You return to floor 48.
+[GAME] ** You can hear enemies moving in the darkness.
+AUTOTESTE JOGADOR andar=47 nome=9p nivel=22 vida=139 turnos=94 mortos=4 dado=289 tomado=0 mortes=0 itens=0 ouro=3255 seg=1
+[GAME] In a blink of an eye you were teleported to another location of the level.
+[GAME] You picked up: kunai.
+[GAME] -- Prison Guard: "Get over here!" 
+[GAME] ** You are crippled!
+AUTOTESTE EVENTO andar 48 (9q): trocou de arma: wayward hand axe -> staff of magic missile +2
+[GAME] ** You can't remove a cursed item!
+AUTOTESTE EVENTO andar 48 (9q): o jogo não deixou usar staff of magic missile
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 48 (9q): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] Sua cópia pegou: 2x kunai.
+[GAME] Sua cópia pegou: leather armor.
+[GAME] Sua cópia pegou: scroll of recharging.
+[GAME] Sua cópia pegou: potion of liquid flame.
+[GAME] Sua cópia pegou: seed of firebloom.
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] In a blink of an eye you were teleported to another location of the level.
+[GAME] ** You are blinded!
+[GAME] You defeated Master.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] ** You are paralysed!
+[GAME] @@ Badge unlocked: Master Treasure Hunter (Collect 7500 gold in one game).
+[GAME] You picked up: gold.
+[GAME] ** You noticed something.
+[GAME] You picked up: ration of food.
+[GAME] You picked up: gold.
+[GAME] ** Potion of levitation freezes!
+[GAME] ** You can't move!
+[GAME] ** You catch fire!
+[GAME] ** Frozen carpaccio burns up!
+[GAME] Sua cópia pegou: seed of firebloom.
+[GAME] Sua cópia pegou: potion of liquid flame.
+[GAME] Sua cópia pegou: leather armor.
+[GAME] Sua cópia pegou: 2x kunai.
+[GAME] ** Scroll of teleportation burns up!
+[GAME] A hidden toxic gas trap activates!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] You hear something die in the distance.
+[GAME] ** Você escorregou no gelo!
+[GAME] Sua cópia pegou: seed of icecap.
+[GAME] Sua cópia pegou: maçã verde.
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] ++ Sua cópia te entregou 6 itens.
+[GAME] Sua cópia pegou: banana.
+[GAME] Sua cópia pegou: dewdrop.
+[GAME] ++ Sua cópia te entregou 1 item.
+AUTOTESTE EVENTO andar 48 (9q): jogou potion of liquid flame em DM-101
+[GAME] ** You catch fire!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] ** Frozen carpaccio burns up!
+[GAME] ** Scroll of identify burns up!
+[GAME] ** Você escorregou no gelo!
+[GAME] @@ You descend to floor 49.
+AUTOTESTE JOGADOR andar=48 nome=9q nivel=23 vida=144 turnos=230 mortos=11 dado=593 tomado=145 mortes=0 itens=11 ouro=3552 seg=6
+[GAME] -- DIE, INSECT!
+[GAME] ** Your thrown weapon is about to break.
+AUTOTESTE EVENTO andar 49 (9r): trocou de arma: wayward hand axe -> staff of magic missile +2
+[GAME] ** You can't remove a cursed item!
+AUTOTESTE EVENTO andar 49 (9r): o jogo não deixou usar staff of magic missile
+[GAME] You defeated golden mimic.
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] You defeated DM-100.
+[GAME] ** You catch fire!
+[GAME] Sua cópia pegou: kunai.
+[GAME] ++ Sua cópia te entregou 1 item.
+[GAME] Sua cópia pegou: ring of sorcery.
+[GAME] Sua cópia pegou: scroll of terror.
+[GAME] Sua cópia pegou: kunai.
+[GAME] ** You are blinded!
+[GAME] Sua cópia pegou: pasty.
+[GAME] Sua cópia pegou: kunai.
+[GAME] Sua cópia pegou: ring of sorcery.
+[GAME] ++ Sua cópia te entregou 4 itens.
+[GAME] Sua cópia pegou: scroll of mirror image.
+[GAME] Sua cópia pegou: kunai.
+[GAME] Sua cópia pegou: iron key.
+AUTOTESTE EVENTO andar 49 (9r): mochila cheia: largou kunai
+ATOR ERRO com.qsr.customspd.actors.hero.Hero em andar 9r: java.util.ConcurrentModificationException
+[GAME] java.util.ConcurrentModificationException
+	at java.base/java.util.ArrayList.sort(ArrayList.java:1723)
+	at java.base/java.util.Collections.sort(Collections.java:179)
+	at com.qsr.customspd.items.Item.collect(Item.java:264)
+	at com.qsr.customspd.james.PactCopy.interact(PactCopy.java:403)
+	at com.qsr.customspd.actors.hero.Hero.actInteract(Hero.java:981)
+	at com.qsr.customspd.actors.hero.Hero.act(Hero.java:863)
+	at com.qsr.customspd.actors.Actor.process(Actor.java:286)
+	at com.qsr.customspd.scenes.GameScene$2.run(GameScene.java:716)
+
+java.util.ConcurrentModificationException
+	at java.base/java.util.ArrayList.sort(ArrayList.java:1723)
+	at java.base/java.util.Collections.sort(Collections.java:179)
+	at com.qsr.customspd.items.Item.collect(Item.java:264)
+	at com.qsr.customspd.james.PactCopy.interact(PactCopy.java:403)
+	at com.qsr.customspd.actors.hero.Hero.actInteract(Hero.java:981)
+	at com.qsr.customspd.actors.hero.Hero.act(Hero.java:863)
+	at com.qsr.customspd.actors.Actor.process(Actor.java:286)
+	at com.qsr.customspd.scenes.GameScene$2.run(GameScene.java:716)
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.5/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 6m 3s
+15 actionable tasks: 15 executed
