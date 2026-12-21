@@ -74,6 +74,6 @@ Números são propostas para ajustar no teste, não valores finais.
 3. Tamanho e detalhe da arte, já que a referência é mais detalhada que o Shattered.
 
 ## Fora desta nota
-- **Formas elementais** (fogo, gelo, ar; a quarta proposta foi Raio): outra conversa. Ver
-  [druida.md](druida.md). Vão para a faixa 4 e viram formas avançadas da Metamorfa.
-- **Enxertadora** (segunda subclasse da Druida): outra conversa, ainda não decidida.
+- **Elemental**: é a outra subclasse da Druida, separada da Metamorfa (James, 21/12). Não é forma
+  avançada da Metamorfa. Conversa à parte; ver [druida.md](druida.md).
+- **Enxertadora**: não é mais a segunda subclasse. Fica de fora.
