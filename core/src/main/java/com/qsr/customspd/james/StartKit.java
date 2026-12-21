@@ -48,7 +48,7 @@ public class StartKit {
 		Weapon weapon;
 		Weapon.Enchantment enchant;
 		switch (cls){
-			case WARRIOR: case ELEMENTAL:
+			case WARRIOR: case DRUID:
 				weapon = new Weapons.SeismicHammer(); enchant = new Enchants.Crystal(); break;
 			case MAGE: case ARCHER:
 				weapon = new Weapons.ThunderBlade(); enchant = new Enchants.Eldritch(); break;

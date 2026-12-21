@@ -117,6 +117,8 @@ public class HighGrass {
 				float lootChance = 1/(25f - naturalismLevel*4f);
 				//semente petrificada: mais itens no mato, às vezes uma runa no lugar da semente
 				lootChance *= com.qsr.customspd.items.trinkets.PetrifiedSeed.grassLootMultiplier();
+				//Druida: o dobro de sementes e algumas pedras rúnicas
+				lootChance = com.qsr.customspd.james.Druid.grass(level, pos, lootChance);
 				if (Random.Float() < lootChance) {
 					if (Random.Float() < com.qsr.customspd.items.trinkets.PetrifiedSeed.stoneInsteadOfSeedChance()) {
 						level.drop(Generator.randomUsingDefaults(Generator.Category.STONE), pos).sprite.drop();

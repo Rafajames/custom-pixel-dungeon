@@ -116,7 +116,7 @@ public class Fists extends Item {
 			case SPECTRAL:    return new int[][]{{5}, {7}, {39}, {40}, {}, {}};
 			case SUMMONER:    return new int[][]{{9}, {4}, {10}, {33}, {}, {}};
 			case NECROMANCER: return new int[][]{{27}, {28}, {30}, {29}, {34}, {}};
-			case ELEMENTAL:   return new int[][]{{38, 2}, {11, 14}, {41}, {12}, {25}, {13}};
+			case DRUID:       return new int[][]{{38}, {14}, {41}, {25}, {12}, {}};
 			default:          return null;
 		}
 	}
@@ -137,11 +137,11 @@ public class Fists extends Item {
 
 	/**
 	 * Personagens cujos poderes liberam sozinhos pelo nível (um por faixa) e ficam num menu
-	 * como o Livro Sagrado do Clérigo, fora da árvore de talentos. O Elemental ainda usa talentos.
+	 * como o Livro Sagrado do Clérigo, fora da árvore de talentos.
 	 */
 	public static boolean byLevel(HeroClass cls){
 		return cls == HeroClass.ARCHER || cls == HeroClass.FIGHTER || cls == HeroClass.SPECTRAL
-				|| cls == HeroClass.SUMMONER || cls == HeroClass.NECROMANCER;
+				|| cls == HeroClass.SUMMONER || cls == HeroClass.NECROMANCER || cls == HeroClass.DRUID;
 	}
 
 	/** ao subir de nível: avisa os poderes novos (o Arqueiro avisa pelo arco) */
@@ -256,7 +256,7 @@ public class Fists extends Item {
 			case SPECTRAL:  return GeneralAsset.JAMES_BOOK_SPECTRAL;
 			case SUMMONER:  return GeneralAsset.JAMES_BOOK_SUMMONER;
 			case NECROMANCER: return GeneralAsset.JAMES_BOOK_NECRO;
-			case ELEMENTAL: return GeneralAsset.JAMES_BOOK_ELEMENTAL;
+			case DRUID:     return GeneralAsset.POUCH;
 			default:        return image;
 		}
 	}
@@ -350,7 +350,7 @@ public class Fists extends Item {
 			case SPECTRAL:  return "Alma Espectral";
 			case SUMMONER:  return "Pacto do Invocador";
 			case NECROMANCER: return "Livro dos Mortos";
-			case ELEMENTAL: return "Núcleo Elemental";
+			case DRUID:     return "Bolsa de Sementes";
 			case CLERIC:    return "Livro Sagrado";
 			default:        return "Punhos de Energia";
 		}

@@ -1,5 +1,11 @@
 # Changelog
 
+## Druida no lugar do Elemental
+
+- **Druida** é a personagem nova na vaga do Elemental. Começa com o estilingue, a Foice Pequena, roupa de pano, 3 sementes e a Bolsa de Sementes.
+- **Bolsa de Sementes** abre o menu de poderes. O botão de cima atira uma semente ou pedra rúnica com o estilingue, e o efeito sai na hora onde ela cai.
+- **Mato alto** dá o dobro de sementes para a Druida, e às vezes uma pedra rúnica.
+
 ## Placa do chefe não tapa mais a passagem
 
 - A placa (sólida) podia cair logo na frente da entrada, no único caminho até a porta do chefe (andar da Fera Ratazana e salas geradas). Agora ela só aparece onde a porta continua alcançável.

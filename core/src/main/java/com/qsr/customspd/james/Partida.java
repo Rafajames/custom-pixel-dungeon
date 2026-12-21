@@ -54,7 +54,7 @@ public class Partida {
 
 	private static final HeroClass[] CLASSES = {
 			HeroClass.FIGHTER, HeroClass.ARCHER, HeroClass.SPECTRAL, HeroClass.SUMMONER,
-			HeroClass.NECROMANCER, HeroClass.ELEMENTAL,
+			HeroClass.NECROMANCER, HeroClass.DRUID,
 			HeroClass.WARRIOR, HeroClass.MAGE, HeroClass.ROGUE, HeroClass.HUNTRESS, HeroClass.DUELIST, HeroClass.CLERIC
 	};
 	private static final int SEEDS = 3, FLOORS_PER_FRAME = 3, MAX_TURNS = 300;

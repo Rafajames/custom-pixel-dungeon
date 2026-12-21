@@ -130,7 +130,7 @@ public class AutoTest {
 	}
 
 	/** prévia: a tela de talentos com os poderes nas faixas (o herói do teste e o Elemental) */
-	private static final com.qsr.customspd.actors.hero.HeroClass[] TALENT_SHOTS = {null, com.qsr.customspd.actors.hero.HeroClass.ELEMENTAL,
+	private static final com.qsr.customspd.actors.hero.HeroClass[] TALENT_SHOTS = {null, com.qsr.customspd.actors.hero.HeroClass.DRUID,
 			com.qsr.customspd.actors.hero.HeroClass.FIGHTER, com.qsr.customspd.actors.hero.HeroClass.NECROMANCER};
 	private static int talentShot = 0, talentFrames = 0, talentLvl;
 	private static com.qsr.customspd.actors.hero.HeroClass talentCls;
@@ -940,6 +940,29 @@ public class AutoTest {
 	}
 
 	/** Sentinela e Artífice: visão, dano do tiro, custo e poderes próprios */
+	/** Druida: kit, semente que age na hora onde cai e mato mais generoso */
+	private static void druidCheck(Hero hero) {
+		boolean kit = hero.belongings.getItem(Slingshot.class) != null
+				&& hero.belongings.weapon instanceof Weapons.DruidSickle
+				&& hero.belongings.getItem(com.qsr.customspd.plants.Firebloom.Seed.class) != null
+				&& Treasure.of(hero, Treasure.SeedPouch.class) != null;
+		log((kit ? "OK" : "FALHA") + " druida comeca com estilingue, foice, sementes e bolsa");
+		int cell = -1;
+		for (int c = 0; c < Dungeon.level.length() && cell < 0; c++) {
+			int d = Dungeon.level.distance(hero.pos, c);
+			if (d >= 3 && d <= 5 && Dungeon.level.passable[c] && !Dungeon.level.water[c]
+					&& !Dungeon.level.pit[c] && com.qsr.customspd.actors.Actor.findChar(c) == null) cell = c;
+		}
+		if (cell < 0) { log("OK druida semente: sem casa livre para testar"); return; }
+		new Slingshot.SeedShot(new com.qsr.customspd.plants.Firebloom.Seed()).onThrow(cell);
+		boolean fire = com.qsr.customspd.actors.blobs.Blob.volumeAt(cell, com.qsr.customspd.actors.blobs.Fire.class) > 0;
+		com.qsr.customspd.actors.blobs.Blob b = Dungeon.level.blobs.get(com.qsr.customspd.actors.blobs.Fire.class);
+		if (b != null) b.clear(cell);
+		log((fire ? "OK" : "FALHA") + " druida semente de fogo pega fogo na hora onde cai");
+		boolean grass = Druid.grass(Dungeon.level, hero.pos, 0.1f) == 0.2f;
+		log((grass ? "OK" : "FALHA") + " druida mato da o dobro de sementes");
+	}
+
 	private static void besteiroSubclasses(Hero hero) {
 		com.qsr.customspd.actors.hero.HeroSubClass old = hero.subClass;
 		boolean ok = Besteiro.subPower(hero) < 0 || old != com.qsr.customspd.actors.hero.HeroSubClass.NONE;
@@ -991,6 +1014,7 @@ public class AutoTest {
 				Item host = hero.belongings.artifact;
 				ok &= host != null && "MENU".equals(host.defaultAction());
 				log((ok ? "OK" : "FALHA") + " poderes por nivel no menu " + cls.name());
+				if (cls == com.qsr.customspd.actors.hero.HeroClass.DRUID) druidCheck(hero);
 			} else if (own != null) {
 				com.qsr.customspd.actors.hero.Talent first = com.qsr.customspd.actors.hero.Talent.ofPower(own[0]);
 				boolean ok = hero.buff(PowerCore.class) != null && hero.belongings.getItem(Fists.class) == null

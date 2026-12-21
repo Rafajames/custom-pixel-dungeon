@@ -965,8 +965,8 @@ public enum Talent {
 
 		ArrayList<Talent> tierTalents = new ArrayList<>();
 
-		//o Elemental tem talentos próprios nos dois primeiros níveis
-		boolean elemental = cls == HeroClass.ELEMENTAL;
+		//a Druida usa os talentos de natureza da Caçadora nos dois primeiros níveis
+		boolean druid = cls == HeroClass.DRUID;
 
 		Talent[] own = com.qsr.customspd.james.ClassTalents.of(cls);
 
@@ -976,7 +976,7 @@ public enum Talent {
 		//tier 1
 		if (cleric) Collections.addAll(tierTalents, SATIATED_SPELLS, HOLY_INTUITION, SEARING_LIGHT, SHIELD_OF_LIGHT);
 		else if (own != null) for (int i = 0; i < 4; i++) tierTalents.add(own[i]);
-		else if (elemental) Collections.addAll(tierTalents, FIRE_TOUCH, COLD_SKIN, ELEMENTAL_FEAST, RESILIENT_CORE);
+		else if (druid) Collections.addAll(tierTalents, NATURES_BOUNTY, SURVIVALISTS_INTUITION, FOLLOWUP_STRIKE, NATURES_AID);
 		else switch (cls.base()){
 			case WARRIOR: default:
 				Collections.addAll(tierTalents, HEARTY_MEAL, VETERANS_INTUITION, TEST_SUBJECT, IRON_WILL);
@@ -1005,7 +1005,7 @@ public enum Talent {
 		//tier 2
 		if (cleric) Collections.addAll(tierTalents, ENLIGHTENING_MEAL, RECALL_INSCRIPTION, SUNRAY, DIVINE_SENSE, BLESS);
 		else if (own != null) for (int i = 4; i < own.length; i++) tierTalents.add(own[i]);
-		else if (elemental) Collections.addAll(tierTalents, THUNDER_DOMAIN, DEEP_WINTER, LIVING_FLAMES, ABSORPTION, ELEMENT_FURY);
+		else if (druid) Collections.addAll(tierTalents, INVIGORATING_MEAL, RESTORED_NATURE, REJUVENATING_STEPS, HEIGHTENED_SENSES, DURABLE_PROJECTILES);
 		else switch (cls.base()){
 			case WARRIOR: default:
 				Collections.addAll(tierTalents, IRON_STOMACH, RESTORED_WILLPOWER, RUNIC_TRANSFERENCE, LETHAL_MOMENTUM, IMPROVISED_PROJECTILES);

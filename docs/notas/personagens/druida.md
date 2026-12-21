@@ -1,4 +1,4 @@
-# Druida (personagem novo: é mulher; ainda não existe no código)
+# Druida (personagem novo: é mulher; tomou a vaga do Elemental)
 
 ## Pronto
 - Proposta das sementes (19/12): Claude Doc https://claude.ai/artifact/K8s9QMiiuSNYiS1W2MDtib
@@ -15,15 +15,34 @@
   short marrom, joelho de fora, bota verde; armadura de classe = casca e folhas. Gerador em
   /mnt/project-files/druida/sprite/gerar_druida.py (âncora pelo alto do cabelo, não pelos olhos).
 
+- **Classe da Druida, etapa 1** (21/12, branch `claude/project-thread-5su6y4`, aguarda prévia/ok):
+  `HeroClass.DRUID` no lugar do `ELEMENTAL` (o Elemental deixou de ser personagem). Kit em `james/Druid.java`:
+  Foice Pequena (`Weapons.DruidSickle`, desenho da foice do Shattered, fraca), roupa de pano, estilingue
+  na barra, 3 sementes (fogo, gelo, sol). Tesouro **Bolsa de Sementes** (`Treasure.SeedPouch`, desenho da
+  bolsa do Shattered): abre o menu de poderes; o botão de cima atira semente ou pedra rúnica pelo
+  estilingue (`Slingshot.shootAmmo`), efeito na hora onde cai (`Slingshot.SeedShot`), alcance do estilingue.
+  Poderes por nível: Muro de Chamas, Nova de Gelo, Muralha de Pedra, Tempestade, Chuva de Meteoros.
+  Talentos faixas 1 e 2 = os de natureza da Caçadora. Mato alto: dobro de sementes e pedras rúnicas
+  na metade dessa chance (`Druid.grass`). Subclasses ainda são as antigas do Elemental (etapa 2).
+- **Formas da Elemental** aprovadas (21/12, "Perfeito"): boneco da Druida com as cores dos elementais do
+  Shattered (fogo, gelo, ar, raio), cabelo/folha/olhos sempre verdes. Gerador
+  /mnt/project-files/druida/elemental/v2/gerar_elemental.py. Ainda não está no jogo.
+
+## Decisões do James (20-21/12)
+- Subclasses: **Metamorfa** (vira lobo, urso, pássaro; design em `druida-metamorfa.md`, números sem ok)
+  e **Elemental** (come semente do elemento: 10 turnos, +tempo por semente, teto 30; rastro de 2 turnos
+  onde pisa; outra semente troca a forma e zera). A Enxertadora saiu.
+- Aprovados: foice pequena, pedras rúnicas no estilingue, mais sementes e runas só para ela (runas menos).
+
 ## Preferências do James
 - Ataque principal: **arremessar sementes** (tipo o Pop Green do Usopp): o efeito acontece onde a semente
   cai, na hora, sem esperar crescer. Transformação em animal fica para depois.
 - Alcance **curto**, 5 a 10 casas, crescendo com a força (não é como a varinha). No estilingue:
   5 casas com 10 de força, +1 por ponto, até 10.
 - Não pisar no Invocador (nada de aliados). As pedras já existem: só mudar a cor.
-- Mato alto mais generoso (sementes, pedras e fruta). Recomendado só para o Druida; aguarda resposta.
 - Arte: James só aprova olhando. Mandar sempre a prévia **ampliada** (o celular borra a de 16 px).
   Desenho feito à mão pixel a pixel a partir da referência dele deu certo; prompts do Gemini não.
 
 ## Falta
-- Criar a classe do Druida, atirar sementes pelo estilingue, mato mais generoso, decisões da proposta.
+- Prévia e ok da etapa 1 para publicar.
+- Etapa 2: subclasses Elemental (formas e rastro) e Metamorfa (números e arte dos animais).

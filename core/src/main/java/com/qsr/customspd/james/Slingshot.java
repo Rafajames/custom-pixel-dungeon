@@ -4,9 +4,18 @@ import com.qsr.customspd.Assets;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Actor;
 import com.qsr.customspd.actors.Char;
+import com.qsr.customspd.actors.buffs.Barkskin;
+import com.qsr.customspd.actors.buffs.Buff;
 import com.qsr.customspd.actors.hero.Hero;
+import com.qsr.customspd.actors.hero.Talent;
+import com.qsr.customspd.assets.Asset;
 import com.qsr.customspd.assets.GeneralAsset;
+import com.qsr.customspd.effects.CellEmitter;
+import com.qsr.customspd.effects.particles.LeafParticle;
+import com.qsr.customspd.items.Item;
+import com.qsr.customspd.items.stones.Runestone;
 import com.qsr.customspd.items.weapon.Weapon;
+import com.qsr.customspd.plants.Plant;
 import com.qsr.customspd.items.weapon.missiles.MissileWeapon;
 import com.qsr.customspd.mechanics.Ballistica;
 import com.qsr.customspd.scenes.CellSelector;
@@ -20,7 +29,7 @@ import java.util.ArrayList;
  * elástico e bolsinha de couro). Atira pedrinhas sem gastar munição, como o tiro comum do arco.
  * Diferente da varinha, o alcance é curto e cresce com a força (James 19/12): 5 casas com 10 de
  * força, uma casa a mais por ponto de força, até 10 casas com 15 ou mais.
- * Atirar sementes com efeito na hora fica para quando o Druida existir.
+ * A Druida também atira sementes e pedras rúnicas (Bolsa de Sementes): o efeito sai na hora onde caem.
  */
 public class Slingshot extends Weapon {
 
@@ -118,6 +127,50 @@ public class Slingshot extends Weapon {
 	@Override
 	public int targetingPos(Hero user, int dst) {
 		return new Pebble().targetingPos(user, dst);
+	}
+
+	/** Druida: atira uma semente ou pedra rúnica, cortada no alcance do estilingue */
+	public void shootAmmo(Hero hero, Item ammo, int target) {
+		int cell = new Pebble().throwPos(hero, target);
+		if (ammo instanceof Runestone) {
+			ammo.cast(hero, cell);
+		} else if (ammo instanceof Plant.Seed) {
+			Item one = ammo.detach(hero.belongings.backpack);
+			if (one instanceof Plant.Seed) new SeedShot((Plant.Seed) one).cast(hero, cell);
+		}
+	}
+
+	/** a semente em voo: ao cair, a planta age na hora (não fica plantada esperando alguém pisar) */
+	public static class SeedShot extends Item {
+
+		private Plant.Seed seed;
+
+		public SeedShot() {}
+
+		SeedShot(Plant.Seed seed) {
+			this.seed = seed;
+		}
+
+		@Override
+		public Asset image() {
+			return seed != null ? seed.image() : super.image();
+		}
+
+		@Override
+		public String name() {
+			return seed != null ? seed.name() : "semente";
+		}
+
+		@Override
+		protected void onThrow(int cell) {
+			if (seed == null) return;
+			Plant plant = seed.couch(cell, Dungeon.level);
+			if (Dungeon.level.heroFOV[cell]) CellEmitter.get(cell).burst(LeafParticle.GENERAL, 6);
+			if (Dungeon.level.heroFOV[cell] && Dungeon.hero.hasTalent(Talent.NATURES_AID)) {
+				Buff.affect(Dungeon.hero, Barkskin.class).set(2, 1 + 2 * Dungeon.hero.pointsInTalent(Talent.NATURES_AID));
+			}
+			plant.activate(Actor.findChar(cell));
+		}
 	}
 
 	/** a pedrinha que o estilingue atira (a pedra de arremesso do jogo, em outra cor) */

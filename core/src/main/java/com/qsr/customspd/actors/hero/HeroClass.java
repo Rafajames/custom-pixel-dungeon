@@ -78,13 +78,13 @@ public enum HeroClass {
 	ARCHER( HeroSubClass.MARKSMAN, HeroSubClass.HUNTER ),
 	SPECTRAL( HeroSubClass.REAPER, HeroSubClass.VEILWALKER ),
 	SUMMONER( HeroSubClass.COMMANDER, HeroSubClass.OCCULTIST ),
-	ELEMENTAL( HeroSubClass.FLAMELORD, HeroSubClass.FROSTLORD ),
+	DRUID( HeroSubClass.FLAMELORD, HeroSubClass.FROSTLORD ),
 	CLERIC( HeroSubClass.PRIEST, HeroSubClass.PALADIN ),
 	NECROMANCER( HeroSubClass.LICH, HeroSubClass.BONELORD );
 
 	public HeroClass base(){
 		switch (this) {
-			case FIGHTER: case ELEMENTAL: case CLERIC: return WARRIOR;
+			case FIGHTER: case DRUID: case CLERIC: return WARRIOR;
 			case ARCHER: return HUNTRESS;
 			case SPECTRAL: return DUELIST;
 			case SUMMONER: case NECROMANCER: return MAGE;
@@ -106,8 +106,8 @@ public enum HeroClass {
 					"Katana de gelo, passos sombrios e cortes à distância.", "Poderes: Passo Sombra, Lâmina Esmeralda, Toque do Além e Duplo Espectral."};
 			case SUMMONER: return new String[]{"invocador",
 					"Luta com aliados que ele mesmo chama.", "Poderes: Invocar Aliado, Onda de Impacto, Exército e Pacto de Sangue."};
-			case ELEMENTAL: return new String[]{"berserker elemental",
-					"Domina fogo, gelo e raio no combate corpo a corpo.", "Poderes: Punho de Fogo, Palma do Trovão e Golpe de Gelo."};
+			case DRUID: return new String[]{"druida",
+					"Atira pedrinhas, sementes e pedras rúnicas com o estilingue; o efeito sai na hora onde caem.", "Estilingue, foice pequena, 3 sementes e a Bolsa de Sementes, que abre o menu dos poderes."};
 			case CLERIC: return new String[]{"clérigo",
 					"Servo da luz que lança feitiços com o Tomo Sagrado, como no Shattered.", "Começa com maça, armadura de pano e o Tomo Sagrado."};
 			case NECROMANCER: return new String[]{"necromante",
@@ -136,10 +136,11 @@ public enum HeroClass {
 			equipWeapon(hero, new com.qsr.customspd.james.Weapons.HunterDagger());
 		}
 		if (this == NECROMANCER) equipWeapon(hero, new com.qsr.customspd.james.Weapons.SoulScythe());
+		if (this == DRUID) Dungeon.quickslot.setSlot(curQuickslot++, com.qsr.customspd.james.Druid.setUp(hero));
 
 		com.qsr.customspd.items.artifacts.Artifact treasure = null;
 		switch (this) {
-			case ELEMENTAL:   treasure = new com.qsr.customspd.james.ElementalOrb(); break;
+			case DRUID:       treasure = new com.qsr.customspd.james.Treasure.SeedPouch(); break;
 			case FIGHTER:     treasure = new com.qsr.customspd.james.Treasure.ChampionBelt(); break;
 			case ARCHER:      treasure = new com.qsr.customspd.james.Treasure.Quiver(); break;
 			case SPECTRAL:    treasure = new com.qsr.customspd.james.Treasure.SpectralMask(); break;
@@ -364,7 +365,7 @@ public enum HeroClass {
 	public ArmorAbility[] armorAbilities(){
 		switch (this) {
 			case FIGHTER: return new ArmorAbility[]{new com.qsr.customspd.james.Powers.QuakeStomp(), new com.qsr.customspd.james.Powers.Meteor(), new com.qsr.customspd.james.Powers.Adrenaline()};
-			case ELEMENTAL: return new ArmorAbility[]{new com.qsr.customspd.james.Powers.Supernova(), new com.qsr.customspd.james.Powers.Zero(), new com.qsr.customspd.james.Powers.Thunder()};
+			case DRUID: return new ArmorAbility[]{new com.qsr.customspd.james.Powers.Supernova(), new com.qsr.customspd.james.Powers.Zero(), new com.qsr.customspd.james.Powers.Thunder()};
 			case SPECTRAL: return new ArmorAbility[]{new com.qsr.customspd.james.Powers.Blades(), new com.qsr.customspd.james.Powers.Execution(), new com.qsr.customspd.james.Powers.Veil()};
 			case ARCHER: return new ArmorAbility[]{new com.qsr.customspd.james.Powers.Rain(), new com.qsr.customspd.james.Powers.Piercer(), new com.qsr.customspd.james.Powers.Thorns()};
 			case SUMMONER: return new ArmorAbility[]{new com.qsr.customspd.james.Powers.Legion(), new com.qsr.customspd.james.Powers.Warcry(), new com.qsr.customspd.james.Powers.Shock()};

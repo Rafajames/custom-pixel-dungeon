@@ -195,6 +195,16 @@ public class Weapons {
 	}
 
 	/** adaga do Arqueiro, para quando o inimigo encosta */
+	/** Druida: foice pequena de colher ervas (James 21/12), arma de reserva, mais fraca que a adaga */
+	public static class DruidSickle extends Base {
+		{ image = GeneralAsset.SICKLE; hitSound = Assets.Sounds.HIT_SLASH; }
+		String label() { return "Foice Pequena"; }
+		String text()  { return "A foice de colher ervas da Druida. Fraca: serve para quando o inimigo encosta."; }
+		int color()    { return 0x66BB44; }
+		@Override public ItemSprite.Glowing glowing() { return null; }
+		@Override int maxCut() { return 4; } //2–11 com força 10
+	}
+
 	public static class HunterDagger extends Base {
 		{ image = GeneralAsset.JAMES_HUNTER_DAGGER; hitSound = Assets.Sounds.HIT_STAB; }
 		String label() { return "Adaga de Caça"; }
