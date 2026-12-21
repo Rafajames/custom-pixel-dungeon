@@ -39,7 +39,7 @@ public class ClassTalents {
 			case PUGILIST: return new Object[][]{{E.HIT_BONUS, 10}};
 			case MARTIAL: return new Object[][]{{E.DEF_REDUCE, 2}, {E.DEF_REFLECT, 4}};
 			case FLAMELORD: return new Object[][]{{E.HIT_BURN, 20}, {E.POWER, 10}};
-			case FROSTLORD: return new Object[][]{{E.HIT_SLOW, 25}, {E.DEF_SHIELD, 20}};
+			//Elemental (Druida): efeitos próprios em ElementalForm.java
 			case REAPER: return new Object[][]{{E.FURY, 35}, {E.KILL_SHIELD, 6}};
 			case VEILWALKER: return new Object[][]{{E.DEF_DAZE, 25}, {E.CAST_HASTE, 2}};
 			case COMMANDER: return new Object[][]{{E.ALLY, 25}, {E.KILL_ENERGY, 6}};
@@ -56,9 +56,6 @@ public class ClassTalents {
 		add(Talent.SC_FLAMELORD_1, E.HIT_BURN, 8);
 		add(Talent.SC_FLAMELORD_2, E.POWER, 10);
 		add(Talent.SC_FLAMELORD_3, E.KILL_ENERGY, 6);
-		add(Talent.SC_FROSTLORD_1, E.HIT_SLOW, 8);
-		add(Talent.SC_FROSTLORD_2, E.DEF_SHIELD, 8);
-		add(Talent.SC_FROSTLORD_3, E.CAST_SHIELD, 5);
 		add(Talent.SC_REAPER_1, E.HIT_BONUS, 10);
 		add(Talent.SC_REAPER_2, E.KILL_HEAL, 3);
 		add(Talent.SC_REAPER_3, E.FURY, 15);

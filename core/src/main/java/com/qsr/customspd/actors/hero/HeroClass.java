@@ -392,6 +392,10 @@ public enum HeroClass {
 
 	public String spritesheet() {
 		//personagens novos têm desenho próprio (tools/make_sprites.py)
+		if (this == DRUID && Dungeon.hero != null && Dungeon.hero.heroClass == DRUID) {
+			int el = com.qsr.customspd.james.ElementalForm.current(Dungeon.hero);
+			if (el >= 0) return "sprites/chars/james_druid_" + com.qsr.customspd.james.ElementalForm.NAMES[el] + ".png";
+		}
 		if (isNew()) return "sprites/chars/james_" + name().toLowerCase(java.util.Locale.ENGLISH) + ".png";
 		switch (base()) {
 			case WARRIOR: default:

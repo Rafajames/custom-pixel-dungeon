@@ -968,6 +968,29 @@ public class AutoTest {
 		grass &= Druid.grass(Dungeon.level, hero.pos, 0.1f) == 0.2f;
 		hero.heroClass = real;
 		log((grass ? "OK" : "FALHA") + " druida mato da o dobro de sementes (so para ela)");
+		//Elemental: forma de fogo deixa rastro de fogo e ela não queima
+		int spot = -1;
+		for (int c = 0; c < Dungeon.level.length() && spot < 0; c++) {
+			int d = Dungeon.level.distance(hero.pos, c);
+			if (d >= 3 && d <= 6 && c != cell && Dungeon.level.passable[c] && !Dungeon.level.water[c]
+					&& !Dungeon.level.pit[c] && com.qsr.customspd.actors.Actor.findChar(c) == null) spot = c;
+		}
+		boolean elem = ElementalForm.elementOf(new com.qsr.customspd.plants.Firebloom.Seed()) == 0
+				&& ElementalForm.elementOf(new com.qsr.customspd.plants.Blindweed.Seed()) == 3
+				&& ElementalForm.elementOf(new com.qsr.customspd.plants.Sungrass.Seed()) < 0;
+		if (spot >= 0) {
+			ElementalForm f = com.qsr.customspd.actors.buffs.Buff.affect(hero, ElementalForm.class);
+			f.element = 0;
+			f.left = 10;
+			f.setImmunities();
+			ElementalForm.trail(hero, spot);
+			elem &= com.qsr.customspd.actors.blobs.Blob.volumeAt(spot, com.qsr.customspd.actors.blobs.Fire.class) > 0;
+			elem &= hero.isImmune(com.qsr.customspd.actors.buffs.Burning.class);
+			f.detachQuiet();
+			com.qsr.customspd.actors.blobs.Blob fb = Dungeon.level.blobs.get(com.qsr.customspd.actors.blobs.Fire.class);
+			if (fb != null) fb.clear(spot);
+		}
+		log((elem ? "OK" : "FALHA") + " druida elemental: semente certa, rastro de fogo e sem se queimar");
 	}
 
 	private static void besteiroSubclasses(Hero hero) {

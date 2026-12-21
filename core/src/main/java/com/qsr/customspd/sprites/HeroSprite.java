@@ -93,6 +93,8 @@ public class HeroSprite extends CharSprite {
 	}
 
 	public void updateArmor() {
+		//a Druida Elemental troca de desenho conforme a forma
+		texture( Dungeon.hero.heroClass.spritesheet() );
 
 		TextureFilm film = film( Dungeon.hero.heroClass, Dungeon.hero.tier() );
 		

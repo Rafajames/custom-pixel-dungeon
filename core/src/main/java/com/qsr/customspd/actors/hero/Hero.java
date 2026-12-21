@@ -2161,8 +2161,11 @@ public class Hero extends Char {
 	@Override
 	public void move(int step, boolean travelling) {
 		boolean wasHighGrass = Dungeon.level.map[step] == Terrain.HIGH_GRASS;
+		int from = pos;
 
 		super.move( step, travelling);
+		//Druida Elemental: rastro do elemento na casa que ela deixou
+		if (from != pos) com.qsr.customspd.james.ElementalForm.trail(this, from);
 		
 		if (!flying && travelling) {
 			if (Dungeon.level.water[pos]) {

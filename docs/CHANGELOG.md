@@ -1,5 +1,10 @@
 # Changelog
 
+## Druida: subclasse Elemental
+
+- A Druida Elemental come uma semente (flor-de-fogo, muda-de-gelo, vinha-tempestuosa ou ceguerva) e vira o elemental por 10 turnos. Cada semente igual soma tempo, até 30.
+- Por onde ela passa fica um rastro de fogo, gelo, vento ou raio que machuca os inimigos. Ela não sofre com o próprio elemento. Cabelo e olhos continuam verdes.
+
 ## Druida no lugar do Elemental
 
 - **Druida** é a personagem nova na vaga do Elemental. Começa com o estilingue, a Foice Pequena, roupa de pano, 3 sementes e a bolsa de sementes.

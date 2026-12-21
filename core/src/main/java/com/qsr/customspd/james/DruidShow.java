@@ -38,7 +38,8 @@ public class DruidShow {
 
 	public static final boolean ON = "druida".equals(System.getenv("JAMES_VITRINE"));
 
-	private static final String[] SCENES = {"pedrinha", "fogo", "gelo", "veneno", "explosao", "choque"};
+	private static final String[] SCENES = {"pedrinha", "fogo", "gelo", "veneno", "explosao", "choque",
+			"forma_fogo", "forma_gelo", "forma_ar", "forma_raio"};
 	private static final int W = 9, H = 5, ZOOM = 3, LENGTH = 90;
 
 	private static int step = -1, frame = 0, x0 = -1, y0, wait = 0;
@@ -114,7 +115,7 @@ public class DruidShow {
 		if (frame == 1) {
 			closeAll();
 			setup(l, hero, row, left);
-			rat(cell(left + 5, row));
+			if (!SCENES[s].startsWith("forma_")) rat(cell(left + 5, row));
 			if (SCENES[s].equals("explosao") || SCENES[s].equals("veneno")) rat(cell(left + 6, row - 1));
 			Dungeon.observe();
 			GameScene.updateFog();
@@ -126,6 +127,37 @@ public class DruidShow {
 		GameScene.updateFog();
 		hideUi();
 		camera();
+		//subclasse Elemental: vira o elemental e anda entre dois ratos, deixando o rastro
+		if (SCENES[s].startsWith("forma_")) {
+			if (frame == 2) {
+				hero.subClass = ElementalForm.SUBCLASS;
+				ElementalForm old = hero.buff(ElementalForm.class);
+				if (old != null) old.detachQuiet();
+				ElementalForm f = com.qsr.customspd.actors.buffs.Buff.affect(hero, ElementalForm.class);
+				f.element = Arrays.asList(ElementalForm.NAMES).indexOf(SCENES[s].substring(6));
+				f.left = 10;
+				f.setImmunities();
+				if (hero.sprite instanceof com.qsr.customspd.sprites.HeroSprite) ((com.qsr.customspd.sprites.HeroSprite) hero.sprite).updateArmor();
+				rat(cell(left + 3, row - 1));
+				rat(cell(left + 3, row + 1));
+			}
+			if (frame >= 15 && frame <= 75 && frame % 12 == 3 && hero.ready) {
+				int from = hero.pos, to = from + 1;
+				hero.sprite.move(from, to);
+				hero.move(to, true);
+				hero.spendAndNext(1f);
+			}
+			if (frame >= 3 && frame % 2 == 1) capture(String.format("druida_cena_%d_%s_%03d", s, SCENES[s], (frame - 3) / 2));
+			if (frame > LENGTH) {
+				ElementalForm f = hero.buff(ElementalForm.class);
+				if (f != null) f.detachQuiet();
+				hero.subClass = com.qsr.customspd.actors.hero.HeroSubClass.NONE;
+				AutoTest.log("OK previa druida cena " + SCENES[s]);
+				step++;
+				frame = 0;
+			}
+			return;
+		}
 		if (frame == 15) {
 			if (!hero.ready) {
 				if (++wait < 300) {

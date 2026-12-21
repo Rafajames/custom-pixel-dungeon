@@ -142,6 +142,8 @@ public abstract class Plant implements Bundlable {
 		public ArrayList<String> actions( Hero hero ) {
 			ArrayList<String> actions = super.actions( hero );
 			actions.add( AC_PLANT );
+			//Druida Elemental: comer a semente para virar o elemental
+			if (com.qsr.customspd.james.ElementalForm.canEat(hero, this)) actions.add(com.qsr.customspd.james.ElementalForm.AC_EAT);
 			return actions;
 		}
 		
@@ -169,9 +171,20 @@ public abstract class Plant implements Bundlable {
 		}
 		
 		@Override
+		public String actionName( String action, Hero hero ) {
+			if (com.qsr.customspd.james.ElementalForm.AC_EAT.equals(action)) return "COMER";
+			return super.actionName(action, hero);
+		}
+
+		@Override
 		public void execute( Hero hero, String action ) {
 
 			super.execute (hero, action );
+
+			if (action.equals(com.qsr.customspd.james.ElementalForm.AC_EAT)) {
+				com.qsr.customspd.james.ElementalForm.eat(hero, this);
+				return;
+			}
 
 			if (action.equals( AC_PLANT )) {
 
