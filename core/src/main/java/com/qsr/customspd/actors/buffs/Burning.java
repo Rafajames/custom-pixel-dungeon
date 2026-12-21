@@ -125,7 +125,7 @@ public class Burning extends Buff implements Hero.Doom {
 					ArrayList<Item> burnable = new ArrayList<>();
 					//does not reach inside of containers
 					if (hero.buff(LostInventory.class) == null) {
-						for (Item i : hero.belongings.backpack.items) {
+						for (Item i : new ArrayList<>(hero.belongings.backpack.items)) { // cópia: outra thread (UI/robô) pode mexer na mochila ao mesmo tempo
 							if (!i.unique && ((i instanceof Scroll && !com.qsr.customspd.james.StaffSpecial.scrollsSafe()) || i instanceof MysteryMeat || i instanceof FrozenCarpaccio)) {
 								burnable.add(i);
 							}
