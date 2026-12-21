@@ -1,0 +1,2800 @@
+
+Welcome to Gradle 8.5!
+
+Here are the highlights of this release:
+ - Support for running on Java 21
+ - Faster first use with Kotlin DSL
+ - Improved error and warning messages
+
+For more details see https://docs.gradle.org/8.5/release-notes.html
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.5/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :android
+Configuration 'natives' was resolved during configuration time.
+This is a build performance and scalability issue.
+See https://github.com/gradle/gradle/issues/2298
+Run with --info for a stacktrace.
+
+The Kotlin Gradle plugin was loaded multiple times in different subprojects, which is not supported and may break the build. 
+This might happen in subprojects that apply the Kotlin plugins with the Gradle 'plugins { ... }' DSL if they specify explicit versions, even if the versions are equal.
+Please add the Kotlin plugin to the common parent project or the root project, then remove the versions in the subprojects.
+If the parent project does not need the plugin, add 'apply false' to the plugin line.
+See: https://docs.gradle.org/current/userguide/plugins.html#sec:subprojects_plugins_dsl
+The Kotlin plugin was loaded in the following projects: ':android', ':core'
+
+> Task :core:processResources NO-SOURCE
+> Task :services:news:shatteredNews:processResources NO-SOURCE
+> Task :services:updates:githubUpdates:processResources NO-SOURCE
+> Task :desktop:processResources
+> Task :services:compileJava
+> Task :services:processResources NO-SOURCE
+> Task :services:classes
+> Task :services:jar
+
+> Task :SPD-classes:compileJava
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :SPD-classes:processResources NO-SOURCE
+> Task :SPD-classes:classes
+> Task :SPD-classes:jar
+> Task :services:updates:githubUpdates:compileJava
+> Task :services:news:shatteredNews:compileJava
+> Task :services:updates:githubUpdates:classes
+> Task :services:news:shatteredNews:classes
+> Task :services:news:shatteredNews:jar
+> Task :services:updates:githubUpdates:jar
+> Task :core:compileKotlin
+
+> Task :core:compileJava
+Note: /home/runner/work/custom-pixel-dungeon/custom-pixel-dungeon/core/src/main/java/com/qsr/customspd/james/AutoTest.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :core:classes
+> Task :core:jar
+> Task :core:inspectClassesForKotlinIC
+> Task :desktop:compileJava
+> Task :desktop:classes
+
+> Task :desktop:debug
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ You descend to floor 1.
+AUTOTESTE JOGADOR inicio ROGUE limite 120 min, runa: não tem
+[GAME] ++ Missão aceita.
+AUTOTESTE EVENTO andar 1 (Town): aceitou a missão do runista
+[GAME] @@ You descend to floor 2.
+AUTOTESTE JOGADOR andar=1 nome=Town nivel=1 vida=20 turnos=100 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=1
+[GAME] You defeated marsupial rat.
+[GAME] You defeated Besta Tóxica.
+[GAME] You picked up: throwing knife.
+[GAME] You picked up: gold.
+[GAME] You picked up: ivory potion.
+[GAME] You defeated marsupial rat.
+[GAME] ** Your thrown weapon is about to break.
+[GAME] You defeated marsupial rat.
+[GAME] You picked up: potion of levitation.
+[GAME] You defeated marsupial rat.
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 2 (1): MORREU (nível 1, perto de Besta Tóxica, fazendo luta com Besta Tóxica, ToxicFrog Snake cloakRecharge Log chão:29)
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] You defeated Besta Tóxica.
+[GAME] You defeated sewer snake.
+[GAME] You defeated Besta Tóxica.
+[GAME] You picked up: stone of intuition.
+[GAME] You picked up: ração de suprimento.
+[GAME] You picked up: gold.
+[GAME] You picked up: gold.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 2 (1): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] @@ You descend to floor 3.
+[GAME] ** You hear water splashing around you.
+AUTOTESTE JOGADOR andar=2 nome=1 nivel=2 vida=25 turnos=405 mortos=8 dado=81 tomado=36 mortes=1 itens=6 ouro=169 seg=6
+[GAME] You collect the dewdrop into your waterskin.
+[GAME] You defeated Cockroach.
+[GAME] You picked up: ration of food.
+[GAME] @@ Badge unlocked: Novice Monster Hunter (Defeat 10 enemies in one game).
+[GAME] You defeated wraith.
+[GAME] You defeated wraith.
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 3 (2): MORREU (nível 2, perto de wraith, fazendo luta com wraith, Wraith Wraith cloakRecharge Log CachedRationsDropped chão:2)
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 3 (2): MORREU (nível 2, perto de wraith, fazendo luta com wraith, Wraith Wraith cloakRecharge Log CachedRationsDropped chão:2)
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 3 (2): MORREU (nível 2, perto de wraith, fazendo luta com wraith, Wraith Wraith cloakRecharge Log CachedRationsDropped chão:2)
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 3 (2): MORREU (nível 2, perto de wraith, fazendo luta com wraith, Wraith Wraith cloakRecharge Log CachedRationsDropped chão:2)
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 3 (2): MORREU (nível 2, perto de wraith, fazendo luta com wraith, Wraith Wraith cloakRecharge Log CachedRationsDropped chão:2)
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 3 (2): MORREU (nível 2, perto de wraith, fazendo luta com wraith, Wraith Wraith cloakRecharge Log CachedRationsDropped chão:2)
+[GAME] You defeated wraith.
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 3 (2): MORREU (nível 2, perto de wraith, fazendo luta com wraith, Wraith cloakRecharge Log CachedRationsDropped chão:2)
+[GAME] You defeated wraith.
+[GAME] You picked up: magical catalyst.
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 3 (2): MORREU (nível 2, perto de wraith, fazendo luta com wraith, Wraith Wraith Wraith cloakRecharge Log CachedRationsDropped chão:2)
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 3 (2): MORREU (nível 2, perto de wraith, fazendo luta com wraith, Wraith Wraith Wraith cloakRecharge Log CachedRationsDropped chão:2)
+[GAME] You defeated wraith.
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 3 (2): MORREU (nível 2, perto de wraith, fazendo luta com wraith, Wraith Wraith cloakRecharge Log CachedRationsDropped chão:2)
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 3 (2): MORREU (nível 2, perto de wraith, fazendo luta com wraith, Wraith Wraith cloakRecharge Log CachedRationsDropped chão:2)
+[GAME] You defeated wraith.
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 3 (2): MORREU (nível 2, perto de wraith, fazendo luta com wraith, Wraith cloakRecharge Log CachedRationsDropped chão:2)
+AUTOTESTE EVENTO andar 3 (2): TRAVOU (morreu 12 vezes aqui (último: wraith)): desce pela escada
+AUTOTESTE MAPA andar 3 (47x31) herói em 791
+AUTOTESTE ###############################################
+AUTOTESTE ###############################################
+AUTOTESTE ##################......#######################
+AUTOTESTE #################.......#######################
+AUTOTESTE #################.......#######################
+AUTOTESTE #################.......#######################
+AUTOTESTE #################.......#.######........#.#####
+AUTOTESTE #################.......#...####........#.#####
+AUTOTESTE #################.......#.#.####........#.#####
+AUTOTESTE #########################...####........#..####
+AUTOTESTE ################################..<.....##.####
+AUTOTESTE #######################........#........##.####
+AUTOTESTE #####################.........############.####
+AUTOTESTE #####################..??.??..####.######..####
+AUTOTESTE ####################..??...??..###.###..#.#####
+AUTOTESTE #########.......####.....#.....###......#######
+AUTOTESTE #########.......####..??...??..###.###.@#######
+AUTOTESTE #########.......#.##...??.??.......###..#######
+AUTOTESTE ##......#.......#.##..........#################
+AUTOTESTE ##....>.#########..#........###################
+AUTOTESTE ##......#########.#############################
+AUTOTESTE ##......#########....##########################
+AUTOTESTE #################.#############################
+AUTOTESTE ####...##########.#############################
+AUTOTESTE ######.##.......#.#############################
+AUTOTESTE ######..#.......#.#############################
+AUTOTESTE #########....?..###############################
+AUTOTESTE ###############################################
+AUTOTESTE ###############################################
+AUTOTESTE ###############################################
+AUTOTESTE ###############################################
+[GAME] @@ You return to floor 4.
+AUTOTESTE JOGADOR andar=3 nome=2 nivel=2 vida=25 turnos=92 mortos=7 dado=13 tomado=97 mortes=12 itens=2 ouro=169 seg=3
+[GAME] ** You noticed something.
+[GAME] You picked up: arcane stylus.
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 4 (3): MORREU (nível 2, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm Swarm Swarm Swarm cloakRecharge Log CachedRationsDropped chão:2)
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 4 (3): MORREU (nível 2, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm Swarm Swarm cloakRecharge Log CachedRationsDropped chão:2)
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] You picked up: azure potion.
+[GAME] You picked up: charcoal potion.
+AUTOTESTE EVENTO andar 4 (3): bebeu potion of strength
+[GAME] ++ Newfound strength surges through your body.
+[GAME] You picked up: potion of invisibility.
+AUTOTESTE EVENTO andar 4 (3): bebeu Poção de Cura com 8/30 contra sewer crab
+[GAME] ++ Your wounds begin to close.
+[GAME] You defeated sewer crab.
+[GAME] You picked up: indigo potion.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 4 (3): comeu ração de suprimento
+[GAME] That food tasted delicious!
+[GAME] You defeated marsupial rat.
+[GAME] You collect the dewdrop into your waterskin.
+[GAME] You picked up: small food ration.
+[GAME] ** You are bleeding!
+[GAME] You defeated albino rat.
+AUTOTESTE EVENTO andar 4 (3): jogou potion of frost em slime
+[GAME] You defeated slime.
+[GAME] You defeated slime.
+AUTOTESTE EVENTO andar 4 (3): bebeu Invisibilidade para fugir de Cockroach
+[GAME] You see your hands turn invisible!
+[GAME] You defeated Cockroach.
+[GAME] You picked up: amber potion.
+[GAME] You picked up: mystery meat.
+AUTOTESTE EVENTO andar 4 (3): jogou potion of toxic gas em marsupial rat
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] You defeated marsupial rat.
+[GAME] You picked up: hand axe.
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 4 (3): MORREU (nível 4, perto de giant piranha, fazendo luta com giant piranha, Piranha Rat cloakRecharge Log CachedRationsDropped chão:14)
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 4 (3): MORREU (nível 4, perto de giant piranha, fazendo luta com giant piranha, Piranha Rat cloakRecharge Log CachedRationsDropped chão:14)
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 4 (3): MORREU (nível 4, perto de giant piranha, fazendo luta com giant piranha, Piranha Rat cloakRecharge Log CachedRationsDropped chão:14)
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 4 (3): MORREU (nível 4, perto de giant piranha, fazendo luta com giant piranha, Piranha Rat cloakRecharge Log CachedRationsDropped chão:14)
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 4 (3): MORREU (nível 4, perto de giant piranha, fazendo luta com giant piranha, Piranha Rat cloakRecharge Log CachedRationsDropped chão:14)
+[GAME] You defeated giant piranha.
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 4 (3): MORREU (nível 4, perto de marsupial rat, fazendo luta com marsupial rat, Rat cloakRecharge Log CachedRationsDropped chão:14)
+[GAME] You defeated marsupial rat.
+[GAME] You defeated Cockroach.
+[GAME] You picked up: scroll of LAGUZ.
+AUTOTESTE EVENTO andar 4 (3): melhorou dagger para +1
+[GAME] You picked up: abacaxi.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] You defeated Cockroach.
+[GAME] You picked up: gold.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] You picked up: scroll of ODAL.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 4 (3): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] ** Você ouve um chiado de gás...
+[GAME] You defeated Cockroach.
+AUTOTESTE EVENTO andar 4 (3): usou scroll of mirror image contra giant piranha
+[GAME] The scroll forms mirror images of you.
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 4 (3): MORREU (nível 4, perto de giant piranha, fazendo luta com giant piranha, Piranha Piranha Piranha MirrorImage(invisível) cloakRecharge Log CachedRationsDropped chão:29)
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 4 (3): MORREU (nível 4, perto de giant piranha, fazendo luta com giant piranha, Piranha Piranha Piranha cloakRecharge Log CachedRationsDropped chão:29)
+[GAME] You defeated giant piranha.
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 4 (3): MORREU (nível 4, perto de giant piranha, fazendo luta com giant piranha, Piranha Piranha cloakRecharge Log CachedRationsDropped chão:29)
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 4 (3): MORREU (nível 4, perto de giant piranha, fazendo luta com giant piranha, Piranha Piranha cloakRecharge Log CachedRationsDropped chão:29)
+AUTOTESTE EVENTO andar 4 (3): TRAVOU (morreu 12 vezes aqui (último: giant piranha)): desce pela escada
+AUTOTESTE MAPA andar 4 (34x43) herói em 797
+AUTOTESTE ##################################
+AUTOTESTE ##################################
+AUTOTESTE #########......###################
+AUTOTESTE #########......#???###############
+AUTOTESTE #########..##..#???###############
+AUTOTESTE #########..##..#??.#......########
+AUTOTESTE #########..##..#.?.#......########
+AUTOTESTE #########......#...#..>...########
+AUTOTESTE ######..#......#####......########
+AUTOTESTE ######.#############......########
+AUTOTESTE #####..#####.......#......########
+AUTOTESTE #####.######.......#......########
+AUTOTESTE ############.......#####..########
+AUTOTESTE ##....######.......#####.....#####
+AUTOTESTE ##....######.......#####.....#####
+AUTOTESTE ##....######.......#####.....#####
+AUTOTESTE ##....##################.....#####
+AUTOTESTE ##....##################.....#####
+AUTOTESTE ##....##################.....#####
+AUTOTESTE ##....######.....#################
+AUTOTESTE ############.....#######..?..#####
+AUTOTESTE #####..#####.....#####.........###
+AUTOTESTE ######.#####.....#####..??.??..###
+AUTOTESTE ######.#####...@.####..??...??..##
+AUTOTESTE ######...??#.....####.....#.....##
+AUTOTESTE ######?.#.?##########..??...??..##
+AUTOTESTE ######?...?#.......###..??.??..###
+AUTOTESTE ######???..#.<.....###.........###
+AUTOTESTE ######?????#.......#####.....#####
+AUTOTESTE ############.......###############
+AUTOTESTE ############.......#####.#########
+AUTOTESTE ############.......#.....#########
+AUTOTESTE #####################.############
+AUTOTESTE #####################.############
+AUTOTESTE #####################.############
+AUTOTESTE ############???#???##.############
+AUTOTESTE ############??...??#..############
+AUTOTESTE ############?#...#?#.#############
+AUTOTESTE ############??...??#.#############
+AUTOTESTE ############???#.....#############
+AUTOTESTE ############???????###############
+AUTOTESTE ##################################
+AUTOTESTE ##################################
+[GAME] ++ Um mercador viajante está neste andar.
+[GAME] @@ You return to floor 5.
+[GAME] ** The ground seems especially treacherous here.
+AUTOTESTE JOGADOR andar=4 nome=3 nivel=4 vida=35 turnos=360 mortos=21 dado=279 tomado=152 mortes=12 itens=12 ouro=249 seg=8
+AUTOTESTE EVENTO andar 5 (4): comprou ration of food por 150
+[GAME] You defeated marsupial rat.
+[GAME] You defeated marsupial rat.
+[GAME] You defeated slime.
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 5 (4): MORREU (nível 4, perto de Cockroach, fazendo luta com Cockroach, CustomMob cloakRecharge Log CachedRationsDropped chão:29)
+[GAME] You defeated Cockroach.
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 5 (4): MORREU (nível 4, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm Swarm cloakRecharge Log CachedRationsDropped chão:29)
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] You picked up: potion of healing.
+[GAME] You picked up: mail armor.
+[GAME] You picked up: ration of food.
+AUTOTESTE EVENTO andar 5 (4): bebeu Poção de Cura com 8/40 contra sewer crab
+[GAME] ++ Your wounds begin to close.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] You defeated sewer crab.
+[GAME] You defeated Cockroach.
+[GAME] You picked up: ration of food.
+[GAME] You picked up: scroll of magic mapping.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] You defeated marsupial rat.
+AUTOTESTE EVENTO andar 5 (4): ABRIU porta trancada
+[GAME] ** Você ouve um chiado de gás...
+[GAME] @@ Badge unlocked: Novice Treasure Hunter (Collect 250 gold in one game).
+[GAME] You picked up: gold.
+[GAME] ** You noticed something.
+[GAME] ** You noticed something.
+[GAME] ** You noticed something.
+[GAME] ++ Caranguejo Couraçado deixou um item bom!
+[GAME] You defeated Caranguejo Couraçado.
+[GAME] ++ You picked up: scroll of upgrade.
+AUTOTESTE EVENTO andar 5 (4): melhorou cloth armor para +1
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 5 (4): MORREU (nível 5, perto de slime, fazendo luta com slime, Slime cloakRecharge Log CachedRationsDropped chão:29)
+[GAME] @@ Badge unlocked: Adept Monster Hunter (Defeat 50 enemies in one game).
+[GAME] You defeated slime.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 5 (4): comeu small food ration
+[GAME] That food tasted ok.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] You picked up: shocking hand axe.
+[GAME] You picked up: small food ration.
+[GAME] You picked up: leather armor.
+[GAME] You picked up: kunai.
+[GAME] ++ Caranguejo Couraçado deixou um item bom!
+[GAME] You defeated Caranguejo Couraçado.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge unlocked: Novice Adventurer (Reach level 6).
+[GAME] You defeated sewer crab.
+[GAME] You picked up: kunai.
+[GAME] You picked up: kunai.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] You picked up: kunai.
+[GAME] You picked up: kunai.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 5 (4): comeu mystery meat
+[GAME] ** You are not feeling well.
+[GAME] ** You are poisoned!
+[GAME] That food tasted... strange.
+[GAME] You defeated Cockroach.
+[GAME] @@ Badge unlocked: Rogue Unlocked! (Unlock the Rogue by performing 10 surprise attacks in one game).
+[GAME] You defeated slime.
+[GAME] You collect the dewdrop into your waterskin.
+[GAME] You defeated marsupial rat.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] You collect the dewdrop into your waterskin.
+AUTOTESTE EVENTO andar 5 (4): ABRIU porta trancada
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 5 (4): comeu abacaxi
+[GAME] That food tasted delicious!
+[GAME] You defeated slime.
+[GAME] You picked up: kunai.
+[GAME] You picked up: stone of flock.
+AUTOTESTE EVENTO andar 5 (4): voltou à aldeia com as pedras rúnicas
+[GAME] @@ You return to floor 1.
+AUTOTESTE JOGADOR andar=5 nome=4 nivel=6 vida=45 turnos=598 mortos=25 dado=383 tomado=115 mortes=3 itens=17 ouro=197 seg=11
+AUTOTESTE EVENTO andar 1 (Town): voltou para um andar já visitado
+AUTOTESTE EVENTO andar 1 (Town): leu Mapeamento
+[GAME] You are now aware of the level layout.
+AUTOTESTE EVENTO andar 1 (Town): vendeu wayward hand axe por 20
+AUTOTESTE EVENTO andar 1 (Town): vendeu shocking hand axe por 60
+AUTOTESTE EVENTO andar 1 (Town): vendeu mail armor por 60
+AUTOTESTE EVENTO andar 1 (Town): vendeu leather armor por 40
+AUTOTESTE EVENTO andar 1 (Town): comprou potion of healing por 150
+AUTOTESTE EVENTO andar 1 (Town): comprou potion of healing por 150
+[GAME] ++ Você recebeu: Runa de Teleporte
+AUTOTESTE EVENTO andar 1 (Town): TRAVOU (não achou a escada para 4a): desce pela escada
+AUTOTESTE MAPA andar 1 (32x32) herói em 532
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ########....############..#...##
+AUTOTESTE #######.....##.########.....>.##
+AUTOTESTE #######....#..#########...#...##
+AUTOTESTE #####.........#########......###
+AUTOTESTE #####..###############........##
+AUTOTESTE #####.##...#.##.#####.......#..#
+AUTOTESTE #####..#...#..#.....#..........#
+AUTOTESTE #####..#...#........##..######.#
+AUTOTESTE ######.#...##..#...#.........###
+AUTOTESTE #####..#...#..#...#.#........###
+AUTOTESTE #####..#...#..#...#............#
+AUTOTESTE #####..#...#...................#
+AUTOTESTE ###....#...##..................#
+AUTOTESTE ###....#####...................#
+AUTOTESTE ###.................@..........#
+AUTOTESTE ###............................#
+AUTOTESTE #.................#######......#
+AUTOTESTE #.................#.....#......#
+AUTOTESTE #.................#.....#......#
+AUTOTESTE #..#######........#.....#......#
+AUTOTESTE #..###..##........#.....##.#####
+AUTOTESTE #..#..#..#........#.....#......#
+AUTOTESTE #..#.....#........#######...#..#
+AUTOTESTE ##.############............#...#
+AUTOTESTE #.##.....................#.#####
+AUTOTESTE #####.....#...#......###########
+AUTOTESTE #####..........#################
+AUTOTESTE #####.....#...##################
+AUTOTESTE ################################
+AUTOTESTE ################################
+[GAME] @@ You return to floor 6.
+AUTOTESTE JOGADOR andar=1 nome=Town nivel=6 vida=45 turnos=59 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=77 seg=1
+[GAME] ** You noticed something.
+AUTOTESTE EVENTO andar 6 (4a): bebeu Poção de Cura com 15/45 contra marsupial rat
+[GAME] ++ Your wounds begin to close.
+[GAME] ** Your thrown weapon is about to break.
+[GAME] You defeated marsupial rat.
+[GAME] @@ Badge unlocked: Huntress Unlocked! (Unlock the Huntress by hitting enemies with thrown weapons 10 times in one game).
+[GAME] You defeated sewer crab.
+[GAME] You picked up: kunai.
+[GAME] You defeated slime.
+[GAME] You defeated Cockroach.
+[GAME] ++ Rainha Ratazana deixou um item bom!
+[GAME] You defeated Rainha Ratazana.
+[GAME] You picked up: wand of fireblast.
+[GAME] You picked up: kunai.
+[GAME] You picked up: scroll of BERKANAN.
+[GAME] You picked up: scroll of rage.
+[GAME] You picked up: ration of food.
+[GAME] You picked up: potion of toxic gas.
+[GAME] You defeated marsupial rat.
+AUTOTESTE EVENTO andar 6 (4a): jogou potion of toxic gas em swarm of flies
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] ** You noticed something.
+[GAME] You picked up: stone of flock.
+[GAME] You picked up: kunai.
+[GAME] You picked up: arcane stylus.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 6 (4a): comeu ration of food
+[GAME] That food tasted delicious!
+AUTOTESTE EVENTO andar 6 (4a): ABRIU porta trancada
+[GAME] ** You are bleeding!
+[GAME] You defeated animated statue.
+[GAME] ** You catch fire!
+[GAME] ** The ankh explodes with life-giving energy!
+[GAME] ** Scroll of rage burns up!
+AUTOTESTE EVENTO andar 6 (4a): MORREU (nível 6, perto de ninguém, fazendo fugir do gás/fogo, cloakRecharge Log CachedRationsDropped Burning chão:9)
+AUTOTESTE EVENTO andar 6 (4a): bebeu Poção de Cura com 11/45 contra slime
+[GAME] ++ Your wounds begin to close.
+[GAME] You defeated slime.
+[GAME] You defeated slime.
+AUTOTESTE EVENTO andar 6 (4a): usou a Runa de Teleporte (1ª vez)
+[GAME] You collect the dewdrop into your waterskin.
+[GAME] You defeated slime.
+[GAME] ** You catch fire!
+AUTOTESTE EVENTO andar 6 (4a): ABRIU porta trancada
+[GAME] You picked up: gold.
+[GAME] You picked up: gold.
+[GAME] You picked up: small food ration.
+AUTOTESTE EVENTO andar 6 (4a): usou a Runa de Teleporte (2ª vez)
+[GAME] @@ You descend to floor 7.
+AUTOTESTE JOGADOR andar=6 nome=4a nivel=6 vida=45 turnos=221 mortos=15 dado=262 tomado=76 mortes=1 itens=11 ouro=251 seg=4
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] You defeated slime.
+[GAME] You picked up: Isca de carne.
+[GAME] You defeated sewer crab.
+[GAME] You defeated Cockroach.
+[GAME] You defeated slime.
+AUTOTESTE EVENTO andar 7 (4b): usou a Runa de Teleporte (3ª vez)
+[GAME] You picked up: Isca de carne.
+AUTOTESTE EVENTO andar 7 (4b): TRAVOU (não achou a escada para 4c): desce pela escada
+AUTOTESTE MAPA andar 7 (32x32) herói em 686
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ###.....#.............#.....####
+AUTOTESTE #######.#.#########.###.###.####
+AUTOTESTE ###...#...#.........#...#...####
+AUTOTESTE ###.#.#.#.###.#.#.#.#.###.#.####
+AUTOTESTE ###.#.....#...#.#...#...#.#.####
+AUTOTESTE ###.#.###.#.###.#.#.###.#.#.####
+AUTOTESTE ###.#...#.#.#.#.#.#.#...#.#.####
+AUTOTESTE ###.###.#.#.#.#.#.###Z###.######
+AUTOTESTE ###...#.#...#...#...#...#...####
+AUTOTESTE ###.#...#####.#####.###.###.####
+AUTOTESTE ###.#.#.....#.....#.......#.####
+AUTOTESTE #####.#####.###.#######...#.####
+AUTOTESTE ###...#.....#.#.#.....#.#...####
+AUTOTESTE ###.###.#####.#.#.###.###.#.####
+AUTOTESTE ###.#.......#.@.#...#...#.#.####
+AUTOTESTE ###.#######.#######.###.#.#.####
+AUTOTESTE ###...#.......#.....#.....#.####
+AUTOTESTE #####.#.#.###.#.#####.#####.####
+AUTOTESTE ###<..#.#.......#...........####
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+[GAME] @@ You return to floor 8.
+[GAME] ** This dungeon floor seems unusually large.
+AUTOTESTE JOGADOR andar=7 nome=4b nivel=7 vida=50 turnos=153 mortos=4 dado=65 tomado=11 mortes=0 itens=4 ouro=251 seg=2
+[GAME] ** You catch fire!
+[GAME] ** Scroll of rage burns up!
+[GAME] ++ Your guidebook has advice for you!
+[GAME] You defeated sewer snake.
+[GAME] ++ Caranguejo Couraçado deixou um item bom!
+[GAME] You defeated Caranguejo Couraçado.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] You picked up: seed of swiftthistle.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 8 (4c): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] You picked up: gold.
+[GAME] You picked up: small food ration.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated sewer snake.
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 8 (4c): MORREU (nível 7, perto de giant piranha, fazendo luta com giant piranha, Piranha cloakRecharge Log CachedRationsDropped chão:14)
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 8 (4c): MORREU (nível 7, perto de giant piranha, fazendo luta com giant piranha, Piranha CustomMob cloakRecharge Log CachedRationsDropped chão:14)
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 8 (4c): MORREU (nível 7, perto de giant piranha, fazendo luta com giant piranha, Piranha CustomMob cloakRecharge Log CachedRationsDropped chão:14)
+[GAME] You defeated giant piranha.
+[GAME] You defeated Cockroach.
+[GAME] You picked up: potion of toxic gas.
+[GAME] You picked up: scroll of YNGVI.
+[GAME] You picked up: mystery meat.
+[GAME] You picked up: ration of food.
+[GAME] You picked up: hand axe.
+[GAME] You picked up: potion of healing.
+AUTOTESTE EVENTO andar 8 (4c): bebeu Poção de Cura com 14/50 contra Besta Tóxica
+[GAME] ++ Your wounds begin to close.
+[GAME] You defeated Besta Tóxica.
+[GAME] ** You noticed something.
+[GAME] You picked up: jade potion.
+AUTOTESTE EVENTO andar 8 (4c): jogou potion of toxic gas em Firefly
+AUTOTESTE EVENTO andar 8 (4c): jogou potion of paralytic gas em Firefly
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 8 (4c): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] You defeated Cockroach.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] You defeated Firefly.
+[GAME] You picked up: potion of toxic gas.
+[GAME] You picked up: pasty.
+AUTOTESTE EVENTO andar 8 (4c): jogou potion of toxic gas em swarm of flies
+[GAME] @@ Badge unlocked: Expert Monster Hunter (Defeat 100 enemies in one game).
+[GAME] You defeated swarm of flies.
+AUTOTESTE EVENTO andar 8 (4c): ABRIU porta trancada
+[GAME] You picked up: silver potion.
+[GAME] ++ +2 fragmentos.
+AUTOTESTE EVENTO andar 8 (4c): desmontou itens: +2 fragmentos (tem 2)
+[GAME] You picked up: crimson potion.
+[GAME] You picked up: energy crystal.
+AUTOTESTE EVENTO andar 8 (4c): usou potion of haste contra swarm of flies
+[GAME] ** You feel energetic!
+AUTOTESTE EVENTO andar 8 (4c): jogou potion of liquid flame em swarm of flies
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated Cockroach.
+[GAME] You defeated Firefly.
+AUTOTESTE EVENTO andar 8 (4c): ABRIU porta trancada
+[GAME] ** You noticed something.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ++ Caranguejo Couraçado deixou um item bom!
+[GAME] You defeated Caranguejo Couraçado.
+[GAME] You picked up: ração de suprimento.
+[GAME] ++ A runa agora guarda 4 cargas.
+[GAME] @@ You descend to floor 9.
+AUTOTESTE JOGADOR andar=8 nome=4c nivel=8 vida=55 turnos=504 mortos=29 dado=610 tomado=121 mortes=3 itens=14 ouro=353 seg=10
+[GAME] A hidden toxic gas trap activates!
+[GAME] ** You noticed something.
+[GAME] You defeated Besta Tóxica.
+[GAME] A hidden explosive trap activates!
+[GAME] ** You noticed something.
+AUTOTESTE EVENTO andar 9 (4d): leu Teleporte para fugir de Cockroach
+[GAME] In a blink of an eye you were teleported to another location of the level.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 9 (4d): MORREU (nível 8, perto de Firefly, fazendo luta com Firefly, Swarm CustomMob RatQueen Swarm Swarm cloakRecharge Log CachedRationsDropped chão:1)
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 9 (4d): MORREU (nível 8, perto de Firefly, fazendo luta com Firefly, Swarm CustomMob RatQueen Swarm Swarm cloakRecharge Log CachedRationsDropped chão:1)
+[GAME] You defeated Firefly.
+[GAME] ** A Rainha Ratazana chama a ninhada!
+[GAME] You defeated swarm of flies.
+[GAME] ++ Rainha Ratazana deixou um item bom!
+[GAME] You defeated Rainha Ratazana.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated marsupial rat.
+[GAME] You defeated swarm of flies.
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 9 (4d): MORREU (nível 8, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Rat cloakRecharge Log CachedRationsDropped chão:1)
+[GAME] You defeated swarm of flies.
+[GAME] You defeated marsupial rat.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 9 (4d): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] @@ Badge unlocked: Novice Gourmet (Eat food 10 times in one game).
+[GAME] You defeated Firefly.
+[GAME] ++ You picked up: potion of strength.
+AUTOTESTE EVENTO andar 9 (4d): bebeu potion of strength
+[GAME] ++ Newfound strength surges through your body.
+[GAME] @@ Badge unlocked: Novice Bodybuilder (Reach 12 base points of strength).
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] You picked up: ring of evasion.
+AUTOTESTE EVENTO andar 9 (4d): colocou ring of evasion
+[GAME] ** You noticed something.
+[GAME] A hidden explosive trap activates!
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 9 (4d): MORREU (nível 8, perto de ninguém, fazendo pegar item, cloakRecharge Log CachedRationsDropped Evasion chão:19)
+[GAME] ** You noticed something.
+[GAME] You defeated Firefly.
+[GAME] ** You noticed something.
+[GAME] ** You noticed something.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] ** You noticed something.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] ** You catch fire!
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] ** Mystery meat burns up!
+[GAME] ** You catch fire!
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 9 (4d): MORREU (nível 9, perto de ninguém, fazendo pegar item, Mimic cloakRecharge Log CachedRationsDropped Evasion chão:29)
+[GAME] You picked up: gold.
+[GAME] You defeated sewer snake.
+[GAME] You defeated swarm of flies.
+[GAME] You picked up: potion of healing.
+[GAME] @@ You descend to floor 10.
+[GAME] ** You hear water splashing around you.
+AUTOTESTE JOGADOR andar=9 nome=4d nivel=9 vida=60 turnos=443 mortos=39 dado=831 tomado=137 mortes=5 itens=3 ouro=438 seg=10
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 10 (4e): comeu ration of food
+[GAME] That food tasted delicious!
+AUTOTESTE EVENTO andar 10 (4e): bebeu Poção de Cura com 15/60 contra Cockroach
+[GAME] ++ Your wounds begin to close.
+[GAME] You defeated Cockroach.
+[GAME] You defeated Cockroach.
+[GAME] ** You are poisoned!
+[GAME] You defeated Aranha tecelã.
+[GAME] ** You can't move!
+[GAME] ** You catch fire!
+[GAME] You defeated Firefly.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] ** You are poisoned!
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 10 (4e): MORREU (nível 9, perto de Aranha tecelã, fazendo luta com Aranha tecelã, WebSpider Swarm Swarm cloakRecharge Log CachedRationsDropped Evasion chão:29)
+[GAME] ++ A última aranha caiu. Agora dá para cortar a teia de Eila.
+[GAME] You defeated Aranha tecelã.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] ** You can't move!
+[GAME] You defeated Besta Tóxica.
+[GAME] You defeated swarm of flies.
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 10 (4e): MORREU (nível 9, perto de sewer snake, fazendo luta com swarm of flies, Swarm Snake Swarm CustomMob gás:ToxicGas cloakRecharge Log CachedRationsDropped Evasion chão:6)
+[GAME] You defeated sewer snake.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated Cockroach.
+[GAME] You defeated Firefly.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] You picked up: ration of food.
+AUTOTESTE EVENTO andar 10 (4e): ABRIU porta trancada
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You defeated Cockroach.
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] You picked up: potion of toxic gas.
+[GAME] ** You catch fire!
+[GAME] You defeated Besta Tóxica.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 10 (4e): comeu small food ration
+[GAME] That food tasted ok.
+AUTOTESTE EVENTO andar 10 (4e): jogou potion of toxic gas em swarm of flies
+[GAME] You picked up: small food ration.
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 10 (4e): MORREU (nível 9, perto de wraith, fazendo luta com wraith, Wraith Wraith Wraith TormentedSpirit cloakRecharge Log CachedRationsDropped Evasion chão:1)
+[GAME] You defeated wraith.
+[GAME] You defeated wraith.
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 10 (4e): MORREU (nível 9, perto de wraith, fazendo luta com wraith, Wraith TormentedSpirit cloakRecharge Log CachedRationsDropped Evasion chão:1)
+[GAME] You defeated wraith.
+[GAME] You defeated tormented spirit.
+[GAME] ** You noticed something.
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You defeated swarm of flies.
+[GAME] You defeated Besta Tóxica.
+[GAME] ** You catch fire!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] You defeated Firefly.
+AUTOTESTE EVENTO andar 10 (4e): ABRIU porta trancada
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 10 (4e): comeu small food ration
+[GAME] That food tasted ok.
+[GAME] You defeated Cockroach.
+[GAME] You defeated Cockroach.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 10 (4e): comeu small food ration
+[GAME] That food tasted ok.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] ** You noticed something.
+[GAME] You picked up: seed of swiftthistle.
+[GAME] You picked up: scroll of teleportation.
+[GAME] You picked up: scroll of MANNAZ.
+[GAME] You defeated Firefly.
+[GAME] @@ You descend to floor 11.
+[GAME] ** You can hear enemies moving in the darkness.
+AUTOTESTE JOGADOR andar=10 nome=4e nivel=10 vida=65 turnos=667 mortos=45 dado=1050 tomado=156 mortes=4 itens=6 ouro=438 seg=14
+[GAME] You defeated Besta Tóxica.
+AUTOTESTE EVENTO andar 11 (4f): leu Teleporte para fugir de Firefly
+[GAME] In a blink of an eye you were teleported to another location of the level.
+[GAME] You defeated sewer snake.
+[GAME] You collect the dewdrop into your waterskin.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** Você ouve um chiado de gás...
+[GAME] You defeated Firefly.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 11 (4f): MORREU (nível 10, perto de swarm of flies, fazendo luta com swarm of flies, Swarm Swarm cloakRecharge Log CachedRationsDropped Evasion chão:14)
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] You defeated swarm of flies.
+[GAME] You picked up: potion of healing.
+[GAME] You picked up: scroll of TIWAZ.
+[GAME] @@ Badge unlocked: Adept Treasure Hunter (Collect 1000 gold in one game).
+[GAME] You picked up: gold.
+[GAME] ** You noticed something.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 11 (4f): comeu small food ration
+[GAME] That food tasted ok.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] You picked up: ration of food.
+[GAME] ** Você ouve um chiado de gás...
+AUTOTESTE EVENTO andar 11 (4f): bebeu Poção de Cura com 18/65 contra swarm of flies
+[GAME] ++ Your wounds begin to close.
+AUTOTESTE EVENTO andar 11 (4f): usou scroll of retribution contra swarm of flies
+[GAME] Powerful magical energy erupts from the scroll!
+[GAME] ** You feel weakened!
+[GAME] ** You are blinded!
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] You defeated swarm of flies.
+[GAME] You picked up: potion of frost.
+AUTOTESTE EVENTO andar 11 (4f): jogou potion of frost em swarm of flies
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated Firefly.
+[GAME] You defeated swarm of flies.
+[GAME] You collect the dewdrop into your waterskin.
+[GAME] You picked up: wand of corrosion.
+AUTOTESTE EVENTO andar 11 (4f): ABRIU porta trancada
+AUTOTESTE EVENTO andar 11 (4f): ABRIU porta trancada
+[GAME] You picked up: scroll of identify.
+[GAME] You picked up: scroll of mirror image.
+[GAME] You picked up: potion of healing.
+[GAME] ** You are melting!
+[GAME] ** You noticed something.
+AUTOTESTE EVENTO andar 11 (4f): usou scroll of mirror image contra swarm of flies
+[GAME] The scroll forms mirror images of you.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] You hear something die in the distance.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 11 (4f): comeu pasty
+[GAME] That food tasted delicious!
+[GAME] ** You are melting!
+[GAME] You defeated Besta Tóxica.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** Você ouve um chiado de gás...
+[GAME] @@ You descend to floor 12.
+AUTOTESTE JOGADOR andar=11 nome=4f nivel=10 vida=65 turnos=280 mortos=35 dado=713 tomado=77 mortes=1 itens=8 ouro=555 seg=7
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+AUTOTESTE EVENTO andar 12 (4g): bebeu Poção de Cura com 20/65 contra Firefly
+[GAME] ++ Your wounds begin to close.
+[GAME] You defeated Firefly.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+AUTOTESTE EVENTO andar 12 (4g): TRAVOU (não achou a escada para 4h): desce pela escada
+AUTOTESTE MAPA andar 12 (32x32) herói em 362
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ###################.############
+AUTOTESTE ################......##########
+AUTOTESTE #########.....##......##########
+AUTOTESTE #########.....##......##########
+AUTOTESTE #########.@...##......##########
+AUTOTESTE ###########.####......##########
+AUTOTESTE ###########.#####.#.############
+AUTOTESTE ###########.#####.#.############
+AUTOTESTE ###########.##......############
+AUTOTESTE ######....#.##......##....######
+AUTOTESTE ######Z.<.#.........##....######
+AUTOTESTE ######......##......##....######
+AUTOTESTE ######....#######.#.####.#######
+AUTOTESTE ######....#######.#.####.#######
+AUTOTESTE ###############.....####.#######
+AUTOTESTE ###############.....#.......####
+AUTOTESTE ###############.............####
+AUTOTESTE #####################.......####
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+[GAME] @@ You return to floor 13.
+[GAME] ** You hear water splashing around you.
+AUTOTESTE JOGADOR andar=12 nome=4g nivel=10 vida=65 turnos=235 mortos=12 dado=310 tomado=41 mortes=0 itens=0 ouro=555 seg=5
+[GAME] ** You noticed something.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 13 (4h): comeu ração de suprimento
+[GAME] That food tasted delicious!
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] You defeated Fiddler Crab.
+[GAME] You picked up: potion of healing.
+AUTOTESTE EVENTO andar 13 (4h): ABRIU porta trancada
+[GAME] ++ +8 fragmentos.
+AUTOTESTE EVENTO andar 13 (4h): desmontou itens: +8 fragmentos (tem 10)
+[GAME] You picked up: stone of flock.
+[GAME] You picked up: energy crystal.
+[GAME] ++ You picked up: potion of strength.
+AUTOTESTE EVENTO andar 13 (4h): bebeu potion of strength
+[GAME] ++ Newfound strength surges through your body.
+[GAME] You defeated sewer crab.
+[GAME] You picked up: scroll of RAIDO.
+[GAME] You picked up: gold.
+[GAME] You defeated sewer crab.
+[GAME] ** That chest is a mimic!
+[GAME] ** You catch fire!
+[GAME] You defeated mimic.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** Scroll of recharging burns up!
+[GAME] ** You noticed something.
+[GAME] ** Scroll of identify burns up!
+[GAME] ** You catch fire!
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** Scroll of remove curse burns up!
+AUTOTESTE EVENTO andar 13 (4h): bebeu Poção de Cura com 19/70 contra Fiddler Crab
+[GAME] ++ Your wounds begin to close.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] You defeated sewer crab.
+[GAME] You defeated slime.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] You defeated Fiddler Crab.
+[GAME] You picked up: ration of food.
+[GAME] @@ Badge unlocked: Master Monster Hunter (Defeat 250 enemies in one game).
+[GAME] You defeated sewer crab.
+[GAME] You defeated Fiddler Crab.
+[GAME] You picked up: scroll of retribution.
+[GAME] ** You noticed something.
+[GAME] ++ A runa agora guarda 5 cargas.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] You defeated slime.
+[GAME] @@ You descend to floor 14.
+[GAME] ** The smell of vegetation is thick in the air.
+AUTOTESTE JOGADOR andar=13 nome=4h nivel=11 vida=70 turnos=211 mortos=12 dado=259 tomado=75 mortes=0 itens=6 ouro=655 seg=4
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 14 (4i): comeu chargrilled meat
+[GAME] That food tasted delicious!
+[GAME] You defeated sewer crab.
+[GAME] ** You catch fire!
+[GAME] ** Scroll of retribution burns up!
+[GAME] You picked up: scroll of GYFU.
+AUTOTESTE EVENTO andar 14 (4i): leu scroll of terror contra slime
+[GAME] The scroll emits a brilliant flash of red light and the slime flees!
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 14 (4i): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] You defeated gnoll scout.
+[GAME] You defeated Fiddler Crab.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge unlocked: Adept Adventurer (Reach level 12).
+[GAME] You defeated sewer crab.
+AUTOTESTE EVENTO andar 14 (4i): subclasse ASSASSIN
+[GAME] You defeated Fiddler Crab.
+[GAME] You defeated gnoll scout.
+[GAME] You defeated slime.
+[GAME] ** You noticed something.
+[GAME] You picked up: wand of prismatic light.
+[GAME] You defeated Fiddler Crab.
+[GAME] You collect the dewdrop into your waterskin.
+[GAME] You collect the dewdrop into your waterskin.
+[GAME] ** You catch fire!
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 14 (4i): MORREU (nível 12, perto de ninguém, fazendo fugir do gás/fogo, cloakRecharge Log CachedRationsDropped Evasion Burning chão:1)
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 14 (4i): MORREU (nível 12, perto de slime, fazendo luta com slime, Slime cloakRecharge Log CachedRationsDropped Evasion Recharging chão:9)
+[GAME] You defeated slime.
+[GAME] ** Potion of levitation freezes!
+[GAME] ++ Um mercador viajante está neste andar.
+[GAME] @@ You descend to floor 15.
+[GAME] ** Your steps echo across the dungeon.
+AUTOTESTE JOGADOR andar=14 nome=4i nivel=12 vida=75 turnos=352 mortos=9 dado=196 tomado=108 mortes=2 itens=2 ouro=655 seg=6
+[GAME] ** You are crippled!
+[GAME] ** You are bleeding!
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 15 (4j): MORREU (nível 12, perto de sewer crab, fazendo luta com sewer crab, Crab cloakRecharge Log CachedRationsDropped Evasion chão:29)
+[GAME] You defeated sewer crab.
+[GAME] You defeated Fiddler Crab.
+AUTOTESTE EVENTO andar 15 (4j): comprou ration of food por 150
+AUTOTESTE EVENTO andar 15 (4j): comprou ration of food por 150
+AUTOTESTE EVENTO andar 15 (4j): comprou Fragmentos por 175
+[GAME] ** Potion of levitation freezes!
+[GAME] @@ You descend to floor 16.
+AUTOTESTE JOGADOR andar=15 nome=4j nivel=12 vida=75 turnos=80 mortos=4 dado=80 tomado=33 mortes=1 itens=0 ouro=180 seg=1
+[GAME] ** You are crippled!
+[GAME] ** You are bleeding!
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 16 (4k): MORREU (nível 12, perto de Fiddler Crab, fazendo explorar, cloakRecharge Log CachedRationsDropped Evasion chão:1)
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 16 (4k): MORREU (nível 12, perto de Fiddler Crab, fazendo luta com Fiddler Crab, CustomMob CustomMob cloakRecharge Log CachedRationsDropped Evasion chão:1)
+[GAME] You defeated Fiddler Crab.
+[GAME] You defeated slime.
+[GAME] You defeated Fiddler Crab.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 16 (4k): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] @@ Badge unlocked: Adept Gourmet (Eat food 20 times in one game).
+[GAME] ** You are paralysed!
+[GAME] ** A Rainha Ratazana chama a ninhada!
+[GAME] ++ Rainha Ratazana deixou um item bom!
+[GAME] ** You are paralysed!
+[GAME] You hear something die in the distance.
+[GAME] A hidden toxic gas trap activates!
+[GAME] ** You noticed something.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] You defeated sewer crab.
+[GAME] You picked up: gold.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] You picked up: gold.
+[GAME] You defeated sewer crab.
+[GAME] You picked up: potion of healing.
+[GAME] ** That chest is a mimic!
+AUTOTESTE EVENTO andar 16 (4k): bebeu Poção de Cura com 7/75 contra mimic
+[GAME] ++ Your wounds begin to close.
+[GAME] You defeated mimic.
+[GAME] You picked up: potion of haste.
+[GAME] You picked up: arcane stylus.
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] You defeated gnoll scout.
+[GAME] A hidden alarm trap activates!
+[GAME] ** The trap emits a piercing sound that echoes throughout the dungeon!
+[GAME] ** Você ouve um chiado de gás...
+[GAME] You picked up: pasty.
+[GAME] You defeated Fiddler Crab.
+[GAME] @@ You descend to floor 17.
+AUTOTESTE JOGADOR andar=16 nome=4k nivel=12 vida=75 turnos=162 mortos=11 dado=256 tomado=64 mortes=2 itens=4 ouro=405 seg=3
+AUTOTESTE EVENTO andar 17 (4l): usou potion of haste contra Caranguejo Couraçado
+[GAME] ** You feel energetic!
+[GAME] ++ Caranguejo Couraçado deixou um item bom!
+[GAME] You defeated Caranguejo Couraçado.
+[GAME] You defeated sewer crab.
+[GAME] ** You catch fire!
+[GAME] You defeated sewer crab.
+[GAME] You defeated slime.
+AUTOTESTE EVENTO andar 17 (4l): TRAVOU (não achou a escada para 4m): desce pela escada
+AUTOTESTE MAPA andar 17 (32x32) herói em 647
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ########.#######################
+AUTOTESTE ########.#######################
+AUTOTESTE #####......#####################
+AUTOTESTE #####......#####################
+AUTOTESTE #####......####....##.......####
+AUTOTESTE #####..............##.......####
+AUTOTESTE #####......####....##.......####
+AUTOTESTE ######.##.#######.###.......####
+AUTOTESTE ######.##.#######.######.#######
+AUTOTESTE ######.##.#######.######.#######
+AUTOTESTE ######.##.#######.######.#######
+AUTOTESTE ######.##.#######.######.#######
+AUTOTESTE ######.##.#####.....####.#######
+AUTOTESTE ######.@.....##.....##.<...#####
+AUTOTESTE ######....................Z#####
+AUTOTESTE ######.......##.....##.....#####
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+[GAME] @@ You return to floor 18.
+[GAME] ** You hear water splashing around you.
+AUTOTESTE JOGADOR andar=17 nome=4l nivel=12 vida=75 turnos=53 mortos=4 dado=104 tomado=24 mortes=0 itens=0 ouro=405 seg=1
+[GAME] ** You noticed something.
+[GAME] You defeated gnoll scout.
+[GAME] You collect the dewdrop into your waterskin.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 18 (4m): MORREU (nível 12, perto de giant piranha, fazendo luta com giant piranha, Piranha Piranha cloakRecharge Log CachedRationsDropped Evasion chão:14)
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 18 (4m): MORREU (nível 12, perto de giant piranha, fazendo luta com giant piranha, Piranha CustomMob Piranha cloakRecharge Log CachedRationsDropped Evasion chão:14)
+[GAME] You defeated giant piranha.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 18 (4m): MORREU (nível 12, perto de Firefly, fazendo luta com Firefly, CustomMob Piranha cloakRecharge Log CachedRationsDropped Evasion chão:14)
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 18 (4m): MORREU (nível 12, perto de Firefly, fazendo luta com Firefly, CustomMob Piranha cloakRecharge Log CachedRationsDropped Evasion chão:14)
+[GAME] You defeated Firefly.
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 18 (4m): MORREU (nível 12, perto de giant piranha, fazendo luta com giant piranha, Piranha cloakRecharge Log CachedRationsDropped Evasion chão:14)
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 18 (4m): MORREU (nível 12, perto de giant piranha, fazendo luta com giant piranha, Piranha Snake cloakRecharge Log CachedRationsDropped Evasion chão:14)
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 18 (4m): MORREU (nível 12, perto de giant piranha, fazendo luta com giant piranha, Piranha Snake cloakRecharge Log CachedRationsDropped Evasion chão:14)
+[GAME] ** Você ouve um chiado de gás...
+[GAME] You defeated giant piranha.
+[GAME] You defeated sewer snake.
+[GAME] ** Você ouve um chiado de gás...
+AUTOTESTE EVENTO andar 18 (4m): ABRIU porta trancada
+[GAME] ** You noticed something.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 18 (4m): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] You defeated Besta Tóxica.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ++ O Ferreiro forjou: dagger [Raro] +1 agora é Raro!
+AUTOTESTE EVENTO andar 18 (4m): FORJOU dagger para Raro
+[GAME] You picked up: stone of blink.
+[GAME] You picked up: energy crystal.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] You collect the dewdrop into your waterskin.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] You defeated Little Fire Dragon.
+[GAME] You picked up: seed of blindweed.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** Você ouve um chiado de gás...
+[GAME] You defeated sewer snake.
+[GAME] You defeated gnoll scout.
+[GAME] You picked up: ration of food.
+[GAME] You picked up: gold.
+[GAME] ** You noticed something.
+[GAME] You defeated Black Mamba.
+[GAME] You picked up: potion of healing.
+[GAME] @@ You descend to floor 19.
+AUTOTESTE JOGADOR andar=18 nome=4m nivel=12 vida=75 turnos=412 mortos=16 dado=347 tomado=178 mortes=7 itens=4 ouro=502 seg=9
+AUTOTESTE EVENTO andar 19 (4n): bebeu Poção de Cura com 26/75 contra Black Mamba
+[GAME] ++ Your wounds begin to close.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 19 (4n): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] You defeated Little Fire Dragon.
+[GAME] You defeated Black Mamba.
+[GAME] You defeated Firefly.
+[GAME] ** You noticed something.
+[GAME] You picked up: stone of aggression.
+[GAME] You picked up: scroll of recharging.
+[GAME] ++ Your guidebook has advice for you!
+[GAME] You defeated sewer snake.
+[GAME] You picked up: magenta potion.
+[GAME] You defeated gnoll scout.
+[GAME] You picked up: scroll of identify.
+[GAME] You picked up: arcane stylus.
+[GAME] You defeated Black Mamba.
+[GAME] ** You catch fire!
+[GAME] ** You are paralysed!
+[GAME] ** Scroll of recharging burns up!
+[GAME] ** Scroll of identify burns up!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You catch fire!
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 19 (4n): MORREU (nível 12, perto de giant piranha, fazendo luta com giant piranha, Piranha Piranha cloakRecharge Log CachedRationsDropped Evasion Recharging Burning chão:14)
+[GAME] @@ Badge unlocked: Unconventional Angler (Kill 6 piranhas in one game).
+[GAME] You defeated giant piranha.
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 19 (4n): MORREU (nível 12, perto de giant piranha, fazendo luta com giant piranha, Piranha Piranha cloakRecharge Log CachedRationsDropped Evasion Recharging chão:14)
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 19 (4n): MORREU (nível 12, perto de giant piranha, fazendo luta com giant piranha, Piranha Gnoll Piranha cloakRecharge Log CachedRationsDropped Evasion chão:14)
+[GAME] You defeated giant piranha.
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 19 (4n): MORREU (nível 12, perto de gnoll scout, fazendo luta com gnoll scout, Gnoll Piranha cloakRecharge Log CachedRationsDropped Evasion chão:14)
+[GAME] You defeated gnoll scout.
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 19 (4n): MORREU (nível 12, perto de giant piranha, fazendo luta com giant piranha, Piranha cloakRecharge Log CachedRationsDropped Evasion chão:14)
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 19 (4n): MORREU (nível 12, perto de giant piranha, fazendo luta com giant piranha, Piranha cloakRecharge Log CachedRationsDropped Evasion chão:14)
+[GAME] You defeated giant piranha.
+[GAME] You picked up: gold.
+[GAME] You picked up: sword.
+AUTOTESTE EVENTO andar 19 (4n): trocou de arma: dagger -> sword +1
+[GAME] @@ Badge unlocked: Duelist Unlocked! (Unlock the Duelist by equipping a tier 2 or higher weapon with no strength penalty).
+[GAME] You defeated Black Mamba.
+[GAME] You defeated Firefly.
+[GAME] You picked up: ration of food.
+[GAME] ** You catch fire!
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 19 (4n): MORREU (nível 12, perto de ninguém, fazendo fugir do gás/fogo, gás:Fire cloakRecharge Log CachedRationsDropped Evasion Burning chão:2)
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 19 (4n): MORREU (nível 12, perto de ninguém, fazendo pegar item, cloakRecharge Log CachedRationsDropped Evasion chão:1)
+[GAME] You picked up: potion of invisibility.
+[GAME] @@ You descend to floor 20.
+AUTOTESTE JOGADOR andar=19 nome=4n nivel=12 vida=75 turnos=281 mortos=16 dado=440 tomado=229 mortes=8 itens=8 ouro=580 seg=6
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 20 (4o): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 20 (4o): MORREU (nível 12, perto de ninguém, fazendo pegar item, gás:ToxicGas cloakRecharge Log CachedRationsDropped Evasion chão:29)
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 20 (4o): MORREU (nível 12, perto de ninguém, fazendo pegar item, gás:ToxicGas cloakRecharge Log CachedRationsDropped Evasion chão:29)
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 20 (4o): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 20 (4o): MORREU (nível 12, perto de ninguém, fazendo pegar item, gás:ToxicGas cloakRecharge Log CachedRationsDropped Evasion chão:29)
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 20 (4o): MORREU (nível 12, perto de ninguém, fazendo pisar no capim (sementes), gás:ToxicGas cloakRecharge Log CachedRationsDropped Evasion chão:29)
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 20 (4o): MORREU (nível 12, perto de ninguém, fazendo explorar, gás:ToxicGas cloakRecharge Log CachedRationsDropped Evasion chão:29)
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 20 (4o): comeu ration of food
+[GAME] That food tasted delicious!
+AUTOTESTE EVENTO andar 20 (4o): bebeu Invisibilidade para fugir de Besta Tóxica
+[GAME] You see your hands turn invisible!
+[GAME] You defeated Besta Tóxica.
+[GAME] You picked up: pasty.
+[GAME] You picked up: golden potion.
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] You defeated Firefly.
+[GAME] You defeated Besta Tóxica.
+[GAME] You picked up: potion of healing.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+AUTOTESTE EVENTO andar 20 (4o): bebeu Poção de Cura com 5/75 contra Little Fire Dragon
+[GAME] ++ Your wounds begin to close.
+[GAME] ** You noticed something.
+[GAME] ** You noticed something.
+[GAME] ** You catch fire!
+[GAME] ++ A runa agora guarda 6 cargas.
+[GAME] ** You catch fire!
+[GAME] You defeated gnoll scout.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] You defeated Firefly.
+[GAME] A hidden ooze trap activates!
+[GAME] ** Caustic ooze eats your flesh. Wash it away!
+[GAME] You defeated sewer snake.
+[GAME] ** You catch fire!
+[GAME] You defeated Black Mamba.
+[GAME] ** You noticed something.
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 20 (4o): MORREU (nível 13, perto de Black Mamba, fazendo luta com Black Mamba, CustomMob cloakRecharge Log CachedRationsDropped Evasion chão:29)
+[GAME] You defeated Black Mamba.
+[GAME] You picked up: potion of frost.
+[GAME] You picked up: pasty.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 20 (4o): comeu pasty
+[GAME] That food tasted delicious!
+[GAME] ** Você ouve algo atrás da parede...
+[GAME] @@ You descend to floor 21.
+[GAME] ** The ground seems especially treacherous here.
+AUTOTESTE JOGADOR andar=20 nome=4o nivel=13 vida=80 turnos=945 mortos=11 dado=320 tomado=257 mortes=6 itens=5 ouro=580 seg=17
+[GAME] You defeated sewer snake.
+[GAME] You defeated Black Mamba.
+[GAME] In a blink of an eye you were teleported to another location of the level.
+[GAME] You hear something die in the distance.
+[GAME] You defeated Black Mamba.
+[GAME] @@ You descend to floor 22.
+AUTOTESTE JOGADOR andar=21 nome=4p nivel=13 vida=80 turnos=50 mortos=4 dado=51 tomado=10 mortes=0 itens=0 ouro=580 seg=0
+[GAME] ** You catch fire!
+[GAME] You defeated Black Mamba.
+[GAME] You defeated Besta Tóxica.
+[GAME] ** Potion of frost freezes!
+[GAME] You defeated sewer snake.
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 22 (4q): MORREU (nível 13, perto de gnoll scout, fazendo luta com gnoll scout, Gnoll cloakRecharge Log CachedRationsDropped Evasion chão:1)
+[GAME] You defeated gnoll scout.
+AUTOTESTE EVENTO andar 22 (4q): TRAVOU (não achou a escada para 4r): desce pela escada
+AUTOTESTE MAPA andar 22 (32x32) herói em 646
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ####........................####
+AUTOTESTE ####..#....#........#....#..####
+AUTOTESTE ####........................####
+AUTOTESTE ####........................####
+AUTOTESTE ####........................####
+AUTOTESTE ####........................####
+AUTOTESTE ####........................####
+AUTOTESTE ####........................####
+AUTOTESTE ####........................####
+AUTOTESTE ####..#..................#..####
+AUTOTESTE ####..@.....................####
+AUTOTESTE ####..........Z<............####
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+[GAME] @@ You return to floor 23.
+[GAME] ** You can hear enemies moving in the darkness.
+AUTOTESTE JOGADOR andar=22 nome=4q nivel=13 vida=80 turnos=62 mortos=4 dado=60 tomado=19 mortes=1 itens=0 ouro=580 seg=1
+[GAME] ** You noticed something.
+[GAME] You picked up: ration of food.
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] You picked up: shuriken.
+[GAME] You picked up: gold.
+[GAME] ** You noticed something.
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 23 (4r): MORREU (nível 13, perto de Caranguejo Couraçado, fazendo luta com Caranguejo Couraçado, ArmoredCrab cloakRecharge Log CachedRationsDropped Evasion chão:2)
+[GAME] ++ Caranguejo Couraçado deixou um item bom!
+[GAME] You defeated Caranguejo Couraçado.
+[GAME] You defeated Undead Gnoll.
+[GAME] ** Potion of purity freezes!
+[GAME] You feel uncommon freshness in the air.
+[GAME] You defeated Undead Gnoll.
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You defeated gnoll scout.
+[GAME] ** You are paralysed!
+[GAME] ** You noticed something.
+[GAME] You defeated Novice Scout.
+[GAME] You picked up: shuriken.
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 23 (4r): MORREU (nível 13, perto de Besta Tóxica, fazendo pegar item, ToxicFrog ToxicFrog cloakRecharge Log CachedRationsDropped Evasion Recharging chão:6)
+[GAME] You defeated Besta Tóxica.
+[GAME] You defeated Besta Tóxica.
+[GAME] You picked up: scroll of identify.
+[GAME] You defeated swarm of flies.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 23 (4r): comeu pasty
+[GAME] That food tasted delicious!
+[GAME] ** Potion of mind vision freezes!
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] You defeated gnoll scout.
+[GAME] You picked up: gold.
+[GAME] You defeated Novice Wanderer.
+AUTOTESTE EVENTO andar 23 (4r): ABRIU porta trancada
+[GAME] ** You catch fire!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] ** Scroll of identify burns up!
+[GAME] You defeated Undead Gnoll.
+[GAME] You picked up: potion of liquid flame.
+[GAME] ++ +13 fragmentos.
+AUTOTESTE EVENTO andar 23 (4r): desmontou itens: +13 fragmentos (tem 18)
+[GAME] ++ O Ferreiro forjou: sword [Raro] +1 agora é Raro!
+AUTOTESTE EVENTO andar 23 (4r): FORJOU sword para Raro
+[GAME] ** Potion of liquid flame freezes!
+[GAME] ** You catch fire!
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 23 (4r): MORREU (nível 13, perto de ninguém, fazendo esperar, SalvageBench cloakRecharge Log CachedRationsDropped Evasion Burning chão:14)
+[GAME] You defeated gnoll scout.
+[GAME] You defeated marsupial rat.
+[GAME] ** You catch fire!
+[GAME] ** A Rainha Ratazana chama a ninhada!
+[GAME] ++ Rainha Ratazana deixou um item bom!
+[GAME] You defeated Rainha Ratazana.
+[GAME] ** Your thrown weapon is about to break.
+[GAME] You defeated marsupial rat.
+[GAME] You defeated marsupial rat.
+[GAME] @@ You descend to floor 24.
+[GAME] ** The atmosphere hints that this floor hides many secrets.
+AUTOTESTE JOGADOR andar=23 nome=4r nivel=13 vida=80 turnos=453 mortos=21 dado=525 tomado=120 mortes=3 itens=7 ouro=965 seg=9
+[GAME] You defeated Besta Tóxica.
+[GAME] ** You catch fire!
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 24 (4s): MORREU (nível 13, perto de ninguém, fazendo pegar item, gás:Fire cloakRecharge Log CachedRationsDropped Evasion Burning chão:2)
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 24 (4s): comeu pasty
+[GAME] That food tasted delicious!
+[GAME] ** You catch fire!
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 24 (4s): MORREU (nível 13, perto de Undead Gnoll, fazendo luta com Undead Gnoll, CustomMob gás:Fire cloakRecharge Log CachedRationsDropped Evasion Burning chão:2)
+[GAME] You defeated Undead Gnoll.
+AUTOTESTE EVENTO andar 24 (4s): TRAVOU (não conseguiu chegar à escada (alvo 551, herói em 1105)): desce pela escada
+AUTOTESTE MAPA andar 24 (35x41) herói em 1105
+AUTOTESTE ###################################
+AUTOTESTE ###################################
+AUTOTESTE ############??????#################
+AUTOTESTE ############??????#################
+AUTOTESTE ############??????#################
+AUTOTESTE ############??????#################
+AUTOTESTE ############??????##########.....##
+AUTOTESTE #####......#............####.....##
+AUTOTESTE #####......#.##########.####.....##
+AUTOTESTE #####......#.##########....#.....##
+AUTOTESTE #####......#...###########.#.....##
+AUTOTESTE #####......#.#.####################
+AUTOTESTE #####......###.#########......#####
+AUTOTESTE ########################......#####
+AUTOTESTE ####...?..###......#####......#####
+AUTOTESTE ####...?..###......#####..>...#####
+AUTOTESTE ####......###......#####......#####
+AUTOTESTE ####..?...###......################
+AUTOTESTE ####?.....####....#######....??####
+AUTOTESTE ####......###############.#.???####
+AUTOTESTE #########################...???####
+AUTOTESTE ###.#.#?.??##############.?????####
+AUTOTESTE ###.#.#?...########################
+AUTOTESTE ###...#?.#.#######....#.......#####
+AUTOTESTE ###.###?...#######...##.......#####
+AUTOTESTE ###...#???.#######...##..###..#####
+AUTOTESTE ####################.##..###..#####
+AUTOTESTE ##....####......#######.......#####
+AUTOTESTE ##....####..<...###...#.......#####
+AUTOTESTE ##....####......###...#############
+AUTOTESTE ##########......#.....#############
+AUTOTESTE ##....####......#.#.@.#############
+AUTOTESTE ##....###########.#...#############
+AUTOTESTE ##....###########.#################
+AUTOTESTE #################.#......##########
+AUTOTESTE #################.#......##########
+AUTOTESTE ###################......##########
+AUTOTESTE ###################......##########
+AUTOTESTE ###################......##########
+AUTOTESTE ###################################
+AUTOTESTE ###################################
+[GAME] ++ Um mercador viajante está neste andar.
+[GAME] @@ You return to floor 25.
+[GAME] ** This dungeon floor seems unusually large.
+AUTOTESTE JOGADOR andar=24 nome=4s nivel=13 vida=80 turnos=67 mortos=2 dado=50 tomado=38 mortes=2 itens=0 ouro=965 seg=3
+AUTOTESTE EVENTO andar 25 (4t): comprou ration of food por 150
+AUTOTESTE EVENTO andar 25 (4t): comprou ration of food por 150
+AUTOTESTE EVENTO andar 25 (4t): comprou torta de abóbora por 150
+AUTOTESTE EVENTO andar 25 (4t): comprou elixir of might por 450
+[GAME] In a blink of an eye you were teleported to another location of the level.
+[GAME] You defeated gnoll scout.
+[GAME] ** You noticed something.
+[GAME] You picked up: wand of fireblast.
+[GAME] You defeated gnoll scout.
+[GAME] You picked up: gold.
+[GAME] You picked up: ration of food.
+[GAME] You defeated Novice Scout.
+[GAME] You picked up: gold.
+[GAME] You defeated swarm of flies.
+[GAME] You defeated swarm of flies.
+AUTOTESTE EVENTO andar 25 (4t): ABRIU porta trancada
+[GAME] You picked up: ration of food.
+[GAME] ** You are paralysed!
+[GAME] You defeated Undead Gnoll.
+[GAME] ** You are paralysed!
+[GAME] You defeated Novice Wanderer.
+[GAME] ** You noticed something.
+[GAME] You defeated Besta Tóxica.
+AUTOTESTE EVENTO andar 25 (4t): ABRIU porta trancada
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 25 (4t): comeu ration of food
+[GAME] That food tasted delicious!
+AUTOTESTE EVENTO andar 25 (4t): ABRIU porta trancada
+[GAME] You picked up: potion of paralytic gas.
+[GAME] You picked up: scroll of remove curse.
+[GAME] You picked up: gold.
+[GAME] -- Your worn equipment becomes cursed!
+AUTOTESTE EVENTO andar 25 (4t): leu Remover Maldição
+[GAME] You defeated Novice Wanderer.
+[GAME] ** You catch fire!
+[GAME] You defeated Novice Scout.
+[GAME] You picked up: gold.
+[GAME] You picked up: gold.
+[GAME] You defeated gnoll scout.
+[GAME] @@ Badge unlocked: Expert Treasure Hunter (Collect 2500 gold in one game).
+[GAME] You picked up: gold.
+[GAME] ** You are hungry.
+[GAME] You defeated gnoll scout.
+AUTOTESTE EVENTO andar 25 (4t): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] @@ Badge unlocked: Expert Gourmet (Eat food 30 times in one game).
+[GAME] You defeated Undead Gnoll.
+[GAME] ** You are blinded!
+[GAME] You defeated Novice Scout.
+AUTOTESTE EVENTO andar 25 (4t): ABRIU porta trancada
+[GAME] You picked up: gold.
+[GAME] You picked up: gold.
+[GAME] You picked up: potion of frost.
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You defeated Undead Gnoll.
+[GAME] -- Your worn equipment becomes cursed!
+[GAME] ** You catch fire!
+[GAME] You picked up: scroll of remove curse.
+AUTOTESTE EVENTO andar 25 (4t): leu Remover Maldição
+[GAME] You picked up: scroll of identify.
+AUTOTESTE EVENTO andar 25 (4t): jogou potion of paralytic gas em Undead Gnoll
+[GAME] ** You noticed something.
+[GAME] You defeated Undead Gnoll.
+[GAME] ** You noticed something.
+[GAME] ++ Rainha Ratazana deixou um item bom!
+[GAME] You defeated Rainha Ratazana.
+[GAME] ** You catch fire!
+[GAME] ** The ankh explodes with life-giving energy!
+[GAME] ** Scroll of identify burns up!
+AUTOTESTE EVENTO andar 25 (4t): MORREU (nível 13, perto de ninguém, fazendo fugir do gás/fogo, cloakRecharge Log CachedRationsDropped Evasion Burning chão:1)
+[GAME] ** You catch fire!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You picked up: spear.
+[GAME] ** You are hungry.
+[GAME] @@ You descend to floor 26.
+AUTOTESTE JOGADOR andar=25 nome=4t nivel=13 vida=80 turnos=849 mortos=23 dado=656 tomado=110 mortes=1 itens=9 ouro=984 seg=16
+AUTOTESTE EVENTO andar 26 (4z0): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] You picked up: potion of mind vision.
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 26 (4z0): MORREU (nível 13, perto de Undead Gnoll, fazendo luta com Undead Gnoll, CustomMob cloakRecharge Log CachedRationsDropped Evasion chão:2)
+[GAME] You defeated Undead Gnoll.
+[GAME] You picked up: potion of liquid flame.
+[GAME] ** You noticed something.
+AUTOTESTE EVENTO andar 26 (4z0): ABRIU porta trancada
+AUTOTESTE EVENTO andar 26 (4z0): jogou potion of frost em swarm of flies
+AUTOTESTE EVENTO andar 26 (4z0): jogou potion of liquid flame em swarm of flies
+[GAME] You defeated swarm of flies.
+[GAME] ** A Rainha Ratazana chama a ninhada!
+[GAME] ++ Rainha Ratazana deixou um item bom!
+[GAME] You defeated Rainha Ratazana.
+[GAME] You defeated marsupial rat.
+[GAME] You defeated marsupial rat.
+[GAME] -- Your worn equipment becomes cursed!
+[GAME] You defeated gnoll scout.
+[GAME] ** A Rainha Ratazana chama a ninhada!
+[GAME] ** You are blinded!
+[GAME] ++ Rainha Ratazana deixou um item bom!
+[GAME] You defeated Rainha Ratazana.
+[GAME] You defeated marsupial rat.
+[GAME] You defeated marsupial rat.
+[GAME] You picked up: ring of tenacity.
+AUTOTESTE EVENTO andar 26 (4z0): colocou ring of tenacity
+[GAME] You picked up: pasty.
+[GAME] In a blink of an eye you were teleported to another location of the level.
+[GAME] ** You noticed something.
+[GAME] You defeated marsupial rat.
+[GAME] ** Potion of mind vision freezes!
+[GAME] The flask shatters and the liquid splashes harmlessly.
+[GAME] ** You are blinded!
+[GAME] You defeated gnoll scout.
+[GAME] You defeated Novice Wanderer.
+[GAME] You defeated Novice Scout.
+[GAME] You picked up: gold.
+[GAME] You picked up: seed of swiftthistle.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 26 (4z0): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] You picked up: gold.
+[GAME] You picked up: scroll of remove curse.
+AUTOTESTE EVENTO andar 26 (4z0): leu Remover Maldição
+[GAME] ** You noticed something.
+[GAME] ++ You picked up: scroll of upgrade.
+AUTOTESTE EVENTO andar 26 (4z0): melhorou dazzling sword para +2
+[GAME] ** You can't move!
+[GAME] ** You catch fire!
+[GAME] You picked up: ration of food.
+[GAME] ++ A runa agora guarda 7 cargas.
+[GAME] You picked up: wand of regrowth.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** This chest is locked and you don't have a matching key.
+[GAME] ** You catch fire!
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 26 (4z0): MORREU (nível 13, perto de ninguém, fazendo luta com swarm of flies, cloakRecharge Log CachedRationsDropped Evasion Tenacity Burning chão:1)
+[GAME] You picked up: gold.
+[GAME] You picked up: potion of healing.
+[GAME] You picked up: honeypot.
+[GAME] @@ You descend to floor 27.
+AUTOTESTE JOGADOR andar=26 nome=4z0 nivel=13 vida=80 turnos=388 mortos=20 dado=490 tomado=56 mortes=2 itens=11 ouro=1383 seg=6
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+[GAME] ** You catch fire!
+AUTOTESTE EVENTO andar 27 (5): bebeu Poção de Cura com 15/80 contra Goo
+[GAME] ++ Your wounds begin to close.
+[GAME] ** You catch fire!
+[GAME] ** You can't move!
+[GAME] ** You catch fire!
+[GAME] -- Goo is pumping itself up!
+[GAME] -- Goo: "GLUUUURP!" 
+[GAME] -- Goo: "GLUUUURP!" 
+[GAME] -- Goo is pumping itself up!
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 27 (5): MORREU (nível 13, perto de Goo, fazendo luta com Goo, Goo cloakRecharge Log CachedRationsDropped Evasion Tenacity LockedFloor chão:29)
+[GAME] ++ O chefe caiu e deixou... o Amuleto de Yendor?! Um portal se abriu de volta para a vila.
+[GAME] @@ Badge unlocked: Slime Janitor (Defeat the boss at the end of the sewers).
+[GAME] -- Goo: "glurp... glurp..." 
+[GAME] You defeated Goo.
+[GAME] You picked up: blob of goo.
+[GAME] You picked up: blob of goo.
+[GAME] You picked up: seed of earthroot.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+[GAME] ** You don't have a matching key.
+AUTOTESTE EVENTO andar 27 (5): TRAVOU (não conseguiu chegar à escada (alvo 785, herói em 816)): desce pela escada
+AUTOTESTE MAPA andar 27 (32x35) herói em 816
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ######################.....#####
+AUTOTESTE ######################.....#####
+AUTOTESTE ######################..<..#####
+AUTOTESTE ######################.....#####
+AUTOTESTE ####################.......#####
+AUTOTESTE ###################..###########
+AUTOTESTE ###################.####.....###
+AUTOTESTE #############..........#.....###
+AUTOTESTE #############.###..###.#.....###
+AUTOTESTE #############.###..###.......###
+AUTOTESTE #############.###..###.####.####
+AUTOTESTE #############..........#....####
+AUTOTESTE ##########.............#########
+AUTOTESTE ########...##.###..###.#########
+AUTOTESTE ########.####.###..###.#########
+AUTOTESTE #############.###..###.#########
+AUTOTESTE #######.....#..........#########
+AUTOTESTE #######.....####################
+AUTOTESTE #######.....##.......#...#######
+AUTOTESTE #######.....##.......#...#######
+AUTOTESTE #######.....##..###..#...#######
+AUTOTESTE ##############..###..#...#######
+AUTOTESTE ######....#.##..@....###########
+AUTOTESTE ######....#..#.......###########
+AUTOTESTE ######....#.##.......###########
+AUTOTESTE #######...#.####################
+AUTOTESTE #######...#.####################
+AUTOTESTE #######...######################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+[GAME] @@ You return to floor 28.
+[GAME] ** You hear water splashing around you.
+AUTOTESTE JOGADOR andar=27 nome=5 nivel=13 vida=80 turnos=178 mortos=1 dado=186 tomado=78 mortes=1 itens=3 ouro=1383 seg=5
+AUTOTESTE EVENTO andar 28 (6): foi ao povoado Carn Dubh
+[GAME] @@ You return to floor Carn Dubh.
+AUTOTESTE JOGADOR andar=28 nome=6 nivel=13 vida=80 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1383 seg=0
+AUTOTESTE EVENTO andar 0 (CarnDubh): aceitou missão de Irmão Fergus (Você tem 0 de 1.)
+AUTOTESTE EVENTO andar 0 (CarnDubh): aceitou missão de Morag, a Coveira (Inimigos derrotados: 0 de 25.)
+AUTOTESTE EVENTO andar 0 (CarnDubh): voltou do povoado
+[GAME] @@ You return to floor 28.
+[GAME] ** You hear water splashing around you.
+AUTOTESTE JOGADOR andar=0 nome=CarnDubh nivel=13 vida=80 turnos=35 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1383 seg=0
+AUTOTESTE EVENTO andar 28 (6): voltou para um andar já visitado
+AUTOTESTE EVENTO andar 28 (6): vendeu spear por 40
+AUTOTESTE EVENTO andar 28 (6): comprou potion of healing por 300
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 28 (6): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] You picked up: gold.
+[GAME] You picked up: gold.
+[GAME] You picked up: ração de suprimento.
+[GAME] ** You catch fire!
+AUTOTESTE EVENTO andar 28 (6): bebeu Poção de Cura com 24/80 contra Carcereiro Incendiário
+[GAME] ++ Your wounds begin to close.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] You defeated Carcereiro Incendiário.
+[GAME] You defeated Carcereiro Incendiário.
+[GAME] ** You are blinded!
+[GAME] You defeated skeleton.
+[GAME] ** The thief stole pasty from you!
+[GAME] You defeated crazy thief.
+[GAME] ** The thief stole ankh from you!
+AUTOTESTE EVENTO andar 28 (6): MORREU (nível 14, perto de crazy thief, fazendo explorar, Thief cloakRecharge Log CachedRationsDropped Evasion Tenacity Healing Blindness chão:29)
+[GAME] You picked up: gold.
+[GAME] ** You catch fire!
+[GAME] -- The thief gets away with your ankh!
+AUTOTESTE EVENTO andar 28 (6): ABRIU porta trancada
+[GAME] You defeated skeleton.
+[GAME] ++ +3 fragmentos.
+AUTOTESTE EVENTO andar 28 (6): desmontou itens: +3 fragmentos (tem 6)
+[GAME] You picked up: potion of purity.
+[GAME] You picked up: energy crystal.
+[GAME] You defeated skeleton.
+[GAME] ** You are paralysed!
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 28 (6): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] You defeated swarm of flies.
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] You defeated swarm of flies.
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] You defeated swarm of flies.
+[GAME] ** You are blinded!
+[GAME] ** The thief stole ankh from you!
+AUTOTESTE EVENTO andar 28 (6): MORREU (nível 14, perto de skeleton, fazendo luta com skeleton, Skeleton Thief Jailer cloakRecharge Log CachedRationsDropped Evasion Tenacity Blindness chão:29)
+[GAME] You defeated skeleton.
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] You defeated Carcereiro Incendiário.
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] -- The thief gets away with your ankh!
+[GAME] You picked up: gold.
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] You defeated crazy thief.
+[GAME] You picked up: ration of food.
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] You defeated skeleton.
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] You collect the dewdrop into your waterskin.
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] ** You catch fire!
+[GAME] @@ You descend to floor 29.
+AUTOTESTE JOGADOR andar=28 nome=6 nivel=15 vida=90 turnos=436 mortos=18 dado=704 tomado=223 mortes=2 itens=3 ouro=1507 seg=9
+[GAME] You picked up: pasty.
+[GAME] -- Prison Guard: "Get over here!" 
+[GAME] ** You are crippled!
+[GAME] You defeated prison guard.
+[GAME] You picked up: potion of levitation.
+[GAME] You picked up: ration of food.
+[GAME] You defeated DM-101.
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 29 (7): MORREU (nível 15, perto de Ghostly Guard, fazendo luta com Ghostly Guard, CustomMob gás:ToxicGas cloakRecharge Log CachedRationsDropped Evasion Tenacity chão:1)
+[GAME] -- Ghostly Guard: "ghostlyguard.death_yell" 
+[GAME] You defeated Ghostly Guard.
+[GAME] ** You noticed something.
+[GAME] ** You are paralysed!
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 29 (7): MORREU (nível 15, perto de Tengu's Shadow Copy, fazendo luta com Tengu's Shadow Copy, gás:Electricity cloakRecharge Log CachedRationsDropped Evasion Tenacity Recharging chão:29)
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are blinded!
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 29 (7): erro do jogador: java.util.ConcurrentModificationException em com.qsr.customspd.james.Explorador.why(Explorador.java:952)
+[GAME] ** You are blinded!
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 29 (7): MORREU (nível 15, perto de Master, fazendo luta com Master, CustomMob cloakRecharge Log CachedRationsDropped Evasion Tenacity chão:1)
+[GAME] You defeated Master.
+[GAME] -- Prison Guard: "Get over here!" 
+[GAME] ** You are crippled!
+[GAME] ** You are blinded!
+[GAME] ++ You picked up: potion of strength.
+AUTOTESTE EVENTO andar 29 (7): bebeu potion of strength
+[GAME] ++ Newfound strength surges through your body.
+[GAME] @@ Badge unlocked: Adept Bodybuilder (Reach 14 base points of strength).
+[GAME] You picked up: master thieves' armband.
+[GAME] You picked up: scroll of terror.
+[GAME] ++ You picked up: scroll of upgrade.
+AUTOTESTE EVENTO andar 29 (7): melhorou cloth armor para +2
+[GAME] In a blink of an eye you were teleported to another location of the level.
+AUTOTESTE EVENTO andar 29 (7): ABRIU porta trancada
+[GAME] You hear something die in the distance.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+AUTOTESTE EVENTO andar 29 (7): leu scroll of terror contra Master
+[GAME] The scroll emits a brilliant flash of red light and the Master flees!
+[GAME] ** You noticed something.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 29 (7): comeu torta de abóbora
+[GAME] That food tasted delicious!
+[GAME] ** You are blinded!
+[GAME] You defeated Master.
+[GAME] You picked up: flashbang.
+[GAME] You picked up: scroll of remove curse.
+[GAME] ** You are paralysed!
+[GAME] -- Prison Guard: "Get over here!" 
+[GAME] ** You are crippled!
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 29 (7): MORREU (nível 16, perto de prison guard, fazendo luta com prison guard, Guard cloakRecharge Log CachedRationsDropped Evasion Tenacity Recharging chão:1)
+[GAME] You defeated prison guard.
+[GAME] ** You are paralysed!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 29 (7): MORREU (nível 16, perto de DM-100, fazendo esperar, DM100 cloakRecharge Log CachedRationsDropped Evasion Tenacity chão:2)
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 29 (7): MORREU (nível 16, perto de DM-100, fazendo esperar, DM100 cloakRecharge Log CachedRationsDropped Evasion Tenacity chão:2)
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 29 (7): MORREU (nível 16, perto de DM-100, fazendo esperar, DM100 cloakRecharge Log CachedRationsDropped Evasion Tenacity chão:2)
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 29 (7): MORREU (nível 16, perto de DM-100, fazendo esperar, DM100 cloakRecharge Log CachedRationsDropped Evasion Tenacity chão:2)
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 29 (7): MORREU (nível 16, perto de DM-100, fazendo esperar, DM100 cloakRecharge Log CachedRationsDropped Evasion Tenacity chão:2)
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 29 (7): MORREU (nível 16, perto de DM-100, fazendo esperar, DM100 cloakRecharge Log CachedRationsDropped Evasion Tenacity chão:2)
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 29 (7): MORREU (nível 16, perto de DM-100, fazendo esperar, DM100 cloakRecharge Log CachedRationsDropped Evasion Tenacity chão:2)
+AUTOTESTE EVENTO andar 29 (7): TRAVOU (morreu 12 vezes aqui (último: DM-100)): desce pela escada
+AUTOTESTE MAPA andar 29 (40x43) herói em 1086
+AUTOTESTE ########################################
+AUTOTESTE ########################################
+AUTOTESTE ###############################....#####
+AUTOTESTE ###############################....#####
+AUTOTESTE ###############################....#####
+AUTOTESTE #############################.#..<.#####
+AUTOTESTE #############################.#....#####
+AUTOTESTE #######################.......#....#####
+AUTOTESTE ########################################
+AUTOTESTE ##################......########...#####
+AUTOTESTE ##################...#..########.#######
+AUTOTESTE ##################.#....########.#######
+AUTOTESTE ##################....#.########...#####
+AUTOTESTE ##################..#...##########.#####
+AUTOTESTE ##################......######.....#####
+AUTOTESTE ###..#...#########......#....#..########
+AUTOTESTE ###..#...######..............###########
+AUTOTESTE ###############..............#.....#####
+AUTOTESTE ###......######..#####.......#.....#####
+AUTOTESTE ###......######..#...#..######.....#####
+AUTOTESTE #############....#......######.....#####
+AUTOTESTE ##............#..#...#..######.....#####
+AUTOTESTE ##.......######..#####..################
+AUTOTESTE ##.......######.........################
+AUTOTESTE ##.......######.........################
+AUTOTESTE ##.......#########.#####################
+AUTOTESTE ####.###########..?##.?????.############
+AUTOTESTE ####..@..#######.####???????############
+AUTOTESTE ########.#######.####??.?.??############
+AUTOTESTE ########.#######.####???????############
+AUTOTESTE ########.#.....#.####??.?.??############
+AUTOTESTE ##########.....######???????############
+AUTOTESTE ##########.>...######.?????.############
+AUTOTESTE ##########.....#########################
+AUTOTESTE ########################################
+AUTOTESTE ###########?????########################
+AUTOTESTE ###########?????########################
+AUTOTESTE ###########?????########################
+AUTOTESTE ###########?????########################
+AUTOTESTE ###########?????########################
+AUTOTESTE ###########.....########################
+AUTOTESTE ########################################
+AUTOTESTE ########################################
+[GAME] @@ You return to floor 30.
+[GAME] ** The atmosphere hints that this floor hides many secrets.
+AUTOTESTE JOGADOR andar=29 nome=7 nivel=16 vida=95 turnos=437 mortos=10 dado=504 tomado=318 mortes=12 itens=9 ouro=1507 seg=11
+AUTOTESTE EVENTO andar 30 (8): foi ao povoado Carn Dubh
+[GAME] @@ You return to floor Carn Dubh.
+AUTOTESTE JOGADOR andar=30 nome=8 nivel=16 vida=95 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1507 seg=0
+[GAME] ++ Você recebeu: ring of luck
+AUTOTESTE EVENTO andar 0 (CarnDubh): CUMPRIU missão de Irmão Fergus
+[GAME] ++ Você recebeu: scroll of upgrade
+AUTOTESTE EVENTO andar 0 (CarnDubh): CUMPRIU missão de Morag, a Coveira
+AUTOTESTE EVENTO andar 0 (CarnDubh): melhorou dazzling sword para +3
+AUTOTESTE EVENTO andar 0 (CarnDubh): voltou do povoado
+[GAME] @@ You return to floor 30.
+[GAME] ** The atmosphere hints that this floor hides many secrets.
+AUTOTESTE JOGADOR andar=0 nome=CarnDubh nivel=16 vida=95 turnos=45 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1507 seg=0
+AUTOTESTE EVENTO andar 30 (8): voltou para um andar já visitado
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 30 (8): comeu ração de suprimento
+[GAME] That food tasted delicious!
+[GAME] ** You catch fire!
+[GAME] You defeated Carcereiro Incendiário.
+[GAME] You hear something die in the distance.
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 30 (8): MORREU (nível 16, perto de Ghostly Guard, fazendo luta com Ghostly Guard, CustomMob cloakRecharge Log CachedRationsDropped Evasion Tenacity Burning chão:9)
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 30 (8): MORREU (nível 16, perto de Ghostly Guard, fazendo luta com Ghostly Guard, CustomMob cloakRecharge Log CachedRationsDropped Evasion Tenacity chão:9)
+[GAME] -- Ghostly Guard: "ghostlyguard.death_yell" 
+[GAME] You defeated Ghostly Guard.
+[GAME] -- OUCH, DON'T SWING ME SO HARD!
+[GAME] You defeated DM-101.
+[GAME] You picked up: potion of haste.
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] You picked up: gold.
+[GAME] You picked up: scroll of recharging.
+[GAME] You picked up: ração de suprimento.
+[GAME] -- Prison Guard: "Get over here!" 
+[GAME] ** You are crippled!
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 30 (8): MORREU (nível 16, perto de prison guard, fazendo luta com prison guard, Guard CustomMob Guard cloakRecharge Log CachedRationsDropped Evasion Tenacity chão:29)
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] You defeated prison guard.
+[GAME] You hear something die in the distance.
+[GAME] You defeated Master.
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] You defeated prison guard.
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 30 (8): MORREU (nível 17, perto de Carcereiro Incendiário, fazendo luta com Carcereiro Incendiário, Jailer cloakRecharge Log CachedRationsDropped Evasion Tenacity chão:29)
+[GAME] You defeated Carcereiro Incendiário.
+[GAME] You picked up: scale armor.
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] ** You can't move!
+[GAME] ** You catch fire!
+[GAME] You defeated DM-100.
+[GAME] You defeated DM-101.
+[GAME] ** You noticed something.
+[GAME] ** Scroll of recharging burns up!
+[GAME] ** You noticed something.
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 30 (8): MORREU (nível 17, perto de ninguém, fazendo explorar, cloakRecharge Log CachedRationsDropped Evasion Tenacity chão:29)
+[GAME] ** You noticed something.
+AUTOTESTE EVENTO andar 30 (8): ABRIU porta trancada
+[GAME] You defeated Master.
+[GAME] ++ You picked up: potion of strength.
+AUTOTESTE EVENTO andar 30 (8): bebeu potion of strength
+[GAME] ++ Newfound strength surges through your body.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 30 (8): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] -- Ghostly Guard: "ghostlyguard.death_yell" 
+[GAME] You defeated Ghostly Guard.
+[GAME] You picked up: arcane stylus.
+[GAME] You picked up: potion of invisibility.
+AUTOTESTE EVENTO andar 30 (8): bebeu Invisibilidade para fugir de Ghostly Guard
+[GAME] You see your hands turn invisible!
+[GAME] -- Ghostly Guard: "ghostlyguard.death_yell" 
+[GAME] You defeated Ghostly Guard.
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 30 (8): MORREU (nível 17, perto de Tengu's Shadow Copy, fazendo luta com Ghostly Guard, CustomMob cloakRecharge Log CachedRationsDropped Evasion Tenacity chão:1)
+[GAME] ** You can't move!
+[GAME] -- Prison Guard: "Get over here!" 
+[GAME] ** You are crippled!
+[GAME] You defeated prison guard.
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] You defeated Carcereiro Incendiário.
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 30 (8): MORREU (nível 17, perto de Tengu's Shadow Copy, fazendo luta com Tengu's Shadow Copy, CustomMob cloakRecharge Log CachedRationsDropped Evasion Tenacity Recharging chão:1)
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] @@ Badge unlocked: Expert Adventurer (Reach level 18).
+[GAME] You picked up: javelin.
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] You picked up: bomb.
+[GAME] You picked up: plate armor.
+AUTOTESTE EVENTO andar 30 (8): usou a Runa de Teleporte (25ª vez)
+[GAME] ++ A runa agora guarda 8 cargas.
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You defeated DM-101.
+[GAME] @@ You descend to floor 31.
+[GAME] ** The smell of vegetation is thick in the air.
+AUTOTESTE JOGADOR andar=30 nome=8 nivel=18 vida=105 turnos=455 mortos=21 dado=909 tomado=227 mortes=7 itens=11 ouro=1723 seg=9
+[GAME] You picked up: potion of healing.
+[GAME] You picked up: gold.
+AUTOTESTE EVENTO andar 31 (9): bebeu Poção de Cura com 31/105 contra prison guard
+[GAME] ++ Your wounds begin to close.
+[GAME] You defeated prison guard.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 31 (9): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] ** You noticed something.
+[GAME] -- Prison Guard: "Get over here!" 
+[GAME] ** You are crippled!
+[GAME] You defeated prison guard.
+[GAME] You defeated Carcereiro Incendiário.
+[GAME] ** You noticed something.
+[GAME] ** You noticed something.
+[GAME] ** You are blinded!
+[GAME] You defeated prison guard.
+[GAME] You picked up: ration of food.
+[GAME] You picked up: ceremonial candle.
+AUTOTESTE EVENTO andar 31 (9): ABRIU porta trancada
+[GAME] ** You catch fire!
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 31 (9): MORREU (nível 18, perto de Tengu's Shadow Copy, fazendo luta com Tengu's Shadow Copy, CustomMob cloakRecharge Log CachedRationsDropped Evasion Tenacity chão:29)
+[GAME] You defeated Tengu's Shadow Copy.
+[GAME] You picked up: potion of invisibility.
+[GAME] You picked up: ceremonial candle.
+[GAME] You picked up: ceremonial candle.
+AUTOTESTE EVENTO andar 31 (9): bebeu Invisibilidade para fugir de Master
+[GAME] You see your hands turn invisible!
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 31 (9): MORREU (nível 18, perto de Master, fazendo luta com Master, CustomMob cloakRecharge Log CachedRationsDropped Evasion Tenacity chão:29)
+[GAME] You defeated Master.
+[GAME] ** The thief stole potion of purity from you!
+[GAME] You defeated Carcereiro Incendiário.
+[GAME] You picked up: javelin.
+[GAME] ** You noticed something.
+[GAME] ** You noticed something.
+[GAME] You picked up: ceremonial candle.
+AUTOTESTE EVENTO andar 31 (9): usou potion of haste contra prison guard
+[GAME] ** You feel energetic!
+[GAME] -- Prison Guard: "Get over here!" 
+[GAME] ** You are crippled!
+[GAME] You defeated prison guard.
+[GAME] You picked up: javelin.
+[GAME] You defeated DM-100.
+[GAME] You picked up: javelin.
+[GAME] ** You catch fire!
+[GAME] ** You are blinded!
+[GAME] ++ Senhor dos Ossos deixou um item bom!
+[GAME] You defeated Senhor dos Ossos.
+[GAME] You picked up: javelin.
+[GAME] A hidden shocking trap activates!
+[GAME] ** You are paralysed!
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 31 (9): comeu pasty
+[GAME] That food tasted delicious!
+[GAME] ** Potion of levitation freezes!
+[GAME] You defeated skeleton.
+[GAME] ** You noticed something.
+[GAME] ** Você escorregou no gelo!
+[GAME] You defeated DM-101.
+AUTOTESTE EVENTO andar 31 (9): ABRIU porta trancada
+[GAME] You defeated DM-101.
+[GAME] You collect the dewdrop into your waterskin.
+[GAME] ** You catch fire!
+[GAME] ** You are blinded!
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 31 (9): MORREU (nível 18, perto de Master, fazendo luta com Master, CustomMob gás:Fire cloakRecharge Log CachedRationsDropped Evasion Tenacity Burning chão:2)
+[GAME] You defeated Master.
+[GAME] You hear something die in the distance.
+[GAME] You picked up: mystery meat.
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 31 (9): MORREU (nível 18, perto de Ghostly Guard, fazendo luta com Ghostly Guard, CustomMob cloakRecharge Log CachedRationsDropped Evasion Tenacity chão:6)
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 31 (9): comeu ração de suprimento
+[GAME] That food tasted delicious!
+[GAME] @@ Badge unlocked: Master Gourmet (Eat food 40 times in one game).
+[GAME] -- Ghostly Guard: "ghostlyguard.death_yell" 
+[GAME] ++ Level up! +Accuracy, +Evasion, +5 HP!
+[GAME] ++ +1 Talent Point!
+[GAME] You defeated Ghostly Guard.
+[GAME] You picked up: stone of deep sleep.
+[GAME] You picked up: stone of aggression.
+[GAME] -- Prison Guard: "Get over here!" 
+[GAME] ** You are crippled!
+[GAME] You defeated prison guard.
+[GAME] You picked up: javelin.
+[GAME] You picked up: javelin.
+[GAME] ** You noticed something.
+[GAME] A hidden summoning trap activates!
+[GAME] You defeated Carcereiro Incendiário.
+[GAME] ** The thief stole ankh from you!
+AUTOTESTE EVENTO andar 31 (9): MORREU (nível 19, perto de prison guard, fazendo luta com Carcereiro Incendiário, Guard Thief CustomMob CustomMob CustomMob DM100 DM100 ChainWarden Thief Thief CustomMob cloakRecharge Log CachedRationsDropped Evasion Tenacity chão:19)
+[GAME] You defeated prison guard.
+[GAME] -- YEAH, GET THEM!
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 31 (9): MORREU (nível 19, perto de DM-101, fazendo luta com DM-101, Thief CustomMob CustomMob CustomMob DM100 DM100 CustomMob ChainWarden Thief CustomMob cloakRecharge Log CachedRationsDropped Evasion Tenacity chão:19)
+[GAME] You defeated DM-101.
+[GAME] You defeated DM-100.
+[GAME] -- The thief gets away with your ankh!
+[GAME] ** The thief stole javelin from you!
+[GAME] You defeated crazy thief.
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 31 (9): MORREU (nível 19, perto de DM-100, fazendo luta com crazy thief, DM100 CustomMob CustomMob DM100 DM100 CustomMob ChainWarden Thief CustomMob cloakRecharge Log CachedRationsDropped Evasion Tenacity chão:19)
+[GAME] You defeated DM-100.
+[GAME] -- Prison Guard: "Get over here!" 
+[GAME] ** You are crippled!
+[GAME] ** You are blinded!
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 31 (9): MORREU (nível 19, perto de DM-100, fazendo luta com DM-100, Jailer CustomMob CustomMob CustomMob DM100 CustomMob CustomMob DM100 CustomMob ChainWarden CustomMob Guard cloakRecharge Log CachedRationsDropped Evasion Tenacity chão:19)
+[GAME] You defeated DM-100.
+[GAME] -- The thief gets away with your javelin!
+[GAME] You defeated Carcereiro Incendiário.
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 31 (9): MORREU (nível 19, perto de Master, fazendo luta com Carcereiro Incendiário, CustomMob Guard CustomMob CustomMob CustomMob Guard DM100 Guard CustomMob CustomMob Guard cloakRecharge Log CachedRationsDropped Evasion Tenacity chão:19)
+[GAME] -- Prison Guard: "Get over here!" 
+[GAME] ** You are crippled!
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 31 (9): MORREU (nível 19, perto de Master, fazendo luta com prison guard, Guard CustomMob CustomMob CustomMob Guard DM100 CustomMob Guard CustomMob Guard cloakRecharge Log CachedRationsDropped Evasion Tenacity chão:19)
+[GAME] -- Prison Guard: "Get over here!" 
+[GAME] ** You are crippled!
+[GAME] You defeated prison guard.
+[GAME] ** You are blinded!
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 31 (9): MORREU (nível 19, perto de Tengu's Shadow Copy, fazendo luta com Tengu's Shadow Copy, CustomMob CustomMob CustomMob CustomMob CustomMob DM100 Guard CustomMob Guard CustomMob Guard cloakRecharge Log CachedRationsDropped Evasion Tenacity chão:19)
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 31 (9): MORREU (nível 19, perto de Tengu's Shadow Copy, fazendo luta com Tengu's Shadow Copy, CustomMob CustomMob CustomMob CustomMob CustomMob Guard DM100 Guard Guard CustomMob Guard CustomMob Guard cloakRecharge Log CachedRationsDropped Evasion Tenacity Chill chão:19)
+AUTOTESTE EVENTO andar 31 (9): TRAVOU (morreu 12 vezes aqui (último: Tengu's Shadow Copy)): desce pela escada
+AUTOTESTE MAPA andar 31 (37x38) herói em 392
+AUTOTESTE #####################################
+AUTOTESTE #####################################
+AUTOTESTE ######?????##########################
+AUTOTESTE ######?...?##########################
+AUTOTESTE ######?...?##########################
+AUTOTESTE ######?...?##########################
+AUTOTESTE ######?..........####################
+AUTOTESTE ######?...?#.....####.....###########
+AUTOTESTE ######?????#.....####.....###########
+AUTOTESTE ############.....####.....###########
+AUTOTESTE ####.......#?....####.@...###########
+AUTOTESTE ####.............####.....###########
+AUTOTESTE ####.......#.....####################
+AUTOTESTE ####.......#..........###############
+AUTOTESTE ####.>................#???###########
+AUTOTESTE ####.......#....??....#???###########
+AUTOTESTE ####.....###...?????....??###########
+AUTOTESTE ##.......###..??????..#.....#########
+AUTOTESTE ##....#..###..??????..#####..########
+AUTOTESTE ##.#.....###..??...?......##.########
+AUTOTESTE ##.......###..............##...######
+AUTOTESTE ##.....#.###..............##...######
+AUTOTESTE ##..#....###.###############...######
+AUTOTESTE ##............#.......######...#...##
+AUTOTESTE #############.........####...<.#...##
+AUTOTESTE ###############..###..####.#...#.#.##
+AUTOTESTE ###############...#...####.#####...##
+AUTOTESTE ###############...#...####.#####...##
+AUTOTESTE ###############...#........##########
+AUTOTESTE #####################.###############
+AUTOTESTE #####################......##########
+AUTOTESTE #####################......##########
+AUTOTESTE #####################......##########
+AUTOTESTE #####################......##########
+AUTOTESTE #####################......##########
+AUTOTESTE #####################......##########
+AUTOTESTE #####################################
+AUTOTESTE #####################################
+[GAME] @@ You return to floor 32.
+AUTOTESTE JOGADOR andar=31 nome=9 nivel=19 vida=110 turnos=793 mortos=32 dado=1608 tomado=470 mortes=12 itens=18 ouro=1847 seg=18
+[GAME] ** Your thrown weapon is about to break.
+[GAME] ** You are blinded!
+[GAME] ++ Senhor dos Ossos deixou um item bom!
+[GAME] You defeated Senhor dos Ossos.
+[GAME] You defeated skeleton.
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 32 (9a): MORREU (nível 19, perto de Master, fazendo luta com Master, CustomMob cloakRecharge Log CachedRationsDropped Evasion Tenacity chão:1)
+[GAME] ** You are blinded!
+[GAME] You defeated Master.
+[GAME] You defeated crazy thief.
+[GAME] ** Mystery meat freezes!
+[GAME] You picked up: scroll of magic mapping.
+AUTOTESTE EVENTO andar 32 (9a): TRAVOU (não achou a escada para 9b): desce pela escada
+AUTOTESTE MAPA andar 32 (32x32) herói em 463
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ###############.################
+AUTOTESTE ##########...........###########
+AUTOTESTE ##########...........###########
+AUTOTESTE ##########...........###########
+AUTOTESTE ###############@################
+AUTOTESTE ###############.################
+AUTOTESTE ###############.################
+AUTOTESTE ###############.################
+AUTOTESTE ###############.################
+AUTOTESTE ###############.################
+AUTOTESTE ##########.....<....Z###########
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+[GAME] @@ You return to floor 33.
+[GAME] ** You can hear enemies moving in the darkness.
+AUTOTESTE JOGADOR andar=32 nome=9a nivel=19 vida=110 turnos=43 mortos=5 dado=249 tomado=39 mortes=1 itens=1 ouro=1847 seg=1
+AUTOTESTE EVENTO andar 33 (9b): leu Mapeamento
+[GAME] You are now aware of the level layout.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 33 (9b): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] You defeated skeleton.
+[GAME] ** You catch fire!
+[GAME] You defeated Carcereiro Incendiário.
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 33 (9b): MORREU (nível 19, perto de Ghostly Guard, fazendo luta com Ghostly Guard, PhantomPiranha CustomMob cloakRecharge Log CachedRationsDropped Evasion Tenacity chão:1)
+[GAME] -- Ghostly Guard: "ghostlyguard.death_yell" 
+[GAME] You defeated Ghostly Guard.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] The phantom piranha teleports away...
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 33 (9b): MORREU (nível 19, perto de phantom piranha, fazendo luta com phantom piranha, PhantomPiranha Piranha cloakRecharge Log CachedRationsDropped Evasion Tenacity chão:14)
+[GAME] ** You are blinded!
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 33 (9b): MORREU (nível 19, perto de phantom piranha, fazendo luta com phantom piranha, PhantomPiranha Piranha cloakRecharge Log CachedRationsDropped Evasion Tenacity chão:14)
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 33 (9b): MORREU (nível 19, perto de phantom piranha, fazendo luta com phantom piranha, PhantomPiranha Piranha cloakRecharge Log CachedRationsDropped Evasion Tenacity chão:14)
+[GAME] You defeated phantom piranha.
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 33 (9b): MORREU (nível 19, perto de giant piranha, fazendo luta com giant piranha, Piranha Piranha cloakRecharge Log CachedRationsDropped Evasion Tenacity chão:14)
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 33 (9b): MORREU (nível 19, perto de giant piranha, fazendo luta com giant piranha, Piranha Piranha cloakRecharge Log CachedRationsDropped Evasion Tenacity chão:14)
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 33 (9b): MORREU (nível 19, perto de giant piranha, fazendo luta com giant piranha, Piranha Piranha cloakRecharge Log CachedRationsDropped Evasion Tenacity chão:14)
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 33 (9b): MORREU (nível 19, perto de skeleton, fazendo luta com skeleton, Skeleton Piranha Piranha cloakRecharge Log CachedRationsDropped Evasion Tenacity chão:14)
+[GAME] You defeated skeleton.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] You defeated giant piranha.
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 33 (9b): MORREU (nível 19, perto de giant piranha, fazendo luta com giant piranha, Piranha cloakRecharge Log CachedRationsDropped Evasion Tenacity chão:14)
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 33 (9b): MORREU (nível 19, perto de giant piranha, fazendo luta com giant piranha, Piranha cloakRecharge Log CachedRationsDropped Evasion Tenacity chão:14)
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** You are blinded!
+[GAME] You defeated giant piranha.
+[GAME] You picked up: scroll of mirror image.
+[GAME] ++ You picked up: scroll of upgrade.
+[GAME] ** Você ouve um chiado de gás...
+AUTOTESTE EVENTO andar 33 (9b): melhorou cloth armor para +3
+[GAME] ** You catch fire!
+[GAME] You defeated Carcereiro Incendiário.
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 33 (9b): MORREU (nível 19, perto de necromancer's skeleton, fazendo luta com necromancer's skeleton, NecroSkeleton cloakRecharge Log CachedRationsDropped Evasion Tenacity chão:6)
+[GAME] ** You are blinded!
+[GAME] You defeated necromancer.
+[GAME] -- Ghostly Guard: "ghostlyguard.death_yell" 
+[GAME] You defeated Ghostly Guard.
+[GAME] You picked up: torch.
+[GAME] You picked up: pasty.
+[GAME] You picked up: gold.
+[GAME] You picked up: wand of magic missile.
+[GAME] You defeated Haunted Corpse.
+[GAME] ** You are paralysed!
+AUTOTESTE EVENTO andar 33 (9b): ABRIU porta trancada
+[GAME] ** You catch fire!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] ** Scroll of mirror image burns up!
+[GAME] You defeated Carcereiro Incendiário.
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 33 (9b): MORREU (nível 19, perto de ninguém, fazendo pegar item, SalvageBench cloakRecharge Log CachedRationsDropped Evasion Tenacity chão:14)
+AUTOTESTE EVENTO andar 33 (9b): TRAVOU (morreu 12 vezes aqui (último: algo que não via)): desce pela escada
+AUTOTESTE MAPA andar 33 (40x36) herói em 1261
+AUTOTESTE ########################################
+AUTOTESTE ########################################
+AUTOTESTE ##################......################
+AUTOTESTE ##################......################
+AUTOTESTE ##################......################
+AUTOTESTE ##...............#...?..################
+AUTOTESTE ##...........#####..>...################
+AUTOTESTE ##...........#####....?.################
+AUTOTESTE ##...........#####......#.##############
+AUTOTESTE ##...........############..#############
+AUTOTESTE ##...........#############.#############
+AUTOTESTE ##...........############?.???????????##
+AUTOTESTE ##...........############?...........?##
+AUTOTESTE ##...........############?...........?##
+AUTOTESTE ##...........############??????????.??##
+AUTOTESTE ##...........#######???.#?..?........?##
+AUTOTESTE #########.##########???.#...?........?##
+AUTOTESTE #######......#######??..#?..?........?##
+AUTOTESTE #######......#######???.#?..?????.????##
+AUTOTESTE #######..<...#######??..#?..?........?##
+AUTOTESTE #######......#..#########?...........?##
+AUTOTESTE #######......#..#########?..?........?##
+AUTOTESTE #######......#..#########?...........?##
+AUTOTESTE ###############............?.?????????##
+AUTOTESTE #####################???####.###########
+AUTOTESTE #####################???#....###########
+AUTOTESTE #####################???#.##############
+AUTOTESTE #########################.##############
+AUTOTESTE #####################...#.##############
+AUTOTESTE #####################...#.##############
+AUTOTESTE #####################.....##############
+AUTOTESTE #####################@..################
+AUTOTESTE #####################...################
+AUTOTESTE ######################..################
+AUTOTESTE ########################################
+AUTOTESTE ########################################
+[GAME] @@ You return to floor 34.
+AUTOTESTE JOGADOR andar=33 nome=9b nivel=19 vida=110 turnos=307 mortos=14 dado=895 tomado=346 mortes=12 itens=5 ouro=2063 seg=8
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 34 (9c): comeu frozen carpaccio
+[GAME] You feel better!
+[GAME] That food tasted delicious!
+[GAME] ** You are blinded!
+[GAME] You defeated skeleton.
+[GAME] You picked up: potion of purity.
+[GAME] @@ Badge unlocked: Grandmaster Monster Hunter (Defeat 500 enemies in one game).
+[GAME] You defeated necromancer.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] You picked up: ration of food.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** Você ouve um chiado de gás...
+[GAME] You picked up: scroll of magic mapping.
+[GAME] -- Ghostly Guard: "ghostlyguard.death_yell" 
+[GAME] You defeated Ghostly Guard.
+[GAME] A hidden toxic gas trap activates!
+[GAME] ** You noticed something.
+[GAME] ** You are paralysed!
+[GAME] You defeated Carcereiro Incendiário.
+[GAME] You defeated skeleton.
+[GAME] ** You are blinded!
+[GAME] You defeated Haunted Corpse.
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 34 (9c): MORREU (nível 19, perto de golden mimic, fazendo luta com golden mimic, GoldenMimic cloakRecharge Log CachedRationsDropped Evasion Tenacity Recharging chão:1)
+[GAME] You defeated golden mimic.
+[GAME] You picked up: gold.
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 34 (9c): comeu pasty
+[GAME] That food tasted delicious!
+[GAME] You defeated Haunted Corpse.
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are paralysed!
+[GAME] ** You are blinded!
+[GAME] You defeated Haunted Corpse.
+[GAME] You picked up: ração de suprimento.
+[GAME] You picked up: banana.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 34 (9c): MORREU (nível 19, perto de ninguém, fazendo pegar item, gás:ToxicGas cloakRecharge Log CachedRationsDropped Evasion Tenacity chão:1)
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 34 (9c): MORREU (nível 19, perto de necromancer's skeleton, fazendo luta com necromancer, Necromancer NecroSkeleton cloakRecharge Log CachedRationsDropped Evasion Tenacity chão:1)
+[GAME] ** You are blinded!
+[GAME] You defeated necromancer's skeleton.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 34 (9c): MORREU (nível 19, perto de necromancer's skeleton, fazendo luta com necromancer's skeleton, Necromancer NecroSkeleton cloakRecharge Log CachedRationsDropped Evasion Tenacity chão:1)
+[GAME] You defeated necromancer's skeleton.
+[GAME] ** Potion of purity freezes!
+[GAME] You feel uncommon freshness in the air.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 34 (9c): MORREU (nível 19, perto de ninguém, fazendo pegar item, gás:ToxicGas cloakRecharge Log CachedRationsDropped Evasion Tenacity chão:1)
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** You are blinded!
+[GAME] You defeated Haunted Corpse.
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 34 (9c): MORREU (nível 19, perto de ninguém, fazendo pegar item, gás:ToxicGas cloakRecharge Log CachedRationsDropped Evasion Tenacity chão:1)
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** You are hungry.
+AUTOTESTE EVENTO andar 34 (9c): comeu ration of food
+[GAME] That food tasted delicious!
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 34 (9c): MORREU (nível 19, perto de ninguém, fazendo pegar item, gás:ToxicGas cloakRecharge Log CachedRationsDropped Evasion Tenacity chão:1)
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** You are blinded!
+[GAME] You defeated skeleton.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 34 (9c): MORREU (nível 19, perto de ninguém, fazendo pisar no capim (sementes), gás:ToxicGas cloakRecharge Log CachedRationsDropped Evasion Tenacity chão:1)
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** Você ouve um chiado de gás...
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] You can't target yourself!
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE EVENTO andar 34 (9c): MORREU (nível 19, perto de ninguém, fazendo pisar no capim (sementes), gás:ToxicGas cloakRecharge Log CachedRationsDropped Evasion Tenacity chão:1)
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** Você ouve um chiado de gás...
+AUTOTESTE EVENTO andar 34 (9c): MORTE DE VERDADE (o Ankh não segurou)
+[GAME] ** The ankh explodes with life-giving energy!
+AUTOTESTE JOGADOR andar=34 nome=9c nivel=19 vida=110 turnos=666 mortos=17 dado=1071 tomado=426 mortes=9 itens=5 ouro=2281 seg=12
+AUTOTESTE JOGADOR fim (morreu de verdade) ROGUE andar=34 nivel=19 mortes=133 primeira_morte_andar=2 faltou_comida=0 missoes=2/2 gastou=2125 vendeu=220 runa=27 desmontou=4 forjou=2 poderes={} alquimia={} sem_tempo={luta com skeleton=1; pegar item=4; explorar=3; luta com Cockroach=1; luta com gnoll scout=3; luta com Goo=1; luta com Carcereiro Incendiário=2; ir ao caldeirão=79; luta com Undead Gnoll=3; descer=80; explorar o povoado=1; luta com swarm of flies=3; ir à bancada=27; luta com DM-101=1; luta com DM-100=82} portas=24 sementes=5 minutos=4 build=dazzling sword +3 | cloth armor +3
+AUTOTESTE AVISO erros registrados no teste: 0
+AUTOTESTE FIM
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.5/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 5m 5s
+15 actionable tasks: 15 executed
