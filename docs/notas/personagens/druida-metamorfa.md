@@ -62,13 +62,19 @@ Números são propostas para ajustar no teste, não valores finais.
 - Prévia sempre **ampliada** (32x, pixel nítido), como as outras prévias.
 - Cabelo da Druida continua verde em toda forma (regra que o James passou em 20/12).
 
-## Falta (perguntas para o James)
-1. Confirmar a faixa 3 e o nível 13 para a Metamorfa (já checado no código, falta o ok).
-2. Números da proposta: energia, duração, recarga e dano dos três animais.
-3. O Lobo ter a chance de o inimigo perder o turno, ou algo mais simples?
-4. O Urso empurrar o inimigo, sim ou não?
-5. O Pássaro poder recuar depois do golpe, sim ou não?
-6. Referência de arte para cada animal (ele tem alguma, ou eu busco no Shattered?).
+## Confirmado pelo James (21/12)
+- Faixa 3 e nível 13 para a Metamorfa: sim.
+- As habilidades de Lobo, Urso e Pássaro, como propostas acima: sim.
+- Referência de arte: ele mandou uma imagem com os três animais (lobo cinza com folhagem verde,
+  urso marrom com musgo verde, pássaro marrom com asas e crista verdes, olhos verdes nos três).
+  Ela mostra a cor e a ideia, mas está num estilo mais detalhado que o Shattered. Antes de desenhar,
+  alinhar com ele o tamanho e o nível de detalhe.
+- Em aberto: ele respondeu "sim para a foice", que não bate com nenhuma pergunta feita. Perguntar o que é.
+
+## Falta
+1. Números da proposta (energia, duração, recarga, dano): ainda sem ok.
+2. O que é a "foice" que ele aprovou.
+3. Tamanho e detalhe da arte, já que a referência é mais detalhada que o Shattered.
 
 ## Fora desta nota
 - **Formas elementais** (fogo, gelo, ar; a quarta proposta foi Raio): outra conversa. Ver
