@@ -1,0 +1,257 @@
+package com.qsr.customspd.james;
+
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.graphics.Pixmap;
+import com.badlogic.gdx.graphics.PixmapIO;
+import com.qsr.customspd.Dungeon;
+import com.qsr.customspd.actors.Actor;
+import com.qsr.customspd.actors.Char;
+import com.qsr.customspd.actors.hero.Hero;
+import com.qsr.customspd.actors.mobs.Mob;
+import com.qsr.customspd.actors.mobs.Rat;
+import com.qsr.customspd.items.Item;
+import com.qsr.customspd.items.stones.StoneOfBlast;
+import com.qsr.customspd.items.stones.StoneOfShock;
+import com.qsr.customspd.levels.Level;
+import com.qsr.customspd.levels.Terrain;
+import com.qsr.customspd.plants.Firebloom;
+import com.qsr.customspd.plants.Icecap;
+import com.qsr.customspd.plants.Sorrowmoss;
+import com.qsr.customspd.scenes.GameScene;
+import com.qsr.customspd.scenes.PixelScene;
+import com.qsr.customspd.tiles.DungeonTilemap;
+import com.qsr.customspd.ui.Window;
+import com.qsr.customspd.windows.WndBag;
+import com.qsr.customspd.windows.WndUseItem;
+import com.watabou.noosa.Camera;
+import com.watabou.noosa.Game;
+import com.watabou.noosa.Gizmo;
+import com.watabou.utils.Point;
+
+import java.util.Arrays;
+
+/**
+ * Prévia da Druida (teste automático com JAMES_VITRINE=druida): a bolsa, a mochila com as sementes,
+ * a foice, e o estilingue atirando pedrinha, sementes e pedras rúnicas num rato, quadro a quadro.
+ */
+public class DruidShow {
+
+	public static final boolean ON = "druida".equals(System.getenv("JAMES_VITRINE"));
+
+	private static final String[] SCENES = {"pedrinha", "fogo", "gelo", "veneno", "explosao", "choque"};
+	private static final int W = 9, H = 5, ZOOM = 3, LENGTH = 90;
+
+	private static int step = -1, frame = 0, x0 = -1, y0, wait = 0;
+	private static String dir;
+	private static Window wnd;
+
+	public static void frame(String d) {
+		dir = d;
+		Hero hero = Dungeon.hero;
+		Level l = Dungeon.level;
+		Slingshot sling = hero.belongings.getItem(Slingshot.class);
+		if (step < 0) {
+			Game.fixedStep = 1 / 30f;
+			if (sling == null || !Druid.is(hero)) {
+				AutoTest.log("FALHA previa druida: sem estilingue (classe " + hero.heroClass + ")");
+				AutoTest.finish();
+				return;
+			}
+			if (!findArea(l)) {
+				AutoTest.log("FALHA previa druida: sem área aberta no andar " + Dungeon.levelName);
+				AutoTest.finish();
+				return;
+			}
+			Arrays.fill(l.visited, true);
+			new Sorrowmoss.Seed().collect();
+			new StoneOfBlast().collect();
+			new StoneOfShock().collect();
+			step = 0;
+			frame = 0;
+		}
+		hero.HP = hero.HT;
+		frame++;
+		try {
+			if (step == 0) {
+				windows(hero, sling);
+				return;
+			}
+			int s = step - 1;
+			if (s >= SCENES.length) {
+				Game.fixedStep = 0;
+				AutoTest.log("OK previa druida " + SCENES.length + " cenas");
+				AutoTest.finish();
+				return;
+			}
+			scene(s, hero, l, sling);
+		} catch (Throwable e) {
+			AutoTest.log("FALHA previa druida etapa " + step + ": " + e);
+			for (int i = 0; i < Math.min(5, e.getStackTrace().length); i++) AutoTest.log("  " + e.getStackTrace()[i]);
+			step++;
+			frame = 0;
+		}
+	}
+
+	/** as janelas: bolsa de sementes, mochila, foice e estilingue */
+	private static void windows(Hero hero, Slingshot sling) {
+		Treasure.SeedPouch pouch = Treasure.of(hero, Treasure.SeedPouch.class);
+		if (frame == 10 && pouch != null) show(new WndUseItem(null, pouch));
+		if (frame == 40) shot("druida_1_bolsa");
+		if (frame == 42) show(new WndBag(hero.belongings.backpack));
+		if (frame == 70) shot("druida_2_mochila");
+		if (frame == 72) show(new WndUseItem(null, sling));
+		if (frame == 100) shot("druida_3_estilingue");
+		if (frame == 102 && hero.belongings.weapon != null) show(new WndUseItem(null, hero.belongings.weapon));
+		if (frame == 130) shot("druida_4_foice");
+		if (frame == 132) {
+			closeAll();
+			step++;
+			frame = 0;
+		}
+	}
+
+	private static void scene(int s, Hero hero, Level l, Slingshot sling) {
+		int row = y0 + H / 2, left = x0 + 1;
+		if (frame == 1) {
+			closeAll();
+			setup(l, hero, row, left);
+			rat(cell(left + 5, row));
+			if (SCENES[s].equals("explosao") || SCENES[s].equals("veneno")) rat(cell(left + 6, row - 1));
+			Dungeon.observe();
+			GameScene.updateFog();
+		}
+		hideUi();
+		camera();
+		if (frame == 15) {
+			if (!hero.ready) {
+				if (++wait < 300) {
+					frame--;
+					return;
+				}
+			}
+			wait = 0;
+			int target = cell(left + 5, row);
+			String n = SCENES[s];
+			if (n.equals("pedrinha")) sling.new Pebble().cast(hero, target);
+			else {
+				Item ammo = n.equals("fogo") ? hero.belongings.getItem(Firebloom.Seed.class)
+						: n.equals("gelo") ? hero.belongings.getItem(Icecap.Seed.class)
+						: n.equals("veneno") ? hero.belongings.getItem(Sorrowmoss.Seed.class)
+						: n.equals("explosao") ? hero.belongings.getItem(StoneOfBlast.class)
+						: hero.belongings.getItem(StoneOfShock.class);
+				if (ammo == null) AutoTest.log("FALHA previa druida: sem munição " + n);
+				else sling.shootAmmo(hero, ammo, target);
+			}
+		}
+		if (frame >= 3 && frame % 2 == 1) capture(String.format("druida_cena_%d_%s_%03d", s, SCENES[s], (frame - 3) / 2));
+		if (frame > LENGTH) {
+			AutoTest.log("OK previa druida cena " + SCENES[s]);
+			step++;
+			frame = 0;
+		}
+	}
+
+	private static void rat(int c) {
+		Rat r = new Rat();
+		r.pos = c;
+		r.state = r.PASSIVE;
+		GameScene.add(r);
+		r.HT = r.HP = 999;
+	}
+
+	private static void setup(Level l, Hero hero, int row, int left) {
+		for (Mob m : l.mobs.toArray(new Mob[0])) {
+			m.destroy();
+			if (m.sprite != null) m.sprite.killAndErase();
+		}
+		for (int dy = 0; dy < H; dy++) {
+			for (int dx = 0; dx < W; dx++) {
+				int c = cell(x0 + dx, y0 + dy);
+				if (l.traps.get(c) != null) l.traps.remove(c);
+				if (l.map[c] != Terrain.EMPTY) {
+					Level.set(c, Terrain.EMPTY);
+					GameScene.updateMap(c);
+				}
+			}
+		}
+		for (com.qsr.customspd.actors.blobs.Blob b : l.blobs.values()) b.fullyClear();
+		hero.pos = cell(left, row);
+		hero.sprite.place(hero.pos);
+		hero.sprite.idle();
+	}
+
+	private static int cell(int x, int y) {
+		return x + y * Dungeon.level.width();
+	}
+
+	private static boolean findArea(Level l) {
+		int w = l.width();
+		int best = -1, bestFree = -1;
+		for (int y = 4; y + H + 3 < l.height(); y++) {
+			for (int x = 3; x + W + 3 < w; x++) {
+				int free = 0;
+				for (int dy = -2; dy <= H + 1; dy++) {
+					for (int dx = -2; dx <= W + 1; dx++) {
+						int c = x + dx + (y + dy) * w;
+						if (l.passable[c] && !l.solid[c] && !l.pit[c] && l.map[c] != Terrain.DOOR && l.map[c] != Terrain.OPEN_DOOR) free++;
+					}
+				}
+				if (free > bestFree) {
+					bestFree = free;
+					best = x + y * w;
+				}
+			}
+		}
+		if (best < 0) return false;
+		x0 = best % w;
+		y0 = best / w;
+		return true;
+	}
+
+	private static void show(Window w) {
+		closeAll();
+		wnd = w;
+		GameScene.show(w);
+	}
+
+	private static void closeAll() {
+		for (Gizmo g : Game.scene().snapshot()) if (g instanceof Window) ((Window) g).hide();
+	}
+
+	private static void hideUi() {
+		for (Gizmo g : Game.scene().snapshot()) {
+			if (g == null) continue;
+			if (g instanceof Window) ((Window) g).hide();
+			else if (g.camera == PixelScene.uiCamera) g.visible = false;
+		}
+	}
+
+	private static void camera() {
+		float cx = (x0 + W / 2f + 0.5f) * DungeonTilemap.SIZE, cy = (y0 + H / 2f - 0.5f) * DungeonTilemap.SIZE;
+		Camera.main.zoom(ZOOM);
+		Camera.main.snapTo(cx, cy);
+	}
+
+	private static void shot(String name) {
+		int bw = Gdx.graphics.getBackBufferWidth(), bh = Gdx.graphics.getBackBufferHeight();
+		Pixmap pixmap = Pixmap.createFromFrameBuffer(0, 0, bw, bh);
+		PixmapIO.writePNG(Gdx.files.absolute(dir + "/" + name + ".png"), pixmap, -1, true);
+		pixmap.dispose();
+		AutoTest.log("OK previa druida " + name);
+	}
+
+	private static void capture(String name) {
+		float wx = (x0 - 1) * DungeonTilemap.SIZE, wy = (y0 - 2) * DungeonTilemap.SIZE;
+		int ww = (W + 2) * DungeonTilemap.SIZE * ZOOM, hh = (H + 3) * DungeonTilemap.SIZE * ZOOM;
+		Point p = Camera.main.cameraToScreen(wx, wy);
+		float k = Gdx.graphics.getBackBufferWidth() / (float) Game.width;
+		int bw = Gdx.graphics.getBackBufferWidth(), bh = Gdx.graphics.getBackBufferHeight();
+		int x = Math.max(0, Math.round(p.x * k)), w = Math.min(bw - x, Math.round(ww * k));
+		int h = Math.round(hh * k);
+		int y = Math.max(0, bh - Math.round(p.y * k) - h);
+		h = Math.min(bh - y, h);
+		Pixmap pixmap = Pixmap.createFromFrameBuffer(x, y, w, h);
+		PixmapIO.writePNG(Gdx.files.absolute(dir + "/" + name + ".png"), pixmap, 6, true);
+		pixmap.dispose();
+	}
+}
