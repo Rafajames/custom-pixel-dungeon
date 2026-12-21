@@ -1,0 +1,99 @@
+
+Welcome to Gradle 8.5!
+
+Here are the highlights of this release:
+ - Support for running on Java 21
+ - Faster first use with Kotlin DSL
+ - Improved error and warning messages
+
+For more details see https://docs.gradle.org/8.5/release-notes.html
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.5/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :android
+Configuration 'natives' was resolved during configuration time.
+This is a build performance and scalability issue.
+See https://github.com/gradle/gradle/issues/2298
+Run with --info for a stacktrace.
+
+The Kotlin Gradle plugin was loaded multiple times in different subprojects, which is not supported and may break the build. 
+This might happen in subprojects that apply the Kotlin plugins with the Gradle 'plugins { ... }' DSL if they specify explicit versions, even if the versions are equal.
+Please add the Kotlin plugin to the common parent project or the root project, then remove the versions in the subprojects.
+If the parent project does not need the plugin, add 'apply false' to the plugin line.
+See: https://docs.gradle.org/current/userguide/plugins.html#sec:subprojects_plugins_dsl
+The Kotlin plugin was loaded in the following projects: ':android', ':core'
+
+> Task :core:processResources NO-SOURCE
+> Task :services:news:shatteredNews:processResources NO-SOURCE
+> Task :services:updates:githubUpdates:processResources NO-SOURCE
+> Task :services:compileJava
+> Task :services:processResources NO-SOURCE
+> Task :services:classes
+> Task :services:jar
+> Task :desktop:processResources
+
+> Task :SPD-classes:compileJava
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :SPD-classes:processResources NO-SOURCE
+> Task :SPD-classes:classes
+> Task :SPD-classes:jar
+> Task :services:news:shatteredNews:compileJava
+> Task :services:news:shatteredNews:classes
+> Task :services:updates:githubUpdates:compileJava
+> Task :services:updates:githubUpdates:classes
+> Task :services:news:shatteredNews:jar
+> Task :services:updates:githubUpdates:jar
+> Task :core:compileKotlin
+
+> Task :core:compileJava
+Note: /home/runner/work/custom-pixel-dungeon/custom-pixel-dungeon/core/src/main/java/com/qsr/customspd/james/AutoTest.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :core:classes
+> Task :core:jar
+> Task :core:inspectClassesForKotlinIC
+> Task :desktop:compileJava FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':desktop:compileJava'.
+> Could not resolve all files for configuration ':desktop:compileClasspath'.
+   > Could not resolve com.badlogicgames.gdx:gdx-backend-lwjgl3:1.11.0.
+     Required by:
+         project :desktop
+      > Could not resolve com.badlogicgames.gdx:gdx-backend-lwjgl3:1.11.0.
+         > Could not get resource 'https://repo.maven.apache.org/maven2/com/badlogicgames/gdx/gdx-backend-lwjgl3/1.11.0/gdx-backend-lwjgl3-1.11.0.pom'.
+            > Could not GET 'https://repo.maven.apache.org/maven2/com/badlogicgames/gdx/gdx-backend-lwjgl3/1.11.0/gdx-backend-lwjgl3-1.11.0.pom'. Received status code 429 from server: Too Many Requests
+   > Could not resolve com.badlogicgames.gdx-controllers:gdx-controllers-desktop:2.2.3.
+     Required by:
+         project :desktop
+      > Could not resolve com.badlogicgames.gdx-controllers:gdx-controllers-desktop:2.2.3.
+         > Could not get resource 'https://repo.maven.apache.org/maven2/com/badlogicgames/gdx-controllers/gdx-controllers-desktop/2.2.3/gdx-controllers-desktop-2.2.3.pom'.
+            > Could not GET 'https://repo.maven.apache.org/maven2/com/badlogicgames/gdx-controllers/gdx-controllers-desktop/2.2.3/gdx-controllers-desktop-2.2.3.pom'. Received status code 429 from server: Too Many Requests
+   > Could not resolve org.lwjgl:lwjgl-tinyfd:3.3.1.
+     Required by:
+         project :desktop
+      > Could not resolve org.lwjgl:lwjgl-tinyfd:3.3.1.
+         > Could not get resource 'https://repo.maven.apache.org/maven2/org/lwjgl/lwjgl-tinyfd/3.3.1/lwjgl-tinyfd-3.3.1.pom'.
+            > Could not GET 'https://repo.maven.apache.org/maven2/org/lwjgl/lwjgl-tinyfd/3.3.1/lwjgl-tinyfd-3.3.1.pom'. Received status code 429 from server: Too Many Requests
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.5/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD FAILED in 39s
+14 actionable tasks: 14 executed
