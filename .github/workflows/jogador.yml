@@ -55,8 +55,16 @@ jobs:
           export JAMES_CLASSE=${{ matrix.classe }}
           M="${{ github.event.inputs.minutos }}"; [ -z "$M" ] && M=120; [ "$M" -lt 1 ] && M=1; [ "$M" -gt 330 ] && M=330
           export JAMES_TEMPO=$M
-          for vez in 1 2 3; do
+          # os jobs baixam as dependências ao mesmo tempo e o Maven Central responde 429 (muitos pedidos): espalha o começo
+          sleep $(( RANDOM % 90 ))
+          for vez in 1 2 3 4; do
             timeout $(( M * 60 + 600 )) xvfb-run -a -s "-screen 0 1280x800x24" bash gradlew desktop:debug --no-daemon > resultado/log.txt 2>&1 || true
+            # a compilação falhou antes de jogar (ex.: Maven devolveu 429): espera mais a cada vez e tenta de novo
+            if grep -q "BUILD FAILED" resultado/log.txt && ! grep -q "JOGADOR fim" resultado/log.txt; then
+              echo "compilação falhou, tentando de novo ($vez)"
+              sleep $(( 60 * vez ))
+              continue
+            fi
             # falha conhecida do runner (textura não carrega na abertura): joga de novo
             grep -q "textura nao carregou" resultado/log.txt && ! grep -q "JOGADOR fim" resultado/log.txt || break
             echo "textura não carregou, tentando de novo ($vez)"
@@ -68,6 +76,8 @@ jobs:
             { echo "CAIU ${{ matrix.classe }}"; grep -m1 -A12 -E "ATOR ERRO|Exception|fatal error" resultado/log.txt | cut -c1-300; } > resultado/caiu_${{ matrix.classe }}.txt
           fi
           grep -E "JOGADOR fim|Exception" resultado/log.txt | tail -5 || true
+          # sem resultado, o job precisa aparecer como falha (antes ficava verde mesmo sem jogar)
+          grep -q "JOGADOR fim" resultado/log.txt || { echo "::error::${{ matrix.classe }} não gerou resultado"; exit 1; }
       - uses: actions/upload-artifact@v5
         if: always()
         with:
