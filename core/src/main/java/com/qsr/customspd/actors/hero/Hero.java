@@ -956,7 +956,14 @@ public class Hero extends Char {
 		} else {
 			//placa é sólida: ao encostar nela, abre o texto (antes só aparecia pela lupa)
 			if (Dungeon.level.map[action.dst] == Terrain.SIGN && Dungeon.level.adjacent(pos, action.dst)) {
-				GameScene.show(new WndInfoCell(action.dst));
+				final int signCell = action.dst;
+				//a janela mede o texto: precisa abrir na thread da interface, não na dos atores
+				Game.runOnRenderThread(new Callback() {
+					@Override
+					public void call() {
+						GameScene.show(new WndInfoCell(signCell));
+					}
+				});
 			}
 			ready();
 			return false;
