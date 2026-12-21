@@ -21,7 +21,7 @@
   na barra, 3 sementes (fogo, gelo, sol) e a bolsa de sementes normal do jogo (sempre, mesmo sem as bolsas
   do início; James 21/12: não é tesouro). Ela não tem tesouro. O estilingue tem ATIRAR (pedrinha), SEMENTE
   (semente ou pedra rúnica, `Slingshot.shootAmmo`, efeito na hora onde cai em `Slingshot.SeedShot`) e
-  PODERES (menu, botão de cima = atirar semente). A semente voa menor que o item (James 21/12).
+  PODERES (menu, botão de cima = atirar semente). Pedrinha, semente e pedra rúnica voam menores, a 0,55 do tamanho (James 21/12; `Slingshot.SHOT_SCALE`, aplicado em `MissileSprite.reset`).
   Poderes por nível: Muro de Chamas, Nova de Gelo, Muralha de Pedra, Tempestade, Chuva de Meteoros.
   Talentos faixas 1 e 2 = os de natureza da Caçadora. Mato alto: dobro de sementes e pedras rúnicas
   na metade dessa chance (`Druid.grass`). Subclasses ainda são as antigas do Elemental (etapa 2).

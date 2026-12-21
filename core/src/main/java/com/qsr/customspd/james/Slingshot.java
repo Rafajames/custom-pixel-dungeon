@@ -20,7 +20,6 @@ import com.qsr.customspd.items.weapon.missiles.MissileWeapon;
 import com.qsr.customspd.mechanics.Ballistica;
 import com.qsr.customspd.scenes.CellSelector;
 import com.qsr.customspd.scenes.GameScene;
-import com.qsr.customspd.sprites.MissileSprite;
 import com.qsr.customspd.ui.Window;
 import com.watabou.utils.Random;
 
@@ -144,6 +143,15 @@ public class Slingshot extends Weapon {
 		return new Pebble().targetingPos(user, dst);
 	}
 
+	/** tamanho do que o estilingue atira, em voo (James 21/12: tudo do tamanho da semente) */
+	public static final float SHOT_SCALE = 0.55f;
+	/** ligado enquanto uma pedra rúnica sai pelo estilingue */
+	private static boolean firing = false;
+
+	public static boolean small(Item item) {
+		return firing || item instanceof Pebble || item instanceof SeedShot;
+	}
+
 	/** menu dos poderes da Druida; o botão de cima atira semente ou pedra rúnica */
 	public Window powersWindow(final Hero hero) {
 		return new WndPowers(this, hero, new WndPowers.Top() {
@@ -156,7 +164,12 @@ public class Slingshot extends Weapon {
 	public void shootAmmo(Hero hero, Item ammo, int target) {
 		int cell = new Pebble().throwPos(hero, target);
 		if (ammo instanceof Runestone) {
-			ammo.cast(hero, cell);
+			firing = true;
+			try {
+				ammo.cast(hero, cell);
+			} finally {
+				firing = false;
+			}
 		} else if (ammo instanceof Plant.Seed) {
 			Item one = ammo.detach(hero.belongings.backpack);
 			if (one instanceof Plant.Seed) new SeedShot((Plant.Seed) one).cast(hero, cell);
@@ -182,26 +195,6 @@ public class Slingshot extends Weapon {
 		@Override
 		public String name() {
 			return seed != null ? seed.name() : "semente";
-		}
-
-		/** James (21/12): a semente em voo é menor que o desenho do item */
-		@Override
-		public void cast(final Hero user, final int dst) {
-			final int cell = throwPos(user, dst);
-			final float delay = castDelay(user, dst);
-			user.sprite.zap(cell);
-			user.busy();
-			throwSound();
-			final MissileSprite ms = (MissileSprite) user.sprite.parent.recycle(MissileSprite.class);
-			ms.reset(user.sprite, cell, this, new com.watabou.utils.Callback() {
-				@Override public void call() {
-					ms.scale.set(1f);
-					curUser = user;
-					onThrow(cell);
-					user.spendAndNext(delay);
-				}
-			});
-			ms.scale.set(0.55f);
 		}
 
 		@Override
