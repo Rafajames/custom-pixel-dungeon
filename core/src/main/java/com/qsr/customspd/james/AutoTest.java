@@ -942,11 +942,13 @@ public class AutoTest {
 	/** Sentinela e Artífice: visão, dano do tiro, custo e poderes próprios */
 	/** Druida: kit, semente que age na hora onde cai e mato mais generoso */
 	private static void druidCheck(Hero hero) {
-		boolean kit = hero.belongings.getItem(Slingshot.class) != null
-				&& hero.belongings.weapon instanceof Weapons.DruidSickle
-				&& hero.belongings.getItem(com.qsr.customspd.plants.Firebloom.Seed.class) != null
-				&& Treasure.of(hero, Treasure.SeedPouch.class) != null;
-		log((kit ? "OK" : "FALHA") + " druida comeca com estilingue, foice, sementes e bolsa");
+		if (Druid.is(hero)) {
+			boolean kit = hero.belongings.getItem(Slingshot.class) != null
+					&& hero.belongings.weapon instanceof Weapons.DruidSickle
+					&& hero.belongings.getItem(com.qsr.customspd.plants.Firebloom.Seed.class) != null
+					&& Treasure.of(hero, Treasure.SeedPouch.class) != null;
+			log((kit ? "OK" : "FALHA") + " druida comeca com estilingue, foice, sementes e bolsa");
+		}
 		int cell = -1;
 		for (int c = 0; c < Dungeon.level.length() && cell < 0; c++) {
 			int d = Dungeon.level.distance(hero.pos, c);
@@ -959,8 +961,12 @@ public class AutoTest {
 		com.qsr.customspd.actors.blobs.Blob b = Dungeon.level.blobs.get(com.qsr.customspd.actors.blobs.Fire.class);
 		if (b != null) b.clear(cell);
 		log((fire ? "OK" : "FALHA") + " druida semente de fogo pega fogo na hora onde cai");
-		boolean grass = Druid.grass(Dungeon.level, hero.pos, 0.1f) == 0.2f;
-		log((grass ? "OK" : "FALHA") + " druida mato da o dobro de sementes");
+		com.qsr.customspd.actors.hero.HeroClass real = hero.heroClass;
+		boolean grass = real == com.qsr.customspd.actors.hero.HeroClass.DRUID || Druid.grass(Dungeon.level, hero.pos, 0.1f) == 0.1f;
+		hero.heroClass = com.qsr.customspd.actors.hero.HeroClass.DRUID;
+		grass &= Druid.grass(Dungeon.level, hero.pos, 0.1f) == 0.2f;
+		hero.heroClass = real;
+		log((grass ? "OK" : "FALHA") + " druida mato da o dobro de sementes (so para ela)");
 	}
 
 	private static void besteiroSubclasses(Hero hero) {
@@ -985,6 +991,7 @@ public class AutoTest {
 			Hero hero = Dungeon.hero;
 			com.qsr.customspd.actors.hero.HeroClass cls = hero.heroClass;
 			int[] own = Fists.powersOf(cls);
+			druidCheck(hero);
 			if (cls == com.qsr.customspd.actors.hero.HeroClass.ARCHER) {
 				//Arqueiro: os poderes vêm do arco pelo nível, sem talento, e gastam flecha
 				int oldLvl = hero.lvl;
@@ -1014,7 +1021,6 @@ public class AutoTest {
 				Item host = hero.belongings.artifact;
 				ok &= host != null && "MENU".equals(host.defaultAction());
 				log((ok ? "OK" : "FALHA") + " poderes por nivel no menu " + cls.name());
-				if (cls == com.qsr.customspd.actors.hero.HeroClass.DRUID) druidCheck(hero);
 			} else if (own != null) {
 				com.qsr.customspd.actors.hero.Talent first = com.qsr.customspd.actors.hero.Talent.ofPower(own[0]);
 				boolean ok = hero.buff(PowerCore.class) != null && hero.belongings.getItem(Fists.class) == null
