@@ -18,9 +18,10 @@
 - **Classe da Druida, etapa 1** (21/12, branch `claude/project-thread-5su6y4`, aguarda prévia/ok):
   `HeroClass.DRUID` no lugar do `ELEMENTAL` (o Elemental deixou de ser personagem). Kit em `james/Druid.java`:
   Foice Pequena (`Weapons.DruidSickle`, desenho da foice do Shattered, fraca), roupa de pano, estilingue
-  na barra, 3 sementes (fogo, gelo, sol). Tesouro **Bolsa de Sementes** (`Treasure.SeedPouch`, desenho da
-  bolsa do Shattered): abre o menu de poderes; o botão de cima atira semente ou pedra rúnica pelo
-  estilingue (`Slingshot.shootAmmo`), efeito na hora onde cai (`Slingshot.SeedShot`), alcance do estilingue.
+  na barra, 3 sementes (fogo, gelo, sol) e a bolsa de sementes normal do jogo (sempre, mesmo sem as bolsas
+  do início; James 21/12: não é tesouro). Ela não tem tesouro. O estilingue tem ATIRAR (pedrinha), SEMENTE
+  (semente ou pedra rúnica, `Slingshot.shootAmmo`, efeito na hora onde cai em `Slingshot.SeedShot`) e
+  PODERES (menu, botão de cima = atirar semente). A semente voa menor que o item (James 21/12).
   Poderes por nível: Muro de Chamas, Nova de Gelo, Muralha de Pedra, Tempestade, Chuva de Meteoros.
   Talentos faixas 1 e 2 = os de natureza da Caçadora. Mato alto: dobro de sementes e pedras rúnicas
   na metade dessa chance (`Druid.grass`). Subclasses ainda são as antigas do Elemental (etapa 2).

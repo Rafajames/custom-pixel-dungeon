@@ -94,9 +94,8 @@ public class DruidShow {
 
 	/** as janelas: bolsa de sementes, mochila, foice e estilingue */
 	private static void windows(Hero hero, Slingshot sling) {
-		Treasure.SeedPouch pouch = Treasure.of(hero, Treasure.SeedPouch.class);
-		if (frame == 10 && pouch != null) show(new WndUseItem(null, pouch));
-		if (frame == 40) shot("druida_1_bolsa");
+		if (frame == 10) show(sling.powersWindow(hero));
+		if (frame == 40) shot("druida_1_poderes");
 		if (frame == 42) show(new WndBag(hero.belongings.backpack));
 		if (frame == 70) shot("druida_2_mochila");
 		if (frame == 72) show(new WndUseItem(null, sling));

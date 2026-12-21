@@ -20,6 +20,8 @@ import com.qsr.customspd.items.weapon.missiles.MissileWeapon;
 import com.qsr.customspd.mechanics.Ballistica;
 import com.qsr.customspd.scenes.CellSelector;
 import com.qsr.customspd.scenes.GameScene;
+import com.qsr.customspd.sprites.MissileSprite;
+import com.qsr.customspd.ui.Window;
 import com.watabou.utils.Random;
 
 import java.util.ArrayList;
@@ -34,6 +36,8 @@ import java.util.ArrayList;
 public class Slingshot extends Weapon {
 
 	public static final String AC_SHOOT = "SHOOT";
+	public static final String AC_SEED = "SEED";
+	public static final String AC_POWERS = "POWERS";
 
 	public static final int BASE_RANGE = 5;
 	public static final int MAX_RANGE = 10;
@@ -70,6 +74,8 @@ public class Slingshot extends Weapon {
 
 	@Override
 	public String actionName(String action, Hero hero) {
+		if (AC_SEED.equals(action)) return "SEMENTE";
+		if (AC_POWERS.equals(action)) return "PODERES";
 		return AC_SHOOT.equals(action) ? "ATIRAR" : super.actionName(action, hero);
 	}
 
@@ -79,6 +85,11 @@ public class Slingshot extends Weapon {
 		//como o arco: atira da mochila, não vai para a mão
 		actions.remove(AC_EQUIP);
 		actions.add(AC_SHOOT);
+		//Druida: sementes e pedras rúnicas, e o menu dos poderes (ela não tem tesouro)
+		if (Druid.is(hero)) {
+			actions.add(AC_SEED);
+			actions.add(AC_POWERS);
+		}
 		return actions;
 	}
 
@@ -89,6 +100,10 @@ public class Slingshot extends Weapon {
 			curUser = hero;
 			curItem = this;
 			GameScene.selectCell(shooter);
+		} else if (action.equals(AC_SEED)) {
+			Druid.pickAmmo(hero);
+		} else if (action.equals(AC_POWERS)) {
+			GameScene.show(powersWindow(hero));
 		}
 	}
 
@@ -129,6 +144,14 @@ public class Slingshot extends Weapon {
 		return new Pebble().targetingPos(user, dst);
 	}
 
+	/** menu dos poderes da Druida; o botão de cima atira semente ou pedra rúnica */
+	public Window powersWindow(final Hero hero) {
+		return new WndPowers(this, hero, new WndPowers.Top() {
+			@Override public String label() { return "Atirar semente ou runa"; }
+			@Override public void run(Hero h) { Druid.pickAmmo(h); }
+		});
+	}
+
 	/** Druida: atira uma semente ou pedra rúnica, cortada no alcance do estilingue */
 	public void shootAmmo(Hero hero, Item ammo, int target) {
 		int cell = new Pebble().throwPos(hero, target);
@@ -159,6 +182,26 @@ public class Slingshot extends Weapon {
 		@Override
 		public String name() {
 			return seed != null ? seed.name() : "semente";
+		}
+
+		/** James (21/12): a semente em voo é menor que o desenho do item */
+		@Override
+		public void cast(final Hero user, final int dst) {
+			final int cell = throwPos(user, dst);
+			final float delay = castDelay(user, dst);
+			user.sprite.zap(cell);
+			user.busy();
+			throwSound();
+			final MissileSprite ms = (MissileSprite) user.sprite.parent.recycle(MissileSprite.class);
+			ms.reset(user.sprite, cell, this, new com.watabou.utils.Callback() {
+				@Override public void call() {
+					ms.scale.set(1f);
+					curUser = user;
+					onThrow(cell);
+					user.spendAndNext(delay);
+				}
+			});
+			ms.scale.set(0.55f);
 		}
 
 		@Override

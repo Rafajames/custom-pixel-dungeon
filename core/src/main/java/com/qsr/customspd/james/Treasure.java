@@ -151,23 +151,6 @@ public abstract class Treasure extends Artifact {
 		return null;
 	}
 
-	/** Druida: abre o menu dos poderes; o botão de cima atira uma semente ou pedra rúnica com o estilingue */
-	public static class SeedPouch extends Treasure {
-		{ image = GeneralAsset.POUCH; charge = 100; }
-		String label() { return "Bolsa de Sementes"; }
-		@Override String menuLabel() { return "Atirar semente ou runa"; }
-		@Override String verb() { return "SEMENTE"; }
-		@Override int cost() { return 0; }
-		@Override float regen() { return 0; }
-		String text() { return "Guarda as sementes da Druida. Escolha uma semente ou pedra rúnica e atire com o estilingue: "
-				+ "o efeito sai na hora onde ela cair. O alcance é o do estilingue."; }
-		@Override public String desc() { return text(); }
-		@Override boolean use(Hero hero) {
-			Druid.pickAmmo(hero);
-			return false; //o tiro gasta o turno sozinho
-		}
-	}
-
 	/** Lutador: cada golpe enche o combo */
 	public static class ChampionBelt extends Treasure {
 		{ image = GeneralAsset.JAMES_BELT; charge = 0; }

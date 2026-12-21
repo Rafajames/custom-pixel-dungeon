@@ -2,8 +2,8 @@
 
 ## Druida no lugar do Elemental
 
-- **Druida** é a personagem nova na vaga do Elemental. Começa com o estilingue, a Foice Pequena, roupa de pano, 3 sementes e a Bolsa de Sementes.
-- **Bolsa de Sementes** abre o menu de poderes. O botão de cima atira uma semente ou pedra rúnica com o estilingue, e o efeito sai na hora onde ela cai.
+- **Druida** é a personagem nova na vaga do Elemental. Começa com o estilingue, a Foice Pequena, roupa de pano, 3 sementes e a bolsa de sementes.
+- **Estilingue** da Druida: SEMENTE atira uma semente ou pedra rúnica, e o efeito sai na hora onde ela cai. PODERES abre o menu de poderes.
 - **Mato alto** dá o dobro de sementes para a Druida, e às vezes uma pedra rúnica.
 
 ## Placa do chefe não tapa mais a passagem

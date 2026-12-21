@@ -350,7 +350,7 @@ public class Fists extends Item {
 			case SPECTRAL:  return "Alma Espectral";
 			case SUMMONER:  return "Pacto do Invocador";
 			case NECROMANCER: return "Livro dos Mortos";
-			case DRUID:     return "Bolsa de Sementes";
+			case DRUID:     return "Poderes da Druida";
 			case CLERIC:    return "Livro Sagrado";
 			default:        return "Punhos de Energia";
 		}

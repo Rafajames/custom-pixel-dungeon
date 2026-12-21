@@ -947,8 +947,8 @@ public class AutoTest {
 			boolean kit = hero.belongings.getItem(Slingshot.class) != null
 					&& hero.belongings.weapon instanceof Weapons.DruidSickle
 					&& hero.belongings.getItem(com.qsr.customspd.plants.Firebloom.Seed.class) != null
-					&& Treasure.of(hero, Treasure.SeedPouch.class) != null;
-			log((kit ? "OK" : "FALHA") + " druida comeca com estilingue, foice, sementes e bolsa");
+					&& hero.belongings.getItem(com.qsr.customspd.items.bags.VelvetPouch.class) != null;
+			log((kit ? "OK" : "FALHA") + " druida comeca com estilingue, foice, sementes e bolsa de sementes");
 		}
 		int cell = -1;
 		for (int c = 0; c < Dungeon.level.length() && cell < 0; c++) {
@@ -1019,8 +1019,9 @@ public class AutoTest {
 				hero.lvl = ArcaneBow.level(6);
 				ok &= Fists.unlocked(own[own.length - 1]);
 				hero.lvl = oldLvl;
-				Item host = hero.belongings.artifact;
-				ok &= host != null && "MENU".equals(host.defaultAction());
+				boolean druid = cls == com.qsr.customspd.actors.hero.HeroClass.DRUID;
+				Item host = druid ? hero.belongings.getItem(Slingshot.class) : hero.belongings.artifact;
+				ok &= host != null && (druid ? host.actions(hero).contains(Slingshot.AC_POWERS) : "MENU".equals(host.defaultAction()));
 				log((ok ? "OK" : "FALHA") + " poderes por nivel no menu " + cls.name());
 			} else if (own != null) {
 				com.qsr.customspd.actors.hero.Talent first = com.qsr.customspd.actors.hero.Talent.ofPower(own[0]);

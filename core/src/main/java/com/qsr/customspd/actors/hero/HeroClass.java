@@ -140,7 +140,6 @@ public enum HeroClass {
 
 		com.qsr.customspd.items.artifacts.Artifact treasure = null;
 		switch (this) {
-			case DRUID:       treasure = new com.qsr.customspd.james.Treasure.SeedPouch(); break;
 			case FIGHTER:     treasure = new com.qsr.customspd.james.Treasure.ChampionBelt(); break;
 			case ARCHER:      treasure = new com.qsr.customspd.james.Treasure.Quiver(); break;
 			case SPECTRAL:    treasure = new com.qsr.customspd.james.Treasure.SpectralMask(); break;

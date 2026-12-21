@@ -6,6 +6,7 @@ import com.qsr.customspd.actors.hero.HeroClass;
 import com.qsr.customspd.items.Generator;
 import com.qsr.customspd.items.Item;
 import com.qsr.customspd.items.armor.ClothArmor;
+import com.qsr.customspd.items.bags.VelvetPouch;
 import com.qsr.customspd.items.stones.InventoryStone;
 import com.qsr.customspd.items.stones.Runestone;
 import com.qsr.customspd.levels.Level;
@@ -45,6 +46,12 @@ public final class Druid {
 		hero.belongings.armor = new ClothArmor();
 		hero.belongings.armor.identify();
 
+		//bolsa de sementes normal do jogo, sempre (com ou sem as bolsas do início ligadas)
+		if (hero.belongings.getItem(VelvetPouch.class) == null) {
+			new VelvetPouch().collect(hero.belongings.backpack);
+			Dungeon.LimitedDrops.VELVET_POUCH.drop();
+		}
+
 		Slingshot sling = new Slingshot();
 		sling.identify();
 		sling.collect(hero.belongings.backpack);
@@ -60,7 +67,7 @@ public final class Druid {
 				|| (item instanceof Runestone && !(item instanceof InventoryStone));
 	}
 
-	/** Bolsa de Sementes: escolher a semente ou a pedra rúnica e depois o lugar */
+	/** estilingue (SEMENTE): escolher a semente ou a pedra rúnica e depois o lugar */
 	public static void pickAmmo(final Hero hero) {
 		final Slingshot sling = hero.belongings.getItem(Slingshot.class);
 		if (sling == null) {
