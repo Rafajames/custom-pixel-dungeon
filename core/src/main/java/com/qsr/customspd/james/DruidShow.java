@@ -120,6 +120,11 @@ public class DruidShow {
 			Dungeon.observe();
 			GameScene.updateFog();
 		}
+		//a névoa às vezes fica parada no meio da cena: refaz a visão a cada quadro
+		Arrays.fill(l.visited, true);
+		Arrays.fill(l.mapped, true);
+		Dungeon.observe();
+		GameScene.updateFog();
 		hideUi();
 		camera();
 		if (frame == 15) {
