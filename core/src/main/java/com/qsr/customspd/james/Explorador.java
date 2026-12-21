@@ -368,7 +368,7 @@ public class Explorador {
 	private static Mob boss() {
 		if (!(Dungeon.level instanceof com.qsr.customspd.levels.BossFloor)) return null;
 		if (((com.qsr.customspd.levels.BossFloor) Dungeon.level).state == com.qsr.customspd.levels.BossFloor.WON) return null;
-		for (Mob m : Dungeon.level.mobs) {
+		for (Mob m : new java.util.ArrayList<>(Dungeon.level.mobs)) { // cópia: a thread dos atores mexe na lista ao mesmo tempo
 			if (m.isAlive() && m.alignment == Char.Alignment.ENEMY && m.properties().contains(Char.Property.BOSS)) return m;
 		}
 		return null;
@@ -408,7 +408,7 @@ public class Explorador {
 
 	private static Mob shopTarget(Hero hero) {
 		Mob best = null;
-		for (Mob m : Dungeon.level.mobs) {
+		for (Mob m : new java.util.ArrayList<>(Dungeon.level.mobs)) { // cópia: a thread dos atores mexe na lista ao mesmo tempo
 			if (!(m instanceof com.qsr.customspd.actors.mobs.npcs.Shopkeeper || m instanceof Merchant)) continue;
 			if (shopsDone.contains(m.id()) || !(Dungeon.level.visited[m.pos] || Dungeon.level.mapped[m.pos])) continue;
 			if (best == null || Dungeon.level.distance(hero.pos, m.pos) < Dungeon.level.distance(hero.pos, best.pos)) best = m;
@@ -498,7 +498,7 @@ public class Explorador {
 	/** vai à bancada (ao lado do caldeirão), desmonta o que não usa e forja a arma e a armadura */
 	private static boolean benchTask(Hero hero) {
 		Mob bench = null;
-		for (Mob m : Dungeon.level.mobs) {
+		for (Mob m : new java.util.ArrayList<>(Dungeon.level.mobs)) { // cópia: a thread dos atores mexe na lista ao mesmo tempo
 			if (m instanceof SalvageBench && !benchDone.contains(m.id()) && (Dungeon.level.visited[m.pos] || Dungeon.level.mapped[m.pos])) bench = m;
 		}
 		if (bench == null) return false;
@@ -771,7 +771,7 @@ public class Explorador {
 	private static boolean townTask(Hero hero) {
 		Towns.Log log = Towns.log(hero);
 		Towns.TownFolk best = null;
-		for (Mob m : Dungeon.level.mobs) {
+		for (Mob m : new java.util.ArrayList<>(Dungeon.level.mobs)) { // cópia: a thread dos atores mexe na lista ao mesmo tempo
 			if (!(m instanceof Towns.TownFolk)) continue;
 			Towns.Quest q = ((Towns.TownFolk) m).folk().quest;
 			if (q == null) continue;
@@ -931,7 +931,7 @@ public class Explorador {
 		if (h.HP < lastHeroHP) { taken += lastHeroHP - h.HP; hurtFrames = 0; } else hurtFrames++;
 		lastHeroHP = h.HP;
 		HashSet<Integer> alive = new HashSet<>();
-		for (Mob m : Dungeon.level.mobs) {
+		for (Mob m : new java.util.ArrayList<>(Dungeon.level.mobs)) { // cópia: a thread dos atores mexe na lista ao mesmo tempo
 			if (m.alignment != Char.Alignment.ENEMY) continue;
 			alive.add(m.id());
 			Integer before = mobHP.get(m.id());
@@ -949,10 +949,10 @@ public class Explorador {
 	/** o que pode ter matado: vizinhos (até invisíveis), gases no lugar, efeitos de dano */
 	private static String why(Hero hero) {
 		StringBuilder b = new StringBuilder();
-		for (Mob m : Dungeon.level.mobs) {
+		for (Mob m : new java.util.ArrayList<>(Dungeon.level.mobs)) { // cópia: a thread dos atores mexe na lista ao mesmo tempo
 			if (Dungeon.level.distance(hero.pos, m.pos) <= 2) b.append(m.getClass().getSimpleName()).append(m.invisible > 0 ? "(invisível)" : "").append(' ');
 		}
-		for (com.qsr.customspd.actors.blobs.Blob blob : Dungeon.level.blobs.values()) {
+		for (com.qsr.customspd.actors.blobs.Blob blob : new java.util.ArrayList<>(Dungeon.level.blobs.values())) {
 			if (blob != null && blob.volume > 0 && blob.cur != null && blob.cur[hero.pos] > 0) b.append("gás:").append(blob.getClass().getSimpleName()).append(' ');
 		}
 		for (Buff x : hero.buffs()) {
@@ -970,7 +970,7 @@ public class Explorador {
 
 	/** gás, fogo, ácido... no lugar */
 	private static boolean harmful(int cell) {
-		for (com.qsr.customspd.actors.blobs.Blob blob : Dungeon.level.blobs.values()) {
+		for (com.qsr.customspd.actors.blobs.Blob blob : new java.util.ArrayList<>(Dungeon.level.blobs.values())) {
 			if (blob == null || blob.volume <= 0 || blob.cur == null || blob.cur[cell] <= 0) continue;
 			String n = blob.getClass().getSimpleName();
 			if (n.contains("Gas") || n.contains("Fire") || n.contains("Inferno") || n.contains("Blizzard") || n.contains("Electric")
@@ -1208,7 +1208,7 @@ public class Explorador {
 	private static Mob nearestEnemy(Hero hero) {
 		Mob best = null;
 		int bestD = Integer.MAX_VALUE;
-		for (Mob m : Dungeon.level.mobs) {
+		for (Mob m : new java.util.ArrayList<>(Dungeon.level.mobs)) { // cópia: a thread dos atores mexe na lista ao mesmo tempo
 			if (m.alignment != Char.Alignment.ENEMY || !m.isAlive() || m.invisible > 0) continue;
 			if (badMobs.contains(m.id()) && Dungeon.level.distance(hero.pos, m.pos) > 1) continue;
 			if (hero.fieldOfView == null || m.pos < 0 || m.pos >= hero.fieldOfView.length || !hero.fieldOfView[m.pos]) continue;
