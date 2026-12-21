@@ -28,7 +28,7 @@ import com.qsr.customspd.sprites.HeroSprite;
 import com.qsr.customspd.ui.BuffIndicator;
 import com.qsr.customspd.utils.GLog;
 import com.watabou.utils.Bundle;
-import com.watabou.utils.Pair;
+import kotlin.Pair;
 
 /**
  * Subclasse Elemental da Druida (James 21/12): ela come uma semente do elemento e vira o elemental.
