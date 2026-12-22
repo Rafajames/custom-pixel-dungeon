@@ -50,8 +50,8 @@ public class DruidShow {
 			: new String[]{"pedrinha", "fogo", "gelo", "veneno", "explosao", "choque",
 			"forma_fogo", "forma_gelo", "forma_ar", "forma_raio",
 			"meta_lobo", "meta_urso", "meta_passaro"};
-	/** cenas dos animais em câmera lenta: o jogo anda 1/60 s por quadro (as outras, 1/30) */
-	private static final int W = 9, H = 5, ZOOM = 3, LENGTH = 90, META_LENGTH = 230;
+	/** cenas dos animais em câmera lenta: o jogo anda 1/120 s por quadro (as outras, 1/30) e a foto é a cada 3 */
+	private static final int W = 9, H = 5, ZOOM = 3, LENGTH = 90, META_LENGTH = 390;
 	/** o rato de pancada das cenas da Metamorfa */
 	private static Rat dummy;
 	private static boolean reached = false;
@@ -232,12 +232,13 @@ public class DruidShow {
 			for (com.qsr.customspd.actors.hero.Talent t : meta) if (tier.containsKey(t)) tier.put(t, 1);
 	}
 
-	/** Metamorfa (James 22/12: vídeo lento, ver andar e atacar parado): vira o animal pelo poder, anda
-	 *  4 casas, ataca 3 vezes o rato ao lado sem sair do lugar e volta andando. */
+	/** Metamorfa (James 22/12: vídeo lento, câmera parada, ver andar e atacar parado): vira o animal pelo
+	 *  poder, anda 4 casas, ataca 3 vezes o rato ao lado sem sair do lugar e volta andando 4 casas. */
 	private static void meta(int s, Hero hero, int row, int left) {
 		int form = Arrays.asList(MetaForm.NAMES).indexOf(SCENES[s].substring(5));
 		if (frame == 2) {
-			Game.fixedStep = 1 / 60f;
+			Game.fixedStep = 1 / 120f;
+			com.qsr.customspd.sprites.HeroSprite.followCamera = false;
 			metaTalents(hero);
 			MetaForm.Rest rest = hero.buff(MetaForm.Rest.class);
 			if (rest != null) rest.detach();
@@ -251,7 +252,7 @@ public class DruidShow {
 			if (form == MetaForm.URSO) rat(cell(left + 6, row));
 		}
 		//vira o animal assim que puder agir
-		if (frame >= 20 && frame < 80 && MetaForm.current(hero) != form && hero.ready) {
+		if (frame >= 20 && frame < 100 && MetaForm.current(hero) != form && hero.ready) {
 			Fists book = Fists.of(hero);
 			if (book != null) book.choose(hero, MetaForm.POWERS[form]);
 			//na vitrine a forma dura a cena inteira (no jogo são 8 turnos)
@@ -260,16 +261,16 @@ public class DruidShow {
 		}
 		boolean animal = MetaForm.current(hero) == form;
 		//anda 4 casas até ficar ao lado do rato
-		if (frame == 50 && animal && hero.ready && hero.handle(cell(left + 4, row))) hero.next();
+		if (frame == 60 && animal && hero.ready && hero.handle(cell(left + 4, row))) hero.next();
 		//três ataques parados
-		if ((frame == 90 || frame == 120 || frame == 150) && animal && hero.ready && dummy != null && dummy.isAlive()) {
+		if ((frame == 132 || frame == 180 || frame == 228) && animal && hero.ready && dummy != null && dummy.isAlive()) {
 			dummy.HP = dummy.HT;
 			if (hero.handle(dummy.pos)) hero.next();
 		}
-		//volta andando 3 casas (de costas para o rato)
-		if (frame == 185 && animal && hero.ready && hero.handle(cell(left, row))) hero.next();
+		//volta andando 4 casas (de costas para o rato)
+		if (frame == 288 && animal && hero.ready && hero.handle(cell(left, row))) hero.next();
 		if (animal) reached = true;
-		if (frame >= 3 && frame <= META_LENGTH && frame % 2 == 1) capture(String.format("druida_cena_%d_%s_%03d", s, SCENES[s], (frame - 3) / 2));
+		if (frame >= 3 && frame <= META_LENGTH && frame % 3 == 0) capture(String.format("druida_cena_%d_%s_%03d", s, SCENES[s], frame / 3));
 		if (frame > META_LENGTH) {
 			//espera o golpe terminar: trocar o desenho no meio do golpe deixa a Druida parada para sempre
 			if (!hero.ready && ++wait < 240) return;
@@ -281,6 +282,7 @@ public class DruidShow {
 			if (rest != null) rest.detach();
 			hero.subClass = com.qsr.customspd.actors.hero.HeroSubClass.NONE;
 			Game.fixedStep = 1 / 30f;
+			com.qsr.customspd.sprites.HeroSprite.followCamera = true;
 			AutoTest.log((reached ? "OK" : "FALHA") + " previa druida cena " + SCENES[s] + (reached ? "" : " (nao virou o animal)"));
 			reached = false;
 			step++;

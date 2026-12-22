@@ -179,10 +179,13 @@ public class HeroSprite extends CharSprite {
 		return true;
 	}
 
+	/** vitrine: câmera parada (James 22/12, para ver a animação de andar) */
+	public static boolean followCamera = true;
+
 	@Override
 	public void place( int p ) {
 		super.place( p );
-		if (Game.scene() instanceof GameScene) Camera.main.panFollow(this, 5f);
+		if (followCamera && Game.scene() instanceof GameScene) Camera.main.panFollow(this, 5f);
 	}
 
 	@Override
@@ -191,7 +194,7 @@ public class HeroSprite extends CharSprite {
 		if (ch != null && ch.flying) {
 			play( fly );
 		}
-		Camera.main.panFollow(this, 20f);
+		if (followCamera) Camera.main.panFollow(this, 20f);
 	}
 
 	@Override
