@@ -181,6 +181,7 @@ public class Dungeon {
 		int n = com.qsr.customspd.james.Floors.number(target);
 		if (n > 0) return String.valueOf(n);
 		if (target != null && target.startsWith("missao")) return Tr.t("Quest");
+		if (com.qsr.customspd.james.Grove.LEVEL.equals(target)) return Tr.t("Hidden Grove");
 		int town = com.qsr.customspd.james.Towns.index(target);
 		if (town > 0) return Tr.t(com.qsr.customspd.james.Towns.NAMES[town]);
 		return target;
@@ -469,6 +470,7 @@ public class Dungeon {
 		com.qsr.customspd.james.Portal.ensure(level, pos);
 		com.qsr.customspd.james.Story.onArrive(level, pos);
 		com.qsr.customspd.james.boss.Bosses.onArrive(level);
+		com.qsr.customspd.james.Grove.onArrive(level);
 		com.qsr.customspd.james.HammerQuest.onArrive();
 
 		Actor.init();

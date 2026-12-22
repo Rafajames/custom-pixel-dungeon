@@ -67,6 +67,7 @@ public class KingsCrown extends Item {
 		if (action.equals(AC_WEAR)) {
 
 			curUser = hero;
+			if (!com.qsr.customspd.james.Grove.crownWorks(hero, this)) return;
 			if (hero.belongings.armor() != null){
 				GameScene.show( new WndChooseAbility(this, hero.belongings.armor(), hero));
 			} else {

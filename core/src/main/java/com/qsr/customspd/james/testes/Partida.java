@@ -544,6 +544,8 @@ public class Partida {
 				hero.armorAbility = cls.armorAbilities()[0];
 				Talent.initArmorTalents(hero);
 			}
+			//Druida: a faixa 4 vem do Bosque Escondido
+			if (hero.lvl >= 18 && cls == HeroClass.DRUID) com.qsr.customspd.james.Grove.state(hero).opened = true;
 		} catch (Throwable e) {
 			error("subclasse " + cls, e);
 		}

@@ -267,6 +267,8 @@ public class Towns {
 			portal.region = region;
 			level.mobs.add(portal);
 		}
+		//Camulodun: a Anciã do Bosque, só para a Druida
+		if (region == 3) Grove.populate(level);
 	}
 
 	/** morador dos povoados novos: mesma vida dos da vila, com missão própria */

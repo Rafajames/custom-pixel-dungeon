@@ -1234,6 +1234,23 @@
       "bestiary": [],
       "level_feeling": "none"
     },
+    "Bosque": {
+      "depth": 19,
+      "type": "regular",
+      "layout": "Bosque",
+      "entrances": [
+        "Town"
+      ],
+      "exits": [],
+      "chasm": "Town",
+      "passage": "Town",
+      "bestiary": [
+        "tarantula",
+        "tarantula",
+        "tarantula"
+      ],
+      "level_feeling": "none"
+    },
     "1": {
       "depth": 1,
       "type": "regular",

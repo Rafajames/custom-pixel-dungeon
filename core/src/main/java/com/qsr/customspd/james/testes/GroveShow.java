@@ -1,0 +1,360 @@
+package com.qsr.customspd.james.testes;
+
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.graphics.Pixmap;
+import com.badlogic.gdx.graphics.PixmapIO;
+import com.qsr.customspd.Dungeon;
+import com.qsr.customspd.actors.Actor;
+import com.qsr.customspd.actors.Char;
+import com.qsr.customspd.actors.hero.Hero;
+import com.qsr.customspd.actors.hero.HeroSubClass;
+import com.qsr.customspd.actors.hero.Talent;
+import com.qsr.customspd.actors.mobs.Mob;
+import com.qsr.customspd.items.Heap;
+import com.qsr.customspd.items.KingsCrown;
+import com.qsr.customspd.james.Cheats;
+import com.qsr.customspd.james.ElementalForm;
+import com.qsr.customspd.james.Grove;
+import com.qsr.customspd.levels.Bosque;
+import com.qsr.customspd.messages.Tr;
+import com.qsr.customspd.plants.Firebloom;
+import com.qsr.customspd.plants.Icecap;
+import com.qsr.customspd.plants.Plant;
+import com.qsr.customspd.plants.Sungrass;
+import com.qsr.customspd.scenes.GameScene;
+import com.qsr.customspd.scenes.InterlevelScene;
+import com.qsr.customspd.scenes.PixelScene;
+import com.qsr.customspd.sprites.HeroSprite;
+import com.qsr.customspd.tiles.DungeonTilemap;
+import com.qsr.customspd.ui.TalentButton;
+import com.qsr.customspd.ui.TalentsPane;
+import com.qsr.customspd.ui.Window;
+import com.qsr.customspd.utils.GLog;
+import com.watabou.noosa.Camera;
+import com.watabou.noosa.Game;
+import com.watabou.noosa.Gizmo;
+import com.watabou.utils.PathFinder;
+import com.watabou.utils.Point;
+
+/**
+ * Prévia do Bosque Escondido (teste automático com JAMES_VITRINE=bosque): a coroa recusando a Druida,
+ * a conversa com a Anciã em Camulodun, a passagem de raízes no 4º andar da Cidade, a clareira com o
+ * ritual (3 sementes, as aranhas, os 10 turnos), a Semente Ancestral e a tela de talentos com a faixa 4
+ * das duas subclasses. Na clareira a câmera fica parada e grava um quadro a cada 3.
+ * Na vitrine a Druida mata com um golpe (truque "um golpe") para o ritual caber no vídeo.
+ */
+public class GroveShow {
+
+	public static final boolean ON = "bosque".equals(System.getenv("JAMES_VITRINE"));
+
+	private static final int ZOOM = 2;
+	private static int phase = 0, frame = 0, here = 0, total = 0, shots = 0, seeds = 0, absorbAt = -1;
+	private static boolean started = false, told = false, picking = false;
+	private static String dir;
+	private static Window wnd;
+	private static TalentsPane pane;
+	private static float scroll;
+
+	public static boolean busy() {
+		return ON && started;
+	}
+
+	public static void frame(String d) {
+		dir = d;
+		started = true;
+		Game.fixedStep = 1 / 30f;
+		if (++total > 20000) {
+			fail("tempo esgotado na etapa " + phase);
+			return;
+		}
+		if (!(Game.scene() instanceof GameScene) || Dungeon.level == null || Dungeon.hero == null) return;
+		Hero hero = Dungeon.hero;
+		hero.HP = hero.HT;
+		frame++;
+		try {
+			switch (phase) {
+				case 0: start(hero); break;
+				case 1: village(hero); break;
+				case 2: passage(hero); break;
+				case 3: grove(hero); break;
+				case 4: talents(hero); break;
+				default:
+					Game.fixedStep = 0;
+					HeroSprite.followCamera = true;
+					AutoTest.log("OK previa bosque");
+					AutoTest.finish();
+			}
+		} catch (Throwable e) {
+			AutoTest.log("FALHA previa bosque etapa " + phase + ": " + e);
+			for (int i = 0; i < Math.min(6, e.getStackTrace().length); i++) AutoTest.log("  " + e.getStackTrace()[i]);
+			phase = 9;
+		}
+	}
+
+	private static void fail(String why) {
+		AutoTest.log("FALHA previa bosque: " + why);
+		Game.fixedStep = 0;
+		AutoTest.finish();
+		phase = 9;
+	}
+
+	private static void go(String level) {
+		closeAll();
+		InterlevelScene.mode = InterlevelScene.Mode.RETURN;
+		InterlevelScene.returnLevel = level;
+		InterlevelScene.returnPos = -1;
+		Game.switchScene(InterlevelScene.class);
+		phase++;
+		here = 0;
+	}
+
+	/** quadros desde que chegou no andar pedido; 0 = ainda viajando */
+	private static int arrived(String level) {
+		if (level == null || !level.equals(Dungeon.levelName)) return here = 0;
+		return ++here;
+	}
+
+	/** a coroa recusa a Druida; ela vira Elemental no nível 25 e leva 3 sementes */
+	private static void start(Hero hero) {
+		if (frame == 1) {
+			hero.subClass = ElementalForm.SUBCLASS;
+			Talent.initSubclassTalents(hero);
+			hero.lvl = 25;
+			hero.updateHT(true);
+			new Firebloom.Seed().collect();
+			new Icecap.Seed().collect();
+			new Sungrass.Seed().collect();
+			Cheats.set(5, true); //um golpe: o ritual cabe no vídeo
+			KingsCrown crown = new KingsCrown();
+			crown.collect();
+			crown.execute(hero, "WEAR");
+			caption("A coroa do 4º chefe não libera mais a faixa 4 da Druida");
+		}
+		if (frame == 30) shot("bosque_0_coroa");
+		if (frame == 32) go("Camulodun");
+	}
+
+	/** Camulodun: a Anciã do Bosque (só aparece para a Druida) */
+	private static void village(Hero hero) {
+		int h = arrived("Camulodun");
+		if (h == 30) {
+			Grove.Ancient elder = null;
+			for (Mob m : Dungeon.level.mobs) if (m instanceof Grove.Ancient) elder = (Grove.Ancient) m;
+			if (elder == null) {
+				fail("a Anciã não está em Camulodun");
+				return;
+			}
+			int spot = free(elder.pos);
+			hero.pos = spot;
+			hero.sprite.place(spot);
+			Dungeon.observe();
+			GameScene.updateFog();
+			Camera.main.snapTo(hero.sprite.center());
+			elder.interact(hero);
+		}
+		if (h == 70) shot("bosque_1_ancia");
+		if (h == 72) {
+			closeAll();
+			Grove.state(hero).taken = true;
+			GLog.p(Tr.t("Quest accepted."));
+			AutoTest.log("OK previa bosque: Anciã em Camulodun");
+		}
+		if (h == 80) go(Grove.floorName());
+	}
+
+	/** 4º andar da Cidade: a passagem de raízes abriu; ela pisa e aparece a pergunta */
+	private static void passage(Hero hero) {
+		int h = arrived(Grove.floorName());
+		Grove.State s = Grove.state(hero);
+		if (h == 30) {
+			if (s.door < 0) {
+				fail("a passagem não abriu no andar " + Dungeon.levelName);
+				return;
+			}
+			int room = -1;
+			for (int n : PathFinder.NEIGHBOURS4) if (Dungeon.level.passable[s.door + n]) room = s.door + n;
+			int spot = Actor.findChar(room) == null ? room : free(room);
+			hero.pos = spot;
+			hero.sprite.place(spot);
+			Dungeon.observe();
+			GameScene.updateFog();
+			Camera.main.snapTo(hero.sprite.center());
+		}
+		if (h == 50) shot("bosque_2_passagem");
+		if (h == 52 && hero.ready) {
+			hero.handle(s.door);
+			hero.next();
+		}
+		if (h == 100) {
+			shot("bosque_3_entrar");
+			AutoTest.log((hero.pos == s.door ? "OK" : "FALHA") + " previa bosque: passagem de raízes");
+		}
+		if (h == 102) go(Grove.LEVEL);
+	}
+
+	/** a clareira: as 3 sementes, as aranhas, os 10 turnos, a Semente Ancestral */
+	private static void grove(Hero hero) {
+		int h = arrived(Grove.LEVEL);
+		if (h == 0) return;
+		Grove.State s = Grove.state(hero);
+		if (h == 20) {
+			closeAll();
+			HeroSprite.followCamera = false;
+			Camera.main.zoom(ZOOM);
+			Camera.main.snapTo(Bosque.W * DungeonTilemap.SIZE / 2f, Bosque.H * DungeonTilemap.SIZE / 2f);
+			caption("O Bosque Escondido: uma fase à parte, com o círculo de pedras e as três covas");
+		}
+		if (h < 20) return;
+		//as três sementes, uma em cada cova
+		Class<?>[] kinds = {Firebloom.Seed.class, Icecap.Seed.class, Sungrass.Seed.class};
+		if (seeds < 3 && h >= 60 + 45 * seeds && hero.ready) {
+			Plant.Seed seed = (Plant.Seed) hero.belongings.getItem((Class) kinds[seeds]);
+			if (seed != null) {
+				seed.cast(hero, Bosque.spots()[seeds]);
+				if (seeds == 0) caption("Ela joga três sementes diferentes nas covas");
+			}
+			seeds++;
+		}
+		//a luta: espera a primeira muda levar uma mordida e então defende
+		boolean ritual = hero.buff(Grove.Ritual.class) != null;
+		if (ritual && hero.ready && hero.curAction == null && bitten()) {
+			Mob foe = foe();
+			if (foe != null) {
+				hero.handle(foe.pos);
+				hero.next();
+			}
+		}
+		if (ritual && !told) {
+			told = true;
+			caption("As aranhas da mata vêm comer as mudas; ela tem de aguentar 10 turnos");
+		}
+		//o círculo floresceu: pega a Semente Ancestral e absorve
+		Heap heap = Dungeon.level.heaps.get(Bosque.cell('o'));
+		if (s.done && absorbAt < 0 && hero.ready && hero.curAction == null) {
+			Grove.AncestralSeed seed = hero.belongings.getItem(Grove.AncestralSeed.class);
+			if (seed != null) {
+				seed.execute(hero, "ABSORB");
+				absorbAt = h;
+				caption("A Semente Ancestral abre a faixa 4 de talentos");
+			} else if (heap != null && hero.pos != heap.pos) {
+				if (!picking) caption("O círculo floresceu: a Semente Ancestral brota no meio das pedras");
+				picking = true;
+				hero.handle(heap.pos);
+				hero.next();
+			}
+		}
+		if (h % 3 == 0) capture(String.format("bosque_v_%04d", shots++));
+		if (absorbAt > 0 && h >= absorbAt + 60) {
+			AutoTest.log((Grove.opened(hero) ? "OK" : "FALHA") + " previa bosque: ritual e Semente Ancestral (" + shots + " quadros)");
+			HeroSprite.followCamera = true;
+			phase++;
+			frame = 0;
+		}
+		if (h > 3000) fail("o ritual não terminou");
+	}
+
+	private static boolean bitten() {
+		for (Mob m : Dungeon.level.mobs) if (m instanceof Grove.Sprout && m.HP < m.HT) return true;
+		return false;
+	}
+
+	/** a aranha mais perto de uma muda */
+	private static Mob foe() {
+		Mob best = null;
+		int bestD = Integer.MAX_VALUE;
+		for (Mob m : Dungeon.level.mobs) {
+			if (m.alignment != Char.Alignment.ENEMY || !m.isAlive()) continue;
+			for (Mob sp : Dungeon.level.mobs) {
+				if (!(sp instanceof Grove.Sprout)) continue;
+				int d = Dungeon.level.distance(m.pos, sp.pos);
+				if (d < bestD) { bestD = d; best = m; }
+			}
+		}
+		return best;
+	}
+
+	/** a tela de talentos com a faixa 4 aberta: Elemental e depois Metamorfa */
+	private static void talents(Hero hero) {
+		if (frame == 2) openTalents(hero);
+		if (frame == 30) {
+			AutoTest.shotWindow("bosque_4_talentos_elemental", wnd);
+			pane.scrollTo(0, scroll);
+		}
+		if (frame == 40) AutoTest.shotWindow("bosque_5_talentos_elemental_faixa4", wnd);
+		if (frame == 42) {
+			closeAll();
+			hero.talents.clear();
+			Talent.initClassTalents(hero);
+			hero.subClass = HeroSubClass.FLAMELORD;
+			Talent.initSubclassTalents(hero);
+			openTalents(hero);
+		}
+		if (frame == 70) pane.scrollTo(0, scroll);
+		if (frame == 80) {
+			AutoTest.shotWindow("bosque_6_talentos_metamorfa_faixa4", wnd);
+			boolean four = hero.talents.get(3).containsKey(Talent.DR_SOUL_WOLF) && hero.talentPointsAvailable(4) > 0;
+			AutoTest.log((four ? "OK" : "FALHA") + " previa bosque: faixa 4 aberta com os talentos passivos");
+		}
+		if (frame == 82) {
+			closeAll();
+			phase++;
+		}
+	}
+
+	private static void openTalents(Hero hero) {
+		closeAll();
+		final TalentsPane p = new TalentsPane(TalentButton.Mode.UPGRADE);
+		pane = p;
+		wnd = new Window() {
+			{
+				add(p);
+				p.setRect(0, 0, 120, 10);
+				float h = p.content().height();
+				int max = (int) (PixelScene.uiCamera.height - 12);
+				resize(120, (int) Math.min(h, max));
+				p.setRect(0, 0, 120, Math.min(h, max));
+				scroll = Math.max(0, h - max);
+			}
+		};
+		GameScene.show(wnd);
+	}
+
+	private static int free(int near) {
+		for (int n : PathFinder.NEIGHBOURS8) {
+			int c = near + n;
+			if (Dungeon.level.passable[c] && Actor.findChar(c) == null) return c;
+		}
+		return near;
+	}
+
+	private static void caption(String text) {
+		AutoTest.log("LEGENDA " + shots + " " + text);
+	}
+
+	private static void closeAll() {
+		for (Gizmo g : Game.scene().snapshot()) if (g instanceof Window) ((Window) g).hide();
+	}
+
+	private static void shot(String name) {
+		int bw = Gdx.graphics.getBackBufferWidth(), bh = Gdx.graphics.getBackBufferHeight();
+		Pixmap pixmap = Pixmap.createFromFrameBuffer(0, 0, bw, bh);
+		PixmapIO.writePNG(Gdx.files.absolute(dir + "/" + name + ".png"), pixmap, -1, true);
+		pixmap.dispose();
+		AutoTest.log("OK previa bosque " + name);
+	}
+
+	/** só a clareira, com a câmera parada */
+	private static void capture(String name) {
+		int ww = Bosque.W * DungeonTilemap.SIZE * ZOOM, hh = Bosque.H * DungeonTilemap.SIZE * ZOOM;
+		Point p = Camera.main.cameraToScreen(0, 0);
+		float k = Gdx.graphics.getBackBufferWidth() / (float) Game.width;
+		int bw = Gdx.graphics.getBackBufferWidth(), bh = Gdx.graphics.getBackBufferHeight();
+		int x = Math.max(0, Math.round(p.x * k)), w = Math.min(bw - x, Math.round(ww * k));
+		int h = Math.round(hh * k);
+		int y = Math.max(0, bh - Math.round(p.y * k) - h);
+		h = Math.min(bh - y, h);
+		Pixmap pixmap = Pixmap.createFromFrameBuffer(x, y, w, h);
+		PixmapIO.writePNG(Gdx.files.absolute(dir + "/" + name + ".png"), pixmap, 6, true);
+		pixmap.dispose();
+	}
+}

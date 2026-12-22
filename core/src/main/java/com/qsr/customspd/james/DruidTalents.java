@@ -45,6 +45,10 @@ public final class DruidTalents {
 
 	private DruidTalents() {}
 
+	/** faixa 4 passiva por subclasse (James 22/12, cartão "Fazer assim"); abre pelo Bosque Escondido (Grove) */
+	public static final Talent[] ELEMENTAL4 = {Talent.DR_HEART_FIRE, Talent.DR_HEART_ICE, Talent.DR_HEART_WIND, Talent.DR_HEART_STORM};
+	public static final Talent[] META4 = {Talent.DR_SOUL_WOLF, Talent.DR_SOUL_BEAR, Talent.DR_SOUL_FALCON, Talent.DR_WILD_INSTINCT};
+
 	public static final Talent[] OWN = {
 			Talent.DR_PEBBLE_STUN, Talent.DR_SICKLE_HARVEST, Talent.DR_HERBAL_TEA, Talent.DR_PLANT_FRIEND,
 			Talent.DR_TWIN_SEED, Talent.DR_SAP, Talent.DR_ROOTS, Talent.DR_TRAP_SENSE};
@@ -150,6 +154,8 @@ public final class DruidTalents {
 
 	/** Jardim Vivo +3: na grama ou no mato ela desvia 20% mais (o mato alto vira grama quando ela pisa) */
 	public static float evasion(Hero hero, float evasion) {
+		//Coração do Vento (faixa 4): na forma de ar desvia 10% mais por ponto
+		if (ElementalForm.current(hero) == 2) evasion *= 1f + 0.1f * points(Talent.DR_HEART_WIND);
 		if (points(Talent.DR_LIVING_GARDEN) < 3) return evasion;
 		int t = Dungeon.level.map[hero.pos];
 		if (t == Terrain.HIGH_GRASS || t == Terrain.FURROWED_GRASS || t == Terrain.GRASS) return evasion * 1.2f;
@@ -212,5 +218,92 @@ public final class DruidTalents {
 			Sample.INSTANCE.play(Assets.Sounds.SECRET);
 			hero.interrupt();
 		}
+	}
+
+	// ---------- faixa 4: as formas mais fortes ----------
+
+	private static boolean chance(int percent) {
+		return percent > 0 && Random.Int(100) < percent;
+	}
+
+	/** golpe dela numa forma (Hero.attackProc) */
+	public static void onFormHit(Hero hero, Char enemy, int damage) {
+		if (!Druid.is(hero) || enemy == null) return;
+		switch (ElementalForm.current(hero)) {
+			case 0: //Coração de Fogo
+				if (enemy.isAlive() && chance(15 * points(Talent.DR_HEART_FIRE))) Buff.affect(enemy, Burning.class).reignite(enemy);
+				break;
+			case 2: //Coração do Vento
+				if (chance(15 * points(Talent.DR_HEART_WIND))) push(hero, enemy);
+				break;
+			case 3: //Coração do Raio
+				if (points(Talent.DR_HEART_STORM) > 0) chain(hero, enemy, Math.round(damage * 0.25f * points(Talent.DR_HEART_STORM)));
+				break;
+		}
+		switch (MetaForm.current(hero)) {
+			case MetaForm.LOBO: //Alma do Lobo
+				if (enemy.isAlive() && points(Talent.DR_SOUL_WOLF) > 0) {
+					Buff.affect(enemy, com.qsr.customspd.actors.buffs.Bleeding.class).set(Math.max(1f, damage * 0.15f * points(Talent.DR_SOUL_WOLF)));
+				}
+				break;
+			case MetaForm.URSO: { //Alma do Urso
+				int heal = Math.min(hero.HT - hero.HP, Math.round(damage * 0.1f * points(Talent.DR_SOUL_BEAR)));
+				if (heal > 0) {
+					hero.HP += heal;
+					if (hero.sprite != null) hero.sprite.showStatus(CharSprite.POSITIVE, "+" + heal);
+				}
+				break;
+			}
+			case MetaForm.PASSARO: //Alma do Falcão
+				if (enemy.isAlive() && chance(10 * points(Talent.DR_SOUL_FALCON))) {
+					Buff.prolong(enemy, com.qsr.customspd.actors.buffs.Blindness.class, 3f);
+					if (enemy.sprite != null) enemy.sprite.showStatus(CharSprite.NEGATIVE, Tr.t("blinded"));
+				}
+				break;
+		}
+	}
+
+	/** apanhou de perto na forma de gelo (Coração de Gelo) */
+	public static void onFormDefend(Hero hero, Char enemy) {
+		if (!Druid.is(hero) || enemy == null || ElementalForm.current(hero) != 1) return;
+		int p = points(Talent.DR_HEART_ICE);
+		if (p == 0 || !Dungeon.level.adjacent(hero.pos, enemy.pos)) return;
+		Buff.prolong(enemy, Chill.class, 1 + p);
+		if (p >= 3 && chance(p == 3 ? 15 : 30)) Buff.affect(enemy, Frost.class, 3f);
+	}
+
+	/** Coração do Vento: o golpe joga o inimigo uma casa para trás */
+	private static void push(Hero hero, Char enemy) {
+		if (!enemy.isAlive() || enemy.properties().contains(Char.Property.IMMOVABLE)) return;
+		int to = enemy.pos + (enemy.pos - hero.pos);
+		com.qsr.customspd.mechanics.Ballistica way = new com.qsr.customspd.mechanics.Ballistica(enemy.pos, to, com.qsr.customspd.mechanics.Ballistica.MAGIC_BOLT);
+		com.qsr.customspd.items.wands.WandOfBlastWave.throwChar(enemy, way, 1, false, false, hero);
+	}
+
+	/** Coração do Raio: o golpe pula para o inimigo mais perto (até 2 casas) */
+	private static void chain(Hero hero, Char enemy, int dmg) {
+		if (dmg <= 0) return;
+		Mob next = null;
+		for (Mob m : Dungeon.level.mobs) {
+			if (m == enemy || !m.isAlive() || m.alignment != Char.Alignment.ENEMY) continue;
+			int d = Dungeon.level.distance(enemy.pos, m.pos);
+			if (d <= 2 && (next == null || d < Dungeon.level.distance(enemy.pos, next.pos))) next = m;
+		}
+		if (next == null) return;
+		if (enemy.sprite != null && next.sprite != null && enemy.sprite.parent != null) {
+			enemy.sprite.parent.addToFront(new com.qsr.customspd.effects.Lightning(enemy.sprite.center(), next.sprite.center(), null));
+		}
+		Sample.INSTANCE.play(Assets.Sounds.LIGHTNING);
+		next.damage(dmg, new com.qsr.customspd.items.weapon.enchantments.Shocking());
+	}
+
+	/** Instinto Selvagem: energia para virar bicho */
+	public static int instinctCost(int price) {
+		return Math.round(price * (1f - 0.1f * points(Talent.DR_WILD_INSTINCT)));
+	}
+
+	/** Instinto Selvagem: cansaço entre as formas */
+	public static float instinctRest(float rest) {
+		return rest * (1f - 0.15f * points(Talent.DR_WILD_INSTINCT));
 	}
 }

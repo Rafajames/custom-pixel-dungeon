@@ -74,7 +74,7 @@ public class TalentsPane extends ScrollPane {
 			}
 			if (tiersAvailable > 2 && Dungeon.hero.subClass == HeroSubClass.NONE){
 				tiersAvailable = 2;
-			} else if (tiersAvailable > 3 && Dungeon.hero.armorAbility == null){
+			} else if (tiersAvailable > 3 && !Dungeon.hero.tier4Open()){
 				tiersAvailable = 3;
 			}
 		}
@@ -106,7 +106,10 @@ public class TalentsPane extends ScrollPane {
 			blockText = PixelScene.renderTextBlock(Messages.get(this, "unlock_tier3"), 6);
 			content.add(blockText);
 		} else if (tiersAvailable == 3) {
-			blockText = PixelScene.renderTextBlock(Messages.get(this, "unlock_tier4"), 6);
+			//Druida: a faixa 4 vem do Bosque Escondido, não da coroa
+			blockText = PixelScene.renderTextBlock(mode != TalentButton.Mode.INFO && Dungeon.hero != null && Dungeon.hero.heroClass == com.qsr.customspd.actors.hero.HeroClass.DRUID
+					? com.qsr.customspd.messages.Tr.t("Reach level 20 and finish the Hidden Grove quest (the Elder of the Grove, in Camulodun) to unlock more talents.")
+					: Messages.get(this, "unlock_tier4"), 6);
 			content.add(blockText);
 		} else if (tiersAvailable == 4 && mode != TalentButton.Mode.INFO) {
 			blockText = PixelScene.renderTextBlock(Tr.t("Reach level 30 to unlock the Legendary tier."), 6);

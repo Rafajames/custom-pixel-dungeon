@@ -1378,6 +1378,8 @@ public class Explorador {
 				hero.armorAbility = hero.heroClass.armorAbilities()[0];
 				com.qsr.customspd.actors.hero.Talent.initArmorTalents(hero);
 			}
+			//Druida: a faixa 4 vem do Bosque Escondido
+			if (hero.lvl >= 18 && hero.heroClass == HeroClass.DRUID) com.qsr.customspd.james.Grove.state(hero).opened = true;
 		} catch (Throwable e) {
 			event("subclasse falhou: " + e);
 		}

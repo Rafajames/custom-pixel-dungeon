@@ -583,7 +583,7 @@ public class AutoTest {
 			for (int i = 0; i < Cheats.KEYS.length; i++) Cheats.set(i, i == 0 || i == 1);
 			if (index < 0) {
 				SPDSettings.intro(false);
-				GamesInProgress.selectedClass = Explorador.ON ? Explorador.heroClass() : CopyShow.ON ? HeroClass.SUMMONER : FistShow.ON || DanoShow.ON ? HeroClass.FIGHTER : DruidShow.ON ? HeroClass.DRUID : HeroClass.ARCHER;
+				GamesInProgress.selectedClass = Explorador.ON ? Explorador.heroClass() : CopyShow.ON ? HeroClass.SUMMONER : FistShow.ON || DanoShow.ON ? HeroClass.FIGHTER : DruidShow.ON || GroveShow.ON ? HeroClass.DRUID : HeroClass.ARCHER;
 				GamesInProgress.curSlot = 1;
 				Dungeon.hero = null;
 				Dungeon.daily = Dungeon.dailyReplay = false;
@@ -604,6 +604,10 @@ public class AutoTest {
 		}
 		if (TownShow.busy()) {
 			TownShow.frame(DIR);
+			return;
+		}
+		if (GroveShow.busy()) {
+			GroveShow.frame(DIR);
 			return;
 		}
 		if (AmuletShow.busy()) {
@@ -645,7 +649,7 @@ public class AutoTest {
 				boolean merchant = false;
 				for (int i = 0; i < floors.size(); i++) {
 					String f = floors.get(i);
-					boolean pick = i % 8 == 0 || Towns.isTown(f) || f.equals(com.qsr.customspd.levels.Sanctum.NAME) || f.equals(HammerQuest.FLOOR) || f.equals("6") || f.equals("11") || f.equals("16") || f.equals("21");
+					boolean pick = i % 8 == 0 || Towns.isTown(f) || f.equals(com.qsr.customspd.levels.Sanctum.NAME) || f.equals(com.qsr.customspd.james.Grove.LEVEL) || f.equals(HammerQuest.FLOOR) || f.equals("6") || f.equals("11") || f.equals("16") || f.equals("21");
 					if (!merchant && Merchant.here(f)) { pick = true; merchant = true; }
 					if (pick) quick.add(f);
 				}
@@ -668,6 +672,7 @@ public class AutoTest {
 				if (CopyShow.ON) CopyShow.frame(DIR);
 				else if (BowShow.ON) BowShow.frame(DIR);
 				else if (DruidShow.ON) DruidShow.frame(DIR);
+				else if (GroveShow.ON) GroveShow.frame(DIR);
 				else if (FistShow.ON) FistShow.frame(DIR);
 				else if (DanoShow.ON) DanoShow.frame(DIR);
 				else if (MapShow.ON) MapShow.frame(DIR);
@@ -1001,6 +1006,7 @@ public class AutoTest {
 			hero.armorAbility = hero.heroClass.armorAbilities()[0];
 			com.qsr.customspd.actors.hero.Talent.initArmorTalents(hero);
 		}
+		if (hero.heroClass == HeroClass.DRUID) com.qsr.customspd.james.Grove.state(hero).opened = true;
 		int oldLvl = hero.lvl;
 		hero.lvl = com.qsr.customspd.actors.hero.Hero.MAX_LEVEL;
 		int capacity = 0;

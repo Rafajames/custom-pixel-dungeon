@@ -399,10 +399,16 @@ public class Hero extends Char {
 		return total;
 	}
 
+	/** faixa 4 aberta: pela habilidade da coroa ou, na Druida, pela missão do Bosque Escondido */
+	public boolean tier4Open(){
+		if (heroClass == HeroClass.DRUID) return com.qsr.customspd.james.Grove.opened(this);
+		return armorAbility != null;
+	}
+
 	private boolean talentTierLocked(int tier){
 		return lvl < (Talent.tierLevelThresholds[tier] - 1)
 			|| (tier == 3 && subClass == HeroSubClass.NONE)
-			|| (tier >= 4 && armorAbility == null)
+			|| (tier >= 4 && !tier4Open())
 			|| (tier >= 5 && subClass == HeroSubClass.NONE);
 	}
 
@@ -431,7 +437,7 @@ public class Hero extends Char {
 	public int bonusTalentPoints(int tier){
 		if (lvl < (Talent.tierLevelThresholds[tier]-1)
 				|| (tier == 3 && subClass == HeroSubClass.NONE)
-				|| (tier >= 4 && armorAbility == null)) {
+				|| (tier >= 4 && !tier4Open())) {
 			return 0;
 		} else if (buff(PotionOfDivineInspiration.DivineInspirationTracker.class) != null
 					&& buff(PotionOfDivineInspiration.DivineInspirationTracker.class).isBoosted(tier)) {
@@ -1385,6 +1391,7 @@ public class Hero extends Char {
 		com.qsr.customspd.james.Rarity.onHit(this, enemy, damage);
 		com.qsr.customspd.james.ElementalOrb.onHit(this, enemy);
 		com.qsr.customspd.james.MetaForm.onHit(this, enemy, damage);
+		com.qsr.customspd.james.DruidTalents.onFormHit(this, enemy, damage);
 		com.qsr.customspd.james.Treasure.ChampionBelt belt =
 				com.qsr.customspd.james.Treasure.of(this, com.qsr.customspd.james.Treasure.ChampionBelt.class);
 		if (belt != null) belt.charge(this, 2.5f * com.qsr.customspd.james.FighterTalents.beltMult(this));
@@ -1449,6 +1456,7 @@ public class Hero extends Char {
 		com.qsr.customspd.james.Rarity.onDefend(this);
 		damage = com.qsr.customspd.james.ClassTalents.onDefend(this, enemy, damage);
 		damage = com.qsr.customspd.james.FighterTalents.onDefend(this, enemy, damage);
+		com.qsr.customspd.james.DruidTalents.onFormDefend(this, enemy);
 		if (hasTalent(Talent.COLD_SKIN) && Dungeon.level.adjacent(pos, enemy.pos)
 				&& Random.Float() < 0.15f * pointsInTalent(Talent.COLD_SKIN)) {
 			Buff.affect(enemy, com.qsr.customspd.actors.buffs.Frost.class, 3f);

@@ -129,7 +129,7 @@ public class MetaForm extends Buff {
 			return;
 		}
 		boolean swap = now != null;
-		int price = swap ? Fists.cost(power) / 2 : Fists.cost(power);
+		int price = DruidTalents.instinctCost(swap ? Fists.cost(power) / 2 : Fists.cost(power));
 		if (!Cheats.charges() && core.energy() < price) {
 			GLog.w(Tr.t("Not enough energy."));
 			return;
@@ -147,8 +147,8 @@ public class MetaForm extends Buff {
 		Sample.INSTANCE.play(Assets.Sounds.CHALLENGE, 0.7f, 1.4f);
 		GLog.p(Tr.t(TITLES[form]) + " (" + m.left + Tr.t(" turns") + ").");
 		core.finish(hero, power, 1f);
-		//trocar de animal no meio custa metade
-		if (swap && !Cheats.charges()) core.gain(Fists.cost(power) - price);
+		//trocar de animal no meio custa metade; o Instinto Selvagem barateia mais
+		if (price < Fists.cost(power) && !Cheats.charges()) core.gain(Fists.cost(power) - price);
 	}
 
 	public void enter(Hero hero) {
@@ -163,7 +163,7 @@ public class MetaForm extends Buff {
 		if (left <= 0) {
 			GLog.i(Tr.t("The Druid returns to her normal form."));
 			detach();
-			if (target != null) Buff.affect(target, Rest.class, REST);
+			if (target != null) Buff.affect(target, Rest.class, DruidTalents.instinctRest(REST));
 			return true;
 		}
 		spend(TICK);

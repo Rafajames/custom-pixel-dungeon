@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Ícones dos talentos próprios da Druida (James 22/12), no padrão dos talentos da Caçadora do Shattered.
+Faixa 4 (passiva): a Druida na forma de cada elemento com um coração, e os bichos da Metamorfa com a marca.
 
 Fundo verde-escuro (0,88,38) dos talentos de natureza da Caçadora; os de comida usam o prato no
 verde-claro (natures_bounty). O desenho vem de sprites reais do jogo:
@@ -32,7 +33,7 @@ def inside(x, y):
 
 def paste(im, path, ox, oy, recolor=None, flip=False):
     """cola um sprite do jogo (com transparência parcial, como a sombra das plantas) e deixa opaco"""
-    s = Image.open(path).convert('RGBA')
+    s = (path if isinstance(path, Image.Image) else Image.open(path)).convert('RGBA')
     if flip:
         s = s.transpose(Image.FLIP_TOP_BOTTOM)
     for y in range(s.height):
@@ -171,7 +172,87 @@ def living_garden():
     return grid(im, SEED_MARK, GREEN, 8, 8)
 
 
+# ---------- faixa 4 (passiva, James 22/12): as formas mais fortes ----------
+
+CHARS = 'core/src/main/assets/sprites/chars/'
+
+HEART_MARK = '''
+.kk.kk.
+kbbkcck
+kbccccк
+kcccccк
+.kcdck.
+..kdk..
+...k...
+'''.replace('к', 'k')
+
+DROP_MARK = '''
+...k...
+..kbk..
+.kbcck.
+kbcccdk
+kccccdk
+.kcddk.
+..kkk..
+'''
+
+ICE = {'k': K, 'b': (220, 255, 255), 'c': (112, 200, 255), 'd': (40, 110, 200)}
+AIR = {'k': K, 'b': (255, 255, 255), 'c': (200, 220, 220), 'd': (130, 160, 160)}
+BOLT = {'k': K, 'b': (255, 255, 200), 'c': (255, 230, 60), 'd': (200, 150, 0)}
+RED = {'k': K, 'b': (255, 150, 150), 'c': (230, 30, 30), 'd': (140, 0, 0)}
+
+
+def form(sheet, mark, pal):
+    """a Druida na forma do elemento (1º quadro do desenho dela) com um coração da cor do elemento"""
+    im = base()
+    paste(im, Image.open(CHARS + sheet).crop((0, 0, 16, 16)), -2, 0)
+    return grid(im, mark, pal, 9, 9)
+
+
+def animal(power, mark, pal):
+    """o bicho do poder da Metamorfa (o mesmo ícone da faixa 3) com a marca do talento"""
+    im = paste(base(), ITEMS + 'james_power_%d.png' % power, -1, -1)
+    return grid(im, mark, pal, 9, 9)
+
+
+def heart_fire():
+    return form('james_druid_fogo.png', HEART_MARK, FIRE)
+
+
+def heart_ice():
+    return form('james_druid_gelo.png', HEART_MARK, ICE)
+
+
+def heart_wind():
+    return form('james_druid_ar.png', HEART_MARK, AIR)
+
+
+def heart_storm():
+    return form('james_druid_raio.png', HEART_MARK, BOLT)
+
+
+def soul_wolf():
+    return animal(49, DROP_MARK, RED)
+
+
+def soul_bear():
+    return animal(50, HEART_MARK, RED)
+
+
+def soul_falcon():
+    im = paste(base(), ITEMS + 'james_power_51.png', -1, -2)
+    return grid(im, EYE_MARK, EYE, 8, 10)
+
+
+def wild_instinct():
+    im = base()
+    paste(im, Image.open(CHARS + 'james_druid.png').crop((0, 0, 16, 16)), -2, 0)
+    return sparkle(im)
+
+
 ICONS = {
+    'heart_fire': heart_fire, 'heart_ice': heart_ice, 'heart_wind': heart_wind, 'heart_storm': heart_storm,
+    'soul_wolf': soul_wolf, 'soul_bear': soul_bear, 'soul_falcon': soul_falcon, 'wild_instinct': wild_instinct,
     'pebble_stun': pebble_stun, 'sickle_harvest': sickle_harvest, 'herbal_tea': herbal_tea,
     'plant_friend': plant_friend, 'twin_seed': twin_seed, 'sap': sap, 'roots': roots,
     'trap_sense': trap_sense, 'living_garden': living_garden,
