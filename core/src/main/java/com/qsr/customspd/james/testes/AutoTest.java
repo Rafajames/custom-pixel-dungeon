@@ -535,9 +535,10 @@ public class AutoTest {
 				((com.qsr.customspd.scenes.AboutScene) Game.scene()).showErrors();
 			if (titleFrames == 490) shot("tela_erros");
 			if (titleFrames == 495) {
-				//sem a arte grande, escolher o personagem fecha o jogo
+				//arquivo de arte faltando fecha o jogo; personagem novo sem arte própria mostra a da classe base
 				String missing = "";
-				for (HeroClass c : HeroClass.values()) if (!Gdx.files.internal(c.splashArt()).exists()) missing += " " + c.name();
+				for (HeroClass c : HeroClass.values())
+					if (!Gdx.files.internal(c.splashArt()).exists() || (c.isNew() && !c.splashArt().contains("james_"))) missing += " " + c.name();
 				log((missing.isEmpty() ? "OK" : "FALHA") + " arte da tela de escolha" + (missing.isEmpty() ? "" : " falta:" + missing));
 				GamesInProgress.selectedClass = HeroClass.DRUID;
 				Game.switchScene(com.qsr.customspd.scenes.HeroSelectScene.class);
