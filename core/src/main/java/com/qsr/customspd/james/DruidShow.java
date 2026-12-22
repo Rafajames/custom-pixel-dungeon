@@ -44,6 +44,7 @@ public class DruidShow {
 	private static final int W = 9, H = 5, ZOOM = 3, LENGTH = 90, META_LENGTH = 165;
 	/** o rato de pancada das cenas da Metamorfa */
 	private static Rat dummy;
+	private static boolean reached = false;
 
 	private static int step = -1, frame = 0, x0 = -1, y0, wait = 0;
 	private static String dir;
@@ -243,19 +244,24 @@ public class DruidShow {
 			if (m != null && m.form == form) m.left = 60;
 		}
 		//depois, vai até o rato e ataca, como um toque do jogador
-		if (frame >= 40 && frame % 6 == 0 && hero.ready && MetaForm.current(hero) == form
+		if (frame >= 40 && frame <= META_LENGTH && frame % 6 == 0 && hero.ready && MetaForm.current(hero) == form
 				&& dummy != null && dummy.isAlive()) {
 			dummy.HP = dummy.HT;
 			if (hero.handle(dummy.pos)) hero.next();
 		}
-		if (frame >= 3 && frame % 2 == 1) capture(String.format("druida_cena_%d_%s_%03d", s, SCENES[s], (frame - 3) / 2));
+		if (MetaForm.current(hero) == form) reached = true;
+		if (frame >= 3 && frame <= META_LENGTH && frame % 2 == 1) capture(String.format("druida_cena_%d_%s_%03d", s, SCENES[s], (frame - 3) / 2));
 		if (frame > META_LENGTH) {
+			//espera o golpe terminar: trocar o desenho no meio do golpe deixa a Druida parada para sempre
+			if (!hero.ready && ++wait < 120) return;
+			wait = 0;
 			MetaForm m = hero.buff(MetaForm.class);
 			if (m != null) m.detach();
 			MetaForm.Rest rest = hero.buff(MetaForm.Rest.class);
 			if (rest != null) rest.detach();
 			hero.subClass = com.qsr.customspd.actors.hero.HeroSubClass.NONE;
-			AutoTest.log("OK previa druida cena " + SCENES[s] + (MetaForm.current(hero) < 0 ? "" : " (forma presa)"));
+			AutoTest.log((reached ? "OK" : "FALHA") + " previa druida cena " + SCENES[s] + (reached ? "" : " (nao virou o animal)"));
+			reached = false;
 			step++;
 			frame = 0;
 		}
