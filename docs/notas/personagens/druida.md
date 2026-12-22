@@ -35,8 +35,8 @@
   imune ao próprio elemento; desenho troca em `HeroClass.spritesheet()`. Talentos: Fome elemental (+3 turnos
   por ponto), Rastro vivo (+50% por ponto), Volta à terra (cura 5% por ponto ao sair). Metamorfa = antigo
   `FLAMELORD` (etapa 3, abaixo).
-- **Subclasse Metamorfa, etapa 3** (branch claude/project-thread-5su6y4, AINDA NÃO no main; falta o ok do vídeo
-  no jogo): `james/MetaForm.java`. Cada animal é um poder (49 lobo, 50 urso, 51 pássaro) numa linha própria do
+- **Subclasse Metamorfa, etapa 3** PUBLICADA no main 22/12 com ok do James ("Perfeito. Pode publicar", vídeo
+  /mnt/project-files/druida/metamorfa/jogo/metamorfa_lento_v5.gif): `james/MetaForm.java`. Cada animal é um poder (49 lobo, 50 urso, 51 pássaro) numa linha própria do
   menu do estilingue, liberado por um ponto no talento do animal (SC_FLAMELORD_1..3, ícone = cabeça do animal).
   Entrar gasta 40 de energia, dura 8 turnos (+2 por ponto extra), depois espera 15 (Instinto cansado); trocar de
   animal no meio custa metade. Lobo: velocidade x2, ataque até 20% mais rápido, chance de atordoar com pontos
@@ -82,5 +82,4 @@
   Desenho feito à mão pixel a pixel a partir da referência dele deu certo; prompts do Gemini não.
 
 ## Falta
-- Ok do James no vídeo da Metamorfa no jogo, depois publicar (etapa 3).
 

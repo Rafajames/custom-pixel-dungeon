@@ -4,7 +4,8 @@
 
 - A Druida Metamorfa vira **lobo**, **urso** ou **pássaro** pelo menu do estilingue. Cada animal é liberado por um ponto no talento dele.
 - Virar animal gasta 40 de energia e dura 8 turnos (mais 2 por ponto extra). Depois, ela espera 15 turnos para virar de novo. Trocar de animal no meio custa metade.
-- Lobo anda 2 casas por turno e morde. Urso, em pé, leva menos dano, bate mais forte, empurra e ganha um escudo. Pássaro voa, desvia mais e recua com o vento depois de bicar.
+- Lobo anda 2 casas por turno e morde. Urso, em pé, leva menos dano, bate mais forte, empurra e ganha um escudo. Pássaro voa na altura do morcego, desvia mais e bica com uma rajada de vento.
+- Nenhum animal sai da casa ao atacar. Cada um tem animação de ficar parado, andar com passos, atacar e morrer.
 - Como animal ela não usa o estilingue nem planta sementes.
 
 ## Correção: Druida na tela de escolha
