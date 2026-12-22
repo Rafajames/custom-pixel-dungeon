@@ -99,7 +99,9 @@ public class Rarity {
 	public static String perk(Item item, int rarity) {
 		if (rarity <= 0) return Tr.t("no bonus");
 		String text = "+" + Math.round((mult(item, rarity) - 1) * 100) + Tr.t("% ") + (item instanceof Armor ? Tr.t("defense") : Tr.t("damage##forja"));
-		if (magic(item)) {
+		if (item instanceof Slingshot) {
+			//o estilingue não tem carga: o grau só aumenta o dano da pedrinha
+		} else if (magic(item)) {
 			if (!(item instanceof Fists) && !(item instanceof SpiritBow)) text += ", " + rarity + Tr.t(" extra charge(s)");
 			if (rarity >= 2) text += Tr.t(" and ") + (rarity == 2 ? 15 : 30) + Tr.t("% chance not to spend a charge");
 		} else if (rarity >= 2) {
