@@ -49,7 +49,7 @@ public class GroveShow {
 	public static final boolean ON = "bosque".equals(System.getenv("JAMES_VITRINE"));
 
 	private static final int ZOOM = 2;
-	private static int phase = 0, frame = 0, here = 0, total = 0, shots = 0, seeds = 0, absorbAt = -1, nextThrow = 0;
+	private static int phase = 0, frame = 0, here = 0, total = 0, shots = 0, seeds = 0, absorbAt = -1, nextThrow = 0, enteredAt = -1;
 	private static boolean started = false, told = false, picking = false;
 	private static String dir;
 	private static Window wnd;
@@ -150,7 +150,7 @@ public class GroveShow {
 				fail("a Ancia nao esta em Camulodun");
 				return;
 			}
-			int spot = free(elder.pos);
+			int spot = free(elder.pos, -1);
 			hero.pos = spot;
 			hero.sprite.place(spot);
 			Dungeon.observe();
@@ -177,9 +177,13 @@ public class GroveShow {
 				fail("a passagem nao abriu no andar " + Dungeon.levelName);
 				return;
 			}
+			//a Druida fica duas casas para dentro da sala, de frente para a brecha
 			int room = -1;
 			for (int n : PathFinder.NEIGHBOURS4) if (Dungeon.level.passable[s.door + n]) room = s.door + n;
-			int spot = Actor.findChar(room) == null ? room : free(room);
+			int back = room + (room - s.door);
+			int spot = Dungeon.level.passable[back] && Actor.findChar(back) == null ? back
+					: Actor.findChar(room) == null ? room : free(room, s.door);
+			AutoTest.log("passagem: brecha " + s.door + ", sala " + room + ", heroina " + spot);
 			hero.pos = spot;
 			hero.sprite.place(spot);
 			Dungeon.observe();
@@ -187,15 +191,21 @@ public class GroveShow {
 			Camera.main.snapTo(hero.sprite.center());
 		}
 		if (h == 50) shot("bosque_2_passagem");
-		if (h == 52 && hero.ready) {
+		//anda até a brecha; ao pisar nela abre a pergunta "Entrar"
+		if (h >= 52 && enteredAt < 0 && hero.pos != s.door && hero.ready && hero.curAction == null) {
 			hero.handle(s.door);
 			hero.next();
 		}
-		if (h == 100) {
+		if (enteredAt < 0 && hero.pos == s.door && windowUp()) enteredAt = h;
+		if (enteredAt > 0 && h == enteredAt + 20) {
 			shot("bosque_3_entrar");
-			AutoTest.log((hero.pos == s.door ? "OK" : "FALHA") + " previa bosque: passagem de raizes");
+			AutoTest.log("OK previa bosque: passagem de raizes");
 		}
-		if (h == 102) go(Grove.LEVEL);
+		if (enteredAt > 0 && h == enteredAt + 22) {
+			closeAll();
+			go(Grove.LEVEL);
+		}
+		if (enteredAt < 0 && h == 400) fail("a heroina nao entrou na passagem (pos " + hero.pos + ", brecha " + s.door + ")");
 	}
 
 	/** a clareira: as 3 sementes, as aranhas, os 10 turnos, a Semente Ancestral */
@@ -302,6 +312,11 @@ public class GroveShow {
 		}
 	}
 
+	private static boolean windowUp() {
+		for (Gizmo g : Game.scene().snapshot()) if (g instanceof Window && g.visible) return true;
+		return false;
+	}
+
 	private static int sprouts() {
 		int n = 0;
 		for (Mob m : Dungeon.level.mobs) if (m instanceof Grove.Sprout) n++;
@@ -374,10 +389,10 @@ public class GroveShow {
 		GameScene.show(wnd);
 	}
 
-	private static int free(int near) {
+	private static int free(int near, int not) {
 		for (int n : PathFinder.NEIGHBOURS8) {
 			int c = near + n;
-			if (Dungeon.level.passable[c] && Actor.findChar(c) == null) return c;
+			if (c != not && Dungeon.level.passable[c] && Actor.findChar(c) == null) return c;
 		}
 		return near;
 	}

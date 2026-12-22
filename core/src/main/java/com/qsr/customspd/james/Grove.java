@@ -219,13 +219,14 @@ public class Grove {
 		}
 		State s = hero.buff(State.class);
 		if (s == null || !s.taken || s.opened || !available() || !Dungeon.levelName.equals(floorName())) return;
-		if (s.door >= 0 && Dungeon.levelName.equals(s.origin) && level.map[s.door] == Terrain.DOOR) {
+		if (s.door >= 0 && Dungeon.levelName.equals(s.origin) && level.passable[s.door]) {
 			GLog.p(Tr.t("The passage of roots is still open on this floor."));
 			return;
 		}
 		int door = pickDoor(level);
 		if (door < 0) return;
-		Level.set(door, Terrain.DOOR, level);
+		//uma brecha na parede tomada por mato alto: o mato do próprio andar, no lugar de uma porta comum
+		Level.set(door, Terrain.HIGH_GRASS, level);
 		level.mapped[door] = true;
 		s.door = door;
 		s.origin = Dungeon.levelName;

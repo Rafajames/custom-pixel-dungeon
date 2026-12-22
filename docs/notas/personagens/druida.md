@@ -103,7 +103,7 @@
   chefe não serve para ela (vira uma faixa só da coroa, ainda sem desenho; James: "depois a gente vê"). Em mapa
   de mod sem o bosque, a coroa abre a faixa 4 direto. A Druida não tem mais habilidade de armadura (lista vazia).
   Missão: **Anciã do Bosque** em Camulodun (letra `A` no mapa do povoado, só para a Druida) → passagem de raízes
-  (porta) numa parede do 4º andar da Cidade (andar 82) → fase à parte `Bosque` (`levels/Bosque.java`, tileset da
+  (brecha com mato alto do andar, não porta) numa parede do 4º andar da Cidade (andar 82) → fase à parte `Bosque` (`levels/Bosque.java`, tileset da
   floresta, entrada no dungeon.json, profundidade 19, aranhas) → jogar 3 sementes DIFERENTES nas 3 covas: brotam
   mudas (vida = 2x a da Druida, mordida tira metade); 1 aranha no turno 0, 1 no 3 e 2 no 6 vão comê-las; 10 turnos com as 3 vivas = Semente
   Ancestral no centro; muda morta = recomeça. A escada da clareira volta para a passagem. Vitrine `bosque`
