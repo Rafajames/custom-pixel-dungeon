@@ -72,14 +72,14 @@
   onde pisa; outra semente troca a forma e zera). A Enxertadora saiu.
 - Aprovados: foice pequena, pedras rúnicas no estilingue, mais sementes e runas só para ela (runas menos).
 
-- **Estilingue, 22/12** (branch claude/project-thread-5su6y4, falta o ok do James para publicar): a janela de
+- **Estilingue, 22/12** (PUBLICADO 22/12 junto com os talentos, 1d99a2b): a janela de
   escolher semente abre direto na bolsa de sementes (`preferredBag` em `Druid.pickAmmo`; antes abria na mochila,
   com a bolsa apagada, e parecia que o estilingue não deixava escolher). Pedrinha e semente que caem no chão
   disparam a armadilha dali, até a escondida (`Slingshot.hitTrap`; a pedra rúnica já fazia isso). Vitrine
   `estilingue` (janela + cena armadilha); prévia /mnt/project-files/druida/estilingue_armadilha.gif.
 
-- **Talentos próprios, 22/12** (James: "eu vou querer esses 9 talentos"; mesmo branch, falta o ok para
-  publicar). Faixa 1: Pedra na Testa (pedrinha em inimigo dormindo ou que não a viu: parado 1/2 turnos),
+- **Talentos próprios, 22/12** (James: "eu vou querer esses 9 talentos"; PUBLICADO 22/12, 1d99a2b,
+  com o ok dele no cartão "Publicar agora"). Faixa 1: Pedra na Testa (pedrinha em inimigo dormindo ou que não a viu: parado 1/2 turnos),
   Colheita da Foice (inimigo morto pela foice: semente 15/30%), Chá de Ervas (comer: +3/+6 de vida e mato alto
   em volta; +2: 30% de semente no mato), Amiga das Plantas (8 turnos depois de atirar semente: fogo, gelo e
   veneno pela metade / nada; usa resistência e imunidade de buff). Faixa 2: Semente Dupla (15/30% a semente
@@ -100,5 +100,4 @@
   Desenho feito à mão pixel a pixel a partir da referência dele deu certo; prompts do Gemini não.
 
 ## Falta
-- Publicar estilingue + talentos (prévia enviada, esperando o ok).
 - Faixa 4 (hoje Supernova, Zero e Trovão do antigo Elemental): James quer pensar depois.
