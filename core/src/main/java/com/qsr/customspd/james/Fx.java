@@ -256,6 +256,12 @@ public class Fx {
 			case "ROOT":
 				ring(cell, 0x4CAF50, radius);
 				break;
+			case "FEAR":
+				//rugido do urso: ondas marrons
+				ring(cell, 0xC8A060, radius);
+				ring(cell, 0x8A6A3A, radius * 0.6f);
+				ring(cell, 0x5A4320, radius * 0.3f);
+				break;
 			case "POISON":
 				ring(cell, 0x7FBF3F, radius);
 				for (int i = 0; i < 30; i++){

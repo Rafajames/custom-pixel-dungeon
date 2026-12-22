@@ -365,7 +365,7 @@ public enum HeroClass {
 	public ArmorAbility[] armorAbilities(){
 		switch (this) {
 			case FIGHTER: return new ArmorAbility[]{new com.qsr.customspd.james.Powers.QuakeStomp(), new com.qsr.customspd.james.Powers.Meteor(), new com.qsr.customspd.james.Powers.Adrenaline()};
-			case DRUID: return new ArmorAbility[]{new com.qsr.customspd.james.Powers.Supernova(), new com.qsr.customspd.james.Powers.Zero(), new com.qsr.customspd.james.Powers.Thunder()};
+			case DRUID: return com.qsr.customspd.james.Druid.abilities();
 			case SPECTRAL: return new ArmorAbility[]{new com.qsr.customspd.james.Powers.Blades(), new com.qsr.customspd.james.Powers.Execution(), new com.qsr.customspd.james.Powers.Veil()};
 			case ARCHER: return new ArmorAbility[]{new com.qsr.customspd.james.Powers.Rain(), new com.qsr.customspd.james.Powers.Piercer(), new com.qsr.customspd.james.Powers.Thorns()};
 			case SUMMONER: return new ArmorAbility[]{new com.qsr.customspd.james.Powers.Legion(), new com.qsr.customspd.james.Powers.Warcry(), new com.qsr.customspd.james.Powers.Shock()};
