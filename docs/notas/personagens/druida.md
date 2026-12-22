@@ -72,6 +72,12 @@
   onde pisa; outra semente troca a forma e zera). A Enxertadora saiu.
 - Aprovados: foice pequena, pedras rúnicas no estilingue, mais sementes e runas só para ela (runas menos).
 
+- **Estilingue, 22/12** (branch claude/project-thread-5su6y4, falta o ok do James para publicar): a janela de
+  escolher semente abre direto na bolsa de sementes (`preferredBag` em `Druid.pickAmmo`; antes abria na mochila,
+  com a bolsa apagada, e parecia que o estilingue não deixava escolher). Pedrinha e semente que caem no chão
+  disparam a armadilha dali, até a escondida (`Slingshot.hitTrap`; a pedra rúnica já fazia isso). Vitrine
+  `estilingue` (janela + cena armadilha); prévia /mnt/project-files/druida/estilingue_armadilha.gif.
+
 ## Preferências do James
 - Ataque principal: **arremessar sementes** (tipo o Pop Green do Usopp): o efeito acontece onde a semente
   cai, na hora, sem esperar crescer. Transformação em animal fica para depois.
@@ -82,4 +88,5 @@
   Desenho feito à mão pixel a pixel a partir da referência dele deu certo; prompts do Gemini não.
 
 ## Falta
-
+- Talentos próprios da Druida (faixas 1, 2 e um na 3): proposta no Claude Doc
+  https://claude.ai/artifact/8hhnUuMGeN9aDNuf3BuXYV, aguardando o James escolher.
