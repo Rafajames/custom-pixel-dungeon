@@ -161,9 +161,10 @@ public class Slingshot extends Weapon {
 		int damage = augment.damageFactor(super.damageRoll(owner));
 		if (owner instanceof Hero) {
 			Hero hero = (Hero) owner;
-			damage = Math.round(damage * force(hero));
-			int exStr = hero.STR() - STRReq();
+			//a força de sobra conta como na pedra jogada (1 a menos de exigência) e também é triplicada
+			int exStr = hero.STR() - (STRReq() - 1);
 			if (exStr > 0) damage += Random.IntRange(0, exStr);
+			damage = Math.round(damage * force(hero));
 		}
 		return damage;
 	}
