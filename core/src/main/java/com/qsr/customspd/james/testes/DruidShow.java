@@ -45,7 +45,8 @@ public class DruidShow {
 	static final boolean META_ONLY = "metamorfa".equals(System.getenv("JAMES_VITRINE"));
 	public static final boolean ON = "druida".equals(System.getenv("JAMES_VITRINE")) || META_ONLY;
 
-	private static final String[] SCENES = META_ONLY ? new String[]{"meta_lobo", "meta_urso", "meta_passaro"}
+	//o urso por último: o escudo dele não aparece na cena seguinte
+	private static final String[] SCENES = META_ONLY ? new String[]{"meta_lobo", "meta_passaro", "meta_urso"}
 			: new String[]{"pedrinha", "fogo", "gelo", "veneno", "explosao", "choque",
 			"forma_fogo", "forma_gelo", "forma_ar", "forma_raio",
 			"meta_lobo", "meta_urso", "meta_passaro"};
