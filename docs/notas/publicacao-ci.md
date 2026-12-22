@@ -17,6 +17,8 @@
 - Push de branch funciona; apagar branch/etiqueta e mexer em configurações do repo não.
 - Artefatos do Actions bloqueados: usar `relatorio` ou o release.
 - `teste.yml` às vezes falha com "textura nao carregou": rodar de novo uma vez.
+- Classe que parece sem uso pode ser criada pelo nome, por mapa ou mod: `levels/`, `items/`, `actors/mobs/`,
+  `plants/`, armadilhas. Por isso `LastShopLevel`, `DeadEndLevel` e `MerchantsBeacon` ficam.
 - Código: nada de APIs do Java 8 (`java.util.function`), minSdk 19.
 
 ## Jogador de testes (rodada por personagem)

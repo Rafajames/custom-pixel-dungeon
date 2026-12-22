@@ -31,7 +31,6 @@ import com.qsr.customspd.levels.CustomLevel;
 import com.qsr.customspd.levels.HallsBossLevel;
 import com.qsr.customspd.levels.HallsLevel;
 import com.qsr.customspd.levels.LastLevel;
-import com.qsr.customspd.levels.LastShopLevel;
 import com.qsr.customspd.levels.PrisonBossLevel;
 import com.qsr.customspd.levels.PrisonLevel;
 import com.qsr.customspd.levels.SewerBossLevel;
