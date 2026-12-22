@@ -77,7 +77,7 @@
   com a bolsa apagada, e parecia que o estilingue não deixava escolher). Pedrinha e semente que caem no chão
   disparam a armadilha dali, até a escondida (`Slingshot.hitTrap`; a pedra rúnica já fazia isso). Vitrine
   `estilingue` (janela + cena armadilha); prévia /mnt/project-files/druida/estilingue_armadilha.gif.
-- **Menu do estilingue, 22/12** (branch `claude/project-thread-5su6y4`, aguardando prévia): James não queria a
+- **Menu do estilingue, 22/12** (PUBLICADO 22/12 com ok do James, "Perfeito" na prévia estilingue_menu.png): James não queria a
   bolsa inteira. Agora, para a Druida, TOCAR no estilingue abre um menuzinho dele (`james/WndSlingshot.java`, no
   molde da bolsa rápida do Shattered, logo acima da barra): pedrinha primeiro, depois sementes e pedras rúnicas.
   Toque escolhe e pede o alvo; segurar mostra o que a munição faz. Quem não é Druida continua atirando direto.
