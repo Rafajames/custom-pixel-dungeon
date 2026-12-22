@@ -29,7 +29,7 @@ jobs:
       - id: c
         run: |
           c="${{ github.event.inputs.classes }}"
-          [ -z "$c" ] && c="FIGHTER,ARCHER,SPECTRAL,SUMMONER,NECROMANCER,ELEMENTAL,WARRIOR,MAGE,ROGUE,HUNTRESS,DUELIST,CLERIC"
+          [ -z "$c" ] && c="FIGHTER,ARCHER,SPECTRAL,SUMMONER,DRUID,WARRIOR,MAGE,ROGUE,HUNTRESS,DUELIST,CLERIC"
           echo "classes=$(echo "$c" | python3 -c 'import sys,json;print(json.dumps([x.strip().upper() for x in sys.stdin.read().split(",") if x.strip()]))')" >> "$GITHUB_OUTPUT"
   jogar:
     needs: lista
