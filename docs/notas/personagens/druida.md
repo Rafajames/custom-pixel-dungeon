@@ -48,7 +48,10 @@
   ok explícito (ajustar na prévia). James 22/12 no 1º vídeo: **ataque parado** (o animal não pode parecer andar
   ao atacar: urso com as pernas do quadro parado, lobo morde só com a cabeça, quadro do lobo 29x21; gerador
   /mnt/project-files/druida/metamorfa/parado/parado.py), **pássaro na altura do morcego** (`MetaForm.BIRD_RAISE`)
-  e **vídeo lento** para conferir o andar (vitrine `metamorfa`, câmera lenta 1/60, montar_lento.py). Vitrine `druida` tem as cenas meta_lobo/urso/passaro e o menu
+  e **vídeo lento** para conferir o andar (vitrine `metamorfa`, câmera lenta 1/60, sem zoom, câmera parada,
+  montar_lento.py). James 22/12: **usar todos os quadros da folha**: urso e lobo parado 0-2, anda 3-5, ataca
+  6-9, morre 10-12; pássaro bate as asas 0-3, ataca 4-6, morre 7-8 (e cai no chão); a vitrine termina cada
+  animal com a morte. Mapa dos quadros: /mnt/project-files/druida/metamorfa/jogo/quadros_da_folha.png. Vitrine `druida` tem as cenas meta_lobo/urso/passaro e o menu
   druida_5_metamorfa; AutoTest confere "druida metamorfa".
 
 - **Arte grande da tela de escolha** (`splashes/james_druid.jpg`, 800x450 como todas): feita pelo James no Gemini
