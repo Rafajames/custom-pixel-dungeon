@@ -33,6 +33,7 @@ import java.util.ArrayList;
  * Diferente da varinha, o alcance é curto e cresce com a força (James 19/12): 5 casas com 10 de
  * força, uma casa a mais por ponto de força, até 10 casas com 15 ou mais.
  * A Druida também atira sementes e pedras rúnicas (Bolsa de Sementes): o efeito sai na hora onde caem.
+ * Para ela, tocar no estilingue abre o menuzinho da munição (WndSlingshot).
  */
 public class Slingshot extends Weapon {
 
@@ -71,9 +72,18 @@ public class Slingshot extends Weapon {
 		return d;
 	}
 
+	/** Druida: tocar no estilingue abre o menuzinho dele (pedrinha, sementes e pedras rúnicas);
+	 *  quem não é Druida só atira a pedrinha, direto no alvo */
+	@Override
+	public String defaultAction() {
+		boolean druid = Druid.is(Dungeon.hero);
+		usesTargeting = !druid;
+		return druid ? AC_SEED : AC_SHOOT;
+	}
+
 	@Override
 	public String actionName(String action, Hero hero) {
-		if (AC_SEED.equals(action)) return Tr.t("SEED");
+		if (AC_SEED.equals(action)) return Tr.t("AMMO");
 		if (AC_POWERS.equals(action)) return Tr.t("POWERS");
 		return AC_SHOOT.equals(action) ? Tr.t("SHOOT") : super.actionName(action, hero);
 	}
@@ -157,7 +167,7 @@ public class Slingshot extends Weapon {
 	/** menu dos poderes da Druida; o botão de cima atira semente ou pedra rúnica */
 	public Window powersWindow(final Hero hero) {
 		return new WndPowers(this, hero, new WndPowers.Top() {
-			@Override public String label() { return Tr.t("Shoot a seed or runestone"); }
+			@Override public String label() { return Tr.t("Choose the ammo"); }
 			@Override public void run(Hero h) { Druid.pickAmmo(h); }
 		});
 	}

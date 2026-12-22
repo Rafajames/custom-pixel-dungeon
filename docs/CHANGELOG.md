@@ -1,5 +1,9 @@
 # Changelog
 
+## Druida: menu do estilingue
+
+- Tocar no estilingue abre um menuzinho dele, logo acima da barra, só com a munição: a pedrinha, as sementes e as pedras rúnicas. Toque escolhe e depois o alvo; segure para ver o que a munição faz.
+
 ## Druida: faixa 4 e o Bosque Escondido
 
 - A faixa 4 da Druida agora tem talentos passivos da subclasse dela, sem botão. Elemental: Coração de Fogo, de Gelo, do Vento e do Raio, cada um deixa uma forma mais forte. Metamorfa: Alma do Lobo, do Urso, do Falcão e Instinto Selvagem.

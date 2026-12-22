@@ -15,6 +15,8 @@ import com.qsr.customspd.actors.hero.Hero;
 import com.qsr.customspd.actors.mobs.Mob;
 import com.qsr.customspd.actors.mobs.Rat;
 import com.qsr.customspd.items.Item;
+import com.qsr.customspd.james.WndSlingshot;
+import com.qsr.customspd.ui.QuickSlotButton;
 import com.qsr.customspd.items.stones.StoneOfBlast;
 import com.qsr.customspd.items.stones.StoneOfShock;
 import com.qsr.customspd.levels.Level;
@@ -126,13 +128,25 @@ public class DruidShow {
 			talentWindow(hero);
 			return;
 		}
-		//a janela de escolher semente abre direto na bolsa de sementes
+		//James 22/12: tocar no estilingue da barra abre o menuzinho dele, só com a munição
 		if (SLING_ONLY && frame == 164) {
 			closeAll();
-			Druid.pickAmmo(hero);
+			QuickSlotButton.set(0, sling);
+			QuickSlotButton.refresh();
+			sling.execute(hero); //o mesmo que tocar no botão da barra
 		}
-		if (SLING_ONLY && frame == 192) shot("druida_6_escolher_semente");
-		if (SLING_ONLY && frame == 194) {
+		if (SLING_ONLY && frame == 192) {
+			WndSlingshot menu = null;
+			for (Gizmo g : Game.scene().snapshot()) if (g instanceof WndSlingshot) menu = (WndSlingshot) g;
+			AutoTest.log((menu != null ? "OK" : "FALHA") + " estilingue: tocar abre o menu da municao ("
+					+ WndSlingshot.ammoOf(hero).size() + " tipos + pedrinha)");
+			shot("druida_6_menu_estilingue");
+			Item seed = hero.belongings.getItem(com.qsr.customspd.plants.Firebloom.Seed.class);
+			if (menu != null && seed != null) menu.choose(seed);
+		}
+		if (SLING_ONLY && frame == 220) shot("druida_7_alvo");
+		if (SLING_ONLY && frame == 222) {
+			GameScene.cancelCellSelector();
 			closeAll();
 			step++;
 			frame = 0;

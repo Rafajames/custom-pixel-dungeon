@@ -7,7 +7,6 @@ import com.qsr.customspd.actors.hero.HeroClass;
 import com.qsr.customspd.items.Generator;
 import com.qsr.customspd.items.Item;
 import com.qsr.customspd.items.armor.ClothArmor;
-import com.qsr.customspd.items.bags.Bag;
 import com.qsr.customspd.items.bags.VelvetPouch;
 import com.qsr.customspd.items.stones.InventoryStone;
 import com.qsr.customspd.items.stones.Runestone;
@@ -16,10 +15,8 @@ import com.qsr.customspd.plants.Firebloom;
 import com.qsr.customspd.plants.Icecap;
 import com.qsr.customspd.plants.Plant;
 import com.qsr.customspd.plants.Sungrass;
-import com.qsr.customspd.scenes.CellSelector;
 import com.qsr.customspd.scenes.GameScene;
 import com.qsr.customspd.utils.GLog;
-import com.qsr.customspd.windows.WndBag;
 import com.watabou.utils.Random;
 
 /**
@@ -77,22 +74,8 @@ public final class Druid {
 			GLog.w(Tr.t("You need the slingshot to shoot."));
 			return;
 		}
-		GameScene.selectItem(new WndBag.ItemSelector() {
-			@Override public String textPrompt() { return Tr.t("Choose a seed or runestone"); }
-			//abre direto na bolsa de sementes: na mochila a bolsa aparece apagada e parecia que o
-			//estilingue não deixava escolher nada (James 22/12)
-			@Override public Class<? extends Bag> preferredBag() { return VelvetPouch.class; }
-			@Override public boolean itemSelectable(Item item) { return isAmmo(item); }
-			@Override public void onSelect(final Item item) {
-				if (item == null || !isAmmo(item)) return;
-				GameScene.selectCell(new CellSelector.Listener() {
-					@Override public void onSelect(Integer target) {
-						if (target != null) sling.shootAmmo(hero, item, target);
-					}
-					@Override public String prompt() { return Tr.t("Choose where to shoot"); }
-				});
-			}
-		});
+		//James 22/12: um menuzinho do próprio estilingue, só com a munição (antes abria a bolsa inteira)
+		GameScene.show(new WndSlingshot(sling, hero));
 	}
 
 	/**
