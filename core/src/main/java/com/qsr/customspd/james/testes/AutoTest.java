@@ -491,7 +491,7 @@ public class AutoTest {
 
 	/** fotos da tela de título com o fundo animado (antes de começar a partida) */
 	private static int titleFrames = -1;
-	private static final int TITLE_END = 500;
+	private static final int TITLE_END = 570;
 
 	private static Window newsWnd;
 
@@ -534,6 +534,15 @@ public class AutoTest {
 			if (titleFrames == 472 && Game.scene() instanceof com.qsr.customspd.scenes.AboutScene)
 				((com.qsr.customspd.scenes.AboutScene) Game.scene()).showErrors();
 			if (titleFrames == 490) shot("tela_erros");
+			if (titleFrames == 495) {
+				//sem a arte grande, escolher o personagem fecha o jogo
+				String missing = "";
+				for (HeroClass c : HeroClass.values()) if (!Gdx.files.internal(c.splashArt()).exists()) missing += " " + c.name();
+				log((missing.isEmpty() ? "OK" : "FALHA") + " arte da tela de escolha" + (missing.isEmpty() ? "" : " falta:" + missing));
+				GamesInProgress.selectedClass = HeroClass.DRUID;
+				Game.switchScene(com.qsr.customspd.scenes.HeroSelectScene.class);
+			}
+			if (titleFrames == 560) shot("tela_escolha_druida");
 		} catch (Throwable e) {
 			log("FALHA abertura: " + e);
 			titleFrames = TITLE_END;

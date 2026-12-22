@@ -1,5 +1,9 @@
 # Changelog
 
+## Correção: Druida na tela de escolha
+
+- Tocar na Druida na tela de escolha fechava o jogo, porque faltava a arte grande dela. Por enquanto aparece a arte da Duelista.
+
 ## Idiomas: inglês e português completos
 
 - O jogo inteiro agora segue o idioma escolhido em Ajustes: tudo em inglês ou tudo em português do Brasil, sem mistura.

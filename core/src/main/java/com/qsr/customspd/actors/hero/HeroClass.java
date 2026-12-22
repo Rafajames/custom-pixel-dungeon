@@ -428,7 +428,12 @@ public enum HeroClass {
 	}
 
 	public String splashArt(){
-		if (isNew()) return "splashes/james_" + name().toLowerCase(java.util.Locale.ENGLISH) + ".jpg";
+		if (isNew()) {
+			String own = "splashes/james_" + name().toLowerCase(java.util.Locale.ENGLISH) + ".jpg";
+			if (com.badlogic.gdx.Gdx.files.internal(own).exists()) return own;
+			//a Druida ainda não tem arte grande própria: o boneco dela é uma repintura da Duelista
+			if (this == DRUID) return Asset.getAssetFilePath(GeneralAsset.DUELIST_SPLASH);
+		}
 		switch (base()) {
 			case WARRIOR: default:
 				return Asset.getAssetFilePath(GeneralAsset.WARRIOR_SPLASH);
