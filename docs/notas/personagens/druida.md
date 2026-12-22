@@ -24,11 +24,11 @@
   PODERES (menu, botão de cima = atirar semente). Pedrinha, semente e pedra rúnica voam menores, a 0,55 do tamanho (James 21/12; `Slingshot.SHOT_SCALE`, aplicado em `MissileSprite.reset`).
   Poderes por nível: Muro de Chamas, Nova de Gelo, Muralha de Pedra, Tempestade, Chuva de Meteoros.
   Talentos faixas 1 e 2 = os de natureza da Caçadora. Mato alto: dobro de sementes e pedras rúnicas
-  na metade dessa chance (`Druid.grass`). Subclasses ainda são as antigas do Elemental (etapa 2).
+  na metade dessa chance (`Druid.grass`). Subclasse Elemental feita na etapa 2; Metamorfa ainda é a antiga.
 - **Formas da Elemental** aprovadas (21/12, "Perfeito"): boneco da Druida com as cores dos elementais do
   Shattered (fogo, gelo, ar, raio), cabelo/folha/olhos sempre verdes. Folhas `james_druid_<forma>.png` geradas
   por /mnt/project-files/druida/elemental/v2/gerar_folhas.py.
-- **Subclasse Elemental, etapa 2** (21/12, branch, aguarda prévia/ok): no código é o antigo `FROSTLORD`
+- **Subclasse Elemental, etapa 2** (PUBLICADA no main 22/12, bb50dc3, com ok do James; prévia druida_sementes_e_formas.gif): no código é o antigo `FROSTLORD`
   (texto trocado para Elemental). `james/ElementalForm.java`: ação COMER na semente (flor-de-fogo = fogo,
   muda-de-gelo = gelo, vinha-tempestuosa = ar, ceguerva = raio); 10 turnos, +tempo por semente igual, teto 30,
   outra semente troca e zera; rastro na casa que ela deixa (Fire, Freezing, ConfusionGas, Electricity);
@@ -53,4 +53,4 @@
 
 ## Falta
 - Prévia e ok da etapa 1 para publicar.
-- Etapa 2: subclasses Elemental (formas e rastro) e Metamorfa (números e arte dos animais).
+- Falta: subclasse Metamorfa (números e arte dos animais sem ok).
