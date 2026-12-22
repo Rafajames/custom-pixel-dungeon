@@ -208,6 +208,7 @@ public class GroveShow {
 			caption("clareira");
 		}
 		if (h < 20) return;
+		PixelScene.uiCamera.visible = false;
 		//anda até o meio do círculo: da entrada, a pedra da frente tapa a cova de cima
 		int middle = Bosque.cell('o');
 		if (h == 40 && hero.ready) {
@@ -226,12 +227,15 @@ public class GroveShow {
 			seeds++;
 		}
 		//a luta: espera a primeira muda levar uma mordida e então defende
+		//o tempo só anda quando ela age: sem alvo, ela espera um turno
 		boolean ritual = hero.buff(Grove.Ritual.class) != null;
-		if (ritual && hero.ready && hero.curAction == null && bitten()) {
-			Mob foe = foe();
+		if (ritual && hero.ready && hero.curAction == null) {
+			Mob foe = bitten() ? foe() : null;
 			if (foe != null) {
 				hero.handle(foe.pos);
 				hero.next();
+			} else if (h % 6 == 0) {
+				hero.rest(false);
 			}
 		}
 		if (ritual && !told) {
