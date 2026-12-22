@@ -88,7 +88,9 @@
   (3 pontos: mato alto onde a semente cai / em volta / +20% de esquiva em grama ou mato; o "dentro do mato
   alto" virou "em cima de grama ou mato" porque o mato alto vira grama quando ela pisa). Código em
   `james/DruidTalents.java`; ícones `tools/make_druida_icons.py` (estilo dos talentos da Caçadora, sprites
-  reais). Vitrine `talentos` (tela de talentos + uma cena com os efeitos).
+  reais). Vitrine `talentos` (tela de talentos + uma cena com os efeitos). Faixa 3 da Elemental
+  (SC_FROSTLORD_1..3) com ícones próprios desde 22/12 (James pediu: antes eram os punhos do Lutador):
+  prato com semente de fogo, rastro dos 4 elementos com a seta do Poder Elemental, Druida com a cruz de cura.
 
 - **Faixa 4 e o Bosque Escondido, 22/12** (branch `claude/project-thread-5su6y4`, ainda NÃO publicado; falta o ok
   do James na prévia). James: a faixa 4 é **passiva como as outras faixas, sem botão**; a transformação é da faixa 3

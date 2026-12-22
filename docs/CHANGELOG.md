@@ -5,6 +5,7 @@
 - A faixa 4 da Druida agora tem talentos passivos da subclasse dela, sem botão. Elemental: Coração de Fogo, de Gelo, do Vento e do Raio, cada um deixa uma forma mais forte. Metamorfa: Alma do Lobo, do Urso, do Falcão e Instinto Selvagem.
 - A faixa 4 dela abre pela missão do Bosque Escondido, não pela coroa. A Anciã do Bosque, em Camulodun, pede para ela achar a passagem de raízes no andar 82.
 - O bosque é uma fase à parte: ela joga três sementes diferentes nas covas do círculo de pedras e protege as mudas das aranhas por 10 turnos. O círculo dá a Semente Ancestral.
+- Os talentos da faixa 3 da Elemental (Fome elemental, Rastro vivo e Volta à terra) ganharam ícones próprios no lugar dos punhos do Lutador.
 
 ## Druida: talentos próprios e estilingue
 

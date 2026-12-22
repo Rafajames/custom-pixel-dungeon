@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """Ícones dos talentos próprios da Druida (James 22/12), no padrão dos talentos da Caçadora do Shattered.
+Faixa 3 da Elemental: prato com semente (Fome elemental), rastro dos elementos (Rastro vivo) e a Druida
+com a cruz de cura (Volta à terra).
 Faixa 4 (passiva): a Druida na forma de cada elemento com um coração, e os bichos da Metamorfa com a marca.
 
 Fundo verde-escuro (0,88,38) dos talentos de natureza da Caçadora; os de comida usam o prato no
@@ -250,12 +252,59 @@ def wild_instinct():
     return sparkle(im)
 
 
+# ---------- faixa 3 da Elemental (James 22/12: ícones próprios no lugar dos punhos do Lutador) ----------
+
+def corner_mark(im, ref, keep, x0=7, y0=7):
+    """copia a marca do canto de um ícone do Shattered (só as cores da marca)"""
+    src = Image.open(TAL + ref).convert('RGBA')
+    for y in range(y0, 16):
+        for x in range(x0, 16):
+            p = src.getpixel((x, y))
+            if p[3] and p[:3] in keep and inside(x, y):
+                im.putpixel((x, y), p[:3] + (255,))
+    return im
+
+
+def elemental_hunger():
+    """Fome elemental: o prato dos talentos de comida com uma semente de fogo no lugar da fruta"""
+    im = Image.open(TAL + 'natures_bounty.png').convert('RGBA')
+    for y in range(7, 15):
+        for x in range(9, 16):
+            im.putpixel((x, y), im.getpixel((16 - x, y)))
+    return grid(im, SEED_MARK, FIRE, 8, 8)
+
+
+# o caminho em S que ela deixa: fogo, gelo, ar e raio, 2 casas de largura
+TRAIL = [(1, 14), (1, 13), (2, 12), (2, 11), (3, 10), (4, 10), (5, 9), (6, 9), (7, 8), (7, 7), (7, 6), (8, 5),
+         (9, 5), (10, 4), (11, 4), (12, 3), (12, 2), (13, 1), (14, 1)]
+TRAIL_PAL = [FIRE] * 5 + [ICE] * 5 + [AIR] * 4 + [BOLT] * 5
+
+
+def living_trail():
+    """Rastro vivo: o rastro dos quatro elementos subindo pelo fundo verde, e a seta amarela
+    do Poder Elemental do Shattered (o rastro fica mais forte)"""
+    im = base()
+    for (x, y), pal in zip(TRAIL, TRAIL_PAL):
+        for dx, dy, k in [(0, 0, 'b'), (1, 0, 'c'), (0, 1, 'c'), (1, 1, 'd')]:
+            if inside(x + dx, y + dy):
+                im.putpixel((x + dx, y + dy), pal[k] + (255,))
+    return corner_mark(im, 'elemental_power.png', {(0, 0, 0), (255, 255, 0), (255, 255, 102)}, 8, 8)
+
+
+def back_to_earth():
+    """Volta à terra: a Druida na forma normal com a cruz vermelha de cura da Refeição Farta"""
+    im = base()
+    paste(im, Image.open(CHARS + 'james_druid.png').crop((0, 0, 16, 16)), -2, 0)
+    return corner_mark(im, 'hearty_meal.png', {(0, 0, 0), (255, 0, 0)}, 8, 7)
+
+
 ICONS = {
     'heart_fire': heart_fire, 'heart_ice': heart_ice, 'heart_wind': heart_wind, 'heart_storm': heart_storm,
     'soul_wolf': soul_wolf, 'soul_bear': soul_bear, 'soul_falcon': soul_falcon, 'wild_instinct': wild_instinct,
     'pebble_stun': pebble_stun, 'sickle_harvest': sickle_harvest, 'herbal_tea': herbal_tea,
     'plant_friend': plant_friend, 'twin_seed': twin_seed, 'sap': sap, 'roots': roots,
     'trap_sense': trap_sense, 'living_garden': living_garden,
+    'elemental_hunger': elemental_hunger, 'living_trail': living_trail, 'back_to_earth': back_to_earth,
 }
 
 
