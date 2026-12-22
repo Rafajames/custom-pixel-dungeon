@@ -431,8 +431,7 @@ public enum HeroClass {
 		if (isNew()) {
 			String own = "splashes/james_" + name().toLowerCase(java.util.Locale.ENGLISH) + ".jpg";
 			if (com.badlogic.gdx.Gdx.files.internal(own).exists()) return own;
-			//a Druida ainda não tem arte grande própria: o boneco dela é uma repintura da Duelista
-			if (this == DRUID) return Asset.getAssetFilePath(GeneralAsset.DUELIST_SPLASH);
+			//sem a arte própria, usa a da classe base: arquivo faltando fecharia o jogo
 		}
 		switch (base()) {
 			case WARRIOR: default:

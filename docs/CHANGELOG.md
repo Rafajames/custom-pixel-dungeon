@@ -2,7 +2,7 @@
 
 ## Correção: Druida na tela de escolha
 
-- Tocar na Druida na tela de escolha fechava o jogo, porque faltava a arte grande dela. Por enquanto aparece a arte da Duelista.
+- Tocar na Druida na tela de escolha fechava o jogo, porque faltava a arte grande dela. Agora ela tem a própria arte.
 
 ## Idiomas: inglês e português completos
 

@@ -36,8 +36,8 @@
   por ponto), Rastro vivo (+50% por ponto), Volta à terra (cura 5% por ponto ao sair). Metamorfa = antigo
   `FLAMELORD`, ainda sem fazer.
 
-- **Arte grande da tela de escolha:** ainda não existe; por enquanto mostra a da Duelista (22/12, antes o jogo
-  fechava). Quando houver, salvar como `core/src/main/assets/splashes/james_druid.jpg` e ela passa a ser usada.
+- **Arte grande da tela de escolha:** `core/src/main/assets/splashes/james_druid.jpg`, feita pelo James no Gemini
+  (22/12). Faltava o arquivo e o jogo fechava ao tocar nela; o AutoTest agora confere a arte de todas as classes.
 
 ## Decisões do James (20-21/12)
 - Subclasses: **Metamorfa** (vira lobo, urso, pássaro; design em `druida-metamorfa.md`, números sem ok)
