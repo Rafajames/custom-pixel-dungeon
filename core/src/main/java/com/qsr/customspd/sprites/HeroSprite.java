@@ -149,9 +149,10 @@ public class HeroSprite extends CharSprite {
 		TextureFilm film = new TextureFilm( texture, size[0], size[1] );
 		boolean bird = f == com.qsr.customspd.james.MetaForm.PASSARO;
 
-		runRate = bird ? 8 : RUN_FRAMERATE;
+		//pássaro bate as asas mais rápido, parado e mais ainda andando (James 22/12; morcego do Shattered: 8 e 12)
+		runRate = bird ? 14 : RUN_FRAMERATE;
 		perspectiveRaise = bird ? com.qsr.customspd.james.MetaForm.BIRD_RAISE : 6 / 16f;
-		idle = new Animation( bird ? 6 : 3, true );
+		idle = new Animation( bird ? 10 : 3, true );
 		run = new Animation( (int) runRate, true );
 		attack = new Animation( 15, false );
 		die = new Animation( bird ? 6 : 8, false );
@@ -202,7 +203,9 @@ public class HeroSprite extends CharSprite {
 	@Override
 	public void move( int from, int to ) {
 		super.move( from, to );
-		if (ch != null && ch.flying) {
+		//o pássaro da Metamorfa voa batendo as asas mais rápido (quadros de andar); os outros voadores flutuam
+		if (ch != null && ch.flying && !(ch instanceof Hero
+				&& com.qsr.customspd.james.MetaForm.current( (Hero) ch ) == com.qsr.customspd.james.MetaForm.PASSARO)) {
 			play( fly );
 		}
 		if (followCamera) Camera.main.panFollow(this, 20f);

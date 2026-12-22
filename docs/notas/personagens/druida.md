@@ -52,9 +52,11 @@
   e **vídeo lento** para conferir o andar (vitrine `metamorfa`, câmera lenta 1/60, sem zoom, câmera parada,
   montar_lento.py). James 22/12: **usar todos os quadros da folha** e **passos visíveis no andar**: urso e lobo
   com 14 quadros = parado 0-2, anda 3-6 (pernas redesenhadas a partir do parado, no jeito do gnoll e do rato
-  do Shattered; gerador /mnt/project-files/druida/metamorfa/andar/andar.py), ataca 7-10 = o ataque ORIGINAL
+  do Shattered; gerador /mnt/project-files/druida/metamorfa/andar/andar.py; pé no chão vai para trás e pé no ar
+  para a frente, senão parece andar de costas), ataca 7-10 = o ataque ORIGINAL
   da folha dele (ele escolheu no card; o que o incomodava era sair da casa, não o desenho), morre 11-13;
-  pássaro bate as asas 0-3, ataca 4-6, morre 7-8 (e cai no chão); a vitrine termina cada animal com a morte. Mapa dos quadros: /mnt/project-files/druida/metamorfa/jogo/quadros_da_folha.png. Vitrine `druida` tem as cenas meta_lobo/urso/passaro e o menu
+  pássaro bate as asas 0-3 (10 quadros/s parado, 14 voando; James quer asas batendo bastante), ataca 4-6,
+  morre 7-8 (e cai no chão); a vitrine termina cada animal com a morte. Mapa dos quadros: /mnt/project-files/druida/metamorfa/jogo/quadros_da_folha.png. Vitrine `druida` tem as cenas meta_lobo/urso/passaro e o menu
   druida_5_metamorfa; AutoTest confere "druida metamorfa".
 
 - **Arte grande da tela de escolha** (`splashes/james_druid.jpg`, 800x450 como todas): feita pelo James no Gemini
