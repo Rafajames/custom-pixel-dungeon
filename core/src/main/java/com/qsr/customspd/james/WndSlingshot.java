@@ -56,6 +56,17 @@ public class WndSlingshot extends Window {
 					choose(item);
 				}
 
+				//a pedrinha não acaba: sem número nem força no canto
+				@Override
+				public void updateText() {
+					super.updateText();
+					if (this.item instanceof Slingshot.Pebble) {
+						status.text("");
+						extra.visible = false;
+						level.visible = false;
+					}
+				}
+
 				@Override
 				protected boolean onLongClick() {
 					Game.scene().addToFront(new WndInfoItem(item));
