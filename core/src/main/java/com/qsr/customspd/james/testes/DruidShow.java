@@ -56,7 +56,7 @@ public class DruidShow {
 	private static Rat dummy;
 	private static boolean reached = false;
 	/** próxima ação da cena da Metamorfa: 0 andar, 1-3 atacar, 4 voltar, 5 acabou */
-	private static int act = 0, late = 0;
+	private static int act = 0, late = 0, dieAt = -1;
 	private static final int[] ACT_AT = {60, 132, 180, 228, 288};
 	private static final String[] PHASE = {"vira", "anda", "ataca", "ataca", "ataca", "volta"};
 
@@ -237,7 +237,8 @@ public class DruidShow {
 	}
 
 	/** Metamorfa (James 22/12: vídeo lento, câmera parada, ver andar e atacar parado): vira o animal pelo
-	 *  poder, anda 4 casas, ataca 3 vezes o rato ao lado sem sair do lugar e volta andando 4 casas. */
+	 *  poder, anda 4 casas, ataca 3 vezes o rato ao lado sem sair do lugar, volta andando 4 casas e, no fim,
+	 *  mostra a animação de morrer (só o desenho), para o vídeo usar todos os quadros da folha. */
 	private static void meta(int s, Hero hero, int row, int left) {
 		int form = Arrays.asList(MetaForm.NAMES).indexOf(SCENES[s].substring(5));
 		if (frame == 2) {
@@ -274,14 +275,22 @@ public class DruidShow {
 			act++;
 		}
 		if (animal) reached = true;
-		boolean done = act >= ACT_AT.length && frame >= ACT_AT[ACT_AT.length - 1] + late + 100;
+		//voltou e parou: um tempo parado e depois a animação de morrer
+		if (dieAt < 0 && animal && act >= ACT_AT.length && hero.ready && hero.curAction == null
+				&& frame >= ACT_AT[ACT_AT.length - 1] + late + 20) dieAt = frame + 45;
+		if (dieAt > 0 && frame == dieAt) hero.sprite.die();
+		boolean done = dieAt > 0 ? frame >= dieAt + 110
+				: act >= ACT_AT.length && !animal && frame >= ACT_AT[ACT_AT.length - 1] + late + 100;
+		String phase = dieAt > 0 && frame >= dieAt ? "morre" : PHASE[act];
 		if (frame >= 3 && !done && frame <= 900 && frame % 3 == 0)
-			capture(String.format("druida_cena_%d_%s_%03d_%s", s, SCENES[s], frame / 3, PHASE[act]));
+			capture(String.format("druida_cena_%d_%s_%03d_%s", s, SCENES[s], frame / 3, phase));
 		if (done || frame > 900) {
 			//espera o golpe terminar: trocar o desenho no meio do golpe deixa a Druida parada para sempre
 			if (!hero.ready && ++wait < 240) return;
 			wait = 0;
 			hero.curAction = null;
+			if (dieAt > 0) hero.sprite.idle();
+			dieAt = -1;
 			MetaForm m = hero.buff(MetaForm.class);
 			if (m != null) m.detach();
 			MetaForm.Rest rest = hero.buff(MetaForm.Rest.class);

@@ -138,8 +138,9 @@ public class HeroSprite extends CharSprite {
 			die();
 	}
 	
-	/** desenho do animal da Metamorfa: urso e lobo têm 13 quadros (parado 0-1, anda 2-5, ataca 6-9,
-	 *  morre 10-12); o pássaro tem 9 (voa 0-1, ataca 2-5, morre 6-8). */
+	/** desenho do animal da Metamorfa, com todos os quadros da folha (James 22/12): urso e lobo têm 13
+	 *  (parado 0-2, anda 3-5, ataca 6-9, morre 10-12); o pássaro tem 9 (bate as asas 0-3, ataca 4-6,
+	 *  morre 7-8). */
 	private boolean metaForm() {
 		int f = com.qsr.customspd.james.MetaForm.current( Dungeon.hero );
 		if (f < 0) return false;
@@ -150,18 +151,18 @@ public class HeroSprite extends CharSprite {
 
 		runRate = bird ? 8 : RUN_FRAMERATE;
 		perspectiveRaise = bird ? com.qsr.customspd.james.MetaForm.BIRD_RAISE : 6 / 16f;
-		idle = new Animation( bird ? 6 : 2, true );
+		idle = new Animation( bird ? 6 : 3, true );
 		run = new Animation( (int) runRate, true );
 		attack = new Animation( 15, false );
-		die = new Animation( 8, false );
+		die = new Animation( bird ? 6 : 8, false );
 		if (bird) {
-			idle.frames( film, 0, 1 );
-			run.frames( film, 0, 1 );
-			attack.frames( film, 2, 3, 4, 5, 0 );
-			die.frames( film, 6, 7, 8 );
+			idle.frames( film, 0, 1, 2, 3 );
+			run.frames( film, 0, 1, 2, 3 );
+			attack.frames( film, 4, 5, 6, 6, 0 );
+			die.frames( film, 7, 7, 8 );
 		} else {
-			idle.frames( film, 0, 0, 0, 1 );
-			run.frames( film, 2, 3, 4, 5 );
+			idle.frames( film, 0, 1, 2, 1 );
+			run.frames( film, 3, 4, 5, 4 );
 			attack.frames( film, 6, 7, 8, 9, 0 );
 			die.frames( film, 10, 11, 12 );
 		}
@@ -177,6 +178,16 @@ public class HeroSprite extends CharSprite {
 		else
 			die();
 		return true;
+	}
+
+	/** o pássaro morto cai no chão em vez de ficar voando */
+	@Override
+	public void die() {
+		super.die();
+		if (perspectiveRaise > 6 / 16f && ch != null && parent != null) {
+			perspectiveRaise = 6 / 16f;
+			parent.add( new com.watabou.noosa.tweeners.PosTweener( this, worldToCamera( ch.pos ), 0.3f ) );
+		}
 	}
 
 	/** vitrine: câmera parada (James 22/12, para ver a animação de andar) */
