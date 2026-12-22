@@ -1,0 +1,14 @@
+CAIU SUMMONER
+AUTOTESTE EVENTO andar 55 (13): erro do jogador: java.util.ConcurrentModificationException em com.qsr.customspd.items.Item.detachAll(Item.java:325)
+[GAME] Sua cópia pegou: Semente de muda-de-gelo.
+AUTOTESTE EVENTO andar 55 (13): mochila cheia: largou lança flamejante
+[GAME] Sua cópia pegou: pedra de encantamento.
+AUTOTESTE EVENTO andar 55 (13): mochila cheia: largou escudo grande de cristal
+ATOR ERRO com.qsr.customspd.actors.hero.Hero em andar 13: java.util.ConcurrentModificationException
+[GAME] java.util.ConcurrentModificationException
+	at java.base/java.util.ArrayList$Itr.checkForComodification(ArrayList.java:1013)
+	at java.base/java.util.ArrayList$Itr.next(ArrayList.java:967)
+	at com.qsr.customspd.items.Item.collect(Item.java:225)
+	at com.qsr.customspd.james.PactCopy.interact(PactCopy.java:401)
+	at com.qsr.customspd.actors.hero.Hero.actInteract(Hero.java:996)
+	at com.qsr.customspd.actors.hero.Hero.act(Hero.java:878)

@@ -1,26 +1,146 @@
 JOGADOR inicio SUMMONER limite 120 min, runa: não tem
 EVENTO andar 1 (Town): aceitou a missão do runista
-JOGADOR andar=1 nome=Town nivel=1 vida=20 turnos=99 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=1
-EVENTO andar 2 (1): MORREU (nível 1, perto de Besta Tóxica, fazendo luta com Besta Tóxica, ToxicFrog Log chão:1)
-EVENTO andar 2 (1): MORREU (nível 1, perto de Besta Tóxica, fazendo luta com Besta Tóxica, ToxicFrog Log chão:1)
-EVENTO andar 2 (1): MORREU (nível 1, perto de Besta Tóxica, fazendo luta com Besta Tóxica, ToxicFrog Log chão:1)
+JOGADOR andar=1 nome=Town nivel=1 vida=20 turnos=98 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=1
+EVENTO andar 2 (1): bebeu poção da força
+EVENTO andar 2 (1): MORREU (nível 1, perto de Besta Tóxica, fazendo luta com Besta Tóxica, Rat ToxicFrog RatQueen Log chão:1)
+EVENTO andar 2 (1): MORREU (nível 1, perto de Besta Tóxica, fazendo luta com rato marsupial, ToxicFrog RatQueen Log chão:1)
 EVENTO andar 2 (1): usou o poder Invocar Aliado pela primeira vez
-EVENTO andar 2 (1): comeu ration of food
-EVENTO andar 2 (1): MORREU (nível 2, perto de giant piranha, fazendo luta com giant piranha, Piranha PhantomPiranha Piranha Log chão:29)
-EVENTO andar 2 (1): MORREU (nível 2, perto de giant piranha, fazendo luta com giant piranha, Piranha PhantomPiranha Piranha Log chão:29)
-EVENTO andar 2 (1): MORREU (nível 2, perto de phantom piranha, fazendo luta com phantom piranha, PhantomPiranha Piranha Log chão:29)
-EVENTO andar 2 (1): MORREU (nível 2, perto de phantom piranha, fazendo luta com phantom piranha, PhantomPiranha Piranha Log chão:29)
-EVENTO andar 2 (1): MORREU (nível 2, perto de phantom piranha, fazendo luta com phantom piranha, PhantomPiranha Piranha Log chão:29)
-EVENTO andar 2 (1): MORREU (nível 2, perto de giant piranha, fazendo luta com giant piranha, Piranha PactCopy Log chão:29)
-JOGADOR andar=2 nome=1 nivel=2 vida=25 turnos=398 mortos=11 dado=115 tomado=102 mortes=9 itens=5 ouro=0 seg=9
-EVENTO andar 3 (2): jogou potion of frost em Besta Tóxica
-EVENTO andar 3 (2): leu scroll of lullaby contra Besta Tóxica
-EVENTO andar 3 (2): MORREU (nível 2, perto de Besta Tóxica, fazendo luta com Besta Tóxica, PactCopy ToxicFrog Log chão:1)
-EVENTO andar 3 (2): voltou à aldeia com as pedras rúnicas
-JOGADOR andar=3 nome=2 nivel=2 vida=25 turnos=75 mortos=3 dado=31 tomado=16 mortes=1 itens=7 ouro=0 seg=1
+EVENTO andar 2 (1): MORREU (nível 2, perto de rato marsupial, fazendo luta com rato marsupial, PactCopy Rat Log chão:1)
+JOGADOR andar=2 nome=1 nivel=2 vida=25 turnos=289 mortos=12 dado=100 tomado=43 mortes=3 itens=2 ouro=150 seg=5
+EVENTO andar 3 (2): comeu ração
+EVENTO andar 3 (2): MORREU (nível 3, perto de Besta Tóxica, fazendo luta com Besta Tóxica, PactCopy PactCopy ToxicFrog gás:Ice Log chão:14)
+EVENTO andar 3 (2): MORREU (nível 3, perto de Caranguejo Couraçado, fazendo luta com Caranguejo Couraçado, PactCopy ArmoredCrab Log chão:2)
+EVENTO andar 3 (2): MORREU (nível 3, perto de Caranguejo Couraçado, fazendo luta com Caranguejo Couraçado, PactCopy ArmoredCrab Log chão:2)
+EVENTO andar 3 (2): MORREU (nível 3, perto de Caranguejo Couraçado, fazendo luta com Caranguejo Couraçado, PactCopy ArmoredCrab Log chão:2)
+EVENTO andar 3 (2): MORREU (nível 3, perto de Caranguejo Couraçado, fazendo luta com Caranguejo Couraçado, PactCopy ArmoredCrab Log chão:2)
+EVENTO andar 3 (2): MORREU (nível 3, perto de Caranguejo Couraçado, fazendo luta com Caranguejo Couraçado, PactCopy PactCopy ArmoredCrab Log Health chão:2)
+EVENTO andar 3 (2): MORREU (nível 3, perto de Caranguejo Couraçado, fazendo luta com Caranguejo Couraçado, PactCopy PactCopy ArmoredCrab Log Health chão:2)
+EVENTO andar 3 (2): MORREU (nível 3, perto de Caranguejo Couraçado, fazendo luta com Caranguejo Couraçado, PactCopy PactCopy ArmoredCrab Log Health chão:2)
+EVENTO andar 3 (2): MORREU (nível 3, perto de Caranguejo Couraçado, fazendo luta com Caranguejo Couraçado, PactCopy PactCopy PactCopy ArmoredCrab Log Health chão:2)
+EVENTO andar 3 (2): MORREU (nível 3, perto de Caranguejo Couraçado, fazendo luta com Caranguejo Couraçado, PactCopy PactCopy PactCopy ArmoredCrab Log Health chão:2)
+EVENTO andar 3 (2): melhorou cajado do míssil mágico para +1
+EVENTO andar 3 (2): comeu ração de suprimento
+EVENTO andar 3 (2): TRAVOU (não conseguiu chegar à escada (alvo 312, herói em 1055)): desce pela escada
+MAPA andar 3 (37x43) herói em 1055
+#####################################
+#???????????????????????????????????#
+#??????????########?????????????????#
+#??????????#......#?????????????????#
+#????????..#......#?????????????????#
+#????????.?#......#?????????????????#
+#????????.?#......#########?????????#
+#?######?.?#..............#?????????#
+#?#....#?.?#....>.........#?????????#
+#?#....#..?#.........###..#?????????#
+#?######???########..###..#?????????#
+#?????...?????????#.......#?????????#
+#???????....??????#.......#?????????#
+#??????????.?##############?????????#
+#??????????.?#......#???????????????#
+#??????????.?#......#???????????????#
+#??????????.?#..##..#########???????#
+#??????????.....##..........#???????#
+#????????????#..............#???????#
+#????????????#..............#???????#
+#????????############.......#???????#
+#????????#.....#??.?#.......#???????#
+#????????#.....#??.?#.......#???????#
+#????????#.....#??.?#.........??????#
+#????????#.....#??.?#########.??????#
+#????????#######?...?????????.??????#
+#????????????????.#.?????????.??????#
+#????????????????...?????????.??????#
+#??????????????????@#######??.??????#
+#??????????????????.......###.#?????#
+#???????????????????#.....#...#?????#
+#???????????????????#.....#...#?????#
+#???????????????????#..?..#...#?????#
+#???????????????????#######...#?????#
+#????????????????????##...#.<?#?????#
+#????????????????????#....#...#?????#
+#????????????????????#....#####?????#
+#????????????????????#....#?????????#
+#????????????????????#....#?????????#
+#????????????????????#....#?????????#
+#????????????????????######?????????#
+#???????????????????????????????????#
+#####################################
+JOGADOR andar=3 nome=2 nivel=4 vida=35 turnos=433 mortos=22 dado=280 tomado=153 mortes=10 itens=10 ouro=479 seg=14
+EVENTO andar 4 (3): comeu melancia
+JOGADOR andar=4 nome=3 nivel=5 vida=40 turnos=188 mortos=17 dado=193 tomado=23 mortes=0 itens=3 ouro=479 seg=4
+EVENTO andar 5 (4): usou pergaminho da imagem espelhada contra caranguejo de esgoto
+EVENTO andar 5 (4): TRAVOU (não conseguiu chegar à escada (alvo 610, herói em 289)): desce pela escada
+MAPA andar 5 (27x43) herói em 289
+###########################
+###########################
+###########################
+###########################
+###########################
+###########################
+##########.....############
+##########.....#....#######
+##########.....############
+##########..<..####?...####
+##########.....####@..?####
+##########.################
+########...##########.#####
+#####################.#####
+####.....#######......#####
+####.....#######.##########
+####..#..#######.##########
+####.....#######.##########
+####.....##################
+###############...#########
+####.##########...#########
+####.##########...#########
+###...#########.>.#########
+###.#.#########...#########
+###...#####################
+####.####.....#.###......##
+####.###........###......##
+####.##...?.?...###......##
+####.##..??.??..###......##
+####..#.........###########
+#####.#..??.??.......?..###
+#####.#...?.?...........###
+########.......##..###..###
+#########.....###..###..###
+#################..###..###
+##########......#.......###
+##########......#.......###
+##########......###########
+##########..###############
+##########......###########
+##########......###########
+###########################
+###########################
+JOGADOR andar=5 nome=4 nivel=6 vida=45 turnos=156 mortos=18 dado=277 tomado=29 mortes=0 itens=1 ouro=479 seg=4
+EVENTO andar 6 (4a): comeu ração
+EVENTO andar 6 (4a): leu Teleporte para fugir de Besta Tóxica
+EVENTO andar 6 (4a): MORREU (nível 6, perto de enxame de moscas, fazendo luta com Barata, Swarm Swarm PactCopy Log chão:1)
+EVENTO andar 6 (4a): MORREU (nível 6, perto de Besta Tóxica, fazendo luta com Besta Tóxica, ToxicFrog PactCopy Log chão:29)
+EVENTO andar 6 (4a): usou o poder Onda de Impacto pela primeira vez
+JOGADOR andar=6 nome=4a nivel=7 vida=50 turnos=192 mortos=17 dado=233 tomado=37 mortes=2 itens=0 ouro=479 seg=3
+JOGADOR andar=7 nome=4b nivel=7 vida=50 turnos=106 mortos=5 dado=112 tomado=0 mortes=0 itens=0 ouro=479 seg=1
+EVENTO andar 8 (4c): MORREU (nível 7, perto de enxame de moscas, fazendo luta com enxame de moscas, Swarm Swarm PactCopy Swarm Swarm PactCopy Swarm Log Burning chão:1)
+EVENTO andar 8 (4c): MORREU (nível 7, perto de piranha gigante, fazendo luta com piranha gigante, Piranha PactCopy PactCopy Log chão:29)
+EVENTO andar 8 (4c): desmontou itens: +2 fragmentos (tem 2)
+EVENTO andar 8 (4c): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 8 (4c): mochila (10/41): WandOfBlastWave Ankh Ankh Ankh Ankh Stylus TrinketCatalyst Fragments Waterskin VelvetPouch(3) fome=450
+EVENTO andar 8 (4c): comeu ração
+EVENTO andar 8 (4c): bebeu poção da força
+EVENTO andar 8 (4c): melhorou armadura de pano para +1
+EVENTO andar 8 (4c): voltou à aldeia com as pedras rúnicas
+JOGADOR andar=8 nome=4c nivel=8 vida=55 turnos=182 mortos=34 dado=659 tomado=77 mortes=2 itens=15 ouro=685 seg=6
 EVENTO andar 1 (Town): voltou para um andar já visitado
-EVENTO andar 1 (Town): TRAVOU (não achou a escada para 3): desce pela escada
-MAPA andar 1 (32x32) herói em 564
+EVENTO andar 1 (Town): melhorou cajado do míssil mágico para +2
+EVENTO andar 1 (Town): vendeu armadura de couro por 40
+EVENTO andar 1 (Town): comprou ração pequena por 50
+EVENTO andar 1 (Town): comprou ração pequena por 50
+EVENTO andar 1 (Town): comprou maçã verde por 25
+EVENTO andar 1 (Town): comprou poção da cura por 150
+EVENTO andar 1 (Town): TRAVOU (não achou a escada para 4d): desce pela escada
+MAPA andar 1 (32x32) herói em 532
 ################################
 ################################
 ########....############..#...##
@@ -37,8 +157,8 @@ MAPA andar 1 (32x32) herói em 564
 #####..#...#...................#
 ###....#...##..................#
 ###....#####...................#
-###............................#
 ###.................@..........#
+###............................#
 #.................#######......#
 #.................#.....#......#
 #.................#.....#......#
@@ -53,164 +173,86 @@ MAPA andar 1 (32x32) herói em 564
 #####.....#...##################
 ################################
 ################################
-JOGADOR andar=1 nome=Town nivel=2 vida=25 turnos=31 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=0
-EVENTO andar 4 (3): MORREU (nível 2, perto de sewer crab, fazendo luta com sewer crab, Crab PactCopy PactCopy Swarm Log chão:29)
-EVENTO andar 4 (3): MORREU (nível 3, perto de swarm of flies, fazendo luta com swarm of flies, PactCopy PactCopy Swarm Swarm Log chão:29)
-EVENTO andar 4 (3): colocou ring of tenacity
-EVENTO andar 4 (3): MORREU (nível 3, perto de slime, fazendo luta com slime, Slime Log Tenacity chão:1)
-EVENTO andar 4 (3): MORREU (nível 3, perto de slime, fazendo luta com slime, PactCopy Slime ToxicFrog Log Tenacity chão:1)
-EVENTO andar 4 (3): comeu ration of food
-EVENTO andar 4 (3): MORREU (nível 3, perto de Besta Tóxica, fazendo luta com Besta Tóxica, PactCopy ToxicFrog Log Tenacity chão:1)
-EVENTO andar 4 (3): melhorou staff of magic missile para +1
-JOGADOR andar=4 nome=3 nivel=4 vida=35 turnos=198 mortos=21 dado=249 tomado=55 mortes=5 itens=5 ouro=116 seg=5
-EVENTO andar 5 (4): MORREU (nível 4, perto de giant piranha, fazendo luta com giant piranha, Piranha Log Tenacity chão:14)
-EVENTO andar 5 (4): MORREU (nível 4, perto de giant piranha, fazendo luta com giant piranha, PactCopy Piranha Log Tenacity chão:14)
-EVENTO andar 5 (4): MORREU (nível 4, perto de giant piranha, fazendo luta com giant piranha, PactCopy Piranha PactCopy Log Tenacity chão:14)
-EVENTO andar 5 (4): usou a Runa de Teleporte (1ª vez)
-EVENTO andar 5 (4): usou a Runa de Teleporte (2ª vez)
-EVENTO andar 5 (4): MORREU (nível 5, perto de slime, fazendo luta com slime, Slime PactCopy ArmoredCrab Log Tenacity chão:2)
-EVENTO andar 5 (4): MORREU (nível 5, perto de Caranguejo Couraçado, fazendo luta com Caranguejo Couraçado, PactCopy ArmoredCrab Log Tenacity chão:2)
-EVENTO andar 5 (4): melhorou cloth armor para +1
-JOGADOR andar=5 nome=4 nivel=5 vida=40 turnos=199 mortos=12 dado=184 tomado=72 mortes=5 itens=3 ouro=116 seg=6
-EVENTO andar 6 (4a): jogou potion of liquid flame em slime
-EVENTO andar 6 (4a): MORREU (nível 6, perto de ninguém, fazendo pegar item, Log Tenacity Burning chão:9)
-EVENTO andar 6 (4a): usou a Runa de Teleporte (3ª vez)
-EVENTO andar 6 (4a): comeu ration of food
-EVENTO andar 6 (4a): melhorou staff of magic missile para +2
-EVENTO andar 6 (4a): MORREU (nível 6, perto de wraith, fazendo luta com wraith, TormentedSpirit PactCopy Wraith PactCopy PactCopy Wraith Log Tenacity chão:2)
-JOGADOR andar=6 nome=4a nivel=6 vida=45 turnos=161 mortos=23 dado=198 tomado=45 mortes=2 itens=11 ouro=592 seg=6
-EVENTO andar 7 (4b): jogou potion of paralytic gas em slime
-EVENTO andar 7 (4b): bebeu potion of experience
-EVENTO andar 7 (4b): TRAVOU (não achou a escada para 4c): desce pela escada
-MAPA andar 7 (32x32) herói em 247
-################################
-################################
-################################
-################################
-################################
-################################
-################################
-###.#..................@....####
-###.#.#######.###.#########.####
-###.#.#.....#.#...#...#.....####
-###...#.#####.###.#.#.##########
-###.#...#.....#.....#.......####
-###.##..#.###.#.###########.####
-###.....#...#.#.#.....#...#.####
-###.#######.###.#####.#.#.#.####
-###.#...#.#...#.....#.#.#...####
-###.#.#.#.###.#####.#.#.###.####
-###...#.#...#.......#.#...#.####
-#######.#.#.##.######.###.#Z####
-###.......#.....#.....#...#.####
-###.#####.#####.###.###.###.####
-###.......#.........#...#...####
-###.#####.###########.###.######
-###...#.#.............#...#.####
-#####.#.###############.###.####
-###<..#.....................####
-################################
-################################
-################################
-################################
-################################
-################################
-JOGADOR andar=7 nome=4b nivel=7 vida=50 turnos=145 mortos=7 dado=133 tomado=0 mortes=0 itens=10 ouro=683 seg=2
-EVENTO andar 8 (4c): comeu ration of food
-EVENTO andar 8 (4c): usou o poder Onda de Impacto pela primeira vez
-EVENTO andar 8 (4c): ABRIU porta trancada
-EVENTO andar 8 (4c): TRAVOU (não conseguiu chegar à escada (alvo 523, herói em 790)): desce pela escada
-MAPA andar 8 (26x38) herói em 790
-##########################
-##########################
-#############..###########
-#####.......#..###########
-####.......##?.#....######
-###...?.?...#??#....######
-###..??.??..####..<.######
-###.........####....######
-###..??.??..##############
-###...?.?...#..........###
-###........##..........###
-###.#.....###..........###
-######....###..........###
-###.##?.....#..........###
-###.##......#..........###
-##..##..##..#..........###
-##.###......#..........###
-##.###.?....#..........###
-#############..........###
-##...#####################
-##.>.#########.######.####
-##...#######...######.####
-############.#######..####
-###.####.....#######.#####
-###........#########.#####
-##########.###############
-##########.#########.#####
-##########.######.......##
-#################.......##
-#####........####.......##
-#####.....@..####.......##
-#################.......##
-#####...#....#############
-#####...#....#############
-#####...#....#############
-#####...#....#############
-##########################
-##########################
-JOGADOR andar=8 nome=4c nivel=8 vida=55 turnos=226 mortos=29 dado=566 tomado=6 mortes=0 itens=0 ouro=683 seg=9
-EVENTO andar 9 (4d): comeu ration of food
-EVENTO andar 9 (4d): ABRIU porta trancada
-EVENTO andar 9 (4d): desmontou itens: +22 fragmentos (tem 22)
-EVENTO andar 9 (4d): FORJOU cloth armor para Raro
-JOGADOR andar=9 nome=4d nivel=8 vida=55 turnos=194 mortos=24 dado=483 tomado=1 mortes=0 itens=6 ouro=683 seg=9
-EVENTO andar 10 (4e): comeu ration of food
-EVENTO andar 10 (4e): TRAVOU (não conseguiu chegar à escada (alvo 732, herói em 511)): desce pela escada
-MAPA andar 10 (38x38) herói em 511
-######################################
-######################################
-#########......#######################
-#########......#..####################
-#########..##..##......######.......##
-#########..##..#######......#.......##
-#########..##..############.#.......##
-######..#......############.#.<.....##
-######.##......############.#.......##
-#####..####################.#.......##
-#####.################################
-#####.#########...#....?......########
-###############.#.#...........########
-####...###....#..@#.....????..########
-####...#...########...?????...########
-####...############...??????..########
-####...#.....######..???????..########
-####...#.....######..???????..########
-########.#...######...?????...########
-########..>..#....#...?????...########
-########.....#???.#..?.?..?...########
-########.....#???.#...........########
-########.....#???.#...........########
-########.....#.??.####################
-##############....####################
-##############.#.?####################
-##############...?##.......###########
-##############.?..#..##.##.###########
-####################.#...#.###########
-########...#...#####.......###########
-########...#...#####.#...#.###########
-########...#...#####.##.##.###########
-########...#...#####.......###########
-########...#...#######################
-########.......#######################
-########.......#######################
-######################################
-######################################
-JOGADOR andar=10 nome=4e nivel=9 vida=60 turnos=270 mortos=31 dado=613 tomado=7 mortes=0 itens=3 ouro=904 seg=12
-EVENTO andar 11 (4f): comeu ration of food
-JOGADOR andar=11 nome=4f nivel=9 vida=60 turnos=322 mortos=45 dado=1014 tomado=36 mortes=0 itens=0 ouro=1153 seg=11
+JOGADOR andar=1 nome=Town nivel=8 vida=55 turnos=33 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=450 seg=0
+EVENTO andar 9 (4d): bebeu Poção de Cura com 7/55 contra Besta Tóxica
+EVENTO andar 9 (4d): bebeu poção da força
+EVENTO andar 9 (4d): trocou de armadura: armadura de pano -> armadura de couro +1
+EVENTO andar 9 (4d): trocou de armadura: armadura de couro -> armadura de couro de corrosão +1
+EVENTO andar 9 (4d): usou a Runa de Teleporte (1ª vez)
+EVENTO andar 9 (4d): usou a Runa de Teleporte (2ª vez)
+EVENTO andar 9 (4d): usou a Runa de Teleporte (3ª vez)
+EVENTO andar 9 (4d): jogou poção de gás tóxico em Vaga-lume
+EVENTO andar 9 (4d): trocou de armadura: armadura de couro de corrosão -> armadura de couro +1
+EVENTO andar 9 (4d): comeu salgado
+EVENTO andar 9 (4d): jogou poção de gás tóxico em enxame de moscas
+JOGADOR andar=9 nome=4d nivel=8 vida=55 turnos=169 mortos=23 dado=490 tomado=39 mortes=0 itens=35 ouro=450 seg=4
+EVENTO andar 10 (4e): jogou poção de gás tóxico em Vaga-lume
+EVENTO andar 10 (4e): jogou poção da chama líquida em Vaga-lume
+EVENTO andar 10 (4e): trocou de armadura: armadura de couro de deslocamento -> armadura de couro de corrosão +1
+EVENTO andar 10 (4e): o jogo não deixou usar armadura de couro de corrosão
+EVENTO andar 10 (4e): jogou poção de gás paralítico em Vaga-lume
+EVENTO andar 10 (4e): jogou poção de gás paralítico em Vaga-lume
+EVENTO andar 10 (4e): jogou poção gélida em Vaga-lume
+EVENTO andar 10 (4e): usou pergaminho da retribuição contra Vaga-lume
+EVENTO andar 10 (4e): trocou de arma: cajado do míssil mágico -> bastão +2
+EVENTO andar 10 (4e): melhorou armadura de couro para +2
+EVENTO andar 10 (4e): TRAVOU (não conseguiu chegar à escada (alvo 1425, herói em 1137)): desce pela escada
+MAPA andar 10 (33x50) herói em 1137
+#################################
+#################################
+######################......#####
+######################......#####
+######################......#####
+################.....#......#####
+###############......#......#####
+###############......#.<....#####
+################.....#......#####
+#################################
+##########.....######?.#....#####
+##########.....######?.#....#####
+##########..#..######?.#....#####
+##########.....######?.#....#####
+##########.....#.####?.#....#####
+##########.....#.####?.#....#####
+#################################
+###########.............##.######
+###########.............#..######
+###########..?.?.?..?...#.#######
+###########...???????...#.#######
+###########...????????..#.#######
+###########...????????..#########
+###########...????????..#########
+###########...???????...#########
+###########..????????...#########
+###########...???????...#########
+#########.#..????????...#########
+########..#...???????...#########
+########.##...????......#########
+########.##.............#########
+######....#.............#########
+######.##########################
+######.########.#################
+###############@#################
+###......###....#################
+###......###.####################
+###..##..###.####################
+###..##..###.####################
+###......###.####################
+###......###.####################
+#####....#...####################
+#####.#..#.######################
+#####.>..#.######################
+#####....#.######################
+#####....########################
+#####....########################
+#####....########################
+#################################
+#################################
+JOGADOR andar=10 nome=4e nivel=9 vida=60 turnos=237 mortos=26 dado=758 tomado=8 mortes=0 itens=26 ouro=887 seg=5
+EVENTO andar 11 (4f): comeu salgado
+JOGADOR andar=11 nome=4f nivel=10 vida=65 turnos=134 mortos=22 dado=706 tomado=2 mortes=0 itens=2 ouro=887 seg=5
 EVENTO andar 12 (4g): TRAVOU (não achou a escada para 4h): desce pela escada
-MAPA andar 12 (32x32) herói em 390
+MAPA andar 12 (32x32) herói em 747
 ################################
 ################################
 ################################
@@ -218,100 +260,133 @@ MAPA andar 12 (32x32) herói em 390
 ################################
 ################################
 ################################
-######.#########################
-####....########################
-####....###.....##.......#######
-####....###..............#######
-####....###.....#........#######
-####..@.#####.###.#.############
-######.######.###.#.############
-######.######.#.....############
-######.#....#.#.....############
-######.#....#.#.....############
-######........###.#.############
-######......#####.#.############
-######..########..Z.<.##########
-######..########......##########
-######..########......##########
-####.......#####......##########
-####.......#####......##########
+#####.##########################
+###....######......#############
+###.........................####
+###....######..........#....####
+###....######......###.#....####
+###....######.########.###.#####
+#####.#######.########.###.#####
+#####.#######.########.###.#####
+#####.#.......########.###.#####
+#####.#.......########.###.#####
+#####.........#####..<...#.#####
+#####.#.......#####......#.#####
+#####.####.##.#####........#####
+#####.####.##.#####.Z....#######
+###....###.......##......#######
+###....###.......###############
+###....###.@.....###############
+##########.......###############
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+JOGADOR andar=12 nome=4g nivel=10 vida=65 turnos=48 mortos=7 dado=189 tomado=0 mortes=0 itens=0 ouro=887 seg=1
+EVENTO andar 13 (4h): leu Remover Maldição
+EVENTO andar 13 (4h): desmontou itens: +48 fragmentos (tem 60)
+EVENTO andar 13 (4h): FORJOU armadura de couro para Raro
+EVENTO andar 13 (4h): ALQUIMIA: fez carne cozida
+EVENTO andar 13 (4h): ALQUIMIA: fez carne cozida
+EVENTO andar 13 (4h): comeu ração pequena
+EVENTO andar 13 (4h): TRAVOU (não conseguiu chegar à escada (alvo 515, herói em 348)): desce pela escada
+MAPA andar 13 (34x42) herói em 348
+##################################
+##################################
+############......################
+############...........###########
+############..##.......###########
+############..##.....?.###########
+############..##.......###########
+############......?....#.#########
+#########..#......######.#########
+#########.##############?.########
+#######.@.###############.########
+#######.#....############.########
+#######.####..###########.########
+##......#################.########
+##......#####.......#####.########
+##...>..#####.......#####.########
+##......#####.......#####......###
+##......#####.......##########.###
+##....?.#####.......##########.###
+##......#####.......##########.###
+##.?...?######################.###
+##....?.######################.###
+##......######################.###
+##.....?####################...###
+##..##..####################.#####
+##..##?.##############...###.#####
+##......#############....#########
+##......#############....#.?...###
+#####################....#.<?..###
+######.##############....#...?.###
+######.###################.....###
+######.....###############.....###
+##########.#######################
+##########.#########....#...######
+##########.#########....##########
+##########.......###....##########
+################...#....##########
+####################....##########
+####################....##########
+####################...?##########
+##################################
+##################################
+JOGADOR andar=13 nome=4h nivel=11 vida=70 turnos=171 mortos=14 dado=338 tomado=11 mortes=0 itens=26 ouro=1145 seg=4
+EVENTO andar 14 (4i): TRAVOU (não conseguiu chegar à escada (alvo 965, herói em 847)): desce pela escada
+MAPA andar 14 (32x36) herói em 847
+################################
+################################
+##################???###########
+##################???###########
+##################???###########
+##################???###########
+##################???###########
+##################???###########
+##################.........#####
+##############.....??###########
+#########################.....##
+###########......#......#.....##
+#########.......##....<.#.....##
+#########..?.?..##......#.....##
+########..??.??..#......#.....##
+########..?...?..#......#.....##
+########....#....#......########
+##.....#..?...?..#......########
+##.....#..??.??..###############
+##.....##..?.?..........########
+##.....#.........?......########
+##.....####...##........########
+##################......########
+######.##??.??##.#......########
+#####..##?.......#......########
+#####.###?.???#.################
+###############@################
+####.......####..#.#############
+####.......#######...###########
+####.......#######...###########
+####.>.....#######...###########
+####.......#####################
+####.......#####################
 ####.......#####################
 ################################
 ################################
-################################
-################################
-################################
-################################
-################################
-JOGADOR andar=12 nome=4g nivel=10 vida=65 turnos=74 mortos=11 dado=226 tomado=0 mortes=0 itens=20 ouro=1174 seg=4
-EVENTO andar 13 (4h): jogou potion of frost em giant piranha
-EVENTO andar 13 (4h): comeu pasty
-EVENTO andar 13 (4h): bebeu potion of strength
-JOGADOR andar=13 nome=4h nivel=11 vida=70 turnos=345 mortos=19 dado=362 tomado=29 mortes=0 itens=19 ouro=1495 seg=8
-EVENTO andar 14 (4i): comeu pasty
-EVENTO andar 14 (4i): subclasse COMMANDER
-EVENTO andar 14 (4i): ABRIU porta trancada
-EVENTO andar 14 (4i): ABRIU porta trancada
-EVENTO andar 14 (4i): desmontou itens: +10 fragmentos (tem 17)
-EVENTO andar 14 (4i): ALQUIMIA: fez stewed meat
-EVENTO andar 14 (4i): ALQUIMIA: fez stewed meat
-JOGADOR andar=14 nome=4i nivel=12 vida=75 turnos=282 mortos=14 dado=314 tomado=12 mortes=0 itens=2 ouro=1711 seg=9
-EVENTO andar 15 (4j): comprou elixir of might por 450
-EVENTO andar 15 (4j): comprou hand axe por 600
-EVENTO andar 15 (4j): trocou de arma: staff of magic missile -> hand axe +2
-EVENTO andar 15 (4j): comeu pasty
-JOGADOR andar=15 nome=4j nivel=12 vida=75 turnos=146 mortos=10 dado=205 tomado=1 mortes=0 itens=20 ouro=989 seg=6
-EVENTO andar 16 (4k): leu Mapeamento
-EVENTO andar 16 (4k): melhorou cloth armor para +2
-EVENTO andar 16 (4k): TRAVOU (não conseguiu chegar à escada (alvo 843, herói em 1063)): desce pela escada
-MAPA andar 16 (27x43) herói em 1063
-###########################
-###########################
-################.......####
-################.......####
-################.......####
-################.......####
-###########?..##.......####
-###########.#..#....<..####
-#########.....##.......####
-###########################
-#######......#####.......##
-#######......#####.......##
-#######..##..#####..###..##
-#######..##..#####..###..##
-#######......#####..###..##
-#######......#####.......##
-########.....#####.......##
-########.......############
-########.......##...#######
-########..###..##.#########
-########..###..#..#########
-########.......############
-####...#.......############
-###########################
-###...######.##############
-###......###.##############
-###......###.##############
-###......###.##############
-######...###.##############
-############.##############
-#####...####.##############
-#####.>.##...##############
-#####...#..#.##############
-#####...####.##############
-#####...#..?.##############
-###########.###############
-##......###################
-##......##....#############
-##...#.?##.??.#############
-##......##@?..#############
-##......##....#############
-###########################
-###########################
-JOGADOR andar=16 nome=4k nivel=12 vida=75 turnos=117 mortos=8 dado=176 tomado=0 mortes=0 itens=5 ouro=989 seg=4
-EVENTO andar 17 (4l): usou scroll of mirror image contra slime
+JOGADOR andar=14 nome=4i nivel=11 vida=70 turnos=99 mortos=10 dado=214 tomado=1 mortes=0 itens=1 ouro=1145 seg=2
+EVENTO andar 15 (4j): subclasse COMMANDER
+EVENTO andar 15 (4j): bebeu Poção de Cura com 20/75 contra caranguejo de esgoto
+EVENTO andar 15 (4j): comeu ração pequena
+EVENTO andar 15 (4j): comprou elixir de poder por 450
+JOGADOR andar=15 nome=4j nivel=12 vida=75 turnos=101 mortos=10 dado=219 tomado=82 mortes=0 itens=18 ouro=903 seg=2
+EVENTO andar 16 (4k): colocou anel dos elementos
+EVENTO andar 16 (4k): bebeu Invisibilidade para fugir de Caranguejo-Violinista
+EVENTO andar 16 (4k): comeu maçã verde
+JOGADOR andar=16 nome=4k nivel=12 vida=75 turnos=110 mortos=8 dado=183 tomado=44 mortes=0 itens=9 ouro=903 seg=2
 EVENTO andar 17 (4l): TRAVOU (não achou a escada para 4m): desce pela escada
-MAPA andar 17 (32x32) herói em 494
+MAPA andar 17 (32x32) herói em 681
 ################################
 ################################
 ################################
@@ -319,24 +394,23 @@ MAPA andar 17 (32x32) herói em 494
 ################################
 ################################
 ################################
-###########.####################
-#########....###################
-#########....###################
-#########....###################
-#########....######.....########
-#########....######.....########
-###########.#######.....########
-###########.#########.##########
-####....##....@..####.##########
-####....##.......####.##########
-####....##.......####.##########
-####....###.#.#######.##########
-####....###.#.#######.##########
-######.####.#.##.......#########
-######.####.#..........#########
-######.#.....###.......#########
-######....Z<.###################
-########.....###################
+#########.######################
+#########.######################
+#######....###....##############
+#######.....................####
+#######.....##..............####
+###########.##....####......####
+###########.####.########.######
+###########.####.########.######
+########....##......#####.######
+########............##......####
+########....##......##......####
+##########..##......##...<..####
+##########..##########.Z....####
+##########..####################
+########.@....##################
+########......##################
+########......##################
 ################################
 ################################
 ################################
@@ -344,21 +418,25 @@ MAPA andar 17 (32x32) herói em 494
 ################################
 ################################
 ################################
-JOGADOR andar=17 nome=4l nivel=12 vida=75 turnos=46 mortos=4 dado=92 tomado=0 mortes=0 itens=3 ouro=989 seg=2
-EVENTO andar 18 (4m): comeu pasty
-EVENTO andar 18 (4m): ABRIU porta trancada
-EVENTO andar 18 (4m): ABRIU porta trancada
-JOGADOR andar=18 nome=4m nivel=12 vida=75 turnos=165 mortos=13 dado=393 tomado=0 mortes=0 itens=16 ouro=1581 seg=4
-JOGADOR andar=19 nome=4n nivel=12 vida=75 turnos=146 mortos=10 dado=193 tomado=0 mortes=0 itens=3 ouro=1696 seg=3
-EVENTO andar 20 (4o): bebeu Poção de Cura com 3/75 contra Black Mamba
-EVENTO andar 20 (4o): bebeu Invisibilidade para fugir de Black Mamba
-EVENTO andar 20 (4o): comeu pasty
-JOGADOR andar=20 nome=4o nivel=12 vida=75 turnos=214 mortos=12 dado=235 tomado=98 mortes=0 itens=0 ouro=1897 seg=5
-EVENTO andar 21 (4p): jogou potion of frost em Firefly
-JOGADOR andar=21 nome=4p nivel=12 vida=75 turnos=98 mortos=8 dado=186 tomado=0 mortes=0 itens=3 ouro=1897 seg=2
-EVENTO andar 22 (4q): leu Mapeamento
+################################
+JOGADOR andar=17 nome=4l nivel=12 vida=75 turnos=36 mortos=4 dado=94 tomado=11 mortes=0 itens=0 ouro=903 seg=1
+EVENTO andar 18 (4m): comeu maçã verde
+JOGADOR andar=18 nome=4m nivel=12 vida=75 turnos=82 mortos=7 dado=107 tomado=0 mortes=0 itens=0 ouro=903 seg=2
+EVENTO andar 19 (4n): jogou poção de gás tóxico em Vaga-lume
+EVENTO andar 19 (4n): jogou poção da chama líquida em Vaga-lume
+EVENTO andar 19 (4n): usou pergaminho da imagem espelhada contra Vaga-lume
+EVENTO andar 19 (4n): comeu carne misteriosa
+EVENTO andar 19 (4n): bebeu poção de experiência
+JOGADOR andar=19 nome=4n nivel=13 vida=80 turnos=144 mortos=9 dado=201 tomado=2 mortes=0 itens=14 ouro=1448 seg=3
+EVENTO andar 20 (4o): jogou poção da chama líquida em Vaga-lume
+EVENTO andar 20 (4o): comeu carne misteriosa
+EVENTO andar 20 (4o): usou a Runa de Teleporte (25ª vez)
+JOGADOR andar=20 nome=4o nivel=13 vida=80 turnos=188 mortos=10 dado=223 tomado=0 mortes=0 itens=2 ouro=1533 seg=2
+EVENTO andar 21 (4p): comeu carne misteriosa
+EVENTO andar 21 (4p): leu Remover Maldição
+JOGADOR andar=21 nome=4p nivel=13 vida=80 turnos=127 mortos=21 dado=250 tomado=82 mortes=0 itens=2 ouro=1948 seg=3
 EVENTO andar 22 (4q): TRAVOU (não achou a escada para 4r): desce pela escada
-MAPA andar 22 (32x32) herói em 467
+MAPA andar 22 (32x32) herói em 327
 ################################
 ################################
 ################################
@@ -369,11 +447,11 @@ MAPA andar 22 (32x32) herói em 467
 ################################
 ################################
 ################################
-####........................####
+####...@....................####
 ####..#....#........#....#..####
 ####........................####
 ####........................####
-####...............@........####
+####........................####
 ####........................####
 ####........................####
 ####........................####
@@ -391,36 +469,76 @@ MAPA andar 22 (32x32) herói em 467
 ################################
 ################################
 ################################
-JOGADOR andar=22 nome=4q nivel=12 vida=75 turnos=13 mortos=2 dado=30 tomado=0 mortes=0 itens=0 ouro=1897 seg=0
-EVENTO andar 23 (4r): comeu ração de suprimento
-EVENTO andar 23 (4r): usou a Runa de Teleporte (25ª vez)
-JOGADOR andar=23 nome=4r nivel=13 vida=80 turnos=109 mortos=10 dado=229 tomado=5 mortes=0 itens=3 ouro=1897 seg=3
-EVENTO andar 24 (4s): jogou potion of toxic gas em swarm of flies
-EVENTO andar 24 (4s): jogou potion of paralytic gas em swarm of flies
-EVENTO andar 24 (4s): ABRIU porta trancada
-EVENTO andar 24 (4s): desmontou itens: +23 fragmentos (tem 40)
-EVENTO andar 24 (4s): FORJOU hand axe para Raro
-EVENTO andar 24 (4s): comeu ração de suprimento
-JOGADOR andar=24 nome=4s nivel=13 vida=80 turnos=175 mortos=19 dado=412 tomado=0 mortes=0 itens=26 ouro=2729 seg=6
-EVENTO andar 25 (4t): usou o poder Exército pela primeira vez
-EVENTO andar 25 (4t): comprou scroll of upgrade por 600
-EVENTO andar 25 (4t): comprou leather armor por 600
-EVENTO andar 25 (4t): melhorou hand axe para +3
-EVENTO andar 25 (4t): mochila cheia: largou quarterstaff
-EVENTO andar 25 (4t): mochila cheia: largou leather armor
-EVENTO andar 25 (4t): trocou de armadura: cloth armor -> leather armor +2
-EVENTO andar 25 (4t): ABRIU porta trancada
-EVENTO andar 25 (4t): comeu ração de suprimento
-JOGADOR andar=25 nome=4t nivel=13 vida=80 turnos=183 mortos=12 dado=281 tomado=4 mortes=0 itens=13 ouro=1909 seg=8
-EVENTO andar 26 (4z0): jogou potion of frost em Undead Gnoll
-EVENTO andar 26 (4z0): mochila cheia: largou cloth armor
-EVENTO andar 26 (4z0): bebeu potion of strength
-EVENTO andar 26 (4z0): colocou ring of might
-JOGADOR andar=26 nome=4z0 nivel=13 vida=89 turnos=175 mortos=14 dado=253 tomado=4 mortes=0 itens=6 ouro=2039 seg=5
-EVENTO andar 27 (5): jogou potion of paralytic gas em swarm of flies
-EVENTO andar 27 (5): comeu ração de suprimento
+JOGADOR andar=22 nome=4q nivel=13 vida=80 turnos=42 mortos=4 dado=34 tomado=0 mortes=0 itens=0 ouro=1948 seg=0
+EVENTO andar 23 (4r): comeu carne grelhada
+EVENTO andar 23 (4r): desmontou itens: +4 fragmentos (tem 49)
+EVENTO andar 23 (4r): TRAVOU (não conseguiu chegar à escada (alvo 827, herói em 850)): desce pela escada
+MAPA andar 23 (40x43) herói em 850
+########################################
+########################################
+###############.....####################
+###############.....####################
+###############..#..####################
+###############..#..####################
+##.....########..#..####################
+##..<..########..#..####################
+##.....#......#.....####################
+##.....########.....####################
+##.....########.....####################
+##.....#####???.?????????###############
+############?.......?...?###############
+####?..#####?...........?###############
+####??.....#........?...?###############
+####???????#?????????.???###############
+####???????#?...?...?...?###############
+########???#?...?...?...?###############
+########???#?.......?...?.........######
+############?...?.................######
+#########..#?...?...?...?..>......######
+########..@#??.??????...?.........#.####
+########...#........?...?##########.####
+########...#?.......?....##########.####
+########...#?.??.???????.##########.####
+########...########################.####
+########...##.##.######...##############
+#############.##..#####.#.####.......###
+#############..##.#####...####.......###
+##############..........#....#..###..###
+##############.###############..###..###
+##############################..###..###
+##############......##########..###..###
+##############......##########.......###
+##############??????##.?????.#.......###
+##############......##???????###########
+##############......##??.?.??###########
+##############......##???????###########
+######################??.?.??###########
+######################???????###########
+######################.?????.###########
+########################################
+########################################
+JOGADOR andar=23 nome=4r nivel=13 vida=80 turnos=126 mortos=15 dado=333 tomado=19 mortes=0 itens=1 ouro=1948 seg=4
+EVENTO andar 24 (4s): trocou de arma: bastão irritante -> machadinha +1
+EVENTO andar 24 (4s): o jogo não deixou usar machadinha
+EVENTO andar 24 (4s): comeu carne grelhada
+JOGADOR andar=24 nome=4s nivel=14 vida=85 turnos=64 mortos=17 dado=458 tomado=12 mortes=0 itens=3 ouro=2352 seg=2
+EVENTO andar 25 (4t): trocou de arma: bastão irritante -> machadinha +1
+EVENTO andar 25 (4t): o jogo não deixou usar machadinha
+EVENTO andar 25 (4t): comprou Pergaminho do Aprimoramento por 600
+EVENTO andar 25 (4t): comprou anel da evasão por 1125
+EVENTO andar 25 (4t): comprou Fragmentos por 175
+EVENTO andar 25 (4t): melhorou bastão irritante para +3
+EVENTO andar 25 (4t): colocou anel da evasão
+JOGADOR andar=25 nome=4t nivel=14 vida=85 turnos=103 mortos=21 dado=578 tomado=53 mortes=0 itens=8 ouro=1363 seg=3
+EVENTO andar 26 (4z0): leu Mapeamento
+EVENTO andar 26 (4z0): comeu carne grelhada
+EVENTO andar 26 (4z0): jogou poção de gás paralítico em enxame de moscas
+EVENTO andar 26 (4z0): usou o poder Exército pela primeira vez
+EVENTO andar 26 (4z0): melhorou armadura de couro para +3
+EVENTO andar 26 (4z0): comeu carne grelhada
+JOGADOR andar=26 nome=4z0 nivel=14 vida=85 turnos=175 mortos=18 dado=533 tomado=21 mortes=0 itens=10 ouro=1927 seg=3
 EVENTO andar 27 (5): TRAVOU (não achou a escada para 6): desce pela escada
-MAPA andar 27 (32x32) herói em 711
+MAPA andar 27 (32x32) herói em 682
 ################################
 ################################
 ################################
@@ -428,24 +546,24 @@ MAPA andar 27 (32x32) herói em 711
 ################################
 ################################
 ################################
-####################.###########
-####################.###########
-##################.....#########
-########.....#####.....#########
-########.....#####.........#####
-########...............###.#####
-########.....#####.....###.#####
-##########.#######.#######.#####
-##########.#######.#######.#####
-##########.####......#####.#####
-##########.####......###....####
-#######.....................####
-#######.##.#######.#####....####
-######.....#######.#####....####
-######...Z.#####....####....####
-######<@...#####....############
-################....############
-################....############
+#####.##########################
+###.....##....##################
+###.....##....##################
+###.....##....#####......#######
+####.....................#######
+#####.######.######......#######
+#####.######.######......#######
+###.....###......##.############
+###..............##.############
+###.....###.........############
+###########......##.############
+###########..######.############
+###########..######.############
+###########..###Z......#########
+########..@...##......<#########
+########......##.......#########
+########......##################
+########......##################
 ################################
 ################################
 ################################
@@ -453,164 +571,76 @@ MAPA andar 27 (32x32) herói em 711
 ################################
 ################################
 ################################
-JOGADOR andar=27 nome=5 nivel=13 vida=89 turnos=75 mortos=9 dado=255 tomado=0 mortes=0 itens=0 ouro=2039 seg=1
+JOGADOR andar=27 nome=5 nivel=14 vida=85 turnos=48 mortos=10 dado=238 tomado=5 mortes=0 itens=0 ouro=1927 seg=1
 EVENTO andar 28 (6): foi ao povoado Carn Dubh
-JOGADOR andar=28 nome=6 nivel=13 vida=89 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=2039 seg=0
-EVENTO andar 0 (CarnDubh): aceitou missão de Morag, a Coveira (Inimigos derrotados: 0 de 25.)
-EVENTO andar 0 (CarnDubh): aceitou missão de Irmão Fergus (Você tem 1 de 1.)
-EVENTO andar 0 (CarnDubh): comprou scroll of upgrade por 600
+JOGADOR andar=28 nome=6 nivel=14 vida=85 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1927 seg=0
+EVENTO andar 0 (CarnDubh): aceitou missão de Brother Fergus (Você tem 0 de 1.)
+EVENTO andar 0 (CarnDubh): comprou elixir de poder por 450
 EVENTO andar 0 (CarnDubh): comprou Fragmentos por 175
-EVENTO andar 0 (CarnDubh): melhorou leather armor para +3
-EVENTO andar 0 (CarnDubh): CUMPRIU missão de Irmão Fergus
-EVENTO andar 0 (CarnDubh): voltou do povoado
-JOGADOR andar=0 nome=CarnDubh nivel=13 vida=89 turnos=57 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1264 seg=0
-EVENTO andar 28 (6): voltou para um andar já visitado
-EVENTO andar 28 (6): vendeu ring of sharpshooting por 150
-EVENTO andar 28 (6): comprou potion of healing por 300
-EVENTO andar 28 (6): comprou potion of healing por 300
-EVENTO andar 28 (6): mochila cheia: largou leather armor
-EVENTO andar 28 (6): mochila cheia: largou cloth armor
-EVENTO andar 28 (6): jogou potion of paralytic gas em skeleton
-EVENTO andar 28 (6): comeu maçã verde
-EVENTO andar 28 (6): comeu maçã verde
-EVENTO andar 28 (6): comeu maçã verde
-EVENTO andar 28 (6): ABRIU porta trancada
-EVENTO andar 28 (6): mochila cheia: largou dirk
-JOGADOR andar=28 nome=6 nivel=14 vida=94 turnos=328 mortos=16 dado=661 tomado=1 mortes=0 itens=8 ouro=814 seg=6
-EVENTO andar 29 (7): trocou de armadura: leather armor -> leather armor of multiplicity +3
-EVENTO andar 29 (7): trocou de armadura: leather armor of multiplicity -> leather armor +3
-EVENTO andar 29 (7): trocou de armadura: leather armor -> leather armor of multiplicity +3
-EVENTO andar 29 (7): comeu maçã verde
-EVENTO andar 29 (7): mochila cheia: largou mail armor of multiplicity
-EVENTO andar 29 (7): mochila cheia: largou glaive
-EVENTO andar 29 (7): trocou de armadura: leather armor of multiplicity -> leather armor +3
-EVENTO andar 29 (7): trocou de armadura: leather armor -> leather armor of multiplicity +3
-EVENTO andar 29 (7): trocou de armadura: leather armor of multiplicity -> leather armor +3
-EVENTO andar 29 (7): comeu mystery meat
-EVENTO andar 29 (7): mochila cheia: largou leather armor of multiplicity
-EVENTO andar 29 (7): jogou potion of paralytic gas em prison guard
-EVENTO andar 29 (7): desmontou itens: +71 fragmentos (tem 106)
-EVENTO andar 29 (7): FORJOU leather armor para Raro
-EVENTO andar 29 (7): FORJOU hand axe para Épico
-EVENTO andar 29 (7): FORJOU leather armor para Épico
-EVENTO andar 29 (7): ALQUIMIA: fez meat pie
+EVENTO andar 0 (CarnDubh): comeu carne grelhada
+EVENTO andar 0 (CarnDubh): trocou de arma: bastão irritante -> machadinha +1
+EVENTO andar 0 (CarnDubh): trocou de arma: machadinha -> bastão irritante +3
+EVENTO andar 0 (CarnDubh): situação: falar com Morag, the Gravedigger, alvo 291, herói em 472, vida 85/85, povoado: volta para 6
+EVENTO andar 0 (CarnDubh): comeu carne grelhada
+EVENTO andar 0 (CarnDubh): comeu carne grelhada
+EVENTO andar 0 (CarnDubh): situação: esperar, alvo 290, herói em 472, vida 85/85, povoado: volta para 6
+EVENTO andar 0 (CarnDubh): comeu carne grelhada
+EVENTO andar 0 (CarnDubh): situação: falar com Morag, the Gravedigger, alvo 290, herói em 472, vida 85/85, povoado: volta para 6
+EVENTO andar 0 (CarnDubh): comeu carne grelhada
+EVENTO andar 0 (CarnDubh): situação: falar com Morag, the Gravedigger, alvo 260, herói em 472, vida 85/85, povoado: volta para 6
+EVENTO andar 0 (CarnDubh): comeu ração
+EVENTO andar 0 (CarnDubh): situação: falar com Morag, the Gravedigger, alvo 322, herói em 472, vida 85/85, povoado: volta para 6
+EVENTO andar 0 (CarnDubh): situação: falar com Morag, the Gravedigger, alvo 290, herói em 472, vida 85/85, povoado: volta para 6
+EVENTO andar 0 (CarnDubh): comeu ração
+EVENTO andar 0 (CarnDubh): situação: esperar, alvo 290, herói em 472, vida 85/85, povoado: volta para 6
+EVENTO andar 0 (CarnDubh): lento: 8053 quadros, 4021 decisões, relógio 5253, pronto=true ação=- fazendo esperar alvo 261 herói em 472
+EVENTO andar 0 (CarnDubh): comeu ração
+EVENTO andar 0 (CarnDubh): situação: falar com Morag, the Gravedigger, alvo 291, herói em 472, vida 85/85, povoado: volta para 6
+EVENTO andar 0 (CarnDubh): TRAVOU (andar longo demais): desce pela escada
+MAPA andar 0 (30x24) herói em 472
+##############################
+#............................#
+#..<.........................#
+#.................#.#.#.#.#..#
+#............................#
+#.................#.#.#.#.#..#
+#.########...................#
+#.########........#.#.#.#.#..#
+#.#......#...................#
+#.#..#.#.#...................#
+#.#......#...................#
+#.#......#.#......#..........#
+#.########...................#
+#............................#
+#...................###.####.#
+#.########.#......#.##@...##.#
+#.##....##..........#......#.#
+#.#......#..........#......#.#
+#........#..........#......#.#
+#.#.................#......#.#
+#.###....#..........########.#
+#.########................>..#
+#............................#
+##############################
+JOGADOR andar=0 nome=CarnDubh nivel=14 vida=85 turnos=1567 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1302 seg=90
+EVENTO andar 29 (7): comeu ração
 EVENTO andar 29 (7): ABRIU porta trancada
-EVENTO andar 29 (7): mochila cheia: largou leather armor
-EVENTO andar 29 (7): mochila cheia: largou cloth armor
-EVENTO andar 29 (7): comeu ration of food
-EVENTO andar 29 (7): mochila cheia: largou leather armor of multiplicity
-EVENTO andar 29 (7): jogou potion of toxic gas em prison guard
-EVENTO andar 29 (7): mochila cheia: largou kunai
-EVENTO andar 29 (7): mochila cheia: largou displacing scimitar
-JOGADOR andar=29 nome=7 nivel=16 vida=105 turnos=444 mortos=16 dado=779 tomado=43 mortes=0 itens=35 ouro=1655 seg=10
-EVENTO andar 30 (8): foi ao povoado Carn Dubh
-JOGADOR andar=30 nome=8 nivel=16 vida=105 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1655 seg=0
-EVENTO andar 0 (CarnDubh): CUMPRIU missão de Morag, a Coveira
-EVENTO andar 0 (CarnDubh): mochila cheia: largou mail armor of multiplicity
-EVENTO andar 0 (CarnDubh): voltou do povoado
-JOGADOR andar=0 nome=CarnDubh nivel=16 vida=105 turnos=9 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1655 seg=0
-EVENTO andar 30 (8): voltou para um andar já visitado
-EVENTO andar 30 (8): melhorou hand axe para +4
-EVENTO andar 30 (8): TRAVOU (não conseguiu chegar à escada (alvo 1444, herói em 474)): desce pela escada
-MAPA andar 30 (52x38) herói em 474
-####################################################
-####################################################
-##############.......###############################
-##############.......###############################
-##############.......###############################
-##############.###...###############################
-##????.......#.#.#...###############################
-##????.#####.#.###...###############################
-##????.#####.#.......###########.??..###############
-##????@#######.......###########....?###############
-##????.#########.....###########???..###############
-##????.#########...........#####.????###############
-##????.#.......#...........#####?....###############
-########..<....#..#######..#########################
-########.......#..#..#..#..#.....#..........########
-########.......#..#..#..#..#.###.#..........########
-########.......#..#..#..#..#.#####..........########
-################..#..#..#..#######..........########
-################..#######..#######..........########
-########.......#...........#######..........########
-########.......#...........#######..........########
-########.......#########...#######..........########
-########.......#.?????##.......###..........########
-########...#...#.?????##.#...#.###..........########
-########.......#.??#??##.......###..........########
-########.......#.....?##.......#####################
-########.......#?#...###.#...#.######.....#.########
-################??...?##.......#....#...>.#.########
-################???#??###############.....#.########
-################??????###############.....#.########
-#####################################.....##########
-#####################################.....#...#...##
-#####################################.....#...#...##
-####################################################
-###########################################...#...##
-###########################################...#...##
-####################################################
-####################################################
-JOGADOR andar=30 nome=8 nivel=16 vida=105 turnos=49 mortos=0 dado=14 tomado=0 mortes=0 itens=0 ouro=1655 seg=3
-EVENTO andar 31 (9): jogou potion of toxic gas em prison guard
-EVENTO andar 31 (9): usou scroll of mirror image contra prison guard
-EVENTO andar 31 (9): ABRIU porta trancada
-EVENTO andar 31 (9): leu Remover Maldição
-EVENTO andar 31 (9): comeu ration of food
-EVENTO andar 31 (9): trocou de arma: wayward hand axe -> staff of magic missile +2
-EVENTO andar 31 (9): o jogo não deixou usar staff of magic missile
-EVENTO andar 31 (9): TRAVOU (não conseguiu chegar à escada (alvo 194, herói em 842)): desce pela escada
-MAPA andar 31 (35x45) herói em 842
-###################################
-###################################
-#################.....#############
-#################.....#############
-#################.....#############
-##########?????.#..>..#.....#######
-##########?????.#.....#.....#######
-##########?????.#.....#.....#######
-##########???...#.....#.....#######
-#############.#####################
-#############....####....##########
-################.#######.##########
-################.##################
-################.#.........########
-################.#....##...########
-##################....##...########
-##################.##......########
-##################.##...##.########
-##################......##.########
-#############........##....########
-#############.####.?.##....#.######
-##..#..#....#.####.........#.######
-##..#..#....######.....#####.######
-##..#.......###........#####.######
-##@.#.......###........#####.######
-##..####..#####..####..#...#.######
-##.....#....###..#..#..#...#.######
-##.....#....###..#..#..############
-##..#.......###..#..#..#.....######
-##..#.......###..#..#..#.....######
-##..#..#....###..####..#.....######
-###############........#.<...######
-###############........#.....######
-########################.....######
-###################################
-############################.....##
-############################.....##
-############################.....##
-############################.....##
-############################.....##
-############################.....##
-############################.....##
-############################.....##
-###################################
-###################################
-JOGADOR andar=31 nome=9 nivel=17 vida=111 turnos=225 mortos=7 dado=372 tomado=2 mortes=0 itens=4 ouro=1655 seg=7
-EVENTO andar 32 (9a): trocou de arma: wayward hand axe -> staff of magic missile +2
-EVENTO andar 32 (9a): o jogo não deixou usar staff of magic missile
+EVENTO andar 29 (7): leu pergaminho do terror contra Cópia de Sombra do Tengu
+EVENTO andar 29 (7): comeu ração
+JOGADOR andar=29 nome=7 nivel=16 vida=95 turnos=562 mortos=17 dado=863 tomado=136 mortes=0 itens=12 ouro=1589 seg=15
+EVENTO andar 30 (8): MORREU (nível 16, perto de mímico dourado, fazendo luta com mímico dourado, GoldenMimic PactCopy CustomMob Log Resistance Evasion Burning chão:9)
+EVENTO andar 30 (8): melhorou bastão para +4
+EVENTO andar 30 (8): comeu ração
+EVENTO andar 30 (8): bebeu poção da força
+JOGADOR andar=30 nome=8 nivel=17 vida=100 turnos=226 mortos=12 dado=601 tomado=53 mortes=1 itens=11 ouro=1699 seg=5
+EVENTO andar 31 (9): mochila cheia: largou espada curta ofuscante
+EVENTO andar 31 (9): mochila cheia: largou armadura de couro de espinhos
+EVENTO andar 31 (9): melhorou armadura de couro para +4
+EVENTO andar 31 (9): jogou poção da chama líquida em Mestre
+EVENTO andar 31 (9): jogou poção da chama líquida em Mestre
+JOGADOR andar=31 nome=9 nivel=18 vida=105 turnos=232 mortos=10 dado=440 tomado=45 mortes=0 itens=8 ouro=1699 seg=5
 EVENTO andar 32 (9a): TRAVOU (não achou a escada para 9b): desce pela escada
-MAPA andar 32 (32x32) herói em 398
+MAPA andar 32 (32x32) herói em 431
 ################################
 ################################
 ################################
@@ -623,8 +653,8 @@ MAPA andar 32 (32x32) herói em 398
 ################################
 ###############.################
 ##########...........###########
-##########....@......###########
 ##########...........###########
+##########.....@.....###########
 ###############.################
 ###############.################
 ###############.################
@@ -643,85 +673,66 @@ MAPA andar 32 (32x32) herói em 398
 ################################
 ################################
 ################################
-JOGADOR andar=32 nome=9a nivel=17 vida=111 turnos=65 mortos=4 dado=205 tomado=6 mortes=0 itens=1 ouro=1655 seg=2
-EVENTO andar 33 (9b): trocou de arma: wayward hand axe -> staff of magic missile +2
-EVENTO andar 33 (9b): o jogo não deixou usar staff of magic missile
-EVENTO andar 33 (9b): usou a Runa de Teleporte (50ª vez)
-EVENTO andar 33 (9b): comeu ration of food
-JOGADOR andar=33 nome=9b nivel=17 vida=111 turnos=147 mortos=9 dado=410 tomado=27 mortes=0 itens=1 ouro=1655 seg=4
-EVENTO andar 34 (9c): trocou de arma: wayward hand axe -> staff of magic missile +2
-EVENTO andar 34 (9c): o jogo não deixou usar staff of magic missile
-EVENTO andar 34 (9c): mochila cheia: largou leather armor of multiplicity
-EVENTO andar 34 (9c): desmontou itens: +15 fragmentos (tem 46)
-EVENTO andar 34 (9c): TRAVOU (não conseguiu chegar à escada (alvo 571, herói em 663)): desce pela escada
-MAPA andar 34 (24x40) herói em 663
-########################
-########################
-########??????##########
-########??????##########
-########??????##########
-########??????##########
-########??????##########
-##.....#.....?##########
-##.....#####.###########
-##..<..#...#.###########
-##.....#.?.#.###########
-##.....#...#.###########
-#####.##################
-#####..........#########
-#####..........#....####
-#####....##....#.....###
-#####....##....#.....###
-#####..##..##..#.....###
-#####..##..##..#.....###
-#####....##....#.....###
-#####....##....#.....###
-#####..........#########
-#####.................##
-################...>..##
-########.#######......##
-#################.######
-######..........#.######
-######.........@#.######
-######..######....######
-######..#....#..#...####
-######..#.......########
-######..#....#..#.....##
-######..######..#.....##
-######..........#.....##
-######..........#.....##
-#################.....##
-#################.....##
-#################.....##
-########################
-########################
-JOGADOR andar=34 nome=9c nivel=18 vida=116 turnos=243 mortos=15 dado=879 tomado=38 mortes=0 itens=8 ouro=1655 seg=8
-EVENTO andar 35 (9d): comprou elixir of might por 900
-EVENTO andar 35 (9d): comeu ration of food
-EVENTO andar 35 (9d): trocou de arma: wayward hand axe -> staff of magic missile +2
-EVENTO andar 35 (9d): o jogo não deixou usar staff of magic missile
-EVENTO andar 35 (9d): jogou potion of liquid flame em necromancer
-JOGADOR andar=35 nome=9d nivel=18 vida=116 turnos=209 mortos=15 dado=779 tomado=22 mortes=0 itens=9 ouro=907 seg=6
-EVENTO andar 36 (9e): jogou potion of toxic gas em Senhor dos Ossos
-EVENTO andar 36 (9e): jogou potion of liquid flame em necromancer
-EVENTO andar 36 (9e): jogou potion of liquid flame em necromancer
-EVENTO andar 36 (9e): trocou de arma: wayward hand axe -> staff of magic missile +2
-EVENTO andar 36 (9e): o jogo não deixou usar staff of magic missile
-EVENTO andar 36 (9e): leu Teleporte para fugir de skeleton
-EVENTO andar 36 (9e): leu scroll of terror contra skeleton
-EVENTO andar 36 (9e): comeu ration of food
-EVENTO andar 36 (9e): MORREU (nível 18, perto de wraith, fazendo luta com wraith, Wraith Wraith TormentedSpirit gás:Fire Log Tenacity Might Recharging Burning chão:9)
-EVENTO andar 36 (9e): MORREU (nível 18, perto de wraith, fazendo luta com wraith, Wraith TormentedSpirit Log Tenacity Might Recharging WaywardBuff chão:9)
-EVENTO andar 36 (9e): comeu ration of food
-EVENTO andar 36 (9e): bebeu potion of experience
-JOGADOR andar=36 nome=9e nivel=20 vida=128 turnos=495 mortos=41 dado=1769 tomado=250 mortes=2 itens=16 ouro=1626 seg=16
-EVENTO andar 37 (9f): jogou potion of frost em skeleton
-EVENTO andar 37 (9f): trocou de arma: wayward hand axe -> staff of magic missile +2
-EVENTO andar 37 (9f): o jogo não deixou usar staff of magic missile
-EVENTO andar 37 (9f): jogou potion of paralytic gas em necromancer
-EVENTO andar 37 (9f): comeu ration of food
+JOGADOR andar=32 nome=9a nivel=18 vida=105 turnos=26 mortos=4 dado=197 tomado=0 mortes=0 itens=0 ouro=1906 seg=0
+EVENTO andar 33 (9b): comeu ração
+EVENTO andar 33 (9b): MORREU (nível 18, perto de esqueleto, fazendo explorar, Log Resistance Evasion chão:14)
+EVENTO andar 33 (9b): MORREU (nível 18, perto de esqueleto, fazendo esperar, Log Resistance Evasion chão:14)
+EVENTO andar 33 (9b): MORREU (nível 18, perto de esqueleto, fazendo esperar, Log Resistance Evasion chão:14)
+JOGADOR andar=33 nome=9b nivel=18 vida=105 turnos=172 mortos=11 dado=590 tomado=149 mortes=3 itens=0 ouro=1906 seg=4
+EVENTO andar 34 (9c): comeu ração
+JOGADOR andar=34 nome=9c nivel=19 vida=110 turnos=178 mortos=12 dado=778 tomado=6 mortes=0 itens=0 ouro=2093 seg=4
+EVENTO andar 35 (9d): mochila cheia: largou armadura de malha
+EVENTO andar 35 (9d): jogou poção da chama líquida em necromante
+EVENTO andar 35 (9d): comprou Pergaminho do Aprimoramento por 1200
+EVENTO andar 35 (9d): melhorou bastão para +5
+EVENTO andar 35 (9d): usou a Runa de Teleporte (50ª vez)
+JOGADOR andar=35 nome=9d nivel=20 vida=115 turnos=257 mortos=25 dado=1470 tomado=39 mortes=0 itens=3 ouro=893 seg=8
+EVENTO andar 36 (9e): comeu ração
+EVENTO andar 36 (9e): mochila cheia: largou machadinha
+EVENTO andar 36 (9e): TRAVOU (não conseguiu chegar à escada (alvo 866, herói em 254)): desce pela escada
+MAPA andar 36 (38x34) herói em 254
+######################################
+######################################
+######################################
+#############....#####################
+#############....#####################
+#############....#####################
+#############....#.......?@....#######
+#############....#############.#######
+##############################.#######
+#############.################.#######
+#############.################.....###
+#############...##############.....###
+##......#####.#....###########.....###
+##......######################.....###
+##??????#........#......##############
+##......#.<......#......#######...####
+##......#........##############.######
+#########........#..#...#######.######
+###.###.#........#..#...#######.######
+###.....#........#..#...#######..#####
+####.#################################
+####.....####################......###
+########.#..........#########.>....###
+########.#..........#########......###
+##########..######..#########......###
+##########..#....#..#..#...........###
+##########..#....#..#..#...........###
+##########.......#..#..#..############
+##########..#....#..#.......##########
+##########..######..#.......##########
+##########..........#..#....##########
+##########..........##################
+######################################
+######################################
+JOGADOR andar=36 nome=9e nivel=20 vida=115 turnos=248 mortos=12 dado=678 tomado=3 mortes=0 itens=4 ouro=1071 seg=8
+EVENTO andar 37 (9f): comeu ração
+EVENTO andar 37 (9f): usou pergaminho da imagem espelhada contra Guarda Fantasma
+EVENTO andar 37 (9f): mochila cheia: largou armadura de couro de super crescimento
+EVENTO andar 37 (9f): mochila cheia: largou armadura de escamas
+EVENTO andar 37 (9f): bebeu poção da força
 EVENTO andar 37 (9f): TRAVOU (não achou a escada para 9g): desce pela escada
-MAPA andar 37 (32x32) herói em 679
+MAPA andar 37 (32x32) herói em 728
 ################################
 ################################
 ################################
@@ -729,24 +740,22 @@ MAPA andar 37 (32x32) herói em 679
 ################################
 ################################
 ################################
-############.###################
-##########....##################
-##########....##################
-##########.....#################
-##########.....#######......####
-###.....####.#.######.......####
-###............#............####
-###.....####.....######.########
-###.....####.#...######.########
-###.....####.....######.########
-#######.####.....######.########
-#######.####.#.########.########
-#######.####.#..#######.########
-#####....###.#..####...<...#####
-#####..@...................#####
-#####....###.....###Z......#####
-############.....###############
-############.....###############
+#################.##############
+###############.....############
+#########..#.##.....####....####
+#########....##.....####....####
+#######..#...####..#####....####
+#######.#....####..#####....####
+#######.#....###....####....####
+#######.###.####...........#####
+#######.###.####....#####..#####
+####........#####.#######.######
+####.......................#####
+####.#......#####.########.#####
+####<Z......##.......###....####
+###########.##.......###....####
+###########..........###....####
+##############.......###@...####
 ################################
 ################################
 ################################
@@ -754,95 +763,102 @@ MAPA andar 37 (32x32) herói em 679
 ################################
 ################################
 ################################
-JOGADOR andar=37 nome=9f nivel=20 vida=128 turnos=315 mortos=40 dado=426 tomado=104 mortes=0 itens=3 ouro=1998 seg=11
-EVENTO andar 38 (9g): MORREU (nível 20, perto de ninguém, fazendo explorar, gás:Fire Log Tenacity Might Burning RockArmor chão:2)
-EVENTO andar 38 (9g): trocou de arma: wayward hand axe -> staff of magic missile +2
-EVENTO andar 38 (9g): o jogo não deixou usar staff of magic missile
-EVENTO andar 38 (9g): trocou de arma: wayward hand axe -> runic blade +1
-EVENTO andar 38 (9g): o jogo não deixou usar runic blade
-EVENTO andar 38 (9g): MORREU (nível 20, perto de Fighter, fazendo luta com Fighter, CustomMob gás:Fire Log Tenacity Might Burning WaywardBuff chão:20)
-EVENTO andar 38 (9g): MORREU (nível 20, perto de Fighter, fazendo luta com Fighter, CustomMob Log Tenacity Might Burning chão:20)
-EVENTO andar 38 (9g): TRAVOU (não conseguiu chegar à escada (alvo 750, herói em 443)): desce pela escada
-MAPA andar 38 (51x43) herói em 443
-###################################################
-###################################################
-###########################.....?.#################
-###########################.......#################
-###########################..###..#################
-###########################....#..#################
-###########################....#..#################
-###########################....#..#.###############
-###################################@###############
-###########################...........#############
-###########################.#######################
-###########################.#######......##########
-###########################.#######......##########
-##########.....############...#####......##########
-##########..#..##############.#####.>....##########
-##########.....#...............####......##########
-################...............####......##########
-################...###.........####################
-################...###....###..#....#......########
-########..#....#...###....###..#.####.?....########
-########.......#..........###..######.??...########
-########.......#...............######???..?########
-########..#....#...............######??????########
-###########..###..###..........######??????########
-########..#.......###....###...######??????########
-########..........###....###...####################
-########.................###...####################
-################...............####################
-##........######...............##.#...#....#.#...##
-##..<.....#############.#########.#.#####.##...#.##
-##........#................#....#.#..#..#..#.######
-##########################.#....#...##..#........##
-############################....##...##.#.#########
-############################....#..#.#..#..#.#...##
-############################....#..#....##.#.#.####
-#######################################..........##
-#################################.......#.#.#######
-###################################.#####.#......##
-#################################.......#####.#..##
-#################################.##.##...#.#.#.###
-#################################..#.#..#.#...#..##
-###################################################
-###################################################
-JOGADOR andar=38 nome=9g nivel=20 vida=128 turnos=176 mortos=20 dado=1122 tomado=108 mortes=3 itens=0 ouro=2324 seg=6
-EVENTO andar 39 (9h): trocou de arma: wayward hand axe -> staff of magic missile +2
-EVENTO andar 39 (9h): o jogo não deixou usar staff of magic missile
-EVENTO andar 39 (9h): trocou de arma: wayward hand axe -> runic blade +1
-EVENTO andar 39 (9h): o jogo não deixou usar runic blade
+################################
+################################
+JOGADOR andar=37 nome=9f nivel=20 vida=115 turnos=254 mortos=44 dado=399 tomado=53 mortes=0 itens=6 ouro=1767 seg=8
+EVENTO andar 38 (9g): jogou poção de gás paralítico em necromante
+EVENTO andar 38 (9g): comeu ração
+EVENTO andar 38 (9g): ABRIU porta trancada
+EVENTO andar 38 (9g): ABRIU porta trancada
+EVENTO andar 38 (9g): desmontou itens: +72 fragmentos (tem 141)
+EVENTO andar 38 (9g): FORJOU bastão para Raro
+EVENTO andar 38 (9g): FORJOU bastão para Épico
+EVENTO andar 38 (9g): bebeu poção da força
+JOGADOR andar=38 nome=9g nivel=21 vida=120 turnos=351 mortos=20 dado=1719 tomado=36 mortes=0 itens=6 ouro=1767 seg=8
+EVENTO andar 39 (9h): trocou de arma: bastão inconstante -> cajado do míssil mágico +2
+EVENTO andar 39 (9h): o jogo não deixou usar cajado do míssil mágico
 EVENTO andar 39 (9h): usou o poder Pacto de Sangue pela primeira vez
-EVENTO andar 39 (9h): comeu ration of food
-JOGADOR andar=39 nome=9h nivel=21 vida=133 turnos=63 mortos=16 dado=676 tomado=27 mortes=0 itens=1 ouro=2541 seg=2
-EVENTO andar 40 (9i): trocou de arma: wayward hand axe -> staff of magic missile +2
-EVENTO andar 40 (9i): o jogo não deixou usar staff of magic missile
-EVENTO andar 40 (9i): trocou de arma: wayward hand axe -> runic blade +1
-EVENTO andar 40 (9i): o jogo não deixou usar runic blade
-EVENTO andar 40 (9i): mochila cheia: largou mail armor
-EVENTO andar 40 (9i): mochila cheia: largou leather armor of multiplicity
-EVENTO andar 40 (9i): mochila cheia: largou scale armor of metabolism
-EVENTO andar 40 (9i): ABRIU porta trancada
-JOGADOR andar=40 nome=9i nivel=21 vida=133 turnos=199 mortos=16 dado=959 tomado=51 mortes=0 itens=17 ouro=3149 seg=6
-EVENTO andar 41 (9j): jogou potion of frost em skeleton
-EVENTO andar 41 (9j): trocou de arma: wayward hand axe -> staff of magic missile +2
-EVENTO andar 41 (9j): o jogo não deixou usar staff of magic missile
-EVENTO andar 41 (9j): trocou de arma: wayward hand axe -> runic blade +1
-EVENTO andar 41 (9j): o jogo não deixou usar runic blade
-EVENTO andar 41 (9j): comeu ration of food
-EVENTO andar 41 (9j): mochila cheia: largou bolas
-EVENTO andar 41 (9j): mochila cheia: largou mail armor
-EVENTO andar 41 (9j): mochila cheia: largou scale armor of metabolism
-EVENTO andar 41 (9j): bebeu potion of strength
-EVENTO andar 41 (9j): jogou potion of liquid flame em swarm of flies
-EVENTO andar 41 (9j): comeu ration of food
-JOGADOR andar=41 nome=9j nivel=21 vida=133 turnos=432 mortos=27 dado=2358 tomado=100 mortes=0 itens=12 ouro=3286 seg=16
-EVENTO andar 42 (9k): trocou de arma: wayward hand axe -> staff of magic missile +2
-EVENTO andar 42 (9k): o jogo não deixou usar staff of magic missile
-EVENTO andar 42 (9k): trocou de arma: wayward hand axe -> runic blade +1
-EVENTO andar 42 (9k): o jogo não deixou usar runic blade
+EVENTO andar 39 (9h): comeu ração
+EVENTO andar 39 (9h): ABRIU porta trancada
+EVENTO andar 39 (9h): MORREU (nível 21, perto de piranha gigante, fazendo luta com piranha gigante, Piranha PactCopy Piranha Piranha Log Resistance Evasion WaywardBuff Ooze chão:29)
+EVENTO andar 39 (9h): MORREU (nível 21, perto de piranha gigante, fazendo luta com piranha gigante, Piranha PactCopy Piranha Piranha Log Resistance Evasion WaywardBuff chão:29)
+EVENTO andar 39 (9h): MORREU (nível 21, perto de piranha gigante, fazendo luta com piranha gigante, Piranha PactCopy NecroSkeleton Piranha Piranha Log Resistance Evasion WaywardBuff chão:29)
+EVENTO andar 39 (9h): melhorou armadura de couro de corrosão para +5
+EVENTO andar 39 (9h): comeu ração
+EVENTO andar 39 (9h): trocou de arma: bastão inconstante -> lança flamejante +0
+EVENTO andar 39 (9h): o jogo não deixou usar lança flamejante
+JOGADOR andar=39 nome=9h nivel=21 vida=120 turnos=511 mortos=34 dado=2397 tomado=262 mortes=3 itens=9 ouro=2649 seg=11
+EVENTO andar 40 (9i): trocou de arma: bastão inconstante -> cajado do míssil mágico +2
+EVENTO andar 40 (9i): o jogo não deixou usar cajado do míssil mágico
+EVENTO andar 40 (9i): trocou de arma: bastão inconstante -> lança flamejante +0
+EVENTO andar 40 (9i): o jogo não deixou usar lança flamejante
+EVENTO andar 40 (9i): comeu ração
+JOGADOR andar=40 nome=9i nivel=21 vida=120 turnos=243 mortos=18 dado=1118 tomado=19 mortes=0 itens=2 ouro=2649 seg=5
+EVENTO andar 41 (9j): trocou de arma: bastão inconstante -> cajado do míssil mágico +2
+EVENTO andar 41 (9j): o jogo não deixou usar cajado do míssil mágico
+EVENTO andar 41 (9j): trocou de arma: bastão inconstante -> lança flamejante +0
+EVENTO andar 41 (9j): o jogo não deixou usar lança flamejante
+EVENTO andar 41 (9j): TRAVOU (não conseguiu chegar à escada (alvo 466, herói em 369)): desce pela escada
+MAPA andar 41 (33x50) herói em 369
+#################################
+#################################
+########...........##############
+########...........##############
+########..#######..##############
+########..#..#..#..##############
+########..#..#..#..##############
+########..#..#..#..##############
+########..#..#..#..##############
+########..#######..##############
+########...........##############
+###...@............#.############
+####################.############
+##........##.......#....#########
+##..>.....##.......####.#########
+##........##.......##...?????####
+##........##.......##.???????####
+##........##.......##.???????####
+#############.....###.???????####
+#########..######################
+##########.#..........###########
+##########.#..........###########
+##########.#..######..###########
+############..#....#..###########
+############..#....#..###########
+############..#....#..###########
+############..######..###########
+#####...#..#..........###########
+#####......#................#####
+#####...#..############.....#####
+######.##########..####.....#####
+#####...#..#######.####.<...#####
+#####......#######.####.....#####
+#####...#..#######.####.....#####
+##################.########.#####
+##################.......#...?.##
+########################.#.....##
+########################.#.....##
+########################.#.....##
+########################.#.....##
+##########################.....##
+####################???..#.....##
+####################????.#.....##
+####################???..########
+####################??...########
+####################????.########
+####################??...########
+####################??...########
+#################################
+#################################
+JOGADOR andar=41 nome=9j nivel=21 vida=120 turnos=186 mortos=28 dado=1376 tomado=17 mortes=0 itens=2 ouro=2649 seg=6
+EVENTO andar 42 (9k): trocou de arma: bastão inconstante -> cajado do míssil mágico +2
+EVENTO andar 42 (9k): o jogo não deixou usar cajado do míssil mágico
+EVENTO andar 42 (9k): trocou de arma: bastão inconstante -> lança flamejante +0
+EVENTO andar 42 (9k): o jogo não deixou usar lança flamejante
+EVENTO andar 42 (9k): comeu ração
+EVENTO andar 42 (9k): melhorou bastão para +6
 EVENTO andar 42 (9k): TRAVOU (não achou a escada para 9l): desce pela escada
-MAPA andar 42 (32x32) herói em 455
+MAPA andar 42 (32x32) herói em 465
 ################################
 ################################
 ################################
@@ -851,13 +867,13 @@ MAPA andar 42 (32x32) herói em 455
 ################################
 ################################
 ################################
-###############.################
+################################
 ####.......................#####
 ####.......................#####
 ####.......................#####
 ####.......................#####
 ####.......................#####
-####...@...................#####
+####.............@.........#####
 ####.......................#####
 ####.......................#####
 ####.......................#####
@@ -875,82 +891,220 @@ MAPA andar 42 (32x32) herói em 455
 ################################
 ################################
 ################################
-JOGADOR andar=42 nome=9k nivel=21 vida=133 turnos=109 mortos=8 dado=666 tomado=24 mortes=0 itens=0 ouro=3286 seg=3
-EVENTO andar 43 (9l): trocou de arma: wayward hand axe -> staff of magic missile +2
-EVENTO andar 43 (9l): o jogo não deixou usar staff of magic missile
-EVENTO andar 43 (9l): trocou de arma: wayward hand axe -> runic blade +1
-EVENTO andar 43 (9l): o jogo não deixou usar runic blade
-EVENTO andar 43 (9l): comeu ration of food
-EVENTO andar 43 (9l): mochila cheia: largou leather armor of multiplicity
-JOGADOR andar=43 nome=9l nivel=22 vida=139 turnos=209 mortos=17 dado=756 tomado=96 mortes=0 itens=5 ouro=3969 seg=6
-EVENTO andar 44 (9m): trocou de arma: wayward hand axe -> staff of magic missile +2
-EVENTO andar 44 (9m): o jogo não deixou usar staff of magic missile
-EVENTO andar 44 (9m): trocou de arma: wayward hand axe -> runic blade +1
-EVENTO andar 44 (9m): o jogo não deixou usar runic blade
-EVENTO andar 44 (9m): mochila cheia: largou scale armor
-EVENTO andar 44 (9m): mochila cheia: largou leather armor
-EVENTO andar 44 (9m): ABRIU porta trancada
-EVENTO andar 44 (9m): desmontou itens: +46 fragmentos (tem 92)
-JOGADOR andar=44 nome=9m nivel=22 vida=139 turnos=207 mortos=13 dado=941 tomado=89 mortes=0 itens=4 ouro=4273 seg=7
-EVENTO andar 45 (9n): comprou scroll of upgrade por 1200
-EVENTO andar 45 (9n): melhorou leather armor of stench para +4
-EVENTO andar 45 (9n): comeu ration of food
-EVENTO andar 45 (9n): trocou de arma: wayward hand axe -> staff of magic missile +2
-EVENTO andar 45 (9n): o jogo não deixou usar staff of magic missile
-EVENTO andar 45 (9n): bebeu Invisibilidade para fugir de giant piranha
-EVENTO andar 45 (9n): MORREU (nível 22, perto de giant piranha, fazendo luta com giant piranha, PactCopy Piranha PactCopy Piranha gás:ToxicGas Log Tenacity Might HolyWeapon WaywardBuff chão:29)
-EVENTO andar 45 (9n): usou a Runa de Teleporte (75ª vez)
-EVENTO andar 45 (9n): comeu ration of food
-EVENTO andar 45 (9n): MORREU (nível 22, perto de Fighter, fazendo luta com Fighter, Log Tenacity Might chão:9)
-JOGADOR andar=45 nome=9n nivel=22 vida=139 turnos=464 mortos=26 dado=1558 tomado=290 mortes=2 itens=7 ouro=3073 seg=13
-EVENTO andar 46 (9o): trocou de arma: wayward hand axe -> staff of magic missile +2
-EVENTO andar 46 (9o): o jogo não deixou usar staff of magic missile
-EVENTO andar 46 (9o): bebeu potion of strength
-EVENTO andar 46 (9o): mochila cheia: largou mail armor of displacement
-EVENTO andar 46 (9o): comeu ration of food
-EVENTO andar 46 (9o): mochila cheia: largou scale armor
-EVENTO andar 46 (9o): mochila cheia: largou leather armor
-JOGADOR andar=46 nome=9o nivel=22 vida=139 turnos=316 mortos=22 dado=1740 tomado=52 mortes=0 itens=11 ouro=3255 seg=9
-EVENTO andar 47 (9p): TRAVOU (não achou a escada para 9q): desce pela escada
-MAPA andar 47 (32x32) herói em 676
+JOGADOR andar=42 nome=9k nivel=21 vida=120 turnos=30 mortos=5 dado=316 tomado=2 mortes=0 itens=10 ouro=3130 seg=0
+EVENTO andar 43 (9l): jogou poção gélida em piranha gigante
+EVENTO andar 43 (9l): jogou poção gélida em piranha gigante
+EVENTO andar 43 (9l): usou pergaminho da retribuição contra piranha gigante
+JOGADOR andar=43 nome=9l nivel=21 vida=120 turnos=127 mortos=13 dado=866 tomado=84 mortes=0 itens=6 ouro=3130 seg=3
+JOGADOR andar=44 nome=9m nivel=22 vida=125 turnos=84 mortos=15 dado=1027 tomado=1 mortes=0 itens=0 ouro=3130 seg=3
+EVENTO andar 45 (9n): comprou elixir de poder por 900
+EVENTO andar 45 (9n): comprou Fragmentos por 350
+EVENTO andar 45 (9n): comeu carne cozida
+EVENTO andar 45 (9n): ABRIU porta trancada
+EVENTO andar 45 (9n): mochila cheia: largou lança flamejante
+EVENTO andar 45 (9n): mochila cheia: largou armadura de escamas de pedra
+EVENTO andar 45 (9n): jogou poção de gás tóxico em necromante
+EVENTO andar 45 (9n): comeu carne cozida
+EVENTO andar 45 (9n): TRAVOU (não conseguiu chegar à escada (alvo 124, herói em 275)): desce pela escada
+MAPA andar 45 (33x46) herói em 275
+#################################
+#################################
+######################.....######
+######################...>.######
+####################.#.....######
+############.........#.....######
+############.#########.....######
+############.############.#######
+##########.@.############.#######
+#####################.....#######
+#####..#....#########.?.#.#######
+#####..#....#########...#....####
+#####..#....#####################
+#####..##..#############.......##
+#####.......############.....?.##
+#####.......#############?.#...##
+#####..#....############...##..##
+########################...#...##
+#######...##############...#...##
+#######.#########################
+#######.##############....#######
+#######..#############.##########
+########.#############.##########
+########...........#...##########
+########...........##############
+########...........##############
+########...........##############
+########...........##############
+########...........##############
+########...........##############
+###................##############
+###................##############
+###................##############
+#################################
+##...#.#........#################
+##...#.#...<....#################
+########........#################
+########........#..#...##########
+#################......##########
+#################..#...##########
+#################..##############
+#################..#...##########
+#################..#...##########
+#################..#...##########
+#################################
+#################################
+JOGADOR andar=45 nome=9n nivel=22 vida=125 turnos=256 mortos=15 dado=873 tomado=2 mortes=0 itens=9 ouro=2372 seg=6
+EVENTO andar 46 (9o): mochila cheia: largou shuriken
+EVENTO andar 46 (9o): mochila cheia: largou espada
+EVENTO andar 46 (9o): usou pergaminho da retribuição contra Esqueleto do Necromante
+EVENTO andar 46 (9o): comeu carne cozida
+JOGADOR andar=46 nome=9o nivel=22 vida=125 turnos=144 mortos=10 dado=865 tomado=43 mortes=0 itens=7 ouro=2372 seg=5
+EVENTO andar 47 (9p): comeu carne cozida
+JOGADOR andar=47 nome=9p nivel=24 vida=135 turnos=292 mortos=43 dado=3703 tomado=222 mortes=0 itens=15 ouro=2372 seg=10
+EVENTO andar 48 (9q): comeu ração de suprimento
+EVENTO andar 48 (9q): usou a Runa de Teleporte (75ª vez)
+EVENTO andar 48 (9q): mochila cheia: largou shuriken
+EVENTO andar 48 (9q): mochila cheia: largou lança flamejante
+EVENTO andar 48 (9q): melhorou armadura de couro de corrosão para +6
+EVENTO andar 48 (9q): desmontou itens: +22 fragmentos (tem 134)
+EVENTO andar 48 (9q): FORJOU armadura de couro de corrosão para Épico
+JOGADOR andar=48 nome=9q nivel=24 vida=135 turnos=135 mortos=10 dado=627 tomado=0 mortes=0 itens=7 ouro=2372 seg=3
+EVENTO andar 49 (9r): comeu ração de suprimento
+EVENTO andar 49 (9r): melhorou bastão amigável para +7
+EVENTO andar 49 (9r): mochila cheia: largou boleadeiras
+EVENTO andar 49 (9r): mochila cheia: largou shuriken
+EVENTO andar 49 (9r): mochila cheia: largou armadura de placa de corrosão
+EVENTO andar 49 (9r): mochila cheia: largou lança flamejante
+EVENTO andar 49 (9r): mochila cheia: largou chicote
+JOGADOR andar=49 nome=9r nivel=24 vida=135 turnos=172 mortos=9 dado=619 tomado=99 mortes=0 itens=23 ouro=2816 seg=3
+EVENTO andar 50 (9s): foi ao povoado Carn Dubh
+JOGADOR andar=50 nome=9s nivel=24 vida=135 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=2816 seg=0
+EVENTO andar 0 (CarnDubh): aceitou missão de Morag, the Gravedigger (Inimigos derrotados: 0 de 25.)
+EVENTO andar 0 (CarnDubh): CUMPRIU missão de Brother Fergus
+EVENTO andar 0 (CarnDubh): voltou do povoado
+JOGADOR andar=0 nome=CarnDubh nivel=24 vida=135 turnos=26 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=2816 seg=0
+EVENTO andar 50 (9s): voltou para um andar já visitado
+EVENTO andar 50 (9s): comeu ração de suprimento
+EVENTO andar 50 (9s): mochila cheia: largou lança de arremesso
+EVENTO andar 50 (9s): mochila cheia: largou boleadeiras
+EVENTO andar 50 (9s): mochila cheia: largou shuriken
+EVENTO andar 50 (9s): mochila cheia: largou chicote
+EVENTO andar 50 (9s): mochila cheia: largou lança de arremesso
+EVENTO andar 50 (9s): mochila cheia: largou machado de batalha
+EVENTO andar 50 (9s): ABRIU porta trancada
+EVENTO andar 50 (9s): mochila cheia: largou machado de batalha
+EVENTO andar 50 (9s): mochila cheia: largou Escudo redondo
+JOGADOR andar=50 nome=9s nivel=24 vida=135 turnos=195 mortos=16 dado=1178 tomado=38 mortes=0 itens=22 ouro=2816 seg=3
+EVENTO andar 51 (9z1): jogou poção de gás tóxico em Mestre
+EVENTO andar 51 (9z1): comeu ração de suprimento
+EVENTO andar 51 (9z1): mochila cheia: largou armadura de escamas de pedra
+EVENTO andar 51 (9z1): comeu ração de suprimento
+EVENTO andar 51 (9z1): melhorou armadura de couro de corrosão para +7
+JOGADOR andar=51 nome=9z1 nivel=24 vida=135 turnos=378 mortos=13 dado=823 tomado=84 mortes=0 itens=4 ouro=3105 seg=6
+EVENTO andar 52 (10): foi ao povoado Carn Dubh
+JOGADOR andar=52 nome=10 nivel=24 vida=135 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=3105 seg=0
+EVENTO andar 0 (CarnDubh): CUMPRIU missão de Morag, the Gravedigger
+EVENTO andar 0 (CarnDubh): melhorou bastão amigável para +8
+EVENTO andar 0 (CarnDubh): voltou do povoado
+JOGADOR andar=0 nome=CarnDubh nivel=24 vida=135 turnos=9 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=3105 seg=0
+EVENTO andar 52 (10): voltou para um andar já visitado
+EVENTO andar 52 (10): TRAVOU (não achou a escada para 11): desce pela escada
+MAPA andar 52 (32x32) herói em 586
 ################################
 ################################
 ################################
+#########...####################
+#########.<.####################
+#########...####################
+#########...####################
 ################################
+##########.#####################
+##########.#####################
+######...#.#...#################
+######...#.#...#################
+######...#.#...#################
+######...#.#...#################
+######...#.#...#################
+##########.#####################
+######...#.#...#################
+######...#.#...#################
+######...#@....#################
+######...#.#...#################
+######...#.#...#################
+##########.#####################
+##########.#####################
 ################################
+#######.......##################
+#######.......##################
+#######.......##################
+#######.......##################
+#######.......##################
+#######.......##################
+#######.......##################
 ################################
-####.......................#####
-####.......................#####
-####.....#...........#.....#####
-####.......................#####
-####.......................#####
-####.....#...........#.....#####
-####.......................#####
-####.......................#####
-####.....#...........#.....#####
-####.......................#####
-####.......................#####
-####.....#...........#.....#####
-####.......................#####
-####.......................#####
-####.....#...........#.....#####
-####@......................#####
-####.......................#####
-####.......................#####
-####.......................#####
-################################
-################################
-################################
-################################
-################################
-################################
-################################
-JOGADOR andar=47 nome=9p nivel=22 vida=139 turnos=94 mortos=4 dado=289 tomado=0 mortes=0 itens=0 ouro=3255 seg=1
-EVENTO andar 48 (9q): trocou de arma: wayward hand axe -> staff of magic missile +2
-EVENTO andar 48 (9q): o jogo não deixou usar staff of magic missile
-EVENTO andar 48 (9q): comeu ration of food
-EVENTO andar 48 (9q): jogou potion of liquid flame em DM-101
-JOGADOR andar=48 nome=9q nivel=23 vida=144 turnos=230 mortos=11 dado=593 tomado=145 mortes=0 itens=11 ouro=3552 seg=6
-EVENTO andar 49 (9r): trocou de arma: wayward hand axe -> staff of magic missile +2
-EVENTO andar 49 (9r): o jogo não deixou usar staff of magic missile
-EVENTO andar 49 (9r): mochila cheia: largou kunai
+JOGADOR andar=52 nome=10 nivel=24 vida=135 turnos=15 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=3105 seg=0
+EVENTO andar 53 (11): foi ao povoado Caer Rhew
+JOGADOR andar=53 nome=11 nivel=24 vida=135 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=3105 seg=0
+EVENTO andar 0 (CaerRhew): aceitou missão de Eithne, the Smith (Você tem 15 de 15.)
+EVENTO andar 0 (CaerRhew): CUMPRIU missão de Eithne, the Smith
+EVENTO andar 0 (CaerRhew): melhorou armadura de couro de corrosão para +8
+EVENTO andar 0 (CaerRhew): comprou Pergaminho do Aprimoramento por 600
+EVENTO andar 0 (CaerRhew): comprou Fragmentos por 175
+EVENTO andar 0 (CaerRhew): melhorou bastão para +9
+EVENTO andar 0 (CaerRhew): comeu salgado
+EVENTO andar 0 (CaerRhew): situação: falar com Lorcan, the Hunter, alvo 385, herói em 562, vida 135/135, povoado: volta para 11
+EVENTO andar 0 (CaerRhew): comeu salgado
+EVENTO andar 0 (CaerRhew): situação: falar com Lorcan, the Hunter, alvo 384, herói em 562, vida 135/135, povoado: volta para 11
+EVENTO andar 0 (CaerRhew): situação: falar com Lorcan, the Hunter, alvo 444, herói em 562, vida 135/135, povoado: volta para 11
+EVENTO andar 0 (CaerRhew): comeu salgado
+EVENTO andar 0 (CaerRhew): situação: falar com Lorcan, the Hunter, alvo 415, herói em 562, vida 135/135, povoado: volta para 11
+EVENTO andar 0 (CaerRhew): situação: falar com Lorcan, the Hunter, alvo 445, herói em 562, vida 135/135, povoado: volta para 11
+EVENTO andar 0 (CaerRhew): comeu salgado
+EVENTO andar 0 (CaerRhew): situação: esperar, alvo 383, herói em 562, vida 135/135, povoado: volta para 11
+EVENTO andar 0 (CaerRhew): comeu salgado
+EVENTO andar 0 (CaerRhew): situação: falar com Lorcan, the Hunter, alvo 385, herói em 562, vida 135/135, povoado: volta para 11
+EVENTO andar 0 (CaerRhew): situação: falar com Lorcan, the Hunter, alvo 445, herói em 562, vida 135/135, povoado: volta para 11
+EVENTO andar 0 (CaerRhew): TRAVOU (andar longo demais): desce pela escada
+MAPA andar 0 (30x24) herói em 562
+##############################
+#............................#
+#.<..........................#
+#............................#
+#............................#
+#.########...................#
+#.#.....##...................#
+#.#......#...................#
+#.#......#...................#
+#.#......#...................#
+#.#......#..........########.#
+#.########....#.....#.#...##.#
+#...................#......#.#
+#...................#......#.#
+#...................#......#.#
+#.#######...........########.#
+#.#.....#....................#
+#.#.....#..........###.####..#
+#.#.....#..........#..@...#..#
+#.#.....#..........#......#..#
+#.#.....#..........#......#..#
+#.#######..........########>.#
+#............................#
+##############################
+JOGADOR andar=0 nome=CaerRhew nivel=24 vida=135 turnos=1562 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=2330 seg=82
+EVENTO andar 54 (12): comeu salgado
+EVENTO andar 54 (12): mochila cheia: largou shuriken
+EVENTO andar 54 (12): mochila cheia: largou chicote
+EVENTO andar 54 (12): mochila cheia: largou shuriken
+EVENTO andar 54 (12): melhorou armadura de couro de corrosão para +9
+EVENTO andar 54 (12): bebeu poção da força
+EVENTO andar 54 (12): ABRIU porta trancada
+JOGADOR andar=54 nome=12 nivel=25 vida=140 turnos=251 mortos=25 dado=1463 tomado=94 mortes=0 itens=20 ouro=3889 seg=6
+EVENTO andar 55 (13): comprou Pergaminho do Aprimoramento por 1800
+EVENTO andar 55 (13): comeu abacaxi
+EVENTO andar 55 (13): jogou poção da chama líquida em DM-200
+EVENTO andar 55 (13): jogou poção da chama líquida em DM-200
+EVENTO andar 55 (13): comeu abacaxi
+EVENTO andar 55 (13): mochila cheia: largou clava ofuscante
+EVENTO andar 55 (13): erro do jogador: java.util.ConcurrentModificationException em com.qsr.customspd.items.Item.detachAll(Item.java:325)
+EVENTO andar 55 (13): mochila cheia: largou lança flamejante
+EVENTO andar 55 (13): mochila cheia: largou escudo grande de cristal
