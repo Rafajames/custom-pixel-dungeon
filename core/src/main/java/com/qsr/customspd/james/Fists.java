@@ -98,7 +98,7 @@ public class Fists extends Item {
 			Tr.n("Sets up a crossbow on the ground, up to 3 tiles away, which shoots the nearest enemy (up to 6 tiles) on its own for 10 turns, with half the damage of your shot."),
 			Tr.n("Become a wolf: move 2 tiles per turn and attack with bites."),
 			Tr.n("Become a bear, standing up: take less damage, strike 25% harder with your claws and push the enemy back. You gain a shield when you change."),
-			Tr.n("Become a bird: fly over traps, water and chasms, dodge more and fly back on the wind after pecking. Deals 30% less damage.")};
+			Tr.n("Become a bird: fly over traps, water and chasms and dodge more. Deals 30% less damage.")};
 	static final int[] COSTS = {20, 30, 30, 25, 40, 30, 60, 50, 70, 40, 80, 25,
 			50, 45, 40,
 			15, 30, 20, 20, 25, 25, 30, 45, 30, 35,

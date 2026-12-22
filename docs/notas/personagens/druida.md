@@ -41,7 +41,8 @@
   Entrar gasta 40 de energia, dura 8 turnos (+2 por ponto extra), depois espera 15 (Instinto cansado); trocar de
   animal no meio custa metade. Lobo: velocidade x2, ataque até 20% mais rápido, chance de atordoar com pontos
   extras, mordida de frente. Urso (em pé): +armadura, +25% dano, empurra 1 casa, escudo ao virar, 3 cortes.
-  Pássaro: voa, desvia x1,5+, 0,7 do dano, recua 2-3 casas depois de bicar, onda de vento. Como animal não usa
+  Pássaro: voa, desvia x1,5+, 0,7 do dano, onda de vento; NÃO recua mais depois de bicar (James 22/12: animal
+  nenhum sai da casa ao atacar). Como animal não usa
   estilingue nem planta sementes (o menu continua, para trocar). Arte = 2ª folha do Gemini encaixada
   (`james_meta_<animal>.png`, urso 24x24, lobo 25x21, pássaro 25x18; aprovada 22/12 "Aprovo"); quadros em
   `HeroSprite.metaForm()`. Gerador: /mnt/project-files/druida/metamorfa/gemini/encaixar.py. Números ainda sem
@@ -49,9 +50,11 @@
   ao atacar: urso com as pernas do quadro parado, lobo morde só com a cabeça, quadro do lobo 29x21; gerador
   /mnt/project-files/druida/metamorfa/parado/parado.py), **pássaro na altura do morcego** (`MetaForm.BIRD_RAISE`)
   e **vídeo lento** para conferir o andar (vitrine `metamorfa`, câmera lenta 1/60, sem zoom, câmera parada,
-  montar_lento.py). James 22/12: **usar todos os quadros da folha**: urso e lobo parado 0-2, anda 3-5, ataca
-  6-9, morre 10-12; pássaro bate as asas 0-3, ataca 4-6, morre 7-8 (e cai no chão); a vitrine termina cada
-  animal com a morte. Mapa dos quadros: /mnt/project-files/druida/metamorfa/jogo/quadros_da_folha.png. Vitrine `druida` tem as cenas meta_lobo/urso/passaro e o menu
+  montar_lento.py). James 22/12: **usar todos os quadros da folha** e **passos visíveis no andar**: urso e lobo
+  com 14 quadros = parado 0-2, anda 3-6 (pernas redesenhadas a partir do parado, no jeito do gnoll e do rato
+  do Shattered; gerador /mnt/project-files/druida/metamorfa/andar/andar.py), ataca 7-10 = o ataque ORIGINAL
+  da folha dele (ele escolheu no card; o que o incomodava era sair da casa, não o desenho), morre 11-13;
+  pássaro bate as asas 0-3, ataca 4-6, morre 7-8 (e cai no chão); a vitrine termina cada animal com a morte. Mapa dos quadros: /mnt/project-files/druida/metamorfa/jogo/quadros_da_folha.png. Vitrine `druida` tem as cenas meta_lobo/urso/passaro e o menu
   druida_5_metamorfa; AutoTest confere "druida metamorfa".
 
 - **Arte grande da tela de escolha** (`splashes/james_druid.jpg`, 800x450 como todas): feita pelo James no Gemini

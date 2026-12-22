@@ -248,11 +248,8 @@ public class MetaForm extends Buff {
 				}
 				break;
 			case PASSARO:
+				//o pássaro bica e fica na casa (James 22/12: animal nenhum sai da casa ao atacar)
 				Fx.wind(hero, enemy);
-				final int far = 2 + (extra(hero, PASSARO) >= 2 ? 1 : 0);
-				later(new Runnable() {
-					@Override public void run() { retreat(hero, enemy, far); }
-				});
 				break;
 		}
 	}
@@ -268,28 +265,6 @@ public class MetaForm extends Buff {
 				return true;
 			}
 		});
-	}
-
-	/** o pássaro recua depois de bicar, para longe do inimigo */
-	static void retreat(Hero hero, Char enemy, int far) {
-		if (!hero.isAlive() || current(hero) != PASSARO) return;
-		int w = Dungeon.level.width();
-		int dx = Integer.signum(hero.pos % w - enemy.pos % w);
-		int dy = Integer.signum(hero.pos / w - enemy.pos / w);
-		if (dx == 0 && dy == 0) return;
-		int dest = hero.pos;
-		for (int i = 0; i < far; i++) {
-			int c = dest + dx + dy * w;
-			if (c < 0 || c >= Dungeon.level.length() || Dungeon.level.solid[c] || Actor.findChar(c) != null) break;
-			dest = c;
-		}
-		if (dest == hero.pos) return;
-		int from = hero.pos;
-		hero.sprite.move(from, dest);
-		hero.move(dest, false);
-		Dungeon.level.occupyCell(hero);
-		Dungeon.observe();
-		GameScene.updateFog();
 	}
 
 	/** como animal: nada de estilingue nem sementes */
@@ -344,7 +319,7 @@ public class MetaForm extends Buff {
 		switch (form) {
 			case LOBO: what = Tr.t("The Druid became a wolf. She moves 2 tiles per turn and bites."); break;
 			case URSO: what = Tr.t("The Druid became a bear. She takes less damage, strikes 25% harder and pushes the enemy back."); break;
-			default:   what = Tr.t("The Druid became a bird. She flies over traps, water and chasms, dodges more and flies back after pecking. Deals 30% less damage."); break;
+			default:   what = Tr.t("The Druid became a bird. She flies over traps, water and chasms and dodges more. Deals 30% less damage."); break;
 		}
 		return what + Tr.t(" As an animal, she can't use the slingshot or seeds.") + Tr.t("\n\nTurns left: ") + left + ".";
 	}

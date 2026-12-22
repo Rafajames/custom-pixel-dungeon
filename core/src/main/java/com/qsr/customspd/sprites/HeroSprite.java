@@ -138,9 +138,9 @@ public class HeroSprite extends CharSprite {
 			die();
 	}
 	
-	/** desenho do animal da Metamorfa, com todos os quadros da folha (James 22/12): urso e lobo têm 13
-	 *  (parado 0-2, anda 3-5, ataca 6-9, morre 10-12); o pássaro tem 9 (bate as asas 0-3, ataca 4-6,
-	 *  morre 7-8). */
+	/** desenho do animal da Metamorfa, com todos os quadros da folha (James 22/12): urso e lobo têm 14
+	 *  (parado 0-2, anda 3-6 com passos redesenhados, ataca 7-10 como na folha do James, morre 11-13);
+	 *  o pássaro tem 9 (bate as asas 0-3, ataca 4-6, morre 7-8). */
 	private boolean metaForm() {
 		int f = com.qsr.customspd.james.MetaForm.current( Dungeon.hero );
 		if (f < 0) return false;
@@ -162,9 +162,9 @@ public class HeroSprite extends CharSprite {
 			die.frames( film, 7, 7, 8 );
 		} else {
 			idle.frames( film, 0, 1, 2, 1 );
-			run.frames( film, 3, 4, 5, 4 );
-			attack.frames( film, 6, 7, 8, 9, 0 );
-			die.frames( film, 10, 11, 12 );
+			run.frames( film, 3, 4, 5, 6 );
+			attack.frames( film, 7, 8, 9, 10, 0 );
+			die.frames( film, 11, 12, 13 );
 		}
 		zap = attack.clone();
 		operate = attack.clone();
