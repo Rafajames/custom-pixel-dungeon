@@ -128,7 +128,7 @@ public class GroveShow {
 			KingsCrown crown = new KingsCrown();
 			crown.collect();
 			crown.execute(hero, "WEAR");
-			caption("A coroa do 4º chefe não libera mais a faixa 4 da Druida");
+			caption("coroa");
 		}
 		if (frame == 30) shot("bosque_0_coroa");
 		if (frame == 32) go("Camulodun");
@@ -141,7 +141,7 @@ public class GroveShow {
 			Grove.Ancient elder = null;
 			for (Mob m : Dungeon.level.mobs) if (m instanceof Grove.Ancient) elder = (Grove.Ancient) m;
 			if (elder == null) {
-				fail("a Anciã não está em Camulodun");
+				fail("a Ancia nao esta em Camulodun");
 				return;
 			}
 			int spot = free(elder.pos);
@@ -157,7 +157,7 @@ public class GroveShow {
 			closeAll();
 			Grove.state(hero).taken = true;
 			GLog.p(Tr.t("Quest accepted."));
-			AutoTest.log("OK previa bosque: Anciã em Camulodun");
+			AutoTest.log("OK previa bosque: Ancia em Camulodun");
 		}
 		if (h == 80) go(Grove.floorName());
 	}
@@ -168,7 +168,7 @@ public class GroveShow {
 		Grove.State s = Grove.state(hero);
 		if (h == 30) {
 			if (s.door < 0) {
-				fail("a passagem não abriu no andar " + Dungeon.levelName);
+				fail("a passagem nao abriu no andar " + Dungeon.levelName);
 				return;
 			}
 			int room = -1;
@@ -187,7 +187,7 @@ public class GroveShow {
 		}
 		if (h == 100) {
 			shot("bosque_3_entrar");
-			AutoTest.log((hero.pos == s.door ? "OK" : "FALHA") + " previa bosque: passagem de raízes");
+			AutoTest.log((hero.pos == s.door ? "OK" : "FALHA") + " previa bosque: passagem de raizes");
 		}
 		if (h == 102) go(Grove.LEVEL);
 	}
@@ -202,7 +202,7 @@ public class GroveShow {
 			HeroSprite.followCamera = false;
 			Camera.main.zoom(ZOOM);
 			Camera.main.snapTo(Bosque.W * DungeonTilemap.SIZE / 2f, Bosque.H * DungeonTilemap.SIZE / 2f);
-			caption("O Bosque Escondido: uma fase à parte, com o círculo de pedras e as três covas");
+			caption("clareira");
 		}
 		if (h < 20) return;
 		//as três sementes, uma em cada cova
@@ -211,7 +211,7 @@ public class GroveShow {
 			Plant.Seed seed = (Plant.Seed) hero.belongings.getItem((Class) kinds[seeds]);
 			if (seed != null) {
 				seed.cast(hero, Bosque.spots()[seeds]);
-				if (seeds == 0) caption("Ela joga três sementes diferentes nas covas");
+				if (seeds == 0) caption("sementes");
 			}
 			seeds++;
 		}
@@ -226,7 +226,7 @@ public class GroveShow {
 		}
 		if (ritual && !told) {
 			told = true;
-			caption("As aranhas da mata vêm comer as mudas; ela tem de aguentar 10 turnos");
+			caption("aranhas");
 		}
 		//o círculo floresceu: pega a Semente Ancestral e absorve
 		Heap heap = Dungeon.level.heaps.get(Bosque.cell('o'));
@@ -235,9 +235,9 @@ public class GroveShow {
 			if (seed != null) {
 				seed.execute(hero, "ABSORB");
 				absorbAt = h;
-				caption("A Semente Ancestral abre a faixa 4 de talentos");
+				caption("absorve");
 			} else if (heap != null && hero.pos != heap.pos) {
-				if (!picking) caption("O círculo floresceu: a Semente Ancestral brota no meio das pedras");
+				if (!picking) caption("floresceu");
 				picking = true;
 				hero.handle(heap.pos);
 				hero.next();
@@ -250,7 +250,7 @@ public class GroveShow {
 			phase++;
 			frame = 0;
 		}
-		if (h > 3000) fail("o ritual não terminou");
+		if (h > 3000) fail("o ritual nao terminou");
 	}
 
 	private static boolean bitten() {
@@ -327,6 +327,7 @@ public class GroveShow {
 		return near;
 	}
 
+	/** marca para o vídeo: o texto em português fica no script que monta o vídeo */
 	private static void caption(String text) {
 		AutoTest.log("LEGENDA " + shots + " " + text);
 	}
