@@ -51,10 +51,14 @@ public class DruidShow {
 			"forma_fogo", "forma_gelo", "forma_ar", "forma_raio",
 			"meta_lobo", "meta_urso", "meta_passaro"};
 	/** cenas dos animais em câmera lenta: o jogo anda 1/120 s por quadro (as outras, 1/30) e a foto é a cada 3 */
-	private static final int W = 9, H = 5, ZOOM = 3, LENGTH = 90, META_LENGTH = 390;
+	private static final int W = 9, H = 5, ZOOM = 3, LENGTH = 90;
 	/** o rato de pancada das cenas da Metamorfa */
 	private static Rat dummy;
 	private static boolean reached = false;
+	/** próxima ação da cena da Metamorfa: 0 andar, 1-3 atacar, 4 voltar, 5 acabou */
+	private static int act = 0, late = 0;
+	private static final int[] ACT_AT = {60, 132, 180, 228, 288};
+	private static final String[] PHASE = {"vira", "anda", "ataca", "ataca", "ataca", "volta"};
 
 	private static int step = -1, frame = 0, x0 = -1, y0, wait = 0;
 	private static String dir;
@@ -260,18 +264,20 @@ public class DruidShow {
 			if (m != null && m.form == form) m.left = 60;
 		}
 		boolean animal = MetaForm.current(hero) == form;
-		//anda 4 casas até ficar ao lado do rato
-		if (frame == 60 && animal && hero.ready && hero.handle(cell(left + 4, row))) hero.next();
-		//três ataques parados
-		if ((frame == 132 || frame == 180 || frame == 228) && animal && hero.ready && dummy != null && dummy.isAlive()) {
-			dummy.HP = dummy.HT;
-			if (hero.handle(dummy.pos)) hero.next();
+		//cada ação espera a anterior acabar (a Druida pronta) e a sua hora chegar
+		if (act < ACT_AT.length && frame >= ACT_AT[act] + late && animal && hero.ready) {
+			if (act == 0) hero.handle(cell(left + 4, row));          //anda 4 casas até o rato
+			else if (act == 4) hero.handle(cell(left, row));         //volta andando 4 casas
+			else { dummy.HP = dummy.HT; hero.handle(dummy.pos); }    //três ataques parados
+			hero.next();
+			late = Math.max(late, frame - ACT_AT[act]);
+			act++;
 		}
-		//volta andando 4 casas (de costas para o rato)
-		if (frame == 288 && animal && hero.ready && hero.handle(cell(left, row))) hero.next();
 		if (animal) reached = true;
-		if (frame >= 3 && frame <= META_LENGTH && frame % 3 == 0) capture(String.format("druida_cena_%d_%s_%03d", s, SCENES[s], frame / 3));
-		if (frame > META_LENGTH) {
+		boolean done = act >= ACT_AT.length && frame >= ACT_AT[ACT_AT.length - 1] + late + 100;
+		if (frame >= 3 && !done && frame <= 900 && frame % 3 == 0)
+			capture(String.format("druida_cena_%d_%s_%03d_%s", s, SCENES[s], frame / 3, PHASE[act]));
+		if (done || frame > 900) {
 			//espera o golpe terminar: trocar o desenho no meio do golpe deixa a Druida parada para sempre
 			if (!hero.ready && ++wait < 240) return;
 			wait = 0;
@@ -285,6 +291,8 @@ public class DruidShow {
 			com.qsr.customspd.sprites.HeroSprite.followCamera = true;
 			AutoTest.log((reached ? "OK" : "FALHA") + " previa druida cena " + SCENES[s] + (reached ? "" : " (nao virou o animal)"));
 			reached = false;
+			act = 0;
+			late = 0;
 			step++;
 			frame = 0;
 		}
