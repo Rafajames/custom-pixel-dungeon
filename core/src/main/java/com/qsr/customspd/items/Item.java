@@ -209,7 +209,7 @@ public class Item implements Bundlable {
 			return true;
 		}
 
-		for (Item item:items) {
+		for (Item item:new java.util.ArrayList<>(items)) {
 			if (item instanceof Bag && ((Bag)item).canHold( this )) {
 				if (collect( (Bag)item )){
 					return true;
@@ -222,7 +222,7 @@ public class Item implements Bundlable {
 		}
 		
 		if (stackable) {
-			for (Item item:items) {
+			for (Item item:new java.util.ArrayList<>(items)) {
 				if (isSimilar( item )) {
 					item.merge( this );
 					item.updateQuickslot();
@@ -322,7 +322,7 @@ public class Item implements Bundlable {
 	public final Item detachAll( Bag container ) {
 		Dungeon.quickslot.clearItem( this );
 
-		for (Item item : container.items) {
+		for (Item item : new java.util.ArrayList<>(container.items)) {
 			if (item == this) {
 				container.items.remove(this);
 				item.onDetach();

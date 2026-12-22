@@ -56,13 +56,13 @@ jobs:
           M="${{ github.event.inputs.minutos }}"; [ -z "$M" ] && M=120; [ "$M" -lt 1 ] && M=1; [ "$M" -gt 330 ] && M=330
           export JAMES_TEMPO=$M
           # os jobs baixam as dependências ao mesmo tempo e o Maven Central responde 429 (muitos pedidos): espalha o começo
-          sleep $(( RANDOM % 240 ))
-          for vez in 1 2 3 4 5; do
+          sleep $(( RANDOM % 600 ))
+          for vez in 1 2 3 4 5 6 7; do
             timeout $(( M * 60 + 600 )) xvfb-run -a -s "-screen 0 1280x800x24" bash gradlew desktop:debug --no-daemon > resultado/log.txt 2>&1 || true
             # a compilação falhou antes de jogar (ex.: Maven devolveu 429): espera mais a cada vez e tenta de novo
             if grep -q "BUILD FAILED" resultado/log.txt && ! grep -q "JOGADOR fim" resultado/log.txt; then
               echo "compilação falhou, tentando de novo ($vez)"
-              sleep $(( 60 * vez ))
+              sleep $(( 90 * vez ))
               continue
             fi
             # falha conhecida do runner (textura não carrega na abertura): joga de novo
