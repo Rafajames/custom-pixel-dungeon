@@ -39,8 +39,11 @@ public class DruidShow {
 	public static final boolean ON = "druida".equals(System.getenv("JAMES_VITRINE"));
 
 	private static final String[] SCENES = {"pedrinha", "fogo", "gelo", "veneno", "explosao", "choque",
-			"forma_fogo", "forma_gelo", "forma_ar", "forma_raio"};
-	private static final int W = 9, H = 5, ZOOM = 3, LENGTH = 90;
+			"forma_fogo", "forma_gelo", "forma_ar", "forma_raio",
+			"meta_lobo", "meta_urso", "meta_passaro"};
+	private static final int W = 9, H = 5, ZOOM = 3, LENGTH = 90, META_LENGTH = 165;
+	/** o rato de pancada das cenas da Metamorfa */
+	private static Rat dummy;
 
 	private static int step = -1, frame = 0, x0 = -1, y0, wait = 0;
 	private static String dir;
@@ -103,8 +106,15 @@ public class DruidShow {
 		if (frame == 100) shot("druida_3_estilingue");
 		if (frame == 102 && hero.belongings.weapon != null) show(new WndUseItem(null, hero.belongings.weapon));
 		if (frame == 130) shot("druida_4_foice");
+		//Metamorfa: as três formas numa linha própria do menu
 		if (frame == 132) {
+			metaTalents(hero);
+			show(sling.powersWindow(hero));
+		}
+		if (frame == 160) shot("druida_5_metamorfa");
+		if (frame == 162) {
 			closeAll();
+			hero.subClass = com.qsr.customspd.actors.hero.HeroSubClass.NONE;
 			step++;
 			frame = 0;
 		}
@@ -115,7 +125,7 @@ public class DruidShow {
 		if (frame == 1) {
 			closeAll();
 			setup(l, hero, row, left);
-			if (!SCENES[s].startsWith("forma_")) rat(cell(left + 5, row));
+			if (!SCENES[s].startsWith("forma_") && !SCENES[s].startsWith("meta_")) rat(cell(left + 5, row));
 			if (SCENES[s].equals("explosao") || SCENES[s].equals("veneno")) rat(cell(left + 6, row - 1));
 			Dungeon.observe();
 			GameScene.updateFog();
@@ -127,6 +137,10 @@ public class DruidShow {
 		GameScene.updateFog();
 		hideUi();
 		camera();
+		if (SCENES[s].startsWith("meta_")) {
+			meta(s, hero, row, left);
+			return;
+		}
 		//subclasse Elemental: vira o elemental e anda entre dois ratos, deixando o rastro
 		if (SCENES[s].startsWith("forma_")) {
 			if (frame == 2) {
@@ -187,12 +201,58 @@ public class DruidShow {
 		}
 	}
 
-	private static void rat(int c) {
+	private static Rat rat(int c) {
 		Rat r = new Rat();
 		r.pos = c;
 		r.state = r.PASSIVE;
 		GameScene.add(r);
 		r.HT = r.HP = 999;
+		return r;
+	}
+
+	/** Metamorfa com um ponto em cada forma */
+	private static void metaTalents(Hero hero) {
+		hero.subClass = MetaForm.SUBCLASS;
+		com.qsr.customspd.actors.hero.Talent.initSubclassTalents(hero);
+		com.qsr.customspd.actors.hero.Talent[] meta = {com.qsr.customspd.actors.hero.Talent.SC_FLAMELORD_1,
+				com.qsr.customspd.actors.hero.Talent.SC_FLAMELORD_2, com.qsr.customspd.actors.hero.Talent.SC_FLAMELORD_3};
+		for (java.util.LinkedHashMap<com.qsr.customspd.actors.hero.Talent, Integer> tier : hero.talents)
+			for (com.qsr.customspd.actors.hero.Talent t : meta) if (tier.containsKey(t)) tier.put(t, 1);
+	}
+
+	/** Metamorfa: vira o animal pelo poder (como o jogador) e ataca o rato, que fica longe */
+	private static void meta(int s, Hero hero, int row, int left) {
+		int form = Arrays.asList(MetaForm.NAMES).indexOf(SCENES[s].substring(5));
+		if (frame == 2) {
+			metaTalents(hero);
+			MetaForm.Rest rest = hero.buff(MetaForm.Rest.class);
+			if (rest != null) rest.detach();
+			Fists book = Fists.of(hero);
+			if (book != null) book.gain(100);
+			dummy = rat(cell(left + 6, row));
+		}
+		//vira o animal assim que puder agir
+		if (frame >= 10 && frame < 60 && MetaForm.current(hero) != form && hero.ready) {
+			Fists book = Fists.of(hero);
+			if (book != null) book.choose(hero, MetaForm.POWERS[form]);
+		}
+		//depois, vai até o rato e ataca, como um toque do jogador
+		if (frame >= 40 && frame % 6 == 0 && hero.ready && MetaForm.current(hero) == form
+				&& dummy != null && dummy.isAlive()) {
+			dummy.HP = dummy.HT;
+			if (hero.handle(dummy.pos)) hero.next();
+		}
+		if (frame >= 3 && frame % 2 == 1) capture(String.format("druida_cena_%d_%s_%03d", s, SCENES[s], (frame - 3) / 2));
+		if (frame > META_LENGTH) {
+			MetaForm m = hero.buff(MetaForm.class);
+			if (m != null) m.detach();
+			MetaForm.Rest rest = hero.buff(MetaForm.Rest.class);
+			if (rest != null) rest.detach();
+			hero.subClass = com.qsr.customspd.actors.hero.HeroSubClass.NONE;
+			AutoTest.log("OK previa druida cena " + SCENES[s] + (MetaForm.current(hero) < 0 ? "" : " (forma presa)"));
+			step++;
+			frame = 0;
+		}
 	}
 
 	private static void setup(Level l, Hero hero, int row, int left) {

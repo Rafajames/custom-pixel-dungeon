@@ -575,6 +575,8 @@ public class Hero extends Char {
 			evasion /= 2;
 		}
 
+		evasion = com.qsr.customspd.james.MetaForm.evasion(this, evasion); //Metamorfa: pássaro desvia mais
+
 		if (belongings.armor() != null) {
 			evasion = belongings.armor().evasionFactor(this, evasion);
 		}
@@ -632,6 +634,8 @@ public class Hero extends Char {
 		if (buff(HoldFast.class) != null){
 			dr += buff(HoldFast.class).armorBonus();
 		}
+
+		dr += com.qsr.customspd.james.MetaForm.armor(this); //Metamorfa: couro do urso
 		
 		return dr;
 	}
@@ -674,6 +678,8 @@ public class Hero extends Char {
 			dmg = Math.round(dmg * 1.025f + (.025f*pointsInTalent(Talent.WEAPON_RECHARGING)));
 		}
 
+		dmg = com.qsr.customspd.james.MetaForm.damage(this, dmg); //Metamorfa: urso bate mais, pássaro menos
+
 		if (dmg < 0) dmg = 0;
 		return dmg;
 	}
@@ -695,13 +701,16 @@ public class Hero extends Char {
 			((HeroSprite)sprite).sprint( momentum.freerunning() ? 1.5f : 1f );
 			speed *= momentum.speedMultiplier();
 		} else {
-			((HeroSprite)sprite).sprint( 1f );
+			//lobo da Metamorfa: o passo na tela também fica mais rápido
+			((HeroSprite)sprite).sprint( com.qsr.customspd.james.MetaForm.speed(this) );
 		}
 
 		NaturesPower.naturesPowerTracker natStrength = buff(NaturesPower.naturesPowerTracker.class);
 		if (natStrength != null){
 			speed *= (2f + 0.25f*pointsInTalent(Talent.GROWING_POWER));
 		}
+
+		speed *= com.qsr.customspd.james.MetaForm.speed(this); //Metamorfa: lobo corre 2 casas por turno
 
 		speed = AscensionChallenge.modifyHeroSpeed(speed);
 		
@@ -740,6 +749,11 @@ public class Hero extends Char {
 	}
 	
 	public float attackDelay() {
+		//Metamorfa: o lobo ataca mais rápido com pontos extras
+		return com.qsr.customspd.james.MetaForm.delay(this, baseAttackDelay());
+	}
+
+	private float baseAttackDelay() {
 		if (buff(Talent.LethalMomentumTracker.class) != null){
 			buff(Talent.LethalMomentumTracker.class).detach();
 			return 0;
@@ -1368,6 +1382,7 @@ public class Hero extends Char {
 		damage = com.qsr.customspd.james.FighterTalents.onHit(this, enemy, damage);
 		com.qsr.customspd.james.Rarity.onHit(this, enemy, damage);
 		com.qsr.customspd.james.ElementalOrb.onHit(this, enemy);
+		com.qsr.customspd.james.MetaForm.onHit(this, enemy, damage);
 		com.qsr.customspd.james.Treasure.ChampionBelt belt =
 				com.qsr.customspd.james.Treasure.of(this, com.qsr.customspd.james.Treasure.ChampionBelt.class);
 		if (belt != null) belt.charge(this, 2.5f * com.qsr.customspd.james.FighterTalents.beltMult(this));

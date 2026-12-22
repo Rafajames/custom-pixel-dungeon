@@ -69,6 +69,7 @@ public final class Druid {
 
 	/** estilingue (SEMENTE): escolher a semente ou a pedra rúnica e depois o lugar */
 	public static void pickAmmo(final Hero hero) {
+		if (MetaForm.blocks(hero)) return;
 		final Slingshot sling = hero.belongings.getItem(Slingshot.class);
 		if (sling == null) {
 			GLog.w("Você precisa do estilingue para atirar.");

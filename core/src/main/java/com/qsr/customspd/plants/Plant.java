@@ -187,6 +187,7 @@ public abstract class Plant implements Bundlable {
 			}
 
 			if (action.equals( AC_PLANT )) {
+				if (com.qsr.customspd.james.MetaForm.blocks(hero)) return; //Metamorfa: animal não planta
 
 				hero.busy();
 				((Seed)detach( hero.belongings.backpack )).onThrow( hero.pos );

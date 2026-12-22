@@ -95,6 +95,8 @@ public class Slingshot extends Weapon {
 	@Override
 	public void execute(Hero hero, String action) {
 		super.execute(hero, action);
+		//Metamorfa: como animal, nada de estilingue (o menu dos poderes continua, para trocar de animal)
+		if ((action.equals(AC_SHOOT) || action.equals(AC_SEED)) && MetaForm.blocks(hero)) return;
 		if (action.equals(AC_SHOOT)) {
 			curUser = hero;
 			curItem = this;

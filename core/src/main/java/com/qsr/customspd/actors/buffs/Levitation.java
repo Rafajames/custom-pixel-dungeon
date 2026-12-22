@@ -55,7 +55,7 @@ public class Levitation extends FlavourBuff {
 	
 	@Override
 	public void detach() {
-		target.flying = false;
+		target.flying = com.qsr.customspd.james.MetaForm.current(target) == com.qsr.customspd.james.MetaForm.PASSARO; //pássaro da Metamorfa segue voando
 		super.detach();
 		//only press tiles if we're current in the game screen
 		if (ShatteredPixelDungeon.scene() instanceof GameScene) {

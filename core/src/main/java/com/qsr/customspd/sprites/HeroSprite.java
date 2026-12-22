@@ -85,7 +85,7 @@ public class HeroSprite extends CharSprite {
 	public void frame( RectF frame ) {
 		super.frame( frame );
 		//desenhos em alta resolução ocupam o mesmo espaço no mundo
-		if (com.qsr.customspd.james.HD.is( Dungeon.hero.heroClass )) {
+		if (com.qsr.customspd.james.HD.is( Dungeon.hero.heroClass ) && !com.qsr.customspd.james.MetaForm.active( Dungeon.hero )) {
 			width = com.qsr.customspd.james.HD.WIDTH;
 			height = com.qsr.customspd.james.HD.HEIGHT;
 			updateVertices();
@@ -93,6 +93,9 @@ public class HeroSprite extends CharSprite {
 	}
 
 	public void updateArmor() {
+		//a Druida Metamorfa vira lobo, urso ou pássaro (desenho e quadros próprios)
+		if (metaForm()) return;
+
 		//a Druida Elemental troca de desenho conforme a forma
 		texture( Dungeon.hero.heroClass.spritesheet() );
 
@@ -132,6 +135,45 @@ public class HeroSprite extends CharSprite {
 			die();
 	}
 	
+	/** desenho do animal da Metamorfa: urso e lobo têm 13 quadros (parado 0-1, anda 2-5, ataca 6-9,
+	 *  morre 10-12); o pássaro tem 9 (voa 0-1, ataca 2-5, morre 6-8). */
+	private boolean metaForm() {
+		int f = com.qsr.customspd.james.MetaForm.current( Dungeon.hero );
+		if (f < 0) return false;
+		int[] size = com.qsr.customspd.james.MetaForm.FRAMES[f];
+		texture( com.qsr.customspd.james.MetaForm.sheet( f ) );
+		TextureFilm film = new TextureFilm( texture, size[0], size[1] );
+		boolean bird = f == com.qsr.customspd.james.MetaForm.PASSARO;
+
+		idle = new Animation( bird ? 6 : 2, true );
+		run = new Animation( bird ? 8 : RUN_FRAMERATE, true );
+		attack = new Animation( 15, false );
+		die = new Animation( 8, false );
+		if (bird) {
+			idle.frames( film, 0, 1 );
+			run.frames( film, 0, 1 );
+			attack.frames( film, 2, 3, 4, 5, 0 );
+			die.frames( film, 6, 7, 8 );
+		} else {
+			idle.frames( film, 0, 0, 0, 1 );
+			run.frames( film, 2, 3, 4, 5 );
+			attack.frames( film, 6, 7, 8, 9, 0 );
+			die.frames( film, 10, 11, 12 );
+		}
+		zap = attack.clone();
+		operate = attack.clone();
+		castUp = idle.clone();
+		castOut = idle.clone();
+		fly = idle.clone();
+		read = idle.clone();
+
+		if (Dungeon.hero.isAlive())
+			idle();
+		else
+			die();
+		return true;
+	}
+
 	@Override
 	public void place( int p ) {
 		super.place( p );

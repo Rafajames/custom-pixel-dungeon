@@ -88,7 +88,13 @@ public class WndPowers extends Window {
 		}
 		int[] powers = Fists.powersOf(hero.heroClass);
 		if (powers == null) powers = new int[0];
-		for (int row = 0; row * PER_ROW < powers.length; row++){
+		//linhas de até 3 botões; as formas da Metamorfa (Druida) ficam numa linha própria, embaixo
+		java.util.ArrayList<int[]> rows = new java.util.ArrayList<>();
+		for (int i = 0; i < powers.length; i += PER_ROW)
+			rows.add(java.util.Arrays.copyOfRange(powers, i, Math.min(powers.length, i + PER_ROW)));
+		int[] meta = MetaForm.powers(hero);
+		if (meta.length > 0) rows.add(meta);
+		for (int row = 0; row < rows.size(); row++){
 			if (row > 0){
 				top += BTN_SIZE + 2;
 				ColorBlock sep = new ColorBlock(WIDTH, 1, 0xFF000000);
@@ -96,10 +102,10 @@ public class WndPowers extends Window {
 				add(sep);
 				top += 3;
 			}
-			int n = Math.min(PER_ROW, powers.length - row * PER_ROW);
-			int left = 2 + (WIDTH - n * (BTN_SIZE + 4)) / 2;
-			for (int i = 0; i < n; i++){
-				PowerButton btn = new PowerButton(powers[row * PER_ROW + i], hero, info);
+			int[] line = rows.get(row);
+			int left = 2 + (WIDTH - line.length * (BTN_SIZE + 4)) / 2;
+			for (int p : line){
+				PowerButton btn = new PowerButton(p, hero, info);
 				add(btn);
 				btn.setRect(left, top, BTN_SIZE, BTN_SIZE);
 				left += BTN_SIZE + 4;

@@ -991,6 +991,31 @@ public class AutoTest {
 			if (fb != null) fb.clear(spot);
 		}
 		log((elem ? "OK" : "FALHA") + " druida elemental: semente certa, rastro de fogo e sem se queimar");
+		metaCheck(hero);
+	}
+
+	/** Metamorfa: cada animal com o desenho e os números dele, e o descanso quando a forma acaba */
+	private static void metaCheck(Hero hero) {
+		com.qsr.customspd.actors.hero.HeroSubClass old = hero.subClass;
+		hero.subClass = MetaForm.SUBCLASS;
+		boolean ok = Fists.title(49).equals("Forma de Lobo") && Fists.title(50).equals("Forma de Urso")
+				&& Fists.title(51).equals("Forma de Pássaro") && MetaForm.powers(hero).length == 3;
+		ok &= MetaForm.points(hero, MetaForm.LOBO) > 0 || !Fists.unlocked(49);
+		MetaForm m = com.qsr.customspd.actors.buffs.Buff.affect(hero, MetaForm.class);
+		m.form = MetaForm.LOBO; m.left = 8; m.enter(hero);
+		ok &= MetaForm.speed(hero) == 2f && MetaForm.blocks(hero) && MetaForm.armor(hero) == 0;
+		m.form = MetaForm.URSO; m.enter(hero);
+		ok &= MetaForm.armor(hero) > 0 && MetaForm.damage(hero, 100) == 125 && MetaForm.speed(hero) == 1f;
+		m.form = MetaForm.PASSARO; m.enter(hero);
+		ok &= hero.flying && MetaForm.damage(hero, 100) == 70 && MetaForm.evasion(hero, 10) >= 15;
+		m.left = 1;
+		m.act();
+		ok &= !MetaForm.active(hero) && hero.buff(MetaForm.Rest.class) != null
+				&& (!hero.flying || hero.buff(com.qsr.customspd.actors.buffs.Levitation.class) != null);
+		MetaForm.Rest rest = hero.buff(MetaForm.Rest.class);
+		if (rest != null) rest.detach();
+		hero.subClass = old;
+		log((ok ? "OK" : "FALHA") + " druida metamorfa: lobo rapido, urso forte, passaro voa e descanso depois");
 	}
 
 	private static void besteiroSubclasses(Hero hero) {

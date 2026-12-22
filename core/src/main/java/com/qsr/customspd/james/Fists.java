@@ -64,7 +64,8 @@ public class Fists extends Item {
 			"Muro de Chamas", "Toque do Além", "Duplo Espectral", "Muralha de Pedra", "Solo Sagrado",
 			"Marca do Caçador", "Salto Arcano",
 			"Contra-Ataque", "Arremesso",
-			"Vigília", "Torre de Besta"};
+			"Vigília", "Torre de Besta",
+			"Forma de Lobo", "Forma de Urso", "Forma de Pássaro"};
 	static final String[] INFO = {
 			"Soco em chamas num inimigo ao lado: dano dobrado e fogo.", "Cinco golpes seguidos num inimigo ao lado.",
 			"Raio que atinge o alvo e os inimigos próximos.", "Joga o inimigo ao lado para longe e paralisa.",
@@ -93,7 +94,10 @@ public class Fists extends Item {
 			"Fica em guarda por 6 turnos: o próximo golpe corpo a corpo que você levar é bloqueado e devolvido com o dobro do soco.",
 			"Agarra o inimigo ao lado e arremessa a até 3 casas. Se ele bater numa parede ou noutro inimigo, os dois se machucam e ficam atordoados.",
 			"Enquanto você não se mexer: enxerga 4 casas mais longe, vê inimigos no escuro ainda mais longe e cada tiro comum causa o dobro de dano.",
-			"Monta uma besta no chão, a até 3 casas, que atira sozinha no inimigo mais perto (até 6 casas) por 10 turnos, com metade do dano do seu tiro."};
+			"Monta uma besta no chão, a até 3 casas, que atira sozinha no inimigo mais perto (até 6 casas) por 10 turnos, com metade do dano do seu tiro.",
+			"Vira lobo: anda 2 casas por turno e ataca com mordidas.",
+			"Vira urso, em pé: leva menos dano, golpeia 25% mais forte com as garras e empurra o inimigo. Ganha um escudo ao virar.",
+			"Vira pássaro: voa por cima de armadilhas, água e abismos, desvia mais e recua com o vento depois de bicar. Causa 30% menos dano."};
 	static final int[] COSTS = {20, 30, 30, 25, 40, 30, 60, 50, 70, 40, 80, 25,
 			50, 45, 40,
 			15, 30, 20, 20, 25, 25, 30, 45, 30, 35,
@@ -104,7 +108,8 @@ public class Fists extends Item {
 			25, 30, 40, 30, 40,
 			0, 40,
 			25, 45,
-			30, 50};
+			30, 50,
+			40, 40, 40};
 
 	private int energy = 100;
 
@@ -212,6 +217,7 @@ public class Fists extends Item {
 		if (power == 43) return GeneralAsset.HERO_ICON_SNIPERS_MARK;
 		if (power == 45) return GeneralAsset.JAMES_POWER_45;
 		if (power == 46) return GeneralAsset.JAMES_POWER_46;
+		if (MetaForm.formOfPower(power) >= 0) return MetaForm.icon(power);
 		if (power == 47) return GeneralAsset.JAMES_POWER_47;
 		if (power == 48) return GeneralAsset.JAMES_POWER_48;
 		if (power == 44) return GeneralAsset.JAMES_POWER_44;
@@ -409,6 +415,8 @@ public class Fists extends Item {
 	static boolean unlocked(int power){
 		if (power == Besteiro.VIGILIA || power == Besteiro.TORRE)
 			return Dungeon.hero != null && Besteiro.subPower(Dungeon.hero) == power;
+		if (MetaForm.formOfPower(power) >= 0)
+			return Dungeon.hero != null && MetaForm.unlocked(Dungeon.hero, power);
 		if (Dungeon.hero != null && byLevel(Dungeon.hero.heroClass))
 			return Dungeon.hero.lvl >= ArcaneBow.level(tier(power));
 		Talent t = Talent.ofPower(power);
@@ -457,6 +465,13 @@ public class Fists extends Item {
 			case 28: now = "Dano: " + (3 + lvl/2 + 2*weaponLevel(hero)) + " a " + (8 + lvl + 3*weaponLevel(hero)); break;
 			case 29: now = "Dano: " + (10 + 2*lvl + 3*weaponLevel(hero)); break;
 		}
+		if (MetaForm.formOfPower(power) >= 0){
+			int f = MetaForm.formOfPower(power);
+			String text = INFO[power] + "\n\nDura " + MetaForm.duration(hero, f) + " turnos. Gasta " + cost(power)
+					+ " de energia (metade se trocar de animal no meio). Depois, espera " + MetaForm.REST + " turnos para virar de novo.";
+			if (!unlocked(power)) text += "\n\nPoder da Metamorfa: libere com um ponto no talento " + NAMES[power] + ".";
+			return text;
+		}
 		if (hero.heroClass == HeroClass.ARCHER){
 			String text = INFO[power] + (now == null ? "" : "\n\n" + now)
 					+ "\n\nGasta 1 virote" + (COSTS[power] > 0 ? " e " + cost(power) + " de energia." : ".");
@@ -477,6 +492,7 @@ public class Fists extends Item {
 	}
 
 	static String label(int power){
+		if (!unlocked(power) && MetaForm.formOfPower(power) >= 0) return NAMES[power] + " - talento";
 		if (!unlocked(power)) return NAMES[power] + (Dungeon.hero != null && byLevel(Dungeon.hero.heroClass)
 				? " - nível " + ArcaneBow.level(tier(power)) : " - faixa " + tier(power));
 		return NAMES[power] + (Cheats.charges() ? "" : " (" + cost(power) + ")");
@@ -530,8 +546,14 @@ public class Fists extends Item {
 		int[] own = powersOf(hero.heroClass);
 		if (own != null) for (int p : own) mine |= p == power;
 		mine |= power == Besteiro.subPower(hero);
+		mine |= MetaForm.is(hero) && MetaForm.formOfPower(power) >= 0;
 		if (!mine){
 			GLog.w(NAMES[power] + " foi trocado. Tire o atalho e abra o livro.");
+			return;
+		}
+		if (MetaForm.formOfPower(power) >= 0){
+			if (!unlocked(power)) GLog.w(NAMES[power] + " libera com um ponto no talento de mesmo nome.");
+			else MetaForm.become(this, hero, power); //confere a energia lá (trocar de animal custa metade)
 			return;
 		}
 		if (!unlocked(power)){
