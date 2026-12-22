@@ -22,6 +22,7 @@ import com.qsr.customspd.mechanics.Ballistica;
 import com.qsr.customspd.scenes.CellSelector;
 import com.qsr.customspd.scenes.GameScene;
 import com.qsr.customspd.ui.Window;
+import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.Random;
 import com.watabou.utils.Reflection;
 
@@ -40,6 +41,8 @@ public class Slingshot extends Weapon {
 	public static final String AC_SHOOT = "SHOOT";
 	public static final String AC_SEED = "SEED";
 	public static final String AC_POWERS = "POWERS";
+	/** a semente atirada pelo estilingue direto da barra */
+	public static final String AC_SLING = "SLING";
 
 	public static final int BASE_RANGE = 5;
 	public static final int MAX_RANGE = 10;
@@ -224,6 +227,15 @@ public class Slingshot extends Weapon {
 		public void onThrow(int cell) {
 			if (seed == null) return;
 			hitTrap(cell);
+			//James 22/12: a semente que acerta alguém machuca, mais que a pedrinha, e cresce com a força
+			Char ch = Actor.findChar(cell);
+			if (ch != null && ch != curUser && ch.alignment == Char.Alignment.ENEMY && curUser instanceof Hero) {
+				int dmg = Math.max(1, Druid.seedDamage((Hero) curUser) - ch.drRoll());
+				ch.damage(dmg, curUser);
+				if (ch.sprite != null) ch.sprite.flash();
+				Sample.INSTANCE.play(Assets.Sounds.HIT, 1, Random.Float(0.9f, 1.1f));
+				if (!ch.isAlive()) return;
+			}
 			Plant plant = seed.couch(cell, Dungeon.level);
 			if (Dungeon.level.heroFOV[cell]) CellEmitter.get(cell).burst(LeafParticle.GENERAL, 6);
 			DruidTalents.beforeSeed(cell);

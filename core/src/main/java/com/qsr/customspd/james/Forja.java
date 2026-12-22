@@ -170,6 +170,15 @@ public class Forja {
 			out.add(new Line((com.qsr.customspd.items.weapon.SpiritBow.besteiro() ? Tr.t("Crossbow") : Tr.t("Bow")) + Tr.t(" (hero lvl ") + hero.lvl + ", +" + Math.max(0, bow.trueLevel()) + ")", range(a, b), false));
 			out.add(new Line(grade, pct(m), false));
 			out.add(new Line(com.qsr.customspd.items.weapon.SpiritBow.besteiro() ? Tr.t("Bolt damage") : Tr.t("Arrow damage"), range(bow.min(), bow.max()), true));
+		} else if (item instanceof Slingshot) {
+			Slingshot sling = (Slingshot) item;
+			int old = sling.rarity;
+			sling.rarity = 0;
+			int a = sling.min(), b = sling.max();
+			sling.rarity = old;
+			out.add(new Line(Tr.t("Slingshot (hero lvl ") + hero.lvl + ", +" + Math.max(0, sling.trueLevel()) + ")", range(a, b), false));
+			out.add(new Line(grade, pct(m), false));
+			out.add(new Line(Tr.t("Pebble damage"), range(sling.min(), sling.max()), true));
 		} else if (item instanceof DamageWand) {
 			DamageWand d = (DamageWand) item;
 			out.add(new Line(Tr.t("Wand (+") + d.buffedLvl() + ")", range(d.min(), d.max()), false));

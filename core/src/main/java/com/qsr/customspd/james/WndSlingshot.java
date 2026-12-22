@@ -8,7 +8,6 @@ import com.qsr.customspd.items.stones.Runestone;
 import com.qsr.customspd.messages.Messages;
 import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.plants.Plant;
-import com.qsr.customspd.scenes.CellSelector;
 import com.qsr.customspd.scenes.GameScene;
 import com.qsr.customspd.scenes.PixelScene;
 import com.qsr.customspd.ui.InventorySlot;
@@ -117,12 +116,9 @@ public class WndSlingshot extends Window {
 		if (item instanceof Slingshot.Pebble) {
 			sling.execute(hero, Slingshot.AC_SHOOT);
 		} else if (hero.belongings.contains(item)) {
-			GameScene.selectCell(new CellSelector.Listener() {
-				@Override public void onSelect(Integer target) {
-					if (target != null) sling.shootAmmo(hero, item, target);
-				}
-				@Override public String prompt() { return Tr.t("Choose where to shoot"); }
-			});
+			//James 22/12: a semente escolhida aparece na barra, para atirar de novo com um toque
+			Druid.toQuickslot(item);
+			Druid.aim(hero, item);
 		}
 	}
 

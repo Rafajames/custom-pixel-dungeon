@@ -139,9 +139,18 @@ public abstract class Plant implements Bundlable {
 		
 		protected Class<? extends Plant> plantClass;
 		
+		//Druida com estilingue (James 22/12): o toque na barra atira a semente pelo estilingue, com a mira da barra
+		@Override
+		public String defaultAction() {
+			boolean sling = com.qsr.customspd.james.Druid.slingSeed(this);
+			usesTargeting = sling;
+			return sling ? com.qsr.customspd.james.Slingshot.AC_SLING : super.defaultAction();
+		}
+
 		@Override
 		public ArrayList<String> actions( Hero hero ) {
 			ArrayList<String> actions = super.actions( hero );
+			if (com.qsr.customspd.james.Druid.slingSeed(this)) actions.add(com.qsr.customspd.james.Slingshot.AC_SLING);
 			actions.add( AC_PLANT );
 			//Druida Elemental: comer a semente para virar o elemental
 			if (com.qsr.customspd.james.ElementalForm.canEat(hero, this)) actions.add(com.qsr.customspd.james.ElementalForm.AC_EAT);
@@ -174,6 +183,7 @@ public abstract class Plant implements Bundlable {
 		@Override
 		public String actionName( String action, Hero hero ) {
 			if (com.qsr.customspd.james.ElementalForm.AC_EAT.equals(action)) return Tr.t("EAT");
+			if (com.qsr.customspd.james.Slingshot.AC_SLING.equals(action)) return Tr.t("SHOOT");
 			return super.actionName(action, hero);
 		}
 
@@ -181,6 +191,11 @@ public abstract class Plant implements Bundlable {
 		public void execute( Hero hero, String action ) {
 
 			super.execute (hero, action );
+
+			if (action.equals(com.qsr.customspd.james.Slingshot.AC_SLING)) {
+				com.qsr.customspd.james.Druid.aim(hero, this);
+				return;
+			}
 
 			if (action.equals(com.qsr.customspd.james.ElementalForm.AC_EAT)) {
 				com.qsr.customspd.james.ElementalForm.eat(hero, this);

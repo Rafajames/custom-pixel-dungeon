@@ -39,9 +39,10 @@ public class Rarity {
 		return n < 60 ? 0 : n < 85 ? 1 : n < 96 ? 2 : 3;
 	}
 
-	/** varinhas, cajados, o arco espiritual e o livro de poderes */
+	/** varinhas, cajados, o arco espiritual, o estilingue da Druida e o livro de poderes */
 	public static boolean magic(Item item) {
-		return item instanceof Wand || item instanceof MagesStaff || item instanceof SpiritBow || item instanceof Fists;
+		return item instanceof Wand || item instanceof MagesStaff || item instanceof SpiritBow || item instanceof Fists
+				|| item instanceof Slingshot;
 	}
 
 	/** o item pode ter grau */

@@ -3,6 +3,9 @@
 ## Druida: menu do estilingue
 
 - Tocar no estilingue abre um menuzinho dele, logo acima da barra, só com a munição: a pedrinha, as sementes e as pedras rúnicas. Toque escolhe e depois o alvo; segure para ver o que a munição faz.
+- A semente escolhida no menu ganha um botão na barra: tocar nele atira a semente pelo estilingue, com a mira automática.
+- A semente que acerta um inimigo agora machuca, mais que a pedrinha, e o dano cresce com a força da Druida.
+- O estilingue pode subir de grau na forja do Ferreiro, como o arco.
 
 ## Druida: faixa 4 e o Bosque Escondido
 

@@ -82,6 +82,12 @@
   molde da bolsa rápida do Shattered, logo acima da barra): pedrinha primeiro, depois sementes e pedras rúnicas.
   Toque escolhe e pede o alvo; segurar mostra o que a munição faz. Quem não é Druida continua atirando direto.
   Segurar o botão da barra é do jogo (troca o que fica no botão), não do estilingue.
+- **Semente na barra, dano da semente e estilingue na forja, 22/12** (branch, aguardando prévia): a semente
+  escolhida no menu ganha um botão na barra (`Druid.toQuickslot`: primeiro vazio ou o de outra semente); para a
+  Druida com estilingue o toque numa semente da barra atira pelo estilingue com a mira da barra
+  (`Plant.Seed.defaultAction` = `Slingshot.AC_SLING`). A semente que acerta um inimigo machuca:
+  `Druid.seedDamage` = dano da pedrinha x1,5 + (força - 10), menos a armadura. O estilingue já subia com
+  pergaminho; agora também tem grau na forja do Ferreiro, como o arco (`Rarity.magic`).
 
 - **Talentos próprios, 22/12** (James: "eu vou querer esses 9 talentos"; PUBLICADO 22/12, 1d99a2b,
   com o ok dele no cartão "Publicar agora"). Faixa 1: Pedra na Testa (pedrinha em inimigo dormindo ou que não a viu: parado 1/2 turnos),
