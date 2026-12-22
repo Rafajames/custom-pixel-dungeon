@@ -82,7 +82,8 @@
   molde da bolsa rápida do Shattered, logo acima da barra): pedrinha primeiro, depois sementes e pedras rúnicas.
   Toque escolhe e pede o alvo; segurar mostra o que a munição faz. Quem não é Druida continua atirando direto.
   Segurar o botão da barra é do jogo (troca o que fica no botão), não do estilingue.
-- **Estilingue como o Livro Sagrado, dano triplo e forja, 22/12** (branch, aguardando prévia). James: "o
+- **Estilingue como o Livro Sagrado, dano triplo e forja, 22/12** (PUBLICADO 22/12 com o ok do James, "Aprovo";
+  prévia /mnt/project-files/druida/estilingue/video_livro.gif). James: "o
   menuzinho tem que ter as mesmas funções do livro sagrado"; "ataque rápido" = o botão de ação do canto direito,
   não um botão da barra. `WndSlingshot` no molde de `WndClericSpells`/`WndPowers`: título, botão "i" (modo que
   mostra o que cada munição faz), uma linha para a pedrinha, depois sementes e pedras rúnicas (5 por linha).
