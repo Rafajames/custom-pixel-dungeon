@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Assets;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.Statistics;
@@ -108,17 +109,14 @@ public class PactCopy extends DirectableAlly {
 		return Dungeon.hero;
 	}
 
-	@Override public String name() { return "Cópia do Pacto"; }
+	@Override public String name() { return Tr.t("Pact Copy"); }
 	@Override public String description() {
-		String d = "Uma cópia sua feita pelo pacto. Explora o andar sozinha, luta, pega o que encontra no chão "
-				+ "e muda de andar junto com você. Fica com poções de cura e velocidade e com armas e armaduras "
-				+ "melhores que aguente; abre baús e portas com as chaves que achar; o resto ela carrega e entrega "
-				+ "quando você toca nela. Itens de missão ela deixa para você.";
-		d += "\n\nForça: " + str;
-		if (weapon != null) d += "\nArma: " + weapon.name();
-		if (armor != null) d += "\nArmadura: " + armor.name();
-		if (!potions.isEmpty()) d += "\nPoções guardadas: " + potions.size();
-		if (!carried.isEmpty() || gold > 0) d += "\nCarregando para você: " + carried.size() + " itens e " + gold + " de ouro";
+		String d = Tr.t("A copy of you made by the pact. It explores the floor on its own, fights, picks up what it finds and changes floors along with you. It keeps potions of healing and haste, and better weapons and armor it can carry; it opens chests and doors with the keys it finds; it carries everything else and hands it over when you tap it. It leaves quest items for you.");
+		d += Tr.t("\n\nStrength: ") + str;
+		if (weapon != null) d += Tr.t("\nWeapon: ") + weapon.name();
+		if (armor != null) d += Tr.t("\nArmor: ") + armor.name();
+		if (!potions.isEmpty()) d += Tr.t("\nPotions kept: ") + potions.size();
+		if (!carried.isEmpty() || gold > 0) d += Tr.t("\nCarrying for you: ") + carried.size() + Tr.t(" items and ") + gold + Tr.t(" gold");
 		return d;
 	}
 
@@ -290,7 +288,7 @@ public class PactCopy extends DirectableAlly {
 			gold += item.quantity();
 		} else if (item instanceof Dewdrop) {
 			HP = Math.min(HT, HP + Math.max(1, HT / 20) * item.quantity());
-			if (sprite != null) sprite.showStatus(CharSprite.POSITIVE, "+vida");
+			if (sprite != null) sprite.showStatus(CharSprite.POSITIVE, Tr.t("+health"));
 		} else if (keeps(item)) {
 			use(item);
 		} else {
@@ -301,7 +299,7 @@ public class PactCopy extends DirectableAlly {
 			sprite.operate(pos);
 		}
 		Sample.INSTANCE.play(Assets.Sounds.ITEM);
-		GLog.i("Sua cópia pegou: %s.", label);
+		GLog.i(Tr.t("Your copy picked up: %s."), label);
 		return true;
 	}
 
@@ -318,7 +316,7 @@ public class PactCopy extends DirectableAlly {
 			} else continue;
 			GameScene.updateMap(c);
 			if (sprite != null) sprite.operate(c);
-			GLog.i("Sua cópia destrancou uma porta.");
+			GLog.i(Tr.t("Your copy unlocked a door."));
 			return true;
 		}
 		return false;
@@ -362,11 +360,11 @@ public class PactCopy extends DirectableAlly {
 		} else if (item instanceof MeleeWeapon) {
 			if (weapon != null) giveBack(weapon);
 			weapon = (MeleeWeapon) item;
-			GLog.i("Sua cópia equipou: %s.", item.name());
+			GLog.i(Tr.t("Your copy equipped: %s."), item.name());
 		} else if (item instanceof Armor) {
 			if (armor != null) giveBack(armor);
 			armor = (Armor) item;
-			GLog.i("Sua cópia vestiu: %s.", item.name());
+			GLog.i(Tr.t("Your copy put on: %s."), item.name());
 		}
 	}
 
@@ -388,7 +386,7 @@ public class PactCopy extends DirectableAlly {
 		if (gold > 0) {
 			Dungeon.gold += gold;
 			Statistics.goldCollected += gold;
-			h.sprite.showStatus(CharSprite.NEUTRAL, "+" + gold + " ouro");
+			h.sprite.showStatus(CharSprite.NEUTRAL, "+" + gold + Tr.t(" gold##ouro"));
 			gold = 0;
 		}
 		for (Item item : carried) {
@@ -407,7 +405,7 @@ public class PactCopy extends DirectableAlly {
 		carried.clear();
 		Sample.INSTANCE.play(Assets.Sounds.ITEM);
 		if (sprite != null) sprite.operate(c.pos);
-		if (count > 0) GLog.p("Sua cópia te entregou %d %s.", count, count == 1 ? "item" : "itens");
+		if (count > 0) GLog.p(Tr.t("Your copy gave you %d %s."), count, count == 1 ? "item" : Tr.t("items"));
 		h.spend(1f);
 		h.busy();
 		return true;
@@ -446,7 +444,7 @@ public class PactCopy extends DirectableAlly {
 		p.identify();
 		Sample.INSTANCE.play(Assets.Sounds.DRINK);
 		if (sprite != null) sprite.operate(pos);
-		GLog.i("Sua cópia bebeu: %s.", p.name());
+		GLog.i(Tr.t("Your copy drank: %s."), p.name());
 	}
 
 	@Override

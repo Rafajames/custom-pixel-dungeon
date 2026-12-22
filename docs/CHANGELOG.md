@@ -1,5 +1,16 @@
 # Changelog
 
+## Idiomas: inglês e português completos
+
+- O jogo inteiro agora segue o idioma escolhido em Ajustes: tudo em inglês ou tudo em português do Brasil, sem mistura.
+- Traduzido o que faltava em português: inimigos extras, telas de mods e de atualização, fim de jogo e resumo das partidas.
+- As subclasses do Besteiro mostravam textos antigos; agora aparecem Sentinela e Artífice com o efeito certo.
+
+## Limpeza do jogo
+
+- A tela Mudanças mostra só as novidades do Abyss. Saíram os textos antigos do Shattered, em inglês, e as abas de versão embaixo.
+- Saiu código que nada no jogo usava. A partida continua igual.
+
 ## Druida: subclasse Elemental
 
 - A Druida Elemental come uma semente (flor-de-fogo, muda-de-gelo, vinha-tempestuosa ou ceguerva) e vira o elemental por 10 turnos. Cada semente igual soma tempo, até 30.

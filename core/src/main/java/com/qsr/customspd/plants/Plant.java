@@ -21,6 +21,7 @@
 
 package com.qsr.customspd.plants;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Assets;
 import com.qsr.customspd.Challenges;
 import com.qsr.customspd.Dungeon;
@@ -172,7 +173,7 @@ public abstract class Plant implements Bundlable {
 		
 		@Override
 		public String actionName( String action, Hero hero ) {
-			if (com.qsr.customspd.james.ElementalForm.AC_EAT.equals(action)) return "COMER";
+			if (com.qsr.customspd.james.ElementalForm.AC_EAT.equals(action)) return Tr.t("EAT");
 			return super.actionName(action, hero);
 		}
 

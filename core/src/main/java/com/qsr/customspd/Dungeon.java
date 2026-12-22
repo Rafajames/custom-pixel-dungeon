@@ -21,6 +21,7 @@
 
 package com.qsr.customspd;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.actors.Actor;
 import com.qsr.customspd.actors.Char;
 import com.qsr.customspd.actors.buffs.Amok;
@@ -179,9 +180,9 @@ public class Dungeon {
 	public static String floorLabel(String target){
 		int n = com.qsr.customspd.james.Floors.number(target);
 		if (n > 0) return String.valueOf(n);
-		if (target != null && target.startsWith("missao")) return "Missão";
+		if (target != null && target.startsWith("missao")) return Tr.t("Quest");
 		int town = com.qsr.customspd.james.Towns.index(target);
-		if (town > 0) return com.qsr.customspd.james.Towns.NAMES[town];
+		if (town > 0) return Tr.t(com.qsr.customspd.james.Towns.NAMES[town]);
 		return target;
 	}
 

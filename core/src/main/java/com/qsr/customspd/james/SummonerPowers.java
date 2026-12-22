@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Assets;
 import com.qsr.customspd.windows.WndBag;
 import com.qsr.customspd.actors.buffs.Daze;
@@ -49,7 +50,7 @@ final class SummonerPowers {
 
 	static boolean summon(Hero hero, int amount){
 		int made = PactCopy.create(hero, amount);
-		if (made == 0) GLog.w("Não há espaço para invocar.");
+		if (made == 0) GLog.w(Tr.t("There is no room to summon."));
 		return made > 0;
 	}
 

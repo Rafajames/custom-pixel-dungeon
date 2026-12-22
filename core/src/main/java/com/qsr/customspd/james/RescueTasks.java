@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Char;
 import com.qsr.customspd.actors.blobs.Blob;
@@ -38,12 +39,16 @@ public class RescueTasks {
 
 	public static final int ICE_HITS = 5;
 	static final String[] TASK = {
-			"Três aranhas vigiam a teia.",
-			"A cela está trancada. O carcereiro anda por este andar com a chave de ferro.",
-			"O gelo é grosso: precisa de " + ICE_HITS + " golpes, ou de fogo encostado nele.",
-			"A barreira de luz é ligada a três cristais de runa espalhados pelo andar.",
-			"Sombras rondam Tam e não deixam ninguém chegar perto.",
+			Tr.n("Three spiders guard the web."),
+			Tr.n("The cell is locked. The jailer roams this floor with the iron key."),
+			Tr.n("The ice is thick: it needs %d hits, or fire right next to it."),
+			Tr.n("The barrier of light is linked to three rune crystals scattered around the floor."),
+			Tr.n("Shadows circle Tam and won't let anyone get close."),
 	};
+
+	static String task(int who) {
+		return Tr.t(TASK[who], ICE_HITS);
+	}
 
 	/** na primeira visita ao andar: põe os vigias em volta da pessoa presa */
 	static void setUp(Level level, Story.Captive c, int heroPos) {
@@ -125,8 +130,8 @@ public class RescueTasks {
 
 	/** texto do botão da janela */
 	static String action(Story.Captive c) {
-		if (c.who() == Story.RONAN && c.ice < ICE_HITS) return "Bater no gelo (" + c.ice + "/" + ICE_HITS + ")";
-		return Story.ACTION[c.who()];
+		if (c.who() == Story.RONAN && c.ice < ICE_HITS) return Tr.t("Hit the ice (") + c.ice + "/" + ICE_HITS + ")";
+		return Tr.t(Story.ACTION[c.who()]);
 	}
 
 	/** true se já dá para soltar a pessoa; senão faz a parte da tarefa que cabe agora ou mostra o que falta */
@@ -135,7 +140,7 @@ public class RescueTasks {
 			case Story.EILA: {
 				int n = alive(WebSpider.class);
 				if (n == 0) return true;
-				hint("As aranhas não deixam você chegar na teia. Ainda " + (n == 1 ? "falta 1 aranha." : "faltam " + n + " aranhas."));
+				hint(Tr.t("The spiders won't let you reach the web. For now, ") + (n == 1 ? Tr.t("1 spider remains.") : Tr.t("there remain ") + n + Tr.t(" spiders.")));
 				return false;
 			}
 			case Story.CADOC:
@@ -157,19 +162,19 @@ public class RescueTasks {
 					c.melt();
 					return true;
 				}
-				GLog.w("O gelo racha (" + c.ice + "/" + ICE_HITS + "). O barulho ecoa pelo andar...");
+				GLog.w(Tr.t("The ice cracks (") + c.ice + "/" + ICE_HITS + Tr.t("). The noise echoes across the floor..."));
 				hero.spendAndNext(1f);
 				return false;
 			case Story.YSOLDE: {
 				int n = alive(RuneCrystal.class);
 				if (n == 0) return true;
-				hint("A barreira ainda está ligada. " + (n == 1 ? "Falta quebrar 1 cristal de runa" : "Faltam " + n + " cristais de runa") + " neste andar.");
+				hint(Tr.t("The barrier is still active. ") + (n == 1 ? Tr.t("1 rune crystal still to break") : Tr.t("Still to break: ") + n + Tr.t(" rune crystals")) + Tr.t(" on this floor."));
 				return false;
 			}
 			default: {
 				int n = alive(TamShadow.class);
 				if (n == 0) return true;
-				hint("As sombras ainda rondam Tam. Mate todas primeiro.");
+				hint(Tr.t("The shadows still circle Tam. Kill them all first."));
 				return false;
 			}
 		}
@@ -201,8 +206,8 @@ public class RescueTasks {
 			EXP = 4;
 			maxLvl = 10;
 		}
-		@Override public String name() { return "Aranha tecelã"; }
-		@Override public String description() { return "Ela teceu a teia em volta de Eila e não deixa ninguém chegar perto."; }
+		@Override public String name() { return Tr.t("Weaver spider"); }
+		@Override public String description() { return Tr.t("It spun the web around Eila and won't let anyone get close."); }
 		@Override public int damageRoll() { return Random.NormalIntRange(2, 6); }
 		@Override public int attackSkill(Char target) { return 12; }
 		@Override public int drRoll() { return Random.NormalIntRange(0, 2); }
@@ -210,7 +215,7 @@ public class RescueTasks {
 		public void die(Object cause) {
 			super.die(cause);
 			int left = alive(WebSpider.class);
-			if (left == 0) GLog.p("A última aranha caiu. Agora dá para cortar a teia de Eila.");
+			if (left == 0) GLog.p(Tr.t("The last spider has fallen. Now Eila's web can be cut."));
 		}
 	}
 
@@ -219,15 +224,15 @@ public class RescueTasks {
 		{
 			lootChance = 0;
 		}
-		@Override public String name() { return "Carcereiro"; }
-		@Override public String description() { return "O guarda que trancou o monge. A chave da cela balança no cinto dele."; }
+		@Override public String name() { return Tr.t("Jailer"); }
+		@Override public String description() { return Tr.t("The guard who locked up the monk. The cell key dangles from his belt."); }
 		@Override
 		public void die(Object cause) {
 			super.die(cause);
 			if (Dungeon.level == null) return;
 			int cell = Dungeon.level.pit[pos] || !Dungeon.level.passable[pos] ? Dungeon.hero.pos : pos;
 			Dungeon.level.drop(new IronKey(Dungeon.levelName), cell).sprite.drop();
-			GLog.p("O carcereiro deixou cair uma chave de ferro. Deve ser a da cela.");
+			GLog.p(Tr.t("The jailer dropped an iron key. It must be the one for the cell."));
 		}
 	}
 
@@ -244,8 +249,8 @@ public class RescueTasks {
 			properties.add(Property.IMMOVABLE);
 			properties.add(Property.INORGANIC);
 		}
-		@Override public String name() { return "Cristal de runa"; }
-		@Override public String description() { return "Um cristal cheio de runas. Um fio de luz sai dele e vai até a barreira de Ysolde."; }
+		@Override public String name() { return Tr.t("Rune crystal"); }
+		@Override public String description() { return Tr.t("A crystal covered in runes. A thread of light runs from it to Ysolde's barrier."); }
 		@Override protected boolean act() { spend(TICK); return true; }
 		@Override protected Char chooseEnemy() { return null; }
 		@Override public void beckon(int cell) {}
@@ -254,9 +259,9 @@ public class RescueTasks {
 		public void die(Object cause) {
 			super.die(cause);
 			int left = alive(RuneCrystal.class);
-			if (left > 0) GLog.i("O cristal se parte. Ainda " + (left == 1 ? "falta 1." : "faltam " + left + "."));
+			if (left > 0) GLog.i(Tr.t("The crystal shatters. ") + (left == 1 ? Tr.t("1 left.") : Tr.t("Left: ") + left + "."));
 			else {
-				GLog.p("O último cristal se partiu. A barreira em volta de Ysolde se apagou!");
+				GLog.p(Tr.t("The last crystal shattered. The barrier around Ysolde has gone out!"));
 				for (Mob m : Dungeon.level.mobs) if (m instanceof Story.Captive && m.sprite != null) {
 					m.sprite.resetColor();
 					uncover(m.sprite);
@@ -276,12 +281,12 @@ public class RescueTasks {
 			HP = HT = 30;
 			EXP = 6;
 		}
-		@Override public String name() { return "Sombra do amuleto"; }
-		@Override public String description() { return "Um pedaço da sombra do amuleto. Ela ronda Tam esperando ele parar de respirar."; }
+		@Override public String name() { return Tr.t("Amulet's shadow"); }
+		@Override public String description() { return Tr.t("A piece of the amulet's shadow. It circles Tam, waiting for him to stop breathing."); }
 		@Override
 		public void die(Object cause) {
 			super.die(cause);
-			if (alive(TamShadow.class) == 0) GLog.p("A última sombra se desfez. Corra até Tam!");
+			if (alive(TamShadow.class) == 0) GLog.p(Tr.t("The last shadow has dissolved. Run to Tam!"));
 		}
 	}
 

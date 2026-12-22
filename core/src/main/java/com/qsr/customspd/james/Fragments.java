@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.hero.Hero;
 import com.qsr.customspd.assets.GeneralAsset;
@@ -22,12 +23,11 @@ public class Fragments extends Item {
 		cursedKnown = true;
 	}
 
-	@Override public String name() { return "Fragmentos"; }
+	@Override public String name() { return Tr.t("Fragments"); }
 	private static final String AC_TRADE = "TRADE";
 
 	@Override public String desc() {
-		return "Restos de itens desmontados. Pagam a Forja do Ferreiro (subir o grau de armas, armaduras e varinhas), "
-				+ "ou podem ser trocados (" + PER_SCROLL + " por um) por Pergaminhos de Melhoria.";
+		return Tr.t("Remains of dismantled items. They pay for the Blacksmith's Forge (raising the grade of weapons, armor and wands), or can be traded (") + PER_SCROLL + Tr.t(" for one) for Scrolls of Upgrade.");
 	}
 
 	@Override
@@ -41,7 +41,7 @@ public class Fragments extends Item {
 
 	@Override
 	public String actionName(String action, Hero hero) {
-		return AC_TRADE.equals(action) ? "TROCAR" : super.actionName(action, hero);
+		return AC_TRADE.equals(action) ? Tr.t("TRADE") : super.actionName(action, hero);
 	}
 
 	@Override
@@ -54,7 +54,7 @@ public class Fragments extends Item {
 			ScrollOfUpgrade scroll = new ScrollOfUpgrade();
 			scroll.identify();
 			collectOrDrop(hero, scroll);
-			GLog.p("Você trocou " + PER_SCROLL + " fragmentos por um Pergaminho de Melhoria!");
+			GLog.p(Tr.t("You traded ") + PER_SCROLL + Tr.t(" fragments for a Scroll of Upgrade!"));
 			updateQuickslot();
 		}
 	}
@@ -65,7 +65,7 @@ public class Fragments extends Item {
 	public static void give(Hero hero, int amount) {
 		if (amount <= 0) return;
 		collectOrDrop(hero, new Fragments().quantity(amount));
-		GLog.p("+" + amount + " fragmentos.");
+		GLog.p("+" + amount + Tr.t(" fragments."));
 		updateQuickslot();
 	}
 

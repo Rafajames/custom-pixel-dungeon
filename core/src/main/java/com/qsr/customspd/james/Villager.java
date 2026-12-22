@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import java.util.ArrayList;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Actor;
@@ -39,7 +40,7 @@ public abstract class Villager extends NPC {
 	int quest() { return 0; }
 
 	@Override public String name() { return label(); }
-	@Override public String description() { return "Mora na aldeia."; }
+	@Override public String description() { return Tr.t("Lives in the village."); }
 	@Override public int defenseSkill(Char enemy) { return INFINITE_EVASION; }
 	@Override protected Char chooseEnemy() { return null; }
 	@Override public void damage(int dmg, Object src) {}
@@ -83,12 +84,12 @@ public abstract class Villager extends NPC {
 		//o Ferreiro tem a missão do martelo e a forja, além da missão comum
 		if (this instanceof Smith) {
 			final ArrayList<String> options = new ArrayList<>();
-			if (!HammerQuest.done(hero)) options.add("Martelo roubado");
-			options.add("Missão");
-			options.add("Forja");
-			options.add("Nada");
+			if (!HammerQuest.done(hero)) options.add(Tr.t("Stolen hammer"));
+			options.add(Tr.t("Quest"));
+			options.add(Tr.t("Forge"));
+			options.add(Tr.t("Nothing"));
 			if (options.size() > 2) {
-				GameScene.show(new WndOptions(label(), "O que precisa?", options.toArray(new String[0])) {
+				GameScene.show(new WndOptions(label(), Tr.t("What do you need?"), options.toArray(new String[0])) {
 					@Override protected void onSelect(int index) {
 						if (index < 0) return;
 						String o = options.get(index);
@@ -114,25 +115,24 @@ public abstract class Villager extends NPC {
 			runistTalk(hero, state);
 			return;
 		}
-		final String ask = q == 1 ? "Me traga 10 fragmentos e eu pago com um Pergaminho de Melhoria."
-				: q == 4 ? "Seu cajado é pequeno demais para um mago do seu nível. Me traga 20 fragmentos e um Núcleo Arcano, "
-						+ "que um mini-chefe das cavernas carrega, e eu forjo o Grande Cajado Arcano. Sua varinha continua dentro dele."
-				: q == 2 ? "Me traga 3 carnes misteriosas e eu pago com comida e uma poção de cura."
-				: "Derrote o mini-chefe da primeira região (os esgotos) e eu te dou um anel.";
+		final String ask = q == 1 ? Tr.t("Bring me 10 fragments and I'll pay you with a Scroll of Upgrade.")
+				: q == 4 ? Tr.t("Your staff is too small for a mage of your level. Bring me 20 fragments and an Arcane Core, carried by a mini-boss in the caves, and I'll forge the Great Arcane Staff. Your wand stays inside it.")
+				: q == 2 ? Tr.t("Bring me 3 mystery meats and I'll pay you with food and a potion of healing.")
+				: Tr.t("Defeat the mini-boss of the first region (the sewers) and I'll give you a ring.");
 		if ((state.questsTaken & (1 << q)) == 0) {
-			GameScene.show(new WndOptions(label(), ask, "Aceitar missão", "Agora não") {
+			GameScene.show(new WndOptions(label(), ask, Tr.t("Accept quest"), Tr.t("Not now")) {
 				@Override protected void onSelect(int index) {
 					if (index == 0) {
 						state.questsTaken |= 1 << q;
-						GLog.p("Missão aceita.");
+						GLog.p(Tr.t("Quest accepted."));
 					}
 				}
 			});
 		} else if (ready(hero, state, q)) {
 			complete(hero, state, q);
-			say("Muito obrigado! Aqui está sua recompensa.");
+			say(Tr.t("Thank you so much! Here is your reward."));
 		} else {
-			say("Ainda não deu. " + ask);
+			say(Tr.t("Not yet. ") + ask);
 		}
 	}
 
@@ -140,26 +140,20 @@ public abstract class Villager extends NPC {
 	private void runistTalk(final Hero hero, final Ending.State state) {
 		if ((state.questsTaken & (1 << 6)) == 0) {
 			GameScene.show(new WndOptions(label(),
-					"Meu irmão desceu para a masmorra fazendo varinhas, e eu fiquei aqui com as runas. "
-					+ "Vinte invernos gravando uma única runa. Era para ela me levar direto ao fundo da masmorra, "
-					+ "onde dizem que está o Amuleto. E o que ela faz? Me larga de volta aqui na praça, toda vez! "
-					+ "Torta, inútil, um fracasso. Preciso recomeçar do zero.\n\n"
-					+ "Faça um favor a este velho: me traga 2 pedras rúnicas da masmorra, de qualquer tipo. "
-					+ "Em troca você leva essa porcaria. Pelo menos serve de peso de papel.",
-					"Aceitar missão", "Agora não") {
+					Tr.t("My brother went down into the dungeon to make wands, and I stayed here with the runes. Twenty winters engraving a single rune. It was supposed to take me straight to the bottom of the dungeon, where they say the Amulet is. And what does it do? It drops me right back here in the square, every time! Crooked, useless, a failure. I have to start over from scratch.\n\nDo this old man a favor: bring me 2 runestones from the dungeon, of any kind. In exchange you can take that piece of junk. At least it makes a good paperweight."),
+					Tr.t("Accept quest"), Tr.t("Not now")) {
 				@Override protected void onSelect(int index) {
 					if (index == 0) {
 						state.questsTaken |= 1 << 6;
-						GLog.p("Missão aceita.");
+						GLog.p(Tr.t("Quest accepted."));
 					}
 				}
 			});
 		} else if (ready(hero, state, 6)) {
 			complete(hero, state, 6);
-			say("Pedras boas! Tome a runa, e não venha reclamar depois. Quando a coisa apertar lá embaixo, "
-					+ "ela só sabe te trazer de volta para cá... Espera. Você está sorrindo por quê?");
+			say(Tr.t("Good stones! Take the rune, and don't come complaining later. When things get rough down there, all it can do is bring you back here... Wait. Why are you smiling?"));
 		} else {
-			say("Ainda não? Pedras rúnicas, duas, de qualquer tipo. Elas brilham no chão da masmorra, não tem erro.");
+			say(Tr.t("Not yet? Runestones, two of them, any kind. They glow on the dungeon floor, you can't miss them."));
 		}
 	}
 
@@ -231,7 +225,7 @@ public abstract class Villager extends NPC {
 			take(hero, Fragments.class, 20);
 			take(hero, ArcaneCore.class, 1);
 			GreatStaff.forge(hero, staffOf(hero));
-			GLog.p("O Ferreiro forjou o Grande Cajado Arcano!");
+			GLog.p(Tr.t("The Blacksmith forged the Great Arcane Staff!"));
 		} else if (q == 2) {
 			take(hero, MysteryMeat.class, 3);
 			give(hero, new Pasty());
@@ -245,7 +239,7 @@ public abstract class Villager extends NPC {
 	}
 
 	private static void give(Hero hero, Item item) {
-		GLog.p("Você recebeu: " + item.title());
+		GLog.p(Tr.t("You received: ") + item.title());
 		if (!item.collect()) Dungeon.level.drop(item, hero.pos).sprite.drop();
 	}
 
@@ -291,9 +285,9 @@ public abstract class Villager extends NPC {
 
 	public static class Smith extends Villager {
 		{ spriteClass = VillagerSprite.Smith.class; properties.add(Property.IMMOVABLE); }
-		@Override String label() { return "Ferreiro"; }
+		@Override String label() { return Tr.t("Blacksmith"); }
 		@Override int range() { return 0; }
-		@Override String[] lines() { return new String[]{"O aço não se dobra sozinho.", "Fragmentos viram coisa boa na minha bigorna."}; }
+		@Override String[] lines() { return new String[]{Tr.t("Steel doesn't bend itself."), Tr.t("Fragments turn into fine things on my anvil.")}; }
 		@Override int quest() {
 			//Grande Cajado: só Mago nível 15+, e sem a missão dos fragmentos em andamento
 			Hero h = Dungeon.hero;
@@ -308,87 +302,86 @@ public abstract class Villager extends NPC {
 
 	public static class Runist extends Villager {
 		{ spriteClass = VillagerSprite.Runist.class; properties.add(Property.IMMOVABLE); }
-		@Override String label() { return "Mestre Teobaldo, o Runista"; }
-		@Override public String description() { return "Irmão mais velho do Fabricante de Varinhas: mesma careca, mesmo bigode, manto azul em vez de vermelho. "
-				+ "Tem os dedos manchados de tinta e resmunga sobre uma runa que não deu certo."; }
+		@Override String label() { return Tr.t("Master Teobaldo, the Runesmith"); }
+		@Override public String description() { return Tr.t("The Wandmaker's older brother: same bald head, same mustache, a blue robe instead of a red one. His fingers are stained with ink and he grumbles about a rune that didn't work out."); }
 		@Override int range() { return 0; }
-		@Override String[] lines() { return new String[]{"Ainda acha graça daquela runa torta? Hmpf.",
-				"Meu irmão desceu para a masmorra para fazer varinhas. Eu fiquei. Alguém tinha que ter juízo nesta família.",
-				"Se encontrar um velho de manto vermelho lá embaixo, diga que o irmão dele mandou lembranças. E que as runas dele são melhores.",
-				"Uma runa de verdade leva ao fundo. A minha só sabe voltar para casa.",
-				"Se a runa te salvou lá embaixo, não me conte. Vou ficar com inveja."}; }
+		@Override String[] lines() { return new String[]{Tr.t("Still laughing at that crooked rune? Hmpf."),
+				Tr.t("My brother went down into the dungeon to make wands. I stayed. Someone in this family had to have some sense."),
+				Tr.t("If you find an old man in a red robe down there, tell him his brother sends his regards. And that his runes are better."),
+				Tr.t("A real rune takes you to the bottom. Mine only knows the way home."),
+				Tr.t("If the rune saved you down there, don't tell me. I'll be jealous.")}; }
 		@Override int quest() { return 6; }
 	}
 
 	public static class Baker extends Villager {
 		{ spriteClass = VillagerSprite.Baker.class; properties.add(Property.IMMOVABLE); }
-		@Override String label() { return "Padeira"; }
+		@Override String label() { return Tr.t("Baker"); }
 		@Override int range() { return 0; }
-		@Override String[] lines() { return new String[]{"Pão quente antes de descer faz bem.", "Não coma carne estranha crua, por favor."}; }
+		@Override String[] lines() { return new String[]{Tr.t("Warm bread before going down does you good."), Tr.t("Please don't eat strange meat raw.")}; }
 		@Override int quest() { return 2; }
 	}
 
 	public static class Elder extends Villager {
 		{ spriteClass = VillagerSprite.Elder.class; properties.add(Property.IMMOVABLE); }
-		@Override String label() { return "Velho Anselmo"; }
+		@Override String label() { return Tr.t("Old Anselmo"); }
 		@Override int range() { return 0; }
-		@Override String[] lines() { return new String[]{"Há um inimigo mais forte que os outros em cada região.", "Nos andares terminados em 5 passa um mercador viajante."}; }
+		@Override String[] lines() { return new String[]{Tr.t("There is one enemy stronger than the others in each region."), Tr.t("A traveling merchant passes through floors that end in 5.")}; }
 		@Override int quest() { return 3; }
 	}
 
 	public static class Man extends Villager {
 		{ spriteClass = VillagerSprite.Man.class; }
-		@Override String label() { return "Aldeão"; }
+		@Override String label() { return Tr.t("Villager"); }
 		@Override int range() { return 3; }
-		@Override String[] lines() { return new String[]{"Dizem que o chão de alguns andares é puro gelo.", "Quando o teto rachar lá embaixo, corra."}; }
+		@Override String[] lines() { return new String[]{Tr.t("They say the ground on some floors is pure ice."), Tr.t("When the ceiling cracks down there, run.")}; }
 	}
 
 	public static class Woman extends Villager {
 		{ spriteClass = VillagerSprite.Woman.class; }
-		@Override String label() { return "Aldeã"; }
+		@Override String label() { return Tr.t("Villager##f"); }
 		@Override int range() { return 3; }
-		@Override String[] lines() { return new String[]{"Três pedras rúnicas e um pouco de energia transmutam o destino.", "A Sacerdotisa cuida do templo ao sul."}; }
+		@Override String[] lines() { return new String[]{Tr.t("Three runestones and a bit of energy can transmute fate."), Tr.t("The Priestess tends the temple to the south.")}; }
 	}
 
 	public static class Boy extends Villager {
 		{ spriteClass = VillagerSprite.Boy.class; }
-		@Override String label() { return "Menino"; }
+		@Override String label() { return Tr.t("Boy"); }
 		@Override int range() { return 5; }
-		@Override String[] lines() { return new String[]{"Quando eu crescer vou buscar o Amuleto!", "Vi uma besta verde que estoura em gás!"}; }
+		@Override String[] lines() { return new String[]{Tr.t("When I grow up I'm going to get the Amulet!"), Tr.t("I saw a green beast that bursts into gas!")}; }
 	}
 
 	public static class Girl extends Villager {
 		{ spriteClass = VillagerSprite.Girl.class; }
-		@Override String label() { return "Menina"; }
+		@Override String label() { return Tr.t("Girl"); }
 		@Override int range() { return 5; }
-		@Override String[] lines() { return new String[]{"Você viu meu cachorro?", "As galinhas fugiram de novo."}; }
+		@Override String[] lines() { return new String[]{Tr.t("Have you seen my dog?"), Tr.t("The chickens got out again.")}; }
 	}
 
 	public static class Fisher extends Villager {
 		{ spriteClass = VillagerSprite.Fisher.class; properties.add(Property.IMMOVABLE); }
-		@Override String label() { return "Pescador"; }
+		@Override String label() { return Tr.t("Fisherman"); }
 		@Override int range() { return 0; }
-		@Override String[] lines() { return new String[]{"Hoje o rio congelou.", "Paciência pega mais peixe que força."}; }
+		@Override String[] lines() { return new String[]{Tr.t("The river froze today."), Tr.t("Patience catches more fish than strength.")}; }
 	}
 
 	public static class Farmer extends Villager {
 		{ spriteClass = VillagerSprite.Farmer.class; }
-		@Override String label() { return "Fazendeiro"; }
+		@Override String label() { return Tr.t("Farmer"); }
 		@Override int range() { return 2; }
-		@Override String[] lines() { return new String[]{"Com esse frio, só planto esperança.", "Leve sementes. Elas salvam vidas."}; }
+		@Override String[] lines() { return new String[]{Tr.t("In this cold, all I plant is hope."), Tr.t("Take seeds. They save lives.")}; }
 	}
 
 	public static class Dog extends Villager {
 		{ spriteClass = VillagerSprite.Dog.class; }
-		@Override String label() { return "Cachorro"; }
+		@Override String label() { return Tr.t("Dog"); }
 		@Override int range() { return 6; }
-		@Override String[] lines() { return new String[]{"Au! Au!", "*abana o rabo*"}; }
+		@Override String[] lines() { return new String[]{Tr.t("Woof! Woof!"), Tr.t("*wags its tail*")}; }
 	}
 
 	public static class Chicken extends Villager {
 		{ spriteClass = VillagerSprite.Chicken.class; }
-		@Override String label() { return "Galinha"; }
+		@Override String label() { return Tr.t("Chicken"); }
 		@Override int range() { return 3; }
-		@Override String[] lines() { return new String[]{"Có, có."}; }
+		@Override String[] lines() { return new String[]{Tr.t("Cluck, cluck.")}; }
 	}
 }

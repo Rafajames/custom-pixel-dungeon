@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Assets;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Char;
@@ -27,7 +28,7 @@ public class ElementalOrb extends Artifact {
 	private static final String AC_BURST = "BURST";
 	private static final String ELEMENT = "element";
 	private static final int COST = 50;
-	private static final String[] NAMES = {"Fogo", "Gelo", "Raio"};
+	private static final String[] NAMES = {Tr.n("Fire"), Tr.n("Ice"), Tr.n("Lightning")};
 
 	private int element = 0;
 
@@ -46,13 +47,12 @@ public class ElementalOrb extends Artifact {
 				: element == 1 ? GeneralAsset.JAMES_ORB_ICE : GeneralAsset.JAMES_ORB_BOLT;
 	}
 
-	@Override public String name() { return "Orbe dos Elementos"; }
+	@Override public String name() { return Tr.t("Orb of Elements"); }
 
 	@Override
 	public String desc() {
-		return "Sintonizado em: " + NAMES[element] + ".\n\nEquipado, seus golpes têm " + chance()
-				+ "% de chance de aplicar o elemento. LIBERAR gasta " + COST + "% da carga numa explosão ao redor. "
-				+ "AFINAR troca o elemento sem gastar turno. Quanto mais usado, mais forte fica.";
+		return Tr.t("Attuned to: ") + Tr.t(NAMES[element]) + Tr.t(".\n\nWhile equipped, your hits have a ") + chance()
+				+ Tr.t("% chance to apply the element. RELEASE spends ") + COST + Tr.t("% of the charge on an explosion around you. TUNE changes the element without taking a turn. The more it is used, the stronger it gets.");
 	}
 
 	private int chance() { return 10 + 2 * level(); }
@@ -69,8 +69,8 @@ public class ElementalOrb extends Artifact {
 
 	@Override
 	public String actionName(String action, Hero hero) {
-		if (AC_BURST.equals(action)) return "LIBERAR";
-		if (AC_TUNE.equals(action)) return "AFINAR";
+		if (AC_BURST.equals(action)) return Tr.t("RELEASE");
+		if (AC_TUNE.equals(action)) return Tr.t("TUNE");
 		return super.actionName(action, hero);
 	}
 
@@ -79,17 +79,17 @@ public class ElementalOrb extends Artifact {
 		super.execute(hero, action);
 		if (!AC_BURST.equals(action) && !AC_TUNE.equals(action)) return;
 		if (!isEquipped(hero)) {
-			GLog.w("Equipe o orbe primeiro.");
+			GLog.w(Tr.t("Equip the orb first."));
 		} else if (hero.buff(MagicImmune.class) != null || cursed) {
-			GLog.w("O orbe não responde.");
+			GLog.w(Tr.t("The orb doesn't respond."));
 		} else if (AC_TUNE.equals(action)) {
 			element = (element + 1) % NAMES.length;
-			GLog.i("Orbe sintonizado em " + NAMES[element] + ".");
+			GLog.i(Tr.t("Orb attuned to ") + Tr.t(NAMES[element]) + ".");
 			updateQuickslot();
 		} else if (com.qsr.customspd.james.Phasing.blocks(hero)) {
 			return;
 		} else if (charge < COST) {
-			GLog.w("O orbe precisa de " + COST + "% de carga.");
+			GLog.w(Tr.t("The orb needs ") + COST + Tr.t("% charge."));
 		} else {
 			burst(hero);
 		}
@@ -119,7 +119,7 @@ public class ElementalOrb extends Artifact {
 		if (++exp >= 2 && level() < levelCap) {
 			exp = 0;
 			upgrade();
-			GLog.p("O orbe ficou mais forte!");
+			GLog.p(Tr.t("The orb grew stronger!"));
 		}
 		updateQuickslot();
 		hero.spendAndNext(1f);

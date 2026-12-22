@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Actor;
 import com.qsr.customspd.actors.Char;
@@ -27,16 +28,15 @@ public class Phasing extends FlavourBuff {
 	/** avisa e devolve true quando o herói tenta atacar como espectro */
 	public static boolean blocks(Char ch) {
 		if (!on(ch)) return false;
-		GLog.w("Como espectro você não pode atacar.");
+		GLog.w(Tr.t("You can't attack as a specter."));
 		return true;
 	}
 
 	@Override public Pair<Asset, Asset> icon() { return BuffIndicator.INVISIBLE; }
 	@Override public void tintIcon(Image icon) { icon.hardlight(0.6f, 0.4f, 1f); }
-	@Override public String name() { return "Forma de espectro"; }
+	@Override public String name() { return Tr.t("Specter form"); }
 	@Override public String desc() {
-		return "Você atravessa paredes, cai nos buracos sem se ferir e nada o afeta, mas não pode atacar."
-				+ "\n\nTurnos restantes: " + dispTurns() + ".";
+		return Tr.t("You walk through walls, fall into pits unharmed and nothing affects you, but you can't attack.\n\nTurns remaining: ") + dispTurns() + ".";
 	}
 
 	@Override

@@ -45,9 +45,22 @@ public class AutoTest {
 		Gdx.files.absolute(DIR + "/relatorio.txt").writeString(line + "\n", true, "UTF-8");
 	}
 
+	private static boolean idiomaPronto = false;
+
+	/** o teste e as prévias rodam em português; JAMES_IDIOMA=en roda em inglês */
+	private static void idioma() {
+		if (idiomaPronto) return;
+		idiomaPronto = true;
+		com.qsr.customspd.messages.Languages lang = "en".equals(System.getenv("JAMES_IDIOMA"))
+				? com.qsr.customspd.messages.Languages.ENGLISH : com.qsr.customspd.messages.Languages.PORTUGUESE;
+		com.qsr.customspd.SPDSettings.language(lang);
+		com.qsr.customspd.messages.Messages.setup(lang);
+	}
+
 	/** chamado depois de cada quadro desenhado */
 	public static void frame() {
 		if (!active()) return;
+		idioma();
 		try {
 			step();
 		} catch (Throwable e) {
@@ -651,7 +664,7 @@ public class AutoTest {
 				mb.put("m", m);
 				mb.get("m");
 				m.interact(Dungeon.hero);
-				found = m.name().contains("mercador viajante");
+				found = m.name().contains(com.qsr.customspd.messages.Tr.t(" (traveling merchant)"));
 			}
 			log((found ? "OK" : "FALHA") + " mercador " + name);
 		}
@@ -1023,13 +1036,13 @@ public class AutoTest {
 		boolean ok = Besteiro.subPower(hero) < 0 || old != com.qsr.customspd.actors.hero.HeroSubClass.NONE;
 		hero.subClass = com.qsr.customspd.actors.hero.HeroSubClass.MARKSMAN;
 		ok &= Besteiro.visionBonus(hero) >= 4 && Besteiro.senseRange(hero) >= 6 && Fists.unlocked(Besteiro.VIGILIA) && !Fists.unlocked(Besteiro.TORRE);
-		ok &= !hero.heroClass.subClasses()[0].title().contains("Franco") && hero.heroClass.subClasses()[0].title().equals("Sentinela");
+		ok &= !hero.heroClass.subClasses()[0].title().contains("Franco") && hero.heroClass.subClasses()[0].title().equals(com.qsr.customspd.messages.Messages.get(com.qsr.customspd.actors.hero.HeroSubClass.class, "marksman"));
 		int far = Besteiro.shot(hero, null, 100);
 		ok &= far == 100;
 		hero.subClass = com.qsr.customspd.actors.hero.HeroSubClass.HUNTER;
 		ok &= Besteiro.cost(hero, 50) == 40 && Fists.unlocked(Besteiro.TORRE) && !Fists.unlocked(Besteiro.VIGILIA);
-		ok &= hero.heroClass.subClasses()[1].title().equals("Artífice");
-		ok &= Fists.title(Besteiro.VIGILIA).equals("Vigília") && Fists.title(Besteiro.TORRE).equals("Torre de Besta");
+		ok &= hero.heroClass.subClasses()[1].title().equals(com.qsr.customspd.messages.Messages.get(com.qsr.customspd.actors.hero.HeroSubClass.class, "hunter"));
+		ok &= Fists.title(Besteiro.VIGILIA).equals(com.qsr.customspd.messages.Tr.t("Vigil")) && Fists.title(Besteiro.TORRE).equals(com.qsr.customspd.messages.Tr.t("Crossbow Turret"));
 		hero.subClass = old;
 		log((ok ? "OK" : "FALHA") + " besteiro subclasses sentinela e artifice");
 	}
@@ -1090,7 +1103,7 @@ public class AutoTest {
 				int n = 0;
 				for (int tier = 1; tier <= 6; tier++) {
 					for (com.qsr.customspd.actors.hero.Talent t : Fists.powerTalents(c, tier)) {
-						if (t.title().isEmpty() || !t.desc().contains("Libera")) throw new Exception("texto " + t);
+						if (t.title().isEmpty() || !t.desc().contains("_+1:_")) throw new Exception("texto " + t);
 						n++;
 					}
 				}
@@ -1745,7 +1758,7 @@ public class AutoTest {
 				sword.identify();
 				sword.collect();
 				fo &= Forja.forge(hero, sword) && Forja.forge(hero, sword) && Forja.forge(hero, sword);
-				fo &= sword.rarity == 3 && Math.abs(Rarity.mult(sword) - 1.5f) < 0.01f && sword.title().startsWith("Lâmina dos Reis");
+				fo &= sword.rarity == 3 && Math.abs(Rarity.mult(sword) - 1.5f) < 0.01f && sword.title().startsWith(com.qsr.customspd.messages.Tr.t("Blade of Kings"));
 				fo &= Forja.explain(hero, sword).size() >= 3 && Forja.explain(hero, g).size() >= 3 && Forja.fragments(hero) == 30;
 				Dungeon.visited = new String[0];
 				int r = g.rarity;
@@ -1753,7 +1766,7 @@ public class AutoTest {
 				fo &= r == g.rarity && Rarity.mult(g) > 2.5f;
 				com.qsr.customspd.items.armor.LeatherArmor leather = new com.qsr.customspd.items.armor.LeatherArmor();
 				leather.identify();
-				fo &= !Forja.forge(hero, leather) && Forja.blocked(hero, leather).contains("andar");
+				fo &= !Forja.forge(hero, leather) && Forja.blocked(hero, leather).startsWith(com.qsr.customspd.messages.Tr.t("Reach floor "));
 				sword.detachAll(hero.belongings.backpack);
 				Dungeon.visited = before;
 				log((fo ? "OK" : "FALHA") + " forja (grau unico)");
@@ -1774,7 +1787,7 @@ public class AutoTest {
 		//andares e portal
 		try {
 			boolean ok = Floors.number(Dungeon.layout.getStart()) == 1 && Floors.number("4t") > Floors.number("4")
-					&& "Missão".equals(Dungeon.floorLabel("missao1")) && Floors.path().size() > 100;
+					&& com.qsr.customspd.messages.Tr.t("Quest").equals(Dungeon.floorLabel("missao1")) && Floors.path().size() > 100;
 			Ending.State s = Ending.state(hero);
 			String name = Dungeon.levelName, oldName = s.deepestName;
 			int depth = Dungeon.depth, oldDeep = s.deepestDepth;

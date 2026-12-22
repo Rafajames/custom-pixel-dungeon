@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Assets;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Actor;
@@ -40,34 +41,22 @@ public class Story {
 	// ---------- textos
 
 	public static final String PRIESTESS_INTRO =
-			"Meu irmão, Sir Aldric, era o guarda desta vila. Ele desceu atrás do Amuleto de Yendor e nunca voltou. "
-			+ "Desde então, gente daqui some lá embaixo. Traga o amuleto e eu acabo com essa sombra.";
+			Tr.n("My brother, Sir Aldric, was the guard of this village. He went down after the Amulet of Yendor and never came back. Since then, people from here have been vanishing down there. Bring me the amulet and I will put an end to this shadow.");
 
 	static final String RITUAL =
-			"Brígida ergue o amuleto e começa a purificação. As runas do templo acendem...\n\n"
-			+ "De repente o amuleto solta fios de sombra que se enrolam nela. O chão some debaixo dos seus pés "
-			+ "e tudo fica roxo. Você está sendo puxado para outro lugar.";
+			Tr.n("Brígida raises the amulet and begins the purification. The temple runes light up...\n\nSuddenly the amulet releases threads of shadow that wrap around her. The ground vanishes beneath your feet and everything turns purple. You are being pulled to another place.");
 
 	static final String ARRIVAL =
-			"Uma sala de pedra fria, fora do mundo. No alto, Brígida está presa no altar, enrolada pela sombra do amuleto. "
-			+ "Uma barreira de cristais fecha o caminho até ela.\n\n"
-			+ "Entre você e o altar, uma armadura enorme se levanta. Os olhos roxos você conhece dos desenhos da vila: "
-			+ "é Sir Aldric.";
+			Tr.n("A cold stone chamber, outside the world. Up above, Brígida is bound to the altar, wrapped in the amulet's shadow. A barrier of crystals blocks the way to her.\n\nBetween you and the altar, a huge suit of armor rises. You know those purple eyes from the drawings in the village: it is Sir Aldric.");
 
 	static final String ALDRIC_FALLS =
-			"A armadura cai de joelhos. Por um instante a luz roxa some dos olhos.\n\n"
-			+ "Aldric: \"Eu... tentei guardar o amuleto longe dela. Ele me devorou por dentro. "
-			+ "Salve minha irmã. Não deixe que ele pegue mais ninguém.\"\n\n"
-			+ "Os cristais da barreira racham e se desfazem.";
+			Tr.n("The armor falls to its knees. For a moment the purple light fades from its eyes.\n\nAldric: \"I... tried to keep the amulet away from her. It devoured me from within. Save my sister. Don't let it take anyone else.\"\n\nThe crystals of the barrier crack and crumble.");
 
 	static final String ALDRIC_ALL =
-			"\n\nAldric olha para você: \"Eila, Cadoc, Ronan, Ysolde... você trouxe todos de volta. "
-			+ "E o Tam... diga a ele que eu me lembrei.\"";
+			Tr.n("\n\nAldric looks at you: \"Eila, Cadoc, Ronan, Ysolde... you brought them all back. And Tam... tell him that I remembered.\"");
 
 	static final String FREED =
-			"Você rompe os fios de sombra. Brígida cai nos seus braços, fraca, mas viva. "
-			+ "O amuleto pulsa, sem força, no altar.\n\n"
-			+ "Brígida: \"Ele ainda estava lá dentro, não estava? Obrigada por trazê-lo de volta, mesmo que por um instante.\"";
+			Tr.n("You break the threads of shadow. Brígida falls into your arms, weak but alive. The amulet pulses feebly on the altar.\n\nBrígida: \"He was still in there, wasn't he? Thank you for bringing him back, even if only for a moment.\"");
 
 	// ---------- o ritual (vila -> Santuário)
 
@@ -80,7 +69,7 @@ public class Story {
 		Fx.vortex(priestessPos, 0x9944CC, 2.5f);
 		Camera.main.shake(3f, 1f);
 		Sample.INSTANCE.play(Assets.Sounds.CHALLENGE);
-		GameScene.show(new WndOptions("O ritual", RITUAL, "...") {
+		GameScene.show(new WndOptions(Tr.t("The ritual"), Tr.t(RITUAL), "...") {
 			@Override
 			protected void onSelect(int index) {
 				Ending.state(hero).ritual = true;
@@ -108,7 +97,7 @@ public class Story {
 			if (!s.defeated && !s.sanctumSeen) {
 				s.sanctumSeen = true;
 				Game.runOnRenderThread(new Callback() {
-					@Override public void call() { GameScene.show(new WndMessage(ARRIVAL)); }
+					@Override public void call() { GameScene.show(new WndMessage(Tr.t(ARRIVAL))); }
 				});
 			}
 			return;
@@ -127,9 +116,9 @@ public class Story {
 			}
 		}
 		Hero hero = Dungeon.hero;
-		String text = ALDRIC_FALLS + (Ending.state(hero).rescued == ALL ? ALDRIC_ALL : "");
+		String text = Tr.t(ALDRIC_FALLS) + (Ending.state(hero).rescued == ALL ? Tr.t(ALDRIC_ALL) : "");
 		GameScene.show(new WndMessage(text));
-		GLog.p("A barreira caiu. Vá até Brígida, no altar.");
+		GLog.p(Tr.t("The barrier has fallen. Go to Brígida, at the altar."));
 	}
 
 	// ---------- a Sacerdotisa presa no altar
@@ -141,10 +130,10 @@ public class Story {
 			properties.add(Property.IMMOVABLE);
 		}
 
-		@Override public String name() { return "Brígida, a Sacerdotisa"; }
+		@Override public String name() { return Tr.t("Brígida, the Priestess"); }
 		@Override public String description() {
-			return Ending.state(Dungeon.hero).freed ? "A Sacerdotisa da vila, livre da sombra."
-					: "Presa no altar, enrolada pela sombra do amuleto.";
+			return Ending.state(Dungeon.hero).freed ? Tr.t("The village Priestess, free from the shadow.")
+					: Tr.t("Bound to the altar, wrapped in the amulet's shadow.");
 		}
 		@Override public int defenseSkill(Char enemy) { return INFINITE_EVASION; }
 		@Override protected Char chooseEnemy() { return null; }
@@ -162,12 +151,12 @@ public class Story {
 				public void call() {
 					Ending.State s = Ending.state(hero);
 					if (!s.defeated) {
-						GameScene.show(new WndMessage("Brígida mal consegue falar: \"Aldric... ele não é mais ele. Cuidado!\""));
+						GameScene.show(new WndMessage(Tr.t("Brígida can barely speak: \"Aldric... he is no longer himself. Be careful!\"")));
 					} else if (!s.freed) {
 						s.freed = true;
 						if (sprite instanceof BoundSprite) ((BoundSprite) sprite).release();
 						Fx.burst(pos, 0xFFFFFF, 14);
-						GameScene.show(new WndOptions("Brígida", FREED, "Continuar") {
+						GameScene.show(new WndOptions("Brígida", Tr.t(FREED), Tr.t("Continue")) {
 							@Override protected void onSelect(int index) {
 								if (s.purified == 0) Ending.chooseFate(hero);
 								else Ending.chooseEnd(hero);
@@ -221,8 +210,8 @@ public class Story {
 			alignment = Alignment.NEUTRAL;
 			HP = HT = 1;
 		}
-		@Override public String name() { return "Barreira de cristal"; }
-		@Override public String description() { return "Cristais da sombra do amuleto. Só caem quando o Cavaleiro Caído morrer."; }
+		@Override public String name() { return Tr.t("Crystal barrier"); }
+		@Override public String description() { return Tr.t("Crystals of the amulet's shadow. They only fall when the Fallen Knight dies."); }
 		@Override public int defenseSkill(Char enemy) { return INFINITE_EVASION; }
 		@Override public void damage(int dmg, Object src) {}
 		@Override public boolean add(Buff buff) { return false; }
@@ -236,25 +225,21 @@ public class Story {
 	public static final int ALL = 31;
 	/** andar (número mostrado) de cada resgate: Colmeia, Prisão, Gelo, Torres, Vazio */
 	public static final int[] FLOORS = {10, 30, 61, 87, 119};
-	static final String[] NAMES = {"Eila", "Irmão Cadoc", "Ronan", "Ysolde", "Tam"};
+	static final String[] NAMES = {"Eila", Tr.n("Brother Cadoc"), "Ronan", "Ysolde", "Tam"};
 	static final String[] FOUND = {
-			"Uma moça desacordada, presa numa teia grossa. É Eila, a filha do pescador da vila.",
-			"Um monge magro, trancado numa cela imunda. Ele mal abre os olhos.",
-			"Um mineiro congelado dentro de um bloco de gelo. Ainda respira, devagar.",
-			"Uma maga desmaiada dentro de uma barreira de luz que se apaga e acende.",
-			"Um rapaz com o escudo da vila, caído numa poça de sangue. É Tam, o escudeiro de Aldric.",
+			Tr.n("An unconscious young woman, trapped in a thick web. It's Eila, the daughter of the village fisherman."),
+			Tr.n("A gaunt monk, locked in a filthy cell. He can barely open his eyes."),
+			Tr.n("A miner frozen inside a block of ice. He is still breathing, slowly."),
+			Tr.n("A mage passed out inside a barrier of light that flickers on and off."),
+			Tr.n("A young man with the village shield, lying in a pool of blood. It's Tam, Aldric's squire."),
 	};
-	static final String[] ACTION = {"Cortar a teia", "Abrir a cela", "Quebrar o gelo", "Desfazer a barreira", "Ajudar Tam"};
+	static final String[] ACTION = {Tr.n("Cut the web"), Tr.n("Open the cell"), Tr.n("Break the ice"), Tr.n("Dispel the barrier"), Tr.n("Help Tam")};
 	static final String[] TELL = {
-			"Eila: \"Obrigada! Eu vi Sir Aldric descer aqui, anos atrás. Tinha uma luz roxa no peito... Vou voltar para a vila.\"",
-			"Cadoc: \"O amuleto escolhe um guardião e devora a alma dele aos poucos. Foi o que os antigos escreveram. "
-					+ "Que os deuses protejam Aldric.\" Ele te entrega um pergaminho e some num brilho.",
-			"Ronan: \"Eu lutei do lado de Aldric aqui no gelo. No fim ele já não reconhecia ninguém, nem a mim.\" "
-					+ "Ele te dá uma pedra de forja e volta para a superfície.",
-			"Ysolde: \"Você sabia que a Sacerdotisa é irmã de Aldric? Ela sabe mais do que disse. "
-					+ "Tome cuidado com o ritual.\" Ela te dá um pergaminho e se teletransporta.",
-			"Tam tosse sangue: \"Não dá mais para mim... Leve o diário dele. Aldric ainda luta lá dentro da armadura. "
-					+ "Não deixe... a irmã dele... sozinha.\" Tam fecha os olhos e não acorda mais.",
+			Tr.n("Eila: \"Thank you! I saw Sir Aldric come down here, years ago. He had a purple light in his chest... I'll go back to the village.\""),
+			Tr.n("Cadoc: \"The amulet chooses a guardian and slowly devours their soul. That is what the ancients wrote. May the gods protect Aldric.\" He hands you a scroll and vanishes in a flash of light."),
+			Tr.n("Ronan: \"I fought beside Aldric here in the ice. In the end he no longer recognized anyone, not even me.\" He gives you a forge stone and returns to the surface."),
+			Tr.n("Ysolde: \"Did you know the Priestess is Aldric's sister? She knows more than she told you. Be careful with the ritual.\" She gives you a scroll and teleports away."),
+			Tr.n("Tam coughs up blood: \"It's over for me... Take his journal. Aldric is still fighting inside that armor. Don't leave... his sister... alone.\" Tam closes his eyes and doesn't wake again."),
 	};
 
 	static Item reward(int who) {
@@ -285,8 +270,8 @@ public class Story {
 		}
 		abstract int who();
 
-		@Override public String name() { return NAMES[who()]; }
-		@Override public String description() { return FOUND[who()] + " " + RescueTasks.TASK[who()]; }
+		@Override public String name() { return Tr.t(NAMES[who()]); }
+		@Override public String description() { return Tr.t(FOUND[who()]) + " " + RescueTasks.task(who()); }
 		@Override public int defenseSkill(Char enemy) { return INFINITE_EVASION; }
 		@Override protected Char chooseEnemy() { return null; }
 		@Override public void damage(int dmg, Object src) {}
@@ -297,7 +282,7 @@ public class Story {
 			//fogo encostado derrete o gelo de Ronan sozinho
 			if (who() == RONAN && ice < RescueTasks.ICE_HITS && RescueTasks.fireNear(pos)) {
 				melt();
-				GLog.p("O fogo derreteu o gelo em volta de Ronan!");
+				GLog.p(Tr.t("The fire melted the ice around Ronan!"));
 			}
 			spend(TICK);
 			return true;
@@ -361,7 +346,7 @@ public class Story {
 			Game.runOnRenderThread(new Callback() {
 				@Override
 				public void call() {
-					GameScene.show(new WndOptions(name(), description(), RescueTasks.action(Captive.this), "Agora não") {
+					GameScene.show(new WndOptions(name(), description(), RescueTasks.action(Captive.this), Tr.t("Not now")) {
 						@Override protected void onSelect(int index) {
 							if (index == 0 && RescueTasks.ready(Captive.this, hero)) rescue(hero);
 						}
@@ -377,13 +362,13 @@ public class Story {
 			Item item = reward(who);
 			if (item != null && !item.collect()) Dungeon.level.drop(item, hero.pos).sprite.drop();
 			RescueTasks.release(this);
-			GameScene.show(new WndMessage(TELL[who]));
+			GameScene.show(new WndMessage(Tr.t(TELL[who])));
 			if (who == TAM) {
-				GLog.n("Tam morreu. Você guarda o diário de Aldric.");
+				GLog.n(Tr.t("Tam is dead. You keep Aldric's journal."));
 				destroy();
 				if (sprite != null) sprite.die();
 			} else {
-				GLog.p(NAMES[who] + " foi salvo e volta para a vila.");
+				GLog.p(Tr.t(NAMES[who]) + Tr.t(" was saved and returns to the village."));
 				Fx.vortex(pos, 0x7B3FE4, 1.2f);
 				destroy();
 				if (sprite != null) sprite.killAndErase();
@@ -449,9 +434,9 @@ public class Story {
 	/** quem foi salvo mora na vila e conta o que sabe */
 	public static abstract class Rescued extends Villager {
 		abstract int who();
-		@Override String label() { return NAMES[who()]; }
+		@Override String label() { return Tr.t(NAMES[who()]); }
 		@Override int range() { return 2; }
-		@Override public String description() { return "Você salvou essa pessoa na masmorra."; }
+		@Override public String description() { return Tr.t("You saved this person in the dungeon."); }
 
 		static void ensureInTown(Level level, int heroPos) {
 			if (!"Town".equals(Dungeon.levelName)) return;
@@ -473,33 +458,33 @@ public class Story {
 		{ spriteClass = VillagerSprite.Girl.class; }
 		@Override int who() { return EILA; }
 		@Override String[] lines() { return new String[]{
-				"Ainda sonho com aquelas teias. Obrigada por me tirar de lá.",
-				"Meu pai chorou quando me viu. Você é bem-vindo na nossa casa sempre.",
-				"Sir Aldric tinha uma luz roxa no peito. Era o amuleto, eu tenho certeza."}; }
+				Tr.t("I still dream of those webs. Thank you for getting me out of there."),
+				Tr.t("My father cried when he saw me. You are always welcome in our home."),
+				Tr.t("Sir Aldric had a purple light in his chest. It was the amulet, I'm sure of it.")}; }
 	}
 	public static class RescuedCadoc extends Rescued {
 		{ spriteClass = VillagerSprite.Elder.class; }
 		@Override int who() { return CADOC; }
 		@Override String[] lines() { return new String[]{
-				"Os antigos chamavam o amuleto de \"o que escolhe\". Ele sempre quer um guardião.",
-				"Rezo por Aldric todas as noites. E por você também.",
-				"Se a Sacerdotisa começar o ritual, fique perto dela."}; }
+				Tr.t("The ancients called the amulet \"the one that chooses\". It always wants a guardian."),
+				Tr.t("I pray for Aldric every night. And for you too."),
+				Tr.t("If the Priestess begins the ritual, stay close to her.")}; }
 	}
 	public static class RescuedRonan extends Rescued {
 		{ spriteClass = VillagerSprite.Man.class; }
 		@Override int who() { return RONAN; }
 		@Override String[] lines() { return new String[]{
-				"Meus dedos ainda não esquentaram direito.",
-				"Aldric me salvou uma vez lá embaixo. Depois, não me reconhecia mais.",
-				"Se encontrar o Tam, o escudeiro dele, diga que eu estou vivo."}; }
+				Tr.t("My fingers still haven't warmed up properly."),
+				Tr.t("Aldric saved me once down there. Later, he no longer recognized me."),
+				Tr.t("If you find Tam, his squire, tell him I'm alive.")}; }
 	}
 	public static class RescuedYsolde extends Rescued {
 		{ spriteClass = VillagerSprite.Woman.class; }
 		@Override int who() { return YSOLDE; }
 		@Override String[] lines() { return new String[]{
-				"A magia do amuleto não purifica: ela prende. Tome cuidado.",
-				"Brígida e Aldric cresceram nesta vila. Ela nunca deixou de esperar por ele.",
-				"Estou estudando um jeito de enfraquecer a sombra. Volte depois."}; }
+				Tr.t("The amulet's magic doesn't purify: it binds. Be careful."),
+				Tr.t("Brígida and Aldric grew up in this village. She never stopped waiting for him."),
+				Tr.t("I'm studying a way to weaken the shadow. Come back later.")}; }
 	}
 
 	// ---------- salvar o estado (campos ficam em Ending.State)

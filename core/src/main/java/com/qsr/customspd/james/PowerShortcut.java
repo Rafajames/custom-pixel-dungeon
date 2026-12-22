@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.QuickSlot;
 import com.qsr.customspd.actors.Char;
@@ -60,8 +61,8 @@ public class PowerShortcut extends Item {
 
 	@Override
 	public String actionName(String action, Hero hero) {
-		if (AC_USE.equals(action)) return "USAR";
-		if (AC_REMOVE.equals(action)) return "TIRAR";
+		if (AC_USE.equals(action)) return Tr.t("USE");
+		if (AC_REMOVE.equals(action)) return Tr.t("REMOVE");
 		return super.actionName(action, hero);
 	}
 
@@ -75,7 +76,7 @@ public class PowerShortcut extends Item {
 			//como a varinha: o primeiro toque marca o inimigo, o segundo dispara nele
 			usesTargeting = false;
 			if (book == null) {
-				GLog.w("Este poder ainda não foi liberado nos talentos.");
+				GLog.w(Tr.t("This power hasn't been unlocked in the talents yet."));
 				return;
 			}
 			if (Fists.aims(power) && Fists.unlocked(power) && book.canPay(power)) {
@@ -123,7 +124,7 @@ public class PowerShortcut extends Item {
 	public static void add(Hero hero, int power) {
 		PowerShortcut shortcut = new PowerShortcut(power);
 		if (!shortcut.collect(hero.belongings.backpack)) {
-			GLog.w("A mochila está cheia.");
+			GLog.w(Tr.t("Your backpack is full."));
 			return;
 		}
 		for (int slot = 0; slot < QuickSlot.SIZE; slot++) {
@@ -131,9 +132,9 @@ public class PowerShortcut extends Item {
 			if (Dungeon.quickslot.getItem(slot) == null) Dungeon.quickslot.setSlot(slot, shortcut);
 		}
 		if (Dungeon.quickslot.contains(shortcut)) {
-			GLog.p(shortcut.name() + " foi para a barra.");
+			GLog.p(shortcut.name() + Tr.t(" was added to the bar."));
 		} else {
-			GLog.w("Barra cheia. Segure uma vaga e escolha " + shortcut.name() + " na mochila.");
+			GLog.w(Tr.t("Bar full. Hold a slot and choose ") + shortcut.name() + Tr.t(" in your backpack."));
 		}
 		Item.updateQuickslot();
 	}

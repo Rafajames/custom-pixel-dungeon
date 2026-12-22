@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.hero.Hero;
 import com.qsr.customspd.actors.mobs.Gnoll;
@@ -34,24 +35,23 @@ public class HammerQuest {
 		final Ending.State s = Ending.state(hero);
 		if (done(hero)) return;
 		if (hero.belongings.getItem(Hammer.class) != null) {
-			GameScene.show(new WndOptions("Ferreiro", "Meu martelo! Escolha sua recompensa.",
-					"Varinha de raios", "Varinha de fogo", "Varinha de gelo", "Depois") {
+			GameScene.show(new WndOptions(Tr.t("Blacksmith"), Tr.t("My hammer! Choose your reward."),
+					Tr.t("Wand of Lightning"), Tr.t("Wand of Fireblast"), Tr.t("Wand of Frost"), Tr.t("Later")) {
 				@Override protected void onSelect(int index) {
 					if (index >= 0 && index < 3) reward(hero, index);
 				}
 			});
 		} else if ((s.questsTaken & BIT) == 0) {
-			GameScene.show(new WndOptions("Ferreiro", "Um gnoll roubou meu martelo e se escondeu atrás de uma parede, no primeiro "
-					+ "andar da masmorra. Traga o martelo e escolha uma varinha: raios, fogo ou gelo.", "Aceitar missão", "Agora não") {
+			GameScene.show(new WndOptions(Tr.t("Blacksmith"), Tr.t("A gnoll stole my hammer and hid behind a wall, on the first floor of the dungeon. Bring me the hammer and choose a wand: lightning, fire or frost."), Tr.t("Accept quest"), Tr.t("Not now")) {
 				@Override protected void onSelect(int index) {
 					if (index == 0) {
 						s.questsTaken |= BIT;
-						GLog.p("Missão aceita.");
+						GLog.p(Tr.t("Quest accepted."));
 					}
 				}
 			});
 		} else {
-			GameScene.show(new WndMessage("Ferreiro: Procure a parede falsa no primeiro andar. O gnoll está lá."));
+			GameScene.show(new WndMessage(Tr.t("Blacksmith: Look for the fake wall on the first floor. The gnoll is there.")));
 		}
 	}
 
@@ -63,7 +63,7 @@ public class HammerQuest {
 		Wand wand = choice == 0 ? new WandOfLightning() : choice == 1 ? new WandOfFireblast() : new WandOfFrost();
 		wand.cursed = false;
 		wand.identify(false);
-		GLog.p("Você recebeu: " + wand.title());
+		GLog.p(Tr.t("You received: ") + wand.title());
 		if (!wand.collect()) Dungeon.level.drop(wand, hero.pos).sprite.drop();
 	}
 
@@ -71,7 +71,7 @@ public class HammerQuest {
 		Hero hero = Dungeon.hero;
 		if (hero == null || !FLOOR.equals(Dungeon.levelName)) return;
 		if ((Ending.state(hero).questsTaken & BIT) != 0 && !done(hero) && hero.belongings.getItem(Hammer.class) == null) {
-			GLog.w("Você ouve um gnoll rosnando atrás da parede...");
+			GLog.w(Tr.t("You hear a gnoll growling behind the wall..."));
 		}
 	}
 
@@ -96,8 +96,8 @@ public class HammerQuest {
 			defenseSkill = 5;
 			EXP = 4;
 		}
-		@Override public String name() { return "Gnoll Ladrão"; }
-		@Override public String description() { return "Está agarrado ao martelo do Ferreiro."; }
+		@Override public String name() { return Tr.t("Gnoll Thief"); }
+		@Override public String description() { return Tr.t("It is clutching the Blacksmith's hammer."); }
 		@Override public int damageRoll() { return Random.NormalIntRange(2, 6); }
 		@Override public float spawningWeight() { return 0; }
 		@Override
@@ -105,7 +105,7 @@ public class HammerQuest {
 			super.die(cause);
 			if (Dungeon.hero != null && !done(Dungeon.hero) && Dungeon.hero.belongings.getItem(Hammer.class) == null) {
 				Dungeon.level.drop(new Hammer(), pos).sprite.drop();
-				GLog.p("O gnoll largou o martelo do Ferreiro!");
+				GLog.p(Tr.t("The gnoll dropped the Blacksmith's hammer!"));
 			}
 		}
 	}
@@ -117,8 +117,8 @@ public class HammerQuest {
 			levelKnown = true;
 			cursedKnown = true;
 		}
-		@Override public String name() { return "Martelo do Ferreiro"; }
-		@Override public String desc() { return "Pesado e gasto. O Ferreiro da aldeia quer ele de volta."; }
+		@Override public String name() { return Tr.t("Blacksmith's Hammer"); }
+		@Override public String desc() { return Tr.t("Heavy and worn. The village Blacksmith wants it back."); }
 		@Override public boolean isUpgradable() { return false; }
 		@Override public boolean isIdentified() { return true; }
 	}

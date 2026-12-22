@@ -1,5 +1,7 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Messages;
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Char;
 import com.qsr.customspd.actors.blobs.Blob;
@@ -40,7 +42,7 @@ import kotlin.Pair;
 public class ElementalForm extends Buff {
 
 	public static final String[] NAMES = {"fogo", "gelo", "ar", "raio"};
-	public static final String[] TITLES = {"Fogo", "Gelo", "Ar", "Raio"};
+	public static final String[] TITLES = {Tr.n("Fire"), Tr.n("Ice"), Tr.n("Air"), Tr.n("Lightning")};
 	public static final int BASE = 10, MAX = 30;
 	public static final String AC_EAT = "EAT_ELEMENT";
 
@@ -90,7 +92,7 @@ public class ElementalForm extends Buff {
 			f.left = Math.min(MAX, per);
 			f.setImmunities();
 		}
-		GLog.p("Forma de elemental: " + TITLES[el] + " (" + f.left + " turnos).");
+		GLog.p(Tr.t("Elemental form: ") + Tr.t(TITLES[el]) + " (" + f.left + Tr.t(" turns)."));
 		if (hero.sprite != null) {
 			hero.sprite.emitter().burst(Speck.factory(Speck.STAR), 8);
 			if (hero.sprite instanceof HeroSprite) ((HeroSprite) hero.sprite).updateArmor();
@@ -137,7 +139,7 @@ public class ElementalForm extends Buff {
 			Hero hero = (Hero) target;
 			int pts = hero.pointsInTalent(Talent.SC_FROSTLORD_3);
 			if (pts > 0) hero.HP = Math.min(hero.HT, hero.HP + Math.round(hero.HT * 0.05f * pts));
-			GLog.i("A Druida volta à forma normal.");
+			GLog.i(Tr.t("The Druid returns to normal form."));
 		}
 		detach();
 	}
@@ -175,15 +177,13 @@ public class ElementalForm extends Buff {
 
 	@Override
 	public String name() {
-		return "Forma de " + (element >= 0 ? TITLES[element] : "elemental");
+		return Tr.t("Form: ") + (element >= 0 ? Tr.t(TITLES[element]) : "elemental");
 	}
 
 	@Override
 	public String desc() {
-		return "A Druida é um elemental de " + (element >= 0 ? NAMES[element] : "?")
-				+ ". Por onde ela passa fica um rastro do elemento, que machuca os inimigos; ela não sofre com ele. "
-				+ "Comer outra semente do mesmo elemento soma tempo (até " + MAX + " turnos); de outro elemento, troca a forma."
-				+ "\n\nTurnos restantes: " + left + ".";
+		return Tr.t("The Druid is an elemental of ") + (element >= 0 ? Messages.lowerCase(Tr.t(TITLES[element])) : "?")
+				+ Tr.t(". Wherever she walks she leaves a trail of the element, which hurts enemies; she is not harmed by it. Eating another seed of the same element adds time (up to ") + MAX + Tr.t(" turns); a different element changes the form.\n\nTurns remaining: ") + left + ".";
 	}
 
 	private static final String ELEMENT = "element", LEFT = "left";

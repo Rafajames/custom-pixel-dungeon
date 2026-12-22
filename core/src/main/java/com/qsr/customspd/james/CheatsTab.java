@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.scenes.PixelScene;
 import com.qsr.customspd.ui.RedButton;
@@ -16,14 +17,14 @@ public class CheatsTab extends Component {
 
 	@Override
 	protected void createChildren() {
-		title = PixelScene.renderTextBlock("Modo James", 9);
+		title = PixelScene.renderTextBlock(Tr.t("James Mode"), 9);
 		title.hardlight(Window.TITLE_COLOR);
 		add(title);
 
 		boxes = new CheckBox[Cheats.KEYS.length];
 		for (int i = 0; i < boxes.length; i++){
 			final int index = i;
-			boxes[i] = new CheckBox(Cheats.LABELS[i]){
+			boxes[i] = new CheckBox(Tr.t(Cheats.LABELS[i])){
 				@Override
 				protected void onClick() {
 					super.onClick();
@@ -40,7 +41,7 @@ public class CheatsTab extends Component {
 			add(boxes[i]);
 		}
 
-		travel = new RedButton("Ir para o andar", 8){
+		travel = new RedButton(Tr.t("Go to floor"), 8){
 			@Override
 			protected void onClick() {
 				WndFloors.open();

@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.PixmapIO;
@@ -102,7 +103,7 @@ public class ForjaShow {
 	private static void open(int k, Hero hero) {
 		switch (k) {
 			case 0: //menu do Ferreiro na aldeia
-				GameScene.show(new WndOptions("Ferreiro", "O que precisa?", "Martelo roubado", "Missão", "Forja", "Nada"));
+				GameScene.show(new WndOptions(Tr.t("Blacksmith"), Tr.t("What do you need?"), Tr.t("Stolen hammer"), Tr.t("Quest"), Tr.t("Forge"), Tr.t("Nothing")));
 				break;
 			case 1: //espada comum, pronta para Raro
 				GameScene.show(new WndForja(hero, sword));
@@ -144,7 +145,7 @@ public class ForjaShow {
 				GameScene.show(new WndForja(hero, wand));
 				break;
 			case 10: //bancada de desmonte
-				GameScene.show(new WndOptions("Bancada", "O que você quer fazer?", "Desmontar", "Forja"));
+				GameScene.show(new WndOptions(Tr.t("Bench"), Tr.t("What do you want to do?"), Tr.t("Dismantle"), Tr.t("Forge")));
 				break;
 			case 11: { //mercador com o Bracelete do Mestre Ladrão: botão de roubar a Runa de Afiar
 				com.qsr.customspd.items.artifacts.MasterThievesArmband band = new com.qsr.customspd.items.artifacts.MasterThievesArmband();

@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Assets;
 import com.qsr.customspd.windows.WndBag;
 import com.qsr.customspd.actors.buffs.Daze;
@@ -51,21 +52,21 @@ final class HolyPowers {
 		if (power == 16){
 			Buff.prolong(hero, HolyWeapon.class, 50f);
 			holyFx(hero);
-			GLog.p("Sua arma brilha com luz sagrada.");
+			GLog.p(Tr.t("Your weapon shines with holy light."));
 			core.finish(hero, power, 1f);
 			return true;
 		}
 		if (power == 17){
 			Buff.prolong(hero, HolyWard.class, 50f);
 			holyFx(hero);
-			GLog.p("Uma proteção sagrada envolve você.");
+			GLog.p(Tr.t("A holy ward surrounds you."));
 			core.finish(hero, power, 1f);
 			return true;
 		}
 		if (power == 18){
 			GameScene.selectItem(new WndBag.ItemSelector() {
 				@Override
-				public String textPrompt() { return "Escolha um item"; }
+				public String textPrompt() { return Tr.t("Choose an item"); }
 
 				@Override
 				public boolean itemSelectable(Item item) {
@@ -76,8 +77,8 @@ final class HolyPowers {
 				public void onSelect(Item item) {
 					if (item == null) return;
 					item.cursedKnown = true;
-					if (item.cursed) GLog.w("Este item está amaldiçoado.");
-					else GLog.p("Este item não está amaldiçoado.");
+					if (item.cursed) GLog.w(Tr.t("This item is cursed."));
+					else GLog.p(Tr.t("This item is not cursed."));
 					holyFx(hero);
 					core.finish(hero, power, 1f);
 				}
@@ -124,7 +125,7 @@ final class HolyPowers {
 			Buff.affect(hero, Barrier.class).setShield(10 + hero.lvl * 2);
 			Fx.ring(hero.pos, 0xBB9966, 1.5f);
 			Sample.INSTANCE.play(Assets.Sounds.ROCKS);
-			GLog.p("Sua pele endurece como pedra.");
+			GLog.p(Tr.t("Your skin hardens like stone."));
 			core.finish(hero, power, 1f);
 			return true;
 		}

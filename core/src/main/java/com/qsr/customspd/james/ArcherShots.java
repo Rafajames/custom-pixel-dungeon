@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Assets;
 import com.qsr.customspd.windows.WndBag;
 import com.qsr.customspd.actors.buffs.Daze;
@@ -189,7 +190,7 @@ final class ArcherShots {
 	static void archerShot(Fists core, final Hero hero, final int power, final int cell){
 		final Char target = Actor.findChar(cell);
 		if ((power == 35 || power == 43) && (target == null || target.alignment != Char.Alignment.ENEMY)){
-			GLog.w("Escolha um inimigo.");
+			GLog.w(Tr.t("Choose an enemy."));
 			return;
 		}
 		int dest = cell;
@@ -293,7 +294,7 @@ final class ArcherShots {
 			target.damage(bowDamage(hero, target), core);
 			if (target.isAlive()){
 				Buff.prolong(target, HunterMark.class, 10f);
-				if (target.sprite != null) target.sprite.showStatus(0xFF3344, "Marcado");
+				if (target.sprite != null) target.sprite.showStatus(0xFF3344, Tr.t("Marked"));
 			}
 			ArcaneBow.afterShot(hero, target);
 			core.finish(hero, power, 1f);
@@ -317,7 +318,7 @@ final class ArcherShots {
 			if (near == null || Dungeon.level.distance(hero.pos, ch.pos) < Dungeon.level.distance(hero.pos, near.pos)) near = ch;
 		}
 		if (near == null){
-			GLog.w("Nenhum inimigo à vista.");
+			GLog.w(Tr.t("No enemies in sight."));
 			return;
 		}
 		int w = Dungeon.level.width();
@@ -331,7 +332,7 @@ final class ArcherShots {
 			dest = c;
 		}
 		if (dest == hero.pos){
-			GLog.w("Não há espaço para saltar.");
+			GLog.w(Tr.t("There is no room to leap."));
 			return;
 		}
 		final int to = dest;

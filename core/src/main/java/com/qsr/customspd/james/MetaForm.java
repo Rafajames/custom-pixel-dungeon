@@ -14,6 +14,7 @@ import com.qsr.customspd.assets.Asset;
 import com.qsr.customspd.assets.GeneralAsset;
 import com.qsr.customspd.effects.Speck;
 import com.qsr.customspd.items.wands.WandOfBlastWave;
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.mechanics.Ballistica;
 import com.qsr.customspd.scenes.GameScene;
 import com.qsr.customspd.sprites.HeroSprite;
@@ -40,8 +41,9 @@ import kotlin.Pair;
 public class MetaForm extends Buff {
 
 	public static final int LOBO = 0, URSO = 1, PASSARO = 2;
+	/** nome dos arquivos de desenho (não é texto do jogo) */
 	public static final String[] NAMES = {"lobo", "urso", "passaro"};
-	public static final String[] TITLES = {"Lobo", "Urso", "Pássaro"};
+	public static final String[] TITLES = {Tr.n("Wolf Form"), Tr.n("Bear Form"), Tr.n("Bird Form")};
 	/** poderes no menu do estilingue (Fists) */
 	public static final int[] POWERS = {49, 50, 51};
 	public static final int BASE = 8, REST = 15;
@@ -117,17 +119,17 @@ public class MetaForm extends Buff {
 		if (form < 0) return;
 		MetaForm now = hero.buff(MetaForm.class);
 		if (now != null && now.form == form) {
-			GLog.w("Você já é um " + TITLES[form].toLowerCase() + ".");
+			GLog.w(Tr.t("You are already in this form."));
 			return;
 		}
 		if (now == null && hero.buff(Rest.class) != null) {
-			GLog.w("O instinto ainda está cansado: espere " + (int) Math.ceil(hero.buff(Rest.class).cooldown()) + " turnos.");
+			GLog.w(Tr.t("Your instinct is still tired: wait ") + (int) Math.ceil(hero.buff(Rest.class).cooldown()) + Tr.t(" turns."));
 			return;
 		}
 		boolean swap = now != null;
 		int price = swap ? Fists.cost(power) / 2 : Fists.cost(power);
 		if (!Cheats.charges() && core.energy() < price) {
-			GLog.w("Energia insuficiente.");
+			GLog.w(Tr.t("Not enough energy."));
 			return;
 		}
 		if (now != null) now.detachQuiet();
@@ -141,7 +143,7 @@ public class MetaForm extends Buff {
 		}
 		hero.sprite.emitter().burst(Speck.factory(Speck.STAR), 10);
 		Sample.INSTANCE.play(Assets.Sounds.CHALLENGE, 0.7f, 1.4f);
-		GLog.p("Forma de " + TITLES[form] + " (" + m.left + " turnos).");
+		GLog.p(Tr.t(TITLES[form]) + " (" + m.left + Tr.t(" turns") + ").");
 		core.finish(hero, power, 1f);
 		//trocar de animal no meio custa metade
 		if (swap && !Cheats.charges()) core.gain(Fists.cost(power) - price);
@@ -157,7 +159,7 @@ public class MetaForm extends Buff {
 	public boolean act() {
 		left--;
 		if (left <= 0) {
-			GLog.i("A Druida volta à forma normal.");
+			GLog.i(Tr.t("The Druid returns to her normal form."));
 			detach();
 			if (target != null) Buff.affect(target, Rest.class, REST);
 			return true;
@@ -291,7 +293,7 @@ public class MetaForm extends Buff {
 	/** como animal: nada de estilingue nem sementes */
 	public static boolean blocks(Hero hero) {
 		if (!active(hero)) return false;
-		GLog.w("Como animal você não usa o estilingue nem as sementes.");
+		GLog.w(Tr.t("As an animal you can't use the slingshot or seeds."));
 		return true;
 	}
 
@@ -331,19 +333,18 @@ public class MetaForm extends Buff {
 
 	@Override
 	public String name() {
-		return "Forma de " + (form >= 0 ? TITLES[form] : "animal");
+		return form >= 0 ? Tr.t(TITLES[form]) : Tr.t("Animal form");
 	}
 
 	@Override
 	public String desc() {
 		String what;
 		switch (form) {
-			case LOBO: what = "Anda 2 casas por turno e morde."; break;
-			case URSO: what = "Leva menos dano, golpeia 25% mais forte e empurra o inimigo."; break;
-			default:   what = "Voa por cima de armadilhas, água e abismos, desvia mais e recua depois de bicar. Causa 30% menos dano."; break;
+			case LOBO: what = Tr.t("The Druid became a wolf. She moves 2 tiles per turn and bites."); break;
+			case URSO: what = Tr.t("The Druid became a bear. She takes less damage, strikes 25% harder and pushes the enemy back."); break;
+			default:   what = Tr.t("The Druid became a bird. She flies over traps, water and chasms, dodges more and flies back after pecking. Deals 30% less damage."); break;
 		}
-		return "A Druida virou um " + (form >= 0 ? TITLES[form].toLowerCase() : "animal") + ". " + what
-				+ " Como animal, ela não usa o estilingue nem as sementes.\n\nTurnos restantes: " + left + ".";
+		return what + Tr.t(" As an animal, she can't use the slingshot or seeds.") + Tr.t("\n\nTurns left: ") + left + ".";
 	}
 
 	private static final String FORM = "form", LEFT = "left";
@@ -367,8 +368,8 @@ public class MetaForm extends Buff {
 		{ type = buffType.NEUTRAL; }
 		@Override public Pair<Asset, Asset> icon() { return BuffIndicator.TIME; }
 		@Override public float iconFadePercent() { return Math.max(0, (REST - visualcooldown()) / REST); }
-		@Override public String name() { return "Instinto cansado"; }
-		@Override public String desc() { return "Depois de voltar à forma normal, a Druida precisa descansar para virar animal de novo.\n\nTurnos restantes: " + dispTurns() + "."; }
+		@Override public String name() { return Tr.t("Tired instinct"); }
+		@Override public String desc() { return Tr.t("After returning to her normal form, the Druid must rest before becoming an animal again.") + Tr.t("\n\nTurns left: ") + dispTurns() + "."; }
 	}
 
 	// ---------- efeitos dos golpes (aprovados pelo James em 22/12) ----------

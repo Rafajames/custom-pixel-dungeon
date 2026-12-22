@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Assets;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.hero.Hero;
@@ -38,10 +39,9 @@ public class FakeAmulet extends Item {
 		cursedKnown = true;
 	}
 
-	@Override public String name() { return "Amuleto de Yendor"; }
+	@Override public String name() { return Tr.t("Amulet of Yendor"); }
 	@Override public String desc() {
-		return "O amuleto lendário! Ou parece ser... Ele pesa menos do que deveria e esfria a mão de quem o segura. "
-				+ "Leve-o à Sacerdotisa, na vila: só ela sabe purificá-lo.";
+		return Tr.t("The legendary amulet! Or so it seems... It weighs less than it should and chills the hand that holds it. Take it to the Priestess, in the village: only she knows how to purify it.");
 	}
 	@Override public boolean isUpgradable() { return false; }
 	@Override public boolean isIdentified() { return true; }
@@ -74,7 +74,7 @@ public class FakeAmulet extends Item {
 		Dungeon.level.drop(new FakeAmulet(), boss.pos).sprite.drop();
 		Portal back = Towns.gate(Dungeon.level, -1, Dungeon.hero.pos);
 		if (back != null) GameScene.add(back);
-		GLog.p("O chefe caiu e deixou... o Amuleto de Yendor?! Um portal se abriu de volta para a vila.");
+		GLog.p(Tr.t("The boss fell and left behind... the Amulet of Yendor?! A portal back to the village has opened."));
 		return true;
 	}
 
@@ -83,8 +83,8 @@ public class FakeAmulet extends Item {
 		if (!onBossFloor() || t.type != LevelTransition.Type.REGULAR_EXIT) return false;
 		int s = stage(Dungeon.hero);
 		if (s != DROPPED && s != TRAPPED) return false;
-		GLog.w(s == DROPPED ? "Uma magia fecha a descida. Leve o amuleto à Sacerdotisa, na vila."
-				: "A descida continua fechada... mas algo mudou neste andar. Procure nas paredes.");
+		GLog.w(s == DROPPED ? Tr.t("Magic seals the way down. Take the amulet to the Priestess, in the village.")
+				: Tr.t("The way down is still sealed... but something has changed on this floor. Search the walls."));
 		return true;
 	}
 
@@ -95,9 +95,9 @@ public class FakeAmulet extends Item {
 		final Ending.State s = Ending.state(hero);
 		final FakeAmulet amulet = hero.belongings.getItem(FakeAmulet.class);
 		if (s.fake == DROPPED && amulet != null) {
-			GameScene.show(new WndOptions("Brígida, a Sacerdotisa",
-					"O amuleto! Você o encontrou tão cedo? Deixe-me purificá-lo antes que a sombra dele se espalhe.",
-					"Entregar o amuleto", "Ainda não") {
+			GameScene.show(new WndOptions(Tr.t("Brígida, the Priestess"),
+					Tr.t("The amulet! You found it so soon? Let me purify it before its shadow spreads."),
+					Tr.t("Hand over the amulet"), Tr.t("Not yet##ainda")) {
 				@Override
 				protected void onSelect(int index) {
 					if (index == 0) trap(priestess, hero, amulet);
@@ -114,15 +114,12 @@ public class FakeAmulet extends Item {
 				Fx.burst(priestess.pos, 0xFFFFFF, 16);
 				Fx.ring(priestess.pos, 0xFFE9A0, 2f);
 				Sample.INSTANCE.play(Assets.Sounds.READ);
-				GameScene.show(new WndMessage("Você lê o Pergaminho da Libertação. As palavras queimam a sombra, que se desfaz em fumaça.\n\n"
-						+ "Brígida: \"Obrigada... Aquele amuleto era uma isca. O verdadeiro está muito mais fundo, "
-						+ "no fim da masmorra. Quando o encontrar, traga-o para mim.\""));
-				GLog.p("A Sacerdotisa está livre!");
+				GameScene.show(new WndMessage(Tr.t("You read the Scroll of Liberation. The words burn the shadow, which dissolves into smoke.\n\nBrígida: \"Thank you... That amulet was bait. The real one is much deeper, at the end of the dungeon. When you find it, bring it to me.\"")));
+				GLog.p(Tr.t("The Priestess is free!"));
 				return true;
 			}
-			GameScene.show(new WndMessage("Brígida está presa num círculo de sombra e mal consegue falar:\n\n"
-					+ "\"O amuleto era falso... uma armadilha. Dizem que no andar " + SCROLL_FLOOR
-					+ " há um pergaminho capaz de quebrar esta sombra. Traga-o para mim.\""));
+			GameScene.show(new WndMessage(Tr.t("Brígida is trapped in a circle of shadow and can barely speak:\n\n\"The amulet was fake... a trap. They say that on floor ") + SCROLL_FLOOR
+					+ Tr.t(" there is a scroll able to break this shadow. Bring it to me.\"")));
 			return true;
 		}
 		return false;
@@ -136,10 +133,8 @@ public class FakeAmulet extends Item {
 		Camera.main.shake(3f, 1f);
 		Sample.INSTANCE.play(Assets.Sounds.CURSED);
 		if (priestess.sprite instanceof Priestess.TrapSprite) ((Priestess.TrapSprite) priestess.sprite).trap();
-		GameScene.show(new WndMessage("Brígida começa o ritual... e o amuleto se desfaz em sombra nas mãos dela!\n\n"
-				+ "\"É FALSO! É uma armadilha!\" A sombra se enrola nela e a prende no chão do templo.\n\n"
-				+ "Algo estalou lá embaixo, no andar " + Regions.BOSS[0] + ". Talvez a armadilha tenha aberto mais do que esta prisão."));
-		GLog.n("A Sacerdotisa foi presa pela sombra do amuleto falso.");
+		GameScene.show(new WndMessage(Tr.t("Brígida begins the ritual... and the amulet dissolves into shadow in her hands!\n\n\"IT'S FAKE! It's a trap!\" The shadow wraps around her and pins her to the temple floor.\n\nSomething clicked down below, on floor ") + Regions.BOSS[0] + Tr.t(". Maybe the trap opened more than this prison.")));
+		GLog.n(Tr.t("The Priestess has been imprisoned by the fake amulet's shadow."));
 	}
 
 	// ---------- 3 e 4: a passagem secreta no andar 27 e o pergaminho no andar 30
@@ -165,7 +160,7 @@ public class FakeAmulet extends Item {
 				level.drop(new FreeScroll(), cell);
 				s.fakeFlags |= SCROLL_PLACED;
 				Game.runOnRenderThread(new Callback() {
-					@Override public void call() { GLog.p("Você sente uma luz neste andar: o pergaminho que pode libertar a Sacerdotisa está por aqui."); }
+					@Override public void call() { GLog.p(Tr.t("You sense a light on this floor: the scroll that can free the Priestess is around here.")); }
 				});
 			}
 		}
@@ -211,9 +206,7 @@ public class FakeAmulet extends Item {
 					}
 					Camera.main.shake(2f, 0.7f);
 					Sample.INSTANCE.play(Assets.Sounds.ROCKS);
-					GameScene.show(new WndMessage("O chão tremeu e uma passagem secreta se abriu: uma escada escondida desce para a escuridão!\n\n"
-							+ "A sombra que prendeu a Sacerdotisa abriu o caminho. Um portal também leva ao povoado de " + Towns.NAMES[1] + ". "
-							+ "Brígida ainda precisa de ajuda: o pergaminho que a liberta está no andar " + SCROLL_FLOOR + "."));
+					GameScene.show(new WndMessage(Tr.t("The ground shook and a secret passage opened: a hidden staircase descends into the darkness!\n\nThe shadow that imprisoned the Priestess opened the way. A portal also leads to the town of ") + Tr.t(Towns.NAMES[1]) + Tr.t(". Brígida still needs help: the scroll that frees her is on floor ") + SCROLL_FLOOR + "."));
 				}
 			});
 			return true;
@@ -236,10 +229,9 @@ public class FakeAmulet extends Item {
 			cursedKnown = true;
 		}
 
-		@Override public String name() { return "Pergaminho da Libertação"; }
+		@Override public String name() { return Tr.t("Scroll of Liberation"); }
 		@Override public String desc() {
-			return "Um pergaminho que brilha com luz própria. Lido diante da Sacerdotisa, quebra a sombra que a prende. "
-					+ "Volte à vila e fale com ela.";
+			return Tr.t("A scroll that glows with its own light. Read before the Priestess, it breaks the shadow that binds her. Return to the village and speak to her.");
 		}
 		@Override public boolean isUpgradable() { return false; }
 		@Override public boolean isIdentified() { return true; }

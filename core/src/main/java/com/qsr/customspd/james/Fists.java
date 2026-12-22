@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Assets;
 import com.qsr.customspd.windows.WndBag;
 import com.qsr.customspd.actors.buffs.Daze;
@@ -51,53 +52,53 @@ public class Fists extends Item {
 	static final String ENERGY = "energy";
 
 	//0-8 corpo a corpo, 9-11 aliados e gelo, 12-14 arcanos, 15-24 sagrados (do Clérigo)
-	static final String[] NAMES = {"Punho de Fogo", "Rajada", "Palma do Trovão", "Chute Tornado",
-			"Onda de Impacto", "Passo Sombra", "Onda Ancestral", "Lâmina Esmeralda", "Aura Suprema",
-			"Invocar Aliado", "Exército", "Golpe de Gelo",
-			"Chuva de Meteoros", "Buraco Negro", "Nova de Gelo",
-			"Luz Guia", "Arma Sagrada", "Proteção Sagrada", "Intuição Sagrada", "Escudo de Luz",
-			"Raio de Sol", "Purificar", "Resplendor", "Golpe Divino", "Imposição das Mãos",
-			"Tempestade", "Pele de Pedra",
-			"Erguer Mortos", "Dreno", "Explosão de Ossos", "Maldição",
-			"Tiro Perfurante", "Forma Fantasma", "Pacto de Sangue", "Ceifa",
-			"Virote de Gelo", "Chuva de Virotes", "Virote do Dragão",
-			"Muro de Chamas", "Toque do Além", "Duplo Espectral", "Muralha de Pedra", "Solo Sagrado",
-			"Marca do Caçador", "Salto Arcano",
-			"Contra-Ataque", "Arremesso",
-			"Vigília", "Torre de Besta",
-			"Forma de Lobo", "Forma de Urso", "Forma de Pássaro"};
+	static final String[] NAMES = {Tr.n("Fire Fist"), Tr.n("Flurry"), Tr.n("Thunder Palm"), Tr.n("Tornado Kick"),
+			Tr.n("Shockwave"), Tr.n("Shadow Step"), Tr.n("Ancestral Wave"), Tr.n("Emerald Blade"), Tr.n("Supreme Aura"),
+			Tr.n("Summon Ally"), Tr.n("Army"), Tr.n("Ice Strike"),
+			Tr.n("Meteor Shower"), Tr.n("Black Hole"), Tr.n("Ice Nova"),
+			Tr.n("Guiding Light"), Tr.n("Holy Weapon"), Tr.n("Holy Ward"), Tr.n("Holy Intuition"), Tr.n("Shield of Light"),
+			Tr.n("Sunray"), Tr.n("Cleanse"), Tr.n("Radiance"), Tr.n("Divine Strike"), Tr.n("Lay on Hands"),
+			Tr.n("Storm"), Tr.n("Stone Skin"),
+			Tr.n("Raise Dead"), Tr.n("Drain"), Tr.n("Bone Explosion"), Tr.n("Curse"),
+			Tr.n("Piercing Shot"), Tr.n("Ghost Form"), Tr.n("Blood Pact"), Tr.n("Reap"),
+			Tr.n("Ice Bolt"), Tr.n("Rain of Bolts"), Tr.n("Dragon Bolt"),
+			Tr.n("Wall of Flames"), Tr.n("Touch of the Beyond"), Tr.n("Spectral Double"), Tr.n("Stone Wall"), Tr.n("Hallowed Ground"),
+			Tr.n("Hunter's Mark"), Tr.n("Arcane Leap"),
+			Tr.n("Counterattack"), Tr.n("Throw"),
+			Tr.n("Vigil"), Tr.n("Crossbow Turret"),
+			Tr.n("Wolf Form"), Tr.n("Bear Form"), Tr.n("Bird Form")};
 	static final String[] INFO = {
-			"Soco em chamas num inimigo ao lado: dano dobrado e fogo.", "Cinco golpes seguidos num inimigo ao lado.",
-			"Raio que atinge o alvo e os inimigos próximos.", "Joga o inimigo ao lado para longe e paralisa.",
-			"Onda ao seu redor: empurra e machuca todos perto.", "Aparece ao lado do inimigo e ataca.",
-			"Feixe de energia em linha reta, dano enorme.", "Corte à distância que atinge tudo no caminho.",
-			"Mais dano e velocidade por 15 turnos.", "Chama uma cópia sua que explora, luta, pega itens e muda de andar com você.", "Chama três cópias suas (cada uma com menos vida).",
-			"Golpe que congela o inimigo ao lado.",
-			"Meteoros caem na área escolhida.", "Puxa os inimigos para um ponto e machuca.", "Congela os inimigos à sua volta.",
-			"Disparo de luz à distância que atordoa o inimigo.", "Sua arma causa dano sagrado extra por 50 turnos.",
-			"Você recebe menos dano por 50 turnos.", "Revela se um item está amaldiçoado.", "Cria um escudo que absorve dano.",
-			"Raio de sol à distância que cega.", "Remove os efeitos ruins de você.",
-			"Todos os inimigos à vista tomam dano e ficam paralisados.", "Golpe certeiro e mais forte num inimigo ao lado.",
-			"Cura você.",
-			"Raios caem em todos os inimigos à vista.", "Sua pele endurece: menos dano por 30 turnos e um escudo.",
-			"Ergue um esqueleto para lutar por você.", "Rouba a vida de um inimigo à vista. O dano cresce com sua arma.",
-			"Um servo explode e fere todos em volta dele.", "O inimigo e quem está ao lado causam menos dano e sofrem mais.",
-			"Virote que atravessa tudo no caminho.", "Fica invisível e ganha um escudo.",
-			"Cura você, fortalece os aliados e abençoa sua arma.", "Ceifa todos os inimigos à vista e devolve vida.",
-			"Virote que congela o inimigo à distância.", "Virotes caem numa área à sua escolha.",
-			"Disparo em linha, enorme e em chamas.",
-			"Ergue uma barreira de fogo no lugar escolhido.", "Toca o inimigo ao lado: machuca e causa medo.",
-			"Cria uma cópia sua que atrai os inimigos por 12 turnos.", "Ergue pedras que bloqueiam a passagem por 10 turnos.",
-			"O chão ao redor fica sagrado por 10 turnos: cura você e queima mortos-vivos e demônios.",
-			"Virote que marca o inimigo: ele leva 30% mais dano de tudo por 10 turnos.",
-			"Pula 3 casas para longe do inimigo mais perto e atira nele com o dobro do dano.",
-			"Fica em guarda por 6 turnos: o próximo golpe corpo a corpo que você levar é bloqueado e devolvido com o dobro do soco.",
-			"Agarra o inimigo ao lado e arremessa a até 3 casas. Se ele bater numa parede ou noutro inimigo, os dois se machucam e ficam atordoados.",
-			"Enquanto você não se mexer: enxerga 4 casas mais longe, vê inimigos no escuro ainda mais longe e cada tiro comum causa o dobro de dano.",
-			"Monta uma besta no chão, a até 3 casas, que atira sozinha no inimigo mais perto (até 6 casas) por 10 turnos, com metade do dano do seu tiro.",
-			"Vira lobo: anda 2 casas por turno e ataca com mordidas.",
-			"Vira urso, em pé: leva menos dano, golpeia 25% mais forte com as garras e empurra o inimigo. Ganha um escudo ao virar.",
-			"Vira pássaro: voa por cima de armadilhas, água e abismos, desvia mais e recua com o vento depois de bicar. Causa 30% menos dano."};
+			Tr.n("A flaming punch on an adjacent enemy: double damage and fire."), Tr.n("Five quick strikes on an adjacent enemy."),
+			Tr.n("A lightning bolt that hits the target and nearby enemies."), Tr.n("Hurls an adjacent enemy away and paralyzes it."),
+			Tr.n("A wave around you: pushes and hurts everyone nearby."), Tr.n("Appear next to the enemy and attack."),
+			Tr.n("A beam of energy in a straight line, with enormous damage."), Tr.n("A ranged slash that hits everything in its path."),
+			Tr.n("More damage and speed for 15 turns."), Tr.n("Summons a copy of yourself that explores, fights, picks up items and changes floors with you."), Tr.n("Summons three copies of yourself (each with less health)."),
+			Tr.n("A strike that freezes an adjacent enemy."),
+			Tr.n("Meteors fall on the chosen area."), Tr.n("Pulls enemies to one point and hurts them."), Tr.n("Freezes the enemies around you."),
+			Tr.n("A ranged shot of light that stuns the enemy."), Tr.n("Your weapon deals extra holy damage for 50 turns."),
+			Tr.n("You take less damage for 50 turns."), Tr.n("Reveals whether an item is cursed."), Tr.n("Creates a shield that absorbs damage."),
+			Tr.n("A ranged ray of sunlight that blinds."), Tr.n("Removes harmful effects from you."),
+			Tr.n("All visible enemies take damage and are paralyzed."), Tr.n("A sure and stronger hit on an adjacent enemy."),
+			Tr.n("Heals you."),
+			Tr.n("Lightning strikes every visible enemy."), Tr.n("Your skin hardens: less damage for 30 turns and a shield."),
+			Tr.n("Raises a skeleton to fight for you."), Tr.n("Steals the life of a visible enemy. The damage grows with your weapon."),
+			Tr.n("A servant explodes and wounds everyone around it."), Tr.n("The enemy and those next to it deal less damage and take more."),
+			Tr.n("A bolt that pierces everything in its path."), Tr.n("You become invisible and gain a shield."),
+			Tr.n("Heals you, strengthens your allies and blesses your weapon."), Tr.n("Reaps all visible enemies and restores health."),
+			Tr.n("A bolt that freezes the enemy from afar."), Tr.n("Bolts fall on an area of your choice."),
+			Tr.n("A huge flaming shot in a straight line."),
+			Tr.n("Raises a barrier of fire at the chosen place."), Tr.n("Touches an adjacent enemy: hurts it and causes fear."),
+			Tr.n("Creates a copy of you that draws enemies for 12 turns."), Tr.n("Raises stones that block the way for 10 turns."),
+			Tr.n("The ground around you becomes hallowed for 10 turns: it heals you and burns undead and demons."),
+			Tr.n("A bolt that marks the enemy: it takes 30% more damage from everything for 10 turns."),
+			Tr.n("Jump 3 tiles away from the nearest enemy and shoot it for double damage."),
+			Tr.n("Stand on guard for 6 turns: the next melee hit you take is blocked and returned with twice the force of your punch."),
+			Tr.n("Grabs an adjacent enemy and throws it up to 3 tiles. If it hits a wall or another enemy, both are hurt and stunned."),
+			Tr.n("While you don't move: you see 4 tiles farther, spot enemies in the dark even farther away, and every regular shot deals double damage."),
+			Tr.n("Sets up a crossbow on the ground, up to 3 tiles away, which shoots the nearest enemy (up to 6 tiles) on its own for 10 turns, with half the damage of your shot."),
+			Tr.n("Become a wolf: move 2 tiles per turn and attack with bites."),
+			Tr.n("Become a bear, standing up: take less damage, strike 25% harder with your claws and push the enemy back. You gain a shield when you change."),
+			Tr.n("Become a bird: fly over traps, water and chasms, dodge more and fly back on the wind after pecking. Deals 30% less damage.")};
 	static final int[] COSTS = {20, 30, 30, 25, 40, 30, 60, 50, 70, 40, 80, 25,
 			50, 45, 40,
 			15, 30, 20, 20, 25, 25, 30, 45, 30, 35,
@@ -156,7 +157,7 @@ public class Fists extends Item {
 		for (int t = 1; t <= tiers.length; t++){
 			if (hero.lvl != ArcaneBow.level(t)) continue;
 			for (int p : tiers[t - 1]){
-				GLog.p("Poder novo liberado: " + NAMES[p] + ". Toque em " + menuHost(hero) + " para usar.");
+				GLog.p(Tr.t("New power unlocked: ") + Tr.t(NAMES[p]) + Tr.t(". Tap ") + menuHost(hero) + Tr.t(" to use it."));
 				if (hero.sprite != null) Fx.burst(hero.pos, 0xFFDD44, 20);
 			}
 		}
@@ -165,16 +166,16 @@ public class Fists extends Item {
 	/** nome do item que abre o menu de poderes de cada personagem */
 	static String menuHost(Hero hero){
 		switch (hero.heroClass){
-			case FIGHTER:     return "Faixa do Campeão";
-			case SPECTRAL:    return "Máscara Espectral";
-			case SUMMONER:    return "Sino dos Pactos";
-			case NECROMANCER: return "Lanterna das Almas";
-			default:          return "seu item";
+			case FIGHTER:     return Tr.t("Champion's Sash");
+			case SPECTRAL:    return Tr.t("Spectral Mask");
+			case SUMMONER:    return Tr.t("Bell of Pacts");
+			case NECROMANCER: return Tr.t("Lantern of Souls");
+			default:          return Tr.t("your item");
 		}
 	}
 
 	public static String talentDesc(int power){
-		return INFO[power] + "\n\n_+1:_ Libera o poder. Ele vai para a barra de atalhos e gasta energia, que volta a cada golpe acertado.";
+		return Tr.t(INFO[power]) + Tr.t("\n\n_+1:_ Unlocks the power. It goes to the quickslot bar and spends energy, which comes back with every hit you land.");
 	}
 
 	/** primeiro ponto no talento: o poder vai para a barra */
@@ -352,22 +353,22 @@ public class Fists extends Item {
 
 	@Override public String name() {
 		switch (cls()){
-			case ARCHER:    return "Grimório Arcano";
-			case SPECTRAL:  return "Alma Espectral";
-			case SUMMONER:  return "Pacto do Invocador";
-			case NECROMANCER: return "Livro dos Mortos";
-			case DRUID:     return "Poderes da Druida";
-			case CLERIC:    return "Livro Sagrado";
-			default:        return "Punhos de Energia";
+			case ARCHER:    return Tr.t("Arcane Grimoire");
+			case SPECTRAL:  return Tr.t("Spectral Soul");
+			case SUMMONER:  return Tr.t("Summoner's Pact");
+			case NECROMANCER: return Tr.t("Book of the Dead");
+			case DRUID:     return Tr.t("Druid Powers");
+			case CLERIC:    return Tr.t("Holy Book");
+			default:        return Tr.t("Fists of Energy");
 		}
 	}
 	@Override public String desc() {
-		return "Abra para usar os poderes da sua classe."
-				+ (Cheats.charges() ? "" : " Energia: " + energy + "/100. Cada golpe acertado recupera energia.");
+		return Tr.t("Open it to use the powers of your class.")
+				+ (Cheats.charges() ? "" : Tr.t(" Energy: ") + energy + Tr.t("/100. Every hit you land restores energy."));
 	}
 	@Override public String status() { return Cheats.charges() ? null : energy + "%"; }
 	@Override public String actionName(String action, Hero hero) {
-		return AC_USE.equals(action) ? "ABRIR" : super.actionName(action, hero);
+		return AC_USE.equals(action) ? Tr.t("OPEN") : super.actionName(action, hero);
 	}
 	@Override public boolean isUpgradable() { return false; }
 	@Override public boolean isIdentified() { return true; }
@@ -426,81 +427,81 @@ public class Fists extends Item {
 	/** descrição com os números atuais, para dar para conferir */
 	static String describe(int power){
 		Hero hero = Dungeon.hero;
-		if (hero == null) return INFO[power];
+		if (hero == null) return Tr.t(INFO[power]);
 		int lvl = hero.lvl, s = might(hero), depth = Dungeon.depth;
 		int lo = 2 + lvl + s / 2 + gloves(hero), hi = 8 + 2 * lvl + s + gloves(hero);
 		if (hero.buff(Aura.class) != null){ lo = Math.round(lo * 1.5f); hi = Math.round(hi * 1.5f); }
 		String now = null;
 		switch (power){
-			case 0: case 3: case 5: case 7: now = "Dano: " + lo*2 + " a " + hi*2; break;
-			case 1:  now = "Dano: 5 golpes de " + Math.max(1, lo*3/5) + " a " + Math.max(1, hi*3/5); break;
-			case 2:  now = "Dano: " + lo + " a " + hi; break;
-			case 4: case 11: now = "Dano: " + lo*3/2 + " a " + hi*3/2; break;
-			case 6:  now = "Dano: " + lo*4 + " a " + hi*4; break;
-			case 45: now = "Dano devolvido: " + lo*2 + " a " + hi*2; break;
-			case 46: now = "Dano: " + lo*3/2 + " a " + hi*3/2 + ", mais " + lo + " a " + hi + " se bater em algo"; break;
-			case 12: now = "Dano: " + (20 + 2*depth + lvl + s); break;
-			case 13: now = "Dano: " + (8 + depth + (lvl + s)/2); break;
-			case 14: now = "Dano: " + (5 + depth + (lvl + s)/2); break;
-			case 15: case 20: now = "Dano: " + (4 + lvl/2 + s/2) + " a " + (8 + lvl + s); break;
-			case 19: now = "Escudo: " + (10 + lvl*3); break;
-			case 22: now = "Dano: " + (lvl + 5 + s); break;
-			case 23: now = "Dano: o da arma +" + (5 + s) + " a +" + (10 + lvl + s); break;
-			case 24: now = "Cura: " + (10 + lvl*3); break;
-			case 25: now = "Dano: " + lo + " a " + hi + " em cada um"; break;
-			case 26: now = "Escudo: " + (10 + lvl*2); break;
-			case 35: now = "Dano: " + bowLo(hero)*3/2 + " a " + bowHi(hero)*3/2 + ". Congela 6 turnos e o próximo tiro não quebra o gelo (dano extra). Quem não congela fica lento"; break;
-			case 36: now = "Dano: " + bowLo(hero)*3/2 + " a " + bowHi(hero)*3/2 + " em cada um"; break;
-			case 37: now = "Dano: " + bowLo(hero)*4 + " a " + bowHi(hero)*4; break;
-			case 38: now = "Dano ao erguer: " + lo + " a " + hi + ", e o fogo queima quem passar"; break;
-			case 39: now = "Dano: " + lo*3/2 + " a " + hi*3/2; break;
-			case 40: now = "Vida da cópia: " + (15 + lvl*3); break;
-			case 42: now = "Cura por turno: " + (2 + lvl/5) + ". Dano por turno: " + (4 + lvl); break;
-			case 31: now = "Dano: " + bowLo(hero)*2 + " a " + bowHi(hero)*2; break;
-			case 43: now = "Dano: " + bowLo(hero) + " a " + bowHi(hero) + ", e o alvo leva +30% de dano por 10 turnos"; break;
-			case 44: now = "Dano: " + bowLo(hero)*2 + " a " + bowHi(hero)*2; break;
-			case 32: now = "Escudo: " + (10 + lvl*2); break;
-			case 33: now = "Cura: " + (10 + lvl*2); break;
-			case 34: now = "Dano: " + lo*2 + " a " + hi*2 + " em cada um"; break;
-			case 28: now = "Dano: " + (3 + lvl/2 + 2*weaponLevel(hero)) + " a " + (8 + lvl + 3*weaponLevel(hero)); break;
-			case 29: now = "Dano: " + (10 + 2*lvl + 3*weaponLevel(hero)); break;
+			case 0: case 3: case 5: case 7: now = Tr.t("Damage: ") + lo*2 + Tr.t(" to ") + hi*2; break;
+			case 1:  now = Tr.t("Damage: 5 hits of ") + Math.max(1, lo*3/5) + Tr.t(" to ") + Math.max(1, hi*3/5); break;
+			case 2:  now = Tr.t("Damage: ") + lo + Tr.t(" to ") + hi; break;
+			case 4: case 11: now = Tr.t("Damage: ") + lo*3/2 + Tr.t(" to ") + hi*3/2; break;
+			case 6:  now = Tr.t("Damage: ") + lo*4 + Tr.t(" to ") + hi*4; break;
+			case 45: now = Tr.t("Damage returned: ") + lo*2 + Tr.t(" to ") + hi*2; break;
+			case 46: now = Tr.t("Damage: ") + lo*3/2 + Tr.t(" to ") + hi*3/2 + Tr.t(", plus ") + lo + Tr.t(" to ") + hi + Tr.t(" if it hits something"); break;
+			case 12: now = Tr.t("Damage: ") + (20 + 2*depth + lvl + s); break;
+			case 13: now = Tr.t("Damage: ") + (8 + depth + (lvl + s)/2); break;
+			case 14: now = Tr.t("Damage: ") + (5 + depth + (lvl + s)/2); break;
+			case 15: case 20: now = Tr.t("Damage: ") + (4 + lvl/2 + s/2) + Tr.t(" to ") + (8 + lvl + s); break;
+			case 19: now = Tr.t("Shield: ") + (10 + lvl*3); break;
+			case 22: now = Tr.t("Damage: ") + (lvl + 5 + s); break;
+			case 23: now = Tr.t("Damage: weapon damage +") + (5 + s) + Tr.t(" to +") + (10 + lvl + s); break;
+			case 24: now = Tr.t("Healing: ") + (10 + lvl*3); break;
+			case 25: now = Tr.t("Damage: ") + lo + Tr.t(" to ") + hi + Tr.t(" to each one"); break;
+			case 26: now = Tr.t("Shield: ") + (10 + lvl*2); break;
+			case 35: now = Tr.t("Damage: ") + bowLo(hero)*3/2 + Tr.t(" to ") + bowHi(hero)*3/2 + Tr.t(". Freezes for 6 turns and the next shot doesn't break the ice (extra damage). Those who don't freeze are slowed"); break;
+			case 36: now = Tr.t("Damage: ") + bowLo(hero)*3/2 + Tr.t(" to ") + bowHi(hero)*3/2 + Tr.t(" to each one"); break;
+			case 37: now = Tr.t("Damage: ") + bowLo(hero)*4 + Tr.t(" to ") + bowHi(hero)*4; break;
+			case 38: now = Tr.t("Damage when raised: ") + lo + Tr.t(" to ") + hi + Tr.t(", and the fire burns anyone who passes"); break;
+			case 39: now = Tr.t("Damage: ") + lo*3/2 + Tr.t(" to ") + hi*3/2; break;
+			case 40: now = Tr.t("Copy's health: ") + (15 + lvl*3); break;
+			case 42: now = Tr.t("Healing per turn: ") + (2 + lvl/5) + Tr.t(". Damage per turn: ") + (4 + lvl); break;
+			case 31: now = Tr.t("Damage: ") + bowLo(hero)*2 + Tr.t(" to ") + bowHi(hero)*2; break;
+			case 43: now = Tr.t("Damage: ") + bowLo(hero) + Tr.t(" to ") + bowHi(hero) + Tr.t(", and the target takes +30% damage for 10 turns"); break;
+			case 44: now = Tr.t("Damage: ") + bowLo(hero)*2 + Tr.t(" to ") + bowHi(hero)*2; break;
+			case 32: now = Tr.t("Shield: ") + (10 + lvl*2); break;
+			case 33: now = Tr.t("Healing: ") + (10 + lvl*2); break;
+			case 34: now = Tr.t("Damage: ") + lo*2 + Tr.t(" to ") + hi*2 + Tr.t(" to each one"); break;
+			case 28: now = Tr.t("Damage: ") + (3 + lvl/2 + 2*weaponLevel(hero)) + Tr.t(" to ") + (8 + lvl + 3*weaponLevel(hero)); break;
+			case 29: now = Tr.t("Damage: ") + (10 + 2*lvl + 3*weaponLevel(hero)); break;
 		}
 		if (MetaForm.formOfPower(power) >= 0){
 			int f = MetaForm.formOfPower(power);
-			String text = INFO[power] + "\n\nDura " + MetaForm.duration(hero, f) + " turnos. Gasta " + cost(power)
-					+ " de energia (metade se trocar de animal no meio). Depois, espera " + MetaForm.REST + " turnos para virar de novo.";
-			if (!unlocked(power)) text += "\n\nPoder da Metamorfa: libere com um ponto no talento " + NAMES[power] + ".";
+			String text = Tr.t(INFO[power]) + Tr.t("\n\nLasts ") + MetaForm.duration(hero, f) + Tr.t(" turns. Costs ") + cost(power)
+					+ Tr.t(" energy (half if you switch animals mid-form). Afterwards, wait ") + MetaForm.REST + Tr.t(" turns to change again.");
+			if (!unlocked(power)) text += Tr.t("\n\nShapeshifter power: unlock it with a point in the talent ") + Tr.t(NAMES[power]) + ".";
 			return text;
 		}
 		if (hero.heroClass == HeroClass.ARCHER){
-			String text = INFO[power] + (now == null ? "" : "\n\n" + now)
-					+ "\n\nGasta 1 virote" + (COSTS[power] > 0 ? " e " + cost(power) + " de energia." : ".");
-			if (power == Besteiro.VIGILIA) text += "\n\nPoder da Sentinela.";
-			else if (power == Besteiro.TORRE) text += "\n\nPoder do Artífice.";
-			else if (!unlocked(power)) text += "\n\nA besta libera este poder no nível " + ArcaneBow.level(tier(power)) + ".";
+			String text = Tr.t(INFO[power]) + (now == null ? "" : "\n\n" + now)
+					+ Tr.t("\n\nCosts 1 bolt") + (COSTS[power] > 0 ? Tr.t(" and ") + cost(power) + Tr.t(" energy.") : ".");
+			if (power == Besteiro.VIGILIA) text += Tr.t("\n\nSentinel power.");
+			else if (power == Besteiro.TORRE) text += Tr.t("\n\nArtificer power.");
+			else if (!unlocked(power)) text += Tr.t("\n\nThe crossbow unlocks this power at level ") + ArcaneBow.level(tier(power)) + ".";
 			return text;
 		}
 		if (byLevel(hero.heroClass)){
-			String text = INFO[power] + (now == null ? "" : "\n\n" + now)
-					+ (COSTS[power] > 0 ? "\n\nGasta " + cost(power) + " de energia. Cada golpe acertado recupera energia." : "");
-			if (!unlocked(power)) text += "\n\nLibera sozinho no nível " + ArcaneBow.level(tier(power)) + ".";
+			String text = Tr.t(INFO[power]) + (now == null ? "" : "\n\n" + now)
+					+ (COSTS[power] > 0 ? Tr.t("\n\nCosts ") + cost(power) + Tr.t(" energy. Every hit you land restores energy.") : "");
+			if (!unlocked(power)) text += Tr.t("\n\nUnlocks by itself at level ") + ArcaneBow.level(tier(power)) + ".";
 			return text;
 		}
-		String text = INFO[power] + (now == null ? "" : "\n\n" + now) + "\n\nPoder da faixa " + tier(power) + " dos talentos.";
-		if (!unlocked(power)) text += "\n\nLibere gastando um ponto de talento na faixa " + tier(power) + " (nível " + unlockLevel(power) + ").";
+		String text = Tr.t(INFO[power]) + (now == null ? "" : "\n\n" + now) + Tr.t("\n\nPower of talent tier ") + tier(power) + Tr.t(".");
+		if (!unlocked(power)) text += Tr.t("\n\nUnlock it by spending a talent point in tier ") + tier(power) + Tr.t(" (level ") + unlockLevel(power) + ").";
 		return text;
 	}
 
 	static String label(int power){
-		if (!unlocked(power) && MetaForm.formOfPower(power) >= 0) return NAMES[power] + " - talento";
-		if (!unlocked(power)) return NAMES[power] + (Dungeon.hero != null && byLevel(Dungeon.hero.heroClass)
-				? " - nível " + ArcaneBow.level(tier(power)) : " - faixa " + tier(power));
-		return NAMES[power] + (Cheats.charges() ? "" : " (" + cost(power) + ")");
+		if (!unlocked(power) && MetaForm.formOfPower(power) >= 0) return Tr.t(NAMES[power]) + Tr.t(" - talent");
+		if (!unlocked(power)) return Tr.t(NAMES[power]) + (Dungeon.hero != null && byLevel(Dungeon.hero.heroClass)
+				? Tr.t(" - level ") + ArcaneBow.level(tier(power)) : Tr.t(" - tier ") + tier(power));
+		return Tr.t(NAMES[power]) + (Cheats.charges() ? "" : " (" + cost(power) + ")");
 	}
 	static int cost(int power){
 		return com.qsr.customspd.items.rings.RingOfSorcery.energy(Dungeon.hero, Besteiro.cost(Dungeon.hero, COSTS[power]));
 	}
-	public static String title(int power){ return NAMES[power]; }
+	public static String title(int power){ return Tr.t(NAMES[power]); }
 
 	boolean canPay(int power){
 		if (Cheats.charges()) return true;
@@ -548,25 +549,25 @@ public class Fists extends Item {
 		mine |= power == Besteiro.subPower(hero);
 		mine |= MetaForm.is(hero) && MetaForm.formOfPower(power) >= 0;
 		if (!mine){
-			GLog.w(NAMES[power] + " foi trocado. Tire o atalho e abra o livro.");
+			GLog.w(Tr.t(NAMES[power]) + Tr.t(" was replaced. Remove the shortcut and open the book."));
 			return;
 		}
 		if (MetaForm.formOfPower(power) >= 0){
-			if (!unlocked(power)) GLog.w(NAMES[power] + " libera com um ponto no talento de mesmo nome.");
+			if (!unlocked(power)) GLog.w(Tr.t(NAMES[power]) + Tr.t(" unlocks with a point in the talent of the same name."));
 			else MetaForm.become(this, hero, power); //confere a energia lá (trocar de animal custa metade)
 			return;
 		}
 		if (!unlocked(power)){
-			if (byLevel(hero.heroClass)) GLog.w(NAMES[power] + " libera no nível " + ArcaneBow.level(tier(power)) + ".");
-			else GLog.w(NAMES[power] + " libera com um ponto de talento na faixa " + tier(power) + ".");
+			if (byLevel(hero.heroClass)) GLog.w(Tr.t(NAMES[power]) + Tr.t(" unlocks at level ") + ArcaneBow.level(tier(power)) + ".");
+			else GLog.w(Tr.t(NAMES[power]) + Tr.t(" unlocks with a talent point in tier ") + tier(power) + ".");
 			return;
 		}
 		if (!Cheats.charges() && hero.heroClass == HeroClass.ARCHER && Arrows.count(hero) < 1){
-			GLog.w("Sem virotes. Cada poder da besta gasta um.");
+			GLog.w(Tr.t("No bolts. Each crossbow power spends one."));
 			return;
 		}
 		if (!Cheats.charges() && energy < cost(power)){
-			GLog.w("Energia insuficiente.");
+			GLog.w(Tr.t("Not enough energy."));
 			return;
 		}
 		if (power == 44){
@@ -587,7 +588,7 @@ public class Fists extends Item {
 				public void onSelect(Integer cell) {
 					if (cell == null) return;
 					if (!Dungeon.level.heroFOV[cell] || Dungeon.level.solid[cell]){
-						GLog.w("Escolha um lugar livre que você esteja vendo.");
+						GLog.w(Tr.t("Choose a free spot that you can see."));
 						return;
 					}
 					hero.sprite.zap(cell);
@@ -598,20 +599,20 @@ public class Fists extends Item {
 
 				@Override
 				public String prompt() {
-					return "Escolha o alvo";
+					return Tr.t("Choose the target");
 				}
 			});
 		} else if (power == 27){
-			if (Servant.count(Servant.class) >= 2 + hero.lvl / 6) GLog.w("Você já tem servos demais.");
+			if (Servant.count(Servant.class) >= 2 + hero.lvl / 6) GLog.w(Tr.t("You already have too many servants."));
 			else if (Servant.raise(new Servant(), 0)) finish(hero, power, 1f);
-			else GLog.w("Não há espaço ao seu lado.");
+			else GLog.w(Tr.t("There is no room next to you."));
 		} else if (power == 29){
 			Servant servant = null;
 			for (Object mob : Dungeon.level.mobs){
 				if (mob.getClass() == Servant.class) servant = (Servant) mob;
 			}
 			if (servant == null){
-				GLog.w("Você não tem nenhum esqueleto.");
+				GLog.w(Tr.t("You don't have any skeletons."));
 				return;
 			}
 			Fx.ring(servant.pos, 0xEEEECC, 2.5f);
@@ -655,7 +656,7 @@ public class Fists extends Item {
 
 				@Override
 				public String prompt() {
-					return "Escolha o alvo";
+					return Tr.t("Choose the target");
 				}
 			});
 		}
@@ -690,7 +691,7 @@ public class Fists extends Item {
 
 	void aimed(Hero hero, int power, int cell){
 		if (cell == hero.pos || !Dungeon.level.heroFOV[cell]){
-			GLog.w("Escolha um alvo que você esteja vendo.");
+			GLog.w(Tr.t("Choose a target that you can see."));
 			return;
 		}
 		if (power == 38){
@@ -703,7 +704,7 @@ public class Fists extends Item {
 			if (StoneWall.raise(hero.pos, cell)){
 				hero.sprite.zap(cell);
 				finish(hero, power, 1f);
-			} else GLog.w("Não há espaço para as pedras.");
+			} else GLog.w(Tr.t("There is no room for the stones."));
 			return;
 		}
 		if (power == Besteiro.TORRE){
@@ -724,7 +725,7 @@ public class Fists extends Item {
 
 		Char target = Actor.findChar(cell);
 		if (target == null || target.alignment != Char.Alignment.ENEMY){
-			GLog.w("Escolha um inimigo.");
+			GLog.w(Tr.t("Choose an enemy."));
 			return;
 		}
 		if (power == 28){
@@ -763,7 +764,7 @@ public class Fists extends Item {
 		if (power == 5){
 			if (!SpectralPowers.shadowStep(hero, target)) return;
 		} else if (power != 2 && power != 15 && power != 20 && !Dungeon.level.adjacent(hero.pos, target.pos)){
-			GLog.w("Esse poder só alcança um inimigo ao seu lado.");
+			GLog.w(Tr.t("This power only reaches an enemy next to you."));
 			return;
 		}
 
@@ -867,16 +868,16 @@ public class Fists extends Item {
 	public static class HunterMark extends FlavourBuff {
 		{ type = buffType.NEGATIVE; announced = true; }
 		@Override public kotlin.Pair<Asset, Asset> icon() { return com.qsr.customspd.ui.BuffIndicator.MARK; }
-		@Override public String name() { return "Marca do Caçador"; }
-		@Override public String desc() { return "Marcado pelo Besteiro: leva 30% mais dano.\n\nTurnos restantes: " + dispTurns(); }
+		@Override public String name() { return Tr.t("Hunter's Mark"); }
+		@Override public String desc() { return Tr.t("Marked by the Crossbowman: takes 30% more damage.\n\nTurns remaining: ") + dispTurns(); }
 	}
 
 	/** Contra-Ataque do Lutador: o próximo golpe corpo a corpo recebido volta para quem bateu */
 	public static class Counter extends FlavourBuff {
 		{ type = buffType.POSITIVE; announced = true; }
 		@Override public kotlin.Pair<Asset, Asset> icon() { return com.qsr.customspd.ui.BuffIndicator.ARMOR; }
-		@Override public String name() { return "Contra-Ataque"; }
-		@Override public String desc() { return "Em guarda: o próximo golpe corpo a corpo que você levar é bloqueado e devolvido.\n\nTurnos restantes: " + dispTurns(); }
+		@Override public String name() { return Tr.t("Counterattack"); }
+		@Override public String desc() { return Tr.t("On guard: the next melee hit you take is blocked and returned.\n\nTurns remaining: ") + dispTurns(); }
 	}
 
 	/** chamado quando o herói leva um golpe: com o Contra-Ataque, bloqueia e devolve */
@@ -885,7 +886,7 @@ public class Fists extends Item {
 		if (c == null || damage <= 0 || enemy == null || !Dungeon.level.adjacent(hero.pos, enemy.pos)) return damage;
 		c.detach();
 		Fists core = of(hero);
-		hero.sprite.showStatus(0xFFAA33, "Bloqueou!");
+		hero.sprite.showStatus(0xFFAA33, Tr.t("Blocked!"));
 		Sample.INSTANCE.play(Assets.Sounds.HIT_PARRY);
 		Fx.burst(enemy.pos, 0xFFAA33, 20);
 		Camera.main.shake(3f, 0.25f);

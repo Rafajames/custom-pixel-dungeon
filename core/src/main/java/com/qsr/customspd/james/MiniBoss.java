@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.buffs.Buff;
 import com.qsr.customspd.actors.mobs.Mob;
@@ -18,9 +19,9 @@ public class MiniBoss extends Buff {
 	{ revivePersists = true; }
 
 	@Override public kotlin.Pair<com.qsr.customspd.assets.Asset, com.qsr.customspd.assets.Asset> icon() { return BuffIndicator.CORRUPT; }
-	@Override public String toString() { return "Chefe"; }
-	@Override public String name() { return "Chefe"; }
-	@Override public String desc() { return "Muito mais resistente. Deixa um item raro."; }
+	@Override public String toString() { return Tr.t("Boss"); }
+	@Override public String name() { return Tr.t("Boss"); }
+	@Override public String desc() { return Tr.t("Much tougher. Drops a rare item."); }
 
 	@Override
 	public void fx(boolean on) {
@@ -71,12 +72,12 @@ public class MiniBoss extends Buff {
 		for (Item drop : new Item[]{item, new Fragments().quantity(fragments)}) {
 			Dungeon.level.drop(drop, cell).sprite.drop();
 		}
-		GLog.p("O chefe deixou um item raro!");
+		GLog.p(Tr.t("The boss dropped a rare item!"));
 		//missão do Grande Cajado: o núcleo cai das cavernas em diante (ou do próximo, se o das cavernas já morreu)
 		if (Dungeon.depth > 10 && Villager.staffQuestActive(Dungeon.hero)
 				&& Dungeon.hero.belongings.getItem(ArcaneCore.class) == null) {
 			Dungeon.level.drop(new ArcaneCore(), cell).sprite.drop();
-			GLog.p("O chefe deixou cair um Núcleo Arcano!");
+			GLog.p(Tr.t("The boss dropped an Arcane Core!"));
 		}
 	}
 

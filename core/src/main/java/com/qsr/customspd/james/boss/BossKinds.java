@@ -1,5 +1,6 @@
 package com.qsr.customspd.james.boss;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Assets;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Actor;
@@ -47,11 +48,11 @@ public class BossKinds {
 	public static class LizardKing extends BossMob {
 		{ spriteClass = BossSprites.Lizard.class; }
 		private int diveCd = 6, floodCd = 9;
-		@Override public String name() { return "Rei Lagarto"; }
-		@Override public String description() { return "Mergulha nos lagos para se curar. Cada alavanca seca o lago do seu canto por um tempo."; }
-		@Override public String hint() { return "O Rei Lagarto mergulha nos lagos para se curar. Puxe a alavanca do canto daquele lago para secá-lo. A água volta depois de um tempo."; }
-		@Override public String hint2() { return "O Rei Lagarto abriu os canos: o lado seco onde você está vai inundar!"; }
-		@Override public String hint3() { return "O Rei Lagarto começa a saltar! Saia da casa marcada."; }
+		@Override public String name() { return Tr.t("Lizard King"); }
+		@Override public String description() { return Tr.t("Dives into the lakes to heal. Each lever drains the lake in its corner for a while."); }
+		@Override public String hint() { return Tr.t("The Lizard King dives into the lakes to heal. Pull the lever in that lake's corner to drain it. The water returns after a while."); }
+		@Override public String hint2() { return Tr.t("The Lizard King opened the pipes: the dry side you are standing on is about to flood!"); }
+		@Override public String hint3() { return Tr.t("The Lizard King starts leaping! Get off the marked tile."); }
 		@Override protected boolean threePhases() { return true; }
 		@Override protected float takenMul(Object src) { return Dungeon.level.water[pos] ? 0.6f : 1f; }
 		@Override
@@ -75,7 +76,7 @@ public class BossKinds {
 					blink(best);
 					CellEmitter.get(best).burst(Speck.factory(Speck.STEAM), 6);
 					Sample.INSTANCE.play(Assets.Sounds.WATER);
-					GLog.w("O Rei Lagarto mergulha no lago para se curar!");
+					GLog.w(Tr.t("The Lizard King dives into the lake to heal!"));
 					return true;
 				}
 			}
@@ -86,7 +87,7 @@ public class BossKinds {
 				if (q >= 0) {
 					floodCd = 10;
 					mark(f.poolOf(q), FLOOD);
-					GLog.w("Os canos rangem: aquele lago vai encher de novo!");
+					GLog.w(Tr.t("The pipes creak: that lake is about to fill up again!"));
 					return true;
 				}
 			}
@@ -94,7 +95,7 @@ public class BossKinds {
 				ArrayList<Integer> c = new ArrayList<>();
 				c.add(hero());
 				mark(c, LEAP);
-				GLog.w("O Rei Lagarto se prepara para saltar!");
+				GLog.w(Tr.t("The Lizard King gets ready to leap!"));
 				return true;
 			}
 			return false;
@@ -119,11 +120,11 @@ public class BossKinds {
 		{ spriteClass = BossSprites.DarkMimic.class; }
 		public boolean hidden = false;
 		private int hideTurns = 0;
-		@Override public String name() { return hidden ? "Baú" : "Mímico Sombrio"; }
-		@Override public String description() { return hidden ? "Um baú comum... será? Repare se ele respira." : "Esconde-se entre os baús das celas e cospe moedas."; }
-		@Override public String hint() { return "O Mímico Sombrio se esconde entre os baús das celas. Repare qual baú solta vapor e toque nele."; }
-		@Override public String hint2() { return "Ele se esconde mais rápido e as moedas agora espalham!"; }
-		@Override public String hint3() { return "Os baús falsos estão ganhando vida!"; }
+		@Override public String name() { return hidden ? Tr.t("Chest") : Tr.t("Shadow Mimic"); }
+		@Override public String description() { return hidden ? Tr.t("An ordinary chest... or is it? Watch whether it breathes.") : Tr.t("Hides among the chests in the cells and spits coins."); }
+		@Override public String hint() { return Tr.t("The Shadow Mimic hides among the chests in the cells. Notice which chest lets out steam and tap it."); }
+		@Override public String hint2() { return Tr.t("It hides faster and its coins now scatter!"); }
+		@Override public String hint3() { return Tr.t("The fake chests are coming to life!"); }
 		@Override protected boolean threePhases() { return true; }
 		/** lugar ao lado de um baú longe do herói */
 		int hideSpot() {
@@ -172,14 +173,14 @@ public class BossKinds {
 			alignment = Alignment.NEUTRAL;
 			if (sprite != null) sprite.alpha(0.85f);
 			if (sprite instanceof CharSprite) sprite.idle();
-			GLog.w("O Mímico Sombrio sumiu entre os baús...");
+			GLog.w(Tr.t("The Shadow Mimic vanished among the chests..."));
 		}
 		void reveal(boolean caught) {
 			hidden = false;
 			alignment = Alignment.ENEMY;
 			if (sprite != null) sprite.alpha(1f);
 			if (caught) {
-				GLog.p("Achou! Era o Mímico Sombrio!");
+				GLog.p(Tr.t("Found it! It was the Shadow Mimic!"));
 				super.damage(Dungeon.hero.damageRoll(), Dungeon.hero);
 			}
 		}
@@ -225,23 +226,23 @@ public class BossKinds {
 	public static class DeepWyrm extends BossMob {
 		{ spriteClass = BossSprites.Wyrm.class; flying = true; properties.add(Property.FIERY); }
 		private int tired = 0;
-		@Override public String name() { return "Dragão das Profundezas"; }
-		@Override public String description() { return "Voa e sopra fogo. Depois do sopro, pousa cansado num dos ninhos."; }
-		@Override public String hint() { return "Esconda-se atrás das colunas quando ele inspirar. Depois do sopro ele pousa cansado num ninho: corra até lá e ataque."; }
-		@Override public String hint2() { return "O fogo agora quebra as colunas!"; }
-		@Override public String hint3() { return "O teto da caverna começa a desabar!"; }
+		@Override public String name() { return Tr.t("Dragon of the Depths"); }
+		@Override public String description() { return Tr.t("Flies and breathes fire. After its breath, it lands tired in one of the nests."); }
+		@Override public String hint() { return Tr.t("Hide behind the columns when it inhales. After its breath it lands tired in a nest: run there and attack."); }
+		@Override public String hint2() { return Tr.t("The fire now breaks the columns!"); }
+		@Override public String hint3() { return Tr.t("The cave ceiling starts to collapse!"); }
 		@Override protected boolean threePhases() { return true; }
 		@Override protected float takenMul(Object src) { return tired > 0 ? 2f : 0.6f; }
 		@Override
 		protected boolean special() {
 			if (tired > 0) {
 				tired--;
-				if (sprite != null) sprite.showStatus(CharSprite.POSITIVE, "cansado");
+				if (sprite != null) sprite.showStatus(CharSprite.POSITIVE, Tr.t("tired"));
 				return true;
 			}
 			if (turn % 5 == 0 && heroInReach(7)) {
 				mark(cone(this, hero(), 7), BREATH);
-				GLog.w("O dragão enche o peito de fogo!");
+				GLog.w(Tr.t("The dragon fills its chest with fire!"));
 				return true;
 			}
 			return false;
@@ -275,7 +276,7 @@ public class BossKinds {
 					if (land >= 0) blink(land);
 				}
 			}
-			GLog.p("O dragão pousou cansado no ninho!");
+			GLog.p(Tr.t("The dragon landed tired in the nest!"));
 			tired = 3;
 		}
 		@Override public void storeInBundle(Bundle b) { super.storeInBundle(b); b.put("tired", tired); }
@@ -285,11 +286,11 @@ public class BossKinds {
 	public static class WarMachine extends BossMob {
 		{ spriteClass = BossSprites.Tank.class; properties.add(Property.INORGANIC); baseSpeed = 0.75f; }
 		private int exposed = 0, socketCd = 0;
-		@Override public String name() { return "Máquina de Guerra"; }
-		@Override public String description() { return "Ligada a uma tomada de vapor, fica blindada e se conserta. Desligue a tomada e ataque enquanto ela trava ou recarrega o canhão."; }
-		@Override public String hint() { return "A Máquina de Guerra se liga nas tomadas de vapor dos cantos e fica blindada. Atravesse a garagem, desligue a tomada acesa e bata enquanto ela trava."; }
-		@Override public String hint2() { return "Os tiros agora derrubam as paredes e soltam pedras do teto!"; }
-		@Override public String hint3() { return "Duas tomadas acendem ao mesmo tempo!"; }
+		@Override public String name() { return Tr.t("War Machine"); }
+		@Override public String description() { return Tr.t("Connected to a steam outlet, it is armored and repairs itself. Shut off the outlet and attack while it jams or reloads its cannon."); }
+		@Override public String hint() { return Tr.t("The War Machine connects to the steam outlets in the corners and becomes armored. Cross the garage, shut off the lit outlet and strike while it jams."); }
+		@Override public String hint2() { return Tr.t("Its shots now knock down walls and shake rocks loose from the ceiling!"); }
+		@Override public String hint3() { return Tr.t("Two outlets light up at the same time!"); }
 		@Override protected boolean threePhases() { return true; }
 		boolean charged() {
 			BossFloor f = floor();
@@ -306,15 +307,15 @@ public class BossKinds {
 			for (Props.Prop p : f.props(Props.Socket.class)) if (!p.on) off.add(p);
 			off.sort((x, y) -> Dungeon.level.distance(y.pos, hero()) - Dungeon.level.distance(x.pos, hero()));
 			for (int i = 0; i < n && i < off.size(); i++) ((Props.Socket) off.get(i)).turnOn();
-			if (!off.isEmpty()) GLog.w("Uma tomada de vapor acende: a Máquina de Guerra está blindada!");
+			if (!off.isEmpty()) GLog.w(Tr.t("A steam outlet lights up: the War Machine is armored!"));
 		}
 		/** uma tomada foi desligada: a máquina trava */
 		public void overload() {
 			exposed = 3;
 			socketCd = phase >= 3 ? 5 : 7;
 			Buff.prolong(this, Paralysis.class, 2f);
-			if (sprite != null) sprite.showStatus(CharSprite.POSITIVE, "sobrecarga");
-			GLog.p("A Máquina de Guerra perdeu o vapor e travou!");
+			if (sprite != null) sprite.showStatus(CharSprite.POSITIVE, Tr.t("overload"));
+			GLog.p(Tr.t("The War Machine lost its steam and jammed!"));
 		}
 		@Override
 		protected boolean special() {
@@ -326,12 +327,12 @@ public class BossKinds {
 			}
 			if (exposed > 0) {
 				exposed--;
-				if (sprite != null) sprite.showStatus(CharSprite.POSITIVE, "recarregando");
+				if (sprite != null) sprite.showStatus(CharSprite.POSITIVE, Tr.t("reloading"));
 				return true;
 			}
 			if (turn % 4 == 0 && heroInReach(9)) {
 				mark(around(hero(), true), CANNON);
-				GLog.w("O canhão mira em você!");
+				GLog.w(Tr.t("The cannon is aiming at you!"));
 				return true;
 			}
 			return false;
@@ -373,11 +374,11 @@ public class BossKinds {
 
 	public static class DarkLord extends BossMob {
 		{ spriteClass = BossSprites.Werebat.class; flying = true; }
-		@Override public String name() { return "Senhor das Trevas"; }
-		@Override public String description() { return "As trevas o protegem. Perto de um braseiro aceso, ele sangra."; }
-		@Override public String hint() { return "Só perto de um braseiro aceso o Senhor das Trevas se fere. Os braseiros apagam sozinhos e ele apaga o mais perto dele: corra pela catedral reacendendo."; }
-		@Override public String hint2() { return "O Senhor das Trevas chama os morcegos!"; }
-		@Override public String hint3() { return "O frio da catedral aumenta: os braseiros duram metade do tempo!"; }
+		@Override public String name() { return Tr.t("Lord of Darkness"); }
+		@Override public String description() { return Tr.t("Darkness protects him. Near a lit brazier, he bleeds."); }
+		@Override public String hint() { return Tr.t("The Lord of Darkness can only be hurt near a lit brazier. The braziers go out on their own and he snuffs the one closest to him: run through the cathedral relighting them."); }
+		@Override public String hint2() { return Tr.t("The Lord of Darkness calls the bats!"); }
+		@Override public String hint3() { return Tr.t("The cathedral grows colder: the braziers last half as long!"); }
 		@Override protected boolean threePhases() { return true; }
 		boolean lit() {
 			BossFloor f = floor();
@@ -433,23 +434,23 @@ public class BossKinds {
 	public static class RedDragon extends BossMob {
 		{ spriteClass = BossSprites.RedDragon.class; properties.add(Property.FIERY); }
 		private int cooled = 0;
-		@Override public String name() { return "Dragão Vermelho"; }
-		@Override public String description() { return "Escamas em brasa. Na água elas esfriam e amolecem."; }
-		@Override public String hint() { return "Atraia o Dragão Vermelho para a água: só com as escamas frias ele sente os golpes. A água seca a cada fase."; }
-		@Override public String hint2() { return "O calor secou o lago do meio! Sobraram as poças dos cantos."; }
-		@Override public String hint3() { return "Mais duas poças secaram!"; }
+		@Override public String name() { return Tr.t("Red Dragon"); }
+		@Override public String description() { return Tr.t("Its scales are red-hot. In water they cool down and soften."); }
+		@Override public String hint() { return Tr.t("Lure the Red Dragon into the water: it only feels your blows while its scales are cold. Water dries up with each phase."); }
+		@Override public String hint2() { return Tr.t("The heat dried up the middle lake! Only the pools in the corners remain."); }
+		@Override public String hint3() { return Tr.t("Two more pools dried up!"); }
 		@Override protected boolean threePhases() { return true; }
 		@Override protected float takenMul(Object src) { return cooled > 0 ? 1.3f : 0.4f; }
 		@Override
 		protected boolean special() {
 			if (Dungeon.level.water[pos]) {
-				if (cooled == 0) GLog.p("As escamas do dragão esfriaram!");
+				if (cooled == 0) GLog.p(Tr.t("The dragon's scales have cooled!"));
 				cooled = 4;
 				CellEmitter.get(pos).burst(Speck.factory(Speck.STEAM), 6);
 			} else if (cooled > 0) cooled--;
 			if (turn % 5 == 0 && heroInReach(7)) {
 				mark(cone(this, hero(), 6), BREATH);
-				GLog.w("O Dragão Vermelho prepara o sopro!");
+				GLog.w(Tr.t("The Red Dragon prepares its breath!"));
 				return true;
 			}
 			return false;
@@ -484,11 +485,11 @@ public class BossKinds {
 	public static class DiamondKing extends BossMob {
 		{ spriteClass = BossSprites.DiamondKing.class; properties.add(Property.INORGANIC); }
 		private int cracked = 0;
-		@Override public String name() { return "Rei de Diamante"; }
-		@Override public String description() { return "Armadura de diamante. Ao investir contra um cristal, ela racha."; }
-		@Override public String hint() { return "Fique atrás de um cristal: quando o Rei investir e bater nele, a armadura racha. Cada cristal quebrado nasce de novo do outro lado do salão."; }
-		@Override public String hint2() { return "O Rei de Diamante investe mais rápido!"; }
-		@Override public String hint3() { return "O Rei não para mais quando erra a investida!"; }
+		@Override public String name() { return Tr.t("Diamond King"); }
+		@Override public String description() { return Tr.t("Diamond armor. It cracks when he charges into a crystal."); }
+		@Override public String hint() { return Tr.t("Stand behind a crystal: when the King charges and hits it, his armor cracks. Each broken crystal grows back on the other side of the hall."); }
+		@Override public String hint2() { return Tr.t("The Diamond King charges faster!"); }
+		@Override public String hint3() { return Tr.t("The King no longer stops when his charge misses!"); }
 		@Override protected boolean threePhases() { return true; }
 		@Override protected float takenMul(Object src) { return cracked > 0 ? 1.5f : 0.3f; }
 		@Override
@@ -500,7 +501,7 @@ public class BossKinds {
 				for (int c : b.subPath(1, Math.min(11, b.dist))) { if (Dungeon.level.solid[c]) break; path.add(c); }
 				if (path.isEmpty()) return false;
 				mark(path, CHARGE);
-				GLog.w("O Rei de Diamante vai investir!");
+				GLog.w(Tr.t("The Diamond King is about to charge!"));
 				return true;
 			}
 			return false;
@@ -519,7 +520,7 @@ public class BossKinds {
 			k.HP = k.HT = 10 + tier * 10;
 			f.addProp(k, best);
 			CellEmitter.get(best).burst(Speck.factory(Speck.ROCK), 8);
-			GLog.i("Um cristal novo brota do outro lado do salão.");
+			GLog.i(Tr.t("A new crystal sprouts on the other side of the hall."));
 		}
 		@Override
 		protected void resolve(int type, ArrayList<Integer> cells) {
@@ -542,7 +543,7 @@ public class BossKinds {
 				hitChar.die(this);
 				cracked = 6;
 				Buff.prolong(this, Paralysis.class, 2f);
-				GLog.p("O cristal se partiu e a armadura do Rei rachou!");
+				GLog.p(Tr.t("The crystal shattered and the King's armor cracked!"));
 				regrow();
 			} else if (hitChar != null && hitChar.alignment != alignment) {
 				ArrayList<Integer> c = new ArrayList<>();
@@ -559,11 +560,11 @@ public class BossKinds {
 
 	public static class FurnaceDemon extends BossMob {
 		{ spriteClass = BossSprites.FurnaceDemon.class; properties.add(Property.FIERY); properties.add(Property.DEMONIC); }
-		@Override public String name() { return "Demônio da Fornalha"; }
-		@Override public String description() { return "Fornalhas acesas o curam, e cada uma o deixa mais forte."; }
-		@Override public String hint() { return "Cada válvula apaga a fornalha do outro lado da fundição, e ela reacende em 20 turnos. Apague todas e ataque."; }
-		@Override public String hint2() { return "O chão em volta do demônio pega fogo!"; }
-		@Override public String hint3() { return "As fornalhas acesas cospem brasas em volta!"; }
+		@Override public String name() { return Tr.t("Furnace Demon"); }
+		@Override public String description() { return Tr.t("Lit furnaces heal it, and each one makes it stronger."); }
+		@Override public String hint() { return Tr.t("Each valve puts out the furnace on the other side of the foundry, and it relights in 20 turns. Put them all out and attack."); }
+		@Override public String hint2() { return Tr.t("The ground around the demon catches fire!"); }
+		@Override public String hint3() { return Tr.t("The lit furnaces spit embers all around!"); }
 		@Override protected boolean threePhases() { return true; }
 		int lit() {
 			BossFloor f = floor();
@@ -601,11 +602,11 @@ public class BossKinds {
 	public static class DemonLord extends BossMob {
 		{ spriteClass = BossSprites.DemonLord.class; properties.add(Property.DEMONIC); properties.add(Property.FIERY); }
 		private int[] gates = null;
-		@Override public String name() { return "Lorde Demônio"; }
-		@Override public String description() { return "Os portais o protegem. Feche todos para poder feri-lo."; }
-		@Override public String hint() { return "Cada portal fica numa ilha. Enquanto houver portal aberto, o Lorde Demônio quase não sente os golpes. A lava sobe a cada fase."; }
-		@Override public String hint2() { return "A lava sobe: as ilhas estão encolhendo!"; }
-		@Override public String hint3() { return "Um portal se abriu de novo, e a lava sobe mais!"; }
+		@Override public String name() { return Tr.t("Demon Lord"); }
+		@Override public String description() { return Tr.t("The portals protect him. Close them all to be able to hurt him."); }
+		@Override public String hint() { return Tr.t("Each portal is on an island. While any portal is open, the Demon Lord barely feels your blows. The lava rises with each phase."); }
+		@Override public String hint2() { return Tr.t("The lava rises: the islands are shrinking!"); }
+		@Override public String hint3() { return Tr.t("A portal has opened again, and the lava rises further!"); }
 		@Override protected boolean threePhases() { return true; }
 		boolean shielded() {
 			BossFloor f = floor();
@@ -665,11 +666,11 @@ public class BossKinds {
 		public boolean shard = false;
 		private boolean split = false;
 		private int mergeIn = 0;
-		@Override public String name() { return shard ? "Fragmento de Fogo" : "Elemental de Fogo"; }
-		@Override public String description() { return "Se divide em quatro. Se algum sobreviver, eles voltam a se juntar."; }
-		@Override public String hint() { return "Ele se divide em 4 e os fragmentos tentam se juntar de novo. Enquanto você estiver no círculo do meio, eles não conseguem."; }
-		@Override public String hint2() { return "O Elemental se dividiu! Fique no círculo do meio e mate os fragmentos."; }
-		@Override public String hint3() { return "O Elemental queima tudo em volta dele!"; }
+		@Override public String name() { return shard ? Tr.t("Fire Fragment") : Tr.t("Fire Elemental"); }
+		@Override public String description() { return Tr.t("Splits into four. If any of them survives, they join together again."); }
+		@Override public String hint() { return Tr.t("It splits into 4 and the fragments try to join again. While you stand in the middle circle, they can't."); }
+		@Override public String hint2() { return Tr.t("The Elemental has split! Stay in the middle circle and kill the fragments."); }
+		@Override public String hint3() { return Tr.t("The Elemental burns everything around it!"); }
 		@Override protected boolean threePhases() { return !shard; }
 		boolean heroHoldsCenter() {
 			BossFloor f = floor();
@@ -698,7 +699,7 @@ public class BossKinds {
 		@Override
 		protected boolean special() {
 			if (split && !shard && mergeIn > 0 && heroHoldsCenter()) {
-				if (turn % 4 == 0) GLog.p("Você segura o círculo: os fragmentos não conseguem se juntar!");
+				if (turn % 4 == 0) GLog.p(Tr.t("You hold the circle: the fragments can't join together!"));
 			} else if (split && !shard && mergeIn > 0 && --mergeIn == 0) {
 				int total = HP;
 				for (Mob m : Dungeon.level.mobs.toArray(new Mob[0])) {
@@ -710,7 +711,7 @@ public class BossKinds {
 				}
 				if (total > HP) {
 					HP = Math.min(HT, Math.round(total * 1.2f));
-					GLog.n("Os fragmentos se juntaram de novo!");
+					GLog.n(Tr.t("The fragments joined together again!"));
 					CellEmitter.get(pos).burst(FlameParticle.FACTORY, 20);
 					split = false;
 					phase2 = HP <= HT / 2;
@@ -736,11 +737,11 @@ public class BossKinds {
 	public static class TrollKnight extends BossMob {
 		{ spriteClass = BossSprites.TrollKnight.class; }
 		private int grown = 0;
-		@Override public String name() { return "Cavaleiro Troll"; }
-		@Override public String description() { return "Regenera muito rápido, a não ser que esteja queimando. Na água o fogo apaga."; }
-		@Override public String hint() { return "Atraia o Cavaleiro Troll para as fogueiras das cabeceiras: queimando, ele não se cura. Não deixe a luta parar perto da água."; }
-		@Override public String hint2() { return "O Cavaleiro Troll agora arremessa você para longe, e corre para a água quando pega fogo!"; }
-		@Override public String hint3() { return "O fogo se espalha pela ponte!"; }
+		@Override public String name() { return Tr.t("Troll Knight"); }
+		@Override public String description() { return Tr.t("Regenerates very quickly, unless it is burning. Water puts out the fire."); }
+		@Override public String hint() { return Tr.t("Lure the Troll Knight to the bonfires at the ends of the bridge: while burning, he doesn't heal. Don't let the fight settle near the water."); }
+		@Override public String hint2() { return Tr.t("The Troll Knight now throws you far away, and runs to the water when he catches fire!"); }
+		@Override public String hint3() { return Tr.t("The fire spreads across the bridge!"); }
 		@Override protected boolean threePhases() { return true; }
 		@Override protected float takenMul(Object src) { return buff(Burning.class) != null ? 1.3f : 1f; }
 		@Override
@@ -764,7 +765,7 @@ public class BossKinds {
 					if (best < 0 || Dungeon.level.distance(c, pos) < Dungeon.level.distance(best, pos)) best = c;
 				}
 				if (best >= 0 && getCloser(best)) {
-					if (turn % 3 == 0) GLog.w("O troll corre para a água para apagar o fogo!");
+					if (turn % 3 == 0) GLog.w(Tr.t("The troll runs to the water to put out the fire!"));
 					return true;
 				}
 			}
@@ -783,11 +784,11 @@ public class BossKinds {
 	public static class FireWitch extends BossMob {
 		{ spriteClass = BossSprites.FireWitch.class; properties.add(Property.FIERY); }
 		private int[] marks = null;
-		@Override public String name() { return "Bruxa do Fogo"; }
-		@Override public String description() { return "Atira bolas de fogo e salta entre os círculos mágicos."; }
-		@Override public String hint() { return "Toque nos círculos mágicos atrás das estantes para apagá-los: sem eles a Bruxa não foge. O fogo queima as estantes e abre caminho, para você e para ela."; }
-		@Override public String hint2() { return "As bolas de fogo agora explodem!"; }
-		@Override public String hint3() { return "Dois círculos mágicos voltaram a brilhar!"; }
+		@Override public String name() { return Tr.t("Fire Witch"); }
+		@Override public String description() { return Tr.t("Throws fireballs and jumps between the magic circles."); }
+		@Override public String hint() { return Tr.t("Tap the magic circles behind the bookshelves to erase them: without them the Witch can't escape. Fire burns the bookshelves and opens the way, for you and for her."); }
+		@Override public String hint2() { return Tr.t("The fireballs now explode!"); }
+		@Override public String hint3() { return Tr.t("Two magic circles are glowing again!"); }
 		@Override protected boolean threePhases() { return true; }
 		@Override
 		protected boolean special() {
@@ -834,11 +835,11 @@ public class BossKinds {
 
 	public static class SpiderQueen extends BossMob {
 		{ spriteClass = BossSprites.SpiderQueen.class; }
-		@Override public String name() { return "Rainha Aranha"; }
-		@Override public String description() { return "Mãe da colmeia. Os casulos a protegem e a curam."; }
-		@Override public String hint() { return "Enquanto houver casulos, a Rainha se cura e leva metade do dano. Rasgue os casulos antes que eclodam: ela põe ovos novos de tempos em tempos."; }
-		@Override public String hint2() { return "A Rainha cospe teia! Teia prende quem pisa nela."; }
-		@Override public String hint3() { return "A Rainha põe ovos mais depressa!"; }
+		@Override public String name() { return Tr.t("Spider Queen"); }
+		@Override public String description() { return Tr.t("Mother of the hive. The cocoons protect and heal her."); }
+		@Override public String hint() { return Tr.t("While there are cocoons, the Queen heals and takes half damage. Tear the cocoons before they hatch: she lays new eggs from time to time."); }
+		@Override public String hint2() { return Tr.t("The Queen spits webs! Webs trap anyone who steps on them."); }
+		@Override public String hint3() { return Tr.t("The Queen lays eggs faster!"); }
 		@Override protected boolean threePhases() { return true; }
 		int cocoons() {
 			int n = 0;
@@ -861,7 +862,7 @@ public class BossKinds {
 			o.HP = o.HT = 6 + tier * 10;
 			f.addProp(o, best);
 			CellEmitter.get(best).burst(Speck.factory(Speck.DUST), 8);
-			GLog.w("A Rainha pôs um ovo num canto do ninho!");
+			GLog.w(Tr.t("The Queen laid an egg in a corner of the nest!"));
 		}
 		@Override
 		protected boolean special() {
@@ -876,7 +877,7 @@ public class BossKinds {
 					if (c == hero() || Random.Int(2) == 0) GameScene.add(Blob.seed(c, 15, com.qsr.customspd.actors.blobs.Web.class));
 				}
 				Sample.INSTANCE.play(Assets.Sounds.MISS);
-				GLog.w("A Rainha cuspiu teia em você!");
+				GLog.w(Tr.t("The Queen spat a web at you!"));
 				return true;
 			}
 			return false;
@@ -887,23 +888,23 @@ public class BossKinds {
 	public static class Rasgador extends BossMob {
 		{ spriteClass = BossSprites.Rasgador.class; properties.add(Property.DEMONIC); }
 		private int dizzy = 0;
-		@Override public String name() { return "Rasgador Ancestral"; }
-		@Override public String description() { return "O primeiro dos rasgadores do abismo. Salta de longe e cai com tudo."; }
-		@Override public String hint() { return "O Rasgador salta sobre a área marcada em vermelho: saia dela! Depois do salto ele fica tonto e leva muito mais dano."; }
-		@Override public String hint2() { return "O Rasgador salta mais vezes!"; }
-		@Override public String hint3() { return "O Rasgador quase não fica mais tonto!"; }
+		@Override public String name() { return Tr.t("Ancestral Ripper"); }
+		@Override public String description() { return Tr.t("The first of the rippers of the abyss. Leaps from afar and lands with full force."); }
+		@Override public String hint() { return Tr.t("The Ripper leaps onto the area marked in red: get out of it! After the leap it is dizzy and takes much more damage."); }
+		@Override public String hint2() { return Tr.t("The Ripper leaps more often!"); }
+		@Override public String hint3() { return Tr.t("The Ripper barely gets dizzy anymore!"); }
 		@Override protected boolean threePhases() { return true; }
 		@Override protected float takenMul(Object src) { return dizzy > 0 ? 1.8f : 0.6f; }
 		@Override
 		protected boolean special() {
 			if (dizzy > 0) {
 				dizzy--;
-				if (sprite != null) sprite.showStatus(CharSprite.POSITIVE, "tonto");
+				if (sprite != null) sprite.showStatus(CharSprite.POSITIVE, Tr.t("dizzy"));
 				return true;
 			}
 			if (turn % (phase2 ? 3 : 5) == 0 && Dungeon.level.distance(pos, hero()) >= 2 && heroInReach(9)) {
 				mark(around(hero(), true), LEAP);
-				GLog.w("O Rasgador se prepara para saltar!");
+				GLog.w(Tr.t("The Ripper gets ready to leap!"));
 				return true;
 			}
 			return false;
@@ -929,11 +930,11 @@ public class BossKinds {
 	public static class VoidEye extends BossMob {
 		{ spriteClass = BossSprites.Olho.class; flying = true; }
 		private int tired = 0;
-		@Override public String name() { return "Olho do Vazio"; }
-		@Override public String description() { return "Um olho que enxerga através do nada. O raio dele atravessa tudo, menos as colunas."; }
-		@Override public String hint() { return "O Olho mira um raio na linha marcada: saia dela ou se esconda atrás de uma coluna. Depois de disparar, ele fica fraco por um instante."; }
-		@Override public String hint2() { return "O Olho mira mais depressa!"; }
-		@Override public String hint3() { return "O Olho dispara dois raios seguidos!"; }
+		@Override public String name() { return Tr.t("Eye of the Void"); }
+		@Override public String description() { return Tr.t("An eye that sees through nothingness. Its ray pierces everything except the columns."); }
+		@Override public String hint() { return Tr.t("The Eye aims a ray along the marked line: get out of it or hide behind a column. After firing, it is weak for a moment."); }
+		@Override public String hint2() { return Tr.t("The Eye aims faster!"); }
+		@Override public String hint3() { return Tr.t("The Eye fires two rays in a row!"); }
 		@Override protected boolean threePhases() { return true; }
 		@Override protected float takenMul(Object src) { return tired > 0 ? 1.7f : 0.6f; }
 		private boolean again = false;
@@ -941,7 +942,7 @@ public class BossKinds {
 		protected boolean special() {
 			if (tired > 0) {
 				tired--;
-				if (sprite != null) sprite.showStatus(CharSprite.POSITIVE, "fraco");
+				if (sprite != null) sprite.showStatus(CharSprite.POSITIVE, Tr.t("weak"));
 				return true;
 			}
 			if ((again || turn % (phase2 ? 3 : 5) == 0) && heroInReach(10)) {
@@ -949,7 +950,7 @@ public class BossKinds {
 				ArrayList<Integer> l = line(hero(), 14);
 				if (l.isEmpty()) return false;
 				mark(l, BURST);
-				GLog.w("O Olho do Vazio vai disparar!");
+				GLog.w(Tr.t("The Eye of the Void is about to fire!"));
 				return true;
 			}
 			return false;
@@ -970,11 +971,11 @@ public class BossKinds {
 	public static class Prototype extends BossMob {
 		{ spriteClass = BossSprites.Prototipo.class; properties.add(Property.INORGANIC); immunities.add(com.qsr.customspd.actors.blobs.ToxicGas.class); baseSpeed = 0.8f; }
 		private int open = 0;
-		@Override public String name() { return "Protótipo DM-X"; }
-		@Override public String description() { return "Máquina experimental do laboratório. A blindagem abre quando ela solta o gás."; }
-		@Override public String hint() { return "O Protótipo solta gás tóxico em volta de si. Afaste-se do gás e ataque logo depois: com as aberturas expostas ele leva muito mais dano."; }
-		@Override public String hint2() { return "O Protótipo solta gás mais vezes!"; }
-		@Override public String hint3() { return "O gás do Protótipo se espalha mais!"; }
+		@Override public String name() { return Tr.t("DM-X Prototype"); }
+		@Override public String description() { return Tr.t("An experimental machine from the laboratory. Its plating opens when it releases gas."); }
+		@Override public String hint() { return Tr.t("The Prototype releases toxic gas around itself. Get away from the gas and attack right after: with its vents exposed it takes much more damage."); }
+		@Override public String hint2() { return Tr.t("The Prototype releases gas more often!"); }
+		@Override public String hint3() { return Tr.t("The Prototype's gas spreads farther!"); }
 		@Override protected boolean threePhases() { return true; }
 		@Override protected float takenMul(Object src) { return open > 0 ? 1.8f : 0.5f; }
 		@Override
@@ -984,7 +985,7 @@ public class BossKinds {
 				GameScene.add(Blob.seed(pos, (phase >= 3 ? 400 : 250) + tier * 30, com.qsr.customspd.actors.blobs.ToxicGas.class));
 				if (sprite != null) sprite.zap(pos);
 				Sample.INSTANCE.play(Assets.Sounds.GAS);
-				GLog.w("O Protótipo soltou gás! As aberturas estão expostas.");
+				GLog.w(Tr.t("The Prototype released gas! Its vents are exposed."));
 				open = 4;
 				return true;
 			}
@@ -1005,7 +1006,7 @@ public class BossKinds {
 			h.defenseSkill = 4 + tier * 4;
 			return h;
 		}
-		@Override public String name() { return "Filhote de aranha"; }
+		@Override public String name() { return Tr.t("Spiderling"); }
 		@Override public int damageRoll() { return Random.NormalIntRange(1 + tier * 3, 4 + tier * 6); }
 		@Override public int attackSkill(Char target) { return 10 + tier * 6; }
 		@Override public int drRoll() { return Random.NormalIntRange(0, 1 + tier * 2); }
@@ -1020,11 +1021,11 @@ public class BossKinds {
 	public static class RatBeast extends BossMob {
 		{ spriteClass = BossSprites.RatBeast.class; }
 		private int hiddenTurns = 0, eating = 0, fled = 0;
-		@Override public String name() { return "Fera Ratazana"; }
-		@Override public String description() { return "Só pode ser ferida enquanto come a isca. Foge para as tocas quando se machuca."; }
-		@Override public String hint() { return "A Fera só sente dano enquanto come uma isca de carne: jogue a isca no chão e ataque enquanto ela come. Se acabar a isca, outra aparece na arena. Fique 2 turnos ao lado de uma toca para tapá-la."; }
-		@Override public String hint2() { return "A Fera chama a ninhada pelas tocas abertas!"; }
-		@Override public String hint3() { return "A Fera está furiosa e morde mais forte!"; }
+		@Override public String name() { return Tr.t("Rat Beast"); }
+		@Override public String description() { return Tr.t("It can only be hurt while eating the bait. Flees to the burrows when wounded."); }
+		@Override public String hint() { return Tr.t("The Beast only takes damage while eating meat bait: throw the bait on the ground and attack while it eats. If you run out, more bait appears in the arena. Stay next to a burrow for 2 turns to plug it."); }
+		@Override public String hint2() { return Tr.t("The Beast calls its brood through the open burrows!"); }
+		@Override public String hint3() { return Tr.t("The Beast is furious and bites harder!"); }
 		@Override protected boolean threePhases() { return true; }
 		@Override protected float damageMul() { return phase >= 3 ? 1.3f : 1f; }
 		private int plugCell = -1, plugTurns = 0;
@@ -1042,7 +1043,7 @@ public class BossKinds {
 			GameScene.updateMap(near);
 			CellEmitter.get(near).burst(Speck.factory(Speck.ROCK), 8);
 			Sample.INSTANCE.play(Assets.Sounds.ROCKS);
-			GLog.p("Você tapou uma toca! Faltam " + f.burrows.size() + ".");
+			GLog.p(Tr.t("You plugged a burrow! Remaining: ") + f.burrows.size() + ".");
 			plugCell = -1;
 			plugTurns = 0;
 		}
@@ -1070,7 +1071,7 @@ public class BossKinds {
 			hiddenTurns = 5;
 			invisible++;
 			if (sprite != null) sprite.visible = false;
-			GLog.w("A Fera fugiu para uma toca!");
+			GLog.w(Tr.t("The Beast fled into a burrow!"));
 		}
 		@Override
 		protected boolean special() {
@@ -1085,14 +1086,14 @@ public class BossKinds {
 						if (Actor.findChar(c) == null) blink(c);
 					}
 					if (sprite != null) sprite.visible = true;
-					GLog.w("A Fera saiu de outra toca!");
+					GLog.w(Tr.t("The Beast came out of another burrow!"));
 				}
 				return true;
 			}
 			if (eating > 0) {
 				eating--;
 				if (eating == 0) checkFlee();
-				else if (sprite != null) sprite.showStatus(CharSprite.POSITIVE, "comendo");
+				else if (sprite != null) sprite.showStatus(CharSprite.POSITIVE, Tr.t("eating"));
 				return true;
 			}
 			Heap bait = null;
@@ -1102,7 +1103,7 @@ public class BossKinds {
 				int c = randomFloor(2);
 				if (c >= 0) {
 					Dungeon.level.drop(new ArenaStuff.Bait(), c).sprite.drop();
-					GLog.p("Uma isca de carne caiu na arena!");
+					GLog.p(Tr.t("Some meat bait fell into the arena!"));
 				}
 			}
 			if (bait != null) {
@@ -1110,7 +1111,7 @@ public class BossKinds {
 					bait.pickUp();
 					if (bait.isEmpty()) bait.destroy();
 					eating = 5;
-					GLog.p("A Fera está comendo a isca! Ataque agora.");
+					GLog.p(Tr.t("The Beast is eating the bait! Attack now."));
 					return true;
 				}
 				return getCloser(bait.pos) ? spendAndTrue() : false;
@@ -1131,10 +1132,10 @@ public class BossKinds {
 		{ spriteClass = BossSprites.Lich.class; properties.add(Property.UNDEAD); }
 		private int lives = 0;
 		@Override public String name() { return "Lich"; }
-		@Override public String description() { return "Enquanto a urna existir, ele volta da morte."; }
-		@Override public String hint() { return "Ache a urna nos cantos da cripta e quebre-a, senão o Lich sempre volta. A cada fase ele esconde a urna em outro canto."; }
-		@Override public String hint2() { return "O Lich escondeu a urna em outro lugar, e os túmulos se abrem!"; }
-		@Override public String hint3() { return "A urna mudou de lugar de novo!"; }
+		@Override public String description() { return Tr.t("As long as the urn exists, he returns from death."); }
+		@Override public String hint() { return Tr.t("Find the urn in the corners of the crypt and break it, or the Lich will always return. With each phase he hides the urn in another corner."); }
+		@Override public String hint2() { return Tr.t("The Lich hid the urn somewhere else, and the graves are opening!"); }
+		@Override public String hint3() { return Tr.t("The urn has moved again!"); }
 		@Override protected boolean threePhases() { return true; }
 		@Override
 		protected boolean special() {
@@ -1192,7 +1193,7 @@ public class BossKinds {
 				int c = freeNear(urn.pos);
 				if (c >= 0) blink(c);
 				if (sprite != null) sprite.emitter().burst(ShadowParticle.UP, 15);
-				GLog.n("O Lich se ergue de novo! Quebre a urna.");
+				GLog.n(Tr.t("The Lich rises again! Break the urn."));
 				return;
 			}
 			super.die(cause);
@@ -1204,11 +1205,11 @@ public class BossKinds {
 	public static class BedrockGolem extends BossMob {
 		{ spriteClass = BossSprites.BedrockGolem.class; properties.add(Property.INORGANIC); baseSpeed = 0.75f; }
 		private int cracked = 0;
-		@Override public String name() { return "Golem de Rocha Negra"; }
-		@Override public String description() { return "Quase nenhuma arma o arranha... a não ser que o teto caia sobre ele."; }
-		@Override public String hint() { return "Leve o Golem para baixo do teto rachado: as pedras quebram a casca dele. O teto racha em outros lugares a cada fase."; }
-		@Override public String hint2() { return "O teto racha em novos lugares!"; }
-		@Override public String hint3() { return "A mina treme: pedras caem perto de você!"; }
+		@Override public String name() { return Tr.t("Black Rock Golem"); }
+		@Override public String description() { return Tr.t("Almost no weapon can scratch it... unless the ceiling falls on it."); }
+		@Override public String hint() { return Tr.t("Lead the Golem under the cracked ceiling: the rocks break its shell. The ceiling cracks in other places with each phase."); }
+		@Override public String hint2() { return Tr.t("The ceiling cracks in new places!"); }
+		@Override public String hint3() { return Tr.t("The mine shakes: rocks fall near you!"); }
 		@Override protected boolean threePhases() { return true; }
 		@Override protected float takenMul(Object src) { return cracked > 0 ? 1.4f : 0.15f; }
 		void newCracks(int n) {
@@ -1219,11 +1220,11 @@ public class BossKinds {
 		}
 		@Override
 		protected boolean special() {
-			if (cracked > 0 && --cracked == 0) GLog.w("A casca do Golem endureceu de novo.");
+			if (cracked > 0 && --cracked == 0) GLog.w(Tr.t("The Golem's shell has hardened again."));
 			BossFloor f = floor();
 			if (f != null && f.cracks.contains(pos)) {
 				mark(around(pos, true), CEILING);
-				GLog.w("O teto treme sobre o Golem!");
+				GLog.w(Tr.t("The ceiling trembles above the Golem!"));
 				return false;
 			}
 			if (f != null && f.cracks.isEmpty()) newCracks(3);
@@ -1240,8 +1241,8 @@ public class BossKinds {
 			hit(cells, 1f, false);
 			if (cells.contains(pos)) {
 				cracked = 8;
-				if (sprite != null) sprite.showStatus(CharSprite.POSITIVE, "rachou!");
-				GLog.p("As pedras racharam a casca do Golem! Ataque agora.");
+				if (sprite != null) sprite.showStatus(CharSprite.POSITIVE, Tr.t("cracked!"));
+				GLog.p(Tr.t("The rocks cracked the Golem's shell! Attack now."));
 			}
 			if (f != null) for (int c : cells) f.removeCrack(c);
 		}
@@ -1251,11 +1252,11 @@ public class BossKinds {
 
 	public static class DwarfGeneral extends BossMob {
 		{ spriteClass = BossSprites.DwarfGeneral.class; }
-		@Override public String name() { return "General Anão"; }
-		@Override public String description() { return "Os soldados lutam pelo estandarte. Sem ele, fogem."; }
-		@Override public String hint() { return "Derrube o estandarte atrás da linha de soldados: eles fogem e o General fica exposto."; }
-		@Override public String hint2() { return "O General ergue um estandarte novo do outro lado do pátio!"; }
-		@Override public String hint3() { return "O General ergue o último estandarte e chama reforços!"; }
+		@Override public String name() { return Tr.t("Dwarf General"); }
+		@Override public String description() { return Tr.t("The soldiers fight for the banner. Without it, they flee."); }
+		@Override public String hint() { return Tr.t("Take down the banner behind the line of soldiers: they flee and the General is exposed."); }
+		@Override public String hint2() { return Tr.t("The General raises a new banner on the other side of the courtyard!"); }
+		@Override public String hint3() { return Tr.t("The General raises the last banner and calls reinforcements!"); }
 		@Override protected boolean threePhases() { return true; }
 		boolean banner() {
 			BossFloor f = floor();
@@ -1291,17 +1292,17 @@ public class BossKinds {
 	public static class DreadKnight extends BossMob {
 		{ spriteClass = BossSprites.DreadKnight.class; immunities.add(Burning.class); }
 		private int stance = 0, open = 0;
-		@Override public String name() { return "Cavaleiro Sombrio"; }
-		@Override public String description() { return "Contra-ataca quem golpeia na hora errada. O golpe pesado empurra para longe."; }
-		@Override public String hint() { return "Não ataque quando ele estiver em postura. Desvie do golpe marcado e revide. O golpe empurra, e a ponte é estreita!"; }
-		@Override public String hint2() { return "A lava fecha as laterais da ponte!"; }
-		@Override public String hint3() { return "A lava sobe mais: só o meio da ponte é seguro!"; }
+		@Override public String name() { return Tr.t("Dark Knight"); }
+		@Override public String description() { return Tr.t("Counterattacks those who strike at the wrong time. His heavy blow pushes you away."); }
+		@Override public String hint() { return Tr.t("Don't attack while he is in his stance. Dodge the marked blow and strike back. The blow pushes you, and the bridge is narrow!"); }
+		@Override public String hint2() { return Tr.t("Lava closes off the sides of the bridge!"); }
+		@Override public String hint3() { return Tr.t("The lava rises further: only the middle of the bridge is safe!"); }
 		@Override protected boolean threePhases() { return true; }
 		@Override protected float takenMul(Object src) { return open > 0 ? 2f : 0.8f; }
 		@Override
 		public void damage(int dmg, Object src) {
 			if (stance > 0 && src instanceof Char && src != this) {
-				if (sprite != null) sprite.showStatus(CharSprite.NEGATIVE, "contra-ataque!");
+				if (sprite != null) sprite.showStatus(CharSprite.NEGATIVE, Tr.t("counterattack!"));
 				Char a = (Char) src;
 				a.damage(Math.round(damageRoll() * 1.5f), new Hit());
 				if (a == Dungeon.hero && !a.isAlive()) Dungeon.fail(getClass());
@@ -1313,7 +1314,7 @@ public class BossKinds {
 		protected boolean special() {
 			if (open > 0) {
 				open--;
-				if (sprite != null) sprite.showStatus(CharSprite.POSITIVE, "aberto");
+				if (sprite != null) sprite.showStatus(CharSprite.POSITIVE, Tr.t("open"));
 				return false;
 			}
 			if (stance > 0) {
@@ -1322,13 +1323,13 @@ public class BossKinds {
 				c.add(hero());
 				for (int s : PathFinder.NEIGHBOURS4) c.add(hero() + s);
 				mark(c, HEAVY);
-				GLog.w("O Cavaleiro ergue a espada para um golpe pesado!");
+				GLog.w(Tr.t("The Knight raises his sword for a heavy blow!"));
 				return true;
 			}
 			if (turn % (phase2 ? 3 : 5) == 0 && Dungeon.level.distance(pos, hero()) <= 3) {
 				stance = 1;
-				if (sprite != null) sprite.showStatus(CharSprite.NEUTRAL, "POSTURA");
-				GLog.w("O Cavaleiro Sombrio assume postura de defesa: não ataque agora!");
+				if (sprite != null) sprite.showStatus(CharSprite.NEUTRAL, Tr.t("STANCE"));
+				GLog.w(Tr.t("The Dark Knight takes a defensive stance: don't attack now!"));
 				return true;
 			}
 			return false;

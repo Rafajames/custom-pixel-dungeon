@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Assets;
 import com.qsr.customspd.windows.WndBag;
 import com.qsr.customspd.actors.buffs.Daze;
@@ -60,7 +61,7 @@ final class SpectralPowers {
 				return true;
 			}
 		}
-		GLog.w("Não há espaço ao lado do alvo.");
+		GLog.w(Tr.t("There is no room next to the target."));
 		return false;
 	}
 
@@ -90,7 +91,7 @@ final class SpectralPowers {
 		}
 		if (power == 40){
 			if (SpectralDouble.create(hero)) core.finish(hero, power, 1f);
-			else GLog.w("Não há espaço ao seu lado.");
+			else GLog.w(Tr.t("There is no room next to you."));
 			return true;
 		}
 		return false;

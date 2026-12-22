@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.actors.blobs.Web;
 import com.qsr.customspd.actors.blobs.CorrosiveGas;
 import com.qsr.customspd.actors.buffs.Cripple;
@@ -90,8 +91,7 @@ public class StaffSpecial {
 		return left > 0f && left <= 21f;
 	}
 
-	public static final String INFO = "Do +5 em diante, com cargas suficientes, o disparo vira o especial: o herói carrega o poder "
-			+ "e atinge uma área (maior a cada nível), gastando 3 cargas, ou 4 do +8 em diante, mais forte.";
+	public static final String INFO = Tr.n("From +5 onward, with enough charges, the shot becomes the special: the hero channels the power and hits an area (bigger with each level), spending 3 charges, or 4 from +8 onward, for a stronger effect.");
 
 	private static MagesStaff staffOf(Wand w) {
 		if (Dungeon.hero == null) return null;
@@ -129,8 +129,8 @@ public class StaffSpecial {
 	}
 
 	public static String extraName(Wand w) {
-		if (w instanceof WandOfDisintegration) return "Desintegrar parede";
-		if (w instanceof Staves.Void) return "Engolir tranca";
+		if (w instanceof WandOfDisintegration) return Tr.t("Disintegrate wall");
+		if (w instanceof Staves.Void) return Tr.t("Swallow lock");
 		return "Extra";
 	}
 
@@ -141,7 +141,7 @@ public class StaffSpecial {
 	public static boolean canZap(Wand w, Hero hero) {
 		if (Phasing.blocks(hero)) return false;
 		if (hero.buff(MagicImmune.class) != null) {
-			GLog.w("Você não consegue usar magia agora.");
+			GLog.w(Tr.t("You can't use magic right now."));
 			return false;
 		}
 		return true;
@@ -646,7 +646,7 @@ public class StaffSpecial {
 	private static void die(Wand wand) {
 		Badges.validateDeathFromFriendlyMagic();
 		Dungeon.fail(wand);
-		GLog.n("Você foi pego pela própria explosão.");
+		GLog.n(Tr.t("You were caught in your own explosion."));
 	}
 
 	private static void guardian(Hero hero, int lvl, int cost) {

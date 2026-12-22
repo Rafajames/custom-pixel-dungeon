@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.scenes.GameScene;
 import com.qsr.customspd.scenes.PixelScene;
 import com.qsr.customspd.ui.RedButton;
@@ -40,7 +41,7 @@ public class WndWorld extends MapWnd {
 			mapW = mapH * MAP_W / MAP_H;
 		}
 		float mx = landscape ? 0 : (width - mapW) / 2f;
-		title("MUNDO", landscape ? (int) mapW : width);
+		title(Tr.t("WORLD"), landscape ? (int) mapW : width);
 		map(0, 0, MAP_W, MAP_H, mx, top, mapW, mapH, true);
 
 		//caminho: aceso até a região mais funda aberta
@@ -61,7 +62,7 @@ public class WndWorld extends MapWnd {
 		float px = landscape ? mapW + 6 : 0, pw = landscape ? width - px : width;
 		float y = landscape ? top : top + mapH + 3;
 
-		RenderedTextBlock head = PixelScene.renderTextBlock("Escolha a região de destino", 8);
+		RenderedTextBlock head = PixelScene.renderTextBlock(Tr.t("Choose the destination region"), 8);
 		head.hardlight(TITLE_COLOR);
 		head.maxWidth((int) pw);
 		head.setPos(px, y);
@@ -81,13 +82,13 @@ public class WndWorld extends MapWnd {
 		add(info);
 		y += 14;
 
-		back = new RedButton("Voltar", 7) {
+		back = new RedButton(Tr.t("Back"), 7) {
 			@Override
 			protected void onClick() {
 				hide();
 			}
 		};
-		go = new RedButton("Ir para a região", 7) {
+		go = new RedButton(Tr.t("Go to the region"), 7) {
 			@Override
 			protected void onClick() {
 				travel();
@@ -104,15 +105,15 @@ public class WndWorld extends MapWnd {
 
 	private static String status() {
 		int f = Regions.frontier();
-		if (f == 0) return "Vença o chefe do andar " + Regions.BOSS[0] + " para abrir a Região 2.";
-		if (f == 1) return "Região 1 vencida. Região 2 aberta.";
-		if (f == 2) return "Regiões 1 e 2 vencidas. Região 3 aberta.";
-		if (f == Regions.COUNT - 1) return "Regiões 1 a " + f + " vencidas. Todas abertas.";
-		return "Regiões 1 a " + f + " vencidas. Região " + (f + 1) + " aberta.";
+		if (f == 0) return Tr.t("Defeat the boss of floor ") + Regions.BOSS[0] + Tr.t(" to open Region 2.");
+		if (f == 1) return Tr.t("Region 1 cleared. Region 2 open.");
+		if (f == 2) return Tr.t("Regions 1 and 2 cleared. Region 3 open.");
+		if (f == Regions.COUNT - 1) return Tr.t("Regions 1 to ") + f + Tr.t(" cleared. All open.");
+		return Tr.t("Regions 1 to ") + f + Tr.t(" cleared. Region ") + (f + 1) + Tr.t(" open.");
 	}
 
 	private void describe(int r) {
-		info.text("Região " + (r + 1) + " · " + Regions.NAMES[r] + "\nAndares " + Regions.FIRST[r][0] + "–" + Regions.BOSS[r]);
+		info.text(Tr.t("Region ") + (r + 1) + " · " + Tr.t(Regions.NAMES[r]) + Tr.t("\nFloors ") + Regions.FIRST[r][0] + "–" + Regions.BOSS[r]);
 		info.hardlight(0xFFFFFF);
 	}
 
@@ -130,7 +131,7 @@ public class WndWorld extends MapWnd {
 		}
 		if (best < 0) return;
 		if (!Regions.open(best)) {
-			info.text("Região " + (best + 1) + " fechada.\nVença o chefe do andar " + Regions.BOSS[best - 1] + ".");
+			info.text(Tr.t("Region ") + (best + 1) + Tr.t(" closed.\nDefeat the boss of floor ") + Regions.BOSS[best - 1] + ".");
 			info.hardlight(0xFF8866);
 			return;
 		}

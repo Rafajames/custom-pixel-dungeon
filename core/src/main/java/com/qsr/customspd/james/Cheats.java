@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.watabou.utils.GameSettings;
 
 /** Opções da versão do James, ligadas na aba extra de Ajustes. */
@@ -11,10 +12,10 @@ public class Cheats {
 			"james_return", "james_loot",
 			"james_fullkit", "james_row2", "james_challenge", "james_nightmare"};
 	public static final String[] LABELS = {
-			"Vida infinita", "Sem fome", "Cargas infinitas", "Kit inicial",
-			"XP x3", "Matar com 1 golpe", "Mapa revelado", "Efeitos de impacto",
-			"Flechas voltam", "Pegar ao passar",
-			"Kit completo", "2ª fileira", "Modo Difícil", "Modo Pesadelo"};
+			Tr.n("Infinite health"), Tr.n("No hunger"), Tr.n("Infinite charges"), Tr.n("Starter kit"),
+			"XP x3", Tr.n("One-hit kills"), Tr.n("Map revealed"), Tr.n("Impact effects"),
+			Tr.n("Arrows return"), Tr.n("Auto pick up"),
+			Tr.n("Full kit"), Tr.n("2nd row"), Tr.n("Hard Mode"), Tr.n("Nightmare Mode")};
 	//tudo que facilita vem desligado (quem recebe o jogo joga o normal); só os efeitos de impacto e a 2ª fileira de atalhos vêm ligados
 	private static final boolean[] DEFAULTS = {false, false, false, false, false, false, false, true, false, false, false, true, false, false};
 	public static final int HARD = 12, NIGHTMARE = 13;

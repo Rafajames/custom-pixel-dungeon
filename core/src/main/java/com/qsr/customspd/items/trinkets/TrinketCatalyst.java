@@ -21,6 +21,7 @@
 
 package com.qsr.customspd.items.trinkets;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Assets;
 import com.qsr.customspd.Badges;
 import com.qsr.customspd.Dungeon;
@@ -86,7 +87,7 @@ public class TrinketCatalyst extends Item {
 
 	@Override
 	public String actionName(String action, Hero hero) {
-		return AC_USE.equals(action) ? "USAR" : super.actionName(action, hero);
+		return AC_USE.equals(action) ? Tr.t("USE") : super.actionName(action, hero);
 	}
 
 	@Override

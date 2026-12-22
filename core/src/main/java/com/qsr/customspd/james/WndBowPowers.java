@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Chrome;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.SPDSettings;
@@ -37,8 +38,8 @@ public class WndBowPowers extends Window {
 	public WndBowPowers(final SpiritBow bow, final Hero hero, final boolean info){
 
 		IconTitle title;
-		if (!info) title = new IconTitle(new ItemSprite(bow), "Poderes da Besta");
-		else title = new IconTitle(new Image(Asset.getAssetFilePath(GeneralAsset.ICON_INFO)), "O que cada poder faz");
+		if (!info) title = new IconTitle(new ItemSprite(bow), Tr.t("Crossbow Powers"));
+		else title = new IconTitle(new Image(Asset.getAssetFilePath(GeneralAsset.ICON_INFO)), Tr.t("What each power does"));
 		title.setRect(0, 0, WIDTH, 0);
 		add(title);
 
@@ -55,12 +56,12 @@ public class WndBowPowers extends Window {
 		Fists book = Fists.of(hero);
 		String text;
 		if (info) {
-			text = "Toque num poder para ver o que ele faz. A besta libera um poder novo a cada faixa de talento.";
+			text = Tr.t("Tap a power to see what it does. The crossbow unlocks a new power with each talent tier.");
 		} else {
 			Treasure.Quiver q = Arrows.quiver(hero);
-			text = "Virotes na aljava: _" + Arrows.count(hero) + (q == null ? "" : "/" + q.capacity()) + "_"
-					+ (book == null || Cheats.charges() ? "" : "   Energia: _" + book.energy() + "%_")
-					+ "\nCada poder gasta um virote da aljava; o tiro comum não gasta. Segure um poder para deixá-lo no botão de ação, no canto direito.";
+			text = Tr.t("Bolts in the quiver: _") + Arrows.count(hero) + (q == null ? "" : "/" + q.capacity()) + "_"
+					+ (book == null || Cheats.charges() ? "" : Tr.t("   Energy: _") + book.energy() + "%_")
+					+ Tr.t("\nEach power spends one bolt from the quiver; the regular shot spends none. Hold a power to place it on the action button, in the right corner.");
 		}
 		RenderedTextBlock msg = PixelScene.renderTextBlock(text, 6);
 		msg.maxWidth(WIDTH);
@@ -71,7 +72,7 @@ public class WndBowPowers extends Window {
 		if (!info) {
 			//tiro comum: um botão largo em cima, não gasta flecha
 			final SpiritBow b = bow;
-			com.qsr.customspd.ui.RedButton shot = new com.qsr.customspd.ui.RedButton("Tiro comum") {
+			com.qsr.customspd.ui.RedButton shot = new com.qsr.customspd.ui.RedButton(Tr.t("Regular shot")) {
 				@Override
 				protected void onClick() {
 					hide();

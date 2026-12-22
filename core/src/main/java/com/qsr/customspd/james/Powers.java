@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Assets;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Actor;
@@ -55,13 +56,13 @@ public class Powers {
 
 		@Override public String name() { return label; }
 		@Override public String shortDesc() { return "_" + label + ":_ " + text; }
-		@Override public String desc() { return text + "\n\nCusta " + (int) baseChargeUse + "% da carga da armadura."; }
+		@Override public String desc() { return text + Tr.t("\n\nCosts ##custa") + (int) baseChargeUse + Tr.t("% of the armor's charge."); }
 		@Override public Asset icon() { return image; }
 		@Override public Talent[] talents() { return new Talent[]{power, reach, heal, Talent.HEROIC_ENERGY}; }
 
 		@Override
 		public String targetingPrompt() {
-			return kind == Kind.STRIKE || kind == Kind.LINE ? "Escolha o alvo" : null;
+			return kind == Kind.STRIKE || kind == Kind.LINE ? Tr.t("Choose the target") : null;
 		}
 
 		@Override
@@ -73,7 +74,7 @@ public class Powers {
 			if (kind == Kind.STRIKE) {
 				aimed = Actor.findChar(target);
 				if (aimed == null || aimed.alignment != Char.Alignment.ENEMY || !Dungeon.level.heroFOV[target]) {
-					GLog.w("Escolha um inimigo à vista.");
+					GLog.w(Tr.t("Choose a visible enemy."));
 					return;
 				}
 				if (!Dungeon.level.adjacent(hero.pos, target)) {
@@ -81,13 +82,13 @@ public class Powers {
 					for (int step : PathFinder.NEIGHBOURS8) {
 						if (Dungeon.level.passable[target + step] && Actor.findChar(target + step) == null) { cell = target + step; break; }
 					}
-					if (cell < 0) { GLog.w("Não há espaço ao lado dele."); return; }
+					if (cell < 0) { GLog.w(Tr.t("There is no room next to it.")); return; }
 					ScrollOfTeleportation.appear(hero, cell);
 					Dungeon.level.occupyCell(hero);
 					Dungeon.observe();
 				}
 			} else if (kind == Kind.LINE && target == hero.pos) {
-				GLog.w("Escolha outra casa.");
+				GLog.w(Tr.t("Choose another tile."));
 				return;
 			}
 
@@ -138,7 +139,7 @@ public class Powers {
 					for (int i = 0; i < radius + extra; i++) {
 						if (Servant.raise(new Servant(), Math.round(3 * strength))) made++;
 					}
-					if (made == 0) GLog.w("Não há espaço ao seu lado.");
+					if (made == 0) GLog.w(Tr.t("There is no room next to you."));
 					break;
 				case RALLY:
 					Fx.rally(hero);
@@ -187,92 +188,92 @@ public class Powers {
 	}
 
 	public static class QuakeStomp extends Power {
-		public QuakeStomp() { super("Pisão Sísmico", "Pisa no chão e atordoa quem está a até 2 casas.", Kind.NOVA, 2, 2.0f, Status.PARA, GeneralAsset.HERO_ICON_JAMES_QUAKESTOMP,
+		public QuakeStomp() { super(Tr.t("Seismic Stomp"), Tr.t("Stomps the ground and stuns everyone within 2 tiles."), Kind.NOVA, 2, 2.0f, Status.PARA, GeneralAsset.HERO_ICON_JAMES_QUAKESTOMP,
 				Talent.AB_QUAKESTOMP_A, Talent.AB_QUAKESTOMP_B, Talent.AB_QUAKESTOMP_C); }
 	}
 
 	public static class Meteor extends Power {
-		public Meteor() { super("Soco Meteoro", "Um soco devastador num inimigo visível, saltando até ele.", Kind.STRIKE, 0, 5.0f, Status.PARA, GeneralAsset.HERO_ICON_JAMES_METEOR,
+		public Meteor() { super(Tr.t("Meteor Punch"), Tr.t("A devastating punch on a visible enemy, leaping to it."), Kind.STRIKE, 0, 5.0f, Status.PARA, GeneralAsset.HERO_ICON_JAMES_METEOR,
 				Talent.AB_METEOR_A, Talent.AB_METEOR_B, Talent.AB_METEOR_C); }
 	}
 
 	public static class Adrenaline extends Power {
-		public Adrenaline() { super("Adrenalina", "Pressa, escudo e cura.", Kind.FOCUS, 0, 0f, Status.HASTE, GeneralAsset.HERO_ICON_JAMES_ADRENALINE,
+		public Adrenaline() { super(Tr.t("Adrenaline"), Tr.t("Haste, shield and healing."), Kind.FOCUS, 0, 0f, Status.HASTE, GeneralAsset.HERO_ICON_JAMES_ADRENALINE,
 				Talent.AB_ADRENALINE_A, Talent.AB_ADRENALINE_B, Talent.AB_ADRENALINE_C); }
 	}
 
 	public static class Supernova extends Power {
-		public Supernova() { super("Supernova", "Explosão de fogo ao redor.", Kind.NOVA, 3, 1.8f, Status.BURN, HeroIcon.HEROIC_LEAP,
+		public Supernova() { super("Supernova", Tr.t("An explosion of fire around you."), Kind.NOVA, 3, 1.8f, Status.BURN, HeroIcon.HEROIC_LEAP,
 				Talent.AB_SUPERNOVA_A, Talent.AB_SUPERNOVA_B, Talent.AB_SUPERNOVA_C); }
 	}
 
 	public static class Zero extends Power {
-		public Zero() { super("Zero Absoluto", "Congela os inimigos ao redor.", Kind.NOVA, 3, 1.2f, Status.FROST, HeroIcon.HEROIC_LEAP,
+		public Zero() { super(Tr.t("Absolute Zero"), Tr.t("Freezes the surrounding enemies."), Kind.NOVA, 3, 1.2f, Status.FROST, HeroIcon.HEROIC_LEAP,
 				Talent.AB_ZERO_A, Talent.AB_ZERO_B, Talent.AB_ZERO_C); }
 	}
 
 	public static class Thunder extends Power {
-		public Thunder() { super("Fúria do Raio", "Um raio cai em cada inimigo à vista.", Kind.VOLLEY, 0, 1.8f, Status.PARA, HeroIcon.HEROIC_LEAP,
+		public Thunder() { super(Tr.t("Lightning Fury"), Tr.t("A lightning bolt strikes each visible enemy."), Kind.VOLLEY, 0, 1.8f, Status.PARA, HeroIcon.HEROIC_LEAP,
 				Talent.AB_THUNDER_A, Talent.AB_THUNDER_B, Talent.AB_THUNDER_C); }
 	}
 
 	public static class Blades extends Power {
-		public Blades() { super("Dança das Lâminas", "Cortes fantasmas em todos os inimigos à vista.", Kind.VOLLEY, 0, 1.6f, Status.BLEED, HeroIcon.DEATH_MARK,
+		public Blades() { super(Tr.t("Dance of Blades"), Tr.t("Ghostly slashes on every visible enemy."), Kind.VOLLEY, 0, 1.6f, Status.BLEED, HeroIcon.DEATH_MARK,
 				Talent.AB_BLADES_A, Talent.AB_BLADES_B, Talent.AB_BLADES_C); }
 	}
 
 	public static class Execution extends Power {
-		public Execution() { super("Execução", "Surge ao lado do alvo; dano dobrado se ele estiver abaixo de metade da vida.", Kind.STRIKE, 0, 4.0f, Status.BLEED, HeroIcon.DEATH_MARK,
+		public Execution() { super(Tr.t("Execution"), Tr.t("Appear next to the target; double damage if it is below half health."), Kind.STRIKE, 0, 4.0f, Status.BLEED, HeroIcon.DEATH_MARK,
 				Talent.AB_EXECUTION_A, Talent.AB_EXECUTION_B, Talent.AB_EXECUTION_C); }
 	}
 
 	public static class Veil extends Power {
-		public Veil() { super("Véu Espectral", "Fica invisível e ganha escudo.", Kind.FOCUS, 0, 0f, Status.INVIS, HeroIcon.DEATH_MARK,
+		public Veil() { super(Tr.t("Spectral Veil"), Tr.t("You become invisible and gain a shield.##veu"), Kind.FOCUS, 0, 0f, Status.INVIS, HeroIcon.DEATH_MARK,
 				Talent.AB_VEIL_A, Talent.AB_VEIL_B, Talent.AB_VEIL_C); }
 	}
 
 	public static class Rain extends Power {
-		public Rain() { super("Chuva de Virotes", "Virotes caem em todos os inimigos à vista.", Kind.VOLLEY, 0, 2.0f, Status.NONE, HeroIcon.SHOCKWAVE,
+		public Rain() { super(Tr.t("Rain of Bolts"), Tr.t("Bolts fall on every visible enemy."), Kind.VOLLEY, 0, 2.0f, Status.NONE, HeroIcon.SHOCKWAVE,
 				Talent.AB_RAIN_A, Talent.AB_RAIN_B, Talent.AB_RAIN_C); }
 	}
 
 	public static class Piercer extends Power {
-		public Piercer() { super("Virote Perfurante", "Atravessa todos os inimigos em linha.", Kind.LINE, 0, 4.0f, Status.BLEED, HeroIcon.SHOCKWAVE,
+		public Piercer() { super(Tr.t("Piercing Bolt"), Tr.t("Pierces all enemies in a line."), Kind.LINE, 0, 4.0f, Status.BLEED, HeroIcon.SHOCKWAVE,
 				Talent.AB_PIERCER_A, Talent.AB_PIERCER_B, Talent.AB_PIERCER_C); }
 	}
 
 	public static class Thorns extends Power {
-		public Thorns() { super("Armadilha de Espinhos", "Prende os inimigos ao redor.", Kind.NOVA, 3, 1.0f, Status.ROOT, HeroIcon.SHOCKWAVE,
+		public Thorns() { super(Tr.t("Thorn Trap"), Tr.t("Roots the surrounding enemies."), Kind.NOVA, 3, 1.0f, Status.ROOT, HeroIcon.SHOCKWAVE,
 				Talent.AB_THORNS_A, Talent.AB_THORNS_B, Talent.AB_THORNS_C); }
 	}
 
 	public static class Legion extends Power {
-		public Legion() { super("Legião", "Chama três servos de uma vez.", Kind.SUMMON, 3, 0f, Status.NONE, HeroIcon.HEROIC_LEAP,
+		public Legion() { super(Tr.t("Legion"), Tr.t("Summons three servants at once."), Kind.SUMMON, 3, 0f, Status.NONE, HeroIcon.HEROIC_LEAP,
 				Talent.AB_LEGION_A, Talent.AB_LEGION_B, Talent.AB_LEGION_C); }
 	}
 
 	public static class Warcry extends Power {
-		public Warcry() { super("Grito de Guerra", "Cura e protege todos os seus aliados.", Kind.RALLY, 0, 0f, Status.NONE, HeroIcon.HEROIC_LEAP,
+		public Warcry() { super(Tr.t("War Cry"), Tr.t("Heals and shields all your allies."), Kind.RALLY, 0, 0f, Status.NONE, HeroIcon.HEROIC_LEAP,
 				Talent.AB_WARCRY_A, Talent.AB_WARCRY_B, Talent.AB_WARCRY_C); }
 	}
 
 	public static class Shock extends Power {
-		public Shock() { super("Cataclismo do Pacto", "Onda que fere e atordoa ao redor.", Kind.NOVA, 3, 1.8f, Status.PARA, HeroIcon.HEROIC_LEAP,
+		public Shock() { super(Tr.t("Pact Cataclysm"), Tr.t("A wave that wounds and stuns those around you."), Kind.NOVA, 3, 1.8f, Status.PARA, HeroIcon.HEROIC_LEAP,
 				Talent.AB_SHOCK_A, Talent.AB_SHOCK_B, Talent.AB_SHOCK_C); }
 	}
 
 	public static class Harvest extends Power {
-		public Harvest() { super("Ceifa de Almas", "Fere todos à vista e cura você com parte do dano.", Kind.VOLLEY, 0, 1.5f, Status.LEECH, HeroIcon.DEATH_MARK,
+		public Harvest() { super(Tr.t("Soul Harvest"), Tr.t("Wounds everyone in sight and heals you for part of the damage."), Kind.VOLLEY, 0, 1.5f, Status.LEECH, HeroIcon.DEATH_MARK,
 				Talent.AB_HARVEST_A, Talent.AB_HARVEST_B, Talent.AB_HARVEST_C); }
 	}
 
 	public static class Undead extends Power {
-		public Undead() { super("Exército Morto", "Ergue quatro esqueletos.", Kind.SUMMON, 4, 0f, Status.NONE, HeroIcon.DEATH_MARK,
+		public Undead() { super(Tr.t("Army of the Dead"), Tr.t("Raises four skeletons."), Kind.SUMMON, 4, 0f, Status.NONE, HeroIcon.DEATH_MARK,
 				Talent.AB_UNDEAD_A, Talent.AB_UNDEAD_B, Talent.AB_UNDEAD_C); }
 	}
 
 	public static class Plague extends Power {
-		public Plague() { super("Praga", "Envenena os inimigos ao redor.", Kind.NOVA, 4, 0.8f, Status.POISON, HeroIcon.DEATH_MARK,
+		public Plague() { super(Tr.t("Plague"), Tr.t("Poisons the surrounding enemies."), Kind.NOVA, 4, 0.8f, Status.POISON, HeroIcon.DEATH_MARK,
 				Talent.AB_PLAGUE_A, Talent.AB_PLAGUE_B, Talent.AB_PLAGUE_C); }
 	}
 }

@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Char;
 import com.qsr.customspd.actors.buffs.Buff;
@@ -50,14 +51,13 @@ public class AncestralArmor extends Armor {
 
 	@Override
 	public String name() {
-		String name = "Armadura Ancestral";
+		String name = Tr.t("Ancestral Armor");
 		return glyph != null && (cursedKnown || !glyph.curse()) ? glyph.name(name) : name;
 	}
 
 	@Override
 	public String desc() {
-		return "Forjada em ouro antigo. Bloqueia muito dano e a aura de fogo queima os inimigos "
-				+ "que ficam ao seu lado. Não use a Coroa do Rei nela, ou o poder se perde.";
+		return Tr.t("Forged in ancient gold. It blocks a lot of damage and its aura of fire burns enemies next to you. Don't use the King's Crown on it, or its power is lost.");
 	}
 
 	@Override

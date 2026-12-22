@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Assets;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Actor;
@@ -201,7 +202,7 @@ public class VoidHole extends CountdownBlob {
 			CellEmitter.center(cell).burst(ShadowParticle.CURSE, 16);
 			suck(cell, 1f, 20);
 			Sample.INSTANCE.play(Assets.Sounds.UNLOCK);
-			com.qsr.customspd.utils.GLog.i("O vazio engole o cadeado.");
+			com.qsr.customspd.utils.GLog.i(Tr.t("The void swallows the lock."));
 		}
 		return door;
 	}
@@ -261,7 +262,7 @@ public class VoidHole extends CountdownBlob {
 		Buff.prolong(ch, Mark.class, turns);
 		if (any && ch.sprite != null) {
 			ch.sprite.emitter().burst(ShadowParticle.UP, 8);
-			ch.sprite.showStatus(0x9933BB, "magia apagada");
+			ch.sprite.showStatus(0x9933BB, Tr.t("magic erased"));
 		}
 	}
 
@@ -294,8 +295,8 @@ public class VoidHole extends CountdownBlob {
 		}
 
 		@Override public Pair<Asset, Asset> icon() { return BuffIndicator.CORRUPT; }
-		@Override public String name() { return "Marca do vazio"; }
-		@Override public String desc() { return "O vazio apagou a magia desta criatura: ela não consegue manter escudo, pressa, bênção nem invisibilidade."; }
+		@Override public String name() { return Tr.t("Mark of the void"); }
+		@Override public String desc() { return Tr.t("The void erased this creature's magic: it can't keep shields, haste, blessings or invisibility."); }
 	}
 
 	// ---------- visual (fumaça de sombra do Shattered, girando para dentro) ----------
@@ -322,7 +323,7 @@ public class VoidHole extends CountdownBlob {
 
 	@Override
 	public String tileDesc() {
-		return "Um buraco no vazio puxa tudo o que está por perto.";
+		return Tr.t("A hole in the void pulls in everything nearby.");
 	}
 
 	@Override

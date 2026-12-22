@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Assets;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Actor;
@@ -58,24 +59,22 @@ public class Slingshot extends Weapon {
 
 	@Override
 	public String name() {
-		String n = "Estilingue";
+		String n = Tr.t("Slingshot");
 		return enchantment != null && (cursedKnown || !enchantment.curse()) ? enchantment.name(n) : n;
 	}
 
 	@Override
 	public String desc() {
-		String d = "Um galho em forquilha, com um cipó no lugar do elástico e uma bolsinha de couro. "
-				+ "Atira pedrinhas sem gastar munição. O alcance é curto e cresce com a força: "
-				+ "5 casas com 10 de força, até 10 casas com 15 ou mais.";
-		if (Dungeon.hero != null) d += " Agora ele alcança _" + range(Dungeon.hero) + " casas_.";
+		String d = Tr.t("A forked branch with a vine for elastic and a small leather pouch. Shoots pebbles without using ammunition. Its range is short and grows with strength: 5 tiles at 10 strength, up to 10 tiles at 15 or more.");
+		if (Dungeon.hero != null) d += Tr.t(" It now reaches _") + range(Dungeon.hero) + Tr.t(" tiles_.");
 		return d;
 	}
 
 	@Override
 	public String actionName(String action, Hero hero) {
-		if (AC_SEED.equals(action)) return "SEMENTE";
-		if (AC_POWERS.equals(action)) return "PODERES";
-		return AC_SHOOT.equals(action) ? "ATIRAR" : super.actionName(action, hero);
+		if (AC_SEED.equals(action)) return Tr.t("SEED");
+		if (AC_POWERS.equals(action)) return Tr.t("POWERS");
+		return AC_SHOOT.equals(action) ? Tr.t("SHOOT") : super.actionName(action, hero);
 	}
 
 	@Override
@@ -157,7 +156,7 @@ public class Slingshot extends Weapon {
 	/** menu dos poderes da Druida; o botão de cima atira semente ou pedra rúnica */
 	public Window powersWindow(final Hero hero) {
 		return new WndPowers(this, hero, new WndPowers.Top() {
-			@Override public String label() { return "Atirar semente ou runa"; }
+			@Override public String label() { return Tr.t("Shoot a seed or runestone"); }
 			@Override public void run(Hero h) { Druid.pickAmmo(h); }
 		});
 	}
@@ -196,7 +195,7 @@ public class Slingshot extends Weapon {
 
 		@Override
 		public String name() {
-			return seed != null ? seed.name() : "semente";
+			return seed != null ? seed.name() : Tr.t("seed");
 		}
 
 		@Override
@@ -222,12 +221,12 @@ public class Slingshot extends Weapon {
 
 		@Override
 		public String name() {
-			return "pedrinha";
+			return Tr.t("pebble");
 		}
 
 		@Override
 		public String desc() {
-			return "Uma pedrinha atirada pelo estilingue.";
+			return Tr.t("A pebble shot from the slingshot.");
 		}
 
 		/** corta o tiro no alcance do estilingue: a pedrinha cai antes se o alvo estiver longe */
@@ -292,7 +291,7 @@ public class Slingshot extends Weapon {
 
 		@Override
 		public String prompt() {
-			return "Escolha onde atirar";
+			return Tr.t("Choose where to shoot");
 		}
 	};
 }

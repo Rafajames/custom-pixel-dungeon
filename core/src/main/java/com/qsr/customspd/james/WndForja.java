@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.hero.Belongings;
 import com.qsr.customspd.actors.hero.Hero;
@@ -34,7 +35,7 @@ public class WndForja extends Window {
 		this.hero = hero;
 		this.item = chosen;
 
-		IconTitle title = new IconTitle(new VillagerSprite.Smith(), "Forja do Ferreiro");
+		IconTitle title = new IconTitle(new VillagerSprite.Smith(), Tr.t("Blacksmith's Forge"));
 		title.setRect(0, 0, WIDTH, 0);
 		add(title);
 		float pos = title.bottom() + 4;
@@ -47,13 +48,13 @@ public class WndForja extends Window {
 		add(slot);
 		if (item != null) slot.item(item);
 
-		RenderedTextBlock name = PixelScene.renderTextBlock(item == null ? "Nenhum item" : item.title(), 7);
+		RenderedTextBlock name = PixelScene.renderTextBlock(item == null ? Tr.t("No item") : item.title(), 7);
 		name.maxWidth(WIDTH - SLOT - 4);
 		name.hardlight(item == null ? GREY : Rarity.color(Math.min(Rarity.MAX, item.rarity)));
 		name.setPos(SLOT + 4, pos + 1);
 		add(name);
-		RenderedTextBlock hint = PixelScene.renderTextBlock(item == null ? "Toque no quadrado para escolher."
-				: "Grau " + Rarity.nameOf(Math.min(Rarity.MAX, item.rarity)) + ". Toque no item para trocar.", 6);
+		RenderedTextBlock hint = PixelScene.renderTextBlock(item == null ? Tr.t("Tap the square to choose.")
+				: Tr.t("Grade ") + Rarity.nameOf(Math.min(Rarity.MAX, item.rarity)) + Tr.t(". Tap the item to change it."), 6);
 		hint.maxWidth(WIDTH - SLOT - 4);
 		hint.hardlight(GREY);
 		hint.setPos(SLOT + 4, name.bottom() + 2);
@@ -66,7 +67,7 @@ public class WndForja extends Window {
 		}
 
 		//de onde vem o dano
-		pos = header(item instanceof Armor ? "De onde vem o bloqueio" : "De onde vem o dano", pos);
+		pos = header(item instanceof Armor ? Tr.t("Where the blocking comes from") : Tr.t("Where the damage comes from"), pos);
 		for (Forja.Line l : Forja.explain(hero, item)) {
 			//texto comprido (o poder do grau) vai numa linha inteira
 			if (l.value.length() > 16) pos = text(l.label + ": " + l.value + ".", pos, 6, 0xFFFFFF);
@@ -76,22 +77,22 @@ public class WndForja extends Window {
 
 		//próximo grau
 		if (item.rarity >= Rarity.MAX) {
-			pos = header("Grau máximo", pos);
-			pos = text("Este item já é Lendário. Para ficar mais forte, use Pergaminhos de Melhoria.", pos, 6, 0xFFFFFF);
+			pos = header(Tr.t("Highest grade"), pos);
+			pos = text(Tr.t("This item is already Legendary. To make it stronger, use Scrolls of Upgrade."), pos, 6, 0xFFFFFF);
 		} else {
 			int next = item.rarity + 1;
-			pos = header("Próximo grau: " + Rarity.nameOf(next), pos);
+			pos = header(Tr.t("Next grade: ") + Rarity.nameOf(next), pos);
 			pos = text(Rarity.perk(item, next) + ".", pos, 6, 0xFFFFFF);
 			int have = Forja.fragments(hero), cost = Forja.cost(item);
 			int deep = Dungeon.deepestNumber(), need = Forja.depth(item);
-			pos = row("Fragmentos", have + " (precisa " + cost + ")", pos, false, have >= cost ? GOOD : BAD);
-			pos = row("Andar mais fundo", deep + " (precisa " + need + ")", pos, false, deep >= need ? GOOD : BAD);
+			pos = row(Tr.t("Fragments"), have + Tr.t(" (needs ") + cost + ")", pos, false, have >= cost ? GOOD : BAD);
+			pos = row(Tr.t("Deepest floor"), deep + Tr.t(" (needs ") + need + ")", pos, false, deep >= need ? GOOD : BAD);
 			if (item instanceof com.qsr.customspd.items.weapon.melee.MagesStaff) {
-				pos = text("O cajado volta com 30% do nível; a varinha fica cheia.", pos, 6, GREY);
+				pos = text(Tr.t("The staff returns with 30% of its level; the wand is fully charged."), pos, 6, GREY);
 			}
 			pos += 2;
 			final String why = Forja.blocked(hero, item);
-			RedButton forge = new RedButton(why == null ? "Forjar " + Rarity.nameOf(next) : why, 7) {
+			RedButton forge = new RedButton(why == null ? Tr.t("Forge ##forjar") + Rarity.nameOf(next) : why, 7) {
 				@Override protected void onClick() {
 					if (Forja.forge(hero, item)) reopen(item);
 				}
@@ -145,7 +146,7 @@ public class WndForja extends Window {
 
 	private void choose() {
 		GameScene.selectItem(new WndBag.ItemSelector() {
-			@Override public String textPrompt() { return "Forjar o quê?"; }
+			@Override public String textPrompt() { return Tr.t("Forge what?"); }
 			@Override public Class<? extends Bag> preferredBag() { return Belongings.Backpack.class; }
 			@Override public boolean itemSelectable(Item i) { return Rarity.gradable(i); }
 			@Override public void onSelect(Item i) { if (i != null) reopen(i); }

@@ -1,5 +1,6 @@
 package com.qsr.customspd.james.boss;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Challenges;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.Statistics;
@@ -35,18 +36,24 @@ public class Bosses {
 	public static final int REGION = 0, ARENA = 1, QUEST = 2;
 
 	public static class Def {
-		public final String id, name;
+		public final String id;
+		/** nome em inglês; para mostrar, name() */
+		private final String english;
 		public final int tileset, category;
 		public final boolean locked;
 		public final Class<? extends BossMob> cls;
 
 		Def(String id, String name, int tileset, int category, boolean locked, Class<? extends BossMob> cls) {
 			this.id = id;
-			this.name = name;
+			this.english = name;
 			this.tileset = tileset;
 			this.category = category;
 			this.locked = locked;
 			this.cls = cls;
+		}
+
+		public String name() {
+			return Tr.t(english);
 		}
 	}
 
@@ -57,27 +64,27 @@ public class Bosses {
 	}
 
 	static {
-		def("lagarto", "Rei Lagarto", 0, REGION, false, BossKinds.LizardKing.class);
-		def("mimico", "Mímico Sombrio", 1, REGION, true, BossKinds.ShadowMimic.class);
-		def("dragaoprof", "Dragão das Profundezas", 2, REGION, false, BossKinds.DeepWyrm.class);
-		def("maquina", "Máquina de Guerra", 3, REGION, true, BossKinds.WarMachine.class);
-		def("trevas", "Senhor das Trevas", 4, ARENA, false, BossKinds.DarkLord.class);
-		def("dragaov", "Dragão Vermelho", 2, ARENA, false, BossKinds.RedDragon.class);
-		def("diamante", "Rei de Diamante", 3, ARENA, true, BossKinds.DiamondKing.class);
-		def("fornalha", "Demônio da Fornalha", 1, ARENA, true, BossKinds.FurnaceDemon.class);
-		def("demonio", "Lorde Demônio", 4, ARENA, false, BossKinds.DemonLord.class);
-		def("elemental", "Elemental de Fogo", 4, ARENA, true, BossKinds.FireElemental.class);
-		def("troll", "Cavaleiro Troll", 0, ARENA, false, BossKinds.TrollKnight.class);
-		def("bruxa", "Bruxa do Fogo", 1, ARENA, false, BossKinds.FireWitch.class);
-		def("aranha", "Rainha Aranha", 0, ARENA, false, BossKinds.SpiderQueen.class);
-		def("rasgador", "Rasgador Ancestral", 4, ARENA, false, BossKinds.Rasgador.class);
-		def("olho", "Olho do Vazio", 4, ARENA, false, BossKinds.VoidEye.class);
-		def("prototipo", "Protótipo DM-X", 4, ARENA, false, BossKinds.Prototype.class);
-		def("ratazana", "Fera Ratazana", 0, QUEST, false, BossKinds.RatBeast.class);
+		def("lagarto", Tr.n("Lizard King"), 0, REGION, false, BossKinds.LizardKing.class);
+		def("mimico", Tr.n("Shadow Mimic"), 1, REGION, true, BossKinds.ShadowMimic.class);
+		def("dragaoprof", Tr.n("Dragon of the Depths"), 2, REGION, false, BossKinds.DeepWyrm.class);
+		def("maquina", Tr.n("War Machine"), 3, REGION, true, BossKinds.WarMachine.class);
+		def("trevas", Tr.n("Lord of Darkness"), 4, ARENA, false, BossKinds.DarkLord.class);
+		def("dragaov", Tr.n("Red Dragon"), 2, ARENA, false, BossKinds.RedDragon.class);
+		def("diamante", Tr.n("Diamond King"), 3, ARENA, true, BossKinds.DiamondKing.class);
+		def("fornalha", Tr.n("Furnace Demon"), 1, ARENA, true, BossKinds.FurnaceDemon.class);
+		def("demonio", Tr.n("Demon Lord"), 4, ARENA, false, BossKinds.DemonLord.class);
+		def("elemental", Tr.n("Fire Elemental"), 4, ARENA, true, BossKinds.FireElemental.class);
+		def("troll", Tr.n("Troll Knight"), 0, ARENA, false, BossKinds.TrollKnight.class);
+		def("bruxa", Tr.n("Fire Witch"), 1, ARENA, false, BossKinds.FireWitch.class);
+		def("aranha", Tr.n("Spider Queen"), 0, ARENA, false, BossKinds.SpiderQueen.class);
+		def("rasgador", Tr.n("Ancestral Ripper"), 4, ARENA, false, BossKinds.Rasgador.class);
+		def("olho", Tr.n("Eye of the Void"), 4, ARENA, false, BossKinds.VoidEye.class);
+		def("prototipo", Tr.n("DM-X Prototype"), 4, ARENA, false, BossKinds.Prototype.class);
+		def("ratazana", Tr.n("Rat Beast"), 0, QUEST, false, BossKinds.RatBeast.class);
 		def("lich", "Lich", 1, QUEST, true, BossKinds.Lich.class);
-		def("golem", "Golem de Rocha Negra", 2, QUEST, false, BossKinds.BedrockGolem.class);
-		def("general", "General Anão", 3, QUEST, true, BossKinds.DwarfGeneral.class);
-		def("sombrio", "Cavaleiro Sombrio", 4, QUEST, false, BossKinds.DreadKnight.class);
+		def("golem", Tr.n("Black Rock Golem"), 2, QUEST, false, BossKinds.BedrockGolem.class);
+		def("general", Tr.n("Dwarf General"), 3, QUEST, true, BossKinds.DwarfGeneral.class);
+		def("sombrio", Tr.n("Dark Knight"), 4, QUEST, false, BossKinds.DreadKnight.class);
 	}
 
 	/**
@@ -374,7 +381,7 @@ public class Bosses {
 		if (r < 0) return;
 		QuestState q = quests();
 		if ((q.done & (1 << r)) != 0 || !Dungeon.levelName.equals(q.origin[r])) return;
-		GLog.w("Você ouve algo atrás da parede...");
+		GLog.w(Tr.t("You hear something behind the wall..."));
 	}
 
 	/** o herói passou pela porta secreta da missão */
@@ -388,8 +395,8 @@ public class Bosses {
 		Game.runOnRenderThread(new Callback() {
 			@Override
 			public void call() {
-				GameScene.show(new WndOptions("Porta secreta", "Há um chefe aí dentro: " + DEFS.get(QUEST_KINDS[region]).name + ". A sala só abre quando ele cair.",
-						"Entrar", "Agora não") {
+				GameScene.show(new WndOptions(Tr.t("Secret door"), Tr.t("There is a boss in there: ") + DEFS.get(QUEST_KINDS[region]).name() + Tr.t(". The room only opens when it falls."),
+						Tr.t("Enter"), Tr.t("Not now")) {
 					@Override
 					protected void onSelect(int index) {
 						if (index != 0) return;
@@ -407,13 +414,13 @@ public class Bosses {
 	public static boolean blockTransition(LevelTransition t) {
 		if (com.qsr.customspd.james.FakeAmulet.blocks(t)) return true;
 		if (Dungeon.level instanceof com.qsr.customspd.levels.Sanctum) {
-			GLog.w("Não há saída. A sombra do amuleto fechou o caminho de volta.");
+			GLog.w(Tr.t("There is no way out. The amulet's shadow has closed the way back."));
 			return true;
 		}
 		if (!(Dungeon.level instanceof BossFloor)) return false;
 		BossFloor f = (BossFloor) Dungeon.level;
 		if (f.state != BossFloor.WON && t.type == LevelTransition.Type.REGULAR_EXIT) {
-			GLog.w("Derrote o chefe deste andar para descer.");
+			GLog.w(Tr.t("Defeat this floor's boss to descend."));
 			return true;
 		}
 		int r = questRegion(Dungeon.levelName);
@@ -443,19 +450,19 @@ public class Bosses {
 				Dungeon.level.drop(new com.qsr.customspd.james.SharpenRune(), cell).sprite.drop();
 				Statistics.bossScores[r] += 1000 * (r + 1);
 				MiniBoss.bossLoot(cell, 2 + r / 2, 8);
-				GLog.p(d.name + " foi derrotado!");
+				GLog.p(d.name() + Tr.t(" was defeated!"));
 				break;
 			}
 			case ARENA:
 				MiniBoss.bossLoot(cell, 1 + f.tier / 2, 5 + f.tier);
-				GLog.p(d.name + " foi derrotado! A escada para baixo apareceu.");
+				GLog.p(d.name() + Tr.t(" was defeated! The stairs down have appeared."));
 				break;
 			default: {
 				int r = Math.max(0, questRegion(Dungeon.levelName));
 				QuestState q = quests();
 				q.done |= 1 << r;
 				MiniBoss.bossLoot(cell, 3, 10);
-				GLog.p("Missão cumprida! " + d.name + " foi derrotado. Volte pela escada.");
+				GLog.p(Tr.t("Mission accomplished! ") + d.name() + Tr.t(" was defeated. Return by the stairs."));
 				break;
 			}
 		}

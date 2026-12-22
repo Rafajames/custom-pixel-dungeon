@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Assets;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Actor;
@@ -126,7 +127,7 @@ public class GasBlast {
 				if (dmg > 0) ch.damage(dmg, new Bomb());
 				if (electric && ch.isAlive()) com.qsr.customspd.actors.buffs.Buff.prolong(ch, com.qsr.customspd.actors.buffs.Paralysis.class, 1f);
 				if (ch == Dungeon.hero && !ch.isAlive()) {
-					GLog.n("A explosão de gás matou você...");
+					GLog.n(Tr.t("The gas explosion killed you..."));
 					Dungeon.fail(Bomb.class);
 				}
 			}

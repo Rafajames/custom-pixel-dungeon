@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.badlogic.gdx.Gdx;
 import com.qsr.customspd.assets.Asset;
 import com.qsr.customspd.assets.GeneralAsset;
@@ -20,23 +21,10 @@ public class AbyssChanges {
 	public static final String FILE = "novidades.md";
 
 	static final String ORIGIN =
-			"_Abyss Pixel Dungeon_ é a versão do _Rafajames_ (James).\n\n" +
-			"Ele vem de uma família de jogos de código aberto:\n" +
-			"_-_ _Pixel Dungeon_, de Watabou: o jogo original.\n" +
-			"_-_ _Shattered Pixel Dungeon_, de Evan Debenham: a versão mais conhecida, com classes, itens e chefes refeitos.\n" +
-			"_-_ _Custom Pixel Dungeon_, de QuasiStellar: o Shattered com suporte a mods.\n" +
-			"_-_ _Abyss Pixel Dungeon_: este jogo, feito em cima do Custom Pixel Dungeon, com muita coisa nova e partes trazidas do Shattered mais recente.\n\n" +
-			"Os créditos de todos estão na tela Sobre.";
+			Tr.n("_Abyss Pixel Dungeon_ is _Rafajames_' (James) version.\n\nIt comes from a family of open source games:\n_-_ _Pixel Dungeon_, by Watabou: the original game.\n_-_ _Shattered Pixel Dungeon_, by Evan Debenham: the best known version, with reworked classes, items and bosses.\n_-_ _Custom Pixel Dungeon_, by QuasiStellar: Shattered with mod support.\n_-_ _Abyss Pixel Dungeon_: this game, built on top of Custom Pixel Dungeon, with a lot of new content and parts brought from the latest Shattered.\n\nEveryone's credits are on the About screen.");
 
 	static final String DIFF =
-			"_-_ _Masmorra muito maior_: 136 andares, com inimigos por tema que ficam mais fortes dentro de cada região, e uma aldeia.\n" +
-			"_-_ _7 classes novas_: Lutador, Besteiro, Espectral, Invocador, Elemental, Clérigo e Necromante, cada uma com suas subclasses.\n" +
-			"_-_ _Elementos_: fogo, gelo, raio, água, vapor e gás que se misturam (o fogo derrete o gelo, o raio corre na água, o gelo faz escorregar).\n" +
-			"_-_ _17 chefes novos_, cada um com arena própria e três fases.\n" +
-			"_-_ _Armas mágicas_: Varinha do Vento, Varinha de Terra com pedras, cajados de Meteoro, Vampiro, Tempestade e Vazio, arcos novos e o Orbe dos Elementos.\n" +
-			"_-_ _Do Shattered recente_: bugigangas, o Clérigo do Shattered e encantamentos e maldições novos.\n" +
-			"_-_ _Progressão_: nível máximo 50 com todos os talentos, evolução de itens com fragmentos, raridades e a Chave Esqueleto.\n" +
-			"_-_ _Visual_: nome, logo e tela de título novos.";
+			Tr.n("_-_ _A much bigger dungeon_: 136 floors, with themed enemies that grow stronger within each region, and a village.\n_-_ _7 new classes_: Fighter, Crossbowman, Spectral, Summoner, Elemental, Cleric and Necromancer, each with its own subclasses.\n_-_ _Elements_: fire, ice, lightning, water, steam and gas that mix together (fire melts ice, lightning runs through water, ice makes you slip).\n_-_ _17 new bosses_, each with its own arena and three phases.\n_-_ _Magic weapons_: Wand of Wind, Wand of Earth with rocks, Meteor, Vampire, Storm and Void staves, new bows and the Orb of Elements.\n_-_ _From recent Shattered_: trinkets, the Shattered Cleric and new enchantments and curses.\n_-_ _Progression_: maximum level 50 with every talent, item evolution with fragments, rarities and the Skeleton Key.\n_-_ _Visuals_: new name, logo and title screen.");
 
 	public static void addAllChanges(ArrayList<ChangeInfo> infos) {
 		String md;
@@ -51,15 +39,15 @@ public class AbyssChanges {
 		head.hardlight(0xB08AFF);
 		infos.add(head);
 
-		ChangeInfo about = new ChangeInfo("Sobre o jogo", false, null);
+		ChangeInfo about = new ChangeInfo(Tr.t("About the game"), false, null);
 		about.hardlight(Window.TITLE_COLOR);
 		infos.add(about);
 		about.addButton(new ChangeButton(new Image(Asset.getAssetFilePath(GeneralAsset.JAMES_AVATAR_SMALL)),
-				"De onde veio", ORIGIN));
+				Tr.t("Where it came from"), Tr.t(ORIGIN)));
 		about.addButton(new ChangeButton(new Image(Asset.getAssetFilePath(GeneralAsset.JAMES_ABYSS_ICON)),
-				"O que muda", DIFF));
+				Tr.t("What's different"), Tr.t(DIFF)));
 
-		ChangeInfo group = new ChangeInfo("Mudanças", false, null);
+		ChangeInfo group = new ChangeInfo(Tr.t("Changes"), false, null);
 		group.hardlight(Window.TITLE_COLOR);
 		infos.add(group);
 

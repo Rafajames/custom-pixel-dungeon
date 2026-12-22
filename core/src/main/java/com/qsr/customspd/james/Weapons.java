@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Assets;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Char;
@@ -54,9 +55,9 @@ public class Weapons {
 		@Override public String desc() {
 			if (!grows()) return text();
 			int t = strTier();
-			String s = "\n\nCresce com a sua força: ";
-			s += t > baseTier() ? "hoje bate como uma arma de tier " + t + "." : "ainda bate como uma arma de tier " + t + ".";
-			if (t < 5) s += " Com " + Strength.next(t) + " de força passa para o tier " + (t + 1) + ".";
+			String s = Tr.t("\n\nGrows with your strength: ");
+			s += t > baseTier() ? Tr.t("today it hits like a tier ") + t + "." : Tr.t("for now it still hits like a tier ") + t + ".";
+			if (t < 5) s += Tr.t(" With ") + Strength.next(t) + Tr.t(" strength it moves up to tier ") + (t + 1) + ".";
 			return text() + s;
 		}
 
@@ -84,8 +85,8 @@ public class Weapons {
 
 	public static class ThunderBlade extends Base {
 		{ image = GeneralAsset.JAMES_THUNDER_BLADE; hitSound = Assets.Sounds.HIT_SLASH; }
-		String label() { return "Lâmina Trovejante"; }
-		String text()  { return "Um raio salta do alvo para os inimigos próximos."; }
+		String label() { return Tr.t("Thundering Blade"); }
+		String text()  { return Tr.t("Lightning jumps from the target to nearby enemies."); }
 		int color()    { return 0xFFFF33; }
 
 		@Override
@@ -103,8 +104,8 @@ public class Weapons {
 
 	public static class VampireScythe extends Base {
 		{ image = GeneralAsset.JAMES_VAMPIRE_SCYTHE; hitSound = Assets.Sounds.HIT_SLASH; hitSoundPitch = 0.8f; }
-		String label() { return "Foice Vampírica"; }
-		String text()  { return "Rouba parte do dano como vida."; }
+		String label() { return Tr.t("Vampiric Scythe"); }
+		String text()  { return Tr.t("Steals part of the damage as health."); }
 		int color()    { return 0xCC0033; }
 
 		@Override
@@ -121,8 +122,8 @@ public class Weapons {
 
 	public static class SeismicHammer extends Base {
 		{ image = GeneralAsset.JAMES_SEISMIC_HAMMER; hitSound = Assets.Sounds.HIT_CRUSH; }
-		String label() { return "Martelo Sísmico"; }
-		String text()  { return "Abala o chão, ferindo e às vezes atordoando quem está ao redor."; }
+		String label() { return Tr.t("Seismic Hammer"); }
+		String text()  { return Tr.t("Shakes the ground, wounding and sometimes stunning those around you."); }
 		int color()    { return 0xCC8833; }
 
 		@Override
@@ -140,8 +141,8 @@ public class Weapons {
 
 	public static class IceKatana extends Base {
 		{ image = GeneralAsset.JAMES_ICE_KATANA;; hitSound = Assets.Sounds.HIT_SLASH; hitSoundPitch = 1.3f; }
-		String label() { return "Katana de Gelo"; }
-		String text()  { return "Resfria o alvo, pode congelar e causa mais dano em congelados."; }
+		String label() { return Tr.t("Ice Katana"); }
+		String text()  { return Tr.t("Chills the target, can freeze it and deals more damage to frozen enemies."); }
 		int color()    { return 0x66DDFF; }
 
 		@Override
@@ -163,8 +164,8 @@ public class Weapons {
 	/** Luvas do Lutador: com ele, o dano é o dos punhos mais o nível das luvas. */
 	public static class CombatGloves extends Base {
 		{ image = GeneralAsset.JAMES_GLOVES; hitSound = Assets.Sounds.HIT; }
-		String label() { return "Luvas de Combate"; }
-		String text()  { return "Reforçam os socos do Lutador. Cada nível soma 3 de dano em cada soco, também nos poderes."; }
+		String label() { return Tr.t("Combat Gloves"); }
+		String text()  { return Tr.t("They strengthen the Fighter's punches. Each level adds 3 damage to every punch, powers included."); }
 		int color()    { return 0xFF6644; }
 		@Override public ItemSprite.Glowing glowing() { return null; }
 		//o soco do Lutador já usa a força (Fists.might)
@@ -177,8 +178,8 @@ public class Weapons {
 	/** Foice do Necromante. */
 	public static class SoulScythe extends Base {
 		{ image = GeneralAsset.JAMES_VAMPIRE_SCYTHE; hitSound = Assets.Sounds.HIT_SLASH; hitSoundPitch = 0.8f; }
-		String label() { return "Foice do Ceifador"; }
-		String text()  { return "Arma do Necromante. Quanto mais melhorada, mais fortes os servos."; }
+		String label() { return Tr.t("Reaper's Scythe"); }
+		String text()  { return Tr.t("The Necromancer's weapon. The more upgraded it is, the stronger the servants."); }
 		int color()    { return 0x55FF99; }
 		@Override int maxCut() { return 5; } //2–10 com força 10
 	}
@@ -186,8 +187,8 @@ public class Weapons {
 	/** Maça do Clérigo, com os números do jogo oficial. */
 	public static class Cudgel extends Base {
 		{ image = GeneralAsset.JAMES_CUDGEL; hitSound = Assets.Sounds.HIT_CRUSH; ACC = 1.4f; }
-		String label() { return "Maça"; }
-		String text()  { return "Arma leve do Clérigo: acerta com mais facilidade."; }
+		String label() { return Tr.t("Mace"); }
+		String text()  { return Tr.t("The Cleric's light weapon: hits more easily."); }
 		int color()    { return 0xFFDD88; }
 		@Override public ItemSprite.Glowing glowing() { return null; }
 		@Override int baseTier() { return 1; }
@@ -198,8 +199,8 @@ public class Weapons {
 	/** Druida: foice pequena de colher ervas (James 21/12), arma de reserva, mais fraca que a adaga */
 	public static class DruidSickle extends Base {
 		{ image = GeneralAsset.SICKLE; hitSound = Assets.Sounds.HIT_SLASH; }
-		String label() { return "Foice Pequena"; }
-		String text()  { return "A foice de colher ervas da Druida. Fraca: serve para quando o inimigo encosta."; }
+		String label() { return Tr.t("Small Sickle"); }
+		String text()  { return Tr.t("The Druid's herb-gathering sickle. Weak: it's for when an enemy gets close."); }
 		int color()    { return 0x66BB44; }
 		@Override public ItemSprite.Glowing glowing() { return null; }
 		@Override int maxCut() { return 4; } //2–11 com força 10
@@ -207,8 +208,8 @@ public class Weapons {
 
 	public static class HunterDagger extends Base {
 		{ image = GeneralAsset.JAMES_HUNTER_DAGGER; hitSound = Assets.Sounds.HIT_STAB; }
-		String label() { return "Adaga de Caça"; }
-		String text()  { return "Lâmina curta do Besteiro: acerta com mais facilidade."; }
+		String label() { return Tr.t("Hunting Dagger"); }
+		String text()  { return Tr.t("The Crossbowman's short blade: hits more easily."); }
 		int color()    { return 0x88CC55; }
 		@Override public ItemSprite.Glowing glowing() { return null; }
 		{ ACC = 1.2f; }

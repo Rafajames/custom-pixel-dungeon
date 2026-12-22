@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Actor;
 import com.qsr.customspd.actors.Char;
@@ -62,8 +63,7 @@ public class Elements {
 			String name = Dungeon.levelName;
 			if (name == null) return false;
 			if (!name.equals(lavaName)) {
-				String n = SceneryNames.of(Dungeon.layout.getDungeon().get(name).getLayout());
-				lavaValue = n != null && n.toLowerCase().contains("lava");
+				lavaValue = SceneryNames.lava(Dungeon.layout.getDungeon().get(name).getLayout());
 				lavaName = name;
 			}
 			return lavaValue;
@@ -264,7 +264,7 @@ public class Elements {
 		if (ch == Dungeon.hero) {
 			Dungeon.observe();
 			//avisa uma vez por trecho de gelo, não a cada escorregão
-			if (Math.abs(Actor.now() - lastSlipWarning) > 10) GLog.w("Você escorregou no gelo!");
+			if (Math.abs(Actor.now() - lastSlipWarning) > 10) GLog.w(Tr.t("You slipped on the ice!"));
 			lastSlipWarning = Actor.now();
 		}
 	}
@@ -388,7 +388,7 @@ public class Elements {
 			ch.damage(dmg, this);
 			if (!ch.isAlive() && ch == Dungeon.hero) {
 				Dungeon.fail(getClass());
-				GLog.n("O vapor matou você...");
+				GLog.n(Tr.t("The steam killed you..."));
 			}
 		}
 
@@ -400,7 +400,7 @@ public class Elements {
 
 		@Override
 		public String tileDesc() {
-			return tier() == 1 ? "Vapor. Atrapalha a visão." : tier() == 2 ? "Vapor quente. Queima de leve." : "Vapor denso e escaldante. Queima e cega.";
+			return tier() == 1 ? Tr.t("Steam. Obscures vision.") : tier() == 2 ? Tr.t("Hot steam. Burns lightly.") : Tr.t("Dense, scalding steam. Burns and blinds.");
 		}
 	}
 
@@ -457,7 +457,7 @@ public class Elements {
 
 		@Override
 		public String tileDesc() {
-			return "Poça ácida. Corrói quem estiver nela.";
+			return Tr.t("Acid pool. Corrodes anyone standing in it.");
 		}
 	}
 
@@ -472,7 +472,7 @@ public class Elements {
 
 		@Override
 		public String tileDesc() {
-			return "Lama. Quem estiver nela fica lento.";
+			return Tr.t("Mud. Anyone standing in it is slowed.");
 		}
 	}
 
@@ -491,7 +491,7 @@ public class Elements {
 
 		@Override
 		public String tileDesc() {
-			return "Plantas na água. Prendem quem estiver nelas.";
+			return Tr.t("Water plants. They root anyone standing in them.");
 		}
 	}
 

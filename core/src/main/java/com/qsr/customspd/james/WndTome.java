@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.assets.Asset;
 import com.qsr.customspd.scenes.GameScene;
@@ -26,7 +27,7 @@ public class WndTome extends Window {
 		title.setPos((w - title.width())/2, 2);
 		add(title);
 
-		RenderedTextBlock hint = PixelScene.renderTextBlock("Segure: o que faz.  +  : põe na barra", 5);
+		RenderedTextBlock hint = PixelScene.renderTextBlock(Tr.t("Hold: what it does.  +  : add to the bar"), 5);
 		hint.hardlight(0xAAAAAA);
 		hint.setPos((w - hint.width())/2, title.bottom() + 2);
 		add(hint);

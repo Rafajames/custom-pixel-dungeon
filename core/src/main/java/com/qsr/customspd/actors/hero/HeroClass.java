@@ -21,6 +21,7 @@
 
 package com.qsr.customspd.actors.hero;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Badges;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.SPDSettings;
@@ -98,20 +99,20 @@ public enum HeroClass {
 
 	private String[] texts(){
 		switch (this) {
-			case FIGHTER: return new String[]{"lutador",
-					"Luta de mãos vazias com golpes que são poderes.", "Poderes: Punho de Fogo, Rajada, Chute Tornado, Contra-Ataque, Arremesso e Aura Suprema."};
-			case ARCHER: return new String[]{"besteiro",
-					"Uma besta mecânica dos anões que evolui a cada faixa e libera poderes que gastam virotes.", "Besta de Anão, adaga de caça, 10 virotes e a Aljava de Virotes."};
-			case SPECTRAL: return new String[]{"espadachim espectral",
-					"Katana de gelo, passos sombrios e cortes à distância.", "Poderes: Passo Sombra, Lâmina Esmeralda, Toque do Além e Duplo Espectral."};
-			case SUMMONER: return new String[]{"invocador",
-					"Luta com aliados que ele mesmo chama.", "Poderes: Invocar Aliado, Onda de Impacto, Exército e Pacto de Sangue."};
-			case DRUID: return new String[]{"druida",
-					"Atira pedrinhas, sementes e pedras rúnicas com o estilingue; o efeito sai na hora onde caem.", "Estilingue, foice pequena, 3 sementes e a Bolsa de Sementes, que abre o menu dos poderes."};
-			case CLERIC: return new String[]{"clérigo",
-					"Servo da luz que lança feitiços com o Tomo Sagrado, como no Shattered.", "Começa com maça, armadura de pano e o Tomo Sagrado."};
-			case NECROMANCER: return new String[]{"necromante",
-					"Ergue os mortos e rouba a vida dos inimigos.", "Começa com a Foice do Ceifador e a Lanterna das Almas, que abre o menu dos poderes."};
+			case FIGHTER: return new String[]{Tr.t("fighter"),
+					Tr.t("Fights bare-handed, with strikes that are powers."), Tr.t("Powers: Fire Fist, Flurry, Tornado Kick, Counterattack, Throw and Supreme Aura.")};
+			case ARCHER: return new String[]{Tr.t("crossbowman"),
+					Tr.t("A mechanical dwarven crossbow that evolves with each tier and unlocks powers that spend bolts."), Tr.t("Dwarven Crossbow, hunting dagger, 10 bolts and the Bolt Quiver.")};
+			case SPECTRAL: return new String[]{Tr.t("spectral blade"),
+					Tr.t("Ice katana, shadow steps and ranged slashes."), Tr.t("Powers: Shadow Step, Emerald Blade, Touch of the Beyond and Spectral Double.")};
+			case SUMMONER: return new String[]{Tr.t("summoner"),
+					Tr.t("Fights with allies of their own summoning."), Tr.t("Powers: Summon Ally, Shockwave, Army and Blood Pact.")};
+			case DRUID: return new String[]{Tr.t("druid"),
+					Tr.t("Shoots pebbles, seeds and runestones with the slingshot; the effect triggers right where they land."), Tr.t("Slingshot, small sickle, 3 seeds and the Seed Pouch, which opens the powers menu.")};
+			case CLERIC: return new String[]{Tr.t("cleric"),
+					Tr.t("A servant of the light who casts spells with the Holy Tome, as in Shattered."), Tr.t("Starts with a mace, cloth armor and the Holy Tome.")};
+			case NECROMANCER: return new String[]{Tr.t("necromancer"),
+					Tr.t("Raises the dead and steals the life of enemies."), Tr.t("Starts with the Reaper's Scythe and the Lantern of Souls, which opens the powers menu.")};
 			default: return null;
 		}
 	}

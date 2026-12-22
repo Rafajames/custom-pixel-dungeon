@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.ui.RedButton;
 import com.qsr.customspd.utils.GLog;
 
@@ -9,7 +10,7 @@ public class GodButton extends RedButton {
 	private boolean shown;
 
 	public GodButton(){
-		super("IMORTAL", 6);
+		super(Tr.t("IMMORTAL"), 6);
 		shown = !Cheats.god();
 	}
 
@@ -18,7 +19,7 @@ public class GodButton extends RedButton {
 		super.update();
 		if (shown != Cheats.god()){
 			shown = Cheats.god();
-			text(shown ? "IMORTAL: SIM" : "IMORTAL: NÃO");
+			text(shown ? Tr.t("IMMORTAL: YES") : Tr.t("IMMORTAL: NO"));
 			textColor(shown ? 0x44FF44 : 0xAAAAAA);
 		}
 	}
@@ -27,7 +28,7 @@ public class GodButton extends RedButton {
 	protected void onClick() {
 		super.onClick();
 		Cheats.set(0, !Cheats.god());
-		if (Cheats.god()) GLog.p("Vida infinita LIGADA.");
-		else GLog.w("Vida infinita DESLIGADA.");
+		if (Cheats.god()) GLog.p(Tr.t("Infinite health ON."));
+		else GLog.w(Tr.t("Infinite health OFF."));
 	}
 }

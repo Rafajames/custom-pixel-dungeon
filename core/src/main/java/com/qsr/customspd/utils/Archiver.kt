@@ -48,7 +48,7 @@ object Archiver {
         val target = File(destCanonical, entryName.replace('/', File.separatorChar)).canonicalFile
         val root = destCanonical.path + File.separator
         if (target.path != destCanonical.path && !target.path.startsWith(root)) {
-            throw IOException("Entrada de zip fora da pasta de destino: $entryName")
+            throw IOException("Zip entry outside of the destination folder: $entryName")
         }
         return target
     }

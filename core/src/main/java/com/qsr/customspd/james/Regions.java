@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.modding.LevelScheme;
 
@@ -17,16 +18,16 @@ public class Regions {
 
 	public static final int COUNT = 5;
 
-	public static final String[] NAMES = {"Esgotos e natureza", "Prisão e terror", "Cavernas e gelo",
-			"Cidade e torre", "Salões, abismo e espaço"};
-	public static final String[] TOWNS = {"Vila inicial", "Vilarejo", "Cidade pequena", "Cidade", "Capital"};
+	public static final String[] NAMES = {Tr.n("Sewers and nature"), Tr.n("Prison and terror"), Tr.n("Caves and ice"),
+			Tr.n("City and tower"), Tr.n("Halls, abyss and space")};
+	public static final String[] TOWNS = {Tr.n("Starting village"), Tr.n("Hamlet"), Tr.n("Small town"), Tr.n("City"), "Capital"};
 
 	public static final String[][] MINI = {
-			{"Esgotos", "Colmeia e aranhas", "Praia", "Floresta", "Jardins"},
-			{"Prisão", "Cripta", "Templo maldito", "Assombração", "Frio e oriente"},
-			{"Cavernas", "Gelo", "Gnolls e kobolds", "Lava e dragão", "Gemas"},
-			{"Cidade", "Torres", "Templos", "Castelos", "Vilas"},
-			{"Salões", "Abismo", "Vazio", "Lab. espacial", "Contenção alien.", "Gelo e veneno"}};
+			{Tr.n("Sewers"), Tr.n("Hive and spiders"), Tr.n("Beach"), Tr.n("Forest"), Tr.n("Gardens")},
+			{Tr.n("Prison"), Tr.n("Crypt"), Tr.n("Cursed Temple"), Tr.n("Haunting"), Tr.n("Cold and orient")},
+			{Tr.n("Caves"), Tr.n("Ice"), Tr.n("Gnolls and kobolds"), Tr.n("Lava and Dragon"), Tr.n("Gems")},
+			{Tr.n("City"), Tr.n("Towers"), Tr.n("Temples"), Tr.n("Castles"), Tr.n("Villages")},
+			{Tr.n("Halls"), Tr.n("Abyss"), Tr.n("Void"), Tr.n("Space lab"), Tr.n("Alien contain."), Tr.n("Ice and poison")}};
 
 	/** primeiro andar de cada mini região */
 	public static final int[][] FIRST = {

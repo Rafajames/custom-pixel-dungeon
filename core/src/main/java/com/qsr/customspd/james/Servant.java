@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Actor;
 import com.qsr.customspd.actors.Char;
@@ -36,8 +37,8 @@ public class Servant extends DirectableAlly {
 		defenseSkill = 5 + power;
 	}
 
-	@Override public String name() { return "Esqueleto Servo"; }
-	@Override public String description() { return "Um morto erguido para lutar por você."; }
+	@Override public String name() { return Tr.t("Skeleton Servant"); }
+	@Override public String description() { return Tr.t("A dead one raised to fight for you."); }
 	@Override public int attackSkill(Char target) { return 10 + 2 * power; }
 	@Override public int damageRoll() { return Random.NormalIntRange(2 + power / 2, 6 + power); }
 	@Override public int drRoll() { return super.drRoll() + Random.NormalIntRange(0, power / 2); }
@@ -45,8 +46,8 @@ public class Servant extends DirectableAlly {
 	/** companheiro permanente do Sino dos Pactos */
 	public static class Companion extends Servant {
 		{ spriteClass = GnollSprite.class; }
-		@Override public String name() { return "Companheiro do Pacto"; }
-		@Override public String description() { return "Seu aliado fiel. Fica mais forte junto com você."; }
+		@Override public String name() { return Tr.t("Pact Companion"); }
+		@Override public String description() { return Tr.t("Your faithful ally. Grows stronger along with you."); }
 	}
 
 	public static int count(Class<? extends Servant> type) {

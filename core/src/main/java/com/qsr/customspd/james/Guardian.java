@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Assets;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Actor;
@@ -37,8 +38,8 @@ public class Guardian extends Mob {
 	private boolean charging = false;
 	private int retreat = 0;
 
-	@Override public String name() { return "Aldric, o Cavaleiro Caído"; }
-	@Override public String description() { return "O guarda da cidade, tomado pela sombra do amuleto: agora um cavaleiro caído de olhos roxos. Quando uma área for marcada, saia dela."; }
+	@Override public String name() { return Tr.t("Aldric, the Fallen Knight"); }
+	@Override public String description() { return Tr.t("The town guard, taken by the amulet's shadow: now a fallen knight with purple eyes. When an area is marked, get out of it."); }
 	@Override public int attackSkill(Char target) { return 20 + level; }
 	@Override public int damageRoll() { return Random.NormalIntRange(HT / 60 + level / 2, HT / 40 + level); }
 	@Override public int drRoll() { return super.drRoll() + Random.NormalIntRange(0, level / 3); }
@@ -61,7 +62,7 @@ public class Guardian extends Mob {
 		g.beckon(hero.pos);
 		Fx.vortex(cell, 0x9944CC, 3f);
 		Sample.INSTANCE.play(Assets.Sounds.CHALLENGE);
-		GLog.n("Aldric, o Cavaleiro Caído, surge das sombras!");
+		GLog.n(Tr.t("Aldric, the Fallen Knight, emerges from the shadows!"));
 	}
 
 	private static int freeCell(int center, int avoid, int radius) {
@@ -113,7 +114,7 @@ public class Guardian extends Mob {
 				c.HP = c.HT = Math.max(30, HT / 20);
 				GameScene.add(c);
 			}
-			GLog.n("Três cristais surgem e curam Aldric! Quebre os cristais.");
+			GLog.n(Tr.t("Three crystals appear and heal Aldric! Break the crystals."));
 		} else if (phase == 2 && HP <= HT / 3) {
 			phase = 3;
 			baseSpeed = 1.5f;
@@ -128,7 +129,7 @@ public class Guardian extends Mob {
 				GameScene.add(s);
 				s.beckon(hero.pos);
 			}
-			GLog.n("Aldric chama soldados sombrios e fica mais rápido!");
+			GLog.n(Tr.t("Aldric calls dark soldiers and becomes faster!"));
 		}
 
 		int healers = crystals();
@@ -145,7 +146,7 @@ public class Guardian extends Mob {
 				int cell = freeCell(marked, hero.pos, 3);
 				if (heroWithin(marked, 0)) {
 					hurtHero(damageRoll() * 3 / 2);
-					GLog.n("A investida acertou em cheio!");
+					GLog.n(Tr.t("The charge hit full force!"));
 				}
 				for (int step : PathFinder.NEIGHBOURS8) {
 					if (Dungeon.level.passable[marked + step] && Actor.findChar(marked + step) == null) {
@@ -172,8 +173,8 @@ public class Guardian extends Mob {
 			marked = charging ? hero.pos : pos;
 			if (!charging) marked = hero.pos;
 			Fx.vortex(marked, 0xFF3333, charging ? 0.8f : 1.5f);
-			if (sprite != null) sprite.showStatus(0xFF3333, charging ? "INVESTIDA!" : "GOLPE!");
-			GLog.w(charging ? "Aldric mira uma investida: saia do lugar!" : "Aldric ergue o espadão: afaste-se!");
+			if (sprite != null) sprite.showStatus(0xFF3333, charging ? Tr.t("CHARGE!") : Tr.t("STRIKE!"));
+			GLog.w(charging ? Tr.t("Aldric aims a charge: get out of the way!") : Tr.t("Aldric raises his greatsword: back away!"));
 			spend(TICK);
 			return true;
 		}
@@ -181,7 +182,7 @@ public class Guardian extends Mob {
 		//de longe: onda de corte que voa até o herói
 		if (!Dungeon.level.adjacent(pos, hero.pos) && Dungeon.level.distance(pos, hero.pos) <= 7 && turn % 4 == 2
 				&& new Ballistica(pos, hero.pos, Ballistica.PROJECTILE).collisionPos == hero.pos) {
-			GLog.w("Aldric solta uma onda de corte!");
+			GLog.w(Tr.t("Aldric unleashes a slashing wave!"));
 			spend(TICK);
 			if (sprite instanceof GuardianSprite && (sprite.visible || hero.sprite.visible)) {
 				((GuardianSprite) sprite).wave(hero.pos, this);
@@ -265,7 +266,7 @@ public class Guardian extends Mob {
 		Ending.state(Dungeon.hero).defeated = true;
 		AldricBlade.drop(pos);
 		if (Dungeon.level instanceof com.qsr.customspd.levels.Sanctum) Story.guardianFell();
-		else GLog.p("Aldric caiu. Fale com a Sacerdotisa.");
+		else GLog.p(Tr.t("Aldric has fallen. Speak to the Priestess."));
 	}
 
 	@Override
@@ -297,8 +298,8 @@ public class Guardian extends Mob {
 			EXP = 0;
 			state = PASSIVE;
 		}
-		@Override public String name() { return "Cristal Sombrio"; }
-		@Override public String description() { return "Cura o Guardião enquanto existir."; }
+		@Override public String name() { return Tr.t("Dark Crystal"); }
+		@Override public String description() { return Tr.t("Heals the Guardian as long as it exists."); }
 		@Override protected boolean act() { spend(TICK); return true; }
 		@Override public void beckon(int cell) {}
 	}
@@ -310,8 +311,8 @@ public class Guardian extends Mob {
 			EXP = 0;
 			state = HUNTING;
 		}
-		@Override public String name() { return "Soldado Sombrio"; }
-		@Override public String description() { return "Uma sombra a serviço do Guardião."; }
+		@Override public String name() { return Tr.t("Dark Soldier"); }
+		@Override public String description() { return Tr.t("A shadow in the Guardian's service."); }
 		@Override public int attackSkill(Char target) { return 15 + power; }
 		@Override public int damageRoll() { return Random.NormalIntRange(power / 3 + 2, power / 2 + 8); }
 		@Override public void storeInBundle(Bundle b) { super.storeInBundle(b); b.put("power", power); }

@@ -13,10 +13,12 @@
 - Permissões e segredos do Claude: `.claude/settings.json` (bloqueia ler chaves e `git reset --hard`, força push e apagar branch; pedir ok para `push` no `main`). `.github/CODEOWNERS` marca os arquivos críticos.
 
 ## Limites do Claude aqui
-- Não alcança Maven Central: o build só roda no CI.
+- O APK só é montado no CI (o repositório do Android é bloqueado). O Maven Central abriu em 22/12: tirando os módulos `android` e `ios` numa cópia, dá para compilar e jogar a versão de PC aqui.
 - Push de branch funciona; apagar branch/etiqueta e mexer em configurações do repo não.
 - Artefatos do Actions bloqueados: usar `relatorio` ou o release.
 - `teste.yml` às vezes falha com "textura nao carregou": rodar de novo uma vez.
+- Classe que parece sem uso pode ser criada pelo nome, por mapa ou mod: `levels/`, `items/`, `actors/mobs/`,
+  `plants/`, armadilhas. Por isso `LastShopLevel`, `DeadEndLevel` e `MerchantsBeacon` ficam.
 - Código: nada de APIs do Java 8 (`java.util.function`), minSdk 19.
 
 ## Jogador de testes (rodada por personagem)
