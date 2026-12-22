@@ -376,7 +376,8 @@ public class Grove {
 				return true;
 			}
 			int left = RITUAL_TURNS - turn;
-			if (turn > 0 && (left == 6 || left == 3 || left == 1)) GLog.i(Tr.t("The circle glows: %d turns left.", left));
+			if (turn > 0 && (left == 6 || left == 3)) GLog.i(Tr.t("The circle glows: %d turns left.", left));
+			if (turn > 0 && left == 1) GLog.i(Tr.t("The circle glows: one last turn!"));
 			turn++;
 			spend(TICK);
 			return true;

@@ -256,7 +256,8 @@ public class GroveShow {
 				seed.execute(hero, "ABSORB");
 				absorbAt = h;
 				caption("absorve");
-			} else if (heap != null && hero.pos != heap.pos) {
+			} else if (heap != null) {
+				//em cima da semente, o mesmo toque apanha; longe, anda até ela
 				if (!picking) caption("floresceu");
 				picking = true;
 				hero.handle(heap.pos);
