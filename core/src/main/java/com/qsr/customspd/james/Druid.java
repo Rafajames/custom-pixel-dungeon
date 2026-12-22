@@ -63,19 +63,6 @@ public final class Druid {
 		return sling;
 	}
 
-	/**
-	 * Faixa 4 conforme a subclasse (James 22/12): a Elemental fica com as 3 de elemento, a Metamorfa com as 3
-	 * dos animais. Fora de uma partida (tela de informação) ou sem subclasse, aparecem as 6.
-	 */
-	public static com.qsr.customspd.actors.hero.abilities.ArmorAbility[] abilities() {
-		com.qsr.customspd.actors.hero.abilities.ArmorAbility[] elemental = {new Powers.Supernova(), new Powers.Zero(), new Powers.Thunder()};
-		com.qsr.customspd.actors.hero.abilities.ArmorAbility[] meta = {new Powers.WolfCharge(), new Powers.BearRoar(), new Powers.FalconDive()};
-		Hero hero = Dungeon.hero;
-		if (is(hero) && hero.subClass == ElementalForm.SUBCLASS) return elemental;
-		if (is(hero) && hero.subClass == MetaForm.SUBCLASS) return meta;
-		return new com.qsr.customspd.actors.hero.abilities.ArmorAbility[]{elemental[0], elemental[1], elemental[2], meta[0], meta[1], meta[2]};
-	}
-
 	/** o que o estilingue da Druida atira além da pedrinha */
 	public static boolean isAmmo(Item item) {
 		return item instanceof Plant.Seed

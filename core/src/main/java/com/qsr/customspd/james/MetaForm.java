@@ -151,22 +151,6 @@ public class MetaForm extends Buff {
 		if (swap && !Cheats.charges()) core.gain(Fists.cost(power) - price);
 	}
 
-	/** faixa 4 (habilidade de armadura da Metamorfa): vira o animal na hora, sem gastar energia nem esperar o descanso */
-	public static void free(Hero hero, int form) {
-		MetaForm now = hero.buff(MetaForm.class);
-		if (now != null && now.form == form) return;
-		if (now != null) now.detachQuiet();
-		Rest rest = hero.buff(Rest.class);
-		if (rest != null) rest.detach();
-		MetaForm m = Buff.affect(hero, MetaForm.class);
-		m.form = form;
-		m.left = duration(hero, form);
-		m.enter(hero);
-		if (form == URSO) Buff.affect(hero, Barrier.class).setShield(5 + hero.lvl / 2 + 5 * extra(hero, URSO));
-		hero.sprite.emitter().burst(Speck.factory(Speck.STAR), 10);
-		GLog.p(Tr.t(TITLES[form]) + " (" + m.left + Tr.t(" turns") + ").");
-	}
-
 	public void enter(Hero hero) {
 		hero.flying = form == PASSARO || hero.buff(com.qsr.customspd.actors.buffs.Levitation.class) != null;
 		if (hero.sprite instanceof HeroSprite) ((HeroSprite) hero.sprite).updateArmor();
