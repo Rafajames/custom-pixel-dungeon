@@ -97,6 +97,7 @@ public class HeroSprite extends CharSprite {
 		if (metaForm()) return;
 
 		runRate = RUN_FRAMERATE;
+		perspectiveRaise = 6 / 16f;
 
 		//a Druida Elemental troca de desenho conforme a forma
 		texture( Dungeon.hero.heroClass.spritesheet() );
@@ -148,6 +149,7 @@ public class HeroSprite extends CharSprite {
 		boolean bird = f == com.qsr.customspd.james.MetaForm.PASSARO;
 
 		runRate = bird ? 8 : RUN_FRAMERATE;
+		perspectiveRaise = bird ? com.qsr.customspd.james.MetaForm.BIRD_RAISE : 6 / 16f;
 		idle = new Animation( bird ? 6 : 2, true );
 		run = new Animation( (int) runRate, true );
 		attack = new Animation( 15, false );

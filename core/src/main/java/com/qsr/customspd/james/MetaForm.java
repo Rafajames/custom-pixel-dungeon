@@ -52,7 +52,9 @@ public class MetaForm extends Buff {
 	public static final HeroSubClass SUBCLASS = HeroSubClass.FLAMELORD;
 
 	/** quadros de cada desenho: largura, altura, quantidade */
-	public static final int[][] FRAMES = {{25, 21, 13}, {24, 24, 13}, {25, 18, 9}};
+	public static final int[][] FRAMES = {{29, 21, 13}, {24, 24, 13}, {25, 18, 9}};
+	/** o pássaro voa na altura do morcego (James 22/12): sobe 5 pixels além do normal */
+	public static final float BIRD_RAISE = 11 / 16f;
 
 	public int form = -1;
 	public int left = 0;
