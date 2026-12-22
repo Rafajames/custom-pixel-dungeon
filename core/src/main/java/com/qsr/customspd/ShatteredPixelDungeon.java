@@ -100,7 +100,7 @@ public class ShatteredPixelDungeon extends Game {
 	@Override
 	public void render() {
 		super.render();
-		com.qsr.customspd.james.AutoTest.frame();
+		com.qsr.customspd.james.testes.AutoTest.frame();
 	}
 
 	@Override

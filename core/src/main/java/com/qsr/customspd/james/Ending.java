@@ -97,7 +97,7 @@ public class Ending {
 	}
 
 	/** bit em miniBosses: o mini-chefe da primeira região morreu */
-	static final int FIRST_BOSS_DEAD = 1 << 8;
+	public static final int FIRST_BOSS_DEAD = 1 << 8;
 
 	public static State state(Hero hero) {
 		return Buff.affect(hero, State.class);
@@ -246,7 +246,7 @@ public class Ending {
 	private static int carryTimeline = 0, carryBonuses = 0;
 	private static Item carryItem = null, carryBlade = null;
 
-	static void restart(Hero hero, int timeline, int bonuses, Item item) {
+	public static void restart(Hero hero, int timeline, int bonuses, Item item) {
 		carryTimeline = timeline;
 		carryBonuses = bonuses;
 		carryItem = null;

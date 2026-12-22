@@ -28,7 +28,7 @@ public class WndFloors extends Window {
 		});
 	}
 
-	WndFloors(int region) {
+	public WndFloors(int region) {
 		ArrayList<String> floors = new ArrayList<>();
 		for (String name : Dungeon.layout.getDungeon().keySet()) {
 			if (name.startsWith("missao") || name.equals(com.qsr.customspd.levels.Sanctum.NAME) || Towns.index(name) > 0) continue;

@@ -30,7 +30,7 @@ public class FakeAmulet extends Item {
 
 	public static final int NONE = 0, DROPPED = 1, TRAPPED = 2, PASSAGE = 3, FREE = 4;
 	/** andar (número mostrado) do chefe que deixa o amuleto e do pergaminho */
-	static final int SCROLL_FLOOR = 30;
+	public static final int SCROLL_FLOOR = 30;
 
 	{
 		image = GeneralAsset.AMULET;
@@ -56,7 +56,7 @@ public class FakeAmulet extends Item {
 		return s == TRAPPED || s == PASSAGE;
 	}
 
-	static String bossFloor() {
+	public static String bossFloor() {
 		return Regions.floor(Regions.BOSS[0]);
 	}
 
@@ -67,7 +67,7 @@ public class FakeAmulet extends Item {
 	// ---------- 1: o chefe do andar 27 cai e deixa o amuleto
 
 	/** chamado por Towns.onDeath no chefe da região 1; true = a história tomou conta (sem portal para o povoado ainda) */
-	static boolean bossFell(Mob boss) {
+	public static boolean bossFell(Mob boss) {
 		Ending.State s = Ending.state(Dungeon.hero);
 		if (s.fake != NONE) return false;
 		s.fake = DROPPED;
@@ -91,7 +91,7 @@ public class FakeAmulet extends Item {
 	// ---------- 2: na vila, a Sacerdotisa tenta purificar e é presa
 
 	/** conversa com a Sacerdotisa; true se a história do amuleto falso respondeu */
-	static boolean talk(final Priestess priestess, final Hero hero) {
+	public static boolean talk(final Priestess priestess, final Hero hero) {
 		final Ending.State s = Ending.state(hero);
 		final FakeAmulet amulet = hero.belongings.getItem(FakeAmulet.class);
 		if (s.fake == DROPPED && amulet != null) {
@@ -125,7 +125,7 @@ public class FakeAmulet extends Item {
 		return false;
 	}
 
-	static void trap(Priestess priestess, Hero hero, FakeAmulet amulet) {
+	public static void trap(Priestess priestess, Hero hero, FakeAmulet amulet) {
 		Ending.State s = Ending.state(hero);
 		amulet.detachAll(hero.belongings.backpack);
 		s.fake = TRAPPED;
@@ -214,7 +214,7 @@ public class FakeAmulet extends Item {
 	}
 
 	/** a escada da passagem secreta (a última saída do andar) */
-	static LevelTransition passage() {
+	public static LevelTransition passage() {
 		LevelTransition last = null;
 		for (LevelTransition t : Dungeon.level.transitions) if (t.type == LevelTransition.Type.REGULAR_EXIT) last = t;
 		return last;

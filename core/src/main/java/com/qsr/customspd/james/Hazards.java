@@ -154,7 +154,7 @@ public class Hazards {
 		}
 	}
 
-	static Class<? extends Hazard> typeFor(String name) {
+	public static Class<? extends Hazard> typeFor(String name) {
 		if (!Floors.common(name) || Floors.number(name) < 3) return null;
 		if (com.qsr.customspd.james.boss.Bosses.arenaFloor(name)) return null;
 		//mistura a semente para andares vizinhos não saírem iguais

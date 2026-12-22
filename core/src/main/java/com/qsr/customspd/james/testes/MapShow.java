@@ -1,5 +1,9 @@
-package com.qsr.customspd.james;
+package com.qsr.customspd.james.testes;
 
+import com.qsr.customspd.james.Ending;
+import com.qsr.customspd.james.Regions;
+import com.qsr.customspd.james.WndRegion;
+import com.qsr.customspd.james.WndWorld;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.PixmapIO;

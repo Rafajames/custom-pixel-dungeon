@@ -33,11 +33,11 @@ public abstract class Villager extends NPC {
 	private int home = -1;
 
 	abstract String label();
-	abstract String[] lines();
+	public abstract String[] lines();
 	/** quantas casas se afasta; 0 fica parado */
 	abstract int range();
 	/** 0 sem missão, 1 ferreiro, 2 padeira, 3 velho, 6 runista */
-	int quest() { return 0; }
+	public int quest() { return 0; }
 
 	@Override public String name() { return label(); }
 	@Override public String description() { return Tr.t("Lives in the village."); }
@@ -174,7 +174,7 @@ public abstract class Villager extends NPC {
 	}
 
 	/** cajado do Mago comum (não o grande), equipado ou na mochila */
-	static com.qsr.customspd.items.weapon.melee.MagesStaff staffOf(Hero hero) {
+	public static com.qsr.customspd.items.weapon.melee.MagesStaff staffOf(Hero hero) {
 		for (Item i : hero.belongings) {
 			if (i instanceof com.qsr.customspd.items.weapon.melee.MagesStaff && !(i instanceof GreatStaff)) {
 				return (com.qsr.customspd.items.weapon.melee.MagesStaff) i;
@@ -199,7 +199,7 @@ public abstract class Villager extends NPC {
 		for (int k = 0; k < n; k++) hero.belongings.getItem(type).detach(hero.belongings.backpack);
 	}
 
-	static boolean ready(Hero hero, Ending.State state, int q) {
+	public static boolean ready(Hero hero, Ending.State state, int q) {
 		if (q == 1) return count(hero, Fragments.class) >= 10;
 		if (q == 2) return count(hero, MysteryMeat.class) >= 3;
 		if (q == 6) return runestones(hero) >= 2;
@@ -207,7 +207,7 @@ public abstract class Villager extends NPC {
 		return (state.miniBosses & Ending.FIRST_BOSS_DEAD) != 0;
 	}
 
-	static void complete(Hero hero, Ending.State state, int q) {
+	public static void complete(Hero hero, Ending.State state, int q) {
 		state.questsDone |= 1 << q;
 		if (q == 1) {
 			take(hero, Fragments.class, 10);
@@ -287,8 +287,8 @@ public abstract class Villager extends NPC {
 		{ spriteClass = VillagerSprite.Smith.class; properties.add(Property.IMMOVABLE); }
 		@Override String label() { return Tr.t("Blacksmith"); }
 		@Override int range() { return 0; }
-		@Override String[] lines() { return new String[]{Tr.t("Steel doesn't bend itself."), Tr.t("Fragments turn into fine things on my anvil.")}; }
-		@Override int quest() {
+		@Override public String[] lines() { return new String[]{Tr.t("Steel doesn't bend itself."), Tr.t("Fragments turn into fine things on my anvil.")}; }
+		@Override public int quest() {
 			//Grande Cajado: só Mago nível 15+, e sem a missão dos fragmentos em andamento
 			Hero h = Dungeon.hero;
 			Ending.State s = Ending.state(h);
@@ -305,83 +305,83 @@ public abstract class Villager extends NPC {
 		@Override String label() { return Tr.t("Master Teobaldo, the Runesmith"); }
 		@Override public String description() { return Tr.t("The Wandmaker's older brother: same bald head, same mustache, a blue robe instead of a red one. His fingers are stained with ink and he grumbles about a rune that didn't work out."); }
 		@Override int range() { return 0; }
-		@Override String[] lines() { return new String[]{Tr.t("Still laughing at that crooked rune? Hmpf."),
+		@Override public String[] lines() { return new String[]{Tr.t("Still laughing at that crooked rune? Hmpf."),
 				Tr.t("My brother went down into the dungeon to make wands. I stayed. Someone in this family had to have some sense."),
 				Tr.t("If you find an old man in a red robe down there, tell him his brother sends his regards. And that his runes are better."),
 				Tr.t("A real rune takes you to the bottom. Mine only knows the way home."),
 				Tr.t("If the rune saved you down there, don't tell me. I'll be jealous.")}; }
-		@Override int quest() { return 6; }
+		@Override public int quest() { return 6; }
 	}
 
 	public static class Baker extends Villager {
 		{ spriteClass = VillagerSprite.Baker.class; properties.add(Property.IMMOVABLE); }
 		@Override String label() { return Tr.t("Baker"); }
 		@Override int range() { return 0; }
-		@Override String[] lines() { return new String[]{Tr.t("Warm bread before going down does you good."), Tr.t("Please don't eat strange meat raw.")}; }
-		@Override int quest() { return 2; }
+		@Override public String[] lines() { return new String[]{Tr.t("Warm bread before going down does you good."), Tr.t("Please don't eat strange meat raw.")}; }
+		@Override public int quest() { return 2; }
 	}
 
 	public static class Elder extends Villager {
 		{ spriteClass = VillagerSprite.Elder.class; properties.add(Property.IMMOVABLE); }
 		@Override String label() { return Tr.t("Old Anselmo"); }
 		@Override int range() { return 0; }
-		@Override String[] lines() { return new String[]{Tr.t("There is one enemy stronger than the others in each region."), Tr.t("A traveling merchant passes through floors that end in 5.")}; }
-		@Override int quest() { return 3; }
+		@Override public String[] lines() { return new String[]{Tr.t("There is one enemy stronger than the others in each region."), Tr.t("A traveling merchant passes through floors that end in 5.")}; }
+		@Override public int quest() { return 3; }
 	}
 
 	public static class Man extends Villager {
 		{ spriteClass = VillagerSprite.Man.class; }
 		@Override String label() { return Tr.t("Villager"); }
 		@Override int range() { return 3; }
-		@Override String[] lines() { return new String[]{Tr.t("They say the ground on some floors is pure ice."), Tr.t("When the ceiling cracks down there, run.")}; }
+		@Override public String[] lines() { return new String[]{Tr.t("They say the ground on some floors is pure ice."), Tr.t("When the ceiling cracks down there, run.")}; }
 	}
 
 	public static class Woman extends Villager {
 		{ spriteClass = VillagerSprite.Woman.class; }
 		@Override String label() { return Tr.t("Villager##f"); }
 		@Override int range() { return 3; }
-		@Override String[] lines() { return new String[]{Tr.t("Three runestones and a bit of energy can transmute fate."), Tr.t("The Priestess tends the temple to the south.")}; }
+		@Override public String[] lines() { return new String[]{Tr.t("Three runestones and a bit of energy can transmute fate."), Tr.t("The Priestess tends the temple to the south.")}; }
 	}
 
 	public static class Boy extends Villager {
 		{ spriteClass = VillagerSprite.Boy.class; }
 		@Override String label() { return Tr.t("Boy"); }
 		@Override int range() { return 5; }
-		@Override String[] lines() { return new String[]{Tr.t("When I grow up I'm going to get the Amulet!"), Tr.t("I saw a green beast that bursts into gas!")}; }
+		@Override public String[] lines() { return new String[]{Tr.t("When I grow up I'm going to get the Amulet!"), Tr.t("I saw a green beast that bursts into gas!")}; }
 	}
 
 	public static class Girl extends Villager {
 		{ spriteClass = VillagerSprite.Girl.class; }
 		@Override String label() { return Tr.t("Girl"); }
 		@Override int range() { return 5; }
-		@Override String[] lines() { return new String[]{Tr.t("Have you seen my dog?"), Tr.t("The chickens got out again.")}; }
+		@Override public String[] lines() { return new String[]{Tr.t("Have you seen my dog?"), Tr.t("The chickens got out again.")}; }
 	}
 
 	public static class Fisher extends Villager {
 		{ spriteClass = VillagerSprite.Fisher.class; properties.add(Property.IMMOVABLE); }
 		@Override String label() { return Tr.t("Fisherman"); }
 		@Override int range() { return 0; }
-		@Override String[] lines() { return new String[]{Tr.t("The river froze today."), Tr.t("Patience catches more fish than strength.")}; }
+		@Override public String[] lines() { return new String[]{Tr.t("The river froze today."), Tr.t("Patience catches more fish than strength.")}; }
 	}
 
 	public static class Farmer extends Villager {
 		{ spriteClass = VillagerSprite.Farmer.class; }
 		@Override String label() { return Tr.t("Farmer"); }
 		@Override int range() { return 2; }
-		@Override String[] lines() { return new String[]{Tr.t("In this cold, all I plant is hope."), Tr.t("Take seeds. They save lives.")}; }
+		@Override public String[] lines() { return new String[]{Tr.t("In this cold, all I plant is hope."), Tr.t("Take seeds. They save lives.")}; }
 	}
 
 	public static class Dog extends Villager {
 		{ spriteClass = VillagerSprite.Dog.class; }
 		@Override String label() { return Tr.t("Dog"); }
 		@Override int range() { return 6; }
-		@Override String[] lines() { return new String[]{Tr.t("Woof! Woof!"), Tr.t("*wags its tail*")}; }
+		@Override public String[] lines() { return new String[]{Tr.t("Woof! Woof!"), Tr.t("*wags its tail*")}; }
 	}
 
 	public static class Chicken extends Villager {
 		{ spriteClass = VillagerSprite.Chicken.class; }
 		@Override String label() { return Tr.t("Chicken"); }
 		@Override int range() { return 3; }
-		@Override String[] lines() { return new String[]{Tr.t("Cluck, cluck.")}; }
+		@Override public String[] lines() { return new String[]{Tr.t("Cluck, cluck.")}; }
 	}
 }

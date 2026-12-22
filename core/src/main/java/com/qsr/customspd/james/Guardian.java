@@ -96,7 +96,7 @@ public class Guardian extends Mob {
 	}
 
 	@Override
-	protected boolean act() {
+	public boolean act() {
 		if (!isAlive()) return super.act();
 		Hero hero = Dungeon.hero;
 		state = HUNTING;
@@ -300,7 +300,7 @@ public class Guardian extends Mob {
 		}
 		@Override public String name() { return Tr.t("Dark Crystal"); }
 		@Override public String description() { return Tr.t("Heals the Guardian as long as it exists."); }
-		@Override protected boolean act() { spend(TICK); return true; }
+		@Override public boolean act() { spend(TICK); return true; }
 		@Override public void beckon(int cell) {}
 	}
 

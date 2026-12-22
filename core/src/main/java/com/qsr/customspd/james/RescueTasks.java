@@ -135,7 +135,7 @@ public class RescueTasks {
 	}
 
 	/** true se já dá para soltar a pessoa; senão faz a parte da tarefa que cabe agora ou mostra o que falta */
-	static boolean ready(Story.Captive c, Hero hero) {
+	public static boolean ready(Story.Captive c, Hero hero) {
 		switch (c.who()) {
 			case Story.EILA: {
 				int n = alive(WebSpider.class);
@@ -315,7 +315,7 @@ public class RescueTasks {
 	}
 
 	/** bloco de gelo por cima (o mesmo gelo que a varinha de gelo deixa no chão) */
-	static void ice(CharSprite s) {
+	public static void ice(CharSprite s) {
 		if (s.parent == null) return;
 		Overlay o = new Overlay(s, GeneralAsset.JAMES_ICE, false);
 		o.frame(0, 0, 16, 16);

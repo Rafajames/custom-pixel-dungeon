@@ -1,5 +1,18 @@
-package com.qsr.customspd.james;
+package com.qsr.customspd.james.testes;
 
+import com.qsr.customspd.james.Cheats;
+import com.qsr.customspd.james.Ending;
+import com.qsr.customspd.james.Fists;
+import com.qsr.customspd.james.Floors;
+import com.qsr.customspd.james.Forja;
+import com.qsr.customspd.james.Fragments;
+import com.qsr.customspd.james.Merchant;
+import com.qsr.customspd.james.Rarity;
+import com.qsr.customspd.james.SalvageBench;
+import com.qsr.customspd.james.TeleportRune;
+import com.qsr.customspd.james.Towns;
+import com.qsr.customspd.james.Villager;
+import com.qsr.customspd.james.WndShop;
 import com.badlogic.gdx.Gdx;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.Statistics;
