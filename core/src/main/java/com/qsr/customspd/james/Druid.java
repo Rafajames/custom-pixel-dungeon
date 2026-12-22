@@ -7,6 +7,7 @@ import com.qsr.customspd.actors.hero.HeroClass;
 import com.qsr.customspd.items.Generator;
 import com.qsr.customspd.items.Item;
 import com.qsr.customspd.items.armor.ClothArmor;
+import com.qsr.customspd.items.bags.Bag;
 import com.qsr.customspd.items.bags.VelvetPouch;
 import com.qsr.customspd.items.stones.InventoryStone;
 import com.qsr.customspd.items.stones.Runestone;
@@ -78,6 +79,9 @@ public final class Druid {
 		}
 		GameScene.selectItem(new WndBag.ItemSelector() {
 			@Override public String textPrompt() { return Tr.t("Choose a seed or runestone"); }
+			//abre direto na bolsa de sementes: na mochila a bolsa aparece apagada e parecia que o
+			//estilingue não deixava escolher nada (James 22/12)
+			@Override public Class<? extends Bag> preferredBag() { return VelvetPouch.class; }
 			@Override public boolean itemSelectable(Item item) { return isAmmo(item); }
 			@Override public void onSelect(final Item item) {
 				if (item == null || !isAmmo(item)) return;

@@ -18,6 +18,9 @@ import com.qsr.customspd.items.stones.Runestone;
 import com.qsr.customspd.items.weapon.Weapon;
 import com.qsr.customspd.plants.Plant;
 import com.qsr.customspd.items.weapon.missiles.MissileWeapon;
+import com.qsr.customspd.levels.Terrain;
+import com.qsr.customspd.levels.traps.Trap;
+import com.qsr.customspd.utils.GLog;
 import com.qsr.customspd.mechanics.Ballistica;
 import com.qsr.customspd.scenes.CellSelector;
 import com.qsr.customspd.scenes.GameScene;
@@ -177,6 +180,15 @@ public class Slingshot extends Weapon {
 		}
 	}
 
+	/** James 22/12: a pedrinha ou a semente que cai no chão dispara a armadilha dali, até a escondida (a pedra
+	 *  rúnica já fazia isso sozinha). Se alguém está na casa, o tiro acerta a pessoa e a armadilha fica. */
+	public static void hitTrap(int cell) {
+		Trap trap = Dungeon.level.traps.get(cell);
+		if (trap == null || !trap.active || Actor.findChar(cell) != null) return;
+		if (Dungeon.level.map[cell] == Terrain.SECRET_TRAP) GLog.i(Tr.t("A hidden trap went off!"));
+		trap.trigger();
+	}
+
 	/** a semente em voo: ao cair, a planta age na hora (não fica plantada esperando alguém pisar) */
 	public static class SeedShot extends Item {
 
@@ -201,6 +213,7 @@ public class Slingshot extends Weapon {
 		@Override
 		public void onThrow(int cell) {
 			if (seed == null) return;
+			hitTrap(cell);
 			Plant plant = seed.couch(cell, Dungeon.level);
 			if (Dungeon.level.heroFOV[cell]) CellEmitter.get(cell).burst(LeafParticle.GENERAL, 6);
 			if (Dungeon.level.heroFOV[cell] && Dungeon.hero.hasTalent(Talent.NATURES_AID)) {
@@ -277,6 +290,7 @@ public class Slingshot extends Weapon {
 			Char enemy = Actor.findChar(cell);
 			if (enemy == null || enemy == curUser) {
 				parent = null;
+				hitTrap(cell);
 			} else {
 				curUser.shoot(enemy, this);
 			}

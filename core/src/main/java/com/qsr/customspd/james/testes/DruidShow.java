@@ -43,10 +43,13 @@ public class DruidShow {
 
 	/** "metamorfa": só o menu e as cenas dos animais (mais rápido de gravar) */
 	static final boolean META_ONLY = "metamorfa".equals(System.getenv("JAMES_VITRINE"));
-	public static final boolean ON = "druida".equals(System.getenv("JAMES_VITRINE")) || META_ONLY;
+	/** só o estilingue (James 22/12): janela de escolher semente e o tiro que dispara armadilhas */
+	static final boolean SLING_ONLY = "estilingue".equals(System.getenv("JAMES_VITRINE"));
+	public static final boolean ON = "druida".equals(System.getenv("JAMES_VITRINE")) || META_ONLY || SLING_ONLY;
 
 	//o urso por último: o escudo dele não aparece na cena seguinte
-	private static final String[] SCENES = META_ONLY ? new String[]{"meta_lobo", "meta_passaro", "meta_urso"}
+	private static final String[] SCENES = SLING_ONLY ? new String[]{"armadilha"}
+			: META_ONLY ? new String[]{"meta_lobo", "meta_passaro", "meta_urso"}
 			: new String[]{"pedrinha", "fogo", "gelo", "veneno", "explosao", "choque",
 			"forma_fogo", "forma_gelo", "forma_ar", "forma_raio",
 			"meta_lobo", "meta_urso", "meta_passaro"};
@@ -114,6 +117,19 @@ public class DruidShow {
 	/** as janelas: bolsa de sementes, mochila, foice e estilingue */
 	private static void windows(Hero hero, Slingshot sling) {
 		if (META_ONLY && frame < 130) frame = 130;
+		if (SLING_ONLY && frame < 162) frame = 162;
+		//a janela de escolher semente abre direto na bolsa de sementes
+		if (SLING_ONLY && frame == 164) {
+			closeAll();
+			Druid.pickAmmo(hero);
+		}
+		if (SLING_ONLY && frame == 192) shot("druida_6_escolher_semente");
+		if (SLING_ONLY && frame == 194) {
+			closeAll();
+			step++;
+			frame = 0;
+		}
+		if (SLING_ONLY) return;
 		if (frame == 10) show(sling.powersWindow(hero));
 		if (frame == 40) shot("druida_1_poderes");
 		if (frame == 42) show(new WndBag(hero.belongings.backpack));
@@ -155,6 +171,10 @@ public class DruidShow {
 		camera();
 		if (SCENES[s].startsWith("meta_")) {
 			meta(s, hero, row, left);
+			return;
+		}
+		if (SCENES[s].equals("armadilha")) {
+			trapScene(s, hero, row, left, sling);
 			return;
 		}
 		//subclasse Elemental: vira o elemental e anda entre dois ratos, deixando o rastro
@@ -212,6 +232,36 @@ public class DruidShow {
 		if (frame >= 3 && frame % 2 == 1) capture(String.format("druida_cena_%d_%s_%03d", s, SCENES[s], (frame - 3) / 2));
 		if (frame > LENGTH) {
 			AutoTest.log("OK previa druida cena " + SCENES[s]);
+			step++;
+			frame = 0;
+		}
+	}
+
+	/** James 22/12: a pedrinha dispara a armadilha de fogo que se vê; a semente dispara a de choque escondida */
+	private static void trapScene(int s, Hero hero, int row, int left, Slingshot sling) {
+		final int fire = cell(left + 4, row), hidden = cell(left + 3, row + 1);
+		if (frame == 2) {
+			rat(cell(left + 5, row));
+			Dungeon.level.setTrap(new com.qsr.customspd.levels.traps.BurningTrap().reveal(), fire);
+			com.qsr.customspd.levels.Level.set(fire, com.qsr.customspd.levels.Terrain.TRAP);
+			Dungeon.level.setTrap(new com.qsr.customspd.levels.traps.ShockingTrap().hide(), hidden);
+			com.qsr.customspd.levels.Level.set(hidden, com.qsr.customspd.levels.Terrain.SECRET_TRAP);
+			GameScene.updateMap(fire);
+			GameScene.updateMap(hidden);
+			new com.qsr.customspd.plants.Sungrass.Seed().collect();
+		}
+		if (frame == 20 && hero.ready) sling.new Pebble().cast(hero, fire);
+		if (frame == 75 && hero.ready) {
+			Item seed = hero.belongings.getItem(com.qsr.customspd.plants.Sungrass.Seed.class);
+			if (seed != null) sling.shootAmmo(hero, seed, hidden);
+			else AutoTest.log("FALHA previa druida: sem semente para a armadilha escondida");
+		}
+		if (frame >= 3 && frame % 2 == 1) capture(String.format("druida_cena_%d_%s_%03d", s, SCENES[s], (frame - 3) / 2));
+		if (frame > 140) {
+			boolean ok = Dungeon.level.traps.get(fire) == null || !Dungeon.level.traps.get(fire).active;
+			boolean ok2 = Dungeon.level.traps.get(hidden) == null || !Dungeon.level.traps.get(hidden).active;
+			AutoTest.log((ok && ok2 ? "OK" : "FALHA") + " previa druida cena armadilha (fogo "
+					+ (ok ? "disparou" : "NAO disparou") + ", escondida " + (ok2 ? "disparou" : "NAO disparou") + ")");
 			step++;
 			frame = 0;
 		}
