@@ -26,29 +26,15 @@ import com.qsr.customspd.Chrome;
 import com.qsr.customspd.ShatteredPixelDungeon;
 import com.qsr.customspd.assets.Asset;
 import com.qsr.customspd.assets.GeneralAsset;
-import com.qsr.customspd.messages.Languages;
 import com.qsr.customspd.messages.Messages;
-import com.qsr.customspd.sprites.CharSprite;
+import com.qsr.customspd.james.AbyssChanges;
 import com.qsr.customspd.ui.TitleBackground;
 import com.qsr.customspd.ui.ExitButton;
 import com.qsr.customspd.ui.RenderedTextBlock;
 import com.qsr.customspd.ui.ScrollPane;
-import com.qsr.customspd.ui.StyledButton;
 import com.qsr.customspd.ui.Window;
 import com.qsr.customspd.ui.changelist.ChangeInfo;
 import com.qsr.customspd.ui.changelist.WndChanges;
-import com.qsr.customspd.ui.changelist.WndChangesTabbed;
-import com.qsr.customspd.ui.changelist.v0_1_X_Changes;
-import com.qsr.customspd.ui.changelist.v0_2_X_Changes;
-import com.qsr.customspd.ui.changelist.v0_3_X_Changes;
-import com.qsr.customspd.ui.changelist.v0_4_X_Changes;
-import com.qsr.customspd.ui.changelist.v0_5_X_Changes;
-import com.qsr.customspd.ui.changelist.v0_6_X_Changes;
-import com.qsr.customspd.ui.changelist.v0_7_X_Changes;
-import com.qsr.customspd.ui.changelist.v0_8_X_Changes;
-import com.qsr.customspd.ui.changelist.v0_9_X_Changes;
-import com.qsr.customspd.ui.changelist.v1_X_Changes;
-import com.qsr.customspd.ui.changelist.v2_X_Changes;
 import com.qsr.customspd.windows.IconTitle;
 import com.watabou.noosa.Camera;
 import com.watabou.noosa.Image;
@@ -61,8 +47,6 @@ import java.util.ArrayList;
 
 public class ChangesScene extends PixelScene {
 	
-	public static int changesSelected = 0;
-
 	private NinePatch rightPanel;
 	private ScrollPane rightScroll;
 	private IconTitle changeTitle;
@@ -96,7 +80,7 @@ public class ChangesScene extends PixelScene {
 		NinePatch panel = Chrome.get(Chrome.Type.TOAST);
 
 		int pw = 135 + panel.marginLeft() + panel.marginRight() - 2;
-		int ph = h - 36;
+		int ph = h - 25;
 
 		if (h >= PixelScene.MIN_HEIGHT_FULL && w >= PixelScene.MIN_WIDTH_FULL) {
 			panel.size( pw, ph );
@@ -140,40 +124,7 @@ public class ChangesScene extends PixelScene {
 		
 		final ArrayList<ChangeInfo> changeInfos = new ArrayList<>();
 
-		if (Messages.lang() != Languages.ENGLISH){
-			ChangeInfo langWarn = new ChangeInfo("", true, Messages.get(this, "lang_warn"));
-			langWarn.hardlight(CharSprite.WARNING);
-			changeInfos.add(langWarn);
-		}
-
-		switch (changesSelected){
-			case 0: default:
-				com.qsr.customspd.james.AbyssChanges.addAllChanges(changeInfos);
-				v2_X_Changes.addAllChanges(changeInfos);
-				break;
-			case 1:
-				v1_X_Changes.addAllChanges(changeInfos);
-				break;
-			case 2:
-				v0_9_X_Changes.addAllChanges(changeInfos);
-				break;
-			case 3:
-				v0_8_X_Changes.addAllChanges(changeInfos);
-				break;
-			case 4:
-				v0_7_X_Changes.addAllChanges(changeInfos);
-				break;
-			case 5:
-				v0_6_X_Changes.addAllChanges(changeInfos);
-				break;
-			case 6:
-				v0_5_X_Changes.addAllChanges(changeInfos);
-				v0_4_X_Changes.addAllChanges(changeInfos);
-				v0_3_X_Changes.addAllChanges(changeInfos);
-				v0_2_X_Changes.addAllChanges(changeInfos);
-				v0_1_X_Changes.addAllChanges(changeInfos);
-				break;
-		}
+		AbyssChanges.addAllChanges(changeInfos);
 
 		ScrollPane list = new ScrollPane( new Component() ){
 
@@ -227,147 +178,33 @@ public class ChangesScene extends PixelScene {
 				panel.innerHeight() + 2);
 		list.scrollTo(0, 0);
 
-		StyledButton btn2_X = new StyledButton(Chrome.Type.GREY_BUTTON_TR, "2.X"){
-			@Override
-			protected void onClick() {
-				super.onClick();
-				if (changesSelected != 0) {
-					changesSelected = 0;
-					ShatteredPixelDungeon.seamlessResetScene();
-				}
-			}
-		};
-		if (changesSelected != 0) btn2_X.textColor( 0xBBBBBB );
-		btn2_X.setRect(list.left()-4f, list.bottom(), 21, changesSelected == 0 ? 19 : 15);
-		addToBack(btn2_X);
-
-		StyledButton btn1_X = new StyledButton(Chrome.Type.GREY_BUTTON_TR, "1.X"){
-			@Override
-			protected void onClick() {
-				super.onClick();
-				if (changesSelected != 1) {
-					changesSelected = 1;
-					ShatteredPixelDungeon.seamlessResetScene();
-				}
-			}
-		};
-		if (changesSelected != 1) btn1_X.textColor( 0xBBBBBB );
-		btn1_X.setRect(btn2_X.right()-2, list.bottom(), 21, changesSelected == 1 ? 19 : 15);
-		addToBack(btn1_X);
-
-		StyledButton btn0_9 = new StyledButton(Chrome.Type.GREY_BUTTON_TR, "0.9"){
-			@Override
-			protected void onClick() {
-				super.onClick();
-				if (changesSelected != 2) {
-					changesSelected = 2;
-					ShatteredPixelDungeon.seamlessResetScene();
-				}
-			}
-		};
-		if (changesSelected != 2) btn0_9.textColor( 0xBBBBBB );
-		btn0_9.setRect(btn1_X.right()-2, list.bottom(), 21, changesSelected == 2 ? 19 : 15);
-		addToBack(btn0_9);
-
-		StyledButton btn0_8 = new StyledButton(Chrome.Type.GREY_BUTTON_TR, "0.8"){
-			@Override
-			protected void onClick() {
-				super.onClick();
-				if (changesSelected != 3) {
-					changesSelected = 3;
-					ShatteredPixelDungeon.seamlessResetScene();
-				}
-			}
-		};
-		if (changesSelected != 3) btn0_8.textColor( 0xBBBBBB );
-		btn0_8.setRect(btn0_9.right()-2, list.bottom(), 21, changesSelected == 3 ? 19 : 15);
-		addToBack(btn0_8);
-		
-		StyledButton btn0_7 = new StyledButton(Chrome.Type.GREY_BUTTON_TR, "0.7"){
-			@Override
-			protected void onClick() {
-				super.onClick();
-				if (changesSelected != 4) {
-					changesSelected = 4;
-					ShatteredPixelDungeon.seamlessResetScene();
-				}
-			}
-		};
-		if (changesSelected != 4) btn0_7.textColor( 0xBBBBBB );
-		btn0_7.setRect(btn0_8.right()-2, btn0_8.top(), 21, changesSelected == 4 ? 19 : 15);
-		addToBack(btn0_7);
-		
-		StyledButton btn0_6 = new StyledButton(Chrome.Type.GREY_BUTTON_TR, "0.6"){
-			@Override
-			protected void onClick() {
-				super.onClick();
-				if (changesSelected != 5) {
-					changesSelected = 5;
-					ShatteredPixelDungeon.seamlessResetScene();
-				}
-			}
-		};
-		if (changesSelected != 5) btn0_6.textColor( 0xBBBBBB );
-		btn0_6.setRect(btn0_7.right()-2, btn0_8.top(), 21, changesSelected == 5 ? 19 : 15);
-		addToBack(btn0_6);
-		
-		StyledButton btnOld = new StyledButton(Chrome.Type.GREY_BUTTON_TR, "0.5-1"){
-			@Override
-			protected void onClick() {
-				super.onClick();
-				if (changesSelected != 6) {
-					changesSelected = 6;
-					ShatteredPixelDungeon.seamlessResetScene();
-				}
-			}
-		};
-		if (changesSelected != 6) btnOld.textColor( 0xBBBBBB );
-		btnOld.setRect(btn0_6.right()-2, btn0_8.top(), 27, changesSelected == 6 ? 19 : 15);
-		addToBack(btnOld);
-
 		TitleBackground BG = new TitleBackground( Camera.main.width, Camera.main.height );
 		addToBack( BG );
 
 		fadeIn();
 	}
 
-	private void updateChangesText(Image icon, String title, String... messages){
+	private void updateChangesText(Image icon, String title, String message){
 		if (changeTitle != null){
 			changeTitle.icon(icon);
 			changeTitle.label(title);
 			changeTitle.setPos(changeTitle.left(), changeTitle.top());
 
-			String message = "";
-			for (int i = 0; i < messages.length; i++){
-				message += messages[i];
-				if (i != messages.length-1){
-					message += "\n\n";
-				}
-			}
 			changeBody.text(message);
 			rightScroll.content().setSize(rightScroll.width(), changeBody.bottom()+2);
 			rightScroll.setSize(rightScroll.width(), rightScroll.height());
 			rightScroll.scrollTo(0, 0);
-
 		} else {
-			if (messages.length == 1) {
-				addToFront(new WndChanges(icon, title, messages[0]));
-			} else {
-				addToFront(new WndChangesTabbed(icon, title, messages));
-			}
+			addToFront(new WndChanges(icon, title, message));
 		}
 	}
 
-	public static void showChangeInfo(Image icon, String title, String... messages){
+	public static void showChangeInfo(Image icon, String title, String message){
 		Scene s = ShatteredPixelDungeon.scene();
 		if (s instanceof ChangesScene){
-			((ChangesScene) s).updateChangesText(icon, title, messages);
-			return;
-		}
-		if (messages.length == 1) {
-			s.addToFront(new WndChanges(icon, title, messages[0]));
+			((ChangesScene) s).updateChangesText(icon, title, message);
 		} else {
-			s.addToFront(new WndChangesTabbed(icon, title, messages));
+			s.addToFront(new WndChanges(icon, title, message));
 		}
 	}
 	

@@ -21,11 +21,9 @@
 
 package com.qsr.customspd.ui.changelist;
 
-import com.qsr.customspd.items.Item;
 import com.qsr.customspd.messages.Messages;
 import com.qsr.customspd.scenes.ChangesScene;
 import com.qsr.customspd.scenes.PixelScene;
-import com.qsr.customspd.sprites.ItemSprite;
 import com.watabou.noosa.Image;
 import com.watabou.noosa.ui.Component;
 
@@ -34,26 +32,22 @@ public class ChangeButton extends Component {
 	
 	protected Image icon;
 	protected String title;
-	protected String[] messages;
+	protected String message;
 	
-	public ChangeButton( Image icon, String title, String... messages){
+	public ChangeButton( Image icon, String title, String message){
 		super();
 		
 		this.icon = icon;
 		add(this.icon);
 		
 		this.title = Messages.titleCase(title);
-		this.messages = messages;
+		this.message = message;
 		
 		layout();
 	}
 	
-	public ChangeButton(Item item, String message ){
-		this( new ItemSprite(item), item.name(), message);
-	}
-	
 	protected void onClick() {
-		ChangesScene.showChangeInfo(new Image(icon), title, messages);
+		ChangesScene.showChangeInfo(new Image(icon), title, message);
 	}
 	
 	@Override

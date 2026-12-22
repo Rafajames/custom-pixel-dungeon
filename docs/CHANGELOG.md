@@ -1,5 +1,10 @@
 # Changelog
 
+## Limpeza do jogo
+
+- A tela Mudanças mostra só as novidades do Abyss. Saíram os textos antigos do Shattered, em inglês, e as abas de versão embaixo.
+- Saiu código que nada no jogo usava. A partida continua igual.
+
 ## Druida: subclasse Elemental
 
 - A Druida Elemental come uma semente (flor-de-fogo, muda-de-gelo, vinha-tempestuosa ou ceguerva) e vira o elemental por 10 turnos. Cada semente igual soma tempo, até 30.

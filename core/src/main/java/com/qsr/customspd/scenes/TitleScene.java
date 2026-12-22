@@ -352,7 +352,6 @@ public class TitleScene extends PixelScene {
 								ShatteredPixelDungeon.scene().addToFront(new WndMessage(Messages.get(WndMods.class, "wait")));
 								return;
 							}
-							ChangesScene.changesSelected = 0;
 							ShatteredPixelDungeon.switchNoFade( ChangesScene.class );
 						}
 					}
@@ -363,7 +362,6 @@ public class TitleScene extends PixelScene {
 					ShatteredPixelDungeon.scene().addToFront(new WndMessage(Messages.get(WndMods.class, "wait")));
 					return;
 				}
-				ChangesScene.changesSelected = 0;
 				ShatteredPixelDungeon.switchNoFade( ChangesScene.class );
 			}
 		}

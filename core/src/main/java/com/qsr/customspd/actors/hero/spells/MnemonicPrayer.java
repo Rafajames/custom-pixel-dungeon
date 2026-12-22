@@ -36,7 +36,6 @@ import com.qsr.customspd.actors.buffs.Corrosion;
 import com.qsr.customspd.actors.buffs.Dread;
 import com.qsr.customspd.actors.buffs.FireImbue;
 import com.qsr.customspd.actors.buffs.FlavourBuff;
-import com.qsr.customspd.actors.buffs.GreaterHaste;
 import com.qsr.customspd.actors.buffs.Healing;
 import com.qsr.customspd.actors.buffs.LifeLink;
 import com.qsr.customspd.actors.buffs.Ooze;
