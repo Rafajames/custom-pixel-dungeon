@@ -92,8 +92,8 @@
   (SC_FROSTLORD_1..3) com ícones próprios desde 22/12 (James pediu: antes eram os punhos do Lutador):
   prato com semente de fogo, rastro dos 4 elementos com a seta do Poder Elemental, Druida com a cruz de cura.
 
-- **Faixa 4 e o Bosque Escondido, 22/12** (branch `claude/project-thread-5su6y4`, ainda NÃO publicado; falta o ok
-  do James na prévia). James: a faixa 4 é **passiva como as outras faixas, sem botão**; a transformação é da faixa 3
+- **Faixa 4 e o Bosque Escondido, 22/12** PUBLICADO no main 22/12 com ok do James (cartão
+  "Publicar agora", vídeo /mnt/project-files/druida/bosque/video_bosque.gif). James: a faixa 4 é **passiva como as outras faixas, sem botão**; a transformação é da faixa 3
   (Elemental come semente, Metamorfa usa o botão do animal). Talentos aprovados no cartão "Fazer assim", 4 pontos cada:
   Elemental = Coração de Fogo (15%/ponto de pôr fogo), de Gelo (quem bate de perto fica gelado 1+pontos turnos; +3/+4
   15/30% de congelar), do Vento (+10% de esquiva/ponto e 15%/ponto de empurrar 1 casa), do Raio (o golpe pula para
@@ -121,6 +121,6 @@
   Desenho feito à mão pixel a pixel a partir da referência dele deu certo; prompts do Gemini não.
 
 ## Falta
-- Faixa 4 e Bosque Escondido: prévia em vídeo para o James aprovar e só então publicar.
+- Bosque Escondido: ajustar ondas e vida das mudas se o James achar difícil ou fácil jogando de verdade.
 - Faixa da coroa (talentos próprios da coroa do 4º chefe) e faixas 5 e 6 virarem Lendária e Divina: James vê depois.
 - Faixa 4 por subclasse para as outras classes: depois (James: "foca só na druida por enquanto").
