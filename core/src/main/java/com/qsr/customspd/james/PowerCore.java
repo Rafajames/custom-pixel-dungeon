@@ -42,6 +42,10 @@ public class PowerCore extends Buff implements ActionIndicator.Action {
 		if (quick == power){
 			quick = -1;
 			ActionIndicator.clearAction(this);
+			//a munição do estilingue que estava no botão antes volta para ele
+			SlingQuick sq = target == null ? null : target.buff(SlingQuick.class);
+			if (sq != null && sq.hasAmmo()) ActionIndicator.setAction(sq);
+			ActionIndicator.refresh();
 			GLog.i(Fists.title(power) + Tr.t(" was removed from the action button."));
 		} else {
 			quick = power;

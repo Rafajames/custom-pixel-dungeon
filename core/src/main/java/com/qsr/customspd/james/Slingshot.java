@@ -41,7 +41,7 @@ public class Slingshot extends Weapon {
 	public static final String AC_SHOOT = "SHOOT";
 	public static final String AC_SEED = "SEED";
 	public static final String AC_POWERS = "POWERS";
-	/** a semente atirada pelo estilingue direto da barra */
+	/** "Atirar" no menu da própria semente: sai pelo estilingue */
 	public static final String AC_SLING = "SLING";
 
 	public static final int BASE_RANGE = 5;
@@ -72,6 +72,8 @@ public class Slingshot extends Weapon {
 	public String desc() {
 		String d = Tr.t("A forked branch with a vine for elastic and a small leather pouch. Shoots pebbles without using ammunition. Its range is short and grows with strength: 5 tiles at 10 strength, up to 10 tiles at 15 or more.");
 		if (Dungeon.hero != null) d += Tr.t(" It now reaches _") + range(Dungeon.hero) + Tr.t(" tiles_.");
+		d += Tr.t("\n\nThe slingshot adds force: a pebble, seed or runestone shot with it hits three times as hard as a stone thrown by hand, and more with each point of strength above 10.");
+		if (Dungeon.hero != null) d += Tr.t(" Now: _x") + num(force(Dungeon.hero)) + "_.";
 		return d;
 	}
 
@@ -82,6 +84,10 @@ public class Slingshot extends Weapon {
 		boolean druid = Druid.is(Dungeon.hero);
 		usesTargeting = !druid;
 		return druid ? AC_SEED : AC_SHOOT;
+	}
+
+	private static String num(float f) {
+		return String.format(java.util.Locale.ROOT, "%.1f", f).replace('.', ',');
 	}
 
 	@Override
@@ -130,27 +136,48 @@ public class Slingshot extends Weapon {
 		return Dungeon.hero == null ? 1 : Dungeon.hero.lvl;
 	}
 
-	/** mais fraco que o arco: é um tiro curto e de pedra */
+	/** a base é a pedra de arremesso jogada com a mão (2 a 5), que cresce com o nível do herói e as melhorias */
 	@Override
 	public int min(int lvl) {
-		int dmg = 1 + heroLevel() / 6 + Math.max(0, lvl);
+		int dmg = 2 + heroLevel() / 6 + Math.max(0, lvl);
 		return Math.max(0, Rarity.apply(this, dmg));
 	}
 
 	@Override
 	public int max(int lvl) {
-		int dmg = 4 + heroLevel() / 3 + 2 * Math.max(0, lvl);
+		int dmg = 5 + heroLevel() / 3 + 2 * Math.max(0, lvl);
 		return Math.max(0, Rarity.apply(this, dmg));
 	}
 
+	/** James 22/12: o estilingue dá força ao que atira. Pedrinha, semente e pedra rúnica batem o triplo da pedra
+	 *  jogada com a mão (com a mão a semente e a pedra rúnica nem machucam): x3 com 10 de força, +0,2 por ponto acima */
+	public static float force(Hero hero) {
+		return 3f + 0.2f * Math.max(0, hero == null ? 0 : hero.STR() - 10);
+	}
+
+	/** um tiro: a base (pedra jogada com a mão, com nível, melhorias e grau) vezes a força, mais a força de sobra */
 	@Override
 	public int damageRoll(Char owner) {
 		int damage = augment.damageFactor(super.damageRoll(owner));
 		if (owner instanceof Hero) {
-			int exStr = ((Hero) owner).STR() - STRReq();
+			Hero hero = (Hero) owner;
+			damage = Math.round(damage * force(hero));
+			int exStr = hero.STR() - STRReq();
 			if (exStr > 0) damage += Random.IntRange(0, exStr);
 		}
 		return damage;
+	}
+
+	/** a semente ou a pedra rúnica acerta quem está na casa com a força do estilingue; diz se o alvo segue vivo */
+	public static boolean impact(int cell) {
+		Char ch = Actor.findChar(cell);
+		if (ch == null || ch == curUser || ch.alignment != Char.Alignment.ENEMY || !(curUser instanceof Hero)) return true;
+		Slingshot sling = ((Hero) curUser).belongings.getItem(Slingshot.class);
+		if (sling == null) return true;
+		ch.damage(Math.max(1, sling.damageRoll(curUser) - ch.drRoll()), curUser);
+		if (ch.sprite != null) ch.sprite.flash();
+		Sample.INSTANCE.play(Assets.Sounds.HIT, 1, Random.Float(0.9f, 1.1f));
+		return ch.isAlive();
 	}
 
 	@Override
@@ -160,11 +187,8 @@ public class Slingshot extends Weapon {
 
 	/** tamanho do que o estilingue atira, em voo (James 21/12: tudo do tamanho da semente) */
 	public static final float SHOT_SCALE = 0.55f;
-	/** ligado enquanto uma pedra rúnica sai pelo estilingue */
-	private static boolean firing = false;
-
 	public static boolean small(Item item) {
-		return firing || item instanceof Pebble || item instanceof SeedShot;
+		return item instanceof Pebble || item instanceof SeedShot || item instanceof RuneShot;
 	}
 
 	/** menu dos poderes da Druida; o botão de cima atira semente ou pedra rúnica */
@@ -179,12 +203,8 @@ public class Slingshot extends Weapon {
 	public void shootAmmo(Hero hero, Item ammo, int target) {
 		int cell = new Pebble().throwPos(hero, target);
 		if (ammo instanceof Runestone) {
-			firing = true;
-			try {
-				ammo.cast(hero, cell);
-			} finally {
-				firing = false;
-			}
+			Item one = ammo.detach(hero.belongings.backpack);
+			if (one instanceof Runestone) new RuneShot((Runestone) one).cast(hero, cell);
 		} else if (ammo instanceof Plant.Seed) {
 			//Semente Dupla: às vezes a semente volta para a bolsa (sai uma cópia, a da bolsa fica)
 			Item one = DruidTalents.keepSeed(hero) ? Reflection.newInstance(ammo.getClass())
@@ -227,20 +247,42 @@ public class Slingshot extends Weapon {
 		public void onThrow(int cell) {
 			if (seed == null) return;
 			hitTrap(cell);
-			//James 22/12: a semente que acerta alguém machuca, mais que a pedrinha, e cresce com a força
-			Char ch = Actor.findChar(cell);
-			if (ch != null && ch != curUser && ch.alignment == Char.Alignment.ENEMY && curUser instanceof Hero) {
-				int dmg = Math.max(1, Druid.seedDamage((Hero) curUser) - ch.drRoll());
-				ch.damage(dmg, curUser);
-				if (ch.sprite != null) ch.sprite.flash();
-				Sample.INSTANCE.play(Assets.Sounds.HIT, 1, Random.Float(0.9f, 1.1f));
-				if (!ch.isAlive()) return;
-			}
+			//James 22/12: com a mão a semente não machuca; pelo estilingue ela bate o triplo da pedra jogada com a mão
+			if (!impact(cell)) return;
 			Plant plant = seed.couch(cell, Dungeon.level);
 			if (Dungeon.level.heroFOV[cell]) CellEmitter.get(cell).burst(LeafParticle.GENERAL, 6);
 			DruidTalents.beforeSeed(cell);
 			plant.activate(Actor.findChar(cell));
 			DruidTalents.afterSeed(cell);
+		}
+	}
+
+	/** a pedra rúnica em voo: acerta quem está na casa com a força do estilingue e depois faz o efeito dela */
+	public static class RuneShot extends Item {
+
+		private Runestone stone;
+
+		public RuneShot() {}
+
+		public RuneShot(Runestone stone) {
+			this.stone = stone;
+		}
+
+		@Override
+		public Asset image() {
+			return stone != null ? stone.image() : super.image();
+		}
+
+		@Override
+		public String name() {
+			return stone != null ? stone.name() : Tr.t("runestone");
+		}
+
+		@Override
+		public void onThrow(int cell) {
+			if (stone == null) return;
+			impact(cell);
+			stone.land(cell);
 		}
 	}
 

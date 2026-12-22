@@ -141,13 +141,14 @@ public class DruidShow {
 			AutoTest.log((menu != null ? "OK" : "FALHA") + " estilingue: tocar abre o menu da municao ("
 					+ WndSlingshot.ammoOf(hero).size() + " tipos + pedrinha)");
 			shot("druida_6_menu_estilingue");
+			//como no Livro Sagrado: segurar a semente põe ela no botão de ação do canto direito
 			Item seed = hero.belongings.getItem(com.qsr.customspd.plants.Firebloom.Seed.class);
-			if (menu != null && seed != null) menu.choose(seed);
+			if (menu != null && seed != null) menu.hold(seed);
 		}
 		if (SLING_ONLY && frame == 220) {
-			Item seed = hero.belongings.getItem(com.qsr.customspd.plants.Firebloom.Seed.class);
-			AutoTest.log((seed != null && Dungeon.quickslot.contains(seed) ? "OK" : "FALHA") + " estilingue: a semente escolhida foi para a barra");
-			shot("druida_7_alvo");
+			boolean ok = com.qsr.customspd.ui.ActionIndicator.action instanceof com.qsr.customspd.james.SlingQuick;
+			AutoTest.log((ok ? "OK" : "FALHA") + " estilingue: segurar a semente no menu poe ela no botao de acao");
+			shot("druida_7_acao");
 		}
 		//James 22/12: o estilingue melhora como as outras armas (pergaminho e forja do Ferreiro)
 		if (SLING_ONLY && frame == 222) {
@@ -288,12 +289,16 @@ public class DruidShow {
 		int str = hero.STR;
 		for (int f : new int[]{10, 12, 15}) {
 			hero.STR = f;
-			float p = 0, sd = 0;
+			float p = 0, hand = 0;
+			//a pedra de arremesso com a mão, no mesmo nível de melhoria do estilingue
+			com.qsr.customspd.items.weapon.missiles.ThrowingStone stone = new com.qsr.customspd.items.weapon.missiles.ThrowingStone();
+			stone.level(Math.max(0, sling.trueLevel()));
 			for (int i = 0; i < 500; i++) {
 				p += sling.damageRoll(hero);
-				sd += com.qsr.customspd.james.Druid.seedDamage(hero);
+				hand += stone.damageRoll(hero);
 			}
-			AutoTest.log(String.format(java.util.Locale.ROOT, "DANO forca=%d nivel=%d pedrinha=%.1f semente=%.1f", f, hero.lvl, p / 500, sd / 500));
+			AutoTest.log(String.format(java.util.Locale.ROOT, "DANO forca=%d nivel=%d +%d mao=%.1f estilingue=%.1f x%.1f",
+					f, hero.lvl, sling.trueLevel(), hand / 500, p / 500, Slingshot.force(hero)));
 		}
 		hero.STR = str;
 	}
@@ -302,7 +307,7 @@ public class DruidShow {
 	private static void damageScene(int s, Hero hero, int row, int left, Slingshot sling) {
 		final int target = cell(left + 5, row);
 		Char rat = Actor.findChar(target);
-		if (frame == 2 && rat != null) rat.HP = rat.HT = 40;
+		if (frame == 2 && rat != null) rat.HP = rat.HT = 120;
 		if (frame == 20 && hero.ready && rat != null) {
 			hp0 = rat.HP;
 			sling.new Pebble().cast(hero, target);
@@ -311,19 +316,27 @@ public class DruidShow {
 			AutoTest.log("DANO cena pedrinha " + (hp0 - rat.HP));
 			hp0 = rat.HP;
 		}
-		//o toque no botão da barra com a semente: pede o alvo e atira pelo estilingue
+		//um toque no botão de ação (canto direito) com a semente: mira sozinho no rato e atira pelo estilingue
 		if (frame == 62 && hero.ready) {
-			Item seed = hero.belongings.getItem(Firebloom.Seed.class);
-			if (seed == null || !Dungeon.quickslot.contains(seed)) AutoTest.log("FALHA previa druida: semente fora da barra");
-			else {
-				AutoTest.log((Slingshot.AC_SLING.equals(seed.defaultAction()) ? "OK" : "FALHA") + " estilingue: toque na semente da barra atira pelo estilingue");
-				seed.execute(hero);
-				GameScene.handleCell(target);
-			}
+			com.qsr.customspd.ui.ActionIndicator.Action a = com.qsr.customspd.ui.ActionIndicator.action;
+			int before = hero.belongings.getItem(Firebloom.Seed.class) == null ? 0 : hero.belongings.getItem(Firebloom.Seed.class).quantity();
+			if (a instanceof com.qsr.customspd.james.SlingQuick) a.doAction();
+			Item rest = hero.belongings.getItem(Firebloom.Seed.class);
+			int after = rest == null ? 0 : rest.quantity();
+			AutoTest.log((after < before ? "OK" : "FALHA") + " estilingue: um toque no botao de acao atira a semente no rato");
 		}
-		if (frame == 80 && rat != null) AutoTest.log("DANO cena semente " + (hp0 - rat.HP) + (rat.isAlive() ? "" : " (morreu)"));
+		if (frame == 96 && rat != null) {
+			AutoTest.log("DANO cena semente " + (hp0 - rat.HP) + (rat.isAlive() ? "" : " (morreu)"));
+			hp0 = rat.HP;
+		}
+		//a pedra rúnica também bate com a força do estilingue
+		if (frame == 98 && hero.ready && rat != null && rat.isAlive()) {
+			Item stone = hero.belongings.getItem(StoneOfShock.class);
+			if (stone != null) sling.shootAmmo(hero, stone, rat.pos);
+		}
+		if (frame == 134 && rat != null) AutoTest.log("DANO cena runa " + (hp0 - rat.HP) + (rat.isAlive() ? "" : " (morreu)"));
 		if (frame >= 3 && frame % 2 == 1) capture(String.format("druida_cena_%d_%s_%03d", s, SCENES[s], (frame - 3) / 2));
-		if (frame > 130) {
+		if (frame > 150) {
 			AutoTest.log("OK previa druida cena dano");
 			step++;
 			frame = 0;

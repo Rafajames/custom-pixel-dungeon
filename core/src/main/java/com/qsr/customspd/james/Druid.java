@@ -17,8 +17,6 @@ import com.qsr.customspd.plants.Plant;
 import com.qsr.customspd.plants.Sungrass;
 import com.qsr.customspd.scenes.CellSelector;
 import com.qsr.customspd.scenes.GameScene;
-import com.qsr.customspd.ui.QuickSlotButton;
-import com.qsr.customspd.QuickSlot;
 import com.qsr.customspd.utils.GLog;
 import com.watabou.utils.Random;
 
@@ -86,22 +84,6 @@ public final class Druid {
 			}
 			@Override public String prompt() { return Tr.t("Choose where to shoot"); }
 		});
-	}
-
-	/** a semente escolhida no menu do estilingue ganha um botão na barra: o primeiro vazio ou o de outra semente */
-	public static void toQuickslot(Item seed) {
-		if (!(seed instanceof Plant.Seed) || Dungeon.quickslot.contains(seed)) return;
-		int slot = -1;
-		for (int i = 0; i < QuickSlot.SIZE && slot < 0; i++) if (Dungeon.quickslot.getItem(i) == null) slot = i;
-		for (int i = 0; i < QuickSlot.SIZE && slot < 0; i++) if (Dungeon.quickslot.getItem(i) instanceof Plant.Seed) slot = i;
-		if (slot >= 0) QuickSlotButton.set(slot, seed);
-	}
-
-	/** dano da semente que acerta alguém (James 22/12): mais que a pedrinha e cresce com a força */
-	public static int seedDamage(Hero hero) {
-		Slingshot sling = hero.belongings.getItem(Slingshot.class);
-		int roll = sling != null ? sling.damageRoll(hero) : Random.NormalIntRange(1, 4);
-		return Math.round(roll * 1.5f) + Math.max(0, hero.STR() - 10);
 	}
 
 	/** estilingue (SEMENTE): escolher a semente ou a pedra rúnica e depois o lugar */

@@ -50,6 +50,11 @@ public abstract class Runestone extends Item {
 	}
 	
 	protected abstract void activate(int cell);
+
+	/** a pedra que sai pelo estilingue da Druida cai aqui como se fosse jogada */
+	public void land(int cell) {
+		onThrow(cell);
+	}
 	
 	@Override
 	public boolean isUpgradable() {

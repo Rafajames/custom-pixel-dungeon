@@ -139,14 +139,6 @@ public abstract class Plant implements Bundlable {
 		
 		protected Class<? extends Plant> plantClass;
 		
-		//Druida com estilingue (James 22/12): o toque na barra atira a semente pelo estilingue, com a mira da barra
-		@Override
-		public String defaultAction() {
-			boolean sling = com.qsr.customspd.james.Druid.slingSeed(this);
-			usesTargeting = sling;
-			return sling ? com.qsr.customspd.james.Slingshot.AC_SLING : super.defaultAction();
-		}
-
 		@Override
 		public ArrayList<String> actions( Hero hero ) {
 			ArrayList<String> actions = super.actions( hero );

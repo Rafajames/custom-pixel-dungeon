@@ -1,11 +1,14 @@
 # Changelog
 
+## Druida: estilingue como o Livro Sagrado
+
+- O menu do estilingue agora funciona como o Livro Sagrado do Clérigo: um botão por munição, cada tipo na sua linha. Toque atira; segure para pôr a munição no botão de ação do canto direito. Dali, um toque atira no último alvo ou no inimigo mais perto. O botão "i" mostra o que cada munição faz.
+- Tudo que o estilingue atira bate o triplo de uma pedra jogada com a mão, e mais com a força: a pedrinha, a semente e agora também a pedra rúnica, que antes não machucava.
+- O estilingue pode subir de grau na forja do Ferreiro, como o arco.
+
 ## Druida: menu do estilingue
 
 - Tocar no estilingue abre um menuzinho dele, logo acima da barra, só com a munição: a pedrinha, as sementes e as pedras rúnicas. Toque escolhe e depois o alvo; segure para ver o que a munição faz.
-- A semente escolhida no menu ganha um botão na barra: tocar nele atira a semente pelo estilingue, com a mira automática.
-- A semente que acerta um inimigo agora machuca, mais que a pedrinha, e o dano cresce com a força da Druida.
-- O estilingue pode subir de grau na forja do Ferreiro, como o arco.
 
 ## Druida: faixa 4 e o Bosque Escondido
 

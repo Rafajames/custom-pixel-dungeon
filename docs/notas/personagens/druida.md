@@ -82,12 +82,19 @@
   molde da bolsa rápida do Shattered, logo acima da barra): pedrinha primeiro, depois sementes e pedras rúnicas.
   Toque escolhe e pede o alvo; segurar mostra o que a munição faz. Quem não é Druida continua atirando direto.
   Segurar o botão da barra é do jogo (troca o que fica no botão), não do estilingue.
-- **Semente na barra, dano da semente e estilingue na forja, 22/12** (branch, aguardando prévia): a semente
-  escolhida no menu ganha um botão na barra (`Druid.toQuickslot`: primeiro vazio ou o de outra semente); para a
-  Druida com estilingue o toque numa semente da barra atira pelo estilingue com a mira da barra
-  (`Plant.Seed.defaultAction` = `Slingshot.AC_SLING`). A semente que acerta um inimigo machuca:
-  `Druid.seedDamage` = dano da pedrinha x1,5 + (força - 10), menos a armadura. O estilingue já subia com
-  pergaminho; agora também tem grau na forja do Ferreiro, como o arco (`Rarity.magic`).
+- **Estilingue como o Livro Sagrado, dano triplo e forja, 22/12** (branch, aguardando prévia). James: "o
+  menuzinho tem que ter as mesmas funções do livro sagrado"; "ataque rápido" = o botão de ação do canto direito,
+  não um botão da barra. `WndSlingshot` no molde de `WndClericSpells`/`WndPowers`: título, botão "i" (modo que
+  mostra o que cada munição faz), uma linha para a pedrinha, depois sementes e pedras rúnicas (5 por linha).
+  Toque atira (mira no último alvo pelo botão do estilingue na barra); segurar põe a munição no botão de ação
+  (`SlingQuick`, buff que guarda a classe da munição; segurar de novo tira; some quando a munição acaba; devolve
+  o botão ao poder do `PowerCore` e vice-versa). Um toque no botão de ação mira sozinho (último alvo ou inimigo
+  mais perto no alcance). Dano (James: "o estilingue é que dá força", "pode ser triplicado", "sementes, runas e
+  pedras, todas muito mais dano"): base = pedra de arremesso com a mão (2 a 5, + nível do herói e melhorias,
+  com grau), vezes `Slingshot.force` = 3 com 10 de força, +0,2 por ponto acima, mais a força de sobra. Vale para
+  a pedrinha, a semente e a pedra rúnica (`Slingshot.impact`, `RuneShot`, `Runestone.land`); com a mão a semente
+  e a runa não machucam. O estilingue tem grau na forja (`Rarity.magic`, sem texto de carga). A ideia anterior
+  (semente ganhando botão na barra) foi tirada.
 
 - **Talentos próprios, 22/12** (James: "eu vou querer esses 9 talentos"; PUBLICADO 22/12, 1d99a2b,
   com o ok dele no cartão "Publicar agora"). Faixa 1: Pedra na Testa (pedrinha em inimigo dormindo ou que não a viu: parado 1/2 turnos),
