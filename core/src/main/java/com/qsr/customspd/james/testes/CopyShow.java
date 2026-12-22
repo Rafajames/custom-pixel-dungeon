@@ -1,5 +1,6 @@
-package com.qsr.customspd.james;
+package com.qsr.customspd.james.testes;
 
+import com.qsr.customspd.james.PactCopy;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.PixmapIO;

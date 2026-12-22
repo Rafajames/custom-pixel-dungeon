@@ -175,7 +175,7 @@ public class WndRegion extends MapWnd {
 		add(fill);
 	}
 
-	void choose(int m) {
+	public void choose(int m) {
 		if (walking() || !Regions.miniOpen(region, m)) return;
 		chosen = m;
 		for (int i = 0; i < rows.size(); i++) rows.get(i).textColor(i == m ? TITLE_COLOR : 0xFFFFFF);
@@ -191,7 +191,7 @@ public class WndRegion extends MapWnd {
 	}
 
 	@Override
-	protected void onMapClick(float x, float y) {
+	public void onMapClick(float x, float y) {
 		int best = -1;
 		float bestD = 14;
 		for (int m = 0; m < Regions.MINI[region].length; m++) {
@@ -205,7 +205,7 @@ public class WndRegion extends MapWnd {
 		if (best >= 0) choose(best);
 	}
 
-	void travel() {
+	public void travel() {
 		if (walking()) return;
 		final String floor = Regions.floor(target(chosen));
 		if (floor == null) return;
@@ -224,7 +224,7 @@ public class WndRegion extends MapWnd {
 		});
 	}
 
-	static void go(String floor) {
+	public static void go(String floor) {
 		if (Dungeon.hero == null || floor == null) return;
 		InterlevelScene.mode = InterlevelScene.Mode.RETURN;
 		InterlevelScene.returnLevel = floor;

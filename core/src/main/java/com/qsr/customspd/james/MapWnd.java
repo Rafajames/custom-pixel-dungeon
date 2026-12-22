@@ -128,10 +128,10 @@ public abstract class MapWnd extends Window {
 		});
 	}
 
-	protected void onMapClick(float x, float y) {}
+	public void onMapClick(float x, float y) {}
 
 	/** ponto do mapa-múndi na janela */
-	protected PointF at(float[] p) {
+	public PointF at(float[] p) {
 		return new PointF(mapX + (p[0] - cropX) * scale, mapY + (p[1] - cropY) * scale);
 	}
 

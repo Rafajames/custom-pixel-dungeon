@@ -1,4 +1,4 @@
-package com.qsr.customspd.james;
+package com.qsr.customspd.james.testes;
 
 import com.badlogic.gdx.Gdx;
 import com.qsr.customspd.Dungeon;

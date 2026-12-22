@@ -1,5 +1,12 @@
-package com.qsr.customspd.james;
+package com.qsr.customspd.james.testes;
 
+import com.qsr.customspd.james.Floors;
+import com.qsr.customspd.james.Forja;
+import com.qsr.customspd.james.Fragments;
+import com.qsr.customspd.james.MerchantSprite;
+import com.qsr.customspd.james.SharpenRune;
+import com.qsr.customspd.james.WndForja;
+import com.qsr.customspd.james.WndShop;
 import com.qsr.customspd.messages.Tr;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Pixmap;

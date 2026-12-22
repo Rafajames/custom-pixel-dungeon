@@ -428,7 +428,11 @@ public enum HeroClass {
 	}
 
 	public String splashArt(){
-		if (isNew()) return "splashes/james_" + name().toLowerCase(java.util.Locale.ENGLISH) + ".jpg";
+		if (isNew()) {
+			String own = "splashes/james_" + name().toLowerCase(java.util.Locale.ENGLISH) + ".jpg";
+			if (com.badlogic.gdx.Gdx.files.internal(own).exists()) return own;
+			//sem a arte própria, usa a da classe base: arquivo faltando fecharia o jogo
+		}
 		switch (base()) {
 			case WARRIOR: default:
 				return Asset.getAssetFilePath(GeneralAsset.WARRIOR_SPLASH);

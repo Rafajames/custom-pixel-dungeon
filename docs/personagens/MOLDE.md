@@ -2,7 +2,7 @@
 
 Este arquivo é o roteiro que o Claude segue quando o James pede "crie o personagem X".
 Os modelos são o **Besteiro** (arma à distância, subclasses, poderes por faixa) e o **Lutador**
-(poderes por nível e talentos próprios). O **Druida** segue o mesmo molde quando for criado.
+(poderes por nível e talentos próprios). A **Druida** foi a última criada assim.
 Não começar do zero: copiar a forma destes modelos.
 
 ## 1. Antes de programar: perguntas ao James
@@ -15,15 +15,19 @@ Só o que não estiver na nota do personagem (`docs/notas/personagens/<nome>.md`
 
 ## 2. Onde mexer no código (checklist)
 Código próprio fica em `core/src/main/java/com/qsr/customspd/james/`, um arquivo por tema.
+Ferramentas de teste e cenas de prévia ficam em `james/testes/`.
 - **Classe:** `actors/hero/HeroClass.java` (classe, subclasses, arma inicial, poder de armadura, texto).
-- **Lista de escolha:** `james/Partida.java` (a classe aparece na tela de escolha).
+- **Tela de escolha:** `scenes/HeroSelectScene.java` já mostra sozinha todas as classes de `HeroClass`. Falta só a
+  arte grande: `core/src/main/assets/splashes/james_<nome da classe>.jpg`.
+- **Testes:** pôr a classe na lista de `james/testes/Partida.java` (a simulação dos 137 andares).
 - **Kit inicial:** `james/StartKit.java`.
 - **Poderes:** `james/Fists.java` (índices de poder por classe e por faixa; cada poder com título e cor).
   Poder é botão no menu, **não** é talento de faixa.
 - **Talentos próprios:** `james/ClassTalents.java` e um arquivo `james/<Nome>Talents.java` (como o Lutador).
 - **Regras especiais:** arquivo próprio em `james/` (como `Besteiro.java`), chamado a partir do `Fists` e do `Hero`.
 - **Aba de ficha:** `windows/WndHeroInfo.java` (ícone da arma na aba).
-- **Textos:** `core/src/main/assets/messages/actors/actors.properties` (nome e descrição).
+- **Textos:** sempre inglês e português (`docs/notas/idiomas.md`). Nome e descrição em
+  `core/src/main/assets/messages/actors/actors.properties` e `actors_pt.properties`; texto no código com `Tr.t`.
 - **Itens especiais:** `items/Generator.java` só se o personagem fizer cair algum item.
 
 ## 3. Arte (sempre no estilo do Shattered)
@@ -35,7 +39,7 @@ Código próprio fica em `core/src/main/java/com/qsr/customspd/james/`, um arqui
   (o Besteiro usa `tools/make_besteiro_icons.py` e `tools/make_bolt_icons.py` como exemplo).
 - **Prévia:** mandar a imagem **ampliada** (32x, pixel nítido). A de 16 px borra no celular.
   Pasta: `/mnt/project-files/<nome>/`. A prévia no jogo sai pelo `teste.yml` com `vitrine=<nome>`,
-  com uma cena própria em `james/<Nome>Show.java` (como `BowShow.java` do Besteiro).
+  com uma cena própria em `james/testes/<Nome>Show.java` (como `BowShow.java` do Besteiro).
 
 ## 4. Regras que o James já fixou (valem para todo personagem)
 - **Poder** tem botão no menu. Segurar o poder no menu só pré-seleciona o botão de ação do canto direito
@@ -74,8 +78,10 @@ Código próprio fica em `core/src/main/java/com/qsr/customspd/james/`, um arqui
 - Prévia: `vitrine=lutador` (`FistShow.java`).
 - Nota: `docs/notas/personagens/lutador.md`.
 
-## 8. Druida (em andamento, ainda sem classe no código)
-- Ataque principal: arremessar sementes (efeito onde a semente cai), alcance curto de 5 a 10 casas.
-- Estilingue já publicado (`james/Slingshot.java`), à venda no mercador viajante para testar.
-- Sem aliados (não pisar no Invocador). Mato alto mais generoso: só para o Druida, ainda sem resposta.
-- Nota: `docs/notas/personagens/druida.md`. Falta criar a classe quando o James der o ok.
+## 8. Exemplo mais recente: Druida (`DRUID`)
+- Já é personagem do jogo, na vaga do Elemental. Kit e mato alto em `james/Druid.java`, estilingue em
+  `james/Slingshot.java`, forma elemental em `james/ElementalForm.java`.
+- Subclasses: Elemental (feita) e Metamorfa (falta).
+- Sem aliados (não pisar no Invocador).
+- Prévia: `vitrine=druida` (`DruidShow.java`).
+- Nota: `docs/notas/personagens/druida.md`.

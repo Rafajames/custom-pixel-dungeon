@@ -58,12 +58,12 @@ public class Towns {
 
 	// ---------------- moradores ----------------
 
-	static final int KILL = 0, ITEM = 1, GOLD = 2, DEEP = 3;
+	public static final int KILL = 0, ITEM = 1, GOLD = 2, DEEP = 3;
 	static final int R_UPGRADE = 0, R_RING = 1, R_WAND = 2, R_ARTIFACT = 3, R_STRENGTH = 4, R_HEALING = 5, R_UPGRADE2 = 6;
 
-	static class Quest {
-		final int id, kind, amount, reward;
-		final Class<?> item;
+	public static class Quest {
+		public final int id, kind, amount, reward;
+		public final Class<?> item;
 		final String ask, thanks;
 
 		Quest(int id, int kind, int amount, Class<?> item, int reward, String ask, String thanks) {
@@ -77,14 +77,14 @@ public class Towns {
 		}
 	}
 
-	static class Folk {
-		final int town;
+	public static class Folk {
+		public final int town;
 		final char slot;
-		final String name, desc;
+		public final String name, desc;
 		final Class<? extends CharSprite> sprite;
 		final int range;
 		final String[] lines;
-		final Quest quest;
+		public final Quest quest;
 
 		Folk(int town, char slot, String name, Class<? extends CharSprite> sprite, int range, String desc, Quest quest, String... lines) {
 			this.town = town;
@@ -98,7 +98,7 @@ public class Towns {
 		}
 	}
 
-	static final Folk[] FOLK = {
+	public static final Folk[] FOLK = {
 			// ---- Carn Dubh: vilarejo entre ruínas e o cemitério (Prisão e terror)
 			new Folk(1, '1', Tr.n("Morag, the Gravedigger"), VillagerSprite.Woman.class, 1,
 					Tr.n("Tends the cemetery of Carn Dubh. She has dirt up to her elbows and the dark circles of someone who doesn't sleep."),
@@ -280,12 +280,12 @@ public class Towns {
 			if (FOLK[i].range == 0) properties.add(Property.IMMOVABLE);
 		}
 
-		Folk folk() {
+		public Folk folk() {
 			return FOLK[Math.max(0, Math.min(FOLK.length - 1, who))];
 		}
 
 		@Override String label() { return Tr.t(folk().name); }
-		@Override String[] lines() { return Tr.all(folk().lines); }
+		@Override public String[] lines() { return Tr.all(folk().lines); }
 		@Override int range() { return folk().range; }
 		@Override public String description() { return Tr.t(folk().desc); }
 
@@ -305,7 +305,7 @@ public class Towns {
 			GameScene.show(new WndMessage(label() + ": " + text));
 		}
 
-		void talk(final Hero hero) {
+		public void talk(final Hero hero) {
 			final Quest q = folk().quest;
 			final Log log = Towns.log(hero);
 			if (q == null || (log.done & (1 << q.id)) != 0) {
@@ -400,11 +400,11 @@ public class Towns {
 		}
 	}
 
-	static boolean ready(Hero hero, Log log, Quest q) {
+	public static boolean ready(Hero hero, Log log, Quest q) {
 		return have(hero, log, q) >= q.amount;
 	}
 
-	static String progress(Hero hero, Log log, Quest q) {
+	public static String progress(Hero hero, Log log, Quest q) {
 		int n = Math.max(0, Math.min(q.amount, have(hero, log, q)));
 		switch (q.kind) {
 			case KILL: return Tr.t("Enemies defeated: ") + n + Tr.t(" of ") + q.amount + ".";
@@ -414,7 +414,7 @@ public class Towns {
 		}
 	}
 
-	static void complete(Hero hero, Log log, Quest q) {
+	public static void complete(Hero hero, Log log, Quest q) {
 		log.done |= 1 << q.id;
 		if (q.kind == ITEM) take(hero, q.item, q.amount);
 		if (q.kind == GOLD) Dungeon.gold -= q.amount;

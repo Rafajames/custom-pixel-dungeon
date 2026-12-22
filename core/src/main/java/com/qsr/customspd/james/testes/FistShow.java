@@ -1,5 +1,9 @@
-package com.qsr.customspd.james;
+package com.qsr.customspd.james.testes;
 
+import com.qsr.customspd.james.Fists;
+import com.qsr.customspd.james.PowerCore;
+import com.qsr.customspd.james.Treasure;
+import com.qsr.customspd.james.WndPowers;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.PixmapIO;

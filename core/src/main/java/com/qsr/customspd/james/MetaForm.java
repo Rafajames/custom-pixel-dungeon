@@ -151,7 +151,7 @@ public class MetaForm extends Buff {
 		if (swap && !Cheats.charges()) core.gain(Fists.cost(power) - price);
 	}
 
-	void enter(Hero hero) {
+	public void enter(Hero hero) {
 		hero.flying = form == PASSARO || hero.buff(com.qsr.customspd.actors.buffs.Levitation.class) != null;
 		if (hero.sprite instanceof HeroSprite) ((HeroSprite) hero.sprite).updateArmor();
 		if (hero.sprite != null) hero.sprite.place(hero.pos);

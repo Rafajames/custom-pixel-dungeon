@@ -242,7 +242,7 @@ public class Story {
 			Tr.n("Tam coughs up blood: \"It's over for me... Take his journal. Aldric is still fighting inside that armor. Don't leave... his sister... alone.\" Tam closes his eyes and doesn't wake again."),
 	};
 
-	static Item reward(int who) {
+	public static Item reward(int who) {
 		switch (who) {
 			case EILA: return new PotionOfHealing().quantity(2);
 			case CADOC: return new ScrollOfRemoveCurse();
@@ -289,7 +289,7 @@ public class Story {
 		}
 
 		/** golpes já dados no gelo de Ronan (5 = livre) */
-		int ice;
+		public int ice;
 
 		void melt() {
 			ice = RescueTasks.ICE_HITS;
@@ -325,7 +325,7 @@ public class Story {
 			RescueTasks.setUp(level, c, heroPos);
 		}
 
-		static Captive make(int who) {
+		public static Captive make(int who) {
 			switch (who) {
 				case EILA: return new CaptiveEila();
 				case CADOC: return new CaptiveCadoc();
@@ -457,7 +457,7 @@ public class Story {
 	public static class RescuedEila extends Rescued {
 		{ spriteClass = VillagerSprite.Girl.class; }
 		@Override int who() { return EILA; }
-		@Override String[] lines() { return new String[]{
+		@Override public String[] lines() { return new String[]{
 				Tr.t("I still dream of those webs. Thank you for getting me out of there."),
 				Tr.t("My father cried when he saw me. You are always welcome in our home."),
 				Tr.t("Sir Aldric had a purple light in his chest. It was the amulet, I'm sure of it.")}; }
@@ -465,7 +465,7 @@ public class Story {
 	public static class RescuedCadoc extends Rescued {
 		{ spriteClass = VillagerSprite.Elder.class; }
 		@Override int who() { return CADOC; }
-		@Override String[] lines() { return new String[]{
+		@Override public String[] lines() { return new String[]{
 				Tr.t("The ancients called the amulet \"the one that chooses\". It always wants a guardian."),
 				Tr.t("I pray for Aldric every night. And for you too."),
 				Tr.t("If the Priestess begins the ritual, stay close to her.")}; }
@@ -473,7 +473,7 @@ public class Story {
 	public static class RescuedRonan extends Rescued {
 		{ spriteClass = VillagerSprite.Man.class; }
 		@Override int who() { return RONAN; }
-		@Override String[] lines() { return new String[]{
+		@Override public String[] lines() { return new String[]{
 				Tr.t("My fingers still haven't warmed up properly."),
 				Tr.t("Aldric saved me once down there. Later, he no longer recognized me."),
 				Tr.t("If you find Tam, his squire, tell him I'm alive.")}; }
@@ -481,7 +481,7 @@ public class Story {
 	public static class RescuedYsolde extends Rescued {
 		{ spriteClass = VillagerSprite.Woman.class; }
 		@Override int who() { return YSOLDE; }
-		@Override String[] lines() { return new String[]{
+		@Override public String[] lines() { return new String[]{
 				Tr.t("The amulet's magic doesn't purify: it binds. Be careful."),
 				Tr.t("Brígida and Aldric grew up in this village. She never stopped waiting for him."),
 				Tr.t("I'm studying a way to weaken the shadow. Come back later.")}; }

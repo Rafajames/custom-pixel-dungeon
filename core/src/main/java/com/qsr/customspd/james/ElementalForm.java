@@ -100,7 +100,7 @@ public class ElementalForm extends Buff {
 		hero.spendAndNext(1f);
 	}
 
-	void setImmunities() {
+	public void setImmunities() {
 		immunities.clear();
 		switch (element) {
 			case 0: immunities.add(Fire.class); immunities.add(Burning.class); break;
@@ -145,7 +145,7 @@ public class ElementalForm extends Buff {
 	}
 
 	/** sai da forma sem aviso (troca de elemento) */
-	void detachQuiet() {
+	public void detachQuiet() {
 		super.detach();
 	}
 

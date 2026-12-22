@@ -1,5 +1,10 @@
-package com.qsr.customspd.james;
+package com.qsr.customspd.james.testes;
 
+import com.qsr.customspd.james.Fists;
+import com.qsr.customspd.james.Floors;
+import com.qsr.customspd.james.Powers;
+import com.qsr.customspd.james.Scaling;
+import com.qsr.customspd.james.Weapons;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Char;
 import com.qsr.customspd.actors.hero.Hero;

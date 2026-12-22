@@ -9,6 +9,7 @@
 - Anotar mudanças em `docs/CHANGELOG.md` (vira a tela de Mudanças do jogo).
 - Branches antigos viraram etiquetas `arquivo/*`. `original` = jogo sem mudanças do James.
 - Detalhes: `docs/FLUXO.md`, `docs/TESTES.md`.
+- Ferramentas de teste e cenas de prévia (`AutoTest`, `Explorador`, `*Show`) ficam em `james/testes/`.
 - Checagem rápida antes de encerrar: `bash scripts/check.sh` (scripts, JSON, links das notas; sem Maven). `CHECK_FULL=1` também roda os testes Java, mas só funciona onde o Maven é liberado (o CI faz isso).
 - Permissões e segredos do Claude: `.claude/settings.json` (bloqueia ler chaves e `git reset --hard`, força push e apagar branch; pedir ok para `push` no `main`). `.github/CODEOWNERS` marca os arquivos críticos.
 

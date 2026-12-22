@@ -52,6 +52,9 @@
   com o prompt da conversa (referências em /mnt/project-files/druida/splash/). PUBLICADA no main 22/12 (e7a9df7)
   com ok dele. No celular só aparece a faixa do meio (~200 px de largura): personagem sempre no centro.
 
+- **Arte grande da tela de escolha:** `core/src/main/assets/splashes/james_druid.jpg`, feita pelo James no Gemini
+  (22/12). Faltava o arquivo e o jogo fechava ao tocar nela; o AutoTest agora confere a arte de todas as classes.
+
 ## Decisões do James (20-21/12)
 - Subclasses: **Metamorfa** (vira lobo, urso, pássaro; design em `druida-metamorfa.md`, números sem ok)
   e **Elemental** (come semente do elemento: 10 turnos, +tempo por semente, teto 30; rastro de 2 turnos

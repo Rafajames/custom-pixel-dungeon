@@ -1,5 +1,63 @@
-package com.qsr.customspd.james;
+package com.qsr.customspd.james.testes;
 
+import com.qsr.customspd.james.AldricBlade;
+import com.qsr.customspd.james.Ambient;
+import com.qsr.customspd.james.ArcaneBow;
+import com.qsr.customspd.james.ArcaneCore;
+import com.qsr.customspd.james.Arrows;
+import com.qsr.customspd.james.Besteiro;
+import com.qsr.customspd.james.Breach;
+import com.qsr.customspd.james.Cheats;
+import com.qsr.customspd.james.Druid;
+import com.qsr.customspd.james.MetaForm;
+import com.qsr.customspd.james.ElementalForm;
+import com.qsr.customspd.james.Elements;
+import com.qsr.customspd.james.Ending;
+import com.qsr.customspd.james.Fists;
+import com.qsr.customspd.james.FixedSprite;
+import com.qsr.customspd.james.Floors;
+import com.qsr.customspd.james.Forja;
+import com.qsr.customspd.james.Fragments;
+import com.qsr.customspd.james.FrostArmor;
+import com.qsr.customspd.james.Fx;
+import com.qsr.customspd.james.GasBlast;
+import com.qsr.customspd.james.GreatStaff;
+import com.qsr.customspd.james.Guardian;
+import com.qsr.customspd.james.HammerQuest;
+import com.qsr.customspd.james.Hazards;
+import com.qsr.customspd.james.IceSheet;
+import com.qsr.customspd.james.ItemFx;
+import com.qsr.customspd.james.MasterKey;
+import com.qsr.customspd.james.Merchant;
+import com.qsr.customspd.james.NewMobs;
+import com.qsr.customspd.james.News;
+import com.qsr.customspd.james.Phasing;
+import com.qsr.customspd.james.Place;
+import com.qsr.customspd.james.Portal;
+import com.qsr.customspd.james.PowerCore;
+import com.qsr.customspd.james.PowerShortcut;
+import com.qsr.customspd.james.Powers;
+import com.qsr.customspd.james.Priestess;
+import com.qsr.customspd.james.Rarity;
+import com.qsr.customspd.james.Regions;
+import com.qsr.customspd.james.RescueTasks;
+import com.qsr.customspd.james.Scaling;
+import com.qsr.customspd.james.SharpenRune;
+import com.qsr.customspd.james.Slingshot;
+import com.qsr.customspd.james.StaffSpecial;
+import com.qsr.customspd.james.Staves;
+import com.qsr.customspd.james.StormArmor;
+import com.qsr.customspd.james.Story;
+import com.qsr.customspd.james.TeleportRune;
+import com.qsr.customspd.james.Towns;
+import com.qsr.customspd.james.TransmutationRecipe;
+import com.qsr.customspd.james.VampireArmor;
+import com.qsr.customspd.james.Villager;
+import com.qsr.customspd.james.Weapons;
+import com.qsr.customspd.james.WindWand;
+import com.qsr.customspd.james.WndFloors;
+import com.qsr.customspd.james.WndRegion;
+import com.qsr.customspd.james.WndWorld;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.PixmapIO;
@@ -434,7 +492,7 @@ public class AutoTest {
 
 	/** fotos da tela de título com o fundo animado (antes de começar a partida) */
 	private static int titleFrames = -1;
-	private static final int TITLE_END = 500;
+	private static final int TITLE_END = 570;
 
 	private static Window newsWnd;
 
@@ -477,6 +535,16 @@ public class AutoTest {
 			if (titleFrames == 472 && Game.scene() instanceof com.qsr.customspd.scenes.AboutScene)
 				((com.qsr.customspd.scenes.AboutScene) Game.scene()).showErrors();
 			if (titleFrames == 490) shot("tela_erros");
+			if (titleFrames == 495) {
+				//arquivo de arte faltando fecha o jogo; personagem novo sem arte própria mostra a da classe base
+				String missing = "";
+				for (HeroClass c : HeroClass.values())
+					if (!Gdx.files.internal(c.splashArt()).exists() || (c.isNew() && !c.splashArt().contains("james_"))) missing += " " + c.name();
+				log((missing.isEmpty() ? "OK" : "FALHA") + " arte da tela de escolha" + (missing.isEmpty() ? "" : " falta:" + missing));
+				GamesInProgress.selectedClass = HeroClass.DRUID;
+				Game.switchScene(com.qsr.customspd.scenes.HeroSelectScene.class);
+			}
+			if (titleFrames == 560) shot("tela_escolha_druida");
 		} catch (Throwable e) {
 			log("FALHA abertura: " + e);
 			titleFrames = TITLE_END;

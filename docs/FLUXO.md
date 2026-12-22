@@ -45,6 +45,7 @@ Versões antigas da pilha de branches ficaram guardadas como etiquetas `arquivo/
 | Pasta | Conteúdo |
 |---|---|
 | `core/src/main/java/com/qsr/customspd/james/` | Todo o código próprio do jogo do James |
+| `core/src/main/java/com/qsr/customspd/james/testes/` | Ferramentas de teste e cenas de prévia (não mudam a partida) |
 | `core/src/test/` | Testes automáticos (rodam no CI) |
 | `docs/` | Documentação (índice em `docs/README.md`) |
 | `.github/workflows/apk.yml` | Testes + APK; publica o APK quando é o `main` |

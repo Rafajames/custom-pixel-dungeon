@@ -7,6 +7,10 @@
 - Lobo anda 2 casas por turno e morde. Urso, em pé, leva menos dano, bate mais forte, empurra e ganha um escudo. Pássaro voa, desvia mais e recua com o vento depois de bicar.
 - Como animal ela não usa o estilingue nem planta sementes.
 
+## Correção: Druida na tela de escolha
+
+- Tocar na Druida na tela de escolha fechava o jogo, porque faltava a arte grande dela. Agora ela tem a própria arte.
+
 ## Idiomas: inglês e português completos
 
 - O jogo inteiro agora segue o idioma escolhido em Ajustes: tudo em inglês ou tudo em português do Brasil, sem mistura.

@@ -1,5 +1,10 @@
-package com.qsr.customspd.james;
+package com.qsr.customspd.james.testes;
 
+import com.qsr.customspd.james.FakeAmulet;
+import com.qsr.customspd.james.Place;
+import com.qsr.customspd.james.Priestess;
+import com.qsr.customspd.james.Regions;
+import com.qsr.customspd.james.WndRegion;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.PixmapIO;

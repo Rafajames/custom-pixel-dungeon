@@ -118,7 +118,7 @@ public class WndWorld extends MapWnd {
 	}
 
 	@Override
-	protected void onMapClick(float x, float y) {
+	public void onMapClick(float x, float y) {
 		int best = -1;
 		float bestD = 16;
 		for (int r = 0; r < Regions.COUNT; r++) {
@@ -140,7 +140,7 @@ public class WndWorld extends MapWnd {
 		describe(chosen);
 	}
 
-	void travel() {
+	public void travel() {
 		if (walking()) return;
 		back.enable(false);
 		go.enable(false);

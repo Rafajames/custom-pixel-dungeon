@@ -1,5 +1,10 @@
-package com.qsr.customspd.james;
+package com.qsr.customspd.james.testes;
 
+import com.qsr.customspd.james.Druid;
+import com.qsr.customspd.james.MetaForm;
+import com.qsr.customspd.james.Fists;
+import com.qsr.customspd.james.ElementalForm;
+import com.qsr.customspd.james.Slingshot;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.PixmapIO;

@@ -1,4 +1,4 @@
-package com.qsr.customspd.james;
+package com.qsr.customspd.james.testes;
 
 import com.qsr.customspd.actors.Char;
 import com.qsr.customspd.actors.buffs.Buff;

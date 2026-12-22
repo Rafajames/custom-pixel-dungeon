@@ -31,7 +31,7 @@ public class NewMobs {
 		return of((Dungeon.depth - 1) / 5);
 	}
 
-	static Mob of(int region) {
+	public static Mob of(int region) {
 		switch (region) {
 			case 0: return new ToxicFrog();
 			case 1: return new Jailer();

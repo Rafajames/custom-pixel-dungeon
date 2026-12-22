@@ -184,7 +184,7 @@ public class Slingshot extends Weapon {
 
 		public SeedShot() {}
 
-		SeedShot(Plant.Seed seed) {
+		public SeedShot(Plant.Seed seed) {
 			this.seed = seed;
 		}
 
@@ -199,7 +199,7 @@ public class Slingshot extends Weapon {
 		}
 
 		@Override
-		protected void onThrow(int cell) {
+		public void onThrow(int cell) {
 			if (seed == null) return;
 			Plant plant = seed.couch(cell, Dungeon.level);
 			if (Dungeon.level.heroFOV[cell]) CellEmitter.get(cell).burst(LeafParticle.GENERAL, 6);
@@ -272,7 +272,7 @@ public class Slingshot extends Weapon {
 		}
 
 		@Override
-		protected void onThrow(int cell) {
+		public void onThrow(int cell) {
 			//a pedrinha não fica no chão: o estilingue não gasta munição
 			Char enemy = Actor.findChar(cell);
 			if (enemy == null || enemy == curUser) {

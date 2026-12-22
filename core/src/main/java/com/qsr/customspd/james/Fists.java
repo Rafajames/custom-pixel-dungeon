@@ -209,7 +209,7 @@ public class Fists extends Item {
 		return Dungeon.hero == null ? HeroClass.FIGHTER : Dungeon.hero.heroClass;
 	}
 
-	static Asset icon(int power){
+	public static Asset icon(int power){
 		Asset[] holy = {GeneralAsset.JAMES_SPELL_GUIDING_LIGHT, GeneralAsset.JAMES_SPELL_HOLY_WEAPON,
 				GeneralAsset.JAMES_SPELL_HOLY_WARD, GeneralAsset.JAMES_SPELL_HOLY_INTUITION,
 				GeneralAsset.JAMES_SPELL_SHIELD_OF_LIGHT, GeneralAsset.JAMES_SPELL_SUNRAY,
@@ -304,7 +304,7 @@ public class Fists extends Item {
 		hero.sprite.showStatus(0x00FF00, "+" + heal);
 	}
 
-	void gain(int amount){
+	public void gain(int amount){
 		energy = Math.min(100, energy + amount);
 		updateQuickslot();
 	}
@@ -413,7 +413,7 @@ public class Fists extends Item {
 		return TIER_LEVEL[tier(power) - 1];
 	}
 
-	static boolean unlocked(int power){
+	public static boolean unlocked(int power){
 		if (power == Besteiro.VIGILIA || power == Besteiro.TORRE)
 			return Dungeon.hero != null && Besteiro.subPower(Dungeon.hero) == power;
 		if (MetaForm.formOfPower(power) >= 0)
@@ -425,7 +425,7 @@ public class Fists extends Item {
 	}
 
 	/** descrição com os números atuais, para dar para conferir */
-	static String describe(int power){
+	public static String describe(int power){
 		Hero hero = Dungeon.hero;
 		if (hero == null) return Tr.t(INFO[power]);
 		int lvl = hero.lvl, s = might(hero), depth = Dungeon.depth;
@@ -503,7 +503,7 @@ public class Fists extends Item {
 	}
 	public static String title(int power){ return Tr.t(NAMES[power]); }
 
-	boolean canPay(int power){
+	public boolean canPay(int power){
 		if (Cheats.charges()) return true;
 		if (Dungeon.hero != null && Dungeon.hero.heroClass == HeroClass.ARCHER && Arrows.count(Dungeon.hero) < 1) return false;
 		return energy >= cost(power);
@@ -527,7 +527,7 @@ public class Fists extends Item {
 	}
 
 	/** poderes que pedem um alvo (inimigo ou lugar) */
-	static boolean aims(int power){
+	public static boolean aims(int power){
 		switch (power){
 			case 0: case 1: case 2: case 3: case 5: case 6: case 7: case 11: case 12: case 13:
 			case 15: case 20: case 23: case 28: case 30: case 31: case 35: case 36: case 37: case 38: case 39: case 41: case 43: case 46: case 48: return true;
@@ -536,11 +536,11 @@ public class Fists extends Item {
 	}
 
 	/** poderes que só alcançam quem está ao lado */
-	static boolean melee(int power){
+	public static boolean melee(int power){
 		return power == 0 || power == 1 || power == 3 || power == 11 || power == 23 || power == 39 || power == 46;
 	}
 
-	void choose(final Hero hero, final int power){
+	public void choose(final Hero hero, final int power){
 		if (Phasing.blocks(hero)) return;
 		//atalho antigo de um poder que foi trocado
 		boolean mine = false;
@@ -663,7 +663,7 @@ public class Fists extends Item {
 	}
 
 	/** usa o poder direto numa casa, sem pedir o alvo (prévia automática) */
-	void cast(Hero hero, int power, int cell){
+	public void cast(Hero hero, int power, int cell){
 		if (!unlocked(power) || !canPay(power)) return;
 		if (power == 44) ArcherShots.leap(this, hero);
 		else if (power == Besteiro.VIGILIA) Besteiro.vigil(this, hero);
