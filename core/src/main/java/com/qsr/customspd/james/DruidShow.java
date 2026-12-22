@@ -227,14 +227,20 @@ public class DruidShow {
 			metaTalents(hero);
 			MetaForm.Rest rest = hero.buff(MetaForm.Rest.class);
 			if (rest != null) rest.detach();
+			//o escudo do urso não passa para a cena seguinte
+			com.qsr.customspd.actors.buffs.Barrier shield = hero.buff(com.qsr.customspd.actors.buffs.Barrier.class);
+			if (shield != null) shield.detach();
 			Fists book = Fists.of(hero);
 			if (book != null) book.gain(100);
-			dummy = rat(cell(left + 6, row));
+			dummy = rat(cell(left + (form == MetaForm.LOBO ? 6 : 4), row));
 		}
 		//vira o animal assim que puder agir
 		if (frame >= 10 && frame < 60 && MetaForm.current(hero) != form && hero.ready) {
 			Fists book = Fists.of(hero);
 			if (book != null) book.choose(hero, MetaForm.POWERS[form]);
+			//na vitrine a forma dura a cena inteira (no jogo são 8 turnos)
+			MetaForm m = hero.buff(MetaForm.class);
+			if (m != null && m.form == form) m.left = 60;
 		}
 		//depois, vai até o rato e ataca, como um toque do jogador
 		if (frame >= 40 && frame % 6 == 0 && hero.ready && MetaForm.current(hero) == form
