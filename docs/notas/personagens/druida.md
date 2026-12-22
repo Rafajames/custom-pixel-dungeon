@@ -24,7 +24,7 @@
   PODERES (menu, botão de cima = atirar semente). Pedrinha, semente e pedra rúnica voam menores, a 0,55 do tamanho (James 21/12; `Slingshot.SHOT_SCALE`, aplicado em `MissileSprite.reset`).
   Poderes por nível: Muro de Chamas, Nova de Gelo, Muralha de Pedra, Tempestade, Chuva de Meteoros.
   Talentos faixas 1 e 2 = os de natureza da Caçadora. Mato alto: dobro de sementes e pedras rúnicas
-  na metade dessa chance (`Druid.grass`). Subclasse Elemental feita na etapa 2; Metamorfa ainda é a antiga.
+  na metade dessa chance (`Druid.grass`). Subclasse Elemental feita na etapa 2; Metamorfa na etapa 3.
 - **Formas da Elemental** aprovadas (21/12, "Perfeito"): boneco da Druida com as cores dos elementais do
   Shattered (fogo, gelo, ar, raio), cabelo/folha/olhos sempre verdes. Folhas `james_druid_<forma>.png` geradas
   por /mnt/project-files/druida/elemental/v2/gerar_folhas.py.
@@ -34,7 +34,19 @@
   outra semente troca e zera; rastro na casa que ela deixa (Fire, Freezing, ConfusionGas, Electricity);
   imune ao próprio elemento; desenho troca em `HeroClass.spritesheet()`. Talentos: Fome elemental (+3 turnos
   por ponto), Rastro vivo (+50% por ponto), Volta à terra (cura 5% por ponto ao sair). Metamorfa = antigo
-  `FLAMELORD`, ainda sem fazer.
+  `FLAMELORD` (etapa 3, abaixo).
+- **Subclasse Metamorfa, etapa 3** (branch claude/project-thread-5su6y4, AINDA NÃO no main; falta o ok do vídeo
+  no jogo): `james/MetaForm.java`. Cada animal é um poder (49 lobo, 50 urso, 51 pássaro) numa linha própria do
+  menu do estilingue, liberado por um ponto no talento do animal (SC_FLAMELORD_1..3, ícone = cabeça do animal).
+  Entrar gasta 40 de energia, dura 8 turnos (+2 por ponto extra), depois espera 15 (Instinto cansado); trocar de
+  animal no meio custa metade. Lobo: velocidade x2, ataque até 20% mais rápido, chance de atordoar com pontos
+  extras, mordida de frente. Urso (em pé): +armadura, +25% dano, empurra 1 casa, escudo ao virar, 3 cortes.
+  Pássaro: voa, desvia x1,5+, 0,7 do dano, recua 2-3 casas depois de bicar, onda de vento. Como animal não usa
+  estilingue nem planta sementes (o menu continua, para trocar). Arte = 2ª folha do Gemini encaixada
+  (`james_meta_<animal>.png`, urso 24x24, lobo 25x21, pássaro 25x18; aprovada 22/12 "Aprovo"); quadros em
+  `HeroSprite.metaForm()`. Gerador: /mnt/project-files/druida/metamorfa/gemini/encaixar.py. Números ainda sem
+  ok explícito (ajustar na prévia). Vitrine `druida` tem as cenas meta_lobo/urso/passaro e o menu
+  druida_5_metamorfa; AutoTest confere "druida metamorfa".
 
 ## Decisões do James (20-21/12)
 - Subclasses: **Metamorfa** (vira lobo, urso, pássaro; design em `druida-metamorfa.md`, números sem ok)
@@ -52,5 +64,5 @@
   Desenho feito à mão pixel a pixel a partir da referência dele deu certo; prompts do Gemini não.
 
 ## Falta
-- Prévia e ok da etapa 1 para publicar.
-- Falta: subclasse Metamorfa (números e arte dos animais sem ok).
+- Ok do James no vídeo da Metamorfa no jogo, depois publicar (etapa 3).
+- Arte grande da tela de escolha (`splashes/james_druid.jpg`): hoje usa a da Duelista.

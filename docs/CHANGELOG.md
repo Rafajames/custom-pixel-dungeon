@@ -1,5 +1,12 @@
 # Changelog
 
+## Druida: subclasse Metamorfa
+
+- A Druida Metamorfa vira **lobo**, **urso** ou **pássaro** pelo menu do estilingue. Cada animal é liberado por um ponto no talento dele.
+- Virar animal gasta 40 de energia e dura 8 turnos (mais 2 por ponto extra). Depois, ela espera 15 turnos para virar de novo. Trocar de animal no meio custa metade.
+- Lobo anda 2 casas por turno e morde. Urso, em pé, leva menos dano, bate mais forte, empurra e ganha um escudo. Pássaro voa, desvia mais e recua com o vento depois de bicar.
+- Como animal ela não usa o estilingue nem planta sementes.
+
 ## Idiomas: inglês e português completos
 
 - O jogo inteiro agora segue o idioma escolhido em Ajustes: tudo em inglês ou tudo em português do Brasil, sem mistura.
