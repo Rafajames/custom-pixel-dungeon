@@ -57,8 +57,8 @@ public class Grove {
 	public static final String LEVEL = "Bosque";
 	public static final int RITUAL_TURNS = 10;
 	/** turnos do ritual em que chega uma leva de criaturas, e quantas */
-	private static final int[] WAVE_AT = {0, 5};
-	private static final int[] WAVE_SIZE = {2, 2};
+	private static final int[] WAVE_AT = {0, 3, 6};
+	private static final int[] WAVE_SIZE = {1, 1, 2};
 
 	/** andar mostrado com a passagem de raízes: o 4º da região da Cidade */
 	public static int floorNumber() {
@@ -469,7 +469,7 @@ public class Grove {
 		protected void onAdd() {
 			super.onAdd();
 			//vida pela força da heroína: aguenta uns golpes, mas não muitos
-			if (Dungeon.hero != null && HT == 40) HP = HT = Math.max(40, Dungeon.hero.HT);
+			if (Dungeon.hero != null && HT == 40) HP = HT = Math.max(40, 2 * Dungeon.hero.HT);
 		}
 
 		@Override public boolean interact(Char c) { return true; }

@@ -200,7 +200,6 @@ public class GroveShow {
 		if (h == 20) {
 			closeAll();
 			//câmera parada no meio da clareira, sem a interface por cima
-			PixelScene.uiCamera.visible = false;
 			HeroSprite.followCamera = false;
 			Camera.main.zoom(ZOOM);
 			Camera.main.setCenterOffset(0, 0);
@@ -208,7 +207,7 @@ public class GroveShow {
 			caption("clareira");
 		}
 		if (h < 20) return;
-		PixelScene.uiCamera.visible = false;
+		hideUi();
 		//anda até o meio do círculo: da entrada, a pedra da frente tapa a cova de cima
 		int middle = Bosque.cell('o');
 		if (h == 40 && hero.ready) {
@@ -230,11 +229,12 @@ public class GroveShow {
 		//o tempo só anda quando ela age: sem alvo, ela espera um turno
 		boolean ritual = hero.buff(Grove.Ritual.class) != null;
 		if (ritual && hero.ready && hero.curAction == null) {
-			Mob foe = bitten() ? foe() : null;
-			if (foe != null) {
+			//a aranha que chega perto de uma muda (a 2 casas) leva o golpe; sem alvo, espera um turno
+			Mob foe = foe();
+			if (foe != null && (bitten() || near(foe) <= 2)) {
 				hero.handle(foe.pos);
 				hero.next();
-			} else if (h % 6 == 0) {
+			} else if (h % 12 == 0) {
 				hero.rest(false);
 			}
 		}
@@ -261,13 +261,37 @@ public class GroveShow {
 		if (absorbAt > 0 && h >= absorbAt + 60) {
 			AutoTest.log((Grove.opened(hero) ? "OK" : "FALHA") + " previa bosque: ritual e Semente Ancestral (" + shots + " quadros)");
 			HeroSprite.followCamera = true;
-			PixelScene.uiCamera.visible = true;
+			showUi();
 			phase++;
 			frame = 0;
 		}
+		if (seeds >= 3 && !s.done && !ritual && sprouts() == 0 && h > 200) {
+			showUi();
+			fail("as mudas morreram e o circulo apagou");
+			return;
+		}
 		if (h > 3000) {
-			PixelScene.uiCamera.visible = true;
+			showUi();
 			fail("o ritual nao terminou (" + Grove.Sprout.class.getSimpleName() + ": " + sprouts() + ")");
+		}
+	}
+
+	/** distância da aranha até a muda mais perto */
+	private static int near(Mob foe) {
+		int best = Integer.MAX_VALUE;
+		for (Mob sp : Dungeon.level.mobs) if (sp instanceof Grove.Sprout) best = Math.min(best, Dungeon.level.distance(foe.pos, sp.pos));
+		return best;
+	}
+
+	private static void hideUi() {
+		for (Gizmo g : Game.scene().snapshot()) {
+			if (g != null && !(g instanceof Window) && g.camera == PixelScene.uiCamera) g.visible = false;
+		}
+	}
+
+	private static void showUi() {
+		for (Gizmo g : Game.scene().snapshot()) {
+			if (g != null && g.camera == PixelScene.uiCamera) g.visible = true;
 		}
 	}
 
