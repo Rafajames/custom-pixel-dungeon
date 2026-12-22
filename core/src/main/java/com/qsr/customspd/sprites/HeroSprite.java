@@ -96,6 +96,8 @@ public class HeroSprite extends CharSprite {
 		//a Druida Metamorfa vira lobo, urso ou pássaro (desenho e quadros próprios)
 		if (metaForm()) return;
 
+		runRate = RUN_FRAMERATE;
+
 		//a Druida Elemental troca de desenho conforme a forma
 		texture( Dungeon.hero.heroClass.spritesheet() );
 
@@ -145,8 +147,9 @@ public class HeroSprite extends CharSprite {
 		TextureFilm film = new TextureFilm( texture, size[0], size[1] );
 		boolean bird = f == com.qsr.customspd.james.MetaForm.PASSARO;
 
+		runRate = bird ? 8 : RUN_FRAMERATE;
 		idle = new Animation( bird ? 6 : 2, true );
-		run = new Animation( bird ? 8 : RUN_FRAMERATE, true );
+		run = new Animation( (int) runRate, true );
 		attack = new Animation( 15, false );
 		die = new Animation( 8, false );
 		if (bird) {
@@ -234,8 +237,11 @@ public class HeroSprite extends CharSprite {
 	}
 	
 	public void sprint( float speed ) {
-		run.delay = 1f / speed / RUN_FRAMERATE;
+		run.delay = 1f / speed / runRate;
 	}
+
+	/** quadros por segundo do andar (o pássaro da Metamorfa bate as asas mais devagar) */
+	private float runRate = RUN_FRAMERATE;
 	
 	/** Mods de aparência antigos não desenham todas as armaduras: usa a linha anterior que exista. */
 	private static int drawnTier( HeroClass cl, int tier ) {
