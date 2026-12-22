@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Char;
 import com.qsr.customspd.actors.buffs.Buff;
@@ -19,15 +20,15 @@ import com.watabou.utils.Random;
  */
 public class ArcaneBow {
 
-	public static final String[] PROPS = {"Virote Teleguiado", "Ponta Gelada", "Gatilho Leve",
-			"Escama de Dragão", "Olho de Águia", "Virote Gêmeo"};
+	public static final String[] PROPS = {Tr.n("Homing Bolt"), Tr.n("Frozen Tip"), Tr.n("Light Trigger"),
+			Tr.n("Dragon Scale"), Tr.n("Eagle Eye"), Tr.n("Twin Bolt")};
 	public static final String[] PROP_INFO = {
-			"o virote persegue o alvo e quase não erra",
-			"1 em 4 virotes deixa o alvo lento",
-			"atira 20% mais rápido",
-			"1 em 5 virotes incendeia o alvo",
-			"+5% de dano por casa de distância (até +40%)",
-			"1 em 4 virotes acerta uma segunda vez"};
+			Tr.n("the bolt chases the target and almost never misses"),
+			Tr.n("1 in 4 bolts slows the target"),
+			Tr.n("shoots 20% faster"),
+			Tr.n("1 in 5 bolts sets the target on fire"),
+			Tr.n("+5% damage per tile of distance (up to +40%)"),
+			Tr.n("1 in 4 bolts hits a second time")};
 	/** brilho do arco em cada faixa */
 	private static final int[] GLOW = {0x66CCFF, 0x99EEFF, 0x66FF99, 0xFF7722, 0xFFDD44, 0xCC66FF};
 
@@ -128,8 +129,8 @@ public class ArcaneBow {
 		if (hero.heroClass != HeroClass.ARCHER) return;
 		for (int t = 1; t <= 6; t++) {
 			if (hero.lvl == level(t)) {
-				GLog.p("Sua besta evoluiu! " + PROPS[t - 1] + ": " + PROP_INFO[t - 1] + ".");
-				GLog.p("Novo poder da besta: " + Fists.title(POWERS[t - 1]) + ".");
+				GLog.p(Tr.t("Your crossbow evolved! ") + Tr.t(PROPS[t - 1]) + ": " + Tr.t(PROP_INFO[t - 1]) + ".");
+				GLog.p(Tr.t("New crossbow power: ") + Fists.title(POWERS[t - 1]) + ".");
 				if (hero.sprite != null) Fx.burst(hero.pos, GLOW[t - 1], 20);
 				//a aljava ganha a pena do tipo novo
 				com.qsr.customspd.items.Item.updateQuickslot();
@@ -139,13 +140,13 @@ public class ArcaneBow {
 
 	/** texto do arco: o que ele já ganhou e o que vem */
 	public static String info(Hero hero) {
-		StringBuilder sb = new StringBuilder("\n\nA besta evolui a cada faixa de talento:");
+		StringBuilder sb = new StringBuilder(Tr.t("\n\nThe crossbow evolves with each talent tier:"));
 		int t = tier(hero);
 		for (int i = 1; i <= 6; i++) {
-			sb.append("\n").append(i <= t ? "_" : "").append(PROPS[i - 1]).append(i <= t ? "_" : "")
-					.append(i <= t ? ": " + PROP_INFO[i - 1] : " (nível " + level(i) + ")");
+			sb.append("\n").append(i <= t ? "_" : "").append(Tr.t(PROPS[i - 1])).append(i <= t ? "_" : "")
+					.append(i <= t ? ": " + Tr.t(PROP_INFO[i - 1]) : Tr.t(" (level ") + level(i) + ")");
 		}
-		sb.append("\n\nVirotes na aljava: ").append(Arrows.count(hero)).append(". Cada poder gasta um.");
+		sb.append(Tr.t("\n\nBolts in the quiver: ")).append(Arrows.count(hero)).append(Tr.t(". Each power spends one."));
 		return sb.toString();
 	}
 }

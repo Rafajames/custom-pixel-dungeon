@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Char;
 import com.qsr.customspd.actors.buffs.Barrier;
@@ -30,7 +31,7 @@ public class Rarity {
 	public static final int MAX = 3;
 	private static final float[] MAGIC = {1f, 1.35f, 1.75f, 2.5f};
 	private static final float[] GEAR = {1f, 1.15f, 1.30f, 1.50f};
-	private static final String[] NAMES = {"Comum", "Raro", "Épico", "Lendário"};
+	private static final String[] NAMES = {Tr.n("Common"), Tr.n("Rare"), Tr.n("Epic"), Tr.n("Legendary")};
 	private static final int[] COLORS = {0xFFFFFF, 0x3388FF, 0xAA44FF, 0xFFBB22};
 
 	public static int roll() {
@@ -76,7 +77,7 @@ public class Rarity {
 	}
 
 	public static String nameOf(int rarity) {
-		return NAMES[rarity];
+		return Tr.t(NAMES[rarity]);
 	}
 
 	public static int color(int rarity) {
@@ -86,7 +87,7 @@ public class Rarity {
 	public static String title(Item item, String name) {
 		if (item.rarity <= 0) return name;
 		if (item.rarity >= MAX && !magic(item)) return legend(item) + " (" + name + ")";
-		return name + " [" + NAMES[Math.min(MAX, item.rarity)] + "]";
+		return name + " [" + Tr.t(NAMES[Math.min(MAX, item.rarity)]) + "]";
 	}
 
 	public static ItemSprite.Glowing glow(Item item) {
@@ -95,20 +96,20 @@ public class Rarity {
 
 	/** o que o grau dá, em uma frase (ficha do item e Forja) */
 	public static String perk(Item item, int rarity) {
-		if (rarity <= 0) return "sem bônus";
-		String text = "+" + Math.round((mult(item, rarity) - 1) * 100) + "% de " + (item instanceof Armor ? "defesa" : "dano");
+		if (rarity <= 0) return Tr.t("no bonus");
+		String text = "+" + Math.round((mult(item, rarity) - 1) * 100) + Tr.t("% ") + (item instanceof Armor ? Tr.t("defense") : Tr.t("damage##forja"));
 		if (magic(item)) {
-			if (!(item instanceof Fists) && !(item instanceof SpiritBow)) text += ", " + rarity + " carga(s) a mais";
-			if (rarity >= 2) text += " e " + (rarity == 2 ? 15 : 30) + "% de chance de não gastar carga";
+			if (!(item instanceof Fists) && !(item instanceof SpiritBow)) text += ", " + rarity + Tr.t(" extra charge(s)");
+			if (rarity >= 2) text += Tr.t(" and ") + (rarity == 2 ? 15 : 30) + Tr.t("% chance not to spend a charge");
 		} else if (rarity >= 2) {
-			text += " e poder: " + powerText(item) + " (" + (rarity == 2 ? 25 : 50) + "% de chance)";
+			text += Tr.t(" and power: ") + powerText(item) + " (" + (rarity == 2 ? 25 : 50) + Tr.t("% chance)");
 		}
 		return text;
 	}
 
 	public static String info(Item item) {
 		if (item.rarity <= 0 || !gradable(item)) return "";
-		return "\n\nGrau " + NAMES[Math.min(MAX, item.rarity)] + ": " + perk(item, item.rarity) + ".";
+		return Tr.t("\n\nGrade ") + Tr.t(NAMES[Math.min(MAX, item.rarity)]) + ": " + perk(item, item.rarity) + ".";
 	}
 
 	/** mágicas épicas e lendárias: às vezes não gastam carga */
@@ -133,26 +134,26 @@ public class Rarity {
 	}
 
 	static String powerText(Item item) {
-		if (item instanceof Armor) return "ao ser atingido, às vezes cria um escudo";
+		if (item instanceof Armor) return Tr.t("when hit, sometimes creates a shield");
 		switch (family(item)) {
-			case SPEAR:  return "atravessa e acerta o inimigo de trás";
-			case HEAVY:  return "atordoa quem está em volta do alvo";
-			case DAGGER: return "envenena";
-			case FIST:   return "acerta um segundo golpe";
-			case SCYTHE: return "rouba vida";
-			default:     return "corta em arco os inimigos ao seu lado";
+			case SPEAR:  return Tr.t("pierces and hits the enemy behind");
+			case HEAVY:  return Tr.t("stuns those around the target");
+			case DAGGER: return Tr.t("poisons");
+			case FIST:   return Tr.t("lands a second hit");
+			case SCYTHE: return Tr.t("steals life");
+			default:     return Tr.t("cleaves the enemies next to you");
 		}
 	}
 
 	private static String legend(Item item) {
-		if (item instanceof Armor) return "Égide Eterna";
+		if (item instanceof Armor) return Tr.t("Eternal Aegis");
 		switch (family(item)) {
-			case SPEAR:  return "Lança do Dragão";
-			case HEAVY:  return "Quebra-Mundos";
-			case DAGGER: return "Presa da Noite";
-			case FIST:   return "Punhos do Titã";
-			case SCYTHE: return "Colhedora de Almas";
-			default:     return "Lâmina dos Reis";
+			case SPEAR:  return Tr.t("Dragon Lance");
+			case HEAVY:  return Tr.t("Worldbreaker");
+			case DAGGER: return Tr.t("Night Fang");
+			case FIST:   return Tr.t("Titan's Fists");
+			case SCYTHE: return Tr.t("Soul Reaper");
+			default:     return Tr.t("Blade of Kings");
 		}
 	}
 

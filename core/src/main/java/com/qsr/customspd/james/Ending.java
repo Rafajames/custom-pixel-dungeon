@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.GamesInProgress;
 import com.qsr.customspd.actors.Char;
@@ -28,7 +29,7 @@ public class Ending {
 
 	private static final int RECHARGE = 1, VIGOR = 2, WISDOM = 4, FORTUNE = 8;
 	private static final int[] BONUS = {RECHARGE, VIGOR, WISDOM, FORTUNE};
-	private static final String[] BONUS_NAMES = {"Recarga 2x", "Vigor (+30% de vida)", "Sabedoria (+50% de XP)", "Fortuna"};
+	private static final String[] BONUS_NAMES = {Tr.n("Recharge 2x"), Tr.n("Vigor (+30% health)"), Tr.n("Wisdom (+50% XP)"), Tr.n("Fortune")};
 
 	public static class State extends Buff {
 		{ revivePersists = true; }
@@ -126,7 +127,7 @@ public class Ending {
 			int crit = legend(Dungeon.hero, com.qsr.customspd.actors.hero.Talent.MT_CRIT);
 			if (crit > 0 && Random.Float() < 0.05f * crit) {
 				dmg *= 2;
-				if (target.sprite != null) target.sprite.showStatus(com.qsr.customspd.sprites.CharSprite.WARNING, "crítico!");
+				if (target.sprite != null) target.sprite.showStatus(com.qsr.customspd.sprites.CharSprite.WARNING, Tr.t("critical!"));
 			}
 			int thirst = legend(Dungeon.hero, com.qsr.customspd.actors.hero.Talent.MT_THIRST);
 			int heal = Math.round(Math.min(dmg, target.HP) * 0.02f * thirst);
@@ -162,9 +163,9 @@ public class Ending {
 	// ---------- escolhas
 
 	static void chooseFate(final Hero hero) {
-		GameScene.show(new WndOptions("O destino do amuleto",
-				"A Sacerdotisa pode purificar o amuleto. Ou o Ferreiro pode destruí-lo para sempre.",
-				"Purificar", "Destruir") {
+		GameScene.show(new WndOptions(Tr.t("The amulet's fate"),
+				Tr.t("The Priestess can purify the amulet. Or the Blacksmith can destroy it forever."),
+				Tr.t("Purify"), Tr.t("Destroy")) {
 			@Override
 			protected void onSelect(int index) {
 				State s = state(hero);
@@ -174,9 +175,9 @@ public class Ending {
 				if (index == 1) {
 					Amulet amulet = hero.belongings.getItem(Amulet.class);
 					if (amulet != null) amulet.detachAll(hero.belongings.backpack);
-					GLog.p("O Ferreiro esmaga o amuleto. A maldição acabou.");
+					GLog.p(Tr.t("The Blacksmith crushes the amulet. The curse is over."));
 				} else {
-					GLog.p("A Sacerdotisa quebra a maldição do amuleto.");
+					GLog.p(Tr.t("The Priestess breaks the amulet's curse."));
 				}
 				chooseEnd(hero);
 			}
@@ -186,10 +187,10 @@ public class Ending {
 	static void chooseEnd(final Hero hero) {
 		final State s = state(hero);
 		String[] options = s.timeline < 3
-				? new String[]{"Finalizar o jogo", "Continuar jogando", "Voltar no tempo"}
-				: new String[]{"Finalizar o jogo", "Continuar jogando"};
-		GameScene.show(new WndOptions("Linha do Tempo " + s.timeline,
-				"O que você quer fazer? Se continuar, você volta para a vila e pode falar com a Sacerdotisa para decidir depois.", options) {
+				? new String[]{Tr.t("End the game"), Tr.t("Keep playing"), Tr.t("Go back in time")}
+				: new String[]{Tr.t("End the game"), Tr.t("Keep playing")};
+		GameScene.show(new WndOptions(Tr.t("Timeline ") + s.timeline,
+				Tr.t("What do you want to do? If you keep playing, you return to the village and can talk to the Priestess to decide later."), options) {
 			@Override
 			protected void onSelect(int index) {
 				if (index == 0) finish();
@@ -215,12 +216,11 @@ public class Ending {
 		for (int k = 0; k < BONUS.length; k++) {
 			if ((s.bonuses & BONUS[k]) != 0) continue;
 			values[i] = BONUS[k];
-			names[i++] = BONUS_NAMES[k];
+			names[i++] = Tr.t(BONUS_NAMES[k]);
 		}
-		names[n] = "Cancelar";
-		GameScene.show(new WndOptions("Voltar no tempo",
-				"Você recomeça no primeiro andar, sem sua arma, com a Runa de Teleporte e um bônus. Os inimigos ficam mais fortes. "
-				+ "A Lâmina de Aldric, se você tiver, vai junto e cresce com você.", names) {
+		names[n] = Tr.t("Cancel");
+		GameScene.show(new WndOptions(Tr.t("Go back in time"),
+				Tr.t("You start over on the first floor, without your weapon, with the Teleport Rune and a bonus. Enemies get stronger. Aldric's Blade, if you have it, comes along and grows with you."), names) {
 			@Override
 			protected void onSelect(int index) {
 				if (index >= values.length) return;
@@ -233,7 +233,7 @@ public class Ending {
 
 	private static void chooseItem(final Hero hero, final int timeline, final int bonuses) {
 		GameScene.selectItem(new WndBag.ItemSelector() {
-			@Override public String textPrompt() { return "Levar um anel, varinha ou artefato"; }
+			@Override public String textPrompt() { return Tr.t("Take a ring, wand or artifact"); }
 			@Override public boolean itemSelectable(Item item) {
 				return item instanceof Ring || item instanceof Wand || (item instanceof Artifact && !(item instanceof Treasure));
 			}
@@ -288,10 +288,10 @@ public class Ending {
 		}
 		if (carryBlade != null) {
 			carryBlade.collect();
-			GLog.p("A Lâmina de Aldric voltou com você. Ela cresce +1 a cada nível que você ganhar.");
+			GLog.p(Tr.t("Aldric's Blade came back with you. It grows +1 for every level you gain."));
 		}
 		Dungeon.hero.updateHT(true);
-		GLog.p("Linha do Tempo " + carryTimeline + ".");
+		GLog.p(Tr.t("Timeline ") + carryTimeline + ".");
 		carryTimeline = carryBonuses = 0;
 		carryItem = null;
 		carryBlade = null;

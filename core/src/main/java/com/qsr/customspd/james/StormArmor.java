@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Assets;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.effects.Lightning;
@@ -41,11 +42,11 @@ public class StormArmor extends Armor {
 
 	@Override
 	public String name() {
-		String name = "Armadura da Tempestade";
+		String name = Tr.t("Storm Armor");
 		return glyph != null && (cursedKnown || !glyph.curse()) ? glyph.name(name) : name;
 	}
 
-	@Override public String desc() { return "Ao ser atingido, pode soltar raios em todos os inimigos próximos."; }
+	@Override public String desc() { return Tr.t("When you are hit, it may release lightning at all nearby enemies."); }
 
 	@Override
 	public ItemSprite.Glowing glowing() {

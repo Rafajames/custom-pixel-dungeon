@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Char;
 import com.qsr.customspd.actors.buffs.Buff;
@@ -41,11 +42,11 @@ public class PowerCore extends Buff implements ActionIndicator.Action {
 		if (quick == power){
 			quick = -1;
 			ActionIndicator.clearAction(this);
-			GLog.i(Fists.title(power) + " saiu do botão de ação.");
+			GLog.i(Fists.title(power) + Tr.t(" was removed from the action button."));
 		} else {
 			quick = power;
 			ActionIndicator.setAction(this);
-			GLog.p(Fists.title(power) + " está no botão de ação, no canto direito.");
+			GLog.p(Fists.title(power) + Tr.t(" is on the action button, in the right corner."));
 		}
 	}
 

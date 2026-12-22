@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Net;
 import com.qsr.customspd.ShatteredPixelDungeon;
@@ -33,7 +34,7 @@ public class UpdateButton extends RedButton {
 	private String shown = "";
 
 	public UpdateButton() {
-		super("Procurando...", 6);
+		super(Tr.t("Checking..."), 6);
 		check();
 	}
 
@@ -78,22 +79,22 @@ public class UpdateButton extends RedButton {
 		super.update();
 		String label;
 		if (state == CHECKING) {
-			label = "Procurando...";
+			label = Tr.t("Checking...");
 		} else if (state == CURRENT) {
-			label = "Jogo atualizado";
+			label = Tr.t("Game up to date");
 		} else if (state == AVAILABLE) {
-			label = "ATUALIZAR #" + remote;
+			label = Tr.t("UPDATE #") + remote;
 		} else if (state == ERROR) {
-			label = "Tentar de novo";
+			label = Tr.t("Try again");
 		} else {
 			int p = ShatteredPixelDungeon.platform.updateProgress();
 			if (p < 0) {
 				state = ERROR;
-				label = "Falhou";
+				label = Tr.t("Failed");
 			} else if (p > 100) {
-				label = "Instalar de novo";
+				label = Tr.t("Install again");
 			} else {
-				label = "Baixando " + p + "%";
+				label = Tr.t("Downloading ") + p + "%";
 			}
 		}
 		if (!label.equals(shown)) {
@@ -116,7 +117,7 @@ public class UpdateButton extends RedButton {
 		} else if (state == CURRENT || state == ERROR) {
 			check();
 		} else if (state == DOWNLOADING) {
-			ShatteredPixelDungeon.scene().addToFront(new WndMessage("Baixando. A tela de instalação abre sozinha."));
+			ShatteredPixelDungeon.scene().addToFront(new WndMessage(Tr.t("Downloading. The install screen opens by itself.")));
 		}
 	}
 }

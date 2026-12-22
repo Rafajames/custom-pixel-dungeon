@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Actor;
 import com.qsr.customspd.actors.Char;
@@ -71,24 +72,24 @@ public class Hazards {
 			if (hero.sprite != null) hero.sprite.move(from, to);
 			Dungeon.level.occupyCell(hero);
 			Dungeon.observe();
-			GLog.w("Você escorregou no gelo!");
+			GLog.w(Tr.t("You slipped on the ice!"));
 		}
 		@Override public void use(BlobEmitter e) { super.use(e); e.pour(Speck.factory(Speck.LIGHT), 1.2f); }
-		@Override public String tileDesc() { return "Gelo escorregadio. Você pode deslizar para o lado."; }
+		@Override public String tileDesc() { return Tr.t("Slippery ice. You may slide to the side."); }
 	}
 
 	public static class FireVent extends Hazard {
 		@Override void tick(ArrayList<Integer> cells) {
-			if (turns % 9 == 8) warn(cells, "As fendas no chão estão esquentando...");
+			if (turns % 9 == 8) warn(cells, Tr.t("The cracks in the ground are heating up..."));
 			if (turns % 9 == 0) for (int c : cells) GameScene.add(Blob.seed(c, 2, Fire.class));
 		}
 		@Override public void use(BlobEmitter e) { super.use(e); e.pour(FlameParticle.FACTORY, 0.8f); }
-		@Override public String tileDesc() { return "Fenda de fogo. Solta chamas de tempos em tempos."; }
+		@Override public String tileDesc() { return Tr.t("Fire crack. Releases flames from time to time."); }
 	}
 
 	public static class GasVent extends Hazard {
 		@Override void tick(ArrayList<Integer> cells) {
-			if (turns % 12 == 11) warn(cells, "Você ouve um chiado de gás...");
+			if (turns % 12 == 11) warn(cells, Tr.t("You hear a hiss of gas..."));
 			for (int c : cells) {
 				if (off[c] > 1) {
 					//apagada por uma explosão
@@ -101,7 +102,7 @@ public class Hazards {
 			}
 		}
 		@Override public void use(BlobEmitter e) { super.use(e); e.pour(Speck.factory(Speck.TOXIC), 1.5f); }
-		@Override public String tileDesc() { return "Rachadura de gás. Solta gás tóxico de tempos em tempos."; }
+		@Override public String tileDesc() { return Tr.t("Gas crack. Releases toxic gas from time to time."); }
 	}
 
 	public static class CaveIn extends Hazard {
@@ -115,7 +116,7 @@ public class Hazards {
 					if (Dungeon.level.distance(c, Dungeon.hero.pos) <= 2) {
 						target = c;
 						CellEmitter.get(c).start(Speck.factory(Speck.ROCK), 0.2f, 3);
-						GLog.w("O teto está rachando! Afaste-se!");
+						GLog.w(Tr.t("The ceiling is cracking! Get away!"));
 						Dungeon.hero.interrupt();
 						return;
 					}
@@ -134,12 +135,12 @@ public class Hazards {
 				if (ch.isAlive()) Buff.prolong(ch, Paralysis.class, 1f);
 				else if (ch == Dungeon.hero) {
 					Dungeon.fail(getClass());
-					GLog.n("Você foi soterrado.");
+					GLog.n(Tr.t("You were buried."));
 				}
 			}
 		}
 		@Override public void use(BlobEmitter e) { super.use(e); e.pour(Speck.factory(Speck.ROCK), 4f); }
-		@Override public String tileDesc() { return "Teto instável. Pedras podem cair aqui."; }
+		@Override public String tileDesc() { return Tr.t("Unstable ceiling. Rocks may fall here."); }
 		@Override public void storeInBundle(Bundle b) { super.storeInBundle(b); b.put("target", target + 1); }
 		@Override public void restoreFromBundle(Bundle b) { super.restoreFromBundle(b); target = b.getInt("target") - 1; }
 	}
@@ -159,8 +160,7 @@ public class Hazards {
 		//mistura a semente para andares vizinhos não saírem iguais
 		long roll = ((Dungeon.seed * 31 + name.hashCode()) * 0x9E3779B97F4A7C15L) >>> 24;
 		if (roll % 100 >= 45) return null;
-		String scenery = SceneryNames.of(Dungeon.layout.getDungeon().get(name).getLayout()).toLowerCase();
-		if (scenery.contains("gel") || scenery.contains("nevad") || scenery.contains("frigor")) return Ice.class;
+		if (SceneryNames.icy(Dungeon.layout.getDungeon().get(name).getLayout())) return Ice.class;
 		boolean other = (roll / 100) % 2 == 0;
 		switch ((Dungeon.layout.getDungeon().get(name).getDepth() - 1) / 5) {
 			case 0: return other ? GasVent.class : Ice.class;

@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Char;
 import com.qsr.customspd.actors.buffs.Buff;
@@ -37,7 +38,7 @@ public class Merchant extends NPC {
 	/** 0 Andarilho, 1 Caravaneiro, 2 Mercador Errante (épico), 3 Grão-Mercador (lendário) */
 	private int tier = 0;
 
-	private static final String[] NAMES = {"Andarilho", "Caravaneiro", "Mercador Errante", "Grão-Mercador"};
+	private static final String[] NAMES = {Tr.n("Wayfarer"), Tr.n("Caravaner"), Tr.n("Wandering Merchant"), Tr.n("Grand Merchant")};
 
 	static int tierFor(int depth) {
 		return depth <= 25 ? 0 : depth <= 60 ? 1 : depth <= 100 ? 2 : 3;
@@ -53,8 +54,8 @@ public class Merchant extends NPC {
 		}
 	}
 
-	@Override public String name() { return NAMES[tier] + " (mercador viajante)"; }
-	@Override public String description() { return "Anda pela masmorra vendendo coisas que as lojas não têm."; }
+	@Override public String name() { return Tr.t(NAMES[tier]) + Tr.t(" (traveling merchant)"); }
+	@Override public String description() { return Tr.t("Roams the dungeon selling things the shops don't have."); }
 	@Override public int defenseSkill(Char enemy) { return INFINITE_EVASION; }
 	@Override protected Char chooseEnemy() { return null; }
 	@Override public void damage(int dmg, Object src) {}
@@ -105,7 +106,7 @@ public class Merchant extends NPC {
 		m.tier = tierFor(Floors.number(Dungeon.levelName));
 		m.fill();
 		level.mobs.add(m);
-		GLog.p("Um mercador viajante está neste andar.");
+		GLog.p(Tr.t("A traveling merchant is on this floor."));
 	}
 
 	private void fill() {
@@ -154,7 +155,7 @@ public class Merchant extends NPC {
 
 	/** pego roubando: some com as mercadorias */
 	public void flee() {
-		yell("Ladrão! Nunca mais volto aqui!");
+		yell(Tr.t("Thief! I'm never coming back here!"));
 		destroy();
 		if (sprite != null) {
 			sprite.killAndErase();
@@ -170,7 +171,7 @@ public class Merchant extends NPC {
 			@Override
 			public void call() {
 				GameScene.show(new WndShop(new WndShop.Shop() {
-					@Override public String title() { return NAMES[tier]; }
+					@Override public String title() { return Tr.t(NAMES[tier]); }
 					@Override public com.watabou.noosa.Image icon() { return self.sprite(); }
 					@Override public void sell() { Shopkeeper.sell(); }
 					@Override public void caught() { self.flee(); }

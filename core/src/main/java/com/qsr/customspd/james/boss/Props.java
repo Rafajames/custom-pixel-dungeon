@@ -1,5 +1,6 @@
 package com.qsr.customspd.james.boss;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Assets;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Char;
@@ -95,8 +96,8 @@ public class Props {
 	public static class Lever extends Prop {
 		public int timer = 0;
 		@Override int frame() { return on ? 1 : 0; }
-		@Override public String name() { return "Alavanca da comporta"; }
-		@Override public String description() { return on ? "Puxada: o lago deste canto está seco. Volta sozinha em " + timer + " turnos." : "Toque nela para abrir a comporta e secar o lago deste canto."; }
+		@Override public String name() { return Tr.t("Sluice lever"); }
+		@Override public String description() { return on ? Tr.t("Pulled: the lake in this corner is dry. It resets by itself in ") + timer + Tr.t(" turns.") : Tr.t("Tap it to open the sluice and drain the lake in this corner."); }
 		@Override protected boolean act() {
 			if (on && --timer <= 0) {
 				on = false;
@@ -111,7 +112,7 @@ public class Props {
 			BossFloor f = floor();
 			int q = f == null ? -1 : f.quadrant(pos);
 			if (f != null && f.dry(q)) {
-				GLog.i("O lago deste canto já está seco.");
+				GLog.i(Tr.t("The lake in this corner is already dry."));
 				return;
 			}
 			on = true;
@@ -135,8 +136,8 @@ public class Props {
 		{ spriteClass = SocketSprite.class; }
 		private int spin = 0;
 		@Override int frame() { return 0; }
-		@Override public String name() { return on ? "Tomada de vapor acesa" : "Tomada de vapor"; }
-		@Override public String description() { return on ? "Alimenta e blinda a Máquina de Guerra. Dá choque em volta. Toque nela para desligar." : "Desligada, por enquanto."; }
+		@Override public String name() { return on ? Tr.t("Lit steam outlet") : Tr.t("Steam outlet"); }
+		@Override public String description() { return on ? Tr.t("Powers and armors the War Machine. Shocks everything around it. Tap it to shut it off.") : Tr.t("Shut off, for now."); }
 		@Override protected boolean act() {
 			if (on && Dungeon.hero != null && Dungeon.hero.isAlive()) {
 				BossFloor f = floor();
@@ -153,7 +154,7 @@ public class Props {
 						ch.damage(com.watabou.utils.Random.NormalIntRange(3 + 3 * tier, 6 + 5 * tier), new BossMob.Hit());
 						if (ch == Dungeon.hero && !ch.isAlive()) {
 							Dungeon.fail(BossKinds.WarMachine.class);
-							GLog.n("O choque da tomada de vapor foi fatal.");
+							GLog.n(Tr.t("The shock from the steam outlet was fatal."));
 						}
 					}
 				}
@@ -170,7 +171,7 @@ public class Props {
 		}
 		@Override void use() {
 			if (!on) {
-				GLog.i("Esta tomada está desligada.");
+				GLog.i(Tr.t("This outlet is shut off."));
 				return;
 			}
 			on = false;
@@ -211,8 +212,8 @@ public class Props {
 	public static class Valve extends Prop {
 		private int spin = 0;
 		@Override int frame() { return on ? 3 : 2; }
-		@Override public String name() { return "Válvula"; }
-		@Override public String description() { return "Uma válvula de água. Toque nela para apagar a fornalha do outro lado da fundição."; }
+		@Override public String name() { return Tr.t("Valve"); }
+		@Override public String description() { return Tr.t("A water valve. Tap it to put out the furnace on the other side of the foundry."); }
 		@Override protected boolean act() {
 			if (on && --spin <= 0) { on = false; refresh(); }
 			spend(TICK);
@@ -235,8 +236,8 @@ public class Props {
 		/** turnos até apagar sozinho */
 		public int fuel = 0;
 		@Override int frame() { return on ? 5 : 4; }
-		@Override public String name() { return on ? "Braseiro aceso" : "Braseiro apagado"; }
-		@Override public String description() { return on ? "Ilumina o salão. Perto dele as trevas não protegem o chefe. Apaga em " + fuel + " turnos." : "Toque nele para acender."; }
+		@Override public String name() { return on ? Tr.t("Lit brazier") : Tr.t("Unlit brazier"); }
+		@Override public String description() { return on ? Tr.t("Lights up the hall. Near it, darkness doesn't protect the boss. Goes out in ") + fuel + Tr.t(" turns.") : Tr.t("Tap it to light it."); }
 		@Override protected boolean act() {
 			if (on && --fuel <= 0) douse();
 			spend(TICK);
@@ -249,7 +250,7 @@ public class Props {
 			refresh();
 			Sample.INSTANCE.play(Assets.Sounds.BURNING);
 			CellEmitter.get(pos).burst(FlameParticle.FACTORY, 10);
-			GLog.p("O braseiro se acende!");
+			GLog.p(Tr.t("The brazier lights up!"));
 		}
 		public void douse() {
 			if (!on) return;
@@ -257,7 +258,7 @@ public class Props {
 			fuel = 0;
 			refresh();
 			CellEmitter.get(pos).burst(Speck.factory(Speck.STEAM), 6);
-			if (Dungeon.level.heroFOV[pos]) GLog.w("Um braseiro se apagou!");
+			if (Dungeon.level.heroFOV[pos]) GLog.w(Tr.t("A brazier has gone out!"));
 		}
 		@Override public void storeInBundle(Bundle b) { super.storeInBundle(b); b.put("fuel", fuel); }
 		@Override public void restoreFromBundle(Bundle b) { super.restoreFromBundle(b); fuel = b.getInt("fuel"); }
@@ -265,31 +266,31 @@ public class Props {
 
 	public static class Portal extends Prop {
 		@Override int frame() { return 6; }
-		@Override public String name() { return "Portal demoníaco"; }
-		@Override public String description() { return "Protege o Lorde Demônio e solta diabretes. Toque nele para fechá-lo."; }
+		@Override public String name() { return Tr.t("Demonic portal"); }
+		@Override public String description() { return Tr.t("Protects the Demon Lord and releases imps. Tap it to close it."); }
 		@Override void use() {
 			CellEmitter.get(pos).burst(ShadowParticle.UP, 12);
 			Sample.INSTANCE.play(Assets.Sounds.BLAST);
-			GLog.p("Você fechou um portal!");
+			GLog.p(Tr.t("You closed a portal!"));
 			vanish();
 		}
 	}
 
 	public static class Circle extends Prop {
 		@Override int frame() { return 7; }
-		@Override public String name() { return "Círculo mágico"; }
-		@Override public String description() { return "A Bruxa salta entre estes círculos. Toque nele para apagá-lo."; }
+		@Override public String name() { return Tr.t("Magic circle"); }
+		@Override public String description() { return Tr.t("The Witch jumps between these circles. Tap it to erase it."); }
 		@Override void use() {
 			CellEmitter.get(pos).burst(Speck.factory(Speck.STEAM), 8);
-			GLog.p("Você apagou um círculo mágico!");
+			GLog.p(Tr.t("You erased a magic circle!"));
 			vanish();
 		}
 	}
 
 	public static class Crystal extends Breakable {
 		@Override int frame() { return 8; }
-		@Override public String name() { return "Pilar de cristal"; }
-		@Override public String description() { return "Faça o Rei de Diamante investir contra ele para rachar a armadura do rei."; }
+		@Override public String name() { return Tr.t("Crystal pillar"); }
+		@Override public String description() { return Tr.t("Make the Diamond King charge into it to crack his armor."); }
 		@Override public void die(Object cause) {
 			CellEmitter.get(pos).burst(Speck.factory(Speck.ROCK), 12);
 			Sample.INSTANCE.play(Assets.Sounds.SHATTER);
@@ -301,20 +302,20 @@ public class Props {
 		{ on = true; }
 		private int cold = 0;
 		@Override int frame() { return on ? 9 : 10; }
-		@Override public String name() { return on ? "Fornalha acesa" : "Fornalha apagada"; }
-		@Override public String description() { return on ? "Alimenta o demônio. A válvula do outro lado da fundição apaga esta fornalha." : "Apagada. Volta a acender em " + (20 - cold) + " turnos."; }
+		@Override public String name() { return on ? Tr.t("Lit furnace") : Tr.t("Unlit furnace"); }
+		@Override public String description() { return on ? Tr.t("Feeds the demon. The valve on the other side of the foundry puts out this furnace.") : Tr.t("Out. It relights in ") + (20 - cold) + Tr.t(" turns."); }
 		@Override protected boolean act() {
 			if (!on && ++cold >= 20) {
 				on = true;
 				cold = 0;
 				refresh();
 				CellEmitter.get(pos).burst(FlameParticle.FACTORY, 12);
-				GLog.w("Uma fornalha voltou a acender!");
+				GLog.w(Tr.t("A furnace has relit!"));
 			}
 			spend(TICK);
 			return true;
 		}
-		@Override void use() { GLog.i(on ? "Está quente demais. A válvula do outro lado da fundição apaga esta." : "Já está apagada."); }
+		@Override void use() { GLog.i(on ? Tr.t("It's too hot. The valve on the other side of the foundry puts this one out.") : Tr.t("It's already out.")); }
 		void off() {
 			on = false;
 			cold = 0;
@@ -327,23 +328,23 @@ public class Props {
 
 	public static class Urn extends Breakable {
 		@Override int frame() { return 11; }
-		@Override public String name() { return "Urna da alma"; }
-		@Override public String description() { return "Enquanto existir, o Lich volta da morte. Quebre-a!"; }
+		@Override public String name() { return Tr.t("Soul urn"); }
+		@Override public String description() { return Tr.t("As long as it exists, the Lich returns from death. Break it!"); }
 		@Override public void die(Object cause) {
 			CellEmitter.get(pos).burst(ShadowParticle.UP, 15);
 			Sample.INSTANCE.play(Assets.Sounds.SHATTER);
-			GLog.p("A urna se quebrou! O Lich não pode mais voltar.");
+			GLog.p(Tr.t("The urn broke! The Lich can no longer return."));
 			super.die(cause);
 		}
 	}
 
 	public static class Banner extends Breakable {
 		@Override int frame() { return 12; }
-		@Override public String name() { return "Estandarte de guerra"; }
-		@Override public String description() { return "Os soldados lutam por ele. Derrube-o e eles fogem."; }
+		@Override public String name() { return Tr.t("War banner"); }
+		@Override public String description() { return Tr.t("The soldiers fight for it. Take it down and they flee."); }
 		@Override public void die(Object cause) {
 			Sample.INSTANCE.play(Assets.Sounds.ROCKS);
-			GLog.p("O estandarte caiu! Os soldados perdem a coragem.");
+			GLog.p(Tr.t("The banner has fallen! The soldiers lose their courage."));
 			super.die(cause);
 			if (floor() != null) floor().onBanner();
 		}
@@ -351,8 +352,8 @@ public class Props {
 
 	public static class Plate extends Prop {
 		@Override int frame() { return on ? 14 : 13; }
-		@Override public String name() { return "Placa de runa"; }
-		@Override public String description() { return on ? "Ativada." : "Toque nela para ativar. São três."; }
+		@Override public String name() { return Tr.t("Rune plate"); }
+		@Override public String description() { return on ? Tr.t("Activated.") : Tr.t("Tap it to activate it. There are three."); }
 		@Override void use() {
 			if (on) return;
 			on = true;
@@ -365,7 +366,7 @@ public class Props {
 	public static class Altar extends Prop {
 		@Override int frame() { return 15; }
 		@Override public String name() { return "Altar"; }
-		@Override public String description() { return on ? "A chama do altar ilumina a catedral." : "Toque nele para acender a chama e enxergar no escuro."; }
+		@Override public String description() { return on ? Tr.t("The altar flame lights up the cathedral.") : Tr.t("Tap it to light the flame and see in the dark."); }
 		@Override void use() {
 			if (on) return;
 			on = true;
@@ -380,8 +381,8 @@ public class Props {
 		public int tier = 0, age = 0;
 		static final int HATCH = 14;
 		@Override int frame() { return 0; }
-		@Override public String name() { return "Casulo"; }
-		@Override public String description() { return "Enquanto houver casulos, a Rainha Aranha se cura e leva metade do dano. Eclode em " + Math.max(1, HATCH - age) + " turnos."; }
+		@Override public String name() { return Tr.t("Cocoon"); }
+		@Override public String description() { return Tr.t("While there are cocoons, the Spider Queen heals and takes half damage. Hatches in ") + Math.max(1, HATCH - age) + Tr.t(" turns."); }
 		@Override protected boolean act() {
 			if (++age >= HATCH) {
 				BossKinds.Hatchling h = BossKinds.Hatchling.make(tier);
@@ -391,7 +392,7 @@ public class Props {
 				h.state = h.HUNTING;
 				com.qsr.customspd.scenes.GameScene.add(h, 1f);
 				CellEmitter.get(c).burst(Speck.factory(Speck.DUST), 8);
-				GLog.w("Um casulo eclodiu!");
+				GLog.w(Tr.t("A cocoon has hatched!"));
 				return true;
 			}
 			spend(TICK);
@@ -401,7 +402,7 @@ public class Props {
 			CellEmitter.get(pos).burst(Speck.factory(Speck.DUST), 10);
 			Sample.INSTANCE.play(Assets.Sounds.HIT_SLASH);
 			super.die(cause);
-			GLog.p("Você rasgou um casulo!");
+			GLog.p(Tr.t("You tore a cocoon open!"));
 		}
 		@Override public void storeInBundle(Bundle b) { super.storeInBundle(b); b.put("tier", tier); b.put("age", age); }
 		@Override public void restoreFromBundle(Bundle b) { super.restoreFromBundle(b); tier = b.getInt("tier"); age = b.getInt("age"); }

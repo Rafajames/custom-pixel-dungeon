@@ -1,5 +1,6 @@
 package com.qsr.customspd.james.boss;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Actor;
 import com.qsr.customspd.actors.Char;
@@ -28,8 +29,8 @@ public class ArenaStuff {
 			image = GeneralAsset.MEAT;
 			stackable = true;
 		}
-		@Override public String name() { return "Isca de carne"; }
-		@Override public String desc() { return "Carne velha e esverdeada, com cheiro muito forte. Não serve para comer. Jogue no chão perto da Fera Ratazana: ela só pode ser ferida enquanto come a isca."; }
+		@Override public String name() { return Tr.t("Meat bait"); }
+		@Override public String desc() { return Tr.t("Old, greenish meat with a very strong smell. Not fit to eat. Throw it on the ground near the Rat Beast: it can only be hurt while eating the bait."); }
 		/** brilho verde, para não parecer a carne comum */
 		@Override public com.qsr.customspd.sprites.ItemSprite.Glowing glowing() { return new com.qsr.customspd.sprites.ItemSprite.Glowing(0x77CC33, 2f); }
 		@Override public boolean isUpgradable() { return false; }
@@ -42,8 +43,8 @@ public class ArenaStuff {
 			image = GeneralAsset.JAMES_GEAR;
 			stackable = true;
 		}
-		@Override public String name() { return "Engrenagem"; }
-		@Override public String desc() { return "Junte três para montar a chave do portão da garagem."; }
+		@Override public String name() { return Tr.t("Gear"); }
+		@Override public String desc() { return Tr.t("Combine three to assemble the key to the garage gate."); }
 		@Override public boolean isUpgradable() { return false; }
 		@Override public boolean isIdentified() { return true; }
 		@Override
@@ -53,9 +54,9 @@ public class ArenaStuff {
 			if (all != null && all.quantity() >= 3) {
 				all.detachAll(hero.belongings.backpack);
 				new IronKey(Dungeon.levelName).doPickUp(hero, pos);
-				GLog.p("As três engrenagens se encaixam: você montou a chave do portão!");
+				GLog.p(Tr.t("The three gears fit together: you assembled the gate key!"));
 			} else {
-				GLog.i("Engrenagens: " + (all == null ? 0 : all.quantity()) + " de 3.");
+				GLog.i(Tr.t("Gears: ") + (all == null ? 0 : all.quantity()) + Tr.t(" of 3."));
 			}
 			return true;
 		}
@@ -63,12 +64,12 @@ public class ArenaStuff {
 
 	/** quem guarda a chave do andar (capataz ou oficial) */
 	public static class KeyKeeper extends Guard {
-		@Override public String name() { return Dungeon.depth > 15 ? "Oficial anão" : "Capataz"; }
-		@Override public String description() { return "Leva a chave da sala do chefe pendurada no cinto."; }
+		@Override public String name() { return Dungeon.depth > 15 ? Tr.t("Dwarf Officer") : Tr.t("Foreman"); }
+		@Override public String description() { return Tr.t("Carries the key to the boss room on their belt."); }
 		@Override
 		public void die(Object cause) {
 			Dungeon.level.drop(new IronKey(Dungeon.levelName), pos).sprite.drop();
-			GLog.p(name() + " deixou cair uma chave!");
+			GLog.p(name() + Tr.t(" dropped a key!"));
 			super.die(cause);
 		}
 	}
@@ -108,7 +109,7 @@ public class ArenaStuff {
 				Buff.affect(ch, Burning.class).reignite(ch);
 			}
 		}
-		@Override public String tileDesc() { return "Lava. Queima quem pisar."; }
+		@Override public String tileDesc() { return Tr.t("Lava. Burns anyone who steps on it."); }
 	}
 
 	/** fogueira acesa para sempre */
@@ -118,12 +119,12 @@ public class ArenaStuff {
 			if (turns % 2 == 0) GameScene.add(Blob.seed(cell, 3, Fire.class));
 		}
 		@Override public void use(BlobEmitter e) { super.use(e); e.pour(com.qsr.customspd.effects.particles.FlameParticle.FACTORY, 0.4f); }
-		@Override public String tileDesc() { return "Fogueira. Nunca se apaga."; }
+		@Override public String tileDesc() { return Tr.t("Bonfire. It never goes out."); }
 	}
 
 	/** teto rachado sobre a arena do Golem */
 	public static class Crack extends Field {
 		@Override public void use(BlobEmitter e) { super.use(e); e.pour(Speck.factory(Speck.ROCK), 1.5f); }
-		@Override public String tileDesc() { return "Teto rachado. Pode desabar."; }
+		@Override public String tileDesc() { return Tr.t("Cracked ceiling. It may collapse."); }
 	}
 }

@@ -21,6 +21,7 @@
 
 package com.qsr.customspd.scenes;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Chrome;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.GamesInProgress;
@@ -518,7 +519,7 @@ public class InterlevelScene extends PixelScene {
 		//o save estava num andar de um mod que foi desligado: esse andar não existe mais no mapa.
 		//Antes o jogo travava; agora o herói volta para o começo (a vila) com tudo o que tinha.
 		if (!Dungeon.layout.getDungeon().containsKey(Dungeon.levelName)) {
-			com.watabou.utils.ErrorLog.note("Andar \"" + Dungeon.levelName + "\" não existe mais (mod desligado?): herói voltou para o começo.");
+			com.watabou.utils.ErrorLog.note(Tr.t("Floor \"") + Dungeon.levelName + Tr.t("\" no longer exists (mod disabled?): the hero returned to the beginning."));
 			Dungeon.levelName = Dungeon.layout.getStart();
 			Dungeon.depth = Dungeon.layout.getDungeon().get(Dungeon.levelName).getDepth();
 			pos = -1; //switchLevel põe o herói na entrada

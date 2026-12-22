@@ -21,6 +21,7 @@
 
 package com.qsr.customspd.items.wands;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Assets;
 import com.qsr.customspd.Badges;
 import com.qsr.customspd.Dungeon;
@@ -282,7 +283,7 @@ public abstract class Wand extends Item {
 		}
 
 		//o especial vale para toda varinha (os cajados novos já trazem o texto na descrição)
-		if (!(this instanceof com.qsr.customspd.james.Staves.Base)) desc += "\n\n" + com.qsr.customspd.james.StaffSpecial.INFO;
+		if (!(this instanceof com.qsr.customspd.james.Staves.Base)) desc += "\n\n" + com.qsr.customspd.messages.Tr.t(com.qsr.customspd.james.StaffSpecial.INFO);
 
 		return desc;
 	}
@@ -773,17 +774,17 @@ public abstract class Wand extends Item {
 					final java.util.ArrayList<Integer> modes = new java.util.ArrayList<>();
 					java.util.ArrayList<String> labels = new java.util.ArrayList<>();
 					modes.add(0);
-					labels.add("Tiro normal (" + curWand.chargesPerCast() + (curWand.chargesPerCast() == 1 ? " carga)" : " cargas)"));
+					labels.add(Tr.t("Regular shot (") + curWand.chargesPerCast() + (curWand.chargesPerCast() == 1 ? Tr.t(" charge)") : Tr.t(" charges)")));
 					if (special > 0) {
 						modes.add(1);
-						labels.add("Especial (" + special + " cargas)");
+						labels.add(Tr.t("Special (") + special + Tr.t(" charges)"));
 					}
 					if (extra > 0) {
 						modes.add(2);
-						labels.add(com.qsr.customspd.james.StaffSpecial.extraName(curWand) + " (" + extra + " cargas)");
+						labels.add(com.qsr.customspd.james.StaffSpecial.extraName(curWand) + " (" + extra + Tr.t(" charges)"));
 					}
 					GameScene.show(new WndOptions(new ItemSprite(curWand), curWand.name(),
-							"Como quer disparar?", labels.toArray(new String[0])) {
+							Tr.t("How do you want to fire?"), labels.toArray(new String[0])) {
 						@Override
 						protected void onSelect(int index) {
 							fire(curWand, shot, target, cell, modes.get(index));

@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Assets;
 import com.qsr.customspd.actors.hero.Hero;
 import com.qsr.customspd.assets.GeneralAsset;
@@ -25,12 +26,12 @@ public class SharpenRune extends Item {
 		cursedKnown = true;
 	}
 
-	@Override public String name() { return "Runa de Afiar"; }
-	@Override public String desc() { return "Afia uma arma corpo a corpo: o dano mínimo passa a ser metade do máximo. Só uma vez por arma."; }
+	@Override public String name() { return Tr.t("Sharpening Rune"); }
+	@Override public String desc() { return Tr.t("Sharpens a melee weapon: its minimum damage becomes half of the maximum. Only once per weapon."); }
 	@Override public boolean isUpgradable() { return false; }
 	@Override public boolean isIdentified() { return true; }
 	@Override public String actionName(String action, Hero hero) {
-		return AC_SHARPEN.equals(action) ? "AFIAR" : super.actionName(action, hero);
+		return AC_SHARPEN.equals(action) ? Tr.t("SHARPEN") : super.actionName(action, hero);
 	}
 
 	@Override
@@ -45,7 +46,7 @@ public class SharpenRune extends Item {
 		super.execute(hero, action);
 		if (!AC_SHARPEN.equals(action)) return;
 		GameScene.selectItem(new WndBag.ItemSelector() {
-			@Override public String textPrompt() { return "Afiar qual arma?"; }
+			@Override public String textPrompt() { return Tr.t("Sharpen which weapon?"); }
 			@Override public boolean itemSelectable(Item item) {
 				return item instanceof MeleeWeapon && !((MeleeWeapon) item).sharpened;
 			}
@@ -55,7 +56,7 @@ public class SharpenRune extends Item {
 				SharpenRune.this.detach(hero.belongings.backpack);
 				Sample.INSTANCE.play(Assets.Sounds.EVOKE);
 				hero.sprite.operate(hero.pos);
-				GLog.p(item.name() + " foi afiada!");
+				GLog.p(item.name() + Tr.t(" was sharpened!"));
 				updateQuickslot();
 				hero.spendAndNext(1f);
 			}

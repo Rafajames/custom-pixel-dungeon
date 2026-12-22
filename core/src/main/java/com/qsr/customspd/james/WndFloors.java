@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.scenes.GameScene;
 import com.qsr.customspd.scenes.InterlevelScene;
@@ -15,11 +16,11 @@ import java.util.ArrayList;
 /** Atalho de teste: escolher a região e depois o andar. */
 public class WndFloors extends Window {
 
-	private static final String[] REGIONS = {"Esgotos (1-5)", "Prisão (6-10)", "Cavernas (11-15)",
-			"Cidade (16-20)", "Salões (21-26)"};
+	private static final String[] REGIONS = {Tr.n("Sewers (1-5)"), Tr.n("Prison (6-10)"), Tr.n("Caves (11-15)"),
+			Tr.n("City (16-20)"), Tr.n("Halls (21-26)")};
 
 	public static void open() {
-		GameScene.show(new WndOptions("Ir para o andar", "Escolha a região:", REGIONS) {
+		GameScene.show(new WndOptions(Tr.t("Go to floor"), Tr.t("Choose the region:"), Tr.all(REGIONS)) {
 			@Override
 			protected void onSelect(int index) {
 				GameScene.show(new WndFloors(index));
@@ -41,7 +42,7 @@ public class WndFloors extends Window {
 		});
 
 		int width = 130;
-		RenderedTextBlock title = PixelScene.renderTextBlock(REGIONS[region], 9);
+		RenderedTextBlock title = PixelScene.renderTextBlock(Tr.t(REGIONS[region]), 9);
 		title.hardlight(TITLE_COLOR);
 		title.setPos((width - title.width()) / 2, 2);
 		add(title);

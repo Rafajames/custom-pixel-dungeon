@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Char;
 import com.qsr.customspd.actors.buffs.AscensionChallenge;
@@ -24,8 +25,8 @@ public class Priestess extends NPC {
 		properties.add(Property.IMMOVABLE);
 	}
 
-	@Override public String name() { return "Brígida, a Sacerdotisa"; }
-	@Override public String description() { return "Guarda os ritos antigos da cidade. Dizem que só ela ousa tocar no Amuleto de Yendor."; }
+	@Override public String name() { return Tr.t("Brígida, the Priestess"); }
+	@Override public String description() { return Tr.t("Keeper of the town's ancient rites. They say only she dares to touch the Amulet of Yendor."); }
 	@Override public int defenseSkill(Char enemy) { return INFINITE_EVASION; }
 	@Override protected Char chooseEnemy() { return null; }
 	@Override public void damage(int dmg, Object src) {}
@@ -86,23 +87,23 @@ public class Priestess extends NPC {
 			return;
 		}
 		if (hero.belongings.getItem(Amulet.class) == null) {
-			say(Story.PRIESTESS_INTRO);
+			say(Tr.t(Story.PRIESTESS_INTRO));
 			return;
 		}
 		AscensionChallenge curse = hero.buff(AscensionChallenge.class);
 		if (curse != null && curse.stacks() >= 2f) {
-			say("A maldição do amuleto ainda é forte demais. Derrote mais inimigos até o ícone dele ficar verde.");
+			say(Tr.t("The amulet's curse is still too strong. Defeat more enemies until its icon turns green."));
 			return;
 		}
 		for (Mob mob : Dungeon.level.mobs) {
 			if (mob instanceof Guardian) {
-				say("Derrote Aldric antes!");
+				say(Tr.t("Defeat Aldric first!"));
 				return;
 			}
 		}
-		GameScene.show(new WndOptions("Sacerdotisa",
-				"Você trouxe o amuleto. Com ele eu posso acabar com a sombra que levou meu irmão. Está pronto para o ritual?",
-				"Começar o ritual", "Ainda não") {
+		GameScene.show(new WndOptions(Tr.t("Priestess"),
+				Tr.t("You brought the amulet. With it I can end the shadow that took my brother. Are you ready for the ritual?"),
+				Tr.t("Begin the ritual"), Tr.t("Not yet##ainda")) {
 			@Override
 			protected void onSelect(int index) {
 				if (index != 0) return;

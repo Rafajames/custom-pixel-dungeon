@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.ShatteredPixelDungeon;
 import com.qsr.customspd.actors.blobs.Blob;
@@ -54,13 +55,13 @@ public class IceSheet extends CustomTilemap {
 
 	@Override
 	public String name(int tileX, int tileY) {
-		return wasWater ? "Água congelada" : "Gelo";
+		return wasWater ? Tr.t("Frozen water") : Tr.t("Ice");
 	}
 
 	@Override
 	public String desc(int tileX, int tileY) {
-		return "Gelo escorregadio. Quem pisa pode escorregar para uma casa ao lado. Derrete com o tempo ou com fogo"
-				+ (wasWater ? ", e a água volta." : ".");
+		return Tr.t("Slippery ice. Anyone stepping on it may slide to an adjacent tile. Melts with time or fire")
+				+ (wasWater ? Tr.t(", and the water returns.") : ".");
 	}
 
 	@Override

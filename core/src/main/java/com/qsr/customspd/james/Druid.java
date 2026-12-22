@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.hero.Hero;
 import com.qsr.customspd.actors.hero.HeroClass;
@@ -71,11 +72,11 @@ public final class Druid {
 	public static void pickAmmo(final Hero hero) {
 		final Slingshot sling = hero.belongings.getItem(Slingshot.class);
 		if (sling == null) {
-			GLog.w("Você precisa do estilingue para atirar.");
+			GLog.w(Tr.t("You need the slingshot to shoot."));
 			return;
 		}
 		GameScene.selectItem(new WndBag.ItemSelector() {
-			@Override public String textPrompt() { return "Escolha uma semente ou pedra rúnica"; }
+			@Override public String textPrompt() { return Tr.t("Choose a seed or runestone"); }
 			@Override public boolean itemSelectable(Item item) { return isAmmo(item); }
 			@Override public void onSelect(final Item item) {
 				if (item == null || !isAmmo(item)) return;
@@ -83,7 +84,7 @@ public final class Druid {
 					@Override public void onSelect(Integer target) {
 						if (target != null) sling.shootAmmo(hero, item, target);
 					}
-					@Override public String prompt() { return "Escolha onde atirar"; }
+					@Override public String prompt() { return Tr.t("Choose where to shoot"); }
 				});
 			}
 		});

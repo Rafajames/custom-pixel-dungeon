@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Char;
 import com.qsr.customspd.actors.buffs.Buff;
@@ -46,10 +47,10 @@ public class Portal extends NPC {
 		gate = b.getInt("gate");
 	}
 
-	@Override public String name() { return gate > 0 ? "Portal para " + Towns.NAMES[gate] : "Portal Arcano"; }
+	@Override public String name() { return gate > 0 ? Tr.t("Portal to ") + Tr.t(Towns.NAMES[gate]) : Tr.t("Arcane Portal"); }
 	@Override public String description() {
-		if (gate > 0) return "Abriu quando o chefe caiu. Leva ao povoado " + Towns.NAMES[gate] + ", onde a região seguinte começa.";
-		return "Um arco de pedra com um redemoinho de magia. Abre o mapa do mundo: escolha a região e a parte dela para onde quer ir. Cada região só abre depois de vencer o chefe da anterior.";
+		if (gate > 0) return Tr.t("It opened when the boss fell. Leads to the town of ") + Tr.t(Towns.NAMES[gate]) + Tr.t(", where the next region begins.");
+		return Tr.t("A stone arch with a whirl of magic. Opens the world map: choose the region and the part of it you want to go to. Each region only opens after you defeat the previous one's boss.");
 	}
 	@Override public int defenseSkill(Char enemy) { return INFINITE_EVASION; }
 	@Override protected Char chooseEnemy() { return null; }
@@ -96,8 +97,8 @@ public class Portal extends NPC {
 			public void call() {
 				//menu dos andares: mapa-múndi e mapa da região (o mapa do jogo; mods com outro mapa usam o portal antigo)
 				if (gate > 0) {
-					GameScene.show(new WndOptions(name(), "O chefe caiu. Este portal leva a " + Towns.NAMES[gate]
-							+ ", o povoado da Região " + (gate + 1) + ".", "Ir para " + Towns.NAMES[gate], "Abrir o mapa", "Agora não") {
+					GameScene.show(new WndOptions(name(), Tr.t("The boss has fallen. This portal leads to ") + Tr.t(Towns.NAMES[gate])
+							+ Tr.t(", the town of Region ") + (gate + 1) + ".", Tr.t("Go to ") + Tr.t(Towns.NAMES[gate]), Tr.t("Open the map"), Tr.t("Not now")) {
 						@Override
 						protected void onSelect(int index) {
 							if (index == 0) {
@@ -116,12 +117,12 @@ public class Portal extends NPC {
 				}
 				final Ending.State s = Ending.state(hero);
 				if (s.deepestName == null || !Dungeon.layout.getDungeon().containsKey(s.deepestName)) {
-					GameScene.show(new WndMessage("O portal ainda não conhece nenhum andar. Desça pela masmorra primeiro."));
+					GameScene.show(new WndMessage(Tr.t("The portal doesn't know any floors yet. Go down into the dungeon first.")));
 					return;
 				}
-				GameScene.show(new WndOptions("Portal Arcano",
-						"Ir para o andar mais fundo que você alcançou: " + Dungeon.floorLabel(s.deepestName) + "?",
-						"Entrar", "Agora não") {
+				GameScene.show(new WndOptions(Tr.t("Arcane Portal"),
+						Tr.t("Go to the deepest floor you have reached: ") + Dungeon.floorLabel(s.deepestName) + "?",
+						Tr.t("Enter"), Tr.t("Not now")) {
 					@Override
 					protected void onSelect(int index) {
 						if (index != 0) return;

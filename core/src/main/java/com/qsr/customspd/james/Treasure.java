@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.scenes.GameScene;
 
 import com.qsr.customspd.Assets;
@@ -38,7 +39,7 @@ public abstract class Treasure extends Artifact {
 	abstract String label();
 	abstract String text();
 	/** nome do botão; null quando o tesouro age sozinho */
-	String verb() { return "USAR"; }
+	String verb() { return Tr.t("USE"); }
 	int cost() { return 100; }
 	/** carga ganha por turno */
 	float regen() { return 0.7f; }
@@ -60,7 +61,7 @@ public abstract class Treasure extends Artifact {
 
 	@Override public String name() { return label(); }
 	@Override public String desc() {
-		return text() + (verb() == null ? "" : "\n\nUsar gasta " + cost() + "% da carga.") + " Quanto mais usado, mais forte fica.";
+		return text() + (verb() == null ? "" : Tr.t("\n\nUsing it costs ") + cost() + Tr.t("% of its charge.")) + Tr.t(" The more it is used, the stronger it gets.");
 	}
 
 	@Override
@@ -73,7 +74,7 @@ public abstract class Treasure extends Artifact {
 
 	@Override
 	public String actionName(String action, Hero hero) {
-		if (AC_MENU.equals(action)) return "PODERES";
+		if (AC_MENU.equals(action)) return Tr.t("POWERS");
 		return AC_POWER.equals(action) ? verb() : super.actionName(action, hero);
 	}
 
@@ -90,13 +91,13 @@ public abstract class Treasure extends Artifact {
 		}
 		if (!AC_POWER.equals(action) || verb() == null) return;
 		if (!isEquipped(hero)) {
-			GLog.w("Equipe o tesouro primeiro.");
+			GLog.w(Tr.t("Equip the treasure first."));
 		} else if (cursed || hero.buff(MagicImmune.class) != null) {
-			GLog.w("O tesouro não responde.");
+			GLog.w(Tr.t("The treasure doesn't respond."));
 		} else if (Phasing.blocks(hero)) {
 			return;
 		} else if (charge < cost()) {
-			GLog.w("Precisa de " + cost() + "% de carga.");
+			GLog.w(Tr.t("Needs ") + cost() + Tr.t("% charge."));
 		} else if (use(hero)) {
 			spent();
 			hero.spendAndNext(1f);
@@ -108,7 +109,7 @@ public abstract class Treasure extends Artifact {
 		if (++exp >= 3 && level() < levelCap) {
 			exp = 0;
 			upgrade();
-			GLog.p(name() + " ficou mais forte!");
+			GLog.p(name() + Tr.t(" grew stronger!"));
 		}
 		updateQuickslot();
 	}
@@ -154,9 +155,9 @@ public abstract class Treasure extends Artifact {
 	/** Lutador: cada golpe enche o combo */
 	public static class ChampionBelt extends Treasure {
 		{ image = GeneralAsset.JAMES_BELT; charge = 0; }
-		String label() { return "Faixa do Campeão"; }
-		@Override String menuLabel() { return "Golpe do Campeão"; }
-		String text() { return "Cada golpe acertado enche o combo. Cheio, solte um golpe devastador num inimigo ao lado."; }
+		String label() { return Tr.t("Champion's Sash"); }
+		@Override String menuLabel() { return Tr.t("Champion's Blow"); }
+		String text() { return Tr.t("Every hit you land fills the combo. When full, unleash a devastating blow on an adjacent enemy."); }
 		@Override float regen() { return 0; }
 		@Override boolean use(Hero hero) {
 			for (Char ch : Hit.enemiesNear(hero.pos, 1)) {
@@ -168,7 +169,7 @@ public abstract class Treasure extends Artifact {
 				if (ch.isAlive()) Buff.prolong(ch, Paralysis.class, 3f);
 				return true;
 			}
-			GLog.w("Não há inimigo ao seu lado.");
+			GLog.w(Tr.t("There is no enemy next to you."));
 			return false;
 		}
 	}
@@ -192,7 +193,7 @@ public abstract class Treasure extends Artifact {
 		/** quantas flechas cabem: 10 e mais 5 por nível */
 		public int capacity() { return 10 + 5 * level(); }
 
-		String label() { return "Aljava de Virotes"; }
+		String label() { return Tr.t("Bolt Quiver"); }
 
 		/** James (20/12): os poderes da besta moram na aljava. Tocar na aljava abre o menu, como o domo do Clérigo. */
 		public static final String AC_POWERS = "PODERES";
@@ -221,7 +222,7 @@ public abstract class Treasure extends Artifact {
 
 		@Override
 		public String actionName(String action, Hero hero) {
-			return AC_POWERS.equals(action) ? "PODERES" : super.actionName(action, hero);
+			return AC_POWERS.equals(action) ? Tr.t("POWERS") : super.actionName(action, hero);
 		}
 
 		@Override
@@ -235,11 +236,7 @@ public abstract class Treasure extends Artifact {
 		@Override String verb() { return null; }
 		@Override float regen() { return 0; }
 		String text() {
-			return "Guarda os virotes que os poderes da besta usam: cada poder gasta um virote daqui. "
-					+ "Os virotes que você acha ficam na mochila e passam sozinhos para a aljava quando há espaço.\n\n"
-					+ "Virotes: " + arrows + " de " + capacity() + ". "
-					+ "A cada " + USES_PER_LEVEL + " virotes gastos ela sobe de nível e cabe mais 5.\n\n"
-					+ "As penas que aparecem nela mostram os tipos de virote que a sua besta já liberou.";
+			return Tr.t("Holds the bolts used by the crossbow's powers: each power spends one bolt from here. The bolts you find stay in your backpack and move to the quiver by themselves when there is room.\n\nBolts: ") + arrows + Tr.t(" of ") + capacity() + Tr.t(". For every ") + USES_PER_LEVEL + Tr.t(" bolts spent it levels up and holds 5 more.\n\nThe feathers showing in it represent the bolt types your crossbow has already unlocked.");
 		}
 
 		@Override
@@ -276,7 +273,7 @@ public abstract class Treasure extends Artifact {
 			if (++used >= USES_PER_LEVEL && level() < levelCap) {
 				used = 0;
 				upgrade();
-				GLog.p("A aljava ficou maior! Agora cabem " + capacity() + " virotes.");
+				GLog.p(Tr.t("The quiver got bigger! It now holds ") + capacity() + Tr.t(" bolts."));
 			}
 			refill(hero);
 			updateQuickslot();
@@ -303,9 +300,9 @@ public abstract class Treasure extends Artifact {
 	/** Espectral: vira fantasma */
 	public static class SpectralMask extends Treasure {
 		{ image = GeneralAsset.JAMES_MASK; }
-		String label() { return "Máscara Espectral"; }
-		@Override String menuLabel() { return "Virar espectro"; }
-		String text() { return "Você vira um espectro: atravessa paredes, cai nos buracos sem dano e nada o afeta, mas não pode atacar."; }
+		String label() { return Tr.t("Spectral Mask"); }
+		@Override String menuLabel() { return Tr.t("Become a specter"); }
+		String text() { return Tr.t("You become a specter: you walk through walls, fall into pits unharmed and nothing affects you, but you can't attack."); }
 		@Override boolean use(Hero hero) {
 			Buff.prolong(hero, Phasing.class, 8f + level());
 			Fx.vortex(hero.pos, 0x9966FF, 2f);
@@ -317,9 +314,9 @@ public abstract class Treasure extends Artifact {
 	/** Invocador: um companheiro permanente */
 	public static class PactBell extends Treasure {
 		{ image = GeneralAsset.JAMES_BELL; }
-		String label() { return "Sino dos Pactos"; }
-		@Override String menuLabel() { return "Chamar companheiro"; }
-		String text() { return "Chama seu companheiro. Se ele já está vivo, recupera a vida dele."; }
+		String label() { return Tr.t("Bell of Pacts"); }
+		@Override String menuLabel() { return Tr.t("Call companion"); }
+		String text() { return Tr.t("Calls your companion. If it is already alive, restores its health."); }
 		@Override int cost() { return 80; }
 		@Override boolean use(Hero hero) {
 			Sample.INSTANCE.play(Assets.Sounds.ALERT);
@@ -332,7 +329,7 @@ public abstract class Treasure extends Artifact {
 				}
 			}
 			if (Servant.raise(new Servant.Companion(), 2 * level())) return true;
-			GLog.w("Não há espaço ao seu lado.");
+			GLog.w(Tr.t("There is no room next to you."));
 			return false;
 		}
 	}
@@ -340,8 +337,8 @@ public abstract class Treasure extends Artifact {
 	/** Clérigo: salva da morte sozinho */
 	public static class Reliquary extends Treasure {
 		{ image = GeneralAsset.JAMES_RELIQUARY; }
-		String label() { return "Relicário"; }
-		String text() { return "Com a carga cheia, salva você da morte e devolve metade da vida. Recarrega devagar."; }
+		String label() { return Tr.t("Reliquary"); }
+		String text() { return Tr.t("When fully charged, saves you from death and restores half your health. Recharges slowly."); }
 		@Override String verb() { return null; }
 		@Override float regen() { return 0.2f; }
 		public boolean save(Hero hero) {
@@ -349,7 +346,7 @@ public abstract class Treasure extends Artifact {
 			hero.HP = Math.min(hero.HT, hero.HT / 2 + 3 * level());
 			Fx.ring(hero.pos, 0xFFEE88, 3f);
 			Sample.INSTANCE.play(Assets.Sounds.TELEPORT);
-			GLog.p("O Relicário salvou sua vida!");
+			GLog.p(Tr.t("The Reliquary saved your life!"));
 			spent();
 			return true;
 		}
@@ -358,9 +355,9 @@ public abstract class Treasure extends Artifact {
 	/** Necromante: junta almas e ergue servos */
 	public static class SoulLantern extends Treasure {
 		{ image = GeneralAsset.JAMES_LANTERN; }
-		String label() { return "Lanterna das Almas"; }
-		@Override String menuLabel() { return "Erguer servo"; }
-		String text() { return "Cada inimigo morto enche a lanterna de almas. Use para erguer um esqueleto servo."; }
+		String label() { return Tr.t("Lantern of Souls"); }
+		@Override String menuLabel() { return Tr.t("Raise servant"); }
+		String text() { return Tr.t("Every enemy killed fills the lantern with souls. Use it to raise a skeleton servant."); }
 		@Override int cost() { return 40; }
 		@Override float regen() { return 0; }
 		/** chamado quando um inimigo morre */
@@ -371,11 +368,11 @@ public abstract class Treasure extends Artifact {
 		@Override boolean use(Hero hero) {
 			int max = 2 + level() / 3;
 			if (Servant.count(Servant.class) >= max) {
-				GLog.w("Você já tem " + max + " servos.");
+				GLog.w(Tr.t("You already have ") + max + Tr.t(" servants."));
 				return false;
 			}
 			if (Servant.raise(new Servant(), level())) return true;
-			GLog.w("Não há espaço ao seu lado.");
+			GLog.w(Tr.t("There is no room next to you."));
 			return false;
 		}
 	}

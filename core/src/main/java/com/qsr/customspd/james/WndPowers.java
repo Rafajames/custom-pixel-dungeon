@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Chrome;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.SPDSettings;
@@ -43,8 +44,8 @@ public class WndPowers extends Window {
 	public WndPowers(final Item bow, final Hero hero, final Top action, final boolean info){
 
 		IconTitle title;
-		if (!info) title = new IconTitle(new ItemSprite(bow), "Poderes: " + bow.name());
-		else title = new IconTitle(new Image(Asset.getAssetFilePath(GeneralAsset.ICON_INFO)), "O que cada poder faz");
+		if (!info) title = new IconTitle(new ItemSprite(bow), Tr.t("Powers: ") + bow.name());
+		else title = new IconTitle(new Image(Asset.getAssetFilePath(GeneralAsset.ICON_INFO)), Tr.t("What each power does"));
 		title.setRect(0, 0, WIDTH, 0);
 		add(title);
 
@@ -61,10 +62,10 @@ public class WndPowers extends Window {
 		Fists book = Fists.of(hero);
 		String text;
 		if (info) {
-			text = "Toque num poder para ver o que ele faz. Um poder novo libera sozinho a cada faixa de talento, sem gastar ponto.";
+			text = Tr.t("Tap a power to see what it does. A new power unlocks by itself with each talent tier, without spending a point.");
 		} else {
-			text = (book == null || Cheats.charges() ? "" : "Energia: _" + book.energy() + "%_\nCada golpe acertado recupera energia. ")
-					+ "Segure um poder para deixá-lo no botão de ação, no canto direito.";
+			text = (book == null || Cheats.charges() ? "" : Tr.t("Energy: _") + book.energy() + Tr.t("%_\nEvery hit you land restores energy. "))
+					+ Tr.t("Hold a power to place it on the action button, in the right corner.");
 		}
 		RenderedTextBlock msg = PixelScene.renderTextBlock(text, 6);
 		msg.maxWidth(WIDTH);

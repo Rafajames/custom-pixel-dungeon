@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Char;
 import com.qsr.customspd.actors.buffs.Buff;
@@ -59,8 +60,8 @@ public class HolyGround extends Buff {
 	}
 
 	@Override public Pair<Asset, Asset> icon() { return BuffIndicator.BLESS; }
-	@Override public String name() { return "Solo Sagrado"; }
-	@Override public String desc() { return "O chão consagrado cura você.\n\nTurnos restantes: " + turns + "."; }
+	@Override public String name() { return Tr.t("Hallowed Ground"); }
+	@Override public String desc() { return Tr.t("The consecrated ground heals you.\n\nTurns remaining: ") + turns + "."; }
 
 	@Override
 	public void storeInBundle(Bundle bundle) {

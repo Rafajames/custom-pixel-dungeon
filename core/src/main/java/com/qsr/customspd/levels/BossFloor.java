@@ -1,5 +1,6 @@
 package com.qsr.customspd.levels;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Assets;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Actor;
@@ -345,8 +346,8 @@ public class BossFloor extends Level {
 			Game.runOnRenderThread(new Callback() {
 				@Override
 				public void call() {
-					GameScene.show(new WndOptions("Ponte do Troll", "O Cavaleiro Troll cobra pedágio: " + toll + " de ouro para passar sem lutar. Sem pagar, não há prêmio... mas também não há luta.",
-							"Lutar", Dungeon.gold >= toll ? "Pagar " + toll : "Sem ouro") {
+					GameScene.show(new WndOptions(Tr.t("Troll's Bridge"), Tr.t("The Troll Knight demands a toll: ") + toll + Tr.t(" gold to pass without a fight. If you don't pay, there is no prize... but there is no fight either."),
+							Tr.t("Fight"), Dungeon.gold >= toll ? Tr.t("Pay ") + toll : Tr.t("Not enough gold##sem")) {
 						@Override
 						protected void onSelect(int index) {
 							if (index == 0) enterArena(false);
@@ -427,7 +428,7 @@ public class BossFloor extends Level {
 		int bossCell = -1;
 		for (Spawn s : spawns) if (s.c == 'X') bossCell = s.cell;
 		if (peaceful) {
-			GLog.p("Você pagou o pedágio. O Cavaleiro Troll deixa você passar.");
+			GLog.p(Tr.t("You paid the toll. The Troll Knight lets you through."));
 			win(heroStart, false);
 		} else {
 			BossMob boss = makeBoss();
@@ -436,10 +437,10 @@ public class BossFloor extends Level {
 			boss.notice();
 			GameScene.flash(0x80FFFFFF);
 			Sample.INSTANCE.play(Assets.Sounds.BOSS);
-			GLog.n("A porta se fecha atrás de você! " + def().name + "!");
+			GLog.n(Tr.t("The door closes behind you! ") + def().name() + "!");
 			GLog.w(boss.hint());
 			final String hint = boss.hint();
-			final String title = def().name;
+			final String title = def().name();
 			Game.runOnRenderThread(new Callback() {
 				@Override
 				public void call() {
@@ -582,7 +583,7 @@ public class BossFloor extends Level {
 			if (heroFOV[c] && Random.Int(3) == 0) CellEmitter.get(c).burst(Speck.factory(Speck.STEAM), 2);
 		}
 		Sample.INSTANCE.play(Assets.Sounds.WATER);
-		GLog.p("A comporta abre e o lago deste canto escoa!");
+		GLog.p(Tr.t("The sluice opens and the lake in this corner drains!"));
 	}
 
 	/** o lago do quadrante enche de novo (a alavanca dele volta) */
@@ -591,7 +592,7 @@ public class BossFloor extends Level {
 		for (int c : poolOf(q)) put(c, Terrain.WATER);
 		for (Props.Prop p : props(Props.Lever.class)) if (quadrant(p.pos) == q && p.on) ((Props.Lever) p).close();
 		Sample.INSTANCE.play(Assets.Sounds.WATER);
-		GLog.w("A água volta a encher um dos lagos.");
+		GLog.w(Tr.t("Water starts filling one of the lakes again."));
 	}
 
 	public void onValve(Props.Prop valve) {
@@ -603,13 +604,13 @@ public class BossFloor extends Level {
 		}
 		if (best != null) {
 			BossKindsHelper.furnaceOff(best);
-			GLog.p("Uma fornalha do outro lado se apagou! Ela volta a acender em 20 turnos.");
+			GLog.p(Tr.t("A furnace on the other side has gone out! It relights in 20 turns."));
 		}
 	}
 
 	public void onPlate() {
 		for (Props.Prop p : props(Props.Plate.class)) if (!p.on) {
-			GLog.i("A placa brilha. Faltam outras.");
+			GLog.i(Tr.t("The plate glows. There are others left."));
 			return;
 		}
 		if (bossDoor >= 0 && map[bossDoor] == Terrain.LOCKED_DOOR) {
@@ -617,7 +618,7 @@ public class BossFloor extends Level {
 			GameScene.updateMap(bossDoor);
 		}
 		Sample.INSTANCE.play(Assets.Sounds.UNLOCK);
-		GLog.p("As três placas brilham: o cofre se abriu!");
+		GLog.p(Tr.t("The three plates glow: the vault has opened!"));
 	}
 
 	public void onAltar() {
@@ -625,7 +626,7 @@ public class BossFloor extends Level {
 		viewDistance = 8;
 		Dungeon.observe();
 		GameScene.updateFog();
-		GLog.p("A chama do altar ilumina a catedral!");
+		GLog.p(Tr.t("The altar flame lights up the cathedral!"));
 	}
 
 	public void onBanner() {
@@ -646,7 +647,7 @@ public class BossFloor extends Level {
 			GameScene.add(Blob.seed(c, 1, ArenaStuff.Lava.class));
 		}
 		GameScene.updateMap();
-		GLog.w(lava() ? "A lava sobe!" : "A água sobe!");
+		GLog.w(lava() ? Tr.t("The lava rises!") : Tr.t("The water rises!"));
 	}
 
 	public void addFirePit(int cell) {
@@ -670,7 +671,7 @@ public class BossFloor extends Level {
 
 	@Override
 	public String tileDesc(int tile) {
-		if (tile == Terrain.WATER && lava()) return "Lava borbulhante. Queima quem pisar.";
+		if (tile == Terrain.WATER && lava()) return Tr.t("Bubbling lava. Burns anyone who steps on it.");
 		return super.tileDesc(tile);
 	}
 

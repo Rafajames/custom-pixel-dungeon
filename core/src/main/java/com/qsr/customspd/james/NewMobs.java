@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Char;
 import com.qsr.customspd.actors.blobs.Blob;
@@ -42,8 +43,8 @@ public class NewMobs {
 
 	public static class ToxicFrog extends Crab {
 		{ spriteClass = FrogSprite.class; }
-		@Override public String name() { return "Besta Tóxica"; }
-		@Override public String description() { return "Quando morre, estoura numa nuvem de gás tóxico."; }
+		@Override public String name() { return Tr.t("Toxic Beast"); }
+		@Override public String description() { return Tr.t("When it dies, it bursts into a cloud of toxic gas."); }
 		@Override public void die(Object cause) {
 			GameScene.add(Blob.seed(pos, 60, ToxicGas.class));
 			super.die(cause);
@@ -52,8 +53,8 @@ public class NewMobs {
 
 	public static class Jailer extends Skeleton {
 		{ spriteClass = JailerSprite.class; }
-		@Override public String name() { return "Carcereiro Incendiário"; }
-		@Override public String description() { return "Seus ossos ardem. Os golpes dele podem incendiar você."; }
+		@Override public String name() { return Tr.t("Burning Jailer"); }
+		@Override public String description() { return Tr.t("His bones burn. His hits can set you on fire."); }
 		@Override public int attackProc(Char enemy, int damage) {
 			if (Random.Int(3) == 0) Buff.affect(enemy, Burning.class).reignite(enemy);
 			return super.attackProc(enemy, damage);
@@ -62,8 +63,8 @@ public class NewMobs {
 
 	public static class RockWorm extends Brute {
 		{ spriteClass = WormSprite.class; }
-		@Override public String name() { return "Quebra-Rochas"; }
-		@Override public String description() { return "Golpeia com tanta força que pode atordoar."; }
+		@Override public String name() { return Tr.t("Rockbreaker"); }
+		@Override public String description() { return Tr.t("Hits so hard that it can stun."); }
 		@Override public int attackProc(Char enemy, int damage) {
 			if (Random.Int(5) == 0) Buff.prolong(enemy, Paralysis.class, 1f);
 			return super.attackProc(enemy, damage);
@@ -72,8 +73,8 @@ public class NewMobs {
 
 	public static class FrostMonk extends Monk {
 		{ spriteClass = FrostSprite.class; }
-		@Override public String name() { return "Monge Gélido"; }
-		@Override public String description() { return "O toque dele congela os músculos."; }
+		@Override public String name() { return Tr.t("Frost Monk"); }
+		@Override public String description() { return Tr.t("His touch freezes the muscles."); }
 		@Override public int attackProc(Char enemy, int damage) {
 			if (Random.Int(3) == 0) Buff.prolong(enemy, Chill.class, 3f);
 			return super.attackProc(enemy, damage);
@@ -82,8 +83,8 @@ public class NewMobs {
 
 	public static class Devourer extends Scorpio {
 		{ spriteClass = DevourerSprite.class; }
-		@Override public String name() { return "Devorador"; }
-		@Override public String description() { return "Recupera vida com o que arranca de você."; }
+		@Override public String name() { return Tr.t("Devourer"); }
+		@Override public String description() { return Tr.t("Recovers health from what it tears off you."); }
 		@Override public int attackProc(Char enemy, int damage) {
 			HP = Math.min(HT, HP + damage / 2);
 			return super.attackProc(enemy, damage);

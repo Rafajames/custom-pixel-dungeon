@@ -20,6 +20,7 @@
  */
 package com.qsr.customspd.windows
 
+import com.qsr.customspd.messages.Tr
 import com.qsr.customspd.ShatteredPixelDungeon
 import com.qsr.customspd.messages.Messages
 import com.qsr.customspd.modding.MarketplaceMod
@@ -62,7 +63,7 @@ class WndModDownload(
                         updateButton("download")
                         placeButton()
                         ShatteredPixelDungeon.scene().addToFront(
-                            WndMessage("Não foi possível baixar ${mod.info.name}. Verifique a internet e tente de novo.")
+                            WndMessage(Tr.t("Couldn't download %s. Check your internet connection and try again.", mod.info.name))
                         )
                     }
                 }

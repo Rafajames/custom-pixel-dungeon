@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.actors.buffs.Frost;
 import com.qsr.customspd.actors.Char;
 import com.qsr.customspd.actors.buffs.Buff;
@@ -34,11 +35,11 @@ public class FrostArmor extends Armor {
 
 	@Override
 	public String name() {
-		String name = "Armadura de Gelo";
+		String name = Tr.t("Frost Armor");
 		return glyph != null && (cursedKnown || !glyph.curse()) ? glyph.name(name) : name;
 	}
 
-	@Override public String desc() { return "Quem a golpeia pode ficar congelado."; }
+	@Override public String desc() { return Tr.t("Those who strike it may be frozen."); }
 
 	@Override
 	public ItemSprite.Glowing glowing() {

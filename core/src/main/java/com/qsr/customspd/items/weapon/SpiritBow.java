@@ -21,6 +21,7 @@
 
 package com.qsr.customspd.items.weapon;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Assets;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Actor;
@@ -82,7 +83,7 @@ public class SpiritBow extends Weapon {
 	@Override
 	public boolean doEquip(Hero hero) {
 		if (!canWield(hero)) {
-			com.qsr.customspd.utils.GLog.w((besteiro() ? "A besta" : "O arco") + " só pode ir para a mão a partir do nível " + MAIN_LEVEL + ".");
+			com.qsr.customspd.utils.GLog.w((besteiro() ? Tr.t("The crossbow") : Tr.t("The bow")) + Tr.t(" can only be wielded from level ") + MAIN_LEVEL + ".");
 			return false;
 		}
 		return super.doEquip(hero);
@@ -101,20 +102,19 @@ public class SpiritBow extends Weapon {
 	@Override
 	public String name() {
 		if (!besteiro()) return super.name();
-		String n = "Besta de Anão";
+		String n = Tr.t("Dwarven Crossbow");
 		return enchantment != null && (cursedKnown || !enchantment.curse()) ? enchantment.name( n ) : n;
 	}
 
 	@Override
 	public String desc() {
 		if (!besteiro()) return super.desc();
-		return "Uma besta mecânica feita nas oficinas dos anões, de madeira escura, ferro e bronze. "
-				+ "Não precisa recarregar: o tiro comum sai no toque e não gasta virote. Os poderes gastam virotes da aljava.";
+		return Tr.t("A mechanical crossbow made in the dwarven workshops, of dark wood, iron and bronze. It needs no reloading: the regular shot fires with a tap and spends no bolts. Powers spend bolts from the quiver.");
 	}
 
 	@Override
 	public String actionName( String action, Hero hero ) {
-		return AC_POWERS.equals(action) ? "PODERES" : super.actionName( action, hero );
+		return AC_POWERS.equals(action) ? Tr.t("POWERS") : super.actionName( action, hero );
 	}
 
 	@Override
@@ -216,10 +216,9 @@ public class SpiritBow extends Weapon {
 		}
 		
 		if (besteiro()) {
-			info += "\n\nA besta fica mais forte conforme você sobe de nível, e os Pergaminhos de Melhoria também funcionam nela: "
-					+ "cada um soma mais dano quanto mais forte você for. Agora os virotes causam _"
+			info += Tr.t("\n\nThe crossbow gets stronger as you level up, and Scrolls of Upgrade work on it too: each one adds more damage the stronger you are. Bolts now deal _")
 					+ Math.round(augment.damageFactor(min())) + "-" + Math.round(augment.damageFactor(max()))
-					+ " de dano_ e pedem _" + STRReq() + " de força_.";
+					+ Tr.t(" damage_ and require _") + STRReq() + Tr.t(" strength_.");
 		} else {
 			info += "\n\n" + Messages.get( SpiritBow.class, "stats",
 					Math.round(augment.damageFactor(min())),
@@ -256,13 +255,13 @@ public class SpiritBow extends Weapon {
 			info += "\n\n" + Messages.get(Weapon.class, "not_cursed");
 		}
 		
-		info += "\n\n" + (besteiro() ? "Feita para atirar de longe: acerta mais em inimigos distantes e bem menos em quem está colado."
+		info += "\n\n" + (besteiro() ? Tr.t("Made for long-range shooting: hits distant enemies more often and those right next to you much less.")
 				: Messages.get(MissileWeapon.class, "distance"));
 
 		info += "\n\n" + (canWield(Dungeon.hero)
-				? (besteiro() ? "Você já pode equipar a besta como arma principal: com ela na mão, tocar num inimigo atira um virote."
-						: "Você já pode equipar o arco como arma principal: com ele na mão, tocar num inimigo atira uma flecha.")
-				: "A partir do nível " + MAIN_LEVEL + (besteiro() ? " a besta pode ser equipada" : " o arco pode ser equipado") + " como arma principal.");
+				? (besteiro() ? Tr.t("You can now equip the crossbow as your main weapon: while wielding it, tapping an enemy shoots a bolt.")
+						: Tr.t("You can now equip the bow as your main weapon: while wielding it, tapping an enemy shoots an arrow."))
+				: Tr.t("From level ") + MAIN_LEVEL + (besteiro() ? Tr.t(" the crossbow can be equipped") : Tr.t(" the bow can be equipped")) + Tr.t(" as your main weapon."));
 		
 		return info;
 	}

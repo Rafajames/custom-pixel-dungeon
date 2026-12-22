@@ -55,10 +55,13 @@ for doc in ["docs/notas/README.md", "CLAUDE.md", "docs/README.md"]:
 sys.exit(bad)
 ' && ok "links de CLAUDE.md e docs/notas" || fail "link quebrado nas notas"
 
-# 5. Aviso (não falha): arquivos sensíveis rastreados pelo git
+# 5. Idiomas: texto em inglês no código e tradução em português completa
+SAIDA=$(python3 tools/idiomas.py) && ok "idiomas" || { echo "$SAIDA" | tail -30; fail "textos sem inglês ou sem português (veja docs/notas/idiomas.md)"; }
+
+# 6. Aviso (não falha): arquivos sensíveis rastreados pelo git
 git ls-files | grep -E '\.(jks|keystore|p12|pem|key)$' | sed 's/^/aviso: arquivo de chave no repo: /'
 
-# 6. Testes Java (opcional; o CI roda sempre)
+# 7. Testes Java (opcional; o CI roda sempre)
 if [ "${CHECK_FULL:-0}" = 1 ]; then
   bash gradlew core:test --no-daemon --offline && ok "testes Java" || fail "testes Java"
 fi

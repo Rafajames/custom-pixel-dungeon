@@ -20,6 +20,7 @@ Atualize o arquivo do assunto quando algo mudar (curto, sem histórico).
 | Itens, ferreiro e armas | [itens-ferreiro.md](itens-ferreiro.md) |
 | Cenário (gramas, água, elementos) | [cenario.md](cenario.md) |
 | Tela de título, logo, ícone, atualização | [interface.md](interface.md) |
+| Idiomas (inglês base, português traduzido) | [idiomas.md](idiomas.md) |
 | Mods | [mods.md](mods.md) |
 | Publicação, CI e testes | [publicacao-ci.md](publicacao-ci.md) |
 

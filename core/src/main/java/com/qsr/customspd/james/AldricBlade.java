@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Assets;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Char;
@@ -29,11 +30,10 @@ public class AldricBlade extends Weapons.Base {
 	/** até que nível ela ainda sobe sozinha com o herói (0 = não sobe) */
 	public int target = 0;
 
-	@Override String label() { return "Lâmina de Aldric"; }
+	@Override String label() { return Tr.t("Aldric's Blade"); }
 	@Override String text() {
-		String t = "A espada de Sir Aldric, que ele carregou a vida inteira. O aço é escuro, um sulco roxo brilha no meio "
-				+ "e a guarda dourada tem a forma de asas. É a arma mais forte do jogo.";
-		if (target > level()) t += "\n\nEla está crescendo junto com você: sobe +1 a cada nível que você ganha, até +" + target + ".";
+		String t = Tr.t("The sword of Sir Aldric, which he carried his whole life. The steel is dark, a purple groove glows down the middle and the golden guard is shaped like wings. It is the strongest weapon in the game.");
+		if (target > level()) t += Tr.t("\n\nIt is growing along with you: +1 for every level you gain, up to +") + target + ".";
 		return t;
 	}
 	@Override int color() { return 0x9A50E0; }
@@ -57,7 +57,7 @@ public class AldricBlade extends Weapons.Base {
 		b.identify();
 		b.cursed = false;
 		Dungeon.level.drop(b, pos).sprite.drop();
-		GLog.p("A Lâmina de Aldric caiu no chão.");
+		GLog.p(Tr.t("Aldric's Blade fell to the ground."));
 	}
 
 	/** na volta no tempo: a espada nova começa no +0 e cresce até o nível antigo mais 3 */
@@ -76,7 +76,7 @@ public class AldricBlade extends Weapons.Base {
 		AldricBlade b = hero.belongings.getItem(AldricBlade.class);
 		if (b == null || b.trueLevel() >= b.target) return;
 		b.upgrade();
-		GLog.p("A Lâmina de Aldric cresceu com você: +" + b.trueLevel() + ".");
+		GLog.p(Tr.t("Aldric's Blade grew with you: +") + b.trueLevel() + ".");
 		updateQuickslot();
 	}
 

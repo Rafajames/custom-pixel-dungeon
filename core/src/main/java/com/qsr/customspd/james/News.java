@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.files.FileHandle;
 import com.qsr.customspd.ShatteredPixelDungeon;
@@ -47,7 +48,7 @@ public class News {
 	public static Window window() {
 		String[] section = latest();
 		if (section == null) return null;
-		return new WndTitledMessage(new Image(Asset.getAssetFilePath(GeneralAsset.ICON_NEWS)), "Novidades: " + section[0], section[1]);
+		return new WndTitledMessage(new Image(Asset.getAssetFilePath(GeneralAsset.ICON_NEWS)), Tr.t("What's new: ") + section[0], section[1]);
 	}
 
 	private static String[] cache;
@@ -92,7 +93,7 @@ public class News {
 			if (text.length() > 0) text.append("\n");
 			text.append("- ").append(t);
 		}
-		if (items.size() > MAX_LINES) text.append("\n\n...e mais coisas.");
+		if (items.size() > MAX_LINES) text.append(Tr.t("\n\n...and more."));
 		return new String[]{title, text.toString()};
 	}
 

@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Assets;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Char;
@@ -60,7 +61,7 @@ public class FighterTalents {
 		if (ko > 0 && enemy.isAlive() && !Char.hasProp(enemy, Char.Property.BOSS)
 				&& !Char.hasProp(enemy, Char.Property.MINIBOSS)
 				&& enemy.HP - damage > 0 && enemy.HP - damage <= enemy.HT * (0.05f + 0.05f * ko)) {
-			enemy.sprite.showStatus(0xFFDD44, "Nocaute!");
+			enemy.sprite.showStatus(0xFFDD44, Tr.t("Knockout!"));
 			Sample.INSTANCE.play(Assets.Sounds.HIT_STRONG);
 			damage = enemy.HP;
 		}
@@ -72,7 +73,7 @@ public class FighterTalents {
 		if (hero.heroClass != HeroClass.FIGHTER || damage <= 0 || enemy == null) return damage;
 		int dodge = pts(hero, Talent.SC_MARTIAL_2);
 		if (dodge > 0 && Dungeon.level.adjacent(hero.pos, enemy.pos) && Random.Int(100) < 5 * dodge) {
-			hero.sprite.showStatus(0x99CCFF, "Desviou");
+			hero.sprite.showStatus(0x99CCFF, Tr.t("Dodged"));
 			Buff.prolong(enemy, Daze.class, 2f);
 			return 0;
 		}

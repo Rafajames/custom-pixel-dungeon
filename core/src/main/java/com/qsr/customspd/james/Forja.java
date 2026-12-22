@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Assets;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.hero.Hero;
@@ -61,12 +62,12 @@ public class Forja {
 
 	/** por que não dá para forjar agora; null se dá */
 	public static String blocked(Hero hero, Item item) {
-		if (item == null) return "Escolha uma arma, armadura ou varinha.";
-		if (!Rarity.gradable(item)) return "Este item não passa pela forja.";
-		if (item.rarity >= Rarity.MAX) return "Já está no grau mais alto.";
-		if (item.cursed && item.cursedKnown) return "Tire a maldição antes de forjar.";
-		if (Dungeon.deepestNumber() < depth(item)) return "Chegue ao andar " + depth(item) + " primeiro.";
-		if (fragments(hero) < cost(item)) return "Faltam " + (cost(item) - fragments(hero)) + " fragmentos.";
+		if (item == null) return Tr.t("Choose a weapon, armor or wand.");
+		if (!Rarity.gradable(item)) return Tr.t("This item can't be forged.");
+		if (item.rarity >= Rarity.MAX) return Tr.t("It is already at the highest grade.");
+		if (item.cursed && item.cursedKnown) return Tr.t("Remove the curse before forging.");
+		if (Dungeon.deepestNumber() < depth(item)) return Tr.t("Reach floor ") + depth(item) + Tr.t(" first.");
+		if (fragments(hero) < cost(item)) return Tr.t("Missing ") + (cost(item) - fragments(hero)) + Tr.t(" fragments.");
 		return null;
 	}
 
@@ -118,7 +119,7 @@ public class Forja {
 			hero.sprite.operate(hero.pos);
 		}
 		Sample.INSTANCE.play(Assets.Sounds.EVOKE);
-		GLog.p("O Ferreiro forjou: " + item.title() + " agora é " + Rarity.nameOf(item.rarity) + "!");
+		GLog.p(Tr.t("The Blacksmith forged: ") + item.title() + Tr.t(" is now ") + Rarity.nameOf(item.rarity) + "!");
 		Item.updateQuickslot();
 		return true;
 	}
@@ -137,7 +138,7 @@ public class Forja {
 	}
 
 	private static String range(int a, int b) {
-		return a + " a " + b;
+		return a + Tr.t(" to ") + b;
 	}
 
 	/** dano (ou defesa) do item, peça por peça */
@@ -145,64 +146,64 @@ public class Forja {
 		ArrayList<Line> out = new ArrayList<>();
 		if (item == null) return out;
 		float m = Rarity.mult(item);
-		String grade = "Grau " + Rarity.nameOf(Math.min(Rarity.MAX, item.rarity));
+		String grade = Tr.t("Grade ") + Rarity.nameOf(Math.min(Rarity.MAX, item.rarity));
 		if (item instanceof MagesStaff) {
 			MagesStaff staff = (MagesStaff) item;
 			MeleeWeapon w = staff;
-			out.add(new Line("Golpe do cajado", range(w.min(), w.max()), false));
+			out.add(new Line(Tr.t("Staff strike"), range(w.min(), w.max()), false));
 			Wand wand = staff.heldWand();
 			if (wand instanceof DamageWand) {
 				DamageWand d = (DamageWand) wand;
-				out.add(new Line("Varinha dentro (+" + d.buffedLvl() + ")", range(d.min(), d.max()), false));
+				out.add(new Line(Tr.t("Wand inside (+") + d.buffedLvl() + ")", range(d.min(), d.max()), false));
 				out.add(new Line(grade, pct(Rarity.mult(d)), false));
-				out.add(new Line("Dano da magia", range(Rarity.apply(d, d.min()), Rarity.apply(d, d.max())), true));
+				out.add(new Line(Tr.t("Magic damage"), range(Rarity.apply(d, d.min()), Rarity.apply(d, d.max())), true));
 			} else if (wand != null) {
-				out.add(new Line("Varinha dentro", "não dá dano direto", false));
+				out.add(new Line(Tr.t("Wand inside"), Tr.t("no direct damage"), false));
 			}
-			if (wand != null) out.add(new Line("Cargas", wand.maxCharges + "", false));
+			if (wand != null) out.add(new Line(Tr.t("Charges"), wand.maxCharges + "", false));
 		} else if (item instanceof SpiritBow) {
 			SpiritBow bow = (SpiritBow) item;
 			int old = bow.rarity;
 			bow.rarity = 0;
 			int a = bow.min(), b = bow.max();
 			bow.rarity = old;
-			out.add(new Line((com.qsr.customspd.items.weapon.SpiritBow.besteiro() ? "Besta" : "Arco") + " (herói nv " + hero.lvl + ", +" + Math.max(0, bow.trueLevel()) + ")", range(a, b), false));
+			out.add(new Line((com.qsr.customspd.items.weapon.SpiritBow.besteiro() ? Tr.t("Crossbow") : Tr.t("Bow")) + Tr.t(" (hero lvl ") + hero.lvl + ", +" + Math.max(0, bow.trueLevel()) + ")", range(a, b), false));
 			out.add(new Line(grade, pct(m), false));
-			out.add(new Line(com.qsr.customspd.items.weapon.SpiritBow.besteiro() ? "Dano do virote" : "Dano da flecha", range(bow.min(), bow.max()), true));
+			out.add(new Line(com.qsr.customspd.items.weapon.SpiritBow.besteiro() ? Tr.t("Bolt damage") : Tr.t("Arrow damage"), range(bow.min(), bow.max()), true));
 		} else if (item instanceof DamageWand) {
 			DamageWand d = (DamageWand) item;
-			out.add(new Line("Varinha (+" + d.buffedLvl() + ")", range(d.min(), d.max()), false));
+			out.add(new Line(Tr.t("Wand (+") + d.buffedLvl() + ")", range(d.min(), d.max()), false));
 			out.add(new Line(grade, pct(m), false));
-			out.add(new Line("Dano da magia", range(Rarity.apply(d, d.min()), Rarity.apply(d, d.max())), true));
-			out.add(new Line("Cargas", d.maxCharges + "", false));
+			out.add(new Line(Tr.t("Magic damage"), range(Rarity.apply(d, d.min()), Rarity.apply(d, d.max())), true));
+			out.add(new Line(Tr.t("Charges"), d.maxCharges + "", false));
 		} else if (item instanceof Wand) {
-			out.add(new Line("Varinha", "não dá dano direto", false));
-			out.add(new Line("Cargas", ((Wand) item).maxCharges + "", false));
+			out.add(new Line(Tr.t("Wand"), Tr.t("no direct damage"), false));
+			out.add(new Line(Tr.t("Charges"), ((Wand) item).maxCharges + "", false));
 		} else if (item instanceof Fists) {
-			out.add(new Line("Poderes", "dano de cada poder", false));
+			out.add(new Line(Tr.t("Powers"), Tr.t("damage of each power"), false));
 			out.add(new Line(grade, pct(m), false));
 		} else if (item instanceof MeleeWeapon) {
 			MeleeWeapon w = (MeleeWeapon) item;
 			int a = w.augment.damageFactor(w.min()), b = w.augment.damageFactor(w.max());
-			out.add(new Line("Arma (tier " + w.tier + ", +" + w.buffedLvl() + ")", range(a, b), false));
-			if (w.sharpened) out.add(new Line("Afiada", "mínimo = metade", false));
+			out.add(new Line(Tr.t("Weapon (tier ") + w.tier + ", +" + w.buffedLvl() + ")", range(a, b), false));
+			if (w.sharpened) out.add(new Line(Tr.t("Sharpened"), Tr.t("minimum = half"), false));
 			int ex = hero.STR() - w.STRReq();
 			if (ex > 0) {
-				out.add(new Line("Força sobrando (" + hero.STR() + " de " + w.STRReq() + ")", "+0 a +" + ex, false));
+				out.add(new Line(Tr.t("Excess strength (") + hero.STR() + Tr.t(" of ") + w.STRReq() + ")", Tr.t("+0 to +") + ex, false));
 				b += ex;
 			} else if (ex < 0) {
-				out.add(new Line("Pesada (" + hero.STR() + " de " + w.STRReq() + ")", "erra mais", false));
+				out.add(new Line(Tr.t("Too heavy (") + hero.STR() + Tr.t(" of ") + w.STRReq() + ")", Tr.t("misses more often"), false));
 			}
 			out.add(new Line(grade, pct(m), false));
-			out.add(new Line("Dano por golpe", range(Math.round(a * m), Math.round(b * m)), true));
-			if (w.enchantment != null && w.isIdentified()) out.add(new Line("Encantamento", w.enchantment.name(), false));
-			if (item.rarity >= 2) out.add(new Line("Poder (" + (item.rarity == 2 ? 25 : 50) + "%)", Rarity.powerText(item), false));
+			out.add(new Line(Tr.t("Damage per hit"), range(Math.round(a * m), Math.round(b * m)), true));
+			if (w.enchantment != null && w.isIdentified()) out.add(new Line(Tr.t("Enchantment"), w.enchantment.name(), false));
+			if (item.rarity >= 2) out.add(new Line(Tr.t("Power (") + (item.rarity == 2 ? 25 : 50) + "%)", Rarity.powerText(item), false));
 		} else if (item instanceof Armor) {
 			Armor arm = (Armor) item;
-			out.add(new Line("Armadura (tier " + arm.tier + ", +" + arm.buffedLvl() + ")", range(arm.DRMin(), arm.DRMax()), false));
+			out.add(new Line(Tr.t("Armor (tier ") + arm.tier + ", +" + arm.buffedLvl() + ")", range(arm.DRMin(), arm.DRMax()), false));
 			out.add(new Line(grade, pct(m), false));
-			out.add(new Line("Bloqueia por golpe", range(Math.round(arm.DRMin() * m), Math.round(arm.DRMax() * m)), true));
-			if (item.rarity >= 2) out.add(new Line("Poder (" + (item.rarity == 2 ? 25 : 50) + "%)", Rarity.powerText(item), false));
+			out.add(new Line(Tr.t("Blocks per hit"), range(Math.round(arm.DRMin() * m), Math.round(arm.DRMax() * m)), true));
+			if (item.rarity >= 2) out.add(new Line(Tr.t("Power (") + (item.rarity == 2 ? 25 : 50) + "%)", Rarity.powerText(item), false));
 		}
 		return out;
 	}
@@ -211,7 +212,7 @@ public class Forja {
 	public static String info(Item item) {
 		if (!Rarity.gradable(item) || Dungeon.hero == null || !item.isIdentified()) return Rarity.info(item);
 		StringBuilder sb = new StringBuilder(Rarity.info(item));
-		sb.append("\n\nDe onde vem o ").append(item instanceof Armor ? "bloqueio" : "dano").append(":");
+		sb.append(Tr.t("\n\nWhere it comes from: ")).append(item instanceof Armor ? Tr.t("blocking") : Tr.t("damage##forja")).append(":");
 		for (Line l : explain(Dungeon.hero, item)) sb.append("\n- ").append(l.label).append(": ").append(l.value);
 		return sb.toString();
 	}

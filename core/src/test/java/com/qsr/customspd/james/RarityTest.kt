@@ -33,6 +33,6 @@ class RarityTest {
     fun titlesByGrade() {
         assertEquals("Espada", Rarity.title(item(0), "Espada"))
         assertEquals("Espada [Raro]", Rarity.title(item(1), "Espada"))
-        assertEquals("Lâmina dos Reis (Espada)", Rarity.title(item(3), "Espada"))
+        assertEquals("Blade of Kings (Espada)", Rarity.title(item(3), "Espada"))
     }
 }

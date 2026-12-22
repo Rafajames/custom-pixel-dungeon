@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Assets;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.items.Item;
@@ -70,17 +71,17 @@ public class WndShop extends Window {
 		title.setRect(0, 0, WIDTH, 0);
 		add(title);
 
-		RenderedTextBlock gold = PixelScene.renderTextBlock("Seu ouro: " + Dungeon.gold, 6);
+		RenderedTextBlock gold = PixelScene.renderTextBlock(Tr.t("Your gold: ") + Dungeon.gold, 6);
 		gold.hardlight(0xFFE680);
 		gold.setPos(0, title.bottom() + 2);
 		add(gold);
 
 		float top = gold.bottom() + 3;
-		RedButton buyTab = new RedButton("Comprar", 7);
+		RedButton buyTab = new RedButton(Tr.t("Buy"), 7);
 		buyTab.textColor(TITLE_COLOR);
 		buyTab.setRect(0, top, WIDTH / 2f - 1, 14);
 		add(buyTab);
-		RedButton sellTab = new RedButton("Vender", 7) {
+		RedButton sellTab = new RedButton(Tr.t("Sell"), 7) {
 			@Override
 			protected void onClick() {
 				hide();
@@ -96,7 +97,7 @@ public class WndShop extends Window {
 		final int pg = Math.min(page, pages - 1);
 
 		if (list.isEmpty()) {
-			RenderedTextBlock none = PixelScene.renderTextBlock("Não tem mais nada para vender.", 6);
+			RenderedTextBlock none = PixelScene.renderTextBlock(Tr.t("You have nothing left to sell."), 6);
 			none.maxWidth(WIDTH);
 			none.setPos(0, top + 4);
 			add(none);
@@ -152,23 +153,23 @@ public class WndShop extends Window {
 			String d = e.item.desc();
 			if (d.length() > 180) d = d.substring(0, 177) + "...";
 			RenderedTextBlock info = PixelScene.renderTextBlock(6);
-			info.text("_" + e.item.title() + "_ - " + e.price + " ouro" + (e.exclusive ? "\nExclusivo do mercador viajante." : "") + "\n" + d);
+			info.text("_" + e.item.title() + "_ - " + e.price + Tr.t(" gold##ouro") + (e.exclusive ? Tr.t("\nExclusive to the traveling merchant.") : "") + "\n" + d);
 			info.maxWidth(WIDTH);
 			info.setPos(0, top + 2);
 			add(info);
 			top = info.bottom() + 3;
-			RedButton buy = new RedButton("Comprar por " + e.price, 7) {
+			RedButton buy = new RedButton(Tr.t("Buy for ") + e.price, 7) {
 				@Override
 				protected void onClick() {
 					if (Dungeon.gold < e.price) {
-						GLog.w("Ouro insuficiente.");
+						GLog.w(Tr.t("Not enough gold."));
 						return;
 					}
 					Dungeon.gold -= e.price;
 					e.bought.run();
 					if (!e.item.collect()) Dungeon.level.drop(e.item, Dungeon.hero.pos).sprite.drop();
 					Sample.INSTANCE.play(Assets.Sounds.GOLD);
-					GLog.p("Você comprou: " + e.item.title());
+					GLog.p(Tr.t("You bought: ") + e.item.title());
 					Item.updateQuickslot();
 					hide();
 					GameScene.show(new WndShop(shop, pg, -1));
@@ -184,7 +185,7 @@ public class WndShop extends Window {
 			final int value = Math.max(1, e.price / (5 * regionMultiplier()));
 			if (thievery != null && !thievery.isCursed() && thievery.chargesToUse(value) > 0) {
 				int chance = Math.min(100, Math.round(thievery.stealChance(value) * 100));
-				RedButton steal = new RedButton("Roubar: " + chance + "% (" + thievery.chargesToUse(value) + " cargas)", 7) {
+				RedButton steal = new RedButton(Tr.t("Steal: ") + chance + "% (" + thievery.chargesToUse(value) + Tr.t(" charges)"), 7) {
 					@Override
 					protected void onClick() {
 						hide();
@@ -194,7 +195,7 @@ public class WndShop extends Window {
 							Item.updateQuickslot();
 							GameScene.show(new WndShop(shop, pg, -1));
 						} else {
-							GLog.n("Pego roubando! O vendedor foge com as coisas dele.");
+							GLog.n(Tr.t("Caught stealing! The seller runs away with their goods."));
 							shop.caught();
 						}
 					}
@@ -204,7 +205,7 @@ public class WndShop extends Window {
 				top = steal.bottom();
 			}
 		} else {
-			RenderedTextBlock hint = PixelScene.renderTextBlock("Toque num item para ver e comprar.", 6);
+			RenderedTextBlock hint = PixelScene.renderTextBlock(Tr.t("Tap an item to see it and buy it."), 6);
 			hint.maxWidth(WIDTH);
 			hint.setPos(0, top + 2);
 			add(hint);

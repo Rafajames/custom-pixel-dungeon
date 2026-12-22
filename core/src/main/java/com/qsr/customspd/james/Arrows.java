@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.actors.hero.Hero;
 import com.qsr.customspd.assets.GeneralAsset;
 import com.qsr.customspd.items.Item;
@@ -21,9 +22,9 @@ public class Arrows extends Item {
 
 	public Arrows(int amount) { quantity = amount; }
 
-	@Override public String name() { return "Virotes"; }
+	@Override public String name() { return Tr.t("Bolts"); }
 	@Override public String desc() {
-		return "Virotes de besta, curtos e pesados, feitos pelos anões. Passam sozinhos para a Aljava de Virotes quando há espaço nela. Cada poder da besta gasta um virote da aljava; o tiro comum não gasta.";
+		return Tr.t("Short, heavy crossbow bolts made by dwarves. They move to the Bolt Quiver by themselves when it has room. Each crossbow power spends one bolt from the quiver; the regular shot spends none.");
 	}
 	@Override public boolean isUpgradable() { return false; }
 	@Override public boolean isIdentified() { return true; }

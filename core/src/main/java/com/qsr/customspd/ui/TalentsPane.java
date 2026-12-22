@@ -21,6 +21,7 @@
 
 package com.qsr.customspd.ui;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Badges;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.hero.HeroSubClass;
@@ -108,10 +109,10 @@ public class TalentsPane extends ScrollPane {
 			blockText = PixelScene.renderTextBlock(Messages.get(this, "unlock_tier4"), 6);
 			content.add(blockText);
 		} else if (tiersAvailable == 4 && mode != TalentButton.Mode.INFO) {
-			blockText = PixelScene.renderTextBlock("Alcance o nível 30 para liberar a faixa Lendária.", 6);
+			blockText = PixelScene.renderTextBlock(Tr.t("Reach level 30 to unlock the Legendary tier."), 6);
 			content.add(blockText);
 		} else if (tiersAvailable == 5 && mode != TalentButton.Mode.INFO) {
-			blockText = PixelScene.renderTextBlock("Alcance o nível 40 para liberar a faixa Mítica.", 6);
+			blockText = PixelScene.renderTextBlock(Tr.t("Reach level 40 to unlock the Mythic tier."), 6);
 			content.add(blockText);
 		} else {
 			blockText = null;

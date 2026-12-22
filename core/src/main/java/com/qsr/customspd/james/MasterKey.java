@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.actors.buffs.MagicImmune;
 import com.qsr.customspd.actors.hero.Hero;
 import com.qsr.customspd.assets.GeneralAsset;
@@ -23,16 +24,14 @@ public class MasterKey extends Artifact {
 		defaultAction = null;
 	}
 
-	@Override public String name() { return "Chave Esqueleto"; }
+	@Override public String name() { return Tr.t("Skeleton Key"); }
 
 	@Override
 	public String desc() {
-		String text = "Uma chave velha feita de osso que se molda a qualquer fechadura. "
-				+ "Com ela equipada, portas trancadas e baús dourados ou de cristal se abrem mesmo sem a chave do andar, "
-				+ "gastando uma carga. As cargas voltam com o tempo.";
+		String text = Tr.t("An old bone key that molds itself to any lock. While it is equipped, locked doors and golden or crystal chests open even without the floor's key, spending one charge. Charges return over time.");
 		if (isEquipped(com.qsr.customspd.Dungeon.hero)) {
-			text += "\n\nCargas: " + charge + "/" + chargeCap + ".";
-			if (cursed) text += " Amaldiçoada, ela não funciona.";
+			text += Tr.t("\n\nCharges: ") + charge + "/" + chargeCap + ".";
+			if (cursed) text += Tr.t(" It doesn't work while cursed.");
 		}
 		return text;
 	}
@@ -65,9 +64,9 @@ public class MasterKey extends Artifact {
 		if (++key.exp >= 2 + key.level() && key.level() < key.levelCap) {
 			key.exp = 0;
 			key.upgrade();
-			GLog.p("A Chave Esqueleto ficou mais forte!");
+			GLog.p(Tr.t("The Skeleton Key grew stronger!"));
 		}
-		GLog.i("A Chave Esqueleto abriu a fechadura (" + key.charge + "/" + key.chargeCap + ").");
+		GLog.i(Tr.t("The Skeleton Key opened the lock (") + key.charge + "/" + key.chargeCap + ").");
 		updateQuickslot();
 		return true;
 	}

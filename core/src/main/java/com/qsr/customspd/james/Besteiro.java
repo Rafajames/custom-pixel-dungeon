@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Assets;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Actor;
@@ -50,7 +51,7 @@ public final class Besteiro {
 	/** ao escolher a subclasse */
 	public static void onChoose(Hero hero) {
 		if (sentinela(hero)) Buff.affect(hero, Watch.class);
-		if (subPower(hero) >= 0) GLog.p("Poder novo na besta: " + Fists.title(subPower(hero)) + ".");
+		if (subPower(hero) >= 0) GLog.p(Tr.t("New crossbow power: ##besteiro") + Fists.title(subPower(hero)) + ".");
 	}
 
 	static Watch watch(Hero hero) {
@@ -101,7 +102,7 @@ public final class Besteiro {
 		int falcon = hero.pointsInTalent(Talent.SC_MARKSMAN_3);
 		if (falcon > 0 && target instanceof Mob && ((Mob) target).surprisedBy(hero, false)) {
 			f += falcon == 3 ? 1f : 0.3f * falcon;
-			if (target.sprite != null) target.sprite.showStatus(0xFFDD44, "Crítico!");
+			if (target.sprite != null) target.sprite.showStatus(0xFFDD44, Tr.t("Critical!"));
 		}
 		if (hero.buff(Vigil.class) != null) f *= 2f;
 		return Math.round(dmg * f);
@@ -112,7 +113,7 @@ public final class Besteiro {
 		int pts = artifice(hero) ? hero.pointsInTalent(Talent.SC_HUNTER_2) : 0;
 		if (pts == 0 || target == null || !target.isAlive() || Random.Int(10) >= pts) return;
 		Fx.burst(target.pos, 0xC08A3C, 10);
-		if (target.sprite != null) target.sprite.showStatus(0xC08A3C, "Repetição!");
+		if (target.sprite != null) target.sprite.showStatus(0xC08A3C, Tr.t("Repeat!"));
 		target.damage(Math.max(1, damage), hero);
 	}
 
@@ -128,7 +129,7 @@ public final class Besteiro {
 		int pts = artifice(hero) ? hero.pointsInTalent(Talent.SC_HUNTER_1) : 0;
 		if (pts > 0 && Random.Int(100) < 15 * pts) {
 			Arrows.give(hero, 1);
-			if (hero.sprite != null) hero.sprite.showStatus(0xC08A3C, "Virote recuperado");
+			if (hero.sprite != null) hero.sprite.showStatus(0xC08A3C, Tr.t("Bolt recovered"));
 		}
 	}
 
@@ -145,9 +146,9 @@ public final class Besteiro {
 		Buff.affect(hero, Vigil.class);
 		hero.sprite.operate(hero.pos);
 		Fx.ring(hero.pos, 0x66EE88, 2f);
-		hero.sprite.showStatus(0x66EE88, "Vigília");
+		hero.sprite.showStatus(0x66EE88, Tr.t("Vigil"));
 		Sample.INSTANCE.play(Assets.Sounds.READ);
-		GLog.p("Vigília: enquanto você não se mexer, cada tiro comum causa o dobro.");
+		GLog.p(Tr.t("Vigil: as long as you don't move, every regular shot deals double damage."));
 		core.finish(hero, VIGILIA, 1f);
 		Dungeon.observe();
 		GameScene.updateFog();
@@ -157,7 +158,7 @@ public final class Besteiro {
 	static void tower(Fists core, Hero hero, int cell) {
 		if (!Dungeon.level.passable[cell] || Dungeon.level.pit[cell] || Actor.findChar(cell) != null
 				|| Dungeon.level.distance(hero.pos, cell) > 3) {
-			GLog.w("Escolha uma casa livre a até 3 casas de você.");
+			GLog.w(Tr.t("Choose a free tile up to 3 tiles away from you."));
 			return;
 		}
 		Turret old = hero.buff(Turret.class);
@@ -229,12 +230,12 @@ public final class Besteiro {
 
 		@Override
 		public String name() {
-			return "Vigília";
+			return Tr.t("Vigil");
 		}
 
 		@Override
 		public String desc() {
-			return "Parado, você enxerga 4 casas mais longe, vê inimigos no escuro ainda mais longe e cada tiro comum causa o dobro de dano. Acaba quando você se mexer.";
+			return Tr.t("While standing still, you see 4 tiles farther, spot enemies in the dark even farther away, and every regular shot deals double damage. Ends when you move.");
 		}
 	}
 
@@ -311,12 +312,12 @@ public final class Besteiro {
 
 		@Override
 		public String name() {
-			return "Torre de Besta";
+			return Tr.t("Crossbow Turret");
 		}
 
 		@Override
 		public String desc() {
-			return "Sua besta no chão atira sozinha no inimigo mais perto a até 6 casas. Turnos restantes: " + left + ".";
+			return Tr.t("Your crossbow on the ground shoots the nearest enemy within 6 tiles by itself. Turns remaining: ") + left + ".";
 		}
 
 		@Override

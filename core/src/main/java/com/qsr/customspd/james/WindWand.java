@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Assets;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Actor;
@@ -52,11 +53,9 @@ public class WindWand extends Staves.Base {
 	public static final int[] AIR = {0xFFFFFF, 0xE6FFF8, 0xBFEDE0, 0x8FD9C4};
 	public static final int MINT = 0x8FE6CF;
 
-	String label() { return "Varinha do Vento"; }
+	String label() { return Tr.t("Wand of Wind"); }
 	String text() {
-		return "Solta uma nuvem grossa de vento que voa até o primeiro inimigo e o atravessa. "
-				+ "Com fogo no alvo, o vento o faz queimar; na água, o borrifo apaga o fogo e cega um instante. "
-				+ "O vento carrega gás, fumaça e vapor para a frente e aviva as chamas pelo caminho.";
+		return Tr.t("Releases a thick cloud of wind that flies to the first enemy and passes through it. If the target is on fire, the wind makes it burn; in water, the spray puts out the fire and blinds for a moment. The wind carries gas, smoke and steam forward and fans the flames along the way.");
 	}
 
 	@Override public int min(int lvl) { return 2 + lvl; }

@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Actor;
 import com.qsr.customspd.actors.Char;
@@ -55,8 +56,8 @@ public class SpectralDouble extends MirrorImage {
 		return super.act();
 	}
 
-	@Override public String name() { return "Duplo Espectral"; }
-	@Override public String description() { return "Um reflexo seu que atrai a atenção dos inimigos."; }
+	@Override public String name() { return Tr.t("Spectral Double"); }
+	@Override public String description() { return Tr.t("A reflection of you that draws the enemies' attention."); }
 
 	@Override
 	public CharSprite sprite() {

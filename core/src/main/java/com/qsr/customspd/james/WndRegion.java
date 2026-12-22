@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.assets.Asset;
 import com.qsr.customspd.assets.GeneralAsset;
@@ -55,7 +56,7 @@ public class WndRegion extends MapWnd {
 				mapW = mapH / aspect;
 			}
 		}
-		title("REGIÃO " + (region + 1), landscape ? (int) mapW : width);
+		title(Tr.t("REGION ") + (region + 1), landscape ? (int) mapW : width);
 		map(crop[0], crop[1], crop[2], crop[3], landscape ? 0 : (width - mapW) / 2f, top, mapW, mapH, false);
 
 		//caminho: povoado -> 1 -> 2 -> ...
@@ -77,13 +78,13 @@ public class WndRegion extends MapWnd {
 		float px = landscape ? mapW + 6 : 0, pw = landscape ? width - px : width;
 		float y = landscape ? top : top + mapH + 3;
 
-		RenderedTextBlock name = PixelScene.renderTextBlock(Regions.NAMES[region], 8);
+		RenderedTextBlock name = PixelScene.renderTextBlock(Tr.t(Regions.NAMES[region]), 8);
 		name.hardlight(TITLE_COLOR);
 		name.maxWidth((int) pw);
 		name.setPos(px, y);
 		add(name);
 		y = name.bottom() + 1;
-		RenderedTextBlock town = PixelScene.renderTextBlock((region == 0 ? "Vila inicial" : Regions.TOWNS[region] + " de " + Towns.NAMES[region]) + " · escolha o destino", 6);
+		RenderedTextBlock town = PixelScene.renderTextBlock((region == 0 ? Tr.t("Starting village") : Tr.t(Regions.TOWNS[region]) + Tr.t(" of ") + Tr.t(Towns.NAMES[region])) + Tr.t(" · choose your destination"), 6);
 		town.hardlight(0xBBBBBB);
 		town.maxWidth((int) pw);
 		town.setPos(px, y);
@@ -92,7 +93,7 @@ public class WndRegion extends MapWnd {
 
 		//o povoado da região (a vila inicial na Região 1)
 		final boolean here = Towns.KEYS[region].equals(Dungeon.levelName);
-		RedButton home = new RedButton("Povoado: " + Towns.NAMES[region], 7) {
+		RedButton home = new RedButton(Tr.t("Town: ") + Tr.t(Towns.NAMES[region]), 7) {
 			@Override
 			protected void onClick() {
 				if (walking()) return;
@@ -111,7 +112,7 @@ public class WndRegion extends MapWnd {
 		for (int m = 0; m < count; m++) {
 			final int index = m;
 			boolean open = Regions.miniOpen(region, m);
-			RedButton row = new RedButton((m + 1) + ". " + Regions.MINI[region][m], 7) {
+			RedButton row = new RedButton((m + 1) + ". " + Tr.t(Regions.MINI[region][m]), 7) {
 				@Override
 				protected void onClick() {
 					choose(index);
@@ -138,7 +139,7 @@ public class WndRegion extends MapWnd {
 		}
 		y += 2;
 
-		back = new RedButton("Voltar", 7) {
+		back = new RedButton(Tr.t("Back"), 7) {
 			@Override
 			protected void onClick() {
 				hide();
@@ -179,7 +180,7 @@ public class WndRegion extends MapWnd {
 		chosen = m;
 		for (int i = 0; i < rows.size(); i++) rows.get(i).textColor(i == m ? TITLE_COLOR : 0xFFFFFF);
 		select(Regions.MINI_AT[region][m]);
-		go.text("Ir para " + Regions.MINI[region][m] + " (andar " + target(m) + ")");
+		go.text(Tr.t("Go to ") + Tr.t(Regions.MINI[region][m]) + Tr.t(" (floor ") + target(m) + ")");
 	}
 
 	/** primeiro andar da mini região; se o herói já desceu mais nela, o andar mais fundo alcançado */

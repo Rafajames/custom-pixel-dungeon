@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Actor;
 import com.qsr.customspd.actors.hero.Hero;
@@ -42,7 +43,7 @@ public class TeleportRune extends Item {
 			used = 0;
 			max++;
 			charges++;
-			GLog.p("A runa agora guarda " + max + " cargas.");
+			GLog.p(Tr.t("The rune now holds ") + max + Tr.t(" charges."));
 		}
 		updateQuickslot();
 	}
@@ -106,14 +107,13 @@ public class TeleportRune extends Item {
 		cursedKnown = true;
 	}
 
-	@Override public String name() { return "Runa de Teleporte"; }
-	@Override public String desc() { return "Toque nela e escolha qualquer lugar que você já conheça. Cada teleporte gasta 1 carga, que volta com o tempo."
-			+ "\n\nCargas: " + charges + " de " + max + ". Quanto mais usada, mais cargas guarda (até " + LIMIT + ")."; }
+	@Override public String name() { return Tr.t("Teleport Rune"); }
+	@Override public String desc() { return Tr.t("Tap it and choose any place you already know. Each teleport spends 1 charge, which returns over time.\n\nCharges: ") + charges + Tr.t(" of ") + max + Tr.t(". The more it is used, the more charges it holds (up to ") + LIMIT + ")."; }
 	@Override public boolean isUpgradable() { return false; }
 	@Override public boolean isIdentified() { return true; }
 	@Override public ItemSprite.Glowing glowing() { return new ItemSprite.Glowing(0xFFFFFF, 3f); }
 	@Override public String actionName(String action, Hero hero) {
-		return AC_USE.equals(action) ? "TELEPORTAR" : super.actionName(action, hero);
+		return AC_USE.equals(action) ? Tr.t("TELEPORT") : super.actionName(action, hero);
 	}
 
 	@Override
@@ -128,7 +128,7 @@ public class TeleportRune extends Item {
 		super.execute(hero, action);
 		if (!AC_USE.equals(action)) return;
 		if (charges <= 0) {
-			GLog.w("A runa está sem cargas.");
+			GLog.w(Tr.t("The rune is out of charges."));
 			return;
 		}
 		GameScene.selectCell(new CellSelector.Listener() {
@@ -137,7 +137,7 @@ public class TeleportRune extends Item {
 				if (cell == null) return;
 				boolean known = Dungeon.level.visited[cell] || Dungeon.level.mapped[cell];
 				if (!known || !Dungeon.level.passable[cell] || Actor.findChar(cell) != null){
-					GLog.w("Escolha um lugar livre que você já conheça.");
+					GLog.w(Tr.t("Choose a free spot that you already know."));
 					return;
 				}
 				teleport(hero, cell);
@@ -146,7 +146,7 @@ public class TeleportRune extends Item {
 
 			@Override
 			public String prompt() {
-				return "Teleportar para onde?";
+				return Tr.t("Teleport where?");
 			}
 		});
 	}

@@ -16,6 +16,7 @@ Projeto: Custom Pixel Dungeon, jogo Android do James (repo `Rafajames/custom-pix
 - **Só o `main` publica o APK** (release `latest`, que o botão de atualizar do app usa). Não mude o nome do
   release nem de `pixel-james.apk`, nem o pacote `com.qsr.customspd`: isso quebra a atualização. Pergunte antes.
 - **Não existem saves antigos.** Não escreva código de compatibilidade de save.
+- **Texto do jogo: base em inglês + tradução em português**, sempre os dois. Como fazer: `docs/notas/idiomas.md`.
 - **O Clérigo não é do James:** fica igual ao do Shattered.
 - **Antes de encerrar, rode `bash scripts/check.sh`** (um hook também roda sozinho). É rápido e pega erro de
   script, JSON e link quebrado nas notas. Os testes Java rodam no CI, porque a nuvem não alcança o Maven.

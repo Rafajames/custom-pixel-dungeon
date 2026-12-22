@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Assets;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Actor;
@@ -23,10 +24,10 @@ public class Staves {
 		abstract void hit(Char ch);
 
 		@Override public String name() { return label(); }
-		@Override public String desc() { return text() + "\n\n" + StaffSpecial.INFO; }
+		@Override public String desc() { return text() + "\n\n" + Tr.t(StaffSpecial.INFO); }
 		@Override public String statsDesc() {
 			int lvl = levelKnown ? buffedLvl() : 0;
-			return "Dano: " + Rarity.apply(this, min(lvl)) + " a " + Rarity.apply(this, max(lvl)) + ".";
+			return Tr.t("Damage: ") + Rarity.apply(this, min(lvl)) + Tr.t(" to ") + Rarity.apply(this, max(lvl)) + ".";
 		}
 		@Override public int min(int lvl) { return 3 + lvl; }
 		@Override public int max(int lvl) { return 9 + 3 * lvl; }
@@ -50,8 +51,8 @@ public class Staves {
 
 	public static class Meteor extends Base {
 		{ image = GeneralAsset.JAMES_STAFF_METEOR; }
-		String label() { return "Cajado do meteoro"; }
-		String text()  { return "Derruba um meteoro: fere o alvo e os inimigos ao redor."; }
+		String label() { return Tr.t("Meteor staff"); }
+		String text()  { return Tr.t("Brings down a meteor: wounds the target and the enemies around it."); }
 
 		@Override
 		public void onZap(Ballistica bolt) {
@@ -71,8 +72,8 @@ public class Staves {
 
 	public static class Vampire extends Base {
 		{ image = GeneralAsset.JAMES_STAFF_VAMPIRE; }
-		String label() { return "Varinha Vampírica"; }
-		String text()  { return "Fere o alvo e devolve parte do dano como vida."; }
+		String label() { return Tr.t("Vampiric Wand"); }
+		String text()  { return Tr.t("Wounds the target and returns part of the damage as health."); }
 
 		void hit(Char ch) {
 			int dmg = damageRoll();
@@ -88,8 +89,8 @@ public class Staves {
 
 	public static class Storm extends Base {
 		{ image = GeneralAsset.JAMES_STAFF_STORM; }
-		String label() { return "Cajado da tempestade"; }
-		String text()  { return "O raio atinge o alvo, salta para quem está perto e pode atordoar."; }
+		String label() { return Tr.t("Storm staff"); }
+		String text()  { return Tr.t("Lightning strikes the target, jumps to those nearby and can stun."); }
 
 		@Override public int max(int lvl) { return 8 + 2 * lvl; }
 
@@ -104,10 +105,8 @@ public class Staves {
 
 	public static class Void extends Base {
 		{ image = GeneralAsset.JAMES_STAFF_VOID; }
-		String label() { return "Varinha do Vazio"; }
-		String text()  { return "Abre um vazio no alvo: puxa os inimigos de perto, que se chocam no centro "
-				+ "(mais dano quanto mais inimigos), e apaga a magia boa deles. No +10, com a varinha cheia, pode gastar 10 cargas para engolir uma porta trancada ou um baú com cadeado, deixando só a passagem e os itens. O buraco fica aberto "
-				+ "2 turnos, puxando quem chegar perto."; }
+		String label() { return Tr.t("Wand of the Void"); }
+		String text()  { return Tr.t("Opens a void on the target: pulls in nearby enemies, which collide at its center (more damage the more enemies there are), and erases their beneficial magic. At +10, with a full wand, it can spend 10 charges to swallow a locked door or a locked chest, leaving only the passage and the items. The hole stays open for 2 turns, pulling in anyone who gets close."); }
 
 		//mais forte que os outros cajados novos (pedido do James)
 		@Override public int min(int lvl) { return 4 + lvl; }

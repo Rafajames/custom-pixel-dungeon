@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Assets;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Char;
@@ -31,10 +32,9 @@ public class SalvageBench extends NPC {
 		properties.add(Property.IMMOVABLE);
 	}
 
-	@Override public String name() { return "Bancada de Desmonte"; }
+	@Override public String name() { return Tr.t("Dismantling Bench"); }
 	@Override public String description() {
-		return "Toque para desmontar itens que não usa, ou para abrir a forja. "
-				+ "Os fragmentos pagam a forja (subir o grau de armas, armaduras e varinhas); " + Fragments.PER_SCROLL + " deles podem ser trocados por um Pergaminho de Melhoria.";
+		return Tr.t("Tap to dismantle items you don't use, or to open the forge. Fragments pay for the forge (raising the grade of weapons, armor and wands); ") + Fragments.PER_SCROLL + Tr.t(" of them can be traded for a Scroll of Upgrade.");
 	}
 	@Override public int defenseSkill( Char enemy ) { return INFINITE_EVASION; }
 	@Override protected Char chooseEnemy() { return null; }
@@ -103,7 +103,7 @@ public class SalvageBench extends NPC {
 		com.watabou.noosa.Game.runOnRenderThread(new com.watabou.utils.Callback() {
 			@Override
 			public void call() {
-				GameScene.show(new WndOptions("Bancada", "O que você quer fazer?", "Desmontar", "Forja") {
+				GameScene.show(new WndOptions(Tr.t("Bench"), Tr.t("What do you want to do?"), Tr.t("Dismantle"), Tr.t("Forge")) {
 					@Override
 					protected void onSelect( int index ) {
 						if (index == 0) openSelector(hero);
@@ -117,7 +117,7 @@ public class SalvageBench extends NPC {
 
 	private static void openSelector( final Hero hero ) {
 		GameScene.selectItem(new WndBag.ItemSelector() {
-			@Override public String textPrompt() { return "Desmontar o quê?"; }
+			@Override public String textPrompt() { return Tr.t("Dismantle what?"); }
 			@Override public boolean itemSelectable( Item item ) { return canSalvage(item); }
 			@Override public void onSelect( Item item ) {
 				if (item != null) confirm(hero, item);
@@ -127,9 +127,9 @@ public class SalvageBench extends NPC {
 
 	private static void confirm( final Hero hero, final Item item ) {
 		final int value = value(item);
-		GameScene.show(new WndOptions("Desmontar " + item.name() + "?",
-				"O item será destruído e você recebe " + value + " fragmento(s).",
-				"Desmontar", "Cancelar") {
+		GameScene.show(new WndOptions(Tr.t("Dismantle ") + item.name() + "?",
+				Tr.t("The item will be destroyed and you receive ") + value + Tr.t(" fragment(s)."),
+				Tr.t("Dismantle"), Tr.t("Cancel")) {
 			@Override
 			protected void onSelect( int index ) {
 				//a lista volta sozinha; só fecha quando o jogador tocar fora
@@ -140,7 +140,7 @@ public class SalvageBench extends NPC {
 				item.detachAll(hero.belongings.backpack);
 				Sample.INSTANCE.play(Assets.Sounds.EVOKE);
 				hero.sprite.operate(hero.pos);
-				GLog.i("Você desmontou o item: +" + value + " fragmento(s).");
+				GLog.i(Tr.t("You dismantled the item: +") + value + Tr.t(" fragment(s)."));
 				Fragments.give(hero, value);
 				hero.spendAndNext(1f);
 				openSelector(hero);

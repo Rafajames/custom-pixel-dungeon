@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Assets;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Actor;
@@ -52,8 +53,8 @@ public class StoneWall extends NPC {
 	@Override public void damage(int dmg, Object src) {}
 	@Override public boolean add(Buff buff) { return false; }
 	@Override public boolean interact(Char c) { return true; }
-	@Override public String name() { return "Muralha de Pedra"; }
-	@Override public String description() { return "Pedras erguidas do chão. Bloqueiam a passagem por pouco tempo."; }
+	@Override public String name() { return Tr.t("Stone Wall"); }
+	@Override public String description() { return Tr.t("Stones raised from the ground. They block the way for a short time."); }
 
 	@Override
 	public CharSprite sprite() {

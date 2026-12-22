@@ -21,6 +21,7 @@
 
 package com.qsr.customspd.scenes;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.ShatteredPixelDungeon;
 import com.qsr.customspd.assets.Asset;
 import com.qsr.customspd.assets.GeneralAsset;
@@ -69,7 +70,7 @@ public class AboutScene extends PixelScene {
 		CreditsBlock james = new CreditsBlock(true, 0xB08AFF,
 			"Abyss Pixel Dungeon",
 			new Image(Asset.getAssetFilePath(GeneralAsset.JAMES_AVATAR)),
-			"Feito por: _Rafajames_\nBaseado no Custom Pixel Dungeon e no Shattered Pixel Dungeon",
+			Tr.t("Made by: _Rafajames_\nBased on Custom Pixel Dungeon and Shattered Pixel Dungeon"),
 			"github.com/Rafajames",
 			"https://github.com/Rafajames");
 		james.setRect((w - fullWidth)/2f, 6, fullWidth, 0);
@@ -296,7 +297,7 @@ public class AboutScene extends PixelScene {
 
 		//erros que o jogo registrou (erros.txt): dá para ver e apagar pelo celular
 		com.qsr.customspd.ui.RedButton btnErros = new com.qsr.customspd.ui.RedButton(
-				"Erros (" + com.watabou.utils.ErrorLog.total() + ")", 6) {
+				Tr.t("Errors (") + com.watabou.utils.ErrorLog.total() + ")", 6) {
 			@Override
 			protected void onClick() {
 				showErrors();
@@ -312,16 +313,16 @@ public class AboutScene extends PixelScene {
 		java.util.ArrayList<String> list = com.watabou.utils.ErrorLog.lastEntries(8);
 		StringBuilder t = new StringBuilder();
 		if (list.isEmpty()) {
-			t.append("Nenhum erro registrado.");
+			t.append(Tr.t("No errors recorded."));
 		} else {
-			t.append("Mais novos por último (arquivo erros.txt, na pasta dos saves):");
+			t.append(Tr.t("Newest last (file erros.txt, in the save folder):"));
 			for (String e : list) {
 				t.append("\n\n").append(e.length() > 140 ? e.substring(0, 140) + "..." : e);
 			}
 		}
 		final boolean any = !list.isEmpty();
 		ShatteredPixelDungeon.scene().addToFront(new com.qsr.customspd.windows.WndOptions(
-				"Erros registrados", t.toString(), any ? new String[]{"Apagar tudo", "Fechar"} : new String[]{"Fechar"}) {
+				Tr.t("Recorded errors"), t.toString(), any ? new String[]{Tr.t("Delete all"), Tr.t("Close")} : new String[]{Tr.t("Close")}) {
 			@Override
 			protected void onSelect(int index) {
 				if (any && index == 0) {

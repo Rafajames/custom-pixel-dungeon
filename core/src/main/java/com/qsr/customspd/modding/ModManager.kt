@@ -152,7 +152,7 @@ object ModManager {
             tmp.mkdirs()
             Archiver.unzip(bytes, tmp.file().absolutePath)
             val fresh = tmp.child(modName)
-            if (!fresh.isDirectory) throw java.io.IOException("O pacote do mod $modName não contém a pasta $modName")
+            if (!fresh.isDirectory) throw java.io.IOException("The mod package $modName doesn't contain the folder $modName")
             val installed = storage.child(modName)
             if (installed.exists()) installed.deleteDirectory()
             fresh.moveTo(installed)

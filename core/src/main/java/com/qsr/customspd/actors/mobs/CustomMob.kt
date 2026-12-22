@@ -20,6 +20,7 @@
  */
 package com.qsr.customspd.actors.mobs
 
+import com.qsr.customspd.messages.Tr
 import com.qsr.customspd.Dungeon
 import com.qsr.customspd.actors.Char
 import com.qsr.customspd.actors.buffs.Buff
@@ -196,7 +197,7 @@ class CustomMob : Mob {
         name = bundle.getString(NAME)
         if (name.isNullOrEmpty() || !JsonConfigRetriever.customMobExists(name!!)) {
             //mod desligado: antes isso travava o carregamento do save inteiro
-            ErrorLog.note("Inimigo de mod \"$name\" não existe mais (mod desligado?): tirado do save.")
+            ErrorLog.note(Tr.t("Modded enemy \"%s\" no longer exists (mod disabled?): removed from the save.", name))
             scheme = null
             return
         }

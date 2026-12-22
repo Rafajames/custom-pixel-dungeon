@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Assets;
 import com.qsr.customspd.windows.WndBag;
 import com.qsr.customspd.actors.buffs.Daze;
@@ -104,7 +105,7 @@ final class FighterPowers {
 		Fx.vortex(hero.pos, 0xFFEE88, 2f);
 		Camera.main.shake(4f, 0.5f);
 		Sample.INSTANCE.play(Assets.Sounds.CHARGEUP);
-		GLog.p("Aura Suprema! Mais dano e velocidade por 15 turnos.");
+		GLog.p(Tr.t("Supreme Aura! More damage and speed for 15 turns."));
 	}
 
 	static boolean choose(Fists core, Hero hero, int power){
@@ -122,7 +123,7 @@ final class FighterPowers {
 			Buff.prolong(hero, Counter.class, FighterTalents.counterTurns(hero));
 			Fx.ring(hero.pos, 0xFFAA33, 1.2f);
 			Sample.INSTANCE.play(Assets.Sounds.HIT_PARRY);
-			hero.sprite.showStatus(0xFFAA33, "Em guarda");
+			hero.sprite.showStatus(0xFFAA33, Tr.t("On guard"));
 			core.finish(hero, power, 1f);
 			return true;
 		}

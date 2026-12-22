@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.actors.Char;
 import com.qsr.customspd.actors.buffs.Buff;
 import com.qsr.customspd.actors.buffs.MagicImmune;
@@ -35,11 +36,11 @@ public class VampireArmor extends Armor {
 
 	@Override
 	public String name() {
-		String name = "Armadura Vampírica";
+		String name = Tr.t("Vampiric Armor");
 		return glyph != null && (cursedKnown || !glyph.curse()) ? glyph.name(name) : name;
 	}
 
-	@Override public String desc() { return "Parte dos golpes recebidos devolve vida a você."; }
+	@Override public String desc() { return Tr.t("Part of the hits you take returns health to you."); }
 
 	@Override
 	public ItemSprite.Glowing glowing() {

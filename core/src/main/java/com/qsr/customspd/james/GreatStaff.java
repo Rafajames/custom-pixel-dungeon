@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.hero.Hero;
 import com.qsr.customspd.assets.GeneralAsset;
@@ -41,14 +42,13 @@ public class GreatStaff extends MagesStaff {
 
 	@Override
 	public String name() {
-		String n = "Grande Cajado Arcano";
+		String n = Tr.t("Great Arcane Staff");
 		return enchantment != null && (cursedKnown || !enchantment.curse()) ? enchantment.name(n) : n;
 	}
 
 	@Override
 	public String desc() {
-		return "Um cajado longo de madeira escura com anéis de ouro, forjado pelo Ferreiro da aldeia. "
-				+ "A pedra na ponta amplifica a varinha guardada nele: ela ganha um nível e uma carga a mais.";
+		return Tr.t("A long staff of dark wood with gold rings, forged by the village Blacksmith. The stone at its tip amplifies the wand stored in it: the wand gains one level and one extra charge.");
 	}
 
 	/** troca o cajado do Mago pelo grande, mantendo varinha, nível e encantamento */

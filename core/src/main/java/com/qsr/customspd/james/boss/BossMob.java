@@ -1,5 +1,6 @@
 package com.qsr.customspd.james.boss;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Assets;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Actor;
@@ -92,7 +93,7 @@ public abstract class BossMob extends Mob {
 		if (dmg > 0 && !(src instanceof Hit)) {
 			float mul = takenMul(src);
 			if (mul <= 0) {
-				if (sprite != null) sprite.showStatus(CharSprite.NEUTRAL, "imune");
+				if (sprite != null) sprite.showStatus(CharSprite.NEUTRAL, Tr.t("immune"));
 				return;
 			}
 			dmg = Math.max(1, Math.round(dmg * mul));
@@ -107,14 +108,14 @@ public abstract class BossMob extends Mob {
 		if (!phase2 && HP <= (three ? HT * 2 / 3 : HT / 2)) {
 			phase2 = true;
 			phase = 2;
-			if (sprite != null) sprite.showStatus(CharSprite.NEGATIVE, "FÚRIA!");
+			if (sprite != null) sprite.showStatus(CharSprite.NEGATIVE, Tr.t("FURY!"));
 			String h = hint2();
 			if (h != null) GLog.w(h);
 			onPhase2();
 		}
 		if (three && phase == 2 && HP <= HT / 3) {
 			phase = 3;
-			if (sprite != null) sprite.showStatus(CharSprite.NEGATIVE, "FÚRIA!");
+			if (sprite != null) sprite.showStatus(CharSprite.NEGATIVE, Tr.t("FURY!"));
 			Camera.main.shake(3, 0.6f);
 			String h = hint3();
 			if (h != null) GLog.w(h);
@@ -215,7 +216,7 @@ public abstract class BossMob extends Mob {
 				ch.damage(Math.round(damageRoll() * mul), new Hit());
 				if (ch == Dungeon.hero && !ch.isAlive()) {
 					Dungeon.fail(getClass());
-					GLog.n("Você foi derrotado por " + name() + ".");
+					GLog.n(Tr.t("You were defeated by ") + name() + ".");
 				}
 			}
 		}

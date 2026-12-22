@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.actors.Char;
 import com.qsr.customspd.scenes.GameScene;
 import com.qsr.customspd.tiles.DungeonTilemap;
@@ -395,7 +396,7 @@ public class Fx {
 	public static void bossEntrance(Char boss){
 		Camera.main.shake(3f, 0.4f);
 		GameScene.flash(0x660011, false);
-		if (boss.sprite != null) boss.sprite.showStatus(0xFF4444, "Mini-chefe!");
+		if (boss.sprite != null) boss.sprite.showStatus(0xFF4444, Tr.t("Mini-boss!"));
 		burst(boss.pos, 0x8A0A1A, 20);
 		ring(boss.pos, 0xAA1122, 1.5f);
 	}
