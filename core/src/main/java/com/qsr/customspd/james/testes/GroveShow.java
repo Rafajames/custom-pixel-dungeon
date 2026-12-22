@@ -12,6 +12,7 @@ import com.qsr.customspd.actors.hero.Talent;
 import com.qsr.customspd.actors.mobs.Mob;
 import com.qsr.customspd.items.Heap;
 import com.qsr.customspd.items.KingsCrown;
+import com.qsr.customspd.items.rings.RingOfAccuracy;
 import com.qsr.customspd.james.Cheats;
 import com.qsr.customspd.james.ElementalForm;
 import com.qsr.customspd.james.Grove;
@@ -114,13 +115,18 @@ public class GroveShow {
 		return ++here;
 	}
 
-	/** a coroa recusa a Druida; ela vira Elemental no nível 25 e leva 3 sementes */
+	/** a coroa recusa a Druida; ela vira Elemental no nível 33 e leva 3 sementes */
 	private static void start(Hero hero) {
 		if (frame == 1) {
 			hero.subClass = ElementalForm.SUBCLASS;
 			Talent.initSubclassTalents(hero);
-			hero.lvl = 25;
-			hero.updateHT(true);
+			//o nível de quem chega no andar 82 (perto do 33); subir de nível de verdade aumenta o acerto
+			while (hero.lvl < 33) hero.earnExp(hero.maxExp() - hero.exp, GroveShow.class);
+			//anel de precisão: a aranha desvia muito, e a vitrine precisa acertar para caber no vídeo
+			RingOfAccuracy ring = new RingOfAccuracy();
+			ring.upgrade(8);
+			ring.identify();
+			ring.doEquip(hero);
 			new Firebloom.Seed().collect();
 			new Icecap.Seed().collect();
 			new Sungrass.Seed().collect();

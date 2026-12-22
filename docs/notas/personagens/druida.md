@@ -105,7 +105,7 @@
   Missão: **Anciã do Bosque** em Camulodun (letra `A` no mapa do povoado, só para a Druida) → passagem de raízes
   (porta) numa parede do 4º andar da Cidade (andar 82) → fase à parte `Bosque` (`levels/Bosque.java`, tileset da
   floresta, entrada no dungeon.json, profundidade 19, aranhas) → jogar 3 sementes DIFERENTES nas 3 covas: brotam
-  mudas (vida = vida da Druida); 2 aranhas no turno 0 e 2 no 5 vão comê-las; 10 turnos com as 3 vivas = Semente
+  mudas (vida = 2x a da Druida, mordida tira metade); 1 aranha no turno 0, 1 no 3 e 2 no 6 vão comê-las; 10 turnos com as 3 vivas = Semente
   Ancestral no centro; muda morta = recomeça. A escada da clareira volta para a passagem. Vitrine `bosque`
   (`james/testes/GroveShow.java`, a Druida mata com um golpe para caber no vídeo).
 
