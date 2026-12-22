@@ -48,7 +48,7 @@ public class GroveShow {
 	public static final boolean ON = "bosque".equals(System.getenv("JAMES_VITRINE"));
 
 	private static final int ZOOM = 2;
-	private static int phase = 0, frame = 0, here = 0, total = 0, shots = 0, seeds = 0, absorbAt = -1;
+	private static int phase = 0, frame = 0, here = 0, total = 0, shots = 0, seeds = 0, absorbAt = -1, nextThrow = 0;
 	private static boolean started = false, told = false, picking = false;
 	private static String dir;
 	private static Window wnd;
@@ -199,15 +199,25 @@ public class GroveShow {
 		Grove.State s = Grove.state(hero);
 		if (h == 20) {
 			closeAll();
+			//câmera parada no meio da clareira, sem a interface por cima
+			PixelScene.uiCamera.visible = false;
 			HeroSprite.followCamera = false;
 			Camera.main.zoom(ZOOM);
+			Camera.main.setCenterOffset(0, 0);
 			Camera.main.snapTo(Bosque.W * DungeonTilemap.SIZE / 2f, Bosque.H * DungeonTilemap.SIZE / 2f);
 			caption("clareira");
 		}
 		if (h < 20) return;
+		//anda até o meio do círculo: da entrada, a pedra da frente tapa a cova de cima
+		int middle = Bosque.cell('o');
+		if (h == 40 && hero.ready) {
+			hero.handle(middle);
+			hero.next();
+		}
 		//as três sementes, uma em cada cova
 		Class<?>[] kinds = {Firebloom.Seed.class, Icecap.Seed.class, Sungrass.Seed.class};
-		if (seeds < 3 && h >= 60 + 45 * seeds && hero.ready) {
+		if (seeds < 3 && hero.pos == middle && h >= nextThrow && hero.ready) {
+			nextThrow = h + 45;
 			Plant.Seed seed = (Plant.Seed) hero.belongings.getItem((Class) kinds[seeds]);
 			if (seed != null) {
 				seed.cast(hero, Bosque.spots()[seeds]);
@@ -247,10 +257,20 @@ public class GroveShow {
 		if (absorbAt > 0 && h >= absorbAt + 60) {
 			AutoTest.log((Grove.opened(hero) ? "OK" : "FALHA") + " previa bosque: ritual e Semente Ancestral (" + shots + " quadros)");
 			HeroSprite.followCamera = true;
+			PixelScene.uiCamera.visible = true;
 			phase++;
 			frame = 0;
 		}
-		if (h > 3000) fail("o ritual nao terminou");
+		if (h > 3000) {
+			PixelScene.uiCamera.visible = true;
+			fail("o ritual nao terminou (" + Grove.Sprout.class.getSimpleName() + ": " + sprouts() + ")");
+		}
+	}
+
+	private static int sprouts() {
+		int n = 0;
+		for (Mob m : Dungeon.level.mobs) if (m instanceof Grove.Sprout) n++;
+		return n;
 	}
 
 	private static boolean bitten() {

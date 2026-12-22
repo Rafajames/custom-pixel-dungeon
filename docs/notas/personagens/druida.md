@@ -90,6 +90,25 @@
   `james/DruidTalents.java`; ícones `tools/make_druida_icons.py` (estilo dos talentos da Caçadora, sprites
   reais). Vitrine `talentos` (tela de talentos + uma cena com os efeitos).
 
+- **Faixa 4 e o Bosque Escondido, 22/12** (branch `claude/project-thread-5su6y4`, ainda NÃO publicado; falta o ok
+  do James na prévia). James: a faixa 4 é **passiva como as outras faixas, sem botão**; a transformação é da faixa 3
+  (Elemental come semente, Metamorfa usa o botão do animal). Talentos aprovados no cartão "Fazer assim", 4 pontos cada:
+  Elemental = Coração de Fogo (15%/ponto de pôr fogo), de Gelo (quem bate de perto fica gelado 1+pontos turnos; +3/+4
+  15/30% de congelar), do Vento (+10% de esquiva/ponto e 15%/ponto de empurrar 1 casa), do Raio (o golpe pula para
+  outro inimigo a 2 casas com 25%/ponto do dano); Metamorfa = Alma do Lobo (sangra 15%/ponto do dano da mordida),
+  do Urso (cura 10%/ponto do dano), do Falcão (10%/ponto de cegar 3 turnos), Instinto Selvagem (-10%/ponto de energia
+  e -15%/ponto no cansaço). Código em `DruidTalents` (onFormHit, onFormDefend, instinct*), ícones em
+  `tools/make_druida_icons.py` (a Druida na forma do elemento + coração; os bichos da faixa 3 + marca).
+  A faixa 4 da Druida abre só pela **Semente Ancestral** (`Hero.tier4Open`, `james/Grove.java`); a coroa do 4º
+  chefe não serve para ela (vira uma faixa só da coroa, ainda sem desenho; James: "depois a gente vê"). Em mapa
+  de mod sem o bosque, a coroa abre a faixa 4 direto. A Druida não tem mais habilidade de armadura (lista vazia).
+  Missão: **Anciã do Bosque** em Camulodun (letra `A` no mapa do povoado, só para a Druida) → passagem de raízes
+  (porta) numa parede do 4º andar da Cidade (andar 82) → fase à parte `Bosque` (`levels/Bosque.java`, tileset da
+  floresta, entrada no dungeon.json, profundidade 19, aranhas) → jogar 3 sementes DIFERENTES nas 3 covas: brotam
+  mudas (vida = vida da Druida); 2 aranhas no turno 0 e 2 no 5 vão comê-las; 10 turnos com as 3 vivas = Semente
+  Ancestral no centro; muda morta = recomeça. A escada da clareira volta para a passagem. Vitrine `bosque`
+  (`james/testes/GroveShow.java`, a Druida mata com um golpe para caber no vídeo).
+
 ## Preferências do James
 - Ataque principal: **arremessar sementes** (tipo o Pop Green do Usopp): o efeito acontece onde a semente
   cai, na hora, sem esperar crescer. Transformação em animal fica para depois.
@@ -100,4 +119,6 @@
   Desenho feito à mão pixel a pixel a partir da referência dele deu certo; prompts do Gemini não.
 
 ## Falta
-- Faixa 4 (hoje Supernova, Zero e Trovão do antigo Elemental): James quer pensar depois.
+- Faixa 4 e Bosque Escondido: prévia em vídeo para o James aprovar e só então publicar.
+- Faixa da coroa (talentos próprios da coroa do 4º chefe) e faixas 5 e 6 virarem Lendária e Divina: James vê depois.
+- Faixa 4 por subclasse para as outras classes: depois (James: "foca só na druida por enquanto").
