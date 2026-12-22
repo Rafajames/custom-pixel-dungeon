@@ -45,10 +45,13 @@ public class DruidShow {
 	static final boolean META_ONLY = "metamorfa".equals(System.getenv("JAMES_VITRINE"));
 	/** só o estilingue (James 22/12): janela de escolher semente e o tiro que dispara armadilhas */
 	static final boolean SLING_ONLY = "estilingue".equals(System.getenv("JAMES_VITRINE"));
-	public static final boolean ON = "druida".equals(System.getenv("JAMES_VITRINE")) || META_ONLY || SLING_ONLY;
+	/** só os talentos próprios da Druida (James 22/12): a tela de talentos e uma cena com os efeitos */
+	static final boolean TAL_ONLY = "talentos".equals(System.getenv("JAMES_VITRINE"));
+	public static final boolean ON = "druida".equals(System.getenv("JAMES_VITRINE")) || META_ONLY || SLING_ONLY || TAL_ONLY;
 
 	//o urso por último: o escudo dele não aparece na cena seguinte
-	private static final String[] SCENES = SLING_ONLY ? new String[]{"armadilha"}
+	private static final String[] SCENES = TAL_ONLY ? new String[]{"talentos"}
+			: SLING_ONLY ? new String[]{"armadilha"}
 			: META_ONLY ? new String[]{"meta_lobo", "meta_passaro", "meta_urso"}
 			: new String[]{"pedrinha", "fogo", "gelo", "veneno", "explosao", "choque",
 			"forma_fogo", "forma_gelo", "forma_ar", "forma_raio",
@@ -91,7 +94,8 @@ public class DruidShow {
 			step = 0;
 			frame = 0;
 		}
-		hero.HP = hero.HT;
+		//na cena dos talentos a vida baixa de propósito, para ver a cura do Chá de Ervas
+		if (!TAL_ONLY) hero.HP = hero.HT;
 		frame++;
 		try {
 			if (step == 0) {
@@ -117,7 +121,11 @@ public class DruidShow {
 	/** as janelas: bolsa de sementes, mochila, foice e estilingue */
 	private static void windows(Hero hero, Slingshot sling) {
 		if (META_ONLY && frame < 130) frame = 130;
-		if (SLING_ONLY && frame < 162) frame = 162;
+		if ((SLING_ONLY || TAL_ONLY) && frame < 162) frame = 162;
+		if (TAL_ONLY) {
+			talentWindow(hero);
+			return;
+		}
 		//a janela de escolher semente abre direto na bolsa de sementes
 		if (SLING_ONLY && frame == 164) {
 			closeAll();
@@ -175,6 +183,10 @@ public class DruidShow {
 		}
 		if (SCENES[s].equals("armadilha")) {
 			trapScene(s, hero, row, left, sling);
+			return;
+		}
+		if (SCENES[s].equals("talentos")) {
+			talentScene(s, hero, row, left, sling);
 			return;
 		}
 		//subclasse Elemental: vira o elemental e anda entre dois ratos, deixando o rastro
@@ -262,6 +274,121 @@ public class DruidShow {
 			boolean ok2 = Dungeon.level.traps.get(hidden) == null || !Dungeon.level.traps.get(hidden).active;
 			AutoTest.log((ok && ok2 ? "OK" : "FALHA") + " previa druida cena armadilha (fogo "
 					+ (ok ? "disparou" : "NAO disparou") + ", escondida " + (ok2 ? "disparou" : "NAO disparou") + ")");
+			step++;
+			frame = 0;
+		}
+	}
+
+	private static com.qsr.customspd.ui.TalentsPane talentPane;
+	private static float talentScroll;
+
+	/** a tela de talentos da Druida (com a Metamorfa), em duas fotos: começo e fim da lista */
+	private static void talentWindow(Hero hero) {
+		if (frame == 164) {
+			closeAll();
+			metaTalents(hero);
+			hero.lvl = 45;
+			final com.qsr.customspd.ui.TalentsPane pane = new com.qsr.customspd.ui.TalentsPane(com.qsr.customspd.ui.TalentButton.Mode.UPGRADE);
+			talentPane = pane;
+			show(new Window() {
+				{
+					add(pane);
+					pane.setRect(0, 0, 120, 10);
+					float h = pane.content().height();
+					int max = (int) (PixelScene.uiCamera.height - 12);
+					resize(120, (int) Math.min(h, max));
+					pane.setRect(0, 0, 120, Math.min(h, max));
+					talentScroll = Math.max(0, h - max);
+				}
+			});
+		}
+		if (frame == 192) {
+			AutoTest.shotWindow("druida_7_talentos_1", wnd);
+			talentPane.scrollTo(0, talentScroll);
+		}
+		if (frame == 202) AutoTest.shotWindow("druida_7_talentos_2", wnd);
+		if (frame == 204) {
+			closeAll();
+			hero.lvl = 1;
+			hero.subClass = com.qsr.customspd.actors.hero.HeroSubClass.NONE;
+			AutoTest.log("OK previa druida tela de talentos");
+			step++;
+			frame = 0;
+		}
+	}
+
+	private static Rat sleeper, rooted;
+
+	/** James 22/12, os 9 talentos: um vídeo com Pedra na Testa (rato dormindo), Raízes que Prendem e Jardim Vivo
+	 *  (semente no outro rato), Faro de Armadilha (anda 1 casa e acha a escondida), Chá de Ervas (come) e
+	 *  Amiga das Plantas (semente de fogo do lado dela, que não a queima). Todos os talentos no máximo. */
+	private static void talentScene(int s, Hero hero, int row, int left, Slingshot sling) {
+		final int trap = cell(left + 4, row + 2);
+		if (frame == 2) {
+			for (java.util.LinkedHashMap<com.qsr.customspd.actors.hero.Talent, Integer> tier : hero.talents)
+				for (com.qsr.customspd.actors.hero.Talent t : tier.keySet())
+					if (t.name().startsWith("DR_")) tier.put(t, t.maxPoints);
+			sleeper = rat(cell(left + 4, row));
+			sleeper.state = sleeper.SLEEPING;
+			rooted = rat(cell(left + 5, row - 2));
+			Dungeon.level.setTrap(new com.qsr.customspd.levels.traps.ShockingTrap().hide(), trap);
+			Level.set(trap, Terrain.SECRET_TRAP);
+			GameScene.updateMap(trap);
+			new com.qsr.customspd.plants.Sungrass.Seed().collect();
+			new Firebloom.Seed().collect();
+			hero.HP = hero.HT / 2;
+		}
+		//Pedra na Testa: o rato dormindo leva a pedrinha e fica tonto
+		if (frame == 20 && hero.ready) sling.new Pebble().cast(hero, sleeper.pos);
+		if (frame == 60) {
+			boolean ok = sleeper.buff(com.qsr.customspd.actors.buffs.Paralysis.class) != null;
+			AutoTest.log((ok ? "OK" : "FALHA") + " previa talentos: pedra na testa " + (ok ? "deixou tonto" : "NAO deixou tonto"));
+			sleeper.state = sleeper.PASSIVE;
+		}
+		//Raízes que Prendem e Jardim Vivo: a semente no outro rato
+		if (frame == 75 && hero.ready) {
+			Item seed = hero.belongings.getItem(com.qsr.customspd.plants.Sungrass.Seed.class);
+			if (seed != null) sling.shootAmmo(hero, seed, rooted.pos);
+		}
+		if (frame == 115) {
+			boolean ok = rooted.buff(com.qsr.customspd.actors.buffs.Roots.class) != null;
+			boolean grass = Dungeon.level.map[rooted.pos] == Terrain.HIGH_GRASS || Dungeon.level.map[rooted.pos + 1] == Terrain.HIGH_GRASS;
+			AutoTest.log((ok && grass ? "OK" : "FALHA") + " previa talentos: raizes " + (ok ? "prenderam" : "NAO prenderam")
+					+ ", mato " + (grass ? "brotou" : "NAO brotou"));
+			sleeper.state = sleeper.PASSIVE;
+			rooted.state = rooted.PASSIVE;
+		}
+		//Faro de Armadilha: anda 1 casa e a armadilha escondida a 3 casas aparece
+		if (frame == 130 && hero.ready) {
+			hero.handle(cell(left + 1, row));
+			hero.next();
+		}
+		if (frame == 170) {
+			boolean ok = Dungeon.level.map[trap] == Terrain.TRAP;
+			AutoTest.log((ok ? "OK" : "FALHA") + " previa talentos: faro de armadilha " + (ok ? "achou" : "NAO achou") + " a escondida");
+		}
+		//Chá de Ervas: come e o mato brota em volta
+		if (frame == 185 && hero.ready) {
+			com.qsr.customspd.items.food.Food food = new com.qsr.customspd.items.food.Food();
+			food.collect();
+			hero.HP = hero.HT / 2;
+			int before = hero.HP;
+			food.execute(hero, com.qsr.customspd.items.food.Food.AC_EAT);
+			hero.next();
+			AutoTest.log("OK previa talentos: cha de ervas comeu (vida " + before + " -> " + hero.HP + ")");
+		}
+		//Amiga das Plantas: semente de fogo do lado dela; o fogo pega no mato e não a queima
+		if (frame == 250 && hero.ready) {
+			Item seed = hero.belongings.getItem(Firebloom.Seed.class);
+			if (seed != null) sling.shootAmmo(hero, seed, cell(left + 2, row));
+		}
+		if (frame == 320) {
+			boolean ok = hero.buff(com.qsr.customspd.actors.buffs.Burning.class) == null;
+			AutoTest.log((ok ? "OK" : "FALHA") + " previa talentos: amiga das plantas " + (ok ? "nao queimou" : "QUEIMOU"));
+		}
+		if (frame >= 3 && frame % 2 == 1) capture(String.format("druida_cena_%d_%s_%03d", s, SCENES[s], (frame - 3) / 2));
+		if (frame > 340) {
+			AutoTest.log("OK previa druida cena talentos");
 			step++;
 			frame = 0;
 		}

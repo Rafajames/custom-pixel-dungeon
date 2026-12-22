@@ -2129,7 +2129,7 @@ public class AutoTest {
 	}
 
 	/** foto só da janela (com uma margem), para a prévia ficar legível */
-	private static void shotWindow(String name, Window w) {
+	static void shotWindow(String name, Window w) {
 		if (w == null || w.camera == null) {
 			shot(name);
 			return;

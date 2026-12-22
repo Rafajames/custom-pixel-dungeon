@@ -137,6 +137,8 @@ public class ClassTalents {
 			case SUMMONER: return new Talent[]{Talent.SU_BOND, Talent.SU_SHARED_MEAL, Talent.SU_RUNE_WARD, Talent.SU_MARK, Talent.SU_PACK, Talent.SU_TRIBUTE, Talent.SU_CHANNEL, Talent.SU_CIRCLE, Talent.SU_MASTERY};
 			//o Clérigo agora usa os talentos do Shattered (Talent.initClassTalents)
 			case CLERIC: return null;
+			//Druida: faixa 1 e faixa 2 com 4 cada (os poderes liberam pelo nível)
+			case DRUID: return DruidTalents.OWN;
 			case NECROMANCER: return new Talent[]{Talent.NE_GRAVE_CHILL, Talent.NE_BONE_SKIN, Talent.NE_SIP, Talent.NE_DARK_FEAST, Talent.NE_REINFORCED, Talent.NE_HARVEST, Talent.NE_SOUL_JAR, Talent.NE_PLAGUE, Talent.NE_DARK_ARTS};
 			default: return null;
 		}

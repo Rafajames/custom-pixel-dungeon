@@ -23,7 +23,7 @@
   (semente ou pedra rúnica, `Slingshot.shootAmmo`, efeito na hora onde cai em `Slingshot.SeedShot`) e
   PODERES (menu, botão de cima = atirar semente). Pedrinha, semente e pedra rúnica voam menores, a 0,55 do tamanho (James 21/12; `Slingshot.SHOT_SCALE`, aplicado em `MissileSprite.reset`).
   Poderes por nível: Muro de Chamas, Nova de Gelo, Muralha de Pedra, Tempestade, Chuva de Meteoros.
-  Talentos faixas 1 e 2 = os de natureza da Caçadora. Mato alto: dobro de sementes e pedras rúnicas
+  Talentos próprios (abaixo; antes eram os de natureza da Caçadora). Mato alto: dobro de sementes e pedras rúnicas
   na metade dessa chance (`Druid.grass`). Subclasse Elemental feita na etapa 2; Metamorfa na etapa 3.
 - **Formas da Elemental** aprovadas (21/12, "Perfeito"): boneco da Druida com as cores dos elementais do
   Shattered (fogo, gelo, ar, raio), cabelo/folha/olhos sempre verdes. Folhas `james_druid_<forma>.png` geradas
@@ -78,6 +78,18 @@
   disparam a armadilha dali, até a escondida (`Slingshot.hitTrap`; a pedra rúnica já fazia isso). Vitrine
   `estilingue` (janela + cena armadilha); prévia /mnt/project-files/druida/estilingue_armadilha.gif.
 
+- **Talentos próprios, 22/12** (James: "eu vou querer esses 9 talentos"; mesmo branch, falta o ok para
+  publicar). Faixa 1: Pedra na Testa (pedrinha em inimigo dormindo ou que não a viu: parado 1/2 turnos),
+  Colheita da Foice (inimigo morto pela foice: semente 15/30%), Chá de Ervas (comer: +3/+6 de vida e mato alto
+  em volta; +2: 30% de semente no mato), Amiga das Plantas (8 turnos depois de atirar semente: fogo, gelo e
+  veneno pela metade / nada; usa resistência e imunidade de buff). Faixa 2: Semente Dupla (15/30% a semente
+  volta), Seiva para os Poderes (pedrinha que acerta: +3/+6 de energia), Raízes que Prendem (semente em
+  inimigo: preso 1/2 turnos), Faro de Armadilha (andando acha escondidas a 2/4 casas). Faixa 3: Jardim Vivo
+  (3 pontos: mato alto onde a semente cai / em volta / +20% de esquiva em grama ou mato; o "dentro do mato
+  alto" virou "em cima de grama ou mato" porque o mato alto vira grama quando ela pisa). Código em
+  `james/DruidTalents.java`; ícones `tools/make_druida_icons.py` (estilo dos talentos da Caçadora, sprites
+  reais). Vitrine `talentos` (tela de talentos + uma cena com os efeitos).
+
 ## Preferências do James
 - Ataque principal: **arremessar sementes** (tipo o Pop Green do Usopp): o efeito acontece onde a semente
   cai, na hora, sem esperar crescer. Transformação em animal fica para depois.
@@ -88,5 +100,5 @@
   Desenho feito à mão pixel a pixel a partir da referência dele deu certo; prompts do Gemini não.
 
 ## Falta
-- Talentos próprios da Druida (faixas 1, 2 e um na 3): proposta no Claude Doc
-  https://claude.ai/artifact/8hhnUuMGeN9aDNuf3BuXYV, aguardando o James escolher.
+- Publicar estilingue + talentos (prévia enviada, esperando o ok).
+- Faixa 4 (hoje Supernova, Zero e Trovão do antigo Elemental): James quer pensar depois.

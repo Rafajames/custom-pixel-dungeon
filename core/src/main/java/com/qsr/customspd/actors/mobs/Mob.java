@@ -839,6 +839,7 @@ public abstract class Mob extends Char {
 		if (alignment == Alignment.ENEMY && (cause == Dungeon.hero || cause instanceof com.qsr.customspd.james.Fists)) {
 			com.qsr.customspd.james.ClassTalents.onKill();
 		}
+		com.qsr.customspd.james.DruidTalents.onKill(this, cause); //Druida: Colheita da Foice
 
 		if (alignment == Alignment.ENEMY){
 			com.qsr.customspd.james.Treasure.SoulLantern.soul(Dungeon.hero);

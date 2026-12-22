@@ -5,10 +5,7 @@ import com.qsr.customspd.Assets;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Actor;
 import com.qsr.customspd.actors.Char;
-import com.qsr.customspd.actors.buffs.Barkskin;
-import com.qsr.customspd.actors.buffs.Buff;
 import com.qsr.customspd.actors.hero.Hero;
-import com.qsr.customspd.actors.hero.Talent;
 import com.qsr.customspd.assets.Asset;
 import com.qsr.customspd.assets.GeneralAsset;
 import com.qsr.customspd.effects.CellEmitter;
@@ -26,6 +23,7 @@ import com.qsr.customspd.scenes.CellSelector;
 import com.qsr.customspd.scenes.GameScene;
 import com.qsr.customspd.ui.Window;
 import com.watabou.utils.Random;
+import com.watabou.utils.Reflection;
 
 import java.util.ArrayList;
 
@@ -175,7 +173,9 @@ public class Slingshot extends Weapon {
 				firing = false;
 			}
 		} else if (ammo instanceof Plant.Seed) {
-			Item one = ammo.detach(hero.belongings.backpack);
+			//Semente Dupla: às vezes a semente volta para a bolsa (sai uma cópia, a da bolsa fica)
+			Item one = DruidTalents.keepSeed(hero) ? Reflection.newInstance(ammo.getClass())
+					: ammo.detach(hero.belongings.backpack);
 			if (one instanceof Plant.Seed) new SeedShot((Plant.Seed) one).cast(hero, cell);
 		}
 	}
@@ -216,10 +216,9 @@ public class Slingshot extends Weapon {
 			hitTrap(cell);
 			Plant plant = seed.couch(cell, Dungeon.level);
 			if (Dungeon.level.heroFOV[cell]) CellEmitter.get(cell).burst(LeafParticle.GENERAL, 6);
-			if (Dungeon.level.heroFOV[cell] && Dungeon.hero.hasTalent(Talent.NATURES_AID)) {
-				Buff.affect(Dungeon.hero, Barkskin.class).set(2, 1 + 2 * Dungeon.hero.pointsInTalent(Talent.NATURES_AID));
-			}
+			DruidTalents.beforeSeed(cell);
 			plant.activate(Actor.findChar(cell));
+			DruidTalents.afterSeed(cell);
 		}
 	}
 
@@ -271,6 +270,7 @@ public class Slingshot extends Weapon {
 
 		@Override
 		public int proc(Char attacker, Char defender, int damage) {
+			if (attacker instanceof Hero) DruidTalents.onPebbleHit((Hero) attacker);
 			return Slingshot.this.proc(attacker, defender, damage);
 		}
 
@@ -292,7 +292,9 @@ public class Slingshot extends Weapon {
 				parent = null;
 				hitTrap(cell);
 			} else {
-				curUser.shoot(enemy, this);
+				boolean unaware = DruidTalents.unaware(curUser, enemy);
+				boolean hit = curUser.shoot(enemy, this);
+				DruidTalents.afterPebble(enemy, hit, unaware);
 			}
 		}
 	}

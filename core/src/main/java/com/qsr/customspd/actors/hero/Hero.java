@@ -577,6 +577,7 @@ public class Hero extends Char {
 		}
 
 		evasion = com.qsr.customspd.james.MetaForm.evasion(this, evasion); //Metamorfa: pássaro desvia mais
+		evasion = com.qsr.customspd.james.DruidTalents.evasion(this, evasion); //Druida: Jardim Vivo +3
 
 		if (belongings.armor() != null) {
 			evasion = belongings.armor().evasionFactor(this, evasion);
@@ -2182,6 +2183,8 @@ public class Hero extends Char {
 		super.move( step, travelling);
 		//Druida Elemental: rastro do elemento na casa que ela deixou
 		if (from != pos) com.qsr.customspd.james.ElementalForm.trail(this, from);
+		//Druida: Faro de Armadilha
+		if (from != pos) com.qsr.customspd.james.DruidTalents.onMove(this);
 		
 		if (!flying && travelling) {
 			if (Dungeon.level.water[pos]) {

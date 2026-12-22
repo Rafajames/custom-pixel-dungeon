@@ -1,5 +1,11 @@
 # Changelog
 
+## Druida: talentos próprios e estilingue
+
+- A Druida ganhou 9 talentos próprios no lugar dos da Caçadora. Faixa 1: Pedra na Testa, Colheita da Foice, Chá de Ervas e Amiga das Plantas. Faixa 2: Semente Dupla, Seiva para os Poderes, Raízes que Prendem e Faro de Armadilha. Faixa 3: Jardim Vivo, para as duas subclasses.
+- Atirar semente pelo estilingue abre direto a bolsa de sementes. Antes abria a mochila e parecia que nada podia ser escolhido.
+- A pedrinha e a semente que caem no chão disparam a armadilha dali, até a escondida.
+
 ## Druida: subclasse Metamorfa
 
 - A Druida Metamorfa vira **lobo**, **urso** ou **pássaro** pelo menu do estilingue. Cada animal é liberado por um ponto no talento dele.

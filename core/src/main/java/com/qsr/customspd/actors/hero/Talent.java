@@ -176,6 +176,8 @@ public enum Talent {
 
 	//personagens novos, T1 e T2
 	FT_QUICK_HANDS(GeneralAsset.TALENT_ICON_JAMES_FT_QUICK_HANDS), FT_GUARD(GeneralAsset.TALENT_ICON_JAMES_FT_BELT), FT_PROTEIN(GeneralAsset.TALENT_ICON_JAMES_FT_PROTEIN), FT_BREATH(GeneralAsset.TALENT_ICON_JAMES_FT_BREATH), FT_HEAVY_FIST(GeneralAsset.TALENT_ICON_JAMES_FT_HEAVY_FIST), FT_COUNTER(GeneralAsset.TALENT_ICON_JAMES_FT_COUNTER), FT_KNOCKOUT(GeneralAsset.TALENT_ICON_JAMES_FT_KNOCKOUT), FT_COMBO(GeneralAsset.TALENT_ICON_JAMES_FT_COMBO), FT_LAST_ROUND(GeneralAsset.TALENT_ICON_JAMES_FT_LAST_ROUND), AR_BARBED(GeneralAsset.TALENT_ICON_JAMES_AR_BARBED), AR_HUNTER_MEAL(GeneralAsset.TALENT_ICON_JAMES_AR_HUNTER_MEAL), AR_FOCUS(GeneralAsset.TALENT_ICON_JAMES_AR_FOCUS), AR_LEAF_CLOAK(GeneralAsset.TALENT_ICON_JAMES_AR_LEAF_CLOAK), AR_VENOM(GeneralAsset.TALENT_ICON_JAMES_AR_VENOM), AR_FLASH_ARROW(GeneralAsset.TALENT_ICON_JAMES_AR_FLASH_ARROW), AR_RECOVER(GeneralAsset.TALENT_ICON_JAMES_AR_RECOVER), AR_SHARP_EYE(GeneralAsset.TALENT_ICON_JAMES_AR_SHARP_EYE), AR_LAST_ARROW(GeneralAsset.TALENT_ICON_JAMES_AR_LAST_ARROW), AR_STEADY(GeneralAsset.TALENT_ICON_JAMES_AR_STEADY), AR_LIGHT_STEP(GeneralAsset.TALENT_ICON_JAMES_AR_LIGHT_STEP), AR_ARCANE_RELOAD(GeneralAsset.TALENT_ICON_JAMES_AR_ARCANE_RELOAD), AR_RECOIL(GeneralAsset.TALENT_ICON_JAMES_AR_RECOIL, 3), SP_COLD_TOUCH(GeneralAsset.TALENT_ICON_JAMES_SP_COLD_TOUCH), SP_ETHEREAL(GeneralAsset.TALENT_ICON_JAMES_SP_ETHEREAL), SP_SPIRIT_STEP(GeneralAsset.TALENT_ICON_JAMES_SP_SPIRIT_STEP), SP_OFFERING(GeneralAsset.TALENT_ICON_JAMES_SP_OFFERING), SP_HAUNT(GeneralAsset.TALENT_ICON_JAMES_SP_HAUNT), SP_SOUL_CUT(GeneralAsset.TALENT_ICON_JAMES_SP_SOUL_CUT), SP_ECHO(GeneralAsset.TALENT_ICON_JAMES_SP_ECHO), SP_PHASE(GeneralAsset.TALENT_ICON_JAMES_SP_PHASE), SP_VENGEFUL(GeneralAsset.TALENT_ICON_JAMES_SP_VENGEFUL), SU_BOND(GeneralAsset.TALENT_ICON_JAMES_SU_BOND), SU_SHARED_MEAL(GeneralAsset.TALENT_ICON_JAMES_SU_SHARED_MEAL), SU_RUNE_WARD(GeneralAsset.TALENT_ICON_JAMES_SU_RUNE_WARD), SU_MARK(GeneralAsset.TALENT_ICON_JAMES_SU_MARK), SU_PACK(GeneralAsset.TALENT_ICON_JAMES_SU_PACK), SU_TRIBUTE(GeneralAsset.TALENT_ICON_JAMES_SU_TRIBUTE), SU_CHANNEL(GeneralAsset.TALENT_ICON_JAMES_SU_CHANNEL), SU_CIRCLE(GeneralAsset.TALENT_ICON_JAMES_SU_CIRCLE), SU_MASTERY(GeneralAsset.TALENT_ICON_JAMES_SU_MASTERY), CL_FAITH(GeneralAsset.TALENT_ICON_JAMES_CL_FAITH), CL_BLESSED_BREAD(GeneralAsset.TALENT_ICON_JAMES_CL_BLESSED_BREAD), CL_HALO(GeneralAsset.TALENT_ICON_JAMES_CL_HALO), CL_PRAYER(GeneralAsset.TALENT_ICON_JAMES_CL_PRAYER), CL_ZEAL(GeneralAsset.TALENT_ICON_JAMES_CL_ZEAL), CL_MARTYR(GeneralAsset.TALENT_ICON_JAMES_CL_MARTYR), CL_MERCY(GeneralAsset.TALENT_ICON_JAMES_CL_MERCY), CL_DEVOTION(GeneralAsset.TALENT_ICON_JAMES_CL_DEVOTION), CL_MIRACLE(GeneralAsset.TALENT_ICON_JAMES_CL_MIRACLE), NE_GRAVE_CHILL(GeneralAsset.TALENT_ICON_JAMES_NE_GRAVE_CHILL), NE_BONE_SKIN(GeneralAsset.TALENT_ICON_JAMES_NE_BONE_SKIN), NE_SIP(GeneralAsset.TALENT_ICON_JAMES_NE_SIP), NE_DARK_FEAST(GeneralAsset.TALENT_ICON_JAMES_NE_DARK_FEAST), NE_REINFORCED(GeneralAsset.TALENT_ICON_JAMES_NE_REINFORCED), NE_HARVEST(GeneralAsset.TALENT_ICON_JAMES_NE_HARVEST), NE_SOUL_JAR(GeneralAsset.TALENT_ICON_JAMES_NE_SOUL_JAR), NE_PLAGUE(GeneralAsset.TALENT_ICON_JAMES_NE_PLAGUE), NE_DARK_ARTS(GeneralAsset.TALENT_ICON_JAMES_NE_DARK_ARTS),
+	//Druida (James 22/12): faixas 1 e 2, e o Jardim Vivo na faixa 3
+	DR_PEBBLE_STUN(GeneralAsset.TALENT_ICON_JAMES_DR_PEBBLE_STUN), DR_SICKLE_HARVEST(GeneralAsset.TALENT_ICON_JAMES_DR_SICKLE_HARVEST), DR_HERBAL_TEA(GeneralAsset.TALENT_ICON_JAMES_DR_HERBAL_TEA), DR_PLANT_FRIEND(GeneralAsset.TALENT_ICON_JAMES_DR_PLANT_FRIEND), DR_TWIN_SEED(GeneralAsset.TALENT_ICON_JAMES_DR_TWIN_SEED), DR_SAP(GeneralAsset.TALENT_ICON_JAMES_DR_SAP), DR_ROOTS(GeneralAsset.TALENT_ICON_JAMES_DR_ROOTS), DR_TRAP_SENSE(GeneralAsset.TALENT_ICON_JAMES_DR_TRAP_SENSE), DR_LIVING_GARDEN(GeneralAsset.TALENT_ICON_JAMES_DR_LIVING_GARDEN, 3),
 
 	//personagens novos: subclasses (T3) e poderes (T4)
 	SC_PUGILIST_1(GeneralAsset.TALENT_ICON_JAMES_SC_PUGILIST_1, 3),
@@ -599,6 +601,7 @@ public enum Talent {
 
 	public static void onFoodEaten( Hero hero, float foodVal, Item foodSource ){
 		com.qsr.customspd.james.ClassTalents.onFood(hero);
+		com.qsr.customspd.james.DruidTalents.onFood(hero); //Druida: Chá de Ervas
 		//Clérigo (Shattered 3.0)
 		if (hero.hasTalent(SATIATED_SPELLS)){
 			if (hero.heroClass == HeroClass.CLERIC) {
@@ -966,9 +969,6 @@ public enum Talent {
 
 		ArrayList<Talent> tierTalents = new ArrayList<>();
 
-		//a Druida usa os talentos de natureza da Caçadora nos dois primeiros níveis
-		boolean druid = cls == HeroClass.DRUID;
-
 		Talent[] own = com.qsr.customspd.james.ClassTalents.of(cls);
 
 		//o Clérigo usa os talentos do Shattered
@@ -977,7 +977,6 @@ public enum Talent {
 		//tier 1
 		if (cleric) Collections.addAll(tierTalents, SATIATED_SPELLS, HOLY_INTUITION, SEARING_LIGHT, SHIELD_OF_LIGHT);
 		else if (own != null) for (int i = 0; i < 4; i++) tierTalents.add(own[i]);
-		else if (druid) Collections.addAll(tierTalents, NATURES_BOUNTY, SURVIVALISTS_INTUITION, FOLLOWUP_STRIKE, NATURES_AID);
 		else switch (cls.base()){
 			case WARRIOR: default:
 				Collections.addAll(tierTalents, HEARTY_MEAL, VETERANS_INTUITION, TEST_SUBJECT, IRON_WILL);
@@ -1006,7 +1005,6 @@ public enum Talent {
 		//tier 2
 		if (cleric) Collections.addAll(tierTalents, ENLIGHTENING_MEAL, RECALL_INSCRIPTION, SUNRAY, DIVINE_SENSE, BLESS);
 		else if (own != null) for (int i = 4; i < own.length; i++) tierTalents.add(own[i]);
-		else if (druid) Collections.addAll(tierTalents, INVIGORATING_MEAL, RESTORED_NATURE, REJUVENATING_STEPS, HEIGHTENED_SENSES, DURABLE_PROJECTILES);
 		else switch (cls.base()){
 			case WARRIOR: default:
 				Collections.addAll(tierTalents, IRON_STOMACH, RESTORED_WILLPOWER, RUNIC_TRANSFERENCE, LETHAL_MOMENTUM, IMPROVISED_PROJECTILES);
@@ -1065,6 +1063,10 @@ public enum Talent {
 		//Lutador: o Último Assalto sai da faixa 2 (cheia) e vai para a 3
 		if (cls == HeroClass.FIGHTER){
 			talents.get(2).put(FT_LAST_ROUND, 0);
+		}
+		//Druida: o Jardim Vivo vale para as duas subclasses
+		if (cls == HeroClass.DRUID){
+			talents.get(2).put(DR_LIVING_GARDEN, 0);
 		}
 		if (cls == HeroClass.ARCHER){
 			talents.get(2).put(AR_RECOIL, 0);
