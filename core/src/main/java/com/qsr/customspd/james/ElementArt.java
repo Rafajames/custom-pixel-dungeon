@@ -197,21 +197,25 @@ public class ElementArt extends StaffArt {
 		}
 		//impacto: anel de luz que cresce e some
 		float grow = clamp((time - 0.2f) / 0.45f);
-		if (time < 0.3f) for (int i = -3; i <= 3; i++) for (int j = -2; j <= 2; j++) dot(Math.round(ex) + i, Math.round(ey) + j, RAIO_CORE);
-		if (time < 0.65f) {
-			ring(ex, ey, Math.round(3 + 12 * grow), RAIO_GLOW);
-			ring(ex, ey, Math.round(2 + 10 * grow), RAIO_EDGE);
+		if (time < 0.3f) for (int i = -4; i <= 4; i++) for (int j = -3; j <= 3; j++) if (Math.abs(i) + Math.abs(j) <= 5) dot(Math.round(ex) + i, Math.round(ey) + j, RAIO_CORE);
+		if (time < 0.9f) {
+			int r = Math.round(4 + 18 * grow);
+			ring(ex, ey, r, RAIO_CORE);
+			ring(ex, ey, r - 1, RAIO_GLOW);
+			ring(ex, ey, r - 2, RAIO_EDGE);
 		}
 		//arcos da área, que piscam enquanto o anel dura
-		if (time < 1.0f) for (int a = 0; a < arcs.length; a++) {
-			if (((int) ((time - 0.2f) / 0.07f) + a) % 2 != 0) continue;
+		if (time < 0.9f) for (int a = 0; a < arcs.length; a++) {
+			if (((int) ((time - 0.2f) / 0.1f) + a) % 3 == 0) continue;
 			for (int i = 0; i + 1 < arcs[a].length; i++) bolt(arcs[a][i], arcs[a][i + 1]);
 		}
 		//faíscas que voam para fora do ponto
 		if (time < 1.2f) for (int p = 0; p < 12; p++) {
 			float f = (time * 2 + p * 0.37f) % 1f;
 			double t = p * Math.PI * 2 / 12;
-			dot(Math.round(ex + (float) Math.cos(t) * (4 + 16 * f)), Math.round(ey + (float) Math.sin(t) * (4 + 16 * f) * 0.5f), RAIO_GLOW);
+			int x = Math.round(ex + (float) Math.cos(t) * (4 + 20 * f)), y = Math.round(ey + (float) Math.sin(t) * (4 + 20 * f) * 0.5f);
+			dot(x, y, RAIO_GLOW);
+			dot(x + 1, y, RAIO_CORE);
 		}
 	}
 
