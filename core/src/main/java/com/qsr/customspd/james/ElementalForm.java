@@ -15,6 +15,7 @@ import com.qsr.customspd.actors.buffs.Chill;
 import com.qsr.customspd.actors.buffs.Frost;
 import com.qsr.customspd.actors.buffs.Paralysis;
 import com.qsr.customspd.actors.buffs.Vertigo;
+import com.qsr.customspd.actors.buffs.Vulnerable;
 import com.qsr.customspd.actors.hero.Hero;
 import com.qsr.customspd.actors.hero.HeroSubClass;
 import com.qsr.customspd.actors.hero.Talent;
@@ -100,6 +101,7 @@ public class ElementalForm extends Buff {
 			if (hero.sprite instanceof HeroSprite) ((HeroSprite) hero.sprite).updateArmor();
 			FormFx.play(hero.sprite, before, el);
 		}
+		Buff.prolong(hero, Vulnerable.class, 2f);
 		hero.spendAndNext(1f);
 	}
 
@@ -128,6 +130,8 @@ public class ElementalForm extends Buff {
 
 	@Override
 	public boolean act() {
+		//James 23/12: na forma ela fica vulnerável a tudo (leva 33% a mais de dano)
+		if (left > 0 && target != null) Buff.prolong(target, Vulnerable.class, 2f);
 		left--;
 		if (left <= 0) {
 			end();
