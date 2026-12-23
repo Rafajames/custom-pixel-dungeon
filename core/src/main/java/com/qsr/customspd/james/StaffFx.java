@@ -1,13 +1,18 @@
 package com.qsr.customspd.james;
 
 import com.badlogic.gdx.graphics.Pixmap;
+import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Actor;
 import com.qsr.customspd.actors.Char;
+import com.qsr.customspd.effects.CellEmitter;
+import com.qsr.customspd.effects.Lightning;
+import com.qsr.customspd.effects.particles.SparkParticle;
 import com.qsr.customspd.items.wands.Wand;
 import com.qsr.customspd.items.wands.WandOfCorrosion;
 import com.qsr.customspd.items.wands.WandOfDisintegration;
 import com.qsr.customspd.items.wands.WandOfFireblast;
 import com.qsr.customspd.items.wands.WandOfFrost;
+import com.qsr.customspd.levels.Level;
 import com.qsr.customspd.tiles.DungeonTilemap;
 import com.watabou.gltextures.SmartTexture;
 import com.watabou.noosa.Game;
@@ -95,20 +100,35 @@ public class StaffFx extends Image {
 		spikes(parent, from, to, hit, 0);
 	}
 
-	/** kind: 0 lava, 1 gelo, 2 ar, 3 raio */
+	/** kind: 0 lava, 1 gelo, 2 ar, 3 raio (cai do céu) */
 	public static void spikes(Group parent, int from, int to, Callback hit, int kind) {
 		PointF a = DungeonTilemap.tileCenterToWorld(from), b = DungeonTilemap.tileCenterToWorld(to);
 		a.y += 2;
 		b.y += 4;
 		if (kind == 3) {
-			//raio: o mesmo raio amarelo do especial do cajado de raio (effects/Lightning), e o chão crepitando em volta do ponto
-			//o raio cai do céu até o ponto: começa bem acima do alvo
-			PointF sky = new PointF(b.x, b.y - 100);
-			parent.addToFront(new com.qsr.customspd.effects.Lightning(sky, b, hit));
-			parent.addToFront(new StaffFx(SPIKES, 4, b, b, null));
+			sky(parent, to, hit);
 			return;
 		}
 		parent.addToFront(new StaffFx(SPIKES, kind, a, b, hit));
+	}
+
+	/** até onde o chão crepita em volta do raio, em casas (um pouco menos que a Chuva de Meteoros do cajado) */
+	public static final int SHOCK = 3;
+
+	/** raio do céu: o raio amarelo do especial do cajado (Lightning forte), na vertical, e o chão eletrificado em volta */
+	public static void sky(Group parent, int cell, Callback hit) {
+		PointF ground = DungeonTilemap.tileCenterToWorld(cell);
+		Lightning.nextPower = 2;
+		parent.addToFront(new Lightning(new PointF(ground.x, ground.y - 120), ground, hit));
+		Level l = Dungeon.level;
+		int w = l.width(), cx = cell % w, cy = cell / w;
+		for (int y = Math.max(0, cy - SHOCK); y <= Math.min(l.height() - 1, cy + SHOCK); y++)
+			for (int x = Math.max(0, cx - SHOCK); x <= Math.min(w - 1, cx + SHOCK); x++) {
+				int c = x + y * w;
+				if ((x - cx) * (x - cx) + (y - cy) * (y - cy) > SHOCK * SHOCK + 1 || l.solid[c] || !l.heroFOV[c]) continue;
+				//a mesma faísca, no mesmo ritmo, da eletricidade na água (Electricity.use)
+				CellEmitter.get(c).start(SparkParticle.FACTORY, 0.05f, 40);
+			}
 	}
 
 	/** folga em volta do disparo: a chama sobe bem acima do alvo */
@@ -126,7 +146,7 @@ public class StaffFx extends Image {
 		super();
 		int x0 = (int) Math.floor(Math.min(from.x, to.x)) - SIDE, y0 = (int) Math.floor(Math.min(from.y, to.y)) - TOP;
 		int w = (int) Math.ceil(Math.max(from.x, to.x)) + SIDE - x0, h = (int) Math.ceil(Math.max(from.y, to.y)) + SIDE - y0;
-		art = style == SPIKES ? (power == 0 ? new LavaSpikes(w, h, from.x - x0, from.y - y0, to.x - x0, to.y - y0, 0)
+		art = style == SPIKES ? (power == 0 ? new LavaSpikes(w, h, from.x - x0, from.y - y0, to.x - x0, to.y - y0)
 				: new ElementArt(w, h, power, from.x - x0, from.y - y0, to.x - x0, to.y - y0))
 				: new StaffArt(w, h, style, from.x - x0, from.y - y0, to.x - x0, to.y - y0, power);
 		arrival = art.arrival();

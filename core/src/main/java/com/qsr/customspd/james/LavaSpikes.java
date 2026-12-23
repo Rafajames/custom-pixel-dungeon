@@ -12,18 +12,10 @@ import java.util.Random;
  */
 public class LavaSpikes extends StaffArt {
 
-	/** cores por tipo: 0 lava (a Druida, fogo), 1 gelo, 2 ar, 3 raio. Pedra e brilho trocam; o desenho é o mesmo */
-	private static final int[][] ROCKS = {
-		{0x1E1418, 0x3B2A30, 0x5A444A, 0x7D6468, 0xA58C8C},
-		{0x14232E, 0x2A4A5C, 0x4D7A90, 0x8DBCD4, 0xD0F0FF},
-		{0x1E2B26, 0x3A5248, 0x5C7A6A, 0x8AAE98, 0xC2DCC8},
-		{0x1C1A2A, 0x332E50, 0x52497A, 0x7A70A8, 0xB0A8D8}};
-	/** brilho, da borda para o miolo */
-	private static final int[][] GLOWS = {
-		{0x7A1D12, 0xB8321A, 0xE8501A, 0xFF8822, 0xFFB02E, 0xFFE070, 0xFFF3A0},
-		{0x1C3F63, 0x2F6FA8, 0x4FA6DE, 0x8FD8FF, 0xC0EEFF, 0xE6F9FF, 0xFFFFFF},
-		{0x2B5E55, 0x3F8F82, 0x63BDAE, 0x94DDCB, 0xBCEEDF, 0xDDF8EE, 0xF6FFFB},
-		{0x4A3A00, 0x8A7000, 0xC9A800, 0xF5D400, 0xFFF060, 0xFFFBB0, 0xFFFFFF}};
+	/** pedra: contorno, sombra, meio, luz, quina clara */
+	private static final int[] ROCK = {0x1E1418, 0x3B2A30, 0x5A444A, 0x7D6468, 0xA58C8C};
+	/** lava, da borda para o miolo (as cores do fogo do jogo) */
+	private static final int[] LAVA = {0x7A1D12, 0xB8321A, 0xE8501A, 0xFF8822, 0xFFB02E, 0xFFE070, 0xFFF3A0};
 	private static final int[] ASH = {0x2A2226, 0x40353A, 0x574A4E};
 
 	private static final int GROUPS = 7;
@@ -44,7 +36,6 @@ public class LavaSpikes extends StaffArt {
 		boolean bounced;
 	}
 
-	private final int[] rock, lava;
 	private final ArrayList<Spike> spikes = new ArrayList<>();
 	private final ArrayList<Chip> chips = new ArrayList<>();
 	private final Random rnd = new Random(23);
@@ -53,11 +44,8 @@ public class LavaSpikes extends StaffArt {
 	private float time = 0;
 	private int out = 0;
 
-	public LavaSpikes(int w, int h, float sx, float sy, float ex, float ey, int kind) {
+	public LavaSpikes(int w, int h, float sx, float sy, float ex, float ey) {
 		super(w, h, FIRE, sx, sy, ex, ey, 1);
-		int tipo = Math.max(0, Math.min(3, kind));
-		rock = ROCKS[tipo];
-		lava = GLOWS[tipo];
 		this.sx = sx;
 		this.sy = sy;
 		this.ex = ex;
@@ -223,7 +211,7 @@ public class LavaSpikes extends StaffArt {
 				float ax = (x - gx[g]) / (r * 1.5f), ay = (y - gy[g]) / (r * 0.75f), d = ax * ax + ay * ay + 0.55f * noise(x / 2, y / 2, g);
 				if (d > 1) continue;
 				float v = (1.1f - d) * (0.35f + 0.65f * warm(time - AT[g]));
-				dot(x, y, lava[Math.max(0, Math.min(6, (int) (v * 7)))]);
+				dot(x, y, LAVA[Math.max(0, Math.min(6, (int) (v * 7)))]);
 			}
 			//o trecho que liga ao grupo anterior
 			float px = g == 0 ? sx + dx * 4 : gx[g - 1], py = g == 0 ? sy + dy * 4 : gy[g - 1];
@@ -231,9 +219,9 @@ public class LavaSpikes extends StaffArt {
 				int x = Math.round(px + (gx[g] - px) * q + (noise((int) (q * 9), g, 5) - 0.5f) * 3 * Math.abs(dy)),
 						y = Math.round(py + (gy[g] - py) * q + (noise((int) (q * 9), g, 7) - 0.5f) * 3 * Math.abs(dx));
 				if (close < 0.35f) continue;
-				dot(x, y + 1, lava[0]);
-				dot(x, y, lava[time < AT[g] + 0.3f ? 5 : 3]);
-				dot(x + 1, y, lava[time < AT[g] + 0.3f ? 4 : 2]);
+				dot(x, y + 1, LAVA[0]);
+				dot(x, y, LAVA[time < AT[g] + 0.3f ? 5 : 3]);
+				dot(x + 1, y, LAVA[time < AT[g] + 0.3f ? 4 : 2]);
 			}
 		}
 	}
@@ -257,8 +245,8 @@ public class LavaSpikes extends StaffArt {
 			float cx = bx + s.lean * (v - shift / height);
 			int l = Math.round(cx - half), r = Math.round(cx + half), y = by - i;
 			if (pass == 0) {
-				for (int x = l - 1; x <= r + 1; x++) dot(x, y, rock[0]);
-				if (i == (int) show) dot(Math.round(cx), y - 1, rock[0]);
+				for (int x = l - 1; x <= r + 1; x++) dot(x, y, ROCK[0]);
+				if (i == (int) show) dot(Math.round(cx), y - 1, ROCK[0]);
 				continue;
 			}
 			//quina no meio: luz à esquerda, sombra à direita
@@ -266,19 +254,19 @@ public class LavaSpikes extends StaffArt {
 			//linha da rachadura que sobe pela pedra
 			int vein = Math.round(edge + (float) Math.sin(z * 0.9f + s.seed) * half * 0.35f);
 			for (int x = l; x <= r; x++) {
-				int c = x < edge - half * 0.45f ? rock[3] : x < edge ? rock[2] : rock[1];
-				if (x == Math.round(edge) && v > 0.35f) c = rock[4];
-				else if (noise((int) (x - cx), (int) z / 2, s.seed) > 0.86f) c = c == rock[1] ? rock[2] : rock[1];
+				int c = x < edge - half * 0.45f ? ROCK[3] : x < edge ? ROCK[2] : ROCK[1];
+				if (x == Math.round(edge) && v > 0.35f) c = ROCK[4];
+				else if (noise((int) (x - cx), (int) z / 2, s.seed) > 0.86f) c = c == ROCK[1] ? ROCK[2] : ROCK[1];
 				//calor: forte na raiz, some na ponta, e a ponta esfria primeiro
 				float hot = warm * 1.15f - v * 1.7f + 0.22f * (noise(x - bx, (int) z, s.seed) - 0.5f) + (0.25f - 0.25f * v);
-				if (hot > 0.95f) c = lava[4];
-				else if (hot > 0.75f) c = lava[3];
-				else if (hot > 0.52f) c = lava[2];
-				else if (hot > 0.32f) c = lava[1];
-				else if (hot > 0.16f) c = lava[0];
+				if (hot > 0.95f) c = LAVA[4];
+				else if (hot > 0.75f) c = LAVA[3];
+				else if (hot > 0.52f) c = LAVA[2];
+				else if (hot > 0.32f) c = LAVA[1];
+				else if (hot > 0.16f) c = LAVA[0];
 				//a lava desce pela rachadura
 				if (half > 1.6f && x == vein && v < 0.25f + 0.6f * warm)
-					c = lava[((int) (z + time * 24) % 7) < 3 ? 5 : 3];
+					c = LAVA[((int) (z + time * 24) % 7) < 3 ? 5 : 3];
 				dot(x, y, c);
 			}
 		}
@@ -289,15 +277,15 @@ public class LavaSpikes extends StaffArt {
 		if (c.kind == 1) {
 			float p = c.age / c.life;
 			//risco de duas casas na direção em que anda
-			dot(x, y, lava[p < 0.35f ? 6 : p < 0.7f ? 4 : 2]);
-			dot(Math.round(c.x - c.vx * 0.025f), Math.round(c.y - c.z + c.vz * 0.018f), lava[p < 0.5f ? 3 : 1]);
+			dot(x, y, LAVA[p < 0.35f ? 6 : p < 0.7f ? 4 : 2]);
+			dot(Math.round(c.x - c.vx * 0.025f), Math.round(c.y - c.z + c.vz * 0.018f), LAVA[p < 0.5f ? 3 : 1]);
 			return;
 		}
 		float r = c.age > c.life - 0.15f ? c.r * 0.6f : c.r;
 		int n = Math.max(1, Math.round(r * 2));
 		for (int j = 0; j < n; j++) for (int i = 0; i < n; i++) {
 			if (n > 2 && (i == 0 || i == n - 1) && (j == 0 || j == n - 1)) continue;
-			dot(x + i - n / 2, y + j - n / 2, j == n - 1 && c.age < 0.6f ? lava[2] : i + j < n - 1 ? rock[3] : rock[1]);
+			dot(x + i - n / 2, y + j - n / 2, j == n - 1 && c.age < 0.6f ? LAVA[2] : i + j < n - 1 ? ROCK[3] : ROCK[1]);
 		}
 	}
 

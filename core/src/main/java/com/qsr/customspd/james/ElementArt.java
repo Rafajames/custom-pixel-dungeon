@@ -7,7 +7,6 @@ import java.util.Random;
  * Efeitos da Druida na forma Elemental, além do fogo (James 23/12): cada um tem forma e movimento próprios.
  * 1 gelo: uma crosta de gelo corre pelo chão em linha e cristais altos nascem nela e ficam parados.
  * 2 ar: um redemoinho de vento sobe pela linha, com fitas que giram e levantam poeira, e se desfaz.
- * 3 raio: um raio cai do céu até o ponto, arcos de luz saltam pelo chão em volta, com clarões.
  * Pintado ponto a ponto como o StaffArt; o espinho de lava é o LavaSpikes.
  */
 public class ElementArt extends StaffArt {
@@ -17,16 +16,11 @@ public class ElementArt extends StaffArt {
 	private static final int[] ICE = {0x2A6A9A, 0x5EA8D6, 0x9FD8F0, 0xCFEFFF, 0xFFFFFF};
 	/** ar: verde-claro, da sombra para a luz */
 	private static final int[] AIR = {0x3E9E80, 0x7ED6B0, 0xB5F0D6, 0xE8FFF4};
-	/** raio: contorno escuro, amarelo, branco */
-	private static final int RAIO_EDGE = 0xB88A10, RAIO_GLOW = 0xFFE14A, RAIO_CORE = 0xFFFFFF;
 
 	private final int kind;
 	private final float sx, sy, ex, ey, dx, dy, len;
 	private final Random rnd;
 	private float time = 0;
-	/** raio: o caminho do raio do céu e os arcos do chão */
-	private final float[][] bolt;
-	private final float[][][] arcs;
 	/** ar: posição fixa de cada fita ao longo da linha */
 	private final float[] swirlAt = new float[90], swirlPhase = new float[90];
 
@@ -45,25 +39,6 @@ public class ElementArt extends StaffArt {
 			swirlAt[i] = rnd.nextFloat();
 			swirlPhase[i] = rnd.nextFloat() * 6.28f;
 		}
-		//raio: do alto da tela até o ponto, em zigue-zague
-		bolt = jagged(ex, ey - 62, ex, ey, 9, 4f);
-		arcs = new float[8][][];
-		for (int a = 0; a < arcs.length; a++) {
-			double ang = Math.PI * 2 * a / arcs.length + 0.3;
-			float r = 12 + 5 * rnd.nextFloat();
-			arcs[a] = jagged(ex, ey, ex + (float) Math.cos(ang) * r, ey + (float) Math.sin(ang) * r * 0.5f, 4, 2.5f);
-		}
-	}
-
-	/** pontos de um caminho quebrado entre dois pontos, com desvio aleatório */
-	private float[][] jagged(float x0, float y0, float x1, float y1, int parts, float jitter) {
-		float[][] p = new float[parts + 1][2];
-		for (int i = 0; i <= parts; i++) {
-			float t = i / (float) parts;
-			p[i][0] = x0 + (x1 - x0) * t + (i == 0 || i == parts ? 0 : rnd.nextFloat() * 2 * jitter - jitter);
-			p[i][1] = y0 + (y1 - y0) * t;
-		}
-		return p;
 	}
 
 	private static float clamp(float v) {
@@ -73,7 +48,7 @@ public class ElementArt extends StaffArt {
 	/** quando o golpe chega: no gelo a crosta chega ao fim, no ar o redemoinho cruza a linha, no raio cai do céu */
 	@Override
 	public float arrival() {
-		return kind == 1 ? 0.5f : kind == 2 ? 0.8f : kind == 4 ? 0.1f : 0.12f;
+		return kind == 1 ? 0.5f : 0.45f;
 	}
 
 	@Override
@@ -90,9 +65,7 @@ public class ElementArt extends StaffArt {
 	public void paint() {
 		Arrays.fill(px, 0);
 		if (kind == 1) ice();
-		else if (kind == 2) air();
-		else if (kind == 4) crackle();
-		else lightning();
+		else air();
 	}
 
 	private void line(float x0, float y0, float x1, float y1, int color) {
@@ -179,77 +152,6 @@ public class ElementArt extends StaffArt {
 				dot(x + 1, y, AIR[1 + (i + 1) % 3]);
 				dot(x, y + 1, AIR[2]);
 			}
-		}
-	}
-
-	// ------------------------------------------------------------------ raio
-
-	/** eletricidade que fica no chão em volta do ponto, cerca de 3 casas (48 px), crepitando até o fim */
-	private void crackle() {
-		if (time < 0.1f || time >= END) return;
-		for (int p = 0; p < 40; p++) {
-			if (((int) (time * 14) + p) % 4 == 0) continue;
-			float a = p * 0.91f;
-			float r = 8 + 40 * ((p * 13) % 40) / 40f;
-			int x = Math.round(ex + (float) Math.cos(a) * r), y = Math.round(ey + (float) Math.sin(a) * r * 0.5f);
-			dot(x, y, RAIO_GLOW);
-			if (p % 3 == 0) dot(x + 1, y, RAIO_CORE);
-		}
-	}
-
-	/** raio em área, como um meteoro: desce do céu até o ponto, explode com um anel e arcos saltam em volta (alcance menor) */
-	private void lightning() {
-		if (time < 0.2f) {
-			float y = ey - 62 + 62 * (time / 0.2f);
-			line(ex - 1, ey - 62, ex - 1, y, RAIO_EDGE);
-			line(ex + 1, ey - 62, ex + 1, y, RAIO_GLOW);
-			line(ex, ey - 62, ex, y, RAIO_CORE);
-			for (int i = -2; i <= 2; i++) for (int j = -2; j <= 2; j++) if (Math.abs(i) + Math.abs(j) <= 3) dot(Math.round(ex) + i, Math.round(y) + j, RAIO_CORE);
-			return;
-		}
-		//impacto: anel de luz que cresce e some
-		float grow = clamp((time - 0.2f) / 0.45f);
-		if (time < 0.3f) for (int i = -4; i <= 4; i++) for (int j = -3; j <= 3; j++) if (Math.abs(i) + Math.abs(j) <= 5) dot(Math.round(ex) + i, Math.round(ey) + j, RAIO_CORE);
-		if (time < 0.9f) {
-			int r = Math.round(4 + 18 * grow);
-			ring(ex, ey, r, RAIO_CORE);
-			ring(ex, ey, r - 1, RAIO_GLOW);
-			ring(ex, ey, r - 2, RAIO_EDGE);
-		}
-		//arcos da área, que piscam enquanto o anel dura
-		if (time < 0.9f) for (int a = 0; a < arcs.length; a++) {
-			if (((int) ((time - 0.2f) / 0.1f) + a) % 3 == 0) continue;
-			for (int i = 0; i + 1 < arcs[a].length; i++) bolt(arcs[a][i], arcs[a][i + 1]);
-		}
-		//a eletricidade fica no chão, como na água, crepitando até o fim
-		if (time >= 0.3f && time < END) for (int p = 0; p < 18; p++) {
-			if (((int) (time * 12) + p) % 3 == 0) continue;
-			double t = p * Math.PI * 2 / 18;
-			float rr = 5 + 9 * ((p * 7) % 18) / 18f;
-			dot(Math.round(ex + (float) Math.cos(t) * rr), Math.round(ey + (float) Math.sin(t) * rr * 0.5f), RAIO_GLOW);
-		}
-		//faíscas que voam para fora do ponto
-		if (time < 1.2f) for (int p = 0; p < 12; p++) {
-			float f = (time * 2 + p * 0.37f) % 1f;
-			double t = p * Math.PI * 2 / 12;
-			int x = Math.round(ex + (float) Math.cos(t) * (4 + 20 * f)), y = Math.round(ey + (float) Math.sin(t) * (4 + 20 * f) * 0.5f);
-			dot(x, y, RAIO_GLOW);
-			dot(x + 1, y, RAIO_CORE);
-		}
-	}
-
-	private void bolt(float[] a, float[] b) {
-		int x0 = Math.round(a[0]), y0 = Math.round(a[1]), x1 = Math.round(b[0]), y1 = Math.round(b[1]);
-		line(x0 - 2, y0, x1 - 2, y1, RAIO_EDGE);
-		line(x0 - 1, y0, x1 - 1, y1, RAIO_GLOW);
-		line(x0 + 1, y0, x1 + 1, y1, RAIO_GLOW);
-		line(x0, y0, x1, y1, RAIO_CORE);
-	}
-
-	private void ring(float x, float y, int r, int color) {
-		for (int a = 0; a < 24; a++) {
-			double t = a * Math.PI * 2 / 24;
-			dot(Math.round(x + (float) Math.cos(t) * r), Math.round(y + (float) Math.sin(t) * r * 0.5f), color);
 		}
 	}
 }

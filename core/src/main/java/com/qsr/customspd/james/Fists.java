@@ -100,7 +100,7 @@ public class Fists extends Item {
 			Tr.n("Become a wolf: move 2 tiles per turn and attack with bites."),
 			Tr.n("Become a bear, standing up: take less damage, strike 25% harder with your claws and push the enemy back. You gain a shield when you change."),
 			Tr.n("Become a bird: fly over traps, water and chasms and dodge more. Deals 30% less damage."),
-			Tr.n("Lava spikes rise from the ground in a line toward a spot up to 8 tiles away and hurt every enemy around it with huge damage. Only in Elemental form, and only with full energy.")};
+			Tr.n("Lava spikes rise from the ground in a line toward a spot up to 8 tiles away and hurt every enemy around it with huge damage. Only in fire form, and only with full energy.")};
 	static final int[] COSTS = {20, 30, 30, 25, 40, 30, 60, 50, 70, 40, 80, 25,
 			50, 45, 40,
 			15, 30, 20, 20, 25, 25, 30, 45, 30, 35,
@@ -583,8 +583,9 @@ public class Fists extends Item {
 		}
 		//espinhos de lava (James 23/12): só na forma Elemental e com a energia cheia
 		if (power == 52 && !Cheats.charges()){
-			if (hero.buff(ElementalForm.class) == null){
-				GLog.w(Tr.t("Only in Elemental form."));
+			ElementalForm form = hero.buff(ElementalForm.class);
+			if (form == null || form.element != 0){
+				GLog.w(Tr.t("Only in fire form."));
 				return;
 			}
 			if (energy < 100){
@@ -750,6 +751,10 @@ public class Fists extends Item {
 		}
 
 		if (power == 52){
+			if (Dungeon.level.distance(hero.pos, cell) > 8){
+				GLog.w(Tr.t("Too far away."));
+				return;
+			}
 			ElementalPowers.spikes(this, hero, cell);
 			finish(hero, power, 1f);
 			return;
