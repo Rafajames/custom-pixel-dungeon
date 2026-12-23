@@ -102,7 +102,7 @@ public class Fists extends Item {
 			Tr.n("Become a bird: fly over traps, water and chasms and dodge more. Deals 30% less damage."),
 			Tr.n("Lava spikes rise from the ground in a line toward a spot up to 8 tiles away and hurt every enemy around it with huge damage. Only in fire form, and only with full energy."),
 			Tr.n("A jet of frost opens in a cone up to 5 tiles long. It hurts every enemy inside and freezes them all for 6 turns. Only in ice form, and only with full energy."),
-			Tr.n("Wind waves roll in a straight line from the Druid to a spot up to 8 tiles away. At the end a whirlwind forms and hurts every enemy around it with huge damage. Only in air form, and only with full energy.")};
+			Tr.n("Wind waves roll in a straight line from the Druid to a spot up to 8 tiles away and end in a whirlwind. They hurt every enemy in their path and around the whirlwind with huge damage. Only in air form, and only with full energy.")};
 	static final int[] COSTS = {20, 30, 30, 25, 40, 30, 60, 50, 70, 40, 80, 25,
 			50, 45, 40,
 			15, 30, 20, 20, 25, 25, 30, 45, 30, 35,
@@ -776,8 +776,16 @@ public class Fists extends Item {
 				GLog.w(Tr.t("Too far away."));
 				return;
 			}
-			ElementalPowers.wind(this, hero, cell);
-			finish(hero, power, 1f);
+			if (Dungeon.level.solid[cell] && com.qsr.customspd.actors.Actor.findChar(cell) == null){
+				GLog.w(Tr.t("Choose a free spot that you can see."));
+				return;
+			}
+			if (!Cheats.charges() && (ElementalForm.current(hero) != 2 || energy < 100)){
+				GLog.w(ElementalForm.current(hero) != 2 ? Tr.t("Only in air form.") : Tr.t("Needs full energy."));
+				return;
+			}
+			hero.busy();
+			ElementalPowers.wind(this, hero, cell, () -> finish(hero, power, 1f));
 			return;
 		}
 

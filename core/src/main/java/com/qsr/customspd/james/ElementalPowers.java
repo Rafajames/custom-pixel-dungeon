@@ -162,16 +162,33 @@ public final class ElementalPowers {
 	static int windLo(Hero hero){ return 25 + 3 * Dungeon.depth + 2 * hero.lvl + 2 * weaponLevel(hero); }
 	static int windHi(Hero hero){ return 45 + 4 * Dungeon.depth + 3 * hero.lvl + 3 * weaponLevel(hero); }
 
-	/** ondas de vento (James 23/12): saem da Druida em linha reta; o redemoinho no fim machuca quem está em volta */
-	static void wind(Fists core, Hero hero, int cell){
+	/**
+	 * Redemoinho (James 23/12): as ondas saem da Druida em linha reta e machucam cada inimigo por onde passam;
+	 * no fim o redemoinho machuca quem está em volta. Cada inimigo só apanha uma vez.
+	 */
+	public static void wind(Object source, Hero hero, int cell, Callback after){
 		hero.sprite.zap(cell);
-		int lo = windLo(hero), hi = windHi(hero);
-		StaffFx.spikes(hero.sprite.parent, hero.pos, cell, () -> {
-			for (Char ch : Hit.enemiesNear(cell, 1)){
-				if (ch.alignment != Char.Alignment.ENEMY) continue;
-				ch.damage(Random.NormalIntRange(lo, hi), core);
-			}
-		}, 2);
+		Sample.INSTANCE.play(Assets.Sounds.GAS);
+		Ballistica line = new Ballistica(hero.pos, cell, Ballistica.STOP_TARGET | Ballistica.STOP_SOLID);
+		//se uma parede cortar o caminho, o redemoinho sobe na última casa livre
+		int steps = line.dist > 1 && Dungeon.level.solid[line.collisionPos] ? line.dist - 1 : line.dist;
+		final int end = line.path.get(steps);
+		final HashSet<Char> struck = new HashSet<>();
+		Callback[] pass = new Callback[steps + 1];
+		for (int i = 1; i < steps; i++){
+			final int c = line.path.get(i);
+			pass[i] = () -> blow(source, hero, Actor.findChar(c), struck);
+		}
+		WindWaves.cast(hero.sprite.parent, hero.pos, end, () -> {
+			for (Char ch : Hit.enemiesNear(end, 1)) blow(source, hero, ch, struck);
+			after.call();
+		}, pass);
+	}
+
+	private static void blow(Object source, Hero hero, Char ch, HashSet<Char> struck){
+		if (ch == null || ch.alignment != Char.Alignment.ENEMY || !ch.isAlive() || !struck.add(ch)) return;
+		ch.damage(Random.NormalIntRange(windLo(hero), windHi(hero)), source);
+		if (ch.sprite != null) ch.sprite.flash();
 	}
 
 	/** espinhos de lava (James 23/12): saem do chão até o lugar e machucam quem está em volta, com dano de especial */
