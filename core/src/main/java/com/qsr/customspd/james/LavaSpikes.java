@@ -55,9 +55,9 @@ public class LavaSpikes extends StaffArt {
 
 	public LavaSpikes(int w, int h, float sx, float sy, float ex, float ey, int kind) {
 		super(w, h, FIRE, sx, sy, ex, ey, 1);
-		int k = Math.max(0, Math.min(3, kind));
-		rock = ROCKS[k];
-		lava = GLOWS[k];
+		int tipo = Math.max(0, Math.min(3, kind));
+		rock = ROCKS[tipo];
+		lava = GLOWS[tipo];
 		this.sx = sx;
 		this.sy = sy;
 		this.ex = ex;
