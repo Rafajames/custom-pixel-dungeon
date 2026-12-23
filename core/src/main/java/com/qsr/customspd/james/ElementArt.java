@@ -47,10 +47,10 @@ public class ElementArt extends StaffArt {
 		}
 		//raio: do alto da tela até o ponto, em zigue-zague
 		bolt = jagged(ex, ey - 62, ex, ey, 9, 4f);
-		arcs = new float[4][][];
+		arcs = new float[8][][];
 		for (int a = 0; a < arcs.length; a++) {
-			double ang = Math.PI * (0.15 + 0.7 * a / (arcs.length - 1f)) + Math.PI * 0.5;
-			float r = 11 + 4 * rnd.nextFloat();
+			double ang = Math.PI * 2 * a / arcs.length + 0.3;
+			float r = 12 + 5 * rnd.nextFloat();
 			arcs[a] = jagged(ex, ey, ex + (float) Math.cos(ang) * r, ey + (float) Math.sin(ang) * r * 0.5f, 4, 2.5f);
 		}
 	}
@@ -185,25 +185,33 @@ public class ElementArt extends StaffArt {
 
 	// ------------------------------------------------------------------ raio
 
-	/** raio que cai do céu, arcos que saltam pelo chão em volta e clarões */
+	/** raio em área, como um meteoro: desce do céu até o ponto, explode com um anel e arcos saltam em volta (alcance menor) */
 	private void lightning() {
-		boolean strike = (time >= 0.12f && time < 0.36f) || (time >= 0.9f && time < 1.0f) || (time >= 1.45f && time < 1.52f);
-		if (strike) {
-			for (int i = 0; i + 1 < bolt.length; i++) bolt(bolt[i], bolt[i + 1]);
+		if (time < 0.2f) {
+			float y = ey - 62 + 62 * (time / 0.2f);
+			line(ex - 1, ey - 62, ex - 1, y, RAIO_EDGE);
+			line(ex + 1, ey - 62, ex + 1, y, RAIO_GLOW);
+			line(ex, ey - 62, ex, y, RAIO_CORE);
+			for (int i = -2; i <= 2; i++) for (int j = -2; j <= 2; j++) if (Math.abs(i) + Math.abs(j) <= 3) dot(Math.round(ex) + i, Math.round(y) + j, RAIO_CORE);
+			return;
 		}
-		//clarão no ponto de impacto
-		if (time >= 0.12f && time < 0.2f) ring(ex, ey, 8, RAIO_GLOW);
-		if (time >= 0.12f && time < 0.2f) ring(ex, ey, 4, RAIO_CORE);
-		//arcos pelo chão, um de cada vez, a cada meio segundo
-		for (int a = 0; a < arcs.length; a++) {
-			float t0 = 0.4f + a * 0.5f;
-			if (time >= t0 && time < t0 + 0.14f) for (int i = 0; i + 1 < arcs[a].length; i++)
-				bolt(arcs[a][i], arcs[a][i + 1]);
+		//impacto: anel de luz que cresce e some
+		float grow = clamp((time - 0.2f) / 0.45f);
+		if (time < 0.3f) for (int i = -3; i <= 3; i++) for (int j = -2; j <= 2; j++) dot(Math.round(ex) + i, Math.round(ey) + j, RAIO_CORE);
+		if (time < 0.65f) {
+			ring(ex, ey, Math.round(3 + 12 * grow), RAIO_GLOW);
+			ring(ex, ey, Math.round(2 + 10 * grow), RAIO_EDGE);
 		}
-		//faíscas que caem em volta do ponto nos clarões
-		if (strike) for (int p = 0; p < 10; p++) {
-			float x = ex + (rnd.nextFloat() * 2 - 1) * 14, y = ey - rnd.nextFloat() * 8 + (time * 40) % 8;
-			dot(Math.round(x), Math.round(y), RAIO_GLOW);
+		//arcos da área, que piscam enquanto o anel dura
+		if (time < 1.0f) for (int a = 0; a < arcs.length; a++) {
+			if (((int) ((time - 0.2f) / 0.07f) + a) % 2 != 0) continue;
+			for (int i = 0; i + 1 < arcs[a].length; i++) bolt(arcs[a][i], arcs[a][i + 1]);
+		}
+		//faíscas que voam para fora do ponto
+		if (time < 1.2f) for (int p = 0; p < 12; p++) {
+			float f = (time * 2 + p * 0.37f) % 1f;
+			double t = p * Math.PI * 2 / 12;
+			dot(Math.round(ex + (float) Math.cos(t) * (4 + 16 * f)), Math.round(ey + (float) Math.sin(t) * (4 + 16 * f) * 0.5f), RAIO_GLOW);
 		}
 	}
 
