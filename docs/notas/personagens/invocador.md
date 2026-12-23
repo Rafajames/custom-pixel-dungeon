@@ -10,7 +10,7 @@
   ao morrer deixa tudo no chão; abre portas e baús com as chaves dela; não faz missões.
 
 ## Falta (crítica de 15/12)
-- Aliados demais sem ligação (Cópia, Legião da armadura).
+- Aliados demais sem ligação (Cópia, Companheiro do Sino com desenho de Gnoll, Legião da armadura).
 - Onda de Impacto é um soco; melhor poderes de comandar aliados. Faixas 5 e 6 vazias.
 - Ícones de Invocar Aliado/Exército são fantasmas mas aparece a cópia do herói. Arma = cajado do Mago.
 - James disse que ia sugerir mais melhorias.
@@ -26,6 +26,5 @@
   liberando por nível; especiais já vêm na escolha.
 - Efeito `SoulFx`: almas brotam do chão, giram, mergulham e o aliado sobe; o turno só passa quando ele está de pé.
 - Desenhos: `tools/make_bone_knight.py`, `tools/make_summoner_subclass_icons.py`. Vitrine `cavaleiro` (`KnightShow`).
-- Companheiro do Sino (gnoll) tirado no branch, como no plano de 18/12, esperando ok. O botão do Sino passou a ser
-  **Reunir aliados** (sugestão do Claude): traz os aliados para perto e cura 30% da vida +5% por nível do Sino. O ramo dos espinhos de lava da Druida
+- Pendente: o plano de 18/12 dizia que o Companheiro do Sino sai; ele continua. O ramo dos espinhos de lava da Druida
   também usa o id 52: quem entrar depois no `main` troca o número.

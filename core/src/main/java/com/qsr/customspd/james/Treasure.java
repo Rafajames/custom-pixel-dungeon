@@ -20,11 +20,6 @@ import com.watabou.noosa.Camera;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.Random;
 
-import com.qsr.customspd.actors.Actor;
-import com.qsr.customspd.actors.mobs.Mob;
-import com.qsr.customspd.actors.mobs.npcs.DirectableAlly;
-import com.qsr.customspd.items.scrolls.ScrollOfTeleportation;
-import com.watabou.utils.PathFinder;
 import java.util.ArrayList;
 
 /** Tesouro próprio de um personagem novo: ocupa a vaga de artefato, carrega e sobe de nível com o uso. */
@@ -320,37 +315,22 @@ public abstract class Treasure extends Artifact {
 	public static class PactBell extends Treasure {
 		{ image = GeneralAsset.JAMES_BELL; }
 		String label() { return Tr.t("Bell of Pacts"); }
-		@Override String menuLabel() { return Tr.t("Gather allies"); }
-		String text() { return Tr.t("Brings your allies back to your side and heals part of their health."); }
+		@Override String menuLabel() { return Tr.t("Call companion"); }
+		String text() { return Tr.t("Calls your companion. If it is already alive, restores its health."); }
 		@Override int cost() { return 80; }
-
-		/** traz os aliados invocados para perto (só os que estão longe) e cura uma parte da vida */
 		@Override boolean use(Hero hero) {
-			ArrayList<DirectableAlly> allies = new ArrayList<>();
-			for (Mob mob : Dungeon.level.mobs) if (mob instanceof DirectableAlly && mob.isAlive()) allies.add((DirectableAlly) mob);
-			if (allies.isEmpty()) {
-				GLog.w(Tr.t("You have no allies on this floor."));
-				return false;
-			}
-			for (DirectableAlly ally : allies) {
-				if (!Dungeon.level.adjacent(hero.pos, ally.pos)) {
-					for (int step : PathFinder.NEIGHBOURS8) {
-						int cell = hero.pos + step;
-						if (!Dungeon.level.passable[cell] || Dungeon.level.avoid[cell] || Actor.findChar(cell) != null) continue;
-						ScrollOfTeleportation.appear(ally, cell);
-						Dungeon.level.occupyCell(ally);
-						break;
-					}
-				}
-				ally.followHero();
-				ally.HP = Math.min(ally.HT, ally.HP + ally.HT * (30 + 5 * level()) / 100);
-				Fx.burst(ally.pos, 0x66FF99, 10);
-			}
 			Sample.INSTANCE.play(Assets.Sounds.ALERT);
-			Fx.ring(hero.pos, 0x66FF99, 2f);
-			Dungeon.observe();
-			GameScene.updateFog();
-			return true;
+			for (Object mob : Dungeon.level.mobs) {
+				if (mob instanceof Servant.Companion) {
+					Servant.Companion pet = (Servant.Companion) mob;
+					pet.HP = pet.HT;
+					Fx.ring(pet.pos, 0x66FF99, 1.5f);
+					return true;
+				}
+			}
+			if (Servant.raise(new Servant.Companion(), 2 * level())) return true;
+			GLog.w(Tr.t("There is no room next to you."));
+			return false;
 		}
 	}
 
