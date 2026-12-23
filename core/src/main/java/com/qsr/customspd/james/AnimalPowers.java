@@ -222,12 +222,15 @@ public class AnimalPowers {
 		bird.turnTo(from, to);
 		bird.castPose(false);
 		bird.parent.add(new Gizmo() {
-			private float time = 0, gone = 0;
+			private float time = 0, gone = 0, last = -1;
 			private int passed = 0;
 			private boolean landed = false;
 
 			@Override
 			public void update() {
+				//pôr o rastro atrás empurra a lista do grupo e este objeto seria chamado de novo no mesmo quadro
+				if (last == Game.timeTotal) return;
+				last = Game.timeTotal;
 				time += Game.elapsed;
 				if (time < AIM) {
 					//toma impulso: sobe e recua um pouco
