@@ -68,6 +68,16 @@
 - **Arte grande da tela de escolha:** `core/src/main/assets/splashes/james_druid.jpg`, feita pelo James no Gemini
   (22/12). Faltava o arquivo e o jogo fechava ao tocar nela; o AutoTest agora confere a arte de todas as classes.
 
+- **Especiais das transformações, 23/12** (branch `claude/project-thread-2pnfog`, NÃO publicado): um especial por forma, só naquela
+  forma, só com energia 100% e dano alto (James). Sempre em linha reta da Druida ao inimigo, menos o raio, que cai do céu.
+  Desenhos em `StaffFx.spikes` (0 fogo, 1 gelo, 2 ar, 3 raio); gravar com a vitrine `elementos`.
+  Fogo = espinhos de lava (`LavaSpikes`, aprovado; já é o poder 52: forma de fogo, até 8 casas, nível 40, ícone emprestado do meteoro).
+  Raio = `StaffFx.sky`: o raio amarelo do especial do cajado (`Lightning.nextPower = 2`) e, em 3 casas em volta, a faísca da eletricidade
+  na água; James dispensou a prévia. Gelo = jato de névoa rente ao chão, com as cores da imagem dele (branco, azul-claro, lilás), para
+  não ficar igual à varinha; deixa gelo no chão; espera o ok. Vento = ainda sem desenho aprovado. Gelo, vento e raio ainda não são poderes.
+  Metamorfa (ideias que ele aprovou): lobo uiva e assusta, urso bate no chão e atordoa em volta, pássaro mergulha em linha reta.
+  Ele recusou: trocar só a cor do mesmo efeito, raio desenhado à mão, cristais retos.
+
 ## Decisões do James (20-21/12)
 - Subclasses: **Metamorfa** (vira lobo, urso, pássaro; design em `druida-metamorfa.md`, números sem ok)
   e **Elemental** (come semente do elemento: 10 turnos, +tempo por semente, teto 30; rastro de 2 turnos
