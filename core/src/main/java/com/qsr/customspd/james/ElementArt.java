@@ -150,28 +150,33 @@ public class ElementArt extends StaffArt {
 
 	// ------------------------------------------------------------------ ar
 
-	/** vento: curvas verdes em espiral que correm em linha reta, uma atrás da outra, e deixam fitas no chão */
+	/** vento: curvas verdes grandes que correm em linha reta, um corpo de vento atrás delas, e fitas no chão */
 	private void air() {
 		float front = clamp(time / 0.45f) * len;
 		float fade = clamp(1 - (time - 1.0f) / 0.9f);
 		if (fade <= 0) return;
-		for (int k = 0; k < 6; k++) {
-			float s = front - 4 - k * 6f;
-			if (s < 0) continue;
-			float spin = time * 15 + k * 1.1f;
-			for (int i = 0; i < 14; i++) {
-				float t = i / 13f;
-				float ang = spin + (t - 0.5f) * 2.2f;
-				float r = 5f * (0.6f + 0.4f * (float) Math.sin(t * Math.PI));
-				float cx = sx + dx * s, cy = sy + dy * s - 3;
-				if (fade < 0.5f && i % 2 == 0) continue;
-				dot(Math.round(cx + (float) Math.cos(ang) * r), Math.round(cy + (float) Math.sin(ang) * r * 0.4f), AIR[1 + i % 3]);
+		//corpo do vento: faixa de três pixels que vai atrás da frente
+		for (int i = 0; i <= (int) front; i++) {
+			for (int j = -2; j <= 1; j++) {
+				if (fade < 0.6f && noise(i, j) > 0.5f) continue;
+				dot(Math.round(sx + dx * i - dy * j), Math.round(sy + dy * i + dx * j - 4), j == 0 ? AIR[2] : AIR[1]);
 			}
 		}
-		//fitas no chão, por onde o vento passou
-		for (int i = 0; i <= (int) front; i += 2) {
-			if (noise(i, 3) > 0.6f && fade < 0.7f) continue;
-			dot(Math.round(sx + dx * i), Math.round(sy + dy * i) + 1, AIR[1]);
+		//curvas em espiral, grandes, uma atrás da outra
+		for (int k = 0; k < 7; k++) {
+			float s = front - 3 - k * 5f;
+			if (s < 0) continue;
+			float spin = time * 14 + k * 0.9f;
+			for (int i = 0; i < 22; i++) {
+				float t = i / 21f;
+				float ang = spin + (t - 0.5f) * 2.6f;
+				float r = 7f * (0.55f + 0.45f * (float) Math.sin(t * Math.PI));
+				float cx = sx + dx * s, cy = sy + dy * s - 5;
+				if (fade < 0.5f && i % 2 == 0) continue;
+				int x = Math.round(cx + (float) Math.cos(ang) * r), y = Math.round(cy + (float) Math.sin(ang) * r * 0.5f);
+				dot(x, y, AIR[1 + i % 3]);
+				dot(x + 1, y, AIR[1 + (i + 1) % 3]);
+			}
 		}
 	}
 
