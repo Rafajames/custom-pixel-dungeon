@@ -140,6 +140,13 @@
   Ancestral no centro; muda morta = recomeça. A escada da clareira volta para a passagem. Vitrine `bosque`
   (`james/testes/GroveShow.java`, a Druida mata com um golpe para caber no vídeo).
 
+- **Transformação da Elemental, 23/12** (PUBLICADA no main 23/12 com o ok do James, "Pode publicar"; prévia
+  /mnt/project-files/druida/efeitos/formas_4_elementos_v2.gif): `james/FormFx.java`, chamado por `ElementalForm.eat`
+  quando ela entra numa forma nova (não quando só soma tempo). Fogo = linha de chama subindo pelo corpo (aprovado);
+  gelo = pontas de cristal dos ombros e costas + meia-lua no chão; ar = fitas em espiral (ainda fracas, a refazer);
+  raio = arcos que pulam pelo contorno e descarga do alto. Cenas de forma da vitrine `druida` com câmera parada.
+  Falta: deixar o ar mais forte e conferir o gelo para não parecer o fogo (sem copiar o fogo).
+
 ## Preferências do James
 - Ataque principal: **arremessar sementes** (tipo o Pop Green do Usopp): o efeito acontece onde a semente
   cai, na hora, sem esperar crescer. Transformação em animal fica para depois.
