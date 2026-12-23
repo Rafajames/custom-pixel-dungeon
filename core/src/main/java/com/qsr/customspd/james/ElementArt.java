@@ -157,9 +157,9 @@ public class ElementArt extends StaffArt {
 		if (fade <= 0) return;
 		//corpo do vento: faixa de três pixels que vai atrás da frente
 		for (int i = 0; i <= (int) front; i++) {
-			for (int j = -2; j <= 1; j++) {
+			for (int j = -3; j <= 2; j++) {
 				if (fade < 0.6f && noise(i, j) > 0.5f) continue;
-				dot(Math.round(sx + dx * i - dy * j), Math.round(sy + dy * i + dx * j - 4), j == 0 ? AIR[2] : AIR[1]);
+				dot(Math.round(sx + dx * i - dy * j), Math.round(sy + dy * i + dx * j - 4), j >= -1 && j <= 0 ? AIR[3] : j == -2 ? AIR[2] : AIR[1]);
 			}
 		}
 		//curvas em espiral, grandes, uma atrás da outra
@@ -170,12 +170,13 @@ public class ElementArt extends StaffArt {
 			for (int i = 0; i < 22; i++) {
 				float t = i / 21f;
 				float ang = spin + (t - 0.5f) * 2.6f;
-				float r = 7f * (0.55f + 0.45f * (float) Math.sin(t * Math.PI));
+				float r = 9f * (0.55f + 0.45f * (float) Math.sin(t * Math.PI));
 				float cx = sx + dx * s, cy = sy + dy * s - 5;
 				if (fade < 0.5f && i % 2 == 0) continue;
 				int x = Math.round(cx + (float) Math.cos(ang) * r), y = Math.round(cy + (float) Math.sin(ang) * r * 0.5f);
 				dot(x, y, AIR[1 + i % 3]);
 				dot(x + 1, y, AIR[1 + (i + 1) % 3]);
+				dot(x, y + 1, AIR[2]);
 			}
 		}
 	}
