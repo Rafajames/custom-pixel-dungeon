@@ -19,9 +19,13 @@ import java.util.Arrays;
 /** Vitrine "espinhos": só o DESENHO dos espinhos de lava da Druida (ainda não é um poder), em três direções. */
 public class SpikeShow {
 
-	public static final boolean ON = "espinhos".equals(System.getenv("JAMES_VITRINE"));
+	private static final String VITRINE = System.getenv("JAMES_VITRINE");
+	/** "elementos": os quatro tipos de espinho (lava, gelo, ar, raio), um por cena */
+	private static final boolean ELEM = "elementos".equals(VITRINE);
+	public static final boolean ON = "espinhos".equals(VITRINE) || ELEM;
+	private static boolean spike() { return ELEM || scene < 3; }
 	/** alvo de cada cena, em casas a partir da Druida; {0,0} = as quatro transformações da Elemental */
-	private static final int[][] TARGET = {{6, 0}, {5, -2}, {-6, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}};
+	private static final int[][] TARGET = ELEM ? new int[][]{{6, 0}, {6, 0}, {6, 0}, {6, 0}} : new int[][]{{6, 0}, {5, -2}, {-6, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}};
 	private static final int SHOT = 10, LENGTH = 90;
 	private static int scene = 0, frame = 0;
 
@@ -51,7 +55,7 @@ public class SpikeShow {
 		}
 		Vitrine.hideUi();
 		hero.HP = hero.HT;
-		int left = TARGET[scene][0] < 0 ? 7 : scene > 2 ? 4 : 0, row = Vitrine.y0 + Vitrine.H / 2;
+		int left = TARGET[scene][0] < 0 ? 7 : !spike() ? 4 : 0, row = Vitrine.y0 + Vitrine.H / 2;
 		int target = Vitrine.cell(Vitrine.x0 + left + TARGET[scene][0], row + TARGET[scene][1]);
 		if (frame == 0) {
 			for (Mob m : l.mobs.toArray(new Mob[0])) {
@@ -69,10 +73,10 @@ public class SpikeShow {
 			}
 			hero.pos = Vitrine.cell(Vitrine.x0 + left, row);
 			hero.sprite.place(hero.pos);
-			if (scene < 3) hero.sprite.turnTo(hero.pos, target);
+			if (spike()) hero.sprite.turnTo(hero.pos, target);
 			else hero.sprite.turnTo(hero.pos, hero.pos + 1);
 			hero.sprite.idle();
-			if (scene < 3) {
+			if (spike()) {
 				Vitrine.rat(target);
 				int back = TARGET[scene][0] < 0 ? -1 : 1;
 				Vitrine.rat(target - 2 * back + (scene == 1 ? l.width() : 0));
@@ -82,7 +86,7 @@ public class SpikeShow {
 			Arrays.fill(l.visited, true);
 			GameScene.updateFog();
 		}
-		if (scene > 2) {
+		if (!spike()) {
 			if (frame == 0) {
 				ElementalForm old = hero.buff(ElementalForm.class);
 				if (old != null) old.detach();
@@ -92,10 +96,10 @@ public class SpikeShow {
 		} else if (frame == SHOT) {
 			hero.sprite.zap(target);
 			Sample.INSTANCE.play(Assets.Sounds.ROCKS);
-			StaffFx.spikes(hero.sprite.parent, hero.pos, target, () -> Camera.main.shake(3f, 0.25f));
+			StaffFx.spikes(hero.sprite.parent, hero.pos, target, () -> Camera.main.shake(3f, 0.25f), ELEM ? scene : 0);
 		}
 		//segundo empurrão das mãos, que chama a pedra grande
-		if (scene < 3 && frame == SHOT + Math.round(LavaSpikes.secondPush() * 30)) hero.sprite.zap(target);
+		if (spike() && frame == SHOT + Math.round(LavaSpikes.secondPush() * 30)) hero.sprite.zap(target);
 		for (Mob m : l.mobs) {
 			boolean main = m.pos == target;
 			if (m.sprite != null && (main && frame == SHOT + 26 || !main && frame == SHOT + 17)) {

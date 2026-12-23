@@ -92,10 +92,15 @@ public class StaffFx extends Image {
 
 	/** espinhos de lava da Druida: saem dos pés de quem ataca e vão pelo chão até a casa; `hit` vem com a pedra grande */
 	public static void spikes(Group parent, int from, int to, Callback hit) {
+		spikes(parent, from, to, hit, 0);
+	}
+
+	/** kind: 0 lava, 1 gelo, 2 ar, 3 raio */
+	public static void spikes(Group parent, int from, int to, Callback hit, int kind) {
 		PointF a = DungeonTilemap.tileCenterToWorld(from), b = DungeonTilemap.tileCenterToWorld(to);
 		a.y += 2;
 		b.y += 4;
-		parent.addToFront(new StaffFx(SPIKES, 1, a, b, hit));
+		parent.addToFront(new StaffFx(SPIKES, kind, a, b, hit));
 	}
 
 	/** folga em volta do disparo: a chama sobe bem acima do alvo */
@@ -113,7 +118,7 @@ public class StaffFx extends Image {
 		super();
 		int x0 = (int) Math.floor(Math.min(from.x, to.x)) - SIDE, y0 = (int) Math.floor(Math.min(from.y, to.y)) - TOP;
 		int w = (int) Math.ceil(Math.max(from.x, to.x)) + SIDE - x0, h = (int) Math.ceil(Math.max(from.y, to.y)) + SIDE - y0;
-		art = style == SPIKES ? new LavaSpikes(w, h, from.x - x0, from.y - y0, to.x - x0, to.y - y0)
+		art = style == SPIKES ? new LavaSpikes(w, h, from.x - x0, from.y - y0, to.x - x0, to.y - y0, power)
 				: new StaffArt(w, h, style, from.x - x0, from.y - y0, to.x - x0, to.y - y0, power);
 		arrival = art.arrival();
 		map = new Pixmap(w, h, Pixmap.Format.RGBA8888);
