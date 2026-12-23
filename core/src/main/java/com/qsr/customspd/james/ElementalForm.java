@@ -83,6 +83,7 @@ public class ElementalForm extends Buff {
 		seed.detach(hero.belongings.backpack);
 		int per = BASE + 3 * hero.pointsInTalent(Talent.SC_FROSTLORD_1);
 		ElementalForm f = hero.buff(ElementalForm.class);
+		com.watabou.gltextures.SmartTexture before = f != null && f.element == el || hero.sprite == null ? null : hero.sprite.texture;
 		if (f != null && f.element == el) {
 			f.left = Math.min(MAX, f.left + per);
 		} else {
@@ -94,8 +95,10 @@ public class ElementalForm extends Buff {
 		}
 		GLog.p(Tr.t("Elemental form: ") + Tr.t(TITLES[el]) + " (" + f.left + Tr.t(" turns)."));
 		if (hero.sprite != null) {
-			hero.sprite.emitter().burst(Speck.factory(Speck.STAR), 8);
+			//mais tempo na mesma forma: só o brilho de sempre; forma nova: a transformação
+			if (before == null) hero.sprite.emitter().burst(Speck.factory(Speck.STAR), 8);
 			if (hero.sprite instanceof HeroSprite) ((HeroSprite) hero.sprite).updateArmor();
+			FormFx.play(hero.sprite, before, el);
 		}
 		hero.spendAndNext(1f);
 	}
