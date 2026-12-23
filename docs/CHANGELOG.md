@@ -1,5 +1,12 @@
 # Changelog
 
+## Heróis com desenho novo
+
+- Dez heróis foram redesenhados com a roupa da arte grande de cada um: Guerreiro, Mago, Ladino, Caçadora, Duelista, Lutador, Besteiro, Espadachim Espectral, Invocador e Druida.
+- Eles têm mais quadros de animação: respiram parados, andam com passos completos e esticam o braço no ataque.
+- Cada armadura muda as cores da roupa.
+- As quatro formas da Druida Elemental também foram refeitas no mesmo estilo.
+
 ## Druida: um especial para cada transformação
 
 - Cada forma da Druida tem um ataque especial, que só funciona naquela forma e com a energia em 100%.

@@ -58,7 +58,7 @@ public class HeroShow {
 			HeroArt.ON = true;
 		}
 		if (hero >= CLS.length) {
-			HeroArt.ON = false;
+			HeroArt.ON = true;
 			h.heroClass = real;
 			Game.fixedStep = 0;
 			AutoTest.log("OK vitrine herois " + CLS.length);

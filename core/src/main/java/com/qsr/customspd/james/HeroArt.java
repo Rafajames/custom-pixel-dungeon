@@ -4,13 +4,13 @@ import com.qsr.customspd.actors.hero.HeroClass;
 
 /**
  * Heróis redesenhados no estilo do Mago que o James escolheu (23/12): quadro 16x15, 32 quadros por armadura,
- * roupa e arma da arte grande. PRÉVIA: desligado (ON = false) até ele aprovar; só a vitrine "herois" liga.
+ * roupa e arma da arte grande. Publicado em 23/12, sem armas na mão. ON = false volta aos desenhos antigos.
  * Folhas james_hero_*.png: geradores em /mnt/project-files/herois/ e /mnt/project-files/mago/.
  * Quadros: parado 0-3, anda 4-11, morre 12-16, ataca 17-22, mexe 23-26, no ar 27-28, lê 29-31.
  */
 public class HeroArt {
 
-	public static boolean ON = false;
+	public static boolean ON = true;
 
 	public static final int[] IDLE = {0, 0, 1, 1, 0, 0, 2, 2, 0, 0, 1, 1, 0, 3, 2, 2};
 	public static final int[] RUN = {4, 5, 6, 7, 8, 9, 10, 11};
