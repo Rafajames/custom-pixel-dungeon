@@ -80,7 +80,7 @@
   dano igual ao da lava em TODOS no caminho e em volta do redemoinho, uma vez cada; ícone emprestado do Chute Tornado. James 23/12
   gostou do desenho, mas o azul parecia água ou gelo e estava abaixo da casa: agora usa os brancos e cinzas da forma de ar e fica na linha
   dos pés do inimigo. Dano, trava da forma e energia conferidos na vitrine `vento`. Prévia /mnt/project-files/druida/efeitos/vento_branco_v2.gif;
-  espera o ok para publicar.
+  APROVADO por James 23/12 ("perfeito, tá tudo certo"); falta publicar, junto com fogo, gelo e raio.
   Metamorfa (ideias que ele aprovou): lobo uiva e assusta, urso bate no chão e atordoa em volta, pássaro mergulha em linha reta.
   Ele recusou: trocar só a cor do mesmo efeito, raio desenhado à mão, cristais retos.
 
