@@ -6,6 +6,7 @@ import com.qsr.customspd.actors.hero.Hero;
 import com.qsr.customspd.actors.mobs.Mob;
 import com.qsr.customspd.james.ElementalForm;
 import com.qsr.customspd.james.LavaSpikes;
+import com.qsr.customspd.james.MetaForm;
 import com.qsr.customspd.james.StaffFx;
 import com.qsr.customspd.levels.Level;
 import com.qsr.customspd.levels.Terrain;
@@ -22,11 +23,13 @@ public class SpikeShow {
 	private static final String VITRINE = System.getenv("JAMES_VITRINE");
 	/** "elementos": os quatro tipos de espinho (lava, gelo, ar, raio), um por cena */
 	private static final boolean ELEM = "elementos".equals(VITRINE);
-	public static final boolean ON = "espinhos".equals(VITRINE) || ELEM;
-	private static boolean spike() { return ELEM || scene < 3; }
+	/** "animais": o especial de cada animal da Metamorfa, com os turnos correndo */
+	private static final boolean ANIMAL = "animais".equals(VITRINE);
+	public static final boolean ON = "espinhos".equals(VITRINE) || ELEM || ANIMAL;
+	private static boolean spike() { return ELEM || ANIMAL || scene < 3; }
 	/** alvo de cada cena, em casas a partir da Druida; {0,0} = as quatro transformações da Elemental */
-	private static final int[][] TARGET = ELEM ? new int[][]{{6, 0}, {6, 0}, {6, 0}, {6, 0}} : new int[][]{{6, 0}, {5, -2}, {-6, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}};
-	private static final int SHOT = 10, LENGTH = 90;
+	private static final int[][] TARGET = ANIMAL ? new int[][]{{6, 0}} : ELEM ? new int[][]{{6, 0}, {6, 0}, {6, 0}, {6, 0}} : new int[][]{{6, 0}, {5, -2}, {-6, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}};
+	private static final int SHOT = 10, LENGTH = ANIMAL ? 170 : 90;
 	private static int scene = 0, frame = 0;
 
 	private static com.qsr.customspd.plants.Plant.Seed seed(int element) {
@@ -96,12 +99,22 @@ public class SpikeShow {
 					GameScene.updateMap(c);
 				}
 			}
-			hero.pos = Vitrine.cell(Vitrine.x0 + left, row);
+			hero.pos = Vitrine.cell(Vitrine.x0 + (ANIMAL ? 5 : left), row);
 			hero.sprite.place(hero.pos);
 			if (spike()) hero.sprite.turnTo(hero.pos, target);
 			else hero.sprite.turnTo(hero.pos, hero.pos + 1);
 			hero.sprite.idle();
-			if (ELEM && scene == 1) {
+			if (ANIMAL) {
+				MetaForm old = hero.buff(MetaForm.class);
+				if (old != null) old.detach();
+				MetaForm m = com.qsr.customspd.actors.buffs.Buff.affect(hero, MetaForm.class);
+				m.form = MetaForm.LOBO;
+				m.left = 60;
+				m.enter(hero);
+				int w = l.width();
+				for (int c : new int[]{hero.pos + 2, hero.pos - 2, hero.pos + 1 - 2 * w, hero.pos - 1 + 2 * w}) Vitrine.rat(c);
+				for (Mob r : l.mobs) r.HP = r.HT = 5000;
+			} else if (ELEM && scene == 1) {
 				//quatro dentro do cone, em distâncias e lados diferentes, e um fora dele, que não pode congelar
 				for (int c : new int[]{target - 1, target - 3, target - 2 - l.width(), target - 1 + l.width(), hero.pos + 2 + 2 * l.width()}) Vitrine.rat(c);
 				for (Mob m : l.mobs) m.HP = m.HT = 5000;
@@ -125,6 +138,13 @@ public class SpikeShow {
 				hero.subClass = ElementalForm.SUBCLASS;
 			}
 			if (frame == SHOT) ElementalForm.eat(hero, seed(scene - 3));
+		} else if (ANIMAL) {
+			if (frame == SHOT) {
+				hero.busy();
+				com.qsr.customspd.james.AnimalPowers.howl(hero, hero, () -> hero.spendAndNext(1f));
+			}
+			//depois do uivo o tempo do jogo anda, para ver os inimigos fugirem
+			if (frame > SHOT + 40 && frame % 12 == 0 && hero.ready) hero.spendAndNext(1f);
 		} else if (frame == SHOT && ELEM && scene == 1) {
 			//o ataque de verdade: quem congela aqui é o próprio poder
 			com.qsr.customspd.james.ElementalPowers.iceCone(hero, hero, target, () -> Camera.main.shake(2f, 0.2f));
@@ -136,8 +156,8 @@ public class SpikeShow {
 			StaffFx.spikes(hero.sprite.parent, hero.pos, target, () -> Camera.main.shake(3f, 0.25f), ELEM ? scene : 0);
 		}
 		//segundo empurrão das mãos, que chama a pedra grande
-		if (spike() && !(ELEM && scene % 2 == 1) && frame == SHOT + Math.round(LavaSpikes.secondPush() * 30)) hero.sprite.zap(target);
-		if (!ELEM || scene % 2 == 0) for (Mob m : l.mobs) {
+		if (spike() && !ANIMAL && !(ELEM && scene % 2 == 1) && frame == SHOT + Math.round(LavaSpikes.secondPush() * 30)) hero.sprite.zap(target);
+		if (!ANIMAL && (!ELEM || scene % 2 == 0)) for (Mob m : l.mobs) {
 			boolean main = m.pos == target;
 			if (m.sprite != null && (main && frame == SHOT + 26 || !main && frame == SHOT + 17)) {
 				m.sprite.flash();

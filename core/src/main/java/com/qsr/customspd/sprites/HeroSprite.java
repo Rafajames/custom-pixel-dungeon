@@ -170,6 +170,11 @@ public class HeroSprite extends CharSprite {
 		zap = attack.clone();
 		operate = attack.clone();
 		castUp = idle.clone();
+		//o lobo empinado, de focinho para cima, é a pose do uivo
+		if (f == com.qsr.customspd.james.MetaForm.LOBO) {
+			castUp = new Animation( 1, true );
+			castUp.frames( film, 12 );
+		}
 		castOut = idle.clone();
 		fly = idle.clone();
 		read = idle.clone();

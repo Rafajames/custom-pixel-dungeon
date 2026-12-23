@@ -131,6 +131,20 @@ public class MetaForm extends Buff {
 		int form = formOfPower(power);
 		if (form < 0) return;
 		MetaForm now = hero.buff(MetaForm.class);
+		if (now != null && now.form == form && form == LOBO) {
+			//já é lobo: o botão solta o uivo, só com a energia cheia (James 23/12)
+			if (!Cheats.charges() && core.energy() < 100) {
+				GLog.w(Tr.t("The special needs full energy."));
+				return;
+			}
+			hero.busy();
+			AnimalPowers.howl(core, hero, () -> {
+				core.finish(hero, power, 1f);
+				//o especial gasta a energia toda
+				if (!Cheats.charges()) core.gain(-core.energy());
+			});
+			return;
+		}
 		if (now != null && now.form == form) {
 			GLog.w(Tr.t("You are already in this form."));
 			return;
