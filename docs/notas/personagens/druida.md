@@ -73,8 +73,10 @@
   Desenhos em `StaffFx.spikes` (0 fogo, 1 gelo, 2 ar, 3 raio); gravar com a vitrine `elementos`.
   Fogo = espinhos de lava (`LavaSpikes`, aprovado; já é o poder 52: forma de fogo, até 8 casas, nível 40, ícone emprestado do meteoro).
   Raio = `StaffFx.sky`: o raio amarelo do especial do cajado (`Lightning.nextPower = 2`) e, em 3 casas em volta, a faísca da eletricidade
-  na água; James dispensou a prévia. Gelo = jato de névoa rente ao chão, com as cores da imagem dele (branco, azul-claro, lilás), para
-  não ficar igual à varinha; deixa gelo no chão; espera o ok. Vento = ainda sem desenho aprovado. Gelo, vento e raio ainda não são poderes.
+  na água; James dispensou a prévia. Gelo = cone de névoa rente ao chão (`StaffFx.ice`: 5 casas, 36 graus),
+  com as cores da imagem dele (branco, azul-claro, lilás), para não ficar igual à varinha. Já é o poder 53 (`ElementalPowers.iceCone`):
+  machuca (3/4 do dano do fogo) e congela por 6 turnos TODOS os inimigos dentro do cone, como ele pediu; espera o ok da prévia.
+  Vento = conversa própria, com o desenho do James (`WindWaves`, `tools/make_vento_druida.py`). O raio ainda não é poder.
   Metamorfa (ideias que ele aprovou): lobo uiva e assusta, urso bate no chão e atordoa em volta, pássaro mergulha em linha reta.
   Ele recusou: trocar só a cor do mesmo efeito, raio desenhado à mão, cristais retos.
 
