@@ -73,6 +73,11 @@ public class KnightShow {
 			mask.choose(HeroSubClass.NECROMANCER);
 			AutoTest.log(ok(own(hero, 9) && own(hero, 4) && own(hero, 33) && own(hero, 27) && own(hero, 28) && own(hero, 29) && own(hero, 30) && own(hero, 34) && own(hero, Fists.KNIGHT)) + "Necromante tem todos os poderes");
 		}
+		if (frame == BELL - 15) {
+			//a invocação básica do Sino
+			hero.belongings.artifact.execute(hero, "POWER");
+			AutoTest.log(ok(Servant.count(Servant.Companion.class) == 1) + "Sino chamou o companheiro");
+		}
 		if (frame == BELL || frame == BELL2) hero.belongings.artifact.execute(hero, "MENU");
 		if (frame == CAST - 5 || frame == ARMY - 5) close();
 		if (frame == CAST) {

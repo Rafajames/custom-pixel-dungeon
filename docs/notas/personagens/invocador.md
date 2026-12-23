@@ -26,5 +26,7 @@
   liberando por nível; especiais já vêm na escolha.
 - Efeito `SoulFx`: almas brotam do chão, giram, mergulham e o aliado sobe; o turno só passa quando ele está de pé.
 - Desenhos: `tools/make_bone_knight.py`, `tools/make_summoner_subclass_icons.py`. Vitrine `cavaleiro` (`KnightShow`).
-- Pendente: o plano de 18/12 dizia que o Companheiro do Sino sai; ele continua. O ramo dos espinhos de lava da Druida
+- Sino dos Pactos (James, 23/12): o gnoll **fica** como invocação básica (vale mais que o plano de 18/12) e o Sino precisa
+  de desenho sombrio, que combine com as duas subclasses. Opções em `tools/make_dark_bell.py`, esperando ele escolher.
+- O ramo dos espinhos de lava da Druida
   também usa o id 52: quem entrar depois no `main` troca o número.
