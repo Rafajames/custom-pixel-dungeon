@@ -164,13 +164,15 @@ public class ElementArt extends StaffArt {
 			float s = swirlAt[p] * reach;
 			float lift = Math.max(0, time - 0.6f) * 9;
 			float spin = time * 13 + swirlPhase[p] + s * 0.3f;
-			float r = (3 + 5 * (s / len)) * (0.6f + 0.4f * (p % 3 == 0 ? 1 : 0.5f));
+			float r = (4 + 7 * (s / len)) * (0.7f + 0.5f * (p % 3 == 0 ? 1 : 0.5f));
 			float cx = sx + dx * s, cy = sy + dy * s - lift * (0.3f + 0.7f * swirlAt[p]);
 			float x0 = cx + (float) Math.cos(spin - 0.5f) * r, y0 = cy + (float) Math.sin(spin - 0.5f) * r * 0.45f;
 			float x1 = cx + (float) Math.cos(spin) * r, y1 = cy + (float) Math.sin(spin) * r * 0.45f;
-			int c = AIR[p % AIR.length];
+			int c = AIR[p % 3 + 1];
 			if (fade < 0.5f && p % 2 == 0) continue; //some aos poucos
 			line(x0, y0, x1, y1, c);
+			line(x0, y0 + 1, x1, y1 + 1, AIR[(p + 1) % 3 + 1]);
+			dot(Math.round(x1), Math.round(y1), AIR[3]);
 		}
 		//folhinhas que o vento levanta, fixas em cada volta
 		for (int p = 0; p < 14; p++) {
@@ -207,7 +209,8 @@ public class ElementArt extends StaffArt {
 
 	private void bolt(float[] a, float[] b) {
 		int x0 = Math.round(a[0]), y0 = Math.round(a[1]), x1 = Math.round(b[0]), y1 = Math.round(b[1]);
-		line(x0 - 1, y0, x1 - 1, y1, RAIO_EDGE);
+		line(x0 - 2, y0, x1 - 2, y1, RAIO_EDGE);
+		line(x0 - 1, y0, x1 - 1, y1, RAIO_GLOW);
 		line(x0 + 1, y0, x1 + 1, y1, RAIO_GLOW);
 		line(x0, y0, x1, y1, RAIO_CORE);
 	}
