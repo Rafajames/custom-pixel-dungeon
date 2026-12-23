@@ -176,12 +176,12 @@ public class HeroSprite extends CharSprite {
 			castUp.frames( film, 12 );
 		}
 		castOut = idle.clone();
-		//urso: patas para o alto e depois as quatro patas no chão, para a pancada
+		//urso: os dois braços para o alto e depois os dois no chão, para a pancada
 		if (f == com.qsr.customspd.james.MetaForm.URSO) {
 			castUp = new Animation( 1, true );
-			castUp.frames( film, 7 );
+			castUp.frames( film, 14 );
 			castOut = new Animation( 1, true );
-			castOut.frames( film, 13 );
+			castOut.frames( film, 15 );
 		}
 		fly = idle.clone();
 		read = idle.clone();

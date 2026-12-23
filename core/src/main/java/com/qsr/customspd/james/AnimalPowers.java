@@ -89,9 +89,9 @@ public class AnimalPowers {
 	/** alcance da pancada, quantas casas ela empurra e por quantos turnos atordoa */
 	public static final int SLAM_REACH = 2, SLAM_PUSH = 2;
 	public static final float SLAM_TURNS = 3f;
-	private static final float LIFT = 0.35f, SLAM_END = 1.1f;
+	private static final float LIFT = 0.35f, SLAM_END = 1.35f;
 
-	/** o urso ergue as patas, bate no chão e a onda empurra e atordoa todos os inimigos em volta */
+	/** o urso ergue os dois braços, bate os dois no chão e o tremor empurra e atordoa todos os inimigos em volta */
 	public static void slam(final Object source, final Hero hero, final Callback after) {
 		final HeroSprite bear = hero.sprite instanceof HeroSprite ? (HeroSprite) hero.sprite : null;
 		if (bear != null) bear.castPose(false);
@@ -107,7 +107,8 @@ public class AnimalPowers {
 					if (bear != null) bear.castPose(true);
 					Sample.INSTANCE.play(Assets.Sounds.BLAST, 1f, 0.8f);
 					Sample.INSTANCE.play(Assets.Sounds.ROCKS);
-					Camera.main.shake(4f, 0.4f);
+					//o tremor do DM-300 (chefe do jogo original), que o James pediu em 23/12
+					Camera.main.shake(5f, 1f);
 					hero.sprite.parent.addToBack(new Ripple(hero.sprite.center(), 0));
 					hero.sprite.parent.addToBack(new Ripple(hero.sprite.center(), 0.12f));
 					stones(hero.pos, 1);
@@ -117,6 +118,8 @@ public class AnimalPowers {
 				}
 				//as pedras saltam casa por casa, acompanhando a onda
 				if (ring > 0 && ring < SLAM_REACH && time >= LIFT + ring * 0.1f) stones(hero.pos, ++ring);
+				//o turno já passou, mas ele segue com os braços no chão enquanto treme (se o jogador não agir)
+				if (ring > 0 && bear != null && hero.ready && !bear.casting()) bear.castPose(true);
 				if (time >= SLAM_END) {
 					killAndErase();
 					if (bear != null && bear.casting()) bear.idle();
@@ -132,7 +135,7 @@ public class AnimalPowers {
 			if (Math.max(Math.abs(dx), Math.abs(dy)) != ring || ring > 1 && (dx + dy) % 2 != 0) continue;
 			int x = center % w + dx, y = center / w + dy, c = x + y * w;
 			if (x < 0 || y < 0 || x >= w || y >= Dungeon.level.height() || Dungeon.level.solid[c] || !Dungeon.level.heroFOV[c]) continue;
-			CellEmitter.get(c).burst(Speck.factory(Speck.ROCK), 1);
+			CellEmitter.get(c).start(Speck.factory(Speck.ROCK), 0.12f, 3);
 		}
 	}
 
