@@ -149,8 +149,8 @@
   Elemental = Coração de Fogo (15%/ponto de pôr fogo), de Gelo (quem bate de perto fica gelado 1+pontos turnos; +3/+4
   15/30% de congelar), do Vento (+10% de esquiva/ponto e 15%/ponto de empurrar 1 casa), do Raio (o golpe pula para
   outro inimigo a 2 casas com 25%/ponto do dano); Metamorfa = Alma do Lobo (sangra 15%/ponto do dano da mordida),
-  do Urso (cura 10%/ponto do dano), do Falcão (10%/ponto de cegar 3 turnos), Instinto Selvagem (23/12: sem energia para virar bicho; só -15%/ponto no cansaço;
-  o que ele passa a fazer ainda é decisão do James). Código em `DruidTalents` (onFormHit, onFormDefend, instinct*), ícones em
+  do Urso (cura 10%/ponto do dano), do Falcão (10%/ponto de cegar 3 turnos), Instinto Selvagem (23/12, PUBLICADO com ok do James: sem energia para virar bicho;
+  cada ponto dá +1 turno de forma de animal; -15%/ponto no cansaço). Código em `DruidTalents` (onFormHit, onFormDefend, instinct*), ícones em
   `tools/make_druida_icons.py` (a Druida na forma do elemento + coração; os bichos da faixa 3 + marca).
   A faixa 4 da Druida abre só pela **Semente Ancestral** (`Hero.tier4Open`, `james/Grove.java`); a coroa do 4º
   chefe não serve para ela (vira uma faixa só da coroa, ainda sem desenho; James: "depois a gente vê"). Em mapa
