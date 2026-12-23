@@ -73,7 +73,7 @@ public class ElementArt extends StaffArt {
 	/** quando o golpe chega: no gelo a crosta chega ao fim, no ar o redemoinho cruza a linha, no raio cai do céu */
 	@Override
 	public float arrival() {
-		return kind == 1 ? 0.5f : kind == 2 ? 0.8f : 0.12f;
+		return kind == 1 ? 0.5f : kind == 2 ? 0.8f : kind == 4 ? 0.1f : 0.12f;
 	}
 
 	@Override
@@ -91,6 +91,7 @@ public class ElementArt extends StaffArt {
 		Arrays.fill(px, 0);
 		if (kind == 1) ice();
 		else if (kind == 2) air();
+		else if (kind == 4) crackle();
 		else lightning();
 	}
 
@@ -182,6 +183,19 @@ public class ElementArt extends StaffArt {
 	}
 
 	// ------------------------------------------------------------------ raio
+
+	/** eletricidade que fica no chão em volta do ponto, cerca de 3 casas (48 px), crepitando até o fim */
+	private void crackle() {
+		if (time < 0.1f || time >= END) return;
+		for (int p = 0; p < 40; p++) {
+			if (((int) (time * 14) + p) % 4 == 0) continue;
+			float a = p * 0.91f;
+			float r = 8 + 40 * ((p * 13) % 40) / 40f;
+			int x = Math.round(ex + (float) Math.cos(a) * r), y = Math.round(ey + (float) Math.sin(a) * r * 0.5f);
+			dot(x, y, RAIO_GLOW);
+			if (p % 3 == 0) dot(x + 1, y, RAIO_CORE);
+		}
+	}
 
 	/** raio em área, como um meteoro: desce do céu até o ponto, explode com um anel e arcos saltam em volta (alcance menor) */
 	private void lightning() {

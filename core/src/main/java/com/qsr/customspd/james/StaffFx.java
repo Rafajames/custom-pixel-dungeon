@@ -100,6 +100,12 @@ public class StaffFx extends Image {
 		PointF a = DungeonTilemap.tileCenterToWorld(from), b = DungeonTilemap.tileCenterToWorld(to);
 		a.y += 2;
 		b.y += 4;
+		if (kind == 3) {
+			//raio: o raio amarelo normal do cajado, e o chão crepitando em volta do ponto
+			parent.addToFront(new StaffFx(StaffArt.LIGHTNING, 1, a, b, hit));
+			parent.addToFront(new StaffFx(SPIKES, 4, b, b, null));
+			return;
+		}
 		parent.addToFront(new StaffFx(SPIKES, kind, a, b, hit));
 	}
 
