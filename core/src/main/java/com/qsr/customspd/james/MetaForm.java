@@ -25,6 +25,7 @@ import com.watabou.noosa.Game;
 import com.watabou.noosa.Image;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.Bundle;
+import com.watabou.utils.Callback;
 import com.watabou.utils.PointF;
 import com.watabou.utils.Random;
 
@@ -52,7 +53,7 @@ public class MetaForm extends Buff {
 	public static final HeroSubClass SUBCLASS = HeroSubClass.FLAMELORD;
 
 	/** quadros de cada desenho: largura, altura, quantidade */
-	public static final int[][] FRAMES = {{29, 21, 13}, {24, 24, 13}, {25, 18, 9}};
+	public static final int[][] FRAMES = {{29, 21, 13}, {24, 24, 16}, {25, 18, 9}};
 	/** o pássaro voa na altura do morcego (James 22/12): sobe 5 pixels além do normal */
 	public static final float BIRD_RAISE = 11 / 16f;
 
@@ -132,7 +133,23 @@ public class MetaForm extends Buff {
 		if (form < 0) return;
 		MetaForm now = hero.buff(MetaForm.class);
 		if (now != null && now.form == form) {
-			GLog.w(Tr.t("You are already in this form."));
+			//já é o animal: o botão solta o especial dele, só com a energia cheia (James 23/12)
+			if (!Cheats.charges() && core.energy() < 100) {
+				GLog.w(Tr.t("The special needs full energy."));
+				return;
+			}
+			Callback after = () -> {
+				core.finish(hero, power, 1f);
+				//o especial gasta a energia toda
+				if (!Cheats.charges()) core.gain(-core.energy());
+			};
+			if (form == PASSARO) {
+				aimDive(core, hero, after);
+				return;
+			}
+			hero.busy();
+			if (form == LOBO) AnimalPowers.howl(core, hero, after);
+			else AnimalPowers.slam(core, hero, after);
 			return;
 		}
 		if (now == null && hero.buff(Rest.class) != null) {
@@ -160,6 +177,36 @@ public class MetaForm extends Buff {
 		core.finish(hero, power, 1f);
 		//trocar de animal no meio custa metade; o Instinto Selvagem barateia mais
 		if (price < Fists.cost(power) && !Cheats.charges()) core.gain(Fists.cost(power) - price);
+	}
+
+	/** o mergulho do pássaro pede uma direção */
+	private static void aimDive(final Fists core, final Hero hero, final Callback after) {
+		GameScene.selectCell(new com.qsr.customspd.scenes.CellSelector.Listener() {
+			@Override
+			public void onSelect(Integer cell) {
+				if (cell == null) return;
+				if (cell == hero.pos || !Dungeon.level.heroFOV[cell]) {
+					GLog.w(Tr.t("Choose a target that you can see."));
+					return;
+				}
+				if (Dungeon.level.distance(hero.pos, cell) > AnimalPowers.DIVE_REACH) {
+					GLog.w(Tr.t("Too far away."));
+					return;
+				}
+				java.util.ArrayList<Integer> path = AnimalPowers.divePath(hero, cell);
+				if (hero.rooted || path.isEmpty()) {
+					GLog.w(Tr.t("There is no room to dive there."));
+					return;
+				}
+				hero.busy();
+				AnimalPowers.dive(core, hero, path, after);
+			}
+
+			@Override
+			public String prompt() {
+				return Tr.t("Choose the target");
+			}
+		});
 	}
 
 	public void enter(Hero hero) {

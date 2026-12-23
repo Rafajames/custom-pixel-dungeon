@@ -4,9 +4,7 @@ import com.badlogic.gdx.graphics.Pixmap;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Actor;
 import com.qsr.customspd.actors.Char;
-import com.qsr.customspd.effects.CellEmitter;
 import com.qsr.customspd.effects.Lightning;
-import com.qsr.customspd.effects.particles.SparkParticle;
 import com.qsr.customspd.items.wands.Wand;
 import com.qsr.customspd.items.wands.WandOfCorrosion;
 import com.qsr.customspd.items.wands.WandOfDisintegration;
@@ -24,6 +22,7 @@ import com.watabou.utils.Callback;
 import com.watabou.utils.PointF;
 
 import java.nio.ByteOrder;
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 
@@ -150,20 +149,24 @@ public class StaffFx extends Image {
 	/** até onde o chão crepita em volta do raio, em casas (um pouco menos que a Chuva de Meteoros do cajado) */
 	public static final int SHOCK = 3;
 
-	/** raio do céu: o raio amarelo do especial do cajado (Lightning forte), na vertical, e o chão eletrificado em volta */
-	public static void sky(Group parent, int cell, Callback hit) {
-		PointF ground = DungeonTilemap.tileCenterToWorld(cell);
-		Lightning.nextPower = 2;
-		parent.addToFront(new Lightning(new PointF(ground.x, ground.y - 120), ground, hit));
+	/** as casas que o raio do céu eletrifica: até SHOCK casas do alvo, à vista e sem parede */
+	public static ArrayList<Integer> shocked(int cell) {
+		ArrayList<Integer> out = new ArrayList<>();
 		Level l = Dungeon.level;
 		int w = l.width(), cx = cell % w, cy = cell / w;
 		for (int y = Math.max(0, cy - SHOCK); y <= Math.min(l.height() - 1, cy + SHOCK); y++)
 			for (int x = Math.max(0, cx - SHOCK); x <= Math.min(w - 1, cx + SHOCK); x++) {
 				int c = x + y * w;
-				if ((x - cx) * (x - cx) + (y - cy) * (y - cy) > SHOCK * SHOCK + 1 || l.solid[c] || !l.heroFOV[c]) continue;
-				//a mesma faísca, no mesmo ritmo, da eletricidade na água (Electricity.use)
-				CellEmitter.get(c).start(SparkParticle.FACTORY, 0.05f, 40);
+				if ((x - cx) * (x - cx) + (y - cy) * (y - cy) <= SHOCK * SHOCK + 1 && !l.solid[c] && l.heroFOV[c]) out.add(c);
 			}
+		return out;
+	}
+
+	/** raio do céu: o raio amarelo do especial do cajado (Lightning forte), na vertical */
+	public static void sky(Group parent, int cell, Callback hit) {
+		PointF ground = DungeonTilemap.tileCenterToWorld(cell);
+		Lightning.nextPower = 2;
+		parent.addToFront(new Lightning(new PointF(ground.x, ground.y - 120), ground, hit));
 	}
 
 	/** folga em volta do disparo: a chama sobe bem acima do alvo */
