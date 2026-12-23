@@ -276,7 +276,10 @@ public class DruidShow {
 				f.element = Arrays.asList(ElementalForm.NAMES).indexOf(SCENES[s].substring(6));
 				f.left = 10;
 				f.setImmunities();
+				//a transformação (James 23/12): o desenho de antes é guardado para a Forma nascer do corpo
+				com.watabou.gltextures.SmartTexture before = hero.sprite.texture;
 				if (hero.sprite instanceof com.qsr.customspd.sprites.HeroSprite) ((com.qsr.customspd.sprites.HeroSprite) hero.sprite).updateArmor();
+				com.qsr.customspd.james.FormFx.play(hero.sprite, before, f.element);
 				rat(cell(left + 3, row - 1));
 				rat(cell(left + 3, row + 1));
 			}
