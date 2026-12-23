@@ -1,4 +1,4 @@
-"""Sino dos Pactos sombrio (Invocador). Contorno e luz seguem os artefatos do Shattered: o roxo vem do livro de
+"""Sino dos Pactos sombrio (Invocador). Chifres no Invocador e no Doppelgänger, crânio no Necromante. Contorno e luz seguem os artefatos do Shattered: o roxo vem do livro de
 feitiços e da braçadeira, o osso da caveira de ratazana e das ossadas, o brilho da corrente etérea.
 
 Uso: python3 tools/make_dark_bell.py [pasta]   com pasta, grava lá as três opções da prévia
@@ -97,3 +97,4 @@ if len(sys.argv) > 1:
         draw(grid).save(Path(sys.argv[1]) / f"sino_{name}.png")
 else:
     draw(CHIFRES).save(ITEMS / "james_bell.png")
+    draw(CRANIO).save(ITEMS / "james_bell_skull.png")

@@ -142,6 +142,7 @@ public final class SummonerPowers {
 	/** escolheu a subclasse: avisa os poderes novos e põe o especial no botão de ação */
 	public static void onChoose(Hero hero){
 		if (hero.heroClass != HeroClass.SUMMONER) return;
+		Item.updateQuickslot(); //o Sino muda de desenho no Necromante
 		int special = hero.subClass == HeroSubClass.NECROMANCER ? KNIGHT : 10;
 		GLog.p(Tr.t("New power unlocked: ") + Tr.t(NAMES[special]) + Tr.t(". Tap ") + menuHost(hero) + Tr.t(" to use it."));
 		PowerCore pc = PowerCore.of(hero);

@@ -10,6 +10,8 @@ import com.qsr.customspd.actors.buffs.Buff;
 import com.qsr.customspd.actors.buffs.MagicImmune;
 import com.qsr.customspd.actors.buffs.Paralysis;
 import com.qsr.customspd.actors.hero.Hero;
+import com.qsr.customspd.actors.hero.HeroSubClass;
+import com.qsr.customspd.assets.Asset;
 import com.qsr.customspd.assets.GeneralAsset;
 import com.qsr.customspd.effects.Lightning;
 import com.qsr.customspd.items.Item;
@@ -314,6 +316,10 @@ public abstract class Treasure extends Artifact {
 	/** Invocador: um companheiro permanente */
 	public static class PactBell extends Treasure {
 		{ image = GeneralAsset.JAMES_BELL; }
+		/** com o Necromante o Sino vira um crânio (James 23/12) */
+		@Override public Asset image() {
+			return Dungeon.hero != null && Dungeon.hero.subClass == HeroSubClass.NECROMANCER ? GeneralAsset.JAMES_BELL_SKULL : super.image();
+		}
 		String label() { return Tr.t("Bell of Pacts"); }
 		@Override String menuLabel() { return Tr.t("Call companion"); }
 		String text() { return Tr.t("Calls your companion. If it is already alive, restores its health."); }

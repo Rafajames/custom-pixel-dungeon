@@ -1,5 +1,10 @@
 # Changelog
 
+## Invocador: Sino dos Pactos mais sombrio
+
+- O Sino dos Pactos ganhou um desenho novo: ferro escuro, com chifres e uma rachadura de alma acesa.
+- Quando o Invocador vira Necromante, o Sino se transforma num crânio de olhos acesos. No Doppelgänger ele continua com os chifres.
+
 ## Invocador: subclasses Necromante e Doppelgänger
 
 - O Necromante deixou de ser um personagem separado e virou subclasse do Invocador, com todos os poderes que tinha: Erguer Mortos, Dreno, Maldição, Explosão de Ossos e Ceifa.
