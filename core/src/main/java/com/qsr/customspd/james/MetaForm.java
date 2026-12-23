@@ -34,8 +34,8 @@ import kotlin.Pair;
 /**
  * Subclasse Metamorfa da Druida (James 21-22/12): a própria Druida vira lobo, urso ou pássaro.
  * Cada forma é liberada por um ponto no talento dela (SC_FLAMELORD_1..3) e aparece como poder no
- * menu do estilingue. Entrar custa energia; a forma dura 8 turnos (+2 por ponto extra); quando
- * acaba, espera 15 turnos. Trocar de animal no meio custa metade. Como animal ela não usa o
+ * menu do estilingue. Entrar NÃO custa energia (James 23/12); a forma dura 8 turnos (+2 por ponto extra);
+ * quando acaba, espera 15 turnos. Trocar de animal no meio também não custa, mas não renova o tempo. Como animal ela não usa o
  * estilingue nem as sementes. Desenhos: james_meta_<animal>.png (arte do Gemini encaixada por
  * /mnt/project-files/druida/metamorfa/gemini/encaixar.py, aprovada pelo James em 22/12).
  */
@@ -123,7 +123,7 @@ public class MetaForm extends Buff {
 	}
 
 	public static int duration(Hero hero, int form) {
-		return BASE + 2 * extra(hero, form);
+		return BASE + 2 * extra(hero, form) + DruidTalents.instinctTurns();
 	}
 
 	// ---------- usar o poder ----------
@@ -156,16 +156,15 @@ public class MetaForm extends Buff {
 			GLog.w(Tr.t("Your instinct is still tired: wait ") + (int) Math.ceil(hero.buff(Rest.class).cooldown()) + Tr.t(" turns."));
 			return;
 		}
+		//James 23/12: virar bicho não gasta energia, nem trocar de animal no meio.
+		//Trocar NÃO renova o tempo (senão dava para ser bicho para sempre trocando): a forma acaba na hora
+		//de antes e depois vem o descanso.
 		boolean swap = now != null;
-		int price = DruidTalents.instinctCost(swap ? Fists.cost(power) / 2 : Fists.cost(power));
-		if (!Cheats.charges() && core.energy() < price) {
-			GLog.w(Tr.t("Not enough energy."));
-			return;
-		}
-		if (now != null) now.detachQuiet();
+		int left = swap ? now.left : duration(hero, form);
+		if (swap) now.detachQuiet();
 		MetaForm m = Buff.affect(hero, MetaForm.class);
 		m.form = form;
-		m.left = duration(hero, form);
+		m.left = left;
 		m.enter(hero);
 		if (form == URSO) {
 			int ex = extra(hero, URSO);
@@ -175,8 +174,6 @@ public class MetaForm extends Buff {
 		Sample.INSTANCE.play(Assets.Sounds.CHALLENGE, 0.7f, 1.4f);
 		GLog.p(Tr.t(TITLES[form]) + " (" + m.left + Tr.t(" turns") + ").");
 		core.finish(hero, power, 1f);
-		//trocar de animal no meio custa metade; o Instinto Selvagem barateia mais
-		if (price < Fists.cost(power) && !Cheats.charges()) core.gain(Fists.cost(power) - price);
 	}
 
 	/** o mergulho do pássaro pede uma direção */

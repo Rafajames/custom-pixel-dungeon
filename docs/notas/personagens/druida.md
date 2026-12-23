@@ -40,8 +40,8 @@
 - **Subclasse Metamorfa, etapa 3** PUBLICADA no main 22/12 com ok do James ("Perfeito. Pode publicar", vídeo
   /mnt/project-files/druida/metamorfa/jogo/metamorfa_lento_v5.gif): `james/MetaForm.java`. Cada animal é um poder (49 lobo, 50 urso, 51 pássaro), desde 23/12 um botão
   na barra (`MetaForm.onTalent`; antes ficava no menu do estilingue), liberado por um ponto no talento do animal (SC_FLAMELORD_1..3, ícone = cabeça do animal).
-  Entrar gasta 40 de energia, dura 8 turnos (+2 por ponto extra), depois espera 15 (Instinto cansado); trocar de
-  animal no meio custa metade. Lobo: velocidade x2, ataque até 20% mais rápido, chance de atordoar com pontos
+  Entrar NÃO gasta energia (James 23/12, "sim para os dois"; em branch, ver abaixo), dura 8 turnos (+2 por ponto extra), depois espera 15 (Instinto cansado); trocar de
+  animal no meio também não custa, mas NÃO renova o tempo (senão dava para ser bicho para sempre). Lobo: velocidade x2, ataque até 20% mais rápido, chance de atordoar com pontos
   extras, mordida de frente. Urso (em pé): +armadura, +25% dano, empurra 1 casa, escudo ao virar, 3 cortes.
   Pássaro: voa, desvia x1,5+, 0,7 do dano, onda de vento; NÃO recua mais depois de bicar (James 22/12: animal
   nenhum sai da casa ao atacar). Como animal não usa
@@ -149,8 +149,8 @@
   Elemental = Coração de Fogo (15%/ponto de pôr fogo), de Gelo (quem bate de perto fica gelado 1+pontos turnos; +3/+4
   15/30% de congelar), do Vento (+10% de esquiva/ponto e 15%/ponto de empurrar 1 casa), do Raio (o golpe pula para
   outro inimigo a 2 casas com 25%/ponto do dano); Metamorfa = Alma do Lobo (sangra 15%/ponto do dano da mordida),
-  do Urso (cura 10%/ponto do dano), do Falcão (10%/ponto de cegar 3 turnos), Instinto Selvagem (-10%/ponto de energia
-  e -15%/ponto no cansaço). Código em `DruidTalents` (onFormHit, onFormDefend, instinct*), ícones em
+  do Urso (cura 10%/ponto do dano), do Falcão (10%/ponto de cegar 3 turnos), Instinto Selvagem (23/12, PUBLICADO com ok do James: sem energia para virar bicho;
+  cada ponto dá +1 turno de forma de animal; -15%/ponto no cansaço). Código em `DruidTalents` (onFormHit, onFormDefend, instinct*), ícones em
   `tools/make_druida_icons.py` (a Druida na forma do elemento + coração; os bichos da faixa 3 + marca).
   A faixa 4 da Druida abre só pela **Semente Ancestral** (`Hero.tier4Open`, `james/Grove.java`); a coroa do 4º
   chefe não serve para ela (vira uma faixa só da coroa, ainda sem desenho; James: "depois a gente vê"). Em mapa
