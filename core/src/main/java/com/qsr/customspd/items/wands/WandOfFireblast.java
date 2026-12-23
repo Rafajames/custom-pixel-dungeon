@@ -76,6 +76,8 @@ public class WandOfFireblast extends DamageWand {
 	}
 
 	ConeAOE cone;
+	//no Cajado do Mago não há cone: queima as casas em volta do alvo
+	private ArrayList<Integer> around;
 	//casa onde a bola de fogo explode (primeiro inimigo ou antes da parede)
 	int impact;
 
@@ -85,8 +87,8 @@ public class WandOfFireblast extends DamageWand {
 		Char primary = Actor.findChar(impact);
 		ArrayList<Char> affectedChars = new ArrayList<>();
 		boolean blue = com.qsr.customspd.james.Elements.blue(buffedLvl());
-		ArrayList<Integer> cells = new ArrayList<>(cone.cells);
-		cells.add(impact);
+		ArrayList<Integer> cells = new ArrayList<>(around != null ? around : cone.cells);
+		if (!cells.contains(impact)) cells.add(impact);
 		for( int cell : cells ){
 
 			//ignore caster cell
@@ -200,7 +202,9 @@ public class WandOfFireblast extends DamageWand {
 				Ballistica.STOP_TARGET | Ballistica.STOP_SOLID | Ballistica.IGNORE_SOFT_SOLID);
 
 		final com.watabou.noosa.Group parent = curUser.sprite.parent;
-		//no Cajado do Mago: um jato de fogo que sobe no alvo, no lugar da bola e do cone de partículas
+		//no Cajado do Mago: um jato de fogo que sobe no alvo, no lugar da bola e do cone
+		around = com.qsr.customspd.james.StaffSpecial.inStaff(this)
+				? com.qsr.customspd.james.StaffSpecial.area(impact, charges >= 3 ? 2 : 1) : null;
 		if (com.qsr.customspd.james.StaffFx.shoot(this, false, 1 + charges, parent, curUser, impact, new Callback() {
 			@Override
 			public void call() {
@@ -248,10 +252,11 @@ public class WandOfFireblast extends DamageWand {
 
 	@Override
 	public String statsDesc() {
+		String key = com.qsr.customspd.james.StaffSpecial.inStaff(this) ? "stats_desc_staff" : "stats_desc";
 		if (levelKnown)
-			return Messages.get(this, "stats_desc", chargesPerCast(), min(), max());
+			return Messages.get(this, key, chargesPerCast(), min(), max());
 		else
-			return Messages.get(this, "stats_desc", chargesPerCast(), min(0), max(0));
+			return Messages.get(this, key, chargesPerCast(), min(0), max(0));
 	}
 
 	@Override

@@ -227,7 +227,7 @@ public class StaffSpecial {
 						}
 					});
 				} else if (wand instanceof WindWand) {
-					WindWand.bolt(parent, hero, center, cost, hit);
+					if (!StaffFx.shoot(wand, true, cost, parent, hero, center, hit)) WindWand.bolt(parent, hero, center, cost, hit);
 				} else if (type >= 0 && StaffFx.shoot(wand, true, cost, parent, hero, center, hit)) {
 					//jato próprio do Cajado do Mago
 				} else if (type < 0) {

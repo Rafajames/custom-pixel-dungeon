@@ -16,6 +16,8 @@
 - **Efeitos próprios do Cajado do Mago** (branch `claude/project-thread-4wsk62`, `StaffArt.java` e `StaffFx.java`):
   jatos desenhados ponto a ponto para fogo, gelo, raio, corrosão, desintegração, meteoro e corrupção.
   **Só o cajado**; a varinha solta fica com o tiro de hoje. Cores = as que o jogo já usa em cada ataque.
+  James (23/12): gostou do fogo especial e do gelo especial (cobre o inimigo todo). Fogo do cajado sem cone
+  (queima em volta do alvo), gelo normal igual ao especial, e o giratório (riscos) foi para o vento.
   Prévia: `vitrine=cajado`. Esperando o ok do James.
 
 ## Preferências do James

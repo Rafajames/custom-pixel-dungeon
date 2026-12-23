@@ -12,13 +12,13 @@ import java.util.Random;
  */
 public class StaffArt {
 
-	public static final int FIRE = 0, BLUE_FIRE = 1, FROST = 2, MIST = 3, LIGHTNING = 4, ACID = 5, RAY = 6, METEOR = 7, SHADOW = 8;
+	public static final int FIRE = 0, BLUE_FIRE = 1, WIND = 2, MIST = 3, LIGHTNING = 4, ACID = 5, RAY = 6, METEOR = 7, SHADOW = 8;
 
 	/** cores de cada estilo, da borda para o miolo */
 	private static final int[][] COLORS = {
 			{0x7A1D12, 0xE8501A, 0xEE7722, 0xFFB02E, 0xFFD060, 0xFFF3A0, 0xFFFFFF}, //as cores da bola de fogo (Fx.FIRE)
 			{0x1B2A8C, 0x2448CC, 0x3A7BFF, 0x5AA9FF, 0x93D4FF, 0xD0F0FF, 0xFFFFFF},
-			{0x5AA9E6, 0x88CCFF, 0x9FDCFF, 0xE6F8FF},
+			{0x5FB5A0, 0x8FD9C4, 0xBFEDE0, 0xFFFFFF}, //as cores da Varinha do Vento
 			{0x5AA9E6, 0x88CCFF, 0x9FDCFF, 0xE6F8FF},
 			{0xFFE94D, 0x4488FF, 0xFFFFFF},
 			{0xA85800, 0xFF8800, 0xD4924A, 0xAAAAAA, 0xCCCCCC, 0xEEEEEE},
@@ -184,7 +184,7 @@ public class StaffArt {
 	}
 
 	private void spawnJet(float dt) {
-		owed += dt * (style == FROST ? 60 + 10 * power : style == MIST || style == SHADOW ? 230 : 400);
+		owed += dt * (style == WIND ? 60 + 10 * power : style == MIST || style == SHADOW ? 230 : 400);
 		while (owed >= 1) {
 			owed--;
 			float s = speed * rand(0.92f, 1.05f), side = rand(-1, 1);
@@ -194,15 +194,15 @@ public class StaffArt {
 			float back = owed / (dt * 400f) * dt * speed + rand(0, 1); //espalha dentro do quadro, para o jato não sair picotado
 			b.x = sx + ux * back;
 			b.y = sy + uy * back;
-			float spread = (style == FROST ? 7 : style == MIST || style == SHADOW ? 12 : 11) * (0.8f + 0.2f * power);
+			float spread = (style == WIND ? 7 : style == MIST || style == SHADOW ? 12 : 11) * (0.8f + 0.2f * power);
 			b.vx = ux * s - uy * side * spread;
 			b.vy = uy * s + ux * side * spread;
 			b.far = rand(0, 5 + 2 * power);
 			b.heat = 1.12f - Math.abs(side) * 0.3f;
 			b.hot = core ? 1.5f : 0.75f - 0.4f * Math.abs(side);
-			b.r0 = style == FROST ? 2.5f : liquid ? 1.1f : 1.7f;
-			b.r1 = (style == FROST ? rand(7f, 10.5f) : style == FIRE || style == BLUE_FIRE ? rand(4f, 7f) : rand(3f, 8f)) * (0.75f + 0.15f * power);
-			b.life = arrival() + (style == FROST ? rand(0.12f, 0.3f) : rand(0.25f, 0.62f));
+			b.r0 = style == WIND ? 2.5f : liquid ? 1.1f : 1.7f;
+			b.r1 = (style == WIND ? rand(7f, 10.5f) : style == FIRE || style == BLUE_FIRE ? rand(4f, 7f) : rand(3f, 8f)) * (0.75f + 0.15f * power);
+			b.life = arrival() + (style == WIND ? rand(0.12f, 0.3f) : rand(0.25f, 0.62f));
 			if (core) {
 				b.r1 = 2.2f + 0.3f * power;
 				b.vx = ux * s - uy * side * 2;
@@ -211,7 +211,7 @@ public class StaffArt {
 				b.far = 0;
 			} else if (flame) b.life = arrival() + rand(0.2f, 0.62f + 0.07f * power);
 			else if (style == ACID) b.life = arrival() + rand(0.1f, 0.55f);
-			else if (style != FROST) b.life = arrival() + rand(0.15f, 0.7f);
+			else if (style != WIND) b.life = arrival() + rand(0.15f, 0.7f);
 			b.far = core ? 0 : rand(0, 12 + 4 * power);
 			b.phase = rand(0, 6.28f);
 			bits.add(b);
@@ -255,7 +255,7 @@ public class StaffArt {
 				b.r1 = 0.4f;
 				b.heat = 0.62f + 0.5f * mid;
 				b.life = rand(0.3f, 0.75f);
-			} else if (style == FROST) {
+			} else if (style == WIND) {
 				b.vx = dx * 0.5f;
 				b.vy = dy * 0.5f;
 				b.r0 = 3;
@@ -284,7 +284,7 @@ public class StaffArt {
 		int[] col = COLORS[style];
 		if (style == LIGHTNING) lightning(col);
 		else if (style == RAY) ray(col);
-		else if (style == FROST) for (Bit b : bits) shard(b, col);
+		else if (style == WIND) for (Bit b : bits) shard(b, col);
 		else if (style == MIST || style == SHADOW) cloud(col);
 		else {
 			Arrays.fill(heat, 0);
@@ -372,16 +372,19 @@ public class StaffArt {
 		}
 	}
 
-	/** lasca de gelo comprida e pontuda, deitada para trás */
+	/** risco de vento comprido e pontudo, deitado para trás; gira em volta do jato e, no alvo, vira redemoinho */
 	private void shard(Bit b, int[] col) {
-		float l = size(b), t = Math.max(0.8f, l * 0.27f);
+		//o giro: o risco vai para um lado e para o outro e fica mais curto quando passa na frente
+		float turn = b.phase * 0.25f + time * 22 - ((b.x - sx) * ux + (b.y - sy) * uy) * 0.16f;
+		float l = size(b) * (0.72f + 0.28f * Math.abs((float) Math.cos(turn))), swing = (float) Math.sin(turn) * l * 0.3f;
+		float px = b.x + nx * swing, py = b.y + ny * swing, t = Math.max(0.8f, l * 0.27f);
 		float ax, ay;
 		if (cells != null) { ax = 0.35f; ay = -0.94f; }
 		else { ax = nx * 0.86f - ux * 0.5f; ay = ny * 0.86f - uy * 0.5f; }
 		int c = b.heat > 1.02f ? col[3] : b.heat > 0.94f ? col[2] : b.heat > 0.88f ? col[1] : col[0];
-		for (int y = (int) Math.floor(b.y - l); y <= b.y + l; y++) {
-			for (int x = (int) Math.floor(b.x - l); x <= b.x + l; x++) {
-				float dx = x + 0.5f - b.x, dy = y + 0.5f - b.y;
+		for (int y = (int) Math.floor(py - l); y <= py + l; y++) {
+			for (int x = (int) Math.floor(px - l); x <= px + l; x++) {
+				float dx = x + 0.5f - px, dy = y + 0.5f - py;
 				float a = dx * ax + dy * ay, s = dx * -ay + dy * ax;
 				if (Math.abs(a) / l + Math.abs(s) / t <= 1) dot(x, y, s * ux > 0.3f && c == col[3] ? col[2] : c);
 			}
@@ -406,6 +409,8 @@ public class StaffArt {
 
 	/** feixe branco que engrossa em degraus, com o raio azul enrolado em zigue-zague */
 	private void lightning(int[] col) {
+		//raio forte (especial): o amarelo toma conta, como no raio forte do jogo
+		if (power >= 3) col = new int[]{col[1], col[0], col[2]};
 		float end = grown(), f = fade(), tick = (float) Math.floor(time * 20);
 		float big = 0.75f + 0.2f * power;
 		//pontas do zigue-zague: a cada quadro o raio muda um pouco

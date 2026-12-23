@@ -136,6 +136,11 @@ public class WindWand extends Staves.Base {
 
 	@Override
 	public void fx(final Ballistica bolt, final Callback callback) {
+		//no Cajado do Mago: riscos de vento girando até o alvo
+		if (StaffFx.shoot(this, false, 2, curUser.sprite.parent, curUser, bolt.collisionPos, callback)) {
+			Sample.INSTANCE.play(Assets.Sounds.MISS, 1f, 0.8f);
+			return;
+		}
 		//a nuvem grossa voa até o alvo e, ao chegar, passa por ele e se desfaz
 		Sample.INSTANCE.play(Assets.Sounds.MISS, 1f, 0.8f);
 		final Hero hero = (Hero) curUser;

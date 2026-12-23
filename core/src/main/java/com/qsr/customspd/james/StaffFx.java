@@ -31,7 +31,8 @@ public class StaffFx extends Image {
 	public static int style(Wand w, boolean special) {
 		if (!StaffSpecial.inStaff(w)) return -1;
 		if (w instanceof WandOfFireblast) return Elements.blue(w.buffedLvl()) ? StaffArt.BLUE_FIRE : StaffArt.FIRE;
-		if (w instanceof WandOfFrost) return special ? StaffArt.MIST : StaffArt.FROST;
+		if (w instanceof WandOfFrost) return StaffArt.MIST;
+		if (w instanceof WindWand) return StaffArt.WIND;
 		if (w instanceof WandOfLightning || w instanceof Staves.Storm) return StaffArt.LIGHTNING;
 		if (w instanceof WandOfCorrosion) return StaffArt.ACID;
 		if (w instanceof WandOfDisintegration) return StaffArt.RAY;
