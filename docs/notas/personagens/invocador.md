@@ -14,3 +14,10 @@
 - Onda de Impacto é um soco; melhor poderes de comandar aliados. Faixas 5 e 6 vazias.
 - Ícones de Invocar Aliado/Exército são fantasmas mas aparece a cópia do herói. Arma = cajado do Mago.
 - James disse que ia sugerir mais melhorias.
+
+## Subclasse Necromante (James, 23/12, em prévia, fora do main)
+- O Necromante deixa de ser personagem e vira subclasse do Invocador, com **todos** os poderes dele. No código ainda
+  é classe separada (`HeroClass.NECROMANCER`) e o Invocador ainda tem Comandante e Ocultista: falta trocar.
+- **Especial só dela:** erguer o **cavaleiro de osso** (`KnightServant`, desenho em `tools/make_bone_knight.py`). Efeito
+  `SoulFx`: almas brotam do chão, giram, mergulham e ele sobe. A outra subclasse usa o mesmo efeito em outra cor (dourado, sugestão).
+- Prévia: vitrine `cavaleiro` (`KnightShow`). Falta: ok do James, botão, custo de energia e a troca das subclasses.
