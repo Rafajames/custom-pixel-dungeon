@@ -102,7 +102,9 @@ public class StaffFx extends Image {
 		b.y += 4;
 		if (kind == 3) {
 			//raio: o mesmo raio amarelo do especial do cajado de raio (effects/Lightning), e o chão crepitando em volta do ponto
-			parent.addToFront(new com.qsr.customspd.effects.Lightning(a, b, hit));
+			//o raio cai do céu até o ponto: começa bem acima do alvo
+			PointF sky = new PointF(b.x, b.y - 100);
+			parent.addToFront(new com.qsr.customspd.effects.Lightning(sky, b, hit));
 			parent.addToFront(new StaffFx(SPIKES, 4, b, b, null));
 			return;
 		}
