@@ -25,7 +25,7 @@ public class StaffShow {
 
 	private static final int SHOT1 = 12, SHOT2 = 72, LENGTH = 132;
 	private static final String[] NAMES = {"fogo", "fogo_esp", "gelo", "gelo_esp", "vento", "vento_esp",
-			"corrosao", "desintegracao", "meteoro", "corrupcao", "raio", "raio_esp"};
+			"corrosao", "desintegracao", "meteoro", "corrupcao", "lightning", "lightning_sp"};
 	/** ordem de gravação: o que suja o chão fica por último */
 	private static final int[] ORDER = {10, 11, 9, 8, 6, 4, 5, 2, 0, 7, 3, 1};
 	private static int turn = 0, scene = 10, frame = 0, wait = 0;
