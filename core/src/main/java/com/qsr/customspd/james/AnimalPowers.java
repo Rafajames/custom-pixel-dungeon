@@ -112,13 +112,14 @@ public class AnimalPowers {
 					hero.sprite.parent.addToBack(new Ripple(hero.sprite.center(), 0.12f));
 					stones(hero.pos, 1);
 					strike(source, hero);
+					//o turno passa já na batida, para os inimigos serem jogados junto com a onda
+					after.call();
 				}
 				//as pedras saltam casa por casa, acompanhando a onda
 				if (ring > 0 && ring < SLAM_REACH && time >= LIFT + ring * 0.1f) stones(hero.pos, ++ring);
 				if (time >= SLAM_END) {
 					killAndErase();
-					hero.sprite.idle();
-					after.call();
+					if (bear != null && bear.casting()) bear.idle();
 				}
 			}
 		});
@@ -127,10 +128,11 @@ public class AnimalPowers {
 	private static void stones(int center, int ring) {
 		int w = Dungeon.level.width();
 		for (int dy = -ring; dy <= ring; dy++) for (int dx = -ring; dx <= ring; dx++) {
-			if (Math.max(Math.abs(dx), Math.abs(dy)) != ring) continue;
+			//na volta de fora, casa sim, casa não: pedra demais escondia os inimigos
+			if (Math.max(Math.abs(dx), Math.abs(dy)) != ring || ring > 1 && (dx + dy) % 2 != 0) continue;
 			int x = center % w + dx, y = center / w + dy, c = x + y * w;
 			if (x < 0 || y < 0 || x >= w || y >= Dungeon.level.height() || Dungeon.level.solid[c] || !Dungeon.level.heroFOV[c]) continue;
-			CellEmitter.get(c).burst(Speck.factory(Speck.ROCK), 2);
+			CellEmitter.get(c).burst(Speck.factory(Speck.ROCK), 1);
 		}
 	}
 

@@ -114,7 +114,7 @@ public class SpikeShow {
 				int w = l.width();
 				//urso: três colados, um a 2 casas e um a 4, fora do alcance
 				for (int c : scene == 0 ? new int[]{hero.pos + 2, hero.pos - 2, hero.pos + 1 - 2 * w, hero.pos - 1 + 2 * w}
-						: new int[]{hero.pos + 1, hero.pos - 1, hero.pos + w, hero.pos + 2 - w, hero.pos + 4 + w}) Vitrine.rat(c);
+						: new int[]{hero.pos + 1, hero.pos - 1, hero.pos + w, hero.pos + 2 - w, hero.pos - 4 - w}) Vitrine.rat(c);
 				for (Mob r : l.mobs) r.HP = r.HT = 5000;
 			} else if (ELEM && scene == 1) {
 				//quatro dentro do cone, em distâncias e lados diferentes, e um fora dele, que não pode congelar
@@ -169,7 +169,7 @@ public class SpikeShow {
 		}
 		Vitrine.camera();
 		Vitrine.capture(dir, String.format("espinhos_%d_%03d", scene, frame));
-		if (ANIMAL && scene == 1 && frame == SHOT + 30) check(com.qsr.customspd.actors.buffs.Paralysis.class);
+		if (ANIMAL && scene == 1 && frame == SHOT + 14) check(com.qsr.customspd.actors.buffs.Paralysis.class);
 		if (ELEM && frame == LENGTH && scene == 1) check(com.qsr.customspd.actors.buffs.Frost.class);
 		if (ELEM && frame == LENGTH && scene == 3) check(com.qsr.customspd.actors.buffs.Paralysis.class);
 		if (++frame > LENGTH) {
