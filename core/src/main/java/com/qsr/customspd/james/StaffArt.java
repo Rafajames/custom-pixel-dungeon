@@ -12,7 +12,7 @@ import java.util.Random;
  */
 public class StaffArt {
 
-	public static final int FIRE = 0, BLUE_FIRE = 1, WIND = 2, MIST = 3, LIGHTNING = 4, ACID = 5, RAY = 6, METEOR = 7, SHADOW = 8, FALL = 9;
+	public static final int FIRE = 0, BLUE_FIRE = 1, WIND = 2, MIST = 3, LIGHTNING = 4, ACID = 5, RAY = 6, METEOR = 7, SHADOW = 8;
 
 	/** cores de cada estilo, da borda para o miolo */
 	private static final int[][] COLORS = {
@@ -24,8 +24,7 @@ public class StaffArt {
 			{0xA85800, 0xFF8800, 0xD4924A, 0xAAAAAA, 0xCCCCCC, 0xEEEEEE},
 			{0x8000FF, 0xFF0000, 0xFF0044, 0xFFFFFF},
 			{0x7A1D12, 0xE8501A, 0xFF6622, 0xFFAA33, 0xFFD060, 0xFFF3A0, 0xFFFFFF},
-			{0x000000, 0x220022, 0x440044, 0x660066},
-			{0x7A1D12, 0xE8501A, 0xFF6622, 0xFFAA33, 0xFFD060, 0xFFF3A0, 0xFFFFFF}};
+			{0x000000, 0x220022, 0x440044, 0x660066}};
 
 	private static class Bit {
 		float x, y, vx, vy, r0, r1, age, life, heat, hot = 1f, far, phase;
@@ -87,14 +86,14 @@ public class StaffArt {
 		}
 		nx = px;
 		ny = py;
-		speed = style == LIGHTNING || style == RAY ? 3000f : style == METEOR ? 170f : style == FALL ? 260f : 210f;
+		speed = style == LIGHTNING || style == RAY ? 3000f : style == METEOR ? 260f : 210f;
 		if (cells != null) {
 			emit = style == FIRE || style == BLUE_FIRE ? 0.45f : 0.25f;
 			total = emit + 0.95f;
 		} else if (style == LIGHTNING || style == RAY) {
 			emit = arrival() + 0.22f;
 			total = emit + 0.16f;
-		} else if (style == METEOR || style == FALL) {
+		} else if (style == METEOR) {
 			emit = arrival();
 			total = emit + 0.95f;
 		} else {
@@ -130,35 +129,12 @@ public class StaffArt {
 			}
 			move(b, dt);
 		}
-		if (style == FALL) {
+		if (style == METEOR) {
 			falling(dt);
-			return;
-		}
-		if (style == METEOR && cells == null) {
-			//cada bola que bate se espatifa em labaredas
-			while (landed < 3 && time * speed - landed * 26 >= len) {
-				for (int i = 0; i < 16; i++) {
-					Bit b = new Bit();
-					double o = rnd.nextFloat() * Math.PI * 2;
-					float v = rand(12, 62) * (landed == 0 ? 1f : 0.75f);
-					b.loose = true;
-					b.x = ex;
-					b.y = ey;
-					b.vx = (float) Math.cos(o) * v - ux * 8;
-					b.vy = (float) Math.sin(o) * v * 0.8f - 14;
-					b.r0 = rand(2.5f, 6f);
-					b.r1 = 0.4f;
-					b.heat = rand(0.55f, 0.95f);
-					b.life = rand(0.25f, 0.6f);
-					bits.add(b);
-				}
-				landed++;
-			}
 			return;
 		}
 		if (time > emit) return;
 		if (cells != null) spawnArea(dt);
-		else if (style == METEOR) return;
 		else spawnJet(dt);
 	}
 
@@ -166,7 +142,7 @@ public class StaffArt {
 		b.x += b.vx * dt;
 		b.y += b.vy * dt;
 		if (cells != null || b.loose) {
-			if (style == FIRE || style == BLUE_FIRE || style == METEOR || style == FALL) b.vy -= 40 * dt;
+			if (style == FIRE || style == BLUE_FIRE || style == METEOR) b.vy -= 40 * dt;
 			else {
 				float k = Math.max(0, 1 - 3.5f * dt);
 				b.vx *= k;
@@ -294,15 +270,14 @@ public class StaffArt {
 		else {
 			Arrays.fill(heat, 0);
 			for (Bit b : bits) hot(b);
-			if (style == METEOR && cells == null) balls();
-			if (style == FALL && time < arrival()) glow();
+			if (style == METEOR && time < arrival()) glow();
 			for (int i = 0; i < px.length; i++) {
 				if (heat[i] < 0.07f) continue;
 				//a soma satura: a borda fica fina e o branco só aparece onde o jato é mais denso
-				float v = (style == METEOR || style == FALL) && cells == null ? heat[i] : 1.04f * (1f - (float) Math.exp(-heat[i] * 1.15f));
+				float v = style == METEOR ? heat[i] : 1.04f * (1f - (float) Math.exp(-heat[i] * 1.15f));
 				px[i] = (col[Math.min(col.length - 1, (int) (v * col.length))] << 8) | 0xFF;
 			}
-			if (style == FALL && time < arrival()) stone();
+			if (style == METEOR && time < arrival()) stone();
 		}
 	}
 
@@ -547,38 +522,5 @@ public class StaffArt {
 		disc(cx - 1.4f, cy - 1.6f, r - 2.6f, ROCK[2]);
 		//rachaduras em brasa
 		for (float q = -0.6f; q < 0.7f; q += 0.12f) dot(Math.round(cx + q * r), Math.round(cy + (Math.abs(q * 5 % 1) - 0.3f) * r * 0.7f), 0xFFAA33);
-	}
-
-	/** bolas de fogo em fila: cada uma nasce pequena e clara e cresce até bater, com a cauda rasgada */
-	private void balls() {
-		float gap = 26;
-		for (int i = 0; i < 4; i++) {
-			float a = time * speed - i * gap;
-			if (a < 0 || i > 2) continue;
-			float k = Math.min(1f, a / len), after = Math.max(0, a - len) / speed;
-			if (after > 0.06f) continue;
-			float r = (2f + 6f * k) * (0.85f + 0.15f * power) * (i == 0 ? 1f : 0.8f) * (1 + after * 2.5f);
-			float cx = sx + ux * Math.min(a, len), cy = sy + uy * Math.min(a, len);
-			float hot = 1.15f - 0.5f * k - after * 2.6f;
-			int seed = (int) (time * 15) + i * 3;
-			for (int y = (int) (cy - r * 2); y <= cy + r * 2; y++) {
-				if (y < 0 || y >= h) continue;
-				for (int x = (int) (cx - r * 2); x <= cx + r * 2; x++) {
-					if (x < 0 || x >= w) continue;
-					float dx = x + 0.5f - cx, dy = y + 0.5f - cy;
-					float f = dx * ux + dy * uy, s = dx * nx + dy * ny;
-					//atrás, a borda é rasgada em pontas
-					float lim = r;
-					if (f < 0 && after == 0) {
-						int tooth = Math.abs((int) Math.floor((s + 40) / 2f) * 7 + seed) % 5;
-						lim = r * (0.75f + 0.17f * tooth);
-					}
-					float d = (f * f + s * s) / (lim * lim);
-					if (d > 1) continue;
-					float v = Math.max(0.02f, hot * (1 - 0.5f * d) + 0.12f * f / r);
-					if (v > heat[x + y * w]) heat[x + y * w] = v;
-				}
-			}
-		}
 	}
 }

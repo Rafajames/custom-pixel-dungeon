@@ -17,8 +17,8 @@
   para diferenciar. Fogo do cajado sem cone (queima em volta do alvo). Cores = as que cada ataque já usava.
 
 ## Em prévia (não está no main)
-- **Meteoro do cajado**: duas opções no branch `claude/project-thread-4wsk62` (`StaffFx.meteor`: 1 = bolas de fogo do cajado,
-  2 = pedra caindo do céu e chuva no especial; 0 = o de hoje). Prévia `vitrine=meteoro`. Esperando o James escolher.
+- **Meteoro que cai do céu** (James escolheu esse visual em 23/12; branch `claude/project-thread-4wsk62`). A varinha do meteoro
+  **não aparece mais no jogo** (saiu do sorteio por repetir a de fogo): falta o James decidir como ele é acionado.
 
 ## Preferências do James
 - Não gosta de brilho em raios, órbitas e muitas partículas. Cone de cargas como o fogo ficou estranho.

@@ -25,9 +25,6 @@ import java.util.List;
  */
 public class StaffFx extends Image {
 
-	/** PRÉVIA: 0 = meteoro de hoje, 1 = bolas de fogo saindo do cajado, 2 = pedra caindo do céu */
-	public static int meteor = 0;
-
 	/** estilo do disparo, ou -1 se a varinha está solta ou não tem desenho próprio */
 	public static int style(Wand w, boolean special) {
 		if (!StaffSpecial.inStaff(w)) return -1;
@@ -36,7 +33,7 @@ public class StaffFx extends Image {
 		if (w instanceof WindWand) return StaffArt.WIND;
 		if (w instanceof WandOfCorrosion) return StaffArt.ACID;
 		if (w instanceof WandOfDisintegration) return StaffArt.RAY;
-		if (w instanceof Staves.Meteor && meteor > 0) return meteor == 1 ? StaffArt.METEOR : StaffArt.FALL;
+		if (w instanceof Staves.Meteor) return StaffArt.METEOR;
 		return -1;
 	}
 
@@ -46,7 +43,7 @@ public class StaffFx extends Image {
 		if (style < 0 || parent == null) return false;
 		Char ch = Actor.findChar(cell);
 		PointF to = ch != null && ch.sprite != null ? ch.sprite.destinationCenter() : DungeonTilemap.raisedTileCenterToWorld(cell);
-		if (style == StaffArt.FALL) {
+		if (style == StaffArt.METEOR) {
 			fall(parent, power, to, to.x < from.sprite.center().x, 0, hit);
 			return true;
 		}
@@ -60,7 +57,7 @@ public class StaffFx extends Image {
 
 	/** meteoro que cai do alto, vindo do lado do herói */
 	public static void fall(Group parent, int power, PointF to, boolean left, float delay, Callback hit) {
-		StaffFx f = new StaffFx(StaffArt.FALL, power, new PointF(to.x + (left ? 48 : -48), to.y - 100), to, hit);
+		StaffFx f = new StaffFx(StaffArt.METEOR, power, new PointF(to.x + (left ? 48 : -48), to.y - 100), to, hit);
 		f.wait = delay;
 		parent.addToFront(f);
 	}

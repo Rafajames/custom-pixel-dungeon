@@ -21,38 +21,31 @@ import java.util.Arrays;
 /** Vitrine "cajado": o Mago dispara cada magia do cajado em inimigos, uma vez reto e uma na diagonal. */
 public class StaffShow {
 
-	/** "meteoro": as opções de meteoro do cajado, normal e especial */
-	private static final boolean METEOR = "meteoro".equals(System.getenv("JAMES_VITRINE"));
-	public static final boolean ON = METEOR || "cajado".equals(System.getenv("JAMES_VITRINE"));
+	public static final boolean ON = "cajado".equals(System.getenv("JAMES_VITRINE"));
 
 	private static final int SHOT1 = 12, SHOT2 = 72, LENGTH = 132;
 	private static final String[] NAMES = {"fogo", "fogo_esp", "gelo", "gelo_esp", "vento", "vento_esp",
-			"corrosao", "desintegracao", "meteoro", "corrupcao", "lightning", "lightning_sp"};
+			"corrosao", "desintegracao", "meteoro", "corrupcao", "lightning", "lightning_sp", "meteoro_esp"};
 	/** ordem de gravação: o que suja o chão fica por último */
-	private static final int[] ORDER = METEOR ? new int[]{0, 2, 4, 1, 3, 5} : new int[]{10, 11, 9, 8, 6, 4, 5, 2, 0, 7, 3, 1};
+	private static final int[] ORDER = {12, 10, 11, 9, 8, 6, 4, 5, 2, 0, 7, 3, 1};
 	private static int turn = 0, scene = ORDER[0], frame = 0, wait = 0;
 	private static MagesStaff staff;
 	private static Wand wand;
 
 	private static Wand wand(int s) {
-		if (METEOR) {
-			com.qsr.customspd.james.StaffFx.meteor = s / 2;
-			return new com.qsr.customspd.james.Staves.Meteor();
-		}
 		if (s == 2 || s == 3) return new WandOfFrost();
 		if (s == 4 || s == 5) return new com.qsr.customspd.james.WindWand();
 		if (s == 6) return new com.qsr.customspd.items.wands.WandOfCorrosion();
 		if (s == 7) return new com.qsr.customspd.items.wands.WandOfDisintegration();
-		if (s == 8) return new com.qsr.customspd.james.Staves.Meteor();
+		if (s == 8 || s == 12) return new com.qsr.customspd.james.Staves.Meteor();
 		if (s == 9) return new WandOfCorruption();
-		if (s >= 10) return new WandOfLightning();
+		if (s / 2 == 5) return new WandOfLightning();
 		return new WandOfFireblast();
 	}
 
 	/** cena do especial? */
 	private static boolean special() {
-		if (METEOR) return scene % 2 == 1;
-		return scene == 1 || scene == 3 || scene == 5 || scene == 11;
+		return scene == 1 || scene == 3 || scene == 5 || scene == 11 || scene == 12;
 	}
 
 	public static void frame(String dir) {
@@ -93,7 +86,7 @@ public class StaffShow {
 	private static void fire(Hero hero, int dy) {
 		wand.curCharges = special() ? wand.maxCharges : 3;
 		//no raio, os dois tiros são no mesmo inimigo: o vizinho leva o salto
-		if (scene >= 10) dy = 0;
+		if (scene / 2 == 5) dy = 0;
 		Wand.zapMode(hero, wand, Vitrine.cell(Vitrine.x0 + (dy == 0 ? 6 : 5), Vitrine.y0 + Vitrine.H / 2 + dy), special() ? 1 : 0);
 	}
 
@@ -128,7 +121,7 @@ public class StaffShow {
 		hero.sprite.place(hero.pos);
 		hero.sprite.idle();
 		Vitrine.rat(Vitrine.cell(Vitrine.x0 + 6, row));
-		Vitrine.rat(!METEOR && scene >= 10 ? Vitrine.cell(Vitrine.x0 + 7, row - 1) : Vitrine.cell(Vitrine.x0 + 5, row - 2));
+		Vitrine.rat(scene / 2 == 5 ? Vitrine.cell(Vitrine.x0 + 7, row - 1) : Vitrine.cell(Vitrine.x0 + 5, row - 2));
 		Dungeon.observe();
 		Arrays.fill(l.visited, true);
 		GameScene.updateFog();
