@@ -44,6 +44,12 @@ sheet = np.concatenate(cells, axis=1)
 #junta as variações miúdas de cor da folha em 8 tons
 solid = sheet[..., 3] > 0
 q = Image.fromarray(sheet[solid][None, :, :3]).quantize(8, method=Image.Quantize.MEDIANCUT, dither=0).convert('RGB')
-sheet[solid, :3] = np.asarray(q)[0]
+flat = np.asarray(q)[0]
+#James (23/12): azul parecia água ou gelo. Do mais escuro ao mais claro, viram os cinzas e brancos da forma de ar da Druida
+AIR = [108, 132, 158, 182, 204, 227, 240, 254]
+tones = sorted({tuple(int(v) for v in c) for c in flat}, key=sum)
+assert len(tones) == len(AIR)
+lut = {tone: grey for tone, grey in zip(tones, AIR)}
+sheet[solid, :3] = [[lut[tuple(int(v) for v in c)]] * 3 for c in flat]
 Image.fromarray(sheet).save('core/src/main/assets/effects/james_druid_wind.png')
-print(sheet.shape, solid.sum(), sorted({'%02X%02X%02X' % tuple(c) for c in np.asarray(q)[0]}))
+print(sheet.shape, solid.sum(), sorted({'%02X%02X%02X' % tuple(c) for c in sheet[solid, :3]}))

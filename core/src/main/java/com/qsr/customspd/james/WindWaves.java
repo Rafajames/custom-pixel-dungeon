@@ -28,8 +28,11 @@ public class WindWaves extends Image {
 	private static final int[] WHIRL = {0, 1, 2, 3, 4, 5, 5, 6, 6, 9, 10, 11, 12, 13, 14};
 	/** o redemoinho bate quando chega ao tamanho cheio */
 	private static final int STRIKE = 5;
+	/** as ondas do caminho batem quando passam pela casa */
+	private static final int PASS = 2;
 
 	private final int[] frames;
+	private final int strike;
 	private float time;
 	private Callback hit;
 
@@ -37,6 +40,7 @@ public class WindWaves extends Image {
 		super(Asset.getAssetFilePath(GeneralAsset.JAMES_DRUID_WIND));
 		this.frames = frames;
 		this.hit = hit;
+		strike = frames == WHIRL ? STRIKE : PASS;
 		time = -delay;
 		flipHorizontal = left;
 		frame(frames[0] * W, 0, W, H);
@@ -47,6 +51,11 @@ public class WindWaves extends Image {
 
 	/** solta as ondas de `from` até `to`; `hit` vem quando o redemoinho chega ao tamanho cheio */
 	public static void cast(Group parent, int from, int to, Callback hit) {
+		cast(parent, from, to, hit, null);
+	}
+
+	/** pass[i] vem quando a onda da casa i do caminho (1 = ao lado de quem ataca) passa por ela */
+	public static void cast(Group parent, int from, int to, Callback hit, Callback[] pass) {
 		PointF a = DungeonTilemap.tileCenterToWorld(from), b = DungeonTilemap.tileCenterToWorld(to);
 		boolean left = b.x < a.x;
 		int steps = Math.max(1, Dungeon.level.distance(from, to));
@@ -55,10 +64,10 @@ public class WindWaves extends Image {
 		for (int n = 1; n <= steps; n++) {
 			int i = up ? steps + 1 - n : n;
 			PointF foot = PointF.inter(a, b, i / (float) steps);
-			foot.y += 7;
+			foot.y += 2; //a mesma linha dos pés dos personagens, que o jogo desenha 6 pixels acima da borda da casa
 			boolean last = i == steps;
 			int size = Math.min(WAVES.length - 1, Math.round((i - 1) * (WAVES.length - 1) / Math.max(1f, steps - 2)));
-			parent.addToFront(new WindWaves(last ? WHIRL : WAVES[size], foot, left, (i - 1) * TRAVEL, last ? hit : null));
+			parent.addToFront(new WindWaves(last ? WHIRL : WAVES[size], foot, left, (i - 1) * TRAVEL, last ? hit : pass == null ? null : pass[i]));
 		}
 	}
 
@@ -68,7 +77,7 @@ public class WindWaves extends Image {
 		time += Game.elapsed;
 		if (time < 0) return;
 		int k = (int) (time / FRAME);
-		if (hit != null && k >= STRIKE) {
+		if (hit != null && k >= strike) {
 			Callback c = hit;
 			hit = null;
 			c.call();

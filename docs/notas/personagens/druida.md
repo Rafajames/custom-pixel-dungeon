@@ -76,7 +76,12 @@
   na água; James dispensou a prévia. Gelo = cone de névoa rente ao chão (`StaffFx.ice`: 5 casas, 36 graus),
   com as cores da imagem dele (branco, azul-claro, lilás), para não ficar igual à varinha. Já é o poder 53 (`ElementalPowers.iceCone`):
   machuca (3/4 do dano do fogo) e congela por 6 turnos TODOS os inimigos dentro do cone; aprovado 23/12 ("Perfeito").
-  Vento = conversa própria, com o desenho do James (`WindWaves`, `tools/make_vento_druida.py`). Poder 54 reservado para ele.
+  Vento = `WindWaves`, recortado da folha do James (`tools/sprites/vento_james.png`):
+  ondas em linha reta que crescem até o redemoinho no alvo. É o poder 54 (Whirlwind / Redemoinho): forma de ar, energia 100%, até 8 casas,
+  dano igual ao da lava em TODOS no caminho e em volta do redemoinho, uma vez cada; ícone emprestado do Chute Tornado. James 23/12
+  gostou do desenho, mas o azul parecia água ou gelo e estava abaixo da casa: agora usa os brancos e cinzas da forma de ar e fica na linha
+  dos pés do inimigo. Dano, trava da forma e energia conferidos na vitrine `vento`. Prévia /mnt/project-files/druida/efeitos/vento_branco_v2.gif;
+  APROVADO por James 23/12 ("perfeito, tá tudo certo").
   Raio = poder 55 (`ElementalPowers.skyBolt`): até 8 casas, 3/4 do dano do fogo e paralisia em 3 casas, chão eletrificado 3 turnos.
   Metamorfa (ideias que ele aprovou): lobo uiva (feito em `AnimalPowers.howl`: já lobo e com energia cheia, tocar de novo no botão;
   James pediu igual ao pergaminho, com dano e pavor: clarão vermelho, metade do dano do fogo e pavor em todo inimigo à vista, que some do andar; aprovado 23/12), urso bate os DOIS braços no chão ao mesmo tempo, com o
