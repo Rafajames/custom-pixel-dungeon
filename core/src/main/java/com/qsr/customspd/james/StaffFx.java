@@ -70,11 +70,11 @@ public class StaffFx extends Image {
 			if (c != center && ch != null && ch != com.qsr.customspd.Dungeon.hero && ch.alignment == Char.Alignment.ENEMY) spots.add(c);
 		}
 		com.watabou.utils.Random.shuffle(cells);
-		for (int c : cells) if (spots.size() < 6 && c != center && Actor.findChar(c) == null && !com.qsr.customspd.Dungeon.level.solid[c]) spots.add(c);
+		for (int c : cells) if (spots.size() < Math.max(6, 2 * radius + 1) && c != center && Actor.findChar(c) == null && !com.qsr.customspd.Dungeon.level.solid[c]) spots.add(c);
 		//os menores caem em volta do grande, quase juntos; o golpe vem com o grande
 		for (int i = 0; i < spots.size(); i++)
 			fall(parent, 1, DungeonTilemap.raisedTileCenterToWorld(spots.get(i)), left, i * 0.09f, null);
-		fall(parent, power, DungeonTilemap.raisedTileCenterToWorld(center), left, 0.25f, hit);
+		fall(parent, power, DungeonTilemap.raisedTileCenterToWorld(center), left, Math.max(0.25f, spots.size() * 0.06f), hit);
 	}
 
 	/** raios e feixes entre dois pontos quaisquer (saltos do raio, alvos do especial) */

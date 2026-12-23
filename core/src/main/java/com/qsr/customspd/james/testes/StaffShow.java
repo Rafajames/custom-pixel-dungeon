@@ -21,13 +21,13 @@ import java.util.Arrays;
 /** Vitrine "cajado": o Mago dispara cada magia do cajado em inimigos, uma vez reto e uma na diagonal. */
 public class StaffShow {
 
-	public static final boolean ON = "cajado".equals(System.getenv("JAMES_VITRINE"));
+	public static final boolean ON = "meteoro".equals(System.getenv("JAMES_VITRINE")) || "cajado".equals(System.getenv("JAMES_VITRINE"));
 
 	private static final int SHOT1 = 12, SHOT2 = 72, LENGTH = 132;
 	private static final String[] NAMES = {"fogo", "fogo_esp", "gelo", "gelo_esp", "vento", "vento_esp",
 			"corrosao", "desintegracao", "meteoro", "corrupcao", "lightning", "lightning_sp", "meteoro_esp"};
 	/** ordem de gravação: o que suja o chão fica por último */
-	private static final int[] ORDER = {12, 10, 11, 9, 8, 6, 4, 5, 2, 0, 7, 3, 1};
+	private static final int[] ORDER = "meteoro".equals(System.getenv("JAMES_VITRINE")) ? new int[]{12} : new int[]{12, 10, 11, 9, 8, 6, 4, 5, 2, 0, 7, 3, 1};
 	private static int turn = 0, scene = ORDER[0], frame = 0, wait = 0;
 	private static MagesStaff staff;
 	private static Wand wand;
@@ -37,7 +37,7 @@ public class StaffShow {
 		if (s == 4 || s == 5) return new com.qsr.customspd.james.WindWand();
 		if (s == 6) return new com.qsr.customspd.items.wands.WandOfCorrosion();
 		if (s == 7) return new com.qsr.customspd.items.wands.WandOfDisintegration();
-		if (s == 8 || s == 12) return new com.qsr.customspd.james.Staves.Meteor();
+		if (s == 8) return new com.qsr.customspd.james.Staves.Meteor();
 		if (s == 9) return new WandOfCorruption();
 		if (s / 2 == 5) return new WandOfLightning();
 		return new WandOfFireblast();
@@ -68,8 +68,8 @@ public class StaffShow {
 		Vitrine.hideUi();
 		hero.HP = hero.HT;
 		if (frame == 0) setup(l, hero);
-		if (frame < SHOT1 || frame > SHOT2 - 18 && frame < SHOT2) for (Blob b : l.blobs.values()) b.fullyClear();
-		if (frame == SHOT1 || frame == SHOT2) {
+		if (frame < SHOT1 || scene != 12 && frame > SHOT2 - 18 && frame < SHOT2) for (Blob b : l.blobs.values()) b.fullyClear();
+		if (frame == SHOT1 || frame == SHOT2 && scene != 12) {
 			if (!hero.ready && ++wait < 300) return;
 			wait = 0;
 			fire(hero, frame == SHOT1 ? 0 : -2);
@@ -87,7 +87,7 @@ public class StaffShow {
 		wand.curCharges = special() ? wand.maxCharges : 3;
 		//no raio, os dois tiros são no mesmo inimigo: o vizinho leva o salto
 		if (scene / 2 == 5) dy = 0;
-		Wand.zapMode(hero, wand, Vitrine.cell(Vitrine.x0 + (dy == 0 ? 6 : 5), Vitrine.y0 + Vitrine.H / 2 + dy), special() ? 1 : 0);
+		Wand.zapMode(hero, wand, Vitrine.cell(Vitrine.x0 + (dy == 0 ? 6 : 5), Vitrine.y0 + Vitrine.H / 2 + dy), scene == 12 ? 2 : special() ? 1 : 0);
 	}
 
 	private static void setup(Level l, Hero hero) {
@@ -111,7 +111,7 @@ public class StaffShow {
 		for (Buff b : hero.buffs().toArray(new Buff[0])) if (b instanceof com.qsr.customspd.actors.buffs.Burning) b.detach();
 		if (staff != null) staff.detachAll(hero.belongings.backpack);
 		staff = new MagesStaff(wand(scene));
-		staff.level(special() ? 8 : 3);
+		staff.level(scene == 12 ? 10 : special() ? 8 : 3);
 		staff.updateWand(false);
 		staff.identify();
 		staff.collect();
@@ -122,6 +122,11 @@ public class StaffShow {
 		hero.sprite.idle();
 		Vitrine.rat(Vitrine.cell(Vitrine.x0 + 6, row));
 		Vitrine.rat(scene / 2 == 5 ? Vitrine.cell(Vitrine.x0 + 7, row - 1) : Vitrine.cell(Vitrine.x0 + 5, row - 2));
+		if (scene == 12) {
+			Vitrine.rat(Vitrine.cell(Vitrine.x0 + 8, row + 1));
+			Vitrine.rat(Vitrine.cell(Vitrine.x0 + 4, row + 2));
+			Vitrine.rat(Vitrine.cell(Vitrine.x0 + 8, row - 2));
+		}
 		Dungeon.observe();
 		Arrays.fill(l.visited, true);
 		GameScene.updateFog();

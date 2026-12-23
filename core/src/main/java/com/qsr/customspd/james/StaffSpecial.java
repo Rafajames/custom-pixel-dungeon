@@ -130,13 +130,21 @@ public class StaffSpecial {
 		if (w.cursed || w.curCharges < 10) return 0;
 		if (w instanceof WandOfDisintegration && lvl >= 10) return 10;
 		if (w instanceof Staves.Void && lvl >= 10) return 10;
+		//chuva de meteoros: só no Cajado do Mago com a varinha de fogo (James, 23/12)
+		if (w instanceof WandOfFireblast && lvl >= 10 && inStaff(w)) return 10;
 		return 0;
 	}
 
 	public static String extraName(Wand w) {
 		if (w instanceof WandOfDisintegration) return Tr.t("Disintegrate wall");
 		if (w instanceof Staves.Void) return Tr.t("Swallow lock");
+		if (w instanceof WandOfFireblast) return Tr.t("Meteor Shower");
 		return "Extra";
+	}
+
+	/** chuva de meteoros do cajado de fogo: acerta a área do especial de 4 cargas com o dobro do dano */
+	public static void meteors(Wand wand, int center) {
+		resolve(wand, center, 4, level(wand));
 	}
 
 	public static int radius(int lvl) {
@@ -311,7 +319,7 @@ public class StaffSpecial {
 
 		if (wand instanceof WandOfFireblast || wand instanceof Staves.Meteor) {
 			//a varinha de fogo já cresce com o número de cargas
-			if (wand instanceof WandOfFireblast) strong = 1f;
+			if (wand instanceof WandOfFireblast) strong = extraShot ? 2f : 1f;
 			boolean blue = Elements.blue(lvl);
 			Elements.lightPath(new Ballistica(hero.pos, center, Ballistica.MAGIC_BOLT));
 			//no Cajado do Mago o próprio jato já é a explosão
@@ -372,7 +380,7 @@ public class StaffSpecial {
 			if (cells.contains(hero.pos)) {
 				//armadura Ancestral: imune ao fogo (não leva dano nem queima)
 				if (!ElementArmor.fireproof(hero)) {
-					int self = Math.max(1, Math.round(roll(wand, lvl) * strong * 0.35f));
+					int self = Math.max(1, Math.round(roll(wand, lvl) * (extraShot ? 1f : strong) * 0.35f));
 					if (hero.buff(Burning.class) == null) Buff.affect(hero, Burning.class).reignite(hero, 1f);
 					hero.damage(self, wand);
 					if (!hero.isAlive()) {

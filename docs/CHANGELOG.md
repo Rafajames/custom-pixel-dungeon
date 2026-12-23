@@ -5,6 +5,8 @@
 - As magias de fogo, gelo, vento, corrosão e desintegração ganharam um visual novo quando saem do Cajado do Mago. A varinha solta continua com o tiro de sempre, para dar para ver a diferença.
 - O fogo do cajado não sai mais em cone: o jato queima o alvo e as casas em volta dele. Na varinha solta, o cone continua.
 - O gelo do cajado cobre o inimigo inteiro, e o vento vai girando até ele.
+- Cajado de fogo no +10: com o cajado cheio, uma janelinha deixa escolher a Chuva de Meteoros (10 cargas). Os meteoros caem do céu em cima dos inimigos da área e causam o dobro do dano do especial.
+- Corrigido: o especial de fogo com 4 cargas (do +8 em diante) saía mais fraco que o de 3 cargas.
 
 ## Druida: estilingue só com munição
 

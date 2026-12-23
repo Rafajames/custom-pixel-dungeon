@@ -16,9 +16,8 @@
   gelo, vento (o "giratório"), corrosão e desintegração. **Só o cajado**; a varinha solta fica com o tiro de sempre,
   para diferenciar. Fogo do cajado sem cone (queima em volta do alvo). Cores = as que cada ataque já usava.
 
-## Em prévia (não está no main)
-- **Meteoro que cai do céu** (James escolheu esse visual em 23/12; branch `claude/project-thread-4wsk62`). A varinha do meteoro
-  **não aparece mais no jogo** (saiu do sorteio por repetir a de fogo): falta o James decidir como ele é acionado.
+- **Chuva de Meteoros**: ataque de 10 cargas do Cajado do Mago com fogo +10 (`StaffSpecial.meteors`, `StaffFx.rain`): cai do céu,
+  área do especial, dobro do dano. As varinhas do meteoro e da tempestade seguem fora do sorteio (repetiam fogo e raio).
 
 ## Preferências do James
 - Não gosta de brilho em raios, órbitas e muitas partículas. Cone de cargas como o fogo ficou estranho.

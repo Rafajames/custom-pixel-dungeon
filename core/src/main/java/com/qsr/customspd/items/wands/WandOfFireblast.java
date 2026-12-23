@@ -72,6 +72,8 @@ public class WandOfFireblast extends DamageWand {
 				return 2*(4 + 2*lvl);
 			case 3:
 				return 3*(6+2*lvl);
+			case 4: //especial do +8: antes caía no valor de 1 carga e saía mais fraco que o de 3
+				return 4*(8+2*lvl);
 		}
 	}
 
@@ -83,6 +85,11 @@ public class WandOfFireblast extends DamageWand {
 
 	@Override
 	public void onZap(Ballistica bolt) {
+
+		if (com.qsr.customspd.james.StaffSpecial.extraShot) {
+			com.qsr.customspd.james.StaffSpecial.meteors(this, impact);
+			return;
+		}
 
 		Char primary = Actor.findChar(impact);
 		ArrayList<Char> affectedChars = new ArrayList<>();
@@ -182,6 +189,14 @@ public class WandOfFireblast extends DamageWand {
 		impact = ball.collisionPos;
 		com.qsr.customspd.james.Elements.lightPath(ball); //o fogo ilumina o caminho
 		if (Dungeon.level.solid[impact] && ball.dist > 0) impact = ball.path.get(ball.dist - 1);
+
+		if (com.qsr.customspd.james.StaffSpecial.extraShot) {
+			//ataque de 10 cargas do cajado: chuva de meteoros
+			com.qsr.customspd.james.StaffFx.rain(curUser.sprite.parent, impact, com.qsr.customspd.james.StaffSpecial.radius(buffedLvl()), 3,
+					impact % Dungeon.level.width() < curUser.pos % Dungeon.level.width(), callback);
+			Sample.INSTANCE.play( Assets.Sounds.BURNING );
+			return;
+		}
 
 		//direção do disparo, a partir do herói
 		int w = Dungeon.level.width();
