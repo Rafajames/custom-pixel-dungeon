@@ -109,41 +109,36 @@ public class ElementArt extends StaffArt {
 
 	// ------------------------------------------------------------------ gelo
 
-	/** crosta que corre pelo chão e cristais que nascem nela, altos, e ficam (sem afundar) */
+	/** lascas de gelo inclinadas para trás que saem do chão em sequência rápida, e uma névoa gelada que cobre o alvo */
 	private void ice() {
-		float grow = clamp(time / 0.5f);
-		int reach = (int) (len * grow);
-		for (int i = 0; i <= reach; i++) {
-			float x = sx + dx * i, y = sy + dy * i;
-			for (int j = -4; j <= 4; j++) {
-				float edge = Math.abs(j) / 4f;
-				//bordas tortas: a crosta não é uma faixa reta
-				if (edge > 0.6f && noise(i, j) > 0.55f) continue;
-				int c = edge > 0.75f ? ICE[0] : noise(i / 3, j) > 0.6f ? ICE[3] : ICE[2];
-				dot(Math.round(x - dy * j), Math.round(y + dx * j), c);
-			}
-		}
-		//cristais: triângulos altos, de vários tamanhos, que crescem em sequência
-		int count = 7;
+		int count = 9;
 		for (int k = 0; k < count; k++) {
-			float at = 0.3f + k * 0.11f;
+			float at = 0.05f + k * 0.06f;
 			if (time < at) continue;
-			float s = 9 + (len - 14) * k / (count - 1f);
+			float f = k / (count - 1f);
+			float s = 4 + (len - 6) * f;
 			float x = sx + dx * s, y = sy + dy * s;
-			float size = 0.55f + 0.45f * (float) Math.sin(k * 1.3f + 0.4f) * 0.5f + 0.35f * (k % 3 == 1 ? 1 : 0);
-			float hgt = (9 + 12 * size) * clamp((time - at) / 0.22f);
-			for (int t = 0; t <= hgt; t++) {
-				float wid = 2.2f * (1 - t / (hgt + 0.01f)) + 0.4f;
-				for (int u = -Math.round(wid); u <= Math.round(wid); u++) {
-					int c = Math.abs(u) >= Math.round(wid) ? ICE[0] : u < 0 ? ICE[1] : ICE[3];
-					dot(Math.round(x + u), Math.round(y - t), c);
-				}
-			}
+			float grow = clamp((time - at) / 0.14f);
+			float L = (7 + 6 * (k % 3 == 1 ? 1 : 0.4f)) * grow;
+			//inclinada para trás, em direção à Druida
+			float ux = -dx * 0.55f, uy = -0.85f;
+			float tx = x + ux * L, ty = y + uy * L;
+			line(x - 1, y, tx, ty, ICE[1]);
+			line(x + 1, y, tx, ty, ICE[2]);
+			line(x, y, tx, ty, ICE[3]);
+			if (grow >= 1) dot(Math.round(tx), Math.round(ty), ICE[4]);
 		}
-		//brilho que passa uma vez por cristal, no meio do efeito
-		if (time > 1.5f && time < 1.6f) for (int k = 0; k < count; k += 2) {
-			float s = 9 + (len - 14) * k / (count - 1f);
-			dot(Math.round(sx + dx * s), Math.round(sy + dy * s) - 12, ICE[4]);
+		//névoa gelada que nasce no alvo, cresce, cobre o inimigo e some devagar
+		if (time >= 0.5f && time < END) {
+			float grow = clamp((time - 0.5f) / 0.5f);
+			float fade = clamp(1 - (time - 1.6f) / 0.7f);
+			int r = Math.round(3 + 9 * grow);
+			for (int i = -r; i <= r; i++) for (int j = -r / 2; j <= r / 2; j++) {
+				float d = (float) Math.hypot(i, j * 2) / (r + 0.5f);
+				if (d > 1 || noise(i, j) > 0.45f + 0.5f * d) continue;
+				if (fade < 0.4f && noise(j, i) > 0.5f) continue;
+				dot(Math.round(ex) + i, Math.round(ey) + j - 2, d < 0.5f ? ICE[4] : d < 0.8f ? ICE[3] : ICE[2]);
+			}
 		}
 	}
 
@@ -155,31 +150,38 @@ public class ElementArt extends StaffArt {
 
 	// ------------------------------------------------------------------ ar
 
-	/** redemoinho em linha: fitas que giram e sobem, cruzando a linha e depois se desfazendo */
+	/** funil de vento no alvo: fitas em espiral que sobem, base estreita e topo largo, e uma curva que varre a linha */
 	private void air() {
-		float reach = clamp(time / 0.9f) * len;
-		float fade = clamp(1 - (time - 1.5f) / 0.8f);
-		if (fade <= 0) return;
-		for (int p = 0; p < swirlAt.length; p++) {
-			float s = swirlAt[p] * reach;
-			float lift = Math.max(0, time - 0.6f) * 9;
-			float spin = time * 13 + swirlPhase[p] + s * 0.3f;
-			float r = (4 + 7 * (s / len)) * (0.7f + 0.5f * (p % 3 == 0 ? 1 : 0.5f));
-			float cx = sx + dx * s, cy = sy + dy * s - lift * (0.3f + 0.7f * swirlAt[p]);
-			float x0 = cx + (float) Math.cos(spin - 0.5f) * r, y0 = cy + (float) Math.sin(spin - 0.5f) * r * 0.45f;
-			float x1 = cx + (float) Math.cos(spin) * r, y1 = cy + (float) Math.sin(spin) * r * 0.45f;
-			int c = AIR[p % 3 + 1];
-			if (fade < 0.5f && p % 2 == 0) continue; //some aos poucos
-			line(x0, y0, x1, y1, c);
-			line(x0, y0 + 1, x1, y1 + 1, AIR[(p + 1) % 3 + 1]);
-			dot(Math.round(x1), Math.round(y1), AIR[3]);
+		float sweep = clamp(time / 0.5f);
+		float fade = clamp(1 - (time - 1.3f) / 0.9f);
+		//curva que varre a linha, da Druida ao alvo
+		if (time < 0.6f) {
+			int n = (int) (len * sweep);
+			for (int i = 0; i <= n; i++) {
+				float t = i / (len + 0.01f);
+				float off = (float) Math.sin(t * Math.PI) * 7;
+				float x = sx + dx * i - dy * off, y = sy + dy * i + dx * off - 3;
+				dot(Math.round(x), Math.round(y), AIR[2]);
+				if (i % 2 == 0) dot(Math.round(x), Math.round(y) - 1, AIR[3]);
+			}
 		}
-		//folhinhas que o vento levanta, fixas em cada volta
-		for (int p = 0; p < 14; p++) {
-			float s = clamp(swirlAt[p * 5 % swirlAt.length] * 1.1f) * reach;
-			float y = sy + dy * s - Math.max(0, time - 0.7f) * (14 + p % 4 * 3) * 0.6f - p % 5 * 2;
-			float x = sx + dx * s + (float) Math.sin(time * 10 + p) * 5;
-			if (fade > 0.3f) dot(Math.round(x), Math.round(y), AIR[3]);
+		if (fade <= 0) return;
+		//funil de vento no alvo
+		float start = Math.max(0, time - 0.4f);
+		for (int p = 0; p < 60; p++) {
+			float f = swirlAt[p % swirlAt.length];
+			float h = (f * 30) * clamp(start * 2.2f);
+			float r = 2 + h * 0.32f;
+			float ang = time * 12 + swirlPhase[p % swirlPhase.length] + h * 0.35f;
+			float x0 = ex + (float) Math.cos(ang - 0.6f) * r, y0 = ey - h + (float) Math.sin(ang - 0.6f) * r * 0.35f;
+			float x1 = ex + (float) Math.cos(ang) * r, y1 = ey - h + (float) Math.sin(ang) * r * 0.35f;
+			if (fade < 0.5f && p % 2 == 0) continue;
+			line(x0, y0, x1, y1, AIR[p % 3 + 1]);
+		}
+		//folhinhas e poeira subindo do funil
+		for (int p = 0; p < 10; p++) {
+			float f = (time * 0.9f + p * 0.13f) % 1f;
+			dot(Math.round(ex + (p % 2 == 0 ? -1 : 1) * (4 + 8 * f) + (float) Math.sin(time * 9 + p) * 2), Math.round(ey - 6 - 26 * f), AIR[3]);
 		}
 	}
 
