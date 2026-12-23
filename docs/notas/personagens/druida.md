@@ -74,7 +74,11 @@
   Fogo = espinhos de lava (`LavaSpikes`, aprovado; já é o poder 52: forma de fogo, até 8 casas, nível 40, ícone emprestado do meteoro).
   Raio = `StaffFx.sky`: o raio amarelo do especial do cajado (`Lightning.nextPower = 2`) e, em 3 casas em volta, a faísca da eletricidade
   na água; James dispensou a prévia. Gelo = jato de névoa rente ao chão, com as cores da imagem dele (branco, azul-claro, lilás), para
-  não ficar igual à varinha; deixa gelo no chão; espera o ok. Vento = ainda sem desenho aprovado. Gelo, vento e raio ainda não são poderes.
+  não ficar igual à varinha; deixa gelo no chão; espera o ok. Gelo e raio: ver o branch deles.
+  Vento (branch `claude/project-thread-pypg5u`, NÃO publicado) = `WindWaves`, recortado da folha do James (`tools/sprites/vento_james.png`):
+  ondas em linha reta que crescem até o redemoinho no alvo. É o poder 54 (Whirlwind / Redemoinho): forma de ar, energia 100%, até 8 casas,
+  dano igual ao da lava em volta do alvo, ícone emprestado do Chute Tornado. Prévia /mnt/project-files/druida/efeitos/vento_redemoinho.gif
+  enviada 23/12; espera o ok do visual e a resposta: machucar todos no caminho ou só em volta do alvo. Falta testar o dano no jogo.
   Metamorfa (ideias que ele aprovou): lobo uiva e assusta, urso bate no chão e atordoa em volta, pássaro mergulha em linha reta.
   Ele recusou: trocar só a cor do mesmo efeito, raio desenhado à mão, cristais retos.
 
