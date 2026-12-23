@@ -118,7 +118,8 @@ public class StaffFx extends Image {
 		super();
 		int x0 = (int) Math.floor(Math.min(from.x, to.x)) - SIDE, y0 = (int) Math.floor(Math.min(from.y, to.y)) - TOP;
 		int w = (int) Math.ceil(Math.max(from.x, to.x)) + SIDE - x0, h = (int) Math.ceil(Math.max(from.y, to.y)) + SIDE - y0;
-		art = style == SPIKES ? new LavaSpikes(w, h, from.x - x0, from.y - y0, to.x - x0, to.y - y0, power)
+		art = style == SPIKES ? (power == 0 ? new LavaSpikes(w, h, from.x - x0, from.y - y0, to.x - x0, to.y - y0, 0)
+				: new ElementArt(w, h, power, from.x - x0, from.y - y0, to.x - x0, to.y - y0))
 				: new StaffArt(w, h, style, from.x - x0, from.y - y0, to.x - x0, to.y - y0, power);
 		arrival = art.arrival();
 		map = new Pixmap(w, h, Pixmap.Format.RGBA8888);
