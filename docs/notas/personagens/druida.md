@@ -68,7 +68,7 @@
 - **Arte grande da tela de escolha:** `core/src/main/assets/splashes/james_druid.jpg`, feita pelo James no Gemini
   (22/12). Faltava o arquivo e o jogo fechava ao tocar nela; o AutoTest agora confere a arte de todas as classes.
 
-- **Especiais das transformações, 23/12** (branch `claude/project-thread-2pnfog`, NÃO publicado): um especial por forma, só naquela
+- **Especiais das transformações, 23/12** PUBLICADOS no main 23/12 com ok do James (cartão "Aprovar e publicar"): um especial por forma, só naquela
   forma, só com energia 100% e dano alto (James). Sempre em linha reta da Druida ao inimigo, menos o raio, que cai do céu.
   Desenhos em `StaffFx.spikes` (0 fogo, 1 gelo, 2 ar, 3 raio); gravar com a vitrine `elementos`.
   Fogo = espinhos de lava (`LavaSpikes`, aprovado; já é o poder 54 (`Fists.LAVA`): forma de fogo, até 8 casas, nível 40, ícone emprestado do meteoro).
@@ -86,7 +86,8 @@
   Metamorfa (ideias que ele aprovou): lobo uiva (feito em `AnimalPowers.howl`: já lobo e com energia cheia, tocar de novo no botão;
   James pediu igual ao pergaminho, com dano e pavor: clarão vermelho, metade do dano do fogo e pavor em todo inimigo à vista, que some do andar; aprovado 23/12), urso bate os DOIS braços no chão ao mesmo tempo, com o
   tremor de um chefe do jogo original (`AnimalPowers.slam`, tremor do DM-300, quadros 14 e 15 de `tools/make_urso_pancada.py`), pássaro mergulha em linha
-  reta (`AnimalPowers.dive`: até 8 casas, dano cheio do fogo em todos no caminho, pousa depois do último; espera o ok). Urso aprovado 23/12.
+  reta (`AnimalPowers.dive`: até 8 casas, dano cheio do fogo em todos no caminho, pousa depois do último).
+  Falta: ícones próprios (hoje emprestados) e o James dizer se os danos estão bons jogando.
   Ele recusou: trocar só a cor do mesmo efeito, raio desenhado à mão, cristais retos.
 
 ## Decisões do James (20-21/12)
