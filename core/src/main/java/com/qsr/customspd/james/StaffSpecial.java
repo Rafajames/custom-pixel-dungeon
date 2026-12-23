@@ -313,7 +313,7 @@ public class StaffSpecial {
 			boolean blue = Elements.blue(lvl);
 			Elements.lightPath(new Ballistica(hero.pos, center, Ballistica.MAGIC_BOLT));
 			//no Cajado do Mago o próprio jato já é a explosão
-			boolean jet = inStaff(wand);
+			boolean jet = StaffFx.style(wand, true) >= 0;
 			if (!jet) {
 				Fx.fireBlast(center, 3 + cost);
 				Fx.ring(center, blue ? 0x3A7BFF : 0xFFAA33, radius(lvl));
@@ -423,10 +423,7 @@ public class StaffSpecial {
 				arcs.add(new Lightning.Arc(from, mid(ch)));
 				from = mid(ch);
 			}
-			if (inStaff(wand)) {
-				Lightning.nextPower = 0;
-				StaffFx.chain(hero.sprite.parent, cost, arcs);
-			} else if (!arcs.isEmpty()) hero.sprite.parent.addToFront(new Lightning(arcs, null));
+			if (!arcs.isEmpty()) hero.sprite.parent.addToFront(new Lightning(arcs, null));
 			Sample.INSTANCE.play(Assets.Sounds.LIGHTNING);
 			//raio na água eletrifica a poça; faísca em gás explode
 			int shockPower = Math.min(5, 1 + cost);

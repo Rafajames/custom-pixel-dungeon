@@ -1,5 +1,11 @@
 # Changelog
 
+## Cajado do Mago: ataques com visual próprio
+
+- As magias de fogo, gelo, vento, corrosão e desintegração ganharam um visual novo quando saem do Cajado do Mago. A varinha solta continua com o tiro de sempre, para dar para ver a diferença.
+- O fogo do cajado não sai mais em cone: o jato queima o alvo e as casas em volta dele. Na varinha solta, o cone continua.
+- O gelo do cajado cobre o inimigo inteiro, e o vento vai girando até ele.
+
 ## Druida: estilingue só com munição
 
 - O estilingue agora é só para pedrinha, sementes e pedras rúnicas: saiu o botão de poderes.

@@ -32,7 +32,7 @@ public class Staves {
 		@Override public int min(int lvl) { return 3 + lvl; }
 		@Override public int max(int lvl) { return 9 + 3 * lvl; }
 
-		/** no Cajado do Mago, o meteoro e a tempestade têm desenho próprio */
+		/** no Cajado do Mago, usa o desenho próprio se a varinha tiver um */
 		@Override
 		public void fx(Ballistica bolt, com.watabou.utils.Callback callback) {
 			if (StaffFx.shoot(this, false, 2, curUser.sprite.parent, curUser, bolt.collisionPos, callback)) Sample.INSTANCE.play(Assets.Sounds.ZAP);
@@ -63,7 +63,7 @@ public class Staves {
 
 		@Override
 		public void onZap(Ballistica bolt) {
-			if (!StaffSpecial.inStaff(this)) {
+			if (StaffFx.style(this, false) < 0) {
 				Fx.burst(bolt.collisionPos, 0xFF6622, 30);
 				Fx.ring(bolt.collisionPos, 0xFFAA33, 1.5f);
 			}

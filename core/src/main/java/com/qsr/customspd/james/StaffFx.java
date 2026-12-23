@@ -5,11 +5,9 @@ import com.qsr.customspd.actors.Actor;
 import com.qsr.customspd.actors.Char;
 import com.qsr.customspd.items.wands.Wand;
 import com.qsr.customspd.items.wands.WandOfCorrosion;
-import com.qsr.customspd.items.wands.WandOfCorruption;
 import com.qsr.customspd.items.wands.WandOfDisintegration;
 import com.qsr.customspd.items.wands.WandOfFireblast;
 import com.qsr.customspd.items.wands.WandOfFrost;
-import com.qsr.customspd.items.wands.WandOfLightning;
 import com.qsr.customspd.tiles.DungeonTilemap;
 import com.watabou.gltextures.SmartTexture;
 import com.watabou.noosa.Game;
@@ -33,11 +31,8 @@ public class StaffFx extends Image {
 		if (w instanceof WandOfFireblast) return Elements.blue(w.buffedLvl()) ? StaffArt.BLUE_FIRE : StaffArt.FIRE;
 		if (w instanceof WandOfFrost) return StaffArt.MIST;
 		if (w instanceof WindWand) return StaffArt.WIND;
-		if (w instanceof WandOfLightning || w instanceof Staves.Storm) return StaffArt.LIGHTNING;
 		if (w instanceof WandOfCorrosion) return StaffArt.ACID;
 		if (w instanceof WandOfDisintegration) return StaffArt.RAY;
-		if (w instanceof Staves.Meteor) return StaffArt.METEOR;
-		if (w instanceof WandOfCorruption) return StaffArt.SHADOW;
 		return -1;
 	}
 
@@ -60,7 +55,7 @@ public class StaffFx extends Image {
 		parent.addToFront(new StaffFx(style, power, from, to, hit));
 	}
 
-	/** cadeia de raios já calculada pela varinha */
+	/** GUARDADO para uso futuro (James, 23/12): o raio novo, em cadeia. Raio e corrupção ficaram com o visual de sempre. */
 	public static void chain(Group parent, int power, List<com.qsr.customspd.effects.Lightning.Arc> arcs) {
 		for (int i = 0; i < arcs.size(); i++)
 			beam(parent, StaffArt.LIGHTNING, i == 0 ? power : 1, arcs.get(i).from(), arcs.get(i).to(), null);

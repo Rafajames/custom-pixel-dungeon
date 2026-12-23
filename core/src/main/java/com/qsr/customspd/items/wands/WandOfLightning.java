@@ -162,10 +162,7 @@ public class WandOfLightning extends DamageWand {
 		}
 
 		//don't want to wait for the effect before processing damage.
-		if (com.qsr.customspd.james.StaffSpecial.inStaff(this)) {
-			com.qsr.customspd.james.StaffFx.chain(curUser.sprite.parent, 1 + Lightning.nextPower, arcs);
-			Lightning.nextPower = 0;
-		} else curUser.sprite.parent.addToFront( new Lightning( arcs, null ) );
+		curUser.sprite.parent.addToFront( new Lightning( arcs, null ) );
 		Sample.INSTANCE.play( Assets.Sounds.LIGHTNING );
 		callback.call();
 	}

@@ -12,16 +12,18 @@
   escolha e tem carga longa (anel arco-íris). Desintegração +10: desintegrar parede (o tiro já
   atravessa paredes).
 
+- **Efeitos próprios do Cajado do Mago** (`StaffArt.java`, `StaffFx.java`): jatos desenhados ponto a ponto para fogo,
+  gelo, vento (o "giratório"), corrosão e desintegração. **Só o cajado**; a varinha solta fica com o tiro de sempre,
+  para diferenciar. Fogo do cajado sem cone (queima em volta do alvo). Cores = as que cada ataque já usava.
+
 ## Em prévia (não está no main)
-- **Efeitos próprios do Cajado do Mago** (branch `claude/project-thread-4wsk62`, `StaffArt.java` e `StaffFx.java`):
-  jatos desenhados ponto a ponto para fogo, gelo, raio, corrosão, desintegração, meteoro e corrupção.
-  **Só o cajado**; a varinha solta fica com o tiro de hoje. Cores = as que o jogo já usa em cada ataque.
-  James (23/12): gostou do fogo especial e do gelo especial (cobre o inimigo todo). Fogo do cajado sem cone
-  (queima em volta do alvo), gelo normal igual ao especial, e o giratório (riscos) foi para o vento.
-  Prévia: `vitrine=cajado`. Esperando o ok do James.
+- **Meteoro do cajado**: James quer ver opções dentro do jogo antes.
 
 ## Preferências do James
 - Não gosta de brilho em raios, órbitas e muitas partículas. Cone de cargas como o fogo ficou estranho.
+
+- **Raio e corrupção: ficam com o visual de sempre.** O raio novo está GUARDADO para uso futuro (`StaffFx.chain`,
+  estilo `StaffArt.LIGHTNING`); a nuvem da corrupção também (`StaffArt.SHADOW`).
 
 ## Falta
 - **+15: "transformar a sala"** (10 cargas, ~30 turnos) para cada varinha: gelo neve, fogo lava,

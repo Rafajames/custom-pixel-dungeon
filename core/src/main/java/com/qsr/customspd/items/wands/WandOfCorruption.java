@@ -253,10 +253,6 @@ public class WandOfCorruption extends Wand {
 
 	@Override
 	public void fx(Ballistica bolt, Callback callback) {
-		if (com.qsr.customspd.james.StaffFx.shoot(this, false, 2, curUser.sprite.parent, curUser, bolt.collisionPos, callback)) {
-			Sample.INSTANCE.play(Assets.Sounds.ZAP);
-			return;
-		}
 		MagicMissile.boltFromChar( curUser.sprite.parent,
 				MagicMissile.SHADOW,
 				curUser.sprite,
