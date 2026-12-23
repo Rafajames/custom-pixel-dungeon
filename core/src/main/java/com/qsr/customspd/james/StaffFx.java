@@ -13,6 +13,8 @@ import com.qsr.customspd.items.wands.WandOfDisintegration;
 import com.qsr.customspd.items.wands.WandOfFireblast;
 import com.qsr.customspd.items.wands.WandOfFrost;
 import com.qsr.customspd.levels.Level;
+import com.qsr.customspd.mechanics.Ballistica;
+import com.qsr.customspd.mechanics.ConeAOE;
 import com.qsr.customspd.tiles.DungeonTilemap;
 import com.watabou.gltextures.SmartTexture;
 import com.watabou.noosa.Game;
@@ -22,6 +24,7 @@ import com.watabou.utils.Callback;
 import com.watabou.utils.PointF;
 
 import java.nio.ByteOrder;
+import java.util.HashSet;
 import java.util.List;
 
 /**
@@ -105,11 +108,39 @@ public class StaffFx extends Image {
 		PointF a = DungeonTilemap.tileCenterToWorld(from), b = DungeonTilemap.tileCenterToWorld(to);
 		a.y += 2;
 		b.y += 4;
+		if (kind == 1) {
+			ice(parent, from, to, hit);
+			return;
+		}
 		if (kind == 3) {
 			sky(parent, to, hit);
 			return;
 		}
 		parent.addToFront(new StaffFx(SPIKES, kind, a, b, hit));
+	}
+
+	/** cone de gelo da Druida: alcance em casas e abertura em graus */
+	public static final int ICE_REACH = 5, ICE_ANGLE = 36;
+
+	/** o cone de gelo sai de `from` na direção de `to`, até ICE_REACH ou a parede; devolve as casas que ele congela */
+	public static HashSet<Integer> ice(Group parent, int from, int to, Callback hit) {
+		Ballistica line = new Ballistica(from, to, Ballistica.WONT_STOP);
+		HashSet<Integer> cells = new ConeAOE(line, ICE_REACH, ICE_ANGLE, Ballistica.STOP_SOLID | Ballistica.IGNORE_SOFT_SOLID).cells;
+		PointF a = DungeonTilemap.tileCenterToWorld(from), b = DungeonTilemap.tileCenterToWorld(to);
+		int free = 0;
+		for (int c : line.subPath(1, line.dist)) {
+			if (Dungeon.level.solid[c]) break;
+			free = c;
+			if (Dungeon.level.trueDistance(from, c) >= ICE_REACH) break;
+		}
+		float len = (float) Math.hypot(b.x - a.x, b.y - a.y);
+		float reach = (free == 0 ? 0.5f : Math.min(ICE_REACH, Dungeon.level.trueDistance(from, free)) + 0.5f) * DungeonTilemap.SIZE / len;
+		b = new PointF(a.x + (b.x - a.x) * reach, a.y + (b.y - a.y) * reach);
+		a.y += 3;
+		b.y += 3;
+		parent.addToBack(new StaffFx(SPIKES, 4, a, b, null));
+		parent.addToFront(new StaffFx(SPIKES, 1, a, b, hit));
+		return cells;
 	}
 
 	/** até onde o chão crepita em volta do raio, em casas (um pouco menos que a Chuva de Meteoros do cajado) */

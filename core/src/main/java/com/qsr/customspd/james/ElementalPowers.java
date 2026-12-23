@@ -134,6 +134,31 @@ final class ElementalPowers {
 		}
 	}
 
+	/** quantos turnos o cone de gelo deixa cada inimigo congelado */
+	static final float ICE_TURNS = 6f;
+
+	/** dano do cone de gelo: 3/4 do fogo, porque pega vários e ainda congela */
+	static int iceLo(Hero hero){ return (25 + 3 * Dungeon.depth + 2 * hero.lvl + 2 * weaponLevel(hero)) * 3 / 4; }
+	static int iceHi(Hero hero){ return (45 + 4 * Dungeon.depth + 3 * hero.lvl + 3 * weaponLevel(hero)) * 3 / 4; }
+
+	/** cone de gelo (James 23/12): quando o jato chega, machuca e congela TODOS os inimigos dentro do cone desenhado */
+	public static void iceCone(Object source, Hero hero, int cell, Callback after){
+		hero.sprite.zap(cell);
+		Sample.INSTANCE.play(Assets.Sounds.ZAP);
+		java.util.HashSet<Integer>[] cone = new java.util.HashSet[1];
+		cone[0] = StaffFx.ice(hero.sprite.parent, hero.pos, cell, () -> {
+			Sample.INSTANCE.play(Assets.Sounds.SHATTER);
+			for (int c : cone[0]){
+				Char ch = Actor.findChar(c);
+				if (ch == null || ch.alignment != Char.Alignment.ENEMY) continue;
+				//primeiro o dano, depois o gelo: o dano quebraria o gelo
+				ch.damage(Random.NormalIntRange(iceLo(hero), iceHi(hero)), source);
+				if (ch.isAlive()) Buff.affect(ch, Frost.class, ICE_TURNS);
+			}
+			after.call();
+		});
+	}
+
 	/** espinhos de lava (James 23/12): saem do chão até o lugar e machucam quem está em volta, com dano de especial */
 	static void spikes(Fists core, Hero hero, int cell){
 		hero.sprite.zap(cell);

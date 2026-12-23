@@ -76,7 +76,11 @@ public class SpikeShow {
 			if (spike()) hero.sprite.turnTo(hero.pos, target);
 			else hero.sprite.turnTo(hero.pos, hero.pos + 1);
 			hero.sprite.idle();
-			if (spike()) {
+			if (ELEM && scene == 1) {
+				//quatro dentro do cone, em distâncias e lados diferentes, e um fora dele, que não pode congelar
+				for (int c : new int[]{target - 1, target - 3, target - 2 - l.width(), target - 1 + l.width(), hero.pos + 2 + 2 * l.width()}) Vitrine.rat(c);
+				for (Mob m : l.mobs) m.HP = m.HT = 5000;
+			} else if (spike()) {
 				Vitrine.rat(target);
 				int back = TARGET[scene][0] < 0 ? -1 : 1;
 				Vitrine.rat(target - 2 * back + (scene == 1 ? l.width() : 0));
@@ -93,14 +97,17 @@ public class SpikeShow {
 				hero.subClass = ElementalForm.SUBCLASS;
 			}
 			if (frame == SHOT) ElementalForm.eat(hero, seed(scene - 3));
+		} else if (frame == SHOT && ELEM && scene == 1) {
+			//o ataque de verdade: quem congela aqui é o próprio poder
+			com.qsr.customspd.james.ElementalPowers.iceCone(hero, hero, target, () -> Camera.main.shake(2f, 0.2f));
 		} else if (frame == SHOT) {
 			hero.sprite.zap(target);
 			Sample.INSTANCE.play(Assets.Sounds.ROCKS);
 			StaffFx.spikes(hero.sprite.parent, hero.pos, target, () -> Camera.main.shake(3f, 0.25f), ELEM ? scene : 0);
 		}
 		//segundo empurrão das mãos, que chama a pedra grande
-		if (spike() && frame == SHOT + Math.round(LavaSpikes.secondPush() * 30)) hero.sprite.zap(target);
-		for (Mob m : l.mobs) {
+		if (spike() && !(ELEM && scene == 1) && frame == SHOT + Math.round(LavaSpikes.secondPush() * 30)) hero.sprite.zap(target);
+		if (!ELEM || scene != 1) for (Mob m : l.mobs) {
 			boolean main = m.pos == target;
 			if (m.sprite != null && (main && frame == SHOT + 26 || !main && frame == SHOT + 17)) {
 				m.sprite.flash();

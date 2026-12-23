@@ -67,7 +67,7 @@ public class Fists extends Item {
 			Tr.n("Counterattack"), Tr.n("Throw"),
 			Tr.n("Vigil"), Tr.n("Crossbow Turret"),
 			Tr.n("Wolf Form"), Tr.n("Bear Form"), Tr.n("Bird Form"),
-			Tr.n("Lava Spikes")};
+			Tr.n("Lava Spikes"), Tr.n("Ice Cone")};
 	static final String[] INFO = {
 			Tr.n("A flaming punch on an adjacent enemy: double damage and fire."), Tr.n("Five quick strikes on an adjacent enemy."),
 			Tr.n("A lightning bolt that hits the target and nearby enemies."), Tr.n("Hurls an adjacent enemy away and paralyzes it."),
@@ -100,7 +100,8 @@ public class Fists extends Item {
 			Tr.n("Become a wolf: move 2 tiles per turn and attack with bites."),
 			Tr.n("Become a bear, standing up: take less damage, strike 25% harder with your claws and push the enemy back. You gain a shield when you change."),
 			Tr.n("Become a bird: fly over traps, water and chasms and dodge more. Deals 30% less damage."),
-			Tr.n("Lava spikes rise from the ground in a line toward a spot up to 8 tiles away and hurt every enemy around it with huge damage. Only in fire form, and only with full energy.")};
+			Tr.n("Lava spikes rise from the ground in a line toward a spot up to 8 tiles away and hurt every enemy around it with huge damage. Only in fire form, and only with full energy."),
+			Tr.n("A jet of frost opens in a cone up to 5 tiles long. It hurts every enemy inside and freezes them all for 6 turns. Only in ice form, and only with full energy.")};
 	static final int[] COSTS = {20, 30, 30, 25, 40, 30, 60, 50, 70, 40, 80, 25,
 			50, 45, 40,
 			15, 30, 20, 20, 25, 25, 30, 45, 30, 35,
@@ -112,7 +113,7 @@ public class Fists extends Item {
 			0, 40,
 			25, 45,
 			30, 50,
-			40, 40, 40, 100};
+			40, 40, 40, 100, 100};
 
 	private int energy = 100;
 
@@ -124,7 +125,7 @@ public class Fists extends Item {
 			case SPECTRAL:    return new int[][]{{5}, {7}, {39}, {40}, {}, {}};
 			case SUMMONER:    return new int[][]{{9}, {4}, {10}, {33}, {}, {}};
 			case NECROMANCER: return new int[][]{{27}, {28}, {30}, {29}, {34}, {}};
-			case DRUID:       return new int[][]{{38}, {14}, {41}, {25}, {12}, {52}};
+			case DRUID:       return new int[][]{{38}, {14}, {41}, {25}, {12}, {52, 53}};
 			default:          return null;
 		}
 	}
@@ -252,6 +253,7 @@ public class Fists extends Item {
 		if (power == 25) return GeneralAsset.JAMES_POWER_25;
 		if (power == 26) return GeneralAsset.JAMES_POWER_26;
 		if (power == 52) return GeneralAsset.JAMES_POWER_12;
+		if (power == 53) return GeneralAsset.JAMES_POWER_14;
 		if (power >= 15) return holy[power - 15];
 		Asset[] own = {GeneralAsset.JAMES_POWER_0, GeneralAsset.JAMES_POWER_1, GeneralAsset.JAMES_POWER_2, GeneralAsset.JAMES_POWER_3, GeneralAsset.JAMES_POWER_4, GeneralAsset.JAMES_POWER_5, GeneralAsset.JAMES_POWER_6, GeneralAsset.JAMES_POWER_7, GeneralAsset.JAMES_POWER_8, GeneralAsset.JAMES_POWER_9, GeneralAsset.JAMES_POWER_10, GeneralAsset.JAMES_POWER_11, GeneralAsset.JAMES_POWER_12, GeneralAsset.JAMES_POWER_13, GeneralAsset.JAMES_POWER_14};
 		return own[power];
@@ -456,6 +458,7 @@ public class Fists extends Item {
 			case 45: now = Tr.t("Damage returned: ") + lo*2 + Tr.t(" to ") + hi*2; break;
 			case 46: now = Tr.t("Damage: ") + lo*3/2 + Tr.t(" to ") + hi*3/2 + Tr.t(", plus ") + lo + Tr.t(" to ") + hi + Tr.t(" if it hits something"); break;
 			case 12: now = Tr.t("Damage: ") + (20 + 2*depth + lvl + s); break;
+			case 53: now = Tr.t("Damage: ") + ElementalPowers.iceLo(hero) + Tr.t(" to ") + ElementalPowers.iceHi(hero) + Tr.t(" to each one"); break;
 			case 13: now = Tr.t("Damage: ") + (8 + depth + (lvl + s)/2); break;
 			case 14: now = Tr.t("Damage: ") + (5 + depth + (lvl + s)/2); break;
 			case 15: case 20: now = Tr.t("Damage: ") + (4 + lvl/2 + s/2) + Tr.t(" to ") + (8 + lvl + s); break;
@@ -545,7 +548,7 @@ public class Fists extends Item {
 	public static boolean aims(int power){
 		switch (power){
 			case 0: case 1: case 2: case 3: case 5: case 6: case 7: case 11: case 12: case 13:
-			case 15: case 20: case 23: case 28: case 30: case 31: case 35: case 36: case 37: case 38: case 39: case 41: case 43: case 46: case 48: case 52: return true;
+			case 15: case 20: case 23: case 28: case 30: case 31: case 35: case 36: case 37: case 38: case 39: case 41: case 43: case 46: case 48: case 52: case 53: return true;
 			default: return false;
 		}
 	}
@@ -582,10 +585,10 @@ public class Fists extends Item {
 			return;
 		}
 		//espinhos de lava (James 23/12): só na forma Elemental e com a energia cheia
-		if (power == 52 && !Cheats.charges()){
+		if ((power == 52 || power == 53) && !Cheats.charges()){
 			ElementalForm form = hero.buff(ElementalForm.class);
-			if (form == null || form.element != 0){
-				GLog.w(Tr.t("Only in fire form."));
+			if (form == null || form.element != power - 52){
+				GLog.w(power == 52 ? Tr.t("Only in fire form.") : Tr.t("Only in ice form."));
 				return;
 			}
 			if (energy < 100){
@@ -750,6 +753,11 @@ public class Fists extends Item {
 			return;
 		}
 
+		if (power == 53){
+			hero.busy();
+			ElementalPowers.iceCone(this, hero, cell, () -> finish(hero, power, 1f));
+			return;
+		}
 		if (power == 52){
 			if (Dungeon.level.distance(hero.pos, cell) > 8){
 				GLog.w(Tr.t("Too far away."));
