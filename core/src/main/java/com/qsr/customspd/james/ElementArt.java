@@ -109,29 +109,36 @@ public class ElementArt extends StaffArt {
 
 	// ------------------------------------------------------------------ gelo
 
-	/** gelo: uma nuvem fofa de névoa gelada que corre em linha reta e deixa gelo no chão, que fica */
+	/** gelo: labaredas de gelo, pontudas e inclinadas para trás, correm rentes ao chão em linha reta, soltam pedacinhos e deixam gelo no chão */
 	private void ice() {
 		float front = clamp(time / 0.5f) * len;
-		//rastro de gelo no chão: fica depois que a nuvem passa
+		//gelo no chão: fica depois que as labaredas passam
 		for (int i = 0; i <= (int) front; i++) {
 			for (int j = -2; j <= 2; j++) {
 				if (Math.abs(j) == 2 && noise(i, j) > 0.4f) continue;
 				dot(Math.round(sx + dx * i - dy * j), Math.round(sy + dy * i + dx * j), j == 0 ? ICE[3] : ICE[2]);
 			}
 		}
-		//nuvem: bolhas fofas que vão para a frente e ficam por cima do rastro
 		float fade = clamp(1 - (time - 1.2f) / 0.9f);
-		for (int k = 0; k < 9; k++) {
-			float s = front - 3 - k * 3.2f;
+		//labaredas: pontas altas inclinadas para trás, uma atrás da outra
+		for (int k = 0; k < 10; k++) {
+			float s = front - 2 - k * 3.4f;
 			if (s < 0) continue;
-			float r = (3.5f + 2.5f * noise(k, 7)) * (1 + 0.25f * (k < 3 ? 1 : 0));
-			float cx = sx + dx * s, cy = sy + dy * s - 2 - (float) Math.abs(Math.sin(k)) * 2;
-			for (int i = -Math.round(r); i <= Math.round(r); i++) for (int j = -Math.round(r); j <= Math.round(r); j++) {
-				float d = (float) Math.hypot(i, j) / (r + 0.01f);
-				if (d > 1 || noise(i + k, j) > 0.5f + 0.4f * d) continue;
-				if (fade < 0.5f && noise(j, i + k) > 0.5f) continue;
-				dot(Math.round(cx) + i, Math.round(cy) + j - (j < 0 ? 1 : 0), d < 0.45f ? ICE[4] : d < 0.8f ? ICE[3] : ICE[2]);
+			float h = (9 + 7 * noise(k, 5)) * (k < 3 ? 1.2f : 1f);
+			float x = sx + dx * s, y = sy + dy * s;
+			for (int t = 0; t <= h; t++) {
+				float f = t / h;
+				float w = 2.2f * (1 - f) + 0.5f;
+				float cx = x - dx * 0.6f * t, cy = y - t;
+				for (int u = -Math.round(w); u <= Math.round(w); u++) {
+					int c = f > 0.7f ? ICE[4] : (Math.abs(u) >= Math.round(w) ? ICE[2] : ICE[3]);
+					if (fade < 0.5f && f > 0.6f) continue;
+					dot(Math.round(cx + u), Math.round(cy), c);
+				}
 			}
+			//pedacinhos que se soltam do alto da labareda
+			float f2 = (time * 1.5f + k * 0.21f) % 1f;
+			dot(Math.round(x - dx * 0.6f * h + (noise(k, 9) - 0.5f) * 6), Math.round(y - h - 6 * f2), ICE[4]);
 		}
 	}
 
