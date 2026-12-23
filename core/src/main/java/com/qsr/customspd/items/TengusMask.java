@@ -99,6 +99,7 @@ public class TengusMask extends Item {
 		Talent.initSubclassTalents(curUser);
 		com.qsr.customspd.james.Besteiro.onChoose(curUser);
 		com.qsr.customspd.james.Druid.onChoose(curUser);
+		com.qsr.customspd.james.SummonerPowers.onChoose(curUser);
 		
 		curUser.sprite.operate( curUser.pos );
 		Sample.INSTANCE.play( Assets.Sounds.MASTERY );

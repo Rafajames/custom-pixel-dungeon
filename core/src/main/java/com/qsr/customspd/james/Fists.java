@@ -18,6 +18,7 @@ import com.qsr.customspd.actors.buffs.Paralysis;
 import com.qsr.customspd.actors.buffs.Frost;
 import com.qsr.customspd.actors.hero.Hero;
 import com.qsr.customspd.actors.hero.HeroClass;
+import com.qsr.customspd.actors.hero.HeroSubClass;
 import com.qsr.customspd.actors.hero.Talent;
 import com.qsr.customspd.actors.mobs.npcs.MirrorImage;
 import com.qsr.customspd.assets.GeneralAsset;
@@ -66,7 +67,8 @@ public class Fists extends Item {
 			Tr.n("Hunter's Mark"), Tr.n("Arcane Leap"),
 			Tr.n("Counterattack"), Tr.n("Throw"),
 			Tr.n("Vigil"), Tr.n("Crossbow Turret"),
-			Tr.n("Wolf Form"), Tr.n("Bear Form"), Tr.n("Bird Form")};
+			Tr.n("Wolf Form"), Tr.n("Bear Form"), Tr.n("Bird Form"),
+			Tr.n("Bone Knight"), Tr.n("Swap Places")};
 	static final String[] INFO = {
 			Tr.n("A flaming punch on an adjacent enemy: double damage and fire."), Tr.n("Five quick strikes on an adjacent enemy."),
 			Tr.n("A lightning bolt that hits the target and nearby enemies."), Tr.n("Hurls an adjacent enemy away and paralyzes it."),
@@ -98,7 +100,9 @@ public class Fists extends Item {
 			Tr.n("Sets up a crossbow on the ground, up to 3 tiles away, which shoots the nearest enemy (up to 6 tiles) on its own for 10 turns, with half the damage of your shot."),
 			Tr.n("Become a wolf: move 2 tiles per turn and attack with bites."),
 			Tr.n("Become a bear, standing up: take less damage, strike 25% harder with your claws and push the enemy back. You gain a shield when you change."),
-			Tr.n("Become a bird: fly over traps, water and chasms and dodge more. Deals 30% less damage.")};
+			Tr.n("Become a bird: fly over traps, water and chasms and dodge more. Deals 30% less damage."),
+			Tr.n("The Necromancer's special: souls rise from the ground and raise a Bone Knight, much stronger than a skeleton. He follows you between floors. Only one at a time."),
+			Tr.n("Trade places with one of your copies that you can see.")};
 	static final int[] COSTS = {20, 30, 30, 25, 40, 30, 60, 50, 70, 40, 80, 25,
 			50, 45, 40,
 			15, 30, 20, 20, 25, 25, 30, 45, 30, 35,
@@ -110,7 +114,11 @@ public class Fists extends Item {
 			0, 40,
 			25, 45,
 			30, 50,
-			40, 40, 40};
+			40, 40, 40,
+			100, 15};
+
+	/** especial da subclasse Necromante e troca de lugar do Doppelgänger */
+	public static final int KNIGHT = 52, SWAP = 53;
 
 	private int energy = 100;
 
@@ -120,11 +128,18 @@ public class Fists extends Item {
 			case FIGHTER:     return new int[][]{{0}, {1}, {3}, {45}, {46}, {8}};
 			case ARCHER:      return new int[][]{{31}, {35}, {36}, {37}, {43}, {44}};
 			case SPECTRAL:    return new int[][]{{5}, {7}, {39}, {40}, {}, {}};
-			case SUMMONER:    return new int[][]{{9}, {4}, {10}, {33}, {}, {}};
-			case NECROMANCER: return new int[][]{{27}, {28}, {30}, {29}, {34}, {}};
+			//Invocador (James 23/12): a subclasse soma os poderes dela; o especial de cada uma já vem na escolha
+			case SUMMONER:
+				if (sub(HeroSubClass.NECROMANCER)) return new int[][]{{9, 27, KNIGHT}, {4, 28}, {30}, {33, 29}, {34}, {}};
+				if (sub(HeroSubClass.DOPPELGANGER)) return new int[][]{{9, SWAP}, {4, 10}, {}, {33}, {}, {}};
+				return new int[][]{{9}, {4}, {}, {33}, {}, {}};
 			case DRUID:       return new int[][]{{38}, {14}, {41}, {25}, {12}, {}};
 			default:          return null;
 		}
+	}
+
+	private static boolean sub(HeroSubClass sub){
+		return Dungeon.hero != null && Dungeon.hero.subClass == sub;
 	}
 
 	/** talentos que liberam os poderes da classe numa faixa (1 a 6) */
@@ -147,7 +162,7 @@ public class Fists extends Item {
 	 */
 	public static boolean byLevel(HeroClass cls){
 		return cls == HeroClass.ARCHER || cls == HeroClass.FIGHTER || cls == HeroClass.SPECTRAL
-				|| cls == HeroClass.SUMMONER || cls == HeroClass.NECROMANCER || cls == HeroClass.DRUID;
+				|| cls == HeroClass.SUMMONER || cls == HeroClass.DRUID;
 	}
 
 	/** ao subir de nível: avisa os poderes novos (o Arqueiro avisa pelo arco) */
@@ -178,7 +193,6 @@ public class Fists extends Item {
 			case FIGHTER:     return Tr.t("Champion's Sash");
 			case SPECTRAL:    return Tr.t("Spectral Mask");
 			case SUMMONER:    return Tr.t("Bell of Pacts");
-			case NECROMANCER: return Tr.t("Lantern of Souls");
 			default:          return Tr.t("your item");
 		}
 	}
@@ -228,6 +242,8 @@ public class Fists extends Item {
 		if (power == 45) return GeneralAsset.JAMES_POWER_45;
 		if (power == 46) return GeneralAsset.JAMES_POWER_46;
 		if (MetaForm.formOfPower(power) >= 0) return MetaForm.icon(power);
+		if (power == KNIGHT) return GeneralAsset.JAMES_POWER_52;
+		if (power == SWAP) return GeneralAsset.JAMES_POWER_53;
 		if (power == 47) return GeneralAsset.JAMES_POWER_47;
 		if (power == 48) return GeneralAsset.JAMES_POWER_48;
 		if (power == 44) return GeneralAsset.JAMES_POWER_44;
@@ -271,7 +287,6 @@ public class Fists extends Item {
 			case ARCHER:    return GeneralAsset.JAMES_BOOK_ARCHER;
 			case SPECTRAL:  return GeneralAsset.JAMES_BOOK_SPECTRAL;
 			case SUMMONER:  return GeneralAsset.JAMES_BOOK_SUMMONER;
-			case NECROMANCER: return GeneralAsset.JAMES_BOOK_NECRO;
 			case DRUID:     return GeneralAsset.POUCH;
 			default:        return image;
 		}
@@ -365,7 +380,6 @@ public class Fists extends Item {
 			case ARCHER:    return Tr.t("Arcane Grimoire");
 			case SPECTRAL:  return Tr.t("Spectral Soul");
 			case SUMMONER:  return Tr.t("Summoner's Pact");
-			case NECROMANCER: return Tr.t("Book of the Dead");
 			case DRUID:     return Tr.t("Druid Powers");
 			case CLERIC:    return Tr.t("Holy Book");
 			default:        return Tr.t("Fists of Energy");
@@ -475,6 +489,7 @@ public class Fists extends Item {
 			case 32: now = Tr.t("Shield: ") + (10 + lvl*2); break;
 			case 33: now = Tr.t("Healing: ") + (10 + lvl*2); break;
 			case 34: now = Tr.t("Damage: ") + lo*2 + Tr.t(" to ") + hi*2 + Tr.t(" to each one"); break;
+			case KNIGHT: now = Tr.t("Health: ") + KnightServant.health(hero) + Tr.t(". Damage: ") + KnightServant.lo(hero) + Tr.t(" to ") + KnightServant.hi(hero); break;
 			case 28: now = Tr.t("Damage: ") + (3 + lvl/2 + 2*weaponLevel(hero)) + Tr.t(" to ") + (8 + lvl + 3*weaponLevel(hero)); break;
 			case 29: now = Tr.t("Damage: ") + (10 + 2*lvl + 3*weaponLevel(hero)); break;
 		}
@@ -542,7 +557,7 @@ public class Fists extends Item {
 	public static boolean aims(int power){
 		switch (power){
 			case 0: case 1: case 2: case 3: case 5: case 6: case 7: case 11: case 12: case 13:
-			case 15: case 20: case 23: case 28: case 30: case 31: case 35: case 36: case 37: case 38: case 39: case 41: case 43: case 46: case 48: return true;
+			case 15: case 20: case 23: case 28: case 30: case 31: case 35: case 36: case 37: case 38: case 39: case 41: case 43: case 46: case 48: case SWAP: return true;
 			default: return false;
 		}
 	}
@@ -692,7 +707,7 @@ public class Fists extends Item {
 		}
 		//o banquete vale para um poder que causa dano
 		Feast feast = hero.buff(Feast.class);
-		if (feast != null && power != 27 && power != 30 && power != 8 && power != 9 && power != 10 && power != 26 && power != 32 && power != 33 && power != 40 && power != 41 && power != 42) feast.detach();
+		if (feast != null && power != 27 && power != 30 && power != 8 && power != 9 && power != 10 && power != 26 && power != 32 && power != 33 && power != 40 && power != 41 && power != 42 && power != KNIGHT && power != SWAP) feast.detach();
 		if (points(Talent.RESILIENT_CORE) > 0){
 			Buff.affect(hero, Barrier.class).setShield(3 * points(Talent.RESILIENT_CORE) + hero.lvl / 2);
 		}
@@ -736,6 +751,10 @@ public class Fists extends Item {
 		}
 
 		Char target = Actor.findChar(cell);
+		if (power == SWAP){
+			SummonerPowers.swap(this, hero, target);
+			return;
+		}
 		if (target == null || target.alignment != Char.Alignment.ENEMY){
 			GLog.w(Tr.t("Choose an enemy."));
 			return;

@@ -60,7 +60,7 @@ public class ShieldHalo extends Halo {
 			}
 		}
 		
-		if (visible = target.visible) {
+		if (visible = target.visible && target.am > 0) {
 			PointF p = target.center();
 			point( p.x, p.y );
 		}

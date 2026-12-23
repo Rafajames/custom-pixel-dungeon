@@ -202,7 +202,7 @@ public class AutoTest {
 
 	/** prévia: a tela de talentos com os poderes nas faixas (o herói do teste e o Elemental) */
 	private static final com.qsr.customspd.actors.hero.HeroClass[] TALENT_SHOTS = {null, com.qsr.customspd.actors.hero.HeroClass.DRUID,
-			com.qsr.customspd.actors.hero.HeroClass.FIGHTER, com.qsr.customspd.actors.hero.HeroClass.NECROMANCER};
+			com.qsr.customspd.actors.hero.HeroClass.FIGHTER, com.qsr.customspd.actors.hero.HeroClass.SUMMONER};
 	private static int talentShot = 0, talentFrames = 0, talentLvl;
 	private static com.qsr.customspd.actors.hero.HeroClass talentCls;
 	private static com.qsr.customspd.actors.hero.HeroSubClass talentSub;

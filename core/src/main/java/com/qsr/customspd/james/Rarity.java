@@ -131,7 +131,7 @@ public class Rarity {
 				|| w instanceof Weapons.Cudgel) return Family.HEAVY;
 		if (w instanceof Weapons.HunterDagger || w instanceof Dagger || w instanceof Dirk || w instanceof AssassinsBlade) return Family.DAGGER;
 		if (w instanceof Gloves || w instanceof Sai || w instanceof Gauntlet || w instanceof Weapons.CombatGloves) return Family.FIST;
-		if (w instanceof Sickle || w instanceof WarScythe || w instanceof Weapons.SoulScythe
+		if (w instanceof Sickle || w instanceof WarScythe
 				|| w instanceof Weapons.VampireScythe) return Family.SCYTHE;
 		return Family.SWORD;
 	}

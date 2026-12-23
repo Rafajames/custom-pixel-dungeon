@@ -551,7 +551,7 @@ public class CharSprite extends MovieClip implements Tweener.Listener, MovieClip
 			if (aura.parent == null){
 				aura.show(this, 0);
 			}
-			aura.visible = visible;
+			aura.visible = visible && am > 0;
 			aura.point(center());
 		}
 		if (sleeping) {

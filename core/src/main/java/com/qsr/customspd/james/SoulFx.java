@@ -6,6 +6,7 @@ import com.watabou.gltextures.SmartTexture;
 import com.watabou.noosa.Camera;
 import com.watabou.noosa.Game;
 import com.watabou.noosa.Image;
+import com.watabou.utils.Callback;
 import com.watabou.utils.RectF;
 
 import java.nio.ByteOrder;
@@ -33,8 +34,12 @@ public class SoulFx extends Image {
 	/** a roda é vista de cima, um pouco deitada */
 	private static final float FLAT = 0.74f;
 
-	private final CharSprite who;
-	private final Image body;
+	private final CharSprite center;
+	private final CharSprite[] who;
+	private final Image[] body;
+	/** onde cada aliado sobe, contado do meio da roda */
+	private final int[] ox, oy;
+	private Callback done;
 	private final Layer floor;
 	private final int kind;
 	private final Pixmap map = new Pixmap(W, H, Pixmap.Format.RGBA8888);
@@ -62,30 +67,54 @@ public class SoulFx extends Image {
 		}
 	}
 
-	/** toca a invocação; o aliado fica escondido até sair do chão */
-	public static void play(CharSprite who, int kind) {
-		if (who == null || who.parent == null || !who.visible) return;
-		SoulFx f = new SoulFx(who, kind);
-		who.parent.addToBack(f.floor);
-		who.parent.addToFront(f.body);
-		who.parent.addToFront(f);
+	/**
+	 * toca a invocação; os aliados ficam escondidos até sair do chão e "done" é chamado quando estão de pé.
+	 * Com um aliado a roda fica nele; com vários, em volta de quem chama.
+	 */
+	public static void play(CharSprite caster, int kind, Callback done, CharSprite... allies) {
+		CharSprite center = allies.length == 1 ? allies[0] : caster;
+		boolean seen = allies.length > 0 && center != null && center.parent != null && center.visible;
+		for (CharSprite a : allies) seen &= a != null && a.parent != null;
+		if (!seen) {
+			if (done != null) done.call();
+			return;
+		}
+		//quem está mais embaixo na tela é desenhado por último
+		Arrays.sort(allies, (a, b) -> Float.compare(a.y, b.y));
+		SoulFx f = new SoulFx(center, kind, done, allies);
+		center.parent.addToBack(f.floor);
+		for (Image b : f.body) center.parent.addToFront(b);
+		center.parent.addToFront(f);
 	}
 
-	private SoulFx(CharSprite who, int kind) {
+	private SoulFx(CharSprite center, int kind, Callback done, CharSprite[] who) {
 		super();
+		this.center = center;
 		this.who = who;
 		this.kind = kind;
+		this.done = done;
+		ox = new int[who.length];
+		oy = new int[who.length];
+		body = new Image[who.length];
 		texture(new SmartTexture(map));
 		floor = new Layer();
-		body = new Image();
-		body.texture(who.texture);
-		body.visible = false;
+		for (int i = 0; i < who.length; i++) {
+			ox[i] = Math.round(who[i].x + who[i].width / 2f - center.x - center.width / 2f);
+			oy[i] = Math.round(who[i].y + who[i].height - center.y - center.height);
+			body[i] = new Image();
+			body[i].texture(who[i].texture);
+			body[i].visible = false;
+		}
 		follow();
 	}
 
 	private void follow() {
-		x = floor.x = Math.round(who.x + who.width / 2f) - CX;
-		y = floor.y = Math.round(who.y + who.height) - 2 - CY;
+		x = floor.x = Math.round(center.x + center.width / 2f) - CX;
+		y = floor.y = Math.round(center.y + center.height) - 2 - CY;
+		for (int i = 0; i < who.length; i++) rise(who[i], body[i]);
+	}
+
+	private void rise(CharSprite who, Image body) {
 		//o corpo sobe do chão: primeiro só a cabeça, depois até os pés
 		float p = (time - RISE) / (STAND - RISE);
 		if (p >= 1) {
@@ -107,12 +136,17 @@ public class SoulFx extends Image {
 	@Override
 	public void update() {
 		super.update();
-		if (who.parent == null || time >= END) {
-			who.alpha(1);
-			for (Image i : new Image[]{floor, body, this}) {
-				i.killAndErase();
-				i.destroy();
+		if (center.parent == null || time >= END) {
+			for (CharSprite w : who) w.alpha(1);
+			for (Image b : body) {
+				b.killAndErase();
+				b.destroy();
 			}
+			floor.killAndErase();
+			floor.destroy();
+			killAndErase();
+			destroy();
+			stand();
 			return;
 		}
 		clock = Math.min(clock + Game.elapsed, 0.2f);
@@ -123,6 +157,7 @@ public class SoulFx extends Image {
 			changed = true;
 		}
 		follow();
+		if (time >= STAND) stand();
 		if (!changed) return;
 		if (!shaken && time > RISE) {
 			shaken = true;
@@ -132,9 +167,16 @@ public class SoulFx extends Image {
 		Arrays.fill(back, 0);
 		ground();
 		for (int i = 0; i < SOULS; i++) soul(i);
-		hole();
+		for (int i = 0; i < who.length; i++) hole(CX + ox[i], CY + oy[i]);
 		show(map, front, texture);
 		show(floor.map, back, floor.texture);
+	}
+
+	/** os aliados já estão de pé: avisa uma vez só */
+	private void stand() {
+		Callback call = done;
+		done = null;
+		if (call != null) call.call();
 	}
 
 	private static void show(Pixmap map, int[] px, SmartTexture to) {
@@ -198,13 +240,13 @@ public class SoulFx extends Image {
 	}
 
 	/** o buraco de onde o aliado sai: escuro no meio, borda acesa, e pedaços de alma subindo */
-	private void hole() {
+	private void hole(int cx, int cy) {
 		float open = smooth((time - DIVE - 0.1f) / 0.35f) * (1 - smooth((time - STAND) / 0.4f));
 		if (open <= 0.05f) return;
 		int[] col = SOUL[kind];
 		float rx = 11 * open, ry = 4.5f * open;
-		for (int y = CY - 7; y <= CY + 7; y++) for (int x = CX - 14; x <= CX + 14; x++) {
-			float dx = (x + 0.5f - CX) / rx, dy = (y + 0.5f - CY) / ry, d = dx * dx + dy * dy;
+		for (int y = cy - 7; y <= cy + 7; y++) for (int x = cx - 14; x <= cx + 14; x++) {
+			float dx = (x + 0.5f - cx) / rx, dy = (y + 0.5f - cy) / ry, d = dx * dx + dy * dy;
 			if (d < 0.55f) dot(back, x, y, 0x0C1418, 230);
 			else if (d < 0.85f) dot(back, x, y, col[1], 230);
 			else if (d < 1.15f + 0.4f * hash(x, (int) (time * 10))) dot(back, x, y, col[3], 230);
@@ -212,8 +254,8 @@ public class SoulFx extends Image {
 		//labaredas de alma em volta de quem sobe
 		for (int i = 0; i < 22; i++) {
 			float life = (time * 1.7f + hash(i, 5)) % 1f, side = hash(i, 9) * 6.283f;
-			float px = CX + (float) Math.cos(side) * rx * 1.05f + (float) Math.sin(time * 7 + i) * 1.2f;
-			float py = CY + (float) Math.sin(side) * ry - life * 19 * open;
+			float px = cx + (float) Math.cos(side) * rx * 1.05f + (float) Math.sin(time * 7 + i) * 1.2f;
+			float py = cy + (float) Math.sin(side) * ry - life * 19 * open;
 			int c = life < 0.3f ? 3 : life < 0.65f ? 2 : 1, len = life < 0.5f ? 3 : 2;
 			for (int k = 0; k < len; k++) {
 				dot(Math.sin(side) > 0 ? front : back, (int) px, (int) py + k, col[c], 220);
@@ -224,7 +266,7 @@ public class SoulFx extends Image {
 
 	// ------------------------------------------------------------------ almas
 
-	/** onde a alma i está no tempo t: {x, y, altura do chão}; brota, gira e mergulha no meio */
+	/** onde a alma i está no tempo t: {x, y, altura do chão}; brota, gira e mergulha onde o aliado dela vai subir */
 	private void path(int i, float t) {
 		float born = birth(i), age = t - born, in = smooth((t - DIVE - i * 0.03f) / (CENTER - DIVE));
 		float turn = i * 6.283f / SOULS + t * 2.3f + in * 1.5f;
@@ -232,8 +274,8 @@ public class SoulFx extends Image {
 		r += (float) Math.sin(t * 7 + i * 1.7f) * 1.6f * (1 - in);
 		float z = -9 + 19 * smooth(age / 0.55f) + 3 * (float) Math.sin(t * 5 + i) * (1 - in);
 		z += 9 * (float) Math.sin(in * Math.PI) - 24 * smooth((in - 0.72f) / 0.28f);
-		at[0] = CX + (float) Math.cos(turn) * r;
-		at[1] = CY + (float) Math.sin(turn) * r * FLAT;
+		at[0] = CX + ox[i % who.length] * in + (float) Math.cos(turn) * r;
+		at[1] = CY + oy[i % who.length] * in + (float) Math.sin(turn) * r * FLAT;
 		at[2] = z;
 	}
 

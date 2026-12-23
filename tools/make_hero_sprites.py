@@ -20,7 +20,6 @@ C={ # base, trocas de cor, olhos, armadura final (escuro->claro)
  'spectral':('huntress', {**cmap(HUNT_HAIR,'c8d8e8 a4b8d0 e4f0fa f4faff'), **cmap(SKIN,'dce8f0 c0d0e0 9cb0c4 b4c4d8 8496ac d0deea')}, '1ea8f0', ('14285a','2c58a8','80b8f0')),
  'summoner':('duelist', {**cmap(DUE_HAIR,'6a2a88 8438a4 521e6c 3c1450'), **cmap(DUE_SKIN,'ffdabf dcb497 855938 ffdabf b89778 be7f59')}, None, ('2c0e44','5e2488','a860d0')),
  'elemental':('warrior', {**cmap(WAR_HAIR,'ff8a14 e84a0c ffd23c c42a08 ff6a10 ffa81c')}, None, ('5a1406','c0400c','ffa020')),
- 'necromancer':('mage', {**cmap(MAGE_HAIR,'3a4a40 303e36 26322c 1a241f 101814'), **cmap(SKIN,'8a9488 6e786c 545e52 7c867a 3a4238 7c867a')}, '38d85c', ('0c140e','24342a','55705c')),
 }
 # roupa inicial (linha 0) igual a arte: rampa de cima, rampa de baixo, corte em linhas abaixo dos olhos
 O={
@@ -29,7 +28,6 @@ O={
  'spectral':(('0e1834','1c3470','34589c'),('0e1834','1c3470','34589c'),99),
  'summoner':(('2a0c40','521e7c','7c3cac'),('2a0c40','521e7c','7c3cac'),99),
  'elemental':(('201010','3c1c14','5e2a1a'),('201010','3c1c14','5e2a1a'),99),
- 'necromancer':(('080e0a','14201a','24382a'),('080e0a','14201a','24382a'),99),
 }
 def eyes(f):
     for y in range(2,13):
@@ -94,10 +92,6 @@ def build(name):
                 if name=='archer':
                     skinc='%02x%02x%02x'%h('dcb497')
                     put(f,ex-3,ey,skinc); put(f,ex-4,ey-1,'ffdabf'); put(f,ex-3,ey+1,'be7f59')
-                if name=='necromancer':
-                    for x in range(12):
-                        if op(f,x,ey-1): put(f,x,ey-1,'1a241f')
-                    for y in (ey,ey+1,ey+2): put(f,ex+5,y,'26322c')
                 if name=='summoner':
                     for x in range(12):
                         if op(f,x,ey-2): put(f,x,ey-2,'e0b840')
@@ -116,8 +110,8 @@ def build(name):
                             for x in xs[1::2]: put(f,x,y,'ff7a14')
                 if row==6:
                     body=lambda x,y:op(f,x,y)
-                    if name in ('archer','spectral','summoner','necromancer'):
-                        cape={'archer':'1c4a24','spectral':'1e3c80','summoner':'401660','necromancer':'18221c'}[name]
+                    if name in ('archer','spectral','summoner'):
+                        cape={'archer':'1c4a24','spectral':'1e3c80','summoner':'401660'}[name]
                         for y in range(ey+4,min(14,ey+10)):
                             xs=[x for x in range(12) if raw.getpixel((x,y))[3]]
                             if xs:

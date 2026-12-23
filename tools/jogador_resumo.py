@@ -32,7 +32,7 @@ for f in sorted(glob.glob(os.path.join(src, "relatorio_*.txt"))):
 open(os.path.join(out, "resumo.txt"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
 print("\n".join(lines))
 NOMES = {"FIGHTER": "Lutador", "ARCHER": "Arqueiro", "SPECTRAL": "Espectral", "SUMMONER": "Invocador",
-         "NECROMANCER": "Necromante", "ELEMENTAL": "Elemental", "WARRIOR": "Guerreiro", "MAGE": "Mago",
+         "ELEMENTAL": "Elemental", "WARRIOR": "Guerreiro", "MAGE": "Mago",
          "ROGUE": "Ladino", "HUNTRESS": "Caçadora", "DUELIST": "Duelista", "CLERIC": "Clérigo"}
 try:
     import matplotlib

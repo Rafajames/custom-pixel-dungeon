@@ -53,7 +53,7 @@ public abstract class Treasure extends Artifact {
 		return hero != null && menuLabel() != null && Fists.byLevel(hero.heroClass);
 	}
 
-	//Lutador, Espectral, Invocador e Necromante: tocar no tesouro abre o menu de poderes
+	//Lutador, Espectral e Invocador: tocar no tesouro abre o menu de poderes
 	@Override
 	public String defaultAction() {
 		return menu(Dungeon.hero) ? AC_MENU : super.defaultAction();
@@ -349,31 +349,6 @@ public abstract class Treasure extends Artifact {
 			GLog.p(Tr.t("The Reliquary saved your life!"));
 			spent();
 			return true;
-		}
-	}
-
-	/** Necromante: junta almas e ergue servos */
-	public static class SoulLantern extends Treasure {
-		{ image = GeneralAsset.JAMES_LANTERN; }
-		String label() { return Tr.t("Lantern of Souls"); }
-		@Override String menuLabel() { return Tr.t("Raise servant"); }
-		String text() { return Tr.t("Every enemy killed fills the lantern with souls. Use it to raise a skeleton servant."); }
-		@Override int cost() { return 40; }
-		@Override float regen() { return 0; }
-		/** chamado quando um inimigo morre */
-		public static void soul(Hero hero) {
-			SoulLantern lantern = of(hero, SoulLantern.class);
-			if (lantern != null) lantern.gain(20);
-		}
-		@Override boolean use(Hero hero) {
-			int max = 2 + level() / 3;
-			if (Servant.count(Servant.class) >= max) {
-				GLog.w(Tr.t("You already have ") + max + Tr.t(" servants."));
-				return false;
-			}
-			if (Servant.raise(new Servant(), level())) return true;
-			GLog.w(Tr.t("There is no room next to you."));
-			return false;
 		}
 	}
 }
