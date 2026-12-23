@@ -133,4 +133,16 @@ final class ElementalPowers {
 			if (ch.isAlive()) Buff.affect(ch, Frost.class, 5f + 2 * points(Talent.DEEP_WINTER));
 		}
 	}
+
+	/** espinhos de lava (James 23/12): saem do chão até o lugar e machucam quem está em volta, com dano de especial */
+	static void spikes(Fists core, Hero hero, int cell){
+		hero.sprite.zap(cell);
+		StaffFx.spikes(hero.sprite.parent, hero.pos, cell, () -> {});
+		int lo = 25 + 3 * Dungeon.depth + 2 * hero.lvl + 2 * weaponLevel(hero);
+		int hi = 45 + 4 * Dungeon.depth + 3 * hero.lvl + 3 * weaponLevel(hero);
+		for (Char ch : Hit.enemiesNear(cell, 1)){
+			if (ch.alignment != Char.Alignment.ENEMY) continue;
+			ch.damage(Random.NormalIntRange(lo, hi), core);
+		}
+	}
 }

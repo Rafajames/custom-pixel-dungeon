@@ -66,7 +66,8 @@ public class Fists extends Item {
 			Tr.n("Hunter's Mark"), Tr.n("Arcane Leap"),
 			Tr.n("Counterattack"), Tr.n("Throw"),
 			Tr.n("Vigil"), Tr.n("Crossbow Turret"),
-			Tr.n("Wolf Form"), Tr.n("Bear Form"), Tr.n("Bird Form")};
+			Tr.n("Wolf Form"), Tr.n("Bear Form"), Tr.n("Bird Form"),
+			Tr.n("Lava Spikes")};
 	static final String[] INFO = {
 			Tr.n("A flaming punch on an adjacent enemy: double damage and fire."), Tr.n("Five quick strikes on an adjacent enemy."),
 			Tr.n("A lightning bolt that hits the target and nearby enemies."), Tr.n("Hurls an adjacent enemy away and paralyzes it."),
@@ -98,7 +99,8 @@ public class Fists extends Item {
 			Tr.n("Sets up a crossbow on the ground, up to 3 tiles away, which shoots the nearest enemy (up to 6 tiles) on its own for 10 turns, with half the damage of your shot."),
 			Tr.n("Become a wolf: move 2 tiles per turn and attack with bites."),
 			Tr.n("Become a bear, standing up: take less damage, strike 25% harder with your claws and push the enemy back. You gain a shield when you change."),
-			Tr.n("Become a bird: fly over traps, water and chasms and dodge more. Deals 30% less damage.")};
+			Tr.n("Become a bird: fly over traps, water and chasms and dodge more. Deals 30% less damage."),
+			Tr.n("Lava spikes rise from the ground in a line toward a spot up to 8 tiles away and hurt every enemy around it with huge damage. Only in Elemental form, and only with full energy.")};
 	static final int[] COSTS = {20, 30, 30, 25, 40, 30, 60, 50, 70, 40, 80, 25,
 			50, 45, 40,
 			15, 30, 20, 20, 25, 25, 30, 45, 30, 35,
@@ -110,7 +112,7 @@ public class Fists extends Item {
 			0, 40,
 			25, 45,
 			30, 50,
-			40, 40, 40};
+			40, 40, 40, 100};
 
 	private int energy = 100;
 
@@ -122,7 +124,7 @@ public class Fists extends Item {
 			case SPECTRAL:    return new int[][]{{5}, {7}, {39}, {40}, {}, {}};
 			case SUMMONER:    return new int[][]{{9}, {4}, {10}, {33}, {}, {}};
 			case NECROMANCER: return new int[][]{{27}, {28}, {30}, {29}, {34}, {}};
-			case DRUID:       return new int[][]{{38}, {14}, {41}, {25}, {12}, {}};
+			case DRUID:       return new int[][]{{38}, {14}, {41}, {25}, {12}, {52}};
 			default:          return null;
 		}
 	}
@@ -249,6 +251,7 @@ public class Fists extends Item {
 		if (power == 34) return GeneralAsset.JAMES_POWER_34;
 		if (power == 25) return GeneralAsset.JAMES_POWER_25;
 		if (power == 26) return GeneralAsset.JAMES_POWER_26;
+		if (power == 52) return GeneralAsset.JAMES_POWER_12;
 		if (power >= 15) return holy[power - 15];
 		Asset[] own = {GeneralAsset.JAMES_POWER_0, GeneralAsset.JAMES_POWER_1, GeneralAsset.JAMES_POWER_2, GeneralAsset.JAMES_POWER_3, GeneralAsset.JAMES_POWER_4, GeneralAsset.JAMES_POWER_5, GeneralAsset.JAMES_POWER_6, GeneralAsset.JAMES_POWER_7, GeneralAsset.JAMES_POWER_8, GeneralAsset.JAMES_POWER_9, GeneralAsset.JAMES_POWER_10, GeneralAsset.JAMES_POWER_11, GeneralAsset.JAMES_POWER_12, GeneralAsset.JAMES_POWER_13, GeneralAsset.JAMES_POWER_14};
 		return own[power];
@@ -542,7 +545,7 @@ public class Fists extends Item {
 	public static boolean aims(int power){
 		switch (power){
 			case 0: case 1: case 2: case 3: case 5: case 6: case 7: case 11: case 12: case 13:
-			case 15: case 20: case 23: case 28: case 30: case 31: case 35: case 36: case 37: case 38: case 39: case 41: case 43: case 46: case 48: return true;
+			case 15: case 20: case 23: case 28: case 30: case 31: case 35: case 36: case 37: case 38: case 39: case 41: case 43: case 46: case 48: case 52: return true;
 			default: return false;
 		}
 	}
@@ -577,6 +580,17 @@ public class Fists extends Item {
 		if (!Cheats.charges() && hero.heroClass == HeroClass.ARCHER && Arrows.count(hero) < 1){
 			GLog.w(Tr.t("No bolts. Each crossbow power spends one."));
 			return;
+		}
+		//espinhos de lava (James 23/12): só na forma Elemental e com a energia cheia
+		if (power == 52 && !Cheats.charges()){
+			if (hero.buff(ElementalForm.class) == null){
+				GLog.w(Tr.t("Only in Elemental form."));
+				return;
+			}
+			if (energy < 100){
+				GLog.w(Tr.t("Needs full energy."));
+				return;
+			}
 		}
 		if (!Cheats.charges() && energy < cost(power)){
 			GLog.w(Tr.t("Not enough energy."));
@@ -732,6 +746,12 @@ public class Fists extends Item {
 			if (power == 6) ElementalPowers.beam(this, hero, cell);
 			else SpectralPowers.blade(this, hero, cell);
 			finish(hero, power, power == 6 ? 2f : 1f);
+			return;
+		}
+
+		if (power == 52){
+			ElementalPowers.spikes(this, hero, cell);
+			finish(hero, power, 1f);
 			return;
 		}
 
