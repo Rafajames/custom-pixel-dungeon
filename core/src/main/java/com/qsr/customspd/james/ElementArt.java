@@ -5,12 +5,11 @@ import java.util.Arrays;
 /**
  * Efeitos da Druida na forma Elemental, além do fogo (James 23/12): cada um tem forma e movimento próprios.
  * 1 gelo: jato de névoa gelada rente ao chão, que abre em cone; 4 é o chão congelado que ele deixa.
- * 2 ar: um redemoinho de vento sobe pela linha, com fitas que giram e levantam poeira, e se desfaz.
+ * O vento é desenho do James (WindWaves) e o raio é o do jogo (StaffFx.sky).
  * Pintado ponto a ponto como o StaffArt; o espinho de lava é o LavaSpikes.
  */
 public class ElementArt extends StaffArt {
 
-	public static final float END = 2.35f;
 	/** gelo: os cinco tons da imagem do James, da borda para o miolo, e o chão congelado */
 	private static final int[] MIST = {0x8C99CB, 0xB1B4FA, 0xBED3FF, 0xD9ECFF, 0xFFFFFF}, FLOOR = {0x7FB4DC, 0xA9D6F2};
 	private static final int PUFFS = 170;
@@ -18,8 +17,6 @@ public class ElementArt extends StaffArt {
 	private static final float SPREAD = (float) Math.tan(Math.toRadians(StaffFx.ICE_ANGLE / 2f));
 	/** por quanto tempo ela sopra, quanto cada bolha leva até o alvo e quanto leva para sumir */
 	private static final float BLOW = 0.95f, FLY = 0.36f, FADE = 0.55f;
-	/** ar: verde-claro, da sombra para a luz */
-	private static final int[] AIR = {0x3E9E80, 0x7ED6B0, 0xB5F0D6, 0xE8FFF4};
 
 	private final int kind;
 	private final float sx, sy, ex, ey, dx, dy, len;
@@ -41,15 +38,15 @@ public class ElementArt extends StaffArt {
 		return v < 0 ? 0 : v > 1 ? 1 : v;
 	}
 
-	/** quando o golpe chega: no gelo o jato chega à ponta do cone, no ar o redemoinho cruza a linha */
+	/** quando o golpe chega: no gelo o jato chega à ponta do cone */
 	@Override
 	public float arrival() {
-		return kind == 2 ? 0.45f : FLY;
+		return FLY;
 	}
 
 	@Override
 	public boolean done() {
-		return time >= (kind == 2 ? END : 2.6f);
+		return time >= 2.6f;
 	}
 
 	@Override
@@ -61,8 +58,7 @@ public class ElementArt extends StaffArt {
 	public void paint() {
 		Arrays.fill(px, 0);
 		if (kind == 1) ice();
-		else if (kind == 4) frozen();
-		else air();
+		else frozen();
 	}
 
 	private void dot(int x, int y, int color) {
@@ -127,38 +123,5 @@ public class ElementArt extends StaffArt {
 		int n = x * 374761393 + y * 668265263;
 		n = (n ^ (n >>> 13)) * 1274126177;
 		return ((n ^ (n >>> 16)) & 1023) / 1023f;
-	}
-
-	// ------------------------------------------------------------------ ar
-
-	/** vento: curvas verdes grandes que correm em linha reta, um corpo de vento atrás delas, e fitas no chão */
-	private void air() {
-		float front = clamp(time / 0.45f) * len;
-		float fade = clamp(1 - (time - 1.0f) / 0.9f);
-		if (fade <= 0) return;
-		//corpo do vento: faixa de três pixels que vai atrás da frente
-		for (int i = 0; i <= (int) front; i++) {
-			for (int j = -3; j <= 2; j++) {
-				if (fade < 0.6f && noise(i, j) > 0.5f) continue;
-				dot(Math.round(sx + dx * i - dy * j), Math.round(sy + dy * i + dx * j - 4), j >= -1 && j <= 0 ? AIR[3] : j == -2 ? AIR[2] : AIR[1]);
-			}
-		}
-		//curvas em espiral, grandes, uma atrás da outra
-		for (int k = 0; k < 7; k++) {
-			float s = front - 3 - k * 5f;
-			if (s < 0) continue;
-			float spin = time * 14 + k * 0.9f;
-			for (int i = 0; i < 22; i++) {
-				float t = i / 21f;
-				float ang = spin + (t - 0.5f) * 2.6f;
-				float r = 9f * (0.55f + 0.45f * (float) Math.sin(t * Math.PI));
-				float cx = sx + dx * s, cy = sy + dy * s - 5;
-				if (fade < 0.5f && i % 2 == 0) continue;
-				int x = Math.round(cx + (float) Math.cos(ang) * r), y = Math.round(cy + (float) Math.sin(ang) * r * 0.5f);
-				dot(x, y, AIR[1 + i % 3]);
-				dot(x + 1, y, AIR[1 + (i + 1) % 3]);
-				dot(x, y + 1, AIR[2]);
-			}
-		}
 	}
 }

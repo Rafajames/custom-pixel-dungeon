@@ -28,6 +28,7 @@ enum class GeneralAsset(override val path: String) : Asset {
     QUESTION("effects/specks/question.png"),
     ROCK("effects/specks/rock.png"),
     JAMES_EARTH_ROCK("effects/james_earth_rock.png"),
+    JAMES_DRUID_WIND("effects/james_druid_wind.png"),
     JAMES_SLASH_WAVE("effects/james_slash_wave.png"),
     JAMES_RUNE_CIRCLE("effects/james_rune_circle.png"),
     JAMES_BLOOD_POOL("effects/james_blood_pool.png"),

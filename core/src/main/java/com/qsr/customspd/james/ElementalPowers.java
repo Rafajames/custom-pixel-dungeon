@@ -45,7 +45,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 
 /** poderes de ElementalPowers (separados do Fists: o código é o mesmo) */
-final class ElementalPowers {
+public final class ElementalPowers {
 
 	static void beam(Fists core, Hero hero, int cell){
 		Camera.main.shake(6f, 0.7f);

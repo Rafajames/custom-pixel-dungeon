@@ -112,6 +112,10 @@ public class StaffFx extends Image {
 			ice(parent, from, to, hit);
 			return;
 		}
+		if (kind == 2) {
+			WindWaves.cast(parent, from, to, hit);
+			return;
+		}
 		if (kind == 3) {
 			sky(parent, to, hit);
 			return;
