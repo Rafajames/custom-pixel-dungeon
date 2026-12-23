@@ -84,7 +84,8 @@
   molde da bolsa rápida do Shattered, logo acima da barra): pedrinha primeiro, depois sementes e pedras rúnicas.
   Toque escolhe e pede o alvo; segurar mostra o que a munição faz. Quem não é Druida continua atirando direto.
   Segurar o botão da barra é do jogo (troca o que fica no botão), não do estilingue.
-- **Estilingue só munição e poderes só da Elemental, 23/12** (branch, aguardando prévia). James (voz): "os
+- **Estilingue só munição e poderes só da Elemental, 23/12** (PUBLICADO 23/12 com o ok do James: "Perfeito. Pode ser
+  assim por enquanto, até eu pensar em uma outra coisa"; prévia /mnt/project-files/druida/estilingue/so_municao.png). James (voz): "os
   poderes... deixar só pro elemental"; "deixa o estilingue só para pedras, runas e sementes". Tirado o PODERES
   do estilingue (e o `WndPowers` da Druida). Os 5 poderes por nível só para a Elemental, como botões na barra;
   os animais da Metamorfa viram botões na barra no primeiro ponto do talento. O botão do poder da Druida não
