@@ -22,3 +22,6 @@
 - Ícones repetidos: subclasses e habilidades de armadura do Espectral, Invocador, Necromante e
   Arqueiro; talentos das faixas 5 e 6 (Lendária/Mítica) usam ícones do Lutador.
 - Bonecos dos personagens novos com 16 px.
+- **Mago redesenhado (prévia de 23/12, espera o James escolher):** versão A (tamanho normal, 32 quadros) e versão B
+  (dobro da resolução, mostrada na metade da escala). Desligado no jogo: só a vitrine `mago` mostra (`james/MageArt.java`).
+  Geradores e imagens em `/mnt/project-files/mago/`.

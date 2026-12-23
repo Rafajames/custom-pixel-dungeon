@@ -83,6 +83,15 @@ public class MirrorSprite extends MobSprite {
 		
 		attack = new Animation( 15, false );
 		attack.frames( film, 13, 14, 15, 0 );
+
+		if (com.qsr.customspd.james.MageArt.is( Dungeon.hero.heroClass )) {
+			idle = new Animation( 4, true );
+			idle.frames( film, HeroSprite.box( com.qsr.customspd.james.MageArt.IDLE ) );
+			run = new Animation( 26, true );
+			run.frames( film, HeroSprite.box( com.qsr.customspd.james.MageArt.RUN ) );
+			attack = new Animation( 24, false );
+			attack.frames( film, HeroSprite.box( com.qsr.customspd.james.MageArt.ATTACK ) );
+		}
 		
 		idle();
 	}

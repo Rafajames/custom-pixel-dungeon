@@ -391,6 +391,7 @@ public enum HeroClass {
 	}
 
 	public String spritesheet() {
+		if (com.qsr.customspd.james.MageArt.is(this)) return com.qsr.customspd.james.MageArt.sheet();
 		//personagens novos têm desenho próprio (tools/make_sprites.py)
 		if (this == DRUID && Dungeon.hero != null && Dungeon.hero.heroClass == DRUID) {
 			int el = com.qsr.customspd.james.ElementalForm.current(Dungeon.hero);

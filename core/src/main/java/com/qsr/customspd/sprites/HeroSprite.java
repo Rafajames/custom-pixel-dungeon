@@ -131,6 +131,8 @@ public class HeroSprite extends CharSprite {
 
 		read = new Animation( 20, false );
 		read.frames( film, 19, 20, 20, 20, 20, 20, 20, 20, 20, 19 );
+
+		if (com.qsr.customspd.james.MageArt.is( Dungeon.hero.heroClass )) mageArt( film );
 		
 		if (Dungeon.hero.isAlive())
 			idle();
@@ -138,6 +140,31 @@ public class HeroSprite extends CharSprite {
 			die();
 	}
 	
+	/** prévia do Mago redesenhado: mais quadros no mesmo tempo de cada movimento */
+	private void mageArt( TextureFilm film ) {
+		runRate = 26;
+		idle = new Animation( 4, true );
+		idle.frames( film, box( com.qsr.customspd.james.MageArt.IDLE ) );
+		run = new Animation( (int) runRate, true );
+		run.frames( film, box( com.qsr.customspd.james.MageArt.RUN ) );
+		die.frames( film, box( com.qsr.customspd.james.MageArt.DIE ) );
+		attack = new Animation( 24, false );
+		attack.frames( film, box( com.qsr.customspd.james.MageArt.ATTACK ) );
+		zap = attack.clone();
+		castUp.frames( film, com.qsr.customspd.james.MageArt.CAST_UP );
+		castOut.frames( film, com.qsr.customspd.james.MageArt.CAST_OUT );
+		operate.frames( film, box( com.qsr.customspd.james.MageArt.OPERATE ) );
+		fly = new Animation( 4, true );
+		fly.frames( film, box( com.qsr.customspd.james.MageArt.FLY ) );
+		read.frames( film, box( com.qsr.customspd.james.MageArt.READ ) );
+	}
+
+	static Object[] box( int[] frames ) {
+		Object[] o = new Object[frames.length];
+		for (int i = 0; i < o.length; i++) o[i] = frames[i];
+		return o;
+	}
+
 	/** desenho do animal da Metamorfa, com todos os quadros da folha (James 22/12): urso e lobo têm 14
 	 *  (parado 0-2, anda 3-6 com passos redesenhados, ataca 7-10 como na folha do James, morre 11-13);
 	 *  o pássaro tem 9 (bate as asas 0-3, ataca 4-6, morre 7-8). */
