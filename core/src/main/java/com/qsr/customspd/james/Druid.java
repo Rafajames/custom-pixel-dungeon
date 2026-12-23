@@ -86,6 +86,17 @@ public final class Druid {
 		});
 	}
 
+	/** escolheu a subclasse: a Elemental recebe na barra os poderes que o nível dela já liberou (James 23/12) */
+	public static void onChoose(Hero hero) {
+		if (!is(hero) || hero.subClass != ElementalForm.SUBCLASS) return;
+		int[][] tiers = Fists.tiersOf(hero.heroClass);
+		if (tiers == null) return;
+		for (int t = 1; t <= tiers.length; t++) {
+			if (hero.lvl < ArcaneBow.level(t)) continue;
+			for (int p : tiers[t - 1]) if (PowerShortcut.find(hero, p) == null) PowerShortcut.add(hero, p);
+		}
+	}
+
 	/** estilingue (SEMENTE): escolher a semente ou a pedra rúnica e depois o lugar */
 	public static void pickAmmo(final Hero hero) {
 		if (MetaForm.blocks(hero)) return;

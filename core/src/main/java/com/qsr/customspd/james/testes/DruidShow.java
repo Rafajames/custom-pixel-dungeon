@@ -162,25 +162,67 @@ public class DruidShow {
 			show(new com.qsr.customspd.james.WndForja(hero, sling));
 		}
 		if (SLING_ONLY && frame == 250) shot("druida_8_forja");
+		//James 23/12: o estilingue é só munição (sem PODERES); os poderes são só da Elemental e vão para a barra
 		if (SLING_ONLY && frame == 252) {
 			closeAll();
+			boolean ok = !sling.actions(hero).contains("POWERS") && sling.actions(hero).contains(Slingshot.AC_SEED);
+			AutoTest.log((ok ? "OK" : "FALHA") + " estilingue: so municao, sem poderes " + sling.actions(hero));
+			show(new WndUseItem(null, sling));
+		}
+		if (SLING_ONLY && frame == 280) shot("druida_9_acoes_estilingue");
+		if (SLING_ONLY && frame == 282) {
+			closeAll();
+			lvl0 = hero.lvl;
+			hero.lvl = com.qsr.customspd.james.ArcaneBow.level(2);
+			boolean before = com.qsr.customspd.james.Fists.unlocked(38);
+			hero.subClass = com.qsr.customspd.james.ElementalForm.SUBCLASS;
+			com.qsr.customspd.actors.hero.Talent.initSubclassTalents(hero);
+			Druid.onChoose(hero);
+			boolean ok = !before && com.qsr.customspd.james.PowerShortcut.find(hero, 38) != null
+					&& com.qsr.customspd.james.PowerShortcut.find(hero, 14) != null;
+			AutoTest.log((ok ? "OK" : "FALHA") + " druida: sem subclasse nao tem poder; Elemental ganha os poderes na barra");
+			QuickSlotButton.refresh();
+		}
+		if (SLING_ONLY && frame == 310) shot("druida_10_elemental_barra");
+		if (SLING_ONLY && frame == 312) {
+			com.qsr.customspd.james.PowerShortcut.remove(hero, 38);
+			com.qsr.customspd.james.PowerShortcut.remove(hero, 14);
+			hero.subClass = MetaForm.SUBCLASS;
+			com.qsr.customspd.actors.hero.Talent.initSubclassTalents(hero);
+			boolean off = !com.qsr.customspd.james.Fists.unlocked(38);
+			for (com.qsr.customspd.actors.hero.Talent t : new com.qsr.customspd.actors.hero.Talent[]{
+					com.qsr.customspd.actors.hero.Talent.SC_FLAMELORD_1, com.qsr.customspd.actors.hero.Talent.SC_FLAMELORD_2,
+					com.qsr.customspd.actors.hero.Talent.SC_FLAMELORD_3}) hero.upgradeTalent(t);
+			boolean ok = off;
+			for (int p : MetaForm.POWERS) ok &= com.qsr.customspd.james.PowerShortcut.find(hero, p) != null;
+			AutoTest.log((ok ? "OK" : "FALHA") + " druida: Metamorfa sem os poderes da Elemental; cada animal vai para a barra");
+			QuickSlotButton.refresh();
+		}
+		if (SLING_ONLY && frame == 340) shot("druida_11_metamorfa_barra");
+		if (SLING_ONLY && frame == 342) {
+			closeAll();
+			for (int p : MetaForm.POWERS) com.qsr.customspd.james.PowerShortcut.remove(hero, p);
+			hero.subClass = com.qsr.customspd.actors.hero.HeroSubClass.NONE;
+			hero.lvl = lvl0;
 			damageTable(hero, sling);
 			step++;
 			frame = 0;
 		}
 		if (SLING_ONLY) return;
-		if (frame == 10) show(sling.powersWindow(hero));
-		if (frame == 40) shot("druida_1_poderes");
+		if (frame == 10) show(new WndSlingshot(sling, hero));
+		if (frame == 40) shot("druida_1_municao");
 		if (frame == 42) show(new WndBag(hero.belongings.backpack));
 		if (frame == 70) shot("druida_2_mochila");
 		if (frame == 72) show(new WndUseItem(null, sling));
 		if (frame == 100) shot("druida_3_estilingue");
 		if (frame == 102 && hero.belongings.weapon != null) show(new WndUseItem(null, hero.belongings.weapon));
 		if (frame == 130) shot("druida_4_foice");
-		//Metamorfa: as três formas numa linha própria do menu
+		//Metamorfa: as três formas ficam na barra
 		if (frame == 132) {
+			closeAll();
 			metaTalents(hero);
-			show(sling.powersWindow(hero));
+			for (int p : MetaForm.POWERS)
+				if (com.qsr.customspd.james.PowerShortcut.find(hero, p) == null) com.qsr.customspd.james.PowerShortcut.add(hero, p);
 		}
 		if (frame == 160) shot("druida_5_metamorfa");
 		if (frame == 162) {
@@ -343,7 +385,7 @@ public class DruidShow {
 		}
 	}
 
-	private static int hp0 = 0;
+	private static int hp0 = 0, lvl0 = 1;
 
 	/** James 22/12: a pedrinha dispara a armadilha de fogo que se vê; a semente dispara a de choque escondida */
 	private static void trapScene(int s, Hero hero, int row, int left, Slingshot sling) {

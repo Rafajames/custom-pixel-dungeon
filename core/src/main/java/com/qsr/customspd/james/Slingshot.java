@@ -21,7 +21,6 @@ import com.qsr.customspd.utils.GLog;
 import com.qsr.customspd.mechanics.Ballistica;
 import com.qsr.customspd.scenes.CellSelector;
 import com.qsr.customspd.scenes.GameScene;
-import com.qsr.customspd.ui.Window;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.Random;
 import com.watabou.utils.Reflection;
@@ -40,7 +39,6 @@ public class Slingshot extends Weapon {
 
 	public static final String AC_SHOOT = "SHOOT";
 	public static final String AC_SEED = "SEED";
-	public static final String AC_POWERS = "POWERS";
 	/** "Atirar" no menu da própria semente: sai pelo estilingue */
 	public static final String AC_SLING = "SLING";
 
@@ -93,7 +91,6 @@ public class Slingshot extends Weapon {
 	@Override
 	public String actionName(String action, Hero hero) {
 		if (AC_SEED.equals(action)) return Tr.t("AMMO");
-		if (AC_POWERS.equals(action)) return Tr.t("POWERS");
 		return AC_SHOOT.equals(action) ? Tr.t("SHOOT") : super.actionName(action, hero);
 	}
 
@@ -103,18 +100,15 @@ public class Slingshot extends Weapon {
 		//como o arco: atira da mochila, não vai para a mão
 		actions.remove(AC_EQUIP);
 		actions.add(AC_SHOOT);
-		//Druida: sementes e pedras rúnicas, e o menu dos poderes (ela não tem tesouro)
-		if (Druid.is(hero)) {
-			actions.add(AC_SEED);
-			actions.add(AC_POWERS);
-		}
+		//Druida: o menu da munição (sementes e pedras rúnicas). James 23/12: o estilingue é só munição, sem poderes
+		if (Druid.is(hero)) actions.add(AC_SEED);
 		return actions;
 	}
 
 	@Override
 	public void execute(Hero hero, String action) {
 		super.execute(hero, action);
-		//Metamorfa: como animal, nada de estilingue (o menu dos poderes continua, para trocar de animal)
+		//Metamorfa: como animal, nada de estilingue
 		if ((action.equals(AC_SHOOT) || action.equals(AC_SEED)) && MetaForm.blocks(hero)) return;
 		if (action.equals(AC_SHOOT)) {
 			curUser = hero;
@@ -122,8 +116,6 @@ public class Slingshot extends Weapon {
 			GameScene.selectCell(shooter);
 		} else if (action.equals(AC_SEED)) {
 			Druid.pickAmmo(hero);
-		} else if (action.equals(AC_POWERS)) {
-			GameScene.show(powersWindow(hero));
 		}
 	}
 
@@ -190,14 +182,6 @@ public class Slingshot extends Weapon {
 	public static final float SHOT_SCALE = 0.55f;
 	public static boolean small(Item item) {
 		return item instanceof Pebble || item instanceof SeedShot || item instanceof RuneShot;
-	}
-
-	/** menu dos poderes da Druida; o botão de cima atira semente ou pedra rúnica */
-	public Window powersWindow(final Hero hero) {
-		return new WndPowers(this, hero, new WndPowers.Top() {
-			@Override public String label() { return Tr.t("Choose the ammo"); }
-			@Override public void run(Hero h) { Druid.pickAmmo(h); }
-		});
 	}
 
 	/** Druida: atira uma semente ou pedra rúnica, cortada no alcance do estilingue */

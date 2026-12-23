@@ -76,6 +76,17 @@ public class MetaForm extends Buff {
 		return hero != null && hero.subClass == SUBCLASS;
 	}
 
+	/** James 23/12: o estilingue não tem mais menu de poderes; o primeiro ponto no talento do animal põe ele na barra */
+	public static void onTalent(Hero hero, Talent talent) {
+		if (!is(hero) || hero.pointsInTalent(talent) != 1) return;
+		for (int f = 0; f < POWERS.length; f++) {
+			if (talent == talent(f) && PowerShortcut.find(hero, POWERS[f]) == null) {
+				if (hero.buff(PowerCore.class) == null) com.qsr.customspd.actors.buffs.Buff.affect(hero, PowerCore.class);
+				PowerShortcut.add(hero, POWERS[f]);
+			}
+		}
+	}
+
 	public static int points(Hero hero, int form) {
 		return is(hero) ? hero.pointsInTalent(talent(form)) : 0;
 	}

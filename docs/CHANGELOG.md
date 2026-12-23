@@ -1,5 +1,11 @@
 # Changelog
 
+## Druida: estilingue só com munição
+
+- O estilingue agora é só para pedrinha, sementes e pedras rúnicas: saiu o botão de poderes.
+- Os poderes por nível da Druida (Muro de Chamas, Nova de Gelo, Muralha de Pedra, Tempestade e Chuva de Meteoros) agora são só da subclasse Elemental. Cada um vai direto para a barra quando o nível libera.
+- Na Metamorfa, cada animal ganha um botão próprio na barra quando o talento dele recebe o primeiro ponto.
+
 ## Druida: estilingue como o Livro Sagrado
 
 - O menu do estilingue agora funciona como o Livro Sagrado do Clérigo: um botão por munição, cada tipo na sua linha. Toque atira; segure para pôr a munição no botão de ação do canto direito. Dali, um toque atira no último alvo ou no inimigo mais perto. O botão "i" mostra o que cada munição faz.

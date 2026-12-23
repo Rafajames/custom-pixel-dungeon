@@ -98,6 +98,7 @@ public class TengusMask extends Item {
 		curUser.subClass = way;
 		Talent.initSubclassTalents(curUser);
 		com.qsr.customspd.james.Besteiro.onChoose(curUser);
+		com.qsr.customspd.james.Druid.onChoose(curUser);
 		
 		curUser.sprite.operate( curUser.pos );
 		Sample.INSTANCE.play( Assets.Sounds.MASTERY );

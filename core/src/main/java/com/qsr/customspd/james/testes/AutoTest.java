@@ -1147,17 +1147,28 @@ public class AutoTest {
 			} else if (own != null && Fists.byLevel(cls)) {
 				//Lutador, Espectral, Invocador, Necromante: poderes liberam pelo nível, fora da árvore
 				int oldLvl = hero.lvl;
+				boolean druid = cls == com.qsr.customspd.actors.hero.HeroClass.DRUID;
+				com.qsr.customspd.actors.hero.HeroSubClass oldSub = hero.subClass;
+				//Druida (James 23/12): os poderes por nível são só da subclasse Elemental
+				if (druid) hero.subClass = com.qsr.customspd.james.ElementalForm.SUBCLASS;
 				hero.lvl = 1;
 				boolean ok = hero.buff(PowerCore.class) != null && !Fists.unlocked(own[0]) && Fists.powerTalents(cls, 1).isEmpty();
 				hero.lvl = ArcaneBow.level(1);
 				ok &= Fists.unlocked(own[0]) && !Fists.unlocked(own[1]);
 				hero.lvl = ArcaneBow.level(6);
 				ok &= Fists.unlocked(own[own.length - 1]);
+				if (druid) {
+					hero.subClass = com.qsr.customspd.actors.hero.HeroSubClass.NONE;
+					ok &= !Fists.unlocked(own[0]);
+					hero.subClass = com.qsr.customspd.james.MetaForm.SUBCLASS;
+					ok &= !Fists.unlocked(own[0]);
+				}
+				hero.subClass = oldSub;
 				hero.lvl = oldLvl;
-				boolean druid = cls == com.qsr.customspd.actors.hero.HeroClass.DRUID;
 				Item host = druid ? hero.belongings.getItem(Slingshot.class) : hero.belongings.artifact;
-				ok &= host != null && (druid ? host.actions(hero).contains(Slingshot.AC_POWERS) : "MENU".equals(host.defaultAction()));
-				log((ok ? "OK" : "FALHA") + " poderes por nivel no menu " + cls.name());
+				ok &= host != null && (druid ? !host.actions(hero).contains("POWERS") && host.actions(hero).contains(Slingshot.AC_SEED)
+						: "MENU".equals(host.defaultAction()));
+				log((ok ? "OK" : "FALHA") + (druid ? " poderes por nivel so da Elemental, estilingue so municao " : " poderes por nivel no menu ") + cls.name());
 			} else if (own != null) {
 				com.qsr.customspd.actors.hero.Talent first = com.qsr.customspd.actors.hero.Talent.ofPower(own[0]);
 				boolean ok = hero.buff(PowerCore.class) != null && hero.belongings.getItem(Fists.class) == null

@@ -537,6 +537,7 @@ public enum Talent {
 
 	public static void onTalentUpgraded( Hero hero, Talent talent ){
 		if (talent.power >= 0) com.qsr.customspd.james.Fists.onUnlock(hero, talent);
+		com.qsr.customspd.james.MetaForm.onTalent(hero, talent);
 		if (talent == LG_LIFE) hero.updateHT(true);
 		//for metamorphosis
 		if (talent == IRON_WILL && hero.heroClass.base() != HeroClass.WARRIOR){

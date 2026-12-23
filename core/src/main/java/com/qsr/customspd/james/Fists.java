@@ -157,6 +157,15 @@ public class Fists extends Item {
 		for (int t = 1; t <= tiers.length; t++){
 			if (hero.lvl != ArcaneBow.level(t)) continue;
 			for (int p : tiers[t - 1]){
+				//Druida: só a Elemental tem os poderes, e cada um vai direto para a barra (o estilingue é só munição)
+				if (hero.heroClass == HeroClass.DRUID) {
+					if (hero.subClass == ElementalForm.SUBCLASS && PowerShortcut.find(hero, p) == null) {
+						GLog.p(Tr.t("New power unlocked: ") + Tr.t(NAMES[p]) + ".");
+						PowerShortcut.add(hero, p);
+						if (hero.sprite != null) Fx.burst(hero.pos, 0xFFDD44, 20);
+					}
+					continue;
+				}
 				GLog.p(Tr.t("New power unlocked: ") + Tr.t(NAMES[p]) + Tr.t(". Tap ") + menuHost(hero) + Tr.t(" to use it."));
 				if (hero.sprite != null) Fx.burst(hero.pos, 0xFFDD44, 20);
 			}
@@ -418,8 +427,11 @@ public class Fists extends Item {
 			return Dungeon.hero != null && Besteiro.subPower(Dungeon.hero) == power;
 		if (MetaForm.formOfPower(power) >= 0)
 			return Dungeon.hero != null && MetaForm.unlocked(Dungeon.hero, power);
-		if (Dungeon.hero != null && byLevel(Dungeon.hero.heroClass))
+		if (Dungeon.hero != null && byLevel(Dungeon.hero.heroClass)) {
+			//Druida (James 23/12): os poderes por nível são só da subclasse Elemental
+			if (Dungeon.hero.heroClass == HeroClass.DRUID && Dungeon.hero.subClass != ElementalForm.SUBCLASS) return false;
 			return Dungeon.hero.lvl >= ArcaneBow.level(tier(power));
+		}
 		Talent t = Talent.ofPower(power);
 		return Dungeon.hero == null || t == null || Dungeon.hero.pointsInTalent(t) > 0;
 	}

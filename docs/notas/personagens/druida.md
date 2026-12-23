@@ -21,8 +21,10 @@
   na barra, 3 sementes (fogo, gelo, sol) e a bolsa de sementes normal do jogo (sempre, mesmo sem as bolsas
   do início; James 21/12: não é tesouro). Ela não tem tesouro. O estilingue tem ATIRAR (pedrinha), SEMENTE
   (semente ou pedra rúnica, `Slingshot.shootAmmo`, efeito na hora onde cai em `Slingshot.SeedShot`) e
-  PODERES (menu, botão de cima = atirar semente). Pedrinha, semente e pedra rúnica voam menores, a 0,55 do tamanho (James 21/12; `Slingshot.SHOT_SCALE`, aplicado em `MissileSprite.reset`).
-  Poderes por nível: Muro de Chamas, Nova de Gelo, Muralha de Pedra, Tempestade, Chuva de Meteoros.
+  (James 23/12) não tem mais PODERES: é só munição. Pedrinha, semente e pedra rúnica voam menores, a 0,55 do tamanho (James 21/12; `Slingshot.SHOT_SCALE`, aplicado em `MissileSprite.reset`).
+  Poderes por nível (Muro de Chamas, Nova de Gelo, Muralha de Pedra, Tempestade, Chuva de Meteoros): desde
+  23/12 SÓ da subclasse Elemental, e cada um vai para a barra (`PowerShortcut`) quando o nível libera ou ao
+  escolher a subclasse (`Druid.onChoose`); sem subclasse ou Metamorfa, nada (`Fists.unlocked`).
   Talentos próprios (abaixo; antes eram os de natureza da Caçadora). Mato alto: dobro de sementes e pedras rúnicas
   na metade dessa chance (`Druid.grass`). Subclasse Elemental feita na etapa 2; Metamorfa na etapa 3.
 - **Formas da Elemental** aprovadas (21/12, "Perfeito"): boneco da Druida com as cores dos elementais do
@@ -36,8 +38,8 @@
   por ponto), Rastro vivo (+50% por ponto), Volta à terra (cura 5% por ponto ao sair). Metamorfa = antigo
   `FLAMELORD` (etapa 3, abaixo).
 - **Subclasse Metamorfa, etapa 3** PUBLICADA no main 22/12 com ok do James ("Perfeito. Pode publicar", vídeo
-  /mnt/project-files/druida/metamorfa/jogo/metamorfa_lento_v5.gif): `james/MetaForm.java`. Cada animal é um poder (49 lobo, 50 urso, 51 pássaro) numa linha própria do
-  menu do estilingue, liberado por um ponto no talento do animal (SC_FLAMELORD_1..3, ícone = cabeça do animal).
+  /mnt/project-files/druida/metamorfa/jogo/metamorfa_lento_v5.gif): `james/MetaForm.java`. Cada animal é um poder (49 lobo, 50 urso, 51 pássaro), desde 23/12 um botão
+  na barra (`MetaForm.onTalent`; antes ficava no menu do estilingue), liberado por um ponto no talento do animal (SC_FLAMELORD_1..3, ícone = cabeça do animal).
   Entrar gasta 40 de energia, dura 8 turnos (+2 por ponto extra), depois espera 15 (Instinto cansado); trocar de
   animal no meio custa metade. Lobo: velocidade x2, ataque até 20% mais rápido, chance de atordoar com pontos
   extras, mordida de frente. Urso (em pé): +armadura, +25% dano, empurra 1 casa, escudo ao virar, 3 cortes.
@@ -82,6 +84,12 @@
   molde da bolsa rápida do Shattered, logo acima da barra): pedrinha primeiro, depois sementes e pedras rúnicas.
   Toque escolhe e pede o alvo; segurar mostra o que a munição faz. Quem não é Druida continua atirando direto.
   Segurar o botão da barra é do jogo (troca o que fica no botão), não do estilingue.
+- **Estilingue só munição e poderes só da Elemental, 23/12** (branch, aguardando prévia). James (voz): "os
+  poderes... deixar só pro elemental"; "deixa o estilingue só para pedras, runas e sementes". Tirado o PODERES
+  do estilingue (e o `WndPowers` da Druida). Os 5 poderes por nível só para a Elemental, como botões na barra;
+  os animais da Metamorfa viram botões na barra no primeiro ponto do talento. O botão do poder da Druida não
+  tem REMOVER (não há menu para trazer de volta). Textos das subclasses atualizados.
+
 - **Estilingue como o Livro Sagrado, dano triplo e forja, 22/12** (PUBLICADO 22/12 com o ok do James, "Aprovo";
   prévia /mnt/project-files/druida/estilingue/video_livro.gif). James: "o
   menuzinho tem que ter as mesmas funções do livro sagrado"; "ataque rápido" = o botão de ação do canto direito,

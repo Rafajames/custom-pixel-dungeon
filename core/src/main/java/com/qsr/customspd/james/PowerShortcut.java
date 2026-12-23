@@ -55,7 +55,8 @@ public class PowerShortcut extends Item {
 	public ArrayList<String> actions(Hero hero) {
 		ArrayList<String> actions = new ArrayList<>();
 		actions.add(AC_USE);
-		actions.add(AC_REMOVE);
+		//Druida: os poderes e os animais não têm menu para voltar, então o botão não se apaga
+		if (!Druid.is(hero)) actions.add(AC_REMOVE);
 		return actions;
 	}
 
