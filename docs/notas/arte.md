@@ -23,6 +23,6 @@
   Arqueiro; talentos das faixas 5 e 6 (Lendária/Mítica) usam ícones do Lutador.
 - Bonecos dos personagens novos com 16 px.
 - **Heróis redesenhados, PRÉVIA (23/12), ainda não publicados.** O James escolheu o Mago no tamanho normal (16x15) e
-  pediu para recriar os outros do mesmo jeito: roupa e arma da arte grande, 32 quadros por armadura. Clérigo fora.
-  A arma da mão é desenho fixo do personagem. Código desligado em `james/HeroArt.java` (`ON = false`); ver no jogo com a
+  pediu para recriar os outros do mesmo jeito: roupa da arte grande, 32 quadros por armadura. Clérigo fora.
+  Sem arma na mão (James, 23/12); a versão com armas está em `herois/com_armas/`. Código desligado em `james/HeroArt.java` (`ON = false`); ver no jogo com a
   vitrine `herois`. Folhas `sprites/chars/james_hero_*.png`; geradores em `/mnt/project-files/herois/` e `/mnt/project-files/mago/`.
