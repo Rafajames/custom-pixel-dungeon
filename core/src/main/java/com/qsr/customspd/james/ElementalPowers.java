@@ -8,6 +8,7 @@ import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Actor;
 import com.qsr.customspd.actors.Char;
 import com.qsr.customspd.actors.blobs.Blob;
+import com.qsr.customspd.actors.blobs.Electricity;
 import com.qsr.customspd.actors.blobs.Fire;
 import com.qsr.customspd.actors.buffs.Adrenaline;
 import com.qsr.customspd.actors.buffs.Buff;
@@ -137,9 +138,9 @@ public final class ElementalPowers {
 	/** quantos turnos o cone de gelo deixa cada inimigo congelado */
 	static final float ICE_TURNS = 6f;
 
-	/** dano do cone de gelo: 3/4 do fogo, porque pega vários e ainda congela */
-	static int iceLo(Hero hero){ return (25 + 3 * Dungeon.depth + 2 * hero.lvl + 2 * weaponLevel(hero)) * 3 / 4; }
-	static int iceHi(Hero hero){ return (45 + 4 * Dungeon.depth + 3 * hero.lvl + 3 * weaponLevel(hero)) * 3 / 4; }
+	/** dano do gelo e do raio: 3/4 do fogo, porque pegam uma área maior e ainda param os inimigos */
+	static int areaLo(Hero hero){ return (25 + 3 * Dungeon.depth + 2 * hero.lvl + 2 * weaponLevel(hero)) * 3 / 4; }
+	static int areaHi(Hero hero){ return (45 + 4 * Dungeon.depth + 3 * hero.lvl + 3 * weaponLevel(hero)) * 3 / 4; }
 
 	/** cone de gelo (James 23/12): quando o jato chega, machuca e congela TODOS os inimigos dentro do cone desenhado */
 	public static void iceCone(Object source, Hero hero, int cell, Callback after){
@@ -152,8 +153,32 @@ public final class ElementalPowers {
 				Char ch = Actor.findChar(c);
 				if (ch == null || ch.alignment != Char.Alignment.ENEMY) continue;
 				//primeiro o dano, depois o gelo: o dano quebraria o gelo
-				ch.damage(Random.NormalIntRange(iceLo(hero), iceHi(hero)), source);
+				ch.damage(Random.NormalIntRange(areaLo(hero), areaHi(hero)), source);
 				if (ch.isAlive()) Buff.affect(ch, Frost.class, ICE_TURNS);
+			}
+			after.call();
+		});
+	}
+
+	/** quantos turnos o chão fica eletrificado e os inimigos paralisados */
+	static final int SHOCK_TURNS = 3;
+
+	/**
+	 * raio do céu (James 23/12): cai em cima do alvo, machuca e paralisa todos os inimigos em volta (StaffFx.SHOCK), e o
+	 * chão fica com a eletricidade do próprio jogo, a mesma que corre na água.
+	 */
+	public static void skyBolt(Object source, Hero hero, int cell, Callback after){
+		hero.sprite.zap(cell);
+		Sample.INSTANCE.play(Assets.Sounds.LIGHTNING);
+		StaffFx.sky(hero.sprite.parent, cell, () -> {
+			for (int c : StaffFx.shocked(cell)){
+				Char ch = Actor.findChar(c);
+				//a eletricidade machuca qualquer um: não nasce em cima da Druida, de aliados ou de vendedores
+				if (ch != null && ch.alignment != Char.Alignment.ENEMY) continue;
+				GameScene.add(Blob.seed(c, SHOCK_TURNS, Electricity.class));
+				if (ch == null) continue;
+				ch.damage(Random.NormalIntRange(areaLo(hero), areaHi(hero)), source);
+				if (ch.isAlive()) Buff.prolong(ch, Paralysis.class, SHOCK_TURNS);
 			}
 			after.call();
 		});

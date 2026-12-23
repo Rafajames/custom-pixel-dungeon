@@ -36,6 +36,30 @@ public class SpikeShow {
 		return s;
 	}
 
+	/** cada especial só vale na forma dele e com a energia cheia */
+	private static void rules(Hero hero) {
+		boolean ok = true;
+		hero.subClass = ElementalForm.SUBCLASS;
+		for (int el = 0; el < 4; el++) {
+			ElementalForm.eat(hero, seed(el));
+			for (int p = 52; p <= 55; p++) {
+				ok &= (com.qsr.customspd.james.Fists.formBlock(hero, p, 100) == null) == (el == p - 52);
+				ok &= com.qsr.customspd.james.Fists.formBlock(hero, p, 99) != null;
+			}
+		}
+		AutoTest.log((ok ? "OK" : "FALHA") + " especiais da Druida: forma certa e energia cheia");
+	}
+
+	/** os ratos de dentro da área apanham e param; o último, de fora, não sofre nada */
+	private static void check(Class<? extends com.qsr.customspd.actors.buffs.FlavourBuff> stop) {
+		int in = 0, out = 0;
+		for (Mob m : Dungeon.level.mobs) {
+			if (m.HP < m.HT && m.buff(stop) != null) in++;
+			else if (m.HP == m.HT && m.buff(stop) == null) out++;
+		}
+		AutoTest.log((in == 4 && out == 1 ? "OK" : "FALHA") + " area do especial " + scene + ": " + in + " dentro, " + out + " fora");
+	}
+
 	public static void frame(String dir) {
 		Hero hero = Dungeon.hero;
 		Level l = Dungeon.level;
@@ -48,6 +72,7 @@ public class SpikeShow {
 			}
 		}
 		if (scene >= TARGET.length) {
+			if (ELEM) rules(hero);
 			Game.fixedStep = 0;
 			AutoTest.log("OK vitrine espinhos " + TARGET.length + " cenas");
 			AutoTest.finish();
@@ -80,6 +105,9 @@ public class SpikeShow {
 				//quatro dentro do cone, em distâncias e lados diferentes, e um fora dele, que não pode congelar
 				for (int c : new int[]{target - 1, target - 3, target - 2 - l.width(), target - 1 + l.width(), hero.pos + 2 + 2 * l.width()}) Vitrine.rat(c);
 				for (Mob m : l.mobs) m.HP = m.HT = 5000;
+			} else if (ELEM && scene == 3) {
+				for (int c : new int[]{target, target - 2, target - 1 - 2 * l.width(), target + 1 + 2 * l.width(), target - 4 + l.width()}) Vitrine.rat(c);
+				for (Mob m : l.mobs) m.HP = m.HT = 5000;
 			} else if (spike()) {
 				Vitrine.rat(target);
 				int back = TARGET[scene][0] < 0 ? -1 : 1;
@@ -100,14 +128,16 @@ public class SpikeShow {
 		} else if (frame == SHOT && ELEM && scene == 1) {
 			//o ataque de verdade: quem congela aqui é o próprio poder
 			com.qsr.customspd.james.ElementalPowers.iceCone(hero, hero, target, () -> Camera.main.shake(2f, 0.2f));
+		} else if (frame == SHOT && ELEM && scene == 3) {
+			com.qsr.customspd.james.ElementalPowers.skyBolt(hero, hero, target, () -> {});
 		} else if (frame == SHOT) {
 			hero.sprite.zap(target);
 			Sample.INSTANCE.play(Assets.Sounds.ROCKS);
 			StaffFx.spikes(hero.sprite.parent, hero.pos, target, () -> Camera.main.shake(3f, 0.25f), ELEM ? scene : 0);
 		}
 		//segundo empurrão das mãos, que chama a pedra grande
-		if (spike() && !(ELEM && scene == 1) && frame == SHOT + Math.round(LavaSpikes.secondPush() * 30)) hero.sprite.zap(target);
-		if (!ELEM || scene != 1) for (Mob m : l.mobs) {
+		if (spike() && !(ELEM && scene % 2 == 1) && frame == SHOT + Math.round(LavaSpikes.secondPush() * 30)) hero.sprite.zap(target);
+		if (!ELEM || scene % 2 == 0) for (Mob m : l.mobs) {
 			boolean main = m.pos == target;
 			if (m.sprite != null && (main && frame == SHOT + 26 || !main && frame == SHOT + 17)) {
 				m.sprite.flash();
@@ -116,6 +146,8 @@ public class SpikeShow {
 		}
 		Vitrine.camera();
 		Vitrine.capture(dir, String.format("espinhos_%d_%03d", scene, frame));
+		if (ELEM && frame == LENGTH && scene == 1) check(com.qsr.customspd.actors.buffs.Frost.class);
+		if (ELEM && frame == LENGTH && scene == 3) check(com.qsr.customspd.actors.buffs.Paralysis.class);
 		if (++frame > LENGTH) {
 			scene++;
 			frame = 0;
