@@ -132,7 +132,7 @@ public class HeroSprite extends CharSprite {
 		read = new Animation( 20, false );
 		read.frames( film, 19, 20, 20, 20, 20, 20, 20, 20, 20, 19 );
 
-		if (com.qsr.customspd.james.MageArt.is( Dungeon.hero.heroClass )) mageArt( film );
+		if (com.qsr.customspd.james.HeroArt.is( Dungeon.hero.heroClass )) heroArt( film );
 		
 		if (Dungeon.hero.isAlive())
 			idle();
@@ -140,23 +140,23 @@ public class HeroSprite extends CharSprite {
 			die();
 	}
 	
-	/** prévia do Mago redesenhado: mais quadros no mesmo tempo de cada movimento */
-	private void mageArt( TextureFilm film ) {
+	/** heróis redesenhados: mais quadros no mesmo tempo de cada movimento */
+	private void heroArt( TextureFilm film ) {
 		runRate = 26;
 		idle = new Animation( 4, true );
-		idle.frames( film, box( com.qsr.customspd.james.MageArt.IDLE ) );
+		idle.frames( film, box( com.qsr.customspd.james.HeroArt.IDLE ) );
 		run = new Animation( (int) runRate, true );
-		run.frames( film, box( com.qsr.customspd.james.MageArt.RUN ) );
-		die.frames( film, box( com.qsr.customspd.james.MageArt.DIE ) );
+		run.frames( film, box( com.qsr.customspd.james.HeroArt.RUN ) );
+		die.frames( film, box( com.qsr.customspd.james.HeroArt.DIE ) );
 		attack = new Animation( 24, false );
-		attack.frames( film, box( com.qsr.customspd.james.MageArt.ATTACK ) );
+		attack.frames( film, box( com.qsr.customspd.james.HeroArt.ATTACK ) );
 		zap = attack.clone();
-		castUp.frames( film, com.qsr.customspd.james.MageArt.CAST_UP );
-		castOut.frames( film, com.qsr.customspd.james.MageArt.CAST_OUT );
-		operate.frames( film, box( com.qsr.customspd.james.MageArt.OPERATE ) );
+		castUp.frames( film, com.qsr.customspd.james.HeroArt.CAST_UP );
+		castOut.frames( film, com.qsr.customspd.james.HeroArt.CAST_OUT );
+		operate.frames( film, box( com.qsr.customspd.james.HeroArt.OPERATE ) );
 		fly = new Animation( 4, true );
-		fly.frames( film, box( com.qsr.customspd.james.MageArt.FLY ) );
-		read.frames( film, box( com.qsr.customspd.james.MageArt.READ ) );
+		fly.frames( film, box( com.qsr.customspd.james.HeroArt.FLY ) );
+		read.frames( film, box( com.qsr.customspd.james.HeroArt.READ ) );
 	}
 
 	static Object[] box( int[] frames ) {

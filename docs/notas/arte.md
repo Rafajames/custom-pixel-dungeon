@@ -22,6 +22,7 @@
 - Ícones repetidos: subclasses e habilidades de armadura do Espectral, Invocador, Necromante e
   Arqueiro; talentos das faixas 5 e 6 (Lendária/Mítica) usam ícones do Lutador.
 - Bonecos dos personagens novos com 16 px.
-- **Mago redesenhado (prévia de 23/12, espera o James escolher):** versão A (tamanho normal, 32 quadros) e versão B
-  (dobro da resolução, mostrada na metade da escala). Desligado no jogo: só a vitrine `mago` mostra (`james/MageArt.java`).
-  Geradores e imagens em `/mnt/project-files/mago/`.
+- **Heróis redesenhados, PRÉVIA (23/12), ainda não publicados.** O James escolheu o Mago no tamanho normal (16x15) e
+  pediu para recriar os outros do mesmo jeito: roupa e arma da arte grande, 32 quadros por armadura. Clérigo fora.
+  A arma da mão é desenho fixo do personagem. Código desligado em `james/HeroArt.java` (`ON = false`); ver no jogo com a
+  vitrine `herois`. Folhas `sprites/chars/james_hero_*.png`; geradores em `/mnt/project-files/herois/` e `/mnt/project-files/mago/`.

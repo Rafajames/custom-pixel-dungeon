@@ -14,29 +14,20 @@ public class HD {
 	public static final float WIDTH = 16, HEIGHT = 15;
 
 	public static boolean is(HeroClass cl){
-		return cl.isNew() && cl != HeroClass.CLERIC || MageArt.is(cl);
+		return cl.isNew() && cl != HeroClass.CLERIC || HeroArt.is(cl);
 	}
 
 	public static TextureFilm film(HeroClass cl, int tier){
 		Object sheet = cl.spritesheet();
-		TextureFilm rows = new TextureFilm(sheet, 512 * MageArt.scale(cl), FRAME_H * MageArt.scale(cl));
-		return new TextureFilm(rows, tier, FRAME_W * MageArt.scale(cl), FRAME_H * MageArt.scale(cl));
+		TextureFilm rows = new TextureFilm(sheet, 512, FRAME_H);
+		return new TextureFilm(rows, tier, FRAME_W, FRAME_H);
 	}
 
 	/** retrato: o primeiro quadro parado */
 	public static Image avatar(HeroClass cl, int tier){
-		//o desenho em dobro ocupa o mesmo espaço que os outros
-		Image avatar = new Image(cl.spritesheet()) {
-			@Override
-			public void frame(com.watabou.utils.RectF frame) {
-				super.frame(frame);
-				width = WIDTH;
-				height = HEIGHT;
-				updateVertices();
-			}
-		};
-		int k = MageArt.scale(cl), top = tier * FRAME_H * k;
-		avatar.frame(avatar.texture.uvRect(0, top, FRAME_W * k, top + FRAME_H * k));
+		Image avatar = new Image(cl.spritesheet());
+		int top = tier * FRAME_H;
+		avatar.frame(avatar.texture.uvRect(0, top, FRAME_W, top + FRAME_H));
 		return avatar;
 	}
 }

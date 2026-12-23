@@ -292,9 +292,9 @@ public abstract class MapWnd extends Window {
 			idle.frames(film, 0, 0, 0, 1, 0, 0, 1, 1);
 			run = new Animation(16, true);
 			run.frames(film, 2, 3, 4, 5, 6, 7);
-			if (MageArt.is(Dungeon.hero.heroClass)) run.frames(film, 4, 5, 6, 7, 8, 9, 10, 11);
+			if (HeroArt.is(Dungeon.hero.heroClass)) run.frames(film, 4, 5, 6, 7, 8, 9, 10, 11);
 			play(idle);
-			scale.set(SIZE / MageArt.scale(Dungeon.hero.heroClass));
+			scale.set(SIZE);
 		}
 
 		void run() {
