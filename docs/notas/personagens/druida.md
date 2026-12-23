@@ -75,9 +75,11 @@
   Raio = `StaffFx.sky`: o raio amarelo do especial do cajado (`Lightning.nextPower = 2`) e, em 3 casas em volta, a faísca da eletricidade
   na água; James dispensou a prévia. Gelo = cone de névoa rente ao chão (`StaffFx.ice`: 5 casas, 36 graus),
   com as cores da imagem dele (branco, azul-claro, lilás), para não ficar igual à varinha. Já é o poder 53 (`ElementalPowers.iceCone`):
-  machuca (3/4 do dano do fogo) e congela por 6 turnos TODOS os inimigos dentro do cone, como ele pediu; espera o ok da prévia.
-  Vento = conversa própria, com o desenho do James (`WindWaves`, `tools/make_vento_druida.py`). O raio ainda não é poder.
-  Metamorfa (ideias que ele aprovou): lobo uiva e assusta, urso bate no chão e atordoa em volta, pássaro mergulha em linha reta.
+  machuca (3/4 do dano do fogo) e congela por 6 turnos TODOS os inimigos dentro do cone; aprovado 23/12 ("Perfeito").
+  Vento = conversa própria, com o desenho do James (`WindWaves`, `tools/make_vento_druida.py`). Poder 54 reservado para ele.
+  Raio = poder 55 (`ElementalPowers.skyBolt`): até 8 casas, 3/4 do dano do fogo e paralisia em 3 casas, chão eletrificado 3 turnos.
+  Metamorfa (ideias que ele aprovou): lobo uiva (feito em `AnimalPowers.howl`: já lobo e com energia cheia, tocar de novo no botão;
+  James pediu igual ao pergaminho, com dano e pavor: clarão vermelho, metade do dano do fogo e pavor em todo inimigo à vista; espera o ok), urso bate no chão e atordoa em volta, pássaro mergulha em linha reta.
   Ele recusou: trocar só a cor do mesmo efeito, raio desenhado à mão, cristais retos.
 
 ## Decisões do James (20-21/12)
