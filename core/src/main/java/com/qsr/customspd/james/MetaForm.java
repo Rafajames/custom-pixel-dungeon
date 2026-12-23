@@ -123,7 +123,7 @@ public class MetaForm extends Buff {
 	}
 
 	public static int duration(Hero hero, int form) {
-		return BASE + 2 * extra(hero, form);
+		return BASE + 2 * extra(hero, form) + DruidTalents.instinctTurns();
 	}
 
 	// ---------- usar o poder ----------

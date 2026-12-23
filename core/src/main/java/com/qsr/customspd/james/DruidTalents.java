@@ -297,6 +297,11 @@ public final class DruidTalents {
 		next.damage(dmg, new com.qsr.customspd.items.weapon.enchantments.Shocking());
 	}
 
+	/** Instinto Selvagem (James 23/12): +1 turno de forma de animal por ponto */
+	public static int instinctTurns() {
+		return points(Talent.DR_WILD_INSTINCT);
+	}
+
 	/** Instinto Selvagem: cansaço entre as formas (a energia para virar bicho já é zero) */
 	public static float instinctRest(float rest) {
 		return rest * (1f - 0.15f * points(Talent.DR_WILD_INSTINCT));
