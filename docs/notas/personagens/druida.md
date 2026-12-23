@@ -80,7 +80,8 @@
   Raio = poder 55 (`ElementalPowers.skyBolt`): até 8 casas, 3/4 do dano do fogo e paralisia em 3 casas, chão eletrificado 3 turnos.
   Metamorfa (ideias que ele aprovou): lobo uiva (feito em `AnimalPowers.howl`: já lobo e com energia cheia, tocar de novo no botão;
   James pediu igual ao pergaminho, com dano e pavor: clarão vermelho, metade do dano do fogo e pavor em todo inimigo à vista, que some do andar; aprovado 23/12), urso bate os DOIS braços no chão ao mesmo tempo, com o
-  tremor de um chefe do jogo original (`AnimalPowers.slam`, tremor do DM-300, quadros 14 e 15 de `tools/make_urso_pancada.py`), pássaro mergulha em linha reta.
+  tremor de um chefe do jogo original (`AnimalPowers.slam`, tremor do DM-300, quadros 14 e 15 de `tools/make_urso_pancada.py`), pássaro mergulha em linha
+  reta (`AnimalPowers.dive`: até 8 casas, dano cheio do fogo em todos no caminho, pousa depois do último; espera o ok). Urso aprovado 23/12.
   Ele recusou: trocar só a cor do mesmo efeito, raio desenhado à mão, cristais retos.
 
 ## Decisões do James (20-21/12)

@@ -191,7 +191,7 @@ public class AnimalPowers {
 
 	/** até onde o mergulho vai */
 	public static final int DIVE_REACH = 8;
-	private static final float AIM = 0.35f, PER_CELL = 0.05f, SETTLE = 0.2f;
+	private static final float AIM = 0.35f, PER_CELL = 0.075f, SETTLE = 0.2f;
 
 	/** casas do mergulho: até o alvo ou, se tiver alguém nele, até a primeira casa livre depois (ou a última antes) */
 	static ArrayList<Integer> divePath(Hero hero, int cell) {
@@ -222,7 +222,7 @@ public class AnimalPowers {
 		bird.turnTo(from, to);
 		bird.castPose(false);
 		bird.parent.add(new Gizmo() {
-			private float time = 0, trail = 0;
+			private float time = 0, gone = 0;
 			private int passed = 0;
 			private boolean landed = false;
 
@@ -242,13 +242,19 @@ public class AnimalPowers {
 					Sample.INSTANCE.play(Assets.Sounds.MISS, 1f, 0.7f);
 				}
 				if (!landed) {
-					float x0 = a.x - dir * 4, y0 = a.y - 8;
+					float x0 = a.x - dir * 4;
 					bird.x = x0 + (b.x - x0) * p;
-					bird.y = y0 + (b.y - y0) * p;
-					trail -= Game.elapsed;
-					if (trail <= 0) {
-						trail = 0.03f;
+					//desce logo no começo e cruza a linha rente ao chão, na altura dos inimigos
+					float low = Math.min(1f, p * path.size() / 1.5f);
+					bird.y = a.y - 8 + 8 * low + (b.y - a.y) * p + 4 * (float) Math.sin(Math.PI * p);
+					//a cada meia casa fica uma figura do pássaro para trás, e riscos de vento correm junto
+					float way = p * path.size();
+					while (way >= gone + 0.55f) {
+						gone += 0.55f;
 						bird.parent.addToBack(new Shade(bird));
+						float back = dir == 0 ? 0 : -dir * 10;
+						for (int i = 0; i < 2; i++) bird.parent.add(new MetaForm.Streak(bird.center().x + back + Random.Float(-4, 4),
+								bird.center().y + Random.Float(-7, 7), dir == 0 ? 1 : dir, dir == 0 ? 2 : 7 + Random.Int(6)));
 					}
 				}
 				while (passed < path.size() && p * path.size() >= passed + 0.5f) {
@@ -281,7 +287,7 @@ public class AnimalPowers {
 
 	/** rastro do mergulho: a própria figura do pássaro, no verde-claro do vento dele, sumindo */
 	private static class Shade extends Image {
-		private static final float LIFE = 0.3f;
+		private static final float LIFE = 0.45f;
 		private float left = LIFE;
 
 		Shade(HeroSprite bird) {
@@ -290,7 +296,7 @@ public class AnimalPowers {
 			frame(bird.frame());
 			x = bird.x;
 			y = bird.y;
-			tint(0.85f, 1f, 0.87f, 0.6f);
+			tint(0.85f, 1f, 0.87f, 0.45f);
 		}
 
 		@Override
@@ -298,7 +304,7 @@ public class AnimalPowers {
 			super.update();
 			left -= Game.elapsed;
 			if (left <= 0) killAndErase();
-			else alpha(0.55f * left / LIFE);
+			else alpha(0.75f * left / LIFE);
 		}
 	}
 }

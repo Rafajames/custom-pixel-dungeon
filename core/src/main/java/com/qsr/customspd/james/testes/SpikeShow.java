@@ -174,7 +174,7 @@ public class SpikeShow {
 		if (ANIMAL && scene == 2 && frame == SHOT + 40) {
 			int hurt = 0;
 			for (Mob m : l.mobs) if (m.HP < m.HT) hurt++;
-			AutoTest.log((hurt == 3 && hero.pos == target ? "OK" : "FALHA") + " especial do pássaro: " + hurt + " atingidos, pousou " + (hero.pos == target ? "depois do último" : "no lugar errado"));
+			AutoTest.log((hurt == 3 && hero.pos == target ? "OK" : "FALHA") + " especial 2: " + hurt + " atingidos, pousou " + (hero.pos == target ? "no fim" : "no lugar errado"));
 		}
 		if (ANIMAL && scene == 1 && frame == SHOT + 14) check(com.qsr.customspd.actors.buffs.Paralysis.class);
 		if (ELEM && frame == LENGTH && scene == 1) check(com.qsr.customspd.actors.buffs.Frost.class);
