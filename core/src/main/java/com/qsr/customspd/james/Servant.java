@@ -16,7 +16,7 @@ import com.watabou.utils.Random;
 /** Aliados que lutam ao lado do herói: esqueletos do Necromante e o companheiro do Invocador. */
 public class Servant extends DirectableAlly {
 
-	private int power = 1;
+	protected int power = 1;
 
 	{
 		spriteClass = SkeletonSprite.class;
@@ -24,7 +24,7 @@ public class Servant extends DirectableAlly {
 	}
 
 	/** força do servo: nível do herói e nível da arma equipada */
-	private static int strength() {
+	static int strength() {
 		Object weapon = Dungeon.hero.belongings.weapon;
 		int bonus = weapon instanceof com.qsr.customspd.items.weapon.Weapon
 				? ((com.qsr.customspd.items.weapon.Weapon) weapon).buffedLvl() : 0;

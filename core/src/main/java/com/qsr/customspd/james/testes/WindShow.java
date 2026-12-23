@@ -85,7 +85,7 @@ public class WindShow {
 			Arrays.fill(l.visited, true);
 			GameScene.updateFog();
 			//sem a forma de ar o poder não pode sair
-			core.cast(hero, 54, target);
+			core.cast(hero, Fists.WIND, target);
 			AutoTest.log((core.energy() == 100 && untouched() ? "OK" : "FALHA") + " vento " + scene + " travado fora da forma de ar");
 		}
 		if (frame == EAT) {
@@ -93,7 +93,7 @@ public class WindShow {
 			s.collect();
 			ElementalForm.eat(hero, s);
 		}
-		if (frame == SHOT) core.cast(hero, 54, target);
+		if (frame == SHOT) core.cast(hero, Fists.WIND, target);
 		if (frame == LENGTH) {
 			int n = RATS[scene].length;
 			boolean ok = core.energy() == 0 && rats[n - 1].HP == HP;
@@ -104,7 +104,7 @@ public class WindShow {
 			}
 			int[] before = new int[n];
 			for (int i = 0; i < n; i++) before[i] = rats[i].HP;
-			core.cast(hero, 54, target); //sem energia não sai de novo
+			core.cast(hero, Fists.WIND, target); //sem energia não sai de novo
 			for (int i = 0; i < n; i++) ok &= rats[i].HP == before[i];
 			AutoTest.log((ok ? "OK" : "FALHA") + " vento " + scene + " dmg:" + dmg + ", energy " + core.energy() + ", lvl " + hero.lvl);
 		}

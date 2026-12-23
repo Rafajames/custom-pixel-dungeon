@@ -10,6 +10,8 @@ import com.qsr.customspd.actors.buffs.Buff;
 import com.qsr.customspd.actors.buffs.MagicImmune;
 import com.qsr.customspd.actors.buffs.Paralysis;
 import com.qsr.customspd.actors.hero.Hero;
+import com.qsr.customspd.actors.hero.HeroSubClass;
+import com.qsr.customspd.assets.Asset;
 import com.qsr.customspd.assets.GeneralAsset;
 import com.qsr.customspd.effects.Lightning;
 import com.qsr.customspd.items.Item;
@@ -53,7 +55,7 @@ public abstract class Treasure extends Artifact {
 		return hero != null && menuLabel() != null && Fists.byLevel(hero.heroClass);
 	}
 
-	//Lutador, Espectral, Invocador e Necromante: tocar no tesouro abre o menu de poderes
+	//Lutador, Espectral e Invocador: tocar no tesouro abre o menu de poderes
 	@Override
 	public String defaultAction() {
 		return menu(Dungeon.hero) ? AC_MENU : super.defaultAction();
@@ -314,6 +316,10 @@ public abstract class Treasure extends Artifact {
 	/** Invocador: um companheiro permanente */
 	public static class PactBell extends Treasure {
 		{ image = GeneralAsset.JAMES_BELL; }
+		/** com o Necromante o Sino vira um crânio (James 23/12) */
+		@Override public Asset image() {
+			return Dungeon.hero != null && Dungeon.hero.subClass == HeroSubClass.NECROMANCER ? GeneralAsset.JAMES_BELL_SKULL : super.image();
+		}
 		String label() { return Tr.t("Bell of Pacts"); }
 		@Override String menuLabel() { return Tr.t("Call companion"); }
 		String text() { return Tr.t("Calls your companion. If it is already alive, restores its health."); }
@@ -349,31 +355,6 @@ public abstract class Treasure extends Artifact {
 			GLog.p(Tr.t("The Reliquary saved your life!"));
 			spent();
 			return true;
-		}
-	}
-
-	/** Necromante: junta almas e ergue servos */
-	public static class SoulLantern extends Treasure {
-		{ image = GeneralAsset.JAMES_LANTERN; }
-		String label() { return Tr.t("Lantern of Souls"); }
-		@Override String menuLabel() { return Tr.t("Raise servant"); }
-		String text() { return Tr.t("Every enemy killed fills the lantern with souls. Use it to raise a skeleton servant."); }
-		@Override int cost() { return 40; }
-		@Override float regen() { return 0; }
-		/** chamado quando um inimigo morre */
-		public static void soul(Hero hero) {
-			SoulLantern lantern = of(hero, SoulLantern.class);
-			if (lantern != null) lantern.gain(20);
-		}
-		@Override boolean use(Hero hero) {
-			int max = 2 + level() / 3;
-			if (Servant.count(Servant.class) >= max) {
-				GLog.w(Tr.t("You already have ") + max + Tr.t(" servants."));
-				return false;
-			}
-			if (Servant.raise(new Servant(), level())) return true;
-			GLog.w(Tr.t("There is no room next to you."));
-			return false;
 		}
 	}
 }

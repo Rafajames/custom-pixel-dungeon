@@ -41,10 +41,8 @@ public class ClassTalents {
 			//Metamorfa e Elemental (Druida): efeitos próprios em MetaForm.java e ElementalForm.java
 			case REAPER: return new Object[][]{{E.FURY, 35}, {E.KILL_SHIELD, 6}};
 			case VEILWALKER: return new Object[][]{{E.DEF_DAZE, 25}, {E.CAST_HASTE, 2}};
-			case COMMANDER: return new Object[][]{{E.ALLY, 25}, {E.KILL_ENERGY, 6}};
-			case OCCULTIST: return new Object[][]{{E.HIT_WEAK, 25}, {E.CAST_SHIELD, 8}};
-			case LICH: return new Object[][]{{E.POWER, 25}, {E.KILL_ENERGY, 10}};
-			case BONELORD: return new Object[][]{{E.ALLY, 20}, {E.DEF_REDUCE, 2}};
+			case DOPPELGANGER: return new Object[][]{{E.ALLY, 25}, {E.KILL_ENERGY, 6}};
+			case NECROMANCER: return new Object[][]{{E.POWER, 25}, {E.KILL_ENERGY, 10}};
 			default: return new Object[0][];
 		}
 	}
@@ -59,18 +57,12 @@ public class ClassTalents {
 		add(Talent.SC_VEILWALKER_2, E.CAST_HASTE, 1);
 		add(Talent.SC_VEILWALKER_3, E.DEF_REDUCE, 1);
 		//Sentinela e Artífice (Besteiro): efeitos próprios em Besteiro.java
-		add(Talent.SC_COMMANDER_1, E.ALLY, 10);
-		add(Talent.SC_COMMANDER_2, E.HIT_BONUS, 10);
-		add(Talent.SC_COMMANDER_3, E.KILL_ENERGY, 6);
-		add(Talent.SC_OCCULTIST_1, E.HIT_WEAK, 8);
-		add(Talent.SC_OCCULTIST_2, E.CAST_SHIELD, 5);
-		add(Talent.SC_OCCULTIST_3, E.POWER, 10);
-		add(Talent.SC_LICH_1, E.POWER, 10);
-		add(Talent.SC_LICH_2, E.HIT_SLOW, 8);
-		add(Talent.SC_LICH_3, E.KILL_SHIELD, 4);
-		add(Talent.SC_BONELORD_1, E.ALLY, 10);
-		add(Talent.SC_BONELORD_2, E.DEF_REDUCE, 1);
-		add(Talent.SC_BONELORD_3, E.HIT_LEECH, 8);
+		add(Talent.SC_DOPPELGANGER_1, E.ALLY, 10);
+		add(Talent.SC_DOPPELGANGER_2, E.HIT_BONUS, 10);
+		add(Talent.SC_DOPPELGANGER_3, E.KILL_ENERGY, 6);
+		add(Talent.SC_NECROMANCER_1, E.POWER, 10);
+		add(Talent.SC_NECROMANCER_3, E.KILL_SHIELD, 4);
+		add(Talent.SC_NECROMANCER_2, E.ALLY, 10);
 		add(Talent.FT_QUICK_HANDS, E.HIT_ENERGY, 4);
 
 		add(Talent.FT_PROTEIN, E.MEAL_POWER, 30);
@@ -116,15 +108,6 @@ public class ClassTalents {
 		add(Talent.CL_MERCY, E.KILL_HEAL, 3);
 		add(Talent.CL_DEVOTION, E.POWER, 12);
 		add(Talent.CL_MIRACLE, E.FURY, 25);
-		add(Talent.NE_GRAVE_CHILL, E.HIT_SLOW, 15);
-		add(Talent.NE_BONE_SKIN, E.DEF_REDUCE, 1);
-		add(Talent.NE_SIP, E.HIT_LEECH, 10);
-		add(Talent.NE_DARK_FEAST, E.MEAL_POWER, 30);
-		add(Talent.NE_REINFORCED, E.ALLY, 10);
-		add(Talent.NE_HARVEST, E.KILL_HEAL, 3);
-		add(Talent.NE_SOUL_JAR, E.KILL_ENERGY, 8);
-		add(Talent.NE_PLAGUE, E.HIT_POISON, 18);
-		add(Talent.NE_DARK_ARTS, E.POWER, 15);
 	}
 
 	/** 4 de tier 1 seguidos de 5 de tier 2; null = a classe usa os talentos de sempre */
@@ -139,7 +122,6 @@ public class ClassTalents {
 			case CLERIC: return null;
 			//Druida: faixa 1 e faixa 2 com 4 cada (os poderes liberam pelo nível)
 			case DRUID: return DruidTalents.OWN;
-			case NECROMANCER: return new Talent[]{Talent.NE_GRAVE_CHILL, Talent.NE_BONE_SKIN, Talent.NE_SIP, Talent.NE_DARK_FEAST, Talent.NE_REINFORCED, Talent.NE_HARVEST, Talent.NE_SOUL_JAR, Talent.NE_PLAGUE, Talent.NE_DARK_ARTS};
 			default: return null;
 		}
 	}

@@ -62,10 +62,9 @@ public enum HeroSubClass {
 	VEILWALKER(HeroIcon.CHAMPION),
 	MARKSMAN(GeneralAsset.HERO_ICON_JAMES_SENTINELA),
 	HUNTER(GeneralAsset.HERO_ICON_JAMES_ARTIFICE),
-	COMMANDER(HeroIcon.BATTLEMAGE),
-	OCCULTIST(HeroIcon.BATTLEMAGE),
-	LICH(HeroIcon.WARLOCK),
-	BONELORD(HeroIcon.WARLOCK);
+	//Invocador (James 23/12): o Necromante, que era personagem, e o Doppelgänger
+	NECROMANCER(GeneralAsset.HERO_ICON_JAMES_NECROMANTE),
+	DOPPELGANGER(GeneralAsset.HERO_ICON_JAMES_DOPPELGANGER);
 
 	final Asset icon;
 

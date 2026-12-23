@@ -175,15 +175,6 @@ public class Weapons {
 		@Override public int max(int lvl) { return 8 + 2*lvl; }
 	}
 
-	/** Foice do Necromante. */
-	public static class SoulScythe extends Base {
-		{ image = GeneralAsset.JAMES_VAMPIRE_SCYTHE; hitSound = Assets.Sounds.HIT_SLASH; hitSoundPitch = 0.8f; }
-		String label() { return Tr.t("Reaper's Scythe"); }
-		String text()  { return Tr.t("The Necromancer's weapon. The more upgraded it is, the stronger the servants."); }
-		int color()    { return 0x55FF99; }
-		@Override int maxCut() { return 5; } //2–10 com força 10
-	}
-
 	/** Maça do Clérigo, com os números do jogo oficial. */
 	public static class Cudgel extends Base {
 		{ image = GeneralAsset.JAMES_CUDGEL; hitSound = Assets.Sounds.HIT_CRUSH; ACC = 1.4f; }

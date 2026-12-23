@@ -21,4 +21,4 @@
 ## Falta
 - Ícones repetidos: subclasses e habilidades de armadura do Espectral, Invocador, Necromante e
   Arqueiro; talentos das faixas 5 e 6 (Lendária/Mítica) usam ícones do Lutador.
-- Bonecos dos personagens novos com 16 px; Necromante some no chão (quase todo verde-escuro).
+- Bonecos dos personagens novos com 16 px.

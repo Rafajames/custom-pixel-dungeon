@@ -72,9 +72,10 @@ public class PactCopy extends DirectableAlly {
 	public static int create(Hero hero, int amount) {
 		int made = 0;
 		int share = amount <= 1 ? 50 : 30;
-		for (int n : PathFinder.NEIGHBOURS8) {
+		//em volta do herói: dois em cima e um embaixo, depois o que sobrar
+		for (int n : new int[]{0, 2, 5, 3, 7, 1, 4, 6}) {
 			if (made >= amount) break;
-			int c = hero.pos + n;
+			int c = hero.pos + PathFinder.CIRCLE8[n];
 			if (!Dungeon.level.passable[c] || Dungeon.level.avoid[c] || Actor.findChar(c) != null) continue;
 			trim();
 			PactCopy copy = new PactCopy();
@@ -86,7 +87,7 @@ public class PactCopy extends DirectableAlly {
 			ClassTalents.onAlly(copy);
 			ScrollOfTeleportation.appear(copy, c);
 			Dungeon.level.occupyCell(copy);
-			Fx.vortex(c, AURA, 1.2f);
+			if (amount == 1) Fx.vortex(c, AURA, 1.2f);
 			made++;
 		}
 		return made;

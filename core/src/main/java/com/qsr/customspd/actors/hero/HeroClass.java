@@ -78,17 +78,16 @@ public enum HeroClass {
 	FIGHTER( HeroSubClass.PUGILIST, HeroSubClass.MARTIAL ),
 	ARCHER( HeroSubClass.MARKSMAN, HeroSubClass.HUNTER ),
 	SPECTRAL( HeroSubClass.REAPER, HeroSubClass.VEILWALKER ),
-	SUMMONER( HeroSubClass.COMMANDER, HeroSubClass.OCCULTIST ),
+	SUMMONER( HeroSubClass.NECROMANCER, HeroSubClass.DOPPELGANGER ),
 	DRUID( HeroSubClass.FLAMELORD, HeroSubClass.FROSTLORD ),
-	CLERIC( HeroSubClass.PRIEST, HeroSubClass.PALADIN ),
-	NECROMANCER( HeroSubClass.LICH, HeroSubClass.BONELORD );
+	CLERIC( HeroSubClass.PRIEST, HeroSubClass.PALADIN );
 
 	public HeroClass base(){
 		switch (this) {
 			case FIGHTER: case DRUID: case CLERIC: return WARRIOR;
 			case ARCHER: return HUNTRESS;
 			case SPECTRAL: return DUELIST;
-			case SUMMONER: case NECROMANCER: return MAGE;
+			case SUMMONER: return MAGE;
 			default: return this;
 		}
 	}
@@ -106,13 +105,11 @@ public enum HeroClass {
 			case SPECTRAL: return new String[]{Tr.t("spectral blade"),
 					Tr.t("Ice katana, shadow steps and ranged slashes."), Tr.t("Powers: Shadow Step, Emerald Blade, Touch of the Beyond and Spectral Double.")};
 			case SUMMONER: return new String[]{Tr.t("summoner"),
-					Tr.t("Fights with allies of their own summoning."), Tr.t("Powers: Summon Ally, Shockwave, Army and Blood Pact.")};
+					Tr.t("Fights with allies of their own summoning."), Tr.t("Powers: Summon Ally, Shockwave and Blood Pact. The Necromancer subclass raises the dead and the Doppelganger multiplies.")};
 			case DRUID: return new String[]{Tr.t("druid"),
 					Tr.t("Shoots pebbles, seeds and runestones with the slingshot; the effect triggers right where they land."), Tr.t("Slingshot, small sickle, 3 seeds and the Seed Pouch, which opens the powers menu.")};
 			case CLERIC: return new String[]{Tr.t("cleric"),
 					Tr.t("A servant of the light who casts spells with the Holy Tome, as in Shattered."), Tr.t("Starts with a mace, cloth armor and the Holy Tome.")};
-			case NECROMANCER: return new String[]{Tr.t("necromancer"),
-					Tr.t("Raises the dead and steals the life of enemies."), Tr.t("Starts with the Reaper's Scythe and the Lantern of Souls, which opens the powers menu.")};
 			default: return null;
 		}
 	}
@@ -136,7 +133,6 @@ public enum HeroClass {
 		if (this == ARCHER) {
 			equipWeapon(hero, new com.qsr.customspd.james.Weapons.HunterDagger());
 		}
-		if (this == NECROMANCER) equipWeapon(hero, new com.qsr.customspd.james.Weapons.SoulScythe());
 		if (this == DRUID) Dungeon.quickslot.setSlot(curQuickslot++, com.qsr.customspd.james.Druid.setUp(hero));
 
 		com.qsr.customspd.items.artifacts.Artifact treasure = null;
@@ -146,7 +142,6 @@ public enum HeroClass {
 			case SPECTRAL:    treasure = new com.qsr.customspd.james.Treasure.SpectralMask(); break;
 			case SUMMONER:    treasure = new com.qsr.customspd.james.Treasure.PactBell(); break;
 			case CLERIC:      treasure = new com.qsr.customspd.items.artifacts.HolyTome(); break;
-			case NECROMANCER: treasure = new com.qsr.customspd.james.Treasure.SoulLantern(); break;
 			default: break;
 		}
 		if (treasure != null) {
@@ -369,8 +364,11 @@ public enum HeroClass {
 			case DRUID: return new ArmorAbility[0];
 			case SPECTRAL: return new ArmorAbility[]{new com.qsr.customspd.james.Powers.Blades(), new com.qsr.customspd.james.Powers.Execution(), new com.qsr.customspd.james.Powers.Veil()};
 			case ARCHER: return new ArmorAbility[]{new com.qsr.customspd.james.Powers.Rain(), new com.qsr.customspd.james.Powers.Piercer(), new com.qsr.customspd.james.Powers.Thorns()};
-			case SUMMONER: return new ArmorAbility[]{new com.qsr.customspd.james.Powers.Legion(), new com.qsr.customspd.james.Powers.Warcry(), new com.qsr.customspd.james.Powers.Shock()};
-			case NECROMANCER: return new ArmorAbility[]{new com.qsr.customspd.james.Powers.Harvest(), new com.qsr.customspd.james.Powers.Undead(), new com.qsr.customspd.james.Powers.Plague()};
+			case SUMMONER:
+				//o Necromante traz as habilidades que tinha como personagem
+				if (Dungeon.hero != null && Dungeon.hero.heroClass == SUMMONER && Dungeon.hero.subClass == HeroSubClass.NECROMANCER)
+					return new ArmorAbility[]{new com.qsr.customspd.james.Powers.Harvest(), new com.qsr.customspd.james.Powers.Undead(), new com.qsr.customspd.james.Powers.Plague()};
+				return new ArmorAbility[]{new com.qsr.customspd.james.Powers.Legion(), new com.qsr.customspd.james.Powers.Warcry(), new com.qsr.customspd.james.Powers.Shock()};
 			default: break;
 		}
 		if (this == CLERIC) {

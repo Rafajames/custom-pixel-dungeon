@@ -42,11 +42,14 @@ import com.qsr.customspd.tiles.DungeonTilemap;
 import com.qsr.customspd.actors.buffs.Barrier;
 import com.qsr.customspd.actors.buffs.Blindness;
 import static com.qsr.customspd.james.Fists.*;
+import com.qsr.customspd.actors.hero.HeroSubClass;
+import com.qsr.customspd.actors.mobs.Mob;
+import com.qsr.customspd.sprites.CharSprite;
 import java.util.ArrayList;
 import java.util.HashSet;
 
 /** poderes de SummonerPowers (separados do Fists: o código é o mesmo) */
-final class SummonerPowers {
+public final class SummonerPowers {
 
 	static boolean summon(Hero hero, int amount){
 		int made = PactCopy.create(hero, amount);
@@ -68,10 +71,81 @@ final class SummonerPowers {
 			core.finish(hero, power, 1f);
 			return true;
 		}
-		if (power == 9 || power == 10){
-			if (SummonerPowers.summon(hero, power == 9 ? 1 : 3)) core.finish(hero, power, 1f);
+		if (power == 9){
+			if (summon(hero, 1)) core.finish(hero, power, 1f);
+			return true;
+		}
+		if (power == 10){
+			army(core, hero);
+			return true;
+		}
+		if (power == KNIGHT){
+			knight(core, hero);
 			return true;
 		}
 		return false;
+	}
+
+	/** especial do Necromante: o turno só passa quando o cavaleiro terminou de sair do chão */
+	private static void knight(final Fists core, final Hero hero){
+		if (Servant.count(KnightServant.class) > 0){
+			GLog.w(Tr.t("Your Bone Knight is still standing."));
+			return;
+		}
+		KnightServant knight = KnightServant.summon();
+		if (knight == null){
+			GLog.w(Tr.t("There is no room next to you."));
+			return;
+		}
+		cast(core, hero, KNIGHT, SoulFx.NECRO, knight.sprite);
+	}
+
+	/** especial do Doppelgänger: três cópias saem do chão juntas, com as almas douradas */
+	private static void army(Fists core, Hero hero){
+		HashSet<Object> before = new HashSet<>(Dungeon.level.mobs);
+		if (!summon(hero, 3)) return;
+		ArrayList<CharSprite> made = new ArrayList<>();
+		for (Mob m : Dungeon.level.mobs) if (m instanceof PactCopy && !before.contains(m)) made.add(m.sprite);
+		cast(core, hero, 10, SoulFx.DOUBLE, made.toArray(new CharSprite[0]));
+	}
+
+	private static void cast(final Fists core, final Hero hero, final int power, int color, CharSprite... allies){
+		hero.busy();
+		hero.sprite.operate(hero.pos);
+		Sample.INSTANCE.play(Assets.Sounds.CURSED);
+		SoulFx.play(hero.sprite, color, new Callback(){
+			@Override public void call(){
+				Sample.INSTANCE.play(Assets.Sounds.BONES);
+				core.finish(hero, power, 1f);
+			}
+		}, allies);
+	}
+
+	/** Troca de Lugar: herói e cópia trocam de casa */
+	static void swap(Fists core, Hero hero, Char target){
+		if (!(target instanceof PactCopy)){
+			GLog.w(Tr.t("Choose one of your copies."));
+			return;
+		}
+		int from = hero.pos, to = target.pos;
+		Fx.vortex(from, 0xE8A032, 1.2f);
+		Fx.vortex(to, 0xE8A032, 1.2f);
+		ScrollOfTeleportation.appear(target, from);
+		ScrollOfTeleportation.appear(hero, to);
+		Dungeon.level.occupyCell(target);
+		Dungeon.level.occupyCell(hero);
+		Dungeon.observe();
+		GameScene.updateFog();
+		core.finish(hero, SWAP, 1f);
+	}
+
+	/** escolheu a subclasse: avisa os poderes novos e põe o especial no botão de ação */
+	public static void onChoose(Hero hero){
+		if (hero.heroClass != HeroClass.SUMMONER) return;
+		Item.updateQuickslot(); //o Sino muda de desenho no Necromante
+		int special = hero.subClass == HeroSubClass.NECROMANCER ? KNIGHT : 10;
+		GLog.p(Tr.t("New power unlocked: ") + Tr.t(NAMES[special]) + Tr.t(". Tap ") + menuHost(hero) + Tr.t(" to use it."));
+		PowerCore pc = PowerCore.of(hero);
+		if (pc != null && pc.quick != special) pc.setQuick(special);
 	}
 }

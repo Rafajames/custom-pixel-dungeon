@@ -25,7 +25,7 @@
 ## Jogador de testes (rodada por personagem)
 - `jogador.yml` (botão ou agendado 07:00 UTC = 03:00 de Manaus). O GitHub atrasa o agendamento em 4 a 6 horas. Resultados no branch `jogador-resultados` (`ultimo/`, `rodadas/`, `conferencia/` para rodadas de outro branch). As cópias para o James ficam em `/mnt/project-files/jogador/noturna_DD-MM/`.
 - Para rodar só alguns personagens: campo `classes` (ex.: `ARCHER,CLERIC`); `minutos` (padrão 120).
-- Por enquanto Elemental e Necromante ficam de fora das rodadas (James, 20/12): saem juntos numa mesma atualização.
+- Elemental (virou Druida) e Necromante (subclasse do Invocador, 23/12) não existem mais como personagens.
 - Muitos jobs juntos tomam erro 429 do Maven Central: o início é espalhado e a compilação tenta 5 vezes. Job sem "JOGADOR fim" aparece como falha.
 - Erro de lista no fogo (Burning percorrendo a mochila ao mesmo tempo que outra thread) foi corrigido com uma cópia da lista (21/12).
 - Uma rodada só varia muito (Clérigo e Caçadora morreram no 80 e no 56 num dia e chegaram ao 137 no outro): olhar 3 rodadas antes de mexer em equilíbrio.

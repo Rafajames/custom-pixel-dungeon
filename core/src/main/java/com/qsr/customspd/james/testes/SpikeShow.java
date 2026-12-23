@@ -45,8 +45,8 @@ public class SpikeShow {
 		hero.subClass = ElementalForm.SUBCLASS;
 		for (int el = 0; el < 4; el++) {
 			ElementalForm.eat(hero, seed(el));
-			for (int p = 52; p <= 55; p++) {
-				ok &= (com.qsr.customspd.james.Fists.formBlock(hero, p, 100) == null) == (el == p - 52);
+			for (int p = com.qsr.customspd.james.Fists.LAVA; p <= com.qsr.customspd.james.Fists.BOLT; p++) {
+				ok &= (com.qsr.customspd.james.Fists.formBlock(hero, p, 100) == null) == (el == p - com.qsr.customspd.james.Fists.LAVA);
 				ok &= com.qsr.customspd.james.Fists.formBlock(hero, p, 99) != null;
 			}
 		}

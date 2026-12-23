@@ -14,3 +14,19 @@
 - Onda de Impacto é um soco; melhor poderes de comandar aliados. Faixas 5 e 6 vazias.
 - Ícones de Invocar Aliado/Exército são fantasmas mas aparece a cópia do herói. Arma = cajado do Mago.
 - James disse que ia sugerir mais melhorias.
+
+## Subclasses Necromante e Doppelgänger (no main desde 23/12, com ok do James)
+- O Necromante deixou de ser personagem: saíram a classe, a Lanterna das Almas, a Foice do Ceifador e os talentos dela.
+  No lugar de Comandante e Ocultista entraram **Necromante** e **Doppelgänger**.
+- **Necromante:** poderes do Invocador + Erguer Mortos, Dreno, Maldição, Explosão de Ossos e Ceifa, e as habilidades de
+  armadura dele. **Especial só dela:** Cavaleiro de Osso (id 52, energia 100, um por vez, `KnightServant`).
+- **Doppelgänger:** Exército de 3 cópias com almas douradas (o Invocador comum perdeu o Exército) e Troca de Lugar
+  (id 53, energia 15).
+- O especial entra sozinho no botão de ação ao escolher a subclasse (`SummonerPowers.onChoose`). Os poderes seguem
+  liberando por nível; especiais já vêm na escolha.
+- Efeito `SoulFx`: almas brotam do chão, giram, mergulham e o aliado sobe; o turno só passa quando ele está de pé.
+- Desenhos: `tools/make_bone_knight.py`, `tools/make_summoner_subclass_icons.py`. Vitrine `cavaleiro` (`KnightShow`).
+- Sino dos Pactos (James, 23/12): o gnoll **fica** como invocação básica (vale mais que o plano de 18/12). Desenho sombrio
+  no `main` desde 23/12: chifres no Invocador e no Doppelgänger, crânio no Necromante (`tools/make_dark_bell.py`).
+- O ramo dos espinhos de lava da Druida
+  também usa o id 52: quem entrar depois no `main` troca o número.
