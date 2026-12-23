@@ -67,7 +67,7 @@ public class Fists extends Item {
 			Tr.n("Counterattack"), Tr.n("Throw"),
 			Tr.n("Vigil"), Tr.n("Crossbow Turret"),
 			Tr.n("Wolf Form"), Tr.n("Bear Form"), Tr.n("Bird Form"),
-			Tr.n("Lava Spikes"), Tr.n("Ice Cone"), Tr.n("Wind Waves")};
+			Tr.n("Lava Spikes"), Tr.n("Ice Cone"), Tr.n("Whirlwind")};
 	static final String[] INFO = {
 			Tr.n("A flaming punch on an adjacent enemy: double damage and fire."), Tr.n("Five quick strikes on an adjacent enemy."),
 			Tr.n("A lightning bolt that hits the target and nearby enemies."), Tr.n("Hurls an adjacent enemy away and paralyzes it."),
