@@ -12,6 +12,12 @@
   escolha e tem carga longa (anel arco-íris). Desintegração +10: desintegrar parede (o tiro já
   atravessa paredes).
 
+## Em prévia (não está no main)
+- **Efeitos próprios do Cajado do Mago** (branch `claude/project-thread-4wsk62`, `StaffArt.java` e `StaffFx.java`):
+  jatos desenhados ponto a ponto para fogo, gelo, raio, corrosão, desintegração, meteoro e corrupção.
+  **Só o cajado**; a varinha solta fica com o tiro de hoje. Cores = as que o jogo já usa em cada ataque.
+  Prévia: `vitrine=cajado`. Esperando o ok do James.
+
 ## Preferências do James
 - Não gosta de brilho em raios, órbitas e muitas partículas. Cone de cargas como o fogo ficou estranho.
 

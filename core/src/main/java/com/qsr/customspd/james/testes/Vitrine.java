@@ -50,9 +50,10 @@ public class Vitrine {
 	private static final boolean FOGO = ON && System.getenv("JAMES_VITRINE").trim().equals("carga_fogo");
 	private static final String[] SCENES = TEN ? new String[]{"vazio_porta"} : CARGA ? new String[]{"carga"} : CHOICE ? new String[]{"escolha"} : VOID ? new String[]{"vazio_porta", "vazio_bau", "vazio", "vazio_especial"}
 			: new String[]{"rajada", "especial_neblina"}; //rajada: a varinha solta; especial_*: as opções do especial do cajado
-	private static final int W = 9, H = 5, ZOOM = 3, EXTRA = 2, TRIGGER = 20, SEED = 8, LENGTH = TRIGGER + 120;
+	static final int W = 9, H = 5, ZOOM = 3, EXTRA = 2, TRIGGER = 20, SEED = 8, LENGTH = TRIGGER + 120;
 
-	private static int scene = -1, frame = 0, x0 = -1, y0, wait = 0;
+	private static int scene = -1, frame = 0, wait = 0;
+	static int x0 = -1, y0;
 	private static Wand loose;
 	private static MagesStaff staff;
 
@@ -119,7 +120,7 @@ public class Vitrine {
 	}
 
 	/** o retângulo mais livre do andar (o que estiver no meio vira piso na montagem da cena) */
-	private static boolean findArea(Level l) {
+	static boolean findArea(Level l) {
 		int w = l.width();
 		int best = -1, bestFree = -1;
 		float bestD = Float.MAX_VALUE;
@@ -150,7 +151,7 @@ public class Vitrine {
 		return true;
 	}
 
-	private static int cell(int x, int y) {
+	static int cell(int x, int y) {
 		return x + y * Dungeon.level.width();
 	}
 
@@ -261,7 +262,7 @@ public class Vitrine {
 		GameScene.updateMap(c);
 	}
 
-	private static Rat rat(int c) {
+	static Rat rat(int c) {
 		Rat r = new Rat();
 		r.HP = r.HT = 300;
 		r.pos = c;
@@ -305,7 +306,7 @@ public class Vitrine {
 		Wand.zapFor(hero, w, c);
 	}
 
-	private static void hideUi() {
+	static void hideUi() {
 		for (Gizmo g : Game.scene().snapshot()) {
 			if (g == null) continue;
 			if (g instanceof Window) ((Window) g).hide();
@@ -313,13 +314,13 @@ public class Vitrine {
 		}
 	}
 
-	private static void camera() {
+	static void camera() {
 		float cx = (x0 + (W + EXTRA) / 2f) * DungeonTilemap.SIZE, cy = (y0 + H / 2f - 0.5f) * DungeonTilemap.SIZE;
 		Camera.main.zoom(ZOOM);
 		Camera.main.snapTo(cx, cy);
 	}
 
-	private static void capture(String dir, String name) {
+	static void capture(String dir, String name) {
 		if (CHOICE) {
 			//a janelinha fica na tela inteira (não é do cenário): grava o quadro todo
 			int bw = Gdx.graphics.getBackBufferWidth(), bh = Gdx.graphics.getBackBufferHeight();

@@ -177,6 +177,9 @@ public class Lightning extends Group {
 			}
 		}
 
+		public PointF from() { return start; }
+		public PointF to() { return end; }
+
 		public void alpha(float alpha) {
 			for (Image i : core) i.am = alpha;
 			if (glow != null) for (Image i : glow) i.am = alpha * 0.6f;

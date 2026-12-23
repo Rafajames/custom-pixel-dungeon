@@ -200,6 +200,18 @@ public class WandOfFireblast extends DamageWand {
 				Ballistica.STOP_TARGET | Ballistica.STOP_SOLID | Ballistica.IGNORE_SOFT_SOLID);
 
 		final com.watabou.noosa.Group parent = curUser.sprite.parent;
+		//no Cajado do Mago: um jato de fogo que sobe no alvo, no lugar da bola e do cone de partículas
+		if (com.qsr.customspd.james.StaffFx.shoot(this, false, 1 + charges, parent, curUser, impact, new Callback() {
+			@Override
+			public void call() {
+				Sample.INSTANCE.play( Assets.Sounds.BLAST, 0.6f );
+				callback.call();
+			}
+		})) {
+			Sample.INSTANCE.play( Assets.Sounds.ZAP );
+			Sample.INSTANCE.play( Assets.Sounds.BURNING );
+			return;
+		}
 		MagicMissile.nextPower = charges;
 		MagicMissile.boltFromChar( parent, MagicMissile.FIREBALL, curUser.sprite, impact, new Callback() {
 			@Override

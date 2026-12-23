@@ -32,6 +32,13 @@ public class Staves {
 		@Override public int min(int lvl) { return 3 + lvl; }
 		@Override public int max(int lvl) { return 9 + 3 * lvl; }
 
+		/** no Cajado do Mago, o meteoro e a tempestade têm desenho próprio */
+		@Override
+		public void fx(Ballistica bolt, com.watabou.utils.Callback callback) {
+			if (StaffFx.shoot(this, false, 2, curUser.sprite.parent, curUser, bolt.collisionPos, callback)) Sample.INSTANCE.play(Assets.Sounds.ZAP);
+			else super.fx(bolt, callback);
+		}
+
 		@Override
 		public void onZap(Ballistica bolt) {
 			Char ch = Actor.findChar(bolt.collisionPos);
@@ -56,8 +63,10 @@ public class Staves {
 
 		@Override
 		public void onZap(Ballistica bolt) {
-			Fx.burst(bolt.collisionPos, 0xFF6622, 30);
-			Fx.ring(bolt.collisionPos, 0xFFAA33, 1.5f);
+			if (!StaffSpecial.inStaff(this)) {
+				Fx.burst(bolt.collisionPos, 0xFF6622, 30);
+				Fx.ring(bolt.collisionPos, 0xFFAA33, 1.5f);
+			}
 			Camera.main.shake(3f, 0.3f);
 			Sample.INSTANCE.play(Assets.Sounds.BLAST);
 			for (Char ch : Hit.enemiesNear(bolt.collisionPos, 1)) {

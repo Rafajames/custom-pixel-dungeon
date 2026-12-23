@@ -101,6 +101,11 @@ public class StaffSpecial {
 		return null;
 	}
 
+	/** a varinha está dentro de um Cajado do Mago do herói? */
+	public static boolean inStaff(Wand w) {
+		return staffOf(w) != null;
+	}
+
 	private static int level(Wand w) {
 		MagesStaff s = staffOf(w);
 		if (s != null) return s.level();
@@ -223,6 +228,8 @@ public class StaffSpecial {
 					});
 				} else if (wand instanceof WindWand) {
 					WindWand.bolt(parent, hero, center, cost, hit);
+				} else if (type >= 0 && StaffFx.shoot(wand, true, cost, parent, hero, center, hit)) {
+					//jato próprio do Cajado do Mago
 				} else if (type < 0) {
 					hit.call();
 				} else {
@@ -305,10 +312,14 @@ public class StaffSpecial {
 			if (wand instanceof WandOfFireblast) strong = 1f;
 			boolean blue = Elements.blue(lvl);
 			Elements.lightPath(new Ballistica(hero.pos, center, Ballistica.MAGIC_BOLT));
-			Fx.fireBlast(center, 3 + cost);
-			Fx.ring(center, blue ? 0x3A7BFF : 0xFFAA33, radius(lvl));
+			//no Cajado do Mago o próprio jato já é a explosão
+			boolean jet = inStaff(wand);
+			if (!jet) {
+				Fx.fireBlast(center, 3 + cost);
+				Fx.ring(center, blue ? 0x3A7BFF : 0xFFAA33, radius(lvl));
+			}
 			for (Integer c : cells) {
-				if (Random.Int(3) == 0) Fx.fireBlast(c, 0);
+				if (!jet && Random.Int(3) == 0) Fx.fireBlast(c, 0);
 				//como a varinha de fogo: abre a porta, derrete o gelo e acende a casa
 				if (Dungeon.level.map[c] == Terrain.DOOR) {
 					Level.set(c, Terrain.OPEN_DOOR);
@@ -412,7 +423,10 @@ public class StaffSpecial {
 				arcs.add(new Lightning.Arc(from, mid(ch)));
 				from = mid(ch);
 			}
-			if (!arcs.isEmpty()) hero.sprite.parent.addToFront(new Lightning(arcs, null));
+			if (inStaff(wand)) {
+				Lightning.nextPower = 0;
+				StaffFx.chain(hero.sprite.parent, cost, arcs);
+			} else if (!arcs.isEmpty()) hero.sprite.parent.addToFront(new Lightning(arcs, null));
 			Sample.INSTANCE.play(Assets.Sounds.LIGHTNING);
 			//raio na água eletrifica a poça; faísca em gás explode
 			int shockPower = Math.min(5, 1 + cost);
@@ -442,7 +456,8 @@ public class StaffSpecial {
 			}
 			if (changed) Dungeon.observe();
 			for (Char ch : targets) {
-				hero.sprite.parent.add(new Beam.DeathRay(mid(hero), mid(ch)));
+				if (!StaffFx.shoot(wand, true, cost, hero.sprite.parent, hero, ch.pos, null))
+					hero.sprite.parent.add(new Beam.DeathRay(mid(hero), mid(ch)));
 				ch.sprite.centerEmitter().burst(PurpleParticle.BURST, 8);
 				ch.sprite.flash();
 				damage(wand, ch, ch == primary, strong, cost);
