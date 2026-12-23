@@ -69,6 +69,8 @@ public class DruidShow {
 	private static final String[] PHASE = {"vira", "anda", "ataca", "ataca", "ataca", "volta"};
 
 	private static int step = -1, frame = 0, x0 = -1, y0, wait = 0;
+	/** ponto fixo da câmera nas cenas de forma (James 23/12) */
+	private static float camX, camY;
 	private static String dir;
 	private static Window wnd;
 
@@ -282,7 +284,9 @@ public class DruidShow {
 				com.qsr.customspd.james.FormFx.play(hero.sprite, before, f.element);
 				//James 23/12: a câmera fica parada; só o personagem anda dentro da tela
 				com.qsr.customspd.sprites.HeroSprite.followCamera = false;
-				com.watabou.noosa.Camera.main.snapTo(hero.sprite.center());
+				camX = hero.sprite.center().x;
+				camY = hero.sprite.center().y;
+				com.watabou.noosa.Camera.main.snapTo(camX, camY);
 				rat(cell(left + 3, row - 1));
 				rat(cell(left + 3, row + 1));
 			}
@@ -292,6 +296,8 @@ public class DruidShow {
 				hero.move(to, true);
 				hero.spendAndNext(1f);
 			}
+			//a câmera não sai do lugar: o jogo a puxa para o herói a cada passo, então trava de novo a cada quadro
+			if (frame >= 2) com.watabou.noosa.Camera.main.snapTo(camX, camY);
 			if (frame >= 3 && frame % 2 == 1) capture(String.format("druida_cena_%d_%s_%03d", s, SCENES[s], (frame - 3) / 2));
 			if (frame > LENGTH) {
 				ElementalForm f = hero.buff(ElementalForm.class);
