@@ -77,8 +77,10 @@
   não ficar igual à varinha; deixa gelo no chão; espera o ok. Gelo e raio: ver o branch deles.
   Vento (branch `claude/project-thread-pypg5u`, NÃO publicado) = `WindWaves`, recortado da folha do James (`tools/sprites/vento_james.png`):
   ondas em linha reta que crescem até o redemoinho no alvo. É o poder 54 (Whirlwind / Redemoinho): forma de ar, energia 100%, até 8 casas,
-  dano igual ao da lava em volta do alvo, ícone emprestado do Chute Tornado. Prévia /mnt/project-files/druida/efeitos/vento_redemoinho.gif
-  enviada 23/12; espera o ok do visual e a resposta: machucar todos no caminho ou só em volta do alvo. Falta testar o dano no jogo.
+  dano igual ao da lava em TODOS no caminho e em volta do redemoinho, uma vez cada; ícone emprestado do Chute Tornado. James 23/12
+  gostou do desenho, mas o azul parecia água ou gelo e estava abaixo da casa: agora usa os brancos e cinzas da forma de ar e fica na linha
+  dos pés do inimigo. Dano, trava da forma e energia conferidos na vitrine `vento`. Prévia /mnt/project-files/druida/efeitos/vento_branco_v2.gif;
+  espera o ok para publicar.
   Metamorfa (ideias que ele aprovou): lobo uiva e assusta, urso bate no chão e atordoa em volta, pássaro mergulha em linha reta.
   Ele recusou: trocar só a cor do mesmo efeito, raio desenhado à mão, cristais retos.
 
