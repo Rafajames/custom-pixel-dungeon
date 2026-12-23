@@ -99,6 +99,18 @@ public class Fx {
 		}
 	}
 
+	/** efeito que sobe do chão: faíscas nascem numa roda no chão e sobem girando (invocação do cavaleiro de osso) */
+	public static void rise(int cell, int color, float radius){
+		PointF c = at(cell);
+		float life = 0.9f;
+		for (int i = 0; i < 60; i++){
+			float a = Random.Float(6.283f), r = Random.Float(0.6f, 1f) * radius * DungeonTilemap.SIZE;
+			float x = (float)Math.cos(a)*r, y = (float)Math.sin(a)*r * 0.5f;
+			float swirl = Random.Float(6f, 12f);
+			dot(c.x + x, c.y + y, -y * swirl / life, -Random.Float(18f, 34f), color, Random.Float(1.5f, 2.5f), life);
+		}
+	}
+
 	/** impacto de golpe do herói */
 	public static void impact(Char enemy, int damage){
 		if (!Cheats.impact() || enemy.sprite == null) return;

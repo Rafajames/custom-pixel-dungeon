@@ -16,7 +16,7 @@ import com.watabou.utils.Random;
 /** Aliados que lutam ao lado do herói: esqueletos do Necromante e o companheiro do Invocador. */
 public class Servant extends DirectableAlly {
 
-	private int power = 1;
+	protected int power = 1;
 
 	{
 		spriteClass = SkeletonSprite.class;
