@@ -1,5 +1,13 @@
 # Changelog
 
+## Invocador: subclasses Necromante e Doppelgänger
+
+- O Necromante deixou de ser um personagem separado e virou subclasse do Invocador, com todos os poderes que tinha: Erguer Mortos, Dreno, Maldição, Explosão de Ossos e Ceifa.
+- Especial novo, só do Necromante: o Cavaleiro de Osso. Almas saem do chão, giram e erguem um cavaleiro que luta por você. Gasta a energia toda, e só pode haver um por vez.
+- A outra subclasse é o Doppelgänger: ergue um Exército de três cópias suas, com almas douradas, e pode trocar de lugar com uma cópia.
+- O especial da subclasse já entra no botão de ação do canto direito.
+- O Exército agora é só do Doppelgänger. As subclasses Comandante e Ocultista saíram.
+
 ## Cajado do Mago: ataques com visual próprio
 
 - As magias de fogo, gelo, vento, corrosão e desintegração ganharam um visual novo quando saem do Cajado do Mago. A varinha solta continua com o tiro de sempre, para dar para ver a diferença.

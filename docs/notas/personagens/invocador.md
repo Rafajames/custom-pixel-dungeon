@@ -15,7 +15,7 @@
 - Ícones de Invocar Aliado/Exército são fantasmas mas aparece a cópia do herói. Arma = cajado do Mago.
 - James disse que ia sugerir mais melhorias.
 
-## Subclasses Necromante e Doppelgänger (James, 23/12, programadas, esperando ok para o main)
+## Subclasses Necromante e Doppelgänger (no main desde 23/12, com ok do James)
 - O Necromante deixou de ser personagem: saíram a classe, a Lanterna das Almas, a Foice do Ceifador e os talentos dela.
   No lugar de Comandante e Ocultista entraram **Necromante** e **Doppelgänger**.
 - **Necromante:** poderes do Invocador + Erguer Mortos, Dreno, Maldição, Explosão de Ossos e Ceifa, e as habilidades de
