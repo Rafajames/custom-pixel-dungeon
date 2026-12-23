@@ -280,6 +280,9 @@ public class DruidShow {
 				com.watabou.gltextures.SmartTexture before = hero.sprite.texture;
 				if (hero.sprite instanceof com.qsr.customspd.sprites.HeroSprite) ((com.qsr.customspd.sprites.HeroSprite) hero.sprite).updateArmor();
 				com.qsr.customspd.james.FormFx.play(hero.sprite, before, f.element);
+				//James 23/12: a câmera fica parada; só o personagem anda dentro da tela
+				com.qsr.customspd.sprites.HeroSprite.followCamera = false;
+				com.watabou.noosa.Camera.main.snapTo(hero.sprite.center());
 				rat(cell(left + 3, row - 1));
 				rat(cell(left + 3, row + 1));
 			}
@@ -295,6 +298,7 @@ public class DruidShow {
 				if (f != null) f.detachQuiet();
 				hero.subClass = com.qsr.customspd.actors.hero.HeroSubClass.NONE;
 				AutoTest.log("OK previa druida cena " + SCENES[s]);
+				com.qsr.customspd.sprites.HeroSprite.followCamera = true;
 				step++;
 				frame = 0;
 			}
