@@ -35,7 +35,7 @@ public class KnightShow {
 	public static final boolean ON = "cavaleiro".equals(System.getenv("JAMES_VITRINE"));
 
 	private static final int CHOOSE = 80, BELL = 100, CAST = 165, FIGHT = CAST + 115, SECOND = FIGHT + 90,
-			BELL2 = SECOND + 15, ARMY = BELL2 + 65, SWAP = ARMY + 135, LENGTH = SWAP + 45;
+			BELL2 = SECOND + 15, ARMY = BELL2 + 65, SWAP = ARMY + 135, GATHER = SWAP + 60, LENGTH = GATHER + 60;
 	private static int frame = 0, was;
 	private static TengusMask mask;
 	private static KnightServant knight;
@@ -117,6 +117,26 @@ public class KnightShow {
 			int to = copy.pos;
 			GameScene.handleCell(to);
 			AutoTest.log(ok(hero.pos == to && copy.pos == was) + "trocou de lugar com a copia");
+		}
+		if (frame == SWAP + 30) {
+			//espalha as cópias e machuca: o Sino tem que trazer de volta e curar
+			int k = 0;
+			for (Mob m : l.mobs) if (m instanceof PactCopy) {
+				m.pos = Vitrine.cell(Vitrine.x0 + 8, row - 2 + 2 * k++);
+				m.sprite.place(m.pos);
+				m.HP = m.HT / 3;
+			}
+			hero.belongings.artifact.execute(hero, "MENU");
+		}
+		if (frame == GATHER) {
+			close();
+			hero.belongings.artifact.execute(hero, "POWER");
+			int near = 0, healed = 0;
+			for (Mob m : l.mobs) if (m instanceof PactCopy) {
+				if (l.adjacent(m.pos, hero.pos)) near++;
+				if (m.HP > m.HT / 3) healed++;
+			}
+			AutoTest.log(ok(near == 3 && healed == 3) + "Sino reuniu " + near + " e curou " + healed);
 		}
 		float cx = (Vitrine.x0 + Vitrine.W / 2f) * DungeonTilemap.SIZE, cy = (row + 0.5f) * DungeonTilemap.SIZE;
 		Camera.main.snapTo(cx, cy);

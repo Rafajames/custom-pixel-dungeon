@@ -7,7 +7,6 @@ import com.qsr.customspd.actors.Char;
 import com.qsr.customspd.actors.mobs.npcs.DirectableAlly;
 import com.qsr.customspd.items.scrolls.ScrollOfTeleportation;
 import com.qsr.customspd.scenes.GameScene;
-import com.qsr.customspd.sprites.GnollSprite;
 import com.qsr.customspd.sprites.SkeletonSprite;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.PathFinder;
@@ -43,13 +42,6 @@ public class Servant extends DirectableAlly {
 	@Override public int damageRoll() { return Random.NormalIntRange(2 + power / 2, 6 + power); }
 	@Override public int drRoll() { return super.drRoll() + Random.NormalIntRange(0, power / 2); }
 
-	/** companheiro permanente do Sino dos Pactos */
-	public static class Companion extends Servant {
-		{ spriteClass = GnollSprite.class; }
-		@Override public String name() { return Tr.t("Pact Companion"); }
-		@Override public String description() { return Tr.t("Your faithful ally. Grows stronger along with you."); }
-	}
-
 	public static int count(Class<? extends Servant> type) {
 		int n = 0;
 		for (Object mob : Dungeon.level.mobs) {
@@ -63,7 +55,7 @@ public class Servant extends DirectableAlly {
 		for (int step : PathFinder.NEIGHBOURS8) {
 			int cell = Dungeon.hero.pos + step;
 			if (Dungeon.level.passable[cell] && Actor.findChar(cell) == null) {
-				servant.grow(strength() + sizeBonus, servant instanceof Companion ? 30 : 12);
+				servant.grow(strength() + sizeBonus, 12);
 				servant.pos = cell;
 				GameScene.add(servant);
 				ClassTalents.onAlly(servant);
