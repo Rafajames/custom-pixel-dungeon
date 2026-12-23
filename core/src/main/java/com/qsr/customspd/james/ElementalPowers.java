@@ -159,6 +159,21 @@ public final class ElementalPowers {
 		});
 	}
 
+	static int windLo(Hero hero){ return 25 + 3 * Dungeon.depth + 2 * hero.lvl + 2 * weaponLevel(hero); }
+	static int windHi(Hero hero){ return 45 + 4 * Dungeon.depth + 3 * hero.lvl + 3 * weaponLevel(hero); }
+
+	/** ondas de vento (James 23/12): saem da Druida em linha reta; o redemoinho no fim machuca quem está em volta */
+	static void wind(Fists core, Hero hero, int cell){
+		hero.sprite.zap(cell);
+		int lo = windLo(hero), hi = windHi(hero);
+		StaffFx.spikes(hero.sprite.parent, hero.pos, cell, () -> {
+			for (Char ch : Hit.enemiesNear(cell, 1)){
+				if (ch.alignment != Char.Alignment.ENEMY) continue;
+				ch.damage(Random.NormalIntRange(lo, hi), core);
+			}
+		}, 2);
+	}
+
 	/** espinhos de lava (James 23/12): saem do chão até o lugar e machucam quem está em volta, com dano de especial */
 	static void spikes(Fists core, Hero hero, int cell){
 		hero.sprite.zap(cell);
