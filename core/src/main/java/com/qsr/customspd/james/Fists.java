@@ -98,7 +98,7 @@ public class Fists extends Item {
 			Tr.n("While you don't move: you see 4 tiles farther, spot enemies in the dark even farther away, and every regular shot deals double damage."),
 			Tr.n("Sets up a crossbow on the ground, up to 3 tiles away, which shoots the nearest enemy (up to 6 tiles) on its own for 10 turns, with half the damage of your shot."),
 			Tr.n("Become a wolf: move 2 tiles per turn and attack with bites. As a wolf, with full energy, tap this button again to howl: every enemy in sight is hurt and flees in dread."),
-			Tr.n("Become a bear, standing up: take less damage, strike 25% harder with your claws and push the enemy back. You gain a shield when you change."),
+			Tr.n("Become a bear, standing up: take less damage, strike 25% harder with your claws and push the enemy back. You gain a shield when you change. As a bear, with full energy, tap this button again to slam the ground: every enemy within 2 tiles is hurt, pushed back and stunned."),
 			Tr.n("Become a bird: fly over traps, water and chasms and dodge more. Deals 30% less damage."),
 			Tr.n("Lava spikes rise from the ground in a line toward a spot up to 8 tiles away and hurt every enemy around it with huge damage. Only in fire form, and only with full energy."),
 			Tr.n("A jet of frost opens in a cone up to 5 tiles long. It hurts every enemy inside and freezes them all for 6 turns. Only in ice form, and only with full energy."),

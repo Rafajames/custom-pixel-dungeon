@@ -25,6 +25,7 @@ import com.watabou.noosa.Game;
 import com.watabou.noosa.Image;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.Bundle;
+import com.watabou.utils.Callback;
 import com.watabou.utils.PointF;
 import com.watabou.utils.Random;
 
@@ -131,18 +132,20 @@ public class MetaForm extends Buff {
 		int form = formOfPower(power);
 		if (form < 0) return;
 		MetaForm now = hero.buff(MetaForm.class);
-		if (now != null && now.form == form && form == LOBO) {
-			//já é lobo: o botão solta o uivo, só com a energia cheia (James 23/12)
+		if (now != null && now.form == form && form != PASSARO) {
+			//já é o animal: o botão solta o especial dele, só com a energia cheia (James 23/12)
 			if (!Cheats.charges() && core.energy() < 100) {
 				GLog.w(Tr.t("The special needs full energy."));
 				return;
 			}
 			hero.busy();
-			AnimalPowers.howl(core, hero, () -> {
+			Callback after = () -> {
 				core.finish(hero, power, 1f);
 				//o especial gasta a energia toda
 				if (!Cheats.charges()) core.gain(-core.energy());
-			});
+			};
+			if (form == LOBO) AnimalPowers.howl(core, hero, after);
+			else AnimalPowers.slam(core, hero, after);
 			return;
 		}
 		if (now != null && now.form == form) {

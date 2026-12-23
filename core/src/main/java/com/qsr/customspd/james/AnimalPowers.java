@@ -5,21 +5,33 @@ import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Char;
 import com.qsr.customspd.actors.buffs.Buff;
 import com.qsr.customspd.actors.buffs.Dread;
+import com.qsr.customspd.actors.buffs.Paralysis;
 import com.qsr.customspd.actors.buffs.Terror;
 import com.qsr.customspd.actors.hero.Hero;
 import com.qsr.customspd.actors.mobs.Mob;
+import com.qsr.customspd.assets.Asset;
+import com.qsr.customspd.assets.GeneralAsset;
+import com.qsr.customspd.effects.CellEmitter;
 import com.qsr.customspd.effects.Flare;
+import com.qsr.customspd.effects.Speck;
+import com.qsr.customspd.items.wands.WandOfBlastWave;
+import com.qsr.customspd.mechanics.Ballistica;
 import com.qsr.customspd.sprites.HeroSprite;
 import com.watabou.noosa.Camera;
 import com.watabou.noosa.Game;
 import com.watabou.noosa.Gizmo;
+import com.watabou.noosa.Image;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.Callback;
+import com.watabou.utils.PointF;
 import com.watabou.utils.Random;
+
+import java.util.ArrayList;
 
 /**
  * Especiais dos animais da Metamorfa (James 23/12): tocar de novo no botão do animal, já transformada e com a
  * energia cheia, solta o especial dele. Lobo = uivo que machuca e apavora os inimigos à vista.
+ * Urso = pancada no chão que machuca, empurra e atordoa todos em volta.
  */
 public class AnimalPowers {
 
@@ -69,6 +81,101 @@ public class AnimalPowers {
 				Terror fear = Buff.affect(mob, Terror.class, Terror.DURATION);
 				if (fear != null) fear.object = hero.id();
 			}
+		}
+	}
+
+	// ---------- urso ----------
+
+	/** alcance da pancada, quantas casas ela empurra e por quantos turnos atordoa */
+	public static final int SLAM_REACH = 2, SLAM_PUSH = 2;
+	public static final float SLAM_TURNS = 3f;
+	private static final float LIFT = 0.35f, SLAM_END = 1.1f;
+
+	/** o urso ergue as patas, bate no chão e a onda empurra e atordoa todos os inimigos em volta */
+	public static void slam(final Object source, final Hero hero, final Callback after) {
+		final HeroSprite bear = hero.sprite instanceof HeroSprite ? (HeroSprite) hero.sprite : null;
+		if (bear != null) bear.castPose(false);
+		hero.sprite.parent.add(new Gizmo() {
+			private float time = 0;
+			private int ring = 0;
+
+			@Override
+			public void update() {
+				time += Game.elapsed;
+				if (ring == 0 && time >= LIFT) {
+					ring = 1;
+					if (bear != null) bear.castPose(true);
+					Sample.INSTANCE.play(Assets.Sounds.BLAST, 1f, 0.8f);
+					Sample.INSTANCE.play(Assets.Sounds.ROCKS);
+					Camera.main.shake(4f, 0.4f);
+					hero.sprite.parent.addToBack(new Ripple(hero.sprite.center(), 0));
+					hero.sprite.parent.addToBack(new Ripple(hero.sprite.center(), 0.12f));
+					stones(hero.pos, 1);
+					strike(source, hero);
+				}
+				//as pedras saltam casa por casa, acompanhando a onda
+				if (ring > 0 && ring < SLAM_REACH && time >= LIFT + ring * 0.1f) stones(hero.pos, ++ring);
+				if (time >= SLAM_END) {
+					killAndErase();
+					hero.sprite.idle();
+					after.call();
+				}
+			}
+		});
+	}
+
+	private static void stones(int center, int ring) {
+		int w = Dungeon.level.width();
+		for (int dy = -ring; dy <= ring; dy++) for (int dx = -ring; dx <= ring; dx++) {
+			if (Math.max(Math.abs(dx), Math.abs(dy)) != ring) continue;
+			int x = center % w + dx, y = center / w + dy, c = x + y * w;
+			if (x < 0 || y < 0 || x >= w || y >= Dungeon.level.height() || Dungeon.level.solid[c] || !Dungeon.level.heroFOV[c]) continue;
+			CellEmitter.get(c).burst(Speck.factory(Speck.ROCK), 2);
+		}
+	}
+
+	private static void strike(Object source, Hero hero) {
+		ArrayList<Mob> near = new ArrayList<>();
+		for (Mob mob : Dungeon.level.mobs)
+			if (mob.alignment == Char.Alignment.ENEMY && Dungeon.level.heroFOV[mob.pos] && Dungeon.level.distance(hero.pos, mob.pos) <= SLAM_REACH) near.add(mob);
+		int w = Dungeon.level.width();
+		for (Mob mob : near) {
+			mob.damage(Random.NormalIntRange(ElementalPowers.areaLo(hero), ElementalPowers.areaHi(hero)), source);
+			if (!mob.isAlive()) continue;
+			Buff.prolong(mob, Paralysis.class, SLAM_TURNS);
+			int step = Integer.signum(mob.pos % w - hero.pos % w) + w * Integer.signum(mob.pos / w - hero.pos / w);
+			Ballistica path = new Ballistica(mob.pos, mob.pos + step, Ballistica.MAGIC_BOLT);
+			if (path.path.size() > 1) WandOfBlastWave.throwChar(mob, path, SLAM_PUSH, false, false, hero);
+		}
+	}
+
+	/** a onda da Varinha de Onda de Choque, aberta até onde a pancada alcança */
+	private static class Ripple extends Image {
+		private static final float LIFE = 0.45f;
+		private float time;
+
+		Ripple(PointF c, float delay) {
+			super(Asset.getAssetFilePath(GeneralAsset.RIPPLE));
+			origin.set(width / 2, height / 2);
+			x = c.x - width / 2;
+			y = c.y + 4 - height / 2;
+			time = -delay;
+			visible = false;
+		}
+
+		@Override
+		public void update() {
+			super.update();
+			time += Game.elapsed;
+			if (time < 0) return;
+			if (time >= LIFE) {
+				killAndErase();
+				return;
+			}
+			visible = true;
+			float p = time / LIFE;
+			alpha(1 - p * p);
+			scale.set(p * (2 * SLAM_REACH + 1) * 16 / width);
 		}
 	}
 }
