@@ -1,0 +1,113 @@
+package com.qsr.customspd.james.testes;
+
+import com.qsr.customspd.Assets;
+import com.qsr.customspd.Dungeon;
+import com.qsr.customspd.actors.hero.Hero;
+import com.qsr.customspd.actors.mobs.Mob;
+import com.qsr.customspd.james.ElementalForm;
+import com.qsr.customspd.james.LavaSpikes;
+import com.qsr.customspd.james.StaffFx;
+import com.qsr.customspd.levels.Level;
+import com.qsr.customspd.levels.Terrain;
+import com.qsr.customspd.scenes.GameScene;
+import com.watabou.noosa.Camera;
+import com.watabou.noosa.Game;
+import com.watabou.noosa.audio.Sample;
+
+import java.util.Arrays;
+
+/** Vitrine "espinhos": só o DESENHO dos espinhos de lava da Druida (ainda não é um poder), em três direções. */
+public class SpikeShow {
+
+	public static final boolean ON = "espinhos".equals(System.getenv("JAMES_VITRINE"));
+	/** alvo de cada cena, em casas a partir da Druida; {0,0} = as quatro transformações da Elemental */
+	private static final int[][] TARGET = {{6, 0}, {5, -2}, {-6, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}};
+	private static final int SHOT = 10, LENGTH = 90;
+	private static int scene = 0, frame = 0;
+
+	private static com.qsr.customspd.plants.Plant.Seed seed(int element) {
+		com.qsr.customspd.plants.Plant.Seed s = element == 0 ? new com.qsr.customspd.plants.Firebloom.Seed() : element == 1 ? new com.qsr.customspd.plants.Icecap.Seed()
+				: element == 2 ? new com.qsr.customspd.plants.Stormvine.Seed() : new com.qsr.customspd.plants.Blindweed.Seed();
+		s.collect();
+		return s;
+	}
+
+	public static void frame(String dir) {
+		Hero hero = Dungeon.hero;
+		Level l = Dungeon.level;
+		if (Vitrine.x0 < 0) {
+			Game.fixedStep = 1 / 30f;
+			if (!Vitrine.findArea(l)) {
+				AutoTest.log("FALHA vitrine espinhos: area");
+				AutoTest.finish();
+				return;
+			}
+		}
+		if (scene >= TARGET.length) {
+			Game.fixedStep = 0;
+			AutoTest.log("OK vitrine espinhos " + TARGET.length + " cenas");
+			AutoTest.finish();
+			return;
+		}
+		Vitrine.hideUi();
+		hero.HP = hero.HT;
+		int left = TARGET[scene][0] < 0 ? 7 : scene > 2 ? 4 : 0, row = Vitrine.y0 + Vitrine.H / 2;
+		int target = Vitrine.cell(Vitrine.x0 + left + TARGET[scene][0], row + TARGET[scene][1]);
+		if (frame == 0) {
+			for (Mob m : l.mobs.toArray(new Mob[0])) {
+				m.destroy();
+				if (m.sprite != null) m.sprite.killAndErase();
+			}
+			for (com.qsr.customspd.items.Heap h : new java.util.ArrayList<>(l.heaps.valueList())) h.destroy();
+			for (int y = -2; y < Vitrine.H + 2; y++) for (int x = -1; x < Vitrine.W + 1; x++) {
+				int c = Vitrine.cell(Vitrine.x0 + x, Vitrine.y0 + y);
+				if (l.traps.get(c) != null) l.traps.remove(c);
+				if (l.map[c] != Terrain.EMPTY && (y >= 0 && y < Vitrine.H && x >= 0 && x < Vitrine.W || !l.solid[c] && !l.water[c])) {
+					Level.set(c, Terrain.EMPTY);
+					GameScene.updateMap(c);
+				}
+			}
+			hero.pos = Vitrine.cell(Vitrine.x0 + left, row);
+			hero.sprite.place(hero.pos);
+			if (scene < 3) hero.sprite.turnTo(hero.pos, target);
+			else hero.sprite.turnTo(hero.pos, hero.pos + 1);
+			hero.sprite.idle();
+			if (scene < 3) {
+				Vitrine.rat(target);
+				int back = TARGET[scene][0] < 0 ? -1 : 1;
+				Vitrine.rat(target - 2 * back + (scene == 1 ? l.width() : 0));
+			}
+			Arrays.fill(l.discoverable, true);
+			Dungeon.observe();
+			Arrays.fill(l.visited, true);
+			GameScene.updateFog();
+		}
+		if (scene > 2) {
+			if (frame == 0) {
+				ElementalForm old = hero.buff(ElementalForm.class);
+				if (old != null) old.detach();
+				hero.subClass = ElementalForm.SUBCLASS;
+			}
+			if (frame == SHOT) ElementalForm.eat(hero, seed(scene - 3));
+		} else if (frame == SHOT) {
+			hero.sprite.zap(target);
+			Sample.INSTANCE.play(Assets.Sounds.ROCKS);
+			StaffFx.spikes(hero.sprite.parent, hero.pos, target, () -> Camera.main.shake(3f, 0.25f));
+		}
+		//segundo empurrão das mãos, que chama a pedra grande
+		if (scene < 3 && frame == SHOT + Math.round(LavaSpikes.secondPush() * 30)) hero.sprite.zap(target);
+		for (Mob m : l.mobs) {
+			boolean main = m.pos == target;
+			if (m.sprite != null && (main && frame == SHOT + 26 || !main && frame == SHOT + 17)) {
+				m.sprite.flash();
+				m.sprite.bloodBurstA(hero.sprite.center(), 12);
+			}
+		}
+		Vitrine.camera();
+		Vitrine.capture(dir, String.format("espinhos_%d_%03d", scene, frame));
+		if (++frame > LENGTH) {
+			scene++;
+			frame = 0;
+		}
+	}
+}
