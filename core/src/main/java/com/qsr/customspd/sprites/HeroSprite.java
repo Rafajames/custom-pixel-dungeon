@@ -183,6 +183,13 @@ public class HeroSprite extends CharSprite {
 			castOut = new Animation( 1, true );
 			castOut.frames( film, 15 );
 		}
+		//pássaro: asas abertas para tomar impulso e fechadas no mergulho
+		if (bird) {
+			castUp = new Animation( 1, true );
+			castUp.frames( film, 4 );
+			castOut = new Animation( 1, true );
+			castOut.frames( film, 5 );
+		}
 		fly = idle.clone();
 		read = idle.clone();
 

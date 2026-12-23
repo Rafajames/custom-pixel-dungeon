@@ -28,7 +28,7 @@ public class SpikeShow {
 	public static final boolean ON = "espinhos".equals(VITRINE) || ELEM || ANIMAL;
 	private static boolean spike() { return ELEM || ANIMAL || scene < 3; }
 	/** alvo de cada cena, em casas a partir da Druida; {0,0} = as quatro transformações da Elemental */
-	private static final int[][] TARGET = ANIMAL ? new int[][]{{6, 0}, {6, 0}} : ELEM ? new int[][]{{6, 0}, {6, 0}, {6, 0}, {6, 0}} : new int[][]{{6, 0}, {5, -2}, {-6, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}};
+	private static final int[][] TARGET = ANIMAL ? new int[][]{{6, 0}, {6, 0}, {7, 0}} : ELEM ? new int[][]{{6, 0}, {6, 0}, {6, 0}, {6, 0}} : new int[][]{{6, 0}, {5, -2}, {-6, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}};
 	private static final int SHOT = 10, LENGTH = ANIMAL ? 170 : 90;
 	private static int scene = 0, frame = 0;
 
@@ -99,7 +99,7 @@ public class SpikeShow {
 					GameScene.updateMap(c);
 				}
 			}
-			hero.pos = Vitrine.cell(Vitrine.x0 + (ANIMAL ? 5 : left), row);
+			hero.pos = Vitrine.cell(Vitrine.x0 + (ANIMAL && scene < 2 ? 5 : left), row);
 			hero.sprite.place(hero.pos);
 			if (spike()) hero.sprite.turnTo(hero.pos, target);
 			else hero.sprite.turnTo(hero.pos, hero.pos + 1);
@@ -108,13 +108,14 @@ public class SpikeShow {
 				MetaForm old = hero.buff(MetaForm.class);
 				if (old != null) old.detach();
 				MetaForm m = com.qsr.customspd.actors.buffs.Buff.affect(hero, MetaForm.class);
-				m.form = scene == 0 ? MetaForm.LOBO : MetaForm.URSO;
+				m.form = scene == 0 ? MetaForm.LOBO : scene == 1 ? MetaForm.URSO : MetaForm.PASSARO;
 				m.left = 60;
 				m.enter(hero);
 				int w = l.width();
 				//urso: três colados, um a 2 casas e um a 4, fora do alcance
 				for (int c : scene == 0 ? new int[]{hero.pos + 2, hero.pos - 2, hero.pos + 1 - 2 * w, hero.pos - 1 + 2 * w}
-						: new int[]{hero.pos + 1, hero.pos - 1, hero.pos + w, hero.pos + 2 - w, hero.pos - 4 - w}) Vitrine.rat(c);
+						//pássaro: três na linha (um no próprio alvo) e um fora dela
+						: scene == 2 ? new int[]{hero.pos + 2, hero.pos + 4, hero.pos + 6, hero.pos + 3 + 2 * w} : new int[]{hero.pos + 1, hero.pos - 1, hero.pos + w, hero.pos + 2 - w, hero.pos - 4 - w}) Vitrine.rat(c);
 				for (Mob r : l.mobs) r.HP = r.HT = 5000;
 			} else if (ELEM && scene == 1) {
 				//quatro dentro do cone, em distâncias e lados diferentes, e um fora dele, que não pode congelar
@@ -144,6 +145,7 @@ public class SpikeShow {
 			if (frame == SHOT) {
 				hero.busy();
 				if (scene == 0) com.qsr.customspd.james.AnimalPowers.howl(hero, hero, () -> hero.spendAndNext(1f));
+				else if (scene == 2) com.qsr.customspd.james.AnimalPowers.showDive(hero, hero.pos + 6, () -> hero.spendAndNext(1f));
 				else com.qsr.customspd.james.AnimalPowers.slam(hero, hero, () -> hero.spendAndNext(1f));
 			}
 			//depois do uivo o tempo do jogo anda, para ver os inimigos fugirem
@@ -169,6 +171,11 @@ public class SpikeShow {
 		}
 		Vitrine.camera();
 		Vitrine.capture(dir, String.format("espinhos_%d_%03d", scene, frame));
+		if (ANIMAL && scene == 2 && frame == SHOT + 40) {
+			int hurt = 0;
+			for (Mob m : l.mobs) if (m.HP < m.HT) hurt++;
+			AutoTest.log((hurt == 3 && hero.pos == target ? "OK" : "FALHA") + " especial do pássaro: " + hurt + " atingidos, pousou " + (hero.pos == target ? "depois do último" : "no lugar errado"));
+		}
 		if (ANIMAL && scene == 1 && frame == SHOT + 14) check(com.qsr.customspd.actors.buffs.Paralysis.class);
 		if (ELEM && frame == LENGTH && scene == 1) check(com.qsr.customspd.actors.buffs.Frost.class);
 		if (ELEM && frame == LENGTH && scene == 3) check(com.qsr.customspd.actors.buffs.Paralysis.class);

@@ -2,6 +2,7 @@ package com.qsr.customspd.james;
 
 import com.qsr.customspd.Assets;
 import com.qsr.customspd.Dungeon;
+import com.qsr.customspd.actors.Actor;
 import com.qsr.customspd.actors.Char;
 import com.qsr.customspd.actors.buffs.Buff;
 import com.qsr.customspd.actors.buffs.Dread;
@@ -16,6 +17,7 @@ import com.qsr.customspd.effects.Flare;
 import com.qsr.customspd.effects.Speck;
 import com.qsr.customspd.items.wands.WandOfBlastWave;
 import com.qsr.customspd.mechanics.Ballistica;
+import com.qsr.customspd.scenes.GameScene;
 import com.qsr.customspd.sprites.HeroSprite;
 import com.watabou.noosa.Camera;
 import com.watabou.noosa.Game;
@@ -32,6 +34,7 @@ import java.util.ArrayList;
  * Especiais dos animais da Metamorfa (James 23/12): tocar de novo no botão do animal, já transformada e com a
  * energia cheia, solta o especial dele. Lobo = uivo que machuca e apavora os inimigos à vista.
  * Urso = pancada no chão que machuca, empurra e atordoa todos em volta.
+ * Pássaro = mergulho em linha reta que acerta todos no caminho.
  */
 public class AnimalPowers {
 
@@ -181,6 +184,121 @@ public class AnimalPowers {
 			float p = time / LIFE;
 			alpha(1 - p * p);
 			scale.set(p * (2 * SLAM_REACH + 1) * 16 / width);
+		}
+	}
+
+	// ---------- pássaro ----------
+
+	/** até onde o mergulho vai */
+	public static final int DIVE_REACH = 8;
+	private static final float AIM = 0.35f, PER_CELL = 0.05f, SETTLE = 0.2f;
+
+	/** casas do mergulho: até o alvo ou, se tiver alguém nele, até a primeira casa livre depois (ou a última antes) */
+	static ArrayList<Integer> divePath(Hero hero, int cell) {
+		Ballistica line = new Ballistica(hero.pos, cell, Ballistica.STOP_SOLID | Ballistica.IGNORE_SOFT_SOLID);
+		ArrayList<Integer> open = new ArrayList<>();
+		for (int c : line.subPath(1, line.dist)) {
+			if (Dungeon.level.solid[c] && !Dungeon.level.passable[c]) break;
+			open.add(c);
+		}
+		int want = open.indexOf(cell), end = want < 0 ? open.size() - 1 : want;
+		int land = end;
+		while (land < open.size() && Actor.findChar(open.get(land)) != null) land++;
+		if (land >= open.size()) for (land = end; land >= 0 && Actor.findChar(open.get(land)) != null; ) land--;
+		return new ArrayList<>(open.subList(0, land + 1));
+	}
+
+	/** vitrine: o mergulho inteiro, com o caminho escolhido pela regra de verdade */
+	public static void showDive(Hero hero, int cell, Callback after) {
+		dive(hero, hero, divePath(hero, cell), after);
+	}
+
+	/** o pássaro sobe, fecha as asas e cruza a linha de uma vez, acertando todos os inimigos no caminho; pousa no fim */
+	public static void dive(final Object source, final Hero hero, final ArrayList<Integer> path, final Callback after) {
+		final HeroSprite bird = (HeroSprite) hero.sprite;
+		final int from = hero.pos, to = path.get(path.size() - 1);
+		final PointF a = bird.worldToCamera(from), b = bird.worldToCamera(to);
+		final float dir = Math.signum(b.x - a.x), fly = path.size() * PER_CELL;
+		bird.turnTo(from, to);
+		bird.castPose(false);
+		bird.parent.add(new Gizmo() {
+			private float time = 0, trail = 0;
+			private int passed = 0;
+			private boolean landed = false;
+
+			@Override
+			public void update() {
+				time += Game.elapsed;
+				if (time < AIM) {
+					//toma impulso: sobe e recua um pouco
+					float p = time / AIM;
+					bird.x = a.x - dir * 4 * p;
+					bird.y = a.y - 8 * p;
+					return;
+				}
+				float p = Math.min(1f, (time - AIM) / fly);
+				if (passed == 0) {
+					bird.castPose(true);
+					Sample.INSTANCE.play(Assets.Sounds.MISS, 1f, 0.7f);
+				}
+				if (!landed) {
+					float x0 = a.x - dir * 4, y0 = a.y - 8;
+					bird.x = x0 + (b.x - x0) * p;
+					bird.y = y0 + (b.y - y0) * p;
+					trail -= Game.elapsed;
+					if (trail <= 0) {
+						trail = 0.03f;
+						bird.parent.addToBack(new Shade(bird));
+					}
+				}
+				while (passed < path.size() && p * path.size() >= passed + 0.5f) {
+					Char ch = Actor.findChar(path.get(passed++));
+					if (ch == null || ch.alignment != Char.Alignment.ENEMY) continue;
+					MetaForm.Fx.wind(hero, ch);
+					Camera.main.shake(2f, 0.15f);
+					ch.damage(Random.NormalIntRange(diveLo(hero), diveHi(hero)), source);
+				}
+				if (!landed && p >= 1) {
+					landed = true;
+					hero.move(to);
+					bird.place(to);
+					Dungeon.level.occupyCell(hero);
+					Dungeon.observe();
+					GameScene.updateFog();
+				}
+				if (time >= AIM + fly + SETTLE) {
+					killAndErase();
+					bird.idle();
+					after.call();
+				}
+			}
+		});
+	}
+
+	/** o mesmo dano dos espinhos de lava: só pega quem está na linha e não para ninguém */
+	static int diveLo(Hero hero) { return ElementalPowers.areaLo(hero) * 4 / 3; }
+	static int diveHi(Hero hero) { return ElementalPowers.areaHi(hero) * 4 / 3; }
+
+	/** rastro do mergulho: a própria figura do pássaro, no verde-claro do vento dele, sumindo */
+	private static class Shade extends Image {
+		private static final float LIFE = 0.3f;
+		private float left = LIFE;
+
+		Shade(HeroSprite bird) {
+			copy(bird);
+			flipHorizontal = bird.flipHorizontal;
+			frame(bird.frame());
+			x = bird.x;
+			y = bird.y;
+			tint(0.85f, 1f, 0.87f, 0.6f);
+		}
+
+		@Override
+		public void update() {
+			super.update();
+			left -= Game.elapsed;
+			if (left <= 0) killAndErase();
+			else alpha(0.55f * left / LIFE);
 		}
 	}
 }
