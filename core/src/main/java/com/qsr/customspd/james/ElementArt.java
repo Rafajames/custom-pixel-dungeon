@@ -109,35 +109,28 @@ public class ElementArt extends StaffArt {
 
 	// ------------------------------------------------------------------ gelo
 
-	/** lascas de gelo inclinadas para trás que saem do chão em sequência rápida, e uma névoa gelada que cobre o alvo */
+	/** gelo: uma nuvem fofa de névoa gelada que corre em linha reta e deixa gelo no chão, que fica */
 	private void ice() {
-		int count = 9;
-		for (int k = 0; k < count; k++) {
-			float at = 0.05f + k * 0.06f;
-			if (time < at) continue;
-			float f = k / (count - 1f);
-			float s = 4 + (len - 6) * f;
-			float x = sx + dx * s, y = sy + dy * s;
-			float grow = clamp((time - at) / 0.14f);
-			float L = (7 + 6 * (k % 3 == 1 ? 1 : 0.4f)) * grow;
-			//inclinada para trás, em direção à Druida
-			float ux = -dx * 0.55f, uy = -0.85f;
-			float tx = x + ux * L, ty = y + uy * L;
-			line(x - 1, y, tx, ty, ICE[1]);
-			line(x + 1, y, tx, ty, ICE[2]);
-			line(x, y, tx, ty, ICE[3]);
-			if (grow >= 1) dot(Math.round(tx), Math.round(ty), ICE[4]);
+		float front = clamp(time / 0.5f) * len;
+		//rastro de gelo no chão: fica depois que a nuvem passa
+		for (int i = 0; i <= (int) front; i++) {
+			for (int j = -2; j <= 2; j++) {
+				if (Math.abs(j) == 2 && noise(i, j) > 0.4f) continue;
+				dot(Math.round(sx + dx * i - dy * j), Math.round(sy + dy * i + dx * j), j == 0 ? ICE[3] : ICE[2]);
+			}
 		}
-		//névoa gelada que nasce no alvo, cresce, cobre o inimigo e some devagar
-		if (time >= 0.5f && time < END) {
-			float grow = clamp((time - 0.5f) / 0.5f);
-			float fade = clamp(1 - (time - 1.6f) / 0.7f);
-			int r = Math.round(3 + 9 * grow);
-			for (int i = -r; i <= r; i++) for (int j = -r / 2; j <= r / 2; j++) {
-				float d = (float) Math.hypot(i, j * 2) / (r + 0.5f);
-				if (d > 1 || noise(i, j) > 0.45f + 0.5f * d) continue;
-				if (fade < 0.4f && noise(j, i) > 0.5f) continue;
-				dot(Math.round(ex) + i, Math.round(ey) + j - 2, d < 0.5f ? ICE[4] : d < 0.8f ? ICE[3] : ICE[2]);
+		//nuvem: bolhas fofas que vão para a frente e ficam por cima do rastro
+		float fade = clamp(1 - (time - 1.2f) / 0.9f);
+		for (int k = 0; k < 9; k++) {
+			float s = front - 3 - k * 3.2f;
+			if (s < 0) continue;
+			float r = (3.5f + 2.5f * noise(k, 7)) * (1 + 0.25f * (k < 3 ? 1 : 0));
+			float cx = sx + dx * s, cy = sy + dy * s - 2 - (float) Math.abs(Math.sin(k)) * 2;
+			for (int i = -Math.round(r); i <= Math.round(r); i++) for (int j = -Math.round(r); j <= Math.round(r); j++) {
+				float d = (float) Math.hypot(i, j) / (r + 0.01f);
+				if (d > 1 || noise(i + k, j) > 0.5f + 0.4f * d) continue;
+				if (fade < 0.5f && noise(j, i + k) > 0.5f) continue;
+				dot(Math.round(cx) + i, Math.round(cy) + j - (j < 0 ? 1 : 0), d < 0.45f ? ICE[4] : d < 0.8f ? ICE[3] : ICE[2]);
 			}
 		}
 	}
@@ -150,38 +143,28 @@ public class ElementArt extends StaffArt {
 
 	// ------------------------------------------------------------------ ar
 
-	/** funil de vento no alvo: fitas em espiral que sobem, base estreita e topo largo, e uma curva que varre a linha */
+	/** vento: curvas verdes em espiral que correm em linha reta, uma atrás da outra, e deixam fitas no chão */
 	private void air() {
-		float sweep = clamp(time / 0.5f);
-		float fade = clamp(1 - (time - 1.3f) / 0.9f);
-		//curva que varre a linha, da Druida ao alvo
-		if (time < 0.6f) {
-			int n = (int) (len * sweep);
-			for (int i = 0; i <= n; i++) {
-				float t = i / (len + 0.01f);
-				float off = (float) Math.sin(t * Math.PI) * 7;
-				float x = sx + dx * i - dy * off, y = sy + dy * i + dx * off - 3;
-				dot(Math.round(x), Math.round(y), AIR[2]);
-				if (i % 2 == 0) dot(Math.round(x), Math.round(y) - 1, AIR[3]);
+		float front = clamp(time / 0.45f) * len;
+		float fade = clamp(1 - (time - 1.0f) / 0.9f);
+		if (fade <= 0) return;
+		for (int k = 0; k < 6; k++) {
+			float s = front - 4 - k * 6f;
+			if (s < 0) continue;
+			float spin = time * 15 + k * 1.1f;
+			for (int i = 0; i < 14; i++) {
+				float t = i / 13f;
+				float ang = spin + (t - 0.5f) * 2.2f;
+				float r = 5f * (0.6f + 0.4f * (float) Math.sin(t * Math.PI));
+				float cx = sx + dx * s, cy = sy + dy * s - 3;
+				if (fade < 0.5f && i % 2 == 0) continue;
+				dot(Math.round(cx + (float) Math.cos(ang) * r), Math.round(cy + (float) Math.sin(ang) * r * 0.4f), AIR[1 + i % 3]);
 			}
 		}
-		if (fade <= 0) return;
-		//funil de vento no alvo
-		float start = Math.max(0, time - 0.4f);
-		for (int p = 0; p < 60; p++) {
-			float f = swirlAt[p % swirlAt.length];
-			float h = (f * 30) * clamp(start * 2.2f);
-			float r = 2 + h * 0.32f;
-			float ang = time * 12 + swirlPhase[p % swirlPhase.length] + h * 0.35f;
-			float x0 = ex + (float) Math.cos(ang - 0.6f) * r, y0 = ey - h + (float) Math.sin(ang - 0.6f) * r * 0.35f;
-			float x1 = ex + (float) Math.cos(ang) * r, y1 = ey - h + (float) Math.sin(ang) * r * 0.35f;
-			if (fade < 0.5f && p % 2 == 0) continue;
-			line(x0, y0, x1, y1, AIR[p % 3 + 1]);
-		}
-		//folhinhas e poeira subindo do funil
-		for (int p = 0; p < 10; p++) {
-			float f = (time * 0.9f + p * 0.13f) % 1f;
-			dot(Math.round(ex + (p % 2 == 0 ? -1 : 1) * (4 + 8 * f) + (float) Math.sin(time * 9 + p) * 2), Math.round(ey - 6 - 26 * f), AIR[3]);
+		//fitas no chão, por onde o vento passou
+		for (int i = 0; i <= (int) front; i += 2) {
+			if (noise(i, 3) > 0.6f && fade < 0.7f) continue;
+			dot(Math.round(sx + dx * i), Math.round(sy + dy * i) + 1, AIR[1]);
 		}
 	}
 
@@ -210,6 +193,13 @@ public class ElementArt extends StaffArt {
 		if (time < 0.9f) for (int a = 0; a < arcs.length; a++) {
 			if (((int) ((time - 0.2f) / 0.1f) + a) % 3 == 0) continue;
 			for (int i = 0; i + 1 < arcs[a].length; i++) bolt(arcs[a][i], arcs[a][i + 1]);
+		}
+		//a eletricidade fica no chão, como na água, crepitando até o fim
+		if (time >= 0.3f && time < END) for (int p = 0; p < 18; p++) {
+			if (((int) (time * 12) + p) % 3 == 0) continue;
+			double t = p * Math.PI * 2 / 18;
+			float rr = 5 + 9 * ((p * 7) % 18) / 18f;
+			dot(Math.round(ex + (float) Math.cos(t) * rr), Math.round(ey + (float) Math.sin(t) * rr * 0.5f), RAIO_GLOW);
 		}
 		//faíscas que voam para fora do ponto
 		if (time < 1.2f) for (int p = 0; p < 12; p++) {
