@@ -1,5 +1,15 @@
 # Changelog
 
+## Druida: um especial para cada transformação
+
+- Cada forma da Druida tem um ataque especial, que só funciona naquela forma e com a energia em 100%.
+- Forma de fogo: Espinhos de Lava saem do chão até o alvo e queimam quem está em volta.
+- Forma de gelo: Cone de Gelo, um jato que congela todos os inimigos dentro dele.
+- Forma de ar: Redemoinho, ondas de vento em linha reta que terminam num redemoinho no alvo.
+- Forma de raio: Raio do Céu, que cai em cima do alvo e deixa o chão eletrificado em volta.
+- Lobo, urso e pássaro: já transformada, toque de novo no botão do animal. O lobo uiva e os inimigos à vista fogem apavorados. O urso bate os dois braços no chão, empurra e atordoa quem está perto. O pássaro mergulha em linha reta e acerta todos no caminho.
+- Os quatro especiais dos elementos liberam no nível 40 da subclasse Elemental.
+
 ## Invocador: Sino dos Pactos mais sombrio
 
 - O Sino dos Pactos ganhou um desenho novo: ferro escuro, com chifres e uma rachadura de alma acesa.
