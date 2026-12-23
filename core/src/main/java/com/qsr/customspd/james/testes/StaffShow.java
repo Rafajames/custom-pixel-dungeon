@@ -21,18 +21,24 @@ import java.util.Arrays;
 /** Vitrine "cajado": o Mago dispara cada magia do cajado em inimigos, uma vez reto e uma na diagonal. */
 public class StaffShow {
 
-	public static final boolean ON = "cajado".equals(System.getenv("JAMES_VITRINE"));
+	/** "meteoro": as opções de meteoro do cajado, normal e especial */
+	private static final boolean METEOR = "meteoro".equals(System.getenv("JAMES_VITRINE"));
+	public static final boolean ON = METEOR || "cajado".equals(System.getenv("JAMES_VITRINE"));
 
 	private static final int SHOT1 = 12, SHOT2 = 72, LENGTH = 132;
 	private static final String[] NAMES = {"fogo", "fogo_esp", "gelo", "gelo_esp", "vento", "vento_esp",
 			"corrosao", "desintegracao", "meteoro", "corrupcao", "lightning", "lightning_sp"};
 	/** ordem de gravação: o que suja o chão fica por último */
-	private static final int[] ORDER = {10, 11, 9, 8, 6, 4, 5, 2, 0, 7, 3, 1};
-	private static int turn = 0, scene = 10, frame = 0, wait = 0;
+	private static final int[] ORDER = METEOR ? new int[]{0, 2, 4, 1, 3, 5} : new int[]{10, 11, 9, 8, 6, 4, 5, 2, 0, 7, 3, 1};
+	private static int turn = 0, scene = ORDER[0], frame = 0, wait = 0;
 	private static MagesStaff staff;
 	private static Wand wand;
 
 	private static Wand wand(int s) {
+		if (METEOR) {
+			com.qsr.customspd.james.StaffFx.meteor = s / 2;
+			return new com.qsr.customspd.james.Staves.Meteor();
+		}
 		if (s == 2 || s == 3) return new WandOfFrost();
 		if (s == 4 || s == 5) return new com.qsr.customspd.james.WindWand();
 		if (s == 6) return new com.qsr.customspd.items.wands.WandOfCorrosion();
@@ -45,6 +51,7 @@ public class StaffShow {
 
 	/** cena do especial? */
 	private static boolean special() {
+		if (METEOR) return scene % 2 == 1;
 		return scene == 1 || scene == 3 || scene == 5 || scene == 11;
 	}
 
@@ -101,6 +108,7 @@ public class StaffShow {
 			int c = Vitrine.cell(Vitrine.x0 + x, Vitrine.y0 + y);
 			if (l.traps.get(c) != null) l.traps.remove(c);
 			com.qsr.customspd.james.IceSheet.melt(c);
+			com.qsr.customspd.james.ScorchMark.removeAt(c);
 			boolean in = y >= 0 && y < Vitrine.H && x >= 0 && x < Vitrine.W;
 			if (l.map[c] != Terrain.EMPTY && (in || !l.solid[c] && !l.water[c])) {
 				Level.set(c, Terrain.EMPTY);
@@ -120,7 +128,7 @@ public class StaffShow {
 		hero.sprite.place(hero.pos);
 		hero.sprite.idle();
 		Vitrine.rat(Vitrine.cell(Vitrine.x0 + 6, row));
-		Vitrine.rat(scene >= 10 ? Vitrine.cell(Vitrine.x0 + 7, row - 1) : Vitrine.cell(Vitrine.x0 + 5, row - 2));
+		Vitrine.rat(!METEOR && scene >= 10 ? Vitrine.cell(Vitrine.x0 + 7, row - 1) : Vitrine.cell(Vitrine.x0 + 5, row - 2));
 		Dungeon.observe();
 		Arrays.fill(l.visited, true);
 		GameScene.updateFog();

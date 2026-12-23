@@ -25,6 +25,9 @@ import java.util.List;
  */
 public class StaffFx extends Image {
 
+	/** PRÉVIA: 0 = meteoro de hoje, 1 = bolas de fogo saindo do cajado, 2 = pedra caindo do céu */
+	public static int meteor = 0;
+
 	/** estilo do disparo, ou -1 se a varinha está solta ou não tem desenho próprio */
 	public static int style(Wand w, boolean special) {
 		if (!StaffSpecial.inStaff(w)) return -1;
@@ -33,6 +36,7 @@ public class StaffFx extends Image {
 		if (w instanceof WindWand) return StaffArt.WIND;
 		if (w instanceof WandOfCorrosion) return StaffArt.ACID;
 		if (w instanceof WandOfDisintegration) return StaffArt.RAY;
+		if (w instanceof Staves.Meteor && meteor > 0) return meteor == 1 ? StaffArt.METEOR : StaffArt.FALL;
 		return -1;
 	}
 
@@ -42,12 +46,38 @@ public class StaffFx extends Image {
 		if (style < 0 || parent == null) return false;
 		Char ch = Actor.findChar(cell);
 		PointF to = ch != null && ch.sprite != null ? ch.sprite.destinationCenter() : DungeonTilemap.raisedTileCenterToWorld(cell);
+		if (style == StaffArt.FALL) {
+			fall(parent, power, to, to.x < from.sprite.center().x, 0, hit);
+			return true;
+		}
 		PointF c = from.sprite.center();
 		float dx = to.x - c.x, dy = to.y - c.y, len = Math.max(1f, (float) Math.sqrt(dx * dx + dy * dy));
 		//sai da ponta do cajado: um pouco à frente do herói, na altura da mão
 		float out = Math.min(7f, len / 3);
 		beam(parent, style, power, new PointF(c.x + dx / len * out, c.y + dy / len * out - 1), to, hit);
 		return true;
+	}
+
+	/** meteoro que cai do alto, vindo do lado do herói */
+	public static void fall(Group parent, int power, PointF to, boolean left, float delay, Callback hit) {
+		StaffFx f = new StaffFx(StaffArt.FALL, power, new PointF(to.x + (left ? 48 : -48), to.y - 100), to, hit);
+		f.wait = delay;
+		parent.addToFront(f);
+	}
+
+	/** chuva de meteoros: um grande no centro e um menor em cada inimigo da área e em algumas casas vazias */
+	public static void rain(Group parent, int center, int radius, int power, boolean left, Callback hit) {
+		java.util.ArrayList<Integer> cells = StaffSpecial.area(center, radius), spots = new java.util.ArrayList<>();
+		for (int c : cells) {
+			Char ch = Actor.findChar(c);
+			if (c != center && ch != null && ch != com.qsr.customspd.Dungeon.hero && ch.alignment == Char.Alignment.ENEMY) spots.add(c);
+		}
+		com.watabou.utils.Random.shuffle(cells);
+		for (int c : cells) if (spots.size() < 6 && c != center && Actor.findChar(c) == null && !com.qsr.customspd.Dungeon.level.solid[c]) spots.add(c);
+		//os menores caem em volta do grande, quase juntos; o golpe vem com o grande
+		for (int i = 0; i < spots.size(); i++)
+			fall(parent, 1, DungeonTilemap.raisedTileCenterToWorld(spots.get(i)), left, i * 0.09f, null);
+		fall(parent, power, DungeonTilemap.raisedTileCenterToWorld(center), left, 0.25f, hit);
 	}
 
 	/** raios e feixes entre dois pontos quaisquer (saltos do raio, alvos do especial) */
@@ -69,7 +99,7 @@ public class StaffFx extends Image {
 	private final Pixmap map;
 	private final float arrival;
 	private Callback hit;
-	private float clock = 0, time = 0;
+	private float clock = 0, time = 0, wait = 0;
 	private boolean freed = false;
 
 	private StaffFx(int style, int power, PointF from, PointF to, Callback hit) {
@@ -88,6 +118,10 @@ public class StaffFx extends Image {
 	@Override
 	public void update() {
 		super.update();
+		if (wait > 0) {
+			wait -= Game.elapsed;
+			return;
+		}
 		time += Game.elapsed;
 		clock = Math.min(clock + Game.elapsed, 0.2f);
 		boolean changed = false;

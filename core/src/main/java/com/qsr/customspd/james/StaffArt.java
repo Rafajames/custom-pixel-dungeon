@@ -12,7 +12,7 @@ import java.util.Random;
  */
 public class StaffArt {
 
-	public static final int FIRE = 0, BLUE_FIRE = 1, WIND = 2, MIST = 3, LIGHTNING = 4, ACID = 5, RAY = 6, METEOR = 7, SHADOW = 8;
+	public static final int FIRE = 0, BLUE_FIRE = 1, WIND = 2, MIST = 3, LIGHTNING = 4, ACID = 5, RAY = 6, METEOR = 7, SHADOW = 8, FALL = 9;
 
 	/** cores de cada estilo, da borda para o miolo */
 	private static final int[][] COLORS = {
@@ -24,7 +24,8 @@ public class StaffArt {
 			{0xA85800, 0xFF8800, 0xD4924A, 0xAAAAAA, 0xCCCCCC, 0xEEEEEE},
 			{0x8000FF, 0xFF0000, 0xFF0044, 0xFFFFFF},
 			{0x7A1D12, 0xE8501A, 0xFF6622, 0xFFAA33, 0xFFD060, 0xFFF3A0, 0xFFFFFF},
-			{0x000000, 0x220022, 0x440044, 0x660066}};
+			{0x000000, 0x220022, 0x440044, 0x660066},
+			{0x7A1D12, 0xE8501A, 0xFF6622, 0xFFAA33, 0xFFD060, 0xFFF3A0, 0xFFFFFF}};
 
 	private static class Bit {
 		float x, y, vx, vy, r0, r1, age, life, heat, hot = 1f, far, phase;
@@ -86,14 +87,14 @@ public class StaffArt {
 		}
 		nx = px;
 		ny = py;
-		speed = style == LIGHTNING || style == RAY ? 3000f : style == METEOR ? 170f : 210f;
+		speed = style == LIGHTNING || style == RAY ? 3000f : style == METEOR ? 170f : style == FALL ? 260f : 210f;
 		if (cells != null) {
 			emit = style == FIRE || style == BLUE_FIRE ? 0.45f : 0.25f;
 			total = emit + 0.95f;
 		} else if (style == LIGHTNING || style == RAY) {
 			emit = arrival() + 0.22f;
 			total = emit + 0.16f;
-		} else if (style == METEOR) {
+		} else if (style == METEOR || style == FALL) {
 			emit = arrival();
 			total = emit + 0.95f;
 		} else {
@@ -129,6 +130,10 @@ public class StaffArt {
 			}
 			move(b, dt);
 		}
+		if (style == FALL) {
+			falling(dt);
+			return;
+		}
 		if (style == METEOR && cells == null) {
 			//cada bola que bate se espatifa em labaredas
 			while (landed < 3 && time * speed - landed * 26 >= len) {
@@ -161,7 +166,7 @@ public class StaffArt {
 		b.x += b.vx * dt;
 		b.y += b.vy * dt;
 		if (cells != null || b.loose) {
-			if (style == FIRE || style == BLUE_FIRE || style == METEOR) b.vy -= 40 * dt;
+			if (style == FIRE || style == BLUE_FIRE || style == METEOR || style == FALL) b.vy -= 40 * dt;
 			else {
 				float k = Math.max(0, 1 - 3.5f * dt);
 				b.vx *= k;
@@ -290,12 +295,14 @@ public class StaffArt {
 			Arrays.fill(heat, 0);
 			for (Bit b : bits) hot(b);
 			if (style == METEOR && cells == null) balls();
+			if (style == FALL && time < arrival()) glow();
 			for (int i = 0; i < px.length; i++) {
 				if (heat[i] < 0.07f) continue;
 				//a soma satura: a borda fica fina e o branco só aparece onde o jato é mais denso
-				float v = style == METEOR && cells == null ? heat[i] : 1.04f * (1f - (float) Math.exp(-heat[i] * 1.15f));
+				float v = (style == METEOR || style == FALL) && cells == null ? heat[i] : 1.04f * (1f - (float) Math.exp(-heat[i] * 1.15f));
 				px[i] = (col[Math.min(col.length - 1, (int) (v * col.length))] << 8) | 0xFF;
 			}
+			if (style == FALL && time < arrival()) stone();
 		}
 	}
 
@@ -367,7 +374,7 @@ public class StaffArt {
 				float dx = x + 0.5f - cx, dy = y + 0.5f - cy;
 				if (dx * dx + dy * dy > r * r) continue;
 				if (color >= 0) dot(x, y, color);
-				else if (x >= 0 && y >= 0 && x < w && y < h) heat[x + y * w] = Math.max(heat[x + y * w], warm);
+				else if (x >= 0 && y >= 0 && x < w && y < h) heat[x + y * w] = Math.max(heat[x + y * w], r < 2 ? warm : warm * (1.05f - 0.6f * (dx * dx + dy * dy) / (r * r)));
 			}
 		}
 	}
@@ -476,6 +483,70 @@ public class StaffArt {
 			last = s;
 		}
 		if (end >= len && f > 0.4f) star(len, 5 + 2 * big, (float) Math.floor(time * 20), col[1], col[3]);
+	}
+
+	/** tamanho da pedra do meteoro */
+	private float rock() {
+		return 3.2f + 1.1f * power;
+	}
+
+	/** meteoro caindo: deixa um rastro de chamas e, ao bater, se espatifa */
+	private void falling(float dt) {
+		float r = rock();
+		if (time < arrival()) {
+			owed += dt * 150;
+			while (owed >= 1) {
+				owed--;
+				float a = time * speed - rand(0, dt * speed), o = rand(-1, 1);
+				Bit b = new Bit();
+				b.loose = true;
+				b.x = sx + ux * a + nx * o * r * 0.7f;
+				b.y = sy + uy * a + ny * o * r * 0.7f;
+				b.vx = ux * rand(10, 40) + nx * o * 6;
+				b.vy = uy * rand(10, 40) + ny * o * 6;
+				b.r0 = r * rand(0.45f, 0.85f) * (1.1f - 0.5f * Math.abs(o));
+				b.r1 = 0.3f;
+				b.heat = 0.88f - 0.4f * Math.abs(o);
+				b.life = rand(0.14f, 0.34f);
+				bits.add(b);
+			}
+		} else if (landed == 0) {
+			landed = 1;
+			int n = 18 + 7 * power;
+			for (int i = 0; i < n; i++) {
+				Bit b = new Bit();
+				double o = rnd.nextFloat() * Math.PI * 2;
+				float v = rand(15, 50 + 14 * power);
+				b.loose = true;
+				b.x = ex;
+				b.y = ey;
+				b.vx = (float) Math.cos(o) * v;
+				b.vy = (float) Math.sin(o) * v * 0.65f - 12;
+				b.r0 = r * rand(0.45f, 1.05f);
+				b.r1 = 0.4f;
+				b.heat = rand(0.45f, 0.9f);
+				b.life = rand(0.28f, 0.72f);
+				bits.add(b);
+			}
+		}
+	}
+
+	/** frente em brasa da pedra */
+	private void glow() {
+		float a = time * speed, r = rock() + 1.5f;
+		disc(sx + ux * a + ux, sy + uy * a + uy, r, -1, 0.72f);
+	}
+
+	private static final int[] ROCK = {0x2B1B1B, 0x553329, 0x80523A};
+
+	/** a pedra em si, escura, com a luz do lado de cima */
+	private void stone() {
+		float a = time * speed, r = rock(), cx = sx + ux * a, cy = sy + uy * a;
+		disc(cx, cy, r, ROCK[0]);
+		disc(cx - 0.6f, cy - 0.8f, r - 1, ROCK[1]);
+		disc(cx - 1.4f, cy - 1.6f, r - 2.6f, ROCK[2]);
+		//rachaduras em brasa
+		for (float q = -0.6f; q < 0.7f; q += 0.12f) dot(Math.round(cx + q * r), Math.round(cy + (Math.abs(q * 5 % 1) - 0.3f) * r * 0.7f), 0xFFAA33);
 	}
 
 	/** bolas de fogo em fila: cada uma nasce pequena e clara e cresce até bater, com a cauda rasgada */
