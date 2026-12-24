@@ -35,7 +35,7 @@ public class WndFloors extends Window {
 			int depth = Dungeon.layout.getDungeon().get(name).getDepth();
 			if (Math.min(4, (depth - 1) / 5) == region) floors.add(name);
 		}
-		floors.sort((a, b) -> {
+		java.util.Collections.sort(floors, (a, b) -> {
 			int d = Dungeon.layout.getDungeon().get(a).getDepth() - Dungeon.layout.getDungeon().get(b).getDepth();
 			return d != 0 ? d : Integer.parseInt(Dungeon.floorLabel(a).replaceAll("\\D", ""))
 					- Integer.parseInt(Dungeon.floorLabel(b).replaceAll("\\D", ""));

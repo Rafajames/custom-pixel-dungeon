@@ -305,7 +305,7 @@ public class BossKinds {
 			if (f == null) return;
 			ArrayList<Props.Prop> off = new ArrayList<>();
 			for (Props.Prop p : f.props(Props.Socket.class)) if (!p.on) off.add(p);
-			off.sort((x, y) -> Dungeon.level.distance(y.pos, hero()) - Dungeon.level.distance(x.pos, hero()));
+			java.util.Collections.sort(off, (x, y) -> Dungeon.level.distance(y.pos, hero()) - Dungeon.level.distance(x.pos, hero()));
 			for (int i = 0; i < n && i < off.size(); i++) ((Props.Socket) off.get(i)).turnOn();
 			if (!off.isEmpty()) GLog.w(Tr.t("A steam outlet lights up: the War Machine is armored!"));
 		}
@@ -823,7 +823,7 @@ public class BossKinds {
 			if (f == null || marks == null) return;
 			ArrayList<Integer> free = new ArrayList<>();
 			for (int m : marks) if (Actor.findChar(m) == null && Dungeon.level.passable[m]) free.add(m);
-			free.sort((a, b) -> Dungeon.level.distance(b, hero()) - Dungeon.level.distance(a, hero()));
+			java.util.Collections.sort(free, (a, b) -> Dungeon.level.distance(b, hero()) - Dungeon.level.distance(a, hero()));
 			for (int i = 0; i < 2 && i < free.size(); i++) {
 				f.addProp(new Props.Circle(), free.get(i));
 				CellEmitter.get(free.get(i)).burst(FlameParticle.FACTORY, 10);

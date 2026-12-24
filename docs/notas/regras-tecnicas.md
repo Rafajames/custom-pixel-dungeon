@@ -52,8 +52,6 @@ Não há partidas antigas para manter, mas **a partida em andamento precisa abri
   Android antigo não tem.
 - Mínimo Android 4.4 (`minSdk 19`): nada de `java.util.function`, `stream()`, `List.sort`, `removeIf`, `forEach` ou
   `getOrDefault` do Java. Usar `Collections.sort` e laços comuns. Lambda pode.
-- Ainda há 4 `sort` proibidos (`WndFloors`, `BossKinds` duas vezes, `boss/Maps`): param o jogo só no Android 4.4 a 6.
-  Trocar quando alguém mexer nesses arquivos.
 - Nada confere essa regra sozinho no GitHub.
 
 ## Textos

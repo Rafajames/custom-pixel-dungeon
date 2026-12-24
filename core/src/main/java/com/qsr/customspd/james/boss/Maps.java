@@ -672,7 +672,7 @@ public class Maps {
 			for (int[] o : R) if (!(x + w + 1 < o[0] || o[0] + o[2] + 1 < x || y + h + 1 < o[1] || o[1] + o[3] + 1 < y)) { ok = false; break; }
 			if (ok) { R.add(new int[]{x, y, w, h}); rect(g, x, y, w, h, '.'); }
 		}
-		R.sort((a, b) -> a[0] - b[0]);
+		java.util.Collections.sort(R, (a, b) -> a[0] - b[0]);
 		for (int i = 0; i + 1 < R.size(); i++) corridor(g, R.get(i)[0] + R.get(i)[2] / 2, R.get(i)[1] + R.get(i)[3] / 2, R.get(i + 1)[0] + R.get(i + 1)[2] / 2, R.get(i + 1)[1] + R.get(i + 1)[3] / 2);
 		if (R.size() > 3 && Random.Int(3) > 0) corridor(g, R.get(0)[0] + 1, R.get(0)[1] + 1, R.get(R.size() - 1)[0] + 1, R.get(R.size() - 1)[1] + 1);
 		//porta do chefe acima da sala mais alta
