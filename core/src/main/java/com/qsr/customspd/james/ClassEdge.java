@@ -10,8 +10,8 @@ import com.qsr.customspd.messages.Tr;
  */
 public class ClassEdge {
 
-	/** poderes do Lutador batem 55% do soco (o soco comum fica inteiro) */
-	public static final float FIGHTER_POWER = 0.55f;
+	/** poderes do Lutador batem metade do soco (o soco comum fica inteiro) */
+	public static final float FIGHTER_POWER = 0.5f;
 	/** Aura de Batalha: +25% nos golpes */
 	public static final float AURA = 1.25f;
 	/** tiros de poder do Besteiro e a torre batem 55% do virote comum */
@@ -22,8 +22,8 @@ public class ClassEdge {
 	/** bônus de dano por nível das classes que ficavam para trás; as outras não têm */
 	private static int percentPerLevel(HeroClass cls) {
 		switch (cls) {
-			case MAGE: return 3;
-			case WARRIOR: case ROGUE: return 2;
+			case MAGE: case ROGUE: return 3;
+			case WARRIOR: return 2;
 			case HUNTRESS: return 1;
 			default: return 0;
 		}

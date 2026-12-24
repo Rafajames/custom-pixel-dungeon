@@ -95,7 +95,7 @@ public class Fists extends Item {
 			Tr.n("The ground around you becomes hallowed for 10 turns: it heals you and burns undead and demons."),
 			Tr.n("A bolt that marks the enemy: it takes 30% more damage from everything for 10 turns."),
 			Tr.n("Jump 3 tiles away from the nearest enemy and shoot it."),
-			Tr.n("Stand on guard for 6 turns: the next melee hit you take is blocked and returned a little harder than your punch."),
+			Tr.n("Stand on guard for 6 turns: the next melee hit you take is blocked and returned with the force of your punch."),
 			Tr.n("Grabs an adjacent enemy and throws it up to 3 tiles. If it hits a wall or another enemy, both are hurt and stunned."),
 			Tr.n("While you don't move: you see 4 tiles farther, spot enemies in the dark even farther away, and every regular shot deals double damage."),
 			Tr.n("Sets up a crossbow on the ground, up to 3 tiles away, which shoots the nearest enemy (up to 6 tiles) on its own for 10 turns, with a quarter of the damage of your shot."),

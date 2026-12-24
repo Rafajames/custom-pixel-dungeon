@@ -82,10 +82,11 @@
 - **Medida**: vitrine `equilibrio` (`testes/Duelo.java`): os 11 lutam 15 turnos de verdade contra 1 e 3 inimigos, nos
   níveis 13, 30 e 50, com o equipamento que o robô costuma ter. Soma golpe, poder, fogo e aliados. Sem talentos.
   `JAMES_VEZES` = repetições, `JAMES_DUELO=0/4` = um quarto (4 em paralelo levam cerca de 2 minutos no PC).
-  Não mede defesa, invisibilidade do Ladino, monge, animais da Metamorfa nem habilidades de armadura.
+  Não mede defesa, invisibilidade do Ladino, campeã e monge da Duelista, assassino e corredor do
+  Ladino, sacerdote do Clérigo nem habilidades de armadura.
 - **Régua**: o Clérigo (Paladino), que não muda.
-- **Desceram**: Necromante (3 esqueletos sempre, dano menor; Cavaleiro também), Lutador (poderes 55% do soco, luvas +2,
+- **Desceram**: Invocador na subclasse Necromante (3 esqueletos sempre, dano menor; Cavaleiro também), Lutador (poderes metade do soco, luvas +2,
   Aura +25%), Besteiro (tiros de poder 55%), estilingue (x2 e +0,1), Lâmina do Espectral (x1,5), Muro de Fogo (metade).
-- **Subiram**: Mago +3% por nível, Guerreiro e Ladino +2%, Caçadora +1% e Tiro Espiritual triplo.
+- **Subiram**: Mago e Ladino +3% por nível, Guerreiro +2%, Caçadora +1% e Tiro Espiritual triplo.
 - O bônus de talentos entrava duas vezes nos tiros do Besteiro e no Contra-Ataque; agora entra uma vez.
 - Os números ficam em `ClassEdge.java`.

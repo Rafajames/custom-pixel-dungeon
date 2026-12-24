@@ -3,12 +3,12 @@
 ## Personagens parelhos
 
 - A força dos 11 personagens foi medida em lutas de verdade e ficou muito mais próxima. O Clérigo não mudou e serviu de régua.
-- Necromante: até 3 esqueletos ao mesmo tempo, em qualquer nível. Esqueletos e Cavaleiro de Osso causam menos dano.
+- Invocador, subclasse Necromante: até 3 esqueletos ao mesmo tempo, em qualquer nível. Esqueletos e Cavaleiro de Osso causam menos dano.
 - Lutador: o soco comum quase não muda. Os poderes causam menos dano, cada nível das luvas soma 2 (era 3) e a Aura aumenta 25% (era 50%).
 - Besteiro: o tiro comum não muda. Os poderes de tiro e a torre causam cerca de metade do dano de antes.
 - Druida: o estilingue bate o dobro da pedra jogada com a mão (era o triplo). O Muro de Fogo causa metade do dano ao subir.
 - Espectral: a lâmina à distância causa 25% a menos de dano.
-- Guerreiro e Ladino ganham 2% de dano por nível, o Mago 3% (golpes e varinhas) e a Caçadora 1%.
+- Ladino e Mago ganham 3% de dano por nível (no Mago, também nas varinhas), o Guerreiro 2% e a Caçadora 1%.
 - O Tiro Espiritual da Caçadora causa o triplo do dano da flecha (era o dobro).
 - O bônus de talentos entrava duas vezes nos tiros do Besteiro e no Contra-Ataque do Lutador. Agora entra uma vez.
 

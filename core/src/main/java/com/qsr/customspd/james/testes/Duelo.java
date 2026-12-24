@@ -4,12 +4,14 @@ import com.badlogic.gdx.Gdx;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Actor;
 import com.qsr.customspd.actors.Char;
+import com.qsr.customspd.actors.buffs.Berserk;
 import com.qsr.customspd.actors.buffs.Buff;
 import com.qsr.customspd.actors.buffs.Combo;
 import com.qsr.customspd.actors.buffs.SnipersMark;
 import com.qsr.customspd.actors.hero.Hero;
 import com.qsr.customspd.actors.hero.HeroClass;
 import com.qsr.customspd.actors.hero.HeroSubClass;
+import com.qsr.customspd.actors.hero.Talent;
 import com.qsr.customspd.actors.mobs.Mob;
 import com.qsr.customspd.actors.mobs.Rat;
 import com.qsr.customspd.items.Item;
@@ -24,10 +26,12 @@ import com.qsr.customspd.items.weapon.melee.MeleeWeapon;
 import com.qsr.customspd.items.weapon.melee.Shortsword;
 import com.qsr.customspd.items.weapon.melee.Sword;
 import com.qsr.customspd.james.Arrows;
+import com.qsr.customspd.james.Besteiro;
 import com.qsr.customspd.james.Cheats;
 import com.qsr.customspd.james.ElementalForm;
 import com.qsr.customspd.james.Fists;
 import com.qsr.customspd.james.KnightServant;
+import com.qsr.customspd.james.MetaForm;
 import com.qsr.customspd.james.PactCopy;
 import com.qsr.customspd.james.PowerCore;
 import com.qsr.customspd.james.Servant;
@@ -115,6 +119,18 @@ public class Duelo {
 		STYLES.add(new Style("3 esqueletos", HeroClass.SUMMONER, HeroSubClass.NECROMANCER, 34, 28).servants(3));
 		STYLES.add(new Style("todos os esqueletos", HeroClass.SUMMONER, HeroSubClass.NECROMANCER, 34, 28).servants(-1));
 		add("estilingue", HeroClass.DRUID, none);
+		add("furia", HeroClass.WARRIOR, HeroSubClass.BERSERKER);
+		add("bruxo", HeroClass.MAGE, HeroSubClass.WARLOCK);
+		add("guardia", HeroClass.HUNTRESS, HeroSubClass.WARDEN);
+		add("rajada", HeroClass.FIGHTER, HeroSubClass.PUGILIST, 1);
+		add("aura e punho", HeroClass.FIGHTER, HeroSubClass.PUGILIST, 8, 0);
+		add("rajada", HeroClass.FIGHTER, HeroSubClass.MARTIAL, 1);
+		add("aura e punho", HeroClass.FIGHTER, HeroSubClass.MARTIAL, 8, 0);
+		add("vigilia", HeroClass.ARCHER, HeroSubClass.MARKSMAN, 47, 31);
+		add("passo", HeroClass.SPECTRAL, HeroSubClass.REAPER, 5);
+		add("lamina", HeroClass.SPECTRAL, HeroSubClass.REAPER, 7);
+		add("passo", HeroClass.SPECTRAL, HeroSubClass.VEILWALKER, 5);
+		add("urso", HeroClass.DRUID, HeroSubClass.FLAMELORD, 50);
 		add("especial de fogo", HeroClass.DRUID, ElementalForm.SUBCLASS, Fists.LAVA);
 		add("muro", HeroClass.DRUID, ElementalForm.SUBCLASS, 38);
 	}
@@ -245,7 +261,7 @@ public class Duelo {
 
 	private static void setUp(Hero hero, Style s, int[] stage, int enemies) throws Exception {
 		PowerCheck.prepare(hero, s.cls, s.sub);
-		for (Buff b : hero.buffs()) if (b instanceof Combo || b instanceof SpiritFocus || b instanceof SnipersMark) b.detach();
+		for (Buff b : hero.buffs()) if (b instanceof Combo || b instanceof Berserk || b instanceof SpiritFocus || b instanceof SnipersMark) b.detach();
 		hero.lvl = stage[0];
 		hero.STR = stage[1];
 		skill(hero, 9 + stage[0]);
@@ -272,6 +288,7 @@ public class Duelo {
 		for (int i = 0; i < raise && Servant.count(Servant.class) < Servant.max(hero); i++) {
 			if (!Servant.raise(new Servant(), 0)) break;
 		}
+		if (s.sub == HeroSubClass.FLAMELORD) hero.upgradeTalent(Talent.SC_FLAMELORD_2);
 		if (s.sub == ElementalForm.SUBCLASS) PowerCheck.form(hero, 0);
 		Dungeon.observe();
 	}
@@ -304,7 +321,7 @@ public class Duelo {
 		}
 		boolean ranged = ranged(s.cls) && s.cls != HeroClass.MAGE;
 		w.identify();
-		if (!ranged) for (int i = 0; i < up; i++) w.upgrade();
+		if (!ranged || s.sub == HeroSubClass.FLAMELORD) for (int i = 0; i < up; i++) w.upgrade();
 		w.cursed = false;
 		hero.belongings.weapon = w;
 		w.activate(hero);
@@ -348,6 +365,8 @@ public class Duelo {
 		for (Target t : targets) if (near == null || Dungeon.level.distance(hero.pos, t.pos) < Dungeon.level.distance(hero.pos, near.pos)) near = t;
 		boolean adjacent = Dungeon.level.adjacent(hero.pos, near.pos);
 		if (GameScene.isCellSelecting()) GameScene.cancelCellSelector();
+		//Berserker: a raiva só sobe apanhando; aqui ele leva 8% da vida por turno
+		if (s.sub == HeroSubClass.BERSERKER && refusedAt != Actor.now()) Buff.affect(hero, Berserk.class).damage(hero.HT * 8 / 100);
 		if (s.sub == ElementalForm.SUBCLASS) PowerCheck.form(hero, 0);
 
 		if (refusedAt != Actor.now()) {
@@ -365,6 +384,8 @@ public class Duelo {
 			if (!Fists.unlocked(p) || !core.canPay(p) || !refused.add(p)) continue;
 			if (Fists.melee(p) && !adjacent) continue;
 			if (p == 4 && Dungeon.level.distance(hero.pos, near.pos) > 2) continue;
+			if (p == 47 && hero.buff(Besteiro.Vigil.class) != null) continue;
+			if (p == 50 && MetaForm.current(hero) >= 0) continue;
 			if (p == 8 && hero.buff(Fists.Aura.class) != null) continue;
 			if (p == 9 && alive(PactCopy.class) >= 1) continue;
 			if (p == 10 && alive(PactCopy.class) >= 1) continue;
@@ -374,6 +395,12 @@ public class Duelo {
 			return;
 		}
 
+		if (MetaForm.current(hero) >= 0) {
+			//como animal luta de perto, sem estilingue
+			if (hero.handle(near.pos)) hero.next();
+			else hero.rest(false);
+			return;
+		}
 		switch (s.cls) {
 			case HUNTRESS:
 				SnipersMark mark = hero.buff(SnipersMark.class);
