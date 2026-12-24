@@ -2,7 +2,7 @@
 
 Atualizado na Conversa 01 (23/12/2026, horário de Manaus). Toda conversa lê este arquivo no começo e o atualiza no fim.
 
-**Situação em uma linha:** A1 implementada e testada no branch `claude/project-thread-qxl8ox`, fora do `main`; falta o celular do James. Próxima: Conversa 02 (A2 e A3).
+**Situação em uma linha:** A1 implementada e testada e aprovada para o `main`; falta o celular do James. Próxima: Conversa 02 (A2 e A3).
 
 ## 1. Objetivo geral
 
@@ -46,7 +46,7 @@ em passos pequenos, com teste antes e depois.
 | Conversa | Etapa | Depende de | Situação |
 |---|---|---|---|
 | 00 | Planejamento | | **Concluída** |
-| 01 | A1 Salvamento seguro | | **Implementada no branch.** Falta o celular e o ok para o `main` |
+| 01 | A1 Salvamento seguro | | **Aprovada para o `main`.** Falta o celular |
 | 02 | A2 Entrega da cópia; A3 Busca de caminho | 01, para a ordem ficar rastreável | **Próxima** |
 | 03 | A4 Robô e relatórios | A1 (usa o mesmo aviso de turno parado) | Pendente |
 | 04 | A5 Varinha de gelo; A6 Testes que medem | A1, A2 e A3, que viram testes fixos | Pendente |
@@ -128,6 +128,7 @@ Achados da Conversa 00, **lendo o código**. Nenhum foi reproduzido ainda.
 - Não aceitar espera que salva com o turno ainda ativo.
 - O custo mínimo de qualquer poder é 1 de energia. Na E1 muda o texto, não o valor.
 - D1 e E1 precisam de prévia aprovada.
+- A1: aprovada para o `main` em 23/12. O teste no celular fica para depois da atualização.
 - Celular do James: Poco F3, com a versão mais nova que ele recebeu. O último Android oficial do modelo é o 13, segundo sites de tecnologia; o número no aparelho não foi conferido. Incluir o Android 13 nos testes, mesmo fora das 3 versões mais novas.
 - Conferir o jogo nas 3 versões mais novas do Android. O mínimo 4.4 continua.
 - Não dividir `james/`, `StaffSpecial` nem `BossKinds`; não apagar poderes nem `services`.

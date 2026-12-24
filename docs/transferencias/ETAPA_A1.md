@@ -65,7 +65,7 @@ Feitos no computador (Linux, versão de PC), com o robô acelerado e a gravaçã
 1. **Celular do James:** não testado. Sair e voltar algumas vezes no meio de uma luta, com Home, tela bloqueada e "Menu principal".
 2. **O herói e o andar são dois arquivos.** Se o Android encerrar o jogo entre um e outro, podem ficar de momentos diferentes. É outro defeito, não reproduzido. Precisa de ok para virar etapa.
 3. O jogo ainda fecha com erro se uma ação passar de 4,5 segundos ao trocar de tela. Já era assim, e a última gravação fica intacta.
-4. O `CHANGELOG.md` não foi alterado, porque aparece dentro do jogo. Acrescentar uma linha quando o James autorizar a junção.
+4. O James aprovou publicar em 23/12 (por voz, no chat do projeto). O `CHANGELOG.md` já tem a linha da mudança.
 
 ## Material
 
