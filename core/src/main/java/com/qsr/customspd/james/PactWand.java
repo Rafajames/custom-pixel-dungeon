@@ -121,6 +121,7 @@ final class PactWand {
 			dmg = Math.round(dmg * 1.333f);
 		}
 		target.damage(dmg, wand);
+		ClassSpecial.onAlly(from, target);
 		float share = wand instanceof WandOfLightning ? 0.5f : 1f;
 		for (Char ch : others) ch.damage(Math.max(1, Math.round(roll(wand) * share)), wand);
 

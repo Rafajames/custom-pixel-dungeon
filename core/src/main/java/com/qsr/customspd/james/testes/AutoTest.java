@@ -644,7 +644,7 @@ public class AutoTest {
 			for (int i = 0; i < Cheats.KEYS.length; i++) Cheats.set(i, i == 0 || i == 1);
 			if (index < 0) {
 				SPDSettings.intro(false);
-				GamesInProgress.selectedClass = Explorador.ON ? Explorador.heroClass() : StaffShow.ON || HeroShow.ON ? HeroClass.MAGE : SniperShow.ON ? HeroClass.HUNTRESS : SpikeShow.ON || WindShow.ON ? HeroClass.DRUID : CopyShow.ON || CopyGearCheck.ON || KnightShow.ON ? HeroClass.SUMMONER : FistShow.ON || DanoShow.ON || MasterShow.ON ? HeroClass.FIGHTER : DruidShow.ON || GroveShow.ON ? HeroClass.DRUID : HeroClass.ARCHER;
+				GamesInProgress.selectedClass = Explorador.ON ? Explorador.heroClass() : SpecialShow.ON ? SpecialShow.heroClass() : StaffShow.ON || HeroShow.ON ? HeroClass.MAGE : SniperShow.ON ? HeroClass.HUNTRESS : SpikeShow.ON || WindShow.ON ? HeroClass.DRUID : CopyShow.ON || CopyGearCheck.ON || KnightShow.ON ? HeroClass.SUMMONER : FistShow.ON || DanoShow.ON || MasterShow.ON ? HeroClass.FIGHTER : DruidShow.ON || GroveShow.ON ? HeroClass.DRUID : HeroClass.ARCHER;
 				GamesInProgress.curSlot = 1;
 				Dungeon.hero = null;
 				Dungeon.daily = Dungeon.dailyReplay = false;
@@ -735,7 +735,8 @@ public class AutoTest {
 
 		if (Vitrine.ON) {
 			if (frames >= 20) {
-				if (HeroShow.ON) HeroShow.frame(DIR);
+				if (SpecialShow.ON) SpecialShow.frame(DIR);
+				else if (HeroShow.ON) HeroShow.frame(DIR);
 				else if (TextShow.ON) TextShow.frame();
 				else if (StaffShow.ON) StaffShow.frame(DIR);
 				else if (SpikeShow.ON) SpikeShow.frame(DIR);

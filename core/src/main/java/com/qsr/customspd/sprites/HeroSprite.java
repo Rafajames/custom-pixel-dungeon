@@ -48,6 +48,14 @@ public class HeroSprite extends CharSprite {
 		play( out ? castOut : castUp );
 	}
 
+	/** golpe inteiro no tempo pedido, em segundos (combo do Lutador, corte da investida) */
+	public synchronized void jab(float seconds) {
+		animCallback = null;
+		Animation quick = attack.clone();
+		quick.delay = seconds / quick.frames.length;
+		play( quick, true );
+	}
+
 	public boolean casting() {
 		return curAnim != null && (curAnim == castUp || curAnim == castOut);
 	}

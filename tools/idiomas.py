@@ -21,7 +21,7 @@ MSG = os.path.join(ROOT, "core/src/main/assets/messages/")
 CUSTOM = MSG + "custom/custom_pt.properties"
 # ferramentas de teste: escrevem relatórios em português para o James e não aparecem no jogo
 DEV = set("""AutoTest SaveCheck CopyCheck CopyGearCheck PowerCheck TextShow ReopenCheck KnightShow Explorador Jogador Partida Balance ItemCheck Vitrine DanoShow FistShow BowShow CopyShow ArenaShow
-AmuletShow ForjaShow MapShow TownShow DruidShow GroveShow Bancada Duelo Languages""".split())
+AmuletShow ForjaShow MapShow TownShow DruidShow GroveShow SpecialShow Bancada Duelo Languages""".split())
 # palavras portuguesas que não existem em inglês
 PT = re.compile(r"[ãõçêôâáíóúàÁÉÍÓÚÂÊÔÃÕÇ]|(?<![\w-])(você|voce|não|nao|uma|para|com|sem|dos|das|pelo|pela|seu|sua|que|mais|turnos|casas|"
                 r"dano|inimigos?|escolha|chance de|andar|andares|virotes?|poderes|cura|fogo|gelo|raio|arma|armadura|"

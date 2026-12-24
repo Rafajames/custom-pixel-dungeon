@@ -405,6 +405,14 @@ public class SpiritBow extends Weapon {
 			return this;
 		}
 
+		/** parte do dano do virote: os três do especial do Besteiro (james.ClassSpecial), que também nunca erram */
+		private float share = 0;
+
+		public SpiritArrow share(float share) {
+			this.share = share;
+			return this;
+		}
+
 		public boolean special() {
 			return spirit;
 		}
@@ -430,7 +438,8 @@ public class SpiritBow extends Weapon {
 
 		@Override
 		public int damageRoll(Char owner) {
-			return SpiritBow.this.damageRoll(owner) * (spirit ? SpiritFocus.POWER : 1);
+			int damage = SpiritBow.this.damageRoll(owner) * (spirit ? SpiritFocus.POWER : 1);
+			return share > 0 ? Math.max(1, Math.round(damage * share)) : damage;
 		}
 		
 		@Override
@@ -450,7 +459,7 @@ public class SpiritBow extends Weapon {
 		
 		@Override
 		public float accuracyFactor(Char owner, Char target) {
-			if (spirit || sniperSpecial && SpiritBow.this.augment == Augment.DAMAGE){
+			if (spirit || share > 0 || sniperSpecial && SpiritBow.this.augment == Augment.DAMAGE){
 				return Float.POSITIVE_INFINITY;
 			} else {
 				return super.accuracyFactor(owner, target) * com.qsr.customspd.james.ArcaneBow.accuracy(owner);

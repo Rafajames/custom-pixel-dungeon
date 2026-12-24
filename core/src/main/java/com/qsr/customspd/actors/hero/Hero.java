@@ -1397,6 +1397,7 @@ public class Hero extends Char {
 	public int attackProc( final Char enemy, int damage ) {
 		damage = super.attackProc( enemy, damage );
 		if (buff(com.qsr.customspd.james.Fists.HolyWeapon.class) != null) damage += 2 + lvl/3;
+		com.qsr.customspd.james.ClassSpecial.onHit(this, enemy);
 		damage = com.qsr.customspd.james.ClassTalents.onHit(this, enemy, damage);
 		damage = com.qsr.customspd.james.FighterTalents.onHit(this, enemy, damage);
 		com.qsr.customspd.james.Rarity.onHit(this, enemy, damage);
@@ -1465,6 +1466,7 @@ public class Hero extends Char {
 	@Override
 	public int defenseProc( Char enemy, int damage ) {
 		com.qsr.customspd.james.Rarity.onDefend(this);
+		com.qsr.customspd.james.ClassSpecial.onDefend(this, enemy);
 		damage = com.qsr.customspd.james.ClassTalents.onDefend(this, enemy, damage);
 		damage = com.qsr.customspd.james.FighterTalents.onDefend(this, enemy, damage);
 		com.qsr.customspd.james.DruidTalents.onFormDefend(this, enemy);
@@ -1522,6 +1524,10 @@ public class Hero extends Char {
 			Buff.detach(this, Drowsy.class);
 			GLog.w( Messages.get(this, "pain_resist") );
 		}
+
+		//Elo de Almas do Invocador: os aliados recebem o golpe inteiro
+		int own = com.qsr.customspd.james.SoulLink.redirect(this, dmg, src);
+		if (own < dmg) return;
 
 		Endure.EndureTracker endure = buff(Endure.EndureTracker.class);
 		if (!(src instanceof Char)){

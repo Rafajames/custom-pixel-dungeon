@@ -59,6 +59,10 @@ Notas: [poderes-talentos.md](poderes-talentos.md), [personagens/](personagens/).
 | `AnimalPowers` | Druida Metamorfa: especial de cada animal |
 | `Grove` | Druida: missão do Bosque Escondido, que abre a faixa 4 |
 | `SpiritFocus` | Caçadora: Tiro Espiritual, a regra |
+| `ClassSpecial` | Especial de quem não tinha (Lutador, Besteiro, Espectral, Druida; Invocador, Guerreiro e Ladino sem subclasse): carga, botão e golpe |
+| `SoulLink` | Invocador: Elo de Almas, os aliados recebem o dano |
+| `BeeSwarm` | Druida: Enxame, as abelhas que ferroam por 5 turnos |
+| `SpecialFx` | Desenhos dos especiais de `ClassSpecial` |
 | `SpiritCharge` | Caçadora: desenho do arco carregando |
 | `SniperFx` | Caçadora: desenho da flecha de luz |
 | `HolyPowers` | Efeitos dos poderes sagrados antigos. O Clérigo usa os feitiços do Shattered |
@@ -226,6 +230,7 @@ Não mudam a partida. Nota: [publicacao-ci.md](publicacao-ci.md). As prévias ro
 | `testes/KnightShow` | Prévia do Necromante e do Doppelgänger. Vitrine `cavaleiro` |
 | `testes/MapShow` | Prévia do menu dos andares. Vitrine `mapa` |
 | `testes/SniperShow` | Prévia e conferência do Tiro Espiritual. Vitrine `atiradora` |
+| `testes/SpecialShow` | Prévia e conferência dos especiais. Vitrines `especial_FIGHTER`, `_ARCHER`, `_SPECTRAL`, `_SUMMONER`, `_WARRIOR`, `_ROGUE` e `_DRUID` |
 | `testes/SpikeShow` | Prévia dos Espinhos de Lava. Vitrines `espinhos`, `elementos` (os 4 tipos) e `animais` (especiais da Metamorfa) |
 | `testes/StaffShow` | Prévia dos disparos do cajado. Vitrines `cajado` e `meteoro` |
 | `testes/TextShow` | Fotos dos textos dos poderes, dos Ajustes e das árvores de talentos. Vitrine `textos` |

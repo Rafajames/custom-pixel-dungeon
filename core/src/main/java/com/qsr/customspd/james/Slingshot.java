@@ -168,6 +168,7 @@ public class Slingshot extends Weapon {
 		Slingshot sling = ((Hero) curUser).belongings.getItem(Slingshot.class);
 		if (sling == null) return true;
 		ch.damage(Math.max(1, sling.damageRoll(curUser) - ch.drRoll()), curUser);
+		ClassSpecial.onSling((Hero) curUser, ch);
 		if (ch.sprite != null) ch.sprite.flash();
 		Sample.INSTANCE.play(Assets.Sounds.HIT, 1, Random.Float(0.9f, 1.1f));
 		return ch.isAlive();
@@ -344,6 +345,7 @@ public class Slingshot extends Weapon {
 				boolean unaware = DruidTalents.unaware(curUser, enemy);
 				boolean hit = curUser.shoot(enemy, this);
 				DruidTalents.afterPebble(enemy, hit, unaware);
+				if (hit) ClassSpecial.onSling(curUser, enemy);
 			}
 		}
 	}
