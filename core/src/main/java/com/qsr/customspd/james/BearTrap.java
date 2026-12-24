@@ -34,6 +34,8 @@ public class BearTrap extends Buff implements ActionIndicator.Action {
 
 	private int wait = 0, life = 0, cell = -1;
 	private String floor = "";
+	/** o que estava no botão antes; não é gravado, porque cada um acende de novo ao abrir a partida */
+	private ActionIndicator.Action before = null;
 
 	/** chamado a cada turno do herói: partidas em andamento também ganham a armadilha */
 	public static void keep(Hero hero) {
@@ -62,16 +64,21 @@ public class BearTrap extends Buff implements ActionIndicator.Action {
 
 	private void offer() {
 		boolean show = target instanceof Hero && wait <= 0 && near((Hero) target) != null;
-		if (show && ActionIndicator.action != this) ActionIndicator.setAction(this);
-		else if (!show) giveBack();
+		if (show && ActionIndicator.action != this) {
+			before = ActionIndicator.action;
+			ActionIndicator.setAction(this);
+		} else if (!show) giveBack();
 	}
 
-	/** o poder que estava no botão volta para ele */
+	/** o que estava no botão volta para ele */
 	private void giveBack() {
 		if (ActionIndicator.action != this) return;
 		ActionIndicator.clearAction(this);
 		PowerCore core = PowerCore.of((Hero) target);
-		if (core != null && core.quick >= 0) ActionIndicator.setAction(core);
+		//um especial aceso volta, se ainda valer; senão, o poder escolhido pelo jogador
+		if (before instanceof Buff && ((Buff) before).target == target && target.buffs().contains(before)) ActionIndicator.setAction(before);
+		else if (core != null && core.quick >= 0) ActionIndicator.setAction(core);
+		before = null;
 		ActionIndicator.refresh();
 	}
 

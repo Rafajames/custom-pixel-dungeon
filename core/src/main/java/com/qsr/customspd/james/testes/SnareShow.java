@@ -54,6 +54,14 @@ public class SnareShow {
 		@Override public int damageRoll() { return 1; }
 	}
 
+	/** um especial qualquer que já estava no botão de ação */
+	public static class Other extends Buff implements ActionIndicator.Action {
+		@Override public boolean act() { spend(TICK); return true; }
+		@Override public String actionName() { return "teste"; }
+		@Override public int indicatorColor() { return 0; }
+		@Override public void doAction() {}
+	}
+
 	private static void check(boolean ok, String what) {
 		AutoTest.log((ok ? "OK" : "FALHA") + " prender: " + what);
 	}
@@ -252,12 +260,18 @@ public class SnareShow {
 			int[] around = {1, -1, w, -w, w + 1, w - 1, -w + 1, -w - 1, 1};
 			if (frame++ == 0) {
 				setup(h, l, HeroClass.ARCHER, mid, mid + around[q]);
+				if (q == 0) ActionIndicator.setAction(Buff.affect(h, Other.class));
 				//a última: paredes em volta, sem casa para pular
 				if (q == QUICK - 1) for (int i = 1; i < 8; i++) floor(l, mid + around[i], Terrain.WALL);
 			}
 			if (frame > 4 && step(h, "rtrr", 2)) {
 				boolean corner = q == QUICK - 1;
 				check(seen && foeAt == (corner ? mid + 1 : trapAt) && (h.pos == mid) == corner, "armadilha " + (corner ? "encurralado" : "direcao " + q));
+				if (q == 0) {
+					check(ActionIndicator.action instanceof Other, "o especial volta para o botao depois da armadilha");
+					Buff.detach(h, Other.class);
+					ActionIndicator.action = null;
+				}
 				scene++;
 				frame = 0;
 			}
