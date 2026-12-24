@@ -220,12 +220,12 @@ public class SpiritBow extends Weapon {
 		
 		if (besteiro()) {
 			info += Tr.t("\n\nThe crossbow gets stronger as you level up, and Scrolls of Upgrade work on it too: each one adds more damage the stronger you are. Bolts now deal _")
-					+ Math.round(augment.damageFactor(min())) + "-" + Math.round(augment.damageFactor(max()))
+					+ shotMin() + "-" + shotMax()
 					+ Tr.t(" damage_ and require _") + STRReq() + Tr.t(" strength_.");
 		} else {
 			info += "\n\n" + Messages.get( SpiritBow.class, "stats",
-					Math.round(augment.damageFactor(min())),
-					Math.round(augment.damageFactor(max())),
+					shotMin(),
+					shotMax(),
 					STRReq());
 			if (SpiritFocus.can(Dungeon.hero)) info += "\n\n" + SpiritFocus.about();
 		}
@@ -281,10 +281,14 @@ public class SpiritBow extends Weapon {
 	//+1 no mínimo e, no máximo, o tier que a força aguenta (james.Strength), como uma arma de
 	//arremesso: com 10 ou 12 de força +2, com 18 ou mais +5. A raridade da forja agora vale no dano.
 	//James (24/12): o tiro comum era fraco (1 a 7 no nível 4) e deve crescer o jogo todo, porque o arco e a besta não são
-	//a arma principal: +2 desde o começo e mais 1 a cada 10 níveis, no mínimo e no máximo
-	private static int growth() {
+	//a arma principal: +2 desde o começo e mais 1 a cada 10 níveis. Só no tiro: os poderes do Besteiro usam min() e max()
+	public static int growth() {
 		return 2 + Dungeon.hero.lvl/10;
 	}
+
+	/** menor e maior dano do tiro comum, para as fichas */
+	public int shotMin() { return augment.damageFactor(min()) + growth(); }
+	public int shotMax() { return augment.damageFactor(max()) + growth(); }
 
 	/** o que sobra de um tiro depois da armadura: pelo menos metade sempre passa, então nunca dá 0 (James, 24/12) */
 	public static int pierce(int shot, int afterArmor) {
@@ -297,7 +301,7 @@ public class SpiritBow extends Weapon {
 
 	@Override
 	public int min(int lvl) {
-		int dmg = 1 + Dungeon.hero.lvl/5 + growth()
+		int dmg = 1 + Dungeon.hero.lvl/5
 				+ upgrades()
 				+ RingOfSharpshooting.levelDamageBonus(Dungeon.hero)
 				+ (curseInfusionBonus ? 1 + Dungeon.hero.lvl/30 : 0);
@@ -306,7 +310,7 @@ public class SpiritBow extends Weapon {
 	
 	@Override
 	public int max(int lvl) {
-		int dmg = 6 + (int)(Dungeon.hero.lvl/2.5f) + growth()
+		int dmg = 6 + (int)(Dungeon.hero.lvl/2.5f)
 				+ upgrades() * com.qsr.customspd.james.Strength.tier(2)
 				+ 2*RingOfSharpshooting.levelDamageBonus(Dungeon.hero)
 				+ (curseInfusionBonus ? 2 + Dungeon.hero.lvl/15 : 0);
@@ -322,7 +326,11 @@ public class SpiritBow extends Weapon {
 	
 	@Override
 	public int damageRoll(Char owner) {
-		int damage = augment.damageFactor(super.damageRoll(owner));
+		return roll(owner, 0);
+	}
+
+	private int roll(Char owner, int bonus) {
+		int damage = augment.damageFactor(super.damageRoll(owner)) + bonus;
 		
 		if (owner instanceof Hero) {
 			int exStr = ((Hero)owner).STR() - STRReq();
@@ -451,7 +459,7 @@ public class SpiritBow extends Weapon {
 
 		@Override
 		public int damageRoll(Char owner) {
-			int damage = SpiritBow.this.damageRoll(owner) * (spirit ? SpiritFocus.POWER : 1);
+			int damage = SpiritBow.this.roll(owner, growth()) * (spirit ? SpiritFocus.POWER : 1);
 			return share > 0 ? Math.max(1, Math.round(damage * share)) : damage;
 		}
 		

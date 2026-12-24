@@ -61,7 +61,7 @@ public class ShotCheck {
 			sum += took;
 			if (took == 0) zero++;
 		}
-		AutoTest.log((hits == 0 || zero > 0 ? "FALHA " : "OK ") + "TIRO " + cls + " nivel=" + lvl + " contra " + foe + ": ficha " + bow.min() + "-" + bow.max()
+		AutoTest.log((hits == 0 || zero > 0 ? "FALHA " : "OK ") + "TIRO " + cls + " nivel=" + lvl + " contra " + foe + ": ficha " + bow.shotMin() + "-" + bow.shotMax()
 				+ ", acertos " + hits + "/" + SHOTS + ", zero " + Math.round(100f * zero / Math.max(1, hits)) + "%, media "
 				+ String.format(java.util.Locale.ROOT, "%.1f", sum / (float) Math.max(1, hits)));
 		mob.destroy();

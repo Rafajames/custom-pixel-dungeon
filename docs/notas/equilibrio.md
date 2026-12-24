@@ -101,7 +101,7 @@
 - James: "muitas vezes não dão dano nenhum". Causa: a armadura do inimigo segurava o tiro todo (regra do Shattered). No nível 4,
   30% dos acertos no Esqueleto davam 0; no 30, 46% no Anão Armado.
 - Agora (`SpiritBow.pierce` e `growth`): pelo menos metade do tiro sempre passa, e o dano ganha +2 desde o começo e +1 a cada
-  10 níveis. James quer que cresça o jogo todo, porque o arco e a besta não são a arma principal.
+  10 níveis, só no tiro (os poderes do Besteiro ficam como estavam). James quer que cresça o jogo todo, porque o arco e a besta não são a arma principal.
 - Conferência: vitrine `tiro` (`testes/ShotCheck`), falha se algum acerto der 0.
 
 ## Especiais (24/12, `ClassSpecial`)

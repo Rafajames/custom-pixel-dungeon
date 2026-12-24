@@ -169,7 +169,8 @@ public class Forja {
 			bow.rarity = old;
 			out.add(new Line((com.qsr.customspd.items.weapon.SpiritBow.besteiro() ? Tr.t("Crossbow") : Tr.t("Bow")) + Tr.t(" (hero lvl ") + hero.lvl + ", +" + Math.max(0, bow.trueLevel()) + ")", range(a, b), false));
 			out.add(new Line(grade, pct(m), false));
-			out.add(new Line(com.qsr.customspd.items.weapon.SpiritBow.besteiro() ? Tr.t("Bolt damage") : Tr.t("Arrow damage"), range(bow.min(), bow.max()), true));
+			out.add(new Line(Tr.t("Regular shot bonus"), "+" + SpiritBow.growth(), false));
+			out.add(new Line(com.qsr.customspd.items.weapon.SpiritBow.besteiro() ? Tr.t("Bolt damage") : Tr.t("Arrow damage"), range(bow.shotMin(), bow.shotMax()), true));
 		} else if (item instanceof Slingshot) {
 			Slingshot sling = (Slingshot) item;
 			int old = sling.rarity;
