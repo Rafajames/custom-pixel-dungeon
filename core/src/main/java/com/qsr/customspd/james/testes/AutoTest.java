@@ -642,7 +642,7 @@ public class AutoTest {
 				Explorador.start(DIR);
 				return;
 			}
-			if (!Vitrine.ON && !DanoShow.ON && SaveCheck.frame()) return;
+			if (!Vitrine.ON && !DanoShow.ON && (SaveCheck.frame() || CopyCheck.frame())) return;
 			floors = new ArrayList<>(Dungeon.layout.getDungeon().keySet());
 			//teste rápido: aldeia, um andar a cada 8, as lojas (6, 11, 16, 21) e um mercador; as checagens finais rodam igual
 			if (System.getenv("JAMES_QUICK") != null && !System.getenv("JAMES_QUICK").isEmpty()) {

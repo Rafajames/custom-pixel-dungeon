@@ -383,6 +383,8 @@ public class PactCopy extends DirectableAlly {
 	public boolean interact(Char c) {
 		if (c != Dungeon.hero || (carried.isEmpty() && gold == 0)) return super.interact(c);
 		Hero h = (Hero) c;
+		//Hero.actInteract já liberou o herói: ocupa de novo, senão a tela mexe nos itens no meio da entrega
+		h.busy();
 		int count = carried.size();
 		if (gold > 0) {
 			Dungeon.gold += gold;
