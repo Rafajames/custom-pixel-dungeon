@@ -133,6 +133,8 @@ public class AndroidLauncher extends AndroidApplication {
 		
 		config.useCompass = false;
 		config.useAccelerometer = false;
+		//since libGDX 1.12 this is on by default. AndroidPlatformSupport.updateSystemUI handles it, following the game's setting
+		config.useImmersiveMode = false;
 		
 		if (support == null) support = new AndroidPlatformSupport();
 		else                 support.reloadGenerators();
