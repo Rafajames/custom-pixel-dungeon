@@ -33,6 +33,7 @@ import com.qsr.customspd.actors.mobs.Rat;
 import com.qsr.customspd.effects.Pushing;
 import com.qsr.customspd.items.Heap;
 import com.qsr.customspd.items.rings.Ring;
+import com.qsr.customspd.items.wands.DamageWand;
 import com.qsr.customspd.items.wands.Wand;
 import com.qsr.customspd.items.wands.WandOfBlastWave;
 import com.qsr.customspd.items.wands.WandOfCorrosion;
@@ -50,6 +51,7 @@ import com.qsr.customspd.items.wands.WandOfWarding;
 import com.qsr.customspd.items.weapon.SpiritBow;
 import com.qsr.customspd.james.Arrows;
 import com.qsr.customspd.james.Besteiro;
+import com.qsr.customspd.james.ClassEdge;
 import com.qsr.customspd.james.ElementalForm;
 import com.qsr.customspd.james.Elements;
 import com.qsr.customspd.james.Fists;
@@ -89,6 +91,8 @@ class PowerCheck {
 	private static final int W = 16, H = 7, HX = 4, HY = 3, LEVEL = 50, HT = 500;
 	/** soco no nível 50 com força 10, sem luvas; besta comum no nível 50 (11 a 26, mais 0 a 4 da força que sobra) */
 	private static final int PLO = 52, PHI = 108, BLO = 11, BHI = 30;
+	/** os poderes do Lutador batem uma parte do soco, e os tiros de poder uma parte do virote (24/12, ClassEdge) */
+	private static final float FP = ClassEdge.FIGHTER_POWER, BP = ClassEdge.BOLT_POWER;
 	/** o Necromante bate 25% mais forte com os poderes; a cura é contada antes desse aumento */
 	private static final float NECRO = 1.25f;
 
@@ -156,7 +160,7 @@ class PowerCheck {
 		Case punch(float times) { return dmg(PLO * times, PHI * times, 1); }
 		Case bow(float times, int distance) {
 			float far = 1f + 0.05f * Math.min(8, distance);
-			return dmg(BLO * times * far, BHI * times * far, 1);
+			return dmg(BLO * BP * times * far, BHI * BP * times * far, 1);
 		}
 		/** efeito nos alvos; turns -1 = só tem de existir */
 		Case buff(Class<? extends Buff> b, float t) { buff = b; turns = t; return this; }
@@ -177,30 +181,30 @@ class PowerCheck {
 		HeroClass f = HeroClass.FIGHTER, a = HeroClass.ARCHER, s = HeroClass.SPECTRAL, m = HeroClass.SUMMONER, d = HeroClass.DRUID;
 
 		//Lutador
-		add(0, f, none, 20).at(1, 0).safe(1, 1).punch(2).buff(Burning.class, -1);
-		add(1, f, none, 30).at(1, 0).safe(1, 1).dmg(31, 64, 5);
-		add(3, f, none, 25).at(1, 0).safe(1, 1).punch(2).buff(Paralysis.class, 2).also(h -> moved(0, 4));
+		add(0, f, none, 20).at(1, 0).safe(1, 1).punch(2 * FP).buff(Burning.class, -1);
+		add(1, f, none, 30).at(1, 0).safe(1, 1).dmg(PLO * FP * .6f, PHI * FP * .6f, 5);
+		add(3, f, none, 25).at(1, 0).safe(1, 1).punch(2 * FP).buff(Paralysis.class, 2).also(h -> moved(0, 4));
 		add(45, f, none, 25).at(1, 0).also(h -> {
 			String bad = lasts(h, Fists.Counter.class, 6);
 			int taken = Fists.counter(h, dummies.get(0), 50);
 			return bad + (taken == 0 ? "" : " bloqueio=" + taken) + (h.buff(Fists.Counter.class) == null ? "" : " naoGastou")
-					+ range(dummies.get(0).hits, 1, PLO * 2, PHI * 2);
+					+ range(dummies.get(0).hits, 1, PLO * 2 * FP, PHI * 2 * FP);
 		});
 		add(46, f, none, 45).at(1, 0, 4, 0).buff(Paralysis.class, 2).also(h -> {
 			ArrayList<Integer> one = dummies.get(0).hits;
 			if (one.size() != 2) return " golpes=" + one;
-			return moved(0, 2) + range(new ArrayList<>(one.subList(0, 1)), 1, PLO * 1.5f, PHI * 1.5f)
-					+ range(new ArrayList<>(one.subList(1, 2)), 1, PLO, PHI) + range(dummies.get(1).hits, 1, PLO, PHI);
+			return moved(0, 2) + range(new ArrayList<>(one.subList(0, 1)), 1, PLO * 1.5f * FP, PHI * 1.5f * FP)
+					+ range(new ArrayList<>(one.subList(1, 2)), 1, PLO * FP, PHI * FP) + range(dummies.get(1).hits, 1, PLO * FP, PHI * FP);
 		});
 		add(8, f, none, 70).also(h -> {
 			String bad = lasts(h, Fists.Aura.class, 15) + lasts(h, Adrenaline.class, 15);
 			ArrayList<Integer> punches = new ArrayList<>();
 			for (int i = 0; i < 400; i++) punches.add(Fists.punch(h));
-			return bad + mean(punches, PLO * 1.5f, PHI * 1.5f);
+			return bad + mean(punches, PLO * 1.25f, PHI * 1.25f);
 		});
 
 		//Besteiro (custo 0 na tabela gasta 1: decisão do James de 23/12)
-		add(31, a, none, 1).at(3, 0, 5, 0).safe(4, 1).aim(3).dmg(BLO * 2 * 1.15f, BHI * 2 * 1.25f, 1);
+		add(31, a, none, 1).at(3, 0, 5, 0).safe(4, 1).aim(3).dmg(BLO * BP * 2 * 1.15f, BHI * BP * 2 * 1.25f, 1);
 		add(35, a, none, 1).at(3, 0).safe(3, 1).aim(3).bow(1.5f, 3).buff(Frost.class, 6).also(h -> {
 			//o golpe seguinte bate 30% mais forte e não quebra o gelo
 			Dummy r = dummies.get(0);
@@ -208,8 +212,8 @@ class PowerCheck {
 			r.damage(1000, TAP);
 			return range(r.hits, 1, 1300, 1300) + (r.buff(Frost.class) == null ? " quebrouOGelo" : "");
 		});
-		add(36, a, none, 45).at(4, 0, 5, 1).safe(7, 0).aim(4).dmg(BLO * 1.5f * 1.2f, BHI * 1.5f * 1.25f, 1);
-		add(37, a, none, 60).at(3, 0, 5, 1).safe(5, -2).aim(3).dmg(BLO * 4 * 1.15f, BHI * 4 * 1.25f, 1).buff(Burning.class, -1);
+		add(36, a, none, 45).at(4, 0, 5, 1).safe(7, 0).aim(4).dmg(BLO * BP * 1.5f * 1.2f, BHI * BP * 1.5f * 1.25f, 1);
+		add(37, a, none, 60).at(3, 0, 5, 1).safe(5, -2).aim(3).dmg(BLO * BP * 4 * 1.15f, BHI * BP * 4 * 1.25f, 1).buff(Burning.class, -1);
 		add(43, a, none, 1).at(3, 0).aim(3).bow(1, 3).buff(Fists.HunterMark.class, 10).also(h -> {
 			Dummy r = dummies.get(0);
 			r.hits.clear();
@@ -227,7 +231,7 @@ class PowerCheck {
 		//Espectral
 		add(5, s, none, 30).at(5, 0).aim(5).punch(2)
 				.also(h -> Dungeon.level.adjacent(h.pos, dummies.get(0).pos) ? "" : " naoChegouAoLado");
-		add(7, s, none, 50).at(3, 0, 5, 1).safe(4, 2).aim(3).punch(2);
+		add(7, s, none, 50).at(3, 0, 5, 1).safe(4, 2).aim(3).punch(1.5f);
 		add(39, s, none, 30).at(1, 0).safe(1, 1).punch(1.5f).buff(Terror.class, 8);
 		add(40, s, none, 40).also(h -> allies(SpectralDouble.class, 1, 15 + 3 * LEVEL));
 
@@ -259,7 +263,7 @@ class PowerCheck {
 		add(10, m, HeroSubClass.DOPPELGANGER, 80).also(h -> allies(PactCopy.class, 3, HT * 30 / 100));
 
 		//Druida Elemental
-		add(38, d, ElementalForm.SUBCLASS, 25).at(3, 0, 3, 2).safe(4, 0).aim(3).punch(1).buff(Burning.class, -1)
+		add(38, d, ElementalForm.SUBCLASS, 25).at(3, 0, 3, 2).safe(4, 0).aim(3).punch(.5f).buff(Burning.class, -1)
 				.also(h -> burned ? "" : " semFogoNoChao");
 		add(14, d, ElementalForm.SUBCLASS, 40).at(1, 0, 3, 1).safe(4, 0).fixed(6 + LEVEL / 2).buff(Frost.class, 5);
 		add(41, d, ElementalForm.SUBCLASS, 30).aim(3).also(h -> allies(StoneWall.class, 3, -1));
@@ -329,6 +333,10 @@ class PowerCheck {
 		Class<?> type = (Class<?>) row[0];
 		int cost = 3 + index % 2;
 		float lo = ((Number) row[1 + 2 * (cost - 3)]).floatValue(), hi = ((Number) row[2 + 2 * (cost - 3)]).floatValue();
+		//o Mago bate mais forte com varinhas a cada nível (ClassEdge)
+		float edge = DamageWand.class.isAssignableFrom(type) ? 1f + 0.03f * LEVEL : 1f;
+		lo *= edge;
+		hi *= edge;
 		ArrayList<Integer> main = new ArrayList<>(), side = new ArrayList<>();
 		String bad = "";
 		int maxHeal = 0;
@@ -465,7 +473,7 @@ class PowerCheck {
 	private static int swapTo;
 	private static boolean second, again, burned, shocked;
 
-	private static int cell(int dx, int dy) {
+	static int cell(int dx, int dy) {
 		return x0 + HX + dx + (y0 + HY + dy) * Dungeon.level.width();
 	}
 
@@ -480,7 +488,7 @@ class PowerCheck {
 	}
 
 	/** o pedaço mais aberto do andar, longe das escadas */
-	private static boolean findField() {
+	static boolean findField() {
 		Level l = Dungeon.level;
 		int w = l.width(), best = -1;
 		for (int y = 1; y + H < l.height(); y++) for (int x = 1; x + W < w; x++) {
@@ -500,7 +508,7 @@ class PowerCheck {
 	}
 
 	/** o herói de sempre no campo limpo */
-	private static void prepare(Hero hero, HeroClass cls, HeroSubClass sub) {
+	static void prepare(Hero hero, HeroClass cls, HeroSubClass sub) {
 		Level l = Dungeon.level;
 		for (Mob m : l.mobs.toArray(new Mob[0])) {
 			m.destroy();
@@ -551,7 +559,7 @@ class PowerCheck {
 		castAt = Actor.now();
 	}
 
-	private static void form(Hero hero, int element) {
+	static void form(Hero hero, int element) {
 		ElementalForm f = Buff.affect(hero, ElementalForm.class);
 		f.element = element;
 		f.left = ElementalForm.BASE;

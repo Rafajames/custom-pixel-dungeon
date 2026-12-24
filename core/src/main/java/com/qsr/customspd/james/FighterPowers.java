@@ -52,7 +52,7 @@ final class FighterPowers {
 	static void hurl(Fists core, Hero hero, Char target){
 		Sample.INSTANCE.play(Assets.Sounds.HIT_CRUSH);
 		Camera.main.shake(4f, 0.3f);
-		target.damage(punch(hero) * 3 / 2, core);
+		target.damage(ClassEdge.strike(hero) * 3 / 2, core);
 		if (!target.isAlive()) return;
 		if (Char.hasProp(target, Char.Property.IMMOVABLE) || Char.hasProp(target, Char.Property.BOSS)){
 			Buff.prolong(target, Paralysis.class, 1f);
@@ -77,10 +77,10 @@ final class FighterPowers {
 		if (hit != null || wall){
 			Fx.burst(target.pos, 0xFFFFFF, 25);
 			Sample.INSTANCE.play(Assets.Sounds.BLAST);
-			target.damage(punch(hero), core);
+			target.damage(ClassEdge.strike(hero), core);
 			if (target.isAlive()) Buff.prolong(target, Paralysis.class, 2f);
 			if (hit != null && hit.alignment == Char.Alignment.ENEMY){
-				hit.damage(punch(hero), core);
+				hit.damage(ClassEdge.strike(hero), core);
 				if (hit.isAlive()) Buff.prolong(hit, Paralysis.class, 2f);
 			}
 		}
@@ -93,7 +93,7 @@ final class FighterPowers {
 		Sample.INSTANCE.play(Assets.Sounds.ROCKS);
 		for (Char ch : Hit.enemiesNear(hero.pos, 2)){
 			push(ch, hero.pos, 2);
-			ch.damage(punch(hero) * 3 / 2, core);
+			ch.damage(ClassEdge.strike(hero) * 3 / 2, core);
 		}
 		Dungeon.observe();
 	}

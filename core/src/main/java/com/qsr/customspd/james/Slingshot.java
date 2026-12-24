@@ -70,7 +70,7 @@ public class Slingshot extends Weapon {
 	public String desc() {
 		String d = Tr.t("A forked branch with a vine for elastic and a small leather pouch. Shoots pebbles without using ammunition. Its range is short and grows with strength: 5 tiles at 10 strength, up to 10 tiles at 15 or more.");
 		if (Dungeon.hero != null) d += Tr.t(" It now reaches _") + range(Dungeon.hero) + Tr.t(" tiles_.");
-		d += Tr.t("\n\nThe slingshot adds force: a pebble, seed or runestone shot with it hits three times as hard as a stone thrown by hand, and more with each point of strength above 10.");
+		d += Tr.t("\n\nThe slingshot adds force: a pebble, seed or runestone shot with it hits twice as hard as a stone thrown by hand, and more with each point of strength above 10.");
 		if (Dungeon.hero != null) d += Tr.t(" Now: _x") + num(force(Dungeon.hero)) + "_.";
 		return d;
 	}
@@ -141,10 +141,10 @@ public class Slingshot extends Weapon {
 		return Math.max(0, Rarity.apply(this, dmg));
 	}
 
-	/** James 22/12: o estilingue dá força ao que atira. Pedrinha, semente e pedra rúnica batem o triplo da pedra
-	 *  jogada com a mão (com a mão a semente e a pedra rúnica nem machucam): x3 com 10 de força, +0,2 por ponto acima */
+	/** James 22/12: o estilingue dá força ao que atira. Pedrinha, semente e pedra rúnica batem o dobro da pedra
+	 *  jogada com a mão (com a mão a semente e a pedra rúnica nem machucam): x2 com 10 de força, +0,1 por ponto acima (24/12; antes x3 e +0,2) */
 	public static float force(Hero hero) {
-		return 3f + 0.2f * Math.max(0, hero == null ? 0 : hero.STR() - 10);
+		return 2f + 0.1f * Math.max(0, hero == null ? 0 : hero.STR() - 10);
 	}
 
 	/** um tiro: a base (pedra jogada com a mão, com nível, melhorias e grau) vezes a força, mais a força de sobra */
@@ -153,7 +153,7 @@ public class Slingshot extends Weapon {
 		int damage = augment.damageFactor(super.damageRoll(owner));
 		if (owner instanceof Hero) {
 			Hero hero = (Hero) owner;
-			//a força de sobra conta como na pedra jogada (1 a menos de exigência) e também é triplicada
+			//a força de sobra conta como na pedra jogada (1 a menos de exigência) e também é multiplicada
 			int exStr = hero.STR() - (STRReq() - 1);
 			if (exStr > 0) damage += Random.IntRange(0, exStr);
 			damage = Math.round(damage * force(hero));

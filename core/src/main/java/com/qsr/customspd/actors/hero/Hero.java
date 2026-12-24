@@ -686,6 +686,8 @@ public class Hero extends Char {
 			dmg = Math.round(dmg * 1.025f + (.025f*pointsInTalent(Talent.WEAPON_RECHARGING)));
 		}
 
+		dmg = com.qsr.customspd.james.ClassEdge.damage(this, dmg); //bônus por nível de quem ficava para trás
+
 		dmg = com.qsr.customspd.james.MetaForm.damage(this, dmg); //Metamorfa: urso bate mais, pássaro menos
 
 		if (dmg < 0) dmg = 0;

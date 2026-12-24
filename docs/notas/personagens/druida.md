@@ -124,7 +124,7 @@
   mais perto no alcance). Dano (James: "o estilingue é que dá força", "pode ser triplicado", "sementes, runas e
   pedras, todas muito mais dano"): base = pedra de arremesso com a mão (2 a 5, + nível do herói e melhorias,
   com grau) mais a força de sobra (como pedra jogada, exigência 9), tudo vezes `Slingshot.force` = 3 com 10
-  de força, +0,2 por ponto acima. Vale para
+  de força, +0,2 por ponto acima (desde 24/12: 2 e +0,1, para nivelar os personagens). Vale para
   a pedrinha, a semente e a pedra rúnica (`Slingshot.impact`, `RuneShot`, `Runestone.land`); com a mão a semente
   e a runa não machucam. O estilingue tem grau na forja (`Rarity.magic`, sem texto de carga). A ideia anterior
   (semente ganhando botão na barra) foi tirada.

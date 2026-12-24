@@ -75,7 +75,7 @@ public final class ElementalPowers {
 			Fx.burst(c, 0xFF6600, 14);
 			Char ch = Actor.findChar(c);
 			if (ch != null && ch.alignment == Char.Alignment.ENEMY){
-				ch.damage(punch(hero), core);
+				ch.damage(Math.max(1, punch(hero) / 2), core); //metade: o fogo no chão continua queimando
 				if (ch.isAlive()) Buff.affect(ch, Burning.class).reignite(ch);
 			}
 			near.addAll(Hit.enemiesNear(c, 1));

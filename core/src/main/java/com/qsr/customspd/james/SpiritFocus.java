@@ -26,7 +26,7 @@ import kotlin.Pair;
  */
 public class SpiritFocus extends Buff implements ActionIndicator.Action {
 
-	public static final int SHOTS = 5, POWER = 2;
+	public static final int SHOTS = 5, POWER = 3;
 	private static final String COUNT = "count";
 
 	{

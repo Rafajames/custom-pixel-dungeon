@@ -77,7 +77,7 @@ final class SpectralPowers {
 			hit.addAll(Hit.enemiesNear(c, 1));
 		}
 		for (Char ch : hit){
-			ch.damage(punch(hero) * 2, core);
+			ch.damage(ClassEdge.strike(hero) * 3 / 2, core);
 		}
 	}
 

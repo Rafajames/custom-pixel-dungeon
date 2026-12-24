@@ -2,7 +2,7 @@
 
 ## Pronto (main, 23/12)
 - **Tiro Espiritual**, o especial de toda Caçadora (`SpiritFocus.java`): a cada 5 flechas do arco que acertam um
-  inimigo, o botão de ação acende e fica até usar. Nunca erra, dobro do dano da flecha (`SHOTS` e `POWER`).
+  inimigo, o botão de ação acende e fica até usar. Nunca erra, triplo do dano da flecha (era o dobro até 24/12) (`SHOTS` e `POWER`).
   Mira sozinho no último alvo ou no inimigo mais perto. A contagem aparece na barra de efeitos e fica no save.
 - O botão é um só: a Marca do Atirador (Atiradora) tem a vez enquanto dura; depois o Tiro Espiritual volta.
   O especial da Atiradora não mudou. O Besteiro não tem este tiro.
@@ -17,4 +17,4 @@
 - Arte que ele traz e aprova: recortar, não redesenhar.
 
 ## Falta
-- Retorno do James depois de jogar (5 flechas e dobro do dano são o primeiro palpite de equilíbrio).
+- Retorno do James depois de jogar (5 flechas e triplo do dano, medido em 24/12 na vitrine `equilibrio`).

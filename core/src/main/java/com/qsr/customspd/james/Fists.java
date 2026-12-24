@@ -71,7 +71,7 @@ public class Fists extends Item {
 			Tr.n("Bone Knight"), Tr.n("Swap Places"),
 			Tr.n("Lava Spikes"), Tr.n("Ice Cone"), Tr.n("Whirlwind"), Tr.n("Sky Bolt")};
 	static final String[] INFO = {
-			Tr.n("A flaming punch on an adjacent enemy: double damage and fire."), Tr.n("Five quick strikes on an adjacent enemy."),
+			Tr.n("A flaming punch on an adjacent enemy: strong damage and fire."), Tr.n("Five quick strikes on an adjacent enemy."),
 			Tr.n("A lightning bolt that hits the target and nearby enemies."), Tr.n("Hurls an adjacent enemy away and paralyzes it."),
 			Tr.n("A wave around you: pushes and hurts everyone nearby."), Tr.n("Appear next to the enemy and attack."),
 			Tr.n("A beam of energy in a straight line, with enormous damage."), Tr.n("A ranged slash that hits everything in its path."),
@@ -94,11 +94,11 @@ public class Fists extends Item {
 			Tr.n("Creates a copy of you that draws enemies for 12 turns."), Tr.n("Raises stones that block the way for 10 turns."),
 			Tr.n("The ground around you becomes hallowed for 10 turns: it heals you and burns undead and demons."),
 			Tr.n("A bolt that marks the enemy: it takes 30% more damage from everything for 10 turns."),
-			Tr.n("Jump 3 tiles away from the nearest enemy and shoot it for double damage."),
-			Tr.n("Stand on guard for 6 turns: the next melee hit you take is blocked and returned with twice the force of your punch."),
+			Tr.n("Jump 3 tiles away from the nearest enemy and shoot it."),
+			Tr.n("Stand on guard for 6 turns: the next melee hit you take is blocked and returned a little harder than your punch."),
 			Tr.n("Grabs an adjacent enemy and throws it up to 3 tiles. If it hits a wall or another enemy, both are hurt and stunned."),
 			Tr.n("While you don't move: you see 4 tiles farther, spot enemies in the dark even farther away, and every regular shot deals double damage."),
-			Tr.n("Sets up a crossbow on the ground, up to 3 tiles away, which shoots the nearest enemy (up to 6 tiles) on its own for 10 turns, with half the damage of your shot."),
+			Tr.n("Sets up a crossbow on the ground, up to 3 tiles away, which shoots the nearest enemy (up to 6 tiles) on its own for 10 turns, with a quarter of the damage of your shot."),
 			Tr.n("Become a wolf: move 2 tiles per turn and attack with bites. As a wolf, with full energy, tap this button again to howl: every enemy in sight is hurt and flees in dread."),
 			Tr.n("Become a bear, standing up: take less damage, strike 25% harder with your claws and push the enemy back. You gain a shield when you change. As a bear, with full energy, tap this button again to slam the ground: every enemy within 2 tiles is hurt, pushed back and stunned."),
 			Tr.n("Become a bird: fly over traps, water and chasms and dodge more. Deals 30% less damage. As a bird, with full energy, tap this button again to dive in a straight line up to 8 tiles: every enemy in the way is hurt, and you land at the end."),
@@ -369,14 +369,14 @@ public class Fists extends Item {
 	/** Luvas de Combate: cada nível soma 3 no soco, no golpe comum e em todos os poderes de soco */
 	public static int gloves(Hero hero){
 		Object w = hero.belongings.weapon;
-		return w instanceof Weapons.CombatGloves ? 3 * Math.max(0, ((Weapons.CombatGloves) w).buffedLvl()) : 0;
+		return w instanceof Weapons.CombatGloves ? 2 * Math.max(0, ((Weapons.CombatGloves) w).buffedLvl()) : 0;
 	}
 
 	/** dano do soco desarmado, cresce com o nível, a força e as luvas */
 	public static int punch(Hero hero){
 		int s = might(hero), g = gloves(hero);
 		int dmg = Random.NormalIntRange(2 + hero.lvl + s / 2 + g, 8 + 2 * hero.lvl + s + g);
-		return hero.buff(Aura.class) != null ? Math.round(dmg * 1.5f) : dmg;
+		return hero.buff(Aura.class) != null ? Math.round(dmg * ClassEdge.AURA) : dmg;
 	}
 
 	/** chamado quando um golpe comum do herói acerta */
@@ -469,16 +469,17 @@ public class Fists extends Item {
 		if (hero == null) return Tr.t(INFO[power]);
 		int lvl = hero.lvl, s = might(hero), depth = Dungeon.depth;
 		int lo = 2 + lvl + s / 2 + gloves(hero), hi = 8 + 2 * lvl + s + gloves(hero);
-		if (hero.buff(Aura.class) != null){ lo = Math.round(lo * 1.5f); hi = Math.round(hi * 1.5f); }
+		if (hero.buff(Aura.class) != null){ lo = Math.round(lo * ClassEdge.AURA); hi = Math.round(hi * ClassEdge.AURA); }
+		lo = ClassEdge.power(hero, lo);
+		hi = ClassEdge.power(hero, hi);
 		String now = null;
 		switch (power){
-			case 0: case 3: case 5: case 7: now = Tr.t("Damage: ") + span(lo*2, hi*2); break;
+			case 0: case 3: case 5: now = Tr.t("Damage: ") + span(lo*2, hi*2); break;
 			case 1:  now = Tr.t("Damage: 5 hits of ") + span(Math.max(1, lo*3/5), Math.max(1, hi*3/5)); break;
 			case 2:  now = Tr.t("Damage: ") + span(lo, hi); break;
-			case 4: case 11: case 39: now = Tr.t("Damage: ") + span(lo*3/2, hi*3/2); break;
+			case 4: case 7: case 11: case 39: now = Tr.t("Damage: ") + span(lo*3/2, hi*3/2); break;
 			case 6:  now = Tr.t("Damage: ") + span(lo*4, hi*4); break;
-			//o contra-ataque recebe o bônus duas vezes: em counter() e em Char.damage
-			case 45: now = Tr.t("Damage returned: ") + span(boost(Math.round(lo * FighterTalents.counterMult(hero))), boost(Math.round(hi * FighterTalents.counterMult(hero)))); break;
+			case 45: now = Tr.t("Damage returned: ") + span(Math.round(lo * FighterTalents.counterMult(hero)), Math.round(hi * FighterTalents.counterMult(hero))); break;
 			case 46: now = Tr.t("Damage: ") + span(lo*3/2, hi*3/2) + Tr.t(", plus ") + span(lo, hi) + Tr.t(" if it hits something"); break;
 			case 12: now = Tr.t("Damage: ") + boost(20 + 2*depth + lvl + s); break;
 			case ICE: case BOLT: now = Tr.t("Damage: ") + span(ElementalPowers.areaLo(hero), ElementalPowers.areaHi(hero)) + Tr.t(" to each one"); break;
@@ -497,7 +498,7 @@ public class Fists extends Item {
 			case 36: now = Tr.t("Damage: ") + shotSpan(hero, power, 3, 2) + Tr.t(" to each one"); break;
 			case 37: now = Tr.t("Damage: ") + shotSpan(hero, power, 4, 1); break;
 			case 43: now = Tr.t("Damage: ") + shotSpan(hero, power, 1, 1) + Tr.t(", and the target takes +30% damage for 10 turns"); break;
-			case 38: now = Tr.t("Damage when raised: ") + span(lo, hi) + Tr.t(", and the fire burns anyone who passes"); break;
+			case 38: now = Tr.t("Damage when raised: ") + span(lo / 2, hi / 2) + Tr.t(", and the fire burns anyone who passes"); break;
 			case 40: now = Tr.t("Copy's health: ") + (15 + lvl*3); break;
 			case 42: now = Tr.t("Healing per turn: ") + (2 + lvl/5) + Tr.t(". Damage per turn: ") + (4 + lvl); break;
 			case 32: now = Tr.t("Shield: ") + (10 + lvl*2); break;
@@ -556,7 +557,8 @@ public class Fists extends Item {
 	static int bowDamage(Hero hero, Char target){
 		com.qsr.customspd.items.weapon.SpiritBow bow = hero.belongings.getItem(com.qsr.customspd.items.weapon.SpiritBow.class);
 		int dmg = bow == null ? punch(hero) : bow.damageRoll(hero);
-		return boost(ArcaneBow.damage(hero, target, dmg));
+		//o bônus de talentos e subclasse entra uma vez só, em Char.damage
+		return Math.max(1, Math.round(ArcaneBow.damage(hero, target, dmg) * ClassEdge.BOLT_POWER));
 	}
 	/** menor (max = false) ou maior dano que um tiro de poder causa, com as mesmas contas de bowDamage e de Char.damage */
 	private static int shot(Hero hero, int power, boolean max, int times, int over){
@@ -568,8 +570,7 @@ public class Fists extends Item {
 			if (max) dmg += Math.max(0, hero.STR() - bow.STRReq()); //força que sobra
 		}
 		//o Salto sempre afasta uma casa antes de atirar
-		dmg = boost(Math.round(dmg * ArcaneBow.factor(hero, max ? 8 : power == 44 ? 2 : 1, max)));
-		//o bônus dos poderes entra duas vezes: em bowDamage e em Char.damage
+		dmg = Math.max(1, Math.round(Math.round(dmg * ArcaneBow.factor(hero, max ? 8 : power == 44 ? 2 : 1, max)) * ClassEdge.BOLT_POWER));
 		return boost(dmg * times / over);
 	}
 
@@ -678,7 +679,7 @@ public class Fists extends Item {
 				}
 			});
 		} else if (power == 27){
-			if (Servant.count(Servant.class) >= 2 + hero.lvl / 6) GLog.w(Tr.t("You already have too many servants."));
+			if (Servant.count(Servant.class) >= Servant.max(hero)) GLog.w(Tr.t("You already have too many servants."));
 			else if (Servant.raise(new Servant(), 0)) finish(hero, power, 1f);
 			else GLog.w(Tr.t("There is no room next to you."));
 		} else if (power == 29){
@@ -890,7 +891,7 @@ public class Fists extends Item {
 			Fx.burst(target.pos, 0xFF6600, 30);
 			Fx.ring(target.pos, 0xFFAA22, 1f);
 			Sample.INSTANCE.play(Assets.Sounds.BLAST);
-			target.damage(punch(hero) * 2, this);
+			target.damage(ClassEdge.strike(hero) * 2, this);
 			if (target.isAlive()) Buff.affect(target, Burning.class).reignite(target);
 			if (Random.Float() < 0.5f * points(Talent.LIVING_FLAMES)){
 				for (Char ch : Hit.enemiesNear(target.pos, 1)){
@@ -900,7 +901,7 @@ public class Fists extends Item {
 		} else if (power == 1){
 			for (int i = 0; i < 5 && target.isAlive(); i++){
 				Fx.slash(target.pos, i % 2 == 0 ? 0xFFFFFF : 0x66CCFF);
-				target.damage(Math.max(1, punch(hero) * 3 / 5), this);
+				target.damage(Math.max(1, ClassEdge.strike(hero) * 3 / 5), this);
 			}
 			Sample.INSTANCE.play(Assets.Sounds.HIT_CRUSH);
 		} else if (power == 2){
@@ -912,7 +913,7 @@ public class Fists extends Item {
 				if (!Dungeon.level.heroFOV[ch.pos]) continue;
 				if (ch != target) { com.qsr.customspd.effects.Lightning.nextPower = com.qsr.customspd.effects.Lightning.powerFor(hero.lvl / 4); hero.sprite.parent.addToFront(new Lightning(target.pos, ch.pos, null)); }
 				Fx.burst(ch.pos, 0xFFFF66, 12);
-				ch.damage(Math.round(punch(hero) * (1f + 0.15f * thunder)), this);
+				ch.damage(Math.round(ClassEdge.strike(hero) * (1f + 0.15f * thunder)), this);
 			}
 		} else if (power == 23){
 			Fx.slash(target.pos, 0xFFFFAA);
@@ -922,12 +923,12 @@ public class Fists extends Item {
 		} else if (power == 11){
 			Fx.burst(target.pos, 0xCCF4FF, 30);
 			Sample.INSTANCE.play(Assets.Sounds.SHATTER);
-			target.damage(Math.round(punch(hero) * 3 / 2 * (1f + 0.2f * points(Talent.DEEP_WINTER))), this);
+			target.damage(Math.round(ClassEdge.strike(hero) * 3 / 2 * (1f + 0.2f * points(Talent.DEEP_WINTER))), this);
 			if (target.isAlive()) Buff.affect(target, Frost.class, 5f + 2 * points(Talent.DEEP_WINTER));
 		} else if (power == 39){
 			Fx.vortex(target.pos, 0x99FFDD, 1.2f);
 			Sample.INSTANCE.play(Assets.Sounds.CURSED);
-			target.damage(punch(hero) * 3 / 2, this);
+			target.damage(ClassEdge.strike(hero) * 3 / 2, this);
 			if (target.isAlive()) Buff.affect(target, com.qsr.customspd.actors.buffs.Terror.class, 8f).object = hero.id();
 		} else if (power == 46){
 			FighterPowers.hurl(this, hero, target);
@@ -935,11 +936,11 @@ public class Fists extends Item {
 			Fx.vortex(target.pos, 0xAAEEFF, 1.5f);
 			Sample.INSTANCE.play(Assets.Sounds.HIT_CRUSH);
 			push(target, hero.pos, 4);
-			target.damage(punch(hero) * 2, this);
+			target.damage(ClassEdge.strike(hero) * 2, this);
 			if (target.isAlive()) Buff.affect(target, Paralysis.class, 2f);
 		} else {
 			Fx.vortex(target.pos, 0x7733AA, 1.2f);
-			target.damage(punch(hero) * 2, this);
+			target.damage(ClassEdge.strike(hero) * 2, this);
 		}
 		Camera.main.shake(3f, 0.25f);
 		finish(hero, power, 1f);
@@ -1007,7 +1008,7 @@ public class Fists extends Item {
 		Sample.INSTANCE.play(Assets.Sounds.HIT_PARRY);
 		Fx.burst(enemy.pos, 0xFFAA33, 20);
 		Camera.main.shake(3f, 0.25f);
-		enemy.damage(boost(Math.round(punch(hero) * FighterTalents.counterMult(hero))), core != null ? core : hero);
+		enemy.damage(Math.round(ClassEdge.strike(hero) * FighterTalents.counterMult(hero)), core != null ? core : hero);
 		if (enemy.isAlive()) push(enemy, hero.pos, 1);
 		return 0;
 	}

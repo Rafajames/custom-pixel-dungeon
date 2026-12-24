@@ -4,6 +4,7 @@ import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Actor;
 import com.qsr.customspd.actors.Char;
+import com.qsr.customspd.actors.hero.Hero;
 import com.qsr.customspd.actors.mobs.npcs.DirectableAlly;
 import com.qsr.customspd.items.scrolls.ScrollOfTeleportation;
 import com.qsr.customspd.scenes.GameScene;
@@ -40,7 +41,7 @@ public class Servant extends DirectableAlly {
 	@Override public String name() { return Tr.t("Skeleton Servant"); }
 	@Override public String description() { return Tr.t("A dead one raised to fight for you."); }
 	@Override public int attackSkill(Char target) { return 10 + 2 * power; }
-	@Override public int damageRoll() { return Random.NormalIntRange(2 + power / 2, 6 + power); }
+	@Override public int damageRoll() { return Random.NormalIntRange(1 + power / 8, 3 + power / 4); }
 	@Override public int drRoll() { return super.drRoll() + Random.NormalIntRange(0, power / 2); }
 
 	/** companheiro permanente do Sino dos Pactos */
@@ -49,6 +50,9 @@ public class Servant extends DirectableAlly {
 		@Override public String name() { return Tr.t("Pact Companion"); }
 		@Override public String description() { return Tr.t("Your faithful ally. Grows stronger along with you."); }
 	}
+
+	/** quantos esqueletos comuns o Necromante segura ao mesmo tempo */
+	public static int max(Hero hero) { return ClassEdge.SKELETONS; }
 
 	public static int count(Class<? extends Servant> type) {
 		int n = 0;

@@ -18,6 +18,7 @@ Notas: [poderes-talentos.md](poderes-talentos.md), [personagens/](personagens/).
 | `WndBowPowers` | Menu de poderes do Besteiro |
 | `WndTome` | Janela do antigo livro de poderes. Sem uso hoje |
 | `Powers` | Habilidades de armadura (coroa) dos personagens novos |
+| `ClassEdge` | Números que deixam os personagens parelhos: parte dos poderes, bônus por nível, limite de esqueletos |
 | `ClassTalents` | Talentos próprios dos personagens novos |
 | `Treasure` | Tesouro próprio de cada personagem (Faixa, Máscara, Sino e outros) |
 | `StartKit` | Itens do começo da partida |
@@ -200,6 +201,7 @@ Não mudam a partida. Nota: [publicacao-ci.md](publicacao-ci.md). As prévias ro
 | `testes/CopyCheck` | Entrega de itens da Cópia do Pacto |
 | `testes/Balance` | Tabela de equilíbrio |
 | `testes/Bancada` | Mede cada arma, armadura e varinha |
+| `testes/Duelo` | Compara a força dos 11 personagens em lutas de verdade. Vitrine `equilibrio` (`duelo.csv`) |
 | `testes/Explorador` | Robô que joga de verdade (`jogador.yml`). Vitrine `jogador:CLASSE` |
 | `testes/Partida` | Simulação dos 137 andares. Vitrine `partida` |
 | `testes/Jogador` | Escolhas do jogador na simulação |

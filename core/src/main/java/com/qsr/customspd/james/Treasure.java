@@ -167,7 +167,7 @@ public abstract class Treasure extends Artifact {
 				Fx.ring(ch.pos, 0xFFFFFF, 2f);
 				Camera.main.shake(6f, 0.5f);
 				Sample.INSTANCE.play(Assets.Sounds.BLAST);
-				ch.damage(Fists.punch(hero) * 5 + 4 * level(), this);
+				ch.damage(ClassEdge.strike(hero) * 5 + 4 * level(), this);
 				if (ch.isAlive()) Buff.prolong(ch, Paralysis.class, 3f);
 				return true;
 			}
