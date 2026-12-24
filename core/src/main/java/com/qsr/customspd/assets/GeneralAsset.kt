@@ -1518,4 +1518,5 @@ enum class GeneralAsset(override val path: String) : Asset {
     NINJA_LOG("sprites/chars/ninja_log.png"),
     SPIRIT_HAWK("sprites/chars/spirit_hawk.png"),
     RED_SENTRY("sprites/chars/red_sentry.png"),
+    HERO_ICON_JAMES_BEAR_TRAP("interfaces/hero_icons/james_bear_trap.png"),
 }

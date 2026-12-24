@@ -735,7 +735,8 @@ public class AutoTest {
 
 		if (Vitrine.ON) {
 			if (frames >= 20) {
-				if (HeroShow.ON) HeroShow.frame(DIR);
+				if (SnareShow.ON) SnareShow.frame(DIR);
+				else if (HeroShow.ON) HeroShow.frame(DIR);
 				else if (TextShow.ON) TextShow.frame();
 				else if (StaffShow.ON) StaffShow.frame(DIR);
 				else if (SpikeShow.ON) SpikeShow.frame(DIR);

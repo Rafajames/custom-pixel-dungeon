@@ -38,16 +38,24 @@ public class Barrier extends ShieldBuff {
 	}
 
 	float partialLostShield;
+	//o maior valor que este escudo já teve (Mago: ver james/Snare)
+	private int peak = 0;
+
+	public boolean whole() {
+		return shielding() >= peak;
+	}
 
 	@Override
 	public void incShield(int amt) {
 		super.incShield(amt);
+		peak = Math.max(peak, shielding());
 		partialLostShield = 0;
 	}
 
 	@Override
 	public void setShield(int shield) {
 		super.setShield(shield);
+		if (shielding() == shield) peak = shield;
 		if (shielding() == shield) partialLostShield = 0;
 	}
 
@@ -99,17 +107,19 @@ public class Barrier extends ShieldBuff {
 		return Messages.get(this, "desc", shielding());
 	}
 
-	private static final String PARTIAL_LOST_SHIELD = "partial_lost_shield";
+	private static final String PARTIAL_LOST_SHIELD = "partial_lost_shield", PEAK = "peak";
 
 	@Override
 	public void storeInBundle(Bundle bundle) {
 		super.storeInBundle(bundle);
 		bundle.put(PARTIAL_LOST_SHIELD, partialLostShield);
+		bundle.put(PEAK, peak);
 	}
 
 	@Override
 	public void restoreFromBundle(Bundle bundle) {
 		super.restoreFromBundle(bundle);
 		partialLostShield = bundle.getFloat(PARTIAL_LOST_SHIELD);
+		peak = bundle.getInt(PEAK);
 	}
 }

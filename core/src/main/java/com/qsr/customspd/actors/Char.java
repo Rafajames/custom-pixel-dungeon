@@ -475,7 +475,10 @@ public abstract class Char extends Actor {
 				effectiveDamage = Math.max(effectiveDamage, enemy.HT * 100);
 			}
 
+			//escudo do Mago: segura o golpe e passa para quem bateu
+			int snare = com.qsr.customspd.james.Snare.shielded(this, enemy);
 			enemy.damage( effectiveDamage, this );
+			com.qsr.customspd.james.Snare.pass(this, enemy, snare);
 
 			if (buff(FireImbue.class) != null)  buff(FireImbue.class).proc(enemy);
 			if (buff(FrostImbue.class) != null) buff(FrostImbue.class).proc(enemy);
@@ -514,6 +517,7 @@ public abstract class Char extends Actor {
 			enemy.sprite.flash();
 			if (this == Dungeon.hero && visibleFight) com.qsr.customspd.james.Fx.impact(enemy, effectiveDamage);
 			if (this == Dungeon.hero) com.qsr.customspd.james.Fists.onHit(Dungeon.hero, enemy);
+			if (this == Dungeon.hero) com.qsr.customspd.james.Snare.onBlow(Dungeon.hero, enemy);
 
 			if (!enemy.isAlive() && visibleFight) {
 				if (enemy == Dungeon.hero) {

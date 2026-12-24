@@ -1,5 +1,13 @@
 # Changelog
 
+## Quem luta de longe prende quem encosta
+
+- Caçadora: banha com veneno a arma de perto. Cada golpe tem 25% de chance de paralisar o inimigo por 3 turnos.
+- Druida: na forma normal, cada golpe de perto tem 25% de chance de fazer subir vinhas que prendem o inimigo por 3 turnos. Transformada, não.
+- Mago: com o talento Barreira de Apoio ou Bateria de Escudo, o escudo passa para quem bate nele de perto e prende o inimigo por 3 turnos, ou 5 se o escudo ainda estava inteiro.
+- Besteiro: com um inimigo colado, o botão de ação acende. Ele pula uma casa para trás e deixa uma armadilha de urso, que prende quem pisar por 3 turnos. Volta depois de 15 turnos.
+- Vale também nos chefes. Depois de se soltar, o inimigo fica 5 turnos sem poder ser preso de novo.
+
 ## Dano pela medida do Shattered
 
 - A força de todos foi medida de novo, agora com os talentos, e comparada com a do Shattered original. No nível 30 os 11 personagens ficam perto do herói mais forte do original.
