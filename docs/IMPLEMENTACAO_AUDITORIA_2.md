@@ -1,8 +1,8 @@
 # Implementação da segunda auditoria: registro oficial
 
-Atualizado na Conversa 01 (23/12/2026, horário de Manaus). Toda conversa lê este arquivo no começo e o atualiza no fim.
+Atualizado na Conversa 02 (23/12/2026, horário de Manaus). Toda conversa lê este arquivo no começo e o atualiza no fim.
 
-**Situação em uma linha:** A1 implementada e testada e aprovada para o `main`; falta o celular do James. Próxima: Conversa 02 (A2 e A3).
+**Situação em uma linha:** A1, A2 e A3 prontas, com ok do James para o `main`; falta o teste geral e o celular dele. Próxima: Conversa 03 (A4).
 
 ## 1. Objetivo geral
 
@@ -47,8 +47,8 @@ em passos pequenos, com teste antes e depois.
 |---|---|---|---|
 | 00 | Planejamento | | **Concluída** |
 | 01 | A1 Salvamento seguro | | **Aprovada para o `main`.** Falta o celular |
-| 02 | A2 Entrega da cópia; A3 Busca de caminho | 01, para a ordem ficar rastreável | **Próxima** |
-| 03 | A4 Robô e relatórios | A1 (usa o mesmo aviso de turno parado) | Pendente |
+| 02 | A2 Entrega da cópia; A3 Busca de caminho | 01 | **Prontas e aprovadas para o `main`.** Falta o teste geral |
+| 03 | A4 Robô e relatórios | A1 (`Actor.holdTurns` já existe) | **Próxima** |
 | 04 | A5 Varinha de gelo; A6 Testes que medem | A1, A2 e A3, que viram testes fixos | Pendente |
 | 05 | B1 Publicar só com tudo verde; B2 Proteger o `main` | A5. B2 só depois de B1 validada | Pendente |
 | 06 | C1 Documentação e índice | Melhor depois de B1, para descrever a trava real | Pendente |
@@ -84,6 +84,7 @@ Se a Conversa 04 crescer, separar: primeiro A5, depois A6 com um assunto por bra
 |---|---|---|---|
 | 00 | `claude/project-thread-rxqm8w` | Só documentos: este, `docs/transferencias/` e os índices | Ver `git log origin/main..` no branch |
 | 01 | `claude/project-thread-qxl8ox`, a partir do anterior | Jogo: `actors/Actor.java`, `scenes/GameScene.java`, `windows/WndGame.java`. Testes: `james/testes/SaveCheck.java` (novo), `james/testes/AutoTest.java` (1 linha), `HoldTurnsTest.kt` (novo) | Ver `git log origin/claude/project-thread-rxqm8w..` no branch |
+| 02 | `claude/project-thread-7lb3ux`, a partir do anterior | Jogo: `james/PactCopy.java` (1 linha), `SPD-classes/.../PathFinder.java` (1 condição). Testes: `james/testes/CopyCheck.java` e `PathFinderTest.kt` (novos), `AutoTest.java` (1 linha) | "A2: ..." e "A3: ...", separados para dar para desfazer um só |
 
 ## 10 e 11. Testes
 
@@ -97,6 +98,11 @@ Se a Conversa 04 crescer, separar: primeiro A5, depois A6 com um assunto por bra
 | 01 | "Menu principal" e Continuar, 160 vezes (126 com o turno andando) | 160 iguais, 17.609 coisas comparadas |
 | 01 | Fechar o programa no meio do turno e abrir de novo, 3 vezes | 3 iguais |
 | 01 | Teste rápido do jogo e `HoldTurnsTest` | Ver [ETAPA_A1](transferencias/ETAPA_A1.md) |
+| 02 | As 5 situações da entrega, sem conserto, com A2, com A3 e com as duas | Sem conserto: 5 de 5 fecham o jogo. Com A2: 5 de 5 passam |
+| 02 | Entregas repetidas com conferência de cada item | Sem conserto fecha em até 36 entregas. Com A2: 1.678 entregas, 0 item sumido ou dobrado |
+| 02 | 100.000 buscas em 4.000 mapas, antes e depois | Caminhos idênticos |
+| 02 | Tabela trocada no meio da busca | Antes: não termina. Depois: mais de 126.000 buscas por ensaio, todas terminam, nenhuma atravessa parede, memória estável |
+| 02 | Robô com o Invocador, 3 partidas de 4 minutos | 44 entregas, 0 queda |
 
 Os números da auditoria (1.800 saídas, 3.167 testes da varinha e outros) foram medidos em cópias, por outra conversa. Aqui não foram repetidos.
 
@@ -112,6 +118,13 @@ Achados da Conversa 00, **lendo o código**. Nenhum foi reproduzido ainda.
 6. **A gravação são dois arquivos** (herói e andar). Cada um é trocado com cópia temporária, mas o par não. Se o Android encerrar o jogo entre os dois, um item pode sumir ou dobrar. É um caso diferente do A1: registrar e avaliar, sem ampliar a etapa por conta própria.
 7. **A A2 diminui a brecha, mas sobra um instante** entre `ready()` e `h.busy()`. A Conversa 02 deve medir e dizer se importa.
 8. **Falha de download continua acontecendo.** Em 23/12, às 22:08, o teste de `368760b` ficou vermelho por erro 429 do servidor, não pelo jogo. A B1 precisa tratar isso, ou vai barrar versão boa.
+
+### Respostas da Conversa 02
+
+- **Item 7, o instante que sobra: não precisa de conserto agora.** Dura cerca de 0,05 milésimo de segundo (pior: 5). A cópia consegue começar um passo nele quando o herói chega andando, mas em nenhuma das entregas medidas isso perdeu item ou fechou o jogo, nem alargando o instante para 20 milésimos. Fechar de vez exigiria mexer em `Hero.actInteract`.
+- **A parada sugerida para a A3 não bastava.** Só com `mins == s`, 720 de 137.017 buscas (0,5%) devolveram caminho por dentro de parede, quando a outra linha usava um mapa com outras paredes. A condição final também recusa casa bloqueada.
+- **Novo, não corrigido: a montagem da tabela também pode fechar o jogo.** Com as duas linhas montando a tabela ao mesmo tempo, a fila estoura (`ArrayIndexOutOfBoundsException` em `buildDistanceMap`). No ensaio extremo, em 4% das buscas. Nunca visto numa partida. A A2 tira o caso mais comum. Avaliar junto com a A7.
+- **`claude/project-thread-8bbwr3`:** a cópia de listas em `Item.java` não faz mais falta para a entrega (a A2 trata a causa). A espera maior pelo Maven fica para a Conversa 03. A falha daquele branch foi o robô com o Invocador que não chegou ao fim em 17 minutos; o motivo não aparece no registro que deu para ler.
 
 ### Respostas da Conversa 01
 
@@ -132,6 +145,16 @@ Achados da Conversa 00, **lendo o código**. Nenhum foi reproduzido ainda.
 - Conferir o jogo nas 3 versões mais novas do Android. O mínimo 4.4 continua.
 - **A chave de assinatura fica como está** (23/12). A B3 saiu do plano; não propor de novo. A B1 continua conferindo se o APK saiu com a chave atual.
 - Não dividir `james/`, `StaffSpecial` nem `BossKinds`; não apagar poderes nem `services`.
+- **Publicar sem perguntar a cada etapa** (23/12, por voz): cada etapa vai ao `main` quando passar nos testes. Consultar só se algo ameaçar mods, assinatura ou publicação, ou se só ele puder resolver.
+- **Testes rápidos do mais importante em cada etapa** (23/12, por voz); o teste longo é um só, geral, na revisão dele em 24/12. Lista abaixo.
+- **A partida atual dele pode se perder** (23/12, por voz). Isso não autoriza estragar a gravação: ela continua tendo teste.
+
+### Para o teste geral de 24/12
+
+- A1: sair e voltar no celular (Poco F3), no meio de luta, com Home, tela bloqueada e Menu principal.
+- A2: 6 partidas longas do Invocador (15 minutos ou mais) sem queda; no celular, pegar itens com a cópia várias vezes.
+- A3: partida longa com muitos inimigos; procurar em `erros.txt` por `buildDistanceMap`.
+- Cada conversa seguinte acrescenta aqui o que deixou de testar.
 
 ## 14. Decisões pendentes
 
@@ -151,5 +174,5 @@ Achados da Conversa 00, **lendo o código**. Nenhum foi reproduzido ainda.
 
 ## 16. Próxima etapa
 
-Conversa 02, A2 e A3. Texto pronto para copiar: [PROMPT_CONVERSA_02.md](transferencias/PROMPT_CONVERSA_02.md).
-Transferências: [ETAPA_00.md](transferencias/ETAPA_00.md), [ETAPA_A1.md](transferencias/ETAPA_A1.md).
+Conversa 03, A4. Texto pronto para copiar: [PROMPT_CONVERSA_03.md](transferencias/PROMPT_CONVERSA_03.md).
+Transferências: [ETAPA_00.md](transferencias/ETAPA_00.md), [ETAPA_A1.md](transferencias/ETAPA_A1.md), [ETAPA_A2_A3.md](transferencias/ETAPA_A2_A3.md).

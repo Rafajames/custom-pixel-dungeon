@@ -1,5 +1,10 @@
 # Changelog
 
+## Cópia do Invocador e travamentos
+
+- Receber os itens da Cópia do Pacto não fecha mais o jogo nem perde item, mesmo se você tocar na tela na mesma hora.
+- Corrigido um travamento em que um inimigo procurava caminho para sempre, até o jogo fechar.
+
 ## Salvamento mais seguro
 
 - Sair do jogo no meio de um turno não perde mais itens nem a partida. Vale para o botão Home, a tela bloqueada, o Menu principal e a janela fechada no computador.

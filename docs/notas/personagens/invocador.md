@@ -8,6 +8,8 @@
 - Itens da cópia (James): usa só poção de cura e de velocidade; **nunca** força nem melhoria (vão
   para o herói); equipa arma/armadura melhor; carrega o resto e entrega quando o herói toca nela;
   ao morrer deixa tudo no chão; abre portas e baús com as chaves dela; não faz missões.
+- Na entrega (`PactCopy.interact`) o herói fica ocupado desde a primeira linha (`h.busy()`). Não tirar: sem isso o jogo
+  fecha ou perde item. O `CopyCheck` do teste rápido confere.
 
 ## Falta (crítica de 15/12)
 - Aliados demais sem ligação (Cópia, Companheiro do Sino com desenho de Gnoll, Legião da armadura).
