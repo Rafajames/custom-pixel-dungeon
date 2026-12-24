@@ -10,7 +10,7 @@ Projeto: Custom Pixel Dungeon, repositório `Rafajames/custom-pixel-dungeon`. Fa
 
 **Estado atual**
 
-- `main` em `06ce190`, sem nada da implementação. Confira se mudou.
+- `main` em `1864155` (Tiro Espiritual da Caçadora), sem nada da implementação. Já está juntado ao branch da A1. Confira se mudou.
 - A A1 está pronta no branch `claude/project-thread-qxl8ox`, fora do `main`, esperando o celular e o ok do James. Crie o seu branch a partir dele. Se o `main` tiver avançado, junte-o ao seu branch.
 
 **Leia antes, nesta ordem**
@@ -45,7 +45,7 @@ Projeto: Custom Pixel Dungeon, repositório `Rafajames/custom-pixel-dungeon`. Fa
 **Limites**
 
 - Sem junção no `main`, publicação ou mudança de assinatura sem ok explícito do James.
-- Não mexer em `claude/project-thread-5kgllc` nem juntar `claude/project-thread-8bbwr3` (trata o sintoma da A2, avaliar na Conversa 03).
+- Não juntar `claude/project-thread-8bbwr3` (trata o sintoma da A2, avaliar na Conversa 03).
 - Não mudar equilíbrio, nomes de classe nem formato da gravação.
 - Responder ao James em português simples, sem código.
 

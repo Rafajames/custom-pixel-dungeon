@@ -17,7 +17,7 @@ em passos pequenos, com teste antes e depois.
 
 ## 3. Commit inicial
 
-`main` = `06ce190fb80a52f30ae1d4c17fc272eb8406ea55`, o mesmo da auditoria. Não há commit posterior no `main`.
+`main` = `06ce190fb80a52f30ae1d4c17fc272eb8406ea55`, o mesmo da auditoria. Durante a Conversa 01 o `main` avançou para `1864155` (Tiro Espiritual), já juntado ao branch da A1.
 
 ## 4. Estado do projeto na Conversa 00
 

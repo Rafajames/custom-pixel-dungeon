@@ -56,7 +56,8 @@ Feitos no computador (Linux, versão de PC), com o robô acelerado e a gravaçã
 - **Turno longo forçado** (2,5 s): 91 saídas passaram do limite. Nenhuma mudou os arquivos. Pior saída: 1,6 segundo.
 - **"Menu principal" e Continuar:** 160 vezes, 126 com o turno andando e 32 em animação. Itens, equipamentos, criaturas, efeitos, vida, posição e ouro iguais nas 160 (17.609 coisas).
 - **Fechar o programa no meio do turno e abrir outro processo:** 3 vezes, 3 iguais. É pouco: serve para confirmar o caminho, não para medir taxa.
-- **Teste rápido do jogo:** 233 OK, 0 FALHA.
+- **Teste rápido do jogo:** 234 OK, 0 FALHA.
+- **GitHub:** testes de regra, APK de teste e teste rápido verdes em `f00e42d`. Depois disso o `main` avançou (Tiro Espiritual, `1864155`) e foi juntado a este branch; os números acima são de antes dessa junção.
 - **Testes permanentes:** `HoldTurnsTest` (3 testes, rodam antes de montar o APK) e `SaveCheck` (4 checagens no teste rápido). No código antigo, 2 das 4 checagens do `SaveCheck` ficam vermelhas, como deviam.
 
 ## O que continua em aberto
