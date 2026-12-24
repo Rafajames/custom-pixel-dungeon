@@ -79,7 +79,15 @@ public class Duelo {
 			this.sub = sub;
 			this.powers = powers;
 		}
+		/** aliados já de pé no começo: companheiro do Sino, Cavaleiro de Osso e cópia */
+		boolean pet, knight, copy;
 		Style servants(int n) { servants = n; return this; }
+		Style allies(boolean knight, boolean copy) {
+			pet = true;
+			this.knight = knight;
+			this.copy = copy;
+			return this;
+		}
 	}
 
 	private static final ArrayList<Style> STYLES = new ArrayList<>();
@@ -88,7 +96,14 @@ public class Duelo {
 		STYLES.add(new Style(name, cls, sub, powers));
 	}
 
+	/** JAMES_CLASSE mede só uma classe */
 	private static void build() {
+		all();
+		String only = System.getenv("JAMES_CLASSE");
+		if (only != null && !only.isEmpty()) for (Style s : STYLES.toArray(new Style[0])) if (!s.cls.name().equals(only)) STYLES.remove(s);
+	}
+
+	private static void all() {
 		HeroSubClass none = HeroSubClass.NONE;
 		add("golpe", HeroClass.WARRIOR, none);
 		add("gladiador", HeroClass.WARRIOR, HeroSubClass.GLADIATOR);
@@ -114,6 +129,10 @@ public class Duelo {
 		add("golpe", HeroClass.SUMMONER, none);
 		add("copia e onda", HeroClass.SUMMONER, none, 9, 4);
 		add("exercito e onda", HeroClass.SUMMONER, HeroSubClass.DOPPELGANGER, 10, 4);
+		STYLES.add(new Style("copia e companheiro", HeroClass.SUMMONER, none, 9, 4).allies(false, true));
+		STYLES.add(new Style("3 copias e companheiro", HeroClass.SUMMONER, HeroSubClass.DOPPELGANGER, 10, 4).allies(false, false));
+		STYLES.add(new Style("cavaleiro copia e companheiro", HeroClass.SUMMONER, HeroSubClass.NECROMANCER, 34, 28).allies(true, true));
+		STYLES.add(new Style("cavaleiro esqueleto e companheiro", HeroClass.SUMMONER, HeroSubClass.NECROMANCER, 34, 28).servants(1).allies(true, false));
 		add("cavaleiro", HeroClass.SUMMONER, HeroSubClass.NECROMANCER, Fists.KNIGHT, 34, 28);
 		STYLES.add(new Style("sem esqueleto", HeroClass.SUMMONER, HeroSubClass.NECROMANCER, 34, 28));
 		STYLES.add(new Style("3 esqueletos", HeroClass.SUMMONER, HeroSubClass.NECROMANCER, 34, 28).servants(3));
@@ -285,9 +304,12 @@ public class Duelo {
 			targets.add(t);
 		}
 		int raise = s.servants < 0 ? 99 : s.servants;
-		for (int i = 0; i < raise && Servant.count(Servant.class) < Servant.max(hero); i++) {
+		for (int i = 0; i < raise && !Servant.full(); i++) {
 			if (!Servant.raise(new Servant(), 0)) break;
 		}
+		if (s.pet) Servant.raise(new Servant.Companion(), stage[2]);
+		if (s.knight) KnightServant.summon();
+		if (s.copy) PactCopy.create(hero, 1);
 		if (s.sub == HeroSubClass.FLAMELORD) hero.upgradeTalent(Talent.SC_FLAMELORD_2);
 		if (s.sub == ElementalForm.SUBCLASS) PowerCheck.form(hero, 0);
 		Dungeon.observe();

@@ -106,6 +106,17 @@ public class PactCopy extends DirectableAlly {
 		if (count >= MAX && oldest != null) oldest.die(null);
 	}
 
+	/** há alguma cópia viva neste andar? enquanto houver, não dá para invocar outra (James, 24/12) */
+	static boolean anyAlive() {
+		return count() > 0;
+	}
+
+	static int count() {
+		int n = 0;
+		for (Mob m : Dungeon.level.mobs) if (m instanceof PactCopy && m.isAlive()) n++;
+		return n;
+	}
+
 	private Hero hero() {
 		return Dungeon.hero;
 	}
@@ -123,11 +134,10 @@ public class PactCopy extends DirectableAlly {
 
 	@Override
 	public int damageRoll() {
-		//com arma própria bate com ela inteira; sem arma, copia a do herói com 70% do dano
-		if (weapon != null) return weapon.damageRoll(this);
+		//bate com a arma que achou ou, sem ela, com a do herói
 		Hero h = hero();
-		int dmg = h.belongings.weapon() != null ? h.belongings.weapon().damageRoll(this) : h.damageRoll();
-		return Math.max(1, Math.round(dmg * 0.7f));
+		int dmg = weapon != null ? weapon.damageRoll(this) : h.belongings.weapon() != null ? h.belongings.weapon().damageRoll(this) : h.damageRoll();
+		return Math.max(1, Math.round(dmg * ClassEdge.COPY));
 	}
 
 	@Override
@@ -345,10 +355,10 @@ public class PactCopy extends DirectableAlly {
 		return (w.min() + w.max()) / 2f;
 	}
 
-	/** dano médio que ela tira da arma do herói (70%) */
+	/** dano médio da arma do herói, para comparar com a que ela achou */
 	private float heroAverage() {
 		Hero h = hero();
-		if (h.belongings.weapon() instanceof MeleeWeapon) return average((MeleeWeapon) h.belongings.weapon()) * 0.7f;
+		if (h.belongings.weapon() instanceof MeleeWeapon) return average((MeleeWeapon) h.belongings.weapon());
 		return 2;
 	}
 

@@ -16,8 +16,11 @@ public class ClassEdge {
 	public static final float AURA = 1.25f;
 	/** tiros de poder do Besteiro e a torre batem 55% do virote comum */
 	public static final float BOLT_POWER = 0.55f;
-	/** esqueletos do Necromante de pé ao mesmo tempo */
-	public static final int SKELETONS = 3;
+	/** aliados que o Necromante mantém ao mesmo tempo: esqueletos, Cavaleiro, cópia e companheiro do Sino juntos */
+	public static final int NECRO_ALLIES = 3;
+
+	/** a Cópia do Pacto bate 80% do herói (James, 24/12), com a arma dele ou com a que ela achou */
+	public static final float COPY = 0.8f;
 
 	/** bônus de dano por nível das classes que ficavam para trás; as outras não têm */
 	private static int percentPerLevel(HeroClass cls) {

@@ -248,7 +248,11 @@ class PowerCheck {
 					+ (ally == null ? " semAliado" : (ally.HP < ally.HT ? " aliado=" + ally.HP : "") + lasts(ally, Adrenaline.class, 20));
 		});
 		add(27, m, HeroSubClass.NECROMANCER, 35).also(h -> allies(Servant.class, 1, 12 + 5 * LEVEL));
-		add(Fists.KNIGHT, m, HeroSubClass.NECROMANCER, 100).also(h -> allies(KnightServant.class, 1, 30 + 5 * LEVEL));
+		add(Fists.KNIGHT, m, HeroSubClass.NECROMANCER, 100).before(h -> {
+			//com 3 esqueletos, o Cavaleiro toma o lugar de um
+			for (int i = 0; i < 3; i++) Servant.raise(new Servant(), 0);
+		}).also(h -> allies(KnightServant.class, 1, 30 + 5 * LEVEL)
+				+ (Servant.count(Servant.class) == 2 && Servant.full() ? "" : " esqueletos=" + Servant.count(Servant.class)));
 		add(28, m, HeroSubClass.NECROMANCER, 25).at(3, 0).safe(3, 1).aim(3).dmg((3 + LEVEL / 2) * NECRO, (8 + LEVEL) * NECRO, 1)
 				.also(h -> healed(h, Math.round(total() / NECRO / 2)));
 		add(30, m, HeroSubClass.NECROMANCER, 30).at(3, 0, 4, 1).safe(5, 0).aim(3).buff(Weakness.class, 10)
@@ -260,7 +264,16 @@ class PowerCheck {
 			PactCopy.create(h, 1);
 			swapTo = first(PactCopy.class).pos;
 		}).also(h -> h.pos == swapTo ? "" : " naoTrocou");
-		add(10, m, HeroSubClass.DOPPELGANGER, 80).also(h -> allies(PactCopy.class, 3, HT * 30 / 100));
+		add(10, m, HeroSubClass.DOPPELGANGER, 80).also(h -> {
+			//com cópia viva, invocar de novo é recusado e não gasta energia
+			int energy = Fists.of(h).energy();
+			Fists.of(h).gain(100);
+			int full = Fists.of(h).energy();
+			Fists.of(h).cast(h, 9, h.pos);
+			boolean refused = Fists.of(h).energy() == full;
+			Fists.of(h).gain(energy - full);
+			return allies(PactCopy.class, 3, HT * 30 / 100) + (refused ? "" : " invocouComCopiaViva");
+		});
 
 		//Druida Elemental
 		add(38, d, ElementalForm.SUBCLASS, 25).at(3, 0, 3, 2).safe(4, 0).aim(3).punch(.5f).buff(Burning.class, -1)

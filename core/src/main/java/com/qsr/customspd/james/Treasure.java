@@ -334,6 +334,10 @@ public abstract class Treasure extends Artifact {
 					return true;
 				}
 			}
+			if (hero.subClass == HeroSubClass.NECROMANCER && Servant.full()) {
+				GLog.w(Tr.t("You already have too many servants."));
+				return false;
+			}
 			if (Servant.raise(new Servant.Companion(), 2 * level())) return true;
 			GLog.w(Tr.t("There is no room next to you."));
 			return false;

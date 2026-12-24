@@ -52,6 +52,14 @@ import java.util.HashSet;
 public final class SummonerPowers {
 
 	static boolean summon(Hero hero, int amount){
+		if (PactCopy.anyAlive()){
+			GLog.w(Tr.t("Your copy is still alive. You can summon again when it falls."));
+			return false;
+		}
+		if (hero.subClass == HeroSubClass.NECROMANCER && Servant.full()){
+			GLog.w(Tr.t("You already have too many servants."));
+			return false;
+		}
 		int made = PactCopy.create(hero, amount);
 		if (made == 0) GLog.w(Tr.t("There is no room to summon."));
 		return made > 0;
@@ -92,11 +100,13 @@ public final class SummonerPowers {
 			GLog.w(Tr.t("Your Bone Knight is still standing."));
 			return;
 		}
+		boolean full = Servant.full();
 		KnightServant knight = KnightServant.summon();
 		if (knight == null){
 			GLog.w(Tr.t("There is no room next to you."));
 			return;
 		}
+		if (full) Servant.makeRoom();
 		cast(core, hero, KNIGHT, SoulFx.NECRO, knight.sprite);
 	}
 

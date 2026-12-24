@@ -4,7 +4,7 @@ import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Actor;
 import com.qsr.customspd.actors.Char;
-import com.qsr.customspd.actors.hero.Hero;
+import com.qsr.customspd.actors.mobs.Mob;
 import com.qsr.customspd.actors.mobs.npcs.DirectableAlly;
 import com.qsr.customspd.items.scrolls.ScrollOfTeleportation;
 import com.qsr.customspd.scenes.GameScene;
@@ -51,8 +51,21 @@ public class Servant extends DirectableAlly {
 		@Override public String description() { return Tr.t("Your faithful ally. Grows stronger along with you."); }
 	}
 
-	/** quantos esqueletos comuns o Necromante segura ao mesmo tempo */
-	public static int max(Hero hero) { return ClassEdge.SKELETONS; }
+	/** o Necromante já tem todos os aliados que consegue manter? */
+	public static boolean full() {
+		return count(Servant.class) + count(KnightServant.class) + count(Companion.class) + PactCopy.count() >= ClassEdge.NECRO_ALLIES;
+	}
+
+	/** o Cavaleiro toma o lugar de um esqueleto quando já há aliados demais */
+	static void makeRoom() {
+		if (!full()) return;
+		for (Mob mob : Dungeon.level.mobs.toArray(new Mob[0])) {
+			if (mob.getClass() == Servant.class) {
+				mob.die(null);
+				return;
+			}
+		}
+	}
 
 	public static int count(Class<? extends Servant> type) {
 		int n = 0;

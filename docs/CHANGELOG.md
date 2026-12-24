@@ -1,5 +1,12 @@
 # Changelog
 
+## Cópia do Invocador
+
+- A Cópia do Pacto causa 80% do dano do herói (era 70%), também quando usa uma arma que achou.
+- Só dá para invocar outra cópia, ou o Exército, quando nenhuma cópia está viva. A tentativa não gasta energia.
+- O Necromante mantém até 3 aliados no total: esqueletos, Cavaleiro de Osso, cópia e companheiro do Sino. Com 3 de pé, o Cavaleiro toma o lugar de um esqueleto.
+- O companheiro do Sino também causa menos dano, junto com os esqueletos.
+
 ## Personagens parelhos
 
 - A força dos 11 personagens foi medida em lutas de verdade e ficou muito mais próxima. O Clérigo não mudou e serviu de régua.

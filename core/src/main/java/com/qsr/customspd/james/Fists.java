@@ -75,7 +75,7 @@ public class Fists extends Item {
 			Tr.n("A lightning bolt that hits the target and nearby enemies."), Tr.n("Hurls an adjacent enemy away and paralyzes it."),
 			Tr.n("A wave around you: pushes and hurts everyone nearby."), Tr.n("Appear next to the enemy and attack."),
 			Tr.n("A beam of energy in a straight line, with enormous damage."), Tr.n("A ranged slash that hits everything in its path."),
-			Tr.n("More damage and speed for 15 turns."), Tr.n("Summons a copy of yourself that explores, fights, picks up items and changes floors with you."), Tr.n("Summons three copies of yourself (each with less health)."),
+			Tr.n("More damage and speed for 15 turns."), Tr.n("Summons a copy of yourself that explores, fights, picks up items and changes floors with you. It deals 80% of your damage. You can only summon when no copy is alive."), Tr.n("Summons three copies of yourself (each with less health). You can only summon when no copy is alive."),
 			Tr.n("A strike that freezes an adjacent enemy."),
 			Tr.n("Meteors fall on the chosen area."), Tr.n("Pulls enemies to one point and hurts them."), Tr.n("Freezes the enemies around you."),
 			Tr.n("A ranged shot of light that stuns the enemy."), Tr.n("Your weapon deals extra holy damage for 50 turns."),
@@ -84,7 +84,7 @@ public class Fists extends Item {
 			Tr.n("All visible enemies take damage and are paralyzed."), Tr.n("A sure and stronger hit on an adjacent enemy."),
 			Tr.n("Heals you."),
 			Tr.n("Lightning strikes every visible enemy."), Tr.n("Your skin hardens: less damage for 30 turns and a shield."),
-			Tr.n("Raises a skeleton to fight for you."), Tr.n("Steals the life of a visible enemy. The damage grows with your weapon."),
+			Tr.n("Raises a skeleton to fight for you. You can keep up to 3 allies: skeletons, the Bone Knight, your copy and the companion of the Bell."), Tr.n("Steals the life of a visible enemy. The damage grows with your weapon."),
 			Tr.n("A servant explodes and wounds everyone around it."), Tr.n("The enemy and those next to it deal less damage and take more."),
 			Tr.n("A bolt that pierces everything in its path."), Tr.n("You become invisible and gain a shield."),
 			Tr.n("Heals you, strengthens your allies and blesses your weapon."), Tr.n("Reaps all visible enemies and restores health."),
@@ -102,7 +102,7 @@ public class Fists extends Item {
 			Tr.n("Become a wolf: move 2 tiles per turn and attack with bites. As a wolf, with full energy, tap this button again to howl: every enemy in sight is hurt and flees in dread."),
 			Tr.n("Become a bear, standing up: take less damage, strike 25% harder with your claws and push the enemy back. You gain a shield when you change. As a bear, with full energy, tap this button again to slam the ground: every enemy within 2 tiles is hurt, pushed back and stunned."),
 			Tr.n("Become a bird: fly over traps, water and chasms and dodge more. Deals 30% less damage. As a bird, with full energy, tap this button again to dive in a straight line up to 8 tiles: every enemy in the way is hurt, and you land at the end."),
-			Tr.n("The Necromancer's special: souls rise from the ground and raise a Bone Knight, much stronger than a skeleton. He follows you between floors. Only one at a time."),
+			Tr.n("The Necromancer's special: souls rise from the ground and raise a Bone Knight, much stronger than a skeleton. He follows you between floors. Only one at a time. If you already have 3 allies, he takes the place of a skeleton."),
 			Tr.n("Trade places with one of your copies that you can see."),
 			Tr.n("Lava spikes rise from the ground in a line toward a spot up to 8 tiles away and hurt every enemy around it with huge damage. Only in fire form, and only with full energy."),
 			Tr.n("A jet of frost opens in a cone up to 5 tiles long. It hurts every enemy inside and freezes them all for 6 turns. Only in ice form, and only with full energy."),
@@ -679,7 +679,7 @@ public class Fists extends Item {
 				}
 			});
 		} else if (power == 27){
-			if (Servant.count(Servant.class) >= Servant.max(hero)) GLog.w(Tr.t("You already have too many servants."));
+			if (Servant.full()) GLog.w(Tr.t("You already have too many servants."));
 			else if (Servant.raise(new Servant(), 0)) finish(hero, power, 1f);
 			else GLog.w(Tr.t("There is no room next to you."));
 		} else if (power == 29){
