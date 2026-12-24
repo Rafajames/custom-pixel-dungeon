@@ -128,6 +128,7 @@ Achados da Conversa 00, **lendo o código**. Nenhum foi reproduzido ainda.
 - Não aceitar espera que salva com o turno ainda ativo.
 - O custo mínimo de qualquer poder é 1 de energia. Na E1 muda o texto, não o valor.
 - D1 e E1 precisam de prévia aprovada.
+- Celular do James: Poco F3, com a versão mais nova que ele recebeu. O último Android oficial do modelo é o 13, segundo sites de tecnologia; o número no aparelho não foi conferido. Incluir o Android 13 nos testes, mesmo fora das 3 versões mais novas.
 - Conferir o jogo nas 3 versões mais novas do Android. O mínimo 4.4 continua.
 - Não dividir `james/`, `StaffSpecial` nem `BossKinds`; não apagar poderes nem `services`.
 
@@ -135,7 +136,6 @@ Achados da Conversa 00, **lendo o código**. Nenhum foi reproduzido ainda.
 
 | Decisão | Quando | Recomendação |
 |---|---|---|
-| Qual é o celular e a versão do Android? | Para validar a A1 | Só informar |
 | Como validar a A1 no celular, já que o James não quer baixar APK de teste? | Agora | Depois dos testes, juntar no `main` com o ok dele e conferir no jogo normal |
 | Ligar a proteção do `main` (B2) | Conversa 05 | Sim, depois da B1 |
 | O jogo vai para outras pessoas? | Antes da Conversa 09 | Se sim, adiantar a B3 |

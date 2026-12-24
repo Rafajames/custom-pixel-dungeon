@@ -51,7 +51,6 @@ Projeto: Custom Pixel Dungeon, repositório `Rafajames/custom-pixel-dungeon`. Fa
 
 **Pendências do James**
 
-- Qual é o celular e a versão do Android.
 - Ok para juntar a A1 no `main` e conferir no jogo normal.
 - Se o risco dos dois arquivos de gravação vira uma etapa (seção 12, item 6).
 
