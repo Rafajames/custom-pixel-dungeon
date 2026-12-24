@@ -86,7 +86,7 @@ class PowerTableTest {
     private val texts = """
         A flaming punch on | Five quick strikes on | A lightning bolt that | Hurls an adjacent enemy |
         A wave around you: | Appear next to the | A beam of energy | A ranged slash that |
-        More damage and speed | Summons a copy of | Summons three copies of | A strike that freezes |
+        More damage and speed | Summons a copy of | Summons two copies of | A strike that freezes |
         Meteors fall on the | Pulls enemies to one | Freezes the enemies around | A ranged shot of |
         Your weapon deals extra | You take less damage | Reveals whether an item | Creates a shield that |
         A ranged ray of | Removes harmful effects from | All visible enemies take | A sure and stronger |

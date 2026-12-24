@@ -3,7 +3,7 @@
 ## Pronto (main)
 - Poderes no menu do **Sino dos Pactos**, liberados por nível.
 - **Cópia do Pacto** (`PactCopy.java`): cópia do herói com aura verde girando; Invocar Aliado = 1
-  (50% da vida), Exército = 3 (30%); máx. 3. Bate 80% do herói e só dá para invocar sem cópia viva (James, 24/12). Explora sozinha (anda em tempo real), o herói vê o que
+  (50% da vida), Exército = 2 (30%); máx. 2 (James, 24/12: "3 fica muito roubado"). Bate 80% do herói e só dá para invocar sem cópia viva (James, 24/12). Explora sozinha (anda em tempo real), o herói vê o que
   ela vê, luta, pega e usa itens.
 - Itens da cópia (James): usa só poção de cura e de velocidade; **nunca** força nem melhoria (vão
   para o herói); equipa arma/armadura melhor; carrega o resto e entrega quando o herói toca nela;
@@ -28,7 +28,7 @@
   No lugar de Comandante e Ocultista entraram **Necromante** e **Doppelgänger**.
 - **Necromante:** poderes do Invocador + Erguer Mortos, Dreno, Maldição, Explosão de Ossos e Ceifa, e as habilidades de
   armadura dele. **Especial só dela:** Cavaleiro de Osso (id 52, energia 100, um por vez, `KnightServant`).
-- **Doppelgänger:** Exército de 3 cópias com almas douradas (o Invocador comum perdeu o Exército) e Troca de Lugar
+- **Doppelgänger:** Exército de 2 cópias com almas douradas (o Invocador comum perdeu o Exército) e Troca de Lugar
   (id 53, energia 15).
 - O especial entra sozinho no botão de ação ao escolher a subclasse (`SummonerPowers.onChoose`). Os poderes seguem
   liberando por nível; especiais já vêm na escolha.

@@ -272,7 +272,7 @@ class PowerCheck {
 			Fists.of(h).cast(h, 9, h.pos);
 			boolean refused = Fists.of(h).energy() == full;
 			Fists.of(h).gain(energy - full);
-			return allies(PactCopy.class, 3, HT * 30 / 100) + (refused ? "" : " invocouComCopiaViva");
+			return allies(PactCopy.class, PactCopy.MAX, HT * 30 / 100) + (refused ? "" : " invocouComCopiaViva");
 		});
 
 		//Druida Elemental
