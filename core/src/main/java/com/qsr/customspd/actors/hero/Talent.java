@@ -1061,6 +1061,13 @@ public enum Talent {
 		if (cls == HeroClass.FIGHTER){
 			talents.get(2).put(FT_LAST_ROUND, 0);
 		}
+		//Espectral e Invocador: o quinto talento da faixa 2 também não cabia nela e nunca aparecia
+		if (cls == HeroClass.SPECTRAL){
+			talents.get(2).put(SP_VENGEFUL, 0);
+		}
+		if (cls == HeroClass.SUMMONER){
+			talents.get(2).put(SU_MASTERY, 0);
+		}
 		//Druida: o Jardim Vivo vale para as duas subclasses
 		if (cls == HeroClass.DRUID){
 			talents.get(2).put(DR_LIVING_GARDEN, 0);
