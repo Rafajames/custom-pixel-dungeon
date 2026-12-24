@@ -1,10 +1,8 @@
 name: Jogador de testes
 # O jogador de testes joga o jogo de verdade (um personagem por máquina, os 12 ao mesmo tempo),
 # andar por andar, e grava tudo. No fim junta os números e os gráficos no branch "jogador-resultados".
-# Roda sozinho toda noite (03:00 de Manaus, 07:00 UTC) e pelo botão (Actions -> "Jogador de testes" -> Run workflow).
+# Agendamento noturno DESLIGADO em 23/12 a pedido do James (era 03:00 de Manaus, 07:00 UTC: schedule + cron "0 7 * * *"). Roda só pelo botão (Actions -> "Jogador de testes" -> Run workflow).
 on:
-  schedule:
-    - cron: "0 7 * * *"
   workflow_dispatch:
     inputs:
       classes:
