@@ -1,30 +1,40 @@
-JOGADOR inicio HUNTRESS limite 25 min, runa: não tem
+JOGADOR inicio HUNTRESS limite 5 min, runa: não tem
 EVENTO andar 1 (Town): aceitou a missão do runista
-JOGADOR andar=1 nome=Town nivel=1 vida=20 turnos=100 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=2
-EVENTO andar 2 (1): MORREU (nível 1, perto de Rainha Ratazana, fazendo luta com Rainha Ratazana, RatQueen Rat Rat Rat Snake Log chão:29)
-EVENTO andar 2 (1): MORREU (nível 1, perto de rato marsupial, fazendo luta com rato marsupial, Rat Snake Log chão:29)
+JOGADOR andar=1 nome=Town nivel=1 vida=20 turnos=98 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=1
 EVENTO andar 2 (1): melhorou luvas cravejadas para +1
-JOGADOR andar=2 nome=1 nivel=2 vida=25 turnos=254 mortos=10 dado=88 tomado=29 mortes=2 itens=5 ouro=0 seg=7
+EVENTO andar 2 (1): ABRIU porta trancada
+EVENTO andar 2 (1): MORREU (nível 1, perto de espectro, fazendo luta com espectro, Wraith Wraith Wraith Log chão:29)
+EVENTO andar 2 (1): MORREU (nível 1, perto de espectro, fazendo luta com espectro, Wraith Wraith Log chão:29)
+EVENTO andar 2 (1): bebeu poção da força
+JOGADOR andar=2 nome=1 nivel=2 vida=25 turnos=287 mortos=12 dado=60 tomado=30 mortes=2 itens=6 ouro=76 seg=7
 EVENTO andar 3 (2): comeu ração
-EVENTO andar 3 (2): bebeu Invisibilidade para fugir de slime
-EVENTO andar 3 (2): leu Teleporte para fugir de slime
-EVENTO andar 3 (2): MORREU (nível 3, perto de Besta Tóxica, fazendo luta com Besta Tóxica, ToxicFrog Log NatureBerriesDropped chão:1)
-EVENTO andar 3 (2): bebeu poção da força
-EVENTO andar 3 (2): MORREU (nível 3, perto de slime, fazendo luta com slime, Slime Log NatureBerriesDropped chão:1)
-JOGADOR andar=3 nome=2 nivel=4 vida=35 turnos=317 mortos=25 dado=346 tomado=75 mortes=2 itens=6 ouro=248 seg=10
-EVENTO andar 4 (3): jogou poção de gás tóxico em enxame de moscas
-EVENTO andar 4 (3): comeu ração
-EVENTO andar 4 (3): MORREU (nível 4, perto de enxame de moscas, fazendo luta com enxame de moscas, Swarm Rat Swarm Swarm Log NatureBerriesDropped chão:29)
-EVENTO andar 4 (3): MORREU (nível 5, perto de Caranguejo Couraçado, fazendo luta com Caranguejo Couraçado, ArmoredCrab Log NatureBerriesDropped chão:1)
-EVENTO andar 4 (3): MORREU (nível 5, perto de Caranguejo Couraçado, fazendo luta com Caranguejo Couraçado, ArmoredCrab Log NatureBerriesDropped chão:1)
-EVENTO andar 4 (3): ABRIU porta trancada
-EVENTO andar 4 (3): voltou à aldeia com as pedras rúnicas
-JOGADOR andar=4 nome=3 nivel=5 vida=40 turnos=146 mortos=12 dado=177 tomado=39 mortes=3 itens=3 ouro=314 seg=5
+EVENTO andar 3 (2): MORREU (nível 2, perto de rato albino, fazendo luta com rato albino, Albino CustomMob Log chão:14)
+EVENTO andar 3 (2): ABRIU porta trancada
+EVENTO andar 3 (2): comeu ração
+EVENTO andar 3 (2): MORREU (nível 4, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Log NatureBerriesDropped chão:29)
+EVENTO andar 3 (2): ABRIU porta trancada
+EVENTO andar 3 (2): comeu ração
+EVENTO andar 3 (2): ABRIU porta trancada
+EVENTO andar 3 (2): leu pergaminho do acalento contra rato marsupial
+EVENTO andar 3 (2): jogou poção de gás tóxico em slime
+EVENTO andar 3 (2): usou pergaminho da imagem espelhada contra slime
+EVENTO andar 3 (2): situação: fugir do gás/fogo, alvo 1561, herói em 1561, vida 17/35
+EVENTO andar 3 (2): MORREU (nível 4, perto de Caranguejo Couraçado, fazendo luta com Caranguejo Couraçado, ArmoredCrab CustomMob Log NatureBerriesDropped chão:1)
+EVENTO andar 3 (2): MORREU (nível 4, perto de Caranguejo Couraçado, fazendo luta com Caranguejo Couraçado, CustomMob ArmoredCrab CustomMob Log NatureBerriesDropped chão:1)
+EVENTO andar 3 (2): MORREU (nível 5, perto de Caranguejo Couraçado, fazendo luta com Caranguejo Couraçado, ArmoredCrab CustomMob Log NatureBerriesDropped chão:1)
+EVENTO andar 3 (2): voltou à aldeia com as pedras rúnicas
+JOGADOR andar=3 nome=2 nivel=5 vida=40 turnos=999 mortos=34 dado=448 tomado=181 mortes=5 itens=13 ouro=220 seg=28
 EVENTO andar 1 (Town): voltou para um andar já visitado
+EVENTO andar 1 (Town): vendeu chicote por 120
+EVENTO andar 1 (Town): vendeu armadura de malha de super crescimento por 60
+EVENTO andar 1 (Town): vendeu armadura de couro por 40
 EVENTO andar 1 (Town): comprou ração pequena por 50
 EVENTO andar 1 (Town): comprou ração pequena por 50
-EVENTO andar 1 (Town): comprou poção azul por 150
-EVENTO andar 1 (Town): TRAVOU (não achou a escada para 4): desce pela escada
+EVENTO andar 1 (Town): comprou abacaxi por 50
+EVENTO andar 1 (Town): comprou abacaxi por 50
+EVENTO andar 1 (Town): comprou poção dourada por 150
+EVENTO andar 1 (Town): comeu ração pequena
+EVENTO andar 1 (Town): PULOU O ANDAR (não achou a escada para 3): vai para o próximo
 MAPA andar 1 (32x32) herói em 564
 ################################
 ################################
@@ -58,37 +68,80 @@ MAPA andar 1 (32x32) herói em 564
 #####.....#...##################
 ################################
 ################################
-JOGADOR andar=1 nome=Town nivel=5 vida=40 turnos=152 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=64 seg=5
-EVENTO andar 5 (4): bebeu Poção de Cura com 13/40 contra piranha gigante
-EVENTO andar 5 (4): MORREU (nível 5, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Slime Log NatureBerriesDropped chão:14)
-EVENTO andar 5 (4): MORREU (nível 5, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Slime Log NatureBerriesDropped chão:14)
-EVENTO andar 5 (4): MORREU (nível 5, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Slime Log NatureBerriesDropped chão:14)
-EVENTO andar 5 (4): bebeu Invisibilidade para fugir de caranguejo de esgoto
-EVENTO andar 5 (4): usou pergaminho da imagem espelhada contra slime
-EVENTO andar 5 (4): melhorou armadura de pano para +1
-EVENTO andar 5 (4): leu pergaminho do acalento contra caranguejo de esgoto
-EVENTO andar 5 (4): ABRIU porta trancada
-EVENTO andar 5 (4): MORREU (nível 6, perto de Barata, fazendo luta com Barata, CustomMob Swarm Swarm Log NatureBerriesDropped chão:1)
-EVENTO andar 5 (4): comeu ração
+JOGADOR andar=1 nome=Town nivel=5 vida=40 turnos=35 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=90 seg=0
+EVENTO andar 4 (3): bebeu Poção de Cura com 13/40 contra rato marsupial
+EVENTO andar 4 (3): comeu ração pequena
+EVENTO andar 4 (3): MORREU (nível 5, perto de Barata, fazendo luta com caranguejo de esgoto, CustomMob ToxicFrog Slime Slime Crab Swarm Swarm ArmoredCrab Log NatureBerriesDropped chão:19)
+EVENTO andar 4 (3): MORREU (nível 5, perto de Besta Tóxica, fazendo luta com Besta Tóxica, ToxicFrog Slime Slime Crab Swarm Swarm ArmoredCrab ToxicFrog Log NatureBerriesDropped chão:19)
+EVENTO andar 4 (3): MORREU (nível 6, perto de enxame de moscas, fazendo luta com enxame de moscas, Slime Slime Swarm Swarm ArmoredCrab ToxicFrog Swarm ToxicFrog gás:ToxicGas Log NatureBerriesDropped chão:19)
+EVENTO andar 4 (3): MORREU (nível 6, perto de enxame de moscas, fazendo luta com enxame de moscas, Slime Slime Slime Swarm ArmoredCrab ToxicFrog Swarm ToxicFrog Log NatureBerriesDropped chão:19)
+EVENTO andar 4 (3): MORREU (nível 6, perto de Caranguejo Couraçado, fazendo luta com Caranguejo Couraçado, Slime Slime Slime ArmoredCrab ToxicFrog Swarm ToxicFrog Log NatureBerriesDropped chão:19)
+EVENTO andar 4 (3): MORREU (nível 6, perto de Caranguejo Couraçado, fazendo luta com Caranguejo Couraçado, Slime Slime Slime ArmoredCrab ToxicFrog Swarm ToxicFrog Log NatureBerriesDropped chão:19)
+EVENTO andar 4 (3): MORREU (nível 6, perto de Caranguejo Couraçado, fazendo luta com Caranguejo Couraçado, Slime Slime Slime ArmoredCrab ToxicFrog Swarm ToxicFrog Log NatureBerriesDropped chão:19)
+EVENTO andar 4 (3): MORREU (nível 6, perto de Caranguejo Couraçado, fazendo luta com Caranguejo Couraçado, Slime Slime Slime ArmoredCrab ToxicFrog Swarm ToxicFrog Log NatureBerriesDropped chão:19)
+EVENTO andar 4 (3): MORREU (nível 6, perto de enxame de moscas, fazendo luta com enxame de moscas, Slime CustomMob Swarm ToxicFrog Rat gás:ToxicGas Log NatureBerriesDropped chão:19)
+EVENTO andar 4 (3): MORREU (nível 7, perto de enxame de moscas, fazendo luta com enxame de moscas, Swarm CustomMob CustomMob Swarm Slime ToxicFrog Rat Log NatureBerriesDropped chão:19)
+EVENTO andar 4 (3): MORREU (nível 7, perto de Besta Tóxica, fazendo luta com Barata, CustomMob Swarm ToxicFrog Rat Log NatureBerriesDropped chão:19)
+EVENTO andar 4 (3): bebeu Poção de Cura com 10/50 contra enxame de moscas
+EVENTO andar 4 (3): melhorou armadura de pano para +1
+EVENTO andar 4 (3): comeu abacaxi
+EVENTO andar 4 (3): jogou poção de gás tóxico em slime
+EVENTO andar 4 (3): MORREU (nível 7, perto de slime, fazendo luta com slime, Slime gás:ToxicGas Log NatureBerriesDropped chão:29)
+EVENTO andar 4 (3): PULOU O ANDAR (morreu 12 vezes aqui (último: slime)): vai para o próximo
+MAPA andar 4 (40x36) herói em 923
+########################################
+########################################
+######################??????#....#######
+######################??????#....#######
+######################??....#.<..#######
+#################....#??.???#....#######
+#################....#??.???############
+#################....#...???####.#######
+#################....#??????####...#####
+#################....###########.#.#####
+############....#....#.....#####...#####
+############.#########.....######.######
+############.############.##############
+############.##########??.???????.######
+####.???.....##########?.....?....######
+####....###############?.....?...?######
+####....###############???.???...?######
+####...?#########.....#?.....?...?######
+####?..?#########.....#?.....?...?######
+####....#########.....#?.........?######
+####?...#########.....#......?...?######
+####.##################?.....?....######
+##......###########...#..????????.######
+##.@.>..#...........####################
+##......##################......#.######
+##......##################......#.######
+##......##################......#.######
+##########################......########
+##..#...##################......########
+##..#...###################.....########
+########################################
+##..#...################################
+##..#...################################
+##..#...################################
+########################################
+########################################
+JOGADOR andar=4 nome=3 nivel=7 vida=50 turnos=235 mortos=35 dado=626 tomado=240 mortes=12 itens=5 ouro=90 seg=12
+EVENTO andar 5 (4): MORREU (nível 7, perto de enxame de moscas, fazendo luta com enxame de moscas, Swarm Swarm Swarm Swarm Swarm Log NatureBerriesDropped chão:14)
+EVENTO andar 5 (4): bebeu Poção de Cura com 14/50 contra slime
+EVENTO andar 5 (4): melhorou luvas cravejadas para +2
+EVENTO andar 5 (4): comeu abacaxi
 EVENTO andar 5 (4): usou a Runa de Teleporte (1ª vez)
-EVENTO andar 5 (4): bebeu Poção de Cura com 13/45 contra piranha gigante
-EVENTO andar 5 (4): MORREU (nível 6, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Piranha Log NatureBerriesDropped Healing chão:14)
-EVENTO andar 5 (4): MORREU (nível 6, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Piranha Log NatureBerriesDropped chão:14)
-EVENTO andar 5 (4): MORREU (nível 6, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Piranha Log NatureBerriesDropped chão:14)
-EVENTO andar 5 (4): MORREU (nível 6, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Piranha Log NatureBerriesDropped chão:14)
-EVENTO andar 5 (4): MORREU (nível 6, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Piranha Log NatureBerriesDropped chão:14)
-EVENTO andar 5 (4): MORREU (nível 6, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Log NatureBerriesDropped chão:14)
-EVENTO andar 5 (4): MORREU (nível 6, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Log NatureBerriesDropped chão:14)
-EVENTO andar 5 (4): usou a Runa de Teleporte (2ª vez)
-JOGADOR andar=5 nome=4 nivel=6 vida=45 turnos=423 mortos=24 dado=370 tomado=221 mortes=11 itens=10 ouro=64 seg=16
+JOGADOR andar=5 nome=4 nivel=8 vida=55 turnos=184 mortos=17 dado=214 tomado=52 mortes=1 itens=9 ouro=176 seg=5
+EVENTO andar 6 (4a): usou poção da pressa contra enxame de moscas
+EVENTO andar 6 (4a): ABRIU porta trancada
 EVENTO andar 6 (4a): comeu ração
-EVENTO andar 6 (4a): jogou poção de gás tóxico em enxame de moscas
-EVENTO andar 6 (4a): jogou poção da chama líquida em enxame de moscas
+EVENTO andar 6 (4a): usou a Runa de Teleporte (2ª vez)
 EVENTO andar 6 (4a): usou a Runa de Teleporte (3ª vez)
-JOGADOR andar=6 nome=4a nivel=7 vida=50 turnos=188 mortos=13 dado=199 tomado=27 mortes=0 itens=3 ouro=139 seg=6
-EVENTO andar 7 (4b): comeu carne misteriosa
-EVENTO andar 7 (4b): TRAVOU (não achou a escada para 4c): desce pela escada
-MAPA andar 7 (32x32) herói em 327
+JOGADOR andar=6 nome=4a nivel=8 vida=55 turnos=308 mortos=19 dado=251 tomado=22 mortes=0 itens=6 ouro=314 seg=8
+EVENTO andar 7 (4b): jogou poção gélida em enxame de moscas
+EVENTO andar 7 (4b): comeu baga da masmorra
+EVENTO andar 7 (4b): PULOU O ANDAR (não achou a escada para 4c): vai para o próximo
+MAPA andar 7 (32x32) herói em 492
 ################################
 ################################
 ################################
@@ -96,64 +149,62 @@ MAPA andar 7 (32x32) herói em 327
 ################################
 ################################
 ################################
-###.................#.......####
-###.######.####.###.#.###.#.####
-###...#.#...#...#...#.#...#.####
-#####.#@#.#.#.#####.###.#.#.####
-###...#.#.....#...#...#.#.#.####
-###.###.#.#.###.#.###.#.#.#.####
-###...#.#.#.#...#.#.#...#...####
-#####.#.#.###.###.#.#######.####
-###...#.#.#...#...#.....#...####
-###.###.#.#.###.###.###.#.######
-###.#...#.#.#.#.#.....#.#...####
-###.#.#.#...#.#.#######.###.####
-###...#...#.#.#.......#...#.####
-#####.#.###...#######.#.###.####
-###...#.......#.....#.#...#.####
-#########.###.#.###.#.#.#.#.####
-###.......#...#.#.#...#.#.#.####
-###.#####.#####.#.##.##.#Z#.####
-###<#...........#.......#...####
+###...#.......#...........#.####
+###.###.#.###.#.#.#####.#.#.####
+###.....#.#.#.#.#.#.....#...####
+###.#####...#.#.#.#.#######.####
+###.#...#.#...#.#.#.#.....#.####
+###.#.#.#.#.###.#.#.###.#.#.####
+###...#.#.#.#.....#...#.#.#.####
+#####.###.#.#########.#.###.####
+###...#...#.@.#.....#.#.....####
+###.###.#####.#.###.#.#.########
+###...#.#.....#...#.#.#.....####
+#####.#...#######.#.#.#####.####
+###.#.#.#.#.....#.#.#...#...####
+###.#.#.#.###.#.Z.#.###.########
+###...#.#...#.#...#...#.....####
+#######.###.#.#######.#####.####
+###.....#...#.....#.#.#...#.####
+###.#####.#######.#.#...#.#.####
+###<#.............#.....#...####
 ################################
 ################################
 ################################
 ################################
 ################################
 ################################
-JOGADOR andar=7 nome=4b nivel=7 vida=50 turnos=215 mortos=9 dado=140 tomado=8 mortes=0 itens=4 ouro=139 seg=5
-EVENTO andar 8 (4c): ABRIU porta trancada
-EVENTO andar 8 (4c): comeu ração pequena
-EVENTO andar 8 (4c): comeu ração pequena
+JOGADOR andar=7 nome=4b nivel=8 vida=55 turnos=224 mortos=7 dado=145 tomado=6 mortes=0 itens=4 ouro=314 seg=3
+EVENTO andar 8 (4c): comeu salgado
 EVENTO andar 8 (4c): bebeu poção da força
-EVENTO andar 8 (4c): MORREU (nível 7, perto de enxame de moscas, fazendo luta com enxame de moscas, Swarm Swarm Swarm Log NatureBerriesDropped chão:1)
-EVENTO andar 8 (4c): jogou poção de gás tóxico em enxame de moscas
-EVENTO andar 8 (4c): MORREU (nível 7, perto de Vaga-lume, fazendo luta com Vaga-lume, CustomMob Log NatureBerriesDropped chão:1)
-EVENTO andar 8 (4c): comeu ração
-JOGADOR andar=8 nome=4c nivel=8 vida=55 turnos=444 mortos=39 dado=676 tomado=81 mortes=2 itens=8 ouro=325 seg=15
-EVENTO andar 9 (4d): bebeu Poção de Cura com 8/55 contra enxame de moscas
-EVENTO andar 9 (4d): bebeu poção de experiência
-JOGADOR andar=9 nome=4d nivel=9 vida=60 turnos=201 mortos=32 dado=480 tomado=53 mortes=0 itens=3 ouro=325 seg=8
+EVENTO andar 8 (4c): bebeu Poção de Cura com 19/60 contra piranha gigante
+EVENTO andar 8 (4c): bebeu Invisibilidade para fugir de piranha gigante
+EVENTO andar 8 (4c): bebeu Invisibilidade para fugir de piranha gigante
+EVENTO andar 8 (4c): leu pergaminho do terror contra piranha gigante
+EVENTO andar 8 (4c): MORREU (nível 9, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Log NatureBerriesDropped SeedCounter chão:29)
+EVENTO andar 8 (4c): MORREU (nível 9, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Log NatureBerriesDropped SeedCounter chão:29)
+EVENTO andar 8 (4c): comeu ração de suprimento
+JOGADOR andar=8 nome=4c nivel=9 vida=60 turnos=358 mortos=47 dado=901 tomado=134 mortes=2 itens=7 ouro=452 seg=12
+EVENTO andar 9 (4d): MORREU (nível 9, perto de Barata, fazendo luta com Barata, CustomMob Log NatureBerriesDropped SeedCounter chão:29)
+EVENTO andar 9 (4d): melhorou armadura de pano para +2
+EVENTO andar 9 (4d): leu Teleporte para fugir de Besta Tóxica
+JOGADOR andar=9 nome=4d nivel=9 vida=60 turnos=166 mortos=24 dado=501 tomado=42 mortes=1 itens=7 ouro=538 seg=5
+EVENTO andar 10 (4e): leu Mapeamento
+EVENTO andar 10 (4e): comeu carne misteriosa
+EVENTO andar 10 (4e): MORREU (nível 10, perto de enxame de moscas, fazendo luta com enxame de moscas, Swarm Swarm Swarm Swarm Log NatureBerriesDropped SeedCounter chão:6)
+EVENTO andar 10 (4e): MORREU (nível 10, perto de ninguém, fazendo esperar, Log NatureBerriesDropped SeedCounter Roots chão:29)
+EVENTO andar 10 (4e): MORREU (nível 10, perto de enxame de moscas, fazendo luta com enxame de moscas, Swarm Swarm CustomMob Swarm Swarm Log NatureBerriesDropped SeedCounter chão:1)
+EVENTO andar 10 (4e): bebeu Poção de Cura com 8/65 contra Aranha tecelã
 EVENTO andar 10 (4e): comeu ração
-EVENTO andar 10 (4e): ABRIU porta trancada
-EVENTO andar 10 (4e): melhorou luvas cravejadas para +2
-EVENTO andar 10 (4e): leu pergaminho do terror contra Barata
-EVENTO andar 10 (4e): ABRIU porta trancada
-EVENTO andar 10 (4e): jogou poção gélida em Aranha tecelã
-EVENTO andar 10 (4e): comeu ração de suprimento
-EVENTO andar 10 (4e): desmontou itens: +15 fragmentos (tem 15)
-EVENTO andar 10 (4e): FORJOU luvas cravejadas para Raro
-EVENTO andar 10 (4e): bebeu Poção de Cura com 8/65 contra Vaga-lume
-JOGADOR andar=10 nome=4e nivel=10 vida=65 turnos=410 mortos=32 dado=695 tomado=62 mortes=0 itens=15 ouro=429 seg=13
-EVENTO andar 11 (4f): comeu salgado
-EVENTO andar 11 (4f): ABRIU porta trancada
-EVENTO andar 11 (4f): ABRIU porta trancada
-EVENTO andar 11 (4f): colocou anel da magia
-EVENTO andar 11 (4f): ABRIU porta trancada
-JOGADOR andar=11 nome=4f nivel=10 vida=65 turnos=407 mortos=35 dado=781 tomado=49 mortes=0 itens=22 ouro=429 seg=11
+EVENTO andar 10 (4e): comeu ração
+EVENTO andar 10 (4e): MORREU (nível 10, perto de enxame de moscas, fazendo luta com enxame de moscas, Swarm Swarm Swarm Swarm Swarm Swarm Swarm Log NatureBerriesDropped SeedCounter chão:1)
+JOGADOR andar=10 nome=4e nivel=10 vida=65 turnos=583 mortos=66 dado=1158 tomado=170 mortes=4 itens=6 ouro=661 seg=20
+EVENTO andar 11 (4f): MORREU (nível 11, perto de enxame de moscas, fazendo luta com enxame de moscas, Swarm Swarm Swarm Swarm Log NatureBerriesDropped SeedCounter chão:6)
+EVENTO andar 11 (4f): melhorou luvas cravejadas para +3
+JOGADOR andar=11 nome=4f nivel=11 vida=70 turnos=151 mortos=28 dado=514 tomado=21 mortes=1 itens=3 ouro=782 seg=5
 EVENTO andar 12 (4g): comeu ração
-EVENTO andar 12 (4g): TRAVOU (não achou a escada para 4h): desce pela escada
-MAPA andar 12 (32x32) herói em 329
+EVENTO andar 12 (4g): PULOU O ANDAR (não achou a escada para 4h): vai para o próximo
+MAPA andar 12 (32x32) herói em 345
 ################################
 ################################
 ################################
@@ -161,24 +212,23 @@ MAPA andar 12 (32x32) herói em 329
 ################################
 ################################
 ################################
-########.#######################
-#####......#####################
-#####......#####################
-#####....@.#####################
-#####.##.#####.....#############
-#####.##.#####.....#############
-#####.##.###.......####....#####
-###.......##.#.....####....#####
-###.......##.#.....####....#####
-###.......##.###.######....#####
-#####.##.###.###.######....#####
-#####.##.###.###.########.######
-#####.##.###.###.########.######
-###......###.###.########.######
-###......#....##.########.######
-###...........##.####..<..Z#####
-###.....##....##...........#####
-#####################......#####
+#####.##########################
+###.....###############.....####
+###.....###############.....####
+###.....###############..@..####
+###.....#################.######
+###.....########....#####.######
+#####.##########....#####.######
+#####.########..............####
+#####.########.#....####....####
+###.....######.#....####....####
+###.....######.#########..######
+###............#########..######
+###.....####.....#######..######
+############.....#####.<..######
+############.....#####.Z..######
+######################....######
+######################....######
 ################################
 ################################
 ################################
@@ -186,39 +236,44 @@ MAPA andar 12 (32x32) herói em 329
 ################################
 ################################
 ################################
-JOGADOR andar=12 nome=4g nivel=10 vida=65 turnos=232 mortos=7 dado=205 tomado=17 mortes=0 itens=0 ouro=429 seg=5
-EVENTO andar 13 (4h): comeu ração
-JOGADOR andar=13 nome=4h nivel=11 vida=70 turnos=185 mortos=12 dado=251 tomado=50 mortes=0 itens=5 ouro=547 seg=6
-EVENTO andar 14 (4i): jogou poção gélida em slime
+################################
+JOGADOR andar=12 nome=4g nivel=11 vida=70 turnos=50 mortos=9 dado=145 tomado=5 mortes=0 itens=1 ouro=782 seg=1
+EVENTO andar 13 (4h): ABRIU porta trancada
+EVENTO andar 13 (4h): bebeu Poção de Cura com 21/70 contra caranguejo de esgoto
+JOGADOR andar=13 nome=4h nivel=11 vida=70 turnos=220 mortos=12 dado=250 tomado=24 mortes=0 itens=5 ouro=885 seg=6
+EVENTO andar 14 (4i): jogou poção de gás tóxico em Caranguejo-Violinista
 EVENTO andar 14 (4i): subclasse SNIPER
-EVENTO andar 14 (4i): melhorou armadura de pano para +2
-EVENTO andar 14 (4i): leu Teleporte para fugir de piranha gigante
+EVENTO andar 14 (4i): jogou poção de gás paralítico em piranha gigante
+EVENTO andar 14 (4i): MORREU (nível 12, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha gás:ParalyticGas Log NatureBerriesDropped SeedCounter ParalysisResist chão:14)
+EVENTO andar 14 (4i): MORREU (nível 12, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha gás:ParalyticGas Log NatureBerriesDropped SeedCounter ParalysisResist chão:14)
+EVENTO andar 14 (4i): MORREU (nível 12, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Log NatureBerriesDropped SeedCounter Paralysis ParalysisResist chão:14)
 EVENTO andar 14 (4i): comeu carne misteriosa
-EVENTO andar 14 (4i): usou a Runa de Teleporte (25ª vez)
-EVENTO andar 14 (4i): MORREU (nível 12, perto de slime, fazendo luta com slime, Slime Log NatureBerriesDropped Burning chão:1)
-EVENTO andar 14 (4i): MORREU (nível 12, perto de caranguejo de esgoto, fazendo luta com caranguejo de esgoto, Crab Log NatureBerriesDropped Burning chão:1)
-JOGADOR andar=14 nome=4i nivel=12 vida=75 turnos=242 mortos=12 dado=279 tomado=61 mortes=2 itens=8 ouro=630 seg=7
-EVENTO andar 15 (4j): comprou elixir de poder por 450
-EVENTO andar 15 (4j): comprou Fragmentos por 175
-EVENTO andar 15 (4j): bebeu Poção de Cura com 3/75 contra Gnoll explorador
-EVENTO andar 15 (4j): comeu carne misteriosa
-EVENTO andar 15 (4j): comeu carne misteriosa
-EVENTO andar 15 (4j): comeu carne misteriosa
-EVENTO andar 15 (4j): ABRIU porta trancada
-EVENTO andar 15 (4j): comeu carne misteriosa
-EVENTO andar 15 (4j): MORREU (nível 12, perto de ninguém, fazendo pegar item, Log NatureBerriesDropped Haste chão:29)
-EVENTO andar 15 (4j): comeu carne misteriosa
-EVENTO andar 15 (4j): desmontou itens: +8 fragmentos (tem 18)
-EVENTO andar 15 (4j): FORJOU armadura de pano para Raro
-EVENTO andar 15 (4j): situação: ir ao caldeirão, alvo 621, herói em 673, vida 41/75
-JOGADOR andar=15 nome=4j nivel=12 vida=75 turnos=823 mortos=20 dado=434 tomado=133 mortes=1 itens=7 ouro=315 seg=24
-EVENTO andar 16 (4k): comeu carne misteriosa
-EVENTO andar 16 (4k): jogou poção de gás paralítico em Gnoll explorador
-EVENTO andar 16 (4k): comeu carne misteriosa
-JOGADOR andar=16 nome=4k nivel=12 vida=75 turnos=228 mortos=11 dado=270 tomado=16 mortes=0 itens=11 ouro=437 seg=4
-EVENTO andar 17 (4l): leu Mapeamento
-EVENTO andar 17 (4l): TRAVOU (não achou a escada para 4m): desce pela escada
-MAPA andar 17 (32x32) herói em 680
+EVENTO andar 14 (4i): MORREU (nível 12, perto de caranguejo de esgoto, fazendo luta com piranha gigante, Log NatureBerriesDropped SeedCounter Burning chão:14)
+EVENTO andar 14 (4i): comeu ração de suprimento
+EVENTO andar 14 (4i): ABRIU porta trancada
+EVENTO andar 14 (4i): comeu ração de suprimento
+EVENTO andar 14 (4i): ABRIU porta trancada
+EVENTO andar 14 (4i): usou poção da pressa contra Besta Tóxica
+EVENTO andar 14 (4i): comeu carne misteriosa
+EVENTO andar 14 (4i): desmontou itens: +16 fragmentos (tem 16)
+EVENTO andar 14 (4i): FORJOU luvas cravejadas para Raro
+EVENTO andar 14 (4i): situação: ir ao caldeirão, alvo 1191, herói em 1153, vida 60/75
+JOGADOR andar=14 nome=4i nivel=12 vida=75 turnos=730 mortos=21 dado=494 tomado=156 mortes=4 itens=14 ouro=1015 seg=20
+EVENTO andar 15 (4j): comprou ração por 150
+EVENTO andar 15 (4j): comprou ração por 150
+EVENTO andar 15 (4j): comprou bolo verde por 150
+EVENTO andar 15 (4j): comprou bengala doce por 150
+EVENTO andar 15 (4j): comeu ração
+EVENTO andar 15 (4j): jogou poção gélida em Caranguejo-Violinista
+JOGADOR andar=15 nome=4j nivel=12 vida=75 turnos=276 mortos=16 dado=347 tomado=48 mortes=0 itens=14 ouro=415 seg=7
+EVENTO andar 16 (4k): jogou poção da chama líquida em Caranguejo-Violinista
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo fugir do gás/fogo, gás:Fire Log NatureBerriesDropped SeedCounter Burning Barkskin chão:2)
+EVENTO andar 16 (4k): bebeu Invisibilidade para fugir de caranguejo de esgoto
+EVENTO andar 16 (4k): comeu ração
+EVENTO andar 16 (4k): MORREU (nível 12, perto de ninguém, fazendo pegar item, gás:Ice Log NatureBerriesDropped SeedCounter Invisibility chão:9)
+JOGADOR andar=16 nome=4k nivel=12 vida=75 turnos=148 mortos=9 dado=200 tomado=68 mortes=2 itens=2 ouro=786 seg=3
+EVENTO andar 17 (4l): PULOU O ANDAR (não achou a escada para 4m): vai para o próximo
+MAPA andar 17 (32x32) herói em 633
 ################################
 ################################
 ################################
@@ -226,24 +281,24 @@ MAPA andar 17 (32x32) herói em 680
 ################################
 ################################
 ################################
-########################.#######
-#####################.......####
-######......................####
-######............###.......####
-######....####....###.......####
-######.#.#######.#######.#######
-######.#.#######.#######.#######
-#####.......###......###.#######
-#####.......###......###.#######
-#####.......###......###.#######
-#####.......###......###.#######
-########.###########.###.#######
-########.###########.###.#######
-########.###########.###.#######
-######..@.#######........#######
-######..Z.#######........#######
-######....#######.......########
-######....######################
+#########.######################
+#######....#####################
+#######........#################
+#######....###.########....#####
+#########.####.......##....#####
+#########.####.............#####
+#######......#.......#.....#####
+#######......#.###.###.....#####
+#######......#.###.###.##.######
+#######......#.###.###.##.######
+#######......#.###.###.##.######
+########.#####.###.###.##.######
+########.#####.###.###.##@######
+######....####.###...<....######
+######....##....##...Z....######
+######....##....##.......#######
+######....##.......#############
+############....################
 ################################
 ################################
 ################################
@@ -251,84 +306,44 @@ MAPA andar 17 (32x32) herói em 680
 ################################
 ################################
 ################################
-JOGADOR andar=17 nome=4l nivel=12 vida=75 turnos=6 mortos=1 dado=26 tomado=0 mortes=0 itens=0 ouro=437 seg=0
-EVENTO andar 18 (4m): bebeu poção da força
-EVENTO andar 18 (4m): ABRIU porta trancada
-EVENTO andar 18 (4m): comeu carne misteriosa
-EVENTO andar 18 (4m): usou pergaminho da retribuição contra piranha gigante
-EVENTO andar 18 (4m): usou pergaminho da retribuição contra piranha gigante
-EVENTO andar 18 (4m): o jogo não deixou usar pergaminho da retribuição
-EVENTO andar 18 (4m): bebeu Invisibilidade para fugir de piranha gigante
-EVENTO andar 18 (4m): MORREU (nível 12, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Piranha Log NatureBerriesDropped chão:14)
-EVENTO andar 18 (4m): MORREU (nível 12, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Piranha Log NatureBerriesDropped chão:14)
-EVENTO andar 18 (4m): MORREU (nível 12, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Log NatureBerriesDropped chão:14)
-EVENTO andar 18 (4m): MORREU (nível 12, perto de ninguém, fazendo luta com piranha gigante, Piranha Log NatureBerriesDropped chão:14)
-EVENTO andar 18 (4m): comeu carne misteriosa
-EVENTO andar 18 (4m): trocou de armadura: armadura de pano -> armadura de malha +1
-EVENTO andar 18 (4m): MORREU (nível 12, perto de ninguém, fazendo pegar item, Log NatureBerriesDropped Haste chão:11)
-EVENTO andar 18 (4m): colocou o artefato rosa murcha
-EVENTO andar 18 (4m): comeu maçã verde
-EVENTO andar 18 (4m): melhorou armadura de malha para +2
-EVENTO andar 18 (4m): bebeu Invisibilidade para fugir de Mamba Negra
-JOGADOR andar=18 nome=4m nivel=12 vida=75 turnos=472 mortos=23 dado=549 tomado=162 mortes=5 itens=12 ouro=558 seg=14
-EVENTO andar 19 (4n): comeu maçã verde
-EVENTO andar 19 (4n): TRAVOU (não conseguiu chegar à escada (alvo 319, herói em 637)): desce pela escada
-MAPA andar 19 (30x42) herói em 637
-##############################
-##############################
-############????##############
-############????##############
-############????##############
-########...#????##############
-########...#..??##############
-########.<.#?.??##############
-########?..#?...#........#####
-########.?.######?.......#####
-#################..>...?.#####
-#########.#######........#####
-#####.....#######....#########
-#####.##########.....#########
-#####.########.........#######
-#####.#....##...??.??...######
-#####.#....##..???.???..######
-#####.#....#..????.????..#####
-#####.#....#..???...???..#####
-#####.#....#......#......#####
-#####.######..???...???..#####
-#####..@...#..????.????..#####
-#######???.#..????.???...#####
-#######????#....??.??....#####
-#######???.#...........#.#####
-############.###.....###.#####
-##############################
-########.....###..?#####.#####
-########.....###...#####?#####
-########.....##....#####..####
-########.....##....######.####
-###############.?..######.####
-##############################
-####################..?.....##
-####################........##
-####################..####..##
-####################?.####?.##
-####################..####..##
-####################.....?..##
-####################........##
-##############################
-##############################
-JOGADOR andar=19 nome=4n nivel=12 vida=75 turnos=98 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=558 seg=5
-EVENTO andar 20 (4o): comeu baga da masmorra
+JOGADOR andar=17 nome=4l nivel=12 vida=75 turnos=54 mortos=4 dado=96 tomado=6 mortes=0 itens=0 ouro=786 seg=1
+EVENTO andar 18 (4m): MORREU (nível 12, perto de ninguém, fazendo explorar, Log NatureBerriesDropped SeedCounter chão:19)
+JOGADOR andar=18 nome=4m nivel=12 vida=75 turnos=139 mortos=10 dado=137 tomado=37 mortes=1 itens=5 ouro=925 seg=3
+EVENTO andar 19 (4n): comeu bolo verde
+EVENTO andar 19 (4n): MORREU (nível 12, perto de ninguém, fazendo explorar, Log NatureBerriesDropped SeedCounter Burning chão:9)
+EVENTO andar 19 (4n): MORREU (nível 12, perto de cobra de esgoto, fazendo luta com cobra de esgoto, Snake Log NatureBerriesDropped SeedCounter Burning chão:14)
+EVENTO andar 19 (4n): usou poção da pressa contra Vaga-lume
+EVENTO andar 19 (4n): ABRIU porta trancada
+EVENTO andar 19 (4n): ABRIU porta trancada
+EVENTO andar 19 (4n): comeu bengala doce
+EVENTO andar 19 (4n): MORREU (nível 12, perto de espectro, fazendo luta com espectro, Wraith Wraith Wraith Wraith Log NatureBerriesDropped SeedCounter chão:2)
+EVENTO andar 19 (4n): MORREU (nível 12, perto de espectro, fazendo luta com espectro, Wraith Wraith Wraith Wraith Log NatureBerriesDropped SeedCounter chão:2)
+EVENTO andar 19 (4n): MORREU (nível 12, perto de espectro, fazendo luta com espectro, Wraith Wraith Wraith Log NatureBerriesDropped SeedCounter chão:2)
+EVENTO andar 19 (4n): leu Teleporte para fugir de espectro
+EVENTO andar 19 (4n): MORREU (nível 12, perto de espectro, fazendo luta com espectro, Wraith Wraith Wraith Log NatureBerriesDropped SeedCounter chão:2)
+EVENTO andar 19 (4n): MORREU (nível 12, perto de Caranguejo Couraçado, fazendo luta com Caranguejo Couraçado, ArmoredCrab Wraith Log NatureBerriesDropped SeedCounter chão:1)
+EVENTO andar 19 (4n): comeu carne grelhada
+EVENTO andar 19 (4n): desmontou itens: +29 fragmentos (tem 30)
+EVENTO andar 19 (4n): FORJOU armadura de pano para Raro
+EVENTO andar 19 (4n): usou a Runa de Teleporte (25ª vez)
+EVENTO andar 19 (4n): MORREU (nível 12, perto de espectro, fazendo luta com espectro, Wraith Wraith Wraith Log NatureBerriesDropped SeedCounter chão:1)
+EVENTO andar 19 (4n): situação: luta com espectro, alvo 297, herói em 258, vida 18/75
+EVENTO andar 19 (4n): MORREU (nível 12, perto de espectro, fazendo luta com espectro, Wraith Wraith Wraith Log NatureBerriesDropped SeedCounter chão:1)
+JOGADOR andar=19 nome=4n nivel=12 vida=75 turnos=724 mortos=48 dado=515 tomado=230 mortes=9 itens=10 ouro=1839 seg=25
+EVENTO andar 20 (4o): bebeu poção da força
+EVENTO andar 20 (4o): comeu carne grelhada
+EVENTO andar 20 (4o): leu pergaminho do acalento contra Besta Tóxica
 EVENTO andar 20 (4o): ABRIU porta trancada
-EVENTO andar 20 (4o): comeu ração
-EVENTO andar 20 (4o): desmontou itens: +21 fragmentos (tem 24)
-EVENTO andar 20 (4o): FORJOU armadura de malha para Raro
-JOGADOR andar=20 nome=4o nivel=12 vida=75 turnos=384 mortos=14 dado=175 tomado=0 mortes=0 itens=11 ouro=793 seg=10
-EVENTO andar 21 (4p): jogou poção da chama líquida em Vaga-lume
-EVENTO andar 21 (4p): usou pergaminho da retribuição contra Vaga-lume
+EVENTO andar 20 (4o): comeu carne grelhada
+JOGADOR andar=20 nome=4o nivel=13 vida=80 turnos=289 mortos=14 dado=336 tomado=11 mortes=0 itens=5 ouro=2068 seg=6
 EVENTO andar 21 (4p): comeu ração
-JOGADOR andar=21 nome=4p nivel=12 vida=75 turnos=110 mortos=10 dado=216 tomado=36 mortes=0 itens=7 ouro=1144 seg=3
-EVENTO andar 22 (4q): TRAVOU (não achou a escada para 4r): desce pela escada
-MAPA andar 22 (32x32) herói em 504
+EVENTO andar 21 (4p): jogou poção gélida em Vaga-lume
+EVENTO andar 21 (4p): melhorou armadura de pano para +3
+EVENTO andar 21 (4p): ABRIU porta trancada
+JOGADOR andar=21 nome=4p nivel=13 vida=80 turnos=312 mortos=13 dado=255 tomado=28 mortes=0 itens=6 ouro=2263 seg=7
+EVENTO andar 22 (4q): comeu ração
+EVENTO andar 22 (4q): PULOU O ANDAR (não achou a escada para 4r): vai para o próximo
+MAPA andar 22 (32x32) herói em 536
 ################################
 ################################
 ################################
@@ -344,8 +359,8 @@ MAPA andar 22 (32x32) herói em 504
 ####........................####
 ####........................####
 ####........................####
-####....................@...####
 ####........................####
+####....................@...####
 ####........................####
 ####........................####
 ####..#..................#..####
@@ -361,35 +376,43 @@ MAPA andar 22 (32x32) herói em 504
 ################################
 ################################
 ################################
-JOGADOR andar=22 nome=4q nivel=12 vida=75 turnos=71 mortos=4 dado=73 tomado=2 mortes=0 itens=0 ouro=1257 seg=2
-EVENTO andar 23 (4r): jogou poção da chama líquida em Gnoll Morto-Vivo
-EVENTO andar 23 (4r): usou poção da pressa contra Batedor Novato
-EVENTO andar 23 (4r): jogou poção gélida em Batedor Novato
-EVENTO andar 23 (4r): bebeu Poção de Cura com 27/80 contra enxame de moscas
-EVENTO andar 23 (4r): ABRIU porta trancada
+JOGADOR andar=22 nome=4q nivel=13 vida=80 turnos=189 mortos=4 dado=52 tomado=23 mortes=0 itens=0 ouro=2263 seg=4
+EVENTO andar 23 (4r): colocou anel da energia
 EVENTO andar 23 (4r): comeu ração
-JOGADOR andar=23 nome=4r nivel=13 vida=80 turnos=249 mortos=23 dado=550 tomado=49 mortes=0 itens=4 ouro=1768 seg=7
-EVENTO andar 24 (4s): ABRIU porta trancada
-EVENTO andar 24 (4s): ABRIU porta trancada
+EVENTO andar 23 (4r): ABRIU porta trancada
+JOGADOR andar=23 nome=4r nivel=13 vida=80 turnos=242 mortos=9 dado=208 tomado=30 mortes=0 itens=9 ouro=2591 seg=5
+EVENTO andar 24 (4s): MORREU (nível 13, perto de Gnoll Morto-Vivo, fazendo luta com Gnoll Morto-Vivo, CustomMob CustomMob Log NatureBerriesDropped SeedCounter Energy Burning chão:20)
+EVENTO andar 24 (4s): MORREU (nível 13, perto de ninguém, fazendo explorar, Log NatureBerriesDropped SeedCounter Energy Burning chão:9)
+EVENTO andar 24 (4s): usou poção da pressa contra Batedor Novato
 EVENTO andar 24 (4s): comeu ração
-JOGADOR andar=24 nome=4s nivel=13 vida=80 turnos=378 mortos=20 dado=548 tomado=66 mortes=0 itens=9 ouro=2174 seg=10
-EVENTO andar 25 (4t): comprou elixir de poder por 450
-EVENTO andar 25 (4t): comprou anel da tenacidade por 1125
-EVENTO andar 25 (4t): comprou Fragmentos por 175
-EVENTO andar 25 (4t): colocou anel da tenacidade
-EVENTO andar 25 (4t): ABRIU porta trancada
+EVENTO andar 24 (4s): ABRIU porta trancada
+EVENTO andar 24 (4s): desmontou itens: +24 fragmentos (tem 39)
+EVENTO andar 24 (4s): bebeu poção da força
+EVENTO andar 24 (4s): ALQUIMIA: fez torta de carne
+JOGADOR andar=24 nome=4s nivel=13 vida=80 turnos=484 mortos=20 dado=490 tomado=111 mortes=2 itens=5 ouro=3049 seg=11
+EVENTO andar 25 (4t): comprou Pergaminho do Aprimoramento por 600
+EVENTO andar 25 (4t): comprou armadura de malha metabolizante por 600
+EVENTO andar 25 (4t): comprou anel da magia por 1125
+EVENTO andar 25 (4t): melhorou luvas cravejadas para +4
+EVENTO andar 25 (4t): trocou de armadura: armadura de pano -> armadura de malha metabolizante +3
+EVENTO andar 25 (4t): colocou anel da magia
 EVENTO andar 25 (4t): comeu ração
-EVENTO andar 25 (4t): desmontou itens: +36 fragmentos (tem 55)
-EVENTO andar 25 (4t): FORJOU luvas cravejadas para Épico
-EVENTO andar 25 (4t): jogou poção de gás paralítico em Batedor Novato
-EVENTO andar 25 (4t): ABRIU porta trancada
-EVENTO andar 25 (4t): ABRIU porta trancada
-JOGADOR andar=25 nome=4t nivel=13 vida=80 turnos=344 mortos=20 dado=521 tomado=6 mortes=0 itens=10 ouro=808 seg=11
-EVENTO andar 26 (4z0): ABRIU porta trancada
+JOGADOR andar=25 nome=4t nivel=13 vida=80 turnos=144 mortos=16 dado=370 tomado=5 mortes=0 itens=1 ouro=1204 seg=3
+EVENTO andar 26 (4z0): MORREU (nível 13, perto de ninguém, fazendo fugir do gás/fogo, Log NatureBerriesDropped SeedCounter Energy chão:1)
+EVENTO andar 26 (4z0): leu pergaminho do terror contra Gnoll explorador
+EVENTO andar 26 (4z0): jogou poção gélida em enxame de moscas
 EVENTO andar 26 (4z0): comeu salgado
-JOGADOR andar=26 nome=4z0 nivel=14 vida=85 turnos=228 mortos=22 dado=619 tomado=17 mortes=0 itens=10 ouro=891 seg=6
-EVENTO andar 27 (5): TRAVOU (não achou a escada para 6): desce pela escada
-MAPA andar 27 (32x32) herói em 388
+EVENTO andar 26 (4z0): MORREU (nível 13, perto de ninguém, fazendo pegar item, gás:ToxicGas Log NatureBerriesDropped SeedCounter Energy chão:29)
+EVENTO andar 26 (4z0): MORREU (nível 13, perto de ninguém, fazendo pegar item, gás:ToxicGas Log NatureBerriesDropped SeedCounter Energy chão:29)
+EVENTO andar 26 (4z0): comeu ração de suprimento
+EVENTO andar 26 (4z0): MORREU (nível 13, perto de ninguém, fazendo pegar item, gás:ToxicGas Log NatureBerriesDropped SeedCounter Energy chão:29)
+EVENTO andar 26 (4z0): comeu torta de carne
+JOGADOR andar=26 nome=4z0 nivel=14 vida=85 turnos=643 mortos=30 dado=746 tomado=169 mortes=4 itens=11 ouro=1550 seg=15
+EVENTO andar 27 (5): jogou poção de gás paralítico em slime
+EVENTO andar 27 (5): jogou poção da chama líquida em slime
+EVENTO andar 27 (5): MORREU (nível 14, perto de ninguém, fazendo explorar, Log NatureBerriesDropped SeedCounter Energy RejuvenatingStepsFurrow WellFed Burning RejuvenatingStepsCooldown chão:1)
+EVENTO andar 27 (5): PULOU O ANDAR (não achou a escada para 6): vai para o próximo
+MAPA andar 27 (32x32) herói em 238
 ################################
 ################################
 ################################
@@ -397,24 +420,24 @@ MAPA andar 27 (32x32) herói em 388
 ################################
 ################################
 ################################
-#####.##########################
-#####.##########################
-###....######.....##############
-###.......................######
-###....######.....###.......####
-###.@..#######..............####
-#####.########.######.......####
-#####.###.......########..######
-#####.###.......########..######
-#####.###.......########....####
-#####.###.......########.Z..####
-#####.######.#.#########<...####
-#####.######.#.#################
-####....####.#.#################
-####....####....################
-####............################
-####....####....################
-####....####....################
+##############@#################
+##############.#################
+############....################
+#####....###....##.......#######
+#####...........##.......#######
+#####....###....##.......#######
+#####....###....#####.##.#######
+######...#####.######.##.#######
+######...#####.######.##.#######
+######...#####.######......#####
+######...#####.######......#####
+######.....###.######......#####
+######.....###.######......#####
+######.....###.######.###.######
+######.....###.....##.###.######
+######.....###.....##.#.....####
+######......................####
+##############.....####...Z<####
 ################################
 ################################
 ################################
@@ -422,1424 +445,119 @@ MAPA andar 27 (32x32) herói em 388
 ################################
 ################################
 ################################
-JOGADOR andar=27 nome=5 nivel=14 vida=85 turnos=75 mortos=10 dado=260 tomado=2 mortes=0 itens=2 ouro=891 seg=2
+JOGADOR andar=27 nome=5 nivel=14 vida=85 turnos=103 mortos=4 dado=117 tomado=32 mortes=1 itens=0 ouro=1550 seg=1
 EVENTO andar 28 (6): foi ao povoado Carn Dubh
-JOGADOR andar=28 nome=6 nivel=14 vida=85 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=891 seg=0
-EVENTO andar 0 (CarnDubh): aceitou missão de Brother Fergus (Você tem 1 de 1.)
-EVENTO andar 0 (CarnDubh): CUMPRIU missão de Brother Fergus
+JOGADOR andar=28 nome=6 nivel=14 vida=85 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1550 seg=0
+EVENTO andar 0 (CarnDubh): aceitou missão de Brother Fergus (Você tem 0 de 1.)
 EVENTO andar 0 (CarnDubh): aceitou missão de Morag, the Gravedigger (Inimigos derrotados: 0 de 25.)
 EVENTO andar 0 (CarnDubh): voltou do povoado
-JOGADOR andar=0 nome=CarnDubh nivel=14 vida=85 turnos=35 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=891 seg=0
+JOGADOR andar=0 nome=CarnDubh nivel=14 vida=85 turnos=35 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1550 seg=0
 EVENTO andar 28 (6): voltou para um andar já visitado
-EVENTO andar 28 (6): comeu salgado
-EVENTO andar 28 (6): situação: luta com enxame de moscas, alvo 457, herói em 458, vida 85/85
-EVENTO andar 28 (6): situação: luta com enxame de moscas, alvo 457, herói em 458, vida 85/85
-EVENTO andar 28 (6): comeu salgado
-EVENTO andar 28 (6): situação: luta com enxame de moscas, alvo 457, herói em 458, vida 85/85
-EVENTO andar 28 (6): comeu salgado
-EVENTO andar 28 (6): situação: luta com enxame de moscas, alvo 457, herói em 458, vida 85/85
-EVENTO andar 28 (6): situação: luta com enxame de moscas, alvo 457, herói em 458, vida 85/85
-EVENTO andar 28 (6): comeu ração de suprimento
-EVENTO andar 28 (6): situação: esperar, alvo 457, herói em 458, vida 85/85
-EVENTO andar 28 (6): lento: 5030 quadros, 4021 decisões, relógio 8578, pronto=true ação=- fazendo luta com enxame de moscas alvo 457 herói em 458
-EVENTO andar 28 (6): comeu ração de suprimento
-EVENTO andar 28 (6): situação: luta com enxame de moscas, alvo 457, herói em 458, vida 85/85
+EVENTO andar 28 (6): MORREU (nível 14, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Log NatureBerriesDropped SeedCounter Energy RejuvenatingStepsFurrow WellFed chão:29)
+EVENTO andar 28 (6): MORREU (nível 14, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Log NatureBerriesDropped SeedCounter Energy RejuvenatingStepsFurrow WellFed chão:29)
+EVENTO andar 28 (6): MORREU (nível 14, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Log NatureBerriesDropped SeedCounter Energy RejuvenatingStepsFurrow WellFed chão:29)
+EVENTO andar 28 (6): MORREU (nível 14, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Log NatureBerriesDropped SeedCounter Energy RejuvenatingStepsFurrow WellFed chão:29)
+EVENTO andar 28 (6): vendeu foice bloqueante por 60
+EVENTO andar 28 (6): vendeu katana por 160
+EVENTO andar 28 (6): vendeu armadura de pano por 80
+EVENTO andar 28 (6): comprou poção da cura por 300
+EVENTO andar 28 (6): comprou poção da cura por 300
+EVENTO andar 28 (6): bebeu poção da força
+EVENTO andar 28 (6): bebeu Poção de Cura com 23/85 contra espectro
 EVENTO andar 28 (6): comeu ração
-EVENTO andar 28 (6): situação: luta com enxame de moscas, alvo 457, herói em 458, vida 85/85
-EVENTO andar 28 (6): TRAVOU (andar longo demais): desce pela escada
-MAPA andar 28 (30x43) herói em 458
-##############################
-##############################
-########.......###############
-########.......###############
-########.......###############
-########.......###############
-########.......#......########
-########.......#.???#...######
-##############################
-#############....#####......##
-#############....#####......##
-#############....#####......##
-###......####....#####......##
-###..#...####.<..#####......##
-###....#.##.#.?..#####......##
-###.#...@#..##################
-###...#..#####....###..#######
-###......#####...?###.########
-###......############.########
-##.........#....?####.########
-##.........#?????####.########
-##.........#?????####.########
-##.........#?????#############
-##.........#######......######
-##.........#######......######
-##.........#######......######
-##.........#######....>.######
-##.........#.....#......######
-##.........#.#################
-##.........#.#####.......#####
-############.#####.......#####
-#######.####.#####.......#####
-######.....#..####.......#####
-######.....#######.......#####
-######.....#.....#############
-############.....#############
-############.....#############
-############?????#############
-############.....#############
-############.....#############
-############.....#############
-##############################
-##############################
-JOGADOR andar=28 nome=6 nivel=14 vida=85 turnos=1509 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=891 seg=90
-EVENTO andar 29 (7): TRAVOU (não conseguiu chegar à escada (alvo 1182, herói em 449)): desce pela escada
-MAPA andar 29 (33x50) herói em 449
-#################################
-#################################
-#################################
-#################################
-#################################
-#################################
-#################################
-###............#.....############
-################...#.############
-###.......######.....############
-###.......######.....############
-###...<...######.#...############
-###.......######.....############
-###.......##########@############
-###.......##########.############
-###.......##########.############
-####################.############
-#########.##########.############
-#########.##########.############
-#########.#######################
-#########.###................####
-#########...#................####
-#############.......###......####
-######......#.......###......####
-######......#.......###......####
-######......#..###......###..####
-######......#..###......###..####
-#############..###......###..####
-#############......###.......####
-#############......###.......####
-#############......###.......####
-######???####................####
-######??....#................####
-######???########.......#....####
-#################.......#......##
-#################....#..#..>...##
-#################.#.....#......##
-#################.....#.#########
-#################..#....#########
-#################.......#########
-#################################
-###############...#...###########
-###############...#...###########
-###############...#...###########
-#################################
-###############...#...###########
-###############...#...###########
-###############...#...###########
-#################################
-#################################
-JOGADOR andar=29 nome=7 nivel=14 vida=85 turnos=67 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=891 seg=4
-EVENTO andar 30 (8): ABRIU porta trancada
-EVENTO andar 30 (8): comeu ração
-EVENTO andar 30 (8): ABRIU porta trancada
-EVENTO andar 30 (8): leu Teleporte para fugir de espectro
-EVENTO andar 30 (8): usou pergaminho da imagem espelhada contra Carcereiro Incendiário
-EVENTO andar 30 (8): MORREU (nível 14, perto de Guarda Fantasma, fazendo luta com Guarda Fantasma, DM100 CustomMob Jailer Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:1)
-EVENTO andar 30 (8): MORREU (nível 15, perto de ladrão louco, fazendo luta com ladrão louco, DM100 Thief Log NatureBerriesDropped roseRecharge SeedCounter Tenacity chão:1)
-EVENTO andar 30 (8): MORREU (nível 15, perto de ladrão louco, fazendo luta com ladrão louco, DM100 Thief Log NatureBerriesDropped roseRecharge SeedCounter Tenacity chão:1)
-EVENTO andar 30 (8): comeu ração
-EVENTO andar 30 (8): leu Teleporte para fugir de DM-101
-EVENTO andar 30 (8): MORREU (nível 15, perto de Cópia de Sombra do Tengu, fazendo luta com Cópia de Sombra do Tengu, CustomMob Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:1)
-EVENTO andar 30 (8): MORREU (nível 15, perto de guarda da prisão, fazendo luta com guarda da prisão, Guard Log NatureBerriesDropped roseRecharge SeedCounter Tenacity chão:1)
-JOGADOR andar=30 nome=8 nivel=15 vida=90 turnos=500 mortos=17 dado=614 tomado=195 mortes=5 itens=12 ouro=1070 seg=18
-EVENTO andar 31 (9): bebeu poção da força
-EVENTO andar 31 (9): usou pergaminho da retribuição contra piranha gigante
-EVENTO andar 31 (9): MORREU (nível 15, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:29)
-EVENTO andar 31 (9): MORREU (nível 15, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:29)
-EVENTO andar 31 (9): MORREU (nível 15, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:29)
-EVENTO andar 31 (9): MORREU (nível 15, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:29)
-EVENTO andar 31 (9): MORREU (nível 15, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:29)
-EVENTO andar 31 (9): MORREU (nível 16, perto de guarda da prisão, fazendo luta com guarda da prisão, Guard CustomMob Log NatureBerriesDropped roseRecharge SeedCounter Tenacity chão:29)
-EVENTO andar 31 (9): bebeu Invisibilidade para fugir de guarda da prisão
-EVENTO andar 31 (9): comeu carne misteriosa
-EVENTO andar 31 (9): MORREU (nível 16, perto de guarda da prisão, fazendo luta com guarda da prisão, Guard Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow Haste chão:30)
-EVENTO andar 31 (9): MORREU (nível 16, perto de Guarda Fantasma, fazendo luta com Guarda Fantasma, Wandmaker CustomMob Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:1)
-EVENTO andar 31 (9): melhorou luvas cravejadas para +3
-JOGADOR andar=31 nome=9 nivel=16 vida=95 turnos=307 mortos=15 dado=867 tomado=234 mortes=8 itens=12 ouro=1070 seg=13
-EVENTO andar 32 (9a): foi ao povoado Carn Dubh
-JOGADOR andar=32 nome=9a nivel=16 vida=95 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1070 seg=0
+EVENTO andar 28 (6): bebeu Invisibilidade para fugir de espectro
+JOGADOR andar=28 nome=6 nivel=14 vida=85 turnos=284 mortos=22 dado=531 tomado=222 mortes=4 itens=7 ouro=1524 seg=11
+EVENTO andar 29 (7): comeu ração
+EVENTO andar 29 (7): ABRIU porta trancada
+EVENTO andar 29 (7): bebeu Poção de Cura com 28/90 contra guarda da prisão
+EVENTO andar 29 (7): usou pergaminho da imagem espelhada contra guarda da prisão
+EVENTO andar 29 (7): desmontou itens: +3 fragmentos (tem 42)
+EVENTO andar 29 (7): FORJOU armadura de malha metabolizante para Raro
+EVENTO andar 29 (7): melhorou armadura de malha metabolizante para +4
+EVENTO andar 29 (7): comeu ração
+JOGADOR andar=29 nome=7 nivel=15 vida=90 turnos=307 mortos=12 dado=560 tomado=52 mortes=0 itens=10 ouro=1644 seg=9
+EVENTO andar 30 (8): foi ao povoado Carn Dubh
+JOGADOR andar=30 nome=8 nivel=15 vida=90 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1644 seg=0
 EVENTO andar 0 (CarnDubh): CUMPRIU missão de Morag, the Gravedigger
-EVENTO andar 0 (CarnDubh): melhorou armadura de malha para +3
+EVENTO andar 0 (CarnDubh): melhorou luvas cravejadas para +5
 EVENTO andar 0 (CarnDubh): voltou do povoado
-JOGADOR andar=0 nome=CarnDubh nivel=16 vida=95 turnos=19 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1070 seg=0
-EVENTO andar 32 (9a): voltou para um andar já visitado
-EVENTO andar 32 (9a): MORREU (nível 16, perto de Carcereiro Incendiário, fazendo luta com Carcereiro Incendiário, Jailer Thief Guard CustomMob Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow Chill chão:1)
-EVENTO andar 32 (9a): comeu carne misteriosa
-EVENTO andar 32 (9a): MORREU (nível 17, perto de Mestre, fazendo luta com guarda da prisão, CustomMob Log NatureBerriesDropped roseRecharge SeedCounter Tenacity Haste Chill chão:1)
-EVENTO andar 32 (9a): TRAVOU (não achou a escada para 9b): desce pela escada
-MAPA andar 32 (32x32) herói em 398
-################################
-################################
-################################
-################################
-################################
-################################
-################################
-################################
-################################
-################################
-################################
-##########...........###########
-##########....@......###########
-##########...........###########
-###############.################
-###############.################
-###############.################
-###############.################
-###############.################
-###############.################
-##########.....<....Z###########
-################################
-################################
-################################
-################################
-################################
-################################
-################################
-################################
-################################
-################################
-################################
-JOGADOR andar=32 nome=9a nivel=17 vida=100 turnos=29 mortos=4 dado=214 tomado=47 mortes=2 itens=0 ouro=1070 seg=2
-EVENTO andar 33 (9b): comeu carne misteriosa
-EVENTO andar 33 (9b): situação: luta com Guarda Fantasma, alvo 317, herói em 286, vida 27/100
-EVENTO andar 33 (9b): comeu ração de suprimento
-EVENTO andar 33 (9b): situação: luta com Guarda Fantasma, alvo 317, herói em 286, vida 49/100
-EVENTO andar 33 (9b): bebeu poção da força
-EVENTO andar 33 (9b): comeu ração
-EVENTO andar 33 (9b): MORREU (nível 17, perto de Esqueleto do Necromante, fazendo luta com Esqueleto do Necromante, NecroSkeleton Necromancer Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:29)
-EVENTO andar 33 (9b): usou pergaminho da imagem espelhada contra Guarda Fantasma
-EVENTO andar 33 (9b): MORREU (nível 17, perto de ninguém, fazendo pegar item, gás:ToxicGas Log NatureBerriesDropped roseRecharge SeedCounter Tenacity chão:29)
-EVENTO andar 33 (9b): MORREU (nível 17, perto de ninguém, fazendo pegar item, gás:ToxicGas Log NatureBerriesDropped roseRecharge SeedCounter Tenacity chão:29)
-EVENTO andar 33 (9b): MORREU (nível 17, perto de Guarda Fantasma, fazendo luta com Guarda Fantasma, CustomMob Log NatureBerriesDropped roseRecharge SeedCounter Tenacity chão:1)
-EVENTO andar 33 (9b): comeu ração
-EVENTO andar 33 (9b): MORREU (nível 18, perto de ninguém, fazendo pegar item, gás:ToxicGas Log NatureBerriesDropped roseRecharge SeedCounter Tenacity chão:29)
-EVENTO andar 33 (9b): MORREU (nível 18, perto de ninguém, fazendo pegar item, gás:ToxicGas Log NatureBerriesDropped roseRecharge SeedCounter Tenacity chão:29)
-EVENTO andar 33 (9b): situação: luta com esqueleto, alvo 882, herói em 913, vida 20/105
-EVENTO andar 33 (9b): MORREU (nível 18, perto de ninguém, fazendo pegar item, gás:ToxicGas Log NatureBerriesDropped roseRecharge SeedCounter Tenacity chão:29)
-EVENTO andar 33 (9b): MORREU (nível 18, perto de ninguém, fazendo explorar, gás:ToxicGas Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:30)
-EVENTO andar 33 (9b): MORREU (nível 18, perto de ninguém, fazendo explorar, gás:ToxicGas Log NatureBerriesDropped roseRecharge SeedCounter Tenacity chão:30)
-EVENTO andar 33 (9b): MORREU (nível 18, perto de ninguém, fazendo explorar, gás:ToxicGas Log NatureBerriesDropped roseRecharge SeedCounter Tenacity chão:30)
-EVENTO andar 33 (9b): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 33 (9b): mochila (32/41): Flail LeatherArmor ScaleArmor WindWand WandOfDisintegration Void WindWand RingOfWealth AlchemistsToolkit PotionOfLevitation PotionOfMindVision ElixirOfMight PotionOfPurity ScrollOfRemoveCurse ScrollOfRecharging ScrollOfIdentify ScrollOfTransmutation Ankh Ankh Ankh Ankh Stylus Torch TrinketCatalyst TeleportRune Fragments Bomb SpiritBow Bait CeremonialCandle Waterskin VelvetPouch(15) fome=450
-EVENTO andar 33 (9b): comeu ração
-EVENTO andar 33 (9b): MORREU (nível 18, perto de Guarda Fantasma, fazendo luta com Guarda Fantasma, CustomMob Log NatureBerriesDropped roseRecharge SeedCounter Tenacity chão:1)
-EVENTO andar 33 (9b): MORREU (nível 18, perto de ninguém, fazendo pegar item, gás:ToxicGas Log NatureBerriesDropped roseRecharge SeedCounter Tenacity chão:30)
-EVENTO andar 33 (9b): TRAVOU (morreu 12 vezes aqui (último: algo que não via)): desce pela escada
-MAPA andar 33 (31x38) herói em 973
-###############################
-###############################
-###########.....###############
-###########...............#####
-###########.>........##...#####
-####.................##...#####
-####......#######.##......#####
-####.?....#######.##......#####
-######.##########......##.#####
-######..#########......##.#####
-#######.#########...##....#####
-#######.#########...##....#####
-#######.#########.........#####
-######..#######################
-#######################...#####
-###......##############.#######
-###.<....##############.#######
-###......#####.......##.#######
-###......#####.......##..######
-###......#####...#...##########
-###......#########..##.......##
-##############..#........#...##
-########..####...............##
-#########...##.........#.....##
-#########.#.##..#..........#.##
-#########.#.##.#######.......##
-#########......#######...#...##
-##############.#######.......##
-##############.################
-##############.##........######
-#######......#.?#.#############
-#######.....@##.#.#############
-#######......##.#.#############
-#######...#..##...#############
-#######......##################
-#######......##################
-###############################
-###############################
-JOGADOR andar=33 nome=9b nivel=18 vida=105 turnos=1328 mortos=36 dado=2032 tomado=419 mortes=12 itens=5 ouro=1070 seg=55
-EVENTO andar 34 (9c): MORREU (nível 18, perto de Esqueleto do Necromante, fazendo luta com Esqueleto do Necromante, NecroSkeleton Mimic CustomMob Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:1)
-EVENTO andar 34 (9c): jogou poção da chama líquida em piranha gigante
-EVENTO andar 34 (9c): MORREU (nível 18, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Log NatureBerriesDropped roseRecharge SeedCounter Tenacity chão:14)
-EVENTO andar 34 (9c): MORREU (nível 18, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Log NatureBerriesDropped roseRecharge SeedCounter Tenacity chão:14)
-EVENTO andar 34 (9c): MORREU (nível 18, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Log NatureBerriesDropped roseRecharge SeedCounter Tenacity chão:14)
-EVENTO andar 34 (9c): usou a Runa de Teleporte (50ª vez)
-EVENTO andar 34 (9c): jogou poção gélida em esqueleto
-EVENTO andar 34 (9c): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 34 (9c): mochila (32/41): Flail LeatherArmor ScaleArmor WindWand WandOfDisintegration Void WindWand RingOfWealth AlchemistsToolkit PotionOfLevitation PotionOfMindVision ElixirOfMight PotionOfPurity ScrollOfRemoveCurse ScrollOfRecharging ScrollOfIdentify ScrollOfTransmutation Ankh Ankh Ankh Ankh Stylus Torch TrinketCatalyst TeleportRune Fragments Bomb SpiritBow Bait CeremonialCandle Waterskin VelvetPouch(15) fome=450
-EVENTO andar 34 (9c): comeu ração
-EVENTO andar 34 (9c): bebeu Poção de Cura com 18/105 contra Guarda Fantasma
-JOGADOR andar=34 nome=9c nivel=18 vida=105 turnos=373 mortos=32 dado=2048 tomado=159 mortes=4 itens=5 ouro=1278 seg=18
-EVENTO andar 35 (9d): comprou ração por 300
-EVENTO andar 35 (9d): comprou ração por 300
-EVENTO andar 35 (9d): comprou bolo azul por 300
-EVENTO andar 35 (9d): comprou bengala doce por 300
-EVENTO andar 35 (9d): comeu ração
-EVENTO andar 35 (9d): TRAVOU (não conseguiu chegar à escada (alvo 1020, herói em 126)): desce pela escada
-MAPA andar 35 (28x50) herói em 126
-############################
-############################
-########.?????##############
-########.?????##############
-########.?????@....#########
-########.?????####.#########
-########.?????####.#########
-##################.#########
-################.?..########
-################.###########
-################.##.......##
-################.##....<..##
-###############..##.......##
-############################
-##########.......###...#####
-##########.#...#.###.#######
-##########.......###.#######
-##########.......###.#######
-##########.......###..######
-##########.#...#.###########
-##########.......##.......##
-############.....##.......##
-############......#...#...##
-############...#..######..##
-##########.#.#....#....#..##
-##########.#......#....#..##
-##########.#....#.#.......##
-########...#..#...#.......##
-#####....###......##########
-############################
-####...##....#.#############
-####...#.....#.#############
-####...#.....#.#############
-####...#####################
-###########....#############
-#####.....#....#############
-#########.#.>..#############
-#######...#....#############
-#######.###....#############
-#######...#....#############
-#########.##################
-#########.##################
-#########.#....#############
-###########....#############
-###########....#############
-###########....#############
-###########....#############
-###########....#############
-############################
-############################
-JOGADOR andar=35 nome=9d nivel=18 vida=105 turnos=48 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=78 seg=3
-EVENTO andar 36 (9e): jogou poção da chama líquida em Cadáver Assombrado
-EVENTO andar 36 (9e): usou poção da pressa contra esqueleto
-JOGADOR andar=36 nome=9e nivel=19 vida=110 turnos=240 mortos=14 dado=823 tomado=100 mortes=0 itens=6 ouro=218 seg=9
-EVENTO andar 37 (9f): comeu ração
-EVENTO andar 37 (9f): MORREU (nível 19, perto de espectro, fazendo luta com espectro, Wraith Wraith Wraith Wraith Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:9)
-EVENTO andar 37 (9f): MORREU (nível 19, perto de espectro, fazendo luta com espectro, Wraith Wraith Log NatureBerriesDropped roseRecharge SeedCounter Tenacity chão:1)
-EVENTO andar 37 (9f): MORREU (nível 19, perto de espectro, fazendo luta com espectro, Wraith Wraith Wraith Log NatureBerriesDropped roseRecharge SeedCounter Tenacity chão:1)
-EVENTO andar 37 (9f): jogou poção de gás paralítico em esqueleto
-EVENTO andar 37 (9f): MORREU (nível 19, perto de espectro, fazendo luta com espectro, Wraith Wraith Wraith Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:1)
-EVENTO andar 37 (9f): MORREU (nível 19, perto de espectro, fazendo luta com espectro, Wraith Wraith Wraith Wraith Log NatureBerriesDropped roseRecharge SeedCounter Tenacity chão:1)
-EVENTO andar 37 (9f): leu pergaminho do terror contra espectro
-EVENTO andar 37 (9f): MORREU (nível 19, perto de espectro, fazendo luta com espectro, Wraith Wraith Wraith Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:1)
-EVENTO andar 37 (9f): MORREU (nível 19, perto de espectro, fazendo luta com espectro, Wraith TormentedSpirit TormentedSpirit Wraith Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:1)
-EVENTO andar 37 (9f): MORREU (nível 19, perto de espectro, fazendo luta com espectro, Wraith TormentedSpirit TormentedSpirit Wraith Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:1)
-EVENTO andar 37 (9f): MORREU (nível 19, perto de espírito atormentado, fazendo luta com espírito atormentado, TormentedSpirit Wraith Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:1)
-EVENTO andar 37 (9f): MORREU (nível 19, perto de espectro, fazendo luta com espectro, Wraith Wraith Wraith Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:1)
-EVENTO andar 37 (9f): comeu ração
-EVENTO andar 37 (9f): MORREU (nível 19, perto de espectro, fazendo luta com espectro, Wraith Wraith Wraith Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow Haste chão:1)
-EVENTO andar 37 (9f): ABRIU porta trancada
-EVENTO andar 37 (9f): TRAVOU (não achou a escada para 9g): desce pela escada
-MAPA andar 37 (32x32) herói em 324
-################################
-################################
-################################
-################################
-################################
-################################
-################################
-#######.########################
-#######.########################
-####......##....###....#########
-####@..................#########
-#####...........##.....#########
-##########..######.#.###########
-###########.######.#.###########
-########.......##.......########
-########.......##.......########
-########.......##.......########
-##########..#####...#...########
-###########.######.#############
-##########..######.#############
-#######......###.....###########
-#######......###.Z.<.###########
-#######......###.....###########
-#######......###.....###########
-################################
-################################
-################################
-################################
-################################
-################################
-################################
-################################
-JOGADOR andar=37 nome=9f nivel=19 vida=110 turnos=493 mortos=47 dado=282 tomado=375 mortes=11 itens=7 ouro=629 seg=26
-EVENTO andar 38 (9g): jogou poção de gás paralítico em necromante
-EVENTO andar 38 (9g): leu pergaminho do acalento contra enxame de moscas
-EVENTO andar 38 (9g): comeu bolo azul
-EVENTO andar 38 (9g): MORREU (nível 19, perto de ninguém, fazendo pegar item, gás:Fire Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow Burning RejuvenatingStepsCooldown chão:30)
-EVENTO andar 38 (9g): melhorou luvas cravejadas para +4
-EVENTO andar 38 (9g): comeu bengala doce
-EVENTO andar 38 (9g): ABRIU porta trancada
-EVENTO andar 38 (9g): situação: descanso, alvo 868, herói em 868, vida 39/115
-JOGADOR andar=38 nome=9g nivel=20 vida=115 turnos=679 mortos=29 dado=1426 tomado=126 mortes=1 itens=11 ouro=791 seg=23
-EVENTO andar 39 (9h): comeu salgado
-EVENTO andar 39 (9h): MORREU (nível 20, perto de Brigão, fazendo luta com Brigão, CustomMob Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:29)
-EVENTO andar 39 (9h): jogou poção gélida em Mestre
-EVENTO andar 39 (9h): ABRIU porta trancada
-EVENTO andar 39 (9h): MORREU (nível 20, perto de Esqueleto do Necromante, fazendo luta com Esqueleto do Necromante, NecroSkeleton Necromancer Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:1)
-EVENTO andar 39 (9h): comeu melancia
-EVENTO andar 39 (9h): MORREU (nível 20, perto de Esqueleto do Necromante, fazendo luta com Esqueleto do Necromante, NecroSkeleton Necromancer NecroSkeleton Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:1)
-EVENTO andar 39 (9h): situação: luta com Esqueleto do Necromante, alvo 697, herói em 698, vida 20/115
-EVENTO andar 39 (9h): MORREU (nível 20, perto de Esqueleto do Necromante, fazendo luta com Esqueleto do Necromante, NecroSkeleton Necromancer NecroSkeleton Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:1)
-EVENTO andar 39 (9h): MORREU (nível 20, perto de Esqueleto do Necromante, fazendo luta com Esqueleto do Necromante, BoneLord Necromancer NecroSkeleton NecroSkeleton Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:1)
-EVENTO andar 39 (9h): MORREU (nível 20, perto de Esqueleto do Necromante, fazendo luta com Esqueleto do Necromante, Necromancer NecroSkeleton NecroSkeleton Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:1)
-EVENTO andar 39 (9h): MORREU (nível 20, perto de Esqueleto do Necromante, fazendo luta com Esqueleto do Necromante, NecroSkeleton Log NatureBerriesDropped roseRecharge SeedCounter Tenacity chão:1)
-EVENTO andar 39 (9h): MORREU (nível 20, perto de Esqueleto do Necromante, fazendo luta com esqueleto, NecroSkeleton Skeleton Log NatureBerriesDropped roseRecharge SeedCounter Tenacity chão:1)
-EVENTO andar 39 (9h): MORREU (nível 21, perto de Esqueleto do Necromante, fazendo luta com Esqueleto do Necromante, NecroSkeleton Log NatureBerriesDropped roseRecharge SeedCounter Tenacity chão:1)
-EVENTO andar 39 (9h): comeu melancia
-EVENTO andar 39 (9h): situação: luta com Esqueleto do Necromante, alvo 652, herói em 699, vida 4/120
-EVENTO andar 39 (9h): MORREU (nível 21, perto de Esqueleto do Necromante, fazendo esperar, NecroSkeleton Log NatureBerriesDropped roseRecharge SeedCounter Tenacity chão:1)
-EVENTO andar 39 (9h): MORREU (nível 21, perto de Esqueleto do Necromante, fazendo luta com Esqueleto do Necromante, NecroSkeleton Log NatureBerriesDropped roseRecharge SeedCounter Tenacity chão:1)
-EVENTO andar 39 (9h): MORREU (nível 21, perto de Esqueleto do Necromante, fazendo luta com Esqueleto do Necromante, NecroSkeleton NecroSkeleton Log NatureBerriesDropped roseRecharge SeedCounter Tenacity chão:1)
-EVENTO andar 39 (9h): TRAVOU (morreu 12 vezes aqui (último: Esqueleto do Necromante)): desce pela escada
-MAPA andar 39 (48x47) herói em 699
-################################################
-################################################
-##################################......########
-##################################.#.......#####
-##################################......##.#####
-##################################......##.#####
-#######################...########....#.##.#####
-#######################....#.....#......##.#####
-#######################....#.#############..####
-#######################....#.##############.####
-#######################....#.############....###
-#######################....#.############....###
-#######################....#.############....###
-############################.############..>.###
-#####################......@.############....###
-#####################.#......#####...........###
-################......#......#####...........###
-################.######......#####.#....########
-################.######......#####......########
-####.....#.......######......#...#....#.########
-####.....##############..#######.#......########
-####.....##########......#...#####......########
-####.....##########..?.?.#...###################
-####.....##########.?.??.#...###################
-##########........#......#...###################
-##...#####........########...###################
-##.#######.....<..########...###################
-##.#######........##############################
-##.#######........##############################
-##.......#........##############################
-####.###########################################
-###......#..?...################################
-###.####.#..?...################################
-###.####.#..?...################################
-###.######..?...################################
-###.######..?...################################
-###..#####..?...################################
-##########..?...################################
-###......#######################################
-###......#######################################
-################################################
-###...#..#######################################
-###...#..#######################################
-###...#..#######################################
-###...#..#######################################
-################################################
-################################################
-JOGADOR andar=39 nome=9h nivel=21 vida=120 turnos=899 mortos=134 dado=11401 tomado=466 mortes=12 itens=4 ouro=921 seg=78
-EVENTO andar 40 (9i): comeu ração
-EVENTO andar 40 (9i): MORREU (nível 21, perto de Esqueleto do Necromante, fazendo luta com Esqueleto do Necromante, NecroSkeleton NecroSkeleton Log NatureBerriesDropped roseRecharge SeedCounter Tenacity chão:1)
-EVENTO andar 40 (9i): MORREU (nível 21, perto de Esqueleto do Necromante, fazendo luta com Esqueleto do Necromante, NecroSkeleton NecroSkeleton Log NatureBerriesDropped roseRecharge SeedCounter Tenacity chão:1)
-EVENTO andar 40 (9i): MORREU (nível 21, perto de Esqueleto do Necromante, fazendo luta com Esqueleto do Necromante, NecroSkeleton NecroSkeleton Log NatureBerriesDropped roseRecharge SeedCounter Tenacity chão:1)
-EVENTO andar 40 (9i): MORREU (nível 21, perto de Esqueleto do Necromante, fazendo luta com Esqueleto do Necromante, NecroSkeleton NecroSkeleton Log NatureBerriesDropped roseRecharge SeedCounter Tenacity chão:1)
-EVENTO andar 40 (9i): MORREU (nível 21, perto de Esqueleto do Necromante, fazendo luta com Esqueleto do Necromante, NecroSkeleton NecroSkeleton Log NatureBerriesDropped roseRecharge SeedCounter Tenacity chão:1)
-EVENTO andar 40 (9i): MORREU (nível 21, perto de Esqueleto do Necromante, fazendo luta com Esqueleto do Necromante, NecroSkeleton NecroSkeleton Log NatureBerriesDropped roseRecharge SeedCounter Tenacity chão:1)
-EVENTO andar 40 (9i): comeu maçã verde
-EVENTO andar 40 (9i): MORREU (nível 21, perto de Esqueleto do Necromante, fazendo luta com Esqueleto do Necromante, NecroSkeleton Log NatureBerriesDropped roseRecharge SeedCounter Tenacity chão:1)
-EVENTO andar 40 (9i): MORREU (nível 21, perto de Esqueleto do Necromante, fazendo luta com Esqueleto do Necromante, NecroSkeleton Log NatureBerriesDropped roseRecharge SeedCounter Tenacity chão:1)
-EVENTO andar 40 (9i): situação: luta com Esqueleto do Necromante, alvo 760, herói em 790, vida 15/120
-EVENTO andar 40 (9i): MORREU (nível 21, perto de Esqueleto do Necromante, fazendo luta com Esqueleto do Necromante, NecroSkeleton NecroSkeleton Log NatureBerriesDropped roseRecharge SeedCounter Tenacity chão:1)
-EVENTO andar 40 (9i): MORREU (nível 21, perto de Esqueleto do Necromante, fazendo luta com Esqueleto do Necromante, NecroSkeleton NecroSkeleton Log NatureBerriesDropped roseRecharge SeedCounter Tenacity chão:1)
-EVENTO andar 40 (9i): MORREU (nível 21, perto de Esqueleto do Necromante, fazendo luta com Esqueleto do Necromante, NecroSkeleton Log NatureBerriesDropped roseRecharge SeedCounter Tenacity chão:1)
-EVENTO andar 40 (9i): MORREU (nível 21, perto de Esqueleto do Necromante, fazendo luta com Esqueleto do Necromante, NecroSkeleton NecroSkeleton Log NatureBerriesDropped roseRecharge SeedCounter Tenacity chão:1)
-EVENTO andar 40 (9i): TRAVOU (morreu 12 vezes aqui (último: Esqueleto do Necromante)): desce pela escada
-MAPA andar 40 (31x32) herói em 790
-###############################
-###############################
-##########....#################
-#########.....#################
-#########.....#################
-#########.....#.?.......#######
-#########.....#..?......#######
-#########.....#..?....?.#######
-#########.....#...?...??#######
-###############.........#######
-#######.......#.........#######
-#######...>...#......??.#######
-#######.......#.........#######
-#######.......#..?......#######
-#######.......#...?....?#######
-#######.......#.?.......#.#####
-#######.......###########.#####
-#######.......###########.#####
-#######...............###...###
-#######...............#####.###
-#######....##.........#####..##
-#######....##.....#...######.##
-#######.......##..##########.##
-#######..##...##..#############
-#######..##.......######.....##
-##....#.....##.@..######..<..##
-##....#.....##....#....#.....##
-##....#...........######.....##
-##....#...........#############
-##....#########################
-###############################
-###############################
-JOGADOR andar=40 nome=9i nivel=21 vida=120 turnos=502 mortos=58 dado=7354 tomado=407 mortes=12 itens=0 ouro=921 seg=45
-EVENTO andar 41 (9j): comeu ração de suprimento
-EVENTO andar 41 (9j): situação: luta com estátua animada, alvo 867, herói em 867, vida 58/120
-EVENTO andar 41 (9j): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 41 (9j): mochila (35/41): Flail LeatherArmor ScaleArmor MailArmor WindWand WandOfDisintegration Void WindWand WandOfBlastWave WandOfWarding RingOfWealth AlchemistsToolkit PotionOfLevitation PotionOfMindVision ElixirOfMight PotionOfPurity PotionOfInvisibility ScrollOfRemoveCurse ScrollOfRecharging ScrollOfIdentify Ankh Ankh Ankh Ankh Stylus Torch TrinketCatalyst TeleportRune Fragments Bomb SpiritBow Bait CeremonialCandle Waterskin VelvetPouch(17) fome=450
-EVENTO andar 41 (9j): comeu ração
-EVENTO andar 41 (9j): situação: luta com estátua animada, alvo 867, herói em 867, vida 75/120
-EVENTO andar 41 (9j): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 41 (9j): mochila (35/41): Flail LeatherArmor ScaleArmor MailArmor WindWand WandOfDisintegration Void WindWand WandOfBlastWave WandOfWarding RingOfWealth AlchemistsToolkit PotionOfLevitation PotionOfMindVision ElixirOfMight PotionOfPurity PotionOfInvisibility ScrollOfRemoveCurse ScrollOfRecharging ScrollOfIdentify Ankh Ankh Ankh Ankh Stylus Torch TrinketCatalyst TeleportRune Fragments Bomb SpiritBow Bait CeremonialCandle Waterskin VelvetPouch(17) fome=450
-EVENTO andar 41 (9j): situação: luta com estátua animada, alvo 909, herói em 867, vida 92/120
-EVENTO andar 41 (9j): comeu ração
-EVENTO andar 41 (9j): situação: luta com estátua animada, alvo 909, herói em 867, vida 109/120
-EVENTO andar 41 (9j): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 41 (9j): mochila (35/41): Flail LeatherArmor ScaleArmor MailArmor WindWand WandOfDisintegration Void WindWand WandOfBlastWave WandOfWarding RingOfWealth AlchemistsToolkit PotionOfLevitation PotionOfMindVision ElixirOfMight PotionOfPurity PotionOfInvisibility ScrollOfRemoveCurse ScrollOfRecharging ScrollOfIdentify Ankh Ankh Ankh Ankh Stylus Torch TrinketCatalyst TeleportRune Fragments Bomb SpiritBow Bait CeremonialCandle Waterskin VelvetPouch(17) fome=450
-EVENTO andar 41 (9j): comeu ração
-EVENTO andar 41 (9j): situação: luta com estátua animada, alvo 909, herói em 867, vida 120/120
-EVENTO andar 41 (9j): situação: luta com estátua animada, alvo 909, herói em 867, vida 120/120
-EVENTO andar 41 (9j): bebeu Invisibilidade para fugir de necromante
-EVENTO andar 41 (9j): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 41 (9j): comeu ração
-EVENTO andar 41 (9j): MORREU (nível 21, perto de Esqueleto do Necromante, fazendo luta com Esqueleto do Necromante, NecroSkeleton Necromancer Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:9)
-EVENTO andar 41 (9j): comeu maçã verde
-EVENTO andar 41 (9j): TRAVOU (não conseguiu chegar à escada (alvo 790, herói em 768)): desce pela escada
-MAPA andar 41 (42x31) herói em 768
-##########################################
-##########################################
-##########################.......#########
-##########################.......#########
-#############################..###########
-########################.#..#....#########
-###############......###.#..........######
-##########....#....<.....#..........######
-########...##.#......#####..#.......######
-########.####........#############..######
-########.#########################..######
-######...#################################
-######.###########################..######
-######..##################################
-#######.############.....########....#####
-#######.###????????#.....########....#####
-#####...###????????#.....########....#####
-#####.#####????????#.....########....#####
-#####......?@......#.....########.>..#####
-#####..#..##########.....##.....#....#####
-#####.....#################.##############
-#####?.#...?......#########.##############
-#####.............#########.##############
-#######.########..#########.##############
-#####??........#..#########.##############
-#####?...?#.......#######...##############
-#####?...?#...............################
-#####?...?#....#..########################
-#####?????################################
-##########################################
-##########################################
-JOGADOR andar=41 nome=9j nivel=21 vida=120 turnos=1378 mortos=24 dado=2015 tomado=152 mortes=1 itens=6 ouro=921 seg=87
-EVENTO andar 42 (9k): TRAVOU (não achou a escada para 9l): desce pela escada
-MAPA andar 42 (32x32) herói em 340
-################################
-################################
-################################
-################################
-################################
-################################
-################################
-################################
-################################
-####.......................#####
-####................@......#####
-####.......................#####
-####.......................#####
-####.......................#####
-####.......................#####
-####.......................#####
-####.......................#####
-####.......................#####
-####.......................#####
-####.......................#####
-############.......#############
-############Z..<...#############
-################################
-################################
-################################
-################################
-################################
-################################
-################################
-################################
-################################
-################################
-JOGADOR andar=42 nome=9k nivel=21 vida=120 turnos=48 mortos=8 dado=433 tomado=22 mortes=0 itens=1 ouro=921 seg=1
-EVENTO andar 43 (9l): comeu maçã verde
-EVENTO andar 43 (9l): MORREU (nível 21, perto de ninguém, fazendo pegar item, gás:ToxicGas Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow Haste chão:30)
-JOGADOR andar=43 nome=9l nivel=21 vida=120 turnos=109 mortos=5 dado=287 tomado=19 mortes=1 itens=3 ouro=1079 seg=2
-EVENTO andar 44 (9m): comeu melancia
-EVENTO andar 44 (9m): MORREU (nível 21, perto de Guarda Fantasma, fazendo luta com Guarda Fantasma, CustomMob CustomMob Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow Haste chão:6)
-EVENTO andar 44 (9m): MORREU (nível 21, perto de Guarda Fantasma, fazendo luta com Guarda Fantasma, CustomMob CustomMob Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:6)
-EVENTO andar 44 (9m): MORREU (nível 21, perto de Brigão, fazendo luta com Brigão, CustomMob Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:1)
-EVENTO andar 44 (9m): situação: luta com Guarda Fantasma, alvo 868, herói em 869, vida 33/120
-EVENTO andar 44 (9m): comeu ração
-EVENTO andar 44 (9m): situação: luta com Esqueleto do Necromante, alvo 868, herói em 869, vida 37/120
-EVENTO andar 44 (9m): MORREU (nível 21, perto de Guarda Fantasma, fazendo luta com Guarda Fantasma, CustomMob NecroSkeleton Log NatureBerriesDropped roseRecharge SeedCounter Tenacity chão:1)
-EVENTO andar 44 (9m): MORREU (nível 21, perto de Esqueleto do Necromante, fazendo luta com Esqueleto do Necromante, NecroSkeleton Jailer Log NatureBerriesDropped roseRecharge SeedCounter Tenacity Burning chão:1)
-EVENTO andar 44 (9m): comeu ração
-EVENTO andar 44 (9m): MORREU (nível 21, perto de Esqueleto do Necromante, fazendo luta com Esqueleto do Necromante, NecroSkeleton Log NatureBerriesDropped roseRecharge SeedCounter Tenacity chão:1)
-EVENTO andar 44 (9m): situação: luta com Esqueleto do Necromante, alvo 868, herói em 869, vida 30/120
-EVENTO andar 44 (9m): MORREU (nível 21, perto de Esqueleto do Necromante, fazendo esperar, NecroSkeleton Log NatureBerriesDropped roseRecharge SeedCounter Tenacity chão:1)
-EVENTO andar 44 (9m): MORREU (nível 21, perto de Guarda Fantasma, fazendo luta com Guarda Fantasma, CustomMob NecroSkeleton Log NatureBerriesDropped roseRecharge SeedCounter Tenacity chão:1)
-EVENTO andar 44 (9m): lento: 4472 quadros, 2230 decisões, relógio 16804, pronto=false ação=- fazendo luta com Esqueleto do Necromante alvo 868 herói em 869
-EVENTO andar 44 (9m): MORREU (nível 22, perto de Esqueleto do Necromante, fazendo luta com Esqueleto do Necromante, NecroSkeleton Log NatureBerriesDropped roseRecharge SeedCounter Tenacity chão:1)
-EVENTO andar 44 (9m): situação: luta com Guarda Fantasma, alvo 868, herói em 869, vida 19/125
-EVENTO andar 44 (9m): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 44 (9m): mochila (32/41): Flail LeatherArmor ScaleArmor MailArmor MailArmor WindWand WandOfDisintegration Void WindWand WandOfBlastWave WandOfWarding RingOfWealth AlchemistsToolkit PotionOfLevitation PotionOfMindVision ElixirOfMight PotionOfPurity Ankh Ankh Ankh Ankh Stylus Torch TrinketCatalyst TeleportRune Fragments Bomb SpiritBow Bait CeremonialCandle Waterskin VelvetPouch(17) fome=450
-EVENTO andar 44 (9m): comeu ração
-EVENTO andar 44 (9m): MORREU (nível 22, perto de Guarda Fantasma, fazendo luta com Guarda Fantasma, Skeleton CustomMob Log NatureBerriesDropped roseRecharge SeedCounter Tenacity chão:1)
-EVENTO andar 44 (9m): comeu ração de suprimento
-EVENTO andar 44 (9m): situação: luta com necromante, alvo 840, herói em 804, vida 42/125
-EVENTO andar 44 (9m): situação: luta com esqueleto, alvo 840, herói em 804, vida 38/125
-EVENTO andar 44 (9m): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 44 (9m): mochila (33/41): Flail LeatherArmor ScaleArmor MailArmor MailArmor WindWand WandOfDisintegration Void WindWand WandOfBlastWave WandOfWarding RingOfWealth AlchemistsToolkit UnstableSpellbook PotionOfLevitation PotionOfMindVision ElixirOfMight PotionOfPurity Ankh Ankh Ankh Ankh Stylus Torch TrinketCatalyst TeleportRune Fragments Bomb SpiritBow Bait CeremonialCandle Waterskin VelvetPouch(17) fome=450
-EVENTO andar 44 (9m): comeu ração
-EVENTO andar 44 (9m): MORREU (nível 22, perto de Brigão, fazendo luta com Brigão, CustomMob Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:29)
-EVENTO andar 44 (9m): MORREU (nível 22, perto de Carcereiro das Correntes, fazendo luta com Esqueleto do Necromante, Necromancer ChainWarden Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:29)
-EVENTO andar 44 (9m): TRAVOU (morreu 12 vezes aqui (último: Carcereiro das Correntes)): desce pela escada
-MAPA andar 44 (37x37) herói em 203
-#####################################
-#####################################
-##################......#############
-##################......#############
-###############.......#.#############
-###############.##@#....######???####
-###############.##......#......??####
-###############.##......######.??####
-###############.##############.??####
-###############.##############.??####
-###############.##############.??####
-##############################..?####
-#########.......##.....##############
-##??????#.......##.?...######......##
-##?....?#.......##..#########......##
-##?....?#..<....##.....######......##
-##?....?#.......##.....######......##
-##????.?#.......##..#..#.####......##
-##################..####.####......##
-####...#..########.....#...##......##
-####......########.....###.##########
-####......###########..###....#######
-####...#..#......#.....###.##########
-########..#.#..........###.##########
-####......#......#########.##########
-####......#..............#.##########
-###########...........>..############
-###########....#.........############
-###########......####################
-##################???..#.....########
-##################????.#.....########
-########################.....########
-########################.....########
-########################.....########
-########################.....########
-#####################################
-#####################################
-JOGADOR andar=44 nome=9m nivel=22 vida=125 turnos=1604 mortos=96 dado=9113 tomado=509 mortes=12 itens=2 ouro=1079 seg=114
-EVENTO andar 45 (9n): comprou ração por 300
-EVENTO andar 45 (9n): comprou ração por 300
-EVENTO andar 45 (9n): comprou torta de abóbora por 300
-EVENTO andar 45 (9n): comeu ração
-EVENTO andar 45 (9n): ABRIU porta trancada
-EVENTO andar 45 (9n): MORREU (nível 22, perto de Esqueleto do Necromante, fazendo luta com Esqueleto do Necromante, SalvageBench NecroSkeleton Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:6)
-EVENTO andar 45 (9n): comeu ração
-EVENTO andar 45 (9n): bebeu Invisibilidade para fugir de esqueleto
-EVENTO andar 45 (9n): situação: esperar, alvo 533, herói em 621, vida 19/125
-EVENTO andar 45 (9n): TRAVOU (não conseguiu chegar à escada (alvo 533, herói em 621)): desce pela escada
-MAPA andar 45 (30x44) herói em 621
-##############################
-##############################
-##############################
-##############################
-##...........#################
-##.....##....#.###############
-##.....##....#.###############
-##.##.....##.#.#####...?######
-##.##.....##.#....?..#.?######
-##....##.?...#########.?######
-##....##.....#########.?######
-##...........#####...#.?######
-##################...#.?######
-##.......#########...#.?######
-##.......#.......#..##########
-##.<.....#.#####.#####...?..##
-##.?.....#######.#####......##
-##.......#######.#####.>....##
-##.......#######.#####......##
-##############################
-###..#.............#.@....####
-####.#.............#.#########
-####.#..#########..#.#########
-####.#..#...#...#.?#.#########
-######..#...#...#..#.#########
-######..#...#...#..###########
-######..#########........#..##
-######..#...#...#........#..##
-######..#...#...#...?.####..##
-######..#...#...#..?..#..#..##
-######..#########?....#.....##
-######.............?........##
-######.......?...........#..##
-##############################
-######??.?????##..############
-######??.?#???##.#############
-######??....??##...###########
-######??#...#?################
-######???...??#.....##########
-######????#???#.....##########
-######????????#.....##########
-###############.....##########
-##############################
-##############################
-JOGADOR andar=45 nome=9n nivel=22 vida=125 turnos=589 mortos=25 dado=2063 tomado=110 mortes=1 itens=5 ouro=346 seg=26
-EVENTO andar 46 (9o): MORREU (nível 22, perto de Guarda Fantasma, fazendo esperar, Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow Burning chão:1)
-EVENTO andar 46 (9o): comeu torta de abóbora
-EVENTO andar 46 (9o): MORREU (nível 22, perto de Guarda Fantasma, fazendo luta com Guarda Fantasma, CustomMob Necromancer NecroSkeleton Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:29)
-EVENTO andar 46 (9o): jogou poção da chama líquida em Cadáver Assombrado
-EVENTO andar 46 (9o): jogou poção de gás tóxico em Carcereiro Incendiário
-EVENTO andar 46 (9o): ABRIU porta trancada
-EVENTO andar 46 (9o): comeu ração
-JOGADOR andar=46 nome=9o nivel=22 vida=125 turnos=614 mortos=32 dado=2474 tomado=157 mortes=2 itens=6 ouro=1066 seg=23
-EVENTO andar 47 (9p): leu Mapeamento
-EVENTO andar 47 (9p): TRAVOU (não achou a escada para 9q): desce pela escada
-MAPA andar 47 (32x32) herói em 752
-################################
-################################
-################################
-################################
-################################
-################################
-################################
-################################
-####.......................#####
-####.#...#...#...#...#...#.#####
-####.......................#####
-####.......................#####
-####.#...#...#...#...#...#.#####
-####.......................#####
-##########..............########
-##########..............########
-##########..............########
-################################
-################.###############
-################.###############
-################.###############
-##########.............#########
-##########Z............#########
-##########......@......#########
-################################
-################################
-################################
-################################
-################################
-################################
-################################
-################################
-JOGADOR andar=47 nome=9p nivel=22 vida=125 turnos=1 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1066 seg=0
-EVENTO andar 48 (9q): MORREU (nível 22, perto de Mestre, fazendo luta com Mestre, CustomMob Thief Log NatureBerriesDropped roseRecharge SeedCounter Tenacity chão:6)
-EVENTO andar 48 (9q): bebeu poção de experiência
-EVENTO andar 48 (9q): jogou poção de gás tóxico em Mestre
-EVENTO andar 48 (9q): bebeu poção da força
-EVENTO andar 48 (9q): MORREU (nível 23, perto de ninguém, fazendo pegar item, gás:ToxicGas Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:1)
-EVENTO andar 48 (9q): comeu carne grelhada
-EVENTO andar 48 (9q): ABRIU porta trancada
-EVENTO andar 48 (9q): comeu carne grelhada
-EVENTO andar 48 (9q): comeu carne grelhada
-EVENTO andar 48 (9q): usou poção da pressa contra ladrão louco
-EVENTO andar 48 (9q): MORREU (nível 23, perto de Brigão, fazendo luta com Brigão, CustomMob Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:1)
-EVENTO andar 48 (9q): bebeu Invisibilidade para fugir de DM-101
-EVENTO andar 48 (9q): ABRIU porta trancada
-EVENTO andar 48 (9q): comeu maçã verde
-EVENTO andar 48 (9q): comeu maçã verde
-EVENTO andar 48 (9q): situação: descanso, alvo 476, herói em 476, vida 31/130
-EVENTO andar 48 (9q): comeu ração
-EVENTO andar 48 (9q): usou pergaminho da imagem espelhada contra guarda da prisão
-EVENTO andar 48 (9q): MORREU (nível 23, perto de ninguém, fazendo pegar item, gás:ToxicGas Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:1)
-EVENTO andar 48 (9q): MORREU (nível 23, perto de ninguém, fazendo pegar item, gás:ToxicGas Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:1)
-EVENTO andar 48 (9q): MORREU (nível 23, perto de ninguém, fazendo pegar item, gás:ToxicGas Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:1)
-EVENTO andar 48 (9q): MORREU (nível 23, perto de ninguém, fazendo pegar item, gás:ToxicGas Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:1)
-EVENTO andar 48 (9q): MORREU (nível 23, perto de Cópia de Sombra do Tengu, fazendo fugir do gás/fogo, Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:1)
-EVENTO andar 48 (9q): comeu frutinsossa
-EVENTO andar 48 (9q): o jogo não deixou usar frutinsossa
-EVENTO andar 48 (9q): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 48 (9q): mochila (33/41): LeatherArmor ScaleArmor MailArmor MailArmor MailArmor WindWand WandOfDisintegration Void WandOfBlastWave WandOfWarding RingOfWealth RingOfSharpshooting UnstableSpellbook Blandfruit PotionOfLevitation PotionOfMindVision ElixirOfMight PotionOfPurity Ankh Ankh Ankh Ankh Stylus Torch TrinketCatalyst TeleportRune Fragments Bomb SpiritBow Bait CeremonialCandle Waterskin VelvetPouch(18) fome=450
-EVENTO andar 48 (9q): comeu ração
-JOGADOR andar=48 nome=9q nivel=23 vida=130 turnos=1233 mortos=30 dado=1689 tomado=400 mortes=8 itens=15 ouro=1199 seg=38
-EVENTO andar 49 (9r): MORREU (nível 23, perto de Brigão, fazendo luta com Brigão, CustomMob Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow Burning chão:1)
-EVENTO andar 49 (9r): MORREU (nível 23, perto de Mestre, fazendo luta com Mestre, CustomMob Jailer Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:6)
-EVENTO andar 49 (9r): comeu frutinsossa
-EVENTO andar 49 (9r): o jogo não deixou usar frutinsossa
-EVENTO andar 49 (9r): MORREU (nível 23, perto de ninguém, fazendo explorar, Sentry Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:14)
-EVENTO andar 49 (9r): comeu ração
-JOGADOR andar=49 nome=9r nivel=23 vida=130 turnos=177 mortos=9 dado=553 tomado=116 mortes=3 itens=2 ouro=1729 seg=7
-EVENTO andar 50 (9s): usou poção da pressa contra ladrão louco
-EVENTO andar 50 (9s): usou poção da pressa contra Carcereiro Incendiário
-EVENTO andar 50 (9s): melhorou armadura de malha para +4
-EVENTO andar 50 (9s): MORREU (nível 23, perto de ninguém, fazendo fugir do gás/fogo, gás:Fire Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow Burning chão:30)
-EVENTO andar 50 (9s): MORREU (nível 23, perto de ninguém, fazendo pegar item, Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow Burning RejuvenatingStepsCooldown chão:1)
-EVENTO andar 50 (9s): MORREU (nível 23, perto de Brigão, fazendo luta com Brigão, CustomMob Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow RejuvenatingStepsCooldown chão:14)
-EVENTO andar 50 (9s): usou a Runa de Teleporte (75ª vez)
-EVENTO andar 50 (9s): ABRIU porta trancada
-EVENTO andar 50 (9s): comeu frutinsossa
-EVENTO andar 50 (9s): o jogo não deixou usar frutinsossa
-EVENTO andar 50 (9s): comeu carne misteriosa
-EVENTO andar 50 (9s): MORREU (nível 23, perto de ninguém, fazendo fugir do gás/fogo, Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow RejuvenatingStepsCooldown chão:29)
-EVENTO andar 50 (9s): desmontou itens: +27 fragmentos (tem 52)
-EVENTO andar 50 (9s): FORJOU armadura de malha para Épico
-EVENTO andar 50 (9s): bebeu poção da força
-JOGADOR andar=50 nome=9s nivel=23 vida=130 turnos=478 mortos=16 dado=1120 tomado=198 mortes=4 itens=8 ouro=1729 seg=16
-EVENTO andar 51 (9z1): comeu frutinsossa
-EVENTO andar 51 (9z1): o jogo não deixou usar frutinsossa
-EVENTO andar 51 (9z1): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 51 (9z1): mochila (25/41): WindWand WandOfDisintegration Void WandOfBlastWave UnstableSpellbook Blandfruit PotionOfLevitation PotionOfMindVision ElixirOfMight PotionOfPurity Ankh Ankh Ankh Ankh Stylus Torch TrinketCatalyst TeleportRune Fragments Bomb SpiritBow Bait CeremonialCandle Waterskin VelvetPouch(18) fome=450
-EVENTO andar 51 (9z1): comeu ração
-EVENTO andar 51 (9z1): ABRIU porta trancada
-EVENTO andar 51 (9z1): comeu banana
-EVENTO andar 51 (9z1): ABRIU porta trancada
-EVENTO andar 51 (9z1): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 51 (9z1): mochila (26/41): WindWand WandOfDisintegration Void WandOfBlastWave WandOfRegrowth UnstableSpellbook Blandfruit PotionOfLevitation PotionOfMindVision ElixirOfMight PotionOfPurity Ankh Ankh Ankh Ankh Stylus Torch TrinketCatalyst TeleportRune Fragments Bomb SpiritBow Bait CeremonialCandle Waterskin VelvetPouch(18) fome=450
-EVENTO andar 51 (9z1): comeu ração
-EVENTO andar 51 (9z1): comeu ração
-JOGADOR andar=51 nome=9z1 nivel=24 vida=135 turnos=719 mortos=22 dado=1424 tomado=91 mortes=0 itens=9 ouro=2131 seg=20
-EVENTO andar 52 (10): ABRIU porta trancada
-EVENTO andar 52 (10): MORREU (nível 24, perto de Tengu, fazendo luta com Tengu, Tengu Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow LockedFloor chão:1)
-EVENTO andar 52 (10): MORREU (nível 24, perto de Tengu, fazendo luta com Tengu, Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow LockedFloor chão:1)
-EVENTO andar 52 (10): MORREU (nível 24, perto de Tengu, fazendo luta com Tengu, Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow LockedFloor chão:1)
-EVENTO andar 52 (10): MORREU (nível 24, perto de Tengu, fazendo luta com Tengu, Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow LockedFloor RejuvenatingStepsCooldown chão:1)
-EVENTO andar 52 (10): MORREU (nível 24, perto de Tengu, fazendo luta com Tengu, Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow LockedFloor Burning chão:1)
-JOGADOR andar=52 nome=10 nivel=24 vida=135 turnos=352 mortos=1 dado=730 tomado=218 mortes=5 itens=0 ouro=2131 seg=9
-EVENTO andar 53 (11): foi ao povoado Caer Rhew
-JOGADOR andar=53 nome=11 nivel=24 vida=135 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=2131 seg=0
-EVENTO andar 0 (CaerRhew): comeu frutinsossa
-EVENTO andar 0 (CaerRhew): o jogo não deixou usar frutinsossa
-EVENTO andar 0 (CaerRhew): aceitou missão de Eithne, the Smith (Você tem 15 de 15.)
-EVENTO andar 0 (CaerRhew): CUMPRIU missão de Eithne, the Smith
-EVENTO andar 0 (CaerRhew): melhorou luvas cravejadas para +5
-EVENTO andar 0 (CaerRhew): aceitou missão de Saoirse, the Healer (Você tem 3 de 3.)
-EVENTO andar 0 (CaerRhew): aceitou missão de Lorcan, the Hunter (Inimigos derrotados: 0 de 40.)
-EVENTO andar 0 (CaerRhew): voltou do povoado
-JOGADOR andar=0 nome=CaerRhew nivel=24 vida=135 turnos=69 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=2131 seg=1
-EVENTO andar 53 (11): voltou para um andar já visitado
-EVENTO andar 53 (11): comeu frutinsossa
-EVENTO andar 53 (11): o jogo não deixou usar frutinsossa
-EVENTO andar 53 (11): comprou bengala doce por 300
-EVENTO andar 53 (11): comprou ração pequena por 150
-EVENTO andar 53 (11): comprou ração pequena por 150
-EVENTO andar 53 (11): comprou poção da cura por 450
-EVENTO andar 53 (11): comeu bengala doce
-EVENTO andar 53 (11): bebeu Poção de Cura com 38/135 contra Gnoll Bruto
-EVENTO andar 53 (11): situação: luta com Gnoll Bruto, alvo 1013, herói em 1050, vida 135/135
-EVENTO andar 53 (11): comeu ração pequena
-EVENTO andar 53 (11): situação: luta com Gnoll Bruto, alvo 1013, herói em 1050, vida 135/135
-EVENTO andar 53 (11): comeu ração pequena
-EVENTO andar 53 (11): situação: luta com Gnoll Bruto, alvo 1013, herói em 1050, vida 135/135
-EVENTO andar 53 (11): situação: luta com Gnoll Bruto, alvo 1013, herói em 1050, vida 135/135
-EVENTO andar 53 (11): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 53 (11): mochila (27/41): WindWand WandOfDisintegration Void WandOfBlastWave WandOfRegrowth UnstableSpellbook Blandfruit PotionOfLevitation PotionOfMindVision ElixirOfMight PotionOfPurity PotionOfHealing Ankh Ankh Ankh Ankh Stylus Torch TrinketCatalyst TeleportRune Fragments Bomb SpiritBow Bait CeremonialCandle Waterskin VelvetPouch(17) fome=450
-EVENTO andar 53 (11): comeu ração
-EVENTO andar 53 (11): situação: luta com Gnoll Bruto, alvo 1013, herói em 1050, vida 135/135
-EVENTO andar 53 (11): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 53 (11): mochila (27/41): WindWand WandOfDisintegration Void WandOfBlastWave WandOfRegrowth UnstableSpellbook Blandfruit PotionOfLevitation PotionOfMindVision ElixirOfMight PotionOfPurity PotionOfHealing Ankh Ankh Ankh Ankh Stylus Torch TrinketCatalyst TeleportRune Fragments Bomb SpiritBow Bait CeremonialCandle Waterskin VelvetPouch(17) fome=450
-EVENTO andar 53 (11): comeu ração
-EVENTO andar 53 (11): situação: luta com Gnoll Bruto, alvo 1013, herói em 1050, vida 135/135
-EVENTO andar 53 (11): situação: luta com Gnoll Bruto, alvo 1013, herói em 1050, vida 135/135
-EVENTO andar 53 (11): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 53 (11): mochila (27/41): WindWand WandOfDisintegration Void WandOfBlastWave WandOfRegrowth UnstableSpellbook Blandfruit PotionOfLevitation PotionOfMindVision ElixirOfMight PotionOfPurity PotionOfHealing Ankh Ankh Ankh Ankh Stylus Torch TrinketCatalyst TeleportRune Fragments Bomb SpiritBow Bait CeremonialCandle Waterskin VelvetPouch(17) fome=450
-EVENTO andar 53 (11): comeu ração
-EVENTO andar 53 (11): situação: luta com Gnoll Bruto, alvo 1013, herói em 1050, vida 135/135
-EVENTO andar 53 (11): TRAVOU (andar longo demais): desce pela escada
-MAPA andar 53 (36x46) herói em 1050
-####################################
-####################################
-#######################......#######
-######################........######
-######################........######
-################.....#........######
-################.#.###.......#######
-##########....#....#################
-#########.....############.#########
-#########..>..############.....#####
-#########.....##############.#.#####
-#########.....##############.....###
-#########.....#.#..#############.###
-#########.....#.#..#################
-#########....##.#..#..######...#.###
-###############.#..##..####....#.###
-####......#####.#..#.............###
-####......#####.#..#...........#####
-####......##########...........#####
-####......######........###....#####
-####.....######.........###.....####
-####...########........####.....####
-####...#......##......#####.....####
-##.#.#.#......######.#######..######
-##...###......##.###..######..######
-##...###......##.####.#######.######
-##....##......######################
-###...##......#..?##...#############
-###############..<.#.#.#############
-#####.@########....#...#############
-######.########....#.###############
-######....#...#...##################
-#########...########################
-#########.#.########################
-########....########################
-########.##...#....#################
-########.######....#################
-###############....#################
-###......######....#################
-###......###########################
-###......###########################
-###??????###########################
-###......###########################
-###......###########################
-####################################
-####################################
-JOGADOR andar=53 nome=11 nivel=24 vida=135 turnos=1542 mortos=0 dado=0 tomado=4 mortes=0 itens=0 ouro=1081 seg=88
-EVENTO andar 54 (12): comeu frutinsossa
-EVENTO andar 54 (12): o jogo não deixou usar frutinsossa
-EVENTO andar 54 (12): comeu salgado
-EVENTO andar 54 (12): bebeu Poção de Cura com 33/135 contra Gnoll Bruto
-EVENTO andar 54 (12): bebeu Poção de Cura com 42/135 contra Torreta Mágica
-EVENTO andar 54 (12): situação: esperar, alvo 1072, herói em 1034, vida 121/140
-EVENTO andar 54 (12): situação: luta com estátua animada, alvo 997, herói em 1034, vida 43/140
-EVENTO andar 54 (12): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 54 (12): mochila (27/41): MailArmor WindWand WandOfDisintegration Void WandOfBlastWave WandOfRegrowth UnstableSpellbook Blandfruit PotionOfLevitation PotionOfMindVision ElixirOfMight PotionOfPurity Ankh Ankh Ankh Ankh Stylus Torch TrinketCatalyst TeleportRune Fragments Bomb SpiritBow Bait CeremonialCandle Waterskin VelvetPouch(17) fome=450
-EVENTO andar 54 (12): comeu ração
-EVENTO andar 54 (12): situação: esperar, alvo 997, herói em 1034, vida 59/140
-EVENTO andar 54 (12): MORREU (nível 25, perto de estátua animada, fazendo esperar, Statue Log NatureBerriesDropped roseRecharge SeedCounter Tenacity chão:29)
-EVENTO andar 54 (12): MORREU (nível 25, perto de estátua animada, fazendo esperar, Log NatureBerriesDropped roseRecharge SeedCounter Tenacity chão:29)
-EVENTO andar 54 (12): MORREU (nível 25, perto de estátua animada, fazendo esperar, Log NatureBerriesDropped roseRecharge SeedCounter Tenacity chão:29)
-EVENTO andar 54 (12): MORREU (nível 25, perto de estátua animada, fazendo esperar, Log NatureBerriesDropped roseRecharge SeedCounter Tenacity chão:29)
-EVENTO andar 54 (12): MORREU (nível 25, perto de estátua animada, fazendo esperar, Log NatureBerriesDropped roseRecharge SeedCounter Tenacity chão:29)
-EVENTO andar 54 (12): MORREU (nível 25, perto de estátua animada, fazendo esperar, Log NatureBerriesDropped roseRecharge SeedCounter Tenacity chão:29)
-EVENTO andar 54 (12): MORREU (nível 25, perto de estátua animada, fazendo esperar, Log NatureBerriesDropped roseRecharge SeedCounter Tenacity chão:29)
-EVENTO andar 54 (12): MORREU (nível 25, perto de estátua animada, fazendo esperar, Log NatureBerriesDropped roseRecharge SeedCounter Tenacity chão:29)
-EVENTO andar 54 (12): MORREU (nível 25, perto de estátua animada, fazendo esperar, Statue Log NatureBerriesDropped roseRecharge SeedCounter Tenacity chão:29)
-EVENTO andar 54 (12): MORREU (nível 25, perto de estátua animada, fazendo esperar, Log NatureBerriesDropped roseRecharge SeedCounter Tenacity chão:29)
-EVENTO andar 54 (12): MORREU (nível 25, perto de Gnoll Bruto, fazendo esperar, Log NatureBerriesDropped roseRecharge SeedCounter Tenacity chão:29)
-EVENTO andar 54 (12): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 54 (12): mochila (27/41): MailArmor WindWand WandOfDisintegration Void WandOfBlastWave WandOfRegrowth UnstableSpellbook Blandfruit PotionOfLevitation PotionOfMindVision ElixirOfMight PotionOfPurity Ankh Ankh Ankh Ankh Stylus Torch TrinketCatalyst TeleportRune Fragments Bomb SpiritBow Bait CeremonialCandle Waterskin VelvetPouch(17) fome=450
-EVENTO andar 54 (12): comeu ração
-EVENTO andar 54 (12): MORREU (nível 25, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute Statue Log NatureBerriesDropped roseRecharge SeedCounter Tenacity chão:29)
-EVENTO andar 54 (12): TRAVOU (morreu 12 vezes aqui (último: Gnoll Bruto)): desce pela escada
-MAPA andar 54 (38x36) herói em 1034
-######################################
-######################################
-########################..############
-#########...#..#########..############
-#########...#..########..#############
-#####################...##############
-#########...#..######...########????##
-#########...#..#####....########????##
-###################......#######????##
-####?????.########...##.......##????##
-####?????.#########.####.......#.???##
-####?????.###############.....##...?##
-####?????.#########.....#.....####.###
-####?????.########.............###.###
-####?????.########.........#...##..###
-####?????.###...#.........###.###.####
-####????..#...#####......#############
-###################......#####....####
-#######...#.#######......#####....####
-#######...#.#######???...#####....####
-#####.......#######???...#####.<..####
-#####......##.....#..??..#####....####
-#####......##.....#......#####....####
-####......###.....##..??######....####
-####........#.....#############..#####
-####........#.....####################
-####.......#########???######....??###
-######..@#..#......?...?#####.#.???###
-#############..>...?...?#.......???###
-########....#......?....#.??##########
-########....#..........?#???##########
-##############.....?...?##############
-###################?...?##############
-####################???###############
-######################################
-######################################
-JOGADOR andar=54 nome=12 nivel=25 vida=140 turnos=852 mortos=10 dado=1201 tomado=800 mortes=12 itens=2 ouro=1081 seg=48
-EVENTO andar 55 (13): comprou ração por 450
-EVENTO andar 55 (13): comprou ração por 450
-EVENTO andar 55 (13): MORREU (nível 26, perto de DM-200, fazendo luta com DM-200, DM200 Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow Barkskin chão:30)
-EVENTO andar 55 (13): MORREU (nível 26, perto de Goblin, fazendo luta com Goblin, CustomMob Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow RejuvenatingStepsCooldown chão:30)
-EVENTO andar 55 (13): melhorou armadura de malha para +5
-EVENTO andar 55 (13): comeu frutinsossa
-EVENTO andar 55 (13): o jogo não deixou usar frutinsossa
-EVENTO andar 55 (13): comeu ração
-EVENTO andar 55 (13): ABRIU porta trancada
-EVENTO andar 55 (13): MORREU (nível 26, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:6)
-EVENTO andar 55 (13): desmontou itens: +10 fragmentos (tem 17)
-EVENTO andar 55 (13): MORREU (nível 26, perto de ninguém, fazendo esperar, SalvageBench Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:14)
-EVENTO andar 55 (13): bebeu poção da força
-EVENTO andar 55 (13): comeu ração
-EVENTO andar 55 (13): MORREU (nível 26, perto de mímico, fazendo luta com mímico, Mimic DM200 Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:6)
-EVENTO andar 55 (13): MORREU (nível 26, perto de Torreta Mágica, fazendo luta com Torreta Mágica, Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow RejuvenatingStepsCooldown chão:1)
-EVENTO andar 55 (13): MORREU (nível 27, perto de Goblin, fazendo luta com Goblin, CustomMob Log NatureBerriesDropped roseRecharge SeedCounter Tenacity chão:20)
-EVENTO andar 55 (13): MORREU (nível 27, perto de DM-200, fazendo luta com DM-200, DM200 Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:6)
-JOGADOR andar=55 nome=13 nivel=27 vida=150 turnos=563 mortos=19 dado=2116 tomado=379 mortes=8 itens=8 ouro=181 seg=22
-EVENTO andar 56 (14): MORREU (nível 27, perto de Matriarca das Teias, fazendo luta com Matriarca das Teias, WebMatriarch Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow RejuvenatingStepsCooldown chão:1)
-EVENTO andar 56 (14): MORREU (nível 27, perto de guardião invocado, fazendo luta com guardião invocado, Guardian CustomMob RockWorm Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:29)
-EVENTO andar 56 (14): MORREU (nível 27, perto de Goblin, fazendo luta com Goblin, CustomMob RockWorm Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:29)
-EVENTO andar 56 (14): MORREU (nível 27, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:29)
-EVENTO andar 56 (14): MORREU (nível 27, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:29)
-EVENTO andar 56 (14): MORREU (nível 27, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:29)
-EVENTO andar 56 (14): comeu frutinsossa
-EVENTO andar 56 (14): o jogo não deixou usar frutinsossa
-EVENTO andar 56 (14): comeu salgado
-EVENTO andar 56 (14): melhorou luvas cravejadas para +6
-EVENTO andar 56 (14): usou pergaminho da imagem espelhada contra Quebra-Rochas
-EVENTO andar 56 (14): MORREU (nível 28, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow RejuvenatingStepsCooldown chão:14)
-EVENTO andar 56 (14): bebeu Invisibilidade para fugir de DM-200
-EVENTO andar 56 (14): MORREU (nível 28, perto de Morcego Vampiro, fazendo luta com Morcego Vampiro, Bat DM200 Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:9)
-JOGADOR andar=56 nome=14 nivel=28 vida=155 turnos=319 mortos=17 dado=2387 tomado=345 mortes=8 itens=8 ouro=181 seg=15
-EVENTO andar 57 (14a): foi ao povoado Caer Rhew
-JOGADOR andar=57 nome=14a nivel=28 vida=155 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=181 seg=0
-EVENTO andar 0 (CaerRhew): CUMPRIU missão de Lorcan, the Hunter
-EVENTO andar 0 (CaerRhew): voltou do povoado
-JOGADOR andar=0 nome=CaerRhew nivel=28 vida=155 turnos=25 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=181 seg=0
-EVENTO andar 57 (14a): voltou para um andar já visitado
-EVENTO andar 57 (14a): TRAVOU (não conseguiu chegar à escada (alvo 199, herói em 669)): desce pela escada
-MAPA andar 57 (35x38) herói em 669
-###################################
-###################################
-#######################..##########
-################?....#.?..#########
-################.?..?#........??###
-################.?...#..>........##
-############...#??...##.......??.##
-############.##############..??..##
-##########...#######....###..??..##
-##########.##########.#####.??...##
-##########.##########.######?...###
-#####################.#############
-#######.?..###################.####
-#######.....#########.?.######.####
-#######.<...########.....#####.####
-#######....##########...######.####
-##############################.####
-#######.#############....#####.####
-####....#############....#####.####
-####@#.##############..#######.####
-###....###...????......#######.####
-###?#####..?..???......##......####
-###.#####....????......##.#.#######
-###....##.........?...?#....#######
-####.#..#.....???......##.#########
-####...##...?.???......##.#########
-#########?.?.?????....?##.#########
-#########?.?????????.??#?.???######
-#########?.?????????.??#?.#??######
-###?????#...????????.?.#?...?######
-###?...?#....?????.....##...#######
-###?...?#......???.....#?...?######
-###?...?#......???.?...#??#??######
-###?...?#..............#?????######
-###?...?#.......???....############
-###???..#.......???...#############
-###################################
-###################################
-JOGADOR andar=57 nome=14a nivel=28 vida=155 turnos=50 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=181 seg=3
-EVENTO andar 58 (14b): MORREU (nível 28, perto de DM-200, fazendo luta com DM-200, DM200 CustomMob RockWorm Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:1)
-EVENTO andar 58 (14b): MORREU (nível 28, perto de Garimpeiro, fazendo luta com Garimpeiro, CustomMob RockWorm Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:1)
-EVENTO andar 58 (14b): MORREU (nível 28, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:1)
-EVENTO andar 58 (14b): TRAVOU (não achou a escada para 14c): desce pela escada
-MAPA andar 58 (32x32) herói em 615
-################################
-################################
-################################
-################################
-################################
-################################
-################################
-##############.#################
-##############........##########
-############.......Z......######
-###########................#####
-###########................#####
-##########................######
-##########...............#######
-##########...............#######
-##########................######
-#########...####...........#####
-#####.###..#####...........#####
-####...##..####...........######
-####...@....##..........########
-####...................#########
-####...................#########
-#####...................########
-#######................<########
-#########...####################
-################################
-################################
-################################
-################################
-################################
-################################
-################################
-JOGADOR andar=58 nome=14b nivel=28 vida=155 turnos=81 mortos=5 dado=625 tomado=122 mortes=3 itens=0 ouro=181 seg=4
-EVENTO andar 59 (14c): comeu frutinsossa
-EVENTO andar 59 (14c): o jogo não deixou usar frutinsossa
-EVENTO andar 59 (14c): comeu maçã verde
-EVENTO andar 59 (14c): MORREU (nível 28, perto de aranha da caverna, fazendo luta com aranha da caverna, Spinner CustomMob Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:6)
-EVENTO andar 59 (14c): comeu maçã verde
-EVENTO andar 59 (14c): comeu abacaxi
-EVENTO andar 59 (14c): MORREU (nível 28, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:30)
-EVENTO andar 59 (14c): MORREU (nível 28, perto de Homem-Morcego, fazendo luta com Homem-Morcego, CustomMob Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:30)
-EVENTO andar 59 (14c): comeu ração
-EVENTO andar 59 (14c): MORREU (nível 28, perto de ninguém, fazendo pegar item, gás:ToxicGas Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:30)
-EVENTO andar 59 (14c): MORREU (nível 28, perto de ninguém, fazendo pegar item, gás:ToxicGas Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:30)
-EVENTO andar 59 (14c): MORREU (nível 28, perto de ninguém, fazendo pegar item, gás:ToxicGas Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:30)
-EVENTO andar 59 (14c): MORREU (nível 28, perto de ninguém, fazendo explorar, gás:ToxicGas Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:30)
-EVENTO andar 59 (14c): comeu ração
-EVENTO andar 59 (14c): MORREU (nível 28, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:30)
-EVENTO andar 59 (14c): situação: fugir do gás/fogo, alvo 1077, herói em 1077, vida 19/155
-EVENTO andar 59 (14c): MORREU (nível 28, perto de aranha da caverna, fazendo luta com aranha da caverna, Spinner Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:30)
-EVENTO andar 59 (14c): MORREU (nível 28, perto de ninguém, fazendo explorar, gás:ToxicGas Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:30)
-EVENTO andar 59 (14c): MORREU (nível 28, perto de ninguém, fazendo explorar, gás:ToxicGas Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:30)
-EVENTO andar 59 (14c): comeu ração
-EVENTO andar 59 (14c): MORREU (nível 28, perto de ninguém, fazendo explorar, gás:ToxicGas Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:30)
-EVENTO andar 59 (14c): TRAVOU (morreu 12 vezes aqui (último: algo que não via)): desce pela escada
-MAPA andar 59 (39x38) herói em 1153
-#######################################
-#######################################
-######....#############################
-######.....############################
-#####.......###########################
-#####........##########################
-######.......##......##################
-######.......#........#.??#############
-#######?.....#.<......#.??#############
-#######......#.......##...#############
-#######...#############.#.##??...######
-#######...#############...#.......#####
-#######.?.#############.###..??...#####
-#######...#########.....###..???..#####
-###################.#######....???#####
-########.##################.....?######
-########.########.....#####...#########
-########.....####.....#####...#.#######
-############.####.....####....#..######
-############.####.....####....##.######
-############.##############..###.######
-############....#.....##########.######
-#################........??...#..######
-#################.>...........#########
-#################.........??..#########
-#################.........??..#########
-##################........??..#########
-########################..??..#########
-#################......#..??.##########
-#################.....@################
-#################......################
-#################..#...################
-#################......################
-#################......################
-#################......################
-#################......################
-#######################################
-#######################################
-JOGADOR andar=59 nome=14c nivel=28 vida=155 turnos=1058 mortos=29 dado=3079 tomado=569 mortes=12 itens=5 ouro=374 seg=37
-EVENTO andar 60 (14d): melhorou armadura de malha para +6
-EVENTO andar 60 (14d): jogou poção da chama líquida em Morcego Vampiro
-EVENTO andar 60 (14d): MORREU (nível 28, perto de ninguém, fazendo pegar item, gás:Fire Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow Burning RejuvenatingStepsCooldown chão:30)
-EVENTO andar 60 (14d): usou pergaminho da retribuição contra Vampiro
-EVENTO andar 60 (14d): comeu frutinsossa
-EVENTO andar 60 (14d): o jogo não deixou usar frutinsossa
-EVENTO andar 60 (14d): comeu ração
-EVENTO andar 60 (14d): MORREU (nível 28, perto de aranha da caverna, fazendo luta com aranha da caverna, Spinner Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow Roots RejuvenatingStepsCooldown chão:30)
-JOGADOR andar=60 nome=14d nivel=28 vida=155 turnos=319 mortos=15 dado=1760 tomado=147 mortes=2 itens=6 ouro=574 seg=14
-EVENTO andar 61 (14e): MORREU (nível 28, perto de Matriarca das Teias, fazendo luta com Matriarca das Teias, WebMatriarch Spinner Brute Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:30)
-EVENTO andar 61 (14e): ABRIU porta trancada
-EVENTO andar 61 (14e): comeu frutinsossa
-EVENTO andar 61 (14e): o jogo não deixou usar frutinsossa
-EVENTO andar 61 (14e): comeu carne misteriosa
-EVENTO andar 61 (14e): comeu salgado
-EVENTO andar 61 (14e): MORREU (nível 28, perto de Vampiro, fazendo luta com Vampiro, CustomMob Spinner Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:30)
-EVENTO andar 61 (14e): MORREU (nível 28, perto de Xamã da Tempestade, fazendo luta com Xamã da Tempestade, StormShaman Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow FollowupStrikeTracker SnipersMark RejuvenatingStepsCooldown chão:9)
-EVENTO andar 61 (14e): ABRIU porta trancada
-EVENTO andar 61 (14e): comeu ração de suprimento
-JOGADOR andar=61 nome=14e nivel=28 vida=155 turnos=710 mortos=21 dado=2420 tomado=190 mortes=3 itens=8 ouro=1041 seg=25
-EVENTO andar 62 (14f): jogou poção gélida em Gnoll Bruto
-EVENTO andar 62 (14f): bebeu Poção de Cura com 48/155 contra Morcego Vampiro
-EVENTO andar 62 (14f): comeu frutinsossa
-EVENTO andar 62 (14f): o jogo não deixou usar frutinsossa
-EVENTO andar 62 (14f): comeu ração
-EVENTO andar 62 (14f): usou poção da pressa contra Morcego Vampiro
-EVENTO andar 62 (14f): TRAVOU (não conseguiu chegar à escada (alvo 1042, herói em 1023)): desce pela escada
-MAPA andar 62 (46x28) herói em 1023
-##############################################
-##############################################
-##############....##....######################
-##########..#...<.#......#####################
-########...##.....#......#####################
-########.#.###....#......#####################
-########...########......####.....############
-##???....##########.....#####.....############
-##???.#############.##.######.....############
-###############..?#.##...####.....############
-#####...######?.....#..#.####.....############
-####....#...#..???..##...#####################
-####....#####..???..####.#####....############
-#############..???..####...?#......###########
-####.???######.....##########..???..##########
-####....#######....##########..???..##########
-####?.#.#####################..???..#.......##
-####?...##########..##########......#.......##
-####???.##.#######?.###########...#.######..##
-####???.#...######?.##??..###########.......##
-####????#...######?.#......#######..#.......##
-#########...######??#.??........##.##.......##
-#########..@######??#.??......>..#.###########
-##########..#########??..........#############
-#####################............#############
-#############################...##############
-##############################################
-##############################################
-JOGADOR andar=62 nome=14f nivel=28 vida=155 turnos=253 mortos=10 dado=1126 tomado=111 mortes=0 itens=4 ouro=1240 seg=11
-EVENTO andar 63 (14g): MORREU (nível 28, perto de Morcego Vampiro, fazendo luta com Matriarca das Teias, WebMatriarch Bat CustomMob Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:14)
-EVENTO andar 63 (14g): ABRIU porta trancada
-EVENTO andar 63 (14g): comeu frutinsossa
-EVENTO andar 63 (14g): o jogo não deixou usar frutinsossa
-EVENTO andar 63 (14g): MORREU (nível 28, perto de Rei de Diamante, fazendo luta com Rei de Diamante, DiamondKing Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:1)
-EVENTO andar 63 (14g): MORREU (nível 28, perto de Rei de Diamante, fazendo luta com Rei de Diamante, DiamondKing Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:1)
-EVENTO andar 63 (14g): MORREU (nível 28, perto de Rei de Diamante, fazendo luta com Rei de Diamante, DiamondKing Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:1)
-EVENTO andar 63 (14g): MORREU (nível 28, perto de Rei de Diamante, fazendo luta com Rei de Diamante, DiamondKing Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:1)
-EVENTO andar 63 (14g): MORREU (nível 28, perto de Rei de Diamante, fazendo luta com Rei de Diamante, DiamondKing Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:1)
-EVENTO andar 63 (14g): MORREU (nível 28, perto de Rei de Diamante, fazendo luta com Rei de Diamante, DiamondKing Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:1)
-EVENTO andar 63 (14g): MORREU (nível 28, perto de Rei de Diamante, fazendo luta com Rei de Diamante, DiamondKing Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:1)
-EVENTO andar 63 (14g): MORREU (nível 28, perto de Rei de Diamante, fazendo luta com Rei de Diamante, DiamondKing Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:1)
-EVENTO andar 63 (14g): MORREU (nível 28, perto de Rei de Diamante, fazendo luta com Rei de Diamante, DiamondKing Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:1)
-EVENTO andar 63 (14g): MORREU (nível 28, perto de Rei de Diamante, fazendo luta com Rei de Diamante, DiamondKing Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:1)
-EVENTO andar 63 (14g): MORREU (nível 28, perto de Rei de Diamante, fazendo luta com Rei de Diamante, DiamondKing Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:1)
-EVENTO andar 63 (14g): TRAVOU (morreu 12 vezes aqui (último: Rei de Diamante)): desce pela escada
-MAPA andar 63 (32x32) herói em 675
-################################
-################################
-################################
-################################
-################################
-################################
-################################
-################################
-################################
-###.........................####
-##...........................###
-##...........................###
-##...........................###
-##...........................###
-##...........................###
-##...........................###
-##...........................###
-##...........................###
-##...........................###
-##...........................###
-##...........................###
-###@........................####
-################################
-################################
-################################
-################################
-################################
-################################
-################################
-################################
-################################
-################################
-JOGADOR andar=63 nome=14g nivel=28 vida=155 turnos=343 mortos=7 dado=1269 tomado=568 mortes=12 itens=1 ouro=1240 seg=14
-EVENTO andar 64 (14h): comeu frutinsossa
-EVENTO andar 64 (14h): o jogo não deixou usar frutinsossa
-EVENTO andar 64 (14h): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 64 (14h): mochila (31/41): Greatsword PlateArmor WindWand WandOfDisintegration Void WandOfBlastWave WandOfTransfusion WandOfWarding WandOfCorruption UnstableSpellbook Blandfruit PotionOfLevitation PotionOfMindVision ElixirOfMight PotionOfPurity ScrollOfIdentify Ankh Ankh Ankh Ankh Stylus Torch TrinketCatalyst TeleportRune Fragments Bomb SpiritBow Bait CeremonialCandle Waterskin VelvetPouch(18) fome=450
-EVENTO andar 64 (14h): comeu ração
-JOGADOR andar=64 nome=14h nivel=28 vida=155 turnos=62 mortos=3 dado=400 tomado=25 mortes=0 itens=0 ouro=1240 seg=3
-EVENTO andar 65 (14i): MORREU (nível 28, perto de Goblin, fazendo luta com Gnoll Caçador, CustomMob Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow RejuvenatingStepsCooldown chão:30)
-EVENTO andar 65 (14i): MORREU (nível 28, perto de Goblin, fazendo luta com Goblin, CustomMob Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:30)
-EVENTO andar 65 (14i): comprou ração por 450
-EVENTO andar 65 (14i): comprou ração por 450
-EVENTO andar 65 (14i): MORREU (nível 28, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm Log NatureBerriesDropped roseRecharge SeedCounter Tenacity chão:29)
-EVENTO andar 65 (14i): comeu frutinsossa
-EVENTO andar 65 (14i): o jogo não deixou usar frutinsossa
-EVENTO andar 65 (14i): comeu ração
-EVENTO andar 65 (14i): MORREU (nível 28, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:14)
-EVENTO andar 65 (14i): MORREU (nível 28, perto de ninguém, fazendo luta com piranha gigante, Piranha Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:14)
-EVENTO andar 65 (14i): MORREU (nível 28, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:14)
-EVENTO andar 65 (14i): MORREU (nível 28, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:14)
-EVENTO andar 65 (14i): MORREU (nível 28, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:14)
-EVENTO andar 65 (14i): jogou poção de gás paralítico em gnoll xamã
-EVENTO andar 65 (14i): bebeu Poção de Cura com 38/155 contra Goblin
-EVENTO andar 65 (14i): ABRIU porta trancada
-EVENTO andar 65 (14i): MORREU (nível 28, perto de Goblin, fazendo luta com Goblin, CustomMob Log NatureBerriesDropped roseRecharge SeedCounter Tenacity chão:1)
-EVENTO andar 65 (14i): comeu ração
-EVENTO andar 65 (14i): desmontou itens: +55 fragmentos (tem 72)
-EVENTO andar 65 (14i): FORJOU luvas cravejadas para Lendário
-EVENTO andar 65 (14i): jogou poção gélida em Quebra-Rochas
-EVENTO andar 65 (14i): MORREU (nível 28, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:30)
-JOGADOR andar=65 nome=14i nivel=28 vida=155 turnos=560 mortos=16 dado=1864 tomado=587 mortes=10 itens=7 ouro=340 seg=23
-EVENTO andar 66 (14j): MORREU (nível 28, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute RockWorm Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow Hex FollowupStrikeTracker RejuvenatingStepsCooldown chão:30)
-EVENTO andar 66 (14j): MORREU (nível 28, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow Hex chão:30)
-EVENTO andar 66 (14j): MORREU (nível 28, perto de Goblin, fazendo luta com Goblin, CustomMob Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:9)
-EVENTO andar 66 (14j): MORREU (nível 29, perto de gnoll xamã, fazendo luta com gnoll xamã, BlueShaman Log NatureBerriesDropped roseRecharge SeedCounter Tenacity chão:14)
-EVENTO andar 66 (14j): comeu frutinsossa
-EVENTO andar 66 (14j): o jogo não deixou usar frutinsossa
-EVENTO andar 66 (14j): comeu maçã verde
-EVENTO andar 66 (14j): jogou poção de gás tóxico em Gnoll Caçador
-JOGADOR andar=66 nome=14j nivel=29 vida=160 turnos=187 mortos=9 dado=1072 tomado=204 mortes=4 itens=6 ouro=630 seg=7
-EVENTO andar 67 (14k): MORREU (nível 29, perto de gnoll xamã, fazendo luta com gnoll xamã, BlueShaman BlueShaman Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow RejuvenatingStepsCooldown chão:29)
-EVENTO andar 67 (14k): comeu frutinsossa
-EVENTO andar 67 (14k): o jogo não deixou usar frutinsossa
-JOGADOR andar=67 nome=14k nivel=29 vida=160 turnos=120 mortos=6 dado=728 tomado=63 mortes=1 itens=0 ouro=630 seg=5
-EVENTO andar 68 (14l): comeu frutinsossa
-EVENTO andar 68 (14l): o jogo não deixou usar frutinsossa
-EVENTO andar 68 (14l): MORREU (nível 29, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute CustomMob Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow RejuvenatingStepsCooldown chão:30)
-EVENTO andar 68 (14l): MORREU (nível 29, perto de Goblin, fazendo luta com Gnoll Bruto, CustomMob Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:30)
-EVENTO andar 68 (14l): MORREU (nível 29, perto de Goblin, fazendo luta com Goblin, CustomMob Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:30)
-EVENTO andar 68 (14l): MORREU (nível 29, perto de Goblin, fazendo luta com Goblin, CustomMob CustomMob Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:30)
-EVENTO andar 68 (14l): MORREU (nível 29, perto de Goblin, fazendo luta com Goblin, CustomMob CustomMob Log NatureBerriesDropped roseRecharge SeedCounter Tenacity RejuvenatingStepsFurrow chão:30)
-EVENTO andar 68 (14l): MORREU (nível 29, perto de Xamã da Tempestade, fazendo luta com Xamã da Tempestade, StormShaman Log NatureBerriesDropped roseRecharge SeedCounter Tenacity chão:1)
-EVENTO andar 68 (14l): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 68 (14l): mochila (28/41): Scimitar WindWand WandOfDisintegration Void WandOfBlastWave UnstableSpellbook EtherealChains Blandfruit PotionOfLevitation PotionOfMindVision ElixirOfMight PotionOfPurity ScrollOfIdentify Ankh Ankh Ankh Ankh Stylus Torch TrinketCatalyst TeleportRune Fragments Bomb SpiritBow Bait CeremonialCandle Waterskin VelvetPouch(18) fome=450
-EVENTO andar 68 (14l): comeu ração
-EVENTO andar 68 (14l): situação: luta com Capataz, alvo 461, herói em 428, vida 23/160
-EVENTO andar 68 (14l): situação: luta com Capataz, alvo 461, herói em 428, vida 40/160
-EVENTO andar 68 (14l): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 68 (14l): mochila (28/41): Scimitar WindWand WandOfDisintegration Void WandOfBlastWave UnstableSpellbook EtherealChains Blandfruit PotionOfLevitation PotionOfMindVision ElixirOfMight PotionOfPurity ScrollOfIdentify Ankh Ankh Ankh Ankh Stylus Torch TrinketCatalyst TeleportRune Fragments Bomb SpiritBow Bait CeremonialCandle Waterskin VelvetPouch(18) fome=450
-EVENTO andar 68 (14l): comeu ração
-EVENTO andar 68 (14l): situação: esperar, alvo 461, herói em 428, vida 57/160
-EVENTO andar 68 (14l): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 68 (14l): mochila (28/41): Scimitar WindWand WandOfDisintegration Void WandOfBlastWave UnstableSpellbook EtherealChains Blandfruit PotionOfLevitation PotionOfMindVision ElixirOfMight PotionOfPurity ScrollOfIdentify Ankh Ankh Ankh Ankh Stylus Torch TrinketCatalyst TeleportRune Fragments Bomb SpiritBow Bait CeremonialCandle Waterskin VelvetPouch(18) fome=450
-EVENTO andar 68 (14l): comeu ração
-EVENTO andar 68 (14l): situação: luta com Capataz, alvo 461, herói em 428, vida 74/160
-EVENTO andar 68 (14l): situação: luta com Capataz, alvo 461, herói em 428, vida 91/160
-EVENTO andar 68 (14l): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 68 (14l): comeu ração
-EVENTO andar 68 (14l): situação: esperar, alvo 461, herói em 428, vida 108/160
-EVENTO andar 68 (14l): lento: 4615 quadros, 3692 decisões, relógio 30050, pronto=true ação=- fazendo luta com Capataz alvo 461 herói em 428
-EVENTO andar 68 (14l): situação: esperar, alvo 461, herói em 428, vida 125/160
-EVENTO andar 68 (14l): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 68 (14l): comeu ração
-EVENTO andar 68 (14l): situação: luta com Capataz, alvo 461, herói em 428, vida 142/160
-EVENTO andar 68 (14l): TRAVOU (andar longo demais): desce pela escada
-MAPA andar 68 (32x32) herói em 428
-################################
-################################
-################################
-################################
-################################
-################################
-################################
-################################
-################################
-################################
-###.........................####
-###.........................####
-###.........................####
-###.........@...............####
-################################
-#####..........#..........######
-#####..........#..........######
-#####..........#..........######
-################################
-##########.....Z.....###########
-##########.....<.....###########
-################################
-################################
-################################
-################################
-################################
-################################
-################################
-################################
-################################
-################################
-################################
-JOGADOR andar=68 nome=14l nivel=29 vida=160 turnos=1534 mortos=5 dado=602 tomado=279 mortes=6 itens=0 ouro=630 seg=101
-EVENTO andar 69 (14m): comeu frutinsossa
-EVENTO andar 69 (14m): o jogo não deixou usar frutinsossa
-EVENTO andar 69 (14m): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 69 (14m): mochila (27/41): Scimitar WindWand WandOfDisintegration Void WandOfBlastWave UnstableSpellbook EtherealChains Blandfruit PotionOfLevitation PotionOfMindVision ElixirOfMight PotionOfPurity Ankh Ankh Ankh Ankh Stylus Torch TrinketCatalyst TeleportRune Fragments Bomb SpiritBow Bait CeremonialCandle Waterskin VelvetPouch(18) fome=450
-EVENTO andar 69 (14m): comeu ração
-EVENTO andar 69 (14m): situação: esperar, alvo 572, herói em 572, vida 146/160
-EVENTO andar 69 (14m): situação: esperar, alvo 572, herói em 572, vida 159/160
-EVENTO andar 69 (14m): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 69 (14m): mochila (27/41): Scimitar WindWand WandOfDisintegration Void WandOfBlastWave UnstableSpellbook EtherealChains Blandfruit PotionOfLevitation PotionOfMindVision ElixirOfMight PotionOfPurity Ankh Ankh Ankh Ankh Stylus Torch TrinketCatalyst TeleportRune Fragments Bomb SpiritBow Bait CeremonialCandle Waterskin VelvetPouch(18) fome=450
-EVENTO andar 69 (14m): comeu ração
-EVENTO andar 69 (14m): situação: luta com Homem-Morcego, alvo 572, herói em 572, vida 160/160
-EVENTO andar 69 (14m): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 69 (14m): mochila (27/41): Scimitar WindWand WandOfDisintegration Void WandOfBlastWave UnstableSpellbook EtherealChains Blandfruit PotionOfLevitation PotionOfMindVision ElixirOfMight PotionOfPurity Ankh Ankh Ankh Ankh Stylus Torch TrinketCatalyst TeleportRune Fragments Bomb SpiritBow Bait CeremonialCandle Waterskin VelvetPouch(18) fome=450
-EVENTO andar 69 (14m): comeu ração
-EVENTO andar 69 (14m): situação: esperar, alvo 572, herói em 572, vida 160/160
-EVENTO andar 69 (14m): situação: esperar, alvo 572, herói em 572, vida 160/160
-EVENTO andar 69 (14m): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 69 (14m): comeu ração
-EVENTO andar 69 (14m): situação: luta com Homem-Morcego, alvo 572, herói em 572, vida 160/160
-EVENTO andar 69 (14m): situação: luta com Homem-Morcego, alvo 572, herói em 572, vida 160/160
-EVENTO andar 69 (14m): FALTOU COMIDA (ganhou uma ração)
-EVENTO andar 69 (14m): comeu ração
-EVENTO andar 69 (14m): situação: esperar, alvo 572, herói em 572, vida 160/160
-JOGADOR andar=69 nome=14m nivel=29 vida=160 turnos=1495 mortos=0 dado=0 tomado=27 mortes=0 itens=0 ouro=630 seg=97
-JOGADOR fim (tempo acabou) HUNTRESS andar=69 nivel=29 mortes=213 primeira_morte_andar=2 faltou_comida=27 missoes=4/5 gastou=7575 vendeu=0 runa=94 desmontou=27 forjou=6 poderes={} alquimia={} sem_tempo={luta com aranha da caverna=7; explorar=4; luta com Gnoll Caçador=6; luta com Matriarca das Teias=1; luta com enxame de moscas=1500; luta com Gnoll Bruto=1495; luta com Capataz=1475; luta com Quebra-Rochas=6; luta com necromante=149; luta com Carcereiro Incendiário=117; luta com Mamba Negra=1; ir ao caldeirão=161; luta com Guarda Fantasma=952; descer=280; luta com Cadáver Assombrado=18; luta com Besta Tóxica=1; luta com Senhor dos Ossos=1; luta com DM-101=41; luta com DM-200=4; luta com DM-100=17; luta com Vampiro=2; luta com Rei de Diamante=5; luta com Mestre=1; pegar item=15; luta com ladrão louco=1; luta com rato marsupial=2; luta com Brigão=8; luta com Pilar de cristal=4; luta com Homem-Morcego=1486; luta com guarda da prisão=3; luta com Dragãozinho de Fogo=1; luta com esqueleto=393; descanso=1; luta com slime=6; pisar no capim (sementes)=2; luta com Gnoll explorador=1; luta com Cópia de Sombra do Tengu=3; luta com Morcego Vampiro=2; luta com estátua animada=1670; luta com Rainha Ratazana=1; ir à bancada=54; luta com piranha gigante=12; luta com Goblin=1; luta com Garimpeiro=1} portas=36 sementes=23 minutos=25 build=luvas cravejadas +6 | armadura de malha +6
+JOGADOR andar=0 nome=CarnDubh nivel=15 vida=90 turnos=18 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1644 seg=0
+EVENTO andar 30 (8): voltou para um andar já visitado
+EVENTO andar 30 (8): MORREU (nível 16, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Log NatureBerriesDropped SeedCounter Energy chão:29)
+EVENTO andar 30 (8): MORREU (nível 16, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Log NatureBerriesDropped SeedCounter Energy chão:29)
+EVENTO andar 30 (8): MORREU (nível 16, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Log NatureBerriesDropped SeedCounter Energy chão:29)
+EVENTO andar 30 (8): MORREU (nível 16, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Log NatureBerriesDropped SeedCounter Energy chão:29)
+EVENTO andar 30 (8): comeu ração
+EVENTO andar 30 (8): MORREU (nível 16, perto de DM-100, fazendo luta com DM-100, DM100 Log NatureBerriesDropped SeedCounter Energy RejuvenatingStepsFurrow chão:6)
+EVENTO andar 30 (8): comeu banana
+EVENTO andar 30 (8): MORREU (nível 16, perto de guarda da prisão, fazendo luta com guarda da prisão, Guard Log NatureBerriesDropped SeedCounter Energy RejuvenatingStepsFurrow chão:1)
+EVENTO andar 30 (8): ABRIU porta trancada
+EVENTO andar 30 (8): comeu carne grelhada
+EVENTO andar 30 (8): MORREU (nível 16, perto de Cópia de Sombra do Tengu, fazendo esperar, CustomMob Log NatureBerriesDropped SeedCounter Energy chão:6)
+EVENTO andar 30 (8): comeu salgado
+EVENTO andar 30 (8): MORREU (nível 16, perto de Cópia de Sombra do Tengu, fazendo esperar, CustomMob Log NatureBerriesDropped SeedCounter Energy chão:6)
+EVENTO andar 30 (8): situação: esperar, alvo 1313, herói em 1313, vida 23/95
+EVENTO andar 30 (8): MORREU (nível 16, perto de Cópia de Sombra do Tengu, fazendo esperar, CustomMob Log NatureBerriesDropped SeedCounter Energy chão:6)
+EVENTO andar 30 (8): MORREU (nível 16, perto de Cópia de Sombra do Tengu, fazendo esperar, CustomMob Log NatureBerriesDropped SeedCounter Energy chão:6)
+EVENTO andar 30 (8): MORREU (nível 16, perto de Cópia de Sombra do Tengu, fazendo esperar, CustomMob Log NatureBerriesDropped SeedCounter Energy chão:6)
+EVENTO andar 30 (8): MORREU (nível 16, perto de Cópia de Sombra do Tengu, fazendo esperar, CustomMob Log NatureBerriesDropped SeedCounter Energy chão:6)
+EVENTO andar 30 (8): PULOU O ANDAR (morreu 12 vezes aqui (último: Cópia de Sombra do Tengu)): vai para o próximo
+MAPA andar 30 (45x48) herói em 1313
+#############################################
+#############################################
+#############################...#..#.#.#...##
+#############################.###.##.....####
+#############################...#..#####...##
+###############################.#.....#..####
+#############################.....###.##.#.##
+#################################.#....#...##
+#############################.....#.##...####
+#############################.#######..###.##
+############......#..########.....#.##.#.#.##
+############...?..#..#......#.#####.#......##
+############......##.#..>...#.#.....#..#.#.##
+############.....?####......#...#.#.####.#.##
+############......####......###.#.#....#.#.##
+############......####......#.#.#.######.#.##
+############......####......#...#...#....#.##
+#############################################
+#######......##############.....#############
+#######.#..#.##############.....#############
+#######......##############.....#############
+#######......#######....###.....#############
+#######......#.....#....###.....#############
+#######.#..#.#.###.#....###.....#############
+#######......#.###......#####################
+##################.#....####...##############
+##########.#######.#....####.################
+##......##.#######.#########.################
+##......##.#######.#########..###############
+##......@..##################.###############
+#########..#####........#.....###############
+################........#####################
+##########.....#........#.....###############
+##########.....#........#...#.###############
+##########.....#........#.....###############
+##########.....#........#.....###############
+##########.<...#........#.....###############
+##########.....#........#.#...###############
+##########.....#........#.....###############
+################........#####################
+#########......##############################
+#########......#?.?#????#####################
+#########......#?....???#####################
+#########......#?#...#??#####################
+#########......#??...???#####################
+#########......#???#????#####################
+#############################################
+#############################################
+JOGADOR andar=30 nome=8 nivel=16 vida=95 turnos=585 mortos=14 dado=805 tomado=426 mortes=12 itens=8 ouro=1808 seg=21
+EVENTO andar 31 (9): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 31 (9): mochila (20/41): WindWand Void TalismanOfForesight PotionOfPurity PotionOfMindVision Ankh Ankh Ankh Ankh Stylus Torch TrinketCatalyst TeleportRune Fragments Bomb SpiritBow Bait CeremonialCandle Waterskin VelvetPouch(12) fome=450
+EVENTO andar 31 (9): comeu ração
+EVENTO andar 31 (9): situação: luta com DM-100, alvo 427, herói em 388, vida 32/95
+JOGADOR resultado=concluida (tempo acabou)
+JOGADOR andar=31 nome=9 nivel=17 vida=100 turnos=368 mortos=5 dado=225 tomado=22 mortes=0 itens=1 ouro=1808 seg=17
+JOGADOR fim (tempo acabou) HUNTRESS andar=31 nivel=17 mortes=67 primeira_morte_andar=2 faltou_comida=1 missoes=1/2 gastou=3875 vendeu=520 runa=40 desmontou=14 forjou=3 poderes={} alquimia={torta de carne=1} sem_tempo={pegar item=8; explorar=1; fugir do gás/fogo=5; luta com enxame de moscas=2; luta com Mamba Negra=1; ir ao caldeirão=81; luta com caranguejo de esgoto=19; luta com Guarda Fantasma=2; luta com Cópia de Sombra do Tengu=116; luta com Besta Tóxica=2; luta com Barata=5; luta com Aranha tecelã=2; luta com DM-100=258} portas=16 sementes=11 erros_do_robo=0 minutos=5 build=luvas cravejadas +5 | armadura de malha metabolizante +4
 AVISO erros registrados no teste: 0
 FIM
