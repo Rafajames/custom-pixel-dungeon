@@ -132,7 +132,7 @@ public class MissileSprite extends ItemSprite implements Tweener.Listener {
 		PointF d = PointF.diff( to, from );
 		speed.set(d).normalize().scale(SPEED);
 
-		//James (23/12): o especial da Atiradora é uma flecha de energia desenhada por cima; a comum voa escondida
+		//James (23/12): o Tiro Espiritual da Caçadora é uma flecha de energia desenhada por cima; a comum voa escondida
 		boolean special = item instanceof SpiritBow.SpiritArrow && ((SpiritBow.SpiritArrow) item).special();
 		alpha(special ? 0 : 1);
 		

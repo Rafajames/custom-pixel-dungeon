@@ -207,6 +207,7 @@ enum class GeneralAsset(override val path: String) : Asset {
     BUFF_FROST("interfaces/buffs/frost.png"),
     BUFF_BLINDNESS("interfaces/buffs/blindness.png"),
     BUFF_COMBO("interfaces/buffs/combo.png"),
+    BUFF_JAMES_SPIRIT_SHOT("interfaces/buffs/james_spirit_shot.png"),
     BUFF_FURY("interfaces/buffs/fury.png"),
     BUFF_HERB_HEALING("interfaces/buffs/herb_healing.png"),
     BUFF_ARMOR("interfaces/buffs/armor.png"),
@@ -279,6 +280,7 @@ enum class GeneralAsset(override val path: String) : Asset {
     LARGE_BUFF_FROST("interfaces/large_buffs/frost.png"),
     LARGE_BUFF_BLINDNESS("interfaces/large_buffs/blindness.png"),
     LARGE_BUFF_COMBO("interfaces/large_buffs/combo.png"),
+    LARGE_BUFF_JAMES_SPIRIT_SHOT("interfaces/large_buffs/james_spirit_shot.png"),
     LARGE_BUFF_FURY("interfaces/large_buffs/fury.png"),
     LARGE_BUFF_HERB_HEALING("interfaces/large_buffs/herb_healing.png"),
     LARGE_BUFF_ARMOR("interfaces/large_buffs/armor.png"),
@@ -333,6 +335,7 @@ enum class GeneralAsset(override val path: String) : Asset {
     LARGE_BUFF_DUEL_COMBO("interfaces/large_buffs/duel_combo.png"),
     LARGE_BUFF_DAZE("interfaces/large_buffs/dazed.png"),
 
+    HERO_ICON_JAMES_SPIRIT_SHOT("interfaces/hero_icons/james_spirit_shot.png"),
     HERO_ICON_JAMES_PUGILIST("interfaces/hero_icons/james_pugilist.png"),
     HERO_ICON_JAMES_NECROMANTE("interfaces/hero_icons/james_necromante.png"),
     HERO_ICON_JAMES_DOPPELGANGER("interfaces/hero_icons/james_doppelganger.png"),

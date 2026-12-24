@@ -7,7 +7,7 @@ import com.watabou.noosa.Image;
 import com.watabou.utils.PointF;
 
 /**
- * Flecha do Tiro Espiritual da Atiradora: os próprios desenhos do Gemini que o James escolheu (23/12), recortados por
+ * Flecha do Tiro Espiritual da Caçadora: os próprios desenhos do Gemini que o James escolheu (23/12), recortados por
  * tools/make_tiro_espiritual.py. Acompanha a flecha comum, que voa escondida: o acerto, o dano e o tempo do tiro são os dela.
  * Quadros: 0 flecha, 1 voo inicial, 2 velocidade máxima, 3 impacto, 4 explosão, 5 dissipação.
  */

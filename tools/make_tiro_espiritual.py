@@ -45,6 +45,24 @@ def main(src, dst):
         px = (TIP if k < 3 else W // 2) - round((ax - x0) / ZOOM)
         sheet.alpha_composite(small, (k * W + max(0, px), H // 2 - round((ay - y0) / ZOOM)))
     sheet.save(dst)
+    icons()
+
+
+def icons():
+    """ícones do poder: a flecha em diagonal, 16x16 (botão e janela) e 7x7 (barra de efeitos)"""
+    base = 'core/src/main/assets/interfaces/'
+    keys = {'W': (244, 255, 253, 255), 'P': (180, 255, 246, 255), 'C': (98, 234, 226, 255), 'S': (53, 180, 184, 255), 'D': (21, 85, 96, 255)}
+    big = ['................', '..........DDDDD.', '.........DPPWWD.', '..........DPWWD.', '.........DWWWPD.', '........DWWDPPD.',
+           '.......DWWD.DPD.', '......DPPD...D..', '..D..DPPD.......', '.DCDDPPD........', '.DCCPPD.........', '.DSCCCDD........',
+           '..DSCCCCD.......', '.DSDSSSD........', '..D.DDD.........', '................']
+    small = ['...CPWW', '....PWW', '...PWPP', 'C.PW..C', 'CCW....', 'SCC....', '.SSC...']
+    for name, rows in (('large_buffs/', big), ('hero_icons/', big), ('buffs/', small)):
+        im = Image.new('RGBA', (len(rows[0]), len(rows)))
+        for y, r in enumerate(rows):
+            for x, c in enumerate(r):
+                if c in keys:
+                    im.putpixel((x, y), keys[c])
+        im.save(base + name + 'james_spirit_shot.png')
 
 
 if __name__ == '__main__':

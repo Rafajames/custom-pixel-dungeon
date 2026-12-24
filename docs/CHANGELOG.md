@@ -1,5 +1,12 @@
 # Changelog
 
+## Caçadora: Tiro Espiritual
+
+- A Caçadora ganhou um ataque especial: o Tiro Espiritual. Ela puxa o arco, junta energia e solta uma flecha de luz que explode no alvo.
+- Para carregar, acerte 5 flechas do arco em inimigos. Quando carregar, o botão de ação acende no canto direito e fica aceso até você usar.
+- O Tiro Espiritual nunca erra e causa o dobro do dano de uma flecha.
+- Vale para toda Caçadora, com qualquer subclasse. O especial da Atiradora continua como era.
+
 ## Heróis com desenho novo
 
 - Dez heróis foram redesenhados com a roupa da arte grande de cada um: Guerreiro, Mago, Ladino, Caçadora, Duelista, Lutador, Besteiro, Espadachim Espectral, Invocador e Druida.
