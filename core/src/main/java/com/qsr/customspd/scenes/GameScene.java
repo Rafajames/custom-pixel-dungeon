@@ -664,8 +664,29 @@ public class GameScene extends PixelScene {
 		}
 	}
 	
+	//in milliseconds. Android waits for the game to pause, and may kill it after about 5 seconds.
+	//This must also leave time to save
+	private static final int PAUSE_WAIT = 1500;
+
 	@Override
-	public synchronized void onPause() {
+	public void onPause() {
+		//not synchronized until turns are held, as the actor thread needs this scene's lock to finish its action
+		try {
+			if (Actor.holdTurns( PAUSE_WAIT )) {
+				save();
+			} else {
+				//saving now could lose items, so the previous save is kept
+				Throwable t = new Throwable();
+				if (actorThread != null) t.setStackTrace(actorThread.getStackTrace());
+				ShatteredPixelDungeon.reportException(
+						new RuntimeException("game not saved on pause, a turn is taking too long! ", t));
+			}
+		} finally {
+			Actor.releaseTurns();
+		}
+	}
+
+	private synchronized void save() {
 		try {
 			Dungeon.saveAll();
 			Badges.saveGlobal();

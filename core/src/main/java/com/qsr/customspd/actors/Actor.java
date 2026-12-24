@@ -233,13 +233,86 @@ public abstract class Actor implements Bundlable {
 	}
 	
 	public static boolean keepActorThreadAlive = true;
-	
+
+	// *** Pausing turns, so that the game can be saved from the render thread ***
+	// The actor thread enters a step before it picks who acts, and leaves it once that act is over.
+	// It is outside of a step while it waits for a sprite to move, or for the render thread to wake it.
+	// While turns are held no step can begin, so nothing in the actor thread touches the game state.
+
+	private static final Object stepLock = new Object();
+	private static boolean inStep = false;
+	private static boolean turnsHeld = false;
+
+	/**
+	 * Stops the actor thread between two actions. Must always be followed by releaseTurns().
+	 * The caller must not own any lock which an acting actor may need, such as the one of GameScene.
+	 * @return false if the current action did not finish in time. The game state is then still changing!
+	 */
+	public static boolean holdTurns( long msToWait ) {
+		long end = System.nanoTime() + msToWait * 1_000_000L;
+		boolean interrupted = false;
+		synchronized (stepLock) {
+			turnsHeld = true;
+			long left;
+			while (inStep && (left = end - System.nanoTime()) > 0) {
+				try {
+					stepLock.wait( left / 1_000_000L + 1 );
+				} catch (InterruptedException e) {
+					interrupted = true;
+				}
+			}
+			if (interrupted) Thread.currentThread().interrupt();
+			return !inStep;
+		}
+	}
+
+	public static void releaseTurns() {
+		synchronized (stepLock) {
+			turnsHeld = false;
+			stepLock.notifyAll();
+		}
+	}
+
+	private static void enterStep() {
+		boolean interrupted = false;
+		synchronized (stepLock) {
+			while (turnsHeld) {
+				try {
+					stepLock.wait();
+				} catch (InterruptedException e) {
+					interrupted = true;
+				}
+			}
+			inStep = true;
+		}
+		//process() is the one who deals with interruptions
+		if (interrupted) Thread.currentThread().interrupt();
+	}
+
+	private static void leaveStep() {
+		synchronized (stepLock) {
+			inStep = false;
+			stepLock.notifyAll();
+		}
+	}
+
 	public static void process() {
+		try {
+			processTurns();
+		} finally {
+			//if an actor throws an exception this thread is over, and nobody should wait for it
+			leaveStep();
+		}
+	}
+
+	private static void processTurns() {
 		
 		boolean doNext;
 		boolean interrupted = false;
 
 		do {
+
+			enterStep();
 			
 			current = null;
 			if (!interrupted) {
@@ -265,6 +338,7 @@ public abstract class Actor implements Bundlable {
 				if (acting instanceof Char && ((Char) acting).sprite != null) {
 					// If it's character's turn to act, but its sprite
 					// is moving, wait till the movement is over
+					leaveStep();
 					try {
 						synchronized (((Char)acting).sprite) {
 							if (((Char)acting).sprite.isMoving) {
@@ -274,6 +348,7 @@ public abstract class Actor implements Bundlable {
 					} catch (InterruptedException e) {
 						interrupted = true;
 					}
+					enterStep();
 				}
 				
 				interrupted = interrupted || Thread.interrupted();
@@ -300,6 +375,8 @@ public abstract class Actor implements Bundlable {
 			} else {
 				doNext = false;
 			}
+
+			leaveStep();
 
 			if (!doNext){
 				synchronized (Thread.currentThread()) {

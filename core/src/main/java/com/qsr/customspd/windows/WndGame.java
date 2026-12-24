@@ -116,12 +116,21 @@ public class WndGame extends Window {
 		addButton(curBtn = new RedButton(Messages.get(this, "menu")) {
 			@Override
 			protected void onClick() {
-				try {
-					Dungeon.saveAll();
-				} catch (IOException e) {
-					ShatteredPixelDungeon.reportException(e);
-				}
-				Game.switchScene(TitleScene.class);
+				//saves once the game scene is destroyed, as only then the actor thread is surely stopped
+				Game.switchScene(TitleScene.class, new Game.SceneChangeCallback() {
+					@Override
+					public void beforeCreate() {
+						try {
+							Dungeon.saveAll();
+						} catch (IOException e) {
+							ShatteredPixelDungeon.reportException(e);
+						}
+					}
+
+					@Override
+					public void afterCreate() {
+					}
+				});
 			}
 		});
 		curBtn.icon(new Image(Asset.getAssetFilePath(GeneralAsset.ICON_DISPLAY_PORT)));
