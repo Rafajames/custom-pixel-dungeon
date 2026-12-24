@@ -20,7 +20,12 @@
 
 ## Cópia do Invocador
 
-- A Cópia do Pacto causa 80% do dano do herói (era 70%), também quando usa uma arma que achou.
+- A Cópia do Pacto causa 80% do dano do herói (era 70%).
+- Agora você escolhe o equipamento da cópia: no Sino dos Pactos, toque em EQUIPAR CÓPIA. Cabe uma arma ou uma varinha, e uma armadura. O Doppelgänger equipa as duas cópias, cada uma do seu jeito.
+- Cada cópia tem uma postura: Ataque, Defesa ou Exploração.
+- Com varinha, a cópia atira de longe e gasta as cargas dela, que voltam com o tempo. Só servem varinhas que causam dano.
+- O equipamento fica guardado quando a cópia cai. Ela não equipa mais nada sozinha.
+- As cópias têm olhos vermelhos.
 - Só dá para invocar outra cópia, ou o Exército, quando nenhuma cópia está viva. A tentativa não gasta energia.
 - O Exército do Doppelgänger chama 2 cópias (eram 3).
 - O Necromante mantém até 3 aliados no total: esqueletos, Cavaleiro de Osso, cópia e companheiro do Sino. Com 3 de pé, o Cavaleiro toma o lugar de um esqueleto.

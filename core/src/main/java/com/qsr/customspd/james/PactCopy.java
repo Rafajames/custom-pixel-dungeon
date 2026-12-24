@@ -22,9 +22,15 @@ import com.qsr.customspd.items.potions.PotionOfHealing;
 import com.qsr.customspd.items.weapon.melee.MeleeWeapon;
 import com.qsr.customspd.actors.buffs.Buff;
 import com.qsr.customspd.actors.buffs.Haste;
+import com.qsr.customspd.actors.buffs.Burning;
+import com.qsr.customspd.actors.buffs.Invisibility;
+import com.qsr.customspd.items.armor.glyphs.AntiMagic;
+import com.qsr.customspd.items.armor.glyphs.Brimstone;
 import java.util.ArrayList;
 import com.qsr.customspd.items.scrolls.ScrollOfTeleportation;
 import com.qsr.customspd.scenes.GameScene;
+import com.qsr.customspd.items.wands.DamageWand;
+import com.watabou.utils.Callback;
 import com.qsr.customspd.sprites.CharSprite;
 import com.qsr.customspd.sprites.MirrorSprite;
 import com.qsr.customspd.utils.GLog;
@@ -43,6 +49,8 @@ public class PactCopy extends DirectableAlly {
 
 	/** cor da aura que mostra que é cópia */
 	public static final int AURA = 0x66FFCC;
+	/** folha do herói com olhos vermelhos (tools/make_copia_olhos.py) */
+	public static final String COPY_SHEET = "sprites/chars/copia/james_hero_summoner_olhos.png";
 	/** quantas cópias podem existir ao mesmo tempo; a mais antiga some quando passa disso */
 	public static final int MAX = 2;
 	/** turnos que ela fica do seu lado depois que você manda ela te seguir */
@@ -52,19 +60,24 @@ public class PactCopy extends DirectableAlly {
 	private int follow = 0;
 	/** força da cópia: a do herói quando ela nasce */
 	private int str = 10;
-	/** o que é só dela: arma, armadura e poções que guarda para usar */
-	private MeleeWeapon weapon;
-	private Armor armor;
+	/** qual equipamento do herói ela usa (PactGear): 0 ou 1 */
+	private int number = 0;
+	/** inimigo que o herói mandou atacar: vale até para quem está na Defesa */
+	private Char ordered;
+	/** poções que guarda para usar */
 	private ArrayList<Potion> potions = new ArrayList<>();
 	/** o que ela pegou para o herói: fica com ela até o herói tocar nela */
 	private ArrayList<Item> carried = new ArrayList<>();
 	private int gold = 0;
+	/** até que distância do herói a postura Defesa luta */
+	private static final int GUARD = 3;
 
 	{
 		spriteClass = Sprite.class;
 		HP = HT = 10;
 		EXP = 0;
 		WANDERING = new Explore();
+		HUNTING = new Hunt();
 		state = WANDERING;
 	}
 
@@ -78,9 +91,11 @@ public class PactCopy extends DirectableAlly {
 			int c = hero.pos + PathFinder.CIRCLE8[n];
 			if (!Dungeon.level.passable[c] || Dungeon.level.avoid[c] || Actor.findChar(c) != null) continue;
 			trim();
+			int number = freeNumber();
 			PactCopy copy = new PactCopy();
+			copy.number = number;
 			copy.HP = copy.HT = Math.max(10, hero.HT * share / 100);
-			copy.armTier = hero.tier();
+			copy.armTier = copy.lookTier();
 			copy.str = hero.STR();
 			copy.pos = c;
 			GameScene.add(copy);
@@ -91,6 +106,16 @@ public class PactCopy extends DirectableAlly {
 			made++;
 		}
 		return made;
+	}
+
+	/** o primeiro equipamento que nenhuma cópia viva está usando */
+	private static int freeNumber() {
+		for (int i = 0; i < MAX; i++) {
+			boolean used = false;
+			for (Mob m : Dungeon.level.mobs) if (m instanceof PactCopy && m.isAlive() && ((PactCopy) m).number == i) used = true;
+			if (!used) return i;
+		}
+		return 0;
 	}
 
 	/** passou do limite: a cópia mais antiga se desfaz */
@@ -121,12 +146,24 @@ public class PactCopy extends DirectableAlly {
 		return Dungeon.hero;
 	}
 
+	public PactGear.Build gear() {
+		//um personagem que não é o Doppelgänger só enxerga o primeiro equipamento
+		return PactGear.of(hero(), Math.min(number, PactGear.slots(hero()) - 1));
+	}
+
+	private int lookTier() {
+		return gear().armor != null ? gear().armor.tier : hero().tier();
+	}
+
 	@Override public String name() { return Tr.t("Pact Copy"); }
 	@Override public String description() {
-		String d = Tr.t("A copy of you made by the pact. It explores the floor on its own, fights, picks up what it finds and changes floors along with you. It keeps potions of healing and haste, and better weapons and armor it can carry; it opens chests and doors with the keys it finds; it carries everything else and hands it over when you tap it. It leaves quest items for you.");
+		String d = Tr.t("A copy of you made by the pact. It explores the floor on its own, fights, picks up what it finds and changes floors along with you. Choose its weapon or wand, its armor and its posture in the Bell of Pacts. It keeps potions of healing and haste; it opens chests and doors with the keys it finds; it carries everything else and hands it over when you tap it. It leaves quest items for you.");
 		d += Tr.t("\n\nStrength: ") + str;
-		if (weapon != null) d += Tr.t("\nWeapon: ") + weapon.name();
-		if (armor != null) d += Tr.t("\nArmor: ") + armor.name();
+		PactGear.Build g = gear();
+		d += Tr.t("\nPosture: ") + WndPactCopy.postureName(g.posture);
+		if (g.weapon != null) d += Tr.t("\nWeapon: ") + g.weapon.name();
+		if (g.wand != null) d += Tr.t("\nWand: ") + g.wand.name() + " (" + g.wand.curCharges + "/" + g.wand.maxCharges + ")";
+		if (g.armor != null) d += Tr.t("\nArmor: ") + g.armor.name();
 		if (!potions.isEmpty()) d += Tr.t("\nPotions kept: ") + potions.size();
 		if (!carried.isEmpty() || gold > 0) d += Tr.t("\nCarrying for you: ") + carried.size() + Tr.t(" items and ") + gold + Tr.t(" gold");
 		return d;
@@ -134,51 +171,152 @@ public class PactCopy extends DirectableAlly {
 
 	@Override
 	public int damageRoll() {
-		//bate com a arma que achou ou, sem ela, com a do herói
+		//bate com a arma que o herói deu; com varinha e sem carga, bate de mão vazia; sem nada, usa a arma do herói
 		Hero h = hero();
-		int dmg = weapon != null ? weapon.damageRoll(this) : h.belongings.weapon() != null ? h.belongings.weapon().damageRoll(this) : h.damageRoll();
-		if (h.belongings.weapon() != null || weapon != null) dmg = ClassEdge.damage(h, dmg); //mesmo corte do golpe do Invocador
+		PactGear.Build g = gear();
+		int dmg = g.weapon != null ? g.weapon.damageRoll(this)
+				: g.wand != null ? Random.NormalIntRange(1, Math.max(1, h.STR() - 8))
+				: h.belongings.weapon() != null ? h.belongings.weapon().damageRoll(this) : h.damageRoll();
+		//o golpe dela segue o ajuste do golpe do herói; o soco dele (damageRoll) já vem ajustado
+		if (g.weapon != null || h.belongings.weapon() != null) dmg = ClassEdge.damage(h, dmg);
 		return Math.max(1, Math.round(dmg * ClassEdge.COPY));
 	}
 
 	@Override
 	public int attackSkill(Char target) {
 		Hero h = hero();
+		PactGear.Build g = gear();
 		int skill = 9 + h.lvl;
-		if (weapon != null) skill *= weapon.accuracyFactor(this, target);
-		else if (h.belongings.attackingWeapon() != null) skill *= h.belongings.attackingWeapon().accuracyFactor(this, target);
+		if (g.weapon != null) skill *= g.weapon.accuracyFactor(this, target);
+		else if (g.wand == null && h.belongings.attackingWeapon() != null) skill *= h.belongings.attackingWeapon().accuracyFactor(this, target);
 		return skill;
 	}
 
 	@Override
+	public float attackDelay() {
+		MeleeWeapon w = gear().weapon;
+		return super.attackDelay() * (w != null ? w.delayFactor(this) : 1f);
+	}
+
+	@Override
+	public int attackProc(Char enemy, int damage) {
+		damage = super.attackProc(enemy, damage);
+		MeleeWeapon w = gear().weapon;
+		return w != null ? w.proc(this, enemy, damage) : damage;
+	}
+
+	@Override
 	public int defenseSkill(Char enemy) {
-		return Math.round(4 + hero().lvl * 0.8f);
+		int skill = Math.round(4 + hero().lvl * 0.8f);
+		Armor a = gear().armor;
+		return a != null ? Math.round(a.evasionFactor(this, skill)) : skill;
+	}
+
+	@Override
+	public int defenseProc(Char enemy, int damage) {
+		Armor a = gear().armor;
+		if (a != null) damage = a.proc(enemy, this, damage);
+		return super.defenseProc(enemy, damage);
+	}
+
+	@Override
+	public void damage(int dmg, Object src) {
+		Armor a = gear().armor;
+		if (a != null && a.hasGlyph(AntiMagic.class, this) && AntiMagic.RESISTS.contains(src.getClass())) {
+			dmg -= AntiMagic.drRoll(this, a.buffedLvl());
+		}
+		super.damage(dmg, src);
+	}
+
+	@Override
+	public boolean isImmune(Class effect) {
+		if (effect == Burning.class && hero() != null) {
+			Armor a = gear().armor;
+			if (a != null && a.hasGlyph(Brimstone.class, this)) return true;
+		}
+		return super.isImmune(effect);
+	}
+
+	@Override
+	public float speed() {
+		Armor a = gear().armor;
+		return a != null ? a.speedFactor(this, super.speed()) : super.speed();
+	}
+
+	@Override
+	public float stealth() {
+		Armor a = gear().armor;
+		return a != null ? a.stealthFactor(this, super.stealth()) : super.stealth();
 	}
 
 	@Override
 	public int drRoll() {
-		Hero h = hero();
 		int dr = super.drRoll();
-		Armor a = armor != null ? armor : h.belongings.armor();
-		if (a != null) dr += Random.NormalIntRange(a.DRMin(), a.DRMax()) / (armor != null ? 1 : 2);
+		PactGear.Build g = gear();
+		Armor a = g.armor != null ? g.armor : hero().belongings.armor();
+		if (a != null) dr += Random.NormalIntRange(a.DRMin(), a.DRMax()) / (g.armor != null ? 1 : 2);
+		if (g.weapon != null) dr += Random.NormalIntRange(0, g.weapon.defenseFactor(this));
 		return dr;
+	}
+
+	/** o tiro da varinha dela sai de longe; a arma alcança o que alcançaria na mão do herói */
+	private boolean canZap(Char enemy) {
+		return gear().canZap() && PactWand.reaches(this, enemy);
+	}
+
+	@Override
+	protected boolean canAttack(Char enemy) {
+		MeleeWeapon w = gear().weapon;
+		return super.canAttack(enemy) || (w != null && w.canReach(this, enemy.pos)) || canZap(enemy);
+	}
+
+	@Override
+	protected boolean doAttack(final Char enemy) {
+		if (!canZap(enemy)) return super.doAttack(enemy);
+		final DamageWand wand = gear().wand;
+		gear().spendCharge();
+		Invisibility.dispel(this);
+		spend(TICK);
+		if (sprite == null || sprite.parent == null || !(sprite.visible || enemy.sprite.visible)) {
+			PactWand.hit(this, wand, enemy);
+			return true;
+		}
+		sprite.zap(enemy.pos, new Callback() {
+			@Override public void call() { sprite.idle(); }
+		});
+		PactWand.show(this, wand, enemy, new Callback() {
+			@Override public void call() {
+				PactWand.hit(PactCopy.this, wand, enemy);
+				next();
+			}
+		});
+		return false;
+	}
+
+	/** na Defesa ela só luta com quem chega perto do herói ou dela, a não ser que ele mande atacar */
+	private boolean engages(Char enemy) {
+		return gear().posture != PactGear.Posture.DEFENSE || enemy == ordered
+				|| Dungeon.level.distance(enemy.pos, hero().pos) <= GUARD || super.canAttack(enemy);
 	}
 
 	@Override
 	public void followHero() {
 		super.followHero();
+		ordered = null;
 		follow = FOLLOW_TURNS;
 	}
 
 	@Override
 	public void defendPos(int cell) {
 		super.defendPos(cell);
+		ordered = null;
 		follow = 0;
 	}
 
 	@Override
 	public void targetChar(Char ch) {
 		super.targetChar(ch);
+		ordered = ch;
 		follow = 0;
 	}
 
@@ -188,15 +326,19 @@ public class PactCopy extends DirectableAlly {
 		if (h == null || !h.isAlive()) {
 			return super.act();
 		}
-		int tier = armor != null ? armor.tier : h.tier();
-		if (tier != armTier) {
-			armTier = tier;
-			if (sprite instanceof Sprite) ((Sprite) sprite).updateArmor(armTier);
-		}
+		dress();
 		drinkIfNeeded();
 		boolean result = super.act();
 		reveal();
 		return result;
+	}
+
+	/** mostra no desenho a armadura que ela está usando */
+	void dress() {
+		int tier = lookTier();
+		if (tier == armTier) return;
+		armTier = tier;
+		if (sprite instanceof Sprite) ((Sprite) sprite).updateArmor(armTier);
 	}
 
 	/** o herói vê o que a cópia está vendo, como o falcão da Caçadora no Shattered */
@@ -336,33 +478,9 @@ public class PactCopy extends DirectableAlly {
 		return false;
 	}
 
-	/** o que a cópia fica para si: poções que ela usa, e arma ou armadura melhores que ela aguenta */
+	/** o que a cópia fica para si: só poções de cura e velocidade. Arma e armadura quem escolhe é o herói */
 	private boolean keeps(Item item) {
-		//só cura e velocidade; força e melhoria ficam para o herói
-		if (item instanceof PotionOfHealing || item instanceof PotionOfHaste) return true;
-		if (item instanceof MeleeWeapon) {
-			MeleeWeapon w = (MeleeWeapon) item;
-			if ((w.cursed && w.cursedKnown) || w.STRReq() > str) return false;
-			return average(w) > (weapon != null ? average(weapon) : heroAverage());
-		}
-		if (item instanceof Armor) {
-			Armor a = (Armor) item;
-			if ((a.cursed && a.cursedKnown) || a.STRReq() > str) return false;
-			int now = armor != null ? armor.DRMax() : (hero().belongings.armor() != null ? hero().belongings.armor().DRMax() / 2 : 0);
-			return a.DRMax() > now;
-		}
-		return false;
-	}
-
-	private static float average(MeleeWeapon w) {
-		return (w.min() + w.max()) / 2f;
-	}
-
-	/** dano médio da arma do herói, para comparar com a que ela achou */
-	private float heroAverage() {
-		Hero h = hero();
-		if (h.belongings.weapon() instanceof MeleeWeapon) return average((MeleeWeapon) h.belongings.weapon());
-		return 2;
+		return item instanceof PotionOfHealing || item instanceof PotionOfHaste;
 	}
 
 	private void use(Item item) {
@@ -371,20 +489,7 @@ public class PactCopy extends DirectableAlly {
 				Potion one = com.watabou.utils.Reflection.newInstance(((Potion) item).getClass());
 				potions.add(one == null ? (Potion) item : one);
 			}
-		} else if (item instanceof MeleeWeapon) {
-			if (weapon != null) giveBack(weapon);
-			weapon = (MeleeWeapon) item;
-			GLog.i(Tr.t("Your copy equipped: %s."), item.name());
-		} else if (item instanceof Armor) {
-			if (armor != null) giveBack(armor);
-			armor = (Armor) item;
-			GLog.i(Tr.t("Your copy put on: %s."), item.name());
 		}
-	}
-
-	/** o que ela troca vai para a mochila do herói (ou fica no chão, se não couber) */
-	private void giveBack(Item item) {
-		carried.add(item);
 	}
 
 	public boolean carrying() {
@@ -471,11 +576,7 @@ public class PactCopy extends DirectableAlly {
 		carried.clear();
 		if (gold > 0) own.add(new Gold(gold));
 		gold = 0;
-		if (weapon != null) own.add(weapon);
-		if (armor != null) own.add(armor);
 		potions.clear();
-		weapon = null;
-		armor = null;
 		for (Item item : own) {
 			Heap h = Dungeon.level.drop(item, pos);
 			if (h.sprite != null) h.sprite.drop();
@@ -531,6 +632,7 @@ public class PactCopy extends DirectableAlly {
 		Hero h = Dungeon.hero;
 		if (h == null || !h.isAlive() || !h.ready || !isAlive() || paralysed > 0 || rooted) return false;
 		if (GameScene.showingWindow() || GameScene.interfaceBlockingHero()) return false;
+		if (gear().posture != PactGear.Posture.EXPLORE) return false;
 		if (state != WANDERING || defendingPos != -1 || follow > 0) return false;
 		if (sprite == null || sprite.isMoving || buff(com.qsr.customspd.actors.buffs.Vertigo.class) != null) return false;
 		if (fieldOfView == null || fieldOfView.length != Dungeon.level.length()) return false;
@@ -555,7 +657,7 @@ public class PactCopy extends DirectableAlly {
 
 		@Override
 		public boolean act(boolean enemyInFOV, boolean justAlerted) {
-			if (enemyInFOV && attacksAutomatically && !movingToDefendPos && defendingPos == -1) {
+			if (enemyInFOV && attacksAutomatically && !movingToDefendPos && defendingPos == -1 && engages(enemy)) {
 				enemySeen = true;
 				notice();
 				alerted = true;
@@ -574,6 +676,7 @@ public class PactCopy extends DirectableAlly {
 			int dest;
 			if (defendingPos != -1) dest = defendingPos;
 			else if (follow > 0) { follow--; dest = Dungeon.hero.pos; }
+			else if (gear().posture != PactGear.Posture.EXPLORE) dest = Dungeon.hero.pos;
 			else dest = goal();
 			//nada mais para explorar: volta para perto do herói
 			if (dest == -1) dest = Dungeon.hero.pos;
@@ -593,7 +696,19 @@ public class PactCopy extends DirectableAlly {
 		}
 	}
 
-	private static final String ARM = "arm_tier", FOLLOW = "follow", STR = "str", WEAPON = "weapon", ARMOR = "armor", POTIONS = "potions", CARRIED = "carried", GOLD = "gold";
+	private class Hunt extends DirectableAlly.Hunting {
+		@Override
+		public boolean act(boolean enemyInFOV, boolean justAlerted) {
+			//na Defesa não corre atrás de quem fugiu nem de quem está longe do herói
+			if (gear().posture == PactGear.Posture.DEFENSE && enemy != null && enemy != ordered && (!enemyInFOV || !engages(enemy))) {
+				state = WANDERING;
+				return true;
+			}
+			return super.act(enemyInFOV, justAlerted);
+		}
+	}
+
+	private static final String ARM = "arm_tier", FOLLOW = "follow", STR = "str", NUMBER = "number", POTIONS = "potions", CARRIED = "carried", GOLD = "gold";
 
 	@Override
 	public void storeInBundle(Bundle bundle) {
@@ -601,8 +716,7 @@ public class PactCopy extends DirectableAlly {
 		bundle.put(ARM, armTier);
 		bundle.put(FOLLOW, follow);
 		bundle.put(STR, str);
-		if (weapon != null) bundle.put(WEAPON, weapon);
-		if (armor != null) bundle.put(ARMOR, armor);
+		bundle.put(NUMBER, number);
 		bundle.put(POTIONS, potions);
 		bundle.put(CARRIED, carried);
 		bundle.put(GOLD, gold);
@@ -614,8 +728,7 @@ public class PactCopy extends DirectableAlly {
 		armTier = bundle.getInt(ARM);
 		follow = bundle.getInt(FOLLOW);
 		str = bundle.getInt(STR);
-		if (bundle.contains(WEAPON)) weapon = (MeleeWeapon) bundle.get(WEAPON);
-		if (bundle.contains(ARMOR)) armor = (Armor) bundle.get(ARMOR);
+		number = bundle.getInt(NUMBER);
 		potions.clear();
 		for (com.watabou.utils.Bundlable b : bundle.getCollection(POTIONS)) potions.add((Potion) b);
 		carried.clear();
@@ -665,9 +778,22 @@ public class PactCopy extends DirectableAlly {
 			super.die();
 		}
 
+		/** o tiro da varinha usa o mesmo gesto do golpe */
+		@Override
+		public void updateArmor(int tier) {
+			super.updateArmor(tier);
+			zap = attack.clone();
+		}
+
 		@Override
 		public void updateArmor() {
 			updateArmor(ch instanceof PactCopy ? ((PactCopy) ch).armTier : 0);
+		}
+
+		/** mesmo desenho do herói, com olhos vermelhos: é o que mostra que é cópia */
+		@Override
+		protected String sheet() {
+			return Dungeon.hero.heroClass == com.qsr.customspd.actors.hero.HeroClass.SUMMONER ? COPY_SHEET : super.sheet();
 		}
 	}
 }

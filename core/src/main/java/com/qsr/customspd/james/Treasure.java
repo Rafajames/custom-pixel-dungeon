@@ -10,6 +10,7 @@ import com.qsr.customspd.actors.buffs.Buff;
 import com.qsr.customspd.actors.buffs.MagicImmune;
 import com.qsr.customspd.actors.buffs.Paralysis;
 import com.qsr.customspd.actors.hero.Hero;
+import com.qsr.customspd.actors.hero.HeroClass;
 import com.qsr.customspd.actors.hero.HeroSubClass;
 import com.qsr.customspd.assets.Asset;
 import com.qsr.customspd.assets.GeneralAsset;
@@ -322,7 +323,21 @@ public abstract class Treasure extends Artifact {
 		}
 		String label() { return Tr.t("Bell of Pacts"); }
 		@Override String menuLabel() { return Tr.t("Call companion"); }
-		String text() { return Tr.t("Calls your companion. If it is already alive, restores its health."); }
+		String text() { return Tr.t("Calls your companion. If it is already alive, restores its health.") + (Dungeon.hero != null && Dungeon.hero.heroClass == HeroClass.SUMMONER ? "\n\n" + Tr.t("The bell also keeps the equipment of your pact copies: choose a weapon or a wand, an armor and a posture for each one.") : ""); }
+		/** o mesmo botão da Rosa Seca, para a Cópia do Pacto */
+		private static final String AC_COPY = "COPY";
+		@Override public ArrayList<String> actions(Hero hero) {
+			ArrayList<String> actions = super.actions(hero);
+			if (hero.heroClass == HeroClass.SUMMONER) actions.add(AC_COPY);
+			return actions;
+		}
+		@Override public String actionName(String action, Hero hero) {
+			return AC_COPY.equals(action) ? Tr.t("EQUIP COPY") : super.actionName(action, hero);
+		}
+		@Override public void execute(Hero hero, String action) {
+			super.execute(hero, action);
+			if (AC_COPY.equals(action)) GameScene.show(new WndPactCopy(this, hero));
+		}
 		@Override int cost() { return 80; }
 		@Override boolean use(Hero hero) {
 			Sample.INSTANCE.play(Assets.Sounds.ALERT);

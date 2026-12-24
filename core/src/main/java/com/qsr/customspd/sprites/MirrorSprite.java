@@ -36,11 +36,16 @@ public class MirrorSprite extends MobSprite {
 	public MirrorSprite() {
 		super();
 		
-		texture( Dungeon.hero.heroClass.spritesheet() );
+		texture( sheet() );
 		updateArmor( 0 );
 		idle();
 	}
 	
+	/** folha do desenho; a cópia do Invocador troca só os olhos */
+	protected String sheet() {
+		return Dungeon.hero.heroClass.spritesheet();
+	}
+
 	@Override
 	public void link( Char ch ) {
 		super.link( ch );
@@ -69,7 +74,7 @@ public class MirrorSprite extends MobSprite {
 
 	public void updateArmor( int tier ) {
 		TextureFilm film = com.qsr.customspd.james.HD.is( Dungeon.hero.heroClass )
-				? com.qsr.customspd.james.HD.film( Dungeon.hero.heroClass, tier )
+				? com.qsr.customspd.james.HD.film( sheet(), tier )
 				: new TextureFilm( HeroSprite.tiers(), tier, FRAME_WIDTH, FRAME_HEIGHT );
 		
 		idle = new Animation( 1, true );

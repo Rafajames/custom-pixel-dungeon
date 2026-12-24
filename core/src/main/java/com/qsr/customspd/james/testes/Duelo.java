@@ -36,6 +36,7 @@ import com.qsr.customspd.james.Fists;
 import com.qsr.customspd.james.KnightServant;
 import com.qsr.customspd.james.MetaForm;
 import com.qsr.customspd.james.PactCopy;
+import com.qsr.customspd.james.PactGear;
 import com.qsr.customspd.james.PowerCore;
 import com.qsr.customspd.james.Servant;
 import com.qsr.customspd.james.Slingshot;
@@ -87,6 +88,9 @@ public class Duelo {
 		}
 		/** aliados já de pé no começo: companheiro do Sino, Cavaleiro de Osso e cópia */
 		boolean pet, knight, copy;
+		/** cópias equipadas: 1 = arma e armadura, 2 = varinha e armadura; melhorias dos itens, -1 = as mesmas da arma do herói */
+		int gear = 0, gearUp;
+		Style gear(int kind, int up) { gear = kind; gearUp = up; return this; }
 		Style servants(int n) { servants = n; return this; }
 		Style allies(boolean knight, boolean copy) {
 			pet = true;
@@ -119,6 +123,9 @@ public class Duelo {
 		}
 		String only = System.getenv("JAMES_CLASSE");
 		if (only != null && !only.isEmpty()) for (Style s : STYLES.toArray(new Style[0])) if (!s.cls.name().equals(only)) STYLES.remove(s);
+		//JAMES_JEITO mede só os jeitos com este pedaço no nome
+		String way = System.getenv("JAMES_JEITO");
+		if (way != null && !way.isEmpty()) for (Style s : STYLES.toArray(new Style[0])) if (!s.name.contains(way)) STYLES.remove(s);
 	}
 
 	private static void all() {
@@ -149,6 +156,10 @@ public class Duelo {
 		add("exercito e onda", HeroClass.SUMMONER, HeroSubClass.DOPPELGANGER, 10, 4);
 		STYLES.add(new Style("copia e companheiro", HeroClass.SUMMONER, none, 9, 4).allies(false, true));
 		STYLES.add(new Style("copias do exercito e companheiro", HeroClass.SUMMONER, HeroSubClass.DOPPELGANGER, 10, 4).allies(false, false));
+		STYLES.add(new Style("exercito com arma achada", HeroClass.SUMMONER, HeroSubClass.DOPPELGANGER, 10, 4).allies(false, false).gear(1, 2));
+		STYLES.add(new Style("exercito com arma no maximo", HeroClass.SUMMONER, HeroSubClass.DOPPELGANGER, 10, 4).allies(false, false).gear(1, -1));
+		STYLES.add(new Style("exercito com varinha achada", HeroClass.SUMMONER, HeroSubClass.DOPPELGANGER, 10, 4).allies(false, false).gear(2, 2));
+		STYLES.add(new Style("exercito com varinha no maximo", HeroClass.SUMMONER, HeroSubClass.DOPPELGANGER, 10, 4).allies(false, false).gear(2, -1));
 		STYLES.add(new Style("cavaleiro copia e companheiro", HeroClass.SUMMONER, HeroSubClass.NECROMANCER, 34, 28).allies(true, true));
 		STYLES.add(new Style("cavaleiro esqueleto e companheiro", HeroClass.SUMMONER, HeroSubClass.NECROMANCER, 34, 28).servants(1).allies(true, false));
 		add("cavaleiro", HeroClass.SUMMONER, HeroSubClass.NECROMANCER, Fists.KNIGHT, 34, 28);
@@ -360,6 +371,7 @@ public class Duelo {
 		}
 		if (s.pet) Servant.raise(new Servant.Companion(), stage[2]);
 		if (s.knight) KnightServant.summon();
+		gearUp(hero, s, stage);
 		if (s.copy) PactCopy.create(hero, 1);
 		if (s.sub == HeroSubClass.FLAMELORD && hero.pointsInTalent(Talent.SC_FLAMELORD_2) == 0) hero.upgradeTalent(Talent.SC_FLAMELORD_2);
 		if (s.sub == ElementalForm.SUBCLASS) PowerCheck.form(hero, 0);
@@ -402,8 +414,7 @@ public class Duelo {
 			case MAGE: case SUMMONER: w = new MagesStaff(new WandOfMagicMissile()); break;
 			case HUNTRESS: w = new Shortsword(); break;
 			default:
-				int tier = Math.min(5, (stage[1] - 8) / 2);
-				w = tier <= 2 ? new Shortsword() : tier == 3 ? new Sword() : tier == 4 ? new Longsword() : new Greatsword();
+				w = common(stage);
 		}
 		boolean ranged = ranged(s.cls) && s.cls != HeroClass.MAGE;
 		w.identify();
@@ -445,6 +456,40 @@ public class Duelo {
 	private static final java.util.HashSet<Integer> refused = new java.util.HashSet<>();
 	private static float refusedAt = -1;
 	private static int tries = 0;
+
+	/** a melhor arma comum que a força deste nível aguenta */
+	private static MeleeWeapon common(int[] stage) {
+		int tier = Math.min(5, (stage[1] - 8) / 2);
+		return tier <= 2 ? new Shortsword() : tier == 3 ? new Sword() : tier == 4 ? new Longsword() : new Greatsword();
+	}
+
+	/** o que o herói daria às duas cópias neste nível; sempre em Ataque */
+	private static void gearUp(Hero hero, Style s, int[] stage) {
+		int up = s.gearUp < 0 ? stage[2] : s.gearUp;
+		for (int i = 0; i < PactCopy.MAX; i++) {
+			PactGear.Build b = PactGear.of(hero, i);
+			b.weapon(null);
+			b.armor(null);
+			b.posture(s.gear == 0 ? PactGear.Posture.EXPLORE : PactGear.Posture.ATTACK);
+			if (s.gear == 0) continue;
+			com.qsr.customspd.items.armor.Armor armor = new com.qsr.customspd.items.armor.ScaleArmor();
+			armor.level(up);
+			b.armor(armor);
+			if (s.gear == 1) {
+				MeleeWeapon w = common(stage);
+				w.identify();
+				w.level(up);
+				b.weapon(w);
+			} else {
+				WandOfMagicMissile w = new WandOfMagicMissile();
+				w.identify();
+				w.level(up);
+				w.updateLevel();
+				w.curCharges = w.maxCharges;
+				b.wand(w);
+			}
+		}
+	}
 
 	private static void play(Hero hero, Style s) throws Exception {
 		Target near = null;

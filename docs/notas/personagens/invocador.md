@@ -6,8 +6,8 @@
   (50% da vida), Exército = 2 (30%); máx. 2 (James, 24/12: "3 fica muito roubado"). Bate 80% do herói e só dá para invocar sem cópia viva (James, 24/12). Explora sozinha (anda em tempo real), o herói vê o que
   ela vê, luta, pega e usa itens.
 - Itens da cópia (James): usa só poção de cura e de velocidade; **nunca** força nem melhoria (vão
-  para o herói); equipa arma/armadura melhor; carrega o resto e entrega quando o herói toca nela;
-  ao morrer deixa tudo no chão; abre portas e baús com as chaves dela; não faz missões.
+  para o herói); não equipa nada sozinha (ver abaixo); carrega o resto e entrega quando o herói toca nela;
+  ao morrer deixa no chão o que carregava; abre portas e baús com as chaves dela; não faz missões.
 - Na entrega (`PactCopy.interact`) o herói fica ocupado desde a primeira linha (`h.busy()`). Não tirar: sem isso o jogo
   fecha ou perde item. O `CopyCheck` do teste rápido confere.
 - Talento **Mestre dos Pactos** na faixa 3 desde 24/12 (antes não aparecia): +15% de dano dos poderes por ponto, até 30%.
@@ -16,6 +16,20 @@
 - O passo livre da cópia (`Sprite.update`) só acontece com `Actor.holdTurns(0)`: não espera, só pula o quadro. Não tirar.
 - Especiais com `SoulFx`: o gesto do herói leva retorno próprio (`operate(pos, ...)`). Sem ele o fim do gesto solta o herói
   antes de cobrar a energia. O `PowerCheck` acusa em qualquer poder ("heróiLivreAntesDeCobrar").
+
+## Cópia equipada (publicada em 24/12, com ok do James)
+- Pedido do James (24/12): olhos vermelhos, ele escolhe a build, no máximo 2 cópias, **mesmo menu do Fantasminha** só com
+  um botão de postura a mais, e a **varinha no lugar da arma**, nunca as duas.
+- O menu abre no Sino dos Pactos, em EQUIPAR CÓPIA (`WndPactCopy`). O equipamento fica com o herói (`PactGear`), como na
+  Rosa Seca: a cópia cai e a próxima nasce equipada. Doppelgänger tem 2 equipamentos; os outros Invocadores, 1.
+- Sem arma nem varinha, a cópia bate com a arma do herói (como sempre foi). Uma arma fraca deixa ela **pior** que sem nada.
+- Varinha (`PactWand`): só as 12 que causam dano. As do jogo supõem o herói, então a cópia tem tiro próprio: 6 casas,
+  80% do dano, 1 carga por tiro, 1 carga de volta a cada 10 turnos. Sem carga, bate de mão vazia. Nunca acerta aliados.
+- Posturas: Ataque anda com o herói e luta; Defesa só luta com quem chega a 3 casas dele; Exploração é a de antes.
+- Medido no nível 30, contra 1 inimigo (dano por turno, 2 cópias e companheiro): sem equipamento 52; arma +2 38, arma +9
+  58; varinha +2 32, varinha +9 54. Com o ajuste de dano pendente (`ajuste_teto_original.patch`) e talentos: 41 a 43, dentro
+  da faixa dos outros personagens (41 a 53). Repetir: vitrine `equilibrio` com `JAMES_JEITO=exercito JAMES_VEZES=12`.
+- Olhos: `tools/make_copia_olhos.py`.
 
 ## Falta (crítica de 15/12)
 - Aliados demais sem ligação (Cópia, Companheiro do Sino com desenho de Gnoll, Legião da armadura).
