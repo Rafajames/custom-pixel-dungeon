@@ -1,8 +1,8 @@
 # Implementação da segunda auditoria: registro oficial
 
-Atualizado na Conversa 04 (24/12/2026, horário de Manaus). Toda conversa lê este arquivo no começo e o atualiza no fim.
+Atualizado na Conversa 05 (24/12/2026, horário de Manaus). Toda conversa lê este arquivo no começo e o atualiza no fim.
 
-**Situação em uma linha:** A1 a A6 prontas, com ok do James para o `main`; falta o teste geral e o celular dele. Próxima: Conversa 05 (B1 e B2).
+**Situação em uma linha:** A1 a A6 e B1 prontas no `main`; a B2 espera um clique do James; falta o teste geral e o celular dele. Próxima: Conversa 06 (C1).
 
 ## 1. Objetivo geral
 
@@ -25,7 +25,7 @@ em passos pequenos, com teste antes e depois.
 |---|---|
 | `main` | `06ce190`, APK e teste rápido verdes |
 | Versão publicada | release `latest`, build 819, `pixel-james.apk` de 31.024.306 bytes |
-| Proteção do `main` | Não existe |
+| Proteção do `main` | Não existia (ver B2) |
 | Pedidos de junção (PR) abertos | Nenhum |
 | Rascunhos dos consertos | Os 5 patches de ensaio ainda encaixam no `main` (conferido sem aplicar; não foram compilados nesta conversa) |
 | Pacote do app instalado | `com.qsr.customspd.indev`. O `CLAUDE.md` e as notas escrevem sem `.indev`: corrigir na C1 |
@@ -50,8 +50,8 @@ em passos pequenos, com teste antes e depois.
 | 02 | A2 Entrega da cópia; A3 Busca de caminho | 01 | **Prontas e aprovadas para o `main`.** Falta o teste geral |
 | 03 | A4 Robô e relatórios | A1 | **Pronta e aprovada para o `main`.** Falta a rodada completa |
 | 04 | A5 Varinha de gelo; A6 Testes que medem | A1, A2 e A3, que viram testes fixos | **Prontas e aprovadas para o `main`** |
-| 05 | B1 Publicar só com tudo verde; B2 Proteger o `main` | A5. B2 só depois de B1 validada | **Próxima** |
-| 06 | C1 Documentação e índice | Melhor depois de B1, para descrever a trava real | Pendente |
+| 05 | B1 Publicar só com tudo verde; B2 Proteger o `main` | A5. B2 só depois de B1 validada | **B1 pronta e ensaiada. B2 preparada, falta ligar** |
+| 06 | C1 Documentação e índice | Melhor depois de B1, para descrever a trava real | **Próxima** |
 | 07 | D1 Dois talentos; E1 Textos e opções | A6 | Pendente, com prévia |
 | 08 | A7, C2, C3, C4 (avaliar cada uma) | A7: A1 e A2. C2: A6. C4: C3 | Pendente |
 | 09 | B3 Chave de assinatura | | **Cancelada** pelo James em 23/12: a chave atual fica |
@@ -87,6 +87,7 @@ Se a Conversa 04 crescer, separar: primeiro A5, depois A6 com um assunto por bra
 | 02 | `claude/project-thread-7lb3ux`, a partir do anterior | Jogo: `james/PactCopy.java` (1 linha), `SPD-classes/.../PathFinder.java` (1 condição). Testes: `james/testes/CopyCheck.java` e `PathFinderTest.kt` (novos), `AutoTest.java` (1 linha) | "A2: ..." e "A3: ...", separados para dar para desfazer um só |
 | 03 | `claude/project-thread-37tb17`, a partir do `main` | Robô: `Explorador.java`, `jogador.yml`, `tools/jogador_resumo.py`, `tools/jogador_situacao.py` (novo). Jogo: `actors/Actor.java` (1 consulta) e `desktop/build.gradle` (só no teste). `scripts/check.sh` | "A4: ..." |
 | 04 | `claude/project-thread-dchox9`, a partir do `main` | Só testes: `WandOfFrost.java` (`selfTest`), `PowerCheck.java`, `ReopenCheck.java` e `PowerTableTest.kt` (novos), `AutoTest.java`, `core/build.gradle` | "A5: ..." e "A6: ..." |
+| 05 | `claude/project-thread-co70gi`, a partir do `main` | Só automação: `apk.yml`, `teste.yml`, `tools/publicar.py`, `tools/repete-download.sh` e `tools/ensaio_publicacao.sh` (novos), `tools/ciclo.sh`, `scripts/check.sh`, `docs/protecao-main.json` | "B1: ..." |
 
 ## 10 e 11. Testes
 
@@ -114,6 +115,8 @@ Se a Conversa 04 crescer, separar: primeiro A5, depois A6 com um assunto por bra
 | 04 | Os 9 defeitos de propósito, e mais 3 na gravação | Todos acusados |
 | 04 | Repetição seguida das medidas | 20 seguidas, 0 alarme falso |
 | 04 | Nenhum teste executado | Vermelho nos dois testes |
+| 05 | Publicação de mentira, com queda em cada chamada ao GitHub | 307 casos: depois do reparo, o release nunca ficou sem arquivo |
+| 05 | Ensaio no GitHub, em release separado | Teste vermelho, pacote errado, assinatura errada e envio que falha: barrados, com o arquivo atual no ar. Versão boa passou. `latest` intocado |
 
 Os números da auditoria (1.800 saídas, 3.167 testes da varinha e outros) foram medidos em cópias, por outra conversa. Aqui não foram repetidos.
 
@@ -129,6 +132,13 @@ Achados da Conversa 00, **lendo o código**. Nenhum foi reproduzido ainda.
 6. **A gravação são dois arquivos** (herói e andar). Cada um é trocado com cópia temporária, mas o par não. Se o Android encerrar o jogo entre os dois, um item pode sumir ou dobrar. É um caso diferente do A1: registrar e avaliar, sem ampliar a etapa por conta própria.
 7. **A A2 diminui a brecha, mas sobra um instante** entre `ready()` e `h.busy()`. A Conversa 02 deve medir e dizer se importa.
 8. **Falha de download continua acontecendo.** Em 23/12, às 22:08, o teste de `368760b` ficou vermelho por erro 429 do servidor, não pelo jogo. A B1 precisa tratar isso, ou vai barrar versão boa.
+
+### Achados da Conversa 05
+
+- **Item 8 resolvido:** download recusado repete sozinho; erro de compilação ou de teste não.
+- **Resta cerca de 1 segundo sem arquivo na troca de nome.** O GitHub não troca dois arquivos de uma vez. Se ele cair bem nesse instante, um passo final repõe o arquivo anterior; se continuar fora, a próxima publicação repõe.
+- **A versão de PC agora segura a do celular**, e o contrário também: as duas saem juntas ou nenhuma sai.
+- **Os vermelhos recentes que abri (6) vieram de duas causas já tratadas:** varinha de gelo (A5) e download recusado.
 
 ### Achados da Conversa 04
 
@@ -179,6 +189,7 @@ Achados da Conversa 00, **lendo o código**. Nenhum foi reproduzido ainda.
 - A3: partida longa com muitos inimigos; procurar em `erros.txt` por `buildDistanceMap`.
 - A4: rodada completa do `jogador.yml` com os 11 personagens (120 minutos); precisa abrir com "RODADA COMPLETA".
 - A5 e A6: nada no celular. Na rodada completa, o teste de todos os andares (`tools/ciclo.sh completo`) precisa terminar verde.
+- B1: nada no celular, além de o botão de atualizar trazer a versão nova normalmente.
 - Cada conversa seguinte acrescenta aqui o que deixou de testar.
 
 ## 14. Decisões pendentes
@@ -186,11 +197,11 @@ Achados da Conversa 00, **lendo o código**. Nenhum foi reproduzido ainda.
 | Decisão | Quando | Recomendação |
 |---|---|---|
 | Como validar a A1 no celular, já que o James não quer baixar APK de teste? | Agora | Depois dos testes, juntar no `main` com o ok dele e conferir no jogo normal |
-| Ligar a proteção do `main` (B2) | Conversa 05 | Sim, depois da B1 |
+| Ligar a proteção do `main` (B2) | Agora, passos em [ETAPA_B1_B2](transferencias/ETAPA_B1_B2.md) | Sim. Não segura as outras conversas |
 
 ## 15. Riscos conhecidos
 
-- **Todo envio ao `main` gera e publica uma versão, até de documento.** Por isso estes documentos ficam no branch até o James autorizar.
+- **Todo envio ao `main` gera e publica uma versão, até de documento.** Junte os documentos no mesmo envio da etapa.
 - **Quem começar pelo `main` não verá estes documentos.** Cada conversa parte do branch da anterior enquanto não houver junção.
 - Nome de classe, número de poder e nome de personagem são gravados na partida. Não mudar.
 - A chave de assinatura é pública. O James conhece e decidiu manter.
@@ -199,5 +210,5 @@ Achados da Conversa 00, **lendo o código**. Nenhum foi reproduzido ainda.
 
 ## 16. Próxima etapa
 
-Conversa 05, B1 e B2. Texto pronto para copiar: [PROMPT_CONVERSA_05.md](transferencias/PROMPT_CONVERSA_05.md).
-Transferências: [ETAPA_00.md](transferencias/ETAPA_00.md), [ETAPA_A1.md](transferencias/ETAPA_A1.md), [ETAPA_A2_A3.md](transferencias/ETAPA_A2_A3.md), [ETAPA_A4.md](transferencias/ETAPA_A4.md), [ETAPA_A5_A6.md](transferencias/ETAPA_A5_A6.md).
+Conversa 06, C1. Texto pronto para copiar: [PROMPT_CONVERSA_06.md](transferencias/PROMPT_CONVERSA_06.md).
+Transferências: [ETAPA_00.md](transferencias/ETAPA_00.md), [ETAPA_A1.md](transferencias/ETAPA_A1.md), [ETAPA_A2_A3.md](transferencias/ETAPA_A2_A3.md), [ETAPA_A4.md](transferencias/ETAPA_A4.md), [ETAPA_A5_A6.md](transferencias/ETAPA_A5_A6.md), [ETAPA_B1_B2.md](transferencias/ETAPA_B1_B2.md).

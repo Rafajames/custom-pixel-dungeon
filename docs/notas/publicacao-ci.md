@@ -3,6 +3,18 @@
 ## Como funciona
 - `main` é o jogo pronto e o **único** que publica: `apk.yml` gera `pixel-james.apk` (e o zip de PC)
   no release **`latest`**. O app procura atualização ali: **não mudar o nome do release nem do arquivo.**
+- **O `main` só publica com tudo verde** (24/12): checagens, testes de regra, APK, versão de PC e o teste dos andares
+  do mesmo commit; depois confere pacote, assinatura e número. Quem decide é `tools/publicar.py`, no job `publicar`.
+  O arquivo antigo só é apagado depois que o novo está no lugar.
+- **Avançar o `main` não quer dizer que a versão saiu.** `tools/ciclo.sh` espera e diz "PUBLICADO (build=N)" ou "NAO SAIU".
+- **Não saiu?** Abrir a execução do APK no `main`. Teste dos andares vermelho por azar: rodar de novo o
+  `teste.yml` daquela execução e depois o job `publicar`. Defeito de verdade: consertar e enviar outro commit.
+- **Exceção:** Actions → APK → Run workflow, no `main`, com o `motivo` escrito. Pula só o teste dos andares, e o motivo fica
+  no resumo da execução. Só com ok do James.
+- **Mudou a publicação ou a montagem do APK?** Antes do `main`, rodar no branch com `ensaio` marcado: usa um release
+  separado (`ensaio-publicacao`) que some no fim. `python3 tools/publicar.py --teste` ensaia as falhas de envio sem rede.
+- Download recusado (429) repete sozinho até 5 vezes (`tools/repete-download.sh`). Erro de compilação ou de teste não repete.
+- Proteção do `main` (B2): arquivo pronto em `docs/protecao-main.json`, passos em `docs/transferencias/ETAPA_B1_B2.md`.
 - Branches de trabalho `claude/...`. Publicar com `tools/ciclo.sh rapido publicar` (teste dos andares
   no CI e avança o `main`). `completo` joga os 137 andares (para mudanças em mapas).
 - `teste.yml` roda teste rápido em todo push; com `vitrine=<nome>` grava prévias no branch `relatorio`.
@@ -20,7 +32,7 @@
 - O APK só é montado no CI (o repositório do Android é bloqueado). O Maven Central abriu em 22/12: tirando os módulos `android` e `ios` numa cópia, dá para compilar e jogar a versão de PC aqui.
 - Push de branch funciona; apagar branch/etiqueta e mexer em configurações do repo não.
 - Artefatos do Actions bloqueados: usar `relatorio` ou o release.
-- `teste.yml` às vezes falha com "textura nao carregou": rodar de novo uma vez.
+- `teste.yml` às vezes falha com "textura nao carregou": rodar de novo uma vez (agora isso segura a publicação).
 - Classe que parece sem uso pode ser criada pelo nome, por mapa ou mod: `levels/`, `items/`, `actors/mobs/`,
   `plants/`, armadilhas. Por isso `LastShopLevel`, `DeadEndLevel` e `MerchantsBeacon` ficam.
 - Código: nada de APIs do Java 8 (`java.util.function`), minSdk 19.

@@ -13,19 +13,19 @@ O jogo pronto mora no branch **`main`**. Tudo que está ali é o que o app baixa
 2. **Faça os commits ali.** Cada push roda os testes e gera um APK de teste
    (aba Actions → execução → artefato `apk`).
 3. **Abra um PR para o `main`** (pedido de junção). O modelo do PR pede: o que muda, como testar.
-4. **Juntar no `main`** só com o CI verde. Ao juntar, o CI publica o APK no release `latest`
+4. **Juntar no `main`** só com o CI verde. Ao juntar, o CI confere tudo, publica o APK no release `latest`
    e o botão de atualizar do app já pega a versão nova.
 5. **Apague o branch** depois de juntar (o GitHub oferece o botão no PR).
 
 Regras simples:
 - Um assunto por branch. Se for grande, divida em PRs menores.
-- Nada entra no `main` sem os testes passarem: ou pelo PR (CI verde), ou pelo atalho abaixo.
+- Nada é publicado sem os testes passarem: o `main` confere tudo de novo e, se algo ficar vermelho, a versão atual continua no ar.
 - Anote a mudança em `docs/CHANGELOG.md` no mesmo branch.
 
 ## Atalho: testar e publicar de uma vez
 
 `tools/ciclo.sh rapido publicar` (no branch de trabalho): roda o teste dos andares no CI e, se passar,
-leva o branch para o `main` (só avança, nunca apaga nada do `main`). Se outra pessoa/conversa publicou antes,
+leva o branch para o `main` (só avança, nunca apaga nada do `main`) e espera a versão sair. Se outra pessoa/conversa publicou antes,
 ele para e pede `git rebase origin/main`. É o caminho usado pelo Claude quando você já aprovou a mudança.
 `tools/ciclo.sh completo publicar` joga os 137 andares (para mudanças em mapas e geração de níveis).
 
@@ -48,7 +48,7 @@ Versões antigas da pilha de branches ficaram guardadas como etiquetas `arquivo/
 | `core/src/main/java/com/qsr/customspd/james/testes/` | Ferramentas de teste e cenas de prévia (não mudam a partida) |
 | `core/src/test/` | Testes automáticos (rodam no CI) |
 | `docs/` | Documentação (índice em `docs/README.md`) |
-| `.github/workflows/apk.yml` | Testes + APK; publica o APK quando é o `main` |
+| `.github/workflows/apk.yml` | Checagens, testes, APK e versão de PC; no `main`, publica se tudo estiver verde |
 | `.github/workflows/teste.yml` | Teste automático jogando os andares (Actions → Run workflow); resultado no branch `relatorio` |
 | `tools/` | Scripts: `ciclo.sh` (testar/publicar) e geradores de arte e mapas (`make_*.py`) |
 
@@ -56,3 +56,4 @@ Versões antigas da pilha de branches ficaram guardadas como etiquetas `arquivo/
 
 O app procura atualização em `releases/tags/latest` e baixa `pixel-james.apk`.
 O release `latest` e o nome do arquivo não podem mudar.
+Como a trava funciona, o que fazer quando a versão não sai e como ensaiar: `docs/notas/publicacao-ci.md`.
