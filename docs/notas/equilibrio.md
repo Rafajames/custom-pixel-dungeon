@@ -96,3 +96,9 @@
   Com talentos (`JAMES_BUILD=ataque` ou `equilibrada`, `testes/Builds.java`), no nível 30, o mais forte do original bate 43
   por turno. Antes do ajuste: Invocador 102, Espectral 81, Lutador 75, Besteiro 74, Caçadora 57, os outros 42 a 47. Depois: 41 a 53.
 - **Dano recebido** (`ClassEdge.taken`): `JAMES_DEFESA=1` mede. No original ninguém recebe mais ou menos por classe; é regra do James.
+
+## Especiais (24/12, `ClassSpecial`)
+- Medidos na vitrine `equilibrio` (nível 30, talentos de ataque, 8 lutas de cada, com e sem o especial; `JAMES_ESPECIAL=0`
+  desliga e `JAMES_NIVEL=30` mede só esse nível). Contra 1 inimigo o especial soma de 0 a 5 de dano por turno e o jeito
+  mais forte de cada um fica entre 48 e 55: Lutador 53, Besteiro 48, Espectral 49, Druida 55.
+- Guerreiro, Ladino e Invocador não entram nessa conta: o especial deles some na subclasse (nível 12).

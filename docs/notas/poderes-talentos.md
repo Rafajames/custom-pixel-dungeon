@@ -19,6 +19,16 @@
 - Faixas 5 (Lendária, nível 30) e 6 (Mítica, nível 40). Talentos próprios por personagem
   (ex.: `FighterTalents.java`).
 
+## Prender quem chega perto (24/12, aprovado pelo James)
+- Só para quem luta de longe; no mínimo 3 turnos, também nos chefes. Não vem do arco, do cajado, da besta nem do estilingue.
+- Caçadora: veneno na arma de perto, chance por golpe. Druida: vinhas, chance por golpe, só na forma normal. Mago: o escudo
+  dos talentos passa para quem bate de perto (5 turnos se inteiro). Besteiro: botão, pulo de uma casa e armadilha de urso.
+- Números escolhidos pelo Claude (o James viu e gostou): 25% de chance, 15 turnos de espera do botão, 5 turnos sem poder ser preso de novo, e a
+  armadilha prende só o pé (o inimigo colado ainda bate).
+- O botão de ação é um só: a armadilha toma o lugar enquanto há inimigo colado e depois devolve o que estava nele.
+- Armadilha: ele pediu menor, dentro da casa, com o inimigo pisando nela aberta antes de fechar. Vinhas baixas.
+- Código: `Snare`, `BearTrap`, `SnareFx`; desenhos em `tools/make_prender.py`; vitrine `prender`.
+
 ## Preferências do James
 - Poder tem que **combinar com a arma e o tema**; o dano vem da arma do personagem (arco, luvas,
   katana...), não do soco genérico (`Fists.punch`).

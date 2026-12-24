@@ -108,6 +108,12 @@ public class CharSprite extends MovieClip implements Tweener.Listener, MovieClip
 	protected DarkBlock darkBlock;
 	protected TorchHalo light;
 	protected ShieldHalo shield;
+
+	/** o escudo sai daqui inteiro, sem se abrir (Mago: ele passa para o inimigo). Só na linha da tela */
+	public void giveShield() {
+		if (shield != null) shield.killAndErase();
+		shield = null;
+	}
 	protected AlphaTweener invisible;
 	protected Flare aura;
 	

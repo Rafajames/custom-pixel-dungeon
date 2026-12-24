@@ -69,6 +69,9 @@ Notas: [poderes-talentos.md](poderes-talentos.md), [personagens/](personagens/).
 | `HolyGround` | Área do poder Solo Sagrado |
 | `StoneWall` | Blocos da Muralha de Pedra |
 | `ElementalOrb` | Tesouro do antigo Berserker Elemental |
+| `Snare` | Quem luta de longe prende quem encosta: regra e números (Caçadora, Druida, Mago) |
+| `BearTrap` | Besteiro: pulo para trás e armadilha de urso, no botão de ação |
+| `SnareFx` | Desenho do inimigo preso: veneno, vinhas, escudo e armadilha |
 | `Hit` | Lista os inimigos perto de uma casa |
 
 ## Itens, forja e comida
@@ -229,6 +232,7 @@ Não mudam a partida. Nota: [publicacao-ci.md](publicacao-ci.md). As prévias ro
 | `testes/HeroShow` | Prévia dos heróis redesenhados. Vitrine `herois` |
 | `testes/KnightShow` | Prévia do Necromante e do Doppelgänger. Vitrine `cavaleiro` |
 | `testes/MapShow` | Prévia do menu dos andares. Vitrine `mapa` |
+| `testes/SnareShow` | Prévia e conferência de quem prende o inimigo que encosta. Vitrine `prender` |
 | `testes/SniperShow` | Prévia e conferência do Tiro Espiritual. Vitrine `atiradora` |
 | `testes/SpecialShow` | Prévia e conferência dos especiais. Vitrines `especial_FIGHTER`, `_ARCHER`, `_SPECTRAL`, `_SUMMONER`, `_WARRIOR`, `_ROGUE` e `_DRUID` |
 | `testes/SpikeShow` | Prévia dos Espinhos de Lava. Vitrines `espinhos`, `elementos` (os 4 tipos) e `animais` (especiais da Metamorfa) |

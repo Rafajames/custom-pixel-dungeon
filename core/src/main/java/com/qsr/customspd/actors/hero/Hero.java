@@ -835,6 +835,7 @@ public class Hero extends Char {
 	public boolean act() {
 		//modo James: cargas infinitas enchem tudo que tem carga (ver Cheats.refill)
 		com.qsr.customspd.james.Cheats.refill(this);
+		com.qsr.customspd.james.BearTrap.keep(this);
 		
 		//calls to dungeon.observe will also update hero's local FOV.
 		fieldOfView = Dungeon.level.heroFOV;
