@@ -1,5 +1,17 @@
 # Changelog
 
+## Um especial para cada personagem
+
+- Sete personagens ganharam um golpe especial. Ele carrega enquanto você joga, acende o botão de ação e não gasta energia.
+- Lutador, Combo Triplo: três socos rápidos no inimigo ao lado, em um turno só.
+- Besteiro, Virote Triplo: três virotes de uma vez no mesmo inimigo.
+- Espectral, Investida Gélida: atravessa um inimigo a até 2 casas, congela e para atrás dele. O caminho vira gelo.
+- Druida, Enxame: abelhas pequenas ferroam o inimigo por 5 turnos e depois vão para o próximo.
+- Guerreiro, Soco Potente: joga o inimigo 2 casas para trás.
+- Ladino, Leque de Adagas: uma adaga em cada inimigo à vista, até três. Carrega com ataques surpresa.
+- Invocador, Elo de Almas: por 5 turnos, os aliados recebem o dano no lugar dele.
+- No Guerreiro, no Ladino e no Invocador, o especial dá lugar ao da subclasse.
+
 ## Dano pela medida do Shattered
 
 - A força de todos foi medida de novo, agora com os talentos, e comparada com a do Shattered original. No nível 30 os 11 personagens ficam perto do herói mais forte do original.

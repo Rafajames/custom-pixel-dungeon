@@ -1,6 +1,7 @@
 # Invocador
 
 ## Pronto (main)
+- **Especial: Elo de Almas** (24/12, `SoulLink`, só sem subclasse): por 5 turnos os aliados à vista recebem o dano no lugar dele.
 - Poderes no menu do **Sino dos Pactos**, liberados por nível.
 - **Cópia do Pacto** (`PactCopy.java`): cópia do herói com aura verde girando; Invocar Aliado = 1
   (50% da vida), Exército = 2 (30%); máx. 2 (James, 24/12: "3 fica muito roubado"). Bate 80% do herói e só dá para invocar sem cópia viva (James, 24/12). Explora sozinha (anda em tempo real), o herói vê o que

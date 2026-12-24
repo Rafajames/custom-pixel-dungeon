@@ -8,9 +8,8 @@ import com.qsr.customspd.actors.buffs.Buff;
 import com.qsr.customspd.actors.hero.Hero;
 import com.qsr.customspd.actors.mobs.Mob;
 import com.qsr.customspd.assets.Asset;
+import com.qsr.customspd.assets.GeneralAsset;
 import com.qsr.customspd.messages.Tr;
-import com.qsr.customspd.ui.BuffIndicator;
-import com.watabou.noosa.Image;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.Random;
@@ -82,8 +81,7 @@ public class BeeSwarm extends Buff {
 		bees = on ? SpecialFx.bees((Hero) target, prey()) : null;
 	}
 
-	@Override public Pair<Asset, Asset> icon() { return BuffIndicator.THORNS; }
-	@Override public void tintIcon(Image icon) { icon.hardlight(1f, 0.8f, 0.1f); }
+	@Override public Pair<Asset, Asset> icon() { return new Pair<>(GeneralAsset.BUFF_JAMES_SPECIAL_SWARM, GeneralAsset.LARGE_BUFF_JAMES_SPECIAL_SWARM); }
 	@Override public String iconTextDisplay() { return Integer.toString(left); }
 	@Override public String name() { return Tr.t("Swarm"); }
 	@Override public String desc() { return Tr.t("Your bees are stinging an enemy.\n\nTurns remaining: ") + left + "."; }

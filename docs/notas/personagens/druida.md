@@ -1,6 +1,7 @@
 # Druida (personagem novo: é mulher; tomou a vaga do Elemental)
 
 ## Pronto
+- **Especial: Enxame** (24/12, `BeeSwarm`): abelhas bem pequenas (pedido do James) ferroam por 5 turnos e passam ao próximo inimigo.
 - Proposta das sementes (19/12): Claude Doc https://claude.ai/artifact/K8s9QMiiuSNYiS1W2MDtib
   (12 sementes do jogo, qual vira ataque, 4 sementes novas, crítica). Ainda sem resposta às decisões.
 - **Estilingue** (`james/Slingshot.java`, desenho `james_slingshot.png`): aprovado por James em 20/12.

@@ -7,9 +7,8 @@ import com.qsr.customspd.actors.buffs.Hunger;
 import com.qsr.customspd.actors.hero.Hero;
 import com.qsr.customspd.actors.mobs.Mob;
 import com.qsr.customspd.assets.Asset;
+import com.qsr.customspd.assets.GeneralAsset;
 import com.qsr.customspd.messages.Tr;
-import com.qsr.customspd.ui.BuffIndicator;
-import com.watabou.noosa.Image;
 import com.watabou.utils.Bundle;
 
 import java.util.ArrayList;
@@ -74,8 +73,7 @@ public class SoulLink extends Buff {
 		chains = on ? SpecialFx.chains((Hero) target) : null;
 	}
 
-	@Override public Pair<Asset, Asset> icon() { return BuffIndicator.HOLY_ARMOR; }
-	@Override public void tintIcon(Image icon) { icon.hardlight(0.4f, 1f, 0.8f); }
+	@Override public Pair<Asset, Asset> icon() { return new Pair<>(GeneralAsset.BUFF_JAMES_SPECIAL_BOND, GeneralAsset.LARGE_BUFF_JAMES_SPECIAL_BOND); }
 	@Override public String iconTextDisplay() { return Integer.toString(Math.max(0, left)); }
 	@Override public String name() { return Tr.t("Soul Bond"); }
 	@Override public String desc() { return Tr.t("The allies you can see take the damage in your place.\n\nTurns remaining: ") + Math.max(0, left) + "."; }

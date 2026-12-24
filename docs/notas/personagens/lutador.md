@@ -1,6 +1,7 @@
 # Lutador
 
 ## Pronto (main, 15/12)
+- **Especial: Combo Triplo** (24/12, `ClassSpecial`): três socos rápidos no inimigo ao lado, num turno só. 5 acertos carregam.
 - Poderes por nível no menu da Faixa do Campeão; dano soma as **Luvas de Combate** (+3 por nível).
 - Poderes: os antigos + **Contra-Ataque** (faixa 4), **Arremesso** (faixa 5), **Aura Suprema** (faixa 6).
   A Onda Ancestral (feixe, "poder de mago") saiu.

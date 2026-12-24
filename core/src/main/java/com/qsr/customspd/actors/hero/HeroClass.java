@@ -347,7 +347,7 @@ public enum HeroClass {
 
 	public String desc(){
 		return (isNew() ? texts()[1] + "\n\n" + texts()[2] : Messages.get(HeroClass.class, name()+"_desc") + com.qsr.customspd.james.ClassEdge.about(this))
-				+ com.qsr.customspd.james.ClassEdge.aboutTaken(this);
+				+ com.qsr.customspd.james.ClassSpecial.sheet(this) + com.qsr.customspd.james.ClassEdge.aboutTaken(this);
 	}
 
 	public String shortDesc(){

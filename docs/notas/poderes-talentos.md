@@ -33,3 +33,12 @@
 - `Fists.java` ficou com o soco, os ganchos de dano (`boost`, `counter`, `knock`), o despacho e os saves.
 - Efeitos por personagem: `ArcherShots` (Arqueiro), `FighterPowers` (Lutador), `SpectralPowers`,
   `ElementalPowers`, `SummonerPowers`. Nomes das classes de buff continuam dentro de `Fists` (vão no save).
+
+## Especiais do botão de ação (24/12, com o ok do James)
+- Todo personagem tem um. Os sete que faltavam ficam em `james/ClassSpecial.java`: Combo Triplo (Lutador), Virote Triplo
+  (Besteiro), Investida Gélida (Espectral), Elo de Almas (Invocador), Soco Potente (Guerreiro), Leque de Adagas (Ladino) e
+  Enxame (Druida). Carregam jogando (5 acertos; Ladino, 3 ataques surpresa), gastam 1 turno e nenhuma energia.
+- Invocador, Guerreiro e Ladino só até escolher a subclasse, que já traz o botão dela.
+- O Guerreiro joga o inimigo 2 casas para trás (chefe, 1). James recusou a ideia de bater com o selo ("não faz sentido").
+- O botão é um só: o especial pronto toma o lugar do poder ou da munição que estava nele e devolve depois do uso.
+- Ícones: `tools/make_especiais_icons.py`. Prévia e conferência: vitrines `especial_CLASSE` (`testes/SpecialShow.java`).

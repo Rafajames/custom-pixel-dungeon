@@ -13,18 +13,14 @@ import com.qsr.customspd.actors.hero.HeroSubClass;
 import com.qsr.customspd.actors.mobs.Mob;
 import com.qsr.customspd.assets.Asset;
 import com.qsr.customspd.assets.GeneralAsset;
-import com.qsr.customspd.items.BrokenSeal;
-import com.qsr.customspd.items.Item;
 import com.qsr.customspd.items.wands.WandOfBlastWave;
 import com.qsr.customspd.items.weapon.SpiritBow;
-import com.qsr.customspd.items.weapon.melee.Gloves;
 import com.qsr.customspd.items.weapon.missiles.ThrowingKnife;
 import com.qsr.customspd.levels.traps.Trap;
 import com.qsr.customspd.mechanics.Ballistica;
 import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.scenes.GameScene;
 import com.qsr.customspd.sprites.HeroSprite;
-import com.qsr.customspd.sprites.ItemSprite;
 import com.qsr.customspd.ui.ActionIndicator;
 import com.qsr.customspd.ui.BuffIndicator;
 import com.qsr.customspd.ui.QuickSlotButton;
@@ -424,7 +420,11 @@ public class ClassSpecial extends Buff implements ActionIndicator.Action {
 
 	@Override
 	public String name() {
-		switch (hero().heroClass) {
+		return name(hero().heroClass);
+	}
+
+	private static String name(HeroClass cls) {
+		switch (cls) {
 			case FIGHTER: return Tr.t("Triple Combo");
 			case ARCHER: return Tr.t("Triple Bolt");
 			case SPECTRAL: return Tr.t("Icy Charge");
@@ -435,8 +435,8 @@ public class ClassSpecial extends Buff implements ActionIndicator.Action {
 		}
 	}
 
-	private String about() {
-		switch (hero().heroClass) {
+	private static String about(HeroClass cls) {
+		switch (cls) {
 			case FIGHTER: return Tr.t("Three quick punches on an adjacent enemy, in a single turn. Every 5 hits charge it.");
 			case ARCHER: return Tr.t("Three bolts at once on the same enemy. Every 5 bolts that hit charge it.");
 			case SPECTRAL: return Tr.t("Rush through one enemy up to 2 tiles away and stop behind it: twice the damage, and it freezes. Ice covers the short path. Every 5 hits charge it.");
@@ -447,24 +447,33 @@ public class ClassSpecial extends Buff implements ActionIndicator.Action {
 		}
 	}
 
+	/** parágrafo da ficha da classe; vazio em quem já tinha o seu */
+	public static String sheet(HeroClass cls) {
+		switch (cls) {
+			case FIGHTER: case ARCHER: case SPECTRAL: case DRUID:
+				return "\n\n" + Tr.t("Special: ") + "_" + name(cls) + "_. " + about(cls);
+			case SUMMONER: case WARRIOR: case ROGUE:
+				return "\n\n" + Tr.t("Special: ") + "_" + name(cls) + "_. " + about(cls) + Tr.t(" It is replaced when you choose a subclass.");
+			default: return "";
+		}
+	}
+
 	@Override
 	public String desc() {
-		return about() + "\n\n" + (ready() ? Tr.t("Ready: tap the action button.")
+		return about(hero().heroClass) + "\n\n" + (ready() ? Tr.t("Ready: tap the action button.")
 				: Tr.t("Charge: ") + count + "/" + need(hero().heroClass));
 	}
 
-	private Asset image() {
+	@Override
+	public Pair<Asset, Asset> icon() {
 		switch (hero().heroClass) {
-			case FIGHTER: return GeneralAsset.JAMES_GLOVES;
-			case ARCHER: return GeneralAsset.JAMES_CROSSBOW;
-			case SPECTRAL: return GeneralAsset.JAMES_ICE_KATANA;
-			case SUMMONER: {
-				Item bell = hero().belongings.artifact;
-				return bell != null ? bell.image() : new BrokenSeal().image();
-			}
-			case WARRIOR: return new Gloves().image();
-			case ROGUE: return new ThrowingKnife().image();
-			default: return new com.qsr.customspd.items.Honeypot().image();
+			case FIGHTER: return new Pair<>(GeneralAsset.BUFF_JAMES_SPECIAL_COMBO, GeneralAsset.LARGE_BUFF_JAMES_SPECIAL_COMBO);
+			case ARCHER: return new Pair<>(GeneralAsset.BUFF_JAMES_SPECIAL_BOLTS, GeneralAsset.LARGE_BUFF_JAMES_SPECIAL_BOLTS);
+			case SPECTRAL: return new Pair<>(GeneralAsset.BUFF_JAMES_SPECIAL_CHARGE, GeneralAsset.LARGE_BUFF_JAMES_SPECIAL_CHARGE);
+			case SUMMONER: return new Pair<>(GeneralAsset.BUFF_JAMES_SPECIAL_BOND, GeneralAsset.LARGE_BUFF_JAMES_SPECIAL_BOND);
+			case WARRIOR: return new Pair<>(GeneralAsset.BUFF_JAMES_SPECIAL_PUNCH, GeneralAsset.LARGE_BUFF_JAMES_SPECIAL_PUNCH);
+			case ROGUE: return new Pair<>(GeneralAsset.BUFF_JAMES_SPECIAL_DAGGERS, GeneralAsset.LARGE_BUFF_JAMES_SPECIAL_DAGGERS);
+			default: return new Pair<>(GeneralAsset.BUFF_JAMES_SPECIAL_SWARM, GeneralAsset.LARGE_BUFF_JAMES_SPECIAL_SWARM);
 		}
 	}
 
@@ -475,23 +484,12 @@ public class ClassSpecial extends Buff implements ActionIndicator.Action {
 
 	@Override
 	public Visual primaryVisual() {
-		return new ItemSprite(image(), null);
+		return new Image(Asset.getAssetFilePath(icon().getSecond()));
 	}
 
 	@Override
 	public int indicatorColor() {
 		return 0x5A1E0A;
-	}
-
-	@Override
-	public Pair<Asset, Asset> icon() {
-		return BuffIndicator.MARK;
-	}
-
-	@Override
-	public void tintIcon(Image icon) {
-		if (ready()) icon.hardlight(1f, 0.85f, 0.2f);
-		else icon.hardlight(0.6f, 0.8f, 1f);
 	}
 
 	@Override

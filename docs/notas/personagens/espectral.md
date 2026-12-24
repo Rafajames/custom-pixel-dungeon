@@ -1,6 +1,8 @@
 # Espadachim Espectral
 
 ## Pronto (main)
+- **Especial: Investida Gélida** (24/12, `ClassSpecial`): o inimigo pode estar a até 2 casas; ele atravessa, corta, congela e para na
+  casa atrás dele, com um caminho curto de gelo. James recusou a corrida longa ("no máximo 2 casas").
 - Poderes saíram da árvore e ficam no menu da **Máscara Espectral**.
 - Poderes hoje: Passo Sombra (1), Lâmina Esmeralda (2), Toque do Além (3), Duplo Espectral (4).
 - Talento **Espírito Vingativo** na faixa 3 desde 24/12 (antes não aparecia): até +50% de dano dos poderes com menos de 40% da vida.

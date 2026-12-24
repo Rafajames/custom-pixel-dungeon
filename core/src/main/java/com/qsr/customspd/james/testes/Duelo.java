@@ -37,9 +37,12 @@ import com.qsr.customspd.james.KnightServant;
 import com.qsr.customspd.james.MetaForm;
 import com.qsr.customspd.james.PactCopy;
 import com.qsr.customspd.james.PactGear;
+import com.qsr.customspd.james.BeeSwarm;
+import com.qsr.customspd.james.ClassSpecial;
 import com.qsr.customspd.james.PowerCore;
 import com.qsr.customspd.james.Servant;
 import com.qsr.customspd.james.Slingshot;
+import com.qsr.customspd.james.SoulLink;
 import com.qsr.customspd.james.SpectralDouble;
 import com.qsr.customspd.james.SpiritFocus;
 import com.qsr.customspd.james.Weapons;
@@ -66,10 +69,20 @@ public class Duelo {
 	/** JAMES_DEFESA=1: os inimigos também batem, e a tabela ganha a vida que o herói perde por turno */
 	private static final boolean DEFENSE = "1".equals(System.getenv("JAMES_DEFESA"));
 	private static long lost = 0;
+	/** JAMES_ESPECIAL=0: ninguém usa o especial de ClassSpecial, para comparar */
+	private static final boolean SPECIAL = !"0".equals(System.getenv("JAMES_ESPECIAL"));
 	/** cada luta é repetida para a sorte pesar menos (JAMES_VEZES) */
 	private static final int REPS = System.getenv("JAMES_VEZES") == null ? 2 : Integer.parseInt(System.getenv("JAMES_VEZES"));
 	/** nível, força, melhorias da arma, profundidade e andar (mediana do jogador de testes nos andares 20, 70 e 130) */
-	private static final int[][] STAGES = {{13, 13, 3, 4, 20}, {30, 17, 9, 14, 70}, {50, 21, 12, 24, 130}};
+	private static final int[][] ALL_STAGES = {{13, 13, 3, 4, 20}, {30, 17, 9, 14, 70}, {50, 21, 12, 24, 130}};
+	/** JAMES_NIVEL=30 mede só esse nível */
+	private static final int[][] STAGES = stages();
+
+	private static int[][] stages() {
+		String only = System.getenv("JAMES_NIVEL");
+		for (int[] s : ALL_STAGES) if (only != null && only.equals(Integer.toString(s[0]))) return new int[][]{s};
+		return ALL_STAGES;
+	}
 
 	/** um jeito de jogar: os poderes na ordem em que ele tenta usar */
 	private static class Style {
@@ -330,7 +343,8 @@ public class Duelo {
 
 	private static void setUp(Hero hero, Style s, int[] stage, int enemies) throws Exception {
 		PowerCheck.prepare(hero, s.cls, s.sub);
-		for (Buff b : hero.buffs()) if (b instanceof Combo || b instanceof Berserk || b instanceof SpiritFocus || b instanceof SnipersMark) b.detach();
+		for (Buff b : hero.buffs()) if (b instanceof Combo || b instanceof Berserk || b instanceof SpiritFocus || b instanceof SnipersMark
+				|| b instanceof ClassSpecial || b instanceof SoulLink || b instanceof BeeSwarm) b.detach();
 		hero.lvl = stage[0];
 		hero.STR = stage[1];
 		skill(hero, 9 + stage[0]);
@@ -509,6 +523,11 @@ public class Duelo {
 		if (++tries > 12) {
 			hero.rest(false);
 			return;
+		}
+		ClassSpecial special = hero.buff(ClassSpecial.class);
+		if (SPECIAL && special != null && special.ready() && refused.add(-2)) {
+			special.doAction();
+			if (!hero.ready) return;
 		}
 		Fists core = Fists.of(hero);
 		for (int p : s.powers) {
