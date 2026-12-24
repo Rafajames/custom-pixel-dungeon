@@ -22,6 +22,7 @@ Atualize o arquivo do assunto quando algo mudar (curto, sem histórico).
 | Tela de título, logo, ícone, atualização | [interface.md](interface.md) |
 | Idiomas (inglês base, português traduzido) | [idiomas.md](idiomas.md) |
 | Mods | [mods.md](mods.md) |
+| Correções da segunda auditoria (etapas A1 a E1) | [../IMPLEMENTACAO_AUDITORIA_2.md](../IMPLEMENTACAO_AUDITORIA_2.md) |
 | Publicação, CI e testes | [publicacao-ci.md](publicacao-ci.md) |
 
 Personagens: [Lutador](personagens/lutador.md) · [Besteiro](personagens/arqueiro.md) ·
