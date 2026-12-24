@@ -262,6 +262,8 @@ public class SpiritBow extends Weapon {
 		info += "\n\n" + (besteiro() ? Tr.t("Made for long-range shooting: hits distant enemies more often and those right next to you much less.")
 				: Messages.get(MissileWeapon.class, "distance"));
 
+		info += " " + Tr.t("At least half of each shot always gets past the enemy's armor.");
+
 		info += "\n\n" + (canWield(Dungeon.hero)
 				? (besteiro() ? Tr.t("You can now equip the crossbow as your main weapon: while wielding it, tapping an enemy shoots a bolt.")
 						: Tr.t("You can now equip the bow as your main weapon: while wielding it, tapping an enemy shoots an arrow."))
@@ -278,13 +280,24 @@ public class SpiritBow extends Weapon {
 	//equilíbrio (16/12): o arco também aceita Pergaminhos de Melhoria. Cada melhoria soma
 	//+1 no mínimo e, no máximo, o tier que a força aguenta (james.Strength), como uma arma de
 	//arremesso: com 10 ou 12 de força +2, com 18 ou mais +5. A raridade da forja agora vale no dano.
+	//James (24/12): o tiro comum era fraco (1 a 7 no nível 4) e deve crescer o jogo todo, porque o arco e a besta não são
+	//a arma principal: +2 desde o começo e mais 1 a cada 10 níveis, no mínimo e no máximo
+	private static int growth() {
+		return 2 + Dungeon.hero.lvl/10;
+	}
+
+	/** o que sobra de um tiro depois da armadura: pelo menos metade sempre passa, então nunca dá 0 (James, 24/12) */
+	public static int pierce(int shot, int afterArmor) {
+		return Math.max(afterArmor, (shot + 1) / 2);
+	}
+
 	private int upgrades() {
 		return Math.max(0, trueLevel());
 	}
 
 	@Override
 	public int min(int lvl) {
-		int dmg = 1 + Dungeon.hero.lvl/5
+		int dmg = 1 + Dungeon.hero.lvl/5 + growth()
 				+ upgrades()
 				+ RingOfSharpshooting.levelDamageBonus(Dungeon.hero)
 				+ (curseInfusionBonus ? 1 + Dungeon.hero.lvl/30 : 0);
@@ -293,7 +306,7 @@ public class SpiritBow extends Weapon {
 	
 	@Override
 	public int max(int lvl) {
-		int dmg = 6 + (int)(Dungeon.hero.lvl/2.5f)
+		int dmg = 6 + (int)(Dungeon.hero.lvl/2.5f) + growth()
 				+ upgrades() * com.qsr.customspd.james.Strength.tier(2)
 				+ 2*RingOfSharpshooting.levelDamageBonus(Dungeon.hero)
 				+ (curseInfusionBonus ? 2 + Dungeon.hero.lvl/15 : 0);

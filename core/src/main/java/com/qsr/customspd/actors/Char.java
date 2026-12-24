@@ -440,7 +440,12 @@ public abstract class Char extends Actor {
 			}
 			
 			int effectiveDamage = enemy.defenseProc( this, Math.round(dmg) );
+			int beforeArmor = effectiveDamage;
 			effectiveDamage = Math.max( effectiveDamage - dr, 0 );
+			//flecha e virote do arco: a armadura nunca segura mais que metade
+			if (this instanceof Hero && ((Hero) this).belongings.attackingWeapon() instanceof com.qsr.customspd.items.weapon.SpiritBow.SpiritArrow) {
+				effectiveDamage = com.qsr.customspd.items.weapon.SpiritBow.pierce( beforeArmor, effectiveDamage );
+			}
 			//a armadura nunca zera o golpe de um inimigo: 1 no normal; no Difícil e no Pesadelo, mais com a profundidade
 			if (enemy == Dungeon.hero && alignment == Alignment.ENEMY && dmg > 0) {
 				effectiveDamage = Math.max( effectiveDamage, com.qsr.customspd.james.Cheats.challenge() ? 1 + Dungeon.depth / 3 : 1 );

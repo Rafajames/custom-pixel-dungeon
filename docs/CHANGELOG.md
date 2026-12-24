@@ -1,5 +1,10 @@
 # Changelog
 
+## Flechas e virotes nunca dão zero
+
+- Na Caçadora e no Besteiro, pelo menos metade de cada tiro do arco e da besta sempre passa pela armadura do inimigo. Antes ela podia segurar o tiro todo.
+- O tiro comum começa mais forte, com +2 de dano, e ganha mais 1 a cada 10 níveis, até o fim do jogo.
+
 ## Um especial para cada personagem
 
 - Sete personagens ganharam um golpe especial. Ele carrega enquanto você joga, acende o botão de ação e não gasta energia.

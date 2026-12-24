@@ -759,6 +759,7 @@ public class AutoTest {
 				else if (ArenaShow.ON) ArenaShow.frame(DIR);
 				else if (Partida.ON) Partida.frame(DIR);
 				else if (Duelo.ON) Duelo.frame(DIR);
+				else if (ShotCheck.ON) ShotCheck.frame(DIR);
 				else Vitrine.frame(DIR);
 			}
 			return;
