@@ -27,7 +27,7 @@
   80% do dano, 1 carga por tiro, 1 carga de volta a cada 10 turnos. Sem carga, bate de mão vazia. Nunca acerta aliados.
 - Posturas: Ataque anda com o herói e luta; Defesa só luta com quem chega a 3 casas dele; Exploração é a de antes.
 - Medido no nível 30, contra 1 inimigo (dano por turno, 2 cópias e companheiro): sem equipamento 52; arma +2 38, arma +9
-  58; varinha +2 32, varinha +9 54. Com o ajuste de dano pendente (`ajuste_teto_original.patch`) e talentos: 41 a 43, dentro
+  58; varinha +2 32, varinha +9 54. Com o ajuste de dano de 24/12 e talentos: 41 a 43, dentro
   da faixa dos outros personagens (41 a 53). Repetir: vitrine `equilibrio` com `JAMES_JEITO=exercito JAMES_VEZES=12`.
 - Olhos: `tools/make_copia_olhos.py`.
 
