@@ -169,21 +169,30 @@ public class WandOfFrost extends DamageWand {
 		}
 	}
 
-	/** teste automático: um alvo ao lado do herói tem que ficar congelado */
-	public static boolean selfTest(com.qsr.customspd.actors.hero.Hero hero){
-		//casa reta ao lado: o herói fica dentro da área do gelo
-		for (int n : com.watabou.utils.PathFinder.NEIGHBOURS4) {
-			int cell = hero.pos + n;
-			if (Dungeon.level.solid[cell] || !Dungeon.level.passable[cell] || Actor.findChar(cell) != null) continue;
-			com.qsr.customspd.actors.mobs.Rat rat = new com.qsr.customspd.actors.mobs.Rat();
-			rat.pos = cell;
-			rat.HP = rat.HT = 500;
+	/**
+	 * Teste automático: um alvo ao lado do herói tem que ficar congelado. Devolve o que saiu errado; "" = certo; null = não rodou, sem lugar livre.
+	 * O lugar é procurado no andar inteiro, sempre na mesma ordem: antes, sem casa livre ao lado do herói, o teste
+	 * acusava a varinha sem ter testado nada.
+	 */
+	public static String selfTest(com.qsr.customspd.actors.hero.Hero hero){
+		int[] place = testPlace(hero);
+		if (place == null) return null;
+		int back = hero.pos, cell = place[1];
+		com.qsr.customspd.items.Item.curUser = hero;
+		hero.pos = place[0];
+		com.qsr.customspd.actors.mobs.Rat rat = new com.qsr.customspd.actors.mobs.Rat();
+		rat.pos = cell;
+		try {
 			com.qsr.customspd.scenes.GameScene.add(rat);
-			curUser = hero;
+			rat.HP = rat.HT = 500;
 			com.qsr.customspd.scenes.GameScene.add(Blob.seed(cell, 3, Fire.class));
 			new WandOfFrost().onZap(new Ballistica(hero.pos, cell, Ballistica.MAGIC_BOLT));
 			String bad = "";
-			if (rat.buff(Frost.class) == null) bad += " semFrost";
+			Frost frost = rat.buff(Frost.class);
+			boolean wet = com.qsr.customspd.james.IceSheet.frozenWater(cell);
+			if (frost == null) bad += " semFrost";
+			else if (Math.abs(frost.cooldown() - (wet ? 6 : 3)) > 0.01f) bad += " duracao=" + frost.cooldown();
+			if (rat.HP > 498) bad += " semDano"; //sem teto: gás ou armadilha do andar pode somar
 			if (areaFor(0) != 1 || areaFor(3) != 4 || areaFor(7) != 5) bad += " area";
 			if (Blob.volumeAt(cell, Freezing.class) <= 0) bad += " semGeloNoChao";
 			if (Blob.volumeAt(cell, Fire.class) != 0) bad += " fogoFicou";
@@ -192,13 +201,37 @@ public class WandOfFrost extends DamageWand {
 			if (rat.buff(Frost.class) != null) bad += " naoQuebrou";
 			WandOfFireblast.thaw(cell);
 			if (Blob.volumeAt(cell, Freezing.class) != 0) bad += " naoDerreteu";
-			if (!bad.isEmpty()) throw new RuntimeException(bad + " hp=" + rat.HP);
-			boolean ok = true;
+			return bad;
+		} finally {
 			rat.destroy();
-			rat.sprite.killAndErase();
-			return ok;
+			if (rat.sprite != null) rat.sprite.killAndErase();
+			hero.pos = back;
 		}
-		return false;
+	}
+
+	/** {casa do herói, casa do alvo}: onde o herói está, se servir; senão a primeira dupla livre do andar. null = não há */
+	private static int[] testPlace(com.qsr.customspd.actors.hero.Hero hero){
+		for (int i = -1; i < Dungeon.level.length(); i++) {
+			int a = i < 0 ? hero.pos : i;
+			if (!Dungeon.level.insideMap(a) || Blob.volumeAt(a, Freezing.class) > 0) continue;
+			if (a != hero.pos && !testFree(a)) continue;
+			for (int n : com.watabou.utils.PathFinder.NEIGHBOURS4) {
+				if (testFree(a + n) && noHeaps(a + n)) return new int[]{a, a + n};
+			}
+		}
+		return null;
+	}
+
+	private static boolean testFree(int cell){
+		return Dungeon.level.insideMap(cell) && Dungeon.level.passable[cell] && !Dungeon.level.solid[cell]
+				&& Actor.findChar(cell) == null
+				&& Blob.volumeAt(cell, Freezing.class) == 0 && Blob.volumeAt(cell, Fire.class) == 0;
+	}
+
+	/** o gelo quebra as poções do chão, e o que sai delas apaga o gelo (pureza) ou acende fogo (chamas) */
+	private static boolean noHeaps(int cell){
+		for (int n : com.watabou.utils.PathFinder.NEIGHBOURS9) if (Dungeon.level.heaps.get(cell + n) != null) return false;
+		return true;
 	}
 
 	@Override
