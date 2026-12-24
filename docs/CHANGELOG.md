@@ -1,5 +1,10 @@
 # Changelog
 
+## Motor gráfico novo
+
+- O jogo passou a usar uma versão mais nova do motor gráfico, pronta para os celulares mais novos. Nada muda na partida.
+- Corrigidos 4 pontos que podiam fechar o jogo em celulares com Android antigo (4.4 a 6).
+
 ## Especiais do Invocador
 
 - Exército e Cavaleiro de Osso cobram a energia certa: antes, por cerca de 2 segundos, dava para andar ou usar outro poder antes de o especial cobrar.

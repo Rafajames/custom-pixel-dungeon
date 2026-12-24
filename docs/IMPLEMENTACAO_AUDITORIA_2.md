@@ -2,7 +2,7 @@
 
 Atualizado na Conversa 08 (24/12/2026, horário de Manaus). Toda conversa lê este arquivo no começo e o atualiza no fim.
 
-**Situação em uma linha:** plano terminado. A1 a A7, B1, C1, D1 e E1 prontas; C2 dispensada; C3 e C4 aprovadas pelo James para depois do teste geral; B2 dispensada por ele em 24/12. No teste geral (seção 13), a parte do GitHub passou; falta a do celular.
+**Situação em uma linha:** plano terminado. A1 a A7, B1, C1, D1 e E1 prontas; C2 dispensada; C3 e C4 aprovadas pelo James e enviadas ao `main` em 24/12; B2 dispensada por ele em 24/12. Teste geral da versão 855 feito (seção 13). Falta o James jogar uma partida com o motor novo.
 
 ## 1. Objetivo geral
 
@@ -53,7 +53,7 @@ em passos pequenos, com teste antes e depois.
 | 05 | B1 Publicar só com tudo verde; B2 Proteger o `main` | A5. B2 só depois de B1 validada | **B1 pronta e ensaiada. B2 dispensada pelo James em 24/12** |
 | 06 | C1 Documentação e índice | Melhor depois de B1, para descrever a trava real | **Pronta e aprovada para o `main`** |
 | 07 | D1 Dois talentos; E1 Textos e opções | A6 | **Prontas.** Fotos de antes e depois entregues ao James |
-| 08 | A7, C2, C3, C4 (avaliar cada uma) | A7: A1 e A2. C2: A6. C4: C3 | **Avaliadas.** A7 feita. C2 dispensada. C3 e C4 no branch, sem ok ainda |
+| 08 | A7, C2, C3, C4 (avaliar cada uma) | A7: A1 e A2. C2: A6. C4: C3 | **Avaliadas.** A7 feita. C2 dispensada. C3 e C4 aprovadas em 24/12 |
 | 09 | B3 Chave de assinatura | | **Cancelada** pelo James em 23/12: a chave atual fica |
 
 Se a Conversa 04 crescer, separar: primeiro A5, depois A6 com um assunto por branch.
@@ -90,7 +90,7 @@ Se a Conversa 04 crescer, separar: primeiro A5, depois A6 com um assunto por bra
 | 05 | `claude/project-thread-co70gi`, a partir do `main` | Só automação: `apk.yml`, `teste.yml`, `tools/publicar.py`, `tools/repete-download.sh` e `tools/ensaio_publicacao.sh` (novos), `tools/ciclo.sh`, `scripts/check.sh`, `docs/protecao-main.json` | "B1: ..." |
 | 06 | `claude/project-thread-a4ehcr`, a partir do `main` | Só documentos e checagem: `regras-tecnicas.md`, `indice-james.md` e `tools/docs_check.py` (novos), `scripts/check.sh`, `tools/novo-item.py`, páginas corrigidas | "C1: ..." |
 | 07 | `claude/project-thread-ql24nt`, a partir do `main` | D1: `Talent.java`, `TalentTierTest.kt` (novo). E1: `Fists.java`, `ArcaneBow.java`, `WndSettings.java`, textos nos dois idiomas. Testes: `PowerCheck.java`, `TextShow.java` (novo), `AutoTest.java` | "D1: ..." e "E1: ...", separados para dar para desfazer um só |
-| 08 | `claude/project-thread-1amcrt`, a partir do `main` | A7: `PactCopy.java`, `SummonerPowers.java`. Testes: `PowerCheck.java`, `PowerTableTest.kt`. **Só no branch:** C3 e C4 (`build.gradle` de cada módulo, `settings.gradle`, `gradle.properties`, `gradle-wrapper.properties`, `AndroidLauncher.java`, 4 `sort`) | "A7: ..." no `main`; "C3 parte 1", "C3 parte 2", "C3: Android antigo" e "C4: ..." só no branch |
+| 08 | `claude/project-thread-1amcrt`, a partir do `main` | A7: `PactCopy.java`, `SummonerPowers.java`. Testes: `PowerCheck.java`, `PowerTableTest.kt`. C3 e C4 (`build.gradle` de cada módulo, `settings.gradle`, `gradle.properties`, `gradle-wrapper.properties`, `AndroidLauncher.java`, 4 `sort`) | "A7: ..." no `main`; "C3 parte 1", "C3 parte 2", "C3: Android antigo" e "C4: ..." só no branch |
 
 ## 10 e 11. Testes
 
@@ -216,7 +216,7 @@ Achados da Conversa 00, **lendo o código**. Nenhum foi reproduzido ainda.
 - **Publicar sem perguntar a cada etapa** (23/12, por voz): cada etapa vai ao `main` quando passar nos testes. Consultar só se algo ameaçar mods, assinatura ou publicação, ou se só ele puder resolver.
 - **Testes rápidos do mais importante em cada etapa** (23/12, por voz); o teste longo é um só, geral, na revisão dele em 24/12. Lista abaixo.
 - **A proteção do `main` (B2) foi dispensada** (24/12: "Não quero fazer isso"). Não propor de novo. A B1 continua valendo.
-- **C3 e C4: depois do teste geral** (24/12, no cartão de decisão).
+- **C3 e C4: depois do teste geral** (24/12, no cartão de decisão). No mesmo dia ele disse que já testou a versão 855, sem relatar problema.
 - **A partida atual dele pode se perder** (23/12, por voz). Isso não autoriza estragar a gravação: ela continua tendo teste.
 
 ### Para o teste geral de 24/12
@@ -230,7 +230,7 @@ Achados da Conversa 00, **lendo o código**. Nenhum foi reproduzido ainda.
 - D1 e E1: no celular, abrir Ajustes e ver as abas; ver as fotos e dizer se algo fica diferente.
 - B1: nada no celular, além de o botão de atualizar trazer a versão nova normalmente.
 - A7: no celular, com o Invocador: usar Exército ou Cavaleiro de Osso e conferir que o herói só anda quando os aliados estão de pé e que a energia desce na hora.
-- C3 e C4: só depois do ok. A C4 pede uma partida longa no celular: som, toque, botão Voltar, tela cheia ligada e desligada, girar a tela, Home e voltar, escrever o nome de uma partida.
+- C3 e C4: a C4 pede uma partida longa no celular: som, toque, botão Voltar, tela cheia ligada e desligada, girar a tela, Home e voltar, escrever o nome de uma partida.
 
 **Ordem sugerida**
 1. **Feito em 24/12, na versão 855: 137 andares sem falha e rodada do robô completa, 11 de 11.** No GitHub, sem o James: rodada completa do `jogador.yml` (cerca de 2 horas) e `tools/ciclo.sh completo` (137 andares).
@@ -243,8 +243,6 @@ Achados da Conversa 00, **lendo o código**. Nenhum foi reproduzido ainda.
 |---|---|---|
 | Como validar a A1 no celular, já que o James não quer baixar APK de teste? | Agora | Depois dos testes, juntar no `main` com o ok dele e conferir no jogo normal |
 | Besteiro: o bônus dos talentos vale em dobro nos poderes. Fica assim? | Quando mexer no equilíbrio | Deixar como está até a revisão: tirar enfraquece o Besteiro |
-| C3 parte 1, limpeza da montagem | Quando quiser | Sim: o APK sai idêntico |
-| C3 parte 2 e C4, motor gráfico novo | Depois do teste geral, com o celular à mão | Sim, mas sem pressa. As duas juntas: a parte 2 só existe por causa da C4 |
 
 ## 15. Riscos conhecidos
 
@@ -257,5 +255,5 @@ Achados da Conversa 00, **lendo o código**. Nenhum foi reproduzido ainda.
 
 ## 16. Próxima etapa
 
-O plano acabou. Agora: o teste geral da seção 13 e as decisões da seção 14. Como publicar a C3 e a C4: [ETAPA_08.md](transferencias/ETAPA_08.md).
+O plano acabou. Agora: o James joga uma partida com o motor novo (lista da C4 na seção 13). Como desfazer a C4: [ETAPA_08.md](transferencias/ETAPA_08.md).
 Transferências: [ETAPA_00.md](transferencias/ETAPA_00.md), [ETAPA_A1.md](transferencias/ETAPA_A1.md), [ETAPA_A2_A3.md](transferencias/ETAPA_A2_A3.md), [ETAPA_A4.md](transferencias/ETAPA_A4.md), [ETAPA_A5_A6.md](transferencias/ETAPA_A5_A6.md), [ETAPA_B1_B2.md](transferencias/ETAPA_B1_B2.md), [ETAPA_C1.md](transferencias/ETAPA_C1.md), [ETAPA_D1_E1.md](transferencias/ETAPA_D1_E1.md), [ETAPA_08.md](transferencias/ETAPA_08.md).
