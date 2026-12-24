@@ -32,8 +32,15 @@ import com.watabou.utils.Random;
 //wands with AOE effects count here (e.g. fireblast), but wands with indrect damage do not (e.g. venom, transfusion)
 public abstract class DamageWand extends Wand{
 
+	/** no Cajado do Mago com a Runa de Afiar: o mínimo é pelo menos metade do máximo. Quem marca é o cajado (MagesStaff) */
+	public boolean sharpened = false;
+
 	public int min(){
-		return min(buffedLvl());
+		return low(buffedLvl());
+	}
+
+	protected final int low(int lvl){
+		return sharpened ? Math.max(min(lvl), (max(lvl) + 1) / 2) : min(lvl);
 	}
 
 	public abstract int min(int lvl);
@@ -49,7 +56,7 @@ public abstract class DamageWand extends Wand{
 	}
 
 	public int damageRoll(int lvl){
-		int dmg = com.qsr.customspd.james.Rarity.apply(this, Random.NormalIntRange(min(lvl), max(lvl)));
+		int dmg = com.qsr.customspd.james.Rarity.apply(this, Random.NormalIntRange(low(lvl), max(lvl)));
 		dmg = com.qsr.customspd.james.ClassEdge.wand(Dungeon.hero, dmg);
 		WandEmpower emp = Dungeon.hero.buff(WandEmpower.class);
 		if (emp != null){

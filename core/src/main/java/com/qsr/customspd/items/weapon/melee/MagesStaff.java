@@ -38,6 +38,7 @@ import com.qsr.customspd.items.artifacts.Artifact;
 import com.qsr.customspd.items.bags.Bag;
 import com.qsr.customspd.items.bags.MagicalHolster;
 import com.qsr.customspd.items.scrolls.ScrollOfRecharging;
+import com.qsr.customspd.items.wands.DamageWand;
 import com.qsr.customspd.items.wands.Wand;
 import com.qsr.customspd.items.wands.WandOfCorrosion;
 import com.qsr.customspd.items.wands.WandOfCorruption;
@@ -263,6 +264,7 @@ public class MagesStaff extends MeleeWeapon {
 			}
 		}
 
+		if (this.wand instanceof DamageWand) ((DamageWand) this.wand).sharpened = false;
 		this.wand = null;
 
 		wand.resinBonus = 0;
@@ -341,7 +343,13 @@ public class MagesStaff extends MeleeWeapon {
 		return this;
 	}
 	
+	/** Runa de Afiar (James, 24/12): vale na pancada e na magia da varinha guardada */
+	public void sharpenWand(){
+		if (wand instanceof DamageWand) ((DamageWand) wand).sharpened = sharpened;
+	}
+
 	public void updateWand(boolean levelled){
+		sharpenWand();
 		if (wand != null) {
 			int curCharges = wand.curCharges;
 			wand.rarity = Math.max(wand.rarity, rarity);
@@ -413,6 +421,7 @@ public class MagesStaff extends MeleeWeapon {
 		wand = (Wand) bundle.get(WAND);
 		if (wand != null) {
 			wand.maxCharges = Math.min(wand.maxCharges + 1, 10);
+			sharpenWand();
 		}
 	}
 

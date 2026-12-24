@@ -1524,6 +1524,23 @@ public class AutoTest {
 			com.watabou.utils.Bundle b = new com.watabou.utils.Bundle();
 			b.put("w", sword);
 			boolean sharp = ((com.qsr.customspd.items.weapon.Weapon) b.get("w")).sharpened && sword.min() >= sword.max() / 2;
+			//arco e cajado também afiam, e o cajado leva a runa para a varinha, até depois de gravar e trocar de varinha
+			com.qsr.customspd.items.weapon.SpiritBow bow = new com.qsr.customspd.items.weapon.SpiritBow();
+			sharp &= SharpenRune.can(bow);
+			bow.sharpened = true;
+			sharp &= !SharpenRune.can(bow) && bow.min() >= bow.max() / 2;
+			com.qsr.customspd.items.weapon.melee.MagesStaff staff = new com.qsr.customspd.items.weapon.melee.MagesStaff(new com.qsr.customspd.items.wands.WandOfDisintegration());
+			sharp &= SharpenRune.can(staff);
+			staff.sharpened = true;
+			staff.sharpenWand();
+			for (int i = 0; i < 6; i++) staff.upgrade();
+			b.put("s", staff);
+			staff = (com.qsr.customspd.items.weapon.melee.MagesStaff) b.get("s");
+			com.qsr.customspd.items.wands.DamageWand held = (com.qsr.customspd.items.wands.DamageWand) staff.heldWand();
+			sharp &= held.min() >= held.max() / 2 && held.min() > held.min(held.buffedLvl());
+			for (int i = 0; i < 200; i++) sharp &= held.damageRoll() >= held.max() / 2;
+			staff.imbueWand(new com.qsr.customspd.items.wands.WandOfLightning(), null);
+			sharp &= !held.sharpened && ((com.qsr.customspd.items.wands.DamageWand) staff.heldWand()).sharpened;
 			com.qsr.customspd.actors.mobs.Mob foe = new Guardian.ShadowSoldier();
 			foe.pos = hero.pos + 1;
 			foe.HP = foe.HT = 10000;

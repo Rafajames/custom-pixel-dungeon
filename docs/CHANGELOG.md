@@ -5,6 +5,11 @@
 - Na Caçadora e no Besteiro, pelo menos metade de cada tiro do arco e da besta sempre passa pela armadura do inimigo. Antes ela podia segurar o tiro todo.
 - O tiro comum começa mais forte, com +2 de dano, e ganha mais 1 a cada 10 níveis, até o fim do jogo.
 
+## Runa de Afiar no arco, na besta e no cajado
+
+- A Runa de Afiar agora também pode ser usada no arco, na besta e no Cajado do Mago: o dano mínimo passa a ser metade do máximo.
+- No cajado, ela vale para a pancada e para a magia da varinha guardada nele.
+
 ## Um especial para cada personagem
 
 - Sete personagens ganharam um golpe especial. Ele carrega enquanto você joga, acende o botão de ação e não gasta energia.

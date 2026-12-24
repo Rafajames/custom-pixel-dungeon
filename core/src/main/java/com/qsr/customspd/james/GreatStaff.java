@@ -30,6 +30,7 @@ public class GreatStaff extends MagesStaff {
 
 	@Override
 	public void updateWand(boolean levelled) {
+		sharpenWand();
 		if (wand != null) {
 			int curCharges = wand.curCharges;
 			wand.rarity = Math.max(wand.rarity, rarity);
@@ -56,6 +57,7 @@ public class GreatStaff extends MagesStaff {
 		GreatStaff g = new GreatStaff();
 		g.level(old.trueLevel());
 		g.enchantment = old.enchantment;
+		g.sharpened = old.sharpened;
 		g.levelKnown = true;
 		g.cursedKnown = true;
 		g.cursed = false;

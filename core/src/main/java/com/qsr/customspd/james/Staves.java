@@ -27,7 +27,7 @@ public class Staves {
 		@Override public String desc() { return text() + "\n\n" + Tr.t(StaffSpecial.INFO); }
 		@Override public String statsDesc() {
 			int lvl = levelKnown ? buffedLvl() : 0;
-			return Tr.t("Damage: ") + Rarity.apply(this, min(lvl)) + Tr.t(" to ") + Rarity.apply(this, max(lvl)) + ".";
+			return Tr.t("Damage: ") + Rarity.apply(this, low(lvl)) + Tr.t(" to ") + Rarity.apply(this, max(lvl)) + ".";
 		}
 		@Override public int min(int lvl) { return 3 + lvl; }
 		@Override public int max(int lvl) { return 9 + 3 * lvl; }

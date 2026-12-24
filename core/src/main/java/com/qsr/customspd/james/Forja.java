@@ -151,6 +151,7 @@ public class Forja {
 			MagesStaff staff = (MagesStaff) item;
 			MeleeWeapon w = staff;
 			out.add(new Line(Tr.t("Staff strike"), range(w.min(), w.max()), false));
+			if (staff.sharpened) out.add(new Line(Tr.t("Sharpened"), Tr.t("minimum = half"), false));
 			Wand wand = staff.heldWand();
 			if (wand instanceof DamageWand) {
 				DamageWand d = (DamageWand) wand;
@@ -169,6 +170,7 @@ public class Forja {
 			bow.rarity = old;
 			out.add(new Line((com.qsr.customspd.items.weapon.SpiritBow.besteiro() ? Tr.t("Crossbow") : Tr.t("Bow")) + Tr.t(" (hero lvl ") + hero.lvl + ", +" + Math.max(0, bow.trueLevel()) + ")", range(a, b), false));
 			out.add(new Line(grade, pct(m), false));
+			if (bow.sharpened) out.add(new Line(Tr.t("Sharpened"), Tr.t("minimum = half"), false));
 			out.add(new Line(Tr.t("Regular shot bonus"), "+" + SpiritBow.growth(), false));
 			out.add(new Line(com.qsr.customspd.items.weapon.SpiritBow.besteiro() ? Tr.t("Bolt damage") : Tr.t("Arrow damage"), range(bow.shotMin(), bow.shotMax()), true));
 		} else if (item instanceof Slingshot) {
