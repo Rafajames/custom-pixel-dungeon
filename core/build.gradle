@@ -46,3 +46,19 @@ compileTestKotlin {
         jvmTarget = "1.8"
     }
 }
+
+
+// nenhum teste executado também é falha (pasta vazia, filtro errado ou tarefa pulada não podem dar verde)
+def ran = files(layout.buildDirectory.dir('test-results/test'))
+tasks.register('confereTestes') {
+    doLast {
+        int done = 0
+        ran.asFileTree.matching { include '*.xml' }.each { f ->
+            def suite = new groovy.xml.XmlSlurper().parse(f)
+            done += (suite.@tests.text() as int) - (suite.@skipped.text() as int)
+        }
+        if (done == 0) throw new GradleException('Nenhum teste do core foi executado')
+        println "testes do core executados: $done"
+    }
+}
+test.finalizedBy 'confereTestes'
