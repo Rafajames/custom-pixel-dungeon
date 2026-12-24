@@ -1,0 +1,237 @@
+# Índice da pasta `james/`
+
+Onde mora cada coisa feita para este jogo. Caminho: `core/src/main/java/com/qsr/customspd/james/`.
+
+- Só localizar: o que o James decidiu fica na nota do assunto, e as regras de código em [regras-tecnicas.md](regras-tecnicas.md).
+- **Não mover nem renomear arquivos daqui**: o nome completo da classe vai gravado na partida.
+- **Arquivo novo entra aqui, com uma linha.** O `scripts/check.sh` fica vermelho se faltar (`tools/novo-item.py` já põe a linha).
+
+## Personagens e poderes
+Notas: [poderes-talentos.md](poderes-talentos.md), [personagens/](personagens/).
+
+| Arquivo | O que é |
+|---|---|
+| `Fists` | Tabela de todos os poderes (número, nome, custo, dono) e o despacho deles; também o soco do Lutador |
+| `PowerCore` | Energia dos poderes e o poder deixado no botão de ação |
+| `PowerShortcut` | Poder colocado numa vaga da barra |
+| `WndPowers` | Menu de poderes do Lutador, do Espectral e do Invocador |
+| `WndBowPowers` | Menu de poderes do Besteiro |
+| `WndTome` | Janela do antigo livro de poderes. Sem uso hoje |
+| `Powers` | Habilidades de armadura (coroa) dos personagens novos |
+| `ClassTalents` | Talentos próprios dos personagens novos |
+| `Treasure` | Tesouro próprio de cada personagem (Faixa, Máscara, Sino e outros) |
+| `StartKit` | Itens do começo da partida |
+| `Strength` | Arma inicial cresce com a força |
+| `HeroArt` | Liga os heróis redesenhados (`ON = false` volta aos antigos) |
+| `HD` | Quadro de 16x15 dos personagens novos |
+| `FighterPowers` | Lutador: efeitos dos poderes |
+| `FighterTalents` | Lutador: talentos próprios |
+| `ArcherShots` | Besteiro: efeitos dos poderes |
+| `ArcaneBow` | Besteiro: a besta evolui por faixa; níveis em que os poderes liberam |
+| `Besteiro` | Besteiro: subclasses Sentinela e Artífice, Torre de Besta |
+| `Arrows` | Besteiro: munição dos poderes |
+| `StuckArrow` | Desenho da flecha cravada no inimigo |
+| `SpectralPowers` | Espectral: efeitos dos poderes |
+| `SpectralDouble` | Espectral: o Duplo Espectral |
+| `Phasing` | Espectral: forma de espectro da Máscara |
+| `SummonerPowers` | Invocador: efeitos dos poderes, Necromante e Doppelgänger |
+| `PactCopy` | Invocador: Cópia do Pacto (explora, luta, pega e entrega itens) |
+| `Servant` | Aliados que lutam ao lado do herói |
+| `KnightServant` | Necromante: Cavaleiro de Osso |
+| `BoneKnightSprite` | Desenho do Cavaleiro de Osso |
+| `SoulFx` | Efeito das almas na invocação |
+| `Druid` | Druida: kit, mato alto e escolha da subclasse |
+| `DruidTalents` | Druida: talentos próprios |
+| `Slingshot` | Druida: o estilingue |
+| `WndSlingshot` | Druida: menu de munição do estilingue |
+| `SlingQuick` | Druida: munição deixada no botão de ação |
+| `ElementalForm` | Druida Elemental: a transformação |
+| `FormFx` | Druida Elemental: efeito da transformação |
+| `ElementalPowers` | Druida Elemental: efeitos dos poderes |
+| `ElementArt` | Druida Elemental: desenho dos ataques de cada elemento |
+| `LavaSpikes` | Druida Elemental: Espinhos de Lava |
+| `WindWaves` | Druida Elemental: desenho do vento |
+| `MetaForm` | Druida Metamorfa: lobo, urso e pássaro |
+| `AnimalPowers` | Druida Metamorfa: especial de cada animal |
+| `Grove` | Druida: missão do Bosque Escondido, que abre a faixa 4 |
+| `SpiritFocus` | Caçadora: Tiro Espiritual, a regra |
+| `SpiritCharge` | Caçadora: desenho do arco carregando |
+| `SniperFx` | Caçadora: desenho da flecha de luz |
+| `HolyPowers` | Efeitos dos poderes sagrados antigos. O Clérigo usa os feitiços do Shattered |
+| `HolyGround` | Área do poder Solo Sagrado |
+| `StoneWall` | Blocos da Muralha de Pedra |
+| `ElementalOrb` | Tesouro do antigo Berserker Elemental |
+| `Hit` | Lista os inimigos perto de uma casa |
+
+## Itens, forja e comida
+Notas: [itens-ferreiro.md](itens-ferreiro.md), [equilibrio.md](equilibrio.md).
+
+| Arquivo | O que é |
+|---|---|
+| `Weapons` | Armas novas e as elementais; molde `Weapons.Base` |
+| `AldricBlade` | Lâmina de Aldric, prêmio do chefe final |
+| `Enchants` | Encantamentos e maldições do Shattered 4.0 |
+| `SharpenRune` | Runa de Afiar |
+| `AncestralArmor` | Armadura Ancestral (fogo) |
+| `FrostArmor` | Armadura de gelo |
+| `StormArmor` | Armadura de raio |
+| `VampireArmor` | Armadura que cura quem veste |
+| `ElementArmor` | Imunidade das armaduras especiais ao próprio elemento |
+| `Rarity` | Grau do item: Comum, Raro, Épico, Lendário |
+| `Forja` | Regras da forja e "de onde vem o dano" |
+| `WndForja` | Janela da forja |
+| `SalvageBench` | Bancada que desmonta itens |
+| `BenchSprite` | Desenho da bancada |
+| `Fragments` | Fragmentos que pagam a forja |
+| `ArcaneCore` | Item da missão do Grande Cajado |
+| `MasterKey` | Chave Esqueleto |
+| `TeleportRune` | Runa de teleporte |
+| `TransmutationRecipe` | Receita do Pergaminho da Transmutação |
+| `Comidas` | Comidas do Shattered e frutas |
+| `Festas` | Datas das festas |
+| `Merchant` | Mercador viajante |
+| `MerchantSprite` | Desenho do mercador |
+| `WndShop` | Janela de compra, com o botão Roubar |
+| `AutoLoot` | Pega tudo do chão onde o herói pisa |
+| `RepeatUse` | Reabre a janela para usar o próximo pergaminho ou poção |
+| `ItemFx` | Brilho e partículas nos ícones |
+
+## Varinhas, cajados e elementos
+Notas: [varinhas.md](varinhas.md), [cenario.md](cenario.md).
+
+| Arquivo | O que é |
+|---|---|
+| `Staves` | Varinhas novas; molde `Staves.Base` |
+| `GreatStaff` | Grande Cajado Arcano |
+| `StaffSpecial` | Especial de área e ataque de 10 cargas |
+| `StaffArt` | Desenho dos disparos do cajado, ponto a ponto |
+| `StaffFx` | Animação dos disparos do cajado |
+| `RockShot` | Desenho da pedra da varinha de terra |
+| `WindWand` | Varinha do Vento |
+| `VoidHole` | Buraco da Varinha do Vazio |
+| `Breach` | Paredes que a Desintegração abre |
+| `RubbleWall` | Desenho da parede em escombros |
+| `ScorchMark` | Marca de fuligem da explosão |
+| `IceSheet` | Camada de gelo no chão |
+| `Elements` | Regras entre água, fogo, gelo, raio e vapor |
+| `GasBlast` | Gás que explode |
+| `CountdownBlob` | Base das nuvens e marcas com prazo |
+| `Fx` | Animações feitas só com partículas |
+
+## Mundo, andares e cenário
+Notas: [regioes-andares.md](regioes-andares.md), [cenario.md](cenario.md), [equilibrio.md](equilibrio.md).
+
+| Arquivo | O que é |
+|---|---|
+| `Floors` | Número do andar no caminho principal (137) |
+| `Regions` | As 5 regiões, as 26 mini regiões e a trava |
+| `WndWorld` | Menu dos andares: mapa-múndi |
+| `WndRegion` | Menu dos andares: mapa da região |
+| `MapWnd` | Base das duas janelas de mapa |
+| `WndFloors` | Atalho de teste para escolher andar |
+| `Portal` | Portal arcano da aldeia |
+| `Scaling` | Força dos inimigos andar a andar |
+| `NewMobs` | Cinco inimigos novos, um por região |
+| `Hazards` | Perigos: gelo escorregadio, fendas, desabamento |
+| `Ambient` | Clima dos andares (neve, brasas, névoa) |
+| `Flora` | Gramas e flores |
+| `SceneryNames` | Nomes dos cenários |
+| `StairsCompass` | Seta que aponta a escada |
+| `Place` | Procura casa livre para pôr moradores |
+
+## História, povoados e missões
+Notas: [historia.md](historia.md), [povoados.md](povoados.md).
+
+| Arquivo | O que é |
+|---|---|
+| `Story` | A história: Aldric, Brígida, resgates e o final |
+| `Ending` | Fim do amuleto, volta no tempo e recompensas |
+| `FakeAmulet` | O amuleto falso do andar 27 |
+| `RescueTasks` | A tarefa antes de cada resgate |
+| `Priestess` | A Sacerdotisa Brígida |
+| `Towns` | Povoados 2 a 5: moradores, missões e portal |
+| `Villager` | Moradores da aldeia |
+| `VillagerSprite` | Desenho dos moradores |
+| `HammerQuest` | Missão do martelo do Ferreiro |
+| `FixedSprite` | Figuras de um quadro só |
+
+## Chefes
+Nota: [chefes.md](chefes.md).
+
+| Arquivo | O que é |
+|---|---|
+| `Guardian` | Aldric, o Cavaleiro Caído (chefe final) |
+| `GuardianSprite` | Desenho do Aldric |
+| `MiniBoss` | Marca de chefe e o prêmio |
+| `boss/Bosses` | Quem é chefe onde, arenas e recompensas |
+| `boss/BossKinds` | Os chefes e o jeito de vencer cada um |
+| `boss/BossKindsHelper` | Ponte para o andar de chefe |
+| `boss/BossMob` | Base dos chefes: força, fases, golpes avisados |
+| `boss/BossSprites` | Desenhos dos chefes |
+| `boss/Maps` | Mapas das arenas, em texto |
+| `boss/Props` | Objetos das arenas |
+| `boss/ArenaStuff` | Itens, perigos e ajudantes das arenas |
+| `boss/RareMobs` | Primeiros chefes, hoje inimigos raros |
+
+## Título, ajustes e atualização
+Notas: [interface.md](interface.md), [equilibrio.md](equilibrio.md).
+
+| Arquivo | O que é |
+|---|---|
+| `AbyssTitle` | Efeitos da tela de título |
+| `AbyssChanges` | Tela de Mudanças |
+| `News` | Asterisco de novidade no botão Mudanças |
+| `UpdateButton` | Procura, baixa e instala a versão nova |
+| `Cheats` | Opções do Modo James (dificuldade, cargas infinitas e outras) |
+| `CheatsTab` | Aba do Modo James em Ajustes |
+| `GodButton` | Botão de vida infinita |
+| `Compat` | Pontes entre o código do Shattered novo e a base 2.1 |
+
+## Testes e prévias (`testes/`)
+Não mudam a partida. Nota: [publicacao-ci.md](publicacao-ci.md). As prévias rodam no `teste.yml`, campo `vitrine`.
+
+| Arquivo | O que é |
+|---|---|
+| `testes/AutoTest` | Teste dos andares; chama todos os outros |
+| `testes/ItemCheck` | Confere todos os itens |
+| `testes/PowerCheck` | Mede dano e efeito dos poderes e dos especiais de cajado |
+| `testes/SaveCheck` | Sair no meio do turno não estraga a gravação |
+| `testes/ReopenCheck` | Salvar, abrir e comparar |
+| `testes/CopyCheck` | Entrega de itens da Cópia do Pacto |
+| `testes/Balance` | Tabela de equilíbrio |
+| `testes/Bancada` | Mede cada arma, armadura e varinha |
+| `testes/Explorador` | Robô que joga de verdade (`jogador.yml`). Vitrine `jogador:CLASSE` |
+| `testes/Partida` | Simulação dos 137 andares. Vitrine `partida` |
+| `testes/Jogador` | Escolhas do jogador na simulação |
+| `testes/Vitrine` | Base das cenas e prévia das varinhas. Vitrines `vazio`, `escolha`, `carga`, `carga_fogo` e `extra`; outro nome mostra o vento |
+| `testes/AmuletShow` | Prévia do amuleto falso. Vitrine `amuleto` |
+| `testes/ArenaShow` | Prévia dos mini chefes. Vitrines `chefes` e `chefes2` (só os novos) |
+| `testes/BowShow` | Prévia do Besteiro. Vitrine `arco` |
+| `testes/CopyShow` | Prévia da Cópia do Pacto. Vitrine `copia` |
+| `testes/DanoShow` | Teste de dano com herói de nível 50. Vitrine `dano` |
+| `testes/DruidShow` | Prévia da Druida. Vitrines `druida`, `estilingue`, `talentos` e `metamorfa` |
+| `testes/FistShow` | Prévia do Lutador. Vitrine `lutador` |
+| `testes/ForjaShow` | Prévia da forja. Vitrine `forja` |
+| `testes/GroveShow` | Prévia do Bosque Escondido. Vitrine `bosque` |
+| `testes/HeroShow` | Prévia dos heróis redesenhados. Vitrine `herois` |
+| `testes/KnightShow` | Prévia do Necromante e do Doppelgänger. Vitrine `cavaleiro` |
+| `testes/MapShow` | Prévia do menu dos andares. Vitrine `mapa` |
+| `testes/SniperShow` | Prévia e conferência do Tiro Espiritual. Vitrine `atiradora` |
+| `testes/SpikeShow` | Prévia dos Espinhos de Lava. Vitrines `espinhos`, `elementos` (os 4 tipos) e `animais` (especiais da Metamorfa) |
+| `testes/StaffShow` | Prévia dos disparos do cajado. Vitrines `cajado` e `meteoro` |
+| `testes/TownShow` | Prévia dos povoados. Vitrine `povoados` |
+| `testes/WindShow` | Prévia do vento da Druida. Vitrine `vento` |
+
+## O que é do James fora da pasta
+
+| Onde | O que é |
+|---|---|
+| `levels/` | Cenários próprios (arquivos `*Level`). Especiais: `BossFloor` (arenas), `PovoadoLevel` (povoados), `Sanctum` (chefe final), `Bosque` (missão da Druida) |
+| `actors/hero/HeroClass.java`, `HeroSubClass.java`, `Talent.java` | Listas de personagens, subclasses e talentos |
+| `actors/hero/spells/`, `actors/hero/abilities/cleric/`, `items/artifacts/HolyTome.java` | Clérigo do Shattered: não mexer |
+| `items/trinkets/` | Bugigangas do Shattered 4.0 |
+| `items/rings/RingOfLuck.java`, `RingOfSorcery.java` | Anéis novos; o de Feitiçaria também põe o custo mínimo de 1 nos poderes |
+| `messages/Tr.java` | Textos próprios nos dois idiomas ([idiomas.md](idiomas.md)) |
+| `ui/TitleBackground.java` | Fundo animado do título |
+| `SPD-classes/.../ErrorLog.java` | Registro de erros (`erros.txt`) |
+| `core/src/test/` | Testes de regra: tabela dos poderes, turnos, caminhos, graus, mods |
