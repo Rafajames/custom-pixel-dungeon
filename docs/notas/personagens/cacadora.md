@@ -10,7 +10,7 @@
   escondida em `MissileSprite`). Prévia: `vitrine=atiradora` (`SniperShow.java`).
 
 ## Preferências do James
-- Ataque pequeno, não grande. A arte do Gemini é adaptada ao tamanho do jogo, não reduzida direto (vira borrão).
+- Gostou do Tiro Espiritual (23/12), mas pediu arco e flecha menores duas vezes: arco da altura dela, flecha de ~14 px + riscos. A arte do Gemini é adaptada ao tamanho do jogo, não reduzida direto (vira borrão).
 
 ## Falta
 - Ok do James para publicar.

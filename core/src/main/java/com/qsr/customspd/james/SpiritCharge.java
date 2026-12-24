@@ -94,45 +94,45 @@ public class SpiritCharge extends Image {
 	/** arco, corda e flecha, virados para o alvo; `pull` = quanto a corda está puxada, `glow` = quanta energia tem */
 	private void paint(float pull, float glow) {
 		float shake = release ? (float) Math.sin(time * 90) * 1.2f * glow : 0;
-		float tipA = 5f - 1.5f * pull, hand = tipA - 5.5f * pull + shake;
+		float tipA = 4f - pull, hand = tipA - 4f * pull + shake;
 		for (int y = 0; y < SIZE; y++) {
 			for (int x = 0; x < SIZE; x++) {
 				float dx = x - MID, dy = y - MID;
 				float a = dx * ux + dy * uy - 2, s = dx * -uy + dy * ux, side = Math.abs(s);
-				if (side > 9.5f || a > 18 || a < -8) continue;
+				if (side > 7f || a > 18 || a < -8) continue;
 				if (release && SniperArt.noise(x, y, 5) > glow * 160) continue; //some em pedaços
 				//arco recurvo: punho na frente, braços para trás e pontas viradas para a frente
-				float bow = 10 - (10 - tipA) * side * side / 64f + (side > 7.5f ? (side - 7.5f) * 1.5f : 0);
-				float slope = 2 * (10 - tipA) * side / 64f, d = (a - bow) / (float) Math.sqrt(1 + slope * slope);
+				float bow = 7.5f - (7.5f - tipA) * side * side / 36f + (side > 5.5f ? (side - 5.5f) * 1.5f : 0);
+				float slope = 2 * (7.5f - tipA) * side / 36f, d = (a - bow) / (float) Math.sqrt(1 + slope * slope);
 				if (Math.abs(d) < 0.65f) {
-					dot(x, y, side < 1.6f ? GRIP : glow > 0.3f + side * 0.05f ? (glow > 0.7f ? WHITE : CYAN) : LIMB);
+					dot(x, y, side < 1.2f ? GRIP : glow > 0.3f + side * 0.06f ? (glow > 0.7f ? WHITE : CYAN) : LIMB);
 					continue;
 				}
-				if (d <= -0.65f && d > -1.5f && side < 7) {
+				if (d <= -0.65f && d > -1.4f && side < 4.5f) {
 					dot(x, y, glow > 0.7f ? CYAN : SHADE);
 					continue;
 				}
 				//flecha encaixada: só enquanto carrega
-				if (!release && pull > 0.3f && side < 0.55f && a > hand && a < hand + 17) {
+				if (!release && pull > 0.3f && side < 0.55f && a > hand && a < hand + 13) {
 					dot(x, y, glow > 0.6f ? WHITE : PALE);
 					continue;
 				}
-				if (!release && pull > 0.3f && a > hand + 13 && a < hand + 17 && side < (hand + 17 - a) * 0.6f + 0.3f) {
+				if (!release && pull > 0.3f && a > hand + 10 && a < hand + 13 && side < (hand + 13 - a) * 0.6f + 0.3f) {
 					dot(x, y, CYAN);
 					continue;
 				}
 				//corda, das pontas até a mão
-				float line = hand + (tipA - hand) * side / 8f, bend = (tipA - hand) / 8f;
-				if (side < 8 && Math.abs(a - line) / (float) Math.sqrt(1 + bend * bend) < 0.5f) dot(x, y, glow > 0.7f ? PALE : SKY);
+				float line = hand + (tipA - hand) * side / 6f, bend = (tipA - hand) / 6f;
+				if (side < 6 && Math.abs(a - line) / (float) Math.sqrt(1 + bend * bend) < 0.5f) dot(x, y, glow > 0.7f ? PALE : SKY);
 			}
 		}
 		//aro de energia no lugar por onde a flecha saiu
 		if (release) {
-			float r = 3 + 6 * (1 - glow);
+			float r = 2.5f + 4.5f * (1 - glow);
 			for (int i = 0; i < 24; i++) {
 				if (SniperArt.noise(i, 1, 9) > glow * 130) continue;
 				double o = i * Math.PI / 12;
-				float a = 15 + (float) Math.cos(o) * r * 0.4f, s = (float) Math.sin(o) * r;
+				float a = 12 + (float) Math.cos(o) * r * 0.4f, s = (float) Math.sin(o) * r;
 				dot(Math.round(MID + a * ux - s * uy), Math.round(MID + a * uy + s * ux), glow > 0.5f ? PALE : CYAN);
 			}
 		}
@@ -142,9 +142,9 @@ public class SpiritCharge extends Image {
 	private void gather(float k) {
 		if (k < 0.25f) return;
 		for (int i = 0; i < 9; i++) {
-			float p = (time * 2.6f + i / 9f) % 1f, r = 13 * (1 - p);
+			float p = (time * 2.6f + i / 9f) % 1f, r = 11 * (1 - p);
 			double o = i * 2.4 + p * 1.6;
-			dot(Math.round(MID + ux * 11 + (float) Math.cos(o) * r), Math.round(MID + uy * 11 + (float) Math.sin(o) * r), p > 0.6f ? PALE : i % 2 == 0 ? CYAN : SKY);
+			dot(Math.round(MID + ux * 9 + (float) Math.cos(o) * r), Math.round(MID + uy * 9 + (float) Math.sin(o) * r), p > 0.6f ? PALE : i % 2 == 0 ? CYAN : SKY);
 		}
 	}
 

@@ -12,9 +12,9 @@ import java.util.Random;
 class SniperArt {
 
 	/** tamanho da flecha, da ponta ao fim da cauda, em pixels do jogo */
-	static final float LENGTH = 30;
+	static final float LENGTH = 22;
 	/** só a flecha, sem os riscos de velocidade */
-	private static final float BODY = 19, HEAD = 6;
+	private static final float BODY = 14, HEAD = 5;
 	/** folga em volta do caminho: a onda e as faíscas */
 	static final int MARGIN = 18;
 
@@ -115,18 +115,18 @@ class SniperArt {
 			if (side <= half && !(b > HEAD - 1 && side > 0 && side < (b - HEAD + 1) * 1.6f)) return side == 0 || b < 3 ? WHITE : side >= half - 1 ? CYAN : PALE;
 		}
 		//haste
-		if (row == 0 && b < BODY) return b < 10 ? WHITE : PALE;
+		if (row == 0 && b < BODY) return b < 8 ? WHITE : PALE;
 		//penas inclinadas para trás
-		if (b > BODY - 6 && b < BODY + 2 && side > 0 && side < 4) {
-			int slot = (int) (b - side - (BODY - 6));
-			if (slot >= 0 && slot < 5 && slot % 2 == 0) return side == 3 ? SKY : CYAN;
+		if (b > BODY - 4 && b < BODY + 1.5f && side > 0 && side < 3) {
+			int slot = (int) (b - side - (BODY - 5));
+			if (slot >= 0 && slot < 4 && slot % 2 == 0) return side == 2 ? SKY : CYAN;
 		}
 		//riscos de velocidade: só depois que a flecha embala; fios soltos, com vão entre eles
-		float speed = Math.min(1f, Math.max(0, (tip - 24) / 24f));
-		if (speed > 0 && side <= 4 && side % 2 == 0) {
+		float speed = Math.min(1f, Math.max(0, (tip - 18) / 20f));
+		if (speed > 0 && side <= 3 && side != 1) {
 			int seed = noise(row, 7, tick / 3);
-			float start = side == 0 ? BODY : side == 2 ? BODY + 1 : 9 + seed % 4;
-			float end = start + speed * (side == 0 ? 11 : side == 2 ? 3 + seed % 6 : 7 + seed % 6);
+			float start = side == 0 ? BODY : side == 2 ? BODY + 1 : 7 + seed % 3;
+			float end = start + speed * (side == 0 ? 8 : side == 2 ? 2 + seed % 4 : 4 + seed % 5);
 			if (b > start && b < end) return b > start + (end - start) * 0.55f ? BLUE : side == 0 ? CYAN : SKY;
 		}
 		return -1;
