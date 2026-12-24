@@ -1,74 +1,101 @@
 package com.qsr.customspd.james;
 
-import com.badlogic.gdx.graphics.Pixmap;
 import com.qsr.customspd.sprites.MissileSprite;
-import com.watabou.gltextures.SmartTexture;
+import com.watabou.glwrap.Texture;
 import com.watabou.noosa.Game;
 import com.watabou.noosa.Image;
 import com.watabou.utils.PointF;
 
-import java.nio.ByteOrder;
-
 /**
- * Flecha de energia do especial da Atiradora (James, 23/12). Acompanha a flecha comum, que voa escondida:
- * o acerto, o dano e o tempo do tiro continuam sendo os dela.
+ * Flecha do Tiro Espiritual da Atiradora: os próprios desenhos do Gemini que o James escolheu (23/12), recortados por
+ * tools/make_tiro_espiritual.py. Acompanha a flecha comum, que voa escondida: o acerto, o dano e o tempo do tiro são os dela.
+ * Quadros: 0 flecha, 1 voo inicial, 2 velocidade máxima, 3 impacto, 4 explosão, 5 dissipação.
  */
 public class SniperFx extends Image {
 
 	/** velocidade do especial, em pixels por segundo (a flecha comum voa a 360): dá tempo de ver o desenho */
 	public static final float SPEED = 260f;
 
-	private final SniperArt art;
-	private final Pixmap map;
-	private final MissileSprite arrow;
-	private final PointF from;
-	private final float len;
-	private float tip = 0, time = 0;
-	private boolean landed = false, freed = false;
+	private static final String SHEET = "sprites/james_tiro_espiritual.png";
+	private static final int W = 64, H = 48, TIP = 60;
+	/** pixels do jogo para cada ponto do desenho */
+	private static final float SIZE = 0.45f;
+	private static final float IMPACT = 0.1f, BLAST = 0.32f, END = 0.55f;
 
-	/** `from` e `to` são os centros do caminho */
-	public SniperFx(MissileSprite arrow, PointF from, PointF to) {
-		super();
+	private final MissileSprite arrow;
+	private final PointF from, to;
+	private final float len, turn;
+	private float time = 0;
+	private boolean landed = false, soft = false;
+
+	/** `from` e `to` são os centros do caminho; sem `arrow` é a flecha parada no arco */
+	private SniperFx(MissileSprite arrow, PointF from, PointF to) {
+		super(SHEET);
 		this.arrow = arrow;
 		this.from = from;
+		this.to = to;
 		len = PointF.distance(from, to);
-		int m = SniperArt.MARGIN;
-		int x0 = (int) Math.floor(Math.min(from.x, to.x)) - m, y0 = (int) Math.floor(Math.min(from.y, to.y)) - m;
-		int w = (int) Math.ceil(Math.max(from.x, to.x)) + m - x0, h = (int) Math.ceil(Math.max(from.y, to.y)) + m - y0;
-		art = new SniperArt(w, h, from.x - x0, from.y - y0, to.x - x0, to.y - y0);
-		map = new Pixmap(w, h, Pixmap.Format.RGBA8888);
-		texture(new SmartTexture(map));
-		x = x0;
-		y = y0;
+		turn = (float) Math.toDegrees(Math.atan2(to.y - from.y, to.x - from.x));
+		show(0, from, turn, SIZE);
+	}
+
+	/** a flecha voando */
+	public static SniperFx fly(MissileSprite arrow, PointF from, PointF to) {
+		return new SniperFx(arrow, from, to);
+	}
+
+	/** a flecha encaixada no arco; quem carrega o tiro move a ponta com `nock` */
+	static SniperFx still(PointF from, PointF to) {
+		return new SniperFx(null, from, to);
+	}
+
+	void nock(PointF tip) {
+		show(0, tip, turn, SIZE);
+	}
+
+	/** põe a ponta (ou o centro do estouro) do quadro em `p` */
+	private void show(int k, PointF p, float angle, float size) {
+		frame(k * W, 0, W, H);
+		origin.set(k < 3 ? TIP : W / 2f, H / 2f);
+		scale.set(size);
+		this.angle = angle;
+		x = p.x - origin.x;
+		y = p.y - origin.y;
+	}
+
+	/** desenho macio; só pode ser ligado aqui, porque a rajada cria a flecha fora da linha de execução da tela */
+	@Override
+	public void draw() {
+		if (!soft) {
+			soft = true;
+			texture.filter(Texture.LINEAR, Texture.LINEAR);
+		}
+		super.draw();
 	}
 
 	@Override
 	public void update() {
 		super.update();
-		time += Game.elapsed;
+		if (arrow == null) return;
 		if (!landed) {
-			tip = PointF.distance(from, arrow.center());
-			if (!arrow.alive || tip >= len - 0.5f) {
-				landed = true;
-				tip = len;
-				art.burst();
+			PointF c = arrow.center();
+			float gone = PointF.distance(from, c);
+			if (arrow.alive && gone < len - 0.5f) {
+				show(gone < 16 ? 0 : gone < 36 ? 1 : 2, c, turn, SIZE);
+				return;
 			}
-		} else tip += SPEED * Game.elapsed; //a cauda termina de entrar no alvo
-		art.paint(tip, time, Game.elapsed);
-		map.getPixels().order(ByteOrder.BIG_ENDIAN).asIntBuffer().put(art.px);
-		texture.bitmap(map);
-		if (landed && art.done(tip)) {
-			killAndErase();
-			destroy();
+			landed = true;
 		}
-	}
-
-	/** a imagem é só deste tiro: devolve a memória quando acaba (ou quando a tela fecha) */
-	@Override
-	public void destroy() {
-		super.destroy();
-		if (freed) return;
-		freed = true;
-		texture.delete();
+		time += Game.elapsed;
+		if (time < IMPACT) show(3, to, turn, SIZE);
+		else if (time < BLAST) {
+			float k = (time - IMPACT) / (BLAST - IMPACT);
+			show(4, to, 0, SIZE * (0.7f + 0.4f * (float) Math.sqrt(k)));
+			alpha(k < 0.6f ? 1 : 1 - (k - 0.6f) * 1.5f);
+		} else if (time < END) {
+			float k = (time - BLAST) / (END - BLAST);
+			show(5, to, 0, SIZE * (1 + 0.3f * k));
+			alpha(1 - k * k);
+		} else killAndErase();
 	}
 }

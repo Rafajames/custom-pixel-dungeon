@@ -172,7 +172,7 @@ public class MissileSprite extends ItemSprite implements Tweener.Listener {
 		if (special) {
 			speed = com.qsr.customspd.james.SniperFx.SPEED;
 			PointF half = new PointF(width() / 2, height() / 2);
-			parent.addToFront(new com.qsr.customspd.james.SniperFx(this, new PointF(from).offset(half), new PointF(to).offset(half)));
+			parent.addToFront(com.qsr.customspd.james.SniperFx.fly(this, new PointF(from).offset(half), new PointF(to).offset(half)));
 		}
 
 		PosTweener tweener = new PosTweener( this, to, d.length() / speed );
