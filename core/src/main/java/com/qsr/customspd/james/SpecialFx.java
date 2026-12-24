@@ -3,12 +3,11 @@ package com.qsr.customspd.james;
 import com.qsr.customspd.Assets;
 import com.qsr.customspd.actors.Char;
 import com.qsr.customspd.actors.hero.Hero;
-import com.qsr.customspd.items.BrokenSeal;
 import com.qsr.customspd.items.Item;
+import com.qsr.customspd.items.wands.WandOfBlastWave;
 import com.qsr.customspd.scenes.GameScene;
 import com.qsr.customspd.sprites.CharSprite;
 import com.qsr.customspd.sprites.HeroSprite;
-import com.qsr.customspd.sprites.ItemSprite;
 import com.qsr.customspd.sprites.MissileSprite;
 import com.watabou.noosa.Game;
 import com.watabou.noosa.Gizmo;
@@ -111,13 +110,16 @@ class SpecialFx {
 
 	// ---------- Besteiro
 
+	/** virote e adaga voam menores que o item (James, 24/12) */
+	private static final float SMALL = 0.7f;
+
 	/** três virotes lado a lado; "done" vem quando os três chegam */
 	static void volley(CharSprite hero, Char enemy, Item bolt, final Callback done) {
 		PointF a = hero.center(), b = enemy.sprite.center(), d = PointF.diff(b, a).normalize();
 		final int[] left = {3};
 		for (int i = -1; i <= 1; i++) {
 			//saem quase juntos da besta e chegam espalhados pelo corpo do inimigo
-			PointF from = new PointF(a.x - d.y * i * 3, a.y + d.x * i * 3), to = new PointF(b.x - d.y * i * 5, b.y + d.x * i * 5);
+			PointF from = new PointF(a.x - d.y * i * 2, a.y + d.x * i * 2), to = new PointF(b.x - d.y * i * 4, b.y + d.x * i * 4);
 			MissileSprite m = (MissileSprite) hero.parent.recycle(MissileSprite.class);
 			m.reset(from, to, bolt, new Callback() {
 				@Override
@@ -125,6 +127,7 @@ class SpecialFx {
 					if (--left[0] == 0) done.call();
 				}
 			});
+			m.scale.set(SMALL);
 		}
 	}
 
@@ -133,23 +136,25 @@ class SpecialFx {
 	static void dagger(CharSprite hero, Char enemy, Item dagger, Callback hit) {
 		MissileSprite m = (MissileSprite) hero.parent.recycle(MissileSprite.class);
 		m.reset(hero, enemy.sprite, dagger, hit);
+		m.scale.set(SMALL);
 	}
 
 	// ---------- Espectral
 
-	private static final float PREPARE = 0.22f, CELL = 0.05f, CUT = 0.45f;
+	private static final float PREPARE = 0.22f, CELL = 0.07f, CUT = 0.45f;
 
-	/** recua, dispara em linha reta deixando figuras de gelo e corta; "arrive" muda a casa do herói, "hit" é o corte */
+	/** recua, atravessa o inimigo deixando figuras de gelo e corta; "arrive" muda a casa do herói, "hit" é o corte */
 	static void dash(final HeroSprite hero, final Char enemy, final ArrayList<Integer> cells, final Callback arrive, final Callback hit, final Callback done) {
 		final PointF a = hero.worldToCamera(hero.ch.pos);
 		final PointF b = cells.isEmpty() ? a : hero.worldToCamera(cells.get(cells.size() - 1));
 		final float run = cells.size() * CELL;
+		final boolean through = cells.contains(enemy.pos);
 		hero.turnTo(hero.ch.pos, enemy.pos);
 		hero.castPose(false);
 		final PointF back = PointF.diff(enemy.sprite.center(), hero.center()).normalize().scale(4);
 		hero.parent.add(new Play() {
 			private float shade = 0;
-			private boolean gone = false, there = false;
+			private boolean gone = false, there = false, turned = false;
 
 			@Override
 			void step() {
@@ -182,11 +187,16 @@ class SpecialFx {
 				if (p >= 1 && !there) {
 					there = true;
 					arrive.call();
-					hero.jab(0.25f);
+					if (!through) hero.jab(0.25f);
 					Fx.slash(enemy.pos, 0xFFFFFF);
 					Fx.slash(enemy.pos, 0x99EEFF);
 					Fx.iceShatter(enemy.pos);
 					hit.call();
+				}
+				//passou direto: fica um instante de costas e só então se vira
+				if (through && there && !turned && time >= PREPARE + run + CUT / 2) {
+					turned = true;
+					hero.turnTo(hero.ch.pos, enemy.pos);
 				}
 				if (time >= PREPARE + run + CUT) {
 					hero.idle();
@@ -198,53 +208,48 @@ class SpecialFx {
 
 	// ---------- Guerreiro
 
-	private static final float LIFT = 0.3f, BASH = 0.08f, HOLD = 0.4f;
+	private static final float WIND = 0.32f, PUNCH = 0.35f;
 
-	/** o selo cresce na mão, bate no inimigo e volta como escudo */
-	static void seal(final HeroSprite hero, final Char enemy, final Callback hit, final Callback done) {
+	/** fecha o punho juntando força e solta um soco só, com a onda de choque do jogo; não sai da casa */
+	static void punch(final HeroSprite hero, final Char enemy, final Callback hit, final Callback done) {
 		hero.turnTo(hero.ch.pos, enemy.pos);
 		hero.castPose(false);
-		final Image seal = new ItemSprite(new BrokenSeal().image(), null);
-		seal.origin.set(seal.width / 2, seal.height / 2);
-		hero.parent.addToFront(seal);
 		hero.parent.add(new Play() {
-			private boolean bashed = false;
-
-			private void at(PointF c, float size) {
-				seal.scale.set(size);
-				seal.x = c.x - seal.origin.x;
-				seal.y = c.y - seal.origin.y;
-			}
+			private boolean landed = false;
+			private float next = 0;
 
 			@Override
 			void step() {
-				PointF h = hero.center(), e = enemy.sprite.center(), d = PointF.diff(e, h);
-				float dx = d.x, dy = d.y;
-				if (time < LIFT) {
-					float p = time / LIFT;
-					at(new PointF(h.x - dx * 0.25f * p, h.y - dy * 0.25f * p - 5 * p), 0.4f + 0.6f * p);
-				} else if (time < LIFT + BASH) {
-					float p = (time - LIFT) / BASH;
-					at(new PointF(h.x + dx * (-0.25f + 0.95f * p), h.y + dy * (-0.25f + 0.95f * p) - 5 * (1 - p)), 1 + 0.25f * p);
-				} else {
-					if (!bashed) {
-						bashed = true;
-						hero.jab(0.25f);
-						Sample.INSTANCE.play(Assets.Sounds.HIT_PARRY, 1, 0.7f);
-						Fx.ring(enemy.pos, 0xFFE9A8, 1.1f);
-						Fx.burst(enemy.pos, 0xE04A3A, 14);
-						hit.call();
+				if (time < WIND) {
+					if (time < next) return;
+					next = time + 0.03f;
+					//faíscas correm para o punho
+					PointF h = hero.center();
+					float side = hero.flipHorizontal ? -1 : 1, fx = h.x + side * 6, fy = h.y + 1;
+					float a = Random.Float(6.283f), dx = (float) Math.cos(a) * 9, dy = (float) Math.sin(a) * 9;
+					Fx.dot(fx + dx, fy + dy, -dx / 0.18f, -dy / 0.18f, Random.Int(2) == 0 ? 0xFFF3A0 : 0xFFB02E, 2, 0.18f);
+					Fx.dot(fx, fy, 0, 0, 0xFFFFFF, 1 + 3 * time / WIND, 0.05f);
+					return;
+				}
+				if (!landed) {
+					landed = true;
+					hero.jab(0.35f);
+					PointF h = hero.center(), e = enemy.sprite.center(), d = PointF.diff(e, h).normalize();
+					SpecialFx.punch(e.x - d.x * 3, e.y - d.y * 3, true);
+					WandOfBlastWave.BlastWave.blast(enemy.pos);
+					Sample.INSTANCE.play(Assets.Sounds.HIT_STRONG, 1, 0.8f);
+					//poeira no chão para o lado em que o inimigo voa
+					for (int i = 0; i < 12; i++) {
+						float v = Random.Float(30, 110);
+						Fx.dot(e.x + Random.Float(-4, 4), e.y + 6 + Random.Float(-1, 2), d.x * v, d.y * v, i % 2 == 0 ? 0xB8A78C : 0x8A7A62, 2, 0.35f);
 					}
-					float p = Math.min(1, (time - LIFT - BASH) / HOLD);
-					at(new PointF(h.x + dx * 0.7f * (1 - p), h.y + dy * 0.7f * (1 - p)), 1.25f - 0.5f * p);
-					seal.alpha(p < 0.6f ? 1 : (1 - p) / 0.4f);
-					if (p >= 1) {
-						Fx.ring(hero.ch.pos, 0xFFE9A8, 0.7f);
-						seal.killAndErase();
-						seal.destroy();
-						hero.idle();
-						over(done);
-					}
+					hit.call();
+					//o turno acaba já no golpe, para o inimigo voar na hora
+					done.call();
+				}
+				if (time >= WIND + PUNCH) {
+					if (hero.ch.isAlive() && !hero.isMoving && ((Hero) hero.ch).ready) hero.idle();
+					killAndErase();
 				}
 			}
 		});

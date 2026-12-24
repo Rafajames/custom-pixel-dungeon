@@ -2,7 +2,6 @@ package com.qsr.customspd.james.testes;
 
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Char;
-import com.qsr.customspd.actors.buffs.Barrier;
 import com.qsr.customspd.actors.buffs.Buff;
 import com.qsr.customspd.actors.buffs.Frost;
 import com.qsr.customspd.actors.hero.Hero;
@@ -161,8 +160,8 @@ public class SpecialShow {
 			if (cls == HeroClass.FIGHTER || cls == HeroClass.ARCHER || cls == HeroClass.SPECTRAL || cls == HeroClass.WARRIOR)
 				check(rest == 0, "so um inimigo");
 			if (cls == HeroClass.ROGUE) check(rest < 0, "acertou os outros");
-			if (cls == HeroClass.SPECTRAL) check(l.adjacent(hero.pos, enemy.pos) && IceSheet.at(Vitrine.cell(Vitrine.x0 + 2, y())) != null, "correu e deixou gelo");
-			if (cls == HeroClass.WARRIOR) check(hero.buff(Barrier.class) != null, "ganhou escudo");
+			if (cls == HeroClass.SPECTRAL) check(hero.pos == Vitrine.cell(Vitrine.x0 + 6, y()) && IceSheet.at(Vitrine.cell(Vitrine.x0 + 4, y())) != null && IceSheet.at(hero.pos) == null, "parou atras do inimigo e deixou gelo");
+			if (cls == HeroClass.WARRIOR) check(enemy.pos == Vitrine.cell(Vitrine.x0 + 7, y()), "jogou 2 casas para tras");
 			if (cls == HeroClass.DRUID) check(hero.buff(BeeSwarm.class) == null, "abelhas foram embora");
 			if (cls == HeroClass.SUMMONER) check(hero.buff(SoulLink.class) == null, "elo acabou");
 		}
@@ -209,7 +208,12 @@ public class SpecialShow {
 		hero.sprite.place(hero.pos);
 		if (melee) {
 			foe(x + 5, y, 400);
-			foe(x + 7, y - 1, 400);
+			foe(x + 7, y - 2, 400);
+		} else if (cls == HeroClass.SPECTRAL) {
+			hero.pos = Vitrine.cell(x + 3, y);
+			hero.sprite.place(hero.pos);
+			foe(x + 5, y, 400);
+			foe(x + 7, y - 2, 400);
 		} else if (cls == HeroClass.ROGUE) {
 			foe(x + 5, y, 400);
 			foe(x + 7, y - 2, 400);

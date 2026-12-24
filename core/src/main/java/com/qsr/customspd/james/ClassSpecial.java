@@ -4,7 +4,6 @@ import com.qsr.customspd.Assets;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Actor;
 import com.qsr.customspd.actors.Char;
-import com.qsr.customspd.actors.buffs.Barrier;
 import com.qsr.customspd.actors.buffs.Buff;
 import com.qsr.customspd.actors.buffs.Frost;
 import com.qsr.customspd.actors.buffs.Invisibility;
@@ -16,8 +15,11 @@ import com.qsr.customspd.assets.Asset;
 import com.qsr.customspd.assets.GeneralAsset;
 import com.qsr.customspd.items.BrokenSeal;
 import com.qsr.customspd.items.Item;
+import com.qsr.customspd.items.wands.WandOfBlastWave;
 import com.qsr.customspd.items.weapon.SpiritBow;
+import com.qsr.customspd.items.weapon.melee.Gloves;
 import com.qsr.customspd.items.weapon.missiles.ThrowingKnife;
+import com.qsr.customspd.levels.traps.Trap;
 import com.qsr.customspd.mechanics.Ballistica;
 import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.scenes.GameScene;
@@ -49,8 +51,8 @@ public class ClassSpecial extends Buff implements ActionIndicator.Action {
 	public static final int HITS = 5, SURPRISES = 3;
 	/** quanto cada soco do combo, virote do trio e golpe cheio vale do ataque comum */
 	public static final float JAB = 0.7f, BOLT = 0.7f, HEAVY = 2f;
-	/** alcance da investida, das adagas e das abelhas */
-	private static final int DASH = 6, REACH = 8;
+	/** alcance da investida, casas que o soco empurra e alcance das adagas e das abelhas */
+	private static final int DASH = 2, PUSH = 2, REACH = 8;
 	private static final int DAGGERS = 3, FREEZE = 3, TRAIL = 6;
 
 	private static final String COUNT = "count";
@@ -211,7 +213,7 @@ public class ClassSpecial extends Buff implements ActionIndicator.Action {
 			case FIGHTER: combo(hero, enemy); break;
 			case ARCHER: bolts(hero, enemy); break;
 			case SPECTRAL: dash(hero, enemy); break;
-			case WARRIOR: seal(hero, enemy); break;
+			case WARRIOR: punch(hero, enemy); break;
 			case DRUID: swarm(hero, enemy); break;
 			default:
 		}
@@ -247,15 +249,24 @@ public class ClassSpecial extends Buff implements ActionIndicator.Action {
 	}
 
 	private static void end(Hero hero) {
-		using = null;
 		hero.sprite.idle();
+		finish(hero);
+	}
+
+	/** gasta o turno sem mexer na figura */
+	private static void finish(Hero hero) {
+		using = null;
 		Invisibility.dispel();
 		hero.spendAndNext(Actor.TICK);
 	}
 
 	/** golpe do especial: nunca erra e usa a arma, os talentos e os efeitos do golpe comum */
 	private static void strike(Hero hero, Char enemy, float power) {
-		if (enemy.isAlive() && hero.isAlive()) hero.attack(enemy, power, 0, Char.INFINITE_ACCURACY);
+		strike(hero, enemy, power, 0);
+	}
+
+	private static void strike(Hero hero, Char enemy, float power, float bonus) {
+		if (enemy.isAlive() && hero.isAlive()) hero.attack(enemy, power, bonus, Char.INFINITE_ACCURACY);
 	}
 
 	/** Lutador: três socos rápidos no mesmo inimigo */
@@ -293,21 +304,35 @@ public class ClassSpecial extends Buff implements ActionIndicator.Action {
 		});
 	}
 
-	/** casas livres até ficar ao lado do inimigo (vazio = já está ao lado); null = não dá para investir */
+	/**
+	 * casas da corrida: atravessa o inimigo e para na casa atrás dele; sem lugar lá, para antes dele (vazio = corta de
+	 * onde está). null = não dá para investir
+	 */
 	private static ArrayList<Integer> path(Hero hero, Char enemy) {
 		ArrayList<Integer> cells = new ArrayList<>();
-		if (Dungeon.level.adjacent(hero.pos, enemy.pos)) return cells;
-		if (hero.rooted) return null;
-		for (int c : new Ballistica(hero.pos, enemy.pos, Ballistica.STOP_TARGET).path) {
+		boolean passed = false;
+		if (!hero.rooted) for (int c : new Ballistica(hero.pos, enemy.pos, Ballistica.STOP_TARGET).path) {
 			if (c == hero.pos) continue;
-			if (c == enemy.pos) return cells.isEmpty() ? null : cells;
-			if (!Dungeon.level.passable[c] || Dungeon.level.pit[c] || Actor.findChar(c) != null) return null;
+			if (c == enemy.pos) {
+				passed = true;
+				continue;
+			}
+			boolean free = Dungeon.level.passable[c] && !Dungeon.level.pit[c] && Actor.findChar(c) == null;
+			if (passed) {
+				Trap trap = Dungeon.level.traps.get(c);
+				if (free && (trap == null || !trap.visible || !trap.active)) {
+					cells.add(enemy.pos);
+					cells.add(c);
+				}
+				break;
+			}
+			if (!free) return null;
 			cells.add(c);
 		}
-		return null;
+		return cells.isEmpty() && !Dungeon.level.adjacent(hero.pos, enemy.pos) ? null : cells;
 	}
 
-	/** Espectral: corre em linha reta até um inimigo só, corta, congela e deixa gelo no caminho */
+	/** Espectral: atravessa um inimigo só, corta, congela e deixa gelo no caminho */
 	private void dash(final Hero hero, final Char enemy) {
 		final ArrayList<Integer> cells = path(hero, enemy);
 		if (cells == null) return;
@@ -341,25 +366,24 @@ public class ClassSpecial extends Buff implements ActionIndicator.Action {
 		});
 	}
 
-	/** Guerreiro: bate com o selo e ganha escudo */
-	private void seal(final Hero hero, final Char enemy) {
+	/** Guerreiro: soco potente que joga o inimigo para trás */
+	private void punch(final Hero hero, final Char enemy) {
 		start(hero);
-		SpecialFx.seal((HeroSprite) hero.sprite, enemy, new Callback() {
+		SpecialFx.punch((HeroSprite) hero.sprite, enemy, new Callback() {
 			@Override
 			public void call() {
-				strike(hero, enemy, HEAVY);
-				if (hero.isAlive()) Buff.affect(hero, Barrier.class).incShield(shield(hero));
+				strike(hero, enemy, HEAVY, 5 + hero.lvl / 3);
+				if (!enemy.isAlive()) return;
+				Ballistica line = new Ballistica(hero.pos, enemy.pos, Ballistica.STOP_TARGET);
+				line = new Ballistica(line.collisionPos, line.path.get(line.path.size() - 1), Ballistica.PROJECTILE);
+				WandOfBlastWave.throwChar(enemy, line, PUSH, true, false, hero);
 			}
 		}, new Callback() {
 			@Override
 			public void call() {
-				end(hero);
+				finish(hero);
 			}
 		});
-	}
-
-	static int shield(Hero hero) {
-		return 5 + hero.lvl / 3;
 	}
 
 	/** Ladino: uma adaga em cada inimigo à vista, até três */
@@ -405,7 +429,7 @@ public class ClassSpecial extends Buff implements ActionIndicator.Action {
 			case ARCHER: return Tr.t("Triple Bolt");
 			case SPECTRAL: return Tr.t("Icy Charge");
 			case SUMMONER: return Tr.t("Soul Bond");
-			case WARRIOR: return Tr.t("Seal Bash");
+			case WARRIOR: return Tr.t("Mighty Punch");
 			case ROGUE: return Tr.t("Fan of Daggers");
 			default: return Tr.t("Swarm");
 		}
@@ -415,9 +439,9 @@ public class ClassSpecial extends Buff implements ActionIndicator.Action {
 		switch (hero().heroClass) {
 			case FIGHTER: return Tr.t("Three quick punches on an adjacent enemy, in a single turn. Every 5 hits charge it.");
 			case ARCHER: return Tr.t("Three bolts at once on the same enemy. Every 5 bolts that hit charge it.");
-			case SPECTRAL: return Tr.t("Rush in a straight line at one enemy up to 6 tiles away, cut it with twice the damage and freeze it. Ice covers the path. Every 5 hits charge it.");
+			case SPECTRAL: return Tr.t("Rush through one enemy up to 2 tiles away and stop behind it: twice the damage, and it freezes. Ice covers the short path. Every 5 hits charge it.");
 			case SUMMONER: return Tr.t("For 5 turns, the allies you can see take the damage in your place. Every 5 hits from your allies charge it.");
-			case WARRIOR: return Tr.t("Bash an adjacent enemy with the seal: twice the damage, and you gain a shield. Every 5 hits, given or taken, charge it.");
+			case WARRIOR: return Tr.t("Punch an adjacent enemy: more than twice the damage, and it is thrown 2 tiles back. Every 5 hits, given or taken, charge it.");
 			case ROGUE: return Tr.t("Throw a dagger at each enemy in sight, up to 3. Every 3 surprise attacks charge it.");
 			default: return Tr.t("Tiny bees chase the enemy and sting it for 5 turns. If it dies, they move on to the next one. Every 5 slingshot hits charge it.");
 		}
@@ -438,7 +462,7 @@ public class ClassSpecial extends Buff implements ActionIndicator.Action {
 				Item bell = hero().belongings.artifact;
 				return bell != null ? bell.image() : new BrokenSeal().image();
 			}
-			case WARRIOR: return new BrokenSeal().image();
+			case WARRIOR: return new Gloves().image();
 			case ROGUE: return new ThrowingKnife().image();
 			default: return new com.qsr.customspd.items.Honeypot().image();
 		}
