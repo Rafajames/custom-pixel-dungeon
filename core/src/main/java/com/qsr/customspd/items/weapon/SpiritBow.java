@@ -45,6 +45,9 @@ import com.qsr.customspd.plants.Stormvine;
 import com.qsr.customspd.scenes.CellSelector;
 import com.qsr.customspd.scenes.GameScene;
 import com.qsr.customspd.assets.GeneralAsset;
+import com.qsr.customspd.james.SpiritCharge;
+import com.qsr.customspd.james.SpiritFocus;
+import com.qsr.customspd.sprites.HeroSprite;
 import com.qsr.customspd.sprites.ItemSprite;
 import com.qsr.customspd.sprites.MissileSprite;
 import com.qsr.customspd.ui.QuickSlotButton;
@@ -224,6 +227,7 @@ public class SpiritBow extends Weapon {
 					Math.round(augment.damageFactor(min())),
 					Math.round(augment.damageFactor(max())),
 					STRReq());
+			if (SpiritFocus.can(Dungeon.hero)) info += "\n\n" + SpiritFocus.about();
 		}
 		
 		if (STRReq() > Dungeon.hero.STR()) {
@@ -393,6 +397,18 @@ public class SpiritBow extends Weapon {
 			hitSound = Assets.Sounds.HIT_ARROW;
 		}
 
+		/** Tiro Espiritual da Caçadora (james.SpiritFocus) */
+		private boolean spirit = false;
+
+		public SpiritArrow spirit() {
+			spirit = true;
+			return this;
+		}
+
+		public boolean special() {
+			return spirit;
+		}
+
 		//Besteiro: o tiro é um virote
 		@Override
 		public com.qsr.customspd.assets.Asset image() {
@@ -414,7 +430,7 @@ public class SpiritBow extends Weapon {
 
 		@Override
 		public int damageRoll(Char owner) {
-			return SpiritBow.this.damageRoll(owner);
+			return SpiritBow.this.damageRoll(owner) * (spirit ? SpiritFocus.POWER : 1);
 		}
 		
 		@Override
@@ -434,7 +450,7 @@ public class SpiritBow extends Weapon {
 		
 		@Override
 		public float accuracyFactor(Char owner, Char target) {
-			if (sniperSpecial && SpiritBow.this.augment == Augment.DAMAGE){
+			if (spirit || sniperSpecial && SpiritBow.this.augment == Augment.DAMAGE){
 				return Float.POSITIVE_INFINITY;
 			} else {
 				return super.accuracyFactor(owner, target) * com.qsr.customspd.james.ArcaneBow.accuracy(owner);
@@ -453,8 +469,11 @@ public class SpiritBow extends Weapon {
 				parent = null;
 				Splash.at( cell, 0xCC99FFFF, 1 );
 			} else {
+				boolean foe = enemy.alignment == Char.Alignment.ENEMY;
 				if (!curUser.shoot( enemy, this )) {
 					Splash.at(cell, 0xCC99FFFF, 1);
+				} else if (!spirit && foe) {
+					SpiritFocus.hit(curUser);
 				}
 				if (sniperSpecial && SpiritBow.this.augment != Augment.SPEED) sniperSpecial = false;
 			}
@@ -465,6 +484,7 @@ public class SpiritBow extends Weapon {
 			Sample.INSTANCE.play( Assets.Sounds.ATK_SPIRITBOW, 1, Random.Float(0.87f, 1.15f) );
 		}
 
+		private boolean charged = false;
 		int flurryCount = -1;
 		Actor flurryActor = null;
 
@@ -472,6 +492,22 @@ public class SpiritBow extends Weapon {
 		public void cast(final Hero user, final int dst) {
 			final int cell = throwPos( user, dst );
 			SpiritBow.this.targetPos = cell;
+			//Tiro Espiritual (James, 23/12): ela puxa o arco e junta energia antes de soltar
+			if (spirit && !com.qsr.customspd.james.Phasing.on(user) && user.sprite instanceof HeroSprite && user.sprite.visible && user.sprite.parent != null) {
+				if (!charged) {
+					charged = true;
+					user.busy();
+					Sample.INSTANCE.play( Assets.Sounds.CHARGEUP, 0.6f, 1.6f );
+					SpiritCharge.charge((HeroSprite) user.sprite, cell, new Callback() {
+						@Override
+						public void call() {
+							cast(user, dst);
+						}
+					});
+					return;
+				}
+				SpiritCharge.release((HeroSprite) user.sprite, cell);
+			}
 			if (sniperSpecial && SpiritBow.this.augment == Augment.SPEED){
 				if (flurryCount == -1) flurryCount = 3;
 				

@@ -28,7 +28,7 @@ Atualize o arquivo do assunto quando algo mudar (curto, sem histórico).
 Personagens: [Lutador](personagens/lutador.md) · [Besteiro](personagens/arqueiro.md) ·
 [Espadachim Espectral](personagens/espectral.md) · [Invocador](personagens/invocador.md) ·
 [Necromante](personagens/necromante.md) · [Elemental](personagens/elemental.md) ·
-[Druida](personagens/druida.md)
+[Druida](personagens/druida.md) · [Caçadora](personagens/cacadora.md)
 
 Detalhe completo, quando precisar: `docs/personagens/CRITICA.md`, `docs/ROADMAP.md`,
 `docs/FLUXO.md`, `docs/regioes/`, `docs/CHANGELOG.md`.

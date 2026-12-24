@@ -323,6 +323,11 @@ public class BowShow {
 		Camera.main.snapTo(cx, cy);
 	}
 
+	static void shot(String d, String name) {
+		dir = d;
+		shot(name);
+	}
+
 	private static void shot(String name) {
 		int bw = Gdx.graphics.getBackBufferWidth(), bh = Gdx.graphics.getBackBufferHeight();
 		Pixmap pixmap = Pixmap.createFromFrameBuffer(0, 0, bw, bh);
