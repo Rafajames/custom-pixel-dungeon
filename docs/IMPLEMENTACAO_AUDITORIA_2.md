@@ -1,8 +1,8 @@
 # Implementação da segunda auditoria: registro oficial
 
-Atualizado na Conversa 00 (23/12/2026, horário de Manaus). Toda conversa lê este arquivo no começo e o atualiza no fim.
+Atualizado na Conversa 01 (23/12/2026, horário de Manaus). Toda conversa lê este arquivo no começo e o atualiza no fim.
 
-**Situação em uma linha:** planejamento pronto, nenhum código do jogo alterado. Próxima: Conversa 01 (A1).
+**Situação em uma linha:** A1 implementada e testada no branch `claude/project-thread-qxl8ox`, fora do `main`; falta o celular do James. Próxima: Conversa 02 (A2 e A3).
 
 ## 1. Objetivo geral
 
@@ -46,8 +46,8 @@ em passos pequenos, com teste antes e depois.
 | Conversa | Etapa | Depende de | Situação |
 |---|---|---|---|
 | 00 | Planejamento | | **Concluída** |
-| 01 | A1 Salvamento seguro | | **Próxima** |
-| 02 | A2 Entrega da cópia; A3 Busca de caminho | 01, para a ordem ficar rastreável | Pendente |
+| 01 | A1 Salvamento seguro | | **Implementada no branch.** Falta o celular e o ok para o `main` |
+| 02 | A2 Entrega da cópia; A3 Busca de caminho | 01, para a ordem ficar rastreável | **Próxima** |
 | 03 | A4 Robô e relatórios | A1 (usa o mesmo aviso de turno parado) | Pendente |
 | 04 | A5 Varinha de gelo; A6 Testes que medem | A1, A2 e A3, que viram testes fixos | Pendente |
 | 05 | B1 Publicar só com tudo verde; B2 Proteger o `main` | A5. B2 só depois de B1 validada | Pendente |
@@ -84,6 +84,7 @@ Se a Conversa 04 crescer, separar: primeiro A5, depois A6 com um assunto por bra
 | Conversa | Branch | Arquivos | Commits |
 |---|---|---|---|
 | 00 | `claude/project-thread-rxqm8w` | Só documentos: este, `docs/transferencias/` e os índices | Ver `git log origin/main..` no branch |
+| 01 | `claude/project-thread-qxl8ox`, a partir do anterior | Jogo: `actors/Actor.java`, `scenes/GameScene.java`, `windows/WndGame.java`. Testes: `james/testes/SaveCheck.java` (novo), `james/testes/AutoTest.java` (1 linha), `HoldTurnsTest.kt` (novo) | Ver `git log origin/claude/project-thread-rxqm8w..` no branch |
 
 ## 10 e 11. Testes
 
@@ -91,6 +92,12 @@ Se a Conversa 04 crescer, separar: primeiro A5, depois A6 com um assunto por bra
 |---|---|---|
 | 00 | `scripts/check.sh` | Passou |
 | 00 | Encaixe dos 5 patches de ensaio no `main` | Todos encaixam |
+| 01 | Jogo de hoje, robô acelerado, 3.500 saídas sorteadas | 6 exceções e 5 gravações erradas em 2.868 conferidas |
+| 01 | Com o conserto, 5.300 saídas (2.100 + 2.150 + 1.050) | 0 exceção, 0 item perdido ou dobrado; 5.209 gravações iguais à memória, letra por letra |
+| 01 | Turno longo forçado (2,5 s) | 91 saídas passaram do limite: nenhuma tocou na gravação anterior; pior saída 1,6 s |
+| 01 | "Menu principal" e Continuar, 160 vezes (126 com o turno andando) | 160 iguais, 17.609 coisas comparadas |
+| 01 | Fechar o programa no meio do turno e abrir de novo, 3 vezes | 3 iguais |
+| 01 | Teste rápido do jogo e `HoldTurnsTest` | Ver [ETAPA_A1](transferencias/ETAPA_A1.md) |
 
 Os números da auditoria (1.800 saídas, 3.167 testes da varinha e outros) foram medidos em cópias, por outra conversa. Aqui não foram repetidos.
 
@@ -107,6 +114,13 @@ Achados da Conversa 00, **lendo o código**. Nenhum foi reproduzido ainda.
 7. **A A2 diminui a brecha, mas sobra um instante** entre `ready()` e `h.busy()`. A Conversa 02 deve medir e dizer se importa.
 8. **Falha de download continua acontecendo.** Em 23/12, às 22:08, o teste de `368760b` ficou vermelho por erro 429 do servidor, não pelo jogo. A B1 precisa tratar isso, ou vai barrar versão boa.
 
+### Respostas da Conversa 01
+
+- **Itens 1 a 5: resolvidos no branch.** O item perdido em 1.600 saídas vinha do aviso "esperando animação", que continuava ligado depois de a animação acabar. Medido: em 34 de 517 saídas com esse aviso, alguém agiu durante a gravação.
+- **Item 4, correção:** o limite de 4 segundos do libGDX termina quando a pausa *começa*, não quando ela acaba (`AndroidGraphics.onDrawFrame`). O limite que sobra é o do próprio Android, de cerca de 5 segundos. A espera ficou em 1,5 segundo.
+- **Item 6 continua aberto.** Os dois arquivos ainda são trocados um depois do outro. Se o Android encerrar o jogo entre as duas trocas, o herói e o andar ficam de momentos diferentes. Não foi reproduzido. Precisa de ok do James para virar etapa.
+- **Novo, sem gravidade conhecida:** `CursedWand` (efeito raro da varinha amaldiçoada) grava a partida no meio da própria ação. Quem grava é quem está agindo, então não é o defeito da A1. Não foi mexido.
+
 ## 13. Decisões do James
 
 - Uma conversa por etapa; a seguinte só começa depois do relatório da anterior.
@@ -121,8 +135,8 @@ Achados da Conversa 00, **lendo o código**. Nenhum foi reproduzido ainda.
 
 | Decisão | Quando | Recomendação |
 |---|---|---|
-| Qual é o celular e a versão do Android? | Até o fim da Conversa 01 | Só informar |
-| Como validar a A1 no celular, já que o James não quer baixar APK de teste? | Fim da Conversa 01 | Depois dos testes, juntar no `main` com o ok dele e conferir no jogo normal |
+| Qual é o celular e a versão do Android? | Para validar a A1 | Só informar |
+| Como validar a A1 no celular, já que o James não quer baixar APK de teste? | Agora | Depois dos testes, juntar no `main` com o ok dele e conferir no jogo normal |
 | Ligar a proteção do `main` (B2) | Conversa 05 | Sim, depois da B1 |
 | O jogo vai para outras pessoas? | Antes da Conversa 09 | Se sim, adiantar a B3 |
 
@@ -136,5 +150,5 @@ Achados da Conversa 00, **lendo o código**. Nenhum foi reproduzido ainda.
 
 ## 16. Próxima etapa
 
-Conversa 01, A1. Texto pronto para copiar: [PROMPT_CONVERSA_01.md](transferencias/PROMPT_CONVERSA_01.md).
-Transferência desta conversa: [ETAPA_00.md](transferencias/ETAPA_00.md).
+Conversa 02, A2 e A3. Texto pronto para copiar: [PROMPT_CONVERSA_02.md](transferencias/PROMPT_CONVERSA_02.md).
+Transferências: [ETAPA_00.md](transferencias/ETAPA_00.md), [ETAPA_A1.md](transferencias/ETAPA_A1.md).
