@@ -1,5 +1,8 @@
 # Evolução completa — auditoria, comparação e decisões
 
+> **Histórico.** Não descreve o jogo de hoje: a evolução virou a forja única em 16/12, e os branches `apk` e `feature/...` não existem mais.
+> Atual: [notas/itens-ferreiro.md](notas/itens-ferreiro.md) e [notas/regras-tecnicas.md](notas/regras-tecnicas.md).
+
 Data: 02/12/2026 · Branch: `feature/complete-game-evolution`
 
 ## 1. Diagnóstico inicial do repositório

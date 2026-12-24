@@ -1,18 +1,21 @@
 # Roadmap
 
+O que falta em cada assunto está na seção "Falta" da nota dele, em [notas/README.md](notas/README.md). Aqui ficam só as ideias
+grandes e a lista antiga (02/12), conferida em 24/12.
+
 Complexidade: P (horas), M (1–2 dias), G (semana+).
 
 ## Essencial
 | Item | Por quê | Complexidade |
 |---|---|---|
-| Teste manual das correções de evolução/fragmentos no celular | Ainda não validadas jogando | P |
+| ~~Teste manual das correções de evolução/fragmentos no celular~~ | Perdeu o sentido: a evolução virou a forja única em 16/12 | — |
 | ~~Botão da loja preso em "baixando"~~ | Feito | — |
 | ~~Actions v5~~ | Feito | — |
 
 ## Alta prioridade
 | Item | Por quê | Dependências | Complexidade |
 |---|---|---|---|
-| Testes de `Evolution` (custos e bônus) | `Rarity` já testado; evolução precisa extrair a lógica pura | Refatorar `Evolution` | M |
+| Testes de custos da `Forja` | `Rarity` já testado (`RarityTest.kt`); a antiga `Evolution` não existe mais | — | P |
 | ~~Teste dos andares nesta branch~~ | Feito (run 47014900794) | — | — |
 | ~~Aviso quando o mod falha ao baixar~~ | Feito | — | — |
 | ~~Encantamentos do SPD 4.0~~ | Feito em 02/12 (4 ajustados + 2 maldições) | — | — |
@@ -22,7 +25,7 @@ Complexidade: P (horas), M (1–2 dias), G (semana+).
 | Item | Por quê | Complexidade |
 |---|---|---|
 | Armas de arremesso em conjuntos (SPD 3.2) — **próxima peça** | Melhora a vida do Arqueiro/Caçadora. Não entrou nesta publicação: mexe em `MissileWeapon`, nas flechas do Arqueiro e nos poderes do Lutador; precisa ser jogada antes de ir para o celular | M |
-| Revisar equilíbrio dos 10+ personagens com partidas registradas | Hoje é por sensação | M |
+| Revisar equilíbrio dos 11 personagens com o robô | O robô já existe (`jogador.yml`); falta olhar 3 rodadas completas | M |
 | Busca de forks ativos no GitHub (2025–2026) além da lista da missão | Pesquisa ficou concentrada nos principais | M |
 
 ## Experimental
@@ -38,4 +41,4 @@ Complexidade: P (horas), M (1–2 dias), G (semana+).
 ## Ideias do James (15/12, a validar)
 | Item | Por quê | Complexidade |
 |---|---|---|
-| Ferreiro melhora armas com fragmentos | Sem precisar de duas armas iguais. Ele pede fragmentos para subir a raridade (comum, rara, épica, lendária, divina). Fica trancado por nível: o herói precisa estar em certo nível para a melhora, e cada ferreiro sobe a raridade até um teto próprio | M |
+| Ferreiro melhora armas com fragmentos | Sem precisar de duas armas iguais. Ele pede fragmentos para subir a raridade (comum, rara, épica, lendária, divina). **Feito em parte** pela forja única (16/12), que tranca por andar, não por nível do herói. Fica trancado por nível: o herói precisa estar em certo nível para a melhora, e cada ferreiro sobe a raridade até um teto próprio | M |

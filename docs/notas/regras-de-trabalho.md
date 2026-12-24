@@ -9,7 +9,9 @@
 - Se ele pediu a coisa ou disse "pode liberar"/"aprovo"/"perfeito", isso é a aprovação.
 - **Não existem saves antigos**: não escrever código de compatibilidade de save.
 - O Clérigo **não é dele**: fica igual ao do Shattered, não mexer.
-- Mudar `package com.qsr.customspd` ou o nome `pixel-james.apk` quebra a atualização: perguntar antes.
+- Mudar o pacote `com.qsr.customspd` (instalado como `com.qsr.customspd.indev`), a chave de assinatura ou o nome
+  `pixel-james.apk` quebra a atualização: perguntar antes.
+- Código: ler [regras-tecnicas.md](regras-tecnicas.md) antes de mexer; achar o arquivo em [indice-james.md](indice-james.md).
 - Arte: ver [arte.md](arte.md). Nunca criar coisa com pouca referência.
 
 ## Como as prévias são feitas

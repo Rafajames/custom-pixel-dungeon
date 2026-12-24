@@ -22,20 +22,20 @@
 - Branches antigos viraram etiquetas `arquivo/*`. `original` = jogo sem mudanças do James.
 - Detalhes: `docs/FLUXO.md`, `docs/TESTES.md`.
 - Ferramentas de teste e cenas de prévia (`AutoTest`, `Explorador`, `*Show`) ficam em `james/testes/`.
-- Checagem rápida antes de encerrar: `bash scripts/check.sh` (scripts, JSON, links das notas; sem Maven). `CHECK_FULL=1` também roda os testes Java, mas só funciona onde o Maven é liberado (o CI faz isso).
+- Checagem rápida antes de encerrar: `bash scripts/check.sh` (scripts, JSON, links de todas as páginas, idiomas, índice de `james/`). `CHECK_FULL=1` também roda os testes Java.
 - Permissões e segredos do Claude: `.claude/settings.json` (bloqueia ler chaves e `git reset --hard`, força push e apagar branch; pedir ok para `push` no `main`). `.github/CODEOWNERS` marca os arquivos críticos.
 - **Mudou custo, dano, cura, duração ou dono de um poder de propósito?** Mude também no teste, no mesmo envio: `PowerTableTest.kt` (custo, nome, dono) e `james/testes/PowerCheck.java` (dano e efeito, também dos especiais de cajado). Sem isso o GitHub fica vermelho.
 - `JAMES_PODERES=20` no teste dos andares pula os andares e repete só as medidas dos poderes e o salvar e abrir.
 - Zero testes executados é falha, no `core:test` e no teste dos andares.
 
 ## Limites do Claude aqui
-- O APK só é montado no CI (o repositório do Android é bloqueado). O Maven Central abriu em 22/12: tirando os módulos `android` e `ios` numa cópia, dá para compilar e jogar a versão de PC aqui.
+- Dá para montar aqui desde 23/12 (Maven e o repositório do Android liberados), com Java 17. Como fazer: `docs/TESTES.md`. O APK que vale é sempre o do GitHub.
 - Push de branch funciona; apagar branch/etiqueta e mexer em configurações do repo não.
 - Artefatos do Actions bloqueados: usar `relatorio` ou o release.
 - `teste.yml` às vezes falha com "textura nao carregou": rodar de novo uma vez (agora isso segura a publicação).
 - Classe que parece sem uso pode ser criada pelo nome, por mapa ou mod: `levels/`, `items/`, `actors/mobs/`,
   `plants/`, armadilhas. Por isso `LastShopLevel`, `DeadEndLevel` e `MerchantsBeacon` ficam.
-- Código: nada de APIs do Java 8 (`java.util.function`), minSdk 19.
+- Regras de código (Java 17, Android antigo, gravação, mods): [regras-tecnicas.md](regras-tecnicas.md).
 
 ## Jogador de testes (rodada por personagem)
 - `jogador.yml` roda só pelo botão (o James desligou a rodada da madrugada em 23/12; não religar). Resultados no branch `jogador-resultados` (`ultimo/`, `rodadas/`, `conferencia/` para rodadas de outro branch). As cópias para o James ficam em `/mnt/project-files/jogador/noturna_DD-MM/`.

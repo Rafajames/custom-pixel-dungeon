@@ -3,6 +3,9 @@
 Feita a pedido do James. Serve de guia para qualquer conversa nova: **leia antes de mexer
 em qualquer personagem novo.**
 
+O que mudou desde então está na nota de cada um, em [../notas/personagens/](../notas/personagens/), que vale mais que esta página:
+o Elemental virou a Druida (21/12) e o Necromante virou subclasse do Invocador (23/12).
+
 ## O que o James quer (valem para todos)
 
 - **Poder é botão, não talento.** Poder exclusivo não ocupa vaga na árvore de talentos

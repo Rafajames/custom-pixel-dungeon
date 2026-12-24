@@ -30,5 +30,4 @@
 - Desenhos: `tools/make_bone_knight.py`, `tools/make_summoner_subclass_icons.py`. Vitrine `cavaleiro` (`KnightShow`).
 - Sino dos Pactos (James, 23/12): o gnoll **fica** como invocação básica (vale mais que o plano de 18/12). Desenho sombrio
   no `main` desde 23/12: chifres no Invocador e no Doppelgänger, crânio no Necromante (`tools/make_dark_bell.py`).
-- O ramo dos espinhos de lava da Druida
-  também usa o id 52: quem entrar depois no `main` troca o número.
+- Os Espinhos de Lava da Druida ficaram com o número 54: os números 52 e 53 são daqui.

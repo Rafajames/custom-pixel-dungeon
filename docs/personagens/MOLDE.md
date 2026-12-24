@@ -14,6 +14,7 @@ Só o que não estiver na nota do personagem (`docs/notas/personagens/<nome>.md`
 - Uma **referência de arte** real do Shattered Pixel Dungeon para o sprite. Sem referência, não desenhar.
 
 ## 2. Onde mexer no código (checklist)
+Antes, ler `docs/notas/regras-tecnicas.md`. Cada arquivo novo em `james/` ganha uma linha em `docs/notas/indice-james.md`.
 Código próprio fica em `core/src/main/java/com/qsr/customspd/james/`, um arquivo por tema.
 Ferramentas de teste e cenas de prévia ficam em `james/testes/`.
 - **Classe:** `actors/hero/HeroClass.java` (classe, subclasses, arma inicial, poder de armadura, texto).
@@ -22,7 +23,8 @@ Ferramentas de teste e cenas de prévia ficam em `james/testes/`.
 - **Testes:** pôr a classe na lista de `james/testes/Partida.java` (a simulação dos 137 andares).
 - **Kit inicial:** `james/StartKit.java`.
 - **Poderes:** `james/Fists.java` (índices de poder por classe e por faixa; cada poder com título e cor).
-  Poder é botão no menu, **não** é talento de faixa.
+  Poder é botão no menu, **não** é talento de faixa. Poder novo entra no fim da lista, com número que ninguém usa.
+- **Tabela de teste dos poderes:** `PowerTableTest.kt` e `james/testes/PowerCheck.java`, no mesmo envio.
 - **Talentos próprios:** `james/ClassTalents.java` e um arquivo `james/<Nome>Talents.java` (como o Lutador).
 - **Regras especiais:** arquivo próprio em `james/` (como `Besteiro.java`), chamado a partir do `Fists` e do `Hero`.
 - **Aba de ficha:** `windows/WndHeroInfo.java` (ícone da arma na aba).
@@ -81,7 +83,8 @@ Ferramentas de teste e cenas de prévia ficam em `james/testes/`.
 ## 8. Exemplo mais recente: Druida (`DRUID`)
 - Já é personagem do jogo, na vaga do Elemental. Kit e mato alto em `james/Druid.java`, estilingue em
   `james/Slingshot.java`, forma elemental em `james/ElementalForm.java`.
-- Subclasses: Elemental (feita) e Metamorfa (falta).
+- Subclasses: Elemental (come sementes e vira o elemento, `ElementalForm.java`) e Metamorfa (lobo, urso e pássaro,
+  `MetaForm.java`). Talentos em `DruidTalents.java`; missão própria em `Grove.java`.
 - Sem aliados (não pisar no Invocador).
 - Prévia: `vitrine=druida` (`DruidShow.java`).
 - Nota: `docs/notas/personagens/druida.md`.

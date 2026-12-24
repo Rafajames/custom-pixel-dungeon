@@ -1,5 +1,8 @@
 # Regiões por tema, mini chefes e menu de mundo (plano fechado em 08/12/2026)
 
+> **Histórico.** Não descreve o jogo de hoje: o plano foi programado (mapa, regiões, mini chefes e povoados), menos as entradas extras da masmorra.
+> Atual: [../notas/regioes-andares.md](../notas/regioes-andares.md), [../notas/chefes.md](../notas/chefes.md) e [../notas/povoados.md](../notas/povoados.md).
+
 Status: **planejado, nada programado.** Decidido pelo James em conversa; serve de guia para implementar depois.
 
 ## 1. Estrutura

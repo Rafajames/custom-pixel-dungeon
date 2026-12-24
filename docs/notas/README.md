@@ -7,6 +7,8 @@ Atualize o arquivo do assunto quando algo mudar (curto, sem histórico).
 | Assunto | Arquivo |
 |---|---|
 | Regras de trabalho (prévia antes do main etc.) | [regras-de-trabalho.md](regras-de-trabalho.md) |
+| **Regras técnicas** (o que não pode ser quebrado no código) | [regras-tecnicas.md](regras-tecnicas.md) |
+| **Índice de `james/`** (onde mora cada arquivo) | [indice-james.md](indice-james.md) |
 | Arte (estilo Shattered, referências, ícones) | [arte.md](arte.md) |
 | Poderes, talentos e menu de botão | [poderes-talentos.md](poderes-talentos.md) |
 | Personagens (um por um) | [personagens/](personagens/) |

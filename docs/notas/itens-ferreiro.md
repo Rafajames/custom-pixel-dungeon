@@ -24,6 +24,5 @@
   não no mercador.
 
 ## Falta (ROADMAP)
-- Testar no celular as correções de evolução/fragmentos.
 - Armas de arremesso em conjuntos (SPD 3.2), depois cristal no estilo 4.0.
 - Mais testes da Forja (custos por grupo).

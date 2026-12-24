@@ -1,5 +1,8 @@
 # Porte do Shattered 4.0 — estado
 
+> **Histórico.** Não descreve o jogo de hoje: as etapas 1 e 2 estão no jogo e o branch `apk` foi aposentado.
+> Atual: [../ROADMAP.md](../ROADMAP.md) e [../notas/publicacao-ci.md](../notas/publicacao-ci.md). A lista `clerigo_ganchos_spd.txt` ainda serve de consulta.
+
 Branch: `feature/complete-game-evolution`. Publicação: push na branch `apk` (gera o release `latest`).
 
 ## Etapa 1 — Bugigangas: CONCLUÍDA e publicada (build 71)

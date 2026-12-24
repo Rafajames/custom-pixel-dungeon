@@ -1,12 +1,13 @@
-# Pixel Dungeon do James
+# Abyss Pixel Dungeon
 
-Versão personalizada do [Custom Pixel Dungeon](https://github.com/QuasiStellar/custom-pixel-dungeon)
-(que é um fork do Shattered Pixel Dungeon) para Android.
+Jogo do James: versão personalizada do [Custom Pixel Dungeon](https://github.com/QuasiStellar/custom-pixel-dungeon)
+(que é um fork do Shattered Pixel Dungeon) para Android e Windows.
 
 - **Baixar o APK:** [pixel-james.apk](https://github.com/Rafajames/custom-pixel-dungeon/releases/download/latest/pixel-james.apk) (o app também se atualiza sozinho pelo botão de atualizar)
+- **Baixar para Windows:** [pixel-james-windows.zip](https://github.com/Rafajames/custom-pixel-dungeon/releases/download/latest/pixel-james-windows.zip) (não se atualiza sozinho)
 - **Como fazer uma melhoria:** [docs/FLUXO.md](docs/FLUXO.md)
 - **Documentação:** [docs/](docs/README.md) · [O que mudou](docs/CHANGELOG.md) · [O que falta](docs/ROADMAP.md)
-- **Código próprio:** `core/src/main/java/com/qsr/customspd/james/`
+- **Código próprio:** `core/src/main/java/com/qsr/customspd/james/` · [índice](docs/notas/indice-james.md) · [regras técnicas](docs/notas/regras-tecnicas.md)
 
 ---
 
