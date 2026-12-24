@@ -1,5 +1,9 @@
 # Changelog
 
+## Salvamento mais seguro
+
+- Sair do jogo no meio de um turno não perde mais itens nem a partida. Vale para o botão Home, a tela bloqueada, o Menu principal e a janela fechada no computador.
+
 ## Caçadora: Tiro Espiritual
 
 - A Caçadora ganhou um ataque especial: o Tiro Espiritual. Ela puxa o arco, junta energia e solta uma flecha de luz que explode no alvo.
