@@ -4,6 +4,8 @@ apply plugin: 'kotlin-android'
 android {
     namespace 'com.qsr.customspd.android'
     compileSdkVersion appAndroidCompileSDK
+    //o AGP 8 não cria mais o BuildConfig sozinho; o ExceptionHandler usa
+    buildFeatures.buildConfig = true
     compileOptions.sourceCompatibility = compileOptions.targetCompatibility = appJavaCompatibility
 
     sourceSets.main.assets.srcDirs = [new File(project(':core').projectDir, "/src/main/assets")]
