@@ -131,6 +131,10 @@ public class MissileSprite extends ItemSprite implements Tweener.Listener {
 
 		PointF d = PointF.diff( to, from );
 		speed.set(d).normalize().scale(SPEED);
+
+		//James (23/12): o especial da Atiradora é uma flecha de energia desenhada por cima; a comum voa escondida
+		boolean special = item instanceof SpiritBow.SpiritArrow && ((SpiritBow.SpiritArrow) item).special();
+		alpha(special ? 0 : 1);
 		
 		angularSpeed = DEFAULT_ANGULAR_SPEED;
 		for (Class<?extends Item> cls : ANGULAR_SPEEDS.keySet()){
@@ -165,6 +169,12 @@ public class MissileSprite extends ItemSprite implements Tweener.Listener {
 			speed *= 1.5f;
 		}
 		
+		if (special) {
+			speed = com.qsr.customspd.james.SniperFx.SPEED;
+			PointF half = new PointF(width() / 2, height() / 2);
+			parent.addToFront(new com.qsr.customspd.james.SniperFx(this, new PointF(from).offset(half), new PointF(to).offset(half)));
+		}
+
 		PosTweener tweener = new PosTweener( this, to, d.length() / speed );
 		tweener.listener = this;
 		parent.add( tweener );

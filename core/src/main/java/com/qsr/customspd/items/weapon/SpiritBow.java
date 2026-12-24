@@ -393,6 +393,11 @@ public class SpiritBow extends Weapon {
 			hitSound = Assets.Sounds.HIT_ARROW;
 		}
 
+		/** tiro especial da Atiradora (Marca do Atirador) */
+		public boolean special() {
+			return sniperSpecial;
+		}
+
 		//Besteiro: o tiro é um virote
 		@Override
 		public com.qsr.customspd.assets.Asset image() {

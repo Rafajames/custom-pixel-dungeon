@@ -80,8 +80,7 @@ final class ArcherShots {
 		trail.pos(ms);
 		if (power != 31) trail.pour(arrowTrail(power), power == 37 ? 0.008f : power == 36 ? 0.05f : 0.015f);
 		//Tiro Perfurante: redemoinho de luz girando em volta da flecha
-		//prévia (24/12): o Perfurante vira raio azul e branco em zigue-zague, como o vídeo mandado pelo James
-		final Spiral spiral = power == 31 ? new Spiral(ms, 0x3399FF, true) : null;
+		final Spiral spiral = power == 31 ? new Spiral(ms, arrowColor(power)) : null;
 		if (spiral != null) hero.sprite.parent.add(spiral);
 		return new Callback() {
 			@Override
@@ -102,18 +101,10 @@ final class ArcherShots {
 		private final int color;
 		private PointF last = null;
 		private float travelled = 0;
-		//modo raio: o desvio anda aos trancos (passo aleatório), não em hélice
-		private final boolean zigzag;
-		private final float[] jitter = {0, 0};
 
 		Spiral(MissileSprite arrow, int color){
-			this(arrow, color, false);
-		}
-
-		Spiral(MissileSprite arrow, int color, boolean zigzag){
 			this.arrow = arrow;
 			this.color = color;
-			this.zigzag = zigzag;
 		}
 
 		@Override
@@ -132,13 +123,7 @@ final class ArcherShots {
 				float t = travelled + d;
 				float ax = last.x + dx * d / len, ay = last.y + dy * d / len;
 				for (int k = 0; k < 2; k++){
-					float off;
-					if (zigzag){
-						jitter[k] = Math.max(-5f, Math.min(5f, jitter[k] + com.watabou.utils.Random.Float(-2.5f, 2.5f)));
-						off = jitter[k];
-					} else {
-						off = 4f * (float) Math.sin(t * 0.45f + k * Math.PI);
-					}
+					float off = 4f * (float) Math.sin(t * 0.45f + k * Math.PI);
 					com.watabou.noosa.particles.PixelParticle p = (com.watabou.noosa.particles.PixelParticle)
 							parent.recycle(com.watabou.noosa.particles.PixelParticle.Shrinking.class);
 					p.reset(ax + px * off, ay + py * off, k == 0 ? 0xFFFFFF : color, 1.5f, 0.3f);
