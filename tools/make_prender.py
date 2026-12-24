@@ -3,6 +3,8 @@
 
 Cores tiradas do Shattered: vinha = Rot Lasher (sprites/chars/rot_lasher.png), folhas e terra = Earthroot,
 ferro e madeira = armadilha de item e boneco de madeira (reclaim_trap.png, ninja_log.png).
+Forma da armadilha: foto "Bear trap.jpg" do Wikimedia Commons (dois arcos finos, prato redondo e corrente) e a armadilha
+animada de "Assorted Game Boy Themed Sprites" (OpenGameArt, CC0): aberta, meio fechada e fechada.
 """
 import os
 from PIL import Image
@@ -29,10 +31,10 @@ def curva(p, n=14):
     return out + [p[-1]]
 
 
-VW, VH = 24, 14
-FRENTE = [[(3, 13), (2, 10), (5, 8), (10, 9), (15, 9), (19, 7), (20, 4), (18, 3)],
-          [(20, 13), (20, 11), (15, 12), (9, 12), (5, 10), (3, 6), (4, 3), (6, 4)]]
-TRAS = [[(8, 13), (6, 9), (6, 4), (8, 1), (10, 2)], [(16, 13), (18, 9), (17, 4), (15, 1)]]
+VW, VH = 20, 10
+FRENTE = [[(3, 9), (2, 7), (5, 5), (9, 6), (13, 6), (16, 4), (16, 2), (15, 1)],
+          [(17, 9), (16, 8), (12, 8), (7, 8), (4, 6), (3, 3), (5, 2)]]
+TRAS = [[(6, 9), (5, 5), (6, 2), (8, 1)], [(14, 9), (15, 5), (13, 1)]]
 FOLHAS = {0: [(0.75, 1, 1)], 1: [(0.8, -1, 0)]}
 
 
@@ -78,76 +80,72 @@ def terra(im, xs):
                 im.putpixel((x + dx, im.height - 1), rgb(COR["t" if (dx + i) % 2 else "e"]))
 
 
+TW, TH = 16, 9
 ABERTA = """
-....h...h..h...h....
-...khk.khkkhk.khk...
-..kmmmmmmmmmmmmmmk..
-.kmk..bbbbbbbb..kmk.
-.kmk.bwwwwwwwwb.kmk.
-.kdk.bwwwwwwwwb.kdk.
-.kdkh.hbbbbbbh.hkdk.
-.kddllllllllllllddk.
-..kddddddddddddddk..
-...kkkkkkkkkkkkkk...
+...h..h..h..h...
+..lmllmllmllmd..
+.lmsssssssssdmd.
+.msssssbbssssdd.
+.mssssbwwbsssdd.
+.lmhssbwwbshsmd.
+..dmllmllmllmd..
+...kkkkkkkkkk.d.
+.............m.d
 """
 MEIO_F = """
-....................
-....................
-....................
-....................
-...h..h..h..h..h....
-..klkklkklkklkklkk..
-.kmmllllllllllllmmk.
-.kdkkkkkkkkkkkkkkdk.
-..kwwwwwwwwwwwwwwk..
-..kkkkkkkkkkkkkkkk..
+................
+................
+................
+..h..h..h..h.h..
+.lmllmllmllmlmd.
+.dd..........dd.
+..dbwwwwwwwwbd..
+...kkkkkkkkkk.d.
+.............m.d
 """
 MEIO_T = """
-....................
-...h..h..h..h..h....
-..klkklkklkklkklkk..
-.kmmmmmmmmmmmmmmmmk.
-.kdkkkkkkkkkkkkkkdk.
-..kdk..........kdk..
-...kdk........kdk...
-....................
-....................
-....................
+................
+..h..h..h..h.h..
+.lmllmllmllmlmd.
+.d............d.
+................
+................
+................
+................
+................
 """
 FECHADA_F = """
-....................
-....................
-.....h..h..h..h.....
-....klkklkklkklk....
-...kmllllllllllmk...
-...kdkkkkkkkkkkdk...
-..kdk..........kdk..
-..kdk..........kdk..
-..kbwwwwwwwwwwwwbk..
-...kkkkkkkkkkkkkk...
+................
+................
+..k..........k..
+.kmkhkkhhkkhkmk.
+.kmllmllllmllmk.
+..kdkkkkkkkkdk..
+..kd........dk..
+..kbwwwwwwwwbk..
+...kkkkkkkkkk.d.
 """
 FECHADA_T = """
-.....kkkkkkkkkk.....
-....kmmmmmmmmmmk....
-....kdddddddddddk...
-....khkkhkkhkkhk....
-...kd.h..h..h..dk...
-...kd..........dk...
-..kd............dk..
-....................
-....................
-....................
+................
+...kkkkkkkkkk...
+..kmmmmmmmmmmk..
+..kdhkkhhkkhdk..
+................
+..ssssssssssss..
+...ssssssssss...
+................
+................
 """
 
 
 def peca(texto):
     linhas = texto.strip("\n").split("\n")
-    im = Image.new("RGBA", (20, 10))
+    im = Image.new("RGBA", (TW, TH))
     for y, l in enumerate(linhas):
-        assert len(l) == 20, (y, l)
+        assert len(l) == TW, (y, l)
         for x, c in enumerate(l):
             if c != ".":
-                im.putpixel((x, y), rgb(COR[c]))
+                im.putpixel((x, y), rgb(COR[c]) if c != "s" else (0, 0, 0, 120))
     return im
 
 
@@ -165,29 +163,28 @@ def main():
     for i, q in enumerate(cresce):
         b = 1 if i == 6 else 0
         f, t = vinha(FRENTE, q, b), vinha(TRAS, q, b)
-        terra(f, (3, 20))
-        terra(t, (8, 16))
+        terra(f, (3, 16))
+        terra(t, (6, 13))
         frente.append(f)
         tras.append(t)
     folha([frente, tras], VW, VH).save(os.path.join(RAIZ, "effects/james_vines.png"))
 
-    aberta, nada = peca(ABERTA), Image.new("RGBA", (20, 10))
+    aberta, nada = peca(ABERTA), Image.new("RGBA", (TW, TH))
     subindo = []
-    for falta in (7, 5, 2):
-        q = Image.new("RGBA", (20, 10))
-        q.paste(aberta.crop((0, 0, 20, 10 - falta)), (0, falta))
-        for x in range(2, 18):
+    for falta in (6, 4, 2):
+        q = Image.new("RGBA", (TW, TH))
+        q.paste(aberta.crop((0, 0, TW, TH - falta)), (0, falta))
+        for x in range(2, 14):
             if (x * 7 + falta) % 5 < 3:
-                q.putpixel((x, 9), rgb(COR["t" if x % 2 else "e"]))
-        for x, y in ((1, 8), (18, 8), (4 + falta % 3, 9 - falta), (14, 8 - falta)):
-            q.putpixel((x, max(0, y)), rgb(COR["t"]))
+                q.putpixel((x, TH - 1), rgb(COR["t" if x % 2 else "e"]))
+        for x, y in ((1, 7), (14, 7), (3 + falta, max(0, 5 - falta))):
+            q.putpixel((x, y), rgb(COR["t"]))
         subindo.append(q)
     folha([subindo + [aberta, peca(MEIO_F), peca(FECHADA_F)], [nada] * 4 + [peca(MEIO_T), peca(FECHADA_T)]],
-          20, 10).save(os.path.join(RAIZ, "effects/james_bear_trap.png"))
+          TW, TH).save(os.path.join(RAIZ, "effects/james_bear_trap.png"))
 
     icone = Image.new("RGBA", (16, 16))
-    icone.paste(aberta.crop((0, 0, 8, 10)), (0, 3))
-    icone.paste(aberta.crop((12, 0, 20, 10)), (8, 3))
+    icone.paste(aberta, (0, 4))
     icone.save(os.path.join(RAIZ, "interfaces/hero_icons/james_bear_trap.png"))
 
 

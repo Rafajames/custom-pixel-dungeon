@@ -24,8 +24,10 @@ import java.util.ArrayList;
 class SnareFx extends Group {
 
 	private static final int VENOM = 0xB9D432;
-	private static final int VW = 24, VH = 14, TW = 20, TH = 10;
+	private static final int VW = 20, VH = 10, TW = 16, TH = 9;
 	private static final float GROW = 0.45f, SHRINK = 0.3f, FLY = 0.35f, CREEP = 0.5f;
+	/** o inimigo pisa na armadilha aberta e só depois ela fecha */
+	private static final float STEP = 0.2f, SNAP = 0.27f;
 
 	/** as metades de um mesmo efeito andam juntas */
 	private final boolean back;
@@ -105,7 +107,7 @@ class SnareFx extends Group {
 		if (time == 0 && held != null && s.isMoving) return;
 		if (!built) {
 			build(s);
-			if (held != null && !back) Snare.sound(kind);
+			if (held != null && !back && kind != Snare.TRAP) Snare.sound(kind);
 		}
 		time += Game.elapsed;
 		boolean over = held == null ? !trap.armed(cell) : !held.target.isAlive() || held.target.buff(Snare.Held.class) != held;
@@ -168,13 +170,15 @@ class SnareFx extends Group {
 	private boolean shut(CharSprite s) {
 		if (end >= 0 && time - end > 0.25f) return true;
 		Image t = parts.get(0);
-		boolean closed = time > 0.07f && end < 0;
-		frame(t, closed ? 5 : 4, back ? 1 : 0, TW, TH);
+		boolean closed = time > SNAP && end < 0, open = time < STEP && end < 0;
+		//aberta, ela fica toda atrás: o pé aparece em cima do prato
+		frame(t, closed ? 5 : open ? 3 : 4, back && !open ? 1 : 0, TW, TH);
 		place(t, held.target.pos);
 		t.x = Math.round(s.x + s.width() / 2f - TW / 2f);
-		t.visible = s.visible;
+		t.visible = s.visible && (back || !open);
 		if (closed && !shut) {
 			shut = true;
+			if (!back) Snare.sound(kind);
 			if (!back && s.visible) {
 				Camera.main.shake(1.5f, 0.15f);
 				Fx.sparks(new PointF(t.x + TW / 2f, t.y + 3), 5);
