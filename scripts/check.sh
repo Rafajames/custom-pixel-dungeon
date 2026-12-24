@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Checagem rápida e reproduzível (sem Maven, roda em qualquer sessão).
+# Checagem rápida e reproduzível (não baixa nada, roda em qualquer sessão).
 # Uso: bash scripts/check.sh            -> checagens rápidas (segundos)
-#      CHECK_FULL=1 bash scripts/check.sh -> também roda os testes Java (precisa de Maven/Gradle liberados;
-#                                            na nuvem do Claude não rodam: o CI faz isso)
+#      CHECK_FULL=1 bash scripts/check.sh -> também roda os testes Java (precisa das bibliotecas já baixadas;
+#                                            o GitHub roda sempre)
 set -u
 cd "$(dirname "$0")/.." || exit 1
 FAIL=0
@@ -39,21 +39,8 @@ for f in .claude/*.json; do
   fi
 done
 
-# 4. Links relativos de docs/notas/README.md e CLAUDE.md existem
-python3 -c '
-import os, re, sys
-bad = 0
-for doc in ["docs/notas/README.md", "CLAUDE.md", "docs/README.md"]:
-    if not os.path.exists(doc):
-        print("FALHA: falta", doc); bad = 1; continue
-    base = os.path.dirname(doc)
-    for link in re.findall(r"\]\(([^)#\s]+)", open(doc, encoding="utf-8").read()):
-        if link.startswith(("http", "mailto:")):
-            continue
-        if not os.path.exists(os.path.normpath(os.path.join(base, link))):
-            print("FALHA: link quebrado em", doc, "->", link); bad = 1
-sys.exit(bad)
-' && ok "links de CLAUDE.md e docs/notas" || fail "link quebrado nas notas"
+# 4. Links de todas as páginas .md e índice de james/
+SAIDA=$(python3 tools/docs_check.py) && ok "documentação ($SAIDA)" || { echo "$SAIDA"; fail "documentação com link quebrado ou arquivo fora do índice"; }
 
 # 4b. O robô de testes sabe dizer como cada partida terminou
 SAIDA=$(python3 tools/jogador_situacao.py --teste) && ok "relatório do robô ($SAIDA)" || { echo "$SAIDA"; fail "o relatório do robô não reconhece algum tipo de falha"; }
