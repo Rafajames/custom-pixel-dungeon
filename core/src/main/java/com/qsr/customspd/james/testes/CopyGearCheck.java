@@ -28,6 +28,7 @@ import com.qsr.customspd.items.wands.WandOfRegrowth;
 import com.qsr.customspd.items.weapon.melee.Greatsword;
 import com.qsr.customspd.items.weapon.melee.Longsword;
 import com.qsr.customspd.items.weapon.melee.MagesStaff;
+import com.qsr.customspd.james.ClassEdge;
 import com.qsr.customspd.james.PactCopy;
 import com.qsr.customspd.james.PactGear;
 import com.qsr.customspd.james.Staves;
@@ -217,7 +218,8 @@ public class CopyGearCheck {
 			if (shots < 2) bad += " atirou " + shots + " vez em 3 turnos";
 			if (foe.hits.size() < shots) bad += " tiros sem dano";
 			boolean fire = wand instanceof WandOfFireblast;
-			float lo = (fire ? 4 : wand.min(3)) * 0.8f - 1, hi = (fire ? 8 : wand.max(3)) * 0.8f + 1;
+			//o corte da varinha do Invocador vale antes dos 80% da cópia
+			float lo = ClassEdge.wand(hero, fire ? 4 : wand.min(3)) * 0.8f - 1, hi = ClassEdge.wand(hero, fire ? 8 : wand.max(3)) * 0.8f + 1;
 			//fogo no chão, empurrão e raio somam dano próprio; o tiro nunca passa do máximo
 			if (!foe.hits.isEmpty() && (foe.hits.get(0) < lo || foe.hits.get(0) > hi)) bad += " dano " + foe.hits.get(0) + " fora de " + lo + " a " + hi;
 			if (Dungeon.level.distance(copy.pos, foe.pos) < 3) bad += " foi para perto em vez de atirar";
