@@ -58,6 +58,9 @@ sys.exit(bad)
 # 4b. O robô de testes sabe dizer como cada partida terminou
 SAIDA=$(python3 tools/jogador_situacao.py --teste) && ok "relatório do robô ($SAIDA)" || { echo "$SAIDA"; fail "o relatório do robô não reconhece algum tipo de falha"; }
 
+# 4c. A publicação: cada tipo de falha é barrado e o release nunca fica sem arquivo
+SAIDA=$(python3 tools/publicar.py --teste) && ok "publicação ($SAIDA)" || { echo "$SAIDA"; fail "a publicação deixaria passar uma versão errada ou o release sem arquivo"; }
+
 # 5. Idiomas: texto em inglês no código e tradução em português completa
 SAIDA=$(python3 tools/idiomas.py) && ok "idiomas" || { echo "$SAIDA" | tail -30; fail "textos sem inglês ou sem português (veja docs/notas/idiomas.md)"; }
 

@@ -1,27 +1,42 @@
 name: APK
-# Roda em todo push (qualquer branch): testes + APK de teste guardado no Actions.
-# Só no branch principal (main) o APK é publicado no release `latest`,
-# que é o link que o botão de atualizar do app usa. Não mude o nome do release nem do arquivo.
+# Roda em todo push (qualquer branch): checagens, testes e APK de teste guardado no Actions.
+# Só o branch principal (main) publica no release `latest`, que é o link que o botão de atualizar do app usa.
+# A publicação (job "publicar") só acontece com tudo verde: checagens, testes de regra, APK, versão de PC,
+# teste dos andares do mesmo commit, pacote, assinatura e número da versão. Quem confere é tools/publicar.py.
+# Não mude o nome do release, dos arquivos nem deste workflow (o número da versão é o contador dele).
 on:
   push:
   workflow_dispatch:
+    inputs:
+      motivo:
+        description: "EXCEÇÃO (só no main): publicar sem esperar o teste dos andares. Escreva o motivo. O resto continua obrigatório"
+        required: false
+        default: ""
+      ensaio:
+        description: "Ensaiar a publicação num release separado, que some no fim (não publica nada)"
+        type: boolean
+        required: false
+        default: false
 permissions:
-  contents: write
+  contents: read
 concurrency:
-  group: apk-${{ github.ref }}
-  cancel-in-progress: true
+  # no main uma publicação nunca é interrompida: a próxima espera a vez
+  group: apk-${{ github.ref }}-${{ github.ref == 'refs/heads/main' && 'main' || github.event_name }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+      - name: Textos, links e scripts
+        run: bash scripts/check.sh
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 17
           cache: gradle
       - name: Testes automaticos
-        run: bash gradlew core:test --no-daemon
+        run: bash tools/repete-download.sh "$RUNNER_TEMP/testes.log" bash gradlew core:test --no-daemon
       - uses: actions/upload-artifact@v5
         if: always()
         with:
@@ -30,27 +45,22 @@ jobs:
           if-no-files-found: ignore
       - name: Novidades do app (CHANGELOG dentro do APK)
         run: cp docs/CHANGELOG.md core/src/main/assets/novidades.md
-      - run: bash gradlew android:assembleDebug --no-daemon
+      - name: Montar o APK
+        run: |
+          bash tools/repete-download.sh "$RUNNER_TEMP/apk.log" bash gradlew android:assembleDebug --no-daemon
+          cp android/build/outputs/apk/debug/*.apk pixel-james.apk
+      - name: Conferir pacote e assinatura
+        run: python3 tools/publicar.py conferir pixel-james.apk
       - uses: actions/upload-artifact@v5
         with:
           name: apk
-          path: android/build/outputs/apk/debug/*.apk
+          path: pixel-james.apk
           if-no-files-found: error
-      - name: Publicar atualizacao
-        if: github.ref == 'refs/heads/main'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-        run: |
-          cp android/build/outputs/apk/debug/*.apk pixel-james.apk
-          gh release view latest >/dev/null 2>&1 || gh release create latest --target "$GITHUB_SHA" --title "Pixel Dungeon do James" --notes "build=0"
-          gh release upload latest pixel-james.apk --clobber
-          gh release edit latest --latest --notes "build=$GITHUB_RUN_NUMBER"
 
   # Versão de PC (Windows): pasta com o jogo + Java embutido, abre com dois cliques
   # em "Abyss Pixel Dungeon.exe" (Java completo embutido, sem cortar módulos,
   # para não faltar nada que algum mod use). Roda no main e quando disparada à mão.
-  # Só o main publica pixel-james-windows.zip no release `latest`.
+  # Quem publica é o job "publicar".
   pc:
     if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
     runs-on: windows-latest
@@ -67,7 +77,7 @@ jobs:
       - name: Novidades do jogo (CHANGELOG dentro do jogo)
         run: cp docs/CHANGELOG.md core/src/main/assets/novidades.md
       - name: Montar o jar do PC
-        run: ./gradlew desktop:release --no-daemon
+        run: bash tools/repete-download.sh "$RUNNER_TEMP/pc.log" ./gradlew desktop:release --no-daemon
       - name: Montar o jogo com Java embutido
         run: |
           mkdir -p pc/entrada
@@ -83,9 +93,55 @@ jobs:
           name: pc-windows
           path: pixel-james-windows.zip
           if-no-files-found: error
-      - name: Publicar versão de PC
-        if: github.ref == 'refs/heads/main'
+
+  # Um job só envia os dois arquivos, então um não atrapalha o outro. É o único que pode escrever no repositório.
+  publicar:
+    if: github.ref == 'refs/heads/main' && !inputs.ensaio
+    needs: [build, pc]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      MOTIVO: ${{ inputs.motivo }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v5
+        with:
+          path: prontos
+      - name: Teste dos andares deste commit
+        run: |
+          if [ -n "${MOTIVO// /}" ]; then
+            echo "::warning::EXCEÇÃO: publicado sem esperar o teste dos andares"
+            { echo "### ⚠️ Exceção: sem esperar o teste dos andares"; echo "Pedida por $GITHUB_ACTOR. Motivo:"; echo '```'; printf '%s\n' "$MOTIVO"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          else
+            python3 -u tools/publicar.py esperar-teste "$GITHUB_SHA" "$GITHUB_REF_NAME"
+          fi
+      - name: Conferir e publicar
+        run: python3 -u tools/publicar.py publicar latest prontos/apk/pixel-james.apk prontos/pc-windows/pixel-james-windows.zip
+      - name: Garantir que o jogo continua disponível
+        if: failure() || cancelled()
+        run: python3 -u tools/publicar.py reparar latest
+
+  # Ensaio pelo botão: prova que teste vermelho, pacote errado, assinatura errada e envio que falha são barrados.
+  ensaio:
+    if: inputs.ensaio
+    needs: [build, pc]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v5
+        with:
+          path: prontos
+      - name: Ensaiar
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-        run: gh release upload latest pixel-james-windows.zip --clobber
+        run: bash tools/ensaio_publicacao.sh prontos/apk/pixel-james.apk prontos/pc-windows/pixel-james-windows.zip

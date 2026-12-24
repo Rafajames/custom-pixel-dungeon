@@ -24,11 +24,12 @@ permissions:
   pull-requests: write
 concurrency:
   group: teste-${{ github.ref }}-${{ github.event_name }}
-  cancel-in-progress: true
+  # no main o teste vai até o fim: a publicação espera por ele
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 jobs:
   teste:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v5
         with:
@@ -61,8 +62,8 @@ jobs:
           export JAMES_VITRINE="${{ github.event.inputs.vitrine }}"
           LIMITE=900; [ "$JAMES_VITRINE" = partida ] && LIMITE=1500
           case "$JAMES_VITRINE" in jogador*) LIMITE=960; export JAMES_TEMPO=10;; esac
-          timeout $LIMITE xvfb-run -a -s "-screen 0 1280x800x24" bash gradlew desktop:debug --no-daemon > resultado/log.txt 2>&1 || true
-          tail -40 resultado/log.txt
+          # só repete se o servidor recusar o download das bibliotecas; falha do jogo não repete
+          bash tools/repete-download.sh resultado/log.txt timeout $LIMITE xvfb-run -a -s "-screen 0 1280x800x24" bash gradlew desktop:debug --no-daemon || true
       - name: Guardar resultado no ramo relatorio
         if: github.event_name == 'workflow_dispatch'
         run: |
