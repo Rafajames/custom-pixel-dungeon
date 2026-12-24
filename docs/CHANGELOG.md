@@ -1,5 +1,16 @@
 # Changelog
 
+## Dano pela medida do Shattered
+
+- A força de todos foi medida de novo, agora com os talentos, e comparada com a do Shattered original. No nível 30 os 11 personagens ficam perto do herói mais forte do original.
+- Invocador: o golpe, a varinha, os poderes e o Cavaleiro de Osso causam menos dano. As cópias acompanham.
+- Espectral: os poderes causam menos da metade do dano de antes. O golpe da espada não muda.
+- Lutador: o soco e os poderes causam 38% a menos de dano.
+- Besteiro: os poderes de tiro e a torre causam cerca de 35% a menos. O tiro comum não muda.
+- Caçadora: não ganha mais 1% de dano por nível.
+- Druida: os Espinhos de Lava e o Redemoinho causam 25% a menos, igual ao Cone de Gelo e ao Raio.
+- Dano recebido: o Invocador recebe 30% a mais; Mago, Druida, Besteiro e Caçadora, 20% a mais; Duelista e Ladino, 10% a menos; Guerreiro, 20% a menos. Mago de Batalha e Metamorfa em forma de animal não recebem o aumento. A ficha do personagem mostra.
+
 ## Talentos com escolha
 
 - Cada nível dá 1 ponto de talento, até o fim. O máximo é 50 pontos, contando a Poção de Inspiração Divina. Não dá mais para ter todos os talentos: escolha a sua build.

@@ -184,8 +184,8 @@ public final class ElementalPowers {
 		});
 	}
 
-	static int windLo(Hero hero){ return 25 + 3 * Dungeon.depth + 2 * hero.lvl + 2 * weaponLevel(hero); }
-	static int windHi(Hero hero){ return 45 + 4 * Dungeon.depth + 3 * hero.lvl + 3 * weaponLevel(hero); }
+	static int windLo(Hero hero){ return areaLo(hero); }
+	static int windHi(Hero hero){ return areaHi(hero); }
 
 	/**
 	 * Redemoinho (James 23/12): as ondas saem da Druida em linha reta e machucam cada inimigo por onde passam;
@@ -220,8 +220,8 @@ public final class ElementalPowers {
 	static void spikes(Fists core, Hero hero, int cell){
 		hero.sprite.zap(cell);
 		StaffFx.spikes(hero.sprite.parent, hero.pos, cell, () -> {});
-		int lo = 25 + 3 * Dungeon.depth + 2 * hero.lvl + 2 * weaponLevel(hero);
-		int hi = 45 + 4 * Dungeon.depth + 3 * hero.lvl + 3 * weaponLevel(hero);
+		int lo = areaLo(hero);
+		int hi = areaHi(hero);
 		for (Char ch : Hit.enemiesNear(cell, 1)){
 			if (ch.alignment != Char.Alignment.ENEMY) continue;
 			ch.damage(Random.NormalIntRange(lo, hi), core);

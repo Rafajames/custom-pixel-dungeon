@@ -14,7 +14,10 @@ import com.qsr.customspd.actors.hero.HeroSubClass;
 import com.qsr.customspd.actors.hero.Talent;
 import com.qsr.customspd.actors.mobs.Mob;
 import com.qsr.customspd.actors.mobs.Rat;
+import com.qsr.customspd.items.BrokenSeal;
 import com.qsr.customspd.items.Item;
+import com.qsr.customspd.items.armor.Armor;
+import com.qsr.customspd.items.armor.LeatherArmor;
 import com.qsr.customspd.items.artifacts.HolyTome;
 import com.qsr.customspd.items.wands.Wand;
 import com.qsr.customspd.items.wands.WandOfMagicMissile;
@@ -59,6 +62,9 @@ public class Duelo {
 	public static final boolean ON = "equilibrio".equals(System.getenv("JAMES_VITRINE"));
 
 	private static final int TURNS = 15;
+	/** JAMES_DEFESA=1: os inimigos também batem, e a tabela ganha a vida que o herói perde por turno */
+	private static final boolean DEFENSE = "1".equals(System.getenv("JAMES_DEFESA"));
+	private static long lost = 0;
 	/** cada luta é repetida para a sorte pesar menos (JAMES_VEZES) */
 	private static final int REPS = System.getenv("JAMES_VEZES") == null ? 2 : Integer.parseInt(System.getenv("JAMES_VEZES"));
 	/** nível, força, melhorias da arma, profundidade e andar (mediana do jogador de testes nos andares 20, 70 e 130) */
@@ -99,6 +105,18 @@ public class Duelo {
 	/** JAMES_CLASSE mede só uma classe */
 	private static void build() {
 		all();
+		//com talentos só interessa quem já escolheu a subclasse
+		if (!Builds.NAME.isEmpty()) {
+			add("golpe", HeroClass.ROGUE, HeroSubClass.ASSASSIN);
+			add("golpe", HeroClass.ROGUE, HeroSubClass.FREERUNNER);
+			add("habilidade", HeroClass.DUELIST, HeroSubClass.CHAMPION);
+			add("habilidade", HeroClass.DUELIST, HeroSubClass.MONK);
+			add("arma sagrada", HeroClass.CLERIC, HeroSubClass.PRIEST);
+			add("dragao", HeroClass.ARCHER, HeroSubClass.HUNTER, 37, 31);
+			add("dragao", HeroClass.ARCHER, HeroSubClass.MARKSMAN, 37, 31);
+			add("estilingue", HeroClass.DRUID, ElementalForm.SUBCLASS);
+			for (Style s : STYLES.toArray(new Style[0])) if (s.sub == HeroSubClass.NONE) STYLES.remove(s);
+		}
 		String only = System.getenv("JAMES_CLASSE");
 		if (only != null && !only.isEmpty()) for (Style s : STYLES.toArray(new Style[0])) if (!s.cls.name().equals(only)) STYLES.remove(s);
 	}
@@ -157,7 +175,7 @@ public class Duelo {
 	/** anda até o herói, não bate, não morre e soma o que levou */
 	public static class Target extends Rat {
 		long taken = 0;
-		int dr, def;
+		int dr, def, hit, lo, hi;
 		/** até este instante fica parado longe: quem atira tem o começo da luta à distância */
 		float waitUntil = 0;
 
@@ -178,9 +196,30 @@ public class Duelo {
 					return moveSprite(from, pos);
 				}
 			}
+			if (DEFENSE && paralysed <= 0 && Actor.now() >= waitUntil) strike(hero);
 			spend(TICK);
 			return true;
 		}
+
+		/** bate no mais perto (herói ou aliado dele), como um inimigo comum; só conta o que o herói perde */
+		private void strike(Hero hero) {
+			Char prey = hero.invisible <= 0 && Dungeon.level.adjacent(pos, hero.pos) ? hero : null;
+			for (Mob m : Dungeon.level.mobs.toArray(new Mob[0])) {
+				if (m.alignment != Alignment.ALLY || !m.isAlive() || !Dungeon.level.adjacent(pos, m.pos)) continue;
+				if (prey == null || Random.Int(2) == 0) prey = m;
+			}
+			if (prey == null) return;
+			if (prey == hero) hero.HP = hero.HT;
+			int before = prey.HP + prey.shielding();
+			attack(prey);
+			if (prey == hero) {
+				lost += Math.max(0, before - hero.HP - hero.shielding());
+				hero.HP = hero.HT;
+			}
+		}
+
+		@Override public int attackSkill(Char t) { return hit; }
+		@Override public int damageRoll() { return Random.NormalIntRange(lo, hi); }
 
 		@Override public int defenseSkill(Char enemy) { return paralysed > 0 ? 0 : def; }
 		@Override public int drRoll() { return Random.NormalIntRange(0, dr); }
@@ -196,7 +235,7 @@ public class Duelo {
 	}
 
 	private static final ArrayList<Target> targets = new ArrayList<>();
-	private static final StringBuilder csv = new StringBuilder("classe,subclasse,jeito,nivel,inimigos,dano_por_turno\n");
+	private static final StringBuilder csv = new StringBuilder("classe,subclasse,jeito,nivel,inimigos,dano_por_turno,vida_perdida_por_turno\n");
 	private static int at = -1, frames = 0, actions = 0, part = 0, parts = 1, realDepth;
 	private static boolean fighting = false;
 	private static float start;
@@ -270,7 +309,7 @@ public class Duelo {
 		float dpt = sum / Math.max(1f, Actor.now() - start);
 		String n = String.format(java.util.Locale.ROOT, "%.1f", dpt);
 		AutoTest.log((bad.isEmpty() ? "DUELO " : bad) + s.cls + " " + s.sub + " [" + s.name + "] nivel=" + stage[0] + " inimigos=" + enemies + " dano=" + n + " acoes=" + actions);
-		if (bad.isEmpty()) csv.append(s.cls).append(',').append(s.sub).append(',').append(s.name).append(',').append(stage[0]).append(',').append(enemies).append(',').append(n).append('\n');
+		if (bad.isEmpty()) csv.append(s.cls).append(',').append(s.sub).append(',').append(s.name).append(',').append(stage[0]).append(',').append(enemies).append(',').append(n).append(',').append(String.format(java.util.Locale.ROOT, "%.1f", lost / Math.max(1f, Actor.now() - start))).append('\n');
 		fighting = false;
 		frames = 0;
 		at += parts;
@@ -290,6 +329,13 @@ public class Duelo {
 			if (it instanceof SpiritBow || it instanceof Slingshot || it instanceof HolyTome) it.detachAll(hero.belongings.backpack);
 		}
 		arm(hero, s, stage);
+		String build = Builds.spend(hero);
+		if (!build.isEmpty()) {
+			AutoTest.log("BUILD " + Builds.NAME + " " + s.cls + " " + s.sub + " nivel=" + stage[0] + ": " + build);
+			hero.HT = hero.HP = Math.round((20 + 5 * (stage[0] - 1)) * (1f + 0.05f * hero.pointsInTalent(Talent.LG_LIFE)));
+		}
+		if (DEFENSE) dress(hero, s, stage);
+		lost = 0;
 		targets.clear();
 		int[][] at = {{3, 0}, {3, 1}, {3, -1}};
 		for (int i = 0; i < enemies; i++) {
@@ -298,6 +344,11 @@ public class Duelo {
 			//esquiva de um inimigo comum dessa profundidade, com o aumento por andar (Scaling)
 			t.def = Math.round((5 + stage[3]) * (1 + 0.012f * (stage[4] - 1 - stage[3])));
 			t.dr = stage[3] / 2;
+			//golpe de um inimigo comum dessa profundidade, com o aumento por andar (Scaling)
+			int extra = stage[4] - 1 - stage[3];
+			t.lo = Math.round((1 + stage[3]) * (1 + 0.02f * extra));
+			t.hi = Math.round((5 + stage[3] * 5 / 4) * (1 + 0.02f * extra));
+			t.hit = Math.round((8 + stage[3] * 6 / 5) * (1 + 0.012f * extra));
 			if (ranged(s.cls)) t.waitUntil = Actor.now() + TURNS / 2f;
 			GameScene.add(t);
 			t.HP = t.HT = 1000000;
@@ -310,9 +361,22 @@ public class Duelo {
 		if (s.pet) Servant.raise(new Servant.Companion(), stage[2]);
 		if (s.knight) KnightServant.summon();
 		if (s.copy) PactCopy.create(hero, 1);
-		if (s.sub == HeroSubClass.FLAMELORD) hero.upgradeTalent(Talent.SC_FLAMELORD_2);
+		if (s.sub == HeroSubClass.FLAMELORD && hero.pointsInTalent(Talent.SC_FLAMELORD_2) == 0) hero.upgradeTalent(Talent.SC_FLAMELORD_2);
 		if (s.sub == ElementalForm.SUBCLASS) PowerCheck.form(hero, 0);
 		Dungeon.observe();
+	}
+
+	/** a mesma armadura de couro melhorada para todos (a do robô); o Guerreiro com o selo dele */
+	private static void dress(Hero hero, Style s, int[] stage) throws Exception {
+		Armor armor = new LeatherArmor();
+		armor.identify();
+		for (int i = 0; i < stage[2]; i++) armor.upgrade();
+		if (s.cls == HeroClass.WARRIOR) armor.affixSeal(new BrokenSeal());
+		hero.belongings.armor = armor;
+		armor.activate(hero);
+		java.lang.reflect.Field f = Hero.class.getDeclaredField("defenseSkill");
+		f.setAccessible(true);
+		f.setInt(hero, 4 + stage[0]);
 	}
 
 	/** a precisão sobe 1 por nível, mas só ganhando experiência: aqui vai direto no campo */
@@ -388,7 +452,7 @@ public class Duelo {
 		boolean adjacent = Dungeon.level.adjacent(hero.pos, near.pos);
 		if (GameScene.isCellSelecting()) GameScene.cancelCellSelector();
 		//Berserker: a raiva só sobe apanhando; aqui ele leva 8% da vida por turno
-		if (s.sub == HeroSubClass.BERSERKER && refusedAt != Actor.now()) Buff.affect(hero, Berserk.class).damage(hero.HT * 8 / 100);
+		if (!DEFENSE && s.sub == HeroSubClass.BERSERKER && refusedAt != Actor.now()) Buff.affect(hero, Berserk.class).damage(hero.HT * 8 / 100);
 		if (s.sub == ElementalForm.SUBCLASS) PowerCheck.form(hero, 0);
 
 		if (refusedAt != Actor.now()) {

@@ -372,11 +372,15 @@ public class Fists extends Item {
 		return w instanceof Weapons.CombatGloves ? 2 * Math.max(0, ((Weapons.CombatGloves) w).buffedLvl()) : 0;
 	}
 
+	/** Dreno Vital, com o mesmo corte dos outros poderes do Invocador */
+	static int drainLo(Hero hero){ return Math.round((3 + hero.lvl / 2 + 2 * weaponLevel(hero)) * ClassEdge.punch(hero)); }
+	static int drainHi(Hero hero){ return Math.round((8 + hero.lvl + 3 * weaponLevel(hero)) * ClassEdge.punch(hero)); }
+
 	/** dano do soco desarmado, cresce com o nível, a força e as luvas */
 	public static int punch(Hero hero){
 		int s = might(hero), g = gloves(hero);
 		int dmg = Random.NormalIntRange(2 + hero.lvl + s / 2 + g, 8 + 2 * hero.lvl + s + g);
-		return hero.buff(Aura.class) != null ? Math.round(dmg * ClassEdge.AURA) : dmg;
+		return Math.max(1, Math.round(dmg * ClassEdge.punch(hero) * (hero.buff(Aura.class) != null ? ClassEdge.AURA : 1f)));
 	}
 
 	/** chamado quando um golpe comum do herói acerta */
@@ -469,7 +473,9 @@ public class Fists extends Item {
 		if (hero == null) return Tr.t(INFO[power]);
 		int lvl = hero.lvl, s = might(hero), depth = Dungeon.depth;
 		int lo = 2 + lvl + s / 2 + gloves(hero), hi = 8 + 2 * lvl + s + gloves(hero);
-		if (hero.buff(Aura.class) != null){ lo = Math.round(lo * ClassEdge.AURA); hi = Math.round(hi * ClassEdge.AURA); }
+		float part = ClassEdge.punch(hero) * (hero.buff(Aura.class) != null ? ClassEdge.AURA : 1f);
+		lo = Math.max(1, Math.round(lo * part));
+		hi = Math.max(1, Math.round(hi * part));
 		lo = ClassEdge.power(hero, lo);
 		hi = ClassEdge.power(hero, hi);
 		String now = null;
@@ -491,7 +497,7 @@ public class Fists extends Item {
 			case 22: now = Tr.t("Damage: ") + boost(lvl + 5 + s); break;
 			case 23: now = Tr.t("Damage: weapon damage +") + (5 + s) + Tr.t(" to +") + (10 + lvl + s); break;
 			case 24: now = Tr.t("Healing: ") + (10 + lvl*3); break;
-			case 25: case 34: now = Tr.t("Damage: ") + (power == 34 ? span(lo*2, hi*2) : span(lo, hi)) + Tr.t(" to each one"); break;
+			case 25: case 34: now = Tr.t("Damage: ") + span(lo, hi) + Tr.t(" to each one"); break;
 			case 26: now = Tr.t("Shield: ") + (10 + lvl*2); break;
 			case 31: case 44: now = Tr.t("Damage: ") + shotSpan(hero, power, 2, 1); break;
 			case 35: now = Tr.t("Damage: ") + shotSpan(hero, power, 3, 2) + Tr.t(". Freezes for 6 turns and the next shot doesn't break the ice (extra damage). Those who don't freeze are slowed"); break;
@@ -504,7 +510,7 @@ public class Fists extends Item {
 			case 32: now = Tr.t("Shield: ") + (10 + lvl*2); break;
 			case 33: now = Tr.t("Healing: ") + (10 + lvl*2); break;
 			case KNIGHT: now = Tr.t("Health: ") + KnightServant.health(hero) + Tr.t(". Damage: ") + KnightServant.lo(hero) + Tr.t(" to ") + KnightServant.hi(hero); break;
-			case 28: now = Tr.t("Damage: ") + span(3 + lvl/2 + 2*weaponLevel(hero), 8 + lvl + 3*weaponLevel(hero)); break;
+			case 28: now = Tr.t("Damage: ") + span(drainLo(hero), drainHi(hero)); break;
 			case 29: now = Tr.t("Damage: ") + boost(10 + 2*lvl + 3*weaponLevel(hero)); break;
 		}
 		if (hero.heroClass == HeroClass.ARCHER && now != null && ArcaneBow.tier(hero) >= 5) now += Tr.t(". The farther the enemy, the more damage");
@@ -716,7 +722,7 @@ public class Fists extends Item {
 			Sample.INSTANCE.play(Assets.Sounds.HIT_SLASH);
 			for (Char ch : Dungeon.level.mobs.toArray(new Char[0])){
 				if (ch.alignment != Char.Alignment.ENEMY || !Dungeon.level.heroFOV[ch.pos]) continue;
-				int dmg = punch(hero) * 2;
+				int dmg = punch(hero);
 				Fx.slash(ch.pos, 0x66FF99);
 				ch.damage(dmg, this);
 				total += dmg;
@@ -850,7 +856,7 @@ public class Fists extends Item {
 			hero.sprite.zap(target.pos);
 			hero.sprite.parent.addToFront(new Lightning(target.pos, hero.pos, null));
 			Fx.burst(target.pos, 0x66FF99, 20);
-			int dmg = Random.NormalIntRange(3 + hero.lvl/2 + 2*weaponLevel(hero), 8 + hero.lvl + 3*weaponLevel(hero));
+			int dmg = Random.NormalIntRange(drainLo(hero), drainHi(hero));
 			target.damage(dmg, this);
 			hero.HP = Math.min(hero.HT, hero.HP + dmg / 2);
 			hero.sprite.showStatus(0x00FF00, "+" + dmg / 2);

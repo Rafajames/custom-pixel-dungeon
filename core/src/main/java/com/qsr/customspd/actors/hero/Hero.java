@@ -1545,6 +1545,8 @@ public class Hero extends Char {
 		}
 
 		dmg = (int)Math.ceil(dmg * RingOfTenacity.damageMultiplier( this ));
+		//quem luta de longe ou com invocação aguenta menos; a fome é igual para todos
+		if (!(src instanceof Hunger)) dmg = com.qsr.customspd.james.ClassEdge.taken(this, dmg);
 		//Placas de Bronze do Artífice
 		dmg = com.qsr.customspd.james.Besteiro.armor(this, src, dmg);
 

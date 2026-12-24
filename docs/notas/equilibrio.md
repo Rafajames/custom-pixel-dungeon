@@ -92,3 +92,7 @@
 - **Subiram**: Mago e Ladino +3% por nível, Guerreiro +2%, Caçadora +1% e Tiro Espiritual triplo.
 - O bônus de talentos entrava duas vezes nos tiros do Besteiro e no Contra-Ataque; agora entra uma vez.
 - Os números ficam em `ClassEdge.java`.
+- **Régua nova (24/12, James: "use as métricas do jogo original")**: Shattered v2.1.0, commit 6067d21d do histórico do repo.
+  Com talentos (`JAMES_BUILD=ataque` ou `equilibrada`, `testes/Builds.java`), no nível 30, o mais forte do original bate 43
+  por turno. Antes do ajuste: Invocador 102, Espectral 81, Lutador 75, Besteiro 74, Caçadora 57, os outros 42 a 47. Depois: 41 a 53.
+- **Dano recebido** (`ClassEdge.taken`): `JAMES_DEFESA=1` mede. No original ninguém recebe mais ou menos por classe; é regra do James.

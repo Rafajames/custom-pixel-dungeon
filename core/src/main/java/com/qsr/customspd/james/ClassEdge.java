@@ -2,6 +2,7 @@ package com.qsr.customspd.james;
 
 import com.qsr.customspd.actors.hero.Hero;
 import com.qsr.customspd.actors.hero.HeroClass;
+import com.qsr.customspd.actors.hero.HeroSubClass;
 import com.qsr.customspd.messages.Tr;
 
 /**
@@ -12,10 +13,28 @@ public class ClassEdge {
 
 	/** poderes do Lutador batem metade do soco (o soco comum fica inteiro) */
 	public static final float FIGHTER_POWER = 0.5f;
+	/** golpe e varinha do Invocador: quem luta por ele são os aliados (James, 24/12) */
+	public static final float SUMMONER_BLOW = 0.75f;
+	/** Cavaleiro de Osso: 30% do que batia */
+	public static final float KNIGHT = 0.3f;
+
+	/** quanto vale o soco de cada um: no Lutador é o golpe comum e os poderes; nos outros, só os poderes */
+	public static float punch(Hero hero) {
+		return hero.heroClass == null ? 1f : punch(hero.heroClass);
+	}
+
+	public static float punch(HeroClass cls) {
+		switch (cls) {
+			case FIGHTER: return 0.62f;
+			case SPECTRAL: return 0.45f;
+			case SUMMONER: return 0.55f;
+			default: return 1f;
+		}
+	}
 	/** Aura de Batalha: +25% nos golpes */
 	public static final float AURA = 1.25f;
-	/** tiros de poder do Besteiro e a torre batem 55% do virote comum */
-	public static final float BOLT_POWER = 0.55f;
+	/** tiros de poder do Besteiro e a torre batem 35% do virote comum */
+	public static final float BOLT_POWER = 0.35f;
 	/** aliados que o Necromante mantém ao mesmo tempo: esqueletos, Cavaleiro, cópia e companheiro do Sino juntos */
 	public static final int NECRO_ALLIES = 3;
 
@@ -27,7 +46,6 @@ public class ClassEdge {
 		switch (cls) {
 			case MAGE: case ROGUE: return 3;
 			case WARRIOR: return 2;
-			case HUNTRESS: return 1;
 			default: return 0;
 		}
 	}
@@ -35,13 +53,14 @@ public class ClassEdge {
 	/** dano de um golpe, flecha ou varinha com o bônus da classe */
 	public static int damage(Hero hero, int dmg) {
 		if (hero == null || hero.heroClass == null) return dmg;
+		if (hero.heroClass == HeroClass.SUMMONER) return Math.round(dmg * SUMMONER_BLOW);
 		int percent = percentPerLevel(hero.heroClass) * hero.lvl;
 		return percent == 0 ? dmg : Math.round(dmg * (100 + percent) / 100f);
 	}
 
-	/** varinhas: só o Mago leva o bônus nelas */
+	/** varinhas: só o Mago leva o bônus nelas, e o Invocador o corte */
 	public static int wand(Hero hero, int dmg) {
-		return hero != null && hero.heroClass == HeroClass.MAGE ? damage(hero, dmg) : dmg;
+		return hero != null && (hero.heroClass == HeroClass.MAGE || hero.heroClass == HeroClass.SUMMONER) ? damage(hero, dmg) : dmg;
 	}
 
 	/** base do dano dos poderes que usam o soco: só o Lutador bate menos neles do que no soco comum */
@@ -51,6 +70,35 @@ public class ClassEdge {
 
 	static int power(Hero hero, int punch) {
 		return hero.heroClass == HeroClass.FIGHTER ? Math.max(1, Math.round(punch * FIGHTER_POWER)) : punch;
+	}
+
+	/**
+	 * Quanto do dano o herói recebe, em % (James, 24/12): quem luta com invocação ou de longe aguenta menos, quem luta
+	 * de perto aguenta mais. Lutador e Espectral ficam em 100 porque já são os que mais batem de perto.
+	 */
+	private static int takenPercent(HeroClass cls) {
+		switch (cls) {
+			case SUMMONER: return 130;
+			case MAGE: case HUNTRESS: case ARCHER: case DRUID: return 120;
+			case DUELIST: case ROGUE: return 90;
+			case WARRIOR: return 80;
+			default: return 100;
+		}
+	}
+
+	/** dano que o herói recebe; Mago de Batalha e Metamorfa em forma de animal lutam de perto e não levam o aumento */
+	public static int taken(Hero hero, int dmg) {
+		if (hero.heroClass == null || dmg <= 0) return dmg;
+		if (hero.subClass == HeroSubClass.BATTLEMAGE || MetaForm.current(hero) >= 0) return dmg;
+		return Math.max(1, Math.round(dmg * takenPercent(hero.heroClass) / 100f));
+	}
+
+	/** linha do dano recebido na descrição da classe */
+	public static String aboutTaken(HeroClass cls) {
+		int percent = takenPercent(cls) - 100;
+		if (percent == 0) return "";
+		return "\n\n" + (percent > 0 ? Tr.t("Fights from a distance: takes _+") + percent + Tr.t("%_ damage.")
+				: Tr.t("Fights up close: takes _") + percent + Tr.t("%_ damage."));
 	}
 
 	/** linha para a descrição da classe; vazia em quem não tem bônus */

@@ -92,9 +92,11 @@ class PowerCheck {
 	/** soco no nível 50 com força 10, sem luvas; besta comum no nível 50 (11 a 26, mais 0 a 4 da força que sobra) */
 	private static final int PLO = 52, PHI = 108, BLO = 11, BHI = 30;
 	/** os poderes do Lutador batem uma parte do soco, e os tiros de poder uma parte do virote (24/12, ClassEdge) */
-	private static final float FP = ClassEdge.FIGHTER_POWER, BP = ClassEdge.BOLT_POWER;
+	private static final float GLOVE = ClassEdge.punch(HeroClass.FIGHTER), FP = ClassEdge.FIGHTER_POWER * GLOVE, BP = ClassEdge.BOLT_POWER;
 	/** o Necromante bate 25% mais forte com os poderes; a cura é contada antes desse aumento */
 	private static final float NECRO = 1.25f;
+	/** poderes do Espectral e do Invocador: parte do soco */
+	private static final float SP = ClassEdge.punch(HeroClass.SPECTRAL), SU = ClassEdge.punch(HeroClass.SUMMONER);
 
 	// ---------- os inimigos de mentira ----------
 
@@ -200,7 +202,7 @@ class PowerCheck {
 			String bad = lasts(h, Fists.Aura.class, 15) + lasts(h, Adrenaline.class, 15);
 			ArrayList<Integer> punches = new ArrayList<>();
 			for (int i = 0; i < 400; i++) punches.add(Fists.punch(h));
-			return bad + mean(punches, PLO * 1.25f, PHI * 1.25f);
+			return bad + mean(punches, PLO * 1.25f * GLOVE, PHI * 1.25f * GLOVE);
 		});
 
 		//Besteiro (custo 0 na tabela gasta 1: decisão do James de 23/12)
@@ -229,15 +231,15 @@ class PowerCheck {
 		add(48, a, HeroSubClass.HUNTER, 40).aim(2).also(h -> h.buff(Besteiro.Turret.class) == null ? " semTorre" : "");
 
 		//Espectral
-		add(5, s, none, 30).at(5, 0).aim(5).punch(2)
+		add(5, s, none, 30).at(5, 0).aim(5).punch(2 * SP)
 				.also(h -> Dungeon.level.adjacent(h.pos, dummies.get(0).pos) ? "" : " naoChegouAoLado");
-		add(7, s, none, 50).at(3, 0, 5, 1).safe(4, 2).aim(3).punch(1.5f);
-		add(39, s, none, 30).at(1, 0).safe(1, 1).punch(1.5f).buff(Terror.class, 8);
+		add(7, s, none, 50).at(3, 0, 5, 1).safe(4, 2).aim(3).punch(1.5f * SP);
+		add(39, s, none, 30).at(1, 0).safe(1, 1).punch(1.5f * SP).buff(Terror.class, 8);
 		add(40, s, none, 40).also(h -> allies(SpectralDouble.class, 1, 15 + 3 * LEVEL));
 
 		//Invocador e as duas subclasses
 		add(9, m, none, 40).also(h -> allies(PactCopy.class, 1, HT / 2));
-		add(4, m, none, 40).at(1, 0, 2, 1).safe(3, 0).punch(1.5f).also(h -> moved(1, 2));
+		add(4, m, none, 40).at(1, 0, 2, 1).safe(3, 0).punch(1.5f * SU).also(h -> moved(1, 2));
 		add(33, m, none, 40).before(h -> {
 			Servant hurt = new Servant();
 			Servant.raise(hurt, 0);
@@ -253,13 +255,13 @@ class PowerCheck {
 			for (int i = 0; i < 3; i++) Servant.raise(new Servant(), 0);
 		}).also(h -> allies(KnightServant.class, 1, 30 + 5 * LEVEL)
 				+ (Servant.count(Servant.class) == 2 && Servant.full() ? "" : " esqueletos=" + Servant.count(Servant.class)));
-		add(28, m, HeroSubClass.NECROMANCER, 25).at(3, 0).safe(3, 1).aim(3).dmg((3 + LEVEL / 2) * NECRO, (8 + LEVEL) * NECRO, 1)
+		add(28, m, HeroSubClass.NECROMANCER, 25).at(3, 0).safe(3, 1).aim(3).dmg((3 + LEVEL / 2) * SU * NECRO, (8 + LEVEL) * SU * NECRO, 1)
 				.also(h -> healed(h, Math.round(total() / NECRO / 2)));
 		add(30, m, HeroSubClass.NECROMANCER, 30).at(3, 0, 4, 1).safe(5, 0).aim(3).buff(Weakness.class, 10)
 				.also(h -> lasts(dummies.get(1), Vulnerable.class, 10) + (dummies.get(2).buff(Weakness.class) == null ? "" : " longeDemais"));
 		add(29, m, HeroSubClass.NECROMANCER, 40).at(1, 0, 1, 1).safe(5, 0).before(h -> Servant.raise(new Servant(), 0))
 				.fixed(Math.round((10 + 2 * LEVEL) * NECRO)).also(h -> first(Servant.class) == null ? "" : " esqueletoFicou");
-		add(34, m, HeroSubClass.NECROMANCER, 60).at(2, 0, 5, 2).punch(2 * NECRO).also(h -> healed(h, Math.round(total() / NECRO / 4)));
+		add(34, m, HeroSubClass.NECROMANCER, 60).at(2, 0, 5, 2).punch(SU * NECRO).also(h -> healed(h, Math.round(total() / NECRO / 4)));
 		add(Fists.SWAP, m, HeroSubClass.DOPPELGANGER, 15).before(h -> {
 			PactCopy.create(h, 1);
 			swapTo = first(PactCopy.class).pos;
@@ -284,9 +286,9 @@ class PowerCheck {
 		add(12, d, ElementalForm.SUBCLASS, 50).at(4, 0, 5, 1).safe(6, 0).aim(4).fixed(22 + LEVEL);
 		//os quatro especiais: dano com o andar 1, nível 50 e sem arma
 		int lo = 28 + 2 * LEVEL, hi = 49 + 3 * LEVEL;
-		add(Fists.LAVA, d, ElementalForm.SUBCLASS, 100).before(h -> form(h, 0)).at(4, 0, 5, 1).safe(6, 0).aim(4).dmg(lo, hi, 1);
+		add(Fists.LAVA, d, ElementalForm.SUBCLASS, 100).before(h -> form(h, 0)).at(4, 0, 5, 1).safe(6, 0).aim(4).dmg(lo * .75f, hi * .75f, 1);
 		add(Fists.ICE, d, ElementalForm.SUBCLASS, 100).before(h -> form(h, 1)).at(2, 0, 4, 0).safe(-1, 0).aim(4).dmg(lo * .75f, hi * .75f, 1).buff(Frost.class, 6);
-		add(Fists.WIND, d, ElementalForm.SUBCLASS, 100).before(h -> form(h, 2)).at(2, 0, 5, 1).safe(7, 0).aim(4).dmg(lo, hi, 1);
+		add(Fists.WIND, d, ElementalForm.SUBCLASS, 100).before(h -> form(h, 2)).at(2, 0, 5, 1).safe(7, 0).aim(4).dmg(lo * .75f, hi * .75f, 1);
 		add(Fists.BOLT, d, ElementalForm.SUBCLASS, 100).before(h -> form(h, 3)).at(4, 0, 6, 0).safe(8, 0).aim(4).dmg(lo * .75f, hi * .75f, 1).buff(Paralysis.class, 3)
 				.also(h -> shocked ? "" : " chaoSemRaio");
 

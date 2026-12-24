@@ -137,6 +137,7 @@ public class PactCopy extends DirectableAlly {
 		//bate com a arma que achou ou, sem ela, com a do herói
 		Hero h = hero();
 		int dmg = weapon != null ? weapon.damageRoll(this) : h.belongings.weapon() != null ? h.belongings.weapon().damageRoll(this) : h.damageRoll();
+		if (h.belongings.weapon() != null || weapon != null) dmg = ClassEdge.damage(h, dmg); //mesmo corte do golpe do Invocador
 		return Math.max(1, Math.round(dmg * ClassEdge.COPY));
 	}
 

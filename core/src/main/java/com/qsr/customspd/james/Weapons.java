@@ -165,7 +165,7 @@ public class Weapons {
 	public static class CombatGloves extends Base {
 		{ image = GeneralAsset.JAMES_GLOVES; hitSound = Assets.Sounds.HIT; }
 		String label() { return Tr.t("Combat Gloves"); }
-		String text()  { return Tr.t("They strengthen the Fighter's punches. Each level adds 2 damage to every punch; the powers get part of it."); }
+		String text()  { return Tr.t("They strengthen the Fighter's punches. Each level makes every punch stronger; the powers get part of it."); }
 		int color()    { return 0xFF6644; }
 		@Override public ItemSprite.Glowing glowing() { return null; }
 		//o soco do Lutador já usa a força (Fists.might)

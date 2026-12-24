@@ -202,6 +202,7 @@ Não mudam a partida. Nota: [publicacao-ci.md](publicacao-ci.md). As prévias ro
 | `testes/CopyCheck` | Entrega de itens da Cópia do Pacto |
 | `testes/Balance` | Tabela de equilíbrio |
 | `testes/Bancada` | Mede cada arma, armadura e varinha |
+| `testes/Builds` | Talentos de cada build usada pelo Duelo |
 | `testes/Duelo` | Compara a força dos 11 personagens em lutas de verdade. Vitrine `equilibrio` (`duelo.csv`) |
 | `testes/Explorador` | Robô que joga de verdade (`jogador.yml`). Vitrine `jogador:CLASSE` |
 | `testes/Partida` | Simulação dos 137 andares. Vitrine `partida` |

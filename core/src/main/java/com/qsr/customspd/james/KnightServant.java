@@ -17,12 +17,14 @@ public class KnightServant extends Servant {
 	@Override public String name() { return Tr.t("Bone Knight"); }
 	@Override public String description() { return Tr.t("A knight of bone, raised from the ground to fight for you."); }
 	@Override public int attackSkill(Char target) { return 12 + 3 * power; }
-	@Override public int damageRoll() { return Random.NormalIntRange(2 + power / 2, 5 + power); }
+	@Override public int damageRoll() { return Random.NormalIntRange(lo(power), hi(power)); }
 
 	//força: nível do herói e da arma, como nos outros servos
 	static int health(Hero hero) { return 30 + 5 * strength(); }
-	static int lo(Hero hero) { return 2 + strength() / 2; }
-	static int hi(Hero hero) { return 5 + strength(); }
+	static int lo(Hero hero) { return lo(strength()); }
+	private static int lo(int power) { return Math.round((2 + power / 2) * ClassEdge.KNIGHT); }
+	static int hi(Hero hero) { return hi(strength()); }
+	private static int hi(int power) { return Math.round((5 + power) * ClassEdge.KNIGHT); }
 
 	/** põe o cavaleiro na casa; quem chama toca o SoulFx */
 	public static KnightServant summon(int cell) {
