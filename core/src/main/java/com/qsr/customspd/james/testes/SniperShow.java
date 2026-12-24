@@ -20,9 +20,9 @@ import java.util.Arrays;
 public class SniperShow {
 
 	public static final boolean ON = "atiradora".equals(System.getenv("JAMES_VITRINE"));
-	private static final Weapon.Augment[] KIND = {Weapon.Augment.NONE, Weapon.Augment.SPEED, Weapon.Augment.DAMAGE, Weapon.Augment.NONE};
-	private static final int[][] TARGET = {{6, 0}, {6, 0}, {8, 0}, {6, -2}};
-	private static final int COMMON = 10, SPECIAL = 40, LENGTH = 100, HP = 5000;
+	private static final Weapon.Augment[] KIND = {Weapon.Augment.NONE, Weapon.Augment.SPEED, Weapon.Augment.DAMAGE, Weapon.Augment.NONE, Weapon.Augment.NONE};
+	private static final int[][] TARGET = {{6, 0}, {6, 0}, {8, 0}, {6, -2}, {-6, 0}};
+	private static final int COMMON = 10, SPECIAL = 40, LENGTH = 125, HP = 5000;
 	private static int scene = 0, frame = 0, before;
 	private static Rat rat;
 
@@ -60,12 +60,13 @@ public class SniperShow {
 					GameScene.updateMap(c);
 				}
 			}
-			hero.pos = Vitrine.cell(Vitrine.x0, row);
+			int from = Vitrine.x0 + (TARGET[scene][0] < 0 ? 7 : 0);
+			hero.pos = Vitrine.cell(from, row);
 			hero.sprite.place(hero.pos);
 			hero.subClass = HeroSubClass.SNIPER;
 			hero.lvl = 20;
 			bow.augment = KIND[scene];
-			rat = Vitrine.rat(Vitrine.cell(Vitrine.x0 + TARGET[scene][0], row + TARGET[scene][1]));
+			rat = Vitrine.rat(Vitrine.cell(from + TARGET[scene][0], row + TARGET[scene][1]));
 			rat.HP = rat.HT = HP;
 			hero.sprite.turnTo(hero.pos, rat.pos);
 			hero.sprite.idle();

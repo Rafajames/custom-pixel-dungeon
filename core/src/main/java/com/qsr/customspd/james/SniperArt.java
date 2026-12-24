@@ -5,21 +5,20 @@ import java.util.Arrays;
 import java.util.Random;
 
 /**
- * Desenho da flecha de energia do especial da Atiradora (Caçadora), ponto a ponto, inspirada no vídeo do James (23/12):
- * ponta clara em folha, haste fina e um fio de luz dando a volta nela, do creme e dourado (na ponta) ao azul (na cauda).
+ * Desenho do Tiro Espiritual da Atiradora (Caçadora), ponto a ponto, seguindo a arte do Gemini que o James trouxe (23/12):
+ * flecha de energia com penas, riscos de velocidade, estrela no impacto, anel de runas e faíscas que somem.
  * Só faz a conta das cores: serve para qualquer direção sem girar imagem, e o pixel fica sempre reto.
  */
 class SniperArt {
 
 	/** tamanho da flecha, da ponta ao fim da cauda, em pixels do jogo */
 	static final float LENGTH = 30;
-	/** tamanho da ponta */
-	private static final float HEAD = 8;
+	/** só a flecha, sem os riscos de velocidade */
+	private static final float BODY = 19, HEAD = 6;
 	/** folga em volta do caminho: a onda e as faíscas */
-	static final int MARGIN = 14;
+	static final int MARGIN = 18;
 
-	private static final int WHITE = 0xFFFFFF, CREAM = 0xFFF6D0, GOLD = 0xFFE9A0,
-			PALE = 0xA0F8F0, CYAN = 0x48D8F8, SKY = 0x30A8E8, BLUE = 0x2C7CD0, DEEP = 0x1C50B0;
+	static final int WHITE = 0xF4FFFD, PALE = 0xB4FFF6, CYAN = 0x62EAE2, SKY = 0x35B4B8, BLUE = 0x1F7F8A, DEEP = 0x155560;
 
 	private static class Spark {
 		float x, y, vx, vy, life;
@@ -64,7 +63,7 @@ class SniperArt {
 				if (a < from || a > to) continue;
 				float s = dx * nx + dy * ny;
 				if (Math.abs(s) > 5) continue;
-				int c = color(tip - a, s, time);
+				int c = color(tip - a, s, tip, (int) (time * 24));
 				if (c >= 0) px[x + y * w] = (c << 8) | 0xFF;
 			}
 		}
@@ -72,50 +71,71 @@ class SniperArt {
 		sparks(tip, dt);
 	}
 
-	/** clarão curto no alvo: estrela de quatro pontas que encolhe */
+	/** batida: estrela de oito pontas, depois o anel de runas que abre e se desfaz */
 	private void star(float t) {
-		int r = t < 0.05f ? 3 : t < 0.1f ? 5 : t < 0.15f ? 3 : t < 0.2f ? 1 : -1;
 		int cx = (int) Math.floor(sx + ux * len), cy = (int) Math.floor(sy + uy * len);
-		for (int y = -r; y <= r; y++) for (int x = -r; x <= r; x++) {
-			int d = Math.abs(x) + Math.abs(y);
-			if (x != 0 && y != 0 && (d > 2 || r < 3)) continue;
-			int px = cx + x, py = cy + y;
-			if (px >= 0 && py >= 0 && px < w && py < h)
-				this.px[px + py * w] = ((d < 2 ? WHITE : d < 4 ? PALE : CYAN) << 8) | 0xFF;
+		if (t < 0.14f) {
+			int r = t < 0.04f ? 5 : t < 0.1f ? 9 : 6;
+			for (int y = -r; y <= r; y++) for (int x = -r; x <= r; x++) {
+				int ax = Math.abs(x), ay = Math.abs(y), d = Math.max(ax, ay);
+				boolean ray = x == 0 || y == 0 || (ax == ay && d <= r * 0.6f) || ax + ay < 4;
+				if (ray) dot(cx + x, cy + y, d < 3 ? WHITE : d < r * 0.6f ? PALE : CYAN);
+			}
 		}
+		if (t > 0.08f && t < 0.4f) {
+			float k = (t - 0.08f) / 0.32f, r = 5 + 6 * (float) Math.sqrt(k);
+			int m = (int) r + 3;
+			for (int y = -m; y <= m; y++) for (int x = -m; x <= m; x++) {
+				float d = (float) Math.sqrt(x * x + y * y);
+				//no fim o anel vai se abrindo em pedaços
+				if (Math.abs(d - r) < 0.55f && noise(x, y, 3) >= (k - 0.45f) * 180) dot(cx + x, cy + y, k < 0.4f ? PALE : k < 0.7f ? CYAN : SKY);
+			}
+			//quatro runas pequenas por dentro e quatro raios curtos por fora
+			if (k < 0.75f) for (int i = 0; i < 4; i++) {
+				int qx = i == 0 || i == 3 ? 1 : -1, qy = i < 2 ? 1 : -1, o = Math.round((r - 3) * 0.7f);
+				for (int j = 0; j < 4; j++) dot(cx + qx * o + RUNES[i][j][0], cy + qy * o + RUNES[i][j][1], k < 0.4f ? WHITE : CYAN);
+				for (int j = 2; j < 4; j++) dot(cx + (i % 2 == 0 ? (i - 1) * (int) (r + j) : 0), cy + (i % 2 == 0 ? 0 : (i - 2) * (int) (r + j)), SKY);
+			}
+		}
+	}
+
+	private static final int[][][] RUNES = {{{0, -1}, {0, 0}, {0, 1}, {1, 0}}, {{-1, -1}, {0, 0}, {1, -1}, {0, 1}},
+			{{-1, 1}, {0, 0}, {1, 1}, {0, -1}}, {{0, -1}, {0, 0}, {0, 1}, {-1, 1}}};
+
+	private void dot(int x, int y, int color) {
+		if (x >= 0 && y >= 0 && x < w && y < h) px[x + y * w] = (color << 8) | 0xFF;
 	}
 
 	/** cor do ponto a `b` pixels atrás da ponta e `s` para o lado da luz; -1 = vazio */
-	private static int color(float b, float s, float time) {
-		int head = head(b, s);
-		if (head >= 0) return head;
-		if (b < HEAD - 2) return -1;
-
-		float k = Math.max(0, b - HEAD) / (LENGTH - HEAD); //0 junto da ponta, 1 no fim da cauda
-		//um fio de luz dá a volta na haste: na frente é claro e grosso, atrás é escuro, fino e a haste o cobre
-		float open = 3.4f * Math.min(1f, k * 4f) * Math.min(1f, (1 - k) * 2.5f);
-		float turn = b * 0.38f - time * 18f, slant = open * 0.38f * (float) Math.cos(turn);
-		float d = (s - open * (float) Math.sin(turn)) / (float) Math.sqrt(1 + slant * slant);
-		boolean front = Math.cos(turn) > -0.25f;
-		if (front && open > 0.8f) {
-			if (Math.abs(d) < 0.55f) return k < 0.4f ? CREAM : k < 0.7f ? PALE : CYAN;
-			if (d < 0 && d > -1.5f) return k < 0.4f ? CYAN : k < 0.7f ? SKY : BLUE;
+	private static int color(float b, float s, float tip, int tick) {
+		int row = Math.round(s), side = Math.abs(row);
+		//ponta de flecha com farpas
+		if (b < HEAD + 1.5f) {
+			float half = b * 0.55f;
+			if (side <= half && !(b > HEAD - 1 && side > 0 && side < (b - HEAD + 1) * 1.6f)) return side == 0 || b < 3 ? WHITE : side >= half - 1 ? CYAN : PALE;
 		}
-		//haste fina e inteira, do dourado ao azul
-		if (Math.abs(s) < 0.55f) return k < 0.3f ? GOLD : k < 0.5f ? PALE : k < 0.7f ? CYAN : k < 0.88f ? SKY : BLUE;
-		if (!front && open > 0.8f && Math.abs(d) < 0.6f) return k < 0.6f ? BLUE : DEEP;
+		//haste
+		if (row == 0 && b < BODY) return b < 10 ? WHITE : PALE;
+		//penas inclinadas para trás
+		if (b > BODY - 6 && b < BODY + 2 && side > 0 && side < 4) {
+			int slot = (int) (b - side - (BODY - 6));
+			if (slot >= 0 && slot < 5 && slot % 2 == 0) return side == 3 ? SKY : CYAN;
+		}
+		//riscos de velocidade: só depois que a flecha embala; fios soltos, com vão entre eles
+		float speed = Math.min(1f, Math.max(0, (tip - 24) / 24f));
+		if (speed > 0 && side <= 4 && side % 2 == 0) {
+			int seed = noise(row, 7, tick / 3);
+			float start = side == 0 ? BODY : side == 2 ? BODY + 1 : 9 + seed % 4;
+			float end = start + speed * (side == 0 ? 11 : side == 2 ? 3 + seed % 6 : 7 + seed % 6);
+			if (b > start && b < end) return b > start + (end - start) * 0.55f ? BLUE : side == 0 ? CYAN : SKY;
+		}
 		return -1;
 	}
 
-	/** ponta de flecha com farpas curtas: miolo branco, creme no lado da luz, sombra azul embaixo */
-	private static int head(float b, float s) {
-		if (b > HEAD + 1.5f) return -1;
-		float side = Math.abs(s), half = 0.55f + b * 0.44f;
-		if (side > half) return -1;
-		if (b > HEAD - 2 && side < (b - HEAD + 2) * 1.25f) return -1; //o recorte entre as farpas
-		if (b < 2 || side < 0.55f) return WHITE;
-		if (half - side < 0.9f) return s > 0 ? PALE : BLUE;
-		return s > 0 ? CREAM : CYAN;
+	static int noise(int x, int y, int tick) {
+		int n = x * 374761393 + y * 668265263 + tick * 1274126177;
+		n = (n ^ (n >>> 13)) * 1103515245;
+		return ((n ^ (n >>> 16)) & 0x7FFFFFFF) % 100;
 	}
 
 	/** poucas faíscas soltas, douradas e azuis, como no vídeo */
@@ -143,18 +163,18 @@ class SniperArt {
 		p.y = sy + uy * a + ny * side * 3;
 		p.vx = nx * side * speed + ux * 20;
 		p.vy = ny * side * speed + uy * 20;
-		p.life = 0.12f + rnd.nextFloat() * 0.15f;
-		p.color = rnd.nextInt(3) == 0 ? CYAN : GOLD;
+		p.life = (landed >= 0 ? 0.25f : 0.12f) + rnd.nextFloat() * 0.2f;
+		p.color = rnd.nextInt(3) == 0 ? PALE : CYAN;
 		sparks.add(p);
 	}
 
 	/** batida no alvo: algumas faíscas para os lados */
 	void burst() {
 		landed = 0;
-		for (int i = 0; i < 6; i++) spark(len - rnd.nextFloat() * 4, 20 + rnd.nextFloat() * 25);
+		for (int i = 0; i < 9; i++) spark(len - rnd.nextFloat() * 4, 15 + rnd.nextFloat() * 25);
 	}
 
 	boolean done(float tip) {
-		return tip - LENGTH > len && sparks.isEmpty();
+		return landed > 0.42f && tip - LENGTH > len && sparks.isEmpty();
 	}
 }

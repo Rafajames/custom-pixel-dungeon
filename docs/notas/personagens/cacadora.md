@@ -1,11 +1,16 @@
 # Caçadora (Huntress)
 
 ## Em prévia (23/12, branch `claude/project-thread-5kgllc`)
-- **Flecha de energia no especial da Atiradora** (Marca do Atirador), inspirada num vídeo do James (só referência): ponta
-  clara, haste fina e fio de luz azul dando a volta. A 1ª versão ficou grande: ele pediu menor e mais bonita (v2, 30 px). Vale para os três especiais (o tipo muda com o ajuste do arco);
-  o tiro comum não muda. Só visual: dano, acerto e turno são os de antes.
-- `SniperArt.java` desenha, `SniperFx.java` acompanha a flecha comum, que voa escondida (`MissileSprite`).
-- Prévia: `vitrine=atiradora` (`SniperShow.java`).
+- **Tiro Espiritual** = visual novo do especial da Atiradora (Marca do Atirador), seguindo a arte do Gemini que o James
+  trouxe: puxa o arco, junta energia, o contorno dela acende, solta a flecha com riscos de velocidade; no alvo, estrela,
+  anel de runas e faíscas. Vale para tiro rápido, rajada (carrega uma vez) e tiro preciso. O tiro comum não muda.
+- Só visual: dano, acerto e turnos são os de antes (a carga leva 0,6 s na tela).
+- O arco só aparece no especial; fora dele ela segue sem arma na mão.
+- `SpiritCharge.java` (arco e carga), `SniperArt.java`/`SniperFx.java` (flecha e impacto, por cima da flecha comum
+  escondida em `MissileSprite`). Prévia: `vitrine=atiradora` (`SniperShow.java`).
+
+## Preferências do James
+- Ataque pequeno, não grande. A arte do Gemini é adaptada ao tamanho do jogo, não reduzida direto (vira borrão).
 
 ## Falta
 - Ok do James para publicar.
