@@ -1,8 +1,8 @@
 # Implementação da segunda auditoria: registro oficial
 
-Atualizado na Conversa 07 (24/12/2026, horário de Manaus). Toda conversa lê este arquivo no começo e o atualiza no fim.
+Atualizado na Conversa 08 (24/12/2026, horário de Manaus). Toda conversa lê este arquivo no começo e o atualiza no fim.
 
-**Situação em uma linha:** A1 a A6, B1, C1, D1 e E1 prontas; a B2 espera um clique do James; falta o teste geral e o celular dele. Próxima: Conversa 08 (A7, C2, C3 e C4, só avaliar).
+**Situação em uma linha:** plano terminado. A1 a A7, B1, C1, D1 e E1 prontas; C2 dispensada; C3 e C4 prontas num branch, esperando o ok do James; a B2 espera um clique dele. Falta o teste geral (seção 13).
 
 ## 1. Objetivo geral
 
@@ -53,7 +53,7 @@ em passos pequenos, com teste antes e depois.
 | 05 | B1 Publicar só com tudo verde; B2 Proteger o `main` | A5. B2 só depois de B1 validada | **B1 pronta e ensaiada. B2 preparada, falta ligar** |
 | 06 | C1 Documentação e índice | Melhor depois de B1, para descrever a trava real | **Pronta e aprovada para o `main`** |
 | 07 | D1 Dois talentos; E1 Textos e opções | A6 | **Prontas.** Fotos de antes e depois entregues ao James |
-| 08 | A7, C2, C3, C4 (avaliar cada uma) | A7: A1 e A2. C2: A6. C4: C3 | **Próxima** |
+| 08 | A7, C2, C3, C4 (avaliar cada uma) | A7: A1 e A2. C2: A6. C4: C3 | **Avaliadas.** A7 feita. C2 dispensada. C3 e C4 no branch, sem ok ainda |
 | 09 | B3 Chave de assinatura | | **Cancelada** pelo James em 23/12: a chave atual fica |
 
 Se a Conversa 04 crescer, separar: primeiro A5, depois A6 com um assunto por branch.
@@ -90,6 +90,7 @@ Se a Conversa 04 crescer, separar: primeiro A5, depois A6 com um assunto por bra
 | 05 | `claude/project-thread-co70gi`, a partir do `main` | Só automação: `apk.yml`, `teste.yml`, `tools/publicar.py`, `tools/repete-download.sh` e `tools/ensaio_publicacao.sh` (novos), `tools/ciclo.sh`, `scripts/check.sh`, `docs/protecao-main.json` | "B1: ..." |
 | 06 | `claude/project-thread-a4ehcr`, a partir do `main` | Só documentos e checagem: `regras-tecnicas.md`, `indice-james.md` e `tools/docs_check.py` (novos), `scripts/check.sh`, `tools/novo-item.py`, páginas corrigidas | "C1: ..." |
 | 07 | `claude/project-thread-ql24nt`, a partir do `main` | D1: `Talent.java`, `TalentTierTest.kt` (novo). E1: `Fists.java`, `ArcaneBow.java`, `WndSettings.java`, textos nos dois idiomas. Testes: `PowerCheck.java`, `TextShow.java` (novo), `AutoTest.java` | "D1: ..." e "E1: ...", separados para dar para desfazer um só |
+| 08 | `claude/project-thread-1amcrt`, a partir do `main` | A7: `PactCopy.java`, `SummonerPowers.java`. Testes: `PowerCheck.java`, `PowerTableTest.kt`. **Só no branch:** C3 e C4 (`build.gradle` de cada módulo, `settings.gradle`, `gradle.properties`, `gradle-wrapper.properties`, `AndroidLauncher.java`, 4 `sort`) | "A7: ..." no `main`; "C3 parte 1", "C3 parte 2", "C3: Android antigo" e "C4: ..." só no branch |
 
 ## 10 e 11. Testes
 
@@ -123,6 +124,13 @@ Se a Conversa 04 crescer, separar: primeiro A5, depois A6 com um assunto por bra
 | 06 | 3 itens criados pela receita, numa cópia | Passam na checagem de idiomas e compilam. Teste rápido: 318 certos, 0 falhas |
 | 07 | Todo talento próprio dos 5 personagens novos aparece uma vez, com e sem subclasse; os dois novos gastam ponto, funcionam e voltam ao abrir | Falhava antes da D1, passa depois |
 | 07 | Texto de cada poder que bate comparado com o dano medido | 77 medidas certas, texto e dano iguais |
+| 08 | Medidas dos poderes sem o conserto dos especiais | 6 falhas: Exército e Cavaleiro soltam o herói antes de cobrar, e a cobrança atrasada cai no poder seguinte |
+| 08 | As mesmas medidas com o conserto | 87 certas, 0 falhas |
+| 08 | A cópia tentando andar sozinha, partidas do robô | Antes: 4 em cerca de 39.000 tentativas pegaram o turno andando. Depois: 0 em mais de 105.000. Passos por minuto iguais |
+| 08 | Descrição de dois poderes trocada de propósito | Passava nos testes; agora fica vermelho |
+| 08 | C3 parte 1: APK e PC comparados com os de hoje | Idênticos, arquivo por arquivo |
+| 08 | C3 parte 2 e C4: APK e PC montados aqui | Mesmo pacote, assinatura, versão e Android mínimo. C4: peças em 16 KB |
+| 08 | Teste rápido do jogo, com o motor de hoje e com o novo | 312 certos com o de hoje, 315 com o novo, 0 falhas (os andares são sorteados) |
 
 Os números da auditoria (1.800 saídas, 3.167 testes da varinha e outros) foram medidos em cópias, por outra conversa. Aqui não foram repetidos.
 
@@ -138,6 +146,14 @@ Achados da Conversa 00, **lendo o código**. Nenhum foi reproduzido ainda.
 6. **A gravação são dois arquivos** (herói e andar). Cada um é trocado com cópia temporária, mas o par não. Se o Android encerrar o jogo entre os dois, um item pode sumir ou dobrar. É um caso diferente do A1: registrar e avaliar, sem ampliar a etapa por conta própria.
 7. **A A2 diminui a brecha, mas sobra um instante** entre `ready()` e `h.busy()`. A Conversa 02 deve medir e dizer se importa.
 8. **Falha de download continua acontecendo.** Em 23/12, às 22:08, o teste de `368760b` ficou vermelho por erro 429 do servidor, não pelo jogo. A B1 precisa tratar isso, ou vai barrar versão boa.
+
+### Achados da Conversa 08
+
+- **Exército e Cavaleiro de Osso: o defeito acontece em velocidade normal.** O gesto do herói dura 0,5 s e o efeito das almas 2,85 s. Nesses 2,3 s o herói ficava livre sem ter pago. Corrigido.
+- **A7 custou 3 linhas**, porque a A1 já tinha criado a parada dos turnos. Ela também tira o único caso conhecido de duas linhas montando a tabela de caminhos juntas. Não mexer no `PathFinder`.
+- **C2 dispensada.** Os testes já travam número, nome, custo, dono, faixa, dano e texto. A ficha mexeria em todos os poderes sem mudar nada no jogo. Ícone trocado ainda não é acusado; aparece na tela.
+- **C4 é menos arriscada do que a auditoria dizia.** O que muda no celular: um erro numa tarefa da tela fecha o jogo, em vez de ser engolido. A versão de PC sempre fez isso, e é nela que o robô e os testes jogam. O jogo não usa o agendador do libGDX. A tela cheia foi desligada no motor, e quem cuida dela continua sendo o jogo.
+- **C4 não traz ganho no Poco F3.** Só importa em celular com memória em blocos de 16 KB, que só existe do Android 15 em diante.
 
 ### Achados da Conversa 07
 
@@ -211,7 +227,13 @@ Achados da Conversa 00, **lendo o código**. Nenhum foi reproduzido ainda.
 - C1: nada.
 - D1 e E1: no celular, abrir Ajustes e ver as abas; ver as fotos e dizer se algo fica diferente.
 - B1: nada no celular, além de o botão de atualizar trazer a versão nova normalmente.
-- Cada conversa seguinte acrescenta aqui o que deixou de testar.
+- A7: no celular, com o Invocador: usar Exército ou Cavaleiro de Osso e conferir que o herói só anda quando os aliados estão de pé e que a energia desce na hora.
+- C3 e C4: só depois do ok. A C4 pede uma partida longa no celular: som, toque, botão Voltar, tela cheia ligada e desligada, girar a tela, Home e voltar, escrever o nome de uma partida.
+
+**Ordem sugerida**
+1. No GitHub, sem o James: rodada completa do `jogador.yml` (cerca de 2 horas) e `tools/ciclo.sh completo` (137 andares).
+2. No celular, 20 a 30 minutos, com o Invocador: atualizar pelo botão, os itens da A1, A2 e A7, e abrir Ajustes.
+3. Ler `erros.txt` se algo fechar. Resultado vermelho vira conserto antes de novidade.
 
 ## 14. Decisões pendentes
 
@@ -219,6 +241,8 @@ Achados da Conversa 00, **lendo o código**. Nenhum foi reproduzido ainda.
 |---|---|---|
 | Como validar a A1 no celular, já que o James não quer baixar APK de teste? | Agora | Depois dos testes, juntar no `main` com o ok dele e conferir no jogo normal |
 | Besteiro: o bônus dos talentos vale em dobro nos poderes. Fica assim? | Quando mexer no equilíbrio | Deixar como está até a revisão: tirar enfraquece o Besteiro |
+| C3 parte 1, limpeza da montagem | Quando quiser | Sim: o APK sai idêntico |
+| C3 parte 2 e C4, motor gráfico novo | Depois do teste geral, com o celular à mão | Sim, mas sem pressa. As duas juntas: a parte 2 só existe por causa da C4 |
 | Ligar a proteção do `main` (B2) | Agora, passos em [ETAPA_B1_B2](transferencias/ETAPA_B1_B2.md) | Sim. Não segura as outras conversas |
 
 ## 15. Riscos conhecidos
@@ -232,5 +256,5 @@ Achados da Conversa 00, **lendo o código**. Nenhum foi reproduzido ainda.
 
 ## 16. Próxima etapa
 
-Conversa 08, avaliar A7, C2, C3 e C4. Texto pronto para copiar: [PROMPT_CONVERSA_08.md](transferencias/PROMPT_CONVERSA_08.md).
-Transferências: [ETAPA_00.md](transferencias/ETAPA_00.md), [ETAPA_A1.md](transferencias/ETAPA_A1.md), [ETAPA_A2_A3.md](transferencias/ETAPA_A2_A3.md), [ETAPA_A4.md](transferencias/ETAPA_A4.md), [ETAPA_A5_A6.md](transferencias/ETAPA_A5_A6.md), [ETAPA_B1_B2.md](transferencias/ETAPA_B1_B2.md), [ETAPA_C1.md](transferencias/ETAPA_C1.md), [ETAPA_D1_E1.md](transferencias/ETAPA_D1_E1.md).
+O plano acabou. Agora: o teste geral da seção 13 e as decisões da seção 14. Como publicar a C3 e a C4: [ETAPA_08.md](transferencias/ETAPA_08.md).
+Transferências: [ETAPA_00.md](transferencias/ETAPA_00.md), [ETAPA_A1.md](transferencias/ETAPA_A1.md), [ETAPA_A2_A3.md](transferencias/ETAPA_A2_A3.md), [ETAPA_A4.md](transferencias/ETAPA_A4.md), [ETAPA_A5_A6.md](transferencias/ETAPA_A5_A6.md), [ETAPA_B1_B2.md](transferencias/ETAPA_B1_B2.md), [ETAPA_C1.md](transferencias/ETAPA_C1.md), [ETAPA_D1_E1.md](transferencias/ETAPA_D1_E1.md), [ETAPA_08.md](transferencias/ETAPA_08.md).

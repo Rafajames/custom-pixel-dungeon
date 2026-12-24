@@ -13,6 +13,10 @@
 - Talento **Mestre dos Pactos** na faixa 3 desde 24/12 (antes não aparecia): +15% de dano dos poderes por ponto, até 30%.
   O Necromante passa de +25% para +55%.
 
+- O passo livre da cópia (`Sprite.update`) só acontece com `Actor.holdTurns(0)`: não espera, só pula o quadro. Não tirar.
+- Especiais com `SoulFx`: o gesto do herói leva retorno próprio (`operate(pos, ...)`). Sem ele o fim do gesto solta o herói
+  antes de cobrar a energia. O `PowerCheck` acusa em qualquer poder ("heróiLivreAntesDeCobrar").
+
 ## Falta (crítica de 15/12)
 - Aliados demais sem ligação (Cópia, Companheiro do Sino com desenho de Gnoll, Legião da armadura).
 - Onda de Impacto é um soco; melhor poderes de comandar aliados. Faixas 5 e 6 vazias.

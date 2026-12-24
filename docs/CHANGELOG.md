@@ -1,5 +1,10 @@
 # Changelog
 
+## Especiais do Invocador
+
+- Exército e Cavaleiro de Osso cobram a energia certa: antes, por cerca de 2 segundos, dava para andar ou usar outro poder antes de o especial cobrar.
+- A Cópia do Pacto só anda sozinha quando o turno está parado.
+
 ## Dois talentos novos e textos certos
 
 - O Espadachim Espectral ganhou o talento Espírito Vingativo, na faixa 3: com menos de 40% da vida, os poderes causam 25% a mais de dano por ponto (até 2 pontos).

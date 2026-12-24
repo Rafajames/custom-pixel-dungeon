@@ -620,9 +620,15 @@ public class PactCopy extends DirectableAlly {
 			super.update();
 			if (!(ch instanceof PactCopy) || !(com.watabou.noosa.Game.scene() instanceof GameScene)) return;
 			clock += com.watabou.noosa.Game.elapsed;
-			if (clock >= FREE_STEP) {
-				clock = 0;
-				((PactCopy) ch).freeStep();
+			if (clock < FREE_STEP) return;
+			//só com os turnos parados; se alguém está agindo, não espera: tenta de novo no próximo quadro
+			try {
+				if (Actor.holdTurns(0)) {
+					clock = 0;
+					((PactCopy) ch).freeStep();
+				}
+			} finally {
+				Actor.releaseTurns();
 			}
 		}
 

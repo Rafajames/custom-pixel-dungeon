@@ -18,10 +18,12 @@ A **linha dos turnos** (`Actor`) decide as ações; a **linha da tela** desenha 
 - A tela só muda mochila, mapa ou criaturas quando o herói está livre. Ação que demora: `hero.busy()` **antes** de começar.
 - Gravar ou ler tudo de fora do turno: `Actor.holdTurns(ms)`; se devolver `false`, **não gravar**; sempre `releaseTurns()`
   no fim. Exemplo: `GameScene.onPause`.
+- Gesto do herói (`sprite.operate`) sem retorno próprio **libera o herói** quando acaba. Se o poder só cobra depois, no fim de
+  um efeito, passar um retorno: `operate(pos, () -> sprite.idle())`.
 - Lista que a outra linha pode mudar (mochila, criaturas): percorrer uma cópia.
 - `PathFinder.distance` é uma tabela só, dividida pelas duas linhas. A busca sempre termina, mas o resultado pode ser de
-  outro mapa: calcular e usar logo, sem guardar. A montagem da tabela ainda pode falhar com as duas juntas (visto só em
-  ensaio, em aberto).
+  outro mapa: calcular e usar logo, sem guardar. A montagem pode falhar com as duas juntas: código da tela que anda sozinho
+  só calcula caminho com `Actor.holdTurns(0)`, como a Cópia do Pacto.
 
 ## O que vai gravado na partida
 Não há partidas antigas para manter, mas **a partida em andamento precisa abrir depois de atualizar**.

@@ -565,6 +565,7 @@ class PowerCheck {
 
 	private static int at = -1, times = 0, frames = 0, bolts, done = 0;
 	private static boolean casting;
+	private static final String EARLY = " heróiLivreAntesDeCobrar";
 	private static String problem = "";
 	private static final ArrayList<Integer> hits = new ArrayList<>();
 
@@ -609,8 +610,8 @@ class PowerCheck {
 		}
 		frames++;
 		boolean free = hero.ready && Actor.isActing(hero) && !hero.sprite.isMoving;
-		//Cavaleiro de Osso e Exército soltam o herói antes de cobrar: espera a energia sair
-		if (casting && frames < 400 && Fists.of(hero).energy() == 100) free = false;
+		//livre antes de cobrar, o jogador usaria o poder de novo ou trocaria de andar sem pagar
+		if (casting && hero.ready && Fists.of(hero).energy() == 100 && !problem.contains(EARLY)) problem += EARLY;
 		if (!free) {
 			if (frames > 600) {
 				problem += " a vez do herói não voltou (" + stuck(hero) + ")";

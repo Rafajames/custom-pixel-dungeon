@@ -111,7 +111,8 @@ public final class SummonerPowers {
 
 	private static void cast(final Fists core, final Hero hero, final int power, int color, CharSprite... allies){
 		hero.busy();
-		hero.sprite.operate(hero.pos);
+		//sem o retorno próprio, o fim do gesto liberava o herói antes de o poder cobrar a energia e o turno
+		hero.sprite.operate(hero.pos, () -> hero.sprite.idle());
 		Sample.INSTANCE.play(Assets.Sounds.CURSED);
 		SoulFx.play(hero.sprite, color, new Callback(){
 			@Override public void call(){

@@ -82,6 +82,25 @@ class PowerTableTest {
         57 100 Sky Bolt
     """.trimIndent().lines().map { it.trim().split(Regex(" +"), 3) }
 
+    /** as primeiras palavras da descrição de cada poder, na ordem dos números: descrição trocada de poder aparece aqui */
+    private val texts = """
+        A flaming punch on | Five quick strikes on | A lightning bolt that | Hurls an adjacent enemy |
+        A wave around you: | Appear next to the | A beam of energy | A ranged slash that |
+        More damage and speed | Summons a copy of | Summons three copies of | A strike that freezes |
+        Meteors fall on the | Pulls enemies to one | Freezes the enemies around | A ranged shot of |
+        Your weapon deals extra | You take less damage | Reveals whether an item | Creates a shield that |
+        A ranged ray of | Removes harmful effects from | All visible enemies take | A sure and stronger |
+        Heals you. | Lightning strikes every visible | Your skin hardens: less | Raises a skeleton to |
+        Steals the life of | A servant explodes and | The enemy and those | A bolt that pierces |
+        You become invisible and | Heals you, strengthens your | Reaps all visible enemies | A bolt that freezes |
+        Bolts fall on an | A huge flaming shot | Raises a barrier of | Touches an adjacent enemy: |
+        Creates a copy of | Raises stones that block | The ground around you | A bolt that marks |
+        Jump 3 tiles away | Stand on guard for | Grabs an adjacent enemy | While you don't move: |
+        Sets up a crossbow | Become a wolf: move | Become a bear, standing | Become a bird: fly |
+        The Necromancer's special: souls | Trade places with one | Lava spikes rise from | A jet of frost |
+        Wind waves roll in | A bolt falls from
+    """.trimIndent().replace("\n", " ").split("|").map { it.trim() }
+
     /** poderes que existem na tabela mas nenhum personagem usa hoje */
     private val unused = setOf(2, 6, 11, 13, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 26, 32, 42)
 
@@ -120,6 +139,7 @@ class PowerTableTest {
             assertEquals(i, number.toInt())
             assertEquals("nome do poder $i", name, Fists.NAMES[i])
             assertEquals("custo de $name ($i)", cost.toInt(), Fists.COSTS[i])
+            assertTrue("descrição de $name ($i): ${Fists.INFO[i]}", Fists.INFO[i].startsWith(texts[i]))
         }
     }
 
