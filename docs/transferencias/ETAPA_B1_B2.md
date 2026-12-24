@@ -3,7 +3,7 @@
 | Campo | Resposta |
 |---|---|
 | ETAPA | B1 e B2 |
-| STATUS | B1 pronta e ensaiada no GitHub. B2 preparada, **não ligada**: espera o James |
+| STATUS | B1 pronta e ensaiada no GitHub. B2 **dispensada pelo James em 24/12**: não propor de novo |
 | PROBLEMA ORIGINAL | A versão saía mesmo com o teste dos andares vermelho, ninguém conferia o APK, e um envio que falhasse deixava o release sem arquivo |
 | SOLUÇÃO IMPLEMENTADA | Um job final espera tudo verde, confere o APK contra o que está no ar e troca os arquivos sem apagar o antigo antes |
 | ARQUIVOS ALTERADOS | `.github/workflows/apk.yml` e `teste.yml`, `tools/ciclo.sh`, `scripts/check.sh`. Novos: `tools/publicar.py`, `tools/repete-download.sh`, `tools/ensaio_publicacao.sh`, `docs/protecao-main.json` |
@@ -45,7 +45,9 @@ O release de ensaio foi apagado. O `latest` ficou igual durante o ensaio.
 
 **Limite:** a troca de nome deixa cerca de 1 segundo sem arquivo. Se o GitHub cair nesse instante, um passo final repõe o anterior, ou a próxima publicação repõe.
 
-## B2: como ligar a proteção (James)
+## B2: como ligar a proteção (dispensada pelo James em 24/12)
+
+O James não quis ligar. Os passos ficam só como registro. A B1 continua valendo.
 
 1. Baixe o arquivo [protecao-main.json](https://github.com/Rafajames/custom-pixel-dungeon/blob/main/docs/protecao-main.json) (botão de download, no canto direito).
 2. Abra [Settings → Rules → Rulesets](https://github.com/Rafajames/custom-pixel-dungeon/settings/rules).

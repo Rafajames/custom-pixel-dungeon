@@ -2,7 +2,7 @@
 
 Atualizado na Conversa 08 (24/12/2026, horário de Manaus). Toda conversa lê este arquivo no começo e o atualiza no fim.
 
-**Situação em uma linha:** plano terminado. A1 a A7, B1, C1, D1 e E1 prontas; C2 dispensada; C3 e C4 prontas num branch, esperando o ok do James; a B2 espera um clique dele. Falta o teste geral (seção 13).
+**Situação em uma linha:** plano terminado. A1 a A7, B1, C1, D1 e E1 prontas; C2 dispensada; C3 e C4 aprovadas pelo James para depois do teste geral; B2 dispensada por ele em 24/12. No teste geral (seção 13), a parte do GitHub passou; falta a do celular.
 
 ## 1. Objetivo geral
 
@@ -50,7 +50,7 @@ em passos pequenos, com teste antes e depois.
 | 02 | A2 Entrega da cópia; A3 Busca de caminho | 01 | **Prontas e aprovadas para o `main`.** Falta o teste geral |
 | 03 | A4 Robô e relatórios | A1 | **Pronta e aprovada para o `main`.** Falta a rodada completa |
 | 04 | A5 Varinha de gelo; A6 Testes que medem | A1, A2 e A3, que viram testes fixos | **Prontas e aprovadas para o `main`** |
-| 05 | B1 Publicar só com tudo verde; B2 Proteger o `main` | A5. B2 só depois de B1 validada | **B1 pronta e ensaiada. B2 preparada, falta ligar** |
+| 05 | B1 Publicar só com tudo verde; B2 Proteger o `main` | A5. B2 só depois de B1 validada | **B1 pronta e ensaiada. B2 dispensada pelo James em 24/12** |
 | 06 | C1 Documentação e índice | Melhor depois de B1, para descrever a trava real | **Pronta e aprovada para o `main`** |
 | 07 | D1 Dois talentos; E1 Textos e opções | A6 | **Prontas.** Fotos de antes e depois entregues ao James |
 | 08 | A7, C2, C3, C4 (avaliar cada uma) | A7: A1 e A2. C2: A6. C4: C3 | **Avaliadas.** A7 feita. C2 dispensada. C3 e C4 no branch, sem ok ainda |
@@ -215,6 +215,8 @@ Achados da Conversa 00, **lendo o código**. Nenhum foi reproduzido ainda.
 - Não dividir `james/`, `StaffSpecial` nem `BossKinds`; não apagar poderes nem `services`.
 - **Publicar sem perguntar a cada etapa** (23/12, por voz): cada etapa vai ao `main` quando passar nos testes. Consultar só se algo ameaçar mods, assinatura ou publicação, ou se só ele puder resolver.
 - **Testes rápidos do mais importante em cada etapa** (23/12, por voz); o teste longo é um só, geral, na revisão dele em 24/12. Lista abaixo.
+- **A proteção do `main` (B2) foi dispensada** (24/12: "Não quero fazer isso"). Não propor de novo. A B1 continua valendo.
+- **C3 e C4: depois do teste geral** (24/12, no cartão de decisão).
 - **A partida atual dele pode se perder** (23/12, por voz). Isso não autoriza estragar a gravação: ela continua tendo teste.
 
 ### Para o teste geral de 24/12
@@ -231,7 +233,7 @@ Achados da Conversa 00, **lendo o código**. Nenhum foi reproduzido ainda.
 - C3 e C4: só depois do ok. A C4 pede uma partida longa no celular: som, toque, botão Voltar, tela cheia ligada e desligada, girar a tela, Home e voltar, escrever o nome de uma partida.
 
 **Ordem sugerida**
-1. No GitHub, sem o James: rodada completa do `jogador.yml` (cerca de 2 horas) e `tools/ciclo.sh completo` (137 andares).
+1. **Feito em 24/12, na versão 855: 137 andares sem falha e rodada do robô completa, 11 de 11.** No GitHub, sem o James: rodada completa do `jogador.yml` (cerca de 2 horas) e `tools/ciclo.sh completo` (137 andares).
 2. No celular, 20 a 30 minutos, com o Invocador: atualizar pelo botão, os itens da A1, A2 e A7, e abrir Ajustes.
 3. Ler `erros.txt` se algo fechar. Resultado vermelho vira conserto antes de novidade.
 
@@ -243,7 +245,6 @@ Achados da Conversa 00, **lendo o código**. Nenhum foi reproduzido ainda.
 | Besteiro: o bônus dos talentos vale em dobro nos poderes. Fica assim? | Quando mexer no equilíbrio | Deixar como está até a revisão: tirar enfraquece o Besteiro |
 | C3 parte 1, limpeza da montagem | Quando quiser | Sim: o APK sai idêntico |
 | C3 parte 2 e C4, motor gráfico novo | Depois do teste geral, com o celular à mão | Sim, mas sem pressa. As duas juntas: a parte 2 só existe por causa da C4 |
-| Ligar a proteção do `main` (B2) | Agora, passos em [ETAPA_B1_B2](transferencias/ETAPA_B1_B2.md) | Sim. Não segura as outras conversas |
 
 ## 15. Riscos conhecidos
 

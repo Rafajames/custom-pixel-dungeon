@@ -14,7 +14,7 @@
 - **Mudou a publicação ou a montagem do APK?** Antes do `main`, rodar no branch com `ensaio` marcado: usa um release
   separado (`ensaio-publicacao`) que some no fim. `python3 tools/publicar.py --teste` ensaia as falhas de envio sem rede.
 - Download recusado (429) repete sozinho até 5 vezes (`tools/repete-download.sh`). Erro de compilação ou de teste não repete.
-- Proteção do `main` (B2): arquivo pronto em `docs/protecao-main.json`, passos em `docs/transferencias/ETAPA_B1_B2.md`.
+- Proteção do `main` (B2): **dispensada pelo James em 24/12**, não propor de novo. Registro em `docs/transferencias/ETAPA_B1_B2.md`.
 - Branches de trabalho `claude/...`. Publicar com `tools/ciclo.sh rapido publicar` (teste dos andares
   no CI e avança o `main`). `completo` joga os 137 andares (para mudanças em mapas).
 - `teste.yml` roda teste rápido em todo push; com `vitrine=<nome>` grava prévias no branch `relatorio`.
