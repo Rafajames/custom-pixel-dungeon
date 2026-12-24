@@ -27,6 +27,7 @@ import com.qsr.customspd.items.weapon.melee.Longsword;
 import com.qsr.customspd.items.weapon.melee.MagesStaff;
 import com.qsr.customspd.james.Fists;
 import com.qsr.customspd.james.PactCopy;
+import com.qsr.customspd.james.PactGear;
 import com.qsr.customspd.james.PowerCore;
 import com.qsr.customspd.james.PowerShortcut;
 import com.qsr.customspd.james.Servant;
@@ -139,6 +140,14 @@ class ReopenCheck {
 		if (PowerShortcut.find(hero, 4) == null) PowerShortcut.add(hero, 4);
 
 		PactCopy.create(hero, 1);
+		Longsword given = new Longsword();
+		given.level(2);
+		PactGear.of(hero, 0).weapon(given);
+		com.qsr.customspd.items.wands.WandOfFrost frost = new com.qsr.customspd.items.wands.WandOfFrost();
+		frost.level(3);
+		PactGear.of(hero, 1).wand(frost);
+		PactGear.of(hero, 1).armor(new PlateArmor());
+		PactGear.of(hero, 1).posture(PactGear.Posture.DEFENSE);
 		Servant.raise(new Servant(), 0);
 		for (Mob m : Dungeon.level.mobs) if (m instanceof PactCopy) carried(m).add(new PotionOfHealing().quantity(2));
 		for (int n : PathFinder.NEIGHBOURS8) {
@@ -185,6 +194,13 @@ class ReopenCheck {
 		item(p, "anel", hero.belongings.ring);
 		bag(p, "mochila", hero.belongings.backpack);
 		buffs(p, "herói", hero);
+		for (int i = 0; i < PactCopy.MAX; i++) {
+			PactGear.Build b = PactGear.of(hero, i);
+			item(p, "arma da cópia " + i, b.weapon());
+			item(p, "varinha da cópia " + i, b.wand());
+			item(p, "armadura da cópia " + i, b.armor());
+			p.put("postura da cópia " + i, b.posture() + "");
+		}
 		int n = 0;
 		for (Mob m : Dungeon.level.mobs) {
 			if (!(m instanceof PactCopy || m instanceof Servant || m instanceof PowerCheck.Dummy)) continue;

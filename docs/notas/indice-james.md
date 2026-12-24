@@ -37,7 +37,9 @@ Notas: [poderes-talentos.md](poderes-talentos.md), [personagens/](personagens/).
 | `Phasing` | Espectral: forma de espectro da Máscara |
 | `SummonerPowers` | Invocador: efeitos dos poderes, Necromante e Doppelgänger |
 | `PactCopy` | Invocador: Cópia do Pacto (explora, luta, pega e entrega itens) |
-| `WndPactCopy` | Tela da Cópia do Pacto: arma, armadura e postura que o herói dá (ao tocar nela sem nada para entregar) |
+| `PactGear` | Equipamento das cópias, guardado com o herói: arma ou varinha, armadura e postura (até 2) |
+| `PactWand` | Tiro de varinha da cópia: desenho, dano e efeito de cada varinha de dano |
+| `WndPactCopy` | Menu do equipamento das cópias, igual ao do Fantasminha, aberto pelo Sino dos Pactos |
 | `Servant` | Aliados que lutam ao lado do herói |
 | `KnightServant` | Necromante: Cavaleiro de Osso |
 | `BoneKnightSprite` | Desenho do Cavaleiro de Osso |
@@ -201,6 +203,7 @@ Não mudam a partida. Nota: [publicacao-ci.md](publicacao-ci.md). As prévias ro
 | `testes/SaveCheck` | Sair no meio do turno não estraga a gravação |
 | `testes/ReopenCheck` | Salvar, abrir e comparar |
 | `testes/CopyCheck` | Entrega de itens da Cópia do Pacto |
+| `testes/CopyGearCheck` | Equipar a cópia: menu, 12 varinhas, posturas e queda. Vitrine `equipar` tira as fotos |
 | `testes/Balance` | Tabela de equilíbrio |
 | `testes/Bancada` | Mede cada arma, armadura e varinha |
 | `testes/Duelo` | Compara a força dos 11 personagens em lutas de verdade. Vitrine `equilibrio` (`duelo.csv`) |

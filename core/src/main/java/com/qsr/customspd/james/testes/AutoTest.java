@@ -460,12 +460,13 @@ public class AutoTest {
 				measure = 2;
 				waiting = 0;
 			}
-		} else if (!ReopenCheck.frame()) {
+		} else if (!CopyGearCheck.frame() && !ReopenCheck.frame()) {
 			if (round < REPEAT) {
 				log("OK rodada " + round + " de " + REPEAT);
 				round++;
 				measure = 0;
 				PowerCheck.reset();
+				CopyGearCheck.reset();
 				ReopenCheck.reset();
 				return;
 			}
@@ -643,7 +644,7 @@ public class AutoTest {
 			for (int i = 0; i < Cheats.KEYS.length; i++) Cheats.set(i, i == 0 || i == 1);
 			if (index < 0) {
 				SPDSettings.intro(false);
-				GamesInProgress.selectedClass = Explorador.ON ? Explorador.heroClass() : StaffShow.ON || HeroShow.ON ? HeroClass.MAGE : SniperShow.ON ? HeroClass.HUNTRESS : SpikeShow.ON || WindShow.ON ? HeroClass.DRUID : CopyShow.ON || KnightShow.ON ? HeroClass.SUMMONER : FistShow.ON || DanoShow.ON || MasterShow.ON ? HeroClass.FIGHTER : DruidShow.ON || GroveShow.ON ? HeroClass.DRUID : HeroClass.ARCHER;
+				GamesInProgress.selectedClass = Explorador.ON ? Explorador.heroClass() : StaffShow.ON || HeroShow.ON ? HeroClass.MAGE : SniperShow.ON ? HeroClass.HUNTRESS : SpikeShow.ON || WindShow.ON ? HeroClass.DRUID : CopyShow.ON || CopyGearCheck.ON || KnightShow.ON ? HeroClass.SUMMONER : FistShow.ON || DanoShow.ON || MasterShow.ON ? HeroClass.FIGHTER : DruidShow.ON || GroveShow.ON ? HeroClass.DRUID : HeroClass.ARCHER;
 				GamesInProgress.curSlot = 1;
 				Dungeon.hero = null;
 				Dungeon.daily = Dungeon.dailyReplay = false;
@@ -742,6 +743,7 @@ public class AutoTest {
 				else if (SniperShow.ON) SniperShow.frame(DIR);
 				else if (KnightShow.ON) KnightShow.frame(DIR);
 				else if (CopyShow.ON) CopyShow.frame(DIR);
+				else if (CopyGearCheck.ON) CopyGearCheck.show(DIR);
 				else if (BowShow.ON) BowShow.frame(DIR);
 				else if (DruidShow.ON) DruidShow.frame(DIR);
 				else if (GroveShow.ON) GroveShow.frame(DIR);

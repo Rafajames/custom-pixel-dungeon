@@ -156,7 +156,7 @@ public class DirectableAlly extends NPC {
 
 	}
 
-	private class Hunting extends Mob.Hunting {
+	protected class Hunting extends Mob.Hunting {
 
 		@Override
 		public boolean act(boolean enemyInFOV, boolean justAlerted) {
