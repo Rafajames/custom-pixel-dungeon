@@ -17,7 +17,7 @@
 - Especiais com `SoulFx`: o gesto do herói leva retorno próprio (`operate(pos, ...)`). Sem ele o fim do gesto solta o herói
   antes de cobrar a energia. O `PowerCheck` acusa em qualquer poder ("heróiLivreAntesDeCobrar").
 
-## Cópia equipada (no branch `claude/project-thread-mdc10a`, esperando o ok do James)
+## Cópia equipada (publicada em 24/12, com ok do James)
 - Pedido do James (24/12): olhos vermelhos, ele escolhe a build, no máximo 2 cópias, **mesmo menu do Fantasminha** só com
   um botão de postura a mais, e a **varinha no lugar da arma**, nunca as duas.
 - O menu abre no Sino dos Pactos, em EQUIPAR CÓPIA (`WndPactCopy`). O equipamento fica com o herói (`PactGear`), como na
