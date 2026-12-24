@@ -97,6 +97,10 @@ public class PathFinder {
 					mins = n;
 				}
 			}
+			// The table is shared: if the other thread rewrote it, there may be no closer neighbour,
+			// or the way down may cross a cell this caller can't walk on. Give up instead of looping forever.
+			// This ends the search, but doesn't fix the cause (one table for two threads).
+			if (mins == s || (mins != to && !passable[mins])) return null;
 			s = mins;
 			result.add( s );
 		} while (s != to);
