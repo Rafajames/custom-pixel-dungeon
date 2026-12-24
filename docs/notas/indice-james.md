@@ -219,6 +219,7 @@ Não mudam a partida. Nota: [publicacao-ci.md](publicacao-ci.md). As prévias ro
 | `testes/SniperShow` | Prévia e conferência do Tiro Espiritual. Vitrine `atiradora` |
 | `testes/SpikeShow` | Prévia dos Espinhos de Lava. Vitrines `espinhos`, `elementos` (os 4 tipos) e `animais` (especiais da Metamorfa) |
 | `testes/StaffShow` | Prévia dos disparos do cajado. Vitrines `cajado` e `meteoro` |
+| `testes/TextShow` | Fotos dos textos dos poderes, dos Ajustes e das árvores de talentos. Vitrine `textos` |
 | `testes/TownShow` | Prévia dos povoados. Vitrine `povoados` |
 | `testes/WindShow` | Prévia do vento da Druida. Vitrine `vento` |
 

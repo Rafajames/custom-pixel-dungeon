@@ -31,8 +31,6 @@ import com.qsr.customspd.messages.Languages;
 import com.qsr.customspd.messages.Messages;
 import com.qsr.customspd.scenes.GameScene;
 import com.qsr.customspd.scenes.PixelScene;
-import com.qsr.customspd.services.news.News;
-import com.qsr.customspd.services.updates.Updates;
 import com.qsr.customspd.sprites.CharSprite;
 import com.qsr.customspd.ui.CheckBox;
 import com.qsr.customspd.ui.GameLog;
@@ -66,7 +64,6 @@ public class WndSettings extends WndTabbed {
 	private DisplayTab  display;
 	private UITab       ui;
 	private InputTab    input;
-	private DataTab     data;
 	private AudioTab    audio;
 	private LangsTab    langs;
 
@@ -129,20 +126,6 @@ public class WndSettings extends WndTabbed {
 			});
 		}
 
-		data = new DataTab();
-		data.setSize(width, 0);
-		height = Math.max(height, data.height());
-		add( data );
-
-		add( new IconTab(new Image(Asset.getAssetFilePath(GeneralAsset.ICON_DATA))){
-			@Override
-			protected void select(boolean value) {
-				super.select(value);
-				data.visible = data.active = value;
-				if (value) last_index = 3;
-			}
-		});
-
 		audio = new AudioTab();
 		audio.setSize(width, 0);
 		height = Math.max(height, audio.height());
@@ -153,7 +136,7 @@ public class WndSettings extends WndTabbed {
 			protected void select(boolean value) {
 				super.select(value);
 				audio.visible = audio.active = value;
-				if (value) last_index = 4;
+				if (value) last_index = 3;
 			}
 		});
 
@@ -168,7 +151,7 @@ public class WndSettings extends WndTabbed {
 			protected void select(boolean value) {
 				super.select(value);
 				langs.visible = langs.active = value;
-				if (value) last_index = 5;
+				if (value) last_index = 4;
 			}
 
 			@Override
@@ -199,7 +182,7 @@ public class WndSettings extends WndTabbed {
 			protected void select(boolean value) {
 				super.select(value);
 				cheats.visible = cheats.active = value;
-				if (value) last_index = 6;
+				if (value) last_index = 5;
 			}
 		});
 
@@ -207,7 +190,7 @@ public class WndSettings extends WndTabbed {
 
 		layoutTabs();
 
-		if (tabs.size() == 6 && last_index >= 3){
+		if (tabs.size() == 5 && last_index >= 3){
 			//input tab isn't visible
 			select(last_index-1);
 		} else {
@@ -793,109 +776,6 @@ public class WndSettings extends WndTabbed {
 			}
 
 			height = optHoldMoveSens.bottom();
-
-		}
-	}
-
-	private static class DataTab extends Component{
-
-		RenderedTextBlock title;
-		ColorBlock sep1;
-		CheckBox chkNews;
-		CheckBox chkUpdates;
-		CheckBox chkBetas;
-		CheckBox chkWifi;
-
-		@Override
-		protected void createChildren() {
-			title = PixelScene.renderTextBlock(Messages.get(this, "title"), 9);
-			title.hardlight(TITLE_COLOR);
-			add(title);
-
-			sep1 = new ColorBlock(1, 1, 0xFF000000);
-			add(sep1);
-
-			chkNews = new CheckBox(Messages.get(this, "news")){
-				@Override
-				protected void onClick() {
-					super.onClick();
-					SPDSettings.news(checked());
-					News.clearArticles();
-				}
-			};
-			chkNews.checked(SPDSettings.news());
-			add(chkNews);
-
-			if (Updates.supportsUpdates() && Updates.isUpdateable()) {
-				chkUpdates = new CheckBox(Messages.get(this, "updates")) {
-					@Override
-					protected void onClick() {
-						super.onClick();
-						SPDSettings.updates(checked());
-						Updates.clearUpdate();
-					}
-				};
-				chkUpdates.checked(SPDSettings.updates());
-				add(chkUpdates);
-
-				if (Updates.supportsBetaChannel()){
-					chkBetas = new CheckBox(Messages.get(this, "betas")) {
-						@Override
-						protected void onClick() {
-							super.onClick();
-							SPDSettings.updates(checked());
-							Updates.clearUpdate();
-						}
-					};
-					chkBetas.checked(SPDSettings.betas());
-					add(chkBetas);
-				}
-			}
-
-			if (!DeviceCompat.isDesktop()){
-				chkWifi = new CheckBox(Messages.get(this, "wifi")){
-					@Override
-					protected void onClick() {
-						super.onClick();
-						SPDSettings.WiFi(checked());
-					}
-				};
-				chkWifi.checked(SPDSettings.WiFi());
-				add(chkWifi);
-			}
-		}
-
-		@Override
-		protected void layout() {
-			title.setPos((width - title.width())/2, y + GAP);
-			sep1.size(width, 1);
-			sep1.y = title.bottom() + 3*GAP;
-
-			float pos;
-			if (width > 200 && chkUpdates != null){
-				chkNews.setRect(0, sep1.y + 1 + GAP, width/2-1, BTN_HEIGHT);
-				chkUpdates.setRect(chkNews.right() + GAP, chkNews.top(), width/2-1, BTN_HEIGHT);
-				pos = chkUpdates.bottom();
-			} else {
-				chkNews.setRect(0, sep1.y + 1 + GAP, width, BTN_HEIGHT);
-				pos = chkNews.bottom();
-				if (chkUpdates != null) {
-					chkUpdates.setRect(0, chkNews.bottom() + GAP, width, BTN_HEIGHT);
-					pos = chkUpdates.bottom();
-				}
-			}
-
-			if (chkBetas != null){
-				chkBetas.setRect(0, pos + GAP, width, BTN_HEIGHT);
-				pos = chkBetas.bottom();
-			}
-
-			if (chkWifi != null){
-				chkWifi.setRect(0, pos + GAP, width, BTN_HEIGHT);
-				pos = chkWifi.bottom();
-			}
-
-			height = pos;
 
 		}
 	}

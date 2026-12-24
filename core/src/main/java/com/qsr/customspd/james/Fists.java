@@ -472,52 +472,51 @@ public class Fists extends Item {
 		if (hero.buff(Aura.class) != null){ lo = Math.round(lo * 1.5f); hi = Math.round(hi * 1.5f); }
 		String now = null;
 		switch (power){
-			case 0: case 3: case 5: case 7: now = Tr.t("Damage: ") + lo*2 + Tr.t(" to ") + hi*2; break;
-			case 1:  now = Tr.t("Damage: 5 hits of ") + Math.max(1, lo*3/5) + Tr.t(" to ") + Math.max(1, hi*3/5); break;
-			case 2:  now = Tr.t("Damage: ") + lo + Tr.t(" to ") + hi; break;
-			case 4: case 11: now = Tr.t("Damage: ") + lo*3/2 + Tr.t(" to ") + hi*3/2; break;
-			case 6:  now = Tr.t("Damage: ") + lo*4 + Tr.t(" to ") + hi*4; break;
-			case 45: now = Tr.t("Damage returned: ") + lo*2 + Tr.t(" to ") + hi*2; break;
-			case 46: now = Tr.t("Damage: ") + lo*3/2 + Tr.t(" to ") + hi*3/2 + Tr.t(", plus ") + lo + Tr.t(" to ") + hi + Tr.t(" if it hits something"); break;
-			case 12: now = Tr.t("Damage: ") + (20 + 2*depth + lvl + s); break;
-			case ICE: case BOLT: now = Tr.t("Damage: ") + ElementalPowers.areaLo(hero) + Tr.t(" to ") + ElementalPowers.areaHi(hero) + Tr.t(" to each one"); break;
-			case WIND: now = Tr.t("Damage: ") + ElementalPowers.windLo(hero) + Tr.t(" to ") + ElementalPowers.windHi(hero) + Tr.t(" to each one"); break;
-			case 13: now = Tr.t("Damage: ") + (8 + depth + (lvl + s)/2); break;
-			case 14: now = Tr.t("Damage: ") + (5 + depth + (lvl + s)/2); break;
-			case 15: case 20: now = Tr.t("Damage: ") + (4 + lvl/2 + s/2) + Tr.t(" to ") + (8 + lvl + s); break;
+			case 0: case 3: case 5: case 7: now = Tr.t("Damage: ") + span(lo*2, hi*2); break;
+			case 1:  now = Tr.t("Damage: 5 hits of ") + span(Math.max(1, lo*3/5), Math.max(1, hi*3/5)); break;
+			case 2:  now = Tr.t("Damage: ") + span(lo, hi); break;
+			case 4: case 11: case 39: now = Tr.t("Damage: ") + span(lo*3/2, hi*3/2); break;
+			case 6:  now = Tr.t("Damage: ") + span(lo*4, hi*4); break;
+			//o contra-ataque recebe o bônus duas vezes: em counter() e em Char.damage
+			case 45: now = Tr.t("Damage returned: ") + span(boost(Math.round(lo * FighterTalents.counterMult(hero))), boost(Math.round(hi * FighterTalents.counterMult(hero)))); break;
+			case 46: now = Tr.t("Damage: ") + span(lo*3/2, hi*3/2) + Tr.t(", plus ") + span(lo, hi) + Tr.t(" if it hits something"); break;
+			case 12: now = Tr.t("Damage: ") + boost(20 + 2*depth + lvl + s); break;
+			case ICE: case BOLT: now = Tr.t("Damage: ") + span(ElementalPowers.areaLo(hero), ElementalPowers.areaHi(hero)) + Tr.t(" to each one"); break;
+			case LAVA: case WIND: now = Tr.t("Damage: ") + span(ElementalPowers.windLo(hero), ElementalPowers.windHi(hero)) + Tr.t(" to each one"); break;
+			case 13: now = Tr.t("Damage: ") + boost(8 + depth + (lvl + s)/2); break;
+			case 14: now = Tr.t("Damage: ") + boost(5 + depth + (lvl + s)/2); break;
+			case 15: case 20: now = Tr.t("Damage: ") + span(4 + lvl/2 + s/2, 8 + lvl + s); break;
 			case 19: now = Tr.t("Shield: ") + (10 + lvl*3); break;
-			case 22: now = Tr.t("Damage: ") + (lvl + 5 + s); break;
+			case 22: now = Tr.t("Damage: ") + boost(lvl + 5 + s); break;
 			case 23: now = Tr.t("Damage: weapon damage +") + (5 + s) + Tr.t(" to +") + (10 + lvl + s); break;
 			case 24: now = Tr.t("Healing: ") + (10 + lvl*3); break;
-			case 25: now = Tr.t("Damage: ") + lo + Tr.t(" to ") + hi + Tr.t(" to each one"); break;
+			case 25: case 34: now = Tr.t("Damage: ") + (power == 34 ? span(lo*2, hi*2) : span(lo, hi)) + Tr.t(" to each one"); break;
 			case 26: now = Tr.t("Shield: ") + (10 + lvl*2); break;
-			case 35: now = Tr.t("Damage: ") + bowLo(hero)*3/2 + Tr.t(" to ") + bowHi(hero)*3/2 + Tr.t(". Freezes for 6 turns and the next shot doesn't break the ice (extra damage). Those who don't freeze are slowed"); break;
-			case 36: now = Tr.t("Damage: ") + bowLo(hero)*3/2 + Tr.t(" to ") + bowHi(hero)*3/2 + Tr.t(" to each one"); break;
-			case 37: now = Tr.t("Damage: ") + bowLo(hero)*4 + Tr.t(" to ") + bowHi(hero)*4; break;
-			case 38: now = Tr.t("Damage when raised: ") + lo + Tr.t(" to ") + hi + Tr.t(", and the fire burns anyone who passes"); break;
-			case 39: now = Tr.t("Damage: ") + lo*3/2 + Tr.t(" to ") + hi*3/2; break;
+			case 31: case 44: now = Tr.t("Damage: ") + shotSpan(hero, power, 2, 1); break;
+			case 35: now = Tr.t("Damage: ") + shotSpan(hero, power, 3, 2) + Tr.t(". Freezes for 6 turns and the next shot doesn't break the ice (extra damage). Those who don't freeze are slowed"); break;
+			case 36: now = Tr.t("Damage: ") + shotSpan(hero, power, 3, 2) + Tr.t(" to each one"); break;
+			case 37: now = Tr.t("Damage: ") + shotSpan(hero, power, 4, 1); break;
+			case 43: now = Tr.t("Damage: ") + shotSpan(hero, power, 1, 1) + Tr.t(", and the target takes +30% damage for 10 turns"); break;
+			case 38: now = Tr.t("Damage when raised: ") + span(lo, hi) + Tr.t(", and the fire burns anyone who passes"); break;
 			case 40: now = Tr.t("Copy's health: ") + (15 + lvl*3); break;
 			case 42: now = Tr.t("Healing per turn: ") + (2 + lvl/5) + Tr.t(". Damage per turn: ") + (4 + lvl); break;
-			case 31: now = Tr.t("Damage: ") + bowLo(hero)*2 + Tr.t(" to ") + bowHi(hero)*2; break;
-			case 43: now = Tr.t("Damage: ") + bowLo(hero) + Tr.t(" to ") + bowHi(hero) + Tr.t(", and the target takes +30% damage for 10 turns"); break;
-			case 44: now = Tr.t("Damage: ") + bowLo(hero)*2 + Tr.t(" to ") + bowHi(hero)*2; break;
 			case 32: now = Tr.t("Shield: ") + (10 + lvl*2); break;
 			case 33: now = Tr.t("Healing: ") + (10 + lvl*2); break;
-			case 34: now = Tr.t("Damage: ") + lo*2 + Tr.t(" to ") + hi*2 + Tr.t(" to each one"); break;
 			case KNIGHT: now = Tr.t("Health: ") + KnightServant.health(hero) + Tr.t(". Damage: ") + KnightServant.lo(hero) + Tr.t(" to ") + KnightServant.hi(hero); break;
-			case 28: now = Tr.t("Damage: ") + (3 + lvl/2 + 2*weaponLevel(hero)) + Tr.t(" to ") + (8 + lvl + 3*weaponLevel(hero)); break;
-			case 29: now = Tr.t("Damage: ") + (10 + 2*lvl + 3*weaponLevel(hero)); break;
+			case 28: now = Tr.t("Damage: ") + span(3 + lvl/2 + 2*weaponLevel(hero), 8 + lvl + 3*weaponLevel(hero)); break;
+			case 29: now = Tr.t("Damage: ") + boost(10 + 2*lvl + 3*weaponLevel(hero)); break;
 		}
+		if (hero.heroClass == HeroClass.ARCHER && now != null && ArcaneBow.tier(hero) >= 5) now += Tr.t(". The farther the enemy, the more damage");
 		if (MetaForm.formOfPower(power) >= 0){
 			int f = MetaForm.formOfPower(power);
 			String text = Tr.t(INFO[power]) + Tr.t("\n\nLasts ") + MetaForm.duration(hero, f) + Tr.t(" turns. Costs ") + cost(power)
-					+ Tr.t(" energy (half if you switch animals mid-form). Afterwards, wait ") + MetaForm.REST + Tr.t(" turns to change again.");
+					+ Tr.t(" energy. Afterwards, wait ") + (int) Math.ceil(DruidTalents.instinctRest(MetaForm.REST)) + Tr.t(" turns to change again.");
 			if (!unlocked(power)) text += Tr.t("\n\nShapeshifter power: unlock it with a point in the talent ") + Tr.t(NAMES[power]) + ".";
 			return text;
 		}
 		if (hero.heroClass == HeroClass.ARCHER){
 			String text = Tr.t(INFO[power]) + (now == null ? "" : "\n\n" + now)
-					+ Tr.t("\n\nCosts 1 bolt") + (COSTS[power] > 0 ? Tr.t(" and ") + cost(power) + Tr.t(" energy.") : ".");
+					+ Tr.t("\n\nCosts 1 bolt") + Tr.t(" and ") + cost(power) + Tr.t(" energy.");
 			if (power == Besteiro.VIGILIA) text += Tr.t("\n\nSentinel power.");
 			else if (power == Besteiro.TORRE) text += Tr.t("\n\nArtificer power.");
 			else if (!unlocked(power)) text += Tr.t("\n\nThe crossbow unlocks this power at level ") + ArcaneBow.level(tier(power)) + ".";
@@ -559,13 +558,28 @@ public class Fists extends Item {
 		int dmg = bow == null ? punch(hero) : bow.damageRoll(hero);
 		return boost(ArcaneBow.damage(hero, target, dmg));
 	}
-	static int bowLo(Hero hero){
+	/** menor (max = false) ou maior dano que um tiro de poder causa, com as mesmas contas de bowDamage e de Char.damage */
+	private static int shot(Hero hero, int power, boolean max, int times, int over){
 		com.qsr.customspd.items.weapon.SpiritBow bow = hero.belongings.getItem(com.qsr.customspd.items.weapon.SpiritBow.class);
-		return bow == null ? 2 + hero.lvl : bow.min();
+		int s = might(hero), dmg;
+		if (bow == null) dmg = max ? 8 + 2 * hero.lvl + s : 2 + hero.lvl + s / 2;
+		else {
+			dmg = bow.augment.damageFactor(max ? bow.max() : bow.min());
+			if (max) dmg += Math.max(0, hero.STR() - bow.STRReq()); //força que sobra
+		}
+		//o Salto sempre afasta uma casa antes de atirar
+		dmg = boost(Math.round(dmg * ArcaneBow.factor(hero, max ? 8 : power == 44 ? 2 : 1, max)));
+		//o bônus dos poderes entra duas vezes: em bowDamage e em Char.damage
+		return boost(dmg * times / over);
 	}
-	static int bowHi(Hero hero){
-		com.qsr.customspd.items.weapon.SpiritBow bow = hero.belongings.getItem(com.qsr.customspd.items.weapon.SpiritBow.class);
-		return bow == null ? 8 + 2 * hero.lvl : bow.max();
+
+	private static String shotSpan(Hero hero, int power, int times, int over){
+		return shot(hero, power, false, times, over) + Tr.t(" to ") + shot(hero, power, true, times, over);
+	}
+
+	/** "de X a Y" como o inimigo leva: Char.damage soma o bônus de subclasse e de talentos em todo golpe de poder */
+	private static String span(int lo, int hi){
+		return boost(lo) + Tr.t(" to ") + boost(hi);
 	}
 
 	/** poderes que pedem um alvo (inimigo ou lugar) */
@@ -610,7 +624,7 @@ public class Fists extends Item {
 		}
 		if (MetaForm.formOfPower(power) >= 0){
 			if (!unlocked(power)) GLog.w(Tr.t(NAMES[power]) + Tr.t(" unlocks with a point in the talent of the same name."));
-			else MetaForm.become(this, hero, power); //confere a energia lá (trocar de animal custa metade)
+			else MetaForm.become(this, hero, power); //confere a energia lá
 			return;
 		}
 		if (!unlocked(power)){

@@ -1,5 +1,14 @@
 # Changelog
 
+## Dois talentos novos e textos certos
+
+- O Espadachim Espectral ganhou o talento Espírito Vingativo, na faixa 3: com menos de 40% da vida, os poderes causam 25% a mais de dano por ponto (até 2 pontos).
+- O Invocador ganhou o talento Mestre dos Pactos, na faixa 3: os poderes causam 15% a mais de dano por ponto (até 2 pontos).
+- A descrição dos poderes agora mostra o dano de verdade, já com o bônus da subclasse, dos talentos e, no Besteiro, da distância. O dano em si não mudou.
+- Espinhos de Lava mostra o dano. Tiro Perfurante, Virote de Gelo e Marca do Caçador avisam que gastam 1 de energia.
+- O Guarda Fantasma tem uma última fala.
+- Saiu dos Ajustes a aba de conexão, que não fazia nada.
+
 ## Cópia do Invocador e travamentos
 
 - Receber os itens da Cópia do Pacto não fecha mais o jogo nem perde item, mesmo se você tocar na tela na mesma hora.

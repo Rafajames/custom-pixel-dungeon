@@ -660,6 +660,28 @@ class PowerCheck {
 		begin(at + 1);
 	}
 
+	private static final java.util.regex.Pattern SPAN = java.util.regex.Pattern.compile("(\\d+) (?:a|to) (\\d+)"), ONE = java.util.regex.Pattern.compile(": (\\d+)");
+
+	/** o texto do poder promete o dano medido; no Besteiro ele cobre todas as distâncias, então só pode ser mais largo */
+	private static String promise(Case c) {
+		String text = Fists.describe(c.power);
+		java.util.regex.Matcher m = SPAN.matcher(text);
+		float lo, hi;
+		if (m.find()) {
+			lo = Integer.parseInt(m.group(1));
+			hi = Integer.parseInt(m.group(2));
+		} else {
+			m = ONE.matcher(text);
+			if (!m.find()) return " textoSemDano";
+			lo = hi = Integer.parseInt(m.group(1));
+		}
+		float slack = 1 + c.hi * 0.02f;
+		boolean far = c.cls == HeroClass.ARCHER;
+		boolean ok = far ? lo <= c.lo + slack && lo > c.lo * 0.8f && hi >= c.hi - slack && hi < c.hi * 1.3f
+				: Math.abs(lo - c.lo) <= slack && Math.abs(hi - c.hi) <= slack;
+		return ok ? "" : " texto=" + lo + " a " + hi + " certo " + c.lo + " a " + c.hi;
+	}
+
 	private static void cast(Hero hero, Case c) throws Exception {
 		prepare(hero, c.cls, c.sub);
 		if (c.cls == HeroClass.ARCHER) {
@@ -671,6 +693,7 @@ class PowerCheck {
 		for (int[] xy : c.at) put(xy[0], xy[1], false);
 		if (c.safeAt != null) put(c.safeAt[0], c.safeAt[1], true);
 		if (c.before != null) c.before.run(hero);
+		if (c.hits > 0 && times == 0) problem += promise(c);
 		Dungeon.observe();
 		int aim = c.power == Fists.SWAP ? swapTo : cell(c.aim, 0);
 		castAt = Actor.now();

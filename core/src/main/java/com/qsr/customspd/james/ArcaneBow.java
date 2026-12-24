@@ -80,11 +80,14 @@ public class ArcaneBow {
 	/** dano do tiro do arco com as propriedades de distância e mira */
 	public static int damage(Char owner, Char target, int dmg) {
 		if (!archer(owner)) return dmg;
-		float f = 1f + steady((Hero) owner);
-		if (tier(owner) >= 5 && target != null) {
-			f += 0.05f * Math.min(8, Dungeon.level.distance(owner.pos, target.pos));
-		}
-		return Math.round(dmg * f);
+		return Math.round(dmg * factor((Hero) owner, target == null ? 0 : Dungeon.level.distance(owner.pos, target.pos), true));
+	}
+
+	/** multiplicador do tiro a essa distância; aim = conta a Mira Firme, se o herói está parado */
+	static float factor(Hero hero, int distance, boolean aim) {
+		float f = aim ? 1f + steady(hero) : 1f;
+		if (tier(hero) >= 5) f += 0.05f * Math.min(8, distance);
+		return f;
 	}
 
 	/** efeitos de cada flechada do arco */

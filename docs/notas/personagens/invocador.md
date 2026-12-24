@@ -10,6 +10,8 @@
   ao morrer deixa tudo no chão; abre portas e baús com as chaves dela; não faz missões.
 - Na entrega (`PactCopy.interact`) o herói fica ocupado desde a primeira linha (`h.busy()`). Não tirar: sem isso o jogo
   fecha ou perde item. O `CopyCheck` do teste rápido confere.
+- Talento **Mestre dos Pactos** na faixa 3 desde 24/12 (antes não aparecia): +15% de dano dos poderes por ponto, até 30%.
+  O Necromante passa de +25% para +55%.
 
 ## Falta (crítica de 15/12)
 - Aliados demais sem ligação (Cópia, Companheiro do Sino com desenho de Gnoll, Legião da armadura).

@@ -3,6 +3,7 @@
 ## Pronto (main)
 - Poderes saíram da árvore e ficam no menu da **Máscara Espectral**.
 - Poderes hoje: Passo Sombra (1), Lâmina Esmeralda (2), Toque do Além (3), Duplo Espectral (4).
+- Talento **Espírito Vingativo** na faixa 3 desde 24/12 (antes não aparecia): até +50% de dano dos poderes com menos de 40% da vida.
 
 ## Decisões do James (15/12)
 - **A Katana de Gelo fica como está.**

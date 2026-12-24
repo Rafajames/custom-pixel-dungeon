@@ -1,8 +1,8 @@
 # Implementação da segunda auditoria: registro oficial
 
-Atualizado na Conversa 06 (24/12/2026, horário de Manaus). Toda conversa lê este arquivo no começo e o atualiza no fim.
+Atualizado na Conversa 07 (24/12/2026, horário de Manaus). Toda conversa lê este arquivo no começo e o atualiza no fim.
 
-**Situação em uma linha:** A1 a A6, B1 e C1 prontas; a B2 espera um clique do James; falta o teste geral e o celular dele. Próxima: Conversa 07 (D1 e E1).
+**Situação em uma linha:** A1 a A6, B1, C1, D1 e E1 prontas; a B2 espera um clique do James; falta o teste geral e o celular dele. Próxima: Conversa 08 (A7, C2, C3 e C4, só avaliar).
 
 ## 1. Objetivo geral
 
@@ -52,8 +52,8 @@ em passos pequenos, com teste antes e depois.
 | 04 | A5 Varinha de gelo; A6 Testes que medem | A1, A2 e A3, que viram testes fixos | **Prontas e aprovadas para o `main`** |
 | 05 | B1 Publicar só com tudo verde; B2 Proteger o `main` | A5. B2 só depois de B1 validada | **B1 pronta e ensaiada. B2 preparada, falta ligar** |
 | 06 | C1 Documentação e índice | Melhor depois de B1, para descrever a trava real | **Pronta e aprovada para o `main`** |
-| 07 | D1 Dois talentos; E1 Textos e opções | A6 | **Próxima**, com prévia |
-| 08 | A7, C2, C3, C4 (avaliar cada uma) | A7: A1 e A2. C2: A6. C4: C3 | Pendente |
+| 07 | D1 Dois talentos; E1 Textos e opções | A6 | **Prontas.** Fotos de antes e depois entregues ao James |
+| 08 | A7, C2, C3, C4 (avaliar cada uma) | A7: A1 e A2. C2: A6. C4: C3 | **Próxima** |
 | 09 | B3 Chave de assinatura | | **Cancelada** pelo James em 23/12: a chave atual fica |
 
 Se a Conversa 04 crescer, separar: primeiro A5, depois A6 com um assunto por branch.
@@ -89,6 +89,7 @@ Se a Conversa 04 crescer, separar: primeiro A5, depois A6 com um assunto por bra
 | 04 | `claude/project-thread-dchox9`, a partir do `main` | Só testes: `WandOfFrost.java` (`selfTest`), `PowerCheck.java`, `ReopenCheck.java` e `PowerTableTest.kt` (novos), `AutoTest.java`, `core/build.gradle` | "A5: ..." e "A6: ..." |
 | 05 | `claude/project-thread-co70gi`, a partir do `main` | Só automação: `apk.yml`, `teste.yml`, `tools/publicar.py`, `tools/repete-download.sh` e `tools/ensaio_publicacao.sh` (novos), `tools/ciclo.sh`, `scripts/check.sh`, `docs/protecao-main.json` | "B1: ..." |
 | 06 | `claude/project-thread-a4ehcr`, a partir do `main` | Só documentos e checagem: `regras-tecnicas.md`, `indice-james.md` e `tools/docs_check.py` (novos), `scripts/check.sh`, `tools/novo-item.py`, páginas corrigidas | "C1: ..." |
+| 07 | `claude/project-thread-ql24nt`, a partir do `main` | D1: `Talent.java`, `TalentTierTest.kt` (novo). E1: `Fists.java`, `ArcaneBow.java`, `WndSettings.java`, textos nos dois idiomas. Testes: `PowerCheck.java`, `TextShow.java` (novo), `AutoTest.java` | "D1: ..." e "E1: ...", separados para dar para desfazer um só |
 
 ## 10 e 11. Testes
 
@@ -120,6 +121,8 @@ Se a Conversa 04 crescer, separar: primeiro A5, depois A6 com um assunto por bra
 | 05 | Ensaio no GitHub, em release separado | Teste vermelho, pacote errado, assinatura errada e envio que falha: barrados, com o arquivo atual no ar. Versão boa passou. `latest` intocado |
 | 06 | Links de todas as páginas e índice de `james/` | Tudo certo; link quebrado e arquivo fora do índice, de propósito, foram acusados |
 | 06 | 3 itens criados pela receita, numa cópia | Passam na checagem de idiomas e compilam. Teste rápido: 318 certos, 0 falhas |
+| 07 | Todo talento próprio dos 5 personagens novos aparece uma vez, com e sem subclasse; os dois novos gastam ponto, funcionam e voltam ao abrir | Falhava antes da D1, passa depois |
+| 07 | Texto de cada poder que bate comparado com o dano medido | 77 medidas certas, texto e dano iguais |
 
 Os números da auditoria (1.800 saídas, 3.167 testes da varinha e outros) foram medidos em cópias, por outra conversa. Aqui não foram repetidos.
 
@@ -135,6 +138,13 @@ Achados da Conversa 00, **lendo o código**. Nenhum foi reproduzido ainda.
 6. **A gravação são dois arquivos** (herói e andar). Cada um é trocado com cópia temporária, mas o par não. Se o Android encerrar o jogo entre os dois, um item pode sumir ou dobrar. É um caso diferente do A1: registrar e avaliar, sem ampliar a etapa por conta própria.
 7. **A A2 diminui a brecha, mas sobra um instante** entre `ready()` e `h.busy()`. A Conversa 02 deve medir e dizer se importa.
 8. **Falha de download continua acontecendo.** Em 23/12, às 22:08, o teste de `368760b` ficou vermelho por erro 429 do servidor, não pelo jogo. A B1 precisa tratar isso, ou vai barrar versão boa.
+
+### Achados da Conversa 07
+
+- **Por que o texto mostrava dano menor:** ele esquecia os bônus. No Invocador medido na auditoria, os 25% do Necromante. No Besteiro, a força que sobra e, do nível 30 em diante, a distância.
+- **Novo, não mexido: no Besteiro e no Contra-Ataque, o bônus de dano dos talentos entra duas vezes** (em `bowDamage` ou `counter`, e de novo em `Char.damage`). Olho Afiado promete +24% com 2 pontos e dá cerca de +54% nos poderes. O texto mostra o valor real. Mudar é equilíbrio: decisão do James.
+- **Nenhuma opção da aba de conexão funcionava,** nem a de atualizações: ninguém chama essas buscas. A aba inteira saiu. O botão de atualizar o jogo é outra coisa e não mudou. Os módulos `services` ficam.
+- O aviso de idioma incompleto da tela de título abria a aba de som; agora abre a de idiomas.
 
 ### Achados da Conversa 06
 
@@ -181,7 +191,7 @@ Achados da Conversa 00, **lendo o código**. Nenhum foi reproduzido ainda.
 - Pode analisar, criar branch, implementar e testar. **Junção no `main`, publicação, troca de chave e ação sem volta: só com ok explícito.**
 - Não aceitar espera que salva com o turno ainda ativo.
 - O custo mínimo de qualquer poder é 1 de energia. Na E1 muda o texto, não o valor.
-- D1 e E1 precisam de prévia aprovada.
+- D1 e E1 precisavam de prévia aprovada. Em 23/12, por voz, logo depois de ouvir a lista com os dois talentos e os textos, o James disse que não quer revisar tudo e que já deixa aprovado. Foram publicadas com as fotos entregues junto.
 - A1: aprovada para o `main` em 23/12. O teste no celular fica para depois da atualização.
 - Celular do James: Poco F3, com a versão mais nova que ele recebeu. O último Android oficial do modelo é o 13, segundo sites de tecnologia; o número no aparelho não foi conferido. Incluir o Android 13 nos testes, mesmo fora das 3 versões mais novas.
 - Conferir o jogo nas 3 versões mais novas do Android. O mínimo 4.4 continua.
@@ -199,6 +209,7 @@ Achados da Conversa 00, **lendo o código**. Nenhum foi reproduzido ainda.
 - A4: rodada completa do `jogador.yml` com os 11 personagens (120 minutos); precisa abrir com "RODADA COMPLETA".
 - A5 e A6: nada no celular. Na rodada completa, o teste de todos os andares (`tools/ciclo.sh completo`) precisa terminar verde.
 - C1: nada.
+- D1 e E1: no celular, abrir Ajustes e ver as abas; ver as fotos e dizer se algo fica diferente.
 - B1: nada no celular, além de o botão de atualizar trazer a versão nova normalmente.
 - Cada conversa seguinte acrescenta aqui o que deixou de testar.
 
@@ -207,6 +218,7 @@ Achados da Conversa 00, **lendo o código**. Nenhum foi reproduzido ainda.
 | Decisão | Quando | Recomendação |
 |---|---|---|
 | Como validar a A1 no celular, já que o James não quer baixar APK de teste? | Agora | Depois dos testes, juntar no `main` com o ok dele e conferir no jogo normal |
+| Besteiro: o bônus dos talentos vale em dobro nos poderes. Fica assim? | Quando mexer no equilíbrio | Deixar como está até a revisão: tirar enfraquece o Besteiro |
 | Ligar a proteção do `main` (B2) | Agora, passos em [ETAPA_B1_B2](transferencias/ETAPA_B1_B2.md) | Sim. Não segura as outras conversas |
 
 ## 15. Riscos conhecidos
@@ -220,5 +232,5 @@ Achados da Conversa 00, **lendo o código**. Nenhum foi reproduzido ainda.
 
 ## 16. Próxima etapa
 
-Conversa 07, D1 e E1. Texto pronto para copiar: [PROMPT_CONVERSA_07.md](transferencias/PROMPT_CONVERSA_07.md).
-Transferências: [ETAPA_00.md](transferencias/ETAPA_00.md), [ETAPA_A1.md](transferencias/ETAPA_A1.md), [ETAPA_A2_A3.md](transferencias/ETAPA_A2_A3.md), [ETAPA_A4.md](transferencias/ETAPA_A4.md), [ETAPA_A5_A6.md](transferencias/ETAPA_A5_A6.md), [ETAPA_B1_B2.md](transferencias/ETAPA_B1_B2.md), [ETAPA_C1.md](transferencias/ETAPA_C1.md).
+Conversa 08, avaliar A7, C2, C3 e C4. Texto pronto para copiar: [PROMPT_CONVERSA_08.md](transferencias/PROMPT_CONVERSA_08.md).
+Transferências: [ETAPA_00.md](transferencias/ETAPA_00.md), [ETAPA_A1.md](transferencias/ETAPA_A1.md), [ETAPA_A2_A3.md](transferencias/ETAPA_A2_A3.md), [ETAPA_A4.md](transferencias/ETAPA_A4.md), [ETAPA_A5_A6.md](transferencias/ETAPA_A5_A6.md), [ETAPA_B1_B2.md](transferencias/ETAPA_B1_B2.md), [ETAPA_C1.md](transferencias/ETAPA_C1.md), [ETAPA_D1_E1.md](transferencias/ETAPA_D1_E1.md).

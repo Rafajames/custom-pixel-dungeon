@@ -730,6 +730,7 @@ public class AutoTest {
 		if (Vitrine.ON) {
 			if (frames >= 20) {
 				if (HeroShow.ON) HeroShow.frame(DIR);
+				else if (TextShow.ON) TextShow.frame();
 				else if (StaffShow.ON) StaffShow.frame(DIR);
 				else if (SpikeShow.ON) SpikeShow.frame(DIR);
 				else if (WindShow.ON) WindShow.frame(DIR);
@@ -2220,7 +2221,7 @@ public class AutoTest {
 		pixmap.dispose();
 	}
 
-	private static void shot(String name) {
+	static void shot(String name) {
 		Pixmap pixmap = Pixmap.createFromFrameBuffer(0, 0, Gdx.graphics.getBackBufferWidth(), Gdx.graphics.getBackBufferHeight());
 		PixmapIO.writePNG(Gdx.files.absolute(DIR + "/" + name + ".png"), pixmap, -1, true);
 		pixmap.dispose();

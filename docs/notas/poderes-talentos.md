@@ -9,6 +9,10 @@
   botão na barra.
 - **Botão de ação**: segurar um poder no menu deixa ele no **botão do canto direito** (como o
   Livro Sagrado). **Nunca** pôr atalho na barra de baixo (`PowerCore.setQuick`). Vale para todos.
+- **No máximo 4 talentos nas faixas 1, 2, 5 e 6** dos personagens novos: o quinto some calado (`Talent.limitTier`). O que sobra vai
+  para a faixa 3 ou 4 em `initClassTalents`. `TalentTierTest` acusa talento que não aparece.
+- **O texto do poder mostra o dano que o inimigo leva** (`Fists.span` e `shotSpan`), com subclasse, talentos e distância.
+  Mudou a conta do dano? Mude o texto junto: o `PowerCheck` compara os dois.
 - Energia dos poderes fica no buff `PowerCore`.
 - Sem livro de habilidades nos personagens novos. A runa vem da missão do Runista (Mestre Teobaldo,
   irmão do Fabricante de Varinhas), não do kit inicial.
