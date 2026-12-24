@@ -75,7 +75,7 @@ public class Fists extends Item {
 			Tr.n("A lightning bolt that hits the target and nearby enemies."), Tr.n("Hurls an adjacent enemy away and paralyzes it."),
 			Tr.n("A wave around you: pushes and hurts everyone nearby."), Tr.n("Appear next to the enemy and attack."),
 			Tr.n("A beam of energy in a straight line, with enormous damage."), Tr.n("A ranged slash that hits everything in its path."),
-			Tr.n("More damage and speed for 15 turns."), Tr.n("Summons a copy of yourself that explores, fights, picks up items and changes floors with you. It deals 80% of your damage. You can only summon when no copy is alive."), Tr.n("Summons three copies of yourself (each with less health). You can only summon when no copy is alive."),
+			Tr.n("More damage and speed for 15 turns."), Tr.n("Summons a copy of yourself that explores, fights, picks up items and changes floors with you. It deals 80% of your damage. You can only summon when no copy is alive."), Tr.n("Summons two copies of yourself (each with less health). You can only summon when no copy is alive."),
 			Tr.n("A strike that freezes an adjacent enemy."),
 			Tr.n("Meteors fall on the chosen area."), Tr.n("Pulls enemies to one point and hurts them."), Tr.n("Freezes the enemies around you."),
 			Tr.n("A ranged shot of light that stuns the enemy."), Tr.n("Your weapon deals extra holy damage for 50 turns."),

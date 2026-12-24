@@ -130,7 +130,7 @@ public class Duelo {
 		add("copia e onda", HeroClass.SUMMONER, none, 9, 4);
 		add("exercito e onda", HeroClass.SUMMONER, HeroSubClass.DOPPELGANGER, 10, 4);
 		STYLES.add(new Style("copia e companheiro", HeroClass.SUMMONER, none, 9, 4).allies(false, true));
-		STYLES.add(new Style("3 copias e companheiro", HeroClass.SUMMONER, HeroSubClass.DOPPELGANGER, 10, 4).allies(false, false));
+		STYLES.add(new Style("copias do exercito e companheiro", HeroClass.SUMMONER, HeroSubClass.DOPPELGANGER, 10, 4).allies(false, false));
 		STYLES.add(new Style("cavaleiro copia e companheiro", HeroClass.SUMMONER, HeroSubClass.NECROMANCER, 34, 28).allies(true, true));
 		STYLES.add(new Style("cavaleiro esqueleto e companheiro", HeroClass.SUMMONER, HeroSubClass.NECROMANCER, 34, 28).servants(1).allies(true, false));
 		add("cavaleiro", HeroClass.SUMMONER, HeroSubClass.NECROMANCER, Fists.KNIGHT, 34, 28);

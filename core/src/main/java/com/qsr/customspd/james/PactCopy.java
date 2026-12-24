@@ -50,7 +50,7 @@ public class PactCopy extends DirectableAlly {
 	/** folha do herói com olhos vermelhos (tools/make_copia_olhos.py) */
 	public static final String COPY_SHEET = "sprites/chars/copia/james_hero_summoner_olhos.png";
 	/** quantas cópias podem existir ao mesmo tempo; a mais antiga some quando passa disso */
-	public static final int MAX = 3;
+	public static final int MAX = 2;
 	/** turnos que ela fica do seu lado depois que você manda ela te seguir */
 	private static final int FOLLOW_TURNS = 20;
 
@@ -88,7 +88,7 @@ public class PactCopy extends DirectableAlly {
 	public static int create(Hero hero, int amount) {
 		int made = 0;
 		int share = amount <= 1 ? 50 : 30;
-		//em volta do herói: dois em cima e um embaixo, depois o que sobrar
+		//em volta do herói: dois em cima, depois o que sobrar
 		for (int n : new int[]{0, 2, 5, 3, 7, 1, 4, 6}) {
 			if (made >= amount) break;
 			int c = hero.pos + PathFinder.CIRCLE8[n];

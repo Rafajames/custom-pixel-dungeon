@@ -113,7 +113,7 @@ public final class SummonerPowers {
 	/** especial do Doppelgänger: duas cópias saem do chão juntas, com as almas douradas */
 	private static void army(Fists core, Hero hero){
 		HashSet<Object> before = new HashSet<>(Dungeon.level.mobs);
-		if (!summon(hero, 2)) return; // o Doppelgänger tem no máximo 2 cópias
+		if (!summon(hero, PactCopy.MAX)) return;
 		ArrayList<CharSprite> made = new ArrayList<>();
 		for (Mob m : Dungeon.level.mobs) if (m instanceof PactCopy && !before.contains(m)) made.add(m.sprite);
 		cast(core, hero, 10, SoulFx.DOUBLE, made.toArray(new CharSprite[0]));

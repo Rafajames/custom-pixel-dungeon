@@ -11,6 +11,7 @@
 
 - A Cópia do Pacto causa 80% do dano do herói (era 70%), também quando usa uma arma que achou.
 - Só dá para invocar outra cópia, ou o Exército, quando nenhuma cópia está viva. A tentativa não gasta energia.
+- O Exército do Doppelgänger chama 2 cópias (eram 3).
 - O Necromante mantém até 3 aliados no total: esqueletos, Cavaleiro de Osso, cópia e companheiro do Sino. Com 3 de pé, o Cavaleiro toma o lugar de um esqueleto.
 - O companheiro do Sino também causa menos dano, junto com os esqueletos.
 

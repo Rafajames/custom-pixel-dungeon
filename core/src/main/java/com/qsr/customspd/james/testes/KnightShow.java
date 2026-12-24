@@ -112,7 +112,7 @@ public class KnightShow {
 			hero.buff(PowerCore.class).doAction();
 			int n = 0;
 			for (Mob m : l.mobs) if (m instanceof PactCopy) n++;
-			AutoTest.log(ok(n == 2) + "exercito com " + n + " copias");
+			AutoTest.log(ok(n == PactCopy.MAX) + "exercito com " + n + " copias");
 		}
 		if (frame == SWAP) {
 			for (Mob m : l.mobs) if (m instanceof PactCopy && l.heroFOV[m.pos]) copy = (PactCopy) m;
