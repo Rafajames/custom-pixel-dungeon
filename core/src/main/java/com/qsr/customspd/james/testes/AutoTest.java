@@ -98,7 +98,19 @@ public class AutoTest {
 		return DIR != null;
 	}
 
+	/** o que o teste dos andares tem de ter feito; sem isso, "nenhuma falha" quer dizer que nada foi testado */
+	private static final String[] MUST = {"OK andar ", "OK varinha de gelo", "OK medida poder ", "OK medida especial ", "OK medidas feitas",
+			"OK salvar e abrir", "OK volta-no-tempo", "OK escadas"};
+	private static final int[] ran = new int[MUST.length];
+
+	/** no fim do teste dos andares: acusa o que não rodou */
+	private static void checkRan() {
+		for (int i = 0; i < MUST.length; i++) if (ran[i] == 0) log("FALHA não rodou: " + MUST[i].substring(3).trim());
+		if (floors == null || ran[0] < floors.size()) log("FALHA andares: " + ran[0] + " de " + (floors == null ? 0 : floors.size()));
+	}
+
 	static void log(String line) {
+		for (int i = 0; i < MUST.length; i++) if (line.startsWith(MUST[i])) ran[i]++;
 		System.out.println("AUTOTESTE " + line);
 		Gdx.files.absolute(DIR + "/relatorio.txt").writeString(line + "\n", true, "UTF-8");
 	}
@@ -420,6 +432,47 @@ public class AutoTest {
 		}
 	}
 
+	/** JAMES_PODERES=20 pula os andares e só mede os poderes e a gravação, 20 vezes seguidas (alarme falso aparece aqui) */
+	private static final int REPEAT = number(System.getenv("JAMES_PODERES"));
+	private static int measure = 0, round = 1;
+
+	private static int number(String s) {
+		return s == null || s.isEmpty() ? 0 : Integer.parseInt(s.trim());
+	}
+
+	/** mede os poderes e os especiais no andar 1 e confere que salvar, fechar e abrir devolve tudo */
+	private static void measures() {
+		boolean here = Game.scene() instanceof GameScene && Dungeon.hero != null && "1".equals(Dungeon.levelName);
+		if (measure == 0) {
+			measure = 1;
+			waiting = 0;
+			InterlevelScene.mode = InterlevelScene.Mode.RETURN;
+			InterlevelScene.returnLevel = "1";
+			InterlevelScene.returnPos = -1;
+			Game.switchScene(InterlevelScene.class);
+		} else if (measure == 1) {
+			if (!here) {
+				if (++waiting < 1500) return;
+				log("FALHA medidas: NAO RODOU, o andar 1 não carregou");
+				finish();
+			} else if (++waiting > 30 && !PowerCheck.frame()) {
+				measure = 2;
+				waiting = 0;
+			}
+		} else if (!ReopenCheck.frame()) {
+			if (round < REPEAT) {
+				log("OK rodada " + round + " de " + REPEAT);
+				round++;
+				measure = 0;
+				PowerCheck.reset();
+				ReopenCheck.reset();
+				return;
+			}
+			measure = 3;
+			if (REPEAT > 0) finish();
+		}
+	}
+
 	/** volta no tempo de verdade e confere o jogo novo */
 	private static void timeTravel() {
 		if (travel < 0) {
@@ -469,6 +522,7 @@ public class AutoTest {
 		waiting = 0;
 		if (stairs == 3) {
 			log("OK escadas: desceu ao andar 2 e subiu de volta para a aldeia");
+			checkRan();
 			finish();
 			return;
 		}
@@ -564,11 +618,16 @@ public class AutoTest {
 			Explorador.frame(DIR);
 			return;
 		}
+		if (REPEAT > 0 && index >= 0) {
+			measures();
+			return;
+		}
 		if (index >= 0 && floors != null && index >= floors.size()) {
 			if (talentShot < TALENT_SHOTS.length) talentShots();
 			else if (fichas == null || ficha < fichas.size()) fichaShots();
 			else if (shotIdx < ARENA_SHOTS.length) arenaShots();
 			else if (rockFrame >= 0) rockShots();
+			else if (measure < 3) measures();
 			else timeTravel();
 			return;
 		}
