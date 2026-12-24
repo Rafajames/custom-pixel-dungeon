@@ -81,6 +81,9 @@ public class Duelo {
 		}
 		/** aliados já de pé no começo: companheiro do Sino, Cavaleiro de Osso e cópia */
 		boolean pet, knight, copy;
+		/** cópias do Doppelgänger com arma, armadura e varinha de nível 30 (o que o herói daria) */
+		boolean gear;
+		Style gear() { gear = true; return this; }
 		Style servants(int n) { servants = n; return this; }
 		Style allies(boolean knight, boolean copy) {
 			pet = true;
@@ -131,6 +134,7 @@ public class Duelo {
 		add("exercito e onda", HeroClass.SUMMONER, HeroSubClass.DOPPELGANGER, 10, 4);
 		STYLES.add(new Style("copia e companheiro", HeroClass.SUMMONER, none, 9, 4).allies(false, true));
 		STYLES.add(new Style("copias do exercito e companheiro", HeroClass.SUMMONER, HeroSubClass.DOPPELGANGER, 10, 4).allies(false, false));
+		STYLES.add(new Style("copias do exercito equipadas", HeroClass.SUMMONER, HeroSubClass.DOPPELGANGER, 10, 4).allies(false, false).gear());
 		STYLES.add(new Style("cavaleiro copia e companheiro", HeroClass.SUMMONER, HeroSubClass.NECROMANCER, 34, 28).allies(true, true));
 		STYLES.add(new Style("cavaleiro esqueleto e companheiro", HeroClass.SUMMONER, HeroSubClass.NECROMANCER, 34, 28).servants(1).allies(true, false));
 		add("cavaleiro", HeroClass.SUMMONER, HeroSubClass.NECROMANCER, Fists.KNIGHT, 34, 28);
@@ -382,7 +386,21 @@ public class Duelo {
 	private static float refusedAt = -1;
 	private static int tries = 0;
 
+	/** dá à cópia uma arma, uma armadura e uma varinha de nível 30 (o que o herói daria a ela) */
+	private static void gearUp(PactCopy copy) {
+		com.qsr.customspd.items.weapon.melee.Sword sword = new com.qsr.customspd.items.weapon.melee.Sword();
+		sword.level(30);
+		com.qsr.customspd.items.armor.ScaleArmor armor = new com.qsr.customspd.items.armor.ScaleArmor();
+		armor.level(30);
+		WandOfMagicMissile wand = new WandOfMagicMissile();
+		wand.level(30);
+		copy.equip(sword);
+		copy.equip(armor);
+		copy.equip(wand);
+	}
+
 	private static void play(Hero hero, Style s) throws Exception {
+		if (s.gear) for (Mob m : Dungeon.level.mobs) if (m instanceof PactCopy && ((PactCopy) m).weapon() == null) gearUp((PactCopy) m);
 		Target near = null;
 		for (Target t : targets) if (near == null || Dungeon.level.distance(hero.pos, t.pos) < Dungeon.level.distance(hero.pos, near.pos)) near = t;
 		boolean adjacent = Dungeon.level.adjacent(hero.pos, near.pos);
