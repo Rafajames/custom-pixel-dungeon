@@ -54,7 +54,7 @@ em passos pequenos, com teste antes e depois.
 | 06 | C1 Documentação e índice | Melhor depois de B1, para descrever a trava real | Pendente |
 | 07 | D1 Dois talentos; E1 Textos e opções | A6 | Pendente, com prévia |
 | 08 | A7, C2, C3, C4 (avaliar cada uma) | A7: A1 e A2. C2: A6. C4: C3 | Pendente |
-| 09 | B3 Chave de assinatura | Decisão do James e celulares para teste | Pendente |
+| 09 | B3 Chave de assinatura | | **Cancelada** pelo James em 23/12: a chave atual fica |
 
 Se a Conversa 04 crescer, separar: primeiro A5, depois A6 com um assunto por branch.
 
@@ -77,7 +77,6 @@ Se a Conversa 04 crescer, separar: primeiro A5, depois A6 com um assunto por bra
 | C2 | Os 58 números com os mesmos dados antes e depois |
 | C3 | APK e PC montam; pacote e assinatura iguais; duas mudanças separadas |
 | C4 | Peças de 16 KB; todos os andares; partida longa no celular do James |
-| B3 | Atualiza por cima no Android 9 ou mais novo e num mais antigo, com partida e mods intactos |
 
 ## 7 a 9. Alterações, arquivos e commits
 
@@ -115,6 +114,7 @@ Achados da Conversa 00, **lendo o código**. Nenhum foi reproduzido ainda.
 - O custo mínimo de qualquer poder é 1 de energia. Na E1 muda o texto, não o valor.
 - D1 e E1 precisam de prévia aprovada.
 - Conferir o jogo nas 3 versões mais novas do Android. O mínimo 4.4 continua.
+- **A chave de assinatura fica como está** (23/12). A B3 saiu do plano; não propor de novo. A B1 continua conferindo se o APK saiu com a chave atual.
 - Não dividir `james/`, `StaffSpecial` nem `BossKinds`; não apagar poderes nem `services`.
 
 ## 14. Decisões pendentes
@@ -124,13 +124,13 @@ Achados da Conversa 00, **lendo o código**. Nenhum foi reproduzido ainda.
 | Qual é o celular e a versão do Android? | Até o fim da Conversa 01 | Só informar |
 | Como validar a A1 no celular, já que o James não quer baixar APK de teste? | Fim da Conversa 01 | Depois dos testes, juntar no `main` com o ok dele e conferir no jogo normal |
 | Ligar a proteção do `main` (B2) | Conversa 05 | Sim, depois da B1 |
-| O jogo vai para outras pessoas? | Antes da Conversa 09 | Se sim, adiantar a B3 |
 
 ## 15. Riscos conhecidos
 
 - **Todo envio ao `main` gera e publica uma versão, até de documento.** Por isso estes documentos ficam no branch até o James autorizar.
 - **Quem começar pelo `main` não verá estes documentos.** Cada conversa parte do branch da anterior enquanto não houver junção.
 - Nome de classe, número de poder e nome de personagem são gravados na partida. Não mudar.
+- A chave de assinatura é pública. O James conhece e decidiu manter.
 - Nada da auditoria foi testado em celular.
 - Prova de conserto só vale se o mesmo ensaio **falhar antes** dele. Em velocidade normal o defeito da A1 não apareceu em 900 saídas; é preciso o robô acelerado.
 
