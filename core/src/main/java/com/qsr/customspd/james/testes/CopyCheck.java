@@ -16,15 +16,15 @@ import java.util.ArrayList;
  * Entrega da Cópia do Pacto: enquanto ela passa os itens, o herói tem de estar ocupado. Se estiver livre, a tela
  * anda com a cópia ou aceita um toque no meio da entrega, e o jogo fecha ou perde um item.
  */
-class CopyCheck {
+public class CopyCheck {
 
 	private static int step = 0, frames = 0;
 	private static PactCopy copy;
 	private static Item sword;
 	private static volatile boolean delivered, freeHero;
 
-	/** imita um aparelho lento: segura a entrega por mais que um passo livre da cópia (0,3 s) */
-	private static class Slow extends PotionOfStrength {
+	/** imita um aparelho lento: segura a entrega por mais que um passo livre da cópia (0,3 s). Pública: o ItemCheck cria todo item */
+	public static class Slow extends PotionOfStrength {
 		@Override
 		public boolean collect(Bag container) {
 			freeHero = Dungeon.hero.ready;
