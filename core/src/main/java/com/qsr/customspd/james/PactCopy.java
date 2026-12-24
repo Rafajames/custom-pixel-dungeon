@@ -25,6 +25,10 @@ import com.qsr.customspd.actors.buffs.Haste;
 import java.util.ArrayList;
 import com.qsr.customspd.items.scrolls.ScrollOfTeleportation;
 import com.qsr.customspd.scenes.GameScene;
+import com.qsr.customspd.effects.MagicMissile;
+import com.qsr.customspd.items.wands.DamageWand;
+import com.qsr.customspd.mechanics.Ballistica;
+import com.watabou.utils.Callback;
 import com.qsr.customspd.sprites.CharSprite;
 import com.qsr.customspd.sprites.MirrorSprite;
 import com.qsr.customspd.utils.GLog;
@@ -64,6 +68,13 @@ public class PactCopy extends DirectableAlly {
 	/** postura escolhida pelo herói: Ataque segue e luta, Defesa fica perto, Exploração anda sozinha */
 	public enum Posture { ATTACK, DEFENSE, EXPLORE }
 	private Posture posture = Posture.EXPLORE;
+	/** varinha de dano que ela usa: as cargas são dela (não gasta as do herói) */
+	private DamageWand wand;
+	private int wandCharges = 0;
+	private int wandRecharge = 0;
+	/** alcance e recarga (turnos por carga) da varinha dela */
+	private static final int WAND_RANGE = 6;
+	private static final int WAND_RECHARGE_TURNS = 40;
 
 	{
 		spriteClass = Sprite.class;
@@ -128,7 +139,7 @@ public class PactCopy extends DirectableAlly {
 
 	@Override public String name() { return Tr.t("Pact Copy"); }
 	@Override public String description() {
-		String d = Tr.t("A copy of you made by the pact. It explores the floor on its own, fights, picks up what it finds and changes floors along with you. It uses only the weapon and armor you give it, and keeps potions of healing and haste; it opens chests and doors with the keys it finds; it carries everything else and hands it over when you tap it. It leaves quest items for you.");
+		String d = Tr.t("A copy of you made by the pact. It explores the floor on its own, fights, picks up what it finds and changes floors along with you. It uses only the weapon, armor and wand you give it, and keeps potions of healing and haste; it opens chests and doors with the keys it finds; it carries everything else and hands it over when you tap it. It leaves quest items for you.");
 		d += Tr.t("\n\nStrength: ") + str;
 		if (weapon != null) d += Tr.t("\nWeapon: ") + weapon.name();
 		if (armor != null) d += Tr.t("\nArmor: ") + armor.name();
@@ -385,6 +396,41 @@ public class PactCopy extends DirectableAlly {
 		if (sprite instanceof Sprite) ((Sprite) sprite).updateArmor(armTier);
 	}
 
+	public DamageWand wand() {
+		return wand;
+	}
+
+	public int wandCharges() {
+		return wandCharges;
+	}
+
+	/** o herói dá uma varinha de dano: começa com as cargas cheias, só dela */
+	public void equip(DamageWand w) {
+		if (wand != null) backToHero(wand);
+		wand = w;
+		wandCharges = w.maxCharges;
+		wandRecharge = 0;
+	}
+
+	/** dispara a varinha dela num inimigo em linha reta e perto; gasta uma carga dela */
+	private boolean zap() {
+		if (wand == null || wandCharges < 1 || enemy == null) return false;
+		if (Dungeon.level.distance(pos, enemy.pos) > WAND_RANGE) return false;
+		if (new Ballistica(pos, enemy.pos, Ballistica.PROJECTILE).collisionPos != enemy.pos) return false;
+		wandCharges--;
+		final Char target = enemy;
+		int lvl = wand.buffedLvl();
+		int dmg = com.watabou.utils.Random.NormalIntRange(wand.min(lvl), wand.max(lvl));
+		if (sprite != null && sprite.parent != null) {
+			MagicMissile.boltFromChar(sprite.parent, MagicMissile.MAGIC_MISSILE, sprite, target.pos, new Callback() {
+				@Override public void call() {}
+			});
+		}
+		Sample.INSTANCE.play(Assets.Sounds.ZAP);
+		target.damage(dmg, this);
+		return true;
+	}
+
 	/** vai para a mochila do herói; se não couber, cai no chão onde ela está */
 	private void backToHero(Item item) {
 		if (!item.collect(hero().belongings.backpack)) {
@@ -485,6 +531,8 @@ public class PactCopy extends DirectableAlly {
 		potions.clear();
 		if (weapon != null) backToHero(weapon);
 		if (armor != null) backToHero(armor);
+		if (wand != null) backToHero(wand);
+		wand = null;
 		weapon = null;
 		armor = null;
 		for (Item item : own) {
@@ -566,10 +614,18 @@ public class PactCopy extends DirectableAlly {
 
 		@Override
 		public boolean act(boolean enemyInFOV, boolean justAlerted) {
+			if (wand != null && wandCharges < wand.maxCharges && ++wandRecharge >= WAND_RECHARGE_TURNS) {
+				wandRecharge = 0;
+				wandCharges++;
+			}
 			if (enemyInFOV && attacksAutomatically && !movingToDefendPos && defendingPos == -1) {
 				enemySeen = true;
 				notice();
 				alerted = true;
+				if (zap()) {
+					spend(TICK);
+					return true;
+				}
 				state = HUNTING;
 				target = enemy.pos;
 				return true;
@@ -607,7 +663,7 @@ public class PactCopy extends DirectableAlly {
 		}
 	}
 
-	private static final String ARM = "arm_tier", FOLLOW = "follow", STR = "str", WEAPON = "weapon", ARMOR = "armor", POTIONS = "potions", CARRIED = "carried", GOLD = "gold", POSTURE = "posture";
+	private static final String ARM = "arm_tier", FOLLOW = "follow", STR = "str", WEAPON = "weapon", ARMOR = "armor", POTIONS = "potions", CARRIED = "carried", GOLD = "gold", POSTURE = "posture", WAND = "wand", WAND_CHARGES = "wand_charges", WAND_RECHARGE = "wand_recharge";
 
 	@Override
 	public void storeInBundle(Bundle bundle) {
@@ -621,6 +677,9 @@ public class PactCopy extends DirectableAlly {
 		bundle.put(CARRIED, carried);
 		bundle.put(GOLD, gold);
 		bundle.put(POSTURE, posture.name());
+		if (wand != null) bundle.put(WAND, wand);
+		bundle.put(WAND_CHARGES, wandCharges);
+		bundle.put(WAND_RECHARGE, wandRecharge);
 	}
 
 	@Override
@@ -637,6 +696,9 @@ public class PactCopy extends DirectableAlly {
 		for (com.watabou.utils.Bundlable b : bundle.getCollection(CARRIED)) carried.add((Item) b);
 		gold = bundle.getInt(GOLD);
 		posture = bundle.contains(POSTURE) ? Posture.valueOf(bundle.getString(POSTURE)) : Posture.EXPLORE;
+		if (bundle.contains(WAND)) wand = (DamageWand) bundle.get(WAND);
+		wandCharges = bundle.getInt(WAND_CHARGES);
+		wandRecharge = bundle.getInt(WAND_RECHARGE);
 	}
 
 	/** o desenho do herói com a aura girando atrás (a mesma dos inimigos campeões do Shattered) */

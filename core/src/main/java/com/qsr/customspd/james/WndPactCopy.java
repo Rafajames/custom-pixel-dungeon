@@ -4,6 +4,7 @@ import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.items.Item;
 import com.qsr.customspd.items.armor.Armor;
 import com.qsr.customspd.items.weapon.melee.MeleeWeapon;
+import com.qsr.customspd.items.wands.DamageWand;
 import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.scenes.GameScene;
 import com.qsr.customspd.scenes.PixelScene;
@@ -32,6 +33,7 @@ public class WndPactCopy extends Window {
 
 		String info = Tr.t("Weapon: ") + (copy.weapon() != null ? copy.weapon().name() : Tr.t("none")) + "\n"
 				+ Tr.t("Armor: ") + (copy.armor() != null ? copy.armor().name() : Tr.t("none")) + "\n"
+				+ Tr.t("Wand: ") + (copy.wand() != null ? copy.wand().name() + " " + copy.wandCharges() + "/" + copy.wand().maxCharges : Tr.t("none")) + "\n"
 				+ Tr.t("Posture: ") + postureName(copy.posture());
 		RenderedTextBlock text = PixelScene.renderTextBlock(info, 6);
 		text.maxWidth(WIDTH - 4);
@@ -44,6 +46,9 @@ public class WndPactCopy extends Window {
 		});
 		top = button(Tr.t("Give an armor"), top, new Runnable() {
 			@Override public void run() { pickArmor(); }
+		});
+		top = button(Tr.t("Give a wand"), top, new Runnable() {
+			@Override public void run() { pickWand(); }
 		});
 		for (final PactCopy.Posture p : PactCopy.Posture.values()) {
 			String label = (p == copy.posture() ? "> " : "") + postureName(p);
@@ -89,6 +94,22 @@ public class WndPactCopy extends Window {
 				item.detach(Dungeon.hero.belongings.backpack);
 				copy.equip((MeleeWeapon) item);
 				GLog.i(Tr.t("Your copy equipped: %s."), item.name());
+			}
+		});
+		hide();
+	}
+
+	private void pickWand() {
+		GameScene.selectItem(new WndBag.ItemSelector() {
+			@Override public String textPrompt() { return Tr.t("Give your copy a wand"); }
+			@Override public boolean itemSelectable(Item item) {
+				return item instanceof DamageWand && !(item.cursed && item.cursedKnown);
+			}
+			@Override public void onSelect(Item item) {
+				if (item == null) return;
+				item.detach(Dungeon.hero.belongings.backpack);
+				copy.equip((DamageWand) item);
+				GLog.i(Tr.t("Your copy got a wand: %s."), item.name());
 			}
 		});
 		hide();
