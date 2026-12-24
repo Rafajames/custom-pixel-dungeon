@@ -361,9 +361,9 @@ public class Explorador {
 		}
 		decisions++;
 		Mob enemy = nearestEnemy(hero);
-		if (hero.pos == lastPos && enemy == null && !"descanso".equals(lastDoing) && !"esperar".equals(lastDoing)) samePos++; else samePos = 0;
+		if (hero.pos == lastPos && enemy == null && !"descanso".equals(lastDoing)) samePos++; else samePos = 0;
 		lastPos = hero.pos;
-		if (samePos > 60) {
+		if (samePos > 120) {
 			stuck("parado no mesmo lugar, alvo " + lastTarget);
 			return;
 		}
@@ -1444,11 +1444,36 @@ public class Explorador {
 
 	// ---------- andar pelo mapa ----------
 
+	private static int swaps;
+
+	/** a casa de um aliado encostado no herói e mais perto do destino do que ele, ou -1 */
+	private static int allyInTheWay(Hero hero, int cell) {
+		PathFinder.buildDistanceMap(cell, known());
+		int mine = PathFinder.distance[hero.pos];
+		if (mine == Integer.MAX_VALUE) return -1;
+		for (int o : PathFinder.NEIGHBOURS8) {
+			int c = hero.pos + o;
+			Char ch = Actor.findChar(c);
+			if (ch instanceof com.qsr.customspd.actors.mobs.npcs.DirectableAlly && ch.alignment == Char.Alignment.ALLY
+					&& !(ch instanceof com.qsr.customspd.james.PactCopy) && PathFinder.distance[c] < mine) return c;
+		}
+		return -1;
+	}
+
 	private static void go(Hero hero, int cell) {
 		Integer n = tried.get(cell);
 		tried.put(cell, n == null ? 1 : n + 1);
 		if (n != null && n > 30) ignore.add(cell);
 		if (cell == lastTarget && hero.pos == lastGoPos) {
+			// um aliado parado na passagem: troca de lugar com ele, como o jogador tocando nele
+			int ally = noMove >= 1 ? allyInTheWay(hero, cell) : -1;
+			if (ally >= 0) {
+				swaps++;
+				if (swaps <= 3 || swaps % 50 == 0) event("trocou de lugar com um aliado na passagem (" + swaps + "ª vez)");
+				noMove = 0;
+				if (hero.handle(ally)) hero.next();
+				return;
+			}
 			if (++noMove >= 4) {
 				ignore.add(cell);
 				noMove = 0;
