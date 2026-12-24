@@ -61,6 +61,9 @@ import java.util.Locale;
  * Morrer não acaba o teste: um Ankh abençoado na mochila ressuscita, a morte fica registrada e ele segue.
  *
  * Grava jogador_<classe>.csv (um andar por linha) e linhas JOGADOR/EVENTO no relatório.
+ *
+ * Regra: ele só lê e mexe na partida com a linha dos turnos parada (Actor.holdTurns), e só age na vez do herói.
+ * O fim sai na linha "JOGADOR resultado=<código>", lida por tools/jogador_situacao.py.
  */
 public class Explorador {
 
@@ -119,6 +122,7 @@ public class Explorador {
 		for (int i = 0; i < Cheats.KEYS.length; i++) Cheats.set(i, false);
 		Game.fixedStep = 0.5f; //animações rápidas
 		csv = new StringBuilder("classe,andar,nome,profundidade,nivel,vida_max,forca,turnos,inimigos_mortos,dano_dado,dano_tomado,mortes,sem_comida,itens,ouro,xp,segundos,build,eventos\n");
+		watchScreen();
 		judge = new Jogador(Dungeon.hero, Dungeon.hero.heroClass);
 		bagCount = bagSize(Dungeon.hero);
 		lastHeroHP = Dungeon.hero.HP;
@@ -126,14 +130,78 @@ public class Explorador {
 		AutoTest.log("JOGADOR inicio " + Dungeon.hero.heroClass + " limite " + minutes + " min, runa: " + (r == null ? "não tem" : r.charges() + " cargas"));
 	}
 
+	// ---------- como a partida terminou (códigos lidos por tools/jogador_situacao.py) ----------
+	private static final String DONE = "concluida", DIED = "heroi_morreu", HUNG = "travado", MEMORY = "memoria", ROBOT = "erro_robo";
+	/** erros do próprio robô: com tantos assim a partida não vale mais (já houve noite com 925 mil) */
+	private static final int MAX_ERRORS = 30;
+	/** sem nenhum quadro desenhado, ou com o relógio do jogo parado no meio de um turno, por este tempo: travou */
+	private static final long HUNG_MS = 90_000;
+
+	private static int robotErrors, hangs;
+	private static String firstHang;
+	private static volatile long lastFrameMs;
+
 	public static void frame(String d) {
+		lastFrameMs = System.currentTimeMillis();
 		try {
-			step();
+			// a linha dos turnos fica parada entre duas ações enquanto o robô lê e mexe na partida
+			step(Actor.holdTurns(20));
+		} catch (OutOfMemoryError e) {
+			halt(MEMORY, "memória cheia na vez do robô");
 		} catch (Throwable e) {
 			StackTraceElement top = null;
 			for (StackTraceElement el : e.getStackTrace()) if (el.getClassName().startsWith("com.qsr")) { top = el; break; }
 			event("erro do jogador: " + e + " em " + top);
+			if (++robotErrors >= MAX_ERRORS) finish("o robô errou " + robotErrors + " vezes, a última: " + e + " em " + top, ROBOT);
+		} finally {
+			Actor.releaseTurns();
 		}
+	}
+
+	/** o jogo parou sem ser a vez do herói: a partida pode até seguir, mas o resultado dela já é "travado" */
+	private static void hang(String what) {
+		hangs++;
+		if (firstHang == null) firstHang = "andar " + floorNumber + " (" + floor + "): " + what;
+		event(what);
+	}
+
+	/** onde cada linha de execução do jogo está parada */
+	private static String threads() {
+		StringBuilder b = new StringBuilder();
+		for (java.util.Map.Entry<Thread, StackTraceElement[]> t : Thread.getAllStackTraces().entrySet()) {
+			int n = 0;
+			for (StackTraceElement el : t.getValue()) {
+				if (!el.getClassName().startsWith("com.qsr") && !el.getClassName().startsWith("com.watabou")) continue;
+				if (n++ == 0) b.append(" [").append(t.getKey().getName()).append("]");
+				if (n <= 4) b.append(' ').append(el.getClassName().replace("com.qsr.customspd.", "")).append('.').append(el.getMethodName()).append(':').append(el.getLineNumber());
+			}
+		}
+		return b.toString();
+	}
+
+	/** encerra na hora, sem passar pelo jogo (que não responde mais) */
+	private static void halt(String result, String why) {
+		System.out.println("AUTOTESTE JOGADOR resultado=" + result + " (" + why + ")");
+		System.out.flush();
+		Runtime.getRuntime().halt(4);
+	}
+
+	/** a tela também pode travar, e aí frame() nunca mais é chamado: outra linha de execução vigia */
+	private static void watchScreen() {
+		lastFrameMs = System.currentTimeMillis();
+		Thread t = new Thread("Vigia do robô") {
+			@Override
+			public void run() {
+				while (true) {
+					try { Thread.sleep(5000); } catch (InterruptedException e) { return; }
+					if (System.currentTimeMillis() - lastFrameMs > HUNG_MS) {
+						halt(HUNG, "a tela parou de desenhar no andar " + floorNumber + " (" + floor + "):" + threads());
+					}
+				}
+			}
+		};
+		t.setDaemon(true);
+		t.start();
 	}
 
 	private static void event(String what) {
@@ -141,10 +209,16 @@ public class Explorador {
 		if (floorEvents.length() < 600) floorEvents.append(what.replace(',', ' ').replace('\n', ' ')).append(" / ");
 	}
 
-	private static void step() {
+	/** @param quiet a linha dos turnos está parada; se não estiver, nada da partida pode ser lido nem mudado */
+	private static void step(boolean quiet) {
 		Hero hero = Dungeon.hero;
 		if (System.currentTimeMillis() - startMs > limitMs) {
-			finish("tempo acabou");
+			finish("tempo acabou", DONE);
+			return;
+		}
+		// pegou o Amuleto: a partida chegou ao fim de verdade
+		if (Game.scene() instanceof com.qsr.customspd.scenes.AmuletScene) {
+			finish("chegou ao fim do jogo", DONE);
 			return;
 		}
 		// o caldeirão abriu a tela de alquimia: ele faz a alquimia sozinho, então volta para o andar
@@ -153,28 +227,43 @@ public class Explorador {
 			return;
 		}
 		if (!(Game.scene() instanceof GameScene) || hero == null || Dungeon.level == null) {
+			watchMs = System.currentTimeMillis();
 			// fora do jogo por muito tempo (tela de carregar andar presa?): conta onde cada linha de execução está
 			if (outsideMs == 0) outsideMs = System.currentTimeMillis();
 			else if (System.currentTimeMillis() - outsideMs > 30_000 && outsideLogs < 3) {
 				outsideLogs++;
 				outsideMs = System.currentTimeMillis();
-				StringBuilder b = new StringBuilder("PRESO FORA DO JOGO em " + (Game.scene() == null ? "nada" : Game.scene().getClass().getSimpleName()) + ":");
-				for (java.util.Map.Entry<Thread, StackTraceElement[]> t : Thread.getAllStackTraces().entrySet()) {
-					int n = 0;
-					for (StackTraceElement el : t.getValue()) {
-						if (!el.getClassName().startsWith("com.qsr")) continue;
-						if (n++ == 0) b.append(" [").append(t.getKey().getName()).append("]");
-						if (n <= 4) b.append(' ').append(el.getClassName().replace("com.qsr.customspd.", "")).append('.').append(el.getMethodName()).append(':').append(el.getLineNumber());
-					}
+				String where = "PRESO FORA DO JOGO em " + (Game.scene() == null ? "nada" : Game.scene().getClass().getSimpleName()) + ":" + threads();
+				AutoTest.log("EVENTO " + where);
+				if (outsideLogs == 3) {
+					hang(where);
+					finish("não voltou para o andar", HUNG);
 				}
-				AutoTest.log("EVENTO " + b);
 			}
 			return;
 		}
 		outsideMs = 0;
+		outsideLogs = 0;
+
+		// o relógio do jogo andou? (o começo de uma parada, para medir em tempo de verdade)
+		if (clock() != watchTime) {
+			watchTime = clock();
+			watchFrames = 0;
+			watchMs = System.currentTimeMillis();
+		}
+		if (!quiet) {
+			if (System.currentTimeMillis() - watchMs > HUNG_MS) {
+				hang("O TURNO NUNCA TERMINA:" + threads());
+				halt(HUNG, firstHang);
+			}
+			return;
+		}
+		boolean myTurn = hero.ready && hero.curAction == null && Actor.isActing(hero);
 
 		// janelas abertas (história, níveis, lojas...): fecha
 		for (Gizmo g : Game.scene().snapshot()) {
+			// comprar e aceitar missão mexem na partida: a janela espera aberta até a vez do herói
+			if (!myTurn && (g instanceof WndShop || (runistaAsk && g instanceof com.qsr.customspd.windows.WndOptions))) continue;
 			if (g instanceof WndShop && shopping == null) {
 				shopping = ((WndShop) g).shop;
 				try { shop(hero, shopping); } catch (Throwable e) { event("loja falhou: " + e); }
@@ -193,13 +282,14 @@ public class Explorador {
 		if (!Dungeon.levelName.equals(floor)) arrive();
 		if (!hero.isAlive()) {
 			event("MORTE DE VERDADE (o Ankh não segurou)");
-			finish("morreu de verdade");
+			finish("morreu de verdade", DIED);
 			return;
 		}
 		// morte: o Ankh abençoado ressuscitou (sempre leva 2, para não ficar sem nenhum entre dois quadros)
 		// (4 Ankhs: no gás ele morria duas vezes entre dois quadros e a 2ª morte era de verdade)
 		int ankhs = hero.belongings.getAllItems(Ankh.class).size();
-		for (int k = ankhs; k < 4; k++) giveAnkh();
+		// repõe na vez do herói; fora dela só na última, também com os turnos parados
+		if (myTurn || ankhs <= 1) for (int k = ankhs; k < 4; k++) giveAnkh();
 		if (ankhs < ankhsBefore) {
 			taken += lastHeroHP; //a vida que tinha até zerar
 			lastHeroHP = hero.HP;
@@ -230,10 +320,8 @@ public class Explorador {
 		}
 
 		// o jogo parou de andar (herói sem vez por muito tempo e o relógio parado): registra e segue
-		if (clock() != watchTime) {
-			watchTime = clock();
-			watchFrames = 0;
-		} else if (++watchFrames == 600) {
+		watchFrames++;
+		if (watchFrames == 600) {
 			// tentativa de destravar: algum boneco ficou "andando" para sempre e o turno espera por ele
 			int fixed = 0;
 			for (Char ch : Actor.chars()) {
@@ -246,19 +334,23 @@ public class Explorador {
 				ch.next();
 			}
 			unstuck++;
-			if (unstuck <= 5 || unstuck % 20 == 0) event("destravou o turno (" + fixed + " bonecos parados, " + unstuck + "ª vez)");
+			String what = "destravou o turno (" + fixed + " bonecos parados, " + unstuck + "ª vez, fazendo " + lastDoing + ")";
+			// na vez do herói é o robô que não gasta tempo, e não o jogo que parou
+			if (!myTurn) hang(what);
+			else if (unstuck <= 5 || unstuck % 20 == 0) event(what);
 		} else if (watchFrames > 1800) {
 			watchFrames = 0;
 			StringBuilder b = new StringBuilder();
 			for (Buff x : hero.buffs()) b.append(x.getClass().getSimpleName()).append(' ');
 			StringBuilder w = new StringBuilder();
 			for (Gizmo g : Game.scene().snapshot()) if (g instanceof Window) w.append(g.getClass().getSimpleName()).append(' ');
-			event("JOGO PAROU (pronto=" + hero.ready + " ação=" + hero.curAction + " paralisado=" + hero.paralysed
-					+ " movendo=" + (hero.sprite != null && hero.sprite.isMoving) + " efeitos=" + b + " janelas=" + w + ")");
-			stuck("o jogo parou");
+			String what = (myTurn ? "ROBÔ SEM AÇÃO (" : "JOGO PAROU (") + "pronto=" + hero.ready + " ação=" + hero.curAction + " paralisado=" + hero.paralysed
+					+ " movendo=" + (hero.sprite != null && hero.sprite.isMoving) + " efeitos=" + b + " janelas=" + w + ")";
+			if (myTurn) event(what); else hang(what);
+			stuck(myTurn ? "o robô ficou sem ação" : "o jogo parou");
 			return;
 		}
-		if (!hero.ready || hero.curAction != null) return;
+		if (!myTurn) return;
 		if (floorDecisions > 0 && floorDecisions % 700 == 0) {
 			event("situação: " + lastDoing + ", alvo " + lastTarget + ", herói em " + hero.pos + ", vida " + hero.HP + "/" + hero.HT
 					+ (Towns.isTown(floor) ? ", povoado: volta para " + returnTo : ""));
@@ -880,8 +972,7 @@ public class Explorador {
 		mobHP.clear();
 		floorEvents.setLength(0);
 		lastHeroHP = Dungeon.hero.HP;
-		while (Dungeon.hero.belongings.getAllItems(Ankh.class).size() < 2) giveAnkh();
-		ankhsBefore = 2;
+		ankhsBefore = Dungeon.hero.belongings.getAllItems(Ankh.class).size();
 		if (floorNumber >= Floors.path().size() && Floors.path().size() > 0) {
 			AutoTest.log("JOGADOR chegou ao último andar " + floor);
 		}
@@ -904,13 +995,28 @@ public class Explorador {
 		Gdx.files.absolute(dir + "/jogador_" + h.heroClass.name().toLowerCase(Locale.ROOT) + ".csv").writeString(csv.toString(), false, "UTF-8");
 	}
 
-	private static void finish(String why) {
-		if (floor != null) writeFloor();
+	private static void finish(String why, String result) {
+		// uma partida que travou no caminho nunca sai como normal, mesmo que tenha seguido até o fim
+		if (hangs > 0 && (result.equals(DONE) || result.equals(DIED))) {
+			result = HUNG;
+			why = "travou " + hangs + " vezes, a primeira no " + firstHang;
+		}
+		AutoTest.log("JOGADOR resultado=" + result + " (" + why + ")");
+		try {
+			if (floor != null) writeFloor();
+			lastLine(why);
+		} catch (Throwable e) {
+			// mochila estragada: o resultado já foi escrito, só faltam os números
+			AutoTest.log("JOGADOR sem os números do fim: " + e);
+		}
+		AutoTest.finish();
+	}
+
+	private static void lastLine(String why) {
 		Hero h = Dungeon.hero;
 		AutoTest.log("JOGADOR fim (" + why + ") " + h.heroClass + " andar=" + floorNumber + " nivel=" + h.lvl + " mortes=" + deaths
-				+ " primeira_morte_andar=" + firstDeath + " faltou_comida=" + noFood + " missoes=" + questsDone + "/" + questsTaken + " gastou=" + spent + " vendeu=" + earned + " runa=" + runeUses + " desmontou=" + salvaged + " forjou=" + forged + " poderes=" + powersUsed.toString().replace(',', ';') + " alquimia=" + brews.toString().replace(',', ';') + " sem_tempo=" + noTimeBy.toString().replace(',', ';') + " portas=" + doorsOpened + " sementes=" + countOf(Dungeon.hero, com.qsr.customspd.plants.Plant.Seed.class) + " minutos=" + (System.currentTimeMillis() - startMs) / 60000
+				+ " primeira_morte_andar=" + firstDeath + " faltou_comida=" + noFood + " missoes=" + questsDone + "/" + questsTaken + " gastou=" + spent + " vendeu=" + earned + " runa=" + runeUses + " desmontou=" + salvaged + " forjou=" + forged + " poderes=" + powersUsed.toString().replace(',', ';') + " alquimia=" + brews.toString().replace(',', ';') + " sem_tempo=" + noTimeBy.toString().replace(',', ';') + " portas=" + doorsOpened + " sementes=" + countOf(Dungeon.hero, com.qsr.customspd.plants.Plant.Seed.class) + " erros_do_robo=" + robotErrors + " minutos=" + (System.currentTimeMillis() - startMs) / 60000
 				+ " build=" + (judge == null ? "" : judge.build()));
-		AutoTest.finish();
 	}
 
 	private static int bagCount;
@@ -979,7 +1085,7 @@ public class Explorador {
 		return b.toString().trim();
 	}
 
-	private static int ankhsBefore = 2, noFoodFloor, noFood;
+	private static int ankhsBefore, noFoodFloor, noFood;
 
 	/** gás, fogo, ácido... no lugar */
 	private static boolean harmful(int cell) {
@@ -1055,7 +1161,7 @@ public class Explorador {
 
 	private static void stuck(String why) {
 		stuckEvents++;
-		event("TRAVOU (" + why + "): desce pela escada");
+		event("PULOU O ANDAR (" + why + "): vai para o próximo");
 		dumpMap();
 		Hero hero = Dungeon.hero;
 		hero.curAction = null;
@@ -1064,7 +1170,7 @@ public class Explorador {
 		try {
 			String next = nextFloor();
 			if (next == null) {
-				finish("acabaram os andares");
+				finish("acabaram os andares", DONE);
 				return;
 			}
 			com.qsr.customspd.levels.Level.beforeTransition();
@@ -1364,6 +1470,7 @@ public class Explorador {
 		return Statistics.duration + Actor.now();
 	}
 	private static float watchTime = -1;
+	private static long watchMs;
 	private static float lastDuration = -1;
 
 	/** pontos de talento gastos na ordem (como um jogador apressado); subclasse no 12 e habilidade da armadura no 18 */

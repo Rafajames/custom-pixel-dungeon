@@ -55,6 +55,9 @@ for doc in ["docs/notas/README.md", "CLAUDE.md", "docs/README.md"]:
 sys.exit(bad)
 ' && ok "links de CLAUDE.md e docs/notas" || fail "link quebrado nas notas"
 
+# 4b. O robô de testes sabe dizer como cada partida terminou
+SAIDA=$(python3 tools/jogador_situacao.py --teste) && ok "relatório do robô ($SAIDA)" || { echo "$SAIDA"; fail "o relatório do robô não reconhece algum tipo de falha"; }
+
 # 5. Idiomas: texto em inglês no código e tradução em português completa
 SAIDA=$(python3 tools/idiomas.py) && ok "idiomas" || { echo "$SAIDA" | tail -30; fail "textos sem inglês ou sem português (veja docs/notas/idiomas.md)"; }
 

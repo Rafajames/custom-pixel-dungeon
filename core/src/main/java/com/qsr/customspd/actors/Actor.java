@@ -228,6 +228,11 @@ public abstract class Actor implements Bundlable {
 		return current != null;
 	}
 
+	/** true while the turn belongs to this actor, e.g. a hero who waits for the player's order */
+	public static boolean isActing( Actor actor ){
+		return actor != null && current == actor;
+	}
+
 	public static int curActorPriority() {
 		return current != null ? current.actPriority : DEFAULT;
 	}

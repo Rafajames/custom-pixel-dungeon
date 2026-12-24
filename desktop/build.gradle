@@ -26,6 +26,10 @@ task debug(type: JavaExec) {
     if (osName.contains('mac')) {
         jvmArgs '-XstartOnFirstThread'
     }
+    //teste automático: com a memória cheia o jogo fecha na hora e diz o motivo, em vez de seguir quebrado
+    if (System.getenv('JAMES_AUTOTEST')) {
+        jvmArgs '-XX:+ExitOnOutOfMemoryError'
+    }
 }
 
 task release(type: Jar) {

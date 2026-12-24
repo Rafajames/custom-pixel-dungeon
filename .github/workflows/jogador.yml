@@ -1,5 +1,5 @@
 name: Jogador de testes
-# O jogador de testes joga o jogo de verdade (um personagem por máquina, os 12 ao mesmo tempo),
+# O jogador de testes joga o jogo de verdade (um personagem por máquina, todos ao mesmo tempo),
 # andar por andar, e grava tudo. No fim junta os números e os gráficos no branch "jogador-resultados".
 # Agendamento noturno DESLIGADO em 23/12 a pedido do James (era 03:00 de Manaus, 07:00 UTC: schedule + cron "0 7 * * *"). Roda só pelo botão (Actions -> "Jogador de testes" -> Run workflow).
 on:
@@ -10,7 +10,7 @@ on:
         required: false
         default: ""
       minutos:
-        description: "Minutos de jogo por personagem (máximo 330)"
+        description: "Minutos de jogo por personagem (máximo 300)"
         required: false
         default: "120"
 permissions:
@@ -51,31 +51,27 @@ jobs:
           export JAMES_AUTOTEST="$GITHUB_WORKSPACE/resultado"
           export JAMES_VITRINE=jogador
           export JAMES_CLASSE=${{ matrix.classe }}
-          M="${{ github.event.inputs.minutos }}"; [ -z "$M" ] && M=120; [ "$M" -lt 1 ] && M=1; [ "$M" -gt 330 ] && M=330
+          M="${{ github.event.inputs.minutos }}"; [ -z "$M" ] && M=120; [ "$M" -lt 1 ] && M=1; [ "$M" -gt 300 ] && M=300
           export JAMES_TEMPO=$M
           # os jobs baixam as dependências ao mesmo tempo e o Maven Central responde 429 (muitos pedidos): espalha o começo
           sleep $(( RANDOM % 240 ))
-          for vez in 1 2 3 4 5; do
-            timeout $(( M * 60 + 600 )) xvfb-run -a -s "-screen 0 1280x800x24" bash gradlew desktop:debug --no-daemon > resultado/log.txt 2>&1 || true
-            # a compilação falhou antes de jogar (ex.: Maven devolveu 429): espera mais a cada vez e tenta de novo
-            if grep -q "BUILD FAILED" resultado/log.txt && ! grep -q "JOGADOR fim" resultado/log.txt; then
-              echo "compilação falhou, tentando de novo ($vez)"
-              sleep $(( 60 * vez ))
-              continue
-            fi
-            # falha conhecida do runner (textura não carrega na abertura): joga de novo
-            grep -q "textura nao carregou" resultado/log.txt && ! grep -q "JOGADOR fim" resultado/log.txt || break
-            echo "textura não carregou, tentando de novo ($vez)"
+          for vez in 1 2 3 4 5 6 7; do
+            rm -f resultado/relatorio.txt resultado/jogador_*.csv
+            timeout $(( M * 60 + 600 )) xvfb-run -a -s "-screen 0 1280x800x24" bash gradlew desktop:debug --no-daemon > resultado/log.txt 2>&1 && saida=0 || saida=$?
+            echo "SAIDA $saida" >> resultado/log.txt
+            # diz como a partida terminou (tools/jogador_situacao.py): 0 concluída, 75 nem chegou a jogar, 1 deu errado
+            python3 tools/jogador_situacao.py resultado/log.txt ${{ matrix.classe }} resultado > resultado/frase.txt && fim=0 || fim=$?
+            cat resultado/frase.txt
+            # só tenta de novo quando a partida não começou (download recusado, tela que não abriu)
+            [ "$fim" = 75 ] && [ "$vez" -lt 7 ] || break
+            echo "tentando de novo ($vez)"
+            sleep $(( 90 * vez ))
           done
           mv resultado/relatorio.txt resultado/relatorio_${{ matrix.classe }}.txt 2>/dev/null || true
           cp resultado/log.txt resultado/log_${{ matrix.classe }}.txt 2>/dev/null || true
-          # sem a linha "JOGADOR fim" o jogo caiu antes do fim: guarda o motivo (exceção e a pilha) num arquivo
-          if ! grep -q "JOGADOR fim" resultado/log.txt 2>/dev/null; then
-            { echo "CAIU ${{ matrix.classe }}"; grep -m1 -A12 -E "ATOR ERRO|Exception|fatal error" resultado/log.txt | cut -c1-300; } > resultado/caiu_${{ matrix.classe }}.txt
-          fi
-          grep -E "JOGADOR fim|Exception" resultado/log.txt | tail -5 || true
-          # sem resultado, o job precisa aparecer como falha (antes ficava verde mesmo sem jogar)
-          grep -q "JOGADOR fim" resultado/log.txt || { echo "::error::${{ matrix.classe }} não gerou resultado"; exit 1; }
+          grep -E "JOGADOR (resultado|fim)" resultado/log.txt | tail -3 || true
+          # só partida concluída fica verde
+          if [ "$fim" != 0 ]; then echo "::error::$(tail -1 resultado/frase.txt)"; exit 1; fi
       - uses: actions/upload-artifact@v5
         if: always()
         with:
@@ -84,22 +80,27 @@ jobs:
             resultado/*.csv
             resultado/relatorio_*.txt
             resultado/log_*.txt
-            resultado/caiu_*.txt
+            resultado/situacao_*.txt
           if-no-files-found: ignore
   juntar:
-    needs: jogar
+    needs: [lista, jogar]
     if: always()
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
       - uses: actions/download-artifact@v5
+        # nenhuma máquina entregou nada: segue assim mesmo, para o relatório dizer isso
+        continue-on-error: true
         with:
           path: partes
           pattern: jogador-*
           merge-multiple: true
       - run: pip install matplotlib
       - name: Juntar números e gráficos
-        run: python3 tools/jogador_resumo.py partes saida
+        run: |
+          mkdir -p partes
+          python3 tools/jogador_resumo.py partes saida "$(echo '${{ needs.lista.outputs.classes }}' | tr -d '[]" ')"
+          cat saida/situacao.md >> "$GITHUB_STEP_SUMMARY"
       - name: Guardar no branch jogador-resultados
         run: |
           dia=$(TZ=America/Sao_Paulo date +%Y-%m-%d_%H%M)
@@ -113,3 +114,6 @@ jobs:
           git config user.name teste && git config user.email teste@users.noreply.github.com
           git add -A && git commit -qm "Jogador de testes $dia"
           git push -q "$url" HEAD:jogador-resultados
+      - name: A rodada está completa?
+        if: always()
+        run: python3 tools/jogador_resumo.py --conferir saida
