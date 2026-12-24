@@ -12,6 +12,9 @@
 - Ferramentas de teste e cenas de prévia (`AutoTest`, `Explorador`, `*Show`) ficam em `james/testes/`.
 - Checagem rápida antes de encerrar: `bash scripts/check.sh` (scripts, JSON, links das notas; sem Maven). `CHECK_FULL=1` também roda os testes Java, mas só funciona onde o Maven é liberado (o CI faz isso).
 - Permissões e segredos do Claude: `.claude/settings.json` (bloqueia ler chaves e `git reset --hard`, força push e apagar branch; pedir ok para `push` no `main`). `.github/CODEOWNERS` marca os arquivos críticos.
+- **Mudou custo, dano, cura, duração ou dono de um poder de propósito?** Mude também no teste, no mesmo envio: `PowerTableTest.kt` (custo, nome, dono) e `james/testes/PowerCheck.java` (dano e efeito, também dos especiais de cajado). Sem isso o GitHub fica vermelho.
+- `JAMES_PODERES=20` no teste dos andares pula os andares e repete só as medidas dos poderes e o salvar e abrir.
+- Zero testes executados é falha, no `core:test` e no teste dos andares.
 
 ## Limites do Claude aqui
 - O APK só é montado no CI (o repositório do Android é bloqueado). O Maven Central abriu em 22/12: tirando os módulos `android` e `ios` numa cópia, dá para compilar e jogar a versão de PC aqui.

@@ -1,8 +1,8 @@
 # Implementação da segunda auditoria: registro oficial
 
-Atualizado na Conversa 03 (24/12/2026, horário de Manaus). Toda conversa lê este arquivo no começo e o atualiza no fim.
+Atualizado na Conversa 04 (24/12/2026, horário de Manaus). Toda conversa lê este arquivo no começo e o atualiza no fim.
 
-**Situação em uma linha:** A1 a A4 prontas, com ok do James para o `main`; falta o teste geral e o celular dele. Próxima: Conversa 04 (A5 e A6).
+**Situação em uma linha:** A1 a A6 prontas, com ok do James para o `main`; falta o teste geral e o celular dele. Próxima: Conversa 05 (B1 e B2).
 
 ## 1. Objetivo geral
 
@@ -49,8 +49,8 @@ em passos pequenos, com teste antes e depois.
 | 01 | A1 Salvamento seguro | | **Aprovada para o `main`.** Falta o celular |
 | 02 | A2 Entrega da cópia; A3 Busca de caminho | 01 | **Prontas e aprovadas para o `main`.** Falta o teste geral |
 | 03 | A4 Robô e relatórios | A1 | **Pronta e aprovada para o `main`.** Falta a rodada completa |
-| 04 | A5 Varinha de gelo; A6 Testes que medem | A1, A2 e A3, que viram testes fixos | **Próxima** |
-| 05 | B1 Publicar só com tudo verde; B2 Proteger o `main` | A5. B2 só depois de B1 validada | Pendente |
+| 04 | A5 Varinha de gelo; A6 Testes que medem | A1, A2 e A3, que viram testes fixos | **Prontas e aprovadas para o `main`** |
+| 05 | B1 Publicar só com tudo verde; B2 Proteger o `main` | A5. B2 só depois de B1 validada | **Próxima** |
 | 06 | C1 Documentação e índice | Melhor depois de B1, para descrever a trava real | Pendente |
 | 07 | D1 Dois talentos; E1 Textos e opções | A6 | Pendente, com prévia |
 | 08 | A7, C2, C3, C4 (avaliar cada uma) | A7: A1 e A2. C2: A6. C4: C3 | Pendente |
@@ -86,6 +86,7 @@ Se a Conversa 04 crescer, separar: primeiro A5, depois A6 com um assunto por bra
 | 01 | `claude/project-thread-qxl8ox`, a partir do anterior | Jogo: `actors/Actor.java`, `scenes/GameScene.java`, `windows/WndGame.java`. Testes: `james/testes/SaveCheck.java` (novo), `james/testes/AutoTest.java` (1 linha), `HoldTurnsTest.kt` (novo) | Ver `git log origin/claude/project-thread-rxqm8w..` no branch |
 | 02 | `claude/project-thread-7lb3ux`, a partir do anterior | Jogo: `james/PactCopy.java` (1 linha), `SPD-classes/.../PathFinder.java` (1 condição). Testes: `james/testes/CopyCheck.java` e `PathFinderTest.kt` (novos), `AutoTest.java` (1 linha) | "A2: ..." e "A3: ...", separados para dar para desfazer um só |
 | 03 | `claude/project-thread-37tb17`, a partir do `main` | Robô: `Explorador.java`, `jogador.yml`, `tools/jogador_resumo.py`, `tools/jogador_situacao.py` (novo). Jogo: `actors/Actor.java` (1 consulta) e `desktop/build.gradle` (só no teste). `scripts/check.sh` | "A4: ..." |
+| 04 | `claude/project-thread-dchox9`, a partir do `main` | Só testes: `WandOfFrost.java` (`selfTest`), `PowerCheck.java`, `ReopenCheck.java` e `PowerTableTest.kt` (novos), `AutoTest.java`, `core/build.gradle` | "A5: ..." e "A6: ..." |
 
 ## 10 e 11. Testes
 
@@ -108,6 +109,11 @@ Se a Conversa 04 crescer, separar: primeiro A5, depois A6 com um assunto por bra
 | 03 | 8 falhas forçadas | Antes: 3 saíam verdes. Depois: as 8 com o nome certo |
 | 03 | Registros reais das noites de 19 a 23/12 lidos de novo | As noites estragadas saem como erro do robô ou memória cheia |
 | 03 | Rodada no GitHub com 3 personagens, 5 minutos | Invocador, Caçadora e Guerreiro concluídas, "RODADA COMPLETA: 3 de 3" (antes da troca de lugar com o aliado, que passou no teste rápido e nas partidas locais) |
+| 04 | Varinha de gelo em todos os andares | 4.004 testes, 0 alarme falso; os 6 defeitos de propósito acusados |
+| 04 | 41 poderes e 18 cajados (3 e 4 cargas) medidos; 47 coisas comparadas ao salvar e abrir | Tudo igual aos valores de hoje |
+| 04 | Os 9 defeitos de propósito, e mais 3 na gravação | Todos acusados |
+| 04 | Repetição seguida das medidas | 20 seguidas, 0 alarme falso |
+| 04 | Nenhum teste executado | Vermelho nos dois testes |
 
 Os números da auditoria (1.800 saídas, 3.167 testes da varinha e outros) foram medidos em cópias, por outra conversa. Aqui não foram repetidos.
 
@@ -123,6 +129,12 @@ Achados da Conversa 00, **lendo o código**. Nenhum foi reproduzido ainda.
 6. **A gravação são dois arquivos** (herói e andar). Cada um é trocado com cópia temporária, mas o par não. Se o Android encerrar o jogo entre os dois, um item pode sumir ou dobrar. É um caso diferente do A1: registrar e avaliar, sem ampliar a etapa por conta própria.
 7. **A A2 diminui a brecha, mas sobra um instante** entre `ready()` e `h.busy()`. A Conversa 02 deve medir e dizer se importa.
 8. **Falha de download continua acontecendo.** Em 23/12, às 22:08, o teste de `368760b` ficou vermelho por erro 429 do servidor, não pelo jogo. A B1 precisa tratar isso, ou vai barrar versão boa.
+
+### Achados da Conversa 04
+
+- **Cavaleiro de Osso e Exército devolvem a vez ao herói antes de cobrar a energia**, durante a animação. Visto no ensaio acelerado; em velocidade normal não foi medido. Não foi mexido. Avaliar junto com a A7.
+- **E1:** o texto das formas animais fala em "metade ao trocar de animal", mas virar custa 1.
+- **Mudou um valor de propósito? Mude no teste junto** (`PowerCheck.java` ou `PowerTableTest.kt`), senão o GitHub fica vermelho. Vale para a D1 e a E1.
 
 ### Respostas da Conversa 03
 
@@ -166,6 +178,7 @@ Achados da Conversa 00, **lendo o código**. Nenhum foi reproduzido ainda.
 - A2: 6 partidas longas do Invocador (15 minutos ou mais) sem queda; no celular, pegar itens com a cópia várias vezes.
 - A3: partida longa com muitos inimigos; procurar em `erros.txt` por `buildDistanceMap`.
 - A4: rodada completa do `jogador.yml` com os 11 personagens (120 minutos); precisa abrir com "RODADA COMPLETA".
+- A5 e A6: nada no celular. Na rodada completa, o teste de todos os andares (`tools/ciclo.sh completo`) precisa terminar verde.
 - Cada conversa seguinte acrescenta aqui o que deixou de testar.
 
 ## 14. Decisões pendentes
@@ -186,5 +199,5 @@ Achados da Conversa 00, **lendo o código**. Nenhum foi reproduzido ainda.
 
 ## 16. Próxima etapa
 
-Conversa 04, A5 e A6. Texto pronto para copiar: [PROMPT_CONVERSA_04.md](transferencias/PROMPT_CONVERSA_04.md).
-Transferências: [ETAPA_00.md](transferencias/ETAPA_00.md), [ETAPA_A1.md](transferencias/ETAPA_A1.md), [ETAPA_A2_A3.md](transferencias/ETAPA_A2_A3.md), [ETAPA_A4.md](transferencias/ETAPA_A4.md).
+Conversa 05, B1 e B2. Texto pronto para copiar: [PROMPT_CONVERSA_05.md](transferencias/PROMPT_CONVERSA_05.md).
+Transferências: [ETAPA_00.md](transferencias/ETAPA_00.md), [ETAPA_A1.md](transferencias/ETAPA_A1.md), [ETAPA_A2_A3.md](transferencias/ETAPA_A2_A3.md), [ETAPA_A4.md](transferencias/ETAPA_A4.md), [ETAPA_A5_A6.md](transferencias/ETAPA_A5_A6.md).
