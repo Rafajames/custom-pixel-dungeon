@@ -5,6 +5,8 @@
   (`PovoadoLevel.java`, `Towns.java`). Moradores, missões e portal do chefe da região.
 - Ficam entre o andar do chefe e a primeira mini região seguinte. Botão "Povoado" no menu da região.
 - **Runista** (Mestre Teobaldo) na vila: missão de 2 pedras rúnicas dá a runa.
+- **Pergaminho dos Três Mestres** (24/12, `Masters.java`): Dáire, o Taberneiro de Camulodun, pede 3 pedaços. Um eco de
+  mestre (Guerreiro, Ladino, Mago) nos andares 85, 91 e 96. Ler o pergaminho dá 3 pontos de talento além dos 50.
 - A Sacerdotisa fica só na primeira vila.
 
 ## Preferências do James

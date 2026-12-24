@@ -1,5 +1,12 @@
 # Changelog
 
+## Talentos com escolha
+
+- Cada nível dá 1 ponto de talento, até o fim. O máximo é 50 pontos, contando a Poção de Inspiração Divina. Não dá mais para ter todos os talentos: escolha a sua build.
+- Missão nova em Camulodun: o Pergaminho dos Três Mestres. Vença os três ecos e ganhe 3 pontos de talento, além dos 50.
+- A tela de talentos mostra quantos pontos estão livres e quantos você já ganhou.
+- Com o jogo em inglês, a conversa com o Ferreiro abre a missão do martelo e a forja (as opções não respondiam).
+
 ## Cópia do Invocador
 
 - A Cópia do Pacto causa 80% do dano do herói (era 70%), também quando usa uma arma que achou.

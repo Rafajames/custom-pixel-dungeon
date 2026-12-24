@@ -159,7 +159,7 @@ public class HeroSprite extends CharSprite {
 		read.frames( film, box( com.qsr.customspd.james.HeroArt.READ ) );
 	}
 
-	static Object[] box( int[] frames ) {
+	public static Object[] box( int[] frames ) {
 		Object[] o = new Object[frames.length];
 		for (int i = 0; i < o.length; i++) o[i] = frames[i];
 		return o;

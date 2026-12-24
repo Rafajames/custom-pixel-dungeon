@@ -154,6 +154,7 @@ Notas: [historia.md](historia.md), [povoados.md](povoados.md).
 | `Villager` | Moradores da aldeia |
 | `VillagerSprite` | Desenho dos moradores |
 | `HammerQuest` | Missão do martelo do Ferreiro |
+| `Masters` | Pergaminho dos Três Mestres: três ecos e 3 pontos de talento extras |
 | `FixedSprite` | Figuras de um quadro só |
 
 ## Chefes
@@ -215,6 +216,7 @@ Não mudam a partida. Nota: [publicacao-ci.md](publicacao-ci.md). As prévias ro
 | `testes/FistShow` | Prévia do Lutador. Vitrine `lutador` |
 | `testes/ForjaShow` | Prévia da forja. Vitrine `forja` |
 | `testes/GroveShow` | Prévia do Bosque Escondido. Vitrine `bosque` |
+| `testes/MasterShow` | Prévia do Pergaminho dos Três Mestres. Vitrine `mestres` |
 | `testes/HeroShow` | Prévia dos heróis redesenhados. Vitrine `herois` |
 | `testes/KnightShow` | Prévia do Necromante e do Doppelgänger. Vitrine `cavaleiro` |
 | `testes/MapShow` | Prévia do menu dos andares. Vitrine `mapa` |

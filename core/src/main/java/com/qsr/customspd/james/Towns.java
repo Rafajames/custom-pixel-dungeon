@@ -308,6 +308,8 @@ public class Towns {
 		}
 
 		public void talk(final Hero hero) {
+			//o Taverneiro de Camulodun guarda a missão do Pergaminho dos Três Mestres
+			if (folk().town == 3 && folk().slot == '4' && Masters.talk(hero, label())) return;
 			final Quest q = folk().quest;
 			final Log log = Towns.log(hero);
 			if (q == null || (log.done & (1 << q.id)) != 0) {

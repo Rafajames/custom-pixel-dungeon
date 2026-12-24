@@ -24,7 +24,9 @@ package com.qsr.customspd.ui;
 import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Badges;
 import com.qsr.customspd.Dungeon;
+import com.qsr.customspd.actors.hero.Hero;
 import com.qsr.customspd.actors.hero.HeroSubClass;
+import com.qsr.customspd.james.Masters;
 import com.qsr.customspd.actors.hero.Talent;
 import com.qsr.customspd.actors.hero.abilities.Ratmogrify;
 import com.qsr.customspd.effects.Speck;
@@ -45,6 +47,8 @@ public class TalentsPane extends ScrollPane {
 	ColorBlock sep;
 	ColorBlock blocker;
 	RenderedTextBlock blockText;
+	/** pontos livres e quantos o herói já ganhou */
+	RenderedTextBlock pointsText;
 
 	public TalentsPane( TalentButton.Mode mode ) {
 		this( mode, Dungeon.hero.talents );
@@ -81,10 +85,24 @@ public class TalentsPane extends ScrollPane {
 
 		tiersAvailable = Math.min(tiersAvailable, talents.size());
 
+		if (mode == TalentButton.Mode.UPGRADE) {
+			pointsText = PixelScene.renderTextBlock(6);
+			content.add(pointsText);
+			countPoints();
+		}
+
 		for (int i = 0; i < Math.min(tiersAvailable, talents.size()); i++){
 			if (talents.get(i).isEmpty()) continue;
 
 			TalentTierPane pane = new TalentTierPane(talents.get(i), i+1, mode);
+			//saldo único: gastar numa faixa muda as estrelas de todas
+			pane.onSpend = new Runnable() {
+				@Override
+				public void run() {
+					for (TalentTierPane p : panes) p.refresh();
+					countPoints();
+				}
+			};
 			panes.add(pane);
 			content.add(pane);
 
@@ -126,11 +144,24 @@ public class TalentsPane extends ScrollPane {
 		}
 	}
 
+	private void countPoints() {
+		int free = Dungeon.hero.talentPool();
+		pointsText.text(Tr.t("Free points: ") + free + Tr.t("   Earned: ") + Dungeon.hero.talentPointsTotal()
+				+ Tr.t(" of ") + (Hero.MAX_TALENT_POINTS + Masters.points(Dungeon.hero)));
+		pointsText.hardlight(free > 0 ? 0x9FDCFF : 0xAAAAAA);
+		pointsText.setPos(x + (width - pointsText.width()) / 2f, 2);
+		PixelScene.align(pointsText);
+	}
+
 	@Override
 	protected void layout() {
 		super.layout();
 
 		float top = 0;
+		if (pointsText != null) {
+			countPoints();
+			top = pointsText.bottom() + 3;
+		}
 		for (int i = 0; i < panes.size(); i++){
 			top += 2;
 			panes.get(i).setRect(x, top, width, 0);
@@ -172,6 +203,7 @@ public class TalentsPane extends ScrollPane {
 		ArrayList<TalentButton> buttons;
 
 		ArrayList<Image> stars = new ArrayList<>();
+		private Runnable onSpend;
 
 		public TalentTierPane(LinkedHashMap<Talent, Integer> talents, int tier, TalentButton.Mode mode){
 			super();
@@ -191,8 +223,8 @@ public class TalentsPane extends ScrollPane {
 					public void upgradeTalent() {
 						super.upgradeTalent();
 						if (parent != null) {
-							setupStars();
-							TalentTierPane.this.layout();
+							if (onSpend != null) onSpend.run();
+							else refresh();
 						}
 					}
 				};
@@ -200,6 +232,11 @@ public class TalentsPane extends ScrollPane {
 				add(btn);
 			}
 
+		}
+
+		private void refresh(){
+			setupStars();
+			layout();
 		}
 
 		private void setupStars(){

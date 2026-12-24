@@ -53,6 +53,12 @@ public class PotionOfDivineInspiration extends ExoticPotion {
 		boolean[] enabled = new boolean[5];
 		enabled[1] = enabled[2] = enabled[3] = enabled[4] = true;
 
+		//teto de pontos: a poção não faria nada
+		if (hero.talentPointsTotal() - com.qsr.customspd.james.Masters.points(hero) >= Hero.MAX_TALENT_POINTS){
+			GLog.w(Messages.get(this, "no_more_points"));
+			return;
+		}
+
 		DivineInspirationTracker tracker = hero.buff(DivineInspirationTracker.class);
 
 		if (tracker != null){

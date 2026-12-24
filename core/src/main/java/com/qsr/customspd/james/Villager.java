@@ -93,9 +93,9 @@ public abstract class Villager extends NPC {
 					@Override protected void onSelect(int index) {
 						if (index < 0) return;
 						String o = options.get(index);
-						if (o.equals("Martelo roubado")) HammerQuest.talk(hero);
-						else if (o.equals("Missão")) questTalk(hero);
-						else if (o.equals("Forja")) Forja.open(hero);
+						if (o.equals(Tr.t("Stolen hammer"))) HammerQuest.talk(hero);
+						else if (o.equals(Tr.t("Quest"))) questTalk(hero);
+						else if (o.equals(Tr.t("Forge"))) Forja.open(hero);
 					}
 				});
 				return;

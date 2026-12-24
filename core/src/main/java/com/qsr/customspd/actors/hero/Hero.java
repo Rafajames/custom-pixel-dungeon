@@ -419,17 +419,26 @@ public class Hero extends Char {
 		return talentPool();
 	}
 
-	/** pontos ganhos pelo nível: 1 por nível até o 20, depois 2 por nível */
+	/** teto de pontos de talento; só o Pergaminho dos Três Mestres (james/Masters) passa dele */
+	public static final int MAX_TALENT_POINTS = 50;
+
+	/** pontos ganhos pelo nível: 1 por nível */
 	public static int talentPointsEarned(int lvl){
-		if (lvl <= 1) return 0;
-		return lvl <= 20 ? lvl - 1 : 19 + 2 * (lvl - 20);
+		return Math.max(0, lvl - 1);
+	}
+
+	/** pontos que o herói já ganhou: nível e Inspiração Divina até o teto, mais os do Pergaminho dos Três Mestres */
+	public int talentPointsTotal(){
+		int total = talentPointsEarned(lvl);
+		for (int tier = 1; tier <= Talent.MAX_TALENT_TIERS && tier <= talents.size(); tier++) total += bonusTalentPoints(tier);
+		return Math.min(MAX_TALENT_POINTS, total) + com.qsr.customspd.james.Masters.points(this);
 	}
 
 	/** saldo único, gasto em qualquer faixa já liberada */
 	public int talentPool(){
-		int pool = talentPointsEarned(lvl);
+		int pool = talentPointsTotal();
 		for (int tier = 1; tier <= Talent.MAX_TALENT_TIERS && tier <= talents.size(); tier++){
-			pool += bonusTalentPoints(tier) - talentPointsSpent(tier);
+			pool -= talentPointsSpent(tier);
 		}
 		return Math.max(0, pool);
 	}
@@ -1906,6 +1915,7 @@ public class Hero extends Char {
 		}
 		
 		boolean levelUp = false;
+		int talentsBefore = talentPointsTotal();
 		while (this.exp >= maxExp()) {
 			this.exp -= maxExp();
 			if (lvl < MAX_LEVEL) {
@@ -1940,7 +1950,7 @@ public class Hero extends Char {
 				GLog.newLine();
 				GLog.p( Messages.get(this, "new_level") );
 				sprite.showStatus( CharSprite.POSITIVE, Tr.t("Level ") + lvl + "!" );
-				int gained = talentPointsEarned(lvl) - talentPointsEarned(lvl - 1);
+				int gained = talentPointsTotal() - talentsBefore;
 				if (gained > 0) sprite.showStatus( 0x9FDCFF, "+" + gained + (gained > 1 ? Tr.t(" talent points") : Tr.t(" talent point")) );
 				com.qsr.customspd.james.Fx.levelUp(this);
 				Sample.INSTANCE.play( Assets.Sounds.LEVELUP );

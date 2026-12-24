@@ -471,6 +471,7 @@ public class Dungeon {
 		com.qsr.customspd.james.Story.onArrive(level, pos);
 		com.qsr.customspd.james.boss.Bosses.onArrive(level);
 		com.qsr.customspd.james.Grove.onArrive(level);
+		com.qsr.customspd.james.Masters.onArrive(level, pos);
 		com.qsr.customspd.james.HammerQuest.onArrive();
 
 		Actor.init();

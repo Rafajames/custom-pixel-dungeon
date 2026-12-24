@@ -28,6 +28,7 @@ import com.qsr.customspd.james.Hazards;
 import com.qsr.customspd.james.IceSheet;
 import com.qsr.customspd.james.ItemFx;
 import com.qsr.customspd.james.MasterKey;
+import com.qsr.customspd.james.Masters;
 import com.qsr.customspd.james.Merchant;
 import com.qsr.customspd.james.NewMobs;
 import com.qsr.customspd.james.News;
@@ -642,7 +643,7 @@ public class AutoTest {
 			for (int i = 0; i < Cheats.KEYS.length; i++) Cheats.set(i, i == 0 || i == 1);
 			if (index < 0) {
 				SPDSettings.intro(false);
-				GamesInProgress.selectedClass = Explorador.ON ? Explorador.heroClass() : StaffShow.ON || HeroShow.ON ? HeroClass.MAGE : SniperShow.ON ? HeroClass.HUNTRESS : SpikeShow.ON || WindShow.ON ? HeroClass.DRUID : CopyShow.ON || KnightShow.ON ? HeroClass.SUMMONER : FistShow.ON || DanoShow.ON ? HeroClass.FIGHTER : DruidShow.ON || GroveShow.ON ? HeroClass.DRUID : HeroClass.ARCHER;
+				GamesInProgress.selectedClass = Explorador.ON ? Explorador.heroClass() : StaffShow.ON || HeroShow.ON ? HeroClass.MAGE : SniperShow.ON ? HeroClass.HUNTRESS : SpikeShow.ON || WindShow.ON ? HeroClass.DRUID : CopyShow.ON || KnightShow.ON ? HeroClass.SUMMONER : FistShow.ON || DanoShow.ON || MasterShow.ON ? HeroClass.FIGHTER : DruidShow.ON || GroveShow.ON ? HeroClass.DRUID : HeroClass.ARCHER;
 				GamesInProgress.curSlot = 1;
 				Dungeon.hero = null;
 				Dungeon.daily = Dungeon.dailyReplay = false;
@@ -667,6 +668,10 @@ public class AutoTest {
 		}
 		if (GroveShow.busy()) {
 			GroveShow.frame(DIR);
+			return;
+		}
+		if (MasterShow.busy()) {
+			MasterShow.frame(DIR);
 			return;
 		}
 		if (AmuletShow.busy()) {
@@ -740,6 +745,7 @@ public class AutoTest {
 				else if (BowShow.ON) BowShow.frame(DIR);
 				else if (DruidShow.ON) DruidShow.frame(DIR);
 				else if (GroveShow.ON) GroveShow.frame(DIR);
+				else if (MasterShow.ON) MasterShow.frame(DIR);
 				else if (FistShow.ON) FistShow.frame(DIR);
 				else if (DanoShow.ON) DanoShow.frame(DIR);
 				else if (MapShow.ON) MapShow.frame(DIR);
@@ -1092,7 +1098,8 @@ public class AutoTest {
 		hero.talents.get(0).put(first, had);
 		if (!shared) points = -1;
 		hero.lvl = oldLvl;
-		log((points >= capacity ? "OK" : "FALHA") + " talentos nivel50 " + hero.heroClass.name() + " pontos=" + points + " capacidade=" + capacity);
+		//o herói escolhe: os pontos não enchem tudo
+		log((points == 49 && points < capacity ? "OK" : "FALHA") + " talentos nivel50 " + hero.heroClass.name() + " pontos=" + points + " capacidade=" + capacity);
 	}
 
 	/** Sentinela e Artífice: visão, dano do tiro, custo e poderes próprios */
@@ -1268,7 +1275,7 @@ public class AutoTest {
 				int capacity = 0, earned = base;
 				for (java.util.LinkedHashMap<com.qsr.customspd.actors.hero.Talent, Integer> tier : t) for (com.qsr.customspd.actors.hero.Talent x : tier.keySet()) capacity += x.maxPoints();
 				int want = Fists.byLevel(c) ? 0 : powers.length;
-				log((n == want && capacity <= earned ? "OK" : "FALHA") + " poderes " + c.name() + " talentos=" + n
+				log((n == want && earned == 49 && capacity > earned ? "OK" : "FALHA") + " poderes " + c.name() + " talentos=" + n
 						+ " capacidade=" + capacity + " pontos=" + earned);
 			}
 		} catch (Throwable e) {
@@ -1866,6 +1873,37 @@ public class AutoTest {
 					&& !Villager.ready(hero, s, 6) ? "OK" : "FALHA") + " missao do runista");
 		} catch (Throwable e) {
 			log("FALHA missoes: " + e);
+		}
+		mestres();
+	}
+
+	/** Pergaminho dos Três Mestres: 3 partes viram o pergaminho, e os 3 pontos passam do teto de 50 */
+	private static void mestres() {
+		try {
+			Hero hero = Dungeon.hero;
+			Masters.State s = Masters.state(hero);
+			int lvl = hero.lvl;
+			hero.lvl = Hero.MAX_LEVEL;
+			int base = hero.talentPointsTotal();
+			com.qsr.customspd.actors.buffs.Buff.affect(hero, com.qsr.customspd.items.potions.exotic.PotionOfDivineInspiration.DivineInspirationTracker.class).setBoosted(1);
+			int capped = hero.talentPointsTotal();
+			s.taken = true;
+			for (int i = 0; i < 2; i++) new Masters.Piece(i).doPickUp(hero, hero.pos);
+			boolean early = Masters.complete(s);
+			new Masters.Piece(2).doPickUp(hero, hero.pos);
+			boolean ready = Masters.complete(s) && hero.belongings.getAllItems(Masters.Piece.class).size() == 3;
+			Masters.finish(hero);
+			Masters.MasterScroll scroll = hero.belongings.getItem(Masters.MasterScroll.class);
+			boolean swapped = scroll != null && hero.belongings.getItem(Masters.Piece.class) == null;
+			if (scroll != null) scroll.execute(hero, Masters.MasterScroll.AC_READ);
+			int after = hero.talentPointsTotal();
+			hero.buff(com.qsr.customspd.items.potions.exotic.PotionOfDivineInspiration.DivineInspirationTracker.class).detach();
+			s.detach();
+			hero.lvl = lvl;
+			log((base == 49 && capped == 50 && !early && ready && swapped && after == 53 ? "OK" : "FALHA")
+					+ " pergaminho dos tres mestres pontos " + base + " " + capped + " " + after);
+		} catch (Throwable e) {
+			log("FALHA pergaminho dos tres mestres: " + e);
 		}
 	}
 

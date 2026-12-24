@@ -26,7 +26,8 @@
 ## Preferências do James
 - Nada de herói que não toma dano e mata com 1 golpe.
 - Gosta de **muitos Pergaminhos de Melhoria** (várias builds): **não cortar**.
-- XP suficiente para liberar todos os talentos.
+- **Talentos com escolha** (24/12, troca o pedido de 12/12 de liberar todos): 1 ponto por nível, no máximo 50
+  (`Hero.MAX_TALENT_POINTS`), mais 3 por fora com o Pergaminho dos Três Mestres (`Masters`). Os talentos pedem 67 a 73.
 - A **força do herói deve influenciar** o dano das armas; arma inicial não pode ficar para trás (16/12).
 - O jogo tem **mais de 100 andares** (137 no caminho): a escala tem que funcionar até o fim.
 
