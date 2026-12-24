@@ -18,7 +18,11 @@ public class HD {
 	}
 
 	public static TextureFilm film(HeroClass cl, int tier){
-		Object sheet = cl.spritesheet();
+		return film(cl.spritesheet(), tier);
+	}
+
+	/** quadros de uma folha qualquer (a cópia do Invocador usa a folha com olhos vermelhos) */
+	public static TextureFilm film(String sheet, int tier){
 		TextureFilm rows = new TextureFilm(sheet, 512, FRAME_H);
 		return new TextureFilm(rows, tier, FRAME_W, FRAME_H);
 	}

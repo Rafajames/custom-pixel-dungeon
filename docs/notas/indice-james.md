@@ -37,6 +37,7 @@ Notas: [poderes-talentos.md](poderes-talentos.md), [personagens/](personagens/).
 | `Phasing` | Espectral: forma de espectro da Máscara |
 | `SummonerPowers` | Invocador: efeitos dos poderes, Necromante e Doppelgänger |
 | `PactCopy` | Invocador: Cópia do Pacto (explora, luta, pega e entrega itens) |
+| `WndPactCopy` | Tela da Cópia do Pacto: arma, armadura e postura que o herói dá (ao tocar nela sem nada para entregar) |
 | `Servant` | Aliados que lutam ao lado do herói |
 | `KnightServant` | Necromante: Cavaleiro de Osso |
 | `BoneKnightSprite` | Desenho do Cavaleiro de Osso |
