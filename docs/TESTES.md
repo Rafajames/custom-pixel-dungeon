@@ -69,6 +69,6 @@ bash gradlew android:assembleDebug --no-daemon
   linhas `PARTIDA` em `relatorio.txt` e a tabela `partida.csv`.
 
 ## Jogador de testes (17/12/2026)
-- `jogador.yml` (botão ou toda noite): cada personagem joga o jogo de verdade pelo `Explorador.java`.
-  Resultado no branch `jogador-resultados` (`ultimo/resumo.txt`, `ultimo/tudo.csv`, `ultimo/graficos.png`).
+- `jogador.yml` (só pelo botão): cada personagem joga o jogo de verdade pelo `Explorador.java`.
+  Resultado no branch `jogador-resultados` (`ultimo/situacao.md` diz como cada partida terminou; `ultimo/resumo.txt`, `ultimo/tudo.csv`, `ultimo/graficos.png`).
 - Teste rápido de um personagem: `teste.yml` com `vitrine=jogador:ARCHER` (20 minutos, resultado no `relatorio`).

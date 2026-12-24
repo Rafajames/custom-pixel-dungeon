@@ -52,8 +52,8 @@
   melhorias, troca arma/armadura/anel, gasta talentos (subclasse no 12, habilidade no 18), desce pela escada do
   caminho principal. Morrer não para: Ankh abençoado revive e a morte fica registrada com a causa.
 - Grava `jogador_<classe>.csv` (andar, nível, turnos, mortos, dano dado/tomado, mortes, itens, ouro, build, eventos).
-- `jogador.yml`: os 12 em paralelo (toda noite às 03:00 de Brasília e pelo botão), junta em `tools/jogador_resumo.py`
-  e guarda no branch `jogador-resultados` (pasta `ultimo/`). O agendamento só vale com o arquivo no `main`.
+- `jogador.yml`: todos em paralelo (só pelo botão), junta em `tools/jogador_resumo.py`
+  e guarda no branch `jogador-resultados` (pasta `ultimo/`).
 - 17/12 aprendeu: comprar e vender (WndShop.shop), missões dos povoados (viaja até o povoado e volta),
   Runa de Teleporte, ir atrás do chefe, bancada (desmonta e forja), poderes do livro, poções de arremesso,
   pergaminhos de fuga/luta, Mapeamento, Remover Maldição, artefato, larga itens com a mochila cheia.

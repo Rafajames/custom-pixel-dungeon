@@ -23,9 +23,13 @@
 - Código: nada de APIs do Java 8 (`java.util.function`), minSdk 19.
 
 ## Jogador de testes (rodada por personagem)
-- `jogador.yml` (botão ou agendado 07:00 UTC = 03:00 de Manaus). O GitHub atrasa o agendamento em 4 a 6 horas. Resultados no branch `jogador-resultados` (`ultimo/`, `rodadas/`, `conferencia/` para rodadas de outro branch). As cópias para o James ficam em `/mnt/project-files/jogador/noturna_DD-MM/`.
+- `jogador.yml` roda só pelo botão (o James desligou a rodada da madrugada em 23/12; não religar). Resultados no branch `jogador-resultados` (`ultimo/`, `rodadas/`, `conferencia/` para rodadas de outro branch). As cópias para o James ficam em `/mnt/project-files/jogador/noturna_DD-MM/`.
 - Para rodar só alguns personagens: campo `classes` (ex.: `ARCHER,CLERIC`); `minutos` (padrão 120).
 - Elemental (virou Druida) e Necromante (subclasse do Invocador, 23/12) não existem mais como personagens.
-- Muitos jobs juntos tomam erro 429 do Maven Central: o início é espalhado e a compilação tenta 5 vezes. Job sem "JOGADOR fim" aparece como falha.
+- **Como cada partida terminou** (24/12): `resumo.txt` e `situacao.md` abrem com "RODADA COMPLETA" ou "RODADA INCOMPLETA" e um motivo por personagem: concluída, herói morreu de vez, jogo travado, memória cheia, o jogo fechou, erro do robô, download recusado, não abriu, sem resultado. Só "concluída" fica verde. Quem decide é `tools/jogador_situacao.py` (`--teste` confere os casos).
+- Os números de uma partida que não terminou bem não servem para equilíbrio. O Lutador de 23/12 (andar 72) é um caso: foi erro do robô.
+- O robô só age com os turnos parados e na vez do herói (`Actor.holdTurns` e `Actor.isActing`). Código novo no `Explorador` entra depois desse ponto.
+- "PULOU O ANDAR" é o robô que não achou caminho (antes aparecia como "TRAVOU"). Não é jogo travado.
+- Muitos jobs juntos tomam erro 429 do Maven Central: o início é espalhado e a compilação tenta 7 vezes. Erro de compilação não repete.
 - Erro de lista no fogo (Burning percorrendo a mochila ao mesmo tempo que outra thread) foi corrigido com uma cópia da lista (21/12).
 - Uma rodada só varia muito (Clérigo e Caçadora morreram no 80 e no 56 num dia e chegaram ao 137 no outro): olhar 3 rodadas antes de mexer em equilíbrio.

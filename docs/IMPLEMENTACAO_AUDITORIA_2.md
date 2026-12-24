@@ -1,8 +1,8 @@
 # Implementação da segunda auditoria: registro oficial
 
-Atualizado na Conversa 02 (23/12/2026, horário de Manaus). Toda conversa lê este arquivo no começo e o atualiza no fim.
+Atualizado na Conversa 03 (24/12/2026, horário de Manaus). Toda conversa lê este arquivo no começo e o atualiza no fim.
 
-**Situação em uma linha:** A1, A2 e A3 prontas, com ok do James para o `main`; falta o teste geral e o celular dele. Próxima: Conversa 03 (A4).
+**Situação em uma linha:** A1 a A4 prontas, com ok do James para o `main`; falta o teste geral e o celular dele. Próxima: Conversa 04 (A5 e A6).
 
 ## 1. Objetivo geral
 
@@ -35,7 +35,7 @@ em passos pequenos, com teste antes e depois.
 | Branch | O que é | Efeito nas etapas |
 |---|---|---|
 | `claude/project-thread-5kgllc` | Tiro Espiritual da Caçadora, em andamento em outra conversa | Mexe em `AutoTest`, `SpiritBow` e `MissileSprite`. Não toca nos arquivos de A1 a A3. Cuidado na A6 |
-| `claude/project-thread-8bbwr3` | Copia as listas da mochila em `Item.java` e muda esperas do `jogador.yml` | Mexe no mesmo assunto de A2 e A4 e trata o sintoma, não a causa. Avaliar na Conversa 03; não juntar antes |
+| `claude/project-thread-8bbwr3` | Copia as listas da mochila em `Item.java` e muda esperas do `jogador.yml` | Avaliado: a A2 trata a causa e a A4 aproveitou a espera. Nada mais a juntar |
 | `claude/project-thread-pypg5u`, `4wsk62`, `odtkc7`, `2hf42q` | Conteúdo já presente no `main` | Nenhum |
 | `claude/project-thread-xrah49`, `27y2ht`, `c7qmsd`, `opxyui`, `oxbuuj`, `claude/previa-lama`, `claude/previa-terra-antiga` | Commits antigos (11 a 21/12) que não estão iguais no `main`. Conteúdo não examinado | Nenhum conhecido. Ficam onde estão |
 
@@ -48,8 +48,8 @@ em passos pequenos, com teste antes e depois.
 | 00 | Planejamento | | **Concluída** |
 | 01 | A1 Salvamento seguro | | **Aprovada para o `main`.** Falta o celular |
 | 02 | A2 Entrega da cópia; A3 Busca de caminho | 01 | **Prontas e aprovadas para o `main`.** Falta o teste geral |
-| 03 | A4 Robô e relatórios | A1 (`Actor.holdTurns` já existe) | **Próxima** |
-| 04 | A5 Varinha de gelo; A6 Testes que medem | A1, A2 e A3, que viram testes fixos | Pendente |
+| 03 | A4 Robô e relatórios | A1 | **Pronta e aprovada para o `main`.** Falta a rodada completa |
+| 04 | A5 Varinha de gelo; A6 Testes que medem | A1, A2 e A3, que viram testes fixos | **Próxima** |
 | 05 | B1 Publicar só com tudo verde; B2 Proteger o `main` | A5. B2 só depois de B1 validada | Pendente |
 | 06 | C1 Documentação e índice | Melhor depois de B1, para descrever a trava real | Pendente |
 | 07 | D1 Dois talentos; E1 Textos e opções | A6 | Pendente, com prévia |
@@ -85,6 +85,7 @@ Se a Conversa 04 crescer, separar: primeiro A5, depois A6 com um assunto por bra
 | 00 | `claude/project-thread-rxqm8w` | Só documentos: este, `docs/transferencias/` e os índices | Ver `git log origin/main..` no branch |
 | 01 | `claude/project-thread-qxl8ox`, a partir do anterior | Jogo: `actors/Actor.java`, `scenes/GameScene.java`, `windows/WndGame.java`. Testes: `james/testes/SaveCheck.java` (novo), `james/testes/AutoTest.java` (1 linha), `HoldTurnsTest.kt` (novo) | Ver `git log origin/claude/project-thread-rxqm8w..` no branch |
 | 02 | `claude/project-thread-7lb3ux`, a partir do anterior | Jogo: `james/PactCopy.java` (1 linha), `SPD-classes/.../PathFinder.java` (1 condição). Testes: `james/testes/CopyCheck.java` e `PathFinderTest.kt` (novos), `AutoTest.java` (1 linha) | "A2: ..." e "A3: ...", separados para dar para desfazer um só |
+| 03 | `claude/project-thread-37tb17`, a partir do `main` | Robô: `Explorador.java`, `jogador.yml`, `tools/jogador_resumo.py`, `tools/jogador_situacao.py` (novo). Jogo: `actors/Actor.java` (1 consulta) e `desktop/build.gradle` (só no teste). `scripts/check.sh` | "A4: ..." |
 
 ## 10 e 11. Testes
 
@@ -103,6 +104,10 @@ Se a Conversa 04 crescer, separar: primeiro A5, depois A6 com um assunto por bra
 | 02 | 100.000 buscas em 4.000 mapas, antes e depois | Caminhos idênticos |
 | 02 | Tabela trocada no meio da busca | Antes: não termina. Depois: mais de 126.000 buscas por ensaio, todas terminam, nenhuma atravessa parede, memória estável |
 | 02 | Robô com o Invocador, 3 partidas de 4 minutos | 44 entregas, 0 queda |
+| 03 | Mexidas do robô com o turno andando, contadas numa cópia | Antes: 393 em 6.000. Depois: 0 em 13.000 |
+| 03 | 8 falhas forçadas | Antes: 3 saíam verdes. Depois: as 8 com o nome certo |
+| 03 | Registros reais das noites de 19 a 23/12 lidos de novo | As noites estragadas saem como erro do robô ou memória cheia |
+| 03 | Rodada no GitHub com 3 personagens, 5 minutos | Invocador, Caçadora e Guerreiro concluídas, "RODADA COMPLETA: 3 de 3" (antes da troca de lugar com o aliado, que passou no teste rápido e nas partidas locais) |
 
 Os números da auditoria (1.800 saídas, 3.167 testes da varinha e outros) foram medidos em cópias, por outra conversa. Aqui não foram repetidos.
 
@@ -118,6 +123,12 @@ Achados da Conversa 00, **lendo o código**. Nenhum foi reproduzido ainda.
 6. **A gravação são dois arquivos** (herói e andar). Cada um é trocado com cópia temporária, mas o par não. Se o Android encerrar o jogo entre os dois, um item pode sumir ou dobrar. É um caso diferente do A1: registrar e avaliar, sem ampliar a etapa por conta própria.
 7. **A A2 diminui a brecha, mas sobra um instante** entre `ready()` e `h.busy()`. A Conversa 02 deve medir e dizer se importa.
 8. **Falha de download continua acontecendo.** Em 23/12, às 22:08, o teste de `368760b` ficou vermelho por erro 429 do servidor, não pelo jogo. A B1 precisa tratar isso, ou vai barrar versão boa.
+
+### Respostas da Conversa 03
+
+- **O Invocador que não chegou ao fim no `8bbwr3` foi memória cheia**, logo depois de uma entrega. Combina com a A3, mas o registro não mostra o lugar.
+- **O robô preso em Carn Dubh era o esqueleto do Necromante na passagem.** Corrigido no robô: ele troca de lugar com o aliado.
+- **Uma rodada em 20/12 teve o turno parado por alguns segundos em 6 das 9 partidas jogadas** ("destravou o turno"). Na de 23/12 não apareceu. O motivo não foi achado. Se voltar, a partida sai como "jogo travado".
 
 ### Respostas da Conversa 02
 
@@ -154,6 +165,7 @@ Achados da Conversa 00, **lendo o código**. Nenhum foi reproduzido ainda.
 - A1: sair e voltar no celular (Poco F3), no meio de luta, com Home, tela bloqueada e Menu principal.
 - A2: 6 partidas longas do Invocador (15 minutos ou mais) sem queda; no celular, pegar itens com a cópia várias vezes.
 - A3: partida longa com muitos inimigos; procurar em `erros.txt` por `buildDistanceMap`.
+- A4: rodada completa do `jogador.yml` com os 11 personagens (120 minutos); precisa abrir com "RODADA COMPLETA".
 - Cada conversa seguinte acrescenta aqui o que deixou de testar.
 
 ## 14. Decisões pendentes
@@ -174,5 +186,5 @@ Achados da Conversa 00, **lendo o código**. Nenhum foi reproduzido ainda.
 
 ## 16. Próxima etapa
 
-Conversa 03, A4. Texto pronto para copiar: [PROMPT_CONVERSA_03.md](transferencias/PROMPT_CONVERSA_03.md).
-Transferências: [ETAPA_00.md](transferencias/ETAPA_00.md), [ETAPA_A1.md](transferencias/ETAPA_A1.md), [ETAPA_A2_A3.md](transferencias/ETAPA_A2_A3.md).
+Conversa 04, A5 e A6. Texto pronto para copiar: [PROMPT_CONVERSA_04.md](transferencias/PROMPT_CONVERSA_04.md).
+Transferências: [ETAPA_00.md](transferencias/ETAPA_00.md), [ETAPA_A1.md](transferencias/ETAPA_A1.md), [ETAPA_A2_A3.md](transferencias/ETAPA_A2_A3.md), [ETAPA_A4.md](transferencias/ETAPA_A4.md).
