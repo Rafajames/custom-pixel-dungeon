@@ -1,5 +1,23 @@
 # Changelog
 
+## Toda luta volta a valer, do andar 11 ao fim
+
+- Do andar 11 em diante, todo inimigo comum dá experiência. Antes, do 53 ao 78, 86 de cada 100 lutas não davam nada e metade também não deixava item.
+- O jogo dá mais ou menos um nível a cada 3 andares: perto do 24 no andar 52, do 33 no 78 e do 50 no 130. Quem ficou para trás sobe mais rápido; quem está na frente, mais devagar.
+- Lutar também volta a recarregar o que depende de experiência, como alguns artefatos e talentos.
+
+## O fim do jogo deixa de ser um muro
+
+- Do andar 65 em diante os inimigos crescem mais devagar.
+- Treze inimigos batiam ou aguentavam muito mais que os vizinhos de região e foram ajustados: Goblin, Tarântula, Brigão, Anão Ancião, Anão Blindado, Guarda de Pukhraj, Mímico das Trevas, Tentáculo, Desconhecido, Olho Branco, Tanque, Soldado e Pesquisador.
+
+## Outros ajustes de números
+
+- Modo Difícil e Pesadelo: a magia dos inimigos (xamã, anão bruxo, DM-100 e Olho Demoníaco) também fica mais forte. Antes só o golpe ficava.
+- Mercador viajante: o Pergaminho de Melhoria custa metade.
+- Espectral com a Máscara: o Passo Sombra (sem o golpe) e o Duplo Espectral agora funcionam na forma de espectro.
+- Mod More Mobs: nove inimigos do jogo deixavam de nascer com ele ligado, por erro de escrita no mod. Agora nascem.
+
 ## Lutador soca com qualquer luva ou manopla
 
 - Com as luvas com tachas, o sai ou a manopla, o Lutador agora usa o soco, como nas Luvas de Combate. O nível delas soma no soco e nos poderes.

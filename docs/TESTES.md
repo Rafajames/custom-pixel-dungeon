@@ -42,6 +42,8 @@ Funciona desde 22/12 para a versão de PC e desde 23/12 para o APK. É opcional:
 - `jogador.yml` (só pelo botão): cada personagem joga o jogo de verdade pelo `Explorador.java`.
   Resultado no branch `jogador-resultados` (`ultimo/situacao.md` diz como cada partida terminou; `ultimo/resumo.txt`, `ultimo/tudo.csv`, `ultimo/graficos.png`).
 - Teste rápido de um personagem: `teste.yml` com `vitrine=jogador:ARCHER` (20 minutos, resultado no `relatorio`).
+- Só um pedaço do jogo: campos `trecho` (`53-78`) e `semente` no botão do `jogador.yml` (ou `JAMES_TRECHO` e `JAMES_SEMENTE`
+  aqui). O herói começa crescido e os mapas se repetem para a mesma semente: serve para comparar antes e depois.
 
 ## Resultados antigos (histórico, 02/12 a 11/12)
 Guardados como registro. Partes falam de coisas que já saíram do jogo, e os limites citados aqui não valem mais.

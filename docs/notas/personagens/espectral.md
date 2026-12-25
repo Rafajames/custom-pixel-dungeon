@@ -5,6 +5,8 @@
   casa atrás dele, com um caminho curto de gelo. James recusou a corrida longa ("no máximo 2 casas").
 - Poderes saíram da árvore e ficam no menu da **Máscara Espectral**.
 - Poderes hoje: Passo Sombra (1), Lâmina Esmeralda (2), Toque do Além (3), Duplo Espectral (4).
+- **Máscara e poderes** (aprovado em 18/12, feito em 25/12): como espectro, só os poderes de ataque ficam parados; o Passo Sombra
+  aparece ao lado do inimigo sem golpear e o Duplo Espectral funciona (`Fists.choose`).
 - Talento **Espírito Vingativo** na faixa 3 desde 24/12 (antes não aparecia): até +50% de dano dos poderes com menos de 40% da vida.
 
 ## Decisões do James (15/12)
@@ -17,6 +19,6 @@
 
 ## Falta (proposta em `docs/personagens/CRITICA.md`, branch `claude/project-thread-01kdbc`)
 - Poderes usarem a katana, não o soco. Lâmina Esmeralda → Lâmina Gélida (azul); Toque do Além →
-  Toque Gélido; faixas 5 e 6 (Névoa Gélida, Investida); Máscara hoje bloqueia todos os poderes.
+  Toque Gélido; faixas 5 e 6 (Névoa Gélida, Investida).
 - Texto da escolha cita "Golpe de Gelo", que não existe. Chapéu de palha parece samurai (ref.: Wraith).
 - Ícones próprios das subclasses e habilidades.
