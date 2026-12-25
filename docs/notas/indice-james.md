@@ -63,6 +63,7 @@ Notas: [poderes-talentos.md](poderes-talentos.md), [personagens/](personagens/).
 | `SoulLink` | Invocador: Elo de Almas, os aliados recebem o dano |
 | `BeeSwarm` | Druida: Enxame, as abelhas que ferroam por 5 turnos |
 | `SpecialFx` | Desenhos dos especiais de `ClassSpecial` |
+| `SceneFx` | Desenho de efeito do herói volta quando a tela é montada de novo (abrir a partida, virar o celular). Efeito novo com desenho próprio na tela: `implements SceneFx.Drawn` |
 | `SpiritCharge` | Caçadora: desenho do arco carregando |
 | `SniperFx` | Caçadora: desenho da flecha de luz |
 | `HolyPowers` | Efeitos dos poderes sagrados antigos. O Clérigo usa os feitiços do Shattered |

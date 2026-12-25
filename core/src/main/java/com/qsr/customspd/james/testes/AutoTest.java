@@ -880,6 +880,7 @@ public class AutoTest {
 			log((folk == expected && merchant && portal && stairs ? "OK" : "FALHA") + " povoado " + name + " moradores=" + folk + "/" + expected
 					+ " mercador=" + merchant + " portal=" + portal + " escadas=" + stairs);
 			povoado();
+			townTraps();
 		}
 		if (com.qsr.customspd.levels.Sanctum.NAME.equals(name)) santuario();
 		if (HammerQuest.FLOOR.equals(name)) {
@@ -892,6 +893,7 @@ public class AutoTest {
 		if (index == floors.size() - 1) {
 			items();
 			spectre();
+			falls();
 			talents();
 			poderes();
 			masterKey();
@@ -1074,6 +1076,70 @@ public class AutoTest {
 		boolean out = Dungeon.level.passable[hero.pos];
 		Cheats.set(0, true);
 		log((safe && out ? "OK" : "FALHA") + " espectro protegido=" + safe + " saiu-da-parede=" + out);
+		//com vida infinita a pancada não fere, mas quebra o gelo; mochila vazia, para o frio não estourar uma poção
+		ArrayList<Item> bag = new ArrayList<>(hero.belongings.backpack.items);
+		hero.belongings.backpack.items.clear();
+		com.qsr.customspd.actors.buffs.Buff.affect(hero, com.qsr.customspd.actors.buffs.Frost.class, 10f);
+		boolean frozen = hero.paralysed > 0;
+		hero.damage(5, new Object());
+		boolean free = hero.buff(com.qsr.customspd.actors.buffs.Frost.class) == null && hero.paralysed == 0;
+		hero.belongings.backpack.items.addAll(bag);
+		log((frozen && free && hero.HP == hero.HT ? "OK" : "FALHA") + " gelo com vida infinita: congelou=" + frozen + " a pancada soltou=" + free);
+	}
+
+	/** povoado não tem casa sorteada: armadilha levada até ele não pode sumir com o item nem travar o jogo */
+	private static void townTraps() {
+		com.qsr.customspd.actors.hero.Hero hero = Dungeon.hero;
+		StringBuilder bad = new StringBuilder();
+		com.qsr.customspd.levels.traps.Trap[] traps = { new com.qsr.customspd.levels.traps.TeleportationTrap(), new com.qsr.customspd.levels.traps.GatewayTrap() };
+		for (com.qsr.customspd.levels.traps.Trap t : traps) {
+			int cell = -1;
+			for (int c = 0; c < Dungeon.level.length() && cell < 0; c++) {
+				if (!Dungeon.level.insideMap(c) || !Dungeon.level.passable[c]) continue;
+				boolean free = true;
+				for (int i : com.watabou.utils.PathFinder.NEIGHBOURS9) free &= com.qsr.customspd.actors.Actor.findChar(c + i) == null && Dungeon.level.heaps.get(c + i) == null;
+				if (free) cell = c;
+			}
+			Item item = new com.qsr.customspd.items.food.Food();
+			Dungeon.level.drop(item, cell);
+			t.pos = cell;
+			t.activate();
+			com.qsr.customspd.items.Heap heap = Dungeon.level.heaps.get(cell);
+			if (heap == null || !heap.items.contains(item)) bad.append(' ').append(t.getClass().getSimpleName()).append(" sumiu com o item");
+			else { heap.items.remove(item); heap.destroy(); }
+		}
+		com.qsr.customspd.items.KindOfWeapon w = hero.belongings.weapon;
+		hero.belongings.weapon = new com.qsr.customspd.items.weapon.melee.Dagger();
+		com.qsr.customspd.levels.traps.DisarmingTrap d = new com.qsr.customspd.levels.traps.DisarmingTrap();
+		d.pos = hero.pos;
+		d.activate();
+		if (hero.belongings.weapon == null) bad.append(" a arma sumiu");
+		hero.belongings.weapon = w;
+		log((bad.length() == 0 ? "OK" : "FALHA") + " armadilhas no povoado" + bad);
+	}
+
+	/** item que cai num poço vai para onde o herói cairia, em todos os andares: os de missão, o bosque e o santuário não têm saída */
+	private static void falls() {
+		String here = Dungeon.levelName;
+		java.util.HashMap<String, ArrayList<Item>> before = new java.util.HashMap<>(Dungeon.droppedItems);
+		StringBuilder bad = new StringBuilder();
+		int n = 0;
+		for (String floor : Dungeon.layout.getDungeon().keySet()) {
+			Dungeon.levelName = floor;
+			Dungeon.droppedItems.clear();
+			String to = Dungeon.layout.getDungeon().get(floor).getChasm();
+			try {
+				Dungeon.dropToChasm(new com.qsr.customspd.items.Gold(1));
+				if (Dungeon.droppedItems.get(to) == null || !Dungeon.layout.getDungeon().containsKey(to)) bad.append(' ').append(floor).append(" cai em outro lugar");
+				else n++;
+			} catch (RuntimeException e) {
+				bad.append(' ').append(floor).append(' ').append(e);
+			}
+		}
+		Dungeon.levelName = here;
+		Dungeon.droppedItems.clear();
+		Dungeon.droppedItems.putAll(before);
+		log((bad.length() == 0 ? "OK" : "FALHA") + " item que cai no poço chega a um andar: " + n + " andares" + bad);
 	}
 
 	/** nível 50: os pontos de talento precisam dar para encher todas as linhas */

@@ -88,6 +88,7 @@ public class DisarmingTrap extends Trap{
 				do {
 					cell = Dungeon.level.randomRespawnCell( null );
 					if (tries-- < 0 && cell != -1) break;
+					if (tries < -20) return; //floors without a free spot (towns): the weapon stays in hand
 
 					PathFinder.buildDistanceMap(pos, Dungeon.level.passable);
 				} while (cell == -1 || PathFinder.distance[cell] < 10 || PathFinder.distance[cell] > 20);

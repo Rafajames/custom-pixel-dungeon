@@ -17,7 +17,7 @@ import com.watabou.utils.Random;
 import kotlin.Pair;
 
 /** Enxame, o especial da Druida (James, 24/12): abelhas bem pequenas ferroam um inimigo; se ele cai, vão para o próximo. */
-public class BeeSwarm extends Buff {
+public class BeeSwarm extends Buff implements SceneFx.Drawn {
 
 	private static final int TURNS = 5, JUMP = 6;
 	/** cada turno vale isto de uma pedrinha: nos 5 turnos, o dobro dela */
@@ -32,7 +32,7 @@ public class BeeSwarm extends Buff {
 		announced = true;
 	}
 
-	static void release(Hero hero, Char enemy) {
+	public static void release(Hero hero, Char enemy) {
 		BeeSwarm s = new BeeSwarm();
 		s.prey = enemy.id();
 		s.last = enemy.pos;

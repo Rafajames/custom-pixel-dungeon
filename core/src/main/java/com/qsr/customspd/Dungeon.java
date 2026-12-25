@@ -64,6 +64,7 @@ import com.qsr.customspd.messages.Messages;
 import com.qsr.customspd.modding.ModManager;
 import com.qsr.customspd.modding.RandomGenUtils;
 import com.qsr.customspd.scenes.GameScene;
+import com.qsr.customspd.ui.ActionIndicator;
 import com.qsr.customspd.ui.QuickSlotButton;
 import com.qsr.customspd.ui.Toolbar;
 import com.qsr.customspd.utils.BArray;
@@ -512,7 +513,8 @@ public class Dungeon {
 	}
 
 	public static void dropToChasm( Item item ) {
-		String nextLevel = layout.getDungeon().get(Dungeon.levelName).getExits().get(0);
+		//the same floor the hero falls to: some floors have no exit (grove, sanctum, town quests)
+		String nextLevel = layout.getDungeon().get(Dungeon.levelName).getChasm();
 		ArrayList<Item> dropped = Dungeon.droppedItems.get( nextLevel );
 		if (dropped == null) {
 			Dungeon.droppedItems.put( nextLevel, dropped = new ArrayList<>() );
@@ -675,6 +677,8 @@ public class Dungeon {
 
 		quickslot.reset();
 		QuickSlotButton.reset();
+		//it may still hold a buff of the hero being replaced (amulet ending, choosing to stay)
+		ActionIndicator.action = null;
 		Toolbar.swappedQuickslots = false;
 
 		Dungeon.challenges = bundle.getInt( CHALLENGES );

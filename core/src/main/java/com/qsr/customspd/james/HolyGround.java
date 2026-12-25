@@ -16,9 +16,10 @@ import kotlin.Pair;
 public class HolyGround extends Buff {
 
 	private static final String CENTER = "center";
-	private static final String DEPTH = "depth";
+	private static final String FLOOR = "floor";
 	private static final String TURNS = "turns";
-	private int center, depth, turns;
+	private int center, turns;
+	private String floor = "";
 
 	{
 		type = buffType.POSITIVE;
@@ -27,13 +28,13 @@ public class HolyGround extends Buff {
 	static void create(Hero hero) {
 		HolyGround ground = Buff.affect(hero, HolyGround.class);
 		ground.center = hero.pos;
-		ground.depth = Dungeon.depth;
+		ground.floor = Dungeon.levelName;
 		ground.turns = 10;
 	}
 
 	@Override
 	public boolean act() {
-		if (turns-- <= 0 || depth != Dungeon.depth) {
+		if (turns-- <= 0 || !floor.equals(Dungeon.levelName)) {
 			detach();
 			return true;
 		}
@@ -67,7 +68,7 @@ public class HolyGround extends Buff {
 	public void storeInBundle(Bundle bundle) {
 		super.storeInBundle(bundle);
 		bundle.put(CENTER, center);
-		bundle.put(DEPTH, depth);
+		bundle.put(FLOOR, floor);
 		bundle.put(TURNS, turns);
 	}
 
@@ -75,7 +76,7 @@ public class HolyGround extends Buff {
 	public void restoreFromBundle(Bundle bundle) {
 		super.restoreFromBundle(bundle);
 		center = bundle.getInt(CENTER);
-		depth = bundle.getInt(DEPTH);
+		floor = bundle.getString(FLOOR);
 		turns = bundle.getInt(TURNS);
 	}
 }

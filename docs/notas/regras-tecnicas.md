@@ -25,6 +25,14 @@ A **linha dos turnos** (`Actor`) decide as ações; a **linha da tela** desenha 
   outro mapa: calcular e usar logo, sem guardar. A montagem pode falhar com as duas juntas: código da tela que anda sozinho
   só calcula caminho com `Actor.holdTurns(0)`, como a Cópia do Pacto.
 
+## Andares e desenhos soltos
+- O número do andar (`depth`) **não diz qual andar é**: dezenas dividem o mesmo número e os povoados são todos 0. Para
+  lembrar um andar, guardar `Dungeon.levelName`.
+- Povoado, missão, Bosque e Santuário não têm saída (`exits` vazio) nem casa sorteada (`randomRespawnCell` devolve -1).
+  Código que vale para qualquer andar precisa aceitar os dois casos.
+- Efeito que cria desenho próprio na tela implementa `SceneFx.Drawn`. Sem isso ele some, ou derruba o jogo, quando a
+  partida é reaberta.
+
 ## O que vai gravado na partida
 Não há partidas antigas para manter, mas **a partida em andamento precisa abrir depois de atualizar**.
 

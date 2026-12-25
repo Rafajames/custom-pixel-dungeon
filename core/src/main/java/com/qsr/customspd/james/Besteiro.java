@@ -165,7 +165,7 @@ public final class Besteiro {
 		if (old != null) old.detach();
 		Turret t = Buff.affect(hero, Turret.class);
 		t.cell = cell;
-		t.depth = Dungeon.depth;
+		t.floor = Dungeon.levelName;
 		t.left = 10;
 		t.fx(true);
 		hero.sprite.operate(cell);
@@ -240,8 +240,10 @@ public final class Besteiro {
 	}
 
 	/** Torre de Besta do Artífice: atira sozinha no inimigo mais perto */
-	public static class Turret extends Buff {
-		int cell = -1, depth, left;
+	public static class Turret extends Buff implements SceneFx.Drawn {
+		int cell = -1, left;
+		/** nome do andar: o número se repete (24a, 24b...) */
+		String floor = "";
 		private ItemSprite image;
 
 		{
@@ -250,7 +252,7 @@ public final class Besteiro {
 
 		@Override
 		public boolean act() {
-			if (left <= 0 || depth != Dungeon.depth || !(target instanceof Hero)) {
+			if (left <= 0 || !floor.equals(Dungeon.levelName) || !(target instanceof Hero)) {
 				detach();
 				return true;
 			}
@@ -283,14 +285,14 @@ public final class Besteiro {
 
 		@Override
 		public void fx(boolean on) {
-			if (on && image == null && cell >= 0 && target != null && target.sprite != null
-					&& target.sprite.parent != null && depth == Dungeon.depth) {
+			//sempre de novo: a imagem antiga pode ser de uma tela que já foi desfeita
+			if (image != null) image.killAndErase();
+			image = null;
+			if (on && cell >= 0 && target != null && target.sprite != null
+					&& target.sprite.parent != null && floor.equals(Dungeon.levelName)) {
 				image = new ItemSprite(com.qsr.customspd.assets.GeneralAsset.JAMES_POWER_48, null);
 				image.place(cell);
 				target.sprite.parent.add(image);
-			} else if (!on && image != null) {
-				image.killAndErase();
-				image = null;
 			}
 		}
 
@@ -324,7 +326,7 @@ public final class Besteiro {
 		public void storeInBundle(Bundle bundle) {
 			super.storeInBundle(bundle);
 			bundle.put("cell", cell);
-			bundle.put("depth", depth);
+			bundle.put("floor", floor);
 			bundle.put("left", left);
 		}
 
@@ -332,7 +334,7 @@ public final class Besteiro {
 		public void restoreFromBundle(Bundle bundle) {
 			super.restoreFromBundle(bundle);
 			cell = bundle.getInt("cell");
-			depth = bundle.getInt("depth");
+			floor = bundle.getString("floor");
 			left = bundle.getInt("left");
 		}
 	}

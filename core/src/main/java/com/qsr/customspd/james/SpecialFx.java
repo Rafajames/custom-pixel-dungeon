@@ -5,7 +5,6 @@ import com.qsr.customspd.actors.Char;
 import com.qsr.customspd.actors.hero.Hero;
 import com.qsr.customspd.items.Item;
 import com.qsr.customspd.items.wands.WandOfBlastWave;
-import com.qsr.customspd.scenes.GameScene;
 import com.qsr.customspd.sprites.CharSprite;
 import com.qsr.customspd.sprites.HeroSprite;
 import com.qsr.customspd.sprites.MissileSprite;
@@ -402,7 +401,7 @@ class SpecialFx {
 	}
 
 	static Bees bees(Hero hero, Char prey) {
-		if (hero.sprite == null || prey == null || !(Game.scene() instanceof GameScene)) return null;
+		if (hero.sprite == null || hero.sprite.parent == null || prey == null) return null;
 		Bees b = new Bees(hero.sprite.center(), prey);
 		hero.sprite.parent.addToFront(b);
 		return b;

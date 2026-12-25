@@ -16,7 +16,7 @@ import java.util.ArrayList;
 import kotlin.Pair;
 
 /** Elo de Almas, o especial do Invocador (James, 24/12): os aliados à vista recebem o dano no lugar dele. */
-public class SoulLink extends Buff {
+public class SoulLink extends Buff implements SceneFx.Drawn {
 
 	public static final int TURNS = 5;
 	private static final String LEFT = "left";
@@ -40,7 +40,8 @@ public class SoulLink extends Buff {
 
 	static ArrayList<Char> allies(Hero hero) {
 		ArrayList<Char> list = new ArrayList<>();
-		for (Mob m : Dungeon.level.mobs.toArray(new Mob[0])) {
+		//a linha da tela também passa por aqui, a cada quadro (os fios de alma)
+		for (Mob m : Hit.copy(Dungeon.level.mobs)) {
 			if (links(m) && m.alignment == Char.Alignment.ALLY && m.isAlive() && Dungeon.level.heroFOV[m.pos]) list.add(m);
 		}
 		return list;

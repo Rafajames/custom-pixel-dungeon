@@ -233,8 +233,8 @@ public class ChaoticCenser extends Trinket {
 
 		private int targetCell;
 
-		private int depth;
-		private int branch;
+		//several floors share one depth, so the name is what tells them apart
+		private String level = "";
 
 		private Class<?extends Blob> gasType;
 		private int gasQuantity;
@@ -242,7 +242,7 @@ public class ChaoticCenser extends Trinket {
 		public void set( int targetCell, Class<?extends Blob> gasType, int gasQuantity){
 			this.targetCell = targetCell;
 
-			depth = Dungeon.depth;
+			level = Dungeon.levelName;
 
 			this.gasType = gasType;
 			this.gasQuantity = gasQuantity;
@@ -251,7 +251,7 @@ public class ChaoticCenser extends Trinket {
 		@Override
 		public boolean act() {
 
-			if (depth == Dungeon.depth){
+			if (level.equals(Dungeon.levelName)){
 				GameScene.add(Blob.seed(targetCell, gasQuantity, gasType));
 
 				//corrosion starts at the same level as potion of corrosive gas
@@ -268,8 +268,7 @@ public class ChaoticCenser extends Trinket {
 		}
 
 		private static final String CELL = "cell";
-		private static final String DEPTH = "depth";
-		private static final String BRANCH = "branch";
+		private static final String LEVEL = "level";
 		private static final String GAS_TYPE = "gas_type";
 		private static final String GAS_QUANTITY = "gas_quantity";
 
@@ -277,8 +276,7 @@ public class ChaoticCenser extends Trinket {
 		public void storeInBundle(Bundle bundle) {
 			super.storeInBundle(bundle);
 			bundle.put(CELL, targetCell);
-			bundle.put(DEPTH, depth);
-			bundle.put(BRANCH, branch);
+			bundle.put(LEVEL, level);
 			bundle.put(GAS_TYPE, gasType);
 			bundle.put(GAS_QUANTITY, gasQuantity);
 		}
@@ -287,8 +285,7 @@ public class ChaoticCenser extends Trinket {
 		public void restoreFromBundle(Bundle bundle) {
 			super.restoreFromBundle(bundle);
 			targetCell = bundle.getInt(CELL);
-			depth = bundle.getInt(DEPTH);
-			branch = bundle.getInt(BRANCH);
+			level = bundle.getString(LEVEL);
 			gasType = bundle.getClass(GAS_TYPE);
 			gasQuantity = bundle.getInt(GAS_QUANTITY);
 		}
