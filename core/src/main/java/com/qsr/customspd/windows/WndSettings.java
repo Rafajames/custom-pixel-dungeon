@@ -175,9 +175,7 @@ public class WndSettings extends WndTabbed {
 		height = Math.max(height, cheats.height());
 		add( cheats );
 
-		Image cheatsIcon = new Image(Asset.getAssetFilePath(GeneralAsset.ICON_PREFS));
-		cheatsIcon.hardlight(1.5f, 1.2f, 0.2f);
-		add( new IconTab(cheatsIcon){
+		add( new IconTab(new Image(Asset.getAssetFilePath(GeneralAsset.JAMES_ABYSS_ICON))){
 			@Override
 			protected void select(boolean value) {
 				super.select(value);

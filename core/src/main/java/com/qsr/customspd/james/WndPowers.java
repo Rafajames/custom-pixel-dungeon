@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.messages.Messages;
 import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Chrome;
 import com.qsr.customspd.Dungeon;
@@ -44,9 +45,9 @@ public class WndPowers extends Window {
 	public WndPowers(final Item bow, final Hero hero, final Top action, final boolean info){
 
 		IconTitle title;
-		if (!info) title = new IconTitle(new ItemSprite(bow), Tr.t("Powers: ") + bow.name());
+		if (!info) title = new IconTitle(new ItemSprite(bow), Messages.titleCase(bow.name()));
 		else title = new IconTitle(new Image(Asset.getAssetFilePath(GeneralAsset.ICON_INFO)), Tr.t("What each power does"));
-		title.setRect(0, 0, WIDTH, 0);
+		title.setRect(0, 0, WIDTH - 18, 0); //o botão "i" fica no canto
 		add(title);
 
 		IconButton btnInfo = new IconButton(info ? new ItemSprite(bow) : new Image(Asset.getAssetFilePath(GeneralAsset.ICON_INFO))){
@@ -64,7 +65,7 @@ public class WndPowers extends Window {
 		if (info) {
 			text = Tr.t("Tap a power to see what it does. A new power unlocks by itself with each talent tier, without spending a point.");
 		} else {
-			text = (book == null || Cheats.charges() ? "" : Tr.t("Energy: _") + book.energy() + Tr.t("%_\nEvery hit you land restores energy. "))
+			text = (book == null || Cheats.charges() ? "" : Tr.t("Energy of the powers: _") + book.energy() + Tr.t("%_\nEvery hit you land restores energy. "))
 					+ Tr.t("Hold a power to place it on the action button, in the right corner.");
 		}
 		RenderedTextBlock msg = PixelScene.renderTextBlock(text, 6);
@@ -75,7 +76,9 @@ public class WndPowers extends Window {
 		int top = (int) msg.bottom() + 4;
 		if (!info && action != null) {
 			//a ação do próprio item: um botão largo em cima
-			com.qsr.customspd.ui.RedButton shot = new com.qsr.customspd.ui.RedButton(action.label()) {
+			int size = 9;
+			while (size > 6 && PixelScene.renderTextBlock(action.label(), size).width() > WIDTH - 26) size--;
+			com.qsr.customspd.ui.RedButton shot = new com.qsr.customspd.ui.RedButton(action.label(), size) {
 				@Override
 				protected void onClick() {
 					hide();
@@ -161,9 +164,10 @@ public class WndPowers extends Window {
 
 		@Override
 		protected void onClick() {
-			if (info){
+			//poder que ainda não liberou: o menu fica aberto e a janela diz quando libera
+			if (info || !Fists.unlocked(power)){
 				GameScene.show(new WndTitledMessage(new Image(Asset.getAssetFilePath(Fists.icon(power))),
-						Fists.title(power), Fists.describe(power)));
+						Fists.title(power), Fists.describe(hero, power)));
 				return;
 			}
 			Fists book = Fists.of(hero);

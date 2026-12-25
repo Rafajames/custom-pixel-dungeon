@@ -57,7 +57,7 @@ public class WndSlingshot extends Window {
 		IconTitle title;
 		if (!info) title = new IconTitle(new ItemSprite(sling), Tr.t("Ammo: ") + sling.name());
 		else title = new IconTitle(new Image(Asset.getAssetFilePath(GeneralAsset.ICON_INFO)), Tr.t("What each ammo does"));
-		title.setRect(0, 0, WIDTH, 0);
+		title.setRect(0, 0, WIDTH - 18, 0); //o botão "i" fica no canto
 		add(title);
 
 		IconButton btnInfo = new IconButton(info ? new ItemSprite(sling) : new Image(Asset.getAssetFilePath(GeneralAsset.ICON_INFO))) {

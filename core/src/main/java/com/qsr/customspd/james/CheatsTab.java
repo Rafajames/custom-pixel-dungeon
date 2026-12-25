@@ -8,10 +8,19 @@ import com.qsr.customspd.ui.CheckBox;
 import com.qsr.customspd.ui.RenderedTextBlock;
 import com.qsr.customspd.ui.Window;
 import com.watabou.noosa.ui.Component;
+import com.watabou.utils.GameMath;
 
 public class CheatsTab extends Component {
 
+	//na ordem da tela: o que muda a partida normal vem antes das trapaças
+	private static final String[] GROUPS = {Tr.n("Difficulty"), Tr.n("Game options"), Tr.n("Cheats")};
+	private static final int[][] ORDER = {
+			{Cheats.HARD, Cheats.NIGHTMARE},
+			{Cheats.ROW2, Cheats.LOOT, Cheats.IMPACT},
+			{0, 1, 2, 5, 6, 8, 4, 3, 10}};
+
 	private RenderedTextBlock title;
+	private RenderedTextBlock[] heads;
 	private CheckBox[] boxes;
 	private RedButton travel;
 
@@ -41,6 +50,13 @@ public class CheatsTab extends Component {
 			add(boxes[i]);
 		}
 
+		heads = new RenderedTextBlock[GROUPS.length];
+		for (int i = 0; i < heads.length; i++){
+			heads[i] = PixelScene.renderTextBlock(Tr.t(GROUPS[i]), 6);
+			heads[i].hardlight(Window.TITLE_COLOR);
+			add(heads[i]);
+		}
+
 		travel = new RedButton(Tr.t("Go to floor"), 8){
 			@Override
 			protected void onClick() {
@@ -54,14 +70,32 @@ public class CheatsTab extends Component {
 	@Override
 	protected void layout() {
 		title.setPos((width - title.width())/2, y + 2);
-		float top = title.bottom() + 6;
-		//deitado não cabe numa coluna só
-		int cols = PixelScene.landscape() ? 2 : 1;
+		float top = title.bottom() + 3;
+		//deitado não cabe numa coluna só, e a altura sobra pouco: sem os nomes dos grupos
+		boolean wide = PixelScene.landscape();
+		int cols = wide ? 2 : 1;
 		float bw = width / cols;
-		for (int i = 0; i < boxes.length; i++){
-			boxes[i].setRect((i % cols) * bw, top + (i / cols) * 12, bw - (cols - 1), 12);
+		//em pé, cada opção cresce até 16 pontos quando a tela deixa: mais fácil de acertar com o dedo
+		int line = wide ? 12 : (int) GameMath.gate(12, (PixelScene.uiCamera.height - 34 - (top - y) - heads.length * 11 - 18) / boxes.length, 16);
+		int n = 0;
+		if (wide) top += 3;
+		for (int g = 0; g < ORDER.length; g++){
+			heads[g].visible = !wide;
+			if (!wide){
+				heads[g].setPos(1, top + 3);
+				PixelScene.align(heads[g]);
+				top += 11;
+			}
+			for (int option : ORDER[g]){
+				boxes[option].setRect((n % cols) * bw, top + (n / cols) * line, bw - (cols - 1), line);
+				n++;
+			}
+			if (!wide){
+				top += ORDER[g].length * line;
+				n = 0;
+			}
 		}
-		top += ((boxes.length + cols - 1) / cols) * 12;
+		if (wide) top += ((n + cols - 1) / cols) * line;
 		if (travel.visible){
 			travel.setRect(0, top + 2, width, 16);
 			top += 18;

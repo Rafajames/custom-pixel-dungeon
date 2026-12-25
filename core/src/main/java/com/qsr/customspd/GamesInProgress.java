@@ -126,6 +126,8 @@ public class GamesInProgress {
 		info.slot = slot;
 		
 		info.depth = Dungeon.depth;
+		info.floor = Dungeon.floorNumber();
+		info.deepestFloor = Dungeon.deepestNumber();
 		info.levelName = Dungeon.levelName;
 		info.challenges = Dungeon.challenges;
 
@@ -165,6 +167,9 @@ public class GamesInProgress {
 		public int slot;
 		
 		public int depth;
+		/** andar atual e andar mais fundo, com o número que o jogador vê */
+		public int floor;
+		public int deepestFloor;
 		public String levelName;
 		public int version;
 		public int challenges;

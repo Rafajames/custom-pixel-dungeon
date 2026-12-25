@@ -231,14 +231,15 @@ public class HeroSelectScene extends PixelScene {
 			title.setPos( (leftArea - title.width())/2f, (Camera.main.height-uiHeight)/2f);
 			align(title);
 
-			int btnWidth = HeroBtn.MIN_WIDTH + 4;
+			int cols = (int)Math.ceil(heroBtns.size()/2f);
+			//com 11 heróis os botões encolhem para a fileira caber; antes o primeiro saía da tela
+			int btnWidth = (int)Math.min(HeroBtn.MIN_WIDTH + 4, (leftArea - (cols-1))/cols);
 			int btnHeight = HeroBtn.HEIGHT;
 			if (uiHeight >= 180){
 				btnHeight += 6;
 			}
 
-			int cols = (int)Math.ceil(heroBtns.size()/2f);
-			float curX = (leftArea - btnWidth * cols + (cols-1))/2f;
+			float curX = (leftArea - btnWidth * cols - (cols-1))/2f;
 			float curY = title.bottom() + uiSpacing;
 
 			int count = 0;

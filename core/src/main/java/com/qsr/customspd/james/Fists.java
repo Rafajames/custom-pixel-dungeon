@@ -491,6 +491,20 @@ public class Fists extends Item {
 		return Dungeon.hero == null || t == null || Dungeon.hero.pointsInTalent(t) > 0;
 	}
 
+	/** quando o poder libera; null se já está liberado */
+	static String locked(Hero hero, int power) {
+		if (unlocked(power)) return null;
+		if (MetaForm.formOfPower(power) >= 0) return Tr.t(NAMES[power]) + Tr.t(" unlocks with a point in the talent of the same name.");
+		if (byLevel(hero.heroClass)) return Tr.t(NAMES[power]) + Tr.t(" unlocks at level ") + ArcaneBow.level(tier(power)) + ".";
+		return Tr.t(NAMES[power]) + Tr.t(" unlocks with a talent point in tier ") + tier(power) + ".";
+	}
+
+	/** a explicação do poder nos menus, dizendo quando ele libera (nos que liberam por nível, describe(int) já diz) */
+	static String describe(Hero hero, int power) {
+		String locked = byLevel(hero.heroClass) && MetaForm.formOfPower(power) < 0 ? null : locked(hero, power);
+		return (locked == null ? "" : "_" + locked + "_\n\n") + describe(power);
+	}
+
 	/** descrição com os números atuais, para dar para conferir */
 	public static String describe(int power){
 		Hero hero = Dungeon.hero;
@@ -658,9 +672,9 @@ public class Fists extends Item {
 			else MetaForm.become(this, hero, power); //confere a energia lá
 			return;
 		}
-		if (!unlocked(power)){
-			if (byLevel(hero.heroClass)) GLog.w(Tr.t(NAMES[power]) + Tr.t(" unlocks at level ") + ArcaneBow.level(tier(power)) + ".");
-			else GLog.w(Tr.t(NAMES[power]) + Tr.t(" unlocks with a talent point in tier ") + tier(power) + ".");
+		String locked = locked(hero, power);
+		if (locked != null){
+			GLog.w(locked);
 			return;
 		}
 		if (!Cheats.charges() && hero.heroClass == HeroClass.ARCHER && Arrows.count(hero) < 1){

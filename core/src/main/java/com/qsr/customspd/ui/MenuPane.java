@@ -136,7 +136,8 @@ public class MenuPane extends Component {
 		btnMenu = new MenuButton();
 		add( btnMenu );
 
-		version = new BitmapText( "v" + Game.version, PixelScene.pixelFont);
+		int build = com.qsr.customspd.ShatteredPixelDungeon.platform.buildNumber();
+		version = new BitmapText( build > 0 ? "#" + build : "v" + Game.version, PixelScene.pixelFont);
 		version.alpha( 0.5f );
 		add(version);
 

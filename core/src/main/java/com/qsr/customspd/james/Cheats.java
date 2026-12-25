@@ -15,10 +15,10 @@ public class Cheats {
 			Tr.n("Infinite health"), Tr.n("No hunger"), Tr.n("Infinite charges"), Tr.n("Starter kit"),
 			"XP x3", Tr.n("One-hit kills"), Tr.n("Map revealed"), Tr.n("Impact effects"),
 			Tr.n("Arrows return"), Tr.n("Auto pick up"),
-			Tr.n("Full kit"), Tr.n("2nd row"), Tr.n("Hard Mode"), Tr.n("Nightmare Mode")};
+			Tr.n("Full kit"), Tr.n("2nd row of shortcuts"), Tr.n("Hard Mode"), Tr.n("Nightmare Mode")};
 	//tudo que facilita vem desligado (quem recebe o jogo joga o normal); só os efeitos de impacto e a 2ª fileira de atalhos vêm ligados
 	private static final boolean[] DEFAULTS = {false, false, false, false, false, false, false, true, false, false, false, true, false, false};
-	public static final int HARD = 12, NIGHTMARE = 13;
+	public static final int HARD = 12, NIGHTMARE = 13, IMPACT = 7, LOOT = 9, ROW2 = 11;
 
 	public static boolean get(int i){
 		return GameSettings.getBoolean(KEYS[i], DEFAULTS[i]);
