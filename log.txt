@@ -1,0 +1,1081 @@
+
+Welcome to Gradle 8.14.3!
+
+Here are the highlights of this release:
+ - Java 24 support
+ - GraalVM Native Image toolchain selection
+ - Enhancements to test reporting
+ - Build Authoring improvements
+
+For more details see https://docs.gradle.org/8.14.3/release-notes.html
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :android
+Configuration 'natives' was resolved during configuration time.
+This is a build performance and scalability issue.
+See https://github.com/gradle/gradle/issues/2298
+Run with --info for a stacktrace.
+
+The Kotlin Gradle plugin was loaded multiple times in different subprojects, which is not supported and may break the build. 
+This might happen in subprojects that apply the Kotlin plugins with the Gradle 'plugins { ... }' DSL if they specify explicit versions, even if the versions are equal.
+Please add the Kotlin plugin to the common parent project or the root project, then remove the versions in the subprojects.
+If the parent project does not need the plugin, add 'apply false' to the plugin line.
+See: https://docs.gradle.org/current/userguide/plugins.html#sec:subprojects_plugins_dsl
+The Kotlin plugin was loaded in the following projects: ':android', ':core'
+
+> Task :core:processResources NO-SOURCE
+> Task :services:news:shatteredNews:processResources NO-SOURCE
+> Task :services:updates:githubUpdates:processResources NO-SOURCE
+> Task :desktop:processResources
+> Task :services:compileJava
+> Task :services:processResources NO-SOURCE
+> Task :services:classes
+> Task :services:jar
+
+> Task :SPD-classes:compileJava
+Note: /home/runner/work/custom-pixel-dungeon/custom-pixel-dungeon/SPD-classes/src/main/java/com/watabou/utils/DeviceCompat.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :SPD-classes:processResources NO-SOURCE
+> Task :SPD-classes:classes
+> Task :SPD-classes:jar
+> Task :services:news:shatteredNews:compileJava
+> Task :services:updates:githubUpdates:compileJava
+> Task :services:news:shatteredNews:classes
+> Task :services:updates:githubUpdates:classes
+> Task :services:updates:githubUpdates:jar
+> Task :services:news:shatteredNews:jar
+> Task :core:compileKotlin
+
+> Task :core:compileJava
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :core:classes
+> Task :core:jar
+> Task :core:inspectClassesForKotlinIC
+
+> Task :desktop:compileJava
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :desktop:classes
+
+> Task :desktop:debug
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+[Controllers] added manager for application, 1 managers active
+AUTOTESTE OK botão e janela de novidades
+[ERRO] Exemplo da prévia: inimigo de mod "noob" não existe mais (mod desligado?): tirado do save.
+AUTOTESTE OK arte da tela de escolha
+AUTOTESTE OK ficha dos heróis na tela de escolha
+AUTOTESTE OK abertura animada (fundo do Shattered)
+[GAME] @@ Você está na vila. A entrada da masmorra fica no alto do mapa, à direita.
+AUTOTESTE OK sair no meio do turno: itens 4, na gravação 4, 388 ms
+[GAME] java.lang.RuntimeException: game not saved on pause, a turn is taking too long! 
+	at com.qsr.customspd.scenes.GameScene.onPause(GameScene.java:690)
+	at com.qsr.customspd.james.testes.SaveCheck.leave(SaveCheck.java:75)
+	at com.qsr.customspd.james.testes.SaveCheck.frame(SaveCheck.java:110)
+	at com.qsr.customspd.james.testes.AutoTest.step(AutoTest.java:727)
+	at com.qsr.customspd.james.testes.AutoTest.frame(AutoTest.java:136)
+	at com.qsr.customspd.ShatteredPixelDungeon.render(ShatteredPixelDungeon.java:103)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+	at com.qsr.customspd.desktop.DesktopLauncher.main(DesktopLauncher.java:203)
+Caused by: java.lang.Throwable
+	at java.base@17.0.21.1/java.lang.Thread.sleep(Native Method)
+	at app//com.qsr.customspd.james.testes.SaveCheck$HalfDone.act(SaveCheck.java:44)
+	at app//com.qsr.customspd.actors.Actor.processTurns(Actor.java:366)
+	at app//com.qsr.customspd.actors.Actor.process(Actor.java:306)
+	at app//com.qsr.customspd.scenes.GameScene$2.run(GameScene.java:746)
+
+AUTOTESTE OK sair com turno longo: gravação anterior intacta, 1502 ms
+AUTOTESTE OK sair depois do turno longo: itens 4, na gravação 4
+AUTOTESTE OK sair durante animação: itens 4, na gravação 4, 2 ms
+[GAME] ++ Sua cópia te entregou 2 itens.
+[GAME] Sua cópia pegou: poção magenta.
+AUTOTESTE OK entrega da cópia: herói ocupado, espada na mochila 1 vez
+AUTOTESTE INICIO 31 andares
+[GAME] @@ Você voltou para a vila.
+AUTOTESTE OK loja Town itens=23 chao=0
+AUTOTESTE OK aldeia moradores=14 templo=true
+AUTOTESTE OK portal da aldeia
+AUTOTESTE OK andar Town CustomLevel inimigos=19
+[GAME] @@ Você chegou a: Santuario.
+AUTOTESTE OK santuario cavaleiro=true barreira=13 sacerdotisa=true
+[GAME] ++ A Lâmina de Aldric caiu no chão.
+[GAME] ++ A barreira caiu. Vá até Brígida, no altar.
+AUTOTESTE OK santuario barreira caiu restantes=0
+AUTOTESTE OK lamina de aldric caiu=true salva=true
+AUTOTESTE OK tarefas dos resgates gelo=true cela=true teia=true
+AUTOTESTE OK resgates da historia
+AUTOTESTE OK andar Santuario Sanctum inimigos=1
+[GAME] @@ Você chegou a: Bosque Escondido.
+AUTOTESTE OK andar Bosque Bosque inimigos=0
+[GAME] @@ Você retorna para o andar 2 da masmorra.
+AUTOTESTE OK sala secreta do gnoll
+AUTOTESTE OK andar 1 SewerLevel inimigos=10
+[GAME] ++ Um mercador viajante está neste andar.
+[GAME] @@ Você retorna para o andar 5 da masmorra.
+[GAME] ** Você consegue ouvir os inimigos se movendo na escuridão.
+AUTOTESTE OK mercador 4
+AUTOTESTE OK perigo Ice 4
+AUTOTESTE OK andar 4 DarkSewersLevel inimigos=12
+[GAME] @@ Você retorna para o andar 28 da masmorra.
+AUTOTESTE OK loja 6 itens=22 chao=0
+AUTOTESTE OK perigo GasVent 6
+AUTOTESTE OK andar 6 PrisonLevel inimigos=10
+[GAME] @@ Você retorna para o andar 53 da masmorra.
+AUTOTESTE OK loja 11 itens=22 chao=0
+AUTOTESTE OK perigo CaveIn 11
+AUTOTESTE OK andar 11 CavesLevel inimigos=8
+[GAME] @@ Você retorna para o andar 56 da masmorra.
+AUTOTESTE OK perigo CaveIn 14
+AUTOTESTE OK andar 14 SapphireCavesLevel inimigos=7
+[GAME] @@ Você retorna para o andar 79 da masmorra.
+AUTOTESTE OK loja 16 itens=22 chao=0
+AUTOTESTE OK perigo GasVent 16
+AUTOTESTE OK andar 16 CityLevel inimigos=7
+[GAME] @@ Você retorna para o andar 106 da masmorra.
+AUTOTESTE OK loja 21 itens=24 chao=0
+AUTOTESTE OK andar 21 HallsLevel inimigos=10
+[GAME] @@ Você retorna para o andar 107 da masmorra.
+[GAME] ** O cheiro de vegetação está bem forte no ar.
+AUTOTESTE OK andar 22 FortressLevel inimigos=8
+[GAME] @@ Você retorna para o andar 9 da masmorra.
+[GAME] ** Este andar da masmorra parece incomumente largo.
+AUTOTESTE OK andar 4d SpiderNestLevel inimigos=11
+[GAME] @@ Você retorna para o andar 37 da masmorra.
+AUTOTESTE OK mini chefe lich cenario=environment/worlds/tiles_old_crypt.png
+AUTOTESTE OK arena andar 37 lich
+AUTOTESTE OK andar 9f BossFloor inimigos=4
+[GAME] @@ Você retorna para o andar 84 da masmorra.
+AUTOTESTE OK mini chefe maquina cenario=environment/worlds/tiles_stonecity.png
+AUTOTESTE OK arena andar 84 maquina
+AUTOTESTE OK andar 19b BossFloor inimigos=8
+[GAME] @@ Você retorna para o andar 113 da masmorra.
+AUTOTESTE OK perigo CaveIn 24d
+AUTOTESTE OK andar 24d BlueAbyssLevel inimigos=11
+[GAME] @@ Você retorna para o andar 12 da masmorra.
+AUTOTESTE OK mini chefe aranha cenario=environment/worlds/tiles_honeycomb.png
+AUTOTESTE OK arena andar 12 aranha
+AUTOTESTE OK andar 4g BossFloor inimigos=4
+[GAME] @@ Você retorna para o andar 20 da masmorra.
+AUTOTESTE OK perigo Ice 4o
+AUTOTESTE OK andar 4o ForestLevel inimigos=7
+[GAME] ** Você ouve algo atrás da parede...
+[GAME] @@ Você retorna para o andar 40 da masmorra.
+[GAME] ** Você ouve água respingando ao seu redor.
+AUTOTESTE OK andar 9i CursedTempleLevel inimigos=8
+[GAME] @@ Você retorna para o andar 48 da masmorra.
+AUTOTESTE OK andar 9q ColdhouseLevel inimigos=9
+[GAME] @@ Você retorna para o andar 68 da masmorra.
+[GAME] ** A atmosfera deste andar indica que ele contém vários segredos.
+AUTOTESTE OK andar 14l GnollVillageLevel inimigos=9
+[GAME] ** Você ouve algo atrás da parede...
+[GAME] @@ Você retorna para o andar 76 da masmorra.
+AUTOTESTE OK perigo Ice 14t
+AUTOTESTE OK andar 14t CrystalCavesLevel inimigos=13
+[GAME] ++ Um mercador viajante está neste andar.
+[GAME] @@ Você retorna para o andar 95 da masmorra.
+AUTOTESTE OK mercador 19m
+AUTOTESTE OK andar 19m StoneTempleLevel inimigos=10
+[GAME] @@ Você retorna para o andar 103 da masmorra.
+[GAME] ** O chão parece especialmente traiçoeiro aqui.
+AUTOTESTE OK perigo FireVent 19u
+AUTOTESTE OK andar 19u VillageLevel inimigos=10
+[GAME] ** Você ouve algo atrás da parede...
+[GAME] @@ Você retorna para o andar 130 da masmorra.
+AUTOTESTE OK perigo FireVent 24s
+AUTOTESTE OK andar 24s AlienPlanetLevel inimigos=10
+[GAME] @@ Você retorna para o andar 133 da masmorra.
+AUTOTESTE OK andar 24z4 FrostHallsLevel inimigos=9
+[GAME] @@ Você chegou a: Carn Dubh.
+AUTOTESTE OK povoado CarnDubh moradores=6/6 mercador=true portal=true escadas=true
+[GAME] ++ Você recebeu: pergaminho do Aprimoramento
+AUTOTESTE OK missao do povoado (aceitar, contar, recompensa)
+AUTOTESTE OK armadilhas no povoado
+AUTOTESTE OK andar CarnDubh CarnDubh inimigos=8
+[GAME] @@ Você chegou a: Caer Rhew.
+AUTOTESTE OK povoado CaerRhew moradores=7/7 mercador=true portal=true escadas=true
+[GAME] ++ Você recebeu: pergaminho do Aprimoramento
+AUTOTESTE OK missao do povoado (aceitar, contar, recompensa)
+AUTOTESTE OK armadilhas no povoado
+AUTOTESTE OK andar CaerRhew CaerRhew inimigos=9
+[GAME] @@ Você chegou a: Camulodun.
+AUTOTESTE OK povoado Camulodun moradores=7/7 mercador=true portal=true escadas=true
+[GAME] ++ Você recebeu: pergaminho do Aprimoramento
+AUTOTESTE OK missao do povoado (aceitar, contar, recompensa)
+AUTOTESTE OK armadilhas no povoado
+AUTOTESTE OK andar Camulodun Camulodun inimigos=9
+[GAME] @@ Você chegou a: Emain Ard.
+AUTOTESTE OK povoado EmainArd moradores=6/6 mercador=true portal=true escadas=true
+[GAME] ++ Você recebeu: pergaminho do Aprimoramento
+AUTOTESTE OK missao do povoado (aceitar, contar, recompensa)
+AUTOTESTE OK armadilhas no povoado
+AUTOTESTE OK andar EmainArd EmainArd inimigos=8
+[GAME] @@ Você chegou a: Missão.
+AUTOTESTE OK andar missao2 BossFloor inimigos=4
+[GAME] @@ Você chegou a: Missão.
+AUTOTESTE OK andar missao5 BossFloor inimigos=6
+AUTOTESTE OK arma varinha vampírica [Lendário]
+AUTOTESTE OK arma varinha do vazio [Lendário]
+AUTOTESTE OK arma varinha do vento [Lendário]
+AUTOTESTE OK espectro protegido=true saiu-da-parede=true
+AUTOTESTE OK gelo com vida infinita: congelou=true a pancada soltou=true
+AUTOTESTE OK item que cai no poço chega a um andar: 148 andares
+AUTOTESTE OK talentos nivel50 ARCHER pontos=49 capacidade=66
+AUTOTESTE OK druida semente de fogo pega fogo na hora onde cai
+AUTOTESTE OK druida mato da o dobro de sementes (so para ela)
+AUTOTESTE OK foice na forja: roubo de vida so na vampirica, sangramento nas outras
+AUTOTESTE OK druida colheita com qualquer foice, sementes em 60: DruidSickle=20 Sickle=19 WarScythe=21 VampireScythe=18 Sword=0
+AUTOTESTE OK druida elemental: semente certa, rastro de fogo e sem se queimar
+[GAME] ** Como animal você não usa o estilingue nem as sementes.
+[GAME] A Druida volta à forma normal.
+AUTOTESTE OK druida metamorfa: lobo rapido, urso forte, passaro voa, a energia desce e em 0% volta (8 turnos)
+AUTOTESTE OK arco do arqueiro libera poderes por nivel e gasta flecha
+AUTOTESTE OK besteiro subclasses sentinela e artifice
+AUTOTESTE OK poderes FIGHTER talentos=0 capacidade=67 pontos=49
+AUTOTESTE OK poderes ARCHER talentos=0 capacidade=66 pontos=49
+AUTOTESTE OK poderes SPECTRAL talentos=0 capacidade=67 pontos=49
+AUTOTESTE OK poderes SUMMONER talentos=0 capacidade=67 pontos=49
+AUTOTESTE OK poderes DRUID talentos=0 capacidade=68 pontos=49
+[GAME] A Chave Esqueleto abriu a fechadura (1/2).
+[GAME] ++ A Chave Esqueleto ficou mais forte!
+[GAME] A Chave Esqueleto abriu a fechadura (0/2).
+AUTOTESTE OK chave pronta=true usou2=true vazia=true recarregou=true
+[GAME] ++ Sua besta evoluiu! Virote Teleguiado: o virote persegue o alvo e quase não erra.
+[GAME] ++ Novo poder da besta: Tiro Perfurante.
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] @@ Emblema desbloqueado: Aventureiro Novato (Alcance o nível 6).
+[GAME] ++ Sua besta evoluiu! Ponta Gelada: 1 em 4 virotes deixa o alvo lento.
+[GAME] ++ Novo poder da besta: Virote de Gelo.
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] -- A porta se fecha atrás de você! Cavaleiro Sombrio!
+[GAME] ** Não ataque quando ele estiver em postura. Desvie do golpe marcado e revide. O golpe empurra, e a ponte é estreita!
+[GAME] ++ A runa agora guarda 4 cargas.
+[GAME] ++ A runa agora guarda 5 cargas.
+[GAME] A Chave Esqueleto abriu a fechadura (2/2).
+[GAME] ++ A Chave Esqueleto ficou mais forte!
+[GAME] A Chave Esqueleto abriu a fechadura (2/2).
+[GAME] A Chave Esqueleto abriu a fechadura (2/2).
+[GAME] A Chave Esqueleto abriu a fechadura (2/2).
+[GAME] ++ A Chave Esqueleto ficou mais forte!
+[GAME] A Chave Esqueleto abriu a fechadura (1/2).
+[GAME] A Chave Esqueleto abriu a fechadura (0/2).
+AUTOTESTE OK cargas infinitas desligado-gasta=true runa=true (5) chave=true varinha=true artefato=true
+AUTOTESTE OK escala andar=0 extra=109 rato vida 8->28 limite 5->59 exp do bruto: 5 niveis atras 16.6, no nivel 51 5.5, 5 na frente 1.2, menor 1 dificil=1.3000001 pesadelo=1.6000001 heroi=true faixa6=true
+[GAME] ** Seu relógio de sol não está projetando sombra, você se sente apreensivo.
+AUTOTESTE OK bugigangas 16/16 janela=true
+[GAME] ++ Seu tomo cresceu em força!
+AUTOTESTE OK clerigo feiticos=27 lancados: HolyWeapon HolyWard DivineSense Radiance Cleanse ataque
+[GAME] -- Aldric, o Cavaleiro Caído, surge das sombras!
+[GAME] ** Aldric solta uma onda de corte!
+[GAME] ** Aldric ergue o espadão: afaste-se!
+[GAME] ** Aldric ergue o espadão: afaste-se!
+[GAME] -- Três cristais surgem e curam Aldric! Quebre os cristais.
+[GAME] ** Aldric ergue o espadão: afaste-se!
+[GAME] ** Aldric ergue o espadão: afaste-se!
+[GAME] ** Aldric ergue o espadão: afaste-se!
+[GAME] -- Aldric chama soldados sombrios e fica mais rápido!
+[GAME] ** Aldric ergue o espadão: afaste-se!
+[GAME] ** Aldric ergue o espadão: afaste-se!
+[GAME] ** Aldric ergue o espadão: afaste-se!
+[GAME] @@ Emblema desbloqueado: Caçador de Monstros Novato (Derrote 10 inimigos em um jogo).
+[GAME] ++ A Lâmina de Aldric caiu no chão.
+[GAME] ++ Aldric caiu. Fale com a Sacerdotisa.
+AUTOTESTE OK novidades afiada=true cargas=true guardiao=true turnos=60
+AUTOTESTE OK receita=true dano+20=100 (antes 125, +10 75)
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+AUTOTESTE OK inimigo Besta Tóxica
+AUTOTESTE OK inimigo Carcereiro Incendiário
+AUTOTESTE OK inimigo Quebra-Rochas
+AUTOTESTE OK inimigo Monge Gélido
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+AUTOTESTE OK inimigo Devorador
+AUTOTESTE OK poder FIGHTER Pisão Sísmico
+AUTOTESTE OK poder FIGHTER Soco Meteoro
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+AUTOTESTE OK poder FIGHTER Adrenalina
+AUTOTESTE OK subclasses FIGHTER talentos=8
+AUTOTESTE OK poder ARCHER Tempestade de Virotes
+AUTOTESTE OK poder ARCHER Virote de Cerco
+AUTOTESTE OK poder ARCHER Armadilha de Espinhos
+AUTOTESTE OK subclasses ARCHER talentos=8
+AUTOTESTE OK poder SPECTRAL Dança das Lâminas
+AUTOTESTE OK poder SPECTRAL Execução
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+AUTOTESTE OK poder SPECTRAL Véu Espectral
+AUTOTESTE OK subclasses SPECTRAL talentos=8
+AUTOTESTE OK poder SUMMONER Legião
+AUTOTESTE OK poder SUMMONER Grito de Guerra
+AUTOTESTE OK poder SUMMONER Cataclismo do Pacto
+AUTOTESTE OK subclasses SUMMONER talentos=8
+AUTOTESTE OK subclasses DRUID talentos=8
+AUTOTESTE OK aldeia com mod de mapa
+AUTOTESTE OK aldeia com mod que mescla o mapa
+AUTOTESTE OK mod que mescla nao encurta o mapa andares=137/137
+AUTOTESTE OK nomes de inimigos dos andares
+AUTOTESTE OK inimigo raro de mod raro=true fila=true desconhecido=true
+AUTOTESTE OK inimigos aleatorios do andar 60/60
+AUTOTESTE OK inimigo de mod salvo e carregado
+[ERRO] Inimigo de mod "ModDesligadoTeste" não existe mais (mod desligado?): tirado do save.
+[ERRO] Inimigo de mod "ModDesligadoTeste" não existe mais (mod desligado?): tirado do save.
+AUTOTESTE OK save com inimigo de mod desligado carrega inimigo=true andar=true (5/5) registrado=true
+AUTOTESTE OK desenho sem folha inteira
+AUTOTESTE OK trava das regioes fits=true andares=true truetruetruetrue
+AUTOTESTE OK menu dos andares (mapa-mundi e 5 regioes)
+[GAME] ++ Você recebeu: pergaminho do Aprimoramento
+[GAME] ++ Você recebeu: salgado
+[GAME] ++ Você recebeu: poção da cura
+[GAME] ++ Você recebeu: anel da sorte
+AUTOTESTE OK missoes
+[GAME] ++ Você recebeu: varinha da geada
+AUTOTESTE OK missao do martelo
+[GAME] ++ Você recebeu: runa de teleporte
+AUTOTESTE OK missao do runista
+[GAME] ++ Pedaços do pergaminho: 1 de 3.
+[GAME] ++ Pedaços do pergaminho: 2 de 3.
+[GAME] ++ Você tem os três pedaços. Leve a Dáire, o Taberneiro de Camulodun.
+[GAME] ++ Você recebeu: pergaminho dos três mestres
+[GAME] ++ Você aprendeu com os três mestres: 3 pontos de talento para gastar como quiser.
+AUTOTESTE OK pergaminho dos tres mestres pontos 49 50 53
+[GAME] @@ Emblema desbloqueado: Duelista Desbloqueada! (Desbloqueie a Duelista equipando uma arma de tier 2 ou maior sem penalidade de força).
+[GAME] ++ O Ferreiro forjou o Grande Cajado Arcano!
+AUTOTESTE OK grande cajado
+AUTOTESTE OK andar maximo 133
+AUTOTESTE OK alquimia a cada 5 andares (maior intervalo 4)
+[GAME] ++ O Ferreiro forjou: grande cajado arcano [Raro] +3 agora é Raro!
+[GAME] ++ O Ferreiro forjou: grande cajado arcano [Épico] +1 agora é Épico!
+[GAME] ++ O Ferreiro forjou: grande cajado arcano [Lendário] agora é Lendário!
+[GAME] ++ O Ferreiro forjou: espada longa [Raro] agora é Raro!
+[GAME] ++ O Ferreiro forjou: espada longa [Épico] agora é Épico!
+[GAME] ++ O Ferreiro forjou: Lâmina dos Reis (espada longa) agora é Lendário!
+AUTOTESTE OK forja (grau unico)
+AUTOTESTE OK regras varinhas
+AUTOTESTE OK portal andar=24z4
+AUTOTESTE OK efeitos varinhas=16
+AUTOTESTE OK varinha de gelo congela
+AUTOTESTE OK gas explode
+AUTOTESTE OK portal guarda o andar mais fundo (4t)
+AUTOTESTE OK chama azul salva
+AUTOTESTE OK vapor denso
+AUTOTESTE OK fogo derrete o gelo
+AUTOTESTE OK agua congela e volta
+AUTOTESTE OK raio eletrifica a agua
+AUTOTESTE OK poca acida
+AUTOTESTE OK onda move a agua sem travar
+AUTOTESTE OK custo do especial
+[GAME] ** Você está pegando fogo!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] @@ Emblema desbloqueado: Aventureiro Perito (Alcance o nível 12).
+[GAME] @@ Emblema desbloqueado: Caçador de Monstros Perito (Derrote 50 inimigos em um jogo).
+AUTOTESTE OK especial do cajado 18/18
+AUTOTESTE OK equilibrio vida=180
+AUTOTESTE OK chefe lagarto
+AUTOTESTE OK chefe mimico
+AUTOTESTE OK chefe dragaoprof
+AUTOTESTE OK chefe maquina
+AUTOTESTE OK chefe trevas
+AUTOTESTE OK chefe dragaov
+AUTOTESTE OK chefe diamante
+AUTOTESTE OK chefe fornalha
+AUTOTESTE OK chefe demonio
+AUTOTESTE OK chefe elemental
+AUTOTESTE OK chefe troll
+AUTOTESTE OK chefe bruxa
+AUTOTESTE OK chefe aranha
+AUTOTESTE OK chefe rasgador
+AUTOTESTE OK chefe olho
+AUTOTESTE OK chefe prototipo
+AUTOTESTE OK chefe ratazana
+AUTOTESTE OK chefe lich
+AUTOTESTE OK chefe golem
+AUTOTESTE OK chefe general
+AUTOTESTE OK chefe sombrio
+AUTOTESTE OK caminho mimico 32x32
+AUTOTESTE OK caminho golem 32x32
+AUTOTESTE OK caminho elemental 32x32
+[GAME] Você ouve algo morrer a distância.
+[GAME] ++ Sua besta evoluiu! Gatilho Leve: atira 20% mais rápido.
+[GAME] ++ Novo poder da besta: Chuva de Virotes.
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] Você ouve algo morrer a distância.
+[GAME] ++ O chefe deixou um item raro!
+[GAME] ++ Missão cumprida! Cavaleiro Sombrio foi derrotado. Volte pela escada.
+AUTOTESTE OK luta de chefe sombrio luta=true venceu=true
+[GAME] -- A porta se fecha atrás de você! Rei Lagarto!
+[GAME] ** O Rei Lagarto mergulha nos lagos para se curar. Puxe a alavanca do canto daquele lago para secá-lo. A água volta depois de um tempo.
+[GAME] ** O Rei Lagarto abriu os canos: o lado seco onde você está vai inundar!
+[GAME] ** O Rei Lagarto mergulha no lago para se curar!
+[GAME] ** O Rei Lagarto começa a saltar! Saia da casa marcada.
+[GAME] ** O Rei Lagarto mergulha no lago para se curar!
+[GAME] ** O Rei Lagarto mergulha no lago para se curar!
+[GAME] ** O Rei Lagarto mergulha no lago para se curar!
+[GAME] ++ A comporta abre e o lago deste canto escoa!
+[GAME] ++ A comporta abre e o lago deste canto escoa!
+[GAME] ++ A comporta abre e o lago deste canto escoa!
+[GAME] ++ A comporta abre e o lago deste canto escoa!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ O chefe deixou um item raro!
+[GAME] ++ Rei Lagarto foi derrotado!
+AUTOTESTE OK arena lagarto objetos=4 venceu=true
+[GAME] -- A porta se fecha atrás de você! Mímico Sombrio!
+[GAME] ** O Mímico Sombrio se esconde entre os baús das celas. Repare qual baú solta vapor e toque nele.
+[GAME] ** O Mímico Sombrio sumiu entre os baús...
+[GAME] ** Ele se esconde mais rápido e as moedas agora espalham!
+[GAME] ** O Mímico Sombrio sumiu entre os baús...
+[GAME] ** Os baús falsos estão ganhando vida!
+[GAME] ** O Mímico Sombrio sumiu entre os baús...
+[GAME] ** O Mímico Sombrio sumiu entre os baús...
+[GAME] Você ouve algo morrer a distância.
+[GAME] Você ouve algo morrer a distância.
+[GAME] ++ O chefe deixou um item raro!
+[GAME] ++ Mímico Sombrio foi derrotado!
+AUTOTESTE OK arena mimico objetos=0 venceu=true
+[GAME] -- A porta se fecha atrás de você! Dragão das Profundezas!
+[GAME] ** Esconda-se atrás das colunas quando ele inspirar. Depois do sopro ele pousa cansado num ninho: corra até lá e ataque.
+[GAME] ** O fogo agora quebra as colunas!
+[GAME] ** O teto da caverna começa a desabar!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] @@ Emblema desbloqueado: Aventureiro Especialista (Alcance o nível 18).
+[GAME] ++ O chefe deixou um item raro!
+[GAME] ++ Dragão das Profundezas foi derrotado!
+AUTOTESTE OK arena dragaoprof objetos=0 venceu=true
+[GAME] -- A porta se fecha atrás de você! Máquina de Guerra!
+[GAME] ** A Máquina de Guerra se liga nas tomadas de vapor dos cantos e fica blindada. Atravesse a garagem, desligue a tomada acesa e bata enquanto ela trava.
+[GAME] ** Uma tomada de vapor acende: a Máquina de Guerra está blindada!
+[GAME] ** Os tiros agora derrubam as paredes e soltam pedras do teto!
+[GAME] ** Duas tomadas acendem ao mesmo tempo!
+[GAME] ** Uma tomada de vapor acende: a Máquina de Guerra está blindada!
+[GAME] ** O canhão mira em você!
+[GAME] ** O canhão mira em você!
+[GAME] ** O canhão mira em você!
+[GAME] ** O canhão mira em você!
+[GAME] ** O canhão mira em você!
+[GAME] ** O canhão mira em você!
+[GAME] ** O canhão mira em você!
+[GAME] ** O canhão mira em você!
+[GAME] ++ A Máquina de Guerra perdeu o vapor e travou!
+[GAME] ++ A Máquina de Guerra perdeu o vapor e travou!
+[GAME] Esta tomada está desligada.
+[GAME] ++ A Máquina de Guerra perdeu o vapor e travou!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ O chefe deixou um item raro!
+[GAME] ++ Máquina de Guerra foi derrotado!
+AUTOTESTE OK arena maquina objetos=4 venceu=true
+[GAME] -- A porta se fecha atrás de você! Senhor das Trevas!
+[GAME] ** Só perto de um braseiro aceso o Senhor das Trevas se fere. Os braseiros apagam sozinhos e ele apaga o mais perto dele: corra pela catedral reacendendo.
+[GAME] ** O Senhor das Trevas chama os morcegos!
+[GAME] ** O frio da catedral aumenta: os braseiros duram metade do tempo!
+[GAME] ++ O braseiro se acende!
+[GAME] ++ O braseiro se acende!
+[GAME] ++ O braseiro se acende!
+[GAME] ++ O braseiro se acende!
+[GAME] ++ O braseiro se acende!
+[GAME] ++ O braseiro se acende!
+[GAME] ++ Sua besta evoluiu! Escama de Dragão: 1 em 5 virotes incendeia o alvo.
+[GAME] ++ Novo poder da besta: Virote do Dragão.
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] Você ouve algo morrer a distância.
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] Você ouve algo morrer a distância.
+[GAME] ++ O chefe deixou um item raro!
+[GAME] ++ Senhor das Trevas foi derrotado! A escada para baixo apareceu.
+AUTOTESTE OK arena trevas objetos=6 venceu=true
+[GAME] -- A porta se fecha atrás de você! Dragão Vermelho!
+[GAME] ** Atraia o Dragão Vermelho para a água: só com as escamas frias ele sente os golpes. A água seca a cada fase.
+[GAME] ** O Dragão Vermelho prepara o sopro!
+[GAME] ** O Dragão Vermelho prepara o sopro!
+[GAME] ** O calor secou o lago do meio! Sobraram as poças dos cantos.
+[GAME] ** O Dragão Vermelho prepara o sopro!
+[GAME] ** Mais duas poças secaram!
+[GAME] ** O Dragão Vermelho prepara o sopro!
+[GAME] ** O Dragão Vermelho prepara o sopro!
+[GAME] ** O Dragão Vermelho prepara o sopro!
+[GAME] ** O Dragão Vermelho prepara o sopro!
+[GAME] ** O Dragão Vermelho prepara o sopro!
+[GAME] ** O Dragão Vermelho prepara o sopro!
+[GAME] ** O Dragão Vermelho prepara o sopro!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ O chefe deixou um item raro!
+[GAME] ++ Dragão Vermelho foi derrotado! A escada para baixo apareceu.
+AUTOTESTE OK arena dragaov objetos=0 venceu=true
+[GAME] -- A porta se fecha atrás de você! Rei de Diamante!
+[GAME] ** Fique atrás de um cristal: quando o Rei investir e bater nele, a armadura racha. Cada cristal quebrado nasce de novo do outro lado do salão.
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** O Rei de Diamante investe mais rápido!
+[GAME] ** Você foi paralisado!
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** O Rei não para mais quando erra a investida!
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] @@ Emblema desbloqueado: Aventureiro Mestre (Alcance o nível 24).
+[GAME] ++ O chefe deixou um item raro!
+[GAME] ++ Rei de Diamante foi derrotado! A escada para baixo apareceu.
+AUTOTESTE OK arena diamante objetos=6 venceu=true
+[GAME] -- A porta se fecha atrás de você! Demônio da Fornalha!
+[GAME] ** Cada válvula apaga a fornalha do outro lado da fundição, e ela reacende em 20 turnos. Apague todas e ataque.
+[GAME] ** O chão em volta do demônio pega fogo!
+[GAME] ** As fornalhas acesas cospem brasas em volta!
+[GAME] ++ Uma fornalha do outro lado se apagou! Ela volta a acender em 20 turnos.
+[GAME] ++ Uma fornalha do outro lado se apagou! Ela volta a acender em 20 turnos.
+[GAME] Já está apagada.
+[GAME] Já está apagada.
+[GAME] ++ Uma fornalha do outro lado se apagou! Ela volta a acender em 20 turnos.
+[GAME] Já está apagada.
+[GAME] ++ Uma fornalha do outro lado se apagou! Ela volta a acender em 20 turnos.
+[GAME] Já está apagada.
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ O chefe deixou um item raro!
+[GAME] ++ Demônio da Fornalha foi derrotado! A escada para baixo apareceu.
+AUTOTESTE OK arena fornalha objetos=8 venceu=true
+[GAME] -- A porta se fecha atrás de você! Lorde Demônio!
+[GAME] ** Cada portal fica numa ilha. Enquanto houver portal aberto, o Lorde Demônio quase não sente os golpes. A lava sobe a cada fase.
+[GAME] ** A lava sobe: as ilhas estão encolhendo!
+[GAME] ** A lava sobe!
+[GAME] ** Um portal se abriu de novo, e a lava sobe mais!
+[GAME] ** A lava sobe!
+[GAME] ++ Você fechou um portal!
+[GAME] ++ Você fechou um portal!
+[GAME] ++ Você fechou um portal!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] Você ouve algo morrer a distância.
+[GAME] Você ouve algo morrer a distância.
+[GAME] Você ouve algo morrer a distância.
+[GAME] Você ouve algo morrer a distância.
+[GAME] Você ouve algo morrer a distância.
+[GAME] Você ouve algo morrer a distância.
+[GAME] Você ouve algo morrer a distância.
+[GAME] ++ O chefe deixou um item raro!
+[GAME] ++ Lorde Demônio foi derrotado! A escada para baixo apareceu.
+AUTOTESTE OK arena demonio objetos=3 venceu=true
+[GAME] -- A porta se fecha atrás de você! Elemental de Fogo!
+[GAME] ** Ele se divide em 4 e os fragmentos tentam se juntar de novo. Enquanto você estiver no círculo do meio, eles não conseguem.
+[GAME] ** O Elemental se dividiu! Fique no círculo do meio e mate os fragmentos.
+[GAME] ** O Elemental queima tudo em volta dele!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] @@ Emblema desbloqueado: Aventureiro Grão-Mestre (Alcance o nível 30).
+[GAME] ++ Sua besta evoluiu! Olho de Águia: +5% de dano por casa de distância (até +40%).
+[GAME] ++ Novo poder da besta: Marca do Caçador.
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ O chefe deixou um item raro!
+[GAME] ++ Elemental de Fogo foi derrotado! A escada para baixo apareceu.
+AUTOTESTE OK arena elemental objetos=0 venceu=true
+[GAME] -- A porta se fecha atrás de você! Cavaleiro Troll!
+[GAME] ** Atraia o Cavaleiro Troll para as fogueiras das cabeceiras: queimando, ele não se cura. Não deixe a luta parar perto da água.
+[GAME] ** O Cavaleiro Troll agora arremessa você para longe, e corre para a água quando pega fogo!
+[GAME] ** O fogo se espalha pela ponte!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ O chefe deixou um item raro!
+[GAME] ++ Cavaleiro Troll foi derrotado! A escada para baixo apareceu.
+AUTOTESTE OK arena troll objetos=0 venceu=true
+[GAME] -- A porta se fecha atrás de você! Bruxa do Fogo!
+[GAME] ** Toque nos círculos mágicos atrás das estantes para apagá-los: sem eles a Bruxa não foge. O fogo queima as estantes e abre caminho, para você e para ela.
+[GAME] ** As bolas de fogo agora explodem!
+[GAME] ** Dois círculos mágicos voltaram a brilhar!
+[GAME] ++ Você apagou um círculo mágico!
+[GAME] ++ Você apagou um círculo mágico!
+[GAME] ++ Você apagou um círculo mágico!
+[GAME] ++ Você apagou um círculo mágico!
+[GAME] ++ Você apagou um círculo mágico!
+[GAME] ++ Você apagou um círculo mágico!
+[GAME] Você ouve algo morrer a distância.
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ O chefe deixou um item raro!
+[GAME] ++ Bruxa do Fogo foi derrotado! A escada para baixo apareceu.
+AUTOTESTE OK arena bruxa objetos=6 venceu=true
+[GAME] -- A porta se fecha atrás de você! Rainha Aranha!
+[GAME] ** Enquanto houver casulos, a Rainha se cura e leva metade do dano. Rasgue os casulos antes que eclodam: ela põe ovos novos de tempos em tempos.
+[GAME] ** A Rainha cospe teia! Teia prende quem pisa nela.
+[GAME] ** A Rainha cuspiu teia em você!
+[GAME] ** A Rainha cuspiu teia em você!
+[GAME] ** A Rainha cuspiu teia em você!
+[GAME] ** A Rainha cuspiu teia em você!
+[GAME] ** A Rainha cuspiu teia em você!
+[GAME] ** A Rainha cuspiu teia em você!
+[GAME] ** A Rainha cuspiu teia em você!
+[GAME] ** A Rainha cuspiu teia em você!
+[GAME] ** A Rainha cuspiu teia em você!
+[GAME] ** A Rainha cuspiu teia em você!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ O chefe deixou um item raro!
+[GAME] ++ Rainha Aranha foi derrotado! A escada para baixo apareceu.
+AUTOTESTE OK arena aranha objetos=5 venceu=true
+[GAME] @@ Emblema desbloqueado: Caçador de Monstros Especialista (Derrote 100 inimigos em um jogo).
+[GAME] -- A porta se fecha atrás de você! Rasgador Ancestral!
+[GAME] ** O Rasgador salta sobre a área marcada em vermelho: saia dela! Depois do salto ele fica tonto e leva muito mais dano.
+[GAME] ** O Rasgador se prepara para saltar!
+[GAME] ** O Rasgador salta mais vezes!
+[GAME] ** O Rasgador quase não fica mais tonto!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ O chefe deixou um item raro!
+[GAME] ++ Rasgador Ancestral foi derrotado! A escada para baixo apareceu.
+AUTOTESTE OK arena rasgador objetos=0 venceu=true
+[GAME] -- A porta se fecha atrás de você! Olho do Vazio!
+[GAME] ** O Olho mira um raio na linha marcada: saia dela ou se esconda atrás de uma coluna. Depois de disparar, ele fica fraco por um instante.
+[GAME] ** O Olho do Vazio vai disparar!
+[GAME] ** O Olho do Vazio vai disparar!
+[GAME] ** O Olho do Vazio vai disparar!
+[GAME] ** O Olho do Vazio vai disparar!
+[GAME] ** O Olho mira mais depressa!
+[GAME] ** O Olho do Vazio vai disparar!
+[GAME] ** O Olho dispara dois raios seguidos!
+[GAME] ** O Olho do Vazio vai disparar!
+[GAME] ** O Olho do Vazio vai disparar!
+[GAME] ** O Olho do Vazio vai disparar!
+[GAME] ** O Olho do Vazio vai disparar!
+[GAME] ** O Olho do Vazio vai disparar!
+[GAME] ** O Olho do Vazio vai disparar!
+[GAME] ** O Olho do Vazio vai disparar!
+[GAME] ** O Olho do Vazio vai disparar!
+[GAME] ** O Olho do Vazio vai disparar!
+[GAME] ** O Olho do Vazio vai disparar!
+[GAME] ** O Olho do Vazio vai disparar!
+[GAME] ** O Olho do Vazio vai disparar!
+[GAME] ** O Olho do Vazio vai disparar!
+[GAME] ** O Olho do Vazio vai disparar!
+[GAME] ** O Olho do Vazio vai disparar!
+[GAME] ** O Olho do Vazio vai disparar!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ O chefe deixou um item raro!
+[GAME] ++ Olho do Vazio foi derrotado! A escada para baixo apareceu.
+AUTOTESTE OK arena olho objetos=0 venceu=true
+[GAME] -- A porta se fecha atrás de você! Protótipo DM-X!
+[GAME] ** O Protótipo solta gás tóxico em volta de si. Afaste-se do gás e ataque logo depois: com as aberturas expostas ele leva muito mais dano.
+[GAME] ** O Protótipo soltou gás! As aberturas estão expostas.
+[GAME] ** O Protótipo soltou gás! As aberturas estão expostas.
+[GAME] ** O Protótipo solta gás mais vezes!
+[GAME] ** O Protótipo soltou gás! As aberturas estão expostas.
+[GAME] ** O gás do Protótipo se espalha mais!
+[GAME] ** O Protótipo soltou gás! As aberturas estão expostas.
+[GAME] ** O Protótipo soltou gás! As aberturas estão expostas.
+[GAME] ** O Protótipo soltou gás! As aberturas estão expostas.
+[GAME] ** O Protótipo soltou gás! As aberturas estão expostas.
+[GAME] ** O Protótipo soltou gás! As aberturas estão expostas.
+[GAME] ** O Protótipo soltou gás! As aberturas estão expostas.
+[GAME] ** O Protótipo soltou gás! As aberturas estão expostas.
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ O chefe deixou um item raro!
+[GAME] ++ Protótipo DM-X foi derrotado! A escada para baixo apareceu.
+AUTOTESTE OK arena prototipo objetos=0 venceu=true
+[GAME] -- A porta se fecha atrás de você! Fera Ratazana!
+[GAME] ** A Fera só sente dano enquanto come uma isca de carne: jogue a isca no chão e ataque enquanto ela come. Se acabar a isca, outra aparece na arena. Fique 2 turnos ao lado de uma toca para tapá-la.
+[GAME] ++ Uma isca de carne caiu na arena!
+[GAME] ** A Fera chama a ninhada pelas tocas abertas!
+[GAME] ** A Fera fugiu para uma toca!
+[GAME] ** A Fera saiu de outra toca!
+[GAME] ** A Fera está furiosa e morde mais forte!
+[GAME] ++ A Fera está comendo a isca! Ataque agora.
+[GAME] ++ Uma isca de carne caiu na arena!
+[GAME] ++ A Fera está comendo a isca! Ataque agora.
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ O chefe deixou um item raro!
+[GAME] ++ Missão cumprida! Fera Ratazana foi derrotado. Volte pela escada.
+AUTOTESTE OK arena ratazana objetos=0 venceu=true
+[GAME] -- A porta se fecha atrás de você! Lich!
+[GAME] ** Ache a urna nos cantos da cripta e quebre-a, senão o Lich sempre volta. A cada fase ele esconde a urna em outro canto.
+[GAME] ** O Lich escondeu a urna em outro lugar, e os túmulos se abrem!
+[GAME] ** A urna mudou de lugar de novo!
+[GAME] -- O Lich se ergue de novo! Quebre a urna.
+[GAME] ++ A urna se quebrou! O Lich não pode mais voltar.
+[GAME] Você ouve algo morrer a distância.
+[GAME] Você ouve algo morrer a distância.
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ O chefe deixou um item raro!
+[GAME] ++ Missão cumprida! Lich foi derrotado. Volte pela escada.
+AUTOTESTE OK arena lich objetos=1 venceu=true
+[GAME] -- A porta se fecha atrás de você! Golem de Rocha Negra!
+[GAME] ** Leve o Golem para baixo do teto rachado: as pedras quebram a casca dele. O teto racha em outros lugares a cada fase.
+[GAME] ** O teto racha em novos lugares!
+[GAME] ** A mina treme: pedras caem perto de você!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ O chefe deixou um item raro!
+[GAME] ++ Missão cumprida! Golem de Rocha Negra foi derrotado. Volte pela escada.
+AUTOTESTE OK arena golem objetos=0 venceu=true
+[GAME] -- A porta se fecha atrás de você! General Anão!
+[GAME] ** Derrube o estandarte atrás da linha de soldados: eles fogem e o General fica exposto.
+[GAME] ** O General ergue um estandarte novo do outro lado do pátio!
+[GAME] ** O General ergue o último estandarte e chama reforços!
+[GAME] ++ Sua besta evoluiu! Virote Gêmeo: 1 em 4 virotes acerta uma segunda vez.
+[GAME] ++ Novo poder da besta: Salto Arcano.
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] Você ouve algo morrer a distância.
+[GAME] Você ouve algo morrer a distância.
+[GAME] Você ouve algo morrer a distância.
+[GAME] Você ouve algo morrer a distância.
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ O chefe deixou um item raro!
+[GAME] ++ Missão cumprida! General Anão foi derrotado. Volte pela escada.
+AUTOTESTE OK arena general objetos=1 venceu=true
+[GAME] -- A porta se fecha atrás de você! Cavaleiro Sombrio!
+[GAME] ** Não ataque quando ele estiver em postura. Desvie do golpe marcado e revide. O golpe empurra, e a ponte é estreita!
+[GAME] ** A lava fecha as laterais da ponte!
+[GAME] ** A lava sobe!
+[GAME] ** A lava sobe mais: só o meio da ponte é seguro!
+[GAME] ** A lava sobe!
+[GAME] ** O Cavaleiro Sombrio assume postura de defesa: não ataque agora!
+[GAME] ** O Cavaleiro ergue a espada para um golpe pesado!
+[GAME] ** O Cavaleiro Sombrio assume postura de defesa: não ataque agora!
+[GAME] ** O Cavaleiro ergue a espada para um golpe pesado!
+[GAME] ** O Cavaleiro Sombrio assume postura de defesa: não ataque agora!
+[GAME] ** O Cavaleiro ergue a espada para um golpe pesado!
+[GAME] ** O Cavaleiro Sombrio assume postura de defesa: não ataque agora!
+[GAME] ** O Cavaleiro ergue a espada para um golpe pesado!
+[GAME] ** O Cavaleiro Sombrio assume postura de defesa: não ataque agora!
+[GAME] ** O Cavaleiro ergue a espada para um golpe pesado!
+[GAME] ** O Cavaleiro Sombrio assume postura de defesa: não ataque agora!
+[GAME] ** O Cavaleiro ergue a espada para um golpe pesado!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ O chefe deixou um item raro!
+[GAME] ++ Missão cumprida! Cavaleiro Sombrio foi derrotado. Volte pela escada.
+AUTOTESTE OK arena sombrio objetos=0 venceu=true
+[GAME] ++ Você pagou o pedágio. O Cavaleiro Troll deixa você passar.
+AUTOTESTE OK pedagio do troll
+[GAME] @@ Emblema desbloqueado: Pesquisador de artefatos (Identifique todos os artefatos em seu diário).
+[GAME] @@ Emblema desbloqueado: Pesquisador de armaduras (Identifique todas as armaduras em seu diário).
+[GAME] @@ Emblema desbloqueado: Pesquisador de anéis (Identifique todos os anéis em seu diário).
+[GAME] @@ Emblema desbloqueado: Pesquisador de pergaminhos (Identifique todos os pergaminhos em seu diário).
+[GAME] @@ Emblema desbloqueado: Pesquisador de armas (Identifique todas as armas em seu diário).
+[GAME] @@ Emblema desbloqueado: Pesquisador de Varinhas (Identifique todas as varinhas em seu diário).
+AUTOTESTE INFO tabela de equilíbrio: equilibrio.md (1 fora da curva)
+AUTOTESTE OK itens conferidos=367 falhas=0 sem_construtor=1
+AUTOTESTE INFO itens fora do sorteio (204): Backpack, HolyLanceVFX, BombItem, ShockerItem, Amulet, Ankh, ArcaneResin, BrokenSeal, Dewdrop, EnergyCrystal, Honeypot, ShatteredPot, KingsCrown, LiquidMetal, LostBackpack, MerchantsBeacon, Stylus, TengusMask, Torch, Waterskin, CapeOfThorns, Petal, HolyTome, sandBag, MagicalHolster, PotionBandolier, ScrollHolder, VelvetPouch, ArcaneBomb, DoubleBomb, Firebomb, Flashbang, FrostBomb, HolyBomb, Noisemaker, RegrowthBomb, ShockBomb, ShrapnelBomb, WoollyBomb, Berry, Blandfruit, Chunks, ChargrilledMeat, FrozenCarpaccio, MeatPie, PlaceHolder, PhantomMeat, SmallRation, StewedMeat, AlchemyPage, GuidePage, Guidebook, Caves, City, Halls, Prison, Sewers, CrystalKey, GoldenKey, IronKey, SkeletonKey, AlchemicalCatalyst, PlaceHolder, BlizzardBrew, CausticBrew, InfernalBrew, ShockingBrew, ElixirOfAquaticRejuvenation, ElixirOfArcaneArmor, ElixirOfDragonsBlood, ElixirOfHoneyedHealing, ElixirOfIcyTouch, ElixirOfMight, ElixirOfToxicEssence, PotionOfCleansing, PotionOfCorrosiveGas, PotionOfDivineInspiration, PotionOfDragonsBreath, PotionOfEarthenArmor, PotionOfMagicalSight, PotionOfMastery, PotionOfShielding, PotionOfShroudingFog, PotionOfSnapFreeze, PotionOfStamina, PotionOfStormClouds, CeremonialCandle, CorpseDust, DarkGold, DwarfToken, Embers, GooBlob, MetalShard, Pickaxe, RatSkull, PlaceHolder, ScrollOfAntiMagic, ScrollOfChallenge, ScrollOfDivination, ScrollOfDread, ScrollOfEnchantment, ScrollOfForesight, ScrollOfMetamorphosis, ScrollOfMysticalEnergy, ScrollOfPassage, ScrollOfPrismaticImage, ScrollOfPsionicBlast, ScrollOfSirensSong, Alchemize, AquaBlast, ArcaneCatalyst, BeaconOfReturning, CurseInfusion, FeatherFall, MagicalInfusion, PhaseShift, ReclaimTrap, Recycle, SummonElemental, TelekineticGrab, WildEnergy, PlaceHolder, PlaceHolder, TrinketCatalyst, RandomTrinket, WondrousResin, PlaceHolder, Seed, Seed, SpiritBow, PlaceHolder, AdrenalineDart, BlindingDart, ChillingDart, CleansingDart, Dart, DisplacingDart, HealingDart, HolyDart, IncendiaryDart, ParalyticDart, PoisonDart, RotDart, ShockingDart, AldricBlade, AncestralArmor, ArcaneCore, Arrows, ApplePie, Banana, BerryPie, BlueCake, CandyCane, ChocAmulet, EasterEgg, FishLeftover, GreenApple, GreenCake, Pineapple, PumpkinPie, RainbowPotion, SparklingPotion, SteamedFish, Watermelon, ElementalOrb, FakeAmulet, FreeScroll, Fists, Fragments, FrostArmor, GreatStaff, AncestralSeed, Hammer, MasterScroll, Piece, PowerShortcut, SharpenRune, Slingshot, RuneShot, SeedShot, Meteor, Storm, StormArmor, TeleportRune, ChampionBelt, PactBell, Quiver, Reliquary, SpectralMask, VampireArmor, CombatGloves, Cudgel, DruidSickle, HunterDagger, IceKatana, SeismicHammer, ThunderBlade, VampireScythe, Bait, Gear, Slow, Seed, PlaceHolder, TenguShuriken
+[GAME] ** Você está pegando fogo!
+AUTOTESTE OK movimento do cajado
+[GAME] ** Você está pegando fogo!
+AUTOTESTE OK prévia talentos_archer
+AUTOTESTE OK prévia talentos_druid
+AUTOTESTE OK prévia talentos_fighter
+AUTOTESTE OK prévia talentos_summoner
+AUTOTESTE INFO prévia de 30 item(ns)
+AUTOTESTE OK prévia ChaoticCenser
+AUTOTESTE OK prévia SpiritBow
+AUTOTESTE OK prévia AldricBlade
+AUTOTESTE OK prévia AncestralArmor
+AUTOTESTE OK prévia ArcaneCore
+AUTOTESTE OK prévia Arrows
+AUTOTESTE OK prévia ElementalOrb
+AUTOTESTE OK prévia FakeAmulet
+AUTOTESTE OK prévia FakeAmulet.FreeScroll
+AUTOTESTE OK prévia Fists
+AUTOTESTE OK prévia Fragments
+AUTOTESTE OK prévia FrostArmor
+AUTOTESTE OK prévia GreatStaff
+AUTOTESTE OK prévia Grove.AncestralSeed
+AUTOTESTE OK prévia HammerQuest.Hammer
+AUTOTESTE OK prévia MasterKey
+AUTOTESTE OK prévia Masters.MasterScroll
+AUTOTESTE OK prévia Masters.Piece
+AUTOTESTE OK prévia SharpenRune
+AUTOTESTE OK prévia Slingshot
+AUTOTESTE OK prévia Slingshot.RuneShot
+AUTOTESTE OK prévia Slingshot.SeedShot
+AUTOTESTE OK prévia Staves.Meteor
+AUTOTESTE OK prévia Staves.Storm
+AUTOTESTE OK prévia Staves.Vampire
+AUTOTESTE OK prévia Staves.Void
+AUTOTESTE OK prévia StormArmor
+AUTOTESTE OK prévia TeleportRune
+AUTOTESTE OK prévia Treasure.ChampionBelt
+AUTOTESTE OK prévia Treasure.PactBell
+[GAME] -- A porta se fecha atrás de você! Rei Lagarto!
+[GAME] ** O Rei Lagarto mergulha nos lagos para se curar. Puxe a alavanca do canto daquele lago para secá-lo. A água volta depois de um tempo.
+AUTOTESTE OK foto arena lagarto
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] -- A porta se fecha atrás de você! Rainha Aranha!
+[GAME] ** Enquanto houver casulos, a Rainha se cura e leva metade do dano. Rasgue os casulos antes que eclodam: ela põe ovos novos de tempos em tempos.
+AUTOTESTE OK foto arena aranha
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] -- A porta se fecha atrás de você! Rasgador Ancestral!
+[GAME] ** O Rasgador salta sobre a área marcada em vermelho: saia dela! Depois do salto ele fica tonto e leva muito mais dano.
+AUTOTESTE OK foto arena rasgador
+[GAME] -- A porta se fecha atrás de você! Olho do Vazio!
+[GAME] ** O Olho mira um raio na linha marcada: saia dela ou se esconda atrás de uma coluna. Depois de disparar, ele fica fraco por um instante.
+AUTOTESTE OK foto arena olho
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] -- A porta se fecha atrás de você! Protótipo DM-X!
+[GAME] ** O Protótipo solta gás tóxico em volta de si. Afaste-se do gás e ataque logo depois: com as aberturas expostas ele leva muito mais dano.
+AUTOTESTE OK foto arena prototipo
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] -- A porta se fecha atrás de você! Mímico Sombrio!
+[GAME] ** O Mímico Sombrio se esconde entre os baús das celas. Repare qual baú solta vapor e toque nele.
+AUTOTESTE OK foto arena mimico
+[GAME] -- A porta se fecha atrás de você! Dragão das Profundezas!
+[GAME] ** Esconda-se atrás das colunas quando ele inspirar. Depois do sopro ele pousa cansado num ninho: corra até lá e ataque.
+AUTOTESTE OK foto arena dragaoprof
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] -- A porta se fecha atrás de você! Máquina de Guerra!
+[GAME] ** A Máquina de Guerra se liga nas tomadas de vapor dos cantos e fica blindada. Atravesse a garagem, desligue a tomada acesa e bata enquanto ela trava.
+AUTOTESTE OK foto arena maquina
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] -- A porta se fecha atrás de você! Senhor das Trevas!
+[GAME] ** Só perto de um braseiro aceso o Senhor das Trevas se fere. Os braseiros apagam sozinhos e ele apaga o mais perto dele: corra pela catedral reacendendo.
+AUTOTESTE OK foto arena trevas
+[GAME] -- A porta se fecha atrás de você! Dragão Vermelho!
+[GAME] ** Atraia o Dragão Vermelho para a água: só com as escamas frias ele sente os golpes. A água seca a cada fase.
+AUTOTESTE OK foto arena dragaov
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] -- A porta se fecha atrás de você! Rei de Diamante!
+[GAME] ** Fique atrás de um cristal: quando o Rei investir e bater nele, a armadura racha. Cada cristal quebrado nasce de novo do outro lado do salão.
+AUTOTESTE OK foto arena diamante
+[GAME] ++ Você não pode ficar mais forte, mas suas experiências dão-lhe um surto de poder!
+[GAME] -- A porta se fecha atrás de você! Demônio da Fornalha!
+[GAME] ** Cada válvula apaga a fornalha do outro lado da fundição, e ela reacende em 20 turnos. Apague todas e ataque.
+AUTOTESTE OK foto arena fornalha
+[GAME] -- A porta se fecha atrás de você! Lorde Demônio!
+[GAME] ** Cada portal fica numa ilha. Enquanto houver portal aberto, o Lorde Demônio quase não sente os golpes. A lava sobe a cada fase.
+AUTOTESTE OK foto arena demonio
+[GAME] ++ Você não pode ficar mais forte, mas suas experiências dão-lhe um surto de poder!
+[GAME] -- A porta se fecha atrás de você! Elemental de Fogo!
+[GAME] ** Ele se divide em 4 e os fragmentos tentam se juntar de novo. Enquanto você estiver no círculo do meio, eles não conseguem.
+AUTOTESTE OK foto arena elemental
+[GAME] -- A porta se fecha atrás de você! Cavaleiro Troll!
+[GAME] ** Atraia o Cavaleiro Troll para as fogueiras das cabeceiras: queimando, ele não se cura. Não deixe a luta parar perto da água.
+AUTOTESTE OK foto arena troll
+[GAME] ++ Você não pode ficar mais forte, mas suas experiências dão-lhe um surto de poder!
+[GAME] -- A porta se fecha atrás de você! Bruxa do Fogo!
+[GAME] ** Toque nos círculos mágicos atrás das estantes para apagá-los: sem eles a Bruxa não foge. O fogo queima as estantes e abre caminho, para você e para ela.
+AUTOTESTE OK foto arena bruxa
+[GAME] -- A porta se fecha atrás de você! Fera Ratazana!
+[GAME] ** A Fera só sente dano enquanto come uma isca de carne: jogue a isca no chão e ataque enquanto ela come. Se acabar a isca, outra aparece na arena. Fique 2 turnos ao lado de uma toca para tapá-la.
+AUTOTESTE OK foto arena ratazana
+[GAME] ++ Você não pode ficar mais forte, mas suas experiências dão-lhe um surto de poder!
+[GAME] -- A porta se fecha atrás de você! Lich!
+[GAME] ** Ache a urna nos cantos da cripta e quebre-a, senão o Lich sempre volta. A cada fase ele esconde a urna em outro canto.
+AUTOTESTE OK foto arena lich
+[GAME] -- A porta se fecha atrás de você! Golem de Rocha Negra!
+[GAME] ** Leve o Golem para baixo do teto rachado: as pedras quebram a casca dele. O teto racha em outros lugares a cada fase.
+AUTOTESTE OK foto arena golem
+[GAME] ++ Você não pode ficar mais forte, mas suas experiências dão-lhe um surto de poder!
+[GAME] -- A porta se fecha atrás de você! General Anão!
+[GAME] ** Derrube o estandarte atrás da linha de soldados: eles fogem e o General fica exposto.
+AUTOTESTE OK foto arena general
+[GAME] -- A porta se fecha atrás de você! Cavaleiro Sombrio!
+[GAME] ** Não ataque quando ele estiver em postura. Desvie do golpe marcado e revide. O golpe empurra, e a ponte é estreita!
+AUTOTESTE OK foto arena sombrio
+AUTOTESTE OK previa pedras tiro
+AUTOTESTE OK previa pedras tiro
+AUTOTESTE OK previa pedras tiro
+AUTOTESTE OK previa pedras especial
+AUTOTESTE OK previa pedras quadros
+[GAME] @@ Você retorna para o andar 2 da masmorra.
+[GAME] ** Você tem pontos de talento sobrando!
+AUTOTESTE OK medida poder 0 Punho de Fogo, dano 44 a 64, energia 20
+AUTOTESTE OK medida poder 1 Rajada, dano 11 a 19, energia 30
+AUTOTESTE OK medida poder 3 Chute Tornado, dano 46 a 48, energia 25
+AUTOTESTE OK medida poder 45 Contra-Ataque, energia 25
+AUTOTESTE OK medida poder 46 Arremesso, energia 45
+[GAME] ++ Aura Suprema! Mais dano e velocidade por 15 turnos.
+AUTOTESTE OK medida poder 8 Aura Suprema, energia 70
+AUTOTESTE OK medida poder 31 Tiro Perfurante, dano 12 a 22, energia 1
+AUTOTESTE OK medida poder 35 Virote de Gelo, dano 10 a 12, energia 1
+AUTOTESTE OK medida poder 36 Chuva de Virotes, dano 10 a 19, energia 45
+AUTOTESTE OK medida poder 37 Virote do Dragão, dano 28 a 40, energia 60
+AUTOTESTE OK medida poder 43 Marca do Caçador, dano 8 a 10, energia 1
+AUTOTESTE OK medida poder 44 Salto Arcano, dano 14 a 24, energia 40
+[GAME] ++ Vigília: enquanto você não se mexer, cada tiro comum causa o dobro.
+AUTOTESTE OK medida poder 47 Vigília, energia 30
+AUTOTESTE OK medida poder 48 Torre de Besta, energia 40
+AUTOTESTE OK medida poder 5 Passo Sombra, dano 64 a 94, energia 30
+[GAME] @@ Emblema desbloqueado: Caçador de Monstros Mestre (Derrote 250 inimigos em um jogo).
+AUTOTESTE OK medida poder 7 Lâmina Esmeralda, dano 48 a 63, energia 50
+AUTOTESTE OK medida poder 39 Toque do Além, dano 43 a 52, energia 30
+AUTOTESTE OK medida poder 40 Duplo Espectral, energia 40
+AUTOTESTE OK medida poder 9 Invocar Aliado, energia 40
+AUTOTESTE OK medida poder 4 Onda de Impacto, dano 54 a 79, energia 40
+AUTOTESTE OK medida poder 33 Pacto de Sangue, energia 40
+AUTOTESTE OK medida poder 27 Erguer Mortos, energia 35
+AUTOTESTE OK medida poder 52 Cavaleiro de Osso, energia 100
+AUTOTESTE OK medida poder 28 Dreno, dano 19 a 33, energia 25
+AUTOTESTE OK medida poder 30 Maldição, energia 30
+AUTOTESTE OK medida poder 29 Explosão de Ossos, dano 138 a 138, energia 40
+AUTOTESTE OK medida poder 34 Ceifa, dano 44 a 66, energia 60
+AUTOTESTE OK medida poder 53 Troca de Lugar, energia 15
+[GAME] ** Sua cópia ainda está viva. Você pode invocar de novo quando ela cair.
+AUTOTESTE OK medida poder 10 Exército, energia 80
+AUTOTESTE OK medida poder 38 Muro de Chamas, dano 32 a 41, energia 25
+AUTOTESTE OK medida poder 14 Nova de Gelo, dano 31 a 31, energia 40
+AUTOTESTE OK medida poder 41 Muralha de Pedra, energia 30
+AUTOTESTE OK medida poder 25 Tempestade, dano 59 a 101, energia 60
+[GAME] ++ Chuva de Meteoros está no botão de ação, no canto direito.
+[GAME] Chuva de Meteoros saiu do botão de ação.
+AUTOTESTE OK medida poder 12 Chuva de Meteoros, dano 72 a 72, energia 50
+[GAME] ** Você se sente frágil!
+[GAME] ** Você se sente frágil!
+[GAME] ** Você se sente frágil!
+AUTOTESTE OK medida poder 54 Espinhos de Lava, dano 111 a 128, energia 100
+[GAME] ** Você se sente frágil!
+[GAME] ** Você se sente frágil!
+[GAME] ** Você se sente frágil!
+AUTOTESTE OK medida poder 55 Cone de Gelo, dano 110 a 144, energia 100
+[GAME] ** Você se sente frágil!
+[GAME] ** Você se sente frágil!
+[GAME] ** Você se sente frágil!
+AUTOTESTE OK medida poder 56 Redemoinho, dano 107 a 148, energia 100
+[GAME] ** Você se sente frágil!
+[GAME] ** Você se sente frágil!
+[GAME] ** Você se sente frágil!
+AUTOTESTE OK medida poder 57 Raio do Céu, dano 99 a 130, energia 100
+[GAME] ++ Forma de Lobo (8 turnos).
+AUTOTESTE OK medida poder 49 Forma de Lobo, energia 12
+[GAME] ++ Forma de Urso (8 turnos).
+AUTOTESTE OK medida poder 50 Forma de Urso, energia 12
+[GAME] ++ Forma de Pássaro (8 turnos).
+AUTOTESTE OK medida poder 51 Forma de Pássaro, energia 12
+AUTOTESTE OK medida especial WandOfMagicMissile 3 cargas, dano 40 a 55
+AUTOTESTE OK medida especial WandOfMagicMissile 4 cargas, dano 45 a 90
+AUTOTESTE OK medida especial WandOfFireblast 3 cargas, dano 90 a 153
+AUTOTESTE OK medida especial WandOfFireblast 4 cargas, dano 125 a 253
+AUTOTESTE OK medida especial WandOfFrost 3 cargas, dano 55 a 105
+AUTOTESTE OK medida especial WandOfFrost 4 cargas, dano 68 a 147
+[GAME] @@ Emblema desbloqueado: Caçador de Monstros Grão-Mestre (Derrote 500 inimigos em um jogo).
+AUTOTESTE OK medida especial WandOfLightning 3 cargas, dano 68 a 108
+AUTOTESTE OK medida especial WandOfLightning 4 cargas, dano 87 a 162
+AUTOTESTE OK medida especial WandOfBlastWave 3 cargas, dano 38 a 63
+AUTOTESTE OK medida especial WandOfBlastWave 4 cargas, dano 68 a 110
+AUTOTESTE OK medida especial WandOfDisintegration 3 cargas, dano 55 a 100
+AUTOTESTE OK medida especial WandOfDisintegration 4 cargas, dano 68 a 120
+AUTOTESTE OK medida especial WandOfPrismaticLight 3 cargas, dano 28 a 73
+AUTOTESTE OK medida especial WandOfPrismaticLight 4 cargas, dano 57 a 90
+AUTOTESTE OK medida especial WandOfTransfusion 3 cargas, dano 11 a 21, cura até 8
+AUTOTESTE OK medida especial WandOfTransfusion 4 cargas, dano 23 a 36, cura até 13
+AUTOTESTE OK medida especial WandOfLivingEarth 3 cargas, dano 18 a 53
+AUTOTESTE OK medida especial WandOfLivingEarth 4 cargas, dano 45 a 80
+AUTOTESTE OK medida especial WandOfCorrosion 3 cargas
+AUTOTESTE OK medida especial WandOfCorrosion 4 cargas
+AUTOTESTE OK medida especial WandOfCorruption 3 cargas
+AUTOTESTE OK medida especial WandOfCorruption 4 cargas
+AUTOTESTE OK medida especial WandOfRegrowth 3 cargas
+AUTOTESTE OK medida especial WandOfRegrowth 4 cargas
+AUTOTESTE OK medida especial WandOfWarding 3 cargas
+AUTOTESTE OK medida especial WandOfWarding 4 cargas
+AUTOTESTE OK medida especial WindWand 3 cargas, dano 28 a 60
+AUTOTESTE OK medida especial WindWand 4 cargas, dano 57 a 75
+AUTOTESTE OK medida especial Vampire 3 cargas, dano 55 a 80, cura até 30
+AUTOTESTE OK medida especial Vampire 4 cargas, dano 57 a 117, cura até 42
+AUTOTESTE OK medida especial Void 3 cargas, dano 55 a 95
+AUTOTESTE OK medida especial Void 4 cargas, dano 65 a 158
+AUTOTESTE OK medida especial Meteor 3 cargas, dano 35 a 73
+AUTOTESTE OK medida especial Meteor 4 cargas, dano 80 a 120
+AUTOTESTE OK medida especial Storm 3 cargas, dano 40 a 60
+AUTOTESTE OK medida especial Storm 4 cargas, dano 57 a 98
+AUTOTESTE OK medidas feitas=77 de 77
+AUTOTESTE OK equipar a cópia: menu
+AUTOTESTE OK equipar a cópia: WandOfMagicMissile, dano [6, 6, 6]
+AUTOTESTE OK equipar a cópia: WandOfFireblast, dano [4, 1, 4, 2, 4, 1]
+AUTOTESTE OK equipar a cópia: WandOfFrost, dano [10, 9, 6]
+AUTOTESTE OK equipar a cópia: WandOfLightning, dano [10, 6, 10]
+AUTOTESTE OK equipar a cópia: WandOfDisintegration, dano [7, 10, 7]
+AUTOTESTE OK equipar a cópia: WandOfPrismaticLight, dano [7, 6, 4]
+AUTOTESTE OK equipar a cópia: WandOfLivingEarth, dano [6, 4, 6]
+AUTOTESTE OK equipar a cópia: WandOfBlastWave, dano [2, 3]
+AUTOTESTE OK equipar a cópia: Meteor, dano [6, 9, 6]
+AUTOTESTE OK equipar a cópia: Vampire, dano [6, 6, 10]
+AUTOTESTE OK equipar a cópia: Storm, dano [6, 6, 6]
+AUTOTESTE OK equipar a cópia: Void, dano [9, 10, 8]
+AUTOTESTE OK equipar a cópia: varinha sem carga
+AUTOTESTE OK equipar a cópia: postura Defesa
+AUTOTESTE OK equipar a cópia: postura Ataque, dano [6, 9, 7, 11]
+AUTOTESTE OK equipar a cópia: cópia caiu
+[GAME] ++ Erguer Mortos está no botão de ação, no canto direito.
+[GAME] ++ Onda de Impacto foi para a barra.
+[GAME] @@ Você retorna para o andar 2 da masmorra.
+[GAME] ** Você tem pontos de talento sobrando!
+AUTOTESTE OK salvar e abrir: 60 coisas comparadas
+AUTOTESTE OK refazer a tela: 60 coisas comparadas
+[GAME] ++ Linha do Tempo 2.
+[GAME] @@ Você está na vila. A entrada da masmorra fica no alto do mapa, à direita.
+AUTOTESTE OK volta-no-tempo pronto=true andar=Town sacerdotisa=true
+[GAME] @@ Você desceu para o andar 2 da masmorra.
+[GAME] @@ Você voltou para a vila.
+AUTOTESTE OK escadas: desceu ao andar 2 e subiu de volta para a aldeia
+AUTOTESTE AVISO erros registrados no teste: 4
+AUTOTESTE   erro: Exemplo da prévia: inimigo de mod "noob" não existe mais (mod desligado?): tirado do save.
+AUTOTESTE   erro: java.lang.RuntimeException: game not saved on pause, a turn is taking too long! 
+AUTOTESTE   erro: Inimigo de mod "ModDesligadoTeste" não existe mais (mod desligado?): tirado do save.
+AUTOTESTE   erro: Inimigo de mod "ModDesligadoTeste" não existe mais (mod desligado?): tirado do save.
+AUTOTESTE FIM
+
+[Incubating] Problems report is available at: file:///home/runner/work/custom-pixel-dungeon/custom-pixel-dungeon/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 2m 20s
+15 actionable tasks: 15 executed
