@@ -1,0 +1,968 @@
+JOGADOR inicio DRUID limite 15 min, runa: não tem
+EVENTO andar 0 (null): subclasse FLAMELORD
+EVENTO andar 0 (null): começa no andar 53 no nível 24
+EVENTO andar 53 (11): foi ao povoado Carn Dubh
+JOGADOR andar=53 nome=11 nivel=24 vida=135 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=0
+EVENTO andar 0 (CarnDubh): aceitou missão de Brother Fergus (Você tem 0 de 1.)
+EVENTO andar 0 (CarnDubh): aceitou missão de Morag, the Gravedigger (Inimigos derrotados: 0 de 25.)
+EVENTO andar 0 (CarnDubh): voltou do povoado
+JOGADOR andar=0 nome=CarnDubh nivel=24 vida=135 turnos=36 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=0
+EVENTO andar 53 (11): voltou para um andar já visitado
+EVENTO andar 53 (11): foi ao povoado Caer Rhew
+JOGADOR andar=53 nome=11 nivel=24 vida=135 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=0
+EVENTO andar 0 (CaerRhew): aceitou missão de Eithne, the Smith (Você tem 0 de 15.)
+EVENTO andar 0 (CaerRhew): aceitou missão de Saoirse, the Healer (Você tem 3 de 3.)
+EVENTO andar 0 (CaerRhew): aceitou missão de Lorcan, the Hunter (Inimigos derrotados: 0 de 40.)
+EVENTO andar 0 (CaerRhew): voltou do povoado
+JOGADOR andar=0 nome=CaerRhew nivel=24 vida=135 turnos=66 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=1
+EVENTO andar 53 (11): voltou para um andar já visitado
+EVENTO andar 53 (11): PULOU O ANDAR (parado no mesmo lugar, alvo 1453): vai para o próximo
+MAPA andar 53 (45x37) herói em 473
+#############################################
+#############################################
+#####################...#####################
+#################..#.....#.??################
+###############...##..<..#.??################
+###############.#.##.....#.??################
+###############...###....#.??################
+###########.....##########..?################
+#########...########.....##.#################
+####################.....##.#################
+####??....##########...@.##.#################
+###..??...#...######.....##.....#############
+###..??...#...######.....######.#############
+###..???..#...######.....######.#############
+###....?.?#...#################.#############
+####.....##..################################
+###############.????.#..#..##....############
+#####...#..####??????#..##.#...?.?###########
+#####.#.#...###??..??#.##..#..??..#........##
+#####...#...###??..??#.....#...?..#........##
+#####.###...###??????#######...?..#........##
+#####.###...###.????.#######...?..#........##
+###################################........##
+###.......################...######........##
+###??..........##########.....#####........##
+###????........#########..???..##############
+###..??........#########..???..##############
+###.......####.#########..???..##############
+###...??..###############.....###############
+####..??..#.......###..#.....################
+###########........#..#######################
+###########........##########################
+###########..>.....##########################
+###########........##########################
+############......###########################
+#############################################
+#############################################
+JOGADOR andar=53 nome=11 nivel=24 vida=135 turnos=61 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=4
+EVENTO andar 54 (12): comeu ração
+EVENTO andar 54 (12): bebeu Poção de Cura com 40/135 contra DM-200
+EVENTO andar 54 (12): bebeu Poção de Cura com 38/135 contra Torreta Mágica
+EVENTO andar 54 (12): bebeu Poção de Cura com 47/135 contra Gnoll Bruto
+EVENTO andar 54 (12): bebeu Poção de Cura com 41/135 contra Gnoll Bruto
+EVENTO andar 54 (12): bebeu Poção de Cura com 30/135 contra Torreta Mágica
+EVENTO andar 54 (12): ABRIU porta trancada
+EVENTO andar 54 (12): comeu ração
+EVENTO andar 54 (12): MORREU (nível 25, perto de DM-200, fazendo luta com DM-200, DM200 Log chão:6)
+EVENTO andar 54 (12): MORREU (nível 25, perto de DM-200, fazendo luta com DM-200, DM200 Log chão:20)
+EVENTO andar 54 (12): comeu ração
+EVENTO andar 54 (12): melhorou Foice Pequena para +8
+JOGADOR andar=54 nome=12 nivel=25 vida=140 turnos=760 mortos=16 dado=1894 tomado=670 mortes=2 itens=17 ouro=0 seg=21
+EVENTO andar 55 (13): foi ao povoado Carn Dubh
+JOGADOR andar=55 nome=13 nivel=25 vida=140 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=0
+EVENTO andar 0 (CarnDubh): CUMPRIU missão de Brother Fergus
+EVENTO andar 0 (CarnDubh): colocou anel da energia
+EVENTO andar 0 (CarnDubh): voltou do povoado
+JOGADOR andar=0 nome=CarnDubh nivel=25 vida=140 turnos=18 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=0
+EVENTO andar 55 (13): voltou para um andar já visitado
+EVENTO andar 55 (13): PULOU O ANDAR (parado no mesmo lugar, alvo 1233): vai para o próximo
+MAPA andar 55 (61x43) herói em 1205
+#############################################################
+#############################################################
+##.....#.#.#.#...############################################
+######.#...#.#.##############################################
+##.....#.###.#...############################################
+######...#...#.##############################################
+##.#.###.#.###.#.############################################
+##...#.#.#...#...############################################
+####.#.....###.###########################....###############
+##.#....##...#...#########################....###############
+##.#.##..#.#...###########################....###############
+##....#..#.#.###.######??????#############....###############
+##########.#.....######??????#############....###############
+##..#......#.#######.....????##???########....###############
+##.##.#.####.#...#...##?...??#?...?#######....#..??..########
+##....#....#...#.#.#.##?.#...#....?############..??...#######
+##################...##?...??#?...?############.......#######
+############.....#.###########????.#.....######..??...#######
+###########......######......##################...??..#######
+###########......######......###########..#...@...??..#...###
+###########..>...####################....##############.<..##
+###########......######...#..########....##############...###
+############.....######...#..########....####################
+#####################################....#########.......####
+############????.??############....#..#.#########........####
+############????.??############.#################........####
+############????...##.....###...#######.........#........####
+############????.#.#...??..##.#.###########??.#.#.......#####
+############????...#..???..##...###########??...#############
+############?????.?#..??...#...############????......########
+#####################??...#################??????.#.?########
+##############....############.....##############...?########
+#############......##########........#####......#.???########
+#############..?...##########..????..#####......#.???########
+#############?.????#########..??????..####......#.???########
+#############?..???#########..??????..####..#...#.???########
+##############....##########..??????..####......#############
+############################..??????..####......#############
+#############################..????..#####......#############
+#############################........########################
+###############################....##########################
+#############################################################
+#############################################################
+JOGADOR andar=55 nome=13 nivel=25 vida=140 turnos=52 mortos=1 dado=122 tomado=0 mortes=0 itens=0 ouro=0 seg=4
+EVENTO andar 56 (14): bebeu Poção de Cura com 4/140 contra Garimpeiro
+EVENTO andar 56 (14): MORREU (nível 25, perto de DM-200, fazendo luta com DM-200, DM200 Log Energy chão:29)
+EVENTO andar 56 (14): MORREU (nível 25, perto de DM-200, fazendo luta com DM-200, DM200 Log Energy chão:29)
+EVENTO andar 56 (14): MORREU (nível 25, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute Log Energy chão:29)
+EVENTO andar 56 (14): MORREU (nível 25, perto de DM-200, fazendo luta com Torreta Mágica, DM200 CustomMob Log Energy chão:29)
+EVENTO andar 56 (14): MORREU (nível 25, perto de DM-200, fazendo luta com DM-200, DM200 CustomMob Log Energy chão:29)
+EVENTO andar 56 (14): ABRIU porta trancada
+EVENTO andar 56 (14): comeu ração
+EVENTO andar 56 (14): MORREU (nível 25, perto de espectro, fazendo luta com espectro, Wraith Wraith Wraith Log Energy chão:29)
+EVENTO andar 56 (14): MORREU (nível 25, perto de espectro, fazendo luta com espectro, Wraith Log Energy chão:29)
+EVENTO andar 56 (14): MORREU (nível 25, perto de espectro, fazendo luta com espectro, Wraith Log Energy chão:29)
+EVENTO andar 56 (14): MORREU (nível 25, perto de espectro, fazendo luta com espectro, Wraith Log Energy chão:29)
+EVENTO andar 56 (14): usou pergaminho da imagem espelhada contra Garimpeiro
+EVENTO andar 56 (14): MORREU (nível 25, perto de ninguém, fazendo explorar, Log Energy chão:2)
+EVENTO andar 56 (14): MORREU (nível 25, perto de DM-200, fazendo luta com Goblin, DM200 CustomMob Log Energy chão:6)
+EVENTO andar 56 (14): MORREU (nível 25, perto de DM-200, fazendo luta com DM-200, DM200 CustomMob Log Energy chão:6)
+EVENTO andar 56 (14): PULOU O ANDAR (morreu 12 vezes aqui (último: DM-200)): vai para o próximo
+MAPA andar 56 (29x32) herói em 419
+#############################
+#############################
+###....#......#....##########
+##.....#?????.#..############
+##.....#???...#..############
+##.....########.?############
+##.<...##.....#..######..####
+##.....##.....#?..###....####
+###...###.....#..........####
+################.........####
+##?...??#####.#..........####
+##?.#.??#####.###........####
+##?...??#####.###############
+##??.???#####.####...##...###
+####.########@###....#...>.##
+####.####.....###....#.....##
+####.####.....####...#....###
+####.#################....###
+#############......#......###
+####....#####......##.....###
+###......####......#..??..###
+###......#####.....#..??..###
+###......#####?????#..??..###
+###......#.###.....#.....####
+####....##...#.????##....####
+##########.#.#.????##########
+##########...#.????##########
+############.#.????##########
+############...????##########
+##############?????##########
+#############################
+#############################
+JOGADOR andar=56 nome=14 nivel=25 vida=140 turnos=435 mortos=15 dado=1581 tomado=562 mortes=12 itens=5 ouro=0 seg=13
+EVENTO andar 57 (14a): foi ao povoado Carn Dubh
+JOGADOR andar=57 nome=14a nivel=25 vida=140 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=0
+EVENTO andar 0 (CarnDubh): CUMPRIU missão de Morag, the Gravedigger
+EVENTO andar 0 (CarnDubh): melhorou armadura de couro para +8
+EVENTO andar 0 (CarnDubh): voltou do povoado
+JOGADOR andar=0 nome=CarnDubh nivel=25 vida=140 turnos=18 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=0
+EVENTO andar 57 (14a): voltou para um andar já visitado
+EVENTO andar 57 (14a): MORREU (nível 25, perto de Torreta Mágica, fazendo luta com Torreta Mágica, CustomMob Log Energy chão:1)
+EVENTO andar 57 (14a): comeu ração
+EVENTO andar 57 (14a): MORREU (nível 25, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm Log Energy ParalysisResist chão:20)
+EVENTO andar 57 (14a): bebeu Invisibilidade para fugir de Quebra-Rochas
+EVENTO andar 57 (14a): MORREU (nível 26, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Mimic Brute Log Energy chão:29)
+EVENTO andar 57 (14a): MORREU (nível 26, perto de Torreta Mágica, fazendo luta com Torreta Mágica, Log Energy chão:1)
+EVENTO andar 57 (14a): MORREU (nível 26, perto de Garimpeiro, fazendo luta com Garimpeiro, CustomMob Log Energy chão:14)
+EVENTO andar 57 (14a): MORREU (nível 26, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm Log Energy chão:6)
+EVENTO andar 57 (14a): MORREU (nível 26, perto de DM-200, fazendo luta com DM-200, DM200 Log Energy chão:2)
+JOGADOR andar=57 nome=14a nivel=26 vida=145 turnos=305 mortos=12 dado=1237 tomado=289 mortes=7 itens=7 ouro=0 seg=9
+EVENTO andar 58 (14b): foi ao povoado Caer Rhew
+JOGADOR andar=58 nome=14b nivel=26 vida=145 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=0
+EVENTO andar 0 (CaerRhew): CUMPRIU missão de Lorcan, the Hunter
+EVENTO andar 0 (CaerRhew): voltou do povoado
+JOGADOR andar=0 nome=CaerRhew nivel=26 vida=145 turnos=23 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=0
+EVENTO andar 58 (14b): voltou para um andar já visitado
+EVENTO andar 58 (14b): MORREU (nível 26, perto de Morcego Vampiro, fazendo luta com Morcego Vampiro, Bat Log Energy chão:1)
+EVENTO andar 58 (14b): MORREU (nível 26, perto de DM-200, fazendo luta com DM-200, DM200 Log Energy chão:1)
+EVENTO andar 58 (14b): comeu ração de suprimento
+EVENTO andar 58 (14b): MORREU (nível 26, perto de Goblin, fazendo luta com Goblin, CustomMob DM200 Log Energy chão:1)
+EVENTO andar 58 (14b): MORREU (nível 26, perto de Goblin, fazendo luta com Goblin, CustomMob DM200 Log Energy chão:1)
+EVENTO andar 58 (14b): MORREU (nível 26, perto de Torreta Mágica, fazendo luta com Torreta Mágica, CustomMob Log Energy chão:2)
+EVENTO andar 58 (14b): PULOU O ANDAR (não achou a escada para 14c): vai para o próximo
+MAPA andar 58 (32x32) herói em 430
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+##########.#####################
+##########.#####################
+##########........##############
+#########..........#############
+########..........##############
+#######..........###############
+######........@.################
+#####...........################
+#####...........################
+#####..........#################
+#####....Z....##################
+#####........###################
+#####.......####################
+#####......#####################
+#####<.....#####################
+######....######################
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+JOGADOR andar=58 nome=14b nivel=26 vida=145 turnos=56 mortos=5 dado=532 tomado=217 mortes=5 itens=1 ouro=0 seg=3
+EVENTO andar 59 (14c): MORREU (nível 26, perto de aranha da caverna, fazendo luta com aranha da caverna, Spinner Log Energy chão:14)
+EVENTO andar 59 (14c): usou poção da pressa contra piranha gigante
+EVENTO andar 59 (14c): MORREU (nível 26, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Log Energy Haste chão:29)
+EVENTO andar 59 (14c): MORREU (nível 26, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Log Energy Haste chão:29)
+EVENTO andar 59 (14c): MORREU (nível 26, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Bat Log Energy Haste chão:29)
+EVENTO andar 59 (14c): MORREU (nível 26, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Bat Log Energy Haste chão:29)
+EVENTO andar 59 (14c): MORREU (nível 26, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Bat Log Energy chão:29)
+EVENTO andar 59 (14c): MORREU (nível 26, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Bat Log Energy chão:29)
+EVENTO andar 59 (14c): comeu ração
+EVENTO andar 59 (14c): jogou poção de gás tóxico em Homem-Morcego
+EVENTO andar 59 (14c): MORREU (nível 26, perto de ninguém, fazendo fugir do gás/fogo, gás:ToxicGas Log Energy chão:1)
+EVENTO andar 59 (14c): MORREU (nível 26, perto de Vampiro, fazendo luta com Vampiro, CustomMob Log Energy chão:6)
+EVENTO andar 59 (14c): MORREU (nível 26, perto de Morcego Vampiro, fazendo luta com Morcego Vampiro, Bat Log Energy chão:29)
+EVENTO andar 59 (14c): MORREU (nível 27, perto de ninguém, fazendo pegar item, Log Energy chão:14)
+EVENTO andar 59 (14c): MORREU (nível 27, perto de ninguém, fazendo explorar, Log Energy chão:14)
+EVENTO andar 59 (14c): PULOU O ANDAR (morreu 12 vezes aqui (último: algo que não via)): vai para o próximo
+MAPA andar 59 (31x48) herói em 1121
+###############################
+###############################
+##################......#######
+#################........######
+#################.....>..######
+#################........######
+##############..#........###.##
+##############.##............##
+#############..##............##
+#############.####..........###
+#############.############??###
+######################......###
+#############....??##.......###
+#############?.???..#.......###
+#############?.??...#.......###
+#############.......#.......###
+#############.......#.......###
+########....#......##......####
+#################..############
+########...######..???..#######
+#######.....#####..??.??#######
+#######.....#####..??.?.#######
+#######.....#...#.......#######
+#######.....#.#.##??....#######
+########....#...###############
+####################???.??#####
+###########.##.....#?...??#####
+###########.##.....#?.#.??#####
+#########...##.....#?...??#####
+#########.#.###....#??.???#####
+#########.############.########
+#######...#.......#....########
+#######.###.......#.#.#########
+###########.......#....########
+##..#...###.......####.########
+##..#...###.......####.########
+##..#@..###...<...####.########
+##..#...####.....#####.########
+##......###########....########
+##......###########.###########
+###################.###########
+###############################
+###################....########
+###################.....#######
+#####################...#######
+#####################..########
+###############################
+###############################
+JOGADOR andar=59 nome=14c nivel=27 vida=150 turnos=317 mortos=13 dado=1413 tomado=459 mortes=12 itens=11 ouro=535 seg=10
+EVENTO andar 60 (14d): MORREU (nível 27, perto de ninguém, fazendo explorar, Log Energy chão:1)
+EVENTO andar 60 (14d): MORREU (nível 27, perto de Matriarca das Teias, fazendo luta com Matriarca das Teias, WebMatriarch CustomMob gás:MudPuddle Log Energy Roots chão:29)
+EVENTO andar 60 (14d): MORREU (nível 27, perto de Morcego Vampiro, fazendo luta com Morcego Vampiro, Bat WebMatriarch CustomMob Log Energy chão:29)
+EVENTO andar 60 (14d): MORREU (nível 27, perto de Matriarca das Teias, fazendo luta com Matriarca das Teias, WebMatriarch CustomMob Log Energy chão:29)
+EVENTO andar 60 (14d): MORREU (nível 27, perto de aranha da caverna, fazendo luta com aranha da caverna, Spinner Log Energy chão:29)
+EVENTO andar 60 (14d): ABRIU porta trancada
+EVENTO andar 60 (14d): comeu ração
+EVENTO andar 60 (14d): MORREU (nível 27, perto de Vampiro, fazendo luta com Vampiro, CustomMob Brute Log Energy chão:29)
+EVENTO andar 60 (14d): MORREU (nível 27, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute CustomMob Log Energy chão:29)
+EVENTO andar 60 (14d): bebeu Poção de Cura com 34/150 contra Morcego Vampiro
+EVENTO andar 60 (14d): comeu ração de suprimento
+JOGADOR andar=60 nome=14d nivel=27 vida=150 turnos=474 mortos=16 dado=1899 tomado=381 mortes=7 itens=8 ouro=852 seg=14
+EVENTO andar 61 (14e): bebeu Poção de Cura com 39/150 contra Vampiro
+EVENTO andar 61 (14e): MORREU (nível 27, perto de Vampiro, fazendo luta com Vampiro, CustomMob CustomMob Brute Log Energy Healing chão:29)
+EVENTO andar 61 (14e): MORREU (nível 27, perto de Vampiro, fazendo luta com Vampiro, CustomMob CustomMob Brute CustomMob Log Energy Healing chão:29)
+EVENTO andar 61 (14e): bebeu Poção de Cura com 50/150 contra Morcego Vampiro
+EVENTO andar 61 (14e): comeu ração
+EVENTO andar 61 (14e): melhorou Foice Pequena para +9
+EVENTO andar 61 (14e): ABRIU porta trancada
+EVENTO andar 61 (14e): MORREU (nível 27, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm Log Energy chão:2)
+EVENTO andar 61 (14e): comeu ração
+EVENTO andar 61 (14e): MORREU (nível 28, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm Log Energy chão:14)
+JOGADOR andar=61 nome=14e nivel=28 vida=155 turnos=560 mortos=21 dado=2354 tomado=508 mortes=4 itens=9 ouro=1266 seg=18
+EVENTO andar 62 (14f): MORREU (nível 28, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute CustomMob Log Energy chão:20)
+EVENTO andar 62 (14f): bebeu Poção de Cura com 10/155 contra Quebra-Rochas
+EVENTO andar 62 (14f): MORREU (nível 28, perto de espírito atormentado, fazendo luta com espírito atormentado, TormentedSpirit Wraith Wraith Log Energy chão:2)
+EVENTO andar 62 (14f): MORREU (nível 28, perto de espírito atormentado, fazendo luta com espírito atormentado, TormentedSpirit CustomMob Wraith CustomMob Wraith Log Energy chão:2)
+EVENTO andar 62 (14f): MORREU (nível 28, perto de Homem-Morcego, fazendo luta com Homem-Morcego, CustomMob Wraith CustomMob Wraith Log Energy chão:2)
+EVENTO andar 62 (14f): MORREU (nível 28, perto de espectro, fazendo luta com espectro, Wraith CustomMob Wraith Log Energy chão:2)
+EVENTO andar 62 (14f): MORREU (nível 28, perto de espectro, fazendo luta com espectro, Wraith CustomMob Wraith Log Energy chão:2)
+EVENTO andar 62 (14f): MORREU (nível 28, perto de Homem-Morcego, fazendo luta com Homem-Morcego, CustomMob Wraith Log Energy chão:2)
+EVENTO andar 62 (14f): comeu ração
+EVENTO andar 62 (14f): MORREU (nível 28, perto de espectro, fazendo luta com espectro, Wraith Wraith Wraith Wraith Log Energy chão:2)
+EVENTO andar 62 (14f): MORREU (nível 28, perto de espectro, fazendo luta com espectro, Wraith Wraith Log Energy chão:2)
+EVENTO andar 62 (14f): MORREU (nível 28, perto de espectro, fazendo luta com espectro, Wraith Log Energy chão:2)
+EVENTO andar 62 (14f): MORREU (nível 28, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute Wraith Log Energy chão:2)
+EVENTO andar 62 (14f): MORREU (nível 28, perto de espectro, fazendo luta com espectro, Wraith Log Energy chão:2)
+EVENTO andar 62 (14f): PULOU O ANDAR (morreu 12 vezes aqui (último: espectro)): vai para o próximo
+MAPA andar 62 (34x43) herói em 1184
+##################################
+##################################
+#####################....#########
+##############.....#......########
+##############.#####......########
+##############.#####......########
+########...##..#####......########
+########.#.....#####......########
+#######....##.#######....#########
+##################################
+##?????.##....########.###########
+##?.....#.....#######..###########
+##?....?#...>.#######.############
+##?....?#.....####################
+##??????#........####.############
+#########.........###.############
+###############...###....#########
+###############....###...#########
+###############......?...#########
+###############..........#...#####
+###############..........#..<.####
+###############...#.##...#....####
+###############..##.####.#....####
+###############.###.####.#....####
+##########################....####
+###############..#..#....#....####
+##############...#.?#?...#########
+##############...##.#?..?####.####
+##############...##.#?..?####.####
+###############.###.#????####.####
+###################.#????####.####
+###################...???#########
+###################.#....#....####
+###################...???#....####
+###################.?????#..@.####
+#############??...#.?????#....####
+#############???..########....####
+#############????.########....####
+#############????.########....####
+#############??...########...#####
+#############???..################
+##################################
+##################################
+JOGADOR andar=62 nome=14f nivel=28 vida=155 turnos=276 mortos=18 dado=1399 tomado=615 mortes=12 itens=5 ouro=1511 seg=12
+EVENTO andar 63 (14g): MORREU (nível 28, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute Bat CustomMob Log Energy chão:7)
+EVENTO andar 63 (14g): MORREU (nível 28, perto de Homem-Lagarto, fazendo luta com Homem-Lagarto, CustomMob Bat CustomMob Log Energy chão:7)
+EVENTO andar 63 (14g): ABRIU porta trancada
+EVENTO andar 63 (14g): bebeu Poção de Cura com 9/155 contra Pilar de cristal
+EVENTO andar 63 (14g): MORREU (nível 28, perto de Rei de Diamante, fazendo luta com Rei de Diamante, DiamondKing Log Energy chão:1)
+EVENTO andar 63 (14g): MORREU (nível 28, perto de Rei de Diamante, fazendo luta com Rei de Diamante, DiamondKing Log Energy chão:1)
+EVENTO andar 63 (14g): MORREU (nível 28, perto de Rei de Diamante, fazendo luta com Rei de Diamante, DiamondKing Log Energy chão:1)
+EVENTO andar 63 (14g): MORREU (nível 28, perto de Rei de Diamante, fazendo luta com Rei de Diamante, DiamondKing Log Energy chão:1)
+EVENTO andar 63 (14g): MORREU (nível 28, perto de Rei de Diamante, fazendo luta com Rei de Diamante, DiamondKing Log Energy chão:1)
+EVENTO andar 63 (14g): MORREU (nível 28, perto de Rei de Diamante, fazendo luta com Rei de Diamante, DiamondKing Log Energy chão:1)
+EVENTO andar 63 (14g): MORREU (nível 28, perto de Rei de Diamante, fazendo luta com Rei de Diamante, DiamondKing Log Energy chão:1)
+EVENTO andar 63 (14g): MORREU (nível 28, perto de Rei de Diamante, fazendo luta com Rei de Diamante, DiamondKing Log Energy chão:1)
+EVENTO andar 63 (14g): MORREU (nível 28, perto de Rei de Diamante, fazendo luta com Rei de Diamante, DiamondKing Log Energy chão:1)
+EVENTO andar 63 (14g): comeu ração
+JOGADOR andar=63 nome=14g nivel=28 vida=155 turnos=391 mortos=12 dado=1483 tomado=602 mortes=11 itens=2 ouro=1745 seg=14
+EVENTO andar 64 (14h): MORREU (nível 28, perto de gnoll xamã, fazendo esperar, RedShaman Log Energy chão:2)
+EVENTO andar 64 (14h): MORREU (nível 28, perto de gnoll xamã, fazendo esperar, RedShaman Log Energy chão:2)
+EVENTO andar 64 (14h): MORREU (nível 28, perto de gnoll xamã, fazendo esperar, RedShaman Log Energy chão:2)
+EVENTO andar 64 (14h): MORREU (nível 28, perto de gnoll xamã, fazendo esperar, RedShaman Log Energy chão:2)
+EVENTO andar 64 (14h): MORREU (nível 28, perto de gnoll xamã, fazendo esperar, RedShaman Log Energy chão:2)
+EVENTO andar 64 (14h): MORREU (nível 28, perto de gnoll xamã, fazendo esperar, RedShaman Log Energy chão:2)
+EVENTO andar 64 (14h): MORREU (nível 28, perto de gnoll xamã, fazendo esperar, RedShaman Log Energy chão:2)
+EVENTO andar 64 (14h): MORREU (nível 28, perto de gnoll xamã, fazendo esperar, RedShaman Log Energy chão:2)
+EVENTO andar 64 (14h): MORREU (nível 28, perto de gnoll xamã, fazendo esperar, RedShaman Log Energy chão:2)
+EVENTO andar 64 (14h): MORREU (nível 28, perto de gnoll xamã, fazendo esperar, RedShaman Log Energy chão:2)
+EVENTO andar 64 (14h): MORREU (nível 28, perto de gnoll xamã, fazendo esperar, RedShaman Log Energy chão:2)
+EVENTO andar 64 (14h): MORREU (nível 28, perto de gnoll xamã, fazendo esperar, RedShaman Log Energy chão:2)
+EVENTO andar 64 (14h): PULOU O ANDAR (morreu 12 vezes aqui (último: gnoll xamã)): vai para o próximo
+MAPA andar 64 (25x47) herói em 558
+#########################
+#########################
+###########??????########
+###########??????########
+###########??????########
+###########...???########
+#######.....#.???########
+#######.#.#.....?########
+#######...###############
+###############.....#####
+######.....####......####
+#####.<.....###......####
+#####.......###......####
+#####.......###......####
+######......###......####
+#########################
+#########........#...?###
+########?........#.#.?###
+########?.?......#...?###
+########..????.??#????###
+########...???.??#????###
+########...???...########
+########@........########
+####...#...??....########
+####.#....??.....########
+####...##################
+############.##?.??######
+######....##.##...?######
+######....?...?.#.?######
+######....?...?...?######
+######....?...??.??######
+######....?...??.??######
+######....###############
+#########.######.########
+##......#........########
+##......#..........######
+##......#.>........######
+##......#..........######
+##.....##......##########
+##########....##.......##
+################.......##
+################.......##
+################.......##
+################.......##
+################.......##
+#########################
+#########################
+JOGADOR andar=64 nome=14h nivel=28 vida=155 turnos=156 mortos=1 dado=109 tomado=464 mortes=12 itens=0 ouro=1745 seg=9
+EVENTO andar 65 (14i): comprou ração por 450
+EVENTO andar 65 (14i): comprou ração por 450
+EVENTO andar 65 (14i): comprou bolo verde por 450
+EVENTO andar 65 (14i): comeu ração
+EVENTO andar 65 (14i): MORREU (nível 29, perto de Goblin, fazendo luta com Goblin, CustomMob gás:MudPuddle Log Energy chão:29)
+EVENTO andar 65 (14i): MORREU (nível 29, perto de espectro, fazendo luta com espectro, Wraith Wraith Wraith Log Energy chão:2)
+EVENTO andar 65 (14i): MORREU (nível 29, perto de espectro, fazendo luta com espectro, Wraith Log Energy chão:2)
+EVENTO andar 65 (14i): MORREU (nível 29, perto de espectro, fazendo luta com espectro, Wraith Wraith Wraith Log Energy chão:2)
+EVENTO andar 65 (14i): MORREU (nível 29, perto de Goblin, fazendo luta com Goblin, CustomMob Log Energy chão:6)
+EVENTO andar 65 (14i): MORREU (nível 29, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm Mimic Log Energy ParalysisResist chão:29)
+EVENTO andar 65 (14i): MORREU (nível 29, perto de Gnoll Caçador, fazendo luta com Gnoll Caçador, EarthGuardian Log Energy chão:20)
+EVENTO andar 65 (14i): comeu ração
+EVENTO andar 65 (14i): usou poção da pressa contra Gnoll Caçador
+JOGADOR andar=65 nome=14i nivel=29 vida=160 turnos=313 mortos=18 dado=1350 tomado=354 mortes=7 itens=6 ouro=913 seg=11
+EVENTO andar 66 (14j): MORREU (nível 29, perto de gnoll xamã, fazendo luta com Gnoll Caçador, Log Energy Haste chão:1)
+EVENTO andar 66 (14j): MORREU (nível 29, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute Log Energy chão:1)
+EVENTO andar 66 (14j): ABRIU porta trancada
+EVENTO andar 66 (14j): MORREU (nível 29, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute RockWorm Log Energy chão:6)
+EVENTO andar 66 (14j): MORREU (nível 29, perto de Quebra-Rochas, fazendo luta com Gnoll Bruto, RockWorm Log Energy chão:6)
+EVENTO andar 66 (14j): MORREU (nível 29, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm Log Energy ParalysisResist chão:6)
+EVENTO andar 66 (14j): MORREU (nível 29, perto de Goblin, fazendo luta com Goblin, CustomMob Log Energy chão:6)
+EVENTO andar 66 (14j): melhorou armadura de couro para +9
+EVENTO andar 66 (14j): comeu bolo verde
+EVENTO andar 66 (14j): MORREU (nível 29, perto de Matriarca das Teias, fazendo luta com Matriarca das Teias, WebMatriarch Log Energy chão:29)
+EVENTO andar 66 (14j): ABRIU porta trancada
+EVENTO andar 66 (14j): MORREU (nível 29, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute Log Energy chão:1)
+EVENTO andar 66 (14j): MORREU (nível 29, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, Log Energy chão:6)
+EVENTO andar 66 (14j): MORREU (nível 29, perto de bruto encouraçado, fazendo luta com bruto encouraçado, ArmoredBrute Log Energy chão:20)
+EVENTO andar 66 (14j): MORREU (nível 29, perto de gnoll xamã, fazendo luta com gnoll xamã, RedShaman Log Energy chão:1)
+EVENTO andar 66 (14j): MORREU (nível 29, perto de Goblin, fazendo luta com Goblin, CustomMob Log Energy chão:1)
+EVENTO andar 66 (14j): PULOU O ANDAR (morreu 12 vezes aqui (último: Goblin)): vai para o próximo
+MAPA andar 66 (35x42) herói em 865
+###################################
+###################################
+###########......##################
+###########......##################
+###########......##################
+###########..#...##################
+###########......##################
+###########......##################
+###########......##################
+###################################
+##########.......##################
+##########.......##...#############
+###########?.....#..#.#############
+###########....####.......#########
+#########.....###########....######
+########......#####################
+########.......#############....###
+#########......#######....##.....##
+##########..##...#####....##.....##
+###########.##...#####.#..###....##
+###########.##...#.###....#########
+######################....####.####
+########???.?#####.################
+########???.?###....#####......####
+########??...###....#####@.....####
+########??.#.###....#####..<...####
+########??...###....#####......####
+#########################......####
+########?..?...##########.....#####
+########...?...####################
+########...?...#######....#########
+####.......?.>.######.....#########
+####......##...#????#.....#########
+####......##...#.???#.....#########
+#####.....###.##.???#.....#########
+#####.....######....#....##########
+####.......########################
+###.......#########################
+##....#############################
+###..##############################
+###################################
+###################################
+JOGADOR andar=66 nome=14j nivel=29 vida=160 turnos=547 mortos=13 dado=1659 tomado=508 mortes=12 itens=7 ouro=913 seg=19
+EVENTO andar 67 (14k): comeu banana
+EVENTO andar 67 (14k): bebeu Invisibilidade para fugir de Goblin
+EVENTO andar 67 (14k): MORREU (nível 30, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute Log Energy chão:1)
+EVENTO andar 67 (14k): MORREU (nível 30, perto de Gnoll Caçador, fazendo luta com Gnoll Caçador, Log Energy chão:0)
+JOGADOR andar=67 nome=14k nivel=30 vida=165 turnos=74 mortos=3 dado=420 tomado=98 mortes=2 itens=2 ouro=913 seg=2
+EVENTO andar 68 (14l): MORREU (nível 30, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute Log Energy chão:1)
+EVENTO andar 68 (14l): ABRIU porta trancada
+EVENTO andar 68 (14l): comeu salgado
+EVENTO andar 68 (14l): MORREU (nível 30, perto de gnoll xamã, fazendo luta com gnoll xamã, RedShaman Log Energy chão:1)
+EVENTO andar 68 (14l): PULOU O ANDAR (não achou a escada para 14m): vai para o próximo
+MAPA andar 68 (32x32) herói em 437
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+###.........................####
+###.........................####
+###.........................####
+###..................@......####
+################################
+#####..........#..........######
+#####..........#..........######
+#####..........#..........######
+##########.#####################
+##########.....Z.....###########
+##########.....<.....###########
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+JOGADOR andar=68 nome=14l nivel=30 vida=165 turnos=262 mortos=6 dado=661 tomado=117 mortes=2 itens=2 ouro=913 seg=8
+EVENTO andar 69 (14m): MORREU (nível 30, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm Log Energy ParalysisResist chão:1)
+JOGADOR andar=69 nome=14m nivel=30 vida=165 turnos=64 mortos=2 dado=229 tomado=47 mortes=1 itens=1 ouro=913 seg=2
+EVENTO andar 70 (14n): MORREU (nível 30, perto de espectro, fazendo pegar item, Wraith Wraith Wraith Wraith Log Energy chão:2)
+EVENTO andar 70 (14n): MORREU (nível 30, perto de espectro, fazendo luta com espectro, Wraith Wraith Wraith Wraith Log Energy chão:2)
+EVENTO andar 70 (14n): MORREU (nível 30, perto de espectro, fazendo luta com espectro, Wraith Wraith Wraith Wraith Log Energy chão:2)
+EVENTO andar 70 (14n): MORREU (nível 30, perto de espectro, fazendo luta com espectro, Wraith Log Energy chão:2)
+EVENTO andar 70 (14n): MORREU (nível 30, perto de espectro, fazendo luta com espectro, Wraith Wraith Wraith Log Energy chão:2)
+EVENTO andar 70 (14n): MORREU (nível 30, perto de espectro, fazendo luta com espectro, Wraith Wraith Log Energy chão:2)
+EVENTO andar 70 (14n): MORREU (nível 30, perto de espectro, fazendo luta com espectro, Wraith Wraith Log Energy chão:2)
+EVENTO andar 70 (14n): jogou poção da chama líquida em gnoll xamã
+EVENTO andar 70 (14n): MORREU (nível 30, perto de gnoll xamã, fazendo fugir do gás/fogo, RedShaman Log Energy Burning chão:20)
+EVENTO andar 70 (14n): comeu ração de suprimento
+EVENTO andar 70 (14n): bebeu poção da força
+EVENTO andar 70 (14n): MORREU (nível 30, perto de gnoll xamã, fazendo luta com gnoll xamã, Log Energy Hex RockArmor chão:1)
+EVENTO andar 70 (14n): leu pergaminho do acalento contra Quebra-Rochas
+EVENTO andar 70 (14n): MORREU (nível 30, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm Log Energy chão:29)
+EVENTO andar 70 (14n): MORREU (nível 30, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm Log Energy chão:14)
+EVENTO andar 70 (14n): MORREU (nível 30, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm Log Energy chão:14)
+EVENTO andar 70 (14n): PULOU O ANDAR (morreu 12 vezes aqui (último: Quebra-Rochas)): vai para o próximo
+MAPA andar 70 (42x36) herói em 1202
+##########################################
+##########################################
+########################....##############
+###################????#.....#......######
+###################....#.....#.????.#..###
+###################.#.?#.....#.?????#...##
+###################...?##....#.?????#...##
+###############.....???#######??????#.<.##
+#############...###????#.????########...##
+#############.#.########.????########..###
+#############...########.????#############
+####.......#..##########.????##.......####
+###........#############.????#..?.?...####
+###......?.#####.....###.????#..?..?..####
+####......######.....#########........####
+################.....#########........####
+####.###########.....####....#.?.?..?#####
+####..##########...?.#....################
+#####.###################.####.....#######
+#####.##########????#####.####.....#######
+#####..#.......?.....#....####.....#######
+########.>..........?####.####.....#######
+########.......?....?####....#.....#######
+########.......?....?#####################
+#########......????..#.........###########
+######################..........##########
+######################..........##########
+######################..........##########
+######################....@.....##########
+######################..........##########
+######################..........##########
+######################..........##########
+######################..........##########
+#######################........###########
+##########################################
+##########################################
+JOGADOR andar=70 nome=14n nivel=30 vida=165 turnos=235 mortos=19 dado=1376 tomado=519 mortes=12 itens=11 ouro=1216 seg=10
+EVENTO andar 71 (14o): MORREU (nível 30, perto de Goblin, fazendo luta com Goblin, CustomMob Log Energy chão:1)
+EVENTO andar 71 (14o): comeu ração de suprimento
+EVENTO andar 71 (14o): colocou o artefato rosa murcha
+EVENTO andar 71 (14o): MORREU (nível 31, perto de ninguém, fazendo pegar item, Sentry Log Energy roseRecharge RockArmor chão:14)
+EVENTO andar 71 (14o): MORREU (nível 31, perto de ninguém, fazendo explorar, Sentry Log Energy roseRecharge RockArmor chão:14)
+EVENTO andar 71 (14o): usou poção da pressa contra gnoll xamã
+JOGADOR andar=71 nome=14o nivel=31 vida=170 turnos=245 mortos=12 dado=1208 tomado=176 mortes=3 itens=11 ouro=1216 seg=7
+EVENTO andar 72 (14p): comeu ração
+EVENTO andar 72 (14p): MORREU (nível 31, perto de gnoll xamã, fazendo luta com gnoll xamã, RedShaman Log Energy roseRecharge chão:1)
+EVENTO andar 72 (14p): MORREU (nível 31, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm CustomMob Log Energy roseRecharge chão:1)
+EVENTO andar 72 (14p): MORREU (nível 31, perto de gnoll xamã, fazendo luta com gnoll xamã, RedShaman Log Energy roseRecharge RockArmor chão:2)
+EVENTO andar 72 (14p): MORREU (nível 31, perto de espectro, fazendo luta com espectro, Wraith Wraith Wraith Log Energy roseRecharge chão:2)
+EVENTO andar 72 (14p): MORREU (nível 31, perto de espectro, fazendo luta com espectro, Wraith Log Energy roseRecharge chão:2)
+EVENTO andar 72 (14p): MORREU (nível 31, perto de Homem-Lagarto, fazendo luta com Homem-Lagarto, Log Energy roseRecharge chão:2)
+EVENTO andar 72 (14p): ABRIU porta trancada
+EVENTO andar 72 (14p): comeu salgado
+EVENTO andar 72 (14p): usou pergaminho da retribuição contra Homem-Morcego
+EVENTO andar 72 (14p): MORREU (nível 31, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute Log Energy roseRecharge chão:2)
+EVENTO andar 72 (14p): MORREU (nível 31, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Log Energy roseRecharge chão:14)
+EVENTO andar 72 (14p): MORREU (nível 31, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Log Energy roseRecharge chão:14)
+EVENTO andar 72 (14p): MORREU (nível 31, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Log Energy roseRecharge chão:14)
+EVENTO andar 72 (14p): MORREU (nível 31, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Log Energy roseRecharge chão:14)
+EVENTO andar 72 (14p): MORREU (nível 31, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Log Energy roseRecharge chão:14)
+EVENTO andar 72 (14p): PULOU O ANDAR (morreu 12 vezes aqui (último: piranha gigante)): vai para o próximo
+MAPA andar 72 (33x47) herói em 579
+#################################
+#################################
+################....#############
+###############......############
+###############......############
+###############....<.############
+###############......############
+###############......#..#########
+###############.....###....######
+##########################.######
+#############...#################
+#############.###......##.....###
+#################......#.....??##
+#############.###......#?..?.?.##
+############...##......#.???...##
+############...##......#???....##
+############...##......#?......##
+############...##.@....#?.?...###
+#############..##################
+#############......#####.########
+############........###..########
+####....###......######.#########
+###......##....########.#########
+##...??...#....######...#########
+##..????..####.###..#.??#########
+##...??...####...#..#############
+###......#####......#############
+####....######......#..????######
+##############....###?....?######
+#####....???......###?....?######
+#####?.#.???......###?....?######
+#####?....??......###?....?######
+#########.?#......###??????######
+#########.?#.>....###############
+#########?.#......###############
+#########?.#.....################
+#########?.######################
+#########?...####################
+#########??#...##################
+#########??#.#.##################
+#########??#...##################
+#########..#.####################
+#######....######################
+#######....######################
+########..#######################
+#################################
+#################################
+JOGADOR andar=72 nome=14p nivel=31 vida=170 turnos=459 mortos=22 dado=2100 tomado=548 mortes=12 itens=13 ouro=1216 seg=17
+EVENTO andar 73 (14q): PULOU O ANDAR (não achou a escada para 14r): vai para o próximo
+MAPA andar 73 (32x32) herói em 310
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+##############.#################
+##############....##############
+#############.........@....#####
+#######....................#####
+######.....................#####
+#####................##....#####
+#####...............####...#####
+#####..............#####...#####
+#####.............#######.######
+####Z...........################
+####...........#################
+####..........#######...########
+#####..........####.....########
+#####....................#######
+#####......................#####
+#####...............###....#####
+######....####.....#####..<#####
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+JOGADOR andar=73 nome=14q nivel=31 vida=170 turnos=66 mortos=5 dado=476 tomado=22 mortes=0 itens=3 ouro=1216 seg=2
+EVENTO andar 74 (14r): MORREU (nível 31, perto de Tarântula, fazendo luta com Tarântula, StormShaman CustomMob Log Energy roseRecharge chão:6)
+EVENTO andar 74 (14r): MORREU (nível 31, perto de Xamã da Tempestade, fazendo luta com aranha da caverna, Spinner StormShaman CustomMob Log Energy roseRecharge chão:6)
+EVENTO andar 74 (14r): MORREU (nível 31, perto de Tarântula, fazendo luta com Xamã da Tempestade, CustomMob Log Energy roseRecharge chão:6)
+EVENTO andar 74 (14r): MORREU (nível 31, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm Log Energy roseRecharge chão:14)
+EVENTO andar 74 (14r): melhorou Foice Pequena para +10
+EVENTO andar 74 (14r): bebeu Poção de Cura com 40/170 contra Garimpeiro
+EVENTO andar 74 (14r): comeu ração de suprimento
+EVENTO andar 74 (14r): ABRIU porta trancada
+EVENTO andar 74 (14r): jogou poção gélida em Quebra-Rochas
+EVENTO andar 74 (14r): desmontou itens: +43 fragmentos (tem 43)
+EVENTO andar 74 (14r): FORJOU Foice Pequena para Raro
+EVENTO andar 74 (14r): FORJOU armadura de couro para Raro
+EVENTO andar 74 (14r): MORREU (nível 32, perto de aranha da caverna, fazendo luta com aranha da caverna, Mimic Spinner CustomMob Log Energy roseRecharge chão:6)
+EVENTO andar 74 (14r): MORREU (nível 32, perto de aranha da caverna, fazendo luta com aranha da caverna, Mimic Spinner CustomMob Log Energy roseRecharge chão:6)
+EVENTO andar 74 (14r): comeu carne misteriosa
+EVENTO andar 74 (14r): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 74 (14r): mochila (22/41): PlateArmor WandOfLivingEarth PotionOfLevitation PotionOfPurity PotionOfMindVision ScrollOfRage ScrollOfRecharging ScrollOfRemoveCurse ScrollOfIdentify Ankh Ankh Ankh Ankh Stylus Torch PowerShortcut PowerShortcut PowerShortcut Fragments Recycle Waterskin VelvetPouch(17) fome=450
+EVENTO andar 74 (14r): comeu ração
+EVENTO andar 74 (14r): MORREU (nível 32, perto de Tarântula, fazendo luta com Tarântula, CustomMob Log Energy roseRecharge chão:14)
+JOGADOR andar=74 nome=14r nivel=32 vida=175 turnos=724 mortos=23 dado=3021 tomado=525 mortes=7 itens=12 ouro=1735 seg=24
+EVENTO andar 75 (14s): comprou ração por 450
+EVENTO andar 75 (14s): comprou ração por 450
+EVENTO andar 75 (14s): comprou bolo verde por 450
+EVENTO andar 75 (14s): comeu ração
+EVENTO andar 75 (14s): MORREU (nível 32, perto de Tarântula, fazendo luta com Tarântula, CustomMob Log Energy roseRecharge chão:2)
+EVENTO andar 75 (14s): MORREU (nível 32, perto de Xamã da Tempestade, fazendo luta com Xamã da Tempestade, Log Energy roseRecharge chão:14)
+EVENTO andar 75 (14s): MORREU (nível 32, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm Log Energy roseRecharge chão:20)
+EVENTO andar 75 (14s): MORREU (nível 32, perto de Vampiro, fazendo luta com Vampiro, CustomMob Log Energy roseRecharge chão:1)
+EVENTO andar 75 (14s): MORREU (nível 32, perto de Tarântula, fazendo luta com Tarântula, CustomMob Log Energy roseRecharge chão:1)
+EVENTO andar 75 (14s): MORREU (nível 32, perto de aranha da caverna, fazendo luta com aranha da caverna, Spinner Log Energy roseRecharge chão:1)
+EVENTO andar 75 (14s): jogou poção gélida em aranha da caverna
+EVENTO andar 75 (14s): comeu ração
+EVENTO andar 75 (14s): MORREU (nível 32, perto de espectro, fazendo luta com espectro, Wraith Log Energy roseRecharge chão:1)
+EVENTO andar 75 (14s): ABRIU porta trancada
+EVENTO andar 75 (14s): MORREU (nível 33, perto de aranha da caverna, fazendo luta com aranha da caverna, Log Energy roseRecharge chão:1)
+EVENTO andar 75 (14s): MORREU (nível 33, perto de Tarântula, fazendo luta com Tarântula, CustomMob Log Energy roseRecharge chão:1)
+EVENTO andar 75 (14s): MORREU (nível 33, perto de gnoll xamã, fazendo luta com gnoll xamã, Log Energy roseRecharge chão:1)
+EVENTO andar 75 (14s): comeu bolo verde
+EVENTO andar 75 (14s): MORREU (nível 33, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm Log Energy roseRecharge chão:6)
+EVENTO andar 75 (14s): MORREU (nível 33, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm CustomMob Log Energy roseRecharge chão:1)
+EVENTO andar 75 (14s): PULOU O ANDAR (morreu 12 vezes aqui (último: Quebra-Rochas)): vai para o próximo
+MAPA andar 75 (40x65) herói em 1503
+########################################
+########################################
+########################################
+########################################
+#################......#.......#########
+#################.###.##.......#########
+#################.###.##.......#########
+#########....####.###.##.......#########
+########.....#....###.##......##########
+########.....####.###.##################
+########...<.####.....##################
+########....########...#################
+####################.#.#################
+###########.########....################
+#########...####...#.##.################
+#########.#.###....#####################
+#########...###....####.################
+###########.###...#####...##############
+###############...#####..###############
+#######...........######.###############
+######............######################
+######............######.###############
+######............######.###############
+######............#####..###############
+######............#####.################
+######............#####.################
+######............######################
+######...............##.################
+######.......######....?################
+######.......######....#################
+#####..........####....#################
+####...??????...###...##################
+###...????????...##...##################
+##...??????????...###....#####...?...###
+##..?????????????.###........#...?...###
+##..????????????..##.?.......#...?...###
+##..????????????..##.........#...?...###
+##...??????????...##...@.....#...?...###
+###...????????...###.#......############
+####...??????...#########...############
+#####..........####..####.....##########
+#######......############.....##########
+###################....##..?>.#.????####
+###################.....#.....#.????####
+###################.....#.....#.????####
+###################.....#.....#...??####
+###################.....#########.######
+###################.....#.#.####?.????##
+###################?????#.#.####?.#???##
+###################.....#.#.####?...??##
+###################.....#...#####...#?##
+###################.....#.#.####?...??##
+####################....#......#??#???##
+#########################.####.#########
+#########################.####.#########
+########################################
+####################......#....#########
+####################......#....#########
+####################......#....#########
+####################......#..#.#########
+####################......#....#########
+###########################....#########
+###########################....#########
+########################################
+########################################
+JOGADOR andar=75 nome=14s nivel=33 vida=180 turnos=824 mortos=28 dado=3790 tomado=608 mortes=12 itens=12 ouro=896 seg=26
+EVENTO andar 76 (14t): MORREU (nível 33, perto de Tarântula, fazendo luta com Tarântula, CustomMob Log Energy roseRecharge Roots chão:1)
+EVENTO andar 76 (14t): MORREU (nível 33, perto de Tarântula, fazendo luta com aranha da caverna, CustomMob Log Energy roseRecharge chão:1)
+EVENTO andar 76 (14t): MORREU (nível 33, perto de ninguém, fazendo pegar item, gás:ToxicGas Log Energy roseRecharge chão:1)
+EVENTO andar 76 (14t): comeu ração
+EVENTO andar 76 (14t): MORREU (nível 33, perto de ninguém, fazendo pegar item, gás:ToxicGas Log Energy roseRecharge chão:1)
+EVENTO andar 76 (14t): MORREU (nível 33, perto de ninguém, fazendo pegar item, gás:ToxicGas Log Energy roseRecharge chão:1)
+EVENTO andar 76 (14t): MORREU (nível 33, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm Log Energy roseRecharge chão:29)
+EVENTO andar 76 (14t): MORREU (nível 33, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm Log Energy roseRecharge chão:29)
+EVENTO andar 76 (14t): MORREU (nível 33, perto de ninguém, fazendo pegar item, gás:ToxicGas Log Energy roseRecharge chão:1)
+EVENTO andar 76 (14t): MORREU (nível 33, perto de ninguém, fazendo pegar item, gás:ToxicGas Log Energy roseRecharge chão:1)
+EVENTO andar 76 (14t): MORREU (nível 33, perto de ninguém, fazendo pegar item, gás:ToxicGas Log Energy roseRecharge chão:1)
+EVENTO andar 76 (14t): MORREU (nível 33, perto de ninguém, fazendo pegar item, gás:ToxicGas Log Energy roseRecharge chão:1)
+EVENTO andar 76 (14t): MORREU (nível 33, perto de ninguém, fazendo pegar item, gás:ToxicGas Log Energy roseRecharge chão:1)
+EVENTO andar 76 (14t): PULOU O ANDAR (morreu 12 vezes aqui (último: algo que não via)): vai para o próximo
+MAPA andar 76 (40x39) herói em 541
+########################################
+########################################
+#############################.....??.###
+############################..........##
+######################...........??...##
+#####################....>.....???....##
+#####################..........???....##
+#####################.........????.??.##
+###############???..#.....##?.?....???##
+###############???.?########?........?##
+############.......?#.....###........###
+##########...##?.#.?#.....##############
+##########.#.##?...?#.....#####...?#####
+########.....##??...#@.#..#####.#.?#####
+#####################.....#####...?#####
+########.####.....###.....#####.???#####
+###......####.....###.....#####.########
+###......###..??..#############.########
+###......###..???.##########....########
+###......###..??..###?????##.###########
+###......####.....###?????##.###########
+###......####.....###???.....###########
+#############...#####?...?##############
+###??...........#...#?.#.?##############
+##.???..........#...#?...?##############
+##..............#...#?.???##############
+##...???........#.<.#..???##############
+##...????????.??##.#####################
+##....???????.??########################
+##.??.???????.??########################
+##???.?????.....########################
+##???.?????.....########################
+##?......???....########################
+##..............########################
+##........???...########################
+##.........???..########################
+###........???.#########################
+########################################
+########################################
+JOGADOR andar=76 nome=14t nivel=33 vida=180 turnos=438 mortos=7 dado=950 tomado=582 mortes=12 itens=4 ouro=896 seg=13
+EVENTO andar 77 (14u): comeu carne misteriosa
+EVENTO andar 77 (14u): MORREU (nível 33, perto de ninguém, fazendo explorar, Log Energy roseRecharge chão:2)
+EVENTO andar 77 (14u): ABRIU porta trancada
+EVENTO andar 77 (14u): MORREU (nível 33, perto de espectro, fazendo luta com espectro, Wraith Wraith Wraith Wraith Log Energy roseRecharge chão:20)
+EVENTO andar 77 (14u): MORREU (nível 33, perto de espectro, fazendo luta com espectro, Wraith Wraith Wraith Log Energy roseRecharge chão:20)
+EVENTO andar 77 (14u): MORREU (nível 33, perto de espectro, fazendo luta com espectro, Wraith Log Energy roseRecharge chão:20)
+EVENTO andar 77 (14u): MORREU (nível 33, perto de aranha da caverna, fazendo luta com aranha da caverna, Spinner gás:MudPuddle Log Energy roseRecharge chão:29)
+EVENTO andar 77 (14u): comeu salgado
+EVENTO andar 77 (14u): MORREU (nível 33, perto de Tarântula, fazendo luta com Tarântula, CustomMob Log Energy roseRecharge chão:20)
+EVENTO andar 77 (14u): MORREU (nível 33, perto de aranha da caverna, fazendo luta com aranha da caverna, Spinner Log Energy roseRecharge chão:2)
+EVENTO andar 77 (14u): MORREU (nível 33, perto de Tarântula, fazendo luta com Tarântula, CustomMob Spinner Log Energy roseRecharge chão:2)
+EVENTO andar 77 (14u): MORREU (nível 33, perto de Tarântula, fazendo luta com Tarântula, CustomMob Spinner Log Energy roseRecharge chão:2)
+EVENTO andar 77 (14u): MORREU (nível 33, perto de Tarântula, fazendo luta com Tarântula, CustomMob Spinner Log Energy roseRecharge chão:2)
+EVENTO andar 77 (14u): bebeu Poção de Cura com 48/180 contra Garimpeiro
+JOGADOR andar=77 nome=14u nivel=34 vida=185 turnos=511 mortos=21 dado=2355 tomado=510 mortes=10 itens=8 ouro=2016 seg=16
+EVENTO andar 78 (15): MORREU (nível 34, perto de bruto encouraçado, fazendo luta com bruto encouraçado, ArmoredBrute Log Energy roseRecharge chão:1)
+EVENTO andar 78 (15): PULOU O ANDAR (não achou a escada para 16): vai para o próximo
+MAPA andar 78 (32x32) herói em 711
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+####<....#..................####
+####.Z...#..................####
+####.....#..................####
+####........................####
+######.###..........#.......####
+######.############.#.......####
+######.####.......#.#####.######
+######............#.....#.######
+######.####.......#####.#.######
+######.####.............#.######
+######.#####.###########.#######
+######...................#######
+######.####..............#######
+######.####......#....#..#######
+######.####..#...........#######
+######.@..#..............#######
+###########..............#######
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+JOGADOR andar=78 nome=15 nivel=34 vida=185 turnos=102 mortos=5 dado=680 tomado=201 mortes=1 itens=1 ouro=2016 seg=3
+JOGADOR resultado=concluida (fim do trecho)
+JOGADOR andar=79 nome=16 nivel=34 vida=185 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=2016 seg=0
+JOGADOR fim (fim do trecho) DRUID andar=79 nivel=34 mortes=177 primeira_morte_andar=54 faltou_comida=1 missoes=3/5 gastou=2700 vendeu=0 runa=0 desmontou=17 forjou=2 poderes={} alquimia={} sem_tempo={luta com Vampiro=1; luta com aranha da caverna=12; luta com Homem-Lagarto=1; pegar item=4; luta com gnoll xamã=102; fugir do gás/fogo=1; luta com Tarântula=5; luta com Gnoll Bruto=1; ir ao caldeirão=27; pisar no capim (sementes)=2; descer=62; luta com Morcego Vampiro=2; luta com Garimpeiro=4; luta com Goblin=2} portas=12 sementes=48 erros_do_robo=0 minutos=5 build=Foice Pequena +10 | armadura de couro +9
+AVISO erros registrados no teste: 0
+FIM

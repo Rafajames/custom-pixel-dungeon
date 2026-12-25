@@ -1,23 +1,39 @@
-RODADA INCOMPLETA: 0 de 11 partidas concluídas
+RODADA COMPLETA: 11 de 11 partidas concluídas
 
-- Besteiro: a máquina não entregou resultado (sem registro da partida)
-- Clérigo: a máquina não entregou resultado (sem registro da partida)
-- Druida: a máquina não entregou resultado (sem registro da partida)
-- Duelista: a máquina não entregou resultado (sem registro da partida)
-- Lutador: a máquina não entregou resultado (sem registro da partida)
-- Caçadora: a máquina não entregou resultado (sem registro da partida)
-- Mago: a máquina não entregou resultado (sem registro da partida)
-- Ladino: a máquina não entregou resultado (sem registro da partida)
-- Espectral: a máquina não entregou resultado (sem registro da partida)
-- Invocador: a máquina não entregou resultado (sem registro da partida)
-- Guerreiro: a máquina não entregou resultado (sem registro da partida)
-
-Os números das partidas que não terminaram bem não servem para medir equilíbrio.
+- Besteiro: partida concluída (tempo acabou)
+- Clérigo: partida concluída (fim do trecho)
+- Druida: partida concluída (fim do trecho)
+- Duelista: partida concluída (fim do trecho)
+- Lutador: partida concluída (fim do trecho)
+- Caçadora: partida concluída (fim do trecho)
+- Mago: partida concluída (fim do trecho)
+- Ladino: partida concluída (fim do trecho)
+- Espectral: partida concluída (fim do trecho)
+- Invocador: partida concluída (fim do trecho)
+- Guerreiro: partida concluída (fim do trecho)
 
 Jogador de testes: um personagem por linha
 
 personagem   andar nível mortes sem comida 1a morte  pulou mortos dano dado  tomado itens
-DRUID           24    15     41          1        2      6    366      7718    1384   223
-DUELIST          1     1      0          0        -      0      0         0       0     0
-FIGHTER          8     7     21          0        2      2     98      1591     511    77
-MAGE             2     1     12          0        2      0      1        27      79     1
+ARCHER          63    28     73         24       53      1    113     12609    3923    19
+CLERIC          79    33    215          1       53      3    282     33765   10640   128
+DRUID           79    34    177          1       54      6    314     34298    9582   158
+DUELIST         79    33    207          3       53      2    297     35426   10169   147
+FIGHTER         79    34     55          0       54      6    340     37898    4499   165
+HUNTRESS        79    31    182         24       54      5    163     20521    8509    49
+MAGE            79    34    110          6       54      5    367     42911    7563   206
+ROGUE           79    33    182          3       53      6    238     26638    8544    97
+SPECTRAL        79    34     30         16       55      6    420     45860    6709   231
+SUMMONER        79    34     19          9       63      5    345     39487    5911   132
+WARRIOR         79    34    107         16       53      3    401     44785    7611   175
+JOGADOR fim (tempo acabou) ARCHER andar=63 nivel=28 mortes=73 primeira_morte_andar=53 faltou_comida=24 missoes=2/5 gastou=450 vendeu=0 runa=0 desmontou=0 forjou=0 poderes={Tiro Perfurante=25} alquimia={} sem_tempo={luta com Vampiro=702; luta com Homem-Lagarto=120; luta com aranha da caverna=23; ir à loja=59; pegar item=10; explorar=6; luta com Homem-Morcego=347; luta com Gnoll Bruto=1590; luta com Quebra-Rochas=537; luta com Torreta Mágica=1510; descer=31; luta com Xamã da Tempestade=5; luta com Morcego Vampiro=129; luta com estátua animada=520; ir à bancada=26; luta com piranha gigante=1; luta com DM-200=1897; luta com Garimpeiro=745} portas=1 sementes=1 erros_do_robo=0 minutos=15 build=Adaga de Caça +9 | armadura de couro +8
+JOGADOR fim (fim do trecho) CLERIC andar=79 nivel=33 mortes=215 primeira_morte_andar=53 faltou_comida=1 missoes=5/5 gastou=2700 vendeu=0 runa=0 desmontou=14 forjou=2 poderes={} alquimia={} sem_tempo={luta com Vampiro=1; luta com aranha da caverna=10; pegar item=5; explorar=1; luta com gnoll xamã=56; luta com Tarântula=1; luta com Matriarca das Teias=3; luta com Quebra-Rochas=4; luta com DM-300=1; explorar o povoado=1; descer=60; luta com Morcego Vampiro=1; luta com DM-200=1; luta com Garimpeiro=1} portas=16 sementes=4 erros_do_robo=0 minutos=2 build=Maça +8 | armadura de couro +8
+JOGADOR fim (fim do trecho) DRUID andar=79 nivel=34 mortes=177 primeira_morte_andar=54 faltou_comida=1 missoes=3/5 gastou=2700 vendeu=0 runa=0 desmontou=17 forjou=2 poderes={} alquimia={} sem_tempo={luta com Vampiro=1; luta com aranha da caverna=12; luta com Homem-Lagarto=1; pegar item=4; luta com gnoll xamã=102; fugir do gás/fogo=1; luta com Tarântula=5; luta com Gnoll Bruto=1; ir ao caldeirão=27; pisar no capim (sementes)=2; descer=62; luta com Morcego Vampiro=2; luta com Garimpeiro=4; luta com Goblin=2} portas=12 sementes=48 erros_do_robo=0 minutos=5 build=Foice Pequena +10 | armadura de couro +9
+JOGADOR fim (fim do trecho) DUELIST andar=79 nivel=33 mortes=207 primeira_morte_andar=53 faltou_comida=3 missoes=4/5 gastou=4500 vendeu=0 runa=0 desmontou=14 forjou=3 poderes={} alquimia={} sem_tempo={luta com Vampiro=3; luta com aranha da caverna=6; luta com Homem-Lagarto=1; pegar item=1; explorar=1; luta com gnoll xamã=61; fugir do gás/fogo=10; luta com Tarântula=3; luta com Matriarca das Teias=4; luta com Quebra-Rochas=1; ir ao caldeirão=52; descanso=1; abrir porta trancada=1; pisar no capim (sementes)=7; luta com Garimpeiro=1} portas=21 sementes=4 erros_do_robo=0 minutos=5 build=florete de deslocamento +9 | armadura de couro volumosa +9
+JOGADOR fim (fim do trecho) FIGHTER andar=79 nivel=34 mortes=55 primeira_morte_andar=54 faltou_comida=0 missoes=5/5 gastou=8250 vendeu=0 runa=0 desmontou=21 forjou=3 poderes={Contra-Ataque=93; Punho de Fogo=398} alquimia={} sem_tempo={luta com Vampiro=1; luta com aranha da caverna=5; luta com Homem-Lagarto=2; pegar item=4; explorar=1; luta com gnoll xamã=56; fugir do gás/fogo=1; luta com Tarântula=2; luta com Matriarca das Teias=1; luta com Homem-Morcego=5; luta com Gnoll Bruto=2; luta com Quebra-Rochas=4; descer=90; luta com Morcego Vampiro=1} portas=15 sementes=0 erros_do_robo=0 minutos=4 build=Luvas de Combate +12 | armadura de couro +11
+JOGADOR fim (fim do trecho) HUNTRESS andar=79 nivel=31 mortes=182 primeira_morte_andar=54 faltou_comida=24 missoes=2/3 gastou=1800 vendeu=0 runa=0 desmontou=0 forjou=0 poderes={} alquimia={} sem_tempo={luta com Vampiro=1; luta com aranha da caverna=1504; pegar item=5; explorar=1; fugir do gás/fogo=1; luta com gnoll xamã=168; luta com Homem-Morcego=191; luta com Gnoll Bruto=1; luta com Quebra-Rochas=1500; descer=100; luta com Morcego Vampiro=1483; ir à bancada=54; luta com piranha gigante=141; luta com DM-200=71; luta com Goblin=1362} portas=5 sementes=2 erros_do_robo=0 minutos=9 build=luvas cravejadas +8 | armadura de couro +8
+JOGADOR fim (fim do trecho) MAGE andar=79 nivel=34 mortes=110 primeira_morte_andar=54 faltou_comida=6 missoes=4/5 gastou=4125 vendeu=0 runa=0 desmontou=7 forjou=2 poderes={} alquimia={} sem_tempo={luta com aranha da caverna=12; luta com Homem-Lagarto=7; pegar item=15; luta com Gnoll Caçador=665; explorar=5; luta com gnoll xamã=4; fugir do gás/fogo=2; luta com Tarântula=1; luta com Matriarca das Teias=2; luta com Pilar de cristal=6; luta com Homem-Morcego=7; luta com Gnoll Bruto=11; luta com Quebra-Rochas=42; luta com Torreta Mágica=233; pisar no capim (sementes)=1; descer=100; luta com Morcego Vampiro=27; luta com piranha gigante=1; luta com Goblin=18} portas=17 sementes=20 erros_do_robo=0 minutos=3 build=cajado do míssil mágico +11 | armadura de couro +10
+JOGADOR fim (fim do trecho) ROGUE andar=79 nivel=33 mortes=182 primeira_morte_andar=53 faltou_comida=3 missoes=4/5 gastou=3150 vendeu=0 runa=0 desmontou=8 forjou=2 poderes={} alquimia={} sem_tempo={luta com aranha da caverna=6; pegar item=2; explorar=3; luta com Gnoll Caçador=1; fugir do gás/fogo=2; luta com Matriarca das Teias=6; descer=100; luta com Morcego Vampiro=1; luta com Quebra-Rochas=1; luta com DM-200=1473; luta com Garimpeiro=66} portas=12 sementes=1 erros_do_robo=0 minutos=5 build=adaga +11 | armadura de couro +10
+JOGADOR fim (fim do trecho) SPECTRAL andar=79 nivel=34 mortes=30 primeira_morte_andar=55 faltou_comida=16 missoes=3/5 gastou=9975 vendeu=0 runa=0 desmontou=13 forjou=4 poderes={Passo Sombra=2108} alquimia={} sem_tempo={luta com Vampiro=1; luta com aranha da caverna=15; luta com Homem-Lagarto=6; pegar item=10; explorar=5; fugir do gás/fogo=9; luta com gnoll xamã=6; luta com Tarântula=207; luta com Matriarca das Teias=1; luta com Gnoll Bruto=8; luta com Quebra-Rochas=11; ir ao caldeirão=53; pisar no capim (sementes)=3; descer=91; luta com Xamã da Tempestade=5; luta com Morcego Vampiro=368; luta com DM-200=1; luta com Garimpeiro=33} portas=20 sementes=5 erros_do_robo=0 minutos=4 build=Katana de Gelo +12 | armadura de couro metabolizante +11
+JOGADOR fim (fim do trecho) SUMMONER andar=79 nivel=34 mortes=19 primeira_morte_andar=63 faltou_comida=9 missoes=4/5 gastou=3675 vendeu=0 runa=0 desmontou=15 forjou=2 poderes={Erguer Mortos=93; Onda de Impacto=61; Dreno=348; Cavaleiro de Osso=1; Invocar Aliado=82} alquimia={} sem_tempo={luta com aranha da caverna=38; explorar=15; luta com Gnoll Caçador=640; fugir do gás/fogo=21; luta com Matriarca das Teias=125; luta com Gnoll Bruto=388; luta com Quebra-Rochas=81; luta com bruto encouraçado=1; falar com Eithne; the Smith=1; luta com piranha fantasma=8; ir ao caldeirão=54; luta com DM-300=15; descer=118; luta com DM-200=122; luta com Vampiro=12; luta com Homem-Lagarto=26; pegar item=20; luta com gnoll xamã=2; luta com Tarântula=2; luta com Homem-Morcego=8; abrir porta trancada=1; pisar no capim (sementes)=21; luta com Xamã da Tempestade=2; luta com Morcego Vampiro=12; luta com Garimpeiro=2; luta com Goblin=289} portas=18 sementes=6 erros_do_robo=0 minutos=5 build=cajado do míssil mágico +11 | armadura de couro de deslocamento +11
+JOGADOR fim (fim do trecho) WARRIOR andar=79 nivel=34 mortes=107 primeira_morte_andar=53 faltou_comida=16 missoes=5/5 gastou=7725 vendeu=0 runa=0 desmontou=28 forjou=4 poderes={} alquimia={} sem_tempo={luta com espectro=2; luta com aranha da caverna=9; luta com Homem-Lagarto=1; pegar item=4; explorar=2; fugir do gás/fogo=1; luta com gnoll xamã=118; luta com Matriarca das Teias=8; luta com Gnoll Bruto=2; luta com Quebra-Rochas=2; explorar o povoado=1; descer=31; luta com Morcego Vampiro=2; luta com DM-200=10} portas=31 sementes=2 erros_do_robo=0 minutos=3 build=espada curta desgastada +11 | armadura de couro +11
