@@ -215,6 +215,9 @@ public class AscensionChallenge extends Buff {
 	private float damageInc = 0;
 
 	public void onLevelSwitch(){
+		//povoado tem profundidade 0: contava como o topo da subida, e a maldição não crescia mais dali para cima
+		if (com.qsr.customspd.james.Towns.isTown(Dungeon.levelName)) return;
+
 		if (Dungeon.depth < Statistics.highestAscent){
 			Statistics.highestAscent = Dungeon.depth;
 			justAscended = true;

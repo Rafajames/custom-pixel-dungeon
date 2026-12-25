@@ -39,6 +39,7 @@ import com.qsr.customspd.james.SoulLink;
 import com.qsr.customspd.plants.Firebloom;
 import com.qsr.customspd.scenes.GameScene;
 import com.qsr.customspd.scenes.InterlevelScene;
+import com.qsr.customspd.ui.ActionIndicator;
 import com.watabou.noosa.Game;
 import com.watabou.noosa.Gizmo;
 import com.watabou.utils.PathFinder;
@@ -79,6 +80,7 @@ class ReopenCheck {
 			if (step == 0 && free && frames > 5) {
 				setUp(Dungeon.hero);
 				before = picture(Dungeon.hero);
+				ActionIndicator.action = Dungeon.hero.buff(BearTrap.class);
 				Dungeon.saveAll();
 				old = Dungeon.hero;
 				Dungeon.hero = null;
@@ -90,6 +92,8 @@ class ReopenCheck {
 				frames = 0;
 			} else if (step == 1 && free && Dungeon.hero != old) {
 				compare("salvar e abrir", picture(Dungeon.hero));
+				ActionIndicator.Action button = ActionIndicator.action;
+				if (button instanceof Buff && ((Buff) button).target != Dungeon.hero) AutoTest.log("FALHA salvar e abrir: o botão de ação ficou com o herói de antes");
 				//a tela é refeita no meio de um especial
 				using().set(null, Dungeon.hero);
 				Game.resetScene();

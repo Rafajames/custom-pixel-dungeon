@@ -6,8 +6,25 @@ import com.qsr.customspd.actors.Char;
 import com.watabou.utils.PathFinder;
 
 import java.util.ArrayList;
+import java.util.Collection;
+import java.util.ConcurrentModificationException;
 
 public class Hit {
+
+	/** cópia de uma lista que a linha dos turnos pode mudar enquanto a da tela lê; se mudar no meio da cópia, copia de novo */
+	static <T> ArrayList<T> copy(Collection<T> live){
+		ArrayList<T> out = new ArrayList<>();
+		for (int i = 0; i < 100; i++){
+			out.clear();
+			try {
+				for (T t : live) if (t != null) out.add(t);
+				return out;
+			} catch (ConcurrentModificationException e) {
+				//mudou agora: tenta de novo
+			}
+		}
+		return out;
+	}
 
 	/** inimigos vivos a até radius casas da posição, sem contar o herói e aliados */
 	public static ArrayList<Char> enemiesNear(int cell, int radius){

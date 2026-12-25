@@ -15,7 +15,7 @@ public class Ambient extends Gizmo {
 
 	private int detect() {
 		if (Dungeon.level == null) return -1;
-		for (Blob b : Dungeon.level.blobs.values()) {
+		for (Blob b : Hit.copy(Dungeon.level.blobs.values())) {
 			if (b.volume <= 0) continue;
 			if (b instanceof Hazards.Ice) return 0;
 			if (b instanceof Hazards.FireVent) return 1;

@@ -1074,6 +1074,15 @@ public class AutoTest {
 		boolean out = Dungeon.level.passable[hero.pos];
 		Cheats.set(0, true);
 		log((safe && out ? "OK" : "FALHA") + " espectro protegido=" + safe + " saiu-da-parede=" + out);
+		//com vida infinita a pancada não fere, mas quebra o gelo; mochila vazia, para o frio não estourar uma poção
+		ArrayList<Item> bag = new ArrayList<>(hero.belongings.backpack.items);
+		hero.belongings.backpack.items.clear();
+		com.qsr.customspd.actors.buffs.Buff.affect(hero, com.qsr.customspd.actors.buffs.Frost.class, 10f);
+		boolean frozen = hero.paralysed > 0;
+		hero.damage(5, new Object());
+		boolean free = hero.buff(com.qsr.customspd.actors.buffs.Frost.class) == null && hero.paralysed == 0;
+		hero.belongings.backpack.items.addAll(bag);
+		log((frozen && free && hero.HP == hero.HT ? "OK" : "FALHA") + " gelo com vida infinita: congelou=" + frozen + " a pancada soltou=" + free);
 	}
 
 	/** nível 50: os pontos de talento precisam dar para encher todas as linhas */

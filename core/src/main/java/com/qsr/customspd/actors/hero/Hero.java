@@ -1508,7 +1508,12 @@ public class Hero extends Char {
 	
 	@Override
 	public void damage( int dmg, Object src ) {
-		if (com.qsr.customspd.james.Cheats.god() || com.qsr.customspd.james.Phasing.on(this)) return;
+		if (com.qsr.customspd.james.Phasing.on(this)) return;
+		if (com.qsr.customspd.james.Cheats.god()) {
+			//sem dano, mas a pancada ainda quebra o gelo: um Elemental de Gelo na água prendia o herói para sempre
+			Buff.detach(this, com.qsr.customspd.actors.buffs.Frost.class);
+			return;
+		}
 
 		if (buff(TimekeepersHourglass.timeStasis.class) != null)
 			return;

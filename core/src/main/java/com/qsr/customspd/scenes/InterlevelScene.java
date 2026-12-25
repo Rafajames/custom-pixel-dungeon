@@ -391,6 +391,10 @@ public class InterlevelScene extends PixelScene {
 					} );
 					thread = null;
 					error = null;
+				} else if (thread != null && !thread.isAlive()) {
+					//it may end right when the fade in does: it still saw FADE_IN, we still saw it alive, and nobody would leave this phase
+					phase = Phase.FADE_OUT;
+					timeLeft = fadeTime;
 				} else if (thread != null && (int)waitingTime == 10){
 					waitingTime = 11f;
 					String s = "";
@@ -572,6 +576,9 @@ public class InterlevelScene extends PixelScene {
 			} while (level.traps.get(Dungeon.hero.pos) != null
 				|| (level.plants.get(Dungeon.hero.pos) != null && tries < 500)
 				|| level.trueDistance(invPos, Dungeon.hero.pos) <= 30 - (tries/10));
+
+			//some floors never have a random spot (towns)
+			if (Dungeon.hero.pos == -1) Dungeon.hero.pos = level.entrance();
 
 			//directly trample grass
 			if (level.map[Dungeon.hero.pos] == Terrain.HIGH_GRASS || level.map[Dungeon.hero.pos] == Terrain.FURROWED_GRASS){
