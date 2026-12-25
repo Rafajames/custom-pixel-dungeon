@@ -1,5 +1,12 @@
 # Changelog
 
+## Metamorfa: a energia manda na transformação
+
+- A Metamorfa só vira animal com 100% de energia. Como animal, a energia desce a cada turno e, em 0%, ela volta ao normal. Não precisa mais esperar turnos de descanso.
+- O especial do animal gasta 50% de energia, e os golpes como animal não enchem a barra.
+- Instinto Selvagem: um turno a mais como animal por ponto, e ela volta ao normal já com 10% de energia por ponto.
+- A ficha do Doppelgänger agora diz o número certo de cópias do Exército: duas.
+
 ## Lutador soca com qualquer luva ou manopla
 
 - Com as luvas com tachas, o sai ou a manopla, o Lutador agora usa o soco, como nas Luvas de Combate. O nível delas soma no soco e nos poderes.

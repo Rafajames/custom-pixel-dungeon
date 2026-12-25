@@ -109,7 +109,6 @@ public class SpikeShow {
 				if (old != null) old.detach();
 				MetaForm m = com.qsr.customspd.actors.buffs.Buff.affect(hero, MetaForm.class);
 				m.form = scene == 0 ? MetaForm.LOBO : scene == 1 ? MetaForm.URSO : MetaForm.PASSARO;
-				m.left = 60;
 				m.enter(hero);
 				int w = l.width();
 				//urso: três colados, um a 2 casas e um a 4, fora do alcance
@@ -149,7 +148,7 @@ public class SpikeShow {
 				else com.qsr.customspd.james.AnimalPowers.slam(hero, hero, () -> hero.spendAndNext(1f));
 			}
 			//depois do uivo o tempo do jogo anda, para ver os inimigos fugirem
-			if (scene == 0 && frame > SHOT + 40 && frame < LENGTH - 40 && frame % 12 == 0 && hero.ready) hero.spendAndNext(1f);
+			if (scene == 0 && frame > SHOT + 40 && frame < LENGTH - 40 && frame % 16 == 0 && hero.ready) hero.spendAndNext(1f);
 		} else if (frame == SHOT && ELEM && scene == 1) {
 			//o ataque de verdade: quem congela aqui é o próprio poder
 			com.qsr.customspd.james.ElementalPowers.iceCone(hero, hero, target, () -> Camera.main.shake(2f, 0.2f));

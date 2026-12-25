@@ -573,8 +573,6 @@ public class DruidShow {
 			Game.fixedStep = 1 / 120f;
 			com.qsr.customspd.sprites.HeroSprite.followCamera = false;
 			metaTalents(hero);
-			MetaForm.Rest rest = hero.buff(MetaForm.Rest.class);
-			if (rest != null) rest.detach();
 			//o escudo do urso não passa para a cena seguinte
 			com.qsr.customspd.actors.buffs.Barrier shield = hero.buff(com.qsr.customspd.actors.buffs.Barrier.class);
 			if (shield != null) shield.detach();
@@ -588,11 +586,10 @@ public class DruidShow {
 		if (frame >= 20 && frame < 100 && MetaForm.current(hero) != form && hero.ready) {
 			Fists book = Fists.of(hero);
 			if (book != null) book.choose(hero, MetaForm.POWERS[form]);
-			//na vitrine a forma dura a cena inteira (no jogo são 8 turnos)
-			MetaForm m = hero.buff(MetaForm.class);
-			if (m != null && m.form == form) m.left = 60;
 		}
 		boolean animal = MetaForm.current(hero) == form;
+		//na vitrine a energia fica cheia, para a forma durar a cena inteira (no jogo são 8 turnos)
+		if (animal && Fists.of(hero) != null) Fists.of(hero).gain(100);
 		//cada ação espera a anterior acabar (a Druida pronta) e a sua hora chegar
 		if (act < ACT_AT.length && frame >= ACT_AT[act] + late && animal && hero.ready) {
 			if (act == 0) hero.handle(cell(left + 4, row));          //anda 4 casas até o rato
@@ -621,8 +618,6 @@ public class DruidShow {
 			dieAt = -1;
 			MetaForm m = hero.buff(MetaForm.class);
 			if (m != null) m.detach();
-			MetaForm.Rest rest = hero.buff(MetaForm.Rest.class);
-			if (rest != null) rest.detach();
 			hero.subClass = com.qsr.customspd.actors.hero.HeroSubClass.NONE;
 			Game.fixedStep = 1 / 30f;
 			com.qsr.customspd.sprites.HeroSprite.followCamera = true;

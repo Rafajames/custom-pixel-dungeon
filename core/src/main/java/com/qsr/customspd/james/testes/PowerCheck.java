@@ -292,23 +292,23 @@ class PowerCheck {
 		add(Fists.BOLT, d, ElementalForm.SUBCLASS, 100).before(h -> form(h, 3)).at(4, 0, 6, 0).safe(8, 0).aim(4).dmg(lo * .75f, hi * .75f, 1).buff(Paralysis.class, 3)
 				.also(h -> shocked ? "" : " chaoSemRaio");
 
-		//Druida Metamorfa: virar gasta 1; tocar de novo, com a energia cheia, solta o especial e gasta tudo
+		//Druida Metamorfa: a barra cheia desce 1/8 por turno (12%); tocar de novo solta o especial e gasta 50
 		for (int i = 0; i < 3; i++) {
 			final int form = i;
-			Case c = add(MetaForm.POWERS[i], d, MetaForm.SUBCLASS, 1).before(h -> {
+			Case c = add(MetaForm.POWERS[i], d, MetaForm.SUBCLASS, 12).before(h -> {
 				for (LinkedHashMap<Talent, Integer> tier : h.talents) for (Talent t : new Talent[]{Talent.SC_FLAMELORD_1, Talent.SC_FLAMELORD_2, Talent.SC_FLAMELORD_3})
 					if (tier.containsKey(t)) tier.put(t, 1);
 			});
 			c.also(h -> {
 				if (second) {
-					String bad = Fists.of(h).energy() == 0 ? "" : " energiaDoEspecial=" + (100 - Fists.of(h).energy());
+					String bad = 100 - Fists.of(h).energy() >= 62 && 100 - Fists.of(h).energy() <= 63 ? "" : " energiaDoEspecial=" + (100 - Fists.of(h).energy());
 					if (form == 0) return bad + spread(lo * .5f, hi * .5f) + (dummies.get(0).buff(Dread.class) == null ? " semPavor" : "");
 					if (form == 1) return bad + spread(lo * .75f, hi * .75f) + lasts(dummies.get(0), Paralysis.class, 3);
 					return bad + spread(lo, hi) + (h.pos == cell(6, 0) ? "" : " naoPousou");
 				}
 				MetaForm now = h.buff(MetaForm.class);
 				if (now == null || now.form != form) return " naoVirou";
-				String bad = now.left == MetaForm.BASE || now.left == MetaForm.BASE - 1 ? "" : " turnos=" + now.left;
+				String bad = "";
 				if (form == 1 && h.shielding() < 28) bad += " escudo=" + h.shielding();
 				if (!bad.isEmpty()) return bad;
 				again = true;
@@ -549,7 +549,6 @@ class PowerCheck {
 			if (b instanceof FlavourBuff || b instanceof Barrier || b instanceof MetaForm || b instanceof ElementalForm || b instanceof Burning
 					|| b instanceof Ring.RingBuff || b instanceof Besteiro.Vigil || b instanceof Besteiro.Turret || b instanceof Besteiro.Watch) b.detach();
 		}
-		Buff.detach(hero, MetaForm.Rest.class);
 		hero.heroClass = cls;
 		hero.subClass = sub;
 		hero.armorAbility = null;

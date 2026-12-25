@@ -34,8 +34,9 @@ import kotlin.Pair;
 /**
  * Subclasse Metamorfa da Druida (James 21-22/12): a própria Druida vira lobo, urso ou pássaro.
  * Cada forma é liberada por um ponto no talento dela (SC_FLAMELORD_1..3) e aparece como poder no
- * menu do estilingue. Entrar NÃO custa energia (James 23/12); a forma dura 8 turnos (+2 por ponto extra);
- * quando acaba, espera 15 turnos. Trocar de animal no meio também não custa, mas não renova o tempo. Como animal ela não usa o
+ * botão na barra. James 25/12: ela só vira animal com a energia em 100%, a energia desce a cada turno e em 0% ela
+ * volta ao normal. A barra cheia dura 8 turnos (+2 por ponto extra); golpes de animal não enchem a barra. Trocar de
+ * animal no meio não custa nem renova. O especial do animal gasta metade da barra. Como animal ela não usa o
  * estilingue nem as sementes. Desenhos: james_meta_<animal>.png (arte do Gemini encaixada por
  * /mnt/project-files/druida/metamorfa/gemini/encaixar.py, aprovada pelo James em 22/12).
  */
@@ -47,7 +48,7 @@ public class MetaForm extends Buff {
 	public static final String[] TITLES = {Tr.n("Wolf Form"), Tr.n("Bear Form"), Tr.n("Bird Form")};
 	/** poderes no menu do estilingue (Fists) */
 	public static final int[] POWERS = {49, 50, 51};
-	public static final int BASE = 8, REST = 15;
+	public static final int BASE = 8, SPECIAL = 50;
 
 	/** subclasse Metamorfa (no código, o antigo Senhor das Chamas) */
 	public static final HeroSubClass SUBCLASS = HeroSubClass.FLAMELORD;
@@ -58,7 +59,10 @@ public class MetaForm extends Buff {
 	public static final float BIRD_RAISE = 11 / 16f;
 
 	public int form = -1;
-	public int left = 0;
+	/** turnos já passados como animal (só contam com Cargas infinitas) */
+	private int turns = 0;
+	/** energia já devida que ainda não completou 1% */
+	private float owed = 0;
 
 	{
 		type = buffType.POSITIVE;
@@ -118,10 +122,19 @@ public class MetaForm extends Buff {
 		return current(ch) >= 0;
 	}
 
+	/** virar: barra cheia; especial do animal que ela já é: metade; trocar de animal: nada */
+	static boolean canUse(Hero hero, int power, int energy) {
+		if (Cheats.charges()) return true;
+		int now = current(hero);
+		if (now < 0) return energy >= 100;
+		return now != formOfPower(power) || energy >= SPECIAL;
+	}
+
 	static int extra(Hero hero, int form) {
 		return Math.max(0, points(hero, form) - 1);
 	}
 
+	/** turnos que a barra cheia dura */
 	public static int duration(Hero hero, int form) {
 		return BASE + 2 * extra(hero, form) + DruidTalents.instinctTurns();
 	}
@@ -132,16 +145,16 @@ public class MetaForm extends Buff {
 		int form = formOfPower(power);
 		if (form < 0) return;
 		MetaForm now = hero.buff(MetaForm.class);
+		if (!canUse(hero, power, core.energy())) {
+			GLog.w(now == null ? Tr.t("She can only become an animal with full energy (100%).")
+					: Tr.t("The animal's special needs 50% energy."));
+			return;
+		}
 		if (now != null && now.form == form) {
-			//já é o animal: o botão solta o especial dele, só com a energia cheia (James 23/12)
-			if (!Cheats.charges() && core.energy() < 100) {
-				GLog.w(Tr.t("The special needs full energy."));
-				return;
-			}
+			//já é o animal: o botão solta o especial dele, que gasta metade da barra (e encurta a forma)
 			Callback after = () -> {
+				if (!Cheats.charges()) core.gain(-SPECIAL);
 				core.finish(hero, power, 1f);
-				//o especial gasta a energia toda
-				if (!Cheats.charges()) core.gain(-core.energy());
 			};
 			if (form == PASSARO) {
 				aimDive(core, hero, after);
@@ -152,19 +165,14 @@ public class MetaForm extends Buff {
 			else AnimalPowers.slam(core, hero, after);
 			return;
 		}
-		if (now == null && hero.buff(Rest.class) != null) {
-			GLog.w(Tr.t("Your instinct is still tired: wait ") + (int) Math.ceil(hero.buff(Rest.class).cooldown()) + Tr.t(" turns."));
-			return;
-		}
-		//James 23/12: virar bicho não gasta energia, nem trocar de animal no meio.
-		//Trocar NÃO renova o tempo (senão dava para ser bicho para sempre trocando): a forma acaba na hora
-		//de antes e depois vem o descanso.
-		boolean swap = now != null;
-		int left = swap ? now.left : duration(hero, form);
-		if (swap) now.detachQuiet();
-		MetaForm m = Buff.affect(hero, MetaForm.class);
+		//trocar de animal no meio não custa nem renova: a barra continua de onde está
+		MetaForm m = new MetaForm();
 		m.form = form;
-		m.left = left;
+		if (now != null) {
+			m.turns = now.turns;
+			now.detachQuiet();
+		}
+		m.attachTo(hero);
 		m.enter(hero);
 		if (form == URSO) {
 			int ex = extra(hero, URSO);
@@ -172,7 +180,7 @@ public class MetaForm extends Buff {
 		}
 		hero.sprite.emitter().burst(Speck.factory(Speck.STAR), 10);
 		Sample.INSTANCE.play(Assets.Sounds.CHALLENGE, 0.7f, 1.4f);
-		GLog.p(Tr.t(TITLES[form]) + " (" + m.left + Tr.t(" turns") + ").");
+		GLog.p(Tr.t(TITLES[form]) + " (" + m.turnsLeft() + Tr.t(" turns") + ").");
 		core.finish(hero, power, 1f);
 	}
 
@@ -214,15 +222,40 @@ public class MetaForm extends Buff {
 
 	@Override
 	public boolean act() {
-		left--;
-		if (left <= 0) {
+		Hero hero = (Hero) target;
+		Fists core = Fists.of(hero);
+		turns++;
+		//Cargas infinitas: a barra não desce, então a forma acaba pelos turnos
+		boolean over = core == null || Cheats.charges() ? turns >= duration(hero, form) : drain(hero, core);
+		if (over) {
 			GLog.i(Tr.t("The Druid returns to her normal form."));
 			detach();
-			if (target != null) Buff.affect(target, Rest.class, DruidTalents.instinctRest(REST));
+			//Instinto Selvagem: volta ao normal já com um pouco de energia
+			if (core != null && !Cheats.charges()) core.gain(DruidTalents.instinctEnergy());
 			return true;
 		}
 		spend(TICK);
 		return true;
+	}
+
+	/** um turno de animal gasta a barra; devolve true quando ela chega a zero */
+	private boolean drain(Hero hero, Fists core) {
+		owed += 100f / duration(hero, form);
+		//a folga evita sobrar 1% por causa das casas decimais (100 / 12)
+		int cost = Math.min(core.energy(), (int) (owed + 0.01f));
+		owed -= cost;
+		core.gain(-cost);
+		return core.energy() <= 0;
+	}
+
+	/** turnos que faltam com a energia de agora */
+	int turnsLeft() {
+		if (!(target instanceof Hero) || form < 0) return 0;
+		Hero hero = (Hero) target;
+		Fists core = Fists.of(hero);
+		int max = duration(hero, form);
+		if (core == null || Cheats.charges()) return Math.max(0, max - turns);
+		return Math.max(1, (int) Math.ceil((core.energy() - owed) * max / 100f - 0.01f));
 	}
 
 	@Override
@@ -233,7 +266,7 @@ public class MetaForm extends Buff {
 		return true;
 	}
 
-	/** sai da forma sem aviso e sem descanso (troca de animal) */
+	/** sai da forma sem aviso (troca de animal) */
 	void detachQuiet() {
 		super.detach();
 	}
@@ -354,13 +387,13 @@ public class MetaForm extends Buff {
 
 	@Override
 	public String iconTextDisplay() {
-		return Integer.toString(left);
+		return Integer.toString(turnsLeft());
 	}
 
 	@Override
 	public float iconFadePercent() {
 		int max = target instanceof Hero && form >= 0 ? duration((Hero) target, form) : BASE;
-		return Math.max(0, (max - left) / (float) max);
+		return Math.max(0, (max - turnsLeft()) / (float) max);
 	}
 
 	@Override
@@ -376,32 +409,25 @@ public class MetaForm extends Buff {
 			case URSO: what = Tr.t("The Druid became a bear. She takes less damage, strikes 25% harder and pushes the enemy back."); break;
 			default:   what = Tr.t("The Druid became a bird. She flies over traps, water and chasms and dodges more. Deals 30% less damage."); break;
 		}
-		return what + Tr.t(" As an animal, she can't use the slingshot or seeds.") + Tr.t("\n\nTurns left: ") + left + ".";
+		return what + Tr.t(" As an animal, she can't use the slingshot or seeds.") + Tr.t("\n\nHer energy drops every turn, and at 0% she returns to normal. Turns left: ") + turnsLeft() + ".";
 	}
 
-	private static final String FORM = "form", LEFT = "left";
+	private static final String FORM = "form", TURNS = "turns", OWED = "owed";
 
 	@Override
 	public void storeInBundle(Bundle bundle) {
 		super.storeInBundle(bundle);
 		bundle.put(FORM, form);
-		bundle.put(LEFT, left);
+		bundle.put(TURNS, turns);
+		bundle.put(OWED, owed);
 	}
 
 	@Override
 	public void restoreFromBundle(Bundle bundle) {
 		super.restoreFromBundle(bundle);
 		form = bundle.getInt(FORM);
-		left = bundle.getInt(LEFT);
-	}
-
-	/** descanso depois da forma */
-	public static class Rest extends com.qsr.customspd.actors.buffs.FlavourBuff {
-		{ type = buffType.NEUTRAL; }
-		@Override public Pair<Asset, Asset> icon() { return BuffIndicator.TIME; }
-		@Override public float iconFadePercent() { return Math.max(0, (REST - visualcooldown()) / REST); }
-		@Override public String name() { return Tr.t("Tired instinct"); }
-		@Override public String desc() { return Tr.t("After returning to her normal form, the Druid must rest before becoming an animal again.") + Tr.t("\n\nTurns left: ") + dispTurns() + "."; }
+		turns = bundle.getInt(TURNS);
+		owed = bundle.getFloat(OWED);
 	}
 
 	// ---------- efeitos dos golpes (aprovados pelo James em 22/12) ----------
