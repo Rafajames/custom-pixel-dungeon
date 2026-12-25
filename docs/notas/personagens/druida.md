@@ -41,8 +41,10 @@
 - **Subclasse Metamorfa, etapa 3** PUBLICADA no main 22/12 com ok do James ("Perfeito. Pode publicar", vídeo
   /mnt/project-files/druida/metamorfa/jogo/metamorfa_lento_v5.gif): `james/MetaForm.java`. Cada animal é um poder (49 lobo, 50 urso, 51 pássaro), desde 23/12 um botão
   na barra (`MetaForm.onTalent`; antes ficava no menu do estilingue), liberado por um ponto no talento do animal (SC_FLAMELORD_1..3, ícone = cabeça do animal).
-  Entrar NÃO gasta energia (James 23/12, "sim para os dois"; em branch, ver abaixo), dura 8 turnos (+2 por ponto extra), depois espera 15 (Instinto cansado); trocar de
-  animal no meio também não custa, mas NÃO renova o tempo (senão dava para ser bicho para sempre). Lobo: velocidade x2, ataque até 20% mais rápido, chance de atordoar com pontos
+  **Energia (James 25/12, no branch `claude/project-thread-gbnund`, espera a publicação única do final):** só vira animal com 100%;
+  a energia desce a cada turno (barra cheia = 8 turnos, +2 por ponto extra, +1 por ponto de Instinto) e em 0% ela volta ao normal.
+  Não há mais descanso. Escolhas do Claude, sem ok: golpe de animal não enche a barra; o especial gasta 50%; trocar de animal
+  não custa nem renova; Instinto Selvagem = volta com 10% de energia por ponto. Vitrine `energia`. Lobo: velocidade x2, ataque até 20% mais rápido, chance de atordoar com pontos
   extras, mordida de frente. Urso (em pé): +armadura, +25% dano, empurra 1 casa, escudo ao virar, 3 cortes.
   Pássaro: voa, desvia x1,5+, 0,7 do dano, onda de vento; NÃO recua mais depois de bicar (James 22/12: animal
   nenhum sai da casa ao atacar). Como animal não usa
@@ -84,7 +86,7 @@
   dos pés do inimigo. Dano, trava da forma e energia conferidos na vitrine `vento`. Prévia /mnt/project-files/druida/efeitos/vento_branco_v2.gif;
   APROVADO por James 23/12 ("perfeito, tá tudo certo").
   Raio = poder 57, `Fists.BOLT` (`ElementalPowers.skyBolt`): até 8 casas, 3/4 do dano do fogo e paralisia em 3 casas, chão eletrificado 3 turnos.
-  Metamorfa (ideias que ele aprovou): lobo uiva (feito em `AnimalPowers.howl`: já lobo e com energia cheia, tocar de novo no botão;
+  Metamorfa (ideias que ele aprovou): lobo uiva (feito em `AnimalPowers.howl`: já lobo e com 50% de energia, tocar de novo no botão;
   James pediu igual ao pergaminho, com dano e pavor: clarão vermelho, metade do dano do fogo e pavor em todo inimigo à vista, que some do andar; aprovado 23/12), urso bate os DOIS braços no chão ao mesmo tempo, com o
   tremor de um chefe do jogo original (`AnimalPowers.slam`, tremor do DM-300, quadros 14 e 15 de `tools/make_urso_pancada.py`), pássaro mergulha em linha
   reta (`AnimalPowers.dive`: até 8 casas, dano cheio do fogo em todos no caminho, pousa depois do último).
@@ -151,7 +153,7 @@
   15/30% de congelar), do Vento (+10% de esquiva/ponto e 15%/ponto de empurrar 1 casa), do Raio (o golpe pula para
   outro inimigo a 2 casas com 25%/ponto do dano); Metamorfa = Alma do Lobo (sangra 15%/ponto do dano da mordida),
   do Urso (cura 10%/ponto do dano), do Falcão (10%/ponto de cegar 3 turnos), Instinto Selvagem (23/12, PUBLICADO com ok do James: sem energia para virar bicho;
-  cada ponto dá +1 turno de forma de animal; -15%/ponto no cansaço). Código em `DruidTalents` (onFormHit, onFormDefend, instinct*), ícones em
+  cada ponto dá +1 turno de forma de animal e, desde 25/12, +10% de energia ao voltar ao normal). Código em `DruidTalents` (onFormHit, onFormDefend, instinct*), ícones em
   `tools/make_druida_icons.py` (a Druida na forma do elemento + coração; os bichos da faixa 3 + marca).
   A faixa 4 da Druida abre só pela **Semente Ancestral** (`Hero.tier4Open`, `james/Grove.java`); a coroa do 4º
   chefe não serve para ela (vira uma faixa só da coroa, ainda sem desenho; James: "depois a gente vê"). Em mapa

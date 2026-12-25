@@ -103,9 +103,9 @@ public class Fists extends Item {
 			Tr.n("Grabs an adjacent enemy and throws it up to 3 tiles. If it hits a wall or another enemy, both are hurt and stunned."),
 			Tr.n("While you don't move: you see 4 tiles farther, spot enemies in the dark even farther away, and every regular shot deals double damage."),
 			Tr.n("Sets up a crossbow on the ground, up to 3 tiles away, which shoots the nearest enemy (up to 6 tiles) on its own for 10 turns, with about a sixth of the damage of your shot."),
-			Tr.n("Become a wolf: move 2 tiles per turn and attack with bites. As a wolf, with full energy, tap this button again to howl: every enemy in sight is hurt and flees in dread."),
-			Tr.n("Become a bear, standing up: take less damage, strike 25% harder with your claws and push the enemy back. You gain a shield when you change. As a bear, with full energy, tap this button again to slam the ground: every enemy within 2 tiles is hurt, pushed back and stunned."),
-			Tr.n("Become a bird: fly over traps, water and chasms and dodge more. Deals 30% less damage. As a bird, with full energy, tap this button again to dive in a straight line up to 8 tiles: every enemy in the way is hurt, and you land at the end."),
+			Tr.n("Become a wolf: move 2 tiles per turn and attack with bites. As a wolf, with at least 50% energy, tap this button again to howl: every enemy in sight is hurt and flees in dread."),
+			Tr.n("Become a bear, standing up: take less damage, strike 25% harder with your claws and push the enemy back. You gain a shield when you change. As a bear, with at least 50% energy, tap this button again to slam the ground: every enemy within 2 tiles is hurt, pushed back and stunned."),
+			Tr.n("Become a bird: fly over traps, water and chasms and dodge more. Deals 30% less damage. As a bird, with at least 50% energy, tap this button again to dive in a straight line up to 8 tiles: every enemy in the way is hurt, and you land at the end."),
 			Tr.n("The Necromancer's special: souls rise from the ground and raise a Bone Knight, much stronger than a skeleton. He follows you between floors. Only one at a time. If you already have 3 allies, he takes the place of a skeleton."),
 			Tr.n("Trade places with one of your copies that you can see."),
 			Tr.n("Lava spikes rise from the ground in a line toward a spot up to 8 tiles away and hurt every enemy around it with huge damage. Only in fire form, and only with full energy."),
@@ -411,7 +411,8 @@ public class Fists extends Item {
 	public static void onHit(Hero hero, Char enemy){
 		Fists f = of(hero);
 		if (f == null) return;
-		f.energy = Math.min(100, f.energy + Math.round(12 * share(hero)));
+		//como animal a barra só desce (James 25/12)
+		if (!MetaForm.active(hero)) f.energy = Math.min(100, f.energy + Math.round(12 * share(hero)));
 		if (hero.heroClass == HeroClass.FIGHTER && hero.belongings.weapon() == null) Fx.burst(enemy.pos, hero.buff(Aura.class) != null ? 0xFFDD33 : 0x66CCFF, 6);
 		updateQuickslot();
 	}
@@ -554,8 +555,8 @@ public class Fists extends Item {
 		if (hero.heroClass == HeroClass.ARCHER && now != null && ArcaneBow.tier(hero) >= 5) now += Tr.t(". The farther the enemy, the more damage");
 		if (MetaForm.formOfPower(power) >= 0){
 			int f = MetaForm.formOfPower(power);
-			String text = Tr.t(INFO[power]) + Tr.t("\n\nLasts ") + MetaForm.duration(hero, f) + Tr.t(" turns. Costs ") + cost(power)
-					+ Tr.t(" energy. Afterwards, wait ") + (int) Math.ceil(DruidTalents.instinctRest(MetaForm.REST)) + Tr.t(" turns to change again.");
+			String text = Tr.t(INFO[power]) + Tr.t("\n\nShe can only change with 100% energy. As an animal the energy drops every turn, and at 0% she returns to normal. A full bar lasts ")
+					+ MetaForm.duration(hero, f) + Tr.t(" turns. The special spends 50% energy. Hits only restore energy in her normal form.");
 			if (!unlocked(power)) text += Tr.t("\n\nShapeshifter power: unlock it with a point in the talent ") + Tr.t(NAMES[power]) + ".";
 			return text;
 		}
@@ -585,6 +586,7 @@ public class Fists extends Item {
 		return Tr.t(NAMES[power]) + (Cheats.charges() ? "" : " (" + cost(power) + ")");
 	}
 	static int cost(int power){
+		if (MetaForm.formOfPower(power) >= 0) return 100; //a barra inteira, gasta aos poucos (MetaForm.drain)
 		return com.qsr.customspd.items.rings.RingOfSorcery.energy(Dungeon.hero, Besteiro.cost(Dungeon.hero, COSTS[power]));
 	}
 	public static String title(int power){ return Tr.t(NAMES[power]); }
@@ -592,6 +594,7 @@ public class Fists extends Item {
 	public boolean canPay(int power){
 		if (Cheats.charges()) return true;
 		if (Dungeon.hero != null && Dungeon.hero.heroClass == HeroClass.ARCHER && Arrows.count(Dungeon.hero) < 1) return false;
+		if (MetaForm.formOfPower(power) >= 0) return MetaForm.canUse(Dungeon.hero, power, energy);
 		return energy >= cost(power);
 	}
 
@@ -793,7 +796,7 @@ public class Fists extends Item {
 	}
 
 	void finish(Hero hero, int power, float time){
-		if (!Cheats.charges()) energy -= cost(power);
+		if (!Cheats.charges() && MetaForm.formOfPower(power) < 0) energy -= cost(power);
 		if (hero.heroClass == HeroClass.ARCHER){
 			Arrows.spend(hero);
 			Besteiro.afterPower(hero);

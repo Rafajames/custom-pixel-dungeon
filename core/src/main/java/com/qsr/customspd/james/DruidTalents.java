@@ -310,8 +310,8 @@ public final class DruidTalents {
 		return points(Talent.DR_WILD_INSTINCT);
 	}
 
-	/** Instinto Selvagem: cansaço entre as formas (a energia para virar bicho já é zero) */
-	public static float instinctRest(float rest) {
-		return rest * (1f - 0.15f * points(Talent.DR_WILD_INSTINCT));
+	/** Instinto Selvagem: energia com que ela volta ao normal */
+	public static int instinctEnergy() {
+		return 10 * points(Talent.DR_WILD_INSTINCT);
 	}
 }

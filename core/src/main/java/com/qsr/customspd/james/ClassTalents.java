@@ -157,7 +157,7 @@ public class ClassTalents {
 
 	private static void energy(Hero hero, int amount) {
 		Fists book = Fists.of(hero);
-		if (book != null && amount > 0) book.gain(amount);
+		if (book != null && amount > 0 && !MetaForm.active(hero)) book.gain(amount);
 	}
 
 	/** golpe comum do herói; devolve o dano já com o bônus */

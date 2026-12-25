@@ -239,6 +239,7 @@ Não mudam a partida. Nota: [publicacao-ci.md](publicacao-ci.md). As prévias ro
 | `testes/SniperShow` | Prévia e conferência do Tiro Espiritual. Vitrine `atiradora` |
 | `testes/SpecialShow` | Prévia e conferência dos especiais. Vitrines `especial_FIGHTER`, `_ARCHER`, `_SPECTRAL`, `_SUMMONER`, `_WARRIOR`, `_ROGUE` e `_DRUID` |
 | `testes/SpikeShow` | Prévia dos Espinhos de Lava. Vitrines `espinhos`, `elementos` (os 4 tipos) e `animais` (especiais da Metamorfa) |
+| `testes/MetaShow` | Prévia da energia da Metamorfa (100% vira, desce a cada turno, 0% volta). Vitrine `energia` |
 | `testes/StaffShow` | Prévia dos disparos do cajado. Vitrines `cajado` e `meteoro` |
 | `testes/TextShow` | Fotos dos textos dos poderes, dos Ajustes e das árvores de talentos. Vitrine `textos` |
 | `testes/TownShow` | Prévia dos povoados. Vitrine `povoados` |
