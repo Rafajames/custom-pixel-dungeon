@@ -2,7 +2,8 @@
 
 ## Pronto (main)
 - Jogo linear: herói e inimigos crescem juntos (`Scaling.java`). Por andar além da profundidade:
-  vida +3,5%, dano +2%, acerto/esquiva +1,2%, XP +2%. Dá nível ~30 no andar 70 e ~50 perto do 130.
+  vida +3,5%, dano +2%, acerto/esquiva +1,2%; do 51º andar extra em diante (perto do 65), um terço disso.
+  Experiência por andar, não por inimigo (veja "Andares 11 a 137"). Dá nível ~30 no andar 70 e ~50 perto do 130.
 - Faixas de talento 5 (nível 30) e 6 (nível 40).
 - Armadura nunca zera o golpe do inimigo (mínimo 1).
 - Itens próprios dentro da curva (`Balance.java`): armas de classe 2–15 (+1/+3), flechas 3–9, Armadura Ancestral 4–17.
@@ -20,8 +21,8 @@
 - **Cajado do Mago e Grande Cajado** (`MagesStaff.strTier`): pancada cresce com a força (Grande Cajado parte do tier 4).
 - **Arco como arma principal** a partir do nível 13 (`SpiritBow.MAIN_LEVEL`): equipa na mão; tocar no inimigo atira (`Hero.handle`).
 - Teste de dano (`JAMES_VITRINE=dano`): força 10/18/26, compara com armas achadas, pega os 2 andares
-  mais fundos do caminho e mede uma vez por andar. Dano negativo do Anão Armado vem do mod More Mobs
-  (`min_damage: -10`); no combate vira 0.
+  mais fundos do caminho e mede uma vez por andar. O Anão Blindado (veio do mod More Mobs) tem dano de -10 a 30;
+  no combate o negativo vira 0.
 
 ## Preferências do James
 - Nada de herói que não toma dano e mata com 1 golpe.
@@ -63,8 +64,30 @@
 - Conferência rápida: `jogador.yml` fora do main grava em `conferencia/` (não mexe no `ultimo/`).
 - Primeiros testes (Lutador, 20 min): chega ao andar ~100–117; morre muito com Slime no começo e por fome.
 
+## Andares 11 a 137 (25/12, crítica com números; em branch, esperando a publicação única do James)
+- **Problema medido** (rodada 899, 11 personagens, 137 andares): 61% das lutas do andar 11 em diante não davam
+  experiência (86% do 53 ao 78) e metade também não deixava item, porque o limite de nível do inimigo ficava para
+  trás. E o custo de vencer um inimigo comum (parte da vida que um herói cuidadoso perde) ia de 13% no 53 ao 78
+  para 28% no 79 ao 105 e 271% do 106 em diante; no Shattered original vai de 4% a 14%.
+- **Experiência** (`Scaling.exp`): do andar 11 em diante cada inimigo comum vale uma parte do nível, para dar um nível a
+  cada 3 andares (24 no 52, 33 no 78, 50 no 130). Quem está na frente ganha 25% menos por nível de vantagem; quem
+  está atrás ganha mais, até o triplo. Nunca zero. Chefes e o começo (até o 10) ficam como no Shattered.
+- **Itens**: o inimigo só para de deixar itens para quem passou 8 níveis do esperado no andar.
+- **Freio no fim**: crescimento cheio até o 50º andar extra e um terço depois (no 137: vida x3,5, dano x2,4, acerto x1,8;
+  antes x4,85, x3,2 e x2,3).
+- **Inimigos que vieram de mods** (`assets/mobs/*.json`) fora da faixa da região deles foram trazidos para ela: Goblin,
+  Tarântula, Brigão, Anão Ancião, Anão Blindado, Guarda de Pukhraj, Mímico das Trevas, Tentáculo, Desconhecido, Olho Branco,
+  Tanque, Soldado e Pesquisador. O Mímico acertava sempre (250 de acerto) e batia 35 a 65.
+- **Resultado na conta**: 13% → 8% (53 ao 78), 28% → 15% (79 ao 105), 271% → 29% (106 ao 137). Continua a subir, sem muro.
+- **Magia dos inimigos** não cresce por andar de propósito (ela ignora armadura), mas agora acompanha o Difícil e o
+  Pesadelo (`Scaling.magic`); antes só o golpe acompanhava.
+- **Medir um trecho**: `JAMES_TRECHO=53-78 JAMES_SEMENTE=1` na vitrine `jogador` (o botão do `jogador.yml` também tem os
+  dois campos): herói já crescido, mesmos mapas para a mesma semente. Serve para comparar antes e depois.
+- Até a rodada 899 o robô pulava os andares de mini chefe 7, 12, 17, 22, 32, 37, 42 e 47 (não pisava na porta da arena).
+
 ## Falta
-- Decidir com o James como suavizar o salto depois do andar 80 e o muro do 105+ (e o começo fácil).
+- Andares 11 a 52 ficaram mais fáceis que o Shattered (1% a 4% da vida por inimigo, contra 4% a 6%): decidir com o James.
+- Talentos das faixas 5 e 6 iguais para os 11 personagens: proposta na crítica de 25/12.
 
 ## Comida e jogador de testes completo (18/12)
 - Por que faltava comida: o herói gasta ~600 de fome por andar (mediana 375) e cada andar dava 1 comida (300);
@@ -109,3 +132,19 @@
   desliga e `JAMES_NIVEL=30` mede só esse nível). Contra 1 inimigo o especial soma de 0 a 5 de dano por turno e o jeito
   mais forte de cada um fica entre 48 e 55: Lutador 53, Besteiro 48, Espectral 49, Druida 55.
 - Guerreiro, Ladino e Invocador não entram nessa conta: o especial deles some na subclasse (nível 12).
+
+## Antes e depois do ajuste de 25/12 (robô, jogo inteiro, uma partida por personagem)
+- Crítica completa para o James: https://claude.ai/artifact/M7TNt6wfdrqvTpLJgYogjB
+- Sem contar mini chefes. Versão 899 e depois o ajuste (commit cf87848ed, antes do conserto dos mods, da Máscara e do mercador):
+
+| Andares | Andares com 5+ mortos e zero XP | Mortes por andar | Itens por andar |
+| --- | --- | --- | --- |
+| 2 a 10 | 2% e 0% | 3,4 e 2,3 | 7,8 e 8,9 |
+| 11 a 27 | 19% e 0% | 0,8 e 0,9 | 6,0 e 6,3 |
+| 28 a 52 | 34% e 0% | 1,8 e 2,3 | 5,8 e 6,7 |
+| 53 a 78 | 44% e 0% | 3,9 e 3,1 | 4,0 e 4,5 |
+| 79 a 105 | 34% e 2% | 6,7 e 5,0 | 2,8 e 3,6 |
+| 106 a 137 | 14% e 9% | 9,7 e 8,3 | 1,1 e 2,3 |
+
+- O robô não sabe vencer a Fera Ratazana (andar 7, só sente dano comendo a isca): morre 12 vezes e pula o andar.
+- Falta o James decidir: andares 11 a 52 mais fáceis que o Shattered; talentos exclusivos nas faixas 5 e 6 (proposta na crítica).

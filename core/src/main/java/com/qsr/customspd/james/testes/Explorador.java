@@ -80,6 +80,35 @@ public class Explorador {
 		return HeroClass.FIGHTER;
 	}
 
+	/** só um pedaço do jogo (JAMES_TRECHO=53-78): começa no primeiro andar com um herói já crescido e para depois do último */
+	private static final int[] SECTION = section();
+	private static boolean placed = false;
+
+	private static int[] section() {
+		String t = System.getenv("JAMES_TRECHO");
+		if (!ON || t == null || !t.matches("\\d+-\\d+")) return null;
+		return new int[]{Integer.parseInt(t.substring(0, t.indexOf('-'))), Integer.parseInt(t.substring(t.indexOf('-') + 1))};
+	}
+
+	/** herói do trecho: nível do andar, arma da classe e armadura de couro com as melhorias que o robô costuma ter; mapas iguais para a mesma JAMES_SEMENTE */
+	private static void outfit(Hero hero) {
+		int level = Math.round(com.qsr.customspd.james.Scaling.level(SECTION[0])), plus = Math.round(SECTION[0] * 0.14f);
+		String seed = System.getenv("JAMES_SEMENTE");
+		Dungeon.seed = 1000L * (seed == null || seed.isEmpty() ? 1 : Long.parseLong(seed)) + hero.heroClass.ordinal();
+		while (hero.lvl < level) hero.earnExp(hero.maxExp() - hero.exp, com.qsr.customspd.items.potions.PotionOfExperience.class);
+		hero.STR = 10 + SECTION[0] / 9;
+		if (hero.belongings.weapon instanceof Item) ((Item) hero.belongings.weapon).identify().upgrade(plus);
+		Armor armor = new com.qsr.customspd.items.armor.LeatherArmor();
+		armor.identify();
+		armor.upgrade(plus);
+		hero.belongings.armor = armor;
+		armor.activate(hero);
+		new com.qsr.customspd.items.potions.PotionOfHealing().identify().quantity(3).collect();
+		new com.qsr.customspd.items.food.Food().quantity(3).collect();
+		growUp(hero);
+		hero.HP = hero.HT;
+	}
+
 	private static boolean started = false;
 	private static long startMs, limitMs;
 	private static String dir;
@@ -278,8 +307,20 @@ public class Explorador {
 		}
 		shopping = null;
 
+		if (SECTION != null && !placed) {
+			if (!myTurn) return;
+			placed = true;
+			outfit(hero);
+			travel(Floors.path().get(SECTION[0] - 1), "começa no andar " + SECTION[0] + " no nível " + hero.lvl);
+			return;
+		}
+
 		// novo andar
 		if (!Dungeon.levelName.equals(floor)) arrive();
+		if (SECTION != null && floorNumber > SECTION[1]) {
+			finish("fim do trecho", DONE);
+			return;
+		}
 		if (!hero.isAlive()) {
 			event("MORTE DE VERDADE (o Ankh não segurou)");
 			finish("morreu de verdade", DIED);
@@ -450,6 +491,7 @@ public class Explorador {
 		if (target == null) { target = frontier(hero); lastDoing = "explorar"; }
 		if (target == null) {
 			int exit = exitCell();
+			if (exit < 0) exit = arenaDoor(hero);
 			if (exit < 0) {
 				stuck("não achou a escada para " + nextFloor());
 				return;
@@ -469,6 +511,22 @@ public class Explorador {
 	}
 
 	// ---------- chefe ----------
+
+	/** andar de mini chefe antes da luta: a escada só existe depois dela, e a luta começa quando o herói pisa na porta da arena */
+	private static int arenaDoor(Hero hero) {
+		if (!(Dungeon.level instanceof com.qsr.customspd.levels.BossFloor)) return -1;
+		com.qsr.customspd.levels.BossFloor f = (com.qsr.customspd.levels.BossFloor) Dungeon.level;
+		int door = f.door();
+		if (door < 0) return -1;
+		// porta trancada: aciona as placas que a abrem
+		if (f.map[door] == com.qsr.customspd.levels.Terrain.LOCKED_DOOR) {
+			for (com.qsr.customspd.james.boss.Props.Prop p : f.props(com.qsr.customspd.james.boss.Props.Plate.class)) if (!p.on) return p.pos;
+			return -1;
+		}
+		// já está na porta: o jogo perguntou se paga o pedágio e o robô fechou a janela; escolhe lutar
+		if (hero.pos == door) f.enterArena(false);
+		return door;
+	}
 
 	private static Mob boss() {
 		if (!(Dungeon.level instanceof com.qsr.customspd.levels.BossFloor)) return null;
@@ -1236,6 +1294,8 @@ public class Explorador {
 			Item worst = null;
 			for (Item it : bag) {
 				if (it.isEquipped(hero) || it.unique) continue;
+				//a armadilha de desarmar tirou a arma da mão: ele não larga nenhuma até pegar uma de volta
+				if (hero.belongings.weapon == null && it instanceof MeleeWeapon) continue;
 				if (it instanceof MeleeWeapon || it instanceof Armor || (it instanceof MissileWeapon && it != judge.missile)) {
 					if (worst == null || it.value() < worst.value()) worst = it;
 				}

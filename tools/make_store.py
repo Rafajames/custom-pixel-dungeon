@@ -1,10 +1,16 @@
 #!/usr/bin/env python3
-"""Gera a pasta store/ (loja de mods) a partir de marketplace/. Rodar na raiz do repositório."""
-import json, os, shutil, zipfile
+"""Gera a pasta store/ (loja de mods) a partir de marketplace/. Rodar na raiz do repositório.
+
+python3 tools/make_store.py              todos os mods
+python3 tools/make_store.py "More Mobs"  só este (os outros zips ficam como estão); a lista da loja sai sempre
+"""
+import json, os, shutil, sys, zipfile
 
 SRC, OUT = 'marketplace', 'store'
-shutil.rmtree(OUT, ignore_errors=True)
-os.makedirs(OUT)
+ONLY = sys.argv[1] if len(sys.argv) > 1 else None
+if ONLY is None:
+    shutil.rmtree(OUT, ignore_errors=True)
+os.makedirs(OUT, exist_ok=True)
 names = []
 with zipfile.ZipFile(f'{OUT}/Summary.zip', 'w', zipfile.ZIP_DEFLATED) as summary:
     for name in sorted(os.listdir(SRC)):
@@ -22,6 +28,8 @@ with zipfile.ZipFile(f'{OUT}/Summary.zip', 'w', zipfile.ZIP_DEFLATED) as summary
             preview = os.path.join(folder, f'mod_preview_{i}.png')
             if os.path.isfile(preview):
                 summary.write(preview, f'Summary/{name} {i}.png')
+        if ONLY not in (None, name):
+            continue
         with zipfile.ZipFile(f'{OUT}/{name}.zip', 'w', zipfile.ZIP_DEFLATED) as mod:
             for root, _, files in os.walk(folder):
                 for f in files:

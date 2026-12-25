@@ -1453,23 +1453,47 @@ public class AutoTest {
 			com.qsr.customspd.actors.mobs.Rat base = new com.qsr.customspd.actors.mobs.Rat();
 			com.qsr.customspd.actors.mobs.Rat r = new com.qsr.customspd.actors.mobs.Rat();
 			Scaling.onSpawn(r);
-			int want = Math.round(base.HT * (1f + Scaling.HP * e));
+			//o crescimento é cheio até o 50º andar extra e um terço depois
+			float grown = Math.min(e, 50) + Math.max(0, e - 50) / 3f;
+			int want = Math.round(base.HT * (1f + Scaling.HP * grown));
 			boolean hp = r.HT == want && r.HP == r.HT;
-			boolean cap = r.maxLvl == base.maxLvl + Math.round(Scaling.CAP * e);
+			int number = Scaling.floor();
+			boolean slow = number > Scaling.EARLY;
+			boolean cap = slow ? r.maxLvl >= Scaling.level(number) + 5 : r.maxLvl == base.maxLvl + Math.round(Scaling.CAP * e);
+			//experiência: do andar 11 em diante toda luta vale algo; quem está atrás do andar ganha mais, quem está na frente ganha menos
+			int lvl = Dungeon.hero.lvl, due = Math.round(Scaling.level(number));
+			com.qsr.customspd.actors.mobs.Brute b = new com.qsr.customspd.actors.mobs.Brute();
+			Scaling.onSpawn(b);
+			int least = Integer.MAX_VALUE;
+			float[] xp = new float[3]; //atrás, no nível, na frente
+			for (int k = 0; k < 3; k++) {
+				Dungeon.hero.lvl = due + (k - 1) * 5;
+				for (int i = 0; i < 300; i++) {
+					int got = Scaling.exp(b);
+					least = Math.min(least, got);
+					xp[k] += got / 300f;
+				}
+			}
+			Dungeon.hero.lvl = lvl;
+			boolean exp = !slow || (least >= 1 && xp[0] > xp[1] && xp[1] > xp[2]);
 			Cheats.set(Cheats.HARD, true);
-			float hard = Scaling.damage(r) / (1f + Scaling.DMG * e);
+			float hard = Scaling.damage(r) / (1f + Scaling.DMG * grown);
+			boolean magic = Math.abs(Scaling.magic(r) - 1.3f) < 0.01f;
 			Cheats.set(Cheats.HARD, false);
 			Cheats.set(Cheats.NIGHTMARE, true);
-			float night = Scaling.damage(r) / (1f + Scaling.DMG * e);
+			float night = Scaling.damage(r) / (1f + Scaling.DMG * grown);
+			magic &= Math.abs(Scaling.magic(r) - 1.6f) < 0.01f;
 			boolean both = Cheats.challenge() && Cheats.nightmare();
 			Cheats.set(Cheats.NIGHTMARE, false);
-			boolean modes = Math.abs(hard - 1.3f) < 0.01f && Math.abs(night - 1.6f) < 0.01f && both && !Cheats.challenge();
+			boolean modes = Math.abs(hard - 1.3f) < 0.01f && Math.abs(night - 1.6f) < 0.01f && both && !Cheats.challenge()
+					&& magic && Scaling.magic(r) == 1f; //a magia dos inimigos acompanha os modos
 			boolean ally = Scaling.hp(Dungeon.hero) == 1f;
 			boolean tiers = com.qsr.customspd.actors.hero.Talent.MAX_TALENT_TIERS == 6
 					&& Dungeon.hero.talents.get(5).containsKey(com.qsr.customspd.actors.hero.Talent.MT_CRIT);
-			boolean ok = e > 0 && hp && cap && modes && ally && tiers;
+			boolean ok = e > 0 && hp && cap && exp && modes && ally && tiers;
 			log((ok ? "OK" : "FALHA") + " escala andar=" + Floors.number(Dungeon.levelName) + " extra=" + e
 					+ " rato vida " + base.HT + "->" + r.HT + " limite " + base.maxLvl + "->" + r.maxLvl
+					+ String.format(java.util.Locale.ROOT, " exp do bruto: 5 niveis atras %.1f, no nivel %d %.1f, 5 na frente %.1f, menor %d", xp[0], due, xp[1], xp[2], least)
 					+ " dificil=" + hard + " pesadelo=" + night + " heroi=" + ally + " faixa6=" + tiers);
 		} catch (Throwable t) {
 			log("FALHA escala: " + t);

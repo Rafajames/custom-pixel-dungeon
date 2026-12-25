@@ -147,7 +147,7 @@ public class Merchant extends NPC {
 		if (item instanceof SharpenRune) return 400;
 		if (item instanceof Fragments) return 175;
 		if (item instanceof com.qsr.customspd.items.potions.elixirs.ElixirOfMight) return 450;
-		if (item instanceof com.qsr.customspd.items.scrolls.ScrollOfUpgrade) return 600;
+		if (item instanceof com.qsr.customspd.items.scrolls.ScrollOfUpgrade) return 300; //era 600, com os 10 fragmentos que valem um pergaminho por 175 na mesma janela
 		if (item instanceof Arrows) return 15 * item.quantity();
 		if (item instanceof com.qsr.customspd.items.Ankh) return 750;
 		return Math.max(150, item.value() * 5);

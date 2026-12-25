@@ -23,17 +23,17 @@
   "enchantments": [
   {
   "type": "curses.Dazzling",
-  "chance": 0.25
+  "chance": 0.25,
   "strength": 9
   },
   {
   "type": "enchantments.Blocking",
-  "chance": 0.25
+  "chance": 0.25,
   "strength": 3
   },
   {
   "type": "enchantments.Chilling",
-  "chance": 0.25
+  "chance": 0.25,
   "strength": 2
   }
   ],
@@ -42,7 +42,7 @@
   "loot": {
 	"type": "bombs.Flashbang"
   },
-  "loot_chance": 0.16
+  "loot_chance": 0.16,
   "alignment": "enemy",
   "dialogues": 0,
   "anger_yell": false,

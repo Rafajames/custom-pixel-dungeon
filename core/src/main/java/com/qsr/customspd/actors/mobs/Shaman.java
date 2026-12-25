@@ -123,7 +123,7 @@ public abstract class Shaman extends Mob {
 			}
 			
 			int dmg = Random.NormalIntRange( 6, 15 );
-			dmg = Math.round(dmg * AscensionChallenge.statModifier(this));
+			dmg = Math.round(dmg * AscensionChallenge.statModifier(this) * com.qsr.customspd.james.Scaling.magic(this));
 			enemy.damage( dmg, new EarthenBolt() );
 			
 			if (!enemy.isAlive() && enemy == Dungeon.hero) {

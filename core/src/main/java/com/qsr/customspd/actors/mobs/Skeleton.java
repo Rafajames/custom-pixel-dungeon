@@ -70,7 +70,7 @@ public class Skeleton extends Mob {
 			Char ch = findChar( pos + PathFinder.NEIGHBOURS8[i] );
 			if (ch != null && ch.isAlive()) {
 				int damage = Math.round(Random.NormalIntRange(6, 12));
-				damage = Math.round( damage * AscensionChallenge.statModifier(this));
+				damage = Math.round( damage * AscensionChallenge.statModifier(this) * com.qsr.customspd.james.Scaling.magic(this));
 				damage = Math.max( 0,  damage - (ch.drRoll() + ch.drRoll()) );
 				ch.damage( damage, this );
 				if (ch == Dungeon.hero && !ch.isAlive()) {

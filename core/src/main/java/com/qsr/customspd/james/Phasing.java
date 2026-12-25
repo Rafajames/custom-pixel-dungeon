@@ -36,7 +36,7 @@ public class Phasing extends FlavourBuff {
 	@Override public void tintIcon(Image icon) { icon.hardlight(0.6f, 0.4f, 1f); }
 	@Override public String name() { return Tr.t("Specter form"); }
 	@Override public String desc() {
-		return Tr.t("You walk through walls, fall into pits unharmed and nothing affects you, but you can't attack.\n\nTurns remaining: ") + dispTurns() + ".";
+		return Tr.t("You walk through walls, fall into pits unharmed and nothing affects you, but you can't attack. Shadow Step (without the strike) and Spectral Double still work.\n\nTurns remaining: ") + dispTurns() + ".";
 	}
 
 	@Override

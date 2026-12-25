@@ -4,6 +4,7 @@ import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Char;
 import com.qsr.customspd.actors.hero.Hero;
 import com.qsr.customspd.actors.mobs.Mob;
+import com.watabou.utils.Random;
 
 /**
  * Força dos inimigos andar a andar.
@@ -13,9 +14,15 @@ import com.qsr.customspd.actors.mobs.Mob;
  * continua juntando melhorias, e o herói para de ganhar XP.
  *
  * "extra" = quantos andares o herói já desceu além da profundidade do andar. Cada andar extra:
- * vida +3,5%, dano +2%, acerto e esquiva +1,2%, XP +2% e o limite de nível do inimigo
- * (acima dele o inimigo não dá XP) sobe 0,21. Com isso o herói chega perto do nível 30 no
- * andar 70 e do 50 perto do fim.
+ * vida +3,5%, dano +2%, acerto e esquiva +1,2%. Do 51º extra em diante (perto do andar 65), um terço
+ * disso: ali o herói já cresce mais devagar, e os inimigos das regiões 4 e 5 já são mais fortes de
+ * origem. Sem o freio, vencer um inimigo comum custava 5 a 20 vezes o que custa no Shattered.
+ *
+ * Experiência (25/12): até o andar 10 vale a regra do Shattered. Dali em diante cada andar tem um
+ * nível esperado (level: 10 no andar 10, 24 no 52, 33 no 78, 50 no 130, um nível a cada 3 andares) e
+ * TODO inimigo dá experiência: a da espécie, no ritmo do andar; quem está atrás do esperado ganha
+ * mais e quem está na frente ganha menos (exp). Antes havia um corte seco, e do 53 ao 78 quase 9 em
+ * cada 10 lutas não davam nada. Chefes ficam de fora: o prêmio deles cresce +2% por andar extra.
  *
  * Por andar e não pelo nível do herói: ficar mais forte continua valendo a pena
  * (escala pelo nível do herói pune quem evolui, a crítica clássica ao Oblivion).
@@ -24,14 +31,61 @@ import com.qsr.customspd.actors.mobs.Mob;
 public class Scaling {
 
 	public static final float HP = 0.035f, DMG = 0.02f, SKILL = 0.012f, XP = 0.02f, CAP = 0.21f;
+	/** andares extras no ritmo cheio; os que passam disso crescem só uma parte */
+	private static final int FULL = 50;
+	private static final float SLOWER = 1 / 3f;
 
-	/** andares além da profundidade do andar atual; nas missões (fora do caminho) conta o andar mais fundo já visitado */
-	public static int extra() {
+	/** até este andar (número mostrado) a experiência é a do Shattered; depois, um nível a cada FLOORS_PER_LEVEL andares */
+	public static final int EARLY = 10;
+	private static final float FLOORS_PER_LEVEL = 3f;
+	/** cada nível acima do esperado deixa a experiência em 75%; cada nível abaixo aumenta na mesma conta, até o triplo */
+	private static final float AHEAD = 0.75f, CATCH_UP = 3f;
+	/** o inimigo só para de deixar itens para quem passou muito do nível do andar */
+	private static final int LOOT_MARGIN = 8;
+
+	/** número mostrado do andar atual; nas missões (fora do caminho) conta o andar mais fundo já visitado */
+	public static int floor() {
 		if (Dungeon.layout == null || Dungeon.levelName == null || Dungeon.depth <= 0) return 0;
 		int number = Floors.number(Dungeon.levelName);
-		if (number == 0) number = Dungeon.deepestNumber();
-		int n = number - 1; //a cidade é o 1
+		return number == 0 ? Dungeon.deepestNumber() : number;
+	}
+
+	/** andares além da profundidade do andar atual */
+	public static int extra() {
+		int n = floor() - 1; //a cidade é o 1
 		return n <= 0 ? 0 : Math.max(0, n - Dungeon.depth);
+	}
+
+	/** quanto um número do inimigo (vida, dano, acerto) cresce no andar atual, a esse tanto por andar extra */
+	public static float growth(float rate) {
+		int e = extra();
+		return 1f + rate * (Math.min(e, FULL) + Math.max(0, e - FULL) * SLOWER);
+	}
+
+	/** nível esperado do herói num andar (número mostrado) */
+	public static float level(int number) {
+		return number <= EARLY ? Math.max(1, number) : EARLY + (number - EARLY) / FLOORS_PER_LEVEL;
+	}
+
+	private static boolean boss(Mob m) {
+		return Char.hasProp(m, Char.Property.BOSS) || Char.hasProp(m, Char.Property.MINIBOSS);
+	}
+
+	/** experiência que este inimigo dá ao herói agora (Mob.destroy e AllyBuff) */
+	public static int exp(Mob m) {
+		Hero hero = Dungeon.hero;
+		int number = floor();
+		//invocados e criaturas sem prêmio (limite negativo ou zero), começo do jogo e chefes: a regra do Shattered
+		if (m.EXP <= 0 || m.maxLvl <= 0 || number <= EARLY || boss(m)) return hero.lvl <= m.maxLvl ? m.EXP : 0;
+		float expected = level(number);
+		//no Shattered o herói sobe um nível por andar: aqui a mesma luta vale a mesma fração do nível, dividida pelos andares
+		float share = m.EXP * (expected + 1) / (Dungeon.depth + 2) / FLOORS_PER_LEVEL;
+		share *= Math.min(CATCH_UP, (float) Math.pow(AHEAD, hero.lvl - expected));
+		int whole = (int) share;
+		if (Random.Float() < share - whole) whole++;
+		//subindo com o Amuleto, inimigo fraco vale 10 (Mob.destroy): zero aqui deixa aquela regra valer
+		if (whole == 0 && hero.buff(com.qsr.customspd.actors.buffs.AscensionChallenge.class) != null) return 0;
+		return Math.max(1, whole);
 	}
 
 	public static boolean enemy(Char ch) {
@@ -39,9 +93,11 @@ public class Scaling {
 	}
 
 	/** vida, dano e acerto/esquiva de um inimigo agora (andar e modo de dificuldade) */
-	public static float hp(Char ch)    { return enemy(ch) ? (1f + HP * extra()) * Cheats.challengeFactor() : 1f; }
-	public static float damage(Char ch){ return enemy(ch) ? (1f + DMG * extra()) * Cheats.challengeFactor() : 1f; }
-	public static float skill(Char ch) { return enemy(ch) ? 1f + SKILL * extra() : 1f; }
+	public static float hp(Char ch)    { return enemy(ch) ? growth(HP) * Cheats.challengeFactor() : 1f; }
+	public static float damage(Char ch){ return enemy(ch) ? growth(DMG) * Cheats.challengeFactor() : 1f; }
+	public static float skill(Char ch) { return enemy(ch) ? growth(SKILL) : 1f; }
+	/** magia e explosão: não cresce por andar (ela já ignora a armadura do herói), mas acompanha o Difícil e o Pesadelo */
+	public static float magic(Char ch) { return enemy(ch) ? Cheats.challengeFactor() : 1f; }
 
 	/** na primeira vez que o inimigo entra no andar */
 	public static void onSpawn(Mob m) {
@@ -50,7 +106,11 @@ public class Scaling {
 		float percent = m.HP / (float) m.HT;
 		m.HT = Math.max(1, Math.round(m.HT * hp(m)));
 		m.HP = Math.max(1, Math.round(m.HT * percent));
-		if (m.EXP > 0) m.EXP = Math.round(m.EXP * (1f + XP * e));
-		m.maxLvl += Math.round(CAP * e);
+		if (m.EXP > 0 && boss(m)) m.EXP = Math.round(m.EXP * (1f + XP * e));
+		int number = floor();
+		if (m.maxLvl > 0) {
+			m.maxLvl += Math.round(CAP * e);
+			if (number > EARLY) m.maxLvl = Math.max(m.maxLvl, Math.round(level(number)) + LOOT_MARGIN);
+		}
 	}
 }
