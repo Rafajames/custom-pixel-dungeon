@@ -554,6 +554,7 @@ public class AutoTest {
 
 	/** o botão "i" da escolha de personagem: na versão 899 ele fechava o jogo em 8 dos 11 heróis */
 	private static void heroSheets() {
+		com.qsr.customspd.Badges.loadGlobal(); //a tela de escolha também carrega antes (a aba de habilidades consulta as conquistas)
 		String broken = "";
 		for (HeroClass c : HeroClass.values()) {
 			try {
@@ -561,7 +562,7 @@ public class AutoTest {
 				if (!sheet.everyLineHasIcon()) broken += " " + c.name() + " (linha sem ícone)";
 				sheet.destroy();
 			} catch (Throwable e) {
-				broken += " " + c.name() + " (" + e.getClass().getSimpleName() + ")";
+				broken += " " + c.name() + " (" + e + (e.getStackTrace().length > 0 ? " em " + e.getStackTrace()[0] : "") + ")";
 			}
 		}
 		log((broken.isEmpty() ? "OK" : "FALHA") + " ficha dos heróis na tela de escolha" + (broken.isEmpty() ? "" : ":" + broken));

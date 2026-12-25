@@ -24,6 +24,7 @@ package com.qsr.customspd.actors.buffs;
 import com.qsr.customspd.Challenges;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.assets.Asset;
+import com.qsr.customspd.messages.Messages;
 import com.qsr.customspd.ui.BuffIndicator;
 import com.watabou.utils.Bundle;
 
@@ -59,6 +60,21 @@ public class LockedFloor extends Buff {
 
 	public boolean regenOn(){
 		return left >= 1;
+	}
+
+	/** andar parado de propósito no JSON (a vila): dá para sair e não há chefe */
+	private static boolean restPlace(){
+		return Dungeon.layout.getDungeon().get(Dungeon.levelName).getLocked();
+	}
+
+	@Override
+	public String name() {
+		return restPlace() ? Messages.get(this, "rest_name") : super.name();
+	}
+
+	@Override
+	public String desc() {
+		return restPlace() ? Messages.get(this, "rest_desc") : super.desc();
 	}
 
 	private final String LEFT = "left";

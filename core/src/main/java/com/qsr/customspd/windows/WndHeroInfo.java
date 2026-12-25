@@ -171,19 +171,25 @@ public class WndHeroInfo extends WndTabbed {
 						new ItemSprite(GeneralAsset.WAR_HAMMER),
 						new ItemSprite(GeneralAsset.THROWING_SPIKE),
 						new ItemSprite(GeneralAsset.SCROLL_ISAZ)};
-			//personagens novos: a arma e o objeto que abre os poderes
+			//personagens novos: a arma, o objeto que abre os poderes, com o que começa e o que conhece
 			case FIGHTER:
-				return new Image[]{ new ItemSprite(GeneralAsset.JAMES_GLOVES), new ItemSprite(GeneralAsset.JAMES_BELT)};
+				return new Image[]{ new ItemSprite(GeneralAsset.JAMES_GLOVES), new ItemSprite(GeneralAsset.JAMES_BELT),
+						new ItemSprite(GeneralAsset.THROWING_STONE), new ItemSprite(GeneralAsset.SCROLL_ISAZ)};
 			case ARCHER:
-				return new Image[]{ new ItemSprite(GeneralAsset.JAMES_CROSSBOW), new ItemSprite(GeneralAsset.JAMES_QUIVER)};
+				return new Image[]{ new ItemSprite(GeneralAsset.JAMES_CROSSBOW), new ItemSprite(GeneralAsset.JAMES_QUIVER),
+						new ItemSprite(GeneralAsset.JAMES_HUNTER_DAGGER), new ItemSprite(GeneralAsset.SCROLL_ISAZ)};
 			case SPECTRAL:
-				return new Image[]{ new ItemSprite(GeneralAsset.JAMES_ICE_KATANA), new ItemSprite(GeneralAsset.JAMES_MASK)};
+				return new Image[]{ new ItemSprite(GeneralAsset.JAMES_ICE_KATANA), new ItemSprite(GeneralAsset.JAMES_MASK),
+						new ItemSprite(GeneralAsset.THROWING_SPIKE), new ItemSprite(GeneralAsset.SCROLL_ISAZ)};
 			case SUMMONER:
-				return new Image[]{ new ItemSprite(GeneralAsset.JAMES_BELL), new ItemSprite(GeneralAsset.JAMES_BELL_SKULL)};
+				return new Image[]{ new ItemSprite(GeneralAsset.JAMES_BELL), new ItemSprite(GeneralAsset.JAMES_BELL_SKULL),
+						new ItemSprite(GeneralAsset.MAGES_STAFF), new ItemSprite(GeneralAsset.SCROLL_ISAZ)};
 			case DRUID:
-				return new Image[]{ new ItemSprite(GeneralAsset.JAMES_SLINGSHOT), new ItemSprite(GeneralAsset.POUCH)};
+				return new Image[]{ new ItemSprite(GeneralAsset.JAMES_SLINGSHOT), new ItemSprite(GeneralAsset.POUCH),
+						new ItemSprite(GeneralAsset.SICKLE), new ItemSprite(GeneralAsset.SCROLL_ISAZ)};
 			case CLERIC:
-				return new Image[]{ new ItemSprite(GeneralAsset.HOLY_TOME), new ItemSprite(GeneralAsset.JAMES_CUDGEL)};
+				return new Image[]{ new ItemSprite(GeneralAsset.HOLY_TOME), image(GeneralAsset.HERO_ICON_SPD_GUIDING_LIGHT),
+						new ItemSprite(GeneralAsset.JAMES_CUDGEL), new ItemSprite(GeneralAsset.SCROLL_ISAZ)};
 		}
 	}
 
