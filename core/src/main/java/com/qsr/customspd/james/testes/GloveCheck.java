@@ -41,7 +41,7 @@ public class GloveCheck {
 	public static void frame(String dir) {
 		for (int i = 0; i < Cheats.KEYS.length; i++) Cheats.set(i, false);
 		if (!PowerCheck.findField()) {
-			AutoTest.log("FALHA luvas: sem campo livre");
+			AutoTest.log("FALHA luvas: campo");
 			AutoTest.finish();
 			return;
 		}
