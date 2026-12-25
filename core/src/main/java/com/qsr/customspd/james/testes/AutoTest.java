@@ -1372,7 +1372,25 @@ public class AutoTest {
 			Scaling.onSpawn(r);
 			int want = Math.round(base.HT * (1f + Scaling.HP * e));
 			boolean hp = r.HT == want && r.HP == r.HT;
-			boolean cap = r.maxLvl == base.maxLvl + Math.round(Scaling.CAP * e);
+			int number = Scaling.floor();
+			boolean slow = number > Scaling.EARLY;
+			boolean cap = slow ? r.maxLvl >= Scaling.level(number) + 5 : r.maxLvl == base.maxLvl + Math.round(Scaling.CAP * e);
+			//experiência: do andar 11 em diante toda luta vale algo; quem está atrás do andar ganha mais, quem está na frente ganha menos
+			int lvl = Dungeon.hero.lvl, due = Math.round(Scaling.level(number));
+			com.qsr.customspd.actors.mobs.Brute b = new com.qsr.customspd.actors.mobs.Brute();
+			Scaling.onSpawn(b);
+			int least = Integer.MAX_VALUE;
+			float[] xp = new float[3]; //atrás, no nível, na frente
+			for (int k = 0; k < 3; k++) {
+				Dungeon.hero.lvl = due + (k - 1) * 5;
+				for (int i = 0; i < 300; i++) {
+					int got = Scaling.exp(b);
+					least = Math.min(least, got);
+					xp[k] += got / 300f;
+				}
+			}
+			Dungeon.hero.lvl = lvl;
+			boolean exp = !slow || (least >= 1 && xp[0] > xp[1] && xp[1] > xp[2]);
 			Cheats.set(Cheats.HARD, true);
 			float hard = Scaling.damage(r) / (1f + Scaling.DMG * e);
 			Cheats.set(Cheats.HARD, false);
@@ -1384,9 +1402,10 @@ public class AutoTest {
 			boolean ally = Scaling.hp(Dungeon.hero) == 1f;
 			boolean tiers = com.qsr.customspd.actors.hero.Talent.MAX_TALENT_TIERS == 6
 					&& Dungeon.hero.talents.get(5).containsKey(com.qsr.customspd.actors.hero.Talent.MT_CRIT);
-			boolean ok = e > 0 && hp && cap && modes && ally && tiers;
+			boolean ok = e > 0 && hp && cap && exp && modes && ally && tiers;
 			log((ok ? "OK" : "FALHA") + " escala andar=" + Floors.number(Dungeon.levelName) + " extra=" + e
 					+ " rato vida " + base.HT + "->" + r.HT + " limite " + base.maxLvl + "->" + r.maxLvl
+					+ String.format(java.util.Locale.ROOT, " exp do bruto: 5 niveis atras %.1f, no nivel %d %.1f, 5 na frente %.1f, menor %d", xp[0], due, xp[1], xp[2], least)
 					+ " dificil=" + hard + " pesadelo=" + night + " heroi=" + ally + " faixa6=" + tiers);
 		} catch (Throwable t) {
 			log("FALHA escala: " + t);

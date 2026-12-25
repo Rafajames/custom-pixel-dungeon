@@ -80,6 +80,35 @@ public class Explorador {
 		return HeroClass.FIGHTER;
 	}
 
+	/** só um pedaço do jogo (JAMES_TRECHO=53-78): começa no primeiro andar com um herói já crescido e para depois do último */
+	private static final int[] SECTION = section();
+	private static boolean placed = false;
+
+	private static int[] section() {
+		String t = System.getenv("JAMES_TRECHO");
+		if (!ON || t == null || !t.matches("\\d+-\\d+")) return null;
+		return new int[]{Integer.parseInt(t.substring(0, t.indexOf('-'))), Integer.parseInt(t.substring(t.indexOf('-') + 1))};
+	}
+
+	/** herói do trecho: nível do andar, arma da classe e armadura de couro com as melhorias que o robô costuma ter; mapas iguais para a mesma JAMES_SEMENTE */
+	private static void outfit(Hero hero) {
+		int level = Math.round(com.qsr.customspd.james.Scaling.level(SECTION[0])), plus = Math.round(SECTION[0] * 0.14f);
+		String seed = System.getenv("JAMES_SEMENTE");
+		Dungeon.seed = 1000L * (seed == null || seed.isEmpty() ? 1 : Long.parseLong(seed)) + hero.heroClass.ordinal();
+		while (hero.lvl < level) hero.earnExp(hero.maxExp() - hero.exp, com.qsr.customspd.items.potions.PotionOfExperience.class);
+		hero.STR = 10 + SECTION[0] / 9;
+		if (hero.belongings.weapon instanceof Item) ((Item) hero.belongings.weapon).identify().upgrade(plus);
+		Armor armor = new com.qsr.customspd.items.armor.LeatherArmor();
+		armor.identify();
+		armor.upgrade(plus);
+		hero.belongings.armor = armor;
+		armor.activate(hero);
+		new com.qsr.customspd.items.potions.PotionOfHealing().identify().quantity(3).collect();
+		new com.qsr.customspd.items.food.Food().quantity(3).collect();
+		growUp(hero);
+		hero.HP = hero.HT;
+	}
+
 	private static boolean started = false;
 	private static long startMs, limitMs;
 	private static String dir;
@@ -278,8 +307,20 @@ public class Explorador {
 		}
 		shopping = null;
 
+		if (SECTION != null && !placed) {
+			if (!myTurn) return;
+			placed = true;
+			outfit(hero);
+			travel(Floors.path().get(SECTION[0] - 1), "começa no andar " + SECTION[0] + " no nível " + hero.lvl);
+			return;
+		}
+
 		// novo andar
 		if (!Dungeon.levelName.equals(floor)) arrive();
+		if (SECTION != null && floorNumber > SECTION[1]) {
+			finish("fim do trecho", DONE);
+			return;
+		}
 		if (!hero.isAlive()) {
 			event("MORTE DE VERDADE (o Ankh não segurou)");
 			finish("morreu de verdade", DIED);

@@ -62,7 +62,7 @@ public abstract class AllyBuff extends Buff{
 
 			AscensionChallenge.processEnemyKill(enemy);
 
-			int exp = hero.lvl <= enemy.maxLvl ? enemy.EXP : 0;
+			int exp = com.qsr.customspd.james.Scaling.exp(enemy);
 			if (exp > 0) {
 				hero.sprite.showStatus(CharSprite.POSITIVE, Messages.get(enemy, "exp", exp));
 			}
