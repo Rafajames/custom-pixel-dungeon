@@ -275,7 +275,7 @@ public final class Besteiro {
 			if (bow != null && hero.sprite != null && hero.sprite.parent != null && Dungeon.level.heroFOV[cell]) {
 				MissileSprite ms = (MissileSprite) hero.sprite.parent.recycle(MissileSprite.class);
 				ms.reset(cell, aim.pos, bow.knockArrow(), null);
-				Sample.INSTANCE.play(Assets.Sounds.ATK_SPIRITBOW, 0.7f);
+				Sample.INSTANCE.play(Assets.Sounds.ATK_CROSSBOW, 0.7f);
 			}
 			aim.damage(dmg, core != null ? core : hero);
 			if (aim.isAlive() && aim instanceof Mob) ((Mob) aim).aggro(hero);

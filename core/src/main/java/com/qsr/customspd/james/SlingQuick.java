@@ -118,7 +118,7 @@ public class SlingQuick extends Buff implements ActionIndicator.Action {
 	@Override
 	public String actionName() {
 		Item i = item();
-		return i != null ? i.name() : Tr.t("Slingshot");
+		return i != null ? i.name() : Tr.t("slingshot");
 	}
 
 	@Override

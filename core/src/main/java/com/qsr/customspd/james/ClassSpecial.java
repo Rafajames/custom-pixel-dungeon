@@ -294,7 +294,7 @@ public class ClassSpecial extends Buff implements ActionIndicator.Action {
 		}
 		start(hero);
 		hero.sprite.zap(enemy.pos);
-		Sample.INSTANCE.play(Assets.Sounds.ATK_SPIRITBOW, 1, 0.8f);
+		Sample.INSTANCE.play(Assets.Sounds.ATK_CROSSBOW, 1, 0.8f);
 		SpecialFx.volley(hero.sprite, enemy, bow.knockArrow(), new Callback() {
 			@Override
 			public void call() {
@@ -458,6 +458,7 @@ public class ClassSpecial extends Buff implements ActionIndicator.Action {
 				return "\n\n" + Tr.t("Special: ") + "_" + name(cls) + "_. " + about(cls);
 			case SUMMONER: case WARRIOR: case ROGUE:
 				return "\n\n" + Tr.t("Special: ") + "_" + name(cls) + "_. " + about(cls) + Tr.t(" It is replaced when you choose a subclass.");
+			case HUNTRESS: return "\n\n" + Tr.t("Special: ") + SpiritFocus.about();
 			default: return "";
 		}
 	}

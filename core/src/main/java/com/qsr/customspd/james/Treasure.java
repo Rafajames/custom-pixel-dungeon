@@ -158,7 +158,7 @@ public abstract class Treasure extends Artifact {
 	/** Lutador: cada golpe enche o combo */
 	public static class ChampionBelt extends Treasure {
 		{ image = GeneralAsset.JAMES_BELT; charge = 0; }
-		String label() { return Tr.t("Champion's Sash"); }
+		String label() { return Tr.t("champion's sash"); }
 		@Override String menuLabel() { return Tr.t("Champion's Blow"); }
 		String text() { return Tr.t("Every hit you land fills the combo. When full, unleash a devastating blow on an adjacent enemy."); }
 		@Override float regen() { return 0; }
@@ -196,7 +196,7 @@ public abstract class Treasure extends Artifact {
 		/** quantas flechas cabem: 10 e mais 5 por nível */
 		public int capacity() { return 10 + 5 * level(); }
 
-		String label() { return Tr.t("Bolt Quiver"); }
+		String label() { return Tr.t("bolt quiver"); }
 
 		/** James (20/12): os poderes da besta moram na aljava. Tocar na aljava abre o menu, como o domo do Clérigo. */
 		public static final String AC_POWERS = "PODERES";
@@ -303,7 +303,7 @@ public abstract class Treasure extends Artifact {
 	/** Espectral: vira fantasma */
 	public static class SpectralMask extends Treasure {
 		{ image = GeneralAsset.JAMES_MASK; }
-		String label() { return Tr.t("Spectral Mask"); }
+		String label() { return Tr.t("spectral mask"); }
 		@Override String menuLabel() { return Tr.t("Become a specter"); }
 		String text() { return Tr.t("You become a specter: you walk through walls, fall into pits unharmed and nothing affects you, but you can't attack."); }
 		@Override boolean use(Hero hero) {
@@ -321,7 +321,7 @@ public abstract class Treasure extends Artifact {
 		@Override public Asset image() {
 			return Dungeon.hero != null && Dungeon.hero.subClass == HeroSubClass.NECROMANCER ? GeneralAsset.JAMES_BELL_SKULL : super.image();
 		}
-		String label() { return Tr.t("Bell of Pacts"); }
+		String label() { return Tr.t("bell of pacts"); }
 		@Override String menuLabel() { return Tr.t("Call companion"); }
 		String text() { return Tr.t("Calls your companion. If it is already alive, restores its health.") + (Dungeon.hero != null && Dungeon.hero.heroClass == HeroClass.SUMMONER ? "\n\n" + Tr.t("The bell also keeps the equipment of your pact copies: choose a weapon or a wand, an armor and a posture for each one.") : ""); }
 		/** o mesmo botão da Rosa Seca, para a Cópia do Pacto */
@@ -362,7 +362,7 @@ public abstract class Treasure extends Artifact {
 	/** Clérigo: salva da morte sozinho */
 	public static class Reliquary extends Treasure {
 		{ image = GeneralAsset.JAMES_RELIQUARY; }
-		String label() { return Tr.t("Reliquary"); }
+		String label() { return Tr.t("reliquary"); }
 		String text() { return Tr.t("When fully charged, saves you from death and restores half your health. Recharges slowly."); }
 		@Override String verb() { return null; }
 		@Override float regen() { return 0.2f; }

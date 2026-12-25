@@ -85,7 +85,7 @@ public class Weapons {
 
 	public static class ThunderBlade extends Base {
 		{ image = GeneralAsset.JAMES_THUNDER_BLADE; hitSound = Assets.Sounds.HIT_SLASH; }
-		String label() { return Tr.t("Thundering Blade"); }
+		String label() { return Tr.t("thundering blade"); }
 		String text()  { return Tr.t("Lightning jumps from the target to nearby enemies."); }
 		int color()    { return 0xFFFF33; }
 
@@ -104,7 +104,7 @@ public class Weapons {
 
 	public static class VampireScythe extends Base {
 		{ image = GeneralAsset.JAMES_VAMPIRE_SCYTHE; hitSound = Assets.Sounds.HIT_SLASH; hitSoundPitch = 0.8f; }
-		String label() { return Tr.t("Vampiric Scythe"); }
+		String label() { return Tr.t("vampiric scythe"); }
 		String text()  { return Tr.t("Steals part of the damage as health."); }
 		int color()    { return 0xCC0033; }
 
@@ -122,7 +122,7 @@ public class Weapons {
 
 	public static class SeismicHammer extends Base {
 		{ image = GeneralAsset.JAMES_SEISMIC_HAMMER; hitSound = Assets.Sounds.HIT_CRUSH; }
-		String label() { return Tr.t("Seismic Hammer"); }
+		String label() { return Tr.t("seismic hammer"); }
 		String text()  { return Tr.t("Shakes the ground, wounding and sometimes stunning those around you."); }
 		int color()    { return 0xCC8833; }
 
@@ -141,7 +141,7 @@ public class Weapons {
 
 	public static class IceKatana extends Base {
 		{ image = GeneralAsset.JAMES_ICE_KATANA;; hitSound = Assets.Sounds.HIT_SLASH; hitSoundPitch = 1.3f; }
-		String label() { return Tr.t("Ice Katana"); }
+		String label() { return Tr.t("ice katana"); }
 		String text()  { return Tr.t("Chills the target, can freeze it and deals more damage to frozen enemies."); }
 		int color()    { return 0x66DDFF; }
 
@@ -164,7 +164,7 @@ public class Weapons {
 	/** Luvas do Lutador: com ele, o dano é o dos punhos mais o nível das luvas. */
 	public static class CombatGloves extends Base {
 		{ image = GeneralAsset.JAMES_GLOVES; hitSound = Assets.Sounds.HIT; }
-		String label() { return Tr.t("Combat Gloves"); }
+		String label() { return Tr.t("combat gloves"); }
 		String text()  { return Tr.t("They strengthen the Fighter's punches. Each level makes every punch stronger; the powers get part of it."); }
 		int color()    { return 0xFF6644; }
 		@Override public ItemSprite.Glowing glowing() { return null; }
@@ -178,7 +178,7 @@ public class Weapons {
 	/** Maça do Clérigo, com os números do jogo oficial. */
 	public static class Cudgel extends Base {
 		{ image = GeneralAsset.JAMES_CUDGEL; hitSound = Assets.Sounds.HIT_CRUSH; ACC = 1.4f; }
-		String label() { return Tr.t("Mace"); }
+		String label() { return Tr.t("cudgel"); }
 		String text()  { return Tr.t("The Cleric's light weapon: hits more easily."); }
 		int color()    { return 0xFFDD88; }
 		@Override public ItemSprite.Glowing glowing() { return null; }
@@ -190,7 +190,7 @@ public class Weapons {
 	/** Druida: foice pequena de colher ervas (James 21/12), arma de reserva, mais fraca que a adaga */
 	public static class DruidSickle extends Base {
 		{ image = GeneralAsset.SICKLE; hitSound = Assets.Sounds.HIT_SLASH; }
-		String label() { return Tr.t("Small Sickle"); }
+		String label() { return Tr.t("small sickle"); }
 		String text()  { return Tr.t("The Druid's herb-gathering sickle. Weak: it's for when an enemy gets close."); }
 		int color()    { return 0x66BB44; }
 		@Override public ItemSprite.Glowing glowing() { return null; }
@@ -199,7 +199,7 @@ public class Weapons {
 
 	public static class HunterDagger extends Base {
 		{ image = GeneralAsset.JAMES_HUNTER_DAGGER; hitSound = Assets.Sounds.HIT_STAB; }
-		String label() { return Tr.t("Hunting Dagger"); }
+		String label() { return Tr.t("hunting dagger"); }
 		String text()  { return Tr.t("The Crossbowman's short blade: hits more easily."); }
 		int color()    { return 0x88CC55; }
 		@Override public ItemSprite.Glowing glowing() { return null; }

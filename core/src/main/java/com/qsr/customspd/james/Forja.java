@@ -134,7 +134,7 @@ public class Forja {
 	}
 
 	private static String pct(float m) {
-		return "x" + String.format(java.util.Locale.ROOT, "%.2f", m).replace('.', ',');
+		return "x" + Tr.num(m, 2);
 	}
 
 	private static String range(int a, int b) {
@@ -182,7 +182,7 @@ public class Forja {
 			out.add(new Line(Tr.t("Slingshot (hero lvl ") + hero.lvl + ", +" + Math.max(0, sling.trueLevel()) + ")", range(a, b), false));
 			out.add(new Line(grade, pct(m), false));
 			float f = Slingshot.force(hero);
-			out.add(new Line(Tr.t("Slingshot force (strength ") + hero.STR() + ")", "x" + String.format(java.util.Locale.ROOT, "%.1f", f).replace('.', ','), false));
+			out.add(new Line(Tr.t("Slingshot force (strength ") + hero.STR() + ")", "x" + Tr.num(f, 1), false));
 			out.add(new Line(Tr.t("Damage per shot"), range(Math.round(sling.min() * f), Math.round(sling.max() * f)), true));
 		} else if (item instanceof DamageWand) {
 			DamageWand d = (DamageWand) item;

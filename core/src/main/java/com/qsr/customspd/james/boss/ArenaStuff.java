@@ -29,7 +29,7 @@ public class ArenaStuff {
 			image = GeneralAsset.MEAT;
 			stackable = true;
 		}
-		@Override public String name() { return Tr.t("Meat bait"); }
+		@Override public String name() { return Tr.t("meat bait"); }
 		@Override public String desc() { return Tr.t("Old, greenish meat with a very strong smell. Not fit to eat. Throw it on the ground near the Rat Beast: it can only be hurt while eating the bait."); }
 		/** brilho verde, para não parecer a carne comum */
 		@Override public com.qsr.customspd.sprites.ItemSprite.Glowing glowing() { return new com.qsr.customspd.sprites.ItemSprite.Glowing(0x77CC33, 2f); }
@@ -43,7 +43,7 @@ public class ArenaStuff {
 			image = GeneralAsset.JAMES_GEAR;
 			stackable = true;
 		}
-		@Override public String name() { return Tr.t("Gear"); }
+		@Override public String name() { return Tr.t("gear"); }
 		@Override public String desc() { return Tr.t("Combine three to assemble the key to the garage gate."); }
 		@Override public boolean isUpgradable() { return false; }
 		@Override public boolean isIdentified() { return true; }

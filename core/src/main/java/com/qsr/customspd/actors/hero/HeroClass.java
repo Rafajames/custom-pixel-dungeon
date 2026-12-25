@@ -99,25 +99,31 @@ public enum HeroClass {
 	private String[] texts(){
 		switch (this) {
 			case FIGHTER: return new String[]{Tr.t("fighter"),
-					Tr.t("Fights bare-handed, with strikes that are powers."), Tr.t("Powers: Fire Fist, Flurry, Tornado Kick, Counterattack, Throw and Supreme Aura.")};
+					Tr.t("Fights bare-handed, with strikes that are powers."), Tr.t("The Fighter starts with the _Champion's Sash_, which opens the powers menu: Fire Fist, Flurry, Tornado Kick, Counterattack, Throw and Supreme Aura.\n\nThe Fighter also starts with _combat gloves_, _three throwing stones_, cloth armor with the _Broken Seal_, a waterskin and a velvet pouch.\n\nThe Fighter automatically identifies:\n_-_ Scrolls of Identify\n_-_ Potions of Healing\n_-_ Scrolls of Rage")};
 			case ARCHER: return new String[]{Tr.t("crossbowman"),
-					Tr.t("A mechanical dwarven crossbow that evolves with each tier and unlocks powers that spend bolts."), Tr.t("Dwarven Crossbow, hunting dagger, 10 bolts and the Bolt Quiver.")};
+					Tr.t("A mechanical dwarven crossbow that evolves with each tier and unlocks powers that spend bolts."), Tr.t("The Crossbowman starts with a _unique dwarven crossbow_, whose regular shots never run out, and the _Bolt Quiver_ with _10 bolts_: it opens the powers menu, and each power spends a bolt.\n\nThe Crossbowman also starts with a _hunting dagger_, cloth armor, a waterskin and a velvet pouch.\n\nThe Crossbowman automatically identifies:\n_-_ Scrolls of Identify\n_-_ Potions of Mind Vision\n_-_ Scrolls of Lullaby")};
 			case SPECTRAL: return new String[]{Tr.t("spectral blade"),
-					Tr.t("Ice katana, shadow steps and ranged slashes."), Tr.t("Powers: Shadow Step, Emerald Blade, Touch of the Beyond and Spectral Double.")};
+					Tr.t("Ice katana, shadow steps and ranged slashes."), Tr.t("The Spectral Blade starts with the _Spectral Mask_, which opens the powers menu: Shadow Step, Emerald Blade, Touch of the Beyond and Spectral Double.\n\nThe Spectral Blade also starts with an _ice katana_, _two throwing spikes_, cloth armor, a waterskin and a velvet pouch.\n\nThe Spectral Blade automatically identifies:\n_-_ Scrolls of Identify\n_-_ Potions of Strength\n_-_ Scrolls of Mirror Image")};
 			case SUMMONER: return new String[]{Tr.t("summoner"),
-					Tr.t("Fights with allies of their own summoning."), Tr.t("Powers: Summon Ally, Shockwave and Blood Pact. The Necromancer subclass raises the dead and the Doppelganger multiplies.")};
+					Tr.t("Fights with allies of their own summoning."), Tr.t("The Summoner starts with the _Bell of Pacts_, which opens the powers menu: Summon Ally, Shockwave and Blood Pact. The Necromancer subclass raises the dead and the Doppelganger multiplies.\n\nThe Summoner also starts with a _mage's staff_ holding a _wand of magic missile_, cloth armor, a waterskin and a velvet pouch.\n\nThe Summoner automatically identifies:\n_-_ Scrolls of Identify\n_-_ Potions of Liquid Flame\n_-_ Scrolls of Upgrade")};
 			case DRUID: return new String[]{Tr.t("druid"),
-					Tr.t("Shoots pebbles, seeds and runestones with the slingshot; the effect triggers right where they land."), Tr.t("Slingshot, small sickle, 3 seeds and the Seed Pouch, which opens the powers menu.")};
+					Tr.t("Shoots pebbles, seeds and runestones with the slingshot; the effect triggers right where they land."), Tr.t("The Druid starts with a _unique slingshot_: tap it to choose a pebble, a seed or a runestone. The pebbles never run out.\n\nThe Druid also starts with a _small sickle_, _three seeds_ (firebloom, icecap and sungrass), _three throwing stones_, cloth armor, a waterskin and a velvet pouch.\n\nThe Druid automatically identifies:\n_-_ Scrolls of Identify\n_-_ Potions of Healing\n_-_ Scrolls of Rage")};
 			case CLERIC: return new String[]{Tr.t("cleric"),
-					Tr.t("A servant of the light who casts spells with the Holy Tome, as in Shattered."), Tr.t("Starts with a mace, cloth armor and the Holy Tome.")};
+					Tr.t("A servant of the light who casts spells with the Holy Tome, as in Shattered."), Tr.t("The Cleric starts with a _unique Holy Tome_, which casts the spells.\n\nThe Cleric also starts with a _cudgel_, cloth armor, a waterskin and a velvet pouch.\n\nThe Cleric automatically identifies:\n_-_ Scrolls of Identify\n_-_ Potions of Purity\n_-_ Scrolls of Remove Curse")};
 			default: return null;
 		}
 	}
 
 	//monta o personagem a partir da classe base
 	private void setUpNew( Hero hero ){
-		String base = base().name().toLowerCase(java.util.Locale.ENGLISH);
-		setUp(JsonConfigRetriever.INSTANCE.retrieveHeroConfig(base), hero);
+		if (this == CLERIC) {
+			//como no Shattered: sem as pedras do Guerreiro, e conhece outra poção e outro pergaminho
+			new com.qsr.customspd.items.potions.PotionOfPurity().identify();
+			new com.qsr.customspd.items.scrolls.ScrollOfRemoveCurse().identify();
+		} else {
+			String base = base().name().toLowerCase(java.util.Locale.ENGLISH);
+			setUp(JsonConfigRetriever.INSTANCE.retrieveHeroConfig(base), hero);
+		}
 		if (this == FIGHTER || this == SPECTRAL) {
 			if (hero.belongings.weapon != null) {
 				Dungeon.quickslot.clearItem(hero.belongings.weapon);

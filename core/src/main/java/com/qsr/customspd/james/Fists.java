@@ -102,7 +102,7 @@ public class Fists extends Item {
 			Tr.n("Stand on guard for 6 turns: the next melee hit you take is blocked and returned with the force of your punch."),
 			Tr.n("Grabs an adjacent enemy and throws it up to 3 tiles. If it hits a wall or another enemy, both are hurt and stunned."),
 			Tr.n("While you don't move: you see 4 tiles farther, spot enemies in the dark even farther away, and every regular shot deals double damage."),
-			Tr.n("Sets up a crossbow on the ground, up to 3 tiles away, which shoots the nearest enemy (up to 6 tiles) on its own for 10 turns, with a quarter of the damage of your shot."),
+			Tr.n("Sets up a crossbow on the ground, up to 3 tiles away, which shoots the nearest enemy (up to 6 tiles) on its own for 10 turns, with about a sixth of the damage of your shot."),
 			Tr.n("Become a wolf: move 2 tiles per turn and attack with bites. As a wolf, with full energy, tap this button again to howl: every enemy in sight is hurt and flees in dread."),
 			Tr.n("Become a bear, standing up: take less damage, strike 25% harder with your claws and push the enemy back. You gain a shield when you change. As a bear, with full energy, tap this button again to slam the ground: every enemy within 2 tiles is hurt, pushed back and stunned."),
 			Tr.n("Become a bird: fly over traps, water and chasms and dodge more. Deals 30% less damage. As a bird, with full energy, tap this button again to dive in a straight line up to 8 tiles: every enemy in the way is hurt, and you land at the end."),
@@ -203,9 +203,9 @@ public class Fists extends Item {
 	/** nome do item que abre o menu de poderes de cada personagem */
 	static String menuHost(Hero hero){
 		switch (hero.heroClass){
-			case FIGHTER:     return Tr.t("Champion's Sash");
-			case SPECTRAL:    return Tr.t("Spectral Mask");
-			case SUMMONER:    return Tr.t("Bell of Pacts");
+			case FIGHTER:     return Tr.t("champion's sash");
+			case SPECTRAL:    return Tr.t("spectral mask");
+			case SUMMONER:    return Tr.t("bell of pacts");
 			default:          return Tr.t("your item");
 		}
 	}
@@ -423,7 +423,7 @@ public class Fists extends Item {
 			case SUMMONER:  return Tr.t("Summoner's Pact");
 			case DRUID:     return Tr.t("Druid Powers");
 			case CLERIC:    return Tr.t("Holy Book");
-			default:        return Tr.t("Fists of Energy");
+			default:        return Tr.t("fists of energy");
 		}
 	}
 	@Override public String desc() {
@@ -650,7 +650,7 @@ public class Fists extends Item {
 		mine |= power == Besteiro.subPower(hero);
 		mine |= MetaForm.is(hero) && MetaForm.formOfPower(power) >= 0;
 		if (!mine){
-			GLog.w(Tr.t(NAMES[power]) + Tr.t(" was replaced. Remove the shortcut and open the book."));
+			GLog.w(Tr.t(NAMES[power]) + Tr.t(" was replaced by another power. Remove this shortcut from the bar."));
 			return;
 		}
 		if (MetaForm.formOfPower(power) >= 0){
@@ -880,6 +880,7 @@ public class Fists extends Item {
 			hero.sprite.zap(target.pos);
 			hero.sprite.parent.addToFront(new Lightning(target.pos, hero.pos, null));
 			Fx.burst(target.pos, 0x66FF99, 20);
+			Sample.INSTANCE.play(Assets.Sounds.CURSED);
 			int dmg = Random.NormalIntRange(drainLo(hero), drainHi(hero));
 			target.damage(dmg, this);
 			hero.HP = Math.min(hero.HT, hero.HP + dmg / 2);
@@ -890,6 +891,7 @@ public class Fists extends Item {
 		if (power == 30){
 			hero.sprite.zap(target.pos);
 			Fx.ring(target.pos, 0x7733AA, 1.8f);
+			Sample.INSTANCE.play(Assets.Sounds.DEBUFF);
 			for (Char ch : Hit.enemiesNear(target.pos, 1)){
 				Buff.prolong(ch, com.qsr.customspd.actors.buffs.Weakness.class, 10f);
 				Buff.prolong(ch, com.qsr.customspd.actors.buffs.Vulnerable.class, 10f);

@@ -36,7 +36,7 @@ public class VampireArmor extends Armor {
 
 	@Override
 	public String name() {
-		String name = Tr.t("Vampiric Armor");
+		String name = Tr.t("vampiric armor");
 		return glyph != null && (cursedKnown || !glyph.curse()) ? glyph.name(name) : name;
 	}
 

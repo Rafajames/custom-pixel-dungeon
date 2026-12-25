@@ -24,7 +24,7 @@ public class MasterKey extends Artifact {
 		defaultAction = null;
 	}
 
-	@Override public String name() { return Tr.t("Skeleton Key"); }
+	@Override public String name() { return Tr.t("bone key"); }
 
 	@Override
 	public String desc() {
@@ -64,9 +64,9 @@ public class MasterKey extends Artifact {
 		if (++key.exp >= 2 + key.level() && key.level() < key.levelCap) {
 			key.exp = 0;
 			key.upgrade();
-			GLog.p(Tr.t("The Skeleton Key grew stronger!"));
+			GLog.p(Tr.t("The Bone Key grew stronger!"));
 		}
-		GLog.i(Tr.t("The Skeleton Key opened the lock (") + key.charge + "/" + key.chargeCap + ").");
+		GLog.i(Tr.t("The Bone Key opened the lock (") + key.charge + "/" + key.chargeCap + ").");
 		updateQuickslot();
 		return true;
 	}

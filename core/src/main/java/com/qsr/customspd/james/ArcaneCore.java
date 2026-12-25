@@ -14,7 +14,7 @@ public class ArcaneCore extends Item {
 		cursedKnown = true;
 	}
 
-	@Override public String name() { return Tr.t("Arcane Core"); }
+	@Override public String name() { return Tr.t("arcane core"); }
 	@Override public String desc() {
 		return Tr.t("A sphere of energy trapped in a metal cage. The village Blacksmith needs it to forge the Great Arcane Staff.");
 	}

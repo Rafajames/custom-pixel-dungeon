@@ -56,6 +56,12 @@ public class Tr {
 		return Messages.format(t(english), args);
 	}
 
+	/** número com casas depois da vírgula: 2,5 em português e 2.5 em inglês */
+	public static String num(float value, int digits) {
+		String text = String.format(java.util.Locale.ROOT, "%." + digits + "f", value);
+		return Messages.lang() == Languages.PORTUGUESE ? text.replace('.', ',') : text;
+	}
+
 	private static void load() {
 		if (Gdx.files == null) return; //testes sem o jogo aberto: fica em inglês
 		Languages lang = Messages.lang();

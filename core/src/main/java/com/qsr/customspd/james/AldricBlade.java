@@ -30,7 +30,7 @@ public class AldricBlade extends Weapons.Base {
 	/** até que nível ela ainda sobe sozinha com o herói (0 = não sobe) */
 	public int target = 0;
 
-	@Override String label() { return Tr.t("Aldric's Blade"); }
+	@Override String label() { return Tr.t("Aldric's blade"); }
 	@Override String text() {
 		String t = Tr.t("The sword of Sir Aldric, which he carried his whole life. The steel is dark, a purple groove glows down the middle and the golden guard is shaped like wings. It is the strongest weapon in the game.");
 		if (target > level()) t += Tr.t("\n\nIt is growing along with you: +1 for every level you gain, up to +") + target + ".";

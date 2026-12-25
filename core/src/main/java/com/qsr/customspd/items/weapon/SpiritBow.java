@@ -105,7 +105,7 @@ public class SpiritBow extends Weapon {
 	@Override
 	public String name() {
 		if (!besteiro()) return super.name();
-		String n = Tr.t("Dwarven Crossbow");
+		String n = Tr.t("dwarven crossbow");
 		return enchantment != null && (cursedKnown || !enchantment.curse()) ? enchantment.name( n ) : n;
 	}
 
@@ -511,7 +511,7 @@ public class SpiritBow extends Weapon {
 
 		@Override
 		public void throwSound() {
-			Sample.INSTANCE.play( Assets.Sounds.ATK_SPIRITBOW, 1, Random.Float(0.87f, 1.15f) );
+			Sample.INSTANCE.play( besteiro() ? Assets.Sounds.ATK_CROSSBOW : Assets.Sounds.ATK_SPIRITBOW, 1, Random.Float(0.87f, 1.15f) );
 		}
 
 		private boolean charged = false;

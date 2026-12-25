@@ -16,6 +16,7 @@ import com.qsr.customspd.actors.buffs.Paralysis;
 import com.qsr.customspd.actors.buffs.Poison;
 import com.qsr.customspd.actors.buffs.Roots;
 import com.qsr.customspd.actors.hero.Hero;
+import com.qsr.customspd.actors.hero.HeroSubClass;
 import com.qsr.customspd.actors.hero.Talent;
 import com.qsr.customspd.actors.hero.abilities.ArmorAbility;
 import com.qsr.customspd.assets.Asset;
@@ -69,7 +70,9 @@ public class Powers {
 		protected void activate(ClassArmor armor, Hero hero, Integer target) {
 			if (target == null) return;
 			float strength = 1f + 0.2f * hero.pointsInTalent(power);
-			int extra = (hero.pointsInTalent(reach) + 1) / 2;
+			//todo ponto do 2º talento vale alguma coisa: na onda, casa a mais no 1º e no 3º e dano no 2º e no 4º
+			int second = hero.pointsInTalent(reach);
+			int extra = (second + 1) / 2;
 			Char aimed = null;
 			if (kind == Kind.STRIKE) {
 				aimed = Actor.findChar(target);
@@ -90,13 +93,16 @@ public class Powers {
 			} else if (kind == Kind.LINE && target == hero.pos) {
 				GLog.w(Tr.t("Choose another tile."));
 				return;
+			} else if (kind == Kind.SUMMON && !full(hero) && !room(hero)) {
+				GLog.w(Tr.t("There is no room next to you."));
+				return;
 			}
 
 			armor.charge -= chargeUse(hero);
 			Item.updateQuickslot();
 			hero.sprite.operate(hero.pos);
-			Sample.INSTANCE.play(Assets.Sounds.BLAST);
-			Camera.main.shake(2f, 0.3f);
+			Sample.INSTANCE.play(sound());
+			if (kind != Kind.FOCUS && kind != Kind.RALLY) Camera.main.shake(2f, 0.3f);
 
 			ArrayList<Char> hits = new ArrayList<>();
 			switch (kind) {
@@ -105,12 +111,13 @@ public class Powers {
 					for (Char ch : Dungeon.level.mobs.toArray(new Char[0])) {
 						if (ch.alignment == Char.Alignment.ENEMY && Dungeon.level.distance(ch.pos, hero.pos) <= radius + extra) hits.add(ch);
 					}
+					strength *= 1f + 0.1f * (second / 2);
 					break;
 				case VOLLEY:
 					for (Char ch : Dungeon.level.mobs.toArray(new Char[0])) {
 						if (ch.alignment == Char.Alignment.ENEMY && Dungeon.level.heroFOV[ch.pos]) hits.add(ch);
 					}
-					strength *= 1f + 0.1f * extra;
+					strength *= 1f + 0.05f * second;
 					break;
 				case LINE:
 					Ballistica line = new Ballistica(hero.pos, target, Ballistica.STOP_SOLID);
@@ -119,27 +126,33 @@ public class Powers {
 						Char ch = Actor.findChar(c);
 						if (ch != null && ch.alignment == Char.Alignment.ENEMY) hits.add(ch);
 					}
-					strength *= 1f + 0.1f * extra;
+					strength *= 1f + 0.05f * second;
 					break;
 				case STRIKE:
 					hits.add(aimed);
 					if (aimed.HP * 2 < aimed.HT && status == Status.BLEED) strength *= 2f;
-					strength *= 1f + 0.1f * extra;
+					strength *= 1f + 0.05f * second;
 					break;
 				case FOCUS:
 					Fx.focus(hero, status.name());
 					shield(hero, Math.round(hero.HT * 0.25f * strength));
 					cure(hero, Math.round(hero.HT * 0.15f * strength));
-					if (status == Status.HASTE) Buff.prolong(hero, Haste.class, 5f + extra);
-					if (status == Status.INVIS) Buff.prolong(hero, Invisibility.class, 6f + extra);
+					if (status == Status.HASTE) Buff.prolong(hero, Haste.class, 5f + second);
+					if (status == Status.INVIS) Buff.prolong(hero, Invisibility.class, 6f + second);
 					break;
 				case SUMMON:
 					Fx.summon(hero);
-					int made = 0;
-					for (int i = 0; i < radius + extra; i++) {
-						if (Servant.raise(new Servant(), Math.round(3 * strength))) made++;
+					//o Necromante mantém no máximo 3 aliados (James, 24/12): o poder completa o grupo e cura quem já está de pé
+					boolean dead = hero.subClass == HeroSubClass.NECROMANCER;
+					for (int i = 0; i < radius + (dead ? 0 : extra) && !full(hero); i++) {
+						if (!Servant.raise(new Servant(), 3 + 2 * hero.pointsInTalent(power))) break;
 					}
-					if (made == 0) GLog.w(Tr.t("There is no room next to you."));
+					int guard = 10 * (dead ? second : second / 2);
+					for (Char ch : Dungeon.level.mobs.toArray(new Char[0])) {
+						if (ch.alignment != Char.Alignment.ALLY) continue;
+						if (dead) ch.HP = ch.HT;
+						if (guard > 0) shield(ch, ch.HT * guard / 100);
+					}
 					break;
 				case RALLY:
 					Fx.rally(hero);
@@ -147,7 +160,7 @@ public class Powers {
 						if (ch.alignment != Char.Alignment.ALLY) continue;
 						ch.HP = ch.HT;
 						shield(ch, Math.round((10 + 2 * hero.lvl) * strength));
-						Buff.prolong(ch, Haste.class, 5f + extra);
+						Buff.prolong(ch, Haste.class, 5f + second);
 					}
 					shield(hero, Math.round(hero.HT * 0.2f * strength));
 					break;
@@ -175,6 +188,37 @@ public class Powers {
 			ClassTalents.onCast(hero);
 			if (status != Status.INVIS) Invisibility.dispel();
 			hero.spendAndNext(1f);
+		}
+
+		/** cada poder com o som do que ele faz; antes todos usavam o da explosão */
+		private String sound() {
+			switch (kind) {
+				case VOLLEY:
+					if (status == Status.LEECH) return Assets.Sounds.CURSED;
+					if (status == Status.PARA) return Assets.Sounds.LIGHTNING;
+					return status == Status.BLEED ? Assets.Sounds.HIT_SLASH : Assets.Sounds.ATK_CROSSBOW;
+				case LINE: return Assets.Sounds.ATK_CROSSBOW;
+				case FOCUS: return status == Status.INVIS ? Assets.Sounds.MELD : Assets.Sounds.CHARGEUP;
+				case SUMMON: return Assets.Sounds.BONES;
+				case RALLY: return Assets.Sounds.CHALLENGE;
+				case STRIKE: return status == Status.BLEED ? Assets.Sounds.HIT_SLASH : Assets.Sounds.BLAST;
+				default:
+					if (status == Status.ROOT) return Assets.Sounds.PLANT;
+					if (status == Status.POISON) return Assets.Sounds.GAS;
+					return status == Status.FROST ? Assets.Sounds.SHATTER : Assets.Sounds.BLAST;
+			}
+		}
+
+		/** o Necromante já está com os 3 aliados dele */
+		private static boolean full(Hero hero) {
+			return hero.subClass == HeroSubClass.NECROMANCER && Servant.full();
+		}
+
+		private static boolean room(Hero hero) {
+			for (int step : PathFinder.NEIGHBOURS8) {
+				if (Dungeon.level.passable[hero.pos + step] && Actor.findChar(hero.pos + step) == null) return true;
+			}
+			return false;
 		}
 
 		private static void shield(Char ch, int amount) {
@@ -218,7 +262,7 @@ public class Powers {
 	}
 
 	public static class Blades extends Power {
-		public Blades() { super(Tr.t("Dance of Blades"), Tr.t("Ghostly slashes on every visible enemy."), Kind.VOLLEY, 0, 1.6f, Status.BLEED, HeroIcon.DEATH_MARK,
+		public Blades() { super(Tr.t("Dance of Blades"), Tr.t("Ghostly slashes wound every visible enemy and make them bleed."), Kind.VOLLEY, 0, 1.6f, Status.BLEED, HeroIcon.DEATH_MARK,
 				Talent.AB_BLADES_A, Talent.AB_BLADES_B, Talent.AB_BLADES_C); }
 	}
 
@@ -228,22 +272,22 @@ public class Powers {
 	}
 
 	public static class Veil extends Power {
-		public Veil() { super(Tr.t("Spectral Veil"), Tr.t("You become invisible and gain a shield.##veu"), Kind.FOCUS, 0, 0f, Status.INVIS, HeroIcon.DEATH_MARK,
+		public Veil() { super(Tr.t("Spectral Veil"), Tr.t("You become invisible for 6 turns, gain a shield and recover part of your health."), Kind.FOCUS, 0, 0f, Status.INVIS, HeroIcon.DEATH_MARK,
 				Talent.AB_VEIL_A, Talent.AB_VEIL_B, Talent.AB_VEIL_C); }
 	}
 
 	public static class Rain extends Power {
-		public Rain() { super(Tr.t("Rain of Bolts"), Tr.t("Bolts fall on every visible enemy."), Kind.VOLLEY, 0, 2.0f, Status.NONE, HeroIcon.SHOCKWAVE,
+		public Rain() { super(Tr.t("Bolt Storm"), Tr.t("Bolts fall on every visible enemy."), Kind.VOLLEY, 0, 2.0f, Status.NONE, HeroIcon.SHOCKWAVE,
 				Talent.AB_RAIN_A, Talent.AB_RAIN_B, Talent.AB_RAIN_C); }
 	}
 
 	public static class Piercer extends Power {
-		public Piercer() { super(Tr.t("Piercing Bolt"), Tr.t("Pierces all enemies in a line."), Kind.LINE, 0, 4.0f, Status.BLEED, HeroIcon.SHOCKWAVE,
+		public Piercer() { super(Tr.t("Siege Bolt"), Tr.t("A huge bolt pierces every enemy in a line and makes them bleed."), Kind.LINE, 0, 4.0f, Status.BLEED, HeroIcon.SHOCKWAVE,
 				Talent.AB_PIERCER_A, Talent.AB_PIERCER_B, Talent.AB_PIERCER_C); }
 	}
 
 	public static class Thorns extends Power {
-		public Thorns() { super(Tr.t("Thorn Trap"), Tr.t("Roots the surrounding enemies."), Kind.NOVA, 3, 1.0f, Status.ROOT, HeroIcon.SHOCKWAVE,
+		public Thorns() { super(Tr.t("Thorn Trap"), Tr.t("Thorns sprout around you: they wound and root every enemy within 3 tiles."), Kind.NOVA, 3, 1.0f, Status.ROOT, HeroIcon.SHOCKWAVE,
 				Talent.AB_THORNS_A, Talent.AB_THORNS_B, Talent.AB_THORNS_C); }
 	}
 
@@ -253,12 +297,12 @@ public class Powers {
 	}
 
 	public static class Warcry extends Power {
-		public Warcry() { super(Tr.t("War Cry"), Tr.t("Heals and shields all your allies."), Kind.RALLY, 0, 0f, Status.NONE, HeroIcon.HEROIC_LEAP,
+		public Warcry() { super(Tr.t("War Cry"), Tr.t("Fully heals your allies and gives them a shield and haste. You gain a shield too."), Kind.RALLY, 0, 0f, Status.NONE, HeroIcon.HEROIC_LEAP,
 				Talent.AB_WARCRY_A, Talent.AB_WARCRY_B, Talent.AB_WARCRY_C); }
 	}
 
 	public static class Shock extends Power {
-		public Shock() { super(Tr.t("Pact Cataclysm"), Tr.t("A wave that wounds and stuns those around you."), Kind.NOVA, 3, 1.8f, Status.PARA, HeroIcon.HEROIC_LEAP,
+		public Shock() { super(Tr.t("Pact Cataclysm"), Tr.t("A wave that wounds and stuns every enemy within 3 tiles."), Kind.NOVA, 3, 1.8f, Status.PARA, HeroIcon.HEROIC_LEAP,
 				Talent.AB_SHOCK_A, Talent.AB_SHOCK_B, Talent.AB_SHOCK_C); }
 	}
 
@@ -268,12 +312,12 @@ public class Powers {
 	}
 
 	public static class Undead extends Power {
-		public Undead() { super(Tr.t("Army of the Dead"), Tr.t("Raises four skeletons."), Kind.SUMMON, 4, 0f, Status.NONE, HeroIcon.DEATH_MARK,
+		public Undead() { super(Tr.t("Army of the Dead"), Tr.t("Raises skeletons until you have 3 allies and heals the ones already standing."), Kind.SUMMON, ClassEdge.NECRO_ALLIES, 0f, Status.NONE, HeroIcon.DEATH_MARK,
 				Talent.AB_UNDEAD_A, Talent.AB_UNDEAD_B, Talent.AB_UNDEAD_C); }
 	}
 
 	public static class Plague extends Power {
-		public Plague() { super(Tr.t("Plague"), Tr.t("Poisons the surrounding enemies."), Kind.NOVA, 4, 0.8f, Status.POISON, HeroIcon.DEATH_MARK,
+		public Plague() { super(Tr.t("Plague"), Tr.t("Wounds and poisons every enemy within 4 tiles."), Kind.NOVA, 4, 0.8f, Status.POISON, HeroIcon.DEATH_MARK,
 				Talent.AB_PLAGUE_A, Talent.AB_PLAGUE_B, Talent.AB_PLAGUE_C); }
 	}
 }

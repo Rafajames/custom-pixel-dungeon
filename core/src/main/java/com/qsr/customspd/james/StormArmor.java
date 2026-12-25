@@ -42,7 +42,7 @@ public class StormArmor extends Armor {
 
 	@Override
 	public String name() {
-		String name = Tr.t("Storm Armor");
+		String name = Tr.t("storm armor");
 		return glyph != null && (cursedKnown || !glyph.curse()) ? glyph.name(name) : name;
 	}
 

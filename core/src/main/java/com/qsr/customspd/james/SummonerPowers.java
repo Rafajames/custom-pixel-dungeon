@@ -76,6 +76,7 @@ public final class SummonerPowers {
 				Fx.burst(ch.pos, 0xFF5555, 12);
 			}
 			Fx.ring(hero.pos, 0xDD3333, 2f);
+			Sample.INSTANCE.play(Assets.Sounds.CHALLENGE);
 			core.finish(hero, power, 1f);
 			return true;
 		}

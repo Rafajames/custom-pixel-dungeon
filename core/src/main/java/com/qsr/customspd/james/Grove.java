@@ -545,7 +545,7 @@ public class Grove {
 			unique = true;
 		}
 
-		@Override public String name() { return Tr.t("Ancestral Seed"); }
+		@Override public String name() { return Tr.t("ancestral seed"); }
 		@Override public String desc() { return Tr.t("A warm seed that beats like a heart. The Druid who takes it into herself opens her fourth row of talents."); }
 		@Override public boolean isUpgradable() { return false; }
 		@Override public boolean isIdentified() { return true; }

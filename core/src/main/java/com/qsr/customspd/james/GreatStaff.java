@@ -43,7 +43,7 @@ public class GreatStaff extends MagesStaff {
 
 	@Override
 	public String name() {
-		String n = Tr.t("Great Arcane Staff");
+		String n = Tr.t("great arcane staff");
 		return enchantment != null && (cursedKnown || !enchantment.curse()) ? enchantment.name(n) : n;
 	}
 

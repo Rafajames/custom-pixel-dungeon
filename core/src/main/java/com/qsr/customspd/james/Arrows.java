@@ -22,7 +22,7 @@ public class Arrows extends Item {
 
 	public Arrows(int amount) { quantity = amount; }
 
-	@Override public String name() { return Tr.t("Bolts"); }
+	@Override public String name() { return Tr.t("bolts"); }
 	@Override public String desc() {
 		return Tr.t("Short, heavy crossbow bolts made by dwarves. They move to the Bolt Quiver by themselves when it has room. Each crossbow power spends one bolt from the quiver; the regular shot spends none.");
 	}

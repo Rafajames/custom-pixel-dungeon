@@ -104,7 +104,9 @@ public class Rarity {
 		if (item instanceof Slingshot) {
 			//o estilingue não tem carga: o grau só aumenta o dano da pedrinha
 		} else if (magic(item)) {
-			if (!(item instanceof Fists) && !(item instanceof SpiritBow)) text += ", " + rarity + Tr.t(" extra charge(s)");
+			//só a varinha e o cajado têm carga: no arco, na besta e nos poderes o grau é só o dano
+			if (item instanceof Fists || item instanceof SpiritBow) return text;
+			text += ", " + rarity + (rarity == 1 ? Tr.t(" extra charge") : Tr.t(" extra charges"));
 			if (rarity >= 2) text += Tr.t(" and ") + (rarity == 2 ? 15 : 30) + Tr.t("% chance not to spend a charge");
 		} else if (rarity >= 2) {
 			text += Tr.t(" and power: ") + powerText(item) + " (" + (rarity == 2 ? 25 : 50) + Tr.t("% chance)");
@@ -145,7 +147,7 @@ public class Rarity {
 			case DAGGER: return Tr.t("poisons");
 			case FIST:   return Tr.t("lands a second hit");
 			case SCYTHE: return item instanceof Weapons.VampireScythe ? Tr.t("steals life") : Tr.t("causes bleeding");
-			default:     return Tr.t("cleaves the enemies next to you");
+			default:     return Tr.t("also hits the other enemies next to you");
 		}
 	}
 
@@ -157,7 +159,13 @@ public class Rarity {
 			case DAGGER: return Tr.t("Night Fang");
 			case FIST:   return Tr.t("Titan's Fists");
 			case SCYTHE: return Tr.t("Soul Reaper");
-			default:     return Tr.t("Blade of Kings");
+			default:
+				//o golpe em volta é de quem não tem família; o nome acompanha a arma
+				if (item instanceof Whip) return Tr.t("Serpent's Tongue");
+				if (item instanceof Quarterstaff) return Tr.t("Staff of the Ancients");
+				if (item instanceof RoundShield || item instanceof Greatshield) return Tr.t("Unbreakable Wall");
+				if (item instanceof Crossbow) return Tr.t("Thunder Crossbow");
+				return Tr.t("Blade of Kings");
 		}
 	}
 

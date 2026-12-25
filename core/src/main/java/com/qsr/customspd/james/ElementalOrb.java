@@ -47,7 +47,7 @@ public class ElementalOrb extends Artifact {
 				: element == 1 ? GeneralAsset.JAMES_ORB_ICE : GeneralAsset.JAMES_ORB_BOLT;
 	}
 
-	@Override public String name() { return Tr.t("Orb of Elements"); }
+	@Override public String name() { return Tr.t("orb of elements"); }
 
 	@Override
 	public String desc() {

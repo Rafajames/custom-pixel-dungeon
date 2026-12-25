@@ -39,7 +39,7 @@ public class FakeAmulet extends Item {
 		cursedKnown = true;
 	}
 
-	@Override public String name() { return Tr.t("Amulet of Yendor"); }
+	@Override public String name() { return Tr.t("amulet of Yendor"); }
 	@Override public String desc() {
 		return Tr.t("The legendary amulet! Or so it seems... It weighs less than it should and chills the hand that holds it. Take it to the Priestess, in the village: only she knows how to purify it.");
 	}
@@ -229,7 +229,7 @@ public class FakeAmulet extends Item {
 			cursedKnown = true;
 		}
 
-		@Override public String name() { return Tr.t("Scroll of Liberation"); }
+		@Override public String name() { return Tr.t("scroll of liberation"); }
 		@Override public String desc() {
 			return Tr.t("A scroll that glows with its own light. Read before the Priestess, it breaks the shadow that binds her. Return to the village and speak to her.");
 		}

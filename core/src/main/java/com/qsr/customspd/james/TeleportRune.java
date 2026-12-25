@@ -107,7 +107,7 @@ public class TeleportRune extends Item {
 		cursedKnown = true;
 	}
 
-	@Override public String name() { return Tr.t("Teleport Rune"); }
+	@Override public String name() { return Tr.t("teleport rune"); }
 	@Override public String desc() { return Tr.t("Tap it and choose any place you already know. Each teleport spends 1 charge, which returns over time.\n\nCharges: ") + charges + Tr.t(" of ") + max + Tr.t(". The more it is used, the more charges it holds (up to ") + LIMIT + ")."; }
 	@Override public boolean isUpgradable() { return false; }
 	@Override public boolean isIdentified() { return true; }

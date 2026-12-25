@@ -85,7 +85,7 @@ public class WndForja extends Window {
 			pos = text(Rarity.perk(item, next) + ".", pos, 6, 0xFFFFFF);
 			int have = Forja.fragments(hero), cost = Forja.cost(item);
 			int deep = Dungeon.deepestNumber(), need = Forja.depth(item);
-			pos = row(Tr.t("Fragments"), have + Tr.t(" (needs ") + cost + ")", pos, false, have >= cost ? GOOD : BAD);
+			pos = row(com.qsr.customspd.messages.Messages.titleCase(Tr.t("fragments")), have + Tr.t(" (needs ") + cost + ")", pos, false, have >= cost ? GOOD : BAD);
 			pos = row(Tr.t("Deepest floor"), deep + Tr.t(" (needs ") + need + ")", pos, false, deep >= need ? GOOD : BAD);
 			if (item instanceof com.qsr.customspd.items.weapon.melee.MagesStaff) {
 				pos = text(Tr.t("The staff returns with 30% of its level; the wand is fully charged."), pos, 6, GREY);

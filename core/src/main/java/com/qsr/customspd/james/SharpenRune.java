@@ -29,8 +29,8 @@ public class SharpenRune extends Item {
 		cursedKnown = true;
 	}
 
-	@Override public String name() { return Tr.t("Sharpening Rune"); }
-	@Override public String desc() { return Tr.t("Sharpens a melee weapon, a bow, a crossbow or a mage's staff: its minimum damage becomes half of the maximum. On a staff it also works on the magic of the wand inside. Only once per weapon."); }
+	@Override public String name() { return Tr.t("sharpening rune"); }
+	@Override public String desc() { return Tr.t("Sharpens a melee weapon, a bow, a crossbow, a slingshot or a mage's staff: its minimum damage becomes half of the maximum. On a staff it also works on the magic of the wand inside. Only once per weapon."); }
 	@Override public boolean isUpgradable() { return false; }
 	@Override public boolean isIdentified() { return true; }
 	@Override public String actionName(String action, Hero hero) {
@@ -39,7 +39,7 @@ public class SharpenRune extends Item {
 
 	/** o que a runa pode afiar */
 	public static boolean can(Item item) {
-		return (item instanceof MeleeWeapon || item instanceof SpiritBow) && !((Weapon) item).sharpened;
+		return (item instanceof MeleeWeapon || item instanceof SpiritBow || item instanceof Slingshot) && !((Weapon) item).sharpened;
 	}
 
 	@Override

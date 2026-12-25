@@ -35,7 +35,7 @@ public class FrostArmor extends Armor {
 
 	@Override
 	public String name() {
-		String name = Tr.t("Frost Armor");
+		String name = Tr.t("frost armor");
 		return glyph != null && (cursedKnown || !glyph.curse()) ? glyph.name(name) : name;
 	}
 

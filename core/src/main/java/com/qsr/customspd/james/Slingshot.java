@@ -62,7 +62,7 @@ public class Slingshot extends Weapon {
 
 	@Override
 	public String name() {
-		String n = Tr.t("Slingshot");
+		String n = Tr.t("slingshot");
 		return enchantment != null && (cursedKnown || !enchantment.curse()) ? enchantment.name(n) : n;
 	}
 
@@ -71,7 +71,7 @@ public class Slingshot extends Weapon {
 		String d = Tr.t("A forked branch with a vine for elastic and a small leather pouch. Shoots pebbles without using ammunition. Its range is short and grows with strength: 5 tiles at 10 strength, up to 10 tiles at 15 or more.");
 		if (Dungeon.hero != null) d += Tr.t(" It now reaches _") + range(Dungeon.hero) + Tr.t(" tiles_.");
 		d += Tr.t("\n\nThe slingshot adds force: a pebble, seed or runestone shot with it hits twice as hard as a stone thrown by hand, and more with each point of strength above 10.");
-		if (Dungeon.hero != null) d += Tr.t(" Now: _x") + num(force(Dungeon.hero)) + "_.";
+		if (Dungeon.hero != null) d += Tr.t(" Now: _x") + Tr.num(force(Dungeon.hero), 1) + "_.";
 		return d;
 	}
 
@@ -82,10 +82,6 @@ public class Slingshot extends Weapon {
 		boolean druid = Druid.is(Dungeon.hero);
 		usesTargeting = !druid;
 		return druid ? AC_SEED : AC_SHOOT;
-	}
-
-	private static String num(float f) {
-		return String.format(java.util.Locale.ROOT, "%.1f", f).replace('.', ',');
 	}
 
 	@Override

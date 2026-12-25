@@ -51,7 +51,7 @@ public class AncestralArmor extends Armor {
 
 	@Override
 	public String name() {
-		String name = Tr.t("Ancestral Armor");
+		String name = Tr.t("ancestral armor");
 		return glyph != null && (cursedKnown || !glyph.curse()) ? glyph.name(name) : name;
 	}
 

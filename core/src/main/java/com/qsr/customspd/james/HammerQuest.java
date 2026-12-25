@@ -117,7 +117,7 @@ public class HammerQuest {
 			levelKnown = true;
 			cursedKnown = true;
 		}
-		@Override public String name() { return Tr.t("Blacksmith's Hammer"); }
+		@Override public String name() { return Tr.t("blacksmith's hammer"); }
 		@Override public String desc() { return Tr.t("Heavy and worn. The village Blacksmith wants it back."); }
 		@Override public boolean isUpgradable() { return false; }
 		@Override public boolean isIdentified() { return true; }

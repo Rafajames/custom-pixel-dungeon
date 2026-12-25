@@ -58,7 +58,7 @@ public class Staves {
 
 	public static class Meteor extends Base {
 		{ image = GeneralAsset.JAMES_STAFF_METEOR; }
-		String label() { return Tr.t("Meteor staff"); }
+		String label() { return Tr.t("wand of meteors"); }
 		String text()  { return Tr.t("Brings down a meteor: wounds the target and the enemies around it."); }
 
 		@Override
@@ -81,7 +81,7 @@ public class Staves {
 
 	public static class Vampire extends Base {
 		{ image = GeneralAsset.JAMES_STAFF_VAMPIRE; }
-		String label() { return Tr.t("Vampiric Wand"); }
+		String label() { return Tr.t("vampiric wand"); }
 		String text()  { return Tr.t("Wounds the target and returns part of the damage as health."); }
 
 		void hit(Char ch) {
@@ -98,7 +98,7 @@ public class Staves {
 
 	public static class Storm extends Base {
 		{ image = GeneralAsset.JAMES_STAFF_STORM; }
-		String label() { return Tr.t("Storm staff"); }
+		String label() { return Tr.t("wand of storms"); }
 		String text()  { return Tr.t("Lightning strikes the target, jumps to those nearby and can stun."); }
 
 		@Override public int max(int lvl) { return 8 + 2 * lvl; }
@@ -114,7 +114,7 @@ public class Staves {
 
 	public static class Void extends Base {
 		{ image = GeneralAsset.JAMES_STAFF_VOID; }
-		String label() { return Tr.t("Wand of the Void"); }
+		String label() { return Tr.t("wand of the void"); }
 		String text()  { return Tr.t("Opens a void on the target: pulls in nearby enemies, which collide at its center (more damage the more enemies there are), and erases their beneficial magic. At +10, with a full wand, it can spend 10 charges to swallow a locked door or a locked chest, leaving only the passage and the items. The hole stays open for 2 turns, pulling in anyone who gets close."); }
 
 		//mais forte que os outros cajados novos (pedido do James)

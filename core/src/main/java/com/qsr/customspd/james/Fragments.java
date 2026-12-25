@@ -23,7 +23,7 @@ public class Fragments extends Item {
 		cursedKnown = true;
 	}
 
-	@Override public String name() { return Tr.t("Fragments"); }
+	@Override public String name() { return Tr.t("fragments"); }
 	private static final String AC_TRADE = "TRADE";
 
 	@Override public String desc() {

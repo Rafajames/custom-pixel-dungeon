@@ -404,7 +404,7 @@ public class Masters {
 			return true;
 		}
 
-		@Override public String name() { return Tr.t("Piece of the masters' scroll"); }
+		@Override public String name() { return Tr.t("piece of the masters' scroll"); }
 		@Override public String desc() { return Tr.t("A third of a scroll, torn by hand. The Innkeeper of Camulodun can sew the three pieces together."); }
 		@Override public boolean isSimilar(Item item) { return false; }
 		@Override public boolean isUpgradable() { return false; }
@@ -433,7 +433,7 @@ public class Masters {
 			unique = true;
 		}
 
-		@Override public String name() { return Tr.t("Scroll of the Three Masters"); }
+		@Override public String name() { return Tr.t("scroll of the three masters"); }
 		@Override public String desc() { return Tr.t("Force, cunning and mind on the same scroll, sewn with the Innkeeper's thread. Reading it gives 3 talent points to spend on any talent. They go beyond the limit of 50 points."); }
 		@Override public boolean isUpgradable() { return false; }
 		@Override public boolean isIdentified() { return true; }

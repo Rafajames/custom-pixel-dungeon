@@ -144,7 +144,7 @@ final class ArcherShots {
 		}
 		hero.busy();
 		hero.sprite.zap(cell);
-		Sample.INSTANCE.play(Assets.Sounds.ATK_SPIRITBOW);
+		Sample.INSTANCE.play(Assets.Sounds.ATK_CROSSBOW);
 		MissileSprite ms = (MissileSprite) hero.sprite.parent.recycle(MissileSprite.class);
 		ms.reset(hero.sprite, cell, bow.knockArrow(), null);
 		ms.callback = element(hero, ms, power, onHit);

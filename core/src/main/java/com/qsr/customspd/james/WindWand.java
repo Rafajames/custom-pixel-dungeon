@@ -53,7 +53,7 @@ public class WindWand extends Staves.Base {
 	public static final int[] AIR = {0xFFFFFF, 0xE6FFF8, 0xBFEDE0, 0x8FD9C4};
 	public static final int MINT = 0x8FE6CF;
 
-	String label() { return Tr.t("Wand of Wind"); }
+	String label() { return Tr.t("wand of wind"); }
 	String text() {
 		return Tr.t("Releases a thick cloud of wind that flies to the first enemy and passes through it. If the target is on fire, the wind makes it burn; in water, the spray puts out the fire and blinds for a moment. The wind carries gas, smoke and steam forward and fans the flames along the way.");
 	}
