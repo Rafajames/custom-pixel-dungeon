@@ -21,7 +21,7 @@ import com.watabou.utils.Callback;
  * Armadilha de urso do Besteiro (James, 24/12). Com um inimigo colado, o botão de ação acende: ele pula uma casa para trás
  * e deixa a armadilha onde estava. Sem espaço para pular, ela fecha direto no pé do inimigo.
  */
-public class BearTrap extends Buff implements ActionIndicator.Action {
+public class BearTrap extends Buff implements ActionIndicator.Action, SceneFx.Drawn {
 
 	/** turnos até o botão voltar e turnos que a armadilha espera no chão */
 	public static final int COOLDOWN = 15, LAST = 10;

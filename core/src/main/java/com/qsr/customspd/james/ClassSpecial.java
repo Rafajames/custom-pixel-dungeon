@@ -56,6 +56,11 @@ public class ClassSpecial extends Buff implements ActionIndicator.Action {
 	/** golpes do próprio especial não carregam o seguinte */
 	private static Hero using = null;
 
+	/** a tela foi refeita no meio do golpe: ele não termina mais, e o próximo pode carregar */
+	static void interrupted() {
+		using = null;
+	}
+
 	{
 		type = buffType.POSITIVE;
 		revivePersists = true;

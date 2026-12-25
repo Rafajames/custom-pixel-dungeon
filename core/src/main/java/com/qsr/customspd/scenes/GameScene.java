@@ -294,6 +294,7 @@ public class GameScene extends PixelScene {
 		hero.place( Dungeon.hero.pos );
 		hero.updateArmor();
 		mobs.add( hero );
+		com.qsr.customspd.james.SceneFx.opened( Dungeon.hero );
 		
 		for (Mob mob : Dungeon.level.mobs) {
 			addMobSprite( mob );

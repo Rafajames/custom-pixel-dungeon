@@ -16,7 +16,7 @@ import java.util.ArrayList;
 import kotlin.Pair;
 
 /** Elo de Almas, o especial do Invocador (James, 24/12): os aliados à vista recebem o dano no lugar dele. */
-public class SoulLink extends Buff {
+public class SoulLink extends Buff implements SceneFx.Drawn {
 
 	public static final int TURNS = 5;
 	private static final String LEFT = "left";
