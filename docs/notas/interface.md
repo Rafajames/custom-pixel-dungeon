@@ -21,6 +21,6 @@
 
 ## Falta
 - Escolha de herói abre quase toda preta e o botão de começar mostra só o nome do herói.
-- Dicas de primeira vez dentro da masmorra; nomes nos botões de poder; tamanho de letra ajustável.
+- Dicas de primeira vez dentro da masmorra; nomes nos botões de poder; letras pequenas em alguns botões.
 - "Guia de mods" e Discord levam a páginas do autor original.
 - Versão de navegador (não feita: trabalhosa).
