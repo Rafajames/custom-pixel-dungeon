@@ -196,7 +196,6 @@ Notas: [interface.md](interface.md), [equilibrio.md](equilibrio.md).
 | `UpdateButton` | Procura, baixa e instala a versão nova |
 | `Cheats` | Opções do Modo James (dificuldade, cargas infinitas e outras) |
 | `CheatsTab` | Aba do Modo James em Ajustes |
-| `GodButton` | Botão de vida infinita |
 | `Compat` | Pontes entre o código do Shattered novo e a base 2.1 |
 
 ## Testes e prévias (`testes/`)

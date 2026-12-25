@@ -552,6 +552,21 @@ public class AutoTest {
 
 	private static Window newsWnd;
 
+	/** o botão "i" da escolha de personagem: na versão 899 ele fechava o jogo em 8 dos 11 heróis */
+	private static void heroSheets() {
+		String broken = "";
+		for (HeroClass c : HeroClass.values()) {
+			try {
+				com.qsr.customspd.windows.WndHeroInfo sheet = new com.qsr.customspd.windows.WndHeroInfo(c);
+				if (!sheet.everyLineHasIcon()) broken += " " + c.name() + " (linha sem ícone)";
+				sheet.destroy();
+			} catch (Throwable e) {
+				broken += " " + c.name() + " (" + e.getClass().getSimpleName() + ")";
+			}
+		}
+		log((broken.isEmpty() ? "OK" : "FALHA") + " ficha dos heróis na tela de escolha" + (broken.isEmpty() ? "" : ":" + broken));
+	}
+
 	private static void titleShots() {
 		if (titleFrames < 0) {
 			titleFrames = 0;
@@ -597,6 +612,7 @@ public class AutoTest {
 				for (HeroClass c : HeroClass.values())
 					if (!Gdx.files.internal(c.splashArt()).exists() || (c.isNew() && !c.splashArt().contains("james_"))) missing += " " + c.name();
 				log((missing.isEmpty() ? "OK" : "FALHA") + " arte da tela de escolha" + (missing.isEmpty() ? "" : " falta:" + missing));
+				heroSheets();
 				GamesInProgress.selectedClass = HeroClass.DRUID;
 				Game.switchScene(com.qsr.customspd.scenes.HeroSelectScene.class);
 			}

@@ -32,6 +32,8 @@ public class UpdateButton extends RedButton {
 	private volatile int state = CHECKING;
 	private volatile int remote = 0;
 	private String shown = "";
+	//a pessoa tocou no botão: se der errado, um aviso explica (a busca sozinha, ao abrir o jogo, falha calada)
+	private boolean asked = false;
 
 	public UpdateButton() {
 		super(Tr.t("Checking..."), 6);
@@ -85,12 +87,18 @@ public class UpdateButton extends RedButton {
 		} else if (state == AVAILABLE) {
 			label = Tr.t("UPDATE #") + remote;
 		} else if (state == ERROR) {
-			label = Tr.t("Try again");
+			label = Tr.t("Check for update");
+			if (asked) {
+				asked = false;
+				ShatteredPixelDungeon.scene().addToFront(new WndMessage(remote > 0
+						? Tr.t("The update could not be downloaded. Check your internet connection and tap the button again.")
+						: Tr.t("Could not check for a new version. Check your internet connection and tap the button again.")));
+			}
 		} else {
 			int p = ShatteredPixelDungeon.platform.updateProgress();
 			if (p < 0) {
 				state = ERROR;
-				label = Tr.t("Failed");
+				label = Tr.t("Check for update");
 			} else if (p > 100) {
 				label = Tr.t("Install again");
 			} else {
@@ -112,6 +120,7 @@ public class UpdateButton extends RedButton {
 	@Override
 	protected void onClick() {
 		int p = ShatteredPixelDungeon.platform.updateProgress();
+		asked = true;
 		if (state == AVAILABLE || (state == DOWNLOADING && (p > 100 || p < 0))) {
 			start();
 		} else if (state == CURRENT || state == ERROR) {

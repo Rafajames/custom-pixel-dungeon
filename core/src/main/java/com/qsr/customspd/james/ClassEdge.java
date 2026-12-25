@@ -76,7 +76,7 @@ public class ClassEdge {
 	 * Quanto do dano o herói recebe, em % (James, 24/12): quem luta com invocação ou de longe aguenta menos, quem luta
 	 * de perto aguenta mais. Lutador e Espectral ficam em 100 porque já são os que mais batem de perto.
 	 */
-	private static int takenPercent(HeroClass cls) {
+	public static int takenPercent(HeroClass cls) {
 		switch (cls) {
 			case SUMMONER: return 130;
 			case MAGE: case HUNTRESS: case ARCHER: case DRUID: return 120;

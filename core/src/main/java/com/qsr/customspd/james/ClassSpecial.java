@@ -470,7 +470,16 @@ public class ClassSpecial extends Buff implements ActionIndicator.Action {
 
 	@Override
 	public Pair<Asset, Asset> icon() {
-		switch (hero().heroClass) {
+		return icon(hero().heroClass);
+	}
+
+	/** o desenho grande do especial, para a ficha do personagem */
+	public static Asset largeIcon(HeroClass cls) {
+		return icon(cls).getSecond();
+	}
+
+	private static Pair<Asset, Asset> icon(HeroClass cls) {
+		switch (cls) {
 			case FIGHTER: return new Pair<>(GeneralAsset.BUFF_JAMES_SPECIAL_COMBO, GeneralAsset.LARGE_BUFF_JAMES_SPECIAL_COMBO);
 			case ARCHER: return new Pair<>(GeneralAsset.BUFF_JAMES_SPECIAL_BOLTS, GeneralAsset.LARGE_BUFF_JAMES_SPECIAL_BOLTS);
 			case SPECTRAL: return new Pair<>(GeneralAsset.BUFF_JAMES_SPECIAL_CHARGE, GeneralAsset.LARGE_BUFF_JAMES_SPECIAL_CHARGE);

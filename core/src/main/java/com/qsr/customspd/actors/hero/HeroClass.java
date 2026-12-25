@@ -345,9 +345,23 @@ public enum HeroClass {
 		return isNew() ? texts()[0] : Messages.get(HeroClass.class, name());
 	}
 
+	/** nome que cabe embaixo do boneco na escolha de personagem */
+	public String shortTitle() {
+		switch (this) {
+			case ARCHER: return Tr.t("Crossbow##short name");
+			case SPECTRAL: return Tr.t("Spectral##short name");
+			default: return Messages.titleCase(title());
+		}
+	}
+
 	public String desc(){
-		return (isNew() ? texts()[1] + "\n\n" + texts()[2] : Messages.get(HeroClass.class, name()+"_desc") + com.qsr.customspd.james.ClassEdge.about(this))
+		return ownDesc() + com.qsr.customspd.james.ClassEdge.about(this)
 				+ com.qsr.customspd.james.ClassSpecial.sheet(this) + com.qsr.customspd.james.ClassEdge.aboutTaken(this) + com.qsr.customspd.james.Snare.about(this);
+	}
+
+	/** só a apresentação do personagem, sem as linhas de bônus, especial e golpe que prende (WndHeroInfo põe um ícone em cada uma) */
+	public String ownDesc(){
+		return isNew() ? texts()[1] + "\n\n" + texts()[2] : Messages.get(HeroClass.class, name()+"_desc");
 	}
 
 	public String shortDesc(){
