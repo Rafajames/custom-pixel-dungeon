@@ -7,6 +7,10 @@
   tradução em `core/src/main/assets/messages/custom/custom_pt.properties`. Mesmo inglês com dois sentidos: `Text##sentido`.
 - Textos no molde do Shattered (itens, talentos, inimigos) continuam nos arquivos `messages/<área>/`: inglês no
   arquivo base e português no `_pt`, com os mesmos `%s` e `%d`.
+- **Nome de item em minúscula** nos dois idiomas ("besta do trovão"), como no Shattered: a janela põe a maiúscula
+  com `Messages.titleCase`. Nome próprio (Yendor, Tengu) fica com maiúscula.
+- **Personagem novo precisa das falas dele** no mercador (`talk_prison_<classe>`) e no fabricante de varinhas
+  (`intro_<classe>`), senão o texto sai como chave crua.
 - **Nenhuma regra do jogo pode depender do nome mostrado** (ele muda com o idioma).
 
 ## Conferir

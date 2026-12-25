@@ -262,62 +262,62 @@ public class Powers {
 	}
 
 	public static class Blades extends Power {
-		public Blades() { super(Tr.t("Dance of Blades"), Tr.t("Ghostly slashes wound every visible enemy and make them bleed."), Kind.VOLLEY, 0, 1.6f, Status.BLEED, HeroIcon.DEATH_MARK,
+		public Blades() { super(Tr.t("Dance of Blades"), Tr.t("Ghostly slashes wound every visible enemy and make them bleed."), Kind.VOLLEY, 0, 1.6f, Status.BLEED, GeneralAsset.HERO_ICON_JAMES_BLADES,
 				Talent.AB_BLADES_A, Talent.AB_BLADES_B, Talent.AB_BLADES_C); }
 	}
 
 	public static class Execution extends Power {
-		public Execution() { super(Tr.t("Execution"), Tr.t("Appear next to the target; double damage if it is below half health."), Kind.STRIKE, 0, 4.0f, Status.BLEED, HeroIcon.DEATH_MARK,
+		public Execution() { super(Tr.t("Execution"), Tr.t("Appear next to the target; double damage if it is below half health."), Kind.STRIKE, 0, 4.0f, Status.BLEED, GeneralAsset.HERO_ICON_JAMES_EXECUTION,
 				Talent.AB_EXECUTION_A, Talent.AB_EXECUTION_B, Talent.AB_EXECUTION_C); }
 	}
 
 	public static class Veil extends Power {
-		public Veil() { super(Tr.t("Spectral Veil"), Tr.t("You become invisible for 6 turns, gain a shield and recover part of your health."), Kind.FOCUS, 0, 0f, Status.INVIS, HeroIcon.DEATH_MARK,
+		public Veil() { super(Tr.t("Spectral Veil"), Tr.t("You become invisible for 6 turns, gain a shield and recover part of your health."), Kind.FOCUS, 0, 0f, Status.INVIS, GeneralAsset.HERO_ICON_JAMES_VEIL,
 				Talent.AB_VEIL_A, Talent.AB_VEIL_B, Talent.AB_VEIL_C); }
 	}
 
 	public static class Rain extends Power {
-		public Rain() { super(Tr.t("Bolt Storm"), Tr.t("Bolts fall on every visible enemy."), Kind.VOLLEY, 0, 2.0f, Status.NONE, HeroIcon.SHOCKWAVE,
+		public Rain() { super(Tr.t("Bolt Storm"), Tr.t("Bolts fall on every visible enemy."), Kind.VOLLEY, 0, 2.0f, Status.NONE, GeneralAsset.HERO_ICON_JAMES_BOLT_STORM,
 				Talent.AB_RAIN_A, Talent.AB_RAIN_B, Talent.AB_RAIN_C); }
 	}
 
 	public static class Piercer extends Power {
-		public Piercer() { super(Tr.t("Siege Bolt"), Tr.t("A huge bolt pierces every enemy in a line and makes them bleed."), Kind.LINE, 0, 4.0f, Status.BLEED, HeroIcon.SHOCKWAVE,
+		public Piercer() { super(Tr.t("Siege Bolt"), Tr.t("A huge bolt pierces every enemy in a line and makes them bleed."), Kind.LINE, 0, 4.0f, Status.BLEED, GeneralAsset.HERO_ICON_JAMES_SIEGE_BOLT,
 				Talent.AB_PIERCER_A, Talent.AB_PIERCER_B, Talent.AB_PIERCER_C); }
 	}
 
 	public static class Thorns extends Power {
-		public Thorns() { super(Tr.t("Thorn Trap"), Tr.t("Thorns sprout around you: they wound and root every enemy within 3 tiles."), Kind.NOVA, 3, 1.0f, Status.ROOT, HeroIcon.SHOCKWAVE,
+		public Thorns() { super(Tr.t("Thorn Trap"), Tr.t("Thorns sprout around you: they wound and root every enemy within 3 tiles."), Kind.NOVA, 3, 1.0f, Status.ROOT, GeneralAsset.HERO_ICON_JAMES_THORN_TRAP,
 				Talent.AB_THORNS_A, Talent.AB_THORNS_B, Talent.AB_THORNS_C); }
 	}
 
 	public static class Legion extends Power {
-		public Legion() { super(Tr.t("Legion"), Tr.t("Summons three servants at once."), Kind.SUMMON, 3, 0f, Status.NONE, HeroIcon.HEROIC_LEAP,
+		public Legion() { super(Tr.t("Legion"), Tr.t("Summons three servants at once."), Kind.SUMMON, 3, 0f, Status.NONE, GeneralAsset.HERO_ICON_JAMES_LEGION,
 				Talent.AB_LEGION_A, Talent.AB_LEGION_B, Talent.AB_LEGION_C); }
 	}
 
 	public static class Warcry extends Power {
-		public Warcry() { super(Tr.t("War Cry"), Tr.t("Fully heals your allies and gives them a shield and haste. You gain a shield too."), Kind.RALLY, 0, 0f, Status.NONE, HeroIcon.HEROIC_LEAP,
+		public Warcry() { super(Tr.t("War Cry"), Tr.t("Fully heals your allies and gives them a shield and haste. You gain a shield too."), Kind.RALLY, 0, 0f, Status.NONE, GeneralAsset.HERO_ICON_JAMES_WARCRY,
 				Talent.AB_WARCRY_A, Talent.AB_WARCRY_B, Talent.AB_WARCRY_C); }
 	}
 
 	public static class Shock extends Power {
-		public Shock() { super(Tr.t("Pact Cataclysm"), Tr.t("A wave that wounds and stuns every enemy within 3 tiles."), Kind.NOVA, 3, 1.8f, Status.PARA, HeroIcon.HEROIC_LEAP,
+		public Shock() { super(Tr.t("Pact Cataclysm"), Tr.t("A wave that wounds and stuns every enemy within 3 tiles."), Kind.NOVA, 3, 1.8f, Status.PARA, GeneralAsset.HERO_ICON_JAMES_CATACLYSM,
 				Talent.AB_SHOCK_A, Talent.AB_SHOCK_B, Talent.AB_SHOCK_C); }
 	}
 
 	public static class Harvest extends Power {
-		public Harvest() { super(Tr.t("Soul Harvest"), Tr.t("Wounds everyone in sight and heals you for part of the damage."), Kind.VOLLEY, 0, 1.5f, Status.LEECH, HeroIcon.DEATH_MARK,
+		public Harvest() { super(Tr.t("Soul Harvest"), Tr.t("Wounds everyone in sight and heals you for part of the damage."), Kind.VOLLEY, 0, 1.5f, Status.LEECH, GeneralAsset.HERO_ICON_JAMES_HARVEST,
 				Talent.AB_HARVEST_A, Talent.AB_HARVEST_B, Talent.AB_HARVEST_C); }
 	}
 
 	public static class Undead extends Power {
-		public Undead() { super(Tr.t("Army of the Dead"), Tr.t("Raises skeletons until you have 3 allies and heals the ones already standing."), Kind.SUMMON, ClassEdge.NECRO_ALLIES, 0f, Status.NONE, HeroIcon.DEATH_MARK,
+		public Undead() { super(Tr.t("Army of the Dead"), Tr.t("Raises skeletons until you have 3 allies and heals the ones already standing."), Kind.SUMMON, ClassEdge.NECRO_ALLIES, 0f, Status.NONE, GeneralAsset.HERO_ICON_JAMES_UNDEAD,
 				Talent.AB_UNDEAD_A, Talent.AB_UNDEAD_B, Talent.AB_UNDEAD_C); }
 	}
 
 	public static class Plague extends Power {
-		public Plague() { super(Tr.t("Plague"), Tr.t("Wounds and poisons every enemy within 4 tiles."), Kind.NOVA, 4, 0.8f, Status.POISON, HeroIcon.DEATH_MARK,
+		public Plague() { super(Tr.t("Plague"), Tr.t("Wounds and poisons every enemy within 4 tiles."), Kind.NOVA, 4, 0.8f, Status.POISON, GeneralAsset.HERO_ICON_JAMES_PLAGUE,
 				Talent.AB_PLAGUE_A, Talent.AB_PLAGUE_B, Talent.AB_PLAGUE_C); }
 	}
 }

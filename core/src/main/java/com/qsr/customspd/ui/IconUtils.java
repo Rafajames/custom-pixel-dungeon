@@ -31,7 +31,20 @@ import com.watabou.noosa.Image;
 public class IconUtils {
 
 	public static Image get( HeroClass cl ) {
-		switch (cl.base()) {
+		switch (cl) {
+			//como nos originais, o ícone é o tesouro com que cada um começa
+			case FIGHTER:
+				return new Image(Asset.getAssetFilePath(GeneralAsset.JAMES_BELT));
+			case ARCHER:
+				return new Image(Asset.getAssetFilePath(GeneralAsset.JAMES_CROSSBOW));
+			case SPECTRAL:
+				return new Image(Asset.getAssetFilePath(GeneralAsset.JAMES_MASK));
+			case SUMMONER:
+				return new Image(Asset.getAssetFilePath(GeneralAsset.JAMES_BELL));
+			case DRUID:
+				return new Image(Asset.getAssetFilePath(GeneralAsset.JAMES_SLINGSHOT));
+			case CLERIC:
+				return new Image(Asset.getAssetFilePath(GeneralAsset.HOLY_TOME));
 			case WARRIOR:
 				return new Image(Asset.getAssetFilePath(GeneralAsset.ICON_WARRIOR));
 			case MAGE:

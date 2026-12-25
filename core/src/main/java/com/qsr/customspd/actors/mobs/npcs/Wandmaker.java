@@ -148,23 +148,8 @@ public class Wandmaker extends NPC {
 
 			String msg1 = "";
 			String msg2 = "";
-			switch(Dungeon.hero.heroClass.base()){
-				case WARRIOR:
-					msg1 += Messages.get(this, "intro_warrior");
-					break;
-				case ROGUE:
-					msg1 += Messages.get(this, "intro_rogue");
-					break;
-				case MAGE:
-					msg1 += Messages.get(this, "intro_mage", Messages.titleCase(Dungeon.hero.name()));
-					break;
-				case HUNTRESS:
-					msg1 += Messages.get(this, "intro_huntress");
-					break;
-				case DUELIST:
-					msg1 += Messages.get(this, "intro_duelist");
-					break;
-			}
+			//cada personagem tem a saudação dele; a do mago leva o nome
+			msg1 += Messages.get(this, "intro_" + Dungeon.hero.heroClass.name(), Messages.titleCase(Dungeon.hero.name()));
 
 			msg1 += Messages.get(this, "intro_1");
 

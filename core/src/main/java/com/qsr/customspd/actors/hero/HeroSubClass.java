@@ -56,10 +56,10 @@ public enum HeroSubClass {
 	//subclasses dos personagens novos
 	PUGILIST(GeneralAsset.HERO_ICON_JAMES_PUGILIST),
 	MARTIAL(GeneralAsset.HERO_ICON_JAMES_MARTIAL),
-	FLAMELORD(HeroIcon.GLADIATOR),
-	FROSTLORD(HeroIcon.GLADIATOR),
-	REAPER(HeroIcon.CHAMPION),
-	VEILWALKER(HeroIcon.CHAMPION),
+	FLAMELORD(GeneralAsset.HERO_ICON_JAMES_METAMORFA),
+	FROSTLORD(GeneralAsset.HERO_ICON_JAMES_ELEMENTAL),
+	REAPER(GeneralAsset.HERO_ICON_JAMES_REAPER),
+	VEILWALKER(GeneralAsset.HERO_ICON_JAMES_VEILWALKER),
 	MARKSMAN(GeneralAsset.HERO_ICON_JAMES_SENTINELA),
 	HUNTER(GeneralAsset.HERO_ICON_JAMES_ARTIFICE),
 	//Invocador (James 23/12): o Necromante, que era personagem, e o Doppelgänger

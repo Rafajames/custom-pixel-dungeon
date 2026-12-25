@@ -49,7 +49,7 @@ public class WndChooseSubclass extends Window {
 
 		IconTitle titlebar = new IconTitle();
 		titlebar.icon( new ItemSprite( tome.image(), null ) );
-		titlebar.label( tome.name() );
+		titlebar.label( Messages.titleCase(tome.name()) );
 		titlebar.setRect( 0, 0, WIDTH, 0 );
 		add( titlebar );
 

@@ -278,10 +278,10 @@ public class Fists extends Item {
 		if (power == 34) return GeneralAsset.JAMES_POWER_34;
 		if (power == 25) return GeneralAsset.JAMES_POWER_25;
 		if (power == 26) return GeneralAsset.JAMES_POWER_26;
-		if (power == LAVA) return GeneralAsset.JAMES_POWER_12;
-		if (power == ICE) return GeneralAsset.JAMES_POWER_14;
-		if (power == WIND) return GeneralAsset.JAMES_POWER_3;
-		if (power == BOLT) return GeneralAsset.TALENT_ICON_JAMES_THUNDER_DOMAIN;
+		if (power == LAVA) return GeneralAsset.JAMES_POWER_54;
+		if (power == ICE) return GeneralAsset.JAMES_POWER_11;
+		if (power == WIND) return GeneralAsset.JAMES_POWER_56;
+		if (power == BOLT) return GeneralAsset.JAMES_POWER_2;
 		if (power >= 15) return holy[power - 15];
 		Asset[] own = {GeneralAsset.JAMES_POWER_0, GeneralAsset.JAMES_POWER_1, GeneralAsset.JAMES_POWER_2, GeneralAsset.JAMES_POWER_3, GeneralAsset.JAMES_POWER_4, GeneralAsset.JAMES_POWER_5, GeneralAsset.JAMES_POWER_6, GeneralAsset.JAMES_POWER_7, GeneralAsset.JAMES_POWER_8, GeneralAsset.JAMES_POWER_9, GeneralAsset.JAMES_POWER_10, GeneralAsset.JAMES_POWER_11, GeneralAsset.JAMES_POWER_12, GeneralAsset.JAMES_POWER_13, GeneralAsset.JAMES_POWER_14};
 		return own[power];

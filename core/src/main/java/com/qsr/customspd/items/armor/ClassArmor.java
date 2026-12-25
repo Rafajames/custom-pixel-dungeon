@@ -36,6 +36,7 @@ import com.qsr.customspd.items.BrokenSeal;
 import com.qsr.customspd.items.Item;
 import com.qsr.customspd.items.rings.RingOfEnergy;
 import com.qsr.customspd.messages.Messages;
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.scenes.GameScene;
 import com.qsr.customspd.sprites.ItemSprite;
 import com.qsr.customspd.assets.GeneralAsset;
@@ -262,7 +263,9 @@ abstract public class ClassArmor extends Armor {
 
 	@Override
 	public String desc() {
-		String desc = super.desc();
+		//a peça é a da classe de que o personagem novo descende, e o texto dela cita aquela classe
+		String desc = Dungeon.hero.heroClass.isNew()
+				? Tr.t("While wearing this armor, you can use the power you chose with the crown.") : super.desc();
 
 		if (Dungeon.hero.belongings.contains(this)) {
 			ArmorAbility ability = Dungeon.hero.armorAbility;

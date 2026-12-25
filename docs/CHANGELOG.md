@@ -1,5 +1,15 @@
 # Changelog
 
+## Personagens novos no mesmo padrão dos originais
+
+- Cada subclasse, poder de coroa e talento tem ícone próprio. Antes vários dividiam o mesmo desenho.
+- O Exército Morto respeita o limite de 3 aliados do Necromante: completa o grupo e cura quem já está de pé.
+- Todo ponto nos talentos da coroa vale alguma coisa, e o texto diz exatamente o quê.
+- O mercador e o fabricante de varinhas falam com cada personagem. Antes a Druida ouvia a fala do Guerreiro.
+- A ficha conta com o que cada um começa, o que já identifica e o que herdou dos originais.
+- Cada poder tem o som do que ele faz, e a besta tem som de besta.
+- Nomes repetidos trocados e textos antigos corrigidos em português e inglês.
+
 ## Lutador soca com qualquer luva ou manopla
 
 - Com as luvas com tachas, o sai ou a manopla, o Lutador agora usa o soco, como nas Luvas de Combate. O nível delas soma no soco e nos poderes.

@@ -19,8 +19,8 @@
 - Folhas de grama/cenário: nunca usar os espaços 167/168/171/172 (são a camada de cima da grama alta).
 
 ## Falta
-- Ícones repetidos: subclasses e habilidades de armadura do Espectral, Invocador, Necromante e
-  Arqueiro; talentos das faixas 5 e 6 (Lendária/Mítica) usam ícones do Lutador.
+- Aprovação do James para os ícones próprios de 25/12 (subclasses, poderes de coroa, faixas 5 e 6, Elemental):
+  feitos por `tools/make_icones_padrao.py` só com sprites do jogo; não sobrou ícone de talento ou poder repetido.
 - Bonecos dos personagens novos com 16 px.
 - **Heróis redesenhados, PUBLICADOS em 23/12 com ok do James.** O James escolheu o Mago no tamanho normal (16x15) e
   pediu para recriar os outros do mesmo jeito: roupa da arte grande, 32 quadros por armadura. Clérigo fora.
