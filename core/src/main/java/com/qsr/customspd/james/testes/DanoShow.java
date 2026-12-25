@@ -118,8 +118,8 @@ public class DanoShow {
 
 		hero.belongings.weapon = gloves;
 		AutoTest.log("DANO multiplicador do talento/raridade (boost de 100): " + Fists.boost(100));
-		AutoTest.log("DANO escala por andares extras (" + Scaling.extra() + "): vida x" + String.format("%.2f", 1f + Scaling.HP * Scaling.extra())
-			+ " dano x" + String.format("%.2f", 1f + Scaling.DMG * Scaling.extra()));
+		AutoTest.log("DANO escala por andares extras (" + Scaling.extra() + "): vida x" + String.format("%.2f", Scaling.growth(Scaling.HP))
+			+ " dano x" + String.format("%.2f", Scaling.growth(Scaling.DMG)));
 
 		// inimigos do andar atual
 		if (Dungeon.level == null) return;

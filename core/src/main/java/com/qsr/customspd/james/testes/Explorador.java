@@ -1277,6 +1277,8 @@ public class Explorador {
 			Item worst = null;
 			for (Item it : bag) {
 				if (it.isEquipped(hero) || it.unique) continue;
+				//a armadilha de desarmar tirou a arma da mão: ele não larga nenhuma até pegar uma de volta
+				if (hero.belongings.weapon == null && it instanceof MeleeWeapon) continue;
 				if (it instanceof MeleeWeapon || it instanceof Armor || (it instanceof MissileWeapon && it != judge.missile)) {
 					if (worst == null || it.value() < worst.value()) worst = it;
 				}

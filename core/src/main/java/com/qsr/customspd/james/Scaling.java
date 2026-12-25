@@ -14,7 +14,9 @@ import com.watabou.utils.Random;
  * continua juntando melhorias, e o herói para de ganhar XP.
  *
  * "extra" = quantos andares o herói já desceu além da profundidade do andar. Cada andar extra:
- * vida +3,5%, dano +2%, acerto e esquiva +1,2%.
+ * vida +3,5%, dano +2%, acerto e esquiva +1,2%. Do 51º extra em diante (perto do andar 65), um terço
+ * disso: ali o herói já cresce mais devagar, e os inimigos das regiões 4 e 5 já são mais fortes de
+ * origem. Sem o freio, vencer um inimigo comum custava 5 a 20 vezes o que custa no Shattered.
  *
  * Experiência (25/12): até o andar 10 vale a regra do Shattered. Dali em diante cada andar tem um
  * nível esperado (level: 10 no andar 10, 24 no 52, 33 no 78, 50 no 130, um nível a cada 3 andares) e
@@ -29,6 +31,9 @@ import com.watabou.utils.Random;
 public class Scaling {
 
 	public static final float HP = 0.035f, DMG = 0.02f, SKILL = 0.012f, XP = 0.02f, CAP = 0.21f;
+	/** andares extras no ritmo cheio; os que passam disso crescem só uma parte */
+	private static final int FULL = 50;
+	private static final float SLOWER = 1 / 3f;
 
 	/** até este andar (número mostrado) a experiência é a do Shattered; depois, um nível a cada FLOORS_PER_LEVEL andares */
 	public static final int EARLY = 10;
@@ -49,6 +54,12 @@ public class Scaling {
 	public static int extra() {
 		int n = floor() - 1; //a cidade é o 1
 		return n <= 0 ? 0 : Math.max(0, n - Dungeon.depth);
+	}
+
+	/** quanto um número do inimigo (vida, dano, acerto) cresce no andar atual, a esse tanto por andar extra */
+	public static float growth(float rate) {
+		int e = extra();
+		return 1f + rate * (Math.min(e, FULL) + Math.max(0, e - FULL) * SLOWER);
 	}
 
 	/** nível esperado do herói num andar (número mostrado) */
@@ -82,9 +93,9 @@ public class Scaling {
 	}
 
 	/** vida, dano e acerto/esquiva de um inimigo agora (andar e modo de dificuldade) */
-	public static float hp(Char ch)    { return enemy(ch) ? (1f + HP * extra()) * Cheats.challengeFactor() : 1f; }
-	public static float damage(Char ch){ return enemy(ch) ? (1f + DMG * extra()) * Cheats.challengeFactor() : 1f; }
-	public static float skill(Char ch) { return enemy(ch) ? 1f + SKILL * extra() : 1f; }
+	public static float hp(Char ch)    { return enemy(ch) ? growth(HP) * Cheats.challengeFactor() : 1f; }
+	public static float damage(Char ch){ return enemy(ch) ? growth(DMG) * Cheats.challengeFactor() : 1f; }
+	public static float skill(Char ch) { return enemy(ch) ? growth(SKILL) : 1f; }
 
 	/** na primeira vez que o inimigo entra no andar */
 	public static void onSpawn(Mob m) {

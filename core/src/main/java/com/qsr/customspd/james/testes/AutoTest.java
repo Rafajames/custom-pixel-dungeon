@@ -1370,7 +1370,9 @@ public class AutoTest {
 			com.qsr.customspd.actors.mobs.Rat base = new com.qsr.customspd.actors.mobs.Rat();
 			com.qsr.customspd.actors.mobs.Rat r = new com.qsr.customspd.actors.mobs.Rat();
 			Scaling.onSpawn(r);
-			int want = Math.round(base.HT * (1f + Scaling.HP * e));
+			//o crescimento é cheio até o 50º andar extra e um terço depois
+			float grown = Math.min(e, 50) + Math.max(0, e - 50) / 3f;
+			int want = Math.round(base.HT * (1f + Scaling.HP * grown));
 			boolean hp = r.HT == want && r.HP == r.HT;
 			int number = Scaling.floor();
 			boolean slow = number > Scaling.EARLY;
@@ -1392,10 +1394,10 @@ public class AutoTest {
 			Dungeon.hero.lvl = lvl;
 			boolean exp = !slow || (least >= 1 && xp[0] > xp[1] && xp[1] > xp[2]);
 			Cheats.set(Cheats.HARD, true);
-			float hard = Scaling.damage(r) / (1f + Scaling.DMG * e);
+			float hard = Scaling.damage(r) / (1f + Scaling.DMG * grown);
 			Cheats.set(Cheats.HARD, false);
 			Cheats.set(Cheats.NIGHTMARE, true);
-			float night = Scaling.damage(r) / (1f + Scaling.DMG * e);
+			float night = Scaling.damage(r) / (1f + Scaling.DMG * grown);
 			boolean both = Cheats.challenge() && Cheats.nightmare();
 			Cheats.set(Cheats.NIGHTMARE, false);
 			boolean modes = Math.abs(hard - 1.3f) < 0.01f && Math.abs(night - 1.6f) < 0.01f && both && !Cheats.challenge();
