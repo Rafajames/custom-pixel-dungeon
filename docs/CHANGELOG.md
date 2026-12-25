@@ -8,7 +8,8 @@
 
 ## Foice Pequena na forja
 
-- Épica ou Lendária, a Foice Pequena agora rouba vida como as outras foices. Antes agia como espada.
+- Épica ou Lendária, a Foice Pequena agora tem o poder das foices. Antes agia como espada.
+- Roubar vida ficou só com a Foice Vampírica. As outras foices Épicas ou Lendárias agora fazem o inimigo sangrar.
 
 ## Arma de alcance com o arco e a besta
 

@@ -4,6 +4,7 @@ import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Char;
 import com.qsr.customspd.actors.buffs.Barrier;
+import com.qsr.customspd.actors.buffs.Bleeding;
 import com.qsr.customspd.actors.buffs.Buff;
 import com.qsr.customspd.actors.buffs.Paralysis;
 import com.qsr.customspd.actors.buffs.Poison;
@@ -143,7 +144,7 @@ public class Rarity {
 			case HEAVY:  return Tr.t("stuns those around the target");
 			case DAGGER: return Tr.t("poisons");
 			case FIST:   return Tr.t("lands a second hit");
-			case SCYTHE: return Tr.t("steals life");
+			case SCYTHE: return item instanceof Weapons.VampireScythe ? Tr.t("steals life") : Tr.t("causes bleeding");
 			default:     return Tr.t("cleaves the enemies next to you");
 		}
 	}
@@ -192,6 +193,11 @@ public class Rarity {
 				enemy.damage(half, w);
 				break;
 			case SCYTHE: {
+				//James 24/12: roubar vida é só da Foice Vampírica; as outras foices fazem sangrar
+				if (!(w instanceof Weapons.VampireScythe)) {
+					if (enemy.isAlive()) Buff.affect(enemy, Bleeding.class).set(Math.max(1, damage / 4));
+					break;
+				}
 				int heal = Math.min(hero.HT - hero.HP, Math.max(1, damage / 4));
 				if (heal > 0) { hero.HP += heal; hero.sprite.showStatus(0x00FF00, "+" + heal); }
 				break;

@@ -1192,6 +1192,26 @@ public class AutoTest {
 			ok &= (seeds > 0) == !(w instanceof com.qsr.customspd.items.weapon.melee.Sword);
 			text += " " + w.getClass().getSimpleName() + "=" + seeds;
 		}
+		//forja lendária: só a Foice Vampírica rouba vida, as outras fazem sangrar
+		boolean forge = true;
+		int hp = hero.HP;
+		for (int k = 0; k < 4; k++) {
+			com.qsr.customspd.items.KindOfWeapon w = arms[k];
+			w.rarity = 3;
+			hero.belongings.weapon = w;
+			hero.HP = 1;
+			boolean bled = false;
+			for (int i = 0; i < 60; i++) {
+				com.qsr.customspd.james.Rarity.onHit(hero, rat, 20);
+				bled |= rat.buff(com.qsr.customspd.actors.buffs.Bleeding.class) != null;
+				com.qsr.customspd.actors.buffs.Buff.detach(rat, com.qsr.customspd.actors.buffs.Bleeding.class);
+			}
+			boolean vampire = w instanceof Weapons.VampireScythe;
+			forge &= bled != vampire && (hero.HP > 1) == vampire;
+			w.rarity = 0;
+		}
+		hero.HP = hp;
+		log((forge ? "OK" : "FALHA") + " foice na forja: roubo de vida so na vampirica, sangramento nas outras");
 		hero.belongings.weapon = old;
 		hero.heroClass = real;
 		hero.talents.clear();

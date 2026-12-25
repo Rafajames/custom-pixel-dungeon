@@ -187,3 +187,4 @@
 ## Colheita da Foice
 - Vale para qualquer foice (pequena, comum, de guerra, vampírica): pedido do James, publicado 24/12.
   Foice nova entra em `DruidTalents.scythe`.
+- Forja Épica/Lendária: foices fazem sangrar; roubar vida é só da Foice Vampírica (James, 25/12).
