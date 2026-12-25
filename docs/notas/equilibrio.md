@@ -132,3 +132,19 @@
   desliga e `JAMES_NIVEL=30` mede só esse nível). Contra 1 inimigo o especial soma de 0 a 5 de dano por turno e o jeito
   mais forte de cada um fica entre 48 e 55: Lutador 53, Besteiro 48, Espectral 49, Druida 55.
 - Guerreiro, Ladino e Invocador não entram nessa conta: o especial deles some na subclasse (nível 12).
+
+## Antes e depois do ajuste de 25/12 (robô, jogo inteiro, uma partida por personagem)
+- Crítica completa para o James: https://claude.ai/artifact/M7TNt6wfdrqvTpLJgYogjB
+- Sem contar mini chefes. Versão 899 e depois o ajuste (commit cf87848ed, antes do conserto dos mods, da Máscara e do mercador):
+
+| Andares | Andares com 5+ mortos e zero XP | Mortes por andar | Itens por andar |
+| --- | --- | --- | --- |
+| 2 a 10 | 2% e 0% | 3,4 e 2,3 | 7,8 e 8,9 |
+| 11 a 27 | 19% e 0% | 0,8 e 0,9 | 6,0 e 6,3 |
+| 28 a 52 | 34% e 0% | 1,8 e 2,3 | 5,8 e 6,7 |
+| 53 a 78 | 44% e 0% | 3,9 e 3,1 | 4,0 e 4,5 |
+| 79 a 105 | 34% e 2% | 6,7 e 5,0 | 2,8 e 3,6 |
+| 106 a 137 | 14% e 9% | 9,7 e 8,3 | 1,1 e 2,3 |
+
+- O robô não sabe vencer a Fera Ratazana (andar 7, só sente dano comendo a isca): morre 12 vezes e pula o andar.
+- Falta o James decidir: andares 11 a 52 mais fáceis que o Shattered; talentos exclusivos nas faixas 5 e 6 (proposta na crítica).
