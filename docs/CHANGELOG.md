@@ -1,5 +1,13 @@
 # Changelog
 
+## Erros que fechavam ou travavam a partida
+
+- A partida salva com as abelhas da Druida volta a abrir.
+- Item que cai no poço chega ao andar certo, também nas missões, no Bosque e no Santuário.
+- Armadilha levada a um povoado não some com o item nem trava o jogo.
+- Consertos na tela de carregar, no gelo, e no amuleto e no Ankh dentro do povoado.
+- A torre não segue mais o herói para outro andar.
+
 ## Personagens novos no mesmo padrão dos originais
 
 - Cada subclasse, poder de coroa e talento tem ícone próprio. Antes vários dividiam o mesmo desenho.

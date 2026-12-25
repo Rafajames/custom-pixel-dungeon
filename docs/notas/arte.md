@@ -7,6 +7,7 @@
 - "Use elementos do próprio jogo": nada de desenho inventado quando já existe peça parecida
   (gelo da varinha, círculo da prisão, poça etc.).
 - **Ícones sem fundo**, só o desenho, detalhados como os talentos do Shattered. **Nada de ícone repetido.**
+- Subclasses, coroa, faixas 5 e 6 e Elemental têm ícone próprio, aprovados pelo James em 25/12 (`tools/make_icones_padrao.py`).
 - Ícone de talento de subclasse/habilidade = ícone dela com uma marca no canto (padrão Shattered).
 - Bonecos: Shattered usa 12 px de largura; os nossos têm 16 (a corrigir aos poucos).
 - Efeitos: ele não gosta de brilho demais, raios, órbitas e partículas em excesso. Prefere poucas
@@ -19,8 +20,6 @@
 - Folhas de grama/cenário: nunca usar os espaços 167/168/171/172 (são a camada de cima da grama alta).
 
 ## Falta
-- Aprovação do James para os ícones próprios de 25/12 (subclasses, poderes de coroa, faixas 5 e 6, Elemental):
-  feitos por `tools/make_icones_padrao.py` só com sprites do jogo; não sobrou ícone de talento ou poder repetido.
 - Bonecos dos personagens novos com 16 px.
 - **Heróis redesenhados, PUBLICADOS em 23/12 com ok do James.** O James escolheu o Mago no tamanho normal (16x15) e
   pediu para recriar os outros do mesmo jeito: roupa da arte grande, 32 quadros por armadura. Clérigo fora.
