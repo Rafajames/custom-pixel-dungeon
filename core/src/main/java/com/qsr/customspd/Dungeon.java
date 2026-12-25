@@ -513,7 +513,8 @@ public class Dungeon {
 	}
 
 	public static void dropToChasm( Item item ) {
-		String nextLevel = layout.getDungeon().get(Dungeon.levelName).getExits().get(0);
+		//the same floor the hero falls to: some floors have no exit (grove, sanctum, town quests)
+		String nextLevel = layout.getDungeon().get(Dungeon.levelName).getChasm();
 		ArrayList<Item> dropped = Dungeon.droppedItems.get( nextLevel );
 		if (dropped == null) {
 			Dungeon.droppedItems.put( nextLevel, dropped = new ArrayList<>() );

@@ -892,6 +892,7 @@ public class AutoTest {
 		if (index == floors.size() - 1) {
 			items();
 			spectre();
+			falls();
 			talents();
 			poderes();
 			masterKey();
@@ -1083,6 +1084,30 @@ public class AutoTest {
 		boolean free = hero.buff(com.qsr.customspd.actors.buffs.Frost.class) == null && hero.paralysed == 0;
 		hero.belongings.backpack.items.addAll(bag);
 		log((frozen && free && hero.HP == hero.HT ? "OK" : "FALHA") + " gelo com vida infinita: congelou=" + frozen + " a pancada soltou=" + free);
+	}
+
+	/** item que cai num poço vai para onde o herói cairia, em todos os andares: os de missão, o bosque e o santuário não têm saída */
+	private static void falls() {
+		String here = Dungeon.levelName;
+		java.util.HashMap<String, ArrayList<Item>> before = new java.util.HashMap<>(Dungeon.droppedItems);
+		StringBuilder bad = new StringBuilder();
+		int n = 0;
+		for (String floor : Dungeon.layout.getDungeon().keySet()) {
+			Dungeon.levelName = floor;
+			Dungeon.droppedItems.clear();
+			String to = Dungeon.layout.getDungeon().get(floor).getChasm();
+			try {
+				Dungeon.dropToChasm(new com.qsr.customspd.items.Gold(1));
+				if (Dungeon.droppedItems.get(to) == null || !Dungeon.layout.getDungeon().containsKey(to)) bad.append(' ').append(floor).append(" cai em outro lugar");
+				else n++;
+			} catch (RuntimeException e) {
+				bad.append(' ').append(floor).append(' ').append(e);
+			}
+		}
+		Dungeon.levelName = here;
+		Dungeon.droppedItems.clear();
+		Dungeon.droppedItems.putAll(before);
+		log((bad.length() == 0 ? "OK" : "FALHA") + " item que cai no poço chega a um andar: " + n + " andares" + bad);
 	}
 
 	/** nível 50: os pontos de talento precisam dar para encher todas as linhas */
