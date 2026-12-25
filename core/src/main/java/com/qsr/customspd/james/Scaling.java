@@ -96,6 +96,8 @@ public class Scaling {
 	public static float hp(Char ch)    { return enemy(ch) ? growth(HP) * Cheats.challengeFactor() : 1f; }
 	public static float damage(Char ch){ return enemy(ch) ? growth(DMG) * Cheats.challengeFactor() : 1f; }
 	public static float skill(Char ch) { return enemy(ch) ? growth(SKILL) : 1f; }
+	/** magia e explosão: não cresce por andar (ela já ignora a armadura do herói), mas acompanha o Difícil e o Pesadelo */
+	public static float magic(Char ch) { return enemy(ch) ? Cheats.challengeFactor() : 1f; }
 
 	/** na primeira vez que o inimigo entra no andar */
 	public static void onSpawn(Mob m) {

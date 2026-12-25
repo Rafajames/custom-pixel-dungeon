@@ -364,6 +364,11 @@ public class BossFloor extends Level {
 		enterArena(false);
 	}
 
+	/** a porta que começa a luta; -1 depois que ela começou (o jogador de testes procura por aqui) */
+	public int door() {
+		return state == APPROACH ? bossDoor : -1;
+	}
+
 	/** troca o mapa: some o caminho, fica a arena */
 	public void enterArena(boolean peaceful) {
 		if (state != APPROACH) return;

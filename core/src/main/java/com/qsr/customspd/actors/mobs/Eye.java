@@ -185,7 +185,7 @@ public class Eye extends Mob {
 
 			if (hit( this, ch, true )) {
 				int dmg = Random.NormalIntRange( 30, 50 );
-				dmg = Math.round(dmg * AscensionChallenge.statModifier(this));
+				dmg = Math.round(dmg * AscensionChallenge.statModifier(this) * com.qsr.customspd.james.Scaling.magic(this));
 				ch.damage( dmg, new DeathGaze() );
 
 				if (Dungeon.level.heroFOV[pos]) {

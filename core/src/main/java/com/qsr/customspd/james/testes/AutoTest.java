@@ -1395,12 +1395,15 @@ public class AutoTest {
 			boolean exp = !slow || (least >= 1 && xp[0] > xp[1] && xp[1] > xp[2]);
 			Cheats.set(Cheats.HARD, true);
 			float hard = Scaling.damage(r) / (1f + Scaling.DMG * grown);
+			boolean magic = Math.abs(Scaling.magic(r) - 1.3f) < 0.01f;
 			Cheats.set(Cheats.HARD, false);
 			Cheats.set(Cheats.NIGHTMARE, true);
 			float night = Scaling.damage(r) / (1f + Scaling.DMG * grown);
+			magic &= Math.abs(Scaling.magic(r) - 1.6f) < 0.01f;
 			boolean both = Cheats.challenge() && Cheats.nightmare();
 			Cheats.set(Cheats.NIGHTMARE, false);
-			boolean modes = Math.abs(hard - 1.3f) < 0.01f && Math.abs(night - 1.6f) < 0.01f && both && !Cheats.challenge();
+			boolean modes = Math.abs(hard - 1.3f) < 0.01f && Math.abs(night - 1.6f) < 0.01f && both && !Cheats.challenge()
+					&& magic && Scaling.magic(r) == 1f; //a magia dos inimigos acompanha os modos
 			boolean ally = Scaling.hp(Dungeon.hero) == 1f;
 			boolean tiers = com.qsr.customspd.actors.hero.Talent.MAX_TALENT_TIERS == 6
 					&& Dungeon.hero.talents.get(5).containsKey(com.qsr.customspd.actors.hero.Talent.MT_CRIT);

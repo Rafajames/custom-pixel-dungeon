@@ -305,7 +305,7 @@ public abstract class Treasure extends Artifact {
 		{ image = GeneralAsset.JAMES_MASK; }
 		String label() { return Tr.t("Spectral Mask"); }
 		@Override String menuLabel() { return Tr.t("Become a specter"); }
-		String text() { return Tr.t("You become a specter: you walk through walls, fall into pits unharmed and nothing affects you, but you can't attack."); }
+		String text() { return Tr.t("You become a specter: you walk through walls, fall into pits unharmed and nothing affects you, but you can't attack. Shadow Step (without the strike) and Spectral Double still work."); }
 		@Override boolean use(Hero hero) {
 			Buff.prolong(hero, Phasing.class, 8f + level());
 			Fx.vortex(hero.pos, 0x9966FF, 2f);

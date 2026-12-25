@@ -39,6 +39,28 @@ for f in .claude/*.json; do
   fi
 done
 
+# 3b. JSON do jogo, dos mods e dos zips da loja (vírgula faltando = o inimigo do mod não nasce)
+python3 - <<'PY' && ok "JSON do jogo e dos mods" || fail "JSON com erro de escrita no jogo ou num mod"
+import glob, json, sys, zipfile
+bad = 0
+def confere(nome, dados):
+    global bad
+    try:
+        json.loads(dados.decode("utf-8-sig"))
+    except ValueError as e:
+        print("FALHA:", nome, e); bad = 1
+for raiz in ("core/src/main/assets", "marketplace"):
+    for f in glob.glob(raiz + "/**/*.json", recursive=True):
+        if "/gdx/" not in f:  # formato próprio do libGDX, não é JSON comum
+            confere(f, open(f, "rb").read())
+for z in glob.glob("store/*.zip"):
+    with zipfile.ZipFile(z) as mod:
+        for n in mod.namelist():
+            if n.endswith(".json"):
+                confere(z + ": " + n, mod.read(n))
+sys.exit(bad)
+PY
+
 # 4. Links de todas as páginas .md e índice de james/
 SAIDA=$(python3 tools/docs_check.py) && ok "documentação ($SAIDA)" || { echo "$SAIDA"; fail "documentação com link quebrado ou arquivo fora do índice"; }
 

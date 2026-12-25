@@ -491,6 +491,7 @@ public class Explorador {
 		if (target == null) { target = frontier(hero); lastDoing = "explorar"; }
 		if (target == null) {
 			int exit = exitCell();
+			if (exit < 0) exit = arenaDoor(hero);
 			if (exit < 0) {
 				stuck("não achou a escada para " + nextFloor());
 				return;
@@ -510,6 +511,22 @@ public class Explorador {
 	}
 
 	// ---------- chefe ----------
+
+	/** andar de mini chefe antes da luta: a escada só existe depois dela, e a luta começa quando o herói pisa na porta da arena */
+	private static int arenaDoor(Hero hero) {
+		if (!(Dungeon.level instanceof com.qsr.customspd.levels.BossFloor)) return -1;
+		com.qsr.customspd.levels.BossFloor f = (com.qsr.customspd.levels.BossFloor) Dungeon.level;
+		int door = f.door();
+		if (door < 0) return -1;
+		// porta trancada: aciona as placas que a abrem
+		if (f.map[door] == com.qsr.customspd.levels.Terrain.LOCKED_DOOR) {
+			for (com.qsr.customspd.james.boss.Props.Prop p : f.props(com.qsr.customspd.james.boss.Props.Plate.class)) if (!p.on) return p.pos;
+			return -1;
+		}
+		// já está na porta: o jogo perguntou se paga o pedágio e o robô fechou a janela; escolhe lutar
+		if (hero.pos == door) f.enterArena(false);
+		return door;
+	}
 
 	private static Mob boss() {
 		if (!(Dungeon.level instanceof com.qsr.customspd.levels.BossFloor)) return null;

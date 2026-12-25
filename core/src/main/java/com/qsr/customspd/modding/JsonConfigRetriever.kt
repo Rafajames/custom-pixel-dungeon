@@ -1,5 +1,7 @@
 package com.qsr.customspd.modding
 
+import com.badlogic.gdx.Gdx
+import com.badlogic.gdx.files.FileHandle
 import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.decodeFromString
 import kotlinx.serialization.json.Json
@@ -13,10 +15,19 @@ import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 object JsonConfigRetriever {
-    fun customMobExists(name: String) = ModManager.getAssetFileHandle(ModManager.getModdedAssetFilePath("mobs/$name.json")).exists()
+    /**
+     * ficha (json) de um inimigo. Os inimigos que já fazem parte do jogo usam a ficha do jogo, mesmo com o mod
+     * de onde vieram ligado: a cópia do mod não acompanha os ajustes de força, e as do More Mobs v3 têm erro de
+     * escrita (o inimigo simplesmente não nascia).
+     */
+    private fun mobFile(name: String): FileHandle {
+        val own = Gdx.files.internal("mobs/$name.json")
+        return if (own.exists()) own else ModManager.getAssetFileHandle(ModManager.getModdedAssetFilePath("mobs/$name.json"))
+    }
 
-    fun retrieveMobScheme(name: String): CustomMobScheme =
-        Json.decodeFromString(ModManager.getAssetFileHandle(ModManager.getModdedAssetFilePath("mobs/$name.json")).readString())
+    fun customMobExists(name: String) = mobFile(name).exists()
+
+    fun retrieveMobScheme(name: String): CustomMobScheme = Json.decodeFromString(mobFile(name).readString())
 
     fun retrieveSpriteSizes(): Map<String, List<Int>> =
         Json.decodeFromString(

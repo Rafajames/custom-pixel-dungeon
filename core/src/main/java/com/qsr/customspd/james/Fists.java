@@ -642,7 +642,8 @@ public class Fists extends Item {
 	}
 
 	public void choose(final Hero hero, final int power){
-		if (Phasing.blocks(hero)) return;
+		//forma de espectro (Máscara): só os poderes de ataque ficam parados; o Passo Sombra e o Duplo funcionam (James 18/12)
+		if (power != 5 && power != 40 && Phasing.blocks(hero)) return;
 		//atalho antigo de um poder que foi trocado
 		boolean mine = false;
 		int[] own = powersOf(hero.heroClass);
@@ -911,6 +912,10 @@ public class Fists extends Item {
 		}
 		if (power == 5){
 			if (!SpectralPowers.shadowStep(hero, target)) return;
+			if (Phasing.on(hero)){ //como espectro ele só aparece ao lado, sem o golpe
+				finish(hero, power, 1f);
+				return;
+			}
 		} else if (power != 2 && power != 15 && power != 20 && !Dungeon.level.adjacent(hero.pos, target.pos)){
 			GLog.w(Tr.t("This power only reaches an enemy next to you."));
 			return;
