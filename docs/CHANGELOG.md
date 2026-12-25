@@ -1,5 +1,14 @@
 # Changelog
 
+## Arma de alcance com o arco e a besta
+
+- Caçadora e Besteiro: com o chicote, a lança, o gládio ou uma arma com Projeção na mão, tocar num inimigo que ela alcança agora golpeia com a arma. Antes o Besteiro atirava com a besta.
+- Mais longe que isso, os dois atiram. A Caçadora antes andava até o inimigo.
+
+## Colheita da Foice com qualquer foice
+
+- O talento da Druida agora vale para todas as foices do jogo: a pequena, a comum, a de guerra e a vampírica. Antes só valia para a pequena.
+
 ## Flechas e virotes nunca dão zero
 
 - Na Caçadora e no Besteiro, pelo menos metade de cada tiro do arco e da besta sempre passa pela armadura do inimigo. Antes ela podia segurar o tiro todo.

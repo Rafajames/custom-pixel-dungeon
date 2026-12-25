@@ -1788,9 +1788,10 @@ public class Hero extends Char {
 
 	}
 	
-	/** Arqueiro: atira com o Arco Espiritual (da mochila) num inimigo que não está colado e que a flecha alcança */
+	/** Caçadora e Besteiro: atiram com o arco ou a besta da mochila no inimigo que a arma da mão não alcança */
 	private boolean archerShotAt( Char enemy ) {
-		if (heroClass != HeroClass.ARCHER || Dungeon.level.adjacent( pos, enemy.pos )) return false;
+		if (heroClass != HeroClass.ARCHER && heroClass != HeroClass.HUNTRESS) return false;
+		if (canAttack( enemy )) return false;
 		SpiritBow bow = belongings.getItem( SpiritBow.class );
 		if (bow == null) return false;
 		if (new Ballistica( pos, enemy.pos, Ballistica.PROJECTILE ).collisionPos != enemy.pos) return false;
@@ -1826,8 +1827,8 @@ public class Hero extends Char {
 				((SpiritBow) belongings.weapon).knockArrow().cast( this, cell );
 				return false;
 			} else if (archerShotAt( ch )) {
-				//Arqueiro (James 16/12): tocar num inimigo longe atira com o arco, como o ataque
-				//comum dos outros; colado nele, golpeia com a arma da mão
+				//Caçadora e Besteiro (James 24/12): ao alcance da arma da mão (chicote, lança, projeção), golpeia com ela;
+				//mais longe, atira com o arco ou a besta
 				curAction = null;
 				return false;
 			} else {

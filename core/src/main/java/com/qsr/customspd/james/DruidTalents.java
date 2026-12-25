@@ -21,7 +21,10 @@ import com.qsr.customspd.effects.CellEmitter;
 import com.qsr.customspd.effects.particles.LeafParticle;
 import com.qsr.customspd.items.Generator;
 import com.qsr.customspd.items.Item;
+import com.qsr.customspd.items.KindOfWeapon;
 import com.qsr.customspd.items.scrolls.ScrollOfMagicMapping;
+import com.qsr.customspd.items.weapon.melee.Sickle;
+import com.qsr.customspd.items.weapon.melee.WarScythe;
 import com.qsr.customspd.levels.Level;
 import com.qsr.customspd.levels.Terrain;
 import com.qsr.customspd.levels.traps.Trap;
@@ -183,12 +186,17 @@ public final class DruidTalents {
 
 	// ---------- foice ----------
 
-	/** Colheita da Foice: inimigo morto pela foice às vezes deixa uma semente */
+	/** qualquer foice do jogo (James 24/12): a pequena, a comum, a de guerra e a vampírica */
+	public static boolean scythe(KindOfWeapon w) {
+		return w instanceof Weapons.DruidSickle || w instanceof Sickle || w instanceof WarScythe || w instanceof Weapons.VampireScythe;
+	}
+
+	/** Colheita da Foice: inimigo morto por uma foice às vezes deixa uma semente */
 	public static void onKill(Mob mob, Object cause) {
 		Hero hero = Dungeon.hero;
 		int p = points(Talent.DR_SICKLE_HARVEST);
 		if (p == 0 || cause != hero || mob.alignment != Char.Alignment.ENEMY) return;
-		if (!(hero.belongings.attackingWeapon() instanceof Weapons.DruidSickle)) return;
+		if (!scythe(hero.belongings.attackingWeapon())) return;
 		if (Random.Int(100) >= 15 * p) return;
 		Dungeon.level.drop(Generator.randomUsingDefaults(Generator.Category.SEED), mob.pos).sprite.drop();
 	}

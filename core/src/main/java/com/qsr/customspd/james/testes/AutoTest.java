@@ -760,6 +760,7 @@ public class AutoTest {
 				else if (Partida.ON) Partida.frame(DIR);
 				else if (Duelo.ON) Duelo.frame(DIR);
 				else if (ShotCheck.ON) ShotCheck.frame(DIR);
+				else if (ReachShow.ON) ReachShow.frame(DIR);
 				else Vitrine.frame(DIR);
 			}
 			return;
@@ -1135,6 +1136,7 @@ public class AutoTest {
 		grass &= Druid.grass(Dungeon.level, hero.pos, 0.1f) == 0.2f;
 		hero.heroClass = real;
 		log((grass ? "OK" : "FALHA") + " druida mato da o dobro de sementes (so para ela)");
+		scytheCheck(hero, cell);
 		//Elemental: forma de fogo deixa rastro de fogo e ela não queima
 		int spot = -1;
 		for (int c = 0; c < Dungeon.level.length() && spot < 0; c++) {
@@ -1159,6 +1161,41 @@ public class AutoTest {
 		}
 		log((elem ? "OK" : "FALHA") + " druida elemental: semente certa, rastro de fogo e sem se queimar");
 		metaCheck(hero);
+	}
+
+	/** Colheita da Foice: matar com qualquer foice solta semente; com espada, nunca */
+	private static void scytheCheck(Hero hero, int cell) {
+		com.qsr.customspd.actors.hero.HeroClass real = hero.heroClass;
+		com.qsr.customspd.items.KindOfWeapon old = hero.belongings.weapon;
+		ArrayList<java.util.LinkedHashMap<com.qsr.customspd.actors.hero.Talent, Integer>> talents = new ArrayList<>(hero.talents);
+		hero.heroClass = com.qsr.customspd.actors.hero.HeroClass.DRUID;
+		hero.talents.clear();
+		com.qsr.customspd.actors.hero.Talent.initClassTalents(hero);
+		hero.talents.get(0).put(com.qsr.customspd.actors.hero.Talent.DR_SICKLE_HARVEST, 2);
+		com.qsr.customspd.actors.mobs.Rat rat = new com.qsr.customspd.actors.mobs.Rat();
+		rat.pos = cell;
+		com.qsr.customspd.items.KindOfWeapon[] arms = {new Weapons.DruidSickle(), new com.qsr.customspd.items.weapon.melee.Sickle(),
+				new com.qsr.customspd.items.weapon.melee.WarScythe(), new Weapons.VampireScythe(), new com.qsr.customspd.items.weapon.melee.Sword()};
+		boolean ok = true;
+		String text = "";
+		for (com.qsr.customspd.items.KindOfWeapon w : arms) {
+			hero.belongings.weapon = w;
+			int seeds = 0;
+			for (int i = 0; i < 60; i++) {
+				com.qsr.customspd.james.DruidTalents.onKill(rat, hero);
+				com.qsr.customspd.items.Heap heap = Dungeon.level.heaps.get(cell);
+				if (heap == null) continue;
+				seeds++;
+				heap.destroy();
+			}
+			ok &= (seeds > 0) == !(w instanceof com.qsr.customspd.items.weapon.melee.Sword);
+			text += " " + w.getClass().getSimpleName() + "=" + seeds;
+		}
+		hero.belongings.weapon = old;
+		hero.heroClass = real;
+		hero.talents.clear();
+		hero.talents.addAll(talents);
+		log((ok ? "OK" : "FALHA") + " druida colheita com qualquer foice, sementes em 60:" + text);
 	}
 
 	/** Metamorfa: cada animal com o desenho e os números dele, e o descanso quando a forma acaba */

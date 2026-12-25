@@ -183,3 +183,7 @@
 - Bosque Escondido: ajustar ondas e vida das mudas se o James achar difícil ou fácil jogando de verdade.
 - Faixa da coroa (talentos próprios da coroa do 4º chefe) e faixas 5 e 6 virarem Lendária e Divina: James vê depois.
 - Faixa 4 por subclasse para as outras classes: depois (James: "foca só na druida por enquanto").
+
+## Colheita da Foice
+- Vale para qualquer foice (pequena, comum, de guerra, vampírica): pedido do James em 24/12, no branch esperando ok.
+  Foice nova entra em `DruidTalents.scythe`.
