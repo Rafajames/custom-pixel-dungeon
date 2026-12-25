@@ -24,6 +24,7 @@ package com.qsr.customspd.ui.changelist;
 import com.qsr.customspd.messages.Messages;
 import com.qsr.customspd.scenes.ChangesScene;
 import com.qsr.customspd.scenes.PixelScene;
+import com.qsr.customspd.ui.RenderedTextBlock;
 import com.watabou.noosa.Image;
 import com.watabou.noosa.ui.Component;
 
@@ -33,6 +34,7 @@ public class ChangeButton extends Component {
 	protected Image icon;
 	protected String title;
 	protected String message;
+	private RenderedTextBlock label; //só nas listas com nome (ChangeInfo.named)
 	
 	public ChangeButton( Image icon, String title, String message){
 		super();
@@ -46,6 +48,13 @@ public class ChangeButton extends Component {
 		layout();
 	}
 	
+	/** mostra o nome ao lado do ícone; a altura acompanha o texto */
+	void showTitle() {
+		label = PixelScene.renderTextBlock(title, 6);
+		add(label);
+		layout();
+	}
+	
 	protected void onClick() {
 		ChangesScene.showChangeInfo(new Image(icon), title, message);
 	}
@@ -54,7 +63,13 @@ public class ChangeButton extends Component {
 	protected void layout() {
 		super.layout();
 		
-		icon.x = x + (width - icon.width()) / 2f;
+		if (label != null) {
+			label.maxWidth((int) Math.max(20, width - 20));
+			height = Math.max(16, label.height()) + 2;
+			label.setPos(x + 19, y + (height - label.height()) / 2f);
+			PixelScene.align(label);
+		}
+		icon.x = x + ((label != null ? 16 : width) - icon.width()) / 2f;
 		icon.y = y + (height - icon.height()) / 2f;
 		PixelScene.align(icon);
 	}

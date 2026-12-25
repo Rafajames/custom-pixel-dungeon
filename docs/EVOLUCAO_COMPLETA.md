@@ -35,7 +35,7 @@ de `margarita` (que apagaria todo o conteúdo novo). Nenhuma branch foi alterada
   Elemental e demais personagens, talentos próprios (`ClassTalents`), tesouros (`Treasure`), armas
   exclusivas (`Weapons`), cajados e arcos com raridade (`Staves`, `Bows`, `Rarity`), evolução por peças
   iguais (`Evolution`), bancada de desmonte (`SalvageBench`, `Fragments`), 61 andares com cenários de
-  outros mods, vida infinita/atalhos (`Cheats`, `GodButton`), bússola da escada, atualizador e teste automático.
+  outros mods, vida infinita/atalhos (`Cheats`, em Ajustes > Modo James), bússola da escada, atualizador e teste automático.
 - **Saves:** os campos novos dos itens (`james_evolution`, `james_rarity`) são gravados em `Item.storeInBundle`;
   buffs com estado têm `storeInBundle` próprio. Nada nesta etapa muda o formato do save.
 

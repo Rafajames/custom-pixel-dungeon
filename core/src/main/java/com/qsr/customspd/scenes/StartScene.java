@@ -202,7 +202,7 @@ public class StartScene extends PixelScene {
 					classIcon.copy(IconUtils.get(info.heroClass));
 				}
 				
-				depth.text(Integer.toString(info.depth));
+				depth.text(Integer.toString(info.floor));
 				depth.measure();
 				
 				level.text(Integer.toString(info.level));

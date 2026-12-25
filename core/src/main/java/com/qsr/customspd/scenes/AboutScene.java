@@ -85,7 +85,7 @@ public class AboutScene extends PixelScene {
 		CreditsBlock qsr = new CreditsBlock(true, 0x00FFFF,
 			"Custom Pixel Dungeon",
 			new Image(Asset.getAssetFilePath(GeneralAsset.ICON_QSR)),
-			"Developed by: _QuasiStellar_\nBased on Shattered Pixel Dungeon's open source",
+			Tr.t("Developed by: _QuasiStellar_\nBased on Shattered Pixel Dungeon's open source"),
 			"quasistellar.xyz",
 			cpdLink);
 		qsr.setRect((w - fullWidth)/2f, james.bottom() + 10, fullWidth, 0);
@@ -104,7 +104,7 @@ public class AboutScene extends PixelScene {
 		CreditsBlock shpx = new CreditsBlock(true, Window.SHPX_COLOR,
 				"Shattered Pixel Dungeon",
 				new Image(Asset.getAssetFilePath(GeneralAsset.ICON_SHPX)),
-				"Developed by: _Evan Debenham_\nBased on Pixel Dungeon's open source",
+				Tr.t("Developed by: _Evan Debenham_\nBased on Pixel Dungeon's open source"),
 				"ShatteredPixel.com",
 				shpxLink);
 		if (landscape()){
@@ -115,7 +115,7 @@ public class AboutScene extends PixelScene {
 		content.add(shpx);
 
 		CreditsBlock alex = new CreditsBlock(false, Window.SHPX_COLOR,
-				"Hero Art & Design:",
+				Tr.t("Hero Art & Design:"),
 			new Image(Asset.getAssetFilePath(GeneralAsset.ICON_ALEKS)),
 				"Aleksandar Komitov",
 				"alekskomitov.com",
@@ -131,7 +131,7 @@ public class AboutScene extends PixelScene {
 		Image celestiIcon = new Image(Asset.getAssetFilePath(GeneralAsset.ICON_CELESTI));
 		celestiIcon.scale.set(PixelScene.align(0.49f));
 		CreditsBlock charlie = new CreditsBlock(false, Window.SHPX_COLOR,
-				"Sound Effects:",
+				Tr.t("Sound Effects:"),
 				celestiIcon,
 				"Celesti",
 				"s9menine.itch.io",
@@ -142,7 +142,7 @@ public class AboutScene extends PixelScene {
 		Image kristjanIcon = new Image(Asset.getAssetFilePath(GeneralAsset.ICON_KRISTJAN));
 		kristjanIcon.scale.set(PixelScene.align(0.49f));
 		CreditsBlock kristjan = new CreditsBlock(false, Window.SHPX_COLOR,
-				"Music:",
+				Tr.t("Music:"),
 				kristjanIcon,
 				"Kristjan Haaristo",
 				"youtube.com/user/...",
@@ -156,7 +156,7 @@ public class AboutScene extends PixelScene {
 		CreditsBlock wata = new CreditsBlock(true, WATA_COLOR,
 				"Pixel Dungeon",
 				new Image(Asset.getAssetFilePath(GeneralAsset.ICON_WATA)),
-				"Developed by: _Watabou_\nInspired by Brian Walker's Brogue",
+				Tr.t("Developed by: _Watabou_\nInspired by Brian Walker's Brogue"),
 				"pixeldungeon.watabou.ru",
 				"http://pixeldungeon.watabou.ru");
 		if (landscape()){
@@ -171,7 +171,7 @@ public class AboutScene extends PixelScene {
 		Image cubecodeIcon = new Image(Asset.getAssetFilePath(GeneralAsset.ICON_CUBE_CODE));
 		cubecodeIcon.scale.set(PixelScene.align(0.49f));
 		CreditsBlock cube = new CreditsBlock(false, WATA_COLOR,
-				"Music:",
+				Tr.t("Music:"),
 				cubecodeIcon,
 				"Cube Code",
 				null,
@@ -191,7 +191,7 @@ public class AboutScene extends PixelScene {
 				GDX_COLOR,
 				"libGDX",
 			new Image(Asset.getAssetFilePath(GeneralAsset.ICON_LIBGDX)),
-				"ShatteredPD is powered by _libGDX_!",
+				Tr.t("ShatteredPD is powered by _libGDX_!"),
 				"libgdx.com",
 				"https://libgdx.com/");
 		if (landscape()){
@@ -222,7 +222,7 @@ public class AboutScene extends PixelScene {
 		Image purigroIcon = new Image(Asset.getAssetFilePath(GeneralAsset.ICON_PURIGRO));
 		purigroIcon.scale.set(PixelScene.align(0.49f));
 		CreditsBlock purigro = new CreditsBlock(false, GDX_COLOR,
-				"Shattered GDX Help:",
+				Tr.t("Shattered GDX Help:"),
 				purigroIcon,
 				"Kevin MacMartin",
 				"github.com/prurigro",
@@ -236,7 +236,7 @@ public class AboutScene extends PixelScene {
 				Window.TITLE_COLOR,
 				null,
 				null,
-				"ShatteredPD is community-translated via _Transifex_! Thank you so much to all of Shattered's volunteer translators!",
+				Tr.t("ShatteredPD is community-translated via _Transifex_! Thank you so much to all of Shattered's volunteer translators!"),
 				"transifex.com/shattered-pixel/...",
 				"https://explore.transifex.com/shattered-pixel/shattered-pixel-dungeon/");
 		transifex.setRect((Camera.main.width - colWidth)/2f, purigro.bottom() + 12, colWidth, 0);
@@ -252,7 +252,7 @@ public class AboutScene extends PixelScene {
 				Window.TITLE_COLOR,
 				null,
 				null,
-				"Shattered Pixel Dungeon uses the following sound samples from _freesound.org_:\n\n" +
+				Tr.t("Shattered Pixel Dungeon uses the following sound samples from _freesound.org_:") + "\n\n" +
 
 				"Creative Commons Attribution License:\n" +
 				"_SFX ATTACK SWORD 001.wav_ by _JoelAudio_\n" +
@@ -304,6 +304,8 @@ public class AboutScene extends PixelScene {
 			}
 		};
 		btnErros.setRect( 2, 2, 40, 16 );
+		//sem erro registrado não há o que ver: o botão só atrapalha quem abre a tela
+		btnErros.visible = btnErros.active = com.watabou.utils.ErrorLog.total() > 0;
 		add( btnErros );
 
 		//fadeIn();

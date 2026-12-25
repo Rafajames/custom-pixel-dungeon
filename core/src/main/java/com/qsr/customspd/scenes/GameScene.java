@@ -66,6 +66,7 @@ import com.qsr.customspd.levels.rooms.Room;
 import com.qsr.customspd.levels.rooms.secret.SecretRoom;
 import com.qsr.customspd.levels.traps.Trap;
 import com.qsr.customspd.messages.Messages;
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.assets.GeneralAsset;
 import com.qsr.customspd.plants.Plant;
 import com.qsr.customspd.sprites.CharSprite;
@@ -409,11 +410,6 @@ public class GameScene extends PixelScene {
 			toolbar.setRect( 0, uiCamera.height - toolbar.height(), uiCamera.width, toolbar.height() );
 		}
 
-		com.qsr.customspd.james.GodButton god = new com.qsr.customspd.james.GodButton();
-		god.camera = uiCamera;
-		god.setRect( 1, uiSize > 0 ? 1 : 40, 52, 13 );
-		add( god );
-
 		layoutTags();
 		
 		switch (InterlevelScene.mode) {
@@ -480,7 +476,7 @@ public class GameScene extends PixelScene {
 		if (InterlevelScene.mode != InterlevelScene.Mode.NONE) {
 			if (Dungeon.depth == Statistics.deepestFloor
 					&& (InterlevelScene.mode == InterlevelScene.Mode.DESCEND || InterlevelScene.mode == InterlevelScene.Mode.FALL)) {
-				GLog.h(Messages.get(this, "descend"), Dungeon.floorLabel());
+				sayArrival("descend");
 				Sample.INSTANCE.play(Assets.Sounds.DESCEND);
 				
 				for (Char ch : Actor.chars()){
@@ -509,9 +505,9 @@ public class GameScene extends PixelScene {
 			} else if (InterlevelScene.mode == InterlevelScene.Mode.RESET) {
 				GLog.h(Messages.get(this, "warp"));
 			} else if (InterlevelScene.mode == InterlevelScene.Mode.RESURRECT) {
-				GLog.h(Messages.get(this, "resurrect"), Dungeon.floorLabel());
+				sayArrival("resurrect");
 			} else {
-				GLog.h(Messages.get(this, "return"), Dungeon.floorLabel());
+				sayArrival("return");
 			}
 
 			if (Dungeon.hero.hasTalent(Talent.ROGUES_FORESIGHT)
@@ -573,7 +569,7 @@ public class GameScene extends PixelScene {
 		if (SPDSettings.intro()){
 
 			if (Document.ADVENTURERS_GUIDE.isPageFound(Document.GUIDE_INTRO)){
-				GLog.p(Messages.get(GameScene.class, "tutorial_guidebook"));
+				GLog.p(Messages.get(GameScene.class, "tutorial_journal"));
 				flashForDocument(Document.ADVENTURERS_GUIDE, Document.GUIDE_INTRO);
 			} else {
 				if (ControllerHandler.isControllerConnected()) {
@@ -625,6 +621,18 @@ public class GameScene extends PixelScene {
 
 	}
 	
+	/** a frase de chegada. Vila, povoado, missão e bosque não são "andar da masmorra": dizem o lugar */
+	private void sayArrival( String key ) {
+		if (com.qsr.customspd.james.Towns.index(Dungeon.levelName) == 0) {
+			GLog.h(key.equals("descend") ? Tr.t("You are in the village. The dungeon entrance is in the top right corner of the map.")
+					: Tr.t("You are back in the village."));
+		} else if (com.qsr.customspd.james.Floors.number(Dungeon.levelName) <= 0) {
+			GLog.h(Tr.t("You arrived at: %s."), Dungeon.floorLabel());
+		} else {
+			GLog.h(Messages.get(this, key), Dungeon.floorLabel());
+		}
+	}
+
 	public void destroy() {
 		
 		//tell the actor thread to finish, then wait for it to complete any actions it may be doing.

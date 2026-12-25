@@ -147,7 +147,7 @@ public class ChangesScene extends PixelScene {
 		float nextPosY = 0;
 		boolean second = false;
 		for (ChangeInfo info : changeInfos){
-			if (info.major) {
+			if (info.major || info.named) {
 				posY = nextPosY;
 				second = false;
 				info.setRect(0, posY, panel.innerWidth(), 0);

@@ -188,6 +188,12 @@ public class Dungeon {
 		return target;
 	}
 
+	/** número do andar atual; fora do caminho principal (povoado, missão), o do mais fundo já visitado */
+	public static int floorNumber(){
+		int n = com.qsr.customspd.james.Floors.number(levelName);
+		return n > 0 ? n : deepestNumber();
+	}
+
 	/** Andar mais fundo já visitado, na mesma contagem mostrada na tela (depth é só a região). */
 	public static int deepestNumber(){
 		int best = com.qsr.customspd.james.Floors.number(levelName);
@@ -544,6 +550,9 @@ public class Dungeon {
 	private static final String BADGES		= "badges";
 	private static final String GAMEPLAY_MODS= "gameplay_mods";
 	private static final String VISITED		= "visited";
+	//números que o jogador vê, para a lista de partidas salvas (depth é só a região)
+	private static final String FLOOR			= "floor_number";
+	private static final String DEEPEST_FLOOR	= "deepest_floor_number";
 	private static final String POS_LEVELS		= "pos_levels";
 	private static final String SOU_LEVELS		= "sou_levels";
 	private static final String AS_LEVELS		= "as_levels";
@@ -567,6 +576,8 @@ public class Dungeon {
 			bundle.put( HERO, hero );
 			bundle.put( DEPTH, depth );
 			bundle.put( LEVEL_NAME, levelName );
+			bundle.put( FLOOR, floorNumber() );
+			bundle.put( DEEPEST_FLOOR, deepestNumber() );
 
 			bundle.put(GAMEPLAY_MODS, gameplayMods);
 
@@ -806,6 +817,8 @@ public class Dungeon {
 	
 	public static void preview( GamesInProgress.Info info, Bundle bundle ) {
 		info.depth = bundle.getInt( DEPTH );
+		info.floor = bundle.getInt( FLOOR );
+		info.deepestFloor = bundle.getInt( DEEPEST_FLOOR );
 		info.levelName = bundle.getString( LEVEL_NAME );
 		info.version = bundle.getInt( VERSION );
 		info.challenges = bundle.getInt( CHALLENGES );

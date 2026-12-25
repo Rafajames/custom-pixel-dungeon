@@ -34,6 +34,8 @@ public class ChangeInfo extends Component {
 	
 	private RenderedTextBlock title;
 	public boolean major;
+	/** lista de cima para baixo, na largura toda, com o nome ao lado de cada ícone */
+	public boolean named = false;
 	
 	private RenderedTextBlock text;
 	
@@ -73,7 +75,8 @@ public class ChangeInfo extends Component {
 		buttons.add(button);
 		add(button);
 		
-		button.setSize(16, 16);
+		if (named) button.showTitle();
+		else button.setSize(16, 16);
 		layout();
 	}
 	
@@ -103,6 +106,19 @@ public class ChangeInfo extends Component {
 			text.maxWidth((int) width());
 			text.setPos(x, posY);
 			posY += text.height();
+		}
+		
+		if (named) {
+			for (ChangeButton change : buttons){
+				change.setRect(x, posY, width, 0);
+				posY = change.bottom();
+			}
+			height = posY + 2 - this.y;
+			
+			line.size(width(), 1);
+			line.x = x;
+			line.y = y+2;
+			return;
 		}
 		
 		float posX = x;

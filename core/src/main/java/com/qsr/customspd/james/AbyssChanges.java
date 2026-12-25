@@ -41,6 +41,7 @@ public class AbyssChanges {
 
 		ChangeInfo about = new ChangeInfo(Tr.t("About the game"), false, null);
 		about.hardlight(Window.TITLE_COLOR);
+		about.named = true;
 		infos.add(about);
 		about.addButton(new ChangeButton(new Image(Asset.getAssetFilePath(GeneralAsset.JAMES_AVATAR_SMALL)),
 				Tr.t("Where it came from"), Tr.t(ORIGIN)));
@@ -49,6 +50,7 @@ public class AbyssChanges {
 
 		ChangeInfo group = new ChangeInfo(Tr.t("Changes"), false, null);
 		group.hardlight(Window.TITLE_COLOR);
+		group.named = true;
 		infos.add(group);
 
 		String title = null;

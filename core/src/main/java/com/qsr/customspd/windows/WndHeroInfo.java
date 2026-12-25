@@ -29,17 +29,22 @@ import com.qsr.customspd.actors.hero.Talent;
 import com.qsr.customspd.actors.hero.abilities.ArmorAbility;
 import com.qsr.customspd.assets.Asset;
 import com.qsr.customspd.assets.GeneralAsset;
+import com.qsr.customspd.james.ClassEdge;
+import com.qsr.customspd.james.ClassSpecial;
+import com.qsr.customspd.james.Snare;
 import com.qsr.customspd.messages.Messages;
 import com.qsr.customspd.scenes.PixelScene;
 import com.qsr.customspd.sprites.ItemSprite;
 import com.qsr.customspd.ui.IconButton;
 import com.qsr.customspd.ui.RenderedTextBlock;
+import com.qsr.customspd.ui.ScrollPane;
 import com.qsr.customspd.ui.TalentButton;
 import com.qsr.customspd.ui.TalentsPane;
 import com.watabou.noosa.Game;
 import com.watabou.noosa.Image;
 import com.watabou.noosa.ui.Component;
 import com.watabou.utils.DeviceCompat;
+import com.watabou.utils.GameMath;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -47,6 +52,7 @@ import java.util.LinkedHashMap;
 public class WndHeroInfo extends WndTabbed {
 
 	private HeroInfoTab heroInfo;
+	private ScrollPane heroPane;
 	private TalentInfoTab talentInfo;
 	private SubclassInfoTab subclassInfo;
 	private ArmorAbilityInfoTab abilityInfo;
@@ -57,38 +63,20 @@ public class WndHeroInfo extends WndTabbed {
 
 	public WndHeroInfo( HeroClass cl ){
 
-		Image tabIcon;
-		switch (cl.base()){
-			case WARRIOR: default:
-				tabIcon = new ItemSprite(GeneralAsset.SEAL, null);
-				break;
-			case MAGE:
-				tabIcon = new ItemSprite(GeneralAsset.MAGES_STAFF, null);
-				break;
-			case ROGUE:
-				tabIcon = new ItemSprite(GeneralAsset.ARTIFACT_CLOAK, null);
-				break;
-			case HUNTRESS:
-				//Besteiro (classe ARCHER): a besta de anão no lugar do arco
-				tabIcon = new ItemSprite(cl == HeroClass.ARCHER ? GeneralAsset.JAMES_CROSSBOW : GeneralAsset.SPIRIT_BOW, null);
-				break;
-			case DUELIST:
-				tabIcon = new ItemSprite(GeneralAsset.RAPIER, null);
-				break;
-		}
-
 		int finalHeight = MIN_HEIGHT;
 
 		heroInfo = new HeroInfoTab(cl);
-		add(heroInfo);
-		heroInfo.setSize(WIDTH, MIN_HEIGHT);
-		finalHeight = (int)Math.max(finalHeight, heroInfo.height());
+		heroInfo.setSize(WIDTH, 0);
+		//a ficha rola quando não cabe na tela (celular pequeno ou deitado); 34 = moldura e abas
+		heroPane = new ScrollPane(heroInfo);
+		add(heroPane);
+		finalHeight = (int)GameMath.gate(finalHeight, (float)Math.ceil(heroInfo.height()), PixelScene.uiCamera.height - 34);
 
-		add( new IconTab( tabIcon ){
+		add( new IconTab( icons(cl)[0] ){
 			@Override
 			protected void select(boolean value) {
 				super.select(value);
-				heroInfo.visible = heroInfo.active = value;
+				heroPane.visible = heroPane.active = value;
 			}
 		});
 
@@ -138,6 +126,7 @@ public class WndHeroInfo extends WndTabbed {
 		resize(WIDTH, finalHeight);
 
 		layoutTabs();
+		heroPane.setRect(0, 0, WIDTH, finalHeight);
 		talentInfo.layout();
 
 		select(0);
@@ -147,14 +136,85 @@ public class WndHeroInfo extends WndTabbed {
 	@Override
 	public void offset(int xOffset, int yOffset) {
 		super.offset(xOffset, yOffset);
+		heroPane.setPos(heroPane.left(), heroPane.top());
 		talentInfo.layout();
+	}
+
+	/** nenhum personagem pode ficar com texto sem ícone; o teste automático confere os 11 */
+	public boolean everyLineHasIcon() {
+		return !heroInfo.icons.contains(null);
+	}
+
+	/** um ícone para cada parágrafo da apresentação do personagem, na ordem do texto. O primeiro é também o da aba */
+	private static Image[] icons( HeroClass cls ){
+		switch (cls){
+			case WARRIOR: default:
+				return new Image[]{ new ItemSprite(GeneralAsset.SEAL),
+						new ItemSprite(GeneralAsset.WORN_SHORTSWORD),
+						new ItemSprite(GeneralAsset.SCROLL_ISAZ)};
+			case MAGE:
+				return new Image[]{ new ItemSprite(GeneralAsset.MAGES_STAFF),
+						new ItemSprite(GeneralAsset.WAND_MAGIC_MISSILE),
+						new ItemSprite(GeneralAsset.SCROLL_ISAZ)};
+			case ROGUE:
+				return new Image[]{ new ItemSprite(GeneralAsset.ARTIFACT_CLOAK),
+						image(GeneralAsset.ICON_STAIRS),
+						new ItemSprite(GeneralAsset.DAGGER),
+						new ItemSprite(GeneralAsset.SCROLL_ISAZ)};
+			case HUNTRESS:
+				return new Image[]{ new ItemSprite(GeneralAsset.SPIRIT_BOW),
+						new Image(Assets.Environment.TILES_SEWERS, 112, 96, 16, 16),
+						new ItemSprite(GeneralAsset.GLOVES),
+						new ItemSprite(GeneralAsset.SCROLL_ISAZ)};
+			case DUELIST:
+				return new Image[]{ new ItemSprite(GeneralAsset.RAPIER),
+						new ItemSprite(GeneralAsset.WAR_HAMMER),
+						new ItemSprite(GeneralAsset.THROWING_SPIKE),
+						new ItemSprite(GeneralAsset.SCROLL_ISAZ)};
+			//personagens novos: a arma, o objeto que abre os poderes, com o que começa e o que conhece
+			case FIGHTER:
+				return new Image[]{ new ItemSprite(GeneralAsset.JAMES_GLOVES), new ItemSprite(GeneralAsset.JAMES_BELT),
+						new ItemSprite(GeneralAsset.THROWING_STONE), new ItemSprite(GeneralAsset.SCROLL_ISAZ)};
+			case ARCHER:
+				return new Image[]{ new ItemSprite(GeneralAsset.JAMES_CROSSBOW), new ItemSprite(GeneralAsset.JAMES_QUIVER),
+						new ItemSprite(GeneralAsset.JAMES_HUNTER_DAGGER), new ItemSprite(GeneralAsset.SCROLL_ISAZ)};
+			case SPECTRAL:
+				return new Image[]{ new ItemSprite(GeneralAsset.JAMES_ICE_KATANA), new ItemSprite(GeneralAsset.JAMES_MASK),
+						new ItemSprite(GeneralAsset.THROWING_SPIKE), new ItemSprite(GeneralAsset.SCROLL_ISAZ)};
+			case SUMMONER:
+				return new Image[]{ new ItemSprite(GeneralAsset.JAMES_BELL), new ItemSprite(GeneralAsset.JAMES_BELL_SKULL),
+						new ItemSprite(GeneralAsset.MAGES_STAFF), new ItemSprite(GeneralAsset.SCROLL_ISAZ)};
+			case DRUID:
+				return new Image[]{ new ItemSprite(GeneralAsset.JAMES_SLINGSHOT), new ItemSprite(GeneralAsset.POUCH),
+						new ItemSprite(GeneralAsset.SICKLE), new ItemSprite(GeneralAsset.SCROLL_ISAZ)};
+			case CLERIC:
+				return new Image[]{ new ItemSprite(GeneralAsset.HOLY_TOME), image(GeneralAsset.HERO_ICON_SPD_GUIDING_LIGHT),
+						new ItemSprite(GeneralAsset.JAMES_CUDGEL), new ItemSprite(GeneralAsset.SCROLL_ISAZ)};
+		}
+	}
+
+	/** o golpe que prende o inimigo, de quem luta de longe (Snare) */
+	private static Image snare( HeroClass cls ){
+		switch (cls){
+			case MAGE: return image(GeneralAsset.TALENT_ICON_BACKUP_BARRIER);
+			case ARCHER: return image(GeneralAsset.HERO_ICON_JAMES_BEAR_TRAP);
+			case DRUID: return image(GeneralAsset.TALENT_ICON_JAMES_DR_ROOTS);
+			default:
+				Image poison = image(GeneralAsset.LARGE_BUFF_POISON);
+				poison.hardlight(0.6f, 0.2f, 0.6f); //a cor do veneno na barra de efeitos
+				return poison;
+		}
+	}
+
+	private static Image image( Asset asset ){
+		return new Image(Asset.getAssetFilePath(asset));
 	}
 
 	private static class HeroInfoTab extends Component {
 
 		private RenderedTextBlock title;
-		private RenderedTextBlock[] info;
-		private Image[] icons;
+		private final ArrayList<RenderedTextBlock> info = new ArrayList<>();
+		private final ArrayList<Image> icons = new ArrayList<>();
 
 		public HeroInfoTab(HeroClass cls){
 			super();
@@ -162,70 +222,55 @@ public class WndHeroInfo extends WndTabbed {
 			title.hardlight(TITLE_COLOR);
 			add(title);
 
-			String[] desc_entries = cls.desc().split("\n\n");
+			//as mesmas partes, na mesma ordem, de HeroClass.desc()
+			lines(cls.ownDesc(), WndHeroInfo.icons(cls));
+			lines(ClassEdge.about(cls), image(GeneralAsset.TALENT_ICON_STRONGMAN));
+			lines(ClassSpecial.sheet(cls), image(ClassSpecial.largeIcon(cls)));
+			lines(ClassEdge.aboutTaken(cls), image(ClassEdge.takenPercent(cls) > 100 ? GeneralAsset.LARGE_BUFF_VULNERABLE : GeneralAsset.LARGE_BUFF_ARMOR));
+			lines(Snare.about(cls), snare(cls));
+		}
 
-			info = new RenderedTextBlock[desc_entries.length];
-
-			for (int i = 0; i < desc_entries.length; i++){
-				info[i] = PixelScene.renderTextBlock(desc_entries[i], 6);
-				add(info[i]);
+		//um bloco por parágrafo; parágrafo a mais (tradução ou mod) entra sem ícone em vez de fechar o jogo
+		private void lines( String text, Image... pictures ){
+			int i = 0;
+			for (String line : text.split("\n\n")){
+				if (line.isEmpty()) continue;
+				RenderedTextBlock block = PixelScene.renderTextBlock(line, 6);
+				add(block);
+				info.add(block);
+				Image icon = i < pictures.length ? pictures[i] : null;
+				if (icon != null) add(icon);
+				icons.add(icon);
+				i++;
 			}
-
-			switch (cls.base()){
-				case WARRIOR: default:
-					icons = new Image[]{ new ItemSprite(GeneralAsset.SEAL),
-							new ItemSprite(GeneralAsset.WORN_SHORTSWORD),
-							new ItemSprite(GeneralAsset.SCROLL_ISAZ)};
-					break;
-				case MAGE:
-					icons = new Image[]{ new ItemSprite(GeneralAsset.MAGES_STAFF),
-							new ItemSprite(GeneralAsset.WAND_MAGIC_MISSILE),
-							new ItemSprite(GeneralAsset.SCROLL_ISAZ)};
-					break;
-				case ROGUE:
-					icons = new Image[]{ new ItemSprite(GeneralAsset.ARTIFACT_CLOAK),
-							new Image(Asset.getAssetFilePath(GeneralAsset.ICON_STAIRS)),
-							new ItemSprite(GeneralAsset.DAGGER),
-							new ItemSprite(GeneralAsset.SCROLL_ISAZ)};
-					break;
-				case HUNTRESS:
-					icons = new Image[]{ new ItemSprite(cls == HeroClass.ARCHER ? GeneralAsset.JAMES_CROSSBOW : GeneralAsset.SPIRIT_BOW),
-							new Image(Assets.Environment.TILES_SEWERS, 112, 96, 16, 16),
-							new ItemSprite(GeneralAsset.GLOVES),
-							new ItemSprite(GeneralAsset.SCROLL_ISAZ)};
-					break;
-				case DUELIST:
-					icons = new Image[]{ new ItemSprite(GeneralAsset.RAPIER),
-							new ItemSprite(GeneralAsset.WAR_HAMMER),
-							new ItemSprite(GeneralAsset.THROWING_SPIKE),
-							new ItemSprite(GeneralAsset.SCROLL_ISAZ)};
-					break;
-			}
-			for (Image im : icons) {
-				add(im);
-			}
-
 		}
 
 		@Override
 		protected void layout() {
 			super.layout();
 
-			title.setPos((width-title.width())/2, MARGIN);
+			title.setPos(x + (width-title.width())/2, y + MARGIN);
 
 			float pos = title.bottom()+4*MARGIN;
 
-			for (int i = 0; i < info.length; i++){
-				info[i].maxWidth((int)width - 20);
-				info[i].setPos(20, pos);
+			for (int i = 0; i < info.size(); i++){
+				RenderedTextBlock block = info.get(i);
+				block.maxWidth((int)width - 22);
+				block.setPos(x + 20, pos);
 
-				icons[i].x = (20-icons[i].width())/2;
-				icons[i].y = info[i].top() + (info[i].height() - icons[i].height())/2;
+				Image icon = icons.get(i);
+				float bottom = block.bottom();
+				if (icon != null){
+					icon.x = x + (20-icon.width())/2;
+					icon.y = block.top() + (block.height() - icon.height())/2;
+					PixelScene.align(icon);
+					bottom = Math.max(bottom, icon.y + icon.height());
+				}
 
-				pos = info[i].bottom() + 4*MARGIN;
+				pos = bottom + 4*MARGIN;
 			}
 
-			height = Math.max(height, pos - 4*MARGIN);
+			height = pos - y - 2*MARGIN;
 
 		}
 	}

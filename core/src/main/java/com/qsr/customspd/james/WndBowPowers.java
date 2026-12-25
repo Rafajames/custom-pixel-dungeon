@@ -40,7 +40,7 @@ public class WndBowPowers extends Window {
 		IconTitle title;
 		if (!info) title = new IconTitle(new ItemSprite(bow), Tr.t("Crossbow Powers"));
 		else title = new IconTitle(new Image(Asset.getAssetFilePath(GeneralAsset.ICON_INFO)), Tr.t("What each power does"));
-		title.setRect(0, 0, WIDTH, 0);
+		title.setRect(0, 0, WIDTH - 18, 0); //o botão "i" fica no canto
 		add(title);
 
 		IconButton btnInfo = new IconButton(info ? new ItemSprite(bow) : new Image(Asset.getAssetFilePath(GeneralAsset.ICON_INFO))){
@@ -157,9 +157,10 @@ public class WndBowPowers extends Window {
 
 		@Override
 		protected void onClick() {
-			if (info){
+			//poder que ainda não liberou: o menu fica aberto e a janela diz quando libera
+			if (info || !Fists.unlocked(power)){
 				GameScene.show(new WndTitledMessage(new Image(Asset.getAssetFilePath(Fists.icon(power))),
-						Fists.title(power), Fists.describe(power)));
+						Fists.title(power), Fists.describe(hero, power)));
 				return;
 			}
 			Fists book = Fists.of(hero);

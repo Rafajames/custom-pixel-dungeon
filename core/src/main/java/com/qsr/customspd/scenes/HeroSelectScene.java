@@ -231,14 +231,15 @@ public class HeroSelectScene extends PixelScene {
 			title.setPos( (leftArea - title.width())/2f, (Camera.main.height-uiHeight)/2f);
 			align(title);
 
-			int btnWidth = HeroBtn.MIN_WIDTH + 4;
+			int cols = (int)Math.ceil(heroBtns.size()/2f);
+			//com 11 heróis os botões encolhem para a fileira caber; antes o primeiro saía da tela
+			int btnWidth = (int)Math.min(HeroBtn.MIN_WIDTH + 4, (leftArea - (cols-1))/cols);
 			int btnHeight = HeroBtn.HEIGHT;
 			if (uiHeight >= 180){
 				btnHeight += 6;
 			}
 
-			int cols = (int)Math.ceil(heroBtns.size()/2f);
-			float curX = (leftArea - btnWidth * cols + (cols-1))/2f;
+			float curX = (leftArea - btnWidth * cols - (cols-1))/2f;
 			float curY = title.bottom() + uiSpacing;
 
 			int count = 0;
@@ -301,18 +302,20 @@ public class HeroSelectScene extends PixelScene {
 		} else {
 			background.visible = false;
 
-			int perRow = (heroBtns.size() + 1) / 2;
+			//cada herói com o nome embaixo; em tela estreita são 3 fileiras, para o nome caber
+			int rows = Camera.main.width / ((heroBtns.size() + 1) / 2) < HeroBtn.NAMED_WIDTH ? 3 : 2;
+			int perRow = (heroBtns.size() + rows - 1) / rows;
 			int btnWidth = (int)Math.min(35, Camera.main.width / (float)perRow);
 			float left = (Camera.main.width - btnWidth * perRow) / 2f;
-			float curY = Camera.main.height - 2*HeroBtn.HEIGHT + 3;
+			float curY = Camera.main.height - rows*HeroBtn.NAMED_HEIGHT + 2;
 
 			for (int i = 0; i < heroBtns.size(); i++) {
-				heroBtns.get(i).setRect(left + (i % perRow) * btnWidth, curY + (i / perRow) * HeroBtn.HEIGHT, btnWidth, HeroBtn.HEIGHT);
+				heroBtns.get(i).setRect(left + (i % perRow) * btnWidth, curY + (i / perRow) * HeroBtn.NAMED_HEIGHT, btnWidth, HeroBtn.NAMED_HEIGHT);
 			}
 
-			title.setPos((Camera.main.width - title.width()) / 2f, (Camera.main.height - 2*HeroBtn.HEIGHT - title.height() - 4));
+			title.setPos((Camera.main.width - title.width()) / 2f, curY - title.height() - 7);
 
-			btnOptions.setRect(heroBtns.get(0).left() + 16, Camera.main.height-2*HeroBtn.HEIGHT-16, 20, 21);
+			btnOptions.setRect(heroBtns.get(0).left() + 16, curY - 19, 20, 21);
 			optionsPane.setPos(heroBtns.get(0).left(), 0);
 		}
 
@@ -404,7 +407,7 @@ public class HeroSelectScene extends PixelScene {
 			startBtn.text(Messages.titleCase(cl.title()));
 			startBtn.setSize(startBtn.reqWidth() + 8, 21);
 
-			startBtn.setPos((Camera.main.width - startBtn.width())/2f, (Camera.main.height - 2*HeroBtn.HEIGHT + 2 - startBtn.height()));
+			startBtn.setPos((Camera.main.width - startBtn.width())/2f, heroBtns.get(0).top() - 1 - startBtn.height());
 			PixelScene.align(startBtn);
 
 			infoButton.visible = infoButton.active = true;
@@ -501,9 +504,13 @@ public class HeroSelectScene extends PixelScene {
 	private class HeroBtn extends StyledButton {
 
 		private HeroClass cl;
+		private RenderedTextBlock name; //só com o celular em pé; deitado o nome aparece grande embaixo dos botões
 
 		private static final int MIN_WIDTH = 20;
 		private static final int HEIGHT = 24;
+		//com o nome embaixo do boneco
+		private static final int NAMED_WIDTH = 28;
+		private static final int NAMED_HEIGHT = 28;
 
 		HeroBtn ( HeroClass cl ){
 			super(Chrome.Type.GREY_BUTTON_TR, "");
@@ -513,11 +520,34 @@ public class HeroSelectScene extends PixelScene {
 			icon(com.qsr.customspd.james.HD.is(cl) ? HeroSprite.avatar(cl, 6)
 					: new Image(cl.spritesheet(), 0, 90, 12, 15));
 
+			if (!landscape()) {
+				name = PixelScene.renderTextBlock(cl.shortTitle(), 6);
+				add(name);
+			}
+
+		}
+
+		@Override
+		protected void layout() {
+			super.layout();
+			if (name != null) {
+				icon.y = y + 3;
+				PixelScene.align(icon);
+				name.setPos(x + (width - name.width()) / 2f, y + 19);
+				PixelScene.align(name);
+			}
+		}
+
+		@Override
+		public void alpha(float value) {
+			super.alpha(value);
+			if (name != null) name.alpha(value);
 		}
 
 		@Override
 		public void update() {
 			super.update();
+			if (name != null) name.hardlight(cl == GamesInProgress.selectedClass ? Window.TITLE_COLOR : cl.isUnlocked() ? 0xCCCCCC : 0x666666);
 			if (cl != GamesInProgress.selectedClass){
 				if (!cl.isUnlocked()){
 					icon.brightness(0.1f);
