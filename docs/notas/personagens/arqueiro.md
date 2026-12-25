@@ -22,7 +22,7 @@
     Poder **Torre de Besta** (48): besta no chão (até 3 casas) atira sozinha 10 turnos, metade do dano.
   - Ícones: `tools/make_besteiro_icons.py` (ícones do Shattered recoloridos). Prévia: `vitrine=arco` (BowShow).
 
-- **Arma da mão x besta** (24/12, no branch, esperando ok): até onde a arma da mão alcança (chicote 3, lança e gládio 2,
+- **Arma da mão x besta** (publicado 24/12): até onde a arma da mão alcança (chicote 3, lança e gládio 2,
   Projeção) golpeia com ela; mais longe atira. Igual na Caçadora. Prévia e conferência: `vitrine=alcance`.
 
 ## Preferências do James

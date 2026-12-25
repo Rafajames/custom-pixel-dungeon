@@ -12,7 +12,7 @@
   `MissileSprite`). Nada de chamada de textura nos construtores: fora da linha da tela, o jogo fecha.
 - Teste e prévia: `vitrine=atiradora` (`SniperShow.java`).
 
-- **Arma da mão x arco** (24/12, no branch, esperando ok): tocar num inimigo fora do alcance da arma da mão atira com o
+- **Arma da mão x arco** (publicado 24/12): tocar num inimigo fora do alcance da arma da mão atira com o
   arco (antes ela andava até ele). Dentro do alcance, golpeia. `vitrine=alcance`.
 
 ## Preferências do James

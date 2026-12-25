@@ -185,5 +185,5 @@
 - Faixa 4 por subclasse para as outras classes: depois (James: "foca só na druida por enquanto").
 
 ## Colheita da Foice
-- Vale para qualquer foice (pequena, comum, de guerra, vampírica): pedido do James em 24/12, no branch esperando ok.
+- Vale para qualquer foice (pequena, comum, de guerra, vampírica): pedido do James, publicado 24/12.
   Foice nova entra em `DruidTalents.scythe`.
