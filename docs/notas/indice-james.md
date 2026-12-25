@@ -217,6 +217,7 @@ Não mudam a partida. Nota: [publicacao-ci.md](publicacao-ci.md). As prévias ro
 | `testes/Duelo` | Compara a força dos 11 personagens em lutas de verdade. Vitrine `equilibrio` (`duelo.csv`) |
 | `testes/ShotCheck` | Tiro comum da Caçadora e do Besteiro contra armadura: nenhum acerto pode dar 0. Vitrine `tiro` |
 | `testes/ReachShow` | Caçadora e Besteiro: golpe com a arma da mão até onde ela alcança, tiro mais longe. Vitrine `alcance` |
+| `testes/GloveCheck` | Dano por turno do Lutador com cada luva e manopla. Vitrine `luvas` |
 | `testes/Explorador` | Robô que joga de verdade (`jogador.yml`). Vitrine `jogador:CLASSE` |
 | `testes/Partida` | Simulação dos 137 andares. Vitrine `partida` |
 | `testes/Jogador` | Escolhas do jogador na simulação |

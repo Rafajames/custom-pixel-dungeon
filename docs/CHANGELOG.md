@@ -1,5 +1,15 @@
 # Changelog
 
+## Lutador soca com qualquer luva ou manopla
+
+- Com as luvas com tachas, o sai ou a manopla, o Lutador agora usa o soco, como nas Luvas de Combate. O nível delas soma no soco e nos poderes.
+- Sai e manopla são mais fortes: o soco sai 10% e 20% maior.
+- As luvas rápidas dão dois golpes por turno, cada um com meio soco. A energia e o especial carregam no mesmo ritmo de antes.
+
+## Foice Pequena na forja
+
+- Épica ou Lendária, a Foice Pequena agora rouba vida como as outras foices. Antes agia como espada.
+
 ## Arma de alcance com o arco e a besta
 
 - Caçadora e Besteiro: com o chicote, a lança, o gládio ou uma arma com Projeção na mão, tocar num inimigo que ela alcança agora golpeia com a arma. Antes o Besteiro atirava com a besta.

@@ -1,5 +1,9 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.items.weapon.Weapon;
+import com.qsr.customspd.items.weapon.melee.Sai;
+import com.qsr.customspd.items.weapon.melee.Gloves;
+import com.qsr.customspd.items.weapon.melee.Gauntlet;
 import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Assets;
 import com.qsr.customspd.windows.WndBag;
@@ -366,10 +370,30 @@ public class Fists extends Item {
 				? Math.max(0, ((com.qsr.customspd.items.weapon.Weapon) weapon).buffedLvl()) : 0;
 	}
 
-	/** Luvas de Combate: cada nível soma 3 no soco, no golpe comum e em todos os poderes de soco */
+	/** as luvas e manoplas com que o Lutador continua socando (James 24/12) */
+	public static boolean isGlove(Object w){
+		return w instanceof Weapons.CombatGloves || w instanceof Gloves || w instanceof Sai || w instanceof Gauntlet;
+	}
+
+	/** nível da luva ou manopla: cada um soma 2 no soco, no golpe comum e em todos os poderes de soco */
 	public static int gloves(Hero hero){
 		Object w = hero.belongings.weapon;
-		return w instanceof Weapons.CombatGloves ? 2 * Math.max(0, ((Weapons.CombatGloves) w).buffedLvl()) : 0;
+		return isGlove(w) ? 2 * Math.max(0, ((Weapon) w).buffedLvl()) : 0;
+	}
+
+	/** as melhores batem mais forte: sai +10%, manopla +20% */
+	static float style(Hero hero){
+		Object w = hero.belongings.weapon;
+		return w instanceof Gauntlet ? 1.2f : w instanceof Sai ? 1.1f : 1f;
+	}
+
+	/**
+	 * Parte de um soco que cabe a cada golpe: as luvas rápidas do jogo (2 golpes por turno) dão meio soco por golpe,
+	 * e a energia, a Faixa, o especial e as chances dos talentos também valem a metade.
+	 */
+	public static float share(Hero hero){
+		Object w = hero.belongings.weapon;
+		return hero.heroClass == HeroClass.FIGHTER && isGlove(w) ? ((Weapon) w).DLY : 1f;
 	}
 
 	/** Dreno Vital, com o mesmo corte dos outros poderes do Invocador */
@@ -380,14 +404,14 @@ public class Fists extends Item {
 	public static int punch(Hero hero){
 		int s = might(hero), g = gloves(hero);
 		int dmg = Random.NormalIntRange(2 + hero.lvl + s / 2 + g, 8 + 2 * hero.lvl + s + g);
-		return Math.max(1, Math.round(dmg * ClassEdge.punch(hero) * (hero.buff(Aura.class) != null ? ClassEdge.AURA : 1f)));
+		return Math.max(1, Math.round(dmg * style(hero) * ClassEdge.punch(hero) * (hero.buff(Aura.class) != null ? ClassEdge.AURA : 1f)));
 	}
 
 	/** chamado quando um golpe comum do herói acerta */
 	public static void onHit(Hero hero, Char enemy){
 		Fists f = of(hero);
 		if (f == null) return;
-		f.energy = Math.min(100, f.energy + 12);
+		f.energy = Math.min(100, f.energy + Math.round(12 * share(hero)));
 		if (hero.heroClass == HeroClass.FIGHTER && hero.belongings.weapon() == null) Fx.burst(enemy.pos, hero.buff(Aura.class) != null ? 0xFFDD33 : 0x66CCFF, 6);
 		updateQuickslot();
 	}
@@ -473,7 +497,7 @@ public class Fists extends Item {
 		if (hero == null) return Tr.t(INFO[power]);
 		int lvl = hero.lvl, s = might(hero), depth = Dungeon.depth;
 		int lo = 2 + lvl + s / 2 + gloves(hero), hi = 8 + 2 * lvl + s + gloves(hero);
-		float part = ClassEdge.punch(hero) * (hero.buff(Aura.class) != null ? ClassEdge.AURA : 1f);
+		float part = style(hero) * ClassEdge.punch(hero) * (hero.buff(Aura.class) != null ? ClassEdge.AURA : 1f);
 		lo = Math.max(1, Math.round(lo * part));
 		hi = Math.max(1, Math.round(hi * part));
 		lo = ClassEdge.power(hero, lo);

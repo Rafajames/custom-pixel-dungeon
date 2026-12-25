@@ -78,11 +78,15 @@ public class ClassSpecial extends Buff implements ActionIndicator.Action {
 
 	// ---------- o que carrega
 
+	private static boolean half = false;
+
 	/** golpe do herói que acertou (arma, soco ou tiro) */
 	public static void onHit(Hero hero, Char enemy) {
 		if (enemy.alignment != Char.Alignment.ENEMY || !can(hero)) return;
 		switch (hero.heroClass) {
 			case FIGHTER: case WARRIOR: case SPECTRAL:
+				//com luva rápida o Lutador só conta um golpe sim, um não
+				if (Fists.share(hero) < 1f && (half = !half)) break;
 				charge(hero);
 				break;
 			case ARCHER:

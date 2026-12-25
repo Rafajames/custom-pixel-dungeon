@@ -662,10 +662,9 @@ public class Hero extends Char {
 		KindOfWeapon wep = belongings.attackingWeapon();
 		int dmg;
 
-		if (heroClass == HeroClass.FIGHTER && (belongings.attackingWeapon() == null
-				|| belongings.attackingWeapon() instanceof com.qsr.customspd.james.Weapons.CombatGloves)) {
-			//o soco já soma as luvas (Fists.gloves)
-			dmg = com.qsr.customspd.james.Fists.punch(this);
+		if (heroClass == HeroClass.FIGHTER && (wep == null || com.qsr.customspd.james.Fists.isGlove(wep))) {
+			//o soco já soma as luvas (Fists.gloves); luva rápida dá meio soco por golpe
+			dmg = Math.max(1, Math.round(com.qsr.customspd.james.Fists.punch(this) * com.qsr.customspd.james.Fists.share(this)));
 		} else if (!RingOfForce.fightingUnarmed(this)) {
 			dmg = wep.damageRoll( this );
 
@@ -1407,7 +1406,7 @@ public class Hero extends Char {
 		com.qsr.customspd.james.DruidTalents.onFormHit(this, enemy, damage);
 		com.qsr.customspd.james.Treasure.ChampionBelt belt =
 				com.qsr.customspd.james.Treasure.of(this, com.qsr.customspd.james.Treasure.ChampionBelt.class);
-		if (belt != null) belt.charge(this, 2.5f * com.qsr.customspd.james.FighterTalents.beltMult(this));
+		if (belt != null) belt.charge(this, 2.5f * com.qsr.customspd.james.FighterTalents.beltMult(this) * com.qsr.customspd.james.Fists.share(this));
 		if (hasTalent(Talent.FIRE_TOUCH) && Random.Float() < 0.15f * pointsInTalent(Talent.FIRE_TOUCH)) {
 			Buff.affect(enemy, com.qsr.customspd.actors.buffs.Burning.class).reignite(enemy);
 		}

@@ -761,6 +761,7 @@ public class AutoTest {
 				else if (Duelo.ON) Duelo.frame(DIR);
 				else if (ShotCheck.ON) ShotCheck.frame(DIR);
 				else if (ReachShow.ON) ReachShow.frame(DIR);
+				else if (GloveCheck.ON) GloveCheck.frame(DIR);
 				else Vitrine.frame(DIR);
 			}
 			return;

@@ -32,11 +32,13 @@ public class FighterTalents {
 	public static int onHit(Hero hero, Char enemy, int damage) {
 		if (hero.heroClass != HeroClass.FIGHTER) return damage;
 
+		float share = Fists.share(hero);
+
 		//Sequência: +6% por soco seguido no mesmo inimigo (até 3 ou 5 socos)
 		int seq = pts(hero, Talent.FT_COMBO);
 		if (enemy.id() == streakTarget) streak++;
 		else { streakTarget = enemy.id(); streak = 0; }
-		if (seq > 0) damage += Math.round(damage * 0.06f * Math.min(streak, seq == 1 ? 3 : 5));
+		if (seq > 0) damage += Math.round(damage * 0.06f * Math.min((int) (streak * share), seq == 1 ? 3 : 5));
 
 		//Gancho: mais dano em quem está atordoado ou paralisado
 		int hook = pts(hero, Talent.SC_PUGILIST_2);
@@ -45,13 +47,13 @@ public class FighterTalents {
 		}
 
 		//Pugilista: 15% de chance de atordoar por 1 turno
-		if (hero.subClass == HeroSubClass.PUGILIST && Random.Int(100) < 15 && !Char.hasProp(enemy, Char.Property.BOSS)) {
+		if (hero.subClass == HeroSubClass.PUGILIST && Random.Float(100) < 15 * share && !Char.hasProp(enemy, Char.Property.BOSS)) {
 			Buff.prolong(enemy, Paralysis.class, 1f);
 		}
 
 		//Jab duplo: chance de um segundo soco com metade do dano
 		int jab = pts(hero, Talent.SC_PUGILIST_1);
-		if (jab > 0 && Random.Int(100) < 10 * jab && enemy.isAlive()) {
+		if (jab > 0 && Random.Float(100) < 10 * jab * share && enemy.isAlive()) {
 			Fx.burst(enemy.pos, 0xFFFFFF, 6);
 			enemy.damage(Math.max(1, damage / 2), hero);
 		}

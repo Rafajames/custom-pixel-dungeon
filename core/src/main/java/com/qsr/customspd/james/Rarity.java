@@ -9,6 +9,7 @@ import com.qsr.customspd.actors.buffs.Paralysis;
 import com.qsr.customspd.actors.buffs.Poison;
 import com.qsr.customspd.actors.hero.Hero;
 import com.qsr.customspd.items.Item;
+import com.qsr.customspd.items.KindOfWeapon;
 import com.qsr.customspd.items.armor.Armor;
 import com.qsr.customspd.items.wands.Wand;
 import com.qsr.customspd.items.weapon.SpiritBow;
@@ -131,8 +132,7 @@ public class Rarity {
 				|| w instanceof Weapons.Cudgel) return Family.HEAVY;
 		if (w instanceof Weapons.HunterDagger || w instanceof Dagger || w instanceof Dirk || w instanceof AssassinsBlade) return Family.DAGGER;
 		if (w instanceof Gloves || w instanceof Sai || w instanceof Gauntlet || w instanceof Weapons.CombatGloves) return Family.FIST;
-		if (w instanceof Sickle || w instanceof WarScythe
-				|| w instanceof Weapons.VampireScythe) return Family.SCYTHE;
+		if (w instanceof KindOfWeapon && DruidTalents.scythe((KindOfWeapon) w)) return Family.SCYTHE;
 		return Family.SWORD;
 	}
 

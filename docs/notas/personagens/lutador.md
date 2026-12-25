@@ -9,6 +9,9 @@
   (Jab duplo, Gancho, Nocaute, 15% de atordoar); Mestre Marcial (Desvio, Quebra-guarda, Postura de ferro).
 - Ícones próprios das subclasses e habilidades. Luvas redesenhadas a partir das luvas do Shattered.
 
+- **Qualquer luva ou manopla** (James 24/12, no branch, esperando ok): soco com o nível da luva; sai +10%, manopla +20%;
+  luvas rápidas dão meio soco por golpe (`Fists.share`). Conferência: `vitrine=luvas`.
+
 ## Preferências do James
 - Foi o modelo para os outros. Aprovou tudo ("Perfeito").
 
