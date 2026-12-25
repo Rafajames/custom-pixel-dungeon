@@ -880,6 +880,7 @@ public class AutoTest {
 			log((folk == expected && merchant && portal && stairs ? "OK" : "FALHA") + " povoado " + name + " moradores=" + folk + "/" + expected
 					+ " mercador=" + merchant + " portal=" + portal + " escadas=" + stairs);
 			povoado();
+			townTraps();
 		}
 		if (com.qsr.customspd.levels.Sanctum.NAME.equals(name)) santuario();
 		if (HammerQuest.FLOOR.equals(name)) {
@@ -1084,6 +1085,37 @@ public class AutoTest {
 		boolean free = hero.buff(com.qsr.customspd.actors.buffs.Frost.class) == null && hero.paralysed == 0;
 		hero.belongings.backpack.items.addAll(bag);
 		log((frozen && free && hero.HP == hero.HT ? "OK" : "FALHA") + " gelo com vida infinita: congelou=" + frozen + " a pancada soltou=" + free);
+	}
+
+	/** povoado não tem casa sorteada: armadilha levada até ele não pode sumir com o item nem travar o jogo */
+	private static void townTraps() {
+		com.qsr.customspd.actors.hero.Hero hero = Dungeon.hero;
+		StringBuilder bad = new StringBuilder();
+		com.qsr.customspd.levels.traps.Trap[] traps = { new com.qsr.customspd.levels.traps.TeleportationTrap(), new com.qsr.customspd.levels.traps.GatewayTrap() };
+		for (com.qsr.customspd.levels.traps.Trap t : traps) {
+			int cell = -1;
+			for (int c = 0; c < Dungeon.level.length() && cell < 0; c++) {
+				if (!Dungeon.level.insideMap(c) || !Dungeon.level.passable[c]) continue;
+				boolean free = true;
+				for (int i : com.watabou.utils.PathFinder.NEIGHBOURS9) free &= com.qsr.customspd.actors.Actor.findChar(c + i) == null && Dungeon.level.heaps.get(c + i) == null;
+				if (free) cell = c;
+			}
+			Item item = new com.qsr.customspd.items.food.Food();
+			Dungeon.level.drop(item, cell);
+			t.pos = cell;
+			t.activate();
+			com.qsr.customspd.items.Heap heap = Dungeon.level.heaps.get(cell);
+			if (heap == null || !heap.items.contains(item)) bad.append(' ').append(t.getClass().getSimpleName()).append(" sumiu com o item");
+			else { heap.items.remove(item); heap.destroy(); }
+		}
+		com.qsr.customspd.items.KindOfWeapon w = hero.belongings.weapon;
+		hero.belongings.weapon = new com.qsr.customspd.items.weapon.melee.Dagger();
+		com.qsr.customspd.levels.traps.DisarmingTrap d = new com.qsr.customspd.levels.traps.DisarmingTrap();
+		d.pos = hero.pos;
+		d.activate();
+		if (hero.belongings.weapon == null) bad.append(" a arma sumiu");
+		hero.belongings.weapon = w;
+		log((bad.length() == 0 ? "OK" : "FALHA") + " armadilhas no povoado" + bad);
 	}
 
 	/** item que cai num poço vai para onde o herói cairia, em todos os andares: os de missão, o bosque e o santuário não têm saída */
