@@ -16,11 +16,24 @@ import java.util.ArrayList;
 /** Atalho de teste: escolher a região e depois o andar. */
 public class WndFloors extends Window {
 
-	private static final String[] REGIONS = {Tr.n("Sewers (1-5)"), Tr.n("Prison (6-10)"), Tr.n("Caves (11-15)"),
-			Tr.n("City (16-20)"), Tr.n("Halls (21-26)")};
+	private static final String[] REGIONS = {Tr.n("Sewers##region"), Tr.n("Prison##region"), Tr.n("Caves##region"),
+			Tr.n("City##region"), Tr.n("Halls##region")};
+
+	/** nome da região com o primeiro e o último andar, no número que o jogador vê */
+	private static String title(int region) {
+		ArrayList<String> floors = floors(region);
+		if (floors.isEmpty()) return Tr.t(REGIONS[region]);
+		return Tr.t(REGIONS[region]) + " (" + number(floors.get(0)) + "-" + number(floors.get(floors.size() - 1)) + ")";
+	}
+
+	private static int number(String floor) {
+		return Integer.parseInt(Dungeon.floorLabel(floor).replaceAll("\\D", ""));
+	}
 
 	public static void open() {
-		GameScene.show(new WndOptions(Tr.t("Go to floor"), Tr.t("Choose the region:"), Tr.all(REGIONS)) {
+		String[] titles = new String[REGIONS.length];
+		for (int i = 0; i < titles.length; i++) titles[i] = title(i);
+		GameScene.show(new WndOptions(Tr.t("Go to floor"), Tr.t("Choose the region:"), titles) {
 			@Override
 			protected void onSelect(int index) {
 				GameScene.show(new WndFloors(index));
@@ -28,7 +41,8 @@ public class WndFloors extends Window {
 		});
 	}
 
-	public WndFloors(int region) {
+	/** os andares da região, em ordem */
+	private static ArrayList<String> floors(int region) {
 		ArrayList<String> floors = new ArrayList<>();
 		for (String name : Dungeon.layout.getDungeon().keySet()) {
 			if (name.startsWith("missao") || name.equals(com.qsr.customspd.levels.Sanctum.NAME) || name.equals(Grove.LEVEL) || Towns.index(name) > 0) continue;
@@ -37,22 +51,28 @@ public class WndFloors extends Window {
 		}
 		java.util.Collections.sort(floors, (a, b) -> {
 			int d = Dungeon.layout.getDungeon().get(a).getDepth() - Dungeon.layout.getDungeon().get(b).getDepth();
-			return d != 0 ? d : Integer.parseInt(Dungeon.floorLabel(a).replaceAll("\\D", ""))
-					- Integer.parseInt(Dungeon.floorLabel(b).replaceAll("\\D", ""));
+			return d != 0 ? d : number(a) - number(b);
 		});
+		return floors;
+	}
+
+	public WndFloors(int region) {
+		ArrayList<String> floors = floors(region);
 
 		int width = 130;
-		RenderedTextBlock title = PixelScene.renderTextBlock(Tr.t(REGIONS[region]), 9);
+		RenderedTextBlock title = PixelScene.renderTextBlock(title(region), 9);
 		title.hardlight(TITLE_COLOR);
 		title.setPos((width - title.width()) / 2, 2);
 		add(title);
 
 		float top = title.bottom() + 4;
+		//botões do tamanho do dedo quando a tela tem altura para isso
+		int row = PixelScene.landscape() ? 11 : 17;
 		for (int i = 0; i < floors.size(); i++) {
 			final String name = floors.get(i);
 			String scenery = Dungeon.layout.getDungeon().get(name).getLayout();
 			scenery = scenery == null ? "" : " " + SceneryNames.of(scenery);
-			RedButton button = new RedButton(Dungeon.floorLabel(name) + scenery, 5) {
+			RedButton button = new RedButton(Dungeon.floorLabel(name) + scenery, PixelScene.landscape() ? 5 : 6) {
 				@Override
 				protected void onClick() {
 					InterlevelScene.mode = InterlevelScene.Mode.RETURN;
@@ -61,9 +81,9 @@ public class WndFloors extends Window {
 					Game.switchScene(InterlevelScene.class);
 				}
 			};
-			button.setRect((i % 2) * (width / 2 + 1), top + (i / 2) * 11, width / 2 - 1, 10);
+			button.setRect((i % 2) * (width / 2 + 1), top + (i / 2) * row, width / 2 - 1, row - 1);
 			add(button);
 		}
-		resize(width, (int) (top + ((floors.size() + 1) / 2) * 11));
+		resize(width, (int) (top + ((floors.size() + 1) / 2) * row));
 	}
 }

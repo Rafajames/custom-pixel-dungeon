@@ -1,5 +1,19 @@
 # Changelog
 
+## Telas mais claras
+
+- O botão "i" da escolha de personagem não fecha mais o jogo: antes fechava em 8 dos 11 heróis.
+- Cada herói tem o nome embaixo na tela de escolha, inclusive no celular pequeno e deitado.
+- O botão IMORTAL saiu da tela da partida. Ele fica só nos Ajustes, na aba Modo James, como "Vida infinita".
+- A aba Modo James separa as opções por assunto e tem botões maiores.
+- Tocar num poder travado explica o que ele faz e quando libera.
+- Mudanças agora mostra o nome ao lado de cada item, em vez de só setas.
+- As partidas salvas mostram o andar certo, o mesmo número da partida.
+- A lista "Ir para o andar" usa os números certos (28 a 52 na Prisão, por exemplo) e tem botões maiores.
+- Ao começar, o jogo diz onde fica a entrada da masmorra.
+- O aviso da vila explica que lá a fome para e a vida não se recupera. Antes dizia que você estava preso até matar um chefe.
+- "Buscar atualização" explica o que houve quando não consegue procurar.
+
 ## Lutador soca com qualquer luva ou manopla
 
 - Com as luvas com tachas, o sai ou a manopla, o Lutador agora usa o soco, como nas Luvas de Combate. O nível delas soma no soco e nos poderes.
