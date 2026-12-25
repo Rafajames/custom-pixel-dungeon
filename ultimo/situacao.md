@@ -1,8 +1,8 @@
 RODADA COMPLETA: 11 de 11 partidas concluídas
 
 - Besteiro: partida concluída (chegou ao fim do jogo)
-- Clérigo: partida concluída (acabaram os andares)
-- Druida: partida concluída (acabaram os andares)
+- Clérigo: partida concluída (chegou ao fim do jogo)
+- Druida: partida concluída (chegou ao fim do jogo)
 - Duelista: partida concluída (chegou ao fim do jogo)
 - Lutador: partida concluída (acabaram os andares)
 - Caçadora: partida concluída (chegou ao fim do jogo)
