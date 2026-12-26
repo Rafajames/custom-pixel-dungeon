@@ -48,7 +48,7 @@ jobs:
         classe: ${{ fromJson(needs.lista.outputs.classes) }}
         semente: [1, 2, 3]
         # nome e tabela (andar:vida:dano) de cada regra a medir
-        regra: [{nome: a, tabela: '52:1:1 54:.92:.85 70:.92:.85 71:1:1'}, {nome: b, tabela: '52:1:1 54:.85:.7 70:.85:.7 71:1:1'}]
+        regra: [{nome: neutra, tabela: '52:1:1 71:1:1'}]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-java@v5

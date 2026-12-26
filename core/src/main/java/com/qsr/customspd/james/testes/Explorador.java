@@ -450,6 +450,8 @@ public class Explorador {
 
 		if (maintenance(hero)) return;
 
+		if (pylonTask(hero)) return;
+
 		if (enemy != null) {
 			lastDoing = "luta com " + enemy.name();
 			fighting = enemy;
@@ -535,6 +537,48 @@ public class Explorador {
 			if (m.isAlive() && m.alignment == Char.Alignment.ENEMY && m.properties().contains(Char.Property.BOSS)) return m;
 		}
 		return null;
+	}
+
+	/** DM-300 carregado não sente dano: como avisa o jogo, o jogador larga dele e vai derrubar a torre acesa, pelos lados sem choque */
+	private static boolean pylonTask(Hero hero) {
+		com.qsr.customspd.actors.mobs.DM300 dm = null;
+		Mob pylon = null;
+		for (Mob m : new java.util.ArrayList<>(Dungeon.level.mobs)) {
+			if (m instanceof com.qsr.customspd.actors.mobs.DM300 && m.isAlive()) dm = (com.qsr.customspd.actors.mobs.DM300) m;
+			if (m instanceof com.qsr.customspd.actors.mobs.Pylon && m.alignment == Char.Alignment.ENEMY && m.isAlive()) pylon = m;
+		}
+		if (dm == null || pylon == null || !dm.isSupercharged()) return false;
+		lastDoing = "derrubar a torre do DM-300";
+		if (Dungeon.level.adjacent(hero.pos, pylon.pos)) {
+			fight(hero, pylon);
+			return true;
+		}
+		if (hero.HP < hero.HT * 0.35f) {
+			for (Item it : items(hero)) if (it instanceof PotionOfHealing && use(hero, it, Potion.AC_DRINK, "bebeu Poção de Cura com " + hero.HP + "/" + hero.HT + " correndo do DM-300")) return true;
+		}
+		// primeiro sem pisar em nada eletrificado; se não houver caminho, atravessa
+		for (int round = 0; round < 2; round++) {
+			boolean[] pass = new boolean[Dungeon.level.length()];
+			for (int i = 0; i < pass.length; i++) {
+				Char there = Actor.findChar(i);
+				pass[i] = Dungeon.level.passable[i] && (there == null || there == hero)
+						&& (round == 1 || com.qsr.customspd.actors.blobs.Blob.volumeAt(i, com.qsr.customspd.levels.CavesBossLevel.PylonEnergy.class) <= 0);
+			}
+			pass[hero.pos] = true;
+			PathFinder.buildDistanceMap(pylon.pos, pass);
+			int best = -1;
+			for (int o : PathFinder.NEIGHBOURS8) {
+				int c = hero.pos + o;
+				if (c < 0 || c >= pass.length || !pass[c] || PathFinder.distance[c] == Integer.MAX_VALUE) continue;
+				if (PathFinder.distance[c] < PathFinder.distance[hero.pos] && (best < 0 || PathFinder.distance[c] < PathFinder.distance[best])) best = c;
+			}
+			if (best >= 0) {
+				lastTarget = pylon.pos;
+				if (hero.handle(best)) hero.next(); else hero.rest(false);
+				return true;
+			}
+		}
+		return false;
 	}
 
 	// ---------- Runa de Teleporte ----------
