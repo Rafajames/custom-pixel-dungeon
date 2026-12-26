@@ -258,6 +258,15 @@ public class Explorador {
 	/** onde cada linha de execução do jogo está parada */
 	private static String threads() {
 		StringBuilder b = new StringBuilder();
+		// de quem é o turno que não termina
+		try {
+			java.lang.reflect.Field f = Actor.class.getDeclaredField("current");
+			f.setAccessible(true);
+			Object c = f.get(null);
+			b.append(" turno de ").append(c == null ? "ninguém" : c.getClass().getName().replace("com.qsr.customspd.", ""));
+		} catch (Exception e) {
+			b.append(" turno de ? ").append(e);
+		}
 		for (java.util.Map.Entry<Thread, StackTraceElement[]> t : Thread.getAllStackTraces().entrySet()) {
 			int n = 0;
 			for (StackTraceElement el : t.getValue()) {
@@ -1217,10 +1226,6 @@ public class Explorador {
 			doorsOpened++;
 			event("ABRIU porta trancada");
 			lastDoor = -1;
-		grassDone.clear();
-		restsFloor = 0;
-		exitBlocked = 0;
-		lastGrass = -1;
 		}
 		boolean master = com.qsr.customspd.james.MasterKey.ready(hero) != null;
 		boolean iron = master || com.qsr.customspd.journal.Notes.keyCount(new com.qsr.customspd.items.keys.IronKey(Dungeon.levelName)) > 0;
@@ -1364,6 +1369,10 @@ public class Explorador {
 		samePos = 0;
 		tried.clear();
 		ignore.clear();
+		grassDone.clear();
+		restsFloor = 0;
+		exitBlocked = 0;
+		lastGrass = -1;
 		refused.clear();
 		shopsDone.clear();
 		benchDone.clear();
@@ -1732,6 +1741,10 @@ public class Explorador {
 				if (target == null) target = a;
 				Item sling = hero.belongings.getItem(com.qsr.customspd.james.Slingshot.class);
 				if (sling != null && target != null && sling.level() < target.level()) target = sling;
+				// arma ou armadura amaldiçoada não sai do corpo: uma melhoria solta, e vem antes das outras
+				Item held = hero.belongings.weapon instanceof Item ? (Item) hero.belongings.weapon : null;
+				if (held != null && held.cursed) target = held;
+				else if (a != null && a.cursed) target = a;
 				if (target != null) {
 					target.upgrade();
 					event("melhorou " + target.name() + " para +" + target.trueLevel());
@@ -1744,6 +1757,7 @@ public class Explorador {
 			if (it.cursed || refused.contains(it)) continue;
 			if (it instanceof MeleeWeapon || it instanceof SpiritBow) {
 				KindOfWeapon now = hero.belongings.weapon;
+				if (now != null && ((Item) now).cursed) continue; //amaldiçoada: o jogo não deixa trocar
 				if (now == null || judge.weaponScore((KindOfWeapon) it) > judge.weaponScore(now) * 1.1f) {
 					if (use(hero, it, EquipableItem.AC_EQUIP, "trocou de arma: " + (now == null ? "nada" : ((Item) now).name()) + " -> " + it.name() + " +" + it.level())) return true;
 				}
