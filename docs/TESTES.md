@@ -41,6 +41,7 @@ Funciona desde 22/12 para a versão de PC e desde 23/12 para o APK. É opcional:
 ## Jogador de testes (17/12/2026)
 - `jogador.yml` (só pelo botão): cada personagem joga o jogo de verdade pelo `Explorador.java`.
   Resultado no branch `jogador-resultados` (`ultimo/situacao.md` diz como cada partida terminou; `ultimo/resumo.txt`, `ultimo/tudo.csv`, `ultimo/graficos.png`).
+- Várias partidas nesta máquina, sem GitHub: `bash tools/jogar_lote.sh SAIDA 71-100 todas "1 2 3"` (instruções no começo do arquivo).
 - Teste rápido de um personagem: `teste.yml` com `vitrine=jogador:ARCHER` (20 minutos, resultado no `relatorio`).
 - Só um pedaço do jogo: campos `trecho` (`53-78`) e `semente` no botão do `jogador.yml` (ou `JAMES_TRECHO` e `JAMES_SEMENTE`
   aqui). O herói começa crescido e os mapas se repetem para a mesma semente: serve para comparar antes e depois.
