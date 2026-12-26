@@ -80,4 +80,8 @@ public abstract class VillagerSprite extends MobSprite {
 	public static class Priestess extends VillagerSprite {
 		public Priestess() { super(GeneralAsset.JAMES_V_PRIESTESS); }
 	}
+
+	public static class Alchemist extends VillagerSprite {
+		public Alchemist() { super(GeneralAsset.JAMES_V_ALQUIMISTA); }
+	}
 }

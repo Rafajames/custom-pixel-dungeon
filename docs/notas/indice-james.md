@@ -102,6 +102,7 @@ Notas: [itens-ferreiro.md](itens-ferreiro.md), [equilibrio.md](equilibrio.md).
 | `TeleportRune` | Runa de teleporte |
 | `TransmutationRecipe` | Receita do Pergaminho da Transmutação |
 | `Comidas` | Comidas do Shattered e frutas |
+| `Bebidas` | Bebidas da alquimista (milkshake, vitamina, café, chá) e o efeito curto de cada uma |
 | `Festas` | Datas das festas |
 | `Merchant` | Mercador viajante |
 | `MerchantSprite` | Desenho do mercador |
@@ -207,6 +208,7 @@ Não mudam a partida. Nota: [publicacao-ci.md](publicacao-ci.md). As prévias ro
 | Arquivo | O que é |
 |---|---|
 | `testes/AutoTest` | Teste dos andares; chama todos os outros |
+| `testes/AlchemistShow` | Prévia da alquimista na vila (`JAMES_VITRINE=alquimista`) |
 | `testes/ItemCheck` | Confere todos os itens |
 | `testes/PowerCheck` | Mede dano e efeito dos poderes e dos especiais de cajado |
 | `testes/SaveCheck` | Sair no meio do turno não estraga a gravação |

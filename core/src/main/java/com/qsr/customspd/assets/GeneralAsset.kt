@@ -1608,4 +1608,9 @@ enum class GeneralAsset(override val path: String) : Asset {
     JAMES_POWER_56("sprites/items/james_power_56.png"),
     JAMES_POWER_54("sprites/items/james_power_54.png"),
     JAMES_POWER_57("sprites/items/james_power_57.png"),
+    JAMES_V_ALQUIMISTA("sprites/chars/james_v_alquimista.png"),
+    JAMES_DRINK_MILKSHAKE("sprites/items/james_drink_milkshake.png"),
+    JAMES_DRINK_COFFEE("sprites/items/james_drink_coffee.png"),
+    JAMES_DRINK_TEA("sprites/items/james_drink_tea.png"),
+    JAMES_DRINK_VITAMIN("sprites/items/james_drink_vitamin.png"),
 }
