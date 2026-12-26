@@ -44,6 +44,12 @@ public class FragmentTable extends Component {
 
 	public static void select(int kind) { last = kind; }
 
+	/** mostra o tipo pedido (quando a tabela já está aberta) */
+	public void show(int kind) {
+		last = kind;
+		if (list != null && list.content() != null) fill();
+	}
+
 	@Override
 	protected void createChildren() {
 		tabs = new RedButton[Fragments.KINDS];

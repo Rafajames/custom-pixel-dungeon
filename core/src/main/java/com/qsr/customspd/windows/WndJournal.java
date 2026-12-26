@@ -160,6 +160,9 @@ public class WndJournal extends WndTabbed {
 		select(last_index);
 	}
 
+	/** a aba da tabela de fragmentos (para abrir direto nela) */
+	public com.qsr.customspd.james.FragmentTable fragments() { return fragmentTab; }
+
 	@Override
 	public void offset(int xOffset, int yOffset) {
 		super.offset(xOffset, yOffset);
