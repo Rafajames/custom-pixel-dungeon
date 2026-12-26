@@ -78,7 +78,8 @@ public class SalvageBench extends NPC {
 
 	public static boolean canSalvage( Item item ) {
 		//qualquer armadura, até as especiais, menos a vestida e a lendária
-		if (item instanceof Armor) return !item.isEquipped(Dungeon.hero) && item.rarity < Rarity.MAX;
+		//armadura só desmonta depois de identificada: a recusa não revela o grau (como a Forja)
+		if (item instanceof Armor) return !item.isEquipped(Dungeon.hero) && item.isIdentified() && item.rarity < Rarity.MAX;
 		return (item instanceof Weapon || item instanceof Armor || item instanceof Wand || item instanceof Ring)
 				&& !item.unique && !item.isEquipped(Dungeon.hero);
 	}

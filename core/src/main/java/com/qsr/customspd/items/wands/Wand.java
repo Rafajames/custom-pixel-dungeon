@@ -85,7 +85,8 @@ public abstract class Wand extends Item {
 
 	private static final int USES_TO_ID = 10;
 	private float usesLeftToID = USES_TO_ID;
-	private float availableUsesToID = USES_TO_ID/2f;
+	//26/12 (Claude, a pedido do James): a varinha se identifica só com os disparos, sem precisar subir de nível
+	private float availableUsesToID = USES_TO_ID;
 
 	protected int collisionProperties = Ballistica.MAGIC_BOLT;
 	
@@ -560,7 +561,7 @@ public abstract class Wand extends Item {
 	public void reset() {
 		super.reset();
 		usesLeftToID = USES_TO_ID;
-		availableUsesToID = USES_TO_ID/2f;
+		availableUsesToID = USES_TO_ID;
 	}
 
 	public int collisionProperties(int target){
