@@ -48,16 +48,25 @@ public class Forja {
 
 	/** fragmentos já gastos na forja deste item (a bancada devolve metade) */
 	public static int spent(Item item) {
-		int[] table = Rarity.magic(item) ? MAGIC_COST : GEAR_COST;
+		return spent(Rarity.magic(item), item.rarity);
+	}
+
+	private static int spent(boolean magic, int rarity) {
+		int[] table = magic ? MAGIC_COST : GEAR_COST;
 		int sum = 0;
-		for (int r = 0; r < Math.min(Rarity.MAX, item.rarity); r++) sum += table[r];
+		for (int r = 0; r < Math.min(Rarity.MAX, rarity); r++) sum += table[r];
 		return sum;
 	}
 
-	public static int fragments(Hero hero) {
-		int have = 0;
-		for (Item i : hero.belongings.backpack) if (i instanceof Fragments) have += i.quantity();
-		return have;
+	/** o que a bancada devolve pelo grau: metade do que foi gasto */
+	static int refund(boolean magic, int rarity) {
+		return spent(magic, rarity) / 2;
+	}
+
+	/** fragmentos que o herói tem do tipo que este item aceita */
+	public static int fragments(Hero hero, Item item) {
+		int kind = Fragments.kindOf(item);
+		return kind < 0 ? 0 : Fragments.count(hero, kind);
 	}
 
 	/** por que não dá para forjar agora; null se dá */
@@ -67,7 +76,7 @@ public class Forja {
 		if (item.rarity >= Rarity.MAX) return Tr.t("It is already at the highest grade.");
 		if (item.cursed && item.cursedKnown) return Tr.t("Remove the curse before forging.");
 		if (Dungeon.deepestNumber() < depth(item)) return Tr.t("Reach floor ") + depth(item) + Tr.t(" first.");
-		if (fragments(hero) < cost(item)) return Tr.t("Missing ") + (cost(item) - fragments(hero)) + Tr.t(" fragments.");
+		if (fragments(hero, item) < cost(item)) return Tr.t("Missing ") + (cost(item) - fragments(hero, item)) + " " + Fragments.nameOf(Fragments.kindOf(item)) + ".";
 		return null;
 	}
 
@@ -81,12 +90,19 @@ public class Forja {
 		return list;
 	}
 
+	/** os itens da janela: os que têm grau e os que só ganham +1 (anéis) */
+	static boolean accepts(Item item) {
+		return Rarity.gradable(item) || Fragments.improvable(item);
+	}
+
 	/** abre a forja (pode ser chamada fora da linha de desenho) */
 	public static void open(final Hero hero) {
 		Game.runOnRenderThread(new Callback() {
 			@Override public void call() {
 				ArrayList<Item> list = candidates(hero);
-				GameScene.show(new WndForja(hero, list.isEmpty() ? null : list.get(0)));
+				Item first = list.isEmpty() ? null : list.get(0);
+				if (first == null) for (Item i : hero.belongings) if (accepts(i)) { first = i; break; }
+				GameScene.show(new WndForja(hero, first));
 			}
 		});
 	}
@@ -94,14 +110,7 @@ public class Forja {
 	/** sobe um grau; devolve true se forjou */
 	public static boolean forge(Hero hero, Item item) {
 		if (blocked(hero, item) != null) return false;
-		int left = cost(item);
-		for (Item i : new ArrayList<Item>(hero.belongings.backpack.items)) {
-			if (!(i instanceof Fragments) || left <= 0) continue;
-			int n = Math.min(left, i.quantity());
-			left -= n;
-			if (n == i.quantity()) i.detachAll(hero.belongings.backpack);
-			else i.quantity(i.quantity() - n);
-		}
+		if (!Fragments.spend(hero, Fragments.kindOf(item), cost(item))) return false;
 		item.rarity++;
 		if (item instanceof MagesStaff) {
 			MagesStaff staff = (MagesStaff) item;

@@ -18,6 +18,7 @@ import com.qsr.customspd.james.FixedSprite;
 import com.qsr.customspd.james.Floors;
 import com.qsr.customspd.james.Forja;
 import com.qsr.customspd.james.Fragments;
+import com.qsr.customspd.james.SalvageBench;
 import com.qsr.customspd.james.FrostArmor;
 import com.qsr.customspd.james.Fx;
 import com.qsr.customspd.james.GasBlast;
@@ -2083,6 +2084,29 @@ public class AutoTest {
 		}
 	}
 
+	/** cada tipo de fragmento só serve no item do mesmo tipo, e sobrevive a gravar e abrir */
+	private static boolean fragmentos(Hero hero) {
+		for (int k = 0; k < Fragments.KINDS; k++) Fragments.spend(hero, k, Fragments.count(hero, k));
+		com.qsr.customspd.items.rings.Ring ring = new com.qsr.customspd.items.rings.RingOfHaste();
+		com.qsr.customspd.items.weapon.melee.Sword blade = new com.qsr.customspd.items.weapon.melee.Sword();
+		new Fragments(Fragments.WEAPON).quantity(10).collect();
+		boolean ok = !Fragments.improve(hero, ring) && ring.trueLevel() == 0;
+		new Fragments(Fragments.RING).quantity(15).collect();
+		ok &= Fragments.count(hero, Fragments.WEAPON) == 10 && Fragments.count(hero, Fragments.RING) == 15;
+		ok &= Fragments.improve(hero, ring) && ring.trueLevel() == 1 && !Fragments.improve(hero, ring);
+		ok &= Fragments.improve(hero, blade) && blade.trueLevel() == 1 && Fragments.count(hero, Fragments.WEAPON) == 0;
+		com.watabou.utils.Bundle b = new com.watabou.utils.Bundle();
+		b.put("f", new Fragments(Fragments.RING).quantity(4));
+		Fragments back = (Fragments) b.get("f");
+		ok &= back.kind() == Fragments.RING && back.quantity() == 4 && back.isSimilar(new Fragments(Fragments.RING)) && !back.isSimilar(new Fragments());
+		ok &= SalvageBench.value(ring) == 9;
+		Fragments.spend(hero, Fragments.RING, 5);
+		//os 30 que o resto do teste espera
+		new Fragments(Fragments.WAND).quantity(30).collect();
+		log((ok ? "OK" : "FALHA") + " fragmentos por tipo");
+		return ok;
+	}
+
 	private static void missoes() {
 		try {
 			Hero hero = Dungeon.hero;
@@ -2174,7 +2198,7 @@ public class AutoTest {
 			Statistics_forge: {
 				String[] before = Dungeon.visited;
 				Dungeon.visited = new String[]{ Floors.path().get(Floors.path().size() - 1) };
-				new Fragments().quantity(300).collect();
+				new Fragments(Fragments.WAND).quantity(300).collect();
 				g.level(10);
 				Forja.forge(hero, g);
 				boolean fo = g.rarity == 1 && g.trueLevel() == 3;
@@ -2188,7 +2212,7 @@ public class AutoTest {
 				sword.collect();
 				fo &= Forja.forge(hero, sword) && Forja.forge(hero, sword) && Forja.forge(hero, sword);
 				fo &= sword.rarity == 3 && Math.abs(Rarity.mult(sword) - 1.5f) < 0.01f && sword.title().startsWith(com.qsr.customspd.messages.Tr.t("Blade of Kings"));
-				fo &= Forja.explain(hero, sword).size() >= 3 && Forja.explain(hero, g).size() >= 3 && Forja.fragments(hero) == 30;
+				fo &= Forja.explain(hero, sword).size() >= 3 && Forja.explain(hero, g).size() >= 3 && Forja.fragments(hero, g) == 30 && fragmentos(hero);
 				Dungeon.visited = new String[0];
 				int r = g.rarity;
 				Forja.forge(hero, g);

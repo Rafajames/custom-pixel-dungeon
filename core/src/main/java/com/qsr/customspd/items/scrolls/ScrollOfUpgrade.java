@@ -22,7 +22,6 @@
 package com.qsr.customspd.items.scrolls;
 
 import com.qsr.customspd.Badges;
-import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.Statistics;
 import com.qsr.customspd.actors.buffs.Degrade;
 import com.qsr.customspd.actors.hero.Belongings;
@@ -56,9 +55,15 @@ public class ScrollOfUpgrade extends InventoryScroll {
 	@Override
 	protected void onItemSelected( Item item ) {
 
-		upgrade( curUser );
+		apply( curUser, item );
+	}
 
-		Degrade.detach( curUser, Degrade.class );
+	/** o +1 inteiro, com avisos e talentos (usado também pelos fragmentos) */
+	public static void apply( Hero hero, Item item ) {
+
+		upgrade( hero );
+
+		Degrade.detach( hero, Degrade.class );
 
 		//logic for telling the user when item properties change from upgrades
 		//...yes this is rather messy
@@ -71,9 +76,9 @@ public class ScrollOfUpgrade extends InventoryScroll {
 			w.upgrade();
 
 			if (w.cursedKnown && hadCursedEnchant && !w.hasCurseEnchant()){
-				removeCurse( Dungeon.hero );
+				removeCurse( hero );
 			} else if (w.cursedKnown && wasCursed && !w.cursed){
-				weakenCurse( Dungeon.hero );
+				weakenCurse( hero );
 			}
 			if (hadGoodEnchant && !w.hasGoodEnchant()){
 				GLog.w( Messages.get(Weapon.class, "incompatible") );
@@ -88,9 +93,9 @@ public class ScrollOfUpgrade extends InventoryScroll {
 			a.upgrade();
 
 			if (a.cursedKnown && hadCursedGlyph && !a.hasCurseGlyph()){
-				removeCurse( Dungeon.hero );
+				removeCurse( hero );
 			} else if (a.cursedKnown && wasCursed && !a.cursed){
-				weakenCurse( Dungeon.hero );
+				weakenCurse( hero );
 			}
 			if (hadGoodGlyph && !a.hasGoodGlyph()){
 				GLog.w( Messages.get(Armor.class, "incompatible") );
@@ -102,14 +107,14 @@ public class ScrollOfUpgrade extends InventoryScroll {
 			item.upgrade();
 
 			if (item.cursedKnown && wasCursed && !item.cursed){
-				removeCurse( Dungeon.hero );
+				removeCurse( hero );
 			}
 
 		} else {
 			item.upgrade();
 		}
 
-		Talent.onUpgradeScrollUsed( Dungeon.hero );
+		Talent.onUpgradeScrollUsed( hero );
 		
 		Badges.validateItemLevelAquired( item );
 		Statistics.upgradesUsed++;

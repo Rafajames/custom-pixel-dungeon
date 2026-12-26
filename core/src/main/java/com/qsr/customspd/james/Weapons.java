@@ -20,6 +20,10 @@ import com.watabou.utils.Random;
 /** Armas novas. Usam desenhos existentes com um brilho próprio. */
 public class Weapons {
 
+	/** as armas novas que podem ser desmontadas (tabela de fragmentos) */
+	static final Class<?>[] ALL = {ThunderBlade.class, VampireScythe.class, SeismicHammer.class, IceKatana.class,
+			CombatGloves.class, Cudgel.class, DruidSickle.class, HunterDagger.class, AldricBlade.class};
+
 	public static abstract class Base extends MeleeWeapon {
 		{ tier = 1; levelKnown = true; cursedKnown = true; }
 		abstract String label();

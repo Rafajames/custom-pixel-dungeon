@@ -67,6 +67,7 @@ public class WndJournal extends WndTabbed {
 	private NotesTab notesTab;
 	private CatalogTab catalogTab;
 	private LoreTab loreTab;
+	private com.qsr.customspd.james.FragmentTable fragmentTab;
 
 	public static int last_index = 0;
 
@@ -100,6 +101,10 @@ public class WndJournal extends WndTabbed {
 		add(loreTab);
 		loreTab.setRect(0, 0, width, height);
 		loreTab.updateList();
+
+		fragmentTab = new com.qsr.customspd.james.FragmentTable();
+		add(fragmentTab);
+		fragmentTab.setRect(0, 0, width, height);
 
 		Tab[] tabs = {
 				new IconTab( new ItemSprite(GeneralAsset.MASTERY, null) ) {
@@ -136,6 +141,13 @@ public class WndJournal extends WndTabbed {
 						loreTab.active = loreTab.visible = value;
 						if (value) last_index = 4;
 					}
+				},
+				new IconTab( new ItemSprite(GeneralAsset.JAMES_FRAGMENT, null) ) {
+					protected void select( boolean value ) {
+						super.select( value );
+						fragmentTab.active = fragmentTab.visible = value;
+						if (value) last_index = 5;
+					}
 				}
 		};
 
@@ -148,6 +160,9 @@ public class WndJournal extends WndTabbed {
 		select(last_index);
 	}
 
+	/** a aba da tabela de fragmentos (para abrir direto nela) */
+	public com.qsr.customspd.james.FragmentTable fragments() { return fragmentTab; }
+
 	@Override
 	public void offset(int xOffset, int yOffset) {
 		super.offset(xOffset, yOffset);
@@ -156,6 +171,7 @@ public class WndJournal extends WndTabbed {
 		notesTab.layout();
 		catalogTab.layout();
 		loreTab.layout();
+		fragmentTab.setRect(0, 0, width, height);
 	}
 
 	public static class GuideTab extends Component {

@@ -1,5 +1,12 @@
 # Changelog
 
+## Fragmentos por tipo
+
+- Desmontar um item agora rende o fragmento do tipo dele: arma, armadura, varinha ou anel. Cada fragmento só serve em itens do mesmo tipo.
+- Com 10 fragmentos, um item do mesmo tipo ganha +1 em qualquer lugar, com MELHORAR ITEM. Isso entra no lugar da troca por Pergaminho de Melhoria.
+- A forja do Ferreiro cobra os fragmentos do tipo do item.
+- O diário tem uma tabela que mostra quanto cada item rende, e a ficha do item também diz.
+
 ## Jogo mais desafiador
 
 - Do andar 11 ao 78 os inimigos têm mais vida e batem mais forte, e isso cresce aos poucos.

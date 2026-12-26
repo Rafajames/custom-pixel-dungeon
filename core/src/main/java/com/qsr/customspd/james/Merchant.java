@@ -130,7 +130,7 @@ public class Merchant extends NPC {
 		stock.add(new com.qsr.customspd.james.Comidas.SupplyRation());
 		//exclusivos: alguns por visita, um de cada
 		ArrayList<Item> pool = new ArrayList<>();
-		pool.add(new Fragments().quantity(10));
+		pool.add(new Fragments(Random.Int(Fragments.KINDS)).quantity(10));
 		pool.add(new com.qsr.customspd.items.potions.elixirs.ElixirOfMight());
 		pool.add(new com.qsr.customspd.items.scrolls.ScrollOfUpgrade().identify(false));
 		pool.add(new Arrows(10));

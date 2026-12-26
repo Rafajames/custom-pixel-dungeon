@@ -94,6 +94,8 @@ Notas: [itens-ferreiro.md](itens-ferreiro.md), [equilibrio.md](equilibrio.md).
 | `Rarity` | Grau do item: Comum, Raro, Épico, Lendário |
 | `Forja` | Regras da forja e "de onde vem o dano" |
 | `WndForja` | Janela da forja |
+| `FragmentTable` | Tabela de quanto cada item rende em fragmentos (aba do diário) |
+| `WndFragments` | Abre a tabela de fragmentos direto na aba do diário |
 | `SalvageBench` | Bancada que desmonta itens |
 | `BenchSprite` | Desenho da bancada |
 | `Fragments` | Fragmentos que pagam a forja |
