@@ -46,8 +46,6 @@ jobs:
       fail-fast: false
       matrix:
         classe: ${{ fromJson(needs.lista.outputs.classes) }}
-        semente: [1, 2, 3]
-        regra: [antes, depois]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-java@v5
@@ -56,13 +54,6 @@ jobs:
           java-version: 17
           cache: gradle
       - run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri
-      - name: Regra da versão 899 (só nas partidas "antes")
-        if: matrix.regra == 'antes'
-        run: |
-          python3 tools/regra_antiga.py
-          git fetch -q --depth 1 origin e7f8f9dfbd174e6068b3c03a844ecb6928db5465
-          git checkout e7f8f9dfbd174e6068b3c03a844ecb6928db5465 -- core/src/main/assets/mobs
-          git status --short
       - name: Jogar
         run: |
           mkdir -p resultado
@@ -72,7 +63,7 @@ jobs:
           M="${{ github.event.inputs.minutos }}"; [ -z "$M" ] && M=120; [ "$M" -lt 1 ] && M=1; [ "$M" -gt 300 ] && M=300
           export JAMES_TEMPO=$M
           export JAMES_TRECHO="${{ github.event.inputs.trecho }}"
-          export JAMES_SEMENTE="${{ matrix.semente }}"
+          export JAMES_SEMENTE="${{ github.event.inputs.semente }}"
           # os jobs baixam as dependências ao mesmo tempo e o Maven Central responde 429 (muitos pedidos): espalha o começo
           sleep $(( RANDOM % 240 ))
           for vez in 1 2 3 4 5 6 7; do
@@ -95,7 +86,7 @@ jobs:
       - uses: actions/upload-artifact@v5
         if: always()
         with:
-          name: jogador-${{ matrix.regra }}-${{ matrix.semente }}-${{ matrix.classe }}
+          name: jogador-${{ matrix.classe }}
           path: |
             resultado/*.csv
             resultado/relatorio_*.txt
@@ -114,12 +105,26 @@ jobs:
         with:
           path: partes
           pattern: jogador-*
+          merge-multiple: true
+      - run: pip install matplotlib
+      - name: Juntar números e gráficos
+        run: |
+          mkdir -p partes
+          python3 tools/jogador_resumo.py partes saida "$(echo '${{ needs.lista.outputs.classes }}' | tr -d '[]" ')"
+          cat saida/situacao.md >> "$GITHUB_STEP_SUMMARY"
       - name: Guardar no branch jogador-resultados
         run: |
+          dia=$(TZ=America/Sao_Paulo date +%Y-%m-%d_%H%M)
           url="https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git"
-          git clone -q --depth 1 -b jogador-resultados "$url" r
-          cd r; hist="conferencias/antes_depois_${{ github.run_id }}"
-          mkdir -p "$hist"; cp -r ../partes/. "$hist/"
+          git clone -q --depth 1 -b jogador-resultados "$url" r 2>/dev/null || { mkdir r; cd r; git init -q -b jogador-resultados; cd ..; }
+          cd r
+          # rodada de conferência (fora do main) vai para "conferencia", sem mexer no "ultimo"
+          if [ "${{ github.ref_name }}" = main ]; then pasta=ultimo; hist="rodadas/$dia"; else pasta=conferencia; hist="conferencias/$dia"; fi
+          rm -rf "$pasta" && mkdir -p "$hist" "$pasta"
+          cp -r ../saida/. ../partes/. "$hist/"; cp -r ../saida/. ../partes/. "$pasta/"
           git config user.name teste && git config user.email teste@users.noreply.github.com
-          git add -A && git commit -qm "Jogador de testes: antes e depois de um trecho"
+          git add -A && git commit -qm "Jogador de testes $dia"
           git push -q "$url" HEAD:jogador-resultados
+      - name: A rodada está completa?
+        if: always()
+        run: python3 tools/jogador_resumo.py --conferir saida

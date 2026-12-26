@@ -148,3 +148,11 @@
 
 - O robô não sabe vencer a Fera Ratazana (andar 7, só sente dano comendo a isca): morre 12 vezes e pula o andar.
 - Falta o James decidir: andares 11 a 52 mais fáceis que o Shattered; talentos exclusivos nas faixas 5 e 6 (proposta na crítica).
+
+## Trecho 50 a 80 na versão 919 (26/12, robô, 32 pares de partidas com o mesmo herói e a mesma semente)
+- Pedido do James: "um teste só com esses andares, dos 50 ao 80, para ver se deu certo". Regra da 899 e regra da 919 no mesmo jogo.
+- Experiência: andares com 5+ mortos e zero XP caíram de 338 em 783 (43%) para 1 em 793, e esse é de chefe (52).
+- Mortes por andar: 4,4 e 4,2, igual dentro da sorte. Do 53 ao 64: 4,1 e 4,2. Do 73 ao 78: 6,4 e 5,1, melhora de verdade.
+- O freio dos inimigos só começa perto do andar 65; por isso o 53 ao 64 não mudou. A rodada de 25/12 (3,9 e 3,1) era uma partida só.
+- Nível no fim: 34 e 35. Itens por andar: 4,7 e 5,1. O Besteiro chegou ao 80 nas três partidas.
+- Resultados: branch `jogador-resultados`, `conferencias/antes_depois_51882555889`.
