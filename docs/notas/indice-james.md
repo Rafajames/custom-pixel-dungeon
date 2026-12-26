@@ -228,6 +228,7 @@ Não mudam a partida. Nota: [publicacao-ci.md](publicacao-ci.md). As prévias ro
 | `testes/Vitrine` | Base das cenas e prévia das varinhas. Vitrines `vazio`, `escolha`, `carga`, `carga_fogo` e `extra`; outro nome mostra o vento |
 | `testes/AppraiserShow` | Prévia do Avaliador: loja com preços, menu e ficha sem grau. Vitrine `avaliador` |
 | `testes/WandIdShow` | Quando uma varinha nova se identifica com o uso, antes e depois de ganhar experiência. Vitrine `varinhaid` |
+| `testes/BenchShow` | Bancada: quais armaduras ela aceita (sem identificar, comum ou lendária). Vitrine `bancada` |
 | `testes/AmuletShow` | Prévia do amuleto falso. Vitrine `amuleto` |
 | `testes/ArenaShow` | Prévia dos mini chefes. Vitrines `chefes` e `chefes2` (só os novos) |
 | `testes/BowShow` | Prévia do Besteiro. Vitrine `arco` |

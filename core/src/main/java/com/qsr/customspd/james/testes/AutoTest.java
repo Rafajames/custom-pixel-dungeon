@@ -782,6 +782,7 @@ public class AutoTest {
 				else if (DanoShow.ON) DanoShow.frame(DIR);
 				else if (MapShow.ON) MapShow.frame(DIR);
 				else if (WandIdShow.ON) WandIdShow.frame(DIR);
+				else if (BenchShow.ON) BenchShow.frame(DIR);
 				else if (AppraiserShow.ON) AppraiserShow.frame(DIR);
 				else if (ForjaShow.ON) ForjaShow.frame(DIR);
 				else if (PortalShow.ON) PortalShow.frame(DIR);
