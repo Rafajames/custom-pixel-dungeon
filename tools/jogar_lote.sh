@@ -5,6 +5,8 @@
 #   bash tools/jogar_lote.sh /tmp/lote 71-100 "FIGHTER MAGE" 1 neutra= "b=70:.84:.68 100:.84:.68"
 # TRECHO "" = o jogo todo. A tabela da regra é a do tools/alivio.py (vazia = o jogo como está no código).
 # MINUTOS=limite por partida (120). JUNTAS=partidas ao mesmo tempo (uma por processador).
+# HEROIS=pasta: o trecho começa com um herói guardado (heroi_ANDAR_CLASSE_SEMENTE.dat), e não com o montado. A partida longa guarda
+#   os heróis ao chegar no 28, 53, 79 e 106, na pasta de cada partida. Com menos heróis que sementes, eles se repetem em mapas novos.
 # Resultado: SAIDA/jogador-<regra>-<semente>-<CLASSE>/ (csv, relatorio, log e situacao).
 set -u
 raiz=$(cd "$(dirname "$0")/.." && pwd)
@@ -13,6 +15,11 @@ if [ "${1:-}" = --uma ]; then # uma partida: --uma MONTAGEM PASTA CLASSE TRECHO 
 	W=$2; D=$3; mkdir -p "$D/casa"
 	export JAMES_AUTOTEST=$D JAMES_VITRINE=jogador JAMES_CLASSE=$4 JAMES_TRECHO=$5 JAMES_SEMENTE=$6 JAMES_TEMPO=${MINUTOS:-120}
 	export HOME=$D/casa XDG_DATA_HOME=$D/casa LIBGL_ALWAYS_SOFTWARE=1 LP_NUM_THREADS=1
+	if [ -n "${HEROIS:-}" ]; then
+		guardados=("$HEROIS"/heroi_"${5%%-*}"_"$4"_*.dat)
+		[ -f "${guardados[0]}" ] || { echo "$(basename "$D"): sem herói guardado de $4 no andar ${5%%-*} em $HEROIS"; exit 1; }
+		export JAMES_HEROI=${guardados[$(( $6 % ${#guardados[@]} ))]}
+	fi
 	unset JAVA_TOOL_OPTIONS _JAVA_OPTIONS
 	cd "$W/desktop" || exit 1
 	for vez in 1 2 3; do
@@ -30,7 +37,7 @@ if [ "${1:-}" = --uma ]; then # uma partida: --uma MONTAGEM PASTA CLASSE TRECHO 
 	[ $fim = 0 ]; exit
 fi
 
-[ $# -ge 4 ] || { sed -n 2,9p "$0"; exit 1; }
+[ $# -ge 4 ] || { sed -n 2,11p "$0"; exit 1; }
 mkdir -p "$1"; saida=$(cd "$1" && pwd); trecho=$2; classes=$3; sementes=$4; shift 4
 [ "$classes" = todas ] && classes="FIGHTER ARCHER SPECTRAL SUMMONER DRUID WARRIOR MAGE ROGUE HUNTRESS DUELIST CLERIC"
 [ $# = 0 ] && set -- "atual="
