@@ -400,6 +400,7 @@
 - Do 1 ao 27 nesta versão: 2 a 10 com 0,8; 11 a 26 com 0,65; puxados com 1,0 e os outros com 0,5.
 
 ## Andares 28 a 52 vindo do primeiro andar, e o herói guardado (26/12, junção 0f5f172, só medição)
+- **Números vencidos**: o robô parava de descansar e pulava andares. Vale a medida com o robô consertado, no fim deste arquivo. A conclusão sobre o herói guardado continua.
 - Seis personagens aqui (24 partidas, sementes 23 a 26) e cinco na conversa do 28 ao 52 (40 partidas, sementes 23 a 30, nota na branch ycsm8i). Nenhuma travou.
 - **As 11 classes, com o mesmo peso: 1,1 morte por andar** (meta sugerida: 2). Puxados 1,6, chefes e mini chefes 1,2, outros 0,9.
 - **O mesmo trecho medido de três jeitos**, com os seis personagens (erro entre parênteses):
@@ -416,3 +417,20 @@
   A pasta tem os do 28 e do 53 (11 classes). O herói volta com tudo o que juntou; o andar é gerado de novo, com a semente da partida.
   Se a dificuldade antes do 28 mudar muito, é preciso guardar heróis novos.
 - Sorte entre mapas é grande: a Caçadora deu 1,1 numa rodada e 2,7 na outra. Não comparar personagens com menos de 8 partidas de cada.
+
+## Do 1 ao 52 com o robô consertado e o jogo completo (26/12, junção 8d37440 + robô d1f1a88, só medição)
+- As onze classes, 88 partidas desde o 1º andar (sementes 61 a 68, metade em cada conversa), nenhuma travou. Mortes por andar, com o mesmo peso por classe (erro entre parênteses):
+
+| Andares | Total | Puxados | Chefes e mini chefes | Outros | Total com o robô antigo |
+| --- | --- | --- | --- | --- | --- |
+| 2 a 10 | 0,7 (0,1) | 0,5 | 0,0 | 0,8 | 0,7 |
+| 11 a 27 | 0,6 (0,1) | 0,9 | 0,2 | 0,6 | 0,6 |
+| 28 a 52 | 1,4 (0,1) | 1,8 | 2,2 | 1,0 | 1,1 |
+
+- **Picos**: mini chefes do 37 (4,1), 42 (2,8) e 47 (2,8), e o puxado do 30 (2,4). Os andares comuns do 28 ao 52 ficam em 1,0: é aí que falta dificuldade.
+- Do 28 ao 52 por classe: Besteiro 2,9, Caçadora 2,9, Druida 2,3, Clérigo 1,9, Ladino 1,4, Mago 0,8, Duelista 0,8, Guerreiro 0,7, Lutador 0,6, Espectral 0,6, Invocador 0,2.
+- **O herói chega quase igual ao antigo**: nível 17 no 28 e 27 no 52, mesma vida e armadura, meia melhoria a mais na arma. A diferença é o ouro, 7.800 contra 3.200 no 28, que o robô não gasta. A Caçadora agora chega com o arco melhorado.
+- O robô ainda pula 7% dos andares do 28 ao 52, quase sempre por ficar parado no mapa. Sem eles a média vai de 1,4 para 1,5.
+- No 27 ele também aparece como parado, mas quase sempre depois de vencer o chefe (a saída certa ali é o portal da vila).
+- Heróis novos do 28 e do 53 (88 de cada): `/mnt/project-files/jogador/herois_novos/`. A pasta `herois` antiga não vale mais.
+- Uma estátua animada do 2º andar tirou 85% da vida da Caçadora num golpe; do 11 ao 52 o pior golpe foi 60% (só nas seis classes desta conversa).
