@@ -156,3 +156,14 @@
 - O freio dos inimigos só começa perto do andar 65; por isso o 53 ao 64 não mudou. A rodada de 25/12 (3,9 e 3,1) era uma partida só.
 - Nível no fim: 34 e 35. Itens por andar: 4,7 e 5,1. O Besteiro chegou ao 80 nas três partidas.
 - Resultados: branch `jogador-resultados`, `conferencias/antes_depois_51882555889`.
+
+## Ajuste do andar 53 ao 70 (26/12, no branch, ainda não publicado)
+- Pedido do James: melhorar a dificuldade por trechos, uma conversa por trecho (50 ao 70, 71 ao 100, 101 ao 137). Meta sugerida,
+  que ele não confirmou número por número: 2 mortes do robô por andar até o 52 e 3 do 53 em diante, sem contar chefes.
+- Tabela `EASE` no `Scaling.java` (andar, vida, dano): {52, 1, 1}, {54, .96, .92}, {70, .91, .82}. A linha {71, 1, 1} é
+  provisória; a do 71 em diante é da conversa do 71 ao 100, que começa em {71, .90, .80}.
+- Medido com o robô que atira (10 personagens, 3 mapas): 3,8 mortes por andar e, com o ajuste, 3,0. Um alívio com o dobro da força
+  deu 2,8. O ajuste medido terminava em {70, .92, .84}; os números finais são um fio mais leves, para emendar com o 71.
+- Continuam acima da meta: Druida 5,3, Duelista perto de 5, Clérigo e Caçadora 4,7. Espectral, Invocador e Lutador ficam abaixo de 1.
+- Medições anteriores com arco, besta e estilingue exageram as mortes: até 26/12 o robô não atirava.
+- `MovieClip.java`: quadro lento contava o fim do golpe duas vezes e fechava o jogo com a Duelista (9 partidas de 9; com o conserto, 0 de 3).
