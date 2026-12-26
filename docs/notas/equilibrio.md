@@ -334,3 +334,13 @@
   Um nível acima (dano 2,1 no 78) já dava golpe de vida cheia e foi recusado. Magia e gás não entraram nessa conta.
 - Destoam no 53 ao 77: Besteiro 4,9 e Druida 4,5 acima; Invocador 1,1, Espectral 1,1 e Lutador 2,2 abaixo.
 - Falta: medir o jogo inteiro com os puxados, principalmente do 79 em diante, onde o robô já morria de 4 a 5 vezes por andar.
+
+## 79 ao 105 com os andares puxados (26/12, branch claude/project-thread-4u8iwn, sem publicar)
+- Só com os puxados, sem mexer na tabela (66 partidas, sementes 7, 8, 9, 14, 15 e 16): 4,3 mortes por andar. Nas 33 em que o robô anotou
+  qual andar era puxado: 6,4 neles e 4,1 nos outros; em 26% dos puxados ele desistiu (12 mortes).
+- Alívio pequeno só neste trecho da tabela `EASE`: 81 a 90 em 0,90 de vida e 0,80 de dano; 96 a 105 em 0,98 e 0,95. O 79 ficou igual.
+- **Resultado** (66 partidas, sementes 14 a 19, nenhuma travou): **3,6 mortes por andar**, 5,8 nos puxados e 3,1 nos outros; desistiu em 20% dos
+  puxados e 6% dos outros. 7 de 1.626 andares com 5+ mortos sem experiência. A meta (perto de 4) é sugestão do coordenador.
+- Por personagem: Clérigo 6,1, Duelista 5,8, Druida 5,2, Ladino 5,2, Guerreiro 4,7, Besteiro 3,7, Caçadora 2,7, Mago 2,3, Lutador 1,5,
+  Espectral 1,1, Invocador 0,8.
+- O relatório do robô agora escreve "ANDAR PUXADO" ao entrar em um, para separar os dois grupos.
