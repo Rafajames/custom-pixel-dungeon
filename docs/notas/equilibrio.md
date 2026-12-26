@@ -215,3 +215,10 @@
   `Explorador.java`), não na do Tengu. O número é mais baixo do que devia.
 - Experiência: nenhum dos 759 andares com 5 ou mais mortos ficou em zero. Nível 25 a 28 no 52, parecido entre os 11.
 - Tudo andar a andar: `/mnt/project-files/jogador/trecho_28-52_26-12/partidas.csv`.
+- **Caçadora: era o robô** (26/12). Ele nunca usava o Tiro Espiritual, o especial dela a cada 5 flechas certas. Ensinado (`huntressAction` no
+  `Explorador.java`), ela foi de 7,2 para 4,7 nos mesmos 6 mapas e deu 3,6 em 8 mapas novos; juntando os 14, 4,1 mortes por andar. O dano que ela
+  leva por inimigo morto caiu pela metade. O Besteiro, com o mesmo robô nos 8 mapas novos, deu 4,1: os dois arqueiros ficam iguais.
+  Nada mudou no jogo. Medidas da Caçadora de antes disso, em qualquer trecho, exageram as mortes.
+- Os dois arqueiros ainda ficam acima da média (2,9). A Caçadora morre mais no começo do trecho (29 ao 36, perto de 6) e pouco do 43 em diante,
+  fora o 47. O robô não recua, não usa a armadilha do Besteiro nem marca o inimigo com arremesso, e a dose disso não foi medida.
+- Testado e sem ganho claro na Caçadora: arremessar para ganhar a Marca do Atirador (4,4) e bater de perto com a arma da mão (4,2).
