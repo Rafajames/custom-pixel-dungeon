@@ -352,3 +352,32 @@
 - Por personagem: Clérigo 6,1, Duelista 5,8, Druida 5,2, Ladino 5,2, Guerreiro 4,7, Besteiro 3,7, Caçadora 2,7, Mago 2,3, Lutador 1,5,
   Espectral 1,1, Invocador 0,8.
 - O relatório do robô agora escreve "ANDAR PUXADO" ao entrar em um, para separar os dois grupos.
+
+## Trecho 1 a 27 com os andares puxados (26/12, versão 1c063bf, só medição, nada mudado)
+- 66 partidas (sementes 7, 8 e 9, duas vezes): nenhuma queda nem travamento, experiência normal. Mortes por andar, sem mini chefes: 2 a 10 com 0,8;
+  11 a 26 com 0,2 (meta sugerida: 1). Do 11 ao 26 o herói morre em 15% dos andares.
+- **Puxados do trecho: 10, 15, 20 e 25. Quase não se sentem**: 0,2 por andar no 15, 20 e 25, igual aos outros. Nenhum injusto.
+- **Níveis testados do 11 ao 26** (33 partidas de cada, tabela EASE, andar:vida:dano):
+
+| Tabela | Mortes por andar | Puxados | Andares com morte | 1 golpe em 100 tira |
+| --- | --- | --- | --- | --- |
+| como está | 0,2 | 0,2 | 15% | 11% |
+| 13:1.15:1.55 26:1.2:1.7 | 0,4 | 0,5 | 22% | 21% |
+| 13:1.15:1.6 26:1.25:2.2 | 0,4 | 0,6 | 23% | 28% |
+| **13:1.2:1.9 26:1.35:2.7** | **0,7** | **0,9** | 31% | 32% |
+
+- **Proposta: a última**, com `{10, 1, 1}` antes e `{27, 1.2, 1.8}` depois, para emendar com o `{30, 1.15, 1.45}`. O pior golpe tirou 57% da vida, nenhum
+  mata de vida cheia. Sobe de 0,4 (11 a 16) para 1,0 (23 a 26). Destoam nela: Besteiro 1,6 e Invocador 0,1. Só golpe direto entrou nessa conta.
+- Estátua animada no 1º andar da masmorra tirou 31 de um herói com 25 de vida. É opcional, como no Shattered.
+- **Aplicada na branch dcbmz9** (commit 99f0b79, a mando do coordenador, sem publicar, sem ok do James) e conferida em mapas novos (33 partidas do 1 ao
+  32, sementes 10 a 12): nenhuma travou; 11 a 26 com 0,85 (erro 0,08), 28 a 31 com 0,87. Passagem sem salto: 1,1 no 26, 0,1 no 27 (chefe), 0,3 no
+  28, 1,3 no 29, 1,2 no 30, 1,0 no 31. Mini chefes de 0,0 a 0,3.
+- **Os puxados 15, 20 e 25 continuam sem se destacar**: 0,8, e os outros 0,9 (nos mapas antigos, 0,9 contra 0,6). Para o James sentir, falta mais força neles.
+- **Um golpe injusto em 8.308**: no 23, uma estátua animada tirou 106 em cada 100 da vida da Druida. Sugestão: a estátua não receber o aumento
+  de dano da tabela. O segundo pior golpe tirou 53%.
+- **Os dois pontos acima foram acertados** (commit 6e46462, sem publicar, sem ok do James): puxados com a força toda do 15 em diante (antes, do 28) e
+  estátua animada sem o aumento de dano da tabela, no jogo inteiro (o alívio continua valendo para ela).
+- Medido em mapas novos (66 partidas, sementes 13 a 18, nenhuma travou): puxados 15, 20 e 25 com 1,05 (erro 0,14), os outros com 0,61 (erro 0,05);
+  11 a 26 com 0,71 no total; 2 a 10 com 0,73. O 10 (0,5) segue igual aos vizinhos, de propósito leve.
+- Golpes diretos do 2 ao 26, 30 mil: nenhum tirou a vida inteira. Do 11 em diante o pior tirou 62% (Mímico Dourado, no 25); no 1º andar da masmorra,
+  76% (estátua). No 27 o Goo chega a 61%. Magia, gás e fogo não entram nessa conta.

@@ -41,7 +41,10 @@ public class Scaling {
 	 * Antes do primeiro ponto vale 1; depois do último vale o último. Vale para golpe, magia e chefes.
 	 */
 	private static final float[][] EASE = {
-		{27, 1.0f, 1.0f},
+		{10, 1.0f, 1.0f},
+		{13, 1.2f, 1.9f},
+		{26, 1.35f, 2.7f},
+		{27, 1.2f, 1.8f},
 		{30, 1.15f, 1.45f},
 		{52, 1.2f, 1.6f},
 		{54, 1.15f, 1.5f},
@@ -142,7 +145,11 @@ public class Scaling {
 
 	/** vida, dano e acerto/esquiva de um inimigo agora (andar e modo de dificuldade) */
 	public static float hp(Char ch)    { return enemy(ch) ? growth(HP) * easeHp() * Cheats.challengeFactor() : 1f; }
-	public static float damage(Char ch){ return enemy(ch) ? growth(DMG) * easeDamage() * Cheats.challengeFactor() : 1f; }
+	public static float damage(Char ch){ return enemy(ch) ? growth(DMG) * easeDamage(ch) * Cheats.challengeFactor() : 1f; }
+	/** a estátua animada bate com uma arma de verdade, já forte: fica com o alívio da tabela, mas não com o aumento (matava de um golpe no 23) */
+	private static float easeDamage(Char ch) {
+		return ch instanceof com.qsr.customspd.actors.mobs.Statue ? Math.min(1f, easeDamage()) : easeDamage();
+	}
 	public static float skill(Char ch) { return enemy(ch) ? growth(SKILL) : 1f; }
 	/** magia e explosão: não cresce por andar (ela já ignora a armadura do herói), mas acompanha o Difícil e o Pesadelo */
 	public static float magic(Char ch) { return enemy(ch) ? easeDamage() * Cheats.challengeFactor() : 1f; }

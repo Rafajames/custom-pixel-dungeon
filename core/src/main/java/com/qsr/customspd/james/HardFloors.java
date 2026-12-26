@@ -13,8 +13,8 @@ import java.util.List;
  */
 public class HardFloors {
 
-	/** o primeiro possível: antes disso o herói ainda é fraco. Do 28 em diante, a força toda */
-	private static final int FROM = 8, FULL = 28;
+	/** o primeiro possível: antes disso o herói ainda é fraco. Do 15 em diante, a força toda */
+	private static final int FROM = 8, FULL = 15;
 	private static final float HP = 0.12f, DMG = 0.25f, MOBS = 0.25f;
 
 	/** chefe, mini chefe ou cidade */
@@ -39,7 +39,7 @@ public class HardFloors {
 		return Dungeon.layout != null && at(Floors.number(Dungeon.levelName));
 	}
 
-	/** quanto da força o andar atual usa: 0 fora dos puxados, metade nos primeiros, 1 do 28 em diante */
+	/** quanto da força o andar atual usa: 0 fora dos puxados, um pouco mais da metade no 10, 1 do 15 em diante */
 	private static float part() {
 		if (!here()) return 0f;
 		return Math.min(1f, 0.5f + 0.5f * (Floors.number(Dungeon.levelName) - FROM) / (FULL - FROM));
