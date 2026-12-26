@@ -24,7 +24,7 @@ import com.watabou.utils.Random;
 
 import java.util.ArrayList;
 
-/** Mercador viajante: aparece a cada 10 andares com três itens raros. */
+/** Mercador viajante: aparece a cada 10 andares com três itens raros e sempre um Ankh. */
 public class Merchant extends NPC {
 
 	{
@@ -66,7 +66,7 @@ public class Merchant extends NPC {
 	public static Merchant resident(int tier) {
 		Merchant m = new Merchant();
 		m.tier = tier;
-		m.fill();
+		m.fill(true);
 		return m;
 	}
 
@@ -104,12 +104,14 @@ public class Merchant extends NPC {
 		Merchant m = new Merchant();
 		m.pos = best;
 		m.tier = tierFor(Floors.number(Dungeon.levelName));
-		m.fill();
+		m.fill(false);
 		level.mobs.add(m);
 		GLog.p(Tr.t("A traveling merchant is on this floor."));
 	}
 
-	private void fill() {
+	private void fill(boolean resident) {
+		//uma chance de reviver garantida em cada visita: 13 no caminho, mais as 5 lojas fixas
+		if (!resident) stock.add(new com.qsr.customspd.items.Ankh());
 		//equipamentos: melhores a cada faixa de andar
 		int plus = 2 + tier;
 		Generator.Category gear = Random.Int(2) == 0 ? Generator.Category.WEAPON : Generator.Category.ARMOR;
@@ -134,7 +136,7 @@ public class Merchant extends NPC {
 		pool.add(new com.qsr.customspd.items.potions.elixirs.ElixirOfMight());
 		pool.add(new com.qsr.customspd.items.scrolls.ScrollOfUpgrade().identify(false));
 		pool.add(new Arrows(10));
-		pool.add(new com.qsr.customspd.items.Ankh());
+		if (resident) pool.add(new com.qsr.customspd.items.Ankh()); //nos povoados continua na sorte
 		pool.add(new Slingshot());
 		//novo-item: mercador (não apague esta linha)
 		java.util.Collections.shuffle(pool, new java.util.Random(Random.Long()));
@@ -149,7 +151,7 @@ public class Merchant extends NPC {
 		if (item instanceof com.qsr.customspd.items.potions.elixirs.ElixirOfMight) return 450;
 		if (item instanceof com.qsr.customspd.items.scrolls.ScrollOfUpgrade) return 300; //era 600, com os 10 fragmentos que valem um pergaminho por 175 na mesma janela
 		if (item instanceof Arrows) return 15 * item.quantity();
-		if (item instanceof com.qsr.customspd.items.Ankh) return 750;
+		if (item instanceof com.qsr.customspd.items.Ankh) return here(Dungeon.levelName) ? 500 : 750; //no povoado o preço não sobe com a região
 		return Math.max(150, item.value() * 5);
 	}
 

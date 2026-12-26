@@ -1,5 +1,10 @@
 # Changelog
 
+## Mais chances de reviver
+
+- O mercador viajante agora sempre tem um Ankh, e mais barato (500 no começo, antes 750). Com as 5 lojas fixas, são 18 à venda ao longo do jogo.
+- Os Ankhs de reserva continuam valendo enquanto a sua mochila está caída. Antes, morrer de novo antes de pegá-la acabava a partida.
+
 ## Final do jogo sem muro
 
 - Os inimigos ficaram mais leves do andar 79 ao 95 e do 106 até o final, onde o jogo virava um muro. O 54 também começa um pouco mais suave.

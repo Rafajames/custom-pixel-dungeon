@@ -848,6 +848,11 @@ public class AutoTest {
 				mb.get("m");
 				m.interact(Dungeon.hero);
 				found = m.name().contains(com.qsr.customspd.messages.Tr.t(" (traveling merchant)"));
+				//sempre exatamente um Ankh à venda
+				int ankhs = 0;
+				for (com.watabou.utils.Bundlable i : mb.getBundle("m").getCollection("stock")) if (i instanceof com.qsr.customspd.items.Ankh) ankhs++;
+				for (com.watabou.utils.Bundlable i : mb.getBundle("m").getCollection("special")) if (i instanceof com.qsr.customspd.items.Ankh) ankhs++;
+				log((ankhs == 1 ? "OK" : "FALHA") + " mercador vende um Ankh " + name + " ankhs=" + ankhs);
 			}
 			log((found ? "OK" : "FALHA") + " mercador " + name);
 		}
@@ -921,6 +926,7 @@ public class AutoTest {
 				+ " inimigos=" + Dungeon.level.mobs.size() + mobs);
 		if (index == floors.size() - 1) {
 			items();
+			ankhs();
 			spectre();
 			falls();
 			talents();
@@ -1087,6 +1093,20 @@ public class AutoTest {
 				log("FALHA arma " + type.getSimpleName() + ": " + e);
 			}
 		}
+	}
+
+	/** Ankh de reserva continua valendo com a mochila caída, e volta ao normal quando ela é recuperada */
+	private static void ankhs() {
+		com.qsr.customspd.actors.hero.Hero hero = Dungeon.hero;
+		com.qsr.customspd.items.Ankh spare = new com.qsr.customspd.items.Ankh();
+		spare.collect();
+		com.qsr.customspd.windows.WndResurrect.keepSpares(hero);
+		com.qsr.customspd.actors.buffs.Buff.affect(hero, com.qsr.customspd.actors.buffs.LostInventory.class);
+		boolean kept = hero.belongings.getAllItems(com.qsr.customspd.items.Ankh.class).contains(spare);
+		com.qsr.customspd.actors.buffs.Buff.detach(hero, com.qsr.customspd.actors.buffs.LostInventory.class);
+		spare.keptThoughLostInvent = false;
+		spare.detach(hero.belongings.backpack);
+		log((kept ? "OK" : "FALHA") + " Ankh de reserva com a mochila caída");
 	}
 
 	/** confere a forma de espectro: sem dano, sem efeito ruim e sai da parede ao acabar */
