@@ -416,3 +416,19 @@
   A pasta tem os do 28 e do 53 (11 classes). O herói volta com tudo o que juntou; o andar é gerado de novo, com a semente da partida.
   Se a dificuldade antes do 28 mudar muito, é preciso guardar heróis novos.
 - Sorte entre mapas é grande: a Caçadora deu 1,1 numa rodada e 2,7 na outra. Não comparar personagens com menos de 8 partidas de cada.
+
+## Andares 53 a 105 com o herói guardado (26/12, junção 0f5f172, só medição, nada mudado)
+- Guerreiro, Mago, Ladino, Duelista e Clérigo, 40 partidas (sementes 51 a 58, 4 heróis guardados de cada, 2 mapas por herói). Nenhuma travou. Os
+  outros personagens estão na nota da branch 4u8iwn. Mortes por andar, erro entre parênteses:
+
+| Trecho | Total | Puxados | Chefes | Outros |
+| --- | --- | --- | --- | --- |
+| 53 ao 78 | 2,2 (0,1) | 3,6 (0,2) | 1,6 (0,2) | 1,9 (0,1) |
+| 79 ao 105 | 1,6 (0,2) | 2,8 (0,4) | 1,2 (0,2) | 1,3 (0,2) |
+
+- **O 79 ao 105 está mais fácil que o 53 ao 78**: a dificuldade cai onde devia subir. Os mais leves são o 79 ao 84 e o 91 ao 95 (perto de 1).
+- Total por personagem (53 ao 78, 79 ao 105): Clérigo 2,7 e 2,1; Ladino 2,7 e 1,5; Guerreiro 2,0 e 1,4; Mago 1,8 e 1,2; Duelista 1,7 e 1,6.
+  A Caçadora deu 3,0 e 2,6, mas não vale: o robô não melhorava o arco dela. Fica fora da tabela e será refeita pela conversa do 79 ao 105.
+- **A partida curta não serve**: começando no 53 com o herói montado (sementes 51 a 54, os mesmos cinco), deu 7,0 e 3,8 contra 2,0 e 1,7. O 53 ao 78
+  tinha sido acertado com partidas desde o 28, em que o herói já juntava coisas por 25 andares: exagera menos, perto de 25% nos andares comuns.
+- Limite: em 11% dos andares o robô ficou parado ou não achou o caminho e pulou para o próximo, o que esconde algumas mortes.
