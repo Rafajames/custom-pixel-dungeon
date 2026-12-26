@@ -95,7 +95,7 @@ public class Explorador {
 		int level = Math.round(com.qsr.customspd.james.Scaling.level(SECTION[0])), plus = Math.round(SECTION[0] * 0.14f);
 		String seed = System.getenv("JAMES_SEMENTE");
 		Dungeon.seed = 1000L * (seed == null || seed.isEmpty() ? 1 : Long.parseLong(seed)) + hero.heroClass.ordinal();
-		while (hero.lvl < level) hero.earnExp(hero.maxExp() - hero.exp, com.qsr.customspd.items.potions.PotionOfExperience.class);
+		while (hero.lvl < Math.min(level, Hero.MAX_LEVEL)) hero.earnExp(hero.maxExp() - hero.exp, com.qsr.customspd.items.potions.PotionOfExperience.class);
 		hero.STR = 10 + SECTION[0] / 9;
 		// quem luta de longe põe as melhorias no arco ou na besta; a Druida divide entre a foice e o estilingue
 		SpiritBow bow = hero.belongings.getItem(SpiritBow.class);
@@ -344,6 +344,7 @@ public class Explorador {
 			deathsFloor++;
 			if (firstDeath == 0) firstDeath = floorNumber;
 			Mob e = nearestEnemy(hero);
+			for (Mob m : new java.util.ArrayList<>(Dungeon.level.mobs)) if (m.properties().contains(Char.Property.BOSS)) event("chefe na morte " + deathsFloor + ": " + m.name() + " " + m.HP + "/" + m.HT + " distância " + Dungeon.level.distance(hero.pos, m.pos));
 			event("MORREU (nível " + hero.lvl + ", perto de " + (e == null ? "ninguém" : e.name()) + ", fazendo " + lastDoing + ", " + why(hero) + ")");
 			// morreu demais no mesmo andar: um jogador desistiria e seguiria em frente
 			if (deathsFloor >= 12) {
@@ -459,6 +460,8 @@ public class Explorador {
 		if (maintenance(hero)) return;
 
 		if (pylonTask(hero)) return;
+
+		if (yogTask(hero)) return;
 
 		if (enemy != null) {
 			lastDoing = "luta com " + enemy.name();
@@ -623,6 +626,74 @@ public class Explorador {
 			}
 		}
 		return best;
+	}
+
+	/**
+	 * Yog-Dzewa: com um punho vivo ele não sente dano, e o punho também não enquanto está a até 4 casas dele.
+	 * O jogador (o jogo avisa) recua, espera o punho sair de perto e bate nele longe; só volta ao Yog sem punho nenhum.
+	 */
+	private static boolean yogTask(Hero hero) {
+		com.qsr.customspd.actors.mobs.YogDzewa yog = null;
+		com.qsr.customspd.actors.mobs.YogFist fist = null;
+		Mob near = null;
+		for (Mob m : new java.util.ArrayList<>(Dungeon.level.mobs)) {
+			if (!m.isAlive() || m.alignment != Char.Alignment.ENEMY) continue;
+			if (m instanceof com.qsr.customspd.actors.mobs.YogDzewa) yog = (com.qsr.customspd.actors.mobs.YogDzewa) m;
+			else if (m instanceof com.qsr.customspd.actors.mobs.YogFist) fist = (com.qsr.customspd.actors.mobs.YogFist) m;
+			else if (m.invisible <= 0 && hero.fieldOfView != null && hero.fieldOfView[m.pos] && Dungeon.level.distance(hero.pos, m.pos) <= 2
+					&& (near == null || Dungeon.level.distance(hero.pos, m.pos) < Dungeon.level.distance(hero.pos, near.pos))) near = m;
+		}
+		if (yog == null) return false;
+		if (fist == null) {
+			// escuro: o Yog não aparece de longe, mas ele fica sempre no mesmo lugar
+			if (near != null || (hero.fieldOfView != null && hero.fieldOfView[yog.pos])) return false;
+			lastDoing = "procurar o Yog";
+			PathFinder.buildDistanceMap(hero.pos, known());
+			int side = -1;
+			for (int o : PathFinder.NEIGHBOURS8) {
+				int c = yog.pos + o;
+				if (PathFinder.distance[c] != Integer.MAX_VALUE && Actor.findChar(c) == null && (side < 0 || PathFinder.distance[c] < PathFinder.distance[side])) side = c;
+			}
+			if (side < 0) return false;
+			go(hero, side);
+			return true;
+		}
+		boolean seen = hero.fieldOfView != null && hero.fieldOfView[fist.pos];
+		boolean exposed = Dungeon.level.distance(fist.pos, yog.pos) > 4;
+		if (exposed && seen && (near == null || Dungeon.level.adjacent(hero.pos, fist.pos))) {
+			lastDoing = "luta com " + fist.name() + " longe do Yog";
+			fight(hero, fist);
+			return true;
+		}
+		if (Dungeon.level.distance(hero.pos, yog.pos) < 7 || (near == null && shot(fist, hero.pos))) {
+			PathFinder.buildDistanceMap(hero.pos, known());
+			int best = -1;
+			for (int c = 0; c < Dungeon.level.length(); c++) {
+				if (PathFinder.distance[c] == Integer.MAX_VALUE || PathFinder.distance[c] == 0 || Dungeon.level.distance(c, yog.pos) < 7 || shot(fist, c) || harmful(c) || Actor.findChar(c) != null) continue;
+				if (best < 0 || PathFinder.distance[c] < PathFinder.distance[best]) best = c;
+			}
+			if (best >= 0) {
+				if (++lures == 1) event("recuou para tirar o punho de perto do Yog");
+				lastDoing = "afastar o punho do Yog";
+				go(hero, best);
+				return true;
+			}
+		}
+		if (near != null) {
+			lastDoing = "luta com " + near.name();
+			fight(hero, near);
+			return true;
+		}
+		lastDoing = "esperar o punho sair de perto do Yog";
+		hero.rest(false);
+		return true;
+	}
+
+	private static int lures;
+
+	/** o punho atira de longe e, enquanto acerta, não sai de perto do Yog: o jogador espera atrás de uma parede ou coluna */
+	private static boolean shot(Mob fist, int cell) {
+		return new com.qsr.customspd.mechanics.Ballistica(fist.pos, cell, com.qsr.customspd.mechanics.Ballistica.MAGIC_BOLT).collisionPos == cell;
 	}
 
 	/** DM-300 carregado não sente dano: como avisa o jogo, o jogador larga dele e vai derrubar a torre acesa, pelos lados sem choque */

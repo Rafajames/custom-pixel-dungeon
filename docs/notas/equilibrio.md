@@ -202,3 +202,15 @@
 ## Junção dos três trechos (26/12, branch claude/project-thread-74nl7o, esperando o teste do jogo inteiro e o ok do James)
 - A branch tem os três ajustes, o conserto da queda nos andares de mini chefe, o conserto da animação e o robô rápido.
 - Medir um trecho aqui: `bash tools/jogar_lote.sh SAIDA 101-137 todas "7 8 9"`. James pediu o teste do jogo inteiro dividido em várias conversas.
+
+## Teste do 106 ao 137 e a luta do Yog (26/12, na mesma branch, esperando o ok do James)
+- 33 partidas em mapas novos (sementes 7, 8 e 9): nenhuma fechou nem travou, 5,0 mortes por andar (meta 5), 1 de 436 andares sem
+  experiência. Destoam: Espectral 0,4, Invocador 1,4, Clérigo 8,9 e Duelista 8,5.
+- **Yog (136)**: as fases usavam números fixos do Shattered (300 por fase, fase final com 100). Com 2511 de vida, a fase final começava com
+  1611. Agora são partes da vida total (`YogDzewa.share`), e ela começa com 251.
+- **O que mais pesava era o robô**, que batia no punho protegido. Agora ele leva o punho para mais de 4 casas do Yog, espera fora da mira e
+  acha o chefe no escuro. Lutas que começam no 136: 0 de 33 para 16 de 33 vitórias só com o robô, e 18 de 33 com as fases certas (essa
+  diferença pequena pode ser sorte). Vindo do 126 a pé, 7 de 22 (antes 0 de 33): ali o robô deixa ninhos de demônio vivos, e, como no
+  Shattered, cada ninho vivo troca uma larva do Yog por um demônio estripador, que é quem mais mata nessa luta. O chefe é vencível.
+- Outros chefes: só o **Rei dos Anões** (105) tem o mesmo defeito (50 fixo em `DwarfKing.damage`); fica com a conversa do 71 ao 100. Goo,
+  Tengu, DM-300, Guardiã e os chefes de `james/boss` já usam fração da vida.
