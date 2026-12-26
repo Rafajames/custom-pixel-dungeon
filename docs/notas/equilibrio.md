@@ -156,3 +156,19 @@
 - O freio dos inimigos só começa perto do andar 65; por isso o 53 ao 64 não mudou. A rodada de 25/12 (3,9 e 3,1) era uma partida só.
 - Nível no fim: 34 e 35. Itens por andar: 4,7 e 5,1. O Besteiro chegou ao 80 nas três partidas.
 - Resultados: branch `jogador-resultados`, `conferencias/antes_depois_51882555889`.
+
+## Trecho 71 a 100 (26/12, em branch, esperando a junção dos três trechos e o ok do James)
+- Tabela `EASE` do `Scaling.java` (andar, vida, dano dos inimigos): 71 a 78 em 0,90 e 0,80; 79 a 84 em 0,83 e 0,66; 85 a 90 em 0,76 e
+  0,54 (bruxos e elementais, o pedaço mais difícil); 91 em 0,82 e 0,65 até 100 em 0,84 e 0,68.
+- Mortes do robô por andar, com o robô consertado (antes: 30 partidas; depois: 22 partidas em outros mapas): 71 a 78 de 4,7 para 3,2
+  (meta 3); 79 a 100 de 7,2 para 4,3 (meta 4). A meta é sugestão do coordenador, James não confirmou número por número.
+- **DM-300 (78) não é forte demais**: o robô batia nele invulnerável, sem derrubar a torre. Ensinado, venceu 19 de 19. Em parte das
+  partidas o 78 é o Dragão das Profundezas (`Bosses.regionAlt`), mais duro para quem luta de perto.
+- **O robô agora** derruba a torre, sai das casas marcadas, procura o chefe que sumiu da vista, atira com arco, besta e estilingue e usa a
+  habilidade da Duelista. Medidas de antes de 26/12 exageram as mortes de Caçadora, Besteiro, Druida e Duelista.
+- **Duelista continua a que mais morre** no trecho (10 por andar; o segundo, o Clérigo, 7; Lutador e Espectral, menos de 1). Falta saber se
+  é o robô (só usa a habilidade do florete) ou se ela é fraca do 71 em diante.
+- Conserto do jogo: `MovieClip.updateAnimation` avisava o fim da animação duas vezes num quadro lento; a habilidade da Duelista batia de
+  novo no alvo anterior e podia fechar o jogo.
+- `jogador.yml` e `tools/alivio.py` deste branch são só para medir: não vão ao main. Resultados: `conferencias/regras_51961597379` e
+  `regras_51969366073` no branch `jogador-resultados`.
