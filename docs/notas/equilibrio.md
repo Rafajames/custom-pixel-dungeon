@@ -172,3 +172,18 @@
   novo no alvo anterior e podia fechar o jogo.
 - `jogador.yml` e `tools/alivio.py` deste branch são só para medir: não vão ao main. Resultados: `conferencias/regras_51961597379` e
   `regras_51969366073` no branch `jogador-resultados`.
+
+## Trecho 101 a 137 (26/12, em branch, esperando a junção dos três trechos e o ok do James)
+- Tabela `EASE` do `Scaling.java` (andar, vida, dano dos inimigos): do 100 em 0,84 e 0,68 até o 105 em 0,80 e 0,62; 106 a 113 em 0,55 e
+  0,36; 118 em 0,69 e 0,51, subindo até o 137 em 0,73 e 0,55. O degrau no 106 existe porque ali entram os inimigos da última região, bem
+  mais fortes de base, em cima do crescimento por andar.
+- Mortes do robô por andar, com o mesmo robô (antes: 22 partidas, sementes 1 e 2; depois: 33 partidas, sementes 3, 4 e 6): 101 a 104 de 7,4
+  para 3,9; 106 a 115 de 10,3 para 4,6; 116 a 125 de 10,1 para 4,7; 126 a 135 de 10,2 para 5,4. Meta sugerida pelo coordenador, que o James
+  não confirmou número por número: 4 e 5. O robô desiste do andar com 12 mortes, então o "antes" é ainda pior do que parece.
+- Experiência: nenhum andar comum com 5 ou mais mortos ficou sem experiência (0 de 541, sem contar quem já está no nível 50).
+- **Chefes**: 105 com 4,9 mortes (era 6,2). No 136 (Yog) o robô perde quase sempre (11,3), com qualquer alívio: nem com metade da vida e 30%
+  do dano saiu do lugar (8,4). Falta saber se é o robô, que não sabe a luta, ou se o chefe é duro demais.
+- **Personagens ainda longe um do outro** (106 a 135): Invocador 0,9, Espectral 1,8, Mago 2,4, Caçadora 2,8, Clérigo 3,8, Lutador 4,5,
+  Guerreiro 4,9, Besteiro 7,4, Ladino 7,9, Druida 8,3, Duelista 9,0. A tabela mexe no andar, não no personagem. São 3 partidas de cada.
+- O robô agora acende a tocha nos andares escuros (do 106 em diante morria para quem não via) e anda quando uma quina bloqueia o tiro.
+- `jogador.yml` e as ferramentas de lote vêm do branch kx4joj (robô rápido).
