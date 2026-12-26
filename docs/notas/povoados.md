@@ -30,6 +30,9 @@
 | Padeira | 3 carnes misteriosas | 1 comida e 1 Poção de Cura | Sim | Manter |
 | Velho Anselmo | Vencer o mini chefe dos esgotos | 1 anel | Sim | Manter |
 | Mestre Teobaldo | 2 pedras rúnicas | Runa de Teleporte | Sim | Manter |
+| Fazendeiro (nova) | 8 ratos | 3 sementes e 1 comida | Sim | **Feito** |
+| Pescador (nova) | Salvar Eila, a filha dele (andar 10) | 1 armadura rara | Sim | **Feito** |
+| Bran, o Caçador (nova) | 15 gnolls (do 13 em diante) | 1 Pergaminho de Melhoria | Sim | **Feito** |
 | Sacerdotisa (nova) | 3 velas: andares 8, 11 e 14 | 1 Ankh | Sim | **Feito** |
 | Sacerdotisa (amuleto falso) | Libertá-la com o pergaminho do andar 30 | era nada | Não pagava | **Feito:** 1 Ankh abençoado |
 | **Carn Dubh (depois do 27)** | | | | |
@@ -64,6 +67,7 @@ Missões de matar (James, 26/12: "mais específica, tipo um inimigo específico"
 
 ## Em andamento (26/12, James)
 - **Missões em cadeia:** uma por vez em cada vila, cada uma indica a próxima pessoa, todas opcionais, e mais delas na vila inicial.
-  Desenho à espera do ok dele, em `/mnt/project-files/reviver/cadeia_de_missoes.md`. Nada programado.
+  Programado em 26/12, em branch (`QuestLine`, desenho em `/mnt/project-files/reviver/cadeia_de_missoes.md`). As 3 da alquimista entram
+  quando `QuestLine.ALCHEMIST` virar true, na junção com a branch dela.
 - **Runa de Teleporte** (em branch): 300 turnos por carga (eram 60). Só com as 10 cargas ela abre o menu das vilas (`WndRuneTown`):
   ida sem volta, gasta as 10, não abre durante a luta com um chefe. Gastar todas foi escolha do Claude. Continua vindo do Mestre Teobaldo.

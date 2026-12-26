@@ -35,6 +35,10 @@ public class Candles {
 	/** conversa com a Sacerdotisa; true se a missão respondeu */
 	static boolean talk(final Hero hero) {
 		if (done(hero)) return false;
+		if (!taken(hero) && !QuestLine.open(hero, QuestLine.VILLAGE, QuestLine.CANDLES)) {
+			GameScene.show(new WndMessage(Tr.t(Story.PRIESTESS_INTRO) + "\n\n" + QuestLine.wait(hero, QuestLine.VILLAGE, QuestLine.CANDLES)));
+			return true;
+		}
 		if (!taken(hero)) {
 			GameScene.show(new WndOptions(Tr.t("Brígida, the Priestess"),
 					Tr.t(Story.PRIESTESS_INTRO) + "\n\n" + Tr.t("There is something else. Three sacred candles were stolen from this temple and taken down, to floors 8, 11 and 14. Bring them back and I will give you an ankh, which returns to life whoever carries it."),
@@ -46,7 +50,7 @@ public class Candles {
 			});
 		} else if (Towns.count(hero, Candle.class) >= FLOORS.length) {
 			complete(hero);
-			GameScene.show(new WndMessage(Tr.t("Brígida lights the three candles, and the temple glows again.\n\n\"Thank you. Take this ankh. If you fall down there, it will bring you back.\"")));
+			GameScene.show(new WndMessage(Tr.t("Brígida lights the three candles, and the temple glows again.\n\n\"Thank you. Take this ankh. If you fall down there, it will bring you back.\"") + QuestLine.next(hero, QuestLine.VILLAGE, QuestLine.CANDLES)));
 		} else {
 			GameScene.show(new WndMessage(Tr.t("Brígida: \"The candles are on floors 8, 11 and 14, always far from the stairs. You have %d of 3.\"", Towns.count(hero, Candle.class))));
 		}

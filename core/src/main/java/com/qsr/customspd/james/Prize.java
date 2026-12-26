@@ -32,6 +32,10 @@ public class Prize {
 			level = best.trueLevel();
 			best.giftLevel = level;
 		}
+		return finish(prize, level, grade);
+	}
+
+	private static Item finish(Item prize, int level, int grade) {
 		prize.upgrade(level);
 		prize.rarity = grade;
 		prize.giftLevel = prize.trueLevel();
@@ -39,6 +43,15 @@ public class Prize {
 		prize.cursed = false;
 		prize.identify(false);
 		return prize;
+	}
+
+	/** armadura de malha com o grau pedido e o nível da que o herói veste (mínimo +1) */
+	public static Item armor(Hero hero, int grade) {
+		Item prize = new com.qsr.customspd.items.armor.MailArmor();
+		Item worn = hero.belongings.armor;
+		int level = 1;
+		if (worn != null && worn.trueLevel() >= level) level = worn.giftLevel = worn.trueLevel();
+		return finish(prize, level, grade);
 	}
 
 	private static Item pick(Hero hero, int grade) {

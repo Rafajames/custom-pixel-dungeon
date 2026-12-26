@@ -10,6 +10,8 @@
 - Prêmios melhores em outras missões: Eithne paga uma Poção de Força, Lorcan uma varinha +3, Scáthach um anel +4 e o Irmão Cadoc 1 Pergaminho de Melhoria. Lady Fionnuala agora pede 1500 de ouro.
 - Armas de recompensa: Morag paga uma arma rara, Ysolde uma épica e o Rei Conaire uma lendária, no lugar dos Pergaminhos de Melhoria. Elas combinam com o seu personagem e chegam com o mesmo nível da sua melhor arma.
 - As missões de matar dos povoados pedem um inimigo específico: 20 esqueletos (Morag), 15 gnolls brutos (Lorcan), 20 monges anões (Capitão Cathal) e 25 súcubos (Scáthach). O registro do jogo conta cada um.
+- Missões em fila: em cada vila há uma por vez. Quem você ajuda indica a próxima pessoa, e nenhuma é obrigatória.
+- Três missões novas na vila inicial: o Fazendeiro (8 ratos), o Pescador (salvar a filha dele, Eila) e Bran, o Caçador (15 gnolls).
 - Runa de Teleporte: cada carga demora 300 turnos para voltar (eram 60). Cheia, com 10 cargas, ela também leva a uma vila já aberta, só de ida, e gasta todas.
 - Os Ankhs de reserva continuam valendo enquanto a sua mochila está caída. Antes, morrer de novo antes de pegá-la acabava a partida.
 

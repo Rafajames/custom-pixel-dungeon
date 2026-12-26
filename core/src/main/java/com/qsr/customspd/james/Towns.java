@@ -310,6 +310,11 @@ public class Towns {
 			GameScene.show(new WndMessage(label() + ": " + text));
 		}
 
+		private void deliver(Hero hero, Log log, Quest q) {
+			Towns.complete(hero, log, q);
+			say(Tr.t(q.thanks) + QuestLine.next(hero, folk().town, q.id));
+		}
+
 		public void talk(final Hero hero) {
 			//o Taverneiro de Camulodun guarda a missão do Pergaminho dos Três Mestres
 			if (folk().town == 3 && folk().slot == '4' && Masters.talk(hero, label())) return;
@@ -319,17 +324,22 @@ public class Towns {
 				say(Random.element(lines()));
 				return;
 			}
+			final int town = folk().town;
 			if ((log.taken & (1 << q.id)) == 0) {
+				if (!QuestLine.open(hero, town, q.id)) {
+					say(Random.element(lines()) + "\n\n" + QuestLine.wait(hero, town, q.id));
+					return;
+				}
 				GameScene.show(new WndOptions(label(), Tr.t(q.ask), Tr.t("Accept quest"), Tr.t("Not now")) {
 					@Override protected void onSelect(int index) {
 						if (index != 0) return;
 						log.taken |= 1 << q.id;
 						GLog.p(Tr.t("Quest accepted."));
+						if (Towns.ready(hero, log, q)) deliver(hero, log, q); //já tinha o que foi pedido
 					}
 				});
 			} else if (Towns.ready(hero, log, q)) {
-				Towns.complete(hero, log, q);
-				say(Tr.t(q.thanks));
+				deliver(hero, log, q);
 			} else {
 				say(Tr.t("Not yet. ") + Towns.progress(hero, log, q) + "\n\n" + Tr.t(q.ask));
 			}
@@ -400,17 +410,13 @@ public class Towns {
 	public static int firstFloor(Quest q) {
 		int region = 0;
 		for (Folk f : FOLK) if (f.quest == q) region = f.town;
-		java.util.List<String> path = Floors.path();
-		int last = Math.min(path.size(), Regions.BOSS[region]);
-		for (int n = Regions.BOSS[region - 1] + 1; n < last; n++) {
-			if (Dungeon.layout.getDungeon().get(path.get(n - 1)).getBestiary().contains(q.item.getSimpleName())) return n;
-		}
-		return 0;
+		return QuestLine.firstFloor(q.item, Regions.BOSS[region - 1] + 1, Regions.BOSS[region]);
 	}
 
 	/** um inimigo caiu (ou virou aliado): conta nas missões aceitas que pedem esse tipo, com as variantes dele */
 	public static void slain(Mob mob) {
 		if (Dungeon.hero == null) return;
+		QuestLine.slain(mob);
 		Log log = Dungeon.hero.buff(Log.class);
 		if (log == null || (log.taken & ~log.done) == 0) return;
 		for (Folk f : FOLK) {
@@ -418,9 +424,7 @@ public class Towns {
 			if (q == null || q.kind != KILL || (log.taken & (1 << q.id)) == 0 || (log.done & (1 << q.id)) != 0) continue;
 			//mapa de mod sem esse inimigo: vale qualquer um, para a missão nunca ficar impossível
 			if (log.kills[q.id] >= q.amount || (!q.item.isInstance(mob) && firstFloor(q) > 0)) continue;
-			int n = ++log.kills[q.id];
-			if (n == q.amount) GLog.p(Tr.t("Quest ready! Go back to %s.", Tr.t(f.name)));
-			else GLog.i(Tr.t("%1$s's quest: %2$d of %3$d.", Tr.t(f.name), n, q.amount));
+			QuestLine.tell(Tr.t(f.name), ++log.kills[q.id], q.amount);
 		}
 	}
 

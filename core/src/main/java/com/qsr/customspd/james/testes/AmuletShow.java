@@ -65,7 +65,7 @@ public class AmuletShow {
 		dir = d;
 		started = true;
 		Game.fixedStep = 1 / 30f;
-		if (step > 10) {
+		if (step > 11) {
 			Game.fixedStep = 0;
 			AutoTest.log("OK previa amuleto falso");
 			AutoTest.finish();
@@ -145,6 +145,7 @@ public class AmuletShow {
 						hero.sprite.place(hero.pos);
 						Dungeon.observe();
 						look(b.pos);
+						com.qsr.customspd.james.Ending.state(hero).questsDone |= ~(1 << com.qsr.customspd.james.QuestLine.CANDLES) & 0x1FFF & ~2; //chegou a vez dela na fila
 						if (step == 7) new Candles.Candle().quantity(2).collect();
 						b.interact(hero);
 					}
@@ -207,6 +208,22 @@ public class AmuletShow {
 						AutoTest.log((r != null && r.charges() == 0 ? "OK" : "FALHA") + " runa levou à vila e ficou sem carga");
 						next();
 					}
+					break;
+				case 11: //fila de missões: quem espera a vez, e quem paga indica o próximo
+					com.qsr.customspd.james.Ending.State line = com.qsr.customspd.james.Ending.state(hero);
+					if (frame == 20) {
+						closeAll();
+						line.questsDone = line.questsTaken = 0;
+						for (Mob m : Dungeon.level.mobs) if (m instanceof com.qsr.customspd.james.Villager.Farmer) m.interact(hero);
+					}
+					if (frame == 40) shot("fila_1_espera");
+					if (frame == 42) {
+						closeAll();
+						new com.qsr.customspd.james.HammerQuest.Hammer().collect();
+						com.qsr.customspd.james.HammerQuest.reward(hero, 0);
+					}
+					if (frame == 62) shot("fila_2_indica");
+					if (frame == 64) next();
 					break;
 				case 8: //armas de recompensa das missões (Morag, Ysolde e o Rei)
 					int grade = frame / 30;

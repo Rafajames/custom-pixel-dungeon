@@ -50,6 +50,7 @@ import com.qsr.customspd.james.Staves;
 import com.qsr.customspd.james.StormArmor;
 import com.qsr.customspd.james.Story;
 import com.qsr.customspd.james.TeleportRune;
+import com.qsr.customspd.james.QuestLine;
 import com.qsr.customspd.james.Towns;
 import com.qsr.customspd.james.TransmutationRecipe;
 import com.qsr.customspd.james.VampireArmor;
@@ -2190,7 +2191,71 @@ public class AutoTest {
 		} catch (Throwable e) {
 			log("FALHA missoes: " + e);
 		}
+		fila();
 		mestres();
+	}
+
+	/** fila de missões: uma por vez em cada vila, na ordem, e as três novas da vila inicial pagam */
+	private static void fila() {
+		Hero hero = Dungeon.hero;
+		Ending.State s = Ending.state(hero);
+		Towns.Log log = Towns.log(hero);
+		int taken = s.questsTaken, done = s.questsDone, rescued = s.rescued, logDone = log.done;
+		int[] kills = log.kills.clone();
+		try {
+			boolean ok = true;
+			StringBuilder order = new StringBuilder();
+			for (int town = 0; town < Towns.KEYS.length; town++) {
+				s.questsDone = log.done = 0;
+				int steps = 0;
+				for (int id; (id = QuestLine.current(hero, town)) >= 0 && steps < 20; steps++) {
+					//só a da vez está aberta
+					int open = 0;
+					for (int other = 0; other < 14; other++) if (QuestLine.open(hero, town, other) && !QuestLine.done(hero, town, other)) open++;
+					ok &= open == 1 && !QuestLine.giver(town, id).isEmpty();
+					order.append(QuestLine.giver(town, id)).append(" > ");
+					if (town == 0) s.questsDone |= 1 << id; else log.done |= 1 << id;
+				}
+				int quests = 0;
+				for (Towns.Folk f : Towns.FOLK) if (f.town == town && f.quest != null) quests++;
+				ok &= steps == (town == 0 ? (QuestLine.ALCHEMIST ? 12 : 9) : quests);
+				order.append("fim; ");
+			}
+			log("fila das missões: " + order);
+			//as novas: contam o inimigo certo, fecham no número e pagam
+			s.questsDone = 0;
+			s.questsTaken = 1 << QuestLine.FARMER | 1 << QuestLine.HUNTER;
+			log.kills = new int[32];
+			for (int i = 0; i < QuestLine.RATS; i++) {
+				ok &= !Villager.ready(hero, s, QuestLine.FARMER);
+				Towns.slain(new com.qsr.customspd.actors.mobs.Rat());
+			}
+			for (int i = 0; i < QuestLine.GNOLLS; i++) {
+				ok &= !Villager.ready(hero, s, QuestLine.HUNTER);
+				Towns.slain(new com.qsr.customspd.actors.mobs.Gnoll());
+			}
+			ok &= Villager.ready(hero, s, QuestLine.FARMER) && Villager.ready(hero, s, QuestLine.HUNTER);
+			s.rescued = 0;
+			ok &= !Villager.ready(hero, s, QuestLine.FISHER);
+			s.rescued = 1;
+			ok &= Villager.ready(hero, s, QuestLine.FISHER);
+			for (int q : new int[]{QuestLine.FARMER, QuestLine.FISHER, QuestLine.HUNTER}) {
+				Villager.complete(hero, s, q);
+				ok &= QuestLine.done(hero, 0, q);
+			}
+			int first = QuestLine.firstFloor(com.qsr.customspd.actors.mobs.Rat.class, 2, 27), second = QuestLine.firstFloor(com.qsr.customspd.actors.mobs.Gnoll.class, 2, 27);
+			ok &= first == 2 && second == 13;
+			Item gift = com.qsr.customspd.james.Prize.armor(hero, 1);
+			ok &= gift.rarity == 1 && gift.trueLevel() >= 1 && com.qsr.customspd.james.SalvageBench.value(gift) <= 4;
+			log((ok ? "OK" : "FALHA") + " fila de missões (ratos do " + first + ", gnolls do " + second + ", " + gift.title() + ")");
+		} catch (Throwable e) {
+			log("FALHA fila de missões: " + e);
+		}
+		s.questsTaken = taken;
+		s.questsDone = done;
+		s.rescued = rescued;
+		log.done = logDone;
+		log.kills = kills;
 	}
 
 	/** Pergaminho dos Três Mestres: 3 partes viram o pergaminho, e os 3 pontos passam do teto de 50 */

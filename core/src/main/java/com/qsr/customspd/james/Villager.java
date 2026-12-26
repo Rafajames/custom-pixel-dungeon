@@ -35,7 +35,7 @@ public abstract class Villager extends NPC {
 	public abstract String[] lines();
 	/** quantas casas se afasta; 0 fica parado */
 	abstract int range();
-	/** 0 sem missão, 1 ferreiro, 2 padeira, 3 velho, 6 runista */
+	/** 0 sem missão; os outros números estão em QuestLine */
 	public int quest() { return 0; }
 
 	@Override public String name() { return label(); }
@@ -110,28 +110,50 @@ public abstract class Villager extends NPC {
 			say(Random.element(lines()));
 			return;
 		}
+		//o Grande Cajado (4) é só do Mago e fica fora da fila
+		if ((state.questsTaken & (1 << q)) == 0 && q != 4 && !QuestLine.open(hero, QuestLine.VILLAGE, q)) {
+			say(Random.element(lines()) + "\n\n" + QuestLine.wait(hero, QuestLine.VILLAGE, q));
+			return;
+		}
 		if (q == 6) {
 			runistTalk(hero, state);
 			return;
 		}
-		final String ask = q == 1 ? Tr.t("Bring me 10 fragments and I'll pay you with a Sharpening Rune: your weapon's weakest blow becomes half of the strongest.")
-				: q == 4 ? Tr.t("Your staff is too small for a mage of your level. Bring me 20 fragments and an Arcane Core, carried by a mini-boss in the caves, and I'll forge the Great Arcane Staff. Your wand stays inside it.")
-				: q == 2 ? Tr.t("Bring me 3 mystery meats and I'll pay you with food and a potion of healing.")
-				: Tr.t("Defeat the mini-boss of the first region (the sewers) and I'll give you a ring.");
+		final String ask = ask(q);
 		if ((state.questsTaken & (1 << q)) == 0) {
 			GameScene.show(new WndOptions(label(), ask, Tr.t("Accept quest"), Tr.t("Not now")) {
 				@Override protected void onSelect(int index) {
 					if (index == 0) {
 						state.questsTaken |= 1 << q;
 						GLog.p(Tr.t("Quest accepted."));
+						if (ready(hero, state, q)) deliver(hero, state, q); //já tinha o que foi pedido
 					}
 				}
 			});
 		} else if (ready(hero, state, q)) {
-			complete(hero, state, q);
-			say(Tr.t("Thank you so much! Here is your reward."));
+			deliver(hero, state, q);
 		} else {
-			say(Tr.t("Not yet. ") + ask);
+			String progress = q == QuestLine.FARMER || q == QuestLine.HUNTER
+					? Tr.t("Enemies defeated: ") + QuestLine.kills(hero, q) + Tr.t(" of ") + (q == QuestLine.FARMER ? QuestLine.RATS : QuestLine.GNOLLS) + ".\n\n" : "";
+			say(Tr.t("Not yet. ") + progress + ask);
+		}
+	}
+
+	private void deliver(Hero hero, Ending.State state, int q) {
+		complete(hero, state, q);
+		say(q == QuestLine.FISHER ? Tr.t("My girl is home! This armor was my father's. It will serve you better down there.") + QuestLine.next(hero, QuestLine.VILLAGE, q)
+				: Tr.t("Thank you so much! Here is your reward.") + (q == 4 ? "" : QuestLine.next(hero, QuestLine.VILLAGE, q)));
+	}
+
+	private static String ask(int q) {
+		switch (q) {
+			case 1: return Tr.t("Bring me 10 fragments and I'll pay you with a Sharpening Rune: your weapon's weakest blow becomes half of the strongest.");
+			case 2: return Tr.t("Bring me 3 mystery meats and I'll pay you with food and a potion of healing.");
+			case 4: return Tr.t("Your staff is too small for a mage of your level. Bring me 20 fragments and an Arcane Core, carried by a mini-boss in the caves, and I'll forge the Great Arcane Staff. Your wand stays inside it.");
+			case QuestLine.FARMER: return Tr.t("Rats come up from the dungeon and eat everything I plant. Defeat 8 rats, on the first floors, and I'll give you 3 seeds and something to eat.");
+			case QuestLine.FISHER: return Tr.t("My daughter Eila went down into the dungeon and never came back. They heard her voice on floor 10. Bring her home and I'll give you a Rare armor.");
+			case QuestLine.HUNTER: return Tr.t("The gnolls are getting bolder. Defeat 15 gnolls, from floor 13 down, and I'll give you a Scroll of Upgrade I have been keeping.");
+			default: return Tr.t("Defeat the mini-boss of the first region (the sewers) and I'll give you a ring.");
 		}
 	}
 
@@ -150,7 +172,7 @@ public abstract class Villager extends NPC {
 			});
 		} else if (ready(hero, state, 6)) {
 			complete(hero, state, 6);
-			say(Tr.t("Good stones! Take the rune, and don't come complaining later. When things get rough down there, all it can do is bring you back here... Wait. Why are you smiling?"));
+			say(Tr.t("Good stones! Take the rune, and don't come complaining later. When things get rough down there, all it can do is bring you back here... Wait. Why are you smiling?") + QuestLine.next(hero, QuestLine.VILLAGE, 6));
 		} else {
 			say(Tr.t("Not yet? Runestones, two of them, any kind. They glow on the dungeon floor, you can't miss them."));
 		}
@@ -203,6 +225,9 @@ public abstract class Villager extends NPC {
 		if (q == 2) return count(hero, MysteryMeat.class) >= 3;
 		if (q == 6) return runestones(hero) >= 2;
 		if (q == 4) return count(hero, Fragments.class) >= 20 && count(hero, ArcaneCore.class) >= 1 && staffOf(hero) != null;
+		if (q == QuestLine.FARMER) return QuestLine.kills(hero, q) >= QuestLine.RATS;
+		if (q == QuestLine.HUNTER) return QuestLine.kills(hero, q) >= QuestLine.GNOLLS;
+		if (q == QuestLine.FISHER) return Story.rescued(Story.EILA);
 		return (state.miniBosses & Ending.FIRST_BOSS_DEAD) != 0;
 	}
 
@@ -229,6 +254,13 @@ public abstract class Villager extends NPC {
 			take(hero, MysteryMeat.class, 3);
 			give(hero, new Pasty());
 			give(hero, new PotionOfHealing().identify(false));
+		} else if (q == QuestLine.FARMER) {
+			for (int i = 0; i < 3; i++) give(hero, Generator.randomUsingDefaults(Generator.Category.SEED));
+			give(hero, new com.qsr.customspd.items.food.Food());
+		} else if (q == QuestLine.FISHER) {
+			give(hero, Prize.armor(hero, Prize.RARE));
+		} else if (q == QuestLine.HUNTER) {
+			give(hero, new com.qsr.customspd.items.scrolls.ScrollOfUpgrade().identify(false));
 		} else {
 			Item ring = Generator.randomUsingDefaults(Generator.Category.RING);
 			ring.cursed = false;
@@ -330,7 +362,8 @@ public abstract class Villager extends NPC {
 
 	public static class Man extends Villager {
 		{ spriteClass = VillagerSprite.Man.class; }
-		@Override String label() { return Tr.t("Villager"); }
+		@Override String label() { return Tr.t("Bran, the Hunter"); }
+		@Override public int quest() { return QuestLine.HUNTER; }
 		@Override int range() { return 3; }
 		@Override public String[] lines() { return new String[]{Tr.t("They say the ground on some floors is pure ice."), Tr.t("When the ceiling cracks down there, run.")}; }
 	}
@@ -359,6 +392,7 @@ public abstract class Villager extends NPC {
 	public static class Fisher extends Villager {
 		{ spriteClass = VillagerSprite.Fisher.class; properties.add(Property.IMMOVABLE); }
 		@Override String label() { return Tr.t("Fisherman"); }
+		@Override public int quest() { return QuestLine.FISHER; }
 		@Override int range() { return 0; }
 		@Override public String[] lines() { return new String[]{Tr.t("The river froze today."), Tr.t("Patience catches more fish than strength.")}; }
 	}
@@ -366,6 +400,7 @@ public abstract class Villager extends NPC {
 	public static class Farmer extends Villager {
 		{ spriteClass = VillagerSprite.Farmer.class; }
 		@Override String label() { return Tr.t("Farmer"); }
+		@Override public int quest() { return QuestLine.FARMER; }
 		@Override int range() { return 2; }
 		@Override public String[] lines() { return new String[]{Tr.t("In this cold, all I plant is hope."), Tr.t("Take seeds. They save lives.")}; }
 	}
