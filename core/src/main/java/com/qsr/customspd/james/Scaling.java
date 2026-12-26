@@ -41,8 +41,8 @@ public class Scaling {
 	 */
 	private static final float[][] EASE = {
 		{52, 1.0f, 1.0f},
-		{54, 1.0f, 1.0f},
-		{70, 1.0f, 1.0f},
+		{54, 0.92f, 0.84f},
+		{70, 0.84f, 0.68f},
 		{71, 1.0f, 1.0f},
 	};
 
