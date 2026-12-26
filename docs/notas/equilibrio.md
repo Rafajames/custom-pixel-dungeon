@@ -157,6 +157,17 @@
 - Nível no fim: 34 e 35. Itens por andar: 4,7 e 5,1. O Besteiro chegou ao 80 nas três partidas.
 - Resultados: branch `jogador-resultados`, `conferencias/antes_depois_51882555889`.
 
+## Ajuste do andar 53 ao 70 (26/12, no branch, ainda não publicado)
+- Pedido do James: melhorar a dificuldade por trechos, uma conversa por trecho (50 ao 70, 71 ao 100, 101 ao 137). Meta sugerida,
+  que ele não confirmou número por número: 2 mortes do robô por andar até o 52 e 3 do 53 em diante, sem contar chefes.
+- Tabela `EASE` no `Scaling.java` (andar, vida, dano): {52, 1, 1}, {54, .96, .92}, {70, .91, .82}. Emenda com o 71 ao 100, que
+  começa em {71, .90, .80}.
+- Medido com o robô que atira (10 personagens, 3 mapas): 3,8 mortes por andar e, com o ajuste, 3,0. Um alívio com o dobro da força
+  deu 2,8. O ajuste medido terminava em {70, .92, .84}; os números finais são um fio mais leves, para emendar com o 71.
+- Continuam acima da meta: Druida 5,3, Duelista perto de 5, Clérigo e Caçadora 4,7. Espectral, Invocador e Lutador ficam abaixo de 1.
+- Medições anteriores com arco, besta e estilingue exageram as mortes: até 26/12 o robô não atirava.
+- `MovieClip.java`: quadro lento contava o fim do golpe duas vezes e fechava o jogo com a Duelista (9 partidas de 9; com o conserto, 0 de 3).
+
 ## Trecho 71 a 100 (26/12, em branch, esperando a junção dos três trechos e o ok do James)
 - Tabela `EASE` do `Scaling.java` (andar, vida, dano dos inimigos): 71 a 78 em 0,90 e 0,80; 79 a 84 em 0,83 e 0,66; 85 a 90 em 0,76 e
   0,54 (bruxos e elementais, o pedaço mais difícil); 91 em 0,82 e 0,65 até 100 em 0,84 e 0,68.
@@ -187,3 +198,7 @@
   Guerreiro 4,9, Besteiro 7,4, Ladino 7,9, Druida 8,3, Duelista 9,0. A tabela mexe no andar, não no personagem. São 3 partidas de cada.
 - O robô agora acende a tocha nos andares escuros (do 106 em diante morria para quem não via) e anda quando uma quina bloqueia o tiro.
 - `jogador.yml` e as ferramentas de lote vêm do branch kx4joj (robô rápido).
+
+## Junção dos três trechos (26/12, branch claude/project-thread-74nl7o, esperando o teste do jogo inteiro e o ok do James)
+- A branch tem os três ajustes, o conserto da queda nos andares de mini chefe, o conserto da animação e o robô rápido.
+- Medir um trecho aqui: `bash tools/jogar_lote.sh SAIDA 101-137 todas "7 8 9"`. James pediu o teste do jogo inteiro dividido em várias conversas.
