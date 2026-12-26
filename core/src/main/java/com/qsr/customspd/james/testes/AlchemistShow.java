@@ -90,6 +90,7 @@ public class AlchemistShow {
 				Camera.main.zoom(z);
 				Camera.main.snapTo(px, py);
 			}
+			if (frame == 20) AutoTest.log(com.qsr.customspd.james.Alquimista.selfTest(Dungeon.hero));
 			if (frame == 40) capture(dir + "/alquimista_cena.png");
 			if (frame == 42) {
 				AutoTest.log("OK alchemist preview");

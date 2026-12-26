@@ -103,6 +103,7 @@ Notas: [itens-ferreiro.md](itens-ferreiro.md), [equilibrio.md](equilibrio.md).
 | `WndRuneTown` | Runa cheia (10 cargas): menu das vilas abertas, só de ida |
 | `TransmutationRecipe` | Receita do Pergaminho da Transmutação |
 | `Comidas` | Comidas do Shattered e frutas |
+| `Alquimista` | A alquimista da vila inicial: 3 missões na fila (frutas, poções, ouro) e o teste automático dela |
 | `Bebidas` | Bebidas da alquimista (milkshake, vitamina, café, chá) e o efeito curto de cada uma |
 | `Festas` | Datas das festas |
 | `Merchant` | Mercador viajante |

@@ -27,7 +27,7 @@ public class QuestLine {
 			ALCHEMIST_1 = 9, ALCHEMIST_2 = 10, ALCHEMIST_3 = 11, FISHER = 12, HUNTER = 13;
 
 	/** a alquimista já mora na vila? Sem ela, a fila pula as três missões dela */
-	public static final boolean ALCHEMIST = false;
+	public static final boolean ALCHEMIST = true;
 
 	/** ordem das missões em cada vila */
 	private static final int[][] ORDER = {
