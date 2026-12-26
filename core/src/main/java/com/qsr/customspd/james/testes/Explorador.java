@@ -1437,6 +1437,12 @@ public class Explorador {
 				return false;
 			}
 		}
+		// andar escuro (salões do final): acende uma tocha, como qualquer jogador; sem ela só enxerga de 2 a 5 casas
+		if (Dungeon.level.viewDistance < com.qsr.customspd.actors.buffs.Light.DISTANCE && hero.buff(com.qsr.customspd.actors.buffs.Light.class) == null) {
+			for (Item it : bag) {
+				if (it instanceof com.qsr.customspd.items.Torch && use(hero, it, com.qsr.customspd.items.Torch.AC_LIGHT, "acendeu uma tocha")) return true;
+			}
+		}
 		// comer
 		Hunger hunger = hero.buff(Hunger.class);
 		if (hunger != null && hunger.hunger() >= Hunger.HUNGRY) {
@@ -1565,7 +1571,9 @@ public class Explorador {
 			}
 		}
 		if (duelistAbility(hero, enemy, d)) return;
-		if (d > 1) {
+		// quina no caminho: o tiro nem sai do lugar, então anda até o inimigo em vez de ficar parado
+		boolean clear = new com.qsr.customspd.mechanics.Ballistica(hero.pos, enemy.pos, com.qsr.customspd.mechanics.Ballistica.PROJECTILE).collisionPos != hero.pos;
+		if (d > 1 && clear) {
 			// varinhas
 			for (Item it : items(hero)) {
 				if (it instanceof Wand && ((Wand) it).curCharges > 0 && zap((Wand) it, hero, enemy.pos)) return;
