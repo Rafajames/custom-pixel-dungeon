@@ -8,6 +8,10 @@ import com.qsr.customspd.actors.mobs.npcs.NPC;
 import com.qsr.customspd.items.Generator;
 import com.qsr.customspd.items.Gold;
 import com.qsr.customspd.items.Item;
+import com.qsr.customspd.items.potions.PotionOfHealing;
+import com.qsr.customspd.items.stones.StoneOfBlink;
+import com.qsr.customspd.items.weapon.missiles.darts.Dart;
+import com.qsr.customspd.items.wands.Wand;
 import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.scenes.GameScene;
 import com.qsr.customspd.sprites.ShopkeeperSprite;
@@ -18,14 +22,17 @@ import com.watabou.noosa.Game;
 import com.watabou.utils.Bundlable;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.Callback;
+import com.watabou.utils.Random;
 
 import java.util.ArrayList;
 
 /**
- * Avaliador (proposta de 26/12, pedido do James): uma loja na vila que identifica itens, compra e vende.
- * Preços próprios, diferentes do ferreiro e do comerciante: compra por 1,25 vez o valor e vende por 3 vezes
- * (com o aumento da região). Assim quem compra aqui e vende de volta perde ouro.
- * Só compra e vende itens já identificados. Avaliar custa ouro (proposta; fragmentos entram depois).
+ * Avaliador (pedido do James, 26/12): loja na vila que compra e vende itens com preços próprios.
+ * Compra por 1,25 vez o valor e vende por 3 vezes (com o aumento da região).
+ * Avaliação em duas etapas:
+ * - 1ª (50 ouro): mostra o item e o nível, nunca o grau. Se houver uma opção oculta, avisa.
+ * - 2ª (150 ouro): descobre o grau dos raros ou acima (80%). Às vezes não acha nada: aí dá um brinde.
+ * O aviso é igual para item raro e comum (comum às vezes dá alarme falso), para não entregar a resposta.
  */
 public class Appraiser extends NPC {
 
@@ -44,12 +51,20 @@ public class Appraiser extends NPC {
 		return WndShop.scale(item.value() * 3);
 	}
 
-	/** quanto custa avaliar um item (ouro, com o aumento da região) */
+	/** 1ª avaliação (ouro, com o aumento da região) */
 	public static int appraisalCost() {
 		return WndShop.scale(50);
 	}
 
+	/** 2ª avaliação, a que descobre o grau */
+	public static int deepCost() {
+		return WndShop.scale(150);
+	}
+
 	private ArrayList<Item> stock = new ArrayList<>();
+
+	/** itens à venda (a prévia mostra a janela da loja) */
+	public ArrayList<Item> stockList() { return stock; }
 
 	/** o avaliador de um andar: três equipamentos já identificados à venda */
 	public static Appraiser resident() {
@@ -64,8 +79,57 @@ public class Appraiser extends NPC {
 		return a;
 	}
 
-	/** itens à venda (a prévia mostra a janela da loja) */
-	public ArrayList<Item> stockList() { return stock; }
+	/** 1ª avaliação: mostra o tipo e o nível, nunca o grau. Devolve true se há opção oculta (avisa). */
+	public static boolean firstAppraisal(Item item) {
+		if (item instanceof Wand) ((Wand) item).curChargeKnown = true;
+		item.levelKnown = true;
+		item.cursedKnown = true;
+		//raro ou acima sempre tem; comum às vezes dá alarme falso (sorteado uma vez por item)
+		if (item.hint < 0) item.hint = (item.rarity >= 1 || Random.Int(4) == 0) ? 1 : 0;
+		return item.hint == 1;
+	}
+
+	/** 2ª avaliação: revela o grau só dos raros ou acima (80%); senão, um brinde. Devolve true se revelou. */
+	public static boolean deepAppraisal(Item item, Hero hero) {
+		boolean revealed = item.rarity >= 1 && Random.Int(5) != 0;
+		item.hint = 2;
+		if (revealed) item.gradeKnown = true;
+		else reward(hero);
+		return revealed;
+	}
+
+	/** brinde simples de quem não achou nada: poção, runa ou dardos fracos */
+	static void reward(Hero hero) {
+		Item prize;
+		switch (Random.Int(3)) {
+			case 0: prize = new PotionOfHealing(); break;
+			case 1: prize = new StoneOfBlink(); break;
+			default: prize = new Dart().quantity(3); break;
+		}
+		if (!prize.collect()) Dungeon.level.drop(prize, hero.pos).sprite.drop();
+		GLog.i(Tr.t("A small gift, to make up for it: ") + prize.name() + ".");
+	}
+
+	/** pergunta se o jogador quer pagar a 2ª avaliação (mesmo aviso para qualquer item) */
+	public static void askDeep(final Item item) {
+		final int cost = deepCost();
+		GameScene.show(new WndOptions(Tr.t("Appraiser"),
+				Tr.t("I see a hidden option on this item. Want me to dig deeper? It costs more."),
+				Tr.t("Pay ") + cost + Tr.t(" gold"), Tr.t("Not now")) {
+			@Override
+			protected void onSelect(int index) {
+				if (index != 0) return;
+				if (Dungeon.gold < cost) {
+					GLog.w(Tr.t("Not enough gold."));
+					return;
+				}
+				Dungeon.gold -= cost;
+				boolean revealed = deepAppraisal(item, Dungeon.hero);
+				if (revealed) GLog.p(Tr.t("The appraiser found: ") + Rarity.nameOf(item.rarity) + "!");
+				else GLog.i(Tr.t("Nothing special here."));
+			}
+		});
+	}
 
 	@Override public String name() { return Tr.t("Appraiser"); }
 	@Override public String description() { return Tr.t("Identifies your items for gold, and buys and sells them at its own prices."); }
@@ -99,16 +163,22 @@ public class Appraiser extends NPC {
 		final int cost = appraisalCost();
 		GameScene.selectItem(new WndBag.ItemSelector() {
 			@Override public String textPrompt() { return Tr.t("Appraise what?") + " (" + cost + Tr.t(" gold") + ")"; }
-			@Override public boolean itemSelectable(Item item) { return !item.isIdentified(); }
+			@Override public boolean itemSelectable(Item item) {
+				return !item.isIdentified() || (item.hint == 1 && !item.gradeKnown);
+			}
 			@Override public void onSelect(Item item) {
 				if (item == null) return;
+				if (item.isIdentified()) { //já passou pela 1ª: vai à 2ª
+					askDeep(item);
+					return;
+				}
 				if (Dungeon.gold < cost) {
 					GLog.w(Tr.t("Not enough gold."));
 					return;
 				}
 				Dungeon.gold -= cost;
-				item.identify();
 				GLog.p(Tr.t("The appraiser identified: ") + item.title());
+				if (firstAppraisal(item)) askDeep(item);
 			}
 		});
 	}

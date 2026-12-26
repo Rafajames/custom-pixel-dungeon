@@ -87,9 +87,9 @@ public class Rarity {
 		return COLORS[rarity];
 	}
 
-	/** grau que o jogador pode ver: só depois de identificar o item (o avaliador e o uso revelam) */
+	/** grau que o jogador pode ver: só depois que ele é revelado (uso, pergaminho ou segunda avaliação) */
 	public static int shown(Item item) {
-		return item.isIdentified() ? item.rarity : 0;
+		return item.gradeKnown ? item.rarity : 0;
 	}
 
 	public static String title(Item item, String name) {

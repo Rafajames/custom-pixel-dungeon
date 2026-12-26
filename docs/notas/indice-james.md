@@ -103,7 +103,7 @@ Notas: [itens-ferreiro.md](itens-ferreiro.md), [equilibrio.md](equilibrio.md).
 | `TransmutationRecipe` | Receita do Pergaminho da Transmutação |
 | `Comidas` | Comidas do Shattered e frutas |
 | `Festas` | Datas das festas |
-| `Appraiser` | Avaliador: identifica por ouro, compra e vende (preços próprios) |
+| `Appraiser` | Avaliador: 1ª avaliação (tipo e nível), 2ª avaliação (grau), compra e vende |
 | `Merchant` | Mercador viajante |
 | `MerchantSprite` | Desenho do mercador |
 | `WndShop` | Janela de compra, com o botão Roubar |
@@ -226,7 +226,7 @@ Não mudam a partida. Nota: [publicacao-ci.md](publicacao-ci.md). As prévias ro
 | `testes/Partida` | Simulação dos 137 andares. Vitrine `partida` |
 | `testes/Jogador` | Escolhas do jogador na simulação |
 | `testes/Vitrine` | Base das cenas e prévia das varinhas. Vitrines `vazio`, `escolha`, `carga`, `carga_fogo` e `extra`; outro nome mostra o vento |
-| `testes/AppraiserShow` | Prévia do Avaliador: loja com preços, menu e ficha sem grau. Vitrine `avaliador` |
+| `testes/AppraiserShow` | Prévia do Avaliador: aviso da opção oculta, ficha antes e depois da 2ª avaliação. Vitrine `avaliador` |
 | `testes/WandIdShow` | Quando uma varinha nova se identifica com o uso, antes e depois de ganhar experiência. Vitrine `varinhaid` |
 | `testes/BenchShow` | Bancada: quais armaduras ela aceita (sem identificar, comum ou lendária). Vitrine `bancada` |
 | `testes/AmuletShow` | Prévia do amuleto falso. Vitrine `amuleto` |

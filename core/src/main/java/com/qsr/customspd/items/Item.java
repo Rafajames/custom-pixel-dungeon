@@ -91,6 +91,10 @@ public class Item implements Bundlable {
 	public boolean unique = false;
 	/** grau do item: 0 comum, 1 raro, 2 épico, 3 lendário (ver james.Rarity e james.Forja) */
 	public int rarity = 0;
+	/** o grau foi revelado (pelo uso, pergaminho ou segunda avaliação); a 1ª avaliação não revela */
+	public boolean gradeKnown = false;
+	/** opção oculta do avaliador: -1 ainda não sorteada, 0 não, 1 sim, 2 já pesquisada */
+	public int hint = -1;
 
 	// These items are preserved even if the hero's inventory is lost via unblessed ankh
 	public boolean keptThoughLostInvent = false;
@@ -444,6 +448,7 @@ public class Item implements Bundlable {
 	}
 
 	public Item identify( boolean byHero ) {
+		gradeKnown = true;
 
 		if (byHero && Dungeon.hero != null && Dungeon.hero.isAlive()){
 			Catalog.setSeen(getClass());
@@ -558,6 +563,8 @@ public class Item implements Bundlable {
 		bundle.put( QUANTITY, quantity );
 		bundle.put( LEVEL, level );
 		bundle.put( "james_rarity", rarity );
+		bundle.put( "james_grade_known", gradeKnown );
+		bundle.put( "james_hint", hint );
 		bundle.put( LEVEL_KNOWN, levelKnown );
 		bundle.put( CURSED, cursed );
 		bundle.put( CURSED_KNOWN, cursedKnown );
@@ -571,6 +578,8 @@ public class Item implements Bundlable {
 	public void restoreFromBundle( Bundle bundle ) {
 		quantity	= bundle.getInt( QUANTITY );
 		rarity		= bundle.getInt( "james_rarity" );
+		gradeKnown	= bundle.getBoolean( "james_grade_known" );
+		hint		= bundle.getInt( "james_hint" );
 		levelKnown	= bundle.getBoolean( LEVEL_KNOWN );
 		cursedKnown	= bundle.getBoolean( CURSED_KNOWN );
 		

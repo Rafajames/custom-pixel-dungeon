@@ -8,39 +8,31 @@ import com.qsr.customspd.actors.hero.Hero;
 import com.qsr.customspd.items.Item;
 import com.qsr.customspd.items.weapon.melee.Longsword;
 import com.qsr.customspd.james.Appraiser;
-import com.qsr.customspd.james.Rarity;
-import com.qsr.customspd.james.WndShop;
-import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.scenes.GameScene;
-import com.qsr.customspd.sprites.ShopkeeperSprite;
 import com.qsr.customspd.ui.Window;
 import com.qsr.customspd.windows.WndInfoItem;
-import com.qsr.customspd.windows.WndOptions;
 import com.watabou.noosa.Game;
 import com.watabou.noosa.Gizmo;
 
-import java.util.ArrayList;
-
 /**
- * Prévia do Avaliador (teste automático com JAMES_VITRINE=avaliador): fotografa a janela da loja com os
- * preços, o menu do avaliador e a ficha de uma espada ainda não identificada (sem o grau).
+ * Prévia do Avaliador (JAMES_VITRINE=avaliador): a conversa de avaliar. Mostra o aviso da opção oculta,
+ * a ficha depois da 1ª avaliação (sem grau) e a ficha depois de a 2ª revelar o grau.
  */
 public class AppraiserShow {
 
 	public static final boolean ON = "avaliador".equals(System.getenv("JAMES_VITRINE"));
 
 	private static int step = 0;
-	private static Appraiser appraiser;
 
 	private static void closeAll() {
 		for (Gizmo g : Game.scene().snapshot()) if (g instanceof Window) ((Window) g).hide();
 	}
 
-	private static <T extends Item> T give(T item, int rarity, boolean known) {
-		if (known) item.identify();
-		item.rarity = rarity;
-		item.collect();
-		return item;
+	private static Longsword rareSword(Hero hero) {
+		Longsword s = new Longsword();
+		s.rarity = 2;
+		s.collect();
+		return s;
 	}
 
 	public static void frame(String dir) {
@@ -51,45 +43,39 @@ public class AppraiserShow {
 			if (step == 1) {
 				closeAll();
 				Dungeon.gold = 500;
-				appraiser = Appraiser.resident();
-				give(new Longsword(), 2, true);
-				give(new Longsword(), 2, false);
 			}
-			if (step == 5) {
-				closeAll();
-				final ArrayList<WndShop.Entry> list = new ArrayList<>();
-				for (final Item item : new ArrayList<>(appraiser.stockList())) {
-					list.add(new WndShop.Entry(item, Appraiser.sellPrice(item), false, () -> {}));
-				}
-				GameScene.show(new WndShop(new WndShop.Shop() {
-					@Override public String title() { return Tr.t("Appraiser"); }
-					@Override public com.watabou.noosa.Image icon() { return new ShopkeeperSprite(); }
-					@Override public ArrayList<WndShop.Entry> entries() { return list; }
-					@Override public void sell() {}
-					@Override public void caught() {}
-				}, 0, -1));
+			if (step == 3) {
+				Longsword first = rareSword(hero);
+				AutoTest.log("AVALIADOR primeira hint=" + Appraiser.firstAppraisal(first));
+				Appraiser.askDeep(first);
 			}
-			if (step == 30) capture(dir + "/avaliador_1_loja.png");
-			if (step == 32) {
+			if (step == 20) capture(dir + "/avaliador_4_aviso.png");
+			if (step == 22) {
 				closeAll();
-				GameScene.show(new WndOptions(Tr.t("Appraiser"), Tr.t("What do you need?"),
-						Tr.t("Appraise an item"), Tr.t("Buy"), Tr.t("Sell"), Tr.t("Nothing")));
-			}
-			if (step == 50) capture(dir + "/avaliador_2_menu.png");
-			if (step == 52) {
-				closeAll();
-				for (Item i : new ArrayList<>(hero.belongings.backpack.items)) {
-					if (i instanceof Longsword && !i.isIdentified()) {
+				for (Item i : hero.belongings.backpack.items) {
+					if (i instanceof Longsword && i.levelKnown && !i.gradeKnown) {
 						GameScene.show(new WndInfoItem(i));
 						break;
 					}
 				}
 			}
-			if (step == 70) capture(dir + "/avaliador_3_sem_grau.png");
-			if (step == 72) {
+			if (step == 40) capture(dir + "/avaliador_5_depois_da_primeira.png");
+			if (step == 42) {
 				closeAll();
-				AutoTest.log("OK previa avaliador");
+				Longsword revealed = null;
+				for (int tries = 0; tries < 40 && revealed == null; tries++) {
+					Longsword s = rareSword(hero);
+					Appraiser.firstAppraisal(s);
+					if (Appraiser.deepAppraisal(s, hero)) revealed = s;
+				}
+				AutoTest.log("AVALIADOR revelado=" + (revealed != null));
+				if (revealed != null) GameScene.show(new WndInfoItem(revealed));
+			}
+			if (step == 60) capture(dir + "/avaliador_6_depois_da_segunda.png");
+			if (step == 62) {
+				closeAll();
 				Game.fixedStep = 0;
+				AutoTest.log("OK previa avaliador");
 				AutoTest.finish();
 			}
 		} catch (Throwable e) {
