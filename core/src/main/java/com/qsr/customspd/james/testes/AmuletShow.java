@@ -34,6 +34,7 @@ public class AmuletShow {
 	private static int step = 0, frame = 0, wait = 0;
 	private static boolean started = false, asked = false;
 	private static String dir;
+	private static com.qsr.customspd.james.TeleportRune fullRune;
 
 	public static boolean busy() {
 		return ON && started;
@@ -43,7 +44,7 @@ public class AmuletShow {
 		switch (step) {
 			case 0: case 2: return FakeAmulet.bossFloor();
 			case 3: return Regions.floor(FakeAmulet.SCROLL_FLOOR);
-			case 6: return Regions.floor(Candles.FLOORS[0]);
+			case 6: case 9: return Regions.floor(Candles.FLOORS[0]);
 			default: return "Town";
 		}
 	}
@@ -64,7 +65,7 @@ public class AmuletShow {
 		dir = d;
 		started = true;
 		Game.fixedStep = 1 / 30f;
-		if (step > 8) {
+		if (step > 10) {
 			Game.fixedStep = 0;
 			AutoTest.log("OK previa amuleto falso");
 			AutoTest.finish();
@@ -169,6 +170,41 @@ public class AmuletShow {
 					if (frame == 45) shot("velas_2_andar8");
 					if (frame == 47) {
 						take(Candles.Candle.class);
+						next();
+					}
+					break;
+				case 9: //runa cheia: o menu das vilas e a ida
+					if (frame == 20) {
+						closeAll();
+						for (Item old : hero.belongings.getAllItems(com.qsr.customspd.james.TeleportRune.class)) old.detachAll(hero.belongings.backpack);
+						com.watabou.utils.Bundle b1 = new com.watabou.utils.Bundle();
+						b1.put("charges", 10);
+						b1.put("max", 10);
+						fullRune = new com.qsr.customspd.james.TeleportRune();
+						fullRune.restoreFromBundle(b1);
+						fullRune.quantity(1);
+						fullRune.collect();
+						com.qsr.customspd.james.Ending.state(hero).bossDown |= 7;
+						fullRune.execute(hero, fullRune.defaultAction());
+					}
+					if (frame == 45) shot("runa_menu");
+					if (frame == 47) {
+						closeAll();
+						boolean closed;
+						Dungeon.level.locked = true;
+						closed = com.qsr.customspd.james.WndRuneTown.towns().isEmpty();
+						Dungeon.level.locked = false;
+						AutoTest.log((closed ? "OK" : "FALHA") + " runa: sem vilas durante a luta com o chefe");
+						fullRune.toTown(hero, 0);
+						step = 10;
+						frame = wait = 0;
+						asked = true; //quem tem de levar à vila é a runa, não a prévia
+					}
+					break;
+				case 10:
+					if (frame == 20) {
+						com.qsr.customspd.james.TeleportRune r = hero.belongings.getItem(com.qsr.customspd.james.TeleportRune.class);
+						AutoTest.log((r != null && r.charges() == 0 ? "OK" : "FALHA") + " runa levou à vila e ficou sem carga");
 						next();
 					}
 					break;

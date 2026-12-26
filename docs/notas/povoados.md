@@ -61,3 +61,9 @@ As quatro missões do Shattered original (Fantasma, Fabricante de Varinhas, Ferr
 As armas de recompensa (`Prize`) combinam com a classe (para o Mago, uma varinha), já vêm identificadas e chegam com o mesmo nível da melhor arma do herói (mínimo +3, +6 e +10). Esse nível de presente não rende fragmentos na Bancada, nem o da arma antiga. Cadoc e Orla continuam pagando 1 Pergaminho de Melhoria cada; os achados e comprados não mudaram.
 
 Missões de matar (James, 26/12: "mais específica, tipo um inimigo específico"): só conta o inimigo pedido, com as variantes dele, desde que a missão foi aceita. Cada morte aparece no registro do jogo. Se um mod tirar esse inimigo da região, vale qualquer um, para a missão nunca ficar impossível.
+
+## Em andamento (26/12, James)
+- **Missões em cadeia:** uma por vez em cada vila, cada uma indica a próxima pessoa, todas opcionais, e mais delas na vila inicial.
+  Desenho à espera do ok dele, em `/mnt/project-files/reviver/cadeia_de_missoes.md`. Nada programado.
+- **Runa de Teleporte** (em branch): 300 turnos por carga (eram 60). Só com as 10 cargas ela abre o menu das vilas (`WndRuneTown`):
+  ida sem volta, gasta as 10, não abre durante a luta com um chefe. Gastar todas foi escolha do Claude. Continua vindo do Mestre Teobaldo.

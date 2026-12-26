@@ -100,6 +100,7 @@ Notas: [itens-ferreiro.md](itens-ferreiro.md), [equilibrio.md](equilibrio.md).
 | `ArcaneCore` | Item da missão do Grande Cajado |
 | `MasterKey` | Chave Esqueleto |
 | `TeleportRune` | Runa de teleporte |
+| `WndRuneTown` | Runa cheia (10 cargas): menu das vilas abertas, só de ida |
 | `TransmutationRecipe` | Receita do Pergaminho da Transmutação |
 | `Comidas` | Comidas do Shattered e frutas |
 | `Festas` | Datas das festas |

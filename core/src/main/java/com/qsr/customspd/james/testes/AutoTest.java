@@ -2172,6 +2172,21 @@ public class AutoTest {
 			Villager.complete(hero, s, 6);
 			log((!early && ready && hero.belongings.getAllItems(TeleportRune.class).size() == runes + 1
 					&& !Villager.ready(hero, s, 6) ? "OK" : "FALHA") + " missao do runista");
+			//a carga da runa volta no número certo de turnos
+			TeleportRune slow = hero.belongings.getItem(TeleportRune.class);
+			com.watabou.utils.Bundle empty = new com.watabou.utils.Bundle();
+			slow.storeInBundle(empty);
+			com.watabou.utils.Bundle was = new com.watabou.utils.Bundle();
+			slow.storeInBundle(was);
+			empty.put("charges", 0);
+			empty.put("partial", 0f);
+			slow.restoreFromBundle(empty);
+			TeleportRune.Recharge clock = new TeleportRune.Recharge();
+			clock.target = hero;
+			int turns = 0;
+			while (slow.charges() == 0 && turns < 2000) { clock.act(); turns++; }
+			slow.restoreFromBundle(was);
+			log((Math.abs(turns - TeleportRune.RECHARGE) <= 2 ? "OK" : "FALHA") + " runa: 1 carga a cada " + turns + " turnos");
 		} catch (Throwable e) {
 			log("FALHA missoes: " + e);
 		}
