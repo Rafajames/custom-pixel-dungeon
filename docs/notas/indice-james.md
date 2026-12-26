@@ -51,6 +51,8 @@ Notas: [poderes-talentos.md](poderes-talentos.md), [personagens/](personagens/).
 | `SlingQuick` | Druida: munição deixada no botão de ação |
 | `ElementalForm` | Druida Elemental: a transformação |
 | `FormFx` | Druida Elemental: efeito da transformação |
+| `GrassFx` | Druida em forma de grama: galhos do rastro e vinhas do Espinheiro |
+| `Thorns` | Rastro da Druida em forma de grama: prende e arranha quem pisa |
 | `ElementalPowers` | Druida Elemental: efeitos dos poderes |
 | `ElementArt` | Druida Elemental: desenho dos ataques de cada elemento |
 | `LavaSpikes` | Druida Elemental: Espinhos de Lava |
@@ -141,7 +143,7 @@ Notas: [regioes-andares.md](regioes-andares.md), [cenario.md](cenario.md), [equi
 | `WndRegion` | Menu dos andares: mapa da região |
 | `MapWnd` | Base das duas janelas de mapa |
 | `WndFloors` | Atalho de teste para escolher andar |
-| `Portal` | Portal arcano da aldeia |
+| `Portal` | Portal arcano da vila, dos povoados e do chefe: arco, redemoinho e o herói entrando (`travel`) |
 | `Scaling` | Força dos inimigos andar a andar |
 | `NewMobs` | Cinco inimigos novos, um por região |
 | `Hazards` | Perigos: gelo escorregadio, fendas, desabamento |
@@ -209,6 +211,7 @@ Não mudam a partida. Nota: [publicacao-ci.md](publicacao-ci.md). As prévias ro
 | `testes/PowerCheck` | Mede dano e efeito dos poderes e dos especiais de cajado |
 | `testes/SaveCheck` | Sair no meio do turno não estraga a gravação |
 | `testes/ReopenCheck` | Salvar, abrir e comparar |
+| `testes/ArenaReturn` | Sair da luta de um mini chefe sem vencer e voltar, pelo mapa e pela escada de baixo |
 | `testes/CopyCheck` | Entrega de itens da Cópia do Pacto |
 | `testes/CopyGearCheck` | Equipar a cópia: menu, 12 varinhas, posturas e queda. Vitrine `equipar` tira as fotos |
 | `testes/Balance` | Tabela de equilíbrio |
@@ -235,6 +238,7 @@ Não mudam a partida. Nota: [publicacao-ci.md](publicacao-ci.md). As prévias ro
 | `testes/HeroShow` | Prévia dos heróis redesenhados. Vitrine `herois` |
 | `testes/KnightShow` | Prévia do Necromante e do Doppelgänger. Vitrine `cavaleiro` |
 | `testes/MapShow` | Prévia do menu dos andares. Vitrine `mapa` |
+| `testes/GrassShow` | A Druida enxerga através do mato e as plantas não a prendem. Vitrine `mato` |
 | `testes/SnareShow` | Prévia e conferência de quem prende o inimigo que encosta. Vitrine `prender` |
 | `testes/SniperShow` | Prévia e conferência do Tiro Espiritual. Vitrine `atiradora` |
 | `testes/SpecialShow` | Prévia e conferência dos especiais. Vitrines `especial_FIGHTER`, `_ARCHER`, `_SPECTRAL`, `_SUMMONER`, `_WARRIOR`, `_ROGUE` e `_DRUID` |
@@ -242,6 +246,7 @@ Não mudam a partida. Nota: [publicacao-ci.md](publicacao-ci.md). As prévias ro
 | `testes/MetaShow` | Prévia da energia da Metamorfa (100% vira, desce a cada turno, 0% volta). Vitrine `energia` |
 | `testes/StaffShow` | Prévia dos disparos do cajado. Vitrines `cajado` e `meteoro` |
 | `testes/TextShow` | Fotos dos textos dos poderes, dos Ajustes e das árvores de talentos. Vitrine `textos` |
+| `testes/PortalShow` | Prévia dos portais: entra em cada um e confere onde sai. Vitrine `portais` |
 | `testes/TownShow` | Prévia dos povoados. Vitrine `povoados` |
 | `testes/WindShow` | Prévia do vento da Druida. Vitrine `vento` |
 

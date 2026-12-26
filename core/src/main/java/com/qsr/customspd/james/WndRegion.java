@@ -98,7 +98,7 @@ public class WndRegion extends MapWnd {
 			protected void onClick() {
 				if (walking()) return;
 				hide();
-				go(Towns.KEYS[region]);
+				Portal.travel(Towns.KEYS[region]);
 			}
 		};
 		home.leftJustify = true;
@@ -219,7 +219,7 @@ public class WndRegion extends MapWnd {
 			@Override
 			public void call() {
 				hide();
-				go(floor);
+				Portal.travel(floor);
 			}
 		});
 	}

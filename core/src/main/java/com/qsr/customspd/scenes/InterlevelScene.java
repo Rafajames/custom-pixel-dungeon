@@ -451,8 +451,8 @@ public class InterlevelScene extends PixelScene {
 		if (t == null) t = level.getTransition(type);
 		if (t == null) t = level.getTransition(null);
 		if (t != null) return t.cell();
-		System.out.println("TRANSICAO sem saida em " + Dungeon.levelName + " (tipo " + type + ", vinha de " + from + "): usa a entrada padrão");
-		return level.entrance();
+		//arena de mini chefe durante a luta: não tem escadas até ele cair
+		return level.arrivalCell();
 	}
 
 	private void fall() throws IOException {

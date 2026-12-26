@@ -1,0 +1,8 @@
+// Usado por tools/jogar_lote.sh: espelho do Maven Central (o original responde 429) e a lista de peças para abrir o jogo sem o gradle.
+def m = 'https://maven-central.storage-download.googleapis.com/maven2'
+def troca = { r -> r.all { x -> if (x instanceof MavenArtifactRepository && x.url.toString().contains('repo.maven.apache.org')) x.url = uri(m) } }
+beforeSettings { s -> s.pluginManagement.repositories { maven { url m }; gradlePluginPortal() } }
+allprojects { p ->
+	troca(p.buildscript.repositories); troca(p.repositories)
+	afterEvaluate { q -> if (q.path == ':desktop') q.tasks.register('pecas') { dependsOn 'classes', q.configurations.runtimeClasspath; doLast { new File(rootDir, 'pecas.txt').text = q.sourceSets.main.runtimeClasspath.asPath } } }
+}

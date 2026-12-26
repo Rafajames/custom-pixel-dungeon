@@ -2,6 +2,7 @@ package com.qsr.customspd.james;
 
 import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Dungeon;
+import com.qsr.customspd.actors.Char;
 import com.qsr.customspd.actors.hero.Hero;
 import com.qsr.customspd.actors.hero.HeroClass;
 import com.qsr.customspd.items.Generator;
@@ -32,6 +33,15 @@ public final class Druid {
 
 	public static boolean is(Hero hero) {
 		return hero != null && hero.heroClass == HeroClass.DRUID;
+	}
+
+	/**
+	 * Amiga do mato (James 26/12): vale para a Druida em qualquer forma. Ela enxerga através do mato alto, e raiz
+	 * ou planta nenhuma prende, cega ou aleija ela, venha da varinha dela, da poça ou de um inimigo.
+	 * Teia, armadilha e gelo continuam prendendo. Fogo, gelo e veneno das sementes são do talento Amiga das Plantas.
+	 */
+	public static boolean plantFriend(Char ch) {
+		return ch instanceof Hero && is((Hero) ch);
 	}
 
 	/** kit inicial; devolve o estilingue para ir à barra rápida */

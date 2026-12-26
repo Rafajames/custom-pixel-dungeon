@@ -160,18 +160,128 @@
 ## Ajuste do andar 53 ao 70 (26/12, no branch, ainda não publicado)
 - Pedido do James: melhorar a dificuldade por trechos, uma conversa por trecho (50 ao 70, 71 ao 100, 101 ao 137). Meta sugerida,
   que ele não confirmou número por número: 2 mortes do robô por andar até o 52 e 3 do 53 em diante, sem contar chefes.
-- Tabela `EASE` no `Scaling.java` (andar, vida, dano): {52, 1, 1}, {54, .96, .92}, {70, .91, .82}. A linha {71, 1, 1} é
-  provisória; a do 71 em diante é da conversa do 71 ao 100, que começa em {71, .90, .80}.
+- Tabela `EASE` no `Scaling.java` (andar, vida, dano): {52, 1, 1}, {54, .96, .92}, {70, .91, .82}. Emenda com o 71 ao 100, que
+  começa em {71, .90, .80}.
 - Medido com o robô que atira (10 personagens, 3 mapas): 3,8 mortes por andar e, com o ajuste, 3,0. Um alívio com o dobro da força
   deu 2,8. O ajuste medido terminava em {70, .92, .84}; os números finais são um fio mais leves, para emendar com o 71.
 - Continuam acima da meta: Druida 5,3, Duelista perto de 5, Clérigo e Caçadora 4,7. Espectral, Invocador e Lutador ficam abaixo de 1.
 - Medições anteriores com arco, besta e estilingue exageram as mortes: até 26/12 o robô não atirava.
 - `MovieClip.java`: quadro lento contava o fim do golpe duas vezes e fechava o jogo com a Duelista (9 partidas de 9; com o conserto, 0 de 3).
 
+## Trecho 71 a 100 (26/12, em branch, esperando a junção dos três trechos e o ok do James)
+- Tabela `EASE` do `Scaling.java` (andar, vida, dano dos inimigos): 71 a 78 em 0,90 e 0,80; 79 a 84 em 0,83 e 0,66; 85 a 90 em 0,76 e
+  0,54 (bruxos e elementais, o pedaço mais difícil); 91 em 0,82 e 0,65 até 100 em 0,84 e 0,68.
+- Mortes do robô por andar, com o robô consertado (antes: 30 partidas; depois: 22 partidas em outros mapas): 71 a 78 de 4,7 para 3,2
+  (meta 3); 79 a 100 de 7,2 para 4,3 (meta 4). A meta é sugestão do coordenador, James não confirmou número por número.
+- **DM-300 (78) não é forte demais**: o robô batia nele invulnerável, sem derrubar a torre. Ensinado, venceu 19 de 19. Em parte das
+  partidas o 78 é o Dragão das Profundezas (`Bosses.regionAlt`), mais duro para quem luta de perto.
+- **O robô agora** derruba a torre, sai das casas marcadas, procura o chefe que sumiu da vista, atira com arco, besta e estilingue e usa a
+  habilidade da Duelista. Medidas de antes de 26/12 exageram as mortes de Caçadora, Besteiro, Druida e Duelista.
+- **Duelista continua a que mais morre** no trecho (10 por andar; o segundo, o Clérigo, 7; Lutador e Espectral, menos de 1). Falta saber se
+  é o robô (só usa a habilidade do florete) ou se ela é fraca do 71 em diante.
+- Conserto do jogo: `MovieClip.updateAnimation` avisava o fim da animação duas vezes num quadro lento; a habilidade da Duelista batia de
+  novo no alvo anterior e podia fechar o jogo.
+- `jogador.yml` e `tools/alivio.py` deste branch são só para medir: não vão ao main. Resultados: `conferencias/regras_51961597379` e
+  `regras_51969366073` no branch `jogador-resultados`.
+
+## Trecho 101 a 137 (26/12, em branch, esperando a junção dos três trechos e o ok do James)
+- Tabela `EASE` do `Scaling.java` (andar, vida, dano dos inimigos): do 100 em 0,84 e 0,68 até o 105 em 0,80 e 0,62; 106 a 113 em 0,55 e
+  0,36; 118 em 0,69 e 0,51, subindo até o 137 em 0,73 e 0,55. O degrau no 106 existe porque ali entram os inimigos da última região, bem
+  mais fortes de base, em cima do crescimento por andar.
+- Mortes do robô por andar, com o mesmo robô (antes: 22 partidas, sementes 1 e 2; depois: 33 partidas, sementes 3, 4 e 6): 101 a 104 de 7,4
+  para 3,9; 106 a 115 de 10,3 para 4,6; 116 a 125 de 10,1 para 4,7; 126 a 135 de 10,2 para 5,4. Meta sugerida pelo coordenador, que o James
+  não confirmou número por número: 4 e 5. O robô desiste do andar com 12 mortes, então o "antes" é ainda pior do que parece.
+- Experiência: nenhum andar comum com 5 ou mais mortos ficou sem experiência (0 de 541, sem contar quem já está no nível 50).
+- **Chefes**: 105 com 4,9 mortes (era 6,2). No 136 (Yog) o robô perde quase sempre (11,3), com qualquer alívio: nem com metade da vida e 30%
+  do dano saiu do lugar (8,4). Falta saber se é o robô, que não sabe a luta, ou se o chefe é duro demais.
+- **Personagens ainda longe um do outro** (106 a 135): Invocador 0,9, Espectral 1,8, Mago 2,4, Caçadora 2,8, Clérigo 3,8, Lutador 4,5,
+  Guerreiro 4,9, Besteiro 7,4, Ladino 7,9, Druida 8,3, Duelista 9,0. A tabela mexe no andar, não no personagem. São 3 partidas de cada.
+- O robô agora acende a tocha nos andares escuros (do 106 em diante morria para quem não via) e anda quando uma quina bloqueia o tiro.
+- `jogador.yml` e as ferramentas de lote vêm do branch kx4joj (robô rápido).
+
+## Junção dos três trechos (26/12, branch claude/project-thread-74nl7o, esperando o teste do jogo inteiro e o ok do James)
+- A branch tem os três ajustes, o conserto da queda nos andares de mini chefe, o conserto da animação e o robô rápido.
+- Medir um trecho aqui: `bash tools/jogar_lote.sh SAIDA 101-137 todas "7 8 9"`. James pediu o teste do jogo inteiro dividido em várias conversas.
+
+## Teste do 106 ao 137 e a luta do Yog (26/12, na mesma branch, esperando o ok do James)
+- 33 partidas em mapas novos (sementes 7, 8 e 9): nenhuma fechou nem travou, 5,0 mortes por andar (meta 5), 1 de 436 andares sem
+  experiência. Destoam: Espectral 0,4, Invocador 1,4, Clérigo 8,9 e Duelista 8,5.
+- **Yog (136)**: as fases usavam números fixos do Shattered (300 por fase, fase final com 100). Com 2511 de vida, a fase final começava com
+  1611. Agora são partes da vida total (`YogDzewa.share`), e ela começa com 251.
+- **O que mais pesava era o robô**, que batia no punho protegido. Agora ele leva o punho para mais de 4 casas do Yog, espera fora da mira e
+  acha o chefe no escuro. Lutas que começam no 136: 0 de 33 para 16 de 33 vitórias só com o robô, e 18 de 33 com as fases certas (essa
+  diferença pequena pode ser sorte). Vindo do 126 a pé, 7 de 22 (antes 0 de 33): ali o robô deixa ninhos de demônio vivos, e, como no
+  Shattered, cada ninho vivo troca uma larva do Yog por um demônio estripador, que é quem mais mata nessa luta. O chefe é vencível.
+- Outros chefes: só o **Rei dos Anões** (105) tinha o mesmo defeito, consertado (ver a conferência do 79 ao 105). Goo,
+  Tengu, DM-300, Guardiã e os chefes de `james/boss` já usam fração da vida.
+
+## Trecho 1 a 27 na junção (26/12, em branch, esperando o ok do James)
+- **Mudança no jogo**: a Besta Tóxica e o Caranguejo Couraçado só aparecem do 3º andar da masmorra em diante (`NewMobs.CRAB_DEPTH`). São
+  caranguejos do Shattered, que lá só vêm no 3º. O coordenador mandou seguir; o James ainda não aprovou.
+- **Efeito, medido nos dois primeiros andares da masmorra** (88 partidas de cada lado, mesmo robô): 2,28 para 1,29 mortes por andar
+  (erro 0,25 e 0,16). No 1º andar, de 1,7 para 0,65. Nas 33 partidas do 1 ao 27 o efeito some no meio da sorte (0,92 e 0,85 do 2 ao 10).
+- **O robô é que exagerava o começo**: com o jogo igual, só consertar o robô baixou o 2 ao 10 de 3,2 para 0,9 e o 11 ao 26 de 0,6 para 0,15.
+  Agora ele, ao morrer, recomeça na entrada do andar com a vida cheia e não volta ao item que o matou (`JAMES_RENASCE=perto` traz o jeito
+  antigo; em arena fechada fica no lugar, só com a vida cheia); joga a isca da Fera Ratazana (andar 7: de 26 partidas com 12 mortes para
+  nenhuma); atira com o cajado e chama o companheiro do Sino.
+- **Por isso os números do 50 em diante, medidos com o robô antigo, não se comparam com estes** e precisam ser medidos de novo.
+- **Invocador não é fraco**: o robô nunca atirava com o cajado (o Mago também não) nem chamava o companheiro. Agora 0,7 por andar do 2 ao 10,
+  abaixo da média. Entre os 11, vai de 0,25 (Espectral) a 1,5 (Clérigo e Duelista); com 3 partidas de cada, só a sorte já explica boa parte.
+- Com a mudança, 33 partidas: 2 a 10 com 0,85 (erro 0,13), 11 a 26 com 0,23, sem contar mini chefes. Experiência em todo andar, nível 15 a 18 no
+  fim do 27, nenhuma queda. O que mais mata no começo: gás de armadilha, espectros, enxame de moscas e piranhas.
+- O robô não faz a história do amuleto falso no 27: vence o chefe e "pula".
+- O aviso "waited more than 10 seconds on levelgen" aparece em toda troca de andar no robô rápido e é falso: o relógio do jogo corre acelerado.
+
+## Teste do 28 ao 52 na junção (26/12, 33 partidas do robô rápido, sementes 7, 8 e 9, commit 7411d10; só medição)
+- As 33 partidas terminaram, sem travar nem fechar. O aviso "10 seconds on levelgen" no relatório é o relógio acelerado do robô.
+- Mortes por andar: 2,9 (erro 0,4); sem os andares de chefe (32, 37, 42, 47 e 52), 2,6. Meta sugerida, que o James não confirmou: 2.
+  Esses andares não mudaram com a tabela `EASE`. Quase metade dos andares passa sem morte; em 106 de 825 o robô chegou a 12.
+- **Destoam**: Caçadora 7,2 e Duelista 6,2. Sem as duas a média é 2,0. Druida 3,4, Ladino 3,4, Besteiro 3,0, Mago 3,0, Clérigo 2,3,
+  Guerreiro 2,2, Invocador 0,4, Espectral 0,4, Lutador 0,1. São 3 partidas de cada.
+- **Chefes**: 37 (Lich) 7,6, com 12 mortes em 19 das 33 partidas, quase sempre para os espectros; 42 (Lorde Demônio) 5,9; 47 4,1; 32 1,9.
+  Não se sabe quanto disso é o robô, que renasce no meio dos espectros.
+- 52 (Tengu) deu 1,2, mas 10 das 33 partidas pularam o andar: o robô só procura chefe sumido nas arenas novas (`boss()` no
+  `Explorador.java`), não na do Tengu. O número é mais baixo do que devia.
+- Experiência: nenhum dos 759 andares com 5 ou mais mortos ficou em zero. Nível 25 a 28 no 52, parecido entre os 11.
+- Tudo andar a andar: `/mnt/project-files/jogador/trecho_28-52_26-12/partidas.csv`.
+- **Caçadora: era o robô** (26/12). Ele nunca usava o Tiro Espiritual, o especial dela a cada 5 flechas certas. Ensinado (`huntressAction` no
+  `Explorador.java`), ela foi de 7,2 para 4,7 nos mesmos 6 mapas e deu 3,6 em 8 mapas novos; juntando os 14, 4,1 mortes por andar. O dano que ela
+  leva por inimigo morto caiu pela metade. O Besteiro, com o mesmo robô nos 8 mapas novos, deu 4,1: os dois arqueiros ficam iguais.
+  Nada mudou no jogo. Medidas da Caçadora de antes disso, em qualquer trecho, exageram as mortes.
+- Os dois arqueiros ainda ficam acima da média (2,9). A Caçadora morre mais no começo do trecho (29 ao 36, perto de 6) e pouco do 43 em diante,
+  fora o 47. O robô não recua, não usa a armadilha do Besteiro nem marca o inimigo com arremesso, e a dose disso não foi medida.
+- Testado e sem ganho claro na Caçadora: arremessar para ganhar a Marca do Atirador (4,4) e bater de perto com a arma da mão (4,2).
+
+## Conferência do 79 ao 105 com os três trechos juntos (26/12, branch claude/project-thread-4u8iwn, sem publicar)
+- 33 partidas (sementes 7, 8 e 9), todas terminaram, nenhuma travou. Mortes por andar: 3,9 (79 a 84 4,2; 85 a 90 4,2; 91 a 95 3,9; 96 a 100
+  3,2; 101 a 105 3,6). A passagem do 100 para o 101 não tem degrau (2,2 e 3,2). Medido com o robô antigo, que recomeçava o andar em
+  desvantagem: refazer com o robô junto.
+- **Rei dos Anões (105) era impossível**: as levas de súditos esperavam o escudo cair a 200 e 100, números do Shattered para 300 de vida. Aqui ele
+  tem 755, o escudo parava em 507 e a luta não acabava, com a sala trancada. `DwarfKing.java`: levas em 2/3 e 1/3 da vida, fase final em 1/6 e
+  dano por súdito arredondado para cima. Com 300 (ou 450 no desafio) fica igual ao Shattered. O robô foi de 0 vitórias em 23 lutas para 14 em 21.
+  Metade das partidas tem a Máquina de Guerra no lugar dele.
+- **Duelista**: 10 mortes por andar em 8 mapas; o Ladino, 4,7. Testes numa cópia: sem a habilidade do florete, igual; com uma segunda arma tão melhorada quanto a
+  primeira, 7,5; com +2% ou +3% de dano por nível (o que Guerreiro e Ladino têm no `ClassEdge.percentPerLevel` e ela não), 6,1. O Ladino sem
+  o bônus dele vai de 4,7 para 10,2. Ou seja: ela é fraca por falta do bônus, não só mal jogada. Nada mudou nela; repetir com o robô junto e
+  perguntar ao James. A régua do nível 30 (`Duelo.java`) usa a habilidade com a carga cheia, por isso ela parecia igual às outras.
+- O robô agora entra no salão do Rei, luta com os súditos enquanto ele está no trono e volta para pegar a engrenagem da Máquina de Guerra.
+
 ## Teste final do andar 53 ao 78, com os três trechos juntos (26/12, commit 7411d1095)
 - 66 partidas do robô rápido (11 personagens, sementes 7 a 12): todas até o fim, sem queda nem trava.
 - Mortes por andar, sem chefes: 3,1 (meta 3). Do 53 ao 70, 3,2; do 71 ao 77, 2,7. Sem salto do 70 (2,4) para o 71 (2,5).
 - Zero XP: 0 de 1.482 andares com 5+ mortos. Nível 24 no começo e 35 no fim.
-- Destoam: Duelista 6,7 (chefes 8,4); Invocador 0,2; Espectral 0,4; Lutador 1,3. Os outros, de 2,8 a 4,4.
+- (robô antigo) Destoam: Duelista 6,7 (chefes 8,4); Invocador 0,2; Espectral 0,4; Lutador 1,3. Os outros, de 2,8 a 4,4.
 - O salto maior é do 53 (1,0) para o 54 (5,3), e depois assenta perto de 4.
 - "waited more than 10 seconds on levelgen" no log é do robô rápido: o relógio dele corre mais que o tempo real.
+
+## Andar 53 ao 78 de novo, com o robô corrigido (26/12, esperando o ok do James)
+- Os números acima, do robô antigo, exageravam. Com o corrigido (33 partidas por linha, sem chefes, mortes por andar):
+  com o alívio antigo 1,3; sem alívio nenhum (a regra publicada) 1,9; com a tabela nova 1,8, em mapas novos.
+- **O alívio saiu**: era preciso só pela conta do robô antigo. Ficou só uma entrada mais suave: {53, 1, 1}, {54, .96, .90}, {60, 1, 1},
+  {78, 1, 1}. O 79 em diante é do outro trecho, e o pulo da tabela do 78 (1) para o 79 (.83 e .66) precisa ser revisto com ele.
+- A meta 3 foi pensada na conta do robô antigo. Para chegar a 3 com o corrigido seria preciso endurecer além do jogo publicado; não foi feito.
+- Vindo a pé do 48 (33 partidas, sem alívio): 48 a 53 perto de 0,7; 54 a 57 perto de 2,1; 60 em 0,7. O salto está no 54, onde as cavernas
+  começam de verdade (o 53 é 0,5). Com a entrada suave o 54 ao 57 deu 2,4 em outros mapas: o efeito não aparece no meio da sorte.
+- Destoam: Duelista 3,3; Invocador 0,3; Lutador 0,9; Espectral 0,9. Os outros, de 1,6 a 2,5.
+- **Trava rara, sem causa achada**: o jogo parou 2 vezes na mesma partida do Besteiro (61 contra o Gnoll Bruto, 68 contra o Capataz), com o turno
+  do herói sem terminar. Não voltou em 24 partidas dele. O robô agora anota o que ficou no ar (`flying()`), para a próxima vez.

@@ -574,6 +574,20 @@ public abstract class Level implements Bundlable {
 		return 0;
 	}
 
+	/** where the hero shows up when there is no exact spot: some floors have no stairs at all (boss arena during the fight) */
+	public int arrivalCell(){
+		int cell = entrance();
+		if (getTransition(null) != null || standable(cell)) return cell;
+		cell = randomRespawnCell(null);
+		if (cell >= 0) return cell;
+		for (cell = 0; cell < length(); cell++) if (standable(cell)) return cell;
+		return entrance();
+	}
+
+	protected boolean standable(int cell){
+		return cell >= 0 && cell < length() && passable[cell] && !solid[cell] && findMob(cell) == null;
+	}
+
 	public int exit(){
 		LevelTransition l = getTransition(LevelTransition.Type.REGULAR_EXIT);
 		if (l != null){
@@ -1292,6 +1306,7 @@ public abstract class Level implements Bundlable {
 			}
 			
 			if ((c instanceof Hero && ((Hero) c).subClass == HeroSubClass.WARDEN)
+				|| com.qsr.customspd.james.Druid.plantFriend(c) //a Druida enxerga através do mato alto
 				|| c instanceof YogFist.SoiledFist) {
 				if (blocking == null) {
 					System.arraycopy(Dungeon.level.losBlocking, 0, modifiableBlocking, 0, modifiableBlocking.length);

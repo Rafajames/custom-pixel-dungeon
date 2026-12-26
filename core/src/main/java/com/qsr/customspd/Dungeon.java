@@ -453,7 +453,7 @@ public class Dungeon {
 		}
 
 		if (pos < 0 || pos >= level.length() || (!level.passable[pos] && !level.avoid[pos])){
-			pos = level.getTransition(null).cell();
+			pos = level.arrivalCell();
 		}
 		
 		PathFinder.setMapSize(level.width(), level.height());

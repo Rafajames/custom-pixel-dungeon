@@ -8,6 +8,9 @@
 - **Pergaminho dos Três Mestres** (24/12, `Masters.java`): Dáire, o Taberneiro de Camulodun, pede 3 pedaços. Um eco de
   mestre (Guerreiro, Ladino, Mago) nos andares 85, 91 e 96. Ler o pergaminho dá 3 pontos de talento além dos 50.
 - A Sacerdotisa fica só na primeira vila.
+- **Portais novos** (publicados em 26/12 com ok do James): arco de pedra com redemoinho roxo
+  e o herói sugado para dentro, como no vídeo que ele mandou. Desenho em `tools/make_portal.py`, prévia `vitrine=portais`.
+  O portal demoníaco da arena do Lorde Demônio (`boss/Props`) é outra coisa e ficou como estava.
 
 ## Preferências do James
 - Nomes sem acento no mapa (a fonte mostra "?" no "ú").

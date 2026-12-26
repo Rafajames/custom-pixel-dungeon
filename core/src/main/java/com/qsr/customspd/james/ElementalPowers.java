@@ -8,23 +8,23 @@ import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Actor;
 import com.qsr.customspd.actors.Char;
 import com.qsr.customspd.actors.blobs.Blob;
-import com.qsr.customspd.actors.blobs.Electricity;
 import com.qsr.customspd.actors.blobs.Fire;
 import com.qsr.customspd.actors.buffs.Adrenaline;
 import com.qsr.customspd.actors.buffs.Buff;
 import com.qsr.customspd.actors.buffs.Burning;
 import com.qsr.customspd.actors.buffs.FlavourBuff;
-import com.qsr.customspd.actors.buffs.Paralysis;
+import com.qsr.customspd.actors.buffs.Roots;
 import com.qsr.customspd.actors.buffs.Frost;
 import com.qsr.customspd.actors.hero.Hero;
 import com.qsr.customspd.actors.hero.HeroClass;
 import com.qsr.customspd.actors.hero.Talent;
 import com.qsr.customspd.actors.mobs.npcs.MirrorImage;
 import com.qsr.customspd.assets.GeneralAsset;
-import com.qsr.customspd.effects.Lightning;
 import com.qsr.customspd.effects.Pushing;
 import com.qsr.customspd.items.Item;
 import com.qsr.customspd.items.scrolls.ScrollOfTeleportation;
+import com.qsr.customspd.levels.Level;
+import com.qsr.customspd.levels.Terrain;
 import com.qsr.customspd.mechanics.Ballistica;
 import com.qsr.customspd.scenes.CellSelector;
 import com.qsr.customspd.scenes.GameScene;
@@ -138,7 +138,7 @@ public final class ElementalPowers {
 	/** quantos turnos o cone de gelo deixa cada inimigo congelado */
 	static final float ICE_TURNS = 6f;
 
-	/** dano do gelo e do raio: 3/4 do fogo, porque pegam uma área maior e ainda param os inimigos */
+	/** dano do gelo e do espinheiro: 3/4 do fogo, porque pegam uma área maior e ainda param os inimigos */
 	static int areaLo(Hero hero){ return (25 + 3 * Dungeon.depth + 2 * hero.lvl + 2 * weaponLevel(hero)) * 3 / 4; }
 	static int areaHi(Hero hero){ return (45 + 4 * Dungeon.depth + 3 * hero.lvl + 3 * weaponLevel(hero)) * 3 / 4; }
 
@@ -160,25 +160,28 @@ public final class ElementalPowers {
 		});
 	}
 
-	/** quantos turnos o chão fica eletrificado e os inimigos paralisados */
-	static final int SHOCK_TURNS = 3;
+	/** quantos turnos as vinhas do Espinheiro seguram cada inimigo */
+	static final int VINE_TURNS = 6;
 
 	/**
-	 * raio do céu (James 23/12): cai em cima do alvo, machuca e paralisa todos os inimigos em volta (StaffFx.SHOCK), e o
-	 * chão fica com a eletricidade do próprio jogo, a mesma que corre na água.
+	 * Espinheiro (James 26/12, no lugar do raio do céu): vinhas saem do chão em volta do alvo, machucam e prendem todos os
+	 * inimigos a até StaffFx.REACH casas, e o chão de terra vira grama baixa.
 	 */
-	public static void skyBolt(Object source, Hero hero, int cell, Callback after){
+	public static void thicket(Object source, Hero hero, int cell, Callback after){
 		hero.sprite.zap(cell);
-		Sample.INSTANCE.play(Assets.Sounds.LIGHTNING);
-		StaffFx.sky(hero.sprite.parent, cell, () -> {
-			for (int c : StaffFx.shocked(cell)){
+		GrassFx.sound();
+		final ArrayList<Integer> cells = StaffFx.near(cell);
+		GrassFx.thicket(hero.sprite.parent, cell, cells, () -> {
+			for (int c : cells){
+				int t = Dungeon.level.map[c];
+				if (t == Terrain.EMPTY || t == Terrain.EMPTY_DECO || t == Terrain.EMBERS){
+					Level.set(c, Terrain.GRASS);
+					GameScene.updateMap(c);
+				}
 				Char ch = Actor.findChar(c);
-				//a eletricidade machuca qualquer um: não nasce em cima da Druida, de aliados ou de vendedores
-				if (ch != null && ch.alignment != Char.Alignment.ENEMY) continue;
-				GameScene.add(Blob.seed(c, SHOCK_TURNS, Electricity.class));
-				if (ch == null) continue;
+				if (ch == null || ch.alignment != Char.Alignment.ENEMY) continue;
 				ch.damage(Random.NormalIntRange(areaLo(hero), areaHi(hero)), source);
-				if (ch.isAlive()) Buff.prolong(ch, Paralysis.class, SHOCK_TURNS);
+				if (ch.isAlive()) Buff.prolong(ch, Roots.class, VINE_TURNS);
 			}
 			after.call();
 		});

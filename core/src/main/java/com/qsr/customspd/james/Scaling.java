@@ -40,10 +40,21 @@ public class Scaling {
 	 * Antes do primeiro ponto vale 1; depois do último vale o último. Vale para golpe, magia e chefes.
 	 */
 	private static final float[][] EASE = {
-		{52, 1.0f, 1.0f},
-		{54, 0.96f, 0.92f},
-		{70, 0.91f, 0.82f},
-		{71, 1.0f, 1.0f},
+		{53, 1.0f, 1.0f},
+		{54, 0.96f, 0.9f},
+		{60, 1.0f, 1.0f},
+		{78, 1.0f, 1.0f},
+		{79, 0.83f, 0.66f},
+		{84, 0.83f, 0.66f},
+		{85, 0.76f, 0.54f},
+		{90, 0.76f, 0.54f},
+		{91, 0.82f, 0.65f},
+		{100, 0.84f, 0.68f},
+		{105, 0.8f, 0.62f},
+		{106, 0.55f, 0.36f},
+		{113, 0.55f, 0.36f},
+		{118, 0.69f, 0.51f},
+		{137, 0.73f, 0.55f},
 	};
 
 	/** até este andar (número mostrado) a experiência é a do Shattered; depois, um nível a cada FLOORS_PER_LEVEL andares */

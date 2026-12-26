@@ -39,12 +39,14 @@
 
 ## Jogador de testes (rodada por personagem)
 - `jogador.yml` roda só pelo botão (o James desligou a rodada da madrugada em 23/12; não religar). Resultados no branch `jogador-resultados` (`ultimo/`, `rodadas/`, `conferencia/` para rodadas de outro branch). As cópias para o James ficam em `/mnt/project-files/jogador/noturna_DD-MM/`.
+- **Partida rápida** (26/12): o robô não pinta mais a tela (era 95% do tempo; `JAMES_DESENHAR=1` volta a pintar). A luta não muda, só o relógio. `tools/jogar_lote.sh` monta o jogo uma vez e joga 4 partidas ao mesmo tempo, aqui ou no GitHub.
+- Para comparar regras de dificuldade não precisa mais mudar o `jogador.yml`: campos `regras` (`atual=; b=70:.84:.68 100:.84:.68`) e `semente` (`1 2 3`). Resultado em `conferencias/regras_<número da rodada>/`, uma pasta por partida. Precisa do `alivio.py` (hoje só nos branches de dificuldade).
 - Para rodar só alguns personagens: campo `classes` (ex.: `ARCHER,CLERIC`); `minutos` (padrão 120).
 - Elemental (virou Druida) e Necromante (subclasse do Invocador, 23/12) não existem mais como personagens.
 - **Como cada partida terminou** (24/12): `resumo.txt` e `situacao.md` abrem com "RODADA COMPLETA" ou "RODADA INCOMPLETA" e um motivo por personagem: concluída, herói morreu de vez, jogo travado, memória cheia, o jogo fechou, erro do robô, download recusado, não abriu, sem resultado. Só "concluída" fica verde. Quem decide é `tools/jogador_situacao.py` (`--teste` confere os casos).
 - Os números de uma partida que não terminou bem não servem para equilíbrio. O Lutador de 23/12 (andar 72) é um caso: foi erro do robô.
 - O robô só age com os turnos parados e na vez do herói (`Actor.holdTurns` e `Actor.isActing`). Código novo no `Explorador` entra depois desse ponto.
 - "PULOU O ANDAR" é o robô que não achou caminho (antes aparecia como "TRAVOU"). Não é jogo travado.
-- Muitos jobs juntos tomam erro 429 do Maven Central: o início é espalhado e a compilação tenta 7 vezes. Erro de compilação não repete.
+- O Maven Central responde 429 com muitas máquinas juntas: o lote monta pelo espelho do Google (`tools/jogar_lote.init.gradle`).
 - Erro de lista no fogo (Burning percorrendo a mochila ao mesmo tempo que outra thread) foi corrigido com uma cópia da lista (21/12).
 - Uma rodada só varia muito (Clérigo e Caçadora morreram no 80 e no 56 num dia e chegaram ao 137 no outro): olhar 3 rodadas antes de mexer em equilíbrio.

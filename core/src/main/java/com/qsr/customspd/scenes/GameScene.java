@@ -706,6 +706,13 @@ public class GameScene extends PixelScene {
 	}
 
 	private static Thread actorThread;
+
+	/** waits until the actor thread can do nothing more by itself: it needs the next frame, or the player */
+	public static void waitForTurns( int msToWait ) {
+		Thread t = actorThread;
+		long end = System.nanoTime() + msToWait * 1_000_000L;
+		while (t != null && t.isAlive() && t.getState() != Thread.State.WAITING && System.nanoTime() < end) Thread.yield();
+	}
 	
 	//sometimes UI changes can be prompted by the actor thread.
 	// We queue any removed element destruction, rather than destroying them in the actor thread.

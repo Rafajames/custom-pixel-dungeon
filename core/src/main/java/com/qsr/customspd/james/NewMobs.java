@@ -26,7 +26,11 @@ import com.watabou.utils.Random;
 /** Cinco inimigos novos, um por região, com cor própria. */
 public class NewMobs {
 
+	/** a Besta Tóxica e o Caranguejo Couraçado são caranguejos do Shattered, que lá só vêm do 3º andar em diante */
+	public static final int CRAB_DEPTH = 3;
+
 	public static Mob maybe(Mob original) {
+		if (Dungeon.depth < CRAB_DEPTH) return original;
 		if (Dungeon.levelName == null || !Floors.common(Dungeon.levelName) || Random.Int(100) >= 12) return original;
 		return of((Dungeon.depth - 1) / 5);
 	}

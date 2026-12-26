@@ -200,7 +200,7 @@ kccccdk
 
 ICE = {'k': K, 'b': (220, 255, 255), 'c': (112, 200, 255), 'd': (40, 110, 200)}
 AIR = {'k': K, 'b': (255, 255, 255), 'c': (200, 220, 220), 'd': (130, 160, 160)}
-BOLT = {'k': K, 'b': (255, 255, 200), 'c': (255, 230, 60), 'd': (200, 150, 0)}
+GRASS = {'k': K, 'b': (230, 255, 176), 'c': (153, 255, 52), 'd': (0, 179, 59)}
 RED = {'k': K, 'b': (255, 150, 150), 'c': (230, 30, 30), 'd': (140, 0, 0)}
 
 
@@ -230,7 +230,7 @@ def heart_wind():
 
 
 def heart_storm():
-    return form('james_druid_raio.png', HEART_MARK, BOLT)
+    return form('james_druid_grama.png', HEART_MARK, GRASS)
 
 
 def soul_wolf():
@@ -274,10 +274,10 @@ def elemental_hunger():
     return grid(im, SEED_MARK, FIRE, 8, 8)
 
 
-# o caminho em S que ela deixa: fogo, gelo, ar e raio, 2 casas de largura
+# o caminho em S que ela deixa: fogo, gelo, ar e grama, 2 casas de largura
 TRAIL = [(1, 14), (1, 13), (2, 12), (2, 11), (3, 10), (4, 10), (5, 9), (6, 9), (7, 8), (7, 7), (7, 6), (8, 5),
          (9, 5), (10, 4), (11, 4), (12, 3), (12, 2), (13, 1), (14, 1)]
-TRAIL_PAL = [FIRE] * 5 + [ICE] * 5 + [AIR] * 4 + [BOLT] * 5
+TRAIL_PAL = [FIRE] * 5 + [ICE] * 5 + [AIR] * 4 + [GRASS] * 5
 
 
 def living_trail():

@@ -48,7 +48,7 @@ public class RareMobs {
 		boolean first = Random.Int(2) == 0;
 		Mob m;
 		switch (region) {
-			case 0: m = first ? new RatQueen() : new ArmoredCrab(); break;
+			case 0: m = first || Dungeon.depth < com.qsr.customspd.james.NewMobs.CRAB_DEPTH ? new RatQueen() : new ArmoredCrab(); break;
 			case 1: m = first ? new ChainWarden() : new BoneLord(); break;
 			case 2: m = first ? new WebMatriarch() : new StormShaman(); break;
 			case 3: m = first ? new BronzeColossus() : new DarkArchwarlock(); break;

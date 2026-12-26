@@ -1,6 +1,10 @@
 # Druida (personagem novo: é mulher; tomou a vaga do Elemental)
 
 ## Pronto
+- **Amiga do mato** (James 26/12, publicado com o ok dele, cartão "Publicar agora"): em qualquer forma ela enxerga
+  através do mato alto, e raiz ou planta nenhuma a prende, cega ou aleija (`Druid.plantFriend`): varinha de regeneração,
+  plantas na água, nuvem de regeneração, ceguerva e punho de Yog. Teia, armadilha e gelo continuam prendendo; fogo, gelo e
+  veneno das sementes continuam com o talento Amiga das Plantas. Vitrine `mato`; prévia /mnt/project-files/druida/mato/.
 - **Especial: Enxame** (24/12, `BeeSwarm`): abelhas bem pequenas (pedido do James) ferroam por 5 turnos e passam ao próximo inimigo.
 - Proposta das sementes (19/12): Claude Doc https://claude.ai/artifact/K8s9QMiiuSNYiS1W2MDtib
   (12 sementes do jogo, qual vira ataque, 4 sementes novas, crítica). Ainda sem resposta às decisões.
@@ -180,6 +184,17 @@
 - Não pisar no Invocador (nada de aliados). As pedras já existem: só mudar a cor.
 - Arte: James só aprova olhando. Mandar sempre a prévia **ampliada** (o celular borra a de 16 px).
   Desenho feito à mão pixel a pixel a partir da referência dele deu certo; prompts do Gemini não.
+
+## Forma de grama no lugar da de raio (James aprovou e foi publicada em 26/12)
+- James: "Não quero mais o elemental de raio, vamos trocar por de pedra ou grama"; pediu para medir e escolheu **Grama** no cartão.
+  O que as linhas acima dizem da forma de raio (ceguerva, Raio do Céu, Coração do Raio) não vale mais.
+- Semente: grama-solar. Rastro: `Thorns` (prende e arranha, 2 turnos). Especial: Espinheiro (`Fists.THICKET`, 57,
+  `ElementalPowers.thicket`): até 8 casas, 3/4 do dano do fogo e preso 6 turnos em 3 casas, chão vira grama baixa.
+  Coração da Grama (o talento continua `DR_HEART_STORM` no código, porque é gravado): cura 5% do dano por ponto.
+- Arte: `tools/make_druida_grama.py` (verdes da grama-solar, vinhas da Druida e Rot Lasher); efeitos em `GrassFx` e `FormFx.climber`.
+- Vitrine `grama` (vira, anda, prende um rato) e `elementos` (especial). Vídeo /mnt/project-files/druida/pedra_ou_grama/forma_de_grama.gif.
+- Medida que decidiu (vitrine `equilibrio` com `JAMES_FORMAS=1 JAMES_DEFESA=1 JAMES_ESPECIAL=0`), nível 50, dano / vida perdida por
+  turno: raio 116/55, grama 81/37, pedra 69/46, gelo 61/42, ar 55/68, fogo 41/108.
 
 ## Falta
 - Bosque Escondido: ajustar ondas e vida das mudas se o James achar difícil ou fácil jogando de verdade.

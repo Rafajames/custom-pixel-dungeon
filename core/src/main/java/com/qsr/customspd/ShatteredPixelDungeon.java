@@ -101,6 +101,19 @@ public class ShatteredPixelDungeon extends Game {
 	public void render() {
 		super.render();
 		com.qsr.customspd.james.testes.AutoTest.frame();
+		if (skipDraw) com.qsr.customspd.actors.Actor.releaseTurns();
+	}
+
+	@Override
+	protected void update() {
+		// Robô sem desenho: os quadros são mais rápidos que a linha dos turnos. Cada quadro espera os turnos
+		// fazerem tudo o que podem e só então anda, com eles parados (quem solta é o render). Assim a ordem
+		// das coisas é a mesma de quando a tela era pintada.
+		if (skipDraw) {
+			GameScene.waitForTurns(200);
+			com.qsr.customspd.actors.Actor.holdTurns(200);
+		}
+		super.update();
 	}
 
 	@Override

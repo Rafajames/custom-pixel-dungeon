@@ -114,12 +114,18 @@ def metamorfa():
 
 
 def elemental():
-    """Elemental: os quatro elementais do jogo, um por elemento (fogo, gelo, raio e vento)"""
+    """Elemental: os quatro elementais do jogo, um por elemento (fogo, gelo, grama e vento). A grama é o
+    amarelo com os verdes da grama-solar (James 26/12)"""
     sheet = Image.open(A / 'sprites/chars/elemental.png').convert('RGBA')
     im = base('000000')
     for (x, y), at in (((0, 0), (0, 0)), ((336, 0), (8, 0)), ((0, 14), (0, 8)), ((168, 14), (8, 8))):
         f = sheet.crop((x + 2, y + 1, x + 10, y + 9))
         f.putalpha(f.getchannel('A').point(lambda a: 255 if a else 0))
+        if (x, y) == (0, 14):
+            greens = [bytes.fromhex(c) for c in ('156628', '00b33b', '2ee62e', '99ff34', 'e6ffb0')]
+            tones = sorted({p[:3] for p in f.getdata() if p[3]}, key=sum)
+            swap = {t: tuple(greens[i * 4 // max(1, len(tones) - 1)]) for i, t in enumerate(tones)}
+            f.putdata([swap[p[:3]] + (255,) if p[3] else p for p in f.getdata()])
         im = put(im, f, at, line=False)
     return im
 

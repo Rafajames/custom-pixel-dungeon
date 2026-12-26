@@ -213,6 +213,11 @@ public class CharSprite extends MovieClip implements Tweener.Listener, MovieClip
 	public void idle() {
 		play(idle);
 	}
+
+	/** passos sem sair da casa: quem chama é que move o desenho (o herói entrando no portal) */
+	public void runInPlace() {
+		play(run);
+	}
 	
 	public void move( int from, int to ) {
 		turnTo( from , to );
