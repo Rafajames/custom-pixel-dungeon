@@ -181,12 +181,16 @@
 - Arte: James só aprova olhando. Mandar sempre a prévia **ampliada** (o celular borra a de 16 px).
   Desenho feito à mão pixel a pixel a partir da referência dele deu certo; prompts do Gemini não.
 
-## Trocar a forma de raio (26/12, em teste no branch `claude/project-thread-dg4d8b`)
-- James: "Não quero mais o elemental de raio, vamos trocar por de pedra ou grama"; pediu para medir antes de escolher.
-- `JAMES_FORMA=0/1/2` (raio, pedra, grama) troca a quarta forma só no teste; sem isso o jogo não muda. Medir: vitrine
-  `equilibrio` com `JAMES_FORMAS=1 JAMES_DEFESA=1 JAMES_ESPECIAL=0` (parada e recuando, 1 e 3 inimigos).
-- Nível 50 (dano / vida perdida por turno, média das 4 lutas, 30 vezes cada): raio 116/55, grama 81/37, pedra 69/46,
-  gelo 61/42, ar 55/68, fogo 41/108. Depois da escolha, apagar a que perder e o interruptor.
+## Forma de grama no lugar da de raio (26/12, branch `claude/project-thread-dg4d8b`, espera o ok para publicar)
+- James: "Não quero mais o elemental de raio, vamos trocar por de pedra ou grama"; pediu para medir e escolheu **Grama** no cartão.
+  O que as linhas acima dizem da forma de raio (ceguerva, Raio do Céu, Coração do Raio) não vale mais.
+- Semente: grama-solar. Rastro: `Thorns` (prende e arranha, 2 turnos). Especial: Espinheiro (`Fists.THICKET`, 57,
+  `ElementalPowers.thicket`): até 8 casas, 3/4 do dano do fogo e preso 6 turnos em 3 casas, chão vira grama baixa.
+  Coração da Grama (o talento continua `DR_HEART_STORM` no código, porque é gravado): cura 5% do dano por ponto.
+- Arte: `tools/make_druida_grama.py` (verdes da grama-solar, vinhas da Druida e Rot Lasher); efeitos em `GrassFx` e `FormFx.climber`.
+- Vitrine `grama` (vira, anda, prende um rato) e `elementos` (especial). Vídeo /mnt/project-files/druida/pedra_ou_grama/forma_de_grama.gif.
+- Medida que decidiu (vitrine `equilibrio` com `JAMES_FORMAS=1 JAMES_DEFESA=1 JAMES_ESPECIAL=0`), nível 50, dano / vida perdida por
+  turno: raio 116/55, grama 81/37, pedra 69/46, gelo 61/42, ar 55/68, fogo 41/108.
 
 ## Falta
 - Bosque Escondido: ajustar ondas e vida das mudas se o James achar difícil ou fácil jogando de verdade.

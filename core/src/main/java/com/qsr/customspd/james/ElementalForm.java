@@ -6,14 +6,13 @@ import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Char;
 import com.qsr.customspd.actors.blobs.Blob;
 import com.qsr.customspd.actors.blobs.ConfusionGas;
-import com.qsr.customspd.actors.blobs.Electricity;
 import com.qsr.customspd.actors.blobs.Fire;
 import com.qsr.customspd.actors.blobs.Freezing;
 import com.qsr.customspd.actors.buffs.Buff;
 import com.qsr.customspd.actors.buffs.Burning;
 import com.qsr.customspd.actors.buffs.Chill;
 import com.qsr.customspd.actors.buffs.Frost;
-import com.qsr.customspd.actors.buffs.Paralysis;
+import com.qsr.customspd.actors.buffs.Roots;
 import com.qsr.customspd.actors.buffs.Vertigo;
 import com.qsr.customspd.actors.buffs.Vulnerable;
 import com.qsr.customspd.actors.hero.Hero;
@@ -21,11 +20,11 @@ import com.qsr.customspd.actors.hero.HeroSubClass;
 import com.qsr.customspd.actors.hero.Talent;
 import com.qsr.customspd.assets.Asset;
 import com.qsr.customspd.effects.Speck;
-import com.qsr.customspd.plants.Blindweed;
 import com.qsr.customspd.plants.Firebloom;
 import com.qsr.customspd.plants.Icecap;
 import com.qsr.customspd.plants.Plant;
 import com.qsr.customspd.plants.Stormvine;
+import com.qsr.customspd.plants.Sungrass;
 import com.qsr.customspd.scenes.GameScene;
 import com.qsr.customspd.sprites.HeroSprite;
 import com.qsr.customspd.ui.BuffIndicator;
@@ -42,16 +41,13 @@ import kotlin.Pair;
  */
 public class ElementalForm extends Buff {
 
-	public static final String[] NAMES = {"fogo", "gelo", "ar", "raio"};
-	public static final String[] TITLES = {Tr.n("Fire"), Tr.n("Ice"), Tr.n("Air"), Tr.n("Lightning")};
+	public static final String[] NAMES = {"fogo", "gelo", "ar", "grama"};
+	public static final String[] TITLES = {Tr.n("Fire"), Tr.n("Ice"), Tr.n("Air"), Tr.n("Grass")};
 	public static final int BASE = 10, MAX = 30;
 	public static final String AC_EAT = "EAT_ELEMENT";
 
 	/** subclasse Elemental (no código, o antigo Senhor da Geada) */
 	public static final HeroSubClass SUBCLASS = HeroSubClass.FROSTLORD;
-
-	/** TESTE (James 26/12): o que ocupa a vaga do raio: 0 raio, 1 pedra, 2 grama */
-	public static int fourth = System.getenv("JAMES_FORMA") == null ? 0 : Integer.parseInt(System.getenv("JAMES_FORMA"));
 
 	public int element = -1;
 	public int left = 0;
@@ -61,12 +57,12 @@ public class ElementalForm extends Buff {
 		announced = true;
 	}
 
-	/** elemento da semente: 0 fogo, 1 gelo, 2 ar, 3 raio; -1 = não serve */
+	/** elemento da semente: 0 fogo, 1 gelo, 2 ar, 3 grama (James 26/12, no lugar do raio); -1 = não serve */
 	public static int elementOf(Plant.Seed seed) {
 		if (seed instanceof Firebloom.Seed) return 0;
 		if (seed instanceof Icecap.Seed) return 1;
 		if (seed instanceof Stormvine.Seed) return 2;
-		if (seed instanceof Blindweed.Seed) return 3;
+		if (seed instanceof Sungrass.Seed) return 3;
 		return -1;
 	}
 
@@ -114,11 +110,7 @@ public class ElementalForm extends Buff {
 			case 0: immunities.add(Fire.class); immunities.add(Burning.class); break;
 			case 1: immunities.add(Freezing.class); immunities.add(Frost.class); immunities.add(Chill.class); break;
 			case 2: immunities.add(ConfusionGas.class); immunities.add(Vertigo.class); break;
-			case 3:
-				if (fourth == 1) { immunities.add(FormTrail.Stones.class); immunities.add(com.qsr.customspd.actors.buffs.Cripple.class); }
-				else if (fourth == 2) { immunities.add(FormTrail.Thorns.class); immunities.add(com.qsr.customspd.actors.buffs.Roots.class); }
-				else { immunities.add(Electricity.class); immunities.add(Paralysis.class); }
-				break;
+			case 3: immunities.add(Thorns.class); immunities.add(Roots.class); break;
 		}
 	}
 
@@ -131,11 +123,10 @@ public class ElementalForm extends Buff {
 			case 0: GameScene.add(Blob.seed(cell, Math.round(2 * strong), Fire.class)); break;
 			case 1: GameScene.add(Blob.seed(cell, Math.round(2 * strong), Freezing.class)); break;
 			case 2: GameScene.add(Blob.seed(cell, Math.round(8 * strong), ConfusionGas.class)); break;
-			case 3: {
-				Class<? extends Blob> kind = fourth == 1 ? FormTrail.Stones.class : fourth == 2 ? FormTrail.Thorns.class : Electricity.class;
-				GameScene.add(Blob.seed(cell, Math.round(2 * strong), kind));
+			case 3:
+				GameScene.add(Blob.seed(cell, Math.round(2 * strong), Thorns.class));
+				if (hero.sprite != null) GrassFx.branch(hero.sprite.parent, cell);
 				break;
-			}
 		}
 	}
 
@@ -179,7 +170,7 @@ public class ElementalForm extends Buff {
 			case 0: return BuffIndicator.FIRE;
 			case 1: return BuffIndicator.FROST;
 			case 2: return BuffIndicator.VERTIGO;
-			default: return BuffIndicator.RECHARGING;
+			default: return BuffIndicator.HERB_HEALING;
 		}
 	}
 

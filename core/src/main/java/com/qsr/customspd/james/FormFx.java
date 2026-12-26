@@ -15,17 +15,17 @@ import java.util.Random;
 /**
  * Transformação da Druida Elemental (James, 23/12): o elemento gira nos pés e uma linha acesa sobe pelo corpo.
  * Abaixo da linha ela já é o elemental; acima, ainda é como estava. Pintado ponto a ponto em volta do boneco,
- * usando o contorno dele para o fogo, o gelo, o ar e o raio nascerem do corpo. O rosto fica livre.
+ * usando o contorno dele para o fogo, o gelo, o ar e a grama nascerem do corpo. O rosto fica livre.
  */
 public class FormFx extends Image {
 
-	private static final int FIRE = 0, ICE = 1, AIR = 2, BOLT = 3;
+	private static final int FIRE = 0, ICE = 1, AIR = 2, GRASS = 3;
 	/** cores de cada forma, da borda para o miolo: as mesmas do boneco dela em cada elemento */
 	private static final int[][] COLORS = {
 			{0x9E0B0F, 0xCE3008, 0xFF5500, 0xFF881A, 0xFFBB33, 0xFFDD4C, 0xFFFFC8},
 			{0x1D5F8A, 0x2887BC, 0x34AFED, 0x61C9F6, 0x8EE3FF, 0xB9F1FF, 0xFFFFFF},
 			{0x848484, 0x9E9E9E, 0xB6B6B6, 0xCCCCCC, 0xE3E3E3, 0xF0F0F0, 0xFFFFFF},
-			{0x585800, 0xA2A200, 0xEBEB00, 0xF5F542, 0xFFFF85, 0xFFFFB8, 0xFFFFFF}};
+			{0x33391D, 0x156628, 0x197B30, 0x00B33B, 0x2EE62E, 0x99FF34, 0xE6FFB0}};
 
 	private static final int SIDE = 16, TOP = 24, BOTTOM = 7;
 	private static final float STEP = 1 / 30f, START = 0.25f, CLIMB = 0.75f, FULL = START + CLIMB, CALM = 1.5f, END = 1.95f;
@@ -153,7 +153,7 @@ public class FormFx extends Image {
 			if (element == FIRE) {
 				b.vy -= 45 * dt;
 				b.x += (float) Math.sin(time * 9 + b.phase) * (b.spark ? 6 : 9) * dt;
-			} else if (element == ICE && b.spark) b.x += (float) Math.sin(time * 5 + b.phase) * 8 * dt;
+			} else if (element != AIR && b.spark) b.x += (float) Math.sin(time * 5 + b.phase) * 8 * dt;
 		}
 		if (time > CALM) return;
 		//giro nos pés antes de acender
@@ -170,8 +170,8 @@ public class FormFx extends Image {
 				int[] e = edge.get(rnd.nextInt(edge.size()));
 				bit(e[0] + 0.5f, e[1] + 0.5f, -rand(14, 34), rnd.nextInt(9) == 0);
 			}
-		} else if (element == ICE) {
-			//floquinhos que caem devagar
+		} else if (element == ICE || element == GRASS) {
+			//floquinhos ou folhas que caem devagar
 			if (rnd.nextInt(2) == 0) {
 				int[] e = edge.get(rnd.nextInt(edge.size()));
 				bit(e[0] + rand(-6, 6), e[1] + rand(-9, 0), rand(6, 14), true);
@@ -215,7 +215,7 @@ public class FormFx extends Image {
 		if (element == FIRE) flames(col);
 		else if (element == ICE) crystals(col);
 		else if (element == AIR) ribbons(col);
-		else arcs(col);
+		else climber(col);
 		for (Bit b : bits) if (b.spark) {
 			float p = b.age / b.life;
 			around((int) b.x, (int) b.y, col[p < 0.4f ? 6 : p < 0.7f ? 4 : 2]);
@@ -322,53 +322,40 @@ public class FormFx extends Image {
 		}
 	}
 
-	/** raios curtos que pulam de um ponto a outro do contorno e do corpo para o chão */
-	private void arcs(int[] col) {
-		if (time > CALM + 0.25f) return;
-		int tick = (int) (time * 15);
-		Random jag = new Random(tick * 7919L + 13);
+	/** uma vinha sobe enrolada no corpo, abrindo folhas, e a grama cresce em volta dos pés */
+	private void climber(int[] col) {
+		float melt = time < CALM ? 1 : Math.max(0, (END - time) / (END - CALM));
 		float cx = w / 2f, feet = TOP + fh;
-		int n = time < START ? 2 : time < FULL ? 4 : time < CALM ? 5 : 2;
-		for (int i = 0; i < n; i++) {
-			float x0, y0, x1, y1;
-			if (edge.isEmpty() || i == 0) {
-				double o = jag.nextFloat() * 6.28;
-				x0 = cx + (float) Math.cos(o) * 11;
-				y0 = feet + (float) Math.sin(o) * 3;
-				x1 = cx + (float) Math.cos(o + 1.6) * 8;
-				y1 = feet + (float) Math.sin(o + 1.6) * 3;
+		//tufos em meia-lua, cada folha com a ponta clara da grama-solar
+		for (int i = 0; i < 11; i++) {
+			float o = (i - 5) / 5f, tall = (2.5f + 3.5f * noise(i, 3)) * grow(START * 0.5f + 0.04f * Math.abs(i - 5)) * melt;
+			float lean = o * 0.35f + 0.12f * (float) Math.sin(time * 5 + i);
+			for (int k = 0; k < tall; k++)
+				around(Math.round(cx - 0.5f + o * 8 + lean * k), Math.round(feet + 1 - Math.abs(o) * 2) - k, col[k > tall - 1 && i % 2 == 0 ? 5 : k > tall / 2 ? 3 : 1 + i % 2]);
+		}
+		float top = Math.min(line(), fh * 0.95f) * melt;
+		int last = -1;
+		for (float z = 0; z < top; z += 0.05f) {
+			float turn = z * 0.75f, sin = (float) Math.sin(turn), r = 7.5f + (float) Math.sin(z * 0.4f);
+			int x = Math.round(cx - 0.5f + (float) Math.cos(turn) * r), y = Math.round(feet - 1 - z + sin * 1.5f);
+			//na frente só cruza o corpo abaixo do rosto
+			boolean front = sin > 0 && z < fh * 0.45f;
+			if (front) {
+				dot(x, y + 1, col[0]);
+				dot(x, y, col[4]);
 			} else {
-				int[] e = edge.get(jag.nextInt(edge.size()));
-				x0 = e[0];
-				y0 = e[1];
-				float out = x0 < cx ? -1 : 1;
-				x1 = x0 + out * (5 + jag.nextFloat() * 8);
-				y1 = y0 - 9 + jag.nextFloat() * 14;
+				around(x, y + 1, col[0]);
+				around(x, y, col[sin > 0 ? 4 : 2]);
 			}
-			bolt(x0, y0, x1, y1, jag, col);
-		}
-		//descarga que vem do alto quando a linha chega à cabeça
-		if (time > FULL - 0.05f && time < FULL + 0.2f) {
-			bolt(cx + jag.nextFloat() * 10 - 5, 0, cx, TOP + 1, jag, col);
-			bolt(cx, TOP + 1, cx - 13, feet, jag, col);
-			bolt(cx, TOP + 1, cx + 13, feet, jag, col);
-		}
-	}
-
-	private void bolt(float x0, float y0, float x1, float y1, Random jag, int[] col) {
-		float len = (float) Math.hypot(x1 - x0, y1 - y0), ox = -(y1 - y0) / Math.max(1, len), oy = (x1 - x0) / Math.max(1, len);
-		int parts = Math.max(2, Math.round(len / 4));
-		float px = x0, py = y0;
-		for (int p = 1; p <= parts; p++) {
-			float q = p / (float) parts, off = p == parts ? 0 : (jag.nextFloat() - 0.5f) * 5;
-			float nx = x0 + (x1 - x0) * q + ox * off, ny = y0 + (y1 - y0) * q + oy * off;
-			for (float t = 0; t <= 1; t += 0.12f) {
-				int x = Math.round(px + (nx - px) * t), y = Math.round(py + (ny - py) * t);
-				around(x + 1, y, col[2]);
-				around(x, y, col[6]);
+			//uma folha a cada volta do lado de fora
+			int leaf = (int) (turn / 1.6f);
+			if (leaf != last && z < top - 1.5f) {
+				last = leaf;
+				int out = Math.cos(turn) < 0 ? -1 : 1;
+				around(x + out, y - 1, col[5]);
+				around(x + 2 * out, y - 1, col[3]);
+				around(x + 2 * out, y - 2, col[5]);
 			}
-			px = nx;
-			py = ny;
 		}
 	}
 

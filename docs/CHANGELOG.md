@@ -1,5 +1,13 @@
 # Changelog
 
+## Druida: forma de grama no lugar da de raio
+
+- A Druida Elemental não vira mais raio. Agora ela come a grama-solar e vira grama.
+- O rastro da forma de grama é um espinheiro, que prende e arranha quem pisa. Ela não fica presa nele.
+- Especial Espinheiro: vinhas saem do chão, machucam todos em volta do alvo e os prendem por 6 turnos.
+- Coração da Grama, no lugar do Coração do Raio: seus golpes curam de 5% a 20% do dano causado.
+- A forma de raio era a mais forte de todas. A de grama bate menos, mais perto do gelo, do ar e do fogo.
+
 ## Erros que fechavam ou travavam a partida
 
 - A partida salva com as abelhas da Druida volta a abrir.

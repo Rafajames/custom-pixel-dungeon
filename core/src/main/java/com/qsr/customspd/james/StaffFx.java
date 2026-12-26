@@ -4,7 +4,6 @@ import com.badlogic.gdx.graphics.Pixmap;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Actor;
 import com.qsr.customspd.actors.Char;
-import com.qsr.customspd.effects.Lightning;
 import com.qsr.customspd.items.wands.Wand;
 import com.qsr.customspd.items.wands.WandOfCorrosion;
 import com.qsr.customspd.items.wands.WandOfDisintegration;
@@ -102,7 +101,7 @@ public class StaffFx extends Image {
 		spikes(parent, from, to, hit, 0);
 	}
 
-	/** kind: 0 lava, 1 gelo, 2 ar, 3 raio (cai do céu) */
+	/** kind: 0 lava, 1 gelo, 2 ar */
 	public static void spikes(Group parent, int from, int to, Callback hit, int kind) {
 		PointF a = DungeonTilemap.tileCenterToWorld(from), b = DungeonTilemap.tileCenterToWorld(to);
 		a.y += 2;
@@ -113,10 +112,6 @@ public class StaffFx extends Image {
 		}
 		if (kind == 2) {
 			WindWaves.cast(parent, from, to, hit);
-			return;
-		}
-		if (kind == 3) {
-			sky(parent, to, hit);
 			return;
 		}
 		parent.addToFront(new StaffFx(SPIKES, kind, a, b, hit));
@@ -146,30 +141,22 @@ public class StaffFx extends Image {
 		return cells;
 	}
 
-	/** até onde o chão crepita em volta do raio, em casas (um pouco menos que a Chuva de Meteoros do cajado) */
-	public static final int SHOCK = 3;
+	/** até onde vai o Espinheiro da Druida, em casas (um pouco menos que a Chuva de Meteoros do cajado) */
+	public static final int REACH = 3;
 
-	/** as casas que o raio do céu eletrifica: até SHOCK casas do alvo, à vista e sem parede */
-	public static ArrayList<Integer> shocked(int cell) {
+	/** as casas do Espinheiro: até REACH casas do alvo, à vista e sem parede */
+	public static ArrayList<Integer> near(int cell) {
 		ArrayList<Integer> out = new ArrayList<>();
 		Level l = Dungeon.level;
 		int w = l.width(), cx = cell % w, cy = cell / w;
-		for (int y = Math.max(0, cy - SHOCK); y <= Math.min(l.height() - 1, cy + SHOCK); y++)
-			for (int x = Math.max(0, cx - SHOCK); x <= Math.min(w - 1, cx + SHOCK); x++) {
+		for (int y = Math.max(0, cy - REACH); y <= Math.min(l.height() - 1, cy + REACH); y++)
+			for (int x = Math.max(0, cx - REACH); x <= Math.min(w - 1, cx + REACH); x++) {
 				int c = x + y * w;
-				if ((x - cx) * (x - cx) + (y - cy) * (y - cy) <= SHOCK * SHOCK + 1 && !l.solid[c] && l.heroFOV[c]) out.add(c);
+				if ((x - cx) * (x - cx) + (y - cy) * (y - cy) <= REACH * REACH + 1 && !l.solid[c] && l.heroFOV[c]) out.add(c);
 			}
 		return out;
 	}
 
-	/** raio do céu: o raio amarelo do especial do cajado (Lightning forte), na vertical */
-	public static void sky(Group parent, int cell, Callback hit) {
-		PointF ground = DungeonTilemap.tileCenterToWorld(cell);
-		Lightning.nextPower = 2;
-		parent.addToFront(new Lightning(new PointF(ground.x, ground.y - 120), ground, hit));
-	}
-
-	/** folga em volta do disparo: a chama sobe bem acima do alvo */
 	private static final int SIDE = 34, TOP = 70;
 	private static final float STEP = 1 / 30f;
 

@@ -148,8 +148,8 @@ public class Duelo {
 
 	private static void all() {
 		if (FORMS) {
-			String[] names = {"fogo", "gelo", "ar", new String[]{"raio", "pedra", "grama"}[ElementalForm.fourth]};
-			for (int r = 0; r < 2; r++) for (int f = ElementalForm.fourth == 0 ? 0 : 3; f < 4; f++) {
+			String[] names = {"fogo", "gelo", "ar", "grama"};
+			for (int r = 0; r < 2; r++) for (int f = 0; f < 4; f++) {
 				Style s = new Style(names[f] + (r == 0 ? " parada" : " recuando"), HeroClass.DRUID, ElementalForm.SUBCLASS, Fists.LAVA + f);
 				s.form = f;
 				s.retreat = r == 1;

@@ -244,14 +244,14 @@ public final class DruidTalents {
 			case 2: //Coração do Vento
 				if (chance(15 * points(Talent.DR_HEART_WIND))) push(hero, enemy);
 				break;
-			case 3: //Coração do Raio
-				if (ElementalForm.fourth == 1) break;
-				if (ElementalForm.fourth == 2) {
-					hero.HP = Math.min(hero.HT, hero.HP + Math.round(damage * 0.05f * points(Talent.DR_HEART_STORM)));
-					break;
+			case 3: { //Coração da Grama: o golpe cura (James 26/12, no lugar do pulo do raio)
+				int heal = Math.min(hero.HT - hero.HP, Math.round(damage * 0.05f * points(Talent.DR_HEART_STORM)));
+				if (heal > 0) {
+					hero.HP += heal;
+					if (hero.sprite != null) hero.sprite.showStatus(CharSprite.POSITIVE, "+" + heal);
 				}
-				if (points(Talent.DR_HEART_STORM) > 0) chain(hero, enemy, Math.round(damage * 0.25f * points(Talent.DR_HEART_STORM)));
 				break;
+			}
 		}
 		switch (MetaForm.current(hero)) {
 			case MetaForm.LOBO: //Alma do Lobo
@@ -291,23 +291,6 @@ public final class DruidTalents {
 		int to = enemy.pos + (enemy.pos - hero.pos);
 		com.qsr.customspd.mechanics.Ballistica way = new com.qsr.customspd.mechanics.Ballistica(enemy.pos, to, com.qsr.customspd.mechanics.Ballistica.MAGIC_BOLT);
 		com.qsr.customspd.items.wands.WandOfBlastWave.throwChar(enemy, way, 1, false, false, hero);
-	}
-
-	/** Coração do Raio: o golpe pula para o inimigo mais perto (até 2 casas) */
-	private static void chain(Hero hero, Char enemy, int dmg) {
-		if (dmg <= 0) return;
-		Mob next = null;
-		for (Mob m : Dungeon.level.mobs) {
-			if (m == enemy || !m.isAlive() || m.alignment != Char.Alignment.ENEMY) continue;
-			int d = Dungeon.level.distance(enemy.pos, m.pos);
-			if (d <= 2 && (next == null || d < Dungeon.level.distance(enemy.pos, next.pos))) next = m;
-		}
-		if (next == null) return;
-		if (enemy.sprite != null && next.sprite != null && enemy.sprite.parent != null) {
-			enemy.sprite.parent.addToFront(new com.qsr.customspd.effects.Lightning(enemy.sprite.center(), next.sprite.center(), null));
-		}
-		Sample.INSTANCE.play(Assets.Sounds.LIGHTNING);
-		next.damage(dmg, new com.qsr.customspd.items.weapon.enchantments.Shocking());
 	}
 
 	/** Instinto Selvagem (James 23/12): +1 turno de forma de animal por ponto */

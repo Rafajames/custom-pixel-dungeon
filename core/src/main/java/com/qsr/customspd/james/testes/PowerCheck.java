@@ -289,8 +289,8 @@ class PowerCheck {
 		add(Fists.LAVA, d, ElementalForm.SUBCLASS, 100).before(h -> form(h, 0)).at(4, 0, 5, 1).safe(6, 0).aim(4).dmg(lo * .75f, hi * .75f, 1);
 		add(Fists.ICE, d, ElementalForm.SUBCLASS, 100).before(h -> form(h, 1)).at(2, 0, 4, 0).safe(-1, 0).aim(4).dmg(lo * .75f, hi * .75f, 1).buff(Frost.class, 6);
 		add(Fists.WIND, d, ElementalForm.SUBCLASS, 100).before(h -> form(h, 2)).at(2, 0, 5, 1).safe(7, 0).aim(4).dmg(lo * .75f, hi * .75f, 1);
-		add(Fists.BOLT, d, ElementalForm.SUBCLASS, 100).before(h -> form(h, 3)).at(4, 0, 6, 0).safe(8, 0).aim(4).dmg(lo * .75f, hi * .75f, 1).buff(Paralysis.class, 3)
-				.also(h -> shocked ? "" : " chaoSemRaio");
+		add(Fists.THICKET, d, ElementalForm.SUBCLASS, 100).before(h -> form(h, 3)).at(4, 0, 6, 0).safe(8, 0).aim(4).dmg(lo * .75f, hi * .75f, 1).buff(com.qsr.customspd.actors.buffs.Roots.class, 6)
+				.also(h -> Dungeon.level.map[cell(4, 1)] == Terrain.GRASS ? "" : " chaoSemGrama");
 
 		//Druida Metamorfa: a barra cheia desce 1/8 por turno (12%); tocar de novo solta o especial e gasta 50
 		for (int i = 0; i < 3; i++) {
@@ -486,7 +486,7 @@ class PowerCheck {
 	private static float castAt;
 	private static final ArrayList<Dummy> dummies = new ArrayList<>();
 	private static int swapTo;
-	private static boolean second, again, burned, shocked;
+	private static boolean second, again, burned;
 
 	static int cell(int dx, int dy) {
 		return x0 + HX + dx + (y0 + HY + dy) * Dungeon.level.width();
@@ -738,7 +738,6 @@ class PowerCheck {
 	}
 
 	private static void measure(Hero hero, Case c) throws Exception {
-		shocked = Blob.volumeAt(cell(4, 0), Electricity.class) > 0;
 		String bad = "";
 		if (!second) {
 			int spent = 100 - Fists.of(hero).energy();
