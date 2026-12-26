@@ -85,7 +85,8 @@ public abstract class Wand extends Item {
 
 	private static final int USES_TO_ID = 10;
 	private float usesLeftToID = USES_TO_ID;
-	private float availableUsesToID = USES_TO_ID/2f;
+	//26/12 (Claude, a pedido do James): a varinha se identifica só com os disparos, sem precisar subir de nível
+	private float availableUsesToID = USES_TO_ID;
 
 	protected int collisionProperties = Ballistica.MAGIC_BOLT;
 	
@@ -300,7 +301,8 @@ public abstract class Wand extends Item {
 	@Override
 	public String status() {
 		if (levelKnown) {
-			return (curChargeKnown ? curCharges : "?") + "/" + maxCharges;
+			//o grau dá cargas a mais: enquanto ele está oculto, o total não aparece
+			return (curChargeKnown ? curCharges : "?") + "/" + (com.qsr.customspd.james.Rarity.hidden(this) ? "?" : maxCharges);
 		} else {
 			return null;
 		}
@@ -410,7 +412,7 @@ public abstract class Wand extends Item {
 	public int specialCost = 0;
 
 	public void wandUsed() {
-		if (!isIdentified()) {
+		if (!isIdentified() || com.qsr.customspd.james.Rarity.hidden(this)) {
 			float uses = Math.min( availableUsesToID, Talent.itemIDSpeedFactor(Dungeon.hero, this) );
 			availableUsesToID -= uses;
 			usesLeftToID -= uses;
@@ -560,7 +562,7 @@ public abstract class Wand extends Item {
 	public void reset() {
 		super.reset();
 		usesLeftToID = USES_TO_ID;
-		availableUsesToID = USES_TO_ID/2f;
+		availableUsesToID = USES_TO_ID;
 	}
 
 	public int collisionProperties(int target){

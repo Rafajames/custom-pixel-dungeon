@@ -50,11 +50,11 @@ public class WndForja extends Window {
 
 		RenderedTextBlock name = PixelScene.renderTextBlock(item == null ? Tr.t("No item") : item.title(), 7);
 		name.maxWidth(WIDTH - SLOT - 4);
-		name.hardlight(item == null ? GREY : Rarity.color(Math.min(Rarity.MAX, item.rarity)));
+		name.hardlight(item == null ? GREY : Rarity.color(Math.min(Rarity.MAX, Rarity.shown(item))));
 		name.setPos(SLOT + 4, pos + 1);
 		add(name);
 		RenderedTextBlock hint = PixelScene.renderTextBlock(item == null ? Tr.t("Tap the square to choose.")
-				: !Rarity.gradable(item) ? Tr.t("Tap the item to change it.")
+				: !Rarity.gradable(item) || !Rarity.known(item) ? Tr.t("Tap the item to change it.")
 				: Tr.t("Grade ") + Rarity.nameOf(Math.min(Rarity.MAX, item.rarity)) + Tr.t(". Tap the item to change it."), 6);
 		hint.maxWidth(WIDTH - SLOT - 4);
 		hint.hardlight(GREY);
@@ -71,6 +71,13 @@ public class WndForja extends Window {
 		if (!Rarity.gradable(item)) {
 			pos = header(Tr.t("Improvement"), pos);
 			pos = text(Tr.t("This item has no grade. Its fragments give it +1."), pos, 6, 0xFFFFFF);
+			resize(WIDTH, (int) improvement(pos));
+			return;
+		}
+
+		//grau ainda escondido: nada aqui pode entregar a resposta
+		if (!Rarity.known(item)) {
+			pos = text(Forja.unknown(item), pos, 6, 0xFFFFFF);
 			resize(WIDTH, (int) improvement(pos));
 			return;
 		}

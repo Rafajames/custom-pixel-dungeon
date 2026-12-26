@@ -152,7 +152,7 @@ abstract public class Weapon extends KindOfWeapon {
 			}
 		}
 		
-		if (!levelKnown && attacker == Dungeon.hero) {
+		if ((!levelKnown || com.qsr.customspd.james.Rarity.hidden(this)) && attacker == Dungeon.hero) {
 			float uses = Math.min( availableUsesToID, Talent.itemIDSpeedFactor(Dungeon.hero, this) );
 			availableUsesToID -= uses;
 			usesLeftToID -= uses;
@@ -169,7 +169,7 @@ abstract public class Weapon extends KindOfWeapon {
 	
 	public void onHeroGainExp( float levelPercent, Hero hero ){
 		levelPercent *= Talent.itemIDSpeedFactor(hero, this);
-		if (!levelKnown && isEquipped(hero) && availableUsesToID <= USES_TO_ID/2f) {
+		if ((!levelKnown || com.qsr.customspd.james.Rarity.hidden(this)) && isEquipped(hero) && availableUsesToID <= USES_TO_ID/2f) {
 			//gains enough uses to ID over 0.5 levels
 			availableUsesToID = Math.min(USES_TO_ID/2f, availableUsesToID + levelPercent * USES_TO_ID);
 		}

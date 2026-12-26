@@ -78,7 +78,8 @@ public class SalvageBench extends NPC {
 
 	public static boolean canSalvage( Item item ) {
 		//qualquer armadura, até as especiais, menos a vestida e a lendária
-		if (item instanceof Armor) return !item.isEquipped(Dungeon.hero) && item.rarity < Rarity.MAX;
+		//armadura só desmonta depois de identificada: a recusa não revela o grau (como a Forja)
+		if (item instanceof Armor) return !item.isEquipped(Dungeon.hero) && Rarity.known(item) && item.rarity < Rarity.MAX;
 		return (item instanceof Weapon || item instanceof Armor || item instanceof Wand || item instanceof Ring)
 				&& !item.unique && !item.isEquipped(Dungeon.hero);
 	}
@@ -86,9 +87,11 @@ public class SalvageBench extends NPC {
 	/** fragmentos por varinha, por anel e por +1 (metade do que o +1 custa) */
 	static final int WAND = 3, RING = 4, PER_LEVEL = Fragments.PER_UPGRADE / 2;
 
-	/** o valor como o jogador pode saber: com o nível desconhecido, "4 ou mais" */
+	/** o valor como o jogador pode saber: com o nível ou o grau desconhecido, "4 ou mais" */
 	public static String shown( Item item ) {
-		return item.levelKnown ? value(item) + "" : Tr.t("%d or more", base(item) + Forja.spent(item) / 2);
+		boolean grade = Rarity.known(item) || !Rarity.gradable(item);
+		if (item.levelKnown && grade) return value(item) + "";
+		return Tr.t("%d or more", base(item) + (item.levelKnown ? levels(item) : 0) + (grade ? Forja.spent(item) / 2 : 0));
 	}
 
 	/** a linha da ficha do item: quanto ele rende na bancada */
@@ -100,7 +103,11 @@ public class SalvageBench extends NPC {
 	/** quantos fragmentos (do tipo do item) o item rende */
 	public static int value( Item item ) {
 		//e metade dos fragmentos gastos na forja
-		return base(item) + PER_LEVEL * Math.max(0, item.trueLevel()) + Forja.spent(item) / 2;
+		return base(item) + levels(item) + Forja.spent(item) / 2;
+	}
+
+	private static int levels( Item item ) {
+		return PER_LEVEL * Math.max(0, item.trueLevel());
 	}
 
 	private static int base( Item item ) {
