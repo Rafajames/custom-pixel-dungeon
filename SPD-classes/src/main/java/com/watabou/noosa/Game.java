@@ -81,6 +81,8 @@ public class Game implements ApplicationListener {
 	public static float elapsed = 0f;
 	/** > 0: cada quadro avança esse tempo fixo (gravação de quadros no teste automático) */
 	public static float fixedStep = 0f;
+	/** o jogo segue igual, só não pinta a tela (partidas do robô de testes) */
+	public static boolean skipDraw = false;
 	public static float timeTotal = 0f;
 	public static long realTime = 0;
 
@@ -167,14 +169,16 @@ public class Game implements ApplicationListener {
 			if (DeviceCompat.isAndroid()) return;
 		}
 
-		NoosaScript.get().resetCamera();
-		NoosaScriptNoLighting.get().resetCamera();
-		Gdx.gl.glDisable(Gdx.gl.GL_SCISSOR_TEST);
-		Gdx.gl.glClear(Gdx.gl.GL_COLOR_BUFFER_BIT);
-		draw();
+		if (!skipDraw) {
+			NoosaScript.get().resetCamera();
+			NoosaScriptNoLighting.get().resetCamera();
+			Gdx.gl.glDisable(Gdx.gl.GL_SCISSOR_TEST);
+			Gdx.gl.glClear(Gdx.gl.GL_COLOR_BUFFER_BIT);
+			draw();
 
-		Gdx.gl.glDisable( Gdx.gl.GL_SCISSOR_TEST );
-		
+			Gdx.gl.glDisable( Gdx.gl.GL_SCISSOR_TEST );
+		}
+
 		step();
 	}
 	

@@ -1,6 +1,6 @@
 name: Jogador de testes
-# O jogador de testes joga o jogo de verdade (um personagem por máquina, todos ao mesmo tempo),
-# andar por andar, e grava tudo. No fim junta os números e os gráficos no branch "jogador-resultados".
+# O jogador de testes joga o jogo de verdade, andar por andar, sem desenhar a tela, com 4 partidas ao mesmo tempo
+# em cada máquina (tools/jogar_lote.sh), e grava tudo. No fim junta os números e os gráficos no branch "jogador-resultados".
 # Agendamento noturno DESLIGADO em 23/12 a pedido do James (era 03:00 de Manaus, 07:00 UTC: schedule + cron "0 7 * * *"). Roda só pelo botão (Actions -> "Jogador de testes" -> Run workflow).
 on:
   workflow_dispatch:
@@ -18,34 +18,60 @@ on:
         required: false
         default: ""
       semente:
-        description: "Número dos mapas do trecho (o mesmo número repete os mapas, para comparar antes e depois)"
+        description: "Número dos mapas do trecho (o mesmo número repete os mapas, para comparar antes e depois). Aceita vários: 1 2 3"
         required: false
         default: "1"
+      regras:
+        description: "Regras de dificuldade a comparar, separadas por ; (nome=tabela do tools/alivio.py). Exemplo: atual=; b=70:.84:.68 100:.84:.68. Vazio = o jogo como está"
+        required: false
+        default: ""
 permissions:
   contents: write
 concurrency:
-  # um trecho curto não espera a rodada completa
-  group: jogador${{ github.event.inputs.trecho && '-trecho' || '' }}
+  # um trecho curto não espera ninguém; a rodada completa espera a outra
+  group: jogador${{ github.event.inputs.trecho && format('-{0}', github.run_id) || '' }}
   cancel-in-progress: false
 jobs:
   lista:
     runs-on: ubuntu-latest
     outputs:
       classes: ${{ steps.c.outputs.classes }}
+      lotes: ${{ steps.c.outputs.lotes }}
+      varias: ${{ steps.c.outputs.varias }}
     steps:
       - id: c
+        env:
+          CLASSES: ${{ github.event.inputs.classes }}
+          TRECHO: ${{ github.event.inputs.trecho }}
+          SEMENTES: ${{ github.event.inputs.semente }}
+          REGRAS: ${{ github.event.inputs.regras }}
         run: |
-          c="${{ github.event.inputs.classes }}"
-          [ -z "$c" ] && c="FIGHTER,ARCHER,SPECTRAL,SUMMONER,DRUID,WARRIOR,MAGE,ROGUE,HUNTRESS,DUELIST,CLERIC"
-          echo "classes=$(echo "$c" | python3 -c 'import sys,json;print(json.dumps([x.strip().upper() for x in sys.stdin.read().split(",") if x.strip()]))')" >> "$GITHUB_OUTPUT"
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os, re
+          todas = "FIGHTER,ARCHER,SPECTRAL,SUMMONER,DRUID,WARRIOR,MAGE,ROGUE,HUNTRESS,DUELIST,CLERIC"
+          classes = [c.upper() for c in re.findall(r"\w+", os.environ["CLASSES"] or todas)]
+          sementes = re.findall(r"\d+", os.environ["SEMENTES"]) or ["1"]
+          regras = [r.strip() for r in os.environ["REGRAS"].split(";") if r.strip()] or ["atual="]
+          for r in regras:
+              assert re.fullmatch(r"\w+=[\d:. ]*", r), "regra mal escrita: " + r
+          # um trecho é curto: a máquina joga todos os personagens de uma regra e semente. O jogo todo: 4 por máquina.
+          n = 12 if os.environ["TRECHO"] else 4
+          grupos = [" ".join(classes[i:i + n]) for i in range(0, len(classes), n)]
+          lotes = [{"id": f"{r.split('=')[0]}-{s}-{i}", "regra": r, "semente": s, "classes": g}
+                   for r in regras for s in sementes for i, g in enumerate(grupos, 1)]
+          print("classes=" + ",".join(classes))
+          print("lotes=" + json.dumps(lotes))
+          print("varias=" + ("sim" if len(regras) * len(sementes) > 1 else ""))
+          PY
   jogar:
     needs: lista
+    name: jogar (${{ matrix.lote.id }})
     runs-on: ubuntu-latest
     timeout-minutes: 350
     strategy:
       fail-fast: false
       matrix:
-        classe: ${{ fromJson(needs.lista.outputs.classes) }}
+        lote: ${{ fromJson(needs.lista.outputs.lotes) }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-java@v5
@@ -55,43 +81,17 @@ jobs:
           cache: gradle
       - run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri
       - name: Jogar
+        env:
+          M: ${{ github.event.inputs.minutos }}
+          TRECHO: ${{ github.event.inputs.trecho }}
         run: |
-          mkdir -p resultado
-          export JAMES_AUTOTEST="$GITHUB_WORKSPACE/resultado"
-          export JAMES_VITRINE=jogador
-          export JAMES_CLASSE=${{ matrix.classe }}
-          M="${{ github.event.inputs.minutos }}"; [ -z "$M" ] && M=120; [ "$M" -lt 1 ] && M=1; [ "$M" -gt 300 ] && M=300
-          export JAMES_TEMPO=$M
-          export JAMES_TRECHO="${{ github.event.inputs.trecho }}"
-          export JAMES_SEMENTE="${{ github.event.inputs.semente }}"
-          # os jobs baixam as dependências ao mesmo tempo e o Maven Central responde 429 (muitos pedidos): espalha o começo
-          sleep $(( RANDOM % 240 ))
-          for vez in 1 2 3 4 5 6 7; do
-            rm -f resultado/relatorio.txt resultado/jogador_*.csv
-            timeout $(( M * 60 + 600 )) xvfb-run -a -s "-screen 0 1280x800x24" bash gradlew desktop:debug --no-daemon > resultado/log.txt 2>&1 && saida=0 || saida=$?
-            echo "SAIDA $saida" >> resultado/log.txt
-            # diz como a partida terminou (tools/jogador_situacao.py): 0 concluída, 75 nem chegou a jogar, 1 deu errado
-            python3 tools/jogador_situacao.py resultado/log.txt ${{ matrix.classe }} resultado > resultado/frase.txt && fim=0 || fim=$?
-            cat resultado/frase.txt
-            # só tenta de novo quando a partida não começou (download recusado, tela que não abriu)
-            [ "$fim" = 75 ] && [ "$vez" -lt 7 ] || break
-            echo "tentando de novo ($vez)"
-            sleep $(( 90 * vez ))
-          done
-          mv resultado/relatorio.txt resultado/relatorio_${{ matrix.classe }}.txt 2>/dev/null || true
-          cp resultado/log.txt resultado/log_${{ matrix.classe }}.txt 2>/dev/null || true
-          grep -E "JOGADOR (resultado|fim)" resultado/log.txt | tail -3 || true
-          # só partida concluída fica verde
-          if [ "$fim" != 0 ]; then echo "::error::$(tail -1 resultado/frase.txt)"; exit 1; fi
+          [ -z "$M" ] && M=120; [ "$M" -lt 1 ] && M=1; [ "$M" -gt 300 ] && M=300
+          MINUTOS=$M bash tools/jogar_lote.sh resultado "$TRECHO" "${{ matrix.lote.classes }}" "${{ matrix.lote.semente }}" "${{ matrix.lote.regra }}"
       - uses: actions/upload-artifact@v5
         if: always()
         with:
-          name: jogador-${{ matrix.classe }}
-          path: |
-            resultado/*.csv
-            resultado/relatorio_*.txt
-            resultado/log_*.txt
-            resultado/situacao_*.txt
+          name: jogador-${{ matrix.lote.id }}
+          path: resultado
           if-no-files-found: ignore
   juntar:
     needs: [lista, jogar]
@@ -106,13 +106,32 @@ jobs:
           path: partes
           pattern: jogador-*
           merge-multiple: true
-      - run: pip install matplotlib
+      - name: Guardar várias regras ou sementes (uma pasta por partida)
+        if: needs.lista.outputs.varias
+        run: |
+          url="https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git"
+          for vez in 1 2 3 4 5; do
+            rm -rf r; git clone -q --depth 1 -b jogador-resultados "$url" r
+            hist="r/conferencias/regras_${{ github.run_id }}"
+            mkdir -p "$hist"; cp -r partes/. "$hist/"
+            git -C r config user.name teste && git -C r config user.email teste@users.noreply.github.com
+            git -C r add -A && git -C r commit -qm "Jogador de testes: regras em um trecho"
+            git -C r push -q "$url" HEAD:jogador-resultados && exit 0
+            sleep $(( vez * 7 ))
+          done
+          exit 1
+      - if: "!needs.lista.outputs.varias"
+        run: pip install matplotlib
       - name: Juntar números e gráficos
+        if: "!needs.lista.outputs.varias"
         run: |
           mkdir -p partes
-          python3 tools/jogador_resumo.py partes saida "$(echo '${{ needs.lista.outputs.classes }}' | tr -d '[]" ')"
+          # uma pasta por partida; com uma regra e uma semente só, cabe tudo na mesma pasta, que é a que o resumo lê
+          mkdir -p junto; cp partes/jogador-*/* junto/ 2>/dev/null || true; rm -f junto/frase.txt
+          python3 tools/jogador_resumo.py junto saida "${{ needs.lista.outputs.classes }}"
           cat saida/situacao.md >> "$GITHUB_STEP_SUMMARY"
       - name: Guardar no branch jogador-resultados
+        if: "!needs.lista.outputs.varias"
         run: |
           dia=$(TZ=America/Sao_Paulo date +%Y-%m-%d_%H%M)
           url="https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git"
@@ -121,10 +140,10 @@ jobs:
           # rodada de conferência (fora do main) vai para "conferencia", sem mexer no "ultimo"
           if [ "${{ github.ref_name }}" = main ]; then pasta=ultimo; hist="rodadas/$dia"; else pasta=conferencia; hist="conferencias/$dia"; fi
           rm -rf "$pasta" && mkdir -p "$hist" "$pasta"
-          cp -r ../saida/. ../partes/. "$hist/"; cp -r ../saida/. ../partes/. "$pasta/"
+          cp -r ../saida/. ../junto/. "$hist/"; cp -r ../saida/. ../junto/. "$pasta/"
           git config user.name teste && git config user.email teste@users.noreply.github.com
           git add -A && git commit -qm "Jogador de testes $dia"
           git push -q "$url" HEAD:jogador-resultados
       - name: A rodada está completa?
-        if: always()
+        if: always() && !needs.lista.outputs.varias
         run: python3 tools/jogador_resumo.py --conferir saida

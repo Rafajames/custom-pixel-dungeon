@@ -150,6 +150,7 @@ public class Explorador {
 		limitMs = minutes * 60_000L;
 		for (int i = 0; i < Cheats.KEYS.length; i++) Cheats.set(i, false);
 		Game.fixedStep = 0.5f; //animações rápidas
+		Game.skipDraw = System.getenv("JAMES_DESENHAR") == null; //pintar a tela era 95% do tempo da partida, e ninguém olha
 		csv = new StringBuilder("classe,andar,nome,profundidade,nivel,vida_max,forca,turnos,inimigos_mortos,dano_dado,dano_tomado,mortes,sem_comida,itens,ouro,xp,segundos,build,eventos\n");
 		watchScreen();
 		judge = new Jogador(Dungeon.hero, Dungeon.hero.heroClass);
