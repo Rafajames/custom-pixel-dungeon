@@ -55,7 +55,7 @@ class ArenaReturn {
 		switch (step) {
 			case 0:
 				((BossFloor) Dungeon.level).enterArena(false);
-				//a Guardiã usa a folha-fugaz para ir à escada, que não existe durante a luta
+				//a Guardiã usa a folha-fantasma para ir à escada, que não existe durante a luta
 				HeroSubClass sub = hero.subClass;
 				hero.subClass = HeroSubClass.WARDEN;
 				Fadeleaf leaf = new Fadeleaf();

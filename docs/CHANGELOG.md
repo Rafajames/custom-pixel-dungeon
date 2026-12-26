@@ -3,7 +3,7 @@
 ## Voltar para um mini chefe
 
 - Sair da luta de um mini chefe sem vencer e voltar depois não fecha mais o jogo: o herói aparece onde a luta começou e ela continua.
-- A folha-fugaz da Guardiã não fecha mais o jogo dentro da arena de um mini chefe.
+- A folha-fantasma da Guardiã não fecha mais o jogo dentro da arena de um mini chefe.
 
 ## Druida amiga do mato
 
