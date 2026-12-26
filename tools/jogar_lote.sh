@@ -6,7 +6,7 @@
 # TRECHO "" = o jogo todo. A tabela da regra é a do tools/alivio.py (vazia = o jogo como está no código).
 # MINUTOS=limite por partida (120). JUNTAS=partidas ao mesmo tempo (uma por processador).
 # HEROIS=pasta: o trecho começa com um herói guardado (heroi_ANDAR_CLASSE_SEMENTE.dat), e não com o montado. A partida longa guarda
-#   os heróis ao chegar no 28, 53, 79 e 106, na pasta de cada partida. Com menos heróis que sementes, eles se repetem em mapas novos.
+#   os heróis ao chegar no 28, 53, 79 e 106, na pasta de cada partida; o trecho com HEROIS também. Com menos heróis que sementes, eles se repetem em mapas novos.
 # Resultado: SAIDA/jogador-<regra>-<semente>-<CLASSE>/ (csv, relatorio, log e situacao).
 set -u
 raiz=$(cd "$(dirname "$0")/.." && pwd)
