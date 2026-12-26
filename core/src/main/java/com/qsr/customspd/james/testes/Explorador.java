@@ -1100,6 +1100,8 @@ public class Explorador {
 		if (hero.belongings.getItem(TeleportRune.class) != null) return false;
 		Ending.State s = Ending.state(hero);
 		if ((s.questsDone & (1 << 6)) != 0) return false;
+		//na fila, o martelo vem antes da runa; o robô não faz essa missão, então ela conta como feita, sem prêmio
+		s.questsDone |= 1 << com.qsr.customspd.james.QuestLine.HAMMER;
 		boolean taken = (s.questsTaken & (1 << 6)) != 0;
 		int stones = runestonesIn(hero);
 		boolean inTown = Towns.KEYS[0].equals(floor);
@@ -1225,7 +1227,7 @@ public class Explorador {
 			Towns.Quest q = ((Towns.TownFolk) m).folk().quest;
 			if (q == null) continue;
 			int bit = 1 << q.id;
-			boolean todo = (log.taken & bit) == 0 || ((log.done & bit) == 0 && Towns.ready(hero, log, q));
+			boolean todo = ((log.taken & bit) == 0 && com.qsr.customspd.james.QuestLine.open(hero, Towns.index(floor), q.id)) || ((log.done & bit) == 0 && Towns.ready(hero, log, q));
 			if (todo && !talked.contains(q.id * 2 + ((log.taken & bit) == 0 ? 0 : 1))
 					&& (best == null || Dungeon.level.distance(hero.pos, m.pos) < Dungeon.level.distance(hero.pos, best.pos))) best = (Towns.TownFolk) m;
 		}
@@ -1255,7 +1257,6 @@ public class Explorador {
 		if (Dungeon.level.adjacent(hero.pos, best.pos)) {
 			if ((log.taken & bit) == 0) {
 				log.taken |= bit;
-				log.start[q.id] = Statistics.enemiesSlain;
 				questsTaken++;
 				talked.add(q.id * 2);
 				event("aceitou missão de " + best.folk().name + " (" + Towns.progress(hero, log, q) + ")");

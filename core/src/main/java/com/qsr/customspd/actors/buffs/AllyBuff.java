@@ -57,6 +57,7 @@ public abstract class AllyBuff extends Buff{
 			enemy.rollToDropLoot();
 
 			Statistics.enemiesSlain++;
+			com.qsr.customspd.james.Towns.slain(enemy);
 			Badges.validateMonstersSlain();
 			Statistics.qualifiedForNoKilling = false;
 

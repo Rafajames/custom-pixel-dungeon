@@ -102,6 +102,7 @@ Notas: [itens-ferreiro.md](itens-ferreiro.md), [equilibrio.md](equilibrio.md).
 | `ArcaneCore` | Item da missão do Grande Cajado |
 | `MasterKey` | Chave Esqueleto |
 | `TeleportRune` | Runa de teleporte |
+| `WndRuneTown` | Runa cheia (10 cargas): menu das vilas abertas, só de ida |
 | `TransmutationRecipe` | Receita do Pergaminho da Transmutação |
 | `Comidas` | Comidas do Shattered e frutas |
 | `Festas` | Datas das festas |
@@ -165,8 +166,11 @@ Notas: [historia.md](historia.md), [povoados.md](povoados.md).
 | `Story` | A história: Aldric, Brígida, resgates e o final |
 | `Ending` | Fim do amuleto, volta no tempo e recompensas |
 | `FakeAmulet` | O amuleto falso do andar 27 |
+| `Candles` | Missão das velas do templo: três velas valem um Ankh |
 | `RescueTasks` | A tarefa antes de cada resgate |
 | `Priestess` | A Sacerdotisa Brígida |
+| `QuestLine` | Fila das missões de cada vila: ordem, quem está na vez e a próxima pessoa |
+| `Prize` | Arma rara, épica ou lendária que as missões pagam, conforme a classe |
 | `Towns` | Povoados 2 a 5: moradores, missões e portal |
 | `Villager` | Moradores da aldeia |
 | `VillagerSprite` | Desenho dos moradores |

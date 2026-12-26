@@ -106,8 +106,9 @@ public class SalvageBench extends NPC {
 		return base(item) + levels(item) + Forja.spent(item) / 2;
 	}
 
+	/** os níveis que vieram de presente numa missão não rendem */
 	private static int levels( Item item ) {
-		return PER_LEVEL * Math.max(0, item.trueLevel());
+		return PER_LEVEL * Math.max(0, item.trueLevel() - item.giftLevel);
 	}
 
 	private static int base( Item item ) {

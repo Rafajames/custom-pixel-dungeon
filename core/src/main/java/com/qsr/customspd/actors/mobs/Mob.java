@@ -795,6 +795,7 @@ public abstract class Mob extends Char {
 			
 			if (alignment == Alignment.ENEMY) {
 				Statistics.enemiesSlain++;
+				com.qsr.customspd.james.Towns.slain(this);
 				Badges.validateMonstersSlain();
 				Statistics.qualifiedForNoKilling = false;
 

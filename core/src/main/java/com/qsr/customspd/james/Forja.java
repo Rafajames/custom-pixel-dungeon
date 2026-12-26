@@ -48,19 +48,20 @@ public class Forja {
 
 	/** fragmentos já gastos na forja deste item (a bancada devolve metade) */
 	public static int spent(Item item) {
-		return spent(Rarity.magic(item), item.rarity);
+		return spent(Rarity.magic(item), item.giftRarity, item.rarity);
 	}
 
-	private static int spent(boolean magic, int rarity) {
+	/** o que se paga para ir de um grau ao outro; o grau que veio de presente numa missão não conta */
+	private static int spent(boolean magic, int from, int rarity) {
 		int[] table = magic ? MAGIC_COST : GEAR_COST;
 		int sum = 0;
-		for (int r = 0; r < Math.min(Rarity.MAX, rarity); r++) sum += table[r];
+		for (int r = from; r < Math.min(Rarity.MAX, rarity); r++) sum += table[r];
 		return sum;
 	}
 
 	/** o que a bancada devolve pelo grau: metade do que foi gasto */
 	static int refund(boolean magic, int rarity) {
-		return spent(magic, rarity) / 2;
+		return spent(magic, 0, rarity) / 2;
 	}
 
 	/** fragmentos que o herói tem do tipo que este item aceita */
