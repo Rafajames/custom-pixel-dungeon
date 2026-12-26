@@ -1724,13 +1724,16 @@ public class Explorador {
 				it.detach(hero.belongings.backpack);
 				Item w = hero.belongings.weapon instanceof Item ? (Item) hero.belongings.weapon : null;
 				Armor a = hero.belongings.armor;
-				Item target = a == null || (w != null && w.level() <= a.level()) ? w : a;
+				// quem luta de longe melhora o arco ou a besta, e não a arma de reserva
+				SpiritBow bow = hero.belongings.getItem(SpiritBow.class);
+				if (bow != null) w = bow;
+				Item target = a == null || (w != null && w.trueLevel() <= a.trueLevel()) ? w : a;
 				if (target == null) target = a;
 				Item sling = hero.belongings.getItem(com.qsr.customspd.james.Slingshot.class);
 				if (sling != null && target != null && sling.level() < target.level()) target = sling;
 				if (target != null) {
 					target.upgrade();
-					event("melhorou " + target.name() + " para +" + target.level());
+					event("melhorou " + target.name() + " para +" + target.trueLevel());
 				}
 				return false;
 			}
