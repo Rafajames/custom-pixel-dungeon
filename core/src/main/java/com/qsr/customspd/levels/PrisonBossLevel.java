@@ -367,7 +367,7 @@ public class PrisonBossLevel extends Level {
 		addVisuals(); //this also resets existing visuals
 		traps.clear();
 
-		for (CustomTilemap t : customTiles){
+		for (CustomTilemap t : new ArrayList<>(customTiles)){ // cópia: remove() tira da própria lista
 			if (t instanceof FadingTraps){
 				((FadingTraps) t).remove();
 			}
@@ -605,7 +605,7 @@ public class PrisonBossLevel extends Level {
 		Painter.fill(this, tenguCell, 1, Terrain.EMPTY);
 		buildFlagMaps();
 
-		for (CustomTilemap vis : customTiles){
+		for (CustomTilemap vis : new ArrayList<>(customTiles)){ // cópia: remove() tira da própria lista
 			if (vis instanceof FadingTraps){
 				((FadingTraps) vis).remove();
 			}

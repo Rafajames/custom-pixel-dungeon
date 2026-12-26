@@ -253,6 +253,18 @@
   fora o 47. O robô não recua, não usa a armadilha do Besteiro nem marca o inimigo com arremesso, e a dose disso não foi medida.
 - Testado e sem ganho claro na Caçadora: arremessar para ganhar a Marca do Atirador (4,4) e bater de perto com a arma da mão (4,2).
 
+### Repetido com o robô corrigido por todas as conversas (commit d9e4e0c, 66 partidas, sementes 7 a 12)
+- Mortes por andar: 1,2 (erro 0,1); 0,9 sem os andares de chefe. Nas mesmas 33 partidas de antes: de 2,9 para 1,0. Meta sugerida: 2.
+- Duelista 2,8 (erro 0,8; um mapa só deu 6,7), Besteiro 1,9, Druida 1,8, Ladino 1,5, Caçadora 1,4, Clérigo 1,1, Mago 0,9, Guerreiro 0,8,
+  Espectral 0,4, Lutador 0,2, Invocador 0,2.
+- Chefes: 37 (Lich) 5,6 e continua o pico; 47 2,7; 42 1,9 (era 5,9); 32 0,6; 52 (Tengu) 0,3.
+- **Tengu enfrentado e vencido em 53 das 66 partidas**; em 12 o robô desistiu da sala e em 1 o jogo fechou.
+- **Queda consertada** (`PrisonBossLevel`): na sala do Tengu, apagar as armadilhas que somem tirava itens da lista enquanto ela era percorrida.
+  A pilha e o código mostram a causa, mas a queda não se repetiu em 42 lutas sem o conserto; com ele, 42 lutas sem queda.
+- Experiência: nenhum dos 1538 andares com 5 ou mais mortos ficou em zero. Nível 25 a 29 no 52.
+- Faltou comida 22 vezes por partida (era 7,5 com o robô antigo). Não se sabe por quê; olhar antes de concluir algo sobre comida.
+- Tudo andar a andar: `/mnt/project-files/jogador/trecho_28-52_26-12/partidas_robo_corrigido.csv`.
+
 ## Conferência do 79 ao 105 com os três trechos juntos (26/12, branch claude/project-thread-4u8iwn, sem publicar)
 - 33 partidas (sementes 7, 8 e 9), todas terminaram, nenhuma travou. Mortes por andar: 3,9 (79 a 84 4,2; 85 a 90 4,2; 91 a 95 3,9; 96 a 100
   3,2; 101 a 105 3,6). A passagem do 100 para o 101 não tem degrau (2,2 e 3,2). Medido com o robô antigo, que recomeçava o andar em
