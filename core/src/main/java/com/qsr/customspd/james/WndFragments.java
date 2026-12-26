@@ -12,7 +12,8 @@ public class WndFragments extends Window {
 	public WndFragments(int kind) {
 		super();
 		boolean wide = PixelScene.landscape();
-		resize(wide ? WndJournal.WIDTH_L : WndJournal.WIDTH_P, wide ? WndJournal.HEIGHT_L : WndJournal.HEIGHT_P);
+		//a tabela precisa de altura para mostrar as linhas de cada tipo sem rolar
+		resize(wide ? WndJournal.WIDTH_L : WndJournal.WIDTH_P, wide ? WndJournal.HEIGHT_L : 260);
 		FragmentTable.select(kind);
 		table = new FragmentTable();
 		add(table);

@@ -82,8 +82,7 @@ public class FragmentTable extends Component {
 		y0 = 3;
 		int have = Dungeon.hero == null ? 0 : Fragments.count(Dungeon.hero, last);
 		title(c, Messages.titleCase(Fragments.nameOf(last)) + ": " + have);
-		text(c, Fragments.useOf(last) + " " + Tr.t("%d of them give +1 to an item, anywhere.", Fragments.PER_UPGRADE));
-		text(c, Tr.t("When dismantling, each +1 of the item adds %d.", SalvageBench.PER_LEVEL) + (last == Fragments.RING ? ""
+		text(c, Fragments.useOf(last) + " " + Tr.t("%d of them give +1 to an item, anywhere.", Fragments.PER_UPGRADE) + " " + Tr.t("When dismantling, each +1 of the item adds %d.", SalvageBench.PER_LEVEL) + (last == Fragments.RING ? ""
 				: " " + Tr.t("Forged items add more: Rare +%d, Epic +%d, Legendary +%d.",
 						Forja.refund(last == Fragments.WAND, 1), Forja.refund(last == Fragments.WAND, 2), Forja.refund(last == Fragments.WAND, 3))));
 
@@ -146,10 +145,10 @@ public class FragmentTable extends Component {
 		RenderedTextBlock t = PixelScene.renderTextBlock(s, 9);
 		t.maxWidth((int) width);
 		t.hardlight(Window.TITLE_COLOR);
-		t.setPos((width - t.width()) / 2f, y0 + 4);
+		t.setPos((width - t.width()) / 2f, y0 + 5);
 		PixelScene.align(t);
 		c.add(t);
-		y0 = t.bottom() + 4;
+		y0 = t.bottom() + 5;
 	}
 
 	private void text(Component c, String s) {
@@ -158,7 +157,7 @@ public class FragmentTable extends Component {
 		t.hardlight(GREY);
 		t.setPos(2, y0);
 		c.add(t);
-		y0 = t.bottom() + 4;
+		y0 = t.bottom() + 6;
 	}
 
 	private void row(Component c, ItemSprite icon, String name, String value, int color) {
