@@ -50,11 +50,11 @@ public class WndForja extends Window {
 
 		RenderedTextBlock name = PixelScene.renderTextBlock(item == null ? Tr.t("No item") : item.title(), 7);
 		name.maxWidth(WIDTH - SLOT - 4);
-		name.hardlight(item == null ? GREY : Rarity.color(Math.min(Rarity.MAX, item.rarity)));
+		name.hardlight(item == null ? GREY : Rarity.color(Math.min(Rarity.MAX, Rarity.shown(item))));
 		name.setPos(SLOT + 4, pos + 1);
 		add(name);
 		RenderedTextBlock hint = PixelScene.renderTextBlock(item == null ? Tr.t("Tap the square to choose.")
-				: Tr.t("Grade ") + Rarity.nameOf(Math.min(Rarity.MAX, item.rarity)) + Tr.t(". Tap the item to change it."), 6);
+				: Tr.t("Grade ") + Rarity.nameOf(Math.min(Rarity.MAX, Rarity.shown(item))) + Tr.t(". Tap the item to change it."), 6);
 		hint.maxWidth(WIDTH - SLOT - 4);
 		hint.hardlight(GREY);
 		hint.setPos(SLOT + 4, name.bottom() + 2);
@@ -76,7 +76,9 @@ public class WndForja extends Window {
 		pos += 3;
 
 		//próximo grau
-		if (item.rarity >= Rarity.MAX) {
+		if (!item.isIdentified()) {
+			pos = text(Tr.t("Identify it first to see its grade."), pos, 6, 0xFFFFFF);
+		} else if (item.rarity >= Rarity.MAX) {
 			pos = header(Tr.t("Highest grade"), pos);
 			pos = text(Tr.t("This item is already Legendary. To make it stronger, use Scrolls of Upgrade."), pos, 6, 0xFFFFFF);
 		} else {

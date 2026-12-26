@@ -64,6 +64,7 @@ public class Forja {
 	public static String blocked(Hero hero, Item item) {
 		if (item == null) return Tr.t("Choose a weapon, armor or wand.");
 		if (!Rarity.gradable(item)) return Tr.t("This item can't be forged.");
+		if (!item.isIdentified()) return Tr.t("Identify it first.");
 		if (item.rarity >= Rarity.MAX) return Tr.t("It is already at the highest grade.");
 		if (item.cursed && item.cursedKnown) return Tr.t("Remove the curse before forging.");
 		if (Dungeon.deepestNumber() < depth(item)) return Tr.t("Reach floor ") + depth(item) + Tr.t(" first.");
