@@ -334,3 +334,20 @@
   Um nível acima (dano 2,1 no 78) já dava golpe de vida cheia e foi recusado. Magia e gás não entraram nessa conta.
 - Destoam no 53 ao 77: Besteiro 4,9 e Druida 4,5 acima; Invocador 1,1, Espectral 1,1 e Lutador 2,2 abaixo.
 - Falta: medir o jogo inteiro com os puxados, principalmente do 79 em diante, onde o robô já morria de 4 a 5 vezes por andar.
+
+## Trecho 1 a 27 com os andares puxados (26/12, versão 1c063bf, só medição, nada mudado)
+- 66 partidas (sementes 7, 8 e 9, duas vezes): nenhuma queda nem travamento, experiência normal. Mortes por andar, sem mini chefes: 2 a 10 com 0,8;
+  11 a 26 com 0,2 (meta sugerida: 1). Do 11 ao 26 o herói morre em 15% dos andares.
+- **Puxados do trecho: 10, 15, 20 e 25. Quase não se sentem**: 0,2 por andar no 15, 20 e 25, igual aos outros. Nenhum injusto.
+- **Níveis testados do 11 ao 26** (33 partidas de cada, tabela EASE, andar:vida:dano):
+
+| Tabela | Mortes por andar | Puxados | Andares com morte | 1 golpe em 100 tira |
+| --- | --- | --- | --- | --- |
+| como está | 0,2 | 0,2 | 15% | 11% |
+| 13:1.15:1.55 26:1.2:1.7 | 0,4 | 0,5 | 22% | 21% |
+| 13:1.15:1.6 26:1.25:2.2 | 0,4 | 0,6 | 23% | 28% |
+| **13:1.2:1.9 26:1.35:2.7** | **0,7** | **0,9** | 31% | 32% |
+
+- **Proposta: a última**, com `{10, 1, 1}` antes e `{27, 1.2, 1.8}` depois, para emendar com o `{30, 1.15, 1.45}`. O pior golpe tirou 57% da vida, nenhum
+  mata de vida cheia. Sobe de 0,4 (11 a 16) para 1,0 (23 a 26). Destoam nela: Besteiro 1,6 e Invocador 0,1. Só golpe direto entrou nessa conta.
+- Estátua animada no 1º andar da masmorra tirou 31 de um herói com 25 de vida. É opcional, como no Shattered.
