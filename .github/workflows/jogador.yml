@@ -25,6 +25,11 @@ on:
         description: "Regras de dificuldade a comparar, separadas por ; (nome=tabela do tools/alivio.py). Exemplo: atual=; b=70:.84:.68 100:.84:.68. Vazio = o jogo como está"
         required: false
         default: ""
+      desenhar:
+        description: "Pintar a tela (10 vezes mais lento; só para conferir que o resultado é o mesmo)"
+        type: boolean
+        required: false
+        default: false
 permissions:
   contents: write
 concurrency:
@@ -86,6 +91,7 @@ jobs:
           TRECHO: ${{ github.event.inputs.trecho }}
         run: |
           [ -z "$M" ] && M=120; [ "$M" -lt 1 ] && M=1; [ "$M" -gt 300 ] && M=300
+          [ "${{ github.event.inputs.desenhar }}" = true ] && export JAMES_DESENHAR=1
           MINUTOS=$M bash tools/jogar_lote.sh resultado "$TRECHO" "${{ matrix.lote.classes }}" "${{ matrix.lote.semente }}" "${{ matrix.lote.regra }}"
       - uses: actions/upload-artifact@v5
         if: always()
