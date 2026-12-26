@@ -202,3 +202,15 @@
 ## Junção dos três trechos (26/12, branch claude/project-thread-74nl7o, esperando o teste do jogo inteiro e o ok do James)
 - A branch tem os três ajustes, o conserto da queda nos andares de mini chefe, o conserto da animação e o robô rápido.
 - Medir um trecho aqui: `bash tools/jogar_lote.sh SAIDA 101-137 todas "7 8 9"`. James pediu o teste do jogo inteiro dividido em várias conversas.
+
+## Trecho 1 a 27 na junção (26/12, só medição, nada mudado no jogo)
+- 33 partidas (11 personagens, sementes 7, 8 e 9) no commit 7411d10: todas chegaram ao fim, nenhuma queda nem partida presa.
+- Mortes do robô por andar: 2 a 10 com 3,2 (sem o 7), 11 a 26 com 0,6 (sem os mini chefes). O Ankh do robô o revive com pouca vida ao lado do
+  mesmo inimigo, então um encontro ruim vale até 12 mortes: do 2 ao 10, 36 andares com 12 mortes são metade do total. **Olhe também a parte dos
+  andares com alguma morte**: 51% do 2 ao 10, 22% do 11 ao 26.
+- Experiência: só 1 andar com 5+ mortos e zero XP (no 7). Nível 16 a 19 no fim do 27. Chefe do 27 vencido nas 33.
+- **Inimigos fortes já no 1º andar da masmorra** (o "andar 2" do robô): a Besta Tóxica (`NewMobs`, 12%) e o Caranguejo Couraçado (`RareMobs`, vida
+  x1,6 e casca extra) são caranguejos do Shattered, que lá só vêm do 3º andar em diante. Falta o James decidir se começam mais tarde.
+- **Invocador** é o que destoa: 8,8 mortes por andar do 2 ao 10 e morte em 96% dos andares; do 11 em diante, 1,0. Falta saber se é o robô ou ele.
+- Limites do robô: no 7, 26 de 33 partidas chegaram a 12 mortes, 23 delas lutando com a Fera Ratazana; no 27 ele vence e não faz a história do amuleto falso, então "pula".
+- O aviso "waited more than 10 seconds on levelgen" aparece em toda troca de andar no robô rápido e é falso: o relógio do jogo corre acelerado.
