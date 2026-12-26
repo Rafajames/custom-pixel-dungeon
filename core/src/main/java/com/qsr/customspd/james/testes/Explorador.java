@@ -97,7 +97,12 @@ public class Explorador {
 		Dungeon.seed = 1000L * (seed == null || seed.isEmpty() ? 1 : Long.parseLong(seed)) + hero.heroClass.ordinal();
 		while (hero.lvl < level) hero.earnExp(hero.maxExp() - hero.exp, com.qsr.customspd.items.potions.PotionOfExperience.class);
 		hero.STR = 10 + SECTION[0] / 9;
-		if (hero.belongings.weapon instanceof Item) ((Item) hero.belongings.weapon).identify().upgrade(plus);
+		// quem luta de longe põe as melhorias no arco ou na besta; a Druida divide entre a foice e o estilingue
+		SpiritBow bow = hero.belongings.getItem(SpiritBow.class);
+		com.qsr.customspd.james.Slingshot sling = hero.belongings.getItem(com.qsr.customspd.james.Slingshot.class);
+		if (bow != null) bow.identify().upgrade(plus);
+		else if (sling != null) sling.identify().upgrade(plus / 2);
+		if (hero.belongings.weapon instanceof Item && bow == null) ((Item) hero.belongings.weapon).identify().upgrade(sling == null ? plus : plus - plus / 2);
 		Armor armor = new com.qsr.customspd.items.armor.LeatherArmor();
 		armor.identify();
 		armor.upgrade(plus);
@@ -1197,7 +1202,7 @@ public class Explorador {
 	private static void lastLine(String why) {
 		Hero h = Dungeon.hero;
 		AutoTest.log("JOGADOR fim (" + why + ") " + h.heroClass + " andar=" + floorNumber + " nivel=" + h.lvl + " mortes=" + deaths
-				+ " primeira_morte_andar=" + firstDeath + " faltou_comida=" + noFood + " missoes=" + questsDone + "/" + questsTaken + " gastou=" + spent + " vendeu=" + earned + " runa=" + runeUses + " desmontou=" + salvaged + " forjou=" + forged + " poderes=" + powersUsed.toString().replace(',', ';') + " alquimia=" + brews.toString().replace(',', ';') + " sem_tempo=" + noTimeBy.toString().replace(',', ';') + " portas=" + doorsOpened + " sementes=" + countOf(Dungeon.hero, com.qsr.customspd.plants.Plant.Seed.class) + " erros_do_robo=" + robotErrors + " minutos=" + (System.currentTimeMillis() - startMs) / 60000
+				+ " primeira_morte_andar=" + firstDeath + " faltou_comida=" + noFood + " missoes=" + questsDone + "/" + questsTaken + " gastou=" + spent + " vendeu=" + earned + " tiros=" + shots + " habilidades=" + abilities + " runa=" + runeUses + " desmontou=" + salvaged + " forjou=" + forged + " poderes=" + powersUsed.toString().replace(',', ';') + " alquimia=" + brews.toString().replace(',', ';') + " sem_tempo=" + noTimeBy.toString().replace(',', ';') + " portas=" + doorsOpened + " sementes=" + countOf(Dungeon.hero, com.qsr.customspd.plants.Plant.Seed.class) + " erros_do_robo=" + robotErrors + " minutos=" + (System.currentTimeMillis() - startMs) / 60000
 				+ " build=" + (judge == null ? "" : judge.build()));
 	}
 
@@ -1475,6 +1480,8 @@ public class Explorador {
 				Armor a = hero.belongings.armor;
 				Item target = a == null || (w != null && w.level() <= a.level()) ? w : a;
 				if (target == null) target = a;
+				Item sling = hero.belongings.getItem(com.qsr.customspd.james.Slingshot.class);
+				if (sling != null && target != null && sling.level() < target.level()) target = sling;
 				if (target != null) {
 					target.upgrade();
 					event("melhorou " + target.name() + " para +" + target.level());
@@ -1557,11 +1564,14 @@ public class Explorador {
 						&& use(hero, it, it instanceof Potion ? Potion.AC_DRINK : com.qsr.customspd.items.scrolls.Scroll.AC_READ, "usou " + it.name() + " contra " + enemy.name())) return;
 			}
 		}
+		if (duelistAbility(hero, enemy, d)) return;
 		if (d > 1) {
 			// varinhas
 			for (Item it : items(hero)) {
 				if (it instanceof Wand && ((Wand) it).curCharges > 0 && zap((Wand) it, hero, enemy.pos)) return;
 			}
+			// arco, besta ou estilingue, que não gastam munição
+			if (shoot(hero, enemy, d)) return;
 			// arma de arremesso
 			for (Item it : items(hero)) {
 				if (it instanceof MissileWeapon) {
@@ -1570,8 +1580,46 @@ public class Explorador {
 				}
 			}
 		}
+		// com o arco na mão, tocar no inimigo encostado também atira
+		if (hero.belongings.weapon instanceof SpiritBow && shoot(hero, enemy, d)) return;
 		go(hero, enemy.pos);
 	}
+
+	private static int shots, abilities;
+
+	/** o tiro comum da Caçadora, do Besteiro e da Druida, como tocar no inimigo com ele na mira */
+	private static boolean shoot(Hero hero, Mob enemy, int d) {
+		if (com.qsr.customspd.james.MetaForm.blocks(hero)) return false;
+		if (new com.qsr.customspd.mechanics.Ballistica(hero.pos, enemy.pos, com.qsr.customspd.mechanics.Ballistica.PROJECTILE).collisionPos != enemy.pos) return false;
+		SpiritBow bow = hero.belongings.weapon instanceof SpiritBow ? (SpiritBow) hero.belongings.weapon : hero.belongings.getItem(SpiritBow.class);
+		com.qsr.customspd.james.Slingshot sling = hero.belongings.getItem(com.qsr.customspd.james.Slingshot.class);
+		if (bow != null) bow.knockArrow().cast(hero, enemy.pos);
+		else if (sling != null && d <= com.qsr.customspd.james.Slingshot.range(hero)) {
+			Item.curUser = hero;
+			sling.new Pebble().cast(hero, enemy.pos);
+		} else return false;
+		if (++shots == 1) event("atirou com " + (bow != null ? bow.name() : sling.name()) + " pela primeira vez");
+		return true;
+	}
+
+	/** Duelista: a habilidade da arma, quando há carga */
+	private static boolean duelistAbility(Hero hero, Mob enemy, int d) {
+		if (hero.heroClass != HeroClass.DUELIST || !(hero.belongings.weapon instanceof MeleeWeapon)) return false;
+		MeleeWeapon w = (MeleeWeapon) hero.belongings.weapon;
+		MeleeWeapon.Charger charger = hero.buff(MeleeWeapon.Charger.class);
+		// o florete avança em quem está a 2 casas; as outras armas pedem o inimigo encostado
+		if (d != (w instanceof com.qsr.customspd.items.weapon.melee.Rapier ? 2 : 1)) return false;
+		if (charger == null || charger.charges < w.abilityChargeUse(hero, enemy) || decisions - abilityLast < 3) return false;
+		abilityLast = decisions;
+		w.execute(hero, MeleeWeapon.AC_ABILITY);
+		if (!GameScene.isCellSelecting()) return false;
+		GameScene.handleCell(enemy.pos);
+		if (GameScene.isCellSelecting()) GameScene.cancelCellSelector();
+		if (++abilities == 1) event("usou a habilidade da arma pela primeira vez");
+		return true;
+	}
+
+	private static int abilityLast = -10;
 
 	private static final HashMap<String, Integer> powersUsed = new HashMap<>();
 	private static final HashMap<Integer, Integer> powerLast = new HashMap<>();
