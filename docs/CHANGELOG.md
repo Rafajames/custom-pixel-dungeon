@@ -5,6 +5,14 @@
 - Os portais agora são um arco de pedra grande, com um redemoinho roxo de miolo rosa que gira sem parar.
 - O herói entra de verdade no portal: corre para dentro do arco, encolhe no redemoinho e some num clarão.
 
+## Druida: forma de grama no lugar da de raio
+
+- A Druida Elemental não vira mais raio. Agora ela come a grama-solar e vira grama.
+- O rastro da forma de grama é um espinheiro, que prende e arranha quem pisa. Ela não fica presa nele.
+- Especial Espinheiro: vinhas saem do chão, machucam todos em volta do alvo e os prendem por 6 turnos.
+- Coração da Grama, no lugar do Coração do Raio: seus golpes curam de 5% a 20% do dano causado.
+- A forma de raio era a mais forte de todas. A de grama bate menos, mais perto do gelo, do ar e do fogo.
+
 ## Druida amiga do mato
 
 - A Druida enxerga através da grama alta, em qualquer forma.

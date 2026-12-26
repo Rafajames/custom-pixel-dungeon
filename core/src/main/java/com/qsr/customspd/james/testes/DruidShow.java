@@ -49,14 +49,16 @@ public class DruidShow {
 	static final boolean SLING_ONLY = "estilingue".equals(System.getenv("JAMES_VITRINE"));
 	/** só os talentos próprios da Druida (James 22/12): a tela de talentos e uma cena com os efeitos */
 	static final boolean TAL_ONLY = "talentos".equals(System.getenv("JAMES_VITRINE"));
-	public static final boolean ON = "druida".equals(System.getenv("JAMES_VITRINE")) || META_ONLY || SLING_ONLY || TAL_ONLY;
+	/** "grama": só a forma de grama (James 26/12): vira, anda, o rastro prende um rato */
+	static final boolean GRASS_ONLY = "grama".equals(System.getenv("JAMES_VITRINE"));
+	public static final boolean ON = GRASS_ONLY || "druida".equals(System.getenv("JAMES_VITRINE")) || META_ONLY || SLING_ONLY || TAL_ONLY;
 
 	//o urso por último: o escudo dele não aparece na cena seguinte
-	private static final String[] SCENES = TAL_ONLY ? new String[]{"talentos"}
+	private static final String[] SCENES = GRASS_ONLY ? new String[]{"forma_grama"} : TAL_ONLY ? new String[]{"talentos"}
 			: SLING_ONLY ? new String[]{"dano"}
 			: META_ONLY ? new String[]{"meta_lobo", "meta_passaro", "meta_urso"}
 			: new String[]{"pedrinha", "fogo", "gelo", "veneno", "explosao", "choque",
-			"forma_fogo", "forma_gelo", "forma_ar", "forma_raio",
+			"forma_fogo", "forma_gelo", "forma_ar", "forma_grama",
 			"meta_lobo", "meta_urso", "meta_passaro"};
 	/** cenas dos animais em câmera lenta: o jogo anda 1/120 s por quadro (as outras, 1/30) e a foto é a cada 3 */
 	private static final int W = 9, H = 5, ZOOM = 3, LENGTH = 90;
@@ -124,6 +126,12 @@ public class DruidShow {
 
 	/** as janelas: bolsa de sementes, mochila, foice e estilingue */
 	private static void windows(Hero hero, Slingshot sling) {
+		if (GRASS_ONLY) {
+			closeAll();
+			step++;
+			frame = 0;
+			return;
+		}
 		if (META_ONLY && frame < 130) frame = 130;
 		if ((SLING_ONLY || TAL_ONLY) && frame < 162) frame = 162;
 		if (TAL_ONLY) {
@@ -287,19 +295,32 @@ public class DruidShow {
 				camX = hero.sprite.center().x;
 				camY = hero.sprite.center().y;
 				com.watabou.noosa.Camera.main.snapTo(camX, camY);
-				rat(cell(left + 3, row - 1));
-				rat(cell(left + 3, row + 1));
+				int side = GRASS_ONLY ? 5 : 3;
+				rat(cell(left + side, row - 1));
+				rat(cell(left + side, row + 1));
 			}
-			if (frame >= 15 && frame <= 75 && frame % 12 == 3 && hero.ready) {
+			int go = GRASS_ONLY ? 63 : 15; //na vitrine da grama ela só anda depois de se transformar
+			if (frame >= go && frame <= go + 60 && frame % 12 == 3 && hero.ready) {
 				int from = hero.pos, to = from + 1;
 				hero.sprite.move(from, to);
 				hero.move(to, true);
 				hero.spendAndNext(1f);
 			}
+			//um rato entra no rastro de grama e fica preso
+			if (GRASS_ONLY && frame >= 128 && frame < 160 && hero.ready) {
+				Char r = Actor.findChar(cell(left + 5, row - 1));
+				int to = hero.pos - 1;
+				if (r != null && Actor.findChar(to) == null) {
+					r.HP = r.HT = 50;
+					r.sprite.move(r.pos, to);
+					r.move(to, true);
+					hero.spendAndNext(1f);
+				}
+			}
 			//a câmera não sai do lugar: o jogo a puxa para o herói a cada passo, então trava de novo a cada quadro
 			if (frame >= 2) com.watabou.noosa.Camera.main.snapTo(camX, camY);
 			if (frame >= 3 && frame % 2 == 1) capture(String.format("druida_cena_%d_%s_%03d", s, SCENES[s], (frame - 3) / 2));
-			if (frame > LENGTH) {
+			if (frame > (GRASS_ONLY ? 190 : LENGTH)) {
 				ElementalForm f = hero.buff(ElementalForm.class);
 				if (f != null) f.detachQuiet();
 				hero.subClass = com.qsr.customspd.actors.hero.HeroSubClass.NONE;

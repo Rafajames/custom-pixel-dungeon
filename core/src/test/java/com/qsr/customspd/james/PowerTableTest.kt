@@ -79,7 +79,7 @@ class PowerTableTest {
         54 100 Lava Spikes
         55 100 Ice Cone
         56 100 Whirlwind
-        57 100 Sky Bolt
+        57 100 Thicket
     """.trimIndent().lines().map { it.trim().split(Regex(" +"), 3) }
 
     /** as primeiras palavras da descrição de cada poder, na ordem dos números: descrição trocada de poder aparece aqui */
@@ -98,7 +98,7 @@ class PowerTableTest {
         Jump 3 tiles away | Stand on guard for | Grabs an adjacent enemy | While you don't move: |
         Sets up a crossbow | Become a wolf: move | Become a bear, standing | Become a bird: fly |
         The Necromancer's special: souls | Trade places with one | Lava spikes rise from | A jet of frost |
-        Wind waves roll in | A bolt falls from
+        Wind waves roll in | Vines burst from the ground around a spot
     """.trimIndent().replace("\n", " ").split("|").map { it.trim() }
 
     /** poderes que existem na tabela mas nenhum personagem usa hoje */

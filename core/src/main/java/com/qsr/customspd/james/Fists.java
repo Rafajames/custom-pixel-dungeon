@@ -73,7 +73,7 @@ public class Fists extends Item {
 			Tr.n("Vigil"), Tr.n("Crossbow Turret"),
 			Tr.n("Wolf Form"), Tr.n("Bear Form"), Tr.n("Bird Form"),
 			Tr.n("Bone Knight"), Tr.n("Swap Places"),
-			Tr.n("Lava Spikes"), Tr.n("Ice Cone"), Tr.n("Whirlwind"), Tr.n("Sky Bolt")};
+			Tr.n("Lava Spikes"), Tr.n("Ice Cone"), Tr.n("Whirlwind"), Tr.n("Thicket")};
 	static final String[] INFO = {
 			Tr.n("A flaming punch on an adjacent enemy: strong damage and fire."), Tr.n("Five quick strikes on an adjacent enemy."),
 			Tr.n("A lightning bolt that hits the target and nearby enemies."), Tr.n("Hurls an adjacent enemy away and paralyzes it."),
@@ -111,7 +111,7 @@ public class Fists extends Item {
 			Tr.n("Lava spikes rise from the ground in a line toward a spot up to 8 tiles away and hurt every enemy around it with huge damage. Only in fire form, and only with full energy."),
 			Tr.n("A jet of frost opens in a cone up to 5 tiles long. It hurts every enemy inside and freezes them all for 6 turns. Only in ice form, and only with full energy."),
 			Tr.n("Wind waves roll in a straight line from the Druid to a spot up to 8 tiles away and end in a whirlwind. They hurt every enemy in their path and around the whirlwind with huge damage. Only in air form, and only with full energy."),
-			Tr.n("A bolt falls from the sky on a spot up to 8 tiles away. It hurts and paralyzes every enemy within 3 tiles, and the ground stays electrified for 3 turns. Only in lightning form, and only with full energy.")};
+			Tr.n("Vines burst from the ground around a spot up to 8 tiles away. They hurt every enemy within 3 tiles and hold them for 6 turns. Only in grass form, and only with full energy.")};
 	static final int[] COSTS = {20, 30, 30, 25, 40, 30, 60, 50, 70, 40, 80, 25,
 			50, 45, 40,
 			15, 30, 20, 20, 25, 25, 30, 45, 30, 35,
@@ -131,7 +131,7 @@ public class Fists extends Item {
 	public static final int KNIGHT = 52, SWAP = 53;
 
 	/** especiais da Druida Elemental, na ordem dos elementos (fogo, gelo, ar, raio) */
-	public static final int LAVA = 54, ICE = 55, WIND = 56, BOLT = 57;
+	public static final int LAVA = 54, ICE = 55, WIND = 56, THICKET = 57;
 
 	private int energy = 100;
 
@@ -146,7 +146,7 @@ public class Fists extends Item {
 				if (sub(HeroSubClass.NECROMANCER)) return new int[][]{{9, 27, KNIGHT}, {4, 28}, {30}, {33, 29}, {34}, {}};
 				if (sub(HeroSubClass.DOPPELGANGER)) return new int[][]{{9, SWAP}, {4, 10}, {}, {33}, {}, {}};
 				return new int[][]{{9}, {4}, {}, {33}, {}, {}};
-			case DRUID:       return new int[][]{{38}, {14}, {41}, {25}, {12}, {LAVA, ICE, WIND, BOLT}};
+			case DRUID:       return new int[][]{{38}, {14}, {41}, {25}, {12}, {LAVA, ICE, WIND, THICKET}};
 			default:          return null;
 		}
 	}
@@ -281,7 +281,7 @@ public class Fists extends Item {
 		if (power == LAVA) return GeneralAsset.JAMES_POWER_54;
 		if (power == ICE) return GeneralAsset.JAMES_POWER_11;
 		if (power == WIND) return GeneralAsset.JAMES_POWER_56;
-		if (power == BOLT) return GeneralAsset.JAMES_POWER_2;
+		if (power == THICKET) return GeneralAsset.JAMES_POWER_57;
 		if (power >= 15) return holy[power - 15];
 		Asset[] own = {GeneralAsset.JAMES_POWER_0, GeneralAsset.JAMES_POWER_1, GeneralAsset.JAMES_POWER_2, GeneralAsset.JAMES_POWER_3, GeneralAsset.JAMES_POWER_4, GeneralAsset.JAMES_POWER_5, GeneralAsset.JAMES_POWER_6, GeneralAsset.JAMES_POWER_7, GeneralAsset.JAMES_POWER_8, GeneralAsset.JAMES_POWER_9, GeneralAsset.JAMES_POWER_10, GeneralAsset.JAMES_POWER_11, GeneralAsset.JAMES_POWER_12, GeneralAsset.JAMES_POWER_13, GeneralAsset.JAMES_POWER_14};
 		return own[power];
@@ -527,7 +527,7 @@ public class Fists extends Item {
 			case 45: now = Tr.t("Damage returned: ") + span(Math.round(lo * FighterTalents.counterMult(hero)), Math.round(hi * FighterTalents.counterMult(hero))); break;
 			case 46: now = Tr.t("Damage: ") + span(lo*3/2, hi*3/2) + Tr.t(", plus ") + span(lo, hi) + Tr.t(" if it hits something"); break;
 			case 12: now = Tr.t("Damage: ") + boost(20 + 2*depth + lvl + s); break;
-			case ICE: case BOLT: now = Tr.t("Damage: ") + span(ElementalPowers.areaLo(hero), ElementalPowers.areaHi(hero)) + Tr.t(" to each one"); break;
+			case ICE: case THICKET: now = Tr.t("Damage: ") + span(ElementalPowers.areaLo(hero), ElementalPowers.areaHi(hero)) + Tr.t(" to each one"); break;
 			case LAVA: case WIND: now = Tr.t("Damage: ") + span(ElementalPowers.windLo(hero), ElementalPowers.windHi(hero)) + Tr.t(" to each one"); break;
 			case 13: now = Tr.t("Damage: ") + boost(8 + depth + (lvl + s)/2); break;
 			case 14: now = Tr.t("Damage: ") + boost(5 + depth + (lvl + s)/2); break;
@@ -634,7 +634,7 @@ public class Fists extends Item {
 	public static boolean aims(int power){
 		switch (power){
 			case 0: case 1: case 2: case 3: case 5: case 6: case 7: case 11: case 12: case 13:
-			case 15: case 20: case 23: case 28: case 30: case 31: case 35: case 36: case 37: case 38: case 39: case 41: case 43: case 46: case 48: case SWAP: case LAVA: case ICE: case WIND: case BOLT: return true;
+			case 15: case 20: case 23: case 28: case 30: case 31: case 35: case 36: case 37: case 38: case 39: case 41: case 43: case 46: case 48: case SWAP: case LAVA: case ICE: case WIND: case THICKET: return true;
 			default: return false;
 		}
 	}
@@ -644,15 +644,15 @@ public class Fists extends Item {
 		return power == 0 || power == 1 || power == 3 || power == 11 || power == 23 || power == 39 || power == 46;
 	}
 
-	/** especiais da forma Elemental (James 23/12): LAVA, ICE, WIND e BOLT; só na forma deles e com a energia cheia */
+	/** especiais da forma Elemental (James 23/12): LAVA, ICE, WIND e THICKET; só na forma deles e com a energia cheia */
 	public static String formBlock(Hero hero, int power, int energy){
-		if (power < LAVA || power > BOLT) return null;
+		if (power < LAVA || power > THICKET) return null;
 		if (ElementalForm.current(hero) != power - LAVA){
 			switch (power){
 				case LAVA: return Tr.t("Only in fire form.");
 				case ICE: return Tr.t("Only in ice form.");
 				case WIND: return Tr.t("Only in air form.");
-				default: return Tr.t("Only in lightning form.");
+				default: return Tr.t("Only in grass form.");
 			}
 		}
 		return energy < 100 ? Tr.t("Needs full energy.") : null;
@@ -852,13 +852,13 @@ public class Fists extends Item {
 			ElementalPowers.iceCone(this, hero, cell, () -> finish(hero, power, 1f));
 			return;
 		}
-		if ((power == LAVA || power == BOLT) && Dungeon.level.distance(hero.pos, cell) > 8){
+		if ((power == LAVA || power == THICKET) && Dungeon.level.distance(hero.pos, cell) > 8){
 			GLog.w(Tr.t("Too far away."));
 			return;
 		}
-		if (power == BOLT){
+		if (power == THICKET){
 			hero.busy();
-			ElementalPowers.skyBolt(this, hero, cell, () -> finish(hero, power, 1f));
+			ElementalPowers.thicket(this, hero, cell, () -> finish(hero, power, 1f));
 			return;
 		}
 		if (power == LAVA){

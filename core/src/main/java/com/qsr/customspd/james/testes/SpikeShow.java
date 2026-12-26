@@ -21,7 +21,7 @@ import java.util.Arrays;
 public class SpikeShow {
 
 	private static final String VITRINE = System.getenv("JAMES_VITRINE");
-	/** "elementos": os quatro tipos de espinho (lava, gelo, ar, raio), um por cena */
+	/** "elementos": os quatro tipos de espinho (lava, gelo, ar, grama), um por cena */
 	private static final boolean ELEM = "elementos".equals(VITRINE);
 	/** "animais": o especial de cada animal da Metamorfa, com os turnos correndo */
 	private static final boolean ANIMAL = "animais".equals(VITRINE);
@@ -34,7 +34,7 @@ public class SpikeShow {
 
 	private static com.qsr.customspd.plants.Plant.Seed seed(int element) {
 		com.qsr.customspd.plants.Plant.Seed s = element == 0 ? new com.qsr.customspd.plants.Firebloom.Seed() : element == 1 ? new com.qsr.customspd.plants.Icecap.Seed()
-				: element == 2 ? new com.qsr.customspd.plants.Stormvine.Seed() : new com.qsr.customspd.plants.Blindweed.Seed();
+				: element == 2 ? new com.qsr.customspd.plants.Stormvine.Seed() : new com.qsr.customspd.plants.Sungrass.Seed();
 		s.collect();
 		return s;
 	}
@@ -45,7 +45,7 @@ public class SpikeShow {
 		hero.subClass = ElementalForm.SUBCLASS;
 		for (int el = 0; el < 4; el++) {
 			ElementalForm.eat(hero, seed(el));
-			for (int p = com.qsr.customspd.james.Fists.LAVA; p <= com.qsr.customspd.james.Fists.BOLT; p++) {
+			for (int p = com.qsr.customspd.james.Fists.LAVA; p <= com.qsr.customspd.james.Fists.THICKET; p++) {
 				ok &= (com.qsr.customspd.james.Fists.formBlock(hero, p, 100) == null) == (el == p - com.qsr.customspd.james.Fists.LAVA);
 				ok &= com.qsr.customspd.james.Fists.formBlock(hero, p, 99) != null;
 			}
@@ -104,6 +104,17 @@ public class SpikeShow {
 			if (spike()) hero.sprite.turnTo(hero.pos, target);
 			else hero.sprite.turnTo(hero.pos, hero.pos + 1);
 			hero.sprite.idle();
+			if (ELEM) {
+				//cada especial com a Druida já na forma dele
+				ElementalForm old = hero.buff(ElementalForm.class);
+				if (old != null) old.detachQuiet();
+				hero.subClass = ElementalForm.SUBCLASS;
+				ElementalForm f = com.qsr.customspd.actors.buffs.Buff.affect(hero, ElementalForm.class);
+				f.element = scene;
+				f.left = 30;
+				f.setImmunities();
+				((com.qsr.customspd.sprites.HeroSprite) hero.sprite).updateArmor();
+			}
 			if (ANIMAL) {
 				MetaForm old = hero.buff(MetaForm.class);
 				if (old != null) old.detach();
@@ -153,7 +164,7 @@ public class SpikeShow {
 			//o ataque de verdade: quem congela aqui é o próprio poder
 			com.qsr.customspd.james.ElementalPowers.iceCone(hero, hero, target, () -> Camera.main.shake(2f, 0.2f));
 		} else if (frame == SHOT && ELEM && scene == 3) {
-			com.qsr.customspd.james.ElementalPowers.skyBolt(hero, hero, target, () -> {});
+			com.qsr.customspd.james.ElementalPowers.thicket(hero, hero, target, () -> {});
 		} else if (frame == SHOT) {
 			hero.sprite.zap(target);
 			Sample.INSTANCE.play(Assets.Sounds.ROCKS);
@@ -177,7 +188,7 @@ public class SpikeShow {
 		}
 		if (ANIMAL && scene == 1 && frame == SHOT + 14) check(com.qsr.customspd.actors.buffs.Paralysis.class);
 		if (ELEM && frame == LENGTH && scene == 1) check(com.qsr.customspd.actors.buffs.Frost.class);
-		if (ELEM && frame == LENGTH && scene == 3) check(com.qsr.customspd.actors.buffs.Paralysis.class);
+		if (ELEM && frame == LENGTH && scene == 3) check(com.qsr.customspd.actors.buffs.Roots.class);
 		if (++frame > LENGTH) {
 			scene++;
 			frame = 0;
