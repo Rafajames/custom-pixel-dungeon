@@ -1472,7 +1472,7 @@ public class AutoTest {
 			Scaling.onSpawn(r);
 			//o crescimento é cheio até o 50º andar extra e um terço depois
 			float grown = Math.min(e, 50) + Math.max(0, e - 50) / 3f;
-			int want = Math.round(base.HT * (1f + Scaling.HP * grown));
+			int want = Math.round(base.HT * (1f + Scaling.HP * grown) * Scaling.easeHp());
 			boolean hp = r.HT == want && r.HP == r.HT;
 			int number = Scaling.floor();
 			boolean slow = number > Scaling.EARLY;
@@ -1494,16 +1494,16 @@ public class AutoTest {
 			Dungeon.hero.lvl = lvl;
 			boolean exp = !slow || (least >= 1 && xp[0] > xp[1] && xp[1] > xp[2]);
 			Cheats.set(Cheats.HARD, true);
-			float hard = Scaling.damage(r) / (1f + Scaling.DMG * grown);
-			boolean magic = Math.abs(Scaling.magic(r) - 1.3f) < 0.01f;
+			float hard = Scaling.damage(r) / (1f + Scaling.DMG * grown) / Scaling.easeDamage();
+			boolean magic = Math.abs(Scaling.magic(r) / Scaling.easeDamage() - 1.3f) < 0.01f;
 			Cheats.set(Cheats.HARD, false);
 			Cheats.set(Cheats.NIGHTMARE, true);
-			float night = Scaling.damage(r) / (1f + Scaling.DMG * grown);
-			magic &= Math.abs(Scaling.magic(r) - 1.6f) < 0.01f;
+			float night = Scaling.damage(r) / (1f + Scaling.DMG * grown) / Scaling.easeDamage();
+			magic &= Math.abs(Scaling.magic(r) / Scaling.easeDamage() - 1.6f) < 0.01f;
 			boolean both = Cheats.challenge() && Cheats.nightmare();
 			Cheats.set(Cheats.NIGHTMARE, false);
 			boolean modes = Math.abs(hard - 1.3f) < 0.01f && Math.abs(night - 1.6f) < 0.01f && both && !Cheats.challenge()
-					&& magic && Scaling.magic(r) == 1f; //a magia dos inimigos acompanha os modos
+					&& magic && Math.abs(Scaling.magic(r) / Scaling.easeDamage() - 1f) < 0.01f; //a magia dos inimigos acompanha os modos
 			boolean ally = Scaling.hp(Dungeon.hero) == 1f;
 			boolean tiers = com.qsr.customspd.actors.hero.Talent.MAX_TALENT_TIERS == 6
 					&& Dungeon.hero.talents.get(5).containsKey(com.qsr.customspd.actors.hero.Talent.MT_CRIT);

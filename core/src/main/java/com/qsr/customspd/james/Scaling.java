@@ -35,6 +35,17 @@ public class Scaling {
 	private static final int FULL = 50;
 	private static final float SLOWER = 1 / 3f;
 
+	/**
+	 * ajuste fino por andar (26/12): {andar mostrado, vida, dano}, em linha reta entre um ponto e o outro.
+	 * Antes do primeiro ponto vale 1; depois do último vale o último. Vale para golpe, magia e chefes.
+	 */
+	private static final float[][] EASE = {
+		{52, 1.0f, 1.0f},
+		{54, 1.0f, 1.0f},
+		{70, 1.0f, 1.0f},
+		{71, 1.0f, 1.0f},
+	};
+
 	/** até este andar (número mostrado) a experiência é a do Shattered; depois, um nível a cada FLOORS_PER_LEVEL andares */
 	public static final int EARLY = 10;
 	private static final float FLOORS_PER_LEVEL = 3f;
@@ -61,6 +72,19 @@ public class Scaling {
 		int e = extra();
 		return 1f + rate * (Math.min(e, FULL) + Math.max(0, e - FULL) * SLOWER);
 	}
+
+	/** ajuste fino do andar atual: o que = 1 vida, 2 dano */
+	private static float ease(int what) {
+		int n = floor();
+		if (n <= EASE[0][0]) return 1f;
+		for (int i = 1; i < EASE.length; i++) {
+			float[] a = EASE[i - 1], b = EASE[i];
+			if (n <= b[0]) return a[what] + (b[what] - a[what]) * (n - a[0]) / (b[0] - a[0]);
+		}
+		return EASE[EASE.length - 1][what];
+	}
+	public static float easeHp()     { return ease(1); }
+	public static float easeDamage() { return ease(2); }
 
 	/** nível esperado do herói num andar (número mostrado) */
 	public static float level(int number) {
@@ -93,11 +117,11 @@ public class Scaling {
 	}
 
 	/** vida, dano e acerto/esquiva de um inimigo agora (andar e modo de dificuldade) */
-	public static float hp(Char ch)    { return enemy(ch) ? growth(HP) * Cheats.challengeFactor() : 1f; }
-	public static float damage(Char ch){ return enemy(ch) ? growth(DMG) * Cheats.challengeFactor() : 1f; }
+	public static float hp(Char ch)    { return enemy(ch) ? growth(HP) * easeHp() * Cheats.challengeFactor() : 1f; }
+	public static float damage(Char ch){ return enemy(ch) ? growth(DMG) * easeDamage() * Cheats.challengeFactor() : 1f; }
 	public static float skill(Char ch) { return enemy(ch) ? growth(SKILL) : 1f; }
 	/** magia e explosão: não cresce por andar (ela já ignora a armadura do herói), mas acompanha o Difícil e o Pesadelo */
-	public static float magic(Char ch) { return enemy(ch) ? Cheats.challengeFactor() : 1f; }
+	public static float magic(Char ch) { return enemy(ch) ? easeDamage() * Cheats.challengeFactor() : 1f; }
 
 	/** na primeira vez que o inimigo entra no andar */
 	public static void onSpawn(Mob m) {
