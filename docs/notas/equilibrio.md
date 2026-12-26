@@ -185,6 +185,7 @@
   `regras_51969366073` no branch `jogador-resultados`.
 
 ## Trecho 101 a 137 (26/12, em branch, esperando a junção dos três trechos e o ok do James)
+- **Do 106 em diante a tabela mudou depois**, com o robô corrigido: vale a seção "106 ao final, medido de novo", no fim deste arquivo.
 - Tabela `EASE` do `Scaling.java` (andar, vida, dano dos inimigos): do 100 em 0,84 e 0,68 até o 105 em 0,80 e 0,62; 106 a 113 em 0,55 e
   0,36; 118 em 0,69 e 0,51, subindo até o 137 em 0,73 e 0,55. O degrau no 106 existe porque ali entram os inimigos da última região, bem
   mais fortes de base, em cima do crescimento por andar.
@@ -265,3 +266,12 @@
   o bônus dele vai de 4,7 para 10,2. Ou seja: ela é fraca por falta do bônus, não só mal jogada. Nada mudou nela; repetir com o robô junto e
   perguntar ao James. A régua do nível 30 (`Duelo.java`) usa a habilidade com a carga cheia, por isso ela parecia igual às outras.
 - O robô agora entra no salão do Rei, luta com os súditos enquanto ele está no trono e volta para pegar a engrenagem da Máquina de Guerra.
+
+## 106 ao final, medido de novo com o robô corrigido (26/12, branch claude/project-thread-74nl7o, esperando o ok do James)
+- O alívio escolhido com o robô antigo ficou forte demais: 2,6 mortes por andar (33 partidas), contra a meta sugerida de 5.
+- Tabela `EASE` nova: 106 a 113 em 0,68 de vida e 0,50 de dano; 118 em 0,82 e 0,66; 137 em 0,88 e 0,73. O 100 e o 105 não mudaram.
+- Em 33 partidas de mapas novos (sementes 11, 12 e 13), nenhuma fechou nem travou: 5,3 (106 a 115), 4,9 (116 a 125) e 5,2 (126 a 135); média 5,1.
+  Sem alívio nenhum seriam 8,5 (22 partidas), então o muro existia mesmo com o robô bom. 1 de 375 andares sem experiência.
+- **Yog (136)** é o pico: 6,5 mortes, e o robô vence 17 de 33.
+- Por personagem: Invocador 0,1, Caçadora 2,9, Espectral 3,1, Mago 4,1, Guerreiro 4,3, Lutador 4,4, Ladino 6,2, Besteiro 6,8, Clérigo 7,0, Druida 7,4,
+  Duelista 10,2. São 3 partidas de cada; Invocador (fácil) e Duelista (difícil) destoam em todas as medições.

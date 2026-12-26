@@ -52,10 +52,10 @@ public class Scaling {
 		{91, 0.82f, 0.65f},
 		{100, 0.84f, 0.68f},
 		{105, 0.8f, 0.62f},
-		{106, 0.55f, 0.36f},
-		{113, 0.55f, 0.36f},
-		{118, 0.69f, 0.51f},
-		{137, 0.73f, 0.55f},
+		{106, 0.68f, 0.5f},
+		{113, 0.68f, 0.5f},
+		{118, 0.82f, 0.66f},
+		{137, 0.88f, 0.73f},
 	};
 
 	/** até este andar (número mostrado) a experiência é a do Shattered; depois, um nível a cada FLOORS_PER_LEVEL andares */
