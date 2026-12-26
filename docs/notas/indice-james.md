@@ -161,6 +161,7 @@ Notas: [historia.md](historia.md), [povoados.md](povoados.md).
 | `Story` | A história: Aldric, Brígida, resgates e o final |
 | `Ending` | Fim do amuleto, volta no tempo e recompensas |
 | `FakeAmulet` | O amuleto falso do andar 27 |
+| `Candles` | Missão das velas do templo: três velas valem um Ankh |
 | `RescueTasks` | A tarefa antes de cada resgate |
 | `Priestess` | A Sacerdotisa Brígida |
 | `Towns` | Povoados 2 a 5: moradores, missões e portal |

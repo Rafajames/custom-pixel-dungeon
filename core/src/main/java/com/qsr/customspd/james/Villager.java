@@ -14,7 +14,6 @@ import com.qsr.customspd.items.Item;
 import com.qsr.customspd.items.food.MysteryMeat;
 import com.qsr.customspd.items.food.Pasty;
 import com.qsr.customspd.items.potions.PotionOfHealing;
-import com.qsr.customspd.items.scrolls.ScrollOfUpgrade;
 import com.qsr.customspd.levels.Level;
 import com.qsr.customspd.levels.Terrain;
 import com.qsr.customspd.scenes.GameScene;
@@ -115,7 +114,7 @@ public abstract class Villager extends NPC {
 			runistTalk(hero, state);
 			return;
 		}
-		final String ask = q == 1 ? Tr.t("Bring me 10 fragments and I'll pay you with a Scroll of Upgrade.")
+		final String ask = q == 1 ? Tr.t("Bring me 10 fragments and I'll pay you with a Sharpening Rune: your weapon's weakest blow becomes half of the strongest.")
 				: q == 4 ? Tr.t("Your staff is too small for a mage of your level. Bring me 20 fragments and an Arcane Core, carried by a mini-boss in the caves, and I'll forge the Great Arcane Staff. Your wand stays inside it.")
 				: q == 2 ? Tr.t("Bring me 3 mystery meats and I'll pay you with food and a potion of healing.")
 				: Tr.t("Defeat the mini-boss of the first region (the sewers) and I'll give you a ring.");
@@ -211,7 +210,7 @@ public abstract class Villager extends NPC {
 		state.questsDone |= 1 << q;
 		if (q == 1) {
 			take(hero, Fragments.class, 10);
-			give(hero, new ScrollOfUpgrade().identify(false));
+			give(hero, new SharpenRune()); //era um Pergaminho de Melhoria, o mesmo que os 10 fragmentos já valem na troca
 		} else if (q == 6) {
 			takeRunestones(hero, 2);
 			TeleportRune rune = new TeleportRune();

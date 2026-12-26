@@ -1,5 +1,6 @@
 package com.qsr.customspd.james.testes;
 
+import com.qsr.customspd.james.Candles;
 import com.qsr.customspd.james.FakeAmulet;
 import com.qsr.customspd.james.Place;
 import com.qsr.customspd.james.Priestess;
@@ -42,6 +43,7 @@ public class AmuletShow {
 		switch (step) {
 			case 0: case 2: return FakeAmulet.bossFloor();
 			case 3: return Regions.floor(FakeAmulet.SCROLL_FLOOR);
+			case 6: return Regions.floor(Candles.FLOORS[0]);
 			default: return "Town";
 		}
 	}
@@ -62,7 +64,7 @@ public class AmuletShow {
 		dir = d;
 		started = true;
 		Game.fixedStep = 1 / 30f;
-		if (step > 4) {
+		if (step > 7) {
 			Game.fixedStep = 0;
 			AutoTest.log("OK previa amuleto falso");
 			AutoTest.finish();
@@ -129,6 +131,45 @@ public class AmuletShow {
 						if (frame == 52) closeAll();
 						if (frame == 80) shot("amuleto_9_livre_vila");
 						if (frame == 82) next();
+					}
+					break;
+				case 5: //velas: o pedido
+				case 7: //velas: a entrega
+					Priestess b = null;
+					for (Mob m : Dungeon.level.mobs) if (m instanceof Priestess) b = (Priestess) m;
+					if (b == null) break;
+					if (frame == 20) {
+						closeAll();
+						hero.pos = free(b.pos, 1);
+						hero.sprite.place(hero.pos);
+						Dungeon.observe();
+						look(b.pos);
+						if (step == 7) new Candles.Candle().quantity(2).collect();
+						b.interact(hero);
+					}
+					if (frame == 50) shot(step == 5 ? "velas_1_pedido" : "velas_3_entrega");
+					if (frame == 52) {
+						if (step == 5) Candles.accept(hero);
+						next();
+					}
+					break;
+				case 6:
+					if (frame == 20) {
+						closeAll();
+						for (Heap h : Dungeon.level.heaps.valueList()) {
+							if (h.peek() instanceof Candles.Candle) {
+								AutoTest.log("vela a " + Dungeon.level.distance(hero.pos, h.pos) + " casas da entrada");
+								hero.pos = free(h.pos, 1);
+								hero.sprite.place(hero.pos);
+								Dungeon.observe();
+								look(h.pos);
+							}
+						}
+					}
+					if (frame == 45) shot("velas_2_andar8");
+					if (frame == 47) {
+						take(Candles.Candle.class);
+						next();
 					}
 					break;
 				case 2:

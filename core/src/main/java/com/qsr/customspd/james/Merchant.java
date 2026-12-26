@@ -24,7 +24,7 @@ import com.watabou.utils.Random;
 
 import java.util.ArrayList;
 
-/** Mercador viajante: aparece a cada 10 andares com três itens raros e sempre um Ankh. */
+/** Mercador viajante: aparece a cada 10 andares com três itens raros; em 5 dessas visitas, um Ankh. */
 public class Merchant extends NPC {
 
 	{
@@ -66,12 +66,21 @@ public class Merchant extends NPC {
 	public static Merchant resident(int tier) {
 		Merchant m = new Merchant();
 		m.tier = tier;
-		m.fill(true);
+		m.fill();
 		return m;
 	}
 
 	public static boolean here(String level) {
 		return Floors.common(level) && Floors.number(level) % 10 == 5;
+	}
+
+	/** só 10 Ankhs à venda no jogo todo (James, 26/12): 5 nas lojas fixas (aldeia, 28, 53, 79 e 106) e 5 aqui, nos intervalos entre elas */
+	private static final int[] ANKHS = {15, 45, 65, 95, 125};
+
+	public static boolean ankhHere(String level) {
+		int n = Floors.number(level);
+		for (int a : ANKHS) if (a == n) return here(level);
+		return false;
 	}
 
 	/** lojas montadas pelo mapa (como a da aldeia): os itens do chão passam para a janela do mercador */
@@ -104,14 +113,13 @@ public class Merchant extends NPC {
 		Merchant m = new Merchant();
 		m.pos = best;
 		m.tier = tierFor(Floors.number(Dungeon.levelName));
-		m.fill(false);
+		m.fill();
 		level.mobs.add(m);
 		GLog.p(Tr.t("A traveling merchant is on this floor."));
 	}
 
-	private void fill(boolean resident) {
-		//uma chance de reviver garantida em cada visita: 13 no caminho, mais as 5 lojas fixas
-		if (!resident) stock.add(new com.qsr.customspd.items.Ankh());
+	private void fill() {
+		if (ankhHere(Dungeon.levelName)) stock.add(new com.qsr.customspd.items.Ankh());
 		//equipamentos: melhores a cada faixa de andar
 		int plus = 2 + tier;
 		Generator.Category gear = Random.Int(2) == 0 ? Generator.Category.WEAPON : Generator.Category.ARMOR;
@@ -136,7 +144,6 @@ public class Merchant extends NPC {
 		pool.add(new com.qsr.customspd.items.potions.elixirs.ElixirOfMight());
 		pool.add(new com.qsr.customspd.items.scrolls.ScrollOfUpgrade().identify(false));
 		pool.add(new Arrows(10));
-		if (resident) pool.add(new com.qsr.customspd.items.Ankh()); //nos povoados continua na sorte
 		pool.add(new Slingshot());
 		//novo-item: mercador (não apague esta linha)
 		java.util.Collections.shuffle(pool, new java.util.Random(Random.Long()));
@@ -151,7 +158,7 @@ public class Merchant extends NPC {
 		if (item instanceof com.qsr.customspd.items.potions.elixirs.ElixirOfMight) return 450;
 		if (item instanceof com.qsr.customspd.items.scrolls.ScrollOfUpgrade) return 300; //era 600, com os 10 fragmentos que valem um pergaminho por 175 na mesma janela
 		if (item instanceof Arrows) return 15 * item.quantity();
-		if (item instanceof com.qsr.customspd.items.Ankh) return here(Dungeon.levelName) ? 500 : 750; //no povoado o preço não sobe com a região
+		if (item instanceof com.qsr.customspd.items.Ankh) return 500;
 		return Math.max(150, item.value() * 5);
 	}
 

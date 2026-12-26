@@ -24,6 +24,7 @@ package com.qsr.customspd.items;
 import com.qsr.customspd.Assets;
 import com.qsr.customspd.Badges;
 import com.qsr.customspd.Dungeon;
+import com.qsr.customspd.james.Scaling;
 import com.qsr.customspd.Statistics;
 import com.qsr.customspd.actors.hero.Hero;
 import com.qsr.customspd.scenes.GameScene;
@@ -84,9 +85,24 @@ public class Gold extends Item {
 		return true;
 	}
 	
+	/**
+	 * ouro a mais por andar mostrado {andar, vezes}, em linha reta entre os pontos. James (26/12): o jogo tinha pouco
+	 * dinheiro, principalmente no início. No fim sobe um pouco de novo porque lá os preços são 5 vezes os do começo.
+	 */
+	private static final float[][] PLENTY = { {10, 3f}, {27, 2f}, {78, 2f}, {84, 1.5f}, {105, 1.5f}, {106, 2f} };
+
+	public static float plenty( int floor ) {
+		if (floor <= PLENTY[0][0]) return PLENTY[0][1];
+		for (int i = 1; i < PLENTY.length; i++) {
+			float[] a = PLENTY[i - 1], b = PLENTY[i];
+			if (floor <= b[0]) return a[1] + (b[1] - a[1]) * (floor - a[0]) / (b[0] - a[0]);
+		}
+		return PLENTY[PLENTY.length - 1][1];
+	}
+
 	@Override
 	public Item random() {
-		quantity = Random.IntRange( 30 + Dungeon.depth * 10, 60 + Dungeon.depth * 20 );
+		quantity = Math.round( Random.IntRange( 30 + Dungeon.depth * 10, 60 + Dungeon.depth * 20 ) * plenty( Scaling.floor() ) );
 		return this;
 	}
 

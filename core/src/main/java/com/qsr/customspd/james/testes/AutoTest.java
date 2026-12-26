@@ -848,11 +848,11 @@ public class AutoTest {
 				mb.get("m");
 				m.interact(Dungeon.hero);
 				found = m.name().contains(com.qsr.customspd.messages.Tr.t(" (traveling merchant)"));
-				//sempre exatamente um Ankh à venda
+				//Ankh à venda só nas visitas combinadas
 				int ankhs = 0;
 				for (com.watabou.utils.Bundlable i : mb.getBundle("m").getCollection("stock")) if (i instanceof com.qsr.customspd.items.Ankh) ankhs++;
 				for (com.watabou.utils.Bundlable i : mb.getBundle("m").getCollection("special")) if (i instanceof com.qsr.customspd.items.Ankh) ankhs++;
-				log((ankhs == 1 ? "OK" : "FALHA") + " mercador vende um Ankh " + name + " ankhs=" + ankhs);
+				log((ankhs == (Merchant.ankhHere(name) ? 1 : 0) ? "OK" : "FALHA") + " Ankh do mercador " + name + " ankhs=" + ankhs);
 			}
 			log((found ? "OK" : "FALHA") + " mercador " + name);
 		}
@@ -2105,6 +2105,14 @@ public class AutoTest {
 			HammerQuest.reward(hero, 2);
 			log((HammerQuest.done(hero) && hero.belongings.getItem(HammerQuest.Hammer.class) == null
 					&& hero.belongings.getItem(com.qsr.customspd.items.wands.WandOfFrost.class) != null ? "OK" : "FALHA") + " missao do martelo");
+			//velas do templo: uma vez só, some com as três e dá um Ankh
+			int ankhs = hero.belongings.getAllItems(com.qsr.customspd.items.Ankh.class).size();
+			com.qsr.customspd.james.Candles.accept(hero);
+			new com.qsr.customspd.james.Candles.Candle().quantity(3).collect();
+			com.qsr.customspd.james.Candles.complete(hero);
+			log((com.qsr.customspd.james.Candles.done(hero) && hero.belongings.getItem(com.qsr.customspd.james.Candles.Candle.class) == null
+					&& hero.belongings.getAllItems(com.qsr.customspd.items.Ankh.class).size() == ankhs + 1
+					&& hero.belongings.getItem(SharpenRune.class) != null ? "OK" : "FALHA") + " missao das velas e runa do ferreiro");
 			//runista: 2 pedras rúnicas quaisquer viram a runa de teleporte
 			int runes = hero.belongings.getAllItems(TeleportRune.class).size();
 			new com.qsr.customspd.items.stones.StoneOfBlink().collect();

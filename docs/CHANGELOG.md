@@ -1,8 +1,12 @@
 # Changelog
 
-## Mais chances de reviver
+## Ankhs, ouro e missões
 
-- O mercador viajante agora sempre tem um Ankh, e mais barato (500 no começo, antes 750). Com as 5 lojas fixas, são 18 à venda ao longo do jogo.
+- Mais ouro no jogo todo, principalmente no início: até o andar 10 cada monte vale o triplo, e depois entre uma vez e meia e o dobro.
+- São 10 Ankhs à venda no jogo: 5 nas lojas fixas e 5 com o mercador viajante, nos andares 15, 45, 65, 95 e 125, mais baratos do que antes.
+- Missão nova da Sacerdotisa: três velas do templo foram roubadas e estão nos andares 8, 11 e 14. Quem as devolve ganha um Ankh.
+- Libertar a Sacerdotisa da sombra do amuleto falso agora dá um Ankh abençoado.
+- O Ferreiro da aldeia paga os 10 fragmentos com uma Runa de Afiar. Antes era um Pergaminho de Melhoria, o mesmo que a troca direta já dava.
 - Os Ankhs de reserva continuam valendo enquanto a sua mochila está caída. Antes, morrer de novo antes de pegá-la acabava a partida.
 
 ## Final do jogo sem muro
