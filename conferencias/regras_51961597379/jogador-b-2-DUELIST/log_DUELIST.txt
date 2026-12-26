@@ -1,0 +1,297 @@
+
+Welcome to Gradle 8.14.3!
+
+Here are the highlights of this release:
+ - Java 24 support
+ - GraalVM Native Image toolchain selection
+ - Enhancements to test reporting
+ - Build Authoring improvements
+
+For more details see https://docs.gradle.org/8.14.3/release-notes.html
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :android
+Configuration 'natives' was resolved during configuration time.
+This is a build performance and scalability issue.
+See https://github.com/gradle/gradle/issues/2298
+Run with --info for a stacktrace.
+
+The Kotlin Gradle plugin was loaded multiple times in different subprojects, which is not supported and may break the build. 
+This might happen in subprojects that apply the Kotlin plugins with the Gradle 'plugins { ... }' DSL if they specify explicit versions, even if the versions are equal.
+Please add the Kotlin plugin to the common parent project or the root project, then remove the versions in the subprojects.
+If the parent project does not need the plugin, add 'apply false' to the plugin line.
+See: https://docs.gradle.org/current/userguide/plugins.html#sec:subprojects_plugins_dsl
+The Kotlin plugin was loaded in the following projects: ':android', ':core'
+
+> Task :core:processResources NO-SOURCE
+> Task :services:news:shatteredNews:processResources NO-SOURCE
+> Task :services:updates:githubUpdates:processResources NO-SOURCE
+> Task :desktop:processResources
+> Task :services:compileJava
+> Task :services:processResources NO-SOURCE
+> Task :services:classes
+> Task :services:jar
+
+> Task :SPD-classes:compileJava
+Note: /home/runner/work/custom-pixel-dungeon/custom-pixel-dungeon/SPD-classes/src/main/java/com/watabou/utils/DeviceCompat.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :SPD-classes:processResources NO-SOURCE
+> Task :SPD-classes:classes
+> Task :SPD-classes:jar
+> Task :services:news:shatteredNews:compileJava
+> Task :services:updates:githubUpdates:compileJava
+> Task :services:updates:githubUpdates:classes
+> Task :services:news:shatteredNews:classes
+> Task :services:news:shatteredNews:jar
+> Task :services:updates:githubUpdates:jar
+> Task :core:compileKotlin
+
+> Task :core:compileJava
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :core:classes
+> Task :core:jar
+> Task :core:inspectClassesForKotlinIC
+
+> Task :desktop:compileJava
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :desktop:classes
+
+> Task :desktop:debug
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ Você está na vila. A entrada da masmorra fica no alto do mapa, à direita.
+AUTOTESTE JOGADOR inicio DUELIST limite 90 min, runa: não tem
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] @@ Emblema desbloqueado: Aventureiro Novato (Alcance o nível 6).
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] @@ Emblema desbloqueado: Aventureiro Perito (Alcance o nível 12).
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] @@ Emblema desbloqueado: Aventureiro Especialista (Alcance o nível 18).
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] @@ Emblema desbloqueado: Aventureiro Mestre (Alcance o nível 24).
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] @@ Emblema desbloqueado: Aventureiro Grão-Mestre (Alcance o nível 30).
+AUTOTESTE EVENTO andar 0 (null): subclasse CHAMPION
+AUTOTESTE EVENTO andar 0 (null): começa no andar 71 no nível 30
+[GAME] @@ Você retorna para o andar 71 da masmorra.
+[GAME] ** Este andar da masmorra parece incomumente largo.
+AUTOTESTE EVENTO andar 71 (14o): foi ao povoado Carn Dubh
+[GAME] @@ Você chegou a: Carn Dubh.
+AUTOTESTE JOGADOR andar=71 nome=14o nivel=30 vida=165 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=0
+AUTOTESTE EVENTO andar 0 (CarnDubh): aceitou missão de Brother Fergus (Você tem 0 de 1.)
+AUTOTESTE EVENTO andar 0 (CarnDubh): aceitou missão de Morag, the Gravedigger (Inimigos derrotados: 0 de 25.)
+AUTOTESTE EVENTO andar 0 (CarnDubh): voltou do povoado
+[GAME] @@ Você retorna para o andar 71 da masmorra.
+[GAME] ** Este andar da masmorra parece incomumente largo.
+AUTOTESTE JOGADOR andar=0 nome=CarnDubh nivel=30 vida=165 turnos=34 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=0
+AUTOTESTE EVENTO andar 71 (14o): voltou para um andar já visitado
+AUTOTESTE EVENTO andar 71 (14o): foi ao povoado Caer Rhew
+[GAME] @@ Você chegou a: Caer Rhew.
+AUTOTESTE JOGADOR andar=71 nome=14o nivel=30 vida=165 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=0
+AUTOTESTE EVENTO andar 0 (CaerRhew): aceitou missão de Eithne, the Smith (Você tem 0 de 15.)
+AUTOTESTE EVENTO andar 0 (CaerRhew): aceitou missão de Saoirse, the Healer (Você tem 0 de 3.)
+AUTOTESTE EVENTO andar 0 (CaerRhew): aceitou missão de Lorcan, the Hunter (Inimigos derrotados: 0 de 40.)
+AUTOTESTE EVENTO andar 0 (CaerRhew): voltou do povoado
+[GAME] @@ Você retorna para o andar 71 da masmorra.
+[GAME] ** Este andar da masmorra parece incomumente largo.
+AUTOTESTE JOGADOR andar=0 nome=CaerRhew nivel=30 vida=165 turnos=67 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=0
+AUTOTESTE EVENTO andar 71 (14o): voltou para um andar já visitado
+[GAME] Você pegou: poção prateada
+[GAME] Você pegou: poção roxa
+AUTOTESTE EVENTO andar 71 (14o): usou a habilidade da arma pela primeira vez
+[GAME] ** Você foi paralisado!
+[GAME] Você derrotou Homem-Lagarto.
+AUTOTESTE EVENTO andar 71 (14o): bebeu Poção de Cura com 55/165 contra piranha gigante
+[GAME] ++ Suas feridas começam a fechar.
+AUTOTESTE EVENTO andar 71 (14o): bebeu Poção de Cura com 44/165 contra piranha gigante
+[GAME] ++ Suas feridas começam a fechar.
+AUTOTESTE EVENTO andar 71 (14o): bebeu Poção de Cura com 44/165 contra piranha gigante
+[GAME] ++ Suas feridas começam a fechar.
+[GAME] Você derrotou piranha gigante.
+AUTOTESTE EVENTO andar 71 (14o): bebeu Invisibilidade para fugir de piranha gigante
+[GAME] Você vê as suas mãos ficarem invisíveis!
+[GAME] Você derrotou piranha gigante.
+[GAME] Você pegou: varinha do vento
+[GAME] Você pegou: agulha de arremesso
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 71 (14o): comeu ração
+[GAME] A comida estava deliciosa!
+[GAME] ++ Xamã da Tempestade deixou um item bom!
+[GAME] Você derrotou Xamã da Tempestade.
+[GAME] ** Você percebeu algo.
+[GAME] Você derrotou Morcego Vampiro.
+[GAME] -- EI, ESCUTA!
+[GAME] -- IUPIIIIIIIIIIIIII!
+[GAME] -- ESSE FOI CERTEIRO!
+[GAME] -- OOH, ESTAMOS LUTANDO COM ALGO!?
+[GAME] -- JÁ CHEGAMOS NO CHEFÃO?!
+[GAME] Você derrotou Homem-Morcego.
+[GAME] ** Você foi paralisado!
+[GAME] ** Você se sente frágil!
+[GAME] Você derrotou Homem-Morcego.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 71 (14o): MORREU (nível 30, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm RockWorm RockWorm Log ComboStrikeTracker chão:1)
+[GAME] ** Você se sente frágil!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 71 (14o): MORREU (nível 30, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, CustomMob RockWorm RockWorm RockWorm CustomMob Log ComboStrikeTracker chão:1)
+[GAME] ** Você se sente frágil!
+[GAME] ** Você foi paralisado!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 71 (14o): MORREU (nível 30, perto de Homem-Lagarto, fazendo luta com Homem-Lagarto, CustomMob RockWorm RockWorm RockWorm CustomMob Log ComboStrikeTracker ParalysisResist chão:1)
+[GAME] ** Você se sente frágil!
+[GAME] Você derrotou Homem-Lagarto.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 71 (14o): MORREU (nível 30, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm RockWorm RockWorm CustomMob Log ComboStrikeTracker chão:1)
+[GAME] ** Você se sente frágil!
+[GAME] ** Você foi paralisado!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 71 (14o): MORREU (nível 30, perto de Goblin, fazendo luta com Goblin, CustomMob RockWorm RockWorm CustomMob Log ComboStrikeTracker ParalysisResist chão:1)
+[GAME] ** Você se sente frágil!
+[GAME] ** Você foi paralisado!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 71 (14o): MORREU (nível 30, perto de Goblin, fazendo luta com Goblin, CustomMob RockWorm RockWorm CustomMob Log ComboStrikeTracker ParalysisResist chão:1)
+[GAME] ** Você se sente frágil!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 71 (14o): MORREU (nível 30, perto de Goblin, fazendo luta com Goblin, CustomMob RockWorm Bat RockWorm CustomMob Log chão:2)
+[GAME] @@ Emblema desbloqueado: Caçador de Monstros Novato (Derrote 10 inimigos em um jogo).
+[GAME] Você derrotou Goblin.
+[GAME] ** Você se sente frágil!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 71 (14o): MORREU (nível 30, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm CustomMob Bat RockWorm CustomMob Log ComboStrikeTracker chão:2)
+[GAME] ** Você se sente frágil!
+[GAME] Você derrotou Quebra-Rochas.
+[GAME] ** Você foi paralisado!
+[GAME] @@ Você desceu para o andar 72 da masmorra.
+AUTOTESTE JOGADOR andar=71 nome=14o nivel=30 vida=165 turnos=388 mortos=11 dado=1412 tomado=812 mortes=8 itens=4 ouro=0 seg=13
+[GAME] ** Você foi aleijado!
+[GAME] ** Você está sangrando!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 72 (14p): MORREU (nível 30, perto de Homem-Lagarto, fazendo luta com Homem-Lagarto, CustomMob Log ComboStrikeTracker chão:20)
+[GAME] java.lang.NullPointerException: Cannot invoke "com.qsr.customspd.sprites.CharSprite.bloodBurstA(com.watabou.utils.PointF, int)" because "enemy.sprite" is null
+	at com.qsr.customspd.actors.Char.attack(Char.java:522)
+	at com.qsr.customspd.actors.Char.attack(Char.java:319)
+	at com.qsr.customspd.actors.hero.Hero.onAttackComplete(Hero.java:2255)
+	at com.qsr.customspd.sprites.CharSprite.onComplete(CharSprite.java:757)
+	at com.watabou.noosa.MovieClip.updateAnimation(MovieClip.java:72)
+	at com.watabou.noosa.MovieClip.update(MovieClip.java:49)
+	at com.qsr.customspd.sprites.CharSprite.update(CharSprite.java:529)
+	at com.qsr.customspd.sprites.HeroSprite.update(HeroSprite.java:309)
+	at com.watabou.noosa.Group.update(Group.java:69)
+	at com.watabou.noosa.Group.update(Group.java:69)
+	at com.watabou.noosa.Scene.update(Scene.java:63)
+	at com.qsr.customspd.scenes.PixelScene.update(PixelScene.java:201)
+	at com.qsr.customspd.scenes.GameScene.update(GameScene.java:734)
+	at com.watabou.noosa.Game.update(Game.java:284)
+	at com.watabou.noosa.Game.step(Game.java:248)
+	at com.watabou.noosa.Game.render(Game.java:178)
+	at com.qsr.customspd.ShatteredPixelDungeon.render(ShatteredPixelDungeon.java:102)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+	at com.qsr.customspd.desktop.DesktopLauncher.main(DesktopLauncher.java:203)
+
+java.lang.NullPointerException: Cannot invoke "com.qsr.customspd.sprites.CharSprite.bloodBurstA(com.watabou.utils.PointF, int)" because "enemy.sprite" is null
+	at com.qsr.customspd.actors.Char.attack(Char.java:522)
+	at com.qsr.customspd.actors.Char.attack(Char.java:319)
+	at com.qsr.customspd.actors.hero.Hero.onAttackComplete(Hero.java:2255)
+	at com.qsr.customspd.sprites.CharSprite.onComplete(CharSprite.java:757)
+	at com.watabou.noosa.MovieClip.updateAnimation(MovieClip.java:72)
+	at com.watabou.noosa.MovieClip.update(MovieClip.java:49)
+	at com.qsr.customspd.sprites.CharSprite.update(CharSprite.java:529)
+	at com.qsr.customspd.sprites.HeroSprite.update(HeroSprite.java:309)
+	at com.watabou.noosa.Group.update(Group.java:69)
+	at com.watabou.noosa.Group.update(Group.java:69)
+	at com.watabou.noosa.Scene.update(Scene.java:63)
+	at com.qsr.customspd.scenes.PixelScene.update(PixelScene.java:201)
+	at com.qsr.customspd.scenes.GameScene.update(GameScene.java:734)
+	at com.watabou.noosa.Game.update(Game.java:284)
+	at com.watabou.noosa.Game.step(Game.java:248)
+	at com.watabou.noosa.Game.render(Game.java:178)
+	at com.qsr.customspd.ShatteredPixelDungeon.render(ShatteredPixelDungeon.java:102)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+	at com.qsr.customspd.desktop.DesktopLauncher.main(DesktopLauncher.java:203)
+
+[Incubating] Problems report is available at: file:///home/runner/work/custom-pixel-dungeon/custom-pixel-dungeon/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 1m 8s
+15 actionable tasks: 15 executed
+SAIDA 0

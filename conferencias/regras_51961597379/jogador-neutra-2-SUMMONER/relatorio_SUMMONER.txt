@@ -1,0 +1,976 @@
+JOGADOR inicio SUMMONER limite 90 min, runa: não tem
+EVENTO andar 0 (null): subclasse NECROMANCER
+EVENTO andar 0 (null): começa no andar 71 no nível 30
+EVENTO andar 71 (14o): foi ao povoado Carn Dubh
+JOGADOR andar=71 nome=14o nivel=30 vida=165 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=0
+EVENTO andar 0 (CarnDubh): aceitou missão de Brother Fergus (Você tem 0 de 1.)
+EVENTO andar 0 (CarnDubh): aceitou missão de Morag, the Gravedigger (Inimigos derrotados: 0 de 25.)
+EVENTO andar 0 (CarnDubh): voltou do povoado
+JOGADOR andar=0 nome=CarnDubh nivel=30 vida=165 turnos=34 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=0
+EVENTO andar 71 (14o): voltou para um andar já visitado
+EVENTO andar 71 (14o): foi ao povoado Caer Rhew
+JOGADOR andar=71 nome=14o nivel=30 vida=165 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=0
+EVENTO andar 0 (CaerRhew): aceitou missão de Eithne, the Smith (Você tem 0 de 15.)
+EVENTO andar 0 (CaerRhew): aceitou missão de Saoirse, the Healer (Você tem 0 de 3.)
+EVENTO andar 0 (CaerRhew): aceitou missão de Lorcan, the Hunter (Inimigos derrotados: 0 de 40.)
+EVENTO andar 0 (CaerRhew): voltou do povoado
+JOGADOR andar=0 nome=CaerRhew nivel=30 vida=165 turnos=67 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=0
+EVENTO andar 71 (14o): voltou para um andar já visitado
+EVENTO andar 71 (14o): usou o poder Invocar Aliado pela primeira vez
+EVENTO andar 71 (14o): usou o poder Erguer Mortos pela primeira vez
+EVENTO andar 71 (14o): usou o poder Dreno pela primeira vez
+EVENTO andar 71 (14o): ABRIU porta trancada
+EVENTO andar 71 (14o): bebeu Poção de Cura com 55/165 contra gnoll xamã
+EVENTO andar 71 (14o): trocou de lugar com um aliado na passagem (1ª vez)
+EVENTO andar 71 (14o): comeu ração
+EVENTO andar 71 (14o): trocou de lugar com um aliado na passagem (2ª vez)
+EVENTO andar 71 (14o): trocou de lugar com um aliado na passagem (3ª vez)
+JOGADOR andar=71 nome=14o nivel=30 vida=165 turnos=222 mortos=8 dado=712 tomado=114 mortes=0 itens=5 ouro=0 seg=5
+EVENTO andar 72 (14p): bebeu Poção de Cura com 50/165 contra gnoll xamã
+EVENTO andar 72 (14p): usou o poder Onda de Impacto pela primeira vez
+EVENTO andar 72 (14p): bebeu Poção de Cura com 39/165 contra piranha gigante
+EVENTO andar 72 (14p): bebeu Invisibilidade para fugir de piranha gigante
+EVENTO andar 72 (14p): MORREU (nível 30, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Log PactGear chão:29)
+EVENTO andar 72 (14p): leu Teleporte para fugir de piranha gigante
+EVENTO andar 72 (14p): MORREU (nível 30, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Log PactGear chão:14)
+EVENTO andar 72 (14p): comeu ração
+JOGADOR andar=72 nome=14p nivel=30 vida=165 turnos=489 mortos=21 dado=2535 tomado=683 mortes=2 itens=8 ouro=1960 seg=11
+EVENTO andar 73 (14q): foi ao povoado Carn Dubh
+JOGADOR andar=73 nome=14q nivel=31 vida=170 turnos=19 mortos=4 dado=398 tomado=0 mortes=0 itens=0 ouro=1960 seg=0
+EVENTO andar 0 (CarnDubh): CUMPRIU missão de Morag, the Gravedigger
+EVENTO andar 0 (CarnDubh): melhorou cajado do míssil mágico para +11
+EVENTO andar 0 (CarnDubh): voltou do povoado
+JOGADOR andar=0 nome=CarnDubh nivel=31 vida=170 turnos=18 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1960 seg=0
+EVENTO andar 73 (14q): voltou para um andar já visitado
+EVENTO andar 73 (14q): comeu ração
+EVENTO andar 73 (14q): desviou de um golpe marcado pela primeira vez
+JOGADOR andar=73 nome=14q nivel=31 vida=170 turnos=157 mortos=2 dado=597 tomado=37 mortes=0 itens=2 ouro=1960 seg=2
+EVENTO andar 74 (14r): comeu ração
+EVENTO andar 74 (14r): PULOU O ANDAR (parado no mesmo lugar, alvo 914): vai para o próximo
+MAPA andar 74 (31x40) herói em 424
+###############################
+###############################
+####################.......####
+####################.......####
+####################.......####
+#######.############.......####
+######...######...##.......####
+######...#..?.#..<.#......#####
+######...######....############
+######...#######...#..?...#####
+######?.############......#####
+############.....##############
+##????.??##...........#.#######
+##????.??#..????.....@#...#####
+##??...??#..????.....?#...#####
+##??.#.??##......##...#....####
+##??...??###.....##..###..#####
+##??.????##########.###########
+##??.????#######....##...????##
+##??.????########......#.????##
+#################.####...????##
+####....#####.###.####?.?????##
+####?....###..?#..#####.#######
+####.?..?###..?##....##.#######
+####....?###..?#####....#######
+#####...####...#####.##########
+#############..#####.##########
+#######.....#......#.##########
+#############......############
+#############?.>...############
+#############..?...############
+###########.#.....#############
+###########.###################
+###########.#...?..############
+#############......############
+#############..???.############
+#############......############
+#############......############
+###############################
+###############################
+JOGADOR andar=74 nome=14r nivel=31 vida=170 turnos=229 mortos=6 dado=838 tomado=156 mortes=0 itens=4 ouro=1960 seg=8
+EVENTO andar 75 (14s): foi ao povoado Caer Rhew
+JOGADOR andar=75 nome=14s nivel=31 vida=170 turnos=1 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1960 seg=0
+EVENTO andar 0 (CaerRhew): CUMPRIU missão de Lorcan, the Hunter
+EVENTO andar 0 (CaerRhew): voltou do povoado
+JOGADOR andar=0 nome=CaerRhew nivel=31 vida=170 turnos=23 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1960 seg=0
+EVENTO andar 75 (14s): voltou para um andar já visitado
+EVENTO andar 75 (14s): melhorou armadura de couro para +11
+EVENTO andar 75 (14s): jogou poção da chama líquida em Garimpeiro
+EVENTO andar 75 (14s): comeu ração
+EVENTO andar 75 (14s): colocou anel da sorte
+JOGADOR andar=75 nome=14s nivel=32 vida=175 turnos=325 mortos=14 dado=1906 tomado=223 mortes=0 itens=9 ouro=1960 seg=6
+EVENTO andar 76 (14t): melhorou cajado do míssil mágico para +12
+JOGADOR andar=76 nome=14t nivel=32 vida=175 turnos=181 mortos=9 dado=1206 tomado=57 mortes=0 itens=7 ouro=2161 seg=4
+EVENTO andar 77 (14u): comeu banana
+EVENTO andar 77 (14u): bebeu Poção de Cura com 60/175 contra Tarântula
+EVENTO andar 77 (14u): comeu carne grelhada
+EVENTO andar 77 (14u): comeu carne grelhada
+EVENTO andar 77 (14u): trocou de lugar com um aliado na passagem (50ª vez)
+EVENTO andar 77 (14u): comeu carne grelhada
+EVENTO andar 77 (14u): trocou de lugar com um aliado na passagem (100ª vez)
+EVENTO andar 77 (14u): MORREU (nível 33, perto de ninguém, fazendo explorar, gás:ToxicGas Log PactGear chão:29)
+EVENTO andar 77 (14u): comeu salgado
+EVENTO andar 77 (14u): bebeu Invisibilidade para fugir de Garimpeiro
+EVENTO andar 77 (14u): MORREU (nível 33, perto de ninguém, fazendo explorar, gás:ToxicGas Log PactGear chão:29)
+EVENTO andar 77 (14u): MORREU (nível 33, perto de ninguém, fazendo explorar, gás:ToxicGas Log PactGear chão:29)
+EVENTO andar 77 (14u): situação: esperar, alvo 887, herói em 887, vida 129/180
+JOGADOR andar=77 nome=14u nivel=33 vida=180 turnos=858 mortos=25 dado=3640 tomado=737 mortes=3 itens=5 ouro=3802 seg=20
+EVENTO andar 78 (15): comeu salgado
+EVENTO andar 78 (15): MORREU (nível 33, perto de gnoll xamã, fazendo luta com gnoll xamã, BlueShaman Servant Log PactGear chão:9)
+EVENTO andar 78 (15): MORREU (nível 33, perto de ninguém, fazendo fugir do gás/fogo, Servant Servant Log PactGear Burning chão:1)
+EVENTO andar 78 (15): MORREU (nível 33, perto de ninguém, fazendo fugir do gás/fogo, Log PactGear Burning chão:1)
+EVENTO andar 78 (15): MORREU (nível 33, perto de Dragão das Profundezas, fazendo procurar o chefe Dragão das Profundezas, Log PactGear Burning chão:1)
+EVENTO andar 78 (15): MORREU (nível 33, perto de ninguém, fazendo luta com Dragão das Profundezas, gás:Fire Log PactGear chão:1)
+EVENTO andar 78 (15): comeu carne grelhada
+EVENTO andar 78 (15): MORREU (nível 33, perto de Dragão das Profundezas, fazendo procurar o chefe Dragão das Profundezas, Log PactGear chão:1)
+EVENTO andar 78 (15): MORREU (nível 33, perto de Dragão das Profundezas, fazendo luta com Dragão das Profundezas, Log PactGear Burning chão:1)
+EVENTO andar 78 (15): MORREU (nível 33, perto de ninguém, fazendo luta com Dragão das Profundezas, gás:Fire Log PactGear chão:1)
+EVENTO andar 78 (15): MORREU (nível 33, perto de ninguém, fazendo luta com Dragão das Profundezas, gás:Fire gás:Electricity Log PactGear Recharging chão:1)
+EVENTO andar 78 (15): MORREU (nível 33, perto de Dragão das Profundezas, fazendo fugir do gás/fogo, gás:Electricity Log PactGear Burning Recharging chão:1)
+EVENTO andar 78 (15): MORREU (nível 33, perto de ninguém, fazendo fugir do gás/fogo, gás:Fire Log PactGear Recharging chão:1)
+EVENTO andar 78 (15): MORREU (nível 33, perto de Dragão das Profundezas, fazendo luta com Dragão das Profundezas, Log PactGear Recharging Burning chão:1)
+EVENTO andar 78 (15): PULOU O ANDAR (morreu 12 vezes aqui (último: Dragão das Profundezas)): vai para o próximo
+MAPA andar 78 (32x32) herói em 360
+################################
+################################
+################################
+################################
+################################
+#####.....................######
+####.......................#####
+###.........................####
+###........#.......#........####
+###....#...............#....####
+###.........................####
+###.....@...................####
+###.........................####
+###.......#.........#.......####
+###...#.................#...####
+###............#............####
+###.........................####
+###.........................####
+###.........#.....#.........####
+###.....#.............#.....####
+###.........................####
+###.........................####
+###..........#...#..........####
+###.........................####
+####.......................#####
+#####.....................######
+################################
+################################
+################################
+################################
+################################
+################################
+JOGADOR andar=78 nome=15 nivel=33 vida=180 turnos=423 mortos=5 dado=1169 tomado=778 mortes=12 itens=1 ouro=3802 seg=8
+EVENTO andar 79 (16): foi ao povoado Camulodun
+JOGADOR andar=79 nome=16 nivel=33 vida=180 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=3802 seg=0
+EVENTO andar 0 (Camulodun): aceitou missão de Captain Cathal (Inimigos derrotados: 0 de 50.)
+EVENTO andar 0 (Camulodun): aceitou missão de Lady Fionnuala (Você tem 3802 de ouro.)
+EVENTO andar 0 (Camulodun): bebeu poção da força
+EVENTO andar 0 (Camulodun): comprou ração por 150
+EVENTO andar 0 (Camulodun): comprou ração por 150
+EVENTO andar 0 (Camulodun): comprou bolo azul por 150
+EVENTO andar 0 (Camulodun): comprou bengala doce por 150
+EVENTO andar 0 (Camulodun): comprou pergaminho do Aprimoramento por 300
+EVENTO andar 0 (Camulodun): comprou anel arcano por 1875
+EVENTO andar 0 (Camulodun): comeu ração
+EVENTO andar 0 (Camulodun): melhorou armadura de couro para +12
+EVENTO andar 0 (Camulodun): colocou anel arcano
+EVENTO andar 0 (Camulodun): aceitou missão de Orla, the Librarian (Você tem 0 de 3.)
+EVENTO andar 0 (Camulodun): voltou do povoado
+JOGADOR andar=0 nome=Camulodun nivel=33 vida=180 turnos=88 mortos=0 dado=0 tomado=30 mortes=0 itens=1 ouro=427 seg=1
+EVENTO andar 79 (16): voltou para um andar já visitado
+EVENTO andar 79 (16): vendeu chicote por 60
+EVENTO andar 79 (16): vendeu escudo redondo por 120
+EVENTO andar 79 (16): vendeu machado grande por 100
+EVENTO andar 79 (16): vendeu armadura de couro por 40
+EVENTO andar 79 (16): vendeu armadura de couro por 40
+EVENTO andar 79 (16): vendeu armadura de couro por 40
+EVENTO andar 79 (16): vendeu armadura de malha por 120
+EVENTO andar 79 (16): comprou bolo verde por 400
+EVENTO andar 79 (16): MORREU (nível 33, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Log PactGear Arcana Chill chão:29)
+EVENTO andar 79 (16): ABRIU porta trancada
+EVENTO andar 79 (16): MORREU (nível 33, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Servant Log PactGear Arcana chão:29)
+EVENTO andar 79 (16): desistiu de ghoul anão: não consegue alcançar
+EVENTO andar 79 (16): comeu ração
+EVENTO andar 79 (16): melhorou cajado do míssil mágico para +13
+EVENTO andar 79 (16): ABRIU porta trancada
+EVENTO andar 79 (16): comeu bolo azul
+EVENTO andar 79 (16): usou poção da pressa contra ghoul anão
+EVENTO andar 79 (16): jogou poção de gás tóxico em Monge Gélido
+EVENTO andar 79 (16): situação: luta com ghoul anão, alvo 115, herói em 687, vida 65/185
+EVENTO andar 79 (16): ABRIU porta trancada
+EVENTO andar 79 (16): comeu bengala doce
+EVENTO andar 79 (16): desmontou itens: +6 fragmentos (tem 6)
+EVENTO andar 79 (16): MORREU (nível 34, perto de ninguém, fazendo explorar, Servant SalvageBench Log PactGear Arcana Burning chão:14)
+EVENTO andar 79 (16): ABRIU porta trancada
+EVENTO andar 79 (16): comeu bolo verde
+JOGADOR andar=79 nome=16 nivel=34 vida=185 turnos=1277 mortos=35 dado=5371 tomado=749 mortes=3 itens=11 ouro=1555 seg=27
+EVENTO andar 80 (17): MORREU (nível 34, perto de Monge Gélido, fazendo luta com Monge Gélido, Servant Servant FrostMonk Log PactGear Arcana Chill chão:14)
+EVENTO andar 80 (17): comeu carne misteriosa
+EVENTO andar 80 (17): melhorou armadura de couro para +13
+EVENTO andar 80 (17): ABRIU porta trancada
+EVENTO andar 80 (17): jogou poção de gás paralítico em ghoul anão
+EVENTO andar 80 (17): comeu carne misteriosa
+EVENTO andar 80 (17): jogou poção gélida em Anão Ancião
+EVENTO andar 80 (17): MORREU (nível 34, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Log PactGear Arcana Chill chão:1)
+EVENTO andar 80 (17): comeu ração
+EVENTO andar 80 (17): ABRIU porta trancada
+EVENTO andar 80 (17): comeu ração
+EVENTO andar 80 (17): situação: descanso, alvo 436, herói em 475, vida 97/190
+JOGADOR andar=80 nome=17 nivel=35 vida=190 turnos=1031 mortos=40 dado=7448 tomado=785 mortes=2 itens=20 ouro=2243 seg=28
+EVENTO andar 81 (18): foi ao povoado Caer Rhew
+JOGADOR andar=81 nome=18 nivel=35 vida=190 turnos=1 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=2243 seg=0
+EVENTO andar 0 (CaerRhew): CUMPRIU missão de Saoirse, the Healer
+EVENTO andar 0 (CaerRhew): voltou do povoado
+JOGADOR andar=0 nome=CaerRhew nivel=35 vida=190 turnos=23 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=2243 seg=0
+EVENTO andar 81 (18): voltou para um andar já visitado
+EVENTO andar 81 (18): foi ao povoado Camulodun
+JOGADOR andar=81 nome=18 nivel=35 vida=190 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=2243 seg=0
+EVENTO andar 0 (Camulodun): comeu frutinsossa
+EVENTO andar 0 (Camulodun): o jogo não deixou usar frutinsossa
+EVENTO andar 0 (Camulodun): comprou ração de suprimento por 150
+EVENTO andar 0 (Camulodun): comprou fragmentos por 175
+EVENTO andar 0 (Camulodun): comeu ração de suprimento
+EVENTO andar 0 (Camulodun): CUMPRIU missão de Captain Cathal
+EVENTO andar 0 (Camulodun): voltou do povoado
+JOGADOR andar=0 nome=Camulodun nivel=35 vida=190 turnos=40 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1918 seg=0
+EVENTO andar 81 (18): voltou para um andar já visitado
+EVENTO andar 81 (18): foi ao povoado Caer Rhew
+JOGADOR andar=81 nome=18 nivel=35 vida=190 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1918 seg=0
+EVENTO andar 0 (CaerRhew): CUMPRIU missão de Eithne, the Smith
+EVENTO andar 0 (CaerRhew): melhorou cajado do míssil mágico para +14
+EVENTO andar 0 (CaerRhew): voltou do povoado
+JOGADOR andar=0 nome=CaerRhew nivel=35 vida=190 turnos=17 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1918 seg=0
+EVENTO andar 81 (18): voltou para um andar já visitado
+EVENTO andar 81 (18): bebeu poção da força
+EVENTO andar 81 (18): comeu frutinsossa
+EVENTO andar 81 (18): o jogo não deixou usar frutinsossa
+EVENTO andar 81 (18): comeu ração
+EVENTO andar 81 (18): jogou poção de gás tóxico em Anão Blindado
+EVENTO andar 81 (18): trocou de lugar com um aliado na passagem (150ª vez)
+EVENTO andar 81 (18): bebeu Poção de Cura com 23/190 contra Anão Blindado
+EVENTO andar 81 (18): bebeu Poção de Cura com 59/190 contra Anão Blindado
+EVENTO andar 81 (18): bebeu Poção de Cura com 65/190 contra golem
+EVENTO andar 81 (18): melhorou armadura de couro para +14
+EVENTO andar 81 (18): comeu carne grelhada
+JOGADOR andar=81 nome=18 nivel=35 vida=190 turnos=607 mortos=22 dado=5087 tomado=625 mortes=0 itens=9 ouro=2191 seg=16
+EVENTO andar 82 (19): comeu frutinsossa
+EVENTO andar 82 (19): o jogo não deixou usar frutinsossa
+EVENTO andar 82 (19): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 82 (19): mochila (23/41): Greatsword Greatshield Greataxe PlateArmor ForceCube WandOfLightning WandOfMagicMissile WandOfFireblast WandOfDisintegration HornOfPlenty Blandfruit PotionOfLiquidFlame PotionOfPurity ScrollOfTerror Ankh Ankh Ankh Ankh Stylus Fragments Bomb Waterskin VelvetPouch(2) fome=450
+EVENTO andar 82 (19): comeu ração
+EVENTO andar 82 (19): jogou poção da chama líquida em golem
+EVENTO andar 82 (19): jogou poção gélida em golem
+EVENTO andar 82 (19): MORREU (nível 36, perto de Colosso de Bronze, fazendo luta com Colosso de Bronze, BronzeColossus Ghoul Log PactGear Arcana ParalysisResist chão:2)
+EVENTO andar 82 (19): leu pergaminho do terror contra Colosso de Bronze
+JOGADOR andar=82 nome=19 nivel=36 vida=195 turnos=395 mortos=17 dado=4180 tomado=541 mortes=1 itens=8 ouro=2191 seg=9
+EVENTO andar 83 (19a): comeu frutinsossa
+EVENTO andar 83 (19a): o jogo não deixou usar frutinsossa
+EVENTO andar 83 (19a): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 83 (19a): mochila (22/41): Greatsword Greatshield Greataxe PlateArmor ForceCube WandOfLightning WandOfMagicMissile WandOfFireblast WandOfDisintegration HornOfPlenty Blandfruit PotionOfPurity ScrollOfIdentify Ankh Ankh Ankh Ankh Stylus Fragments Bomb Waterskin VelvetPouch(2) fome=450
+EVENTO andar 83 (19a): comeu ração
+EVENTO andar 83 (19a): PULOU O ANDAR (não achou a escada para 19b): vai para o próximo
+MAPA andar 83 (32x32) herói em 596
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+####################.###########
+####################.###########
+####################.###########
+##################....##....####
+######......................####
+#####....###..........##....####
+#####....###....##....####.#####
+#####....###....####.#####.#####
+#####....###....####.#####.#####
+#######.#######.####.#####.#####
+#######.#######.####.###....####
+#######.#######.####@###....####
+#######.####......##........####
+#####....###......######....####
+#####.............######....####
+#####....###......##############
+#####<..Z#######################
+#####....#######################
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+JOGADOR andar=83 nome=19a nivel=36 vida=195 turnos=137 mortos=9 dado=1139 tomado=47 mortes=0 itens=7 ouro=2191 seg=3
+EVENTO andar 84 (19b): foi ao povoado Carn Dubh
+JOGADOR andar=84 nome=19b nivel=36 vida=195 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=2191 seg=0
+EVENTO andar 0 (CarnDubh): CUMPRIU missão de Brother Fergus
+EVENTO andar 0 (CarnDubh): voltou do povoado
+JOGADOR andar=0 nome=CarnDubh nivel=36 vida=195 turnos=17 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=2191 seg=0
+EVENTO andar 84 (19b): voltou para um andar já visitado
+EVENTO andar 84 (19b): comeu frutinsossa
+EVENTO andar 84 (19b): o jogo não deixou usar frutinsossa
+EVENTO andar 84 (19b): comeu ração
+EVENTO andar 84 (19b): ABRIU porta trancada
+EVENTO andar 84 (19b): desmontou itens: +21 fragmentos (tem 22)
+EVENTO andar 84 (19b): FORJOU armadura de couro para Raro
+EVENTO andar 84 (19b): ALQUIMIA: fez fruta-fantasma
+EVENTO andar 84 (19b): ABRIU porta trancada
+EVENTO andar 84 (19b): jogou poção da chama líquida em Anão Blindado
+JOGADOR andar=84 nome=19b nivel=36 vida=195 turnos=344 mortos=17 dado=3364 tomado=191 mortes=0 itens=6 ouro=2467 seg=8
+EVENTO andar 85 (19c): comeu fruta-fantasma
+EVENTO andar 85 (19c): comprou ração por 600
+EVENTO andar 85 (19c): comprou ração por 600
+EVENTO andar 85 (19c): comprou bolo azul por 600
+EVENTO andar 85 (19c): comprou bengala doce por 600
+EVENTO andar 85 (19c): MORREU (nível 36, perto de Mestre Bruxo, fazendo luta com Multielemental, Log PactGear Arcana Burning chão:14)
+EVENTO andar 85 (19c): MORREU (nível 36, perto de Mestre Bruxo, fazendo luta com Mestre Bruxo, Log PactGear Arcana Recharging Burning chão:1)
+EVENTO andar 85 (19c): MORREU (nível 36, perto de mímico, fazendo luta com anão bruxo, Servant Mimic Log PactGear Arcana chão:1)
+EVENTO andar 85 (19c): MORREU (nível 36, perto de piranha gigante, fazendo luta com piranha gigante, PactCopy Piranha Log PactGear Arcana chão:14)
+EVENTO andar 85 (19c): comeu ração
+EVENTO andar 85 (19c): MORREU (nível 36, perto de Multielemental, fazendo pegar item, Servant CustomMob gás:Fire Log PactGear Arcana Burning chão:6)
+EVENTO andar 85 (19c): comeu ração
+EVENTO andar 85 (19c): ABRIU porta trancada
+EVENTO andar 85 (19c): MORREU (nível 37, perto de Multielemental, fazendo luta com Multielemental, CustomMob PactCopy Servant Log PactGear Arcana Recharging chão:29)
+EVENTO andar 85 (19c): comeu ração
+EVENTO andar 85 (19c): situação: luta com Multielemental, alvo 2304, herói em 2355, vida 16/200
+EVENTO andar 85 (19c): MORREU (nível 37, perto de elemental de gelo, fazendo luta com Multielemental, Servant PactCopy FrostElemental Log PactGear Arcana Chill chão:6)
+JOGADOR andar=85 nome=19c nivel=37 vida=200 turnos=1108 mortos=32 dado=6721 tomado=1072 mortes=7 itens=7 ouro=1182 seg=27
+EVENTO andar 86 (19d): MORREU (nível 37, perto de ninguém, fazendo explorar, Servant Servant Servant Log PactGear Arcana Ooze chão:1)
+EVENTO andar 86 (19d): MORREU (nível 37, perto de Monge Gélido, fazendo luta com Monge Gélido, Servant FrostMonk Servant Servant Log PactGear Arcana Chill Ooze chão:14)
+EVENTO andar 86 (19d): comeu bolo azul
+EVENTO andar 86 (19d): usou pergaminho da imagem espelhada contra anão bruxo
+EVENTO andar 86 (19d): bebeu Invisibilidade para fugir de Arquibruxo Sombrio
+EVENTO andar 86 (19d): MORREU (nível 37, perto de Arquibruxo Sombrio, fazendo luta com Arquibruxo Sombrio, Log PactGear Arcana Degrade chão:1)
+EVENTO andar 86 (19d): MORREU (nível 37, perto de Arquibruxo Sombrio, fazendo luta com Arquibruxo Sombrio, Log PactGear Arcana Degrade chão:14)
+EVENTO andar 86 (19d): MORREU (nível 37, perto de elemental elétrico, fazendo luta com elemental elétrico, ShockElemental DarkArchwarlock Log PactGear Arcana Degrade chão:14)
+EVENTO andar 86 (19d): MORREU (nível 37, perto de elemental elétrico, fazendo luta com elemental elétrico, Servant ShockElemental DarkArchwarlock PactCopy Log PactGear Arcana Degrade chão:14)
+EVENTO andar 86 (19d): ABRIU porta trancada
+EVENTO andar 86 (19d): comeu bengala doce
+EVENTO andar 86 (19d): MORREU (nível 37, perto de anão bruxo, fazendo esperar, Servant Warlock Log PactGear Arcana Degrade chão:6)
+EVENTO andar 86 (19d): MORREU (nível 37, perto de anão bruxo, fazendo esperar, Servant Warlock Log PactGear Arcana Degrade chão:6)
+EVENTO andar 86 (19d): MORREU (nível 37, perto de anão bruxo, fazendo esperar, Servant Warlock Log PactGear Arcana Degrade chão:6)
+EVENTO andar 86 (19d): MORREU (nível 37, perto de anão bruxo, fazendo esperar, Servant Warlock Log PactGear Arcana Degrade chão:6)
+EVENTO andar 86 (19d): MORREU (nível 37, perto de anão bruxo, fazendo esperar, Servant Warlock Log PactGear Arcana Degrade chão:6)
+EVENTO andar 86 (19d): MORREU (nível 37, perto de anão bruxo, fazendo esperar, Servant Warlock Log PactGear Arcana Degrade chão:6)
+EVENTO andar 86 (19d): PULOU O ANDAR (morreu 12 vezes aqui (último: anão bruxo)): vai para o próximo
+MAPA andar 86 (51x37) herói em 1195
+###################################################
+###################################################
+##########...######################################
+##########...######################################
+##########...#?????################################
+####?????#...#?????################################
+####?????#...#?????################################
+####????.#...#..???################################
+####????.#...######################################
+####???..#.................########################
+####???.######.............########################
+##?????.######.............########################
+##?????.######.............########################
+##?????.######.............#...####################
+##?????.######.............###...##################
+##?????.######.............###.#.##################
+##?????.#....#.............###...##################
+#########.<..##............#####....#.....#########
+#########....####..........##########.....#########
+###############............##########.....#########
+#######......##............##########.....#########
+#######.#..#.##.....#......##########.>...#########
+#######......#########.....##########.....#########
+#######......#########@##############.....#########
+#######.#..#.#......##...#######...........########
+#######......#......####.#######.#..#.#..#.########
+##############......####.#######...........########
+##############......####.#######...........########
+##############......####.......#.#..#.#..#.########
+##############......##########.#.......?...#.....##
+##############......##########.#.#..#.#..#.#.....##
+##############################.#...........#.....##
+##############################.............#.....##
+################################.#..#.#..#.#.....##
+################################...........########
+###################################################
+###################################################
+JOGADOR andar=86 nome=19d nivel=37 vida=200 turnos=459 mortos=14 dado=3227 tomado=1068 mortes=12 itens=8 ouro=1182 seg=12
+EVENTO andar 87 (19e): MORREU (nível 37, perto de elemental elétrico, fazendo esperar, Servant PactCopy Servant Log PactGear Arcana chão:9)
+EVENTO andar 87 (19e): comeu salgado
+EVENTO andar 87 (19e): MORREU (nível 37, perto de anão bruxo, fazendo fugir do gás/fogo, Warlock gás:Electricity Log PactGear Arcana Recharging Degrade chão:1)
+EVENTO andar 87 (19e): MORREU (nível 37, perto de Mestre Bruxo, fazendo luta com Mestre Bruxo, CustomMob Servant gás:Electricity Log PactGear Arcana Recharging chão:6)
+EVENTO andar 87 (19e): MORREU (nível 37, perto de ninguém, fazendo pegar item, Servant Log PactGear Arcana Recharging Ooze chão:2)
+EVENTO andar 87 (19e): MORREU (nível 37, perto de Cristal de runa, fazendo esperar, Log PactGear Arcana chão:2)
+EVENTO andar 87 (19e): MORREU (nível 37, perto de Cristal de runa, fazendo luta com Cristal de runa, Log PactGear Arcana Degrade chão:2)
+EVENTO andar 87 (19e): MORREU (nível 37, perto de anão bruxo, fazendo luta com anão bruxo, Warlock Log PactGear Arcana Degrade chão:9)
+EVENTO andar 87 (19e): MORREU (nível 37, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Log PactGear Arcana Degrade Ooze chão:9)
+EVENTO andar 87 (19e): MORREU (nível 37, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Log PactGear Arcana Ooze Chill chão:9)
+EVENTO andar 87 (19e): MORREU (nível 37, perto de monge anão, fazendo luta com monge anão, Servant Monk Log PactGear Arcana Ooze chão:9)
+EVENTO andar 87 (19e): comeu ração
+EVENTO andar 87 (19e): MORREU (nível 38, perto de ninguém, fazendo esperar, Servant Log PactGear Arcana chão:9)
+EVENTO andar 87 (19e): MORREU (nível 38, perto de anão bruxo, fazendo luta com anão bruxo, Servant Log PactGear Arcana Recharging Burning Degrade chão:1)
+EVENTO andar 87 (19e): PULOU O ANDAR (morreu 12 vezes aqui (último: anão bruxo)): vai para o próximo
+MAPA andar 87 (37x35) herói em 310
+#####################################
+#####################################
+#####################################
+##......###############......########
+##......###############......########
+##......#...#####.....#...#..########
+##.>....###...###.....#...#..########
+##......###.#.###.....#...#..########
+##......###...@.#.....###############
+######..#########..#..##.############
+######......#.??#.....#...###########
+######......#?.?#.....#.#.###########
+######......#.?.#.....#.....#..????##
+######......#.###.#####.#####?....?##
+######......#.###.#####.#####?....?##
+#############.###.........###?....?##
+#############.....#.#...#.###?....?##
+##############.####.......###??????##
+##############..###.......###########
+##############.?###.#...#.#???#######
+##############..###.......#.??#######
+##############..###########...#...###
+##############.?......#########...###
+#####################.#####...#.<.###
+#####################.#####..?#...###
+#####################.#####..########
+#####################...###.....#####
+#######################.###.#.#.#####
+#######################.###.....#####
+#######################.###.....#####
+#######################...#?....#####
+###########################.#.#.#####
+###########################.....#####
+#####################################
+#####################################
+JOGADOR andar=87 nome=19e nivel=38 vida=205 turnos=576 mortos=16 dado=3460 tomado=953 mortes=12 itens=5 ouro=1573 seg=16
+EVENTO andar 88 (19f): MORREU (nível 38, perto de ninguém, fazendo explorar, Servant Log PactGear Arcana Burning Degrade chão:9)
+EVENTO andar 88 (19f): MORREU (nível 38, perto de elemental de gelo, fazendo pegar item, Servant gás:Fire Log PactGear Arcana Burning chão:6)
+EVENTO andar 88 (19f): MORREU (nível 38, perto de anão bruxo, fazendo luta com anão bruxo, Warlock Servant Log PactGear Arcana Degrade chão:14)
+EVENTO andar 88 (19f): MORREU (nível 38, perto de Multielemental, fazendo luta com Multielemental, CustomMob CustomMob Log PactGear Arcana Degrade Ooze chão:19)
+EVENTO andar 88 (19f): MORREU (nível 38, perto de Multielemental, fazendo luta com Multielemental, CustomMob Servant Servant Log PactGear Arcana Burning chão:14)
+EVENTO andar 88 (19f): MORREU (nível 38, perto de ninguém, fazendo pisar no capim (sementes), Servant Servant Log PactGear Arcana Ooze chão:14)
+EVENTO andar 88 (19f): jogou poção da chama líquida em Elemental caótico
+EVENTO andar 88 (19f): trocou de lugar com um aliado na passagem (200ª vez)
+EVENTO andar 88 (19f): comeu ração
+EVENTO andar 88 (19f): MORREU (nível 38, perto de ninguém, fazendo explorar, Servant Log PactGear Arcana Ooze chão:1)
+EVENTO andar 88 (19f): MORREU (nível 38, perto de ninguém, fazendo pegar item, Servant Servant gás:ToxicGas Log PactGear Arcana chão:29)
+EVENTO andar 88 (19f): MORREU (nível 38, perto de ninguém, fazendo fugir do gás/fogo, Servant gás:ToxicGas Log PactGear Arcana chão:29)
+EVENTO andar 88 (19f): MORREU (nível 38, perto de ninguém, fazendo pegar item, Servant gás:ToxicGas Log PactGear Arcana chão:6)
+EVENTO andar 88 (19f): MORREU (nível 38, perto de ninguém, fazendo fugir do gás/fogo, Servant gás:ToxicGas Log PactGear Arcana chão:29)
+EVENTO andar 88 (19f): trocou de lugar com um aliado na passagem (250ª vez)
+EVENTO andar 88 (19f): MORREU (nível 38, perto de ninguém, fazendo explorar, gás:ToxicGas Log PactGear Arcana chão:29)
+EVENTO andar 88 (19f): PULOU O ANDAR (morreu 12 vezes aqui (último: algo que não via)): vai para o próximo
+MAPA andar 88 (49x46) herói em 1588
+#################################################
+#################################################
+#################...#..##########################
+#################...#..##########################
+#################...#..##########################
+#################################################
+#################...#..##########################
+#################...#..##########################
+#################################################
+######################......#####################
+###########################.#####################
+###########################.#####################
+#################################################
+###########################.......###........####
+###########################.......##.........####
+###########################...?...#..........####
+###########################.......##.........####
+###########################.......##.........####
+###########.......#########.......##.........####
+###########...............#.......##.........####
+###########.....>.#########.########.........####
+###.......#.?.....##.....#........#..........####
+###.#...#.##########.....#........#..........####
+###.......##########.....#.....?..###############
+###.......##########.....#........########.######
+###.#...#.################################.######
+###.......########.....###################.######
+##################.....###################.######
+####.#############.....###################.######
+###..#############..#..#.......########....######
+##################.....#.......########.#.#######
+###.......########.....#.......########...#######
+###.......#......#..@..#................#########
+###...#...#.####.#######.......####.###.#########
+###.......#.####.#.....#....<..####.....#########
+###.......######.#.#####.......########.#########
+###.......######...#####.......########.#########
+#####################################...#########
+#####################################.###########
+################################.......##########
+################################.......##########
+################################...#...##########
+################################.......##########
+################################.......##########
+#################################################
+#################################################
+JOGADOR andar=88 nome=19f nivel=38 vida=205 turnos=419 mortos=11 dado=2194 tomado=842 mortes=12 itens=2 ouro=1573 seg=12
+EVENTO andar 89 (19g): PULOU O ANDAR (parado no mesmo lugar, alvo 1243): vai para o próximo
+MAPA andar 89 (29x59) herói em 745
+#############################
+#############################
+#######...###################
+######....###################
+######....###################
+######....###################
+######....###################
+######....###################
+#######...#.#################
+###########.#################
+#########...#################
+#########.#..#.......########
+#########.####.......########
+#########.####.......########
+#########.####.<.....########
+#####.....####.......########
+#############################
+###......########?...?#######
+###......########...?.#######
+###..#...########??..?#######
+###......###########.########
+###......###?????###.########
+############?...?###.########
+######.....#?...?###.########
+##########.#?...?###.########
+##########.#...??###@########
+##########.#.....############
+##########.#..........#######
+############.#.#..#.#.#######
+############..........#######
+############.#.#..#.#.#######
+############..........#######
+############.#.#..#.#.#######
+############..........#######
+############.#.#..#.#.#######
+############..........#######
+#############################
+###############.#.?.#......##
+###############.#.??#......##
+##############..#?.?#......##
+##############.######......##
+#############?...?###......##
+#############?.#.?###....>.##
+#############?....###......##
+#############################
+#################....#....###
+#################....#.######
+#################....########
+#################.#..########
+#################....########
+#################....#.######
+######################.######
+#################....#.######
+################.....########
+################.....########
+################.....########
+################.....########
+#############################
+#############################
+JOGADOR andar=89 nome=19g nivel=38 vida=205 turnos=48 mortos=1 dado=178 tomado=0 mortes=0 itens=0 ouro=1573 seg=2
+EVENTO andar 90 (19h): MORREU (nível 38, perto de Multielemental, fazendo luta com Multielemental, Servant CustomMob Servant Log PactGear Arcana Recharging Ooze chão:6)
+EVENTO andar 90 (19h): comeu ração
+EVENTO andar 90 (19h): MORREU (nível 38, perto de Bruxa do Fogo, fazendo luta com Bruxa do Fogo, gás:Fire Log PactGear Arcana chão:1)
+EVENTO andar 90 (19h): MORREU (nível 38, perto de Bruxa do Fogo, fazendo fugir do gás/fogo, gás:Fire Log PactGear Arcana Burning chão:1)
+JOGADOR andar=90 nome=19h nivel=38 vida=205 turnos=152 mortos=6 dado=1561 tomado=325 mortes=3 itens=8 ouro=1573 seg=3
+EVENTO andar 91 (19i): MORREU (nível 38, perto de golem, fazendo luta com golem, PactCopy Golem Servant Servant Log PactGear Arcana Ooze chão:6)
+EVENTO andar 91 (19i): MORREU (nível 38, perto de ninguém, fazendo pegar item, Servant Log PactGear Arcana Ooze chão:1)
+EVENTO andar 91 (19i): ABRIU porta trancada
+EVENTO andar 91 (19i): comeu carne grelhada
+EVENTO andar 91 (19i): comeu ração de suprimento
+EVENTO andar 91 (19i): MORREU (nível 39, perto de Guarda de Pukhraj, fazendo luta com Guarda de Pukhraj, Servant Servant Log PactGear Arcana chão:1)
+EVENTO andar 91 (19i): situação: luta com Guarda de Pukhraj, alvo 582, herói em 664, vida 56/210
+EVENTO andar 91 (19i): comeu ração
+EVENTO andar 91 (19i): desistiu de Guarda de Pukhraj: não consegue alcançar
+EVENTO andar 91 (19i): PULOU O ANDAR (parado no mesmo lugar, alvo 167): vai para o próximo
+MAPA andar 91 (45x32) herói em 663
+#############################################
+#############################################
+#############################......##########
+#############################?..>..#...######
+#############################......#.#.######
+###########################.#......#...######
+####.........#..?..########.#################
+####.........#####.########?###....#.......##
+####.........#####.######...###..?.#?#...#.##
+####.........##################....#.......##
+####...............######.#####.??.#.......##
+####.........#......#.#...######...#.#...#?##
+####.........#...........###########?....?.##
+####.........#............##########.########
+####.........#............#####..@...########
+####...##....#..................#############
+##############............###################
+#####..#????##............###################
+#####.##????##............###################
+#####.##????####.############################
+#####.##????#....#.......####################
+#####.##??.?#.?.?#.......####################
+#####.#######....##.#########################
+#####.#######.?..#...#...####################
+#####..######.?.?#...#...####################
+######.#....#..?.#...#...####################
+######.#?<.?#################################
+########...?#################################
+#############################################
+#############################################
+#############################################
+#############################################
+JOGADOR andar=91 nome=19i nivel=39 vida=210 turnos=729 mortos=17 dado=3959 tomado=498 mortes=3 itens=1 ouro=1967 seg=29
+EVENTO andar 92 (19j): MORREU (nível 39, perto de ninguém, fazendo fugir do gás/fogo, Log PactGear Arcana Recharging chão:20)
+EVENTO andar 92 (19j): MORREU (nível 39, perto de Guarda de Pukhraj, fazendo luta com Guarda de Pukhraj, CustomMob Servant Monk Servant Servant Monk Monk Log PactGear Arcana Ooze chão:14)
+EVENTO andar 92 (19j): MORREU (nível 39, perto de monge anão, fazendo luta com monge anão, Servant Monk Servant Servant Monk Monk CustomMob Log PactGear Arcana Ooze chão:14)
+EVENTO andar 92 (19j): MORREU (nível 39, perto de monge anão, fazendo luta com monge anão, Servant FrostElemental Servant Servant Monk Monk CustomMob Log PactGear Arcana Ooze chão:14)
+EVENTO andar 92 (19j): MORREU (nível 39, perto de elemental de gelo, fazendo luta com elemental de gelo, Servant FrostElemental Servant Servant Monk CustomMob Log PactGear Arcana Ooze chão:14)
+EVENTO andar 92 (19j): MORREU (nível 39, perto de piranha gigante, fazendo luta com piranha gigante, Servant Servant Log PactGear Arcana Burning chão:1)
+EVENTO andar 92 (19j): comeu carne grelhada
+EVENTO andar 92 (19j): MORREU (nível 39, perto de monge anão, fazendo luta com monge anão, PactCopy Monk Log PactGear Arcana Ooze chão:14)
+EVENTO andar 92 (19j): jogou poção de gás tóxico em monge anão
+EVENTO andar 92 (19j): PULOU O ANDAR (não conseguiu chegar à escada (alvo 1030, herói em 1214)): vai para o próximo
+MAPA andar 92 (36x41) herói em 1214
+####################################
+####################################
+####################################
+####################################
+##########......#..#####...#########
+##########...#..#...#....#.#########
+###########.##.....#######.#########
+##########...#..#..#######.#########
+###########.###.##########..########
+##########...#..#..###...##.########
+##########...#.....###...#..???#####
+#########....#..#...##...#..???#####
+#########.##.######.##.#.##.########
+######################...#..########
+#########.#..######..#...###########
+#########.#.########.#...##......###
+#######...#...########...##...<..###
+#############.#############......###
+##......##..........#######......###
+##......##..........#######......###
+##......##..........################
+##....?.##..........#.....#.......##
+##########..........#.....#.#...#.##
+##########..........#.....#.......##
+##########..........#.....#...#...##
+##########..........#...###.......##
+##########..........#...###.#...#.##
+##########..........#...###.......##
+#####################.>.############
+#####################...#...########
+#####################.....?.########
+#####################...#??.########
+#####################...############
+#####################...#.@..?.#####
+#########################......#####
+#########################??????#####
+#########################......#####
+#########################......#####
+#########################......#####
+####################################
+####################################
+JOGADOR andar=92 nome=19j nivel=39 vida=210 turnos=264 mortos=14 dado=3822 tomado=846 mortes=7 itens=7 ouro=2977 seg=9
+EVENTO andar 93 (19k): jogou poção gélida em Guarda de Pukhraj
+EVENTO andar 93 (19k): MORREU (nível 39, perto de monge anão, fazendo luta com monge anão, Plate Monk FrostMonk Golem Log PactGear Arcana Chill Ooze chão:9)
+EVENTO andar 93 (19k): MORREU (nível 39, perto de monge anão, fazendo luta com monge anão, Servant Plate Monk FrostMonk Golem Log PactGear Arcana Ooze chão:9)
+EVENTO andar 93 (19k): MORREU (nível 39, perto de Monge Gélido, fazendo luta com Monge Gélido, Servant Plate FrostMonk Golem Log PactGear Arcana Ooze Chill chão:9)
+EVENTO andar 93 (19k): MORREU (nível 39, perto de Guarda de Pukhraj, fazendo luta com Monge Gélido, Servant Plate CustomMob Golem Log PactGear Arcana Ooze Chill chão:9)
+EVENTO andar 93 (19k): bebeu poção de experiência
+EVENTO andar 93 (19k): comeu carne misteriosa
+EVENTO andar 93 (19k): MORREU (nível 40, perto de ninguém, fazendo descer, Servant Plate Log PactGear Arcana Burning chão:1)
+EVENTO andar 93 (19k): bebeu Invisibilidade para fugir de Elemental de Fogo
+EVENTO andar 93 (19k): jogou poção de gás tóxico em Fragmento de Fogo
+EVENTO andar 93 (19k): jogou poção de gás tóxico em Fragmento de Fogo
+JOGADOR andar=93 nome=19k nivel=42 vida=225 turnos=148 mortos=9 dado=2545 tomado=457 mortes=5 itens=11 ouro=3647 seg=4
+EVENTO andar 94 (19l): ABRIU porta trancada
+EVENTO andar 94 (19l): desmontou itens: +90 fragmentos (tem 105)
+EVENTO andar 94 (19l): FORJOU cajado do míssil mágico para Raro
+EVENTO andar 94 (19l): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 94 (19l): mochila (17/41): WandOfLightning WandOfMagicMissile WandOfFireblast WandOfDisintegration WandOfLightning HornOfPlenty PotionOfLevitation Ankh Ankh Ankh Ankh Stylus Gear Fragments Bomb Waterskin VelvetPouch(7) fome=450
+EVENTO andar 94 (19l): comeu ração
+EVENTO andar 94 (19l): MORREU (nível 42, perto de Tauro, fazendo luta com Tauro, Servant CustomMob Log PactGear Arcana Ooze Recharging chão:14)
+EVENTO andar 94 (19l): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 94 (19l): mochila (17/41): WandOfLightning WandOfMagicMissile WandOfFireblast WandOfDisintegration WandOfLightning HornOfPlenty PotionOfLevitation Ankh Ankh Ankh Ankh Stylus Gear Fragments Bomb Waterskin VelvetPouch(7) fome=450
+EVENTO andar 94 (19l): comeu ração
+EVENTO andar 94 (19l): MORREU (nível 42, perto de ninguém, fazendo explorar, Servant Servant Log PactGear Arcana Ooze chão:14)
+EVENTO andar 94 (19l): jogou poção gélida em piranha gigante
+EVENTO andar 94 (19l): situação: explorar, alvo 1437, herói em 1437, vida 100/225
+EVENTO andar 94 (19l): comeu ração
+EVENTO andar 94 (19l): trocou de lugar com um aliado na passagem (300ª vez)
+EVENTO andar 94 (19l): leu Remover Maldição
+EVENTO andar 94 (19l): ATAQUE SEM EFEITO contra Guarda de Pukhraj (herói 662, inimigo 712, ação null, arma cajado do míssil mágico, fazendo luta com Guarda de Pukhraj)
+EVENTO andar 94 (19l): ATAQUE SEM EFEITO contra Guarda de Pukhraj (herói 662, inimigo 712, ação null, arma cajado do míssil mágico, fazendo luta com Guarda de Pukhraj)
+EVENTO andar 94 (19l): ATAQUE SEM EFEITO contra Guarda de Pukhraj (herói 662, inimigo 712, ação null, arma cajado do míssil mágico, fazendo luta com Guarda de Pukhraj)
+EVENTO andar 94 (19l): MORREU (nível 42, perto de Guarda de Pukhraj, fazendo esperar, PactCopy Servant CustomMob gás:ToxicGas Log PactGear Arcana Ooze chão:14)
+EVENTO andar 94 (19l): MORREU (nível 42, perto de Guarda de Pukhraj, fazendo esperar, PactCopy Servant CustomMob gás:ToxicGas Log PactGear Arcana Ooze chão:14)
+EVENTO andar 94 (19l): MORREU (nível 42, perto de Guarda de Pukhraj, fazendo esperar, Servant CustomMob Log PactGear Arcana Ooze chão:14)
+EVENTO andar 94 (19l): MORREU (nível 42, perto de monge anão, fazendo esperar, Monk Servant Log PactGear Arcana Ooze chão:14)
+EVENTO andar 94 (19l): MORREU (nível 42, perto de monge anão, fazendo esperar, Monk Servant Log PactGear Arcana Ooze chão:14)
+EVENTO andar 94 (19l): MORREU (nível 42, perto de ninguém, fazendo pegar item, Servant Log PactGear Arcana Ooze chão:14)
+EVENTO andar 94 (19l): MORREU (nível 42, perto de golem, fazendo esperar, Servant Golem Log PactGear Arcana Ooze chão:6)
+EVENTO andar 94 (19l): MORREU (nível 42, perto de golem, fazendo esperar, Golem Log PactGear Arcana Ooze chão:6)
+EVENTO andar 94 (19l): MORREU (nível 42, perto de golem, fazendo esperar, Golem Log PactGear Arcana Ooze chão:6)
+EVENTO andar 94 (19l): MORREU (nível 42, perto de golem, fazendo esperar, Golem Log PactGear Arcana Ooze chão:6)
+EVENTO andar 94 (19l): PULOU O ANDAR (morreu 12 vezes aqui (último: golem)): vai para o próximo
+MAPA andar 94 (49x53) herói em 1111
+#################################################
+#################################################
+##################################......#########
+##################################......#########
+############.....#################......#########
+############.#.#.#################......#########
+############.....#################......#########
+############.....###############..........?????##
+############.....#############...########.?????##
+############.#.#.#############.#.#......#.?????##
+############.....#......#####....#......#.?????##
+##################.##.############......#.?????##
+##################.##.#..####.####......#.?????##
+###############..#.####.........##.....##.?????##
+########........########........#################
+########.##..##.############.#########......#####
+########.#....#.########.....#..######......#####
+########.#....#.########..#.....######......#####
+########........##....##..#..#..##...#......#####
+########.#....#.##....##..#.######...#..<...#####
+########.#....#..#....##..#.....##...#......#####
+########.##..##.##....##..#.....##...############
+########........##....#####.###..@...############
+########.#.#######################...############
+##########################..######...############
+#####....#.###############.######################
+#####....#.###############.#########.....########
+#####....#.#######....####.#########..?..########
+#####....#.#####.#....####.#########..?..########
+#####....#.#####.#....####.#########.??.?########
+#####....#.......#.#..####.#########?????########
+#####....#########....####.#########?????########
+####.....#########....#....######################
+####.>...#########....#.#########################
+####.....#########....#.#########################
+####.....##############.#########################
+####.....#####??????..#.#########################
+####.....#####?......?###########################
+####.....#.###?......?###########################
+##########.#.#..??????###########################
+##.......#.#.####################################
+##.......#.#.........#..........#################
+##.......#.?.#######.#.#.#..#.#.#################
+##.......###########.#..........#################
+##.......###########.#.#.#..#.#.#################
+##.......###########.#..........#################
+######################..........#################
+######################.#.#..#.#.#################
+######################..........#################
+######################.#.#..#.#.#################
+######################..........#################
+#################################################
+#################################################
+JOGADOR andar=94 nome=19l nivel=42 vida=225 turnos=859 mortos=25 dado=5783 tomado=1451 mortes=12 itens=6 ouro=3647 seg=29
+EVENTO andar 95 (19m): comprou ração por 600
+EVENTO andar 95 (19m): comprou ração por 600
+EVENTO andar 95 (19m): comprou torta de abóbora por 600
+EVENTO andar 95 (19m): comprou bengala doce por 600
+EVENTO andar 95 (19m): comprou fragmentos por 700
+EVENTO andar 95 (19m): MORREU (nível 42, perto de ninguém, fazendo explorar, Merchant Log PactGear Arcana Ooze chão:1)
+EVENTO andar 95 (19m): MORREU (nível 42, perto de monge anão, fazendo luta com monge anão, Monk Servant Log PactGear Arcana Ooze chão:14)
+EVENTO andar 95 (19m): comeu ração
+EVENTO andar 95 (19m): MORREU (nível 42, perto de Tauro, fazendo luta com Tauro, CustomMob Monk Servant PactCopy Log PactGear Arcana Ooze chão:14)
+EVENTO andar 95 (19m): MORREU (nível 42, perto de golem, fazendo fugir do gás/fogo, Log PactGear Arcana Ooze Burning chão:1)
+EVENTO andar 95 (19m): MORREU (nível 42, perto de golem, fazendo luta com golem, Golem Golem Servant Log PactGear Arcana Ooze chão:14)
+EVENTO andar 95 (19m): MORREU (nível 42, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk PactCopy Golem Servant Log PactGear Arcana Ooze Chill chão:14)
+EVENTO andar 95 (19m): MORREU (nível 42, perto de mímico dourado, fazendo luta com mímico dourado, PactCopy GoldenMimic Servant Log PactGear Arcana Ooze chão:1)
+EVENTO andar 95 (19m): leu Teleporte para fugir de monge anão
+EVENTO andar 95 (19m): MORREU (nível 42, perto de Tauro, fazendo luta com Tauro, CustomMob Log PactGear Arcana Ooze chão:1)
+EVENTO andar 95 (19m): jogou poção da chama líquida em Monge Gélido
+EVENTO andar 95 (19m): MORREU (nível 42, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Log PactGear Arcana Chill chão:1)
+JOGADOR andar=95 nome=19m nivel=42 vida=225 turnos=380 mortos=14 dado=3298 tomado=780 mortes=9 itens=5 ouro=1600 seg=12
+EVENTO andar 96 (19n): comeu ração
+EVENTO andar 96 (19n): MORREU (nível 42, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk CustomMob Servant Log PactGear Arcana Ooze Chill chão:6)
+EVENTO andar 96 (19n): MORREU (nível 42, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk PactCopy Servant Log PactGear Arcana Chill Ooze chão:9)
+EVENTO andar 96 (19n): MORREU (nível 42, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk PactCopy Servant Servant Log PactGear Arcana Ooze Chill chão:9)
+EVENTO andar 96 (19n): ABRIU porta trancada
+EVENTO andar 96 (19n): MORREU (nível 42, perto de ninguém, fazendo esperar, Servant Servant Log PactGear Arcana chão:1)
+EVENTO andar 96 (19n): MORREU (nível 42, perto de anão bruxo, fazendo luta com anão bruxo, Warlock CustomMob Servant FrostMonk Servant Log PactGear Arcana Ooze chão:9)
+EVENTO andar 96 (19n): MORREU (nível 42, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Servant FrostMonk Servant Log PactGear Arcana Ooze Chill chão:9)
+EVENTO andar 96 (19n): MORREU (nível 42, perto de ninguém, fazendo pisar no capim (sementes), Servant Servant Log PactGear Arcana Ooze chão:2)
+EVENTO andar 96 (19n): comeu torta de abóbora
+EVENTO andar 96 (19n): MORREU (nível 43, perto de ninguém, fazendo luta com anão bruxo, Log PactGear Arcana Ooze Burning chão:14)
+EVENTO andar 96 (19n): MORREU (nível 43, perto de ghoul anão, fazendo luta com ghoul anão, PactCopy Servant Ghoul Log PactGear Arcana Ooze chão:9)
+JOGADOR andar=96 nome=19n nivel=43 vida=230 turnos=451 mortos=18 dado=3315 tomado=995 mortes=9 itens=5 ouro=2698 seg=14
+EVENTO andar 97 (19o): MORREU (nível 43, perto de monge anão, fazendo explorar, Monk Servant Log PactGear Arcana Ooze chão:1)
+EVENTO andar 97 (19o): MORREU (nível 43, perto de monge anão, fazendo luta com monge anão, Monk Log PactGear Arcana Ooze chão:14)
+EVENTO andar 97 (19o): MORREU (nível 43, perto de anão bruxo, fazendo luta com anão bruxo, Servant Log PactGear Arcana Degrade chão:6)
+EVENTO andar 97 (19o): comeu bengala doce
+EVENTO andar 97 (19o): MORREU (nível 43, perto de anão bruxo, fazendo luta com anão bruxo, Servant PactCopy Log PactGear Arcana Degrade chão:6)
+EVENTO andar 97 (19o): MORREU (nível 43, perto de ninguém, fazendo fugir do gás/fogo, Servant Log PactGear Arcana chão:14)
+JOGADOR andar=97 nome=19o nivel=43 vida=230 turnos=226 mortos=8 dado=1410 tomado=511 mortes=5 itens=0 ouro=3028 seg=5
+EVENTO andar 98 (19p): MORREU (nível 43, perto de mímico, fazendo luta com mímico, Servant Mimic Ghoul Ghoul Servant PactCopy Log PactGear Arcana Ooze chão:9)
+EVENTO andar 98 (19p): leu Remover Maldição
+EVENTO andar 98 (19p): ATAQUE SEM EFEITO contra ghoul anão (herói 611, inimigo 584, ação null, arma cajado do míssil mágico, fazendo luta com ghoul anão)
+EVENTO andar 98 (19p): MORREU (nível 43, perto de ghoul anão, fazendo esperar, Servant Ghoul Ghoul Servant Log PactGear Arcana Ooze chão:6)
+EVENTO andar 98 (19p): ATAQUE SEM EFEITO contra ghoul anão (herói 611, inimigo 584, ação null, arma cajado do míssil mágico, fazendo luta com ghoul anão)
+EVENTO andar 98 (19p): ATAQUE SEM EFEITO contra ghoul anão (herói 611, inimigo 584, ação null, arma cajado do míssil mágico, fazendo luta com ghoul anão)
+EVENTO andar 98 (19p): MORREU (nível 43, perto de ghoul anão, fazendo esperar, Servant FrostMonk Ghoul Ghoul Servant Log PactGear Arcana Ooze chão:6)
+EVENTO andar 98 (19p): MORREU (nível 43, perto de Monge Gélido, fazendo esperar, Servant FrostMonk Ghoul Ghoul Servant Log PactGear Arcana Ooze Chill chão:6)
+EVENTO andar 98 (19p): MORREU (nível 43, perto de Monge Gélido, fazendo esperar, Servant FrostMonk Ghoul Ghoul Servant Log PactGear Arcana Ooze Chill chão:6)
+EVENTO andar 98 (19p): MORREU (nível 43, perto de Monge Gélido, fazendo esperar, Servant FrostMonk Ghoul Ghoul Servant Log PactGear Arcana Ooze Chill chão:6)
+EVENTO andar 98 (19p): MORREU (nível 43, perto de Monge Gélido, fazendo esperar, Servant FrostMonk Ghoul Servant Log PactGear Arcana Ooze Chill chão:6)
+EVENTO andar 98 (19p): MORREU (nível 43, perto de Monge Gélido, fazendo esperar, Servant FrostMonk Servant Log PactGear Arcana Ooze Chill chão:6)
+EVENTO andar 98 (19p): MORREU (nível 43, perto de anão bruxo, fazendo esperar, Servant Servant PactCopy Log PactGear Arcana Ooze Degrade chão:6)
+EVENTO andar 98 (19p): MORREU (nível 43, perto de anão bruxo, fazendo esperar, Servant Servant PactCopy Log PactGear Arcana Ooze Degrade chão:6)
+EVENTO andar 98 (19p): MORREU (nível 43, perto de anão bruxo, fazendo esperar, Servant Servant PactCopy Log PactGear Arcana Degrade chão:6)
+EVENTO andar 98 (19p): MORREU (nível 43, perto de anão bruxo, fazendo esperar, Servant Servant PactCopy Log PactGear Arcana Degrade chão:6)
+EVENTO andar 98 (19p): PULOU O ANDAR (morreu 12 vezes aqui (último: anão bruxo)): vai para o próximo
+MAPA andar 98 (27x59) herói em 611
+###########################
+###########################
+###########?.....##########
+###########....>.##########
+######????#......##########
+######???.#......##########
+######?...#......##########
+######?.#.#......##########
+######?...#......##########
+######??.?#......##########
+########.##################
+#######..#######.....######
+####################.######
+##.......###########.######
+##.#...#.###########.######
+##.......###########.######
+##............######.######
+##.#...#......######.######
+##.......##################
+################.......####
+########...#####.......####
+##########.#####.......####
+##########.######@#########
+##########.######.#########
+##########.######.#########
+##########.######.#########
+##########.######....######
+#################.#########
+##########.........#..#..##
+##########.#.#.#.#.#..#..##
+##########.........#..#..##
+##########.........########
+##########.#.#.#.#.#..#..##
+##########.........#..#..##
+##########.#.#.#.#.########
+###..?...#.........########
+###......#.........########
+###......#.#.#.#.#.########
+###.....?#.........########
+###.....?##################
+#############...##.########
+#######.....#...##.########
+###########.#...##.########
+###########.#####..???#####
+###########.#####.????#####
+#################.????#####
+##......#.....###.????#####
+##......#...<.###.????#####
+##..#...#.....#############
+##......#..........########
+##......#######....########
+###############.#..########
+#######.......#....########
+#######.......#############
+#######...#...#############
+#######.......#############
+#######.......#############
+###########################
+###########################
+JOGADOR andar=98 nome=19p nivel=43 vida=230 turnos=224 mortos=7 dado=1152 tomado=757 mortes=12 itens=2 ouro=5034 seg=8
+EVENTO andar 99 (19q): MORREU (nível 43, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul PactCopy Servant Ghoul Log PactGear Arcana Degrade Ooze chão:2)
+EVENTO andar 99 (19q): comeu ração de suprimento
+EVENTO andar 99 (19q): melhorou cajado do míssil mágico para +5
+EVENTO andar 99 (19q): ABRIU porta trancada
+EVENTO andar 99 (19q): comeu ração
+EVENTO andar 99 (19q): desmontou itens: +37 fragmentos (tem 112)
+EVENTO andar 99 (19q): FORJOU cajado do míssil mágico para Épico
+EVENTO andar 99 (19q): PULOU O ANDAR (parado no mesmo lugar, alvo 351): vai para o próximo
+MAPA andar 99 (45x26) herói em 543
+#############################################
+#############################################
+#############################################
+############################...###........###
+##########################...#...#........###
+######.....###############.#...###........###
+######.....#.#############.#######........###
+######.....#.#############.##.?.....>.....###
+######.....#......####?....##...?.........###
+##...#.....##################?..?############
+##...#######...#.......#....#?..?####...#####
+##.<.#######...#.#...#.#....#????####.#.#####
+##.@.#.....#...#.......#....#########...#####
+####.#######...#.......#....#########.#######
+###.....########.#...#.##..##########.#######
+###....................##########.....#######
+###..#..#############.###.......#.###########
+###.....#############...#.#...#.#.###########
+###.....###############.#.......#############
+###.....###############.#.......#....########
+#######################.#.#...#......########
+#######################.#.......#....########
+#################################....########
+#################################...#########
+#############################################
+#############################################
+JOGADOR andar=99 nome=19q nivel=43 vida=230 turnos=564 mortos=27 dado=3493 tomado=379 mortes=1 itens=7 ouro=6144 seg=18
+EVENTO andar 100 (19r): comeu ração
+EVENTO andar 100 (19r): bebeu poção da força
+EVENTO andar 100 (19r): jogou poção de gás tóxico em Tauro
+EVENTO andar 100 (19r): comeu maçã verde
+EVENTO andar 100 (19r): bebeu poção de experiência
+EVENTO andar 100 (19r): PULOU O ANDAR (não achou a escada para 19s): vai para o próximo
+MAPA andar 100 (32x32) herói em 664
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+#####.....#....#....#.....######
+#####.....#....#....#.....######
+#####.....#....#....#.....######
+#####.....#....#....#.....######
+################################
+#####.....................######
+#####.....................######
+#####...#.............#...######
+#####.....................######
+#####...#.............#...######
+#####.....................######
+#####.....................######
+#################.#####.########
+#####.....#....#....#...@.######
+#####.....#....#....#.....######
+#####.....#....#....#.....######
+#####.....#....#....#.....######
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+JOGADOR andar=100 nome=19r nivel=44 vida=235 turnos=346 mortos=7 dado=5299 tomado=291 mortes=0 itens=8 ouro=8821 seg=6
+JOGADOR resultado=concluida (fim do trecho)
+JOGADOR andar=101 nome=19s nivel=44 vida=235 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=8821 seg=0
+JOGADOR fim (fim do trecho) SUMMONER andar=101 nivel=44 mortes=132 primeira_morte_andar=72 faltou_comida=4 missoes=6/8 gastou=9000 vendeu=520 tiros=0 habilidades=0 runa=0 desmontou=24 forjou=3 poderes={Erguer Mortos=125; Onda de Impacto=66; Dreno=897; Invocar Aliado=124} alquimia={fruta-fantasma=1} sem_tempo={luta com golem=35; luta com espectro=2; luta com aranha da caverna=11; explorar=33; luta com Mímico Sombrio=1; fugir do gás/fogo=58; luta com Monge Gélido=47; luta com ghoul anão=82; luta com Colosso de Bronze=7; luta com anão bruxo=71; luta com Gnoll Bruto=6; luta com Quebra-Rochas=37; luta com Guarda de Pukhraj=207; ir ao caldeirão=57; descer=166; luta com Mestre Bruxo=18; luta com monge anão=55; luta com DM-200=5; luta com Elemental caótico=3; luta com Homem-Lagarto=2; pegar item=19; luta com Multielemental=20; luta com Fragmento de Fogo=3; luta com gnoll xamã=3; luta com Tarântula=1; luta com Anão Ancião=7; luta com Tauro=18; luta com Arquibruxo Sombrio=8; luta com monge sênior=1; luta com elemental de fogo=5; abrir porta trancada=1; luta com Morcego Vampiro=9; luta com piranha gigante=2; luta com mímico=1; luta com Anão Blindado=96; luta com elemental elétrico=11} portas=15 sementes=6 erros_do_robo=0 minutos=6 build=cajado do míssil mágico +2 | armadura de couro de corrosão +14
+AVISO erros registrados no teste: 0
+FIM
