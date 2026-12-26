@@ -381,3 +381,20 @@
   11 a 26 com 0,71 no total; 2 a 10 com 0,73. O 10 (0,5) segue igual aos vizinhos, de propósito leve.
 - Golpes diretos do 2 ao 26, 30 mil: nenhum tirou a vida inteira. Do 11 em diante o pior tirou 62% (Mímico Dourado, no 25); no 1º andar da masmorra,
   76% (estátua). No 27 o Goo chega a 61%. Magia, gás e fogo não entram nessa conta.
+
+## Andares 28 a 31 vindo do primeiro andar (26/12, junção 0f5f172, só medição, nada mudado)
+- 44 partidas do 1 ao 32 e 44 curtas do 28 ao 32, mesmos personagens e sementes (19 a 22). Nenhuma travou. Mortes por partida em cada andar:
+
+| Andar | Desde o 1º andar | Partida curta |
+| --- | --- | --- |
+| 28 | 0,4 | 1,1 |
+| 29 | 0,7 | 2,5 |
+| **30 (puxado)** | **1,9** (erro 0,4) | **5,7** (erro 0,6) |
+| 31 | 1,0 | 2,6 |
+
+- **O 30 não precisa de alívio**: fica em 1,9 (nas 33 partidas anteriores, 1,7), o mais duro dos quatro. Pior golpe direto: 40% da vida.
+- **A partida curta exagera de 2,5 a 3,5 vezes neste começo.** O herói dela chega com 1 nível e 7 de vida a menos; arma e armadura são parecidas.
+  Falta a ele o que se junta no caminho (anéis, varinhas, artefato, poções e pergaminhos). Isso é a causa provável, não foi isolada.
+- **Atenção**: 28 ao 78 e 79 em diante foram acertados com partidas curtas. Se o exagero continua mais fundo, esses trechos estão mais fáceis do que a
+  medida diz: o 28, 29 e 31 dão 0,7 e a meta sugerida é 2. Conferir com partidas desde o 1º andar antes de mexer ou publicar.
+- Do 1 ao 27 nesta versão: 2 a 10 com 0,8; 11 a 26 com 0,65; puxados com 1,0 e os outros com 0,5.
