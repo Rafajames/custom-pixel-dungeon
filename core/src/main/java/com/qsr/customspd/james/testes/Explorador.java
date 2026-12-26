@@ -448,10 +448,25 @@ public class Explorador {
 			}
 		}
 
+		if (dodge(hero)) return;
+
 		if (maintenance(hero)) return;
+
+		if (pylonTask(hero)) return;
 
 		if (enemy != null) {
 			lastDoing = "luta com " + enemy.name();
+			// 150 decisões contra o mesmo inimigo longe, sem ninguém se ferir: ele não tem como ser alcançado
+			if (enemy.id() != duelId || dealt != duelDealt || adjacent || taken != duelTaken) {
+				duelId = enemy.id();
+				duelDealt = dealt;
+				duelTaken = taken;
+				duel = 0;
+			} else if (++duel > 150) {
+				duel = 0;
+				badMobs.add(enemy.id());
+				event("desistiu de " + enemy.name() + ": não consegue alcançar");
+			}
 			fighting = enemy;
 			fight(hero, enemy);
 			fighting = null;
@@ -490,8 +505,12 @@ public class Explorador {
 		if (target == null && (target = grass(hero)) != null) lastDoing = "pisar no capim (sementes)";
 		if (target == null) { target = frontier(hero); lastDoing = "explorar"; }
 		if (target == null) {
-			int exit = exitCell();
+			int exit = dmArena(hero);
+			if (exit < 0) exit = exitCell();
 			if (exit < 0) exit = arenaDoor(hero);
+			// chefe fora da vista (atrás de coluna, voando): no meio da luta a escada não existe, então vai atrás dele
+			Mob far = exit < 0 ? boss() : null;
+			if (far != null) exit = far.pos;
 			if (exit < 0) {
 				stuck("não achou a escada para " + nextFloor());
 				return;
@@ -535,6 +554,111 @@ public class Explorador {
 			if (m.isAlive() && m.alignment == Char.Alignment.ENEMY && m.properties().contains(Char.Property.BOSS)) return m;
 		}
 		return null;
+	}
+
+	private static java.lang.reflect.Field pendingField, rocksField;
+
+	/** as casas que o chefe marcou no chão para o próximo golpe (o jogador vê a marca e tem um turno para sair) */
+	private static HashSet<Integer> marked() {
+		HashSet<Integer> out = new HashSet<>();
+		try {
+			if (pendingField == null) {
+				pendingField = com.qsr.customspd.james.boss.BossMob.class.getDeclaredField("pending");
+				pendingField.setAccessible(true);
+				rocksField = com.qsr.customspd.actors.mobs.DM300.FallingRockBuff.class.getDeclaredField("rockPositions");
+				rocksField.setAccessible(true);
+			}
+			for (Mob m : new ArrayList<>(Dungeon.level.mobs)) {
+				if (m.alignment != Char.Alignment.ENEMY) continue;
+				if (m instanceof com.qsr.customspd.james.boss.BossMob) out.addAll((ArrayList<Integer>) pendingField.get(m));
+				for (Buff b : m.buffs()) {
+					if (!(b instanceof com.qsr.customspd.actors.mobs.DM300.FallingRockBuff)) continue;
+					int[] rocks = (int[]) rocksField.get(b);
+					if (rocks != null) for (int c : rocks) out.add(c);
+				}
+			}
+		} catch (ReflectiveOperationException e) {
+			event("não consegui ler as marcas do chefe: " + e);
+		}
+		return out;
+	}
+
+	private static int dodges;
+
+	/** está numa casa marcada e há uma casa livre do lado: sai dela */
+	private static boolean dodge(Hero hero) {
+		HashSet<Integer> marks = marked();
+		if (!marks.contains(hero.pos)) return false;
+		int best = -1;
+		for (int o : PathFinder.NEIGHBOURS8) {
+			int c = hero.pos + o;
+			if (c < 0 || c >= Dungeon.level.length() || !Dungeon.level.passable[c] || Dungeon.level.avoid[c] || marks.contains(c) || harmful(c) || Actor.findChar(c) != null) continue;
+			best = c;
+			break;
+		}
+		if (best < 0) return false;
+		if (++dodges == 1) event("desviou de um golpe marcado pela primeira vez");
+		lastDoing = "desviar do golpe";
+		if (hero.handle(best)) hero.next(); else return false;
+		return true;
+	}
+
+	/** arena do DM-300 antes da luta: ele só aparece quando o herói chega perto de uma torre */
+	private static int dmArena(Hero hero) {
+		if (!(Dungeon.level instanceof com.qsr.customspd.levels.CavesBossLevel) || Dungeon.level.locked) return -1;
+		// portão aberto: o chefe já caiu
+		if (!Dungeon.level.solid[Dungeon.level.pointToCell(new com.watabou.utils.Point(com.qsr.customspd.levels.CavesBossLevel.gate.left, com.qsr.customspd.levels.CavesBossLevel.gate.top))]) return -1;
+		PathFinder.buildDistanceMap(hero.pos, Dungeon.level.passable);
+		int best = -1;
+		for (int p : com.qsr.customspd.levels.CavesBossLevel.pylonPositions) {
+			for (int o : PathFinder.NEIGHBOURS8) {
+				int c = p + o;
+				if (PathFinder.distance[c] != Integer.MAX_VALUE && c != hero.pos && !ignore.contains(c) && (best < 0 || PathFinder.distance[c] < PathFinder.distance[best])) best = c;
+			}
+		}
+		return best;
+	}
+
+	/** DM-300 carregado não sente dano: como avisa o jogo, o jogador larga dele e vai derrubar a torre acesa, pelos lados sem choque */
+	private static boolean pylonTask(Hero hero) {
+		com.qsr.customspd.actors.mobs.DM300 dm = null;
+		Mob pylon = null;
+		for (Mob m : new java.util.ArrayList<>(Dungeon.level.mobs)) {
+			if (m instanceof com.qsr.customspd.actors.mobs.DM300 && m.isAlive()) dm = (com.qsr.customspd.actors.mobs.DM300) m;
+			if (m instanceof com.qsr.customspd.actors.mobs.Pylon && m.alignment == Char.Alignment.ENEMY && m.isAlive()) pylon = m;
+		}
+		if (dm == null || pylon == null || !dm.isSupercharged()) return false;
+		lastDoing = "derrubar a torre do DM-300";
+		if (Dungeon.level.adjacent(hero.pos, pylon.pos)) {
+			fight(hero, pylon);
+			return true;
+		}
+		if (hero.HP < hero.HT * 0.35f) {
+			for (Item it : items(hero)) if (it instanceof PotionOfHealing && use(hero, it, Potion.AC_DRINK, "bebeu Poção de Cura com " + hero.HP + "/" + hero.HT + " correndo do DM-300")) return true;
+		}
+		// primeiro sem pisar em nada eletrificado; se não houver caminho, atravessa
+		for (int round = 0; round < 2; round++) {
+			boolean[] pass = new boolean[Dungeon.level.length()];
+			for (int i = 0; i < pass.length; i++) {
+				Char there = Actor.findChar(i);
+				pass[i] = Dungeon.level.passable[i] && (there == null || there == hero)
+						&& (round == 1 || com.qsr.customspd.actors.blobs.Blob.volumeAt(i, com.qsr.customspd.levels.CavesBossLevel.PylonEnergy.class) <= 0);
+			}
+			pass[hero.pos] = true;
+			PathFinder.buildDistanceMap(pylon.pos, pass);
+			int best = -1;
+			for (int o : PathFinder.NEIGHBOURS8) {
+				int c = hero.pos + o;
+				if (c < 0 || c >= pass.length || !pass[c] || PathFinder.distance[c] == Integer.MAX_VALUE) continue;
+				if (PathFinder.distance[c] < PathFinder.distance[hero.pos] && (best < 0 || PathFinder.distance[c] < PathFinder.distance[best])) best = c;
+			}
+			if (best >= 0) {
+				lastTarget = pylon.pos;
+				if (hero.handle(best)) hero.next(); else hero.rest(false);
+				return true;
+			}
+		}
+		return false;
 	}
 
 	// ---------- Runa de Teleporte ----------
@@ -1591,6 +1715,8 @@ public class Explorador {
 	}
 
 	private static Mob fighting;
+	private static int duelId, duel;
+	private static long duelDealt, duelTaken;
 	private static final HashSet<Integer> badMobs = new HashSet<>();
 	private static int lastTarget = -1, lastGoPos = -1, noMove;
 	private static String lastDoing = "";
