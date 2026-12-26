@@ -114,6 +114,48 @@ public class Explorador {
 		hero.HP = hero.HT;
 	}
 
+	/** começos de região em que o herói é guardado, com tudo o que juntou no caminho */
+	private static final int[] KEEP = {28, 53, 79, 106};
+	/** JAMES_HEROI=arquivo: o trecho começa com esse herói de verdade, e não com o montado em outfit */
+	private static final String HERO_FILE = System.getenv("JAMES_HEROI");
+
+	/** guarda a partida ao chegar no andar, sem os andares já visitados: quem carregar gera o andar de novo, com a semente que quiser */
+	private static void keepHero(int number) {
+		if (HERO_FILE != null && SECTION != null && number == SECTION[0]) return; //é o próprio herói guardado
+		String[] visited = Dungeon.visited;
+		int pos = Dungeon.hero.pos;
+		try {
+			Dungeon.visited = new String[0];
+			Dungeon.hero.pos = -1; //na chegada do andar
+			Dungeon.saveGame(KEEP_SLOT);
+			String seed = System.getenv("JAMES_SEMENTE");
+			java.io.File to = new java.io.File(dir, "heroi_" + number + "_" + Dungeon.hero.heroClass + "_" + (seed == null || seed.isEmpty() ? "1" : seed) + ".dat");
+			java.nio.file.Files.copy(com.watabou.utils.FileUtils.getFileHandle(com.qsr.customspd.GamesInProgress.gameFile(KEEP_SLOT)).file().toPath(), to.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+			event("guardou o herói do andar " + number);
+		} catch (Exception e) {
+			event("não guardou o herói do andar " + number + ": " + e);
+		} finally {
+			Dungeon.visited = visited;
+			Dungeon.hero.pos = pos;
+		}
+	}
+
+	private static final int KEEP_SLOT = 99;
+
+	/** troca a partida pela do herói guardado, com os mapas da JAMES_SEMENTE */
+	private static void loadHero() throws Exception {
+		String slot = com.qsr.customspd.GamesInProgress.gameFile(com.qsr.customspd.GamesInProgress.curSlot);
+		com.badlogic.gdx.files.FileHandle to = com.watabou.utils.FileUtils.getFileHandle(slot);
+		to.writeBytes(java.nio.file.Files.readAllBytes(new java.io.File(HERO_FILE).toPath()), false);
+		com.watabou.utils.Bundle b = com.watabou.utils.FileUtils.bundleFromFile(slot);
+		String seed = System.getenv("JAMES_SEMENTE");
+		b.put("seed", 1000L * (seed == null || seed.isEmpty() ? 1 : Long.parseLong(seed)) + Dungeon.hero.heroClass.ordinal());
+		com.watabou.utils.FileUtils.bundleToFile(slot, b);
+		event("começa com o herói guardado " + new java.io.File(HERO_FILE).getName());
+		InterlevelScene.mode = InterlevelScene.Mode.CONTINUE;
+		Game.switchScene(InterlevelScene.class);
+	}
+
 	private static boolean started = false;
 	private static long startMs, limitMs;
 	private static String dir;
@@ -135,6 +177,7 @@ public class Explorador {
 	private static final HashSet<Integer> ignore = new HashSet<>();
 
 	private static Jogador judge;
+	private static Hero judgeOf;
 	private static long pulseMs, outsideMs;
 	private static int outsideLogs, exitBlocked;
 	/** o que ele tentava fazer quando a ação não gastou tempo (3 vezes seguidas) */
@@ -159,6 +202,7 @@ public class Explorador {
 		csv = new StringBuilder("classe,andar,nome,profundidade,nivel,vida_max,forca,turnos,inimigos_mortos,dano_dado,dano_tomado,mortes,sem_comida,itens,ouro,xp,segundos,build,eventos\n");
 		watchScreen();
 		judge = new Jogador(Dungeon.hero, Dungeon.hero.heroClass);
+		judgeOf = Dungeon.hero;
 		bagCount = bagSize(Dungeon.hero);
 		lastHeroHP = Dungeon.hero.HP;
 		TeleportRune r = Dungeon.hero.belongings.getItem(TeleportRune.class);
@@ -327,9 +371,23 @@ public class Explorador {
 		if (SECTION != null && !placed) {
 			if (!myTurn) return;
 			placed = true;
+			if (HERO_FILE != null) {
+				try { loadHero(); } catch (Exception e) { finish("não carregou o herói guardado: " + e, ROBOT); }
+				return;
+			}
 			outfit(hero);
 			travel(Floors.path().get(SECTION[0] - 1), "começa no andar " + SECTION[0] + " no nível " + hero.lvl);
 			return;
+		}
+
+		// o herói guardado é outro objeto: quem julga as armas precisa olhar para ele
+		if (judgeOf != hero) {
+			judgeOf = hero;
+			judge = new Jogador(hero, hero.heroClass);
+			bagCount = bagSize(hero);
+			lastHeroHP = hero.HP;
+			ankhsBefore = hero.belongings.getAllItems(Ankh.class).size();
+			lastLvl = 0;
 		}
 
 		// novo andar
@@ -1294,6 +1352,7 @@ public class Explorador {
 		floorNumber = Floors.number(floor);
 		if (floorNumber > 0 && floorNumber <= deepest) event("voltou para um andar já visitado");
 		else if (com.qsr.customspd.james.HardFloors.here()) event("ANDAR PUXADO");
+		if (floorNumber > deepest) for (int k : KEEP) if (k == floorNumber) keepHero(k);
 		deepest = Math.max(deepest, floorNumber);
 		kills0 = Statistics.enemiesSlain;
 		xp0 = totalXp(Dungeon.hero);
@@ -1666,13 +1725,16 @@ public class Explorador {
 				it.detach(hero.belongings.backpack);
 				Item w = hero.belongings.weapon instanceof Item ? (Item) hero.belongings.weapon : null;
 				Armor a = hero.belongings.armor;
-				Item target = a == null || (w != null && w.level() <= a.level()) ? w : a;
+				// quem luta de longe melhora o arco ou a besta, e não a arma de reserva
+				SpiritBow bow = hero.belongings.getItem(SpiritBow.class);
+				if (bow != null) w = bow;
+				Item target = a == null || (w != null && w.trueLevel() <= a.trueLevel()) ? w : a;
 				if (target == null) target = a;
 				Item sling = hero.belongings.getItem(com.qsr.customspd.james.Slingshot.class);
 				if (sling != null && target != null && sling.level() < target.level()) target = sling;
 				if (target != null) {
 					target.upgrade();
-					event("melhorou " + target.name() + " para +" + target.level());
+					event("melhorou " + target.name() + " para +" + target.trueLevel());
 				}
 				return false;
 			}
