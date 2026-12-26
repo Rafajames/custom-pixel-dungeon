@@ -24,7 +24,7 @@ import com.watabou.noosa.Game;
 
 /**
  * Teste da Bancada, da Forja e do Avaliador juntos (JAMES_VITRINE=bancada): o que cada um aceita, quanto a Bancada
- * rende de verdade em armadura e em arma, se o grau oculto não vaza e se o Avaliador está na vila.
+ * rende de verdade em armadura e em arma, se o hidden grade does not leak e se o Avaliador está na vila.
  */
 public class BenchShow {
 
@@ -61,24 +61,24 @@ public class BenchShow {
 		boolean good = SalvageBench.canSalvage(item);
 		SalvageBench.dismantle(hero, item);
 		for (int k = 0; k < before.length; k++) good &= Fragments.count(hero, k) - before[k] == (k == kind ? expected : 0);
-		check("desmontar " + label + " rendeu " + (Fragments.count(hero, kind) - before[kind]) + " (esperado " + expected + ")",
+		check("dismantle " + label + " gave " + (Fragments.count(hero, kind) - before[kind]) + " (expected " + expected + ")",
 				good && !hero.belongings.backpack.items.contains(item));
 	}
 
 	private static void rules() {
 		Hero hero = Dungeon.hero;
-		check("armadura sem identificar recusada", !SalvageBench.canSalvage(armor(0, false)) && !SalvageBench.canSalvage(armor(3, false)));
-		check("armadura lendária identificada recusada", !SalvageBench.canSalvage(armor(3, true)));
-		dismantle("armadura +2", armor(0, true).upgrade(2), Fragments.ARMOR, 1 + new MailArmor().tier / 2 + 10);
+		check("unidentified armor refused", !SalvageBench.canSalvage(armor(0, false)) && !SalvageBench.canSalvage(armor(3, false)));
+		check("identified legendary armor refused", !SalvageBench.canSalvage(armor(3, true)));
+		dismantle("armor +2", armor(0, true).upgrade(2), Fragments.ARMOR, 1 + new MailArmor().tier / 2 + 10);
 		Longsword sword = add(new Longsword());
 		sword.identify();
-		dismantle("espada +3", sword.upgrade(3), Fragments.WEAPON, 1 + sword.tier / 2 + 15);
+		dismantle("sword +3", sword.upgrade(3), Fragments.WEAPON, 1 + sword.tier / 2 + 15);
 		Longsword gift = add(new Longsword());
 		gift.upgrade(3);
 		gift.rarity = gift.giftRarity = 1;
 		gift.giftLevel = 3;
 		gift.identify();
-		dismantle("espada rara de presente", gift, Fragments.WEAPON, 1 + gift.tier / 2);
+		dismantle("rare gift sword", gift, Fragments.WEAPON, 1 + gift.tier / 2);
 
 		//grau oculto: rara e comum com alarme falso têm de parecer iguais em tudo
 		Wand rare = add(new WandOfFireblast()), common = add(new WandOfFireblast());
@@ -89,21 +89,21 @@ public class BenchShow {
 		common.hint = 1;
 		rare.curCharges = common.curCharges;
 		String leak = "";
-		if (!hint || !Rarity.hidden(rare)) leak += " aviso";
-		if (!rare.title().equals(common.title())) leak += " nome";
-		if (!rare.info().equals(common.info())) leak += " ficha";
-		if (!rare.status().equals(common.status())) leak += " cargas";
-		if (!Forja.info(rare).equals(Forja.info(common)) || !Forja.blocked(hero, rare).equals(Forja.blocked(hero, common))) leak += " forja";
-		if (!SalvageBench.shown(rare).equals(SalvageBench.shown(common))) leak += " bancada";
-		if ((rare.emitter() == null) != (common.emitter() == null)) leak += " brilho";
-		check("grau oculto não vaza" + (leak.isEmpty() ? "" : ":" + leak + " | " + rare.status() + " " + common.status() + " | " + rare.info() + " | " + common.info()), leak.isEmpty());
+		if (!hint || !Rarity.hidden(rare)) leak += " hint";
+		if (!rare.title().equals(common.title())) leak += " title";
+		if (!rare.info().equals(common.info())) leak += " info";
+		if (!rare.status().equals(common.status())) leak += " charges";
+		if (!Forja.info(rare).equals(Forja.info(common)) || !Forja.blocked(hero, rare).equals(Forja.blocked(hero, common))) leak += " forge";
+		if (!SalvageBench.shown(rare).equals(SalvageBench.shown(common))) leak += " bench";
+		if ((rare.emitter() == null) != (common.emitter() == null)) leak += " glow";
+		check("hidden grade does not leak" + (leak.isEmpty() ? "" : ":" + leak + " | " + rare.status() + " " + common.status() + " | " + rare.info() + " | " + common.info()), leak.isEmpty());
 		Item.curUser = hero;
 		for (int i = 0; i < 12; i++) { rare.curCharges = 1; rare.wandUsed(); }
-		check("o uso revela o grau depois da 1ª avaliação", Rarity.shown(rare) == 2);
+		check("use reveals the grade after the first appraisal", Rarity.shown(rare) == 2);
 		boolean found = Appraiser.deepAppraisal(common, hero);
-		check("comum sem nada pode ir à forja", !found && Rarity.known(common) && !Rarity.hidden(common));
+		check("common item can go to the forge", !found && Rarity.known(common) && !Rarity.hidden(common));
 		PotionOfFrost potion = add(new PotionOfFrost());
-		check("poção avaliada é identificada", !Appraiser.firstAppraisal(potion) && potion.isIdentified());
+		check("appraised potion is identified", !Appraiser.firstAppraisal(potion) && potion.isIdentified());
 	}
 
 	private static Mob appraiser() {
@@ -122,13 +122,13 @@ public class BenchShow {
 			}
 			if (!(Game.scene() instanceof GameScene) || !"Town".equals(Dungeon.levelName)) {
 				if (++wait < 3000) return;
-				check("chegar à vila", false);
+				check("reach the village", false);
 				step = 39;
 			}
 			step++;
 			if (step == 2) {
 				Mob a = appraiser();
-				check("avaliador na vila", a != null && a.sprite != null);
+				check("appraiser in the village", a != null && a.sprite != null);
 				if (a == null) step = 40;
 			}
 			if (step > 1 && step < 40) {
