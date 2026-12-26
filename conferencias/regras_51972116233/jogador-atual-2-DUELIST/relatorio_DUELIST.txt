@@ -1,0 +1,2642 @@
+JOGADOR inicio DUELIST limite 60 min, runa: não tem
+EVENTO andar 0 (null): subclasse CHAMPION
+EVENTO andar 0 (null): começa no andar 101 no nível 40
+EVENTO andar 101 (19s): foi ao povoado Carn Dubh
+JOGADOR andar=101 nome=19s nivel=40 vida=215 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=0
+EVENTO andar 0 (CarnDubh): aceitou missão de Brother Fergus (Você tem 0 de 1.)
+EVENTO andar 0 (CarnDubh): aceitou missão de Morag, the Gravedigger (Inimigos derrotados: 0 de 25.)
+EVENTO andar 0 (CarnDubh): voltou do povoado
+JOGADOR andar=0 nome=CarnDubh nivel=40 vida=215 turnos=34 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=0
+EVENTO andar 101 (19s): voltou para um andar já visitado
+EVENTO andar 101 (19s): foi ao povoado Caer Rhew
+JOGADOR andar=101 nome=19s nivel=40 vida=215 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=0
+EVENTO andar 0 (CaerRhew): aceitou missão de Eithne, the Smith (Você tem 0 de 15.)
+EVENTO andar 0 (CaerRhew): aceitou missão de Saoirse, the Healer (Você tem 0 de 3.)
+EVENTO andar 0 (CaerRhew): aceitou missão de Lorcan, the Hunter (Inimigos derrotados: 0 de 40.)
+EVENTO andar 0 (CaerRhew): voltou do povoado
+JOGADOR andar=0 nome=CaerRhew nivel=40 vida=215 turnos=65 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=0
+EVENTO andar 101 (19s): voltou para um andar já visitado
+EVENTO andar 101 (19s): foi ao povoado Camulodun
+JOGADOR andar=101 nome=19s nivel=40 vida=215 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=0
+EVENTO andar 0 (Camulodun): aceitou missão de Captain Cathal (Inimigos derrotados: 0 de 50.)
+EVENTO andar 0 (Camulodun): aceitou missão de Lady Fionnuala (Você tem 0 de ouro.)
+EVENTO andar 0 (Camulodun): aceitou missão de Orla, the Librarian (Você tem 0 de 3.)
+EVENTO andar 0 (Camulodun): voltou do povoado
+JOGADOR andar=0 nome=Camulodun nivel=40 vida=215 turnos=81 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=0
+EVENTO andar 101 (19s): voltou para um andar já visitado
+EVENTO andar 101 (19s): comeu ração
+EVENTO andar 101 (19s): bebeu Poção de Cura com 56/215 contra Tauro
+EVENTO andar 101 (19s): bebeu Poção de Cura com 60/215 contra Anão Ancião
+EVENTO andar 101 (19s): PULOU O ANDAR (parado no mesmo lugar, alvo 593): vai para o próximo
+MAPA andar 101 (39x36) herói em 656
+#######################################
+#######################################
+##########################.....########
+#####################....#.....########
+#####################....#.....########
+#####################....#.....########
+#######....##########....#.....########
+#######....##########....##############
+#######....##########....####.#########
+#######...........###....#....#.....###
+#######......#..#.#########...#..#..###
+############......#??????###.##..#..###
+#####......#......#??????##...####.####
+#####......#.#..#.#.?????##...#.....###
+#####......#......#.????.#..........###
+#####...>.?########.????.##.#####.#####
+#####......########......##...#.@...###
+#####......###############....#......##
+#####......#####......####.#########.##
+################......#################
+#######.?.#......?....#........#...?.##
+#########.#....?......#........#.....##
+#########.#...........#....?...#.....##
+#########.######......#.<......#.....##
+########..?????########.?......#.....##
+########.??????########........#.....##
+########.??????#################.....##
+##..?..#.......#.......#.##############
+##..?..#########.......################
+##..?..##..?...#...#...################
+##..?..##....?.#?......################
+##..?..##..?.??#.......################
+##..?.?################################
+##..?..################################
+#######################################
+#######################################
+JOGADOR andar=101 nome=19s nivel=40 vida=215 turnos=351 mortos=5 dado=870 tomado=489 mortes=0 itens=3 ouro=0 seg=1
+EVENTO andar 102 (19t): bebeu Poção de Cura com 69/215 contra ghoul anão
+EVENTO andar 102 (19t): melhorou florete para +15
+EVENTO andar 102 (19t): PULOU O ANDAR (não conseguiu chegar à escada (alvo 213, herói em 1377)): vai para o próximo
+MAPA andar 102 (42x51) herói em 1377
+##########################################
+##########################################
+##########################################
+##########################################
+##......##################################
+##.>....##################################
+##......##################################
+##......#.......##########################
+##?.....#.#.###.##########################
+##......#...###.##########################
+##......##.####......#####################
+##########....############################
+##???..######.######........##############
+##????.#############........##############
+##????.#??..#......#........##############
+##????.#?..?#.#..#.#........##############
+##????.#?..?#......#........##############
+##????.#????#......#######################
+######.######.#..#.####..#################
+######...####......####.##################
+########.##############.##################
+########.#..#.############################
+###########.........##..........##########
+###########.###.###..#.#.#..#.#.##########
+###########.#.....#.##..........##########
+###########.........##.#.#..#.#.##########
+###########.........##..........##########
+########.#..#.....#.##..........##########
+########.##.###.###.##.#.#..#.#.#.########
+####.....##.........##..........#.########
+######################.#.#..#.#.#.########
+###......#############..........#.########
+###......########################@########
+###......##################.#####.########
+###..#...##################.#####...######
+###......##################.##############
+###......#######################........##
+###########################....#........##
+###########################....#........##
+###########################....#........##
+###########################.?..#...<....##
+###########################....#........##
+###########################....#........##
+################################........##
+##########################################
+################################....######
+################################.#..######
+################################....######
+################################....######
+##########################################
+##########################################
+JOGADOR andar=102 nome=19t nivel=40 vida=215 turnos=56 mortos=2 dado=296 tomado=109 mortes=0 itens=3 ouro=403 seg=0
+EVENTO andar 103 (19u): comeu ração
+EVENTO andar 103 (19u): MORREU (nível 40, perto de golem, fazendo luta com golem, Golem Log ComboStrikeTracker chão:2)
+EVENTO andar 103 (19u): MORREU (nível 40, perto de golem, fazendo luta com golem, Golem Log ComboStrikeTracker chão:2)
+EVENTO andar 103 (19u): MORREU (nível 40, perto de monge anão, fazendo luta com Anão Ancião, Monk CustomMob Log chão:1)
+EVENTO andar 103 (19u): MORREU (nível 40, perto de monge anão, fazendo luta com monge anão, Monk CustomMob Log ComboStrikeTracker chão:1)
+EVENTO andar 103 (19u): MORREU (nível 40, perto de monge anão, fazendo luta com monge anão, Monk CustomMob Log ComboStrikeTracker chão:1)
+EVENTO andar 103 (19u): MORREU (nível 40, perto de monge anão, fazendo luta com monge anão, Monk CustomMob Log ComboStrikeTracker chão:1)
+EVENTO andar 103 (19u): MORREU (nível 40, perto de Anão Ancião, fazendo luta com Anão Ancião, CustomMob Log ComboStrikeTracker chão:1)
+EVENTO andar 103 (19u): MORREU (nível 40, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Log ComboStrikeTracker chão:29)
+EVENTO andar 103 (19u): MORREU (nível 40, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Piranha Log ComboStrikeTracker chão:29)
+EVENTO andar 103 (19u): MORREU (nível 40, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Piranha Log ComboStrikeTracker chão:29)
+EVENTO andar 103 (19u): MORREU (nível 40, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Piranha Log chão:29)
+EVENTO andar 103 (19u): MORREU (nível 40, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Piranha Log ComboStrikeTracker chão:29)
+EVENTO andar 103 (19u): PULOU O ANDAR (morreu 12 vezes aqui (último: piranha gigante)): vai para o próximo
+MAPA andar 103 (33x44) herói em 1177
+#################################
+#################################
+###################....##########
+###################....##########
+###################..?.#......###
+###################....#......###
+#################.#....#......###
+#########....?....#...?#......###
+##.....##.???######...?#......###
+##......#.???######....#......###
+##......#.???####################
+##......#.???#########....#######
+######################....#######
+######.?.?############....#######
+######....############.#..#######
+######....##??????####....#######
+######.<..##????#?####....#######
+######....##???...####....#######
+######....##??#...####....#######
+############???...###############
+##.........#???.#?####....?######
+##.........####.######.????######
+##..?......####.######..???######
+##.........#..#.#################
+##.........##...###......########
+#############.#.###.>....########
+######.?...##....##......########
+######.....#??#?..#......########
+######....?#####.##......########
+######..#..#####..#......########
+######.....######.###############
+######?....#......#.?..........##
+######.?...########...........?##
+###################............##
+###################............##
+###################...@........##
+###################............##
+###################............##
+###################............##
+###################?...........##
+###################?...........##
+###################.?..........##
+#################################
+#################################
+JOGADOR andar=103 nome=19u nivel=40 vida=215 turnos=143 mortos=4 dado=1144 tomado=733 mortes=12 itens=0 ouro=1064 seg=0
+EVENTO andar 104 (19z2): foi ao povoado Camulodun
+JOGADOR andar=104 nome=19z2 nivel=40 vida=215 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1064 seg=0
+EVENTO andar 0 (Camulodun): comprou pergaminho do Aprimoramento por 300
+EVENTO andar 0 (Camulodun): comprou fragmentos por 175
+EVENTO andar 0 (Camulodun): melhorou armadura de couro para +15
+EVENTO andar 0 (Camulodun): voltou do povoado
+JOGADOR andar=0 nome=Camulodun nivel=40 vida=215 turnos=19 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=589 seg=0
+EVENTO andar 104 (19z2): voltou para um andar já visitado
+EVENTO andar 104 (19z2): MORREU (nível 40, perto de golem, fazendo luta com golem, Ghoul Golem Ghoul Log ComboStrikeTracker chão:6)
+EVENTO andar 104 (19z2): MORREU (nível 40, perto de golem, fazendo luta com golem, Ghoul Golem Ghoul Log ComboStrikeTracker chão:6)
+EVENTO andar 104 (19z2): MORREU (nível 40, perto de golem, fazendo luta com golem, Ghoul Golem Ghoul Log ComboStrikeTracker chão:6)
+EVENTO andar 104 (19z2): MORREU (nível 40, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul CustomMob Ghoul Log ComboStrikeTracker chão:6)
+EVENTO andar 104 (19z2): MORREU (nível 40, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul CustomMob CustomMob CustomMob Ghoul Log ComboStrikeTracker chão:6)
+EVENTO andar 104 (19z2): MORREU (nível 40, perto de Anão Ancião, fazendo luta com Anão Ancião, CustomMob CustomMob CustomMob Ghoul Log ComboStrikeTracker chão:6)
+EVENTO andar 104 (19z2): MORREU (nível 40, perto de Tauro, fazendo luta com ghoul anão, Warlock CustomMob CustomMob Ghoul Log ComboStrikeTracker chão:6)
+EVENTO andar 104 (19z2): MORREU (nível 40, perto de Tauro, fazendo luta com Tauro, Warlock CustomMob CustomMob Ghoul Log ComboStrikeTracker chão:6)
+EVENTO andar 104 (19z2): MORREU (nível 40, perto de Anão Blindado, fazendo luta com Anão Blindado, Warlock CustomMob Ghoul Log ComboStrikeTracker Degrade chão:6)
+EVENTO andar 104 (19z2): MORREU (nível 40, perto de Anão Blindado, fazendo luta com Anão Blindado, Warlock CustomMob Ghoul Log ComboStrikeTracker Degrade chão:6)
+EVENTO andar 104 (19z2): MORREU (nível 40, perto de Anão Blindado, fazendo luta com Anão Blindado, Warlock CustomMob Ghoul Log ComboStrikeTracker Degrade chão:6)
+EVENTO andar 104 (19z2): MORREU (nível 40, perto de Anão Blindado, fazendo luta com Anão Blindado, Warlock CustomMob Ghoul Log ComboStrikeTracker Degrade chão:6)
+EVENTO andar 104 (19z2): PULOU O ANDAR (morreu 12 vezes aqui (último: Anão Blindado)): vai para o próximo
+MAPA andar 104 (39x34) herói em 834
+#######################################
+#######################################
+#################......################
+#################......################
+#################......################
+###############.#....>.########..#...##
+######......###.#......#......#..#...##
+######...#..###.########......#..#...##
+######......#...########..#...#..######
+########################......#..#...##
+##............#....#####......#..#...##
+##............#....####################
+##.....????...#....#######......#######
+##..???????...#....#######......#######
+##..???????...############......#######
+##..???????...#####......#......#######
+##...???????..#####...#..#......#######
+##.....???.?..#...#......#......#######
+##............#.??#####################
+##............#.??#....#...############
+###############...#....#.##############
+#####?....#####@###.#..#.##############
+#####????.#####...#....#.##############
+#####????.#####...######.##############
+#####????.##############.##############
+#####????.###........???.##############
+#########.###.######.....##############
+#########.....#########################
+#############.#........################
+###############........################
+###############......<.################
+###############........################
+#######################################
+#######################################
+JOGADOR andar=104 nome=19z2 nivel=40 vida=215 turnos=123 mortos=3 dado=1062 tomado=651 mortes=12 itens=1 ouro=589 seg=1
+EVENTO andar 105 (20): comeu ração
+EVENTO andar 105 (20): MORREU (nível 40, perto de golem, fazendo luta com golem, Golem Log ComboStrikeTracker chão:1)
+EVENTO andar 105 (20): MORREU (nível 40, perto de anão bruxo, fazendo luta com golem, Warlock Golem Log ComboStrikeTracker chão:1)
+EVENTO andar 105 (20): MORREU (nível 40, perto de anão bruxo, fazendo luta com anão bruxo, Warlock Golem Log ComboStrikeTracker Degrade chão:1)
+EVENTO andar 105 (20): MORREU (nível 40, perto de anão bruxo, fazendo luta com anão bruxo, Warlock Golem Log ComboStrikeTracker Degrade chão:1)
+EVENTO andar 105 (20): MORREU (nível 40, perto de anão bruxo, fazendo luta com anão bruxo, Warlock Golem Monk Log ComboStrikeTracker Degrade chão:1)
+EVENTO andar 105 (20): MORREU (nível 40, perto de golem, fazendo luta com anão bruxo, Golem Monk Log ComboStrikeTracker Degrade chão:1)
+EVENTO andar 105 (20): MORREU (nível 40, perto de golem, fazendo luta com golem, Golem Monk Log ComboStrikeTracker Degrade chão:1)
+EVENTO andar 105 (20): MORREU (nível 40, perto de golem, fazendo luta com golem, Golem Monk Log ComboStrikeTracker Degrade chão:1)
+EVENTO andar 105 (20): MORREU (nível 40, perto de golem, fazendo luta com golem, Golem Monk Log ComboStrikeTracker Degrade chão:1)
+EVENTO andar 105 (20): MORREU (nível 40, perto de monge anão, fazendo luta com monge anão, Monk Log ComboStrikeTracker Degrade chão:1)
+EVENTO andar 105 (20): MORREU (nível 40, perto de monge anão, fazendo luta com monge anão, Monk Log ComboStrikeTracker Degrade chão:1)
+EVENTO andar 105 (20): MORREU (nível 40, perto de monge anão, fazendo luta com monge anão, Monk Log ComboStrikeTracker Degrade chão:1)
+EVENTO andar 105 (20): PULOU O ANDAR (morreu 12 vezes aqui (último: monge anão)): vai para o próximo
+MAPA andar 105 (32x32) herói em 624
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+#################.##############
+##############.......###########
+##############.......###########
+########....##.......###########
+########....##.......###....####
+########....####..######....####
+########....####..######....####
+########....####..######....####
+##########.###......####.#######
+##########.###......####.#######
+######.....###......####.#######
+######....<#####..####....######
+######.....#####@.####....######
+######Z....##.............######
+######.....##.......##....######
+##########..........############
+#############.......############
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+JOGADOR andar=105 nome=20 nivel=40 vida=215 turnos=86 mortos=4 dado=796 tomado=643 mortes=12 itens=0 ouro=589 seg=0
+EVENTO andar 106 (21): foi ao povoado Emain Ard
+JOGADOR andar=106 nome=21 nivel=40 vida=215 turnos=1 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=589 seg=0
+EVENTO andar 0 (EmainArd): aceitou missão de Cathbad, the Druid (Você tem 1 de 3.)
+EVENTO andar 0 (EmainArd): aceitou missão de Scáthach, the Weapon Master (Inimigos derrotados: 0 de 60.)
+EVENTO andar 0 (EmainArd): comprou ração por 150
+EVENTO andar 0 (EmainArd): comprou fragmentos por 175
+EVENTO andar 0 (EmainArd): aceitou missão de King Conaire (Andar mais fundo alcançado: 106.)
+EVENTO andar 0 (EmainArd): voltou do povoado
+JOGADOR andar=0 nome=EmainArd nivel=40 vida=215 turnos=80 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=264 seg=0
+EVENTO andar 106 (21): voltou para um andar já visitado
+EVENTO andar 106 (21): foi ao povoado Caer Rhew
+JOGADOR andar=106 nome=21 nivel=40 vida=215 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=264 seg=0
+EVENTO andar 0 (CaerRhew): CUMPRIU missão de Eithne, the Smith
+EVENTO andar 0 (CaerRhew): melhorou florete para +16
+EVENTO andar 0 (CaerRhew): voltou do povoado
+JOGADOR andar=0 nome=CaerRhew nivel=40 vida=215 turnos=18 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=264 seg=0
+EVENTO andar 106 (21): voltou para um andar já visitado
+EVENTO andar 106 (21): MORREU (nível 40, perto de súcubo, fazendo luta com súcubo, Succubus Log ComboStrikeTracker chão:1)
+EVENTO andar 106 (21): ATAQUE SEM EFEITO contra súcubo (herói 1628, inimigo 1627, ação null, arma florete, fazendo luta com súcubo)
+EVENTO andar 106 (21): ATAQUE SEM EFEITO contra súcubo (herói 1628, inimigo 1627, ação null, arma florete, fazendo luta com súcubo)
+EVENTO andar 106 (21): MORREU (nível 40, perto de súcubo, fazendo esperar, Succubus Log ComboStrikeTracker PatientStrikeTracker chão:1)
+EVENTO andar 106 (21): MORREU (nível 40, perto de súcubo, fazendo luta com súcubo, Succubus Log ComboStrikeTracker Charm chão:1)
+EVENTO andar 106 (21): ATAQUE SEM EFEITO contra súcubo (herói 1628, inimigo 1627, ação null, arma florete, fazendo luta com súcubo)
+EVENTO andar 106 (21): MORREU (nível 40, perto de súcubo, fazendo luta com súcubo, Succubus Log ComboStrikeTracker chão:1)
+EVENTO andar 106 (21): MORREU (nível 40, perto de Devorador, fazendo luta com Devorador, Devourer Log Burning chão:1)
+EVENTO andar 106 (21): MORREU (nível 40, perto de Olho Demoníaco, fazendo luta com Olho Demoníaco, Devourer Eye Log chão:9)
+EVENTO andar 106 (21): MORREU (nível 40, perto de Olho Demoníaco, fazendo luta com Olho Demoníaco, Devourer Eye Log ComboStrikeTracker chão:9)
+EVENTO andar 106 (21): MORREU (nível 40, perto de Olho Demoníaco, fazendo luta com Olho Demoníaco, Devourer Eye Log ComboStrikeTracker chão:9)
+EVENTO andar 106 (21): MORREU (nível 40, perto de Olho Demoníaco, fazendo luta com Olho Demoníaco, Devourer Eye Log ComboStrikeTracker chão:9)
+EVENTO andar 106 (21): MORREU (nível 40, perto de Olho Demoníaco, fazendo luta com Olho Demoníaco, Devourer Eye Log ComboStrikeTracker chão:9)
+EVENTO andar 106 (21): MORREU (nível 40, perto de Devorador, fazendo luta com Olho Demoníaco, Devourer Log ComboStrikeTracker chão:9)
+EVENTO andar 106 (21): MORREU (nível 40, perto de súcubo, fazendo luta com Devorador, HellScorpion Devourer Succubus Log ComboStrikeTracker chão:29)
+EVENTO andar 106 (21): PULOU O ANDAR (morreu 12 vezes aqui (último: súcubo)): vai para o próximo
+MAPA andar 106 (53x46) herói em 287
+#####################################################
+#####################################################
+#####################################################
+#####################################################
+##########...........#...############################
+##########.###########@..############################
+##########.###########...############################
+##......#..###########...############################
+##....>.##############??.############################
+##......##############??.############################
+##......#.......########.############################
+##......#.......########.############################
+##......#.......########.############################
+##..............########......#######################
+##..............#############.#######################
+#############################.#######################
+####..........###??????######.#######################
+####..........###??????######.#######################
+####....?.....###.??..?######.#######################
+####..??????..###......#####..#######################
+####...?????..##############.########################
+####...????...#....#.#######.########################
+####..?????...#....#..###############################
+####..?????...#....##.######......###################
+####...?????..#....##.######......###################
+####..???.....#....##.######...........##############
+####..........#######.######......#....#.############
+####..........#............#......######.############
+#######################....#........#..#.############
+####....##################.#...........##############
+####....##################.##.#####....#........#####
+####....##################.#...#########........#####
+####....##################.......##....#........#####
+####....##################.......#..####....<...#####
+####....##################.......#######........#####
+##########################......########........#####
+##########################.......#######........#####
+##########################.......####################
+##########################.......##########........##
+##########################.......##########........##
+###########################################........##
+###########################################........##
+###########################################........##
+###########################################........##
+#####################################################
+#####################################################
+JOGADOR andar=106 nome=21 nivel=40 vida=215 turnos=107 mortos=2 dado=712 tomado=656 mortes=12 itens=0 ouro=264 seg=0
+EVENTO andar 107 (22): bebeu poção da força
+EVENTO andar 107 (22): MORREU (nível 40, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon Log ComboStrikeTracker chão:1)
+EVENTO andar 107 (22): MORREU (nível 40, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon Log ComboStrikeTracker chão:1)
+EVENTO andar 107 (22): comeu ração
+EVENTO andar 107 (22): MORREU (nível 40, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon DemonSpawner Log ComboStrikeTracker chão:1)
+EVENTO andar 107 (22): MORREU (nível 40, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon DemonSpawner Log ComboStrikeTracker chão:1)
+EVENTO andar 107 (22): MORREU (nível 40, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon RipperDemon DemonSpawner Log ComboStrikeTracker chão:1)
+EVENTO andar 107 (22): MORREU (nível 40, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon RipperDemon DemonSpawner Log ComboStrikeTracker chão:1)
+EVENTO andar 107 (22): MORREU (nível 40, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon DemonSpawner Log ComboStrikeTracker chão:1)
+EVENTO andar 107 (22): MORREU (nível 40, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon DemonSpawner Log ComboStrikeTracker chão:1)
+EVENTO andar 107 (22): MORREU (nível 40, perto de forja demoníaca, fazendo luta com forja demoníaca, RipperDemon DemonSpawner RipperDemon Log ComboStrikeTracker chão:1)
+EVENTO andar 107 (22): MORREU (nível 40, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon DemonSpawner RipperDemon Log ComboStrikeTracker chão:1)
+EVENTO andar 107 (22): MORREU (nível 40, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon DemonSpawner RipperDemon Log ComboStrikeTracker chão:1)
+EVENTO andar 107 (22): MORREU (nível 40, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon DemonSpawner RipperDemon Log ComboStrikeTracker chão:1)
+EVENTO andar 107 (22): PULOU O ANDAR (morreu 12 vezes aqui (último: demônio estripador)): vai para o próximo
+MAPA andar 107 (55x46) herói em 617
+#######################################################
+#?????????????????????????????????????????????????????#
+#?????????????????????######??????????????????????????#
+#?????????????????????#....#??????????????????????????#
+#?????????????????????#....#??????????????????????????#
+#??????????????????####....#??????????????????????????#
+#??????????????????#..#....#??????????????????????????#
+#???????#######????#.##....#??????????????????????????#
+#???????#.....#????#..#....#??????????????????????????#
+#???????#.....#????##.#....#??????????????????????????#
+#???????#.....######..#....#??????????????????????????#
+#???????#...@.#....#.###########??????????????????????#
+#???????#.....#??..#..#??..#...#??????????????????????#
+#???????#.....#??..####??.?##..#??????????????????????#
+#???????#.....#?...#.??...?##..#??????????????????????#
+#??????########....#..?.???#...#??????????????????????#
+#??????#......#....#########...#??????????????????????#
+#?######......#....#......###.##??????????????????????#
+#?##...#....<.######..#....##..########???????????????#
+#?#....#......#...?#............?.....#.....??????????#
+#?#....#......#.#..#..#...#.#...?..???#????.??????????#
+#?#....########...?##.....#.#........?#????.??????????#
+#?#....#?#....#??.?#........###.....??#????.??????????#
+#?#....#?#....#??.?#.#.#.......########????.??????????#
+#?#....#?#....######.....#...###???????????...????????#
+#?##...#?#....#..?###.........##??????#?????#.????????#
+#?######?#....#...#####################.....#.????????#
+#????????######.#.#??..??......#............#..???????#
+#?????????????#.#.#???.#####???#............#..???????#
+#?????????????#...#???.#..##???#............#..???????#
+#?????????????#..##????#..##???#............########??#
+#?????????????#####????#####???########...>.#......#??#
+#?????????????????????????????????????#.....#......#??#
+#?????????????????????????????????????#######......#??#
+#??????????????????????????????????????.????#......#??#
+#???????????????????????????????????....????#......#??#
+#???????????????????????????????????.???????########??#
+#???????????????????????????????????.?????????????????#
+#???????????????????????????????########??????????????#
+#???????????????????????????????#......#??????????????#
+#???????????????????????????????#......#??????????????#
+#???????????????????????????????#......#??????????????#
+#???????????????????????????????##.....#??????????????#
+#???????????????????????????????########??????????????#
+#?????????????????????????????????????????????????????#
+#######################################################
+JOGADOR andar=107 nome=22 nivel=40 vida=215 turnos=85 mortos=5 dado=1329 tomado=644 mortes=12 itens=1 ouro=264 seg=0
+EVENTO andar 108 (23): foi ao povoado Carn Dubh
+JOGADOR andar=108 nome=23 nivel=40 vida=215 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=264 seg=0
+EVENTO andar 0 (CarnDubh): CUMPRIU missão de Morag, the Gravedigger
+EVENTO andar 0 (CarnDubh): melhorou armadura de couro para +16
+EVENTO andar 0 (CarnDubh): voltou do povoado
+JOGADOR andar=0 nome=CarnDubh nivel=40 vida=215 turnos=20 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=264 seg=0
+EVENTO andar 108 (23): voltou para um andar já visitado
+EVENTO andar 108 (23): MORREU (nível 40, perto de ninguém, fazendo pegar item, Log chão:1)
+EVENTO andar 108 (23): MORREU (nível 40, perto de ninguém, fazendo explorar, Log chão:6)
+EVENTO andar 108 (23): MORREU (nível 40, perto de ninguém, fazendo explorar, Log chão:29)
+EVENTO andar 108 (23): MORREU (nível 40, perto de escorpião, fazendo luta com escorpião, Scorpio CausticSlime CustomMob Scorpio Mimic Log ComboStrikeTracker chão:19)
+EVENTO andar 108 (23): MORREU (nível 40, perto de escorpião, fazendo luta com escorpião, Scorpio CausticSlime CustomMob Scorpio Mimic Log ComboStrikeTracker chão:19)
+EVENTO andar 108 (23): MORREU (nível 40, perto de escorpião, fazendo luta com escorpião, Scorpio CausticSlime CustomMob Scorpio Mimic Log ComboStrikeTracker Burning chão:19)
+EVENTO andar 108 (23): MORREU (nível 40, perto de escorpião, fazendo luta com escorpião, Scorpio CausticSlime CustomMob Scorpio Mimic Log ComboStrikeTracker Burning chão:19)
+EVENTO andar 108 (23): MORREU (nível 40, perto de escorpião, fazendo luta com escorpião, Scorpio CausticSlime CustomMob Scorpio Mimic Log ComboStrikeTracker Ooze Burning chão:19)
+EVENTO andar 108 (23): MORREU (nível 40, perto de slime cáustico, fazendo luta com slime cáustico, CausticSlime CustomMob Scorpio Mimic RipperDemon Log ComboStrikeTracker Ooze Burning chão:19)
+EVENTO andar 108 (23): MORREU (nível 40, perto de slime cáustico, fazendo luta com slime cáustico, CausticSlime CustomMob Scorpio Mimic Log ComboStrikeTracker Ooze chão:19)
+EVENTO andar 108 (23): MORREU (nível 40, perto de Dragão de Fogo, fazendo luta com Dragão de Fogo, CustomMob Scorpio Mimic Log ComboStrikeTracker Ooze chão:19)
+EVENTO andar 108 (23): MORREU (nível 40, perto de Dragão de Fogo, fazendo luta com Dragão de Fogo, CustomMob Scorpio Mimic Log ComboStrikeTracker Ooze chão:19)
+EVENTO andar 108 (23): PULOU O ANDAR (morreu 12 vezes aqui (último: Dragão de Fogo)): vai para o próximo
+MAPA andar 108 (35x40) herói em 303
+###################################
+###################################
+##.#.#....##..#####################
+##...####.....#####################
+##....#....##.#####################
+##.#....#..#..###......???#########
+##....#.......#...####...?#########
+###..?..##....###.####.#.?#########
+##....###.....#...####.@.?#########
+##..#.....#..##.#.####.############
+###...###....##.#....#....#########
+##............########....#########
+##??????.....?..#....#....#.????.##
+##??????........#....#....#??????##
+##????.........?#....#....#??..??##
+##.?...........?#....#.>..#??..??##
+##...?..........######....#??????##
+##..???.........######....#.????.##
+##..????.......?###################
+##..????.???....#......#.##########
+##...???.?????.?####.....##########
+##.????..?????..###.......#########
+##.????..???????##...###...########
+##????..????????#...#####..########
+##???..?????????#...#####..########
+##???.??????????#....###...########
+#################.#.......#########
+##......#########.##.....##########
+##..<...######..#......############
+##......######.##...###############
+##......#......##...#?????#########
+##############..#...#?????#########
+#################...#.....#########
+#################...###############
+#################...#....##########
+#####################.....#########
+#####################.....#########
+#####################.....#########
+###################################
+###################################
+JOGADOR andar=108 nome=23 nivel=40 vida=215 turnos=88 mortos=2 dado=562 tomado=645 mortes=12 itens=1 ouro=264 seg=0
+EVENTO andar 109 (24): MORREU (nível 40, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon Log ComboStrikeTracker chão:2)
+EVENTO andar 109 (24): MORREU (nível 40, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon Log ComboStrikeTracker chão:2)
+EVENTO andar 109 (24): MORREU (nível 40, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon RipperDemon DemonSpawner RipperDemon Log ComboStrikeTracker chão:1)
+EVENTO andar 109 (24): MORREU (nível 40, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon RipperDemon DemonSpawner RipperDemon Log ComboStrikeTracker chão:1)
+EVENTO andar 109 (24): MORREU (nível 40, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon DemonSpawner RipperDemon Log ComboStrikeTracker chão:1)
+EVENTO andar 109 (24): MORREU (nível 40, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon DemonSpawner RipperDemon Log ComboStrikeTracker chão:1)
+EVENTO andar 109 (24): MORREU (nível 40, perto de demônio estripador, fazendo luta com forja demoníaca, RipperDemon DemonSpawner RipperDemon Log ComboStrikeTracker chão:1)
+EVENTO andar 109 (24): MORREU (nível 40, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon DemonSpawner RipperDemon Log ComboStrikeTracker chão:1)
+EVENTO andar 109 (24): MORREU (nível 40, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon RipperDemon DemonSpawner RipperDemon Log ComboStrikeTracker chão:1)
+EVENTO andar 109 (24): MORREU (nível 40, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon RipperDemon DemonSpawner RipperDemon Log ComboStrikeTracker chão:1)
+EVENTO andar 109 (24): MORREU (nível 40, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon RipperDemon DemonSpawner RipperDemon Log ComboStrikeTracker chão:1)
+EVENTO andar 109 (24): MORREU (nível 40, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon DemonSpawner RipperDemon RipperDemon Log ComboStrikeTracker chão:1)
+EVENTO andar 109 (24): PULOU O ANDAR (morreu 12 vezes aqui (último: demônio estripador)): vai para o próximo
+MAPA andar 109 (40x50) herói em 245
+########################################
+########################################
+####.....###############################
+####.....###############################
+####.....###############################
+####.....###############################
+####.@...###############################
+####.....###############################
+########################################
+#####.###########.....##################
+#####.####......#.....##################
+#####.####......#.....##################
+####..#.........########################
+####....##...<..#......#################
+####.#####......#......#################
+#################......#################
+###?.?...########......#.###############
+###?.?...###############.###############
+###......##???#####.?###.###############
+###???...##???#####.?###....############
+###......##?.?##########.##.############
+###?.?.?.###.#####.....#.##.############
+##################.....#################
+##..#..#.........?.....####....#########
+##..#..#.........?.....####....#########
+##..#..#.........?.....####....#########
+##..#..#.........?.....####.>..#########
+##.....#.........##########....#########
+##.....#.........##########....#..#...##
+########.........###############..#...##
+########.........#???..........#########
+########.........#....????????.#..#...##
+########.........#???.????????.#..#...##
+########.........#???.???????..#..#...##
+################.#???.???###############
+##############...#???.???#.......#######
+##############.#.........#.......#######
+#############....#???????#.......#######
+#############.############.......#######
+##########################.......#######
+#############.############......?#######
+#######.......############.......#######
+######........##########################
+#####..######..#########################
+#####..######..#########################
+######........##########################
+#######......###########################
+########################################
+########################################
+########################################
+JOGADOR andar=109 nome=24 nivel=40 vida=215 turnos=80 mortos=5 dado=1271 tomado=642 mortes=12 itens=0 ouro=264 seg=0
+EVENTO andar 110 (24a): MORREU (nível 40, perto de Mímico das Trevas, fazendo esperar, CustomMob Log PatientStrikeTracker chão:1)
+EVENTO andar 110 (24a): MORREU (nível 40, perto de Mímico das Trevas, fazendo explorar, CustomMob Log chão:6)
+EVENTO andar 110 (24a): MORREU (nível 40, perto de Mímico das Trevas, fazendo luta com Mímico das Trevas, CustomMob Succubus Log ComboStrikeTracker chão:6)
+EVENTO andar 110 (24a): MORREU (nível 40, perto de Mímico das Trevas, fazendo luta com Mímico das Trevas, CustomMob Succubus Log ComboStrikeTracker chão:6)
+EVENTO andar 110 (24a): MORREU (nível 40, perto de Mímico das Trevas, fazendo luta com Mímico das Trevas, CustomMob Succubus Log ComboStrikeTracker chão:6)
+EVENTO andar 110 (24a): MORREU (nível 40, perto de Mímico das Trevas, fazendo luta com Mímico das Trevas, CustomMob RipperDemon Succubus Log ComboStrikeTracker chão:6)
+EVENTO andar 110 (24a): MORREU (nível 40, perto de Mímico das Trevas, fazendo luta com Mímico das Trevas, CustomMob Succubus Log ComboStrikeTracker chão:6)
+EVENTO andar 110 (24a): MORREU (nível 40, perto de Mímico das Trevas, fazendo luta com Mímico das Trevas, CustomMob Succubus Log ComboStrikeTracker chão:6)
+EVENTO andar 110 (24a): ATAQUE SEM EFEITO contra súcubo (herói 857, inimigo 897, ação null, arma florete, fazendo luta com súcubo)
+EVENTO andar 110 (24a): ATAQUE SEM EFEITO contra súcubo (herói 857, inimigo 897, ação null, arma florete, fazendo luta com súcubo)
+EVENTO andar 110 (24a): MORREU (nível 41, perto de súcubo, fazendo esperar, Succubus Log ComboStrikeTracker PatientStrikeTracker chão:6)
+EVENTO andar 110 (24a): MORREU (nível 41, perto de demônio estripador, fazendo luta com súcubo, RipperDemon Succubus Log ComboStrikeTracker chão:6)
+EVENTO andar 110 (24a): comeu ração
+EVENTO andar 110 (24a): MORREU (nível 41, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon Succubus Log ComboStrikeTracker chão:6)
+EVENTO andar 110 (24a): MORREU (nível 41, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon Succubus Log ComboStrikeTracker chão:6)
+EVENTO andar 110 (24a): PULOU O ANDAR (morreu 12 vezes aqui (último: demônio estripador)): vai para o próximo
+MAPA andar 110 (40x39) herói em 857
+########################################
+########################################
+##...........###########################
+##...........###########################
+##...........###########################
+##...........###########################
+##...........###########################
+##...........###########################
+##...........#.#########################
+##...........#...#.....#################
+##############.###.....#################
+##########?..#.###.....#################
+##########?....###.....#################
+##################.....#########.....###
+########.....######....#########.....###
+########...<.#.................#...?.###
+########.....#.................#.....###
+########.....#.................#.....###
+########.....#????#............#########
+########.....#....#...................##
+########.....#???.#...................##
+########.....####@#...............>...##
+##############?.......................##
+######.......#?.......................##
+######.......#........................##
+######...?...#?...######.......#########
+######.......#??..#..??#.......##...####
+######.......######...?#.......##.######
+###################?..?#.......#..######
+###################?...#.......#########
+########################.......#########
+###################....#.......#########
+###################....#.......#########
+###################....#################
+###################....#################
+###################....#################
+###################....#################
+########################################
+########################################
+JOGADOR andar=110 nome=24a nivel=41 vida=220 turnos=62 mortos=1 dado=570 tomado=652 mortes=12 itens=0 ouro=264 seg=0
+EVENTO andar 111 (24b): MORREU (nível 41, perto de súcubo, fazendo luta com súcubo, Succubus Log ComboStrikeTracker chão:1)
+EVENTO andar 111 (24b): MORREU (nível 41, perto de súcubo, fazendo luta com súcubo, Succubus Log ComboStrikeTracker Charm chão:1)
+EVENTO andar 111 (24b): ATAQUE SEM EFEITO contra súcubo (herói 427, inimigo 396, ação null, arma florete, fazendo luta com súcubo)
+EVENTO andar 111 (24b): ATAQUE SEM EFEITO contra súcubo (herói 427, inimigo 396, ação null, arma florete, fazendo luta com súcubo)
+EVENTO andar 111 (24b): ATAQUE SEM EFEITO contra súcubo (herói 427, inimigo 396, ação null, arma florete, fazendo luta com súcubo)
+EVENTO andar 111 (24b): MORREU (nível 41, perto de súcubo, fazendo luta com súcubo, Succubus Log ComboStrikeTracker chão:1)
+EVENTO andar 111 (24b): MORREU (nível 41, perto de Dragão de Fogo, fazendo luta com Dragão de Fogo, KeyKeeper CustomMob Log ComboStrikeTracker Burning chão:1)
+EVENTO andar 111 (24b): MORREU (nível 41, perto de Mímico das Trevas, fazendo luta com Mímico das Trevas, Eye CustomMob Succubus Log ComboStrikeTracker chão:1)
+EVENTO andar 111 (24b): MORREU (nível 41, perto de Olho Demoníaco, fazendo luta com Olho Demoníaco, Eye CustomMob Succubus Log ComboStrikeTracker chão:1)
+EVENTO andar 111 (24b): MORREU (nível 41, perto de Olho Demoníaco, fazendo luta com Olho Demoníaco, Eye CustomMob Succubus Log ComboStrikeTracker chão:1)
+EVENTO andar 111 (24b): MORREU (nível 41, perto de Olho Demoníaco, fazendo luta com Olho Demoníaco, Eye CustomMob Succubus Log ComboStrikeTracker Charm chão:1)
+EVENTO andar 111 (24b): MORREU (nível 41, perto de Olho Demoníaco, fazendo luta com Olho Demoníaco, Eye CustomMob Succubus Log ComboStrikeTracker chão:1)
+EVENTO andar 111 (24b): MORREU (nível 41, perto de Mímico das Trevas, fazendo luta com Mímico das Trevas, CustomMob Succubus Log ComboStrikeTracker chão:1)
+EVENTO andar 111 (24b): MORREU (nível 41, perto de Mímico das Trevas, fazendo luta com Mímico das Trevas, CustomMob Succubus Log ComboStrikeTracker chão:1)
+EVENTO andar 111 (24b): MORREU (nível 41, perto de Mímico das Trevas, fazendo luta com Mímico das Trevas, CustomMob Succubus Log ComboStrikeTracker Charm chão:1)
+EVENTO andar 111 (24b): PULOU O ANDAR (morreu 12 vezes aqui (último: Mímico das Trevas)): vai para o próximo
+MAPA andar 111 (32x32) herói em 466
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+#################.##############
+###############....##....#######
+###########........##....#######
+###########.###....##....#######
+###....####.#####.####..########
+###.....................########
+###.........#####.......########
+###....##....####.@.....########
+#########....####.......########
+#########....####.......########
+###########.########.##.########
+###########.########.##.########
+###########.########.##.########
+###########.########....########
+########.......#####....########
+########.......#####....########
+########.<.....#####....########
+########......Z#################
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+JOGADOR andar=111 nome=24b nivel=41 vida=220 turnos=97 mortos=4 dado=1176 tomado=669 mortes=12 itens=0 ouro=264 seg=0
+EVENTO andar 112 (24c): MORREU (nível 41, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon Log ComboStrikeTracker chão:1)
+EVENTO andar 112 (24c): MORREU (nível 41, perto de Tentáculo, fazendo luta com Tentáculo, CustomMob Log ComboStrikeTracker chão:1)
+EVENTO andar 112 (24c): MORREU (nível 41, perto de Tentáculo, fazendo luta com Tentáculo, CustomMob Log ComboStrikeTracker chão:1)
+EVENTO andar 112 (24c): MORREU (nível 41, perto de demônio estripador, fazendo luta com demônio estripador, DemonSpawner RipperDemon Log ComboStrikeTracker chão:6)
+EVENTO andar 112 (24c): MORREU (nível 41, perto de demônio estripador, fazendo luta com demônio estripador, DemonSpawner RipperDemon Log ComboStrikeTracker chão:6)
+EVENTO andar 112 (24c): MORREU (nível 41, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon RipperDemon DemonSpawner Log ComboStrikeTracker chão:1)
+EVENTO andar 112 (24c): MORREU (nível 41, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon DemonSpawner Log ComboStrikeTracker chão:1)
+EVENTO andar 112 (24c): MORREU (nível 41, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon DemonSpawner Log ComboStrikeTracker chão:1)
+EVENTO andar 112 (24c): MORREU (nível 41, perto de forja demoníaca, fazendo luta com forja demoníaca, RipperDemon DemonSpawner RipperDemon RipperDemon Log ComboStrikeTracker chão:1)
+EVENTO andar 112 (24c): MORREU (nível 41, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon RipperDemon RipperDemon DemonSpawner RipperDemon Log ComboStrikeTracker chão:1)
+EVENTO andar 112 (24c): MORREU (nível 41, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon RipperDemon RipperDemon DemonSpawner RipperDemon Log ComboStrikeTracker chão:1)
+EVENTO andar 112 (24c): MORREU (nível 41, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon RipperDemon RipperDemon DemonSpawner RipperDemon Log ComboStrikeTracker chão:1)
+EVENTO andar 112 (24c): PULOU O ANDAR (morreu 12 vezes aqui (último: demônio estripador)): vai para o próximo
+MAPA andar 112 (40x44) herói em 486
+########################################
+########################################
+##############?????????#################
+##############?.......?#################
+######........?........#..##############
+######................?##.##############
+######........?.......?##......#########
+######........????.????#######....######
+######......?.?.......?##########.######
+######................?#################
+######.........????.?..#...######...####
+########################?..#..###...####
+##....@.####...........#..?##.###...####
+##......####.###########...##.###.??####
+##......####.####......?...##...#..?####
+#################......?...######...####
+#########......##......#########......##
+#########..<...##......####..??#..>...##
+#########......##......####....#......##
+#################......####....#......##
+###########..##############?...#......##
+###########.##########...##?...#......##
+###########.####?????#...##???.#......##
+###########.####????.#...###############
+###########.####???..#...#####.#.#######
+###########..###???.?#...#####...#######
+############.#################.#########
+############.##...#.##########.#########
+############..#..##..#########.#########
+###############..............#.#########
+###############..............#.#########
+###############...##.........#.#########
+###############....#.........###########
+################.............###########
+########################################
+###############......#.????#############
+###############......#....?#############
+###############......#?...?#############
+###############??????#?...?#############
+###############......#?...?#############
+###############......#?????#############
+###############......###################
+########################################
+########################################
+JOGADOR andar=112 nome=24c nivel=41 vida=220 turnos=86 mortos=5 dado=1465 tomado=669 mortes=12 itens=0 ouro=264 seg=0
+EVENTO andar 113 (24d): foi ao povoado Caer Rhew
+JOGADOR andar=113 nome=24d nivel=41 vida=220 turnos=1 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=264 seg=0
+EVENTO andar 0 (CaerRhew): CUMPRIU missão de Lorcan, the Hunter
+EVENTO andar 0 (CaerRhew): voltou do povoado
+JOGADOR andar=0 nome=CaerRhew nivel=41 vida=220 turnos=22 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=264 seg=0
+EVENTO andar 113 (24d): voltou para um andar já visitado
+EVENTO andar 113 (24d): MORREU (nível 41, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Log chão:1)
+EVENTO andar 113 (24d): MORREU (nível 41, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Log chão:14)
+EVENTO andar 113 (24d): MORREU (nível 41, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Wanderer Piranha Log ComboStrikeTracker chão:14)
+EVENTO andar 113 (24d): MORREU (nível 41, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Wanderer Piranha Log ComboStrikeTracker chão:14)
+EVENTO andar 113 (24d): MORREU (nível 41, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Wanderer Piranha Log ComboStrikeTracker chão:14)
+EVENTO andar 113 (24d): MORREU (nível 41, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Wanderer Piranha Log ComboStrikeTracker chão:14)
+EVENTO andar 113 (24d): comeu ração
+EVENTO andar 113 (24d): MORREU (nível 41, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Wanderer Piranha Log ComboStrikeTracker chão:14)
+EVENTO andar 113 (24d): MORREU (nível 41, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Wanderer Piranha Log ComboStrikeTracker chão:14)
+EVENTO andar 113 (24d): MORREU (nível 41, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Wanderer Piranha Log ComboStrikeTracker chão:14)
+EVENTO andar 113 (24d): MORREU (nível 41, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Wanderer Piranha Log ComboStrikeTracker chão:14)
+EVENTO andar 113 (24d): MORREU (nível 41, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Wanderer Piranha Log ComboStrikeTracker chão:14)
+EVENTO andar 113 (24d): MORREU (nível 41, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Wanderer Piranha Log ComboStrikeTracker chão:14)
+EVENTO andar 113 (24d): PULOU O ANDAR (morreu 12 vezes aqui (último: piranha gigante)): vai para o próximo
+MAPA andar 113 (38x62) herói em 689
+######################################
+######################################
+##???#????############################
+##??...???####......##################
+##?#...#??####......##################
+##??...???#??#......##################
+##???#.???#??#......##################
+##????.......#......####....##########
+#######################......#########
+####................##..####..########
+####................##..####..########
+####............>...###......#########
+####................###.....##########
+####................###.##############
+####.........#########################
+####..........##..?.....#.###.#.######
+####..............?..##.#.......######
+####.........#######..#.##.....#######
+####.@.......###..###....##..#########
+####.........####.#....#.##...#.######
+####......?..######.##.###......######
+########?????######..#.....###..######
+###?...#......#........##.......######
+###???.#.?....#....##..#...#....######
+###???.#......#....#.....#......######
+###???.########......#.....#...#######
+###???.########?.....###........######
+###??..########???.....#.#...#..######
+#####.?##############....#..##.#######
+#####.????############################
+#####...??#.......###.####.###########
+#####?....#.......###.####.###########
+###########.......###.####.###########
+#####.....#.......###.####.###########
+#####.....#..<....##..#.....##########
+#####.....#..............##.##########
+#####.....###########.#.###.##########
+#####.....############################
+######....###########...?....##...#.##
+#####################...?#....#.....##
+#####################.???.........#.##
+#####################..??..##..#..#.##
+#####################...?.##........##
+##############......#?..?.#...#.##..##
+##############......#...?.....#..#..##
+##############......#.???.##........##
+###########################..###.#.###
+################.#..#.###....#.#...###
+################....#.###..#.....#.###
+###############.....#.################
+################..#.#.################
+################....#.################
+#####################...##############
+#####################.#.##############
+##############......#...##############
+##############......#.################
+##############......#.################
+##############...#..##################
+##############......##################
+##############......##################
+######################################
+######################################
+JOGADOR andar=113 nome=24d nivel=41 vida=220 turnos=78 mortos=0 dado=348 tomado=678 mortes=12 itens=2 ouro=264 seg=0
+EVENTO andar 114 (24e): MORREU (nível 41, perto de escorpião, fazendo luta com escorpião, Scorpio Log chão:1)
+EVENTO andar 114 (24e): MORREU (nível 41, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon Log chão:1)
+EVENTO andar 114 (24e): MORREU (nível 41, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon Eye Log ComboStrikeTracker chão:1)
+EVENTO andar 114 (24e): comeu ração
+EVENTO andar 114 (24e): MORREU (nível 41, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon Eye Log ComboStrikeTracker PhysicalEmpower chão:1)
+EVENTO andar 114 (24e): MORREU (nível 41, perto de Olho Demoníaco, fazendo luta com Olho Demoníaco, Eye Log ComboStrikeTracker chão:1)
+EVENTO andar 114 (24e): MORREU (nível 41, perto de Olho Demoníaco, fazendo luta com Olho Demoníaco, Eye Log ComboStrikeTracker chão:1)
+EVENTO andar 114 (24e): MORREU (nível 41, perto de súcubo, fazendo luta com súcubo, Succubus Eye Log ComboStrikeTracker chão:1)
+EVENTO andar 114 (24e): MORREU (nível 41, perto de súcubo, fazendo luta com súcubo, Succubus Eye Log ComboStrikeTracker Charm chão:1)
+EVENTO andar 114 (24e): ATAQUE SEM EFEITO contra súcubo (herói 686, inimigo 722, ação null, arma florete, fazendo luta com súcubo)
+EVENTO andar 114 (24e): ATAQUE SEM EFEITO contra súcubo (herói 686, inimigo 722, ação null, arma florete, fazendo luta com súcubo)
+EVENTO andar 114 (24e): ATAQUE SEM EFEITO contra súcubo (herói 686, inimigo 722, ação null, arma florete, fazendo luta com súcubo)
+EVENTO andar 114 (24e): MORREU (nível 41, perto de súcubo, fazendo luta com súcubo, Succubus Eye Log ComboStrikeTracker Charm chão:1)
+EVENTO andar 114 (24e): MORREU (nível 41, perto de súcubo, fazendo esperar, Succubus Eye Log ComboStrikeTracker PatientStrikeTracker chão:1)
+EVENTO andar 114 (24e): MORREU (nível 41, perto de súcubo, fazendo luta com súcubo, Succubus Eye Log ComboStrikeTracker chão:1)
+EVENTO andar 114 (24e): MORREU (nível 41, perto de súcubo, fazendo luta com súcubo, Succubus Eye Log ComboStrikeTracker Charm chão:1)
+EVENTO andar 114 (24e): PULOU O ANDAR (morreu 12 vezes aqui (último: súcubo)): vai para o próximo
+MAPA andar 114 (37x53) herói em 686
+#####################################
+#####################################
+###############......################
+###############......################
+###############......################
+###############......################
+###############......################
+###############......################
+#############.#....<.################
+############..#......################
+#########################...###.#.###
+########????.#..#..#.####...#...#..##
+########.....#..#..#.####.#.#......##
+########.....#######...##......#...##
+########.....#.....###.##.#.......###
+########..??.#.....###.##...##.....##
+########..???#########.###..#...#####
+########..???#####.....?##.##.#######
+##################?.@...#.......#####
+#########.########?.????#...#......##
+#########.###############.....#######
+###################..#........#######
+#########.#########....##..#..#######
+#########.#....####..#.......########
+#########.......###......#.#..#######
+#########...##...##.#....#....#######
+#########..####........####...#######
+#########..####.........###..########
+#########...##.....#....###...#######
+##########......#..#.#..#.....#######
+###########....##.###################
+######.#......###.####..#############
+####...##############################
+####.#.#####.......#....#############
+####...#####.......#....#############
+####.#######.......#....#############
+############.....>.#....#############
+####.....###.......##################
+####.....###.......##################
+####....?###.......##################
+####.....############################
+############.########################
+########.#...########################
+########.#.##########################
+########.#.##########################
+########...##########################
+#####################################
+###......############################
+###......############################
+###......############################
+###......############################
+#####################################
+#####################################
+JOGADOR andar=114 nome=24e nivel=41 vida=220 turnos=139 mortos=1 dado=738 tomado=675 mortes=12 itens=2 ouro=597 seg=0
+EVENTO andar 115 (24f): PULOU O ANDAR (não conseguiu chegar à escada (alvo 583, herói em 892)): vai para o próximo
+MAPA andar 115 (37x50) herói em 892
+#####################################
+#####################################
+#########.....#######################
+#########.....#######################
+#########.....#######################
+######?.#.....#....##################
+######?.#.....####.####.....#########
+######?.#.....####....#.....#########
+######..###############.....#########
+######.?###.###########.....#########
+######.?###...#########.....#########
+######.####....########.....#########
+######.#####..#######################
+######.####################........##
+####...####################........##
+####.#.#.???###############.>......##
+###....#.???###############........##
+###.##.#.???###############........##
+###.####..??##########....#........##
+###############################...###
+##....#############......######...###
+##.<..#.????#######......######...###
+##....#...??#######......######...###
+##....#.#.??#######......######...###
+##..@.#.....#########################
+##....#????.#########......##....?###
+#####################......##.????###
+#####.####...########...#..##.????###
+#####.####...########......##.????###
+#####.#####.#########......##.????###
+#####.##########...##################
+#####..?###....#...####.......#######
+#####?.#########???####.......#######
+#####?.####.????????..........#######
+#####?...##.......?..?..?.....#######
+########.##?......?..?........#######
+########..#.......?..?........#######
+########.##????.?....?###############
+######??.???......?..?###############
+######?..???......?..?###############
+######?...........?..?###############
+######?..???????.?????###############
+######?..?###########################
+######????#......####################
+###########......####################
+###########......####################
+###########......####################
+###########......####################
+#####################################
+#####################################
+JOGADOR andar=115 nome=24f nivel=41 vida=220 turnos=57 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=597 seg=0
+EVENTO andar 116 (24g): MORREU (nível 41, perto de Mímico das Trevas, fazendo luta com Mímico das Trevas, CustomMob Scorpio Log ComboStrikeTracker chão:1)
+EVENTO andar 116 (24g): MORREU (nível 41, perto de Mímico das Trevas, fazendo luta com Mímico das Trevas, CustomMob Scorpio Log ComboStrikeTracker chão:1)
+EVENTO andar 116 (24g): MORREU (nível 41, perto de Mímico das Trevas, fazendo luta com Mímico das Trevas, CustomMob Scorpio Log ComboStrikeTracker chão:1)
+EVENTO andar 116 (24g): MORREU (nível 41, perto de Mímico das Trevas, fazendo luta com Mímico das Trevas, CustomMob Scorpio Log ComboStrikeTracker chão:1)
+EVENTO andar 116 (24g): MORREU (nível 41, perto de súcubo, fazendo luta com súcubo, Succubus Scorpio Log chão:1)
+EVENTO andar 116 (24g): ATAQUE SEM EFEITO contra súcubo (herói 625, inimigo 656, ação null, arma florete, fazendo luta com súcubo)
+EVENTO andar 116 (24g): MORREU (nível 41, perto de súcubo, fazendo esperar, Succubus Scorpio Log ComboStrikeTracker PatientStrikeTracker chão:1)
+EVENTO andar 116 (24g): MORREU (nível 41, perto de súcubo, fazendo luta com súcubo, Succubus Scorpio Log ComboStrikeTracker FOME chão:1)
+EVENTO andar 116 (24g): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 116 (24g): mochila (14/41): Greataxe Katana WandOfLivingEarth Vampire PotionOfMindVision PotionOfLevitation Ankh Ankh Ankh Ankh Torch Fragments Waterskin VelvetPouch(2) fome=450
+EVENTO andar 116 (24g): comeu ração
+EVENTO andar 116 (24g): MORREU (nível 41, perto de súcubo, fazendo luta com súcubo, Succubus Scorpio Log ComboStrikeTracker chão:1)
+EVENTO andar 116 (24g): MORREU (nível 41, perto de súcubo, fazendo luta com súcubo, Succubus Scorpio Log ComboStrikeTracker chão:1)
+EVENTO andar 116 (24g): MORREU (nível 41, perto de escorpião, fazendo luta com escorpião, Scorpio Log ComboStrikeTracker chão:1)
+EVENTO andar 116 (24g): MORREU (nível 41, perto de escorpião, fazendo luta com escorpião, Scorpio Log chão:1)
+EVENTO andar 116 (24g): MORREU (nível 41, perto de súcubo, fazendo luta com escorpião, Succubus Scorpio Scorpio Log Charm chão:1)
+EVENTO andar 116 (24g): PULOU O ANDAR (morreu 12 vezes aqui (último: súcubo)): vai para o próximo
+MAPA andar 116 (32x32) herói em 630
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+####################.###########
+##################....##########
+##################....##....####
+###############.......##....####
+###......##.....##....##....####
+###.............##....##....####
+###......##.....####.####.######
+###......######.####.####.######
+######.########.####.####.######
+######.########.####.####.######
+######.########.####.####.######
+###...Z.#######.####.##....#####
+###...<...............@....#####
+###.....####.......####....#####
+###.....####.......#############
+############.......#############
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+JOGADOR andar=116 nome=24g nivel=41 vida=220 turnos=134 mortos=2 dado=758 tomado=689 mortes=12 itens=0 ouro=597 seg=0
+EVENTO andar 117 (24h): PULOU O ANDAR (não conseguiu chegar à escada (alvo 472, herói em 1363)): vai para o próximo
+MAPA andar 117 (40x42) herói em 1363
+########################################
+########################################
+########################################
+##########################...?#..#######
+##########################.#####.....###
+#####################......#####.....###
+#####################.##########.....###
+##.......###########..###?.??###.....###
+##???????###########.####?.??######.####
+##???????###############################
+##???????##.....#.#..##..######.....####
+###########.#.#...##.#....#####.>.?.####
+######...#........##..?#.######.....####
+######.#.##?.......##.....#####.....####
+######?..#..#..#.#####.##.#####.....####
+##########..?....#######...?..#.?...####
+##########....#..?#######.....#..?.#####
+##########..#.##..######.??..??....#####
+###########?#.#...##..#.......?..?.#####
+##########..#....##.....?..?..?.?..#####
+######...#..##..##...#..#.....##########
+##########..#....#........##############
+###.#..#######.#....#..##.##############
+##..#..####..#.###?###....##############
+##.....###.......#..##.#..#...##########
+##.#..#####################...##########
+##.....####.########.....##.?.##########
+##.....####.########.....##...##########
+###...#####...######.....##??.##########
+###########.#.######.....##??.##########
+###.?.?...#.....####.....###############
+###.......#.###.####.....###############
+###.....?.#####.####.....###############
+###..?...?##########.....###############
+###@?...<.#......#######################
+###.?.....#......#######################
+###.......#......#######################
+###########.?....#######################
+###########.?....#######################
+############.....#######################
+########################################
+########################################
+JOGADOR andar=117 nome=24h nivel=41 vida=220 turnos=46 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=597 seg=0
+EVENTO andar 118 (24i): comeu ração
+EVENTO andar 118 (24i): MORREU (nível 41, perto de Mímico das Trevas, fazendo luta com Mímico das Trevas, CustomMob Log ComboStrikeTracker chão:29)
+EVENTO andar 118 (24i): MORREU (nível 41, perto de Mímico das Trevas, fazendo luta com Mímico das Trevas, CustomMob Log chão:29)
+EVENTO andar 118 (24i): MORREU (nível 41, perto de Mímico das Trevas, fazendo luta com Mímico das Trevas, CustomMob Log ComboStrikeTracker chão:29)
+EVENTO andar 118 (24i): MORREU (nível 41, perto de Mímico das Trevas, fazendo luta com Mímico das Trevas, CustomMob Log ComboStrikeTracker chão:29)
+EVENTO andar 118 (24i): MORREU (nível 41, perto de Mímico das Trevas, fazendo luta com Mímico das Trevas, CustomMob Log ComboStrikeTracker chão:29)
+EVENTO andar 118 (24i): PULOU O ANDAR (não conseguiu chegar à escada (alvo 788, herói em 686)): vai para o próximo
+MAPA andar 118 (41x46) herói em 686
+#########################################
+#########################################
+##############.....######################
+##############.....######################
+##############.....#####......###########
+##############.....#####....<.###########
+###############....#.###......###########
+####################...#....?.###########
+####################.#.#......###########
+#################......#......###########
+#################.####.#......###########
+#################.#######################
+#########......##.####.#....?.??#########
+#########......#..####...#..?...#########
+#########......#######......?.#.#########
+#########......########..##.?...#########
+#########......##############?@?#########
+#############..##############?.?#########
+########...##.???########################
+########.>.##....#############.##########
+########...##....#.........###.##########
+########...##...?####.......##.##########
+#############????###...###...#.##########
+##...#...#.??????###..#####..#.##########
+##...#...#.??????##..#######...##########
+##...#...#.??????##..#######...##########
+##...#...#....???#...#######...##########
+##.......#???.???#...#######...##########
+##.......#???....#...#######..###########
+##########???.???#...#######..##.......##
+##################.#..#####....#.......##
+###########............###....##.......##
+###########........##.......#.##.......##
+###########........###.....##.##.......##
+###########........##########.##.......##
+#########################################
+################??...#.....#........#####
+################??.#.#.....#........#####
+################??...#.....#........#####
+################?????#.....#........#####
+######################.....#........#####
+######################.....##############
+######################.....##############
+######################.....##############
+#########################################
+#########################################
+JOGADOR andar=118 nome=24i nivel=41 vida=220 turnos=97 mortos=1 dado=390 tomado=283 mortes=5 itens=2 ouro=597 seg=0
+EVENTO andar 119 (24j): foi ao povoado Emain Ard
+JOGADOR andar=119 nome=24j nivel=41 vida=220 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=597 seg=0
+EVENTO andar 0 (EmainArd): comprou ração por 150
+EVENTO andar 0 (EmainArd): comprou torta de abóbora por 150
+EVENTO andar 0 (EmainArd): comprou bengala doce por 150
+EVENTO andar 0 (EmainArd): CUMPRIU missão de Cathbad, the Druid
+EVENTO andar 0 (EmainArd): colocou o artefato talismã da vidência
+EVENTO andar 0 (EmainArd): voltou do povoado
+JOGADOR andar=0 nome=EmainArd nivel=41 vida=220 turnos=33 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=147 seg=0
+EVENTO andar 119 (24j): voltou para um andar já visitado
+EVENTO andar 119 (24j): comeu ração
+EVENTO andar 119 (24j): MORREU (nível 41, perto de Sombra do amuleto, fazendo luta com Sombra do amuleto, TamShadow RipperDemon Log Foresight ComboStrikeTracker chão:6)
+EVENTO andar 119 (24j): MORREU (nível 41, perto de Sombra do amuleto, fazendo luta com Sombra do amuleto, TamShadow TamShadow TamShadow TamShadow RipperDemon Log Foresight chão:6)
+EVENTO andar 119 (24j): MORREU (nível 41, perto de Sombra do amuleto, fazendo luta com Sombra do amuleto, TamShadow TamShadow CustomMob TamShadow TamShadow RipperDemon Log Foresight ComboStrikeTracker chão:6)
+EVENTO andar 119 (24j): MORREU (nível 41, perto de Sombra do amuleto, fazendo luta com Sombra do amuleto, TamShadow TamShadow CustomMob TamShadow TamShadow RipperDemon Log Foresight chão:6)
+EVENTO andar 119 (24j): MORREU (nível 41, perto de Sombra do amuleto, fazendo luta com Sombra do amuleto, TamShadow TamShadow CustomMob TamShadow TamShadow RipperDemon Log Foresight chão:6)
+EVENTO andar 119 (24j): MORREU (nível 41, perto de Sombra do amuleto, fazendo luta com Sombra do amuleto, TamShadow CustomMob CustomMob TamShadow TamShadow RipperDemon Log Foresight ComboStrikeTracker chão:6)
+EVENTO andar 119 (24j): MORREU (nível 41, perto de Sombra do amuleto, fazendo luta com Sombra do amuleto, RipperDemon TamShadow CustomMob CustomMob TamShadow TamShadow RipperDemon Log Foresight ComboStrikeTracker chão:6)
+EVENTO andar 119 (24j): MORREU (nível 41, perto de Sombra do amuleto, fazendo luta com Sombra do amuleto, RipperDemon TamShadow CustomMob CustomMob TamShadow TamShadow RipperDemon Log Foresight ComboStrikeTracker chão:6)
+EVENTO andar 119 (24j): MORREU (nível 41, perto de Sombra do amuleto, fazendo luta com Sombra do amuleto, RipperDemon TamShadow CustomMob CustomMob TamShadow TamShadow RipperDemon Log Foresight ComboStrikeTracker chão:6)
+EVENTO andar 119 (24j): MORREU (nível 41, perto de Sombra do amuleto, fazendo luta com Sombra do amuleto, RipperDemon TamShadow CustomMob CustomMob CustomMob TamShadow TamShadow RipperDemon Log Foresight chão:6)
+EVENTO andar 119 (24j): MORREU (nível 41, perto de Sombra do amuleto, fazendo luta com Sombra do amuleto, RipperDemon TamShadow CustomMob CustomMob CustomMob TamShadow TamShadow RipperDemon Log Foresight chão:6)
+EVENTO andar 119 (24j): MORREU (nível 41, perto de Sombra do amuleto, fazendo luta com Sombra do amuleto, RipperDemon TamShadow CustomMob CustomMob CustomMob TamShadow TamShadow RipperDemon Log Foresight chão:6)
+EVENTO andar 119 (24j): PULOU O ANDAR (morreu 12 vezes aqui (último: Sombra do amuleto)): vai para o próximo
+MAPA andar 119 (40x58) herói em 1616
+########################################
+########################################
+##################..??....##############
+##################..???...##############
+##################..???...##############
+##################..?...??##############
+##################.....???##############
+##################?....???##############
+################.#........##############
+###############..#????....##############
+###############.##????....##############
+########################################
+##########........#####.################
+##########........#####.################
+##########........#####...##############
+##########...>....#######.##############
+##########........#######.##############
+##########........#######.##############
+#############.....#######.##############
+#############??.?.???..##.##############
+#############??........#..##############
+#############???.......#..##############
+#############....?....?#################
+#############.??????.??##......#########
+#############.????....?##......#########
+#############.????...??##..?...#########
+#############.........?##......#########
+#############.......?.?##......#########
+#############..????.?..#################
+#######.....#..??????..#......#...#...##
+#######.#######################...#...##
+######?...?#####...##.#########...#...##
+######?.#.?####.....#.##################
+######?....####.....#.#########...#...##
+######????.####.....#.#########...#...##
+#####################.#########...#...##
+##########.####.###############...#...##
+##########...##.#........###############
+##########....#.#..<.....###############
+#########..##...#........###############
+#########..##...@........###############
+#########..##...#........###############
+#########..##...########################
+#########.....#.#.....##################
+#########.#.....#.....##################
+#########.#####.#.....##################
+########################################
+##...........##.....####################
+##...........##.....####################
+##...........##.....####################
+##...........##.....####################
+##...........###########################
+##...........###########################
+##...........###########################
+##...........###########################
+##...........###########################
+########################################
+########################################
+JOGADOR andar=119 nome=24j nivel=41 vida=220 turnos=70 mortos=1 dado=157 tomado=673 mortes=12 itens=0 ouro=147 seg=0
+EVENTO andar 120 (24k): MORREU (nível 41, perto de Olho Branco, fazendo luta com Olho Branco, CustomMob Log Foresight ComboStrikeTracker chão:29)
+EVENTO andar 120 (24k): MORREU (nível 41, perto de Olho Branco, fazendo luta com Olho Branco, CustomMob Log Foresight ComboStrikeTracker chão:29)
+EVENTO andar 120 (24k): MORREU (nível 41, perto de Olho Branco, fazendo luta com Olho Branco, CustomMob Log Foresight ComboStrikeTracker chão:29)
+EVENTO andar 120 (24k): comeu torta de abóbora
+EVENTO andar 120 (24k): MORREU (nível 41, perto de Olho Branco, fazendo luta com Olho Branco, CustomMob Log Foresight ComboStrikeTracker chão:29)
+EVENTO andar 120 (24k): MORREU (nível 41, perto de Olho Branco, fazendo luta com Olho Branco, CustomMob Log Foresight ComboStrikeTracker chão:29)
+EVENTO andar 120 (24k): MORREU (nível 41, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon Log Foresight ComboStrikeTracker chão:1)
+EVENTO andar 120 (24k): MORREU (nível 41, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon Log Foresight ComboStrikeTracker chão:1)
+EVENTO andar 120 (24k): MORREU (nível 41, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon Log Foresight ComboStrikeTracker chão:1)
+EVENTO andar 120 (24k): MORREU (nível 41, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon Log Foresight ComboStrikeTracker chão:20)
+EVENTO andar 120 (24k): MORREU (nível 41, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon Log Foresight ComboStrikeTracker chão:20)
+EVENTO andar 120 (24k): MORREU (nível 41, perto de demônio estripador, fazendo pegar item, RipperDemon Log Foresight chão:1)
+EVENTO andar 120 (24k): MORREU (nível 41, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon Log Foresight ComboStrikeTracker chão:1)
+EVENTO andar 120 (24k): PULOU O ANDAR (morreu 12 vezes aqui (último: demônio estripador)): vai para o próximo
+MAPA andar 120 (42x40) herói em 386
+##########################################
+##########################################
+#########.....############################
+#########.....############################
+#########.....############################
+#########...?.############################
+#######.......####....#........###########
+#######.......####.####........###########
+#######..?....####.####........###########
+#######.@.>...####..?##........###########
+#######?......#....#.##........###########
+##???.#.....?.#########........###########
+##??..##############??#........#.????#####
+####.#############?#..##########...??#####
+####...##########..#??#.....####.#.??#####
+######.################.....####...??#####
+######...#..?..#...####.....##############
+###########....##..#############......####
+###########....##..#........####......####
+############...#...#........#??#......####
+##########....?##..#...<....#..#......####
+############...###.#........#??#......####
+###########......#.#........##############
+##########......##.#........#####.########
+##########......#..#........#####.########
+###########........##############.########
+#################################.########
+#############....#.#######################
+#############....#...########?....??....##
+#############....#.#.########?..........##
+#############....#...########??.........##
+#############....##.#########??.???.???.##
+#############....############...???..?..##
+###################.....#####...???..??.##
+###################.....#####...???..???##
+###################.....#####...???..???##
+###################.....#####?..???..???##
+###################.....##################
+##########################################
+##########################################
+JOGADOR andar=120 nome=24k nivel=41 vida=220 turnos=114 mortos=3 dado=836 tomado=682 mortes=12 itens=3 ouro=147 seg=0
+EVENTO andar 121 (24u): foi ao povoado Camulodun
+JOGADOR andar=121 nome=24u nivel=41 vida=220 turnos=1 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=147 seg=0
+EVENTO andar 0 (Camulodun): CUMPRIU missão de Captain Cathal
+EVENTO andar 0 (Camulodun): voltou do povoado
+JOGADOR andar=0 nome=Camulodun nivel=41 vida=220 turnos=39 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=147 seg=0
+EVENTO andar 121 (24u): voltou para um andar já visitado
+EVENTO andar 121 (24u): MORREU (nível 41, perto de Senhor das Trevas errante, fazendo luta com Senhor das Trevas errante, Wanderer CustomMob Log Foresight ComboStrikeTracker chão:1)
+EVENTO andar 121 (24u): MORREU (nível 41, perto de Senhor das Trevas errante, fazendo luta com Senhor das Trevas errante, Wanderer CustomMob Log Foresight ComboStrikeTracker chão:1)
+EVENTO andar 121 (24u): comeu bengala doce
+EVENTO andar 121 (24u): MORREU (nível 41, perto de Senhor das Trevas errante, fazendo luta com Senhor das Trevas errante, Wanderer CustomMob Log Foresight ComboStrikeTracker chão:1)
+EVENTO andar 121 (24u): MORREU (nível 41, perto de Senhor das Trevas errante, fazendo luta com Senhor das Trevas errante, Wanderer CustomMob Log Foresight ComboStrikeTracker chão:1)
+EVENTO andar 121 (24u): MORREU (nível 42, perto de Desconhecido, fazendo luta com Desconhecido, CustomMob Log Foresight ComboStrikeTracker chão:1)
+EVENTO andar 121 (24u): MORREU (nível 42, perto de Desconhecido, fazendo luta com Desconhecido, CustomMob Log Foresight ComboStrikeTracker chão:1)
+EVENTO andar 121 (24u): MORREU (nível 42, perto de Olho Branco, fazendo luta com Olho Branco, CustomMob Log Foresight chão:1)
+EVENTO andar 121 (24u): MORREU (nível 42, perto de Olho Branco, fazendo luta com Olho Branco, CustomMob CustomMob Log Foresight ComboStrikeTracker chão:1)
+EVENTO andar 121 (24u): MORREU (nível 42, perto de Olho Branco, fazendo luta com Olho Branco, CustomMob CustomMob Log Foresight ComboStrikeTracker chão:1)
+EVENTO andar 121 (24u): MORREU (nível 42, perto de Mímico das Trevas, fazendo luta com Mímico das Trevas, CustomMob Log Foresight ComboStrikeTracker chão:1)
+EVENTO andar 121 (24u): MORREU (nível 42, perto de Mímico das Trevas, fazendo luta com Mímico das Trevas, CustomMob Log Foresight ComboStrikeTracker chão:1)
+EVENTO andar 121 (24u): MORREU (nível 42, perto de Mímico das Trevas, fazendo luta com Mímico das Trevas, CustomMob Log Foresight ComboStrikeTracker chão:1)
+EVENTO andar 121 (24u): PULOU O ANDAR (morreu 12 vezes aqui (último: Mímico das Trevas)): vai para o próximo
+MAPA andar 121 (32x32) herói em 526
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+######.#########################
+######.#########################
+###......#######################
+###......................#######
+###......###.....#######.#######
+###......###.....##.......######
+######.#####.....##.......######
+######.#####.....##.......######
+######.#######.####.......######
+######.#######@####.......######
+######.#######.#######.#.#######
+######.#######.#######.#.#######
+######.#.....#.....###.....#####
+######.#.....#.....###.<.Z.#####
+######.....................#####
+########.....##....####....#####
+########.....###################
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+JOGADOR andar=121 nome=24u nivel=42 vida=225 turnos=103 mortos=3 dado=1177 tomado=687 mortes=12 itens=0 ouro=147 seg=0
+EVENTO andar 122 (24v): MORREU (nível 42, perto de Supressor, fazendo luta com Supressor, CustomMob Log Foresight ComboStrikeTracker chão:1)
+EVENTO andar 122 (24v): MORREU (nível 42, perto de Supressor, fazendo luta com Supressor, CustomMob CustomMob Log Foresight ComboStrikeTracker chão:1)
+EVENTO andar 122 (24v): MORREU (nível 42, perto de Supressor, fazendo luta com Supressor, CustomMob CustomMob Log Foresight ComboStrikeTracker chão:1)
+EVENTO andar 122 (24v): MORREU (nível 42, perto de Supressor, fazendo luta com Supressor, CustomMob CustomMob Log Foresight ComboStrikeTracker chão:1)
+EVENTO andar 122 (24v): MORREU (nível 42, perto de Supressor, fazendo luta com Supressor, CustomMob CustomMob Log Foresight ComboStrikeTracker chão:1)
+EVENTO andar 122 (24v): MORREU (nível 42, perto de Soldado, fazendo luta com Soldado, CustomMob Log Foresight ComboStrikeTracker chão:1)
+EVENTO andar 122 (24v): MORREU (nível 42, perto de Soldado, fazendo luta com Soldado, CustomMob Log Foresight ComboStrikeTracker chão:1)
+EVENTO andar 122 (24v): comeu salgado
+EVENTO andar 122 (24v): MORREU (nível 42, perto de Máquina de Guerra avariada, fazendo luta com Máquina de Guerra avariada, Wanderer Log Foresight ComboStrikeTracker chão:1)
+EVENTO andar 122 (24v): MORREU (nível 42, perto de Máquina de Guerra avariada, fazendo luta com Máquina de Guerra avariada, Wanderer Log Foresight ComboStrikeTracker chão:1)
+EVENTO andar 122 (24v): ABRIU porta trancada
+EVENTO andar 122 (24v): MORREU (nível 42, perto de ninguém, fazendo fugir do gás/fogo, Log Foresight chão:1)
+EVENTO andar 122 (24v): MORREU (nível 42, perto de estátua animada, fazendo luta com estátua animada, Statue Log Foresight chão:1)
+EVENTO andar 122 (24v): MORREU (nível 42, perto de estátua animada, fazendo luta com estátua animada, Statue Log Foresight ComboStrikeTracker chão:1)
+EVENTO andar 122 (24v): PULOU O ANDAR (morreu 12 vezes aqui (último: estátua animada)): vai para o próximo
+MAPA andar 122 (38x39) herói em 612
+######################################
+######################################
+###################.???###############
+###################..??###############
+###################....###############
+###################???.###############
+###################.?..###############
+##############################?...####
+###########.....#......#...###?.??####
+###########.....#......###...#....####
+###########?????#...<..#######....####
+###########.....#......#######....####
+###########.....#......###############
+###########.....#......####......#####
+############.##############......#####
+###......#??....???.???#..#..>...#####
+###.@....#......???.?..#.##......#####
+###......#?.....???....#.##......#####
+###.................?..#.#############
+###......#????.........###############
+##########??????....???..#############
+##########?????????......##...########
+##########??...?..???....#.....#######
+##########??.?....??..?....###..######
+##########?..?.............###...#####
+##########..??........?##..###...#####
+##########..???.......?###.....#.#####
+##########..??????.??..####...##.#####
+##########????????.???.#########.#####
+############.......#############.#####
+#############......###.#######......##
+############...#.#.###......##......##
+############.......####.....##......##
+############..#....####.....##......##
+############.....#.####.....##......##
+#######################.....##########
+######################################
+######################################
+######################################
+JOGADOR andar=122 nome=24v nivel=42 vida=225 turnos=124 mortos=3 dado=1101 tomado=690 mortes=12 itens=1 ouro=147 seg=0
+EVENTO andar 123 (24l): MORREU (nível 42, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon Log Foresight ComboStrikeTracker chão:2)
+EVENTO andar 123 (24l): MORREU (nível 42, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon Log Foresight ComboStrikeTracker chão:2)
+EVENTO andar 123 (24l): MORREU (nível 42, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon Log Foresight PatientStrikeTracker chão:2)
+EVENTO andar 123 (24l): MORREU (nível 42, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon Log Foresight ComboStrikeTracker chão:2)
+EVENTO andar 123 (24l): MORREU (nível 42, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon Log Foresight ComboStrikeTracker chão:2)
+EVENTO andar 123 (24l): MORREU (nível 42, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon Log Foresight ComboStrikeTracker chão:1)
+EVENTO andar 123 (24l): MORREU (nível 42, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon Log Foresight chão:1)
+EVENTO andar 123 (24l): MORREU (nível 42, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon Log Foresight ComboStrikeTracker chão:1)
+EVENTO andar 123 (24l): comeu ração
+EVENTO andar 123 (24l): MORREU (nível 42, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon Log Foresight ComboStrikeTracker chão:20)
+EVENTO andar 123 (24l): MORREU (nível 42, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon Log Foresight ComboStrikeTracker chão:1)
+EVENTO andar 123 (24l): MORREU (nível 42, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon Log Foresight ComboStrikeTracker chão:1)
+EVENTO andar 123 (24l): MORREU (nível 42, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon Log Foresight ComboStrikeTracker chão:1)
+EVENTO andar 123 (24l): PULOU O ANDAR (morreu 12 vezes aqui (último: demônio estripador)): vai para o próximo
+MAPA andar 123 (35x51) herói em 509
+###################################
+###################################
+##########????????????#############
+##########?......?...?#############
+##########?......?...?#############
+##########?..........?#############
+##########?......?...?#############
+##########?????.??...?#############
+##########?......?...?##....#######
+##########?......?...?##....#######
+##########?......?...?##....#######
+##########??.?????????##....#######
+##########......########....#######
+#######.........###...#..##########
+#######.........###@###############
+#######.........#.....#############
+#######.........#####.#############
+#######.........#####.#############
+#######.........###################
+#######.........#.....#############
+#######.........#.....#############
+#######.........#.<...#.....#######
+#######.........#.....#??...#######
+#################.....#??...#######
+##......#??..####.....#??.?.#######
+##......#???.##########???#########
+##......#???.########.#...#.#######
+##......#???.########.#...#.#######
+###.....#???.#####....#...#...#####
+#########???.#####.####...###.#####
+#########???.#####.####...###.#####
+############.##########...###.#####
+########????....?#...########.#####
+########????....?#...##############
+########???.....?#...####.....#####
+########?????....########.....#####
+########???......########.....#####
+########.........########.....#####
+########.......??#####..#.>...#####
+########?......??#####.##.....#####
+########?........#..##.############
+########..????.?.##....############
+###################################
+###############......##############
+###############......##############
+###############..#...##############
+###############......##############
+###############......##############
+###############......##############
+###################################
+###################################
+JOGADOR andar=123 nome=24l nivel=42 vida=225 turnos=231 mortos=5 dado=1169 tomado=694 mortes=12 itens=0 ouro=147 seg=0
+EVENTO andar 124 (24m): MORREU (nível 42, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon Log Foresight ComboStrikeTracker chão:1)
+EVENTO andar 124 (24m): MORREU (nível 42, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon Log Foresight ComboStrikeTracker chão:1)
+EVENTO andar 124 (24m): MORREU (nível 42, perto de demônio estripador, fazendo explorar, RipperDemon Log Foresight ComboStrikeTracker chão:6)
+EVENTO andar 124 (24m): MORREU (nível 42, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon Log Foresight ComboStrikeTracker chão:6)
+EVENTO andar 124 (24m): MORREU (nível 42, perto de ninguém, fazendo explorar, Log Foresight ComboStrikeTracker chão:20)
+EVENTO andar 124 (24m): MORREU (nível 42, perto de Tanque, fazendo luta com Tanque, CustomMob Log Foresight ComboStrikeTracker chão:1)
+EVENTO andar 124 (24m): MORREU (nível 42, perto de Médico, fazendo luta com Médico, CustomMob CustomMob AbyssEye Log Foresight ComboStrikeTracker chão:1)
+EVENTO andar 124 (24m): MORREU (nível 42, perto de Médico, fazendo luta com Médico, CustomMob CustomMob AbyssEye Log Foresight ComboStrikeTracker chão:1)
+EVENTO andar 124 (24m): MORREU (nível 42, perto de Médico, fazendo luta com Médico, CustomMob CustomMob AbyssEye Log Foresight ComboStrikeTracker chão:1)
+EVENTO andar 124 (24m): MORREU (nível 42, perto de Tanque, fazendo luta com Tanque, CustomMob AbyssEye Log Foresight ComboStrikeTracker chão:1)
+EVENTO andar 124 (24m): MORREU (nível 42, perto de Tanque, fazendo luta com Tanque, CustomMob AbyssEye Log Foresight ComboStrikeTracker chão:1)
+EVENTO andar 124 (24m): MORREU (nível 42, perto de Tanque, fazendo luta com Tanque, CustomMob AbyssEye Log Foresight ComboStrikeTracker chão:1)
+EVENTO andar 124 (24m): PULOU O ANDAR (morreu 12 vezes aqui (último: Tanque)): vai para o próximo
+MAPA andar 124 (35x39) herói em 363
+###################################
+###################################
+###########.#...##.##...###########
+###########........##...###########
+############.##.#.####..###########
+###########..#..#...#...#.#########
+##....?...####....###.....#??????##
+##........####.#......#####?....?##
+##...<....#.#..#.###......#?....?##
+##........#......###..#####?....?##
+##........#..@....#.....#.#?....?##
+##........####.##.#.##....#.....?##
+##........#.........#..#..#.?????##
+###########.##.#.##.#..#..#########
+#####...###.#..#....#....#...######
+#####.#.######...#...........######
+#####...########....#######..######
+#######.########....#..#.?#..######
+################....#....?#########
+####....##?....#....#.##..#########
+####..........#####################
+######....##..........##...########
+####...##.##..........##...########
+####.####.#..#...>....#############
+####.#.####...........#############
+####.....##...........#############
+#######...#..##.......#############
+######....####.####################
+####.........?.####################
+######.#.......####################
+###################################
+#######......#.####################
+#######......#.....################
+#######......#.....################
+##############.....################
+##############.....################
+##############.....################
+###################################
+###################################
+JOGADOR andar=124 nome=24m nivel=42 vida=225 turnos=117 mortos=3 dado=1067 tomado=683 mortes=12 itens=1 ouro=147 seg=0
+EVENTO andar 125 (24n): MORREU (nível 42, perto de Supressor, fazendo luta com Supressor, CustomMob Log Foresight chão:1)
+EVENTO andar 125 (24n): MORREU (nível 42, perto de Supressor, fazendo luta com Supressor, CustomMob Log Foresight ComboStrikeTracker chão:1)
+EVENTO andar 125 (24n): MORREU (nível 42, perto de Supressor, fazendo luta com Supressor, CustomMob Log Foresight ComboStrikeTracker chão:1)
+EVENTO andar 125 (24n): MORREU (nível 42, perto de Supressor, fazendo luta com Supressor, CustomMob Log Foresight ComboStrikeTracker chão:1)
+EVENTO andar 125 (24n): MORREU (nível 43, perto de Soldado, fazendo luta com Soldado, CustomMob Log Foresight ComboStrikeTracker chão:1)
+EVENTO andar 125 (24n): MORREU (nível 43, perto de Tanque, fazendo luta com Tanque, CustomMob CustomMob RipperDemon Log Foresight ComboStrikeTracker FOME chão:1)
+EVENTO andar 125 (24n): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 125 (24n): mochila (15/41): Greataxe Katana Gauntlet WandOfLivingEarth Vampire DriedRose Ankh Ankh Ankh Ankh Stylus Torch Fragments Waterskin VelvetPouch(2) fome=450
+EVENTO andar 125 (24n): comeu ração
+EVENTO andar 125 (24n): MORREU (nível 43, perto de Tanque, fazendo luta com Tanque, CustomMob CustomMob RipperDemon Log Foresight ComboStrikeTracker chão:1)
+EVENTO andar 125 (24n): MORREU (nível 43, perto de Tanque, fazendo luta com Tanque, CustomMob CustomMob RipperDemon Log Foresight ComboStrikeTracker chão:1)
+EVENTO andar 125 (24n): MORREU (nível 43, perto de Tanque, fazendo luta com Tanque, CustomMob CustomMob RipperDemon Log Foresight ComboStrikeTracker chão:1)
+EVENTO andar 125 (24n): MORREU (nível 43, perto de Tanque, fazendo luta com Tanque, CustomMob CustomMob RipperDemon Log Foresight ComboStrikeTracker chão:1)
+EVENTO andar 125 (24n): MORREU (nível 43, perto de Tanque, fazendo luta com Tanque, CustomMob CustomMob RipperDemon Log Foresight ComboStrikeTracker chão:1)
+EVENTO andar 125 (24n): MORREU (nível 43, perto de demônio estripador, fazendo luta com demônio estripador, CustomMob RipperDemon CustomMob RipperDemon Log Foresight ComboStrikeTracker chão:1)
+EVENTO andar 125 (24n): PULOU O ANDAR (morreu 12 vezes aqui (último: demônio estripador)): vai para o próximo
+MAPA andar 125 (30x50) herói em 492
+##############################
+##############################
+#################......#######
+#################......#######
+#################..<...#######
+#################......#######
+#################......#######
+#################......#######
+#################......#######
+##############################
+#################.#??...######
+###############...#?....######
+###############.#.#?...?######
+#############.....#....?######
+##############################
+#####....#???.???.??##.#######
+#####....#?.@.???..?#..#######
+#####....#....???...#.########
+#####....#....??....#.########
+#####....#....?....?##########
+##########........??....######
+######...#..??...........#####
+######.###.???...???...#######
+######.###..??....?......#####
+######.###..??..........######
+##????...##..#################
+##????.#.##.##.####.#..#######
+##????...##..#.####....#######
+###########.##..####..########
+#####.....#..##.####...#######
+#####.....#..##.###....#######
+#####..#..#..##.#####..#######
+#####.....#####.###?...#######
+#####.....#...#.###....#######
+#####....##.....###..#########
+#####?....#.#....#...#.?????##
+########..########...#.??#??##
+########....######...#.....?##
+########.>..######..?#?#...###
+########....######...#??...?##
+########....##########???#??##
+#################....#??????##
+#########.....################
+#########.....######.....#####
+####################.....#####
+#########..#..######..#..#####
+#########..#..######.....#####
+#########..#..######.....#####
+##############################
+##############################
+JOGADOR andar=125 nome=24n nivel=43 vida=230 turnos=79 mortos=2 dado=1129 tomado=695 mortes=12 itens=0 ouro=532 seg=0
+EVENTO andar 126 (24o): MORREU (nível 43, perto de Soldado, fazendo luta com Soldado, CustomMob Log Foresight ComboStrikeTracker chão:1)
+EVENTO andar 126 (24o): MORREU (nível 43, perto de Soldado, fazendo luta com Soldado, CustomMob Log Foresight ComboStrikeTracker chão:1)
+EVENTO andar 126 (24o): MORREU (nível 43, perto de Soldado, fazendo luta com Soldado, CustomMob Log Foresight ComboStrikeTracker chão:1)
+EVENTO andar 126 (24o): MORREU (nível 43, perto de Soldado, fazendo luta com Soldado, CustomMob Log Foresight ComboStrikeTracker chão:1)
+EVENTO andar 126 (24o): MORREU (nível 43, perto de Máquina de Guerra avariada, fazendo luta com Máquina de Guerra avariada, Wanderer Log Foresight ComboStrikeTracker chão:1)
+EVENTO andar 126 (24o): MORREU (nível 43, perto de Supressor, fazendo luta com Supressor, CustomMob Log Foresight chão:1)
+EVENTO andar 126 (24o): MORREU (nível 43, perto de Supressor, fazendo luta com Supressor, CustomMob Log Foresight ComboStrikeTracker chão:1)
+EVENTO andar 126 (24o): MORREU (nível 43, perto de Supressor, fazendo luta com Supressor, CustomMob Log Foresight ComboStrikeTracker FOME chão:1)
+EVENTO andar 126 (24o): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 126 (24o): mochila (15/41): Greataxe Katana Gauntlet WandOfLivingEarth Vampire DriedRose Ankh Ankh Ankh Ankh Stylus Torch Fragments Waterskin VelvetPouch(2) fome=450
+EVENTO andar 126 (24o): comeu ração
+EVENTO andar 126 (24o): MORREU (nível 43, perto de Supressor, fazendo luta com Supressor, CustomMob Log Foresight ComboStrikeTracker chão:1)
+EVENTO andar 126 (24o): MORREU (nível 43, perto de Supressor, fazendo luta com Supressor, CustomMob Log Foresight ComboStrikeTracker chão:1)
+EVENTO andar 126 (24o): MORREU (nível 43, perto de Supressor, fazendo luta com Supressor, CustomMob Log Foresight ComboStrikeTracker chão:1)
+EVENTO andar 126 (24o): MORREU (nível 43, perto de Supressor, fazendo luta com Supressor, CustomMob Log Foresight ComboStrikeTracker chão:1)
+EVENTO andar 126 (24o): PULOU O ANDAR (morreu 12 vezes aqui (último: Supressor)): vai para o próximo
+MAPA andar 126 (32x32) herói em 369
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+########.#######################
+########.#######################
+#####.......###......###########
+#####................###########
+#####.......###..@...##....#####
+########.######......##....#####
+########.#########.####....#####
+####.....#########.#####..######
+####.....#########.#####..######
+####.....#########.#####..######
+#######.##########.#####..######
+#######.##########.#####..######
+#######.##########.....#..######
+####.......#######.....#..######
+####......................######
+####.......#######...Z.#########
+####.......#######.<...#########
+####.......#####################
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+JOGADOR andar=126 nome=24o nivel=43 vida=230 turnos=100 mortos=3 dado=1067 tomado=700 mortes=12 itens=0 ouro=532 seg=0
+EVENTO andar 127 (24p): leu Teleporte para fugir de Desconhecido
+EVENTO andar 127 (24p): MORREU (nível 43, perto de Olho Demoníaco, fazendo luta com Olho Demoníaco, Eye CustomMob Log Foresight chão:6)
+EVENTO andar 127 (24p): MORREU (nível 43, perto de Olho Demoníaco, fazendo luta com Olho Demoníaco, Eye CustomMob Log Foresight ComboStrikeTracker chão:9)
+EVENTO andar 127 (24p): MORREU (nível 43, perto de Olho Demoníaco, fazendo luta com Olho Demoníaco, Eye CustomMob Log Foresight ComboStrikeTracker chão:9)
+EVENTO andar 127 (24p): MORREU (nível 43, perto de Olho Demoníaco, fazendo luta com Olho Demoníaco, Eye CustomMob Log Foresight ComboStrikeTracker chão:9)
+EVENTO andar 127 (24p): MORREU (nível 43, perto de Olho Demoníaco, fazendo luta com Olho Demoníaco, Eye CustomMob Log Foresight ComboStrikeTracker chão:9)
+EVENTO andar 127 (24p): MORREU (nível 43, perto de Mímico das Trevas, fazendo luta com Mímico das Trevas, CustomMob Log Foresight ComboStrikeTracker chão:9)
+EVENTO andar 127 (24p): MORREU (nível 43, perto de Mímico das Trevas, fazendo luta com Mímico das Trevas, CustomMob Log Foresight ComboStrikeTracker chão:9)
+EVENTO andar 127 (24p): MORREU (nível 43, perto de Mímico das Trevas, fazendo luta com Mímico das Trevas, CustomMob Log Foresight ComboStrikeTracker chão:9)
+EVENTO andar 127 (24p): MORREU (nível 43, perto de Mímico das Trevas, fazendo luta com Mímico das Trevas, CustomMob Log Foresight ComboStrikeTracker chão:9)
+EVENTO andar 127 (24p): MORREU (nível 43, perto de Mímico das Trevas, fazendo luta com Mímico das Trevas, CustomMob Log Foresight ComboStrikeTracker chão:9)
+EVENTO andar 127 (24p): MORREU (nível 43, perto de Mímico das Trevas, fazendo luta com Mímico das Trevas, CustomMob Log Foresight ComboStrikeTracker chão:9)
+EVENTO andar 127 (24p): bebeu Invisibilidade para fugir de demônio estripador
+EVENTO andar 127 (24p): MORREU (nível 43, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon Log Foresight Invisibility chão:2)
+EVENTO andar 127 (24p): PULOU O ANDAR (morreu 12 vezes aqui (último: demônio estripador)): vai para o próximo
+MAPA andar 127 (37x34) herói em 953
+#####################################
+#####################################
+####........#########################
+####........######.#..###############
+####........######....###############
+####........#.#.....#.###############
+####........#.#..#????###############
+###############.....??###############
+########......####.???###############
+########......####.?..###############
+########....>.#.......###############
+########........##....###############
+########......####?.??###############
+#####.........####?.?....??##########
+#####.############?......??##########
+####..####......##?......??#....#####
+####.#####......##?........#.<..#####
+####.#####......##?.????..?#....#####
+####...###......##?....????#....#####
+######.#######.###........?##########
+######.......#.###.......??........##
+#########....#.###??...............##
+##########.......#......?.?........##
+#########......#############.......##
+#########....#.######????..#.......##
+#####################????.?#@......##
+##############......#????.?##########
+##############..#...#####.##.########
+##############......#####..#.########
+##############......#####..##########
+#########################..##########
+##########################.##########
+#####################################
+#####################################
+JOGADOR andar=127 nome=24p nivel=43 vida=230 turnos=122 mortos=2 dado=1071 tomado=694 mortes=12 itens=2 ouro=532 seg=0
+EVENTO andar 128 (24q): comeu salgado
+EVENTO andar 128 (24q): MORREU (nível 43, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon Log Foresight ComboStrikeTracker chão:1)
+EVENTO andar 128 (24q): MORREU (nível 43, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon Log Foresight ComboStrikeTracker chão:1)
+EVENTO andar 128 (24q): MORREU (nível 43, perto de Desconhecido, fazendo luta com Desconhecido, CustomMob Log Foresight ComboStrikeTracker chão:2)
+EVENTO andar 128 (24q): MORREU (nível 43, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon CustomMob Log Foresight ComboStrikeTracker chão:2)
+EVENTO andar 128 (24q): MORREU (nível 43, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon CustomMob Log Foresight ComboStrikeTracker chão:2)
+EVENTO andar 128 (24q): MORREU (nível 43, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon CustomMob RipperDemon Log Foresight ComboStrikeTracker chão:2)
+EVENTO andar 128 (24q): MORREU (nível 43, perto de Desconhecido, fazendo luta com Desconhecido, CustomMob RipperDemon Log Foresight ComboStrikeTracker chão:2)
+EVENTO andar 128 (24q): comeu ração
+EVENTO andar 128 (24q): MORREU (nível 43, perto de Desconhecido, fazendo luta com Desconhecido, CustomMob RipperDemon Log Foresight ComboStrikeTracker PhysicalEmpower chão:2)
+EVENTO andar 128 (24q): MORREU (nível 43, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon Log Foresight ComboStrikeTracker chão:2)
+EVENTO andar 128 (24q): MORREU (nível 43, perto de Tentáculo, fazendo luta com Tentáculo, CustomMob CustomMob Log Foresight ComboStrikeTracker chão:2)
+EVENTO andar 128 (24q): MORREU (nível 43, perto de Tentáculo, fazendo luta com Tentáculo, CustomMob CustomMob Log Foresight ComboStrikeTracker chão:2)
+EVENTO andar 128 (24q): MORREU (nível 43, perto de Tentáculo, fazendo luta com Tentáculo, CustomMob CustomMob Log Foresight ComboStrikeTracker chão:2)
+EVENTO andar 128 (24q): PULOU O ANDAR (morreu 12 vezes aqui (último: Tentáculo)): vai para o próximo
+MAPA andar 128 (31x56) herói em 601
+###############################
+###############################
+###############################
+###############################
+###############################
+###############################
+###############........########
+###############################
+##########......###......######
+##########......###......######
+##########......###......######
+##########.<....###############
+##########......####.##########
+##########......####.##########
+####################..#########
+###########......####.#########
+###########......####.#########
+###########......####.#########
+###########......####.#########
+###########.@....###..#########
+#############.#################
+##....##..##..######.##########
+##....##.............####....##
+##.....#......#.......###....##
+##.#............#####...#....##
+##.#....#.#.....#####..##....##
+##...##.......#........##....##
+###.###..#....##.....#.##....##
+##...#...##...###.####.##....##
+##..........###################
+#############.#.#.####.########
+#######???..#.#...####.########
+#######????.####?.####.########
+#######????.##########...######
+#######????.#####.######.######
+#######??...###...######.######
+#######???..###.#.######.######
+###############...#############
+################.######...?.###
+#######################?..??###
+################.....##..?..###
+################.....##.....###
+################..>..##..??.###
+################.....##########
+################..........#####
+######################.########
+###############......#.########
+###############......##########
+###############......##########
+###############......##########
+###############......##########
+###############......##########
+###############......##########
+################.....##########
+###############################
+###############################
+JOGADOR andar=128 nome=24q nivel=43 vida=230 turnos=136 mortos=4 dado=1202 tomado=694 mortes=12 itens=3 ouro=532 seg=0
+EVENTO andar 129 (24r): MORREU (nível 43, perto de Olho do Abismo, fazendo luta com Olho do Abismo, AbyssEye Log Foresight ComboStrikeTracker chão:9)
+EVENTO andar 129 (24r): MORREU (nível 43, perto de Olho do Abismo, fazendo luta com Olho do Abismo, AbyssEye Log Foresight ComboStrikeTracker chão:9)
+EVENTO andar 129 (24r): MORREU (nível 43, perto de Olho do Abismo, fazendo luta com Olho do Abismo, AbyssEye Log Foresight ComboStrikeTracker chão:9)
+EVENTO andar 129 (24r): MORREU (nível 43, perto de Olho do Abismo, fazendo luta com Olho do Abismo, AbyssEye Log Foresight ComboStrikeTracker chão:9)
+EVENTO andar 129 (24r): colocou anel da sorte
+EVENTO andar 129 (24r): MORREU (nível 44, perto de Mímico das Trevas, fazendo luta com Mímico das Trevas, CustomMob Log Foresight ComboStrikeTracker chão:2)
+EVENTO andar 129 (24r): MORREU (nível 44, perto de Mímico das Trevas, fazendo luta com Mímico das Trevas, CustomMob RipperDemon Log Foresight ComboStrikeTracker chão:2)
+EVENTO andar 129 (24r): MORREU (nível 44, perto de Mímico das Trevas, fazendo luta com Mímico das Trevas, CustomMob RipperDemon RipperDemon Log Foresight ComboStrikeTracker chão:2)
+EVENTO andar 129 (24r): MORREU (nível 44, perto de Mímico das Trevas, fazendo luta com Mímico das Trevas, CustomMob RipperDemon RipperDemon Log Foresight ComboStrikeTracker chão:2)
+EVENTO andar 129 (24r): MORREU (nível 44, perto de Mímico das Trevas, fazendo luta com Mímico das Trevas, CustomMob RipperDemon RipperDemon Log Foresight ComboStrikeTracker chão:2)
+EVENTO andar 129 (24r): MORREU (nível 44, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon RipperDemon Log Foresight ComboStrikeTracker chão:2)
+EVENTO andar 129 (24r): MORREU (nível 44, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon Log Foresight ComboStrikeTracker chão:2)
+EVENTO andar 129 (24r): MORREU (nível 44, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon Log Foresight ComboStrikeTracker chão:2)
+EVENTO andar 129 (24r): PULOU O ANDAR (morreu 12 vezes aqui (último: demônio estripador)): vai para o próximo
+MAPA andar 129 (32x44) herói em 848
+################################
+################################
+####.......#####################
+####.......#####################
+####.......#####################
+####.......#####################
+####.......#####################
+####.......#.......#############
+############.....>.#############
+#######.#..#.......#############
+#######....######..#############
+########.#.######.....##########
+########.#.######.....##########
+########.#.######.....##########
+########......###...?.##########
+########.####.###.....##########
+#############.##################
+##.......####.######..##########
+##.......#######################
+##.......####.????...???########
+###....?.####.???....???########
+#############.????...???########
+#############....?...???########
+#############...........#..##.##
+######......#......???..#...#.##
+######......#?.....????.#.....##
+######......#...@..????.#....###
+######......#......????.#.....##
+#############.#############..###
+####?????????.#?...??##.###..###
+####?.........#?.#.??##...#..###
+####?.........#......####.#.?###
+####?........?##################
+####??.???????####.....#.....###
+####?....?...?####.....#.....###
+####?........?####...........###
+####?....?...?####.....#...<.###
+####?....?...?##########.....###
+####?....?...?#.......##.....###
+####??????????#.......##########
+###############.......##########
+###############.......##########
+################################
+################################
+JOGADOR andar=129 nome=24r nivel=44 vida=235 turnos=95 mortos=3 dado=1347 tomado=704 mortes=12 itens=2 ouro=532 seg=0
+EVENTO andar 130 (24s): foi ao povoado Emain Ard
+JOGADOR andar=130 nome=24s nivel=44 vida=235 turnos=1 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=532 seg=0
+EVENTO andar 0 (EmainArd): comprou ração de suprimento por 150
+EVENTO andar 0 (EmainArd): comeu ração de suprimento
+EVENTO andar 0 (EmainArd): CUMPRIU missão de Scáthach, the Weapon Master
+EVENTO andar 0 (EmainArd): colocou anel dos elementos
+EVENTO andar 0 (EmainArd): CUMPRIU missão de King Conaire
+EVENTO andar 0 (EmainArd): melhorou florete para +17
+EVENTO andar 0 (EmainArd): voltou do povoado
+JOGADOR andar=0 nome=EmainArd nivel=44 vida=235 turnos=38 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=382 seg=0
+EVENTO andar 130 (24s): voltou para um andar já visitado
+EVENTO andar 130 (24s): melhorou armadura de couro para +17
+EVENTO andar 130 (24s): MORREU (nível 44, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon Log Foresight Resistance ComboStrikeTracker chão:2)
+EVENTO andar 130 (24s): jogou poção da chama líquida em demônio estripador
+EVENTO andar 130 (24s): MORREU (nível 44, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon gás:Fire Log Foresight Resistance ComboStrikeTracker Burning chão:2)
+EVENTO andar 130 (24s): comeu ração
+EVENTO andar 130 (24s): MORREU (nível 44, perto de demônio estripador, fazendo luta com demônio estripador, DemonSpawner RipperDemon Log Foresight Resistance ComboStrikeTracker chão:1)
+EVENTO andar 130 (24s): MORREU (nível 44, perto de demônio estripador, fazendo luta com demônio estripador, DemonSpawner RipperDemon Log Foresight Resistance ComboStrikeTracker chão:1)
+EVENTO andar 130 (24s): MORREU (nível 44, perto de forja demoníaca, fazendo luta com forja demoníaca, DemonSpawner gás:CorrosiveGas Log Foresight Resistance ComboStrikeTracker Corrosion chão:20)
+EVENTO andar 130 (24s): MORREU (nível 44, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon DemonSpawner RipperDemon Log Foresight Resistance ComboStrikeTracker chão:20)
+EVENTO andar 130 (24s): MORREU (nível 44, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon DemonSpawner RipperDemon Log Foresight Resistance ComboStrikeTracker chão:20)
+EVENTO andar 130 (24s): MORREU (nível 44, perto de forja demoníaca, fazendo luta com forja demoníaca, DemonSpawner RipperDemon RipperDemon Log Foresight Resistance ComboStrikeTracker chão:20)
+EVENTO andar 130 (24s): MORREU (nível 44, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon RipperDemon RipperDemon DemonSpawner RipperDemon Log Foresight Resistance ComboStrikeTracker chão:20)
+EVENTO andar 130 (24s): MORREU (nível 44, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon RipperDemon RipperDemon DemonSpawner RipperDemon Log Foresight Resistance ComboStrikeTracker chão:20)
+EVENTO andar 130 (24s): MORREU (nível 44, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon RipperDemon DemonSpawner RipperDemon Log Foresight Resistance ComboStrikeTracker chão:20)
+EVENTO andar 130 (24s): MORREU (nível 44, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon RipperDemon DemonSpawner RipperDemon Log Foresight Resistance ComboStrikeTracker chão:20)
+EVENTO andar 130 (24s): PULOU O ANDAR (morreu 12 vezes aqui (último: demônio estripador)): vai para o próximo
+MAPA andar 130 (45x47) herói em 1737
+#############################################
+#############################################
+######################....###################
+######################....###################
+######################....###################
+######################....###################
+###############??????#....###################
+###############?????.#....###################
+###############???...#....###################
+###############???.#.#....###################
+###############???...#??.????...???##########
+###############?????.#??.???....???##########
+###############?????.#...?....?.???##########
+###############??????#.?........???##########
+###############??????#.???..?...???##########
+######........#?...??#..?..??...???##########
+######........#?.#...#....?????...?##########
+######........#....??#......?????.?#...#...##
+######.>......########..????????...#...#...##
+######........########?.????????...#...#...##
+######........####?????.???????....##########
+######........####?.?????????......#...#...##
+#########.....####..........?..??..#...#...##
+##......#........#...???......???..##########
+##......#........#...??...??.????..#.########
+##......#........##########.....####...######
+##......#........#....#####.....####.#.######
+##......##########.<..#####..?..####...######
+##......##########..?.#####.....####.########
+###....###########....#..##?????####.########
+##################....##.##.....####.########
+########################....???......########
+##################....#####????.#.###########
+##################....#####????.#.###########
+##################....#########.#.###########
+##################....#########...###########
+##################....#########.#############
+#######################.......#.#############
+#######################....@....#############
+#######################.......#.#############
+#######################.......#???????#######
+#######################.......#???????#######
+###############################???????#######
+###############################???????#######
+###############################.......#######
+#############################################
+#############################################
+JOGADOR andar=130 nome=24s nivel=44 vida=235 turnos=127 mortos=6 dado=1592 tomado=724 mortes=12 itens=2 ouro=382 seg=0
+EVENTO andar 131 (24t): foi ao povoado Caer Rhew
+JOGADOR andar=131 nome=24t nivel=44 vida=235 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=382 seg=0
+EVENTO andar 0 (CaerRhew): CUMPRIU missão de Saoirse, the Healer
+EVENTO andar 0 (CaerRhew): voltou do povoado
+JOGADOR andar=0 nome=CaerRhew nivel=44 vida=235 turnos=23 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=382 seg=0
+EVENTO andar 131 (24t): voltou para um andar já visitado
+EVENTO andar 131 (24t): bebeu Poção de Cura com 63/235 contra Tentáculo
+EVENTO andar 131 (24t): bebeu Poção de Cura com 51/235 contra Desconhecido
+EVENTO andar 131 (24t): MORREU (nível 44, perto de Desconhecido, fazendo luta com Desconhecido, CustomMob CustomMob CustomMob Log Foresight Resistance ComboStrikeTracker Healing chão:14)
+EVENTO andar 131 (24t): MORREU (nível 44, perto de Desconhecido, fazendo luta com Desconhecido, CustomMob CustomMob Log Foresight Resistance ComboStrikeTracker Healing chão:14)
+EVENTO andar 131 (24t): MORREU (nível 44, perto de Desconhecido, fazendo luta com Desconhecido, CustomMob CustomMob Log Foresight Resistance ComboStrikeTracker chão:14)
+EVENTO andar 131 (24t): MORREU (nível 44, perto de Desconhecido, fazendo luta com Desconhecido, CustomMob CustomMob Log Foresight Resistance ComboStrikeTracker chão:14)
+EVENTO andar 131 (24t): MORREU (nível 44, perto de Tentáculo, fazendo luta com Tentáculo, CustomMob Log Foresight Resistance ComboStrikeTracker chão:14)
+EVENTO andar 131 (24t): MORREU (nível 44, perto de Tentáculo, fazendo luta com Tentáculo, CustomMob Log Foresight Resistance ComboStrikeTracker chão:14)
+EVENTO andar 131 (24t): MORREU (nível 44, perto de Tentáculo, fazendo luta com Tentáculo, CustomMob Log Foresight Resistance ComboStrikeTracker chão:14)
+EVENTO andar 131 (24t): MORREU (nível 44, perto de Desconhecido, fazendo luta com Desconhecido, CustomMob Log Foresight Resistance ComboStrikeTracker chão:1)
+EVENTO andar 131 (24t): MORREU (nível 44, perto de Desconhecido, fazendo luta com Desconhecido, CustomMob CustomMob Log Foresight Resistance ComboStrikeTracker chão:1)
+EVENTO andar 131 (24t): MORREU (nível 44, perto de Desconhecido, fazendo luta com Desconhecido, CustomMob CustomMob Log Foresight Resistance ComboStrikeTracker ParalysisResist chão:1)
+EVENTO andar 131 (24t): MORREU (nível 44, perto de Pesquisador, fazendo luta com Desconhecido, CustomMob Log Foresight Resistance ComboStrikeTracker chão:1)
+EVENTO andar 131 (24t): MORREU (nível 44, perto de Pesquisador, fazendo luta com Pesquisador, CustomMob Log Foresight Resistance ComboStrikeTracker ParalysisResist chão:1)
+EVENTO andar 131 (24t): PULOU O ANDAR (morreu 12 vezes aqui (último: Pesquisador)): vai para o próximo
+MAPA andar 131 (32x32) herói em 556
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+####<....#..................####
+####.Z...#..................####
+####.....#..................####
+####........................####
+######.###..........#.......####
+######.############.#.......####
+######.####.......#.#####.######
+######............#.....#.######
+######.####.......#####.#.######
+######.####.............#.######
+######.#####@###########.#######
+######...................#######
+######.####..............#######
+######.####......#....#..#######
+######.####..#...........#######
+######....#..............#######
+###########..............#######
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+JOGADOR andar=131 nome=24t nivel=44 vida=235 turnos=121 mortos=4 dado=1469 tomado=998 mortes=12 itens=0 ouro=382 seg=0
+EVENTO andar 132 (24z3): MORREU (nível 44, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon Log Foresight Resistance ComboStrikeTracker chão:1)
+EVENTO andar 132 (24z3): MORREU (nível 44, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon DemonSpawner Log Foresight Resistance ComboStrikeTracker chão:1)
+EVENTO andar 132 (24z3): MORREU (nível 44, perto de forja demoníaca, fazendo luta com forja demoníaca, RipperDemon DemonSpawner RipperDemon Log Foresight Resistance ComboStrikeTracker chão:20)
+EVENTO andar 132 (24z3): MORREU (nível 44, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon DemonSpawner RipperDemon RipperDemon Log Foresight Resistance ComboStrikeTracker chão:20)
+EVENTO andar 132 (24z3): MORREU (nível 44, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon DemonSpawner RipperDemon RipperDemon Log Foresight Resistance ComboStrikeTracker chão:20)
+EVENTO andar 132 (24z3): MORREU (nível 44, perto de forja demoníaca, fazendo luta com forja demoníaca, RipperDemon DemonSpawner RipperDemon RipperDemon Log Foresight Resistance ComboStrikeTracker chão:20)
+EVENTO andar 132 (24z3): MORREU (nível 44, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon DemonSpawner RipperDemon RipperDemon Log Foresight Resistance ComboStrikeTracker chão:20)
+EVENTO andar 132 (24z3): MORREU (nível 44, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon DemonSpawner RipperDemon RipperDemon Log Foresight Resistance ComboStrikeTracker chão:20)
+EVENTO andar 132 (24z3): MORREU (nível 44, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon DemonSpawner RipperDemon RipperDemon Log Foresight Resistance ComboStrikeTracker chão:20)
+EVENTO andar 132 (24z3): MORREU (nível 44, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon DemonSpawner RipperDemon RipperDemon Log Foresight Resistance ComboStrikeTracker chão:20)
+EVENTO andar 132 (24z3): MORREU (nível 44, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon DemonSpawner RipperDemon RipperDemon Log Foresight Resistance ComboStrikeTracker chão:20)
+EVENTO andar 132 (24z3): MORREU (nível 44, perto de forja demoníaca, fazendo luta com demônio estripador, DemonSpawner RipperDemon RipperDemon Log Foresight Resistance ComboStrikeTracker chão:20)
+EVENTO andar 132 (24z3): PULOU O ANDAR (morreu 12 vezes aqui (último: forja demoníaca)): vai para o próximo
+MAPA andar 132 (37x49) herói em 201
+#####################################
+#####################################
+##############....###################
+##############....###################
+##############....###################
+##############..@.###################
+##############....#....#...##########
+######################.#.<.##########
+####################...#...##########
+####################.#.##############
+#############...#......#...???#######
+#############...#.###..#.?????#######
+#############...#.####.#.?????#######
+#############...#.######.?????#######
+#############...#.???..#.....?#######
+#############...#.???..##############
+#############...#.??...#......#######
+#################.??...#......#######
+####################..##......#######
+#############.........##......#######
+#############.........##......#######
+###############.....#.###############
+##############..##....####.##########
+#############......##.####.##########
+#####???????###...########.##########
+#####???????###....?######.##########
+#####??????.#.......#.#....##########
+#####??????.#.#..?#...#..############
+#####?????..#.........#....#.......##
+#####?????.?###..###########.......##
+#####?????.?###..####....###.......##
+###############..####....########..##
+######......###..#####.#####.......##
+######......###..####....###.......##
+######......###..####....############
+######......###..####...#############
+##########..#########################
+######.###......#####################
+######...#......#####################
+######.###.>....#####################
+##########......#####################
+##.......#......#####################
+##.......#......#####################
+##...?...############################
+##?......############################
+##.......############################
+##.......############################
+#####################################
+#####################################
+JOGADOR andar=132 nome=24z3 nivel=44 vida=235 turnos=77 mortos=5 dado=1231 tomado=709 mortes=12 itens=0 ouro=382 seg=0
+EVENTO andar 133 (24z4): melhorou florete para +18
+EVENTO andar 133 (24z4): MORREU (nível 44, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon Log Foresight Resistance ComboStrikeTracker chão:1)
+EVENTO andar 133 (24z4): MORREU (nível 44, perto de Dragão de Fogo, fazendo luta com Dragão de Fogo, CustomMob Scorpio gás:MudPuddle Log Foresight Resistance ComboStrikeTracker chão:29)
+EVENTO andar 133 (24z4): MORREU (nível 44, perto de Dragão de Fogo, fazendo luta com Dragão de Fogo, CustomMob Scorpio Log Foresight Resistance ComboStrikeTracker chão:29)
+EVENTO andar 133 (24z4): MORREU (nível 44, perto de escorpião, fazendo fugir do gás/fogo, Log Foresight Resistance chão:29)
+EVENTO andar 133 (24z4): MORREU (nível 44, perto de escorpião, fazendo luta com escorpião, Scorpio Log Foresight Resistance chão:29)
+EVENTO andar 133 (24z4): MORREU (nível 44, perto de escorpião, fazendo fugir do gás/fogo, Log Foresight Resistance Corrosion chão:29)
+EVENTO andar 133 (24z4): MORREU (nível 44, perto de escorpião, fazendo fugir do gás/fogo, Log Foresight Resistance Corrosion chão:29)
+EVENTO andar 133 (24z4): MORREU (nível 44, perto de escorpião, fazendo luta com escorpião, Scorpio RipperDemon Log Foresight Resistance ComboStrikeTracker chão:29)
+EVENTO andar 133 (24z4): MORREU (nível 44, perto de escorpião, fazendo luta com escorpião, Scorpio RipperDemon Log Foresight Resistance ComboStrikeTracker chão:29)
+EVENTO andar 133 (24z4): MORREU (nível 44, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon Log Foresight Resistance ComboStrikeTracker chão:29)
+EVENTO andar 133 (24z4): MORREU (nível 44, perto de demônio estripador, fazendo explorar, RipperDemon Log Foresight Resistance ComboStrikeTracker chão:2)
+EVENTO andar 133 (24z4): MORREU (nível 44, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon RipperDemon Log Foresight Resistance ComboStrikeTracker chão:2)
+EVENTO andar 133 (24z4): PULOU O ANDAR (morreu 12 vezes aqui (último: demônio estripador)): vai para o próximo
+MAPA andar 133 (35x40) herói em 472
+###################################
+###################################
+###############???????#############
+###############???????#############
+###############???????#############
+###############???....#############
+###....###########.################
+###.....#...######.#....###########
+###.##..###.######.#....###########
+###.....###?.......#.?..###########
+####..#.#########.#################
+#########...#####.#################
+##....###...#######################
+##....###...#....@?????####...#####
+##.<..#######.......???####...#####
+##....#..???#...?....??####...#####
+#######?...?#????.....?#..#...#####
+#######?.#.?#???...??.?#.?#...#####
+#######?...?#??....????#.?#...#####
+#######???..#......??..#..#########
+#######?????#???.......#..?#..#####
+#############???.......############
+#############???.......##......####
+#########################......####
+################.#..........>..####
+##############...#.............####
+##############...#......###########
+##################......###########
+############.....#......###########
+############.....#......###########
+############.....#......#...#######
+############.....##???#############
+############.....##???....#......##
+###################..?....#......##
+###################.......#......##
+###################...#####......##
+###################...#####......##
+############################.....##
+###################################
+###################################
+JOGADOR andar=133 nome=24z4 nivel=44 vida=235 turnos=157 mortos=4 dado=1087 tomado=716 mortes=12 itens=3 ouro=382 seg=0
+EVENTO andar 134 (24z5): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 134 (24z5): mochila (17/41): Greataxe Katana Gauntlet WarScythe WandOfLivingEarth Vampire WandOfCorrosion DriedRose Ankh Ankh Ankh Ankh Stylus Torch Fragments Waterskin VelvetPouch(0) fome=450
+EVENTO andar 134 (24z5): comeu ração
+EVENTO andar 134 (24z5): MORREU (nível 44, perto de Tentáculo, fazendo luta com Tentáculo, CustomMob Log Foresight Resistance Burning ComboStrikeTracker chão:19)
+EVENTO andar 134 (24z5): MORREU (nível 44, perto de Tentáculo, fazendo luta com Tentáculo, CustomMob Log Foresight Resistance ComboStrikeTracker chão:19)
+EVENTO andar 134 (24z5): MORREU (nível 45, perto de ninguém, fazendo fugir do gás/fogo, Devourer gás:Freezing Log Foresight Resistance Chill chão:1)
+EVENTO andar 134 (24z5): leu pergaminho do terror contra Devorador
+EVENTO andar 134 (24z5): MORREU (nível 45, perto de súcubo, fazendo luta com súcubo, Succubus RipperDemon Log Foresight Resistance Chill ComboStrikeTracker chão:1)
+EVENTO andar 134 (24z5): ATAQUE SEM EFEITO contra súcubo (herói 1410, inimigo 1363, ação null, arma florete, fazendo luta com súcubo)
+EVENTO andar 134 (24z5): MORREU (nível 45, perto de súcubo, fazendo esperar, Succubus RipperDemon Log Foresight Resistance ComboStrikeTracker PatientStrikeTracker chão:1)
+EVENTO andar 134 (24z5): MORREU (nível 45, perto de súcubo, fazendo luta com súcubo, Succubus RipperDemon Log Foresight Resistance ComboStrikeTracker Charm chão:1)
+EVENTO andar 134 (24z5): ATAQUE SEM EFEITO contra súcubo (herói 1410, inimigo 1363, ação null, arma florete, fazendo luta com súcubo)
+EVENTO andar 134 (24z5): ATAQUE SEM EFEITO contra súcubo (herói 1410, inimigo 1363, ação null, arma florete, fazendo luta com súcubo)
+EVENTO andar 134 (24z5): MORREU (nível 45, perto de súcubo, fazendo luta com súcubo, Succubus RipperDemon RipperDemon Log Foresight Resistance ComboStrikeTracker PatientStrikeTracker Charm chão:1)
+EVENTO andar 134 (24z5): MORREU (nível 45, perto de súcubo, fazendo luta com súcubo, Succubus RipperDemon RipperDemon Log Foresight Resistance ComboStrikeTracker Charm chão:1)
+EVENTO andar 134 (24z5): MORREU (nível 45, perto de súcubo, fazendo esperar, Succubus RipperDemon RipperDemon Log Foresight Resistance ComboStrikeTracker PatientStrikeTracker chão:1)
+EVENTO andar 134 (24z5): MORREU (nível 45, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon RipperDemon Log Foresight Resistance ComboStrikeTracker chão:1)
+EVENTO andar 134 (24z5): MORREU (nível 45, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon RipperDemon Log Foresight Resistance ComboStrikeTracker chão:1)
+EVENTO andar 134 (24z5): MORREU (nível 45, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon Log Foresight Resistance ComboStrikeTracker chão:1)
+EVENTO andar 134 (24z5): PULOU O ANDAR (morreu 12 vezes aqui (último: demônio estripador)): vai para o próximo
+MAPA andar 134 (46x44) herói em 1410
+##############################################
+##############################################
+#########################.....################
+#########################.....################
+#########################.....################
+###########.......#######?????################
+###########.......#######.....################
+##......###.............#.....################
+##...>..#.#.............######################
+##......#.#########.....#..###################
+##......#################...##################
+#########.....#....#..####..###...#........###
+##.######..#..#....#....#..####.###....?...###
+##.######.###.#....######...#...###........###
+##....###..#..#....################.<......###
+###.#.###..#..#....######...#######........###
+##....######..#????######...########.#########
+##.##......#....#.#.#...#...##.......#??...?##
+#########.##....#.......######?....?.#.....?##
+##.###########..#.#.....#...##..??...#?.....##
+##.....#................###..#.......#?....?##
+##.....#.....#...###.#..###..#?...?..#??...?##
+##.....#.......#...#.#.#####.#########??...?##
+##.....#..?.#...........####.####.############
+##.....#..?...##.#..#...#######...############
+########..?#################..#.#.############
+########.??###########.#####..#...############
+########.??###########.....#..###.############
+####################....####..###.############
+########...#..######.##..###..################
+######...####......#..........@.#...##########
+######.######.....###########.....#...########
+######.######.....##.....####.....##.#########
+#############.....##.....###..##......########
+######.....##.....##.....####.....############
+######.....#########.....###....#..##.########
+######.....#########.....###..........########
+######.....#########.....###.#.###...#########
+######.....#################.....#...#########
+######.....##################.......##########
+######.....#################..##.##...########
+######.....#####################......########
+##############################################
+##############################################
+JOGADOR andar=134 nome=24z5 nivel=45 vida=240 turnos=143 mortos=3 dado=942 tomado=729 mortes=12 itens=1 ouro=382 seg=0
+EVENTO andar 135 (24z6): MORREU (nível 45, perto de Olho do Abismo, fazendo luta com Olho do Abismo, AbyssEye Log Foresight Resistance RockArmor chão:1)
+EVENTO andar 135 (24z6): MORREU (nível 45, perto de Olho do Abismo, fazendo luta com Olho do Abismo, AbyssEye RipperDemon Log Foresight Resistance ComboStrikeTracker chão:1)
+EVENTO andar 135 (24z6): MORREU (nível 45, perto de Olho do Abismo, fazendo luta com Olho do Abismo, AbyssEye RipperDemon Log Foresight Resistance ComboStrikeTracker chão:1)
+EVENTO andar 135 (24z6): MORREU (nível 45, perto de Olho do Abismo, fazendo luta com Olho do Abismo, AbyssEye RipperDemon Log Foresight Resistance ComboStrikeTracker chão:1)
+EVENTO andar 135 (24z6): MORREU (nível 45, perto de Olho do Abismo, fazendo luta com Olho do Abismo, AbyssEye RipperDemon Log Foresight Resistance ComboStrikeTracker chão:1)
+EVENTO andar 135 (24z6): MORREU (nível 45, perto de Olho do Abismo, fazendo luta com Olho do Abismo, AbyssEye RipperDemon Log Foresight Resistance ComboStrikeTracker chão:1)
+EVENTO andar 135 (24z6): MORREU (nível 45, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon Log Foresight Resistance ComboStrikeTracker chão:1)
+EVENTO andar 135 (24z6): MORREU (nível 45, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon Log Foresight Resistance ComboStrikeTracker chão:1)
+EVENTO andar 135 (24z6): MORREU (nível 45, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon Log Foresight Resistance ComboStrikeTracker chão:29)
+EVENTO andar 135 (24z6): MORREU (nível 45, perto de demônio estripador, fazendo luta com demônio estripador, RipperDemon Succubus Log Foresight Resistance ComboStrikeTracker chão:29)
+EVENTO andar 135 (24z6): MORREU (nível 45, perto de súcubo, fazendo luta com súcubo, Succubus Log Foresight Resistance ComboStrikeTracker chão:29)
+EVENTO andar 135 (24z6): MORREU (nível 45, perto de súcubo, fazendo luta com súcubo, Scorpio Succubus RipperDemon Log Foresight Resistance ComboStrikeTracker Charm chão:29)
+EVENTO andar 135 (24z6): PULOU O ANDAR (morreu 12 vezes aqui (último: súcubo)): vai para o próximo
+MAPA andar 135 (40x46) herói em 898
+########################################
+########################################
+##########################...###########
+##########################.<.###########
+##########################...###########
+##########################...###########
+##########################...#..?????###
+#############??#???###########?.?????###
+#############?...??#######.###?....??###
+##############...#?####....#####.#######
+#############?...??####.#.######.#.#.###
+#############??#.??###....#####..#...###
+#############???.??###.########.########
+########################################
+################.#####.#####???......###
+################.#..##.#####??.......###
+################.....#.###.#.....?.??###
+################..##...###.#?....????###
+############......##...#...#?.....???###
+############.###..##...#.#.#.......??###
+############.###..##..##...#......???###
+#########....###..##..##.###.???..???###
+#########.######..@......###.??...?.?###
+#########.######.#..#.######.??.....?###
+################.####.######.???..??.###
+######....#####################?????.###
+######....?......##.....####.##??.....##
+######....?.>....##.....#.....#.......##
+######....?......##..?..###..##??....?##
+######....?......##?....####.###########
+###########......##.....####.###########
+#######...#......###########.###########
+#########.##################.###########
+#########.####.#########################
+#########......##########.....##########
+###########.#############.....##########
+###########.#############.....##########
+##........#.#############.....##########
+##........###############.....##########
+##........###############.....##########
+##....#...##############################
+##........##############################
+##........##############################
+##......?.##############################
+########################################
+########################################
+JOGADOR andar=135 nome=24z6 nivel=45 vida=240 turnos=125 mortos=3 dado=1149 tomado=729 mortes=12 itens=0 ouro=382 seg=0
+EVENTO andar 136 (25): MORREU (nível 45, perto de demônio estripador, fazendo luta com demônio estripador, YogRipper Log Foresight Resistance LockedFloor ComboStrikeTracker chão:14)
+EVENTO andar 136 (25): MORREU (nível 45, perto de demônio estripador, fazendo luta com demônio estripador, YogRipper Log Foresight Resistance LockedFloor ComboStrikeTracker chão:14)
+EVENTO andar 136 (25): MORREU (nível 45, perto de demônio estripador, fazendo luta com demônio estripador, YogRipper Log Foresight Resistance LockedFloor ComboStrikeTracker chão:14)
+EVENTO andar 136 (25): MORREU (nível 45, perto de demônio estripador, fazendo luta com demônio estripador, YogRipper Log Foresight Resistance LockedFloor ComboStrikeTracker chão:14)
+EVENTO andar 136 (25): MORREU (nível 45, perto de Yog-Dzewa, fazendo luta com Yog-Dzewa, YogDzewa YogRipper YogRipper Log Foresight Resistance LockedFloor ComboStrikeTracker chão:1)
+EVENTO andar 136 (25): MORREU (nível 45, perto de Yog-Dzewa, fazendo luta com Yog-Dzewa, YogDzewa YogRipper YogRipper SoiledFist Log Foresight Resistance LockedFloor ComboStrikeTracker chão:1)
+EVENTO andar 136 (25): MORREU (nível 45, perto de Yog-Dzewa, fazendo luta com Yog-Dzewa, YogDzewa YogRipper YogRipper YogRipper SoiledFist Log Foresight Resistance LockedFloor Roots chão:1)
+EVENTO andar 136 (25): MORREU (nível 45, perto de Yog-Dzewa, fazendo luta com Yog-Dzewa, YogDzewa YogRipper YogRipper YogRipper SoiledFist Log Foresight Resistance LockedFloor chão:1)
+EVENTO andar 136 (25): MORREU (nível 45, perto de Yog-Dzewa, fazendo luta com Yog-Dzewa, YogDzewa YogRipper YogRipper YogRipper SoiledFist Log Foresight Resistance LockedFloor chão:1)
+EVENTO andar 136 (25): MORREU (nível 45, perto de Yog-Dzewa, fazendo luta com Yog-Dzewa, YogDzewa YogRipper YogRipper YogRipper SoiledFist Log Foresight Resistance LockedFloor chão:1)
+EVENTO andar 136 (25): MORREU (nível 45, perto de Yog-Dzewa, fazendo luta com Yog-Dzewa, YogDzewa YogRipper YogRipper YogRipper SoiledFist Log Foresight Resistance LockedFloor chão:1)
+EVENTO andar 136 (25): MORREU (nível 45, perto de Yog-Dzewa, fazendo luta com Yog-Dzewa, YogDzewa YogRipper YogRipper YogRipper YogRipper SoiledFist Log Foresight Resistance LockedFloor chão:1)
+EVENTO andar 136 (25): PULOU O ANDAR (morreu 12 vezes aqui (último: Yog-Dzewa)): vai para o próximo
+MAPA andar 136 (32x32) herói em 431
+################################
+################################
+################################
+##############.....#############
+##############.....#############
+#########......#...#############
+##########..............########
+#########.#............#########
+#########...#########........###
+#########.#.#########........###
+####...#..............##.....###
+####.....#.................#.###
+####.......................#####
+#####.....#....@......#....#####
+####...................#.....###
+#####..###..##.....##........###
+####...#....##.....##........###
+####...####..................###
+####..#..##.....##....#....#####
+#########...#.##...........#####
+##########..#..#..#.....#....###
+#########.....#.....##....######
+#########...#.##...#.........###
+#########.....#.......##########
+##############.....#..#.########
+##############.#........########
+###############....#############
+##############...#.#############
+##############...#.#############
+################################
+################################
+################################
+JOGADOR andar=136 nome=25 nivel=45 vida=240 turnos=84 mortos=3 dado=921 tomado=733 mortes=12 itens=0 ouro=382 seg=0
+JOGADOR chegou ao último andar 26
+EVENTO andar 137 (26): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 137 (26): mochila (17/41): Greataxe Katana Gauntlet WarScythe WandOfLivingEarth Vampire WandOfCorrosion DriedRose Ankh Ankh Ankh Ankh Stylus Torch Fragments Waterskin VelvetPouch(0) fome=450
+EVENTO andar 137 (26): comeu ração
+JOGADOR resultado=concluida (chegou ao fim do jogo)
+JOGADOR andar=137 nome=26 nivel=45 vida=240 turnos=39 mortos=0 dado=0 tomado=0 mortes=0 itens=1 ouro=382 seg=0
+JOGADOR fim (chegou ao fim do jogo) DUELIST andar=137 nivel=45 mortes=377 primeira_morte_andar=103 faltou_comida=5 missoes=8/11 gastou=1400 vendeu=0 runa=0 desmontou=0 forjou=0 poderes={} alquimia={} sem_tempo={pegar item=1; luta com súcubo=36; luta com Mímico das Trevas=2; explorar o povoado=1; descer=43; luta com demônio estripador=3; falar com Eithne; the Smith=1} portas=1 sementes=0 erros_do_robo=0 minutos=0 build=florete +18 | armadura de couro +17
+AVISO erros registrados no teste: 45
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:2004 depth:19 trace:
+java.base@17.0.21.1/java.util.zip.Inflater.inflateBytesBytes(Native Method)
+java.base@17.0.21.1/java.util.zip.Inflater.inflate(Inflater.java:378)
+java.base@17.0.21.1/java.util.zip.InflaterInputStream.read(InflaterInputStream.java:152)
+java.base@17.0.21.1/jdk.internal.loader.Resource.getBytes(Resource.java:126)
+java.base@17.0.21.1/jdk.internal.loader.URLClassPath$JarLoader$2.getBytes(URLClassPath.java:895)
+java.base@17.0.21.1/jdk.internal.loader.BuiltinClassLoader.defineClass(BuiltinClassLoader.java:859)
+java.base@17.0.21.1/jdk.internal.loader.BuiltinClassLoader.findClassOnClassPathOrNull(BuiltinClassLoader.java:760)
+java.base@17.0.21.1/jdk.internal.loader.BuiltinClassLoader.loadClassOrNull(BuiltinClassLoader.java:681)
+java.base@17.0.21.1/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:639)
+java.base@17.0.21.1/jdk.internal.loader.ClassLoaders$AppClassLoader.loadClass(ClassLoaders.java:188)
+java.base@17.0.21.1/java.lang.ClassLoader.loadClass(ClassLoader.java:525)
+java.base@17.0.21.1/java.lang.Class.getDeclaredConstructors0(Native Method)
+java.base@17.0.21.1/java.lang.Class.privateGetDeclaredConstructors(Class.java:3375)
+java.base@17.0.21.1/java.lang.Class.getConstructor0(Class.java:3580)
+java.base@17.0.21.1/java.lang.Class.newInstance(Class.java:628)
+app//com.badlogic.gdx.utils.reflect.ClassReflection.newInstance(ClassReflection.java:93)
+app//com.watabou.utils.Reflection.newInstance(Reflection.java:40)
+app//com.qsr.customspd.levels.rooms.special.SpecialRoom.createRoom(SpecialRoom.java:179)
+app//com.qsr.customspd.levels.RegularLevel.initRooms(RegularLevel.java:152)
+app//com.qsr.customspd.levels.RegularLevel.build(RegularLevel.java:108)
+app//com.qsr.customspd.levels.Level.create(Level.java:312)
+app//com.qsr.customspd.Dungeon.newLevel(Dungeon.java:379)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:508)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:2004 depth:19 trace:
+java.base@17.0.21.1/java.io.FileOutputStream.writeBytes(Native Method)
+java.base@17.0.21.1/java.io.FileOutputStream.write(FileOutputStream.java:349)
+java.base@17.0.21.1/sun.nio.cs.StreamEncoder.writeBytes(StreamEncoder.java:234)
+java.base@17.0.21.1/sun.nio.cs.StreamEncoder.implWrite(StreamEncoder.java:304)
+java.base@17.0.21.1/sun.nio.cs.StreamEncoder.implWrite(StreamEncoder.java:282)
+java.base@17.0.21.1/sun.nio.cs.StreamEncoder.write(StreamEncoder.java:132)
+java.base@17.0.21.1/java.io.OutputStreamWriter.write(OutputStreamWriter.java:205)
+java.base@17.0.21.1/java.io.BufferedWriter.flushBuffer(BufferedWriter.java:120)
+java.base@17.0.21.1/java.io.BufferedWriter.write(BufferedWriter.java:233)
+java.base@17.0.21.1/java.io.Writer.write(Writer.java:249)
+app//com.watabou.utils.Bundle.write(Bundle.java:575)
+app//com.watabou.utils.Bundle.write(Bundle.java:565)
+app//com.watabou.utils.FileUtils.bundleToStream(FileUtils.java:217)
+app//com.watabou.utils.FileUtils.bundleToFile(FileUtils.java:203)
+app//com.qsr.customspd.Dungeon.saveLevel(Dungeon.java:651)
+app//com.qsr.customspd.Dungeon.saveAll(Dungeon.java:660)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:501)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:2004 depth:19 trace:
+app//org.json.JSONTokener.nextValue(JSONTokener.java:395)
+app//org.json.JSONObject.<init>(JSONObject.java:216)
+app//org.json.JSONTokener.nextValue(JSONTokener.java:380)
+app//org.json.JSONArray.<init>(JSONArray.java:118)
+app//org.json.JSONTokener.nextValue(JSONTokener.java:383)
+app//org.json.JSONObject.<init>(JSONObject.java:216)
+app//org.json.JSONTokener.nextValue(JSONTokener.java:380)
+app//org.json.JSONObject.<init>(JSONObject.java:216)
+app//org.json.JSONTokener.nextValue(JSONTokener.java:380)
+app//com.watabou.utils.Bundle.read(Bundle.java:522)
+app//com.watabou.utils.FileUtils.bundleFromStream(FileUtils.java:187)
+app//com.watabou.utils.FileUtils.bundleFromFile(FileUtils.java:179)
+app//com.qsr.customspd.Dungeon.loadLevel(Dungeon.java:791)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:506)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:2004 depth:19 trace:
+app//org.json.JSONObject.put(JSONObject.java:1237)
+app//com.watabou.utils.Bundle.put(Bundle.java:323)
+app//com.qsr.customspd.items.Item.storeInBundle(Item.java:558)
+app//com.watabou.utils.Bundle.put(Bundle.java:474)
+app//com.qsr.customspd.items.Heap.storeInBundle(Heap.java:447)
+app//com.watabou.utils.Bundle.put(Bundle.java:474)
+app//com.qsr.customspd.levels.Level.storeInBundle(Level.java:502)
+app//com.qsr.customspd.levels.RegularLevel.storeInBundle(RegularLevel.java:894)
+app//com.watabou.utils.Bundle.put(Bundle.java:374)
+app//com.qsr.customspd.Dungeon.saveLevel(Dungeon.java:649)
+app//com.qsr.customspd.Dungeon.saveAll(Dungeon.java:660)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:501)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:2004 depth:19 trace:
+java.base@17.0.21.1/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)
+java.base@17.0.21.1/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:77)
+java.base@17.0.21.1/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
+java.base@17.0.21.1/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:500)
+java.base@17.0.21.1/java.lang.reflect.ReflectAccess.newInstance(ReflectAccess.java:128)
+java.base@17.0.21.1/jdk.internal.reflect.ReflectionFactory.newInstance(ReflectionFactory.java:347)
+java.base@17.0.21.1/java.lang.Class.newInstance(Class.java:647)
+app//com.badlogic.gdx.utils.reflect.ClassReflection.newInstance(ClassReflection.java:93)
+app//com.watabou.utils.Reflection.newInstance(Reflection.java:40)
+app//com.watabou.utils.Bundle.get(Bundle.java:156)
+app//com.watabou.utils.Bundle.getCollection(Bundle.java:303)
+app//com.qsr.customspd.levels.RegularLevel.restoreFromBundle(RegularLevel.java:903)
+app//com.watabou.utils.Bundle.get(Bundle.java:158)
+app//com.watabou.utils.Bundle.get(Bundle.java:167)
+app//com.qsr.customspd.Dungeon.loadLevel(Dungeon.java:793)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:506)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:2004 depth:19 trace:
+app//com.qsr.customspd.levels.rooms.Room.canConnect(Room.java:209)
+app//com.qsr.customspd.levels.painters.RegularPainter.placeDoors(RegularPainter.java:158)
+app//com.qsr.customspd.levels.painters.RegularPainter.paint(RegularPainter.java:125)
+app//com.qsr.customspd.levels.RegularLevel.build(RegularLevel.java:119)
+app//com.qsr.customspd.levels.Level.create(Level.java:312)
+app//com.qsr.customspd.Dungeon.newLevel(Dungeon.java:379)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:508)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:2004 depth:19 trace:
+app//com.qsr.customspd.levels.Patch.generate(Patch.java:96)
+app//com.qsr.customspd.levels.painters.RegularPainter.paintWater(RegularPainter.java:348)
+app//com.qsr.customspd.levels.painters.RegularPainter.paint(RegularPainter.java:132)
+app//com.qsr.customspd.levels.RegularLevel.build(RegularLevel.java:119)
+app//com.qsr.customspd.levels.Level.create(Level.java:312)
+app//com.qsr.customspd.Dungeon.newLevel(Dungeon.java:379)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:508)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:2004 depth:19 trace:
+java.base@17.0.21.1/java.lang.Class.getDeclaredConstructors0(Native Method)
+java.base@17.0.21.1/java.lang.Class.privateGetDeclaredConstructors(Class.java:3375)
+java.base@17.0.21.1/java.lang.Class.getConstructor0(Class.java:3580)
+java.base@17.0.21.1/java.lang.Class.newInstance(Class.java:628)
+app//com.badlogic.gdx.utils.reflect.ClassReflection.newInstance(ClassReflection.java:93)
+app//com.watabou.utils.Reflection.newInstance(Reflection.java:40)
+app//com.qsr.customspd.levels.rooms.standard.StandardRoom.createRoom(StandardRoom.java:171)
+app//com.qsr.customspd.levels.RegularLevel.initRooms(RegularLevel.java:136)
+app//com.qsr.customspd.levels.RegularLevel.build(RegularLevel.java:108)
+app//com.qsr.customspd.levels.Level.create(Level.java:312)
+app//com.qsr.customspd.Dungeon.newLevel(Dungeon.java:379)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:508)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:2004 depth:0 trace:
+app//com.watabou.utils.Bundle.put(Bundle.java:431)
+app//com.qsr.customspd.levels.Level.storeInBundle(Level.java:498)
+app//com.watabou.utils.Bundle.put(Bundle.java:374)
+app//com.qsr.customspd.Dungeon.saveLevel(Dungeon.java:649)
+app//com.qsr.customspd.Dungeon.saveAll(Dungeon.java:660)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:501)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:2004 depth:20 trace:
+java.base@17.0.21.1/jdk.internal.loader.URLClassPath$JarLoader.findResource(URLClassPath.java:939)
+java.base@17.0.21.1/jdk.internal.loader.URLClassPath.findResource(URLClassPath.java:298)
+java.base@17.0.21.1/jdk.internal.loader.BuiltinClassLoader.findResourceOnClassPath(BuiltinClassLoader.java:537)
+java.base@17.0.21.1/jdk.internal.loader.BuiltinClassLoader.findResource(BuiltinClassLoader.java:355)
+java.base@17.0.21.1/java.lang.ClassLoader.getResource(ClassLoader.java:1408)
+java.base@17.0.21.1/java.lang.Class.getResource(Class.java:2941)
+app//com.badlogic.gdx.files.FileHandle.exists(FileHandle.java:560)
+app//com.qsr.customspd.modding.ModManager.getAssetFileHandle(ModManager.kt:75)
+app//com.qsr.customspd.modding.JsonConfigRetriever.mobFile(JsonConfigRetriever.kt:25)
+app//com.qsr.customspd.modding.JsonConfigRetriever.customMobExists(JsonConfigRetriever.kt:28)
+app//com.qsr.customspd.actors.mobs.Bestiary.resolve(Bestiary.kt:92)
+app//com.qsr.customspd.actors.mobs.Bestiary.getSpawnRotation(Bestiary.kt:42)
+app//com.qsr.customspd.levels.Level.createMob(Level.java:546)
+app//com.qsr.customspd.levels.BossFloor.createMobs(BossFloor.java:292)
+app//com.qsr.customspd.levels.Level.create(Level.java:317)
+app//com.qsr.customspd.Dungeon.newLevel(Dungeon.java:379)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:508)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:2004 depth:21 trace:
+app//com.watabou.utils.Rect.resize(Rect.java:81)
+app//com.qsr.customspd.levels.rooms.Room.setSize(Room.java:114)
+app//com.qsr.customspd.levels.rooms.Room.setSize(Room.java:83)
+app//com.qsr.customspd.levels.builders.FigureEightBuilder.build(FigureEightBuilder.java:151)
+app//com.qsr.customspd.levels.RegularLevel.build(RegularLevel.java:116)
+app//com.qsr.customspd.levels.Level.create(Level.java:312)
+app//com.qsr.customspd.levels.HallsLevel.create(HallsLevel.java:116)
+app//com.qsr.customspd.Dungeon.newLevel(Dungeon.java:379)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:508)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:2004 depth:21 trace:
+java.base@17.0.21.1/java.lang.StringBuilder.toString(StringBuilder.java:453)
+app//org.json.JSONTokener.nextValue(JSONTokener.java:402)
+app//org.json.JSONArray.<init>(JSONArray.java:118)
+app//org.json.JSONTokener.nextValue(JSONTokener.java:383)
+app//org.json.JSONObject.<init>(JSONObject.java:216)
+app//org.json.JSONTokener.nextValue(JSONTokener.java:380)
+app//org.json.JSONObject.<init>(JSONObject.java:216)
+app//org.json.JSONTokener.nextValue(JSONTokener.java:380)
+app//com.watabou.utils.Bundle.read(Bundle.java:522)
+app//com.watabou.utils.FileUtils.bundleFromStream(FileUtils.java:187)
+app//com.watabou.utils.FileUtils.bundleFromFile(FileUtils.java:179)
+app//com.qsr.customspd.Dungeon.loadLevel(Dungeon.java:791)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:506)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:2004 depth:22 trace:
+app//com.qsr.customspd.levels.painters.Painter.fill(Painter.java:56)
+app//com.qsr.customspd.levels.painters.Painter.fill(Painter.java:69)
+app//com.qsr.customspd.levels.rooms.special.PitRoom.paint(PitRoom.java:49)
+app//com.qsr.customspd.levels.painters.RegularPainter.paint(RegularPainter.java:126)
+app//com.qsr.customspd.levels.RegularLevel.build(RegularLevel.java:119)
+app//com.qsr.customspd.levels.Level.create(Level.java:312)
+app//com.qsr.customspd.levels.HallsLevel.create(HallsLevel.java:116)
+app//com.qsr.customspd.Dungeon.newLevel(Dungeon.java:379)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:508)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:2004 depth:22 trace:
+app//org.json.JSONObject.numberToString(JSONObject.java:843)
+app//org.json.JSONObject.writeValue(JSONObject.java:1843)
+app//org.json.JSONArray.write(JSONArray.java:1194)
+app//org.json.JSONObject.writeValue(JSONObject.java:1862)
+app//org.json.JSONObject.write(JSONObject.java:1930)
+app//org.json.JSONObject.writeValue(JSONObject.java:1860)
+app//org.json.JSONObject.write(JSONObject.java:1913)
+app//org.json.JSONObject.toString(JSONObject.java:1684)
+app//org.json.JSONObject.toString(JSONObject.java:1661)
+app//com.watabou.utils.Bundle.write(Bundle.java:575)
+app//com.watabou.utils.Bundle.write(Bundle.java:565)
+app//com.watabou.utils.FileUtils.bundleToStream(FileUtils.java:217)
+app//com.watabou.utils.FileUtils.bundleToFile(FileUtils.java:203)
+app//com.qsr.customspd.Dungeon.saveLevel(Dungeon.java:651)
+app//com.qsr.customspd.Dungeon.saveAll(Dungeon.java:660)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:501)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:2004 depth:23 trace:
+app//org.json.JSONObject.writeValue(JSONObject.java:1831)
+app//org.json.JSONArray.write(JSONArray.java:1194)
+app//org.json.JSONObject.writeValue(JSONObject.java:1862)
+app//org.json.JSONObject.write(JSONObject.java:1930)
+app//org.json.JSONObject.writeValue(JSONObject.java:1860)
+app//org.json.JSONArray.write(JSONArray.java:1194)
+app//org.json.JSONObject.writeValue(JSONObject.java:1862)
+app//org.json.JSONObject.write(JSONObject.java:1930)
+app//org.json.JSONObject.writeValue(JSONObject.java:1860)
+app//org.json.JSONObject.write(JSONObject.java:1930)
+app//org.json.JSONObject.toString(JSONObject.java:1684)
+app//org.json.JSONObject.toString(JSONObject.java:1661)
+app//com.watabou.utils.Bundle.write(Bundle.java:575)
+app//com.watabou.utils.Bundle.write(Bundle.java:565)
+app//com.watabou.utils.FileUtils.bundleToStream(FileUtils.java:217)
+app//com.watabou.utils.FileUtils.bundleToFile(FileUtils.java:203)
+app//com.qsr.customspd.Dungeon.saveGame(Dungeon.java:639)
+app//com.qsr.customspd.Dungeon.saveAll(Dungeon.java:659)
+app//com.qsr.customspd.Dungeon.switchLevel(Dungeon.java:513)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:511)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:2004 depth:24 trace:
+java.base@17.0.21.1/java.io.UnixFileSystem.rename0(Native Method)
+java.base@17.0.21.1/java.io.UnixFileSystem.rename(UnixFileSystem.java:339)
+java.base@17.0.21.1/java.io.File.renameTo(File.java:1463)
+app//com.badlogic.gdx.files.FileHandle.moveTo(FileHandle.java:630)
+app//com.watabou.utils.FileUtils.bundleToFile(FileUtils.java:205)
+app//com.qsr.customspd.Dungeon.saveLevel(Dungeon.java:651)
+app//com.qsr.customspd.Dungeon.saveAll(Dungeon.java:660)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:501)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:2004 depth:24 trace:
+app//com.watabou.utils.Random.chances(Random.java:134)
+app//com.qsr.customspd.items.Generator.random(Generator.java:621)
+app//com.qsr.customspd.levels.Level.create(Level.java:193)
+app//com.qsr.customspd.levels.HallsLevel.create(HallsLevel.java:116)
+app//com.qsr.customspd.Dungeon.newLevel(Dungeon.java:379)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:508)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:2004 depth:24 trace:
+java.base@17.0.21.1/java.util.zip.ZipFile$Source.getEntryPos(ZipFile.java:1833)
+java.base@17.0.21.1/java.util.zip.ZipFile.getEntry(ZipFile.java:339)
+java.base@17.0.21.1/java.util.jar.JarFile.getVersionedEntry(JarFile.java:616)
+java.base@17.0.21.1/java.util.jar.JarFile.getEntry(JarFile.java:512)
+java.base@17.0.21.1/java.util.jar.JarFile.getJarEntry(JarFile.java:473)
+java.base@17.0.21.1/jdk.internal.loader.URLClassPath$JarLoader.getResource(URLClassPath.java:956)
+java.base@17.0.21.1/jdk.internal.loader.URLClassPath$JarLoader.findResource(URLClassPath.java:939)
+java.base@17.0.21.1/jdk.internal.loader.URLClassPath.findResource(URLClassPath.java:298)
+java.base@17.0.21.1/jdk.internal.loader.BuiltinClassLoader.findResourceOnClassPath(BuiltinClassLoader.java:537)
+java.base@17.0.21.1/jdk.internal.loader.BuiltinClassLoader.findResource(BuiltinClassLoader.java:355)
+java.base@17.0.21.1/java.lang.ClassLoader.getResource(ClassLoader.java:1408)
+java.base@17.0.21.1/java.lang.Class.getResource(Class.java:2941)
+app//com.badlogic.gdx.files.FileHandle.exists(FileHandle.java:560)
+app//com.qsr.customspd.modding.JsonConfigRetriever.mobFile(JsonConfigRetriever.kt:25)
+app//com.qsr.customspd.modding.JsonConfigRetriever.customMobExists(JsonConfigRetriever.kt:28)
+app//com.qsr.customspd.actors.mobs.Bestiary.resolve(Bestiary.kt:92)
+app//com.qsr.customspd.actors.mobs.Bestiary.getSpawnRotation(Bestiary.kt:42)
+app//com.qsr.customspd.levels.Level.createMob(Level.java:546)
+app//com.qsr.customspd.levels.BossFloor.createMobs(BossFloor.java:292)
+app//com.qsr.customspd.levels.Level.create(Level.java:317)
+app//com.qsr.customspd.Dungeon.newLevel(Dungeon.java:379)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:508)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:2004 depth:24 trace:
+java.base@17.0.21.1/java.lang.Class.getDeclaredConstructors0(Native Method)
+java.base@17.0.21.1/java.lang.Class.privateGetDeclaredConstructors(Class.java:3375)
+java.base@17.0.21.1/java.lang.Class.getConstructor0(Class.java:3580)
+java.base@17.0.21.1/java.lang.Class.newInstance(Class.java:628)
+app//com.badlogic.gdx.utils.reflect.ClassReflection.newInstance(ClassReflection.java:93)
+app//com.watabou.utils.Reflection.newInstance(Reflection.java:40)
+app//com.qsr.customspd.items.Generator.random(Generator.java:633)
+app//com.qsr.customspd.items.Generator.random(Generator.java:595)
+app//com.qsr.customspd.levels.rooms.standard.GrassyGraveRoom.paint(GrassyGraveRoom.java:67)
+app//com.qsr.customspd.levels.painters.RegularPainter.paint(RegularPainter.java:126)
+app//com.qsr.customspd.levels.RegularLevel.build(RegularLevel.java:119)
+app//com.qsr.customspd.levels.Level.create(Level.java:312)
+app//com.qsr.customspd.levels.HallsLevel.create(HallsLevel.java:116)
+app//com.qsr.customspd.Dungeon.newLevel(Dungeon.java:379)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:508)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:2004 depth:24 trace:
+java.base@17.0.21.1/java.util.HashMap$HashIterator.nextNode(HashMap.java:1601)
+java.base@17.0.21.1/java.util.HashMap$KeyIterator.next(HashMap.java:1620)
+app//org.json.JSONObject.write(JSONObject.java:1917)
+app//org.json.JSONObject.writeValue(JSONObject.java:1860)
+app//org.json.JSONArray.write(JSONArray.java:1194)
+app//org.json.JSONObject.writeValue(JSONObject.java:1862)
+app//org.json.JSONObject.write(JSONObject.java:1930)
+app//org.json.JSONObject.writeValue(JSONObject.java:1860)
+app//org.json.JSONObject.write(JSONObject.java:1913)
+app//org.json.JSONObject.toString(JSONObject.java:1684)
+app//org.json.JSONObject.toString(JSONObject.java:1661)
+app//com.watabou.utils.Bundle.write(Bundle.java:575)
+app//com.watabou.utils.Bundle.write(Bundle.java:565)
+app//com.watabou.utils.FileUtils.bundleToStream(FileUtils.java:217)
+app//com.watabou.utils.FileUtils.bundleToFile(FileUtils.java:203)
+app//com.qsr.customspd.Dungeon.saveLevel(Dungeon.java:651)
+app//com.qsr.customspd.Dungeon.saveAll(Dungeon.java:660)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:501)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:2004 depth:0 trace:
+java.base@17.0.21.1/java.lang.String.lastIndexOf(String.java:2489)
+java.base@17.0.21.1/java.lang.String.lastIndexOf(String.java:2451)
+java.base@17.0.21.1/java.io.File.getParent(File.java:475)
+java.base@17.0.21.1/java.io.File.getParentFile(File.java:501)
+app//com.badlogic.gdx.backends.lwjgl3.Lwjgl3FileHandle.parent(Lwjgl3FileHandle.java:47)
+app//com.badlogic.gdx.files.FileHandle.write(FileHandle.java:299)
+app//com.watabou.utils.FileUtils.bundleToFile(FileUtils.java:203)
+app//com.qsr.customspd.Dungeon.saveLevel(Dungeon.java:651)
+app//com.qsr.customspd.Dungeon.saveAll(Dungeon.java:660)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:501)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:2004 depth:0 trace:
+app//com.watabou.utils.Bundle.put(Bundle.java:323)
+app//com.qsr.customspd.items.Item.storeInBundle(Item.java:558)
+app//com.watabou.utils.Bundle.put(Bundle.java:474)
+app//com.qsr.customspd.james.Merchant.storeInBundle(Merchant.java:197)
+app//com.watabou.utils.Bundle.put(Bundle.java:474)
+app//com.qsr.customspd.levels.Level.storeInBundle(Level.java:507)
+app//com.watabou.utils.Bundle.put(Bundle.java:374)
+app//com.qsr.customspd.Dungeon.saveLevel(Dungeon.java:649)
+app//com.qsr.customspd.Dungeon.saveAll(Dungeon.java:660)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:501)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:2004 depth:24 trace:
+app//com.qsr.customspd.levels.painters.RegularPainter.paintWater(RegularPainter.java:352)
+app//com.qsr.customspd.levels.painters.RegularPainter.paint(RegularPainter.java:132)
+app//com.qsr.customspd.levels.RegularLevel.build(RegularLevel.java:119)
+app//com.qsr.customspd.levels.Level.create(Level.java:312)
+app//com.qsr.customspd.levels.HallsLevel.create(HallsLevel.java:116)
+app//com.qsr.customspd.Dungeon.newLevel(Dungeon.java:379)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:508)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:2004 depth:24 trace:
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:2004 depth:24 trace:
+app//com.qsr.customspd.levels.BossFloor.build(BossFloor.java:155)
+app//com.qsr.customspd.levels.Level.create(Level.java:312)
+app//com.qsr.customspd.Dungeon.newLevel(Dungeon.java:379)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:508)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:2004 depth:24 trace:
+java.base@17.0.21.1/java.lang.ClassLoader.defineClass1(Native Method)
+java.base@17.0.21.1/java.lang.ClassLoader.defineClass(ClassLoader.java:1017)
+java.base@17.0.21.1/java.security.SecureClassLoader.defineClass(SecureClassLoader.java:150)
+java.base@17.0.21.1/jdk.internal.loader.BuiltinClassLoader.defineClass(BuiltinClassLoader.java:862)
+java.base@17.0.21.1/jdk.internal.loader.BuiltinClassLoader.findClassOnClassPathOrNull(BuiltinClassLoader.java:760)
+java.base@17.0.21.1/jdk.internal.loader.BuiltinClassLoader.loadClassOrNull(BuiltinClassLoader.java:681)
+java.base@17.0.21.1/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:639)
+java.base@17.0.21.1/jdk.internal.loader.ClassLoaders$AppClassLoader.loadClass(ClassLoaders.java:188)
+java.base@17.0.21.1/java.lang.ClassLoader.loadClass(ClassLoader.java:525)
+java.base@17.0.21.1/java.lang.Class.forName0(Native Method)
+java.base@17.0.21.1/java.lang.Class.forName(Class.java:377)
+app//com.badlogic.gdx.utils.reflect.ClassReflection.forName(ClassReflection.java:28)
+app//com.watabou.utils.Reflection.forName(Reflection.java:53)
+app//com.qsr.customspd.Dungeon.newLevel(Dungeon.java:374)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:508)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:2004 depth:24 trace:
+java.base@17.0.21.1/java.io.FileOutputStream.writeBytes(Native Method)
+java.base@17.0.21.1/java.io.FileOutputStream.write(FileOutputStream.java:349)
+java.base@17.0.21.1/sun.nio.cs.StreamEncoder.writeBytes(StreamEncoder.java:234)
+java.base@17.0.21.1/sun.nio.cs.StreamEncoder.implWrite(StreamEncoder.java:304)
+java.base@17.0.21.1/sun.nio.cs.StreamEncoder.implWrite(StreamEncoder.java:282)
+java.base@17.0.21.1/sun.nio.cs.StreamEncoder.write(StreamEncoder.java:132)
+java.base@17.0.21.1/java.io.OutputStreamWriter.write(OutputStreamWriter.java:205)
+java.base@17.0.21.1/java.io.BufferedWriter.flushBuffer(BufferedWriter.java:120)
+java.base@17.0.21.1/java.io.BufferedWriter.write(BufferedWriter.java:233)
+java.base@17.0.21.1/java.io.Writer.write(Writer.java:249)
+app//com.watabou.utils.Bundle.write(Bundle.java:575)
+app//com.watabou.utils.Bundle.write(Bundle.java:565)
+app//com.watabou.utils.FileUtils.bundleToStream(FileUtils.java:217)
+app//com.watabou.utils.FileUtils.bundleToFile(FileUtils.java:203)
+app//com.qsr.customspd.Dungeon.saveLevel(Dungeon.java:651)
+app//com.qsr.customspd.Dungeon.saveAll(Dungeon.java:660)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:501)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:2004 depth:24 trace:
+java.base@17.0.21.1/java.io.UnixFileSystem.getBooleanAttributes0(Native Method)
+java.base@17.0.21.1/java.io.UnixFileSystem.hasBooleanAttributes(UnixFileSystem.java:274)
+java.base@17.0.21.1/java.io.File.exists(File.java:834)
+app//com.badlogic.gdx.files.FileHandle.exists(FileHandle.java:562)
+app//com.watabou.utils.FileUtils.bundleToFile(FileUtils.java:201)
+app//com.qsr.customspd.Dungeon.saveLevel(Dungeon.java:651)
+app//com.qsr.customspd.Dungeon.saveAll(Dungeon.java:660)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:501)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:2004 depth:24 trace:
+app//org.json.JSONObject.writeValue(JSONObject.java:1831)
+app//org.json.JSONArray.write(JSONArray.java:1194)
+app//org.json.JSONObject.writeValue(JSONObject.java:1862)
+app//org.json.JSONObject.write(JSONObject.java:1930)
+app//org.json.JSONObject.writeValue(JSONObject.java:1860)
+app//org.json.JSONObject.write(JSONObject.java:1913)
+app//org.json.JSONObject.toString(JSONObject.java:1684)
+app//org.json.JSONObject.toString(JSONObject.java:1661)
+app//com.watabou.utils.Bundle.write(Bundle.java:575)
+app//com.watabou.utils.Bundle.write(Bundle.java:565)
+app//com.watabou.utils.FileUtils.bundleToStream(FileUtils.java:217)
+app//com.watabou.utils.FileUtils.bundleToFile(FileUtils.java:203)
+app//com.qsr.customspd.Dungeon.saveLevel(Dungeon.java:651)
+app//com.qsr.customspd.Dungeon.saveAll(Dungeon.java:660)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:501)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:2004 depth:0 trace:
+java.base@17.0.21.1/java.io.UnixFileSystem.getBooleanAttributes0(Native Method)
+java.base@17.0.21.1/java.io.UnixFileSystem.hasBooleanAttributes(UnixFileSystem.java:274)
+java.base@17.0.21.1/java.io.File.exists(File.java:834)
+app//com.badlogic.gdx.files.FileHandle.exists(FileHandle.java:562)
+app//com.watabou.utils.FileUtils.bundleToFile(FileUtils.java:201)
+app//com.qsr.customspd.Dungeon.saveLevel(Dungeon.java:651)
+app//com.qsr.customspd.Dungeon.saveAll(Dungeon.java:660)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:501)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+FIM
