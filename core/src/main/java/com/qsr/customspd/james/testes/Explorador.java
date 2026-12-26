@@ -512,6 +512,7 @@ public class Explorador {
 		if (target == null) { target = frontier(hero); lastDoing = "explorar"; }
 		if (target == null) {
 			int exit = dmArena(hero);
+			if (exit < 0) exit = kingArena();
 			if (exit < 0) exit = exitCell();
 			if (exit < 0) exit = arenaDoor(hero);
 			// chefe fora da vista (atrás de coluna, voando): no meio da luta a escada não existe, então vai atrás dele
@@ -546,6 +547,11 @@ public class Explorador {
 		// porta trancada: aciona as placas que a abrem
 		if (f.map[door] == com.qsr.customspd.levels.Terrain.LOCKED_DOOR) {
 			for (com.qsr.customspd.james.boss.Props.Prop p : f.props(com.qsr.customspd.james.boss.Props.Plate.class)) if (!p.on) return p.pos;
+			// chave ou engrenagem que ele largou porque alguém estava no caminho: sem ela a porta não abre
+			for (com.qsr.customspd.items.Heap h : f.heaps.valueList()) {
+				if (h.peek() instanceof com.qsr.customspd.james.boss.ArenaStuff.Gear || h.peek() instanceof com.qsr.customspd.items.keys.IronKey) return h.pos;
+			}
+			if (com.qsr.customspd.journal.Notes.keyCount(new com.qsr.customspd.items.keys.IronKey(Dungeon.levelName)) > 0) return door;
 			return -1;
 		}
 		// já está na porta: o jogo perguntou se paga o pedágio e o robô fechou a janela; escolhe lutar
@@ -607,6 +613,15 @@ public class Explorador {
 		lastDoing = "desviar do golpe";
 		if (hero.handle(best)) hero.next(); else return false;
 		return true;
+	}
+
+	/** a luta do Rei dos Anões começa quando o herói entra no salão do trono; antes disso a porta de cima está trancada */
+	private static int kingArena() {
+		if (!(Dungeon.level instanceof com.qsr.customspd.levels.CityBossLevel) || Dungeon.level.locked) return -1;
+		for (int t : Dungeon.level.map) {
+			if (t == com.qsr.customspd.levels.Terrain.LOCKED_DOOR) return com.qsr.customspd.levels.CityBossLevel.throne + 3 * Dungeon.level.width();
+		}
+		return -1;
 	}
 
 	/** arena do DM-300 antes da luta: ele só aparece quando o herói chega perto de uma torre */
@@ -1527,6 +1542,8 @@ public class Explorador {
 		int bestD = Integer.MAX_VALUE;
 		for (Mob m : new java.util.ArrayList<>(Dungeon.level.mobs)) { // cópia: a thread dos atores mexe na lista ao mesmo tempo
 			if (m.alignment != Char.Alignment.ENEMY || !m.isAlive() || m.invisible > 0) continue;
+			// no trono ele não sente dano: a luta é com os súditos
+			if (m instanceof com.qsr.customspd.actors.mobs.DwarfKing && m.isInvulnerable(hero.getClass())) continue;
 			if (badMobs.contains(m.id()) && Dungeon.level.distance(hero.pos, m.pos) > 1) continue;
 			if (hero.fieldOfView == null || m.pos < 0 || m.pos >= hero.fieldOfView.length || !hero.fieldOfView[m.pos]) continue;
 			int d = Dungeon.level.distance(hero.pos, m.pos);

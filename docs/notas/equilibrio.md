@@ -202,3 +202,17 @@
 ## Junção dos três trechos (26/12, branch claude/project-thread-74nl7o, esperando o teste do jogo inteiro e o ok do James)
 - A branch tem os três ajustes, o conserto da queda nos andares de mini chefe, o conserto da animação e o robô rápido.
 - Medir um trecho aqui: `bash tools/jogar_lote.sh SAIDA 101-137 todas "7 8 9"`. James pediu o teste do jogo inteiro dividido em várias conversas.
+
+## Conferência do 79 ao 105 com os três trechos juntos (26/12, branch claude/project-thread-4u8iwn, sem publicar)
+- 33 partidas (sementes 7, 8 e 9), todas terminaram, nenhuma travou. Mortes por andar: 3,9 (79 a 84 4,2; 85 a 90 4,2; 91 a 95 3,9; 96 a 100
+  3,2; 101 a 105 3,6). A passagem do 100 para o 101 não tem degrau (2,2 e 3,2). Medido com o robô antigo, que recomeçava o andar em
+  desvantagem: refazer com o robô junto.
+- **Rei dos Anões (105) era impossível**: as levas de súditos esperavam o escudo cair a 200 e 100, números do Shattered para 300 de vida. Aqui ele
+  tem 755, o escudo parava em 507 e a luta não acabava, com a sala trancada. `DwarfKing.java`: levas em 2/3 e 1/3 da vida, fase final em 1/6 e
+  dano por súdito arredondado para cima. Com 300 (ou 450 no desafio) fica igual ao Shattered. O robô foi de 0 vitórias em 23 lutas para 14 em 21.
+  Metade das partidas tem a Máquina de Guerra no lugar dele.
+- **Duelista**: 10 mortes por andar em 8 mapas; o Ladino, 4,7. Testes numa cópia: sem a habilidade do florete, igual; com uma segunda arma tão melhorada quanto a
+  primeira, 7,5; com +2% ou +3% de dano por nível (o que Guerreiro e Ladino têm no `ClassEdge.percentPerLevel` e ela não), 6,1. O Ladino sem
+  o bônus dele vai de 4,7 para 10,2. Ou seja: ela é fraca por falta do bônus, não só mal jogada. Nada mudou nela; repetir com o robô junto e
+  perguntar ao James. A régua do nível 30 (`Duelo.java`) usa a habilidade com a carga cheia, por isso ela parecia igual às outras.
+- O robô agora entra no salão do Rei, luta com os súditos enquanto ele está no trono e volta para pegar a engrenagem da Máquina de Guerra.
