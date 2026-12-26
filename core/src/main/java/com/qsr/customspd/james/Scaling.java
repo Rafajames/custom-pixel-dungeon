@@ -40,11 +40,10 @@ public class Scaling {
 	 * Antes do primeiro ponto vale 1; depois do último vale o último. Vale para golpe, magia e chefes.
 	 */
 	private static final float[][] EASE = {
-		{52, 1.0f, 1.0f},
-		{54, 0.96f, 0.92f},
-		{70, 0.91f, 0.82f},
-		{71, 0.9f, 0.8f},
-		{78, 0.9f, 0.8f},
+		{53, 1.0f, 1.0f},
+		{54, 0.96f, 0.9f},
+		{60, 1.0f, 1.0f},
+		{78, 1.0f, 1.0f},
 		{79, 0.83f, 0.66f},
 		{84, 0.83f, 0.66f},
 		{85, 0.76f, 0.54f},

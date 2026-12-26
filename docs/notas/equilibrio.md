@@ -275,3 +275,23 @@
 - **Yog (136)** é o pico: 6,5 mortes, e o robô vence 17 de 33.
 - Por personagem: Invocador 0,1, Caçadora 2,9, Espectral 3,1, Mago 4,1, Guerreiro 4,3, Lutador 4,4, Ladino 6,2, Besteiro 6,8, Clérigo 7,0, Druida 7,4,
   Duelista 10,2. São 3 partidas de cada; Invocador (fácil) e Duelista (difícil) destoam em todas as medições.
+
+## Teste final do andar 53 ao 78, com os três trechos juntos (26/12, commit 7411d1095)
+- 66 partidas do robô rápido (11 personagens, sementes 7 a 12): todas até o fim, sem queda nem trava.
+- Mortes por andar, sem chefes: 3,1 (meta 3). Do 53 ao 70, 3,2; do 71 ao 77, 2,7. Sem salto do 70 (2,4) para o 71 (2,5).
+- Zero XP: 0 de 1.482 andares com 5+ mortos. Nível 24 no começo e 35 no fim.
+- (robô antigo) Destoam: Duelista 6,7 (chefes 8,4); Invocador 0,2; Espectral 0,4; Lutador 1,3. Os outros, de 2,8 a 4,4.
+- O salto maior é do 53 (1,0) para o 54 (5,3), e depois assenta perto de 4.
+- "waited more than 10 seconds on levelgen" no log é do robô rápido: o relógio dele corre mais que o tempo real.
+
+## Andar 53 ao 78 de novo, com o robô corrigido (26/12, esperando o ok do James)
+- Os números acima, do robô antigo, exageravam. Com o corrigido (33 partidas por linha, sem chefes, mortes por andar):
+  com o alívio antigo 1,3; sem alívio nenhum (a regra publicada) 1,9; com a tabela nova 1,8, em mapas novos.
+- **O alívio saiu**: era preciso só pela conta do robô antigo. Ficou só uma entrada mais suave: {53, 1, 1}, {54, .96, .90}, {60, 1, 1},
+  {78, 1, 1}. O 79 em diante é do outro trecho, e o pulo da tabela do 78 (1) para o 79 (.83 e .66) precisa ser revisto com ele.
+- A meta 3 foi pensada na conta do robô antigo. Para chegar a 3 com o corrigido seria preciso endurecer além do jogo publicado; não foi feito.
+- Vindo a pé do 48 (33 partidas, sem alívio): 48 a 53 perto de 0,7; 54 a 57 perto de 2,1; 60 em 0,7. O salto está no 54, onde as cavernas
+  começam de verdade (o 53 é 0,5). Com a entrada suave o 54 ao 57 deu 2,4 em outros mapas: o efeito não aparece no meio da sorte.
+- Destoam: Duelista 3,3; Invocador 0,3; Lutador 0,9; Espectral 0,9. Os outros, de 1,6 a 2,5.
+- **Trava rara, sem causa achada**: o jogo parou 2 vezes na mesma partida do Besteiro (61 contra o Gnoll Bruto, 68 contra o Capataz), com o turno
+  do herói sem terminar. Não voltou em 24 partidas dele. O robô agora anota o que ficou no ar (`flying()`), para a próxima vez.

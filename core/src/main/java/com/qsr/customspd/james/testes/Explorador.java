@@ -200,6 +200,17 @@ public class Explorador {
 		event(what);
 	}
 
+	/** o que ainda está no ar ou em movimento na cena (tiro que não chegou, animação que não acabou) */
+	private static String flying() {
+		StringBuilder b = new StringBuilder();
+		if (Dungeon.hero.sprite == null || Dungeon.hero.sprite.parent == null) return "sem cena";
+		for (Gizmo g : Dungeon.hero.sprite.parent.snapshot()) {
+			if (g != null && g.exists && (g instanceof com.qsr.customspd.sprites.MissileSprite || g instanceof com.watabou.noosa.tweeners.Tweener))
+				b.append(g.getClass().getSimpleName()).append(g.active ? " " : "(inativo) ");
+		}
+		return b.toString();
+	}
+
 	/** onde cada linha de execução do jogo está parada */
 	private static String threads() {
 		StringBuilder b = new StringBuilder();
@@ -399,7 +410,8 @@ public class Explorador {
 			StringBuilder w = new StringBuilder();
 			for (Gizmo g : Game.scene().snapshot()) if (g instanceof Window) w.append(g.getClass().getSimpleName()).append(' ');
 			String what = (myTurn ? "ROBÔ SEM AÇÃO (" : "JOGO PAROU (") + "pronto=" + hero.ready + " ação=" + hero.curAction + " paralisado=" + hero.paralysed
-					+ " movendo=" + (hero.sprite != null && hero.sprite.isMoving) + " efeitos=" + b + " janelas=" + w + ")";
+					+ " movendo=" + (hero.sprite != null && hero.sprite.isMoving) + " efeitos=" + b + " janelas=" + w + ")"
+					+ (myTurn ? "" : " parado em" + threads() + " sprites=" + flying());
 			if (myTurn) event(what); else hang(what);
 			stuck(myTurn ? "o robô ficou sem ação" : "o jogo parou");
 			return;
