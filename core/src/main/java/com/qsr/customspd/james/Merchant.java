@@ -129,7 +129,7 @@ public class Merchant extends NPC {
 			item.cursed = false;
 			Rarity.plain(item);
 			for (int i = 0; i < plus; i++) item.upgrade();
-			if (tier >= 2 && item instanceof Staves.Base) item.rarity = tier;
+			if (tier >= 2 && item instanceof Staves.Base) item.rarity = item.giftRarity = tier;
 			item.identify(false);
 			stock.add(item);
 		}

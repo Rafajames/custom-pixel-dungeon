@@ -468,7 +468,8 @@ public abstract class Wand extends Item {
 	
 	@Override
 	public Item random() {
-		rarity = com.qsr.customspd.james.Rarity.roll();
+		//o grau de nascença conta como presente: não rende fragmentos na Bancada
+		rarity = giftRarity = com.qsr.customspd.james.Rarity.roll();
 		curCharges += rarity;
 
 		//+0: 66.67% (2/3)

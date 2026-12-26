@@ -4,7 +4,7 @@
 
 - Armas e armaduras achadas nos andares às vezes já nascem raras, épicas ou, bem de vez em quando, lendárias. A chance é pequena no começo e cresce até o andar 100.
 - O grau vem escondido, como nas varinhas: aparece com o uso, com um Pergaminho de Identificação ou com o avaliador.
-- Esse grau de nascença não rende fragmentos a mais na Bancada.
+- Esse grau de nascença não rende fragmentos a mais na Bancada. **Isso muda também as varinhas:** até agora, uma varinha achada já rara ou acima rendia fragmentos pelo grau. Agora só volta metade do que você pagou na Forja.
 - O Pergaminho de Transmutação agora mantém o grau da arma.
 
 ## Alquimista na vila

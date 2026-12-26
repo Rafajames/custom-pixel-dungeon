@@ -133,6 +133,20 @@ public class BenchShow {
 		check("born grades, floors up to 10 " + java.util.Arrays.toString(low) + ", deeper " + java.util.Arrays.toString(high),
 				low[0] > 340 && low[1] > 0 && high[1] > 400 && high[2] > 120 && high[3] > 10);
 		check("born grade: same seed " + same + ", gift " + gift + ", hidden " + hidden + ", no extra fragments " + bench, same && gift && hidden && bench);
+		boolean wands = true;
+		int graded = 0;
+		for (int i = 0; i < 200; i++) {
+			Item wand = new WandOfFireblast().random();
+			if (wand.rarity > 0) graded++;
+			wand.level(0);
+			wands &= SalvageBench.value(wand) == SalvageBench.value(new WandOfFireblast());
+			if (wand.rarity == 0 && Forja.spent(wand) != 0) wands = false;
+			if (wand.rarity == 1) { //só o que for pago na Forja volta
+				wand.rarity = 2;
+				wands &= Forja.spent(wand) == 80;
+			}
+		}
+		check("found wands give no fragments for the grade (" + graded + " of 200 graded)", wands && graded > 40);
 		//a espada rara e a comum têm de parecer iguais até revelar
 		Longsword rare = add(new Longsword()), common = add(new Longsword());
 		rare.rarity = rare.giftRarity = 2;
