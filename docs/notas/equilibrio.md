@@ -430,5 +430,5 @@
 - Total por personagem (53 ao 78, 79 ao 105): Clérigo 2,7 e 2,1; Ladino 2,7 e 1,5; Guerreiro 2,0 e 1,4; Mago 1,8 e 1,2; Duelista 1,7 e 1,6.
   A Caçadora deu 3,0 e 2,6, mas não vale: o robô não melhorava o arco dela. Fica fora da tabela e será refeita pela conversa do 79 ao 105.
 - **A partida curta não serve**: começando no 53 com o herói montado (sementes 51 a 54, os mesmos cinco), deu 7,0 e 3,8 contra 2,0 e 1,7. O 53 ao 78
-  tinha sido acertado com partidas desde o 28, em que o herói já juntava coisas por 25 andares: exagera menos, perto de 25% nos andares comuns.
+  tinha sido acertado com partidas desde o 28, em que o herói já juntava coisas por 25 andares: exagera menos, perto de um terço nos andares sem chefe (3,1 contra 2,3).
 - Limite: em 11% dos andares o robô ficou parado ou não achou o caminho e pulou para o próximo, o que esconde algumas mortes.
