@@ -1292,6 +1292,7 @@ public class Explorador {
 		floor = Dungeon.levelName;
 		floorNumber = Floors.number(floor);
 		if (floorNumber > 0 && floorNumber <= deepest) event("voltou para um andar já visitado");
+		else if (com.qsr.customspd.james.HardFloors.here()) event("ANDAR PUXADO");
 		deepest = Math.max(deepest, floorNumber);
 		kills0 = Statistics.enemiesSlain;
 		xp0 = totalXp(Dungeon.hero);
