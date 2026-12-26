@@ -1,0 +1,504 @@
+JOGADOR inicio CLERIC limite 60 min, runa: não tem
+EVENTO andar 0 (null): subclasse PRIEST
+EVENTO andar 0 (null): começa no andar 50 no nível 23
+EVENTO andar 50 (9s): foi ao povoado Carn Dubh
+JOGADOR andar=50 nome=9s nivel=23 vida=130 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=0
+EVENTO andar 0 (CarnDubh): aceitou missão de Brother Fergus (Você tem 0 de 1.)
+EVENTO andar 0 (CarnDubh): aceitou missão de Morag, the Gravedigger (Inimigos derrotados: 0 de 25.)
+EVENTO andar 0 (CarnDubh): voltou do povoado
+JOGADOR andar=0 nome=CarnDubh nivel=23 vida=130 turnos=32 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=0
+EVENTO andar 50 (9s): voltou para um andar já visitado
+EVENTO andar 50 (9s): MORREU (nível 23, perto de ladrão louco, fazendo luta com ladrão louco, CustomMob Thief TomeRecharge Log chão:1)
+EVENTO andar 50 (9s): MORREU (nível 23, perto de ladrão louco, fazendo luta com ladrão louco, Thief TomeRecharge Log chão:1)
+EVENTO andar 50 (9s): MORREU (nível 23, perto de ladrão louco, fazendo luta com ladrão louco, Thief TomeRecharge Log chão:29)
+EVENTO andar 50 (9s): MORREU (nível 23, perto de ladrão louco, fazendo luta com ladrão louco, Thief TomeRecharge Log chão:1)
+EVENTO andar 50 (9s): ABRIU porta trancada
+EVENTO andar 50 (9s): jogou poção gélida em Brigão
+EVENTO andar 50 (9s): bebeu Poção de Cura com 38/130 contra Cópia de Sombra do Tengu
+EVENTO andar 50 (9s): comeu ração
+EVENTO andar 50 (9s): bebeu Poção de Cura com 41/130 contra Cópia de Sombra do Tengu
+JOGADOR andar=50 nome=9s nivel=23 vida=130 turnos=315 mortos=15 dado=831 tomado=730 mortes=4 itens=9 ouro=330 seg=8
+EVENTO andar 51 (9z1): bebeu Poção de Cura com 38/130 contra Brigão
+EVENTO andar 51 (9z1): MORREU (nível 23, perto de ladrão louco, fazendo luta com ladrão louco, Thief TomeRecharge Log SatiatedSpellsTracker chão:14)
+EVENTO andar 51 (9z1): comeu ração
+JOGADOR andar=51 nome=9z1 nivel=24 vida=135 turnos=441 mortos=14 dado=922 tomado=307 mortes=1 itens=11 ouro=568 seg=8
+EVENTO andar 52 (10): foi ao povoado Carn Dubh
+JOGADOR andar=52 nome=10 nivel=24 vida=135 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=568 seg=0
+EVENTO andar 0 (CarnDubh): CUMPRIU missão de Brother Fergus
+EVENTO andar 0 (CarnDubh): colocou anel da sorte
+EVENTO andar 0 (CarnDubh): CUMPRIU missão de Morag, the Gravedigger
+EVENTO andar 0 (CarnDubh): melhorou porrete para +8
+EVENTO andar 0 (CarnDubh): voltou do povoado
+JOGADOR andar=0 nome=CarnDubh nivel=24 vida=135 turnos=36 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=568 seg=0
+EVENTO andar 52 (10): voltou para um andar já visitado
+EVENTO andar 52 (10): ABRIU porta trancada
+EVENTO andar 52 (10): MORREU (nível 24, perto de Tengu, fazendo luta com Tengu, TomeRecharge Log SatiatedSpellsTracker LockedFloor chão:1)
+EVENTO andar 52 (10): MORREU (nível 24, perto de Tengu, fazendo luta com Tengu, TomeRecharge Log SatiatedSpellsTracker LockedFloor chão:1)
+EVENTO andar 52 (10): MORREU (nível 24, perto de Tengu, fazendo luta com Tengu, Tengu TomeRecharge Log SatiatedSpellsTracker LockedFloor chão:1)
+EVENTO andar 52 (10): comeu ração
+JOGADOR andar=52 nome=10 nivel=24 vida=135 turnos=300 mortos=3 dado=410 tomado=173 mortes=3 itens=2 ouro=568 seg=5
+EVENTO andar 53 (11): foi ao povoado Caer Rhew
+JOGADOR andar=53 nome=11 nivel=24 vida=135 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=568 seg=0
+EVENTO andar 0 (CaerRhew): aceitou missão de Eithne, the Smith (Você tem 0 de 15.)
+EVENTO andar 0 (CaerRhew): aceitou missão de Saoirse, the Healer (Você tem 0 de 3.)
+EVENTO andar 0 (CaerRhew): aceitou missão de Lorcan, the Hunter (Inimigos derrotados: 0 de 40.)
+EVENTO andar 0 (CaerRhew): voltou do povoado
+JOGADOR andar=0 nome=CaerRhew nivel=24 vida=135 turnos=65 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=568 seg=0
+EVENTO andar 53 (11): voltou para um andar já visitado
+EVENTO andar 53 (11): MORREU (nível 24, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute Bat gás:Electricity TomeRecharge Log SatiatedSpellsTracker Recharging ParalysisResist chão:1)
+EVENTO andar 53 (11): MORREU (nível 24, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute Bat TomeRecharge Log SatiatedSpellsTracker Recharging chão:1)
+EVENTO andar 53 (11): MORREU (nível 24, perto de Morcego Vampiro, fazendo luta com Morcego Vampiro, Bat TomeRecharge Log SatiatedSpellsTracker Recharging chão:1)
+EVENTO andar 53 (11): ABRIU porta trancada
+EVENTO andar 53 (11): bebeu Poção de Cura com 30/135 contra gnoll xamã
+EVENTO andar 53 (11): comeu ração
+EVENTO andar 53 (11): leu Remover Maldição
+EVENTO andar 53 (11): MORREU (nível 24, perto de Morcego Vampiro, fazendo luta com Morcego Vampiro, Bat Brute MirrorImage(invisível) gás:ToxicGas TomeRecharge Log SatiatedSpellsTracker UsedItemTracker chão:14)
+EVENTO andar 53 (11): MORREU (nível 24, perto de gnoll xamã, fazendo esperar, RedShaman gás:Regrowth TomeRecharge Log SatiatedSpellsTracker UsedItemTracker Roots chão:14)
+EVENTO andar 53 (11): MORREU (nível 24, perto de ninguém, fazendo luta com gnoll xamã, TomeRecharge Log SatiatedSpellsTracker UsedItemTracker chão:14)
+EVENTO andar 53 (11): melhorou armadura de couro da multiplicidade para +8
+EVENTO andar 53 (11): comeu ração
+EVENTO andar 53 (11): MORREU (nível 24, perto de ninguém, fazendo pegar item, TomeRecharge Log SatiatedSpellsTracker Burning chão:9)
+EVENTO andar 53 (11): MORREU (nível 24, perto de Matriarca das Teias, fazendo luta com Matriarca das Teias, WebMatriarch TomeRecharge Log SatiatedSpellsTracker chão:9)
+EVENTO andar 53 (11): MORREU (nível 25, perto de ninguém, fazendo pegar item, gás:ToxicGas TomeRecharge Log SatiatedSpellsTracker chão:9)
+EVENTO andar 53 (11): MORREU (nível 25, perto de ninguém, fazendo pegar item, gás:CaveIn TomeRecharge Log SatiatedSpellsTracker chão:2)
+EVENTO andar 53 (11): comeu ração
+EVENTO andar 53 (11): MORREU (nível 25, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute TomeRecharge Log SatiatedSpellsTracker chão:9)
+EVENTO andar 53 (11): MORREU (nível 25, perto de Morcego Vampiro, fazendo luta com Morcego Vampiro, Bat TomeRecharge Log SatiatedSpellsTracker chão:9)
+EVENTO andar 53 (11): PULOU O ANDAR (morreu 12 vezes aqui (último: Morcego Vampiro)): vai para o próximo
+MAPA andar 53 (40x49) herói em 1170
+########################################
+########################################
+########################....#..#......##
+########################.##.##.####.####
+########################..#.#..#......##
+###########################.#.##.#######
+########################..#.#.........##
+########################.##.#.##.#######
+########################.#.....###....##
+####################...#....####.#.#####
+####################...####....#...#..##
+###################....#....####.###.###
+#########..###.........####...........##
+#########..............#....############
+#########.....###...####.#............##
+#########...?####..#####.####.#.#####.##
+#########....####..#####.#....#.....#.##
+#########...####...#####################
+#########...####...######...############
+#########..####......###.....###########
+##??????#.####....##...#.....###########
+##?.....#...##....######.....###########
+##?....?###.##....######.<...###########
+##?....?########..######.....###########
+##?....?##.....#..######.....###########
+##??????##.???.....#####################
+##########.????##.##......##.###########
+##########.????#####......##..##########
+##########.????#####......###.##########
+##########@#########......##############
+##########.#########......###.##########
+##########.#########......###.##########
+##########.###.....#......#....#########
+########...###.....########....#########
+########.#####.....########....#########
+########.#####.....########....#########
+########.###############################
+########.#########.##.......##.#########
+########......####.##.......#......#####
+#######.......####.##.>.....#......#####
+#######????.??####.##.......#......#####
+#######????.??####.##.......#......#####
+#######.......##....#......##......#####
+########......#..#.#####################
+################...#####################
+########################################
+########################################
+########################################
+########################################
+JOGADOR andar=53 nome=11 nivel=25 vida=140 turnos=724 mortos=20 dado=1575 tomado=653 mortes=12 itens=21 ouro=1224 seg=16
+EVENTO andar 54 (12): foi ao povoado Caer Rhew
+JOGADOR andar=54 nome=12 nivel=25 vida=140 turnos=1 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1224 seg=0
+EVENTO andar 0 (CaerRhew): CUMPRIU missão de Saoirse, the Healer
+EVENTO andar 0 (CaerRhew): voltou do povoado
+JOGADOR andar=0 nome=CaerRhew nivel=25 vida=140 turnos=24 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1224 seg=0
+EVENTO andar 54 (12): voltou para um andar já visitado
+EVENTO andar 54 (12): bebeu poção da força
+EVENTO andar 54 (12): bebeu Poção de Cura com 41/140 contra DM-200
+EVENTO andar 54 (12): bebeu Poção de Cura com 41/140 contra piranha gigante
+EVENTO andar 54 (12): bebeu Invisibilidade para fugir de piranha gigante
+EVENTO andar 54 (12): leu pergaminho do acalento contra Quebra-Rochas
+EVENTO andar 54 (12): MORREU (nível 25, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm TomeRecharge Log SatiatedSpellsTracker Burning UsedItemTracker chão:9)
+EVENTO andar 54 (12): MORREU (nível 25, perto de ninguém, fazendo pegar item, TomeRecharge Log SatiatedSpellsTracker Burning UsedItemTracker chão:2)
+EVENTO andar 54 (12): MORREU (nível 25, perto de Torreta Mágica, fazendo luta com Torreta Mágica, TomeRecharge Log SatiatedSpellsTracker UsedItemTracker chão:14)
+JOGADOR andar=54 nome=12 nivel=25 vida=140 turnos=161 mortos=6 dado=862 tomado=318 mortes=3 itens=8 ouro=1224 seg=4
+EVENTO andar 55 (13): MORREU (nível 25, perto de bruto encouraçado, fazendo luta com bruto encouraçado, ArmoredBrute TomeRecharge Log SatiatedSpellsTracker UsedItemTracker chão:1)
+EVENTO andar 55 (13): comprou pergaminho do Aprimoramento por 900
+EVENTO andar 55 (13): melhorou porrete prodigiosa para +9
+EVENTO andar 55 (13): ABRIU porta trancada
+EVENTO andar 55 (13): comeu maçã verde
+EVENTO andar 55 (13): desmontou itens: +8 fragmentos (tem 8)
+EVENTO andar 55 (13): comeu maçã verde
+EVENTO andar 55 (13): bebeu poção da força
+EVENTO andar 55 (13): melhorou armadura de couro da multiplicidade para +9
+EVENTO andar 55 (13): comeu maçã verde
+EVENTO andar 55 (13): MORREU (nível 25, perto de DM-200, fazendo luta com DM-200, DM200 TomeRecharge Log SatiatedSpellsTracker chão:20)
+EVENTO andar 55 (13): bebeu Poção de Cura com 4/140 contra DM-200
+EVENTO andar 55 (13): comeu maçã verde
+EVENTO andar 55 (13): MORREU (nível 25, perto de ninguém, fazendo pegar item, TomeRecharge Log SatiatedSpellsTracker chão:14)
+EVENTO andar 55 (13): MORREU (nível 25, perto de ninguém, fazendo explorar, TomeRecharge Log SatiatedSpellsTracker chão:14)
+EVENTO andar 55 (13): usou poção da pressa contra DM-200
+EVENTO andar 55 (13): MORREU (nível 25, perto de DM-200, fazendo luta com DM-200, DM200 TomeRecharge Log SatiatedSpellsTracker ParalysisResist chão:6)
+EVENTO andar 55 (13): comeu maçã verde
+EVENTO andar 55 (13): bebeu Invisibilidade para fugir de Morcego Vampiro
+EVENTO andar 55 (13): MORREU (nível 26, perto de Torreta Mágica, fazendo luta com Torreta Mágica, Merchant CustomMob TomeRecharge Log SatiatedSpellsTracker chão:20)
+JOGADOR andar=55 nome=13 nivel=26 vida=145 turnos=507 mortos=13 dado=1682 tomado=375 mortes=6 itens=11 ouro=324 seg=12
+EVENTO andar 56 (14): MORREU (nível 26, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute Brute TomeRecharge Log SatiatedSpellsTracker chão:6)
+EVENTO andar 56 (14): MORREU (nível 26, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute Brute TomeRecharge Log SatiatedSpellsTracker chão:6)
+EVENTO andar 56 (14): jogou poção da chama líquida em DM-200
+EVENTO andar 56 (14): MORREU (nível 26, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm CustomMob gás:ToxicGas TomeRecharge Log SatiatedSpellsTracker chão:2)
+EVENTO andar 56 (14): comeu salgado
+EVENTO andar 56 (14): MORREU (nível 26, perto de Garimpeiro, fazendo luta com Garimpeiro, CustomMob RockWorm CustomMob gás:ToxicGas TomeRecharge Log SatiatedSpellsTracker chão:2)
+EVENTO andar 56 (14): melhorou porrete para +10
+EVENTO andar 56 (14): MORREU (nível 26, perto de Torreta Mágica, fazendo fugir do gás/fogo, CustomMob Bat TomeRecharge Log SatiatedSpellsTracker chão:14)
+EVENTO andar 56 (14): leu pergaminho do terror contra Torreta Mágica
+EVENTO andar 56 (14): MORREU (nível 26, perto de piranha gigante, fazendo luta com piranha gigante, Piranha TomeRecharge Log SatiatedSpellsTracker UsedItemTracker chão:14)
+EVENTO andar 56 (14): MORREU (nível 26, perto de Morcego Vampiro, fazendo luta com Morcego Vampiro, Bat CustomMob Piranha TomeRecharge Log SatiatedSpellsTracker UsedItemTracker chão:29)
+EVENTO andar 56 (14): MORREU (nível 26, perto de piranha gigante, fazendo luta com piranha gigante, Piranha TomeRecharge Log SatiatedSpellsTracker UsedItemTracker chão:29)
+JOGADOR andar=56 nome=14 nivel=26 vida=145 turnos=155 mortos=11 dado=1299 tomado=300 mortes=8 itens=8 ouro=324 seg=4
+EVENTO andar 57 (14a): foi ao povoado Caer Rhew
+JOGADOR andar=57 nome=14a nivel=26 vida=145 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=324 seg=0
+EVENTO andar 0 (CaerRhew): CUMPRIU missão de Lorcan, the Hunter
+EVENTO andar 0 (CaerRhew): voltou do povoado
+JOGADOR andar=0 nome=CaerRhew nivel=26 vida=145 turnos=23 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=324 seg=0
+EVENTO andar 57 (14a): voltou para um andar já visitado
+EVENTO andar 57 (14a): jogou poção da chama líquida em Quebra-Rochas
+EVENTO andar 57 (14a): MORREU (nível 26, perto de DM-200, fazendo luta com DM-200, TomeRecharge Log SatiatedSpellsTracker UsedItemTracker Recharging Burning chão:1)
+EVENTO andar 57 (14a): MORREU (nível 26, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm DM200 TomeRecharge Log SatiatedSpellsTracker UsedItemTracker Recharging chão:9)
+EVENTO andar 57 (14a): MORREU (nível 26, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm TomeRecharge Log SatiatedSpellsTracker UsedItemTracker chão:9)
+EVENTO andar 57 (14a): MORREU (nível 26, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm TomeRecharge Log SatiatedSpellsTracker UsedItemTracker chão:29)
+EVENTO andar 57 (14a): comeu salgado
+EVENTO andar 57 (14a): ABRIU porta trancada
+EVENTO andar 57 (14a): MORREU (nível 26, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm gás:ToxicGas TomeRecharge Log SatiatedSpellsTracker chão:1)
+EVENTO andar 57 (14a): MORREU (nível 26, perto de Torreta Mágica, fazendo luta com Torreta Mágica, CustomMob Piranha TomeRecharge Log SatiatedSpellsTracker chão:14)
+EVENTO andar 57 (14a): MORREU (nível 26, perto de piranha gigante, fazendo luta com piranha gigante, Piranha TomeRecharge Log SatiatedSpellsTracker chão:14)
+EVENTO andar 57 (14a): MORREU (nível 26, perto de Torreta Mágica, fazendo luta com Torreta Mágica, CustomMob TomeRecharge Log SatiatedSpellsTracker chão:20)
+EVENTO andar 57 (14a): bebeu Poção de Cura com 7/145 contra Garimpeiro
+EVENTO andar 57 (14a): ABRIU porta trancada
+JOGADOR andar=57 nome=14a nivel=27 vida=150 turnos=456 mortos=15 dado=1512 tomado=397 mortes=8 itens=6 ouro=558 seg=10
+EVENTO andar 58 (14b): MORREU (nível 27, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute CustomMob DM200 TomeRecharge Log SatiatedSpellsTracker chão:1)
+EVENTO andar 58 (14b): comeu ração de suprimento
+EVENTO andar 58 (14b): MORREU (nível 27, perto de DM-200, fazendo luta com Garimpeiro, DM200 TomeRecharge Log SatiatedSpellsTracker chão:1)
+EVENTO andar 58 (14b): MORREU (nível 27, perto de Torreta Mágica, fazendo luta com Torreta Mágica, CustomMob TomeRecharge Log SatiatedSpellsTracker chão:1)
+EVENTO andar 58 (14b): comeu abacaxi
+EVENTO andar 58 (14b): MORREU (nível 27, perto de Golem de Rocha Negra, fazendo luta com Golem de Rocha Negra, BedrockGolem TomeRecharge Log SatiatedSpellsTracker chão:1)
+EVENTO andar 58 (14b): MORREU (nível 27, perto de Golem de Rocha Negra, fazendo luta com Golem de Rocha Negra, BedrockGolem TomeRecharge Log SatiatedSpellsTracker chão:1)
+EVENTO andar 58 (14b): MORREU (nível 27, perto de Golem de Rocha Negra, fazendo luta com Golem de Rocha Negra, BedrockGolem TomeRecharge Log SatiatedSpellsTracker chão:1)
+EVENTO andar 58 (14b): MORREU (nível 27, perto de Golem de Rocha Negra, fazendo luta com Golem de Rocha Negra, BedrockGolem TomeRecharge Log SatiatedSpellsTracker chão:1)
+EVENTO andar 58 (14b): MORREU (nível 27, perto de Golem de Rocha Negra, fazendo luta com Golem de Rocha Negra, BedrockGolem TomeRecharge Log SatiatedSpellsTracker chão:1)
+EVENTO andar 58 (14b): MORREU (nível 27, perto de Golem de Rocha Negra, fazendo luta com Golem de Rocha Negra, BedrockGolem TomeRecharge Log SatiatedSpellsTracker chão:1)
+EVENTO andar 58 (14b): MORREU (nível 27, perto de Golem de Rocha Negra, fazendo luta com Golem de Rocha Negra, BedrockGolem TomeRecharge Log SatiatedSpellsTracker chão:1)
+EVENTO andar 58 (14b): MORREU (nível 27, perto de Golem de Rocha Negra, fazendo luta com Golem de Rocha Negra, BedrockGolem TomeRecharge Log SatiatedSpellsTracker chão:1)
+EVENTO andar 58 (14b): MORREU (nível 27, perto de Golem de Rocha Negra, fazendo luta com Golem de Rocha Negra, BedrockGolem TomeRecharge Log SatiatedSpellsTracker chão:1)
+EVENTO andar 58 (14b): PULOU O ANDAR (morreu 12 vezes aqui (último: Golem de Rocha Negra)): vai para o próximo
+MAPA andar 58 (32x32) herói em 365
+################################
+################################
+################################
+################################
+################################
+###.........................####
+###.##...................##.####
+###.##...................##.####
+###.........................####
+###.........................####
+###.........................####
+###..........@..............####
+###.........................####
+###........###...###........####
+###........###...###........####
+###.........................####
+###........###...###........####
+###........###...###........####
+###.........................####
+###.........................####
+###.........................####
+###.........................####
+###.........................####
+###.##...................##.####
+###.##...................##.####
+###.........................####
+################################
+################################
+################################
+################################
+################################
+################################
+JOGADOR andar=58 nome=14b nivel=27 vida=150 turnos=319 mortos=6 dado=955 tomado=567 mortes=12 itens=0 ouro=558 seg=8
+EVENTO andar 59 (14c): MORREU (nível 27, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute TomeRecharge Log SatiatedSpellsTracker chão:1)
+EVENTO andar 59 (14c): melhorou armadura de couro da multiplicidade para +10
+EVENTO andar 59 (14c): comeu ração
+EVENTO andar 59 (14c): MORREU (nível 27, perto de aranha da caverna, fazendo explorar, Spinner TomeRecharge Log SatiatedSpellsTracker chão:6)
+EVENTO andar 59 (14c): MORREU (nível 27, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm RockWorm gás:ToxicGas TomeRecharge Log SatiatedSpellsTracker chão:2)
+EVENTO andar 59 (14c): MORREU (nível 27, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute TomeRecharge Log SatiatedSpellsTracker chão:20)
+JOGADOR andar=59 nome=14c nivel=27 vida=150 turnos=401 mortos=18 dado=1904 tomado=252 mortes=4 itens=8 ouro=867 seg=8
+EVENTO andar 60 (14d): comeu ração
+EVENTO andar 60 (14d): MORREU (nível 27, perto de Vampiro, fazendo luta com Vampiro, CustomMob TomeRecharge Log SatiatedSpellsTracker chão:1)
+EVENTO andar 60 (14d): bebeu Poção de Cura com 36/150 contra Homem-Morcego
+EVENTO andar 60 (14d): bebeu poção de experiência
+EVENTO andar 60 (14d): ABRIU porta trancada
+EVENTO andar 60 (14d): desmontou itens: +12 fragmentos (tem 20)
+EVENTO andar 60 (14d): FORJOU armadura de couro da multiplicidade para Raro
+EVENTO andar 60 (14d): comeu ração
+EVENTO andar 60 (14d): bebeu poção da força
+EVENTO andar 60 (14d): bebeu Poção de Cura com 18/160 contra Homem-Morcego
+EVENTO andar 60 (14d): ABRIU porta trancada
+EVENTO andar 60 (14d): bebeu Poção de Cura com 52/160 contra Homem-Morcego
+EVENTO andar 60 (14d): comeu ração
+EVENTO andar 60 (14d): MORREU (nível 29, perto de ninguém, fazendo fugir do gás/fogo, TomeRecharge Log SatiatedSpellsTracker chão:29)
+EVENTO andar 60 (14d): MORREU (nível 29, perto de ninguém, fazendo explorar, gás:ToxicGas TomeRecharge Log SatiatedSpellsTracker chão:29)
+EVENTO andar 60 (14d): MORREU (nível 29, perto de ninguém, fazendo explorar, gás:ToxicGas TomeRecharge Log SatiatedSpellsTracker chão:29)
+EVENTO andar 60 (14d): MORREU (nível 29, perto de ninguém, fazendo fugir do gás/fogo, TomeRecharge Log SatiatedSpellsTracker chão:29)
+EVENTO andar 60 (14d): MORREU (nível 29, perto de ninguém, fazendo explorar, gás:ToxicGas TomeRecharge Log SatiatedSpellsTracker chão:29)
+EVENTO andar 60 (14d): MORREU (nível 29, perto de ninguém, fazendo explorar, gás:ToxicGas TomeRecharge Log SatiatedSpellsTracker Vulnerable chão:29)
+EVENTO andar 60 (14d): MORREU (nível 29, perto de ninguém, fazendo explorar, gás:ToxicGas TomeRecharge Log SatiatedSpellsTracker chão:29)
+EVENTO andar 60 (14d): MORREU (nível 29, perto de ninguém, fazendo explorar, gás:ToxicGas TomeRecharge Log SatiatedSpellsTracker chão:29)
+EVENTO andar 60 (14d): MORREU (nível 29, perto de ninguém, fazendo fugir do gás/fogo, TomeRecharge Log SatiatedSpellsTracker chão:29)
+EVENTO andar 60 (14d): MORREU (nível 29, perto de ninguém, fazendo explorar, gás:ToxicGas TomeRecharge Log SatiatedSpellsTracker chão:29)
+EVENTO andar 60 (14d): MORREU (nível 29, perto de ninguém, fazendo fugir do gás/fogo, TomeRecharge Log SatiatedSpellsTracker chão:29)
+EVENTO andar 60 (14d): PULOU O ANDAR (morreu 12 vezes aqui (último: algo que não via)): vai para o próximo
+MAPA andar 60 (36x40) herói em 877
+####################################
+####################################
+##.....#############################
+##.....#############################
+##.....#############################
+##.....#############################
+##.....#....########################
+########...>.#######################
+########.....#.????#################
+########.....#...??#################
+########....##.#.??#################
+##############...??#################
+########...###.????#################
+########.#.#################....####
+########...#.......???...........###
+############.......???...........###
+############.................?...###
+############?......???....?#?....###
+############??.?????????.??#.....###
+############??.?????????.??##...####
+############.?.?????????.?.#########
+#####............?????.....#...#####
+#####......#.....?????.....#.<..####
+#####......#...............#....####
+#####......#.@......???....#....####
+######.....#.........???..##########
+############.####....##########.??##
+##########......#.....#########.??##
+##########......#.....#########.??##
+##########......##....#..######.??##
+##########..#...########...####.??##
+##########......###...#..#......??##
+##########......##....##......#.??##
+##########......##.##########.#...##
+##################.#################
+##################.##.#######.##..##
+###################..#######..##..##
+#############################.....##
+####################################
+####################################
+JOGADOR andar=60 nome=14d nivel=29 vida=160 turnos=801 mortos=35 dado=3619 tomado=908 mortes=12 itens=13 ouro=1089 seg=20
+EVENTO andar 61 (14e): comeu ração
+EVENTO andar 61 (14e): bebeu Poção de Cura com 55/160 contra Homem-Morcego
+JOGADOR andar=61 nome=14e nivel=29 vida=160 turnos=204 mortos=3 dado=413 tomado=29 mortes=0 itens=5 ouro=1415 seg=4
+EVENTO andar 62 (14f): MORREU (nível 29, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute Brute TomeRecharge Log SatiatedSpellsTracker chão:29)
+EVENTO andar 62 (14f): MORREU (nível 29, perto de ninguém, fazendo pegar item, TomeRecharge Log SatiatedSpellsTracker chão:29)
+EVENTO andar 62 (14f): ABRIU porta trancada
+EVENTO andar 62 (14f): comeu banana
+EVENTO andar 62 (14f): comeu salgado
+JOGADOR andar=62 nome=14f nivel=29 vida=160 turnos=438 mortos=16 dado=1638 tomado=221 mortes=2 itens=17 ouro=2341 seg=8
+EVENTO andar 63 (14g): ABRIU porta trancada
+EVENTO andar 63 (14g): desviou de um golpe marcado pela primeira vez
+EVENTO andar 63 (14g): comeu ração
+JOGADOR andar=63 nome=14g nivel=30 vida=165 turnos=514 mortos=13 dado=1679 tomado=160 mortes=0 itens=14 ouro=2341 seg=10
+EVENTO andar 64 (14h): bebeu Poção de Cura com 55/165 contra gnoll xamã
+JOGADOR andar=64 nome=14h nivel=30 vida=165 turnos=64 mortos=1 dado=174 tomado=3 mortes=0 itens=1 ouro=2341 seg=1
+EVENTO andar 65 (14i): comprou ração por 450
+EVENTO andar 65 (14i): comprou ração por 450
+EVENTO andar 65 (14i): comprou torta de abóbora por 450
+EVENTO andar 65 (14i): comprou bengala doce por 450
+EVENTO andar 65 (14i): comprou fragmentos por 525
+EVENTO andar 65 (14i): comeu ração
+EVENTO andar 65 (14i): PULOU O ANDAR (parado no mesmo lugar, alvo 1404): vai para o próximo
+MAPA andar 65 (35x51) herói em 1065
+###################################
+###################################
+###################.....###########
+###################.....###########
+###################.....###########
+###################.....###########
+####################....#.#########
+#########################...#######
+#########################.#.#######
+###################?....#....######
+###################.?...####.######
+###################????.####...??##
+###################..??.####.#.??##
+###################....#####...??##
+############################??.??##
+###################.###############
+##################...##.###..?.####
+##################.#.#...##.....###
+########??????####...#..###..<..###
+########??????#############..?..###
+########??????####...?..####...####
+########??...?###...?...###########
+########??.#....#...?...##?...#####
+########?....?###????..........####
+#################???..?...??..?####
+######...#########....?##.?????####
+######...################...???####
+######...#######??.??.?.#....?#####
+######...#######??.??...###########
+######...?....##??....#.#......####
+#######..?.....@?..??..?#......####
+##########.....#####??..#......####
+##??????.##...######????#......####
+##??????.##########################
+##??????.###########....###########
+##????...##########.....###########
+###################.....###########
+####....############...############
+###.....###########################
+###....?######???????.#############
+###.>...######???.....#############
+###...?.######???.#.??#############
+####....######???.....#..????######
+##############???.????#?....?######
+#######..?...?....????#?....?######
+#########.#.###########?....?######
+#########...###########?....?######
+#######################??????######
+###################################
+###################################
+###################################
+JOGADOR andar=65 nome=14i nivel=30 vida=165 turnos=63 mortos=1 dado=110 tomado=48 mortes=0 itens=7 ouro=16 seg=4
+EVENTO andar 66 (14j): foi ao povoado Caer Rhew
+JOGADOR andar=66 nome=14j nivel=30 vida=165 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=16 seg=0
+EVENTO andar 0 (CaerRhew): CUMPRIU missão de Eithne, the Smith
+EVENTO andar 0 (CaerRhew): melhorou porrete pressurizada para +11
+EVENTO andar 0 (CaerRhew): voltou do povoado
+JOGADOR andar=0 nome=CaerRhew nivel=30 vida=165 turnos=17 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=16 seg=0
+EVENTO andar 66 (14j): voltou para um andar já visitado
+EVENTO andar 66 (14j): MORREU (nível 30, perto de bruto encouraçado, fazendo luta com bruto encouraçado, ArmoredBrute TomeRecharge Log SatiatedSpellsTracker chão:29)
+EVENTO andar 66 (14j): MORREU (nível 30, perto de gnoll xamã, fazendo luta com Gnoll Bruto, gás:Ice TomeRecharge Log SatiatedSpellsTracker chão:29)
+EVENTO andar 66 (14j): MORREU (nível 30, perto de Goblin, fazendo esperar, TomeRecharge Log SatiatedSpellsTracker chão:29)
+EVENTO andar 66 (14j): MORREU (nível 30, perto de Goblin, fazendo esperar, TomeRecharge Log SatiatedSpellsTracker chão:29)
+EVENTO andar 66 (14j): MORREU (nível 30, perto de Goblin, fazendo esperar, TomeRecharge Log SatiatedSpellsTracker chão:29)
+EVENTO andar 66 (14j): MORREU (nível 30, perto de Goblin, fazendo esperar, TomeRecharge Log SatiatedSpellsTracker chão:29)
+EVENTO andar 66 (14j): MORREU (nível 30, perto de Goblin, fazendo esperar, TomeRecharge Log SatiatedSpellsTracker chão:29)
+EVENTO andar 66 (14j): MORREU (nível 30, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute RockWorm TomeRecharge Log SatiatedSpellsTracker chão:29)
+EVENTO andar 66 (14j): comeu ração
+EVENTO andar 66 (14j): bebeu Poção de Cura com 28/165 contra Goblin
+EVENTO andar 66 (14j): ABRIU porta trancada
+EVENTO andar 66 (14j): jogou poção da chama líquida em Goblin
+EVENTO andar 66 (14j): comeu ração
+EVENTO andar 66 (14j): MORREU (nível 30, perto de Goblin, fazendo luta com Goblin, CustomMob CustomMob TomeRecharge Log SatiatedSpellsTracker chão:29)
+JOGADOR andar=66 nome=14j nivel=30 vida=165 turnos=639 mortos=21 dado=2330 tomado=707 mortes=9 itens=7 ouro=1431 seg=21
+EVENTO andar 67 (14k): MORREU (nível 30, perto de Xamã da Tempestade, fazendo luta com Gnoll Bruto, StormShaman TomeRecharge Log SatiatedSpellsTracker chão:29)
+EVENTO andar 67 (14k): colocou anel da sorte
+EVENTO andar 67 (14k): ABRIU porta trancada
+EVENTO andar 67 (14k): comeu torta de abóbora
+EVENTO andar 67 (14k): MORREU (nível 30, perto de gnoll xamã, fazendo luta com gnoll xamã, BlueShaman TomeRecharge Log SatiatedSpellsTracker MagicCharge chão:1)
+EVENTO andar 67 (14k): MORREU (nível 31, perto de gnoll xamã, fazendo luta com gnoll xamã, BlueShaman TomeRecharge Log SatiatedSpellsTracker MagicCharge chão:29)
+EVENTO andar 67 (14k): comeu bengala doce
+EVENTO andar 67 (14k): MORREU (nível 31, perto de Xamã da Tempestade, fazendo luta com Quebra-Rochas, StormShaman CustomMob Brute TomeRecharge Log SatiatedSpellsTracker chão:1)
+EVENTO andar 67 (14k): MORREU (nível 31, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute TomeRecharge Log SatiatedSpellsTracker chão:29)
+EVENTO andar 67 (14k): MORREU (nível 31, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm CustomMob TomeRecharge Log SatiatedSpellsTracker chão:29)
+JOGADOR andar=67 nome=14k nivel=31 vida=170 turnos=618 mortos=27 dado=2611 tomado=374 mortes=6 itens=5 ouro=1643 seg=13
+EVENTO andar 68 (14l): MORREU (nível 31, perto de Gnoll Bruto, fazendo fugir do gás/fogo, Brute gás:ToxicGas TomeRecharge Log SatiatedSpellsTracker chão:29)
+EVENTO andar 68 (14l): MORREU (nível 31, perto de Gnoll Caçador, fazendo luta com Gnoll Caçador, CustomMob BlueShaman TomeRecharge Log SatiatedSpellsTracker MagicCharge chão:1)
+EVENTO andar 68 (14l): MORREU (nível 31, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm Brute TomeRecharge Log SatiatedSpellsTracker chão:29)
+EVENTO andar 68 (14l): ABRIU porta trancada
+EVENTO andar 68 (14l): comeu maçã verde
+EVENTO andar 68 (14l): comeu ração de suprimento
+EVENTO andar 68 (14l): MORREU (nível 31, perto de Goblin, fazendo luta com General Anão, CustomMob DwarfGeneral TomeRecharge Log SatiatedSpellsTracker Recharging Chill chão:29)
+EVENTO andar 68 (14l): MORREU (nível 31, perto de General Anão, fazendo luta com General Anão, DwarfGeneral TomeRecharge Log SatiatedSpellsTracker Recharging chão:29)
+EVENTO andar 68 (14l): MORREU (nível 31, perto de Anão Blindado, fazendo luta com Anão Blindado, CustomMob CustomMob CustomMob CustomMob DwarfGeneral TomeRecharge Log SatiatedSpellsTracker chão:29)
+EVENTO andar 68 (14l): MORREU (nível 31, perto de Anão Blindado, fazendo luta com Anão Blindado, CustomMob CustomMob CustomMob CustomMob DwarfGeneral TomeRecharge Log SatiatedSpellsTracker chão:29)
+EVENTO andar 68 (14l): MORREU (nível 31, perto de Anão Blindado, fazendo luta com Anão Blindado, CustomMob CustomMob CustomMob DwarfGeneral TomeRecharge Log SatiatedSpellsTracker chão:29)
+EVENTO andar 68 (14l): MORREU (nível 31, perto de Anão Blindado, fazendo luta com Anão Blindado, CustomMob CustomMob CustomMob CustomMob DwarfGeneral TomeRecharge Log SatiatedSpellsTracker chão:29)
+EVENTO andar 68 (14l): MORREU (nível 31, perto de Anão Blindado, fazendo luta com Anão Blindado, CustomMob CustomMob CustomMob CustomMob DwarfGeneral TomeRecharge Log SatiatedSpellsTracker chão:29)
+EVENTO andar 68 (14l): MORREU (nível 31, perto de Anão Blindado, fazendo luta com Anão Blindado, CustomMob CustomMob CustomMob CustomMob DwarfGeneral TomeRecharge Log SatiatedSpellsTracker chão:29)
+EVENTO andar 68 (14l): MORREU (nível 31, perto de Anão Blindado, fazendo luta com Anão Blindado, CustomMob CustomMob CustomMob CustomMob CustomMob CustomMob DwarfGeneral TomeRecharge Log SatiatedSpellsTracker chão:29)
+EVENTO andar 68 (14l): PULOU O ANDAR (morreu 12 vezes aqui (último: Anão Blindado)): vai para o próximo
+MAPA andar 68 (32x32) herói em 379
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+###.........................####
+###.........................####
+###.........................####
+###.........................####
+###........................@####
+###..#.#.#.#.......#.#.#.#..####
+###.........................####
+###.........................####
+###.........................####
+###.........................####
+###...##................##..####
+###.........................####
+###........##......##.......####
+###.........................####
+###.........................####
+###.........................####
+###.........................####
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+JOGADOR andar=68 nome=14l nivel=31 vida=170 turnos=378 mortos=18 dado=3383 tomado=517 mortes=12 itens=0 ouro=1940 seg=10
+EVENTO andar 69 (14m): comeu ração
+EVENTO andar 69 (14m): MORREU (nível 31, perto de Goblin, fazendo luta com Goblin, CustomMob TomeRecharge Log SatiatedSpellsTracker Chill chão:29)
+EVENTO andar 69 (14m): jogou poção da chama líquida em gnoll xamã
+EVENTO andar 69 (14m): MORREU (nível 31, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm gás:Regrowth TomeRecharge Log SatiatedSpellsTracker MagicCharge chão:29)
+EVENTO andar 69 (14m): MORREU (nível 32, perto de gnoll xamã, fazendo luta com gnoll xamã, TomeRecharge Log SatiatedSpellsTracker chão:29)
+JOGADOR andar=69 nome=14m nivel=32 vida=175 turnos=441 mortos=16 dado=1697 tomado=226 mortes=3 itens=5 ouro=2972 seg=8
+EVENTO andar 70 (14n): MORREU (nível 32, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm TomeRecharge Log SatiatedSpellsTracker chão:14)
+EVENTO andar 70 (14n): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 70 (14n): mochila (22/41): Crossbow Sai ScaleArmor MailArmor LeatherArmor LeatherArmor Void Vampire WandOfMagicMissile ChaliceOfBlood HornOfPlenty ScrollOfRecharging Ankh Ankh Ankh Ankh Stylus Torch Fragments Recycle Waterskin VelvetPouch(8) fome=450
+EVENTO andar 70 (14n): comeu ração
+EVENTO andar 70 (14n): melhorou armadura de couro da multiplicidade para +11
+EVENTO andar 70 (14n): MORREU (nível 32, perto de Homem-Morcego, fazendo luta com Homem-Morcego, TomeRecharge Log SatiatedSpellsTracker chão:20)
+EVENTO andar 70 (14n): comeu melancia
+EVENTO andar 70 (14n): ABRIU porta trancada
+EVENTO andar 70 (14n): desmontou itens: +41 fragmentos (tem 48)
+EVENTO andar 70 (14n): FORJOU porrete pressurizada para Raro
+EVENTO andar 70 (14n): FORJOU porrete pressurizada para Épico
+EVENTO andar 70 (14n): MORREU (nível 32, perto de Goblin, fazendo luta com Goblin, CustomMob TomeRecharge Log SatiatedSpellsTracker chão:29)
+EVENTO andar 70 (14n): comeu ração
+EVENTO andar 70 (14n): ABRIU porta trancada
+EVENTO andar 70 (14n): ABRIU porta trancada
+EVENTO andar 70 (14n): situação: descanso, alvo 342, herói em 342, vida 66/175
+EVENTO andar 70 (14n): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 70 (14n): mochila (20/41): Void Vampire WandOfMagicMissile ChaliceOfBlood HornOfPlenty PotionOfHaste PotionOfInvisibility ScrollOfRecharging ScrollOfIdentify ScrollOfRetribution Ankh Ankh Ankh Ankh Stylus Torch Fragments Recycle Waterskin VelvetPouch(9) fome=450
+EVENTO andar 70 (14n): comeu ração
+EVENTO andar 70 (14n): bebeu Invisibilidade para fugir de Homem-Morcego
+EVENTO andar 70 (14n): usou poção da pressa contra Homem-Morcego
+EVENTO andar 70 (14n): leu Teleporte para fugir de Quebra-Rochas
+EVENTO andar 70 (14n): comeu ração de suprimento
+EVENTO andar 70 (14n): bebeu Poção de Cura com 33/175 contra Homem-Lagarto
+JOGADOR andar=70 nome=14n nivel=32 vida=175 turnos=1287 mortos=39 dado=3986 tomado=283 mortes=3 itens=19 ouro=4652 seg=29
+JOGADOR resultado=concluida (fim do trecho)
+JOGADOR andar=71 nome=14o nivel=32 vida=175 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=4652 seg=0
+JOGADOR fim (fim do trecho) CLERIC andar=71 nivel=32 mortes=108 primeira_morte_andar=50 faltou_comida=2 missoes=5/5 gastou=3225 vendeu=0 runa=0 desmontou=15 forjou=3 poderes={} alquimia={} sem_tempo={luta com aranha da caverna=1; luta com Homem-Lagarto=1; pegar item=5; explorar=4; luta com gnoll xamã=5; fugir do gás/fogo=6; luta com Matriarca das Teias=1; luta com Gnoll Bruto=3; luta com Quebra-Rochas=4; luta com Torreta Mágica=1; ir ao caldeirão=67; descer=30; luta com Goblin=78} portas=16 sementes=12 erros_do_robo=0 minutos=3 build=porrete pressurizada +11 | armadura de couro da multiplicidade +11
+AVISO erros registrados no teste: 0
+FIM

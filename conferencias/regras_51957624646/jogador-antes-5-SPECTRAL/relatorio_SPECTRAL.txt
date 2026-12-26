@@ -1,0 +1,329 @@
+JOGADOR inicio SPECTRAL limite 60 min, runa: não tem
+EVENTO andar 0 (null): subclasse REAPER
+EVENTO andar 0 (null): começa no andar 50 no nível 23
+EVENTO andar 50 (9s): foi ao povoado Carn Dubh
+JOGADOR andar=50 nome=9s nivel=23 vida=130 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=0
+EVENTO andar 0 (CarnDubh): aceitou missão de Brother Fergus (Você tem 0 de 1.)
+EVENTO andar 0 (CarnDubh): aceitou missão de Morag, the Gravedigger (Inimigos derrotados: 0 de 25.)
+EVENTO andar 0 (CarnDubh): voltou do povoado
+JOGADOR andar=0 nome=CarnDubh nivel=23 vida=130 turnos=34 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=0
+EVENTO andar 50 (9s): voltou para um andar já visitado
+EVENTO andar 50 (9s): usou o poder Passo Sombra pela primeira vez
+EVENTO andar 50 (9s): melhorou katana de gelo para +8
+EVENTO andar 50 (9s): ABRIU porta trancada
+EVENTO andar 50 (9s): comeu ração
+JOGADOR andar=50 nome=9s nivel=23 vida=130 turnos=288 mortos=13 dado=810 tomado=32 mortes=0 itens=20 ouro=0 seg=6
+JOGADOR andar=51 nome=9z1 nivel=24 vida=135 turnos=180 mortos=14 dado=936 tomado=12 mortes=0 itens=17 ouro=359 seg=4
+EVENTO andar 52 (10): foi ao povoado Carn Dubh
+JOGADOR andar=52 nome=10 nivel=24 vida=135 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=359 seg=0
+EVENTO andar 0 (CarnDubh): CUMPRIU missão de Morag, the Gravedigger
+EVENTO andar 0 (CarnDubh): melhorou armadura de couro para +8
+EVENTO andar 0 (CarnDubh): voltou do povoado
+JOGADOR andar=0 nome=CarnDubh nivel=24 vida=135 turnos=20 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=359 seg=0
+EVENTO andar 52 (10): voltou para um andar já visitado
+EVENTO andar 52 (10): ABRIU porta trancada
+EVENTO andar 52 (10): jogou poção gélida em Tengu
+JOGADOR andar=52 nome=10 nivel=24 vida=135 turnos=284 mortos=1 dado=300 tomado=87 mortes=0 itens=4 ouro=359 seg=6
+EVENTO andar 53 (11): foi ao povoado Caer Rhew
+JOGADOR andar=53 nome=11 nivel=24 vida=135 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=359 seg=0
+EVENTO andar 0 (CaerRhew): comeu ração
+EVENTO andar 0 (CaerRhew): aceitou missão de Eithne, the Smith (Você tem 0 de 15.)
+EVENTO andar 0 (CaerRhew): aceitou missão de Saoirse, the Healer (Você tem 0 de 3.)
+EVENTO andar 0 (CaerRhew): aceitou missão de Lorcan, the Hunter (Inimigos derrotados: 0 de 40.)
+EVENTO andar 0 (CaerRhew): voltou do povoado
+JOGADOR andar=0 nome=CaerRhew nivel=24 vida=135 turnos=70 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=359 seg=1
+EVENTO andar 53 (11): voltou para um andar já visitado
+EVENTO andar 53 (11): vendeu sai por 60
+EVENTO andar 53 (11): vendeu armadura de malha de fedor por 60
+EVENTO andar 53 (11): bebeu Poção de Cura com 38/135 contra espectro
+EVENTO andar 53 (11): ABRIU porta trancada
+EVENTO andar 53 (11): bebeu Poção de Cura com 25/135 contra Quebra-Rochas
+EVENTO andar 53 (11): bebeu Poção de Cura com 30/135 contra Quebra-Rochas
+EVENTO andar 53 (11): leu Teleporte para fugir de Quebra-Rochas
+EVENTO andar 53 (11): comeu ração
+EVENTO andar 53 (11): ABRIU porta trancada
+EVENTO andar 53 (11): desmontou itens: +3 fragmentos (tem 3)
+EVENTO andar 53 (11): bebeu poção da força
+EVENTO andar 53 (11): comeu ração
+JOGADOR andar=53 nome=11 nivel=25 vida=140 turnos=608 mortos=24 dado=1403 tomado=314 mortes=0 itens=14 ouro=849 seg=15
+EVENTO andar 54 (12): PULOU O ANDAR (parado no mesmo lugar, alvo 695): vai para o próximo
+MAPA andar 54 (35x41) herói em 537
+###################################
+###################################
+###############??????##############
+###############??????##############
+###############??????##############
+##########.........??##############
+##########.#.???.#.??##.###########
+##########...???...??#...##########
+###?????.#.???????...#....#########
+##?.....?######??????#......#######
+##?.....?##############.....#######
+##?.....?..########################
+###????........#......#.###..######
+##########.....##.......###########
+###.....##....##...??...##......###
+##......###.@###..????..#........##
+##......########...??...#........##
+##....<.#########......##........##
+###....###########......#........##
+#########################.....>..##
+###?....?################........##
+###??.#.?##########################
+###??...?##...??...#####..?#????###
+###????..#....??....####.??#????###
+###??????#.............#.??#????###
+###??????#...???.......#.??#.???###
+##########...???.......#.??#....###
+##########..????.?.....#..?#....###
+##########?.?....??....##.#########
+##########?.......??#..#.....######
+###########........#####.##########
+###################################
+###########..#...#.......##########
+###########..#...#.......##########
+###########..#...#??.?...##########
+##################??.?...##########
+###########..#...#...??..##########
+###########..#...#....??###########
+###########..#...##################
+###################################
+###################################
+JOGADOR andar=54 nome=12 nivel=25 vida=140 turnos=68 mortos=2 dado=194 tomado=10 mortes=0 itens=3 ouro=1100 seg=4
+EVENTO andar 55 (13): comprou pergaminho do Aprimoramento por 900
+EVENTO andar 55 (13): melhorou katana de gelo para +9
+EVENTO andar 55 (13): jogou poção da chama líquida em Quebra-Rochas
+EVENTO andar 55 (13): comeu ração
+EVENTO andar 55 (13): ABRIU porta trancada
+EVENTO andar 55 (13): bebeu Poção de Cura com 33/140 contra Quebra-Rochas
+EVENTO andar 55 (13): bebeu Poção de Cura com 47/140 contra Torreta Mágica
+EVENTO andar 55 (13): comeu ração
+JOGADOR andar=55 nome=13 nivel=25 vida=140 turnos=484 mortos=19 dado=1904 tomado=337 mortes=0 itens=10 ouro=551 seg=11
+EVENTO andar 56 (14): foi ao povoado Caer Rhew
+JOGADOR andar=56 nome=14 nivel=25 vida=140 turnos=1 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=551 seg=0
+EVENTO andar 0 (CaerRhew): CUMPRIU missão de Lorcan, the Hunter
+EVENTO andar 0 (CaerRhew): voltou do povoado
+JOGADOR andar=0 nome=CaerRhew nivel=25 vida=140 turnos=24 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=551 seg=0
+EVENTO andar 56 (14): voltou para um andar já visitado
+EVENTO andar 56 (14): usou poção da pressa contra DM-200
+EVENTO andar 56 (14): bebeu poção da força
+EVENTO andar 56 (14): comeu ração
+EVENTO andar 56 (14): ABRIU porta trancada
+EVENTO andar 56 (14): comeu ração
+EVENTO andar 56 (14): bebeu Poção de Cura com 45/145 contra Torreta Mágica
+JOGADOR andar=56 nome=14 nivel=26 vida=145 turnos=619 mortos=19 dado=2282 tomado=264 mortes=0 itens=9 ouro=1651 seg=16
+EVENTO andar 57 (14a): foi ao povoado Carn Dubh
+JOGADOR andar=57 nome=14a nivel=26 vida=145 turnos=8 mortos=2 dado=272 tomado=26 mortes=0 itens=0 ouro=1651 seg=0
+EVENTO andar 0 (CarnDubh): CUMPRIU missão de Brother Fergus
+EVENTO andar 0 (CarnDubh): colocou anel da sorte
+EVENTO andar 0 (CarnDubh): voltou do povoado
+JOGADOR andar=0 nome=CarnDubh nivel=26 vida=145 turnos=13 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1651 seg=0
+EVENTO andar 57 (14a): voltou para um andar já visitado
+EVENTO andar 57 (14a): bebeu Poção de Cura com 35/145 contra Golem de Rocha Negra
+EVENTO andar 57 (14a): MORREU (nível 26, perto de Golem de Rocha Negra, fazendo luta com Golem de Rocha Negra, BedrockGolem Log ClassSpecial ComboStrikeTracker Haste chão:1)
+JOGADOR andar=57 nome=14a nivel=27 vida=150 turnos=190 mortos=4 dado=742 tomado=292 mortes=1 itens=0 ouro=1905 seg=5
+EVENTO andar 58 (14b): comeu ração
+EVENTO andar 58 (14b): usou poção da pressa contra DM-200
+EVENTO andar 58 (14b): comeu salgado
+EVENTO andar 58 (14b): situação: esperar, alvo 234, herói em 283, vida 89/150
+EVENTO andar 58 (14b): PULOU O ANDAR (parado no mesmo lugar, alvo 234): vai para o próximo
+MAPA andar 58 (41x38) herói em 283
+#########################################
+#########################################
+##########...#..##########....###########
+##########...#..##########.....##########
+##########...#..##########.....##########
+##############..##########...>.##########
+##########...#..##########.....#...?.@###
+##########...#..################...????##
+##########...#..#..........#####??.????##
+#################..........#####??...?.##
+#################..........#####.......##
+#################..........#####..?...###
+###########.....#..........##############
+#########...#####..........#.....?#######
+#########.#?#####..........#??????#######
+#######.....#####..........#??????#######
+##################.........#......#######
+###??...#####################.......#####
+##.......###########.#.....##..???..#####
+##..??...#######.....#.....#..?????..####
+##?.??...#######.#.###.....#..?????..####
+##..??..?#######...####....#..?????..####
+###.???.?#######.###########..?????..####
+###########....#.############..????.#####
+########.#..?<.##############.....?.#####
+########.#...?.################...#######
+########.#.....##########################
+###########...###########################
+#########################################
+###########?...#......###################
+###########??#.#.......##################
+###########?...#...?...##################
+###########????#.???.??##################
+################???..??##################
+################?......##################
+#################.....###################
+#########################################
+#########################################
+JOGADOR andar=58 nome=14b nivel=27 vida=150 turnos=410 mortos=16 dado=1865 tomado=128 mortes=0 itens=7 ouro=2443 seg=21
+EVENTO andar 59 (14c): comeu ração de suprimento
+JOGADOR andar=59 nome=14c nivel=28 vida=155 turnos=334 mortos=13 dado=1462 tomado=59 mortes=0 itens=6 ouro=2993 seg=7
+EVENTO andar 60 (14d): foi ao povoado Caer Rhew
+JOGADOR andar=60 nome=14d nivel=28 vida=155 turnos=1 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=2993 seg=0
+EVENTO andar 0 (CaerRhew): CUMPRIU missão de Saoirse, the Healer
+EVENTO andar 0 (CaerRhew): voltou do povoado
+JOGADOR andar=0 nome=CaerRhew nivel=28 vida=155 turnos=23 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=2993 seg=0
+EVENTO andar 60 (14d): voltou para um andar já visitado
+EVENTO andar 60 (14d): melhorou armadura de couro para +9
+EVENTO andar 60 (14d): comeu ração
+JOGADOR andar=60 nome=14d nivel=28 vida=155 turnos=150 mortos=6 dado=670 tomado=112 mortes=0 itens=7 ouro=2993 seg=3
+EVENTO andar 61 (14e): comeu ração
+EVENTO andar 61 (14e): jogou poção gélida em Xamã da Tempestade
+EVENTO andar 61 (14e): usou poção da pressa contra Xamã da Tempestade
+EVENTO andar 61 (14e): bebeu Poção de Cura com 51/155 contra Xamã da Tempestade
+EVENTO andar 61 (14e): comeu ração
+JOGADOR andar=61 nome=14e nivel=28 vida=155 turnos=640 mortos=19 dado=2092 tomado=287 mortes=0 itens=4 ouro=3509 seg=17
+EVENTO andar 62 (14f): ABRIU porta trancada
+EVENTO andar 62 (14f): desviou de um golpe marcado pela primeira vez
+EVENTO andar 62 (14f): comeu maçã verde
+EVENTO andar 62 (14f): bebeu Poção de Cura com 37/155 contra Rei de Diamante
+JOGADOR andar=62 nome=14f nivel=29 vida=160 turnos=248 mortos=12 dado=1465 tomado=207 mortes=0 itens=7 ouro=3509 seg=6
+EVENTO andar 63 (14g): comeu ração de suprimento
+EVENTO andar 63 (14g): ABRIU porta trancada
+EVENTO andar 63 (14g): desmontou itens: +64 fragmentos (tem 74)
+EVENTO andar 63 (14g): FORJOU katana de gelo para Raro
+EVENTO andar 63 (14g): FORJOU armadura de couro para Raro
+EVENTO andar 63 (14g): FORJOU katana de gelo para Épico
+EVENTO andar 63 (14g): bebeu Poção de Cura com 55/160 contra piranha gigante
+EVENTO andar 63 (14g): comeu carne misteriosa
+JOGADOR andar=63 nome=14g nivel=29 vida=160 turnos=292 mortos=17 dado=2126 tomado=230 mortes=0 itens=10 ouro=3736 seg=7
+EVENTO andar 64 (14h): bebeu Poção de Cura com 49/160 contra gnoll xamã
+EVENTO andar 64 (14h): comeu carne misteriosa
+EVENTO andar 64 (14h): ABRIU porta trancada
+EVENTO andar 64 (14h): comeu carne misteriosa
+EVENTO andar 64 (14h): bebeu poção da força
+EVENTO andar 64 (14h): comeu ração
+JOGADOR andar=64 nome=14h nivel=30 vida=165 turnos=429 mortos=21 dado=2384 tomado=204 mortes=0 itens=12 ouro=5639 seg=10
+EVENTO andar 65 (14i): comprou pergaminho do Aprimoramento por 900
+EVENTO andar 65 (14i): comprou elixir de poder por 1350
+EVENTO andar 65 (14i): comprou fragmentos por 525
+EVENTO andar 65 (14i): melhorou katana de gelo para +10
+JOGADOR andar=65 nome=14i nivel=30 vida=165 turnos=239 mortos=10 dado=1238 tomado=68 mortes=0 itens=4 ouro=3040 seg=5
+EVENTO andar 66 (14j): foi ao povoado Caer Rhew
+JOGADOR andar=66 nome=14j nivel=30 vida=165 turnos=1 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=3040 seg=0
+EVENTO andar 0 (CaerRhew): CUMPRIU missão de Eithne, the Smith
+EVENTO andar 0 (CaerRhew): melhorou armadura de couro para +10
+EVENTO andar 0 (CaerRhew): voltou do povoado
+JOGADOR andar=0 nome=CaerRhew nivel=30 vida=165 turnos=17 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=3040 seg=0
+EVENTO andar 66 (14j): voltou para um andar já visitado
+EVENTO andar 66 (14j): comeu ração
+EVENTO andar 66 (14j): ABRIU porta trancada
+EVENTO andar 66 (14j): comeu ração
+JOGADOR andar=66 nome=14j nivel=30 vida=165 turnos=429 mortos=14 dado=1233 tomado=200 mortes=0 itens=1 ouro=3681 seg=10
+EVENTO andar 67 (14k): bebeu Invisibilidade para fugir de Quebra-Rochas
+EVENTO andar 67 (14k): MORREU (nível 30, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, Log ClassSpecial Invisibility chão:1)
+EVENTO andar 67 (14k): MORREU (nível 30, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute Log ClassSpecial ComboStrikeTracker Hex chão:1)
+EVENTO andar 67 (14k): ABRIU porta trancada
+EVENTO andar 67 (14k): comeu ração
+EVENTO andar 67 (14k): usou pergaminho da retribuição contra General Anão
+EVENTO andar 67 (14k): jogou poção de gás tóxico em General Anão
+EVENTO andar 67 (14k): MORREU (nível 30, perto de General Anão, fazendo luta com General Anão, CustomMob DwarfGeneral CustomMob CustomMob CustomMob Log ClassSpecial ComboStrikeTracker Haste chão:1)
+JOGADOR andar=67 nome=14k nivel=31 vida=170 turnos=379 mortos=19 dado=3507 tomado=306 mortes=3 itens=14 ouro=4215 seg=8
+EVENTO andar 68 (14l): comeu salgado
+EVENTO andar 68 (14l): ABRIU porta trancada
+EVENTO andar 68 (14l): ABRIU porta trancada
+EVENTO andar 68 (14l): ABRIU porta trancada
+EVENTO andar 68 (14l): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 68 (14l): mochila (35/41): RunicBlade Greataxe Greatshield WarScythe WarHammer ScaleArmor MailArmor ScaleArmor PlateArmor Void Vampire WandOfFrost WandOfFireblast TimekeepersHourglass SandalsOfNature PotionOfLevitation PotionOfMindVision PotionOfPurity ElixirOfMight PotionOfLiquidFlame PotionOfParalyticGas ScrollOfRemoveCurse ScrollOfRecharging ScrollOfLullaby Ankh Ankh Ankh Ankh Stylus Torch Fragments Bomb Recycle Waterskin VelvetPouch(0) fome=450
+EVENTO andar 68 (14l): comeu ração
+EVENTO andar 68 (14l): ABRIU porta trancada
+EVENTO andar 68 (14l): leu Remover Maldição
+EVENTO andar 68 (14l): ATAQUE SEM EFEITO contra Gnoll Bruto (herói 743, inimigo 776, ação null, arma katana de gelo, fazendo luta com Gnoll Bruto)
+EVENTO andar 68 (14l): leu pergaminho do acalento contra Gnoll Bruto
+EVENTO andar 68 (14l): MORREU (nível 31, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute RockWorm Log ClassSpecial ComboStrikeTracker ParalysisResist chão:14)
+EVENTO andar 68 (14l): ATAQUE SEM EFEITO contra Gnoll Bruto (herói 743, inimigo 776, ação null, arma katana de gelo, fazendo luta com Gnoll Bruto)
+EVENTO andar 68 (14l): ATAQUE SEM EFEITO contra Gnoll Bruto (herói 743, inimigo 776, ação null, arma katana de gelo, fazendo luta com Gnoll Bruto)
+EVENTO andar 68 (14l): MORREU (nível 31, perto de Gnoll Bruto, fazendo esperar, Brute RockWorm Log ClassSpecial chão:14)
+EVENTO andar 68 (14l): situação: luta com Gnoll Caçador, alvo 775, herói em 774, vida 44/170
+EVENTO andar 68 (14l): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 68 (14l): mochila (33/41): RunicBlade Greataxe Greatshield WarScythe WarHammer ScaleArmor MailArmor ScaleArmor PlateArmor Void Vampire WandOfFrost WandOfFireblast TimekeepersHourglass SandalsOfNature PotionOfLevitation PotionOfMindVision PotionOfPurity ElixirOfMight PotionOfParalyticGas ScrollOfRecharging ScrollOfTransmutation Ankh Ankh Ankh Ankh Stylus Torch Fragments Bomb Recycle Waterskin VelvetPouch(0) fome=450
+EVENTO andar 68 (14l): comeu ração
+EVENTO andar 68 (14l): MORREU (nível 31, perto de Gnoll Caçador, fazendo esperar, Log ClassSpecial chão:14)
+EVENTO andar 68 (14l): MORREU (nível 31, perto de Gnoll Caçador, fazendo esperar, Log ClassSpecial chão:14)
+EVENTO andar 68 (14l): MORREU (nível 31, perto de Gnoll Caçador, fazendo esperar, Log ClassSpecial chão:14)
+EVENTO andar 68 (14l): MORREU (nível 31, perto de ninguém, fazendo esperar, Log ClassSpecial ParalysisResist chão:14)
+EVENTO andar 68 (14l): MORREU (nível 31, perto de Gnoll Caçador, fazendo esperar, Log ClassSpecial chão:14)
+EVENTO andar 68 (14l): MORREU (nível 31, perto de Gnoll Caçador, fazendo esperar, Log ClassSpecial chão:14)
+EVENTO andar 68 (14l): MORREU (nível 31, perto de ninguém, fazendo descer, Log ClassSpecial Paralysis ParalysisResist chão:14)
+EVENTO andar 68 (14l): MORREU (nível 31, perto de ninguém, fazendo descer, Log ClassSpecial Burning Paralysis ParalysisResist chão:14)
+EVENTO andar 68 (14l): MORREU (nível 31, perto de Gnoll Bruto, fazendo esperar, Brute Log ClassSpecial Burning chão:14)
+EVENTO andar 68 (14l): MORREU (nível 31, perto de Gnoll Bruto, fazendo esperar, CustomMob RedShaman Brute Log ClassSpecial chão:14)
+EVENTO andar 68 (14l): PULOU O ANDAR (morreu 12 vezes aqui (último: Gnoll Bruto)): vai para o próximo
+MAPA andar 68 (33x38) herói em 804
+#################################
+#################################
+###########.....#################
+##########.......################
+##########.......################
+##########.......################
+###......#.......################
+##.......#.......################
+##.............?.########...#####
+##.>.....##.......#...###.#.#####
+##.......#...??...#..........####
+##########..????..#.###.#########
+########?#..????..#####.###....##
+########.#..????.....##.##.....##
+########.#...??.......#.##...<.##
+###########......##...#..#?....##
+####.....###....####.##.###...###
+####.....##############..########
+####.....####.######.##..########
+####?????###.........##..########
+####.....###.###......#..########
+####.....###.#........###########
+############..........##...#...##
+############..........##...#...##
+############@......#..###.###.###
+############.....###..##...#...##
+############..........##.......##
+################.#######...#...##
+#################################
+################.################
+##############...################
+########.....#.##################
+########.....#.##################
+########.....#.##################
+########.....####################
+#########....####################
+#################################
+#################################
+JOGADOR andar=68 nome=14l nivel=31 vida=170 turnos=981 mortos=21 dado=2275 tomado=827 mortes=12 itens=5 ouro=5386 seg=37
+EVENTO andar 69 (14m): MORREU (nível 31, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm Log ClassSpecial ComboStrikeTracker Haste chão:1)
+EVENTO andar 69 (14m): ABRIU porta trancada
+EVENTO andar 69 (14m): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 69 (14m): mochila (33/41): RunicBlade Greataxe Greatshield WarScythe WarHammer ScaleArmor MailArmor ScaleArmor PlateArmor Void Vampire WandOfFrost WandOfFireblast TimekeepersHourglass SandalsOfNature PotionOfLevitation PotionOfMindVision PotionOfPurity ElixirOfMight PotionOfParalyticGas ScrollOfRecharging ScrollOfMirrorImage Ankh Ankh Ankh Ankh Stylus Torch Fragments Bomb Recycle Waterskin VelvetPouch(0) fome=450
+EVENTO andar 69 (14m): comeu ração
+EVENTO andar 69 (14m): jogou poção de gás paralítico em Matriarca das Teias
+EVENTO andar 69 (14m): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 69 (14m): mochila (32/41): RunicBlade Greataxe Greatshield WarScythe WarHammer ScaleArmor MailArmor ScaleArmor PlateArmor Void Vampire WandOfFrost WandOfFireblast TimekeepersHourglass SandalsOfNature PotionOfLevitation PotionOfMindVision PotionOfPurity ElixirOfMight ScrollOfRecharging ScrollOfMirrorImage Ankh Ankh Ankh Ankh Stylus Torch Fragments Bomb Recycle Waterskin VelvetPouch(1) fome=450
+EVENTO andar 69 (14m): comeu ração
+EVENTO andar 69 (14m): comeu maçã verde
+EVENTO andar 69 (14m): ABRIU porta trancada
+EVENTO andar 69 (14m): ABRIU porta trancada
+EVENTO andar 69 (14m): colocou anel do poder
+JOGADOR andar=69 nome=14m nivel=32 vida=181 turnos=678 mortos=26 dado=2848 tomado=222 mortes=1 itens=9 ouro=7207 seg=15
+EVENTO andar 70 (14n): comeu carne misteriosa
+EVENTO andar 70 (14n): ABRIU porta trancada
+EVENTO andar 70 (14n): comeu ração de suprimento
+EVENTO andar 70 (14n): ABRIU porta trancada
+EVENTO andar 70 (14n): mochila cheia: largou lança de arremesso
+EVENTO andar 70 (14n): comeu ração
+EVENTO andar 70 (14n): mochila cheia: largou armadura de escamas de deslocamento
+JOGADOR andar=70 nome=14n nivel=32 vida=181 turnos=427 mortos=18 dado=2274 tomado=170 mortes=0 itens=12 ouro=8231 seg=8
+JOGADOR resultado=concluida (fim do trecho)
+JOGADOR andar=71 nome=14o nivel=32 vida=181 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=8231 seg=0
+JOGADOR fim (fim do trecho) SPECTRAL andar=71 nivel=32 mortes=17 primeira_morte_andar=57 faltou_comida=4 missoes=5/5 gastou=3675 vendeu=120 runa=0 desmontou=12 forjou=3 poderes={Passo Sombra=733} alquimia={} sem_tempo={luta com aranha da caverna=3; pegar item=5; explorar=8; luta com Gnoll Caçador=131; luta com gnoll xamã=2; luta com Matriarca das Teias=1; descer=59; luta com Morcego Vampiro=2; luta com Gnoll Bruto=30; luta com Quebra-Rochas=14; luta com DM-200=119; luta com Goblin=1} portas=20 sementes=1 erros_do_robo=0 minutos=3 build=katana de gelo +10 | armadura de couro de super crescimento +10
+AVISO erros registrados no teste: 0
+FIM
