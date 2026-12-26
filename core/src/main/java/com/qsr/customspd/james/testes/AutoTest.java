@@ -680,6 +680,10 @@ public class AutoTest {
 			MapShow.frame(DIR);
 			return;
 		}
+		if (PortalShow.busy()) {
+			PortalShow.frame(DIR);
+			return;
+		}
 		if (TownShow.busy()) {
 			TownShow.frame(DIR);
 			return;
@@ -773,6 +777,7 @@ public class AutoTest {
 				else if (DanoShow.ON) DanoShow.frame(DIR);
 				else if (MapShow.ON) MapShow.frame(DIR);
 				else if (ForjaShow.ON) ForjaShow.frame(DIR);
+				else if (PortalShow.ON) PortalShow.frame(DIR);
 				else if (TownShow.ON) TownShow.frame(DIR);
 				else if (AmuletShow.ON) AmuletShow.frame(DIR);
 				else if (ArenaShow.ON) ArenaShow.frame(DIR);

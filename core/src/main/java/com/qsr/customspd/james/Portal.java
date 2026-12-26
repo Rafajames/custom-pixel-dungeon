@@ -1,6 +1,7 @@
 package com.qsr.customspd.james;
 
 import com.qsr.customspd.messages.Tr;
+import com.qsr.customspd.Assets;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Char;
 import com.qsr.customspd.actors.buffs.Buff;
@@ -11,14 +12,19 @@ import com.qsr.customspd.assets.Asset;
 import com.qsr.customspd.assets.GeneralAsset;
 import com.qsr.customspd.levels.Level;
 import com.qsr.customspd.scenes.GameScene;
-import com.qsr.customspd.scenes.InterlevelScene;
+import com.qsr.customspd.sprites.CharSprite;
 import com.qsr.customspd.sprites.MobSprite;
+import com.qsr.customspd.ui.Window;
 import com.qsr.customspd.windows.WndMessage;
 import com.qsr.customspd.windows.WndOptions;
+import com.watabou.noosa.ColorBlock;
 import com.watabou.noosa.Game;
 import com.watabou.noosa.TextureFilm;
 import com.watabou.utils.Bundle;
+import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.Callback;
+import com.watabou.utils.PointF;
+import com.watabou.utils.Random;
 
 /** Portal arcano da aldeia: abre o menu dos andares (mapa); em mods com outro mapa, leva ao andar mais fundo alcançado. */
 public class Portal extends NPC {
@@ -92,6 +98,7 @@ public class Portal extends NPC {
 	public boolean interact(Char c) {
 		if (c != Dungeon.hero) return true;
 		final Hero hero = Dungeon.hero;
+		used = this;
 		Game.runOnRenderThread(new Callback() {
 			@Override
 			public void call() {
@@ -102,8 +109,7 @@ public class Portal extends NPC {
 						@Override
 						protected void onSelect(int index) {
 							if (index == 0) {
-								Fx.vortex(Portal.this.pos, 0x7B3FE4, 1.5f);
-								WndRegion.go(Towns.KEYS[gate]);
+								travel(Towns.KEYS[gate]);
 							} else if (index == 1) {
 								GameScene.show(new WndWorld(gate - 1));
 							}
@@ -126,11 +132,7 @@ public class Portal extends NPC {
 					@Override
 					protected void onSelect(int index) {
 						if (index != 0) return;
-						Fx.vortex(Portal.this.pos, 0x7B3FE4, 1.5f);
-						InterlevelScene.mode = InterlevelScene.Mode.RETURN;
-						InterlevelScene.returnLevel = s.deepestName;
-						InterlevelScene.returnPos = -1;
-						Game.switchScene(InterlevelScene.class);
+						travel(s.deepestName);
 					}
 				});
 			}
@@ -138,18 +140,147 @@ public class Portal extends NPC {
 		return true;
 	}
 
+	/** portal que o herói tocou por último: é nele que a viagem escolhida no mapa entra */
+	private static Portal used;
+
+	/** viaja para o andar: o herói entra no portal ao lado dele e só então a tela muda */
+	public static void travel(String floor) {
+		if (Dungeon.hero == null || floor == null) return;
+		Portal p = used;
+		used = null;
+		boolean near = p != null && p.sprite != null && p.sprite.parent != null && Dungeon.hero.sprite != null
+				&& Dungeon.level.mobs.contains(p) && Dungeon.level.adjacent(p.pos, Dungeon.hero.pos);
+		if (near) GameScene.show(new Entering(p, floor));
+		else WndRegion.go(floor);
+	}
+
+	/**
+	 * O herói corre para dentro do arco, encolhe no redemoinho e some num clarão. É uma janela invisível: ela segura os
+	 * toques sem mexer no turno, e se a tela for refeita no meio (celular virado) o herói só continua onde estava.
+	 */
+	public static class Entering extends Window {
+		private static final float RUN = 0.35f, SUCK = 0.6f, WIDE = 0.68f, TALL = 0.78f, SPLIT = 0.86f, END = 1.25f;
+		private static final int WHITE_BAR = 0xFFFFFFFF, PINK = 0xFF8FB4, LILAC = 0x946BF2;
+
+		private final CharSprite hero, arch;
+		private final String floor;
+		private final PointF from, door, core;
+		private final ColorBlock bar, tip;
+		private float t, dust;
+		private boolean flashed, gone;
+
+		public Entering(Portal portal, String floor) {
+			super();
+			this.floor = floor;
+			chrome.visible = false;
+			shadow.visible = false;
+			hero = Dungeon.hero.sprite;
+			arch = portal.sprite;
+			hero.interruptMotion();
+			hero.turnTo(Dungeon.hero.pos, portal.pos);
+			hero.parent.bringToFront(hero);
+			hero.origin.set(hero.width / 2, hero.height / 2);
+			hero.runInPlace();
+			from = hero.center();
+			PointF c = arch.center();
+			door = new PointF(c.x, c.y + 9);
+			core = new PointF(c.x, c.y - 2);
+			bar = new ColorBlock(1, 1, WHITE_BAR);
+			tip = new ColorBlock(1, 1, WHITE_BAR);
+			bar.visible = tip.visible = false;
+			GameScene.effect(bar);
+			GameScene.effect(tip);
+		}
+
+		@Override public void onBackPressed() {}
+
+		@Override
+		public void update() {
+			super.update();
+			if (gone) return;
+			t += Game.elapsed;
+			if (t < RUN) {
+				at(from, door, t / RUN, 1);
+				dust -= Game.elapsed;
+				if (dust <= 0) {
+					dust = 0.07f;
+					Fx.dot(hero.center().x, hero.y + hero.height - 1, 0, -4, 0x9A94A0, 2, 0.4f);
+				}
+			} else if (t < SUCK) {
+				float p = (t - RUN) / (SUCK - RUN);
+				at(door, core, p, 1 - 0.8f * p);
+			} else {
+				hero.visible = false;
+				if (!flashed) {
+					flashed = true;
+					Sample.INSTANCE.play(Assets.Sounds.TELEPORT);
+					for (int i = 0; i < 7; i++) {
+						float a = Random.Float(6.283f), v = Random.Float(18, 40);
+						Fx.dot(core.x, core.y, (float) Math.cos(a) * v, (float) Math.sin(a) * v, i % 3 == 0 ? LILAC : PINK, 2, Random.Float(0.35f, 0.6f));
+					}
+				}
+				if (t < WIDE) line(bar, 0, 9, 2);
+				else if (t < TALL) line(bar, 0, 3, 10);
+				else if (t < SPLIT) {
+					line(bar, -5, 1, 3);
+					line(tip, 5, 1, 3);
+				} else bar.visible = tip.visible = false;
+				float glow = t < TALL ? 0 : Math.max(0, 0.25f * (1 - (t - TALL) / 0.3f));
+				if (glow > 0) arch.tint(LILAC, glow);
+				else arch.resetColor();
+			}
+			if (t >= END) {
+				gone = true;
+				WndRegion.go(floor);
+			}
+		}
+
+		/** põe o meio do herói entre dois pontos, no tamanho pedido (o desenho encolhe em volta do próprio meio) */
+		private void at(PointF a, PointF b, float p, float scale) {
+			hero.scale.set(scale);
+			hero.x = a.x + (b.x - a.x) * p - hero.width / 2;
+			hero.y = a.y + (b.y - a.y) * p - hero.height / 2;
+		}
+
+		private void line(ColorBlock b, float dy, float w, float h) {
+			b.visible = true;
+			b.size(w, h);
+			b.x = core.x - w / 2;
+			b.y = core.y + dy - h / 2;
+		}
+
+		@Override
+		public void destroy() {
+			super.destroy();
+			bar.killAndErase();
+			tip.killAndErase();
+		}
+	}
+
+	/** arco de pedra de duas casas de largura (tools/make_portal.py); o pé do arco fica na casa do portal */
 	public static class PortalSprite extends MobSprite {
 		public PortalSprite() {
 			super();
+			perspectiveRaise = 3 / 16f;
 			texture(Asset.getAssetFilePath(GeneralAsset.JAMES_PORTAL));
-			TextureFilm frames = new TextureFilm(texture, 16, 22);
-			idle = new Animation(8, true);
-			idle.frames(frames, 0, 1, 2, 3, 4, 5, 6, 7);
+			TextureFilm frames = new TextureFilm(texture, 32, 34);
+			idle = new Animation(10, true);
+			idle.frames(frames, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11);
 			run = idle.clone();
 			attack = idle.clone();
 			die = new Animation(1, false);
 			die.frames(frames, 0);
 			play(idle);
 		}
+
+		@Override
+		public void link(Char ch) {
+			super.link(ch);
+			renderShadow = false; //a sombra já vem no desenho
+			if (parent != null) parent.sendToBack(this); //o arco é largo: não cobre quem está ao lado
+		}
+
+		/** a luz da pedra vem de um lado só: o arco não vira */
+		@Override public void turnTo(int from, int to) {}
 	}
 }

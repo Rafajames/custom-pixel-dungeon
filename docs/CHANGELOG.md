@@ -1,5 +1,10 @@
 # Changelog
 
+## Portais novos
+
+- Os portais agora são um arco de pedra grande, com um redemoinho roxo de miolo rosa que gira sem parar.
+- O herói entra de verdade no portal: corre para dentro do arco, encolhe no redemoinho e some num clarão.
+
 ## Druida amiga do mato
 
 - A Druida enxerga através da grama alta, em qualquer forma.
