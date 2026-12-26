@@ -101,7 +101,7 @@ public class AutoTest {
 
 	/** o que o teste dos andares tem de ter feito; sem isso, "nenhuma falha" quer dizer que nada foi testado */
 	private static final String[] MUST = {"OK andar ", "OK varinha de gelo", "OK medida poder ", "OK medida especial ", "OK medidas feitas",
-			"OK salvar e abrir", "OK volta-no-tempo", "OK escadas"};
+			"OK salvar e abrir", "OK volta-no-tempo", "OK escadas", "OK voltar para a arena"};
 	private static final int[] ran = new int[MUST.length];
 
 	/** no fim do teste dos andares: acusa o que não rodou */
@@ -508,6 +508,12 @@ public class AutoTest {
 
 	/** depois de voltar no tempo: desce pela escada da aldeia e sobe de volta pela escada do andar 2 */
 	private static void stairs() {
+		if (stairs == 4) {
+			if (!ArenaReturn.step()) return;
+			checkRan();
+			finish();
+			return;
+		}
 		boolean inGame = Game.scene() instanceof GameScene && Dungeon.hero != null && Dungeon.level != null
 				&& Dungeon.hero.ready;
 		String want = stairs == 0 || stairs == 3 ? Dungeon.layout.getStart()
@@ -524,8 +530,7 @@ public class AutoTest {
 		waiting = 0;
 		if (stairs == 3) {
 			log("OK escadas: desceu ao andar 2 e subiu de volta para a aldeia");
-			checkRan();
-			finish();
+			stairs = 4;
 			return;
 		}
 		if (stairs == 1) stairs = 2;

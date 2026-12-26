@@ -209,6 +209,7 @@ Não mudam a partida. Nota: [publicacao-ci.md](publicacao-ci.md). As prévias ro
 | `testes/PowerCheck` | Mede dano e efeito dos poderes e dos especiais de cajado |
 | `testes/SaveCheck` | Sair no meio do turno não estraga a gravação |
 | `testes/ReopenCheck` | Salvar, abrir e comparar |
+| `testes/ArenaReturn` | Sair da luta de um mini chefe sem vencer e voltar, pelo mapa e pela escada de baixo |
 | `testes/CopyCheck` | Entrega de itens da Cópia do Pacto |
 | `testes/CopyGearCheck` | Equipar a cópia: menu, 12 varinhas, posturas e queda. Vitrine `equipar` tira as fotos |
 | `testes/Balance` | Tabela de equilíbrio |

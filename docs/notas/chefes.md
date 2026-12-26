@@ -13,6 +13,10 @@
 - **Fera Ratazana (20/12, publicado):** só sente dano enquanto come a isca (`ArenaStuff.Bait`, item da arena, não é comida);
   isca nova cai na arena se não houver nenhuma. Isca com brilho verde.
 
+- **Voltar à arena no meio da luta (26/12, em branch):** durante a luta a arena não tem escadas, e voltar a ela (pelo mapa,
+  ou subindo do andar de baixo) fechava o jogo nos andares de mini chefe. Agora o herói volta para onde a luta
+  começou e ela continua. `Level.arrivalCell`; conferido por `testes/ArenaReturn`.
+
 ## Preferências do James
 - Placa (20/12, publicada): não tapa mais a passagem; ao encostar nela, o texto abre sozinho (antes só pela lupa).
 - Andares que o robô de testes não consegue sair (7, 12, 17... 27): causa ainda não achada. O teste agora grava o mapa em texto quando trava (publicado junto com a placa).

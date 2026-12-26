@@ -49,9 +49,11 @@ public class Fadeleaf extends Plant {
 			
 			((Hero)ch).curAction = null;
 			
-			if (((Hero) ch).subClass == HeroSubClass.WARDEN && Dungeon.interfloorTeleportAllowed()){
+			//a arena de um mini chefe não tem escada durante a luta: a Guardiã vai para um lugar qualquer, como os outros
+			LevelTransition entrance = Dungeon.level.getTransition(LevelTransition.Type.REGULAR_ENTRANCE);
+			if (((Hero) ch).subClass == HeroSubClass.WARDEN && entrance != null && Dungeon.interfloorTeleportAllowed()){
 
-				ScrollOfTeleportation.teleportToLocation(ch, Dungeon.level.getTransition(LevelTransition.Type.REGULAR_ENTRANCE).cell());
+				ScrollOfTeleportation.teleportToLocation(ch, entrance.cell());
 				
 			} else {
 				ScrollOfTeleportation.teleportChar(ch, Fadeleaf.class);
