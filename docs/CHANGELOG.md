@@ -2,7 +2,7 @@
 
 ## Ankhs, ouro e missões
 
-- Mais ouro no jogo todo, principalmente no início: até o andar 10 cada monte vale o triplo, e depois entre uma vez e meia e o dobro.
+- Mais ouro no jogo todo, principalmente no início: até o andar 10 cada monte vale o triplo, e o dobro do 27 ao 52 e do 106 em diante. No meio, onde já sobrava, sobe pouco.
 - São 10 Ankhs à venda no jogo: 5 nas lojas fixas e 5 com o mercador viajante, nos andares 15, 45, 65, 95 e 125, mais baratos do que antes.
 - Missão nova da Sacerdotisa: três velas do templo foram roubadas e estão nos andares 8, 11 e 14. Quem as devolve ganha um Ankh.
 - Libertar a Sacerdotisa da sombra do amuleto falso agora dá um Ankh abençoado.

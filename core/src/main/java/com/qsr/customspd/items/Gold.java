@@ -89,7 +89,7 @@ public class Gold extends Item {
 	 * ouro a mais por andar mostrado {andar, vezes}, em linha reta entre os pontos. James (26/12): o jogo tinha pouco
 	 * dinheiro, principalmente no início. No fim sobe um pouco de novo porque lá os preços são 5 vezes os do começo.
 	 */
-	private static final float[][] PLENTY = { {10, 3f}, {27, 2f}, {78, 2f}, {84, 1.5f}, {105, 1.5f}, {106, 2f} };
+	private static final float[][] PLENTY = { {10, 3f}, {27, 2f}, {52, 2f}, {60, 1.25f}, {105, 1.25f}, {106, 2f} };
 
 	public static float plenty( int floor ) {
 		if (floor <= PLENTY[0][0]) return PLENTY[0][1];
