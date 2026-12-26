@@ -214,3 +214,20 @@
   Shattered, cada ninho vivo troca uma larva do Yog por um demônio estripador, que é quem mais mata nessa luta. O chefe é vencível.
 - Outros chefes: só o **Rei dos Anões** (105) tem o mesmo defeito (50 fixo em `DwarfKing.damage`); fica com a conversa do 71 ao 100. Goo,
   Tengu, DM-300, Guardiã e os chefes de `james/boss` já usam fração da vida.
+
+## Trecho 1 a 27 na junção (26/12, em branch, esperando o ok do James)
+- **Mudança no jogo**: a Besta Tóxica e o Caranguejo Couraçado só aparecem do 3º andar da masmorra em diante (`NewMobs.CRAB_DEPTH`). São
+  caranguejos do Shattered, que lá só vêm no 3º. O coordenador mandou seguir; o James ainda não aprovou.
+- **Efeito, medido nos dois primeiros andares da masmorra** (88 partidas de cada lado, mesmo robô): 2,28 para 1,29 mortes por andar
+  (erro 0,25 e 0,16). No 1º andar, de 1,7 para 0,65. Nas 33 partidas do 1 ao 27 o efeito some no meio da sorte (0,92 e 0,85 do 2 ao 10).
+- **O robô é que exagerava o começo**: com o jogo igual, só consertar o robô baixou o 2 ao 10 de 3,2 para 0,9 e o 11 ao 26 de 0,6 para 0,15.
+  Agora ele, ao morrer, recomeça na entrada do andar com a vida cheia e não volta ao item que o matou (`JAMES_RENASCE=perto` traz o jeito
+  antigo; em arena fechada fica no lugar, só com a vida cheia); joga a isca da Fera Ratazana (andar 7: de 26 partidas com 12 mortes para
+  nenhuma); atira com o cajado e chama o companheiro do Sino.
+- **Por isso os números do 50 em diante, medidos com o robô antigo, não se comparam com estes** e precisam ser medidos de novo.
+- **Invocador não é fraco**: o robô nunca atirava com o cajado (o Mago também não) nem chamava o companheiro. Agora 0,7 por andar do 2 ao 10,
+  abaixo da média. Entre os 11, vai de 0,25 (Espectral) a 1,5 (Clérigo e Duelista); com 3 partidas de cada, só a sorte já explica boa parte.
+- Com a mudança, 33 partidas: 2 a 10 com 0,85 (erro 0,13), 11 a 26 com 0,23, sem contar mini chefes. Experiência em todo andar, nível 15 a 18 no
+  fim do 27, nenhuma queda. O que mais mata no começo: gás de armadilha, espectros, enxame de moscas e piranhas.
+- O robô não faz a história do amuleto falso no 27: vence o chefe e "pula".
+- O aviso "waited more than 10 seconds on levelgen" aparece em toda troca de andar no robô rápido e é falso: o relógio do jogo corre acelerado.
