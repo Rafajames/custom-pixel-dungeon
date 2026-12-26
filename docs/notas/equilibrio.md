@@ -357,3 +357,9 @@
 - **Os puxados 15, 20 e 25 continuam sem se destacar**: 0,8, e os outros 0,9 (nos mapas antigos, 0,9 contra 0,6). Para o James sentir, falta mais força neles.
 - **Um golpe injusto em 8.308**: no 23, uma estátua animada tirou 106 em cada 100 da vida da Druida. Sugestão: a estátua não receber o aumento
   de dano da tabela. O segundo pior golpe tirou 53%.
+- **Os dois pontos acima foram acertados** (commit 6e46462, sem publicar, sem ok do James): puxados com a força toda do 15 em diante (antes, do 28) e
+  estátua animada sem o aumento de dano da tabela, no jogo inteiro (o alívio continua valendo para ela).
+- Medido em mapas novos (66 partidas, sementes 13 a 18, nenhuma travou): puxados 15, 20 e 25 com 1,05 (erro 0,14), os outros com 0,61 (erro 0,05);
+  11 a 26 com 0,71 no total; 2 a 10 com 0,73. O 10 (0,5) segue igual aos vizinhos, de propósito leve.
+- Golpes diretos do 2 ao 26, 30 mil: nenhum tirou a vida inteira. Do 11 em diante o pior tirou 62% (Mímico Dourado, no 25); no 1º andar da masmorra,
+  76% (estátua). No 27 o Goo chega a 61%. Magia, gás e fogo não entram nessa conta.
