@@ -398,3 +398,12 @@
 - **Atenção**: 28 ao 78 e 79 em diante foram acertados com partidas curtas. Se o exagero continua mais fundo, esses trechos estão mais fáceis do que a
   medida diz: o 28, 29 e 31 dão 0,7 e a meta sugerida é 2. Conferir com partidas desde o 1º andar antes de mexer ou publicar.
 - Do 1 ao 27 nesta versão: 2 a 10 com 0,8; 11 a 26 com 0,65; puxados com 1,0 e os outros com 0,5.
+
+## 28 ao 52 com partidas desde o primeiro andar: Besteiro, Druida, Lutador, Espectral e Invocador (26/12, só medição)
+- Junção 0f5f172 com o robô que guarda o herói (e54d9b4), do 1 ao 53, sementes 23 a 30: 40 partidas, nenhuma travou nem fechou.
+- Mortes por andar do 28 ao 52: **1,2** (erro 0,2). Puxados (30, 35, 40, 45 e 50) 1,5; chefes e mini chefes 1,1; os outros 1,0. Meta sugerida: 2.
+  28 a 35 0,8; 36 a 43 1,4; 44 a 52 1,2. O Lich (37) deu 1,6 e deixou de ser pico.
+- **A média esconde dois grupos** (todos os andares; puxados): Besteiro 2,8 e 3,8; Druida 1,8 e 2,7; Lutador 0,8 e 0,6; Espectral 0,2 e 0,4;
+  Invocador 0,1 e 0,3. Endurecer o trecho para chegar a 2 pesaria mais em quem já está na meta ou acima dela.
+- As outras seis classes estão com a conversa do 1 ao 27; a média das onze só sai com as duas metades.
+- 80 heróis guardados (28 e 53) em `/mnt/project-files/jogador/herois/`.
