@@ -70,9 +70,10 @@ public class AppraiserShow {
 				common.collect();
 				Appraiser.firstAppraisal(common);
 				common.hint = 1; //alarme falso: a 2ª avaliação não acha nada e dá brinde
-				int before = hero.belongings.backpack.items.size();
+				int before = 0;
+				for (Item i : hero.belongings.backpack.items) before += i.quantity();
 				boolean commonOk = Appraiser.deepAppraisal(common, hero);
-				AutoTest.log("AVALIADOR comum revelado=" + commonOk + " brinde=" + (hero.belongings.backpack.items.size() > before));
+				AutoTest.log("AVALIADOR comum revelado=" + commonOk + " brinde=" + (sumItems(hero) > before));
 				GameScene.show(new WndInfoItem(rare));
 			}
 			if (step == 60) capture(dir + "/avaliador_6_depois_da_segunda.png");
@@ -86,6 +87,12 @@ public class AppraiserShow {
 			AutoTest.log("FALHA previa avaliador: " + e);
 			AutoTest.finish();
 		}
+	}
+
+	private static int sumItems(Hero hero) {
+		int n = 0;
+		for (Item i : hero.belongings.backpack.items) n += i.quantity();
+		return n;
 	}
 
 	private static void capture(String path) {
