@@ -334,3 +334,11 @@
   Um nível acima (dano 2,1 no 78) já dava golpe de vida cheia e foi recusado. Magia e gás não entraram nessa conta.
 - Destoam no 53 ao 77: Besteiro 4,9 e Druida 4,5 acima; Invocador 1,1, Espectral 1,1 e Lutador 2,2 abaixo.
 - Falta: medir o jogo inteiro com os puxados, principalmente do 79 em diante, onde o robô já morria de 4 a 5 vezes por andar.
+
+## 106 ao final com os andares puxados (26/12, 33 partidas, sementes 7, 8 e 9, versão 1c063bf, sem publicar)
+- 5,3 mortes por andar (antes dos puxados 5,1, em outros mapas): 106 a 115 5,3; 116 a 125 5,0; 126 a 135 5,5. Dentro da meta sugerida, **tabela não mudou**. Nenhuma fechou nem travou.
+- Puxados (108, 114, 119, 124, 129 e 134): 7,9; os outros andares, 4,7.
+- **O robô desiste de um andar na 12ª morte**, então essas médias são um piso. Ele desistiu de 91 dos 198 andares puxados e de 171 dos 792 comuns
+  (nos dois juntos 26%, igual à medição sem os puxados). Se os puxados parecerem demais do 106 em diante, o ajuste é a força em `HardFloors.part`.
+- Por personagem: Ladino 8,7; Besteiro 8,1; Duelista 7,8 (10,2 sem o bônus dela); Clérigo 6,0; Druida 6,0; Guerreiro 5,8; Lutador 5,4; Caçadora 4,0;
+  Mago 3,3; Espectral 2,4; Invocador 0,7.
