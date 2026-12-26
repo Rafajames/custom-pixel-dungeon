@@ -8,6 +8,12 @@
 - Coração da Grama, no lugar do Coração do Raio: seus golpes curam de 5% a 20% do dano causado.
 - A forma de raio era a mais forte de todas. A de grama bate menos, mais perto do gelo, do ar e do fogo.
 
+## Druida amiga do mato
+
+- A Druida enxerga através da grama alta, em qualquer forma.
+- Raízes e plantas não prendem mais a Druida: nem a varinha de regeneração dela, nem as plantas na água, nem as raízes de um inimigo.
+- A ceguerva não cega nem aleija mais a Druida. Nos inimigos tudo continua igual.
+
 ## Erros que fechavam ou travavam a partida
 
 - A partida salva com as abelhas da Druida volta a abrir.

@@ -1292,6 +1292,7 @@ public abstract class Level implements Bundlable {
 			}
 			
 			if ((c instanceof Hero && ((Hero) c).subClass == HeroSubClass.WARDEN)
+				|| com.qsr.customspd.james.Druid.plantFriend(c) //a Druida enxerga através do mato alto
 				|| c instanceof YogFist.SoiledFist) {
 				if (blocking == null) {
 					System.arraycopy(Dungeon.level.losBlocking, 0, modifiableBlocking, 0, modifiableBlocking.length);

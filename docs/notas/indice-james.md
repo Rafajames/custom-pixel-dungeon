@@ -237,6 +237,7 @@ Não mudam a partida. Nota: [publicacao-ci.md](publicacao-ci.md). As prévias ro
 | `testes/HeroShow` | Prévia dos heróis redesenhados. Vitrine `herois` |
 | `testes/KnightShow` | Prévia do Necromante e do Doppelgänger. Vitrine `cavaleiro` |
 | `testes/MapShow` | Prévia do menu dos andares. Vitrine `mapa` |
+| `testes/GrassShow` | A Druida enxerga através do mato e as plantas não a prendem. Vitrine `mato` |
 | `testes/SnareShow` | Prévia e conferência de quem prende o inimigo que encosta. Vitrine `prender` |
 | `testes/SniperShow` | Prévia e conferência do Tiro Espiritual. Vitrine `atiradora` |
 | `testes/SpecialShow` | Prévia e conferência dos especiais. Vitrines `especial_FIGHTER`, `_ARCHER`, `_SPECTRAL`, `_SUMMONER`, `_WARRIOR`, `_ROGUE` e `_DRUID` |
