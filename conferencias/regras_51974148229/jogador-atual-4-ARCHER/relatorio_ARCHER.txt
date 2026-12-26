@@ -1,0 +1,2387 @@
+JOGADOR inicio ARCHER limite 60 min, runa: não tem
+EVENTO andar 0 (null): subclasse MARKSMAN
+EVENTO andar 0 (null): começa no andar 71 no nível 30
+EVENTO andar 71 (14o): foi ao povoado Carn Dubh
+JOGADOR andar=71 nome=14o nivel=30 vida=165 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=0
+EVENTO andar 0 (CarnDubh): aceitou missão de Brother Fergus (Você tem 0 de 1.)
+EVENTO andar 0 (CarnDubh): não conseguiu chegar à loja
+EVENTO andar 0 (CarnDubh): aceitou missão de Morag, the Gravedigger (Inimigos derrotados: 0 de 25.)
+EVENTO andar 0 (CarnDubh): voltou do povoado
+JOGADOR andar=0 nome=CarnDubh nivel=30 vida=165 turnos=56 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=1
+EVENTO andar 71 (14o): voltou para um andar já visitado
+EVENTO andar 71 (14o): foi ao povoado Caer Rhew
+JOGADOR andar=71 nome=14o nivel=30 vida=165 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=0
+EVENTO andar 0 (CaerRhew): aceitou missão de Eithne, the Smith (Você tem 0 de 15.)
+EVENTO andar 0 (CaerRhew): aceitou missão de Saoirse, the Healer (Você tem 0 de 3.)
+EVENTO andar 0 (CaerRhew): aceitou missão de Lorcan, the Hunter (Inimigos derrotados: 0 de 40.)
+EVENTO andar 0 (CaerRhew): voltou do povoado
+JOGADOR andar=0 nome=CaerRhew nivel=30 vida=165 turnos=80 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=0
+EVENTO andar 71 (14o): voltou para um andar já visitado
+EVENTO andar 71 (14o): usou o poder Tiro Perfurante pela primeira vez
+EVENTO andar 71 (14o): comeu ração
+EVENTO andar 71 (14o): bebeu Poção de Cura com 38/165 contra Matriarca das Teias
+EVENTO andar 71 (14o): ABRIU porta trancada
+EVENTO andar 71 (14o): usou poção da pressa contra estátua animada
+EVENTO andar 71 (14o): situação: luta com estátua animada, alvo 938, herói em 708, vida 96/165
+EVENTO andar 71 (14o): comeu ração
+EVENTO andar 71 (14o): situação: luta com estátua animada, alvo 938, herói em 1042, vida 85/165
+EVENTO andar 71 (14o): bebeu Poção de Cura com 51/165 contra Gnoll Bruto
+EVENTO andar 71 (14o): comeu ração
+EVENTO andar 71 (14o): situação: luta com estátua animada, alvo 938, herói em 1099, vida 129/165
+EVENTO andar 71 (14o): bebeu Poção de Cura com 47/165 contra Goblin
+EVENTO andar 71 (14o): bebeu Poção de Cura com 43/165 contra estátua animada
+EVENTO andar 71 (14o): MORREU (nível 30, perto de estátua animada, fazendo esperar, RedShaman BearTrap Log ClassSpecial Watch chão:20)
+EVENTO andar 71 (14o): MORREU (nível 30, perto de estátua animada, fazendo esperar, RedShaman BearTrap Log ClassSpecial Watch chão:20)
+EVENTO andar 71 (14o): MORREU (nível 30, perto de estátua animada, fazendo esperar, RedShaman BearTrap Log ClassSpecial Watch chão:20)
+EVENTO andar 71 (14o): MORREU (nível 30, perto de estátua animada, fazendo esperar, RedShaman BearTrap Log ClassSpecial Watch chão:20)
+EVENTO andar 71 (14o): MORREU (nível 30, perto de estátua animada, fazendo esperar, RedShaman BearTrap Log ClassSpecial Watch chão:20)
+EVENTO andar 71 (14o): MORREU (nível 30, perto de estátua animada, fazendo esperar, RedShaman BearTrap Log ClassSpecial Watch chão:20)
+EVENTO andar 71 (14o): MORREU (nível 30, perto de estátua animada, fazendo esperar, RedShaman BearTrap Log ClassSpecial Watch chão:20)
+EVENTO andar 71 (14o): MORREU (nível 30, perto de gnoll xamã, fazendo esperar, RedShaman BearTrap Log ClassSpecial Watch chão:20)
+EVENTO andar 71 (14o): MORREU (nível 30, perto de gnoll xamã, fazendo esperar, RedShaman BearTrap Log ClassSpecial Watch chão:20)
+EVENTO andar 71 (14o): MORREU (nível 30, perto de Homem-Lagarto, fazendo esperar, RedShaman BearTrap Log ClassSpecial Watch chão:20)
+EVENTO andar 71 (14o): MORREU (nível 30, perto de estátua animada, fazendo esperar, RedShaman BearTrap Log ClassSpecial Watch chão:20)
+EVENTO andar 71 (14o): MORREU (nível 30, perto de estátua animada, fazendo esperar, RedShaman BearTrap Log ClassSpecial Watch chão:20)
+EVENTO andar 71 (14o): PULOU O ANDAR (morreu 12 vezes aqui (último: estátua animada)): vai para o próximo
+MAPA andar 71 (56x39) herói em 1156
+########################################################
+########################################################
+#############?.??..#####################################
+#############?..???#####################################
+#############?....?#####################################
+#############.?...?#####################################
+#############???.??#######???#################...#######
+#############..?.??#?????????##########??????#....######
+#############??.??.#?...?????##########??????#.>..######
+####################?.#......##########?...??#....######
+##############????......??.#.##########?.#.??#....######
+#############.?.?..#??????...##.??....#......#....######
+#############....?.#######??.#........#########...######
+##############.??.############...?????##....###.......##
+##############################.....???##....###.......##
+##########.....###############........##....###????...##
+#########.......#######...??.#.......###....###????...##
+##??????#.......######.......####.#############.....??##
+##?....?#...<...#..??#...??..####...###########.....??##
+##?.....#.......#?...#..??...######.####......#......###
+##??????#########?.#.#...??..######.@.##.?????##########
+#########...#...#?...#....??.########....?????##########
+#########.#...#.#???.##....??###########??????##########
+########################...#############??????##########
+###.#..#......#....#..??...#?...?##....#################
+###.#.##.#########.#..??...#..#..#.....#################
+###.#....#.........#..??...#?...?#.....#################
+###.#..####..#######.......#?????##...##################
+###.##......##.....#...??.##?????#######################
+###.....#.#....#.###########?????#######################
+#####.##########...#####################################
+###............#.#######################################
+###.############...#####################################
+###..#.#.......#########################################
+###..#...###.#.#...#####################################
+###.##.###.###.#.#######################################
+###........#.......#####################################
+########################################################
+########################################################
+JOGADOR andar=71 nome=14o nivel=30 vida=165 turnos=1019 mortos=20 dado=2354 tomado=1223 mortes=12 itens=10 ouro=504 seg=19
+EVENTO andar 72 (14p): comeu ração
+EVENTO andar 72 (14p): situação: luta com Homem-Lagarto, alvo 492, herói em 762, vida 67/165
+EVENTO andar 72 (14p): situação: luta com Homem-Morcego, alvo 456, herói em 822, vida 25/170
+EVENTO andar 72 (14p): MORREU (nível 31, perto de gnoll xamã, fazendo esperar, BearTrap Log ClassSpecial Watch chão:30)
+EVENTO andar 72 (14p): MORREU (nível 31, perto de gnoll xamã, fazendo esperar, BearTrap Log ClassSpecial Watch chão:30)
+EVENTO andar 72 (14p): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 72 (14p): mochila (12/41): LeatherArmor ScaleArmor LeatherArmor LeatherArmor LeatherArmor Ankh Ankh Ankh Ankh SpiritBow Waterskin VelvetPouch(2) fome=450
+EVENTO andar 72 (14p): comeu ração
+EVENTO andar 72 (14p): MORREU (nível 31, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute BearTrap Log ClassSpecial Watch chão:2)
+EVENTO andar 72 (14p): situação: luta com Homem-Morcego, alvo 456, herói em 822, vida 48/170
+EVENTO andar 72 (14p): situação: esperar, alvo 456, herói em 822, vida 41/170
+EVENTO andar 72 (14p): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 72 (14p): mochila (12/41): LeatherArmor ScaleArmor LeatherArmor LeatherArmor LeatherArmor Ankh Ankh Ankh Ankh SpiritBow Waterskin VelvetPouch(2) fome=450
+EVENTO andar 72 (14p): comeu ração
+EVENTO andar 72 (14p): MORREU (nível 31, perto de Homem-Morcego, fazendo esperar, BearTrap Log ClassSpecial Watch chão:2)
+EVENTO andar 72 (14p): MORREU (nível 31, perto de Morcego Vampiro, fazendo esperar, BearTrap Log ClassSpecial Watch chão:2)
+EVENTO andar 72 (14p): MORREU (nível 31, perto de mímico, fazendo luta com mímico, RedShaman gás:CaveIn BearTrap Log ClassSpecial Watch chão:29)
+EVENTO andar 72 (14p): MORREU (nível 31, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm BearTrap Log ClassSpecial Watch chão:9)
+EVENTO andar 72 (14p): situação: luta com gnoll xamã, alvo 645, herói em 974, vida 30/170
+EVENTO andar 72 (14p): MORREU (nível 31, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm BearTrap Log ClassSpecial Watch chão:29)
+EVENTO andar 72 (14p): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 72 (14p): mochila (12/41): LeatherArmor ScaleArmor LeatherArmor LeatherArmor LeatherArmor Ankh Ankh Ankh Ankh SpiritBow Waterskin VelvetPouch(2) fome=450
+EVENTO andar 72 (14p): comeu ração
+EVENTO andar 72 (14p): MORREU (nível 31, perto de gnoll xamã, fazendo luta com gnoll xamã, BearTrap Log ClassSpecial Watch chão:29)
+EVENTO andar 72 (14p): MORREU (nível 31, perto de gnoll xamã, fazendo esperar, BearTrap Log ClassSpecial Watch chão:29)
+EVENTO andar 72 (14p): situação: luta com gnoll xamã, alvo 645, herói em 924, vida 34/170
+EVENTO andar 72 (14p): MORREU (nível 31, perto de gnoll xamã, fazendo esperar, BearTrap Log ClassSpecial Watch chão:29)
+EVENTO andar 72 (14p): MORREU (nível 31, perto de gnoll xamã, fazendo esperar, BearTrap Log ClassSpecial Watch chão:29)
+EVENTO andar 72 (14p): PULOU O ANDAR (morreu 12 vezes aqui (último: gnoll xamã)): vai para o próximo
+MAPA andar 72 (47x34) herói em 924
+###############################################
+###############################################
+############.....##..##########################
+###########......#....#########################
+###########......#....#########################
+###########......#....#########################
+###########......##....########################
+####################........###################
+###########.########........###################
+###########......#..........#####....##########
+###########..#???#####......####??.?..#########
+############.#???#####......#.##.?.?..#########
+############.#########.....##..#...??.#########
+############.########.....#######...??#########
+###############################################
+########.....#########.##......################
+#######...<..#########.#.......#########.....##
+#######?.....########..........####..........##
+#######.?....#...####..........###...........##
+########....####.####.......##.@.............##
+################....#.......######...........##
+##.......############......#######..>........##
+##.......############......########.........###
+##...#...############...###############.#######
+##.......#############..#############...#######
+##.......############################.#########
+##.......#############.....??##.......#########
+######################??.#...#......###########
+######################??...??#......###########
+######################???????#......###########
+######################???????#......###########
+######################???????##.....###########
+###############################################
+###############################################
+JOGADOR andar=72 nome=14p nivel=31 vida=170 turnos=1197 mortos=25 dado=2639 tomado=647 mortes=12 itens=0 ouro=504 seg=20
+EVENTO andar 73 (14q): MORREU (nível 31, perto de ninguém, fazendo luta com Morcego Vampiro, BearTrap Log ClassSpecial Watch LightStep chão:7)
+EVENTO andar 73 (14q): foi ao povoado Carn Dubh
+JOGADOR andar=73 nome=14q nivel=31 vida=170 turnos=9 mortos=3 dado=425 tomado=43 mortes=1 itens=0 ouro=504 seg=0
+EVENTO andar 0 (CarnDubh): não conseguiu chegar à loja
+EVENTO andar 0 (CarnDubh): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 0 (CarnDubh): mochila (12/41): LeatherArmor ScaleArmor LeatherArmor LeatherArmor LeatherArmor Ankh Ankh Ankh Ankh SpiritBow Waterskin VelvetPouch(2) fome=450
+EVENTO andar 0 (CarnDubh): CUMPRIU missão de Morag, the Gravedigger
+EVENTO andar 0 (CarnDubh): comeu ração
+EVENTO andar 0 (CarnDubh): melhorou adaga de caça para +11
+EVENTO andar 0 (CarnDubh): voltou do povoado
+JOGADOR andar=0 nome=CarnDubh nivel=31 vida=170 turnos=184 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=504 seg=1
+EVENTO andar 73 (14q): voltou para um andar já visitado
+EVENTO andar 73 (14q): foi ao povoado Caer Rhew
+JOGADOR andar=73 nome=14q nivel=31 vida=170 turnos=3 mortos=1 dado=73 tomado=0 mortes=0 itens=0 ouro=504 seg=0
+EVENTO andar 0 (CaerRhew): comprou ração por 150
+EVENTO andar 0 (CaerRhew): comprou ração por 150
+EVENTO andar 0 (CaerRhew): comprou bolo azul por 150
+EVENTO andar 0 (CaerRhew): CUMPRIU missão de Lorcan, the Hunter
+EVENTO andar 0 (CaerRhew): voltou do povoado
+JOGADOR andar=0 nome=CaerRhew nivel=31 vida=170 turnos=36 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=54 seg=0
+EVENTO andar 73 (14q): voltou para um andar já visitado
+EVENTO andar 73 (14q): PULOU O ANDAR (não achou a escada para 14r): vai para o próximo
+MAPA andar 73 (32x32) herói em 342
+################################
+################################
+################################
+################################
+################################
+################################
+###.........................####
+###.........................####
+###.........................####
+###.........................####
+###.......#.........#.@.....####
+###.........................####
+###.........................####
+###.........................####
+###.........................####
+###....#...............#....####
+###.........................####
+###.........................####
+###.........................####
+###.........................####
+###.......#.........#.......####
+###.........................####
+###.........................####
+###.........................####
+###.........................####
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+JOGADOR andar=73 nome=14q nivel=31 vida=170 turnos=52 mortos=1 dado=88 tomado=0 mortes=0 itens=0 ouro=278 seg=0
+EVENTO andar 74 (14r): comeu ração
+EVENTO andar 74 (14r): situação: luta com aranha da caverna, alvo 953, herói em 665, vida 102/170
+EVENTO andar 74 (14r): comeu ração
+EVENTO andar 74 (14r): situação: luta com aranha da caverna, alvo 953, herói em 665, vida 129/170
+EVENTO andar 74 (14r): MORREU (nível 31, perto de aranha da caverna, fazendo luta com aranha da caverna, Spinner Spinner CustomMob BearTrap Log ClassSpecial Watch chão:29)
+EVENTO andar 74 (14r): MORREU (nível 31, perto de aranha da caverna, fazendo luta com aranha da caverna, Spinner CustomMob BearTrap Log ClassSpecial Watch chão:29)
+EVENTO andar 74 (14r): MORREU (nível 31, perto de aranha da caverna, fazendo luta com aranha da caverna, Spinner CustomMob BearTrap Log ClassSpecial Watch chão:29)
+EVENTO andar 74 (14r): MORREU (nível 31, perto de Morcego Vampiro, fazendo luta com Morcego Vampiro, gás:Fire BearTrap Log ClassSpecial Watch Burning chão:2)
+EVENTO andar 74 (14r): situação: luta com aranha da caverna, alvo 953, herói em 689, vida 23/170
+EVENTO andar 74 (14r): comeu bolo azul
+EVENTO andar 74 (14r): MORREU (nível 32, perto de Morcego Vampiro, fazendo esperar, BearTrap Log ClassSpecial Watch chão:1)
+EVENTO andar 74 (14r): MORREU (nível 32, perto de ninguém, fazendo pegar item, BearTrap Log ClassSpecial Watch chão:1)
+EVENTO andar 74 (14r): MORREU (nível 32, perto de ninguém, fazendo pegar item, BearTrap Log ClassSpecial Watch chão:1)
+EVENTO andar 74 (14r): MORREU (nível 32, perto de ninguém, fazendo pegar item, BearTrap Log ClassSpecial Watch chão:1)
+EVENTO andar 74 (14r): MORREU (nível 32, perto de Morcego Vampiro, fazendo luta com Morcego Vampiro, BearTrap Log ClassSpecial Watch chão:1)
+EVENTO andar 74 (14r): MORREU (nível 32, perto de ninguém, fazendo pegar item, BearTrap Log ClassSpecial Watch chão:1)
+EVENTO andar 74 (14r): MORREU (nível 32, perto de Morcego Vampiro, fazendo luta com Morcego Vampiro, BearTrap Log ClassSpecial Watch chão:1)
+EVENTO andar 74 (14r): MORREU (nível 32, perto de Morcego Vampiro, fazendo luta com Morcego Vampiro, BearTrap Log ClassSpecial Watch chão:1)
+EVENTO andar 74 (14r): PULOU O ANDAR (morreu 12 vezes aqui (último: Morcego Vampiro)): vai para o próximo
+MAPA andar 74 (32x39) herói em 525
+################################
+################################
+########????####################
+########????####################
+########????####################
+########????####################
+########????####################
+########................########
+#################.......########
+###......####...#.......########
+##.......####...#.......########
+##?.??...####..##.......########
+##?.???..########......#########
+##....???########..#############
+##.....???....??...#..#.########
+##.......?....??...#.##.......##
+##......##...@.....#.##.......##
+##......##...????..#.###########
+##....>.##...???...#..#......###
+##......##...???.?.#.##.......##
+###....###.......??####..<....##
+##########...??...?####.......##
+####?....#...??...#####.......##
+####????.##############.......##
+####????.###############.....###
+####????.#######################
+####????.############?....######
+####################.?.?...#####
+########..##########...?...#####
+########...#########...??..#####
+########...#??.....#...??.######
+#########..#...#.??#############
+############??...??#############
+############???????#############
+############???????#############
+############???????#############
+############???????#############
+################################
+################################
+JOGADOR andar=74 nome=14r nivel=32 vida=175 turnos=914 mortos=10 dado=1399 tomado=663 mortes=12 itens=2 ouro=278 seg=9
+EVENTO andar 75 (14s): comeu ração de suprimento
+EVENTO andar 75 (14s): situação: luta com Garimpeiro, alvo 609, herói em 394, vida 27/175
+EVENTO andar 75 (14s): situação: luta com Garimpeiro, alvo 609, herói em 394, vida 44/175
+EVENTO andar 75 (14s): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 75 (14s): mochila (14/41): LeatherArmor ScaleArmor LeatherArmor LeatherArmor LeatherArmor Void Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(2) fome=450
+EVENTO andar 75 (14s): comeu ração
+EVENTO andar 75 (14s): situação: luta com Garimpeiro, alvo 609, herói em 394, vida 43/175
+EVENTO andar 75 (14s): MORREU (nível 32, perto de Tarântula, fazendo luta com Tarântula, CustomMob BearTrap Log ClassSpecial Watch chão:6)
+EVENTO andar 75 (14s): MORREU (nível 32, perto de Tarântula, fazendo luta com Tarântula, CustomMob BearTrap Log ClassSpecial Watch chão:6)
+EVENTO andar 75 (14s): MORREU (nível 32, perto de Xamã da Tempestade, fazendo esperar, BearTrap Log ClassSpecial Watch chão:6)
+EVENTO andar 75 (14s): MORREU (nível 32, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm BearTrap Log ClassSpecial Watch chão:20)
+EVENTO andar 75 (14s): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 75 (14s): mochila (14/41): LeatherArmor ScaleArmor LeatherArmor LeatherArmor LeatherArmor Void Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(2) fome=450
+EVENTO andar 75 (14s): comeu ração
+EVENTO andar 75 (14s): MORREU (nível 32, perto de Garimpeiro, fazendo esperar, BearTrap Log ClassSpecial Watch chão:6)
+EVENTO andar 75 (14s): MORREU (nível 32, perto de Garimpeiro, fazendo esperar, BearTrap Log ClassSpecial Watch chão:6)
+EVENTO andar 75 (14s): MORREU (nível 32, perto de Garimpeiro, fazendo esperar, BearTrap Log ClassSpecial Watch chão:6)
+EVENTO andar 75 (14s): MORREU (nível 32, perto de Garimpeiro, fazendo esperar, BearTrap Log ClassSpecial Watch chão:6)
+EVENTO andar 75 (14s): MORREU (nível 32, perto de Garimpeiro, fazendo esperar, BearTrap Log ClassSpecial Watch chão:6)
+EVENTO andar 75 (14s): MORREU (nível 32, perto de Garimpeiro, fazendo esperar, BearTrap Log ClassSpecial Watch chão:6)
+EVENTO andar 75 (14s): MORREU (nível 32, perto de Garimpeiro, fazendo esperar, BearTrap Log ClassSpecial Watch chão:6)
+EVENTO andar 75 (14s): MORREU (nível 32, perto de Garimpeiro, fazendo esperar, BearTrap Log ClassSpecial Watch chão:6)
+EVENTO andar 75 (14s): PULOU O ANDAR (morreu 12 vezes aqui (último: Garimpeiro)): vai para o próximo
+MAPA andar 75 (35x41) herói em 394
+###################################
+###################################
+##############.??.#################
+#############..??..################
+#############.??...################
+#############......################
+##########..#?.??..#......#########
+##########.#########....>..########
+#########..#######.#......#########
+#########.######...#??#.###########
+#########.######.#.#..#.???########
+#########@#####....#..#....#..??###
+#######...##########..###.##?...?##
+######..<..###...###..#.#..#....?##
+######.....##....###..#...##?...?##
+######.....##....######.#.##?...?##
+#######...###....#....#...##?...?##
+#############...##???.#.#####???###
+#####....#########???...###########
+#######################.###########
+#####....??....########.###########
+#####....??.....###################
+#####...................###########
+#####....???............###########
+#####??.????...........############
+#####??.????.??.###################
+#####........???###################
+#####..........?###################
+#####...........###################
+######.........####################
+###################################
+######.....##.???????##############
+######.....##.??#????##############
+######.....##.....???##############
+######.....##?#...#??##############
+######.....##??...???##############
+#############???#????##############
+#############????????##############
+#############????????##############
+###################################
+###################################
+JOGADOR andar=75 nome=14s nivel=32 vida=175 turnos=776 mortos=10 dado=1436 tomado=615 mortes=12 itens=0 ouro=278 seg=7
+EVENTO andar 76 (14t): situação: esperar, alvo 417, herói em 271, vida 61/175
+EVENTO andar 76 (14t): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 76 (14t): mochila (14/41): LeatherArmor ScaleArmor LeatherArmor LeatherArmor LeatherArmor Void Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(2) fome=450
+EVENTO andar 76 (14t): comeu ração
+EVENTO andar 76 (14t): situação: luta com Tarântula, alvo 417, herói em 271, vida 86/175
+EVENTO andar 76 (14t): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 76 (14t): mochila (14/41): LeatherArmor ScaleArmor LeatherArmor LeatherArmor LeatherArmor Void Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(2) fome=450
+EVENTO andar 76 (14t): comeu ração
+EVENTO andar 76 (14t): situação: luta com Tarântula, alvo 417, herói em 271, vida 111/175
+EVENTO andar 76 (14t): situação: luta com Tarântula, alvo 417, herói em 271, vida 129/175
+EVENTO andar 76 (14t): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 76 (14t): mochila (14/41): LeatherArmor ScaleArmor LeatherArmor LeatherArmor LeatherArmor Void Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(2) fome=450
+EVENTO andar 76 (14t): comeu ração
+EVENTO andar 76 (14t): situação: esperar, alvo 417, herói em 271, vida 154/175
+EVENTO andar 76 (14t): situação: esperar, alvo 417, herói em 271, vida 172/175
+EVENTO andar 76 (14t): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 76 (14t): comeu ração
+EVENTO andar 76 (14t): situação: luta com Tarântula, alvo 417, herói em 271, vida 175/175
+EVENTO andar 76 (14t): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 76 (14t): comeu ração
+EVENTO andar 76 (14t): situação: luta com Tarântula, alvo 417, herói em 271, vida 175/175
+EVENTO andar 76 (14t): PULOU O ANDAR (andar longo demais): vai para o próximo
+MAPA andar 76 (36x46) herói em 271
+####################################
+####################################
+##########??..######################
+#########.??...#####################
+#########.??...#####################
+#########......#####################
+#########??....#......##############
+################...@...#############
+###########....#.......#############
+###########..#######################
+###########.#########?.??????#######
+###########.########?....?...?######
+####################?....?...?######
+##########..........?....?...?######
+#########...........?....?...?######
+#########...........?........?######
+#########................?....######
+#########...........?????????.######
+#########..........#################
+#########..........###...####.######
+##########.........###???###..######
+######################???###.#######
+#########...######.###???###########
+######....########.###???###......##
+#####..###########.#########......##
+#####.############.###.#####......##
+##################..##.#####......##
+###......##########.##.######....###
+##...?....#########....#############
+##?.??????#########.################
+##?.?.????#########.################
+##........#########.################
+###.......#######...################
+#################.#.################
+######.##########...################
+######.###########.#################
+######....########.#################
+#########.########.#################
+#########.##########################
+#########....#......################
+##############..>....###############
+##############.......###############
+##############.......###############
+###############.....################
+####################################
+####################################
+JOGADOR andar=76 nome=14t nivel=32 vida=175 turnos=1542 mortos=0 dado=0 tomado=2 mortes=0 itens=0 ouro=278 seg=15
+EVENTO andar 77 (14u): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 77 (14u): mochila (14/41): LeatherArmor ScaleArmor LeatherArmor LeatherArmor LeatherArmor Void Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(2) fome=450
+EVENTO andar 77 (14u): comeu ração
+EVENTO andar 77 (14u): situação: luta com Tarântula, alvo 1101, herói em 751, vida 175/175
+EVENTO andar 77 (14u): situação: luta com Garimpeiro, alvo 1066, herói em 751, vida 175/175
+EVENTO andar 77 (14u): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 77 (14u): mochila (14/41): LeatherArmor ScaleArmor LeatherArmor LeatherArmor LeatherArmor Void Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(2) fome=450
+EVENTO andar 77 (14u): comeu ração
+EVENTO andar 77 (14u): situação: luta com Tarântula, alvo 985, herói em 1024, vida 164/175
+EVENTO andar 77 (14u): situação: luta com Tarântula, alvo 985, herói em 1024, vida 175/175
+EVENTO andar 77 (14u): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 77 (14u): mochila (14/41): LeatherArmor ScaleArmor LeatherArmor LeatherArmor LeatherArmor Void Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(2) fome=450
+EVENTO andar 77 (14u): comeu ração
+EVENTO andar 77 (14u): situação: luta com Tarântula, alvo 985, herói em 1024, vida 175/175
+EVENTO andar 77 (14u): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 77 (14u): comeu ração
+EVENTO andar 77 (14u): situação: luta com Tarântula, alvo 985, herói em 1024, vida 175/175
+EVENTO andar 77 (14u): situação: luta com Tarântula, alvo 985, herói em 1024, vida 175/175
+EVENTO andar 77 (14u): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 77 (14u): comeu ração
+EVENTO andar 77 (14u): situação: luta com Tarântula, alvo 985, herói em 1024, vida 175/175
+EVENTO andar 77 (14u): PULOU O ANDAR (andar longo demais): vai para o próximo
+MAPA andar 77 (40x40) herói em 1024
+########################################
+########################################
+#######################???????##########
+#######################???????##########
+#######################???????????????##
+#####....#########...##??...??????????##
+##?#####..#######...??#...#.??????????##
+##?######.#######.....#??.......??????##
+##.######.#######.....#########..?....##
+##..#####.?.....#....###################
+##...###..?.....#####################.##
+##...###..?.....#.....#####....##.....##
+##........?...>.#.....#####....#.....###
+###.......?.....#.....#####....##....###
+####......?....##.....#####....#.....###
+#################.....#####....#.#######
+########....#####.....##################
+########?.#.#####.....#...?##....#######
+########?...###########???.#.?.<.#######
+########???.##.....??#######.....#######
+########???.#.......?.######.....#######
+#############....???..######.....#######
+#############??.???...###..#....########
+#############??.???...###.##############
+#############.?????...###..#############
+#############....??...#.@..#############
+#############.........####.#############
+##############.?.??.?.#....#############
+#######################.################
+#######################.################
+################????..#.################
+###############?.....?##################
+###############?.....?##################
+###############?.....?##################
+###############?.....?##################
+###############?.....?##################
+###############?.....?##################
+################?????###################
+########################################
+########################################
+JOGADOR andar=77 nome=14u nivel=32 vida=175 turnos=1539 mortos=4 dado=486 tomado=22 mortes=0 itens=0 ouro=278 seg=21
+EVENTO andar 78 (15): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 78 (15): mochila (14/41): LeatherArmor ScaleArmor LeatherArmor LeatherArmor LeatherArmor Void Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(2) fome=450
+EVENTO andar 78 (15): comeu ração
+EVENTO andar 78 (15): situação: luta com aranha da caverna, alvo 655, herói em 390, vida 175/175
+EVENTO andar 78 (15): situação: luta com aranha da caverna, alvo 655, herói em 390, vida 175/175
+EVENTO andar 78 (15): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 78 (15): mochila (14/41): LeatherArmor ScaleArmor LeatherArmor LeatherArmor LeatherArmor Void Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(2) fome=450
+EVENTO andar 78 (15): comeu ração
+EVENTO andar 78 (15): situação: luta com aranha da caverna, alvo 655, herói em 390, vida 175/175
+EVENTO andar 78 (15): situação: luta com aranha da caverna, alvo 655, herói em 390, vida 175/175
+EVENTO andar 78 (15): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 78 (15): mochila (14/41): LeatherArmor ScaleArmor LeatherArmor LeatherArmor LeatherArmor Void Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(2) fome=450
+EVENTO andar 78 (15): comeu ração
+EVENTO andar 78 (15): situação: luta com aranha da caverna, alvo 655, herói em 390, vida 175/175
+EVENTO andar 78 (15): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 78 (15): comeu ração
+EVENTO andar 78 (15): situação: luta com aranha da caverna, alvo 655, herói em 390, vida 175/175
+EVENTO andar 78 (15): situação: luta com aranha da caverna, alvo 655, herói em 390, vida 175/175
+EVENTO andar 78 (15): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 78 (15): comeu ração
+EVENTO andar 78 (15): situação: luta com aranha da caverna, alvo 655, herói em 390, vida 175/175
+EVENTO andar 78 (15): PULOU O ANDAR (andar longo demais): vai para o próximo
+MAPA andar 78 (32x32) herói em 390
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+####<....#..................####
+####.Z...#..................####
+####.....#..................####
+####........................####
+######.###..........#.......####
+######@############.#.......####
+######.####.......#.#####.######
+######............#.....#.######
+######.####.......#####.#.######
+######.####.............#.######
+######.#####.###########.#######
+######...................#######
+######.####..............#######
+######.####......#....#..#######
+######.####..#...........#######
+######....#..............#######
+###########..............#######
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+JOGADOR andar=78 nome=15 nivel=32 vida=175 turnos=1521 mortos=1 dado=145 tomado=5 mortes=0 itens=0 ouro=278 seg=18
+EVENTO andar 79 (16): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 79 (16): mochila (14/41): LeatherArmor ScaleArmor LeatherArmor LeatherArmor LeatherArmor Void Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(2) fome=450
+EVENTO andar 79 (16): comeu ração
+EVENTO andar 79 (16): situação: luta com ghoul anão, alvo 657, herói em 359, vida 65/180
+EVENTO andar 79 (16): MORREU (nível 33, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul BearTrap Log ClassSpecial Watch chão:14)
+EVENTO andar 79 (16): MORREU (nível 33, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk BearTrap Log ClassSpecial Watch chão:14)
+EVENTO andar 79 (16): MORREU (nível 33, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk BearTrap Log ClassSpecial Watch Chill chão:14)
+EVENTO andar 79 (16): MORREU (nível 33, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul FrostMonk BearTrap Log ClassSpecial Watch Chill chão:14)
+EVENTO andar 79 (16): MORREU (nível 33, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul FrostMonk BearTrap Log ClassSpecial Watch chão:14)
+EVENTO andar 79 (16): MORREU (nível 33, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk BearTrap Log ClassSpecial Watch Chill chão:14)
+EVENTO andar 79 (16): MORREU (nível 33, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk BearTrap Log ClassSpecial Watch chão:14)
+EVENTO andar 79 (16): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 79 (16): mochila (14/41): LeatherArmor ScaleArmor LeatherArmor LeatherArmor LeatherArmor Void Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(2) fome=450
+EVENTO andar 79 (16): comeu ração
+EVENTO andar 79 (16): situação: luta com ghoul anão, alvo 533, herói em 498, vida 18/180
+EVENTO andar 79 (16): MORREU (nível 33, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul BearTrap Log ClassSpecial Watch chão:14)
+EVENTO andar 79 (16): MORREU (nível 33, perto de Arquibruxo Sombrio, fazendo luta com Arquibruxo Sombrio, DarkArchwarlock BearTrap Log ClassSpecial Watch chão:14)
+EVENTO andar 79 (16): MORREU (nível 33, perto de Arquibruxo Sombrio, fazendo luta com Arquibruxo Sombrio, DarkArchwarlock BearTrap Log ClassSpecial Watch chão:14)
+EVENTO andar 79 (16): MORREU (nível 33, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul BearTrap Log ClassSpecial Watch chão:14)
+EVENTO andar 79 (16): MORREU (nível 33, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul BearTrap Log ClassSpecial Watch chão:14)
+EVENTO andar 79 (16): PULOU O ANDAR (morreu 12 vezes aqui (último: ghoul anão)): vai para o próximo
+MAPA andar 79 (34x47) herói em 733
+##################################
+##################################
+##################.......#########
+##################.......#########
+##################.......#########
+##################.......#########
+#############....#.......#########
+#############....#.......#########
+######...........#################
+######.######.<..#################
+######.######....#........########
+######.###########........########
+#####..###########........########
+#####.############........########
+#####.############........########
+#####.############..###.##########
+#####.###########...###.##########
+#####........####...###.##########
+#################...###.##########
+#######...#.....#...#...##########
+#######...#.....#####.############
+#######.#.#.....#..@..############
+#######...#.....#...##############
+###########.....#.#.#?############
+#######.#########...#...#.......##
+#######.#############??.#.......##
+#######.######.....##??.#.......##
+##############.######??.#.......##
+##......######.######??.#.......##
+##......######.######??.#.......##
+##......####...##########...######
+##......####.#..#######.....######
+##......####.##.#######.....######
+###.....####....#######...>.######
+###############.#######.....######
+###############.#...........######
+###############.#.....############
+###############.......############
+#################.....############
+##########...?..#.....############
+##########...?..#.....############
+##########...?........############
+##########...??.#.....############
+##########...?..##################
+##########...?..##################
+##################################
+##################################
+JOGADOR andar=79 nome=16 nivel=33 vida=180 turnos=538 mortos=19 dado=3321 tomado=739 mortes=12 itens=0 ouro=278 seg=6
+EVENTO andar 80 (17): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 80 (17): mochila (14/41): LeatherArmor ScaleArmor LeatherArmor LeatherArmor LeatherArmor Void Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(2) fome=450
+EVENTO andar 80 (17): comeu ração
+EVENTO andar 80 (17): situação: luta com Anão Blindado, alvo 486, herói em 753, vida 70/180
+EVENTO andar 80 (17): MORREU (nível 33, perto de Guarda de Pukhraj, fazendo luta com Guarda de Pukhraj, CustomMob BearTrap Log ClassSpecial Watch chão:6)
+EVENTO andar 80 (17): foi ao povoado Camulodun
+JOGADOR andar=80 nome=17 nivel=33 vida=180 turnos=335 mortos=2 dado=520 tomado=126 mortes=1 itens=0 ouro=278 seg=4
+EVENTO andar 0 (Camulodun): aceitou missão de Captain Cathal (Inimigos derrotados: 0 de 50.)
+EVENTO andar 0 (Camulodun): aceitou missão de Lady Fionnuala (Você tem 278 de ouro.)
+EVENTO andar 0 (Camulodun): comprou ração por 150
+EVENTO andar 0 (Camulodun): comeu ração
+EVENTO andar 0 (Camulodun): aceitou missão de Orla, the Librarian (Você tem 0 de 3.)
+EVENTO andar 0 (Camulodun): voltou do povoado
+JOGADOR andar=0 nome=Camulodun nivel=33 vida=180 turnos=83 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=128 seg=0
+EVENTO andar 79 (16): voltou para um andar já visitado
+EVENTO andar 79 (16): MORREU (nível 33, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk BearTrap Log ClassSpecial Watch chão:7)
+EVENTO andar 79 (16): MORREU (nível 33, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul BearTrap Log ClassSpecial Watch chão:29)
+EVENTO andar 79 (16): MORREU (nível 33, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul BearTrap Log ClassSpecial Watch chão:29)
+EVENTO andar 79 (16): situação: luta com ghoul anão, alvo 312, herói em 346, vida 26/180
+EVENTO andar 79 (16): MORREU (nível 33, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul BearTrap Log ClassSpecial Watch chão:29)
+EVENTO andar 79 (16): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 79 (16): mochila (14/41): LeatherArmor ScaleArmor LeatherArmor LeatherArmor LeatherArmor Void Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(2) fome=450
+EVENTO andar 79 (16): comeu ração
+EVENTO andar 79 (16): MORREU (nível 33, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk BearTrap Log ClassSpecial Watch Chill chão:29)
+EVENTO andar 79 (16): situação: luta com ghoul anão, alvo 312, herói em 346, vida 26/180
+EVENTO andar 79 (16): situação: luta com ghoul anão, alvo 312, herói em 346, vida 44/180
+EVENTO andar 79 (16): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 79 (16): mochila (14/41): LeatherArmor ScaleArmor LeatherArmor LeatherArmor LeatherArmor Void Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(2) fome=450
+EVENTO andar 79 (16): comeu ração
+EVENTO andar 79 (16): MORREU (nível 33, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul Warlock BearTrap Log ClassSpecial Watch chão:29)
+EVENTO andar 79 (16): MORREU (nível 33, perto de anão bruxo, fazendo esperar, Warlock BearTrap Log ClassSpecial Watch chão:29)
+EVENTO andar 79 (16): MORREU (nível 33, perto de anão bruxo, fazendo esperar, Warlock BearTrap Log ClassSpecial Watch Degrade chão:29)
+EVENTO andar 79 (16): MORREU (nível 33, perto de anão bruxo, fazendo esperar, Warlock BearTrap Log ClassSpecial Watch Degrade chão:29)
+EVENTO andar 79 (16): MORREU (nível 33, perto de anão bruxo, fazendo esperar, Warlock BearTrap Log ClassSpecial Watch Degrade chão:29)
+EVENTO andar 79 (16): MORREU (nível 33, perto de anão bruxo, fazendo esperar, Warlock BearTrap Log ClassSpecial Watch Degrade chão:29)
+EVENTO andar 79 (16): situação: luta com anão bruxo, alvo 312, herói em 346, vida 45/180
+EVENTO andar 79 (16): MORREU (nível 33, perto de anão bruxo, fazendo esperar, Warlock BearTrap Log ClassSpecial Watch Degrade chão:29)
+EVENTO andar 79 (16): PULOU O ANDAR (morreu 12 vezes aqui (último: anão bruxo)): vai para o próximo
+MAPA andar 79 (34x47) herói em 346
+##################################
+##################################
+##################.......#########
+##################.......#########
+##################.......#########
+##################.......#########
+#############....#.......#########
+#############....#.......#########
+######...........#################
+######.######.<..#################
+######@######.............########
+######.###########........########
+#####..###########........########
+#####.############........########
+#####.############........########
+#####.############..###.##########
+#####.###########...###.##########
+#####........####...###.##########
+#################...###.##########
+#######...#.....#...#...##########
+#######...#.....#####.############
+#######.#.#.....#.....############
+#######...#.....#...##############
+###########.....#.#.#?############
+#######.#########...#...#.......##
+#######.#############??.#.......##
+#######.######.....##??.#.......##
+##############.######??.#.......##
+##......######.######??.#.......##
+##......######.######??.#.......##
+##......####...##########...######
+##......####.#..#######.....######
+##......####.##.#######.....######
+###.....####....#######...>.######
+###############.#######.....######
+###############.#...........######
+###############.#.....############
+###############.......############
+#################.....############
+##########...?..#.....############
+##########...?..#.....############
+##########...?........############
+##########...??.#.....############
+##########...?..##################
+##########...?..##################
+##################################
+##################################
+JOGADOR andar=79 nome=16 nivel=33 vida=180 turnos=768 mortos=12 dado=1516 tomado=602 mortes=12 itens=0 ouro=128 seg=7
+EVENTO andar 81 (18): situação: luta com golem, alvo 423, herói em 297, vida 63/180
+EVENTO andar 81 (18): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 81 (18): mochila (14/41): LeatherArmor ScaleArmor LeatherArmor LeatherArmor LeatherArmor Void Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(2) fome=450
+EVENTO andar 81 (18): comeu ração
+EVENTO andar 81 (18): situação: esperar, alvo 423, herói em 297, vida 88/180
+EVENTO andar 81 (18): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 81 (18): mochila (14/41): LeatherArmor ScaleArmor LeatherArmor LeatherArmor LeatherArmor Void Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(2) fome=450
+EVENTO andar 81 (18): comeu ração
+EVENTO andar 81 (18): situação: luta com golem, alvo 423, herói em 297, vida 113/180
+EVENTO andar 81 (18): situação: luta com golem, alvo 423, herói em 297, vida 131/180
+EVENTO andar 81 (18): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 81 (18): mochila (14/41): LeatherArmor ScaleArmor LeatherArmor LeatherArmor LeatherArmor Void Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(2) fome=450
+EVENTO andar 81 (18): comeu ração
+EVENTO andar 81 (18): situação: luta com golem, alvo 423, herói em 297, vida 156/180
+EVENTO andar 81 (18): situação: luta com golem, alvo 423, herói em 297, vida 173/180
+EVENTO andar 81 (18): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 81 (18): comeu ração
+EVENTO andar 81 (18): situação: esperar, alvo 423, herói em 297, vida 180/180
+EVENTO andar 81 (18): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 81 (18): comeu ração
+EVENTO andar 81 (18): situação: luta com golem, alvo 423, herói em 297, vida 180/180
+EVENTO andar 81 (18): PULOU O ANDAR (andar longo demais): vai para o próximo
+MAPA andar 81 (40x37) herói em 297
+########################################
+########################################
+########.....#.#########################
+########.#####.#########################
+##.....#..#....######......#############
+##.....#....#########.#..#.#############
+##.....####..#.#....#......#############
+##.....#.......#.@..#......#############
+################....#......#############
+#####################......#############
+################....#.#..#.#############
+################.####......#.###########
+#########........###########.###########
+############################.###########
+#########.....#...###.....##.###########
+#########.....#...###.....##.###########
+#########.....#.#.###.....##...#########
+#########.....#...###.....##############
+#########.....#...###.....###.......####
+###############...###########.......####
+###...#..#.#.##########?....#.......####
+###...#..#....#......##??.#.#.......####
+##########.#.##......##??...#...########
+###...#..#....#......##????.#...#....###
+###...#..#.##.#......##????.#...#....###
+#############################...#....###
+##..........#.....###########...########
+##.#.#..#.#.#.....###########.>.#.#...##
+##..........#.....###########...#.###.##
+##.#.#..#.#.#.....#.........#...#.#.#.##
+##..........#.....#.#############.#...##
+##.#.#..#.#.#.....#.#############.#.####
+##..........#####################.....##
+##.#.#..#.#.############################
+##..........############################
+########################################
+########################################
+JOGADOR andar=81 nome=18 nivel=33 vida=180 turnos=1541 mortos=0 dado=0 tomado=1 mortes=0 itens=0 ouro=128 seg=17
+EVENTO andar 82 (19): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 82 (19): mochila (14/41): LeatherArmor ScaleArmor LeatherArmor LeatherArmor LeatherArmor Void Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(2) fome=450
+EVENTO andar 82 (19): comeu ração
+EVENTO andar 82 (19): situação: esperar, alvo 194, herói em 440, vida 180/180
+EVENTO andar 82 (19): situação: esperar, alvo 194, herói em 440, vida 180/180
+EVENTO andar 82 (19): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 82 (19): mochila (14/41): LeatherArmor ScaleArmor LeatherArmor LeatherArmor LeatherArmor Void Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(2) fome=450
+EVENTO andar 82 (19): comeu ração
+EVENTO andar 82 (19): situação: luta com Anão Blindado, alvo 194, herói em 440, vida 180/180
+EVENTO andar 82 (19): situação: luta com Anão Blindado, alvo 194, herói em 440, vida 180/180
+EVENTO andar 82 (19): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 82 (19): mochila (14/41): LeatherArmor ScaleArmor LeatherArmor LeatherArmor LeatherArmor Void Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(2) fome=450
+EVENTO andar 82 (19): comeu ração
+EVENTO andar 82 (19): situação: luta com Anão Blindado, alvo 194, herói em 440, vida 180/180
+EVENTO andar 82 (19): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 82 (19): comeu ração
+EVENTO andar 82 (19): situação: esperar, alvo 194, herói em 440, vida 180/180
+EVENTO andar 82 (19): situação: esperar, alvo 194, herói em 440, vida 180/180
+EVENTO andar 82 (19): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 82 (19): comeu ração
+EVENTO andar 82 (19): situação: luta com Anão Blindado, alvo 194, herói em 440, vida 180/180
+EVENTO andar 82 (19): PULOU O ANDAR (andar longo demais): vai para o próximo
+MAPA andar 82 (31x52) herói em 440
+###############################
+###############################
+##############......###########
+#######......#......###########
+#######.#..#.#......###########
+#######......#......###########
+#######......##################
+#######......##################
+#######.#..#.##################
+#######......#....#############
+###########..####.#############
+##......###.....#.#############
+##......###.....#.#############
+##......###.....#...###########
+##....@.#######################
+##......#####..........########
+##......#...#.#.#..#.#.########
+###########.#..........#?????##
+#############..........#?????##
+#############.#.#?.#.#.#.???.##
+#############..........#...?.##
+##########..#.#.#..#.#.#.....##
+#############..........########
+#####?????.##..........#...####
+#####?.....##.#.#..#.#.#.#.####
+#####?....?##..........#...####
+#####?....?#############.######
+#####?........?...######.######
+#####?....?.......######.######
+#####??????.......#############
+############......#......######
+###################......######
+###################...>..######
+###################......######
+############.............######
+############.#..#.#############
+############......####.....####
+############......####.....####
+############.#..#.####.....####
+############......####.....####
+######################.....####
+########....#.########.....####
+########.#.##.########.....####
+########.#....#......##########
+########.######......##########
+########.#....#......##########
+########...#..#..#...##########
+###############......##########
+###############......##########
+###############......##########
+###############################
+###############################
+JOGADOR andar=82 nome=19 nivel=33 vida=180 turnos=1541 mortos=1 dado=159 tomado=5 mortes=0 itens=0 ouro=128 seg=13
+EVENTO andar 83 (19a): MORREU (nível 33, perto de golem, fazendo esperar, BearTrap Log ClassSpecial Watch chão:1)
+EVENTO andar 83 (19a): MORREU (nível 33, perto de golem, fazendo esperar, BearTrap Log ClassSpecial Watch chão:1)
+EVENTO andar 83 (19a): MORREU (nível 33, perto de golem, fazendo esperar, BearTrap Log ClassSpecial Watch chão:1)
+EVENTO andar 83 (19a): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 83 (19a): mochila (14/41): LeatherArmor ScaleArmor LeatherArmor LeatherArmor LeatherArmor Void Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(2) fome=450
+EVENTO andar 83 (19a): comeu ração
+EVENTO andar 83 (19a): MORREU (nível 33, perto de golem, fazendo esperar, BearTrap Log ClassSpecial Watch chão:1)
+EVENTO andar 83 (19a): MORREU (nível 33, perto de golem, fazendo esperar, BearTrap Log ClassSpecial Watch chão:1)
+EVENTO andar 83 (19a): MORREU (nível 33, perto de golem, fazendo esperar, BearTrap Log ClassSpecial Watch chão:1)
+EVENTO andar 83 (19a): MORREU (nível 33, perto de golem, fazendo esperar, BearTrap Log ClassSpecial Watch chão:1)
+EVENTO andar 83 (19a): MORREU (nível 33, perto de golem, fazendo esperar, BearTrap Log ClassSpecial Watch chão:1)
+EVENTO andar 83 (19a): situação: luta com golem, alvo 496, herói em 683, vida 18/180
+EVENTO andar 83 (19a): MORREU (nível 33, perto de golem, fazendo esperar, BearTrap Log ClassSpecial Watch chão:1)
+EVENTO andar 83 (19a): MORREU (nível 33, perto de golem, fazendo esperar, BearTrap Log ClassSpecial Watch chão:1)
+EVENTO andar 83 (19a): MORREU (nível 33, perto de golem, fazendo esperar, BearTrap Log ClassSpecial Watch chão:1)
+EVENTO andar 83 (19a): MORREU (nível 33, perto de golem, fazendo esperar, BearTrap Log ClassSpecial Watch chão:1)
+EVENTO andar 83 (19a): PULOU O ANDAR (morreu 12 vezes aqui (último: golem)): vai para o próximo
+MAPA andar 83 (32x32) herói em 683
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+####################.###########
+##################.....#########
+##################.....#########
+##################.....#########
+####.....###########.###########
+####.....###########.###########
+####.....##.....###....#########
+#####..####.....###.......######
+#####..####......##....##.######
+#####..####......###.####.######
+#####..######.##.###.####.######
+#####..######.##.###.##.....####
+#####.......................####
+#####.....###........##.....####
+#####Z.....@.........##.....####
+#####....<###........###########
+#############.......############
+#############.......############
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+JOGADOR andar=83 nome=19a nivel=33 vida=180 turnos=231 mortos=3 dado=320 tomado=696 mortes=12 itens=0 ouro=128 seg=2
+EVENTO andar 84 (19b): MORREU (nível 33, perto de golem, fazendo luta com golem, Golem BearTrap Log ClassSpecial Watch chão:7)
+EVENTO andar 84 (19b): MORREU (nível 33, perto de golem, fazendo luta com golem, Golem BearTrap Log ClassSpecial Watch chão:7)
+EVENTO andar 84 (19b): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 84 (19b): mochila (14/41): LeatherArmor ScaleArmor LeatherArmor LeatherArmor LeatherArmor Void Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(2) fome=450
+EVENTO andar 84 (19b): comeu ração
+EVENTO andar 84 (19b): situação: luta com Guarda de Pukhraj, alvo 922, herói em 1447, vida 57/180
+EVENTO andar 84 (19b): situação: esperar, alvo 922, herói em 1447, vida 75/180
+EVENTO andar 84 (19b): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 84 (19b): mochila (14/41): LeatherArmor ScaleArmor LeatherArmor LeatherArmor LeatherArmor Void Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(2) fome=450
+EVENTO andar 84 (19b): comeu ração
+EVENTO andar 84 (19b): situação: luta com Guarda de Pukhraj, alvo 922, herói em 1447, vida 100/180
+EVENTO andar 84 (19b): situação: luta com Guarda de Pukhraj, alvo 922, herói em 1447, vida 118/180
+EVENTO andar 84 (19b): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 84 (19b): mochila (14/41): LeatherArmor ScaleArmor LeatherArmor LeatherArmor LeatherArmor Void Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(2) fome=450
+EVENTO andar 84 (19b): comeu ração
+EVENTO andar 84 (19b): situação: luta com Guarda de Pukhraj, alvo 922, herói em 1447, vida 143/180
+EVENTO andar 84 (19b): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 84 (19b): comeu ração
+EVENTO andar 84 (19b): situação: luta com Guarda de Pukhraj, alvo 922, herói em 1447, vida 168/180
+EVENTO andar 84 (19b): situação: esperar, alvo 922, herói em 1447, vida 180/180
+EVENTO andar 84 (19b): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 84 (19b): comeu ração
+EVENTO andar 84 (19b): situação: luta com Guarda de Pukhraj, alvo 922, herói em 1447, vida 180/180
+EVENTO andar 84 (19b): PULOU O ANDAR (andar longo demais): vai para o próximo
+MAPA andar 84 (48x42) herói em 1447
+################################################
+################################################
+##############################.....#############
+#########################...##.....#############
+#############.....#######....#.....#############
+#############.....#.....#....#.....#############
+#############.....#.????######.....#.###...#####
+#############.....#?????######.....#.###.#..####
+#############.....#?????######.....#.###.#######
+##############################................##
+#############...########...###.....#######....##
+###############.########...###.....#######..>.##
+###############.########.#.###.....#######....##
+###############.######.#...###########...#....##
+###############.######.#...#...#...###.###....##
+###############...####.#####...#...###.#########
+#################.####.#...#...#...#...#########
+########........#......#...#.#.#..?#.#.#########
+########.#....#.########.?.#...#...#...#########
+########........#..???##...#...#...#..##########
+########...##...#...??##########...#############
+########........#.....###....#######?.???#######
+########.#....#.#.?..?###.####.....#?...?#######
+########........#.....###.####.....#?...?#######
+#########################.####.....#?...?#######
+#####????.#######.........#####....#?...?#######
+#####???..#######.##################?...?#######
+#################.##################?????#######
+##........#######.##############################
+##........#######.##############################
+##.....@..#.....#..#############################
+##........#.....################################
+##........#.....#.....##########################
+##........#######.....##########################
+##........#.....#.....##########################
+###############.#.....##########################
+###############.################################
+###############.#.......########################
+#################...#...########################
+#################.......########################
+################################################
+################################################
+JOGADOR andar=84 nome=19b nivel=33 vida=180 turnos=1552 mortos=1 dado=350 tomado=105 mortes=2 itens=0 ouro=128 seg=16
+EVENTO andar 85 (19c): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 85 (19c): mochila (14/41): LeatherArmor ScaleArmor LeatherArmor LeatherArmor LeatherArmor Void Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(2) fome=450
+EVENTO andar 85 (19c): comeu ração
+EVENTO andar 85 (19c): MORREU (nível 33, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Merchant BearTrap Log ClassSpecial Watch Chill chão:7)
+EVENTO andar 85 (19c): MORREU (nível 33, perto de elemental de gelo, fazendo luta com elemental de gelo, FrostElemental BearTrap Log ClassSpecial Watch Chill chão:30)
+EVENTO andar 85 (19c): leu pergaminho do acalento contra Mestre Bruxo
+EVENTO andar 85 (19c): MORREU (nível 33, perto de Mestre Bruxo, fazendo luta com Mestre Bruxo, BearTrap Log ClassSpecial Watch chão:29)
+EVENTO andar 85 (19c): MORREU (nível 34, perto de anão bruxo, fazendo luta com anão bruxo, Warlock BearTrap Log ClassSpecial Watch chão:2)
+EVENTO andar 85 (19c): bebeu Poção de Cura com 25/185 contra anão bruxo
+EVENTO andar 85 (19c): MORREU (nível 34, perto de elemental de fogo, fazendo luta com elemental de fogo, FireElemental gás:Fire BearTrap Log ClassSpecial Watch Burning chão:2)
+EVENTO andar 85 (19c): situação: luta com elemental de fogo, alvo 1111, herói em 1156, vida 46/185
+EVENTO andar 85 (19c): MORREU (nível 34, perto de anão bruxo, fazendo esperar, BearTrap Log ClassSpecial Watch chão:9)
+EVENTO andar 85 (19c): MORREU (nível 34, perto de anão bruxo, fazendo esperar, Warlock BearTrap Log ClassSpecial Watch Degrade chão:9)
+EVENTO andar 85 (19c): MORREU (nível 34, perto de anão bruxo, fazendo esperar, Warlock BearTrap Log ClassSpecial Watch Degrade chão:9)
+EVENTO andar 85 (19c): MORREU (nível 34, perto de anão bruxo, fazendo esperar, Warlock BearTrap Log ClassSpecial Watch Degrade chão:9)
+EVENTO andar 85 (19c): MORREU (nível 34, perto de anão bruxo, fazendo esperar, Warlock BearTrap Log ClassSpecial Watch Degrade chão:9)
+EVENTO andar 85 (19c): MORREU (nível 34, perto de anão bruxo, fazendo esperar, Warlock BearTrap Log ClassSpecial Watch Degrade chão:9)
+EVENTO andar 85 (19c): MORREU (nível 34, perto de anão bruxo, fazendo esperar, Warlock BearTrap Log ClassSpecial Watch Degrade chão:9)
+EVENTO andar 85 (19c): PULOU O ANDAR (morreu 12 vezes aqui (último: anão bruxo)): vai para o próximo
+MAPA andar 85 (44x35) herói em 1109
+############################################
+############################################
+####################.....###################
+##############.....#.....###################
+#####........#.#####..#..###################
+#####.>......#######.....#....##############
+#####..............#.....#....###.....######
+#####..............#######....###.....######
+#####..............#######..#.###.....######
+##############.....#######....###.....######
+#####.########.....#######....###.....######
+#####.########.....#########################
+#####.########.....##########.....##########
+#####.#######################.###.##########
+#####.###############.....#...###.???#######
+#####.###############.....#.........?#######
+#####.#######################.##############
+#####.##################..#...#####..?....##
+##......#################.#.#######.......##
+##......#.......#########.....#####.......##
+##......#.......###################...#...##
+##......#.......###########......##.......##
+##......#.......###########......##.......##
+##......#.......###########......##.......##
+#######.###################......###########
+#######..@...##############......###########
+############.##############......###########
+############.#.....########...<..###########
+############...###.#......#......###########
+####################......##################
+####################......##################
+####################......##################
+############################################
+############################################
+############################################
+JOGADOR andar=85 nome=19c nivel=34 vida=185 turnos=336 mortos=5 dado=1045 tomado=862 mortes=12 itens=2 ouro=128 seg=3
+EVENTO andar 86 (19d): MORREU (nível 34, perto de elemental de fogo, fazendo luta com elemental de fogo, FireElemental BearTrap Log ClassSpecial Watch Degrade chão:7)
+EVENTO andar 86 (19d): MORREU (nível 34, perto de ninguém, fazendo explorar, BearTrap Log ClassSpecial Watch Degrade chão:30)
+EVENTO andar 86 (19d): comeu ração
+EVENTO andar 86 (19d): MORREU (nível 34, perto de anão bruxo, fazendo esperar, Warlock BearTrap Log ClassSpecial Watch Degrade chão:1)
+EVENTO andar 86 (19d): MORREU (nível 34, perto de anão bruxo, fazendo esperar, Warlock BearTrap Log ClassSpecial Watch Degrade chão:1)
+EVENTO andar 86 (19d): MORREU (nível 34, perto de anão bruxo, fazendo esperar, Warlock BearTrap Log ClassSpecial Watch Degrade chão:1)
+EVENTO andar 86 (19d): MORREU (nível 34, perto de anão bruxo, fazendo esperar, Warlock BearTrap Log ClassSpecial Watch Degrade chão:1)
+EVENTO andar 86 (19d): MORREU (nível 34, perto de anão bruxo, fazendo esperar, Warlock BearTrap Log ClassSpecial Watch Degrade chão:1)
+EVENTO andar 86 (19d): MORREU (nível 34, perto de anão bruxo, fazendo luta com Monge Gélido, Warlock BearTrap Log ClassSpecial Watch Degrade chão:1)
+EVENTO andar 86 (19d): MORREU (nível 34, perto de Monge Gélido, fazendo luta com Monge Gélido, Warlock FrostMonk BearTrap Log ClassSpecial Watch Degrade Chill chão:1)
+EVENTO andar 86 (19d): MORREU (nível 34, perto de Monge Gélido, fazendo luta com Monge Gélido, Warlock FrostMonk BearTrap Log ClassSpecial Watch Degrade chão:1)
+EVENTO andar 86 (19d): MORREU (nível 34, perto de Monge Gélido, fazendo luta com Monge Gélido, Warlock FrostMonk BearTrap Log ClassSpecial Watch Degrade chão:1)
+EVENTO andar 86 (19d): MORREU (nível 34, perto de anão bruxo, fazendo esperar, Warlock BearTrap Log ClassSpecial Watch Degrade chão:1)
+EVENTO andar 86 (19d): PULOU O ANDAR (morreu 12 vezes aqui (último: anão bruxo)): vai para o próximo
+MAPA andar 86 (46x44) herói em 699
+##############################################
+##############################################
+#####........#################################
+#####........#################################
+#####........#################################
+#####....<...##################??????#########
+#####........#....#####???????#??????#########
+##############....#???????????#??#???#########
+######.#######....#.?????????......??#########
+######.############...???????.##...#?#########
+######.############.#.???????.#?...??#########
+######.############...???????.#??#???#########
+######.############??.?.......#??????#########
+######..........##############################
+########.......................###############
+########.@........#...#..#...#.###############
+########.......................###############
+########............#......#...###############
+#################..............###############
+#########.........#...#..#...#.###############
+#########......................###############
+#########.........#...#..#...#.#.....#########
+#########......................#.###.#########
+#########...........#......#...#####.#########
+#########......................#####.#########
+#################.#...#..#...#.#####....######
+#################..............########.######
+#######################################.######
+##################...#????#############.######
+####################.#????####################
+####################.#....#############.....##
+#######################################...>.##
+####################....###############.....##
+####################....###############.....##
+####################....######################
+####################....#................#####
+#########################???????###.#.########
+#################.......###########...########
+#################.......######################
+#################.......######################
+#################.......######################
+##################.....#######################
+##############################################
+##############################################
+JOGADOR andar=86 nome=19d nivel=34 vida=185 turnos=90 mortos=2 dado=485 tomado=564 mortes=12 itens=1 ouro=128 seg=1
+EVENTO andar 87 (19e): situação: esperar, alvo 812, herói em 600, vida 64/185
+EVENTO andar 87 (19e): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 87 (19e): mochila (14/41): LeatherArmor ScaleArmor LeatherArmor LeatherArmor LeatherArmor Void Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(2) fome=450
+EVENTO andar 87 (19e): comeu ração
+EVENTO andar 87 (19e): situação: luta com elemental de gelo, alvo 812, herói em 600, vida 89/185
+EVENTO andar 87 (19e): situação: luta com elemental de gelo, alvo 812, herói em 600, vida 106/185
+EVENTO andar 87 (19e): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 87 (19e): mochila (14/41): LeatherArmor ScaleArmor LeatherArmor LeatherArmor LeatherArmor Void Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(2) fome=450
+EVENTO andar 87 (19e): comeu ração
+EVENTO andar 87 (19e): situação: luta com elemental de gelo, alvo 812, herói em 600, vida 131/185
+EVENTO andar 87 (19e): situação: luta com elemental de gelo, alvo 812, herói em 600, vida 149/185
+EVENTO andar 87 (19e): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 87 (19e): mochila (14/41): LeatherArmor ScaleArmor LeatherArmor LeatherArmor LeatherArmor Void Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(2) fome=450
+EVENTO andar 87 (19e): comeu ração
+EVENTO andar 87 (19e): situação: esperar, alvo 812, herói em 600, vida 174/185
+EVENTO andar 87 (19e): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 87 (19e): comeu ração
+EVENTO andar 87 (19e): situação: luta com elemental de gelo, alvo 812, herói em 600, vida 185/185
+EVENTO andar 87 (19e): situação: luta com elemental de gelo, alvo 812, herói em 600, vida 185/185
+EVENTO andar 87 (19e): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 87 (19e): comeu ração
+EVENTO andar 87 (19e): PULOU O ANDAR (andar longo demais): vai para o próximo
+MAPA andar 87 (35x28) herói em 600
+###################################
+###################################
+################...#.......########
+################.###.......########
+########..#....#.###.....>.########
+########......##.###.......#.....##
+########..#...##..##.......#.....##
+###########.################.....##
+########..#...##......#....#.....##
+########......##.#..#.#....#..#..##
+########..#.####......#....#.....##
+#######...#...........#....#.....##
+#######.#####....#..#.######.....##
+#############..#......#############
+####....#####..#############.?#####
+####....#####..#####?.???..#.?#####
+####....#####..#####?.....?########
+####.@..#.###..#####?.....?########
+####....#.##########?.....?########
+#########........###?.....?########
+##......########.###?.....?########
+##.#..#.########.#.#..?????########
+##......#...####...################
+##.#..#.#...#######################
+##..?...#...#######################
+#########...#######################
+###################################
+###################################
+JOGADOR andar=87 nome=19e nivel=34 vida=185 turnos=1541 mortos=0 dado=0 tomado=2 mortes=0 itens=0 ouro=128 seg=21
+EVENTO andar 88 (19f): MORREU (nível 34, perto de elemental elétrico, fazendo luta com elemental elétrico, ShockElemental BearTrap Log ClassSpecial Watch chão:6)
+EVENTO andar 88 (19f): situação: luta com Arquibruxo Sombrio, alvo 353, herói em 215, vida 63/185
+EVENTO andar 88 (19f): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 88 (19f): mochila (14/41): LeatherArmor ScaleArmor LeatherArmor LeatherArmor LeatherArmor Void Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(2) fome=450
+EVENTO andar 88 (19f): comeu ração
+EVENTO andar 88 (19f): situação: esperar, alvo 353, herói em 215, vida 89/185
+EVENTO andar 88 (19f): situação: esperar, alvo 353, herói em 215, vida 106/185
+EVENTO andar 88 (19f): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 88 (19f): mochila (14/41): LeatherArmor ScaleArmor LeatherArmor LeatherArmor LeatherArmor Void Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(2) fome=450
+EVENTO andar 88 (19f): comeu ração
+EVENTO andar 88 (19f): situação: luta com Arquibruxo Sombrio, alvo 353, herói em 215, vida 132/185
+EVENTO andar 88 (19f): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 88 (19f): mochila (14/41): LeatherArmor ScaleArmor LeatherArmor LeatherArmor LeatherArmor Void Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(2) fome=450
+EVENTO andar 88 (19f): comeu ração
+EVENTO andar 88 (19f): situação: luta com Arquibruxo Sombrio, alvo 353, herói em 215, vida 157/185
+EVENTO andar 88 (19f): situação: luta com Arquibruxo Sombrio, alvo 353, herói em 215, vida 174/185
+EVENTO andar 88 (19f): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 88 (19f): comeu ração
+EVENTO andar 88 (19f): situação: esperar, alvo 353, herói em 215, vida 185/185
+EVENTO andar 88 (19f): situação: esperar, alvo 353, herói em 215, vida 185/185
+EVENTO andar 88 (19f): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 88 (19f): comeu ração
+EVENTO andar 88 (19f): PULOU O ANDAR (andar longo demais): vai para o próximo
+MAPA andar 88 (26x56) herói em 215
+##########################
+##########################
+#######......#############
+#######......#############
+#######......#############
+#######......#############
+#######..<...#############
+#######......#.....#######
+#######@######.....#######
+#####....#####..#..#######
+#####....#####.....#######
+#####.#..#####.....#######
+#####....#################
+#####....###.....#.#######
+#####....###..#..#.#######
+############.....#.#######
+########..########.#######
+#########.######...#######
+#########.######.#########
+#########.######.#########
+#########.######.#########
+#########.######.??#######
+#########.######..?#######
+##########################
+##...?..#.#######.########
+##...?..#...#......#######
+##...?..##......#..#######
+##...?..##..#.###..#######
+##...?..##..#...#..#######
+##...?..##..###.##########
+##########..#......#######
+#########...#......#######
+#########.########.#######
+##########################
+########..####...#.??#####
+##############...#.??#####
+#######.....##...#.??#####
+#######.....##...#..?#####
+#######?....##############
+#######?.??.#######.######
+#######.....######....####
+#######..???######....####
+##################....####
+###########.....##....####
+###########.....#.....####
+###########...>.#####.####
+###########.....##########
+#################.......##
+#################.......##
+##########################
+#################...#...##
+#################...#...##
+#################...#...##
+#################...#...##
+##########################
+##########################
+JOGADOR andar=88 nome=19f nivel=34 vida=185 turnos=1550 mortos=1 dado=178 tomado=186 mortes=1 itens=0 ouro=128 seg=11
+EVENTO andar 89 (19g): situação: luta com monge anão, alvo 767, herói em 928, vida 185/185
+EVENTO andar 89 (19g): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 89 (19g): mochila (14/41): LeatherArmor ScaleArmor LeatherArmor LeatherArmor LeatherArmor Void Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(2) fome=450
+EVENTO andar 89 (19g): comeu ração
+EVENTO andar 89 (19g): MORREU (nível 34, perto de monge anão, fazendo luta com monge anão, Monk BearTrap Log ClassSpecial Watch chão:2)
+EVENTO andar 89 (19g): MORREU (nível 34, perto de elemental de fogo, fazendo luta com elemental de fogo, FireElemental ShockElemental BearTrap Log ClassSpecial Watch chão:6)
+EVENTO andar 89 (19g): MORREU (nível 34, perto de Mestre Bruxo, fazendo luta com Mestre Bruxo, Warlock CustomMob BearTrap Log ClassSpecial Watch Degrade chão:14)
+EVENTO andar 89 (19g): MORREU (nível 34, perto de Mestre Bruxo, fazendo luta com Mestre Bruxo, Warlock CustomMob BearTrap Log ClassSpecial Watch Degrade chão:14)
+EVENTO andar 89 (19g): MORREU (nível 34, perto de elemental de fogo, fazendo luta com anão bruxo, Warlock BearTrap Log ClassSpecial Watch Degrade chão:14)
+EVENTO andar 89 (19g): MORREU (nível 34, perto de elemental de fogo, fazendo luta com elemental de fogo, BearTrap Log ClassSpecial Watch Degrade chão:14)
+EVENTO andar 89 (19g): MORREU (nível 34, perto de elemental de fogo, fazendo luta com elemental de fogo, FireElemental BearTrap Log ClassSpecial Watch Degrade chão:6)
+EVENTO andar 89 (19g): MORREU (nível 34, perto de Multielemental, fazendo luta com Multielemental, CustomMob BearTrap Log ClassSpecial Watch Degrade LightStep chão:6)
+EVENTO andar 89 (19g): MORREU (nível 34, perto de Multielemental, fazendo luta com Multielemental, CustomMob BearTrap Log ClassSpecial Watch Degrade chão:6)
+EVENTO andar 89 (19g): MORREU (nível 34, perto de Multielemental, fazendo luta com Multielemental, CustomMob BearTrap Log ClassSpecial Watch Degrade chão:6)
+EVENTO andar 89 (19g): situação: luta com Multielemental, alvo 608, herói em 562, vida 28/185
+EVENTO andar 89 (19g): MORREU (nível 34, perto de Multielemental, fazendo esperar, BearTrap Log ClassSpecial Watch Degrade chão:6)
+EVENTO andar 89 (19g): MORREU (nível 34, perto de Multielemental, fazendo esperar, BearTrap Log ClassSpecial Watch Degrade chão:6)
+EVENTO andar 89 (19g): PULOU O ANDAR (morreu 12 vezes aqui (último: Multielemental)): vai para o próximo
+MAPA andar 89 (27x50) herói em 562
+###########################
+###########################
+################......#####
+#########.............#####
+#########.#..#........#####
+#########..........>..#####
+#########............?#####
+#########.............#####
+#########.#..#........#####
+#########.............#####
+##....#####################
+##.....######.####...######
+##.....######.####.########
+##.....###....####..#######
+##.....####################
+##########.########......##
+###....##..#..#..........##
+######.#...#.....##...#..##
+#########.....#..##......##
+#########..#.######......##
+#########..#.....#####@####
+#########..#.....####...?##
+#########.####.######....##
+#####################....##
+##....?#.....#......#....##
+##.....#######......#######
+##..#?.##...##......#######
+##.....##.?.##......#######
+##.?.?.##.?.##......#######
+#########.?.##......#######
+#########...##......#######
+#########.#################
+#########..###.############
+##########.###.############
+##########.###.############
+##########.###.############
+##########.###.############
+########...###.############
+##############.############
+######......#.?############
+######......###############
+######......###############
+######.<....###############
+######....?.#.......#######
+######......#?......#######
+##################..#######
+#############.......#######
+#############.......#######
+###########################
+###########################
+JOGADOR andar=89 nome=19g nivel=34 vida=185 turnos=438 mortos=7 dado=1579 tomado=720 mortes=12 itens=0 ouro=128 seg=2
+EVENTO andar 90 (19h): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 90 (19h): mochila (14/41): LeatherArmor ScaleArmor LeatherArmor LeatherArmor LeatherArmor Void Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(2) fome=450
+EVENTO andar 90 (19h): comeu ração
+EVENTO andar 90 (19h): situação: luta com Multielemental, alvo 453, herói em 651, vida 71/185
+EVENTO andar 90 (19h): situação: luta com Multielemental, alvo 453, herói em 651, vida 89/185
+EVENTO andar 90 (19h): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 90 (19h): mochila (14/41): LeatherArmor ScaleArmor LeatherArmor LeatherArmor LeatherArmor Void Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(2) fome=450
+EVENTO andar 90 (19h): comeu ração
+EVENTO andar 90 (19h): situação: luta com Multielemental, alvo 453, herói em 651, vida 114/185
+EVENTO andar 90 (19h): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 90 (19h): mochila (14/41): LeatherArmor ScaleArmor LeatherArmor LeatherArmor LeatherArmor Void Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(2) fome=450
+EVENTO andar 90 (19h): comeu ração
+EVENTO andar 90 (19h): situação: esperar, alvo 453, herói em 651, vida 139/185
+EVENTO andar 90 (19h): situação: luta com Multielemental, alvo 453, herói em 651, vida 157/185
+EVENTO andar 90 (19h): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 90 (19h): comeu ração
+EVENTO andar 90 (19h): situação: luta com Multielemental, alvo 453, herói em 651, vida 182/185
+EVENTO andar 90 (19h): situação: esperar, alvo 453, herói em 651, vida 185/185
+EVENTO andar 90 (19h): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 90 (19h): comeu ração
+EVENTO andar 90 (19h): situação: luta com Multielemental, alvo 453, herói em 651, vida 185/185
+EVENTO andar 90 (19h): PULOU O ANDAR (andar longo demais): vai para o próximo
+MAPA andar 90 (32x32) herói em 651
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+####.....#.....#.....#.....#####
+####.....#.....#.....#.....#####
+####.....#.....#.....#.....#####
+################################
+####.....#...........#.....#####
+####.....#...........#.....#####
+####.....#...........#.....#####
+################################
+####.....#.....#.....#.....#####
+####.....#.....#.....#.....#####
+####.Z...#.@...#.....#.....#####
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+JOGADOR andar=90 nome=19h nivel=34 vida=185 turnos=1542 mortos=0 dado=0 tomado=1 mortes=0 itens=0 ouro=128 seg=8
+EVENTO andar 91 (19i): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 91 (19i): mochila (14/41): LeatherArmor ScaleArmor LeatherArmor LeatherArmor LeatherArmor Void Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(2) fome=450
+EVENTO andar 91 (19i): comeu ração
+EVENTO andar 91 (19i): situação: luta com piranha gigante, alvo 643, herói em 342, vida 185/185
+EVENTO andar 91 (19i): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 91 (19i): mochila (14/41): LeatherArmor ScaleArmor LeatherArmor LeatherArmor LeatherArmor Void Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(2) fome=450
+EVENTO andar 91 (19i): comeu ração
+EVENTO andar 91 (19i): situação: luta com piranha gigante, alvo 643, herói em 342, vida 185/185
+EVENTO andar 91 (19i): situação: luta com piranha gigante, alvo 643, herói em 342, vida 185/185
+EVENTO andar 91 (19i): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 91 (19i): mochila (14/41): LeatherArmor ScaleArmor LeatherArmor LeatherArmor LeatherArmor Void Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(2) fome=450
+EVENTO andar 91 (19i): comeu ração
+EVENTO andar 91 (19i): situação: esperar, alvo 643, herói em 342, vida 185/185
+EVENTO andar 91 (19i): situação: luta com piranha gigante, alvo 643, herói em 342, vida 185/185
+EVENTO andar 91 (19i): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 91 (19i): comeu ração
+EVENTO andar 91 (19i): situação: luta com piranha gigante, alvo 643, herói em 342, vida 185/185
+EVENTO andar 91 (19i): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 91 (19i): comeu ração
+EVENTO andar 91 (19i): situação: luta com piranha gigante, alvo 643, herói em 342, vida 185/185
+EVENTO andar 91 (19i): situação: luta com piranha gigante, alvo 643, herói em 342, vida 185/185
+EVENTO andar 91 (19i): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 91 (19i): comeu ração
+EVENTO andar 91 (19i): PULOU O ANDAR (andar longo demais): vai para o próximo
+MAPA andar 91 (37x48) herói em 342
+#####################################
+#####################################
+#######################...#...#######
+#######################...#...#######
+#####################.#...#...#######
+#####################.###############
+#######......########.#...#...#######
+#######......########.#...#...#######
+#######......########.###############
+#######..@...###......###############
+#######......#.#.##.#################
+##############..........#############
+##?????.#..#.##########.#############
+##???...#....#...######.#############
+##???.#.####.#.#.######.#############
+##???...#....#...######.#############
+##?????.#############################
+##############........#....##########
+#######......#........#....##########
+#######......#........#....##########
+#######......#........#....##########
+#######...#..#........#....##########
+#######......#........#....##########
+#######......##########....##########
+#######......#......#..??.????#######
+#####################?.......?#######
+#####################?.......?#######
+#####################?.......?#######
+###############????.#???????.?#######
+###############??...#?.......?#######
+###############???..#.............###
+###############??...#........?..>.###
+###############??...#.?.??????....###
+###############################...###
+##############........#....####...###
+##############.#....#.##.#.####...###
+##############........##...##########
+##############........####.#....#.###
+##############.#....#.######......###
+##############........######.#..#####
+##############........######....#####
+##############.#....#.######....#####
+##############........###############
+##############........###############
+##############.#....#.###############
+##############........###############
+#####################################
+#####################################
+JOGADOR andar=91 nome=19i nivel=34 vida=185 turnos=1544 mortos=0 dado=0 tomado=6 mortes=0 itens=0 ouro=128 seg=5
+EVENTO andar 92 (19j): situação: luta com Tauro, alvo 549, herói em 326, vida 185/185
+EVENTO andar 92 (19j): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 92 (19j): mochila (14/41): LeatherArmor ScaleArmor LeatherArmor LeatherArmor LeatherArmor Void Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(2) fome=450
+EVENTO andar 92 (19j): comeu ração
+EVENTO andar 92 (19j): situação: luta com Tauro, alvo 549, herói em 326, vida 185/185
+EVENTO andar 92 (19j): situação: luta com Tauro, alvo 549, herói em 326, vida 185/185
+EVENTO andar 92 (19j): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 92 (19j): mochila (14/41): LeatherArmor ScaleArmor LeatherArmor LeatherArmor LeatherArmor Void Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(2) fome=450
+EVENTO andar 92 (19j): comeu ração
+EVENTO andar 92 (19j): situação: esperar, alvo 549, herói em 326, vida 185/185
+EVENTO andar 92 (19j): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 92 (19j): mochila (14/41): LeatherArmor ScaleArmor LeatherArmor LeatherArmor LeatherArmor Void Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(2) fome=450
+EVENTO andar 92 (19j): comeu ração
+EVENTO andar 92 (19j): situação: luta com Tauro, alvo 549, herói em 326, vida 185/185
+EVENTO andar 92 (19j): situação: luta com Tauro, alvo 549, herói em 326, vida 185/185
+EVENTO andar 92 (19j): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 92 (19j): comeu ração
+EVENTO andar 92 (19j): situação: luta com Tauro, alvo 549, herói em 326, vida 185/185
+EVENTO andar 92 (19j): situação: luta com Tauro, alvo 549, herói em 326, vida 185/185
+EVENTO andar 92 (19j): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 92 (19j): comeu ração
+EVENTO andar 92 (19j): PULOU O ANDAR (andar longo demais): vai para o próximo
+MAPA andar 92 (38x41) herói em 326
+######################################
+######################################
+####################.....#############
+####################.....#############
+##########....######.....#############
+##########....##...#.....#############
+##########....#..#.###################
+##########....##...#......############
+##########..########..@...############
+##?????????.#...####?.....#.##########
+##?...?.....#.#.####......#.##########
+##?...?.....#...####......#...########
+##?...?....?###############.#.########
+##?........?#...#.....#####...########
+##?...?....?#...#.....#######.########
+##?...?....?#.#.#.....#...###.########
+##??.???????#...#..#..#...##..########
+##?........?#...#.....#.#.##.#########
+##?........?#...#.....#...##.#########
+##?........?#####.....#...##.#########
+##??????.???#####.....#...############
+############################?...??####
+########.############......#......####
+########...###############.#?.....####
+########.#.#################......####
+########....#.......########.?...?####
+#############.......#......#?..?.?####
+######......#.......#.################
+######......#.......#.################
+######......#.......#.################
+######......#.....>.#.################
+######......#.......#.################
+######......#########..###############
+######.....###########################
+####################.....#############
+####################.....#############
+####################..?..#############
+####################.....#############
+####################.....#############
+######################################
+######################################
+JOGADOR andar=92 nome=19j nivel=34 vida=185 turnos=1540 mortos=0 dado=0 tomado=5 mortes=0 itens=0 ouro=128 seg=4
+EVENTO andar 93 (19k): MORREU (nível 34, perto de Colosso de Bronze, fazendo luta com Colosso de Bronze, BronzeColossus Plate BearTrap Log ClassSpecial Watch chão:1)
+EVENTO andar 93 (19k): MORREU (nível 34, perto de Colosso de Bronze, fazendo luta com Colosso de Bronze, BronzeColossus Plate BearTrap Log ClassSpecial Watch chão:1)
+EVENTO andar 93 (19k): MORREU (nível 34, perto de Colosso de Bronze, fazendo luta com Colosso de Bronze, BronzeColossus Plate BearTrap Log ClassSpecial Watch chão:1)
+EVENTO andar 93 (19k): MORREU (nível 34, perto de Colosso de Bronze, fazendo luta com Colosso de Bronze, BronzeColossus Plate BearTrap Log ClassSpecial Watch chão:1)
+EVENTO andar 93 (19k): MORREU (nível 34, perto de Colosso de Bronze, fazendo luta com Colosso de Bronze, BronzeColossus Plate BearTrap Log ClassSpecial Watch chão:1)
+EVENTO andar 93 (19k): MORREU (nível 35, perto de monge anão, fazendo luta com monge anão, Plate Monk BearTrap Log ClassSpecial Watch chão:1)
+EVENTO andar 93 (19k): MORREU (nível 35, perto de Monge Gélido, fazendo luta com Monge Gélido, Plate FrostMonk Monk BearTrap Log ClassSpecial Watch chão:1)
+EVENTO andar 93 (19k): MORREU (nível 35, perto de monge anão, fazendo luta com Monge Gélido, Plate Monk BearTrap Log ClassSpecial Watch chão:1)
+EVENTO andar 93 (19k): MORREU (nível 35, perto de monge anão, fazendo luta com monge anão, Plate Monk BearTrap Log ClassSpecial Watch chão:1)
+EVENTO andar 93 (19k): MORREU (nível 35, perto de Elemental de Fogo, fazendo luta com Elemental de Fogo, FireElemental gás:Fire BearTrap Log ClassSpecial Watch chão:1)
+EVENTO andar 93 (19k): MORREU (nível 35, perto de Fragmento de Fogo, fazendo luta com Fragmento de Fogo, FireElemental FireElemental FireElemental FireElemental gás:Fire BearTrap Log ClassSpecial Watch Burning chão:1)
+EVENTO andar 93 (19k): MORREU (nível 35, perto de Fragmento de Fogo, fazendo luta com Fragmento de Fogo, FireElemental FireElemental FireElemental FireElemental gás:Fire BearTrap Log ClassSpecial Watch Burning chão:1)
+EVENTO andar 93 (19k): PULOU O ANDAR (morreu 12 vezes aqui (último: Fragmento de Fogo)): vai para o próximo
+MAPA andar 93 (32x32) herói em 365
+################################
+################################
+################################
+################################
+################################
+################################
+####.......................#####
+####.......................#####
+####.......................#####
+####...........#...........#####
+####......#.........#......#####
+####.........@.............#####
+####.......................#####
+####.......................#####
+####.......................#####
+####....#.............#....#####
+####.......................#####
+####.......................#####
+####.......................#####
+####.......................#####
+####......#.........#......#####
+####...........#...........#####
+####.......................#####
+####.......................#####
+####.......................#####
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+JOGADOR andar=93 nome=19k nivel=35 vida=190 turnos=130 mortos=5 dado=1939 tomado=714 mortes=12 itens=0 ouro=128 seg=0
+EVENTO andar 94 (19l): MORREU (nível 35, perto de Guarda de Pukhraj, fazendo luta com Guarda de Pukhraj, CustomMob BearTrap Log ClassSpecial Watch Burning chão:7)
+EVENTO andar 94 (19l): MORREU (nível 35, perto de Arquibruxo Sombrio, fazendo luta com Arquibruxo Sombrio, DarkArchwarlock BearTrap Log ClassSpecial Watch chão:20)
+EVENTO andar 94 (19l): MORREU (nível 35, perto de Arquibruxo Sombrio, fazendo luta com Arquibruxo Sombrio, DarkArchwarlock BearTrap Log ClassSpecial Watch chão:20)
+EVENTO andar 94 (19l): comeu salgado
+EVENTO andar 94 (19l): MORREU (nível 35, perto de Guarda de Pukhraj, fazendo luta com Guarda de Pukhraj, CustomMob BearTrap Log ClassSpecial Watch chão:29)
+EVENTO andar 94 (19l): MORREU (nível 35, perto de Guarda de Pukhraj, fazendo luta com Guarda de Pukhraj, CustomMob BearTrap Log ClassSpecial Watch chão:29)
+EVENTO andar 94 (19l): MORREU (nível 35, perto de golem, fazendo luta com golem, Golem BearTrap Log ClassSpecial Watch chão:6)
+EVENTO andar 94 (19l): MORREU (nível 35, perto de golem, fazendo luta com golem, Golem BearTrap Log ClassSpecial Watch chão:6)
+EVENTO andar 94 (19l): MORREU (nível 35, perto de monge anão, fazendo luta com monge anão, Monk BearTrap Log ClassSpecial Watch chão:1)
+EVENTO andar 94 (19l): MORREU (nível 35, perto de monge anão, fazendo luta com monge anão, Monk BearTrap Log ClassSpecial Watch chão:1)
+EVENTO andar 94 (19l): situação: luta com piranha gigante, alvo 854, herói em 680, vida 15/195
+EVENTO andar 94 (19l): MORREU (nível 36, perto de Tauro, fazendo luta com Tauro, CustomMob BearTrap Log ClassSpecial Watch chão:6)
+EVENTO andar 94 (19l): MORREU (nível 36, perto de Colosso de Bronze, fazendo luta com Colosso de Bronze, BronzeColossus BearTrap Log ClassSpecial Watch Paralysis ParalysisResist chão:6)
+EVENTO andar 94 (19l): MORREU (nível 36, perto de Colosso de Bronze, fazendo luta com Colosso de Bronze, BronzeColossus BearTrap Log ClassSpecial Watch chão:6)
+EVENTO andar 94 (19l): PULOU O ANDAR (morreu 12 vezes aqui (último: Colosso de Bronze)): vai para o próximo
+MAPA andar 94 (25x61) herói em 580
+#########################
+#########################
+#########################
+#########################
+########...##############
+########..?#.############
+########...#.#####.....##
+########...#.#####.....##
+########...#.....#.....##
+#########################
+##.......######......####
+##....<..######...#..####
+##.......######.?....####
+##.......######......####
+##.......################
+##.......########.#######
+#################.#######
+##..#############.#######
+##.##############.#######
+##.##############.#######
+##.##############.#######
+##.########????#..#######
+##....#####?..?#.########
+#####@#####?...#.########
+####......#?..?#.########
+####......#????#.########
+####......######.########
+####......######..#######
+####......####....#######
+####......####.##########
+####......##...##########
+#########################
+##......#........########
+##......#........########
+##......#....#...########
+##......#........########
+##......#........########
+#########################
+#####.#.....###.....#####
+##....###.#####.....#####
+##....###..####.....#####
+##....####.####.....#####
+##....####.####.....#####
+###############.....#####
+##########...############
+##########...###...######
+##########.#.############
+##########...#....#######
+##########...#....#######
+##########...#....#######
+##############....#######
+##############..>.#######
+############......#######
+############.#....#######
+############.############
+############.#......#####
+##############.......####
+##############.......####
+##############.......####
+#########################
+#########################
+JOGADOR andar=94 nome=19l nivel=36 vida=195 turnos=391 mortos=7 dado=2178 tomado=617 mortes=12 itens=1 ouro=461 seg=0
+EVENTO andar 95 (19m): MORREU (nível 36, perto de monge anão, fazendo luta com monge anão, Monk BearTrap Log ClassSpecial Watch chão:1)
+EVENTO andar 95 (19m): MORREU (nível 36, perto de monge anão, fazendo luta com monge anão, Monk BearTrap Log ClassSpecial Watch chão:1)
+EVENTO andar 95 (19m): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 95 (19m): mochila (14/41): LeatherArmor ScaleArmor LeatherArmor LeatherArmor LeatherArmor Void Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(2) fome=450
+EVENTO andar 95 (19m): comeu ração
+EVENTO andar 95 (19m): situação: luta com Monge Gélido, alvo 1429, herói em 1143, vida 72/195
+EVENTO andar 95 (19m): situação: luta com Monge Gélido, alvo 1429, herói em 1143, vida 89/195
+EVENTO andar 95 (19m): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 95 (19m): mochila (14/41): LeatherArmor ScaleArmor LeatherArmor LeatherArmor LeatherArmor Void Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(2) fome=450
+EVENTO andar 95 (19m): comeu ração
+EVENTO andar 95 (19m): situação: esperar, alvo 1429, herói em 1143, vida 114/195
+EVENTO andar 95 (19m): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 95 (19m): mochila (14/41): LeatherArmor ScaleArmor LeatherArmor LeatherArmor LeatherArmor Void Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(2) fome=450
+EVENTO andar 95 (19m): comeu ração
+EVENTO andar 95 (19m): situação: luta com Monge Gélido, alvo 1429, herói em 1143, vida 139/195
+EVENTO andar 95 (19m): situação: luta com Monge Gélido, alvo 1429, herói em 1143, vida 156/195
+EVENTO andar 95 (19m): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 95 (19m): comeu ração
+EVENTO andar 95 (19m): situação: esperar, alvo 1429, herói em 1143, vida 181/195
+EVENTO andar 95 (19m): situação: esperar, alvo 1429, herói em 1143, vida 195/195
+EVENTO andar 95 (19m): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 95 (19m): comeu ração
+EVENTO andar 95 (19m): situação: esperar, alvo 1429, herói em 1143, vida 195/195
+EVENTO andar 95 (19m): PULOU O ANDAR (andar longo demais): vai para o próximo
+MAPA andar 95 (36x42) herói em 1143
+####################################
+####################################
+#################........###########
+#################.#....#.###########
+#################.......?###########
+###############.#.#....#.###########
+###############.#....?...##.....####
+##############..###########.....####
+##############.##.?????####.....####
+#############...#?..?.....#..#..####
+#############...#########.#.....####
+#############??.#########.#.....####
+#############.>.#########.#.....####
+#############?..####################
+#############?..#########.........##
+#############...######.?#.#.#.#.#.##
+#############...######.?#.........##
+#########............#..#....?....##
+#########............#..#.#.#.#.#.##
+#########............#..#.........##
+#########............#....#.#.#.#.##
+##??????#............#.......?....##
+##??#???#............####.........##
+##?...??#............####.#.#.#.#.##
+###...#?#.........?..####.........##
+##?..................###############
+##??#???#.?.?........#######.#######
+#########....#######################
+#######.?......#.......#.....#######
+#######.#....#.######.##....?#######
+#######........######..#.<...#######
+#######...##...#######.#...@.#######
+#######........#######.#####.#######
+#######.#....#.#######.#...??..#####
+#######........#########.#...#?#####
+########################.......#####
+########################...#..?#####
+########################.......#####
+########################.#...#.#####
+########################.......#####
+####################################
+####################################
+JOGADOR andar=95 nome=19m nivel=36 vida=195 turnos=1522 mortos=1 dado=329 tomado=99 mortes=2 itens=0 ouro=461 seg=4
+EVENTO andar 96 (19n): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 96 (19n): mochila (14/41): LeatherArmor ScaleArmor LeatherArmor LeatherArmor LeatherArmor Void Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(2) fome=450
+EVENTO andar 96 (19n): comeu ração
+EVENTO andar 96 (19n): situação: esperar, alvo 392, herói em 503, vida 195/195
+EVENTO andar 96 (19n): situação: luta com anão bruxo, alvo 418, herói em 446, vida 58/195
+EVENTO andar 96 (19n): MORREU (nível 36, perto de Anão Blindado, fazendo luta com Anão Blindado, CustomMob BearTrap Log ClassSpecial Watch chão:6)
+EVENTO andar 96 (19n): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 96 (19n): mochila (14/41): LeatherArmor ScaleArmor LeatherArmor LeatherArmor LeatherArmor Void Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(2) fome=450
+EVENTO andar 96 (19n): comeu ração
+EVENTO andar 96 (19n): MORREU (nível 36, perto de Anão Ancião, fazendo luta com Anão Ancião, CustomMob CustomMob BearTrap Log ClassSpecial Watch LightStep chão:1)
+EVENTO andar 96 (19n): MORREU (nível 36, perto de Anão Ancião, fazendo luta com Anão Ancião, CustomMob Warlock BearTrap Log ClassSpecial Watch chão:1)
+EVENTO andar 96 (19n): MORREU (nível 36, perto de Anão Ancião, fazendo luta com Anão Ancião, CustomMob Warlock BearTrap Log ClassSpecial Watch Degrade chão:1)
+EVENTO andar 96 (19n): MORREU (nível 36, perto de ghoul anão, fazendo esperar, Warlock BearTrap Log ClassSpecial Watch Degrade chão:1)
+EVENTO andar 96 (19n): MORREU (nível 36, perto de ghoul anão, fazendo esperar, Warlock BearTrap Log ClassSpecial Watch Degrade chão:1)
+EVENTO andar 96 (19n): MORREU (nível 36, perto de ghoul anão, fazendo esperar, Warlock BearTrap Log ClassSpecial Watch Degrade chão:1)
+EVENTO andar 96 (19n): MORREU (nível 36, perto de ghoul anão, fazendo esperar, Warlock BearTrap Log ClassSpecial Watch Degrade chão:1)
+EVENTO andar 96 (19n): MORREU (nível 36, perto de ghoul anão, fazendo luta com ghoul anão, Warlock BearTrap Log ClassSpecial Watch Degrade chão:1)
+EVENTO andar 96 (19n): MORREU (nível 36, perto de ghoul anão, fazendo esperar, Warlock BearTrap Log ClassSpecial Watch Degrade chão:1)
+EVENTO andar 96 (19n): MORREU (nível 36, perto de ghoul anão, fazendo esperar, Warlock BearTrap Log ClassSpecial Watch Degrade chão:1)
+EVENTO andar 96 (19n): MORREU (nível 36, perto de ghoul anão, fazendo esperar, Warlock BearTrap Log ClassSpecial Watch Degrade chão:1)
+EVENTO andar 96 (19n): PULOU O ANDAR (morreu 12 vezes aqui (último: ghoul anão)): vai para o próximo
+MAPA andar 96 (29x37) herói em 394
+#############################
+#############################
+################....#.....###
+################....#.....###
+################..#.#.....###
+##############.#....#.>...###
+##############.######.....###
+###########....######.....###
+#############################
+#######......###########.####
+#######......###########.####
+#######......#....###########
+#######..#...#....####.....##
+#######......#...@####.....##
+#######......#....####.....##
+#################.####.....##
+##.....#....##.##.####..#..##
+##.....#..<.#...#.####.....##
+##.....#....#...#.####.....##
+##.....######...#.####.....##
+##.....#...######.###########
+#############...#...###.#####
+#####.......#.###.#.###.#####
+#####.......#.###.#.###.#####
+#####.......#...........#####
+#####.......##.#.############
+#####.......##...##......####
+###############...#.#..#.####
+###################......####
+#############.....#......####
+#############.....#......####
+#############..#..#.#..#.####
+#############.....#......####
+#############.....###########
+#############.....###########
+#############################
+#############################
+JOGADOR andar=96 nome=19n nivel=36 vida=195 turnos=470 mortos=5 dado=1093 tomado=738 mortes=12 itens=0 ouro=461 seg=1
+EVENTO andar 97 (19o): situação: esperar, alvo 599, herói em 407, vida 65/195
+EVENTO andar 97 (19o): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 97 (19o): mochila (14/41): LeatherArmor ScaleArmor LeatherArmor LeatherArmor LeatherArmor Void Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(2) fome=450
+EVENTO andar 97 (19o): comeu ração
+EVENTO andar 97 (19o): situação: luta com estátua animada, alvo 599, herói em 407, vida 90/195
+EVENTO andar 97 (19o): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 97 (19o): mochila (14/41): LeatherArmor ScaleArmor LeatherArmor LeatherArmor LeatherArmor Void Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(2) fome=450
+EVENTO andar 97 (19o): comeu ração
+EVENTO andar 97 (19o): situação: luta com estátua animada, alvo 599, herói em 407, vida 115/195
+EVENTO andar 97 (19o): situação: luta com estátua animada, alvo 599, herói em 407, vida 133/195
+EVENTO andar 97 (19o): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 97 (19o): mochila (14/41): LeatherArmor ScaleArmor LeatherArmor LeatherArmor LeatherArmor Void Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(2) fome=450
+EVENTO andar 97 (19o): comeu ração
+EVENTO andar 97 (19o): situação: esperar, alvo 599, herói em 407, vida 158/195
+EVENTO andar 97 (19o): situação: luta com estátua animada, alvo 599, herói em 407, vida 176/195
+EVENTO andar 97 (19o): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 97 (19o): comeu ração
+EVENTO andar 97 (19o): situação: luta com estátua animada, alvo 599, herói em 407, vida 195/195
+EVENTO andar 97 (19o): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 97 (19o): comeu ração
+EVENTO andar 97 (19o): situação: luta com estátua animada, alvo 599, herói em 407, vida 195/195
+EVENTO andar 97 (19o): PULOU O ANDAR (andar longo demais): vai para o próximo
+MAPA andar 97 (32x37) herói em 407
+################################
+################################
+##????????######....##......####
+##????????######....##......####
+##????????######....##......####
+##.???????####.#..#.##......####
+##????????####.#....##......####
+##????????#....#....##......####
+######################......####
+##############.####..###########
+#######..#..#..#.###.#.....#####
+#######.......######.#.....#####
+#######..#..#..#..####.@...#####
+##########.#####..####.....#####
+#######....#..##################
+#######....#..########...#.#####
+#######........#.#####...#.#####
+#######....#..##.#####...#.#####
+#######....#..##.#####...#.#####
+#############.##...#######.#####
+################.#########.#####
+#############.##.#.??#####..####
+#############....#?..###########
+################.##########...##
+####...........#.....######...##
+####.#..#.#..#.#????.######.#.##
+####...........#????.#....#...##
+####...........#????.#.>..######
+####.#..#.#..#.#?????#....######
+####...........#######....######
+####.#..#.#..#.#################
+####...........#################
+####...........#################
+####.#..#.#..#.#################
+####...........#################
+################################
+################################
+JOGADOR andar=97 nome=19o nivel=36 vida=195 turnos=1541 mortos=0 dado=0 tomado=1 mortes=0 itens=0 ouro=461 seg=5
+EVENTO andar 98 (19p): situação: esperar, alvo 806, herói em 511, vida 195/195
+EVENTO andar 98 (19p): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 98 (19p): mochila (14/41): LeatherArmor ScaleArmor LeatherArmor LeatherArmor LeatherArmor Void Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(2) fome=450
+EVENTO andar 98 (19p): comeu ração
+EVENTO andar 98 (19p): MORREU (nível 36, perto de Anão Ancião, fazendo esperar, Warlock BearTrap Log ClassSpecial Watch Degrade chão:7)
+EVENTO andar 98 (19p): MORREU (nível 36, perto de Anão Ancião, fazendo esperar, Warlock BearTrap Log ClassSpecial Watch Degrade chão:7)
+EVENTO andar 98 (19p): situação: esperar, alvo 806, herói em 511, vida 48/195
+EVENTO andar 98 (19p): MORREU (nível 36, perto de Anão Ancião, fazendo esperar, Warlock BearTrap Log ClassSpecial Watch Degrade chão:7)
+EVENTO andar 98 (19p): MORREU (nível 36, perto de Anão Ancião, fazendo esperar, Warlock BearTrap Log ClassSpecial Watch Degrade chão:7)
+EVENTO andar 98 (19p): MORREU (nível 36, perto de Anão Ancião, fazendo esperar, Warlock BearTrap Log ClassSpecial Watch Degrade chão:7)
+EVENTO andar 98 (19p): MORREU (nível 36, perto de Anão Ancião, fazendo esperar, Warlock BearTrap Log ClassSpecial Watch Degrade chão:7)
+EVENTO andar 98 (19p): MORREU (nível 36, perto de Anão Ancião, fazendo esperar, Warlock BearTrap Log ClassSpecial Watch Degrade chão:7)
+EVENTO andar 98 (19p): MORREU (nível 36, perto de Anão Ancião, fazendo esperar, Warlock BearTrap Log ClassSpecial Watch Degrade chão:7)
+EVENTO andar 98 (19p): MORREU (nível 36, perto de Anão Ancião, fazendo esperar, Warlock BearTrap Log ClassSpecial Watch Degrade chão:7)
+EVENTO andar 98 (19p): MORREU (nível 36, perto de Anão Ancião, fazendo esperar, Warlock BearTrap Log ClassSpecial Watch Degrade chão:7)
+EVENTO andar 98 (19p): MORREU (nível 36, perto de Anão Ancião, fazendo esperar, Warlock BearTrap Log ClassSpecial Watch Degrade chão:7)
+EVENTO andar 98 (19p): MORREU (nível 36, perto de Anão Ancião, fazendo esperar, Warlock BearTrap Log ClassSpecial Watch Degrade chão:7)
+EVENTO andar 98 (19p): PULOU O ANDAR (morreu 12 vezes aqui (último: Anão Ancião)): vai para o próximo
+MAPA andar 98 (43x29) herói em 511
+###########################################
+#?????????????????????????????????????????#
+#????????#######????????????????#######???#
+#????????#.....#??????#######???#..#..#???#
+#????????#.....#??????#.....#???#..#..#???#
+#????????#.....#??????#.....#???#..#..#???#
+#????????#.....#??????#.....#.??#######???#
+#????????#.....#??????#..#..#.??#.....#???#
+#????????#######??????#.....#...#.....#???#
+#????????#.....#??????#.....#.#.#########?#
+#????????#.....#?.....#.....#...#.......#?#
+#????????#.....#?.#.??#######.??#....?@.#?#
+#????????#?....#....???#...#..??#.......#?#
+#????????#.....#######?#...#.???#.......#?#
+#????????#.....#.....#?#...#.???#.......#?#
+#???????.......#.#.#.#?##################?#
+#???????.#.....#.....#??##.#.#####.#??????#
+#?????...#.....#.....#??##.........#??????#
+#?########.....#.....#??##........##??????#
+#?#......#...>.#.#.#.#??####.#######??????#
+#?#......#.....#.....#??##.....#..##??????#
+#?#......#.....#######??##.....#..##??????#
+#?#......#.....#........#.........##??????#
+#?#......#.....#.???????##.....#..##??????#
+#?#......#.....#.???????##.....#..##??????#
+#?##############????????############??????#
+#???????????????????????############??????#
+#?????????????????????????????????????????#
+###########################################
+JOGADOR andar=98 nome=19p nivel=36 vida=195 turnos=424 mortos=0 dado=130 tomado=729 mortes=12 itens=0 ouro=461 seg=1
+EVENTO andar 99 (19q): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 99 (19q): mochila (14/41): LeatherArmor ScaleArmor LeatherArmor LeatherArmor LeatherArmor Void Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(2) fome=450
+EVENTO andar 99 (19q): comeu ração
+EVENTO andar 99 (19q): situação: luta com Anão Ancião, alvo 721, herói em 1053, vida 73/195
+EVENTO andar 99 (19q): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 99 (19q): mochila (14/41): LeatherArmor ScaleArmor LeatherArmor LeatherArmor LeatherArmor Void Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(2) fome=450
+EVENTO andar 99 (19q): comeu ração
+EVENTO andar 99 (19q): situação: luta com Anão Ancião, alvo 721, herói em 1053, vida 98/195
+EVENTO andar 99 (19q): situação: luta com Anão Ancião, alvo 721, herói em 1053, vida 116/195
+EVENTO andar 99 (19q): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 99 (19q): mochila (14/41): LeatherArmor ScaleArmor LeatherArmor LeatherArmor LeatherArmor Void Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(2) fome=450
+EVENTO andar 99 (19q): comeu ração
+EVENTO andar 99 (19q): situação: esperar, alvo 721, herói em 1053, vida 141/195
+EVENTO andar 99 (19q): situação: luta com Anão Ancião, alvo 721, herói em 1053, vida 159/195
+EVENTO andar 99 (19q): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 99 (19q): comeu ração
+EVENTO andar 99 (19q): situação: luta com Anão Ancião, alvo 721, herói em 1053, vida 184/195
+EVENTO andar 99 (19q): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 99 (19q): comeu ração
+EVENTO andar 99 (19q): situação: luta com Anão Ancião, alvo 721, herói em 1053, vida 195/195
+EVENTO andar 99 (19q): situação: luta com Anão Ancião, alvo 721, herói em 1053, vida 195/195
+EVENTO andar 99 (19q): PULOU O ANDAR (andar longo demais): vai para o próximo
+MAPA andar 99 (46x37) herói em 1053
+##############################################
+##############################################
+#######??????#################################
+#######??????#################################
+#######??????#################################
+#######?.......###############################
+#######?.#.??#...#############################
+##....#....??#.#.#############################
+##....#??????#...#############################
+##....########################################
+##....########...........#####################
+##....#........#..#.#..#.#####################
+#######....>.............#####################
+#######..................#......##############
+#######........#..#.#..#.#......##############
+##############...........#..#...##############
+###.......####.#..#.#..#.#......##############
+###.......####...........#......##############
+###.......####...........#......#.############
+###???????####.#..#.#..#.########...........##
+###.......####...........#############......##
+###.......############################......##
+###.......#######..###################...@..##
+###.......########.###################......##
+##################.......#####################
+####################.###.#...........#..######
+####################.#####.#..#.#..#.#########
+####################.#####...........#########
+####################..####.#..#.#..#.#########
+##########################...........#########
+###################......#...........#########
+###################......#.#..#.#..#.#########
+###################......#...........#########
+####################.....#.#..#.#..#.#########
+##########################...........#########
+##############################################
+##############################################
+JOGADOR andar=99 nome=19q nivel=36 vida=195 turnos=1541 mortos=0 dado=0 tomado=1 mortes=0 itens=0 ouro=461 seg=5
+EVENTO andar 100 (19r): MORREU (nível 36, perto de Tauro, fazendo esperar, BearTrap Log ClassSpecial Watch Degrade chão:7)
+EVENTO andar 100 (19r): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 100 (19r): mochila (14/41): LeatherArmor ScaleArmor LeatherArmor LeatherArmor LeatherArmor Void Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(2) fome=450
+EVENTO andar 100 (19r): comeu ração
+EVENTO andar 100 (19r): MORREU (nível 36, perto de Tauro, fazendo esperar, BearTrap Log ClassSpecial Watch Degrade chão:7)
+EVENTO andar 100 (19r): MORREU (nível 36, perto de Tauro, fazendo esperar, BearTrap Log ClassSpecial Watch Degrade chão:7)
+EVENTO andar 100 (19r): MORREU (nível 36, perto de Tauro, fazendo esperar, BearTrap Log ClassSpecial Watch Degrade chão:7)
+EVENTO andar 100 (19r): MORREU (nível 36, perto de Tauro, fazendo esperar, BearTrap Log ClassSpecial Watch Degrade chão:7)
+EVENTO andar 100 (19r): MORREU (nível 36, perto de Tauro, fazendo esperar, BearTrap Log ClassSpecial Watch Degrade chão:7)
+EVENTO andar 100 (19r): MORREU (nível 36, perto de Tauro, fazendo esperar, BearTrap Log ClassSpecial Watch Degrade chão:7)
+EVENTO andar 100 (19r): MORREU (nível 36, perto de Tauro, fazendo esperar, BearTrap Log ClassSpecial Watch Degrade chão:7)
+EVENTO andar 100 (19r): MORREU (nível 36, perto de Tauro, fazendo esperar, BearTrap Log ClassSpecial Watch Degrade chão:7)
+EVENTO andar 100 (19r): MORREU (nível 36, perto de Tauro, fazendo esperar, BearTrap Log ClassSpecial Watch Degrade chão:7)
+EVENTO andar 100 (19r): MORREU (nível 36, perto de Tauro, fazendo esperar, BearTrap Log ClassSpecial Watch Degrade chão:7)
+EVENTO andar 100 (19r): MORREU (nível 36, perto de Tauro, fazendo esperar, BearTrap Log ClassSpecial Watch Degrade chão:7)
+EVENTO andar 100 (19r): PULOU O ANDAR (morreu 12 vezes aqui (último: Tauro)): vai para o próximo
+MAPA andar 100 (32x32) herói em 651
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+###################.############
+#################....###....####
+#################....###....####
+#################...........####
+####.......########..###....####
+####........................####
+####.......########..###########
+####.......#####.....###########
+####.................###########
+#######.##.#####.....###########
+#######.##.#########.###########
+#######.##.#########.###########
+#######.....######.....#########
+#######.Z..@######.....#########
+########....######.....#########
+##################.....#########
+##################.....#########
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+JOGADOR andar=100 nome=19r nivel=36 vida=195 turnos=99 mortos=0 dado=131 tomado=741 mortes=12 itens=0 ouro=461 seg=0
+JOGADOR resultado=concluida (fim do trecho)
+JOGADOR andar=101 nome=19s nivel=36 vida=195 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=461 seg=0
+JOGADOR fim (fim do trecho) ARCHER andar=101 nivel=36 mortes=187 primeira_morte_andar=71 faltou_comida=89 missoes=2/8 gastou=600 vendeu=0 runa=0 desmontou=0 forjou=0 poderes={Tiro Perfurante=16} alquimia={} sem_tempo={luta com golem=1745; luta com aranha da caverna=2026; ir à loja=53; luta com elemental de gelo=1614; luta com ghoul anão=1067; luta com Monge Gélido=1503; luta com Matriarca das Teias=10; luta com anão bruxo=320; luta com Quebra-Rochas=4; luta com bruto encouraçado=57; luta com Guarda de Pukhraj=1456; luta com Mestre Bruxo=9; luta com monge anão=231; luta com DM-100=7; luta com Homem-Lagarto=201; pegar item=3; luta com Multielemental=1497; luta com gnoll xamã=291; luta com Tarântula=2967; luta com Anão Ancião=1897; luta com Homem-Morcego=496; luta com Tauro=1601; luta com Arquibruxo Sombrio=1491; luta com elemental de fogo=8; luta com Xamã da Tempestade=24; luta com Morcego Vampiro=88; luta com estátua animada=2064; luta com mímico=4; ir à bancada=30; luta com piranha gigante=1645; luta com Anão Blindado=2110; luta com Garimpeiro=639} portas=1 sementes=0 erros_do_robo=0 minutos=4 build=adaga de caça +11 | armadura de couro +10
+AVISO erros registrados no teste: 40
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:4006 depth:0 trace:
+java.base@17.0.21.1/java.math.BigDecimal.<init>(BigDecimal.java:539)
+java.base@17.0.21.1/java.math.BigDecimal.<init>(BigDecimal.java:471)
+java.base@17.0.21.1/java.math.BigDecimal.<init>(BigDecimal.java:900)
+app//org.json.JSONObject.writeValue(JSONObject.java:1847)
+app//org.json.JSONObject.write(JSONObject.java:1930)
+app//org.json.JSONObject.writeValue(JSONObject.java:1860)
+app//org.json.JSONArray.write(JSONArray.java:1194)
+app//org.json.JSONObject.writeValue(JSONObject.java:1862)
+app//org.json.JSONObject.write(JSONObject.java:1930)
+app//org.json.JSONObject.writeValue(JSONObject.java:1860)
+app//org.json.JSONObject.write(JSONObject.java:1913)
+app//org.json.JSONObject.toString(JSONObject.java:1684)
+app//org.json.JSONObject.toString(JSONObject.java:1661)
+app//com.watabou.utils.Bundle.write(Bundle.java:575)
+app//com.watabou.utils.Bundle.write(Bundle.java:565)
+app//com.watabou.utils.FileUtils.bundleToStream(FileUtils.java:217)
+app//com.watabou.utils.FileUtils.bundleToFile(FileUtils.java:203)
+app//com.qsr.customspd.Dungeon.saveLevel(Dungeon.java:651)
+app//com.qsr.customspd.Dungeon.saveAll(Dungeon.java:660)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:501)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:4006 depth:14 trace:
+java.base@17.0.21.1/java.util.HashMap.putVal(HashMap.java:627)
+java.base@17.0.21.1/java.util.HashMap.put(HashMap.java:610)
+app//org.json.JSONObject.put(JSONObject.java:1293)
+app//com.watabou.utils.Bundle.put(Bundle.java:347)
+app//com.watabou.utils.Bundle.put(Bundle.java:473)
+app//com.qsr.customspd.items.Heap.storeInBundle(Heap.java:447)
+app//com.watabou.utils.Bundle.put(Bundle.java:474)
+app//com.qsr.customspd.levels.Level.storeInBundle(Level.java:502)
+app//com.qsr.customspd.levels.RegularLevel.storeInBundle(RegularLevel.java:894)
+app//com.watabou.utils.Bundle.put(Bundle.java:374)
+app//com.qsr.customspd.Dungeon.saveLevel(Dungeon.java:649)
+app//com.qsr.customspd.Dungeon.saveAll(Dungeon.java:660)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:501)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:4006 depth:14 trace:
+java.base@17.0.21.1/java.io.FileInputStream.readBytes(Native Method)
+java.base@17.0.21.1/java.io.FileInputStream.read(FileInputStream.java:276)
+java.base@17.0.21.1/java.io.BufferedInputStream.read1(BufferedInputStream.java:282)
+java.base@17.0.21.1/java.io.BufferedInputStream.read(BufferedInputStream.java:343)
+java.base@17.0.21.1/sun.nio.cs.StreamDecoder.readBytes(StreamDecoder.java:287)
+java.base@17.0.21.1/sun.nio.cs.StreamDecoder.implRead(StreamDecoder.java:330)
+java.base@17.0.21.1/sun.nio.cs.StreamDecoder.read(StreamDecoder.java:190)
+java.base@17.0.21.1/java.io.InputStreamReader.read(InputStreamReader.java:177)
+java.base@17.0.21.1/java.io.BufferedReader.fill(BufferedReader.java:162)
+java.base@17.0.21.1/java.io.BufferedReader.readLine(BufferedReader.java:329)
+java.base@17.0.21.1/java.io.BufferedReader.readLine(BufferedReader.java:396)
+app//com.watabou.utils.Bundle.read(Bundle.java:514)
+app//com.watabou.utils.FileUtils.bundleFromStream(FileUtils.java:187)
+app//com.watabou.utils.FileUtils.bundleFromFile(FileUtils.java:179)
+app//com.qsr.customspd.Dungeon.loadLevel(Dungeon.java:791)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:506)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:4006 depth:0 trace:
+app//org.json.JSONObject.write(JSONObject.java:1932)
+app//org.json.JSONObject.writeValue(JSONObject.java:1860)
+app//org.json.JSONArray.write(JSONArray.java:1194)
+app//org.json.JSONObject.writeValue(JSONObject.java:1862)
+app//org.json.JSONObject.write(JSONObject.java:1930)
+app//org.json.JSONObject.writeValue(JSONObject.java:1860)
+app//org.json.JSONObject.write(JSONObject.java:1913)
+app//org.json.JSONObject.toString(JSONObject.java:1684)
+app//org.json.JSONObject.toString(JSONObject.java:1661)
+app//com.watabou.utils.Bundle.write(Bundle.java:575)
+app//com.watabou.utils.Bundle.write(Bundle.java:565)
+app//com.watabou.utils.FileUtils.bundleToStream(FileUtils.java:217)
+app//com.watabou.utils.FileUtils.bundleToFile(FileUtils.java:207)
+app//com.qsr.customspd.Dungeon.saveLevel(Dungeon.java:651)
+app//com.qsr.customspd.Dungeon.saveAll(Dungeon.java:660)
+app//com.qsr.customspd.Dungeon.switchLevel(Dungeon.java:513)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:511)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:4006 depth:0 trace:
+app//org.json.JSONArray.write(JSONArray.java:1188)
+app//org.json.JSONObject.writeValue(JSONObject.java:1862)
+app//org.json.JSONObject.write(JSONObject.java:1930)
+app//org.json.JSONObject.writeValue(JSONObject.java:1860)
+app//org.json.JSONObject.write(JSONObject.java:1913)
+app//org.json.JSONObject.toString(JSONObject.java:1684)
+app//org.json.JSONObject.toString(JSONObject.java:1661)
+app//com.watabou.utils.Bundle.write(Bundle.java:575)
+app//com.watabou.utils.Bundle.write(Bundle.java:565)
+app//com.watabou.utils.FileUtils.bundleToStream(FileUtils.java:217)
+app//com.watabou.utils.FileUtils.bundleToFile(FileUtils.java:203)
+app//com.qsr.customspd.Dungeon.saveLevel(Dungeon.java:651)
+app//com.qsr.customspd.Dungeon.saveAll(Dungeon.java:660)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:501)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:4006 depth:14 trace:
+app//com.qsr.customspd.levels.Patch.generate(Patch.java:78)
+app//com.qsr.customspd.levels.painters.RegularPainter.paintWater(RegularPainter.java:348)
+app//com.qsr.customspd.levels.painters.RegularPainter.paint(RegularPainter.java:132)
+app//com.qsr.customspd.levels.RegularLevel.build(RegularLevel.java:119)
+app//com.qsr.customspd.levels.Level.create(Level.java:312)
+app//com.qsr.customspd.Dungeon.newLevel(Dungeon.java:379)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:508)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:4006 depth:14 trace:
+app//org.json.JSONObject.writeValue(JSONObject.java:1831)
+app//org.json.JSONArray.write(JSONArray.java:1194)
+app//org.json.JSONObject.writeValue(JSONObject.java:1862)
+app//org.json.JSONObject.write(JSONObject.java:1930)
+app//org.json.JSONObject.writeValue(JSONObject.java:1860)
+app//org.json.JSONArray.write(JSONArray.java:1194)
+app//org.json.JSONObject.writeValue(JSONObject.java:1862)
+app//org.json.JSONObject.write(JSONObject.java:1930)
+app//org.json.JSONObject.writeValue(JSONObject.java:1860)
+app//org.json.JSONObject.write(JSONObject.java:1913)
+app//org.json.JSONObject.toString(JSONObject.java:1684)
+app//org.json.JSONObject.toString(JSONObject.java:1661)
+app//com.watabou.utils.Bundle.write(Bundle.java:575)
+app//com.watabou.utils.Bundle.write(Bundle.java:565)
+app//com.watabou.utils.FileUtils.bundleToStream(FileUtils.java:217)
+app//com.watabou.utils.FileUtils.bundleToFile(FileUtils.java:203)
+app//com.qsr.customspd.Dungeon.saveLevel(Dungeon.java:651)
+app//com.qsr.customspd.Dungeon.saveAll(Dungeon.java:660)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:501)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:4006 depth:0 trace:
+java.base@17.0.21.1/java.io.FileDescriptor.close0(Native Method)
+java.base@17.0.21.1/java.io.FileDescriptor.close(FileDescriptor.java:297)
+java.base@17.0.21.1/java.io.FileInputStream$1.close(FileInputStream.java:459)
+java.base@17.0.21.1/java.io.FileDescriptor.closeAll(FileDescriptor.java:355)
+java.base@17.0.21.1/java.io.FileInputStream.close(FileInputStream.java:457)
+java.base@17.0.21.1/java.io.BufferedInputStream.close(BufferedInputStream.java:481)
+java.base@17.0.21.1/sun.nio.cs.StreamDecoder.implClose(StreamDecoder.java:382)
+java.base@17.0.21.1/sun.nio.cs.StreamDecoder.close(StreamDecoder.java:211)
+java.base@17.0.21.1/java.io.InputStreamReader.close(InputStreamReader.java:192)
+java.base@17.0.21.1/java.io.BufferedReader.close(BufferedReader.java:525)
+app//com.watabou.utils.Bundle.read(Bundle.java:532)
+app//com.watabou.utils.FileUtils.bundleFromStream(FileUtils.java:187)
+app//com.watabou.utils.FileUtils.bundleFromFile(FileUtils.java:179)
+app//com.qsr.customspd.Dungeon.loadLevel(Dungeon.java:791)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:506)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:4006 depth:14 trace:
+app//org.json.JSONObject.<init>(JSONObject.java:223)
+app//org.json.JSONTokener.nextValue(JSONTokener.java:380)
+app//org.json.JSONObject.<init>(JSONObject.java:216)
+app//org.json.JSONTokener.nextValue(JSONTokener.java:380)
+app//com.watabou.utils.Bundle.read(Bundle.java:522)
+app//com.watabou.utils.FileUtils.bundleFromStream(FileUtils.java:187)
+app//com.watabou.utils.FileUtils.bundleFromFile(FileUtils.java:179)
+app//com.qsr.customspd.Dungeon.loadLevel(Dungeon.java:791)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:506)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:4006 depth:0 trace:
+app//org.json.JSONTokener.nextValue(JSONTokener.java:398)
+app//org.json.JSONArray.<init>(JSONArray.java:118)
+app//org.json.JSONTokener.nextValue(JSONTokener.java:383)
+app//org.json.JSONObject.<init>(JSONObject.java:216)
+app//org.json.JSONTokener.nextValue(JSONTokener.java:380)
+app//org.json.JSONObject.<init>(JSONObject.java:216)
+app//org.json.JSONTokener.nextValue(JSONTokener.java:380)
+app//com.watabou.utils.Bundle.read(Bundle.java:522)
+app//com.watabou.utils.FileUtils.bundleFromStream(FileUtils.java:187)
+app//com.watabou.utils.FileUtils.bundleFromFile(FileUtils.java:179)
+app//com.qsr.customspd.Dungeon.loadLevel(Dungeon.java:791)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:506)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:4006 depth:0 trace:
+java.base@17.0.21.1/java.io.FileOutputStream.writeBytes(Native Method)
+java.base@17.0.21.1/java.io.FileOutputStream.write(FileOutputStream.java:349)
+java.base@17.0.21.1/sun.nio.cs.StreamEncoder.writeBytes(StreamEncoder.java:234)
+java.base@17.0.21.1/sun.nio.cs.StreamEncoder.implWrite(StreamEncoder.java:304)
+java.base@17.0.21.1/sun.nio.cs.StreamEncoder.implWrite(StreamEncoder.java:282)
+java.base@17.0.21.1/sun.nio.cs.StreamEncoder.write(StreamEncoder.java:132)
+java.base@17.0.21.1/java.io.OutputStreamWriter.write(OutputStreamWriter.java:205)
+java.base@17.0.21.1/java.io.BufferedWriter.flushBuffer(BufferedWriter.java:120)
+java.base@17.0.21.1/java.io.BufferedWriter.close(BufferedWriter.java:268)
+app//com.watabou.utils.Bundle.write(Bundle.java:576)
+app//com.watabou.utils.Bundle.write(Bundle.java:565)
+app//com.watabou.utils.FileUtils.bundleToStream(FileUtils.java:217)
+app//com.watabou.utils.FileUtils.bundleToFile(FileUtils.java:203)
+app//com.qsr.customspd.Dungeon.saveGame(Dungeon.java:639)
+app//com.qsr.customspd.Dungeon.saveAll(Dungeon.java:659)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:501)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:4006 depth:14 trace:
+app//com.qsr.customspd.levels.Patch.generate(Patch.java:106)
+app//com.qsr.customspd.levels.painters.RegularPainter.paintWater(RegularPainter.java:348)
+app//com.qsr.customspd.levels.painters.RegularPainter.paint(RegularPainter.java:132)
+app//com.qsr.customspd.levels.RegularLevel.build(RegularLevel.java:119)
+app//com.qsr.customspd.levels.Level.create(Level.java:312)
+app//com.qsr.customspd.Dungeon.newLevel(Dungeon.java:379)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:508)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:4006 depth:14 trace:
+app//com.watabou.utils.Rect.setPos(Rect.java:73)
+app//com.qsr.customspd.levels.builders.Builder.placeRoom(Builder.java:227)
+app//com.qsr.customspd.levels.builders.LoopBuilder.build(LoopBuilder.java:111)
+app//com.qsr.customspd.levels.RegularLevel.build(RegularLevel.java:116)
+app//com.qsr.customspd.levels.Level.create(Level.java:312)
+app//com.qsr.customspd.Dungeon.newLevel(Dungeon.java:379)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:508)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:4006 depth:14 trace:
+java.base@17.0.21.1/java.io.UnixFileSystem.getBooleanAttributes0(Native Method)
+java.base@17.0.21.1/java.io.UnixFileSystem.hasBooleanAttributes(UnixFileSystem.java:274)
+java.base@17.0.21.1/java.io.File.exists(File.java:834)
+app//com.badlogic.gdx.files.FileHandle.exists(FileHandle.java:557)
+app//com.qsr.customspd.modding.JsonConfigRetriever.mobFile(JsonConfigRetriever.kt:25)
+app//com.qsr.customspd.modding.JsonConfigRetriever.customMobExists(JsonConfigRetriever.kt:28)
+app//com.qsr.customspd.actors.mobs.Bestiary.resolve(Bestiary.kt:92)
+app//com.qsr.customspd.actors.mobs.Bestiary.create(Bestiary.kt:80)
+app//com.qsr.customspd.actors.mobs.Bestiary.create(Bestiary.kt:74)
+app//com.qsr.customspd.levels.Level.createMob(Level.java:553)
+app//com.qsr.customspd.levels.RegularLevel.createMobs(RegularLevel.java:279)
+app//com.qsr.customspd.levels.Level.create(Level.java:317)
+app//com.qsr.customspd.Dungeon.newLevel(Dungeon.java:379)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:508)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:4006 depth:14 trace:
+java.base@17.0.21.1/java.math.BigInteger.parseInt(BigInteger.java:624)
+java.base@17.0.21.1/java.math.BigInteger.<init>(BigInteger.java:607)
+java.base@17.0.21.1/java.math.BigDecimal.<init>(BigDecimal.java:661)
+java.base@17.0.21.1/java.math.BigDecimal.<init>(BigDecimal.java:471)
+java.base@17.0.21.1/java.math.BigDecimal.<init>(BigDecimal.java:900)
+app//org.json.JSONObject.writeValue(JSONObject.java:1847)
+app//org.json.JSONObject.write(JSONObject.java:1930)
+app//org.json.JSONObject.toString(JSONObject.java:1684)
+app//org.json.JSONObject.toString(JSONObject.java:1661)
+app//com.watabou.utils.Bundle.write(Bundle.java:575)
+app//com.watabou.utils.Bundle.write(Bundle.java:565)
+app//com.watabou.utils.FileUtils.bundleToStream(FileUtils.java:217)
+app//com.watabou.utils.FileUtils.bundleToFile(FileUtils.java:203)
+app//com.qsr.customspd.Dungeon.saveGame(Dungeon.java:639)
+app//com.qsr.customspd.Dungeon.saveAll(Dungeon.java:659)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:501)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:4006 depth:14 trace:
+app//org.json.JSONArray.write(JSONArray.java:1188)
+app//org.json.JSONObject.writeValue(JSONObject.java:1862)
+app//org.json.JSONObject.write(JSONObject.java:1930)
+app//org.json.JSONObject.writeValue(JSONObject.java:1860)
+app//org.json.JSONObject.write(JSONObject.java:1913)
+app//org.json.JSONObject.toString(JSONObject.java:1684)
+app//org.json.JSONObject.toString(JSONObject.java:1661)
+app//com.watabou.utils.Bundle.write(Bundle.java:575)
+app//com.watabou.utils.Bundle.write(Bundle.java:565)
+app//com.watabou.utils.FileUtils.bundleToStream(FileUtils.java:217)
+app//com.watabou.utils.FileUtils.bundleToFile(FileUtils.java:203)
+app//com.qsr.customspd.Dungeon.saveLevel(Dungeon.java:651)
+app//com.qsr.customspd.Dungeon.saveAll(Dungeon.java:660)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:501)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:4006 depth:16 trace:
+app//com.qsr.customspd.levels.builders.Builder.findFreeSpace(Builder.java:105)
+app//com.qsr.customspd.levels.builders.Builder.placeRoom(Builder.java:207)
+app//com.qsr.customspd.levels.builders.RegularBuilder.createBranches(RegularBuilder.java:206)
+app//com.qsr.customspd.levels.builders.FigureEightBuilder.build(FigureEightBuilder.java:244)
+app//com.qsr.customspd.levels.RegularLevel.build(RegularLevel.java:116)
+app//com.qsr.customspd.levels.Level.create(Level.java:312)
+app//com.qsr.customspd.Dungeon.newLevel(Dungeon.java:379)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:508)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:4006 depth:16 trace:
+app//org.json.JSONArray.write(JSONArray.java:1194)
+app//org.json.JSONObject.writeValue(JSONObject.java:1862)
+app//org.json.JSONObject.write(JSONObject.java:1930)
+app//org.json.JSONObject.writeValue(JSONObject.java:1860)
+app//org.json.JSONObject.write(JSONObject.java:1913)
+app//org.json.JSONObject.toString(JSONObject.java:1684)
+app//org.json.JSONObject.toString(JSONObject.java:1661)
+app//com.watabou.utils.Bundle.write(Bundle.java:575)
+app//com.watabou.utils.Bundle.write(Bundle.java:565)
+app//com.watabou.utils.FileUtils.bundleToStream(FileUtils.java:217)
+app//com.watabou.utils.FileUtils.bundleToFile(FileUtils.java:203)
+app//com.qsr.customspd.Dungeon.saveLevel(Dungeon.java:651)
+app//com.qsr.customspd.Dungeon.saveAll(Dungeon.java:660)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:501)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:4006 depth:17 trace:
+java.base@17.0.21.1/java.io.UnixFileSystem.getBooleanAttributes0(Native Method)
+java.base@17.0.21.1/java.io.UnixFileSystem.hasBooleanAttributes(UnixFileSystem.java:274)
+java.base@17.0.21.1/java.io.File.exists(File.java:834)
+java.base@17.0.21.1/java.io.File.mkdirs(File.java:1403)
+app//com.badlogic.gdx.files.FileHandle.mkdirs(FileHandle.java:549)
+app//com.badlogic.gdx.files.FileHandle.write(FileHandle.java:299)
+app//com.watabou.utils.FileUtils.bundleToFile(FileUtils.java:203)
+app//com.qsr.customspd.Dungeon.saveLevel(Dungeon.java:651)
+app//com.qsr.customspd.Dungeon.saveAll(Dungeon.java:660)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:501)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:4006 depth:16 trace:
+app//org.json.JSONArray.getInt(JSONArray.java:326)
+app//com.watabou.utils.Bundle.getIntArray(Bundle.java:188)
+app//com.qsr.customspd.levels.Level.restoreFromBundle(Level.java:408)
+app//com.qsr.customspd.levels.RegularLevel.restoreFromBundle(RegularLevel.java:901)
+app//com.watabou.utils.Bundle.get(Bundle.java:158)
+app//com.watabou.utils.Bundle.get(Bundle.java:167)
+app//com.qsr.customspd.Dungeon.loadLevel(Dungeon.java:793)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:506)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:4006 depth:16 trace:
+app//com.qsr.customspd.actors.blobs.Blob.storeInBundle(Blob.java:60)
+app//com.watabou.utils.Bundle.put(Bundle.java:474)
+app//com.qsr.customspd.levels.Level.storeInBundle(Level.java:508)
+app//com.qsr.customspd.levels.RegularLevel.storeInBundle(RegularLevel.java:894)
+app//com.watabou.utils.Bundle.put(Bundle.java:374)
+app//com.qsr.customspd.Dungeon.saveLevel(Dungeon.java:649)
+app//com.qsr.customspd.Dungeon.saveAll(Dungeon.java:660)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:501)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:4006 depth:19 trace:
+app//com.qsr.customspd.levels.rooms.standard.StandardRoom$SizeCategory.values(StandardRoom.java:36)
+app//com.qsr.customspd.levels.rooms.standard.StandardRoom.setSizeCat(StandardRoom.java:68)
+app//com.qsr.customspd.levels.rooms.standard.StandardRoom.<init>(StandardRoom.java:58)
+app//com.qsr.customspd.levels.rooms.standard.EmptyRoom.<init>(EmptyRoom.java:28)
+java.base@17.0.21.1/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)
+java.base@17.0.21.1/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:77)
+java.base@17.0.21.1/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
+java.base@17.0.21.1/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:500)
+java.base@17.0.21.1/java.lang.reflect.ReflectAccess.newInstance(ReflectAccess.java:128)
+java.base@17.0.21.1/jdk.internal.reflect.ReflectionFactory.newInstance(ReflectionFactory.java:347)
+java.base@17.0.21.1/java.lang.Class.newInstance(Class.java:647)
+app//com.badlogic.gdx.utils.reflect.ClassReflection.newInstance(ClassReflection.java:93)
+app//com.watabou.utils.Reflection.newInstance(Reflection.java:40)
+app//com.qsr.customspd.levels.rooms.standard.StandardRoom.createRoom(StandardRoom.java:171)
+app//com.qsr.customspd.levels.RegularLevel.initRooms(RegularLevel.java:136)
+app//com.qsr.customspd.levels.RegularLevel.build(RegularLevel.java:108)
+app//com.qsr.customspd.levels.Level.create(Level.java:312)
+app//com.qsr.customspd.Dungeon.newLevel(Dungeon.java:379)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:508)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:4006 depth:19 trace:
+java.base@17.0.21.1/java.lang.invoke.MethodHandleNatives.resolve(Native Method)
+java.base@17.0.21.1/java.lang.invoke.MemberName$Factory.resolve(MemberName.java:1085)
+java.base@17.0.21.1/java.lang.invoke.MemberName$Factory.resolveOrFail(MemberName.java:1114)
+java.base@17.0.21.1/java.lang.invoke.MethodHandles$Lookup.resolveOrFail(MethodHandles.java:3657)
+java.base@17.0.21.1/java.lang.invoke.MethodHandles$Lookup.linkMethodHandleConstant(MethodHandles.java:4151)
+java.base@17.0.21.1/java.lang.invoke.MethodHandleNatives.linkMethodHandleConstant(MethodHandleNatives.java:615)
+app//com.qsr.customspd.james.boss.Maps.rooms(Maps.java:675)
+app//com.qsr.customspd.james.boss.Maps.approach(Maps.java:873)
+app//com.qsr.customspd.levels.BossFloor.build(BossFloor.java:152)
+app//com.qsr.customspd.levels.Level.create(Level.java:312)
+app//com.qsr.customspd.Dungeon.newLevel(Dungeon.java:379)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:508)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:4006 depth:19 trace:
+app//com.qsr.customspd.james.Floors.number(Floors.java:53)
+app//com.qsr.customspd.Dungeon.deepestNumber(Dungeon.java:200)
+app//com.qsr.customspd.Dungeon.saveGame(Dungeon.java:580)
+app//com.qsr.customspd.Dungeon.saveAll(Dungeon.java:659)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:501)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:4006 depth:19 trace:
+java.base@17.0.21.1/java.io.UnixFileSystem.rename0(Native Method)
+java.base@17.0.21.1/java.io.UnixFileSystem.rename(UnixFileSystem.java:339)
+java.base@17.0.21.1/java.io.File.renameTo(File.java:1463)
+app//com.badlogic.gdx.files.FileHandle.moveTo(FileHandle.java:630)
+app//com.watabou.utils.FileUtils.bundleToFile(FileUtils.java:205)
+app//com.qsr.customspd.Dungeon.saveGame(Dungeon.java:639)
+app//com.qsr.customspd.Dungeon.saveAll(Dungeon.java:659)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:501)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:4006 depth:19 trace:
+java.base@17.0.21.1/java.util.Arrays.copyOfRange(Arrays.java:3822)
+java.base@17.0.21.1/java.lang.StringLatin1.newString(StringLatin1.java:769)
+java.base@17.0.21.1/java.lang.StringBuffer.toString(StringBuffer.java:716)
+java.base@17.0.21.1/java.io.StringWriter.toString(StringWriter.java:218)
+app//org.json.JSONObject.toString(JSONObject.java:1684)
+app//org.json.JSONObject.toString(JSONObject.java:1661)
+app//com.watabou.utils.Bundle.write(Bundle.java:575)
+app//com.watabou.utils.Bundle.write(Bundle.java:565)
+app//com.watabou.utils.FileUtils.bundleToStream(FileUtils.java:217)
+app//com.watabou.utils.FileUtils.bundleToFile(FileUtils.java:203)
+app//com.qsr.customspd.Dungeon.saveLevel(Dungeon.java:651)
+app//com.qsr.customspd.Dungeon.saveAll(Dungeon.java:660)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:501)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:4006 depth:19 trace:
+app//com.qsr.customspd.actors.mobs.Elemental$ChaosElemental.<init>(Elemental.java:371)
+java.base@17.0.21.1/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)
+java.base@17.0.21.1/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:77)
+java.base@17.0.21.1/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
+java.base@17.0.21.1/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:500)
+java.base@17.0.21.1/java.lang.reflect.ReflectAccess.newInstance(ReflectAccess.java:128)
+java.base@17.0.21.1/jdk.internal.reflect.ReflectionFactory.newInstance(ReflectionFactory.java:347)
+java.base@17.0.21.1/java.lang.Class.newInstance(Class.java:647)
+app//com.badlogic.gdx.utils.reflect.ClassReflection.newInstance(ClassReflection.java:93)
+app//com.watabou.utils.Reflection.newInstance(Reflection.java:40)
+app//com.qsr.customspd.actors.mobs.Bestiary.create(Bestiary.kt:76)
+app//com.qsr.customspd.levels.Level.createMob(Level.java:553)
+app//com.qsr.customspd.levels.RegularLevel.createMobs(RegularLevel.java:253)
+app//com.qsr.customspd.levels.Level.create(Level.java:317)
+app//com.qsr.customspd.Dungeon.newLevel(Dungeon.java:379)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:508)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:4006 depth:19 trace:
+app//org.json.JSONObject.write(JSONObject.java:1925)
+app//org.json.JSONObject.writeValue(JSONObject.java:1860)
+app//org.json.JSONArray.write(JSONArray.java:1194)
+app//org.json.JSONObject.writeValue(JSONObject.java:1862)
+app//org.json.JSONObject.write(JSONObject.java:1930)
+app//org.json.JSONObject.writeValue(JSONObject.java:1860)
+app//org.json.JSONObject.write(JSONObject.java:1913)
+app//org.json.JSONObject.toString(JSONObject.java:1684)
+app//org.json.JSONObject.toString(JSONObject.java:1661)
+app//com.watabou.utils.Bundle.write(Bundle.java:575)
+app//com.watabou.utils.Bundle.write(Bundle.java:565)
+app//com.watabou.utils.FileUtils.bundleToStream(FileUtils.java:217)
+app//com.watabou.utils.FileUtils.bundleToFile(FileUtils.java:203)
+app//com.qsr.customspd.Dungeon.saveLevel(Dungeon.java:651)
+app//com.qsr.customspd.Dungeon.saveAll(Dungeon.java:660)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:501)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:4006 depth:19 trace:
+app//com.watabou.utils.Random.Long(Random.java:118)
+app//com.qsr.customspd.Dungeon.seedForDepth(Dungeon.java:409)
+app//com.qsr.customspd.Dungeon.seedCurDepth(Dungeon.java:397)
+app//com.qsr.customspd.levels.Level.create(Level.java:189)
+app//com.qsr.customspd.Dungeon.newLevel(Dungeon.java:379)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:508)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:4006 depth:19 trace:
+java.base@17.0.21.1/java.lang.StrictMath.floor(StrictMath.java:396)
+java.base@17.0.21.1/java.lang.Math.floor(Math.java:501)
+app//com.qsr.customspd.levels.builders.FigureEightBuilder.curveEquation(FigureEightBuilder.java:66)
+app//com.qsr.customspd.levels.builders.FigureEightBuilder.targetAngle(FigureEightBuilder.java:58)
+app//com.qsr.customspd.levels.builders.FigureEightBuilder.build(FigureEightBuilder.java:158)
+app//com.qsr.customspd.levels.RegularLevel.build(RegularLevel.java:116)
+app//com.qsr.customspd.levels.Level.create(Level.java:312)
+app//com.qsr.customspd.Dungeon.newLevel(Dungeon.java:379)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:508)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+FIM

@@ -1,0 +1,2145 @@
+JOGADOR inicio DUELIST limite 60 min, runa: não tem
+EVENTO andar 0 (null): subclasse CHAMPION
+EVENTO andar 0 (null): começa no andar 71 no nível 30
+EVENTO andar 71 (14o): foi ao povoado Carn Dubh
+JOGADOR andar=71 nome=14o nivel=30 vida=165 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=0
+EVENTO andar 0 (CarnDubh): aceitou missão de Brother Fergus (Você tem 0 de 1.)
+EVENTO andar 0 (CarnDubh): aceitou missão de Morag, the Gravedigger (Inimigos derrotados: 0 de 25.)
+EVENTO andar 0 (CarnDubh): voltou do povoado
+JOGADOR andar=0 nome=CarnDubh nivel=30 vida=165 turnos=34 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=0
+EVENTO andar 71 (14o): voltou para um andar já visitado
+EVENTO andar 71 (14o): foi ao povoado Caer Rhew
+JOGADOR andar=71 nome=14o nivel=30 vida=165 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=0
+EVENTO andar 0 (CaerRhew): aceitou missão de Eithne, the Smith (Você tem 0 de 15.)
+EVENTO andar 0 (CaerRhew): aceitou missão de Saoirse, the Healer (Você tem 0 de 3.)
+EVENTO andar 0 (CaerRhew): aceitou missão de Lorcan, the Hunter (Inimigos derrotados: 0 de 40.)
+EVENTO andar 0 (CaerRhew): voltou do povoado
+JOGADOR andar=0 nome=CaerRhew nivel=30 vida=165 turnos=68 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=0
+EVENTO andar 71 (14o): voltou para um andar já visitado
+EVENTO andar 71 (14o): bebeu Poção de Cura com 36/165 contra Quebra-Rochas
+EVENTO andar 71 (14o): comeu ração
+EVENTO andar 71 (14o): bebeu Poção de Cura com 54/165 contra Homem-Morcego
+EVENTO andar 71 (14o): bebeu Poção de Cura com 46/165 contra Gnoll Bruto
+EVENTO andar 71 (14o): MORREU (nível 30, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute StormShaman Log ComboStrikeTracker chão:6)
+EVENTO andar 71 (14o): MORREU (nível 30, perto de Goblin, fazendo luta com Goblin, CustomMob StormShaman Log ComboStrikeTracker chão:6)
+EVENTO andar 71 (14o): MORREU (nível 30, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute CustomMob StormShaman Log ComboStrikeTracker chão:6)
+EVENTO andar 71 (14o): MORREU (nível 30, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute CustomMob StormShaman Log ComboStrikeTracker chão:6)
+EVENTO andar 71 (14o): MORREU (nível 30, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm CustomMob Log ComboStrikeTracker ParalysisResist chão:1)
+EVENTO andar 71 (14o): MORREU (nível 30, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm CustomMob Log ComboStrikeTracker chão:1)
+EVENTO andar 71 (14o): colocou o artefato braçadeira do mestres dos ladrões
+EVENTO andar 71 (14o): MORREU (nível 30, perto de ninguém, fazendo pegar item, Log Thievery Burning chão:19)
+EVENTO andar 71 (14o): comeu ração
+EVENTO andar 71 (14o): PULOU O ANDAR (parado no mesmo lugar, alvo 587): vai para o próximo
+MAPA andar 71 (53x56) herói em 1068
+#####################################################
+#####################################################
+######..#############################################
+#####....#??????#####################################
+#####....#?....?#####################################
+#####....#?....?##############...?...################
+#####....#?....?##############...?...################
+#####....#?....?####........##...?...################
+##########?....?###?.......??#...?...################
+###......#..????###..?....??.#...?...################
+##.......##########..??......#...?...################
+##..>....##########...????...#...?...################
+##.......##########....???...########################
+##.......#..###...#....???...####....##......?#######
+##.......##.....?.#....??....####....#??...?...######
+##.......######???#....??....####..#.#??.......######
+###......##########..........####....#...???.??######
+####################...??...#####....#...???.??######
+######..##############################...???...######
+#######.###################???..?.?###.........######
+#######.@..?????##########.?..?.?.?.##.........######
+##########.?????##.....?##?.?...??.?##.........######
+##########.?????#.....??.#.........?########...######
+##########.?????#...?.?..#?.....?...#####.##.....####
+##########......#..??....#??...?...?#####.##......###
+############??.?#...?...............#...#.##......###
+############??..#...?...............##....##......###
+############???.#...?....#.?........##..#####....####
+############???.##########..........##..#############
+############????##########??....?..###.....#......###
+############???.############################.<.....##
+############???.##########.???????...#.....#......###
+##########################...???????.#.....##########
+###############.........##.#.???????.#???..#......###
+###############..........#...???????.#???.?#......###
+###############..........#.?????????.#....?#......###
+###############..........#############.....#......###
+###############..........#....########....##......###
+###############..........#....##############......###
+###############..........#....#..#.....#...#......###
+###############..........#....##.##.#....#.#......###
+###############..........#....#..#..#################
+################........###...#.###..#.....##########
+###############################..#...##.#############
+################################.#.###.....##########
+###############################......#.##############
+#################################.#.##.....##########
+###############################...#....##############
+#################################.####.....##########
+###############################...#....##############
+###############################.#.#..#.....##########
+###################################.####.############
+###############################......#.#.#.##########
+###############################.#.#....#...##########
+#####################################################
+#####################################################
+JOGADOR andar=71 nome=14o nivel=30 vida=165 turnos=507 mortos=19 dado=2105 tomado=828 mortes=7 itens=4 ouro=281 seg=2
+EVENTO andar 72 (14p): MORREU (nível 30, perto de Morcego Vampiro, fazendo luta com Morcego Vampiro, Bat Brute Log Thievery ComboStrikeTracker chão:1)
+EVENTO andar 72 (14p): MORREU (nível 30, perto de Gnoll Bruto, fazendo luta com Homem-Lagarto, Brute Log Thievery ComboStrikeTracker chão:1)
+EVENTO andar 72 (14p): MORREU (nível 30, perto de Dragão Vermelho, fazendo luta com Dragão Vermelho, RedDragon Log Thievery ComboStrikeTracker chão:29)
+EVENTO andar 72 (14p): MORREU (nível 30, perto de Dragão Vermelho, fazendo luta com Dragão Vermelho, RedDragon Log Thievery ComboStrikeTracker chão:29)
+EVENTO andar 72 (14p): MORREU (nível 30, perto de Dragão Vermelho, fazendo luta com Dragão Vermelho, RedDragon gás:Fire Log Thievery ComboStrikeTracker Burning chão:20)
+EVENTO andar 72 (14p): MORREU (nível 30, perto de Dragão Vermelho, fazendo luta com Dragão Vermelho, RedDragon Log Thievery ComboStrikeTracker Burning chão:20)
+EVENTO andar 72 (14p): MORREU (nível 30, perto de Dragão Vermelho, fazendo luta com Dragão Vermelho, RedDragon gás:Fire Log Thievery ComboStrikeTracker Burning chão:20)
+EVENTO andar 72 (14p): MORREU (nível 30, perto de Dragão Vermelho, fazendo luta com Dragão Vermelho, RedDragon gás:Fire Log Thievery ComboStrikeTracker Burning chão:20)
+EVENTO andar 72 (14p): MORREU (nível 30, perto de Dragão Vermelho, fazendo luta com Dragão Vermelho, RedDragon gás:Fire Log Thievery Burning ComboStrikeTracker chão:20)
+EVENTO andar 72 (14p): MORREU (nível 30, perto de Dragão Vermelho, fazendo luta com Dragão Vermelho, RedDragon gás:Fire Log Thievery Burning ComboStrikeTracker chão:20)
+EVENTO andar 72 (14p): MORREU (nível 30, perto de Dragão Vermelho, fazendo luta com Dragão Vermelho, RedDragon gás:Fire Log Thievery Burning ComboStrikeTracker chão:20)
+EVENTO andar 72 (14p): MORREU (nível 30, perto de Dragão Vermelho, fazendo luta com Dragão Vermelho, RedDragon gás:Fire Log Thievery Burning ComboStrikeTracker chão:20)
+EVENTO andar 72 (14p): PULOU O ANDAR (morreu 12 vezes aqui (último: Dragão Vermelho)): vai para o próximo
+MAPA andar 72 (32x32) herói em 525
+################################
+################################
+################################
+################################
+################################
+################################
+###.........................####
+###.........................####
+###.........................####
+###.........................####
+###.......#.........#.......####
+###.........................####
+###.........................####
+###.........................####
+###.........................####
+###....#...............#....####
+###..........@..............####
+###.........................####
+###.........................####
+###.........................####
+###.......#.........#.......####
+###.........................####
+###.........................####
+###.........................####
+###.........................####
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+JOGADOR andar=72 nome=14p nivel=30 vida=165 turnos=120 mortos=5 dado=895 tomado=479 mortes=12 itens=0 ouro=281 seg=0
+EVENTO andar 73 (14q): MORREU (nível 30, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm CustomMob Log Thievery ComboStrikeTracker chão:29)
+EVENTO andar 73 (14q): MORREU (nível 30, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm CustomMob Log Thievery ComboStrikeTracker ParalysisResist chão:29)
+EVENTO andar 73 (14q): MORREU (nível 30, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Log Thievery chão:14)
+EVENTO andar 73 (14q): MORREU (nível 30, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Piranha Log Thievery ComboStrikeTracker chão:14)
+EVENTO andar 73 (14q): MORREU (nível 30, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Piranha Log Thievery ComboStrikeTracker chão:14)
+EVENTO andar 73 (14q): MORREU (nível 30, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Piranha Log Thievery ComboStrikeTracker chão:14)
+EVENTO andar 73 (14q): MORREU (nível 30, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Piranha Log Thievery ComboStrikeTracker chão:14)
+EVENTO andar 73 (14q): MORREU (nível 30, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Piranha Log Thievery ComboStrikeTracker chão:14)
+EVENTO andar 73 (14q): MORREU (nível 30, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Piranha Log Thievery ComboStrikeTracker chão:14)
+EVENTO andar 73 (14q): MORREU (nível 30, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Piranha Log Thievery ComboStrikeTracker chão:14)
+EVENTO andar 73 (14q): MORREU (nível 30, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Piranha Log Thievery chão:14)
+EVENTO andar 73 (14q): MORREU (nível 30, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Piranha Log Thievery ComboStrikeTracker chão:14)
+EVENTO andar 73 (14q): PULOU O ANDAR (morreu 12 vezes aqui (último: piranha gigante)): vai para o próximo
+MAPA andar 73 (44x48) herói em 321
+############################################
+############################################
+#######.......##############################
+#######.......##############################
+#######.......##############################
+#######.......##############################
+#######.......##############################
+#######......@##############################
+#######.......####..########################
+#######.......#.....########################
+#################...########################
+##########??..#......#######################
+##########...?#.....########################
+##????...?.#.?#.........####################
+##????.#.?...?#.........#?????##############
+##????.....???#.........#?????##############
+########.######..####...#.????##############
+######....###############.????##############
+#####...<..#################################
+######.....#.#######....#.##################
+############...###........##################
+############.#.###..????..##################
+############...##..??????..#################
+##############.##..??????......#############
+##############..#..??????.......############
+#################..??????..?.....###########
+##################..????..##....############
+##################........##...#############
+####################....####.....#.....#####
+#############################.####...>.#####
+#####################.....########.....#####
+#########################.########.....#####
+#################.....###.########.....#####
+#################.....###.##################
+#################.....###.......######.???##
+#################.....#####????.######.???##
+#################.....#####????.#..###.???##
+#################.....###########....#.???##
+##################....###########....#.???##
+#################################..###????##
+#################################.####????##
+######################################????##
+############################......##########
+############################......##########
+############################......##########
+############################......##########
+############################################
+############################################
+JOGADOR andar=73 nome=14q nivel=30 vida=165 turnos=104 mortos=2 dado=375 tomado=501 mortes=12 itens=1 ouro=281 seg=0
+EVENTO andar 74 (14r): foi ao povoado Carn Dubh
+JOGADOR andar=74 nome=14r nivel=30 vida=165 turnos=1 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=281 seg=0
+EVENTO andar 0 (CarnDubh): CUMPRIU missão de Morag, the Gravedigger
+EVENTO andar 0 (CarnDubh): melhorou florete para +11
+EVENTO andar 0 (CarnDubh): voltou do povoado
+JOGADOR andar=0 nome=CarnDubh nivel=30 vida=165 turnos=20 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=281 seg=0
+EVENTO andar 74 (14r): voltou para um andar já visitado
+EVENTO andar 74 (14r): MORREU (nível 30, perto de aranha da caverna, fazendo luta com aranha da caverna, CustomMob Spinner CustomMob Log Thievery ComboStrikeTracker chão:14)
+EVENTO andar 74 (14r): MORREU (nível 30, perto de Garimpeiro, fazendo luta com Garimpeiro, CustomMob Spinner CustomMob Log Thievery ComboStrikeTracker chão:14)
+EVENTO andar 74 (14r): MORREU (nível 30, perto de Vampiro, fazendo luta com Vampiro, CustomMob Log Thievery ComboStrikeTracker chão:14)
+EVENTO andar 74 (14r): MORREU (nível 30, perto de aranha da caverna, fazendo luta com aranha da caverna, Spinner CustomMob Log Thievery ComboStrikeTracker chão:14)
+EVENTO andar 74 (14r): comeu ração
+EVENTO andar 74 (14r): MORREU (nível 31, perto de ninguém, fazendo pegar item, gás:ToxicGas Log Thievery chão:1)
+EVENTO andar 74 (14r): MORREU (nível 31, perto de gnoll xamã, fazendo luta com gnoll xamã, Log Thievery chão:14)
+EVENTO andar 74 (14r): MORREU (nível 31, perto de aranha da caverna, fazendo luta com aranha da caverna, Spinner Log Thievery chão:14)
+EVENTO andar 74 (14r): MORREU (nível 31, perto de Garimpeiro, fazendo luta com Garimpeiro, CustomMob Log Thievery ComboStrikeTracker chão:14)
+EVENTO andar 74 (14r): MORREU (nível 31, perto de ninguém, fazendo pegar item, gás:ToxicGas Log Thievery chão:20)
+EVENTO andar 74 (14r): MORREU (nível 31, perto de Vampiro, fazendo luta com Vampiro, CustomMob Log Thievery chão:14)
+EVENTO andar 74 (14r): MORREU (nível 31, perto de Tarântula, fazendo luta com Tarântula, CustomMob Log Thievery ComboStrikeTracker chão:14)
+EVENTO andar 74 (14r): MORREU (nível 31, perto de Tarântula, fazendo luta com Tarântula, CustomMob Log Thievery ComboStrikeTracker chão:14)
+EVENTO andar 74 (14r): PULOU O ANDAR (morreu 12 vezes aqui (último: Tarântula)): vai para o próximo
+MAPA andar 74 (39x29) herói em 217
+#######################################
+#?????????????????????????????????????#
+#?????????????????????????????????????#
+#?????????????????????????????????????#
+#???????##########????????????????????#
+#???????##....??.#....@.?############?#
+#???????#........#?????.?##????????##?#
+#???????#....??..#?????..#.........?#?#
+#?#######...???..#?#######?........?#?#
+#?#.....#...???.?#?#.....#??????.???#?#
+#?#.....#...???.?#?#.....#?...?....?#?#
+#?#..#..#.?......#?#..#..#?...?....?#?#
+#?#.....#??......#?#.....#?........?#?#
+#?#.....##.......#?#.....#?...?....?#?#
+#?########################?...?....?#?#
+#??????????.??#.....#????#?...?....?#?#
+#?????????..??#.....#????#??.??????##?#
+#???????#############################?#
+#???????##.........###....##...???????#
+#???????#...........#......#.#.???????#
+#???????#....>......#......#...???????#
+#???????##..........#...<..#??????????#
+#???????########....#.?...##??????????#
+#??????????????#....########??????????#
+#??????????????#....#?????????????????#
+#??????????????##..##?????????????????#
+#??????????????######?????????????????#
+#?????????????????????????????????????#
+#######################################
+JOGADOR andar=74 nome=14r nivel=31 vida=170 turnos=318 mortos=8 dado=1209 tomado=523 mortes=12 itens=1 ouro=281 seg=1
+EVENTO andar 75 (14s): comeu ração
+EVENTO andar 75 (14s): MORREU (nível 31, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm Log Thievery ComboStrikeTracker chão:2)
+EVENTO andar 75 (14s): MORREU (nível 31, perto de aranha da caverna, fazendo luta com aranha da caverna, Spinner Log Thievery ComboStrikeTracker chão:2)
+EVENTO andar 75 (14s): MORREU (nível 31, perto de Vampiro, fazendo luta com Vampiro, CustomMob Log Thievery ComboStrikeTracker chão:2)
+EVENTO andar 75 (14s): MORREU (nível 31, perto de Vampiro, fazendo luta com Vampiro, CustomMob Log Thievery ComboStrikeTracker chão:2)
+EVENTO andar 75 (14s): MORREU (nível 31, perto de Tarântula, fazendo luta com Tarântula, CustomMob Log Thievery chão:2)
+EVENTO andar 75 (14s): MORREU (nível 31, perto de Tarântula, fazendo luta com Tarântula, CustomMob Log Thievery ComboStrikeTracker chão:2)
+EVENTO andar 75 (14s): MORREU (nível 31, perto de aranha da caverna, fazendo luta com aranha da caverna, Spinner Log Thievery Roots ComboStrikeTracker chão:29)
+EVENTO andar 75 (14s): MORREU (nível 31, perto de Tarântula, fazendo luta com Tarântula, CustomMob Log Thievery ComboStrikeTracker chão:1)
+EVENTO andar 75 (14s): MORREU (nível 31, perto de Tarântula, fazendo luta com Tarântula, CustomMob Log Thievery ComboStrikeTracker chão:1)
+EVENTO andar 75 (14s): MORREU (nível 31, perto de Tarântula, fazendo luta com Tarântula, CustomMob Log Thievery ComboStrikeTracker chão:29)
+EVENTO andar 75 (14s): MORREU (nível 31, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm Spinner Log Thievery ComboStrikeTracker ParalysisResist chão:29)
+EVENTO andar 75 (14s): MORREU (nível 31, perto de Vampiro, fazendo luta com Vampiro, CustomMob CustomMob RockWorm Log Thievery ComboStrikeTracker chão:29)
+EVENTO andar 75 (14s): PULOU O ANDAR (morreu 12 vezes aqui (último: Vampiro)): vai para o próximo
+MAPA andar 75 (34x43) herói em 387
+##################################
+##################################
+#############..........##.....####
+############............#.....####
+############............#.....####
+########................#.....####
+#######.................#.....####
+#######.>...............#.....####
+#######.................#.....####
+#######.................##########
+###############.........#.....####
+####???.#####@......######.....###
+####???...?...#.....#####.????..##
+####???.?...#.......#####?.???..##
+####???.?.#.##.....######..???..##
+####???.?...##############.?...###
+####?...?.?.###############...####
+####?.??#.########################
+##???.....?......###########.#####
+##???????.?...??..##########.#####
+##???????.?..???..########...#####
+##???????.?..??...########.#######
+##??????..?..??..####....#.#######
+####################.....#########
+########....########...<.#########
+#######.....########.....#########
+#######.....#...####.....#########
+#######.....###....#.....#########
+########....###.#.################
+###############...##???.#.....####
+#################.##???.#.....####
+#################....??.#.....####
+####################.??.#.....####
+####################....#.....####
+##################################
+################.....#############
+################?..?.#############
+################?.???#############
+################?.???#############
+################?????#############
+################?????#############
+##################################
+##################################
+JOGADOR andar=75 nome=14s nivel=31 vida=170 turnos=277 mortos=8 dado=1274 tomado=526 mortes=12 itens=3 ouro=281 seg=1
+EVENTO andar 76 (14t): foi ao povoado Caer Rhew
+JOGADOR andar=76 nome=14t nivel=31 vida=170 turnos=1 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=281 seg=0
+EVENTO andar 0 (CaerRhew): CUMPRIU missão de Lorcan, the Hunter
+EVENTO andar 0 (CaerRhew): voltou do povoado
+JOGADOR andar=0 nome=CaerRhew nivel=31 vida=170 turnos=21 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=281 seg=0
+EVENTO andar 76 (14t): voltou para um andar já visitado
+EVENTO andar 76 (14t): comeu ração de suprimento
+EVENTO andar 76 (14t): jogou poção da chama líquida em Matriarca das Teias
+EVENTO andar 76 (14t): MORREU (nível 31, perto de Tarântula, fazendo luta com Matriarca das Teias, CustomMob gás:Fire Log Thievery ComboStrikeTracker Burning chão:6)
+EVENTO andar 76 (14t): MORREU (nível 31, perto de Tarântula, fazendo luta com Matriarca das Teias, WebMatriarch CustomMob Log Thievery ComboStrikeTracker Burning chão:9)
+EVENTO andar 76 (14t): MORREU (nível 31, perto de Tarântula, fazendo luta com Tarântula, CustomMob Log Thievery ComboStrikeTracker chão:9)
+EVENTO andar 76 (14t): comeu carne grelhada
+EVENTO andar 76 (14t): situação: luta com Matriarca das Teias, alvo 415, herói em 453, vida 13/170
+EVENTO andar 76 (14t): ABRIU porta trancada
+EVENTO andar 76 (14t): MORREU (nível 31, perto de gnoll xamã, fazendo luta com gnoll xamã, Log Thievery PatientStrikeTracker chão:1)
+EVENTO andar 76 (14t): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 76 (14t): mochila (12/41): Sword LeatherArmor WandOfDisintegration PotionOfPurity ScrollOfMagicMapping Ankh Ankh Ankh Ankh Torch Waterskin VelvetPouch(1) fome=450
+EVENTO andar 76 (14t): comeu ração
+EVENTO andar 76 (14t): PULOU O ANDAR (parado no mesmo lugar, alvo 688): vai para o próximo
+MAPA andar 76 (36x32) herói em 999
+####################################
+####################################
+################################.###
+###########################???#...##
+###########################???#...##
+########################??????#...##
+########################?..???#...##
+#####....###############?.?.??#..?##
+###........#############?.?.?.#...##
+###..????..###.....#####?.?...######
+##..??????..#..###.#####?.#######.##
+##..??????..######..?.##?.#######.##
+##..??????..#########.##..#######.##
+##..??????..#########.##.########.##
+###..????..##########....###########
+###........#########.....###......##
+###.#....####.....##.....###..<...##
+#############.....##.....###......##
+##....##....#.....#......#.#......##
+##..>..#....#.....#.####.#.##....###
+##.....#....############.#.#########
+##.....#....##..??..###..#.#########
+######.######.......###..###########
+#####?......#..??...###..#.#########
+#####???.#.?#...??..######.....#####
+#####???...?#....??.######.....#####
+#####???????##....?#######.....#####
+#####???????##############.@...#####
+#####???????########################
+#####???????########################
+####################################
+####################################
+JOGADOR andar=76 nome=14t nivel=31 vida=170 turnos=557 mortos=6 dado=821 tomado=215 mortes=4 itens=4 ouro=731 seg=2
+EVENTO andar 77 (14u): leu Mapeamento
+EVENTO andar 77 (14u): foi ao povoado Carn Dubh
+JOGADOR andar=77 nome=14u nivel=31 vida=170 turnos=1 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=731 seg=0
+EVENTO andar 0 (CarnDubh): CUMPRIU missão de Brother Fergus
+EVENTO andar 0 (CarnDubh): colocou anel do tiro certeiro
+EVENTO andar 0 (CarnDubh): voltou do povoado
+JOGADOR andar=0 nome=CarnDubh nivel=31 vida=170 turnos=18 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=731 seg=0
+EVENTO andar 77 (14u): voltou para um andar já visitado
+EVENTO andar 77 (14u): leu pergaminho do acalento contra Vampiro
+EVENTO andar 77 (14u): MORREU (nível 31, perto de Vampiro, fazendo luta com Vampiro, CustomMob CustomMob Log Thievery Aim ComboStrikeTracker chão:6)
+EVENTO andar 77 (14u): MORREU (nível 31, perto de aranha da caverna, fazendo luta com aranha da caverna, Spinner Log Thievery Aim Roots chão:9)
+EVENTO andar 77 (14u): MORREU (nível 31, perto de aranha da caverna, fazendo luta com aranha da caverna, Spinner Spinner Log Thievery Aim ComboStrikeTracker chão:9)
+EVENTO andar 77 (14u): MORREU (nível 32, perto de Garimpeiro, fazendo luta com Garimpeiro, CustomMob Log Thievery Aim ComboStrikeTracker Roots chão:20)
+EVENTO andar 77 (14u): MORREU (nível 32, perto de aranha da caverna, fazendo luta com aranha da caverna, Spinner Log Thievery Aim ComboStrikeTracker chão:29)
+EVENTO andar 77 (14u): comeu ração
+EVENTO andar 77 (14u): MORREU (nível 32, perto de Garimpeiro, fazendo luta com Garimpeiro, CustomMob Log Thievery Aim ComboStrikeTracker chão:6)
+EVENTO andar 77 (14u): MORREU (nível 32, perto de Tarântula, fazendo luta com Tarântula, CustomMob Spinner Log Thievery Aim ComboStrikeTracker chão:6)
+EVENTO andar 77 (14u): MORREU (nível 32, perto de Tarântula, fazendo luta com Tarântula, CustomMob Spinner Log Thievery Aim ComboStrikeTracker chão:6)
+EVENTO andar 77 (14u): MORREU (nível 32, perto de aranha da caverna, fazendo luta com aranha da caverna, Spinner Log Thievery Aim ComboStrikeTracker Roots chão:9)
+JOGADOR andar=77 nome=14u nivel=32 vida=175 turnos=308 mortos=12 dado=1663 tomado=457 mortes=9 itens=2 ouro=1429 seg=1
+EVENTO andar 78 (15): MORREU (nível 32, perto de DM-300, fazendo luta com DM-300, DM300 Log Thievery Aim LockedFloor chão:9)
+EVENTO andar 78 (15): MORREU (nível 32, perto de DM-300, fazendo luta com DM-300, DM300 Log Thievery Aim LockedFloor ComboStrikeTracker ParalysisResist chão:20)
+EVENTO andar 78 (15): MORREU (nível 32, perto de DM-300, fazendo luta com DM-300, DM300 gás:ToxicGas Log Thievery Aim LockedFloor ComboStrikeTracker chão:20)
+EVENTO andar 78 (15): MORREU (nível 32, perto de DM-300, fazendo luta com DM-300, DM300 gás:ToxicGas Log Thievery Aim LockedFloor ComboStrikeTracker chão:20)
+EVENTO andar 78 (15): MORREU (nível 32, perto de DM-300, fazendo luta com DM-300, DM300 Log Thievery Aim LockedFloor chão:20)
+EVENTO andar 78 (15): MORREU (nível 32, perto de DM-300, fazendo luta com DM-300, DM300 Log Thievery Aim LockedFloor chão:20)
+EVENTO andar 78 (15): MORREU (nível 32, perto de DM-300, fazendo luta com DM-300, DM300 Log Thievery Aim LockedFloor chão:20)
+EVENTO andar 78 (15): MORREU (nível 32, perto de DM-300, fazendo luta com DM-300, DM300 Log Thievery Aim LockedFloor chão:20)
+EVENTO andar 78 (15): MORREU (nível 32, perto de DM-300, fazendo luta com DM-300, DM300 Log Thievery Aim LockedFloor chão:20)
+EVENTO andar 78 (15): MORREU (nível 32, perto de DM-300, fazendo luta com DM-300, DM300 Log Thievery Aim LockedFloor chão:20)
+EVENTO andar 78 (15): MORREU (nível 32, perto de DM-300, fazendo luta com DM-300, DM300 Log Thievery Aim LockedFloor chão:20)
+EVENTO andar 78 (15): MORREU (nível 32, perto de DM-300, fazendo luta com DM-300, DM300 Log Thievery Aim LockedFloor chão:20)
+EVENTO andar 78 (15): PULOU O ANDAR (morreu 12 vezes aqui (último: DM-300)): vai para o próximo
+MAPA andar 78 (33x42) herói em 513
+###############>>>###############
+###############>>>###############
+###############>>>###############
+#?????????????.....?????????????#
+#?????????????.....?????????????#
+#?????????????.#.#.?????????????#
+#?????????????.....?????????????#
+######????????.#.#.????????######
+##########????.....????##########
+############??.#.#.??############
+#############?.....?#############
+##############.....##############
+###...########.....########...###
+###........###ZZZZZ###........###
+###...####..#.......#..####...###
+####.######.......@...######.####
+####.####...............####.####
+####.###.................###.####
+####.##...................##.####
+####..#...................#..####
+#####........#.###.#........#####
+######......##.###.##......######
+#####......##.......##......#####
+#####.........##.##.........#####
+#####......##.#...#.##......#####
+#####......##...#...##......#####
+#####......##.#...#.##......#####
+#####.........##.##.........#####
+#####......##.......##......#####
+######......##.###.##......######
+#####........#.###.#........#####
+####..#...................#..####
+####.##...................##.####
+####.###.................###.####
+####.####...............####.####
+####.######...........######.####
+###...####..#.......#..####...###
+###........###########........###
+###...#####################...###
+#################################
+#################################
+#################################
+JOGADOR andar=78 nome=15 nivel=32 vida=175 turnos=140 mortos=0 dado=289 tomado=496 mortes=12 itens=0 ouro=1429 seg=0
+EVENTO andar 79 (16): foi ao povoado Camulodun
+JOGADOR andar=79 nome=16 nivel=32 vida=175 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1429 seg=0
+EVENTO andar 0 (Camulodun): aceitou missão de Captain Cathal (Inimigos derrotados: 0 de 50.)
+EVENTO andar 0 (Camulodun): aceitou missão de Lady Fionnuala (Você tem 1429 de ouro.)
+EVENTO andar 0 (Camulodun): CUMPRIU missão de Lady Fionnuala
+EVENTO andar 0 (Camulodun): bebeu poção da força
+EVENTO andar 0 (Camulodun): comprou ração por 150
+EVENTO andar 0 (Camulodun): comprou ração por 150
+EVENTO andar 0 (Camulodun): comprou bolo verde por 150
+EVENTO andar 0 (Camulodun): comprou bengala doce por 150
+EVENTO andar 0 (Camulodun): comprou fragmentos por 175
+EVENTO andar 0 (Camulodun): comeu ração
+EVENTO andar 0 (Camulodun): aceitou missão de Orla, the Librarian (Você tem 0 de 3.)
+EVENTO andar 0 (Camulodun): voltou do povoado
+JOGADOR andar=0 nome=Camulodun nivel=32 vida=175 turnos=83 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=54 seg=0
+EVENTO andar 79 (16): voltou para um andar já visitado
+EVENTO andar 79 (16): vendeu espada por 60
+EVENTO andar 79 (16): vendeu armadura de couro por 40
+EVENTO andar 79 (16): MORREU (nível 32, perto de elemental de fogo, fazendo luta com elemental de fogo, FireElemental Log Thievery Aim ComboStrikeTracker Burning chão:14)
+EVENTO andar 79 (16): MORREU (nível 32, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul Log Thievery Aim ComboStrikeTracker chão:14)
+EVENTO andar 79 (16): MORREU (nível 32, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Log Thievery Aim ComboStrikeTracker chão:14)
+EVENTO andar 79 (16): MORREU (nível 32, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Log Thievery Aim ComboStrikeTracker Degrade chão:14)
+EVENTO andar 79 (16): MORREU (nível 32, perto de anão bruxo, fazendo luta com anão bruxo, Warlock Log Thievery Aim ComboStrikeTracker Degrade chão:9)
+EVENTO andar 79 (16): MORREU (nível 32, perto de anão bruxo, fazendo luta com anão bruxo, Warlock Log Thievery Aim ComboStrikeTracker Degrade chão:9)
+EVENTO andar 79 (16): MORREU (nível 32, perto de anão bruxo, fazendo luta com anão bruxo, Warlock Log Thievery Aim ComboStrikeTracker Degrade chão:9)
+EVENTO andar 79 (16): jogou poção de gás tóxico em ghoul anão
+EVENTO andar 79 (16): MORREU (nível 32, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul gás:ToxicGas Log Thievery Aim ComboStrikeTracker chão:14)
+EVENTO andar 79 (16): MORREU (nível 32, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul gás:ToxicGas Log Thievery Aim ComboStrikeTracker chão:14)
+EVENTO andar 79 (16): MORREU (nível 32, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul gás:ToxicGas Log Thievery Aim ComboStrikeTracker chão:14)
+EVENTO andar 79 (16): bebeu poção da força
+EVENTO andar 79 (16): usou pergaminho da imagem espelhada contra ghoul anão
+EVENTO andar 79 (16): MORREU (nível 32, perto de ghoul anão, fazendo luta com ghoul anão, MirrorImage(invisível) Ghoul Ghoul Log Thievery Aim ComboStrikeTracker chão:14)
+EVENTO andar 79 (16): MORREU (nível 32, perto de ghoul anão, fazendo luta com ghoul anão, FireElemental Ghoul Log Thievery Aim ComboStrikeTracker chão:14)
+EVENTO andar 79 (16): PULOU O ANDAR (morreu 12 vezes aqui (último: ghoul anão)): vai para o próximo
+MAPA andar 79 (45x33) herói em 1141
+#############################################
+#############################################
+##############################......#......##
+##############################......#......##
+##############################......#......##
+##############################.<....#......##
+###.....######################......#......##
+###.....######################......#......##
+###.....#####................#......#......##
+###.....#####.#..#.#..#.#..#.################
+###.....#...#................#....#......####
+###.....###.#................#.?..#......####
+###.....###.#................#....#...#..####
+###########.#.#..#.#..#.#..#.######......####
+##......###.#................#....#......####
+##.>....###.#................###..###########
+##......#...#.#..#.#..#.#..#.###.############
+##......#####................#...??##########
+##......#####................#.????##########
+#############................#....?##########
+###.....#####.#..#.#..#.#..#.####.###########
+#######.###.#................#???.?##########
+#######.###.##################??#.?##########
+#######.....#..#####.#########?...?##########
+###########.##...#...##########...###########
+##########..#...@....#########?...?##########
+###############.##...#########??#??##########
+#########...##...##.##########?????##########
+#########...##...#...########################
+#########...##...#...########################
+#########...#################################
+#############################################
+#############################################
+JOGADOR andar=79 nome=16 nivel=32 vida=175 turnos=177 mortos=6 dado=1051 tomado=542 mortes=12 itens=6 ouro=427 seg=0
+EVENTO andar 80 (17): jogou poção de gás tóxico em golem
+EVENTO andar 80 (17): MORREU (nível 32, perto de golem, fazendo luta com golem, Golem gás:ToxicGas Log Thievery Aim ComboStrikeTracker chão:6)
+EVENTO andar 80 (17): MORREU (nível 32, perto de golem, fazendo luta com golem, Golem CustomMob gás:ToxicGas Log Thievery Aim ComboStrikeTracker chão:6)
+EVENTO andar 80 (17): MORREU (nível 32, perto de golem, fazendo luta com golem, Golem CustomMob gás:ToxicGas Log Thievery Aim ComboStrikeTracker chão:6)
+EVENTO andar 80 (17): MORREU (nível 32, perto de golem, fazendo luta com golem, Golem CustomMob gás:ToxicGas Log Thievery Aim ComboStrikeTracker chão:6)
+EVENTO andar 80 (17): MORREU (nível 32, perto de golem, fazendo luta com golem, Golem CustomMob gás:ToxicGas Log Thievery Aim ComboStrikeTracker chão:6)
+EVENTO andar 80 (17): MORREU (nível 32, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Log Thievery Aim chão:9)
+EVENTO andar 80 (17): MORREU (nível 32, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul Log Thievery Aim ComboStrikeTracker chão:9)
+EVENTO andar 80 (17): comeu ração
+EVENTO andar 80 (17): MORREU (nível 32, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Log Thievery Aim ComboStrikeTracker PhysicalEmpower chão:9)
+EVENTO andar 80 (17): MORREU (nível 32, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Log Thievery Aim ComboStrikeTracker chão:9)
+EVENTO andar 80 (17): bebeu Poção de Cura com 29/175 contra Guarda de Pukhraj
+EVENTO andar 80 (17): MORREU (nível 32, perto de Guarda de Pukhraj, fazendo luta com Guarda de Pukhraj, CustomMob Log Thievery Aim ComboStrikeTracker chão:6)
+EVENTO andar 80 (17): MORREU (nível 32, perto de Guarda de Pukhraj, fazendo luta com Guarda de Pukhraj, CustomMob Log Thievery Aim ComboStrikeTracker chão:6)
+EVENTO andar 80 (17): MORREU (nível 32, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul Log Thievery Aim chão:14)
+EVENTO andar 80 (17): PULOU O ANDAR (morreu 12 vezes aqui (último: ghoul anão)): vai para o próximo
+MAPA andar 80 (36x43) herói em 423
+####################################
+####################################
+##############.....#################
+##############.....#################
+##############.....#################
+##############.....######....#...###
+##############.....######..#.#...###
+##############.....######..#.#.#####
+#########....#.....######..#.#...###
+#########################.#####.####
+##........########.....#...#.....###
+##........##.....#.#####...@.#...###
+##........##.....#.######....#...###
+##........##.........#######...#####
+##........##.....###################
+###...######....?###......##.#.#.###
+###...######....?###......##.....###
+###...######.....###......##.#######
+###...##############....<.##.....###
+###...#######.######......##########
+###...###.....######......#......###
+###.>.###.#.###############......###
+###...###...#####...#...###......###
+#########.######....#...###......###
+##........######....#...###......###
+##.#############....#...############
+##.#############....#...############
+##..############....#...############
+####################################
+###.......########???..#############
+###.#...#.########????.#############
+###.......########????.#############
+###.#...#.########????.#############
+###.......#............#############
+###########??????###################
+###########??????#..#...############
+###########??????#..#...############
+##################..#...############
+##################..#...############
+##################......############
+##################......############
+####################################
+####################################
+JOGADOR andar=80 nome=17 nivel=32 vida=175 turnos=160 mortos=5 dado=1153 tomado=649 mortes=12 itens=1 ouro=427 seg=0
+EVENTO andar 81 (18): MORREU (nível 32, perto de Guarda de Pukhraj, fazendo luta com Guarda de Pukhraj, CustomMob Log Thievery Aim ComboStrikeTracker chão:9)
+EVENTO andar 81 (18): MORREU (nível 32, perto de Guarda de Pukhraj, fazendo luta com Guarda de Pukhraj, CustomMob Log Thievery Aim ComboStrikeTracker chão:9)
+EVENTO andar 81 (18): MORREU (nível 32, perto de Guarda de Pukhraj, fazendo luta com Guarda de Pukhraj, CustomMob Log Thievery Aim ComboStrikeTracker chão:9)
+EVENTO andar 81 (18): MORREU (nível 32, perto de Guarda de Pukhraj, fazendo luta com Guarda de Pukhraj, CustomMob Log Thievery Aim ComboStrikeTracker chão:9)
+EVENTO andar 81 (18): MORREU (nível 33, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul Log Thievery Aim ComboStrikeTracker chão:9)
+EVENTO andar 81 (18): MORREU (nível 33, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul Log Thievery Aim ComboStrikeTracker chão:9)
+EVENTO andar 81 (18): MORREU (nível 33, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Log Thievery Aim ComboStrikeTracker chão:9)
+EVENTO andar 81 (18): MORREU (nível 33, perto de Anão Blindado, fazendo luta com Anão Blindado, CustomMob Log Thievery Aim ComboStrikeTracker chão:1)
+EVENTO andar 81 (18): ABRIU porta trancada
+EVENTO andar 81 (18): MORREU (nível 33, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul CustomMob Log Thievery Aim ComboStrikeTracker chão:9)
+EVENTO andar 81 (18): MORREU (nível 33, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul CustomMob Log Thievery Aim ComboStrikeTracker chão:9)
+EVENTO andar 81 (18): MORREU (nível 33, perto de Anão Blindado, fazendo luta com Anão Blindado, CustomMob Log Thievery Aim ComboStrikeTracker chão:9)
+EVENTO andar 81 (18): MORREU (nível 33, perto de Anão Blindado, fazendo luta com Anão Blindado, CustomMob FrostMonk Log Thievery Aim ComboStrikeTracker Chill chão:9)
+EVENTO andar 81 (18): PULOU O ANDAR (morreu 12 vezes aqui (último: Anão Blindado)): vai para o próximo
+MAPA andar 81 (28x47) herói em 485
+############################
+############################
+############################
+####....####################
+###......##........#########
+###......##........#########
+####....#.#........#########
+#########.#........#########
+###########........#########
+#####.....#........#########
+#####.....##################
+#####...>.########....######
+#####.....###########.######
+#####.....###########.######
+#########.###########.######
+#########........#....######
+####????#........#.#########
+####?..?#@.......#.#########
+####?...#.?......#.#########
+####????#........#.#########
+#########........#..########
+#########....?...##.########
+#########.....?..##.########
+#######.#........#..########
+######..#.?..?..?###########
+###############..##......###
+#####.......#.....#.#..#.###
+#####.......#.....#......###
+#####...#...#.....#......###
+#####.......#.....#.#..#.###
+#####.......#.....#......###
+############################
+###########.?..######....###
+###########..?.######.######
+###########....#......######
+###########.<..#############
+###########....#############
+############################
+########...#...#############
+########...#...#############
+########...#...#############
+############################
+########...#...#############
+########...#...#############
+########...#...#############
+############################
+############################
+JOGADOR andar=81 nome=18 nivel=33 vida=180 turnos=166 mortos=7 dado=1436 tomado=552 mortes=12 itens=1 ouro=427 seg=0
+EVENTO andar 82 (19): comeu bolo verde
+EVENTO andar 82 (19): MORREU (nível 33, perto de Anão Blindado, fazendo luta com Anão Blindado, CustomMob Log Thievery Aim ComboStrikeTracker chão:14)
+EVENTO andar 82 (19): bebeu Invisibilidade para fugir de Guarda de Pukhraj
+EVENTO andar 82 (19): MORREU (nível 33, perto de Guarda de Pukhraj, fazendo luta com Guarda de Pukhraj, CustomMob Log Thievery Aim ComboStrikeTracker chão:9)
+EVENTO andar 82 (19): MORREU (nível 33, perto de Guarda de Pukhraj, fazendo luta com Guarda de Pukhraj, CustomMob Log Thievery Aim ComboStrikeTracker chão:9)
+EVENTO andar 82 (19): MORREU (nível 33, perto de Guarda de Pukhraj, fazendo luta com Guarda de Pukhraj, CustomMob Log Thievery Aim ComboStrikeTracker chão:9)
+EVENTO andar 82 (19): MORREU (nível 33, perto de Anão Blindado, fazendo luta com Anão Blindado, CustomMob Log Thievery Aim ComboStrikeTracker chão:6)
+EVENTO andar 82 (19): MORREU (nível 33, perto de Anão Ancião, fazendo luta com Anão Ancião, CustomMob Log Thievery Aim ComboStrikeTracker chão:14)
+EVENTO andar 82 (19): MORREU (nível 33, perto de Anão Ancião, fazendo luta com Anão Ancião, CustomMob Log Thievery Aim ComboStrikeTracker chão:14)
+EVENTO andar 82 (19): MORREU (nível 33, perto de Anão Ancião, fazendo luta com Anão Ancião, CustomMob Log Thievery Aim ComboStrikeTracker chão:14)
+EVENTO andar 82 (19): comeu bengala doce
+EVENTO andar 82 (19): MORREU (nível 33, perto de Anão Blindado, fazendo luta com Anão Blindado, CustomMob Log Thievery Aim ComboStrikeTracker chão:14)
+EVENTO andar 82 (19): MORREU (nível 33, perto de Anão Blindado, fazendo luta com Anão Blindado, CustomMob Log Thievery Aim DeadlyFollowupTracker ComboStrikeTracker chão:14)
+EVENTO andar 82 (19): MORREU (nível 33, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul Log Thievery Aim chão:2)
+EVENTO andar 82 (19): MORREU (nível 33, perto de golem, fazendo luta com golem, Golem Ghoul Log Thievery Aim ComboStrikeTracker chão:14)
+EVENTO andar 82 (19): PULOU O ANDAR (morreu 12 vezes aqui (último: golem)): vai para o próximo
+MAPA andar 82 (34x43) herói em 212
+##################################
+##################################
+########..........################
+########..........#.......########
+########..........#######.....####
+########..........###########.####
+########@.........#....######.####
+########..........#....######.####
+########..........#....######.####
+########...............#?????.??##
+########..........#....#???...??##
+########..........#....#???.#.??##
+########################???...??##
+##.......####.##########????.???##
+##.#...#.#.....#..##########.#####
+##.......##....#..##########.#####
+##...#...####..#..##########.#####
+##...#...#........##########.#####
+##.......#.....#..#########..#####
+##.#...#.##....#..#########.######
+##.......##..##########.....######
+#######################..#########
+#######.#....##......#############
+#######...#####......#......######
+#######.#.#####??????#......######
+#######.#.#####......#..<...######
+#######.#...###......#......######
+###############..?...#......######
+#######......###.#################
+#######......###.##..#.###########
+#######......##.....##############
+#######...>..##.....##.????.######
+#######......#......##??????######
+#######......##.....##??..??######
+###############.....##??..??######
+#########....#.#.##..#??????######
+#########....#########.????.######
+#########....#####################
+#########....#####################
+#########....#####################
+##########..######################
+##################################
+##################################
+JOGADOR andar=82 nome=19 nivel=33 vida=180 turnos=409 mortos=6 dado=1340 tomado=578 mortes=12 itens=6 ouro=427 seg=1
+EVENTO andar 83 (19a): MORREU (nível 33, perto de golem, fazendo luta com golem, Golem Log Thievery Aim ComboStrikeTracker chão:29)
+EVENTO andar 83 (19a): MORREU (nível 33, perto de golem, fazendo luta com golem, Golem Log Thievery Aim ComboStrikeTracker chão:29)
+EVENTO andar 83 (19a): MORREU (nível 33, perto de golem, fazendo luta com golem, Golem Log Thievery Aim ComboStrikeTracker chão:29)
+EVENTO andar 83 (19a): MORREU (nível 33, perto de golem, fazendo luta com golem, Golem Log Thievery Aim ComboStrikeTracker chão:29)
+EVENTO andar 83 (19a): MORREU (nível 33, perto de Anão Blindado, fazendo luta com Anão Blindado, CustomMob Log Thievery Aim ComboStrikeTracker chão:29)
+EVENTO andar 83 (19a): ABRIU porta trancada
+EVENTO andar 83 (19a): MORREU (nível 33, perto de Anão Blindado, fazendo luta com Anão Blindado, CustomMob Log Thievery Aim ComboStrikeTracker chão:9)
+EVENTO andar 83 (19a): comeu salgado
+EVENTO andar 83 (19a): MORREU (nível 33, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul Log Thievery Aim chão:14)
+EVENTO andar 83 (19a): MORREU (nível 33, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul Log Thievery Aim ComboStrikeTracker chão:14)
+EVENTO andar 83 (19a): MORREU (nível 33, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Log Thievery Aim ComboStrikeTracker chão:14)
+EVENTO andar 83 (19a): MORREU (nível 33, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul Log Thievery Aim ComboStrikeTracker chão:14)
+EVENTO andar 83 (19a): MORREU (nível 33, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul Log Thievery Aim ComboStrikeTracker chão:9)
+EVENTO andar 83 (19a): MORREU (nível 33, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul Log Thievery Aim ComboStrikeTracker chão:9)
+EVENTO andar 83 (19a): PULOU O ANDAR (morreu 12 vezes aqui (último: ghoul anão)): vai para o próximo
+MAPA andar 83 (42x28) herói em 900
+##########################################
+##########################################
+#############.....########################
+#############.....########################
+#############.....########################
+#############.....#######...##############
+#######?????#.....#######...####......####
+#######?????#.....#######...####......####
+#######????.#.....#####.#...####......####
+#######??...###########.#...####..#...####
+#######??.#.#.....#.....#...#.##......####
+#######?....#.....####.##...#..#......####
+#############.....#?...?#...##############
+#####.........<...#..#.?######.....#######
+#####.?..??.#.....#?...?#..###.....#######
+#####..????.#.....#???.?#..###.....#######
+#####..?.?..#######???.?#..###.....#######
+#####.......#######???..#..###.....#######
+###########.##############################
+##........#......##############.##########
+##........#......##############.#.......##
+##........#...#..#@.....#.......#.......##
+##........#......#......#.#######.......##
+##........#......#....>.#.#######.......##
+##.......#########......#.#######.......##
+##################......#########.......##
+##########################################
+##########################################
+JOGADOR andar=83 nome=19a nivel=33 vida=180 turnos=306 mortos=6 dado=1349 tomado=570 mortes=12 itens=2 ouro=427 seg=0
+EVENTO andar 84 (19b): MORREU (nível 33, perto de golem, fazendo luta com golem, Golem DM100 CustomMob Log Thievery Aim ComboStrikeTracker chão:1)
+EVENTO andar 84 (19b): MORREU (nível 33, perto de golem, fazendo luta com golem, Golem DM100 CustomMob Log Thievery Aim ComboStrikeTracker chão:1)
+EVENTO andar 84 (19b): MORREU (nível 33, perto de golem, fazendo luta com golem, Golem DM100 CustomMob Log Thievery Aim ComboStrikeTracker chão:1)
+EVENTO andar 84 (19b): MORREU (nível 33, perto de golem, fazendo luta com golem, Golem DM100 CustomMob Log Thievery Aim ComboStrikeTracker chão:1)
+EVENTO andar 84 (19b): MORREU (nível 33, perto de golem, fazendo luta com golem, Golem DM100 CustomMob Log Thievery Aim ComboStrikeTracker chão:1)
+EVENTO andar 84 (19b): MORREU (nível 33, perto de Anão Ancião, fazendo luta com Anão Ancião, CustomMob Log Thievery Aim ComboStrikeTracker chão:1)
+EVENTO andar 84 (19b): MORREU (nível 33, perto de Anão Ancião, fazendo luta com Anão Ancião, CustomMob Log Thievery Aim ComboStrikeTracker chão:1)
+EVENTO andar 84 (19b): MORREU (nível 33, perto de Anão Ancião, fazendo luta com Anão Ancião, CustomMob Log Thievery Aim ComboStrikeTracker chão:1)
+EVENTO andar 84 (19b): leu pergaminho do terror contra DM-100
+EVENTO andar 84 (19b): MORREU (nível 33, perto de Anão Blindado, fazendo luta com Anão Blindado, CustomMob Log Thievery Aim ComboStrikeTracker chão:1)
+EVENTO andar 84 (19b): MORREU (nível 34, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul Log Thievery Aim ComboStrikeTracker chão:9)
+EVENTO andar 84 (19b): MORREU (nível 34, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Log Thievery Aim ComboStrikeTracker chão:9)
+EVENTO andar 84 (19b): MORREU (nível 34, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul Log Thievery Aim ComboStrikeTracker chão:9)
+EVENTO andar 84 (19b): PULOU O ANDAR (morreu 12 vezes aqui (último: ghoul anão)): vai para o próximo
+MAPA andar 84 (32x32) herói em 407
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+########################.#######
+########################.#######
+#####################......#####
+#####################......#####
+####......###########......#####
+####...................@...#####
+####......###......#####.#######
+####......###......#####.#######
+####......######.#######.#######
+#######.########.######....#####
+#######.#######....####....#####
+#######.#######....####....#####
+#######.#######............#####
+#######.Z....##....#####..######
+#######<.....##....#####..######
+#######..........####......#####
+#######......########......#####
+#####################......#####
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+JOGADOR andar=84 nome=19b nivel=34 vida=185 turnos=138 mortos=4 dado=1033 tomado=560 mortes=12 itens=2 ouro=427 seg=0
+EVENTO andar 85 (19c): MORREU (nível 34, perto de elemental elétrico, fazendo luta com elemental elétrico, ShockElemental Log Thievery Aim ComboStrikeTracker chão:14)
+EVENTO andar 85 (19c): MORREU (nível 34, perto de elemental elétrico, fazendo luta com elemental elétrico, ShockElemental Log Thievery Aim ComboStrikeTracker chão:14)
+EVENTO andar 85 (19c): MORREU (nível 34, perto de Multielemental, fazendo luta com Multielemental, CustomMob Log Thievery Aim ComboStrikeTracker Burning chão:14)
+EVENTO andar 85 (19c): MORREU (nível 34, perto de Multielemental, fazendo luta com Multielemental, CustomMob Log Thievery Aim Burning ComboStrikeTracker chão:14)
+EVENTO andar 85 (19c): MORREU (nível 34, perto de Multielemental, fazendo luta com Multielemental, CustomMob Log Thievery Aim ComboStrikeTracker chão:14)
+EVENTO andar 85 (19c): MORREU (nível 34, perto de Multielemental, fazendo luta com Multielemental, CustomMob Log Thievery Aim ComboStrikeTracker chão:14)
+EVENTO andar 85 (19c): bebeu Invisibilidade para fugir de Monge Gélido
+EVENTO andar 85 (19c): MORREU (nível 34, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Log Thievery Aim ComboStrikeTracker Chill chão:14)
+EVENTO andar 85 (19c): MORREU (nível 34, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Log Thievery Aim ComboStrikeTracker Chill chão:14)
+EVENTO andar 85 (19c): MORREU (nível 34, perto de Monge Gélido, fazendo luta com Monge Gélido, Monk FrostMonk Log Thievery Aim chão:1)
+EVENTO andar 85 (19c): MORREU (nível 34, perto de monge anão, fazendo luta com monge anão, Monk FrostMonk Log Thievery Aim Degrade chão:1)
+EVENTO andar 85 (19c): MORREU (nível 34, perto de monge anão, fazendo luta com monge anão, Monk FrostMonk Log Thievery Aim Degrade ComboStrikeTracker chão:1)
+EVENTO andar 85 (19c): MORREU (nível 34, perto de monge anão, fazendo luta com monge anão, Monk FrostMonk Log Thievery Aim Degrade ComboStrikeTracker chão:1)
+EVENTO andar 85 (19c): PULOU O ANDAR (morreu 12 vezes aqui (último: monge anão)): vai para o próximo
+MAPA andar 85 (41x42) herói em 688
+#########################################
+#########################################
+################??????###################
+################??????###################
+################??.???###################
+################??...?###################
+##....##########......###################
+##..#.###...#############################
+##....###.#.########.####################
+##....#...#.#.........#..################
+##############...#.......################
+###?..#########.####.##..################
+#####.#..?..##...#....#..################
+#####.#.....######.######################
+#######..<..##.....#......#....##########
+#######.....##..#.....#..#####.##########
+#######..?..#...#..#..#..#####.#@......##
+#######.....#####.#.###..#######.......##
+#######.....##........#..#######....?..##
+#######.....##..#..#..#..#######.......##
+##############..#..#.....#######.....?.##
+#############...#..#..#..#######.?.....##
+##############..#..#..#..#######...??..##
+###########.#..##.##############..?..####
+###########.####################.....####
+###########.#####.#########...##....?####
+##########..#####...#....##.#.##?....####
+#################...#..#..#....#..>..####
+#########......##......#.#######.....####
+#########......###.###.##################
+#########......##...#..#.################
+#########......##...#....################
+#########......##...#..#.################
+#####################.###################
+#########################################
+###################.....#################
+###################..?..#################
+###################.....#################
+###################.....#################
+###################.....#################
+#########################################
+#########################################
+JOGADOR andar=85 nome=19c nivel=34 vida=185 turnos=108 mortos=3 dado=651 tomado=558 mortes=12 itens=1 ouro=427 seg=0
+EVENTO andar 86 (19d): bebeu poção da força
+EVENTO andar 86 (19d): MORREU (nível 34, perto de Multielemental, fazendo luta com Multielemental, CustomMob Log Thievery Aim Degrade ComboStrikeTracker Burning chão:2)
+EVENTO andar 86 (19d): MORREU (nível 34, perto de Multielemental, fazendo luta com Multielemental, CustomMob Log Thievery Aim Degrade ComboStrikeTracker Burning chão:9)
+EVENTO andar 86 (19d): MORREU (nível 34, perto de Multielemental, fazendo luta com Multielemental, CustomMob Log Thievery Aim ComboStrikeTracker Burning chão:9)
+EVENTO andar 86 (19d): MORREU (nível 34, perto de Multielemental, fazendo luta com Multielemental, CustomMob Log Thievery Aim ComboStrikeTracker Chill chão:9)
+EVENTO andar 86 (19d): MORREU (nível 34, perto de Multielemental, fazendo luta com Multielemental, CustomMob Log Thievery Aim ComboStrikeTracker chão:9)
+EVENTO andar 86 (19d): MORREU (nível 34, perto de Multielemental, fazendo luta com Multielemental, CustomMob Log Thievery Aim ComboStrikeTracker chão:15)
+EVENTO andar 86 (19d): MORREU (nível 34, perto de Multielemental, fazendo luta com Multielemental, CustomMob Log Thievery Aim ComboStrikeTracker chão:15)
+EVENTO andar 86 (19d): MORREU (nível 34, perto de elemental de gelo, fazendo luta com elemental de gelo, FrostElemental Monk gás:GasVent Log Thievery Aim ComboStrikeTracker Chill chão:14)
+EVENTO andar 86 (19d): MORREU (nível 34, perto de elemental de gelo, fazendo luta com elemental de gelo, FrostElemental Monk gás:ToxicGas gás:GasVent Log Thievery Aim ComboStrikeTracker chão:14)
+EVENTO andar 86 (19d): MORREU (nível 34, perto de monge anão, fazendo luta com monge anão, Monk gás:GasVent Log Thievery Aim ComboStrikeTracker chão:14)
+EVENTO andar 86 (19d): MORREU (nível 34, perto de monge anão, fazendo luta com monge anão, Monk gás:ToxicGas gás:GasVent Log Thievery Aim ComboStrikeTracker chão:14)
+EVENTO andar 86 (19d): MORREU (nível 34, perto de monge anão, fazendo luta com monge anão, Monk gás:GasVent Log Thievery Aim ComboStrikeTracker chão:14)
+EVENTO andar 86 (19d): PULOU O ANDAR (morreu 12 vezes aqui (último: monge anão)): vai para o próximo
+MAPA andar 86 (38x43) herói em 442
+######################################
+#????????????????????????????????????#
+#????????#######?????????????????????#
+#????????#.....#?????????????????????#
+#????????#.....#?????????????????????#
+#????????#.....########??????????????#
+#????????#.....#......#??????????????#
+#????????#.<...#......########???????#
+#????????#.....#.............#???????#
+#???????.#.....#........#..#.#???????#
+#??????..#.....########......#???????#
+#??????.?##############.@....#???????#
+#??????.??#############......#???????#
+#??????.??##.....#..###......#???????#
+#??????.??##.....#..###.#..#.#???????#
+#??????.??##.....#..###......#???????#
+#??????.??####.###..##########???????#
+#??????.??##.....#..####...#.????????#
+#??????.??##........####...#...??????#
+#??????.??#......#..####...#.#.??????#
+#????...??#.############...#...??????#
+#?######################...#?.???????#
+#?###.#####.##????????######?.???????#
+#?##...#.....#.....??????????.???????#
+#?##...#....##????.??????????.???????#
+#?##........##????.########?########?#
+#?###.####.###????.#?????.#?#......#?#
+#?##...#....########?????.#?#......#?#
+#?##...#....##.....#?????.#?#......#?#
+#?##.#########.....#?????.#?#....>.#?#
+#?##........##.....########?#......#?#
+#?##.........#.....#????????########?#
+#?#####.####.#######????????...??????#
+#?############???????#######.????????#
+#???#......#...??????#.....#.????????#
+#???#......#??.......#.....#?????????#
+#???#...#..#????????.#..#..#?????????#
+#???#......#?????????#.....#?????????#
+#???#......#?????????#.....#?????????#
+#???########?????????#.....#?????????#
+#????????????????????#######?????????#
+#????????????????????????????????????#
+######################################
+JOGADOR andar=86 nome=19d nivel=34 vida=185 turnos=90 mortos=2 dado=539 tomado=559 mortes=12 itens=1 ouro=427 seg=0
+EVENTO andar 87 (19e): MORREU (nível 34, perto de Multielemental, fazendo luta com Multielemental, CustomMob Log Thievery Aim ComboStrikeTracker Burning chão:14)
+EVENTO andar 87 (19e): MORREU (nível 34, perto de Multielemental, fazendo luta com Multielemental, CustomMob Log Thievery Aim ComboStrikeTracker Burning chão:14)
+EVENTO andar 87 (19e): MORREU (nível 34, perto de Multielemental, fazendo luta com Multielemental, CustomMob Log Thievery Aim ComboStrikeTracker chão:14)
+EVENTO andar 87 (19e): MORREU (nível 34, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Log Thievery Aim ComboStrikeTracker Chill chão:14)
+EVENTO andar 87 (19e): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 87 (19e): mochila (13/41): WandOfDisintegration PotionOfPurity PotionOfLevitation PotionOfMindVision Ankh Ankh Ankh Ankh Torch Gear Fragments Waterskin VelvetPouch(2) fome=450
+EVENTO andar 87 (19e): comeu ração
+EVENTO andar 87 (19e): MORREU (nível 34, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Log Thievery Aim chão:14)
+EVENTO andar 87 (19e): MORREU (nível 34, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Log Thievery Aim ComboStrikeTracker Chill chão:14)
+EVENTO andar 87 (19e): MORREU (nível 34, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Log Thievery Aim chão:14)
+EVENTO andar 87 (19e): MORREU (nível 34, perto de ninguém, fazendo luta com Cristal de runa, Monk gás:ToxicGas gás:GasVent Log Thievery Aim ComboStrikeTracker chão:2)
+EVENTO andar 87 (19e): MORREU (nível 34, perto de monge anão, fazendo luta com monge anão, Monk gás:ToxicGas Log Thievery Aim ComboStrikeTracker chão:2)
+EVENTO andar 87 (19e): MORREU (nível 34, perto de monge anão, fazendo luta com monge anão, Monk Log Thievery Aim ComboStrikeTracker chão:2)
+EVENTO andar 87 (19e): MORREU (nível 34, perto de monge anão, fazendo luta com monge anão, Monk Log Thievery Aim chão:2)
+EVENTO andar 87 (19e): MORREU (nível 34, perto de monge anão, fazendo luta com monge anão, Monk gás:ToxicGas Log Thievery Aim ComboStrikeTracker chão:2)
+EVENTO andar 87 (19e): PULOU O ANDAR (morreu 12 vezes aqui (último: monge anão)): vai para o próximo
+MAPA andar 87 (47x29) herói em 1109
+###############################################
+###############################################
+##############......?##########################
+##############.......##########################
+##############...#...###########...############
+##############.......#.#####...#.>.############
+############.#.......#.#####.#.#...############
+############.#########.......#.#...############
+############.###################...############
+##########...#########....######...#......#####
+################?????#....##########......#####
+########.......#?...?#..#.##.....###..#...#####
+########.#...#.#?...?#?...##.#.#.###......#####
+########.......#?...?#....##.....###......#####
+##.....#.......#?...?#..?.##.....##############
+##.....#.#...#.#....?#######.#.#.#######..#####
+##.....#.....?.#.????#.....#?..??#######.######
+##.....###############.....#############.######
+##############.?..####.....#############..#####
+##############....####.....####################
+##############....#############...?#......#####
+##############....#......#....#.##.#.#..#.#####
+##############?...########....####?#......#####
+##############.<..########..@.####?#......#####
+##############....########....####.#.#..#.#####
+##############....################.#......#####
+###############################################
+###############################################
+###############################################
+JOGADOR andar=87 nome=19e nivel=34 vida=185 turnos=135 mortos=4 dado=769 tomado=560 mortes=12 itens=0 ouro=427 seg=0
+EVENTO andar 88 (19f): MORREU (nível 34, perto de anão bruxo, fazendo luta com anão bruxo, Warlock Log Thievery Aim Degrade chão:29)
+EVENTO andar 88 (19f): MORREU (nível 34, perto de anão bruxo, fazendo luta com anão bruxo, Warlock Log Thievery Aim Degrade ComboStrikeTracker chão:29)
+EVENTO andar 88 (19f): MORREU (nível 34, perto de anão bruxo, fazendo luta com anão bruxo, Warlock Log Thievery Aim Degrade ComboStrikeTracker chão:29)
+EVENTO andar 88 (19f): PULOU O ANDAR (parado no mesmo lugar, alvo 1344): vai para o próximo
+MAPA andar 88 (43x37) herói em 184
+###########################################
+###########################################
+#############################.....#########
+#############################.....#########
+###########.@..##############.....#########
+###########....##############.....#########
+###########....##############.....#########
+###########....##############.....#?????###
+###########....##############.<...#.????###
+###########....############.#.....#.????###
+###########....#............#######.????###
+################################.##.????###
+##......#####.##.#######.#######.##.????###
+##.#..#.#####......#..#....#####.##..???###
+##......######.....#..#....####..##########
+##......######.....#..#.##########.......##
+##......######..............#....#.......##
+##.#..#.######.....#..#....##....##########
+##......#############.#######.#..#...#...##
+##############..#.......#..##....#...#...##
+#######.######......#......#######...#...##
+#######.######..#.###...#..################
+#######.....#...#...##.##..################
+#####...######..##.##...#..################
+#####.####..##..#...#...#..################
+#####...#...#...#...#...#..################
+#######.#...#..####.######..#.#############
+#######.#####..##############.#############
+#######.#......####......####.#############
+#########......####......####..############
+#########......####......##################
+#########..>...####.....?###...############
+#########......####......###...############
+#########......####......###.#.############
+#########......####......###...############
+###########################################
+###########################################
+JOGADOR andar=88 nome=19f nivel=34 vida=185 turnos=107 mortos=1 dado=207 tomado=175 mortes=3 itens=1 ouro=427 seg=0
+EVENTO andar 89 (19g): MORREU (nível 34, perto de ninguém, fazendo explorar, gás:Electricity Log Thievery Aim chão:1)
+EVENTO andar 89 (19g): jogou poção de gás tóxico em monge anão
+EVENTO andar 89 (19g): MORREU (nível 34, perto de monge anão, fazendo luta com monge anão, Monk gás:ToxicGas Log Thievery Aim ComboStrikeTracker chão:6)
+EVENTO andar 89 (19g): MORREU (nível 34, perto de monge anão, fazendo luta com monge anão, Monk FireElemental gás:ToxicGas Log Thievery Aim ComboStrikeTracker chão:6)
+EVENTO andar 89 (19g): MORREU (nível 34, perto de monge anão, fazendo luta com monge anão, Monk FireElemental gás:ToxicGas Log Thievery Aim ComboStrikeTracker Burning chão:6)
+EVENTO andar 89 (19g): MORREU (nível 34, perto de elemental de fogo, fazendo luta com elemental de fogo, FireElemental Log Thievery Aim Burning ComboStrikeTracker chão:9)
+EVENTO andar 89 (19g): MORREU (nível 34, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Warlock Log Thievery Aim Degrade chão:2)
+EVENTO andar 89 (19g): MORREU (nível 34, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Warlock Log Thievery Aim Degrade Chill chão:2)
+EVENTO andar 89 (19g): MORREU (nível 34, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Warlock Log Thievery Aim Degrade ComboStrikeTracker Chill chão:2)
+EVENTO andar 89 (19g): MORREU (nível 34, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Warlock Log Thievery Aim Degrade ComboStrikeTracker Chill chão:2)
+EVENTO andar 89 (19g): MORREU (nível 34, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Warlock Log Thievery Aim Degrade ComboStrikeTracker chão:2)
+EVENTO andar 89 (19g): MORREU (nível 34, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Warlock Log Thievery Aim Degrade ComboStrikeTracker Chill chão:2)
+EVENTO andar 89 (19g): MORREU (nível 34, perto de anão bruxo, fazendo luta com anão bruxo, Warlock Log Thievery Aim Degrade ComboStrikeTracker chão:9)
+EVENTO andar 89 (19g): PULOU O ANDAR (morreu 12 vezes aqui (último: anão bruxo)): vai para o próximo
+MAPA andar 89 (29x42) herói em 68
+#############################
+#############################
+########..@...###############
+########......###############
+########......###############
+####...#......#.#############
+####...########...###########
+####.#.######################
+####...##....####........####
+####...##....####........####
+######.##.#..#..#....>...####
+###....##....#..#........####
+###.#########################
+###.########........#....####
+###.########.#....#.####.####
+###.########........###..####
+###.########........#########
+###.########.#....#.#.....###
+###.########........#.....###
+###....#####......###.....###
+###########.......###.....###
+#####.....#.#...#.###.....###
+#####..<..#.......###.....###
+#####.....#.#...#.#........##
+#####.....#.......#.#....#.##
+###################........##
+########..##..#####........##
+#########.##.######.#....#.##
+#########.##......#........##
+#########.##.#.##############
+#########.##...##############
+#########....################
+############.################
+##...#....##.################
+##...#....#?.?#???###########
+##...#....#?....??###########
+##...#....#?#...#?###########
+##........#??...??###########
+##........#???#???###########
+###########???????###########
+#############################
+#############################
+JOGADOR andar=89 nome=19g nivel=34 vida=185 turnos=97 mortos=3 dado=603 tomado=532 mortes=12 itens=0 ouro=427 seg=0
+EVENTO andar 90 (19h): MORREU (nível 34, perto de Mestre Bruxo, fazendo luta com Mestre Bruxo, CustomMob Log Thievery Aim Degrade ComboStrikeTracker chão:1)
+EVENTO andar 90 (19h): MORREU (nível 34, perto de monge anão, fazendo luta com monge anão, Monk Log Thievery Aim Degrade ComboStrikeTracker chão:1)
+EVENTO andar 90 (19h): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 90 (19h): mochila (13/41): WandOfDisintegration PotionOfPurity PotionOfLevitation PotionOfMindVision Ankh Ankh Ankh Ankh Torch Gear Fragments Waterskin VelvetPouch(2) fome=450
+EVENTO andar 90 (19h): comeu ração
+EVENTO andar 90 (19h): MORREU (nível 34, perto de monge anão, fazendo luta com monge anão, Monk Log Thievery Aim Degrade ComboStrikeTracker PhysicalEmpower chão:1)
+EVENTO andar 90 (19h): MORREU (nível 34, perto de monge anão, fazendo luta com monge anão, Monk Log Thievery Aim Degrade ComboStrikeTracker chão:1)
+EVENTO andar 90 (19h): MORREU (nível 34, perto de Multielemental, fazendo luta com Multielemental, CustomMob CustomMob Log Thievery Aim chão:1)
+EVENTO andar 90 (19h): MORREU (nível 34, perto de Multielemental, fazendo luta com Multielemental, CustomMob CustomMob Log Thievery Aim ComboStrikeTracker chão:15)
+EVENTO andar 90 (19h): MORREU (nível 34, perto de Multielemental, fazendo luta com Multielemental, CustomMob CustomMob Log Thievery Aim ComboStrikeTracker ParalysisResist chão:1)
+EVENTO andar 90 (19h): MORREU (nível 34, perto de Multielemental, fazendo luta com Multielemental, CustomMob CustomMob Log Thievery Aim ComboStrikeTracker chão:1)
+EVENTO andar 90 (19h): MORREU (nível 34, perto de Multielemental, fazendo luta com Multielemental, CustomMob CustomMob Log Thievery Aim ComboStrikeTracker chão:1)
+EVENTO andar 90 (19h): MORREU (nível 34, perto de Multielemental, fazendo luta com Multielemental, CustomMob CustomMob Log Thievery Aim ComboStrikeTracker Chill chão:1)
+EVENTO andar 90 (19h): MORREU (nível 34, perto de Multielemental, fazendo luta com Multielemental, CustomMob CustomMob Log Thievery Aim ComboStrikeTracker chão:1)
+EVENTO andar 90 (19h): MORREU (nível 34, perto de Multielemental, fazendo luta com Multielemental, CustomMob CustomMob Log Thievery Aim ComboStrikeTracker chão:6)
+EVENTO andar 90 (19h): PULOU O ANDAR (morreu 12 vezes aqui (último: Multielemental)): vai para o próximo
+MAPA andar 90 (32x32) herói em 550
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+####.....#.....#.....#.....#####
+####.....#.....#.....#.....#####
+####.....#.....#.....#.....#####
+######.###########.#############
+####.....#...........#.....#####
+####.................#.....#####
+####.....#...........#.....#####
+######@#########################
+####.....#.....#.....#.....#####
+####.....#.....#.....#.....#####
+####.Z...#.<...#.....#.....#####
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+JOGADOR andar=90 nome=19h nivel=34 vida=185 turnos=61 mortos=0 dado=331 tomado=557 mortes=12 itens=0 ouro=427 seg=0
+EVENTO andar 91 (19i): MORREU (nível 34, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk CustomMob Log Thievery Aim Chill chão:2)
+EVENTO andar 91 (19i): MORREU (nível 34, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk CustomMob Log Thievery Aim Chill chão:2)
+EVENTO andar 91 (19i): MORREU (nível 34, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk CustomMob Log Thievery Aim chão:2)
+EVENTO andar 91 (19i): MORREU (nível 34, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk CustomMob Log Thievery Aim ComboStrikeTracker chão:2)
+EVENTO andar 91 (19i): MORREU (nível 34, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk CustomMob Log Thievery Aim ComboStrikeTracker Chill chão:2)
+EVENTO andar 91 (19i): MORREU (nível 34, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk CustomMob Log Thievery Aim ComboStrikeTracker Chill chão:2)
+EVENTO andar 91 (19i): MORREU (nível 34, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk CustomMob Log Thievery Aim ComboStrikeTracker chão:2)
+EVENTO andar 91 (19i): MORREU (nível 34, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk CustomMob Log Thievery Aim Chill chão:2)
+EVENTO andar 91 (19i): MORREU (nível 34, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk CustomMob Log Thievery Aim chão:2)
+EVENTO andar 91 (19i): MORREU (nível 34, perto de Guarda de Pukhraj, fazendo luta com Guarda de Pukhraj, CustomMob Log Thievery Aim ComboStrikeTracker chão:2)
+EVENTO andar 91 (19i): MORREU (nível 34, perto de Guarda de Pukhraj, fazendo luta com Guarda de Pukhraj, CustomMob Log Thievery Aim ComboStrikeTracker chão:2)
+EVENTO andar 91 (19i): MORREU (nível 34, perto de Guarda de Pukhraj, fazendo luta com Guarda de Pukhraj, CustomMob Log Thievery Aim ComboStrikeTracker chão:2)
+EVENTO andar 91 (19i): PULOU O ANDAR (morreu 12 vezes aqui (último: Guarda de Pukhraj)): vai para o próximo
+MAPA andar 91 (43x36) herói em 1107
+###########################################
+#?????????????????????????????????????????#
+#?????????????????????????######??????????#
+#?????????????????????????#....#??????????#
+#?????#########???????????#..>.#??????????#
+#?????#???????#???????????#....#??????????#
+#?????#?.....?#????.......#....#######????#
+#?????#?.....?#????.?.???.#..........#????#
+#?????#?.....?#????.?.????#..........#????#
+#?????#?......#????.?.????######.....#????#
+#?????#??????.#.....?.?????????#.....#????#
+#?#####################????????#.....#????#
+#?#.............##....#????????#######????#
+#?#.#...#.#...#.##....#???????????..??????#
+#?#.............##....#???????????.???????#
+#?#...#.....#...##....#?????#############?#
+#?#.............##....#?????#...........#?#
+#?#.#...#.#...#.##....#?????#...........#?#
+#?#.............#######?????#...........#?#
+#?#.............#????...????#...........#?#
+#?#.#...#.#...#.#??????.????#...........#?#
+#?#.............#??????.????#...........#?#
+#?#...#.....#...#??????.????#...........#?#
+#?#.............#??????.????#...........#?#
+#?#.#...#.#...#.#??????.????#...........#?#
+#?#.............#?????..????#...@.......#?#
+#?###############?????.?????#############?#
+#????????#......#?????.......#......#?????#
+#????????#......#???????????.#.<....#?????#
+#????????#......#???????????.#......#?????#
+#????????#......#???????????.#......#?????#
+#????????#......#????????????#......#?????#
+#????????#.....##????????????########?????#
+#????????########?????????????????????????#
+#?????????????????????????????????????????#
+###########################################
+JOGADOR andar=91 nome=19i nivel=34 vida=185 turnos=59 mortos=1 dado=434 tomado=557 mortes=12 itens=0 ouro=427 seg=0
+EVENTO andar 92 (19j): MORREU (nível 34, perto de monge anão, fazendo luta com monge anão, Monk Log Thievery Aim ComboStrikeTracker chão:9)
+EVENTO andar 92 (19j): MORREU (nível 34, perto de monge anão, fazendo luta com monge anão, Monk Log Thievery Aim ComboStrikeTracker chão:9)
+EVENTO andar 92 (19j): MORREU (nível 34, perto de monge anão, fazendo luta com monge anão, Monk Log Thievery Aim ComboStrikeTracker chão:9)
+EVENTO andar 92 (19j): MORREU (nível 34, perto de golem, fazendo luta com golem, Golem Log Thievery Aim ComboStrikeTracker chão:1)
+EVENTO andar 92 (19j): MORREU (nível 34, perto de golem, fazendo luta com golem, Golem Log Thievery Aim ComboStrikeTracker chão:1)
+EVENTO andar 92 (19j): MORREU (nível 34, perto de golem, fazendo luta com golem, Golem Log Thievery Aim ComboStrikeTracker chão:1)
+EVENTO andar 92 (19j): MORREU (nível 34, perto de golem, fazendo luta com golem, Golem Log Thievery Aim ComboStrikeTracker chão:1)
+EVENTO andar 92 (19j): MORREU (nível 34, perto de Tauro, fazendo luta com Tauro, CustomMob Log Thievery Aim chão:14)
+EVENTO andar 92 (19j): MORREU (nível 34, perto de elemental de fogo, fazendo luta com Tauro, FireElemental CustomMob Log Thievery Aim ComboStrikeTracker chão:14)
+EVENTO andar 92 (19j): MORREU (nível 34, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Monk FireElemental CustomMob Log Thievery Aim ComboStrikeTracker chão:14)
+EVENTO andar 92 (19j): MORREU (nível 34, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Monk CustomMob FireElemental CustomMob CustomMob Log Thievery Aim ComboStrikeTracker chão:14)
+EVENTO andar 92 (19j): MORREU (nível 34, perto de Monge Gélido, fazendo luta com Monge Gélido, Monk FrostMonk Monk CustomMob FireElemental CustomMob CustomMob Log Thievery Aim ComboStrikeTracker chão:14)
+EVENTO andar 92 (19j): PULOU O ANDAR (morreu 12 vezes aqui (último: Monge Gélido)): vai para o próximo
+MAPA andar 92 (36x33) herói em 665
+####################################
+####################################
+#####?...#########..#..#############
+#####....#########..#..#############
+#####.#..#########..#..#############
+#####....#.......###################
+#####....#.......#..#..#############
+##########?..#..?#..#..#############
+##......?#.?.....#..#..#############
+##...>??.#.....?.###################
+##?...?..#.......#####.???##########
+##.......#############.???##########
+##########......?...?#.???##########
+########.#.#..#.#..#.###############
+########.#..........?###############
+######...#.#..#.#..#.#.....#########
+######.#.#?...?......#####.#.....###
+####.....#..?.?......#####.#.....###
+####.###.#.#..#.#@.#.#######...<.###
+##########...........#.....#.....###
+###......#.#..#.#..#.#..#.?#.?...###
+###.???..#...........#.....#....?###
+###.?..?.######......###############
+###......######......#..........####
+###############......#.########.####
+###############......#?######...####
+###############...?..#.#############
+###############......#.####???....##
+###########################.......##
+###########################...?...##
+###########################.......##
+####################################
+####################################
+JOGADOR andar=92 nome=19j nivel=34 vida=185 turnos=90 mortos=2 dado=883 tomado=560 mortes=12 itens=0 ouro=427 seg=0
+EVENTO andar 93 (19k): foi ao povoado Camulodun
+JOGADOR andar=93 nome=19k nivel=34 vida=185 turnos=1 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=427 seg=0
+EVENTO andar 0 (Camulodun): comprou ração de suprimento por 150
+EVENTO andar 0 (Camulodun): comeu ração de suprimento
+EVENTO andar 0 (Camulodun): CUMPRIU missão de Captain Cathal
+EVENTO andar 0 (Camulodun): voltou do povoado
+JOGADOR andar=0 nome=Camulodun nivel=34 vida=185 turnos=40 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=277 seg=0
+EVENTO andar 93 (19k): voltou para um andar já visitado
+EVENTO andar 93 (19k): MORREU (nível 34, perto de monge anão, fazendo luta com monge anão, Monk CustomMob Log Thievery Aim ComboStrikeTracker chão:6)
+EVENTO andar 93 (19k): MORREU (nível 34, perto de monge anão, fazendo luta com monge anão, Monk CustomMob Log Thievery Aim ComboStrikeTracker chão:6)
+EVENTO andar 93 (19k): MORREU (nível 34, perto de monge anão, fazendo luta com monge anão, Monk CustomMob Log Thievery Aim ComboStrikeTracker chão:6)
+EVENTO andar 93 (19k): MORREU (nível 34, perto de monge anão, fazendo luta com monge anão, Monk FrostMonk CustomMob FrostElemental Log Thievery Aim chão:6)
+EVENTO andar 93 (19k): MORREU (nível 34, perto de monge anão, fazendo luta com monge anão, Monk FrostMonk CustomMob FrostElemental Log Thievery Aim ComboStrikeTracker Chill chão:6)
+EVENTO andar 93 (19k): MORREU (nível 34, perto de monge anão, fazendo luta com monge anão, Monk FrostMonk CustomMob FrostElemental Log Thievery Aim chão:6)
+EVENTO andar 93 (19k): MORREU (nível 34, perto de monge anão, fazendo luta com monge anão, Monk FrostMonk CustomMob CustomMob FrostElemental Log Thievery Aim chão:6)
+EVENTO andar 93 (19k): MORREU (nível 35, perto de Monge Gélido, fazendo luta com Monge Gélido, Monk FrostMonk CustomMob CustomMob FrostElemental Log Thievery Aim ComboStrikeTracker Chill chão:6)
+EVENTO andar 93 (19k): MORREU (nível 35, perto de Monge Gélido, fazendo luta com Monge Gélido, Monk FrostMonk CustomMob CustomMob FrostElemental Log Thievery Aim ComboStrikeTracker chão:6)
+EVENTO andar 93 (19k): MORREU (nível 35, perto de Monge Gélido, fazendo luta com Monge Gélido, Monk FrostMonk CustomMob CustomMob FrostElemental Log Thievery Aim ComboStrikeTracker Chill chão:6)
+EVENTO andar 93 (19k): MORREU (nível 35, perto de Monge Gélido, fazendo luta com Monge Gélido, Monk FrostMonk CustomMob CustomMob FrostElemental Log Thievery Aim ComboStrikeTracker Chill chão:6)
+EVENTO andar 93 (19k): MORREU (nível 35, perto de Monge Gélido, fazendo luta com Monge Gélido, Monk FrostMonk CustomMob CustomMob FrostElemental Log Thievery Aim Chill ComboStrikeTracker chão:6)
+EVENTO andar 93 (19k): PULOU O ANDAR (morreu 12 vezes aqui (último: Monge Gélido)): vai para o próximo
+MAPA andar 93 (38x45) herói em 208
+######################################
+######################################
+######################################
+######################################
+#######.....#......###################
+#######..<..######@###################
+#######.....#####....#################
+#######.....#####..#.#################
+#######.....#####....#################
+######################################
+###########.########.##.##############
+##########....#........###############
+##..?...##....#........###############
+##..?...#.....##.#####################
+##..?...##.......#.....###############
+##..?...##....#........###############
+##..?...##....#..##.##################
+##..?...###.###..#..#..###############
+##..?...##....#..#.....###############
+##..?...##....#..#..#..###############
+##########.###########################
+##########.....#....#..###############
+##########........#....###############
+##########.....#..#.#...#.############
+############.############.############
+#########################....#########
+############.....#####################
+############.....###########.......###
+############.....###########.#...#.###
+######################.....#.......###
+###############..####......#.......###
+################.####......#.#...#.###
+################.####......#.......###
+################.####......###########
+################.####......###...???##
+################.#############....??##
+################....#############.####
+###################.#......#......####
+#####################......###########
+#####################......###########
+#####################....>.###########
+#####################......###########
+#####################......###########
+######################################
+######################################
+JOGADOR andar=93 nome=19k nivel=35 vida=190 turnos=59 mortos=1 dado=359 tomado=576 mortes=12 itens=0 ouro=277 seg=0
+EVENTO andar 94 (19l): MORREU (nível 35, perto de golem, fazendo luta com golem, Golem Log Thievery Aim ComboStrikeTracker chão:9)
+EVENTO andar 94 (19l): MORREU (nível 35, perto de golem, fazendo luta com golem, Monk Golem Log Thievery Aim ComboStrikeTracker chão:9)
+EVENTO andar 94 (19l): MORREU (nível 35, perto de monge anão, fazendo luta com monge anão, Monk Golem Log Thievery Aim ComboStrikeTracker chão:9)
+EVENTO andar 94 (19l): MORREU (nível 35, perto de monge anão, fazendo luta com monge anão, Monk Golem Log Thievery Aim ComboStrikeTracker chão:9)
+EVENTO andar 94 (19l): MORREU (nível 35, perto de monge anão, fazendo luta com monge anão, Monk Golem Log Thievery Aim ComboStrikeTracker chão:9)
+EVENTO andar 94 (19l): MORREU (nível 35, perto de monge anão, fazendo luta com monge anão, Monk Golem Log Thievery Aim ComboStrikeTracker chão:9)
+EVENTO andar 94 (19l): MORREU (nível 35, perto de monge anão, fazendo luta com monge anão, Monk Golem Log Thievery Aim ComboStrikeTracker chão:9)
+EVENTO andar 94 (19l): MORREU (nível 35, perto de golem, fazendo luta com golem, Golem Log Thievery Aim ComboStrikeTracker chão:9)
+EVENTO andar 94 (19l): MORREU (nível 35, perto de golem, fazendo luta com golem, Golem Log Thievery Aim ComboStrikeTracker chão:9)
+EVENTO andar 94 (19l): MORREU (nível 35, perto de elemental de gelo, fazendo luta com elemental de gelo, FrostElemental Log Thievery Aim ComboStrikeTracker Chill chão:9)
+EVENTO andar 94 (19l): MORREU (nível 35, perto de elemental de gelo, fazendo luta com elemental de gelo, FrostElemental Log Thievery Aim ComboStrikeTracker Chill chão:9)
+EVENTO andar 94 (19l): MORREU (nível 35, perto de monge anão, fazendo luta com monge anão, Plate Monk Log Thievery Aim chão:1)
+EVENTO andar 94 (19l): PULOU O ANDAR (morreu 12 vezes aqui (último: monge anão)): vai para o próximo
+MAPA andar 94 (32x32) herói em 370
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+######...................#######
+######............@......#######
+######.....#######.......#######
+######.....#.....#.......#######
+######.....#.....#.......#######
+######.....#######.......#######
+######...................#######
+######...................#######
+######...................#######
+##############...###############
+##############Z<.###############
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+JOGADOR andar=94 nome=19l nivel=35 vida=190 turnos=83 mortos=3 dado=758 tomado=567 mortes=12 itens=0 ouro=277 seg=0
+EVENTO andar 95 (19m): MORREU (nível 35, perto de Guarda de Pukhraj, fazendo luta com Guarda de Pukhraj, CustomMob Log Thievery Aim ComboStrikeTracker chão:14)
+EVENTO andar 95 (19m): MORREU (nível 35, perto de Guarda de Pukhraj, fazendo luta com Guarda de Pukhraj, CustomMob Log Thievery Aim ComboStrikeTracker chão:14)
+EVENTO andar 95 (19m): MORREU (nível 35, perto de Guarda de Pukhraj, fazendo luta com Guarda de Pukhraj, CustomMob Log Thievery Aim ComboStrikeTracker chão:14)
+EVENTO andar 95 (19m): MORREU (nível 35, perto de Guarda de Pukhraj, fazendo luta com Guarda de Pukhraj, CustomMob Log Thievery Aim ComboStrikeTracker chão:14)
+EVENTO andar 95 (19m): MORREU (nível 35, perto de elemental de gelo, fazendo luta com elemental de gelo, FrostElemental Log Thievery Aim ComboStrikeTracker Chill chão:14)
+EVENTO andar 95 (19m): MORREU (nível 35, perto de elemental de gelo, fazendo luta com elemental de gelo, FrostElemental Log Thievery Aim ComboStrikeTracker Chill chão:14)
+EVENTO andar 95 (19m): comeu ração
+EVENTO andar 95 (19m): jogou poção de gás paralítico em monge anão
+EVENTO andar 95 (19m): MORREU (nível 35, perto de monge anão, fazendo luta com monge anão, Monk Log Thievery Aim ComboStrikeTracker chão:14)
+EVENTO andar 95 (19m): MORREU (nível 35, perto de monge anão, fazendo luta com monge anão, Monk Log Thievery Aim ComboStrikeTracker chão:14)
+EVENTO andar 95 (19m): MORREU (nível 35, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Monk Log Thievery Aim ComboStrikeTracker Chill chão:14)
+EVENTO andar 95 (19m): MORREU (nível 35, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Monk Log Thievery Aim ComboStrikeTracker chão:14)
+EVENTO andar 95 (19m): MORREU (nível 35, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Monk Log Thievery Aim ComboStrikeTracker chão:14)
+EVENTO andar 95 (19m): MORREU (nível 35, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Monk Log Thievery Aim ComboStrikeTracker chão:14)
+EVENTO andar 95 (19m): PULOU O ANDAR (morreu 12 vezes aqui (último: Monge Gélido)): vai para o próximo
+MAPA andar 95 (31x48) herói em 633
+###############################
+###############################
+###########.....###############
+###########.....###############
+###########...>.###############
+###########.....###############
+###.......#.....######.......##
+######################......?##
+##......###...#.######...#...##
+##......#.#...#.######.......##
+##?.....#.#...#......#.......##
+##......#######################
+#########.....##.......########
+##......#.....##.......########
+##......#.....##.......########
+##......#..#..##...#...########
+##......#.....##.......########
+##.<....#.....##.......########
+##......#######################
+##......#####.#####.###########
+############.@..#...#...#######
+#####.######....#.......#######
+###...#######.###...#...#######
+###.#.######....#####.#########
+###...######....#..#....#######
+####.#######....#..#....#######
+####.#########.##..##.#########
+####.#######....#..#....#######
+####.#######..........#.#######
+####.#######....#..#..#.#######
+####.#######....#..#..#.#######
+####..########.################
+#####.#########################
+#####....#.....################
+########.#.####################
+########...####################
+########.######################
+########.######################
+########.######################
+########...####################
+###############################
+######....?..##################
+######.......##################
+######.......##################
+######.......##################
+#######.....###################
+###############################
+###############################
+JOGADOR andar=95 nome=19m nivel=35 vida=190 turnos=178 mortos=2 dado=733 tomado=579 mortes=12 itens=3 ouro=277 seg=0
+EVENTO andar 96 (19n): MORREU (nível 35, perto de monge anão, fazendo luta com monge anão, Monk CustomMob Log Thievery Aim chão:6)
+EVENTO andar 96 (19n): MORREU (nível 35, perto de monge anão, fazendo luta com monge anão, Monk CustomMob Log Thievery Aim ComboStrikeTracker chão:6)
+EVENTO andar 96 (19n): MORREU (nível 35, perto de monge anão, fazendo luta com monge anão, Monk CustomMob Log Thievery Aim ComboStrikeTracker chão:6)
+EVENTO andar 96 (19n): MORREU (nível 35, perto de monge anão, fazendo luta com monge anão, Monk CustomMob Log Thievery Aim ComboStrikeTracker chão:6)
+EVENTO andar 96 (19n): MORREU (nível 35, perto de Anão Ancião, fazendo luta com Anão Ancião, CustomMob Log Thievery Aim ComboStrikeTracker chão:6)
+EVENTO andar 96 (19n): MORREU (nível 35, perto de Anão Ancião, fazendo luta com Anão Ancião, CustomMob Log Thievery Aim ComboStrikeTracker chão:6)
+EVENTO andar 96 (19n): MORREU (nível 35, perto de ghoul anão, fazendo luta com ghoul anão, CustomMob Ghoul Ghoul Log Thievery Aim ComboStrikeTracker chão:6)
+EVENTO andar 96 (19n): MORREU (nível 35, perto de Anão Ancião, fazendo luta com Anão Ancião, CustomMob CustomMob Ghoul Log Thievery Aim ComboStrikeTracker chão:6)
+EVENTO andar 96 (19n): MORREU (nível 35, perto de Anão Ancião, fazendo luta com ghoul anão, CustomMob CustomMob Ghoul Log Thievery Aim ComboStrikeTracker chão:6)
+EVENTO andar 96 (19n): MORREU (nível 35, perto de Anão Ancião, fazendo luta com Anão Ancião, CustomMob CustomMob Ghoul Log Thievery Aim ComboStrikeTracker chão:6)
+EVENTO andar 96 (19n): MORREU (nível 35, perto de Anão Ancião, fazendo luta com Anão Ancião, CustomMob CustomMob Ghoul Log Thievery Aim ComboStrikeTracker chão:6)
+EVENTO andar 96 (19n): MORREU (nível 35, perto de Anão Ancião, fazendo luta com Anão Ancião, CustomMob CustomMob Ghoul Log Thievery Aim ComboStrikeTracker chão:6)
+EVENTO andar 96 (19n): PULOU O ANDAR (morreu 12 vezes aqui (último: Anão Ancião)): vai para o próximo
+MAPA andar 96 (35x36) herói em 705
+###################################
+###################################
+###############.....###############
+###############.....###############
+###############...<.###############
+###############.....###############
+###############.....###############
+###############.....###############
+###################################
+############....###.###############
+############.#.####...#......######
+###########....#####......#..######
+###########.########..#...#..######
+########....#.....##.######..######
+########.####.....##......#..######
+########.####.....##...#..#..######
+###....#.####.....##...#..#..######
+###....######.....#######.#########
+###################################
+####.#.....#####..........#??????##
+###..@.....##########.#.###?....?##
+######.#############....###?....?##
+##.....#############.##...#.....?##
+##.....#############.######?....?##
+##.....#############.######.....?##
+##............#......######.?????##
+##............#####################
+##............#########.....#######
+########......#...???##.....#######
+########.>....#.?????##.....#######
+########......#.?????##.....#######
+###############...???##.....#######
+###############...???##############
+###############...???##############
+###################################
+###################################
+JOGADOR andar=96 nome=19n nivel=35 vida=190 turnos=90 mortos=2 dado=660 tomado=572 mortes=12 itens=0 ouro=693 seg=0
+EVENTO andar 97 (19o): MORREU (nível 35, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Log Thievery Aim Chill ComboStrikeTracker chão:6)
+EVENTO andar 97 (19o): MORREU (nível 35, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Log Thievery Aim ComboStrikeTracker Chill chão:6)
+EVENTO andar 97 (19o): MORREU (nível 35, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Log Thievery Aim ComboStrikeTracker Chill chão:6)
+EVENTO andar 97 (19o): MORREU (nível 35, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Log Thievery Aim ComboStrikeTracker Chill chão:6)
+EVENTO andar 97 (19o): MORREU (nível 35, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Log Thievery Aim ComboStrikeTracker Chill chão:6)
+EVENTO andar 97 (19o): comeu ração
+EVENTO andar 97 (19o): melhorou armadura de couro para +11
+EVENTO andar 97 (19o): MORREU (nível 35, perto de Tauro, fazendo luta com Tauro, CustomMob Log Thievery Aim PhysicalEmpower chão:6)
+EVENTO andar 97 (19o): MORREU (nível 35, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul CustomMob Ghoul Log Thievery Aim ComboStrikeTracker chão:6)
+EVENTO andar 97 (19o): MORREU (nível 35, perto de ghoul anão, fazendo luta com Tauro, Ghoul CustomMob Ghoul Log Thievery Aim ComboStrikeTracker chão:6)
+EVENTO andar 97 (19o): MORREU (nível 35, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul CustomMob Ghoul Ghoul Log Thievery Aim ComboStrikeTracker chão:6)
+EVENTO andar 97 (19o): MORREU (nível 35, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul CustomMob Ghoul Ghoul Log Thievery Aim ComboStrikeTracker chão:6)
+EVENTO andar 97 (19o): MORREU (nível 35, perto de Tauro, fazendo luta com Tauro, Ghoul Ghoul CustomMob Ghoul Ghoul Log Thievery Aim ComboStrikeTracker chão:6)
+EVENTO andar 97 (19o): MORREU (nível 36, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul Ghoul Log Thievery Aim ComboStrikeTracker chão:6)
+EVENTO andar 97 (19o): PULOU O ANDAR (morreu 12 vezes aqui (último: ghoul anão)): vai para o próximo
+MAPA andar 97 (39x36) herói em 746
+#######################################
+#######################################
+################...............########
+################...............########
+################...............########
+################...?.???????...########
+################...?????????...########
+################...?????????...########
+################...????????....########
+################....???????....########
+################....???????....########
+################....???????....#.....##
+#####......#.###....????????...#.....##
+#####......#.###...?....????...#.....##
+#####......#...#...............#.....##
+#####..#...#####...............########
+#####......#####...............#.....##
+#####......#####################.....##
+#####......#####...#.......#####.....##
+#####@##########...#.......#####.....##
+#####....#######.#.#.......#####.....##
+########.#.....#...#....<..#####.....##
+########.#.#.#.#...#.......############
+########.#.....########################
+########.#.#.#.#......?..??############
+########.#.....#?.#.???.???############
+########.##.####?...???.???############
+########....###########################
+########???.#...........###############
+########???.............###############
+########????#...........###############
+#############...>.#####################
+#############.....#####################
+#############.....#####################
+#######################################
+#######################################
+JOGADOR andar=97 nome=19o nivel=36 vida=195 turnos=100 mortos=2 dado=721 tomado=578 mortes=12 itens=2 ouro=1007 seg=0
+EVENTO andar 98 (19p): bebeu Poção de Cura com 51/195 contra Anão Ancião
+EVENTO andar 98 (19p): MORREU (nível 36, perto de Anão Ancião, fazendo luta com Anão Ancião, CustomMob CustomMob Log Thievery Aim Healing ComboStrikeTracker chão:2)
+EVENTO andar 98 (19p): MORREU (nível 36, perto de Anão Ancião, fazendo luta com Anão Ancião, CustomMob CustomMob Log Thievery Aim ComboStrikeTracker chão:2)
+EVENTO andar 98 (19p): MORREU (nível 36, perto de Anão Ancião, fazendo luta com Anão Ancião, CustomMob CustomMob Log Thievery Aim ComboStrikeTracker chão:2)
+EVENTO andar 98 (19p): MORREU (nível 36, perto de Anão Ancião, fazendo luta com Anão Ancião, CustomMob CustomMob Log Thievery Aim ComboStrikeTracker chão:2)
+EVENTO andar 98 (19p): MORREU (nível 36, perto de Anão Ancião, fazendo luta com Anão Ancião, CustomMob CustomMob Log Thievery Aim ComboStrikeTracker chão:2)
+EVENTO andar 98 (19p): MORREU (nível 36, perto de Tauro, fazendo luta com Tauro, Monk CustomMob FrostMonk Log Thievery Aim ComboStrikeTracker chão:2)
+EVENTO andar 98 (19p): MORREU (nível 36, perto de monge anão, fazendo luta com monge anão, Monk Warlock CustomMob FrostMonk Log Thievery Aim ComboStrikeTracker chão:2)
+EVENTO andar 98 (19p): MORREU (nível 36, perto de monge anão, fazendo luta com monge anão, Monk CustomMob Warlock CustomMob FrostMonk CustomMob Log Thievery Aim ComboStrikeTracker chão:2)
+EVENTO andar 98 (19p): MORREU (nível 36, perto de monge anão, fazendo luta com monge anão, Ghoul Monk CustomMob Warlock CustomMob FrostMonk Ghoul CustomMob Log Thievery Aim ComboStrikeTracker chão:2)
+EVENTO andar 98 (19p): MORREU (nível 36, perto de monge anão, fazendo luta com monge anão, Ghoul Monk CustomMob Warlock CustomMob FrostMonk Ghoul CustomMob Log Thievery Aim ComboStrikeTracker chão:2)
+EVENTO andar 98 (19p): MORREU (nível 36, perto de monge anão, fazendo luta com monge anão, Ghoul Monk CustomMob Warlock CustomMob FrostMonk Ghoul CustomMob Log Thievery Aim ComboStrikeTracker chão:2)
+EVENTO andar 98 (19p): MORREU (nível 36, perto de ghoul anão, fazendo luta com monge anão, Ghoul CustomMob Warlock CustomMob FrostMonk Ghoul CustomMob Log Thievery Aim ComboStrikeTracker chão:2)
+EVENTO andar 98 (19p): PULOU O ANDAR (morreu 12 vezes aqui (último: ghoul anão)): vai para o próximo
+MAPA andar 98 (32x42) herói em 1132
+################################
+################################
+#################.#.?..?########
+#################.#.?...########
+#################.#.....########
+#################.#.....########
+####?????#######################
+####?????#............##########
+####????.#..>.........##########
+####????.#............##########
+####??...#............##########
+######.#.#######......##########
+######.#.???####################
+######.#.???####.###############
+######...???##...#..##....######
+######.#....#.......##....######
+######.#######.###..##..#.######
+####...#######...#..##....######
+##############...#...#....######
+###....#########.###############
+###....#######.......#.#########
+###....#######......##.#########
+###....#....#..####.##.#########
+###....#....##########.#########
+###....#....######..##.....#####
+####...#################.#######
+################......#..#....##
+################.#..#.#..#....##
+################.....?#..#....##
+################.....?##.#.<..##
+################.#..#.##.#....##
+################......##.#....##
+########################.#######
+#######........#.........#######
+#######........#.###############
+#######.....@..#################
+#######...#....#################
+#######........#################
+#######........#################
+#######........#################
+################################
+################################
+JOGADOR andar=98 nome=19p nivel=36 vida=195 turnos=100 mortos=2 dado=423 tomado=738 mortes=12 itens=2 ouro=1007 seg=0
+EVENTO andar 99 (19q): MORREU (nível 36, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul FrostMonk Log Thievery Aim Chill chão:9)
+EVENTO andar 99 (19q): MORREU (nível 36, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul CustomMob FrostMonk Ghoul Log Thievery Aim ComboStrikeTracker chão:9)
+EVENTO andar 99 (19q): MORREU (nível 36, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul CustomMob FrostMonk Ghoul Log Thievery Aim ComboStrikeTracker chão:9)
+EVENTO andar 99 (19q): MORREU (nível 36, perto de Anão Ancião, fazendo luta com Anão Ancião, CustomMob FrostMonk Ghoul Log Thievery Aim ComboStrikeTracker chão:9)
+EVENTO andar 99 (19q): MORREU (nível 36, perto de Anão Ancião, fazendo luta com Anão Ancião, Ghoul CustomMob FrostMonk Ghoul Log Thievery Aim ComboStrikeTracker Chill chão:9)
+EVENTO andar 99 (19q): MORREU (nível 36, perto de Anão Ancião, fazendo luta com Anão Ancião, Ghoul CustomMob FrostMonk Ghoul Log Thievery Aim ComboStrikeTracker chão:9)
+EVENTO andar 99 (19q): MORREU (nível 36, perto de Anão Ancião, fazendo luta com Anão Ancião, Ghoul CustomMob FrostMonk Ghoul Log Thievery Aim ComboStrikeTracker chão:9)
+EVENTO andar 99 (19q): MORREU (nível 36, perto de Anão Ancião, fazendo luta com Anão Ancião, Ghoul CustomMob FrostMonk Ghoul Log Thievery Aim ComboStrikeTracker Chill chão:9)
+EVENTO andar 99 (19q): MORREU (nível 36, perto de Monge Gélido, fazendo luta com Anão Ancião, Ghoul FrostMonk Ghoul Log Thievery Aim ComboStrikeTracker Chill chão:9)
+EVENTO andar 99 (19q): MORREU (nível 36, perto de Monge Gélido, fazendo luta com Monge Gélido, Ghoul FrostMonk Ghoul Log Thievery Aim ComboStrikeTracker Chill chão:9)
+EVENTO andar 99 (19q): MORREU (nível 36, perto de Monge Gélido, fazendo luta com Monge Gélido, Ghoul FrostMonk Ghoul Log Thievery Aim ComboStrikeTracker chão:9)
+EVENTO andar 99 (19q): MORREU (nível 36, perto de Monge Gélido, fazendo luta com Monge Gélido, Ghoul FrostMonk Ghoul Log Thievery Aim ComboStrikeTracker Chill chão:9)
+EVENTO andar 99 (19q): PULOU O ANDAR (morreu 12 vezes aqui (último: Monge Gélido)): vai para o próximo
+MAPA andar 99 (36x38) herói em 805
+####################################
+####################################
+######################??#??#########
+######################?...?#########
+#######################...##########
+######################?...?#########
+######################??#.?#########
+#############....#####???....#######
+#############????###########.#######
+#############????###########.#######
+#############????#####.........#####
+##..........#????#...#.#############
+##.#.#..#.#.#????#...#.######....###
+##..........#????#...#.######....###
+##.#.#..#.#.#################.>.?###
+##...............................###
+##.#.#..#.#...#.#..#.#..#.#......###
+##..........................########
+##.#.#..#.#.................#...####
+##..........................#.#.####
+#############.#.#..#.#..#.#.#...####
+#############...............########
+#########...#@#.#..#.#..#.#.########
+#########.#.#...............########
+#########.###...............########
+#########.###...............########
+#############.#.#.?#.#..#.#.########
+####......###...............########
+####....<.##########################
+####......#....#.....#........######
+##############.#.#####.#....#.######
+##############...#####........######
+######################...##...######
+######################........######
+######################.#....#.######
+######################........######
+####################################
+####################################
+JOGADOR andar=99 nome=19q nivel=36 vida=195 turnos=66 mortos=1 dado=430 tomado=582 mortes=12 itens=0 ouro=1007 seg=0
+EVENTO andar 100 (19r): MORREU (nível 36, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Log Thievery Aim Chill chão:9)
+EVENTO andar 100 (19r): MORREU (nível 36, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Log Thievery Aim ComboStrikeTracker Chill chão:9)
+EVENTO andar 100 (19r): MORREU (nível 36, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Log Thievery Aim ComboStrikeTracker Chill chão:9)
+EVENTO andar 100 (19r): MORREU (nível 36, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Log Thievery Aim ComboStrikeTracker chão:9)
+EVENTO andar 100 (19r): comeu ração
+EVENTO andar 100 (19r): MORREU (nível 36, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul Log Thievery Aim ComboStrikeTracker chão:9)
+EVENTO andar 100 (19r): MORREU (nível 36, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul Log Thievery Aim ComboStrikeTracker chão:9)
+EVENTO andar 100 (19r): MORREU (nível 36, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Log Thievery Aim Chill chão:9)
+EVENTO andar 100 (19r): MORREU (nível 36, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Log Thievery Aim ComboStrikeTracker Chill chão:9)
+EVENTO andar 100 (19r): MORREU (nível 36, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Log Thievery Aim ComboStrikeTracker chão:9)
+EVENTO andar 100 (19r): MORREU (nível 36, perto de anão bruxo, fazendo luta com anão bruxo, Warlock Log Thievery Aim ComboStrikeTracker chão:1)
+EVENTO andar 100 (19r): MORREU (nível 36, perto de monge anão, fazendo luta com monge anão, Monk Log Thievery Aim chão:1)
+EVENTO andar 100 (19r): MORREU (nível 36, perto de monge anão, fazendo luta com monge anão, Monk Log Thievery Aim ComboStrikeTracker chão:1)
+EVENTO andar 100 (19r): PULOU O ANDAR (morreu 12 vezes aqui (último: monge anão)): vai para o próximo
+MAPA andar 100 (32x32) herói em 391
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+######.#########################
+###.......######################
+###.......###....###############
+###.......###....###############
+#######.#####.........##########
+#######@#####....####.##########
+#######....##....##......#######
+#######....####.###......#######
+#######....####.###......#######
+#######....##....##......#######
+#######....##....##......#######
+#######.#........####..#########
+#######.#####....####..#########
+#####.....###########..#########
+#####.....###########..#########
+#####.....########Z......#######
+##################....<..#######
+##################.......#######
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+JOGADOR andar=100 nome=19r nivel=36 vida=195 turnos=182 mortos=5 dado=990 tomado=593 mortes=12 itens=0 ouro=1667 seg=0
+JOGADOR resultado=concluida (fim do trecho)
+JOGADOR andar=101 nome=19s nivel=36 vida=195 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1667 seg=0
+JOGADOR fim (fim do trecho) DUELIST andar=101 nivel=36 mortes=335 primeira_morte_andar=71 faltou_comida=3 missoes=5/8 gastou=925 vendeu=100 runa=0 desmontou=0 forjou=0 poderes={} alquimia={} sem_tempo={luta com aranha da caverna=11; pegar item=6; explorar=1; luta com Matriarca das Teias=166; explorar o povoado=1; descer=95; luta com Morcego Vampiro=37; luta com Garimpeiro=5} portas=3 sementes=2 erros_do_robo=0 minutos=0 build=florete +11 | armadura de couro +11
+AVISO erros registrados no teste: 39
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:2004 depth:0 trace:
+app//org.json.JSONObject.put(JSONObject.java:1292)
+app//com.watabou.utils.Bundle.put(Bundle.java:480)
+app//com.qsr.customspd.levels.Level.storeInBundle(Level.java:507)
+app//com.watabou.utils.Bundle.put(Bundle.java:374)
+app//com.qsr.customspd.Dungeon.saveLevel(Dungeon.java:649)
+app//com.qsr.customspd.Dungeon.saveAll(Dungeon.java:660)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:501)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:2004 depth:0 trace:
+java.base@17.0.21.1/java.io.BufferedWriter.ensureOpen(BufferedWriter.java:106)
+java.base@17.0.21.1/java.io.BufferedWriter.flushBuffer(BufferedWriter.java:117)
+java.base@17.0.21.1/java.io.BufferedWriter.write(BufferedWriter.java:233)
+java.base@17.0.21.1/java.io.Writer.write(Writer.java:249)
+app//com.watabou.utils.Bundle.write(Bundle.java:575)
+app//com.watabou.utils.Bundle.write(Bundle.java:565)
+app//com.watabou.utils.FileUtils.bundleToStream(FileUtils.java:217)
+app//com.watabou.utils.FileUtils.bundleToFile(FileUtils.java:203)
+app//com.qsr.customspd.Dungeon.saveLevel(Dungeon.java:651)
+app//com.qsr.customspd.Dungeon.saveAll(Dungeon.java:660)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:501)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:2004 depth:0 trace:
+java.base@17.0.21.1/java.lang.Integer.toString(Integer.java:1196)
+app//org.json.JSONObject.numberToString(JSONObject.java:843)
+app//org.json.JSONObject.writeValue(JSONObject.java:1843)
+app//org.json.JSONArray.write(JSONArray.java:1194)
+app//org.json.JSONObject.writeValue(JSONObject.java:1862)
+app//org.json.JSONObject.write(JSONObject.java:1930)
+app//org.json.JSONObject.writeValue(JSONObject.java:1860)
+app//org.json.JSONObject.write(JSONObject.java:1913)
+app//org.json.JSONObject.toString(JSONObject.java:1684)
+app//org.json.JSONObject.toString(JSONObject.java:1661)
+app//com.watabou.utils.Bundle.write(Bundle.java:575)
+app//com.watabou.utils.Bundle.write(Bundle.java:565)
+app//com.watabou.utils.FileUtils.bundleToStream(FileUtils.java:217)
+app//com.watabou.utils.FileUtils.bundleToFile(FileUtils.java:203)
+app//com.qsr.customspd.Dungeon.saveLevel(Dungeon.java:651)
+app//com.qsr.customspd.Dungeon.saveAll(Dungeon.java:660)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:501)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:2004 depth:14 trace:
+app//com.qsr.customspd.actors.blobs.Blob.storeInBundle(Blob.java:66)
+app//com.watabou.utils.Bundle.put(Bundle.java:474)
+app//com.qsr.customspd.levels.Level.storeInBundle(Level.java:508)
+app//com.qsr.customspd.levels.RegularLevel.storeInBundle(RegularLevel.java:894)
+app//com.watabou.utils.Bundle.put(Bundle.java:374)
+app//com.qsr.customspd.Dungeon.saveLevel(Dungeon.java:649)
+app//com.qsr.customspd.Dungeon.saveAll(Dungeon.java:660)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:501)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:2004 depth:14 trace:
+app//org.json.JSONArray.getBoolean(JSONArray.java:218)
+app//com.watabou.utils.Bundle.getBooleanArray(Bundle.java:233)
+app//com.qsr.customspd.levels.Level.restoreFromBundle(Level.java:410)
+app//com.qsr.customspd.levels.RegularLevel.restoreFromBundle(RegularLevel.java:901)
+app//com.watabou.utils.Bundle.get(Bundle.java:158)
+app//com.watabou.utils.Bundle.get(Bundle.java:167)
+app//com.qsr.customspd.Dungeon.loadLevel(Dungeon.java:793)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:506)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:2004 depth:14 trace:
+java.base@17.0.21.1/java.lang.ClassLoader.defineClass1(Native Method)
+java.base@17.0.21.1/java.lang.ClassLoader.defineClass(ClassLoader.java:1017)
+java.base@17.0.21.1/java.security.SecureClassLoader.defineClass(SecureClassLoader.java:150)
+java.base@17.0.21.1/jdk.internal.loader.BuiltinClassLoader.defineClass(BuiltinClassLoader.java:862)
+java.base@17.0.21.1/jdk.internal.loader.BuiltinClassLoader.findClassOnClassPathOrNull(BuiltinClassLoader.java:760)
+java.base@17.0.21.1/jdk.internal.loader.BuiltinClassLoader.loadClassOrNull(BuiltinClassLoader.java:681)
+java.base@17.0.21.1/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:639)
+java.base@17.0.21.1/jdk.internal.loader.ClassLoaders$AppClassLoader.loadClass(ClassLoaders.java:188)
+java.base@17.0.21.1/java.lang.ClassLoader.loadClass(ClassLoader.java:525)
+app//com.qsr.customspd.james.boss.Bosses.levelFor(Bosses.java:282)
+app//com.qsr.customspd.Dungeon.newLevel(Dungeon.java:370)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:508)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:2004 depth:14 trace:
+java.base@17.0.21.1/java.lang.Class.getDeclaredConstructors0(Native Method)
+java.base@17.0.21.1/java.lang.Class.privateGetDeclaredConstructors(Class.java:3375)
+java.base@17.0.21.1/java.lang.Class.getConstructor0(Class.java:3580)
+java.base@17.0.21.1/java.lang.Class.newInstance(Class.java:628)
+app//com.badlogic.gdx.utils.reflect.ClassReflection.newInstance(ClassReflection.java:93)
+app//com.watabou.utils.Reflection.newInstance(Reflection.java:40)
+app//com.qsr.customspd.items.Generator.random(Generator.java:633)
+app//com.qsr.customspd.levels.rooms.special.LaboratoryRoom.prize(LaboratoryRoom.java:128)
+app//com.qsr.customspd.levels.rooms.special.LaboratoryRoom.paint(LaboratoryRoom.java:82)
+app//com.qsr.customspd.levels.painters.RegularPainter.paint(RegularPainter.java:126)
+app//com.qsr.customspd.levels.RegularLevel.build(RegularLevel.java:119)
+app//com.qsr.customspd.levels.Level.create(Level.java:312)
+app//com.qsr.customspd.Dungeon.newLevel(Dungeon.java:379)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:508)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:2004 depth:14 trace:
+java.base@17.0.21.1/java.lang.ClassLoader.defineClass1(Native Method)
+java.base@17.0.21.1/java.lang.ClassLoader.defineClass(ClassLoader.java:1017)
+java.base@17.0.21.1/java.security.SecureClassLoader.defineClass(SecureClassLoader.java:150)
+java.base@17.0.21.1/jdk.internal.loader.BuiltinClassLoader.defineClass(BuiltinClassLoader.java:862)
+java.base@17.0.21.1/jdk.internal.loader.BuiltinClassLoader.findClassOnClassPathOrNull(BuiltinClassLoader.java:760)
+java.base@17.0.21.1/jdk.internal.loader.BuiltinClassLoader.loadClassOrNull(BuiltinClassLoader.java:681)
+java.base@17.0.21.1/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:639)
+java.base@17.0.21.1/jdk.internal.loader.ClassLoaders$AppClassLoader.loadClass(ClassLoaders.java:188)
+java.base@17.0.21.1/java.lang.ClassLoader.loadClass(ClassLoader.java:525)
+app//com.qsr.customspd.levels.rooms.special.TreasuryRoom.paint(TreasuryRoom.java:52)
+app//com.qsr.customspd.levels.painters.RegularPainter.paint(RegularPainter.java:126)
+app//com.qsr.customspd.levels.RegularLevel.build(RegularLevel.java:119)
+app//com.qsr.customspd.levels.Level.create(Level.java:312)
+app//com.qsr.customspd.Dungeon.newLevel(Dungeon.java:379)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:508)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:2004 depth:0 trace:
+java.base@17.0.21.1/java.util.Arrays.fill(Arrays.java:3181)
+app//com.watabou.utils.PathFinder.setMapSize(PathFinder.java:62)
+app//com.qsr.customspd.Dungeon.switchLevel(Dungeon.java:459)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:511)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:2004 depth:14 trace:
+java.base@17.0.21.1/java.security.CodeSource.<init>(CodeSource.java:98)
+java.base@17.0.21.1/java.lang.ClassLoader.<init>(ClassLoader.java:315)
+java.base@17.0.21.1/java.lang.ClassLoader.<init>(ClassLoader.java:461)
+java.base@17.0.21.1/jdk.internal.reflect.DelegatingClassLoader.<init>(ClassDefiner.java:75)
+java.base@17.0.21.1/jdk.internal.reflect.ClassDefiner$1.run(ClassDefiner.java:63)
+java.base@17.0.21.1/jdk.internal.reflect.ClassDefiner$1.run(ClassDefiner.java:61)
+java.base@17.0.21.1/java.security.AccessController.executePrivileged(AccessController.java:776)
+java.base@17.0.21.1/java.security.AccessController.doPrivileged(AccessController.java:318)
+java.base@17.0.21.1/jdk.internal.reflect.ClassDefiner.defineClass(ClassDefiner.java:60)
+java.base@17.0.21.1/jdk.internal.reflect.MethodAccessorGenerator$1.run(MethodAccessorGenerator.java:401)
+java.base@17.0.21.1/jdk.internal.reflect.MethodAccessorGenerator$1.run(MethodAccessorGenerator.java:395)
+java.base@17.0.21.1/java.security.AccessController.executePrivileged(AccessController.java:776)
+java.base@17.0.21.1/java.security.AccessController.doPrivileged(AccessController.java:318)
+java.base@17.0.21.1/jdk.internal.reflect.MethodAccessorGenerator.generate(MethodAccessorGenerator.java:394)
+java.base@17.0.21.1/jdk.internal.reflect.MethodAccessorGenerator.generateConstructor(MethodAccessorGenerator.java:92)
+java.base@17.0.21.1/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:65)
+java.base@17.0.21.1/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
+java.base@17.0.21.1/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:500)
+java.base@17.0.21.1/java.lang.reflect.ReflectAccess.newInstance(ReflectAccess.java:128)
+java.base@17.0.21.1/jdk.internal.reflect.ReflectionFactory.newInstance(ReflectionFactory.java:347)
+java.base@17.0.21.1/java.lang.Class.newInstance(Class.java:647)
+app//com.badlogic.gdx.utils.reflect.ClassReflection.newInstance(ClassReflection.java:93)
+app//com.watabou.utils.Reflection.newInstance(Reflection.java:40)
+app//com.watabou.utils.Bundle.get(Bundle.java:156)
+app//com.watabou.utils.Bundle.getCollection(Bundle.java:303)
+app//com.qsr.customspd.items.Heap.restoreFromBundle(Heap.java:423)
+app//com.watabou.utils.Bundle.get(Bundle.java:158)
+app//com.watabou.utils.Bundle.getCollection(Bundle.java:303)
+app//com.qsr.customspd.levels.Level.restoreFromBundle(Level.java:420)
+app//com.qsr.customspd.levels.RegularLevel.restoreFromBundle(RegularLevel.java:901)
+app//com.watabou.utils.Bundle.get(Bundle.java:158)
+app//com.watabou.utils.Bundle.get(Bundle.java:167)
+app//com.qsr.customspd.Dungeon.loadLevel(Dungeon.java:793)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:506)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:2004 depth:14 trace:
+java.base@17.0.21.1/java.lang.ClassLoader.defineClass1(Native Method)
+java.base@17.0.21.1/java.lang.ClassLoader.defineClass(ClassLoader.java:1017)
+java.base@17.0.21.1/java.security.SecureClassLoader.defineClass(SecureClassLoader.java:150)
+java.base@17.0.21.1/jdk.internal.loader.BuiltinClassLoader.defineClass(BuiltinClassLoader.java:862)
+java.base@17.0.21.1/jdk.internal.loader.BuiltinClassLoader.findClassOnClassPathOrNull(BuiltinClassLoader.java:760)
+java.base@17.0.21.1/jdk.internal.loader.BuiltinClassLoader.loadClassOrNull(BuiltinClassLoader.java:681)
+java.base@17.0.21.1/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:639)
+java.base@17.0.21.1/jdk.internal.loader.ClassLoaders$AppClassLoader.loadClass(ClassLoaders.java:188)
+java.base@17.0.21.1/java.lang.ClassLoader.loadClass(ClassLoader.java:525)
+java.base@17.0.21.1/java.lang.Class.forName0(Native Method)
+java.base@17.0.21.1/java.lang.Class.forName(Class.java:377)
+app//com.badlogic.gdx.utils.reflect.ClassReflection.forName(ClassReflection.java:28)
+app//com.watabou.utils.Reflection.forName(Reflection.java:53)
+app//com.qsr.customspd.Dungeon.newLevel(Dungeon.java:374)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:508)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:2004 depth:14 trace:
+java.base@17.0.21.1/java.lang.ClassLoader.defineClass1(Native Method)
+java.base@17.0.21.1/java.lang.ClassLoader.defineClass(ClassLoader.java:1017)
+java.base@17.0.21.1/java.security.SecureClassLoader.defineClass(SecureClassLoader.java:150)
+java.base@17.0.21.1/jdk.internal.loader.BuiltinClassLoader.defineClass(BuiltinClassLoader.java:862)
+java.base@17.0.21.1/jdk.internal.loader.BuiltinClassLoader.findClassOnClassPathOrNull(BuiltinClassLoader.java:760)
+java.base@17.0.21.1/jdk.internal.loader.BuiltinClassLoader.loadClassOrNull(BuiltinClassLoader.java:681)
+java.base@17.0.21.1/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:639)
+java.base@17.0.21.1/jdk.internal.loader.ClassLoaders$AppClassLoader.loadClass(ClassLoaders.java:188)
+java.base@17.0.21.1/java.lang.ClassLoader.loadClass(ClassLoader.java:525)
+app//com.qsr.customspd.james.boss.RareMobs$WebMatriarch.<init>(RareMobs.java:132)
+app//com.qsr.customspd.james.boss.RareMobs.maybe(RareMobs.java:53)
+app//com.qsr.customspd.levels.Level.createMob(Level.java:556)
+app//com.qsr.customspd.levels.RegularLevel.createMobs(RegularLevel.java:253)
+app//com.qsr.customspd.levels.Level.create(Level.java:317)
+app//com.qsr.customspd.Dungeon.newLevel(Dungeon.java:379)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:508)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:2004 depth:14 trace:
+app//com.qsr.customspd.items.Generator.random(Generator.java:604)
+app//com.qsr.customspd.levels.rooms.special.CrystalChoiceRoom.paint(CrystalChoiceRoom.java:122)
+app//com.qsr.customspd.levels.painters.RegularPainter.paint(RegularPainter.java:126)
+app//com.qsr.customspd.levels.RegularLevel.build(RegularLevel.java:119)
+app//com.qsr.customspd.levels.Level.create(Level.java:312)
+app//com.qsr.customspd.Dungeon.newLevel(Dungeon.java:379)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:508)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:2004 depth:0 trace:
+java.base@17.0.21.1/java.lang.StringLatin1.newString(StringLatin1.java:769)
+java.base@17.0.21.1/java.lang.StringBuilder.toString(StringBuilder.java:453)
+app//org.json.JSONTokener.nextValue(JSONTokener.java:402)
+app//org.json.JSONObject.<init>(JSONObject.java:216)
+app//org.json.JSONTokener.nextValue(JSONTokener.java:380)
+app//org.json.JSONArray.<init>(JSONArray.java:118)
+app//org.json.JSONTokener.nextValue(JSONTokener.java:383)
+app//org.json.JSONObject.<init>(JSONObject.java:216)
+app//org.json.JSONTokener.nextValue(JSONTokener.java:380)
+app//org.json.JSONArray.<init>(JSONArray.java:118)
+app//org.json.JSONTokener.nextValue(JSONTokener.java:383)
+app//org.json.JSONObject.<init>(JSONObject.java:216)
+app//org.json.JSONTokener.nextValue(JSONTokener.java:380)
+app//org.json.JSONObject.<init>(JSONObject.java:216)
+app//org.json.JSONTokener.nextValue(JSONTokener.java:380)
+app//com.watabou.utils.Bundle.read(Bundle.java:522)
+app//com.watabou.utils.FileUtils.bundleFromStream(FileUtils.java:187)
+app//com.watabou.utils.FileUtils.bundleFromFile(FileUtils.java:179)
+app//com.qsr.customspd.Dungeon.loadLevel(Dungeon.java:791)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:506)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:2004 depth:14 trace:
+app//org.json.JSONObject.<init>(JSONObject.java:226)
+app//org.json.JSONTokener.nextValue(JSONTokener.java:380)
+app//org.json.JSONArray.<init>(JSONArray.java:118)
+app//org.json.JSONTokener.nextValue(JSONTokener.java:383)
+app//org.json.JSONObject.<init>(JSONObject.java:216)
+app//org.json.JSONTokener.nextValue(JSONTokener.java:380)
+app//org.json.JSONObject.<init>(JSONObject.java:216)
+app//org.json.JSONTokener.nextValue(JSONTokener.java:380)
+app//com.watabou.utils.Bundle.read(Bundle.java:522)
+app//com.watabou.utils.FileUtils.bundleFromStream(FileUtils.java:187)
+app//com.watabou.utils.FileUtils.bundleFromFile(FileUtils.java:179)
+app//com.qsr.customspd.Dungeon.loadLevel(Dungeon.java:791)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:506)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:2004 depth:15 trace:
+java.base@17.0.21.1/java.io.FileOutputStream.writeBytes(Native Method)
+java.base@17.0.21.1/java.io.FileOutputStream.write(FileOutputStream.java:349)
+java.base@17.0.21.1/sun.nio.cs.StreamEncoder.writeBytes(StreamEncoder.java:234)
+java.base@17.0.21.1/sun.nio.cs.StreamEncoder.implWrite(StreamEncoder.java:304)
+java.base@17.0.21.1/sun.nio.cs.StreamEncoder.implWrite(StreamEncoder.java:282)
+java.base@17.0.21.1/sun.nio.cs.StreamEncoder.write(StreamEncoder.java:132)
+java.base@17.0.21.1/java.io.OutputStreamWriter.write(OutputStreamWriter.java:205)
+java.base@17.0.21.1/java.io.BufferedWriter.flushBuffer(BufferedWriter.java:120)
+java.base@17.0.21.1/java.io.BufferedWriter.write(BufferedWriter.java:233)
+java.base@17.0.21.1/java.io.Writer.write(Writer.java:249)
+app//com.watabou.utils.Bundle.write(Bundle.java:575)
+app//com.watabou.utils.Bundle.write(Bundle.java:565)
+app//com.watabou.utils.FileUtils.bundleToStream(FileUtils.java:217)
+app//com.watabou.utils.FileUtils.bundleToFile(FileUtils.java:203)
+app//com.qsr.customspd.Dungeon.saveLevel(Dungeon.java:651)
+app//com.qsr.customspd.Dungeon.saveAll(Dungeon.java:660)
+app//com.qsr.customspd.scenes.InterlevelScene.descend(InterlevelScene.java:427)
+app//com.qsr.customspd.scenes.InterlevelScene.access$300(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:297)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:2004 depth:16 trace:
+java.base@17.0.21.1/java.lang.Class.getDeclaredConstructors0(Native Method)
+java.base@17.0.21.1/java.lang.Class.privateGetDeclaredConstructors(Class.java:3375)
+java.base@17.0.21.1/java.lang.Class.getConstructor0(Class.java:3580)
+java.base@17.0.21.1/java.lang.Class.newInstance(Class.java:628)
+app//com.badlogic.gdx.utils.reflect.ClassReflection.newInstance(ClassReflection.java:93)
+app//com.watabou.utils.Reflection.newInstance(Reflection.java:40)
+app//com.qsr.customspd.levels.rooms.standard.StandardRoom.createRoom(StandardRoom.java:171)
+app//com.qsr.customspd.levels.RegularLevel.initRooms(RegularLevel.java:136)
+app//com.qsr.customspd.levels.RegularLevel.build(RegularLevel.java:108)
+app//com.qsr.customspd.levels.Level.create(Level.java:312)
+app//com.qsr.customspd.Dungeon.newLevel(Dungeon.java:379)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:508)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:2004 depth:16 trace:
+app//com.watabou.utils.Bundle.getBooleanArray(Bundle.java:233)
+app//com.qsr.customspd.levels.Level.restoreFromBundle(Level.java:411)
+app//com.qsr.customspd.levels.RegularLevel.restoreFromBundle(RegularLevel.java:901)
+app//com.watabou.utils.Bundle.get(Bundle.java:158)
+app//com.watabou.utils.Bundle.get(Bundle.java:167)
+app//com.qsr.customspd.Dungeon.loadLevel(Dungeon.java:793)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:506)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:2004 depth:17 trace:
+java.base@17.0.21.1/java.util.concurrent.ConcurrentHashMap.get(ConcurrentHashMap.java:940)
+java.base@17.0.21.1/java.lang.ClassLoader.getDefinedPackage(ClassLoader.java:2239)
+java.base@17.0.21.1/jdk.internal.loader.BuiltinClassLoader.getAndVerifyPackage(BuiltinClassLoader.java:902)
+java.base@17.0.21.1/jdk.internal.loader.BuiltinClassLoader.defineOrCheckPackage(BuiltinClassLoader.java:877)
+java.base@17.0.21.1/jdk.internal.loader.ClassLoaders$AppClassLoader.defineOrCheckPackage(ClassLoaders.java:211)
+java.base@17.0.21.1/jdk.internal.loader.BuiltinClassLoader.defineClass(BuiltinClassLoader.java:849)
+java.base@17.0.21.1/jdk.internal.loader.BuiltinClassLoader.findClassOnClassPathOrNull(BuiltinClassLoader.java:760)
+java.base@17.0.21.1/jdk.internal.loader.BuiltinClassLoader.loadClassOrNull(BuiltinClassLoader.java:681)
+java.base@17.0.21.1/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:639)
+java.base@17.0.21.1/jdk.internal.loader.ClassLoaders$AppClassLoader.loadClass(ClassLoaders.java:188)
+java.base@17.0.21.1/java.lang.ClassLoader.loadClass(ClassLoader.java:525)
+java.base@17.0.21.1/java.lang.Class.forName0(Native Method)
+java.base@17.0.21.1/java.lang.Class.forName(Class.java:377)
+app//com.badlogic.gdx.utils.reflect.ClassReflection.forName(ClassReflection.java:28)
+app//com.watabou.utils.Reflection.forName(Reflection.java:53)
+app//com.qsr.customspd.Dungeon.newLevel(Dungeon.java:374)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:508)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:2004 depth:18 trace:
+java.base@17.0.21.1/java.util.ArrayList.remove(ArrayList.java:624)
+app//com.qsr.customspd.levels.builders.Builder.findFreeSpace(Builder.java:132)
+app//com.qsr.customspd.levels.builders.Builder.placeRoom(Builder.java:207)
+app//com.qsr.customspd.levels.builders.RegularBuilder.createBranches(RegularBuilder.java:206)
+app//com.qsr.customspd.levels.builders.FigureEightBuilder.build(FigureEightBuilder.java:244)
+app//com.qsr.customspd.levels.RegularLevel.build(RegularLevel.java:116)
+app//com.qsr.customspd.levels.Level.create(Level.java:312)
+app//com.qsr.customspd.Dungeon.newLevel(Dungeon.java:379)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:508)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:2004 depth:19 trace:
+java.base@17.0.21.1/java.lang.Object.clone(Native Method)
+app//com.qsr.customspd.levels.rooms.standard.StandardRoom$SizeCategory.values(StandardRoom.java:36)
+app//com.qsr.customspd.levels.rooms.standard.StandardRoom.setSizeCat(StandardRoom.java:68)
+app//com.qsr.customspd.levels.rooms.standard.StandardRoom.<init>(StandardRoom.java:58)
+app//com.qsr.customspd.levels.rooms.standard.EntranceRoom.<init>(EntranceRoom.java:37)
+app//com.qsr.customspd.levels.RegularLevel.initRooms(RegularLevel.java:125)
+app//com.qsr.customspd.levels.RegularLevel.build(RegularLevel.java:108)
+app//com.qsr.customspd.levels.Level.create(Level.java:312)
+app//com.qsr.customspd.Dungeon.newLevel(Dungeon.java:379)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:508)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:2004 depth:19 trace:
+app//com.qsr.customspd.levels.rooms.Room.center(Room.java:161)
+app//com.qsr.customspd.levels.rooms.special.ToxicGasRoom.paint(ToxicGasRoom.java:52)
+app//com.qsr.customspd.levels.painters.RegularPainter.paint(RegularPainter.java:126)
+app//com.qsr.customspd.levels.RegularLevel.build(RegularLevel.java:119)
+app//com.qsr.customspd.levels.Level.create(Level.java:312)
+app//com.qsr.customspd.Dungeon.newLevel(Dungeon.java:379)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:508)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:2004 depth:19 trace:
+app//org.json.JSONObject.quote(JSONObject.java:1429)
+app//org.json.JSONObject.write(JSONObject.java:1925)
+app//org.json.JSONObject.writeValue(JSONObject.java:1860)
+app//org.json.JSONObject.write(JSONObject.java:1930)
+app//org.json.JSONObject.writeValue(JSONObject.java:1860)
+app//org.json.JSONObject.write(JSONObject.java:1930)
+app//org.json.JSONObject.toString(JSONObject.java:1684)
+app//org.json.JSONObject.toString(JSONObject.java:1661)
+app//com.watabou.utils.Bundle.write(Bundle.java:575)
+app//com.watabou.utils.Bundle.write(Bundle.java:565)
+app//com.watabou.utils.FileUtils.bundleToStream(FileUtils.java:217)
+app//com.watabou.utils.FileUtils.bundleToFile(FileUtils.java:203)
+app//com.qsr.customspd.Dungeon.saveGame(Dungeon.java:639)
+app//com.qsr.customspd.Dungeon.saveAll(Dungeon.java:659)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:501)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:2004 depth:19 trace:
+java.base@17.0.21.1/java.lang.ClassLoader.defineClass1(Native Method)
+java.base@17.0.21.1/java.lang.System$2.defineClass(System.java:2320)
+java.base@17.0.21.1/jdk.internal.reflect.ClassDefiner.defineClass(ClassDefiner.java:66)
+java.base@17.0.21.1/jdk.internal.reflect.MethodAccessorGenerator$1.run(MethodAccessorGenerator.java:401)
+java.base@17.0.21.1/jdk.internal.reflect.MethodAccessorGenerator$1.run(MethodAccessorGenerator.java:395)
+java.base@17.0.21.1/java.security.AccessController.executePrivileged(AccessController.java:776)
+java.base@17.0.21.1/java.security.AccessController.doPrivileged(AccessController.java:318)
+java.base@17.0.21.1/jdk.internal.reflect.MethodAccessorGenerator.generate(MethodAccessorGenerator.java:394)
+java.base@17.0.21.1/jdk.internal.reflect.MethodAccessorGenerator.generateConstructor(MethodAccessorGenerator.java:92)
+java.base@17.0.21.1/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:65)
+java.base@17.0.21.1/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
+java.base@17.0.21.1/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:500)
+java.base@17.0.21.1/java.lang.reflect.ReflectAccess.newInstance(ReflectAccess.java:128)
+java.base@17.0.21.1/jdk.internal.reflect.ReflectionFactory.newInstance(ReflectionFactory.java:347)
+java.base@17.0.21.1/java.lang.Class.newInstance(Class.java:647)
+app//com.badlogic.gdx.utils.reflect.ClassReflection.newInstance(ClassReflection.java:93)
+app//com.watabou.utils.Reflection.newInstance(Reflection.java:40)
+app//com.qsr.customspd.levels.rooms.special.TrapsRoom.paint(TrapsRoom.java:97)
+app//com.qsr.customspd.levels.painters.RegularPainter.paint(RegularPainter.java:126)
+app//com.qsr.customspd.levels.RegularLevel.build(RegularLevel.java:119)
+app//com.qsr.customspd.levels.Level.create(Level.java:312)
+app//com.qsr.customspd.Dungeon.newLevel(Dungeon.java:379)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:508)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:2004 depth:19 trace:
+app//org.json.JSONObject.writeValue(JSONObject.java:1849)
+app//org.json.JSONArray.write(JSONArray.java:1194)
+app//org.json.JSONObject.writeValue(JSONObject.java:1862)
+app//org.json.JSONObject.write(JSONObject.java:1930)
+app//org.json.JSONObject.writeValue(JSONObject.java:1860)
+app//org.json.JSONArray.write(JSONArray.java:1181)
+app//org.json.JSONObject.writeValue(JSONObject.java:1862)
+app//org.json.JSONObject.write(JSONObject.java:1930)
+app//org.json.JSONObject.writeValue(JSONObject.java:1860)
+app//org.json.JSONObject.write(JSONObject.java:1913)
+app//org.json.JSONObject.toString(JSONObject.java:1684)
+app//org.json.JSONObject.toString(JSONObject.java:1661)
+app//com.watabou.utils.Bundle.write(Bundle.java:575)
+app//com.watabou.utils.Bundle.write(Bundle.java:565)
+app//com.watabou.utils.FileUtils.bundleToStream(FileUtils.java:217)
+app//com.watabou.utils.FileUtils.bundleToFile(FileUtils.java:207)
+app//com.qsr.customspd.Dungeon.saveLevel(Dungeon.java:651)
+app//com.qsr.customspd.Dungeon.saveAll(Dungeon.java:660)
+app//com.qsr.customspd.Dungeon.switchLevel(Dungeon.java:513)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:511)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:2004 depth:19 trace:
+app//com.qsr.customspd.levels.rooms.Room.curConnections(Room.java:186)
+app//com.qsr.customspd.levels.rooms.Room.remConnections(Room.java:198)
+app//com.qsr.customspd.levels.rooms.Room.canConnect(Room.java:214)
+app//com.qsr.customspd.levels.rooms.Room.canConnect(Room.java:237)
+app//com.qsr.customspd.levels.rooms.Room.connect(Room.java:267)
+app//com.qsr.customspd.levels.builders.FigureEightBuilder.build(FigureEightBuilder.java:252)
+app//com.qsr.customspd.levels.RegularLevel.build(RegularLevel.java:116)
+app//com.qsr.customspd.levels.Level.create(Level.java:312)
+app//com.qsr.customspd.Dungeon.newLevel(Dungeon.java:379)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:508)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:2004 depth:19 trace:
+java.base@17.0.21.1/java.io.FileOutputStream.writeBytes(Native Method)
+java.base@17.0.21.1/java.io.FileOutputStream.write(FileOutputStream.java:349)
+java.base@17.0.21.1/sun.nio.cs.StreamEncoder.writeBytes(StreamEncoder.java:234)
+java.base@17.0.21.1/sun.nio.cs.StreamEncoder.implWrite(StreamEncoder.java:304)
+java.base@17.0.21.1/sun.nio.cs.StreamEncoder.implWrite(StreamEncoder.java:282)
+java.base@17.0.21.1/sun.nio.cs.StreamEncoder.write(StreamEncoder.java:132)
+java.base@17.0.21.1/java.io.OutputStreamWriter.write(OutputStreamWriter.java:205)
+java.base@17.0.21.1/java.io.BufferedWriter.flushBuffer(BufferedWriter.java:120)
+java.base@17.0.21.1/java.io.BufferedWriter.write(BufferedWriter.java:233)
+java.base@17.0.21.1/java.io.Writer.write(Writer.java:249)
+app//com.watabou.utils.Bundle.write(Bundle.java:575)
+app//com.watabou.utils.Bundle.write(Bundle.java:565)
+app//com.watabou.utils.FileUtils.bundleToStream(FileUtils.java:217)
+app//com.watabou.utils.FileUtils.bundleToFile(FileUtils.java:203)
+app//com.qsr.customspd.Dungeon.saveGame(Dungeon.java:639)
+app//com.qsr.customspd.Dungeon.saveAll(Dungeon.java:659)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:501)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:2004 depth:19 trace:
+java.base@17.0.21.1/java.io.UnixFileSystem.getBooleanAttributes0(Native Method)
+java.base@17.0.21.1/java.io.UnixFileSystem.hasBooleanAttributes(UnixFileSystem.java:274)
+java.base@17.0.21.1/java.io.File.exists(File.java:834)
+java.base@17.0.21.1/jdk.internal.loader.URLClassPath$FileLoader.getResource(URLClassPath.java:1264)
+java.base@17.0.21.1/jdk.internal.loader.URLClassPath$FileLoader.findResource(URLClassPath.java:1230)
+java.base@17.0.21.1/jdk.internal.loader.URLClassPath.findResource(URLClassPath.java:298)
+java.base@17.0.21.1/jdk.internal.loader.BuiltinClassLoader.findResourceOnClassPath(BuiltinClassLoader.java:537)
+java.base@17.0.21.1/jdk.internal.loader.BuiltinClassLoader.findResource(BuiltinClassLoader.java:355)
+java.base@17.0.21.1/java.lang.ClassLoader.getResource(ClassLoader.java:1408)
+java.base@17.0.21.1/java.lang.Class.getResource(Class.java:2941)
+app//com.badlogic.gdx.files.FileHandle.exists(FileHandle.java:560)
+app//com.qsr.customspd.modding.JsonConfigRetriever.customMobExists(JsonConfigRetriever.kt:28)
+app//com.qsr.customspd.actors.mobs.Bestiary.resolve(Bestiary.kt:92)
+app//com.qsr.customspd.actors.mobs.Bestiary.create(Bestiary.kt:80)
+app//com.qsr.customspd.actors.mobs.Bestiary.create(Bestiary.kt:74)
+app//com.qsr.customspd.levels.Level.createMob(Level.java:553)
+app//com.qsr.customspd.levels.BossFloor.createMobs(BossFloor.java:292)
+app//com.qsr.customspd.levels.Level.create(Level.java:317)
+app//com.qsr.customspd.Dungeon.newLevel(Dungeon.java:379)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:508)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:2004 depth:19 trace:
+java.base@17.0.21.1/java.lang.Class.reflectionData(Class.java:3216)
+java.base@17.0.21.1/java.lang.Class.getSimpleName(Class.java:1652)
+app//com.qsr.customspd.items.ItemStatusHandler.save(ItemStatusHandler.java:83)
+app//com.qsr.customspd.items.potions.Potion.save(Potion.java:151)
+app//com.qsr.customspd.Dungeon.saveGame(Dungeon.java:630)
+app//com.qsr.customspd.Dungeon.saveAll(Dungeon.java:659)
+app//com.qsr.customspd.Dungeon.switchLevel(Dungeon.java:513)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:511)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+  erro: java.lang.RuntimeException: waited more than 10 seconds on levelgen. Seed:2004 depth:19 trace:
+app//kotlinx.serialization.json.internal.StringJsonLexer.consumeNextToken(StringJsonLexer.kt:12)
+app//kotlinx.serialization.json.internal.AbstractJsonLexer.expectEof(AbstractJsonLexer.kt:163)
+app//kotlinx.serialization.json.Json.decodeFromString(Json.kt:98)
+app//com.qsr.customspd.modding.JsonConfigRetriever.retrieveMobScheme(JsonConfigRetriever.kt:184)
+app//com.qsr.customspd.actors.mobs.CustomMob.<init>(CustomMob.kt:57)
+app//com.qsr.customspd.actors.mobs.Bestiary.create(Bestiary.kt:81)
+app//com.qsr.customspd.actors.mobs.Bestiary.create(Bestiary.kt:74)
+app//com.qsr.customspd.levels.Level.createMob(Level.java:553)
+app//com.qsr.customspd.levels.RegularLevel.createMobs(RegularLevel.java:253)
+app//com.qsr.customspd.levels.Level.create(Level.java:317)
+app//com.qsr.customspd.Dungeon.newLevel(Dungeon.java:379)
+app//com.qsr.customspd.scenes.InterlevelScene.returnTo(InterlevelScene.java:508)
+app//com.qsr.customspd.scenes.InterlevelScene.access$700(InterlevelScene.java:67)
+app//com.qsr.customspd.scenes.InterlevelScene$4.run(InterlevelScene.java:309)
+FIM
