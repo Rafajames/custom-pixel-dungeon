@@ -970,11 +970,11 @@ public class Explorador {
 			if (!SalvageBench.canSalvage(it) || it instanceof MissileWeapon) continue;
 			int v = SalvageBench.value(it);
 			it.detachAll(hero.belongings.backpack);
-			Fragments.give(hero, v);
+			Fragments.give(hero, Fragments.kindOf(it), v);
 			got += v;
 			salvaged++;
 		}
-		if (got > 0) event("desmontou itens: +" + got + " fragmentos (tem " + Forja.fragments(hero) + ")");
+		if (got > 0) event("desmontou itens: +" + got + " fragmentos");
 		for (int i = 0; i < 6; i++) {
 			Item best = null;
 			for (Item c : Forja.candidates(hero)) {

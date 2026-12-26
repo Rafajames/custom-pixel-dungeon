@@ -34,7 +34,7 @@ public class SalvageBench extends NPC {
 
 	@Override public String name() { return Tr.t("Dismantling Bench"); }
 	@Override public String description() {
-		return Tr.t("Tap to dismantle items you don't use, or to open the forge. Fragments pay for the forge (raising the grade of weapons, armor and wands); ") + Fragments.PER_SCROLL + Tr.t(" of them can be traded for a Scroll of Upgrade.");
+		return Tr.t("Tap to dismantle items you don't use, or to open the forge. Each type of item gives its own fragments, which only work on items of the same type.");
 	}
 	@Override public int defenseSkill( Char enemy ) { return INFINITE_EVASION; }
 	@Override protected Char chooseEnemy() { return null; }
@@ -83,16 +83,35 @@ public class SalvageBench extends NPC {
 				&& !item.unique && !item.isEquipped(Dungeon.hero);
 	}
 
-	/** quantos fragmentos o item rende; cada nível de melhoria devolve metade de um pergaminho */
+	/** fragmentos por varinha, por anel e por +1 (metade do que o +1 custa) */
+	static final int WAND = 3, RING = 4, PER_LEVEL = Fragments.PER_UPGRADE / 2;
+
+	/** o valor como o jogador pode saber: com o nível desconhecido, "4 ou mais" */
+	public static String shown( Item item ) {
+		return item.levelKnown ? value(item) + "" : Tr.t("%d or more", base(item) + Forja.spent(item) / 2);
+	}
+
+	/** a linha da ficha do item: quanto ele rende na bancada */
+	public static String info( Item item ) {
+		if (Dungeon.hero == null || !canSalvage(item)) return "";
+		return "\n\n" + Tr.t("Dismantling gives: %s %s.", shown(item), Fragments.nameOf(Fragments.kindOf(item)));
+	}
+
+	/** quantos fragmentos (do tipo do item) o item rende */
 	public static int value( Item item ) {
+		//e metade dos fragmentos gastos na forja
+		return base(item) + PER_LEVEL * Math.max(0, item.trueLevel()) + Forja.spent(item) / 2;
+	}
+
+	private static int base( Item item ) {
 		int base = 1;
 		if (item instanceof MissileWeapon) base = 1;
+		else if (item instanceof Weapons.Base) base = 1 + ((Weapons.Base) item).strTier() / 2; //cresce com a força
 		else if (item instanceof MeleeWeapon) base = 1 + ((MeleeWeapon) item).tier / 2;
 		else if (item instanceof Armor) base = 1 + ((Armor) item).tier / 2;
-		else if (item instanceof Wand) base = 3;
-		else if (item instanceof Ring) base = 4;
-		//e metade dos fragmentos gastos na forja
-		return base + Fragments.PER_SCROLL / 2 * Math.max(0, item.trueLevel()) + Forja.spent(item) / 2;
+		else if (item instanceof Wand) base = WAND;
+		else if (item instanceof Ring) base = RING;
+		return base;
 	}
 
 	@Override
@@ -103,11 +122,12 @@ public class SalvageBench extends NPC {
 		com.watabou.noosa.Game.runOnRenderThread(new com.watabou.utils.Callback() {
 			@Override
 			public void call() {
-				GameScene.show(new WndOptions(Tr.t("Bench"), Tr.t("What do you want to do?"), Tr.t("Dismantle"), Tr.t("Forge")) {
+				GameScene.show(new WndOptions(Tr.t("Bench"), Tr.t("What do you want to do?"), Tr.t("Dismantle"), Tr.t("Forge"), Tr.t("Fragment table")) {
 					@Override
 					protected void onSelect( int index ) {
 						if (index == 0) openSelector(hero);
-						else Forja.open(hero);
+						else if (index == 1) Forja.open(hero);
+						else if (index == 2) GameScene.show(new WndFragments(Fragments.WEAPON));
 					}
 				});
 			}
@@ -126,9 +146,9 @@ public class SalvageBench extends NPC {
 	}
 
 	private static void confirm( final Hero hero, final Item item ) {
-		final int value = value(item);
+		final int value = value(item), kind = Fragments.kindOf(item);
 		GameScene.show(new WndOptions(Tr.t("Dismantle ") + item.name() + "?",
-				Tr.t("The item will be destroyed and you receive ") + value + Tr.t(" fragment(s)."),
+				Tr.t("The item will be destroyed and you receive ") + shown(item) + " " + Fragments.nameOf(kind) + ".",
 				Tr.t("Dismantle"), Tr.t("Cancel")) {
 			@Override
 			protected void onSelect( int index ) {
@@ -140,8 +160,7 @@ public class SalvageBench extends NPC {
 				item.detachAll(hero.belongings.backpack);
 				Sample.INSTANCE.play(Assets.Sounds.EVOKE);
 				hero.sprite.operate(hero.pos);
-				GLog.i(Tr.t("You dismantled the item: +") + value + Tr.t(" fragment(s)."));
-				Fragments.give(hero, value);
+				Fragments.give(hero, kind, value);
 				hero.spendAndNext(1f);
 				openSelector(hero);
 			}

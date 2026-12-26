@@ -54,6 +54,7 @@ public class WndForja extends Window {
 		name.setPos(SLOT + 4, pos + 1);
 		add(name);
 		RenderedTextBlock hint = PixelScene.renderTextBlock(item == null ? Tr.t("Tap the square to choose.")
+				: !Rarity.gradable(item) ? Tr.t("Tap the item to change it.")
 				: Tr.t("Grade ") + Rarity.nameOf(Math.min(Rarity.MAX, item.rarity)) + Tr.t(". Tap the item to change it."), 6);
 		hint.maxWidth(WIDTH - SLOT - 4);
 		hint.hardlight(GREY);
@@ -63,6 +64,14 @@ public class WndForja extends Window {
 
 		if (item == null) {
 			resize(WIDTH, (int) pos);
+			return;
+		}
+
+		//anel: não tem grau nem dano próprio, só ganha +1
+		if (!Rarity.gradable(item)) {
+			pos = header(Tr.t("Improvement"), pos);
+			pos = text(Tr.t("This item has no grade. Its fragments give it +1."), pos, 6, 0xFFFFFF);
+			resize(WIDTH, (int) improvement(pos));
 			return;
 		}
 
@@ -78,14 +87,14 @@ public class WndForja extends Window {
 		//próximo grau
 		if (item.rarity >= Rarity.MAX) {
 			pos = header(Tr.t("Highest grade"), pos);
-			pos = text(Tr.t("This item is already Legendary. To make it stronger, use Scrolls of Upgrade."), pos, 6, 0xFFFFFF);
+			pos = text(Tr.t("This item is already Legendary. It can still get +1, with fragments or Scrolls of Upgrade."), pos, 6, 0xFFFFFF);
 		} else {
 			int next = item.rarity + 1;
 			pos = header(Tr.t("Next grade: ") + Rarity.nameOf(next), pos);
 			pos = text(Rarity.perk(item, next) + ".", pos, 6, 0xFFFFFF);
-			int have = Forja.fragments(hero), cost = Forja.cost(item);
+			int have = Forja.fragments(hero, item), cost = Forja.cost(item);
 			int deep = Dungeon.deepestNumber(), need = Forja.depth(item);
-			pos = row(com.qsr.customspd.messages.Messages.titleCase(Tr.t("fragments")), have + Tr.t(" (needs ") + cost + ")", pos, false, have >= cost ? GOOD : BAD);
+			pos = row(com.qsr.customspd.messages.Messages.titleCase(Fragments.nameOf(Fragments.kindOf(item))), have + Tr.t(" (needs ") + cost + ")", pos, false, have >= cost ? GOOD : BAD);
 			pos = row(Tr.t("Deepest floor"), deep + Tr.t(" (needs ") + need + ")", pos, false, deep >= need ? GOOD : BAD);
 			if (item instanceof com.qsr.customspd.items.weapon.melee.MagesStaff) {
 				pos = text(Tr.t("The staff returns with 30% of its level; the wand is fully charged."), pos, 6, GREY);
@@ -100,9 +109,36 @@ public class WndForja extends Window {
 			forge.enable(why == null);
 			forge.setRect(0, pos, WIDTH, 18);
 			add(forge);
-			pos = forge.bottom();
+			pos = forge.bottom() + 2;
 		}
-		resize(WIDTH, (int) pos);
+		resize(WIDTH, (int) improvement(pos));
+	}
+
+	/** os dois botões de baixo: +1 com fragmentos e a tabela */
+	private float improvement(float pos) {
+		final int kind = Fragments.kindOf(item);
+		if (!Rarity.gradable(item)) {
+			int have = Forja.fragments(hero, item);
+			pos = row(com.qsr.customspd.messages.Messages.titleCase(Fragments.nameOf(kind)), have + Tr.t(" (needs ") + Fragments.PER_UPGRADE + ")", pos, false, have >= Fragments.PER_UPGRADE ? GOOD : BAD) + 2;
+		}
+		float half = (WIDTH - 2) / 2f;
+		if (Fragments.improvable(item)) {
+			RedButton plus = new RedButton(Tr.t("+1 (%d fragments)", Fragments.PER_UPGRADE), 7) {
+				@Override protected void onClick() {
+					if (Fragments.improve(hero, item)) reopen(item);
+				}
+			};
+			plus.enable(Forja.fragments(hero, item) >= Fragments.PER_UPGRADE);
+			plus.setRect(0, pos, half, 16);
+			add(plus);
+		}
+		RedButton table = new RedButton(Tr.t("Fragment table"), 7) {
+			@Override protected void onClick() { GameScene.show(new WndFragments(kind)); }
+		};
+		boolean alone = !Fragments.improvable(item);
+		table.setRect(alone ? 0 : half + 2, pos, alone ? WIDTH : half, 16);
+		add(table);
+		return table.bottom();
 	}
 
 	private float header(String label, float pos) {
@@ -148,7 +184,7 @@ public class WndForja extends Window {
 		GameScene.selectItem(new WndBag.ItemSelector() {
 			@Override public String textPrompt() { return Tr.t("Forge what?"); }
 			@Override public Class<? extends Bag> preferredBag() { return Belongings.Backpack.class; }
-			@Override public boolean itemSelectable(Item i) { return Rarity.gradable(i); }
+			@Override public boolean itemSelectable(Item i) { return Forja.accepts(i); }
 			@Override public void onSelect(Item i) { if (i != null) reopen(i); }
 		});
 	}
