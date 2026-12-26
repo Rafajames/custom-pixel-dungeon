@@ -409,3 +409,12 @@
 - 80 heróis guardados (28 e 53) em `/mnt/project-files/jogador/herois/`.
 - **Ressalva (26/12, depois)**: o robô desta medição tinha erros. Melhorava a adaga do Besteiro, e não a besta, parava de descansar depois de
   150 descansos e pulava andares com saída bloqueada. O número do Besteiro não vale, e os outros precisam ser medidos de novo com o robô consertado.
+
+## 1 ao 52 com o robô consertado e o jogo completo: Besteiro, Druida, Lutador, Espectral e Invocador (26/12, só medição)
+- Junção 8d37440 (ouro, itens de reviver, missões, lojas) com o commit do robô d1f1a88, sementes 61 a 68: 40 partidas, nenhuma parou.
+- Mortes por andar (puxados): 2 a 10 0,4 (0,3); 11 a 27 0,4 (0,7); **28 a 52 1,3, erro 0,2 (1,7)**; ali os chefes e mini chefes dão 2,0 e os outros 1,0.
+- 28 ao 52 por personagem (puxados): Besteiro 2,9 (4,0), Druida 2,3 (2,8), Lutador 0,6 (0,9), Espectral 0,6 (0,6), Invocador 0,2 (0,3).
+  O Besteiro agora chega ao 52 com a besta em +9 a +11 e continua o que mais morre: não era só o robô.
+- Mais altos: 37 (Lich) 3,8; 40 (puxado) 2,8; 42 2,6; 47 2,3.
+- O robô ainda pula 88 de 1.000 andares do 28 ao 52, quase sempre por ficar parado no mesmo lugar.
+- 80 heróis novos (28 e 53) em `/mnt/project-files/jogador/herois_novos/`. Esta medida vence a da seção anterior.
