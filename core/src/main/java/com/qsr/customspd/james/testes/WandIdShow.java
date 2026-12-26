@@ -25,28 +25,27 @@ public class WandIdShow {
 		try {
 			if (step == 1) {
 				wand = new Staves.Void();
-				wand.identify(false);
 				wand.collect();
 				Item.curUser = hero;
-				AutoTest.log("VARINHA inicio identificada=" + wand.isIdentified());
+				AutoTest.log("VARINHA start identified=" + wand.isIdentified());
 			}
 			if (step > 1 && step <= 40) {
 				hero.HP = hero.HT;
 				Item.curUser = hero;
 				wand.curCharges = wand.maxCharges;
 				wand.wandUsed();
-				AutoTest.log("VARINHA uso " + (step - 1) + " identificada=" + wand.isIdentified() + " xp=" + hero.exp + " nivel=" + hero.lvl);
+				AutoTest.log("VARINHA use " + (step - 1) + " identified=" + wand.isIdentified() + " xp=" + hero.exp + " level=" + hero.lvl);
 			}
 			if (step == 41) {
 				hero.earnExp(hero.maxExp() - hero.exp, WandIdShow.class);
-				AutoTest.log("VARINHA ganhou nivel, agora nivel=" + hero.lvl + " identificada=" + wand.isIdentified());
+				AutoTest.log("VARINHA levelup level=" + hero.lvl + " identified=" + wand.isIdentified());
 			}
 			if (step > 41 && step <= 50) {
 				hero.HP = hero.HT;
 				Item.curUser = hero;
 				wand.curCharges = wand.maxCharges;
 				wand.wandUsed();
-				AutoTest.log("VARINHA depois uso " + (step - 41) + " identificada=" + wand.isIdentified());
+				AutoTest.log("VARINHA after use " + (step - 41) + " identified=" + wand.isIdentified());
 			}
 			if (step > 50) {
 				Game.fixedStep = 0;
