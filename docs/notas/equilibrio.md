@@ -407,3 +407,5 @@
   Invocador 0,1 e 0,3. Endurecer o trecho para chegar a 2 pesaria mais em quem já está na meta ou acima dela.
 - As outras seis classes estão com a conversa do 1 ao 27; a média das onze só sai com as duas metades.
 - 80 heróis guardados (28 e 53) em `/mnt/project-files/jogador/herois/`.
+- **Ressalva (26/12, depois)**: o robô desta medição tinha erros. Melhorava a adaga do Besteiro, e não a besta, parava de descansar depois de
+  150 descansos e pulava andares com saída bloqueada. O número do Besteiro não vale, e os outros precisam ser medidos de novo com o robô consertado.
