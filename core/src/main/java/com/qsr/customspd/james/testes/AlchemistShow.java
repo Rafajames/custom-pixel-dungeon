@@ -91,7 +91,18 @@ public class AlchemistShow {
 				Camera.main.snapTo(px, py);
 			}
 			if (frame == 20) AutoTest.log(com.qsr.customspd.james.Alquimista.selfTest(Dungeon.hero));
-			if (frame == 40) capture(dir + "/alquimista_cena.png");
+			if (frame == 22) AutoTest.log(com.qsr.customspd.james.Alquimista.selfTestGold(Dungeon.hero, false));
+			if (frame == 24) AutoTest.log(com.qsr.customspd.james.Alquimista.selfTestGold(Dungeon.hero, true));
+			if (frame == 26) {
+				PixelScene.uiCamera.visible = true;
+				for (Gizmo g : hidden) g.visible = true;
+				hidden.clear();
+				for (Mob m : Dungeon.level.mobs) if (m.sprite instanceof VillagerSprite.Alchemist && m instanceof Towns.TownFolk) {
+					com.qsr.customspd.james.Alquimista.openShop((Towns.TownFolk) m);
+				}
+			}
+			if (frame == 34) capture(dir + "/alquimista_loja.png");
+			if (frame == 19) capture(dir + "/alquimista_cena.png");
 			if (frame == 42) {
 				AutoTest.log("OK alchemist preview");
 				AutoTest.finish();

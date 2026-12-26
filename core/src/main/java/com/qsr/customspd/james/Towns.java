@@ -335,7 +335,7 @@ public class Towns {
 			//o Taverneiro de Camulodun guarda a missão do Pergaminho dos Três Mestres
 			if (folk().town == 3 && folk().slot == '4' && Masters.talk(hero, label())) return;
 			//a alquimista da vila inicial tem a própria fila de missões (Alquimista.java)
-			if (folk().town == 0 && folk().slot == '8' && Alquimista.talk(hero, label())) return;
+			if (folk().town == 0 && folk().slot == '8' && Alquimista.talk(hero, label(), this)) return;
 			final Quest q = folk().quest;
 			final Log log = Towns.log(hero);
 			if (q == null || (log.done & (1 << q.id)) != 0) {
