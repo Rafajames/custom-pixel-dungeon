@@ -103,6 +103,7 @@ Notas: [itens-ferreiro.md](itens-ferreiro.md), [equilibrio.md](equilibrio.md).
 | `TransmutationRecipe` | Receita do Pergaminho da Transmutação |
 | `Comidas` | Comidas do Shattered e frutas |
 | `Festas` | Datas das festas |
+| `Appraiser` | Avaliador: identifica por ouro, compra e vende (preços próprios) |
 | `Merchant` | Mercador viajante |
 | `MerchantSprite` | Desenho do mercador |
 | `WndShop` | Janela de compra, com o botão Roubar |
