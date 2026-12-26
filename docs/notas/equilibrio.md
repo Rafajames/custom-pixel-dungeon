@@ -112,7 +112,7 @@
 - **Desceram**: Invocador na subclasse Necromante (até 3 aliados somando esqueletos, Cavaleiro,
   cópia e companheiro do Sino; dano menor dos três e do companheiro do Sino), Lutador (poderes metade do soco, luvas +2,
   Aura +25%), Besteiro (tiros de poder 55%), estilingue (x2 e +0,1), Lâmina do Espectral (x1,5), Muro de Fogo (metade).
-- **Subiram**: Mago e Ladino +3% por nível, Guerreiro +2%, Caçadora +1% e Tiro Espiritual triplo.
+- **Subiram**: Mago e Ladino +3% por nível (Duelista também, só no golpe comum, desde 26/12), Guerreiro +2%, Caçadora +1% e Tiro Espiritual triplo.
 - O bônus de talentos entrava duas vezes nos tiros do Besteiro e no Contra-Ataque; agora entra uma vez.
 - Os números ficam em `ClassEdge.java`.
 - **Régua nova (24/12, James: "use as métricas do jogo original")**: Shattered v2.1.0, commit 6067d21d do histórico do repo.
@@ -275,8 +275,7 @@
   Metade das partidas tem a Máquina de Guerra no lugar dele.
 - **Duelista**: 10 mortes por andar em 8 mapas; o Ladino, 4,7. Testes numa cópia: sem a habilidade do florete, igual; com uma segunda arma tão melhorada quanto a
   primeira, 7,5; com +2% ou +3% de dano por nível (o que Guerreiro e Ladino têm no `ClassEdge.percentPerLevel` e ela não), 6,1. O Ladino sem
-  o bônus dele vai de 4,7 para 10,2. Ou seja: ela é fraca por falta do bônus, não só mal jogada. Nada mudou nela; repetir com o robô junto e
-  perguntar ao James. A régua do nível 30 (`Duelo.java`) usa a habilidade com a carga cheia, por isso ela parecia igual às outras.
+  o bônus dele vai de 4,7 para 10,2. Ou seja: ela é fraca por falta do bônus, não só mal jogada. Resolvido mais abaixo, com o robô corrigido. A régua do nível 30 (`Duelo.java`) usa a habilidade com a carga cheia, por isso ela parecia igual às outras.
 - O robô agora entra no salão do Rei, luta com os súditos enquanto ele está no trono e volta para pegar a engrenagem da Máquina de Guerra.
 
 ## 106 ao final, medido de novo com o robô corrigido (26/12, branch claude/project-thread-74nl7o, esperando o ok do James)
@@ -307,3 +306,17 @@
 - Destoam: Duelista 3,3; Invocador 0,3; Lutador 0,9; Espectral 0,9. Os outros, de 1,6 a 2,5.
 - **Trava rara, sem causa achada**: o jogo parou 2 vezes na mesma partida do Besteiro (61 contra o Gnoll Bruto, 68 contra o Capataz), com o turno
   do herói sem terminar. Não voltou em 24 partidas dele. O robô agora anota o que ficou no ar (`flying()`), para a próxima vez.
+
+## 79 ao 105 de novo, com o robô corrigido (26/12, branch claude/project-thread-4u8iwn, esperando o ok do James para publicar)
+- O alívio escolhido com o robô antigo ficou forte demais: 1,7 morte por andar (44 partidas), contra a meta sugerida de 4.
+- Tabela `EASE` nova: {78, 1, 1}, {81, .92, .84}, {90, .92, .84}, {96, 1, 1}, {105, 1, 1}. Em 33 partidas de mapas novos (sementes 11, 12 e 13), nenhuma
+  fechou nem travou: 3,9 (79 a 84 3,7; 85 a 90 4,0; 91 a 95 4,3; 96 a 100 3,6; 101 a 105 3,8). 1 de 776 andares com 5+ mortos sem experiência.
+- Sem alívio nenhum: 4,6 (33 partidas, ainda com a Duelista fraca), com o pico do 85 ao 90 em 5,6.
+- O 79 (4,5) é mais duro que o 53 ao 78 (1,8) mesmo com a tabela lisa: ali começam os inimigos da cidade dos anões. É assim também no jogo publicado.
+- **Duelista: +3% de dano por nível só no golpe comum** (James escolheu no cartão, 26/12). Em 8 mapas: 5,8 mortes por andar sem o bônus, 2,0
+  assim e 1,6 com o bônus em tudo. Na régua do `Duelo.java` (nível 30, sem talentos, 1 inimigo): 38 sem, 46 assim, 75 com o bônus em tudo; Ladino 41, Guerreiro 38.
+  Por isso a habilidade fica de fora (`ClassEdge.damage` olha `abilityWeapon`).
+- **O robô deixava a Duelista sem arma**: ao equipar, a Campeã pergunta em qual mão, e o robô fechava a janela. Depois de uma armadilha de desarmar ela
+  lutava de mãos vazias até o fim. Medidas dela de antes disso, em qualquer trecho, exageram as mortes.
+- Quedas consertadas: `DwarfKing.KingDamager` percorria a lista de inimigos enquanto ela mudava (1 partida em 66); `Flail.accuracyFactor` sem alvo (1 vez).
+  Nenhuma das duas foi repetida de propósito: a pilha do erro mostra a causa.

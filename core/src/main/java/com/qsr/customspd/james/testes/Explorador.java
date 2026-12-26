@@ -1578,7 +1578,9 @@ public class Explorador {
 		event(what);
 		pending = it;
 		pendingQty = it.quantity();
-		it.execute(hero, action);
+		// a Campeã (Duelista) abre uma janela perguntando em qual mão: o robô põe na principal, senão ficava sem arma
+		if (EquipableItem.AC_EQUIP.equals(action) && it instanceof KindOfWeapon && hero.subClass == com.qsr.customspd.actors.hero.HeroSubClass.CHAMPION) ((KindOfWeapon) it).doEquip(hero);
+		else it.execute(hero, action);
 		return true;
 	}
 

@@ -6,6 +6,8 @@
 - A luta com o Yog volta a ter as fases do jogo original: a fase final, a mais furiosa, só começa quando ele está quase caindo.
 - A Besta Tóxica e o Caranguejo Couraçado só aparecem do 3º andar da masmorra em diante.
 - Rei dos Anões: as etapas da luta acompanham a vida dele. Antes, no andar 105, a segunda leva de súditos não vinha e a luta nunca acabava.
+- Duelista: cada nível dá +3% de dano no golpe comum. A habilidade da arma continua igual.
+- O golpe giratório do mangual e a luta com o Rei dos Anões não fecham mais o jogo em casos raros.
 - A sala do Tengu não fecha mais o jogo quando as armadilhas se apagam.
 - Golpe em quadro lento não conta mais duas vezes, o que podia fechar o jogo com a habilidade da Duelista.
 

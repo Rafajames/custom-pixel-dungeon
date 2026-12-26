@@ -70,7 +70,7 @@ public class Flail extends MeleeWeapon {
 	@Override
 	public float accuracyFactor(Char owner, Char target) {
 		SpinAbilityTracker spin = owner.buff(SpinAbilityTracker.class);
-		if (spin != null) {
+		if (spin != null && target != null) { //sem alvo é só uma conta, não um golpe: não gasta o giro
 			Actor.add(new Actor() {
 				{ actPriority = VFX_PRIO; }
 				@Override

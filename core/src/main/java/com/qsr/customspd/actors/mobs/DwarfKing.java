@@ -744,7 +744,8 @@ public class DwarfKing extends Mob {
 		@Override
 		public void detach() {
 			super.detach();
-			for (Mob m : Dungeon.level.mobs){
+			//cópia: a lista pode mudar no meio da conta, e isso fechava o jogo
+			for (Mob m : Dungeon.level.mobs.toArray(new Mob[0])){
 				if (m instanceof DwarfKing){
 					//arredonda para cima: sobrando escudo com todos os súditos mortos, a luta não acabaria nunca
 					int subjects = Dungeon.isChallenged(Challenges.STRONGER_BOSSES) ? 18 : 12;

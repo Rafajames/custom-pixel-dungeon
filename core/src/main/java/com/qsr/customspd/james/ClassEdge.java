@@ -44,7 +44,7 @@ public class ClassEdge {
 	/** bônus de dano por nível das classes que ficavam para trás; as outras não têm */
 	private static int percentPerLevel(HeroClass cls) {
 		switch (cls) {
-			case MAGE: case ROGUE: return 3;
+			case MAGE: case ROGUE: case DUELIST: return 3;
 			case WARRIOR: return 2;
 			default: return 0;
 		}
@@ -54,6 +54,8 @@ public class ClassEdge {
 	public static int damage(Hero hero, int dmg) {
 		if (hero == null || hero.heroClass == null) return dmg;
 		if (hero.heroClass == HeroClass.SUMMONER) return Math.round(dmg * SUMMONER_BLOW);
+		//Duelista: só no golpe comum. Com o bônus também na habilidade da arma ela batia o dobro dos outros (docs/notas/equilibrio.md)
+		if (hero.heroClass == HeroClass.DUELIST && hero.belongings.abilityWeapon != null) return dmg;
 		int percent = percentPerLevel(hero.heroClass) * hero.lvl;
 		return percent == 0 ? dmg : Math.round(dmg * (100 + percent) / 100f);
 	}
@@ -106,6 +108,7 @@ public class ClassEdge {
 		int percent = percentPerLevel(cls);
 		if (percent == 0) return "";
 		String each = "\n\n" + Tr.t("Each level adds _+") + percent + "%_";
+		if (cls == HeroClass.DUELIST) return each + Tr.t(" damage to normal attacks. Weapon abilities stay the same.");
 		return each + (cls == HeroClass.MAGE ? Tr.t(" damage to blows and wands.") : Tr.t(" damage to every attack."));
 	}
 }
