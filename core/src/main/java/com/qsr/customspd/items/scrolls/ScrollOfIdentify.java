@@ -38,7 +38,7 @@ public class ScrollOfIdentify extends InventoryScroll {
 
 	@Override
 	protected boolean usableOnItem(Item item) {
-		return !item.isIdentified();
+		return !item.isIdentified() || com.qsr.customspd.james.Rarity.hidden(item);
 	}
 
 	@Override

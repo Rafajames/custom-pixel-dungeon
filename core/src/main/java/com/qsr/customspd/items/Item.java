@@ -91,6 +91,12 @@ public class Item implements Bundlable {
 	public boolean unique = false;
 	/** grau do item: 0 comum, 1 raro, 2 épico, 3 lendário (ver james.Rarity e james.Forja) */
 	public int rarity = 0;
+	/** o grau foi revelado (pelo uso, pergaminho ou segunda avaliação); a 1ª avaliação não revela */
+	public boolean gradeKnown = false;
+	/** opção oculta do avaliador: -1 ainda não sorteada, 0 não, 1 sim, 2 já pesquisada */
+	public int hint = -1;
+	/** nível e grau que vieram de presente numa missão: não rendem fragmentos na Bancada (ver james.Prize) */
+	public int giftLevel = 0, giftRarity = 0;
 
 	// These items are preserved even if the hero's inventory is lost via unblessed ankh
 	public boolean keptThoughLostInvent = false;
@@ -444,6 +450,7 @@ public class Item implements Bundlable {
 	}
 
 	public Item identify( boolean byHero ) {
+		gradeKnown = true;
 
 		if (byHero && Dungeon.hero != null && Dungeon.hero.isAlive()){
 			Catalog.setSeen(getClass());
@@ -495,7 +502,7 @@ public class Item implements Bundlable {
 		return null;
 	}
 
-	public Emitter emitter() { return rarity > 0 ? com.qsr.customspd.james.ItemFx.rarity(this) : null; }
+	public Emitter emitter() { return com.qsr.customspd.james.Rarity.shown(this) > 0 ? com.qsr.customspd.james.ItemFx.rarity(this) : null; }
 	
 	public String info() {
 		return desc();
@@ -558,6 +565,10 @@ public class Item implements Bundlable {
 		bundle.put( QUANTITY, quantity );
 		bundle.put( LEVEL, level );
 		bundle.put( "james_rarity", rarity );
+		bundle.put( "james_grade_known", gradeKnown );
+		bundle.put( "james_hint", hint );
+		bundle.put( "james_gift_level", giftLevel );
+		bundle.put( "james_gift_rarity", giftRarity );
 		bundle.put( LEVEL_KNOWN, levelKnown );
 		bundle.put( CURSED, cursed );
 		bundle.put( CURSED_KNOWN, cursedKnown );
@@ -571,6 +582,10 @@ public class Item implements Bundlable {
 	public void restoreFromBundle( Bundle bundle ) {
 		quantity	= bundle.getInt( QUANTITY );
 		rarity		= bundle.getInt( "james_rarity" );
+		gradeKnown	= bundle.getBoolean( "james_grade_known" );
+		hint		= bundle.getInt( "james_hint" );
+		giftLevel	= bundle.getInt( "james_gift_level" );
+		giftRarity	= bundle.getInt( "james_gift_rarity" );
 		levelKnown	= bundle.getBoolean( LEVEL_KNOWN );
 		cursedKnown	= bundle.getBoolean( CURSED_KNOWN );
 		

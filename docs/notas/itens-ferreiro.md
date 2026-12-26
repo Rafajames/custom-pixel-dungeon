@@ -5,9 +5,19 @@
   (`Rarity.java` tabelas e poderes, `Forja.java` regras e "de onde vem o dano", `WndForja.java`). Abre no Ferreiro da
   aldeia e na Bancada. Armas/armaduras +15/30/50% (15/30/60 frag., andar 5/25/50); mágicas +35/75/150% (40/80/150,
   andar 30/60/100). Evolução com peças iguais e `Forge.java` foram removidos. Cajado volta com 30% do nível.
+- **Fragmentos por tipo (26/12, branch claude/project-thread-839q25, sem publicar):** arma, armadura, varinha e anel
+  têm fragmentos próprios que só servem no mesmo tipo. 10 fragmentos dão +1 num item do tipo (MELHORAR ITEM). A troca
+  antiga por Pergaminho de Melhoria saiu. Tabela em `FragmentTable` (aba do diário). Prévia: `fragmentos/previa_tabela_fragmentos_legivel.png`.
 - **Runa de Afiar:** só dos chefes de região (`Bosses.reward`) e rara no mercador (1 em 5, 400 ouro). Desde 24/12 também afia arco, besta e o Cajado do Mago (pancada e magia da varinha guardada, `DamageWand.low`).
 - **Preço no mercador** (`Merchant.base`, vezes a região): 10 fragmentos 175, Pergaminho de Melhoria 300 (era 600 até 25/12, e 10
-  fragmentos valem um pergaminho), Runa de Afiar 400, Elixir de Poder 450, Ankh 750.
+  fragmentos valem um pergaminho), Runa de Afiar 400, Elixir de Poder 450.
+- **Ankh (26/12, em branch, esperando a publicação única):** James pediu no máximo 10 à venda e 1 ou 2 da Sacerdotisa. Lojas fixas (aldeia, 28, 53,
+  79 e 106; 250 a 1250 de ouro) e mercador viajante só no 15, 45, 65, 95 e 125 (`Merchant.ANKHS`; 500 a 2500). Povoados não vendem.
+  De missão: as velas (`Candles`) e o fim do amuleto falso, esse abençoado. Ankh de reserva vale com a mochila caída (`WndResurrect.keepSpares`).
+- **Ouro (26/12, em branch):** `Gold.PLENTY` multiplica os montes: 3 até o andar 10, 2 do 27 ao 52, 1,25 do 60 ao 105, 2 do 106 em diante.
+  Robô, mesmos mapas: até o andar 10, de 871 para 2899; do 1 ao 27, de 4812 para 9868; do 28 ao 52, de 5222 para 9358; do 53 ao 78, de 13449 para 16590;
+  do 79 ao 105, de 22572 para 26608; do 106 ao fim, de 11434 para 20331. Do 1 ao 27, 6 partidas de cada lado; nos outros trechos, 4. Dobrar do 53 ao 105 foi
+  testado e recusado: ali já sobrava ouro.
 - **Bracelete do Mestre Ladrão:** botão Roubar no `WndShop` (lojas e mercador; falha = vendedor foge).
 - **Armas elementais** (Katana de Gelo, Lâmina Trovejante, Martelo Sísmico, Foice Vampírica): ficam,
   exclusivas; desenhos recoloridos do Shattered.
@@ -28,3 +38,5 @@
 ## Falta (ROADMAP)
 - Armas de arremesso em conjuntos (SPD 3.2), depois cristal no estilo 4.0.
 - Mais testes da Forja (custos por grupo).
+- **Avaliador (26/12, sem publicar):** `Appraiser`, na vila, ao lado da loja de madeira (`Villager.ensure`). 1ª avaliação 50 de ouro (tipo e nível), 2ª 150 (grau). Alarme falso em 1 de 4 itens comuns, com brinde.
+  Tudo o que mostra grau pergunta a `Rarity.known`: ficha, brilho, cargas da varinha, Forja e Bancada. Hoje só varinha achada no chão nasce com grau; arma e armadura comuns nascem sempre Comum, então nelas a 2ª avaliação só dá brinde.

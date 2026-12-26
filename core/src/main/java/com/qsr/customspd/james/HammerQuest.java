@@ -65,6 +65,7 @@ public class HammerQuest {
 		wand.identify(false);
 		GLog.p(Tr.t("You received: ") + wand.title());
 		if (!wand.collect()) Dungeon.level.drop(wand, hero.pos).sprite.drop();
+		GameScene.show(new WndMessage(Tr.t("Blacksmith") + ": " + Tr.t("Thank you so much! Here is your reward.") + QuestLine.next(hero, QuestLine.VILLAGE, QuestLine.HAMMER)));
 	}
 
 	public static void onArrive() {

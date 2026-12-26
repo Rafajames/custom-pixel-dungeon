@@ -24,7 +24,7 @@ import com.watabou.utils.Random;
 
 import java.util.ArrayList;
 
-/** Mercador viajante: aparece a cada 10 andares com três itens raros. */
+/** Mercador viajante: aparece a cada 10 andares com três itens raros; em 5 dessas visitas, um Ankh. */
 public class Merchant extends NPC {
 
 	{
@@ -74,6 +74,15 @@ public class Merchant extends NPC {
 		return Floors.common(level) && Floors.number(level) % 10 == 5;
 	}
 
+	/** só 10 Ankhs à venda no jogo todo (James, 26/12): 5 nas lojas fixas (aldeia, 28, 53, 79 e 106) e 5 aqui, nos intervalos entre elas */
+	private static final int[] ANKHS = {15, 45, 65, 95, 125};
+
+	public static boolean ankhHere(String level) {
+		int n = Floors.number(level);
+		for (int a : ANKHS) if (a == n) return here(level);
+		return false;
+	}
+
 	/** lojas montadas pelo mapa (como a da aldeia): os itens do chão passam para a janela do mercador */
 	public static void shopStock(Level level) {
 		for (Mob mob : level.mobs) {
@@ -110,6 +119,7 @@ public class Merchant extends NPC {
 	}
 
 	private void fill() {
+		if (ankhHere(Dungeon.levelName)) stock.add(new com.qsr.customspd.items.Ankh());
 		//equipamentos: melhores a cada faixa de andar
 		int plus = 2 + tier;
 		Generator.Category gear = Random.Int(2) == 0 ? Generator.Category.WEAPON : Generator.Category.ARMOR;
@@ -130,11 +140,10 @@ public class Merchant extends NPC {
 		stock.add(new com.qsr.customspd.james.Comidas.SupplyRation());
 		//exclusivos: alguns por visita, um de cada
 		ArrayList<Item> pool = new ArrayList<>();
-		pool.add(new Fragments().quantity(10));
+		pool.add(new Fragments(Random.Int(Fragments.KINDS)).quantity(10));
 		pool.add(new com.qsr.customspd.items.potions.elixirs.ElixirOfMight());
 		pool.add(new com.qsr.customspd.items.scrolls.ScrollOfUpgrade().identify(false));
 		pool.add(new Arrows(10));
-		pool.add(new com.qsr.customspd.items.Ankh());
 		pool.add(new Slingshot());
 		//novo-item: mercador (não apague esta linha)
 		java.util.Collections.shuffle(pool, new java.util.Random(Random.Long()));
@@ -149,7 +158,7 @@ public class Merchant extends NPC {
 		if (item instanceof com.qsr.customspd.items.potions.elixirs.ElixirOfMight) return 450;
 		if (item instanceof com.qsr.customspd.items.scrolls.ScrollOfUpgrade) return 300; //era 600, com os 10 fragmentos que valem um pergaminho por 175 na mesma janela
 		if (item instanceof Arrows) return 15 * item.quantity();
-		if (item instanceof com.qsr.customspd.items.Ankh) return 750;
+		if (item instanceof com.qsr.customspd.items.Ankh) return 500;
 		return Math.max(150, item.value() * 5);
 	}
 

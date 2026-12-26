@@ -2,7 +2,9 @@ package com.qsr.customspd.james.testes;
 
 import com.qsr.customspd.james.Floors;
 import com.qsr.customspd.james.Forja;
+import com.qsr.customspd.james.FragmentTable;
 import com.qsr.customspd.james.Fragments;
+import com.qsr.customspd.james.WndFragments;
 import com.qsr.customspd.james.MerchantSprite;
 import com.qsr.customspd.james.SharpenRune;
 import com.qsr.customspd.james.WndForja;
@@ -58,11 +60,12 @@ public class ForjaShow {
 		Dungeon.visited = best == null ? new String[0] : new String[]{best};
 	}
 
+	/** n de cada tipo */
 	private static void fragments(Hero hero, int n) {
 		for (Item i : new ArrayList<Item>(hero.belongings.backpack.items)) {
 			if (i instanceof Fragments) i.detachAll(hero.belongings.backpack);
 		}
-		if (n > 0) new Fragments().quantity(n).collect();
+		if (n > 0) for (int k = 0; k < Fragments.KINDS; k++) new Fragments(k).quantity(n).collect();
 	}
 
 	private static <T extends Item> T give(T item, int level) {
@@ -88,7 +91,7 @@ public class ForjaShow {
 				deepest(12);
 				fragments(hero, 22);
 			}
-			int[] at = {5, 30, 55, 80, 105, 130, 155, 180, 205, 230, 255, 280};
+			int[] at = {5, 30, 55, 80, 105, 130, 155, 180, 205, 230, 255, 280, 305, 330, 355, 380, 405, 430, 455, 480};
 			for (int k = 0; k < at.length; k++) {
 				if (step == at[k]) open(k, hero);
 				if (step == at[k] + 18) {
@@ -96,7 +99,7 @@ public class ForjaShow {
 					closeAll();
 				}
 			}
-			if (step > 315) {
+			if (step > 515) {
 				AutoTest.log("OK previa forja");
 				Game.fixedStep = 0;
 				AutoTest.finish();
@@ -152,7 +155,7 @@ public class ForjaShow {
 				GameScene.show(new WndForja(hero, wand));
 				break;
 			case 10: //bancada de desmonte
-				GameScene.show(new WndOptions(Tr.t("Bench"), Tr.t("What do you want to do?"), Tr.t("Dismantle"), Tr.t("Forge")));
+				GameScene.show(new WndOptions(Tr.t("Bench"), Tr.t("What do you want to do?"), Tr.t("Dismantle"), Tr.t("Forge"), Tr.t("Fragment table")));
 				break;
 			case 11: { //mercador com o Bracelete do Mestre Ladrão: botão de roubar a Runa de Afiar
 				com.qsr.customspd.items.artifacts.MasterThievesArmband band = new com.qsr.customspd.items.artifacts.MasterThievesArmband();
@@ -172,6 +175,39 @@ public class ForjaShow {
 				}, 0, 0));
 				break;
 			}
+			case 12: //diário, na aba da tabela de fragmentos
+				give(new Longsword(), 2);
+				give(new com.qsr.customspd.items.rings.RingOfHaste(), 3);
+				give(new com.qsr.customspd.items.rings.RingOfMight(), 0);
+				new com.qsr.customspd.items.weapon.melee.Mace().collect();
+				FragmentTable.select(Fragments.WEAPON);
+				com.qsr.customspd.windows.WndJournal.last_index = 5;
+				GameScene.show(new com.qsr.customspd.windows.WndJournal());
+				break;
+			case 13:
+				GameScene.show(new WndFragments(Fragments.ARMOR));
+				break;
+			case 14:
+				GameScene.show(new WndFragments(Fragments.WAND));
+				break;
+			case 15:
+				GameScene.show(new WndFragments(Fragments.RING));
+				break;
+			case 16: //anel na forja
+				GameScene.show(new WndForja(hero, hero.belongings.getItem(com.qsr.customspd.items.rings.RingOfHaste.class)));
+				break;
+			case 17: //fragmento de anel na mochila
+				for (Item i : hero.belongings.backpack) if (i instanceof Fragments && ((Fragments) i).kind() == Fragments.RING) {
+					GameScene.show(new com.qsr.customspd.windows.WndUseItem(null, i));
+					break;
+				}
+				break;
+			case 18: //ficha do anel: quanto rende
+				GameScene.show(new WndInfoItem(hero.belongings.getItem(com.qsr.customspd.items.rings.RingOfHaste.class)));
+				break;
+			case 19: //a mochila com os quatro tipos
+				GameScene.show(new com.qsr.customspd.windows.WndBag(hero.belongings.backpack));
+				break;
 		}
 	}
 

@@ -69,7 +69,7 @@ public class MiniBoss extends Buff {
 		item.cursed = false;
 		for (int i = 0; i < upgrades; i++) item.upgrade();
 		item.identify(false);
-		for (Item drop : new Item[]{item, new Fragments().quantity(fragments)}) {
+		for (Item drop : new Item[]{item, new Fragments(Fragments.kindOf(item)).quantity(fragments)}) {
 			Dungeon.level.drop(drop, cell).sprite.drop();
 		}
 		GLog.p(Tr.t("The boss dropped a rare item!"));

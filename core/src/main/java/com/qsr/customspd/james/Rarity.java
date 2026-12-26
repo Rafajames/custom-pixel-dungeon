@@ -70,6 +70,11 @@ public class Rarity {
 		return m;
 	}
 
+	/** o valor com o bônus só do grau que o jogador já conhece (textos da ficha) */
+	public static int visible(Item item, int value) {
+		return Math.round(value * mult(item, shown(item)));
+	}
+
 	public static int apply(Item item, int value) {
 		return Math.round(value * mult(item));
 	}
@@ -87,14 +92,31 @@ public class Rarity {
 		return COLORS[rarity];
 	}
 
+	/** o avaliador viu uma opção oculta e o grau ainda não foi revelado (falta o uso, o pergaminho ou a 2ª avaliação) */
+	public static boolean hidden(Item item) {
+		return item.hint == 1 && !item.gradeKnown;
+	}
+
+	/** o jogador já sabe o grau; é o que decide tudo o que a ficha, a Forja e a Bancada podem mostrar */
+	public static boolean known(Item item) {
+		return item.gradeKnown || item.isIdentified() && !hidden(item);
+	}
+
+	/** grau que o jogador pode ver */
+	public static int shown(Item item) {
+		return known(item) ? item.rarity : 0;
+	}
+
 	public static String title(Item item, String name) {
-		if (item.rarity <= 0) return name;
-		if (item.rarity >= MAX && !magic(item)) return legend(item) + " (" + name + ")";
-		return name + " [" + Tr.t(NAMES[Math.min(MAX, item.rarity)]) + "]";
+		int r = shown(item);
+		if (r <= 0) return name;
+		if (r >= MAX && !magic(item)) return legend(item) + " (" + name + ")";
+		return name + " [" + Tr.t(NAMES[Math.min(MAX, r)]) + "]";
 	}
 
 	public static ItemSprite.Glowing glow(Item item) {
-		return item.rarity == 0 ? null : new ItemSprite.Glowing(COLORS[Math.min(MAX, item.rarity)]);
+		int r = shown(item);
+		return r == 0 ? null : new ItemSprite.Glowing(COLORS[Math.min(MAX, r)]);
 	}
 
 	/** o que o grau dá, em uma frase (ficha do item e Forja) */
@@ -115,8 +137,9 @@ public class Rarity {
 	}
 
 	public static String info(Item item) {
-		if (item.rarity <= 0 || !gradable(item)) return "";
-		return Tr.t("\n\nGrade ") + Tr.t(NAMES[Math.min(MAX, item.rarity)]) + ": " + perk(item, item.rarity) + ".";
+		int r = shown(item);
+		if (r <= 0 || !gradable(item)) return "";
+		return Tr.t("\n\nGrade ") + Tr.t(NAMES[Math.min(MAX, r)]) + ": " + perk(item, r) + ".";
 	}
 
 	/** mágicas épicas e lendárias: às vezes não gastam carga */

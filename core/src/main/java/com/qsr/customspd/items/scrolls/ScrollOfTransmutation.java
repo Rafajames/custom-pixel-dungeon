@@ -86,6 +86,9 @@ public class ScrollOfTransmutation extends InventoryScroll {
 			curItem.collect( curUser.belongings.backpack );
 		} else {
 			if (result != item) {
+				result.giftLevel = item.giftLevel;
+				result.gradeKnown = item.gradeKnown;
+				result.hint = item.hint;
 				int slot = Dungeon.quickslot.getSlot(item);
 				if (item.isEquipped(Dungeon.hero)) {
 					item.cursed = false; //to allow it to be unequipped

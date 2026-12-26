@@ -87,6 +87,7 @@ public class Priestess extends NPC {
 			return;
 		}
 		if (hero.belongings.getItem(Amulet.class) == null) {
+			if (Candles.talk(hero)) return;
 			say(Tr.t(Story.PRIESTESS_INTRO));
 			return;
 		}

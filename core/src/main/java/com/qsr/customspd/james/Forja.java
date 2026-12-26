@@ -48,26 +48,37 @@ public class Forja {
 
 	/** fragmentos já gastos na forja deste item (a bancada devolve metade) */
 	public static int spent(Item item) {
-		int[] table = Rarity.magic(item) ? MAGIC_COST : GEAR_COST;
+		return spent(Rarity.magic(item), item.giftRarity, item.rarity);
+	}
+
+	/** o que se paga para ir de um grau ao outro; o grau que veio de presente numa missão não conta */
+	private static int spent(boolean magic, int from, int rarity) {
+		int[] table = magic ? MAGIC_COST : GEAR_COST;
 		int sum = 0;
-		for (int r = 0; r < Math.min(Rarity.MAX, item.rarity); r++) sum += table[r];
+		for (int r = from; r < Math.min(Rarity.MAX, rarity); r++) sum += table[r];
 		return sum;
 	}
 
-	public static int fragments(Hero hero) {
-		int have = 0;
-		for (Item i : hero.belongings.backpack) if (i instanceof Fragments) have += i.quantity();
-		return have;
+	/** o que a bancada devolve pelo grau: metade do que foi gasto */
+	static int refund(boolean magic, int rarity) {
+		return spent(magic, 0, rarity) / 2;
+	}
+
+	/** fragmentos que o herói tem do tipo que este item aceita */
+	public static int fragments(Hero hero, Item item) {
+		int kind = Fragments.kindOf(item);
+		return kind < 0 ? 0 : Fragments.count(hero, kind);
 	}
 
 	/** por que não dá para forjar agora; null se dá */
 	public static String blocked(Hero hero, Item item) {
 		if (item == null) return Tr.t("Choose a weapon, armor or wand.");
 		if (!Rarity.gradable(item)) return Tr.t("This item can't be forged.");
+		if (!Rarity.known(item)) return Tr.t("Identify it first.");
 		if (item.rarity >= Rarity.MAX) return Tr.t("It is already at the highest grade.");
 		if (item.cursed && item.cursedKnown) return Tr.t("Remove the curse before forging.");
 		if (Dungeon.deepestNumber() < depth(item)) return Tr.t("Reach floor ") + depth(item) + Tr.t(" first.");
-		if (fragments(hero) < cost(item)) return Tr.t("Missing ") + (cost(item) - fragments(hero)) + Tr.t(" fragments.");
+		if (fragments(hero, item) < cost(item)) return Tr.t("Missing ") + (cost(item) - fragments(hero, item)) + " " + Fragments.nameOf(Fragments.kindOf(item)) + ".";
 		return null;
 	}
 
@@ -81,28 +92,35 @@ public class Forja {
 		return list;
 	}
 
+	/** os itens da janela: os que têm grau e os que só ganham +1 (anéis) */
+	static boolean accepts(Item item) {
+		return Rarity.gradable(item) || Fragments.improvable(item);
+	}
+
 	/** abre a forja (pode ser chamada fora da linha de desenho) */
 	public static void open(final Hero hero) {
 		Game.runOnRenderThread(new Callback() {
 			@Override public void call() {
 				ArrayList<Item> list = candidates(hero);
-				GameScene.show(new WndForja(hero, list.isEmpty() ? null : list.get(0)));
+				Item first = list.isEmpty() ? null : list.get(0);
+				if (first == null) for (Item i : hero.belongings) if (accepts(i)) { first = i; break; }
+				GameScene.show(new WndForja(hero, first));
 			}
 		});
+	}
+
+	/** por que o grau não aparece */
+	static String unknown(Item item) {
+		return Rarity.hidden(item) ? Tr.t("This item hides something. Use it, read a Scroll of Identify or pay for the appraiser's deeper look to see its grade.")
+				: Tr.t("Identify it first to see its grade.");
 	}
 
 	/** sobe um grau; devolve true se forjou */
 	public static boolean forge(Hero hero, Item item) {
 		if (blocked(hero, item) != null) return false;
-		int left = cost(item);
-		for (Item i : new ArrayList<Item>(hero.belongings.backpack.items)) {
-			if (!(i instanceof Fragments) || left <= 0) continue;
-			int n = Math.min(left, i.quantity());
-			left -= n;
-			if (n == i.quantity()) i.detachAll(hero.belongings.backpack);
-			else i.quantity(i.quantity() - n);
-		}
+		if (!Fragments.spend(hero, Fragments.kindOf(item), cost(item))) return false;
 		item.rarity++;
+		item.gradeKnown = true;
 		if (item instanceof MagesStaff) {
 			MagesStaff staff = (MagesStaff) item;
 			staff.level(Math.round(staff.trueLevel() * STAFF_KEEP));
@@ -224,7 +242,7 @@ public class Forja {
 
 	/** a explicação em texto corrido, para a ficha do item */
 	public static String info(Item item) {
-		if (!Rarity.gradable(item) || Dungeon.hero == null || !item.isIdentified()) return Rarity.info(item);
+		if (!Rarity.gradable(item) || Dungeon.hero == null || !item.isIdentified() || !Rarity.known(item)) return Rarity.info(item);
 		StringBuilder sb = new StringBuilder(Rarity.info(item));
 		sb.append(Tr.t("\n\nWhere it comes from: ")).append(item instanceof Armor ? Tr.t("blocking") : Tr.t("damage##forja")).append(":");
 		for (Line l : explain(Dungeon.hero, item)) sb.append("\n- ").append(l.label).append(": ").append(l.value);

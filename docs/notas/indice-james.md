@@ -94,15 +94,21 @@ Notas: [itens-ferreiro.md](itens-ferreiro.md), [equilibrio.md](equilibrio.md).
 | `Rarity` | Grau do item: Comum, Raro, Épico, Lendário |
 | `Forja` | Regras da forja e "de onde vem o dano" |
 | `WndForja` | Janela da forja |
+| `FragmentTable` | Tabela de quanto cada item rende em fragmentos (aba do diário) |
+| `WndFragments` | Abre a tabela de fragmentos direto na aba do diário |
 | `SalvageBench` | Bancada que desmonta itens |
 | `BenchSprite` | Desenho da bancada |
 | `Fragments` | Fragmentos que pagam a forja |
 | `ArcaneCore` | Item da missão do Grande Cajado |
 | `MasterKey` | Chave Esqueleto |
 | `TeleportRune` | Runa de teleporte |
+| `WndRuneTown` | Runa cheia (10 cargas): menu das vilas abertas, só de ida |
 | `TransmutationRecipe` | Receita do Pergaminho da Transmutação |
 | `Comidas` | Comidas do Shattered e frutas |
+| `Alquimista` | A alquimista da vila inicial: 3 missões na fila (frutas, poções, ouro) e o teste automático dela |
+| `Bebidas` | Bebidas da alquimista (milkshake, vitamina, café, chá) e o efeito curto de cada uma |
 | `Festas` | Datas das festas |
+| `Appraiser` | Avaliador: 1ª avaliação (tipo e nível), 2ª avaliação (grau), compra e vende |
 | `Merchant` | Mercador viajante |
 | `MerchantSprite` | Desenho do mercador |
 | `WndShop` | Janela de compra, com o botão Roubar |
@@ -162,8 +168,11 @@ Notas: [historia.md](historia.md), [povoados.md](povoados.md).
 | `Story` | A história: Aldric, Brígida, resgates e o final |
 | `Ending` | Fim do amuleto, volta no tempo e recompensas |
 | `FakeAmulet` | O amuleto falso do andar 27 |
+| `Candles` | Missão das velas do templo: três velas valem um Ankh |
 | `RescueTasks` | A tarefa antes de cada resgate |
 | `Priestess` | A Sacerdotisa Brígida |
+| `QuestLine` | Fila das missões de cada vila: ordem, quem está na vez e a próxima pessoa |
+| `Prize` | Arma rara, épica ou lendária que as missões pagam, conforme a classe |
 | `Towns` | Povoados 2 a 5: moradores, missões e portal |
 | `Villager` | Moradores da aldeia |
 | `VillagerSprite` | Desenho dos moradores |
@@ -208,6 +217,7 @@ Não mudam a partida. Nota: [publicacao-ci.md](publicacao-ci.md). As prévias ro
 | Arquivo | O que é |
 |---|---|
 | `testes/AutoTest` | Teste dos andares; chama todos os outros |
+| `testes/AlchemistShow` | Prévia da alquimista na vila (`JAMES_VITRINE=alquimista`) |
 | `testes/ItemCheck` | Confere todos os itens |
 | `testes/PowerCheck` | Mede dano e efeito dos poderes e dos especiais de cajado |
 | `testes/SaveCheck` | Sair no meio do turno não estraga a gravação |
@@ -226,6 +236,9 @@ Não mudam a partida. Nota: [publicacao-ci.md](publicacao-ci.md). As prévias ro
 | `testes/Partida` | Simulação dos 137 andares. Vitrine `partida` |
 | `testes/Jogador` | Escolhas do jogador na simulação |
 | `testes/Vitrine` | Base das cenas e prévia das varinhas. Vitrines `vazio`, `escolha`, `carga`, `carga_fogo` e `extra`; outro nome mostra o vento |
+| `testes/AppraiserShow` | Prévia do Avaliador: aviso da opção oculta, ficha antes e depois da 2ª avaliação. Vitrine `avaliador` |
+| `testes/WandIdShow` | Quando uma varinha nova se identifica com o uso, antes e depois de ganhar experiência. Vitrine `varinhaid` |
+| `testes/BenchShow` | Bancada, Forja e Avaliador juntos: o que aceitam, quanto rende o desmonte, grau oculto e o Avaliador na vila. Vitrine `bancada` |
 | `testes/AmuletShow` | Prévia do amuleto falso. Vitrine `amuleto` |
 | `testes/ArenaShow` | Prévia dos mini chefes. Vitrines `chefes` e `chefes2` (só os novos) |
 | `testes/BowShow` | Prévia do Besteiro. Vitrine `arco` |

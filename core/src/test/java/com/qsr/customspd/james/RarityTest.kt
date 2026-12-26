@@ -7,7 +7,7 @@ import org.junit.Test
 
 class RarityTest {
 
-    private fun item(rarity: Int) = object : Item() {}.apply { this.rarity = rarity }
+    private fun item(rarity: Int, known: Boolean = true) = object : Item() {}.apply { this.rarity = rarity; gradeKnown = known }
 
     @Test
     fun rollStaysInRangeWithExpectedSpread() {
@@ -27,6 +27,12 @@ class RarityTest {
         assertEquals(115, Rarity.apply(item(1), 100))
         assertEquals(130, Rarity.apply(item(2), 100))
         assertEquals(150, Rarity.apply(item(3), 100))
+    }
+
+    // o grau só aparece depois de revelado (uso, pergaminho ou segunda avaliação)
+    @Test
+    fun hiddenGradeStaysOutOfTheTitle() {
+        assertEquals("Espada", Rarity.title(item(3, known = false), "Espada"))
     }
 
     @Test

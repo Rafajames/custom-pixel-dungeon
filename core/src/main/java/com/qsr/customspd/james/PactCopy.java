@@ -367,6 +367,7 @@ public class PactCopy extends DirectableAlly {
 				|| item instanceof com.qsr.customspd.items.keys.SkeletonKey
 				|| item instanceof com.qsr.customspd.plants.Rotberry.Seed
 				|| item instanceof HammerQuest.Hammer
+				|| item instanceof Candles.Candle
 				|| item instanceof Masters.Piece
 				|| item instanceof Masters.MasterScroll
 				|| item instanceof com.qsr.customspd.james.boss.ArenaStuff.Gear;
