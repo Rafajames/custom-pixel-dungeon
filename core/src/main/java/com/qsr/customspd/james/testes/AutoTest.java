@@ -1526,6 +1526,16 @@ public class AutoTest {
 			boolean ally = Scaling.hp(Dungeon.hero) == 1f;
 			boolean tiers = com.qsr.customspd.actors.hero.Talent.MAX_TALENT_TIERS == 6
 					&& Dungeon.hero.talents.get(5).containsKey(com.qsr.customspd.actors.hero.Talent.MT_CRIT);
+			//andares puxados: de 4 a 8 andares entre um e outro, nunca dois seguidos nem no andar de um chefe
+			StringBuilder hardList = new StringBuilder();
+			boolean rhythm = true;
+			for (int n = 1, last = 0; n <= Floors.path().size(); n++) {
+				if (!com.qsr.customspd.james.HardFloors.at(n)) continue;
+				if (last > 0 && (n - last < 4 || n - last > 8)) rhythm = false;
+				last = n;
+				hardList.append(n).append(' ');
+			}
+			log((rhythm && hardList.length() > 0 ? "OK" : "FALHA") + " andares puxados: " + hardList);
 			boolean ok = e > 0 && hp && cap && exp && modes && ally && tiers;
 			log((ok ? "OK" : "FALHA") + " escala andar=" + Floors.number(Dungeon.levelName) + " extra=" + e
 					+ " rato vida " + base.HT + "->" + r.HT + " limite " + base.maxLvl + "->" + r.maxLvl

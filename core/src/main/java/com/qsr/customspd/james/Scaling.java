@@ -91,8 +91,8 @@ public class Scaling {
 		}
 		return EASE[EASE.length - 1][what];
 	}
-	public static float easeHp()     { return ease(1); }
-	public static float easeDamage() { return ease(2); }
+	public static float easeHp()     { return ease(1) * HardFloors.hp(); }
+	public static float easeDamage() { return ease(2) * HardFloors.damage(); }
 
 	/** nível esperado do herói num andar (número mostrado) */
 	public static float level(int number) {

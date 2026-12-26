@@ -144,6 +144,7 @@ Notas: [regioes-andares.md](regioes-andares.md), [cenario.md](cenario.md), [equi
 | `MapWnd` | Base das duas janelas de mapa |
 | `WndFloors` | Atalho de teste para escolher andar |
 | `Portal` | Portal arcano da vila, dos povoados e do chefe: arco, redemoinho e o herói entrando (`travel`) |
+| `HardFloors` | Andares puxados: um andar comum mais difícil entre dois chefes ou mini chefes |
 | `Scaling` | Força dos inimigos andar a andar |
 | `NewMobs` | Cinco inimigos novos, um por região |
 | `Hazards` | Perigos: gelo escorregadio, fendas, desabamento |

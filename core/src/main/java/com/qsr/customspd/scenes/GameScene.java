@@ -549,6 +549,7 @@ public class GameScene extends PixelScene {
 				case TRAPS:     GLog.w(Messages.get(this, "traps"));    break;
 				case SECRETS:   GLog.w(Messages.get(this, "secrets"));  break;
 			}
+			if (com.qsr.customspd.james.HardFloors.here()) GLog.n(com.qsr.customspd.james.HardFloors.warning());
 
 			for (Mob mob : Dungeon.level.mobs) {
 				if (!mob.buffs(ChampionEnemy.class).isEmpty()) {
