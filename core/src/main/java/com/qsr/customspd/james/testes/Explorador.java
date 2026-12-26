@@ -350,9 +350,15 @@ public class Explorador {
 				stuck("morreu " + deathsFloor + " vezes aqui (último: " + (e == null ? "algo que não via" : e.name()) + ")");
 				return;
 			}
+			reborn = REBORN;
 		}
 		ankhsBefore = hero.belongings.getAllItems(Ankh.class).size();
 		track();
+		if (reborn && myTurn) {
+			reborn = false;
+			rebirth(hero);
+			return;
+		}
 
 		// a cada minuto de relógio real: quantos quadros e decisões passaram (acha andar lento sem turno)
 		pulseFrames++;
@@ -459,6 +465,8 @@ public class Explorador {
 		if (maintenance(hero)) return;
 
 		if (pylonTask(hero)) return;
+
+		if (baitTask(hero)) return;
 
 		if (enemy != null) {
 			lastDoing = "luta com " + enemy.name();
@@ -665,6 +673,57 @@ public class Explorador {
 			}
 		}
 		return false;
+	}
+
+	private static java.lang.reflect.Field eatingField;
+	private static int baits;
+
+	/** Fera Ratazana só sente dano comendo: joga a isca perto dela, bate enquanto ela come e, sem isca, fica longe */
+	private static boolean baitTask(Hero hero) {
+		com.qsr.customspd.james.boss.BossKinds.RatBeast beast = null;
+		for (Mob m : new ArrayList<>(Dungeon.level.mobs)) if (m instanceof com.qsr.customspd.james.boss.BossKinds.RatBeast && m.isAlive()) beast = (com.qsr.customspd.james.boss.BossKinds.RatBeast) m;
+		if (beast == null || beast.invisible > 0) return false;
+		// as ratazanas da ninhada vêm primeiro
+		Mob near = nearestEnemy(hero);
+		if (near == null || (near != beast && Dungeon.level.adjacent(hero.pos, near.pos))) return false;
+		try {
+			if (eatingField == null) {
+				eatingField = com.qsr.customspd.james.boss.BossKinds.RatBeast.class.getDeclaredField("eating");
+				eatingField.setAccessible(true);
+			}
+			if (eatingField.getInt(beast) > 0) {
+				lastDoing = "luta com " + beast.name();
+				fight(hero, beast);
+				return true;
+			}
+		} catch (ReflectiveOperationException e) {
+			event("não consegui ler a Fera: " + e);
+			return false;
+		}
+		if (hero.HP < hero.HT * 0.35f) {
+			for (Item it : items(hero)) if (it instanceof PotionOfHealing && use(hero, it, Potion.AC_DRINK, "bebeu Poção de Cura com " + hero.HP + "/" + hero.HT + " contra " + beast.name())) return true;
+		}
+		com.watabou.utils.SparseArray<Heap> heaps = Dungeon.level.heaps;
+		int onFloor = -1;
+		for (Heap h : heaps.valueList()) if (h.peek() instanceof com.qsr.customspd.james.boss.ArenaStuff.Bait) onFloor = h.pos;
+		com.qsr.customspd.james.boss.ArenaStuff.Bait bait = hero.belongings.getItem(com.qsr.customspd.james.boss.ArenaStuff.Bait.class);
+		if (onFloor < 0 && bait != null) {
+			lastDoing = "jogar a isca";
+			if (++baits <= 2) event("jogou a isca para a Fera Ratazana");
+			bait.cast(hero, beast.pos);
+			return true;
+		}
+		// à espera da isca: a casa vizinha mais longe dela
+		lastDoing = "ficar longe da Fera Ratazana";
+		int best = -1;
+		for (int o : PathFinder.NEIGHBOURS8) {
+			int c = hero.pos + o;
+			if (!Dungeon.level.passable[c] || Dungeon.level.avoid[c] || harmful(c) || Actor.findChar(c) != null) continue;
+			if (Dungeon.level.trueDistance(c, beast.pos) > Dungeon.level.trueDistance(hero.pos, beast.pos)
+					&& (best < 0 || Dungeon.level.trueDistance(c, beast.pos) > Dungeon.level.trueDistance(best, beast.pos))) best = c;
+		}
+		if (best >= 0 && hero.handle(best)) hero.next(); else hero.rest(false);
+		return true;
 	}
 
 	// ---------- Runa de Teleporte ----------
@@ -1203,7 +1262,7 @@ public class Explorador {
 	private static void lastLine(String why) {
 		Hero h = Dungeon.hero;
 		AutoTest.log("JOGADOR fim (" + why + ") " + h.heroClass + " andar=" + floorNumber + " nivel=" + h.lvl + " mortes=" + deaths
-				+ " primeira_morte_andar=" + firstDeath + " faltou_comida=" + noFood + " missoes=" + questsDone + "/" + questsTaken + " gastou=" + spent + " vendeu=" + earned + " tiros=" + shots + " habilidades=" + abilities + " runa=" + runeUses + " desmontou=" + salvaged + " forjou=" + forged + " poderes=" + powersUsed.toString().replace(',', ';') + " alquimia=" + brews.toString().replace(',', ';') + " sem_tempo=" + noTimeBy.toString().replace(',', ';') + " portas=" + doorsOpened + " sementes=" + countOf(Dungeon.hero, com.qsr.customspd.plants.Plant.Seed.class) + " erros_do_robo=" + robotErrors + " minutos=" + (System.currentTimeMillis() - startMs) / 60000
+				+ " primeira_morte_andar=" + firstDeath + " faltou_comida=" + noFood + " missoes=" + questsDone + "/" + questsTaken + " gastou=" + spent + " vendeu=" + earned + " tiros=" + shots + " habilidades=" + abilities + " cajado=" + staffShots + " sino=" + bells + " iscas=" + baits + " runa=" + runeUses + " desmontou=" + salvaged + " forjou=" + forged + " poderes=" + powersUsed.toString().replace(',', ';') + " alquimia=" + brews.toString().replace(',', ';') + " sem_tempo=" + noTimeBy.toString().replace(',', ';') + " portas=" + doorsOpened + " sementes=" + countOf(Dungeon.hero, com.qsr.customspd.plants.Plant.Seed.class) + " erros_do_robo=" + robotErrors + " minutos=" + (System.currentTimeMillis() - startMs) / 60000
 				+ " build=" + (judge == null ? "" : judge.build()));
 	}
 
@@ -1304,6 +1363,27 @@ public class Explorador {
 	private static boolean hurtingBuff(Hero hero) {
 		for (Buff x : hero.buffs()) if (x.type == Buff.buffType.NEGATIVE) return true;
 		return false;
+	}
+
+	/** JAMES_RENASCE=perto volta ao jeito antigo: revive com pouca vida ao lado de quem o matou */
+	private static final boolean REBORN = !"perto".equals(System.getenv("JAMES_RENASCE"));
+	private static boolean reborn;
+
+	/** morreu: recomeça na entrada do andar com a vida cheia, como quem volta a jogar, e não insiste no item que o matou.
+	 *  Em arena fechada fica onde está, só com a vida cheia. */
+	private static void rebirth(Hero hero) {
+		hero.HP = lastHeroHP = hero.HT;
+		if ("pegar item".equals(lastDoing)) ignore.add(lastTarget);
+		int cell = Dungeon.level.entrance();
+		if (Dungeon.level.locked || Dungeon.level instanceof com.qsr.customspd.levels.BossFloor || cell < 0) return;
+		if (Actor.findChar(cell) != null) {
+			int free = -1;
+			for (int o : PathFinder.NEIGHBOURS8) if (Dungeon.level.passable[cell + o] && Actor.findChar(cell + o) == null) free = cell + o;
+			if (free < 0) return;
+			cell = free;
+		}
+		com.qsr.customspd.items.scrolls.ScrollOfTeleportation.teleportToLocation(hero, cell);
+		hero.spendAndNext(1f);
 	}
 
 	private static void giveAnkh() {
@@ -1556,6 +1636,7 @@ public class Explorador {
 			}
 		}
 		// poderes (energia do livro): usa quando tem
+		if (bell(hero)) return;
 		if (power(hero, enemy)) return;
 		// inimigo forte: poções de arremesso e pergaminhos de luta
 		if (strong) {
@@ -1579,6 +1660,13 @@ public class Explorador {
 			for (Item it : items(hero)) {
 				if (it instanceof Wand && ((Wand) it).curCharges > 0 && zap((Wand) it, hero, enemy.pos)) return;
 			}
+			// o Cajado do Mago e do Invocador também atira
+			com.qsr.customspd.items.weapon.melee.MagesStaff staff = hero.belongings.weapon instanceof com.qsr.customspd.items.weapon.melee.MagesStaff
+					? (com.qsr.customspd.items.weapon.melee.MagesStaff) hero.belongings.weapon : hero.belongings.getItem(com.qsr.customspd.items.weapon.melee.MagesStaff.class);
+			if (staff != null && staff.heldWand() != null && staff.heldWand().curCharges > 0 && zap(staff.heldWand(), hero, enemy.pos)) {
+				if (++staffShots == 1) event("atirou com o cajado pela primeira vez");
+				return;
+			}
 			// arco, besta ou estilingue, que não gastam munição
 			if (shoot(hero, enemy, d)) return;
 			// arma de arremesso
@@ -1594,7 +1682,20 @@ public class Explorador {
 		go(hero, enemy.pos);
 	}
 
-	private static int shots, abilities;
+	private static int shots, abilities, staffShots, bells;
+
+	/** Invocador: chama o companheiro do Sino dos Pactos quando ele não está vivo e há carga */
+	private static boolean bell(Hero hero) {
+		if (!(hero.belongings.artifact instanceof com.qsr.customspd.james.Treasure.PactBell)) return false;
+		for (Mob m : new ArrayList<>(Dungeon.level.mobs)) if (m instanceof com.qsr.customspd.james.Servant.Companion && m.isAlive()) return false;
+		if (!hero.belongings.artifact.actions(hero).contains("POWER")) return false;
+		float before = clock();
+		hero.belongings.artifact.execute(hero, "POWER");
+		// sem carga ou sem lugar o turno não passa: segue a luta
+		if (hero.ready && clock() == before && Actor.isActing(hero)) return false;
+		if (++bells == 1) event("chamou o companheiro do Sino pela primeira vez");
+		return true;
+	}
 
 	/** o tiro comum da Caçadora, do Besteiro e da Druida, como tocar no inimigo com ele na mira */
 	private static boolean shoot(Hero hero, Mob enemy, int d) {

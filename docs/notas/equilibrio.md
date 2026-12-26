@@ -203,14 +203,19 @@
 - A branch tem os três ajustes, o conserto da queda nos andares de mini chefe, o conserto da animação e o robô rápido.
 - Medir um trecho aqui: `bash tools/jogar_lote.sh SAIDA 101-137 todas "7 8 9"`. James pediu o teste do jogo inteiro dividido em várias conversas.
 
-## Trecho 1 a 27 na junção (26/12, só medição, nada mudado no jogo)
-- 33 partidas (11 personagens, sementes 7, 8 e 9) no commit 7411d10: todas chegaram ao fim, nenhuma queda nem partida presa.
-- Mortes do robô por andar: 2 a 10 com 3,2 (sem o 7), 11 a 26 com 0,6 (sem os mini chefes). O Ankh do robô o revive com pouca vida ao lado do
-  mesmo inimigo, então um encontro ruim vale até 12 mortes: do 2 ao 10, 36 andares com 12 mortes são metade do total. **Olhe também a parte dos
-  andares com alguma morte**: 51% do 2 ao 10, 22% do 11 ao 26.
-- Experiência: só 1 andar com 5+ mortos e zero XP (no 7). Nível 16 a 19 no fim do 27. Chefe do 27 vencido nas 33.
-- **Inimigos fortes já no 1º andar da masmorra** (o "andar 2" do robô): a Besta Tóxica (`NewMobs`, 12%) e o Caranguejo Couraçado (`RareMobs`, vida
-  x1,6 e casca extra) são caranguejos do Shattered, que lá só vêm do 3º andar em diante. Falta o James decidir se começam mais tarde.
-- **Invocador** é o que destoa: 8,8 mortes por andar do 2 ao 10 e morte em 96% dos andares; do 11 em diante, 1,0. Falta saber se é o robô ou ele.
-- Limites do robô: no 7, 26 de 33 partidas chegaram a 12 mortes, 23 delas lutando com a Fera Ratazana; no 27 ele vence e não faz a história do amuleto falso, então "pula".
+## Trecho 1 a 27 na junção (26/12, em branch, esperando o ok do James)
+- **Mudança no jogo**: a Besta Tóxica e o Caranguejo Couraçado só aparecem do 3º andar da masmorra em diante (`NewMobs.CRAB_DEPTH`). São
+  caranguejos do Shattered, que lá só vêm no 3º. O coordenador mandou seguir; o James ainda não aprovou.
+- **Efeito, medido nos dois primeiros andares da masmorra** (88 partidas de cada lado, mesmo robô): 2,28 para 1,29 mortes por andar
+  (erro 0,25 e 0,16). No 1º andar, de 1,7 para 0,65. Nas 33 partidas do 1 ao 27 o efeito some no meio da sorte (0,92 e 0,85 do 2 ao 10).
+- **O robô é que exagerava o começo**: com o jogo igual, só consertar o robô baixou o 2 ao 10 de 3,2 para 0,9 e o 11 ao 26 de 0,6 para 0,15.
+  Agora ele, ao morrer, recomeça na entrada do andar com a vida cheia e não volta ao item que o matou (`JAMES_RENASCE=perto` traz o jeito
+  antigo; em arena fechada fica no lugar, só com a vida cheia); joga a isca da Fera Ratazana (andar 7: de 26 partidas com 12 mortes para
+  nenhuma); atira com o cajado e chama o companheiro do Sino.
+- **Por isso os números do 50 em diante, medidos com o robô antigo, não se comparam com estes** e precisam ser medidos de novo.
+- **Invocador não é fraco**: o robô nunca atirava com o cajado (o Mago também não) nem chamava o companheiro. Agora 0,7 por andar do 2 ao 10,
+  abaixo da média. Entre os 11, vai de 0,25 (Espectral) a 1,5 (Clérigo e Duelista); com 3 partidas de cada, só a sorte já explica boa parte.
+- Com a mudança, 33 partidas: 2 a 10 com 0,85 (erro 0,13), 11 a 26 com 0,23, sem contar mini chefes. Experiência em todo andar, nível 15 a 18 no
+  fim do 27, nenhuma queda. O que mais mata no começo: gás de armadilha, espectros, enxame de moscas e piranhas.
+- O robô não faz a história do amuleto falso no 27: vence o chefe e "pula".
 - O aviso "waited more than 10 seconds on levelgen" aparece em toda troca de andar no robô rápido e é falso: o relógio do jogo corre acelerado.
