@@ -1332,7 +1332,7 @@ public class Explorador {
 	private static void lastLine(String why) {
 		Hero h = Dungeon.hero;
 		AutoTest.log("JOGADOR fim (" + why + ") " + h.heroClass + " andar=" + floorNumber + " nivel=" + h.lvl + " mortes=" + deaths
-				+ " primeira_morte_andar=" + firstDeath + " faltou_comida=" + noFood + " missoes=" + questsDone + "/" + questsTaken + " gastou=" + spent + " vendeu=" + earned + " tiros=" + shots + " habilidades=" + abilities + " cajado=" + staffShots + " sino=" + bells + " iscas=" + baits + " runa=" + runeUses + " desmontou=" + salvaged + " forjou=" + forged + " poderes=" + powersUsed.toString().replace(',', ';') + " alquimia=" + brews.toString().replace(',', ';') + " sem_tempo=" + noTimeBy.toString().replace(',', ';') + " portas=" + doorsOpened + " sementes=" + countOf(Dungeon.hero, com.qsr.customspd.plants.Plant.Seed.class) + " erros_do_robo=" + robotErrors + " minutos=" + (System.currentTimeMillis() - startMs) / 60000
+				+ " primeira_morte_andar=" + firstDeath + " faltou_comida=" + noFood + " missoes=" + questsDone + "/" + questsTaken + " gastou=" + spent + " vendeu=" + earned + " tiros=" + shots + " habilidades=" + abilities + " cajado=" + staffShots + " sino=" + bells + " iscas=" + baits + " marcas=" + marks + " espirituais=" + spirits + " runa=" + runeUses + " desmontou=" + salvaged + " forjou=" + forged + " poderes=" + powersUsed.toString().replace(',', ';') + " alquimia=" + brews.toString().replace(',', ';') + " sem_tempo=" + noTimeBy.toString().replace(',', ';') + " portas=" + doorsOpened + " sementes=" + countOf(Dungeon.hero, com.qsr.customspd.plants.Plant.Seed.class) + " erros_do_robo=" + robotErrors + " minutos=" + (System.currentTimeMillis() - startMs) / 60000
 				+ " build=" + (judge == null ? "" : judge.build()));
 	}
 
@@ -1723,6 +1723,7 @@ public class Explorador {
 			}
 		}
 		if (duelistAbility(hero, enemy, d)) return;
+		if (huntressAction(hero)) return;
 		// quina no caminho: o tiro nem sai do lugar, então anda até o inimigo em vez de ficar parado
 		boolean clear = new com.qsr.customspd.mechanics.Ballistica(hero.pos, enemy.pos, com.qsr.customspd.mechanics.Ballistica.PROJECTILE).collisionPos != hero.pos;
 		if (d > 1 && clear) {
@@ -1796,6 +1797,31 @@ public class Explorador {
 		GameScene.handleCell(enemy.pos);
 		if (GameScene.isCellSelecting()) GameScene.cancelCellSelector();
 		if (++abilities == 1) event("usou a habilidade da arma pela primeira vez");
+		return true;
+	}
+
+	private static int marks, spirits;
+
+	/** Caçadora: o botão de ação. Marca do Atirador (depois de um arremesso) e Tiro Espiritual (a cada 5 flechas certas) */
+	private static boolean huntressAction(Hero hero) {
+		if (hero.heroClass != HeroClass.HUNTRESS) return false;
+		com.qsr.customspd.actors.buffs.SnipersMark mark = hero.buff(com.qsr.customspd.actors.buffs.SnipersMark.class);
+		if (mark != null) {
+			mark.doAction();
+			// sem linha de tiro a marca fica: segue a luta normal
+			if (hero.buff(com.qsr.customspd.actors.buffs.SnipersMark.class) == null) {
+				if (++marks == 1) event("usou a Marca do Atirador pela primeira vez");
+				return true;
+			}
+		}
+		com.qsr.customspd.james.SpiritFocus focus = hero.buff(com.qsr.customspd.james.SpiritFocus.class);
+		if (focus == null || !focus.ready()) return false;
+		focus.doAction();
+		if (GameScene.isCellSelecting()) { // ninguém na linha de tiro
+			GameScene.cancelCellSelector();
+			return false;
+		}
+		if (++spirits == 1) event("usou o Tiro Espiritual pela primeira vez");
 		return true;
 	}
 

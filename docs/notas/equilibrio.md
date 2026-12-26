@@ -231,3 +231,23 @@
   fim do 27, nenhuma queda. O que mais mata no começo: gás de armadilha, espectros, enxame de moscas e piranhas.
 - O robô não faz a história do amuleto falso no 27: vence o chefe e "pula".
 - O aviso "waited more than 10 seconds on levelgen" aparece em toda troca de andar no robô rápido e é falso: o relógio do jogo corre acelerado.
+
+## Teste do 28 ao 52 na junção (26/12, 33 partidas do robô rápido, sementes 7, 8 e 9, commit 7411d10; só medição)
+- As 33 partidas terminaram, sem travar nem fechar. O aviso "10 seconds on levelgen" no relatório é o relógio acelerado do robô.
+- Mortes por andar: 2,9 (erro 0,4); sem os andares de chefe (32, 37, 42, 47 e 52), 2,6. Meta sugerida, que o James não confirmou: 2.
+  Esses andares não mudaram com a tabela `EASE`. Quase metade dos andares passa sem morte; em 106 de 825 o robô chegou a 12.
+- **Destoam**: Caçadora 7,2 e Duelista 6,2. Sem as duas a média é 2,0. Druida 3,4, Ladino 3,4, Besteiro 3,0, Mago 3,0, Clérigo 2,3,
+  Guerreiro 2,2, Invocador 0,4, Espectral 0,4, Lutador 0,1. São 3 partidas de cada.
+- **Chefes**: 37 (Lich) 7,6, com 12 mortes em 19 das 33 partidas, quase sempre para os espectros; 42 (Lorde Demônio) 5,9; 47 4,1; 32 1,9.
+  Não se sabe quanto disso é o robô, que renasce no meio dos espectros.
+- 52 (Tengu) deu 1,2, mas 10 das 33 partidas pularam o andar: o robô só procura chefe sumido nas arenas novas (`boss()` no
+  `Explorador.java`), não na do Tengu. O número é mais baixo do que devia.
+- Experiência: nenhum dos 759 andares com 5 ou mais mortos ficou em zero. Nível 25 a 28 no 52, parecido entre os 11.
+- Tudo andar a andar: `/mnt/project-files/jogador/trecho_28-52_26-12/partidas.csv`.
+- **Caçadora: era o robô** (26/12). Ele nunca usava o Tiro Espiritual, o especial dela a cada 5 flechas certas. Ensinado (`huntressAction` no
+  `Explorador.java`), ela foi de 7,2 para 4,7 nos mesmos 6 mapas e deu 3,6 em 8 mapas novos; juntando os 14, 4,1 mortes por andar. O dano que ela
+  leva por inimigo morto caiu pela metade. O Besteiro, com o mesmo robô nos 8 mapas novos, deu 4,1: os dois arqueiros ficam iguais.
+  Nada mudou no jogo. Medidas da Caçadora de antes disso, em qualquer trecho, exageram as mortes.
+- Os dois arqueiros ainda ficam acima da média (2,9). A Caçadora morre mais no começo do trecho (29 ao 36, perto de 6) e pouco do 43 em diante,
+  fora o 47. O robô não recua, não usa a armadilha do Besteiro nem marca o inimigo com arremesso, e a dose disso não foi medida.
+- Testado e sem ganho claro na Caçadora: arremessar para ganhar a Marca do Atirador (4,4) e bater de perto com a arma da mão (4,2).

@@ -4,6 +4,7 @@
 
 - Do andar 53 ao 137 os inimigos ficaram mais leves, na medida de cada trecho: a dificuldade sobe devagar até o fim.
 - A luta com o Yog volta a ter as fases do jogo original: a fase final, a mais furiosa, só começa quando ele está quase caindo.
+- A Besta Tóxica e o Caranguejo Couraçado só aparecem do 3º andar da masmorra em diante.
 - Golpe em quadro lento não conta mais duas vezes, o que podia fechar o jogo com a habilidade da Duelista.
 
 ## Voltar para um mini chefe
