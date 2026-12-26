@@ -115,7 +115,7 @@ public class Appraiser extends NPC {
 		final int cost = deepCost();
 		GameScene.show(new WndOptions(Tr.t("Appraiser"),
 				Tr.t("I see a hidden option on this item. Want me to dig deeper? It costs more."),
-				Tr.t("Pay ") + cost + Tr.t(" gold"), Tr.t("Not now")) {
+				Tr.t("Pay for a deeper look") + ": " + cost, Tr.t("Not now")) {
 			@Override
 			protected void onSelect(int index) {
 				if (index != 0) return;
