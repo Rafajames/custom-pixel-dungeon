@@ -398,3 +398,21 @@
 - **Atenção**: 28 ao 78 e 79 em diante foram acertados com partidas curtas. Se o exagero continua mais fundo, esses trechos estão mais fáceis do que a
   medida diz: o 28, 29 e 31 dão 0,7 e a meta sugerida é 2. Conferir com partidas desde o 1º andar antes de mexer ou publicar.
 - Do 1 ao 27 nesta versão: 2 a 10 com 0,8; 11 a 26 com 0,65; puxados com 1,0 e os outros com 0,5.
+
+## Andares 28 a 52 vindo do primeiro andar, e o herói guardado (26/12, junção 0f5f172, só medição)
+- Seis personagens aqui (24 partidas, sementes 23 a 26) e cinco na conversa do 28 ao 52 (40 partidas, sementes 23 a 30, nota na branch ycsm8i). Nenhuma travou.
+- **As 11 classes, com o mesmo peso: 1,1 morte por andar** (meta sugerida: 2). Puxados 1,6, chefes e mini chefes 1,2, outros 0,9.
+- **O mesmo trecho medido de três jeitos**, com os seis personagens (erro entre parênteses):
+
+| Do 28 ao 52 | Total | Puxados | Chefes | Outros |
+| --- | --- | --- | --- | --- |
+| Partida desde o 1º andar | 1,1 (0,2) | 1,6 (0,4) | 1,3 (0,3) | 0,8 (0,2) |
+| Herói guardado, começando no 28 | 1,3 (0,3) | 1,8 (0,4) | 2,0 (0,5) | 1,0 (0,3) |
+| Herói montado, começando no 28 | 2,7 (0,2) | 4,1 (0,4) | 3,5 (0,4) | 2,0 (0,2) |
+
+- **O herói guardado serve no lugar da partida longa**: a diferença cabe na sorte. O montado exagera umas 3 vezes do 28 ao 36 e umas 2 vezes do 38 ao 51.
+  O 28 ao 78 foi acertado com ele, então está mais fácil do que a nota de lá diz.
+- **Como usar**: a partida longa grava o herói ao chegar no 28, 53, 79 e 106. `HEROIS=/mnt/project-files/jogador/herois bash tools/jogar_lote.sh SAIDA 28-52 todas "31 32"`.
+  A pasta tem os do 28 e do 53 (11 classes). O herói volta com tudo o que juntou; o andar é gerado de novo, com a semente da partida.
+  Se a dificuldade antes do 28 mudar muito, é preciso guardar heróis novos.
+- Sorte entre mapas é grande: a Caçadora deu 1,1 numa rodada e 2,7 na outra. Não comparar personagens com menos de 8 partidas de cada.
