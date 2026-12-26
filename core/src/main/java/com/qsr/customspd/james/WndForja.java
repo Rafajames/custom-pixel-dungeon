@@ -123,7 +123,7 @@ public class WndForja extends Window {
 		}
 		float half = (WIDTH - 2) / 2f;
 		if (Fragments.improvable(item)) {
-			RedButton plus = new RedButton(Tr.t("+1 (%d fragments)", Fragments.PER_UPGRADE), 7) {
+			RedButton plus = new RedButton(Tr.t("+1 (%d fragments)", Fragments.PER_UPGRADE), 6) {
 				@Override protected void onClick() {
 					if (Fragments.improve(hero, item)) reopen(item);
 				}
@@ -132,7 +132,7 @@ public class WndForja extends Window {
 			plus.setRect(0, pos, half, 16);
 			add(plus);
 		}
-		RedButton table = new RedButton(Tr.t("Fragment table"), 7) {
+		RedButton table = new RedButton(Tr.t("Fragment table"), 6) {
 			@Override protected void onClick() { GameScene.show(new WndFragments(kind)); }
 		};
 		boolean alone = !Fragments.improvable(item);
