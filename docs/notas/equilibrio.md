@@ -351,3 +351,9 @@
 - **Proposta: a última**, com `{10, 1, 1}` antes e `{27, 1.2, 1.8}` depois, para emendar com o `{30, 1.15, 1.45}`. O pior golpe tirou 57% da vida, nenhum
   mata de vida cheia. Sobe de 0,4 (11 a 16) para 1,0 (23 a 26). Destoam nela: Besteiro 1,6 e Invocador 0,1. Só golpe direto entrou nessa conta.
 - Estátua animada no 1º andar da masmorra tirou 31 de um herói com 25 de vida. É opcional, como no Shattered.
+- **Aplicada na branch dcbmz9** (commit 99f0b79, a mando do coordenador, sem publicar, sem ok do James) e conferida em mapas novos (33 partidas do 1 ao
+  32, sementes 10 a 12): nenhuma travou; 11 a 26 com 0,85 (erro 0,08), 28 a 31 com 0,87. Passagem sem salto: 1,1 no 26, 0,1 no 27 (chefe), 0,3 no
+  28, 1,3 no 29, 1,2 no 30, 1,0 no 31. Mini chefes de 0,0 a 0,3.
+- **Os puxados 15, 20 e 25 continuam sem se destacar**: 0,8, e os outros 0,9 (nos mapas antigos, 0,9 contra 0,6). Para o James sentir, falta mais força neles.
+- **Um golpe injusto em 8.308**: no 23, uma estátua animada tirou 106 em cada 100 da vida da Druida. Sugestão: a estátua não receber o aumento
+  de dano da tabela. O segundo pior golpe tirou 53%.
