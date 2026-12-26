@@ -1,0 +1,470 @@
+JOGADOR inicio WARRIOR limite 100 min, runa: não tem
+EVENTO andar 0 (null): subclasse BERSERKER
+EVENTO andar 0 (null): começa no andar 50 no nível 23
+EVENTO andar 50 (9s): foi ao povoado Carn Dubh
+JOGADOR andar=50 nome=9s nivel=23 vida=130 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=0
+EVENTO andar 0 (CarnDubh): aceitou missão de Brother Fergus (Você tem 0 de 1.)
+EVENTO andar 0 (CarnDubh): aceitou missão de Morag, the Gravedigger (Inimigos derrotados: 0 de 25.)
+EVENTO andar 0 (CarnDubh): voltou do povoado
+JOGADOR andar=0 nome=CarnDubh nivel=23 vida=130 turnos=35 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=0
+EVENTO andar 50 (9s): voltou para um andar já visitado
+EVENTO andar 50 (9s): bebeu Poção de Cura com 45/130 contra espectro
+EVENTO andar 50 (9s): bebeu Poção de Cura com 39/130 contra espectro
+EVENTO andar 50 (9s): bebeu Poção de Cura com 45/130 contra espectro
+EVENTO andar 50 (9s): comeu ração
+JOGADOR andar=50 nome=9s nivel=23 vida=130 turnos=424 mortos=25 dado=1222 tomado=439 mortes=0 itens=24 ouro=210 seg=14
+EVENTO andar 51 (9z1): leu Mapeamento
+EVENTO andar 51 (9z1): foi ao povoado Carn Dubh
+JOGADOR andar=51 nome=9z1 nivel=23 vida=130 turnos=118 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=210 seg=2
+EVENTO andar 0 (CarnDubh): comeu ração
+EVENTO andar 0 (CarnDubh): CUMPRIU missão de Morag, the Gravedigger
+EVENTO andar 0 (CarnDubh): melhorou espada curta desgastada para +8
+EVENTO andar 0 (CarnDubh): voltou do povoado
+JOGADOR andar=0 nome=CarnDubh nivel=23 vida=130 turnos=19 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=210 seg=0
+EVENTO andar 51 (9z1): voltou para um andar já visitado
+EVENTO andar 51 (9z1): MORREU (nível 23, perto de Mestre, fazendo luta com Mestre, CustomMob Log Berserk Chill chão:29)
+EVENTO andar 51 (9z1): jogou poção gélida em guarda da prisão
+EVENTO andar 51 (9z1): MORREU (nível 23, perto de DM-100, fazendo luta com DM-100, DM100 Log Berserk chão:29)
+EVENTO andar 51 (9z1): MORREU (nível 23, perto de espectro, fazendo luta com espectro, Wraith Wraith Wraith Log Berserk chão:2)
+EVENTO andar 51 (9z1): MORREU (nível 23, perto de ninguém, fazendo pegar item, gás:ToxicGas Log Berserk chão:29)
+EVENTO andar 51 (9z1): comeu ração
+EVENTO andar 51 (9z1): MORREU (nível 23, perto de ninguém, fazendo pegar item, gás:ToxicGas Log Berserk chão:29)
+EVENTO andar 51 (9z1): MORREU (nível 23, perto de ninguém, fazendo pegar item, gás:ToxicGas Log Berserk chão:29)
+EVENTO andar 51 (9z1): MORREU (nível 23, perto de Cópia de Sombra do Tengu, fazendo luta com Cópia de Sombra do Tengu, Log Berserk chão:29)
+EVENTO andar 51 (9z1): MORREU (nível 23, perto de Brigão, fazendo luta com Brigão, CustomMob Log Berserk chão:29)
+EVENTO andar 51 (9z1): MORREU (nível 23, perto de guarda da prisão, fazendo luta com guarda da prisão, Guard Log Berserk chão:29)
+EVENTO andar 51 (9z1): MORREU (nível 23, perto de DM-100, fazendo luta com DM-100, DM100 Log Berserk chão:29)
+EVENTO andar 51 (9z1): comeu ração
+JOGADOR andar=51 nome=9z1 nivel=24 vida=135 turnos=624 mortos=27 dado=1405 tomado=415 mortes=10 itens=8 ouro=210 seg=15
+EVENTO andar 52 (10): ABRIU porta trancada
+EVENTO andar 52 (10): MORREU (nível 24, perto de Tengu, fazendo luta com Tengu, Log Berserk LockedFloor chão:1)
+EVENTO andar 52 (10): MORREU (nível 24, perto de Tengu, fazendo luta com Tengu, Tengu Log Berserk LockedFloor chão:19)
+EVENTO andar 52 (10): MORREU (nível 24, perto de Tengu, fazendo luta com Tengu, Tengu Log Berserk LockedFloor chão:1)
+EVENTO andar 52 (10): MORREU (nível 24, perto de Tengu, fazendo luta com Tengu, Log Berserk LockedFloor Burning chão:1)
+EVENTO andar 52 (10): MORREU (nível 24, perto de Tengu, fazendo luta com Tengu, gás:FireBlob Log Berserk LockedFloor Burning chão:1)
+JOGADOR andar=52 nome=10 nivel=24 vida=135 turnos=300 mortos=1 dado=730 tomado=190 mortes=5 itens=1 ouro=210 seg=6
+EVENTO andar 53 (11): foi ao povoado Caer Rhew
+JOGADOR andar=53 nome=11 nivel=24 vida=135 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=210 seg=0
+EVENTO andar 0 (CaerRhew): aceitou missão de Eithne, the Smith (Você tem 0 de 15.)
+EVENTO andar 0 (CaerRhew): aceitou missão de Saoirse, the Healer (Você tem 2 de 3.)
+EVENTO andar 0 (CaerRhew): comeu ração
+EVENTO andar 0 (CaerRhew): aceitou missão de Lorcan, the Hunter (Inimigos derrotados: 0 de 40.)
+EVENTO andar 0 (CaerRhew): voltou do povoado
+JOGADOR andar=0 nome=CaerRhew nivel=24 vida=135 turnos=68 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=210 seg=0
+EVENTO andar 53 (11): voltou para um andar já visitado
+EVENTO andar 53 (11): bebeu poção da força
+EVENTO andar 53 (11): melhorou armadura de couro para +8
+EVENTO andar 53 (11): MORREU (nível 24, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute Log Berserk chão:6)
+EVENTO andar 53 (11): MORREU (nível 24, perto de Xamã da Tempestade, fazendo luta com Xamã da Tempestade, Log Berserk chão:1)
+EVENTO andar 53 (11): colocou anel da sorte
+EVENTO andar 53 (11): MORREU (nível 24, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute Log Berserk Hex chão:29)
+EVENTO andar 53 (11): usou poção da pressa contra Quebra-Rochas
+EVENTO andar 53 (11): MORREU (nível 24, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm Brute Log Berserk Hex Haste chão:29)
+EVENTO andar 53 (11): ABRIU porta trancada
+EVENTO andar 53 (11): comeu salgado
+EVENTO andar 53 (11): MORREU (nível 25, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Log Berserk chão:14)
+EVENTO andar 53 (11): MORREU (nível 25, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Log Berserk chão:14)
+EVENTO andar 53 (11): MORREU (nível 25, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Log Berserk chão:14)
+EVENTO andar 53 (11): MORREU (nível 25, perto de Xamã da Tempestade, fazendo luta com Xamã da Tempestade, Log Berserk Hex CircleBack chão:6)
+EVENTO andar 53 (11): vendeu escudo redondo por 120
+EVENTO andar 53 (11): vendeu espada florescente por 90
+EVENTO andar 53 (11): vendeu katana por 80
+EVENTO andar 53 (11): vendeu armadura de malha de espinhos por 270
+EVENTO andar 53 (11): vendeu armadura de couro de ofuscamento por 60
+EVENTO andar 53 (11): vendeu armadura vampírica por 80
+EVENTO andar 53 (11): comprou bengala doce por 300
+EVENTO andar 53 (11): comprou ração pequena por 150
+EVENTO andar 53 (11): comprou ração pequena por 150
+EVENTO andar 53 (11): comprou poção da cura por 450
+EVENTO andar 53 (11): bebeu Poção de Cura com 18/140 contra Quebra-Rochas
+JOGADOR andar=53 nome=11 nivel=25 vida=140 turnos=534 mortos=22 dado=2191 tomado=398 mortes=8 itens=27 ouro=221 seg=14
+EVENTO andar 54 (12): comeu ração
+EVENTO andar 54 (12): bebeu Poção de Cura com 47/145 contra Gnoll Bruto
+EVENTO andar 54 (12): melhorou espada curta desgastada para +9
+EVENTO andar 54 (12): bebeu Poção de Cura com 44/145 contra Torreta Mágica
+JOGADOR andar=54 nome=12 nivel=26 vida=145 turnos=306 mortos=9 dado=1035 tomado=230 mortes=0 itens=16 ouro=727 seg=7
+EVENTO andar 55 (13): foi ao povoado Caer Rhew
+JOGADOR andar=55 nome=13 nivel=26 vida=145 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=727 seg=0
+EVENTO andar 0 (CaerRhew): CUMPRIU missão de Saoirse, the Healer
+EVENTO andar 0 (CaerRhew): voltou do povoado
+JOGADOR andar=0 nome=CaerRhew nivel=26 vida=145 turnos=23 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=727 seg=0
+EVENTO andar 55 (13): voltou para um andar já visitado
+EVENTO andar 55 (13): jogou poção da chama líquida em DM-200
+EVENTO andar 55 (13): comeu bengala doce
+EVENTO andar 55 (13): ABRIU porta trancada
+EVENTO andar 55 (13): bebeu Poção de Cura com 25/145 contra Quebra-Rochas
+EVENTO andar 55 (13): bebeu Poção de Cura com 49/145 contra Quebra-Rochas
+JOGADOR andar=55 nome=13 nivel=27 vida=150 turnos=312 mortos=10 dado=1217 tomado=192 mortes=0 itens=7 ouro=1272 seg=7
+EVENTO andar 56 (14): foi ao povoado Carn Dubh
+JOGADOR andar=56 nome=14 nivel=27 vida=150 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1272 seg=0
+EVENTO andar 0 (CarnDubh): comeu ração pequena
+EVENTO andar 0 (CarnDubh): CUMPRIU missão de Brother Fergus
+EVENTO andar 0 (CarnDubh): colocou anel da energia
+EVENTO andar 0 (CarnDubh): voltou do povoado
+JOGADOR andar=0 nome=CarnDubh nivel=27 vida=150 turnos=133 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1272 seg=2
+EVENTO andar 56 (14): voltou para um andar já visitado
+EVENTO andar 56 (14): foi ao povoado Caer Rhew
+JOGADOR andar=56 nome=14 nivel=27 vida=150 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1272 seg=0
+EVENTO andar 0 (CaerRhew): CUMPRIU missão de Lorcan, the Hunter
+EVENTO andar 0 (CaerRhew): comeu ração pequena
+EVENTO andar 0 (CaerRhew): voltou do povoado
+JOGADOR andar=0 nome=CaerRhew nivel=27 vida=150 turnos=26 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1272 seg=0
+EVENTO andar 56 (14): voltou para um andar já visitado
+EVENTO andar 56 (14): jogou poção gélida em DM-200
+EVENTO andar 56 (14): leu pergaminho do terror contra Torreta Mágica
+EVENTO andar 56 (14): jogou poção da chama líquida em DM-200
+EVENTO andar 56 (14): MORREU (nível 27, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm DM200 Log Energy Berserk ImprovisedProjectileCooldown chão:6)
+EVENTO andar 56 (14): MORREU (nível 27, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Log Energy Berserk ImprovisedProjectileCooldown chão:6)
+EVENTO andar 56 (14): bebeu poção da força
+EVENTO andar 56 (14): comeu ração
+EVENTO andar 56 (14): ABRIU porta trancada
+EVENTO andar 56 (14): leu pergaminho do terror contra Goblin
+EVENTO andar 56 (14): leu pergaminho do terror contra Goblin
+EVENTO andar 56 (14): MORREU (nível 27, perto de Goblin, fazendo luta com Goblin, CustomMob Log Energy Berserk chão:1)
+EVENTO andar 56 (14): comeu ração de suprimento
+EVENTO andar 56 (14): ABRIU porta trancada
+EVENTO andar 56 (14): MORREU (nível 28, perto de estátua animada, fazendo luta com estátua animada, Statue Log Energy Berserk chão:6)
+EVENTO andar 56 (14): comeu salgado
+JOGADOR andar=56 nome=14 nivel=28 vida=155 turnos=752 mortos=21 dado=2365 tomado=309 mortes=4 itens=12 ouro=2185 seg=18
+EVENTO andar 57 (14a): bebeu Poção de Cura com 12/155 contra Garimpeiro
+EVENTO andar 57 (14a): ABRIU porta trancada
+EVENTO andar 57 (14a): MORREU (nível 28, perto de Torreta Mágica, fazendo luta com DM-200, Log Energy Berserk chão:14)
+EVENTO andar 57 (14a): MORREU (nível 28, perto de DM-200, fazendo luta com DM-200, DM200 Log Energy Berserk chão:14)
+EVENTO andar 57 (14a): comeu ração
+EVENTO andar 57 (14a): bebeu poção da força
+EVENTO andar 57 (14a): melhorou armadura de couro para +9
+EVENTO andar 57 (14a): MORREU (nível 28, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm RockWorm Log Energy Berserk ParalysisResist chão:20)
+EVENTO andar 57 (14a): MORREU (nível 28, perto de Torreta Mágica, fazendo luta com Torreta Mágica, Log Energy Berserk chão:6)
+JOGADOR andar=57 nome=14a nivel=28 vida=155 turnos=474 mortos=17 dado=1738 tomado=358 mortes=4 itens=17 ouro=2616 seg=11
+EVENTO andar 58 (14b): MORREU (nível 28, perto de Garimpeiro, fazendo luta com Garimpeiro, CustomMob Log Energy Berserk chão:1)
+EVENTO andar 58 (14b): MORREU (nível 28, perto de Goblin, fazendo luta com Goblin, CustomMob gás:CaveIn Log Energy Berserk chão:20)
+EVENTO andar 58 (14b): MORREU (nível 28, perto de Torreta Mágica, fazendo luta com Torreta Mágica, Log Energy Berserk chão:1)
+EVENTO andar 58 (14b): MORREU (nível 29, perto de Golem de Rocha Negra, fazendo luta com Golem de Rocha Negra, BedrockGolem Log Energy Berserk chão:1)
+EVENTO andar 58 (14b): MORREU (nível 29, perto de Golem de Rocha Negra, fazendo luta com Golem de Rocha Negra, BedrockGolem Log Energy Berserk chão:1)
+EVENTO andar 58 (14b): MORREU (nível 29, perto de Golem de Rocha Negra, fazendo luta com Golem de Rocha Negra, BedrockGolem Log Energy Berserk chão:1)
+EVENTO andar 58 (14b): MORREU (nível 29, perto de Golem de Rocha Negra, fazendo luta com Golem de Rocha Negra, BedrockGolem Log Energy Berserk chão:1)
+EVENTO andar 58 (14b): MORREU (nível 29, perto de Golem de Rocha Negra, fazendo luta com Golem de Rocha Negra, BedrockGolem Log Energy Berserk chão:1)
+EVENTO andar 58 (14b): MORREU (nível 29, perto de Golem de Rocha Negra, fazendo luta com Golem de Rocha Negra, BedrockGolem Log Energy Berserk chão:1)
+EVENTO andar 58 (14b): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 58 (14b): mochila (19/41): WarScythe ScaleArmor PlateArmor ScaleArmor WandOfBlastWave WandOfLightning WandOfPrismaticLight Void PotionOfPurity ScrollOfRemoveCurse Ankh Ankh Ankh Ankh Stylus Torch Recycle Waterskin VelvetPouch(1) fome=450
+EVENTO andar 58 (14b): comeu ração
+JOGADOR andar=58 nome=14b nivel=29 vida=160 turnos=219 mortos=6 dado=901 tomado=334 mortes=9 itens=4 ouro=2616 seg=5
+EVENTO andar 59 (14c): bebeu Invisibilidade para fugir de Homem-Morcego
+EVENTO andar 59 (14c): ABRIU porta trancada
+EVENTO andar 59 (14c): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 59 (14c): mochila (20/41): WarScythe ScaleArmor PlateArmor ScaleArmor WandOfBlastWave WandOfLightning WandOfPrismaticLight Void PotionOfPurity PotionOfLevitation ScrollOfRemoveCurse Ankh Ankh Ankh Ankh Stylus Torch Recycle Waterskin VelvetPouch(1) fome=450
+EVENTO andar 59 (14c): comeu ração
+EVENTO andar 59 (14c): leu pergaminho do terror contra Gnoll Bruto
+JOGADOR andar=59 nome=14c nivel=29 vida=160 turnos=441 mortos=16 dado=1682 tomado=91 mortes=0 itens=6 ouro=2842 seg=11
+EVENTO andar 60 (14d): comeu ração
+EVENTO andar 60 (14d): MORREU (nível 29, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm CustomMob Bat Log Energy Berserk chão:29)
+EVENTO andar 60 (14d): MORREU (nível 29, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm Log Energy Berserk chão:2)
+EVENTO andar 60 (14d): ABRIU porta trancada
+EVENTO andar 60 (14d): desmontou itens: +27 fragmentos (tem 27)
+EVENTO andar 60 (14d): FORJOU espada curta desgastada para Raro
+EVENTO andar 60 (14d): comeu ração
+EVENTO andar 60 (14d): ABRIU porta trancada
+EVENTO andar 60 (14d): ABRIU porta trancada
+EVENTO andar 60 (14d): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 60 (14d): mochila (20/41): WandOfBlastWave WandOfLightning WandOfPrismaticLight Void PotionOfPurity PotionOfLevitation ScrollOfRemoveCurse ScrollOfRecharging ScrollOfTeleportation ScrollOfIdentify Ankh Ankh Ankh Ankh Stylus Torch Fragments Recycle Waterskin VelvetPouch(3) fome=450
+EVENTO andar 60 (14d): comeu ração
+EVENTO andar 60 (14d): leu Teleporte para fugir de Gnoll Bruto
+EVENTO andar 60 (14d): situação: luta com Homem-Lagarto, alvo 522, herói em 494, vida 43/160
+JOGADOR andar=60 nome=14d nivel=29 vida=160 turnos=883 mortos=25 dado=2639 tomado=184 mortes=2 itens=12 ouro=2842 seg=20
+EVENTO andar 61 (14e): MORREU (nível 29, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute Log Energy Berserk chão:1)
+EVENTO andar 61 (14e): comeu melancia
+EVENTO andar 61 (14e): ABRIU porta trancada
+EVENTO andar 61 (14e): MORREU (nível 29, perto de aranha da caverna, fazendo luta com aranha da caverna, Log Energy Berserk chão:6)
+EVENTO andar 61 (14e): MORREU (nível 29, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm Log Energy Berserk ParalysisResist chão:2)
+EVENTO andar 61 (14e): comeu banana
+EVENTO andar 61 (14e): ABRIU porta trancada
+EVENTO andar 61 (14e): comeu ração de suprimento
+EVENTO andar 61 (14e): jogou poção gélida em Homem-Morcego
+EVENTO andar 61 (14e): MORREU (nível 29, perto de Homem-Morcego, fazendo luta com Homem-Morcego, CustomMob Spinner Log Energy Berserk Chill chão:1)
+EVENTO andar 61 (14e): melhorou espada curta desgastada para +10
+JOGADOR andar=61 nome=14e nivel=29 vida=160 turnos=745 mortos=23 dado=2420 tomado=250 mortes=4 itens=8 ouro=3274 seg=17
+EVENTO andar 62 (14f): MORREU (nível 29, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute Log Energy Berserk chão:6)
+EVENTO andar 62 (14f): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 62 (14f): mochila (23/41): AssassinsBlade WandOfBlastWave WandOfLightning WandOfPrismaticLight Void RingOfLuck EtherealChains PotionOfPurity PotionOfLevitation PotionOfMindVision ScrollOfRemoveCurse ScrollOfRecharging ScrollOfIdentify Ankh Ankh Ankh Ankh Stylus Torch Fragments Recycle Waterskin VelvetPouch(5) fome=450
+EVENTO andar 62 (14f): comeu ração
+EVENTO andar 62 (14f): ABRIU porta trancada
+EVENTO andar 62 (14f): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 62 (14f): mochila (24/41): AssassinsBlade BattleAxe WandOfBlastWave WandOfLightning WandOfPrismaticLight Void RingOfLuck EtherealChains PotionOfPurity PotionOfLevitation PotionOfMindVision ScrollOfRemoveCurse ScrollOfRecharging ScrollOfIdentify Ankh Ankh Ankh Ankh Stylus Torch Fragments Recycle Waterskin VelvetPouch(5) fome=450
+EVENTO andar 62 (14f): comeu ração
+EVENTO andar 62 (14f): situação: luta com Homem-Morcego, alvo 1057, herói em 995, vida 15/160
+EVENTO andar 62 (14f): MORREU (nível 29, perto de Vampiro, fazendo luta com Vampiro, CustomMob Log Energy Berserk chão:1)
+EVENTO andar 62 (14f): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 62 (14f): mochila (25/41): AssassinsBlade BattleAxe WandOfBlastWave WandOfLightning WandOfPrismaticLight Void RingOfLuck EtherealChains PotionOfPurity PotionOfLevitation PotionOfMindVision PotionOfHaste ScrollOfRemoveCurse ScrollOfRecharging ScrollOfIdentify Ankh Ankh Ankh Ankh Stylus Torch Fragments Recycle Waterskin VelvetPouch(5) fome=450
+EVENTO andar 62 (14f): comeu ração
+EVENTO andar 62 (14f): MORREU (nível 29, perto de Homem-Morcego, fazendo luta com Homem-Morcego, CustomMob Log Energy Berserk chão:2)
+EVENTO andar 62 (14f): ABRIU porta trancada
+EVENTO andar 62 (14f): comeu salgado
+EVENTO andar 62 (14f): ABRIU porta trancada
+EVENTO andar 62 (14f): situação: descanso, alvo 199, herói em 170, vida 71/160
+EVENTO andar 62 (14f): ABRIU porta trancada
+EVENTO andar 62 (14f): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 62 (14f): comeu ração
+EVENTO andar 62 (14f): leu pergaminho do acalento contra Vampiro
+EVENTO andar 62 (14f): MORREU (nível 29, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm Log Energy Berserk HoldFast Paralysis ParalysisResist chão:6)
+JOGADOR andar=62 nome=14f nivel=29 vida=160 turnos=1287 mortos=32 dado=3559 tomado=280 mortes=4 itens=7 ouro=3748 seg=41
+EVENTO andar 63 (14g): ABRIU porta trancada
+EVENTO andar 63 (14g): usou poção da pressa contra Rei de Diamante
+EVENTO andar 63 (14g): MORREU (nível 29, perto de Rei de Diamante, fazendo luta com Rei de Diamante, DiamondKing Log Energy Berserk Haste ParalysisResist chão:1)
+EVENTO andar 63 (14g): MORREU (nível 29, perto de Rei de Diamante, fazendo luta com Rei de Diamante, DiamondKing Log Energy Berserk Haste Paralysis ParalysisResist chão:1)
+EVENTO andar 63 (14g): MORREU (nível 29, perto de Rei de Diamante, fazendo luta com Rei de Diamante, DiamondKing Log Energy Berserk Haste ParalysisResist chão:1)
+EVENTO andar 63 (14g): MORREU (nível 29, perto de Rei de Diamante, fazendo luta com Rei de Diamante, DiamondKing Log Energy Berserk ParalysisResist chão:1)
+EVENTO andar 63 (14g): MORREU (nível 29, perto de Rei de Diamante, fazendo luta com Rei de Diamante, DiamondKing Log Energy Berserk chão:1)
+EVENTO andar 63 (14g): MORREU (nível 29, perto de Rei de Diamante, fazendo luta com Rei de Diamante, DiamondKing Log Energy Berserk Paralysis ParalysisResist chão:1)
+EVENTO andar 63 (14g): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 63 (14g): mochila (24/41): AssassinsBlade BattleAxe WandOfBlastWave WandOfLightning WandOfPrismaticLight Void RingOfLuck EtherealChains PotionOfPurity PotionOfLevitation PotionOfMindVision ScrollOfRemoveCurse ScrollOfRecharging ScrollOfIdentify Ankh Ankh Ankh Ankh Stylus Torch Fragments Recycle Waterskin VelvetPouch(6) fome=450
+EVENTO andar 63 (14g): comeu ração
+JOGADOR andar=63 nome=14g nivel=30 vida=165 turnos=301 mortos=12 dado=1511 tomado=248 mortes=6 itens=0 ouro=3748 seg=7
+EVENTO andar 64 (14h): bebeu Poção de Cura com 40/165 contra Gnoll Bruto
+JOGADOR andar=64 nome=14h nivel=30 vida=165 turnos=129 mortos=5 dado=535 tomado=171 mortes=0 itens=2 ouro=3748 seg=3
+EVENTO andar 65 (14i): MORREU (nível 30, perto de ninguém, fazendo explorar, Log Energy Berserk chão:20)
+EVENTO andar 65 (14i): comeu ração
+EVENTO andar 65 (14i): comprou ração por 450
+EVENTO andar 65 (14i): comprou ração por 450
+EVENTO andar 65 (14i): comprou bolo azul por 450
+EVENTO andar 65 (14i): comprou bengala doce por 450
+EVENTO andar 65 (14i): comprou pergaminho do Aprimoramento por 900
+EVENTO andar 65 (14i): comprou fragmentos por 525
+EVENTO andar 65 (14i): melhorou armadura de couro para +10
+EVENTO andar 65 (14i): MORREU (nível 30, perto de Goblin, fazendo luta com Goblin, CustomMob Log Energy Berserk chão:1)
+EVENTO andar 65 (14i): bebeu Poção de Cura com 44/165 contra Xamã da Tempestade
+EVENTO andar 65 (14i): ABRIU porta trancada
+EVENTO andar 65 (14i): desmontou itens: +57 fragmentos (tem 79)
+EVENTO andar 65 (14i): FORJOU armadura de couro para Raro
+EVENTO andar 65 (14i): FORJOU espada curta desgastada para Épico
+EVENTO andar 65 (14i): FORJOU armadura de couro para Épico
+EVENTO andar 65 (14i): comeu ração
+EVENTO andar 65 (14i): MORREU (nível 30, perto de gnoll xamã, fazendo luta com gnoll xamã, Log Energy Berserk chão:6)
+EVENTO andar 65 (14i): comeu ração
+EVENTO andar 65 (14i): MORREU (nível 30, perto de ninguém, fazendo pegar item, gás:ToxicGas Log Energy Berserk chão:20)
+EVENTO andar 65 (14i): MORREU (nível 30, perto de ninguém, fazendo pegar item, gás:ToxicGas Log Energy Berserk chão:20)
+EVENTO andar 65 (14i): situação: pegar item, alvo 1410, herói em 1259, vida 6/165
+EVENTO andar 65 (14i): comeu bolo azul
+EVENTO andar 65 (14i): MORREU (nível 30, perto de ninguém, fazendo pegar item, gás:ToxicGas Log Energy Berserk chão:20)
+JOGADOR andar=65 nome=14i nivel=30 vida=165 turnos=995 mortos=23 dado=2576 tomado=462 mortes=6 itens=6 ouro=712 seg=26
+EVENTO andar 66 (14j): MORREU (nível 30, perto de gnoll xamã, fazendo luta com gnoll xamã, BlueShaman Log Energy Berserk chão:1)
+EVENTO andar 66 (14j): bebeu Poção de Cura com 35/165 contra Quebra-Rochas
+EVENTO andar 66 (14j): comeu bengala doce
+EVENTO andar 66 (14j): ABRIU porta trancada
+JOGADOR andar=66 nome=14j nivel=30 vida=165 turnos=406 mortos=13 dado=1455 tomado=95 mortes=1 itens=9 ouro=712 seg=9
+EVENTO andar 67 (14k): melhorou espada curta desgastada para +11
+EVENTO andar 67 (14k): comeu ração de suprimento
+EVENTO andar 67 (14k): ATAQUE SEM EFEITO contra espectro (herói 1586, inimigo 1587, ação null, arma espada curta desgastada, fazendo luta com espectro)
+EVENTO andar 67 (14k): comeu salgado
+EVENTO andar 67 (14k): ABRIU porta trancada
+EVENTO andar 67 (14k): bebeu Invisibilidade para fugir de Goblin
+EVENTO andar 67 (14k): bebeu Invisibilidade para fugir de Goblin
+EVENTO andar 67 (14k): leu pergaminho do acalento contra Goblin
+EVENTO andar 67 (14k): MORREU (nível 30, perto de Goblin, fazendo luta com Goblin, CustomMob Brute Log Energy Berserk chão:20)
+EVENTO andar 67 (14k): usou poção da pressa contra Matriarca das Teias
+EVENTO andar 67 (14k): comeu abacaxi
+JOGADOR andar=67 nome=14k nivel=30 vida=165 turnos=836 mortos=27 dado=2496 tomado=257 mortes=1 itens=11 ouro=1539 seg=19
+EVENTO andar 68 (14l): leu Mapeamento
+EVENTO andar 68 (14l): MORREU (nível 30, perto de Goblin, fazendo luta com Goblin, CustomMob Log Energy Berserk chão:1)
+EVENTO andar 68 (14l): ABRIU porta trancada
+EVENTO andar 68 (14l): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 68 (14l): mochila (28/41): Sword PlateArmor WandOfBlastWave WandOfLightning WandOfPrismaticLight Void WindWand EtherealChains PotionOfPurity PotionOfLevitation PotionOfMindVision PotionOfLiquidFlame PotionOfFrost ScrollOfRemoveCurse ScrollOfRecharging ScrollOfIdentify ScrollOfMirrorImage Ankh Ankh Ankh Ankh Stylus Torch Fragments Bomb Recycle Waterskin VelvetPouch(8) fome=450
+EVENTO andar 68 (14l): comeu ração
+EVENTO andar 68 (14l): jogou poção da chama líquida em General Anão
+EVENTO andar 68 (14l): jogou poção da chama líquida em General Anão
+EVENTO andar 68 (14l): jogou poção da chama líquida em General Anão
+EVENTO andar 68 (14l): jogou poção gélida em General Anão
+EVENTO andar 68 (14l): usou pergaminho da imagem espelhada contra General Anão
+EVENTO andar 68 (14l): MORREU (nível 30, perto de General Anão, fazendo luta com General Anão, DwarfGeneral CustomMob CustomMob Log Energy Berserk ImprovisedProjectileCooldown chão:1)
+EVENTO andar 68 (14l): MORREU (nível 30, perto de General Anão, fazendo luta com General Anão, DwarfGeneral CustomMob CustomMob CustomMob CustomMob CustomMob CustomMob Log Energy Berserk ImprovisedProjectileCooldown chão:1)
+JOGADOR andar=68 nome=14l nivel=32 vida=175 turnos=339 mortos=19 dado=3612 tomado=136 mortes=3 itens=2 ouro=1539 seg=9
+EVENTO andar 69 (14m): comeu ração
+EVENTO andar 69 (14m): ABRIU porta trancada
+EVENTO andar 69 (14m): comeu salgado
+EVENTO andar 69 (14m): MORREU (nível 32, perto de Goblin, fazendo luta com Goblin, CustomMob Log Energy Berserk chão:6)
+EVENTO andar 69 (14m): ABRIU porta trancada
+EVENTO andar 69 (14m): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 69 (14m): mochila (27/41): Sword Glaive Greatshield PlateArmor WandOfBlastWave WandOfLightning WandOfPrismaticLight Void WindWand EtherealChains PotionOfPurity PotionOfLevitation PotionOfMindVision ScrollOfRemoveCurse ScrollOfRecharging ScrollOfIdentify Ankh Ankh Ankh Ankh Stylus Torch Fragments Bomb Recycle Waterskin VelvetPouch(10) fome=450
+EVENTO andar 69 (14m): comeu ração
+JOGADOR andar=69 nome=14m nivel=32 vida=175 turnos=839 mortos=27 dado=2624 tomado=173 mortes=1 itens=5 ouro=1746 seg=16
+EVENTO andar 70 (14n): MORREU (nível 32, perto de Morcego Vampiro, fazendo luta com Morcego Vampiro, Bat Log Energy Berserk Hex chão:29)
+EVENTO andar 70 (14n): comeu salgado
+EVENTO andar 70 (14n): ABRIU porta trancada
+EVENTO andar 70 (14n): desmontou itens: +34 fragmentos (tem 38)
+JOGADOR andar=70 nome=14n nivel=32 vida=175 turnos=534 mortos=17 dado=1770 tomado=52 mortes=1 itens=5 ouro=2031 seg=13
+EVENTO andar 71 (14o): foi ao povoado Caer Rhew
+JOGADOR andar=71 nome=14o nivel=32 vida=175 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=2031 seg=0
+EVENTO andar 0 (CaerRhew): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 0 (CaerRhew): mochila (25/41): WandOfBlastWave WandOfLightning WandOfPrismaticLight Void WindWand WandOfCorrosion EtherealChains PotionOfPurity PotionOfLevitation PotionOfMindVision ScrollOfRemoveCurse ScrollOfRecharging ScrollOfIdentify ScrollOfRage Ankh Ankh Ankh Ankh Stylus Torch Fragments Bomb Recycle Waterskin VelvetPouch(12) fome=450
+EVENTO andar 0 (CaerRhew): comeu ração
+EVENTO andar 0 (CaerRhew): CUMPRIU missão de Eithne, the Smith
+EVENTO andar 0 (CaerRhew): melhorou armadura de couro para +11
+EVENTO andar 0 (CaerRhew): voltou do povoado
+JOGADOR andar=0 nome=CaerRhew nivel=32 vida=175 turnos=18 mortos=0 dado=0 tomado=3 mortes=0 itens=0 ouro=2031 seg=0
+EVENTO andar 71 (14o): voltou para um andar já visitado
+EVENTO andar 71 (14o): comeu ração
+EVENTO andar 71 (14o): MORREU (nível 32, perto de Goblin, fazendo luta com Goblin, CustomMob Log Energy Berserk chão:1)
+JOGADOR andar=71 nome=14o nivel=32 vida=175 turnos=252 mortos=13 dado=1436 tomado=164 mortes=1 itens=5 ouro=2243 seg=6
+EVENTO andar 72 (14p): ABRIU porta trancada
+EVENTO andar 72 (14p): MORREU (nível 32, perto de Goblin, fazendo luta com Goblin, CustomMob Log Energy Berserk HoldFast chão:2)
+EVENTO andar 72 (14p): comeu ração de suprimento
+EVENTO andar 72 (14p): usou pergaminho da imagem espelhada contra Matriarca das Teias
+EVENTO andar 72 (14p): ABRIU porta trancada
+EVENTO andar 72 (14p): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 72 (14p): mochila (29/41): Katana MailArmor MailArmor WandOfBlastWave WandOfLightning WandOfPrismaticLight Void WindWand WandOfCorrosion RingOfElements EtherealChains PotionOfPurity PotionOfLevitation PotionOfMindVision ScrollOfRemoveCurse ScrollOfRecharging ScrollOfIdentify ScrollOfRage Ankh Ankh Ankh Ankh Stylus Torch Fragments Bomb Recycle Waterskin VelvetPouch(15) fome=450
+EVENTO andar 72 (14p): comeu ração
+EVENTO andar 72 (14p): ABRIU porta trancada
+EVENTO andar 72 (14p): MORREU (nível 32, perto de gnoll xamã, fazendo luta com gnoll xamã, Log Energy Berserk HoldFast chão:14)
+JOGADOR andar=72 nome=14p nivel=32 vida=175 turnos=639 mortos=20 dado=2318 tomado=160 mortes=2 itens=12 ouro=2509 seg=14
+EVENTO andar 73 (14q): jogou poção de gás tóxico em Dragão Vermelho
+EVENTO andar 73 (14q): jogou poção de gás paralítico em Dragão Vermelho
+EVENTO andar 73 (14q): usou pergaminho da retribuição contra Dragão Vermelho
+EVENTO andar 73 (14q): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 73 (14q): mochila (29/41): Katana MailArmor MailArmor WandOfBlastWave WandOfLightning WandOfPrismaticLight Void WindWand WandOfCorrosion RingOfElements EtherealChains PotionOfPurity PotionOfLevitation PotionOfMindVision ScrollOfRemoveCurse ScrollOfRecharging ScrollOfIdentify ScrollOfRage Ankh Ankh Ankh Ankh Stylus Torch Fragments Bomb Recycle Waterskin VelvetPouch(15) fome=450
+EVENTO andar 73 (14q): comeu ração
+EVENTO andar 73 (14q): MORREU (nível 32, perto de Dragão Vermelho, fazendo luta com Dragão Vermelho, RedDragon gás:Fire Log Energy Berserk ImprovisedProjectileCooldown Burning chão:20)
+EVENTO andar 73 (14q): MORREU (nível 32, perto de ninguém, fazendo explorar, Log Energy Berserk Burning chão:1)
+JOGADOR andar=73 nome=14q nivel=32 vida=175 turnos=298 mortos=6 dado=1121 tomado=113 mortes=2 itens=0 ouro=2509 seg=6
+EVENTO andar 74 (14r): MORREU (nível 32, perto de Tarântula, fazendo luta com Tarântula, CustomMob Log Energy Berserk chão:2)
+EVENTO andar 74 (14r): MORREU (nível 32, perto de gnoll xamã, fazendo esperar, Log Energy Berserk HoldFast chão:2)
+EVENTO andar 74 (14r): MORREU (nível 32, perto de gnoll xamã, fazendo luta com gnoll xamã, Log Energy Berserk HoldFast chão:2)
+EVENTO andar 74 (14r): MORREU (nível 32, perto de gnoll xamã, fazendo esperar, Log Energy Berserk HoldFast chão:2)
+EVENTO andar 74 (14r): MORREU (nível 32, perto de Tarântula, fazendo luta com Tarântula, CustomMob Log Energy Berserk chão:1)
+EVENTO andar 74 (14r): MORREU (nível 32, perto de Tarântula, fazendo luta com Tarântula, CustomMob RockWorm Spinner Spinner Log Energy Berserk chão:2)
+EVENTO andar 74 (14r): ABRIU porta trancada
+EVENTO andar 74 (14r): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 74 (14r): mochila (30/41): Katana MailArmor MailArmor WandOfBlastWave WandOfLightning WandOfPrismaticLight Void WindWand WandOfCorrosion RingOfElements EtherealChains PotionOfPurity PotionOfLevitation PotionOfMindVision PotionOfParalyticGas ScrollOfRemoveCurse ScrollOfRecharging ScrollOfIdentify ScrollOfRage Ankh Ankh Ankh Ankh Stylus Torch Fragments Bomb Recycle Waterskin VelvetPouch(15) fome=450
+EVENTO andar 74 (14r): comeu ração
+EVENTO andar 74 (14r): bebeu poção da força
+EVENTO andar 74 (14r): jogou poção de gás paralítico em Matriarca das Teias
+EVENTO andar 74 (14r): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 74 (14r): mochila (31/41): Katana Longsword MailArmor MailArmor ScaleArmor WandOfBlastWave WandOfLightning WandOfPrismaticLight Void WindWand WandOfCorrosion RingOfElements EtherealChains PotionOfPurity PotionOfLevitation PotionOfMindVision ScrollOfRemoveCurse ScrollOfRecharging ScrollOfIdentify ScrollOfRage Ankh Ankh Ankh Ankh Stylus Torch Fragments Bomb Recycle Waterskin VelvetPouch(15) fome=450
+EVENTO andar 74 (14r): comeu ração
+EVENTO andar 74 (14r): MORREU (nível 32, perto de gnoll xamã, fazendo luta com gnoll xamã, Log Energy Berserk chão:1)
+JOGADOR andar=74 nome=14r nivel=32 vida=175 turnos=632 mortos=22 dado=3340 tomado=402 mortes=7 itens=4 ouro=2684 seg=19
+EVENTO andar 75 (14s): comprou ração por 450
+EVENTO andar 75 (14s): comprou ração por 450
+EVENTO andar 75 (14s): comprou bolo verde por 450
+EVENTO andar 75 (14s): comprou bengala doce por 450
+EVENTO andar 75 (14s): comeu ração
+EVENTO andar 75 (14s): usou poção da pressa contra aranha da caverna
+EVENTO andar 75 (14s): MORREU (nível 32, perto de Tarântula, fazendo luta com Tarântula, CustomMob Log Energy Berserk Haste chão:6)
+EVENTO andar 75 (14s): MORREU (nível 32, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm Log Energy Berserk HoldFast chão:1)
+EVENTO andar 75 (14s): MORREU (nível 32, perto de Morcego Vampiro, fazendo luta com Morcego Vampiro, Bat RockWorm Log Energy Berserk chão:6)
+EVENTO andar 75 (14s): MORREU (nível 32, perto de ninguém, fazendo explorar, Sentry Log Energy Berserk chão:14)
+EVENTO andar 75 (14s): usou poção da pressa contra Tarântula
+EVENTO andar 75 (14s): ABRIU porta trancada
+EVENTO andar 75 (14s): comeu ração
+EVENTO andar 75 (14s): desmontou itens: +43 fragmentos (tem 66)
+EVENTO andar 75 (14s): FORJOU espada curta desgastada para Lendário
+EVENTO andar 75 (14s): MORREU (nível 32, perto de Tarântula, fazendo luta com Tarântula, CustomMob Log Energy Berserk chão:6)
+JOGADOR andar=75 nome=14s nivel=32 vida=175 turnos=514 mortos=18 dado=2684 tomado=264 mortes=5 itens=6 ouro=884 seg=15
+EVENTO andar 76 (14t): comeu bolo verde
+EVENTO andar 76 (14t): bebeu Poção de Cura com 10/175 contra aranha da caverna
+JOGADOR andar=76 nome=14t nivel=32 vida=175 turnos=249 mortos=12 dado=1801 tomado=99 mortes=0 itens=5 ouro=1186 seg=5
+EVENTO andar 77 (14u): jogou poção de gás tóxico em guardião invocado
+EVENTO andar 77 (14u): jogou poção gélida em guardião invocado
+EVENTO andar 77 (14u): comeu bengala doce
+EVENTO andar 77 (14u): MORREU (nível 32, perto de aranha da caverna, fazendo luta com aranha da caverna, Spinner Log Energy Berserk HoldFast chão:19)
+EVENTO andar 77 (14u): MORREU (nível 32, perto de Tarântula, fazendo luta com Tarântula, CustomMob Log Energy Berserk HoldFast chão:19)
+EVENTO andar 77 (14u): MORREU (nível 32, perto de gnoll xamã, fazendo luta com gnoll xamã, Log Energy Berserk chão:19)
+EVENTO andar 77 (14u): comeu ração
+EVENTO andar 77 (14u): MORREU (nível 32, perto de Tarântula, fazendo luta com Tarântula, Bat CustomMob Log Energy Berserk chão:1)
+EVENTO andar 77 (14u): MORREU (nível 32, perto de Tarântula, fazendo luta com Tarântula, Bat CustomMob Log Energy Berserk chão:1)
+EVENTO andar 77 (14u): MORREU (nível 32, perto de Xamã da Tempestade, fazendo luta com Xamã da Tempestade, Log Energy Berserk chão:6)
+EVENTO andar 77 (14u): ABRIU porta trancada
+EVENTO andar 77 (14u): MORREU (nível 32, perto de gnoll xamã, fazendo luta com gnoll xamã, Log Energy Berserk HoldFast chão:29)
+EVENTO andar 77 (14u): comeu carne misteriosa
+EVENTO andar 77 (14u): MORREU (nível 32, perto de ninguém, fazendo pegar item, Log Energy Berserk chão:29)
+EVENTO andar 77 (14u): situação: descanso, alvo 1213, herói em 1213, vida 55/175
+EVENTO andar 77 (14u): comeu ração
+JOGADOR andar=77 nome=14u nivel=32 vida=175 turnos=1069 mortos=29 dado=4794 tomado=533 mortes=8 itens=11 ouro=1186 seg=25
+EVENTO andar 78 (15): MORREU (nível 32, perto de DM-200, fazendo luta com DM-200, DM200 Log Energy Berserk chão:14)
+EVENTO andar 78 (15): MORREU (nível 32, perto de aranha da caverna, fazendo luta com aranha da caverna, Log Energy Berserk chão:14)
+EVENTO andar 78 (15): comeu ração
+EVENTO andar 78 (15): MORREU (nível 32, perto de ninguém, fazendo luta com Dragão das Profundezas, gás:Fire Log Energy Berserk chão:1)
+EVENTO andar 78 (15): MORREU (nível 32, perto de ninguém, fazendo explorar, Log Energy Berserk Burning chão:1)
+EVENTO andar 78 (15): PULOU O ANDAR (não achou a escada para 16): vai para o próximo
+MAPA andar 78 (32x32) herói em 567
+################################
+################################
+################################
+################################
+################################
+#####.....................######
+####.......................#####
+###.........................####
+###........#.......#........####
+###....#...............#....####
+###.........................####
+###.........................####
+###.........................####
+###.......#.........#.......####
+###...#.................#...####
+###............#............####
+###.........................####
+###....................@....####
+###.........#.....#.........####
+###.....#.............#.....####
+###.........................####
+###.........................####
+###..........#...#..........####
+###.........................####
+####.......................#####
+#####.....................######
+################################
+################################
+################################
+################################
+################################
+################################
+JOGADOR andar=78 nome=15 nivel=32 vida=175 turnos=221 mortos=5 dado=1137 tomado=212 mortes=4 itens=4 ouro=1186 seg=5
+EVENTO andar 79 (16): foi ao povoado Camulodun
+JOGADOR andar=79 nome=16 nivel=32 vida=175 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1186 seg=0
+EVENTO andar 0 (Camulodun): aceitou missão de Captain Cathal (Inimigos derrotados: 0 de 50.)
+EVENTO andar 0 (Camulodun): aceitou missão de Lady Fionnuala (Você tem 1186 de ouro.)
+EVENTO andar 0 (Camulodun): bebeu poção da força
+EVENTO andar 0 (Camulodun): comprou ração por 150
+EVENTO andar 0 (Camulodun): comprou ração por 150
+EVENTO andar 0 (Camulodun): comprou bolo verde por 150
+EVENTO andar 0 (Camulodun): aceitou missão de Orla, the Librarian (Você tem 3 de 3.)
+EVENTO andar 0 (Camulodun): melhorou espada curta desgastada para +12
+EVENTO andar 0 (Camulodun): voltou do povoado
+JOGADOR andar=0 nome=Camulodun nivel=32 vida=175 turnos=84 mortos=0 dado=0 tomado=25 mortes=0 itens=1 ouro=136 seg=1
+EVENTO andar 79 (16): voltou para um andar já visitado
+EVENTO andar 79 (16): MORREU (nível 32, perto de anão bruxo, fazendo luta com anão bruxo, Log Energy Berserk Degrade chão:2)
+EVENTO andar 79 (16): MORREU (nível 32, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul Log Energy Berserk Degrade chão:6)
+EVENTO andar 79 (16): MORREU (nível 32, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul Log Energy Berserk chão:6)
+EVENTO andar 79 (16): leu Teleporte para fugir de anão bruxo
+EVENTO andar 79 (16): MORREU (nível 33, perto de ninguém, fazendo pisar no capim (sementes), Log Energy Berserk Degrade chão:1)
+EVENTO andar 79 (16): MORREU (nível 33, perto de anão bruxo, fazendo luta com anão bruxo, Log Energy Berserk Degrade chão:1)
+EVENTO andar 79 (16): comeu carne grelhada
+EVENTO andar 79 (16): MORREU (nível 33, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Log Energy Berserk Chill chão:6)
+EVENTO andar 79 (16): MORREU (nível 33, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Log Energy Berserk Chill chão:29)
+EVENTO andar 79 (16): MORREU (nível 33, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Log Energy Berserk Chill chão:29)
+EVENTO andar 79 (16): MORREU (nível 33, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Log Energy Berserk chão:29)
+EVENTO andar 79 (16): melhorou armadura de couro para +12
+EVENTO andar 79 (16): comeu ração
+EVENTO andar 79 (16): bebeu poção da força
+EVENTO andar 79 (16): vendeu cimitarra por 60
+EVENTO andar 79 (16): vendeu escudo redondo por 60
+EVENTO andar 79 (16): vendeu sai por 60
+EVENTO andar 79 (16): vendeu armadura de escamas por 160
+EVENTO andar 79 (16): vendeu anel arcano por 150
+EVENTO andar 79 (16): comprou poção da cura por 600
+EVENTO andar 79 (16): bebeu Poção de Cura com 33/180 contra anão bruxo
+JOGADOR andar=79 nome=16 nivel=34 vida=185 turnos=465 mortos=23 dado=4424 tomado=581 mortes=9 itens=13 ouro=283 seg=12
+EVENTO andar 80 (17): comeu ração
+EVENTO andar 80 (17): bebeu Invisibilidade para fugir de Guarda de Pukhraj
+EVENTO andar 80 (17): leu pergaminho do terror contra Guarda de Pukhraj
+EVENTO andar 80 (17): ABRIU porta trancada
+EVENTO andar 80 (17): MORREU (nível 35, perto de Anão Ancião, fazendo luta com Anão Ancião, CustomMob Imp Log Energy Berserk HoldFast chão:2)
+EVENTO andar 80 (17): comeu ração
+EVENTO andar 80 (17): MORREU (nível 35, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Golem Ghoul Log Energy Berserk chão:14)
+EVENTO andar 80 (17): ALQUIMIA: fez carne cozida
+EVENTO andar 80 (17): ALQUIMIA: fez torta de carne
+JOGADOR andar=80 nome=17 nivel=35 vida=190 turnos=650 mortos=20 dado=4694 tomado=311 mortes=2 itens=10 ouro=829 seg=15
+JOGADOR resultado=concluida (fim do trecho)
+JOGADOR andar=81 nome=18 nivel=35 vida=190 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=829 seg=0
+JOGADOR fim (fim do trecho) WARRIOR andar=81 nivel=35 mortes=109 primeira_morte_andar=51 faltou_comida=15 missoes=5/8 gastou=7125 vendeu=1190 runa=0 desmontou=23 forjou=5 poderes={} alquimia={carne cozida=1; torta de carne=1} sem_tempo={luta com Vampiro=2; luta com espectro=1; luta com Homem-Lagarto=2; luta com aranha da caverna=4; pegar item=11; explorar=7; luta com gnoll xamã=27; fugir do gás/fogo=1; luta com Tarântula=1; luta com ghoul anão=1; luta com guardião invocado=2; luta com Homem-Morcego=192; luta com Gnoll Bruto=2; luta com Quebra-Rochas=1; ir ao caldeirão=81; descer=1; luta com Morcego Vampiro=11; luta com Goblin=4; luta com Garimpeiro=1} portas=31 sementes=11 erros_do_robo=0 minutos=7 build=espada curta desgastada +12 | armadura de couro +12
+AVISO erros registrados no teste: 0
+FIM

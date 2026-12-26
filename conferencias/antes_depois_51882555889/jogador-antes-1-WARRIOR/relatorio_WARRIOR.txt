@@ -1,0 +1,903 @@
+JOGADOR inicio WARRIOR limite 100 min, runa: não tem
+EVENTO andar 0 (null): subclasse BERSERKER
+EVENTO andar 0 (null): começa no andar 50 no nível 23
+EVENTO andar 50 (9s): foi ao povoado Carn Dubh
+JOGADOR andar=50 nome=9s nivel=23 vida=130 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=0
+EVENTO andar 0 (CarnDubh): aceitou missão de Brother Fergus (Você tem 0 de 1.)
+EVENTO andar 0 (CarnDubh): aceitou missão de Morag, the Gravedigger (Inimigos derrotados: 0 de 25.)
+EVENTO andar 0 (CarnDubh): voltou do povoado
+JOGADOR andar=0 nome=CarnDubh nivel=23 vida=130 turnos=36 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=0
+EVENTO andar 50 (9s): voltou para um andar já visitado
+EVENTO andar 50 (9s): MORREU (nível 23, perto de ladrão louco, fazendo luta com ladrão louco, Thief Log Berserk chão:29)
+EVENTO andar 50 (9s): ABRIU porta trancada
+EVENTO andar 50 (9s): comeu ração
+EVENTO andar 50 (9s): bebeu Poção de Cura com 34/130 contra Brigão
+EVENTO andar 50 (9s): MORREU (nível 23, perto de ladrão louco, fazendo luta com ladrão louco, Thief CustomMob DM100 Log Berserk Healing chão:2)
+EVENTO andar 50 (9s): MORREU (nível 23, perto de ladrão louco, fazendo luta com ladrão louco, Thief Log Berserk chão:2)
+EVENTO andar 50 (9s): bebeu Poção de Cura com 36/130 contra espectro
+EVENTO andar 50 (9s): bebeu Poção de Cura com 39/130 contra espectro
+EVENTO andar 50 (9s): MORREU (nível 23, perto de espectro, fazendo luta com espectro, Wraith Wraith Log Berserk chão:1)
+EVENTO andar 50 (9s): MORREU (nível 23, perto de espectro, fazendo luta com espectro, Wraith Wraith Log Berserk chão:1)
+EVENTO andar 50 (9s): comeu ração
+EVENTO andar 50 (9s): leu pergaminho do terror contra Cópia de Sombra do Tengu
+JOGADOR andar=50 nome=9s nivel=23 vida=130 turnos=659 mortos=23 dado=1214 tomado=870 mortes=5 itens=19 ouro=448 seg=13
+EVENTO andar 51 (9z1): PULOU O ANDAR (parado no mesmo lugar, alvo 610): vai para o próximo
+MAPA andar 51 (27x39) herói em 222
+###########################
+###########################
+######.......##############
+######.<.....##############
+######..?....#.....?.....##
+######.......#...........##
+######.......#..#######..##
+##############..#..#..#..##
+#####.@..?####..#..#..#..##
+#####?????####.?#..#..#..##
+#####.????####..#..#..#..##
+#####.????####?.#######..##
+#####.????####...........##
+#####.########...........##
+#####.#####################
+#####.########....#...#####
+#####.########....#.#######
+#####.########..?.#.#######
+#####.########....#.#######
+###################.#######
+#####.............#.#######
+#####....#........#.#######
+#####..........?>.#########
+#####.#...........#########
+#####.?...??......#########
+###########################
+############?.........#####
+############....?....?#####
+############?.######??#####
+######..#..#..#....#?.#####
+######..#..#..#....#..#####
+######..#..#..######..#####
+######..#..#..#....#..#####
+############..#....#..#####
+######..#..#..######.?#####
+######..#..#..........#####
+######..#..#..........#####
+###########################
+###########################
+JOGADOR andar=51 nome=9z1 nivel=23 vida=130 turnos=36 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=448 seg=1
+EVENTO andar 52 (10): jogou poção da chama líquida em guarda da prisão
+EVENTO andar 52 (10): ABRIU porta trancada
+EVENTO andar 52 (10): comeu ração
+EVENTO andar 52 (10): MORREU (nível 23, perto de mímico, fazendo luta com mímico, Mimic ShadowMimic Log Berserk chão:1)
+JOGADOR andar=52 nome=10 nivel=23 vida=130 turnos=423 mortos=9 dado=1323 tomado=66 mortes=1 itens=5 ouro=1188 seg=5
+EVENTO andar 53 (11): foi ao povoado Carn Dubh
+JOGADOR andar=53 nome=11 nivel=23 vida=130 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1188 seg=0
+EVENTO andar 0 (CarnDubh): CUMPRIU missão de Morag, the Gravedigger
+EVENTO andar 0 (CarnDubh): melhorou espada curta desgastada para +8
+EVENTO andar 0 (CarnDubh): voltou do povoado
+JOGADOR andar=0 nome=CarnDubh nivel=23 vida=130 turnos=18 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1188 seg=0
+EVENTO andar 53 (11): voltou para um andar já visitado
+EVENTO andar 53 (11): foi ao povoado Caer Rhew
+JOGADOR andar=53 nome=11 nivel=23 vida=130 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1188 seg=0
+EVENTO andar 0 (CaerRhew): comeu ração
+EVENTO andar 0 (CaerRhew): aceitou missão de Eithne, the Smith (Você tem 0 de 15.)
+EVENTO andar 0 (CaerRhew): aceitou missão de Saoirse, the Healer (Você tem 0 de 3.)
+EVENTO andar 0 (CaerRhew): aceitou missão de Lorcan, the Hunter (Inimigos derrotados: 0 de 40.)
+EVENTO andar 0 (CaerRhew): voltou do povoado
+JOGADOR andar=0 nome=CaerRhew nivel=23 vida=130 turnos=66 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1188 seg=0
+EVENTO andar 53 (11): voltou para um andar já visitado
+EVENTO andar 53 (11): comprou ração pequena por 150
+EVENTO andar 53 (11): comprou bolo azul por 300
+EVENTO andar 53 (11): comprou ração pequena por 150
+EVENTO andar 53 (11): comprou poção da cura por 450
+EVENTO andar 53 (11): bebeu Poção de Cura com 35/130 contra Morcego Vampiro
+EVENTO andar 53 (11): bebeu poção da força
+EVENTO andar 53 (11): bebeu Poção de Cura com 38/130 contra Gnoll Bruto
+EVENTO andar 53 (11): ABRIU porta trancada
+EVENTO andar 53 (11): colocou o artefato sandálias da natureza
+EVENTO andar 53 (11): MORREU (nível 24, perto de ninguém, fazendo descer, Sentry Log Naturalism Berserk chão:14)
+JOGADOR andar=53 nome=11 nivel=24 vida=135 turnos=221 mortos=7 dado=581 tomado=283 mortes=1 itens=12 ouro=409 seg=3
+EVENTO andar 54 (12): comeu banana
+EVENTO andar 54 (12): comeu ração pequena
+EVENTO andar 54 (12): MORREU (nível 24, perto de Torreta Mágica, fazendo luta com Torreta Mágica, Log Naturalism Berserk chão:1)
+EVENTO andar 54 (12): MORREU (nível 24, perto de Goblin, fazendo luta com Goblin, CustomMob Log Naturalism Berserk chão:1)
+EVENTO andar 54 (12): MORREU (nível 24, perto de ninguém, fazendo pegar item, Log Naturalism Berserk chão:14)
+EVENTO andar 54 (12): MORREU (nível 24, perto de ninguém, fazendo pisar no capim (sementes), Log Naturalism Berserk chão:1)
+EVENTO andar 54 (12): usou poção da pressa contra DM-200
+EVENTO andar 54 (12): MORREU (nível 24, perto de DM-200, fazendo luta com DM-200, DM200 Log Naturalism Berserk Haste chão:1)
+EVENTO andar 54 (12): ABRIU porta trancada
+EVENTO andar 54 (12): comeu ração pequena
+EVENTO andar 54 (12): melhorou armadura de couro para +8
+EVENTO andar 54 (12): comeu bolo azul
+EVENTO andar 54 (12): ABRIU porta trancada
+EVENTO andar 54 (12): MORREU (nível 25, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute Log Naturalism Berserk HoldFast chão:6)
+EVENTO andar 54 (12): MORREU (nível 25, perto de Goblin, fazendo luta com Goblin, CustomMob Log Naturalism Berserk chão:14)
+EVENTO andar 54 (12): desmontou itens: +15 fragmentos (tem 15)
+EVENTO andar 54 (12): FORJOU espada curta desgastada para Raro
+EVENTO andar 54 (12): MORREU (nível 25, perto de Torreta Mágica, fazendo luta com Torreta Mágica, CustomMob gás:CaveIn Log Naturalism Berserk chão:1)
+EVENTO andar 54 (12): MORREU (nível 26, perto de Morcego Vampiro, fazendo luta com Morcego Vampiro, Bat Log Naturalism Berserk chão:29)
+JOGADOR andar=54 nome=12 nivel=26 vida=145 turnos=764 mortos=12 dado=1219 tomado=405 mortes=9 itens=18 ouro=1177 seg=11
+EVENTO andar 55 (13): comprou ração por 450
+EVENTO andar 55 (13): comprou ração por 450
+EVENTO andar 55 (13): comeu ração
+EVENTO andar 55 (13): MORREU (nível 26, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, Mimic RockWorm Log Naturalism Berserk chão:6)
+EVENTO andar 55 (13): bebeu Poção de Cura com 45/145 contra Garimpeiro
+EVENTO andar 55 (13): ABRIU porta trancada
+EVENTO andar 55 (13): melhorou espada curta desgastada para +9
+EVENTO andar 55 (13): bebeu Poção de Cura com 38/145 contra Goblin
+EVENTO andar 55 (13): MORREU (nível 26, perto de Torreta Mágica, fazendo luta com Torreta Mágica, CustomMob Bat Log Naturalism Berserk chão:20)
+EVENTO andar 55 (13): comeu ração
+EVENTO andar 55 (13): ABRIU porta trancada
+EVENTO andar 55 (13): MORREU (nível 27, perto de ninguém, fazendo pegar item, Log Naturalism Berserk chão:20)
+EVENTO andar 55 (13): comeu ração
+EVENTO andar 55 (13): MORREU (nível 27, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm Brute Log Naturalism Berserk HoldFast chão:2)
+EVENTO andar 55 (13): leu pergaminho do terror contra Gnoll Bruto
+EVENTO andar 55 (13): jogou poção gélida em DM-200
+EVENTO andar 55 (13): MORREU (nível 27, perto de DM-200, fazendo luta com DM-200, DM200 Log Naturalism Berserk ImprovisedProjectileCooldown Chill chão:2)
+EVENTO andar 55 (13): MORREU (nível 27, perto de Torreta Mágica, fazendo luta com Torreta Mágica, CustomMob Log Naturalism Berserk chão:29)
+JOGADOR andar=55 nome=13 nivel=27 vida=150 turnos=789 mortos=21 dado=2245 tomado=569 mortes=6 itens=31 ouro=818 seg=10
+EVENTO andar 56 (14): foi ao povoado Caer Rhew
+JOGADOR andar=56 nome=14 nivel=27 vida=150 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=818 seg=0
+EVENTO andar 0 (CaerRhew): CUMPRIU missão de Lorcan, the Hunter
+EVENTO andar 0 (CaerRhew): voltou do povoado
+JOGADOR andar=0 nome=CaerRhew nivel=27 vida=150 turnos=22 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=818 seg=0
+EVENTO andar 56 (14): voltou para um andar já visitado
+EVENTO andar 56 (14): MORREU (nível 27, perto de Morcego Vampiro, fazendo luta com Morcego Vampiro, Bat Log Naturalism Berserk chão:29)
+EVENTO andar 56 (14): MORREU (nível 27, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm Log Naturalism Berserk ParalysisResist chão:29)
+EVENTO andar 56 (14): MORREU (nível 27, perto de Morcego Vampiro, fazendo luta com Morcego Vampiro, Bat Log Naturalism Berserk chão:29)
+EVENTO andar 56 (14): usou poção da pressa contra DM-200
+EVENTO andar 56 (14): comeu ração de suprimento
+EVENTO andar 56 (14): MORREU (nível 27, perto de DM-200, fazendo luta com DM-200, DM200 gás:ToxicGas Log Naturalism Berserk Haste chão:29)
+EVENTO andar 56 (14): MORREU (nível 27, perto de DM-200, fazendo luta com DM-200, DM200 Log Naturalism Berserk Haste chão:29)
+EVENTO andar 56 (14): bebeu poção da força
+EVENTO andar 56 (14): MORREU (nível 27, perto de ninguém, fazendo pegar item, gás:ToxicGas Log Naturalism Berserk chão:1)
+EVENTO andar 56 (14): MORREU (nível 27, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute Log Naturalism Berserk chão:29)
+EVENTO andar 56 (14): comeu ração
+EVENTO andar 56 (14): MORREU (nível 27, perto de ninguém, fazendo pegar item, gás:ToxicGas Log Naturalism Berserk chão:1)
+EVENTO andar 56 (14): MORREU (nível 27, perto de ninguém, fazendo pegar item, gás:ToxicGas Log Naturalism Berserk chão:1)
+EVENTO andar 56 (14): MORREU (nível 27, perto de ninguém, fazendo pegar item, gás:ToxicGas Log Naturalism Berserk chão:1)
+EVENTO andar 56 (14): MORREU (nível 27, perto de Goblin, fazendo luta com Torreta Mágica, CustomMob CustomMob Log Naturalism Berserk ParalysisResist chão:29)
+EVENTO andar 56 (14): melhorou armadura de couro para +9
+EVENTO andar 56 (14): MORREU (nível 28, perto de ninguém, fazendo descer, Log Naturalism Berserk chão:29)
+EVENTO andar 56 (14): PULOU O ANDAR (morreu 12 vezes aqui (último: algo que não via)): vai para o próximo
+MAPA andar 56 (39x39) herói em 672
+#######################################
+#######################################
+###############.....###################
+###############......##################
+###############......##################
+###############......##################
+###############......##################
+###########...#......##################
+###########.#.#....>.##################
+##########....#......#......###########
+###############????###...?...##########
+##########.##......###????.??##########
+#########..##......###???..??##########
+#######....##.....?###.......##########
+########...##...?.?####......##########
+########...##????..########..##########
+####.###...##???...########...#########
+####.....@.##......########...#########
+####.......###....#########...#########
+####.......##########..#..#...#########
+##.........#....#####.....#..##########
+##........##....#######################
+####.......#....#####...##...##########
+#########.########.##...##.#.##########
+#########.#######...#...#.....#########
+#########....####...#####.#############
+############.####...#.....###?.......##
+############.####...#.#.#####........##
+############.####...#...#####...#....##
+############....#############........##
+############???.#.....#######........##
+############???.#.....#################
+#################.....#################
+#################.....#################
+#################.....#################
+#################.<...#################
+##################...##################
+#######################################
+#######################################
+JOGADOR andar=56 nome=14 nivel=28 vida=155 turnos=620 mortos=19 dado=2160 tomado=496 mortes=12 itens=9 ouro=1877 seg=9
+EVENTO andar 57 (14a): MORREU (nível 28, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute Log Naturalism Berserk chão:1)
+EVENTO andar 57 (14a): bebeu Invisibilidade para fugir de DM-200
+EVENTO andar 57 (14a): MORREU (nível 28, perto de Garimpeiro, fazendo luta com Garimpeiro, CustomMob Log Naturalism Berserk chão:2)
+EVENTO andar 57 (14a): bebeu poção da força
+EVENTO andar 57 (14a): ABRIU porta trancada
+EVENTO andar 57 (14a): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 57 (14a): mochila (15/41): MailArmor WandOfWarding PotionOfPurity PotionOfToxicGas ScrollOfRecharging ScrollOfRage ScrollOfIdentify Ankh Ankh Ankh Ankh Torch Recycle Waterskin VelvetPouch(6) fome=450
+EVENTO andar 57 (14a): comeu ração
+EVENTO andar 57 (14a): jogou poção de gás tóxico em piranha gigante
+EVENTO andar 57 (14a): MORREU (nível 28, perto de Goblin, fazendo luta com Goblin, Ward CustomMob Log Naturalism Berserk ImprovisedProjectileCooldown chão:1)
+EVENTO andar 57 (14a): MORREU (nível 28, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Log Naturalism Berserk ImprovisedProjectileCooldown chão:29)
+EVENTO andar 57 (14a): MORREU (nível 28, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Piranha Log Naturalism Berserk ImprovisedProjectileCooldown chão:29)
+EVENTO andar 57 (14a): MORREU (nível 28, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Piranha Log Naturalism Berserk ImprovisedProjectileCooldown chão:29)
+EVENTO andar 57 (14a): MORREU (nível 28, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Piranha Log Naturalism Berserk ImprovisedProjectileCooldown chão:29)
+EVENTO andar 57 (14a): MORREU (nível 28, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Log Naturalism Berserk ImprovisedProjectileCooldown chão:29)
+EVENTO andar 57 (14a): MORREU (nível 28, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Log Naturalism Berserk chão:29)
+EVENTO andar 57 (14a): MORREU (nível 28, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Log Naturalism Berserk chão:29)
+EVENTO andar 57 (14a): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 57 (14a): mochila (15/41): MailArmor PlateArmor WandOfWarding PotionOfPurity ScrollOfRecharging ScrollOfRage ScrollOfIdentify Ankh Ankh Ankh Ankh Torch Recycle Waterskin VelvetPouch(6) fome=450
+EVENTO andar 57 (14a): comeu ração
+EVENTO andar 57 (14a): MORREU (nível 28, perto de DM-200, fazendo luta com DM-200, DM200 CustomMob Log Naturalism Berserk chão:29)
+JOGADOR andar=57 nome=14a nivel=28 vida=155 turnos=455 mortos=17 dado=2291 tomado=481 mortes=11 itens=6 ouro=2451 seg=7
+EVENTO andar 58 (14b): MORREU (nível 28, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute Log Naturalism Berserk chão:1)
+EVENTO andar 58 (14b): MORREU (nível 28, perto de Garimpeiro, fazendo luta com Garimpeiro, CustomMob gás:CaveIn Log Naturalism Berserk chão:20)
+EVENTO andar 58 (14b): MORREU (nível 28, perto de Torreta Mágica, fazendo luta com Torreta Mágica, CustomMob Log Naturalism Berserk chão:1)
+EVENTO andar 58 (14b): MORREU (nível 28, perto de Golem de Rocha Negra, fazendo luta com Golem de Rocha Negra, BedrockGolem Log Naturalism Berserk chão:1)
+EVENTO andar 58 (14b): MORREU (nível 28, perto de Golem de Rocha Negra, fazendo luta com Golem de Rocha Negra, BedrockGolem Log Naturalism Berserk chão:1)
+EVENTO andar 58 (14b): MORREU (nível 28, perto de Golem de Rocha Negra, fazendo luta com Golem de Rocha Negra, BedrockGolem Log Naturalism Berserk chão:1)
+EVENTO andar 58 (14b): MORREU (nível 28, perto de Golem de Rocha Negra, fazendo luta com Golem de Rocha Negra, BedrockGolem Log Naturalism Berserk chão:1)
+EVENTO andar 58 (14b): MORREU (nível 28, perto de Golem de Rocha Negra, fazendo luta com Golem de Rocha Negra, BedrockGolem Log Naturalism Berserk chão:1)
+EVENTO andar 58 (14b): MORREU (nível 28, perto de Golem de Rocha Negra, fazendo luta com Golem de Rocha Negra, BedrockGolem Log Naturalism Berserk chão:1)
+EVENTO andar 58 (14b): MORREU (nível 28, perto de Golem de Rocha Negra, fazendo luta com Golem de Rocha Negra, BedrockGolem Log Naturalism Berserk chão:1)
+JOGADOR andar=58 nome=14b nivel=29 vida=160 turnos=259 mortos=6 dado=1051 tomado=411 mortes=10 itens=0 ouro=2451 seg=3
+EVENTO andar 59 (14c): comeu ração de suprimento
+EVENTO andar 59 (14c): ABRIU porta trancada
+EVENTO andar 59 (14c): desmontou itens: +18 fragmentos (tem 18)
+EVENTO andar 59 (14c): FORJOU armadura de couro para Raro
+EVENTO andar 59 (14c): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 59 (14c): mochila (14/41): PotionOfPurity PotionOfInvisibility ScrollOfRecharging ScrollOfRage ScrollOfIdentify Ankh Ankh Ankh Ankh Torch Fragments Recycle Waterskin VelvetPouch(7) fome=450
+EVENTO andar 59 (14c): comeu ração
+EVENTO andar 59 (14c): bebeu Invisibilidade para fugir de Vampiro
+EVENTO andar 59 (14c): MORREU (nível 29, perto de ninguém, fazendo pegar item, gás:CorrosiveGas Log Naturalism Berserk Corrosion chão:19)
+EVENTO andar 59 (14c): usou poção da pressa contra Matriarca das Teias
+EVENTO andar 59 (14c): MORREU (nível 29, perto de ninguém, fazendo esperar, Log Naturalism Berserk Haste Roots HoldFast chão:1)
+JOGADOR andar=59 nome=14c nivel=29 vida=160 turnos=417 mortos=16 dado=1719 tomado=128 mortes=2 itens=6 ouro=2630 seg=6
+EVENTO andar 60 (14d): MORREU (nível 29, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute Log Naturalism Berserk chão:1)
+EVENTO andar 60 (14d): comeu ração
+EVENTO andar 60 (14d): melhorou espada curta desgastada para +10
+EVENTO andar 60 (14d): MORREU (nível 29, perto de mímico, fazendo luta com mímico, Mimic Log Naturalism Berserk chão:1)
+EVENTO andar 60 (14d): MORREU (nível 29, perto de Vampiro, fazendo luta com Vampiro, CustomMob Log Naturalism Berserk chão:29)
+JOGADOR andar=60 nome=14d nivel=29 vida=160 turnos=270 mortos=13 dado=1460 tomado=154 mortes=3 itens=11 ouro=2630 seg=3
+EVENTO andar 61 (14e): foi ao povoado Carn Dubh
+JOGADOR andar=61 nome=14e nivel=29 vida=160 turnos=1 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=2630 seg=0
+EVENTO andar 0 (CarnDubh): CUMPRIU missão de Brother Fergus
+EVENTO andar 0 (CarnDubh): colocou anel da precisão
+EVENTO andar 0 (CarnDubh): voltou do povoado
+JOGADOR andar=0 nome=CarnDubh nivel=29 vida=160 turnos=18 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=2630 seg=0
+EVENTO andar 61 (14e): voltou para um andar já visitado
+JOGADOR andar=61 nome=14e nivel=29 vida=160 turnos=1 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=2630 seg=0
+EVENTO andar 62 (14f): MORREU (nível 29, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, CustomMob Log Naturalism Berserk Accuracy chão:14)
+EVENTO andar 62 (14f): comeu ração
+EVENTO andar 62 (14f): MORREU (nível 29, perto de Homem-Morcego, fazendo luta com Homem-Morcego, CustomMob Bat Spinner CustomMob Log Naturalism Berserk Accuracy chão:1)
+EVENTO andar 62 (14f): leu pergaminho do terror contra Matriarca das Teias
+EVENTO andar 62 (14f): ABRIU porta trancada
+EVENTO andar 62 (14f): comeu salgado
+EVENTO andar 62 (14f): ABRIU porta trancada
+EVENTO andar 62 (14f): ABRIU porta trancada
+EVENTO andar 62 (14f): ABRIU porta trancada
+EVENTO andar 62 (14f): bebeu poção de experiência
+EVENTO andar 62 (14f): MORREU (nível 30, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute Log Naturalism Berserk Accuracy chão:6)
+EVENTO andar 62 (14f): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 62 (14f): mochila (21/41): WandOfCorruption WindWand WandOfPrismaticLight PotionOfPurity PotionOfLevitation PotionOfLiquidFlame ScrollOfRecharging ScrollOfRage ScrollOfIdentify ScrollOfMagicMapping ScrollOfMirrorImage Ankh Ankh Ankh Ankh Stylus Torch Fragments Recycle Waterskin VelvetPouch(8) fome=450
+EVENTO andar 62 (14f): comeu ração
+EVENTO andar 62 (14f): situação: descanso, alvo 1654, herói em 1654, vida 53/165
+EVENTO andar 62 (14f): comeu ração
+EVENTO andar 62 (14f): MORREU (nível 30, perto de aranha da caverna, fazendo luta com aranha da caverna, Log Naturalism Berserk Accuracy chão:6)
+EVENTO andar 62 (14f): jogou poção da chama líquida em aranha da caverna
+EVENTO andar 62 (14f): MORREU (nível 30, perto de aranha da caverna, fazendo luta com aranha da caverna, Spinner Log Naturalism Berserk Accuracy chão:29)
+EVENTO andar 62 (14f): ABRIU porta trancada
+JOGADOR andar=62 nome=14f nivel=30 vida=165 turnos=1326 mortos=35 dado=3930 tomado=390 mortes=5 itens=19 ouro=3539 seg=20
+EVENTO andar 63 (14g): leu Mapeamento
+EVENTO andar 63 (14g): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 63 (14g): mochila (23/41): Sword ScaleArmor Tomahawk WandOfCorruption WindWand WandOfPrismaticLight PotionOfPurity PotionOfLevitation PotionOfHaste ScrollOfRecharging ScrollOfRage ScrollOfIdentify ScrollOfMirrorImage Ankh Ankh Ankh Ankh Stylus Torch Fragments Recycle Waterskin VelvetPouch(9) fome=450
+EVENTO andar 63 (14g): comeu ração
+EVENTO andar 63 (14g): ABRIU porta trancada
+EVENTO andar 63 (14g): usou poção da pressa contra Rei de Diamante
+EVENTO andar 63 (14g): usou pergaminho da imagem espelhada contra Rei de Diamante
+EVENTO andar 63 (14g): MORREU (nível 30, perto de Rei de Diamante, fazendo luta com Rei de Diamante, DiamondKing Log Naturalism Berserk Accuracy Haste chão:14)
+EVENTO andar 63 (14g): MORREU (nível 30, perto de Rei de Diamante, fazendo luta com Rei de Diamante, DiamondKing Log Naturalism Berserk Accuracy Haste chão:14)
+EVENTO andar 63 (14g): MORREU (nível 30, perto de Rei de Diamante, fazendo luta com Rei de Diamante, DiamondKing Log Naturalism Berserk Accuracy Paralysis ParalysisResist chão:14)
+EVENTO andar 63 (14g): MORREU (nível 30, perto de Rei de Diamante, fazendo luta com Rei de Diamante, DiamondKing Log Naturalism Berserk Accuracy ParalysisResist chão:14)
+EVENTO andar 63 (14g): MORREU (nível 30, perto de Rei de Diamante, fazendo luta com Rei de Diamante, DiamondKing Log Naturalism Berserk Accuracy chão:14)
+EVENTO andar 63 (14g): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 63 (14g): mochila (21/41): Sword ScaleArmor Tomahawk WandOfCorruption WindWand WandOfPrismaticLight PotionOfPurity PotionOfLevitation ScrollOfRecharging ScrollOfRage ScrollOfIdentify Ankh Ankh Ankh Ankh Stylus Torch Fragments Recycle Waterskin VelvetPouch(9) fome=450
+JOGADOR andar=63 nome=14g nivel=30 vida=165 turnos=307 mortos=12 dado=1590 tomado=210 mortes=5 itens=5 ouro=3539 seg=4
+EVENTO andar 64 (14h): comeu ração
+EVENTO andar 64 (14h): PULOU O ANDAR (parado no mesmo lugar, alvo 178): vai para o próximo
+MAPA andar 64 (27x47) herói em 549
+###########################
+###########################
+###########################
+###########################
+##############....#########
+#############......########
+#####......?#...>..########
+##############.....########
+###.....###################
+##......###......#.......##
+##......###......#...??..##
+##......###......#..???..##
+##......###??????#..??...##
+###....####......#..??...##
+###########......##.??...##
+####.....##################
+###...<...##.....#####??.##
+###.......#......#####??.##
+###.......#......#####??.##
+####......#......#####??.##
+#########@#......#####??.##
+######???.#......####....##
+######???.###########.???##
+######???.#.........#.???##
+######????#.........#######
+###########?.......?#######
+###########?.?????.?#######
+###########..?????..#######
+###########...???...#######
+###########.........#######
+###########.....??..#######
+#########.#......??.#######
+#########.#?????????#######
+#########.#..........######
+##############.......######
+##############.....########
+##############.....########
+###########........########
+###########....###.########
+###########...####.########
+###########..#####..#######
+###########..######....####
+###########.....###....####
+###########.....###...#####
+############..........#####
+###########################
+###########################
+JOGADOR andar=64 nome=14h nivel=30 vida=165 turnos=65 mortos=0 dado=0 tomado=0 mortes=0 itens=1 ouro=3539 seg=1
+EVENTO andar 65 (14i): jogou poção gélida em piranha gigante
+EVENTO andar 65 (14i): MORREU (nível 30, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Merchant Log Naturalism Berserk Accuracy ImprovisedProjectileCooldown chão:14)
+EVENTO andar 65 (14i): comprou ração por 450
+EVENTO andar 65 (14i): comprou ração por 450
+EVENTO andar 65 (14i): comprou bolo azul por 450
+EVENTO andar 65 (14i): comprou bengala doce por 450
+EVENTO andar 65 (14i): comprou fragmentos por 525
+EVENTO andar 65 (14i): ABRIU porta trancada
+EVENTO andar 65 (14i): comeu ração
+EVENTO andar 65 (14i): MORREU (nível 30, perto de gnoll xamã, fazendo esperar, PurpleShaman Log Naturalism Berserk Accuracy HoldFast Hex chão:20)
+EVENTO andar 65 (14i): MORREU (nível 30, perto de gnoll xamã, fazendo esperar, PurpleShaman Log Naturalism Berserk Accuracy HoldFast Hex chão:20)
+EVENTO andar 65 (14i): MORREU (nível 30, perto de gnoll xamã, fazendo esperar, Brute PurpleShaman Log Naturalism Berserk Accuracy HoldFast Hex chão:20)
+EVENTO andar 65 (14i): MORREU (nível 30, perto de gnoll xamã, fazendo esperar, PurpleShaman Log Naturalism Berserk Accuracy HoldFast Hex chão:20)
+EVENTO andar 65 (14i): MORREU (nível 30, perto de gnoll xamã, fazendo esperar, PurpleShaman Log Naturalism Berserk Accuracy HoldFast Hex chão:20)
+EVENTO andar 65 (14i): MORREU (nível 30, perto de gnoll xamã, fazendo esperar, PurpleShaman Log Naturalism Berserk Accuracy HoldFast Hex chão:20)
+EVENTO andar 65 (14i): MORREU (nível 30, perto de gnoll xamã, fazendo esperar, PurpleShaman Log Naturalism Berserk Accuracy HoldFast Hex chão:20)
+EVENTO andar 65 (14i): MORREU (nível 30, perto de gnoll xamã, fazendo esperar, PurpleShaman Log Naturalism Berserk Accuracy HoldFast Hex chão:20)
+EVENTO andar 65 (14i): MORREU (nível 30, perto de gnoll xamã, fazendo esperar, PurpleShaman Log Naturalism Berserk Accuracy HoldFast Hex chão:20)
+EVENTO andar 65 (14i): MORREU (nível 30, perto de gnoll xamã, fazendo esperar, PurpleShaman Log Naturalism Berserk Accuracy HoldFast Hex chão:20)
+EVENTO andar 65 (14i): MORREU (nível 30, perto de gnoll xamã, fazendo esperar, PurpleShaman Log Naturalism Berserk Accuracy HoldFast Hex chão:20)
+EVENTO andar 65 (14i): PULOU O ANDAR (morreu 12 vezes aqui (último: gnoll xamã)): vai para o próximo
+MAPA andar 65 (43x34) herói em 1064
+###########################################
+###########################################
+###........################################
+##..........###############################
+##..........###############################
+##..........###############################
+##..........###############################
+##..........###############################
+##..........###############################
+##..........#########?????##.....##########
+##..........#########?????#..?....#########
+##..........#########?...?#....?..#########
+##..........###.....#..#..#.......#########
+###........###.>....#?...?#.......#########
+##############......#?????##......#.....###
+########??...#......###############......##
+########??.#.############......####......##
+########??...####?.....?#......####......##
+########???.?####???.#.?#......####......##
+###########.#####???....#..#...#####.....##
+#########...#####???????#......############
+#########.#.#############......######....##
+#########...########################..<..##
+###########.####################...#....###
+###########.......##############@##########
+##############.....#############.###.....##
+#############...?....??????..#...###.....##
+#############..???..........?#######.....##
+#############..???...?......?#######.....##
+#############...?....????????#######.....##
+##############.....########################
+###############...#########################
+###########################################
+###########################################
+JOGADOR andar=65 nome=14i nivel=30 vida=165 turnos=348 mortos=7 dado=866 tomado=555 mortes=12 itens=0 ouro=1214 seg=8
+EVENTO andar 66 (14j): comeu ração
+EVENTO andar 66 (14j): MORREU (nível 30, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm Brute Brute Log Naturalism Berserk Accuracy chão:6)
+EVENTO andar 66 (14j): MORREU (nível 30, perto de gnoll xamã, fazendo luta com gnoll xamã, Log Naturalism Berserk Accuracy chão:6)
+EVENTO andar 66 (14j): MORREU (nível 30, perto de Goblin, fazendo luta com Goblin, CustomMob Log Naturalism Berserk Accuracy chão:29)
+EVENTO andar 66 (14j): MORREU (nível 30, perto de espectro, fazendo luta com espectro, Wraith Wraith Wraith Wraith Log Naturalism Berserk Accuracy chão:2)
+EVENTO andar 66 (14j): MORREU (nível 30, perto de espectro, fazendo luta com espectro, Wraith Wraith Wraith Log Naturalism Berserk Accuracy chão:2)
+EVENTO andar 66 (14j): MORREU (nível 30, perto de espectro, fazendo luta com espectro, Wraith Wraith Wraith Wraith Log Naturalism Berserk Accuracy chão:2)
+EVENTO andar 66 (14j): MORREU (nível 30, perto de espectro, fazendo luta com espectro, Wraith Wraith Wraith Log Naturalism Berserk Accuracy chão:2)
+EVENTO andar 66 (14j): MORREU (nível 30, perto de espectro, fazendo luta com espectro, Wraith Wraith Wraith Log Naturalism Berserk Accuracy chão:2)
+EVENTO andar 66 (14j): MORREU (nível 30, perto de espectro, fazendo luta com espectro, Wraith Wraith Log Naturalism Berserk Accuracy chão:2)
+EVENTO andar 66 (14j): MORREU (nível 30, perto de espectro, fazendo luta com espectro, Wraith Wraith Log Naturalism Berserk Accuracy chão:2)
+EVENTO andar 66 (14j): comeu ração
+EVENTO andar 66 (14j): MORREU (nível 30, perto de espectro, fazendo luta com espectro, Wraith Log Naturalism Berserk Accuracy chão:2)
+EVENTO andar 66 (14j): MORREU (nível 30, perto de espectro, fazendo luta com espectro, Wraith Log Naturalism Berserk Accuracy chão:2)
+EVENTO andar 66 (14j): PULOU O ANDAR (morreu 12 vezes aqui (último: espectro)): vai para o próximo
+MAPA andar 66 (38x35) herói em 552
+######################################
+######################################
+######################################
+#############.....####################
+############......####################
+############.??...#......#.....#######
+############.??...########......######
+############.??...########......######
+############.??...#.######..>...######
+##....#############...#####.....######
+##....###....#....#.#.################
+##....##.....#???........######.????##
+##....#..??..###########?######.????##
+#######..??..####......#.?#???#.????##
+#######..??..####...@..#....??#.????##
+#######..??..####......##...#?#.????##
+########....#####......#?...??#....?##
+#########..######......#??#???#???.?##
+#################......########???.?##
+#########.#######??.????#######....?##
+#########.#######?.....?#######.#.??##
+#########...#####?.....?#######...??##
+#########.#.#####?.....?#######.????##
+#########....####?.....?#######.????##
+############.#####??.??###############
+############.##############...#.######
+###################...?###......######
+############......#...??#..???..######
+############......#..??....???..######
+############.....?#?.?.....???..######
+############..<...#?...........#######
+############......#.....###...########
+#############....###....##############
+######################################
+######################################
+JOGADOR andar=66 nome=14j nivel=30 vida=165 turnos=359 mortos=19 dado=1325 tomado=533 mortes=12 itens=6 ouro=1214 seg=7
+EVENTO andar 67 (14k): foi ao povoado Caer Rhew
+JOGADOR andar=67 nome=14k nivel=30 vida=165 turnos=1 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1214 seg=0
+EVENTO andar 0 (CaerRhew): CUMPRIU missão de Saoirse, the Healer
+EVENTO andar 0 (CaerRhew): voltou do povoado
+JOGADOR andar=0 nome=CaerRhew nivel=30 vida=165 turnos=23 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1214 seg=0
+EVENTO andar 67 (14k): voltou para um andar já visitado
+EVENTO andar 67 (14k): bebeu Poção de Cura com 43/165 contra Goblin
+EVENTO andar 67 (14k): ABRIU porta trancada
+EVENTO andar 67 (14k): bebeu Poção de Cura com 56/165 contra Gnoll Bruto
+EVENTO andar 67 (14k): MORREU (nível 30, perto de gnoll xamã, fazendo esperar, RedShaman Log Naturalism Accuracy HoldFast Berserk chão:6)
+EVENTO andar 67 (14k): MORREU (nível 30, perto de gnoll xamã, fazendo esperar, RedShaman Log Naturalism Accuracy HoldFast Berserk chão:6)
+EVENTO andar 67 (14k): MORREU (nível 30, perto de gnoll xamã, fazendo esperar, RedShaman Log Naturalism Accuracy HoldFast Berserk chão:6)
+EVENTO andar 67 (14k): MORREU (nível 30, perto de Gnoll Caçador, fazendo esperar, CustomMob RedShaman Log Naturalism Accuracy HoldFast Berserk chão:6)
+EVENTO andar 67 (14k): MORREU (nível 30, perto de Gnoll Caçador, fazendo esperar, CustomMob RedShaman Log Naturalism Accuracy HoldFast Berserk chão:6)
+EVENTO andar 67 (14k): MORREU (nível 30, perto de Gnoll Caçador, fazendo esperar, CustomMob RedShaman Log Naturalism Accuracy HoldFast Berserk chão:6)
+EVENTO andar 67 (14k): MORREU (nível 30, perto de Gnoll Caçador, fazendo esperar, CustomMob RedShaman Log Naturalism Accuracy HoldFast Berserk chão:6)
+EVENTO andar 67 (14k): usou poção da pressa contra Gnoll Caçador
+EVENTO andar 67 (14k): MORREU (nível 30, perto de Gnoll Caçador, fazendo esperar, CustomMob RedShaman Log Naturalism Accuracy HoldFast Berserk Haste chão:6)
+EVENTO andar 67 (14k): MORREU (nível 30, perto de Gnoll Caçador, fazendo esperar, CustomMob RedShaman Log Naturalism Accuracy HoldFast Berserk Haste chão:6)
+EVENTO andar 67 (14k): MORREU (nível 30, perto de Gnoll Caçador, fazendo esperar, CustomMob RedShaman Log Naturalism Accuracy HoldFast Berserk Haste chão:6)
+EVENTO andar 67 (14k): MORREU (nível 30, perto de Gnoll Caçador, fazendo esperar, CustomMob RedShaman Log Naturalism Accuracy HoldFast Berserk chão:6)
+EVENTO andar 67 (14k): MORREU (nível 30, perto de Gnoll Caçador, fazendo esperar, CustomMob RedShaman Log Naturalism Accuracy HoldFast Berserk chão:6)
+EVENTO andar 67 (14k): PULOU O ANDAR (morreu 12 vezes aqui (último: Gnoll Caçador)): vai para o próximo
+MAPA andar 67 (26x44) herói em 579
+##########################
+##########################
+##########################
+##########################
+##########################
+##########################
+#####??????...############
+#####??????.#...##########
+#####??????.#.#.##########
+#####??.....#...##########
+##########################
+###......######.##.#######
+###..>....#####.##...#####
+###.......#####......#####
+###.......######....######
+####......################
+#####...##########.#######
+#####...#....#####...#####
+#######.####.#####.#.#####
+#####...##########...#####
+#####...####....####.#####
+#######.####.....###.#####
+#######@#####...##########
+#######.############.#####
+######.?...######.......##
+################........##
+##.....##...####.......###
+##..#..###...#######...###
+##.....###...#############
+##########...#######...###
+##########...#############
+##########...#........####
+##############..<.....####
+############.#.......#####
+############.#############
+############.#....########
+############.#....########
+############.#....########
+##############....########
+##############....########
+##############....########
+##############....########
+##########################
+##########################
+JOGADOR andar=67 nome=14k nivel=30 vida=165 turnos=251 mortos=6 dado=664 tomado=728 mortes=12 itens=1 ouro=1415 seg=7
+EVENTO andar 68 (14l): comeu ração
+EVENTO andar 68 (14l): ABRIU porta trancada
+EVENTO andar 68 (14l): comeu bolo azul
+EVENTO andar 68 (14l): MORREU (nível 30, perto de gnoll xamã, fazendo luta com gnoll xamã, Log Naturalism Accuracy Berserk Hex chão:1)
+EVENTO andar 68 (14l): usou poção da pressa contra General Anão
+EVENTO andar 68 (14l): MORREU (nível 30, perto de General Anão, fazendo luta com General Anão, DwarfGeneral CustomMob CustomMob CustomMob Log Naturalism Accuracy Berserk Haste chão:1)
+EVENTO andar 68 (14l): MORREU (nível 30, perto de General Anão, fazendo luta com General Anão, CustomMob DwarfGeneral CustomMob CustomMob CustomMob CustomMob CustomMob Log Naturalism Accuracy Berserk Haste chão:1)
+EVENTO andar 68 (14l): MORREU (nível 30, perto de Anão Blindado, fazendo luta com General Anão, CustomMob CustomMob CustomMob CustomMob DwarfGeneral CustomMob CustomMob CustomMob CustomMob CustomMob CustomMob Log Naturalism Accuracy Berserk chão:1)
+EVENTO andar 68 (14l): MORREU (nível 30, perto de Anão Blindado, fazendo luta com Anão Blindado, CustomMob CustomMob CustomMob CustomMob DwarfGeneral CustomMob CustomMob CustomMob CustomMob CustomMob CustomMob Log Naturalism Accuracy Berserk chão:1)
+EVENTO andar 68 (14l): MORREU (nível 30, perto de General Anão, fazendo luta com General Anão, CustomMob CustomMob CustomMob DwarfGeneral CustomMob CustomMob CustomMob CustomMob CustomMob CustomMob CustomMob CustomMob Log Naturalism Accuracy Berserk chão:1)
+JOGADOR andar=68 nome=14l nivel=33 vida=180 turnos=517 mortos=21 dado=3998 tomado=299 mortes=6 itens=4 ouro=1415 seg=9
+EVENTO andar 69 (14m): MORREU (nível 33, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Log Naturalism Accuracy Berserk chão:14)
+EVENTO andar 69 (14m): MORREU (nível 33, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Log Naturalism Accuracy Berserk chão:14)
+EVENTO andar 69 (14m): MORREU (nível 33, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Log Naturalism Accuracy Berserk chão:14)
+EVENTO andar 69 (14m): MORREU (nível 33, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Log Naturalism Accuracy Berserk chão:14)
+EVENTO andar 69 (14m): comeu bengala doce
+EVENTO andar 69 (14m): ABRIU porta trancada
+EVENTO andar 69 (14m): MORREU (nível 33, perto de Goblin, fazendo luta com Goblin, CustomMob Log Naturalism Accuracy Berserk HoldFast chão:6)
+EVENTO andar 69 (14m): comeu ração
+EVENTO andar 69 (14m): desmontou itens: +29 fragmentos (tem 42)
+EVENTO andar 69 (14m): FORJOU espada curta desgastada para Épico
+EVENTO andar 69 (14m): bebeu Invisibilidade para fugir de Homem-Lagarto
+JOGADOR andar=69 nome=14m nivel=33 vida=180 turnos=585 mortos=22 dado=2830 tomado=351 mortes=5 itens=9 ouro=1678 seg=8
+EVENTO andar 70 (14n): ABRIU porta trancada
+EVENTO andar 70 (14n): comeu ração de suprimento
+EVENTO andar 70 (14n): PULOU O ANDAR (parado no mesmo lugar, alvo 197): vai para o próximo
+MAPA andar 70 (46x50) herói em 1828
+##############################################
+##############################################
+###########.....##############################
+##########......##############################
+##########...>..##############################
+##########......##############################
+##########......##############################
+######...#......#?????########################
+######.#.#......#?????########################
+######...##.....#.????########################
+#################.????##???###################
+#######...#.#####.????##???###################
+######......#####.????##?.?###################
+#####...?...#####.????###.####################
+#####..???..#####.....###.####################
+#####..???..##################################
+#####...?...#########.###.####################
+######.....##########?##..####################
+#######.....#....#####....####################
+#############???.#####....####################
+#############???.##???.......???##############
+#############???.#..???..........#.###########
+#############???.#.........???...#......######
+#############????#...???..???....#......######
+##################....???????....#......######
+##################.....?????.?...#......######
+##################....????????...#......######
+##################..??????????.?.#############
+##################?.??????????.??#############
+##################?.??.........??#############
+##################?.............?#############
+##################...............##.....######
+###################..............#.......#####
+########################.....#####.......#####
+########################.....#####.......#####
+########################.....#####..<....#####
+########################.....#####.......#####
+########################.....#####.......#####
+########################.....#################
+########################.....#....@..#...#####
+########################.....#.?????.#.#.#####
+##############################??????.#...#####
+########################.....#??????...#######
+########################.??..#???????#########
+########################.??.?#???????#########
+########################?????#################
+########################?????#################
+########################?????#################
+##############################################
+##############################################
+JOGADOR andar=70 nome=14n nivel=33 vida=180 turnos=417 mortos=7 dado=773 tomado=13 mortes=0 itens=8 ouro=1678 seg=6
+EVENTO andar 71 (14o): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 71 (14o): mochila (19/41): ForceCube WindWand WandOfPrismaticLight PotionOfFrost ScrollOfRecharging ScrollOfRage ScrollOfIdentify ScrollOfRemoveCurse ScrollOfTeleportation Ankh Ankh Ankh Ankh Stylus Torch Fragments Recycle Waterskin VelvetPouch(9) fome=450
+EVENTO andar 71 (14o): comeu ração
+EVENTO andar 71 (14o): leu Teleporte para fugir de Quebra-Rochas
+EVENTO andar 71 (14o): leu Teleporte para fugir de Homem-Lagarto
+EVENTO andar 71 (14o): ABRIU porta trancada
+EVENTO andar 71 (14o): MORREU (nível 33, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm Log Naturalism Accuracy Berserk chão:1)
+EVENTO andar 71 (14o): MORREU (nível 33, perto de Goblin, fazendo luta com Goblin, CustomMob gás:Ice Log Naturalism Accuracy Berserk chão:1)
+EVENTO andar 71 (14o): comeu ração
+EVENTO andar 71 (14o): colocou anel da tenacidade
+EVENTO andar 71 (14o): MORREU (nível 33, perto de espectro, fazendo luta com espectro, Wraith Wraith Wraith Wraith Log Naturalism Accuracy Berserk Tenacity chão:1)
+JOGADOR andar=71 nome=14o nivel=33 vida=180 turnos=604 mortos=24 dado=2295 tomado=246 mortes=3 itens=7 ouro=1878 seg=7
+EVENTO andar 72 (14p): MORREU (nível 33, perto de Goblin, fazendo luta com Goblin, CustomMob Log Naturalism Accuracy Berserk Tenacity chão:6)
+EVENTO andar 72 (14p): MORREU (nível 33, perto de Homem-Lagarto, fazendo luta com Homem-Lagarto, Log Naturalism Accuracy Berserk Tenacity chão:14)
+EVENTO andar 72 (14p): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 72 (14p): mochila (22/41): Sword ScaleArmor WindWand WandOfPrismaticLight PotionOfFrost PotionOfLevitation ScrollOfRecharging ScrollOfRage ScrollOfIdentify ScrollOfRemoveCurse ScrollOfTransmutation ScrollOfMirrorImage Ankh Ankh Ankh Ankh Stylus Torch Fragments Recycle Waterskin VelvetPouch(9) fome=450
+EVENTO andar 72 (14p): comeu ração
+EVENTO andar 72 (14p): ABRIU porta trancada
+EVENTO andar 72 (14p): melhorou armadura de couro para +10
+EVENTO andar 72 (14p): comeu maçã verde
+EVENTO andar 72 (14p): jogou poção gélida em Matriarca das Teias
+EVENTO andar 72 (14p): jogou poção da chama líquida em Matriarca das Teias
+EVENTO andar 72 (14p): usou pergaminho da imagem espelhada contra Matriarca das Teias
+EVENTO andar 72 (14p): comeu ração
+JOGADOR andar=72 nome=14p nivel=33 vida=180 turnos=432 mortos=15 dado=1745 tomado=121 mortes=2 itens=8 ouro=1878 seg=5
+EVENTO andar 73 (14q): MORREU (nível 33, perto de Goblin, fazendo luta com Goblin, CustomMob Log Naturalism Accuracy Berserk Tenacity chão:1)
+EVENTO andar 73 (14q): MORREU (nível 33, perto de Dragão Vermelho, fazendo luta com Dragão Vermelho, RedDragon gás:Fire Log Naturalism Accuracy Berserk Tenacity Burning chão:1)
+EVENTO andar 73 (14q): MORREU (nível 33, perto de Dragão Vermelho, fazendo luta com Dragão Vermelho, RedDragon gás:Fire Log Naturalism Accuracy Berserk Tenacity Burning chão:1)
+JOGADOR andar=73 nome=14q nivel=33 vida=180 turnos=182 mortos=6 dado=1169 tomado=173 mortes=3 itens=1 ouro=1878 seg=2
+EVENTO andar 74 (14r): comeu ração
+EVENTO andar 74 (14r): jogou poção da chama líquida em aranha da caverna
+EVENTO andar 74 (14r): ABRIU porta trancada
+EVENTO andar 74 (14r): MORREU (nível 33, perto de Tarântula, fazendo luta com Tarântula, CustomMob RockWorm Log Naturalism Accuracy Berserk Tenacity HoldFast chão:2)
+EVENTO andar 74 (14r): desmontou itens: +19 fragmentos (tem 31)
+EVENTO andar 74 (14r): FORJOU armadura de couro para Épico
+EVENTO andar 74 (14r): comeu ração
+EVENTO andar 74 (14r): bebeu Poção de Cura com 38/180 contra aranha da caverna
+EVENTO andar 74 (14r): ABRIU porta trancada
+JOGADOR andar=74 nome=14r nivel=33 vida=180 turnos=532 mortos=19 dado=2814 tomado=123 mortes=1 itens=9 ouro=1878 seg=7
+EVENTO andar 75 (14s): comprou ração por 450
+EVENTO andar 75 (14s): comprou ração por 450
+EVENTO andar 75 (14s): comprou bolo azul por 450
+EVENTO andar 75 (14s): comprou bengala doce por 450
+EVENTO andar 75 (14s): jogou poção da chama líquida em Tarântula
+EVENTO andar 75 (14s): comeu ração
+EVENTO andar 75 (14s): ABRIU porta trancada
+EVENTO andar 75 (14s): comeu ração
+EVENTO andar 75 (14s): MORREU (nível 33, perto de gnoll xamã, fazendo luta com gnoll xamã, Log Naturalism Accuracy Tenacity Berserk chão:1)
+EVENTO andar 75 (14s): ABRIU porta trancada
+EVENTO andar 75 (14s): comeu bolo azul
+EVENTO andar 75 (14s): ABRIU porta trancada
+EVENTO andar 75 (14s): situação: descanso, alvo 926, herói em 866, vida 67/180
+EVENTO andar 75 (14s): usou pergaminho da imagem espelhada contra aranha da caverna
+EVENTO andar 75 (14s): comeu bengala doce
+EVENTO andar 75 (14s): MORREU (nível 33, perto de Tarântula, fazendo luta com Tarântula, CustomMob CustomMob CustomMob Log Naturalism Accuracy Tenacity Berserk HoldFast chão:29)
+EVENTO andar 75 (14s): jogou poção gélida em Tarântula
+EVENTO andar 75 (14s): MORREU (nível 33, perto de Tarântula, fazendo luta com Tarântula, CustomMob Log Naturalism Accuracy Tenacity Berserk ImprovisedProjectileCooldown chão:1)
+JOGADOR andar=75 nome=14s nivel=33 vida=180 turnos=1039 mortos=24 dado=4025 tomado=342 mortes=3 itens=9 ouro=78 seg=15
+EVENTO andar 76 (14t): MORREU (nível 33, perto de ninguém, fazendo esperar, Log Naturalism Accuracy Tenacity Berserk Roots HoldFast chão:1)
+EVENTO andar 76 (14t): MORREU (nível 33, perto de ninguém, fazendo explorar, Sentry Log Naturalism Accuracy Tenacity Berserk chão:14)
+EVENTO andar 76 (14t): comeu ração
+EVENTO andar 76 (14t): usou poção da pressa contra Tarântula
+EVENTO andar 76 (14t): ABRIU porta trancada
+EVENTO andar 76 (14t): MORREU (nível 33, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm Log Naturalism Accuracy Tenacity Berserk HoldFast chão:29)
+EVENTO andar 76 (14t): comeu maçã verde
+EVENTO andar 76 (14t): MORREU (nível 33, perto de Tarântula, fazendo luta com Tarântula, CustomMob Log Naturalism Accuracy Tenacity Berserk chão:6)
+EVENTO andar 76 (14t): MORREU (nível 33, perto de gnoll xamã, fazendo esperar, BlueShaman Log Naturalism Accuracy Tenacity Berserk HoldFast chão:1)
+EVENTO andar 76 (14t): MORREU (nível 33, perto de gnoll xamã, fazendo esperar, BlueShaman Log Naturalism Accuracy Tenacity Berserk HoldFast chão:1)
+EVENTO andar 76 (14t): MORREU (nível 33, perto de gnoll xamã, fazendo esperar, BlueShaman Log Naturalism Accuracy Tenacity Berserk HoldFast chão:1)
+EVENTO andar 76 (14t): MORREU (nível 33, perto de gnoll xamã, fazendo esperar, BlueShaman Log Naturalism Accuracy Tenacity Berserk HoldFast chão:1)
+EVENTO andar 76 (14t): MORREU (nível 33, perto de gnoll xamã, fazendo esperar, BlueShaman Log Naturalism Accuracy Tenacity Berserk HoldFast chão:1)
+EVENTO andar 76 (14t): MORREU (nível 33, perto de gnoll xamã, fazendo esperar, BlueShaman Log Naturalism Accuracy Tenacity Berserk HoldFast chão:1)
+EVENTO andar 76 (14t): situação: luta com gnoll xamã, alvo 290, herói em 423, vida 2/180
+EVENTO andar 76 (14t): MORREU (nível 33, perto de gnoll xamã, fazendo esperar, BlueShaman Log Naturalism Accuracy Tenacity Berserk HoldFast chão:1)
+EVENTO andar 76 (14t): MORREU (nível 33, perto de gnoll xamã, fazendo esperar, BlueShaman Log Naturalism Accuracy Tenacity Berserk HoldFast chão:1)
+EVENTO andar 76 (14t): PULOU O ANDAR (morreu 12 vezes aqui (último: gnoll xamã)): vai para o próximo
+MAPA andar 76 (46x47) herói em 423
+##############################################
+##############################################
+##############################################
+#############..###############################
+############..>......#########################
+######...###.........#########################
+######.#.###?........#########################
+######...###.........#########################
+########.########....#########################
+#####..#.@.?.####....#########################
+######.####.######...#########################
+##.?...####.##################################
+##.....####..#..????.??#######################
+##...#########?........?######################
+##...#########?........?######################
+##...#########?........?######################
+###..#########????.?????######################
+##############?....?...?######################
+##############?....?....#.....###...##########
+##############?....?...?#......#.....#########
+########.....#?........?#......#.....#########
+########.....#.....?...?#......#.....#########
+########.....##??.?????##.<....#.....#########
+########.....############......#....##########
+########.....####.#######......###############
+###############??.?#######.....#...###########
+###############??..#############.#.###########
+###############???.#############........######
+###############???.##############.#####.######
+###############???.##############.#####.######
+###############???.#......###????.??#...######
+#####################......##?........#.######
+####################...??...#?.#.???#.....####
+####################..????..#?...???#####.####
+####################...??...#..?????#####.####
+#####################......##?.?????##########
+######################....#############...####
+##############################...#..##.....###
+##############################...#..#..???..##
+##############################...#..#..???..##
+##############################...#..#..???..##
+##############################...#..##.....###
+##############################...#..###...####
+##############################......##########
+##############################......##########
+##############################################
+##############################################
+JOGADOR andar=76 nome=14t nivel=33 vida=180 turnos=622 mortos=16 dado=2519 tomado=612 mortes=12 itens=6 ouro=606 seg=11
+EVENTO andar 77 (14u): comeu ração
+EVENTO andar 77 (14u): jogou poção da chama líquida em Tarântula
+EVENTO andar 77 (14u): MORREU (nível 33, perto de Tarântula, fazendo luta com Tarântula, CustomMob CustomMob Log Naturalism Accuracy Tenacity Berserk ImprovisedProjectileCooldown chão:9)
+EVENTO andar 77 (14u): MORREU (nível 33, perto de aranha da caverna, fazendo luta com aranha da caverna, Spinner Log Naturalism Accuracy Tenacity Berserk chão:14)
+EVENTO andar 77 (14u): jogou poção gélida em Tarântula
+EVENTO andar 77 (14u): ABRIU porta trancada
+JOGADOR andar=77 nome=14u nivel=33 vida=180 turnos=386 mortos=16 dado=2555 tomado=158 mortes=2 itens=15 ouro=1128 seg=5
+EVENTO andar 78 (15): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 78 (15): mochila (25/41): RoundShield Crossbow RunicBlade ScaleArmor MailArmor Bolas WindWand WandOfPrismaticLight WandOfLightning RingOfEvasion RingOfLuck PotionOfMindVision PotionOfLevitation ScrollOfIdentify Ankh Ankh Ankh Ankh Stylus Torch Fragments Bomb Recycle Waterskin VelvetPouch(12) fome=450
+EVENTO andar 78 (15): comeu ração
+EVENTO andar 78 (15): MORREU (nível 33, perto de DM-300, fazendo luta com DM-300, DM300 gás:PylonEnergy gás:ToxicGas Log Naturalism Accuracy Tenacity Berserk LockedFloor chão:29)
+EVENTO andar 78 (15): MORREU (nível 33, perto de DM-300, fazendo luta com DM-300, DM300 gás:PylonEnergy Log Naturalism Accuracy Tenacity Berserk LockedFloor chão:29)
+EVENTO andar 78 (15): MORREU (nível 33, perto de DM-300, fazendo luta com DM-300, DM300 gás:PylonEnergy Log Naturalism Accuracy Tenacity Berserk LockedFloor chão:29)
+EVENTO andar 78 (15): MORREU (nível 33, perto de DM-300, fazendo luta com DM-300, DM300 gás:PylonEnergy Log Naturalism Accuracy Tenacity Berserk LockedFloor chão:29)
+EVENTO andar 78 (15): MORREU (nível 33, perto de DM-300, fazendo luta com DM-300, DM300 gás:PylonEnergy Log Naturalism Accuracy Tenacity Berserk LockedFloor chão:29)
+EVENTO andar 78 (15): MORREU (nível 33, perto de DM-300, fazendo luta com DM-300, DM300 gás:PylonEnergy Log Naturalism Accuracy Tenacity Berserk LockedFloor chão:29)
+EVENTO andar 78 (15): MORREU (nível 33, perto de DM-300, fazendo luta com DM-300, DM300 gás:PylonEnergy Log Naturalism Accuracy Tenacity Berserk LockedFloor chão:29)
+EVENTO andar 78 (15): MORREU (nível 33, perto de DM-300, fazendo luta com DM-300, DM300 gás:PylonEnergy Log Naturalism Accuracy Tenacity Berserk LockedFloor chão:29)
+EVENTO andar 78 (15): MORREU (nível 33, perto de DM-300, fazendo luta com DM-300, DM300 gás:PylonEnergy Log Naturalism Accuracy Tenacity Berserk LockedFloor chão:29)
+EVENTO andar 78 (15): MORREU (nível 33, perto de DM-300, fazendo luta com DM-300, DM300 gás:PylonEnergy Log Naturalism Accuracy Tenacity Berserk LockedFloor chão:29)
+EVENTO andar 78 (15): MORREU (nível 33, perto de DM-300, fazendo luta com DM-300, DM300 gás:PylonEnergy Log Naturalism Accuracy Tenacity Berserk LockedFloor chão:29)
+EVENTO andar 78 (15): MORREU (nível 33, perto de DM-300, fazendo luta com DM-300, DM300 gás:PylonEnergy Log Naturalism Accuracy Tenacity Berserk LockedFloor chão:29)
+EVENTO andar 78 (15): PULOU O ANDAR (morreu 12 vezes aqui (último: DM-300)): vai para o próximo
+MAPA andar 78 (33x42) herói em 913
+###############>>>###############
+###############>>>###############
+###############>>>###############
+#?????????????.....?????????????#
+#?????????????.....?????????????#
+#?????????????.#.#.?????????????#
+#?????????????.....?????????????#
+######????????.#.#.????????######
+##########????.....????##########
+############??.#.#.??############
+#############?.....?#############
+##############.....##############
+###...########.....########...###
+###......#####ZZZZZ#####......###
+###...##.####.......####.##...###
+####.###.##...........##.###.####
+####.###.................###.####
+####.........................####
+#######...................#######
+#######...................#######
+######.........#.#.........######
+######........##.##........######
+#####........###.###........#####
+#####.......####.####.......#####
+#####......####...####......#####
+#####...........#...........#####
+#####......####...####......#####
+#####.......####.####.@.....#####
+#####........###.###........#####
+######........##.##........######
+######.........#.#.........######
+#######...................#######
+#######...................#######
+####.........................####
+####.###.................###.####
+####.###.##...........##.###.####
+###...##.####.......####.##...###
+###......###############......###
+###...#####################...###
+#################################
+#################################
+#################################
+JOGADOR andar=78 nome=15 nivel=33 vida=180 turnos=195 mortos=0 dado=317 tomado=534 mortes=12 itens=0 ouro=1128 seg=4
+EVENTO andar 79 (16): foi ao povoado Camulodun
+JOGADOR andar=79 nome=16 nivel=33 vida=180 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1128 seg=0
+EVENTO andar 0 (Camulodun): aceitou missão de Captain Cathal (Inimigos derrotados: 0 de 50.)
+EVENTO andar 0 (Camulodun): aceitou missão de Lady Fionnuala (Você tem 1128 de ouro.)
+EVENTO andar 0 (Camulodun): bebeu poção da força
+EVENTO andar 0 (Camulodun): comprou ração por 150
+EVENTO andar 0 (Camulodun): comprou ração por 150
+EVENTO andar 0 (Camulodun): comprou torta de abóbora por 150
+EVENTO andar 0 (Camulodun): aceitou missão de Orla, the Librarian (Você tem 1 de 3.)
+EVENTO andar 0 (Camulodun): voltou do povoado
+JOGADOR andar=0 nome=Camulodun nivel=33 vida=180 turnos=81 mortos=0 dado=0 tomado=0 mortes=0 itens=1 ouro=78 seg=0
+EVENTO andar 79 (16): voltou para um andar já visitado
+EVENTO andar 79 (16): vendeu escudo redondo por 120
+EVENTO andar 79 (16): vendeu besta por 80
+EVENTO andar 79 (16): vendeu lâmina rúnica por 80
+EVENTO andar 79 (16): vendeu armadura de escamas de rapidez por 240
+EVENTO andar 79 (16): vendeu armadura de malha por 120
+EVENTO andar 79 (16): vendeu anel da evasão por 225
+EVENTO andar 79 (16): vendeu anel da sorte por 150
+EVENTO andar 79 (16): comprou ração pequena por 200
+EVENTO andar 79 (16): comprou poção da cura por 600
+EVENTO andar 79 (16): bebeu Poção de Cura com 54/180 contra Monge Gélido
+EVENTO andar 79 (16): melhorou espada curta desgastada para +11
+EVENTO andar 79 (16): comeu ração
+EVENTO andar 79 (16): MORREU (nível 34, perto de elemental de fogo, fazendo luta com elemental de fogo, FireElemental gás:Fire Log Naturalism Accuracy Tenacity Berserk Burning chão:6)
+EVENTO andar 79 (16): MORREU (nível 34, perto de ninguém, fazendo pegar item, gás:ToxicGas Log Naturalism Accuracy Tenacity Berserk chão:29)
+EVENTO andar 79 (16): MORREU (nível 34, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul Log Naturalism Accuracy Tenacity Berserk chão:29)
+EVENTO andar 79 (16): comeu ração
+EVENTO andar 79 (16): MORREU (nível 34, perto de ninguém, fazendo pegar item, gás:ToxicGas Log Naturalism Accuracy Tenacity Berserk chão:29)
+EVENTO andar 79 (16): MORREU (nível 34, perto de ninguém, fazendo pegar item, gás:ToxicGas Log Naturalism Accuracy Tenacity Berserk chão:29)
+EVENTO andar 79 (16): MORREU (nível 34, perto de anão bruxo, fazendo luta com anão bruxo, Warlock Log Naturalism Accuracy Tenacity Berserk Degrade chão:29)
+EVENTO andar 79 (16): MORREU (nível 34, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk gás:ToxicGas Log Naturalism Accuracy Tenacity Berserk HoldFast Chill chão:29)
+EVENTO andar 79 (16): MORREU (nível 34, perto de ninguém, fazendo pegar item, gás:ToxicGas Log Naturalism Accuracy Tenacity Berserk chão:29)
+EVENTO andar 79 (16): comeu torta de abóbora
+EVENTO andar 79 (16): MORREU (nível 34, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul Log Naturalism Accuracy Tenacity Berserk chão:6)
+EVENTO andar 79 (16): MORREU (nível 34, perto de Arquibruxo Sombrio, fazendo luta com Arquibruxo Sombrio, DarkArchwarlock Log Naturalism Accuracy Tenacity Berserk chão:29)
+EVENTO andar 79 (16): MORREU (nível 34, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Log Naturalism Accuracy Tenacity Berserk Chill chão:29)
+EVENTO andar 79 (16): MORREU (nível 34, perto de elemental elétrico, fazendo luta com elemental elétrico, ShockElemental Log Naturalism Accuracy Tenacity Berserk chão:29)
+EVENTO andar 79 (16): PULOU O ANDAR (morreu 12 vezes aqui (último: elemental elétrico)): vai para o próximo
+MAPA andar 79 (34x51) herói em 158
+##################################
+##################################
+#####################.....########
+#####################.....########
+################....#.@...########
+################.####.....###.####
+################.####.....##...###
+################.####.....##...###
+#####################.....#...####
+############.....####.....########
+############.....#################
+############..<..#######..########
+######...........#######.#########
+######.#################.#########
+##......#....#......####.#########
+##......#....#......####..########
+##..#...#....#......##############
+##......#.#..#......###.....######
+##......#....#......###..#..######
+#########....#......###.....######
+#########.########################
+########.......######......#######
+########.#...#.######......#######
+########.......######..>...#######
+########...#...######......#######
+########.......######......#######
+########.#...#.###################
+########.......###????.###########
+##################????.###########
+############.#...?????.###########
+############...?...???.###########
+##############.???.....###########
+#########....#.??####.############
+#########....#.??####.############
+#########....#.??####.############
+#########...##.??####.############
+#####################.############
+##########.....######.############
+##########.....######.############
+##########.....####...############
+##################################
+###################.##############
+###############..#..#....#########
+###############..#..#....#########
+###############.....##.###########
+###############..#.......#########
+###############..#..#..#.#########
+###############..#..#..#.#########
+##################################
+##################################
+##################################
+JOGADOR andar=79 nome=16 nivel=34 vida=185 turnos=743 mortos=27 dado=4347 tomado=781 mortes=12 itens=4 ouro=1481 seg=10
+EVENTO andar 80 (17): melhorou armadura de couro para +11
+EVENTO andar 80 (17): leu pergaminho do acalento contra ghoul anão
+EVENTO andar 80 (17): jogou poção de gás paralítico em Anão Blindado
+EVENTO andar 80 (17): MORREU (nível 35, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul Log Naturalism Accuracy Tenacity Berserk ImprovisedProjectileCooldown chão:14)
+EVENTO andar 80 (17): ABRIU porta trancada
+EVENTO andar 80 (17): comeu ração pequena
+EVENTO andar 80 (17): comeu ração
+EVENTO andar 80 (17): MORREU (nível 35, perto de golem, fazendo luta com golem, Golem Log Naturalism Accuracy Tenacity Berserk chão:14)
+EVENTO andar 80 (17): MORREU (nível 36, perto de Colosso de Bronze, fazendo luta com Colosso de Bronze, BronzeColossus Log Naturalism Accuracy Tenacity Berserk ParalysisResist chão:29)
+EVENTO andar 80 (17): MORREU (nível 36, perto de Anão Blindado, fazendo luta com Anão Blindado, CustomMob Log Naturalism Accuracy Tenacity Berserk chão:1)
+JOGADOR andar=80 nome=17 nivel=36 vida=195 turnos=508 mortos=18 dado=4540 tomado=263 mortes=4 itens=8 ouro=2439 seg=6
+JOGADOR resultado=concluida (fim do trecho)
+JOGADOR andar=81 nome=18 nivel=36 vida=195 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=2439 seg=0
+JOGADOR fim (fim do trecho) WARRIOR andar=81 nivel=36 mortes=171 primeira_morte_andar=50 faltou_comida=9 missoes=4/8 gastou=7325 vendeu=1015 runa=0 desmontou=17 forjou=4 poderes={} alquimia={} sem_tempo={luta com Vampiro=1; luta com aranha da caverna=12; pegar item=14; explorar=8; luta com Gnoll Caçador=78; luta com gnoll xamã=257; luta com Monge Gélido=1; luta com Matriarca das Teias=5; descer=91; luta com Gnoll Bruto=3; luta com Quebra-Rochas=1} portas=30 sementes=2 erros_do_robo=0 minutos=3 build=espada curta desgastada +11 | armadura de couro +11
+AVISO erros registrados no teste: 0
+FIM

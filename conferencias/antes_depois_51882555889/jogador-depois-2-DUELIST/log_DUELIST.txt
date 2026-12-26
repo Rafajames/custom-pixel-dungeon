@@ -1,0 +1,3089 @@
+
+Welcome to Gradle 8.14.3!
+
+Here are the highlights of this release:
+ - Java 24 support
+ - GraalVM Native Image toolchain selection
+ - Enhancements to test reporting
+ - Build Authoring improvements
+
+For more details see https://docs.gradle.org/8.14.3/release-notes.html
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :android
+Configuration 'natives' was resolved during configuration time.
+This is a build performance and scalability issue.
+See https://github.com/gradle/gradle/issues/2298
+Run with --info for a stacktrace.
+
+The Kotlin Gradle plugin was loaded multiple times in different subprojects, which is not supported and may break the build. 
+This might happen in subprojects that apply the Kotlin plugins with the Gradle 'plugins { ... }' DSL if they specify explicit versions, even if the versions are equal.
+Please add the Kotlin plugin to the common parent project or the root project, then remove the versions in the subprojects.
+If the parent project does not need the plugin, add 'apply false' to the plugin line.
+See: https://docs.gradle.org/current/userguide/plugins.html#sec:subprojects_plugins_dsl
+The Kotlin plugin was loaded in the following projects: ':android', ':core'
+
+> Task :core:processResources NO-SOURCE
+> Task :services:news:shatteredNews:processResources NO-SOURCE
+> Task :services:updates:githubUpdates:processResources NO-SOURCE
+> Task :desktop:processResources
+> Task :services:compileJava
+> Task :services:processResources NO-SOURCE
+> Task :services:classes
+> Task :services:jar
+
+> Task :SPD-classes:compileJava
+Note: /home/runner/work/custom-pixel-dungeon/custom-pixel-dungeon/SPD-classes/src/main/java/com/watabou/utils/DeviceCompat.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :SPD-classes:processResources NO-SOURCE
+> Task :SPD-classes:classes
+> Task :SPD-classes:jar
+> Task :services:news:shatteredNews:compileJava
+> Task :services:news:shatteredNews:classes
+> Task :services:updates:githubUpdates:compileJava
+> Task :services:updates:githubUpdates:classes
+> Task :services:news:shatteredNews:jar
+> Task :services:updates:githubUpdates:jar
+> Task :core:compileKotlin
+
+> Task :core:compileJava
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :core:classes
+> Task :core:jar
+> Task :core:inspectClassesForKotlinIC
+
+> Task :desktop:compileJava
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :desktop:classes
+
+> Task :desktop:debug
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ Você está na vila. A entrada da masmorra fica no alto do mapa, à direita.
+AUTOTESTE JOGADOR inicio DUELIST limite 100 min, runa: não tem
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] @@ Emblema desbloqueado: Aventureiro Novato (Alcance o nível 6).
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] @@ Emblema desbloqueado: Aventureiro Perito (Alcance o nível 12).
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] @@ Emblema desbloqueado: Aventureiro Especialista (Alcance o nível 18).
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+AUTOTESTE EVENTO andar 0 (null): subclasse CHAMPION
+AUTOTESTE EVENTO andar 0 (null): começa no andar 50 no nível 23
+[GAME] @@ Você retorna para o andar 50 da masmorra.
+[GAME] ** A atmosfera deste andar indica que ele contém vários segredos.
+AUTOTESTE EVENTO andar 50 (9s): foi ao povoado Carn Dubh
+[GAME] @@ Você chegou a: Carn Dubh.
+AUTOTESTE JOGADOR andar=50 nome=9s nivel=23 vida=130 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=0
+AUTOTESTE EVENTO andar 0 (CarnDubh): aceitou missão de Brother Fergus (Você tem 0 de 1.)
+AUTOTESTE EVENTO andar 0 (CarnDubh): aceitou missão de Morag, the Gravedigger (Inimigos derrotados: 0 de 25.)
+AUTOTESTE EVENTO andar 0 (CarnDubh): voltou do povoado
+[GAME] @@ Você retorna para o andar 50 da masmorra.
+[GAME] ** A atmosfera deste andar indica que ele contém vários segredos.
+AUTOTESTE JOGADOR andar=0 nome=CarnDubh nivel=23 vida=130 turnos=35 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=0
+AUTOTESTE EVENTO andar 50 (9s): voltou para um andar já visitado
+[GAME] Você derrotou ladrão louco.
+[GAME] Você derrotou DM-101.
+[GAME] Você derrotou Brigão.
+[GAME] Você pegou: agulha de arremesso
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] ** Você percebeu algo.
+[GAME] ** Você está pegando fogo!
+[GAME] ** Esse baú é um mímico!
+[GAME] Você derrotou Carcereiro Incendiário.
+[GAME] Você derrotou mímico.
+[GAME] ** Você percebeu algo.
+[GAME] -- Carcereiro das Correntes: "Venha cá!" 
+[GAME] ** Você foi aleijado!
+[GAME] ** Você está cegado!
+AUTOTESTE EVENTO andar 50 (9s): bebeu Poção de Cura com 42/130 contra Mestre
+[GAME] ++ Suas feridas começam a fechar.
+[GAME] ** Você está cegado!
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 50 (9s): comeu ração
+[GAME] A comida estava deliciosa!
+[GAME] Você derrotou Mestre.
+[GAME] ++ Carcereiro das Correntes deixou um item bom!
+[GAME] Você derrotou Carcereiro das Correntes.
+[GAME] Você pegou: poção verde
+[GAME] Você pegou: poção da cura
+[GAME] ** Você percebeu algo.
+[GAME] Uma armadilha de invocação oculta ativa!
+[GAME] ** O ladrão roubou ankh de você!
+[GAME] ** Você está cegado!
+[GAME] ** Você foi envenenado!
+[GAME] ** Você foi aleijado!
+AUTOTESTE EVENTO andar 50 (9s): MORREU (nível 23, perto de Brigão, fazendo luta com Brigão, CustomMob CustomMob Thief DM100 Thief Jailer DM100 Guard Jailer Bandit CustomMob Log ComboStrikeTracker Blindness Poison Cripple chão:19)
+[GAME] ** O ladrão roubou ankh de você!
+AUTOTESTE EVENTO andar 50 (9s): MORREU (nível 23, perto de Brigão, fazendo luta com Brigão, CustomMob CustomMob Thief DM100 Thief Jailer DM100 Guard Jailer Bandit CustomMob Log ComboStrikeTracker Blindness Poison Cripple chão:19)
+AUTOTESTE EVENTO andar 50 (9s): bebeu Poção de Cura com 43/130 contra Brigão
+[GAME] ++ Suas feridas começam a fechar.
+[GAME] Você derrotou Brigão.
+[GAME] Você derrotou DM-100.
+[GAME] ** O ladrão roubou ankh de você!
+AUTOTESTE EVENTO andar 50 (9s): MORREU (nível 23, perto de ladrão louco, fazendo luta com ladrão louco, CustomMob Thief Thief Jailer DM100 Guard Jailer Bandit CustomMob Log ComboStrikeTracker Healing chão:19)
+[GAME] @@ Emblema desbloqueado: Caçador de Monstros Novato (Derrote 10 inimigos em um jogo).
+[GAME] Você derrotou ladrão louco.
+[GAME] ** Você está pegando fogo!
+AUTOTESTE EVENTO andar 50 (9s): bebeu Poção de Cura com 38/130 contra Carcereiro Incendiário
+[GAME] ++ Suas feridas começam a fechar.
+[GAME] Você derrotou Carcereiro Incendiário.
+[GAME] Você derrotou DM-100.
+[GAME] Você derrotou ladrão louco.
+[GAME] ** Você está pegando fogo!
+AUTOTESTE EVENTO andar 50 (9s): bebeu Poção de Cura com 44/130 contra Cópia de Sombra do Tengu
+[GAME] ++ Suas feridas começam a fechar.
+[GAME] ** Você está pegando fogo!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 50 (9s): MORREU (nível 23, perto de Cópia de Sombra do Tengu, fazendo luta com Cópia de Sombra do Tengu, CustomMob Guard Jailer Bandit CustomMob Log Burning chão:19)
+[GAME] Você derrotou Cópia de Sombra do Tengu.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 50 (9s): MORREU (nível 23, perto de guarda da prisão, fazendo luta com guarda da prisão, Guard Jailer Bandit CustomMob Log ComboStrikeTracker chão:19)
+[GAME] Você derrotou guarda da prisão.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 50 (9s): MORREU (nível 23, perto de Carcereiro Incendiário, fazendo luta com Carcereiro Incendiário, Jailer Bandit CustomMob Log ComboStrikeTracker chão:19)
+[GAME] Você derrotou Carcereiro Incendiário.
+[GAME] Uma armadilha de invocação oculta ativa!
+[GAME] Você derrotou Bandido Louco.
+[GAME] Você derrotou Cópia de Sombra do Tengu.
+[GAME] Você derrotou Brigão.
+[GAME] Você pegou: anel de diamante
+AUTOTESTE EVENTO andar 50 (9s): colocou anel da tenacidade
+AUTOTESTE EVENTO andar 50 (9s): PULOU O ANDAR (parado no mesmo lugar, alvo 395): vai para o próximo
+AUTOTESTE MAPA andar 50 (39x39) herói em 633
+AUTOTESTE #######################################
+AUTOTESTE #######################################
+AUTOTESTE ##############???????##################
+AUTOTESTE ##############???????##################
+AUTOTESTE ############...??????##################
+AUTOTESTE ############.#.??????##################
+AUTOTESTE ############.#.?????.#.....############
+AUTOTESTE #######......#.......#.....############
+AUTOTESTE ######################.....############
+AUTOTESTE ##........#..#.....#.#.....############
+AUTOTESTE ##...>....##.#...#.#.#.....############
+AUTOTESTE ##........####.....#.#####.############
+AUTOTESTE ##........####.....#.#####.##??????####
+AUTOTESTE ##........####.#...#######.##?....?####
+AUTOTESTE ##........####.....#...###..#?....?####
+AUTOTESTE ####################...####.#?....?####
+AUTOTESTE ##.....#.@...#######...###..#?....?####
+AUTOTESTE ##.....#####.################?....?####
+AUTOTESTE ##.....#####.########..#...##?....?####
+AUTOTESTE ############........#.?....##?.????####
+AUTOTESTE ##.....############.#......############
+AUTOTESTE ##.....###########..#..#####....#######
+AUTOTESTE ##################.##...........#######
+AUTOTESTE ##################..#...........#....##
+AUTOTESTE ###################.#############....##
+AUTOTESTE ##################..#############.<..##
+AUTOTESTE ##################.##############....##
+AUTOTESTE ##################....#################
+AUTOTESTE #####################.#......#....#####
+AUTOTESTE #######################......#.########
+AUTOTESTE #######################......#.########
+AUTOTESTE #######################......#.########
+AUTOTESTE #######################....?.#.########
+AUTOTESTE #######################################
+AUTOTESTE ###########################....########
+AUTOTESTE ###########################....########
+AUTOTESTE ###########################....########
+AUTOTESTE #######################################
+AUTOTESTE #######################################
+[GAME] @@ Você retorna para o andar 51 da masmorra.
+[GAME] ** Seus passos ecoam pela masmorra.
+AUTOTESTE JOGADOR andar=50 nome=9s nivel=23 vida=130 turnos=433 mortos=19 dado=1202 tomado=947 mortes=6 itens=4 ouro=0 seg=15
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 51 (9z1): MORREU (nível 23, perto de Cópia de Sombra do Tengu, fazendo luta com Cópia de Sombra do Tengu, CustomMob Log Tenacity chão:29)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 51 (9z1): MORREU (nível 23, perto de Cópia de Sombra do Tengu, fazendo luta com Cópia de Sombra do Tengu, CustomMob Log Tenacity chão:29)
+[GAME] Você derrotou Cópia de Sombra do Tengu.
+[GAME] ** Você escorregou no gelo!
+[GAME] Você pegou: poção roxa
+AUTOTESTE EVENTO andar 51 (9z1): jogou poção da chama líquida em Brigão
+[GAME] ** Você está pegando fogo!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 51 (9z1): MORREU (nível 23, perto de Brigão, fazendo luta com Brigão, CustomMob Log Tenacity Burning ComboStrikeTracker chão:9)
+[GAME] Você derrotou Brigão.
+[GAME] ** Você está pegando fogo!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] @@ Emblema desbloqueado: Aventureiro Mestre (Alcance o nível 24).
+[GAME] Você derrotou Carcereiro Incendiário.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 51 (9z1): MORREU (nível 24, perto de Mestre, fazendo luta com Mestre, CustomMob Log Tenacity ComboStrikeTracker Burning chão:1)
+[GAME] Você derrotou Mestre.
+[GAME] ** Você escorregou no gelo!
+[GAME] ** Você escorregou no gelo!
+[GAME] Você pegou: pergaminho de NAUDIZ
+[GAME] Você pegou: pergaminho de LAGUZ
+[GAME] ** Você está pegando fogo!
+[GAME] ** Você escorregou no gelo!
+[GAME] Você derrotou Carcereiro Incendiário.
+[GAME] ** Pergaminho da recarga queimou!
+[GAME] ** O ladrão roubou poção de levitação de você!
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 51 (9z1): comeu ração
+[GAME] A comida estava deliciosa!
+AUTOTESTE EVENTO andar 51 (9z1): ABRIU porta trancada
+[GAME] ** O ladrão roubou pergaminho de remover maldição de você!
+[GAME] Você pegou: ouro
+[GAME] ** Você escorregou no gelo!
+[GAME] ** Você escorregou no gelo!
+[GAME] ** O ladrão roubou ankh de você!
+AUTOTESTE EVENTO andar 51 (9z1): MORREU (nível 24, perto de ladrão louco, fazendo luta com ladrão louco, Thief Log Tenacity ComboStrikeTracker chão:1)
+[GAME] ** Você escorregou no gelo!
+[GAME] ** Você escorregou no gelo!
+[GAME] -- O ladrão fugiu com seu item ankh!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 51 (9z1): MORREU (nível 24, perto de Cópia de Sombra do Tengu, fazendo luta com Cópia de Sombra do Tengu, CustomMob Log Tenacity ComboStrikeTracker chão:1)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 51 (9z1): MORREU (nível 24, perto de Cópia de Sombra do Tengu, fazendo luta com Cópia de Sombra do Tengu, CustomMob CustomMob Thief Log Tenacity chão:1)
+[GAME] Você derrotou Cópia de Sombra do Tengu.
+[GAME] ** O ladrão roubou ankh de você!
+AUTOTESTE EVENTO andar 51 (9z1): MORREU (nível 24, perto de Brigão, fazendo luta com Brigão, CustomMob Thief Log Tenacity ComboStrikeTracker chão:1)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 51 (9z1): MORREU (nível 24, perto de Brigão, fazendo luta com Brigão, CustomMob Log Tenacity ComboStrikeTracker chão:1)
+[GAME] Você derrotou Brigão.
+[GAME] Você pegou: ração de suprimento
+[GAME] -- O ladrão fugiu com seu item ankh!
+[GAME] ** Você escorregou no gelo!
+[GAME] Você derrotou ladrão louco.
+[GAME] -- O ladrão fugiu com seu item poção de levitação!
+[GAME] ** Você escorregou no gelo!
+[GAME] ** Você escorregou no gelo!
+[GAME] Você derrotou DM-101.
+[GAME] Você pegou: metal líquido
+[GAME] Você derrotou ladrão louco.
+AUTOTESTE EVENTO andar 51 (9z1): ABRIU porta trancada
+[GAME] Você pegou: pergaminho de remover maldição
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 51 (9z1): comeu ração
+[GAME] A comida estava deliciosa!
+[GAME] -- Guarda da prisão: "Venha cá!" 
+[GAME] ** Você foi aleijado!
+[GAME] Você derrotou guarda da prisão.
+[GAME] Você derrotou Carcereiro Incendiário.
+[GAME] ** Você está cegado!
+[GAME] Você derrotou Mestre.
+[GAME] Você pegou: ouro
+[GAME] Você derrotou ladrão louco.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 51 (9z1): MORREU (nível 24, perto de Cópia de Sombra do Tengu, fazendo luta com Cópia de Sombra do Tengu, CustomMob Log Tenacity chão:14)
+[GAME] Você derrotou Cópia de Sombra do Tengu.
+[GAME] Você pegou: pergaminho de identificação
+[GAME] ** Você escorregou no gelo!
+AUTOTESTE EVENTO andar 51 (9z1): ABRIU porta trancada
+[GAME] Você pegou: pergaminho da recarga
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 51 (9z1): comeu ração
+[GAME] A comida estava deliciosa!
+[GAME] Você pegou: pergaminho de identificação
+[GAME] Você pegou: pergaminho de GYFU
+[GAME] Você pegou: pergaminho de remover maldição
+[GAME] ** O ladrão roubou pergaminho de remover maldição de você!
+AUTOTESTE EVENTO andar 51 (9z1): leu pergaminho do acalento contra ladrão louco
+[GAME] O pergaminho emite uma melodia suave. Você se sente muito sonolento.
+[GAME] ** A dor ajuda você a resistir a vontade de dormir.
+[GAME] Você derrotou Carcereiro Incendiário.
+[GAME] Você derrotou Mestre.
+[GAME] ** Você escorregou no gelo!
+[GAME] Você derrotou ladrão louco.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 51 (9z1): MORREU (nível 24, perto de Brigão, fazendo luta com Brigão, CustomMob Log Tenacity ComboStrikeTracker chão:1)
+AUTOTESTE EVENTO andar 51 (9z1): situação: luta com Brigão, alvo 1095, herói em 1139, vida 33/135
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 51 (9z1): MORREU (nível 24, perto de Brigão, fazendo luta com Brigão, CustomMob Log Tenacity ComboStrikeTracker chão:1)
+AUTOTESTE EVENTO andar 51 (9z1): PULOU O ANDAR (morreu 12 vezes aqui (último: Brigão)): vai para o próximo
+AUTOTESTE MAPA andar 51 (45x42) herói em 1139
+AUTOTESTE #############################################
+AUTOTESTE #???????????????????????????????????????????#
+AUTOTESTE #?????????????????????????????########??????#
+AUTOTESTE #?????????????????????????????#......#??????#
+AUTOTESTE #?????????????????????????????#..<...#??????#
+AUTOTESTE #?????????????????????????????#......#??????#
+AUTOTESTE #????????????????????##########......#??????#
+AUTOTESTE #????????????????????#........#......#.?????#
+AUTOTESTE #????????????????????#..#.....########.?????#
+AUTOTESTE #????????????????????#........#???????...???#
+AUTOTESTE #????????????????????#.....#..#?????????.???#
+AUTOTESTE #????????????????????#........#????????..???#
+AUTOTESTE #????????????????????##########????????.????#
+AUTOTESTE #?########??????????????..?????????????.????#
+AUTOTESTE #?#...#..#??????????#####.###??????????.????#
+AUTOTESTE #?#...#..#??????????#.......#?????########??#
+AUTOTESTE #?#...#..#??????????#....#..#?????#......#??#
+AUTOTESTE #?#####..#?????????.#.#.....#?????#...#..#??#
+AUTOTESTE #?#...#..#?????????.#.......#?????#.#....#??#
+AUTOTESTE #?#......#?????????.#.....#.#?????#......#??#
+AUTOTESTE #?#...#..#....??....#..#......????#....#.#??#
+AUTOTESTE #?################??#.......#.????#..#...#??#
+AUTOTESTE #???????#........#??#......##.....#......#??#
+AUTOTESTE #???????#........#??#......######?########??#
+AUTOTESTE #???????#........#??#......##...#???????????#
+AUTOTESTE #???????#.....@..#??#......##...#???????????#
+AUTOTESTE #???????#........#??#...>..##...#???????????#
+AUTOTESTE #???????#........#??#......##...#???????????#
+AUTOTESTE #???????##########??#########...#???????????#
+AUTOTESTE #???????????.....????.??????#####???????????#
+AUTOTESTE #???????????????...??.??????????????????????#
+AUTOTESTE #?????????????????....??????????????????????#
+AUTOTESTE #????????????????#######????????????????????#
+AUTOTESTE #????????????????###.###????????????????????#
+AUTOTESTE #????????????????#.....#????????????????????#
+AUTOTESTE #????????????????#.....#????????????????????#
+AUTOTESTE #????????????????#.....#????????????????????#
+AUTOTESTE #????????????????#.....#????????????????????#
+AUTOTESTE #????????????????#.....#????????????????????#
+AUTOTESTE #????????????????#######????????????????????#
+AUTOTESTE #???????????????????????????????????????????#
+AUTOTESTE #############################################
+[GAME] @@ Você retorna para o andar 52 da masmorra.
+AUTOTESTE JOGADOR andar=51 nome=9z1 nivel=24 vida=135 turnos=842 mortos=18 dado=1170 tomado=435 mortes=12 itens=20 ouro=2 seg=18
+AUTOTESTE EVENTO andar 52 (10): foi ao povoado Carn Dubh
+[GAME] @@ Você chegou a: Carn Dubh.
+AUTOTESTE JOGADOR andar=52 nome=10 nivel=24 vida=135 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=2 seg=0
+[GAME] ++ Você recebeu: anel da energia +1
+AUTOTESTE EVENTO andar 0 (CarnDubh): CUMPRIU missão de Brother Fergus
+AUTOTESTE EVENTO andar 0 (CarnDubh): colocou anel da energia
+[GAME] ++ Você recebeu: pergaminho do Aprimoramento
+AUTOTESTE EVENTO andar 0 (CarnDubh): CUMPRIU missão de Morag, the Gravedigger
+AUTOTESTE EVENTO andar 0 (CarnDubh): melhorou florete para +8
+AUTOTESTE EVENTO andar 0 (CarnDubh): voltou do povoado
+[GAME] @@ Você retorna para o andar 52 da masmorra.
+AUTOTESTE JOGADOR andar=0 nome=CarnDubh nivel=24 vida=135 turnos=35 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=2 seg=0
+AUTOTESTE EVENTO andar 52 (10): voltou para um andar já visitado
+AUTOTESTE EVENTO andar 52 (10): ABRIU porta trancada
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 52 (10): comeu ração de suprimento
+[GAME] A comida estava deliciosa!
+[GAME] -- Tengu: "Peguei você, campeã!" 
+1
+1
+[GAME] Uma armadilha de dardo venenoso oculta ativa!
+[GAME] ** Você foi envenenado!
+[GAME] Uma armadilha de dardo venenoso oculta ativa!
+21
+11
+[GAME] Uma armadilha de dardo venenoso oculta ativa!
+[GAME] ** Você foi envenenado!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 52 (10): MORREU (nível 24, perto de Tengu, fazendo luta com Tengu, Tengu Log Tenacity Energy LockedFloor ComboStrikeTracker chão:19)
+[GAME] Uma armadilha de dardo venenoso oculta ativa!
+[GAME] ** Você foi envenenado!
+[GAME] -- Tengu: "Vamos tornar isto mais interessante..." 
+[GAME] -- Tengu: "Não tem para onde fugir, campeã!" 
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 52 (10): MORREU (nível 24, perto de Tengu, fazendo luta com Tengu, Tengu Log Tenacity Energy LockedFloor ComboStrikeTracker chão:1)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 52 (10): MORREU (nível 24, perto de Tengu, fazendo fugir do gás/fogo, Log Tenacity Energy LockedFloor ComboStrikeTracker chão:1)
+[GAME] ++ O chefe caiu! Um portal para Caer Rhew se abriu, e a Região 3 está liberada no mapa.
+[GAME] Você ouve algo morrer a distância.
+[GAME] @@ Emblema desbloqueado: Diretor da Prisão (Derrote o chefe no final da prisão).
+[GAME] -- Tengu: "Finalmente livre..." 
+[GAME] Você pegou: armadura de gelo
+[GAME] @@ Você desceu para o andar 53 da masmorra.
+AUTOTESTE JOGADOR andar=52 nome=10 nivel=24 vida=135 turnos=310 mortos=1 dado=300 tomado=153 mortes=3 itens=1 ouro=2 seg=5
+AUTOTESTE EVENTO andar 53 (11): foi ao povoado Caer Rhew
+[GAME] @@ Você chegou a: Caer Rhew.
+AUTOTESTE JOGADOR andar=53 nome=11 nivel=24 vida=135 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=2 seg=0
+AUTOTESTE EVENTO andar 0 (CaerRhew): aceitou missão de Eithne, the Smith (Você tem 0 de 15.)
+AUTOTESTE EVENTO andar 0 (CaerRhew): aceitou missão de Saoirse, the Healer (Você tem 0 de 3.)
+AUTOTESTE EVENTO andar 0 (CaerRhew): aceitou missão de Lorcan, the Hunter (Inimigos derrotados: 0 de 40.)
+AUTOTESTE EVENTO andar 0 (CaerRhew): voltou do povoado
+[GAME] @@ Você retorna para o andar 53 da masmorra.
+AUTOTESTE JOGADOR andar=0 nome=CaerRhew nivel=24 vida=135 turnos=66 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=2 seg=0
+AUTOTESTE EVENTO andar 53 (11): voltou para um andar já visitado
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] ** Você foi paralisado!
+[GAME] ++ Você pegou: pergaminho do Aprimoramento
+AUTOTESTE EVENTO andar 53 (11): melhorou armadura de couro para +8
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] ** Você foi paralisado!
+[GAME] ** Você percebeu algo.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 53 (11): MORREU (nível 24, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Bat Log Tenacity Energy chão:29)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 53 (11): MORREU (nível 24, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Bat Brute Log Tenacity Energy ComboStrikeTracker chão:29)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 53 (11): MORREU (nível 24, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Bat Brute Log Tenacity Energy ComboStrikeTracker chão:29)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 53 (11): MORREU (nível 24, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Bat Brute Log Tenacity Energy ComboStrikeTracker chão:29)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 53 (11): MORREU (nível 24, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Bat Brute Log Tenacity Energy chão:29)
+[GAME] ** Você está com fome.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 53 (11): MORREU (nível 24, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Bat Brute Log Tenacity Energy ComboStrikeTracker chão:29)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 53 (11): MORREU (nível 24, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Bat Brute Log Tenacity Energy ComboStrikeTracker chão:29)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 53 (11): MORREU (nível 24, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Bat Brute Log Tenacity Energy ComboStrikeTracker chão:29)
+[GAME] Você derrotou piranha gigante.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 53 (11): MORREU (nível 24, perto de Morcego Vampiro, fazendo luta com Morcego Vampiro, Bat Brute Log Tenacity Energy ComboStrikeTracker chão:29)
+[GAME] Você derrotou Morcego Vampiro.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 53 (11): MORREU (nível 24, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute Log Tenacity Energy ComboStrikeTracker chão:29)
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] Você derrotou gnoll xamã.
+AUTOTESTE EVENTO andar 53 (11): ABRIU porta trancada
+[GAME] -- Você está morrendo de fome!
+AUTOTESTE EVENTO andar 53 (11): FALTOU COMIDA (ganhou uma ração)
+AUTOTESTE EVENTO andar 53 (11): mochila (10/41): FrostArmor ScrollOfIdentify ScrollOfRecharging Ankh Ankh Ankh Ankh LiquidMetal Waterskin VelvetPouch(0) fome=450
+[GAME] ++ +3 fragmentos.
+AUTOTESTE EVENTO andar 53 (11): desmontou itens: +3 fragmentos (tem 3)
+AUTOTESTE EVENTO andar 53 (11): comeu ração
+[GAME] A comida estava deliciosa!
+[GAME] ++ Você pegou: poção da força
+AUTOTESTE EVENTO andar 53 (11): bebeu poção da força
+[GAME] ++ Uma força revigorante percorre seu corpo.
+[GAME] @@ Emblema desbloqueado: Fisiculturista Especialista (Alcance 16 pontos de força base).
+[GAME] Você pegou: pedra de desarmar
+[GAME] Você pegou: cristal de energia
+[GAME] Você bota a gota de orvalho em seu odre.
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] ** Você foi paralisado!
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 53 (11): MORREU (nível 24, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute Log Tenacity Energy ComboStrikeTracker chão:14)
+[GAME] Você derrotou Gnoll Bruto.
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] Você bota a gota de orvalho em seu odre.
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] ** Você está com fome.
+[GAME] ** Você não consegue se mover!
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] ** Você foi envenenado!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 53 (11): MORREU (nível 24, perto de Matriarca das Teias, fazendo luta com Matriarca das Teias, WebMatriarch Log Tenacity Energy Roots ComboStrikeTracker chão:2)
+AUTOTESTE EVENTO andar 53 (11): PULOU O ANDAR (morreu 12 vezes aqui (último: Matriarca das Teias)): vai para o próximo
+AUTOTESTE MAPA andar 53 (36x36) herói em 605
+AUTOTESTE ####################################
+AUTOTESTE ####################################
+AUTOTESTE ####################################
+AUTOTESTE #################......#.....#######
+AUTOTESTE ################....<..##.....######
+AUTOTESTE #########.??..##.......##.....######
+AUTOTESTE ########..??...#.......##.....######
+AUTOTESTE ########.......#.......###...#######
+AUTOTESTE ###....#..???..#.......#############
+AUTOTESTE ##.....#....??.#.......#############
+AUTOTESTE ##.....#.....??#.......#..?????#####
+AUTOTESTE ###....#......##########?...???#####
+AUTOTESTE ##########....##.....###?.#.???#####
+AUTOTESTE ##??????.#....##.....###?.....?#####
+AUTOTESTE ##??????.#.....#.....###############
+AUTOTESTE ##??????.##....#.....#######....####
+AUTOTESTE ##??????.#######.....######.#@#..###
+AUTOTESTE ##??????.###.###.....######......###
+AUTOTESTE ##??????.###.##############......###
+AUTOTESTE ##?????..###.##############......###
+AUTOTESTE ############.##############......###
+AUTOTESTE #####....##...####....#####.?....###
+AUTOTESTE #####.....#.#.###......####......###
+AUTOTESTE #####.....#.#.###......####.......##
+AUTOTESTE #####.....#.#.###.....#####.......##
+AUTOTESTE #####.....#################.......##
+AUTOTESTE ######...####.....#....####.......##
+AUTOTESTE #############.....#.....###.......##
+AUTOTESTE #############.>...#.....###......###
+AUTOTESTE #############.....##################
+AUTOTESTE ##############....#.........########
+AUTOTESTE ##########################??########
+AUTOTESTE ####################################
+AUTOTESTE ####################################
+AUTOTESTE ####################################
+AUTOTESTE ####################################
+[GAME] @@ Você retorna para o andar 54 da masmorra.
+AUTOTESTE JOGADOR andar=53 nome=11 nivel=24 vida=135 turnos=374 mortos=5 dado=539 tomado=419 mortes=12 itens=3 ouro=2 seg=8
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 54 (12): MORREU (nível 24, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm Log Tenacity Energy ComboStrikeTracker chão:6)
+[GAME] Você derrotou Quebra-Rochas.
+[GAME] Você pegou: poção escarlate
+[GAME] ++ Você pegou: pergaminho do Aprimoramento
+AUTOTESTE EVENTO andar 54 (12): melhorou florete para +9
+[GAME] Você pegou: pedra da clarividência
+[GAME] Você pegou: sai
+[GAME] Você pegou: machado de batalha
+AUTOTESTE EVENTO andar 54 (12): jogou poção gélida em Matriarca das Teias
+[GAME] ** Você escorregou no gelo!
+[GAME] ** Você foi envenenado!
+[GAME] ** Você não consegue se mover!
+[GAME] ** Você foi envenenado!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 54 (12): MORREU (nível 24, perto de Matriarca das Teias, fazendo luta com Matriarca das Teias, WebMatriarch Log Tenacity Energy Roots ComboStrikeTracker chão:20)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 54 (12): MORREU (nível 24, perto de Matriarca das Teias, fazendo luta com Matriarca das Teias, WebMatriarch Log Tenacity Energy ComboStrikeTracker chão:20)
+[GAME] ++ Matriarca das Teias deixou um item bom!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] Você derrotou Matriarca das Teias.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 54 (12): MORREU (nível 25, perto de Morcego Vampiro, fazendo luta com Morcego Vampiro, Bat DM200 Log Tenacity Energy ComboStrikeTracker chão:6)
+[GAME] Você derrotou Morcego Vampiro.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 54 (12): MORREU (nível 25, perto de DM-200, fazendo luta com DM-200, DM200 Log Tenacity Energy ComboStrikeTracker chão:6)
+[GAME] Você derrotou DM-200.
+[GAME] -- Você está morrendo de fome!
+AUTOTESTE EVENTO andar 54 (12): FALTOU COMIDA (ganhou uma ração)
+AUTOTESTE EVENTO andar 54 (12): mochila (12/41): Sai BattleAxe ScrollOfIdentify ScrollOfRecharging Ankh Ankh Ankh Ankh Fragments LiquidMetal Waterskin VelvetPouch(2) fome=450
+AUTOTESTE EVENTO andar 54 (12): comeu ração
+[GAME] A comida estava deliciosa!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 54 (12): MORREU (nível 25, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute Log Tenacity Energy ComboStrikeTracker chão:6)
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] Você derrotou Torreta Mágica.
+[GAME] Você pegou: pergaminho de KAUNAN
+[GAME] Você pegou: pergaminho de teletransportação
+[GAME] ** O teto está rachando! Afaste-se!
+AUTOTESTE EVENTO andar 54 (12): leu Teleporte para fugir de Goblin
+[GAME] Em um piscar de olhos, você foi teletransportado para outro lugar no andar.
+AUTOTESTE EVENTO andar 54 (12): leu Teleporte para fugir de DM-200
+[GAME] Em um piscar de olhos, você foi teletransportado para outro lugar no andar.
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] Uma armadilha de tempestade oculta ativa!
+[GAME] ** Você foi paralisado!
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] ** Você foi paralisado!
+[GAME] ** Você foi paralisado!
+[GAME] ** Você foi paralisado!
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] ** Você foi paralisado!
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] ** Você foi paralisado!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 54 (12): MORREU (nível 25, perto de DM-200, fazendo explorar, gás:Electricity Log Tenacity Energy chão:1)
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] ** Você foi paralisado!
+[GAME] ** Você está com fome.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 54 (12): MORREU (nível 25, perto de DM-200, fazendo luta com DM-200, DM200 gás:CaveIn Log Tenacity Energy ComboStrikeTracker chão:1)
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] @@ Emblema desbloqueado: Ladino desbloqueado! (Desbloqueie o Ladino realizando 10 ataques surpresa em um jogo).
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 54 (12): MORREU (nível 25, perto de DM-200, fazendo luta com DM-200, DM200 gás:CaveIn Log Tenacity Energy ComboStrikeTracker chão:1)
+[GAME] @@ Emblema desbloqueado: Caçador de Monstros Perito (Derrote 50 inimigos em um jogo).
+[GAME] Você derrotou DM-200.
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] Você derrotou Goblin.
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] ** Você foi paralisado!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 54 (12): MORREU (nível 25, perto de DM-200, fazendo luta com DM-200, DM200 Log Tenacity Energy chão:14)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 54 (12): MORREU (nível 25, perto de Garimpeiro, fazendo luta com Garimpeiro, CustomMob DM200 Log Tenacity Energy ComboStrikeTracker chão:14)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 54 (12): MORREU (nível 25, perto de Garimpeiro, fazendo luta com Garimpeiro, CustomMob DM200 Log Tenacity Energy ComboStrikeTracker chão:14)
+AUTOTESTE EVENTO andar 54 (12): PULOU O ANDAR (morreu 12 vezes aqui (último: Garimpeiro)): vai para o próximo
+AUTOTESTE MAPA andar 54 (46x36) herói em 625
+AUTOTESTE ##############################################
+AUTOTESTE ##############################################
+AUTOTESTE #######.....##################################
+AUTOTESTE ######.......#####.....#.???######.......#####
+AUTOTESTE ######.......#.....????#?...?#####.......#####
+AUTOTESTE ####.#.....>.#####?????#?...?#####.......#####
+AUTOTESTE ####.##......#####?????#?...?#####???????#####
+AUTOTESTE ####.#############?????#?...?#####.......#####
+AUTOTESTE ####.#############?????#?...?#####.......#####
+AUTOTESTE ####.#####???#???#######?.??######.......#####
+AUTOTESTE ####.#####??...??#######....##################
+AUTOTESTE ##########?#...#?####.......???.####.#########
+AUTOTESTE ####....##??...??###........???..#...#########
+AUTOTESTE ####.....#??.#???###.......@.....#.###########
+AUTOTESTE ####.....#...????###??.....???...#.###########
+AUTOTESTE ####.....###########???...???....#.###########
+AUTOTESTE ####.....#...#######???.?????....#....########
+AUTOTESTE ####.....#.#.#######..?.?????....#???.########
+AUTOTESTE #####...##...#######....??????...#???.#....###
+AUTOTESTE ############.......#....??????.??#???.#.....##
+AUTOTESTE ####################...???????.??######.....##
+AUTOTESTE ####################...???.....??######.....##
+AUTOTESTE ####################..???........######.....##
+AUTOTESTE ####################.............#######...###
+AUTOTESTE #####################??.........##############
+AUTOTESTE ########################......########?...####
+AUTOTESTE ########################......#...###......###
+AUTOTESTE ########################?.....#.#...#..<...###
+AUTOTESTE ########################??.?..#...###......###
+AUTOTESTE ########################.?.?..########....####
+AUTOTESTE ########################...??.################
+AUTOTESTE ########################...??.################
+AUTOTESTE ########################...??.################
+AUTOTESTE #########################..??#################
+AUTOTESTE ##############################################
+AUTOTESTE ##############################################
+[GAME] ++ Um mercador viajante está neste andar.
+[GAME] @@ Você retorna para o andar 55 da masmorra.
+[GAME] ** O chão parece especialmente traiçoeiro aqui.
+AUTOTESTE JOGADOR andar=54 nome=12 nivel=25 vida=140 turnos=331 mortos=8 dado=1188 tomado=446 mortes=12 itens=7 ouro=2 seg=7
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 55 (13): MORREU (nível 25, perto de Goblin, fazendo luta com Goblin, CustomMob Log Tenacity Energy ComboStrikeTracker chão:6)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 55 (13): MORREU (nível 25, perto de Morcego Vampiro, fazendo luta com Morcego Vampiro, Bat CustomMob Log Tenacity Energy ComboStrikeTracker chão:6)
+[GAME] Você derrotou Morcego Vampiro.
+[GAME] Você derrotou Goblin.
+[GAME] Você pegou: poção da chama líquida
+[GAME] @@ Emblema desbloqueado: Caçador de Tesouros Novato (Colete 250 de ouro em um jogo).
+[GAME] Você pegou: ouro
+[GAME] ++ Você pegou: pergaminho do Aprimoramento
+AUTOTESTE EVENTO andar 55 (13): melhorou armadura de couro para +9
+AUTOTESTE EVENTO andar 55 (13): jogou poção da chama líquida em Garimpeiro
+[GAME] Você derrotou Garimpeiro.
+AUTOTESTE EVENTO andar 55 (13): ABRIU porta trancada
+[GAME] ** Você não consegue se mover!
+[GAME] ** Você foi envenenado!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 55 (13): MORREU (nível 25, perto de Matriarca das Teias, fazendo esperar, Log Tenacity Energy ComboStrikeTracker PatientStrikeTracker chão:9)
+[GAME] ** Você não consegue se mover!
+[GAME] -- Você está morrendo de fome!
+AUTOTESTE EVENTO andar 55 (13): FALTOU COMIDA (ganhou uma ração)
+AUTOTESTE EVENTO andar 55 (13): mochila (12/41): Sai BattleAxe ScrollOfIdentify ScrollOfRecharging Ankh Ankh Ankh Ankh Fragments LiquidMetal Waterskin VelvetPouch(2) fome=450
+AUTOTESTE EVENTO andar 55 (13): comeu ração
+[GAME] A comida estava deliciosa!
+[GAME] ** Você foi envenenado!
+[GAME] ** Você não consegue se mover!
+[GAME] ** Você foi envenenado!
+[GAME] ** Você não consegue se mover!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 55 (13): MORREU (nível 25, perto de Matriarca das Teias, fazendo luta com Matriarca das Teias, WebMatriarch Log Tenacity Energy Roots chão:20)
+[GAME] ** Você foi envenenado!
+[GAME] ** Você não consegue se mover!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 55 (13): MORREU (nível 25, perto de ninguém, fazendo esperar, Log Tenacity Energy ComboStrikeTracker Roots PatientStrikeTracker chão:1)
+[GAME] Você pegou: pergaminho de remover maldição
+[GAME] ** Você foi envenenado!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 55 (13): MORREU (nível 25, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute Log Tenacity Energy ComboStrikeTracker chão:14)
+[GAME] ++ Matriarca das Teias deixou um item bom!
+[GAME] Você derrotou Matriarca das Teias.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 55 (13): MORREU (nível 25, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute Log Tenacity Energy ComboStrikeTracker chão:14)
+[GAME] Você derrotou Gnoll Bruto.
+[GAME] ** Você foi envenenado!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 55 (13): MORREU (nível 25, perto de Matriarca das Teias, fazendo luta com Matriarca das Teias, WebMatriarch Log Tenacity Energy ComboStrikeTracker chão:14)
+[GAME] ** Você foi envenenado!
+[GAME] ++ Matriarca das Teias deixou um item bom!
+[GAME] Você derrotou Matriarca das Teias.
+[GAME] ** Você está com fome.
+[GAME] Você pegou: ouro
+[GAME] Você pegou: ouro
+[GAME] Você pegou: ouro
+[GAME] Você pegou: ouro
+[GAME] Você pegou: ouro
+[GAME] Você pegou: ouro
+[GAME] @@ Emblema desbloqueado: Caçador de Tesouros Perito (Colete 1000 de ouro em um jogo).
+[GAME] Você pegou: ouro
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 55 (13): MORREU (nível 25, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm Log Tenacity Energy ComboStrikeTracker chão:6)
+[GAME] Você derrotou Quebra-Rochas.
+[GAME] Você pegou: poção de levitação
+[GAME] -- Você está morrendo de fome!
+AUTOTESTE EVENTO andar 55 (13): FALTOU COMIDA (ganhou uma ração)
+AUTOTESTE EVENTO andar 55 (13): mochila (14/41): Sai BattleAxe PotionOfLevitation ScrollOfIdentify ScrollOfRecharging ScrollOfRemoveCurse Ankh Ankh Ankh Ankh Fragments LiquidMetal Waterskin VelvetPouch(2) fome=450
+AUTOTESTE EVENTO andar 55 (13): comeu ração
+[GAME] A comida estava deliciosa!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 55 (13): MORREU (nível 25, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute Log Tenacity Energy ComboStrikeTracker chão:14)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 55 (13): MORREU (nível 25, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute Log Tenacity Energy ComboStrikeTracker chão:14)
+[GAME] Você derrotou Gnoll Bruto.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 55 (13): MORREU (nível 25, perto de Goblin, fazendo luta com Goblin, CustomMob CustomMob Log Tenacity Energy ComboStrikeTracker chão:29)
+AUTOTESTE EVENTO andar 55 (13): PULOU O ANDAR (morreu 12 vezes aqui (último: Goblin)): vai para o próximo
+AUTOTESTE MAPA andar 55 (49x40) herói em 1149
+AUTOTESTE #################################################
+AUTOTESTE #################################################
+AUTOTESTE ########################################...######
+AUTOTESTE #######################################.>...#####
+AUTOTESTE ##################################....#.....#####
+AUTOTESTE ##################################.#.############
+AUTOTESTE #####################????#########...##??.#.#####
+AUTOTESTE #####################???.#####.....####??.#.#####
+AUTOTESTE #####################???.#####.########??.#...###
+AUTOTESTE #####################???.#####.########??.#.#.###
+AUTOTESTE #####################???.###...########??.#...###
+AUTOTESTE #####################???.###.##########??.##.####
+AUTOTESTE #####################???.###.##########??.##.####
+AUTOTESTE ###################.#???.###.##########??.##.####
+AUTOTESTE ###################.########.####################
+AUTOTESTE ###################.##.??.?.?###########.?##.####
+AUTOTESTE ###################.#..??...?##########?..#..####
+AUTOTESTE #####################.....?..##########.?....####
+AUTOTESTE #####################?.???..?####..?.#......#####
+AUTOTESTE #####################?.????.?####.#.#############
+AUTOTESTE ############.....#??#..????.?####...#############
+AUTOTESTE ########...#.....#..#....?...#....###############
+AUTOTESTE ########.############........####################
+AUTOTESTE ######...############.@......####################
+AUTOTESTE ######.###############......#####################
+AUTOTESTE #################################################
+AUTOTESTE ###....###############.#?...#####################
+AUTOTESTE ##.....#######.........#....#####################
+AUTOTESTE ##.....#######.##..##.##....#####################
+AUTOTESTE ##.....#######.#....#.##.#..#####################
+AUTOTESTE ##?..<.#######........##....#####################
+AUTOTESTE ##.....#######........##....#####################
+AUTOTESTE ###....#######.#....#.###########################
+AUTOTESTE ##############.##..##.###########################
+AUTOTESTE ######......#.........###########################
+AUTOTESTE #################################################
+AUTOTESTE #################################################
+AUTOTESTE #################################################
+AUTOTESTE #################################################
+AUTOTESTE #################################################
+[GAME] @@ Você retorna para o andar 56 da masmorra.
+[GAME] ** Você ouve água respingando ao seu redor.
+AUTOTESTE JOGADOR andar=55 nome=13 nivel=25 vida=140 turnos=443 mortos=8 dado=1068 tomado=460 mortes=12 itens=4 ouro=1048 seg=10
+[GAME] Você bota a gota de orvalho em seu odre.
+[GAME] ** Você percebeu algo.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 56 (14): MORREU (nível 25, perto de Garimpeiro, fazendo luta com Garimpeiro, CustomMob Log Tenacity Energy ComboStrikeTracker chão:29)
+[GAME] Você derrotou Garimpeiro.
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] ** Você está com fome.
+[GAME] ** Você foi paralisado!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 56 (14): MORREU (nível 25, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm DM200 Log Tenacity Energy ComboStrikeTracker ParalysisResist chão:29)
+[GAME] Você derrotou Quebra-Rochas.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 56 (14): MORREU (nível 25, perto de DM-200, fazendo luta com Quebra-Rochas, DM200 Log Tenacity Energy ComboStrikeTracker chão:29)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 56 (14): MORREU (nível 25, perto de DM-200, fazendo luta com DM-200, DM200 Log Tenacity Energy ComboStrikeTracker chão:29)
+[GAME] Você derrotou DM-200.
+[GAME] Você pegou: ouro
+[GAME] Você pegou: pergaminho de teletransportação
+AUTOTESTE EVENTO andar 56 (14): leu Teleporte para fugir de Gnoll Bruto
+[GAME] Em um piscar de olhos, você foi teletransportado para outro lugar no andar.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 56 (14): MORREU (nível 25, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm Bat Log Tenacity Energy ComboStrikeTracker chão:1)
+[GAME] ** Você foi paralisado!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 56 (14): MORREU (nível 25, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm Bat Log Tenacity Energy ComboStrikeTracker ParalysisResist chão:1)
+[GAME] Você derrotou Quebra-Rochas.
+[GAME] Você derrotou Morcego Vampiro.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 56 (14): MORREU (nível 25, perto de DM-200, fazendo luta com DM-200, DM200 Log Tenacity Energy ComboStrikeTracker chão:29)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 56 (14): MORREU (nível 25, perto de DM-200, fazendo luta com DM-200, DM200 WebMatriarch Log Tenacity Energy ComboStrikeTracker chão:29)
+[GAME] ** Você foi envenenado!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] Você derrotou DM-200.
+[GAME] ** Você não consegue se mover!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 56 (14): MORREU (nível 26, perto de Matriarca das Teias, fazendo luta com Matriarca das Teias, WebMatriarch Log Tenacity Energy ComboStrikeTracker chão:29)
+[GAME] ** Você foi envenenado!
+[GAME] ** Você não consegue se mover!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 56 (14): MORREU (nível 26, perto de Matriarca das Teias, fazendo luta com Matriarca das Teias, WebMatriarch Log Tenacity Energy ComboStrikeTracker Roots chão:14)
+[GAME] ++ Matriarca das Teias deixou um item bom!
+[GAME] Você derrotou Matriarca das Teias.
+[GAME] Você pegou: armadura de escamas do potencial
+[GAME] ** Você não consegue se mover!
+[GAME] ++ Você pegou: poção da força
+AUTOTESTE EVENTO andar 56 (14): bebeu poção da força
+[GAME] ++ Uma força revigorante percorre seu corpo.
+[GAME] ** Você percebeu algo.
+[GAME] Você pegou: caneta arcana
+[GAME] Você derrotou Gnoll Bruto.
+[GAME] -- Você está morrendo de fome!
+AUTOTESTE EVENTO andar 56 (14): FALTOU COMIDA (ganhou uma ração)
+AUTOTESTE EVENTO andar 56 (14): mochila (16/41): Sai BattleAxe ScaleArmor PotionOfLevitation ScrollOfIdentify ScrollOfRecharging ScrollOfRemoveCurse Ankh Ankh Ankh Ankh Stylus Fragments LiquidMetal Waterskin VelvetPouch(2) fome=450
+AUTOTESTE EVENTO andar 56 (14): comeu ração
+[GAME] A comida estava deliciosa!
+[GAME] @@ Emblema desbloqueado: Novato Gourmet (Coma comida 10 vezes em um jogo).
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 56 (14): MORREU (nível 26, perto de Torreta Mágica, fazendo luta com Torreta Mágica, Log Tenacity Energy chão:29)
+[GAME] Você derrotou Torreta Mágica.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 56 (14): MORREU (nível 26, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute Log Tenacity Energy ComboStrikeTracker chão:29)
+AUTOTESTE EVENTO andar 56 (14): PULOU O ANDAR (morreu 12 vezes aqui (último: Gnoll Bruto)): vai para o próximo
+AUTOTESTE MAPA andar 56 (33x53) herói em 767
+AUTOTESTE #################################
+AUTOTESTE #################################
+AUTOTESTE #################################
+AUTOTESTE #################.......#########
+AUTOTESTE #################.......#########
+AUTOTESTE #################.......#########
+AUTOTESTE #################.......#########
+AUTOTESTE #################.......#########
+AUTOTESTE #################################
+AUTOTESTE #################.###############
+AUTOTESTE ##############....###############
+AUTOTESTE #########...#....################
+AUTOTESTE ########..........#....##########
+AUTOTESTE ########..........####.##########
+AUTOTESTE ########..........####.....######
+AUTOTESTE ########.....####################
+AUTOTESTE ########.....########..##..#...##
+AUTOTESTE ###....###....#######...#..#...##
+AUTOTESTE ###....##.....#######...#..#...##
+AUTOTESTE ###...........#######.<.#......##
+AUTOTESTE ####......#.##########..#......##
+AUTOTESTE #################################
+AUTOTESTE #######..#....#########.....#####
+AUTOTESTE ##....#.@#???.#########......####
+AUTOTESTE ##....#..#???.##..??..?......####
+AUTOTESTE ##....#..#???.#...??..?......####
+AUTOTESTE ##....#..#???.#.?.?...?......####
+AUTOTESTE #######..#....#??.....?......####
+AUTOTESTE ##########.##.##...?.############
+AUTOTESTE ########...##.##....####.########
+AUTOTESTE #########.....#.....####.########
+AUTOTESTE ##########.#..#.....####.########
+AUTOTESTE #######################...#######
+AUTOTESTE ##########.....?#?......#.#######
+AUTOTESTE #########.>.....#..######.#######
+AUTOTESTE #########.......##.######.#######
+AUTOTESTE ##################.######.#######
+AUTOTESTE ##########......#..######.#######
+AUTOTESTE ##########......##........#######
+AUTOTESTE ##########......#######.#.#######
+AUTOTESTE ##########......#######...#######
+AUTOTESTE ##########......#######.#########
+AUTOTESTE ##########......#######.#########
+AUTOTESTE #######################.#########
+AUTOTESTE #################################
+AUTOTESTE ######################.....######
+AUTOTESTE ######################.....######
+AUTOTESTE ######################.....######
+AUTOTESTE ######################.....######
+AUTOTESTE ######################.....######
+AUTOTESTE ######################.....######
+AUTOTESTE #################################
+AUTOTESTE #################################
+[GAME] @@ Você retorna para o andar 57 da masmorra.
+AUTOTESTE JOGADOR andar=56 nome=14 nivel=26 vida=145 turnos=290 mortos=9 dado=1215 tomado=453 mortes=12 itens=4 ouro=1359 seg=8
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] ** Você foi paralisado!
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 57 (14a): MORREU (nível 26, perto de Garimpeiro, fazendo luta com Garimpeiro, CustomMob RockWorm CustomMob Log Tenacity Energy ComboStrikeTracker chão:1)
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 57 (14a): MORREU (nível 26, perto de Garimpeiro, fazendo luta com Garimpeiro, CustomMob RockWorm CustomMob Log Tenacity Energy ComboStrikeTracker chão:1)
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] Você derrotou Garimpeiro.
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 57 (14a): MORREU (nível 26, perto de Quebra-Rochas, fazendo luta com Garimpeiro, RockWorm CustomMob Log Tenacity Energy ComboStrikeTracker chão:1)
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] Você derrotou Quebra-Rochas.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 57 (14a): MORREU (nível 26, perto de Goblin, fazendo luta com Goblin, CustomMob Log Tenacity Energy ComboStrikeTracker chão:1)
+[GAME] Você derrotou Goblin.
+[GAME] ** Você foi paralisado!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 57 (14a): MORREU (nível 26, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm Log Tenacity Energy ComboStrikeTracker ParalysisResist chão:1)
+[GAME] ** Você foi paralisado!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 57 (14a): MORREU (nível 26, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm Log Tenacity Energy ComboStrikeTracker ParalysisResist chão:1)
+[GAME] Você derrotou Quebra-Rochas.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 57 (14a): MORREU (nível 26, perto de Torreta Mágica, fazendo luta com Torreta Mágica, CustomMob Log Tenacity Energy ComboStrikeTracker chão:1)
+[GAME] Você derrotou Torreta Mágica.
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] -- A porta se fecha atrás de você! Golem de Rocha Negra!
+[GAME] ** Leve o Golem para baixo do teto rachado: as pedras quebram a casca dele. O teto racha em outros lugares a cada fase.
+[GAME] ** Você está com fome.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 57 (14a): MORREU (nível 26, perto de Golem de Rocha Negra, fazendo luta com Golem de Rocha Negra, BedrockGolem Log Tenacity Energy ComboStrikeTracker chão:1)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 57 (14a): MORREU (nível 26, perto de Golem de Rocha Negra, fazendo luta com Golem de Rocha Negra, BedrockGolem Log Tenacity Energy ComboStrikeTracker chão:1)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 57 (14a): MORREU (nível 26, perto de Golem de Rocha Negra, fazendo luta com Golem de Rocha Negra, BedrockGolem Log Tenacity Energy ComboStrikeTracker chão:1)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 57 (14a): MORREU (nível 26, perto de Golem de Rocha Negra, fazendo luta com Golem de Rocha Negra, BedrockGolem Log Tenacity Energy ComboStrikeTracker chão:1)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 57 (14a): MORREU (nível 26, perto de Golem de Rocha Negra, fazendo luta com Golem de Rocha Negra, BedrockGolem Log Tenacity Energy ComboStrikeTracker chão:1)
+AUTOTESTE EVENTO andar 57 (14a): PULOU O ANDAR (morreu 12 vezes aqui (último: Golem de Rocha Negra)): vai para o próximo
+AUTOTESTE MAPA andar 57 (32x32) herói em 266
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ###.........................####
+AUTOTESTE ###.##...................##.####
+AUTOTESTE ###.##...................##.####
+AUTOTESTE ###.......@.................####
+AUTOTESTE ###.........................####
+AUTOTESTE ###.........................####
+AUTOTESTE ###.........................####
+AUTOTESTE ###.........................####
+AUTOTESTE ###........###...###........####
+AUTOTESTE ###........###...###........####
+AUTOTESTE ###.........................####
+AUTOTESTE ###........###...###........####
+AUTOTESTE ###........###...###........####
+AUTOTESTE ###.........................####
+AUTOTESTE ###.........................####
+AUTOTESTE ###.........................####
+AUTOTESTE ###.........................####
+AUTOTESTE ###.........................####
+AUTOTESTE ###.##...................##.####
+AUTOTESTE ###.##...................##.####
+AUTOTESTE ###.........................####
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+[GAME] @@ Você retorna para o andar 58 da masmorra.
+AUTOTESTE JOGADOR andar=57 nome=14a nivel=26 vida=145 turnos=170 mortos=5 dado=560 tomado=446 mortes=12 itens=0 ouro=1359 seg=5
+[GAME] Você derrotou Torreta Mágica.
+[GAME] Você pegou: ouro
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 58 (14b): MORREU (nível 26, perto de Garimpeiro, fazendo luta com Garimpeiro, CustomMob Log Tenacity Energy ComboStrikeTracker chão:1)
+[GAME] ** O DM-200 dispara um jato de escape tóxico!
+[GAME] Você derrotou Garimpeiro.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 58 (14b): MORREU (nível 26, perto de DM-200, fazendo luta com Garimpeiro, DM200 gás:ToxicGas Log Tenacity Energy ComboStrikeTracker chão:1)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 58 (14b): MORREU (nível 26, perto de DM-200, fazendo luta com DM-200, DM200 Log Tenacity Energy ComboStrikeTracker chão:1)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 58 (14b): MORREU (nível 26, perto de DM-200, fazendo luta com DM-200, DM200 Log Tenacity Energy ComboStrikeTracker chão:1)
+[GAME] Você derrotou DM-200.
+[GAME] Você pegou: ração de suprimento
+AUTOTESTE EVENTO andar 58 (14b): comeu ração de suprimento
+[GAME] A comida estava deliciosa!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 58 (14b): MORREU (nível 26, perto de Goblin, fazendo luta com Goblin, CustomMob Brute Log Tenacity Energy ComboStrikeTracker chão:29)
+[GAME] Você derrotou Goblin.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 58 (14b): MORREU (nível 26, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute Log Tenacity Energy ComboStrikeTracker chão:29)
+[GAME] Você derrotou Gnoll Bruto.
+AUTOTESTE EVENTO andar 58 (14b): ABRIU porta trancada
+[GAME] Você derrotou Garimpeiro.
+[GAME] ** Você está com fome.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 58 (14b): MORREU (nível 26, perto de DM-200, fazendo luta com DM-200, DM200 Log Tenacity Energy ComboStrikeTracker chão:14)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 58 (14b): MORREU (nível 26, perto de DM-200, fazendo luta com DM-200, DM200 Log Tenacity Energy ComboStrikeTracker chão:14)
+[GAME] Você derrotou DM-200.
+[GAME] Você pegou: salgado
+AUTOTESTE EVENTO andar 58 (14b): comeu salgado
+[GAME] A comida estava deliciosa!
+[GAME] Você derrotou Morcego Vampiro.
+[GAME] Você pegou: poção gélida
+[GAME] Você pegou: kit de ferramentas do alquimista
+AUTOTESTE EVENTO andar 58 (14b): colocou o artefato kit de ferramentas do alquimista
+AUTOTESTE EVENTO andar 58 (14b): ABRIU porta trancada
+[GAME] Você derrotou Morcego Vampiro.
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 58 (14b): ABRIU porta trancada
+[GAME] Você pegou: ouro
+[GAME] -- Você está morrendo de fome!
+AUTOTESTE EVENTO andar 58 (14b): FALTOU COMIDA (ganhou uma ração)
+AUTOTESTE EVENTO andar 58 (14b): mochila (17/41): Sai BattleAxe ScaleArmor PotionOfLevitation PotionOfFrost ScrollOfIdentify ScrollOfRecharging ScrollOfRemoveCurse Ankh Ankh Ankh Ankh Stylus Fragments LiquidMetal Waterskin VelvetPouch(2) fome=450
+[GAME] Você pegou: poção marrom
+AUTOTESTE EVENTO andar 58 (14b): comeu ração
+[GAME] A comida estava deliciosa!
+AUTOTESTE EVENTO andar 58 (14b): ABRIU porta trancada
+AUTOTESTE EVENTO andar 58 (14b): ABRIU porta trancada
+[GAME] Você pegou: pergaminho de YNGVI
+AUTOTESTE EVENTO andar 58 (14b): jogou poção gélida em Goblin
+[GAME] ** Você escorregou no gelo!
+[GAME] ** Poção de levitação congelou!
+AUTOTESTE EVENTO andar 58 (14b): bebeu Invisibilidade para fugir de Goblin
+[GAME] Você vê as suas mãos ficarem invisíveis!
+AUTOTESTE EVENTO andar 58 (14b): leu pergaminho do terror contra Goblin
+[GAME] O pergaminho emite uma brilhante luz vermelha e Goblin foge!
+[GAME] Você derrotou Goblin.
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 58 (14b): situação: descanso, alvo 265, herói em 265, vida 41/145
+[GAME] Você pegou: poção grafite
+[GAME] Você pegou: semente de fruta-estrela
+AUTOTESTE EVENTO andar 58 (14b): usou poção da pressa contra Gnoll Bruto
+[GAME] ** Você se sente enérgico!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 58 (14b): MORREU (nível 26, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute Brute Log Tenacity Energy kitEnergy Haste ComboStrikeTracker chão:6)
+[GAME] -- Você está morrendo de fome!
+AUTOTESTE EVENTO andar 58 (14b): FALTOU COMIDA (ganhou uma ração)
+AUTOTESTE EVENTO andar 58 (14b): mochila (15/41): Sai BattleAxe ScaleArmor ScrollOfIdentify ScrollOfRecharging ScrollOfRemoveCurse Ankh Ankh Ankh Ankh Stylus Fragments LiquidMetal Waterskin VelvetPouch(3) fome=450
+AUTOTESTE EVENTO andar 58 (14b): comeu ração
+[GAME] A comida estava deliciosa!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 58 (14b): MORREU (nível 26, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute Brute Log Tenacity Energy kitEnergy Haste ComboStrikeTracker chão:6)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 58 (14b): MORREU (nível 26, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute Log Tenacity Energy kitEnergy ComboStrikeTracker chão:6)
+[GAME] ** O DM-200 dispara um jato de escape tóxico!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 58 (14b): MORREU (nível 26, perto de DM-200, fazendo luta com DM-200, DM200 gás:ToxicGas Log Tenacity Energy kitEnergy ComboStrikeTracker chão:14)
+AUTOTESTE EVENTO andar 58 (14b): PULOU O ANDAR (morreu 12 vezes aqui (último: DM-200)): vai para o próximo
+AUTOTESTE MAPA andar 58 (41x46) herói em 791
+AUTOTESTE #########################################
+AUTOTESTE #########################################
+AUTOTESTE ################..#..####################
+AUTOTESTE ################.....####################
+AUTOTESTE #################.##.####################
+AUTOTESTE ################..#..####################
+AUTOTESTE ################..#..####################
+AUTOTESTE ################..#..####################
+AUTOTESTE #########################################
+AUTOTESTE ########....########.?###################
+AUTOTESTE #######......#######.?###################
+AUTOTESTE #####.#..??..#######.?###################
+AUTOTESTE #####.#..??..#.......?###################
+AUTOTESTE #####.#......###...#.?###################
+AUTOTESTE ####..##....######.#.?###################
+AUTOTESTE ####.#############.#.?###################
+AUTOTESTE ####.###################....#############
+AUTOTESTE ############.........##......#..#########
+AUTOTESTE ###...#####.........??#......##.#########
+AUTOTESTE ##...>.####?@.....?.?........##.#########
+AUTOTESTE ##.....####?.??????.........###.#########
+AUTOTESTE ##.....####..?????....#########.#########
+AUTOTESTE ##.....#??#....???....#########..#....###
+AUTOTESTE ##.....#?.#...........############.....##
+AUTOTESTE ###....#..#.....??....############.....##
+AUTOTESTE ############....??...#############..<..##
+AUTOTESTE ##########################.......#....###
+AUTOTESTE ########.....##????.#####??......########
+AUTOTESTE ########.....##????...###???.?...########
+AUTOTESTE #########....##?????#.###..?.?...########
+AUTOTESTE #####################...#....??..########
+AUTOTESTE #########..??.#######.####...??.#########
+AUTOTESTE ########.......######.###################
+AUTOTESTE ########..???..#......###################
+AUTOTESTE ########???....#.#.######################
+AUTOTESTE #########?....##...######################
+AUTOTESTE ################.########################
+AUTOTESTE #########################################
+AUTOTESTE ################....#####################
+AUTOTESTE ################....#####################
+AUTOTESTE ################....#####################
+AUTOTESTE ################....#####################
+AUTOTESTE ################....#####################
+AUTOTESTE ################...######################
+AUTOTESTE #########################################
+AUTOTESTE #########################################
+[GAME] @@ Você retorna para o andar 59 da masmorra.
+[GAME] ** Você consegue ouvir os inimigos se movendo na escuridão.
+AUTOTESTE JOGADOR andar=58 nome=14b nivel=26 vida=145 turnos=981 mortos=12 dado=1427 tomado=531 mortes=12 itens=8 ouro=2024 seg=19
+AUTOTESTE EVENTO andar 59 (14c): foi ao povoado Caer Rhew
+[GAME] @@ Você chegou a: Caer Rhew.
+AUTOTESTE JOGADOR andar=59 nome=14c nivel=26 vida=145 turnos=1 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=2024 seg=0
+[GAME] ++ Você recebeu: varinha da maturação
+AUTOTESTE EVENTO andar 0 (CaerRhew): CUMPRIU missão de Lorcan, the Hunter
+AUTOTESTE EVENTO andar 0 (CaerRhew): voltou do povoado
+[GAME] @@ Você retorna para o andar 59 da masmorra.
+[GAME] ** Você consegue ouvir os inimigos se movendo na escuridão.
+AUTOTESTE JOGADOR andar=0 nome=CaerRhew nivel=26 vida=145 turnos=24 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=2024 seg=0
+AUTOTESTE EVENTO andar 59 (14c): voltou para um andar já visitado
+[GAME] ** Você percebeu algo.
+[GAME] ** Você foi envenenado!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 59 (14c): MORREU (nível 26, perto de Morcego Vampiro, fazendo luta com Morcego Vampiro, Bat Log Tenacity Energy kitEnergy ComboStrikeTracker chão:1)
+[GAME] Você derrotou Morcego Vampiro.
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] Você pegou: semente de fruta-estrela
+[GAME] Você pegou: semente de flor-de-fogo
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 59 (14c): MORREU (nível 26, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm Brute Log Tenacity Energy kitEnergy ComboStrikeTracker chão:1)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 59 (14c): MORREU (nível 26, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm Brute Log Tenacity Energy kitEnergy ComboStrikeTracker chão:1)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 59 (14c): MORREU (nível 26, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute Log Tenacity Energy kitEnergy ComboStrikeTracker chão:1)
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 59 (14c): MORREU (nível 27, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Log Tenacity Energy kitEnergy chão:14)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 59 (14c): MORREU (nível 27, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Log Tenacity Energy kitEnergy ComboStrikeTracker chão:14)
+[GAME] ** Você está com fome.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 59 (14c): MORREU (nível 27, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Log Tenacity Energy kitEnergy ComboStrikeTracker chão:14)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 59 (14c): MORREU (nível 27, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Log Tenacity Energy kitEnergy ComboStrikeTracker chão:14)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 59 (14c): MORREU (nível 27, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Log Tenacity Energy kitEnergy ComboStrikeTracker chão:14)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 59 (14c): MORREU (nível 27, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Log Tenacity Energy kitEnergy ComboStrikeTracker chão:14)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 59 (14c): MORREU (nível 27, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Log Tenacity Energy kitEnergy ComboStrikeTracker chão:14)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 59 (14c): MORREU (nível 27, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Log Tenacity Energy kitEnergy ComboStrikeTracker chão:14)
+AUTOTESTE EVENTO andar 59 (14c): PULOU O ANDAR (morreu 12 vezes aqui (último: piranha gigante)): vai para o próximo
+AUTOTESTE MAPA andar 59 (34x39) herói em 595
+AUTOTESTE ##################################
+AUTOTESTE ##################################
+AUTOTESTE ##################################
+AUTOTESTE ##################################
+AUTOTESTE ##################################
+AUTOTESTE ######.........#..################
+AUTOTESTE ####.........####.################
+AUTOTESTE ###...?????...###...##############
+AUTOTESTE ###..???????..#####.##############
+AUTOTESTE ##..?????????..###################
+AUTOTESTE ##..?????????..##......###########
+AUTOTESTE ##..?????????..#.<.?...###########
+AUTOTESTE ##..?????????..##......#.??????###
+AUTOTESTE ##..?????????..#########.??????###
+AUTOTESTE ###..???????..###......#.??????###
+AUTOTESTE ###...?????...###......#.??????###
+AUTOTESTE ####.........####......#...????###
+AUTOTESTE ######.....######@.....###########
+AUTOTESTE ########...###############.....###
+AUTOTESTE ##.....#....##....########......##
+AUTOTESTE ##.....#.....#.#.#########.....###
+AUTOTESTE ##.....##....#...#################
+AUTOTESTE ##.....######################.####
+AUTOTESTE ##.....###.##################.####
+AUTOTESTE ##########.##############.....####
+AUTOTESTE ##########...############.....####
+AUTOTESTE ############.#############....####
+AUTOTESTE ############.#############....####
+AUTOTESTE ############.############.....####
+AUTOTESTE ############.############...######
+AUTOTESTE ############.#####################
+AUTOTESTE ############..###########.########
+AUTOTESTE #############.#########...########
+AUTOTESTE #############.#.....###.##########
+AUTOTESTE ###############..>...##.##########
+AUTOTESTE ###############......#..##########
+AUTOTESTE ################....##############
+AUTOTESTE ##################################
+AUTOTESTE ##################################
+[GAME] ** Você ouve algo atrás da parede...
+[GAME] @@ Você retorna para o andar 60 da masmorra.
+AUTOTESTE JOGADOR andar=59 nome=14c nivel=27 vida=150 turnos=115 mortos=3 dado=450 tomado=456 mortes=12 itens=2 ouro=2024 seg=3
+AUTOTESTE EVENTO andar 60 (14d): foi ao povoado Caer Rhew
+[GAME] @@ Você chegou a: Caer Rhew.
+AUTOTESTE JOGADOR andar=60 nome=14d nivel=27 vida=150 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=2024 seg=0
+[GAME] ++ Você recebeu: poção da cura
+[GAME] ++ Você recebeu: poção da cura
+AUTOTESTE EVENTO andar 0 (CaerRhew): CUMPRIU missão de Saoirse, the Healer
+AUTOTESTE EVENTO andar 0 (CaerRhew): voltou do povoado
+[GAME] ** Você ouve algo atrás da parede...
+[GAME] @@ Você retorna para o andar 60 da masmorra.
+AUTOTESTE JOGADOR andar=0 nome=CaerRhew nivel=27 vida=150 turnos=23 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=2024 seg=0
+AUTOTESTE EVENTO andar 60 (14d): voltou para um andar já visitado
+AUTOTESTE EVENTO andar 60 (14d): bebeu Poção de Cura com 34/150 contra Xamã da Tempestade
+[GAME] ++ Suas feridas começam a fechar.
+[GAME] ** Você se sente frágil!
+[GAME] Você pegou: varinha do vento
+[GAME] ** Poção da cura congelou!
+[GAME] O frasco se despedaçou, e o líquido respinga inofensivamente.
+[GAME] Você derrotou Morcego Vampiro.
+[GAME] Você derrotou Homem-Lagarto.
+[GAME] ++ Xamã da Tempestade deixou um item bom!
+[GAME] Você derrotou Xamã da Tempestade.
+[GAME] Você derrotou Morcego Vampiro.
+[GAME] -- O equipamento que você está utilizando tornou-se amaldiçoado!
+AUTOTESTE EVENTO andar 60 (14d): leu Remover Maldição
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 60 (14d): MORREU (nível 27, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, Spinner RockWorm Log Tenacity Energy kitEnergy ComboStrikeTracker chão:2)
+[GAME] ** Você foi envenenado!
+[GAME] -- O equipamento que você está utilizando tornou-se amaldiçoado!
+[GAME] ** Você não consegue se mover!
+[GAME] ** Você não consegue se mover!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 60 (14d): MORREU (nível 27, perto de aranha da caverna, fazendo luta com aranha da caverna, Spinner Log Tenacity Energy kitEnergy Roots ComboStrikeTracker chão:14)
+[GAME] -- Você está morrendo de fome!
+AUTOTESTE EVENTO andar 60 (14d): FALTOU COMIDA (ganhou uma ração)
+AUTOTESTE EVENTO andar 60 (14d): mochila (16/41): Sai BattleAxe ScaleArmor WandOfRegrowth WindWand ScrollOfIdentify ScrollOfRecharging Ankh Ankh Ankh Ankh Stylus Fragments LiquidMetal Waterskin VelvetPouch(2) fome=450
+[GAME] Você derrotou aranha da caverna.
+AUTOTESTE EVENTO andar 60 (14d): comeu ração
+[GAME] A comida estava deliciosa!
+[GAME] -- O equipamento que você está utilizando tornou-se amaldiçoado!
+[GAME] -- OOH, ESTAMOS LUTANDO COM ALGO!?
+[GAME] ** Você foi envenenado!
+[GAME] Você derrotou Morcego Vampiro.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 60 (14d): MORREU (nível 27, perto de Homem-Morcego, fazendo luta com Homem-Morcego, Bat CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker chão:1)
+[GAME] -- IUPIIIIIIIIIIIIII!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 60 (14d): MORREU (nível 27, perto de Vampiro, fazendo luta com Vampiro, CustomMob Bat CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker chão:1)
+[GAME] ** Muco cáustico está devorando a sua carne! Lave-o na água!
+[GAME] Você derrotou aranha da caverna.
+[GAME] -- ESSE FOI CERTEIRO!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 60 (14d): MORREU (nível 27, perto de Vampiro, fazendo luta com aranha da caverna, CustomMob Bat CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker Ooze chão:1)
+[GAME] Você derrotou Vampiro.
+[GAME] -- EI, ESCUTA!
+[GAME] Você derrotou Morcego Vampiro.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 60 (14d): MORREU (nível 27, perto de Homem-Lagarto, fazendo luta com Homem-Lagarto, CustomMob CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker Ooze chão:1)
+[GAME] @@ Emblema desbloqueado: Caçador de Monstros Especialista (Derrote 100 inimigos em um jogo).
+[GAME] Você derrotou Homem-Lagarto.
+[GAME] -- A GENTE PODE DESCANSAR!?
+[GAME] -- JÁ CHEGAMOS NO CHEFÃO?!
+[GAME] Você pegou: poção da chama líquida
+AUTOTESTE EVENTO andar 60 (14d): jogou poção da chama líquida em Homem-Morcego
+[GAME] ** Você não consegue se mover!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 60 (14d): MORREU (nível 27, perto de Homem-Morcego, fazendo luta com Homem-Morcego, CustomMob gás:Vines Log Tenacity Energy kitEnergy Roots ComboStrikeTracker chão:29)
+[GAME] Você derrotou Homem-Morcego.
+[GAME] Você pegou: ouro
+[GAME] Você pegou: ração de suprimento
+[GAME] Você pegou: pote de mel
+[GAME] Você pegou: ração
+[GAME] ** Você percebeu algo.
+[GAME] -- MORRA, INSETO!
+[GAME] -- ESSE FOI CERTEIRO!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 60 (14d): MORREU (nível 27, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm Log Tenacity Energy kitEnergy ComboStrikeTracker chão:6)
+[GAME] Você derrotou Quebra-Rochas.
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 60 (14d): comeu ração de suprimento
+[GAME] A comida estava deliciosa!
+[GAME] @@ Emblema desbloqueado: Caçador de Tesouros Especialista (Colete 2500 de ouro em um jogo).
+[GAME] Você pegou: ouro
+[GAME] ** Você percebeu algo.
+[GAME] Você pegou: armadura de malha
+[GAME] @@ Você desceu para o andar 61 da masmorra.
+AUTOTESTE JOGADOR andar=60 nome=14d nivel=27 vida=150 turnos=283 mortos=15 dado=1651 tomado=432 mortes=8 itens=6 ouro=2593 seg=7
+[GAME] ** Você não consegue se mover!
+[GAME] -- OOH, ESTAMOS LUTANDO COM ALGO!?
+[GAME] ** Muco cáustico está devorando a sua carne! Lave-o na água!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 61 (14e): MORREU (nível 27, perto de Homem-Morcego, fazendo luta com Homem-Morcego, CustomMob Brute Bat Log Tenacity Energy kitEnergy Roots ComboStrikeTracker Ooze chão:29)
+[GAME] -- EI, ESCUTA!
+[GAME] Você derrotou Homem-Morcego.
+[GAME] -- MORRA, INSETO!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 61 (14e): MORREU (nível 27, perto de Homem-Morcego, fazendo luta com Homem-Morcego, CustomMob Brute Bat Bat CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker chão:29)
+[GAME] ** Muco cáustico está devorando a sua carne! Lave-o na água!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 61 (14e): MORREU (nível 27, perto de Homem-Morcego, fazendo luta com Homem-Morcego, CustomMob CustomMob Brute Bat Bat CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker chão:29)
+[GAME] Você derrotou Homem-Morcego.
+[GAME] -- OOH, ESTAMOS LUTANDO COM ALGO!?
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 61 (14e): MORREU (nível 27, perto de Morcego Vampiro, fazendo luta com Morcego Vampiro, CustomMob Bat Bat CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker chão:29)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 61 (14e): MORREU (nível 27, perto de aranha da caverna, fazendo luta com aranha da caverna, CustomMob Spinner Bat Bat CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker chão:29)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 61 (14e): MORREU (nível 27, perto de aranha da caverna, fazendo luta com aranha da caverna, CustomMob Spinner Bat Bat CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker chão:29)
+[GAME] Você derrotou aranha da caverna.
+[GAME] ** Muco cáustico está devorando a sua carne! Lave-o na água!
+[GAME] Você derrotou Morcego Vampiro.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 61 (14e): MORREU (nível 27, perto de Morcego Vampiro, fazendo luta com Morcego Vampiro, CustomMob Bat CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker chão:29)
+[GAME] Você derrotou Morcego Vampiro.
+[GAME] Você derrotou Homem-Lagarto.
+[GAME] ** Muco cáustico está devorando a sua carne! Lave-o na água!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 61 (14e): MORREU (nível 27, perto de Vampiro, fazendo luta com Vampiro, RockWorm CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker Ooze chão:29)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 61 (14e): MORREU (nível 27, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker chão:29)
+[GAME] -- IUPIIIIIIIIIIIIII!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 61 (14e): MORREU (nível 27, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker chão:29)
+[GAME] -- POW, HAHA!
+[GAME] Você derrotou Vampiro.
+[GAME] Você pegou: armadura de couro
+AUTOTESTE EVENTO andar 61 (14e): ABRIU porta trancada
+[GAME] Você derrotou Morcego Vampiro.
+[GAME] Você bota a gota de orvalho em seu odre.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 61 (14e): MORREU (nível 27, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute Log Tenacity Energy kitEnergy ComboStrikeTracker chão:2)
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 61 (14e): comeu ração
+[GAME] A comida estava deliciosa!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 61 (14e): MORREU (nível 27, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute Log Tenacity Energy kitEnergy ComboStrikeTracker chão:2)
+AUTOTESTE EVENTO andar 61 (14e): PULOU O ANDAR (morreu 12 vezes aqui (último: Gnoll Bruto)): vai para o próximo
+AUTOTESTE MAPA andar 61 (41x33) herói em 681
+AUTOTESTE #########################################
+AUTOTESTE #########################################
+AUTOTESTE ########???????###########..#....########
+AUTOTESTE ########?.....?###########.?#.>...#######
+AUTOTESTE ########?.....?###########.?##....#######
+AUTOTESTE ########?......###########.?####..#######
+AUTOTESTE ########??????.###########.?####.....####
+AUTOTESTE ################################......###
+AUTOTESTE ##############.#####.......#####......###
+AUTOTESTE ##############.#####.......#####......###
+AUTOTESTE #########...#...###........#####......###
+AUTOTESTE #########.#.#...........########......###
+AUTOTESTE #########...#........#..#################
+AUTOTESTE #############...###..#########...#.....##
+AUTOTESTE #######.....#...############...###.....##
+AUTOTESTE ######..<...#...#########.##.#####.....##
+AUTOTESTE ######......#....########@##.#####..#..##
+AUTOTESTE ######......#....#####.......#####.....##
+AUTOTESTE ######......#.....###..###########.....##
+AUTOTESTE ######......##....###..##################
+AUTOTESTE ######.....##.........###################
+AUTOTESTE #############.#......####################
+AUTOTESTE ###....??..##############################
+AUTOTESTE ##..........#.......#####################
+AUTOTESTE ##....??...?#.......#####################
+AUTOTESTE ##??.?????.?#############################
+AUTOTESTE ##??.?????..#...#...#####################
+AUTOTESTE ##...???....#...#...#####################
+AUTOTESTE ##..........#...#...#####################
+AUTOTESTE ##..........#############################
+AUTOTESTE ###........##############################
+AUTOTESTE #########################################
+AUTOTESTE #########################################
+[GAME] @@ Você retorna para o andar 62 da masmorra.
+AUTOTESTE JOGADOR andar=61 nome=14e nivel=27 vida=150 turnos=176 mortos=10 dado=1272 tomado=468 mortes=12 itens=1 ouro=2593 seg=7
+AUTOTESTE EVENTO andar 62 (14f): ABRIU porta trancada
+[GAME] -- A porta se fecha atrás de você! Rei de Diamante!
+[GAME] ** Fique atrás de um cristal: quando o Rei investir e bater nele, a armadura racha. Cada cristal quebrado nasce de novo do outro lado do salão.
+[GAME] Em um piscar de olhos, você foi teletransportado para outro lugar no andar.
+[GAME] ** Você foi paralisado!
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** Você foi paralisado!
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 62 (14f): MORREU (nível 27, perto de Rei de Diamante, fazendo luta com Rei de Diamante, DiamondKing Crystal Log Tenacity Energy kitEnergy Recharging ComboStrikeTracker chão:1)
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** Você foi paralisado!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 62 (14f): MORREU (nível 27, perto de Rei de Diamante, fazendo luta com Rei de Diamante, DiamondKing Crystal Log Tenacity Energy kitEnergy Recharging ComboStrikeTracker ParalysisResist chão:1)
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** Você foi paralisado!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 62 (14f): MORREU (nível 27, perto de Rei de Diamante, fazendo luta com Rei de Diamante, DiamondKing Crystal Log Tenacity Energy kitEnergy Recharging ComboStrikeTracker ParalysisResist chão:1)
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** Você foi paralisado!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 62 (14f): MORREU (nível 27, perto de Rei de Diamante, fazendo luta com Rei de Diamante, DiamondKing Crystal Log Tenacity Energy kitEnergy Recharging ComboStrikeTracker ParalysisResist chão:1)
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** Você foi paralisado!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 62 (14f): MORREU (nível 27, perto de Rei de Diamante, fazendo luta com Rei de Diamante, DiamondKing Crystal Log Tenacity Energy kitEnergy ComboStrikeTracker ParalysisResist chão:1)
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** Você foi paralisado!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 62 (14f): MORREU (nível 27, perto de Rei de Diamante, fazendo luta com Rei de Diamante, DiamondKing Crystal Log Tenacity Energy kitEnergy ComboStrikeTracker chão:1)
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 62 (14f): MORREU (nível 27, perto de Rei de Diamante, fazendo luta com Rei de Diamante, DiamondKing Crystal Log Tenacity Energy kitEnergy ComboStrikeTracker chão:1)
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** Você foi paralisado!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 62 (14f): MORREU (nível 27, perto de Rei de Diamante, fazendo luta com Rei de Diamante, DiamondKing Crystal Log Tenacity Energy kitEnergy ComboStrikeTracker ParalysisResist chão:1)
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** Você foi paralisado!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 62 (14f): MORREU (nível 27, perto de Rei de Diamante, fazendo luta com Rei de Diamante, DiamondKing Crystal Log Tenacity Energy kitEnergy ComboStrikeTracker ParalysisResist chão:1)
+[GAME] ** O Rei de Diamante investe mais rápido!
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] -- ISSO, PEGA ELES!
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 62 (14f): MORREU (nível 27, perto de Rei de Diamante, fazendo luta com Rei de Diamante, DiamondKing Crystal Log Tenacity Energy kitEnergy ComboStrikeTracker chão:1)
+[GAME] ** Você está com fome.
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** Você foi paralisado!
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 62 (14f): MORREU (nível 27, perto de Rei de Diamante, fazendo luta com Rei de Diamante, DiamondKing Crystal Log Tenacity Energy kitEnergy ComboStrikeTracker chão:1)
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** Você foi paralisado!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 62 (14f): MORREU (nível 27, perto de Rei de Diamante, fazendo luta com Rei de Diamante, DiamondKing Crystal Log Tenacity Energy kitEnergy ComboStrikeTracker Paralysis ParalysisResist chão:1)
+AUTOTESTE EVENTO andar 62 (14f): PULOU O ANDAR (morreu 12 vezes aqui (último: Rei de Diamante)): vai para o próximo
+AUTOTESTE MAPA andar 62 (32x32) herói em 325
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ###.........................####
+AUTOTESTE ##...@.......................###
+AUTOTESTE ##...........................###
+AUTOTESTE ##...........................###
+AUTOTESTE ##...........................###
+AUTOTESTE ##...........................###
+AUTOTESTE ##...........................###
+AUTOTESTE ##...........................###
+AUTOTESTE ##...........................###
+AUTOTESTE ##...........................###
+AUTOTESTE ##...........................###
+AUTOTESTE ##...........................###
+AUTOTESTE ###.........................####
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+[GAME] @@ Você retorna para o andar 63 da masmorra.
+AUTOTESTE JOGADOR andar=62 nome=14f nivel=27 vida=150 turnos=309 mortos=5 dado=795 tomado=472 mortes=12 itens=0 ouro=2593 seg=5
+[GAME] ** Você percebeu algo.
+[GAME] ** Você percebeu algo.
+[GAME] ** Você foi paralisado!
+[GAME] ** Você não consegue se mover!
+[GAME] ** Você está pegando fogo!
+[GAME] ** Muco cáustico está devorando a sua carne! Lave-o na água!
+[GAME] ** Você foi envenenado!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 63 (14g): MORREU (nível 27, perto de aranha da caverna, fazendo luta com aranha da caverna, Spinner Log Tenacity Energy kitEnergy Recharging Roots Burning Ooze ComboStrikeTracker chão:9)
+[GAME] ** Você foi envenenado!
+[GAME] ** Pergaminho da recarga queimou!
+[GAME] Você derrotou aranha da caverna.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 63 (14g): MORREU (nível 27, perto de ninguém, fazendo luta com aranha da caverna, Log Tenacity Energy kitEnergy Recharging Burning Ooze ComboStrikeTracker chão:9)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 63 (14g): MORREU (nível 27, perto de ninguém, fazendo pegar item, CustomMob Log Tenacity Energy kitEnergy Recharging Ooze chão:2)
+[GAME] ** Muco cáustico está devorando a sua carne! Lave-o na água!
+[GAME] -- AI, NÃO ME BALANÇA TÃO FORTE!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 63 (14g): MORREU (nível 27, perto de Homem-Morcego, fazendo luta com Homem-Morcego, CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker Ooze chão:20)
+[GAME] Você derrotou Homem-Morcego.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 63 (14g): MORREU (nível 27, perto de Vampiro, fazendo luta com Vampiro, CustomMob Bat CustomMob Log Tenacity Energy kitEnergy Ooze ComboStrikeTracker chão:2)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 63 (14g): MORREU (nível 27, perto de Vampiro, fazendo luta com Vampiro, CustomMob Bat CustomMob Log Tenacity Energy kitEnergy Ooze ComboStrikeTracker chão:2)
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] Você derrotou Vampiro.
+[GAME] ** Você foi paralisado!
+[GAME] -- A GENTE PODE DESCANSAR!?
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 63 (14g): MORREU (nível 28, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute RockWorm CustomMob RockWorm Bat CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker ParalysisResist chão:2)
+[GAME] ** Você foi paralisado!
+[GAME] ** Muco cáustico está devorando a sua carne! Lave-o na água!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 63 (14g): MORREU (nível 28, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute RockWorm CustomMob RockWorm Bat CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker ParalysisResist Ooze chão:2)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 63 (14g): MORREU (nível 28, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute RockWorm CustomMob RockWorm Bat CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker Ooze chão:2)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 63 (14g): MORREU (nível 28, perto de Homem-Morcego, fazendo luta com Homem-Morcego, RockWorm CustomMob RockWorm Bat CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker Ooze chão:2)
+[GAME] Você derrotou Quebra-Rochas.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 63 (14g): MORREU (nível 28, perto de Morcego Vampiro, fazendo luta com Quebra-Rochas, RockWorm Bat CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker Ooze chão:2)
+[GAME] -- A GENTE PODE DESCANSAR!?
+[GAME] -- OOH, ESTAMOS LUTANDO COM ALGO!?
+[GAME] -- AI, NÃO ME BALANÇA TÃO FORTE!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 63 (14g): MORREU (nível 28, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker Ooze chão:2)
+AUTOTESTE EVENTO andar 63 (14g): PULOU O ANDAR (morreu 12 vezes aqui (último: Quebra-Rochas)): vai para o próximo
+AUTOTESTE MAPA andar 63 (35x42) herói em 790
+AUTOTESTE ###################################
+AUTOTESTE ###################################
+AUTOTESTE ##########....#####################
+AUTOTESTE ###....##......####################
+AUTOTESTE ##......#......####################
+AUTOTESTE ##......#......####################
+AUTOTESTE ##..<...#......####################
+AUTOTESTE ###....###.....#..#################
+AUTOTESTE #####.##########?.#################
+AUTOTESTE #####...##.....#?.#################
+AUTOTESTE ####.....#.....#?.#################
+AUTOTESTE ####.?.?.#.....##.#################
+AUTOTESTE ####.....#.....##...###############
+AUTOTESTE ####....?#....###.#.###############
+AUTOTESTE ####.....########....##############
+AUTOTESTE #####....###########.##############
+AUTOTESTE ########.###########.##############
+AUTOTESTE ########.....######..##############
+AUTOTESTE ##########.#.######.###############
+AUTOTESTE ##########...######################
+AUTOTESTE ############..#..??...#############
+AUTOTESTE ###############........############
+AUTOTESTE ###############..??.@?.############
+AUTOTESTE ###############...??...############
+AUTOTESTE ###############....??..############
+AUTOTESTE ################...??..#......#####
+AUTOTESTE ########################?????.#####
+AUTOTESTE ################..######?????.#####
+AUTOTESTE ################.##....#?????.#####
+AUTOTESTE ################.##....############
+AUTOTESTE ################.############...###
+AUTOTESTE ################..###..######....##
+AUTOTESTE #################.####.#....#....##
+AUTOTESTE #################.######....#....##
+AUTOTESTE ########################..?.#....##
+AUTOTESTE #################......#?..?#...###
+AUTOTESTE ################.......############
+AUTOTESTE ################.......#......#####
+AUTOTESTE ########################..>...#####
+AUTOTESTE #########################....######
+AUTOTESTE ###################################
+AUTOTESTE ###################################
+[GAME] @@ Você retorna para o andar 64 da masmorra.
+AUTOTESTE JOGADOR andar=63 nome=14g nivel=28 vida=155 turnos=96 mortos=7 dado=1061 tomado=460 mortes=12 itens=0 ouro=2593 seg=4
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 64 (14h): MORREU (nível 28, perto de ninguém, fazendo explorar, Log Tenacity Energy kitEnergy Ooze chão:1)
+[GAME] -- Você está morrendo de fome!
+AUTOTESTE EVENTO andar 64 (14h): FALTOU COMIDA (ganhou uma ração)
+AUTOTESTE EVENTO andar 64 (14h): mochila (18/41): Sai BattleAxe ScaleArmor MailArmor LeatherArmor WandOfRegrowth WindWand ScrollOfIdentify Ankh Ankh Ankh Ankh Stylus Honeypot Fragments LiquidMetal Waterskin VelvetPouch(2) fome=450
+AUTOTESTE EVENTO andar 64 (14h): comeu ração
+[GAME] A comida estava deliciosa!
+[GAME] Você pegou: semente de terraíz
+[GAME] Você bota a gota de orvalho em seu odre.
+[GAME] ** Você percebeu algo.
+[GAME] Em um piscar de olhos, você foi teletransportado para outro lugar no andar.
+[GAME] -- O equipamento que você está utilizando tornou-se amaldiçoado!
+[GAME] ** Muco cáustico está devorando a sua carne! Lave-o na água!
+[GAME] ** Você foi paralisado!
+[GAME] -- Eu não queria ser uma arma, queria ser um machado de um lenhador.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 64 (14h): MORREU (nível 28, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm Log Tenacity Energy kitEnergy ComboStrikeTracker chão:29)
+[GAME] Você derrotou Quebra-Rochas.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 64 (14h): MORREU (nível 28, perto de bruto encouraçado, fazendo luta com bruto encouraçado, ArmoredBrute Brute Log Tenacity Energy kitEnergy ComboStrikeTracker chão:29)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 64 (14h): MORREU (nível 28, perto de bruto encouraçado, fazendo luta com bruto encouraçado, ArmoredBrute Brute Log Tenacity Energy kitEnergy ComboStrikeTracker chão:29)
+[GAME] ** Você está com fome.
+[GAME] ** Muco cáustico está devorando a sua carne! Lave-o na água!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 64 (14h): MORREU (nível 28, perto de bruto encouraçado, fazendo luta com bruto encouraçado, ArmoredBrute Brute Log Tenacity Energy kitEnergy ComboStrikeTracker chão:29)
+[GAME] Você derrotou bruto encouraçado.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 64 (14h): MORREU (nível 28, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, CustomMob Brute Log Tenacity Energy kitEnergy ComboStrikeTracker chão:2)
+[GAME] ** Você não consegue se mover!
+[GAME] ** Você foi paralisado!
+[GAME] ** Você não consegue se mover!
+[GAME] ** Muco cáustico está devorando a sua carne! Lave-o na água!
+[GAME] -- ESSE FOI CERTEIRO!
+[GAME] Você derrotou Gnoll Caçador.
+[GAME] Você pegou: ouro
+[GAME] ** Você foi paralisado!
+[GAME] ** Você foi paralisado!
+[GAME] ** Você foi paralisado!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 64 (14h): MORREU (nível 28, perto de Gnoll Caçador, fazendo luta com Gnoll Caçador, CustomMob Log Tenacity Energy kitEnergy chão:29)
+[GAME] ** Você se sente frágil!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 64 (14h): MORREU (nível 28, perto de Gnoll Caçador, fazendo luta com Gnoll Caçador, Log Tenacity Energy kitEnergy ComboStrikeTracker chão:29)
+[GAME] ** Você se sente frágil!
+[GAME] Você derrotou Gnoll Caçador.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 64 (14h): MORREU (nível 28, perto de Goblin, fazendo luta com Goblin, CustomMob BlueShaman Log Tenacity Energy kitEnergy chão:1)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 64 (14h): MORREU (nível 28, perto de Goblin, fazendo luta com Goblin, CustomMob BlueShaman Log Tenacity Energy kitEnergy ComboStrikeTracker chão:1)
+[GAME] Você derrotou Goblin.
+[GAME] Você derrotou gnoll xamã.
+[GAME] Você pegou: poção âmbar
+[GAME] Você pegou: pergaminho de BERKANAN
+[GAME] -- Você está morrendo de fome!
+AUTOTESTE EVENTO andar 64 (14h): FALTOU COMIDA (ganhou uma ração)
+AUTOTESTE EVENTO andar 64 (14h): mochila (20/41): Sai BattleAxe ScaleArmor MailArmor LeatherArmor WandOfRegrowth WindWand PotionOfMindVision ScrollOfIdentify ScrollOfRetribution Ankh Ankh Ankh Ankh Stylus Honeypot Fragments LiquidMetal Waterskin VelvetPouch(3) fome=450
+AUTOTESTE EVENTO andar 64 (14h): comeu ração
+[GAME] A comida estava deliciosa!
+AUTOTESTE EVENTO andar 64 (14h): usou pergaminho da retribuição contra Gnoll Caçador
+[GAME] Uma poderosa energia mágica irrompe do pergaminho!
+[GAME] ** Você se sente enfraquecido!
+[GAME] ** Você está cegado!
+[GAME] ** Muco cáustico está devorando a sua carne! Lave-o na água!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 64 (14h): MORREU (nível 28, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker Ooze chão:1)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 64 (14h): MORREU (nível 28, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute Log Tenacity Energy kitEnergy ComboStrikeTracker Ooze chão:1)
+AUTOTESTE EVENTO andar 64 (14h): PULOU O ANDAR (morreu 12 vezes aqui (último: Gnoll Bruto)): vai para o próximo
+AUTOTESTE MAPA andar 64 (50x28) herói em 838
+AUTOTESTE ##################################################
+AUTOTESTE ##################################################
+AUTOTESTE ##################################??..############
+AUTOTESTE #################################..??..###########
+AUTOTESTE #########.#.....#############???#..??..###########
+AUTOTESTE #########.#....??############???#..??..###########
+AUTOTESTE ####...##.#..???.############??.#..??..#...#######
+AUTOTESTE ###.....#.#.???..######.....#.?.#......#.#.#######
+AUTOTESTE ###...<.###........###.....##...##??...#...#######
+AUTOTESTE ####...####.??...#..#..???..######################
+AUTOTESTE ############??..#####..???..##...#......##.....###
+AUTOTESTE ####....#############..???..#....#?????.#....>..##
+AUTOTESTE #####.#.##############.....##....#?????.#.......##
+AUTOTESTE #####...######......#.?...####...#?????.#.......##
+AUTOTESTE #######.##..#.......#####################.......##
+AUTOTESTE #######....##.......####...########..#..#......###
+AUTOTESTE ##########.###.....#######.#######..##@.##########
+AUTOTESTE ##########.###############.....####..#..###...####
+AUTOTESTE ##########.##...?...##########...#...?..........##
+AUTOTESTE ##########..#...?...################.......???..##
+AUTOTESTE #############...?...#################......???..##
+AUTOTESTE #############...?...#####################.......##
+AUTOTESTE #############...?...#######################...####
+AUTOTESTE #############...?...##############################
+AUTOTESTE #############...?...##############################
+AUTOTESTE #############...?...##############################
+AUTOTESTE ##################################################
+AUTOTESTE ##################################################
+[GAME] ++ Um mercador viajante está neste andar.
+[GAME] @@ Você retorna para o andar 65 da masmorra.
+[GAME] ** O cheiro de vegetação está bem forte no ar.
+AUTOTESTE JOGADOR andar=64 nome=14h nivel=28 vida=155 turnos=362 mortos=8 dado=967 tomado=482 mortes=12 itens=3 ouro=2866 seg=9
+AUTOTESTE EVENTO andar 65 (14i): comprou ração por 450
+AUTOTESTE EVENTO andar 65 (14i): comprou ração por 450
+AUTOTESTE EVENTO andar 65 (14i): comprou torta de abóbora por 450
+AUTOTESTE EVENTO andar 65 (14i): comprou bengala doce por 450
+AUTOTESTE EVENTO andar 65 (14i): comprou fragmentos por 525
+[GAME] Você pegou: semente de flor-de-fogo
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 65 (14i): MORREU (nível 28, perto de Goblin, fazendo luta com Goblin, CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker chão:1)
+[GAME] -- POW, HAHA!
+[GAME] Você derrotou Goblin.
+[GAME] Você derrotou gnoll xamã.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 65 (14i): MORREU (nível 28, perto de Gnoll Caçador, fazendo luta com Gnoll Caçador, CustomMob CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker chão:2)
+[GAME] @@ Você desceu para o andar 66 da masmorra.
+AUTOTESTE JOGADOR andar=65 nome=14i nivel=28 vida=155 turnos=36 mortos=2 dado=229 tomado=80 mortes=2 itens=1 ouro=541 seg=1
+[GAME] ** Você foi aleijado!
+[GAME] ** Você está sangrando!
+[GAME] ** Muco cáustico está devorando a sua carne! Lave-o na água!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 66 (14j): MORREU (nível 28, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, CustomMob Brute Log Tenacity Energy kitEnergy ComboStrikeTracker Ooze chão:2)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 66 (14j): MORREU (nível 28, perto de Goblin, fazendo luta com Goblin, CustomMob CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker Ooze chão:2)
+[GAME] Você derrotou Goblin.
+[GAME] ** Você foi paralisado!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 66 (14j): MORREU (nível 28, perto de ninguém, fazendo luta com Gnoll Caçador, Log Tenacity Energy kitEnergy ComboStrikeTracker Ooze Paralysis ParalysisResist chão:2)
+[GAME] ** Você foi paralisado!
+[GAME] Em um piscar de olhos, você foi teletransportado para outro lugar no andar.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 66 (14j): MORREU (nível 28, perto de Goblin, fazendo luta com Goblin, CustomMob CustomMob Log Tenacity Energy kitEnergy Ooze ComboStrikeTracker chão:20)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 66 (14j): MORREU (nível 28, perto de Goblin, fazendo luta com Goblin, CustomMob CustomMob Log Tenacity Energy kitEnergy Ooze ComboStrikeTracker chão:20)
+[GAME] Você derrotou Goblin.
+[GAME] Você ouve algo morrer a distância.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 66 (14j): MORREU (nível 28, perto de Goblin, fazendo luta com Goblin, CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker chão:20)
+[GAME] Você derrotou Goblin.
+[GAME] Você pegou: pergaminho da recarga
+[GAME] ** Poção de visão mental congelou!
+[GAME] O frasco se despedaçou, e o líquido respinga inofensivamente.
+[GAME] -- O equipamento que você está utilizando tornou-se amaldiçoado!
+[GAME] Uma armadilha de combustão oculta ativa!
+[GAME] ** Você escorregou no gelo!
+[GAME] ** Você está pegando fogo!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 66 (14j): MORREU (nível 28, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, CustomMob Brute gás:Ice Log Tenacity Energy kitEnergy Burning chão:1)
+[GAME] ** Você escorregou no gelo!
+[GAME] ** Pergaminho da recarga queimou!
+[GAME] Você derrotou Gnoll Caçador.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 66 (14j): MORREU (nível 28, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute Brute Log Tenacity Energy kitEnergy ComboStrikeTracker chão:1)
+[GAME] ** Muco cáustico está devorando a sua carne! Lave-o na água!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 66 (14j): MORREU (nível 28, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute Brute Log Tenacity Energy kitEnergy ComboStrikeTracker Ooze chão:1)
+[GAME] Você derrotou Gnoll Bruto.
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 66 (14j): comeu ração
+[GAME] A comida estava deliciosa!
+[GAME] @@ Emblema desbloqueado: Perito Gourmet (Coma comida 20 vezes em um jogo).
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 66 (14j): MORREU (nível 28, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute Log Tenacity Energy kitEnergy ComboStrikeTracker Ooze chão:1)
+[GAME] ** Você escorregou no gelo!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 66 (14j): MORREU (nível 28, perto de ninguém, fazendo pegar item, gás:Ice Log Tenacity Energy kitEnergy ComboStrikeTracker Ooze chão:1)
+[GAME] ** Muco cáustico está devorando a sua carne! Lave-o na água!
+[GAME] ** Você não consegue se mover!
+[GAME] ** Muco cáustico está devorando a sua carne! Lave-o na água!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 66 (14j): MORREU (nível 28, perto de Gnoll Caçador, fazendo luta com Gnoll Caçador, CustomMob gás:ConfusionGas Log Tenacity Energy kitEnergy chão:29)
+AUTOTESTE EVENTO andar 66 (14j): PULOU O ANDAR (morreu 12 vezes aqui (último: Gnoll Caçador)): vai para o próximo
+AUTOTESTE MAPA andar 66 (36x39) herói em 837
+AUTOTESTE ####################################
+AUTOTESTE ####################################
+AUTOTESTE ###############????#################
+AUTOTESTE ##############?....?################
+AUTOTESTE ##############?....?################
+AUTOTESTE ##############?....?################
+AUTOTESTE ##############?....?################
+AUTOTESTE ###############???..#........#######
+AUTOTESTE ###############?????########.#######
+AUTOTESTE ###############.....########.#######
+AUTOTESTE ###############..............#######
+AUTOTESTE ######........#...........#.......##
+AUTOTESTE #####################.....#.#####.##
+AUTOTESTE ###....###############....#.#####.##
+AUTOTESTE ##......#.......########??#.########
+AUTOTESTE ##......#.......########....#.....##
+AUTOTESTE ##..>...#.......##.....#.???#.....##
+AUTOTESTE ##......#.......##.....#.???#.?...##
+AUTOTESTE ##......#.......##.....#????#.....##
+AUTOTESTE ##......#.......##.....#????#..<..##
+AUTOTESTE ###.....#.......##.....######....###
+AUTOTESTE #######.############################
+AUTOTESTE #######....##############.....######
+AUTOTESTE #######..@.##############.#.??######
+AUTOTESTE #######....##############...??######
+AUTOTESTE #######....########??...#.????######
+AUTOTESTE ########...#...###.??...#?????######
+AUTOTESTE ##############...#..??..#?????######
+AUTOTESTE ##################..??.?#?????######
+AUTOTESTE ##################.....?############
+AUTOTESTE #############??..#.....#############
+AUTOTESTE ############.....###################
+AUTOTESTE ############.??..##????#############
+AUTOTESTE ############.????##????#############
+AUTOTESTE ############...??##????#############
+AUTOTESTE #############...###????#############
+AUTOTESTE ###################??.?#############
+AUTOTESTE ####################################
+AUTOTESTE ####################################
+[GAME] @@ Você retorna para o andar 67 da masmorra.
+AUTOTESTE JOGADOR andar=66 nome=14j nivel=28 vida=155 turnos=141 mortos=8 dado=972 tomado=466 mortes=12 itens=1 ouro=541 seg=5
+[GAME] ** Muco cáustico está devorando a sua carne! Lave-o na água!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 67 (14k): MORREU (nível 28, perto de Capataz, fazendo luta com Capataz, KeyKeeper RockWorm Log Tenacity Energy kitEnergy ComboStrikeTracker Ooze chão:1)
+[GAME] ++ Capataz deixou cair uma chave!
+[GAME] Você derrotou Capataz.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 67 (14k): MORREU (nível 28, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm Log Tenacity Energy kitEnergy ComboStrikeTracker Ooze chão:1)
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] -- ISSO, PEGA ELES!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 67 (14k): MORREU (nível 29, perto de Gnoll Bruto, fazendo luta com Goblin, Brute CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker chão:1)
+[GAME] ** Você se sente enfraquecido!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 67 (14k): MORREU (nível 29, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute CustomMob CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker chão:1)
+[GAME] ** Você foi paralisado!
+[GAME] Você ouve algo morrer a distância.
+[GAME] Você derrotou Goblin.
+[GAME] ** Você foi paralisado!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 67 (14k): MORREU (nível 29, perto de Gnoll Caçador, fazendo luta com Gnoll Caçador, CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker chão:1)
+[GAME] ** Você se sente enfraquecido!
+[GAME] ** Muco cáustico está devorando a sua carne! Lave-o na água!
+[GAME] ** Você foi paralisado!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 67 (14k): MORREU (nível 29, perto de Gnoll Caçador, fazendo luta com Gnoll Caçador, CustomMob Log Tenacity Energy kitEnergy Ooze ParalysisResist chão:1)
+[GAME] ** Você se sente enfraquecido!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 67 (14k): MORREU (nível 29, perto de gnoll xamã, fazendo luta com gnoll xamã, RedShaman Log Tenacity Energy kitEnergy Ooze ComboStrikeTracker chão:2)
+[GAME] ** Você está pegando fogo!
+[GAME] Você derrotou gnoll xamã.
+[GAME] ** Pergaminho de identificação queimou!
+[GAME] ** Pergaminho de identificação queimou!
+AUTOTESTE EVENTO andar 67 (14k): PULOU O ANDAR (não achou a escada para 14l): vai para o próximo
+AUTOTESTE MAPA andar 67 (32x32) herói em 340
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ###.................@.......####
+AUTOTESTE ###.........................####
+AUTOTESTE ###.........................####
+AUTOTESTE ###.........................####
+AUTOTESTE #############.##################
+AUTOTESTE #####..........#..........######
+AUTOTESTE #####.....................######
+AUTOTESTE #####..........#..........######
+AUTOTESTE ################################
+AUTOTESTE ##########.....Z.....###########
+AUTOTESTE ##########.....<.....###########
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+[GAME] @@ Você retorna para o andar 68 da masmorra.
+AUTOTESTE JOGADOR andar=67 nome=14k nivel=29 vida=160 turnos=103 mortos=6 dado=652 tomado=319 mortes=7 itens=0 ouro=541 seg=3
+[GAME] ** Muco cáustico está devorando a sua carne! Lave-o na água!
+[GAME] ** Você não consegue se mover!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 68 (14l): MORREU (nível 29, perto de Gnoll Caçador, fazendo luta com Gnoll Caçador, CustomMob gás:Regrowth Log Tenacity Energy kitEnergy Ooze Roots chão:2)
+[GAME] Você derrotou Gnoll Caçador.
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 68 (14l): MORREU (nível 29, perto de ninguém, fazendo esperar, Log Tenacity Energy kitEnergy Ooze PatientStrikeTracker chão:1)
+[GAME] ** Você foi paralisado!
+[GAME] ** Muco cáustico está devorando a sua carne! Lave-o na água!
+[GAME] ** Você foi paralisado!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 68 (14l): MORREU (nível 29, perto de ninguém, fazendo explorar, Log Tenacity Energy kitEnergy Ooze chão:9)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 68 (14l): MORREU (nível 29, perto de Goblin, fazendo luta com Goblin, Brute CustomMob Log Tenacity Energy kitEnergy Ooze ComboStrikeTracker chão:1)
+[GAME] Você derrotou Goblin.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 68 (14l): MORREU (nível 29, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute Log Tenacity Energy kitEnergy Ooze ComboStrikeTracker chão:1)
+[GAME] ** Você se sente enfraquecido!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 68 (14l): MORREU (nível 29, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute Log Tenacity Energy kitEnergy Ooze ComboStrikeTracker chão:1)
+[GAME] ** Você se sente enfraquecido!
+[GAME] ** Muco cáustico está devorando a sua carne! Lave-o na água!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 68 (14l): MORREU (nível 29, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute Log Tenacity Energy kitEnergy ComboStrikeTracker Ooze chão:1)
+[GAME] -- MORRA, INSETO!
+[GAME] Você derrotou Gnoll Bruto.
+[GAME] ** Você se sente enfraquecido!
+[GAME] @@ Você desceu para o andar 69 da masmorra.
+[GAME] ** Você consegue ouvir os inimigos se movendo na escuridão.
+[GAME] ** Você foi aleijado!
+[GAME] ** Você está sangrando!
+AUTOTESTE JOGADOR andar=68 nome=14l nivel=29 vida=160 turnos=87 mortos=3 dado=373 tomado=270 mortes=7 itens=0 ouro=541 seg=2
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 69 (14m): MORREU (nível 29, perto de ninguém, fazendo luta com Gnoll Caçador, Log Tenacity Energy kitEnergy ComboStrikeTracker Ooze chão:1)
+[GAME] ** Você percebeu algo.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 69 (14m): MORREU (nível 29, perto de ninguém, fazendo explorar, Log Tenacity Energy kitEnergy Ooze chão:1)
+[GAME] ** Você está pegando fogo!
+[GAME] ** Você percebeu algo.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 69 (14m): MORREU (nível 29, perto de Homem-Morcego, fazendo luta com Homem-Morcego, CustomMob Log Tenacity Energy kitEnergy Burning ComboStrikeTracker chão:9)
+[GAME] Você derrotou Homem-Morcego.
+[GAME] ** Você foi paralisado!
+[GAME] ** Muco cáustico está devorando a sua carne! Lave-o na água!
+[GAME] -- ISSO, PEGA ELES!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 69 (14m): MORREU (nível 29, perto de Goblin, fazendo luta com Goblin, CustomMob CustomMob gás:ConfusionGas Log Tenacity Energy kitEnergy ComboStrikeTracker Ooze chão:9)
+[GAME] Você derrotou Homem-Lagarto.
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 69 (14m): comeu ração
+[GAME] A comida estava deliciosa!
+[GAME] ** Você escorregou no gelo!
+[GAME] Você pegou: armadura de escamas
+[GAME] Você pegou: ouro
+[GAME] ** Você se sente enfraquecido!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 69 (14m): MORREU (nível 29, perto de Homem-Lagarto, fazendo luta com Homem-Lagarto, CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker chão:2)
+[GAME] Você derrotou Homem-Lagarto.
+[GAME] ** Você se sente enfraquecido!
+[GAME] ** Você foi paralisado!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 69 (14m): MORREU (nível 29, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute RedShaman Log Tenacity Energy kitEnergy ComboStrikeTracker chão:2)
+[GAME] -- JÁ CHEGAMOS NO CHEFÃO?!
+[GAME] Você derrotou Gnoll Bruto.
+[GAME] Você derrotou Morcego Vampiro.
+[GAME] ** Muco cáustico está devorando a sua carne! Lave-o na água!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 69 (14m): MORREU (nível 29, perto de gnoll xamã, fazendo luta com Morcego Vampiro, RedShaman Log Tenacity Energy kitEnergy ComboStrikeTracker Ooze chão:2)
+[GAME] -- ISSO, PEGA ELES!
+[GAME] -- MORRA, INSETO!
+[GAME] Você derrotou gnoll xamã.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 69 (14m): MORREU (nível 29, perto de ninguém, fazendo explorar, Log Tenacity Energy kitEnergy chão:6)
+[GAME] -- JÁ CHEGAMOS NO CHEFÃO?!
+[GAME] ** Muco cáustico está devorando a sua carne! Lave-o na água!
+[GAME] Você derrotou Gnoll Bruto.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 69 (14m): MORREU (nível 29, perto de ninguém, fazendo luta com Gnoll Bruto, Log Tenacity Energy kitEnergy ComboStrikeTracker Ooze chão:6)
+[GAME] Você derrotou gnoll xamã.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 69 (14m): MORREU (nível 29, perto de Homem-Lagarto, fazendo luta com Homem-Lagarto, CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker Ooze chão:2)
+[GAME] Você derrotou Homem-Lagarto.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 69 (14m): MORREU (nível 29, perto de ninguém, fazendo explorar, Log Tenacity Energy kitEnergy Ooze chão:1)
+[GAME] ** Você foi paralisado!
+[GAME] ** Você foi paralisado!
+[GAME] ** Você foi paralisado!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 69 (14m): MORREU (nível 29, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm Log Tenacity Energy kitEnergy ComboStrikeTracker chão:20)
+AUTOTESTE EVENTO andar 69 (14m): PULOU O ANDAR (morreu 12 vezes aqui (último: Quebra-Rochas)): vai para o próximo
+AUTOTESTE MAPA andar 69 (48x36) herói em 314
+AUTOTESTE ################################################
+AUTOTESTE ################################################
+AUTOTESTE ################################################
+AUTOTESTE ################################################
+AUTOTESTE ####################################..##########
+AUTOTESTE ###############################........#########
+AUTOTESTE #########################.@..#.........#########
+AUTOTESTE #########################.####.........#########
+AUTOTESTE ##############??????......####.........#########
+AUTOTESTE ##############??????.###########.......#???#####
+AUTOTESTE ##############??????.###########.......#.??#####
+AUTOTESTE ##############??????.###########....####.??#####
+AUTOTESTE ##############??.....###################.??#####
+AUTOTESTE ##############################...###############
+AUTOTESTE ###############..#############...#######.#######
+AUTOTESTE ##############....##...#....##...#######....####
+AUTOTESTE ##############....#..###....#############.....##
+AUTOTESTE ##############....######....##.......###.....###
+AUTOTESTE ##############..>.######....##.?????...#.....###
+AUTOTESTE ##############?...############.??????####....###
+AUTOTESTE ##########################...#.??????###########
+AUTOTESTE ####.....#####.##.#######....#???????###########
+AUTOTESTE ####.....#####.##..######....#???????###########
+AUTOTESTE ######...###....#....#..#.<..###################
+AUTOTESTE #######...#...############...###################
+AUTOTESTE ######.........#################################
+AUTOTESTE ####...........##########..#..##################
+AUTOTESTE ####...........##########..#..##################
+AUTOTESTE ####.........############..#..##################
+AUTOTESTE #####........###################################
+AUTOTESTE ########......###########..#..##################
+AUTOTESTE ##########....###########..#..##################
+AUTOTESTE ##########....###########..#..##################
+AUTOTESTE ###########..###################################
+AUTOTESTE ################################################
+AUTOTESTE ################################################
+[GAME] @@ Você retorna para o andar 70 da masmorra.
+[GAME] ** O cheiro de vegetação está bem forte no ar.
+AUTOTESTE JOGADOR andar=69 nome=14m nivel=29 vida=160 turnos=213 mortos=12 dado=1244 tomado=452 mortes=12 itens=1 ouro=723 seg=6
+[GAME] Você derrotou Morcego Vampiro.
+[GAME] Você pegou: poção de invisibilidade
+[GAME] Você pegou: ração
+AUTOTESTE EVENTO andar 70 (14n): bebeu Invisibilidade para fugir de piranha gigante
+[GAME] Você vê as suas mãos ficarem invisíveis!
+[GAME] ** Você foi paralisado!
+[GAME] Em um piscar de olhos, você foi teletransportado para outro lugar no andar.
+[GAME] ** Você está pegando fogo!
+[GAME] -- MORRA, INSETO!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 70 (14n): MORREU (nível 29, perto de Homem-Lagarto, fazendo luta com Homem-Lagarto, WebMatriarch CustomMob CustomMob CustomMob CustomMob Log Tenacity Energy kitEnergy Recharging Burning ComboStrikeTracker chão:14)
+[GAME] Você derrotou Homem-Lagarto.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 70 (14n): MORREU (nível 29, perto de Homem-Morcego, fazendo luta com Homem-Morcego, WebMatriarch CustomMob CustomMob CustomMob CustomMob Log Tenacity Energy kitEnergy Recharging ComboStrikeTracker chão:14)
+[GAME] ** Muco cáustico está devorando a sua carne! Lave-o na água!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 70 (14n): MORREU (nível 29, perto de Homem-Morcego, fazendo luta com Homem-Morcego, WebMatriarch CustomMob CustomMob CustomMob CustomMob Brute Log Tenacity Energy kitEnergy ComboStrikeTracker Ooze chão:14)
+[GAME] Você derrotou Homem-Morcego.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 70 (14n): MORREU (nível 29, perto de Goblin, fazendo luta com Goblin, WebMatriarch CustomMob CustomMob CustomMob CustomMob CustomMob Brute Log Tenacity Energy kitEnergy ComboStrikeTracker Ooze chão:14)
+[GAME] Você derrotou Goblin.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 70 (14n): MORREU (nível 29, perto de Homem-Lagarto, fazendo luta com Homem-Lagarto, WebMatriarch CustomMob CustomMob CustomMob CustomMob Brute Log Tenacity Energy kitEnergy ComboStrikeTracker Ooze chão:14)
+[GAME] Você derrotou Homem-Lagarto.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 70 (14n): MORREU (nível 29, perto de Matriarca das Teias, fazendo luta com Matriarca das Teias, WebMatriarch CustomMob CustomMob CustomMob Brute CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker Ooze chão:14)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 70 (14n): MORREU (nível 29, perto de Matriarca das Teias, fazendo luta com Matriarca das Teias, WebMatriarch CustomMob CustomMob CustomMob Brute CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker Ooze chão:14)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 70 (14n): MORREU (nível 29, perto de Matriarca das Teias, fazendo luta com Matriarca das Teias, WebMatriarch CustomMob CustomMob CustomMob Brute CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker Ooze chão:14)
+[GAME] ++ Matriarca das Teias deixou um item bom!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] @@ Emblema desbloqueado: Aventureiro Grão-Mestre (Alcance o nível 30).
+[GAME] Você derrotou Matriarca das Teias.
+[GAME] Você derrotou Goblin.
+[GAME] ** Muco cáustico está devorando a sua carne! Lave-o na água!
+[GAME] Você derrotou Homem-Lagarto.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 70 (14n): MORREU (nível 30, perto de Gnoll Bruto, fazendo luta com Homem-Lagarto, CustomMob Brute CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker Ooze chão:14)
+[GAME] -- IUPIIIIIIIIIIIIII!
+[GAME] Você derrotou Homem-Lagarto.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 70 (14n): MORREU (nível 30, perto de Gnoll Bruto, fazendo luta com Homem-Lagarto, Brute CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker Ooze chão:14)
+[GAME] Você derrotou Homem-Lagarto.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 70 (14n): MORREU (nível 30, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute Log Tenacity Energy kitEnergy Ooze chão:14)
+[GAME] ** Você foi enfeitiçado!
+[GAME] ** Muco cáustico está devorando a sua carne! Lave-o na água!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 70 (14n): MORREU (nível 30, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute PurpleShaman Log Tenacity Energy kitEnergy ComboStrikeTracker Hex Ooze chão:14)
+AUTOTESTE EVENTO andar 70 (14n): PULOU O ANDAR (morreu 12 vezes aqui (último: Gnoll Bruto)): vai para o próximo
+AUTOTESTE MAPA andar 70 (34x46) herói em 1142
+AUTOTESTE ##################################
+AUTOTESTE ##################################
+AUTOTESTE ########..########################
+AUTOTESTE ########...#######################
+AUTOTESTE ########...#######################
+AUTOTESTE ########...#######################
+AUTOTESTE ########...#######################
+AUTOTESTE ########...#######################
+AUTOTESTE ########...#######################
+AUTOTESTE ##################################
+AUTOTESTE ########.##.?...##################
+AUTOTESTE ########.#....>.##################
+AUTOTESTE ########.#......##################
+AUTOTESTE ###....#.#......##################
+AUTOTESTE ##.....#.#......#..###############
+AUTOTESTE ###....###########.....###########
+AUTOTESTE ######################...#########
+AUTOTESTE ####.....##.....##..##.#.#########
+AUTOTESTE ###.......#.....##?..#...#########
+AUTOTESTE ###.......#.....##?..#############
+AUTOTESTE ###..<....#.....##.?.#.##....#####
+AUTOTESTE ###.......########...#.#......####
+AUTOTESTE ####......#......#...#...????..###
+AUTOTESTE #############.#.######...????...##
+AUTOTESTE #############...##......??????..##
+AUTOTESTE ###############..#......??????..##
+AUTOTESTE ##################......??????..##
+AUTOTESTE ##################.......????...##
+AUTOTESTE ##################.......????..###
+AUTOTESTE ######################.#......####
+AUTOTESTE ######################.##....#####
+AUTOTESTE ######################.###########
+AUTOTESTE #####################..#.....??###
+AUTOTESTE ###############.....@..#.#.????###
+AUTOTESTE ###############.##.##.##...????###
+AUTOTESTE ###############.#...#.##??.????###
+AUTOTESTE ###############.#......#??.????###
+AUTOTESTE ###############........#??.????###
+AUTOTESTE ###############.#......###########
+AUTOTESTE ###############.#...#.##.....#####
+AUTOTESTE ###############.##.##.##.....#####
+AUTOTESTE ###############.......##.....#####
+AUTOTESTE ########################.....#####
+AUTOTESTE ########################.....#####
+AUTOTESTE ##################################
+AUTOTESTE ##################################
+[GAME] @@ Você retorna para o andar 71 da masmorra.
+[GAME] ** Este andar da masmorra parece incomumente largo.
+AUTOTESTE JOGADOR andar=70 nome=14n nivel=30 vida=165 turnos=139 mortos=11 dado=1366 tomado=498 mortes=12 itens=2 ouro=723 seg=6
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 71 (14o): comeu torta de abóbora
+[GAME] A comida estava deliciosa!
+[GAME] Você derrotou Homem-Lagarto.
+[GAME] Em um piscar de olhos, você foi teletransportado para outro lugar no andar.
+AUTOTESTE EVENTO andar 71 (14o): ABRIU porta trancada
+[GAME] Você pegou: poção turquesa
+[GAME] ** Você foi paralisado!
+[GAME] Você derrotou Homem-Lagarto.
+[GAME] ** Muco cáustico está devorando a sua carne! Lave-o na água!
+[GAME] Você derrotou Morcego Vampiro.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 71 (14o): MORREU (nível 30, perto de ninguém, fazendo pegar item, Log Tenacity Energy kitEnergy chão:29)
+[GAME] Uma armadilha de geada oculta ativa!
+[GAME] Em um piscar de olhos, você foi teletransportado para outro lugar no andar.
+[GAME] ** Você percebeu algo.
+[GAME] Uma armadilha de combustão oculta ativa!
+[GAME] ** Você está pegando fogo!
+[GAME] ** Você percebeu algo.
+[GAME] ** Você percebeu algo.
+[GAME] ** Muco cáustico está devorando a sua carne! Lave-o na água!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 71 (14o): MORREU (nível 30, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute Log Tenacity Energy kitEnergy ComboStrikeTracker Ooze chão:2)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 71 (14o): MORREU (nível 30, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute Log Tenacity Energy kitEnergy ComboStrikeTracker Ooze chão:2)
+[GAME] Você derrotou Gnoll Bruto.
+[GAME] ** Você percebeu algo.
+[GAME] ** Você percebeu algo.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 71 (14o): MORREU (nível 30, perto de gnoll xamã, fazendo pegar item, Log Tenacity Energy kitEnergy chão:29)
+[GAME] ** Muco cáustico está devorando a sua carne! Lave-o na água!
+[GAME] Em um piscar de olhos, você foi teletransportado para outro lugar no andar.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 71 (14o): MORREU (nível 30, perto de Homem-Lagarto, fazendo luta com Homem-Lagarto, Log Tenacity Energy kitEnergy Ooze chão:1)
+[GAME] ++ Xamã da Tempestade deixou um item bom!
+[GAME] Você ouve algo morrer a distância.
+[GAME] ** Você escorregou no gelo!
+[GAME] Você derrotou Homem-Lagarto.
+[GAME] ** Você escorregou no gelo!
+[GAME] ** Você escorregou no gelo!
+[GAME] Você pegou: ouro
+[GAME] ** Você escorregou no gelo!
+[GAME] ** Você escorregou no gelo!
+[GAME] ** Você escorregou no gelo!
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 71 (14o): comeu bengala doce
+[GAME] A comida estava deliciosa!
+[GAME] ** Você escorregou no gelo!
+[GAME] Você pegou: armadura de couro
+[GAME] ** Você escorregou no gelo!
+[GAME] ** Você está pegando fogo!
+[GAME] ** Você escorregou no gelo!
+[GAME] ** Muco cáustico está devorando a sua carne! Lave-o na água!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 71 (14o): MORREU (nível 30, perto de Homem-Morcego, fazendo luta com Homem-Morcego, CustomMob gás:Fire Log Tenacity Energy kitEnergy Burning ComboStrikeTracker Ooze chão:2)
+[GAME] -- MORRA, INSETO!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 71 (14o): MORREU (nível 30, perto de ninguém, fazendo explorar, Bat Log Tenacity Energy kitEnergy Burning ComboStrikeTracker Ooze chão:9)
+[GAME] Você derrotou Morcego Vampiro.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 71 (14o): MORREU (nível 30, perto de Homem-Lagarto, fazendo luta com Homem-Lagarto, CustomMob CustomMob Log Tenacity Energy kitEnergy Burning Ooze ComboStrikeTracker chão:9)
+[GAME] Você derrotou Homem-Lagarto.
+[GAME] ** Você se sente frágil!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 71 (14o): MORREU (nível 30, perto de Goblin, fazendo luta com Goblin, CustomMob CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker chão:9)
+[GAME] ** Você se sente frágil!
+[GAME] Você derrotou Goblin.
+[GAME] ** Muco cáustico está devorando a sua carne! Lave-o na água!
+[GAME] ** O ankh explode com energia vital!
+[GAME] ** Você se sente frágil!
+AUTOTESTE EVENTO andar 71 (14o): MORREU (nível 30, perto de Homem-Morcego, fazendo luta com Homem-Morcego, CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker Ooze Vulnerable chão:9)
+[GAME] Você derrotou Homem-Morcego.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 71 (14o): MORREU (nível 30, perto de Xamã da Tempestade, fazendo luta com Homem-Morcego, Log Tenacity Energy kitEnergy ComboStrikeTracker Ooze chão:9)
+[GAME] ** Você se sente frágil!
+[GAME] Em um piscar de olhos, você foi teletransportado para outro lugar no andar.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 71 (14o): MORREU (nível 30, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm RockWorm Log Tenacity Energy kitEnergy ComboStrikeTracker chão:20)
+AUTOTESTE EVENTO andar 71 (14o): PULOU O ANDAR (morreu 12 vezes aqui (último: Quebra-Rochas)): vai para o próximo
+AUTOTESTE MAPA andar 71 (45x46) herói em 787
+AUTOTESTE #############################################
+AUTOTESTE #############################################
+AUTOTESTE ###############################?..?......####
+AUTOTESTE ##############################.......?...####
+AUTOTESTE ##############################..??.......####
+AUTOTESTE ##############################?..........####
+AUTOTESTE ####..########################?..........####
+AUTOTESTE ###........##....#############....??.....####
+AUTOTESTE ###....#??.#??....############.....?..?..####
+AUTOTESTE ###....#??.#.?.???############....?.?....####
+AUTOTESTE ###..>.#??.#...???############......?...?####
+AUTOTESTE ###....#??.#......############.....?.?...####
+AUTOTESTE ###....#???#......############?.??......#####
+AUTOTESTE ####..######......###########################
+AUTOTESTE #############.....#....??......######......##
+AUTOTESTE ##??...########...#....??......######......##
+AUTOTESTE ##????.##....??........??......######...?..##
+AUTOTESTE ##????.#...?.??.......@........######......##
+AUTOTESTE ##?????#...............??......#....#......##
+AUTOTESTE ##?????#....???........???.....###.##########
+AUTOTESTE ##?????#....???........?????...###.###....###
+AUTOTESTE ########....???........?????.??###..#....<.##
+AUTOTESTE ########........?.....??.....??######......##
+AUTOTESTE ########...??...??#............#######....###
+AUTOTESTE #########..??....##..??........##############
+AUTOTESTE ####################??.........#.#####..#####
+AUTOTESTE ######################...###...#.#####.?#####
+AUTOTESTE ###############..........???...#.......?#####
+AUTOTESTE ###############..........???...#.#.##########
+AUTOTESTE ###############..........?.....#.....########
+AUTOTESTE ###############..........?.??..##.##.########
+AUTOTESTE ###############..........?.??..##############
+AUTOTESTE ###############..........?.??..#..##.......##
+AUTOTESTE ###############..........?.??..#...#.......##
+AUTOTESTE ###############..........#######...#...#...##
+AUTOTESTE ################........##???..#...#.......##
+AUTOTESTE ##########################?...?#..##.......##
+AUTOTESTE ##########################?...?##############
+AUTOTESTE ##########################?...?#......#######
+AUTOTESTE ##########################?...?#......#######
+AUTOTESTE ##########################?????##############
+AUTOTESTE ################################...#..#######
+AUTOTESTE ################################...#..#######
+AUTOTESTE ################################...#..#######
+AUTOTESTE #############################################
+AUTOTESTE #############################################
+[GAME] @@ Você retorna para o andar 72 da masmorra.
+AUTOTESTE JOGADOR andar=71 nome=14o nivel=30 vida=165 turnos=379 mortos=12 dado=1322 tomado=530 mortes=12 itens=2 ouro=894 seg=10
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] ** Você está pegando fogo!
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] ** Você foi paralisado!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 72 (14p): MORREU (nível 30, perto de Homem-Lagarto, fazendo luta com Homem-Lagarto, CustomMob Bat gás:FireVent Log Tenacity Energy kitEnergy Burning ComboStrikeTracker chão:1)
+[GAME] -- POW, HAHA!
+[GAME] Você derrotou Homem-Lagarto.
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] ** Você está pegando fogo!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 72 (14p): MORREU (nível 30, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute CustomMob Bat gás:FireVent Log Tenacity Energy kitEnergy ComboStrikeTracker Burning chão:1)
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 72 (14p): MORREU (nível 30, perto de Morcego Vampiro, fazendo luta com Gnoll Bruto, Brute CustomMob Bat Log Tenacity Energy kitEnergy ComboStrikeTracker chão:1)
+[GAME] Você derrotou Gnoll Bruto.
+[GAME] ** Muco cáustico está devorando a sua carne! Lave-o na água!
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] -- ISSO, PEGA ELES!
+[GAME] ** Você foi paralisado!
+[GAME] ** Você está pegando fogo!
+[GAME] Você derrotou Homem-Lagarto.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 72 (14p): MORREU (nível 30, perto de Homem-Lagarto, fazendo luta com Homem-Lagarto, CustomMob gás:FireVent Log Tenacity Energy kitEnergy ComboStrikeTracker Ooze Burning chão:1)
+[GAME] Você derrotou Homem-Lagarto.
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] Você pegou: varinha de transfusão
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] -- A porta se fecha atrás de você! Dragão Vermelho!
+[GAME] ** Atraia o Dragão Vermelho para a água: só com as escamas frias ele sente os golpes. A água seca a cada fase.
+[GAME] ** O Dragão Vermelho prepara o sopro!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 72 (14p): MORREU (nível 30, perto de Dragão Vermelho, fazendo pisar no capim (sementes), gás:Fire Log Tenacity Energy kitEnergy chão:2)
+[GAME] ** O Dragão Vermelho prepara o sopro!
+[GAME] Em um piscar de olhos, você foi teletransportado para outro lugar no andar.
+[GAME] ** O Dragão Vermelho prepara o sopro!
+[GAME] ** Você está pegando fogo!
+[GAME] ** O Dragão Vermelho prepara o sopro!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 72 (14p): MORREU (nível 30, perto de Dragão Vermelho, fazendo luta com Dragão Vermelho, RedDragon gás:Fire Log Tenacity Energy kitEnergy ComboStrikeTracker Burning chão:1)
+[GAME] -- MORRA, INSETO!
+[GAME] ** O Dragão Vermelho prepara o sopro!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 72 (14p): MORREU (nível 30, perto de Dragão Vermelho, fazendo luta com Dragão Vermelho, RedDragon gás:Fire Log Tenacity Energy kitEnergy ComboStrikeTracker Burning chão:1)
+[GAME] ** O Dragão Vermelho prepara o sopro!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 72 (14p): MORREU (nível 30, perto de Dragão Vermelho, fazendo luta com Dragão Vermelho, RedDragon gás:Fire Log Tenacity Energy kitEnergy ComboStrikeTracker Burning chão:1)
+[GAME] ** O Dragão Vermelho prepara o sopro!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 72 (14p): MORREU (nível 30, perto de Dragão Vermelho, fazendo luta com Dragão Vermelho, RedDragon gás:Fire Log Tenacity Energy kitEnergy ComboStrikeTracker Burning chão:1)
+[GAME] ** O Dragão Vermelho prepara o sopro!
+[GAME] -- ESSE FOI CERTEIRO!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 72 (14p): MORREU (nível 30, perto de Dragão Vermelho, fazendo luta com Dragão Vermelho, RedDragon Log Tenacity Energy kitEnergy ComboStrikeTracker Burning chão:1)
+[GAME] ** O Dragão Vermelho prepara o sopro!
+[GAME] ** O Dragão Vermelho prepara o sopro!
+[GAME] ** O calor secou o lago do meio! Sobraram as poças dos cantos.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 72 (14p): MORREU (nível 30, perto de Dragão Vermelho, fazendo luta com Dragão Vermelho, RedDragon gás:Fire Log Tenacity Energy kitEnergy ComboStrikeTracker Burning chão:1)
+[GAME] ** O Dragão Vermelho prepara o sopro!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 72 (14p): MORREU (nível 30, perto de Dragão Vermelho, fazendo luta com Dragão Vermelho, RedDragon gás:Fire Log Tenacity Energy kitEnergy ComboStrikeTracker Burning chão:1)
+AUTOTESTE EVENTO andar 72 (14p): PULOU O ANDAR (morreu 12 vezes aqui (último: Dragão Vermelho)): vai para o próximo
+AUTOTESTE MAPA andar 72 (32x32) herói em 365
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ###.........................####
+AUTOTESTE ###.........................####
+AUTOTESTE ###.........................####
+AUTOTESTE ###.........................####
+AUTOTESTE ###.......#.........#.......####
+AUTOTESTE ###..........@..............####
+AUTOTESTE ###.........................####
+AUTOTESTE ###.........................####
+AUTOTESTE ###.........................####
+AUTOTESTE ###....#...............#....####
+AUTOTESTE ###.........................####
+AUTOTESTE ###.........................####
+AUTOTESTE ###.........................####
+AUTOTESTE ###.........................####
+AUTOTESTE ###.......#.........#.......####
+AUTOTESTE ###.........................####
+AUTOTESTE ###.........................####
+AUTOTESTE ###.........................####
+AUTOTESTE ###.........................####
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+AUTOTESTE ################################
+[GAME] @@ Você retorna para o andar 73 da masmorra.
+[GAME] ** A atmosfera deste andar indica que ele contém vários segredos.
+AUTOTESTE JOGADOR andar=72 nome=14p nivel=30 vida=165 turnos=173 mortos=5 dado=693 tomado=505 mortes=12 itens=1 ouro=894 seg=5
+[GAME] ** Você foi paralisado!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 73 (14q): MORREU (nível 30, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute PurpleShaman CustomMob Log Tenacity Energy kitEnergy Recharging ComboStrikeTracker chão:2)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 73 (14q): MORREU (nível 30, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute PurpleShaman CustomMob Log Tenacity Energy kitEnergy Recharging ComboStrikeTracker chão:2)
+[GAME] Você derrotou Gnoll Bruto.
+[GAME] ** Muco cáustico está devorando a sua carne! Lave-o na água!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 73 (14q): MORREU (nível 30, perto de gnoll xamã, fazendo luta com gnoll xamã, PurpleShaman CustomMob Log Tenacity Energy kitEnergy Recharging ComboStrikeTracker Ooze chão:2)
+[GAME] -- AI, NÃO ME BALANÇA TÃO FORTE!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 73 (14q): MORREU (nível 30, perto de Goblin, fazendo luta com Goblin, CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker Ooze chão:2)
+[GAME] Você derrotou Goblin.
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 73 (14q): comeu ração
+[GAME] A comida estava deliciosa!
+AUTOTESTE EVENTO andar 73 (14q): PULOU O ANDAR (parado no mesmo lugar, alvo 1269): vai para o próximo
+AUTOTESTE MAPA andar 73 (44x48) herói em 640
+AUTOTESTE ############################################
+AUTOTESTE ############################################
+AUTOTESTE ############################################
+AUTOTESTE ########......##############################
+AUTOTESTE ########......##############################
+AUTOTESTE ########......##############################
+AUTOTESTE ########......##############################
+AUTOTESTE ########......###....#######################
+AUTOTESTE ########......#......#######################
+AUTOTESTE ###############......#######################
+AUTOTESTE ##########????#......#######################
+AUTOTESTE ##########????#........#####################
+AUTOTESTE ##????.......?#........#####################
+AUTOTESTE ##????.#.?.#.?#........##?????##############
+AUTOTESTE ##????...?....#......#..@.????##############
+AUTOTESTE ########.################.????##############
+AUTOTESTE ######....###############..???##############
+AUTOTESTE #####...<..#################################
+AUTOTESTE ######.....#.#######....##.#################
+AUTOTESTE ############...###.........#################
+AUTOTESTE ############.#.###..????...#################
+AUTOTESTE ############...##..??????..#################
+AUTOTESTE ##############..#..??????..##...############
+AUTOTESTE #################..??????..#.....###########
+AUTOTESTE #################..??????..#?....###########
+AUTOTESTE ##################..????..##.....###########
+AUTOTESTE ##################.........#...#############
+AUTOTESTE ####################....######...#....######
+AUTOTESTE #######################.##########...>.#####
+AUTOTESTE #####################.....########.....#####
+AUTOTESTE #########################.########.....#####
+AUTOTESTE #################.....###.#########....#####
+AUTOTESTE #################.....###.##################
+AUTOTESTE #################.....###.......######.???##
+AUTOTESTE #################.....#####????.######.???##
+AUTOTESTE #################.....#####????.#...##.???##
+AUTOTESTE #################.....###########....#.???##
+AUTOTESTE #################....############....#????##
+AUTOTESTE #################################...##????##
+AUTOTESTE #################################.####????##
+AUTOTESTE ######################################????##
+AUTOTESTE ###########################??...?.##########
+AUTOTESTE ###########################..?....##########
+AUTOTESTE ###########################..???..##########
+AUTOTESTE ###########################?.?????##########
+AUTOTESTE ###########################..?..?.##########
+AUTOTESTE ############################################
+AUTOTESTE ############################################
+[GAME] @@ Você retorna para o andar 74 da masmorra.
+[GAME] ** Seus passos ecoam pela masmorra.
+AUTOTESTE JOGADOR andar=73 nome=14q nivel=30 vida=165 turnos=95 mortos=3 dado=328 tomado=207 mortes=4 itens=0 ouro=894 seg=4
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 74 (14r): MORREU (nível 30, perto de gnoll xamã, fazendo luta com gnoll xamã, Log Tenacity Energy kitEnergy chão:14)
+[GAME] ** Você se sente enfraquecido!
+[GAME] ++ Matriarca das Teias deixou um item bom!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 74 (14r): MORREU (nível 31, perto de Garimpeiro, fazendo luta com Garimpeiro, Log Tenacity Energy kitEnergy chão:14)
+[GAME] ** Você se sente enfraquecido!
+[GAME] ** Muco cáustico está devorando a sua carne! Lave-o na água!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 74 (14r): MORREU (nível 31, perto de Garimpeiro, fazendo luta com Garimpeiro, CustomMob Log Tenacity Energy kitEnergy Ooze ComboStrikeTracker chão:14)
+[GAME] ** Você se sente enfraquecido!
+[GAME] -- IUPIIIIIIIIIIIIII!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 74 (14r): MORREU (nível 31, perto de Garimpeiro, fazendo luta com Garimpeiro, CustomMob Log Tenacity Energy kitEnergy Ooze ComboStrikeTracker chão:14)
+[GAME] -- OOH, ESTAMOS LUTANDO COM ALGO!?
+[GAME] ** Você se sente enfraquecido!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 74 (14r): MORREU (nível 31, perto de Morcego Vampiro, fazendo luta com Morcego Vampiro, Bat CustomMob Log Tenacity Energy kitEnergy Ooze ComboStrikeTracker chão:14)
+[GAME] Você derrotou Morcego Vampiro.
+[GAME] ** Você se sente enfraquecido!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 74 (14r): MORREU (nível 31, perto de Tarântula, fazendo luta com Tarântula, CustomMob CustomMob Spinner StormShaman CustomMob Log Tenacity Energy kitEnergy Ooze ComboStrikeTracker chão:14)
+[GAME] ** Você se sente enfraquecido!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 74 (14r): MORREU (nível 31, perto de Tarântula, fazendo luta com Tarântula, CustomMob CustomMob RockWorm Spinner Spinner StormShaman Log Tenacity Energy kitEnergy Ooze ComboStrikeTracker chão:14)
+[GAME] ** Você se sente enfraquecido!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 74 (14r): MORREU (nível 31, perto de Tarântula, fazendo luta com Tarântula, CustomMob CustomMob RockWorm Spinner Spinner StormShaman Log Tenacity Energy kitEnergy Ooze ComboStrikeTracker chão:14)
+[GAME] ** Você se sente enfraquecido!
+[GAME] Você derrotou Tarântula.
+[GAME] ** Você foi envenenado!
+[GAME] ** Você foi paralisado!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 74 (14r): MORREU (nível 31, perto de Tarântula, fazendo luta com Tarântula, CustomMob RockWorm Spinner Spinner StormShaman Log Tenacity Energy kitEnergy Ooze ComboStrikeTracker chão:14)
+[GAME] ** Você se sente enfraquecido!
+[GAME] ** Você foi envenenado!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 74 (14r): MORREU (nível 31, perto de Tarântula, fazendo luta com Tarântula, CustomMob RockWorm Spinner Spinner StormShaman Log Tenacity Energy kitEnergy Ooze ComboStrikeTracker chão:14)
+[GAME] ** Você foi envenenado!
+[GAME] ** Você se sente enfraquecido!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 74 (14r): MORREU (nível 31, perto de Tarântula, fazendo luta com Tarântula, CustomMob RockWorm Spinner Spinner StormShaman Log Tenacity Energy kitEnergy Ooze ComboStrikeTracker chão:14)
+[GAME] ** Você se sente enfraquecido!
+[GAME] Você derrotou Tarântula.
+[GAME] ** Você foi envenenado!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 74 (14r): MORREU (nível 31, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm Spinner Spinner StormShaman Log Tenacity Energy kitEnergy Ooze ComboStrikeTracker chão:14)
+AUTOTESTE EVENTO andar 74 (14r): PULOU O ANDAR (morreu 12 vezes aqui (último: Quebra-Rochas)): vai para o próximo
+AUTOTESTE MAPA andar 74 (34x36) herói em 568
+AUTOTESTE ##################################
+AUTOTESTE #????????????????????????????????#
+AUTOTESTE #?????????########???????????????#
+AUTOTESTE #?????????#......#???????????????#
+AUTOTESTE #?????????#......#???????????????#
+AUTOTESTE #?????????#......#???????????????#
+AUTOTESTE #?????????#......#???????????????#
+AUTOTESTE #?????????#??????#???????????????#
+AUTOTESTE #?????????#......#???????????????#
+AUTOTESTE #?????????#......#???????????????#
+AUTOTESTE #?????????#......#???????????????#
+AUTOTESTE #??###############???????????????#
+AUTOTESTE #??##??.....#......?############?#
+AUTOTESTE #??#..??....#???.?..#..???????##?#
+AUTOTESTE #??#........#....?..#?........?#?#
+AUTOTESTE #??#...???..#.??.???#?.##.?...?#?#
+AUTOTESTE #??#?.????..#???.???#?..@.?...?#?#
+AUTOTESTE #??#?.????..#?#######?....?...?#?#
+AUTOTESTE #??#....??..#?#.....#????.?????#?#
+AUTOTESTE #??#........#?#.....#?........?#?#
+AUTOTESTE #??#.....??.#?##...##?........?#?#
+AUTOTESTE #??##################?........?#?#
+AUTOTESTE #??..????#.....#????#.........?#?#
+AUTOTESTE #??..????#.....#????#.??.?????##?#
+AUTOTESTE #??#############################?#
+AUTOTESTE #??#...........#......#...???????#
+AUTOTESTE #??#...........#...<..#.#.???????#
+AUTOTESTE #??#.>.........#.?....#...???????#
+AUTOTESTE #??##..........#......#??????????#
+AUTOTESTE #??########....##....##??????????#
+AUTOTESTE #?????????#....########??????????#
+AUTOTESTE #?????????#....#?????????????????#
+AUTOTESTE #?????????##..##?????????????????#
+AUTOTESTE #?????????######?????????????????#
+AUTOTESTE #????????????????????????????????#
+AUTOTESTE ##################################
+[GAME] ++ Um mercador viajante está neste andar.
+[GAME] @@ Você retorna para o andar 75 da masmorra.
+[GAME] ** Você consegue ouvir os inimigos se movendo na escuridão.
+AUTOTESTE JOGADOR andar=74 nome=14r nivel=31 vida=170 turnos=66 mortos=7 dado=1077 tomado=479 mortes=12 itens=0 ouro=894 seg=4
+AUTOTESTE EVENTO andar 75 (14s): comprou ração por 450
+[GAME] ** Você percebeu algo.
+[GAME] ** Você foi envenenado!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 75 (14s): MORREU (nível 31, perto de Tarântula, fazendo luta com Tarântula, CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker chão:2)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 75 (14s): MORREU (nível 31, perto de Tarântula, fazendo luta com Tarântula, CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker chão:2)
+[GAME] Você derrotou Tarântula.
+[GAME] ** Poção de pureza congelou!
+[GAME] Você sente um frescor incomum no ar.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 75 (14s): MORREU (nível 31, perto de Vampiro, fazendo luta com Vampiro, CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker chão:2)
+[GAME] Você derrotou Vampiro.
+[GAME] Você pegou: pergaminho da retribuição
+[GAME] Você bota a gota de orvalho em seu odre.
+AUTOTESTE EVENTO andar 75 (14s): usou pergaminho da retribuição contra aranha da caverna
+[GAME] Uma poderosa energia mágica irrompe do pergaminho!
+[GAME] ** Você se sente enfraquecido!
+[GAME] ** Você está cegado!
+[GAME] Você derrotou aranha da caverna.
+[GAME] ** Você não consegue se mover!
+[GAME] ** Você foi envenenado!
+[GAME] ** Você se sente enfraquecido!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 75 (14s): MORREU (nível 31, perto de aranha da caverna, fazendo luta com aranha da caverna, Spinner Log Tenacity Energy kitEnergy ComboStrikeTracker chão:29)
+[GAME] ** Você está pegando fogo!
+[GAME] ** Você se sente enfraquecido!
+[GAME] ** Você foi envenenado!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 75 (14s): MORREU (nível 31, perto de aranha da caverna, fazendo luta com aranha da caverna, Spinner Log Tenacity Energy kitEnergy ComboStrikeTracker chão:29)
+[GAME] ** Você se sente enfraquecido!
+[GAME] Você derrotou aranha da caverna.
+[GAME] ** Muco cáustico está devorando a sua carne! Lave-o na água!
+[GAME] ** Muco cáustico está devorando a sua carne! Lave-o na água!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 75 (14s): MORREU (nível 31, perto de Garimpeiro, fazendo luta com Garimpeiro, CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker Ooze chão:29)
+[GAME] ** Você se sente enfraquecido!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 75 (14s): MORREU (nível 31, perto de Garimpeiro, fazendo luta com Garimpeiro, CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker chão:29)
+[GAME] ** Você se sente enfraquecido!
+[GAME] -- OOH, ESTAMOS LUTANDO COM ALGO!?
+[GAME] ** Muco cáustico está devorando a sua carne! Lave-o na água!
+[GAME] ** Muco cáustico está devorando a sua carne! Lave-o na água!
+[GAME] Você derrotou Garimpeiro.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 75 (14s): MORREU (nível 31, perto de Morcego Vampiro, fazendo luta com Morcego Vampiro, Bat CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker chão:29)
+[GAME] -- ESSE FOI CERTEIRO!
+[GAME] ** Você se sente enfraquecido!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 75 (14s): MORREU (nível 31, perto de Morcego Vampiro, fazendo luta com Morcego Vampiro, RedShaman Bat Bat CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker chão:29)
+[GAME] Você derrotou Morcego Vampiro.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 75 (14s): MORREU (nível 31, perto de Morcego Vampiro, fazendo luta com Morcego Vampiro, RedShaman Spinner Bat CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker chão:29)
+[GAME] Você derrotou Morcego Vampiro.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 75 (14s): MORREU (nível 31, perto de aranha da caverna, fazendo luta com aranha da caverna, RedShaman CustomMob Spinner CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker chão:29)
+[GAME] ** Você se sente enfraquecido!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 75 (14s): MORREU (nível 31, perto de aranha da caverna, fazendo luta com aranha da caverna, RedShaman CustomMob Spinner CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker chão:29)
+AUTOTESTE EVENTO andar 75 (14s): PULOU O ANDAR (morreu 12 vezes aqui (último: aranha da caverna)): vai para o próximo
+AUTOTESTE MAPA andar 75 (35x43) herói em 322
+AUTOTESTE ###################################
+AUTOTESTE ###################################
+AUTOTESTE #############..........##??????####
+AUTOTESTE ############............#???#??####
+AUTOTESTE ############............#??...?####
+AUTOTESTE ########................#?#...#####
+AUTOTESTE #######.................#??...?####
+AUTOTESTE #######.>...............#...#??####
+AUTOTESTE #######.#...............#??????####
+AUTOTESTE #######@#...............###########
+AUTOTESTE #############...........#.....#####
+AUTOTESTE ####???.#####.......######.....####
+AUTOTESTE ####???...??#.......#####..???..###
+AUTOTESTE ####???.?.??#.......#####..???..###
+AUTOTESTE ####???.?...#.......#####..???..###
+AUTOTESTE ####???.?.#.##############...?.####
+AUTOTESTE ####?...?...###############...#####
+AUTOTESTE ####?.??#.#########################
+AUTOTESTE ##???.....?....??###########.######
+AUTOTESTE ##???????.?.......##########.######
+AUTOTESTE ##???????.?..??...########...######
+AUTOTESTE ##???????.?..??...########.########
+AUTOTESTE ##??????..?..??..####?..##.########
+AUTOTESTE ####################..<..#.########
+AUTOTESTE ########....########.....#.########
+AUTOTESTE #######.....########.....##########
+AUTOTESTE #######.....#.....##...?.##########
+AUTOTESTE #######.....###.#..#.....##########
+AUTOTESTE ########...####...#################
+AUTOTESTE #################.##....#...?????##
+AUTOTESTE #################....???#....????##
+AUTOTESTE ####################.???#..??????##
+AUTOTESTE ####################.???#......??##
+AUTOTESTE ####################.???#.....???##
+AUTOTESTE ###################################
+AUTOTESTE ################.....##############
+AUTOTESTE ################.....##############
+AUTOTESTE ################.....##############
+AUTOTESTE ################.....##############
+AUTOTESTE ################.....##############
+AUTOTESTE ################.....##############
+AUTOTESTE ###################################
+AUTOTESTE ###################################
+[GAME] @@ Você retorna para o andar 76 da masmorra.
+AUTOTESTE JOGADOR andar=75 nome=14s nivel=31 vida=170 turnos=170 mortos=7 dado=983 tomado=516 mortes=12 itens=1 ouro=444 seg=5
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 76 (14t): MORREU (nível 31, perto de Vampiro, fazendo luta com Vampiro, CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker chão:6)
+[GAME] Você derrotou Vampiro.
+[GAME] Você pegou: poção de visão mental
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 76 (14t): comeu ração
+[GAME] A comida estava deliciosa!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 76 (14t): MORREU (nível 31, perto de Tarântula, fazendo luta com Tarântula, CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker chão:14)
+[GAME] -- IUPIIIIIIIIIIIIII!
+[GAME] ** Muco cáustico está devorando a sua carne! Lave-o na água!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 76 (14t): MORREU (nível 31, perto de Tarântula, fazendo luta com Tarântula, CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker Ooze chão:14)
+[GAME] Você derrotou Tarântula.
+[GAME] -- POW, HAHA!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 76 (14t): MORREU (nível 31, perto de gnoll xamã, fazendo luta com gnoll xamã, RedShaman CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker Ooze chão:14)
+[GAME] Você derrotou gnoll xamã.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 76 (14t): MORREU (nível 31, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm Bat CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker chão:14)
+[GAME] -- ISSO, PEGA ELES!
+[GAME] ** Você foi paralisado!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 76 (14t): MORREU (nível 31, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm Bat CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker ParalysisResist chão:14)
+[GAME] Você derrotou Quebra-Rochas.
+[GAME] Você derrotou Morcego Vampiro.
+[GAME] ** Você foi envenenado!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 76 (14t): MORREU (nível 31, perto de aranha da caverna, fazendo luta com aranha da caverna, Spinner PurpleShaman CustomMob CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker chão:14)
+[GAME] ** Você foi envenenado!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 76 (14t): MORREU (nível 31, perto de aranha da caverna, fazendo luta com aranha da caverna, Spinner PurpleShaman CustomMob RockWorm CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker chão:14)
+[GAME] Você derrotou aranha da caverna.
+[GAME] ** Muco cáustico está devorando a sua carne! Lave-o na água!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 76 (14t): MORREU (nível 31, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, PurpleShaman CustomMob RockWorm CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker Ooze chão:14)
+[GAME] -- AI, NÃO ME BALANÇA TÃO FORTE!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 76 (14t): MORREU (nível 31, perto de Tarântula, fazendo luta com Tarântula, PurpleShaman CustomMob CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker Ooze chão:14)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 76 (14t): MORREU (nível 31, perto de Tarântula, fazendo luta com Tarântula, PurpleShaman CustomMob CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker Ooze chão:14)
+[GAME] Você derrotou Tarântula.
+[GAME] Você derrotou gnoll xamã.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 76 (14t): MORREU (nível 31, perto de Tarântula, fazendo luta com Tarântula, CustomMob CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker Ooze chão:14)
+AUTOTESTE EVENTO andar 76 (14t): PULOU O ANDAR (morreu 12 vezes aqui (último: Tarântula)): vai para o próximo
+AUTOTESTE MAPA andar 76 (36x32) herói em 708
+AUTOTESTE ####################################
+AUTOTESTE ####################################
+AUTOTESTE ################################..##
+AUTOTESTE ###########################???#...##
+AUTOTESTE ###########################???#...##
+AUTOTESTE ########################??????#...##
+AUTOTESTE ########################?...??#...##
+AUTOTESTE #####....###############?.?.?.#...##
+AUTOTESTE ###........#############?.?.?.##..##
+AUTOTESTE ###..????..#############?.?...######
+AUTOTESTE ##..??????..#......#####?.#######.##
+AUTOTESTE ##..??????..######...###?.#######.##
+AUTOTESTE ##..???????.########.###..#######.##
+AUTOTESTE ##..??????..#####################.##
+AUTOTESTE ###..????..#########.###.###########
+AUTOTESTE ###........#########.....####.....##
+AUTOTESTE ###.#....####.....##....####..<...##
+AUTOTESTE #############?????##....####......##
+AUTOTESTE ###...##....#?????#.....##.#......##
+AUTOTESTE ##..>..#....#?????#.####@#.#.....###
+AUTOTESTE ##.....#....##############.#########
+AUTOTESTE ###....#....#...??..###..#.#########
+AUTOTESTE #############.......###..###########
+AUTOTESTE #####?......#...??..###..#.....#####
+AUTOTESTE #####???.#.?#..???..######.....#####
+AUTOTESTE #####???...?#....??.######..#..#####
+AUTOTESTE #####???????#.....?#######.....#####
+AUTOTESTE #####???????##############.....#####
+AUTOTESTE #####???????########################
+AUTOTESTE #####???????########################
+AUTOTESTE ####################################
+AUTOTESTE ####################################
+[GAME] @@ Você retorna para o andar 77 da masmorra.
+AUTOTESTE JOGADOR andar=76 nome=14t nivel=31 vida=170 turnos=114 mortos=9 dado=1263 tomado=512 mortes=12 itens=1 ouro=444 seg=5
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 77 (14u): MORREU (nível 31, perto de Vampiro, fazendo luta com Vampiro, CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker chão:6)
+[GAME] Você derrotou Vampiro.
+[GAME] Você pegou: ouro
+[GAME] Você pegou: caneta arcana
+AUTOTESTE EVENTO andar 77 (14u): ABRIU porta trancada
+AUTOTESTE EVENTO andar 77 (14u): ABRIU porta trancada
+[GAME] Você pegou: ouro
+[GAME] ** Você está com fome.
+[GAME] Você pegou: poção de invisibilidade
+[GAME] -- Você está morrendo de fome!
+AUTOTESTE EVENTO andar 77 (14u): FALTOU COMIDA (ganhou uma ração)
+AUTOTESTE EVENTO andar 77 (14u): mochila (22/41): Sai BattleAxe ScaleArmor MailArmor LeatherArmor ScaleArmor LeatherArmor WandOfRegrowth WindWand WandOfTransfusion PotionOfMindVision PotionOfInvisibility Ankh Ankh Ankh Ankh Stylus Honeypot Fragments LiquidMetal Waterskin VelvetPouch(4) fome=450
+AUTOTESTE EVENTO andar 77 (14u): comeu ração
+[GAME] A comida estava deliciosa!
+[GAME] Você bota a gota de orvalho em seu odre.
+[GAME] Você bota a gota de orvalho em seu odre.
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] Você derrotou gnoll xamã.
+[GAME] -- O equipamento que você está utilizando tornou-se amaldiçoado!
+AUTOTESTE EVENTO andar 77 (14u): bebeu Invisibilidade para fugir de aranha da caverna
+[GAME] Você vê as suas mãos ficarem invisíveis!
+[GAME] ** Você foi envenenado!
+[GAME] ** Você não consegue se mover!
+[GAME] ** Você foi envenenado!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 77 (14u): MORREU (nível 32, perto de aranha da caverna, fazendo luta com aranha da caverna, Spinner Log Tenacity Energy kitEnergy ComboStrikeTracker chão:9)
+[GAME] Você derrotou aranha da caverna.
+[GAME] ** Você não consegue se mover!
+AUTOTESTE EVENTO andar 77 (14u): ABRIU porta trancada
+[GAME] ** Você está com fome.
+[GAME] Você pegou: pergaminho da retribuição
+AUTOTESTE EVENTO andar 77 (14u): usou pergaminho da retribuição contra Garimpeiro
+[GAME] Uma poderosa energia mágica irrompe do pergaminho!
+[GAME] ** Você se sente enfraquecido!
+[GAME] ** Você está cegado!
+[GAME] -- Você está morrendo de fome!
+AUTOTESTE EVENTO andar 77 (14u): FALTOU COMIDA (ganhou uma ração)
+AUTOTESTE EVENTO andar 77 (14u): mochila (21/41): Sai BattleAxe ScaleArmor MailArmor LeatherArmor ScaleArmor LeatherArmor WandOfRegrowth WindWand WandOfTransfusion PotionOfMindVision Ankh Ankh Ankh Ankh Stylus Honeypot Fragments LiquidMetal Waterskin VelvetPouch(4) fome=450
+AUTOTESTE EVENTO andar 77 (14u): comeu ração
+[GAME] A comida estava deliciosa!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 77 (14u): MORREU (nível 32, perto de Tarântula, fazendo luta com Tarântula, CustomMob CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker chão:20)
+[GAME] ** Muco cáustico está devorando a sua carne! Lave-o na água!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 77 (14u): MORREU (nível 32, perto de Tarântula, fazendo luta com Tarântula, CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker Ooze chão:20)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 77 (14u): MORREU (nível 32, perto de ninguém, fazendo pegar item, Log Tenacity Energy kitEnergy Ooze chão:2)
+AUTOTESTE EVENTO andar 77 (14u): ABRIU porta trancada
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 77 (14u): situação: descanso, alvo 550, herói em 516, vida 59/175
+[GAME] Você pegou: pergaminho de RAIDO
+[GAME] Você pegou: pergaminho de identificação
+[GAME] Em um piscar de olhos, você foi teletransportado para outro lugar no andar.
+[GAME] -- Você está morrendo de fome!
+AUTOTESTE EVENTO andar 77 (14u): FALTOU COMIDA (ganhou uma ração)
+AUTOTESTE EVENTO andar 77 (14u): mochila (23/41): Sai BattleAxe ScaleArmor MailArmor LeatherArmor ScaleArmor LeatherArmor WandOfRegrowth WindWand WandOfTransfusion PotionOfMindVision ScrollOfTransmutation ScrollOfIdentify Ankh Ankh Ankh Ankh Stylus Honeypot Fragments LiquidMetal Waterskin VelvetPouch(4) fome=450
+[GAME] ** Você não consegue se mover!
+AUTOTESTE EVENTO andar 77 (14u): comeu ração
+[GAME] A comida estava deliciosa!
+[GAME] ** Você percebeu algo.
+[GAME] ** Você não consegue se mover!
+[GAME] -- ESSE FOI CERTEIRO!
+[GAME] ** Você foi paralisado!
+[GAME] ** Muco cáustico está devorando a sua carne! Lave-o na água!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 77 (14u): MORREU (nível 32, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm RockWorm CustomMob gás:ConfusionGas Log Tenacity Energy kitEnergy ComboStrikeTracker ParalysisResist Ooze chão:2)
+[GAME] ** Você foi paralisado!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 77 (14u): MORREU (nível 32, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm RockWorm CustomMob gás:ConfusionGas Log Tenacity Energy kitEnergy ComboStrikeTracker Ooze chão:2)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 77 (14u): MORREU (nível 32, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm CustomMob gás:ConfusionGas Log Tenacity Energy kitEnergy ComboStrikeTracker Ooze chão:2)
+[GAME] Você derrotou Quebra-Rochas.
+[GAME] ** Você foi envenenado!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 77 (14u): MORREU (nível 32, perto de aranha da caverna, fazendo luta com aranha da caverna, StormShaman Spinner CustomMob gás:ConfusionGas Log Tenacity Energy kitEnergy ComboStrikeTracker chão:2)
+[GAME] ** Você foi envenenado!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 77 (14u): MORREU (nível 32, perto de aranha da caverna, fazendo luta com aranha da caverna, StormShaman Spinner CustomMob gás:ConfusionGas Log Tenacity Energy kitEnergy ComboStrikeTracker chão:2)
+[GAME] Você derrotou aranha da caverna.
+[GAME] ++ Xamã da Tempestade deixou um item bom!
+[GAME] Você derrotou Xamã da Tempestade.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 77 (14u): MORREU (nível 32, perto de aranha da caverna, fazendo luta com aranha da caverna, Spinner Bat CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker chão:2)
+[GAME] Você derrotou aranha da caverna.
+[GAME] ** Muco cáustico está devorando a sua carne! Lave-o na água!
+[GAME] -- ISSO, PEGA ELES!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 77 (14u): MORREU (nível 32, perto de Morcego Vampiro, fazendo luta com Morcego Vampiro, Bat CustomMob CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker Ooze chão:2)
+AUTOTESTE EVENTO andar 77 (14u): PULOU O ANDAR (morreu 12 vezes aqui (último: Morcego Vampiro)): vai para o próximo
+AUTOTESTE MAPA andar 77 (38x43) herói em 997
+AUTOTESTE ######################################
+AUTOTESTE ######################################
+AUTOTESTE ######################################
+AUTOTESTE ######################################
+AUTOTESTE ####????###############...############
+AUTOTESTE ####????#########....#.....###########
+AUTOTESTE ####???.#.....###.####.....###########
+AUTOTESTE ####?...#.....###.####.....###########
+AUTOTESTE ####?.#.#..<..#...#####....#..########
+AUTOTESTE ####....##....###############.########
+AUTOTESTE ####.???#########........####.########
+AUTOTESTE ####.???#####...#....#...####...######
+AUTOTESTE ##??.????##############.#######.######
+AUTOTESTE ##?...???###..###....#...######.######
+AUTOTESTE ##?.#.???##....##........######.######
+AUTOTESTE ##?....??##.#####....#...#############
+AUTOTESTE ####.#.??######################....###
+AUTOTESTE ####.?......?##....############.....##
+AUTOTESTE ####.??.#....#......###########.....##
+AUTOTESTE ####.??...???#......###########.....##
+AUTOTESTE ####.....????##?...############....###
+AUTOTESTE ####.???.????##################....###
+AUTOTESTE ####.???.????##################....###
+AUTOTESTE ##############################...>.###
+AUTOTESTE ####......####################.....###
+AUTOTESTE ####...#...####################...####
+AUTOTESTE ####...##@############################
+AUTOTESTE ##########....##.##############.######
+AUTOTESTE ############...#..#########.....######
+AUTOTESTE ############.....##########.##########
+AUTOTESTE ############......#.........##########
+AUTOTESTE #############...#.####################
+AUTOTESTE ######################################
+AUTOTESTE #################...#..###############
+AUTOTESTE #################...#..###############
+AUTOTESTE #################...#..###############
+AUTOTESTE #################...#..###############
+AUTOTESTE #################...#..###############
+AUTOTESTE #################...#..###############
+AUTOTESTE #################......###############
+AUTOTESTE #################......###############
+AUTOTESTE ######################################
+AUTOTESTE ######################################
+[GAME] @@ Você retorna para o andar 78 da masmorra.
+AUTOTESTE JOGADOR andar=77 nome=14u nivel=32 vida=175 turnos=1059 mortos=10 dado=1590 tomado=618 mortes=12 itens=5 ouro=831 seg=22
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 78 (15): MORREU (nível 32, perto de ninguém, fazendo explorar, Log Tenacity Energy kitEnergy Ooze chão:1)
+[GAME] -- DM-300: "PESSOAL NÃO AUTORIZADO DETECTADO!" 
+[GAME] ** O DM-300 bate no chão, soltando pedras do teto!
+[GAME] ** O DM-300 drena energia dos fios expostos, criando um escudo em volta de si!
+[GAME] ** Você foi paralisado!
+[GAME] ** DM-300 dispara um jato de escape tóxico!
+[GAME] -- O equipamento que você está utilizando tornou-se amaldiçoado!
+[GAME] ** Você não consegue se mover!
+[GAME] ** DM-300 dispara um jato de escape tóxico!
+[GAME] ** DM-300 dispara um jato de escape tóxico!
+AUTOTESTE EVENTO andar 78 (15): PULOU O ANDAR (parado no mesmo lugar, alvo 82): vai para o próximo
+AUTOTESTE MAPA andar 78 (33x42) herói em 1150
+AUTOTESTE ###############>>>###############
+AUTOTESTE ###############>>>###############
+AUTOTESTE ###############>>>###############
+AUTOTESTE #?????????????.....?????????????#
+AUTOTESTE #?????????????.....?????????????#
+AUTOTESTE #?????????????.#.#.?????????????#
+AUTOTESTE #?????????????.....?????????????#
+AUTOTESTE ######????????.#.#.????????######
+AUTOTESTE ##########????.....????##########
+AUTOTESTE ############??.#.#.??############
+AUTOTESTE #############?.....?#############
+AUTOTESTE ##############.....##############
+AUTOTESTE ###...########.....########...###
+AUTOTESTE ###........###ZZZZZ###........###
+AUTOTESTE ###...####..#.......#..####...###
+AUTOTESTE ####.######...........######.####
+AUTOTESTE ####.####...............####.####
+AUTOTESTE ####.###.................###.####
+AUTOTESTE ####.##...................##.####
+AUTOTESTE ####..#...................#..####
+AUTOTESTE #####........#.###.#........#####
+AUTOTESTE ######......##.###.##......######
+AUTOTESTE #####......##.......##......#####
+AUTOTESTE #####.........##.##.........#####
+AUTOTESTE #####......##.#...#.##......#####
+AUTOTESTE #####......##...#...##......#####
+AUTOTESTE #####......##.#...#.##......#####
+AUTOTESTE #####.........##.##.........#####
+AUTOTESTE #####......##.......##......#####
+AUTOTESTE ######......##.###.##......######
+AUTOTESTE #####........#.###.#........#####
+AUTOTESTE ####..#...................#..####
+AUTOTESTE ####.##...................##.####
+AUTOTESTE ####.###.................###.####
+AUTOTESTE ####.####...............####@####
+AUTOTESTE ####.######...........######.####
+AUTOTESTE ###...####..#.......#..####...###
+AUTOTESTE ###........###########........###
+AUTOTESTE ###...#####################...###
+AUTOTESTE #################################
+AUTOTESTE #################################
+AUTOTESTE #################################
+[GAME] @@ Você retorna para o andar 79 da masmorra.
+AUTOTESTE JOGADOR andar=78 nome=15 nivel=32 vida=175 turnos=173 mortos=0 dado=0 tomado=70 mortes=1 itens=0 ouro=831 seg=4
+AUTOTESTE EVENTO andar 79 (16): foi ao povoado Camulodun
+[GAME] @@ Você chegou a: Camulodun.
+AUTOTESTE JOGADOR andar=79 nome=16 nivel=32 vida=175 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=831 seg=0
+AUTOTESTE EVENTO andar 0 (Camulodun): aceitou missão de Captain Cathal (Inimigos derrotados: 0 de 50.)
+AUTOTESTE EVENTO andar 0 (Camulodun): aceitou missão de Lady Fionnuala (Você tem 831 de ouro.)
+[GAME] ++ Você recebeu: poção da força
+AUTOTESTE EVENTO andar 0 (Camulodun): bebeu poção da força
+[GAME] ++ Uma força revigorante percorre seu corpo.
+[GAME] @@ Emblema desbloqueado: Fisiculturista Mestre (Alcance 18 pontos de força base).
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 0 (Camulodun): comprou ração por 150
+AUTOTESTE EVENTO andar 0 (Camulodun): comeu ração
+[GAME] A comida estava deliciosa!
+AUTOTESTE EVENTO andar 0 (Camulodun): aceitou missão de Orla, the Librarian (Você tem 2 de 3.)
+AUTOTESTE EVENTO andar 0 (Camulodun): voltou do povoado
+[GAME] @@ Você retorna para o andar 79 da masmorra.
+AUTOTESTE JOGADOR andar=0 nome=Camulodun nivel=32 vida=175 turnos=82 mortos=0 dado=0 tomado=0 mortes=0 itens=1 ouro=81 seg=0
+AUTOTESTE EVENTO andar 79 (16): voltou para um andar já visitado
+AUTOTESTE EVENTO andar 79 (16): vendeu sai de deslocamento por 30
+AUTOTESTE EVENTO andar 79 (16): vendeu machado de batalha por 80
+AUTOTESTE EVENTO andar 79 (16): vendeu armadura de escamas do potencial por 240
+AUTOTESTE EVENTO andar 79 (16): vendeu armadura de malha por 60
+AUTOTESTE EVENTO andar 79 (16): vendeu armadura de couro por 40
+AUTOTESTE EVENTO andar 79 (16): vendeu armadura de escamas de corrosão por 40
+AUTOTESTE EVENTO andar 79 (16): vendeu armadura de couro por 40
+AUTOTESTE EVENTO andar 79 (16): comprou ração pequena por 200
+AUTOTESTE EVENTO andar 79 (16): comprou ração pequena por 200
+[GAME] ** Você ouve um chiado de gás...
+[GAME] Em um piscar de olhos, você foi teletransportado para outro lugar no andar.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** Você ouve um chiado de gás...
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 79 (16): MORREU (nível 32, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Log Tenacity Energy kitEnergy ComboStrikeTracker chão:14)
+[GAME] Você derrotou ghoul anão.
+[GAME] ** Você ouve um chiado de gás...
+[GAME] Uma armadilha de gás corrosivo oculta ativa!
+[GAME] ** Você está derretendo!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 79 (16): MORREU (nível 32, perto de ninguém, fazendo fugir do gás/fogo, gás:CorrosiveGas Log Tenacity Energy kitEnergy Corrosion chão:1)
+[GAME] ** Você está derretendo!
+[GAME] ** Você está derretendo!
+[GAME] ** Você está derretendo!
+[GAME] ** Você está derretendo!
+[GAME] ** Você está derretendo!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 79 (16): MORREU (nível 32, perto de ninguém, fazendo explorar, gás:CorrosiveGas Log Tenacity Energy kitEnergy Corrosion chão:20)
+[GAME] ** Você está derretendo!
+[GAME] ** Você está derretendo!
+[GAME] ** Você está derretendo!
+[GAME] ** Você está derretendo!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 79 (16): MORREU (nível 32, perto de ninguém, fazendo fugir do gás/fogo, Log Tenacity Energy kitEnergy chão:1)
+[GAME] ** Você está derretendo!
+[GAME] ** Você foi paralisado!
+[GAME] ** Seu equipamento parece mais fraco!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 79 (16): MORREU (nível 32, perto de anão bruxo, fazendo luta com anão bruxo, Log Tenacity Energy kitEnergy Recharging Degrade chão:6)
+[GAME] ** Muco cáustico está devorando a sua carne! Lave-o na água!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 79 (16): MORREU (nível 32, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Log Tenacity Energy kitEnergy Recharging Degrade ComboStrikeTracker Ooze chão:6)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 79 (16): MORREU (nível 32, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Log Tenacity Energy kitEnergy Degrade Ooze chão:6)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 79 (16): MORREU (nível 32, perto de ghoul anão, fazendo luta com ghoul anão, Warlock Ghoul Ghoul FrostElemental Log Tenacity Energy kitEnergy Degrade Ooze chão:6)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 79 (16): MORREU (nível 32, perto de ghoul anão, fazendo luta com ghoul anão, Warlock Warlock Ghoul FrostElemental Log Tenacity Energy kitEnergy Degrade Ooze ComboStrikeTracker chão:6)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 79 (16): MORREU (nível 32, perto de ghoul anão, fazendo luta com ghoul anão, Warlock Warlock Ghoul FrostElemental Log Tenacity Energy kitEnergy Degrade ComboStrikeTracker Chill chão:6)
+[GAME] ** Muco cáustico está devorando a sua carne! Lave-o na água!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 79 (16): MORREU (nível 32, perto de elemental de gelo, fazendo luta com elemental de gelo, Warlock Warlock FrostElemental Log Tenacity Energy kitEnergy Degrade ComboStrikeTracker Ooze chão:6)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 79 (16): MORREU (nível 32, perto de elemental de gelo, fazendo luta com elemental de gelo, Warlock Warlock FrostElemental Log Tenacity Energy kitEnergy Degrade ComboStrikeTracker Ooze chão:6)
+AUTOTESTE EVENTO andar 79 (16): PULOU O ANDAR (morreu 12 vezes aqui (último: elemental de gelo)): vai para o próximo
+AUTOTESTE MAPA andar 79 (48x38) herói em 296
+AUTOTESTE ################################################
+AUTOTESTE ################################################
+AUTOTESTE #########....#????##############################
+AUTOTESTE #########.##...???########.....#################
+AUTOTESTE #########.####.???########.....#################
+AUTOTESTE ####....#.####.???########.....####......#######
+AUTOTESTE ####....@.####.???########.....####......#######
+AUTOTESTE ####....######...?########.....####......#######
+AUTOTESTE ####....###########################......#######
+AUTOTESTE ####....######..............#######......#######
+AUTOTESTE ####...#######.#...#..#...#.#######......#######
+AUTOTESTE ##.....#######..............#######......#######
+AUTOTESTE ##.>...#######...#......#...####################
+AUTOTESTE ##.....#######.............?#####.....##########
+AUTOTESTE ##.....#######.#...#?.#...#.#...#.....#.......##
+AUTOTESTE ##.....#######..............#####.....#.......##
+AUTOTESTE ##.....#.#####.#...#..#...#.#...#.....#.......##
+AUTOTESTE ##.....#.###.#..............#.#.#.<...#......###
+AUTOTESTE ########.....#...#......#...#...#.....##########
+AUTOTESTE ##############..............#...#.....##########
+AUTOTESTE ##############.#...#..#...#.####################
+AUTOTESTE ###########..#..............##.....#############
+AUTOTESTE ######...#..##################.#.###############
+AUTOTESTE ######...#..######.......#####...###############
+AUTOTESTE ######......######.......###...#################
+AUTOTESTE ######...#..######...#...###.###################
+AUTOTESTE ########.#########.......#...###################
+AUTOTESTE ######......######.......#######################
+AUTOTESTE ######......####################################
+AUTOTESTE ######################...#######################
+AUTOTESTE ######################...#######################
+AUTOTESTE ######################...#######################
+AUTOTESTE ######################...#######################
+AUTOTESTE ######################...#######################
+AUTOTESTE ######################...#######################
+AUTOTESTE ######################...#######################
+AUTOTESTE ################################################
+AUTOTESTE ################################################
+[GAME] @@ Você retorna para o andar 80 da masmorra.
+[GAME] ** A atmosfera deste andar indica que ele contém vários segredos.
+AUTOTESTE JOGADOR andar=79 nome=16 nivel=32 vida=175 turnos=162 mortos=2 dado=722 tomado=548 mortes=12 itens=0 ouro=211 seg=4
+[GAME] ** Você percebeu algo.
+[GAME] ** Você está pegando fogo!
+[GAME] ** Poção de visão mental congelou!
+[GAME] O frasco se despedaçou, e o líquido respinga inofensivamente.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 80 (17): MORREU (nível 32, perto de ghoul anão, fazendo luta com Anão Blindado, Ghoul CustomMob Ghoul Log Tenacity Energy kitEnergy Degrade chão:14)
+[GAME] ** Muco cáustico está devorando a sua carne! Lave-o na água!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 80 (17): MORREU (nível 32, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul CustomMob Ghoul Log Tenacity Energy kitEnergy Degrade ComboStrikeTracker Ooze chão:14)
+[GAME] -- Lembre-se, o excesso de confiança é um assassino lento e insidioso.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 80 (17): MORREU (nível 32, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul CustomMob Ghoul Log Tenacity Energy kitEnergy Degrade ComboStrikeTracker Ooze chão:14)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 80 (17): MORREU (nível 32, perto de Anão Blindado, fazendo luta com Anão Blindado, CustomMob Ghoul Golem Log Tenacity Energy kitEnergy ComboStrikeTracker Ooze chão:14)
+[GAME] -- OOH, ESTAMOS LUTANDO COM ALGO!?
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 80 (17): MORREU (nível 32, perto de Anão Blindado, fazendo luta com Anão Blindado, Ghoul CustomMob CustomMob Ghoul Golem CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker Ooze chão:14)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 80 (17): MORREU (nível 32, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul CustomMob Ghoul Golem CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker Ooze chão:14)
+[GAME] -- ISSO, PEGA ELES!
+[GAME] Você derrotou ghoul anão.
+[GAME] -- ESSE FOI CERTEIRO!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 80 (17): MORREU (nível 32, perto de Anão Ancião, fazendo luta com Anão Ancião, CustomMob Golem CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker Ooze chão:14)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 80 (17): MORREU (nível 32, perto de Anão Ancião, fazendo luta com Anão Ancião, CustomMob Golem CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker Ooze chão:14)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 80 (17): MORREU (nível 32, perto de Anão Ancião, fazendo luta com Anão Ancião, CustomMob Golem CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker Ooze chão:14)
+[GAME] -- AI, NÃO ME BALANÇA TÃO FORTE!
+[GAME] ** Muco cáustico está devorando a sua carne! Lave-o na água!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 80 (17): MORREU (nível 32, perto de Anão Ancião, fazendo luta com Anão Ancião, CustomMob Golem CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker Ooze chão:14)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 80 (17): MORREU (nível 32, perto de Anão Ancião, fazendo luta com Anão Ancião, CustomMob Golem CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker Ooze chão:14)
+[GAME] Você derrotou Anão Ancião.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 80 (17): MORREU (nível 32, perto de golem, fazendo luta com golem, Golem CustomMob Log Tenacity Energy kitEnergy ComboStrikeTracker Ooze chão:14)
+AUTOTESTE EVENTO andar 80 (17): PULOU O ANDAR (morreu 12 vezes aqui (último: golem)): vai para o próximo
+AUTOTESTE MAPA andar 80 (36x40) herói em 456
+AUTOTESTE ####################################
+AUTOTESTE ####################################
+AUTOTESTE #####################..#############
+AUTOTESTE ##############.....##..#############
+AUTOTESTE ##############.....##..#############
+AUTOTESTE ##############.....##..#############
+AUTOTESTE ############.#.....##..#...#.....###
+AUTOTESTE ############.#.....######..#.....###
+AUTOTESTE ############.#.....######.....######
+AUTOTESTE ######.......#.....######........###
+AUTOTESTE #########################........###
+AUTOTESTE ##........########.....##..####.####
+AUTOTESTE ##........##.....#.###..@..#.....###
+AUTOTESTE ##........##.....#.#####...#.....###
+AUTOTESTE ##........##.....#...###.#######.###
+AUTOTESTE ##........##.....###################
+AUTOTESTE ###...######.....###......##.#.#.###
+AUTOTESTE ###...######.....###...?..##.....###
+AUTOTESTE ###...######.....###......######.###
+AUTOTESTE ###...##############..<...##.....###
+AUTOTESTE ###...########.#####......##########
+AUTOTESTE ###.>.####.....#####......#.......##
+AUTOTESTE ###...####.#.##############.......##
+AUTOTESTE ###...####...###....#...###.......##
+AUTOTESTE ##########.#####....#...###.......##
+AUTOTESTE #####......#####....#...###.......##
+AUTOTESTE #######.########.?..#...############
+AUTOTESTE #######.########....#...############
+AUTOTESTE #######.########....#...############
+AUTOTESTE ####################################
+AUTOTESTE ###.......########....?#############
+AUTOTESTE ###.#...#.########.????#############
+AUTOTESTE ###.......########.????#############
+AUTOTESTE ###.#...#.########.????#############
+AUTOTESTE ###.......#........????#############
+AUTOTESTE ###########??????###################
+AUTOTESTE ###########??????###################
+AUTOTESTE ###########??????###################
+AUTOTESTE ####################################
+AUTOTESTE ####################################
+[GAME] @@ Você retorna para o andar 81 da masmorra.
+AUTOTESTE JOGADOR andar=80 nome=17 nivel=32 vida=175 turnos=69 mortos=4 dado=886 tomado=520 mortes=12 itens=0 ouro=211 seg=3
+AUTOTESTE JOGADOR resultado=concluida (fim do trecho)
+AUTOTESTE JOGADOR andar=81 nome=18 nivel=32 vida=175 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=211 seg=0
+AUTOTESTE JOGADOR fim (fim do trecho) DUELIST andar=81 nivel=32 mortes=314 primeira_morte_andar=50 faltou_comida=13 missoes=4/8 gastou=3325 vendeu=530 runa=0 desmontou=1 forjou=0 poderes={} alquimia={} sem_tempo={luta com DM-300=1; luta com aranha da caverna=4; pegar item=5; explorar=5; luta com Gnoll Caçador=2; abrir porta trancada=1; fugir do gás/fogo=1; luta com Matriarca das Teias=14; descer=90; luta com Homem-Morcego=1; luta com DM-200=6; luta com Garimpeiro=5} portas=18 sementes=2 erros_do_robo=0 minutos=3 build=florete irritante +9 | armadura de couro de corrosão +9
+AUTOTESTE AVISO erros registrados no teste: 0
+AUTOTESTE FIM
+
+[Incubating] Problems report is available at: file:///home/runner/work/custom-pixel-dungeon/custom-pixel-dungeon/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 4m 45s
+15 actionable tasks: 15 executed
+SAIDA 0

@@ -1,0 +1,3306 @@
+
+Welcome to Gradle 8.14.3!
+
+Here are the highlights of this release:
+ - Java 24 support
+ - GraalVM Native Image toolchain selection
+ - Enhancements to test reporting
+ - Build Authoring improvements
+
+For more details see https://docs.gradle.org/8.14.3/release-notes.html
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :android
+Configuration 'natives' was resolved during configuration time.
+This is a build performance and scalability issue.
+See https://github.com/gradle/gradle/issues/2298
+Run with --info for a stacktrace.
+
+The Kotlin Gradle plugin was loaded multiple times in different subprojects, which is not supported and may break the build. 
+This might happen in subprojects that apply the Kotlin plugins with the Gradle 'plugins { ... }' DSL if they specify explicit versions, even if the versions are equal.
+Please add the Kotlin plugin to the common parent project or the root project, then remove the versions in the subprojects.
+If the parent project does not need the plugin, add 'apply false' to the plugin line.
+See: https://docs.gradle.org/current/userguide/plugins.html#sec:subprojects_plugins_dsl
+The Kotlin plugin was loaded in the following projects: ':android', ':core'
+
+> Task :core:processResources NO-SOURCE
+> Task :services:news:shatteredNews:processResources NO-SOURCE
+> Task :services:updates:githubUpdates:processResources NO-SOURCE
+> Task :services:compileJava
+> Task :services:processResources NO-SOURCE
+> Task :services:classes
+> Task :services:jar
+> Task :desktop:processResources
+
+> Task :SPD-classes:compileJava
+Note: /home/runner/work/custom-pixel-dungeon/custom-pixel-dungeon/SPD-classes/src/main/java/com/watabou/utils/DeviceCompat.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :SPD-classes:processResources NO-SOURCE
+> Task :SPD-classes:classes
+> Task :SPD-classes:jar
+> Task :services:updates:githubUpdates:compileJava
+> Task :services:updates:githubUpdates:classes
+> Task :services:news:shatteredNews:compileJava
+> Task :services:news:shatteredNews:classes
+> Task :services:updates:githubUpdates:jar
+> Task :services:news:shatteredNews:jar
+> Task :core:compileKotlin
+
+> Task :core:compileJava
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :core:classes
+> Task :core:jar
+> Task :core:inspectClassesForKotlinIC
+
+> Task :desktop:compileJava
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :desktop:classes
+
+> Task :desktop:debug
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ Você está na vila. A entrada da masmorra fica no alto do mapa, à direita.
+AUTOTESTE JOGADOR inicio SUMMONER limite 100 min, runa: não tem
+[GAME] ++ Poder novo liberado: Invocar Aliado. Toque em sino dos pactos para usar.
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] @@ Emblema desbloqueado: Aventureiro Novato (Alcance o nível 6).
+[GAME] ++ Poder novo liberado: Onda de Impacto. Toque em sino dos pactos para usar.
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] @@ Emblema desbloqueado: Aventureiro Perito (Alcance o nível 12).
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] @@ Emblema desbloqueado: Aventureiro Especialista (Alcance o nível 18).
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Poder novo liberado: Pacto de Sangue. Toque em sino dos pactos para usar.
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+AUTOTESTE EVENTO andar 0 (null): subclasse NECROMANCER
+AUTOTESTE EVENTO andar 0 (null): começa no andar 50 no nível 23
+[GAME] @@ Você retorna para o andar 50 da masmorra.
+AUTOTESTE EVENTO andar 50 (9s): foi ao povoado Carn Dubh
+[GAME] @@ Você chegou a: Carn Dubh.
+AUTOTESTE JOGADOR andar=50 nome=9s nivel=23 vida=130 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=0
+AUTOTESTE EVENTO andar 0 (CarnDubh): aceitou missão de Brother Fergus (Você tem 0 de 1.)
+AUTOTESTE EVENTO andar 0 (CarnDubh): aceitou missão de Morag, the Gravedigger (Inimigos derrotados: 0 de 25.)
+AUTOTESTE EVENTO andar 0 (CarnDubh): voltou do povoado
+[GAME] @@ Você retorna para o andar 50 da masmorra.
+AUTOTESTE JOGADOR andar=0 nome=CarnDubh nivel=23 vida=130 turnos=34 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=0
+AUTOTESTE EVENTO andar 50 (9s): voltou para um andar já visitado
+AUTOTESTE EVENTO andar 50 (9s): usou o poder Invocar Aliado pela primeira vez
+AUTOTESTE EVENTO andar 50 (9s): usou o poder Erguer Mortos pela primeira vez
+AUTOTESTE EVENTO andar 50 (9s): usou o poder Dreno pela primeira vez
+[GAME] Você pegou: pergaminho de ODAL
+[GAME] Sua cópia pegou: semente de cardo-ligeiro.
+[GAME] ** Você percebeu algo.
+AUTOTESTE EVENTO andar 50 (9s): usou pergaminho da imagem espelhada contra Brigão
+[GAME] O pergaminho forma imagens espelhadas de você.
+[GAME] Você pegou: semente de cardo-ligeiro
+[GAME] Você bota a gota de orvalho em seu odre.
+[GAME] Você derrotou DM-100.
+[GAME] Você derrotou Brigão.
+AUTOTESTE EVENTO andar 50 (9s): usou o poder Onda de Impacto pela primeira vez
+[GAME] Sua cópia pegou: abacaxi.
+[GAME] Sua cópia pegou: pergaminho de NAUDIZ.
+[GAME] Uma armadilha de rebanho oculta ativa!
+[GAME] Sua cópia pegou: semente de ceguerva.
+[GAME] ** Você já tem servos demais.
+[GAME] ** O ladrão roubou ração de você!
+[GAME] Você derrotou ladrão louco.
+[GAME] Você pegou: ração
+AUTOTESTE EVENTO andar 50 (9s): trocou de lugar com um aliado na passagem (1ª vez)
+[GAME] ** Você percebeu algo.
+AUTOTESTE EVENTO andar 50 (9s): trocou de lugar com um aliado na passagem (2ª vez)
+[GAME] Sua cópia pegou: ouro.
+AUTOTESTE EVENTO andar 50 (9s): trocou de lugar com um aliado na passagem (3ª vez)
+[GAME] -- Guarda da prisão: "Venha cá!" 
+[GAME] @@ Emblema desbloqueado: Caçador de Monstros Novato (Derrote 10 inimigos em um jogo).
+[GAME] Sua cópia pegou: gota de orvalho.
+[GAME] ** Você está cegado!
+[GAME] ** Não há espaço ao seu lado.
+[GAME] Você derrotou DM-101.
+[GAME] Você pegou: ouro
+[GAME] Você pegou: poção da chama líquida
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 50 (9s): comeu ração
+[GAME] A comida estava deliciosa!
+[GAME] Sua cópia pegou: chave de cristal.
+[GAME] Sua cópia pegou: semente de ceguerva.
+[GAME] Sua cópia pegou: pergaminho de NAUDIZ.
+[GAME] Sua cópia pegou: abacaxi.
+[GAME] Sua cópia pegou: pergaminho de RAIDO.
+[GAME] Você bota a gota de orvalho em seu odre.
+[GAME] Você pegou: ouro
+[GAME] @@ Você desceu para o andar 51 da masmorra.
+[GAME] ** Este andar da masmorra parece incomumente largo.
+AUTOTESTE JOGADOR andar=50 nome=9s nivel=23 vida=130 turnos=289 mortos=14 dado=868 tomado=22 mortes=0 itens=4 ouro=190 seg=10
+[GAME] Sua cópia pegou: poção azul.
+[GAME] @@ Emblema desbloqueado: Caçador de Tesouros Novato (Colete 250 de ouro em um jogo).
+[GAME] Você pegou: ouro
+AUTOTESTE EVENTO andar 51 (9z1): jogou poção da chama líquida em guarda da prisão
+[GAME] ** Você percebeu algo.
+[GAME] Sua cópia pegou: chave de ferro.
+[GAME] Você pegou: ração
+[GAME] ** Você percebeu algo.
+[GAME] Sua cópia pegou: poção azul.
+[GAME] Sua cópia pegou: pergaminho de RAIDO.
+[GAME] Você pegou: pedra do sono profundo
+[GAME] Sua cópia pegou: abacaxi.
+[GAME] Sua cópia pegou: pergaminho de NAUDIZ.
+[GAME] Sua cópia pegou: semente de ceguerva.
+[GAME] Sua cópia pegou: chave de cristal.
+[GAME] Sua cópia pegou: chave de cristal.
+[GAME] Você derrotou ladrão louco.
+[GAME] ** Você já tem servos demais.
+[GAME] ** Sua cópia ainda está viva. Você pode invocar de novo quando ela cair.
+[GAME] Sua cópia pegou: 205x ouro.
+[GAME] Você derrotou Mestre.
+[GAME] ++ Carcereiro das Correntes deixou um item bom!
+[GAME] Você derrotou Carcereiro das Correntes.
+[GAME] Você pegou: varinha do vazio
+[GAME] ** Você percebeu algo.
+[GAME] Sua cópia pegou: chave dourada.
+[GAME] Sua cópia pegou: chave de cristal.
+[GAME] Você pegou: ouro
+[GAME] Você pegou: ouro
+[GAME] ** Você está cegado!
+[GAME] Você ouve algo morrer a distância.
+[GAME] ** O ladrão roubou ração de você!
+[GAME] Você derrotou ladrão louco.
+[GAME] Você pegou: ração
+[GAME] ** Você está cegado!
+[GAME] Você derrotou Mestre.
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] Sua cópia pegou: chave de cristal.
+[GAME] Sua cópia pegou: 205x ouro.
+[GAME] Sua cópia pegou: 2x chave de cristal.
+[GAME] Sua cópia pegou: chave dourada.
+[GAME] ** Você já tem servos demais.
+[GAME] Sua cópia pegou: chave de cristal.
+[GAME] Sua cópia pegou: semente de ceguerva.
+[GAME] Sua cópia pegou: pergaminho de NAUDIZ.
+[GAME] Sua cópia pegou: abacaxi.
+[GAME] Sua cópia pegou: pergaminho de RAIDO.
+[GAME] Você derrotou Brigão.
+[GAME] Sua cópia pegou: poção azul.
+[GAME] Sua cópia pegou: chave de ferro.
+[GAME] Sua cópia pegou: varinha da geada.
+[GAME] Sua cópia pegou: ouro.
+[GAME] Sua cópia pegou: abacaxi.
+[GAME] ** Sua cópia ainda está viva. Você pode invocar de novo quando ela cair.
+[GAME] Você derrotou DM-100.
+[GAME] Você bota a gota de orvalho em seu odre.
+[GAME] Sua cópia destrancou uma porta.
+[GAME] Você bota a gota de orvalho em seu odre.
+[GAME] Sua cópia pegou: 231x ouro.
+[GAME] Sua cópia destrancou uma porta.
+[GAME] Sua cópia pegou: poção verde.
+[GAME] Sua cópia destrancou uma porta.
+[GAME] Sua cópia pegou: pergaminho de KAUNAN.
+[GAME] Sua cópia destrancou uma porta.
+[GAME] Sua cópia pegou: pergaminho de NAUDIZ.
+[GAME] Você pegou: pergaminho da imagem espelhada
+[GAME] Sua cópia pegou: chave de ferro.
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 51 (9z1): comeu ração
+[GAME] A comida estava deliciosa!
+[GAME] Sua cópia pegou: semente de cardo-ligeiro.
+[GAME] Sua cópia destrancou uma porta.
+[GAME] Sua cópia pegou: chicote.
+[GAME] Sua cópia pegou: armadura de malha.
+[GAME] Você bota a gota de orvalho em seu odre.
+[GAME] Você bota a gota de orvalho em seu odre.
+[GAME] -- Guarda da prisão: "Venha cá!" 
+[GAME] ** Você foi aleijado!
+[GAME] ** Sua cópia ainda está viva. Você pode invocar de novo quando ela cair.
+[GAME] ** Você já tem servos demais.
+[GAME] @@ Você desceu para o andar 52 da masmorra.
+AUTOTESTE JOGADOR andar=51 nome=9z1 nivel=23 vida=130 turnos=367 mortos=17 dado=1162 tomado=5 mortes=0 itens=5 ouro=700 seg=10
+AUTOTESTE EVENTO andar 52 (10): foi ao povoado Carn Dubh
+[GAME] @@ Você chegou a: Carn Dubh.
+AUTOTESTE JOGADOR andar=52 nome=10 nivel=23 vida=130 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=700 seg=0
+[GAME] ++ Você recebeu: pergaminho do Aprimoramento
+AUTOTESTE EVENTO andar 0 (CarnDubh): CUMPRIU missão de Morag, the Gravedigger
+AUTOTESTE EVENTO andar 0 (CarnDubh): melhorou cajado do míssil mágico para +8
+AUTOTESTE EVENTO andar 0 (CarnDubh): voltou do povoado
+[GAME] @@ Você retorna para o andar 52 da masmorra.
+AUTOTESTE JOGADOR andar=0 nome=CarnDubh nivel=23 vida=130 turnos=19 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=700 seg=0
+AUTOTESTE EVENTO andar 52 (10): voltou para um andar já visitado
+[GAME] Sua cópia pegou: 25x ouro.
+[GAME] Sua cópia pegou: 25x ouro.
+[GAME] Sua cópia pegou: 25x ouro.
+[GAME] Sua cópia pegou: 25x ouro.
+[GAME] Sua cópia pegou: 25x ouro.
+[GAME] Sua cópia pegou: 25x ouro.
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+AUTOTESTE EVENTO andar 52 (10): usou pergaminho da imagem espelhada contra necromante
+[GAME] O pergaminho forma imagens espelhadas de você.
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] ** Você já tem servos demais.
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] @@ Emblema desbloqueado: Aventureiro Mestre (Alcance o nível 24).
+[GAME] Sua cópia pegou: 25x ouro.
+[GAME] Sua cópia pegou: poção da cura.
+[GAME] ** Sua cópia ainda está viva. Você pode invocar de novo quando ela cair.
+[GAME] Sua cópia pegou: 25x ouro.
+[GAME] Você pegou: ouro
+[GAME] Sua cópia pegou: 25x ouro.
+[GAME] Você ouve algo morrer a distância.
+[GAME] Sua cópia pegou: 25x ouro.
+[GAME] -- Guarda da prisão: "Venha cá!" 
+[GAME] ** Você foi aleijado!
+[GAME] Sua cópia pegou: 25x ouro.
+[GAME] Você derrotou guarda da prisão.
+[GAME] Sua cópia pegou: 25x ouro.
+[GAME] Sua cópia pegou: armadura de escamas.
+[GAME] Sua cópia pegou: 25x ouro.
+AUTOTESTE EVENTO andar 52 (10): ABRIU porta trancada
+[GAME] -- A porta se fecha atrás de você! Mímico Sombrio!
+[GAME] ** O Mímico Sombrio se esconde entre os baús das celas. Repare qual baú solta vapor e toque nele.
+[GAME] ** Ele se esconde mais rápido e as moedas agora espalham!
+[GAME] ** Você já tem servos demais.
+[GAME] ** Os baús falsos estão ganhando vida!
+[GAME] ++ O chefe caiu! Um portal para Caer Rhew se abriu, e a Região 3 está liberada no mapa.
+[GAME] ++ O chefe deixou um item raro!
+[GAME] ++ Mímico Sombrio foi derrotado!
+[GAME] Você pegou: fragmentos
+[GAME] Sua cópia pegou: anel de ônix.
+[GAME] Sua cópia pegou: 25x ouro.
+[GAME] ++ Sua cópia te entregou 16 itens.
+[GAME] Sua cópia pegou: anel do tiro certeiro.
+[GAME] Sua cópia pegou: runa de afiar.
+[GAME] Sua cópia pegou: máscara do Tengu.
+[GAME] Sua cópia pegou: armadura da tempestade.
+[GAME] Sua cópia pegou: 25x ouro.
+[GAME] @@ Emblema desbloqueado: Aprimorador Novato (Adquira um item de nível 3 ou superior).
+[GAME] ++ Sua cópia te entregou 4 itens.
+AUTOTESTE EVENTO andar 52 (10): colocou anel do tiro certeiro
+[GAME] Sua cópia pegou: anel da evasão.
+[GAME] Sua cópia pegou: 25x ouro.
+[GAME] Sua cópia pegou: 2x tomahawk.
+[GAME] ++ Sua cópia te entregou 2 itens.
+[GAME] Sua cópia pegou: 25x ouro.
+AUTOTESTE EVENTO andar 52 (10): colocou anel da evasão
+[GAME] Sua cópia pegou: 25x ouro.
+[GAME] @@ Emblema desbloqueado: Caçador de Tesouros Perito (Colete 1000 de ouro em um jogo).
+[GAME] Você pegou: ouro
+[GAME] Sua cópia pegou: 25x ouro.
+[GAME] Você pegou: ouro
+[GAME] Sua cópia pegou: 25x ouro.
+[GAME] Você pegou: ouro
+[GAME] @@ Você desceu para o andar 53 da masmorra.
+[GAME] ** Este andar da masmorra parece incomumente largo.
+AUTOTESTE JOGADOR andar=52 nome=10 nivel=24 vida=135 turnos=175 mortos=9 dado=1407 tomado=1 mortes=0 itens=30 ouro=1637 seg=5
+AUTOTESTE EVENTO andar 53 (11): leu Mapeamento
+[GAME] Você agora sabe o formato deste andar.
+AUTOTESTE EVENTO andar 53 (11): foi ao povoado Caer Rhew
+[GAME] @@ Você chegou a: Caer Rhew.
+AUTOTESTE JOGADOR andar=53 nome=11 nivel=24 vida=135 turnos=1 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1637 seg=0
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 0 (CaerRhew): comeu ração
+[GAME] A comida estava deliciosa!
+AUTOTESTE EVENTO andar 0 (CaerRhew): aceitou missão de Eithne, the Smith (Você tem 8 de 15.)
+AUTOTESTE EVENTO andar 0 (CaerRhew): aceitou missão de Saoirse, the Healer (Você tem 3 de 3.)
+[GAME] ++ Você recebeu: poção da cura
+[GAME] ++ Você recebeu: poção da cura
+AUTOTESTE EVENTO andar 0 (CaerRhew): comprou pergaminho do Aprimoramento por 300
+AUTOTESTE EVENTO andar 0 (CaerRhew): comprou elixir de poder por 450
+AUTOTESTE EVENTO andar 0 (CaerRhew): comprou fragmentos por 175
+AUTOTESTE EVENTO andar 0 (CaerRhew): melhorou armadura de couro para +8
+AUTOTESTE EVENTO andar 0 (CaerRhew): aceitou missão de Lorcan, the Hunter (Inimigos derrotados: 0 de 40.)
+AUTOTESTE EVENTO andar 0 (CaerRhew): PULOU O ANDAR (parado no mesmo lugar, alvo 245): vai para o próximo
+AUTOTESTE MAPA andar 0 (30x24) herói em 351
+AUTOTESTE ##############################
+AUTOTESTE #............................#
+AUTOTESTE #.<..........................#
+AUTOTESTE #............................#
+AUTOTESTE #............................#
+AUTOTESTE #.########...................#
+AUTOTESTE #.#.....##...................#
+AUTOTESTE #.#......#...................#
+AUTOTESTE #.#......#...................#
+AUTOTESTE #.#......#...................#
+AUTOTESTE #.#......#..........########.#
+AUTOTESTE #.########....#.....#@#...##.#
+AUTOTESTE #..........................#.#
+AUTOTESTE #...................#......#.#
+AUTOTESTE #...................#......#.#
+AUTOTESTE #.#######...........########.#
+AUTOTESTE #.#.....#....................#
+AUTOTESTE #.#.....#..........########..#
+AUTOTESTE #.#.....#..........#......#..#
+AUTOTESTE #.#.....#..........#......#..#
+AUTOTESTE #.#.....#..........#......#..#
+AUTOTESTE #.#######..........########>.#
+AUTOTESTE #............................#
+AUTOTESTE ##############################
+[GAME] @@ Você retorna para o andar 54 da masmorra.
+AUTOTESTE JOGADOR andar=0 nome=CaerRhew nivel=24 vida=135 turnos=118 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=712 seg=4
+AUTOTESTE EVENTO andar 54 (12): foi ao povoado Caer Rhew
+[GAME] @@ Você chegou a: Caer Rhew.
+AUTOTESTE JOGADOR andar=54 nome=12 nivel=24 vida=135 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=712 seg=0
+AUTOTESTE EVENTO andar 0 (CaerRhew): PULOU O ANDAR (parado no mesmo lugar, alvo 245): vai para o próximo
+AUTOTESTE MAPA andar 0 (30x24) herói em 681
+AUTOTESTE ##############################
+AUTOTESTE #............................#
+AUTOTESTE #.<..........................#
+AUTOTESTE #............................#
+AUTOTESTE #............................#
+AUTOTESTE #.########...................#
+AUTOTESTE #.#.....##...................#
+AUTOTESTE #.#......#...................#
+AUTOTESTE #.#......#...................#
+AUTOTESTE #.#......#...................#
+AUTOTESTE #.#......#..........########.#
+AUTOTESTE #.########....#.....#.#...##.#
+AUTOTESTE #..........................#.#
+AUTOTESTE #...................#......#.#
+AUTOTESTE #...................#......#.#
+AUTOTESTE #.#######...........########.#
+AUTOTESTE #.#.....#....................#
+AUTOTESTE #.#.....#..........########..#
+AUTOTESTE #.#.....#..........#......#..#
+AUTOTESTE #.#.....#..........#......#..#
+AUTOTESTE #.#.....#..........#......#..#
+AUTOTESTE #.#######..........########>.#
+AUTOTESTE #....................@.......#
+AUTOTESTE ##############################
+[GAME] ++ Um mercador viajante está neste andar.
+[GAME] @@ Você retorna para o andar 55 da masmorra.
+AUTOTESTE JOGADOR andar=0 nome=CaerRhew nivel=24 vida=135 turnos=69 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=712 seg=2
+AUTOTESTE EVENTO andar 55 (13): foi ao povoado Caer Rhew
+[GAME] @@ Você chegou a: Caer Rhew.
+AUTOTESTE JOGADOR andar=55 nome=13 nivel=24 vida=135 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=712 seg=0
+AUTOTESTE EVENTO andar 0 (CaerRhew): PULOU O ANDAR (parado no mesmo lugar, alvo 245): vai para o próximo
+AUTOTESTE MAPA andar 0 (30x24) herói em 681
+AUTOTESTE ##############################
+AUTOTESTE #............................#
+AUTOTESTE #.<..........................#
+AUTOTESTE #............................#
+AUTOTESTE #............................#
+AUTOTESTE #.########...................#
+AUTOTESTE #.#.....##...................#
+AUTOTESTE #.#......#...................#
+AUTOTESTE #.#......#...................#
+AUTOTESTE #.#......#...................#
+AUTOTESTE #.#......#..........########.#
+AUTOTESTE #.########....#.....#.#...##.#
+AUTOTESTE #..........................#.#
+AUTOTESTE #...................#......#.#
+AUTOTESTE #...................#......#.#
+AUTOTESTE #.#######...........########.#
+AUTOTESTE #.#.....#....................#
+AUTOTESTE #.#.....#..........########..#
+AUTOTESTE #.#.....#..........#......#..#
+AUTOTESTE #.#.....#..........#......#..#
+AUTOTESTE #.#.....#..........#......#..#
+AUTOTESTE #.#######..........########>.#
+AUTOTESTE #....................@.......#
+AUTOTESTE ##############################
+[GAME] @@ Você retorna para o andar 56 da masmorra.
+AUTOTESTE JOGADOR andar=0 nome=CaerRhew nivel=24 vida=135 turnos=69 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=712 seg=2
+AUTOTESTE EVENTO andar 56 (14): foi ao povoado Caer Rhew
+[GAME] @@ Você chegou a: Caer Rhew.
+AUTOTESTE JOGADOR andar=56 nome=14 nivel=24 vida=135 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=712 seg=0
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 0 (CaerRhew): comeu ração
+[GAME] A comida estava deliciosa!
+AUTOTESTE EVENTO andar 0 (CaerRhew): PULOU O ANDAR (parado no mesmo lugar, alvo 245): vai para o próximo
+AUTOTESTE MAPA andar 0 (30x24) herói em 681
+AUTOTESTE ##############################
+AUTOTESTE #............................#
+AUTOTESTE #.<..........................#
+AUTOTESTE #............................#
+AUTOTESTE #............................#
+AUTOTESTE #.########...................#
+AUTOTESTE #.#.....##...................#
+AUTOTESTE #.#......#...................#
+AUTOTESTE #.#......#...................#
+AUTOTESTE #.#......#...................#
+AUTOTESTE #.#......#..........########.#
+AUTOTESTE #.########....#.....#.#...##.#
+AUTOTESTE #..........................#.#
+AUTOTESTE #...................#......#.#
+AUTOTESTE #...................#......#.#
+AUTOTESTE #.#######...........########.#
+AUTOTESTE #.#.....#....................#
+AUTOTESTE #.#.....#..........########..#
+AUTOTESTE #.#.....#..........#......#..#
+AUTOTESTE #.#.....#..........#......#..#
+AUTOTESTE #.#.....#..........#......#..#
+AUTOTESTE #.#######..........########>.#
+AUTOTESTE #....................@.......#
+AUTOTESTE ##############################
+[GAME] @@ Você retorna para o andar 57 da masmorra.
+AUTOTESTE JOGADOR andar=0 nome=CaerRhew nivel=24 vida=135 turnos=72 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=712 seg=3
+AUTOTESTE EVENTO andar 57 (14a): jogou poção gélida em DM-200
+[GAME] Sua cópia bebeu: poção da cura.
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+AUTOTESTE EVENTO andar 57 (14a): foi ao povoado Caer Rhew
+[GAME] @@ Você chegou a: Caer Rhew.
+AUTOTESTE JOGADOR andar=57 nome=14a nivel=25 vida=140 turnos=36 mortos=5 dado=594 tomado=0 mortes=0 itens=0 ouro=712 seg=1
+AUTOTESTE EVENTO andar 0 (CaerRhew): comprou ração por 150
+AUTOTESTE EVENTO andar 0 (CaerRhew): PULOU O ANDAR (parado no mesmo lugar, alvo 245): vai para o próximo
+AUTOTESTE MAPA andar 0 (30x24) herói em 562
+AUTOTESTE ##############################
+AUTOTESTE #............................#
+AUTOTESTE #.<..........................#
+AUTOTESTE #............................#
+AUTOTESTE #............................#
+AUTOTESTE #.########...................#
+AUTOTESTE #.#.....##...................#
+AUTOTESTE #.#......#...................#
+AUTOTESTE #.#......#...................#
+AUTOTESTE #.#......#...................#
+AUTOTESTE #.#......#..........########.#
+AUTOTESTE #.########....#.....#.#...##.#
+AUTOTESTE #..........................#.#
+AUTOTESTE #...................#......#.#
+AUTOTESTE #...................#......#.#
+AUTOTESTE #.#######...........########.#
+AUTOTESTE #.#.....#....................#
+AUTOTESTE #.#.....#..........###.####..#
+AUTOTESTE #.#.....#..........#..@...#..#
+AUTOTESTE #.#.....#..........#......#..#
+AUTOTESTE #.#.....#..........#......#..#
+AUTOTESTE #.#######..........########>.#
+AUTOTESTE #............................#
+AUTOTESTE ##############################
+[GAME] @@ Você retorna para o andar 58 da masmorra.
+AUTOTESTE JOGADOR andar=0 nome=CaerRhew nivel=25 vida=140 turnos=52 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=562 seg=2
+AUTOTESTE EVENTO andar 58 (14b): foi ao povoado Caer Rhew
+[GAME] @@ Você chegou a: Caer Rhew.
+AUTOTESTE JOGADOR andar=58 nome=14b nivel=25 vida=140 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=562 seg=0
+AUTOTESTE EVENTO andar 0 (CaerRhew): PULOU O ANDAR (parado no mesmo lugar, alvo 245): vai para o próximo
+AUTOTESTE MAPA andar 0 (30x24) herói em 562
+AUTOTESTE ##############################
+AUTOTESTE #............................#
+AUTOTESTE #.<..........................#
+AUTOTESTE #............................#
+AUTOTESTE #............................#
+AUTOTESTE #.########...................#
+AUTOTESTE #.#.....##...................#
+AUTOTESTE #.#......#...................#
+AUTOTESTE #.#......#...................#
+AUTOTESTE #.#......#...................#
+AUTOTESTE #.#......#..........########.#
+AUTOTESTE #.########....#.....#.#...##.#
+AUTOTESTE #..........................#.#
+AUTOTESTE #...................#......#.#
+AUTOTESTE #...................#......#.#
+AUTOTESTE #.#######...........########.#
+AUTOTESTE #.#.....#....................#
+AUTOTESTE #.#.....#..........###.####..#
+AUTOTESTE #.#.....#..........#..@...#..#
+AUTOTESTE #.#.....#..........#......#..#
+AUTOTESTE #.#.....#..........#......#..#
+AUTOTESTE #.#######..........########>.#
+AUTOTESTE #............................#
+AUTOTESTE ##############################
+[GAME] @@ Você retorna para o andar 59 da masmorra.
+[GAME] ** Você ouve água respingando ao seu redor.
+AUTOTESTE JOGADOR andar=0 nome=CaerRhew nivel=25 vida=140 turnos=52 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=562 seg=2
+AUTOTESTE EVENTO andar 59 (14c): foi ao povoado Caer Rhew
+[GAME] @@ Você chegou a: Caer Rhew.
+AUTOTESTE JOGADOR andar=59 nome=14c nivel=25 vida=140 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=562 seg=0
+AUTOTESTE EVENTO andar 0 (CaerRhew): PULOU O ANDAR (parado no mesmo lugar, alvo 245): vai para o próximo
+AUTOTESTE MAPA andar 0 (30x24) herói em 562
+AUTOTESTE ##############################
+AUTOTESTE #............................#
+AUTOTESTE #.<..........................#
+AUTOTESTE #............................#
+AUTOTESTE #............................#
+AUTOTESTE #.########...................#
+AUTOTESTE #.#.....##...................#
+AUTOTESTE #.#......#...................#
+AUTOTESTE #.#......#...................#
+AUTOTESTE #.#......#...................#
+AUTOTESTE #.#......#..........########.#
+AUTOTESTE #.########....#.....#.#...##.#
+AUTOTESTE #..........................#.#
+AUTOTESTE #...................#......#.#
+AUTOTESTE #...................#......#.#
+AUTOTESTE #.#######...........########.#
+AUTOTESTE #.#.....#....................#
+AUTOTESTE #.#.....#..........###.####..#
+AUTOTESTE #.#.....#..........#..@...#..#
+AUTOTESTE #.#.....#..........#......#..#
+AUTOTESTE #.#.....#..........#......#..#
+AUTOTESTE #.#######..........########>.#
+AUTOTESTE #............................#
+AUTOTESTE ##############################
+[GAME] @@ Você retorna para o andar 60 da masmorra.
+AUTOTESTE JOGADOR andar=0 nome=CaerRhew nivel=25 vida=140 turnos=52 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=562 seg=2
+AUTOTESTE EVENTO andar 60 (14d): foi ao povoado Caer Rhew
+[GAME] @@ Você chegou a: Caer Rhew.
+AUTOTESTE JOGADOR andar=60 nome=14d nivel=25 vida=140 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=562 seg=0
+AUTOTESTE EVENTO andar 0 (CaerRhew): PULOU O ANDAR (parado no mesmo lugar, alvo 245): vai para o próximo
+AUTOTESTE MAPA andar 0 (30x24) herói em 562
+AUTOTESTE ##############################
+AUTOTESTE #............................#
+AUTOTESTE #.<..........................#
+AUTOTESTE #............................#
+AUTOTESTE #............................#
+AUTOTESTE #.########...................#
+AUTOTESTE #.#.....##...................#
+AUTOTESTE #.#......#...................#
+AUTOTESTE #.#......#...................#
+AUTOTESTE #.#......#...................#
+AUTOTESTE #.#......#..........########.#
+AUTOTESTE #.########....#.....#.#...##.#
+AUTOTESTE #..........................#.#
+AUTOTESTE #...................#......#.#
+AUTOTESTE #...................#......#.#
+AUTOTESTE #.#######...........########.#
+AUTOTESTE #.#.....#....................#
+AUTOTESTE #.#.....#..........###.####..#
+AUTOTESTE #.#.....#..........#..@...#..#
+AUTOTESTE #.#.....#..........#......#..#
+AUTOTESTE #.#.....#..........#......#..#
+AUTOTESTE #.#######..........########>.#
+AUTOTESTE #............................#
+AUTOTESTE ##############################
+[GAME] @@ Você retorna para o andar 61 da masmorra.
+AUTOTESTE JOGADOR andar=0 nome=CaerRhew nivel=25 vida=140 turnos=52 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=562 seg=2
+[GAME] Sua cópia pegou: poção da chama líquida.
+[GAME] Sua cópia pegou: 199x ouro.
+[GAME] ++ Sua cópia te entregou 1 item.
+[GAME] Sua cópia pegou: poção dourada.
+AUTOTESTE EVENTO andar 61 (14e): jogou poção da chama líquida em Gnoll Bruto
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 61 (14e): comeu ração
+[GAME] A comida estava deliciosa!
+[GAME] @@ Emblema desbloqueado: Caçador de Monstros Perito (Derrote 50 inimigos em um jogo).
+[GAME] Você derrotou Quebra-Rochas.
+[GAME] Você pegou: pedra do medo
+[GAME] Você derrotou Morcego Vampiro.
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você derrotou Morcego Vampiro.
+[GAME] ** Você não consegue se mover!
+[GAME] Você bota a gota de orvalho em seu odre.
+[GAME] Você bota a gota de orvalho em seu odre.
+[GAME] -- EI, ESCUTA!
+[GAME] -- AI, NÃO ME BALANÇA TÃO FORTE!
+[GAME] ** Você não consegue se mover!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] -- A GENTE PODE DESCANSAR!?
+[GAME] -- OOH, ESTAMOS LUTANDO COM ALGO!?
+[GAME] -- Lembre-se, o excesso de confiança é um assassino lento e insidioso.
+[GAME] Você derrotou Homem-Morcego.
+[GAME] Sua cópia pegou: chave de cristal.
+[GAME] Você bota a gota de orvalho em seu odre.
+[GAME] Sua cópia pegou: 258x ouro.
+[GAME] Sua cópia pegou: caneta arcana.
+[GAME] Sua cópia pegou: pergaminho de YNGVI.
+[GAME] Sua cópia pegou: pergaminho de LAGUZ.
+[GAME] @@ Você desceu para o andar 62 da masmorra.
+AUTOTESTE JOGADOR andar=61 nome=14e nivel=26 vida=145 turnos=280 mortos=13 dado=1518 tomado=140 mortes=0 itens=2 ouro=761 seg=11
+[GAME] ** Você escorregou no gelo!
+[GAME] Você derrotou aranha da caverna.
+AUTOTESTE EVENTO andar 62 (14f): ABRIU porta trancada
+[GAME] -- A porta se fecha atrás de você! Rei de Diamante!
+[GAME] ** Fique atrás de um cristal: quando o Rei investir e bater nele, a armadura racha. Cada cristal quebrado nasce de novo do outro lado do salão.
+[GAME] Você derrotou Pilar de cristal.
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** Você foi paralisado!
+[GAME] Você derrotou Pilar de cristal.
+[GAME] ** Você já tem servos demais.
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** Você foi paralisado!
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 62 (14f): comeu ração
+[GAME] A comida estava deliciosa!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 62 (14f): MORREU (nível 26, perto de Rei de Diamante, fazendo luta com Rei de Diamante, DiamondKing Servant PactCopy Servant Log PactGear Aim Evasion chão:1)
+[GAME] ** O Rei de Diamante vai investir!
+AUTOTESTE EVENTO andar 62 (14f): bebeu Poção de Cura com 36/145 contra Rei de Diamante
+[GAME] ++ Suas feridas começam a fechar.
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** Você foi paralisado!
+[GAME] ** O Rei de Diamante investe mais rápido!
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** Você foi paralisado!
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** Você foi paralisado!
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** Você foi paralisado!
+AUTOTESTE EVENTO andar 62 (14f): bebeu Poção de Cura com 25/145 contra Rei de Diamante
+[GAME] ++ Suas feridas começam a fechar.
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** Você foi paralisado!
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** Você foi paralisado!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 62 (14f): MORREU (nível 26, perto de Rei de Diamante, fazendo luta com Rei de Diamante, DiamondKing Servant PactCopy Servant Log PactGear Aim Evasion Healing ParalysisResist chão:1)
+AUTOTESTE EVENTO andar 62 (14f): bebeu Poção de Cura com 36/145 contra Rei de Diamante
+[GAME] ++ Suas feridas começam a fechar.
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** O Rei não para mais quando erra a investida!
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** Você foi paralisado!
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** Você foi paralisado!
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** Você foi paralisado!
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** Você foi paralisado!
+AUTOTESTE EVENTO andar 62 (14f): bebeu Poção de Cura com 22/145 contra Rei de Diamante
+[GAME] ++ Suas feridas começam a fechar.
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** Sua cópia ainda está viva. Você pode invocar de novo quando ela cair.
+[GAME] ** Você já tem servos demais.
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ O chefe deixou um item raro!
+[GAME] ++ Rei de Diamante foi derrotado! A escada para baixo apareceu.
+[GAME] Sua cópia pegou: chave de cristal.
+[GAME] Sua cópia pegou: caneta arcana.
+[GAME] Sua cópia pegou: pergaminho de YNGVI.
+[GAME] Sua cópia pegou: pergaminho de LAGUZ.
+[GAME] Sua cópia pegou: 258x ouro.
+[GAME] Você derrotou Pilar de cristal.
+[GAME] Sua cópia pegou: 7x fragmentos.
+[GAME] Sua cópia pegou: armadura de malha.
+[GAME] Sua cópia pegou: armadura vampírica.
+[GAME] @@ Você desceu para o andar 63 da masmorra.
+[GAME] ** O cheiro de vegetação está bem forte no ar.
+AUTOTESTE JOGADOR andar=62 nome=14f nivel=27 vida=150 turnos=139 mortos=11 dado=1399 tomado=658 mortes=2 itens=0 ouro=761 seg=6
+[GAME] Uma armadilha de guardião oculta ativa!
+[GAME] ** A armadilha emitiu um som perfurante que ecoa pela Masmorra!
+[GAME] ** Não há espaço para invocar.
+[GAME] ** Não há espaço ao seu lado.
+[GAME] -- ESSE FOI CERTEIRO!
+[GAME] ** Não há espaço ao seu lado.
+[GAME] ** Não há espaço para invocar.
+[GAME] Você derrotou aranha da caverna.
+[GAME] Você derrotou Vampiro.
+[GAME] ** Não há espaço para invocar.
+[GAME] ** Não há espaço ao seu lado.
+[GAME] @@ Emblema desbloqueado: Duelista Desbloqueada! (Desbloqueie a Duelista equipando uma arma de tier 2 ou maior sem penalidade de força).
+[GAME] Você pegou: lâmina rúnica
+[GAME] Você pegou: poção da cura
+[GAME] ** Você foi envenenado!
+[GAME] ** Você percebeu algo.
+[GAME] Você pegou: ouro
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] -- OOH, ESTAMOS LUTANDO COM ALGO!?
+[GAME] ** Não há espaço ao seu lado.
+[GAME] Você derrotou Homem-Morcego.
+[GAME] Sua cópia pegou: armadura vampírica.
+[GAME] Sua cópia pegou: armadura de malha.
+[GAME] Sua cópia pegou: 7x fragmentos.
+[GAME] Sua cópia pegou: pergaminho de LAGUZ.
+[GAME] Sua cópia pegou: pergaminho de YNGVI.
+[GAME] Sua cópia pegou: caneta arcana.
+[GAME] Sua cópia pegou: chave de cristal.
+[GAME] Você derrotou Morcego Vampiro.
+[GAME] Você bota a gota de orvalho em seu odre.
+[GAME] Você pegou: semente de vinha-tempestuosa
+[GAME] Você bota a gota de orvalho em seu odre.
+[GAME] Você bota a gota de orvalho em seu odre.
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 63 (14g): comeu abacaxi
+[GAME] A comida estava deliciosa!
+[GAME] Você bota a gota de orvalho em seu odre.
+[GAME] Sua cópia pegou: caneta arcana.
+[GAME] Sua cópia pegou: pergaminho de YNGVI.
+[GAME] Você pegou: varinha de terra viva
+[GAME] Sua cópia pegou: pergaminho de LAGUZ.
+[GAME] Sua cópia pegou: 7x fragmentos.
+[GAME] Sua cópia pegou: armadura de malha.
+[GAME] Sua cópia pegou: armadura vampírica.
+[GAME] Sua cópia pegou: 323x ouro.
+[GAME] Você pegou: poção gélida
+AUTOTESTE EVENTO andar 63 (14g): jogou poção gélida em Gnoll Bruto
+[GAME] ** Poção da cura congelou!
+[GAME] O frasco se despedaçou, e o líquido respinga inofensivamente.
+[GAME] Sua cópia pegou: poção da cura.
+[GAME] Você pegou: ouro
+[GAME] Sua cópia pegou: armadura vampírica.
+[GAME] Sua cópia pegou: armadura de malha.
+[GAME] Sua cópia pegou: 7x fragmentos.
+[GAME] Sua cópia pegou: pergaminho de LAGUZ.
+[GAME] Sua cópia pegou: pergaminho de YNGVI.
+[GAME] Sua cópia pegou: caneta arcana.
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] ** Você já tem servos demais.
+[GAME] Você derrotou Homem-Morcego.
+[GAME] Você pegou: poção da cura
+[GAME] Você pegou: pergaminho da imagem espelhada
+[GAME] Você pegou: abacaxi
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 63 (14g): comeu abacaxi
+[GAME] A comida estava deliciosa!
+AUTOTESTE EVENTO andar 63 (14g): PULOU O ANDAR (parado no mesmo lugar, alvo 510): vai para o próximo
+AUTOTESTE MAPA andar 63 (42x42) herói em 873
+AUTOTESTE ##########################################
+AUTOTESTE ##########################################
+AUTOTESTE ############...#....??####################
+AUTOTESTE ########...#.#.#....??.###################
+AUTOTESTE #######....#...#...??..###################
+AUTOTESTE #######....#???#..??...###################
+AUTOTESTE #######....#####.......###################
+AUTOTESTE #######...######..??...###################
+AUTOTESTE #################.??...#.#################
+AUTOTESTE ###.....################.#################
+AUTOTESTE ##......###...##########.?????############
+AUTOTESTE ##......##....##########.?????############
+AUTOTESTE ##....>.##....##########.?????############
+AUTOTESTE ##......##....?..#######.?????############
+AUTOTESTE ###.....###...?..##..###.....?############
+AUTOTESTE ###..##########......#######.?############
+AUTOTESTE ###..##.####.##......#######.....#########
+AUTOTESTE ###..##.####.#####...#######.#############
+AUTOTESTE ###..##......######..#....##.###....######
+AUTOTESTE ###..##.#################....##......#####
+AUTOTESTE ###..#..######...###########.##..@...#####
+AUTOTESTE ###..##.######....##########.##...<..#####
+AUTOTESTE #######.######....##########.##......#####
+AUTOTESTE ####.....#####....##########.##.....######
+AUTOTESTE ######.#.#####....##########.#############
+AUTOTESTE ######...###################....#.......##
+AUTOTESTE ########........??##########.#.?#.......##
+AUTOTESTE ###########??.#.??##########...?#.......##
+AUTOTESTE ###########??...??###....###.???#...?...##
+AUTOTESTE ###########????.??##.......#.???#.......##
+AUTOTESTE ###########????...#..????.?#????#.......##
+AUTOTESTE ###########???????#..????..#????#.......##
+AUTOTESTE ####################......################
+AUTOTESTE ############..?...#......#################
+AUTOTESTE ############..?...########################
+AUTOTESTE ############..?...########################
+AUTOTESTE ############..?...########################
+AUTOTESTE ############..?...########################
+AUTOTESTE ############..?...########################
+AUTOTESTE ############..?...########################
+AUTOTESTE ##########################################
+AUTOTESTE ##########################################
+[GAME] @@ Você retorna para o andar 64 da masmorra.
+[GAME] ** Você consegue ouvir os inimigos se movendo na escuridão.
+AUTOTESTE JOGADOR andar=63 nome=14g nivel=27 vida=150 turnos=463 mortos=25 dado=2188 tomado=47 mortes=0 itens=8 ouro=1342 seg=15
+[GAME] Sua cópia pegou: ração de suprimento.
+[GAME] Sua cópia pegou: maçã verde.
+[GAME] ** Você se sente enfraquecido!
+AUTOTESTE EVENTO andar 64 (14h): usou pergaminho da imagem espelhada contra Gnoll Bruto
+[GAME] O pergaminho forma imagens espelhadas de você.
+[GAME] ** Sua cópia ainda está viva. Você pode invocar de novo quando ela cair.
+[GAME] ** Você já tem servos demais.
+[GAME] Sua cópia bebeu: poção da cura.
+[GAME] ** Você foi enfeitiçado!
+AUTOTESTE EVENTO andar 64 (14h): bebeu Poção de Cura com 34/150 contra gnoll xamã
+[GAME] ++ Suas feridas começam a fechar.
+[GAME] ** Você escorregou no gelo!
+[GAME] ** Você já tem servos demais.
+[GAME] Você pegou: boleadeiras
+[GAME] ** Sua cópia ainda está viva. Você pode invocar de novo quando ela cair.
+[GAME] Sua cópia pegou: poção âmbar.
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] @@ Emblema desbloqueado: Caçador de Monstros Especialista (Derrote 100 inimigos em um jogo).
+[GAME] Você derrotou Gnoll Bruto.
+[GAME] Sua cópia pegou: 201x ouro.
+[GAME] Você pegou: boleadeiras
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] ** Você foi paralisado!
+[GAME] Sua cópia pegou: varinha da proteção.
+[GAME] ** Você escorregou no gelo!
+[GAME] ** Você está com fome.
+[GAME] ** O teto está rachando! Afaste-se!
+AUTOTESTE EVENTO andar 64 (14h): comeu abacaxi
+[GAME] A comida estava deliciosa!
+[GAME] @@ Emblema desbloqueado: Caçador de Tesouros Especialista (Colete 2500 de ouro em um jogo).
+[GAME] Você pegou: ouro
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] Você derrotou Goblin.
+[GAME] Você bota a gota de orvalho em seu odre.
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] Sua cópia pegou: varinha da proteção.
+[GAME] Sua cópia pegou: poção âmbar.
+[GAME] Sua cópia pegou: maçã verde.
+[GAME] Sua cópia pegou: ração de suprimento.
+[GAME] Sua cópia pegou: caneta arcana.
+[GAME] Sua cópia pegou: pergaminho de YNGVI.
+[GAME] Sua cópia pegou: pergaminho de LAGUZ.
+[GAME] Sua cópia pegou: 7x fragmentos.
+[GAME] Sua cópia pegou: armadura de malha.
+[GAME] ** Você se sente frágil!
+[GAME] Sua cópia pegou: armadura vampírica.
+[GAME] ** Você já tem servos demais.
+[GAME] @@ Emblema desbloqueado: Ladino desbloqueado! (Desbloqueie o Ladino realizando 10 ataques surpresa em um jogo).
+[GAME] Você derrotou guardião de terra.
+[GAME] Você ouve algo morrer a distância.
+[GAME] Você pegou: boleadeiras
+[GAME] ** Você escorregou no gelo!
+[GAME] ** Poção de pureza congelou!
+[GAME] Você sente um frescor incomum no ar.
+[GAME] ** Sua cópia ainda está viva. Você pode invocar de novo quando ela cair.
+[GAME] ++ Sua cópia te entregou 10 itens.
+[GAME] Sua cópia pegou: boleadeiras.
+[GAME] Sua cópia pegou: chave de ferro.
+[GAME] Sua cópia pegou: poção da cura.
+[GAME] Você pegou: poção magenta
+AUTOTESTE EVENTO andar 64 (14h): bebeu poção da força
+[GAME] ++ Uma força revigorante percorre seu corpo.
+[GAME] @@ Emblema desbloqueado: Fisiculturista Especialista (Alcance 16 pontos de força base).
+[GAME] Sua cópia pegou: tocha.
+[GAME] Sua cópia pegou: boleadeiras.
+AUTOTESTE EVENTO andar 64 (14h): jogou poção de gás paralítico em Quebra-Rochas
+[GAME] ** Você foi paralisado!
+[GAME] Sua cópia bebeu: poção da cura.
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 64 (14h): comeu maçã verde
+[GAME] A comida estava deliciosa!
+[GAME] @@ Emblema desbloqueado: Novato Gourmet (Coma comida 10 vezes em um jogo).
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] Você derrotou Goblin.
+[GAME] ** Você já tem servos demais.
+[GAME] Sua cópia pegou: 335x ouro.
+[GAME] Sua cópia pegou: 2x boleadeiras.
+[GAME] Sua cópia pegou: tocha.
+[GAME] Sua cópia pegou: chave de ferro.
+[GAME] Sua cópia pegou: 560x ouro.
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 64 (14h): comeu ração de suprimento
+[GAME] A comida estava deliciosa!
+[GAME] ** Você já tem servos demais.
+[GAME] ** Você percebeu algo.
+[GAME] Sua cópia pegou: 255x ouro.
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você pegou: ouro
+[GAME] ++ Um mercador viajante está neste andar.
+[GAME] @@ Você desceu para o andar 65 da masmorra.
+AUTOTESTE JOGADOR andar=64 nome=14h nivel=28 vida=155 turnos=573 mortos=21 dado=2219 tomado=432 mortes=0 itens=22 ouro=2693 seg=17
+AUTOTESTE EVENTO andar 65 (14i): não conseguiu chegar à loja
+[GAME] ** Você foi paralisado!
+[GAME] ** Você foi paralisado!
+[GAME] ** Você já tem servos demais.
+[GAME] Sua cópia pegou: 228x ouro.
+[GAME] Você pegou: semente de folha-fantasma
+[GAME] Sua cópia pegou: abacaxi.
+[GAME] Uma armadilha de geada oculta ativa!
+[GAME] ** Você está com fome.
+[GAME] ** Poção da cura congelou!
+[GAME] O frasco se despedaçou, e o líquido respinga inofensivamente.
+[GAME] ** Você se sente frágil!
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Não há espaço ao seu lado.
+[GAME] Você pegou: ouro
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Não há espaço para invocar.
+[GAME] ** Não há espaço ao seu lado.
+[GAME] Você derrotou Goblin.
+[GAME] Você pegou: poção escarlate
+[GAME] Você pegou: ração
+AUTOTESTE EVENTO andar 65 (14i): comeu ração
+[GAME] A comida estava deliciosa!
+[GAME] Você pegou: salgado
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] Você derrotou gnoll xamã.
+AUTOTESTE EVENTO andar 65 (14i): usou poção da pressa contra Goblin
+[GAME] ** Você se sente enérgico!
+[GAME] Você derrotou Goblin.
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] Uma armadilha de tempestade oculta ativa!
+[GAME] ** Você foi paralisado!
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] ** Você foi paralisado!
+[GAME] ** Você foi paralisado!
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] ** Você percebeu algo.
+[GAME] Uma armadilha de combustão oculta ativa!
+[GAME] ** Você percebeu algo.
+[GAME] ** Você está pegando fogo!
+[GAME] ** Pergaminho da recarga queimou!
+[GAME] ** Você já tem servos demais.
+[GAME] Você pegou: ouro
+[GAME] ** O teto está rachando! Afaste-se!
+AUTOTESTE EVENTO andar 65 (14i): ABRIU porta trancada
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] Você pegou: maçã verde
+[GAME] Você pegou: ouro
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] ** Você já tem servos demais.
+[GAME] ** Você já tem servos demais.
+[GAME] ** Você está com fome.
+[GAME] ** O teto está rachando! Afaste-se!
+AUTOTESTE EVENTO andar 65 (14i): comeu salgado
+[GAME] A comida estava deliciosa!
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] Você bota a gota de orvalho em seu odre.
+[GAME] ** Você se sente enfraquecido!
+[GAME] Você pegou: ouro
+[GAME] Você pegou: ouro
+[GAME] Você pegou: ouro
+[GAME] Você pegou: ouro
+[GAME] Você pegou: ouro
+[GAME] Você pegou: ouro
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] ** Você foi paralisado!
+AUTOTESTE EVENTO andar 65 (14i): trocou de lugar com um aliado na passagem (50ª vez)
+[GAME] @@ Você desceu para o andar 66 da masmorra.
+AUTOTESTE JOGADOR andar=65 nome=14i nivel=28 vida=155 turnos=512 mortos=15 dado=1608 tomado=193 mortes=0 itens=5 ouro=3993 seg=15
+[GAME] ** Você já tem servos demais.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você já tem servos demais.
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] Você derrotou Goblin.
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] ** Você foi paralisado!
+[GAME] ** Você já tem servos demais.
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] ** Você foi paralisado!
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] ** Você foi paralisado!
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] Você ouve algo morrer a distância.
+[GAME] Você ouve algo morrer a distância.
+[GAME] Você ouve algo morrer a distância.
+[GAME] Você pegou: poção prateada
+[GAME] Você pegou: ração
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] Você pegou: ouro
+[GAME] Você pegou: poção de pureza
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 66 (14j): comeu maçã verde
+[GAME] A comida estava deliciosa!
+AUTOTESTE EVENTO andar 66 (14j): ABRIU porta trancada
+AUTOTESTE EVENTO andar 66 (14j): ABRIU porta trancada
+[GAME] Você pegou: varinha de luz prismática
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] Você derrotou Gnoll Bruto.
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] ** Você se sente frágil!
+[GAME] ** Você está com fome.
+[GAME] ** O teto está rachando! Afaste-se!
+AUTOTESTE EVENTO andar 66 (14j): comeu ração
+[GAME] A comida estava deliciosa!
+[GAME] ** Você foi paralisado!
+[GAME] Você pegou: ouro
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] Você pegou: varinha de míssil mágico
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] ** Você foi paralisado!
+[GAME] Você ouve algo morrer a distância.
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] ** Você foi paralisado!
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] ** Você foi paralisado!
+[GAME] Em um piscar de olhos, você foi teletransportado para outro lugar no andar.
+[GAME] Você ouve algo morrer a distância.
+[GAME] ** Poção de invisibilidade congelou!
+[GAME] O frasco se despedaçou, e o líquido respinga inofensivamente.
+[GAME] ** Você se sente frágil!
+[GAME] ++ Xamã da Tempestade deixou um item bom!
+[GAME] Você pegou: varinha da geada
+[GAME] ** Você foi paralisado!
+[GAME] @@ Você desceu para o andar 67 da masmorra.
+AUTOTESTE JOGADOR andar=66 nome=14j nivel=29 vida=160 turnos=415 mortos=15 dado=1694 tomado=150 mortes=0 itens=6 ouro=4522 seg=12
+[GAME] ** Você foi aleijado!
+[GAME] ** Você está sangrando!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 67 (14k): MORREU (nível 29, perto de ninguém, fazendo explorar, Servant Servant Log PactGear Aim Evasion chão:1)
+AUTOTESTE EVENTO andar 67 (14k): leu Teleporte para fugir de Capataz
+[GAME] Em um piscar de olhos, você foi teletransportado para outro lugar no andar.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 67 (14k): MORREU (nível 29, perto de Goblin, fazendo luta com Goblin, CustomMob Log PactGear Aim Evasion chão:1)
+[GAME] Você derrotou Goblin.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ++ Capataz deixou cair uma chave!
+[GAME] Você ouve algo morrer a distância.
+[GAME] ** Você está com fome.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] Você ouve algo morrer a distância.
+[GAME] Você ouve algo morrer a distância.
+[GAME] ** Você se sente enfraquecido!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 67 (14k): MORREU (nível 29, perto de Goblin, fazendo luta com Goblin, Servant Log PactGear Aim Evasion RockArmor chão:1)
+[GAME] ** Você se sente enfraquecido!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] @@ Emblema desbloqueado: Aventureiro Grão-Mestre (Alcance o nível 30).
+AUTOTESTE EVENTO andar 67 (14k): ABRIU porta trancada
+[GAME] -- Você está morrendo de fome!
+AUTOTESTE EVENTO andar 67 (14k): FALTOU COMIDA (ganhou uma ração)
+AUTOTESTE EVENTO andar 67 (14k): mochila (29/41): Whip RunicBlade MailArmor ScaleArmor StormArmor MailArmor VampireArmor Void WandOfFrost WandOfLivingEarth WandOfWarding WandOfPrismaticLight WandOfMagicMissile WandOfFrost RingOfMight ElixirOfMight PotionOfPurity ScrollOfTransmutation ScrollOfRage Ankh Ankh Ankh Ankh Stylus TengusMask SharpenRune Fragments Waterskin VelvetPouch(4) fome=450
+[GAME] Você bota a gota de orvalho em seu odre.
+AUTOTESTE EVENTO andar 67 (14k): comeu ração
+[GAME] A comida estava deliciosa!
+[GAME] -- A porta se fecha atrás de você! General Anão!
+[GAME] ** Derrube o estandarte atrás da linha de soldados: eles fogem e o General fica exposto.
+[GAME] Você derrotou Anão Blindado.
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] ** Você está com fome.
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] ** O General ergue um estandarte novo do outro lado do pátio!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 67 (14k): MORREU (nível 30, perto de General Anão, fazendo luta com General Anão, DwarfGeneral CustomMob PactCopy CustomMob Log PactGear Aim Evasion chão:1)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 67 (14k): MORREU (nível 30, perto de General Anão, fazendo luta com General Anão, DwarfGeneral CustomMob PactCopy Servant CustomMob CustomMob CustomMob CustomMob CustomMob Log PactGear Aim Evasion chão:1)
+[GAME] ** O General ergue o último estandarte e chama reforços!
+[GAME] Você derrotou Anão Blindado.
+[GAME] ** Sua cópia ainda está viva. Você pode invocar de novo quando ela cair.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 67 (14k): MORREU (nível 30, perto de General Anão, fazendo luta com General Anão, CustomMob CustomMob DwarfGeneral CustomMob CustomMob Servant PactCopy Servant CustomMob CustomMob CustomMob CustomMob CustomMob Log PactGear Aim Evasion chão:1)
+[GAME] ++ Poder novo liberado: Ceifa. Toque em sino dos pactos para usar.
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] Você ouve algo morrer a distância.
+[GAME] Você ouve algo morrer a distância.
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ O chefe deixou um item raro!
+[GAME] ++ Missão cumprida! General Anão foi derrotado. Volte pela escada.
+[GAME] Sua cópia pegou: machado grande.
+[GAME] ++ Sua cópia te entregou 1 item.
+[GAME] Sua cópia pegou: 10x fragmentos.
+[GAME] Você pegou: escudo grande
+[GAME] Sua cópia pegou: armadura de escamas.
+[GAME] Sua cópia pegou: armadura vampírica.
+[GAME] Sua cópia pegou: martelo de guerra.
+[GAME] Você pegou: foice de guerra
+[GAME] Sua cópia pegou: poção da pressa.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] @@ Você desceu para o andar 68 da masmorra.
+[GAME] ** Este andar da masmorra parece incomumente largo.
+AUTOTESTE JOGADOR andar=67 nome=14k nivel=32 vida=175 turnos=553 mortos=25 dado=4747 tomado=700 mortes=6 itens=3 ouro=4522 seg=21
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Sua cópia bebeu: poção da pressa.
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você bota a gota de orvalho em seu odre.
+[GAME] Você pegou: martelo de guerra
+[GAME] Em um piscar de olhos, você foi teletransportado para outro lugar no andar.
+[GAME] ** Você percebeu algo.
+[GAME] ** Você está pegando fogo!
+[GAME] ** Pergaminho de transmutação queimou!
+[GAME] ** Pergaminho de transmutação queimou!
+[GAME] Uma armadilha de combustão oculta ativa!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 68 (14l): MORREU (nível 32, perto de Gnoll Caçador, fazendo fugir do gás/fogo, CustomMob Log PactGear Aim Evasion Burning chão:19)
+[GAME] -- Você está morrendo de fome!
+[GAME] ** Pergaminho da fúria queimou!
+AUTOTESTE EVENTO andar 68 (14l): FALTOU COMIDA (ganhou uma ração)
+AUTOTESTE EVENTO andar 68 (14l): mochila (31/41): Whip RunicBlade Greataxe Greatshield WarScythe WarHammer MailArmor ScaleArmor StormArmor MailArmor VampireArmor Void WandOfFrost WandOfLivingEarth WandOfWarding WandOfPrismaticLight WandOfMagicMissile WandOfFrost RingOfMight ElixirOfMight PotionOfPurity Ankh Ankh Ankh Ankh Stylus TengusMask SharpenRune Fragments Waterskin VelvetPouch(4) fome=450
+AUTOTESTE EVENTO andar 68 (14l): comeu ração
+[GAME] A comida estava deliciosa!
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] Você ouve algo morrer a distância.
+[GAME] Você derrotou Gnoll Caçador.
+[GAME] Você pegou: ouro
+[GAME] Uma armadilha de combustão oculta ativa!
+[GAME] ** Você está pegando fogo!
+[GAME] Em um piscar de olhos, você foi teletransportado para outro lugar no andar.
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Sua cópia pegou: poção de levitação.
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] ** Você já tem servos demais.
+[GAME] Você pegou: poção de levitação
+[GAME] ** Você não consegue se mover!
+[GAME] ** Você já tem servos demais.
+[GAME] ** Você está com fome.
+[GAME] Você pegou: pergaminho de identificação
+[GAME] Você pegou: ração
+AUTOTESTE EVENTO andar 68 (14l): comeu ração
+[GAME] A comida estava deliciosa!
+[GAME] ** Você percebeu algo.
+[GAME] Você pegou: ouro
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] ** Você foi paralisado!
+[GAME] ** Você já tem servos demais.
+[GAME] ** Você já tem servos demais.
+[GAME] ** Você percebeu algo.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] Em um piscar de olhos, você foi teletransportado para outro lugar no andar.
+[GAME] ** Você já tem servos demais.
+[GAME] Você ouve algo morrer a distância.
+[GAME] Você ouve algo morrer a distância.
+[GAME] ** Você não pode colocar uma guarda lá.
+AUTOTESTE EVENTO andar 68 (14l): ABRIU porta trancada
+[GAME] Você ouve algo morrer a distância.
+AUTOTESTE EVENTO andar 68 (14l): ABRIU porta trancada
+[GAME] Sua cópia pegou: armadura vampírica.
+[GAME] Sua cópia pegou: armadura de escamas.
+[GAME] Sua cópia pegou: 10x fragmentos.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Poção de levitação congelou!
+[GAME] @@ Você desceu para o andar 69 da masmorra.
+AUTOTESTE JOGADOR andar=68 nome=14l nivel=32 vida=175 turnos=446 mortos=18 dado=2010 tomado=323 mortes=1 itens=4 ouro=5067 seg=14
+[GAME] ** Você foi aleijado!
+[GAME] ** Você está sangrando!
+[GAME] ** Você foi paralisado!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 69 (14m): MORREU (nível 32, perto de Morcego Vampiro, fazendo luta com Morcego Vampiro, PactCopy gás:Electricity Log PactGear Aim Evasion Recharging chão:1)
+[GAME] Sua cópia pegou: chave de ferro.
+[GAME] Sua cópia pegou: poção da força.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] -- O equipamento que você está utilizando tornou-se amaldiçoado!
+[GAME] ** Você está com fome.
+[GAME] -- AI, NÃO ME BALANÇA TÃO FORTE!
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] Você ouve algo morrer a distância.
+[GAME] Em um piscar de olhos, você foi teletransportado para outro lugar no andar.
+[GAME] Você ouve algo morrer a distância.
+[GAME] Sua cópia pegou: 304x ouro.
+[GAME] -- Você está morrendo de fome!
+AUTOTESTE EVENTO andar 69 (14m): FALTOU COMIDA (ganhou uma ração)
+AUTOTESTE EVENTO andar 69 (14m): mochila (32/41): Whip RunicBlade Greataxe Greatshield WarScythe WarHammer MailArmor ScaleArmor StormArmor MailArmor VampireArmor Void WandOfFrost WandOfLivingEarth WandOfWarding WandOfPrismaticLight WandOfMagicMissile WandOfFrost RingOfMight ElixirOfMight PotionOfPurity ScrollOfIdentify Ankh Ankh Ankh Ankh Stylus TengusMask SharpenRune Fragments Waterskin VelvetPouch(4) fome=450
+AUTOTESTE EVENTO andar 69 (14m): comeu ração
+[GAME] A comida estava deliciosa!
+[GAME] Você pegou: carne misteriosa
+[GAME] Você pegou: ouro
+[GAME] Você pegou: salgado
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] ++ Você pegou: poção da força
+AUTOTESTE EVENTO andar 69 (14m): bebeu poção da força
+[GAME] ++ Uma força revigorante percorre seu corpo.
+[GAME] ** Você está pegando fogo!
+[GAME] ** Carne misteriosa queimou!
+[GAME] Você bota a gota de orvalho em seu odre.
+[GAME] ** Você foi paralisado!
+[GAME] Você derrotou gnoll xamã.
+[GAME] Sua cópia pegou: chave de ferro.
+[GAME] Sua cópia pegou: 10x fragmentos.
+[GAME] Sua cópia pegou: armadura de escamas.
+[GAME] Sua cópia pegou: armadura vampírica.
+[GAME] Sua cópia destrancou uma porta.
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 69 (14m): comeu salgado
+[GAME] A comida estava deliciosa!
+[GAME] @@ Emblema desbloqueado: Perito Gourmet (Coma comida 20 vezes em um jogo).
+[GAME] Sua cópia pegou: machado de batalha.
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] Você pegou: machado de batalha
+[GAME] Você derrotou espectro.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] Em um piscar de olhos, você foi teletransportado para outro lugar no andar.
+[GAME] Em um piscar de olhos, você foi teletransportado para outro lugar no andar.
+[GAME] ++ Xamã da Tempestade deixou um item bom!
+[GAME] Você derrotou Homem-Lagarto.
+[GAME] Sua cópia pegou: anel arcano.
+[GAME] Sua cópia pegou: armadura vampírica.
+[GAME] Sua cópia pegou: armadura de escamas.
+[GAME] Sua cópia pegou: 10x fragmentos.
+[GAME] Sua cópia pegou: 183x ouro.
+[GAME] Sua cópia pegou: pergaminho de BERKANAN.
+[GAME] Sua cópia pegou: poção da pressa.
+[GAME] Sua cópia bebeu: poção da pressa.
+[GAME] Sua cópia pegou: gota de orvalho.
+[GAME] Sua cópia pegou: 176x ouro.
+[GAME] Sua cópia pegou: ração.
+[GAME] Sua cópia pegou: armadura de escamas do emaranhamento.
+[GAME] Você derrotou Homem-Lagarto.
+[GAME] @@ Você desceu para o andar 70 da masmorra.
+[GAME] ** O cheiro de vegetação está bem forte no ar.
+AUTOTESTE JOGADOR andar=69 nome=14m nivel=32 vida=175 turnos=605 mortos=26 dado=2145 tomado=266 mortes=1 itens=4 ouro=5371 seg=18
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] Você ouve algo morrer a distância.
+[GAME] Você pegou: armadura de escamas do emaranhamento
+[GAME] Você pegou: ração
+[GAME] Você pegou: pergaminho de identificação
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 70 (14n): comeu carne grelhada
+[GAME] A comida estava deliciosa!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você ouve algo morrer a distância.
+[GAME] Você pegou: carne misteriosa
+[GAME] ** Você escorregou no gelo!
+[GAME] Você pegou: carpaccio congelado
+[GAME] Você pegou: carpaccio congelado
+[GAME] Você pegou: espada longa
+[GAME] Você pegou: poção de invisibilidade
+[GAME] ** Você percebeu algo.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Poção de pureza congelou!
+[GAME] Você sente um frescor incomum no ar.
+[GAME] ** Carne misteriosa congelou!
+[GAME] ** Poção de invisibilidade congelou!
+[GAME] O frasco se despedaçou, e o líquido respinga inofensivamente.
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 70 (14n): comeu ração
+[GAME] A comida estava deliciosa!
+[GAME] Você bota a gota de orvalho em seu odre.
+[GAME] Você ouve algo morrer a distância.
+[GAME] ** Você foi paralisado!
+[GAME] Você bota a gota de orvalho em seu odre.
+[GAME] ++ Seu odre está cheio!
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] Você pegou: maçã verde
+[GAME] Em um piscar de olhos, você foi teletransportado para outro lugar no andar.
+[GAME] Você ouve algo morrer a distância.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você foi paralisado!
+[GAME] Você ouve algo morrer a distância.
+[GAME] Você pegou: melancia
+[GAME] Você pegou: poção da pressa
+[GAME] Você pegou: carne misteriosa
+AUTOTESTE EVENTO andar 70 (14n): usou poção da pressa contra Quebra-Rochas
+[GAME] ** Você se sente enérgico!
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] Em um piscar de olhos, você foi teletransportado para outro lugar no andar.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você não consegue se mover!
+[GAME] Em um piscar de olhos, você foi teletransportado para outro lugar no andar.
+[GAME] ** Você está com fome.
+[GAME] Você ouve algo morrer a distância.
+[GAME] Você já está com a vida cheia.
+AUTOTESTE EVENTO andar 70 (14n): comeu carpaccio congelado
+[GAME] Você sente sua pele endurecer!
+[GAME] A comida estava deliciosa!
+[GAME] Você ouve algo morrer a distância.
+[GAME] Você pegou: caneta arcana
+[GAME] Sua cópia pegou: abacaxi.
+[GAME] Em um piscar de olhos, você foi teletransportado para outro lugar no andar.
+[GAME] Sua cópia pegou: semente de vinha-tempestuosa.
+[GAME] Você ouve algo morrer a distância.
+[GAME] Sua cópia pegou: semente da grama-solar.
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 70 (14n): comeu carpaccio congelado
+[GAME] A comida estava deliciosa!
+[GAME] ** Você foi paralisado!
+[GAME] @@ Você desceu para o andar 71 da masmorra.
+[GAME] ** O cheiro de vegetação está bem forte no ar.
+AUTOTESTE JOGADOR andar=70 nome=14n nivel=32 vida=175 turnos=689 mortos=24 dado=3129 tomado=138 mortes=0 itens=13 ouro=5371 seg=19
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] Você pegou: semente da grama-solar
+[GAME] Sua cópia pegou: semente de vinha-tempestuosa.
+[GAME] Sua cópia pegou: abacaxi.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] Em um piscar de olhos, você foi teletransportado para outro lugar no andar.
+[GAME] ** Você foi paralisado!
+[GAME] Sua cópia pegou: poção da chama líquida.
+[GAME] Sua cópia pegou: 203x ouro.
+[GAME] Sua cópia pegou: pergaminho de identificação.
+[GAME] Sua cópia pegou: 233x ouro.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] Sua cópia pegou: chave de ferro.
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 71 (14o): comeu carpaccio congelado
+[GAME] Você sente sua pele endurecer!
+[GAME] A comida estava deliciosa!
+[GAME] ** Você escorregou no gelo!
+[GAME] Sua cópia pegou: gota de orvalho.
+[GAME] Sua cópia pegou: gota de orvalho.
+[GAME] Sua cópia pegou: gota de orvalho.
+[GAME] @@ Você desceu para o andar 72 da masmorra.
+AUTOTESTE JOGADOR andar=71 nome=14o nivel=32 vida=175 turnos=140 mortos=5 dado=513 tomado=67 mortes=0 itens=1 ouro=5371 seg=4
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] ** Você está pegando fogo!
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] ** Carne misteriosa queimou!
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] Você derrotou Homem-Lagarto.
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] Você pegou: ouro
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] ** As fendas no chão estão esquentando...
+[GAME] -- A porta se fecha atrás de você! Dragão Vermelho!
+[GAME] ** Atraia o Dragão Vermelho para a água: só com as escamas frias ele sente os golpes. A água seca a cada fase.
+[GAME] ++ As escamas do dragão esfriaram!
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** O calor secou o lago do meio! Sobraram as poças dos cantos.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** Você está com fome.
+[GAME] ** O Dragão Vermelho prepara o sopro!
+AUTOTESTE EVENTO andar 72 (14p): comeu maçã verde
+[GAME] A comida estava deliciosa!
+[GAME] ** Você está pegando fogo!
+[GAME] ** O Dragão Vermelho prepara o sopro!
+[GAME] ** Pergaminho de identificação queimou!
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** O Dragão Vermelho prepara o sopro!
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** Mais duas poças secaram!
+[GAME] ** Pergaminho de identificação queimou!
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** O Dragão Vermelho prepara o sopro!
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** O Dragão Vermelho prepara o sopro!
+[GAME] Você ouve algo morrer a distância.
+[GAME] ** O Dragão Vermelho prepara o sopro!
+[GAME] ** Você foi paralisado!
+[GAME] ** O Dragão Vermelho prepara o sopro!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 72 (14p): MORREU (nível 32, perto de Dragão Vermelho, fazendo luta com Dragão Vermelho, gás:Fire gás:Electricity Log PactGear Aim Evasion RockArmor Recharging chão:1)
+[GAME] ** O Dragão Vermelho prepara o sopro!
+[GAME] ** Você está pegando fogo!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 72 (14p): MORREU (nível 32, perto de Dragão Vermelho, fazendo luta com Dragão Vermelho, Log PactGear Aim Evasion RockArmor Recharging Burning chão:1)
+[GAME] ** O Dragão Vermelho prepara o sopro!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 72 (14p): MORREU (nível 32, perto de Dragão Vermelho, fazendo luta com Dragão Vermelho, gás:Fire Log PactGear Aim Evasion Recharging chão:1)
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ O chefe deixou um item raro!
+[GAME] ++ Dragão Vermelho foi derrotado! A escada para baixo apareceu.
+[GAME] Você derrotou Dragão Vermelho.
+[GAME] Você pegou: fragmentos
+[GAME] ** Você está com fome.
+[GAME] @@ Você desceu para o andar 73 da masmorra.
+[GAME] ** Você consegue ouvir os inimigos se movendo na escuridão.
+AUTOTESTE JOGADOR andar=72 nome=14p nivel=33 vida=180 turnos=231 mortos=6 dado=1049 tomado=308 mortes=3 itens=7 ouro=5807 seg=8
+AUTOTESTE EVENTO andar 73 (14q): comeu melancia
+[GAME] A comida estava deliciosa!
+[GAME] @@ Emblema desbloqueado: Caçador de Monstros Mestre (Derrote 250 inimigos em um jogo).
+[GAME] Você derrotou Gnoll Bruto.
+[GAME] Sua cópia pegou: 336x ouro.
+[GAME] Sua cópia pegou: armadura de escamas.
+[GAME] Sua cópia pegou: poção gélida.
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Sua cópia pegou: poção da chama líquida.
+[GAME] Sua cópia pegou: poção gélida.
+[GAME] ++ Sua cópia te entregou 4 itens.
+AUTOTESTE EVENTO andar 73 (14q): jogou poção gélida em Homem-Morcego
+[GAME] -- OOH, ESTAMOS LUTANDO COM ALGO!?
+[GAME] -- EI, ESCUTA!
+[GAME] -- Lembre-se, o excesso de confiança é um assassino lento e insidioso.
+[GAME] Você derrotou Homem-Lagarto.
+[GAME] ** Você se sente enfraquecido!
+AUTOTESTE EVENTO andar 73 (14q): jogou poção gélida em gnoll xamã
+AUTOTESTE EVENTO andar 73 (14q): jogou poção da chama líquida em gnoll xamã
+[GAME] ** Você está pegando fogo!
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] -- EI, ESCUTA!
+[GAME] ** Você foi paralisado!
+[GAME] ** Você percebeu algo.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] Em um piscar de olhos, você foi teletransportado para outro lugar no andar.
+[GAME] Você ouve algo morrer a distância.
+[GAME] ** Você percebeu algo.
+[GAME] Você derrotou Goblin.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você está pegando fogo!
+[GAME] ** Você escorregou no gelo!
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você ouve algo atrás da parede...
+[GAME] @@ Você desceu para o andar 74 da masmorra.
+[GAME] ** Você consegue ouvir os inimigos se movendo na escuridão.
+AUTOTESTE JOGADOR andar=73 nome=14q nivel=33 vida=180 turnos=289 mortos=14 dado=1605 tomado=109 mortes=0 itens=4 ouro=6143 seg=11
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 74 (14r): comeu carne grelhada
+[GAME] A comida estava deliciosa!
+[GAME] ** Você foi envenenado!
+[GAME] Sua cópia pegou: chave de ferro.
+[GAME] ** Sua cópia ainda está viva. Você pode invocar de novo quando ela cair.
+[GAME] Você pegou: ouro
+[GAME] Você derrotou aranha da caverna.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você foi paralisado!
+[GAME] ** Você não consegue se mover!
+[GAME] Você ouve algo morrer a distância.
+[GAME] ** Você está com fome.
+[GAME] Você derrotou Tarântula.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] Sua cópia pegou: chave de ferro.
+[GAME] Você pegou: tocha
+[GAME] Você derrotou Vampiro.
+[GAME] Sua cópia pegou: chave de ferro.
+[GAME] Sua cópia pegou: 326x ouro.
+[GAME] -- Você está morrendo de fome!
+AUTOTESTE EVENTO andar 74 (14r): FALTOU COMIDA (ganhou uma ração)
+AUTOTESTE EVENTO andar 74 (14r): mochila (35/41): Whip RunicBlade Greataxe Greatshield WarScythe WarHammer BattleAxe Longsword MailArmor ScaleArmor StormArmor MailArmor VampireArmor ScaleArmor ScaleArmor Void WandOfFrost WandOfLivingEarth WandOfWarding WandOfPrismaticLight WandOfMagicMissile WandOfFrost RingOfMight ElixirOfMight Ankh Ankh Ankh Ankh Stylus Torch TengusMask SharpenRune Fragments Waterskin VelvetPouch(5) fome=450
+AUTOTESTE EVENTO andar 74 (14r): comeu ração
+[GAME] A comida estava deliciosa!
+[GAME] Sua cópia pegou: 254x ouro.
+[GAME] ** Sua cópia ainda está viva. Você pode invocar de novo quando ela cair.
+[GAME] Você pegou: ração
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você foi paralisado!
+[GAME] ** Não há espaço ao seu lado.
+[GAME] Você derrotou aranha da caverna.
+[GAME] @@ Emblema desbloqueado: Caçador de Tesouros Mestre (Colete 7500 de ouro em um jogo).
+[GAME] Você pegou: ouro
+[GAME] Sua cópia pegou: chave de ferro.
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 74 (14r): comeu ração
+[GAME] A comida estava deliciosa!
+[GAME] @@ Emblema desbloqueado: Especialista Gourmet (Coma comida 30 vezes em um jogo).
+[GAME] ** Você se sente enfraquecido!
+[GAME] Sua cópia destrancou uma porta.
+[GAME] Sua cópia pegou: armadura de malha.
+[GAME] Sua cópia pegou: duas bombas.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] Você derrotou Morcego Vampiro.
+[GAME] ** Não há espaço para invocar.
+[GAME] ** Não há espaço ao seu lado.
+[GAME] Você pegou: duas bombas
+[GAME] ** Você escorregou no gelo!
+[GAME] ** Você percebeu algo.
+[GAME] Uma armadilha de geada oculta ativa!
+[GAME] ** Você escorregou no gelo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] ** Você está com fome.
+[GAME] Você pegou: salgado
+AUTOTESTE EVENTO andar 74 (14r): comeu salgado
+[GAME] A comida estava deliciosa!
+[GAME] Você ouve algo morrer a distância.
+[GAME] Você derrotou Quebra-Rochas.
+[GAME] ** Você já tem servos demais.
+[GAME] ** Sua cópia ainda está viva. Você pode invocar de novo quando ela cair.
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+AUTOTESTE EVENTO andar 74 (14r): situação: esperar, alvo 1498, herói em 196, vida 126/180
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] ** Você foi paralisado!
+[GAME] ** Não há espaço ao seu lado.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 74 (14r): MORREU (nível 33, perto de Tarântula, fazendo luta com Tarântula, CustomMob PactCopy Servant gás:ToxicGas Log PactGear Aim Evasion chão:29)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 74 (14r): MORREU (nível 33, perto de Tarântula, fazendo luta com Tarântula, CustomMob PactCopy Servant gás:ToxicGas Log PactGear Aim Evasion chão:29)
+[GAME] ** Sua cópia ainda está viva. Você pode invocar de novo quando ela cair.
+[GAME] Você derrotou Vampiro.
+[GAME] ** Você foi envenenado!
+[GAME] Sua cópia pegou: armadura de malha.
+[GAME] ++ Um mercador viajante está neste andar.
+[GAME] @@ Você desceu para o andar 75 da masmorra.
+[GAME] ** Você consegue ouvir os inimigos se movendo na escuridão.
+AUTOTESTE JOGADOR andar=74 nome=14r nivel=33 vida=180 turnos=1031 mortos=38 dado=5818 tomado=771 mortes=2 itens=5 ouro=6944 seg=36
+AUTOTESTE EVENTO andar 75 (14s): comprou ração por 450
+AUTOTESTE EVENTO andar 75 (14s): comprou ração por 450
+AUTOTESTE EVENTO andar 75 (14s): comprou torta de abóbora por 450
+AUTOTESTE EVENTO andar 75 (14s): comprou bengala doce por 450
+AUTOTESTE EVENTO andar 75 (14s): comprou elixir de poder por 1350
+AUTOTESTE EVENTO andar 75 (14s): comprou fragmentos por 525
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Sua cópia pegou: 172x ouro.
+[GAME] Sua cópia pegou: 332x ouro.
+[GAME] ** Você está com fome.
+[GAME] Sua cópia pegou: chave de ferro.
+AUTOTESTE EVENTO andar 75 (14s): comeu ração
+[GAME] A comida estava deliciosa!
+[GAME] ** Sua cópia ainda está viva. Você pode invocar de novo quando ela cair.
+[GAME] ** Você escorregou no gelo!
+[GAME] Sua cópia destrancou uma porta.
+[GAME] Sua cópia pegou: 307x ouro.
+[GAME] ** Você se sente enfraquecido!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 75 (14s): MORREU (nível 33, perto de Tarântula, fazendo luta com Tarântula, CustomMob Servant Servant gás:ToxicGas Log PactGear Aim Evasion chão:6)
+[GAME] ** Você se sente enfraquecido!
+[GAME] ** Sua cópia ainda está viva. Você pode invocar de novo quando ela cair.
+[GAME] ** Você já tem servos demais.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 75 (14s): MORREU (nível 33, perto de Tarântula, fazendo luta com Tarântula, CustomMob Servant Servant gás:ToxicGas Log PactGear Aim Evasion chão:6)
+[GAME] Você derrotou Tarântula.
+[GAME] ** Você se sente enfraquecido!
+AUTOTESTE EVENTO andar 75 (14s): ABRIU porta trancada
+[GAME] Você pegou: poção marfim
+AUTOTESTE EVENTO andar 75 (14s): mochila cheia: largou armadura de escamas metabolizante
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 75 (14s): MORREU (nível 33, perto de gnoll xamã, fazendo luta com gnoll xamã, Servant PactCopy Servant Log PactGear Aim Evasion chão:29)
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] ** Você foi paralisado!
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 75 (14s): comeu ração
+[GAME] A comida estava deliciosa!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você pegou: ouro
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 75 (14s): MORREU (nível 33, perto de Tarântula, fazendo luta com Tarântula, Servant CustomMob Servant PactCopy gás:ToxicGas Log PactGear Aim Evasion chão:1)
+[GAME] Sua cópia pegou: armadura de malha.
+[GAME] Sua cópia pegou: armadura de escamas metabolizante.
+[GAME] ** Você foi envenenado!
+[GAME] ++ Xamã da Tempestade deixou um item bom!
+[GAME] Você derrotou Xamã da Tempestade.
+[GAME] Você pegou: anel da precisão
+[GAME] Você pegou: pergaminho de identificação
+AUTOTESTE EVENTO andar 75 (14s): mochila cheia: largou armadura de escamas volumosa
+[GAME] ** Você não consegue se mover!
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você não pode colocar uma guarda lá.
+AUTOTESTE EVENTO andar 75 (14s): ABRIU porta trancada
+[GAME] Você pegou: armadura de escamas metabolizante
+AUTOTESTE EVENTO andar 75 (14s): mochila cheia: largou armadura de escamas metabolizante
+[GAME] Você pegou: pergaminho da imagem espelhada
+AUTOTESTE EVENTO andar 75 (14s): mochila cheia: largou foice de guerra ofuscante
+[GAME] Você ouve algo morrer a distância.
+AUTOTESTE EVENTO andar 75 (14s): usou pergaminho da imagem espelhada contra Vampiro
+[GAME] O pergaminho forma imagens espelhadas de você.
+[GAME] Você derrotou aranha da caverna.
+[GAME] Sua cópia pegou: armadura de escamas metabolizante.
+[GAME] Sua cópia pegou: armadura de malha.
+[GAME] ** Você foi paralisado!
+[GAME] ** Você foi paralisado!
+[GAME] Você derrotou Quebra-Rochas.
+[GAME] Sua cópia pegou: foice de guerra ofuscante.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você não consegue se mover!
+[GAME] ** Você está pegando fogo!
+[GAME] ** Você não consegue se mover!
+[GAME] ** Pergaminho de identificação queimou!
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 75 (14s): comeu torta de abóbora
+[GAME] A comida estava deliciosa!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você ouve algo morrer a distância.
+[GAME] ** Você foi envenenado!
+[GAME] ** Não há espaço para invocar.
+[GAME] ** Não há espaço ao seu lado.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você não consegue se mover!
+[GAME] Você ouve algo morrer a distância.
+[GAME] Você derrotou Tarântula.
+[GAME] ** Não há espaço para invocar.
+[GAME] Você ouve algo morrer a distância.
+AUTOTESTE EVENTO andar 75 (14s): situação: descanso, alvo 715, herói em 715, vida 80/180
+[GAME] ** Esse baú é um mímico!
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] Em um piscar de olhos, você foi teletransportado para outro lugar no andar.
+[GAME] Uma armadilha de combustão oculta ativa!
+[GAME] Uma armadilha de combustão oculta ativa!
+[GAME] ** Você percebeu algo.
+[GAME] ** Você está pegando fogo!
+[GAME] ** Você percebeu algo.
+[GAME] ** Você percebeu algo.
+[GAME] Você ouve algo morrer a distância.
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 75 (14s): comeu bengala doce
+[GAME] A comida estava deliciosa!
+[GAME] Você derrotou mímico.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] Sua cópia pegou: armadura de escamas volumosa.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Sua cópia ainda está viva. Você pode invocar de novo quando ela cair.
+[GAME] Você ouve algo morrer a distância.
+[GAME] Você derrotou Vampiro.
+[GAME] Sua cópia pegou: foice de guerra ofuscante.
+[GAME] Sua cópia pegou: armadura de malha.
+[GAME] Sua cópia pegou: armadura de escamas metabolizante.
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você derrotou Tarântula.
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] ** Sua cópia ainda está viva. Você pode invocar de novo quando ela cair.
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Sua cópia pegou: armadura de escamas metabolizante.
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] ** Você já tem servos demais.
+[GAME] Você ouve algo morrer a distância.
+[GAME] Você pegou: armadura de escamas metabolizante
+[GAME] ** Você foi envenenado!
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** Você foi envenenado!
+[GAME] ** Você já tem servos demais.
+[GAME] ** Você já tem servos demais.
+[GAME] ** Você não consegue se mover!
+[GAME] Você ouve algo morrer a distância.
+[GAME] Você ouve algo morrer a distância.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você foi paralisado!
+[GAME] ** Poção de visão mental congelou!
+[GAME] O frasco se despedaçou, e o líquido respinga inofensivamente.
+[GAME] ** Você está com fome.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 75 (14s): MORREU (nível 33, perto de Tarântula, fazendo luta com Tarântula, CustomMob Servant Servant RedShaman gás:ToxicGas Log PactGear Aim Evasion chão:1)
+[GAME] Você derrotou Tarântula.
+[GAME] Você pegou: ração
+AUTOTESTE EVENTO andar 75 (14s): comeu ração
+[GAME] A comida estava deliciosa!
+[GAME] Uma armadilha de combustão oculta ativa!
+[GAME] ** Você está pegando fogo!
+[GAME] Sua cópia pegou: chave de cristal.
+[GAME] Sua cópia pegou: tocha.
+[GAME] Em um piscar de olhos, você foi teletransportado para outro lugar no andar.
+[GAME] Você derrotou Tarântula.
+[GAME] Você ouve algo morrer a distância.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] Você ouve algo morrer a distância.
+[GAME] Em um piscar de olhos, você foi teletransportado para outro lugar no andar.
+[GAME] Você ouve algo morrer a distância.
+[GAME] Você ouve algo morrer a distância.
+[GAME] Você derrotou Vampiro.
+[GAME] ** Você foi envenenado!
+[GAME] ** Você não consegue se mover!
+[GAME] ** Você não consegue se mover!
+[GAME] Você derrotou aranha da caverna.
+[GAME] Você derrotou aranha da caverna.
+[GAME] Você pegou: tocha
+[GAME] @@ Você desceu para o andar 76 da masmorra.
+AUTOTESTE JOGADOR andar=75 nome=14s nivel=33 vida=180 turnos=1494 mortos=50 dado=7771 tomado=1139 mortes=5 itens=8 ouro=4080 seg=47
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** Você está com fome.
+[GAME] Você pegou: varinha da proteção
+[GAME] Você pegou: ração de suprimento
+AUTOTESTE EVENTO andar 76 (14t): comeu ração de suprimento
+[GAME] A comida estava deliciosa!
+AUTOTESTE EVENTO andar 76 (14t): trocou de lugar com um aliado na passagem (100ª vez)
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] Você sente um frescor incomum no ar.
+[GAME] Em um piscar de olhos, você foi teletransportado para outro lugar no andar.
+[GAME] Você ouve algo morrer a distância.
+[GAME] Você ouve algo morrer a distância.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 76 (14t): MORREU (nível 33, perto de aranha da caverna, fazendo luta com aranha da caverna, Spinner CustomMob RockWorm gás:ToxicGas Log PactGear Aim Evasion chão:1)
+[GAME] Você ouve algo morrer a distância.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 76 (14t): MORREU (nível 33, perto de Tarântula, fazendo luta com Tarântula, PactCopy CustomMob RockWorm gás:ToxicGas Log PactGear Aim Evasion chão:1)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 76 (14t): MORREU (nível 33, perto de Tarântula, fazendo luta com Tarântula, PactCopy CustomMob RockWorm gás:ToxicGas Log PactGear Aim Evasion chão:1)
+[GAME] Você derrotou Tarântula.
+[GAME] ** Você se sente frágil!
+[GAME] ** Você está pegando fogo!
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] Você derrotou aranha da caverna.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] Você derrotou Morcego Vampiro.
+[GAME] ** Você está com fome.
+[GAME] Sua cópia pegou: pergaminho da fúria.
+[GAME] Sua cópia pegou: ração.
+[GAME] ** Você foi envenenado!
+[GAME] Sua cópia pegou: chave de ferro.
+[GAME] Você derrotou Morcego Vampiro.
+[GAME] Você derrotou Vampiro.
+AUTOTESTE EVENTO andar 76 (14t): ABRIU porta trancada
+[GAME] -- Você está morrendo de fome!
+AUTOTESTE EVENTO andar 76 (14t): FALTOU COMIDA (ganhou uma ração)
+AUTOTESTE EVENTO andar 76 (14t): mochila (36/41): Whip RunicBlade Greataxe Greatshield WarHammer BattleAxe Longsword MailArmor StormArmor MailArmor VampireArmor ScaleArmor ScaleArmor Void WandOfFrost WandOfLivingEarth WandOfWarding WandOfPrismaticLight WandOfMagicMissile WandOfFrost WandOfWarding RingOfMight RingOfAccuracy ElixirOfMight Ankh Ankh Ankh Ankh Stylus Torch TengusMask SharpenRune Fragments Bomb Waterskin VelvetPouch(5) fome=450
+AUTOTESTE EVENTO andar 76 (14t): comeu ração
+[GAME] A comida estava deliciosa!
+[GAME] ** Você já tem servos demais.
+[GAME] ** Você já tem servos demais.
+[GAME] Você pegou: caneta arcana
+[GAME] Você pegou: ração
+[GAME] Você pegou: poção de invisibilidade
+[GAME] Você pegou: ouro
+[GAME] ** Você foi envenenado!
+[GAME] -- O equipamento que você está utilizando tornou-se amaldiçoado!
+[GAME] ** Você não consegue se mover!
+[GAME] ** Você não consegue se mover!
+[GAME] ** Poção de invisibilidade congelou!
+[GAME] O frasco se despedaçou, e o líquido respinga inofensivamente.
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 76 (14t): comeu ração
+[GAME] A comida estava deliciosa!
+[GAME] ** Você já tem servos demais.
+[GAME] ** Você já tem servos demais.
+[GAME] Você derrotou Tarântula.
+[GAME] @@ Você desceu para o andar 77 da masmorra.
+AUTOTESTE JOGADOR andar=76 nome=14t nivel=33 vida=180 turnos=572 mortos=18 dado=2809 tomado=482 mortes=3 itens=5 ouro=4346 seg=18
+[GAME] ** Você já tem servos demais.
+[GAME] ** Você já tem servos demais.
+[GAME] Você derrotou Garimpeiro.
+[GAME] Você já está com a vida cheia.
+[GAME] ++ Você pegou: pergaminho do Aprimoramento
+AUTOTESTE EVENTO andar 77 (14u): melhorou cajado do míssil mágico para +9
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Esse baú é um mímico!
+[GAME] Você derrotou mímico.
+[GAME] Você ouve algo morrer a distância.
+[GAME] Você pegou: cubo de força
+[GAME] Você pegou: lança de arremesso
+[GAME] ** Você foi paralisado!
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você foi paralisado!
+[GAME] ** Você foi paralisado!
+[GAME] Você derrotou Tarântula.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você foi paralisado!
+[GAME] ** Você está com fome.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] -- Você está morrendo de fome!
+AUTOTESTE EVENTO andar 77 (14u): FALTOU COMIDA (ganhou uma ração)
+AUTOTESTE EVENTO andar 77 (14u): mochila (38/41): Whip RunicBlade Greataxe Greatshield WarHammer BattleAxe Longsword MailArmor StormArmor MailArmor VampireArmor ScaleArmor ScaleArmor ForceCube ThrowingSpear Void WandOfFrost WandOfLivingEarth WandOfWarding WandOfPrismaticLight WandOfMagicMissile WandOfFrost WandOfWarding RingOfMight RingOfAccuracy ElixirOfMight Ankh Ankh Ankh Ankh Stylus Torch TengusMask SharpenRune Fragments Bomb Waterskin VelvetPouch(5) fome=450
+AUTOTESTE EVENTO andar 77 (14u): comeu ração
+[GAME] A comida estava deliciosa!
+[GAME] @@ Emblema desbloqueado: Mestre Gourmet (Coma comida 40 vezes em um jogo).
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] Em um piscar de olhos, você foi teletransportado para outro lugar no andar.
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Em um piscar de olhos, você foi teletransportado para outro lugar no andar.
+[GAME] Você derrotou Vampiro.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você foi paralisado!
+[GAME] Você ouve algo morrer a distância.
+[GAME] Sua cópia pegou: pergaminho de identificação.
+[GAME] Sua cópia pegou: ração.
+[GAME] Você ouve algo morrer a distância.
+[GAME] Você derrotou aranha da caverna.
+[GAME] ** Você não consegue se mover!
+[GAME] Sua cópia pegou: semente de terraíz.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] Sua cópia pegou: ração.
+[GAME] Sua cópia pegou: pergaminho de identificação.
+[GAME] @@ Você desceu para o andar 78 da masmorra.
+AUTOTESTE JOGADOR andar=77 nome=14u nivel=33 vida=180 turnos=541 mortos=20 dado=3187 tomado=280 mortes=0 itens=7 ouro=4346 seg=18
+[GAME] -- DM-300: "PESSOAL NÃO AUTORIZADO DETECTADO!" 
+[GAME] ** O DM-300 drena energia dos fios expostos, criando um escudo em volta de si!
+[GAME] ** O DM-300 drena energia dos fios expostos, criando um escudo em volta de si!
+[GAME] ** O DM-300 bate no chão, soltando pedras do teto!
+[GAME] ** Você foi paralisado!
+[GAME] ** DM-300 dispara um jato de escape tóxico!
+[GAME] ** Sua cópia ainda está viva. Você pode invocar de novo quando ela cair.
+[GAME] -- DM-300: "DANOS SUPORTADOS! ATIVANDO TORRE DE ENERGIA!" 
+[GAME] ** O DM-300 é invulnerável enquanto está sendo energizado por uma torre!
+[GAME] -- DM-300: "DESTRUIR! DESTRUIR! DESTRUIR!" 
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 78 (15): MORREU (nível 33, perto de DM-300, fazendo luta com DM-300, Servant Servant DM300 Log PactGear Aim Evasion LockedFloor chão:1)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 78 (15): MORREU (nível 33, perto de DM-300, fazendo luta com DM-300, Servant Servant DM300 Log PactGear Aim Evasion LockedFloor chão:1)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 78 (15): MORREU (nível 33, perto de DM-300, fazendo luta com DM-300, Servant DM300 Log PactGear Aim Evasion LockedFloor chão:1)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 78 (15): MORREU (nível 33, perto de DM-300, fazendo luta com DM-300, Servant DM300 Log PactGear Aim Evasion LockedFloor chão:1)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 78 (15): MORREU (nível 33, perto de DM-300, fazendo luta com DM-300, Servant DM300 Log PactGear Aim Evasion LockedFloor chão:1)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 78 (15): MORREU (nível 33, perto de DM-300, fazendo luta com DM-300, Servant DM300 gás:ToxicGas Log PactGear Aim Evasion LockedFloor chão:1)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 78 (15): MORREU (nível 33, perto de DM-300, fazendo luta com DM-300, Servant DM300 gás:ToxicGas Log PactGear Aim Evasion LockedFloor chão:1)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 78 (15): MORREU (nível 33, perto de DM-300, fazendo luta com DM-300, Servant DM300 gás:ToxicGas Log PactGear Aim Evasion LockedFloor chão:1)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 78 (15): MORREU (nível 33, perto de DM-300, fazendo luta com DM-300, Servant DM300 gás:ToxicGas Log PactGear Aim Evasion LockedFloor chão:1)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 78 (15): MORREU (nível 33, perto de DM-300, fazendo luta com DM-300, Servant DM300 Log PactGear Aim Evasion LockedFloor chão:1)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 78 (15): MORREU (nível 33, perto de DM-300, fazendo luta com DM-300, Servant DM300 Log PactGear Aim Evasion LockedFloor chão:1)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 78 (15): MORREU (nível 33, perto de DM-300, fazendo luta com DM-300, Servant DM300 Log PactGear Aim Evasion LockedFloor chão:1)
+AUTOTESTE EVENTO andar 78 (15): PULOU O ANDAR (morreu 12 vezes aqui (último: DM-300)): vai para o próximo
+AUTOTESTE MAPA andar 78 (33x42) herói em 685
+AUTOTESTE ###############>>>###############
+AUTOTESTE ###############>>>###############
+AUTOTESTE ###############>>>###############
+AUTOTESTE #?????????????.....?????????????#
+AUTOTESTE #?????????????.....?????????????#
+AUTOTESTE #?????????????.#.#.?????????????#
+AUTOTESTE #?????????????.....?????????????#
+AUTOTESTE ######????????.#.#.????????######
+AUTOTESTE ##########????.....????##########
+AUTOTESTE ############??.#.#.??############
+AUTOTESTE #############?.....?#############
+AUTOTESTE ##############.....##############
+AUTOTESTE ###...########.....########...###
+AUTOTESTE ###.......####ZZZZZ####.......###
+AUTOTESTE ###...###.###.......###.###...###
+AUTOTESTE ####.####.#...........#.####.####
+AUTOTESTE ####.####...............####.####
+AUTOTESTE ####.###.................###.####
+AUTOTESTE ####.........................####
+AUTOTESTE #######...................#######
+AUTOTESTE ######.......#.###.#.....@.######
+AUTOTESTE ######......##.###.##......######
+AUTOTESTE #####......##.......##......#####
+AUTOTESTE #####.........##.##.........#####
+AUTOTESTE #####......##.#...#.##......#####
+AUTOTESTE #####......##...#...##......#####
+AUTOTESTE #####......##.#...#.##......#####
+AUTOTESTE #####.........##.##.........#####
+AUTOTESTE #####......##.......##......#####
+AUTOTESTE ######......##.###.##......######
+AUTOTESTE ######.......#.###.#.......######
+AUTOTESTE #######...................#######
+AUTOTESTE ####.........................####
+AUTOTESTE ####.###.................###.####
+AUTOTESTE ####.####...............####.####
+AUTOTESTE ####.####.#...........#.####.####
+AUTOTESTE ###...###.###.......###.###...###
+AUTOTESTE ###.......#############.......###
+AUTOTESTE ###...#####################...###
+AUTOTESTE #################################
+AUTOTESTE #################################
+AUTOTESTE #################################
+[GAME] @@ Você retorna para o andar 79 da masmorra.
+AUTOTESTE JOGADOR andar=78 nome=15 nivel=33 vida=180 turnos=185 mortos=0 dado=317 tomado=677 mortes=12 itens=0 ouro=4346 seg=7
+AUTOTESTE EVENTO andar 79 (16): foi ao povoado Camulodun
+[GAME] @@ Você chegou a: Camulodun.
+AUTOTESTE JOGADOR andar=79 nome=16 nivel=33 vida=180 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=4346 seg=0
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 0 (Camulodun): aceitou missão de Captain Cathal (Inimigos derrotados: 0 de 50.)
+AUTOTESTE EVENTO andar 0 (Camulodun): aceitou missão de Lady Fionnuala (Você tem 4346 de ouro.)
+[GAME] ++ Você recebeu: poção da força
+AUTOTESTE EVENTO andar 0 (Camulodun): bebeu poção da força
+[GAME] ++ Uma força revigorante percorre seu corpo.
+[GAME] @@ Emblema desbloqueado: Fisiculturista Mestre (Alcance 18 pontos de força base).
+AUTOTESTE EVENTO andar 0 (Camulodun): comprou ração por 150
+AUTOTESTE EVENTO andar 0 (Camulodun): comprou ração por 150
+AUTOTESTE EVENTO andar 0 (Camulodun): comprou torta de abóbora por 150
+AUTOTESTE EVENTO andar 0 (Camulodun): comprou bengala doce por 150
+AUTOTESTE EVENTO andar 0 (Camulodun): comprou pergaminho do Aprimoramento por 300
+AUTOTESTE EVENTO andar 0 (Camulodun): comprou fragmentos por 175
+AUTOTESTE EVENTO andar 0 (Camulodun): mochila cheia: largou lança de arremesso
+AUTOTESTE EVENTO andar 0 (Camulodun): mochila cheia: largou armadura de escamas metabolizante
+AUTOTESTE EVENTO andar 0 (Camulodun): comeu ração
+[GAME] A comida estava deliciosa!
+AUTOTESTE EVENTO andar 0 (Camulodun): aceitou missão de Orla, the Librarian (Você tem 0 de 3.)
+AUTOTESTE EVENTO andar 0 (Camulodun): voltou do povoado
+[GAME] @@ Você retorna para o andar 79 da masmorra.
+AUTOTESTE JOGADOR andar=0 nome=Camulodun nivel=33 vida=180 turnos=85 mortos=0 dado=0 tomado=0 mortes=0 itens=1 ouro=2671 seg=1
+AUTOTESTE EVENTO andar 79 (16): voltou para um andar já visitado
+[GAME] Você pegou: ração
+[GAME] Você pegou: poção gélida
+AUTOTESTE EVENTO andar 79 (16): mochila cheia: largou martelo de guerra pressurizada
+AUTOTESTE EVENTO andar 79 (16): vendeu chicote por 60
+AUTOTESTE EVENTO andar 79 (16): vendeu lâmina rúnica por 80
+AUTOTESTE EVENTO andar 79 (16): vendeu machado grande por 100
+AUTOTESTE EVENTO andar 79 (16): vendeu escudo grande por 100
+AUTOTESTE EVENTO andar 79 (16): vendeu machado de batalha por 160
+AUTOTESTE EVENTO andar 79 (16): vendeu espada longa por 160
+AUTOTESTE EVENTO andar 79 (16): vendeu armadura de malha de antientropia por 60
+AUTOTESTE EVENTO andar 79 (16): vendeu armadura da tempestade por 80
+AUTOTESTE EVENTO andar 79 (16): vendeu armadura de malha por 240
+AUTOTESTE EVENTO andar 79 (16): vendeu armadura vampírica por 80
+AUTOTESTE EVENTO andar 79 (16): vendeu armadura de escamas do emaranhamento por 240
+AUTOTESTE EVENTO andar 79 (16): vendeu anel do poder por 74
+AUTOTESTE EVENTO andar 79 (16): vendeu anel da precisão por 225
+AUTOTESTE EVENTO andar 79 (16): comprou poção da cura por 600
+AUTOTESTE EVENTO andar 79 (16): comprou poção da cura por 600
+AUTOTESTE EVENTO andar 79 (16): ABRIU porta trancada
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 79 (16): comeu ração
+[GAME] A comida estava deliciosa!
+[GAME] Você pegou: pedra da clarividência
+[GAME] Você pegou: pedra de explosão
+[GAME] Você pegou: pedra de desarmar
+[GAME] ++ Você pegou: pergaminho do Aprimoramento
+AUTOTESTE EVENTO andar 79 (16): melhorou armadura de couro para +9
+AUTOTESTE EVENTO andar 79 (16): jogou poção gélida em ghoul anão
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] ++ Você pegou: poção da força
+AUTOTESTE EVENTO andar 79 (16): bebeu poção da força
+[GAME] ++ Uma força revigorante percorre seu corpo.
+[GAME] Uma armadilha incendiária oculta ativa!
+[GAME] ** Você está pegando fogo!
+AUTOTESTE EVENTO andar 79 (16): ABRIU porta trancada
+[GAME] Você pegou: ouro
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] Você derrotou ghoul anão.
+AUTOTESTE EVENTO andar 79 (16): bebeu Poção de Cura com 34/180 contra ghoul anão
+[GAME] ++ Suas feridas começam a fechar.
+AUTOTESTE EVENTO andar 79 (16): bebeu Poção de Cura com 58/180 contra ghoul anão
+[GAME] ++ Suas feridas começam a fechar.
+[GAME] ** Você está pegando fogo!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 79 (16): MORREU (nível 33, perto de elemental de fogo, fazendo luta com elemental de fogo, Ghoul Ghoul FireElemental Ghoul PactCopy Log PactGear Aim Evasion Healing Burning chão:9)
+[GAME] Você derrotou elemental de fogo.
+[GAME] Sua cópia pegou: varinha da onda de choque.
+[GAME] Sua cópia pegou: martelo de guerra pressurizada.
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você derrotou ghoul anão.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 79 (16): MORREU (nível 33, perto de espectro, fazendo luta com espectro, Wraith PactCopy Wraith Log PactGear Aim Evasion chão:1)
+[GAME] Sua cópia pegou: 202x ouro.
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 79 (16): comeu ração
+[GAME] A comida estava deliciosa!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] ** Seu equipamento parece mais fraco!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 79 (16): MORREU (nível 33, perto de anão bruxo, fazendo esperar, Warlock Log PactGear Aim Evasion Degrade chão:1)
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 79 (16): MORREU (nível 33, perto de anão bruxo, fazendo esperar, Warlock Log PactGear Aim Evasion Degrade chão:1)
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 79 (16): MORREU (nível 33, perto de anão bruxo, fazendo esperar, Warlock Log PactGear Aim Evasion Degrade chão:1)
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 79 (16): MORREU (nível 33, perto de anão bruxo, fazendo esperar, Warlock Log PactGear Aim Evasion Degrade chão:1)
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 79 (16): MORREU (nível 33, perto de anão bruxo, fazendo esperar, Warlock Log PactGear Aim Evasion Degrade chão:1)
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+AUTOTESTE EVENTO andar 79 (16): situação: luta com anão bruxo, alvo 738, herói em 773, vida 4/180
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 79 (16): MORREU (nível 33, perto de anão bruxo, fazendo esperar, Warlock Log PactGear Aim Evasion Degrade chão:1)
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 79 (16): MORREU (nível 33, perto de anão bruxo, fazendo esperar, Warlock Log PactGear Aim Evasion Degrade chão:1)
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 79 (16): MORREU (nível 33, perto de anão bruxo, fazendo esperar, Warlock Log PactGear Aim Evasion Degrade chão:1)
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 79 (16): MORREU (nível 33, perto de anão bruxo, fazendo esperar, Warlock Log PactGear Aim Evasion Degrade chão:1)
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 79 (16): MORREU (nível 33, perto de anão bruxo, fazendo esperar, Warlock Log PactGear Aim Evasion Degrade chão:1)
+AUTOTESTE EVENTO andar 79 (16): PULOU O ANDAR (morreu 12 vezes aqui (último: anão bruxo)): vai para o próximo
+AUTOTESTE MAPA andar 79 (36x42) herói em 773
+AUTOTESTE ####################################
+AUTOTESTE ####################################
+AUTOTESTE #########################.....######
+AUTOTESTE #########################......#####
+AUTOTESTE #########################......#####
+AUTOTESTE #########...............#......#####
+AUTOTESTE #########.#.#..#.#..#.#.#......#####
+AUTOTESTE #########...............#.....######
+AUTOTESTE #########...............############
+AUTOTESTE #########...............############
+AUTOTESTE #########.#.#..#.#..#.#.############
+AUTOTESTE #########...............############
+AUTOTESTE #########.#.#..#.#..#.#.############
+AUTOTESTE #########...............############
+AUTOTESTE #########...............############
+AUTOTESTE #########...............############
+AUTOTESTE #########.#.#..#.#..#.#.#.......####
+AUTOTESTE #######.#...............############
+AUTOTESTE #######.#######.#############.....##
+AUTOTESTE #####...#######......########.....##
+AUTOTESTE #####.###########....########.>...##
+AUTOTESTE #####..###......#@...########.....##
+AUTOTESTE ######.###......#....########.....##
+AUTOTESTE ######.###......#....########.....##
+AUTOTESTE ######.###......#..##########.....##
+AUTOTESTE ######.###......#..##########...####
+AUTOTESTE ######.##########..#####??????.?####
+AUTOTESTE ####...#........########?......?####
+AUTOTESTE ########...<....########?......?####
+AUTOTESTE ###...?#........########?......?####
+AUTOTESTE ###....#........#......#.......?####
+AUTOTESTE ###....#........########????????####
+AUTOTESTE ###....#........#.?????#############
+AUTOTESTE #################.....?#############
+AUTOTESTE ########.......##?....?#############
+AUTOTESTE ########.......##?....?#############
+AUTOTESTE ########.......##??????#############
+AUTOTESTE ########.......#####################
+AUTOTESTE ########.......#####################
+AUTOTESTE ########.......#####################
+AUTOTESTE ####################################
+AUTOTESTE ####################################
+[GAME] @@ Você retorna para o andar 80 da masmorra.
+[GAME] ** O cheiro de vegetação está bem forte no ar.
+AUTOTESTE JOGADOR andar=79 nome=16 nivel=33 vida=180 turnos=608 mortos=15 dado=1909 tomado=925 mortes=12 itens=7 ouro=3351 seg=23
+[GAME] Você derrotou espectro.
+[GAME] Você derrotou espectro.
+[GAME] Você pegou: pedra do sono profundo
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 80 (17): MORREU (nível 33, perto de espectro, fazendo luta com espectro, Wraith Wraith Wraith Wraith PactCopy Log PactGear Aim Evasion chão:2)
+[GAME] Você derrotou espectro.
+[GAME] Sua cópia pegou: ração de suprimento.
+[GAME] ++ Sua cópia te entregou 1 item.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 80 (17): MORREU (nível 33, perto de espectro, fazendo luta com espectro, Wraith Servant Wraith TormentedSpirit PactCopy Log PactGear Aim Evasion chão:2)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 80 (17): MORREU (nível 33, perto de espectro, fazendo luta com espectro, Servant Wraith Log PactGear Aim Evasion chão:2)
+[GAME] Você pegou: poção da pressa
+[GAME] Você pegou: ração
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 80 (17): MORREU (nível 33, perto de ninguém, fazendo pegar item, Servant Log PactGear Aim Evasion chão:14)
+[GAME] ++ Você pegou: pergaminho do Aprimoramento
+AUTOTESTE EVENTO andar 80 (17): melhorou cajado do míssil mágico para +10
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 80 (17): MORREU (nível 33, perto de ninguém, fazendo explorar, Servant Log PactGear Aim Evasion chão:14)
+AUTOTESTE EVENTO andar 80 (17): usou poção da pressa contra Anão Blindado
+[GAME] ** Você se sente enérgico!
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você está pegando fogo!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 80 (17): MORREU (nível 33, perto de piranha gigante, fazendo luta com piranha gigante, Piranha CustomMob Log PactGear Aim Evasion chão:14)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 80 (17): MORREU (nível 33, perto de piranha gigante, fazendo luta com piranha gigante, Servant Piranha CustomMob Log PactGear Aim Evasion chão:14)
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 80 (17): comeu torta de abóbora
+[GAME] A comida estava deliciosa!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 80 (17): MORREU (nível 33, perto de piranha gigante, fazendo luta com piranha gigante, Servant PactCopy Piranha CustomMob Log PactGear Aim Evasion chão:14)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 80 (17): MORREU (nível 33, perto de piranha gigante, fazendo luta com piranha gigante, Servant Servant PactCopy Piranha CustomMob Log PactGear Aim Evasion chão:14)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 80 (17): MORREU (nível 33, perto de piranha gigante, fazendo luta com piranha gigante, Servant Servant PactCopy Piranha CustomMob Log PactGear Aim Evasion chão:14)
+[GAME] @@ Emblema desbloqueado: Pescador não convencional (Mate 6 piranhas em um jogo).
+[GAME] Você derrotou piranha gigante.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Sua cópia ainda está viva. Você pode invocar de novo quando ela cair.
+[GAME] ** Você já tem servos demais.
+[GAME] @@ Emblema desbloqueado: Caçadora desbloqueada! (Desbloqueie a Caçadora acertando inimigos com armas de arremesso 10 vezes em um jogo).
+[GAME] ** Você se sente enfraquecido!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ** Você escorregou no gelo!
+[GAME] Você pegou: cubo de força
+[GAME] Você pegou: armadura de placa
+[GAME] Você pegou: caneta arcana
+[GAME] Sua cópia pegou: carpaccio congelado.
+[GAME] Sua cópia pegou: poção da cura.
+[GAME] Sua cópia bebeu: poção da cura.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 80 (17): MORREU (nível 34, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Servant Servant Log PactGear Aim Evasion Chill chão:2)
+[GAME] Você derrotou Monge Gélido.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] Você derrotou Anão Blindado.
+[GAME] Você pegou: espada larga sinistra
+[GAME] Você pegou: carpaccio congelado
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você pegou: poção de levitação
+[GAME] Você pegou: banana
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] ** Não há espaço para invocar.
+[GAME] ** Não há espaço ao seu lado.
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 80 (17): comeu bengala doce
+[GAME] A comida estava deliciosa!
+[GAME] Você derrotou Anão Blindado.
+[GAME] Você pegou: semente de magi-real
+[GAME] Sua cópia pegou: semente da grama-solar.
+[GAME] Sua cópia pegou: semente de ceguerva.
+[GAME] ** Você escorregou no gelo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+AUTOTESTE EVENTO andar 80 (17): ABRIU porta trancada
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] ** A sua varinha não suporta mais guardas.
+[GAME] Você ouve algo morrer a distância.
+[GAME] Você ouve algo morrer a distância.
+[GAME] Você pegou: pergaminho de identificação
+[GAME] Você derrotou Anão Blindado.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você não pode colocar uma guarda lá.
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 80 (17): comeu ração de suprimento
+[GAME] A comida estava deliciosa!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] Você pegou: ouro
+[GAME] ** Você foi paralisado!
+[GAME] Você pegou: semente de ceguerva
+[GAME] Sua cópia pegou: semente da grama-solar.
+[GAME] ** Você percebeu algo.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 80 (17): MORREU (nível 35, perto de golem, fazendo luta com golem, Ghoul Golem CustomMob Servant Log PactGear Aim Evasion chão:6)
+AUTOTESTE EVENTO andar 80 (17): PULOU O ANDAR (morreu 12 vezes aqui (último: golem)): vai para o próximo
+AUTOTESTE MAPA andar 80 (63x26) herói em 233
+AUTOTESTE ###############################################################
+AUTOTESTE ###############################################################
+AUTOTESTE ########################################?...###################
+AUTOTESTE ###......###############################??..@.......###########
+AUTOTESTE ###......###############################..??#.#...#.###########
+AUTOTESTE ###...#..#######...#.....####################.......###########
+AUTOTESTE ###...#..#######...#.....##############...###...#...###########
+AUTOTESTE ###...#..#######...#.....##############.#.###.......#.#########
+AUTOTESTE ###...#..#######.<.#.....##.....#.....#.....#.#...#.#.#########
+AUTOTESTE ###...#..#####.#...#............#....########....?..#...#######
+AUTOTESTE ##############.###############.####.###########################
+AUTOTESTE ##.............############.....#....##################......##
+AUTOTESTE ##.......##################..#.......##################..>...##
+AUTOTESTE ##.......##################..#..##.#############...#..#......##
+AUTOTESTE ##.......###########...####..#..#....#######.....###..#########
+AUTOTESTE ##.......#...........#...#...#..#....#######.#.#.###..#########
+AUTOTESTE ##########????????##...#####.#####....#......#...##############
+AUTOTESTE ##########????????#############################.###############
+AUTOTESTE ############################.##################################
+AUTOTESTE ##########################.....#############......#############
+AUTOTESTE ##########################.....#############......#############
+AUTOTESTE ##########################.....#############......#############
+AUTOTESTE ##########################.....#############......#############
+AUTOTESTE ##########################.....################################
+AUTOTESTE ###############################################################
+AUTOTESTE ###############################################################
+[GAME] @@ Você retorna para o andar 81 da masmorra.
+[GAME] ** Você ouve água respingando ao seu redor.
+AUTOTESTE JOGADOR andar=80 nome=17 nivel=35 vida=190 turnos=926 mortos=25 dado=3719 tomado=1175 mortes=12 itens=16 ouro=3745 seg=31
+AUTOTESTE JOGADOR resultado=concluida (fim do trecho)
+AUTOTESTE JOGADOR andar=81 nome=18 nivel=35 vida=190 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=3745 seg=0
+AUTOTESTE JOGADOR fim (fim do trecho) SUMMONER andar=81 nivel=35 mortes=59 primeira_morte_andar=62 faltou_comida=6 missoes=1/8 gastou=7025 vendeu=1659 runa=0 desmontou=0 forjou=0 poderes={Erguer Mortos=96; Onda de Impacto=51; Dreno=413; Invocar Aliado=100} alquimia={} sem_tempo={luta com espectro=3; luta com aranha da caverna=35; ir à loja=20; explorar=21; luta com Gnoll Caçador=45; fugir do gás/fogo=5; luta com ghoul anão=28; luta com anão bruxo=74; luta com Gnoll Bruto=6; luta com Quebra-Rochas=14; luta com necromante=3; falar com Lorcan; the Hunter=1; falar com Eithne; the Smith=243; luta com Dragão Vermelho=23; descer=65; luta com Vampiro=5; luta com Mestre=5; luta com Homem-Lagarto=30; pegar item=21; luta com ladrão louco=6; luta com Tarântula=23; luta com gnoll xamã=22; luta com Anão Ancião=13; luta com Brigão=2; luta com guardião invocado=1; luta com Homem-Morcego=2; luta com guarda da prisão=13; luta com General Anão=13; abrir porta trancada=1; pisar no capim (sementes)=7; luta com Morcego Vampiro=23; luta com piranha gigante=2; luta com mímico=3; luta com Anão Blindado=5; luta com Goblin=20; luta com Garimpeiro=22} portas=14 sementes=5 erros_do_robo=0 minutos=6 build=cajado do míssil mágico +10 | armadura de couro +9
+AUTOTESTE AVISO erros registrados no teste: 0
+AUTOTESTE FIM
+
+[Incubating] Problems report is available at: file:///home/runner/work/custom-pixel-dungeon/custom-pixel-dungeon/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 8m 2s
+15 actionable tasks: 15 executed
+SAIDA 0

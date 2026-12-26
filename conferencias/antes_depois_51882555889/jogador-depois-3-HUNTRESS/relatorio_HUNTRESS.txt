@@ -1,0 +1,1542 @@
+JOGADOR inicio HUNTRESS limite 100 min, runa: não tem
+EVENTO andar 0 (null): subclasse SNIPER
+EVENTO andar 0 (null): começa no andar 50 no nível 23
+EVENTO andar 50 (9s): foi ao povoado Carn Dubh
+JOGADOR andar=50 nome=9s nivel=23 vida=130 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=0
+EVENTO andar 0 (CarnDubh): aceitou missão de Brother Fergus (Você tem 0 de 1.)
+EVENTO andar 0 (CarnDubh): aceitou missão de Morag, the Gravedigger (Inimigos derrotados: 0 de 25.)
+EVENTO andar 0 (CarnDubh): voltou do povoado
+JOGADOR andar=0 nome=CarnDubh nivel=23 vida=130 turnos=34 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=0
+EVENTO andar 50 (9s): voltou para um andar já visitado
+EVENTO andar 50 (9s): situação: luta com Mestre, alvo 841, herói em 902, vida 130/130
+EVENTO andar 50 (9s): comeu ração
+EVENTO andar 50 (9s): situação: esperar, alvo 841, herói em 902, vida 130/130
+EVENTO andar 50 (9s): situação: esperar, alvo 841, herói em 902, vida 130/130
+EVENTO andar 50 (9s): comeu ração
+EVENTO andar 50 (9s): situação: luta com Mestre, alvo 841, herói em 902, vida 130/130
+EVENTO andar 50 (9s): comeu ração
+EVENTO andar 50 (9s): situação: luta com Mestre, alvo 841, herói em 902, vida 130/130
+EVENTO andar 50 (9s): situação: luta com Mestre, alvo 841, herói em 902, vida 130/130
+EVENTO andar 50 (9s): comeu ração
+EVENTO andar 50 (9s): situação: luta com Mestre, alvo 841, herói em 902, vida 130/130
+EVENTO andar 50 (9s): lento: 5548 quadros, 2784 decisões, relógio 1411, pronto=true ação=- fazendo luta com Mestre alvo 841 herói em 902
+EVENTO andar 50 (9s): situação: luta com Mestre, alvo 841, herói em 902, vida 130/130
+EVENTO andar 50 (9s): PULOU O ANDAR (andar longo demais): vai para o próximo
+MAPA andar 50 (32x60) herói em 902
+################################
+################################
+#########################.#.####
+####.....################.#.####
+####.....#########......#.#.####
+####.....#########......#.#.####
+####.....#########.>....#.#.####
+####.....#.#####.#......#.#.####
+####.....#.......#......#.#.####
+##########.########.....########
+##########.########......#######
+##########.########......#######
+##########.########...#..#######
+##########.########...#..#######
+##########.#########..##########
+##########.########......#######
+#######....########......#######
+################################
+#######.##??????########.#######
+####....##?....?########.#######
+####...###?.....#.######.#######
+####...###??????#........#######
+####...#########################
+####...##...............########
+####.####...............########
+#########..###########..########
+###....##..#....#....#..########
+###....##..#....#....#..########
+###...@##..###########..########
+###.<..##..#....#....#..########
+###....##..#....#....#..########
+###....##..###########..########
+#########..#....#....#........##
+###..####..#....#....#........##
+###..####..###########..##..####
+####.####...............#.....##
+####....#...............#.....##
+#########################.....##
+##############...#...###########
+################.#.#############
+##############.#.#.#.###########
+##############.......###########
+################################
+####...#....#.#...##############
+####.###..#.#...#.##############
+####...#.####.##################
+####.#.#.#.#......##############
+######.#.#.#.###################
+####.....#.#.#....##############
+####..#.##.#.#.#################
+#######....#......##############
+####.....#...###################
+#######.####....#.##############
+####.#...#....#.#.##############
+####.######.#.#...##############
+####........#.##################
+######.###.##..#..##############
+####.....#..#.....##############
+################################
+################################
+JOGADOR andar=50 nome=9s nivel=23 vida=130 turnos=1505 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=130
+EVENTO andar 51 (9z1): MORREU (nível 23, perto de ladrão louco, fazendo luta com ladrão louco, Thief Jailer Log NatureBerriesDropped RejuvenatingStepsFurrow FollowupStrikeTracker SpiritFocus chão:1)
+EVENTO andar 51 (9z1): comeu baga da masmorra
+EVENTO andar 51 (9z1): MORREU (nível 23, perto de ladrão louco, fazendo luta com ladrão louco, Thief Log NatureBerriesDropped SpiritFocus SeedCounter chão:1)
+EVENTO andar 51 (9z1): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 51 (9z1): mochila (8/41): PotionOfHealing Ankh Ankh Ankh Ankh SpiritBow Waterskin VelvetPouch(0) fome=450
+EVENTO andar 51 (9z1): comeu ração
+EVENTO andar 51 (9z1): ABRIU porta trancada
+EVENTO andar 51 (9z1): bebeu Poção de Cura com 24/130 contra Cópia de Sombra do Tengu
+JOGADOR andar=51 nome=9z1 nivel=23 vida=130 turnos=423 mortos=14 dado=1132 tomado=411 mortes=2 itens=3 ouro=720 seg=13
+EVENTO andar 52 (10): ABRIU porta trancada
+EVENTO andar 52 (10): jogou poção da chama líquida em Tengu
+EVENTO andar 52 (10): PULOU O ANDAR (não achou a escada para 11): vai para o próximo
+MAPA andar 52 (32x32) herói em 777
+################################
+################################
+################################
+#########...####################
+#########.<.####################
+#########...####################
+#########...####################
+################################
+##########.#####################
+##########.#####################
+######...#.#...#################
+######...#.#...#################
+######...#.#...#################
+######...#.#...#################
+######...#.#...#################
+##########.#####################
+######...#.#...#################
+######...#.#...#################
+######...#.#...#################
+######...#.#...#################
+######...#.#...#################
+##########.#####################
+##########.#####################
+################################
+#######..@....##################
+#######.......##################
+#######.......##################
+#######.......##################
+#######.......##################
+#######.......##################
+#######.......##################
+################################
+JOGADOR andar=52 nome=10 nivel=23 vida=130 turnos=36 mortos=0 dado=10 tomado=11 mortes=0 itens=0 ouro=720 seg=0
+EVENTO andar 53 (11): foi ao povoado Caer Rhew
+JOGADOR andar=53 nome=11 nivel=23 vida=130 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=720 seg=0
+EVENTO andar 0 (CaerRhew): aceitou missão de Eithne, the Smith (Você tem 0 de 15.)
+EVENTO andar 0 (CaerRhew): aceitou missão de Saoirse, the Healer (Você tem 0 de 3.)
+EVENTO andar 0 (CaerRhew): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 0 (CaerRhew): mochila (8/41): PotionOfHealing Ankh Ankh Ankh Ankh SpiritBow Waterskin VelvetPouch(0) fome=450
+EVENTO andar 0 (CaerRhew): comeu ração
+EVENTO andar 0 (CaerRhew): aceitou missão de Lorcan, the Hunter (Inimigos derrotados: 0 de 40.)
+EVENTO andar 0 (CaerRhew): voltou do povoado
+JOGADOR andar=0 nome=CaerRhew nivel=23 vida=130 turnos=65 mortos=0 dado=0 tomado=1 mortes=0 itens=0 ouro=720 seg=1
+EVENTO andar 53 (11): voltou para um andar já visitado
+EVENTO andar 53 (11): comprou bengala doce por 300
+EVENTO andar 53 (11): comprou ração pequena por 150
+EVENTO andar 53 (11): comprou ração pequena por 150
+EVENTO andar 53 (11): comeu bengala doce
+EVENTO andar 53 (11): MORREU (nível 23, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow chão:29)
+EVENTO andar 53 (11): bebeu Poção de Cura com 32/130 contra Quebra-Rochas
+EVENTO andar 53 (11): situação: luta com Morcego Vampiro, alvo 884, herói em 788, vida 130/130
+EVENTO andar 53 (11): situação: luta com Morcego Vampiro, alvo 884, herói em 788, vida 130/130
+EVENTO andar 53 (11): comeu ração pequena
+EVENTO andar 53 (11): situação: luta com Quebra-Rochas, alvo 754, herói em 755, vida 8/130
+EVENTO andar 53 (11): comeu ração pequena
+EVENTO andar 53 (11): MORREU (nível 24, perto de Morcego Vampiro, fazendo esperar, BlueShaman Log NatureBerriesDropped SpiritFocus SeedCounter FollowupStrikeTracker chão:29)
+EVENTO andar 53 (11): situação: luta com Morcego Vampiro, alvo 884, herói em 785, vida 33/135
+EVENTO andar 53 (11): MORREU (nível 24, perto de Morcego Vampiro, fazendo esperar, BlueShaman Log NatureBerriesDropped SpiritFocus SeedCounter chão:29)
+EVENTO andar 53 (11): MORREU (nível 24, perto de Morcego Vampiro, fazendo esperar, BlueShaman Log NatureBerriesDropped SpiritFocus SeedCounter chão:29)
+EVENTO andar 53 (11): MORREU (nível 24, perto de Morcego Vampiro, fazendo esperar, BlueShaman Log NatureBerriesDropped SpiritFocus SeedCounter chão:29)
+EVENTO andar 53 (11): MORREU (nível 24, perto de Morcego Vampiro, fazendo esperar, BlueShaman Log NatureBerriesDropped SpiritFocus SeedCounter chão:29)
+EVENTO andar 53 (11): MORREU (nível 24, perto de Morcego Vampiro, fazendo esperar, BlueShaman Log NatureBerriesDropped SpiritFocus SeedCounter chão:29)
+EVENTO andar 53 (11): MORREU (nível 24, perto de Morcego Vampiro, fazendo esperar, BlueShaman Log NatureBerriesDropped SpiritFocus SeedCounter chão:29)
+EVENTO andar 53 (11): MORREU (nível 24, perto de Morcego Vampiro, fazendo esperar, BlueShaman Log NatureBerriesDropped SpiritFocus SeedCounter chão:29)
+EVENTO andar 53 (11): MORREU (nível 24, perto de Morcego Vampiro, fazendo esperar, BlueShaman Log NatureBerriesDropped SpiritFocus SeedCounter chão:29)
+EVENTO andar 53 (11): MORREU (nível 24, perto de Morcego Vampiro, fazendo esperar, BlueShaman Log NatureBerriesDropped SpiritFocus SeedCounter chão:29)
+EVENTO andar 53 (11): MORREU (nível 24, perto de Morcego Vampiro, fazendo esperar, BlueShaman Log NatureBerriesDropped SpiritFocus SeedCounter chão:29)
+EVENTO andar 53 (11): PULOU O ANDAR (morreu 12 vezes aqui (último: Morcego Vampiro)): vai para o próximo
+MAPA andar 53 (32x50) herói em 785
+################################
+################################
+##############.......###########
+##############.......###########
+##############.......###########
+##############.......###########
+##############.......###########
+##############.......###########
+##########...###################
+##########.#.#......##??????.###
+##########...#.......#??????.###
+###########.##...<.?.#??????.###
+#########....#.......#??????.###
+#########.#.###.....##??????.###
+########....####################
+########.##########....#########
+########.##########....#########
+########.#########..??..#??#??##
+##############...#..??..#?...?##
+###.......?###...#..??..##...###
+##..?....??.##.#.##....##?...?##
+##..??......##...##.....#..#??##
+##...????...####################
+##....???...###....#...??#######
+##....???...##...@##.????#######
+##.....??...##....##..???#######
+##..........####################
+##.....??...##.#####.....#######
+###.....??..##....#......#######
+##############.####......#######
+######...#####.####......#######
+######.#.#####.####.....########
+######...##########...##########
+########.##......##...##########
+###########......#....##########
+######...##......#....##########
+#####.....#.....##..>.##########
+#####.....########....##########
+######....########....##########
+##################...###########
+#########...####################
+#########??........#############
+#########???####################
+#########???####################
+#########???####################
+################################
+################################
+################################
+################################
+################################
+JOGADOR andar=53 nome=11 nivel=24 vida=135 turnos=831 mortos=5 dado=432 tomado=619 mortes=12 itens=0 ouro=374 seg=77
+EVENTO andar 54 (12): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 54 (12): mochila (7/41): Ankh Ankh Ankh Ankh SpiritBow Waterskin VelvetPouch(0) fome=450
+EVENTO andar 54 (12): comeu ração
+EVENTO andar 54 (12): MORREU (nível 24, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute gás:ToxicGas Log NatureBerriesDropped SpiritFocus SeedCounter chão:6)
+EVENTO andar 54 (12): MORREU (nível 24, perto de DM-200, fazendo luta com DM-200, DM200 Brute gás:ToxicGas Log NatureBerriesDropped SpiritFocus SeedCounter chão:6)
+EVENTO andar 54 (12): MORREU (nível 24, perto de DM-200, fazendo luta com DM-200, DM200 Brute Log NatureBerriesDropped SpiritFocus SeedCounter chão:6)
+EVENTO andar 54 (12): MORREU (nível 24, perto de Gnoll Bruto, fazendo luta com DM-200, Brute Log NatureBerriesDropped SpiritFocus SeedCounter chão:6)
+EVENTO andar 54 (12): MORREU (nível 24, perto de ninguém, fazendo luta com Torreta Mágica, Log NatureBerriesDropped SpiritFocus SeedCounter FollowupStrikeTracker chão:6)
+EVENTO andar 54 (12): MORREU (nível 24, perto de ninguém, fazendo pegar item, CustomMob Log NatureBerriesDropped SpiritFocus SeedCounter FollowupStrikeTracker chão:20)
+EVENTO andar 54 (12): MORREU (nível 24, perto de ninguém, fazendo pegar item, Log NatureBerriesDropped SpiritFocus SeedCounter chão:1)
+EVENTO andar 54 (12): MORREU (nível 24, perto de Goblin, fazendo pegar item, CustomMob Log NatureBerriesDropped SpiritFocus SeedCounter FollowupStrikeTracker chão:1)
+EVENTO andar 54 (12): MORREU (nível 24, perto de ninguém, fazendo pegar item, Log NatureBerriesDropped SpiritFocus SeedCounter chão:29)
+EVENTO andar 54 (12): MORREU (nível 24, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute Log NatureBerriesDropped SpiritFocus SeedCounter chão:29)
+EVENTO andar 54 (12): MORREU (nível 24, perto de Goblin, fazendo luta com Goblin, CustomMob Log NatureBerriesDropped SpiritFocus SeedCounter chão:29)
+EVENTO andar 54 (12): MORREU (nível 24, perto de Garimpeiro, fazendo luta com Garimpeiro, CustomMob Log NatureBerriesDropped SpiritFocus SeedCounter chão:20)
+EVENTO andar 54 (12): PULOU O ANDAR (morreu 12 vezes aqui (último: Garimpeiro)): vai para o próximo
+MAPA andar 54 (36x45) herói em 452
+####################################
+####################################
+####################......##########
+####################......##########
+####################..#...##########
+####################..#...##########
+#############??????#..#...##########
+#############??????#..#...##########
+#############??????#..#...##########
+#############??????#..#...##########
+#############?...??#################
+#############?.#.........###########
+###.........#....??#@.>...##########
+###.##..##.#########......##########
+###.#....#.#########......##########
+###........#########......##########
+###........##########.....##########
+###.#....#.###########....##########
+###.##..##.###########.....??....###
+###.........##########.....??.....##
+###########.##########............##
+######################....?????.??##
+###########.??########....?????.??##
+###########...########....???.....##
+#############.###...##.....??.....##
+###########.#...#....#............##
+########....#??.#..<.#.....??.....##
+########....#???#....#.....??....###
+########....#???#....#.....#########
+########....#???##...#.......#######
+########....#???######........######
+########....#####....#........######
+#################.####........######
+#################..#.#........######
+#################....#........######
+#################.#.##........######
+#################.#..#........######
+#################.#..##......#######
+####################################
+###############.....################
+###############.....################
+###############.....################
+###############.....################
+####################################
+####################################
+JOGADOR andar=54 nome=12 nivel=24 vida=135 turnos=328 mortos=7 dado=869 tomado=426 mortes=12 itens=1 ouro=374 seg=18
+EVENTO andar 55 (13): foi ao povoado Carn Dubh
+JOGADOR andar=55 nome=13 nivel=24 vida=135 turnos=1 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=374 seg=0
+EVENTO andar 0 (CarnDubh): CUMPRIU missão de Morag, the Gravedigger
+EVENTO andar 0 (CarnDubh): melhorou luvas cravejadas para +8
+EVENTO andar 0 (CarnDubh): voltou do povoado
+JOGADOR andar=0 nome=CarnDubh nivel=24 vida=135 turnos=20 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=374 seg=0
+EVENTO andar 55 (13): voltou para um andar já visitado
+EVENTO andar 55 (13): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 55 (13): mochila (8/41): PotionOfLevitation Ankh Ankh Ankh Ankh SpiritBow Waterskin VelvetPouch(0) fome=450
+EVENTO andar 55 (13): comeu ração
+EVENTO andar 55 (13): situação: luta com Morcego Vampiro, alvo 537, herói em 633, vida 52/135
+EVENTO andar 55 (13): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 55 (13): mochila (8/41): PotionOfLevitation Ankh Ankh Ankh Ankh SpiritBow Waterskin VelvetPouch(0) fome=450
+EVENTO andar 55 (13): comeu ração
+EVENTO andar 55 (13): situação: luta com Morcego Vampiro, alvo 537, herói em 633, vida 69/135
+EVENTO andar 55 (13): situação: luta com Morcego Vampiro, alvo 537, herói em 633, vida 86/135
+EVENTO andar 55 (13): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 55 (13): mochila (8/41): PotionOfLevitation Ankh Ankh Ankh Ankh SpiritBow Waterskin VelvetPouch(0) fome=450
+EVENTO andar 55 (13): comeu ração
+EVENTO andar 55 (13): situação: luta com Morcego Vampiro, alvo 537, herói em 633, vida 103/135
+EVENTO andar 55 (13): situação: luta com Morcego Vampiro, alvo 537, herói em 633, vida 120/135
+EVENTO andar 55 (13): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 55 (13): comeu ração
+EVENTO andar 55 (13): situação: luta com Morcego Vampiro, alvo 537, herói em 633, vida 135/135
+EVENTO andar 55 (13): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 55 (13): comeu ração
+EVENTO andar 55 (13): situação: luta com Morcego Vampiro, alvo 537, herói em 633, vida 135/135
+EVENTO andar 55 (13): situação: luta com Morcego Vampiro, alvo 537, herói em 633, vida 135/135
+EVENTO andar 55 (13): lento: 6014 quadros, 3016 decisões, relógio 4736, pronto=true ação=- fazendo luta com Morcego Vampiro alvo 537 herói em 633
+EVENTO andar 55 (13): PULOU O ANDAR (andar longo demais): vai para o próximo
+MAPA andar 55 (33x34) herói em 633
+#################################
+#################################
+#############......##############
+########....#.????.#.......######
+#######.....#??????#....>..######
+#######.....########.......######
+#######.....#########......######
+#######.....#####################
+########....#.....########.######
+#############.....#######...#####
+####.....####.....#######.#.#####
+###....<.####.....##.#..#...#####
+###.....#####....##..##.#########
+####################....#......##
+##..#####################......##
+##.######...#############......##
+##.######.......??......#.....###
+##..######......??......#########
+###.#########...........#.????.##
+###...@.....#?.?????....#??????##
+########.#.##?.?????....#??..??##
+########...##....???....#??????##
+#########...#......??...#??..??##
+#########.###...........#??????##
+#############.......??..#.????.##
+######......##......??.##########
+######......#####################
+#################################
+######...#..#####################
+######...#..#####################
+######...#..#####################
+######...#..#####################
+#################################
+#################################
+JOGADOR andar=55 nome=13 nivel=24 vida=135 turnos=1512 mortos=0 dado=0 tomado=1 mortes=0 itens=0 ouro=374 seg=119
+EVENTO andar 56 (14): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 56 (14): mochila (8/41): PotionOfLevitation Ankh Ankh Ankh Ankh SpiritBow Waterskin VelvetPouch(0) fome=450
+EVENTO andar 56 (14): comeu ração
+EVENTO andar 56 (14): MORREU (nível 24, perto de ninguém, fazendo luta com Torreta Mágica, Log NatureBerriesDropped SpiritFocus SeedCounter FollowupStrikeTracker chão:1)
+EVENTO andar 56 (14): MORREU (nível 24, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, Log NatureBerriesDropped SpiritFocus SeedCounter FollowupStrikeTracker chão:29)
+EVENTO andar 56 (14): MORREU (nível 24, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, CustomMob RockWorm Log NatureBerriesDropped SpiritFocus SeedCounter chão:29)
+EVENTO andar 56 (14): MORREU (nível 24, perto de Torreta Mágica, fazendo luta com Torreta Mágica, CustomMob Log NatureBerriesDropped SpiritFocus SeedCounter chão:29)
+EVENTO andar 56 (14): MORREU (nível 24, perto de Garimpeiro, fazendo luta com Garimpeiro, CustomMob Log NatureBerriesDropped SpiritFocus SeedCounter FollowupStrikeTracker chão:1)
+EVENTO andar 56 (14): MORREU (nível 24, perto de Garimpeiro, fazendo luta com Garimpeiro, CustomMob Log NatureBerriesDropped SpiritFocus SeedCounter chão:1)
+EVENTO andar 56 (14): bebeu poção da força
+EVENTO andar 56 (14): comeu ração
+EVENTO andar 56 (14): MORREU (nível 25, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute CustomMob Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow FollowupStrikeTracker chão:1)
+EVENTO andar 56 (14): MORREU (nível 25, perto de ninguém, fazendo explorar, Log NatureBerriesDropped SpiritFocus SeedCounter chão:20)
+EVENTO andar 56 (14): MORREU (nível 25, perto de Torreta Mágica, fazendo luta com Torreta Mágica, CustomMob Log NatureBerriesDropped SpiritFocus SeedCounter chão:1)
+EVENTO andar 56 (14): MORREU (nível 25, perto de Morcego Vampiro, fazendo luta com Morcego Vampiro, Bat CustomMob Log NatureBerriesDropped SpiritFocus SeedCounter chão:6)
+EVENTO andar 56 (14): MORREU (nível 25, perto de ninguém, fazendo luta com Torreta Mágica, Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow FollowupStrikeTracker chão:6)
+JOGADOR andar=56 nome=14 nivel=25 vida=140 turnos=357 mortos=14 dado=1475 tomado=536 mortes=11 itens=6 ouro=566 seg=12
+EVENTO andar 57 (14a): jogou poção de gás tóxico em Goblin
+EVENTO andar 57 (14a): MORREU (nível 25, perto de Goblin, fazendo luta com Goblin, CustomMob Log NatureBerriesDropped SpiritFocus SeedCounter FollowupStrikeTracker chão:7)
+EVENTO andar 57 (14a): MORREU (nível 25, perto de ninguém, fazendo explorar, Log NatureBerriesDropped SpiritFocus SeedCounter chão:1)
+EVENTO andar 57 (14a): MORREU (nível 25, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute Log NatureBerriesDropped SpiritFocus SeedCounter chão:1)
+EVENTO andar 57 (14a): MORREU (nível 25, perto de ninguém, fazendo explorar, CustomMob Log NatureBerriesDropped SpiritFocus SeedCounter chão:1)
+EVENTO andar 57 (14a): MORREU (nível 25, perto de ninguém, fazendo explorar, gás:ToxicGas Log NatureBerriesDropped SpiritFocus SeedCounter chão:1)
+EVENTO andar 57 (14a): comeu ração
+EVENTO andar 57 (14a): MORREU (nível 25, perto de ninguém, fazendo descer, Log NatureBerriesDropped SpiritFocus SeedCounter Haste chão:1)
+EVENTO andar 57 (14a): MORREU (nível 25, perto de Golem de Rocha Negra, fazendo luta com Golem de Rocha Negra, BedrockGolem Log NatureBerriesDropped SpiritFocus SeedCounter chão:1)
+EVENTO andar 57 (14a): MORREU (nível 25, perto de Golem de Rocha Negra, fazendo luta com Golem de Rocha Negra, BedrockGolem Log NatureBerriesDropped SpiritFocus SeedCounter chão:1)
+EVENTO andar 57 (14a): MORREU (nível 25, perto de Golem de Rocha Negra, fazendo luta com Golem de Rocha Negra, BedrockGolem Log NatureBerriesDropped SpiritFocus SeedCounter chão:1)
+EVENTO andar 57 (14a): MORREU (nível 25, perto de Golem de Rocha Negra, fazendo luta com Golem de Rocha Negra, BedrockGolem Log NatureBerriesDropped SpiritFocus SeedCounter chão:1)
+EVENTO andar 57 (14a): MORREU (nível 25, perto de Golem de Rocha Negra, fazendo luta com Golem de Rocha Negra, BedrockGolem Log NatureBerriesDropped SpiritFocus SeedCounter chão:1)
+EVENTO andar 57 (14a): MORREU (nível 25, perto de Golem de Rocha Negra, fazendo luta com Golem de Rocha Negra, BedrockGolem Log NatureBerriesDropped SpiritFocus SeedCounter chão:1)
+EVENTO andar 57 (14a): PULOU O ANDAR (morreu 12 vezes aqui (último: Golem de Rocha Negra)): vai para o próximo
+MAPA andar 57 (32x32) herói em 522
+################################
+################################
+################################
+################################
+################################
+###.........................####
+###.##...................##.####
+###.##...................##.####
+###.........................####
+###.........................####
+###.........................####
+###.........................####
+###.........................####
+###........###...###........####
+###........###...###........####
+###.........................####
+###.......@###...###........####
+###........###...###........####
+###.........................####
+###.........................####
+###.........................####
+###.........................####
+###.........................####
+###.##...................##.####
+###.##...................##.####
+###.........................####
+################################
+################################
+################################
+################################
+################################
+################################
+JOGADOR andar=57 nome=14a nivel=25 vida=140 turnos=186 mortos=5 dado=662 tomado=413 mortes=12 itens=0 ouro=566 seg=8
+EVENTO andar 58 (14b): MORREU (nível 25, perto de Morcego Vampiro, fazendo luta com Morcego Vampiro, Bat Log NatureBerriesDropped SpiritFocus SeedCounter chão:6)
+EVENTO andar 58 (14b): MORREU (nível 25, perto de Torreta Mágica, fazendo luta com Torreta Mágica, CustomMob DM200 Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow chão:1)
+EVENTO andar 58 (14b): MORREU (nível 25, perto de DM-200, fazendo luta com DM-200, DM200 Log NatureBerriesDropped SpiritFocus SeedCounter chão:1)
+EVENTO andar 58 (14b): MORREU (nível 25, perto de DM-200, fazendo luta com DM-200, DM200 Log NatureBerriesDropped SpiritFocus SeedCounter chão:1)
+EVENTO andar 58 (14b): MORREU (nível 25, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm DM200 Log NatureBerriesDropped SpiritFocus SeedCounter chão:1)
+EVENTO andar 58 (14b): MORREU (nível 25, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm DM200 Log NatureBerriesDropped SpiritFocus SeedCounter chão:1)
+EVENTO andar 58 (14b): MORREU (nível 25, perto de DM-200, fazendo luta com DM-200, CustomMob DM200 Log NatureBerriesDropped SpiritFocus SeedCounter chão:6)
+EVENTO andar 58 (14b): MORREU (nível 26, perto de DM-200, fazendo luta com DM-200, DM200 Log NatureBerriesDropped SpiritFocus SeedCounter chão:6)
+EVENTO andar 58 (14b): ABRIU porta trancada
+EVENTO andar 58 (14b): comeu ração de suprimento
+EVENTO andar 58 (14b): MORREU (nível 26, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute Log NatureBerriesDropped SpiritFocus SeedCounter chão:20)
+EVENTO andar 58 (14b): MORREU (nível 26, perto de Goblin, fazendo luta com Goblin, CustomMob Log NatureBerriesDropped SpiritFocus SeedCounter chão:29)
+EVENTO andar 58 (14b): MORREU (nível 26, perto de Garimpeiro, fazendo luta com Garimpeiro, CustomMob Log NatureBerriesDropped SpiritFocus SeedCounter chão:1)
+EVENTO andar 58 (14b): MORREU (nível 26, perto de ninguém, fazendo pisar no capim (sementes), gás:Fire Log NatureBerriesDropped SpiritFocus SeedCounter chão:30)
+EVENTO andar 58 (14b): PULOU O ANDAR (morreu 12 vezes aqui (último: algo que não via)): vai para o próximo
+MAPA andar 58 (32x51) herói em 1487
+################################
+################################
+##################...?##########
+#################....??#########
+############...##...??.#########
+###########.<...#..??..#########
+###########.....#.??...#########
+###########.....#.??...#########
+###########.....#......#########
+###########.....##??...#########
+############...#################
+#####################?...?######
+###########?.??######?.#.?######
+###########...?######?...?######
+###########.#.?######???.?######
+####....###...?#########.#######
+###......##??.?#########.#######
+##...??...#??.?#######...#######
+##..????..############.#########
+##..????..##.......###.#########
+##...??...##.........#.#########
+###.......######..##############
+####....#.####...###############
+#############...######????????##
+#########.##.........#.???????##
+#########..#.........#.???????##
+##########.#..##.....#....????##
+##########.#####################
+##########.#...#.###.##.......##
+##########.#...#.#...##.......##
+#########..#...#...####.......##
+#########.###..#.#.#############
+################################
+#########.............##########
+########...............#########
+########...?.....>.....#########
+########..?????#.......#########
+########.......##.....##########
+########.??....#################
+#########?.....######.......####
+#####################.......####
+#############......##.......####
+#############.....??#...#...####
+#############...?.?.#.......####
+#############..??...#.......####
+#############.??....#.......####
+#############??@....############
+#############?......############
+##############.....#############
+################################
+################################
+JOGADOR andar=58 nome=14b nivel=26 vida=145 turnos=425 mortos=12 dado=1400 tomado=474 mortes=12 itens=6 ouro=787 seg=18
+EVENTO andar 59 (14c): foi ao povoado Caer Rhew
+JOGADOR andar=59 nome=14c nivel=26 vida=145 turnos=1 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=787 seg=0
+EVENTO andar 0 (CaerRhew): CUMPRIU missão de Saoirse, the Healer
+EVENTO andar 0 (CaerRhew): CUMPRIU missão de Lorcan, the Hunter
+EVENTO andar 0 (CaerRhew): voltou do povoado
+JOGADOR andar=0 nome=CaerRhew nivel=26 vida=145 turnos=43 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=787 seg=0
+EVENTO andar 59 (14c): voltou para um andar já visitado
+EVENTO andar 59 (14c): bebeu Poção de Cura com 41/145 contra Gnoll Bruto
+EVENTO andar 59 (14c): comeu salgado
+EVENTO andar 59 (14c): bebeu Poção de Cura com 46/145 contra Homem-Morcego
+EVENTO andar 59 (14c): leu pergaminho do acalento contra Vampiro
+EVENTO andar 59 (14c): MORREU (nível 26, perto de Homem-Lagarto, fazendo luta com Homem-Lagarto, CustomMob CustomMob Log NatureBerriesDropped SpiritFocus SeedCounter chão:30)
+EVENTO andar 59 (14c): MORREU (nível 26, perto de aranha da caverna, fazendo esperar, Log NatureBerriesDropped SpiritFocus SeedCounter Roots chão:30)
+EVENTO andar 59 (14c): MORREU (nível 26, perto de Matriarca das Teias, fazendo luta com Matriarca das Teias, WebMatriarch Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow Roots chão:1)
+EVENTO andar 59 (14c): MORREU (nível 26, perto de Homem-Lagarto, fazendo fugir do gás/fogo, CustomMob Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow chão:14)
+EVENTO andar 59 (14c): comeu banana
+EVENTO andar 59 (14c): MORREU (nível 26, perto de Morcego Vampiro, fazendo luta com Morcego Vampiro, Bat Log NatureBerriesDropped SpiritFocus SeedCounter chão:14)
+JOGADOR andar=59 nome=14c nivel=26 vida=145 turnos=354 mortos=13 dado=1516 tomado=450 mortes=5 itens=5 ouro=787 seg=13
+EVENTO andar 60 (14d): MORREU (nível 26, perto de aranha da caverna, fazendo luta com aranha da caverna, Spinner Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow chão:29)
+EVENTO andar 60 (14d): MORREU (nível 26, perto de Matriarca das Teias, fazendo luta com Matriarca das Teias, WebMatriarch Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow FollowupStrikeTracker chão:20)
+EVENTO andar 60 (14d): MORREU (nível 27, perto de Homem-Morcego, fazendo luta com Homem-Morcego, CustomMob Log NatureBerriesDropped SpiritFocus SeedCounter chão:20)
+EVENTO andar 60 (14d): MORREU (nível 27, perto de Matriarca das Teias, fazendo luta com Matriarca das Teias, WebMatriarch CustomMob Bat Log NatureBerriesDropped SpiritFocus SeedCounter chão:20)
+EVENTO andar 60 (14d): MORREU (nível 27, perto de Homem-Morcego, fazendo luta com Homem-Morcego, CustomMob Bat Spinner Log NatureBerriesDropped SpiritFocus SeedCounter chão:20)
+EVENTO andar 60 (14d): MORREU (nível 27, perto de Morcego Vampiro, fazendo luta com Morcego Vampiro, Bat Spinner Log NatureBerriesDropped SpiritFocus SeedCounter chão:20)
+EVENTO andar 60 (14d): MORREU (nível 27, perto de Morcego Vampiro, fazendo luta com Morcego Vampiro, Bat Spinner Log NatureBerriesDropped SpiritFocus SeedCounter Roots chão:20)
+EVENTO andar 60 (14d): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 60 (14d): mochila (12/41): Crossbow PlateArmor WandOfFrost PotionOfPurity Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(1) fome=450
+EVENTO andar 60 (14d): comeu ração
+EVENTO andar 60 (14d): MORREU (nível 27, perto de Homem-Lagarto, fazendo luta com Homem-Lagarto, CustomMob Spinner Log NatureBerriesDropped SpiritFocus SeedCounter chão:20)
+EVENTO andar 60 (14d): ABRIU porta trancada
+EVENTO andar 60 (14d): situação: descanso, alvo 932, herói em 968, vida 48/150
+EVENTO andar 60 (14d): jogou poção gélida em Morcego Vampiro
+EVENTO andar 60 (14d): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 60 (14d): mochila (14/41): Crossbow PlateArmor WandOfFrost RingOfAccuracy PotionOfPurity ScrollOfRemoveCurse Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(1) fome=450
+EVENTO andar 60 (14d): comeu ração
+EVENTO andar 60 (14d): ABRIU porta trancada
+EVENTO andar 60 (14d): MORREU (nível 27, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm Log NatureBerriesDropped SpiritFocus SeedCounter ParalysisResist chão:14)
+EVENTO andar 60 (14d): MORREU (nível 27, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm RockWorm Log NatureBerriesDropped SpiritFocus SeedCounter ParalysisResist chão:14)
+EVENTO andar 60 (14d): MORREU (nível 27, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm Log NatureBerriesDropped SpiritFocus SeedCounter chão:14)
+EVENTO andar 60 (14d): ABRIU porta trancada
+EVENTO andar 60 (14d): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 60 (14d): mochila (15/41): Crossbow PlateArmor WandOfFrost RingOfAccuracy PotionOfPurity PotionOfMindVision ScrollOfRemoveCurse Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(1) fome=450
+EVENTO andar 60 (14d): comeu ração
+EVENTO andar 60 (14d): MORREU (nível 27, perto de Matriarca das Teias, fazendo luta com Matriarca das Teias, WebMatriarch Log NatureBerriesDropped SpiritFocus SeedCounter chão:29)
+EVENTO andar 60 (14d): PULOU O ANDAR (morreu 12 vezes aqui (último: Matriarca das Teias)): vai para o próximo
+MAPA andar 60 (37x38) herói em 895
+#####################################
+#####################################
+############################???????##
+############################???????##
+############################???????##
+############################???????##
+############################...????##
+############################.#.????##
+######################????.......??##
+######################????.##########
+######################????.####...###
+######################????.#.....>.##
+######################????.#.......##
+######################????.#.....?.##
+######################????.##########
+####?..#######################?...###
+###.....#############....#.##......##
+###....?############...?...##.??...##
+###..?..###########...???.?##..??..##
+###.....####.....#...????......??..##
+###.....####.#####..??????.....??.###
+###.?...#....#####..??????..#########
+####....###.######..???????.#########
+##################..??????..#########
+###????@?......###...????...#########
+###????.?.......###...??...##########
+###??...?...?...####......###########
+#########.?.????#####?......#..?...##
+##..#...#??..???######.######..?...##
+##..#...#?......###..?..#####..?...##
+######.###......##.......####..?...##
+##..#...##########.....<.####..?...##
+##......####???..#......#####..?...##
+##..#...####?????############..?...##
+############?????####################
+############?????####################
+#####################################
+#####################################
+JOGADOR andar=60 nome=14d nivel=27 vida=150 turnos=1057 mortos=27 dado=3204 tomado=550 mortes=12 itens=5 ouro=1340 seg=37
+EVENTO andar 61 (14e): foi ao povoado Carn Dubh
+JOGADOR andar=61 nome=14e nivel=27 vida=150 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1340 seg=0
+EVENTO andar 0 (CarnDubh): CUMPRIU missão de Brother Fergus
+EVENTO andar 0 (CarnDubh): colocou anel da sorte
+EVENTO andar 0 (CarnDubh): voltou do povoado
+JOGADOR andar=0 nome=CarnDubh nivel=27 vida=150 turnos=18 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1340 seg=0
+EVENTO andar 61 (14e): voltou para um andar já visitado
+EVENTO andar 61 (14e): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 61 (14e): mochila (15/41): Crossbow PlateArmor WandOfFrost RingOfAccuracy PotionOfPurity PotionOfMindVision ScrollOfRemoveCurse Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(1) fome=450
+EVENTO andar 61 (14e): comeu ração
+EVENTO andar 61 (14e): melhorou armadura de couro para +8
+EVENTO andar 61 (14e): MORREU (nível 27, perto de espectro, fazendo luta com espectro, Wraith Wraith Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow chão:2)
+EVENTO andar 61 (14e): MORREU (nível 27, perto de espectro, fazendo luta com espectro, Wraith Wraith Wraith Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow chão:2)
+EVENTO andar 61 (14e): MORREU (nível 27, perto de espectro, fazendo luta com espectro, Wraith Wraith Wraith Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow RejuvenatingStepsCooldown chão:30)
+EVENTO andar 61 (14e): MORREU (nível 27, perto de espectro, fazendo luta com espectro, Wraith Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow chão:30)
+EVENTO andar 61 (14e): MORREU (nível 27, perto de espectro, fazendo luta com espectro, Wraith Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow chão:2)
+EVENTO andar 61 (14e): MORREU (nível 27, perto de Vampiro, fazendo luta com Vampiro, CustomMob Log NatureBerriesDropped SpiritFocus SeedCounter chão:30)
+EVENTO andar 61 (14e): MORREU (nível 27, perto de Homem-Morcego, fazendo luta com Homem-Morcego, CustomMob Log NatureBerriesDropped SpiritFocus SeedCounter Recharging chão:1)
+EVENTO andar 61 (14e): comeu ração
+EVENTO andar 61 (14e): MORREU (nível 27, perto de Homem-Morcego, fazendo luta com Homem-Morcego, CustomMob Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow chão:29)
+EVENTO andar 61 (14e): situação: luta com Homem-Morcego, alvo 890, herói em 843, vida 31/150
+EVENTO andar 61 (14e): leu pergaminho do terror contra Morcego Vampiro
+JOGADOR andar=61 nome=14e nivel=27 vida=150 turnos=350 mortos=23 dado=937 tomado=349 mortes=8 itens=6 ouro=1796 seg=22
+EVENTO andar 62 (14f): MORREU (nível 27, perto de Vampiro, fazendo fugir do gás/fogo, Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow chão:1)
+EVENTO andar 62 (14f): situação: esperar, alvo 1032, herói em 434, vida 55/150
+EVENTO andar 62 (14f): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 62 (14f): mochila (17/41): Crossbow RoundShield PlateArmor WandOfFrost WandOfLightning RingOfAccuracy PotionOfPurity PotionOfMindVision ScrollOfRemoveCurse Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(2) fome=450
+EVENTO andar 62 (14f): comeu ração
+EVENTO andar 62 (14f): situação: luta com Vampiro, alvo 1032, herói em 434, vida 71/150
+EVENTO andar 62 (14f): situação: luta com Vampiro, alvo 1032, herói em 434, vida 89/150
+EVENTO andar 62 (14f): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 62 (14f): mochila (17/41): Crossbow RoundShield PlateArmor WandOfFrost WandOfLightning RingOfAccuracy PotionOfPurity PotionOfMindVision ScrollOfRemoveCurse Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(2) fome=450
+EVENTO andar 62 (14f): comeu ração
+EVENTO andar 62 (14f): situação: esperar, alvo 1032, herói em 434, vida 105/150
+EVENTO andar 62 (14f): situação: esperar, alvo 1032, herói em 434, vida 123/150
+EVENTO andar 62 (14f): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 62 (14f): mochila (17/41): Crossbow RoundShield PlateArmor WandOfFrost WandOfLightning RingOfAccuracy PotionOfPurity PotionOfMindVision ScrollOfRemoveCurse Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(2) fome=450
+EVENTO andar 62 (14f): comeu ração
+EVENTO andar 62 (14f): lento: 4734 quadros, 3786 decisões, relógio 8580, pronto=true ação=- fazendo luta com Vampiro alvo 1032 herói em 434
+EVENTO andar 62 (14f): situação: luta com Vampiro, alvo 1032, herói em 434, vida 139/150
+EVENTO andar 62 (14f): situação: luta com Vampiro, alvo 1032, herói em 434, vida 150/150
+EVENTO andar 62 (14f): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 62 (14f): comeu ração
+EVENTO andar 62 (14f): situação: esperar, alvo 1032, herói em 434, vida 150/150
+EVENTO andar 62 (14f): PULOU O ANDAR (andar longo demais): vai para o próximo
+MAPA andar 62 (32x32) herói em 434
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+####.......................#####
+####..#....#.......#....#..#####
+####.......................#####
+################################
+############.......#############
+############......@#############
+############.......#############
+#######..................#######
+#######..................#######
+#######..#...........#...#######
+############.......#############
+############.......#############
+############.......#############
+############Z......#############
+############...<...#############
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+JOGADOR andar=62 nome=14f nivel=27 vida=150 turnos=1503 mortos=0 dado=0 tomado=23 mortes=1 itens=0 ouro=1796 seg=93
+EVENTO andar 63 (14g): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 63 (14g): mochila (17/41): Crossbow RoundShield PlateArmor WandOfFrost WandOfLightning RingOfAccuracy PotionOfPurity PotionOfMindVision ScrollOfRemoveCurse Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(2) fome=450
+EVENTO andar 63 (14g): comeu ração
+EVENTO andar 63 (14g): leu Remover Maldição
+EVENTO andar 63 (14g): MORREU (nível 27, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute Mimic Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow chão:6)
+EVENTO andar 63 (14g): PULOU O ANDAR (parado no mesmo lugar, alvo 656): vai para o próximo
+MAPA andar 63 (33x49) herói em 476
+#################################
+#################################
+#################################
+#################################
+#################################
+##########.........#.......######
+########...#########.......######
+####################.......######
+######.....#########.......######
+#####.......########.......######
+#####..<....#####################
+#####.......#....#.........######
+#############....#########..#####
+######..#####....#.....####.#####
+#######.#####.@..#.....####.#####
+####....#####..?.#.....####.#####
+####.#.#######...#.....##########
+####...###########.....###....###
+####.#############.....##......##
+####?#############.....##....>.##
+####.#############.....##......##
+####...##################......##
+######.#########??......#.....###
+######...#......??......#########
+##########..............#########
+##########........???...#########
+##########........???.??#########
+##########........???.??#########
+###########.......??....#########
+###############.........#########
+#############.#...??....#########
+###########...###################
+###########.#.#########.#########
+##########....#########.#########
+##########.############.#########
+##########.############.#########
+##########.######........########
+################..........#######
+##########.....#..........#######
+##########.....#..........#######
+##########.....#..........#######
+##########.....#..........#######
+##########.....#..........#######
+##########....##..........#######
+################..........#######
+################..........#######
+#################........########
+#################################
+#################################
+JOGADOR andar=63 nome=14g nivel=27 vida=150 turnos=104 mortos=2 dado=197 tomado=152 mortes=1 itens=1 ouro=2341 seg=5
+EVENTO andar 64 (14h): usou pergaminho da imagem espelhada contra Xamã da Tempestade
+EVENTO andar 64 (14h): MORREU (nível 28, perto de Gnoll Caçador, fazendo esperar, CustomMob gás:ConfusionGas Log NatureBerriesDropped SpiritFocus SeedCounter Armor chão:1)
+EVENTO andar 64 (14h): comeu ração
+EVENTO andar 64 (14h): MORREU (nível 28, perto de Matriarca das Teias, fazendo luta com Matriarca das Teias, WebMatriarch gás:Electricity Log NatureBerriesDropped SpiritFocus SeedCounter Recharging chão:20)
+EVENTO andar 64 (14h): MORREU (nível 28, perto de Matriarca das Teias, fazendo luta com Matriarca das Teias, WebMatriarch Log NatureBerriesDropped SpiritFocus SeedCounter Recharging chão:20)
+EVENTO andar 64 (14h): MORREU (nível 28, perto de espectro, fazendo luta com espectro, Wraith Wraith gás:Fire Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow RejuvenatingStepsCooldown chão:30)
+EVENTO andar 64 (14h): MORREU (nível 28, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow Burning chão:1)
+EVENTO andar 64 (14h): MORREU (nível 28, perto de Gnoll Caçador, fazendo luta com Gnoll Bruto, CustomMob Log NatureBerriesDropped SpiritFocus SeedCounter chão:20)
+EVENTO andar 64 (14h): MORREU (nível 28, perto de Gnoll Caçador, fazendo luta com Gnoll Caçador, Log NatureBerriesDropped SpiritFocus SeedCounter FollowupStrikeTracker chão:6)
+EVENTO andar 64 (14h): MORREU (nível 28, perto de ninguém, fazendo luta com Gnoll Caçador, CustomMob CustomMob RedShaman Log NatureBerriesDropped SpiritFocus SeedCounter FollowupStrikeTracker ParalysisResist chão:1)
+EVENTO andar 64 (14h): MORREU (nível 28, perto de ninguém, fazendo luta com Gnoll Caçador, Log NatureBerriesDropped SpiritFocus SeedCounter FollowupStrikeTracker Vulnerable chão:20)
+EVENTO andar 64 (14h): MORREU (nível 28, perto de Gnoll Caçador, fazendo pegar item, CustomMob CustomMob Log NatureBerriesDropped SpiritFocus SeedCounter chão:1)
+EVENTO andar 64 (14h): MORREU (nível 28, perto de Goblin, fazendo luta com Goblin, CustomMob CustomMob gás:Electricity Log NatureBerriesDropped SpiritFocus SeedCounter Recharging ParalysisResist chão:1)
+EVENTO andar 64 (14h): MORREU (nível 28, perto de Gnoll Caçador, fazendo luta com Goblin, CustomMob gás:Electricity Log NatureBerriesDropped SpiritFocus SeedCounter Recharging ParalysisResist chão:1)
+EVENTO andar 64 (14h): PULOU O ANDAR (morreu 12 vezes aqui (último: Gnoll Caçador)): vai para o próximo
+MAPA andar 64 (46x41) herói em 1044
+##############################################
+##############################################
+#####################...######################
+####################.....#####################
+###################..???..####################
+###################..???..####################
+################..#..???..####################
+###########.......##.....#####################
+######......####........######################
+######.#########..############################
+######.#########......########################
+######.##############....#####################
+######.######.....######.#####################
+#############.....######.#####################
+######.....##.....######.#####################
+######......##################################
+######......#....??.####.#####################
+######....<.#....??..###.#####################
+######......#....??..#...#####################
+######......#........#........#..#############
+#######....##...??...#........#..#..##########
+#############...??...##..........##.####....##
+#############...??...##.........@##...#.....##
+###########.#...??...#..##.....?.##.###..>..##
+###########.#################....##.###.....##
+###########.#......#####???.?....#....#....###
+###########.#......#####???.?....#############
+#############...#..#####???.############.#####
+#############?.....#####???......#######..####
+#############......#####????####.#####...?####
+########################????####.....#....####
+#######################################..#####
+##############################....############
+##############################....############
+##############################....############
+##############################....############
+##############################....############
+##############################....############
+###############################...############
+##############################################
+##############################################
+JOGADOR andar=64 nome=14h nivel=28 vida=155 turnos=277 mortos=15 dado=1135 tomado=482 mortes=12 itens=1 ouro=2341 seg=15
+EVENTO andar 65 (14i): MORREU (nível 28, perto de gnoll xamã, fazendo luta com gnoll xamã, Log NatureBerriesDropped SpiritFocus SeedCounter Recharging Hex FollowupStrikeTracker Barkskin chão:6)
+EVENTO andar 65 (14i): MORREU (nível 28, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute Log NatureBerriesDropped SpiritFocus SeedCounter Hex Barkskin chão:29)
+EVENTO andar 65 (14i): não conseguiu chegar à loja
+EVENTO andar 65 (14i): MORREU (nível 28, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm Log NatureBerriesDropped SpiritFocus SeedCounter chão:29)
+EVENTO andar 65 (14i): MORREU (nível 28, perto de ninguém, fazendo luta com Goblin, Log NatureBerriesDropped SpiritFocus SeedCounter FollowupStrikeTracker chão:29)
+EVENTO andar 65 (14i): MORREU (nível 28, perto de ninguém, fazendo luta com Goblin, RedShaman Log NatureBerriesDropped SpiritFocus SeedCounter chão:29)
+EVENTO andar 65 (14i): comeu ração
+EVENTO andar 65 (14i): MORREU (nível 28, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow chão:29)
+EVENTO andar 65 (14i): MORREU (nível 28, perto de ninguém, fazendo pegar item, Log NatureBerriesDropped SpiritFocus SeedCounter chão:29)
+EVENTO andar 65 (14i): MORREU (nível 28, perto de Gnoll Caçador, fazendo luta com Gnoll Caçador, CustomMob Log NatureBerriesDropped SpiritFocus SeedCounter chão:29)
+EVENTO andar 65 (14i): MORREU (nível 28, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm Log NatureBerriesDropped SpiritFocus SeedCounter chão:29)
+EVENTO andar 65 (14i): MORREU (nível 28, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm Log NatureBerriesDropped SpiritFocus SeedCounter chão:29)
+JOGADOR andar=65 nome=14i nivel=28 vida=155 turnos=386 mortos=16 dado=1563 tomado=469 mortes=10 itens=1 ouro=2341 seg=12
+EVENTO andar 66 (14j): MORREU (nível 28, perto de Goblin, fazendo luta com Goblin, CustomMob Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow chão:29)
+EVENTO andar 66 (14j): MORREU (nível 28, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute CustomMob Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow RejuvenatingStepsCooldown chão:30)
+EVENTO andar 66 (14j): MORREU (nível 28, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute CustomMob Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow chão:9)
+EVENTO andar 66 (14j): MORREU (nível 29, perto de ninguém, fazendo luta com Gnoll Caçador, Log NatureBerriesDropped SpiritFocus SeedCounter chão:29)
+EVENTO andar 66 (14j): jogou poção da chama líquida em gnoll xamã
+EVENTO andar 66 (14j): MORREU (nível 29, perto de Goblin, fazendo luta com Goblin, CustomMob Log NatureBerriesDropped SpiritFocus SeedCounter Hex RejuvenatingStepsFurrow RejuvenatingStepsCooldown chão:30)
+EVENTO andar 66 (14j): MORREU (nível 29, perto de ninguém, fazendo pegar item, Log NatureBerriesDropped SpiritFocus SeedCounter Hex chão:29)
+EVENTO andar 66 (14j): MORREU (nível 29, perto de ninguém, fazendo pegar item, Log NatureBerriesDropped SpiritFocus SeedCounter chão:1)
+EVENTO andar 66 (14j): MORREU (nível 29, perto de ninguém, fazendo explorar, Log NatureBerriesDropped SpiritFocus SeedCounter chão:29)
+EVENTO andar 66 (14j): jogou poção da chama líquida em gnoll xamã
+EVENTO andar 66 (14j): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 66 (14j): mochila (14/41): Crossbow RoundShield PlateArmor WandOfFrost WandOfLightning RingOfAccuracy Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(2) fome=450
+EVENTO andar 66 (14j): comeu ração
+EVENTO andar 66 (14j): MORREU (nível 29, perto de gnoll xamã, fazendo luta com Gnoll Bruto, Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow RejuvenatingStepsCooldown Haste chão:30)
+EVENTO andar 66 (14j): MORREU (nível 29, perto de Gnoll Bruto, fazendo fugir do gás/fogo, Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow RejuvenatingStepsCooldown Chill chão:2)
+EVENTO andar 66 (14j): MORREU (nível 29, perto de Gnoll Caçador, fazendo luta com Gnoll Caçador, CustomMob Brute Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow chão:9)
+EVENTO andar 66 (14j): MORREU (nível 29, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute Log NatureBerriesDropped SpiritFocus SeedCounter chão:9)
+EVENTO andar 66 (14j): PULOU O ANDAR (morreu 12 vezes aqui (último: Gnoll Bruto)): vai para o próximo
+MAPA andar 66 (40x39) herói em 1010
+########################################
+########################################
+########################################
+########################################
+########################################
+########################################
+###############...###.....##############
+###############.#.##.......#############
+#########..................#############
+#########.???#######..>....#############
+#########.???########......#############
+######################.....#############
+#########....#########.........#########
+#######........#######..........########
+#######..????..#######..?.????..########
+######..??????..######...????...########
+######..??????..#....#..??????..########
+######..??????..#.......????.?..########
+######..??????..#....#..........########
+#######..????..########.........########
+#######........#########################
+#########.......#....#######.##.......##
+#################...<.######.##.......##
+##############.##.....######.###########
+############....#.....###....##...#...##
+########..@.....#.....#...#.###...#...##
+########........#....######.###...#...##
+########.....##############.############
+#########...###############.############
+#####........##########????.??##########
+#####.........#########???#.??##########
+###...........#########??...??##########
+###...........#########?#...#?##########
+###........############??...??##########
+####.......############???#???##########
+########...#############################
+########...#############################
+########################################
+########################################
+JOGADOR andar=66 nome=14j nivel=29 vida=160 turnos=191 mortos=7 dado=941 tomado=480 mortes=12 itens=2 ouro=2341 seg=8
+EVENTO andar 67 (14k): situação: luta com Capataz, alvo 586, herói em 619, vida 58/160
+EVENTO andar 67 (14k): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 67 (14k): mochila (14/41): Crossbow RoundShield PlateArmor WandOfFrost WandOfLightning RingOfAccuracy Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(2) fome=450
+EVENTO andar 67 (14k): comeu ração
+EVENTO andar 67 (14k): situação: luta com Capataz, alvo 586, herói em 619, vida 75/160
+EVENTO andar 67 (14k): situação: luta com Capataz, alvo 586, herói em 619, vida 92/160
+EVENTO andar 67 (14k): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 67 (14k): mochila (14/41): Crossbow RoundShield PlateArmor WandOfFrost WandOfLightning RingOfAccuracy Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(2) fome=450
+EVENTO andar 67 (14k): comeu ração
+EVENTO andar 67 (14k): situação: luta com Capataz, alvo 586, herói em 619, vida 109/160
+EVENTO andar 67 (14k): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 67 (14k): mochila (14/41): Crossbow RoundShield PlateArmor WandOfFrost WandOfLightning RingOfAccuracy Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(2) fome=450
+EVENTO andar 67 (14k): comeu ração
+EVENTO andar 67 (14k): situação: luta com Capataz, alvo 586, herói em 619, vida 125/160
+EVENTO andar 67 (14k): situação: luta com Capataz, alvo 586, herói em 619, vida 143/160
+EVENTO andar 67 (14k): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 67 (14k): comeu ração
+EVENTO andar 67 (14k): situação: luta com Capataz, alvo 586, herói em 619, vida 159/160
+EVENTO andar 67 (14k): situação: luta com Capataz, alvo 586, herói em 619, vida 160/160
+EVENTO andar 67 (14k): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 67 (14k): comeu ração
+EVENTO andar 67 (14k): PULOU O ANDAR (andar longo demais): vai para o próximo
+MAPA andar 67 (32x32) herói em 619
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+###.........................####
+###.........................####
+###.........................####
+###.........................####
+################################
+#####..........#..........######
+#####..........#..........######
+#####..........#..........######
+################################
+##########.@...Z.....###########
+##########.....<.....###########
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+JOGADOR andar=67 nome=14k nivel=29 vida=160 turnos=1507 mortos=0 dado=0 tomado=5 mortes=0 itens=0 ouro=2341 seg=88
+EVENTO andar 68 (14l): MORREU (nível 29, perto de Goblin, fazendo luta com Quebra-Rochas, CustomMob Brute gás:ToxicGas Log NatureBerriesDropped SpiritFocus SeedCounter chão:1)
+EVENTO andar 68 (14l): MORREU (nível 29, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute Log NatureBerriesDropped SpiritFocus SeedCounter chão:1)
+EVENTO andar 68 (14l): usou poção da pressa contra Gnoll Caçador
+EVENTO andar 68 (14l): MORREU (nível 29, perto de Goblin, fazendo luta com Goblin, BlueShaman CustomMob Log NatureBerriesDropped SpiritFocus SeedCounter Haste Barkskin chão:6)
+EVENTO andar 68 (14l): MORREU (nível 29, perto de Goblin, fazendo luta com gnoll xamã, CustomMob Log NatureBerriesDropped SpiritFocus SeedCounter chão:6)
+JOGADOR andar=68 nome=14l nivel=29 vida=160 turnos=156 mortos=7 dado=789 tomado=302 mortes=4 itens=1 ouro=2341 seg=6
+EVENTO andar 69 (14m): MORREU (nível 29, perto de ninguém, fazendo esperar, Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow RejuvenatingStepsCooldown chão:30)
+EVENTO andar 69 (14m): MORREU (nível 29, perto de ninguém, fazendo explorar, gás:ToxicGas Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow chão:30)
+EVENTO andar 69 (14m): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 69 (14m): mochila (14/41): Crossbow RoundShield PlateArmor WandOfFrost WandOfLightning RingOfAccuracy Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(2) fome=450
+EVENTO andar 69 (14m): comeu ração
+EVENTO andar 69 (14m): MORREU (nível 29, perto de Goblin, fazendo luta com Goblin, CustomMob Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow Chill chão:29)
+EVENTO andar 69 (14m): MORREU (nível 29, perto de Homem-Morcego, fazendo luta com Homem-Morcego, CustomMob Log NatureBerriesDropped SpiritFocus SeedCounter chão:9)
+EVENTO andar 69 (14m): MORREU (nível 29, perto de gnoll xamã, fazendo luta com gnoll xamã, RedShaman CustomMob Log NatureBerriesDropped SpiritFocus SeedCounter chão:9)
+EVENTO andar 69 (14m): MORREU (nível 29, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow chão:1)
+EVENTO andar 69 (14m): MORREU (nível 29, perto de Quebra-Rochas, fazendo esperar, Log NatureBerriesDropped SpiritFocus SeedCounter chão:1)
+EVENTO andar 69 (14m): MORREU (nível 29, perto de Quebra-Rochas, fazendo esperar, Log NatureBerriesDropped SpiritFocus SeedCounter chão:1)
+EVENTO andar 69 (14m): MORREU (nível 29, perto de Quebra-Rochas, fazendo esperar, Log NatureBerriesDropped SpiritFocus SeedCounter chão:1)
+EVENTO andar 69 (14m): MORREU (nível 29, perto de Quebra-Rochas, fazendo esperar, Log NatureBerriesDropped SpiritFocus SeedCounter chão:1)
+EVENTO andar 69 (14m): situação: esperar, alvo 469, herói em 436, vida 40/160
+EVENTO andar 69 (14m): MORREU (nível 29, perto de Quebra-Rochas, fazendo esperar, Log NatureBerriesDropped SpiritFocus SeedCounter chão:1)
+EVENTO andar 69 (14m): MORREU (nível 29, perto de Quebra-Rochas, fazendo esperar, Log NatureBerriesDropped SpiritFocus SeedCounter chão:1)
+EVENTO andar 69 (14m): PULOU O ANDAR (morreu 12 vezes aqui (último: Quebra-Rochas)): vai para o próximo
+MAPA andar 69 (32x46) herói em 436
+################################
+################################
+################..##############
+###############....#############
+###############....#############
+###############....#############
+###############....#############
+###############....#############
+###############....#.###########
+###############....#...#########
+#######.......#....#.#.#########
+#####...#######....#...#########
+#####.#.############.###########
+#####...##??????##..@.##########
+#####.####??????###.#.##########
+##########??????###....#########
+###.....##??????######.#########
+###..>...#....??######.#########
+###......#?.#.??######.#########
+####.....#?.....######.#########
+#######..#??#######.??.....#####
+#######.....?...##.........#####
+#######.....?...##...??....#####
+#######.....?...##...????.?#####
+#######.....?...##??.????.?#####
+#######.....?...##??.???...#####
+#######.....?...##.........#####
+########....?..####.......######
+###########.########.###########
+###########...######.##.#...####
+###########..<........#......###
+###########....########..???..##
+###########....##....##?.???..##
+############..###?.??##..???..##
+#################?.??###.....###
+#################????####...####
+#################????###########
+######################......####
+######################......####
+######################......####
+######################......####
+######################......####
+######################......####
+################################
+################################
+################################
+JOGADOR andar=69 nome=14m nivel=29 vida=160 turnos=343 mortos=8 dado=877 tomado=551 mortes=12 itens=1 ouro=2616 seg=15
+EVENTO andar 70 (14n): MORREU (nível 29, perto de ninguém, fazendo luta com Homem-Morcego, RedShaman Log NatureBerriesDropped SpiritFocus SeedCounter FollowupStrikeTracker chão:6)
+EVENTO andar 70 (14n): MORREU (nível 29, perto de Homem-Morcego, fazendo luta com Homem-Morcego, CustomMob RedShaman Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow chão:9)
+EVENTO andar 70 (14n): MORREU (nível 29, perto de Goblin, fazendo luta com Goblin, CustomMob Log NatureBerriesDropped SpiritFocus SeedCounter FollowupStrikeTracker RejuvenatingStepsFurrow RejuvenatingStepsCooldown chão:1)
+EVENTO andar 70 (14n): MORREU (nível 30, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute Log NatureBerriesDropped SpiritFocus SeedCounter chão:1)
+EVENTO andar 70 (14n): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 70 (14n): mochila (14/41): Crossbow RoundShield PlateArmor WandOfFrost WandOfLightning RingOfAccuracy Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(3) fome=450
+EVENTO andar 70 (14n): comeu ração
+EVENTO andar 70 (14n): MORREU (nível 30, perto de ninguém, fazendo luta com Gnoll Bruto, Log NatureBerriesDropped SpiritFocus SeedCounter Burning FollowupStrikeTracker chão:1)
+EVENTO andar 70 (14n): MORREU (nível 30, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute gás:ToxicGas Log NatureBerriesDropped SpiritFocus SeedCounter chão:1)
+EVENTO andar 70 (14n): MORREU (nível 30, perto de ninguém, fazendo pegar item, gás:ToxicGas Log NatureBerriesDropped SpiritFocus SeedCounter chão:30)
+EVENTO andar 70 (14n): MORREU (nível 30, perto de Homem-Lagarto, fazendo luta com Homem-Lagarto, gás:Electricity Log NatureBerriesDropped SpiritFocus SeedCounter Recharging chão:1)
+EVENTO andar 70 (14n): MORREU (nível 30, perto de ninguém, fazendo pegar item, gás:ToxicGas Log NatureBerriesDropped SpiritFocus SeedCounter chão:30)
+EVENTO andar 70 (14n): MORREU (nível 30, perto de ninguém, fazendo pegar item, gás:ToxicGas Log NatureBerriesDropped SpiritFocus SeedCounter chão:1)
+EVENTO andar 70 (14n): MORREU (nível 30, perto de ninguém, fazendo pegar item, gás:ToxicGas Log NatureBerriesDropped SpiritFocus SeedCounter chão:1)
+EVENTO andar 70 (14n): MORREU (nível 30, perto de Homem-Lagarto, fazendo luta com Homem-Lagarto, CustomMob gás:ToxicGas Log NatureBerriesDropped SpiritFocus SeedCounter chão:1)
+EVENTO andar 70 (14n): PULOU O ANDAR (morreu 12 vezes aqui (último: Homem-Lagarto)): vai para o próximo
+MAPA andar 70 (33x47) herói em 683
+#################################
+#################################
+#####???#########################
+#####???##.....?#################
+#####???#....?.?.################
+#####???#...??...################
+#####???#...??...################
+#####??.#...??..#################
+#########...#####################
+#######.....##..???##############
+#######..?..##.????##############
+#######.....##.????##############
+#######.....##...??##############
+#######.....####.################
+#######...>.####?################
+########....####.################
+#################################
+###########..?....???..##?.....##
+#######..##.............#......##
+######....#?.....???....#......##
+######....#??....???...@#...#..##
+######....#??.??????...........##
+######....#.?.??????....#......##
+######....#...??????....#########
+###########.?..?????.???#...#####
+#########.#....?????.???#....####
+#########.#.........????##..#####
+######....#...????.?...?#########
+######.#..#....???......#########
+######.#####.?.????..?..#########
+######.######.###################
+#############....######....######
+###.....######.#.######..<..#####
+##?????..#####.....####.....#####
+##.???...#########.####?....#####
+##.....?.#########...?#.....#####
+###?.??.##########???.#.?...#####
+##################???.#.....#####
+##################???.#.....#####
+##################????###########
+##################????#.......###
+##################????#.......###
+##################????#.......###
+#######################.......###
+#######################.......###
+#################################
+#################################
+JOGADOR andar=70 nome=14n nivel=30 vida=165 turnos=288 mortos=8 dado=931 tomado=512 mortes=12 itens=0 ouro=2616 seg=9
+EVENTO andar 71 (14o): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 71 (14o): mochila (14/41): Crossbow RoundShield PlateArmor WandOfFrost WandOfLightning RingOfAccuracy Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(3) fome=450
+EVENTO andar 71 (14o): comeu ração
+EVENTO andar 71 (14o): situação: luta com Homem-Lagarto, alvo 974, herói em 975, vida 20/165
+EVENTO andar 71 (14o): situação: luta com Gnoll Bruto, alvo 974, herói em 975, vida 38/165
+EVENTO andar 71 (14o): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 71 (14o): mochila (14/41): Crossbow RoundShield PlateArmor WandOfFrost WandOfLightning RingOfAccuracy Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(3) fome=450
+EVENTO andar 71 (14o): comeu ração
+EVENTO andar 71 (14o): situação: luta com Homem-Lagarto, alvo 1014, herói em 975, vida 55/165
+EVENTO andar 71 (14o): MORREU (nível 30, perto de ninguém, fazendo luta com Homem-Lagarto, gás:ToxicGas Log NatureBerriesDropped SpiritFocus SeedCounter chão:9)
+EVENTO andar 71 (14o): MORREU (nível 30, perto de Homem-Morcego, fazendo luta com Homem-Morcego, CustomMob Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow chão:9)
+EVENTO andar 71 (14o): bebeu Invisibilidade para fugir de Morcego Vampiro
+EVENTO andar 71 (14o): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 71 (14o): mochila (15/41): Crossbow RoundShield PlateArmor HeavyBoomerang WandOfFrost WandOfLightning RingOfAccuracy Ankh Ankh Ankh Ankh Stylus SpiritBow Waterskin VelvetPouch(3) fome=450
+EVENTO andar 71 (14o): comeu ração
+EVENTO andar 71 (14o): MORREU (nível 30, perto de ninguém, fazendo pegar item, Log NatureBerriesDropped SpiritFocus SeedCounter FollowupStrikeTracker chão:29)
+EVENTO andar 71 (14o): MORREU (nível 30, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm Log NatureBerriesDropped SpiritFocus SeedCounter SnipersMark chão:29)
+EVENTO andar 71 (14o): MORREU (nível 30, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm Log NatureBerriesDropped SpiritFocus SeedCounter chão:29)
+EVENTO andar 71 (14o): MORREU (nível 30, perto de espectro, fazendo luta com espectro, Wraith Wraith CustomMob Wraith Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow RejuvenatingStepsCooldown chão:2)
+EVENTO andar 71 (14o): MORREU (nível 30, perto de espectro, fazendo luta com espectro, CustomMob Wraith Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow chão:2)
+EVENTO andar 71 (14o): comeu ração
+EVENTO andar 71 (14o): bebeu Poção de Cura com 35/165 contra Homem-Lagarto
+EVENTO andar 71 (14o): MORREU (nível 30, perto de Morcego Vampiro, fazendo luta com gnoll xamã, Bat PurpleShaman CustomMob Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow Paralysis ParalysisResist chão:29)
+EVENTO andar 71 (14o): MORREU (nível 30, perto de gnoll xamã, fazendo luta com gnoll xamã, PurpleShaman CustomMob Log NatureBerriesDropped SpiritFocus SeedCounter chão:29)
+EVENTO andar 71 (14o): situação: luta com Homem-Lagarto, alvo 1042, herói em 1079, vida 12/165
+EVENTO andar 71 (14o): MORREU (nível 30, perto de Homem-Morcego, fazendo luta com Homem-Morcego, CustomMob Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow chão:1)
+EVENTO andar 71 (14o): MORREU (nível 30, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow chão:29)
+EVENTO andar 71 (14o): comeu salgado
+JOGADOR andar=71 nome=14o nivel=31 vida=170 turnos=1144 mortos=36 dado=2555 tomado=723 mortes=11 itens=36 ouro=3022 seg=57
+EVENTO andar 72 (14p): MORREU (nível 31, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute Log NatureBerriesDropped SpiritFocus SeedCounter chão:7)
+EVENTO andar 72 (14p): MORREU (nível 31, perto de Goblin, fazendo luta com Goblin, CustomMob Log NatureBerriesDropped SpiritFocus SeedCounter FollowupStrikeTracker chão:1)
+EVENTO andar 72 (14p): PULOU O ANDAR (não achou a escada para 14q): vai para o próximo
+MAPA andar 72 (32x32) herói em 334
+################################
+################################
+################################
+################################
+################################
+################################
+###.........................####
+###.........................####
+###.........................####
+###.........................####
+###.......#...@.....#.......####
+###.........................####
+###.........................####
+###.........................####
+###.........................####
+###....#...............#....####
+###.........................####
+###.........................####
+###.........................####
+###.........................####
+###.......#.........#.......####
+###.........................####
+###.........................####
+###.........................####
+###.........................####
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+JOGADOR andar=72 nome=14p nivel=31 vida=170 turnos=89 mortos=5 dado=554 tomado=112 mortes=2 itens=5 ouro=3022 seg=3
+EVENTO andar 73 (14q): MORREU (nível 31, perto de Goblin, fazendo luta com Goblin, CustomMob CustomMob Log NatureBerriesDropped SpiritFocus SeedCounter chão:29)
+EVENTO andar 73 (14q): MORREU (nível 31, perto de Homem-Morcego, fazendo luta com Homem-Morcego, CustomMob Log NatureBerriesDropped SpiritFocus SeedCounter chão:29)
+EVENTO andar 73 (14q): MORREU (nível 31, perto de ninguém, fazendo fugir do gás/fogo, RedShaman gás:ConfusionGas Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow chão:29)
+EVENTO andar 73 (14q): MORREU (nível 31, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow RejuvenatingStepsCooldown ParalysisResist chão:29)
+EVENTO andar 73 (14q): ABRIU porta trancada
+EVENTO andar 73 (14q): comeu ração
+EVENTO andar 73 (14q): MORREU (nível 31, perto de ninguém, fazendo pegar item, Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow RejuvenatingStepsCooldown chão:14)
+EVENTO andar 73 (14q): MORREU (nível 31, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, CustomMob Brute Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow chão:14)
+EVENTO andar 73 (14q): MORREU (nível 31, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute Log NatureBerriesDropped SpiritFocus SeedCounter chão:14)
+EVENTO andar 73 (14q): MORREU (nível 31, perto de ninguém, fazendo pegar item, Log NatureBerriesDropped SpiritFocus SeedCounter chão:14)
+EVENTO andar 73 (14q): MORREU (nível 31, perto de Xamã da Tempestade, fazendo luta com Xamã da Tempestade, StormShaman Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow chão:14)
+EVENTO andar 73 (14q): comeu abacaxi
+EVENTO andar 73 (14q): MORREU (nível 31, perto de Homem-Lagarto, fazendo luta com Homem-Lagarto, CustomMob Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow chão:20)
+EVENTO andar 73 (14q): MORREU (nível 31, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute Log NatureBerriesDropped SpiritFocus SeedCounter chão:1)
+EVENTO andar 73 (14q): MORREU (nível 31, perto de Homem-Morcego, fazendo luta com Homem-Morcego, CustomMob Brute Log NatureBerriesDropped SpiritFocus SeedCounter chão:1)
+EVENTO andar 73 (14q): PULOU O ANDAR (morreu 12 vezes aqui (último: Homem-Morcego)): vai para o próximo
+MAPA andar 73 (29x44) herói em 625
+#############################
+#############################
+#####.?....#....#......######
+#####......######..>...######
+#####......#######.....######
+#####......##################
+#####.....############.######
+######################.######
+###...################..#####
+##....#################.#####
+##....#################.#####
+##....#########.....###.#####
+##....########......###.#####
+###..#########......###....##
+########..####......###....##
+###..##...##.#......#########
+##....#......#......#...?####
+##....#...###########.#.?####
+##....#...####.######...?####
+##........####.######.???####
+##..<.#......#.##.....???####
+##....#..?.###..@.#.#????####
+###...#....######...#########
+#######........##.###########
+###...#...........###########
+###.#.#.........#############
+###...#.........#????########
+#######.........#?..?########
+#######.........#?..?########
+#######...........?.?########
+#######.........#?..?########
+#######.........#????########
+#######.........#############
+#######.........#????########
+########........#...?########
+#################.#.?########
+#########.......#...?########
+#########.......#.???########
+#########.......#????########
+#########.......#????########
+#########.......#############
+#########.......#############
+#############################
+#############################
+JOGADOR andar=73 nome=14q nivel=31 vida=170 turnos=536 mortos=14 dado=1647 tomado=531 mortes=12 itens=15 ouro=3022 seg=16
+EVENTO andar 74 (14r): MORREU (nível 31, perto de gnoll xamã, fazendo luta com gnoll xamã, Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow chão:6)
+EVENTO andar 74 (14r): MORREU (nível 31, perto de gnoll xamã, fazendo luta com gnoll xamã, RedShaman Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow chão:14)
+EVENTO andar 74 (14r): MORREU (nível 31, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, CustomMob RockWorm RockWorm Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow ParalysisResist chão:2)
+EVENTO andar 74 (14r): MORREU (nível 31, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, CustomMob RockWorm Log NatureBerriesDropped SpiritFocus SeedCounter chão:9)
+EVENTO andar 74 (14r): MORREU (nível 31, perto de Tarântula, fazendo luta com Tarântula, CustomMob Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow RejuvenatingStepsCooldown chão:2)
+EVENTO andar 74 (14r): comeu carne misteriosa
+EVENTO andar 74 (14r): jogou poção da chama líquida em Garimpeiro
+EVENTO andar 74 (14r): MORREU (nível 31, perto de ninguém, fazendo explorar, Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow RejuvenatingStepsCooldown Barkskin chão:1)
+EVENTO andar 74 (14r): comeu carne misteriosa
+EVENTO andar 74 (14r): MORREU (nível 31, perto de Garimpeiro, fazendo luta com Garimpeiro, Spinner CustomMob Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow Recharging chão:1)
+EVENTO andar 74 (14r): MORREU (nível 32, perto de aranha da caverna, fazendo luta com aranha da caverna, Spinner Log NatureBerriesDropped SpiritFocus SeedCounter Recharging chão:1)
+EVENTO andar 74 (14r): situação: luta com aranha da caverna, alvo 1102, herói em 1103, vida 49/175
+EVENTO andar 74 (14r): MORREU (nível 32, perto de Tarântula, fazendo luta com gnoll xamã, RedShaman Log NatureBerriesDropped SpiritFocus SeedCounter Barkskin Burning FollowupStrikeTracker Weakness chão:1)
+EVENTO andar 74 (14r): MORREU (nível 32, perto de Tarântula, fazendo esperar, RedShaman Log NatureBerriesDropped SpiritFocus SeedCounter chão:1)
+EVENTO andar 74 (14r): MORREU (nível 32, perto de Tarântula, fazendo esperar, RedShaman Log NatureBerriesDropped SpiritFocus SeedCounter chão:1)
+EVENTO andar 74 (14r): MORREU (nível 32, perto de Tarântula, fazendo esperar, RedShaman Log NatureBerriesDropped SpiritFocus SeedCounter Burning chão:1)
+EVENTO andar 74 (14r): PULOU O ANDAR (morreu 12 vezes aqui (último: Tarântula)): vai para o próximo
+MAPA andar 74 (52x28) herói em 1103
+####################################################
+####################################################
+####################....?###########################
+####################......##############..##########
+####################...??.#############.??.......###
+############???????#..??..#...#########..?.#..<...##
+############???????#...??.#...####....#....#......##
+############??.....#...??.#...####.#########......##
+############??.#.??#....??#...#....#########......##
+#########........??##...?##..##.############......##
+#########.##???????##########################....###
+#######...##???????###.########.#############.######
+#######.##############....#####.##########???.?#####
+#######.###############...####..##########?....?####
+#######.#####......####...####.###########?....?####
+###......####......####...##...###########?....?####
+##.....>.####......##....##....#######...#..???#####
+##.......####......##?........###......#############
+###......############.........###.##################
+#############.#######...........#.##################
+#######.#####.....###.........######################
+#######....@..###.##################################
+#########?#########...##############################
+#########.##......#.################################
+#########..#......##################################
+####################################################
+####################################################
+####################################################
+JOGADOR andar=74 nome=14r nivel=32 vida=175 turnos=576 mortos=10 dado=1373 tomado=568 mortes=12 itens=4 ouro=3205 seg=27
+EVENTO andar 75 (14s): comprou ração por 450
+EVENTO andar 75 (14s): comprou ração por 450
+EVENTO andar 75 (14s): comprou bolo azul por 450
+EVENTO andar 75 (14s): comprou bengala doce por 450
+EVENTO andar 75 (14s): comprou elixir de poder por 1350
+EVENTO andar 75 (14s): comeu ração
+EVENTO andar 75 (14s): MORREU (nível 32, perto de Tarântula, fazendo luta com Tarântula, CustomMob Log NatureBerriesDropped SpiritFocus SeedCounter chão:1)
+EVENTO andar 75 (14s): MORREU (nível 32, perto de Tarântula, fazendo luta com Tarântula, CustomMob Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow chão:9)
+EVENTO andar 75 (14s): MORREU (nível 32, perto de ninguém, fazendo explorar, Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow FollowupStrikeTracker RejuvenatingStepsCooldown chão:30)
+EVENTO andar 75 (14s): MORREU (nível 32, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm Log NatureBerriesDropped SpiritFocus SeedCounter chão:20)
+EVENTO andar 75 (14s): MORREU (nível 32, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm Spinner Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow ParalysisResist chão:6)
+EVENTO andar 75 (14s): MORREU (nível 32, perto de aranha da caverna, fazendo luta com aranha da caverna, Spinner Log NatureBerriesDropped SpiritFocus SeedCounter chão:9)
+EVENTO andar 75 (14s): comeu ração
+EVENTO andar 75 (14s): MORREU (nível 32, perto de Vampiro, fazendo luta com Vampiro, CustomMob Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow chão:6)
+JOGADOR andar=75 nome=14s nivel=32 vida=175 turnos=259 mortos=11 dado=1484 tomado=340 mortes=7 itens=4 ouro=315 seg=9
+EVENTO andar 76 (14t): MORREU (nível 32, perto de aranha da caverna, fazendo fugir do gás/fogo, Spinner Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow Recharging Roots RejuvenatingStepsCooldown ParalysisResist chão:30)
+EVENTO andar 76 (14t): MORREU (nível 32, perto de Tarântula, fazendo luta com Tarântula, CustomMob Log NatureBerriesDropped SpiritFocus SeedCounter Recharging chão:9)
+EVENTO andar 76 (14t): MORREU (nível 32, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm Log NatureBerriesDropped SpiritFocus SeedCounter chão:29)
+EVENTO andar 76 (14t): MORREU (nível 32, perto de Garimpeiro, fazendo luta com Garimpeiro, CustomMob Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow chão:6)
+EVENTO andar 76 (14t): MORREU (nível 32, perto de aranha da caverna, fazendo luta com aranha da caverna, Spinner Log NatureBerriesDropped SpiritFocus SeedCounter Roots chão:14)
+EVENTO andar 76 (14t): MORREU (nível 32, perto de Tarântula, fazendo luta com Tarântula, CustomMob CustomMob Log NatureBerriesDropped SpiritFocus SeedCounter chão:14)
+EVENTO andar 76 (14t): MORREU (nível 32, perto de Tarântula, fazendo luta com Tarântula, CustomMob CustomMob Log NatureBerriesDropped SpiritFocus SeedCounter chão:14)
+EVENTO andar 76 (14t): MORREU (nível 32, perto de aranha da caverna, fazendo luta com aranha da caverna, Spinner Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow chão:9)
+EVENTO andar 76 (14t): MORREU (nível 32, perto de ninguém, fazendo pegar item, Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow chão:1)
+EVENTO andar 76 (14t): colocou anel da sorte
+EVENTO andar 76 (14t): comeu bolo azul
+EVENTO andar 76 (14t): MORREU (nível 33, perto de ninguém, fazendo explorar, Log NatureBerriesDropped SpiritFocus SeedCounter chão:1)
+EVENTO andar 76 (14t): MORREU (nível 33, perto de Matriarca das Teias, fazendo luta com Matriarca das Teias, WebMatriarch Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow chão:20)
+EVENTO andar 76 (14t): MORREU (nível 33, perto de aranha da caverna, fazendo luta com aranha da caverna, Spinner CustomMob Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow chão:1)
+EVENTO andar 76 (14t): PULOU O ANDAR (morreu 12 vezes aqui (último: aranha da caverna)): vai para o próximo
+MAPA andar 76 (36x40) herói em 481
+####################################
+####################################
+####################################
+##########..#.??####################
+#########...#.??####################
+#######.....#...####################
+#######.#.>.#.#.####################
+#######.#...#...####################
+#######.#####.??####################
+#######.############################
+#######.#####.......???...##########
+#######.#####..............#########
+#######.#####......???.....#########
+#######...###@.....???.....#########
+########..........?????........#??##
+########.####....????????.?#??...?##
+#############.....???????.?#?#...###
+########.####..??.???????.?#??...?##
+####.......##????.?????..?.#???#??##
+####.......##????..???.....#??????##
+####.......##??....???.....#########
+####.......##......???.....##.....##
+#############..............#......##
+#############......???....##....<.##
+#############.#########.#####....###
+##########.?..??...???...###########
+#########..........???.#.###..######
+#########???.???...???...#....######
+#########???.???...??????#....######
+#########....???...??????#..#.######
+#########..........??????###########
+#########....??....??????##?...#####
+##########...??...########.??...####
+##########################..??..####
+##########################..??..####
+##########################...??.####
+##########################......####
+###########################....#####
+####################################
+####################################
+JOGADOR andar=76 nome=14t nivel=33 vida=180 turnos=397 mortos=18 dado=2649 tomado=605 mortes=12 itens=4 ouro=315 seg=15
+EVENTO andar 77 (14u): comeu bengala doce
+EVENTO andar 77 (14u): situação: esperar, alvo 183, herói em 182, vida 63/180
+EVENTO andar 77 (14u): situação: esperar, alvo 183, herói em 182, vida 80/180
+EVENTO andar 77 (14u): comeu salgado
+EVENTO andar 77 (14u): situação: luta com Garimpeiro, alvo 183, herói em 182, vida 98/180
+EVENTO andar 77 (14u): situação: luta com Garimpeiro, alvo 183, herói em 182, vida 115/180
+EVENTO andar 77 (14u): comeu ração
+EVENTO andar 77 (14u): situação: luta com Garimpeiro, alvo 183, herói em 182, vida 133/180
+EVENTO andar 77 (14u): comeu ração
+EVENTO andar 77 (14u): situação: luta com Garimpeiro, alvo 183, herói em 182, vida 151/180
+EVENTO andar 77 (14u): situação: luta com Garimpeiro, alvo 183, herói em 182, vida 168/180
+EVENTO andar 77 (14u): situação: luta com Garimpeiro, alvo 183, herói em 182, vida 180/180
+EVENTO andar 77 (14u): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 77 (14u): mochila (19/41): Crossbow RoundShield PlateArmor MailArmor ScaleArmor WandOfFrost WandOfLightning RingOfAccuracy ElixirOfMight ScrollOfIdentify Ankh Ankh Ankh Ankh Stylus Torch SpiritBow Waterskin VelvetPouch(10) fome=450
+EVENTO andar 77 (14u): comeu ração
+EVENTO andar 77 (14u): PULOU O ANDAR (andar longo demais): vai para o próximo
+MAPA andar 77 (34x58) herói em 182
+##################################
+##################################
+#######??????#####################
+#######??????#####################
+#######??????##.....##############
+#######???..@#.......#############
+#######???.#.#.......#############
+#######???...##......#############
+##################################
+########....#####..??#############
+#######...<.#####.???#############
+#######.....#####.???#############
+#######.....#####.???#############
+#######.....#####.???#############
+########....#####.???#############
+##################################
+##.......##..........#############
+##.......#............############
+##..######............############
+##.......#............############
+##.......#............############
+##########............############
+##########............############
+##########............############
+##########............############
+##########............############
+##########............############
+###########...........############
+##################################
+#########........####.????########
+############?.??#####.????########
+##........#??.??#####....?########
+##?.......#??.??#####?.#.?########
+###########...??#####?....########
+##...#....#.#.??#####????.########
+##...#....#...??#####????.########
+##...#....#?.???########?.########
+##...#....#?.???########..???#####
+###########?.???########.????#####
+###########?.???########.????#####
+###########..????#######.????#####
+###########.?????#######.????#####
+###########.....?#######....?#####
+##################################
+#############.....#####..??....###
+############.......####...??...?##
+#############......####......?.?##
+#######################...????..##
+##################........???...##
+##################........???...##
+##################..............##
+##################.......??.....##
+##################..>...??.....###
+##################....############
+##################....############
+###################..#############
+##################################
+##################################
+JOGADOR andar=77 nome=14u nivel=33 vida=180 turnos=1509 mortos=0 dado=0 tomado=1 mortes=0 itens=0 ouro=315 seg=86
+EVENTO andar 78 (15): MORREU (nível 33, perto de DM-300, fazendo luta com DM-300, DM300 gás:ToxicGas Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow LockedFloor chão:1)
+EVENTO andar 78 (15): MORREU (nível 33, perto de DM-300, fazendo luta com DM-300, DM300 Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow LockedFloor chão:1)
+EVENTO andar 78 (15): MORREU (nível 33, perto de DM-300, fazendo luta com DM-300, DM300 Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow LockedFloor chão:1)
+EVENTO andar 78 (15): MORREU (nível 33, perto de DM-300, fazendo luta com DM-300, DM300 Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow LockedFloor chão:1)
+EVENTO andar 78 (15): MORREU (nível 33, perto de DM-300, fazendo luta com DM-300, DM300 Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow LockedFloor chão:1)
+EVENTO andar 78 (15): MORREU (nível 33, perto de DM-300, fazendo luta com DM-300, DM300 Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow LockedFloor chão:1)
+EVENTO andar 78 (15): MORREU (nível 33, perto de DM-300, fazendo luta com DM-300, DM300 Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow LockedFloor chão:1)
+EVENTO andar 78 (15): MORREU (nível 33, perto de DM-300, fazendo luta com DM-300, DM300 Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow LockedFloor chão:1)
+EVENTO andar 78 (15): MORREU (nível 33, perto de DM-300, fazendo luta com DM-300, DM300 Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow LockedFloor chão:1)
+EVENTO andar 78 (15): MORREU (nível 33, perto de DM-300, fazendo luta com DM-300, DM300 Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow LockedFloor chão:1)
+EVENTO andar 78 (15): MORREU (nível 33, perto de DM-300, fazendo luta com DM-300, DM300 Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow LockedFloor chão:1)
+EVENTO andar 78 (15): MORREU (nível 33, perto de DM-300, fazendo luta com DM-300, DM300 Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow LockedFloor chão:1)
+EVENTO andar 78 (15): PULOU O ANDAR (morreu 12 vezes aqui (último: DM-300)): vai para o próximo
+MAPA andar 78 (33x42) herói em 884
+###############>>>###############
+###############>>>###############
+###############>>>###############
+#?????????????.....?????????????#
+#?????????????.....?????????????#
+#?????????????.#.#.?????????????#
+#?????????????.....?????????????#
+######????????.#.#.????????######
+##########????.....????##########
+############??.#.#.??############
+#############?.....?#############
+##############.....##############
+###......#####.....#####......###
+###...##..####ZZZZZ####..##...###
+###...###..##.......##..###...###
+###.######.............######.###
+###.#####...............#####.###
+###..###.................###..###
+####..#...................#..####
+#####.......................#####
+######.......#.###.#.......######
+######......##.###.##......######
+#####......##.......##......#####
+#####.........##.##.........#####
+#####......##.#...#.##......#####
+#####......##...#...##......#####
+#####......##.#...#.##....@.#####
+#####.........##.##.........#####
+#####......##.......##......#####
+######......##.###.##......######
+######.......#.###.#.......######
+#####.......................#####
+####..#...................#..####
+###..###.................###..###
+###.#####...............#####.###
+###.######.............######.###
+###...###..##.......##..###...###
+###...##..#############..##...###
+###......###############......###
+#################################
+#################################
+#################################
+JOGADOR andar=78 nome=15 nivel=33 vida=180 turnos=174 mortos=0 dado=289 tomado=681 mortes=12 itens=0 ouro=315 seg=9
+EVENTO andar 79 (16): foi ao povoado Camulodun
+JOGADOR andar=79 nome=16 nivel=33 vida=180 turnos=1 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=315 seg=0
+EVENTO andar 0 (Camulodun): aceitou missão de Captain Cathal (Inimigos derrotados: 0 de 50.)
+EVENTO andar 0 (Camulodun): aceitou missão de Lady Fionnuala (Você tem 315 de ouro.)
+EVENTO andar 0 (Camulodun): comprou ração por 150
+EVENTO andar 0 (Camulodun): comprou ração por 150
+EVENTO andar 0 (Camulodun): aceitou missão de Orla, the Librarian (Você tem 1 de 3.)
+EVENTO andar 0 (Camulodun): voltou do povoado
+JOGADOR andar=0 nome=Camulodun nivel=33 vida=180 turnos=80 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=15 seg=1
+EVENTO andar 79 (16): voltou para um andar já visitado
+EVENTO andar 79 (16): comeu ração
+EVENTO andar 79 (16): vendeu besta sacrificante por 40
+EVENTO andar 79 (16): vendeu escudo redondo por 60
+EVENTO andar 79 (16): vendeu armadura de placa por 100
+EVENTO andar 79 (16): vendeu armadura de malha de fedor por 30
+EVENTO andar 79 (16): vendeu armadura de escamas por 80
+EVENTO andar 79 (16): vendeu anel da precisão por 37
+EVENTO andar 79 (16): comprou ração pequena por 200
+EVENTO andar 79 (16): MORREU (nível 33, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul Ghoul Ghoul Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow chão:29)
+EVENTO andar 79 (16): MORREU (nível 33, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow chão:29)
+EVENTO andar 79 (16): MORREU (nível 33, perto de ghoul anão, fazendo luta com ghoul anão, Log NatureBerriesDropped SpiritFocus SeedCounter chão:29)
+EVENTO andar 79 (16): MORREU (nível 33, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Log NatureBerriesDropped SpiritFocus SeedCounter chão:29)
+EVENTO andar 79 (16): MORREU (nível 33, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul Log NatureBerriesDropped SpiritFocus SeedCounter chão:29)
+EVENTO andar 79 (16): MORREU (nível 33, perto de ghoul anão, fazendo esperar, Ghoul Ghoul Log NatureBerriesDropped SpiritFocus SeedCounter chão:29)
+EVENTO andar 79 (16): MORREU (nível 33, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul Log NatureBerriesDropped SpiritFocus SeedCounter chão:29)
+EVENTO andar 79 (16): MORREU (nível 33, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul Ghoul Ghoul Log NatureBerriesDropped SpiritFocus SeedCounter chão:29)
+EVENTO andar 79 (16): situação: luta com ghoul anão, alvo 947, herói em 946, vida 49/180
+EVENTO andar 79 (16): MORREU (nível 33, perto de ghoul anão, fazendo esperar, Ghoul Ghoul Log NatureBerriesDropped SpiritFocus SeedCounter chão:29)
+EVENTO andar 79 (16): MORREU (nível 33, perto de elemental de gelo, fazendo luta com elemental de gelo, FrostElemental Log NatureBerriesDropped SpiritFocus SeedCounter Chill chão:29)
+EVENTO andar 79 (16): MORREU (nível 33, perto de ghoul anão, fazendo esperar, Ghoul Ghoul Log NatureBerriesDropped SpiritFocus SeedCounter chão:29)
+EVENTO andar 79 (16): comeu ração
+EVENTO andar 79 (16): MORREU (nível 33, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul Ghoul Ghoul Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow chão:30)
+EVENTO andar 79 (16): PULOU O ANDAR (morreu 12 vezes aqui (último: ghoul anão)): vai para o próximo
+MAPA andar 79 (44x40) herói em 903
+############################################
+############################################
+#######......###############################
+#######......###############################
+#######......###############################
+#######......###############################
+#######......###############################
+#######......#.....#########################
+#######......#.....#.....###################
+##############..#..#.###...#################
+##########...#.....#####.#.###.......#######
+##########.###.....#####.....#.......#######
+##########.###################.......#######
+##########.######.....#......#.......#######
+#################.#.#.#.#..#.#.......#######
+#########.......#.....#......#.......#######
+#########.......#.....#......###############
+#########.......#.#.#.#......#...###......##
+##......#...<...#.....#.#..#.#...###......##
+##......#.?.....#######......#...###......##
+##......#.......#######@...###...#.#..>...##
+##......###########........###...#.#......##
+##......#...#.....#.#....#.#######.#########
+#########...#####.#........#.....#...#######
+#########...#######...##...#.....###########
+#########...#######........#..#..###########
+#########...#######.#....#.#.....###########
+#########...#######........#################
+#########...################.....###########
+############################.###############
+############################.###############
+############################.###############
+############################################
+#######################......###############
+#######################......###############
+#######################......###############
+#######################......###############
+############################################
+############################################
+############################################
+JOGADOR andar=79 nome=16 nivel=33 vida=180 turnos=325 mortos=4 dado=1401 tomado=580 mortes=12 itens=0 ouro=162 seg=21
+EVENTO andar 80 (17): MORREU (nível 33, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul gás:Fire Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow Burning chão:30)
+EVENTO andar 80 (17): MORREU (nível 33, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow Burning chão:9)
+EVENTO andar 80 (17): MORREU (nível 33, perto de ninguém, fazendo fugir do gás/fogo, Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow Burning RejuvenatingStepsCooldown chão:9)
+EVENTO andar 80 (17): MORREU (nível 33, perto de ninguém, fazendo pegar item, Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow RejuvenatingStepsCooldown Burning chão:9)
+EVENTO andar 80 (17): MORREU (nível 33, perto de Anão Ancião, fazendo luta com Anão Blindado, gás:Fire Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow Burning FollowupStrikeTracker chão:14)
+EVENTO andar 80 (17): MORREU (nível 33, perto de Anão Blindado, fazendo luta com Anão Blindado, CustomMob CustomMob Log NatureBerriesDropped SpiritFocus SeedCounter RejuvenatingStepsFurrow chão:14)
+EVENTO andar 80 (17): MORREU (nível 33, perto de Colosso de Bronze, fazendo luta com Colosso de Bronze, BronzeColossus CustomMob Log NatureBerriesDropped SpiritFocus SeedCounter chão:14)
+EVENTO andar 80 (17): MORREU (nível 33, perto de Colosso de Bronze, fazendo luta com Colosso de Bronze, BronzeColossus CustomMob Log NatureBerriesDropped SpiritFocus SeedCounter ParalysisResist chão:14)
+EVENTO andar 80 (17): MORREU (nível 33, perto de Colosso de Bronze, fazendo luta com Colosso de Bronze, BronzeColossus CustomMob Log NatureBerriesDropped SpiritFocus SeedCounter chão:14)
+EVENTO andar 80 (17): MORREU (nível 33, perto de Colosso de Bronze, fazendo luta com Colosso de Bronze, BronzeColossus CustomMob Log NatureBerriesDropped SpiritFocus SeedCounter chão:14)
+EVENTO andar 80 (17): MORREU (nível 33, perto de Colosso de Bronze, fazendo luta com Colosso de Bronze, BronzeColossus CustomMob Log NatureBerriesDropped SpiritFocus SeedCounter chão:14)
+EVENTO andar 80 (17): MORREU (nível 33, perto de Colosso de Bronze, fazendo luta com Colosso de Bronze, BronzeColossus CustomMob Log NatureBerriesDropped SpiritFocus SeedCounter chão:14)
+EVENTO andar 80 (17): PULOU O ANDAR (morreu 12 vezes aqui (último: Colosso de Bronze)): vai para o próximo
+MAPA andar 80 (30x42) herói em 578
+##############################
+##############################
+#########......###############
+#########......###############
+#########...........##########
+#########...........##########
+###.....#.............???#####
+###.#################...?#####
+###.#########.......#.#.?#####
+###.#########.......#...?#####
+###.#########...#...#??.?#####
+###....######.......###.######
+###.<..######.......##..######
+###....######.......##.#######
+###....###############.#######
+###....###########...#.....###
+#####.############...#####.###
+####......########.........###
+####.#..#.#......#..?....>.###
+####....@?.......#####.....###
+####......#...#..#...#.....###
+####.#..#.#......#.#.####.####
+####......#......###.##....###
+#######.############.##.??.###
+##.........#########.##????###
+##.........#....##??.?#????###
+##.........#....##...?########
+##.........#######.#.?########
+##.........#....##...?########
+##.........#....##.???########
+##.........#######.???########
+##.........#.#################
+##.........#.#.....###########
+##.........#.#.....###########
+##.........#.#.....###########
+############.#.....###########
+##############..#..###########
+##############.....###########
+##############.....###########
+##############.....###########
+##############################
+##############################
+JOGADOR andar=80 nome=17 nivel=33 vida=180 turnos=108 mortos=3 dado=1002 tomado=547 mortes=12 itens=1 ouro=162 seg=5
+JOGADOR resultado=concluida (fim do trecho)
+JOGADOR andar=81 nome=18 nivel=33 vida=180 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=162 seg=0
+JOGADOR fim (fim do trecho) HUNTRESS andar=81 nivel=33 mortes=242 primeira_morte_andar=51 faltou_comida=30 missoes=4/8 gastou=4250 vendeu=347 runa=0 desmontou=0 forjou=0 poderes={} alquimia={} sem_tempo={luta com Vampiro=1499; luta com Mestre=1498; luta com aranha da caverna=251; luta com Homem-Lagarto=522; pegar item=10; ir à loja=20; explorar=4; luta com Gnoll Caçador=1; fugir do gás/fogo=38; luta com gnoll xamã=1; luta com Tarântula=32; luta com ghoul anão=215; luta com Homem-Morcego=288; luta com Gnoll Bruto=10; luta com Capataz=1497; luta com Quebra-Rochas=157; luta com Torreta Mágica=81; explorar o povoado=1; descer=30; luta com Xamã da Tempestade=21; luta com Morcego Vampiro=2299; ir à bancada=27; luta com piranha gigante=2; luta com Garimpeiro=1498} portas=7 sementes=6 erros_do_robo=0 minutos=16 build=luvas cravejadas de explosão +8 | armadura de couro de super crescimento +8
+AVISO erros registrados no teste: 0
+FIM
