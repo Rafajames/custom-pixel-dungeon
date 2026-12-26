@@ -167,3 +167,11 @@
 - Continuam acima da meta: Druida 5,3, Duelista perto de 5, Clérigo e Caçadora 4,7. Espectral, Invocador e Lutador ficam abaixo de 1.
 - Medições anteriores com arco, besta e estilingue exageram as mortes: até 26/12 o robô não atirava.
 - `MovieClip.java`: quadro lento contava o fim do golpe duas vezes e fechava o jogo com a Duelista (9 partidas de 9; com o conserto, 0 de 3).
+
+## Teste final do andar 53 ao 78, com os três trechos juntos (26/12, commit 7411d1095)
+- 66 partidas do robô rápido (11 personagens, sementes 7 a 12): todas até o fim, sem queda nem trava.
+- Mortes por andar, sem chefes: 3,1 (meta 3). Do 53 ao 70, 3,2; do 71 ao 77, 2,7. Sem salto do 70 (2,4) para o 71 (2,5).
+- Zero XP: 0 de 1.482 andares com 5+ mortos. Nível 24 no começo e 35 no fim.
+- Destoam: Duelista 6,7 (chefes 8,4); Invocador 0,2; Espectral 0,4; Lutador 1,3. Os outros, de 2,8 a 4,4.
+- O salto maior é do 53 (1,0) para o 54 (5,3), e depois assenta perto de 4.
+- "waited more than 10 seconds on levelgen" no log é do robô rápido: o relógio dele corre mais que o tempo real.
