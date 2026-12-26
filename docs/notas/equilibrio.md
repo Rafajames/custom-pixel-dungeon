@@ -202,3 +202,16 @@
 ## Junção dos três trechos (26/12, branch claude/project-thread-74nl7o, esperando o teste do jogo inteiro e o ok do James)
 - A branch tem os três ajustes, o conserto da queda nos andares de mini chefe, o conserto da animação e o robô rápido.
 - Medir um trecho aqui: `bash tools/jogar_lote.sh SAIDA 101-137 todas "7 8 9"`. James pediu o teste do jogo inteiro dividido em várias conversas.
+
+## Teste do 28 ao 52 na junção (26/12, 33 partidas do robô rápido, sementes 7, 8 e 9, commit 7411d10; só medição)
+- As 33 partidas terminaram, sem travar nem fechar. O aviso "10 seconds on levelgen" no relatório é o relógio acelerado do robô.
+- Mortes por andar: 2,9 (erro 0,4); sem os andares de chefe (32, 37, 42, 47 e 52), 2,6. Meta sugerida, que o James não confirmou: 2.
+  Esses andares não mudaram com a tabela `EASE`. Quase metade dos andares passa sem morte; em 106 de 825 o robô chegou a 12.
+- **Destoam**: Caçadora 7,2 e Duelista 6,2. Sem as duas a média é 2,0. Druida 3,4, Ladino 3,4, Besteiro 3,0, Mago 3,0, Clérigo 2,3,
+  Guerreiro 2,2, Invocador 0,4, Espectral 0,4, Lutador 0,1. São 3 partidas de cada.
+- **Chefes**: 37 (Lich) 7,6, com 12 mortes em 19 das 33 partidas, quase sempre para os espectros; 42 (Lorde Demônio) 5,9; 47 4,1; 32 1,9.
+  Não se sabe quanto disso é o robô, que renasce no meio dos espectros.
+- 52 (Tengu) deu 1,2, mas 10 das 33 partidas pularam o andar: o robô só procura chefe sumido nas arenas novas (`boss()` no
+  `Explorador.java`), não na do Tengu. O número é mais baixo do que devia.
+- Experiência: nenhum dos 759 andares com 5 ou mais mortos ficou em zero. Nível 25 a 28 no 52, parecido entre os 11.
+- Tudo andar a andar: `/mnt/project-files/jogador/trecho_28-52_26-12/partidas.csv`.
