@@ -114,14 +114,14 @@ public class Explorador {
 		hero.HP = hero.HT;
 	}
 
-	/** começos de região em que o herói é guardado, com tudo o que juntou no caminho (só em partida que não usa herói guardado) */
+	/** começos de região em que o herói é guardado, com tudo o que juntou no caminho */
 	private static final int[] KEEP = {28, 53, 79, 106};
 	/** JAMES_HEROI=arquivo: o trecho começa com esse herói de verdade, e não com o montado em outfit */
 	private static final String HERO_FILE = System.getenv("JAMES_HEROI");
 
 	/** guarda a partida ao chegar no andar, sem os andares já visitados: quem carregar gera o andar de novo, com a semente que quiser */
 	private static void keepHero(int number) {
-		if (HERO_FILE != null) return;
+		if (HERO_FILE != null && SECTION != null && number == SECTION[0]) return; //é o próprio herói guardado
 		String[] visited = Dungeon.visited;
 		int pos = Dungeon.hero.pos;
 		try {
