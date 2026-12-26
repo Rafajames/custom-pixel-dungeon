@@ -125,7 +125,7 @@ public class WandOfRegrowth extends Wand {
 						Statistics.qualifiedForBossChallengeBadge = false;
 					}
 					wandProc(ch, chargesPerCast());
-					Buff.prolong( ch, Roots.class, 4f * chrgUsed );
+					if (!com.qsr.customspd.james.Druid.plantFriend(ch)) Buff.prolong( ch, Roots.class, 4f * chrgUsed );
 				}
 			}
 		}

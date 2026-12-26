@@ -318,6 +318,15 @@ public class BossFloor extends Level {
 		return -1;
 	}
 
+	/** durante a luta não há escada nenhuma: quem saiu sem vencer volta para onde a luta começou, ou logo ao lado */
+	@Override
+	public int entrance() {
+		if (state != FIGHT || heroStart < 0 || getTransition(null) != null) return super.entrance();
+		if (standable(heroStart)) return heroStart;
+		for (int s : PathFinder.NEIGHBOURS8) if (standable(heroStart + s)) return heroStart + s;
+		return heroStart;
+	}
+
 	@Override
 	public Actor addRespawner() {
 		return null;

@@ -101,7 +101,7 @@ public class AutoTest {
 
 	/** o que o teste dos andares tem de ter feito; sem isso, "nenhuma falha" quer dizer que nada foi testado */
 	private static final String[] MUST = {"OK andar ", "OK varinha de gelo", "OK medida poder ", "OK medida especial ", "OK medidas feitas",
-			"OK salvar e abrir", "OK volta-no-tempo", "OK escadas"};
+			"OK salvar e abrir", "OK volta-no-tempo", "OK escadas", "OK voltar para a arena"};
 	private static final int[] ran = new int[MUST.length];
 
 	/** no fim do teste dos andares: acusa o que não rodou */
@@ -508,6 +508,12 @@ public class AutoTest {
 
 	/** depois de voltar no tempo: desce pela escada da aldeia e sobe de volta pela escada do andar 2 */
 	private static void stairs() {
+		if (stairs == 4) {
+			if (!ArenaReturn.step()) return;
+			checkRan();
+			finish();
+			return;
+		}
 		boolean inGame = Game.scene() instanceof GameScene && Dungeon.hero != null && Dungeon.level != null
 				&& Dungeon.hero.ready;
 		String want = stairs == 0 || stairs == 3 ? Dungeon.layout.getStart()
@@ -524,8 +530,7 @@ public class AutoTest {
 		waiting = 0;
 		if (stairs == 3) {
 			log("OK escadas: desceu ao andar 2 e subiu de volta para a aldeia");
-			checkRan();
-			finish();
+			stairs = 4;
 			return;
 		}
 		if (stairs == 1) stairs = 2;
@@ -661,7 +666,7 @@ public class AutoTest {
 			for (int i = 0; i < Cheats.KEYS.length; i++) Cheats.set(i, i == 0 || i == 1);
 			if (index < 0) {
 				SPDSettings.intro(false);
-				GamesInProgress.selectedClass = Explorador.ON ? Explorador.heroClass() : SpecialShow.ON ? SpecialShow.heroClass() : StaffShow.ON || HeroShow.ON ? HeroClass.MAGE : SniperShow.ON ? HeroClass.HUNTRESS : SpikeShow.ON || MetaShow.ON || WindShow.ON ? HeroClass.DRUID : CopyShow.ON || CopyGearCheck.ON || KnightShow.ON ? HeroClass.SUMMONER : FistShow.ON || DanoShow.ON || MasterShow.ON ? HeroClass.FIGHTER : DruidShow.ON || GroveShow.ON ? HeroClass.DRUID : HeroClass.ARCHER;
+				GamesInProgress.selectedClass = Explorador.ON ? Explorador.heroClass() : SpecialShow.ON ? SpecialShow.heroClass() : StaffShow.ON || HeroShow.ON ? HeroClass.MAGE : SniperShow.ON ? HeroClass.HUNTRESS : SpikeShow.ON || MetaShow.ON || WindShow.ON || GrassShow.ON ? HeroClass.DRUID : CopyShow.ON || CopyGearCheck.ON || KnightShow.ON ? HeroClass.SUMMONER : FistShow.ON || DanoShow.ON || MasterShow.ON ? HeroClass.FIGHTER : DruidShow.ON || GroveShow.ON ? HeroClass.DRUID : HeroClass.ARCHER;
 				GamesInProgress.curSlot = 1;
 				Dungeon.hero = null;
 				Dungeon.daily = Dungeon.dailyReplay = false;
@@ -754,6 +759,7 @@ public class AutoTest {
 			if (frames >= 20) {
 				if (SpecialShow.ON) SpecialShow.frame(DIR);
 				else if (SnareShow.ON) SnareShow.frame(DIR);
+				else if (GrassShow.ON) GrassShow.frame(DIR);
 				else if (HeroShow.ON) HeroShow.frame(DIR);
 				else if (TextShow.ON) TextShow.frame();
 				else if (StaffShow.ON) StaffShow.frame(DIR);
