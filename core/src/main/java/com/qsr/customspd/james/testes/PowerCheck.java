@@ -492,6 +492,11 @@ class PowerCheck {
 		return x0 + HX + dx + (y0 + HY + dy) * Dungeon.level.width();
 	}
 
+	static boolean inField(int c) {
+		int w = Dungeon.level.width(), x = c % w, y = c / w;
+		return x >= x0 && x < x0 + W && y >= y0 && y < y0 + H;
+	}
+
 	private static Dummy put(int x, int y, boolean safe) {
 		Dummy d = new Dummy();
 		d.pos = d.start = cell(x, y);

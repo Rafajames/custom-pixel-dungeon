@@ -50,6 +50,9 @@ public class ElementalForm extends Buff {
 	/** subclasse Elemental (no código, o antigo Senhor da Geada) */
 	public static final HeroSubClass SUBCLASS = HeroSubClass.FROSTLORD;
 
+	/** TESTE (James 26/12): o que ocupa a vaga do raio: 0 raio, 1 pedra, 2 grama */
+	public static int fourth = System.getenv("JAMES_FORMA") == null ? 0 : Integer.parseInt(System.getenv("JAMES_FORMA"));
+
 	public int element = -1;
 	public int left = 0;
 
@@ -111,7 +114,11 @@ public class ElementalForm extends Buff {
 			case 0: immunities.add(Fire.class); immunities.add(Burning.class); break;
 			case 1: immunities.add(Freezing.class); immunities.add(Frost.class); immunities.add(Chill.class); break;
 			case 2: immunities.add(ConfusionGas.class); immunities.add(Vertigo.class); break;
-			case 3: immunities.add(Electricity.class); immunities.add(Paralysis.class); break;
+			case 3:
+				if (fourth == 1) { immunities.add(FormTrail.Stones.class); immunities.add(com.qsr.customspd.actors.buffs.Cripple.class); }
+				else if (fourth == 2) { immunities.add(FormTrail.Thorns.class); immunities.add(com.qsr.customspd.actors.buffs.Roots.class); }
+				else { immunities.add(Electricity.class); immunities.add(Paralysis.class); }
+				break;
 		}
 	}
 
@@ -124,7 +131,11 @@ public class ElementalForm extends Buff {
 			case 0: GameScene.add(Blob.seed(cell, Math.round(2 * strong), Fire.class)); break;
 			case 1: GameScene.add(Blob.seed(cell, Math.round(2 * strong), Freezing.class)); break;
 			case 2: GameScene.add(Blob.seed(cell, Math.round(8 * strong), ConfusionGas.class)); break;
-			case 3: GameScene.add(Blob.seed(cell, Math.round(2 * strong), Electricity.class)); break;
+			case 3: {
+				Class<? extends Blob> kind = fourth == 1 ? FormTrail.Stones.class : fourth == 2 ? FormTrail.Thorns.class : Electricity.class;
+				GameScene.add(Blob.seed(cell, Math.round(2 * strong), kind));
+				break;
+			}
 		}
 	}
 

@@ -245,6 +245,11 @@ public final class DruidTalents {
 				if (chance(15 * points(Talent.DR_HEART_WIND))) push(hero, enemy);
 				break;
 			case 3: //Coração do Raio
+				if (ElementalForm.fourth == 1) break;
+				if (ElementalForm.fourth == 2) {
+					hero.HP = Math.min(hero.HT, hero.HP + Math.round(damage * 0.05f * points(Talent.DR_HEART_STORM)));
+					break;
+				}
 				if (points(Talent.DR_HEART_STORM) > 0) chain(hero, enemy, Math.round(damage * 0.25f * points(Talent.DR_HEART_STORM)));
 				break;
 		}

@@ -51,6 +51,7 @@ Notas: [poderes-talentos.md](poderes-talentos.md), [personagens/](personagens/).
 | `SlingQuick` | Druida: munição deixada no botão de ação |
 | `ElementalForm` | Druida Elemental: a transformação |
 | `FormFx` | Druida Elemental: efeito da transformação |
+| `FormTrail` | Teste (26/12): rastro de pedra e de espinheiro, candidatos a trocar o raio da Druida |
 | `ElementalPowers` | Druida Elemental: efeitos dos poderes |
 | `ElementArt` | Druida Elemental: desenho dos ataques de cada elemento |
 | `LavaSpikes` | Druida Elemental: Espinhos de Lava |

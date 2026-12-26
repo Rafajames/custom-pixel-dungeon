@@ -90,7 +90,9 @@ public class ClassEdge {
 	public static int taken(Hero hero, int dmg) {
 		if (hero.heroClass == null || dmg <= 0) return dmg;
 		if (hero.subClass == HeroSubClass.BATTLEMAGE || MetaForm.current(hero) >= 0) return dmg;
-		return Math.max(1, Math.round(dmg * takenPercent(hero.heroClass) / 100f));
+		//Coração de Pedra (teste): 8% a menos por ponto
+		float stone = ElementalForm.fourth == 1 && ElementalForm.current(hero) == 3 ? 1f - 0.08f * hero.pointsInTalent(com.qsr.customspd.actors.hero.Talent.DR_HEART_STORM) : 1f;
+		return Math.max(1, Math.round(dmg * stone * takenPercent(hero.heroClass) / 100f));
 	}
 
 	/** linha do dano recebido na descrição da classe */

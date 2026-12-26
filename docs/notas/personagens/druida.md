@@ -181,6 +181,13 @@
 - Arte: James só aprova olhando. Mandar sempre a prévia **ampliada** (o celular borra a de 16 px).
   Desenho feito à mão pixel a pixel a partir da referência dele deu certo; prompts do Gemini não.
 
+## Trocar a forma de raio (26/12, em teste no branch `claude/project-thread-dg4d8b`)
+- James: "Não quero mais o elemental de raio, vamos trocar por de pedra ou grama"; pediu para medir antes de escolher.
+- `JAMES_FORMA=0/1/2` (raio, pedra, grama) troca a quarta forma só no teste; sem isso o jogo não muda. Medir: vitrine
+  `equilibrio` com `JAMES_FORMAS=1 JAMES_DEFESA=1 JAMES_ESPECIAL=0` (parada e recuando, 1 e 3 inimigos).
+- Nível 50 (dano / vida perdida por turno, média das 4 lutas, 30 vezes cada): raio 116/55, grama 81/37, pedra 69/46,
+  gelo 61/42, ar 55/68, fogo 41/108. Depois da escolha, apagar a que perder e o interruptor.
+
 ## Falta
 - Bosque Escondido: ajustar ondas e vida das mudas se o James achar difícil ou fácil jogando de verdade.
 - Faixa da coroa (talentos próprios da coroa do 4º chefe) e faixas 5 e 6 virarem Lendária e Divina: James vê depois.

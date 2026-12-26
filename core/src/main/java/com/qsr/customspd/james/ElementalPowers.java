@@ -168,6 +168,19 @@ public final class ElementalPowers {
 	 * chão fica com a eletricidade do próprio jogo, a mesma que corre na água.
 	 */
 	public static void skyBolt(Object source, Hero hero, int cell, Callback after){
+		if (ElementalForm.fourth > 0){
+			hero.sprite.zap(cell);
+			for (int c : StaffFx.shocked(cell)){
+				Char ch = Actor.findChar(c);
+				if (ch == null || ch.alignment != Char.Alignment.ENEMY) continue;
+				ch.damage(Random.NormalIntRange(areaLo(hero), areaHi(hero)), source);
+				if (!ch.isAlive()) continue;
+				if (ElementalForm.fourth == 1) Buff.prolong(ch, Paralysis.class, SHOCK_TURNS);
+				else Buff.prolong(ch, com.qsr.customspd.actors.buffs.Roots.class, 2 * SHOCK_TURNS);
+			}
+			after.call();
+			return;
+		}
 		hero.sprite.zap(cell);
 		Sample.INSTANCE.play(Assets.Sounds.LIGHTNING);
 		StaffFx.sky(hero.sprite.parent, cell, () -> {
