@@ -1,0 +1,752 @@
+JOGADOR inicio FIGHTER limite 90 min, runa: não tem
+EVENTO andar 0 (null): subclasse PUGILIST
+EVENTO andar 0 (null): começa no andar 71 no nível 30
+EVENTO andar 71 (14o): foi ao povoado Carn Dubh
+JOGADOR andar=71 nome=14o nivel=30 vida=165 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=0
+EVENTO andar 0 (CarnDubh): aceitou missão de Brother Fergus (Você tem 0 de 1.)
+EVENTO andar 0 (CarnDubh): aceitou missão de Morag, the Gravedigger (Inimigos derrotados: 0 de 25.)
+EVENTO andar 0 (CarnDubh): voltou do povoado
+JOGADOR andar=0 nome=CarnDubh nivel=30 vida=165 turnos=35 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=0
+EVENTO andar 71 (14o): voltou para um andar já visitado
+EVENTO andar 71 (14o): foi ao povoado Caer Rhew
+JOGADOR andar=71 nome=14o nivel=30 vida=165 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=0
+EVENTO andar 0 (CaerRhew): aceitou missão de Eithne, the Smith (Você tem 0 de 15.)
+EVENTO andar 0 (CaerRhew): aceitou missão de Saoirse, the Healer (Você tem 0 de 3.)
+EVENTO andar 0 (CaerRhew): aceitou missão de Lorcan, the Hunter (Inimigos derrotados: 0 de 40.)
+EVENTO andar 0 (CaerRhew): voltou do povoado
+JOGADOR andar=0 nome=CaerRhew nivel=30 vida=165 turnos=66 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=0
+EVENTO andar 71 (14o): voltou para um andar já visitado
+EVENTO andar 71 (14o): usou o poder Punho de Fogo pela primeira vez
+EVENTO andar 71 (14o): usou o poder Contra-Ataque pela primeira vez
+EVENTO andar 71 (14o): comeu ração
+JOGADOR andar=71 nome=14o nivel=30 vida=165 turnos=276 mortos=12 dado=1235 tomado=46 mortes=0 itens=13 ouro=368 seg=4
+EVENTO andar 72 (14p): bebeu Poção de Cura com 29/165 contra Quebra-Rochas
+EVENTO andar 72 (14p): bebeu Poção de Cura com 56/165 contra Quebra-Rochas
+EVENTO andar 72 (14p): comeu ração
+JOGADOR andar=72 nome=14p nivel=30 vida=165 turnos=374 mortos=13 dado=1274 tomado=216 mortes=0 itens=10 ouro=960 seg=7
+EVENTO andar 73 (14q): foi ao povoado Carn Dubh
+JOGADOR andar=73 nome=14q nivel=30 vida=165 turnos=64 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=960 seg=1
+EVENTO andar 0 (CarnDubh): CUMPRIU missão de Morag, the Gravedigger
+EVENTO andar 0 (CarnDubh): melhorou luvas de combate para +11
+EVENTO andar 0 (CarnDubh): voltou do povoado
+JOGADOR andar=0 nome=CarnDubh nivel=30 vida=165 turnos=18 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=960 seg=0
+EVENTO andar 73 (14q): voltou para um andar já visitado
+EVENTO andar 73 (14q): comeu ração
+EVENTO andar 73 (14q): bebeu Poção de Cura com 16/170 contra Dragão Vermelho
+EVENTO andar 73 (14q): bebeu Poção de Cura com 55/170 contra Dragão Vermelho
+EVENTO andar 73 (14q): jogou poção da chama líquida em Dragão Vermelho
+EVENTO andar 73 (14q): desviou de um golpe marcado pela primeira vez
+JOGADOR andar=73 nome=14q nivel=31 vida=170 turnos=191 mortos=6 dado=902 tomado=222 mortes=0 itens=1 ouro=960 seg=3
+EVENTO andar 74 (14r): bebeu Poção de Cura com 49/170 contra aranha da caverna
+EVENTO andar 74 (14r): comeu ração
+EVENTO andar 74 (14r): ABRIU porta trancada
+EVENTO andar 74 (14r): comeu ração
+EVENTO andar 74 (14r): desmontou itens: +15 fragmentos (tem 15)
+EVENTO andar 74 (14r): FORJOU luvas de combate para Raro
+JOGADOR andar=74 nome=14r nivel=32 vida=175 turnos=710 mortos=25 dado=3039 tomado=137 mortes=0 itens=6 ouro=1992 seg=14
+EVENTO andar 75 (14s): foi ao povoado Caer Rhew
+JOGADOR andar=75 nome=14s nivel=32 vida=175 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1992 seg=0
+EVENTO andar 0 (CaerRhew): CUMPRIU missão de Lorcan, the Hunter
+EVENTO andar 0 (CaerRhew): voltou do povoado
+JOGADOR andar=0 nome=CaerRhew nivel=32 vida=175 turnos=22 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1992 seg=0
+EVENTO andar 75 (14s): voltou para um andar já visitado
+EVENTO andar 75 (14s): comprou ração por 450
+EVENTO andar 75 (14s): comprou ração por 450
+EVENTO andar 75 (14s): comprou pergaminho do Aprimoramento por 900
+EVENTO andar 75 (14s): melhorou armadura de couro para +11
+EVENTO andar 75 (14s): comeu ração
+EVENTO andar 75 (14s): ABRIU porta trancada
+EVENTO andar 75 (14s): comeu ração
+EVENTO andar 75 (14s): bebeu Poção de Cura com 52/175 contra Tarântula
+EVENTO andar 75 (14s): comeu ração
+JOGADOR andar=75 nome=14s nivel=33 vida=180 turnos=739 mortos=24 dado=2976 tomado=248 mortes=0 itens=7 ouro=2211 seg=14
+EVENTO andar 76 (14t): bebeu poção da força
+EVENTO andar 76 (14t): jogou poção de gás paralítico em piranha gigante
+EVENTO andar 76 (14t): MORREU (nível 33, perto de ninguém, fazendo fugir do gás/fogo, gás:CorrosiveGas Log ClassSpecial Corrosion chão:1)
+EVENTO andar 76 (14t): jogou poção gélida em piranha gigante
+EVENTO andar 76 (14t): usou pergaminho da imagem espelhada contra piranha gigante
+EVENTO andar 76 (14t): leu pergaminho do terror contra gnoll xamã
+EVENTO andar 76 (14t): comeu carne grelhada
+EVENTO andar 76 (14t): situação: luta com piranha gigante, alvo 596, herói em 907, vida 62/180
+EVENTO andar 76 (14t): comeu ração de suprimento
+EVENTO andar 76 (14t): situação: luta com piranha gigante, alvo 596, herói em 907, vida 75/180
+EVENTO andar 76 (14t): desistiu de piranha gigante: não consegue alcançar
+EVENTO andar 76 (14t): colocou anel da fúria
+EVENTO andar 76 (14t): bebeu poção de experiência
+EVENTO andar 76 (14t): comeu carne misteriosa
+EVENTO andar 76 (14t): ABRIU porta trancada
+EVENTO andar 76 (14t): comeu ração
+EVENTO andar 76 (14t): ABRIU porta trancada
+EVENTO andar 76 (14t): ABRIU porta trancada
+EVENTO andar 76 (14t): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 76 (14t): mochila (9/41): WandOfLightning PotionOfPurity Ankh Ankh Ankh Ankh Torch Waterskin VelvetPouch(2) fome=450
+EVENTO andar 76 (14t): comeu ração
+EVENTO andar 76 (14t): situação: pisar no capim (sementes), alvo 1443, herói em 1443, vida 77/185
+EVENTO andar 76 (14t): comeu banana
+EVENTO andar 76 (14t): MORREU (nível 34, perto de gnoll xamã, fazendo esperar, BlueShaman Log ClassSpecial Furor chão:20)
+EVENTO andar 76 (14t): MORREU (nível 34, perto de gnoll xamã, fazendo esperar, BlueShaman Log ClassSpecial Furor chão:20)
+EVENTO andar 76 (14t): MORREU (nível 34, perto de gnoll xamã, fazendo esperar, BlueShaman Log ClassSpecial Furor Counter chão:20)
+EVENTO andar 76 (14t): MORREU (nível 34, perto de gnoll xamã, fazendo esperar, BlueShaman Log ClassSpecial Furor chão:20)
+EVENTO andar 76 (14t): MORREU (nível 34, perto de gnoll xamã, fazendo esperar, BlueShaman Log ClassSpecial Furor chão:20)
+EVENTO andar 76 (14t): MORREU (nível 34, perto de gnoll xamã, fazendo esperar, BlueShaman Log ClassSpecial Furor chão:20)
+EVENTO andar 76 (14t): MORREU (nível 34, perto de gnoll xamã, fazendo esperar, BlueShaman Log ClassSpecial Furor chão:20)
+EVENTO andar 76 (14t): MORREU (nível 34, perto de gnoll xamã, fazendo esperar, BlueShaman Log ClassSpecial Furor chão:20)
+EVENTO andar 76 (14t): comeu abacaxi
+EVENTO andar 76 (14t): MORREU (nível 34, perto de gnoll xamã, fazendo esperar, BlueShaman Log ClassSpecial Furor Feast chão:20)
+EVENTO andar 76 (14t): MORREU (nível 34, perto de gnoll xamã, fazendo esperar, BlueShaman Log ClassSpecial Furor chão:20)
+EVENTO andar 76 (14t): MORREU (nível 34, perto de gnoll xamã, fazendo esperar, BlueShaman Log ClassSpecial Furor chão:20)
+EVENTO andar 76 (14t): PULOU O ANDAR (morreu 12 vezes aqui (último: gnoll xamã)): vai para o próximo
+MAPA andar 76 (52x39) herói em 1210
+####################################################
+####################################################
+#####################.......########################
+#####################.......########################
+#####################.......########################
+#####################.......####.....###############
+###########..########.......###?......##############
+###########...####..#.......###????...##############
+###########...#....############.???.?.##############
+###########...##.#.###....#####.....??##############
+###########..###....#......#####.....###############
+#####################......#########################
+##########...##...###......########.################
+#########....##...####.....#.######.###.....??????##
+#########....##...####??####.######.....##?......?##
+#########.<..##...####....##...######.#.##?.....??##
+##########...##...###...#..#.#.######....#?......?##
+#####################...#.........####.#.#????????##
+###########.#########..##########.####.#.###########
+###########..#############...####......#.###########
+############.#.......#.###.######?????.#.###########
+###############........###.######?????.#....########
+###....??....###.????..###.##.###?????.####.########
+##.....??.....@#??????..##....###???...####.########
+##.............#??????..###..##############.########
+##???.???.......??????..###########....###.......###
+##???.???.......??????..###########..>..##.......###
+##....???....##..????..###..#######.....###.########
+##.....??....##........##?.?.#....#....###...#...###
+##.....??....####.......#....#.#.?########...#...###
+##...........####....####...?#...?########...#...###
+###.....??..###......#####?..#.???##################
+##############.......#########????##################
+##############...?...###############################
+##############.????..###############################
+##############???.?.?###############################
+###############.....?###############################
+####################################################
+####################################################
+JOGADOR andar=76 nome=14t nivel=34 vida=185 turnos=1475 mortos=38 dado=4862 tomado=697 mortes=12 itens=12 ouro=2211 seg=58
+EVENTO andar 77 (14u): MORREU (nível 35, perto de gnoll xamã, fazendo luta com gnoll xamã, Log ClassSpecial Furor chão:19)
+EVENTO andar 77 (14u): ABRIU porta trancada
+EVENTO andar 77 (14u): comeu carne misteriosa
+EVENTO andar 77 (14u): comeu ração
+EVENTO andar 77 (14u): ABRIU porta trancada
+EVENTO andar 77 (14u): ABRIU porta trancada
+EVENTO andar 77 (14u): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 77 (14u): mochila (13/41): BattleAxe Sword MailArmor MailArmor WandOfLightning PotionOfPurity Ankh Ankh Ankh Ankh Torch Waterskin VelvetPouch(4) fome=450
+EVENTO andar 77 (14u): comeu ração
+EVENTO andar 77 (14u): ABRIU porta trancada
+EVENTO andar 77 (14u): situação: descanso, alvo 566, herói em 602, vida 57/190
+EVENTO andar 77 (14u): comeu carne grelhada
+EVENTO andar 77 (14u): ABRIU porta trancada
+EVENTO andar 77 (14u): bebeu poção de experiência
+EVENTO andar 77 (14u): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 77 (14u): mochila (15/41): BattleAxe Sword MailArmor MailArmor WandOfLightning PotionOfPurity PotionOfMindVision ScrollOfMagicMapping Ankh Ankh Ankh Ankh Torch Waterskin VelvetPouch(4) fome=450
+JOGADOR andar=77 nome=14u nivel=36 vida=195 turnos=1228 mortos=46 dado=3846 tomado=181 mortes=1 itens=9 ouro=3112 seg=23
+EVENTO andar 78 (15): comeu ração
+EVENTO andar 78 (15): leu Mapeamento
+EVENTO andar 78 (15): MORREU (nível 36, perto de Dragão das Profundezas, fazendo procurar o chefe Dragão das Profundezas, Log ClassSpecial Furor Burning chão:1)
+EVENTO andar 78 (15): MORREU (nível 36, perto de Dragão das Profundezas, fazendo luta com Dragão das Profundezas, Log ClassSpecial Furor Burning chão:1)
+EVENTO andar 78 (15): MORREU (nível 36, perto de Dragão das Profundezas, fazendo luta com Dragão das Profundezas, Log ClassSpecial Furor Burning chão:1)
+EVENTO andar 78 (15): MORREU (nível 36, perto de ninguém, fazendo desviar do golpe, Log ClassSpecial Furor chão:1)
+EVENTO andar 78 (15): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 78 (15): mochila (14/41): BattleAxe Sword MailArmor MailArmor WandOfLightning PotionOfPurity PotionOfMindVision Ankh Ankh Ankh Ankh Torch Waterskin VelvetPouch(4) fome=450
+EVENTO andar 78 (15): comeu ração
+EVENTO andar 78 (15): MORREU (nível 36, perto de ninguém, fazendo procurar o chefe Dragão das Profundezas, Log ClassSpecial Furor Burning Feast chão:1)
+JOGADOR andar=78 nome=15 nivel=36 vida=195 turnos=325 mortos=6 dado=1530 tomado=276 mortes=5 itens=8 ouro=3112 seg=6
+EVENTO andar 79 (16): foi ao povoado Camulodun
+JOGADOR andar=79 nome=16 nivel=36 vida=195 turnos=1 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=3112 seg=0
+EVENTO andar 0 (Camulodun): aceitou missão de Captain Cathal (Inimigos derrotados: 0 de 50.)
+EVENTO andar 0 (Camulodun): aceitou missão de Lady Fionnuala (Você tem 3112 de ouro.)
+EVENTO andar 0 (Camulodun): bebeu poção da força
+EVENTO andar 0 (Camulodun): comprou ração por 150
+EVENTO andar 0 (Camulodun): comprou ração por 150
+EVENTO andar 0 (Camulodun): comprou bolo azul por 150
+EVENTO andar 0 (Camulodun): comprou bengala doce por 150
+EVENTO andar 0 (Camulodun): comprou elixir de poder por 450
+EVENTO andar 0 (Camulodun): comprou pergaminho do Aprimoramento por 300
+EVENTO andar 0 (Camulodun): melhorou luvas de combate para +12
+EVENTO andar 0 (Camulodun): aceitou missão de Orla, the Librarian (Você tem 0 de 3.)
+EVENTO andar 0 (Camulodun): voltou do povoado
+JOGADOR andar=0 nome=Camulodun nivel=36 vida=195 turnos=81 mortos=0 dado=0 tomado=0 mortes=0 itens=1 ouro=1162 seg=0
+EVENTO andar 79 (16): voltou para um andar já visitado
+EVENTO andar 79 (16): vendeu machado de batalha inconstante por 80
+EVENTO andar 79 (16): vendeu espada ofuscante por 60
+EVENTO andar 79 (16): vendeu armadura de malha de deslocamento por 60
+EVENTO andar 79 (16): vendeu armadura de malha por 60
+EVENTO andar 79 (16): comprou poção da cura por 600
+EVENTO andar 79 (16): melhorou armadura de couro para +12
+EVENTO andar 79 (16): comeu ração
+EVENTO andar 79 (16): bebeu Poção de Cura com 42/195 contra ghoul anão
+EVENTO andar 79 (16): PULOU O ANDAR (parado no mesmo lugar, alvo 1048): vai para o próximo
+MAPA andar 79 (43x52) herói em 853
+###########################################
+###########################################
+#######################.......#############
+#######################.......#############
+#######################.......#############
+#######################...#...#############
+#####################.#.......#############
+#####################.#.......#############
+#####################.#####################
+#####################.#..........##########
+###################...#.#.#..#.#.##########
+#######################..........##########
+###############.....###..........##########
+###############..#..###..........##########
+###############.....###..........##########
+#######################.#.#..#.#.##########
+################......#..........#.########
+#################.#.##############.########
+################....###....#....##...######
+################.######....#....####@######
+################.######....#....###......##
+########################...#....###......##
+##############....##########....###..#...##
+##############....#################......##
+##############..>.############.############
+##############....####.......#...###.######
+##############....####.......##############
+######################.......#.......######
+#################.####...#...#.......######
+##############.....###.......#.......######
+##############.....###.......#....<..######
+##############.....###########.......######
+#############.......#######################
+#############.#####.##########.###......###
+########################.......###......###
+##..#.#...#.......#......#.#######......###
+##.##.#.###..#..###????#...#######......###
+##.#..#.#.#####.#.#????#.#########......###
+##......#.#.#...#.#????###########......###
+#######.#.#...#.#.######..#...####......###
+##.#....#.#.###.#.######..#...#############
+##.#.#....#...#...######..#...#############
+##...#.####.###.########..#...#############
+######........#...######..#...#############
+##......#.#####.########......#############
+###.#.#.#.....#...######......#############
+##..###.#.#######.#########################
+##....###.....#...#########################
+##.##.#...###.#.###########################
+##.#..#.#.#...#...#########################
+###########################################
+###########################################
+JOGADOR andar=79 nome=16 nivel=36 vida=195 turnos=113 mortos=2 dado=242 tomado=16 mortes=0 itens=2 ouro=1094 seg=3
+EVENTO andar 80 (17): melhorou luvas de combate para +13
+EVENTO andar 80 (17): bebeu poção da força
+EVENTO andar 80 (17): ABRIU porta trancada
+EVENTO andar 80 (17): comeu ração
+JOGADOR andar=80 nome=17 nivel=37 vida=200 turnos=352 mortos=12 dado=2004 tomado=53 mortes=0 itens=8 ouro=1634 seg=5
+EVENTO andar 81 (18): jogou poção da chama líquida em golem
+EVENTO andar 81 (18): comeu ração
+EVENTO andar 81 (18): jogou poção da chama líquida em Guarda de Pukhraj
+EVENTO andar 81 (18): jogou poção gélida em Guarda de Pukhraj
+JOGADOR andar=81 nome=18 nivel=37 vida=200 turnos=277 mortos=15 dado=2239 tomado=41 mortes=0 itens=3 ouro=2499 seg=5
+EVENTO andar 82 (19): comeu bolo azul
+EVENTO andar 82 (19): jogou poção gélida em Arquibruxo Sombrio
+EVENTO andar 82 (19): usou pergaminho da retribuição contra Arquibruxo Sombrio
+JOGADOR andar=82 nome=19 nivel=37 vida=200 turnos=322 mortos=16 dado=2844 tomado=89 mortes=0 itens=8 ouro=2727 seg=6
+EVENTO andar 83 (19a): ABRIU porta trancada
+EVENTO andar 83 (19a): comeu bengala doce
+JOGADOR andar=83 nome=19a nivel=38 vida=205 turnos=371 mortos=11 dado=1715 tomado=53 mortes=0 itens=3 ouro=3103 seg=6
+EVENTO andar 84 (19b): foi ao povoado Camulodun
+JOGADOR andar=84 nome=19b nivel=38 vida=205 turnos=1 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=3103 seg=0
+EVENTO andar 0 (Camulodun): comprou ração de suprimento por 150
+EVENTO andar 0 (Camulodun): comprou fragmentos por 175
+EVENTO andar 0 (Camulodun): comprou varinha do relâmpago por 1875
+EVENTO andar 0 (Camulodun): CUMPRIU missão de Captain Cathal
+EVENTO andar 0 (Camulodun): voltou do povoado
+JOGADOR andar=0 nome=Camulodun nivel=38 vida=205 turnos=39 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=903 seg=0
+EVENTO andar 84 (19b): voltou para um andar já visitado
+EVENTO andar 84 (19b): foi ao povoado Caer Rhew
+JOGADOR andar=84 nome=19b nivel=38 vida=205 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=903 seg=0
+EVENTO andar 0 (CaerRhew): CUMPRIU missão de Eithne, the Smith
+EVENTO andar 0 (CaerRhew): melhorou armadura de couro para +13
+EVENTO andar 0 (CaerRhew): voltou do povoado
+JOGADOR andar=0 nome=CaerRhew nivel=38 vida=205 turnos=17 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=903 seg=0
+EVENTO andar 84 (19b): voltou para um andar já visitado
+EVENTO andar 84 (19b): comeu ração de suprimento
+EVENTO andar 84 (19b): PULOU O ANDAR (parado no mesmo lugar, alvo 225): vai para o próximo
+MAPA andar 84 (31x40) herói em 485
+###############################
+###############################
+############.....######......##
+######.....#.###...???#......##
+######.....#######.???#......##
+######.....#######.???#......##
+######.....#....##...?#......##
+######..>..#.#..##.#.?#......##
+######.....#....##....#......##
+######....#####################
+###.......###......##.......###
+###.#...#.###...#..##.......###
+###.......###......##...#...###
+###...#...###......##.......###
+###.......#######.#############
+###.#...#.#######...@.?.....###
+###.......##########.##########
+####################.##########
+#####.......########.##########
+#####.......########.##########
+#####...<...###################
+#####.......#........?...######
+#####.......#......??...?######
+#####.......#.......?....######
+#####.......#.?.?........######
+#############?....?......######
+#######.....#??...?....?.######
+#######.????#??.....?....######
+#######.????#............######
+#######.????#.?.....?...?######
+###############################
+##......#####.......###########
+##......#####.......###########
+##......#####.......###########
+##......#####.......###########
+##......#####......############
+##......#######################
+##......#######################
+###############################
+###############################
+JOGADOR andar=84 nome=19b nivel=38 vida=205 turnos=143 mortos=8 dado=1250 tomado=66 mortes=0 itens=0 ouro=1227 seg=6
+EVENTO andar 85 (19c): comprou ração por 600
+EVENTO andar 85 (19c): comprou ração por 600
+EVENTO andar 85 (19c): MORREU (nível 38, perto de anão bruxo, fazendo fugir do gás/fogo, Log ClassSpecial Furor Degrade chão:6)
+EVENTO andar 85 (19c): MORREU (nível 38, perto de monge anão, fazendo luta com monge anão, Monk Log ClassSpecial Furor Degrade chão:1)
+EVENTO andar 85 (19c): MORREU (nível 38, perto de monge anão, fazendo luta com monge anão, Monk Log ClassSpecial Furor Degrade chão:1)
+EVENTO andar 85 (19c): comeu ração de suprimento
+EVENTO andar 85 (19c): ABRIU porta trancada
+EVENTO andar 85 (19c): MORREU (nível 38, perto de anão bruxo, fazendo luta com anão bruxo, Log ClassSpecial Furor Feast Degrade chão:6)
+EVENTO andar 85 (19c): comeu ração de suprimento
+EVENTO andar 85 (19c): MORREU (nível 38, perto de Mestre Bruxo, fazendo luta com Mestre Bruxo, CustomMob FireElemental Monk gás:Fire Log ClassSpecial Furor Degrade Burning chão:6)
+EVENTO andar 85 (19c): MORREU (nível 38, perto de ninguém, fazendo pegar item, gás:ToxicGas Log ClassSpecial Furor chão:1)
+EVENTO andar 85 (19c): MORREU (nível 38, perto de ninguém, fazendo pegar item, gás:ToxicGas Log ClassSpecial Furor chão:1)
+EVENTO andar 85 (19c): comeu ração de suprimento
+EVENTO andar 85 (19c): MORREU (nível 38, perto de Colosso de Bronze, fazendo luta com Colosso de Bronze, BronzeColossus Log ClassSpecial Furor Feast ParalysisResist chão:14)
+EVENTO andar 85 (19c): MORREU (nível 38, perto de ninguém, fazendo pegar item, gás:Fire Log ClassSpecial Furor Burning chão:19)
+EVENTO andar 85 (19c): MORREU (nível 38, perto de ninguém, fazendo pegar item, gás:ToxicGas Log ClassSpecial Furor chão:1)
+EVENTO andar 85 (19c): MORREU (nível 38, perto de ninguém, fazendo pegar item, gás:ToxicGas Log ClassSpecial Furor chão:1)
+EVENTO andar 85 (19c): MORREU (nível 38, perto de ninguém, fazendo pegar item, gás:ToxicGas Log ClassSpecial Furor chão:9)
+EVENTO andar 85 (19c): PULOU O ANDAR (morreu 12 vezes aqui (último: algo que não via)): vai para o próximo
+MAPA andar 85 (33x56) herói em 964
+#################################
+#################################
+########################...######
+########################...######
+########################.<.######
+################???????#...######
+################.......#...######
+################.################
+################.#######......###
+################...#####......###
+################.#.#####......###
+################....####......###
+###################.####......###
+#################################
+#################........#...####
+#################.#....#.########
+#################........########
+#################........########
+#######.........#.#....#.########
+#######.........#........########
+#######.........#......?.########
+#######..########.#....#.########
+#######...#..#.##........########
+#######...#....##........########
+#######...#..#.##.#....#.########
+#######...#.#####........########
+#######........##################
+#######.........####??...??######
+#######.........####??.#.??######
+#######@############??...??######
+##.......######.####????.??######
+##.......######.#..##############
+##.......######.#..##.....#######
+##...#...######.##.##.....#######
+##.......######....##.....#######
+##.......#########.##.....#######
+##.......#########.##.....#######
+#############......##.....#######
+#############.#######.###########
+#############.###.....###########
+#############.###...>.###########
+#############.###.....###########
+#############.###.....###########
+#############.###.....###########
+#############.###.....###########
+#############.###################
+#################################
+#############.###################
+#########.......#################
+#########.......#################
+#########.......#################
+#########.......#################
+#########.......#################
+#########.......#################
+#################################
+#################################
+JOGADOR andar=85 nome=19c nivel=38 vida=205 turnos=604 mortos=18 dado=3026 tomado=655 mortes=12 itens=6 ouro=666 seg=12
+EVENTO andar 86 (19d): foi ao povoado Caer Rhew
+JOGADOR andar=86 nome=19d nivel=38 vida=205 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=666 seg=0
+EVENTO andar 0 (CaerRhew): CUMPRIU missão de Saoirse, the Healer
+EVENTO andar 0 (CaerRhew): voltou do povoado
+JOGADOR andar=0 nome=CaerRhew nivel=38 vida=205 turnos=23 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=666 seg=0
+EVENTO andar 86 (19d): voltou para um andar já visitado
+EVENTO andar 86 (19d): bebeu Poção de Cura com 55/205 contra anão bruxo
+EVENTO andar 86 (19d): comeu ração
+EVENTO andar 86 (19d): PULOU O ANDAR (parado no mesmo lugar, alvo 604): vai para o próximo
+MAPA andar 86 (32x29) herói em 749
+################################
+################################
+##################.....#########
+############.....#..#..#......##
+############.#.###.....#......##
+############...#########......##
+#########....#####...###......##
+#########.########.#####......##
+#########.#....###.#####......##
+#########.#....###.#####......##
+#########.#....#################
+#########.#....#......#....#?.##
+#########.#....#......#....#?.##
+######....#....#......#....#?.##
+################......#....#?.##
+##.......#..#..#################
+##.....<.#..#..#...#...#......##
+##....?..#######...#...#......##
+##.......#.....#...#...#....>.##
+##.....?.#.....##..#####......##
+##.......########......#......##
+##############.##......#########
+########.....#?##......#########
+########.....@.##......#########
+########..#..#.##......#########
+########.....#..#......#########
+########.....###################
+################################
+################################
+JOGADOR andar=86 nome=19d nivel=38 vida=205 turnos=86 mortos=1 dado=193 tomado=52 mortes=0 itens=1 ouro=666 seg=3
+EVENTO andar 87 (19e): jogou poção de gás tóxico em piranha gigante
+EVENTO andar 87 (19e): jogou poção de gás paralítico em piranha gigante
+EVENTO andar 87 (19e): ABRIU porta trancada
+EVENTO andar 87 (19e): bebeu Poção de Cura com 41/205 contra elemental de fogo
+EVENTO andar 87 (19e): comeu ração
+EVENTO andar 87 (19e): bebeu Poção de Cura com 61/205 contra anão bruxo
+EVENTO andar 87 (19e): ABRIU porta trancada
+EVENTO andar 87 (19e): ABRIU porta trancada
+EVENTO andar 87 (19e): bebeu Poção de Cura com 60/205 contra Multielemental
+EVENTO andar 87 (19e): trocou de arma: nada -> foice de guerra +0
+JOGADOR andar=87 nome=19e nivel=38 vida=205 turnos=588 mortos=40 dado=3749 tomado=386 mortes=0 itens=13 ouro=2135 seg=12
+EVENTO andar 88 (19f): comeu banana
+EVENTO andar 88 (19f): trocou de arma: foice de guerra -> mangual +0
+EVENTO andar 88 (19f): trocou de arma: mangual -> foice de guerra +0
+EVENTO andar 88 (19f): trocou de arma: foice de guerra -> espada larga congelante +0
+EVENTO andar 88 (19f): melhorou espada larga congelante para +1
+EVENTO andar 88 (19f): jogou poção gélida em elemental elétrico
+EVENTO andar 88 (19f): comeu carne grelhada
+EVENTO andar 88 (19f): comeu carne grelhada
+JOGADOR andar=88 nome=19f nivel=38 vida=205 turnos=321 mortos=6 dado=1074 tomado=121 mortes=0 itens=3 ouro=2135 seg=6
+EVENTO andar 89 (19g): MORREU (nível 38, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Log ClassSpecial Furor Chill chão:1)
+EVENTO andar 89 (19g): MORREU (nível 38, perto de anão bruxo, fazendo luta com anão bruxo, Log ClassSpecial Furor Degrade chão:1)
+EVENTO andar 89 (19g): MORREU (nível 38, perto de elemental de fogo, fazendo luta com elemental de fogo, FireElemental Log ClassSpecial Furor Degrade Burning chão:9)
+EVENTO andar 89 (19g): ABRIU porta trancada
+EVENTO andar 89 (19g): comeu ração
+EVENTO andar 89 (19g): jogou poção da chama líquida em Multielemental
+EVENTO andar 89 (19g): MORREU (nível 38, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Log ClassSpecial Furor Chill chão:14)
+EVENTO andar 89 (19g): MORREU (nível 38, perto de anão bruxo, fazendo luta com anão bruxo, Warlock Log ClassSpecial Furor Degrade chão:6)
+EVENTO andar 89 (19g): ABRIU porta trancada
+EVENTO andar 89 (19g): comeu ração
+EVENTO andar 89 (19g): MORREU (nível 38, perto de anão bruxo, fazendo esperar, Log ClassSpecial Furor Feast Degrade chão:6)
+EVENTO andar 89 (19g): MORREU (nível 38, perto de anão bruxo, fazendo esperar, Log ClassSpecial Furor Degrade chão:6)
+EVENTO andar 89 (19g): MORREU (nível 38, perto de anão bruxo, fazendo esperar, Log ClassSpecial Furor Degrade chão:6)
+EVENTO andar 89 (19g): MORREU (nível 39, perto de anão bruxo, fazendo esperar, Log ClassSpecial Furor Degrade chão:6)
+EVENTO andar 89 (19g): MORREU (nível 39, perto de anão bruxo, fazendo esperar, Log ClassSpecial Furor Degrade chão:6)
+EVENTO andar 89 (19g): MORREU (nível 39, perto de anão bruxo, fazendo esperar, Log ClassSpecial Furor Degrade chão:6)
+EVENTO andar 89 (19g): MORREU (nível 39, perto de anão bruxo, fazendo esperar, Log ClassSpecial Furor Degrade chão:6)
+EVENTO andar 89 (19g): PULOU O ANDAR (morreu 12 vezes aqui (último: anão bruxo)): vai para o próximo
+MAPA andar 89 (38x39) herói em 894
+######################################
+######################################
+###########################.......####
+###########################....>..####
+###########################.......####
+#######################...#.......####
+#######################.#.#.......####
+######################....#.......####
+###########################.......####
+###########.............#...........##
+###########.............#...........##
+###########.............#...........##
+###########.............#...........##
+###########.............#...........##
+###########.............#...........##
+###########.............#...........##
+###########.............#...........##
+###########.............#...........##
+###########.............##############
+#########.#.............###......#####
+##......#.##...#........###......#####
+##......####...#..#.....###......#####
+##..#...######.#####....###...#..#####
+##......############@######......#####
+##...?..####??.?#....######......#####
+############??.?#....######......#####
+####....####...?##...#################
+#######.####.#.?######################
+######..####...?######################
+######.#####.???######################
+######..####.???######################
+#######.##############################
+#######.#....#########################
+#########....#########################
+#########..<.#########################
+#########....#########################
+#########....#########################
+######################################
+######################################
+JOGADOR andar=89 nome=19g nivel=39 vida=210 turnos=589 mortos=18 dado=3320 tomado=733 mortes=12 itens=3 ouro=2721 seg=15
+EVENTO andar 90 (19h): MORREU (nível 39, perto de elemental elétrico, fazendo luta com elemental elétrico, ShockElemental Log ClassSpecial Furor Degrade chão:6)
+EVENTO andar 90 (19h): MORREU (nível 39, perto de Monge Gélido, fazendo luta com anão bruxo, FrostMonk Log ClassSpecial Furor Degrade chão:6)
+EVENTO andar 90 (19h): MORREU (nível 39, perto de Mestre Bruxo, fazendo luta com Mestre Bruxo, CustomMob Log ClassSpecial Furor Degrade Counter chão:6)
+EVENTO andar 90 (19h): comeu ração
+EVENTO andar 90 (19h): MORREU (nível 39, perto de Bruxa do Fogo, fazendo luta com Bruxa do Fogo, gás:Fire Log ClassSpecial Furor Feast chão:1)
+EVENTO andar 90 (19h): MORREU (nível 39, perto de Bruxa do Fogo, fazendo procurar o chefe Bruxa do Fogo, Log ClassSpecial Furor Burning chão:1)
+EVENTO andar 90 (19h): MORREU (nível 39, perto de Bruxa do Fogo, fazendo fugir do gás/fogo, gás:Fire Log ClassSpecial Furor Burning chão:1)
+EVENTO andar 90 (19h): MORREU (nível 39, perto de Bruxa do Fogo, fazendo procurar o chefe Bruxa do Fogo, gás:Fire Log ClassSpecial Furor chão:1)
+EVENTO andar 90 (19h): MORREU (nível 39, perto de ninguém, fazendo luta com Bruxa do Fogo, Log ClassSpecial Furor Burning chão:1)
+JOGADOR andar=90 nome=19h nivel=39 vida=210 turnos=265 mortos=6 dado=1367 tomado=444 mortes=8 itens=9 ouro=2721 seg=5
+EVENTO andar 91 (19i): PULOU O ANDAR (não conseguiu chegar à escada (alvo 1111, herói em 758)): vai para o próximo
+MAPA andar 91 (62x33) herói em 758
+##############################################################
+##############################################################
+##############################......##########################
+##############################......##########################
+##############################......##########################
+##################################..##########################
+##############################......##########################
+##############################......##########################
+############################.#......###......#################
+########.....###############.#......###.####.#################
+########.....###############.##########.####.......###########
+########.....###....########.##.......#.######????.###########
+########.....#@?.##.########.##.......########????.###########
+########.....######..........##.......########????.###########
+######.#.....########.#########.......########????.#........##
+###....##############.#.......#.......##############........##
+#######################.#...#.######################........##
+##......###############.......###########...########.....>..##
+##......#.......#######.......###########...########........##
+##..<...#.#...#.#######.#...#.###########...########........##
+##......#.......#.....#.......####..........########........##
+##......#...#...#.????###.....####.#..#.....##################
+##......#...#...#########.......##..........######...#########
+#########.......#########.#...#.##.#..#.##########.###########
+##???.??#.#...#.#########.......##......##.......#.###########
+##??#.??#.......#########.......##########.#...#.#.###########
+##?...??#################.#...#.####....##.......#.###########
+###...#?#################.......#....#.###...#...#############
+##?...??############################.....#.......#############
+##??#???##################################.#...#.#############
+##??????##################################.......#############
+##############################################################
+##############################################################
+JOGADOR andar=91 nome=19i nivel=39 vida=210 turnos=157 mortos=4 dado=830 tomado=0 mortes=0 itens=1 ouro=3098 seg=8
+EVENTO andar 92 (19j): MORREU (nível 39, perto de golem, fazendo luta com golem, Golem FireElemental Log ClassSpecial Furor Burning chão:14)
+EVENTO andar 92 (19j): MORREU (nível 39, perto de elemental de fogo, fazendo luta com monge anão, FireElemental CustomMob Log ClassSpecial Furor Burning chão:14)
+EVENTO andar 92 (19j): comeu ração
+EVENTO andar 92 (19j): MORREU (nível 39, perto de monge anão, fazendo luta com monge anão, Monk gás:AcidPuddle Log ClassSpecial Furor Corrosion chão:29)
+JOGADOR andar=92 nome=19j nivel=39 vida=210 turnos=240 mortos=11 dado=2303 tomado=227 mortes=3 itens=3 ouro=4225 seg=4
+EVENTO andar 93 (19k): MORREU (nível 39, perto de monge anão, fazendo luta com monge anão, Monk Log ClassSpecial Furor chão:7)
+EVENTO andar 93 (19k): MORREU (nível 40, perto de Fragmento de Fogo, fazendo luta com Fragmento de Fogo, FireElemental FireElemental FireElemental FireElemental gás:Fire Log ClassSpecial Furor Burning chão:1)
+EVENTO andar 93 (19k): MORREU (nível 41, perto de ninguém, fazendo pegar item, gás:Fire Log ClassSpecial Furor Burning chão:1)
+EVENTO andar 93 (19k): MORREU (nível 41, perto de ninguém, fazendo explorar, Log ClassSpecial Furor Burning chão:1)
+JOGADOR andar=93 nome=19k nivel=41 vida=220 turnos=188 mortos=9 dado=2063 tomado=200 mortes=4 itens=1 ouro=4225 seg=3
+EVENTO andar 94 (19l): ABRIU porta trancada
+EVENTO andar 94 (19l): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 94 (19l): mochila (27/41): Gauntlet Flail WarScythe BattleAxe PlateArmor PlateArmor PlateArmor PlateArmor VampireArmor WandOfLightning WandOfCorrosion WandOfLightning WandOfMagicMissile DriedRose AlchemistsToolkit PotionOfPurity ElixirOfMight PotionOfMindVision PotionOfLevitation Ankh Ankh Ankh Ankh Torch Fragments Waterskin VelvetPouch(4) fome=450
+EVENTO andar 94 (19l): comeu ração
+EVENTO andar 94 (19l): desmontou itens: +30 fragmentos (tem 41)
+EVENTO andar 94 (19l): FORJOU espada larga congelante para Raro
+EVENTO andar 94 (19l): FORJOU armadura de couro para Raro
+EVENTO andar 94 (19l): PULOU O ANDAR (parado no mesmo lugar, alvo 784): vai para o próximo
+MAPA andar 94 (37x40) herói em 425
+#####################################
+#####################################
+################....#################
+###############.....#################
+###############.....#.......#########
+###############.....#.....<.#########
+###############.....#.......#########
+#####################.......#.#######
+###################.#.......#..######
+#################.?.#################
+#################.#.#.......#.....###
+###############...@.#.#...#.#.....###
+##.......############.......#.....###
+##.......######.#####.#...#.#..#..###
+##.......##......####.......#.....###
+##.......#...#...############.....###
+##.......##..#...####################
+###......###.################.#######
+###......##......############.#######
+###......##...#..############.#######
+###......#....#..############.#######
+###....>.##...#..###...######.#######
+###......######...#..#.#...##.#######
+###......######...####.#.#....#######
+###......#...#.......#...############
+###.....?#...#.#...#.########......##
+##########...#.......########......##
+##########...#...#...########......##
+##############...#...########......##
+##########...#.......########......##
+##########...#.#...#.################
+##########...#.......################
+#####################################
+##########.....######################
+##########.....######################
+##########.....######################
+##########.....######################
+##########.....######################
+#####################################
+#####################################
+JOGADOR andar=94 nome=19l nivel=41 vida=220 turnos=219 mortos=0 dado=0 tomado=0 mortes=0 itens=2 ouro=4225 seg=5
+EVENTO andar 95 (19m): comprou ração por 600
+EVENTO andar 95 (19m): comprou ração por 600
+EVENTO andar 95 (19m): comprou torta de abóbora por 600
+EVENTO andar 95 (19m): comprou bengala doce por 600
+EVENTO andar 95 (19m): comprou elixir de poder por 1800
+EVENTO andar 95 (19m): comeu ração
+EVENTO andar 95 (19m): bebeu Poção de Cura com 45/220 contra Monge Gélido
+EVENTO andar 95 (19m): jogou poção da chama líquida em monge anão
+EVENTO andar 95 (19m): jogou poção gélida em elemental de fogo
+EVENTO andar 95 (19m): comeu ração
+JOGADOR andar=95 nome=19m nivel=42 vida=225 turnos=328 mortos=13 dado=2569 tomado=100 mortes=0 itens=7 ouro=694 seg=6
+EVENTO andar 96 (19n): comeu ração
+EVENTO andar 96 (19n): bebeu Poção de Cura com 77/225 contra ghoul anão
+JOGADOR andar=96 nome=19n nivel=42 vida=225 turnos=365 mortos=16 dado=2636 tomado=130 mortes=0 itens=5 ouro=2122 seg=7
+EVENTO andar 97 (19o): ABRIU porta trancada
+EVENTO andar 97 (19o): comeu torta de abóbora
+EVENTO andar 97 (19o): bebeu Invisibilidade para fugir de anão bruxo
+EVENTO andar 97 (19o): comeu bengala doce
+EVENTO andar 97 (19o): MORREU (nível 42, perto de ninguém, fazendo pegar item, gás:ToxicGas Log ClassSpecial Furor chão:1)
+EVENTO andar 97 (19o): MORREU (nível 42, perto de ninguém, fazendo pegar item, gás:ToxicGas Log ClassSpecial Furor chão:1)
+EVENTO andar 97 (19o): MORREU (nível 42, perto de ninguém, fazendo pegar item, gás:ToxicGas Log ClassSpecial Furor chão:1)
+EVENTO andar 97 (19o): MORREU (nível 42, perto de anão bruxo, fazendo luta com anão bruxo, Log ClassSpecial Furor Counter Degrade chão:14)
+EVENTO andar 97 (19o): MORREU (nível 42, perto de ninguém, fazendo pegar item, gás:ToxicGas Log ClassSpecial Furor Degrade chão:1)
+EVENTO andar 97 (19o): MORREU (nível 42, perto de Arquibruxo Sombrio, fazendo luta com Arquibruxo Sombrio, Log ClassSpecial Furor Degrade chão:14)
+EVENTO andar 97 (19o): MORREU (nível 42, perto de Arquibruxo Sombrio, fazendo fugir do gás/fogo, gás:Electricity Log ClassSpecial Furor Degrade Recharging ParalysisResist chão:14)
+EVENTO andar 97 (19o): comeu ração
+EVENTO andar 97 (19o): MORREU (nível 42, perto de ninguém, fazendo pegar item, gás:ToxicGas Log ClassSpecial Furor chão:1)
+EVENTO andar 97 (19o): ABRIU porta trancada
+EVENTO andar 97 (19o): situação: luta com anão bruxo, alvo 694, herói em 646, vida 48/225
+EVENTO andar 97 (19o): MORREU (nível 42, perto de anão bruxo, fazendo luta com anão bruxo, Warlock Log ClassSpecial Furor Degrade RockArmor chão:14)
+EVENTO andar 97 (19o): bebeu Poção de Cura com 58/225 contra Monge Gélido
+EVENTO andar 97 (19o): comeu ração
+EVENTO andar 97 (19o): melhorou espada larga congelante para +2
+JOGADOR andar=97 nome=19o nivel=42 vida=225 turnos=1359 mortos=39 dado=6501 tomado=893 mortes=9 itens=11 ouro=3715 seg=28
+EVENTO andar 98 (19p): foi ao povoado Carn Dubh
+JOGADOR andar=98 nome=19p nivel=42 vida=225 turnos=1 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=3715 seg=0
+EVENTO andar 0 (CarnDubh): CUMPRIU missão de Brother Fergus
+EVENTO andar 0 (CarnDubh): colocou anel da pressa
+EVENTO andar 0 (CarnDubh): voltou do povoado
+JOGADOR andar=0 nome=CarnDubh nivel=42 vida=225 turnos=18 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=3715 seg=0
+EVENTO andar 98 (19p): voltou para um andar já visitado
+EVENTO andar 98 (19p): comeu ração
+EVENTO andar 98 (19p): bebeu Poção de Cura com 76/225 contra anão bruxo
+EVENTO andar 98 (19p): ABRIU porta trancada
+EVENTO andar 98 (19p): jogou poção gélida em Tauro
+EVENTO andar 98 (19p): ABRIU porta trancada
+EVENTO andar 98 (19p): bebeu poção da força
+EVENTO andar 98 (19p): jogou poção de gás paralítico em Monge Gélido
+EVENTO andar 98 (19p): ABRIU porta trancada
+EVENTO andar 98 (19p): comeu ração
+JOGADOR andar=98 nome=19p nivel=42 vida=225 turnos=407 mortos=25 dado=3709 tomado=181 mortes=0 itens=16 ouro=4477 seg=8
+EVENTO andar 99 (19q): comeu ração
+EVENTO andar 99 (19q): ABRIU porta trancada
+EVENTO andar 99 (19q): bebeu Poção de Cura com 79/230 contra anão bruxo
+EVENTO andar 99 (19q): jogou poção de gás paralítico em monge anão
+EVENTO andar 99 (19q): ABRIU porta trancada
+EVENTO andar 99 (19q): bebeu Invisibilidade para fugir de anão bruxo
+EVENTO andar 99 (19q): MORREU (nível 43, perto de ninguém, fazendo pegar item, Log ClassSpecial Furor Haste Degrade chão:19)
+EVENTO andar 99 (19q): comeu ração
+EVENTO andar 99 (19q): MORREU (nível 43, perto de ninguém, fazendo pegar item, gás:Electricity Log ClassSpecial Furor Haste Degrade chão:29)
+EVENTO andar 99 (19q): desmontou itens: +53 fragmentos (tem 64)
+EVENTO andar 99 (19q): FORJOU espada larga congelante para Épico
+EVENTO andar 99 (19q): FORJOU armadura de couro para Épico
+EVENTO andar 99 (19q): bebeu Poção de Cura com 62/230 contra Anão Ancião
+EVENTO andar 99 (19q): jogou poção gélida em Anão Ancião
+EVENTO andar 99 (19q): comeu carne misteriosa
+EVENTO andar 99 (19q): MORREU (nível 43, perto de Anão Ancião, fazendo luta com Anão Ancião, Log ClassSpecial Furor Haste Feast Recharging chão:20)
+EVENTO andar 99 (19q): ABRIU porta trancada
+EVENTO andar 99 (19q): comeu salgado
+EVENTO andar 99 (19q): situação: descanso, alvo 816, herói em 816, vida 73/230
+EVENTO andar 99 (19q): ABRIU porta trancada
+EVENTO andar 99 (19q): bebeu Poção de Cura com 79/230 contra anão bruxo
+EVENTO andar 99 (19q): ABRIU porta trancada
+EVENTO andar 99 (19q): leu Teleporte para fugir de monge anão
+EVENTO andar 99 (19q): comeu carne grelhada
+EVENTO andar 99 (19q): MORREU (nível 43, perto de Anão Blindado, fazendo luta com Anão Blindado, CustomMob gás:Electricity Log ClassSpecial Furor Haste Paralysis ParalysisResist chão:29)
+EVENTO andar 99 (19q): MORREU (nível 43, perto de anão bruxo, fazendo luta com anão bruxo, Warlock gás:MudPuddle gás:Electricity Log ClassSpecial Furor Haste Degrade Counter RockArmor Slow chão:29)
+EVENTO andar 99 (19q): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 99 (19q): mochila (19/41): WandOfLightning WandOfLightning WandOfMagicMissile WandOfPrismaticLight WandOfLivingEarth DriedRose AlchemistsToolkit PotionOfPurity ElixirOfMight PotionOfMindVision PotionOfLevitation Ankh Ankh Ankh Ankh Torch Fragments Waterskin VelvetPouch(7) fome=450
+EVENTO andar 99 (19q): comeu ração
+JOGADOR andar=99 nome=19q nivel=43 vida=230 turnos=1567 mortos=43 dado=7349 tomado=999 mortes=5 itens=15 ouro=7687 seg=31
+EVENTO andar 100 (19r): MORREU (nível 43, perto de Arquibruxo Sombrio, fazendo luta com Arquibruxo Sombrio, Log ClassSpecial Furor Haste Degrade chão:1)
+EVENTO andar 100 (19r): MORREU (nível 43, perto de anão bruxo, fazendo luta com anão bruxo, Log ClassSpecial Furor Haste Degrade chão:1)
+EVENTO andar 100 (19r): ABRIU porta trancada
+EVENTO andar 100 (19r): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 100 (19r): mochila (21/41): WarHammer WandOfLightning WandOfLightning WandOfMagicMissile WandOfPrismaticLight WandOfLivingEarth WandOfFireblast DriedRose AlchemistsToolkit PotionOfPurity ElixirOfMight PotionOfMindVision PotionOfLevitation Ankh Ankh Ankh Ankh Torch Fragments Waterskin VelvetPouch(7) fome=450
+EVENTO andar 100 (19r): comeu ração
+EVENTO andar 100 (19r): PULOU O ANDAR (não achou a escada para 19s): vai para o próximo
+MAPA andar 100 (32x32) herói em 311
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+#####.....#....#....#.....######
+#####.....#....#....#.....######
+#####.....#....#....#..@..######
+#####.....#....#....#.....######
+################################
+#####.....................######
+#####.....................######
+#####...#.............#...######
+#####.....................######
+#####...#.............#...######
+#####.....................######
+#####.....................######
+################################
+#####.....#....#....#.....######
+#####.....#....#....#.....######
+#####.....#....#....#.....######
+#####.....#....#....#.....######
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+JOGADOR andar=100 nome=19r nivel=43 vida=230 turnos=420 mortos=6 dado=4550 tomado=178 mortes=2 itens=4 ouro=9092 seg=8
+JOGADOR resultado=concluida (fim do trecho)
+JOGADOR andar=101 nome=19s nivel=43 vida=230 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=9092 seg=0
+JOGADOR fim (fim do trecho) FIGHTER andar=101 nivel=43 mortes=73 primeira_morte_andar=76 faltou_comida=7 missoes=6/8 gastou=11350 vendeu=260 runa=0 desmontou=21 forjou=5 poderes={Contra-Ataque=132; Punho de Fogo=599} alquimia={} sem_tempo={luta com Vampiro=1; luta com aranha da caverna=15; pegar item=4; explorar=4; luta com Tarântula=3; luta com gnoll xamã=116; luta com ghoul anão=34; luta com Monge Gélido=28; luta com Anão Ancião=2; luta com anão bruxo=87; luta com Tauro=19; luta com Arquibruxo Sombrio=7; abrir porta trancada=1; pisar no capim (sementes)=2; descer=168; luta com Morcego Vampiro=1; luta com Dragão das Profundezas=10; luta com piranha gigante=338; luta com monge anão=5; luta com Anão Blindado=4} portas=30 sementes=3 erros_do_robo=0 minutos=5 build=espada larga congelante +2 | armadura de couro +13
+AVISO erros registrados no teste: 0
+FIM

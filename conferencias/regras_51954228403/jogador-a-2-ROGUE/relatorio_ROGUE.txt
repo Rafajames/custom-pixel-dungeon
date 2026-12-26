@@ -1,0 +1,1222 @@
+JOGADOR inicio ROGUE limite 90 min, runa: não tem
+EVENTO andar 0 (null): subclasse ASSASSIN
+EVENTO andar 0 (null): começa no andar 71 no nível 30
+EVENTO andar 71 (14o): foi ao povoado Carn Dubh
+JOGADOR andar=71 nome=14o nivel=30 vida=165 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=0
+EVENTO andar 0 (CarnDubh): aceitou missão de Brother Fergus (Você tem 0 de 1.)
+EVENTO andar 0 (CarnDubh): aceitou missão de Morag, the Gravedigger (Inimigos derrotados: 0 de 25.)
+EVENTO andar 0 (CarnDubh): voltou do povoado
+JOGADOR andar=0 nome=CarnDubh nivel=30 vida=165 turnos=35 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=0
+EVENTO andar 71 (14o): voltou para um andar já visitado
+EVENTO andar 71 (14o): foi ao povoado Caer Rhew
+JOGADOR andar=71 nome=14o nivel=30 vida=165 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=0
+EVENTO andar 0 (CaerRhew): aceitou missão de Eithne, the Smith (Você tem 0 de 15.)
+EVENTO andar 0 (CaerRhew): aceitou missão de Saoirse, the Healer (Você tem 0 de 3.)
+EVENTO andar 0 (CaerRhew): aceitou missão de Lorcan, the Hunter (Inimigos derrotados: 0 de 40.)
+EVENTO andar 0 (CaerRhew): voltou do povoado
+JOGADOR andar=0 nome=CaerRhew nivel=30 vida=165 turnos=65 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=0
+EVENTO andar 71 (14o): voltou para um andar já visitado
+EVENTO andar 71 (14o): ABRIU porta trancada
+EVENTO andar 71 (14o): bebeu Poção de Cura com 49/165 contra Matriarca das Teias
+EVENTO andar 71 (14o): comeu ração
+EVENTO andar 71 (14o): bebeu Poção de Cura com 50/165 contra Quebra-Rochas
+EVENTO andar 71 (14o): comeu ração
+EVENTO andar 71 (14o): bebeu Poção de Cura com 50/165 contra Goblin
+JOGADOR andar=71 nome=14o nivel=30 vida=165 turnos=538 mortos=21 dado=1725 tomado=467 mortes=0 itens=13 ouro=199 seg=13
+EVENTO andar 72 (14p): ABRIU porta trancada
+JOGADOR andar=72 nome=14p nivel=30 vida=165 turnos=176 mortos=2 dado=232 tomado=42 mortes=0 itens=1 ouro=199 seg=4
+EVENTO andar 73 (14q): MORREU (nível 30, perto de Homem-Lagarto, fazendo luta com Homem-Lagarto, cloakRecharge CachedRationsDropped Log chão:1)
+EVENTO andar 73 (14q): comeu ração
+EVENTO andar 73 (14q): jogou poção da chama líquida em Dragão Vermelho
+EVENTO andar 73 (14q): desviou de um golpe marcado pela primeira vez
+EVENTO andar 73 (14q): MORREU (nível 30, perto de Dragão Vermelho, fazendo luta com Dragão Vermelho, RedDragon cloakRecharge CachedRationsDropped Log chão:29)
+EVENTO andar 73 (14q): MORREU (nível 30, perto de Dragão Vermelho, fazendo desviar do golpe, RedDragon cloakRecharge CachedRationsDropped Log Burning chão:20)
+EVENTO andar 73 (14q): MORREU (nível 30, perto de Dragão Vermelho, fazendo luta com Dragão Vermelho, RedDragon gás:Fire cloakRecharge CachedRationsDropped Log Burning chão:20)
+EVENTO andar 73 (14q): MORREU (nível 30, perto de Dragão Vermelho, fazendo luta com Dragão Vermelho, RedDragon gás:Fire cloakRecharge CachedRationsDropped Log Burning chão:20)
+JOGADOR andar=73 nome=14q nivel=31 vida=170 turnos=260 mortos=6 dado=941 tomado=262 mortes=5 itens=1 ouro=199 seg=5
+EVENTO andar 74 (14r): foi ao povoado Carn Dubh
+JOGADOR andar=74 nome=14r nivel=31 vida=170 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=199 seg=0
+EVENTO andar 0 (CarnDubh): CUMPRIU missão de Morag, the Gravedigger
+EVENTO andar 0 (CarnDubh): melhorou adaga para +11
+EVENTO andar 0 (CarnDubh): voltou do povoado
+JOGADOR andar=0 nome=CarnDubh nivel=31 vida=170 turnos=21 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=199 seg=0
+EVENTO andar 74 (14r): voltou para um andar já visitado
+EVENTO andar 74 (14r): leu Teleporte para fugir de Morcego Vampiro
+EVENTO andar 74 (14r): MORREU (nível 31, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm CustomMob cloakRecharge CachedRationsDropped Log chão:1)
+EVENTO andar 74 (14r): comeu ração
+EVENTO andar 74 (14r): MORREU (nível 31, perto de aranha da caverna, fazendo luta com aranha da caverna, Bat Spinner cloakRecharge CachedRationsDropped Log chão:6)
+EVENTO andar 74 (14r): bebeu Poção de Cura com 19/170 contra Morcego Vampiro
+EVENTO andar 74 (14r): jogou poção gélida em Tarântula
+EVENTO andar 74 (14r): desistiu de Tarântula: não consegue alcançar
+EVENTO andar 74 (14r): PULOU O ANDAR (não conseguiu chegar à escada (alvo 889, herói em 802)): vai para o próximo
+MAPA andar 74 (41x38) herói em 802
+#########################################
+#########################################
+###################.......###############
+##################?........##############
+##################?........##############
+##################??.......##############
+##################.?.????..##############
+##################...????.?##############
+##################...????.?##############
+###########.....##....??...#??????#######
+##########....<..#....??...#.?????#######
+##########.......#.........#.?????#######
+#######..#.......#....??..##.?????#######
+#######.##.......###########?..???#######
+#######.###.....##############.##########
+#####...######################.##########
+#####.#####???.....#########...##########
+#####.#####????.##.#########.############
+#####.#####????.##?####...###############
+##################?####@..?...###########
+##.....#####...?#.......???....#...?...##
+##.....####.....###########.>..#...?...##
+##.....#####....###########....#...?...##
+##.....#######.########...#....#...?...##
+##.....#######.#...####.###..?.#...?...##
+##....########.......##.###....#...?...##
+##############..???..#..###.?..##########
+##############..???..######....??..######
+##############.......######....??...#####
+################...########.........#####
+###########################...???...#####
+###########################?.????...#####
+###########################?.?????..#####
+###########################........?#####
+###########################?....??..#####
+############################....??.######
+#########################################
+#########################################
+JOGADOR andar=74 nome=14r nivel=31 vida=170 turnos=264 mortos=10 dado=1244 tomado=116 mortes=2 itens=4 ouro=470 seg=13
+EVENTO andar 75 (14s): comprou ração por 450
+EVENTO andar 75 (14s): MORREU (nível 32, perto de aranha da caverna, fazendo luta com aranha da caverna, Spinner cloakRecharge CachedRationsDropped Log chão:29)
+EVENTO andar 75 (14s): comeu ração
+EVENTO andar 75 (14s): MORREU (nível 32, perto de aranha da caverna, fazendo luta com aranha da caverna, Spinner cloakRecharge CachedRationsDropped Log chão:6)
+EVENTO andar 75 (14s): ABRIU porta trancada
+EVENTO andar 75 (14s): usou poção da pressa contra Matriarca das Teias
+EVENTO andar 75 (14s): MORREU (nível 32, perto de Tarântula, fazendo luta com Tarântula, CustomMob cloakRecharge CachedRationsDropped Log chão:1)
+EVENTO andar 75 (14s): bebeu Poção de Cura com 49/175 contra Garimpeiro
+EVENTO andar 75 (14s): ABRIU porta trancada
+EVENTO andar 75 (14s): comeu ração
+EVENTO andar 75 (14s): MORREU (nível 32, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm cloakRecharge CachedRationsDropped Log ArtifactRecharge ParalysisResist chão:29)
+EVENTO andar 75 (14s): MORREU (nível 32, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm cloakRecharge CachedRationsDropped Log chão:9)
+EVENTO andar 75 (14s): MORREU (nível 32, perto de mímico dourado, fazendo luta com mímico dourado, GoldenMimic RockWorm cloakRecharge CachedRationsDropped Log chão:9)
+EVENTO andar 75 (14s): MORREU (nível 32, perto de Quebra-Rochas, fazendo luta com mímico dourado, RockWorm cloakRecharge CachedRationsDropped Log chão:9)
+JOGADOR andar=75 nome=14s nivel=32 vida=175 turnos=553 mortos=22 dado=3050 tomado=624 mortes=7 itens=9 ouro=350 seg=14
+EVENTO andar 76 (14t): MORREU (nível 32, perto de Vampiro, fazendo luta com Vampiro, CustomMob cloakRecharge CachedRationsDropped Log chão:20)
+EVENTO andar 76 (14t): foi ao povoado Caer Rhew
+JOGADOR andar=76 nome=14t nivel=32 vida=175 turnos=119 mortos=1 dado=142 tomado=38 mortes=1 itens=0 ouro=350 seg=2
+EVENTO andar 0 (CaerRhew): CUMPRIU missão de Lorcan, the Hunter
+EVENTO andar 0 (CaerRhew): voltou do povoado
+JOGADOR andar=0 nome=CaerRhew nivel=32 vida=175 turnos=32 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=350 seg=0
+EVENTO andar 76 (14t): voltou para um andar já visitado
+EVENTO andar 76 (14t): comeu ração
+EVENTO andar 76 (14t): PULOU O ANDAR (parado no mesmo lugar, alvo 573): vai para o próximo
+MAPA andar 76 (38x39) herói em 707
+######################################
+######################################
+#####################...##############
+###############...##.....#############
+###############.?.#...?...############
+#######??....##.??#..???..############
+######..??....#.??#..???..############
+######..??....#.??#.???...############
+######..??....#.??##.....#############
+######...??...#######.....#.????######
+######......?...###########.?...######
+#######..??.?.....#############.######
+###############...#########.###.???###
+###.....#######...#########.###.???###
+##......#######...#############.???###
+##.>....#######################..??###
+##......########################.#####
+##......############??..######..?#####
+###.....############???@##.....#.#####
+###.....############??..##.###...#####
+###.....#..#########???.#..###.#######
+###...??#..#########??..######.#######
+###.....#..#########???.######.#######
+###.??..#..##############????#....####
+###.??..#..##############?..?#....####
+###??...#..##############?..?#....####
+####....#..##############?...#??<.####
+#########################????#...#####
+#######....###########################
+########.#.###################.#######
+########...################....#######
+##########..#.....#########.##########
+#############...?.?########.##########
+#############...?.?#........##########
+#############..??..#.#.###############
+#############..??..#...###############
+##############??..####################
+######################################
+######################################
+JOGADOR andar=76 nome=14t nivel=32 vida=175 turnos=141 mortos=2 dado=172 tomado=36 mortes=0 itens=0 ouro=350 seg=4
+EVENTO andar 77 (14u): MORREU (nível 32, perto de Morcego Vampiro, fazendo luta com Morcego Vampiro, Bat CustomMob cloakRecharge CachedRationsDropped Log chão:1)
+EVENTO andar 77 (14u): bebeu Invisibilidade para fugir de aranha da caverna
+EVENTO andar 77 (14u): MORREU (nível 32, perto de aranha da caverna, fazendo luta com aranha da caverna, Spinner cloakRecharge CachedRationsDropped Log chão:6)
+EVENTO andar 77 (14u): MORREU (nível 32, perto de Matriarca das Teias, fazendo luta com Matriarca das Teias, WebMatriarch cloakRecharge CachedRationsDropped Log Roots chão:1)
+EVENTO andar 77 (14u): ABRIU porta trancada
+EVENTO andar 77 (14u): comeu ração
+EVENTO andar 77 (14u): MORREU (nível 33, perto de Tarântula, fazendo luta com Tarântula, CustomMob cloakRecharge CachedRationsDropped Log chão:20)
+EVENTO andar 77 (14u): MORREU (nível 33, perto de aranha da caverna, fazendo luta com aranha da caverna, Spinner cloakRecharge CachedRationsDropped Log chão:20)
+EVENTO andar 77 (14u): comeu ração
+EVENTO andar 77 (14u): MORREU (nível 33, perto de piranha gigante, fazendo luta com piranha gigante, Piranha cloakRecharge CachedRationsDropped Log chão:14)
+EVENTO andar 77 (14u): MORREU (nível 33, perto de piranha gigante, fazendo luta com piranha gigante, Piranha cloakRecharge CachedRationsDropped Log chão:29)
+EVENTO andar 77 (14u): MORREU (nível 33, perto de piranha gigante, fazendo luta com piranha gigante, Piranha cloakRecharge CachedRationsDropped Log chão:29)
+JOGADOR andar=77 nome=14u nivel=33 vida=180 turnos=604 mortos=23 dado=3226 tomado=398 mortes=8 itens=15 ouro=777 seg=15
+EVENTO andar 78 (15): desistiu de aranha da caverna: não consegue alcançar
+EVENTO andar 78 (15): MORREU (nível 33, perto de aranha da caverna, fazendo luta com aranha da caverna, Spinner DM200 cloakRecharge CachedRationsDropped Log chão:14)
+EVENTO andar 78 (15): comeu ração pequena
+EVENTO andar 78 (15): MORREU (nível 33, perto de ninguém, fazendo explorar, cloakRecharge CachedRationsDropped Log Burning chão:14)
+EVENTO andar 78 (15): MORREU (nível 33, perto de Dragão das Profundezas, fazendo luta com Dragão das Profundezas, DeepWyrm cloakRecharge CachedRationsDropped Log Burning chão:1)
+EVENTO andar 78 (15): MORREU (nível 33, perto de ninguém, fazendo procurar o chefe Dragão das Profundezas, cloakRecharge CachedRationsDropped Log Burning chão:1)
+EVENTO andar 78 (15): MORREU (nível 33, perto de ninguém, fazendo procurar o chefe Dragão das Profundezas, cloakRecharge CachedRationsDropped Log Burning chão:1)
+EVENTO andar 78 (15): comeu ração pequena
+EVENTO andar 78 (15): MORREU (nível 33, perto de ninguém, fazendo fugir do gás/fogo, cloakRecharge CachedRationsDropped Log ArtifactRecharge Burning chão:1)
+EVENTO andar 78 (15): MORREU (nível 33, perto de ninguém, fazendo procurar o chefe Dragão das Profundezas, cloakRecharge CachedRationsDropped Log Burning chão:1)
+EVENTO andar 78 (15): MORREU (nível 33, perto de ninguém, fazendo procurar o chefe Dragão das Profundezas, cloakRecharge CachedRationsDropped Log Burning chão:1)
+EVENTO andar 78 (15): MORREU (nível 33, perto de ninguém, fazendo procurar o chefe Dragão das Profundezas, cloakRecharge CachedRationsDropped Log Burning chão:1)
+EVENTO andar 78 (15): comeu abacaxi
+EVENTO andar 78 (15): MORREU (nível 33, perto de ninguém, fazendo procurar o chefe Dragão das Profundezas, cloakRecharge CachedRationsDropped Log ArtifactRecharge Burning chão:1)
+EVENTO andar 78 (15): MORREU (nível 33, perto de ninguém, fazendo luta com Dragão das Profundezas, gás:Fire cloakRecharge CachedRationsDropped Log chão:1)
+EVENTO andar 78 (15): MORREU (nível 33, perto de Dragão das Profundezas, fazendo luta com Dragão das Profundezas, cloakRecharge CachedRationsDropped Log Burning chão:1)
+EVENTO andar 78 (15): PULOU O ANDAR (morreu 12 vezes aqui (último: Dragão das Profundezas)): vai para o próximo
+MAPA andar 78 (32x32) herói em 521
+################################
+################################
+################################
+################################
+################################
+#####.....................######
+####.......................#####
+###.........................####
+###........#.......#........####
+###....#...............#....####
+###.........................####
+###.........................####
+###.........................####
+###.......#.........#.......####
+###...#.................#...####
+###............#............####
+###......@..................####
+###.........................####
+###.........#.....#.........####
+###.....#.............#.....####
+###.........................####
+###.........................####
+###..........#...#..........####
+###.........................####
+####.......................#####
+#####.....................######
+################################
+################################
+################################
+################################
+################################
+################################
+JOGADOR andar=78 nome=15 nivel=33 vida=180 turnos=536 mortos=5 dado=827 tomado=575 mortes=12 itens=0 ouro=777 seg=13
+EVENTO andar 79 (16): foi ao povoado Camulodun
+JOGADOR andar=79 nome=16 nivel=33 vida=180 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=777 seg=0
+EVENTO andar 0 (Camulodun): aceitou missão de Captain Cathal (Inimigos derrotados: 0 de 50.)
+EVENTO andar 0 (Camulodun): aceitou missão de Lady Fionnuala (Você tem 777 de ouro.)
+EVENTO andar 0 (Camulodun): bebeu poção da força
+EVENTO andar 0 (Camulodun): aceitou missão de Orla, the Librarian (Você tem 0 de 3.)
+EVENTO andar 0 (Camulodun): voltou do povoado
+JOGADOR andar=0 nome=Camulodun nivel=33 vida=180 turnos=81 mortos=0 dado=0 tomado=0 mortes=0 itens=1 ouro=177 seg=1
+EVENTO andar 79 (16): voltou para um andar já visitado
+EVENTO andar 79 (16): vendeu katana por 160
+EVENTO andar 79 (16): vendeu armadura de couro por 40
+EVENTO andar 79 (16): vendeu armadura de escamas de fluxo por 120
+EVENTO andar 79 (16): vendeu armadura de couro por 40
+EVENTO andar 79 (16): vendeu armadura de placa por 200
+EVENTO andar 79 (16): vendeu armadura de malha metabolizante por 60
+EVENTO andar 79 (16): vendeu armadura de placa por 200
+EVENTO andar 79 (16): comprou poção da cura por 600
+EVENTO andar 79 (16): bebeu Poção de Cura com 56/180 contra anão bruxo
+EVENTO andar 79 (16): comeu maçã verde
+EVENTO andar 79 (16): MORREU (nível 33, perto de Colosso de Bronze, fazendo luta com Colosso de Bronze, BronzeColossus Ghoul Ghoul cloakRecharge CachedRationsDropped Log chão:1)
+EVENTO andar 79 (16): MORREU (nível 33, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul cloakRecharge CachedRationsDropped Log chão:1)
+EVENTO andar 79 (16): MORREU (nível 33, perto de Arquibruxo Sombrio, fazendo luta com Arquibruxo Sombrio, DarkArchwarlock cloakRecharge CachedRationsDropped Log chão:6)
+EVENTO andar 79 (16): comeu ração de suprimento
+EVENTO andar 79 (16): melhorou armadura de couro para +11
+EVENTO andar 79 (16): MORREU (nível 33, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul cloakRecharge CachedRationsDropped Log chão:1)
+EVENTO andar 79 (16): MORREU (nível 33, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul cloakRecharge CachedRationsDropped Log chão:1)
+EVENTO andar 79 (16): ABRIU porta trancada
+EVENTO andar 79 (16): MORREU (nível 33, perto de Monge Gélido, fazendo explorar, FrostMonk cloakRecharge CachedRationsDropped Log Chill chão:6)
+EVENTO andar 79 (16): comeu carne grelhada
+EVENTO andar 79 (16): MORREU (nível 33, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk cloakRecharge CachedRationsDropped Log Chill chão:6)
+EVENTO andar 79 (16): MORREU (nível 33, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk cloakRecharge CachedRationsDropped Log Chill chão:14)
+EVENTO andar 79 (16): MORREU (nível 33, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk cloakRecharge CachedRationsDropped Log Chill chão:14)
+EVENTO andar 79 (16): MORREU (nível 33, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk cloakRecharge CachedRationsDropped Log Chill chão:14)
+EVENTO andar 79 (16): MORREU (nível 33, perto de elemental elétrico, fazendo luta com elemental elétrico, ShockElemental cloakRecharge CachedRationsDropped Log chão:29)
+EVENTO andar 79 (16): MORREU (nível 33, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul cloakRecharge CachedRationsDropped Log chão:29)
+EVENTO andar 79 (16): PULOU O ANDAR (morreu 12 vezes aqui (último: ghoul anão)): vai para o próximo
+MAPA andar 79 (52x37) herói em 1555
+####################################################
+####################################################
+######################.?????########################
+######################..????########################
+######....############..????########################
+######....############....?.########################
+######....####.#.....#...?..########################
+######....#.##.#?....###############################
+######....#.##.#.....###############################
+######....#....#.....#.#############################
+######################.#############################
+########......##....##.....#########################
+########...<..##..#.######.#########################
+########......##....##.....#########################
+########......########..############################
+########......#.....################################
+########......#............#########################
+###############.......#..#.#.......#################
+##.......######.....?......#######.#################
+##.......######............#######......############
+##.......############.#..#.#######.####.############
+##.......#####?????.#......#####...####.############
+##.......#####?????.###################.#......#####
+##.......#####?????.#..#....#......####.#.#..#.#####
+##.......############..####.#......######......#####
+#####################..####.##.....######......#####
+#####################..####.#############.#..#.#####
+###########################.#.....#######......#####
+###########################.#.....###########..#####
+#############################..#..###########..@..##
+#############################.....###########.>...##
+#############################.....#.........#.....##
+########################################.#.#########
+########################################...#########
+####################################################
+####################################################
+####################################################
+JOGADOR andar=79 nome=16 nivel=33 vida=180 turnos=439 mortos=13 dado=2597 tomado=723 mortes=12 itens=5 ouro=2120 seg=12
+EVENTO andar 80 (17): MORREU (nível 33, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul cloakRecharge CachedRationsDropped Log chão:14)
+EVENTO andar 80 (17): jogou poção de gás paralítico em golem
+EVENTO andar 80 (17): comeu carne grelhada
+EVENTO andar 80 (17): MORREU (nível 34, perto de golem, fazendo luta com golem, Golem cloakRecharge CachedRationsDropped Log chão:14)
+EVENTO andar 80 (17): bebeu poção da força
+EVENTO andar 80 (17): jogou poção gélida em Anão Blindado
+EVENTO andar 80 (17): comeu salgado
+EVENTO andar 80 (17): ABRIU porta trancada
+EVENTO andar 80 (17): MORREU (nível 34, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk cloakRecharge CachedRationsDropped Log Chill chão:2)
+EVENTO andar 80 (17): comeu salgado
+EVENTO andar 80 (17): MORREU (nível 34, perto de Monge Gélido, fazendo luta com Monge Gélido, CustomMob FrostMonk cloakRecharge CachedRationsDropped Log Chill chão:6)
+EVENTO andar 80 (17): MORREU (nível 34, perto de Monge Gélido, fazendo luta com Monge Gélido, CustomMob FrostMonk cloakRecharge CachedRationsDropped Log Chill chão:6)
+EVENTO andar 80 (17): MORREU (nível 34, perto de ninguém, fazendo explorar, Ghoul Ghoul cloakRecharge CachedRationsDropped Log chão:14)
+JOGADOR andar=80 nome=17 nivel=34 vida=185 turnos=682 mortos=17 dado=2679 tomado=348 mortes=6 itens=6 ouro=2377 seg=16
+EVENTO andar 81 (18): melhorou adaga para +12
+EVENTO andar 81 (18): bebeu Poção de Cura com 48/185 contra Anão Blindado
+EVENTO andar 81 (18): comeu ração
+EVENTO andar 81 (18): MORREU (nível 34, perto de golem, fazendo luta com golem, Golem cloakRecharge CachedRationsDropped Log chão:9)
+EVENTO andar 81 (18): MORREU (nível 34, perto de Anão Ancião, fazendo luta com Anão Ancião, CustomMob cloakRecharge CachedRationsDropped Log Chill chão:9)
+EVENTO andar 81 (18): ABRIU porta trancada
+EVENTO andar 81 (18): MORREU (nível 34, perto de Guarda de Pukhraj, fazendo luta com Guarda de Pukhraj, CustomMob gás:ConfusionGas cloakRecharge CachedRationsDropped Log chão:2)
+EVENTO andar 81 (18): MORREU (nível 34, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul Ghoul Ghoul cloakRecharge CachedRationsDropped Log chão:29)
+EVENTO andar 81 (18): MORREU (nível 34, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul Ghoul Ghoul Ghoul cloakRecharge CachedRationsDropped Log chão:29)
+EVENTO andar 81 (18): MORREU (nível 34, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul Ghoul cloakRecharge CachedRationsDropped Log chão:29)
+EVENTO andar 81 (18): MORREU (nível 34, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul cloakRecharge CachedRationsDropped Log chão:29)
+EVENTO andar 81 (18): comeu ração
+EVENTO andar 81 (18): ABRIU porta trancada
+EVENTO andar 81 (18): ABRIU porta trancada
+EVENTO andar 81 (18): comeu ração
+EVENTO andar 81 (18): MORREU (nível 34, perto de golem, fazendo luta com golem, Golem cloakRecharge CachedRationsDropped Log chão:14)
+EVENTO andar 81 (18): ABRIU porta trancada
+EVENTO andar 81 (18): situação: descanso, alvo 137, herói em 245, vida 53/185
+EVENTO andar 81 (18): MORREU (nível 34, perto de golem, fazendo luta com golem, Golem cloakRecharge CachedRationsDropped Log chão:9)
+EVENTO andar 81 (18): MORREU (nível 34, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Golem cloakRecharge CachedRationsDropped Log chão:9)
+EVENTO andar 81 (18): MORREU (nível 34, perto de golem, fazendo luta com golem, Golem cloakRecharge CachedRationsDropped Log chão:9)
+EVENTO andar 81 (18): MORREU (nível 34, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk cloakRecharge CachedRationsDropped Log Chill chão:9)
+EVENTO andar 81 (18): PULOU O ANDAR (morreu 12 vezes aqui (último: Monge Gélido)): vai para o próximo
+MAPA andar 81 (36x46) herói em 837
+####################################
+####################################
+########################...#...#####
+##......################...#...#####
+##......################...#...#####
+##...#..#####################.######
+##......#......#.......#...#...#####
+##......#....>.#.......#...#...#####
+##......#......#...#...#.......#####
+#########......#.......#...#...#####
+##?????.#......#.......#############
+##?????.########.......#....########
+##?????.################???.########
+##?????.################???.########
+##?.....################???.########
+###.######????#....#####???.########
+###......#????#.....################
+###.#..#......#?....#######.########
+###......######.....#######......###
+###......######.....#######.#..#.###
+###.#..#.######....########.#..#.###
+###......##################......###
+########.##################......###
+########.@.....############.#..#.###
+########.......####.....###.#..#.###
+########.......####.....##.......###
+########.......####.....##.#########
+########.....<.##.#...?.############
+########.......#..#######..#########
+########.......#..........##########
+###################.????############
+###################.????############
+###################.????############
+###################.################
+################....################
+################.###################
+################.###################
+####################################
+#############....###################
+#############....###################
+#############....###################
+#############....###################
+#############....###################
+#############....###################
+####################################
+####################################
+JOGADOR andar=81 nome=18 nivel=34 vida=185 turnos=1036 mortos=20 dado=3693 tomado=784 mortes=12 itens=10 ouro=2989 seg=25
+EVENTO andar 82 (19): foi ao povoado Camulodun
+JOGADOR andar=82 nome=19 nivel=34 vida=185 turnos=1 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=2989 seg=0
+EVENTO andar 0 (Camulodun): comprou ração por 150
+EVENTO andar 0 (Camulodun): comprou ração por 150
+EVENTO andar 0 (Camulodun): comprou bolo verde por 150
+EVENTO andar 0 (Camulodun): comprou bengala doce por 150
+EVENTO andar 0 (Camulodun): comprou elixir de poder por 450
+EVENTO andar 0 (Camulodun): comprou pergaminho do Aprimoramento por 300
+EVENTO andar 0 (Camulodun): comeu ração
+EVENTO andar 0 (Camulodun): melhorou armadura de couro para +12
+EVENTO andar 0 (Camulodun): CUMPRIU missão de Captain Cathal
+EVENTO andar 0 (Camulodun): voltou do povoado
+JOGADOR andar=0 nome=Camulodun nivel=34 vida=185 turnos=53 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1639 seg=0
+EVENTO andar 82 (19): voltou para um andar já visitado
+EVENTO andar 82 (19): jogou poção de gás tóxico em Monge Gélido
+EVENTO andar 82 (19): MORREU (nível 34, perto de Anão Blindado, fazendo luta com Anão Blindado, CustomMob gás:ToxicGas cloakRecharge CachedRationsDropped Log Chill chão:14)
+EVENTO andar 82 (19): MORREU (nível 34, perto de mímico, fazendo luta com mímico, Mimic cloakRecharge CachedRationsDropped Log Recharging chão:6)
+EVENTO andar 82 (19): colocou anel da pressa
+EVENTO andar 82 (19): bebeu Poção de Cura com 49/185 contra Anão Blindado
+EVENTO andar 82 (19): MORREU (nível 35, perto de Anão Ancião, fazendo luta com Anão Ancião, CustomMob Ghoul Ghoul cloakRecharge CachedRationsDropped Log Haste chão:1)
+EVENTO andar 82 (19): MORREU (nível 35, perto de Anão Ancião, fazendo luta com Anão Ancião, CustomMob cloakRecharge CachedRationsDropped Log Haste chão:1)
+EVENTO andar 82 (19): ABRIU porta trancada
+EVENTO andar 82 (19): jogou poção da chama líquida em Arquibruxo Sombrio
+EVENTO andar 82 (19): MORREU (nível 35, perto de golem, fazendo luta com golem, Golem cloakRecharge CachedRationsDropped Log Haste chão:14)
+EVENTO andar 82 (19): MORREU (nível 35, perto de golem, fazendo luta com golem, Golem cloakRecharge CachedRationsDropped Log Haste chão:14)
+EVENTO andar 82 (19): comeu ração
+JOGADOR andar=82 nome=19 nivel=35 vida=190 turnos=356 mortos=15 dado=2802 tomado=493 mortes=6 itens=7 ouro=2004 seg=10
+EVENTO andar 83 (19a): foi ao povoado Camulodun
+JOGADOR andar=83 nome=19a nivel=35 vida=190 turnos=120 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=2004 seg=2
+EVENTO andar 0 (Camulodun): comprou ração de suprimento por 150
+EVENTO andar 0 (Camulodun): CUMPRIU missão de Orla, the Librarian
+EVENTO andar 0 (Camulodun): melhorou adaga para +13
+EVENTO andar 0 (Camulodun): voltou do povoado
+JOGADOR andar=0 nome=Camulodun nivel=35 vida=190 turnos=27 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1854 seg=0
+EVENTO andar 83 (19a): voltou para um andar já visitado
+EVENTO andar 83 (19a): MORREU (nível 35, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul DM100 Ghoul cloakRecharge CachedRationsDropped Log Haste Burning chão:1)
+EVENTO andar 83 (19a): MORREU (nível 35, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul cloakRecharge CachedRationsDropped Log Haste Burning chão:1)
+EVENTO andar 83 (19a): comeu bolo verde
+EVENTO andar 83 (19a): MORREU (nível 35, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul cloakRecharge CachedRationsDropped Log Haste ArtifactRecharge chão:1)
+EVENTO andar 83 (19a): MORREU (nível 35, perto de golem, fazendo luta com golem, Golem CustomMob cloakRecharge CachedRationsDropped Log Haste Bless chão:1)
+EVENTO andar 83 (19a): ABRIU porta trancada
+EVENTO andar 83 (19a): MORREU (nível 35, perto de Máquina de Guerra, fazendo fugir do gás/fogo, WarMachine cloakRecharge CachedRationsDropped Log Haste chão:1)
+EVENTO andar 83 (19a): MORREU (nível 35, perto de Máquina de Guerra, fazendo luta com Máquina de Guerra, WarMachine cloakRecharge CachedRationsDropped Log Haste chão:1)
+EVENTO andar 83 (19a): MORREU (nível 35, perto de Máquina de Guerra, fazendo luta com Máquina de Guerra, WarMachine cloakRecharge CachedRationsDropped Log Haste chão:1)
+EVENTO andar 83 (19a): comeu bengala doce
+JOGADOR andar=83 nome=19a nivel=36 vida=195 turnos=378 mortos=11 dado=1799 tomado=349 mortes=7 itens=3 ouro=2192 seg=9
+EVENTO andar 84 (19b): MORREU (nível 36, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk CustomMob cloakRecharge CachedRationsDropped Log Haste Chill chão:14)
+EVENTO andar 84 (19b): MORREU (nível 36, perto de ninguém, fazendo explorar, gás:Fire cloakRecharge CachedRationsDropped Log Haste Burning chão:6)
+EVENTO andar 84 (19b): MORREU (nível 36, perto de Anão Ancião, fazendo luta com Anão Ancião, CustomMob cloakRecharge CachedRationsDropped Log Haste Burning chão:1)
+EVENTO andar 84 (19b): MORREU (nível 36, perto de golem, fazendo luta com golem, Golem FrostMonk cloakRecharge CachedRationsDropped Log Haste Light Chill chão:14)
+EVENTO andar 84 (19b): MORREU (nível 36, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk FrostMonk cloakRecharge CachedRationsDropped Log Haste Chill chão:14)
+EVENTO andar 84 (19b): MORREU (nível 36, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk FrostMonk cloakRecharge CachedRationsDropped Log Haste Chill chão:14)
+EVENTO andar 84 (19b): MORREU (nível 36, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk cloakRecharge CachedRationsDropped Log Haste Chill chão:14)
+EVENTO andar 84 (19b): MORREU (nível 36, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk cloakRecharge CachedRationsDropped Log Haste chão:9)
+EVENTO andar 84 (19b): ABRIU porta trancada
+EVENTO andar 84 (19b): melhorou armadura de couro de super crescimento para +13
+EVENTO andar 84 (19b): comeu ração de suprimento
+EVENTO andar 84 (19b): ABRIU porta trancada
+EVENTO andar 84 (19b): ABRIU porta trancada
+EVENTO andar 84 (19b): MORREU (nível 36, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul cloakRecharge CachedRationsDropped Log Haste Light chão:14)
+EVENTO andar 84 (19b): MORREU (nível 36, perto de ninguém, fazendo explorar, cloakRecharge CachedRationsDropped Log Haste Burning chão:1)
+EVENTO andar 84 (19b): MORREU (nível 36, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul gás:Fire cloakRecharge CachedRationsDropped Log Haste Burning chão:6)
+EVENTO andar 84 (19b): MORREU (nível 36, perto de Anão Blindado, fazendo luta com Anão Blindado, CustomMob CustomMob gás:ToxicGas cloakRecharge CachedRationsDropped Log Haste Light chão:2)
+EVENTO andar 84 (19b): PULOU O ANDAR (morreu 12 vezes aqui (último: Anão Blindado)): vai para o próximo
+MAPA andar 84 (49x38) herói em 515
+#################################################
+#################################################
+###############...###############################
+##....#..######.?.###############################
+##....#..#....#.?.###############################
+#######..#....#??.....###########################
+##.......#..#.#???###.#?......###################
+##....#.......#???#####.......###################
+##########.########...#.......###################
+#####......########...#....?..###################
+#####......########...#..@....###################
+#####..>...########...###########################
+#####......######.#...#######.###################
+#################.###########.###...#############
+##########....#...#########.....#.#.#...#########
+#############.#####?????........###.#...#########
+#############.#...#......?#..#..###.#...#########
+#############.#.#.#???.#.?#.....#####...#########
+###############...#???....#.....#####...#.#######
+###############...#??????.#.....#####...#.#######
+#########################.##########....#...#####
+##########......########....########.?..#.#.#####
+##########......########..#.#......#....#...#####
+##########......########....#......######.#######
+##########......########....#.<....#......#######
+##########......#############......#.#.##########
+##########......#############......#...##########
+###########.....#############......##############
+#############################......#...#...######
+####################################...#...######
+####################################...#...######
+####################################...#...######
+####################################...#...######
+####################################...#...######
+####################################.......######
+####################################.......######
+#################################################
+#################################################
+JOGADOR andar=84 nome=19b nivel=36 vida=195 turnos=578 mortos=17 dado=3183 tomado=633 mortes=12 itens=5 ouro=2192 seg=17
+EVENTO andar 85 (19c): comprou ração por 600
+EVENTO andar 85 (19c): comprou ração por 600
+EVENTO andar 85 (19c): comprou bolo azul por 600
+EVENTO andar 85 (19c): comeu ração
+EVENTO andar 85 (19c): MORREU (nível 36, perto de Multielemental, fazendo luta com Multielemental, CustomMob gás:Fire cloakRecharge CachedRationsDropped Log Haste Burning chão:6)
+EVENTO andar 85 (19c): PULOU O ANDAR (parado no mesmo lugar, alvo 426): vai para o próximo
+MAPA andar 85 (31x38) herói em 380
+###############################
+###############################
+######.....####################
+######.....#...????############
+######.....#??.????############
+######.....#??...??############
+######.....#??.#.??############
+######.....#??..?..?.##########
+####################.##########
+######.#.??#.......#.##########
+######.#.??#.#...#.#...########
+######.#.??#.......############
+######.#@??#.#...#.###.....####
+#####..#.??#.......###.>...####
+######################.....####
+###......#......##...#.....####
+###......#......##...#.....####
+###......######################
+###......###########.####.#####
+###......######....#....#...###
+###.<....######....##.......###
+###......#....#....##...#...###
+##########....#....####.#######
+##########..#.#######....#..###
+##########....#....#........###
+##########....#######....#..###
+#####################....#..###
+#######################.#######
+###############################
+####################....#######
+####################....#######
+####################....#######
+####################....#######
+####################....#######
+####################....#######
+####################....#######
+###############################
+###############################
+JOGADOR andar=85 nome=19c nivel=36 vida=195 turnos=108 mortos=1 dado=224 tomado=71 mortes=1 itens=0 ouro=392 seg=4
+EVENTO andar 86 (19d): MORREU (nível 36, perto de elemental elétrico, fazendo luta com elemental elétrico, cloakRecharge CachedRationsDropped Log Haste Recharging Degrade chão:2)
+EVENTO andar 86 (19d): MORREU (nível 36, perto de elemental elétrico, fazendo luta com elemental elétrico, cloakRecharge CachedRationsDropped Log Haste Degrade chão:2)
+EVENTO andar 86 (19d): MORREU (nível 36, perto de anão bruxo, fazendo luta com anão bruxo, cloakRecharge CachedRationsDropped Log Haste Degrade chão:2)
+EVENTO andar 86 (19d): comeu ração
+EVENTO andar 86 (19d): MORREU (nível 36, perto de anão bruxo, fazendo luta com anão bruxo, Warlock gás:Freezing cloakRecharge CachedRationsDropped Log Haste Chill Degrade chão:1)
+EVENTO andar 86 (19d): MORREU (nível 36, perto de anão bruxo, fazendo luta com anão bruxo, Warlock cloakRecharge CachedRationsDropped Log Haste Chill Degrade chão:1)
+EVENTO andar 86 (19d): MORREU (nível 36, perto de Multielemental, fazendo luta com Multielemental, CustomMob CustomMob cloakRecharge CachedRationsDropped Log Haste Recharging Chill chão:29)
+EVENTO andar 86 (19d): comeu bolo azul
+EVENTO andar 86 (19d): MORREU (nível 36, perto de elemental de gelo, fazendo luta com elemental de gelo, FrostElemental cloakRecharge CachedRationsDropped Log Haste Chill chão:29)
+EVENTO andar 86 (19d): MORREU (nível 36, perto de elemental de gelo, fazendo luta com Mestre Bruxo, FrostElemental FrostMonk cloakRecharge CachedRationsDropped Log Haste Chill chão:29)
+EVENTO andar 86 (19d): MORREU (nível 36, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk cloakRecharge CachedRationsDropped Log Haste Chill chão:29)
+EVENTO andar 86 (19d): MORREU (nível 36, perto de monge sênior, fazendo luta com monge sênior, Senior cloakRecharge CachedRationsDropped Log Haste chão:29)
+EVENTO andar 86 (19d): jogou poção gélida em Monge Gélido
+EVENTO andar 86 (19d): MORREU (nível 36, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Mimic cloakRecharge CachedRationsDropped Log Haste chão:14)
+JOGADOR andar=86 nome=19d nivel=36 vida=195 turnos=530 mortos=17 dado=3061 tomado=626 mortes=11 itens=4 ouro=1123 seg=13
+EVENTO andar 87 (19e): MORREU (nível 36, perto de Cristal de runa, fazendo fugir do gás/fogo, gás:ToxicGas gás:ConfusionGas cloakRecharge CachedRationsDropped Log Haste chão:14)
+EVENTO andar 87 (19e): MORREU (nível 37, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk cloakRecharge CachedRationsDropped Log Haste Chill chão:14)
+EVENTO andar 87 (19e): MORREU (nível 37, perto de Cristal de runa, fazendo luta com Cristal de runa, RuneCrystal cloakRecharge CachedRationsDropped Log Haste chão:1)
+EVENTO andar 87 (19e): comeu maçã verde
+EVENTO andar 87 (19e): MORREU (nível 37, perto de monge anão, fazendo luta com monge anão, CaptiveYsolde Monk cloakRecharge CachedRationsDropped Log Haste ArtifactRecharge chão:2)
+EVENTO andar 87 (19e): MORREU (nível 37, perto de monge anão, fazendo luta com monge anão, CaptiveYsolde Monk cloakRecharge CachedRationsDropped Log Haste Health chão:2)
+EVENTO andar 87 (19e): MORREU (nível 37, perto de Multielemental, fazendo luta com Multielemental, CustomMob cloakRecharge CachedRationsDropped Log Haste Chill chão:2)
+EVENTO andar 87 (19e): MORREU (nível 37, perto de ninguém, fazendo fugir do gás/fogo, CaptiveYsolde cloakRecharge CachedRationsDropped Log Haste Chill chão:29)
+EVENTO andar 87 (19e): MORREU (nível 37, perto de Multielemental, fazendo luta com Multielemental, CustomMob cloakRecharge CachedRationsDropped Log Haste chão:15)
+EVENTO andar 87 (19e): leu pergaminho do acalento contra Multielemental
+EVENTO andar 87 (19e): MORREU (nível 37, perto de Multielemental, fazendo luta com Multielemental, CustomMob cloakRecharge CachedRationsDropped Log Haste Burning chão:6)
+EVENTO andar 87 (19e): comeu ração de suprimento
+EVENTO andar 87 (19e): MORREU (nível 37, perto de Mestre Bruxo, fazendo fugir do gás/fogo, cloakRecharge CachedRationsDropped Log Haste Burning chão:1)
+EVENTO andar 87 (19e): MORREU (nível 37, perto de Multielemental, fazendo luta com Multielemental, CustomMob cloakRecharge CachedRationsDropped Log Haste Chill chão:6)
+EVENTO andar 87 (19e): bebeu Poção de Cura com 29/200 contra Multielemental
+JOGADOR andar=87 nome=19e nivel=37 vida=200 turnos=493 mortos=19 dado=3250 tomado=752 mortes=11 itens=4 ouro=1557 seg=13
+EVENTO andar 88 (19f): comeu salgado
+EVENTO andar 88 (19f): MORREU (nível 37, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk CustomMob cloakRecharge CachedRationsDropped Log Haste Chill chão:14)
+EVENTO andar 88 (19f): MORREU (nível 37, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk cloakRecharge CachedRationsDropped Log Haste Chill chão:14)
+EVENTO andar 88 (19f): MORREU (nível 37, perto de Multielemental, fazendo luta com Multielemental, cloakRecharge CachedRationsDropped Log Haste chão:14)
+EVENTO andar 88 (19f): MORREU (nível 37, perto de Multielemental, fazendo luta com Multielemental, CustomMob cloakRecharge CachedRationsDropped Log Haste Chill chão:14)
+EVENTO andar 88 (19f): MORREU (nível 37, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk cloakRecharge CachedRationsDropped Log Haste chão:2)
+EVENTO andar 88 (19f): MORREU (nível 37, perto de monge anão, fazendo luta com monge anão, Monk cloakRecharge CachedRationsDropped Log Haste chão:29)
+EVENTO andar 88 (19f): ABRIU porta trancada
+EVENTO andar 88 (19f): comeu ração
+EVENTO andar 88 (19f): MORREU (nível 37, perto de anão bruxo, fazendo esperar, Warlock cloakRecharge CachedRationsDropped Log Haste Degrade chão:6)
+EVENTO andar 88 (19f): MORREU (nível 37, perto de anão bruxo, fazendo esperar, Warlock cloakRecharge CachedRationsDropped Log Haste Degrade chão:6)
+EVENTO andar 88 (19f): MORREU (nível 37, perto de anão bruxo, fazendo esperar, Warlock cloakRecharge CachedRationsDropped Log Haste Degrade chão:6)
+EVENTO andar 88 (19f): MORREU (nível 37, perto de anão bruxo, fazendo esperar, Warlock cloakRecharge CachedRationsDropped Log Haste Degrade chão:6)
+EVENTO andar 88 (19f): MORREU (nível 37, perto de anão bruxo, fazendo esperar, Warlock cloakRecharge CachedRationsDropped Log Haste Degrade chão:6)
+EVENTO andar 88 (19f): MORREU (nível 37, perto de anão bruxo, fazendo esperar, Warlock cloakRecharge CachedRationsDropped Log Haste Degrade chão:6)
+EVENTO andar 88 (19f): PULOU O ANDAR (morreu 12 vezes aqui (último: anão bruxo)): vai para o próximo
+MAPA andar 88 (44x41) herói em 425
+############################################
+############################################
+############################################
+############################################
+###########...################......########
+###########.#.################......########
+###?.?..#........#############......########
+###.?.?.######################......########
+###..??.######.#.#############......########
+##############...#......#....@.....#########
+##.....#######...#...#..#...################
+##.....#######.......#..##.#################
+##.....#######.###...#..#....#.#############
+##..>..#....##...##.#####.####.#############
+##.....####.##...#......#...##?.......######
+##.....####.##...#..........#########...####
+###########.#######.#####...##????.##.#.####
+###########.##..#....#..##.###????.##...####
+###########.#...........#...##????.###.#####
+##############..#....#..#....#????.#########
+###########################.########....####
+##############################.....#....####
+###########.....###########..#.#.#.#....####
+###########.....##############.....#.<..####
+###########.....#........#####.....#....####
+###########.....#???????.#####.#.#.#....####
+###########.....#???????.#####.....#....####
+#################???????.###################
+#################???????...#######.......###
+##########################.#######.......###
+##########################.#####.#.......###
+##########################.......#.......###
+############################################
+#######################......###############
+#######################......###############
+#######################......###############
+#######################......###############
+#######################......###############
+#######################......###############
+############################################
+############################################
+JOGADOR andar=88 nome=19f nivel=37 vida=200 turnos=408 mortos=9 dado=1664 tomado=599 mortes=12 itens=3 ouro=1557 seg=14
+EVENTO andar 89 (19g): MORREU (nível 37, perto de monge anão, fazendo luta com monge anão, Monk cloakRecharge CachedRationsDropped Log Haste chão:6)
+EVENTO andar 89 (19g): MORREU (nível 37, perto de Mestre Bruxo, fazendo luta com Mestre Bruxo, CustomMob CustomMob gás:Fire cloakRecharge CachedRationsDropped Log Haste Burning chão:6)
+EVENTO andar 89 (19g): MORREU (nível 37, perto de Multielemental, fazendo luta com Multielemental, cloakRecharge CachedRationsDropped Log Haste chão:1)
+EVENTO andar 89 (19g): MORREU (nível 37, perto de Multielemental, fazendo luta com Multielemental, CustomMob cloakRecharge CachedRationsDropped Log Haste Chill chão:2)
+EVENTO andar 89 (19g): MORREU (nível 37, perto de elemental de fogo, fazendo luta com elemental de fogo, FireElemental cloakRecharge CachedRationsDropped Log Haste Burning chão:14)
+EVENTO andar 89 (19g): trocou de arma: adaga sacrificante -> espada larga +1
+EVENTO andar 89 (19g): o jogo não deixou usar espada larga
+EVENTO andar 89 (19g): comeu ração
+EVENTO andar 89 (19g): ABRIU porta trancada
+EVENTO andar 89 (19g): bebeu Invisibilidade para fugir de Mestre Bruxo
+EVENTO andar 89 (19g): MORREU (nível 37, perto de Mestre Bruxo, fazendo luta com Mestre Bruxo, CustomMob cloakRecharge CachedRationsDropped Log Haste chão:6)
+EVENTO andar 89 (19g): desmontou itens: +36 fragmentos (tem 36)
+EVENTO andar 89 (19g): FORJOU armadura de couro de super crescimento para Raro
+EVENTO andar 89 (19g): jogou poção da chama líquida em anão bruxo
+EVENTO andar 89 (19g): MORREU (nível 37, perto de monge anão, fazendo luta com monge anão, Monk cloakRecharge CachedRationsDropped Log Haste chão:1)
+EVENTO andar 89 (19g): MORREU (nível 37, perto de anão bruxo, fazendo luta com anão bruxo, Warlock gás:ConfusionGas cloakRecharge CachedRationsDropped Log Haste Recharging Degrade Vertigo chão:9)
+EVENTO andar 89 (19g): MORREU (nível 37, perto de Arquibruxo Sombrio, fazendo esperar, DarkArchwarlock gás:ConfusionGas cloakRecharge CachedRationsDropped Log Haste Degrade chão:1)
+EVENTO andar 89 (19g): MORREU (nível 37, perto de Arquibruxo Sombrio, fazendo esperar, DarkArchwarlock gás:ConfusionGas cloakRecharge CachedRationsDropped Log Haste Degrade chão:1)
+EVENTO andar 89 (19g): MORREU (nível 37, perto de Arquibruxo Sombrio, fazendo fugir do gás/fogo, CustomMob Monk DarkArchwarlock gás:ConfusionGas cloakRecharge CachedRationsDropped Log Haste Degrade chão:1)
+EVENTO andar 89 (19g): MORREU (nível 37, perto de Arquibruxo Sombrio, fazendo luta com Arquibruxo Sombrio, CustomMob Monk DarkArchwarlock gás:ConfusionGas cloakRecharge CachedRationsDropped Log Haste Degrade chão:1)
+EVENTO andar 89 (19g): PULOU O ANDAR (morreu 12 vezes aqui (último: Arquibruxo Sombrio)): vai para o próximo
+MAPA andar 89 (42x49) herói em 1416
+##########################################
+##########################################
+###############......#####################
+###############......#####################
+###############......#####################
+###############...<..#####################
+###############..?...#####################
+########......#......#.......#############
+########.....##......#.#...#.#############
+########.....#########.......#############
+########.....#########.......#############
+########.....#########.#...#.#############
+########.#.###########.......#############
+##########################################
+###?????.#.......#####?.#??#...#......?.##
+###?????.#.......#####?...?###.#.#....#.##
+###?????.#...#...######...####.#........##
+##########.......#####?...?###.#........##
+##.......#.......#####??#??###.#.#....#.##
+##.......#.......#####?????###.#........##
+##.......#################################
+##.......#######.##??????####.....########
+##.......#######.##?....?####.....########
+##.......#####...##?....?####.....########
+##############.#.##?....?####..#..########
+##############...##?....?####.....########
+################.##.....?####.....########
+################.##.?????####.....########
+################.############.....########
+################....#.....################
+###################.#......####..#########
+###################.#......#####.#########
+###################.############.#########
+###################.#?..?.....@..#########
+#####################....>.###############
+#####################......#........######
+#####################......#........######
+#####################......#........######
+############################........######
+############################........######
+############################........######
+############################........######
+############################........######
+############################........######
+############################........######
+############################........######
+############################........######
+##########################################
+##########################################
+JOGADOR andar=89 nome=19g nivel=37 vida=200 turnos=535 mortos=13 dado=2525 tomado=645 mortes=12 itens=7 ouro=1557 seg=16
+EVENTO andar 90 (19h): foi ao povoado Caer Rhew
+JOGADOR andar=90 nome=19h nivel=37 vida=200 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1557 seg=0
+EVENTO andar 0 (CaerRhew): CUMPRIU missão de Eithne, the Smith
+EVENTO andar 0 (CaerRhew): melhorou adaga sacrificante para +14
+EVENTO andar 0 (CaerRhew): voltou do povoado
+JOGADOR andar=0 nome=CaerRhew nivel=37 vida=200 turnos=14 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1557 seg=0
+EVENTO andar 90 (19h): voltou para um andar já visitado
+EVENTO andar 90 (19h): MORREU (nível 38, perto de Bruxa do Fogo, fazendo luta com Bruxa do Fogo, Circle FireWitch cloakRecharge CachedRationsDropped Log Haste Degrade chão:1)
+JOGADOR andar=90 nome=19h nivel=38 vida=205 turnos=111 mortos=6 dado=1406 tomado=92 mortes=1 itens=8 ouro=1557 seg=2
+EVENTO andar 91 (19i): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 91 (19i): mochila (15/41): WandOfPrismaticLight WandOfFrost Void RingOfArcana HornOfPlenty PotionOfLevitation ElixirOfMight Ankh Ankh Ankh Ankh Fragments Bomb Waterskin VelvetPouch(3) fome=450
+EVENTO andar 91 (19i): comeu ração
+EVENTO andar 91 (19i): MORREU (nível 38, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk cloakRecharge CachedRationsDropped Log Haste chão:14)
+EVENTO andar 91 (19i): MORREU (nível 38, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk cloakRecharge CachedRationsDropped Log Haste Chill chão:14)
+EVENTO andar 91 (19i): MORREU (nível 38, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk cloakRecharge CachedRationsDropped Log Haste Chill chão:14)
+EVENTO andar 91 (19i): MORREU (nível 38, perto de monge anão, fazendo luta com monge anão, Monk cloakRecharge CachedRationsDropped Log Haste chão:14)
+EVENTO andar 91 (19i): MORREU (nível 38, perto de monge anão, fazendo luta com monge anão, Monk cloakRecharge CachedRationsDropped Log Haste chão:14)
+EVENTO andar 91 (19i): MORREU (nível 38, perto de monge anão, fazendo luta com monge anão, Monk cloakRecharge CachedRationsDropped Log Haste chão:14)
+EVENTO andar 91 (19i): MORREU (nível 38, perto de monge anão, fazendo luta com monge anão, Monk cloakRecharge CachedRationsDropped Log Haste chão:14)
+EVENTO andar 91 (19i): MORREU (nível 38, perto de golem, fazendo luta com golem, Golem cloakRecharge CachedRationsDropped Log Haste chão:14)
+EVENTO andar 91 (19i): MORREU (nível 38, perto de golem, fazendo luta com golem, Golem cloakRecharge CachedRationsDropped Log Haste chão:14)
+EVENTO andar 91 (19i): MORREU (nível 38, perto de golem, fazendo luta com golem, Golem cloakRecharge CachedRationsDropped Log Haste chão:14)
+EVENTO andar 91 (19i): MORREU (nível 38, perto de golem, fazendo luta com golem, Golem cloakRecharge CachedRationsDropped Log Haste Armor chão:14)
+EVENTO andar 91 (19i): MORREU (nível 38, perto de golem, fazendo luta com golem, Golem cloakRecharge CachedRationsDropped Log Haste Armor chão:14)
+EVENTO andar 91 (19i): PULOU O ANDAR (morreu 12 vezes aqui (último: golem)): vai para o próximo
+MAPA andar 91 (49x41) herói em 513
+#################################################
+#################################################
+######################......#####################
+###########..#..######......#####################
+###########..#..######......#####################
+###########..#..######......#####################
+######################......#####################
+###########..#..######......#####################
+###########..#..##...#......#####################
+###########..#..##.#.#..#########################
+##################...#.@#########################
+###########.....######...#..#..##################
+###########.###.#######........##################
+##........#.###.#######.....#..##################
+##........#.###.#....#.....######################
+##.<......#####...#####........##################
+##........#############..#..#..##################
+##........#############..#..#..##################
+##........#############..#..#..##################
+##########################.######################
+###.......#######################################
+#########.################.######################
+#########.#############........##################
+#########.#.....#######..#.....##################
+#########.#.....#######..#......#......##########
+###########.....#...?##..#.....##.>....#.########
+###########.....#.#.?##..#.....##......#.########
+###########.....#....#...#.#############.########
+###########.....#????##..#.....#########.########
+#######################..#.....#########....#####
+########################.##.###############.#####
+#################################......#....#####
+####################......#.....#......##########
+####################......#####.#......##########
+####################......#####.#......##########
+####################......#####.#......##########
+####################......#######......##########
+####################......#######################
+#####################....########################
+#################################################
+#################################################
+JOGADOR andar=91 nome=19i nivel=38 vida=205 turnos=159 mortos=3 dado=813 tomado=602 mortes=12 itens=0 ouro=1557 seg=7
+EVENTO andar 92 (19j): MORREU (nível 38, perto de elemental de gelo, fazendo luta com elemental de gelo, FrostElemental cloakRecharge CachedRationsDropped Log Haste Health Chill chão:6)
+EVENTO andar 92 (19j): comeu ração de suprimento
+JOGADOR andar=92 nome=19j nivel=38 vida=205 turnos=81 mortos=1 dado=159 tomado=107 mortes=1 itens=1 ouro=1557 seg=1
+EVENTO andar 93 (19k): MORREU (nível 38, perto de monge anão, fazendo fugir do gás/fogo, Monk cloakRecharge CachedRationsDropped Log Haste chão:1)
+EVENTO andar 93 (19k): MORREU (nível 38, perto de monge anão, fazendo luta com monge anão, Monk cloakRecharge CachedRationsDropped Log Haste chão:1)
+EVENTO andar 93 (19k): MORREU (nível 38, perto de monge anão, fazendo luta com monge anão, Monk cloakRecharge CachedRationsDropped Log Haste chão:1)
+EVENTO andar 93 (19k): MORREU (nível 38, perto de monge anão, fazendo luta com monge anão, Monk cloakRecharge CachedRationsDropped Log Haste chão:1)
+EVENTO andar 93 (19k): MORREU (nível 38, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk gás:Freezing cloakRecharge CachedRationsDropped Log Haste chão:1)
+EVENTO andar 93 (19k): MORREU (nível 38, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Plate cloakRecharge CachedRationsDropped Log Haste Chill chão:1)
+EVENTO andar 93 (19k): MORREU (nível 38, perto de golem, fazendo luta com golem, Golem cloakRecharge CachedRationsDropped Log Haste chão:1)
+EVENTO andar 93 (19k): MORREU (nível 38, perto de golem, fazendo luta com golem, Golem cloakRecharge CachedRationsDropped Log Haste chão:1)
+EVENTO andar 93 (19k): MORREU (nível 38, perto de golem, fazendo luta com golem, Golem cloakRecharge CachedRationsDropped Log Haste chão:1)
+EVENTO andar 93 (19k): MORREU (nível 38, perto de golem, fazendo luta com golem, Golem cloakRecharge CachedRationsDropped Log Haste chão:1)
+EVENTO andar 93 (19k): MORREU (nível 38, perto de golem, fazendo luta com golem, Golem cloakRecharge CachedRationsDropped Log Haste chão:1)
+EVENTO andar 93 (19k): MORREU (nível 38, perto de golem, fazendo luta com golem, Golem cloakRecharge CachedRationsDropped Log Haste chão:1)
+EVENTO andar 93 (19k): PULOU O ANDAR (morreu 12 vezes aqui (último: golem)): vai para o próximo
+MAPA andar 93 (32x32) herói em 523
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+######...................#######
+######...................#######
+######.....#######.......#######
+######.....#.....#.......#######
+######.....#.....#.......#######
+######.....#######.......#######
+######.....@.............#######
+######...................#######
+######...................#######
+##############...###############
+##############Z<.###############
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+JOGADOR andar=93 nome=19k nivel=38 vida=205 turnos=147 mortos=2 dado=633 tomado=614 mortes=12 itens=0 ouro=1557 seg=6
+EVENTO andar 94 (19l): MORREU (nível 38, perto de monge anão, fazendo luta com monge anão, Monk cloakRecharge CachedRationsDropped Log Haste chão:6)
+EVENTO andar 94 (19l): MORREU (nível 38, perto de monge anão, fazendo luta com monge anão, Monk cloakRecharge CachedRationsDropped Log Haste chão:6)
+EVENTO andar 94 (19l): MORREU (nível 38, perto de monge anão, fazendo luta com monge anão, Monk cloakRecharge CachedRationsDropped Log Haste chão:6)
+EVENTO andar 94 (19l): MORREU (nível 38, perto de monge anão, fazendo luta com monge anão, Monk cloakRecharge CachedRationsDropped Log Haste chão:6)
+EVENTO andar 94 (19l): MORREU (nível 38, perto de Tauro, fazendo luta com Tauro, CustomMob Monk gás:ConfusionGas cloakRecharge CachedRationsDropped Log Haste chão:14)
+EVENTO andar 94 (19l): MORREU (nível 38, perto de Tauro, fazendo luta com Tauro, CustomMob Monk CustomMob Monk gás:ConfusionGas cloakRecharge CachedRationsDropped Log Haste chão:14)
+EVENTO andar 94 (19l): MORREU (nível 38, perto de Tauro, fazendo luta com Tauro, CustomMob Monk FrostMonk CustomMob Monk gás:ConfusionGas cloakRecharge CachedRationsDropped Log Haste chão:14)
+EVENTO andar 94 (19l): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 94 (19l): mochila (14/41): WandOfPrismaticLight WandOfFrost Void RingOfArcana HornOfPlenty ElixirOfMight Ankh Ankh Ankh Ankh Fragments Bomb Waterskin VelvetPouch(3) fome=450
+EVENTO andar 94 (19l): comeu ração
+EVENTO andar 94 (19l): MORREU (nível 38, perto de monge anão, fazendo luta com monge anão, FireElemental Monk FrostMonk CustomMob Monk cloakRecharge CachedRationsDropped Log Haste ArtifactRecharge chão:14)
+EVENTO andar 94 (19l): MORREU (nível 38, perto de monge anão, fazendo luta com monge anão, FireElemental Monk FrostMonk CustomMob Monk cloakRecharge CachedRationsDropped Log Haste chão:14)
+EVENTO andar 94 (19l): MORREU (nível 38, perto de monge anão, fazendo luta com monge anão, FireElemental Monk FrostMonk CustomMob Monk cloakRecharge CachedRationsDropped Log Haste chão:14)
+EVENTO andar 94 (19l): MORREU (nível 38, perto de monge anão, fazendo luta com monge anão, FireElemental Monk FrostMonk CustomMob Monk cloakRecharge CachedRationsDropped Log Haste chão:14)
+EVENTO andar 94 (19l): MORREU (nível 38, perto de monge anão, fazendo luta com monge anão, FireElemental Monk FrostMonk CustomMob Monk cloakRecharge CachedRationsDropped Log Haste chão:14)
+EVENTO andar 94 (19l): PULOU O ANDAR (morreu 12 vezes aqui (último: monge anão)): vai para o próximo
+MAPA andar 94 (41x34) herói em 797
+#########################################
+#########################################
+#######......############################
+#######......############################
+#######......############################
+#######......############################
+#######......############################
+#######......#.##########################
+##############.##########################
+########.....#.##########################
+########..#..#...########################
+########.....############################
+########.....#...################......##
+###############.......###########......##
+########.....##.......###########......##
+########.>...######.#############......##
+########.....#........###########......##
+###############.......##?...????#......##
+################.#######?.#.????#########
+###############...@#...#........#.....###
+###############.......###########.....###
+#################.##..##.......##.....###
+###############....#..##.......##..<..###
+###########..#..##.######......##.....###
+###..#..#...#############################
+###..#......##...#.....#.....########.###
+###.....#...##...#######.#.#.#..?...#.###
+###..####.####...#######.....#?????.#.###
+###..#......##...#######.....#?????..?###
+###..#..#....#...#######.....#??????#####
+###..#..#...############.#.#.#??????#####
+########################.....############
+#########################################
+#########################################
+JOGADOR andar=94 nome=19l nivel=38 vida=205 turnos=146 mortos=2 dado=427 tomado=622 mortes=12 itens=0 ouro=1557 seg=8
+EVENTO andar 95 (19m): comprou ração por 600
+EVENTO andar 95 (19m): comprou ração por 600
+EVENTO andar 95 (19m): MORREU (nível 38, perto de Colosso de Bronze, fazendo luta com Colosso de Bronze, BronzeColossus Monk cloakRecharge CachedRationsDropped Log Haste chão:20)
+EVENTO andar 95 (19m): MORREU (nível 38, perto de Colosso de Bronze, fazendo luta com Colosso de Bronze, BronzeColossus Monk cloakRecharge CachedRationsDropped Log Haste ParalysisResist chão:20)
+EVENTO andar 95 (19m): MORREU (nível 38, perto de Colosso de Bronze, fazendo luta com Colosso de Bronze, BronzeColossus Monk cloakRecharge CachedRationsDropped Log Haste ParalysisResist chão:20)
+EVENTO andar 95 (19m): MORREU (nível 38, perto de Colosso de Bronze, fazendo luta com Colosso de Bronze, BronzeColossus Monk cloakRecharge CachedRationsDropped Log Haste chão:20)
+EVENTO andar 95 (19m): MORREU (nível 38, perto de Colosso de Bronze, fazendo luta com Colosso de Bronze, BronzeColossus Monk cloakRecharge CachedRationsDropped Log Haste chão:20)
+EVENTO andar 95 (19m): MORREU (nível 38, perto de Colosso de Bronze, fazendo luta com Colosso de Bronze, BronzeColossus Monk cloakRecharge CachedRationsDropped Log Haste ParalysisResist chão:20)
+EVENTO andar 95 (19m): MORREU (nível 38, perto de Colosso de Bronze, fazendo luta com Colosso de Bronze, BronzeColossus Monk cloakRecharge CachedRationsDropped Log Haste ParalysisResist chão:20)
+EVENTO andar 95 (19m): MORREU (nível 38, perto de Colosso de Bronze, fazendo luta com Colosso de Bronze, BronzeColossus Monk cloakRecharge CachedRationsDropped Log Haste ParalysisResist chão:20)
+EVENTO andar 95 (19m): MORREU (nível 38, perto de Colosso de Bronze, fazendo luta com Colosso de Bronze, BronzeColossus Monk cloakRecharge CachedRationsDropped Log Haste chão:20)
+EVENTO andar 95 (19m): MORREU (nível 38, perto de Colosso de Bronze, fazendo luta com Colosso de Bronze, BronzeColossus Monk cloakRecharge CachedRationsDropped Log Haste ParalysisResist chão:20)
+EVENTO andar 95 (19m): MORREU (nível 38, perto de Colosso de Bronze, fazendo luta com Colosso de Bronze, BronzeColossus Monk cloakRecharge CachedRationsDropped Log Haste chão:20)
+EVENTO andar 95 (19m): comeu ração
+EVENTO andar 95 (19m): desistiu de monge anão: não consegue alcançar
+EVENTO andar 95 (19m): desistiu de Guarda de Pukhraj: não consegue alcançar
+EVENTO andar 95 (19m): MORREU (nível 38, perto de monge anão, fazendo luta com monge anão, Monk Monk cloakRecharge CachedRationsDropped Log Haste chão:20)
+EVENTO andar 95 (19m): PULOU O ANDAR (morreu 12 vezes aqui (último: monge anão)): vai para o próximo
+MAPA andar 95 (34x47) herói em 629
+##################################
+##################################
+##################################
+##################################
+####################...###########
+####################.#.###########
+##################...#..##########
+##################################
+##############......###....#######
+##############...<..###....#######
+##############......###..#.#######
+##############......###....#######
+##################################
+###########............#..########
+###########.#..#..#..#.###########
+###########............###########
+###########............###########
+###########............###########
+###########.#..#.@#..#.###########
+###########............###########
+###########............###########
+###########.#..#?.#..#.#........##
+###########............#........##
+###########......?.....#........##
+###########............#######..##
+###########.#..#..#..#.#........##
+######....#............#........##
+########################........##
+######.......#....################
+######.#...#.#.???################
+######.......#.???################
+######.#...#.#.???################
+######.......#.???################
+##########...#####################
+##.......#.....###################
+##.......#.....###################
+##########.>...###################
+##...#...#.....###################
+##...#...#.....###################
+##################################
+#########.?...####################
+#########.....####################
+#########..#..####################
+#########.....####################
+#########.....####################
+##################################
+##################################
+JOGADOR andar=95 nome=19m nivel=38 vida=205 turnos=225 mortos=2 dado=735 tomado=632 mortes=12 itens=0 ouro=357 seg=11
+EVENTO andar 96 (19n): MORREU (nível 38, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul Ghoul cloakRecharge CachedRationsDropped Log Haste chão:14)
+EVENTO andar 96 (19n): MORREU (nível 38, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul Ghoul cloakRecharge CachedRationsDropped Log Haste chão:14)
+EVENTO andar 96 (19n): MORREU (nível 38, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul cloakRecharge CachedRationsDropped Log Haste chão:14)
+EVENTO andar 96 (19n): MORREU (nível 38, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul Ghoul Ghoul cloakRecharge CachedRationsDropped Log Haste chão:14)
+EVENTO andar 96 (19n): MORREU (nível 38, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul Ghoul cloakRecharge CachedRationsDropped Log Haste chão:14)
+EVENTO andar 96 (19n): MORREU (nível 38, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul Ghoul Ghoul cloakRecharge CachedRationsDropped Log Haste Health chão:14)
+EVENTO andar 96 (19n): MORREU (nível 38, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul cloakRecharge CachedRationsDropped Log Haste Health chão:14)
+EVENTO andar 96 (19n): MORREU (nível 38, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul cloakRecharge CachedRationsDropped Log Haste Health chão:14)
+EVENTO andar 96 (19n): MORREU (nível 38, perto de Anão Blindado, fazendo luta com Anão Blindado, CustomMob cloakRecharge CachedRationsDropped Log Haste chão:2)
+EVENTO andar 96 (19n): MORREU (nível 38, perto de espectro, fazendo luta com espectro, Wraith Wraith Wraith Wraith cloakRecharge CachedRationsDropped Log Haste chão:2)
+EVENTO andar 96 (19n): MORREU (nível 38, perto de espectro, fazendo luta com espectro, Wraith Wraith Wraith Ghoul Wraith cloakRecharge CachedRationsDropped Log Haste chão:2)
+EVENTO andar 96 (19n): MORREU (nível 38, perto de espectro, fazendo luta com espectro, Wraith Wraith Wraith Ghoul Wraith cloakRecharge CachedRationsDropped Log Haste chão:2)
+EVENTO andar 96 (19n): PULOU O ANDAR (morreu 12 vezes aqui (último: espectro)): vai para o próximo
+MAPA andar 96 (36x42) herói em 1359
+####################################
+####################################
+##############..........############
+##############..........############
+##############..........############
+##############..........#...???#####
+##############..........#....??#####
+############.#..........#..????#####
+########.....#..........#.?????#####
+##############..........#....??#####
+#####....#####..........#...???#####
+#####....#####..........#...???#####
+#####.>..###########################
+#####....#..#######.######??????####
+###########.......#.....##?....?####
+###########....#..#.....##.....?####
+####.....###.###..#.######.?????####
+####.....##....#.....#..############
+####.....##....#..#.....##.#########
+####.....###.###..#..#...#.#########
+###########....#..#..#..##.#########
+######...###.#######################
+########.##..#...#..#...##....######
+########.##.............##.<..######
+########.#...##.##..##.###....######
+########.##..#...#..#....#....######
+########.#...#...#..#...############
+#######..#.#####.############...####
+#############################.#.####
+#######.#..?...#...##########...####
+###.....#......###.##########.######
+###....##......###......############
+###....##......########.#.....######
+#########......########.#.....######
+#########......########.#.....######
+#######################.#.....######
+#########################.....######
+#########################..@..######
+#########################.....######
+#########################.....######
+####################################
+####################################
+JOGADOR andar=96 nome=19n nivel=38 vida=205 turnos=178 mortos=2 dado=708 tomado=658 mortes=12 itens=0 ouro=357 seg=10
+EVENTO andar 97 (19o): comeu ração
+EVENTO andar 97 (19o): MORREU (nível 38, perto de Anão Ancião, fazendo luta com Anão Ancião, CustomMob gás:ConfusionGas cloakRecharge CachedRationsDropped Log Haste chão:29)
+EVENTO andar 97 (19o): MORREU (nível 38, perto de Anão Ancião, fazendo luta com Anão Ancião, CustomMob gás:ConfusionGas cloakRecharge CachedRationsDropped Log Haste chão:29)
+EVENTO andar 97 (19o): MORREU (nível 38, perto de Anão Ancião, fazendo luta com Anão Ancião, CustomMob cloakRecharge CachedRationsDropped Log Haste chão:29)
+EVENTO andar 97 (19o): MORREU (nível 38, perto de Anão Ancião, fazendo luta com Anão Ancião, CustomMob cloakRecharge CachedRationsDropped Log Haste chão:29)
+EVENTO andar 97 (19o): MORREU (nível 38, perto de Anão Ancião, fazendo luta com Anão Ancião, CustomMob cloakRecharge CachedRationsDropped Log Haste chão:29)
+EVENTO andar 97 (19o): MORREU (nível 38, perto de Anão Ancião, fazendo luta com Anão Ancião, CustomMob cloakRecharge CachedRationsDropped Log Haste chão:29)
+EVENTO andar 97 (19o): MORREU (nível 38, perto de Anão Ancião, fazendo luta com Anão Ancião, CustomMob cloakRecharge CachedRationsDropped Log Haste chão:29)
+EVENTO andar 97 (19o): MORREU (nível 38, perto de Anão Ancião, fazendo luta com Anão Ancião, CustomMob cloakRecharge CachedRationsDropped Log Haste chão:29)
+EVENTO andar 97 (19o): MORREU (nível 38, perto de Anão Ancião, fazendo luta com Anão Ancião, CustomMob cloakRecharge CachedRationsDropped Log Haste chão:29)
+EVENTO andar 97 (19o): MORREU (nível 38, perto de Anão Ancião, fazendo luta com Anão Ancião, CustomMob cloakRecharge CachedRationsDropped Log Haste chão:29)
+EVENTO andar 97 (19o): MORREU (nível 38, perto de Anão Ancião, fazendo luta com Anão Ancião, CustomMob cloakRecharge CachedRationsDropped Log Haste chão:29)
+EVENTO andar 97 (19o): MORREU (nível 38, perto de Anão Ancião, fazendo luta com Anão Ancião, CustomMob cloakRecharge CachedRationsDropped Log Haste chão:29)
+EVENTO andar 97 (19o): PULOU O ANDAR (morreu 12 vezes aqui (último: Anão Ancião)): vai para o próximo
+MAPA andar 97 (33x50) herói em 322
+#################################
+#################################
+#########....?...################
+#########....?...################
+#########....?...#####.....######
+#########....?...#####.....######
+#########....?...#####.....######
+#########....?...#...#.....######
+######################.....######
+##############.....###...@.######
+##############.....###.....######
+#########???##.....##############
+##......#??..#.....###..???######
+##......#???##.<...###.????######
+##......######.....###.????######
+##......##############.????######
+############....######..???######
+#####........##....##############
+#####..#############......#######
+######.######......#...>..#######
+######.######...?..#......#######
+######.######......#......#######
+######.######......#......#######
+######.##########################
+#################.......#......##
+######..........#...#...#.#..#.##
+######.#.#..#.#.#.......#......##
+######..........#########......##
+######..........#.......#......##
+######.#.#..#.#.#.......#.#..#.##
+######..........#.......#......##
+######.#.#..#.#.#...#...#########
+######..........#.......#########
+######..........#..?....#########
+######.#.#..#.#.#.......#########
+######..........#################
+#################################
+####....###.#####################
+####....###........##############
+####....####....#..##############
+####....######.##..##############
+####....####....#..##############
+####....####....#..##############
+####....#####.###################
+############...#...##############
+############.......##############
+############...#...##############
+#################################
+#################################
+#################################
+JOGADOR andar=97 nome=19o nivel=38 vida=205 turnos=208 mortos=0 dado=142 tomado=628 mortes=12 itens=0 ouro=357 seg=8
+EVENTO andar 98 (19p): MORREU (nível 38, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul cloakRecharge CachedRationsDropped Log Haste chão:14)
+EVENTO andar 98 (19p): MORREU (nível 39, perto de Anão Blindado, fazendo luta com Anão Blindado, CustomMob cloakRecharge CachedRationsDropped Log Haste Recharging chão:14)
+EVENTO andar 98 (19p): MORREU (nível 39, perto de Anão Blindado, fazendo luta com Anão Blindado, CustomMob CustomMob cloakRecharge CachedRationsDropped Log Haste chão:14)
+EVENTO andar 98 (19p): MORREU (nível 39, perto de Anão Ancião, fazendo luta com Anão Ancião, CustomMob cloakRecharge CachedRationsDropped Log Haste chão:14)
+EVENTO andar 98 (19p): MORREU (nível 39, perto de Anão Ancião, fazendo luta com Anão Ancião, CustomMob cloakRecharge CachedRationsDropped Log Haste chão:14)
+EVENTO andar 98 (19p): MORREU (nível 39, perto de Anão Ancião, fazendo luta com Anão Ancião, CustomMob cloakRecharge CachedRationsDropped Log Haste chão:14)
+EVENTO andar 98 (19p): MORREU (nível 39, perto de Anão Ancião, fazendo luta com Anão Ancião, CustomMob cloakRecharge CachedRationsDropped Log Haste chão:14)
+EVENTO andar 98 (19p): MORREU (nível 39, perto de Anão Ancião, fazendo luta com Anão Ancião, CustomMob cloakRecharge CachedRationsDropped Log Haste chão:14)
+EVENTO andar 98 (19p): MORREU (nível 39, perto de Anão Ancião, fazendo luta com Anão Ancião, Ghoul Ghoul CustomMob cloakRecharge CachedRationsDropped Log Haste chão:14)
+EVENTO andar 98 (19p): MORREU (nível 39, perto de Anão Ancião, fazendo luta com Anão Ancião, Ghoul Ghoul CustomMob cloakRecharge CachedRationsDropped Log Haste chão:14)
+EVENTO andar 98 (19p): MORREU (nível 39, perto de Anão Ancião, fazendo luta com Anão Ancião, Ghoul Ghoul CustomMob cloakRecharge CachedRationsDropped Log Haste chão:14)
+EVENTO andar 98 (19p): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 98 (19p): mochila (14/41): WandOfPrismaticLight WandOfFrost Void RingOfArcana HornOfPlenty ElixirOfMight Ankh Ankh Ankh Ankh Fragments Bomb Waterskin VelvetPouch(3) fome=450
+EVENTO andar 98 (19p): comeu ração
+EVENTO andar 98 (19p): MORREU (nível 39, perto de Anão Ancião, fazendo luta com Anão Ancião, Ghoul Ghoul CustomMob cloakRecharge CachedRationsDropped Log Haste ArtifactRecharge chão:14)
+EVENTO andar 98 (19p): PULOU O ANDAR (morreu 12 vezes aqui (último: Anão Ancião)): vai para o próximo
+MAPA andar 98 (39x48) herói em 277
+#######################################
+#######################################
+##############.......##################
+##############.......##################
+##############.......##################
+###..#..#...##...?...##################
+###..#..#...##.......##################
+###.@...#....#.......##################
+###..#......##.......##################
+####.####.#############################
+###.....#....#......###################
+###.....#...####.#?####################
+####.######.####........??#############
+#####################.#.??#############
+###....#???..########....?#############
+###....#????.#########??.##############
+###.#..#???..#......##...##############
+###....####.##.?....##.################
+###....#....##.....?#?......###########
+########.#####..?<..#.#...#.###########
+########.#####......#.......###########
+########.#####......#...#...###########
+########.#####......#...........?..####
+#####################.#...#.?......####
+#####....####???????#.........>....####
+#####....####???????#########......####
+#####....####???????#...#####......####
+#####....####.......#.#######......####
+######?.###############################
+#####################.####....#########
+##############....#.....##.############
+##############....#.....##.############
+################.##......#.############
+##############....####.################
+##############....#..#...#...##########
+###############.###.....##??.#.......##
+##############.......#..######.#...#.##
+##############....#..#..######.......##
+#######################..#.###?......##
+##########################.###.#...#.##
+#####################...?#.###.......##
+####################.....##############
+####################.....##############
+####################.?...##############
+####################.....##############
+####################?....##############
+#######################################
+#######################################
+JOGADOR andar=98 nome=19p nivel=39 vida=210 turnos=267 mortos=3 dado=621 tomado=652 mortes=12 itens=0 ouro=357 seg=10
+EVENTO andar 99 (19q): MORREU (nível 39, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul cloakRecharge CachedRationsDropped Log Haste chão:1)
+EVENTO andar 99 (19q): MORREU (nível 39, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul cloakRecharge CachedRationsDropped Log Haste Burning chão:1)
+EVENTO andar 99 (19q): MORREU (nível 39, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul cloakRecharge CachedRationsDropped Log Haste chão:1)
+EVENTO andar 99 (19q): MORREU (nível 39, perto de monge anão, fazendo luta com monge anão, Monk cloakRecharge CachedRationsDropped Log Haste chão:14)
+EVENTO andar 99 (19q): MORREU (nível 39, perto de monge anão, fazendo luta com monge anão, Monk cloakRecharge CachedRationsDropped Log Haste Burning chão:14)
+EVENTO andar 99 (19q): MORREU (nível 39, perto de monge anão, fazendo luta com monge anão, Monk cloakRecharge CachedRationsDropped Log Haste chão:14)
+EVENTO andar 99 (19q): MORREU (nível 39, perto de monge anão, fazendo luta com monge anão, Monk cloakRecharge CachedRationsDropped Log Haste chão:14)
+EVENTO andar 99 (19q): MORREU (nível 39, perto de monge anão, fazendo luta com monge anão, Monk cloakRecharge CachedRationsDropped Log Haste chão:14)
+EVENTO andar 99 (19q): MORREU (nível 39, perto de monge anão, fazendo luta com monge anão, Monk gás:Fire cloakRecharge CachedRationsDropped Log Haste Burning chão:14)
+EVENTO andar 99 (19q): MORREU (nível 39, perto de Anão Ancião, fazendo luta com Anão Ancião, CustomMob cloakRecharge CachedRationsDropped Log Haste Chill chão:14)
+EVENTO andar 99 (19q): MORREU (nível 39, perto de Anão Ancião, fazendo luta com Anão Ancião, CustomMob cloakRecharge CachedRationsDropped Log Haste chão:14)
+EVENTO andar 99 (19q): MORREU (nível 39, perto de Anão Ancião, fazendo luta com Anão Ancião, CustomMob cloakRecharge CachedRationsDropped Log Haste chão:14)
+EVENTO andar 99 (19q): PULOU O ANDAR (morreu 12 vezes aqui (último: Anão Ancião)): vai para o próximo
+MAPA andar 99 (39x37) herói em 823
+#######################################
+#######################################
+##################.....################
+##################.....################
+##################.....################
+##################.....#....###########
+##################.....#....###########
+#########.....##########....###########
+#########.....#........#....###########
+#########.....#........#....###########
+#######....>..#........#.##############
+#######.#.....#........#......#########
+#########.....###############.#########
+##...............####.#######.#########
+##.#.#..#.#..#.#.####.#######.#########
+##...............###...######.#########
+##...............###.#.######.#########
+##...............###...################
+##.#.#..#.#..#.#.####.#######......####
+##...............####.#######......####
+##...............####.#######..#...####
+##.#@#..#.#..#.#.####..######......####
+##...............#####.######......####
+##...............#####.################
+##...............#####.##....#....#####
+##.#.#..#.#..#.#.########....#.########
+##...............#......#....#.########
+#####.......######......#....##########
+#####.......#....#......##...##########
+#####.#...#.#....#..<...###############
+#####.......#.#..#......###############
+#####...#...#....######################
+#####.......#....######################
+#####.#...#.###########################
+#####.......###########################
+#######################################
+#######################################
+JOGADOR andar=99 nome=19q nivel=39 vida=210 turnos=153 mortos=3 dado=485 tomado=634 mortes=12 itens=0 ouro=357 seg=6
+EVENTO andar 100 (19r): MORREU (nível 39, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Ghoul CustomMob Mimic Ghoul CustomMob cloakRecharge CachedRationsDropped Log Haste Chill chão:1)
+EVENTO andar 100 (19r): MORREU (nível 39, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Ghoul CustomMob Mimic Ghoul CustomMob cloakRecharge CachedRationsDropped Log Haste Chill chão:1)
+EVENTO andar 100 (19r): MORREU (nível 39, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Ghoul CustomMob Mimic Ghoul CustomMob cloakRecharge CachedRationsDropped Log Haste chão:1)
+EVENTO andar 100 (19r): MORREU (nível 39, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Ghoul CustomMob Mimic Ghoul CustomMob cloakRecharge CachedRationsDropped Log Haste Chill chão:1)
+EVENTO andar 100 (19r): MORREU (nível 39, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Ghoul CustomMob Mimic Ghoul CustomMob cloakRecharge CachedRationsDropped Log Haste Chill chão:1)
+EVENTO andar 100 (19r): MORREU (nível 39, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Ghoul CustomMob Mimic Ghoul CustomMob cloakRecharge CachedRationsDropped Log Haste Chill chão:1)
+EVENTO andar 100 (19r): MORREU (nível 39, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Ghoul cloakRecharge CachedRationsDropped Log Haste Chill chão:1)
+EVENTO andar 100 (19r): MORREU (nível 39, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Ghoul Ghoul cloakRecharge CachedRationsDropped Log Haste chão:1)
+EVENTO andar 100 (19r): MORREU (nível 39, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Ghoul Ghoul cloakRecharge CachedRationsDropped Log Haste Chill chão:1)
+EVENTO andar 100 (19r): MORREU (nível 39, perto de ghoul anão, fazendo luta com Monge Gélido, Ghoul Ghoul cloakRecharge CachedRationsDropped Log Haste chão:1)
+EVENTO andar 100 (19r): MORREU (nível 39, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul Ghoul cloakRecharge CachedRationsDropped Log Haste chão:1)
+EVENTO andar 100 (19r): MORREU (nível 39, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul Ghoul CustomMob cloakRecharge CachedRationsDropped Log Haste chão:1)
+EVENTO andar 100 (19r): PULOU O ANDAR (morreu 12 vezes aqui (último: ghoul anão)): vai para o próximo
+MAPA andar 100 (32x32) herói em 490
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+##########.#####################
+########....########......######
+########..................######
+########....########......######
+###########.#########.#.########
+###########.#########.#.########
+########......####......########
+########......####......########
+########..@...####......########
+########......####......########
+########......#######.#.########
+########.############.#.########
+########.##########.......######
+#####......########...Z...######
+#####.....................######
+#####......########<......######
+###################.......######
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+JOGADOR andar=100 nome=19r nivel=39 vida=210 turnos=131 mortos=1 dado=542 tomado=674 mortes=12 itens=0 ouro=522 seg=7
+JOGADOR resultado=concluida (fim do trecho)
+JOGADOR andar=101 nome=19s nivel=39 vida=210 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=522 seg=0
+JOGADOR fim (fim do trecho) ROGUE andar=101 nivel=39 mortes=247 primeira_morte_andar=73 faltou_comida=3 missoes=5/8 gastou=5550 vendeu=820 runa=0 desmontou=7 forjou=1 poderes={} alquimia={} sem_tempo={luta com aranha da caverna=53; pegar item=5; luta com Multielemental=2; explorar=1; luta com Tarântula=50; luta com Monge Gélido=8; luta com ghoul anão=2; fugir do gás/fogo=19; luta com Matriarca das Teias=4; luta com Anão Ancião=1; luta com anão bruxo=57; luta com Guarda de Pukhraj=51; pisar no capim (sementes)=1; descer=100; luta com Morcego Vampiro=1; luta com monge anão=51; luta com DM-200=1; luta com Anão Blindado=5; luta com Garimpeiro=1} portas=18 sementes=2 erros_do_robo=0 minutos=5 build=- | armadura de couro de super crescimento +13
+AVISO erros registrados no teste: 0
+FIM

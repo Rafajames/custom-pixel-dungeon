@@ -1,0 +1,1454 @@
+JOGADOR inicio DUELIST limite 90 min, runa: não tem
+EVENTO andar 0 (null): subclasse CHAMPION
+EVENTO andar 0 (null): começa no andar 71 no nível 30
+EVENTO andar 71 (14o): foi ao povoado Carn Dubh
+JOGADOR andar=71 nome=14o nivel=30 vida=165 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=0
+EVENTO andar 0 (CarnDubh): aceitou missão de Brother Fergus (Você tem 0 de 1.)
+EVENTO andar 0 (CarnDubh): aceitou missão de Morag, the Gravedigger (Inimigos derrotados: 0 de 25.)
+EVENTO andar 0 (CarnDubh): voltou do povoado
+JOGADOR andar=0 nome=CarnDubh nivel=30 vida=165 turnos=33 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=0
+EVENTO andar 71 (14o): voltou para um andar já visitado
+EVENTO andar 71 (14o): foi ao povoado Caer Rhew
+JOGADOR andar=71 nome=14o nivel=30 vida=165 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=0
+EVENTO andar 0 (CaerRhew): aceitou missão de Eithne, the Smith (Você tem 0 de 15.)
+EVENTO andar 0 (CaerRhew): aceitou missão de Saoirse, the Healer (Você tem 0 de 3.)
+EVENTO andar 0 (CaerRhew): aceitou missão de Lorcan, the Hunter (Inimigos derrotados: 0 de 40.)
+EVENTO andar 0 (CaerRhew): voltou do povoado
+JOGADOR andar=0 nome=CaerRhew nivel=30 vida=165 turnos=66 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=0
+EVENTO andar 71 (14o): voltou para um andar já visitado
+EVENTO andar 71 (14o): bebeu Poção de Cura com 41/165 contra Quebra-Rochas
+EVENTO andar 71 (14o): bebeu Poção de Cura com 53/165 contra piranha gigante
+EVENTO andar 71 (14o): bebeu Poção de Cura com 31/165 contra piranha gigante
+EVENTO andar 71 (14o): bebeu Invisibilidade para fugir de piranha gigante
+EVENTO andar 71 (14o): MORREU (nível 30, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Piranha Log ComboStrikeTracker Healing chão:29)
+EVENTO andar 71 (14o): MORREU (nível 30, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Piranha Log ComboStrikeTracker Healing chão:29)
+EVENTO andar 71 (14o): MORREU (nível 30, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Piranha Log Healing chão:29)
+EVENTO andar 71 (14o): comeu ração
+EVENTO andar 71 (14o): MORREU (nível 30, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Piranha Log ComboStrikeTracker PhysicalEmpower chão:29)
+EVENTO andar 71 (14o): MORREU (nível 30, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Piranha Log ComboStrikeTracker chão:29)
+EVENTO andar 71 (14o): MORREU (nível 30, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Piranha Log ComboStrikeTracker chão:29)
+EVENTO andar 71 (14o): MORREU (nível 30, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Piranha Log ComboStrikeTracker chão:29)
+EVENTO andar 71 (14o): MORREU (nível 30, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Log ComboStrikeTracker chão:29)
+EVENTO andar 71 (14o): MORREU (nível 30, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Log ComboStrikeTracker chão:29)
+EVENTO andar 71 (14o): MORREU (nível 30, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Log ComboStrikeTracker chão:29)
+EVENTO andar 71 (14o): MORREU (nível 30, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Log ComboStrikeTracker chão:29)
+EVENTO andar 71 (14o): MORREU (nível 30, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Log ComboStrikeTracker chão:29)
+EVENTO andar 71 (14o): PULOU O ANDAR (morreu 12 vezes aqui (último: piranha gigante)): vai para o próximo
+MAPA andar 71 (64x42) herói em 2092
+################################################################
+################################################################
+##########################################......################
+##########################################??.....###############
+##########################################.......###############
+##########################################..??...###############
+##########################################..??...###############
+##########################################..??...#?.?.??...?####
+####################?????#################..??...#.....?..?..###
+##############....##?????##################.??..##...........###
+#############.....?#?????######........###########......??...###
+#############??.???#?...?#...##........###########?.??.......###
+#############??.??.#..#.?#.#.##....?...##..??...##.........?.###
+#############.?....#?.........#........#...??....#...........###
+##############....######################.........#..?.......?###
+###########################...??...#...#...??...?#..?........###
+##############....########.........#???#...??.?.?##.........####
+##############.<..########....??...#???#...????..###############
+##############....#......#...????.?#???#..????........#.......##
+##############....#.?????#...????.?#???#?.????......>.#.......##
+##############....#??????#...???...#???#?.............#.......##
+###..........#...##??????#.........#####..............#.......##
+##...........######??????#...??....#...#..............##########
+##...........#....#########..??...##...#........################
+##...........#....##################...##############.##########
+##...........#....##############.##################...##########
+##...........#....##############.##################.############
+##...........#....##############.......####......##.############
+###.........##....##############..####....#......#..############
+#################################.##############################
+#################################.#########......###############
+#################################......####......###############
+#################################.####....#.@....###############
+###############################??..########......###############
+###############################???.#..#...#......###############
+###############################???.#..#...######################
+###############################???.#..#...######################
+###############################????#############################
+###############################????#..#...######################
+###############################????#..#...######################
+################################################################
+################################################################
+JOGADOR andar=71 nome=14o nivel=30 vida=165 turnos=232 mortos=4 dado=689 tomado=925 mortes=12 itens=2 ouro=0 seg=7
+EVENTO andar 72 (14p): foi ao povoado Carn Dubh
+JOGADOR andar=72 nome=14p nivel=30 vida=165 turnos=1 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=0
+EVENTO andar 0 (CarnDubh): CUMPRIU missão de Brother Fergus
+EVENTO andar 0 (CarnDubh): colocou anel do poder
+EVENTO andar 0 (CarnDubh): voltou do povoado
+JOGADOR andar=0 nome=CarnDubh nivel=30 vida=171 turnos=156 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=2
+EVENTO andar 72 (14p): voltou para um andar já visitado
+EVENTO andar 72 (14p): MORREU (nível 30, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute CustomMob Bat Log Might ComboStrikeTracker chão:1)
+EVENTO andar 72 (14p): desviou de um golpe marcado pela primeira vez
+EVENTO andar 72 (14p): MORREU (nível 30, perto de Dragão Vermelho, fazendo luta com Dragão Vermelho, RedDragon Log Might ComboStrikeTracker chão:29)
+EVENTO andar 72 (14p): MORREU (nível 30, perto de Dragão Vermelho, fazendo luta com Dragão Vermelho, RedDragon gás:Fire Log Might ComboStrikeTracker Burning chão:20)
+EVENTO andar 72 (14p): MORREU (nível 30, perto de Dragão Vermelho, fazendo luta com Dragão Vermelho, RedDragon gás:Fire Log Might ComboStrikeTracker Burning chão:20)
+EVENTO andar 72 (14p): MORREU (nível 30, perto de Dragão Vermelho, fazendo desviar do golpe, RedDragon Log Might ComboStrikeTracker Burning chão:20)
+EVENTO andar 72 (14p): comeu ração
+EVENTO andar 72 (14p): MORREU (nível 30, perto de Dragão Vermelho, fazendo luta com Dragão Vermelho, RedDragon Log Might ComboStrikeTracker Burning chão:20)
+EVENTO andar 72 (14p): MORREU (nível 30, perto de Dragão Vermelho, fazendo luta com Dragão Vermelho, RedDragon Log Might ComboStrikeTracker Burning chão:20)
+EVENTO andar 72 (14p): MORREU (nível 30, perto de Dragão Vermelho, fazendo luta com Dragão Vermelho, RedDragon gás:Fire Log Might ComboStrikeTracker Burning chão:20)
+EVENTO andar 72 (14p): MORREU (nível 30, perto de Dragão Vermelho, fazendo luta com Dragão Vermelho, RedDragon gás:Fire Log Might ComboStrikeTracker Burning chão:20)
+EVENTO andar 72 (14p): MORREU (nível 30, perto de Dragão Vermelho, fazendo luta com Dragão Vermelho, RedDragon Log Might ComboStrikeTracker Burning chão:20)
+EVENTO andar 72 (14p): MORREU (nível 30, perto de Dragão Vermelho, fazendo luta com Dragão Vermelho, RedDragon Log Might ComboStrikeTracker Burning chão:20)
+JOGADOR andar=72 nome=14p nivel=30 vida=171 turnos=217 mortos=6 dado=900 tomado=501 mortes=11 itens=1 ouro=0 seg=5
+EVENTO andar 73 (14q): MORREU (nível 30, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute Bat Log Might ComboStrikeTracker chão:1)
+EVENTO andar 73 (14q): MORREU (nível 30, perto de Homem-Morcego, fazendo luta com Morcego Vampiro, CustomMob Log Might ComboStrikeTracker chão:1)
+EVENTO andar 73 (14q): ABRIU porta trancada
+EVENTO andar 73 (14q): comeu ração
+EVENTO andar 73 (14q): desmontou itens: +4 fragmentos (tem 4)
+EVENTO andar 73 (14q): usou poção da pressa contra Gnoll Bruto
+EVENTO andar 73 (14q): MORREU (nível 31, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute Log Might Haste ComboStrikeTracker chão:1)
+EVENTO andar 73 (14q): MORREU (nível 31, perto de Gnoll Bruto, fazendo luta com Gnoll Bruto, Brute Log Might Haste ComboStrikeTracker chão:1)
+EVENTO andar 73 (14q): MORREU (nível 31, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm Log Might ComboStrikeTracker ParalysisResist chão:20)
+EVENTO andar 73 (14q): ABRIU porta trancada
+EVENTO andar 73 (14q): comeu ração
+EVENTO andar 73 (14q): ABRIU porta trancada
+EVENTO andar 73 (14q): bebeu Poção de Cura com 39/176 contra gnoll xamã
+JOGADOR andar=73 nome=14q nivel=31 vida=176 turnos=686 mortos=20 dado=1982 tomado=296 mortes=5 itens=8 ouro=522 seg=15
+EVENTO andar 74 (14r): foi ao povoado Carn Dubh
+JOGADOR andar=74 nome=14r nivel=31 vida=176 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=522 seg=0
+EVENTO andar 0 (CarnDubh): CUMPRIU missão de Morag, the Gravedigger
+EVENTO andar 0 (CarnDubh): melhorou florete para +11
+EVENTO andar 0 (CarnDubh): voltou do povoado
+JOGADOR andar=0 nome=CarnDubh nivel=31 vida=176 turnos=18 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=522 seg=0
+EVENTO andar 74 (14r): voltou para um andar já visitado
+EVENTO andar 74 (14r): jogou poção gélida em Tarântula
+EVENTO andar 74 (14r): comeu salgado
+EVENTO andar 74 (14r): MORREU (nível 31, perto de Tarântula, fazendo luta com Tarântula, CustomMob Log Might ComboStrikeTracker chão:2)
+EVENTO andar 74 (14r): bebeu Poção de Cura com 15/176 contra Morcego Vampiro
+EVENTO andar 74 (14r): bebeu poção da força
+EVENTO andar 74 (14r): bebeu Poção de Cura com 51/176 contra aranha da caverna
+EVENTO andar 74 (14r): jogou poção da chama líquida em Matriarca das Teias
+JOGADOR andar=74 nome=14r nivel=31 vida=176 turnos=314 mortos=11 dado=1420 tomado=441 mortes=1 itens=7 ouro=777 seg=7
+EVENTO andar 75 (14s): foi ao povoado Caer Rhew
+JOGADOR andar=75 nome=14s nivel=31 vida=176 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=777 seg=0
+EVENTO andar 0 (CaerRhew): comeu ração de suprimento
+EVENTO andar 0 (CaerRhew): CUMPRIU missão de Lorcan, the Hunter
+EVENTO andar 0 (CaerRhew): voltou do povoado
+JOGADOR andar=0 nome=CaerRhew nivel=31 vida=176 turnos=132 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=777 seg=1
+EVENTO andar 75 (14s): voltou para um andar já visitado
+EVENTO andar 75 (14s): comprou ração por 450
+EVENTO andar 75 (14s): MORREU (nível 32, perto de Tarântula, fazendo luta com Tarântula, CustomMob Log Might ComboStrikeTracker chão:2)
+EVENTO andar 75 (14s): MORREU (nível 32, perto de aranha da caverna, fazendo luta com aranha da caverna, Spinner Log Might Light ComboStrikeTracker chão:6)
+EVENTO andar 75 (14s): comeu ração
+EVENTO andar 75 (14s): MORREU (nível 32, perto de Vampiro, fazendo luta com Vampiro, CustomMob Log Might Light ComboStrikeTracker chão:2)
+EVENTO andar 75 (14s): MORREU (nível 32, perto de Tarântula, fazendo luta com Tarântula, CustomMob Log Might ComboStrikeTracker chão:2)
+EVENTO andar 75 (14s): jogou poção gélida em Tarântula
+EVENTO andar 75 (14s): MORREU (nível 32, perto de aranha da caverna, fazendo luta com aranha da caverna, Spinner Log Might Light ComboStrikeTracker chão:2)
+EVENTO andar 75 (14s): MORREU (nível 32, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm Log Might ComboStrikeTracker chão:29)
+EVENTO andar 75 (14s): MORREU (nível 32, perto de Garimpeiro, fazendo luta com Garimpeiro, CustomMob Log Might Light ComboStrikeTracker chão:6)
+EVENTO andar 75 (14s): MORREU (nível 32, perto de Tarântula, fazendo luta com Tarântula, CustomMob Spinner Log Might ComboStrikeTracker chão:2)
+EVENTO andar 75 (14s): MORREU (nível 32, perto de Tarântula, fazendo luta com Tarântula, CustomMob Log Might ComboStrikeTracker chão:2)
+EVENTO andar 75 (14s): ABRIU porta trancada
+EVENTO andar 75 (14s): MORREU (nível 32, perto de Tarântula, fazendo luta com Tarântula, CustomMob Log Might ComboStrikeTracker chão:6)
+EVENTO andar 75 (14s): comeu carne misteriosa
+EVENTO andar 75 (14s): ABRIU porta trancada
+EVENTO andar 75 (14s): MORREU (nível 32, perto de aranha da caverna, fazendo esperar, Log Might Light ComboStrikeTracker Roots PatientStrikeTracker chão:29)
+EVENTO andar 75 (14s): comeu carne misteriosa
+EVENTO andar 75 (14s): MORREU (nível 32, perto de ninguém, fazendo pegar item, Log Might ComboStrikeTracker Roots chão:1)
+EVENTO andar 75 (14s): PULOU O ANDAR (morreu 12 vezes aqui (último: algo que não via)): vai para o próximo
+MAPA andar 75 (35x43) herói em 659
+###################################
+###################################
+#############..........##...?..####
+############............#...?..####
+############............#...?..####
+########................#...?..####
+#######.................#...?..####
+#######.>...............#...?..####
+#######.................#...?..####
+#######.................###########
+#############...........#.....#####
+####???.#####.......######.....####
+####???.????#.......#####..???..###
+####???.???.#.......#####..???..###
+####???.?...##......#####..???..###
+####???.?.#.##############.....####
+####???.....###############...#####
+####???.#.#########################
+##?????...?......############@#####
+##???????.?...??..##########.######
+##???????.?.????..##########.######
+##???????.?..??...########...######
+##??????..?..??..####...##.########
+####################.....#.########
+########....########.....##########
+#######.....########.....##########
+#######.....#......#..<..##########
+#######.....###.#.###...###########
+########....###...#################
+#################.......#.......###
+####################.???#.......###
+####################.???#.......###
+####################.???#.......###
+####################.???#.......###
+###################################
+################.....##############
+################.....##############
+################.....##############
+################.....##############
+################.....##############
+################....###############
+###################################
+###################################
+JOGADOR andar=75 nome=14s nivel=32 vida=181 turnos=666 mortos=23 dado=3093 tomado=649 mortes=12 itens=7 ouro=327 seg=15
+EVENTO andar 76 (14t): MORREU (nível 32, perto de Vampiro, fazendo luta com Vampiro, CustomMob CustomMob Log Might ComboStrikeTracker chão:6)
+EVENTO andar 76 (14t): MORREU (nível 32, perto de Tarântula, fazendo luta com Tarântula, CustomMob Log Might ComboStrikeTracker chão:6)
+EVENTO andar 76 (14t): MORREU (nível 32, perto de aranha da caverna, fazendo luta com aranha da caverna, Spinner Log Might Roots ComboStrikeTracker chão:29)
+EVENTO andar 76 (14t): comeu ração
+EVENTO andar 76 (14t): MORREU (nível 32, perto de gnoll xamã, fazendo esperar, PurpleShaman Log Might PatientStrikeTracker Hex chão:1)
+EVENTO andar 76 (14t): MORREU (nível 32, perto de gnoll xamã, fazendo esperar, PurpleShaman Log Might PatientStrikeTracker Hex chão:1)
+EVENTO andar 76 (14t): MORREU (nível 32, perto de gnoll xamã, fazendo esperar, PurpleShaman Log Might PatientStrikeTracker Hex chão:1)
+EVENTO andar 76 (14t): MORREU (nível 32, perto de gnoll xamã, fazendo esperar, PurpleShaman Log Might PatientStrikeTracker Hex chão:1)
+EVENTO andar 76 (14t): MORREU (nível 32, perto de gnoll xamã, fazendo esperar, PurpleShaman Log Might PatientStrikeTracker Hex chão:1)
+EVENTO andar 76 (14t): MORREU (nível 32, perto de gnoll xamã, fazendo esperar, PurpleShaman Log Might PatientStrikeTracker Hex chão:1)
+EVENTO andar 76 (14t): MORREU (nível 32, perto de gnoll xamã, fazendo esperar, PurpleShaman Log Might PatientStrikeTracker Hex chão:1)
+EVENTO andar 76 (14t): MORREU (nível 32, perto de gnoll xamã, fazendo esperar, CustomMob PurpleShaman Log Might PatientStrikeTracker Hex chão:1)
+EVENTO andar 76 (14t): MORREU (nível 32, perto de gnoll xamã, fazendo esperar, PurpleShaman Log Might PatientStrikeTracker Hex chão:1)
+EVENTO andar 76 (14t): PULOU O ANDAR (morreu 12 vezes aqui (último: gnoll xamã)): vai para o próximo
+MAPA andar 76 (38x39) herói em 219
+######################################
+######################################
+#########################....#########
+####################...#......########
+#################....###...<..#....###
+#################.#######....@#.....##
+#################.#########.###...?.##
+#################.#########.###.....##
+#################.#########.###....###
+#################.#######...##########
+#########################.#.##########
+###############....#####....##########
+##############......####.#############
+##############..??..###...?..#########
+#############..????.......?...########
+########....#..????.......?...########
+########...##..????.......?...########
+########...##..????.......?...########
+########...##...??...######...########
+########...##........#######.#########
+########.####.#....#.#################
+######################################
+######......#.#####......#############
+#####.>.....#.####......??############
+#####.......######....????############
+######......######...???..############
+##################.?.?....############
+###########.######??......############
+###########.#######......#############
+###########.##########################
+##........#.##########################
+##........#.##########################
+##........#.##########################
+##...#....#.##########################
+##........############################
+##........############################
+##........############################
+######################################
+######################################
+JOGADOR andar=76 nome=14t nivel=32 vida=181 turnos=297 mortos=6 dado=862 tomado=559 mortes=12 itens=1 ouro=327 seg=9
+EVENTO andar 77 (14u): MORREU (nível 32, perto de Matriarca das Teias, fazendo luta com Matriarca das Teias, WebMatriarch Log Might Hex ComboStrikeTracker chão:6)
+EVENTO andar 77 (14u): MORREU (nível 32, perto de Vampiro, fazendo luta com Vampiro, CustomMob Log Might ComboStrikeTracker chão:6)
+EVENTO andar 77 (14u): ABRIU porta trancada
+EVENTO andar 77 (14u): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 77 (14u): mochila (14/41): ScaleArmor WandOfPrismaticLight WandOfTransfusion PotionOfLevitation ScrollOfRage ScrollOfRemoveCurse Ankh Ankh Ankh Ankh Fragments Bomb Waterskin VelvetPouch(1) fome=450
+EVENTO andar 77 (14u): comeu ração
+EVENTO andar 77 (14u): MORREU (nível 33, perto de ninguém, fazendo luta com aranha da caverna, Log Might ComboStrikeTracker chão:19)
+EVENTO andar 77 (14u): MORREU (nível 33, perto de ninguém, fazendo luta com aranha da caverna, Log Might ComboStrikeTracker chão:20)
+EVENTO andar 77 (14u): MORREU (nível 33, perto de Tarântula, fazendo luta com Tarântula, CustomMob Log Might ComboStrikeTracker chão:6)
+EVENTO andar 77 (14u): comeu ração
+EVENTO andar 77 (14u): MORREU (nível 33, perto de ninguém, fazendo pegar item, Sentry Log Might PhysicalEmpower chão:14)
+EVENTO andar 77 (14u): MORREU (nível 33, perto de ninguém, fazendo explorar, Log Might PhysicalEmpower chão:14)
+EVENTO andar 77 (14u): MORREU (nível 33, perto de gnoll xamã, fazendo esperar, RedShaman Log Might Roots ComboStrikeTracker PatientStrikeTracker chão:29)
+JOGADOR andar=77 nome=14u nivel=33 vida=186 turnos=559 mortos=11 dado=1430 tomado=446 mortes=8 itens=5 ouro=1039 seg=11
+EVENTO andar 78 (15): usou poção da pressa contra DM-300
+EVENTO andar 78 (15): MORREU (nível 33, perto de DM-300, fazendo luta com DM-300, DM300 gás:ToxicGas Log Might LockedFloor Haste ComboStrikeTracker chão:1)
+EVENTO andar 78 (15): MORREU (nível 33, perto de DM-300, fazendo luta com DM-300, DM300 gás:ToxicGas Log Might LockedFloor Haste ComboStrikeTracker chão:1)
+EVENTO andar 78 (15): MORREU (nível 33, perto de DM-300, fazendo luta com DM-300, DM300 Log Might LockedFloor ComboStrikeTracker chão:1)
+EVENTO andar 78 (15): MORREU (nível 33, perto de DM-300, fazendo luta com DM-300, DM300 gás:ToxicGas Log Might LockedFloor ComboStrikeTracker chão:29)
+EVENTO andar 78 (15): MORREU (nível 33, perto de torre de energia, fazendo derrubar a torre do DM-300, Pylon Log Might LockedFloor chão:14)
+JOGADOR andar=78 nome=15 nivel=33 vida=186 turnos=305 mortos=3 dado=907 tomado=262 mortes=5 itens=3 ouro=1039 seg=6
+EVENTO andar 79 (16): comeu salgado
+EVENTO andar 79 (16): foi ao povoado Camulodun
+JOGADOR andar=79 nome=16 nivel=33 vida=186 turnos=2 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1039 seg=0
+EVENTO andar 0 (Camulodun): aceitou missão de Captain Cathal (Inimigos derrotados: 0 de 50.)
+EVENTO andar 0 (Camulodun): aceitou missão de Lady Fionnuala (Você tem 1039 de ouro.)
+EVENTO andar 0 (Camulodun): bebeu poção da força
+EVENTO andar 0 (Camulodun): comprou ração por 150
+EVENTO andar 0 (Camulodun): comprou ração por 150
+EVENTO andar 0 (Camulodun): aceitou missão de Orla, the Librarian (Você tem 3 de 3.)
+EVENTO andar 0 (Camulodun): melhorou armadura de couro para +11
+EVENTO andar 0 (Camulodun): voltou do povoado
+JOGADOR andar=0 nome=Camulodun nivel=33 vida=186 turnos=81 mortos=0 dado=0 tomado=0 mortes=0 itens=1 ouro=139 seg=0
+EVENTO andar 79 (16): voltou para um andar já visitado
+EVENTO andar 79 (16): MORREU (nível 33, perto de anão bruxo, fazendo luta com anão bruxo, Warlock Log Might ComboStrikeTracker chão:14)
+EVENTO andar 79 (16): MORREU (nível 33, perto de elemental de fogo, fazendo luta com ghoul anão, FireElemental Ghoul Log Might ComboStrikeTracker chão:1)
+EVENTO andar 79 (16): MORREU (nível 33, perto de elemental de fogo, fazendo luta com elemental de fogo, FireElemental Ghoul Log Might ComboStrikeTracker Burning chão:1)
+EVENTO andar 79 (16): MORREU (nível 33, perto de elemental de fogo, fazendo luta com ghoul anão, FireElemental Ghoul Log Might ComboStrikeTracker Burning chão:1)
+EVENTO andar 79 (16): MORREU (nível 33, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul FireElemental Ghoul Ghoul Log Might ComboStrikeTracker chão:1)
+EVENTO andar 79 (16): MORREU (nível 33, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul FireElemental Ghoul Ghoul Log Might ComboStrikeTracker Burning chão:1)
+EVENTO andar 79 (16): MORREU (nível 33, perto de elemental de fogo, fazendo luta com ghoul anão, FireElemental Ghoul Ghoul Log Might ComboStrikeTracker Burning chão:1)
+EVENTO andar 79 (16): MORREU (nível 33, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul Ghoul Log Might ComboStrikeTracker chão:1)
+EVENTO andar 79 (16): melhorou florete para +12
+EVENTO andar 79 (16): jogou poção da chama líquida em ghoul anão
+EVENTO andar 79 (16): MORREU (nível 33, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul gás:ToxicGas gás:GasVent Log Might ComboStrikeTracker chão:1)
+EVENTO andar 79 (16): ABRIU porta trancada
+EVENTO andar 79 (16): comeu ração
+EVENTO andar 79 (16): MORREU (nível 33, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Log Might ComboStrikeTracker Chill chão:20)
+EVENTO andar 79 (16): MORREU (nível 33, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Log Might Chill chão:20)
+EVENTO andar 79 (16): MORREU (nível 33, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Log Might ComboStrikeTracker Chill chão:20)
+EVENTO andar 79 (16): PULOU O ANDAR (morreu 12 vezes aqui (último: Monge Gélido)): vai para o próximo
+MAPA andar 79 (48x42) herói em 993
+################################################
+################################################
+################################################
+###..#.....#####################################
+###..#..#..#####################################
+###..#..#..#####################################
+###..####.######################################
+###........#####################################
+###..#......#.####????##########################
+#############.####????##########################
+#############.####????##########################
+########....#.####????#################.......##
+########....#.####????#################.......##
+########....#.........#################.......##
+########....###########################.......##
+########....######.......?......#######.......##
+########...#######.#...#..#...#.#######.......##
+######.....#######..............#######.......##
+######.>...#######...#......#...################
+######.....#######..............#####.....######
+######.....#######.#...#..#...#..@..#.....######
+######..?..#######..............#####.....######
+######.....#######.#...#..#...#.##.##.<...######
+######.....#.###.#..............#...#.....######
+############.....#...#......#...#...#.....######
+##################..............#...#.....######
+##################.#...#..#...#.################
+###########???#..#..............#####.##########
+###########??...?#################....##########
+###########?#...######.......#.....#.###########
+###########??...?#####.......#####....##########
+###########???#??#####...#...########.##########
+######################.......########.##########
+######################.......###################
+##################################.....#########
+########################.#########...?.#########
+########################...#######?..?.#########
+#######################.....######?????#########
+########################...#######?????#########
+##################################?????#########
+################################################
+################################################
+JOGADOR andar=79 nome=16 nivel=33 vida=186 turnos=235 mortos=8 dado=1222 tomado=549 mortes=12 itens=6 ouro=139 seg=6
+EVENTO andar 80 (17): MORREU (nível 33, perto de mímico, fazendo luta com mímico, Mimic CustomMob Log Might ComboStrikeTracker chão:6)
+EVENTO andar 80 (17): PULOU O ANDAR (parado no mesmo lugar, alvo 1080): vai para o próximo
+MAPA andar 80 (38x40) herói em 625
+######################################
+######################################
+######################################
+###################..........#########
+###################.......#..#########
+########################.##..#########
+###################.......#..#########
+###################...#...#..#########
+###################.###.###..#########
+################.#....#...#..#########
+################.##...#...#..#########
+################.##...#...#..#########
+################.#####################
+################.#####################
+###........#.....#####################
+###........#######.......#############
+###........#.....@.......#############
+###........#######.....<.#############
+###........#.....#.......#############
+############.....#.....?.#....########
+##...#######.....#########???.########
+##....######.....#########???.########
+##########################???.########
+#####........##..#...########.########
+#####........##.?#...#......#.????####
+#####........##.?#...#.#..#.#.????####
+#####........#########......#.????####
+#####........#....####.#..#.#.????####
+##############..>.####......#...??####
+######.......#....####################
+######.......#....########????#.....##
+######.......#....########????#.....##
+######.......#....########....#.....##
+######.......#...........######.....##
+######.......#...........#....#.....##
+###################......#.####.....##
+###############################.....##
+######################################
+######################################
+######################################
+JOGADOR andar=80 nome=17 nivel=33 vida=186 turnos=240 mortos=2 dado=280 tomado=49 mortes=1 itens=2 ouro=139 seg=6
+EVENTO andar 81 (18): MORREU (nível 33, perto de Colosso de Bronze, fazendo luta com Colosso de Bronze, BronzeColossus Log Might ComboStrikeTracker chão:14)
+EVENTO andar 81 (18): MORREU (nível 33, perto de Colosso de Bronze, fazendo luta com Colosso de Bronze, BronzeColossus Log Might ComboStrikeTracker chão:14)
+EVENTO andar 81 (18): comeu ração
+EVENTO andar 81 (18): MORREU (nível 33, perto de Colosso de Bronze, fazendo luta com Colosso de Bronze, BronzeColossus Log Might ComboStrikeTracker ParalysisResist chão:14)
+EVENTO andar 81 (18): MORREU (nível 33, perto de Colosso de Bronze, fazendo luta com Colosso de Bronze, BronzeColossus Log Might ComboStrikeTracker ParalysisResist chão:14)
+EVENTO andar 81 (18): MORREU (nível 34, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul Log Might ComboStrikeTracker chão:29)
+EVENTO andar 81 (18): MORREU (nível 34, perto de golem, fazendo luta com golem, Mimic Golem Log Might ComboStrikeTracker chão:1)
+EVENTO andar 81 (18): MORREU (nível 34, perto de golem, fazendo luta com golem, Mimic Golem Log Might ComboStrikeTracker chão:1)
+EVENTO andar 81 (18): MORREU (nível 34, perto de golem, fazendo luta com golem, Golem Mimic Log Might ComboStrikeTracker chão:1)
+EVENTO andar 81 (18): MORREU (nível 34, perto de golem, fazendo luta com golem, Golem Mimic Log Might ComboStrikeTracker chão:1)
+EVENTO andar 81 (18): MORREU (nível 34, perto de golem, fazendo luta com golem, Golem Mimic Log Might ComboStrikeTracker chão:1)
+EVENTO andar 81 (18): MORREU (nível 34, perto de golem, fazendo luta com golem, Golem Mimic Log Might ComboStrikeTracker chão:1)
+EVENTO andar 81 (18): MORREU (nível 34, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk FrostMonk Log Might ComboStrikeTracker chão:6)
+EVENTO andar 81 (18): PULOU O ANDAR (morreu 12 vezes aqui (último: Monge Gélido)): vai para o próximo
+MAPA andar 81 (27x45) herói em 359
+###########################
+###########################
+###???#####################
+###???####........#########
+###?.?####........#########
+####.#####........#########
+####.#####........#########
+##########........#########
+####.....#........#########
+####.....##################
+####..>..########....######
+####.....###########.######
+####.....###########.######
+########@###########.######
+########.?......####.######
+########........####.######
+###....#........####.######
+###..?.#........####.######
+###....#........####.######
+########..?.....#....######
+########........##.########
+########....?...##.########
+########??......#..########
+######.#...?....###########
+#############...##......###
+####.......#.....#.#..#.###
+####.......#.....#......###
+####...#...#.....#......###
+####.......#.....#.#..#.###
+####.......#.....#......###
+###########################
+##########....######.######
+##########....######.######
+##########.<..#......######
+##########....#.###########
+##########....#.###########
+###########################
+########???.??#############
+########?....?#############
+########?....?#############
+########?....?#############
+########?....?#############
+########??????#############
+###########################
+###########################
+JOGADOR andar=81 nome=18 nivel=34 vida=191 turnos=160 mortos=7 dado=1608 tomado=597 mortes=12 itens=1 ouro=139 seg=4
+EVENTO andar 82 (19): bebeu Poção de Cura com 46/191 contra Anão Ancião
+EVENTO andar 82 (19): jogou poção da chama líquida em Anão Ancião
+EVENTO andar 82 (19): ABRIU porta trancada
+EVENTO andar 82 (19): comeu ração
+EVENTO andar 82 (19): bebeu Invisibilidade para fugir de ghoul anão
+EVENTO andar 82 (19): leu pergaminho do terror contra ghoul anão
+EVENTO andar 82 (19): MORREU (nível 34, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Golem Log Might ComboStrikeTracker chão:14)
+EVENTO andar 82 (19): MORREU (nível 34, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Golem Ghoul Log Might ComboStrikeTracker chão:14)
+EVENTO andar 82 (19): MORREU (nível 34, perto de golem, fazendo luta com ghoul anão, Golem Ghoul Log Might ComboStrikeTracker chão:14)
+EVENTO andar 82 (19): MORREU (nível 34, perto de golem, fazendo luta com golem, Golem Ghoul Log Might ComboStrikeTracker chão:14)
+EVENTO andar 82 (19): MORREU (nível 34, perto de golem, fazendo luta com golem, Golem Log Might ComboStrikeTracker chão:14)
+EVENTO andar 82 (19): MORREU (nível 34, perto de golem, fazendo luta com golem, Golem Log Might ComboStrikeTracker chão:14)
+EVENTO andar 82 (19): MORREU (nível 34, perto de golem, fazendo luta com golem, Golem Log Might ComboStrikeTracker chão:14)
+EVENTO andar 82 (19): jogou poção da chama líquida em Anão Blindado
+EVENTO andar 82 (19): melhorou armadura de couro para +12
+EVENTO andar 82 (19): comeu carne grelhada
+EVENTO andar 82 (19): MORREU (nível 34, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul Log Might ComboStrikeTracker chão:20)
+EVENTO andar 82 (19): MORREU (nível 34, perto de Guarda de Pukhraj, fazendo luta com Guarda de Pukhraj, Ghoul CustomMob Log Might ComboStrikeTracker chão:1)
+EVENTO andar 82 (19): MORREU (nível 34, perto de Guarda de Pukhraj, fazendo luta com Guarda de Pukhraj, Ghoul Ghoul CustomMob Log Might ComboStrikeTracker chão:1)
+EVENTO andar 82 (19): MORREU (nível 34, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul Log Might ComboStrikeTracker chão:1)
+EVENTO andar 82 (19): MORREU (nível 34, perto de Guarda de Pukhraj, fazendo luta com Guarda de Pukhraj, CustomMob Log Might ComboStrikeTracker chão:6)
+EVENTO andar 82 (19): PULOU O ANDAR (morreu 12 vezes aqui (último: Guarda de Pukhraj)): vai para o próximo
+MAPA andar 82 (34x43) herói em 717
+##################################
+##################################
+########..........################
+########..........################
+########..........#.........######
+########..........#########.######
+###.#.?#..........#...#####.######
+###.#..#..........#....####.######
+###.#..#..........#....####.######
+###.#..#..........#....#???.????##
+###.#..#..........#....#?...????##
+###.#..#..........#....#?.#.????##
+########################?...????##
+##.......###.###########??.?????##
+##.#...#.##.......########.#######
+##.......##...#...#######..#######
+##...#...##.###...#######.########
+##...#...##...##.########.########
+##.......##...#...#######.########
+##.#...#.##...#...#######.########
+##.......####.#########...########
+###@###################..#########
+###.....#.....#...#..#############
+#######.#.#####...#..#......######
+#######.#.############......######
+#######...#####...#..#....<.######
+#######.#######...#..#......######
+###############...#..#......######
+#######......#####################
+#######......####.#..#..##########
+#######......##.....##############
+#######.>....#......##############
+#######......##.....##############
+#######..?...##.....##############
+###############.....##############
+########.....#####################
+########.....#####################
+########.....#####################
+########.....#####################
+########.....#####################
+########.....#####################
+##################################
+##################################
+JOGADOR andar=82 nome=19 nivel=34 vida=191 turnos=580 mortos=18 dado=3042 tomado=767 mortes=12 itens=9 ouro=439 seg=14
+EVENTO andar 83 (19a): MORREU (nível 34, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul Log Might ComboStrikeTracker chão:29)
+EVENTO andar 83 (19a): MORREU (nível 34, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Log Might ComboStrikeTracker chão:29)
+EVENTO andar 83 (19a): comeu ração de suprimento
+EVENTO andar 83 (19a): MORREU (nível 34, perto de Anão Blindado, fazendo luta com Anão Blindado, CustomMob CustomMob Log Might ComboStrikeTracker chão:29)
+EVENTO andar 83 (19a): MORREU (nível 34, perto de Anão Ancião, fazendo luta com Anão Ancião, CustomMob CustomMob CustomMob Log Might ComboStrikeTracker chão:29)
+EVENTO andar 83 (19a): MORREU (nível 34, perto de Guarda de Pukhraj, fazendo luta com Anão Blindado, CustomMob Log Might ComboStrikeTracker chão:29)
+EVENTO andar 83 (19a): MORREU (nível 34, perto de Guarda de Pukhraj, fazendo luta com Guarda de Pukhraj, CustomMob Log Might ComboStrikeTracker chão:29)
+EVENTO andar 83 (19a): MORREU (nível 34, perto de Guarda de Pukhraj, fazendo luta com Guarda de Pukhraj, CustomMob Log Might ComboStrikeTracker chão:29)
+EVENTO andar 83 (19a): ABRIU porta trancada
+EVENTO andar 83 (19a): desmontou itens: +39 fragmentos (tem 43)
+EVENTO andar 83 (19a): FORJOU florete para Raro
+EVENTO andar 83 (19a): FORJOU armadura de couro para Raro
+EVENTO andar 83 (19a): comeu ração
+EVENTO andar 83 (19a): MORREU (nível 34, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul CustomMob Log Might ComboStrikeTracker chão:29)
+EVENTO andar 83 (19a): MORREU (nível 34, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul CustomMob Log Might ComboStrikeTracker chão:29)
+EVENTO andar 83 (19a): MORREU (nível 34, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul CustomMob Log Might ComboStrikeTracker chão:29)
+EVENTO andar 83 (19a): MORREU (nível 34, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul Ghoul CustomMob Log Might ComboStrikeTracker chão:29)
+EVENTO andar 83 (19a): MORREU (nível 35, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Log Might ComboStrikeTracker chão:2)
+EVENTO andar 83 (19a): PULOU O ANDAR (morreu 12 vezes aqui (último: ghoul anão)): vai para o próximo
+MAPA andar 83 (42x28) herói em 403
+##########################################
+##########################################
+#############.....########################
+#############.....########################
+#############.....########################
+#############.....#######...##############
+#######?????#.....#######...##############
+#######?????#.....#######...####.....#####
+#######????.#.....#####.#...####.....#####
+#######??...###########.#@..####.....#####
+#######??.#.#.....#.....#...#.##.....#####
+#######?....#.....####.##...#..#.....#####
+#############.....#?...?#...##############
+#####.......#.<...#..#.?######.....#######
+#####.?..??.#.....#?...?#..###.....#######
+#####..????.#.....#???.?#..###.....#######
+#####..?.?..#######???.?#..###.....#######
+#####.......#######???..#..###.....#######
+##########################################
+##........#......##############.##########
+##........#......##############.#.......##
+##........#..#...#......#.......#.......##
+##........#......#......#########.......##
+##........#......#......#########.......##
+##.......#########....>.#########.......##
+##################......#########.......##
+##########################################
+##########################################
+JOGADOR andar=83 nome=19a nivel=35 vida=197 turnos=390 mortos=12 dado=1986 tomado=611 mortes=12 itens=2 ouro=439 seg=9
+EVENTO andar 84 (19b): MORREU (nível 35, perto de DM-100, fazendo luta com DM-100, DM100 Golem CustomMob Log Might ComboStrikeTracker chão:1)
+EVENTO andar 84 (19b): MORREU (nível 35, perto de golem, fazendo luta com golem, Golem CustomMob Log Might ComboStrikeTracker chão:1)
+EVENTO andar 84 (19b): MORREU (nível 35, perto de golem, fazendo luta com golem, Golem CustomMob Log Might ComboStrikeTracker chão:1)
+EVENTO andar 84 (19b): leu pergaminho do acalento contra ghoul anão
+EVENTO andar 84 (19b): usou pergaminho da imagem espelhada contra ghoul anão
+EVENTO andar 84 (19b): MORREU (nível 35, perto de ghoul anão, fazendo luta com ghoul anão, DM100 Ghoul Ghoul Log Might ComboStrikeTracker chão:1)
+EVENTO andar 84 (19b): comeu ração
+EVENTO andar 84 (19b): ABRIU porta trancada
+EVENTO andar 84 (19b): MORREU (nível 35, perto de Máquina de Guerra, fazendo luta com Máquina de Guerra, WarMachine Log Might ComboStrikeTracker chão:1)
+EVENTO andar 84 (19b): MORREU (nível 35, perto de Máquina de Guerra, fazendo luta com Máquina de Guerra, WarMachine Log Might ComboStrikeTracker chão:1)
+EVENTO andar 84 (19b): MORREU (nível 35, perto de Máquina de Guerra, fazendo luta com Máquina de Guerra, WarMachine Log Might ComboStrikeTracker chão:1)
+EVENTO andar 84 (19b): MORREU (nível 35, perto de Máquina de Guerra, fazendo luta com Máquina de Guerra, WarMachine Log Might ComboStrikeTracker chão:1)
+JOGADOR andar=84 nome=19b nivel=35 vida=197 turnos=488 mortos=10 dado=1783 tomado=457 mortes=8 itens=4 ouro=439 seg=9
+EVENTO andar 85 (19c): foi ao povoado Camulodun
+JOGADOR andar=85 nome=19c nivel=35 vida=197 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=439 seg=0
+EVENTO andar 0 (Camulodun): comprou bolo verde por 150
+EVENTO andar 0 (Camulodun): comprou bengala doce por 150
+EVENTO andar 0 (Camulodun): comeu bolo verde
+EVENTO andar 0 (Camulodun): CUMPRIU missão de Captain Cathal
+EVENTO andar 0 (Camulodun): colocou o artefato braçadeira do mestres dos ladrões
+EVENTO andar 0 (Camulodun): voltou do povoado
+JOGADOR andar=0 nome=Camulodun nivel=35 vida=197 turnos=41 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=139 seg=0
+EVENTO andar 85 (19c): voltou para um andar já visitado
+EVENTO andar 85 (19c): MORREU (nível 35, perto de monge anão, fazendo luta com monge anão, Monk Log Might Thievery ComboStrikeTracker chão:6)
+EVENTO andar 85 (19c): MORREU (nível 35, perto de elemental de fogo, fazendo luta com elemental de fogo, FireElemental Log Might Thievery ComboStrikeTracker Burning chão:14)
+EVENTO andar 85 (19c): MORREU (nível 35, perto de elemental de fogo, fazendo luta com elemental de fogo, FireElemental Warlock Log Might Thievery ComboStrikeTracker chão:14)
+EVENTO andar 85 (19c): jogou poção de gás tóxico em Multielemental
+EVENTO andar 85 (19c): MORREU (nível 35, perto de Multielemental, fazendo luta com Multielemental, CustomMob gás:ToxicGas Log Might Thievery Chill ComboStrikeTracker chão:14)
+EVENTO andar 85 (19c): MORREU (nível 35, perto de ninguém, fazendo fugir do gás/fogo, gás:ToxicGas Log Might Thievery ComboStrikeTracker chão:14)
+EVENTO andar 85 (19c): MORREU (nível 35, perto de Arquibruxo Sombrio, fazendo esperar, DarkArchwarlock Log Might Thievery PatientStrikeTracker Degrade chão:14)
+EVENTO andar 85 (19c): MORREU (nível 35, perto de Arquibruxo Sombrio, fazendo esperar, DarkArchwarlock Log Might Thievery PatientStrikeTracker Degrade chão:14)
+EVENTO andar 85 (19c): MORREU (nível 35, perto de Arquibruxo Sombrio, fazendo esperar, DarkArchwarlock Log Might Thievery PatientStrikeTracker Degrade chão:14)
+EVENTO andar 85 (19c): MORREU (nível 35, perto de Arquibruxo Sombrio, fazendo esperar, DarkArchwarlock Log Might Thievery PatientStrikeTracker Degrade chão:14)
+EVENTO andar 85 (19c): MORREU (nível 35, perto de Arquibruxo Sombrio, fazendo esperar, DarkArchwarlock Log Might Thievery PatientStrikeTracker Degrade chão:14)
+EVENTO andar 85 (19c): MORREU (nível 35, perto de Arquibruxo Sombrio, fazendo esperar, DarkArchwarlock Log Might Thievery PatientStrikeTracker Degrade chão:14)
+EVENTO andar 85 (19c): MORREU (nível 35, perto de Arquibruxo Sombrio, fazendo esperar, DarkArchwarlock Log Might Thievery PatientStrikeTracker Degrade chão:14)
+EVENTO andar 85 (19c): PULOU O ANDAR (morreu 12 vezes aqui (último: Arquibruxo Sombrio)): vai para o próximo
+MAPA andar 85 (41x43) herói em 431
+#########################################
+#########################################
+#########################################
+################......###################
+################.?....###################
+################......###################
+##....##########...?..###################
+##..#.###...#############################
+##....###.#.########.####################
+##....#...#.#.........#..################
+##############...#...@...################
+###...#########.####.##..################
+#####.#.....##...#....#..################
+#####.#.....######.######################
+#######..<..##.....#......#....##########
+#######.....##..#.....#..#####.##########
+#######.....#...#..#..#..#####.#...?...##
+#######.....#####.#####..#######...?...##
+#######.....##........#..#######.......##
+#######.....##..#..#..#..#######.......##
+##############..#..#..#..#######.......##
+##############..#..#..#..#######.......##
+##############..#..#..#..#######?..??..##
+###########.#..##.##############.?...####
+###########.####################.....####
+###########.#####.#########...##.....####
+##########..#####...#....##.#.##.....####
+#################...#..#..#....#..>??####
+########....?..##......#.#######...?.####
+########.?.....###.###.##################
+#################...#..#.################
+########...#...##...#....################
+########...#...##...#..#.################
+########...#...#########.################
+#########################################
+##################.....?.################
+##################.......################
+##################.......################
+##################???????################
+##################.......################
+##################.......################
+#########################################
+#########################################
+JOGADOR andar=85 nome=19c nivel=35 vida=197 turnos=147 mortos=4 dado=732 tomado=585 mortes=12 itens=1 ouro=139 seg=6
+EVENTO andar 86 (19d): MORREU (nível 35, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Warlock Log Might Thievery Degrade chão:14)
+EVENTO andar 86 (19d): MORREU (nível 35, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Warlock Log Might Thievery Degrade ComboStrikeTracker chão:14)
+EVENTO andar 86 (19d): MORREU (nível 35, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Warlock Log Might Thievery Degrade ComboStrikeTracker chão:14)
+EVENTO andar 86 (19d): MORREU (nível 35, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Warlock Log Might Thievery Degrade Chill chão:14)
+EVENTO andar 86 (19d): MORREU (nível 36, perto de anão bruxo, fazendo luta com anão bruxo, Warlock Log Might Thievery Degrade chão:14)
+EVENTO andar 86 (19d): MORREU (nível 36, perto de anão bruxo, fazendo luta com anão bruxo, Warlock Log Might Thievery Degrade ComboStrikeTracker chão:14)
+EVENTO andar 86 (19d): MORREU (nível 36, perto de Multielemental, fazendo luta com Multielemental, CustomMob Log Might Thievery ComboStrikeTracker chão:14)
+EVENTO andar 86 (19d): MORREU (nível 36, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk CustomMob Log Might Thievery Chill chão:14)
+EVENTO andar 86 (19d): MORREU (nível 36, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk CustomMob Log Might Thievery ComboStrikeTracker Chill chão:14)
+EVENTO andar 86 (19d): comeu bengala doce
+EVENTO andar 86 (19d): MORREU (nível 36, perto de Multielemental, fazendo luta com Monge Gélido, CustomMob Log Might Thievery ComboStrikeTracker Chill chão:14)
+EVENTO andar 86 (19d): MORREU (nível 36, perto de Multielemental, fazendo luta com Multielemental, Log Might Thievery ComboStrikeTracker chão:1)
+EVENTO andar 86 (19d): MORREU (nível 36, perto de Multielemental, fazendo luta com Multielemental, CustomMob Log Might Thievery ComboStrikeTracker Chill chão:14)
+EVENTO andar 86 (19d): PULOU O ANDAR (morreu 12 vezes aqui (último: Multielemental)): vai para o próximo
+MAPA andar 86 (43x42) herói em 843
+###########################################
+#?????????????????????????????????????????#
+#???????############??????????????????????#
+#???????############??????????????????????#
+#???????##........##??????????????????????#
+#???????##........###########?????????????#
+#???????######.#####........#?????????????#
+#???????##..#..#..##........#?????????????#
+#???????##........##........#?????????????#
+#?########..#..#..##.<......#?????????????#
+#?#?????##..#..#..##........#?????????????#
+#?#??#..#...#..#..##........#?????????????#
+#?#?...?######.##..#........#.????????????#
+#?##...######################.????????????#
+#?#?...?#?????.....????#....#.????????????#
+#?#??#??#?????????.????#..#.#.......??????#
+#?#?????#?????????.....#....#??????.??????#
+#?#######?????????.????#######?????...????#
+#?????????????????.????#.....#?????.#.????#
+#???????????????...????#.#@#.#?????....???#
+#??????????????#########.....#????????.???#
+#??????????????#........?....############?#
+#??????????????#.........#.#.#..######.##?#
+#??????????????#.............##....#...##?#
+#??????????????#.......########....#...##?#
+#??????????????#.>.....#?????###.###...##?#
+#??????????????#.......#.....##....#.####?#
+#??????????????#########.???.#.........##?#
+#????????????????...?....????###.###...##?#
+#??????????????????.?.???????##....#...##?#
+#??????????????????.?.???????###.########?#
+#??????????????????...??????#############?#
+#??????????????.....?..?????#.....#???????#
+#???????????###############?#.....#???????#
+#???????????#....##.......#?#.....#???????#
+#???????????#.#..##.......#?#.....#???????#
+#???????????#....##.......#?#.....#???????#
+#???????????#....##.......#?#######???????#
+#???????????#######.......#???????????????#
+#?????????????????#########???????????????#
+#?????????????????????????????????????????#
+###########################################
+JOGADOR andar=86 nome=19d nivel=36 vida=202 turnos=153 mortos=5 dado=1091 tomado=609 mortes=12 itens=0 ouro=139 seg=5
+EVENTO andar 87 (19e): desistiu de Cristal de runa: não consegue alcançar
+EVENTO andar 87 (19e): MORREU (nível 36, perto de elemental de gelo, fazendo luta com elemental de gelo, FrostElemental Log Might Thievery ComboStrikeTracker Chill chão:14)
+EVENTO andar 87 (19e): MORREU (nível 36, perto de elemental de gelo, fazendo luta com elemental de gelo, FrostElemental Log Might Thievery ComboStrikeTracker chão:14)
+EVENTO andar 87 (19e): MORREU (nível 36, perto de monge anão, fazendo luta com monge anão, Monk Warlock Log Might Thievery chão:6)
+EVENTO andar 87 (19e): MORREU (nível 36, perto de monge anão, fazendo luta com monge anão, Monk Warlock Log Might Thievery Degrade ComboStrikeTracker chão:6)
+EVENTO andar 87 (19e): MORREU (nível 36, perto de monge anão, fazendo luta com monge anão, Monk Warlock Log Might Thievery Degrade chão:6)
+EVENTO andar 87 (19e): MORREU (nível 36, perto de monge anão, fazendo luta com monge anão, Monk Warlock Log Might Thievery Degrade chão:6)
+EVENTO andar 87 (19e): MORREU (nível 36, perto de monge anão, fazendo luta com monge anão, Monk Warlock Log Might Thievery Degrade ComboStrikeTracker chão:6)
+EVENTO andar 87 (19e): MORREU (nível 36, perto de anão bruxo, fazendo luta com anão bruxo, Warlock Log Might Thievery Degrade ComboStrikeTracker chão:2)
+EVENTO andar 87 (19e): MORREU (nível 36, perto de anão bruxo, fazendo luta com anão bruxo, Warlock Log Might Thievery Degrade ComboStrikeTracker chão:2)
+EVENTO andar 87 (19e): MORREU (nível 36, perto de anão bruxo, fazendo luta com anão bruxo, Warlock Log Might Thievery Degrade ComboStrikeTracker chão:2)
+EVENTO andar 87 (19e): melhorou florete para +13
+EVENTO andar 87 (19e): MORREU (nível 36, perto de Multielemental, fazendo luta com Multielemental, CustomMob gás:Fire Log Might Thievery ComboStrikeTracker Burning chão:6)
+EVENTO andar 87 (19e): MORREU (nível 36, perto de Multielemental, fazendo luta com Multielemental, CustomMob gás:Fire Log Might Thievery Burning chão:2)
+EVENTO andar 87 (19e): PULOU O ANDAR (morreu 12 vezes aqui (último: Multielemental)): vai para o próximo
+MAPA andar 87 (41x30) herói em 397
+#########################################
+#########################################
+########.......###############.....######
+########.......###############.?....#####
+########...#...###########...#......#####
+########??.....#########.#...#......#####
+######.#.......#?#####...#.>.#......#####
+######.#########.......###...#.?...######
+######.###################...############
+#####..#########....######?.@....?..#####
+##########?????#....##########......#####
+##.......#?...?#.#..##..?..###...#..#####
+##.#...#.#?...?#....##.#.#.###......#####
+##.......#?....#....##?....###......#####
+##.......#?...?#.?..##.....##############
+##.#...#.#?...?#######.#.#.#######.?#####
+##.......#?.???#######.....#######.######
+##################################.######
+########....######################.######
+########...?#############################
+########....#############.?..#......#####
+########....#......#....#.##.#.#..#.#####
+########.<..########....#.####......#####
+########....#..?...#....######......#####
+########...?#......#....######.#..#.#####
+########.?..#.?.#..###########......#####
+#############......######################
+#############......######################
+#########################################
+#########################################
+JOGADOR andar=87 nome=19e nivel=36 vida=202 turnos=213 mortos=6 dado=1165 tomado=619 mortes=12 itens=2 ouro=553 seg=7
+EVENTO andar 88 (19f): MORREU (nível 36, perto de ninguém, fazendo pegar item, Log Might Thievery chão:14)
+EVENTO andar 88 (19f): MORREU (nível 36, perto de ninguém, fazendo explorar, Log Might Thievery chão:14)
+EVENTO andar 88 (19f): comeu ração
+EVENTO andar 88 (19f): usou poção da pressa contra anão bruxo
+EVENTO andar 88 (19f): PULOU O ANDAR (parado no mesmo lugar, alvo 1430): vai para o próximo
+MAPA andar 88 (43x37) herói em 675
+###########################################
+###########################################
+#############################.....#########
+#############################.....#########
+###########....##############.....#########
+###########....##############.<...#########
+###########....##############.....#########
+###########....##############.....#?????###
+###########....#.############.....#.????###
+###########....#.##########.#.....#.????###
+###########....#............#######.????###
+##############################.####.????###
+##......#####.##.#######.#####.####.????###
+##.#..#.#####....#....#..#.###.####....?###
+##......######...#....#....###.############
+##......######...#.......#.###@###...#...##
+##......#######.##....#..#..#....#...#...##
+##.#..#.######...###.###.####....#...#...##
+##......######........#....##..#.#...#...##
+#########...##.###....#....##....#.......##
+##........#.##...###.#############.......##
+#######.###.#....#...#.....################
+#######.######.###...#..#..################
+#####...######...#.###..#..################
+#####.####..##...#......#.....#############
+#####...#...##...#...#..#..##.#############
+#######.#...##.#######.######.#############
+#######.#####################.#############
+#######.#......####.?.??.####.#############
+#########......####?..???####.#############
+#########......####..?.??##################
+#########......####??..?.###...############
+#########......####?????.###.#.############
+#########..>...####.??.??###...############
+#########......####?????.###...############
+###########################################
+###########################################
+JOGADOR andar=88 nome=19f nivel=36 vida=202 turnos=142 mortos=1 dado=194 tomado=126 mortes=2 itens=3 ouro=553 seg=4
+EVENTO andar 89 (19g): MORREU (nível 36, perto de elemental de gelo, fazendo luta com elemental de gelo, FrostElemental Log Might Thievery ComboStrikeTracker Chill chão:2)
+EVENTO andar 89 (19g): MORREU (nível 36, perto de monge anão, fazendo luta com anão bruxo, Monk Log Might Thievery ComboStrikeTracker chão:2)
+EVENTO andar 89 (19g): MORREU (nível 36, perto de monge anão, fazendo luta com monge anão, Monk Log Might Thievery ComboStrikeTracker chão:2)
+EVENTO andar 89 (19g): MORREU (nível 36, perto de monge anão, fazendo luta com monge anão, Monk Log Might Thievery ComboStrikeTracker chão:2)
+EVENTO andar 89 (19g): MORREU (nível 36, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Log Might Thievery Chill ComboStrikeTracker chão:2)
+EVENTO andar 89 (19g): MORREU (nível 36, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Warlock Log Might Thievery ComboStrikeTracker Degrade chão:2)
+EVENTO andar 89 (19g): MORREU (nível 36, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Warlock Log Might Thievery ComboStrikeTracker Degrade chão:2)
+EVENTO andar 89 (19g): MORREU (nível 36, perto de anão bruxo, fazendo esperar, Warlock Log Might Thievery Degrade PatientStrikeTracker chão:2)
+EVENTO andar 89 (19g): MORREU (nível 36, perto de anão bruxo, fazendo esperar, Warlock Log Might Thievery Degrade PatientStrikeTracker chão:2)
+EVENTO andar 89 (19g): MORREU (nível 36, perto de anão bruxo, fazendo esperar, Warlock Log Might Thievery Degrade PatientStrikeTracker chão:2)
+EVENTO andar 89 (19g): MORREU (nível 36, perto de anão bruxo, fazendo esperar, Warlock CustomMob Log Might Thievery Degrade PatientStrikeTracker chão:2)
+EVENTO andar 89 (19g): MORREU (nível 36, perto de Multielemental, fazendo luta com Multielemental, Warlock CustomMob Log Might Thievery Degrade ComboStrikeTracker chão:2)
+EVENTO andar 89 (19g): PULOU O ANDAR (morreu 12 vezes aqui (último: Multielemental)): vai para o próximo
+MAPA andar 89 (28x41) herói em 718
+############################
+############################
+#######......###############
+#######......###############
+#######......###############
+###...#......#.....#########
+###...############.#########
+###.#.######################
+###...##....####........####
+###...##....####........####
+########..#.#..#.>......####
+##...###....#..#........####
+##.#############...#########
+##.########........#....####
+##.########.#....#.#.##.####
+##..#######........####.####
+###.#######........#########
+##..#######.#....#.#.....###
+##.########........#.....###
+##....##############.....###
+##########.......###.....###
+####.....#.#...#.###.....###
+####...<.#.......###.....###
+####.....#.#...#.#........##
+####.....#.......#.#....#.##
+##################@.......##
+########.#?..#####........##
+########.#.#######.#....#.##
+########.#.......#........##
+########...#.###############
+########.#...###############
+#######..##.################
+###########.################
+##???????###################
+##???????##......###########
+##???????##..?.?.###########
+##???????##..???.###########
+##.......##??????###########
+###########??????###########
+############################
+############################
+JOGADOR andar=89 nome=19g nivel=36 vida=202 turnos=170 mortos=4 dado=752 tomado=600 mortes=12 itens=1 ouro=553 seg=6
+EVENTO andar 90 (19h): MORREU (nível 36, perto de Mestre Bruxo, fazendo luta com Mestre Bruxo, Log Might Thievery Degrade chão:1)
+EVENTO andar 90 (19h): MORREU (nível 36, perto de Mestre Bruxo, fazendo luta com Mestre Bruxo, CustomMob Log Might Thievery Degrade ComboStrikeTracker chão:1)
+EVENTO andar 90 (19h): MORREU (nível 36, perto de Mestre Bruxo, fazendo luta com Mestre Bruxo, CustomMob Log Might Thievery Degrade ComboStrikeTracker chão:1)
+EVENTO andar 90 (19h): MORREU (nível 36, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Log Might Thievery ComboStrikeTracker chão:1)
+EVENTO andar 90 (19h): MORREU (nível 36, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Log Might Thievery ComboStrikeTracker Chill chão:1)
+EVENTO andar 90 (19h): MORREU (nível 36, perto de monge anão, fazendo luta com monge anão, Monk Log Might Thievery ComboStrikeTracker chão:1)
+EVENTO andar 90 (19h): MORREU (nível 36, perto de monge anão, fazendo luta com monge anão, CustomMob Monk Log Might Thievery ComboStrikeTracker chão:1)
+EVENTO andar 90 (19h): bebeu Poção de Cura com 52/202 contra Bruxa do Fogo
+EVENTO andar 90 (19h): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 90 (19h): mochila (12/41): WandOfPrismaticLight PotionOfPurity PotionOfLevitation Ankh Ankh Ankh Ankh Stylus Fragments Bomb Waterskin VelvetPouch(4) fome=450
+EVENTO andar 90 (19h): comeu ração
+EVENTO andar 90 (19h): MORREU (nível 36, perto de ninguém, fazendo procurar o chefe Bruxa do Fogo, gás:Fire Log Might Thievery PhysicalEmpower chão:1)
+EVENTO andar 90 (19h): MORREU (nível 36, perto de Bruxa do Fogo, fazendo luta com Bruxa do Fogo, gás:Fire Log Might Thievery PhysicalEmpower chão:1)
+EVENTO andar 90 (19h): MORREU (nível 36, perto de ninguém, fazendo procurar o chefe Bruxa do Fogo, Log Might Thievery PhysicalEmpower Burning chão:1)
+EVENTO andar 90 (19h): MORREU (nível 36, perto de Bruxa do Fogo, fazendo procurar o chefe Bruxa do Fogo, Log Might Thievery PhysicalEmpower Burning chão:1)
+EVENTO andar 90 (19h): MORREU (nível 36, perto de Bruxa do Fogo, fazendo luta com Bruxa do Fogo, Log Might Thievery PhysicalEmpower Burning chão:1)
+EVENTO andar 90 (19h): PULOU O ANDAR (morreu 12 vezes aqui (último: Bruxa do Fogo)): vai para o próximo
+MAPA andar 90 (32x32) herói em 306
+################################
+################################
+################################
+################################
+################################
+################################
+#####.....................######
+#####.....................######
+#####..##.................######
+#####.............@.......######
+#####.....................######
+#####.....................######
+#####..##.###.........##..######
+#####.....................######
+#####.....................######
+#####......#.......#......######
+#####.....................######
+#####.....................######
+#####.....###.........##..######
+#####.....................######
+#####.....................######
+#####.....................######
+#####..##.###.....###.##..######
+#####.....................######
+#####.....................######
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+JOGADOR andar=90 nome=19h nivel=36 vida=202 turnos=382 mortos=5 dado=1148 tomado=782 mortes=12 itens=1 ouro=553 seg=7
+EVENTO andar 91 (19i): MORREU (nível 36, perto de golem, fazendo luta com golem, Golem Log Might Thievery ComboStrikeTracker chão:2)
+EVENTO andar 91 (19i): MORREU (nível 36, perto de golem, fazendo luta com golem, Golem Log Might Thievery ComboStrikeTracker chão:2)
+EVENTO andar 91 (19i): MORREU (nível 36, perto de Guarda de Pukhraj, fazendo luta com Guarda de Pukhraj, CustomMob Log Might Thievery ComboStrikeTracker chão:2)
+EVENTO andar 91 (19i): MORREU (nível 36, perto de Tauro, fazendo luta com Tauro, CustomMob CustomMob Log Might Thievery ComboStrikeTracker chão:6)
+EVENTO andar 91 (19i): MORREU (nível 36, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk CustomMob CustomMob Log Might Thievery ComboStrikeTracker Chill chão:6)
+EVENTO andar 91 (19i): MORREU (nível 36, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk CustomMob CustomMob Log Might Thievery Chill ComboStrikeTracker chão:6)
+EVENTO andar 91 (19i): MORREU (nível 36, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk CustomMob CustomMob Log Might Thievery ComboStrikeTracker Chill chão:6)
+EVENTO andar 91 (19i): MORREU (nível 36, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk FrostElemental CustomMob CustomMob Log Might Thievery ComboStrikeTracker Chill chão:6)
+EVENTO andar 91 (19i): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 91 (19i): mochila (12/41): WandOfPrismaticLight PotionOfPurity PotionOfLevitation Ankh Ankh Ankh Ankh Stylus Fragments Bomb Waterskin VelvetPouch(4) fome=450
+EVENTO andar 91 (19i): comeu ração
+EVENTO andar 91 (19i): MORREU (nível 36, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk FrostElemental CustomMob CustomMob Log Might Thievery PhysicalEmpower Chill ComboStrikeTracker chão:6)
+EVENTO andar 91 (19i): MORREU (nível 36, perto de elemental de gelo, fazendo luta com elemental de gelo, FrostElemental CustomMob CustomMob Log Might Thievery ComboStrikeTracker Chill chão:6)
+EVENTO andar 91 (19i): MORREU (nível 36, perto de Monge Gélido, fazendo luta com elemental de gelo, FrostMonk FrostElemental CustomMob CustomMob Log Might Thievery ComboStrikeTracker chão:6)
+EVENTO andar 91 (19i): MORREU (nível 36, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk FrostElemental CustomMob CustomMob Log Might Thievery ComboStrikeTracker Chill chão:6)
+EVENTO andar 91 (19i): PULOU O ANDAR (morreu 12 vezes aqui (último: Monge Gélido)): vai para o próximo
+MAPA andar 91 (43x36) herói em 550
+###########################################
+#?????????????????????????????????????????#
+#?????????????????????????######??????????#
+#?????????????????????????#....#??????????#
+#??????########???????????#....#??????????#
+#??????#......#???????????#....#??????????#
+#??????#......#????.......#.>..#######????#
+#??????#......#????.?.???.#..........#????#
+#??????#..?...#????.?.????#..........#????#
+#??????#......#????.?.????######.....#????#
+#??????#......#.....?.?????????#.....#????#
+#?#####################????????#.....#????#
+#?#.............##....#????????###@###????#
+#?#.#...#.#...#.##....#???????????.???????#
+#?#.............##....#???????????.???????#
+#?#...#.....#...##....#?????#############?#
+#?#.............##....#?????#...........#?#
+#?#.#...#.#...#.##....#?????#...........#?#
+#?#.............#######?????#...........#?#
+#?#.............#????...????#...........#?#
+#?#.#...#.#...#.#??????.????#...........#?#
+#?#.............#??????.????#...........#?#
+#?#...#.....#...#??????.????#...........#?#
+#?#.............#??????.????#...........#?#
+#?#.#...#.#...#.#??????.????#...........#?#
+#?#.............#?????..????#...........#?#
+#?###############?????.?????#############?#
+#????????#......#?????.......#......#?????#
+#????????#......#???????????........#?????#
+#????????#......#????????????#..<...#?????#
+#????????#......#????????????#......#?????#
+#????????#......#????????????#......#?????#
+#????????#......#????????????########?????#
+#????????########?????????????????????????#
+#?????????????????????????????????????????#
+###########################################
+JOGADOR andar=91 nome=19i nivel=36 vida=202 turnos=135 mortos=3 dado=1101 tomado=612 mortes=12 itens=0 ouro=553 seg=5
+EVENTO andar 92 (19j): MORREU (nível 36, perto de elemental de gelo, fazendo luta com elemental de gelo, FrostElemental Log Might Thievery ComboStrikeTracker Chill chão:2)
+EVENTO andar 92 (19j): PULOU O ANDAR (não conseguiu chegar à escada (alvo 329, herói em 748)): vai para o próximo
+MAPA andar 92 (36x33) herói em 748
+####################################
+####################################
+#####....###########################
+#####....#########?????#############
+#####.#..#########?...?#############
+#####....#.......#??..?#############
+#####....#.......#?...?#############
+##########.?.#..?#?....#############
+##..?....#?....??#????.#############
+##...>...#....?..###################
+##.......#.......#####.???##########
+##......?#############.???##########
+##########...........#.???##########
+########.#.#..#.#..#.###############
+########.#..........?###############
+######...#.#..#.#..#.###############
+######.#.#......?....#######.....###
+####.....#...?..??...#.?...#.....###
+####.#####.#..#.#..#.#######...<.###
+##########...........#.....#...?.###
+###......#.#..#.#..#.#..#..#@....###
+###.???..#.?.........#?....#.....###
+###.?..?.######......###############
+###......######??.??.#..........####
+###############....?.#.########.####
+###############....?.#.######...####
+###############......#.#############
+###############......#.######.######
+###########################.......##
+###########################.......##
+###########################.......##
+####################################
+####################################
+JOGADOR andar=92 nome=19j nivel=36 vida=202 turnos=43 mortos=1 dado=159 tomado=51 mortes=1 itens=1 ouro=553 seg=1
+EVENTO andar 93 (19k): leu pergaminho do acalento contra Guarda de Pukhraj
+EVENTO andar 93 (19k): MORREU (nível 36, perto de Guarda de Pukhraj, fazendo luta com Guarda de Pukhraj, CustomMob Log Might Thievery ComboStrikeTracker chão:6)
+EVENTO andar 93 (19k): ABRIU porta trancada
+EVENTO andar 93 (19k): MORREU (nível 36, perto de golem, fazendo luta com golem, Golem CustomMob Monk Log Might Thievery ComboStrikeTracker chão:14)
+EVENTO andar 93 (19k): MORREU (nível 36, perto de golem, fazendo luta com golem, Golem CustomMob Monk Log Might Thievery ComboStrikeTracker chão:14)
+EVENTO andar 93 (19k): MORREU (nível 36, perto de Tauro, fazendo luta com Tauro, CustomMob CustomMob Monk ShockElemental Log Might Thievery ComboStrikeTracker chão:14)
+EVENTO andar 93 (19k): MORREU (nível 36, perto de Tauro, fazendo luta com Tauro, CustomMob CustomMob Monk ShockElemental Log Might Thievery ComboStrikeTracker chão:14)
+EVENTO andar 93 (19k): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 93 (19k): mochila (13/41): WandOfPrismaticLight PotionOfPurity PotionOfLevitation PotionOfMindVision Ankh Ankh Ankh Ankh Stylus Fragments Bomb Waterskin VelvetPouch(4) fome=450
+EVENTO andar 93 (19k): MORREU (nível 37, perto de Tauro, fazendo luta com Tauro, CustomMob Monk ShockElemental Log Might Thievery ComboStrikeTracker FOME chão:14)
+EVENTO andar 93 (19k): comeu ração
+EVENTO andar 93 (19k): MORREU (nível 37, perto de monge anão, fazendo luta com Tauro, Monk Monk ShockElemental Log Might Thievery ComboStrikeTracker chão:14)
+EVENTO andar 93 (19k): MORREU (nível 37, perto de monge anão, fazendo luta com monge anão, Monk Monk Monk ShockElemental Log Might Thievery ComboStrikeTracker chão:14)
+EVENTO andar 93 (19k): MORREU (nível 37, perto de monge anão, fazendo luta com monge anão, Monk Monk Monk ShockElemental Log Might Thievery ComboStrikeTracker chão:14)
+EVENTO andar 93 (19k): MORREU (nível 37, perto de monge anão, fazendo luta com monge anão, Monk Monk Monk ShockElemental Log Might Thievery ComboStrikeTracker chão:14)
+EVENTO andar 93 (19k): MORREU (nível 37, perto de monge anão, fazendo luta com monge anão, Monk Monk Monk ShockElemental Log Might Thievery ComboStrikeTracker chão:14)
+EVENTO andar 93 (19k): MORREU (nível 37, perto de monge anão, fazendo luta com monge anão, Monk Monk ShockElemental Log Might Thievery ComboStrikeTracker chão:14)
+EVENTO andar 93 (19k): PULOU O ANDAR (morreu 12 vezes aqui (último: monge anão)): vai para o próximo
+MAPA andar 93 (38x45) herói em 583
+######################################
+######################################
+######################################
+######################################
+#######....?#.....####################
+#######.....##########################
+#######..<..#####....#################
+#######.....#####..#.#################
+#######.....#####....#################
+######################################
+##########.#########.#################
+##########..#...#......###############
+##..#...##.........#...###############
+##..#...#...##.##..##.################
+##..#...##..#...#..#...###############
+#############@######...###############
+##..#...##..#...#..##.################
+##..#...##..#...#..#...###############
+##..#...##......#..#...###############
+##..#...##..#......##.################
+##########..#...#..#...###############
+##########..#.######.#################
+##########..#......#...###############
+##########..#......#....#.############
+###############.#########.############
+#########################....#########
+############.....#####################
+############.....###########.......###
+############.....###########.#...#.###
+#####################......#.......###
+###############..####......#.......###
+################.####......#.#...#.###
+################.####......#.......###
+################.####......###########
+################.#####.....###..????##
+################.#############...???##
+################....############.#####
+###################.#......#.....#####
+#####################......#.#########
+#####################...?..#.#########
+#####################......#.#########
+#####################....>.###########
+#####################......###########
+######################################
+######################################
+JOGADOR andar=93 nome=19k nivel=37 vida=207 turnos=268 mortos=6 dado=1375 tomado=640 mortes=12 itens=1 ouro=833 seg=8
+EVENTO andar 94 (19l): MORREU (nível 37, perto de golem, fazendo luta com golem, Golem Log Might Thievery ComboStrikeTracker chão:1)
+EVENTO andar 94 (19l): MORREU (nível 37, perto de monge anão, fazendo luta com monge anão, Monk Log Might Thievery ComboStrikeTracker chão:1)
+EVENTO andar 94 (19l): MORREU (nível 37, perto de elemental de gelo, fazendo luta com elemental de gelo, FrostElemental Log Might Thievery chão:1)
+EVENTO andar 94 (19l): MORREU (nível 37, perto de monge anão, fazendo luta com monge anão, Monk Log Might Thievery chão:1)
+EVENTO andar 94 (19l): MORREU (nível 37, perto de monge anão, fazendo luta com monge anão, Monk Log Might Thievery chão:1)
+EVENTO andar 94 (19l): MORREU (nível 37, perto de monge anão, fazendo luta com monge anão, Monk Log Might Thievery chão:1)
+EVENTO andar 94 (19l): MORREU (nível 37, perto de Tauro, fazendo luta com Tauro, CustomMob Log Might Thievery ComboStrikeTracker chão:1)
+EVENTO andar 94 (19l): MORREU (nível 37, perto de Elemental de Fogo, fazendo luta com Elemental de Fogo, FireElemental Log Might Thievery Burning ComboStrikeTracker chão:14)
+EVENTO andar 94 (19l): MORREU (nível 37, perto de Fragmento de Fogo, fazendo desviar do golpe, FireElemental FireElemental FireElemental Log Might Thievery Burning ComboStrikeTracker chão:1)
+EVENTO andar 94 (19l): MORREU (nível 37, perto de Fragmento de Fogo, fazendo luta com Fragmento de Fogo, FireElemental FireElemental FireElemental FireElemental gás:Fire Log Might Thievery Burning ComboStrikeTracker chão:1)
+EVENTO andar 94 (19l): MORREU (nível 37, perto de Fragmento de Fogo, fazendo luta com Fragmento de Fogo, FireElemental FireElemental FireElemental FireElemental gás:Fire Log Might Thievery Burning chão:1)
+EVENTO andar 94 (19l): MORREU (nível 38, perto de Elemental de Fogo, fazendo desviar do golpe, FireElemental Log Might Thievery Burning chão:1)
+EVENTO andar 94 (19l): PULOU O ANDAR (morreu 12 vezes aqui (último: Elemental de Fogo)): vai para o próximo
+MAPA andar 94 (32x32) herói em 360
+################################
+################################
+################################
+################################
+################################
+################################
+####.......................#####
+####.......................#####
+####.......................#####
+####...........#...........#####
+####......#.........#......#####
+####....@..................#####
+####.......................#####
+####.......................#####
+####.......................#####
+####....#.............#....#####
+####.......................#####
+####.......................#####
+####.......................#####
+####.......................#####
+####......#.........#......#####
+####...........#...........#####
+####.......................#####
+####.......................#####
+####.......................#####
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+JOGADOR andar=94 nome=19l nivel=38 vida=212 turnos=163 mortos=8 dado=2048 tomado=625 mortes=12 itens=0 ouro=833 seg=4
+EVENTO andar 95 (19m): comprou ração por 600
+EVENTO andar 95 (19m): comeu ração
+EVENTO andar 95 (19m): ABRIU porta trancada
+EVENTO andar 95 (19m): MORREU (nível 38, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk CustomMob Log Might Thievery ComboStrikeTracker chão:6)
+EVENTO andar 95 (19m): MORREU (nível 38, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk CustomMob Log Might Thievery ComboStrikeTracker Chill chão:6)
+EVENTO andar 95 (19m): MORREU (nível 39, perto de golem, fazendo luta com golem, CustomMob Golem Log Might Thievery ComboStrikeTracker chão:29)
+EVENTO andar 95 (19m): MORREU (nível 39, perto de golem, fazendo luta com golem, FrostMonk Golem Log Might Thievery ComboStrikeTracker chão:29)
+EVENTO andar 95 (19m): MORREU (nível 39, perto de Guarda de Pukhraj, fazendo luta com Guarda de Pukhraj, CustomMob Monk FrostMonk Log Might Thievery ComboStrikeTracker chão:29)
+EVENTO andar 95 (19m): MORREU (nível 39, perto de monge anão, fazendo luta com monge anão, Monk Monk FrostMonk Log Might Thievery ComboStrikeTracker chão:29)
+EVENTO andar 95 (19m): MORREU (nível 39, perto de monge anão, fazendo luta com monge anão, Monk Monk FrostMonk Log Might Thievery ComboStrikeTracker chão:29)
+EVENTO andar 95 (19m): MORREU (nível 39, perto de monge anão, fazendo luta com monge anão, Monk FrostMonk ShockElemental Log Might Thievery ComboStrikeTracker chão:29)
+EVENTO andar 95 (19m): MORREU (nível 39, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk ShockElemental Monk Log Might Thievery ComboStrikeTracker Chill chão:29)
+EVENTO andar 95 (19m): MORREU (nível 39, perto de monge anão, fazendo luta com monge anão, ShockElemental Monk Log Might Thievery ComboStrikeTracker chão:29)
+EVENTO andar 95 (19m): MORREU (nível 39, perto de elemental elétrico, fazendo luta com elemental elétrico, ShockElemental Log Might Thievery ComboStrikeTracker chão:6)
+EVENTO andar 95 (19m): MORREU (nível 39, perto de monge anão, fazendo luta com monge anão, Monk Log Might Thievery ComboStrikeTracker chão:6)
+EVENTO andar 95 (19m): PULOU O ANDAR (morreu 12 vezes aqui (último: monge anão)): vai para o próximo
+MAPA andar 95 (33x43) herói em 405
+#################################
+#################################
+#################......##########
+###########.....#......##########
+###########.....#......##########
+###########.....#......##########
+###########..>..#......##########
+######...?#.....#......##########
+#########.#######################
+##......#.#...#.#################
+##......#.....#.#################
+##......#.#..##.....#############
+##......#@#######################
+#########.....##.......##########
+##......#.....##.......##########
+##......#....?##.......##########
+##......#..#..##...#...##########
+##......#.....##.......##########
+##....<.#.....##.......##########
+##......#########################
+##......#####.####.##############
+############........#...#########
+####.#######...#....#...#########
+####...######.##.#####.##########
+####.#.#####...#....#...#########
+####...#####...##.###...#########
+######.#####.###........#########
+######.#####...#....#...#########
+######.#####...##.###############
+####...#####.###.....#..#########
+####.#######...#..#.....##.....##
+####.#######...#..#..#...#.....##
+####..######.#############.....##
+#####.####################.....##
+#####....#...#############.....##
+########.#.######################
+########...######################
+#################################
+#################################
+#################################
+#################################
+#################################
+#################################
+JOGADOR andar=95 nome=19m nivel=39 vida=217 turnos=315 mortos=10 dado=2144 tomado=678 mortes=12 itens=4 ouro=233 seg=8
+EVENTO andar 96 (19n): comeu salgado
+EVENTO andar 96 (19n): jogou poção gélida em monge anão
+EVENTO andar 96 (19n): MORREU (nível 39, perto de monge anão, fazendo luta com monge anão, Monk Log Might Thievery ComboStrikeTracker chão:6)
+EVENTO andar 96 (19n): MORREU (nível 39, perto de anão bruxo, fazendo luta com anão bruxo, Warlock CustomMob Mimic Log Might Thievery ComboStrikeTracker chão:1)
+EVENTO andar 96 (19n): MORREU (nível 39, perto de Anão Ancião, fazendo luta com Anão Ancião, CustomMob Mimic Log Might Thievery ComboStrikeTracker chão:1)
+EVENTO andar 96 (19n): MORREU (nível 39, perto de Anão Ancião, fazendo luta com Anão Ancião, CustomMob Log Might Thievery Light ComboStrikeTracker chão:1)
+EVENTO andar 96 (19n): MORREU (nível 39, perto de monge anão, fazendo luta com monge anão, Monk Ghoul Ghoul Log Might Thievery ComboStrikeTracker chão:20)
+EVENTO andar 96 (19n): MORREU (nível 39, perto de Colosso de Bronze, fazendo luta com Colosso de Bronze, Monk BronzeColossus Ghoul Ghoul Ghoul Ghoul Log Might Thievery ComboStrikeTracker chão:1)
+EVENTO andar 96 (19n): MORREU (nível 39, perto de Colosso de Bronze, fazendo luta com monge anão, BronzeColossus Ghoul Ghoul Ghoul Ghoul Log Might Thievery ComboStrikeTracker chão:1)
+EVENTO andar 96 (19n): MORREU (nível 39, perto de Colosso de Bronze, fazendo luta com Colosso de Bronze, BronzeColossus Ghoul Ghoul Ghoul Ghoul Log Might Thievery ComboStrikeTracker chão:1)
+EVENTO andar 96 (19n): MORREU (nível 39, perto de Colosso de Bronze, fazendo luta com Colosso de Bronze, BronzeColossus Ghoul Ghoul Ghoul Ghoul Log Might Thievery ComboStrikeTracker ParalysisResist chão:1)
+EVENTO andar 96 (19n): MORREU (nível 39, perto de Colosso de Bronze, fazendo luta com Colosso de Bronze, BronzeColossus Ghoul Ghoul Ghoul Ghoul Log Might Thievery ComboStrikeTracker ParalysisResist chão:1)
+EVENTO andar 96 (19n): MORREU (nível 39, perto de Colosso de Bronze, fazendo luta com Colosso de Bronze, BronzeColossus Ghoul Ghoul Ghoul Ghoul Log Might Thievery ComboStrikeTracker chão:1)
+EVENTO andar 96 (19n): MORREU (nível 39, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul Ghoul Ghoul Log Might Thievery ComboStrikeTracker chão:1)
+EVENTO andar 96 (19n): PULOU O ANDAR (morreu 12 vezes aqui (último: ghoul anão)): vai para o próximo
+MAPA andar 96 (35x37) herói em 539
+###################################
+###################################
+###############.....###############
+###############.....###############
+###############..?<.###############
+###############.....###############
+###############.....###############
+###############.....###############
+###################################
+###########.....###.###############
+###########.#.#####...#..#...######
+##########....######.........######
+##########.#########..#..#...######
+########...##.....##..####.########
+########.####.....##..#......######
+########.####.@...##..#......######
+###....#.####.....##..#......######
+###....######.....#######.#########
+###################################
+####.#.....#####..........#??????##
+###..#.....##########.#.###?....?##
+####################....###?....?##
+##.....#############.##...#.....?##
+##.....#############.######?....?##
+##.....#############.######?....?##
+##............#......######?.????##
+##.......?....#####################
+##............#########......######
+########...>..#.....###......######
+########......#.....###......######
+########......#.....###......######
+###############.....###??????######
+###############.....###......######
+###############.....###......######
+#######################......######
+###################################
+###################################
+JOGADOR andar=96 nome=19n nivel=39 vida=217 turnos=170 mortos=6 dado=1588 tomado=664 mortes=12 itens=4 ouro=233 seg=6
+EVENTO andar 97 (19o): MORREU (nível 39, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Log Might Thievery Chill ComboStrikeTracker chão:2)
+EVENTO andar 97 (19o): MORREU (nível 39, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Log Might Thievery ComboStrikeTracker Chill chão:2)
+EVENTO andar 97 (19o): MORREU (nível 39, perto de anão bruxo, fazendo luta com anão bruxo, Warlock Log Might Thievery ComboStrikeTracker chão:29)
+EVENTO andar 97 (19o): MORREU (nível 39, perto de Anão Ancião, fazendo luta com Anão Ancião, CustomMob CustomMob Log Might Thievery ComboStrikeTracker chão:6)
+EVENTO andar 97 (19o): MORREU (nível 39, perto de Monge Gélido, fazendo luta com Monge Gélido, CustomMob FrostMonk Log Might Thievery ComboStrikeTracker chão:6)
+EVENTO andar 97 (19o): MORREU (nível 39, perto de Anão Ancião, fazendo luta com Anão Ancião, FrostMonk CustomMob CustomMob Ghoul FrostMonk Ghoul Log Might Thievery ComboStrikeTracker Chill chão:6)
+EVENTO andar 97 (19o): MORREU (nível 39, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk CustomMob Ghoul FrostMonk Ghoul Log Might Thievery ComboStrikeTracker Chill chão:6)
+EVENTO andar 97 (19o): MORREU (nível 39, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk CustomMob Ghoul FrostMonk Monk Ghoul Log Might Thievery ComboStrikeTracker Chill chão:6)
+EVENTO andar 97 (19o): MORREU (nível 39, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk CustomMob Ghoul FrostMonk Monk Ghoul Log Might Thievery ComboStrikeTracker Chill chão:6)
+EVENTO andar 97 (19o): MORREU (nível 39, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk CustomMob Ghoul FrostMonk Monk Ghoul Log Might Thievery ComboStrikeTracker Chill chão:6)
+EVENTO andar 97 (19o): MORREU (nível 39, perto de Anão Ancião, fazendo luta com Anão Ancião, CustomMob Ghoul FrostMonk Monk Ghoul Log Might Thievery ComboStrikeTracker chão:6)
+EVENTO andar 97 (19o): MORREU (nível 39, perto de Anão Ancião, fazendo luta com Anão Ancião, CustomMob Ghoul FrostMonk Monk Ghoul Log Might Thievery ComboStrikeTracker chão:6)
+EVENTO andar 97 (19o): PULOU O ANDAR (morreu 12 vezes aqui (último: Anão Ancião)): vai para o próximo
+MAPA andar 97 (41x40) herói em 1097
+#########################################
+#########################################
+##################.....##################
+##################.....##################
+############...###..#..##################
+############.#.###.....##################
+########.........#.....#.################
+########.###############.################
+########.###############.################
+######...###############.################
+########################......###########
+##.....##################################
+##.....###################.............##
+##.....###################.............##
+##...>.###################...???.......##
+##.....###################...???????...##
+##############.......#.###...???????...##
+####...#######.......#.#.#...????????..##
+######.#######.......#...#..?????????..##
+######.#######.......#####...???????...##
+######.###################...???????...##
+######.###################...????????..##
+######.###################..????????...##
+####################....##..????.......##
+######.......#######....##.............##
+######.#...#.#######....##.......?.....##
+######.......#######.<..#######@#########
+######.#...#.#######....#.......#########
+######.......#.....#....####.############
+##############.....########.?############
+#########################################
+####################........#############
+####################........#############
+#########################################
+####################...#....#############
+####################...#....#############
+####################...#....#############
+####################...#....#############
+#########################################
+#########################################
+JOGADOR andar=97 nome=19o nivel=39 vida=217 turnos=201 mortos=8 dado=1422 tomado=665 mortes=12 itens=0 ouro=233 seg=6
+EVENTO andar 98 (19p): MORREU (nível 39, perto de Anão Ancião, fazendo luta com Anão Ancião, CustomMob Log Might Thievery ComboStrikeTracker chão:6)
+EVENTO andar 98 (19p): comeu ração
+EVENTO andar 98 (19p): MORREU (nível 39, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul Ghoul Ghoul Log Might Thievery ComboStrikeTracker chão:14)
+EVENTO andar 98 (19p): MORREU (nível 39, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul Ghoul Ghoul Log Might Thievery ComboStrikeTracker chão:14)
+EVENTO andar 98 (19p): MORREU (nível 39, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul Log Might Thievery ComboStrikeTracker chão:14)
+EVENTO andar 98 (19p): MORREU (nível 39, perto de Tauro, fazendo luta com Tauro, CustomMob Log Might Thievery ComboStrikeTracker chão:14)
+EVENTO andar 98 (19p): MORREU (nível 39, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Log Might Thievery ComboStrikeTracker Chill Degrade chão:14)
+EVENTO andar 98 (19p): MORREU (nível 39, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Log Might Thievery Degrade ComboStrikeTracker chão:14)
+EVENTO andar 98 (19p): MORREU (nível 39, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Log Might Thievery Degrade Chill ComboStrikeTracker chão:14)
+EVENTO andar 98 (19p): MORREU (nível 39, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Log Might Thievery Degrade ComboStrikeTracker Chill chão:14)
+EVENTO andar 98 (19p): MORREU (nível 39, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Log Might Thievery Degrade ComboStrikeTracker chão:14)
+EVENTO andar 98 (19p): MORREU (nível 39, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Log Might Thievery Degrade ComboStrikeTracker Chill chão:14)
+EVENTO andar 98 (19p): MORREU (nível 39, perto de monge anão, fazendo luta com monge anão, Monk Log Might Thievery Degrade ComboStrikeTracker chão:14)
+EVENTO andar 98 (19p): PULOU O ANDAR (morreu 12 vezes aqui (último: monge anão)): vai para o próximo
+MAPA andar 98 (32x42) herói em 688
+################################
+################################
+###################.....########
+###################?.??.########
+###################.?...########
+#################?#?....########
+####?????#######################
+####?????#............##########
+####?????#...>........##########
+####?????#............##########
+####.....#............##########
+####.###.#######......##########
+####...#....####################
+######.#???.######.#############
+######.#???.##...#..##....######
+######.#???.#....#..##....######
+######.#######......##.#..######
+#####..#######...#...#....######
+###############.######....######
+###....#######......############
+###....#######...#...#....######
+###....#######..@#..##.#########
+###....########.######.#########
+###....###############.#########
+###....########.....##.....#####
+###...#################.########
+################......#..#....##
+################.#..#.#.##....##
+################......#.##....##
+################......#.##.<..##
+################.#..#.#.##....##
+################......#.##....##
+#######################.########
+#######........#...####..#######
+#######........#.###############
+#######........#.######......###
+#######....#...########......###
+#######........########..#...###
+#######........########......###
+#######........########......###
+################################
+################################
+JOGADOR andar=98 nome=19p nivel=39 vida=217 turnos=125 mortos=8 dado=1239 tomado=656 mortes=12 itens=1 ouro=233 seg=5
+EVENTO andar 99 (19q): MORREU (nível 39, perto de monge anão, fazendo luta com monge anão, Monk Log Might Thievery Degrade ComboStrikeTracker chão:19)
+EVENTO andar 99 (19q): MORREU (nível 39, perto de monge anão, fazendo luta com monge anão, Monk Log Might Thievery ComboStrikeTracker chão:19)
+EVENTO andar 99 (19q): MORREU (nível 40, perto de monge anão, fazendo luta com monge anão, Monk Ghoul Log Might Thievery ComboStrikeTracker chão:29)
+EVENTO andar 99 (19q): MORREU (nível 40, perto de monge anão, fazendo luta com monge anão, Monk Ghoul Ghoul Log Might Thievery ComboStrikeTracker chão:29)
+EVENTO andar 99 (19q): MORREU (nível 40, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul Log Might Thievery ComboStrikeTracker chão:29)
+EVENTO andar 99 (19q): MORREU (nível 40, perto de Anão Ancião, fazendo luta com Anão Ancião, CustomMob Log Might Thievery Degrade chão:2)
+EVENTO andar 99 (19q): MORREU (nível 40, perto de Anão Ancião, fazendo luta com Anão Ancião, CustomMob Log Might Thievery Degrade ComboStrikeTracker chão:2)
+EVENTO andar 99 (19q): MORREU (nível 40, perto de Anão Ancião, fazendo luta com Anão Ancião, CustomMob Log Might Thievery Degrade ComboStrikeTracker chão:2)
+EVENTO andar 99 (19q): MORREU (nível 40, perto de Anão Ancião, fazendo luta com Anão Ancião, CustomMob Log Might Thievery Degrade ComboStrikeTracker chão:2)
+EVENTO andar 99 (19q): MORREU (nível 40, perto de Anão Ancião, fazendo luta com Anão Ancião, CustomMob CustomMob Log Might Thievery Degrade ComboStrikeTracker chão:2)
+EVENTO andar 99 (19q): MORREU (nível 40, perto de Anão Blindado, fazendo luta com Anão Blindado, CustomMob Log Might Thievery Degrade ComboStrikeTracker chão:2)
+EVENTO andar 99 (19q): MORREU (nível 40, perto de Anão Blindado, fazendo luta com Anão Blindado, CustomMob Log Might Thievery Degrade ComboStrikeTracker chão:2)
+EVENTO andar 99 (19q): PULOU O ANDAR (morreu 12 vezes aqui (último: Anão Blindado)): vai para o próximo
+MAPA andar 99 (36x41) herói em 558
+####################################
+####################################
+#############??????#################
+#############??#???#################
+#############?...??#################
+##############...#?#######......####
+##..........#?...??#######.#########
+##.#.#..#.#.#?.#???#######.##....###
+##..........#?.????#######.##....###
+##.#.#..#.#.#################..>.###
+##..........................#....###
+##.#.#..#.#...#.#..#.#..#.#.#....###
+##..........................########
+##.#.#..#.#.................#...####
+##..........................#.#.####
+#############.#.#.@#.#..#.#.#...####
+#########.###...............########
+#########...#.#.#..#.#..#.#.#...??##
+#########.###...............#...??##
+#########.###...............#..???##
+#########.###...............#..???##
+#############.#.#..#.#..#.#.#...??##
+####......###...............########
+####...<..############......########
+####......#..........#........######
+###########.########.#.#....#.######
+###########.########.#........######
+###########.########.#...##...######
+###########.##########........######
+#######.....##########.#....#.######
+#######.#.############........######
+#######...##########################
+#########.#......###################
+###########.......##################
+###########.......##################
+###########.......##################
+###########.......##################
+###########.......##################
+###########......###################
+####################################
+####################################
+JOGADOR andar=99 nome=19q nivel=40 vida=223 turnos=130 mortos=6 dado=1119 tomado=673 mortes=12 itens=0 ouro=233 seg=6
+EVENTO andar 100 (19r): MORREU (nível 40, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Log Might Thievery Degrade ComboStrikeTracker Chill chão:1)
+EVENTO andar 100 (19r): MORREU (nível 40, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Log Might Thievery ComboStrikeTracker chão:1)
+EVENTO andar 100 (19r): MORREU (nível 40, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Log Might Thievery chão:1)
+EVENTO andar 100 (19r): MORREU (nível 40, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Log Might Thievery ComboStrikeTracker Chill chão:1)
+EVENTO andar 100 (19r): MORREU (nível 40, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Log Might Thievery ComboStrikeTracker chão:1)
+EVENTO andar 100 (19r): MORREU (nível 40, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Log Might Thievery Chill chão:1)
+EVENTO andar 100 (19r): MORREU (nível 40, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Log Might Thievery ComboStrikeTracker Chill chão:1)
+EVENTO andar 100 (19r): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 100 (19r): mochila (17/41): AssassinsBlade ScaleArmor ScaleArmor WandOfPrismaticLight PotionOfPurity PotionOfLevitation PotionOfMindVision ScrollOfIdentify Ankh Ankh Ankh Ankh Stylus Fragments Bomb Waterskin VelvetPouch(4) fome=450
+EVENTO andar 100 (19r): comeu ração
+EVENTO andar 100 (19r): MORREU (nível 40, perto de monge anão, fazendo luta com monge anão, Monk Log Might Thievery ComboStrikeTracker chão:1)
+EVENTO andar 100 (19r): ABRIU porta trancada
+EVENTO andar 100 (19r): MORREU (nível 40, perto de Mímico Sombrio, fazendo luta com Mímico Sombrio, ShadowMimic Log Might Thievery ComboStrikeTracker chão:1)
+EVENTO andar 100 (19r): MORREU (nível 40, perto de mímico, fazendo luta com mímico, Mimic ShadowMimic Log Might Thievery ComboStrikeTracker chão:1)
+EVENTO andar 100 (19r): MORREU (nível 40, perto de mímico, fazendo luta com mímico, Mimic ShadowMimic Mimic Mimic Log Might Thievery ComboStrikeTracker chão:1)
+EVENTO andar 100 (19r): MORREU (nível 40, perto de mímico, fazendo luta com mímico, Mimic ShadowMimic Mimic Mimic Log Might Thievery ComboStrikeTracker chão:1)
+EVENTO andar 100 (19r): PULOU O ANDAR (morreu 12 vezes aqui (último: mímico)): vai para o próximo
+MAPA andar 100 (32x32) herói em 464
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+#####.....#....#....#.....######
+#####.....#....#....#.....######
+#####.....#....#....#.....######
+#####.....#....#....#.....######
+################################
+#####.....................######
+#####.....................######
+#####...#.......@.....#...######
+#####.....................######
+#####...#.............#...######
+#####.....................######
+#####.....................######
+################################
+#####.....#....#....#.....######
+#####.....#....#....#.....######
+#####.....#....#....#.....######
+#####.....#....#....#.....######
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+JOGADOR andar=100 nome=19r nivel=40 vida=223 turnos=375 mortos=6 dado=1621 tomado=692 mortes=12 itens=0 ouro=948 seg=8
+JOGADOR resultado=concluida (fim do trecho)
+JOGADOR andar=101 nome=19s nivel=40 vida=223 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=948 seg=0
+JOGADOR fim (fim do trecho) DUELIST andar=101 nivel=40 mortes=294 primeira_morte_andar=71 faltou_comida=5 missoes=4/8 gastou=1650 vendeu=0 runa=0 desmontou=5 forjou=2 poderes={} alquimia={} sem_tempo={luta com aranha da caverna=19; pegar item=7; luta com elemental de gelo=7; explorar=6; luta com gnoll xamã=89; luta com Monge Gélido=6; luta com Matriarca das Teias=3; luta com anão bruxo=39; luta com Arquibruxo Sombrio=63; descanso=1; descer=70; luta com Cristal de runa=50; luta com monge anão=1; luta com Anão Blindado=1; luta com Garimpeiro=2} portas=13 sementes=1 erros_do_robo=0 minutos=3 build=florete +13 | armadura de couro +12
+AVISO erros registrados no teste: 0
+FIM
