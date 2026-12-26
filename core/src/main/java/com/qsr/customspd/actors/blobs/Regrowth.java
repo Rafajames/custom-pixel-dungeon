@@ -62,6 +62,7 @@ public class Regrowth extends Blob {
 						Char ch = Actor.findChar( cell );
 						if (ch != null
 								&& !ch.isImmune(this.getClass())
+								&& !com.qsr.customspd.james.Druid.plantFriend(ch)
 								&& off[cell] > 1) {
 							Buff.prolong( ch, Roots.class, TICK );
 						}

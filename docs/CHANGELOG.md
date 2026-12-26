@@ -1,5 +1,11 @@
 # Changelog
 
+## Druida amiga do mato
+
+- A Druida enxerga através da grama alta, em qualquer forma.
+- Raízes e plantas não prendem mais a Druida: nem a varinha de regeneração dela, nem as plantas na água, nem as raízes de um inimigo.
+- A ceguerva não cega nem aleija mais a Druida. Nos inimigos tudo continua igual.
+
 ## Erros que fechavam ou travavam a partida
 
 - A partida salva com as abelhas da Druida volta a abrir.

@@ -1,6 +1,10 @@
 # Druida (personagem novo: é mulher; tomou a vaga do Elemental)
 
 ## Pronto
+- **Amiga do mato** (James 26/12, no branch `claude/project-thread-oitfsk`, espera o ok dele): em qualquer forma ela enxerga
+  através do mato alto, e raiz ou planta nenhuma a prende, cega ou aleija (`Druid.plantFriend`): varinha de regeneração,
+  plantas na água, nuvem de regeneração, ceguerva e punho de Yog. Teia, armadilha e gelo continuam prendendo; fogo, gelo e
+  veneno das sementes continuam com o talento Amiga das Plantas. Vitrine `mato`; prévia /mnt/project-files/druida/mato/.
 - **Especial: Enxame** (24/12, `BeeSwarm`): abelhas bem pequenas (pedido do James) ferroam por 5 turnos e passam ao próximo inimigo.
 - Proposta das sementes (19/12): Claude Doc https://claude.ai/artifact/K8s9QMiiuSNYiS1W2MDtib
   (12 sementes do jogo, qual vira ataque, 4 sementes novas, crítica). Ainda sem resposta às decisões.

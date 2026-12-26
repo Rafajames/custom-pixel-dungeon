@@ -480,7 +480,7 @@ public class Elements {
 	public static class Vines extends Puddle {
 		@Override
 		void touch(Char ch) {
-			Buff.prolong(ch, Roots.class, 2f);
+			if (!Druid.plantFriend(ch)) Buff.prolong(ch, Roots.class, 2f);
 		}
 
 		@Override
@@ -491,7 +491,8 @@ public class Elements {
 
 		@Override
 		public String tileDesc() {
-			return Tr.t("Water plants. They root anyone standing in them.");
+			return Druid.is(Dungeon.hero) ? Tr.t("Water plants. They root anyone standing in them, except you.")
+					: Tr.t("Water plants. They root anyone standing in them.");
 		}
 	}
 

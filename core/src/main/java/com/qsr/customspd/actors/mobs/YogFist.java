@@ -338,7 +338,7 @@ public abstract class YogFist extends Mob {
 			Char enemy = this.enemy;
 			if (hit( this, enemy, true )) {
 
-				Buff.affect( enemy, Roots.class, 3f );
+				if (!com.qsr.customspd.james.Druid.plantFriend(enemy)) Buff.affect( enemy, Roots.class, 3f );
 
 			} else {
 
