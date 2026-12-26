@@ -103,6 +103,9 @@ public class Duelo {
 		boolean pet, knight, copy;
 		/** cópias equipadas: 1 = arma e armadura, 2 = varinha e armadura; melhorias dos itens, -1 = as mesmas da arma do herói */
 		int gear = 0, gearUp;
+		/** forma da Druida (-1 = a de sempre) e se ela recua, deixando o rastro */
+		int form = -1;
+		boolean retreat;
 		Style gear(int kind, int up) { gear = kind; gearUp = up; return this; }
 		Style servants(int n) { servants = n; return this; }
 		Style allies(boolean knight, boolean copy) {
@@ -141,7 +144,19 @@ public class Duelo {
 		if (way != null && !way.isEmpty()) for (Style s : STYLES.toArray(new Style[0])) if (!s.name.contains(way)) STYLES.remove(s);
 	}
 
+	private static final boolean FORMS = "1".equals(System.getenv("JAMES_FORMAS"));
+
 	private static void all() {
+		if (FORMS) {
+			String[] names = {"fogo", "gelo", "ar", "grama"};
+			for (int r = 0; r < 2; r++) for (int f = 0; f < 4; f++) {
+				Style s = new Style(names[f] + (r == 0 ? " parada" : " recuando"), HeroClass.DRUID, ElementalForm.SUBCLASS, Fists.LAVA + f);
+				s.form = f;
+				s.retreat = r == 1;
+				STYLES.add(s);
+			}
+			return;
+		}
 		HeroSubClass none = HeroSubClass.NONE;
 		add("golpe", HeroClass.WARRIOR, none);
 		add("gladiador", HeroClass.WARRIOR, HeroSubClass.GLADIATOR);
@@ -233,12 +248,12 @@ public class Duelo {
 				if (prey == null || Random.Int(2) == 0) prey = m;
 			}
 			if (prey == null) return;
-			if (prey == hero) hero.HP = hero.HT;
+			if (prey == hero) hero.HP = full(hero);
 			int before = prey.HP + prey.shielding();
 			attack(prey);
 			if (prey == hero) {
 				lost += Math.max(0, before - hero.HP - hero.shielding());
-				hero.HP = hero.HT;
+				hero.HP = full(hero);
 			}
 		}
 
@@ -374,7 +389,7 @@ public class Duelo {
 			t.lo = Math.round((1 + stage[3]) * (1 + 0.02f * extra));
 			t.hi = Math.round((5 + stage[3] * 5 / 4) * (1 + 0.02f * extra));
 			t.hit = Math.round((8 + stage[3] * 6 / 5) * (1 + 0.012f * extra));
-			if (ranged(s.cls)) t.waitUntil = Actor.now() + TURNS / 2f;
+			if (ranged(s.cls) && s.form < 0) t.waitUntil = Actor.now() + TURNS / 2f;
 			GameScene.add(t);
 			t.HP = t.HT = 1000000;
 			targets.add(t);
@@ -388,7 +403,16 @@ public class Duelo {
 		gearUp(hero, s, stage);
 		if (s.copy) PactCopy.create(hero, 1);
 		if (s.sub == HeroSubClass.FLAMELORD && hero.pointsInTalent(Talent.SC_FLAMELORD_2) == 0) hero.upgradeTalent(Talent.SC_FLAMELORD_2);
-		if (s.sub == ElementalForm.SUBCLASS) PowerCheck.form(hero, 0);
+		if (s.sub == ElementalForm.SUBCLASS) PowerCheck.form(hero, Math.max(0, s.form));
+		if (s.form >= 0) {
+			if (stage[0] >= 30) {
+				Talent heart = com.qsr.customspd.james.DruidTalents.ELEMENTAL4[s.form];
+				for (int i = 0; i < 4; i++) hero.upgradeTalent(heart);
+				for (int i = 0; i < 2; i++) hero.upgradeTalent(Talent.SC_FROSTLORD_2);
+			}
+			hero.HT *= 10;
+			hero.HP = full(hero);
+		}
 		Dungeon.observe();
 	}
 
@@ -512,7 +536,12 @@ public class Duelo {
 		if (GameScene.isCellSelecting()) GameScene.cancelCellSelector();
 		//Berserker: a raiva só sobe apanhando; aqui ele leva 8% da vida por turno
 		if (!DEFENSE && s.sub == HeroSubClass.BERSERKER && refusedAt != Actor.now()) Buff.affect(hero, Berserk.class).damage(hero.HT * 8 / 100);
-		if (s.sub == ElementalForm.SUBCLASS) PowerCheck.form(hero, 0);
+		if (s.sub == ElementalForm.SUBCLASS) PowerCheck.form(hero, Math.max(0, s.form));
+		if (s.form >= 0) {
+			//o que ela curou desde a última vez desconta do que perdeu
+			lost -= hero.HP - full(hero);
+			hero.HP = full(hero);
+		}
 
 		if (refusedAt != Actor.now()) {
 			refusedAt = Actor.now();
@@ -543,6 +572,27 @@ public class Duelo {
 			if (p == 40 && alive(SpectralDouble.class) >= 1) continue;
 			core.cast(hero, p, near.pos);
 			return;
+		}
+
+		if (s.retreat && adjacent && turn++ % 2 == 0) {
+			int best = -1;
+			float far = 0;
+			for (int n : com.watabou.utils.PathFinder.NEIGHBOURS8) {
+				int c = hero.pos + n;
+				if (!PowerCheck.inField(c) || !Dungeon.level.passable[c] || Actor.findChar(c) != null) continue;
+				float d = 0;
+				for (Target t : targets) d += Dungeon.level.trueDistance(c, t.pos);
+				//longe dos inimigos, sem se encurralar no canto
+				d = d / targets.size() - 0.35f * Dungeon.level.trueDistance(c, PowerCheck.cell(0, 0));
+				if (best < 0 || d > far) {
+					best = c;
+					far = d;
+				}
+			}
+			if (best >= 0) {
+				if (hero.handle(best)) hero.next();
+				return;
+			}
 		}
 
 		if (MetaForm.current(hero) >= 0) {
@@ -613,6 +663,13 @@ public class Duelo {
 		}
 		if (hero.handle(near.pos)) hero.next();
 		else hero.rest(false);
+	}
+
+	private static int turn = 0;
+
+	/** nas lutas das formas ela luta com a vida pela metade, para a cura aparecer */
+	private static int full(Hero hero) {
+		return FORMS ? hero.HT / 2 : hero.HT;
 	}
 
 	private static int alive(Class<? extends Mob> type) {

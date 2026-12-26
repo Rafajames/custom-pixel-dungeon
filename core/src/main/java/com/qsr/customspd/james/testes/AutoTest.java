@@ -685,6 +685,10 @@ public class AutoTest {
 			MapShow.frame(DIR);
 			return;
 		}
+		if (PortalShow.busy()) {
+			PortalShow.frame(DIR);
+			return;
+		}
 		if (TownShow.busy()) {
 			TownShow.frame(DIR);
 			return;
@@ -778,6 +782,7 @@ public class AutoTest {
 				else if (DanoShow.ON) DanoShow.frame(DIR);
 				else if (MapShow.ON) MapShow.frame(DIR);
 				else if (ForjaShow.ON) ForjaShow.frame(DIR);
+				else if (PortalShow.ON) PortalShow.frame(DIR);
 				else if (TownShow.ON) TownShow.frame(DIR);
 				else if (AmuletShow.ON) AmuletShow.frame(DIR);
 				else if (ArenaShow.ON) ArenaShow.frame(DIR);
@@ -1236,8 +1241,8 @@ public class AutoTest {
 					&& !Dungeon.level.pit[c] && com.qsr.customspd.actors.Actor.findChar(c) == null) spot = c;
 		}
 		boolean elem = ElementalForm.elementOf(new com.qsr.customspd.plants.Firebloom.Seed()) == 0
-				&& ElementalForm.elementOf(new com.qsr.customspd.plants.Blindweed.Seed()) == 3
-				&& ElementalForm.elementOf(new com.qsr.customspd.plants.Sungrass.Seed()) < 0;
+				&& ElementalForm.elementOf(new com.qsr.customspd.plants.Sungrass.Seed()) == 3
+				&& ElementalForm.elementOf(new com.qsr.customspd.plants.Blindweed.Seed()) < 0;
 		if (spot >= 0) {
 			ElementalForm f = com.qsr.customspd.actors.buffs.Buff.affect(hero, ElementalForm.class);
 			f.element = 0;
@@ -1246,11 +1251,19 @@ public class AutoTest {
 			ElementalForm.trail(hero, spot);
 			elem &= com.qsr.customspd.actors.blobs.Blob.volumeAt(spot, com.qsr.customspd.actors.blobs.Fire.class) > 0;
 			elem &= hero.isImmune(com.qsr.customspd.actors.buffs.Burning.class);
+			//forma de grama (James 26/12): espinheiro no rastro, e ela não fica presa nele
+			f.element = 3;
+			f.setImmunities();
+			ElementalForm.trail(hero, spot);
+			elem &= com.qsr.customspd.actors.blobs.Blob.volumeAt(spot, com.qsr.customspd.james.Thorns.class) > 0;
+			elem &= hero.isImmune(com.qsr.customspd.actors.buffs.Roots.class) && !hero.isImmune(com.qsr.customspd.actors.buffs.Burning.class);
+			com.qsr.customspd.actors.blobs.Blob th = Dungeon.level.blobs.get(com.qsr.customspd.james.Thorns.class);
+			if (th != null) th.clear(spot);
 			f.detachQuiet();
 			com.qsr.customspd.actors.blobs.Blob fb = Dungeon.level.blobs.get(com.qsr.customspd.actors.blobs.Fire.class);
 			if (fb != null) fb.clear(spot);
 		}
-		log((elem ? "OK" : "FALHA") + " druida elemental: semente certa, rastro de fogo e sem se queimar");
+		log((elem ? "OK" : "FALHA") + " druida elemental: semente certa, rastro de fogo e de espinhos, sem sofrer com eles");
 		metaCheck(hero);
 	}
 
