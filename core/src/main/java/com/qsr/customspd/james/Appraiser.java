@@ -64,6 +64,9 @@ public class Appraiser extends NPC {
 		return a;
 	}
 
+	/** itens à venda (a prévia mostra a janela da loja) */
+	public ArrayList<Item> stockList() { return stock; }
+
 	@Override public String name() { return Tr.t("Appraiser"); }
 	@Override public String description() { return Tr.t("Identifies your items for gold, and buys and sells them at its own prices."); }
 	@Override public int defenseSkill(Char enemy) { return INFINITE_EVASION; }
