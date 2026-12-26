@@ -19,7 +19,8 @@ public class TeleportRune extends Item {
 
 	private static final String AC_USE = "TELEPORT";
 	private static final int START = 3, LIMIT = 10;
-	private static final float RECHARGE = 60f;
+	/** turnos por carga; era 60 até 26/12 (James: "demora mais a ser recarregada, porque ela é muito roubada") */
+	public static final float RECHARGE = 300f;
 
 	private int charges = START, max = START, used = 0;
 	private float partial = 0;
@@ -47,6 +48,16 @@ public class TeleportRune extends Item {
 		}
 		updateQuickslot();
 	}
+
+	/** runa cheia, com as 10 cargas: leva a uma vila aberta, só de ida, e gasta todas */
+	public void toTown(Hero hero, int town) {
+		if (!full() || !WndRuneTown.towns().contains(town)) return;
+		if (!Cheats.charges()) charges = 0;
+		updateQuickslot();
+		Portal.travel(Towns.KEYS[town]);
+	}
+
+	public boolean full() { return charges >= LIMIT; }
 
 	public int charges() { return charges; }
 
@@ -108,7 +119,7 @@ public class TeleportRune extends Item {
 	}
 
 	@Override public String name() { return Tr.t("teleport rune"); }
-	@Override public String desc() { return Tr.t("Tap it and choose any place you already know. Each teleport spends 1 charge, which returns over time.\n\nCharges: ") + charges + Tr.t(" of ") + max + Tr.t(". The more it is used, the more charges it holds (up to ") + LIMIT + ")."; }
+	@Override public String desc() { return Tr.t("Tap it and choose any place you already know. Each teleport spends 1 charge, which slowly returns over time. With all 10 charges, it can also take you to a town you have already opened, one way, spending them all.\n\nCharges: ") + charges + Tr.t(" of ") + max + Tr.t(". The more it is used, the more charges it holds (up to ") + LIMIT + ")."; }
 	@Override public boolean isUpgradable() { return false; }
 	@Override public boolean isIdentified() { return true; }
 	@Override public ItemSprite.Glowing glowing() { return new ItemSprite.Glowing(0xFFFFFF, 3f); }
@@ -131,6 +142,11 @@ public class TeleportRune extends Item {
 			GLog.w(Tr.t("The rune is out of charges."));
 			return;
 		}
+		if (full() && !WndRuneTown.towns().isEmpty()) GameScene.show(new WndRuneTown(this, hero));
+		else choosePlace(hero);
+	}
+
+	void choosePlace(final Hero hero) {
 		GameScene.selectCell(new CellSelector.Listener() {
 			@Override
 			public void onSelect(Integer cell) {

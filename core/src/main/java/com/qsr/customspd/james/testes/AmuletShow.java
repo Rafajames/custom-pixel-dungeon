@@ -1,5 +1,6 @@
 package com.qsr.customspd.james.testes;
 
+import com.qsr.customspd.james.Candles;
 import com.qsr.customspd.james.FakeAmulet;
 import com.qsr.customspd.james.Place;
 import com.qsr.customspd.james.Priestess;
@@ -33,6 +34,7 @@ public class AmuletShow {
 	private static int step = 0, frame = 0, wait = 0;
 	private static boolean started = false, asked = false;
 	private static String dir;
+	private static com.qsr.customspd.james.TeleportRune fullRune;
 
 	public static boolean busy() {
 		return ON && started;
@@ -42,6 +44,7 @@ public class AmuletShow {
 		switch (step) {
 			case 0: case 2: return FakeAmulet.bossFloor();
 			case 3: return Regions.floor(FakeAmulet.SCROLL_FLOOR);
+			case 6: case 9: return Regions.floor(Candles.FLOORS[0]);
 			default: return "Town";
 		}
 	}
@@ -62,7 +65,7 @@ public class AmuletShow {
 		dir = d;
 		started = true;
 		Game.fixedStep = 1 / 30f;
-		if (step > 4) {
+		if (step > 11) {
 			Game.fixedStep = 0;
 			AutoTest.log("OK previa amuleto falso");
 			AutoTest.finish();
@@ -130,6 +133,115 @@ public class AmuletShow {
 						if (frame == 80) shot("amuleto_9_livre_vila");
 						if (frame == 82) next();
 					}
+					break;
+				case 5: //velas: o pedido
+				case 7: //velas: a entrega
+					Priestess b = null;
+					for (Mob m : Dungeon.level.mobs) if (m instanceof Priestess) b = (Priestess) m;
+					if (b == null) break;
+					if (frame == 20) {
+						closeAll();
+						hero.pos = free(b.pos, 1);
+						hero.sprite.place(hero.pos);
+						Dungeon.observe();
+						look(b.pos);
+						com.qsr.customspd.james.Ending.state(hero).questsDone |= ~(1 << com.qsr.customspd.james.QuestLine.CANDLES) & 0x1FFF & ~2; //chegou a vez dela na fila
+						if (step == 7) new Candles.Candle().quantity(2).collect();
+						b.interact(hero);
+					}
+					if (frame == 50) shot(step == 5 ? "velas_1_pedido" : "velas_3_entrega");
+					if (frame == 52) {
+						if (step == 5) Candles.accept(hero);
+						next();
+					}
+					break;
+				case 6:
+					if (frame == 20) {
+						closeAll();
+						for (Heap h : Dungeon.level.heaps.valueList()) {
+							if (h.peek() instanceof Candles.Candle) {
+								AutoTest.log("vela a " + Dungeon.level.distance(hero.pos, h.pos) + " casas da entrada");
+								hero.pos = free(h.pos, 1);
+								hero.sprite.place(hero.pos);
+								Dungeon.observe();
+								look(h.pos);
+							}
+						}
+					}
+					if (frame == 45) shot("velas_2_andar8");
+					if (frame == 47) {
+						take(Candles.Candle.class);
+						next();
+					}
+					break;
+				case 9: //runa cheia: o menu das vilas e a ida
+					if (frame == 20) {
+						closeAll();
+						for (Item old : hero.belongings.getAllItems(com.qsr.customspd.james.TeleportRune.class)) old.detachAll(hero.belongings.backpack);
+						com.watabou.utils.Bundle b1 = new com.watabou.utils.Bundle();
+						b1.put("charges", 10);
+						b1.put("max", 10);
+						fullRune = new com.qsr.customspd.james.TeleportRune();
+						fullRune.restoreFromBundle(b1);
+						fullRune.quantity(1);
+						fullRune.collect();
+						com.qsr.customspd.james.Ending.state(hero).bossDown |= 7;
+						fullRune.execute(hero, fullRune.defaultAction());
+					}
+					if (frame == 45) shot("runa_menu");
+					if (frame == 47) {
+						closeAll();
+						boolean closed;
+						Dungeon.level.locked = true;
+						closed = com.qsr.customspd.james.WndRuneTown.towns().isEmpty();
+						Dungeon.level.locked = false;
+						AutoTest.log((closed ? "OK" : "FALHA") + " runa: sem vilas durante a luta com o chefe");
+						fullRune.toTown(hero, 0);
+						step = 10;
+						frame = wait = 0;
+						asked = true; //quem tem de levar à vila é a runa, não a prévia
+					}
+					break;
+				case 10:
+					if (frame == 20) {
+						com.qsr.customspd.james.TeleportRune r = hero.belongings.getItem(com.qsr.customspd.james.TeleportRune.class);
+						AutoTest.log((r != null && r.charges() == 0 ? "OK" : "FALHA") + " runa levou à vila e ficou sem carga");
+						next();
+					}
+					break;
+				case 11: //fila de missões: quem espera a vez, e quem paga indica o próximo
+					com.qsr.customspd.james.Ending.State line = com.qsr.customspd.james.Ending.state(hero);
+					if (frame == 20) {
+						closeAll();
+						line.questsDone = line.questsTaken = 0;
+						for (Mob m : Dungeon.level.mobs) if (m instanceof com.qsr.customspd.james.Villager.Farmer) m.interact(hero);
+					}
+					if (frame == 40) shot("fila_1_espera");
+					if (frame == 42) {
+						closeAll();
+						new com.qsr.customspd.james.HammerQuest.Hammer().collect();
+						com.qsr.customspd.james.HammerQuest.reward(hero, 0);
+					}
+					if (frame == 62) shot("fila_2_indica");
+					if (frame == 64) next();
+					break;
+				case 8: //armas de recompensa das missões (Morag, Ysolde e o Rei)
+					int grade = frame / 30;
+					if (frame == 5) { //o pedido de Morag: 20 esqueletos
+						closeAll();
+						com.qsr.customspd.james.Towns.TownFolk morag = new com.qsr.customspd.james.Towns.TownFolk();
+						morag.who(0);
+						morag.talk(hero);
+					}
+					if (frame == 25) shot("caca_morag");
+					if (frame % 30 == 5 && grade >= 1 && grade <= 3) {
+						closeAll();
+						Item hand = hero.belongings.weapon;
+						if (hand != null) hand.level(new int[]{0, 4, 14, 20}[grade]);
+						GameScene.show(new com.qsr.customspd.windows.WndInfoItem(com.qsr.customspd.james.Prize.forHero(hero, grade)));
+					}
+					if (frame % 30 == 25 && grade >= 1 && grade <= 3) shot("premio_" + grade);
+					if (frame == 120) next();
 					break;
 				case 2:
 					if (frame == 20) {

@@ -2,11 +2,14 @@ package com.qsr.customspd.james;
 
 import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Dungeon;
-import com.qsr.customspd.Statistics;
 import com.qsr.customspd.actors.Char;
 import com.qsr.customspd.actors.buffs.Buff;
 import com.qsr.customspd.actors.hero.Hero;
+import com.qsr.customspd.actors.mobs.Brute;
 import com.qsr.customspd.actors.mobs.Mob;
+import com.qsr.customspd.actors.mobs.Monk;
+import com.qsr.customspd.actors.mobs.Skeleton;
+import com.qsr.customspd.actors.mobs.Succubus;
 import com.qsr.customspd.items.Generator;
 import com.qsr.customspd.items.Item;
 import com.qsr.customspd.items.potions.Potion;
@@ -59,7 +62,7 @@ public class Towns {
 	// ---------------- moradores ----------------
 
 	public static final int KILL = 0, ITEM = 1, GOLD = 2, DEEP = 3;
-	static final int R_UPGRADE = 0, R_RING = 1, R_WAND = 2, R_ARTIFACT = 3, R_STRENGTH = 4, R_HEALING = 5, R_UPGRADE2 = 6;
+	static final int R_UPGRADE = 0, R_RING = 1, R_WAND3 = 2, R_ARTIFACT = 3, R_STRENGTH = 4, R_HEALING = 5, R_LEGENDARY = 6, R_RING4 = 7, R_RARE = 8;
 
 	public static class Quest {
 		public final int id, kind, amount, reward;
@@ -108,8 +111,8 @@ public class Towns {
 			// ---- Carn Dubh: vilarejo entre ruínas e o cemitério (Prisão e terror)
 			new Folk(1, '1', Tr.n("Morag, the Gravedigger"), VillagerSprite.Woman.class, 1,
 					Tr.n("Tends the cemetery of Carn Dubh. She has dirt up to her elbows and the dark circles of someone who doesn't sleep."),
-					new Quest(0, KILL, 25, null, R_UPGRADE,
-							Tr.n("Ever since the prison fell, the dead down there don't rest, and I hear it all from here. Defeat 25 enemies in the dungeon and maybe I'll sleep tonight. I'll pay with a Scroll of Upgrade."),
+					new Quest(0, KILL, 20, Skeleton.class, R_RARE,
+							Tr.n("Ever since the prison fell, the dead down there don't rest, and I hear it all from here. Defeat 20 skeletons and maybe I'll sleep tonight. I'll pay with a Rare weapon, buried with someone of your trade."),
 							Tr.n("Silence, at last. Here, you've earned it.")),
 					Tr.n("Every grave here has a name. The ones down there don't."),
 					Tr.n("Don't step on the tall grass in the cemetery. Out of respect."),
@@ -141,15 +144,15 @@ public class Towns {
 			// ---- Caer Rhew: forte do gelo, forja e lago congelado (Cavernas e gelo)
 			new Folk(2, '1', Tr.n("Eithne, the Smith"), VillagerSprite.Smith.class, 0,
 					Tr.n("The smith of Caer Rhew. Says the best steel is tempered in snow."),
-					new Quest(2, ITEM, 15, Fragments.class, R_UPGRADE,
-							Tr.n("The cold cracks any metal that comes from outside. Bring me 15 fragments and I'll pay you with a Scroll of Upgrade."),
-							Tr.n("Excellent fragments. Take the scroll and don't let your blade freeze.")),
+					new Quest(2, ITEM, 15, Fragments.class, R_STRENGTH,
+							Tr.n("The cold cracks any metal that comes from outside. Bring me 15 fragments and I'll pay you with a Potion of Strength."),
+							Tr.n("Excellent fragments. Take the potion and don't let your blade freeze.")),
 					Tr.n("The forge is the only warm place in this town."),
 					Tr.n("The DM-300 was made of a steel I'd give an arm to study.")),
 			new Folk(2, '2', Tr.n("Lorcan, the Hunter"), VillagerSprite.Man.class, 1,
 					Tr.n("A fur hunter from Caer Rhew. Knows the caves by their smell."),
-					new Quest(3, KILL, 40, null, R_WAND,
-							Tr.n("The gnolls and kobolds are coming out of their burrows and stealing our game. Defeat 40 enemies in the dungeon and I'll give you a wand I took from a gnoll shaman."),
+					new Quest(3, KILL, 15, Brute.class, R_WAND3,
+							Tr.n("The gnoll brutes are coming out of their burrows and stealing our game. Defeat 15 gnoll brutes and I'll give you a +3 wand I took from a gnoll shaman."),
 							Tr.n("The burrows have gone quiet. The wand is yours.")),
 					Tr.n("A gnoll's footprint in the ice lasts three days."),
 					Tr.n("Down in Lava and Dragon, not even snow survives.")),
@@ -178,8 +181,8 @@ public class Towns {
 			// ---- Camulodun: cidade murada (Cidade e torre)
 			new Folk(3, '1', Tr.n("Captain Cathal"), VillagerSprite.Smith.class, 0,
 					Tr.n("Captain of the guard of Camulodun. Still wears armor polished since the days the city had a king."),
-					new Quest(5, KILL, 50, null, R_ARTIFACT,
-							Tr.n("The King's dwarves down below are sending scouts up to our walls. Defeat 50 enemies in the dungeon and I'll hand you an artifact from the guard's treasury."),
+					new Quest(5, KILL, 20, Monk.class, R_ARTIFACT,
+							Tr.n("The King's dwarf monks are climbing up to our walls. Defeat 20 dwarf monks and I'll hand you an artifact from the guard's treasury."),
 							Tr.n("The walls thank you. This artifact is yours.")),
 					Tr.n("Camulodun has never fallen. Yet."),
 					Tr.n("The gate closes at nightfall. No exceptions, not even for heroes.")),
@@ -192,8 +195,8 @@ public class Towns {
 					Tr.n("The Towers down below used to be libraries too. Now they are just towers.")),
 			new Folk(3, '3', Tr.n("Lady Fionnuala"), VillagerSprite.Baker.class, 0,
 					Tr.n("A noblewoman of Camulodun. Rich, bored and very interested in heroes."),
-					new Quest(7, GOLD, 600, null, R_STRENGTH,
-							Tr.n("I'm raising gold to rebuild the clock tower. Donate 600 gold and I'll give you a Potion of Strength my grandfather brought from the Castles."),
+					new Quest(7, GOLD, 1500, null, R_STRENGTH,
+							Tr.n("I'm raising gold to rebuild the clock tower. Donate 1500 gold and I'll give you a Potion of Strength my grandfather brought from the Castles."),
 							Tr.n("How generous! Take the potion, and come back for tea.")),
 					Tr.n("A hero! Sit down, tell me everything."),
 					Tr.n("My grandfather used to say the Castles down below were prettier than ours.")),
@@ -216,8 +219,8 @@ public class Towns {
 			// ---- Emain Ard: a capital alta (Salões, abismo e espaço)
 			new Folk(4, '1', Tr.n("King Conaire"), VillagerSprite.Elder.class, 0,
 					Tr.n("King of Emain Ard, the high capital. Rules a kingdom that ends at the edge of the abyss."),
-					new Quest(8, DEEP, 130, null, R_UPGRADE2,
-							Tr.n("The Abyss and the Void swallow my scouts. Reach floor 130 and come back to tell me what you saw. I'll pay with two Scrolls of Upgrade."),
+					new Quest(8, DEEP, 130, null, R_LEGENDARY,
+							Tr.n("The Abyss and the Void swallow my scouts. Reach floor 130 and come back to tell me what you saw. I'll pay with a Legendary weapon from my treasury, fit for your hands."),
 							Tr.n("So it's true... Here, and may the kingdom remember you.")),
 					Tr.n("Emain Ard was built on the highest point in the world. And still the abyss comes close."),
 					Tr.n("A knight of mine, Aldric, went down long ago. If you find him, don't trust what he has become.")),
@@ -230,8 +233,8 @@ public class Towns {
 					Tr.n("From the Laboratory down below comes a light that belongs to neither sun nor moon.")),
 			new Folk(4, '3', Tr.n("Scáthach, the Weapon Master"), VillagerSprite.Woman.class, 1,
 					Tr.n("Trains the king's guards in the courtyard. They say she has never lost a duel."),
-					new Quest(10, KILL, 60, null, R_RING,
-							Tr.n("You want to train with me? Prove yourself first. Defeat 60 enemies in the dungeon and I'll give you the ring I won at my first tournament."),
+					new Quest(10, KILL, 25, Succubus.class, R_RING4,
+							Tr.n("You want to train with me? Prove yourself first. Defeat 25 succubi and I'll give you the +4 ring I won at my first tournament."),
 							Tr.n("Not bad. The ring is yours, and the courtyard is open.")),
 					Tr.n("Firm feet, high guard."),
 					Tr.n("The demons of the Halls hit hard, but they defend poorly.")),
@@ -292,7 +295,7 @@ public class Towns {
 
 		private int who = 0;
 
-		void who(int i) {
+		public void who(int i) {
 			who = i;
 			spriteClass = FOLK[i].sprite;
 			if (FOLK[i].range == 0) properties.add(Property.IMMOVABLE);
@@ -323,6 +326,11 @@ public class Towns {
 			GameScene.show(new WndMessage(label() + ": " + text));
 		}
 
+		private void deliver(Hero hero, Log log, Quest q) {
+			Towns.complete(hero, log, q);
+			say(Tr.t(q.thanks) + QuestLine.next(hero, folk().town, q.id));
+		}
+
 		public void talk(final Hero hero) {
 			//o Taverneiro de Camulodun guarda a missão do Pergaminho dos Três Mestres
 			if (folk().town == 3 && folk().slot == '4' && Masters.talk(hero, label())) return;
@@ -332,18 +340,22 @@ public class Towns {
 				say(Random.element(lines()));
 				return;
 			}
+			final int town = folk().town;
 			if ((log.taken & (1 << q.id)) == 0) {
+				if (!QuestLine.open(hero, town, q.id)) {
+					say(Random.element(lines()) + "\n\n" + QuestLine.wait(hero, town, q.id));
+					return;
+				}
 				GameScene.show(new WndOptions(label(), Tr.t(q.ask), Tr.t("Accept quest"), Tr.t("Not now")) {
 					@Override protected void onSelect(int index) {
 						if (index != 0) return;
 						log.taken |= 1 << q.id;
-						log.start[q.id] = Statistics.enemiesSlain;
 						GLog.p(Tr.t("Quest accepted."));
+						if (Towns.ready(hero, log, q)) deliver(hero, log, q); //já tinha o que foi pedido
 					}
 				});
 			} else if (Towns.ready(hero, log, q)) {
-				Towns.complete(hero, log, q);
-				say(Tr.t(q.thanks));
+				deliver(hero, log, q);
 			} else {
 				say(Tr.t("Not yet. ") + Towns.progress(hero, log, q) + "\n\n" + Tr.t(q.ask));
 			}
@@ -364,11 +376,11 @@ public class Towns {
 
 	// ---------------- missões ----------------
 
-	/** missões dos povoados: aceitas, concluídas e o placar de inimigos quando cada uma foi aceita */
+	/** missões dos povoados: aceitas, concluídas e quantos inimigos pedidos já caíram desde que cada uma foi aceita */
 	public static class Log extends Buff {
 		{ revivePersists = true; }
 		public int taken = 0, done = 0;
-		public int[] start = new int[32];
+		public int[] kills = new int[32];
 
 		@Override public boolean act() { spend(TICK * 10); return true; }
 
@@ -377,7 +389,7 @@ public class Towns {
 			super.storeInBundle(b);
 			b.put("taken", taken);
 			b.put("done", done);
-			b.put("start", start);
+			b.put("kills", kills);
 		}
 
 		@Override
@@ -385,8 +397,7 @@ public class Towns {
 			super.restoreFromBundle(b);
 			taken = b.getInt("taken");
 			done = b.getInt("done");
-			if (b.contains("start")) start = b.getIntArray("start");
-			if (start == null || start.length < 32) start = new int[32];
+			kills = b.getIntArray("kills");
 		}
 	}
 
@@ -411,9 +422,31 @@ public class Towns {
 		}
 	}
 
+	/** o andar mais raso, na região do povoado que dá a missão, onde o inimigo pedido nasce; 0 se um mod o tirou de lá */
+	public static int firstFloor(Quest q) {
+		int region = 0;
+		for (Folk f : FOLK) if (f.quest == q) region = f.town;
+		return QuestLine.firstFloor(q.item, Regions.BOSS[region - 1] + 1, Regions.BOSS[region]);
+	}
+
+	/** um inimigo caiu (ou virou aliado): conta nas missões aceitas que pedem esse tipo, com as variantes dele */
+	public static void slain(Mob mob) {
+		if (Dungeon.hero == null) return;
+		QuestLine.slain(mob);
+		Log log = Dungeon.hero.buff(Log.class);
+		if (log == null || (log.taken & ~log.done) == 0) return;
+		for (Folk f : FOLK) {
+			Quest q = f.quest;
+			if (q == null || q.kind != KILL || (log.taken & (1 << q.id)) == 0 || (log.done & (1 << q.id)) != 0) continue;
+			//mapa de mod sem esse inimigo: vale qualquer um, para a missão nunca ficar impossível
+			if (log.kills[q.id] >= q.amount || (!q.item.isInstance(mob) && firstFloor(q) > 0)) continue;
+			QuestLine.tell(Tr.t(f.name), ++log.kills[q.id], q.amount);
+		}
+	}
+
 	static int have(Hero hero, Log log, Quest q) {
 		switch (q.kind) {
-			case KILL: return Statistics.enemiesSlain - log.start[q.id];
+			case KILL: return log.kills[q.id];
 			case ITEM: return count(hero, q.item);
 			case GOLD: return Dungeon.gold;
 			default: return Regions.deepest();
@@ -427,7 +460,11 @@ public class Towns {
 	public static String progress(Hero hero, Log log, Quest q) {
 		int n = Math.max(0, Math.min(q.amount, have(hero, log, q)));
 		switch (q.kind) {
-			case KILL: return Tr.t("Enemies defeated: ") + n + Tr.t(" of ") + q.amount + ".";
+			case KILL: {
+				int first = firstFloor(q);
+				return Tr.t("Enemies defeated: ") + n + Tr.t(" of ") + q.amount + "."
+						+ (first > 0 ? " " + Tr.t("They live from floor %d on.", first) : " " + Tr.t("Any enemy counts."));
+			}
 			case GOLD: return Tr.t("You have ") + Dungeon.gold + Tr.t(" gold.");
 			case DEEP: return Tr.t("Deepest floor reached: ") + Regions.deepest() + ".";
 			default: return Tr.t("You have ") + n + Tr.t(" of ") + q.amount + ".";
@@ -438,25 +475,27 @@ public class Towns {
 		log.done |= 1 << q.id;
 		if (q.kind == ITEM) take(hero, q.item, q.amount);
 		if (q.kind == GOLD) Dungeon.gold -= q.amount;
+		for (Item item : reward(q)) give(item);
+	}
+
+	/** o que a missão paga; a varinha de Lorcan e o anel de Scáthach já vêm melhorados, porque chegam tarde no jogo */
+	public static Item[] reward(Quest q) {
 		switch (q.reward) {
-			case R_UPGRADE2:
-				give(new ScrollOfUpgrade().identify(false));
-				give(new ScrollOfUpgrade().identify(false));
-				break;
-			case R_UPGRADE: give(new ScrollOfUpgrade().identify(false)); break;
-			case R_STRENGTH: give(new PotionOfStrength().identify(false)); break;
-			case R_HEALING:
-				give(new PotionOfHealing().identify(false));
-				give(new PotionOfHealing().identify(false));
-				break;
+			case R_LEGENDARY: return new Item[]{Prize.forHero(Dungeon.hero, Prize.LEGENDARY)};
+			case R_RARE: return new Item[]{Prize.forHero(Dungeon.hero, Prize.RARE)};
+			case R_UPGRADE: return new Item[]{new ScrollOfUpgrade().identify(false)};
+			case R_STRENGTH: return new Item[]{new PotionOfStrength().identify(false)};
+			case R_HEALING: return new Item[]{new PotionOfHealing().quantity(2).identify(false)};
 			default: {
-				Generator.Category c = q.reward == R_RING ? Generator.Category.RING
-						: q.reward == R_WAND ? Generator.Category.WAND : Generator.Category.ARTIFACT;
+				Generator.Category c = q.reward == R_RING || q.reward == R_RING4 ? Generator.Category.RING
+						: q.reward == R_WAND3 ? Generator.Category.WAND : Generator.Category.ARTIFACT;
 				Item item = Generator.randomUsingDefaults(c);
 				if (item == null) item = Generator.randomUsingDefaults(Generator.Category.RING);
+				int level = q.reward == R_WAND3 ? 3 : q.reward == R_RING4 ? 4 : 0;
+				if (item.level() < level) item.upgrade(level - item.level());
 				item.cursed = false;
 				item.identify(false);
-				give(item);
+				return new Item[]{item};
 			}
 		}
 	}

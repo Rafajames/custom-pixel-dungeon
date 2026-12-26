@@ -50,6 +50,7 @@ import com.qsr.customspd.james.Staves;
 import com.qsr.customspd.james.StormArmor;
 import com.qsr.customspd.james.Story;
 import com.qsr.customspd.james.TeleportRune;
+import com.qsr.customspd.james.QuestLine;
 import com.qsr.customspd.james.Towns;
 import com.qsr.customspd.james.TransmutationRecipe;
 import com.qsr.customspd.james.VampireArmor;
@@ -853,6 +854,11 @@ public class AutoTest {
 				mb.get("m");
 				m.interact(Dungeon.hero);
 				found = m.name().contains(com.qsr.customspd.messages.Tr.t(" (traveling merchant)"));
+				//Ankh à venda só nas visitas combinadas
+				int ankhs = 0;
+				for (com.watabou.utils.Bundlable i : mb.getBundle("m").getCollection("stock")) if (i instanceof com.qsr.customspd.items.Ankh) ankhs++;
+				for (com.watabou.utils.Bundlable i : mb.getBundle("m").getCollection("special")) if (i instanceof com.qsr.customspd.items.Ankh) ankhs++;
+				log((ankhs == (Merchant.ankhHere(name) ? 1 : 0) ? "OK" : "FALHA") + " Ankh do mercador " + name + " ankhs=" + ankhs);
 			}
 			log((found ? "OK" : "FALHA") + " mercador " + name);
 		}
@@ -926,6 +932,7 @@ public class AutoTest {
 				+ " inimigos=" + Dungeon.level.mobs.size() + mobs);
 		if (index == floors.size() - 1) {
 			items();
+			ankhs();
 			spectre();
 			falls();
 			talents();
@@ -1092,6 +1099,20 @@ public class AutoTest {
 				log("FALHA arma " + type.getSimpleName() + ": " + e);
 			}
 		}
+	}
+
+	/** Ankh de reserva continua valendo com a mochila caída, e volta ao normal quando ela é recuperada */
+	private static void ankhs() {
+		com.qsr.customspd.actors.hero.Hero hero = Dungeon.hero;
+		com.qsr.customspd.items.Ankh spare = new com.qsr.customspd.items.Ankh();
+		spare.collect();
+		com.qsr.customspd.windows.WndResurrect.keepSpares(hero);
+		com.qsr.customspd.actors.buffs.Buff.affect(hero, com.qsr.customspd.actors.buffs.LostInventory.class);
+		boolean kept = hero.belongings.getAllItems(com.qsr.customspd.items.Ankh.class).contains(spare);
+		com.qsr.customspd.actors.buffs.Buff.detach(hero, com.qsr.customspd.actors.buffs.LostInventory.class);
+		spare.keptThoughLostInvent = false;
+		spare.detach(hero.belongings.backpack);
+		log((kept ? "OK" : "FALHA") + " Ankh de reserva com a mochila caída");
 	}
 
 	/** confere a forma de espectro: sem dano, sem efeito ruim e sai da parede ao acabar */
@@ -2016,20 +2037,70 @@ public class AutoTest {
 		try {
 			Hero hero = Dungeon.hero;
 			Towns.Log log = Towns.log(hero);
+			int[] kills = log.kills.clone();
 			int taken = log.taken, done = log.done, gold = Dungeon.gold;
 			Towns.Quest q = null;
 			for (Towns.Folk f : Towns.FOLK) if (f.quest != null && f.quest.kind == Towns.KILL) { q = f.quest; break; }
 			log.taken |= 1 << q.id;
-			log.start[q.id] = com.qsr.customspd.Statistics.enemiesSlain - q.amount;
+			//cada missão de caça: o inimigo pedido existe na região, só ele conta, e a missão fecha no número certo
+			boolean hunts = true;
+			StringBuilder prey = new StringBuilder();
+			for (Towns.Folk f : Towns.FOLK) if (f.quest != null && f.quest.kind == Towns.KILL) {
+				Towns.Quest h = f.quest;
+				log.taken |= 1 << h.id;
+				log.done &= ~(1 << h.id);
+				log.kills[h.id] = 0;
+				Towns.slain(new com.qsr.customspd.actors.mobs.Rat());
+				hunts &= Towns.firstFloor(h) > 0 && log.kills[h.id] == 0;
+				for (int i = 0; i < h.amount; i++) {
+					hunts &= !Towns.ready(hero, log, h);
+					Towns.slain((Mob) com.watabou.utils.Reflection.newInstance(h.item));
+				}
+				hunts &= Towns.ready(hero, log, h);
+				prey.append(h.amount).append(' ').append(h.item.getSimpleName()).append(" do ").append(Towns.firstFloor(h)).append("; ");
+			}
+			log("caças dos povoados: " + prey);
 			boolean ready = Towns.ready(hero, log, q);
 			int items = 0;
 			for (Item i : hero.belongings.backpack) items += i.quantity();
 			Towns.complete(hero, log, q);
 			int after = 0;
 			for (Item i : hero.belongings.backpack) after += i.quantity();
-			boolean ok = ready && (log.done & (1 << q.id)) != 0 && after > items;
+			boolean ok = hunts && ready && (log.done & (1 << q.id)) != 0 && after > items;
+			StringBuilder paid = new StringBuilder();
+			for (Towns.Folk f : Towns.FOLK) if (f.quest != null) {
+				for (Item i : Towns.reward(f.quest)) paid.append(f.quest.id).append(':').append(i.getClass().getSuperclass().getSimpleName()).append(i.level()).append('x').append(i.quantity()).append(i.cursed ? "!" : "").append(' ');
+			}
+			String p = paid.toString();
+			ok &= p.contains("2:Potion0x1 ") && p.matches(".* 3:\\w+3x1 .*") && !p.contains("0:InventoryScroll") && !p.contains("8:InventoryScroll") && p.contains("10:Ring4x1 ") && !p.contains("!")
+					&& Story.reward(Story.CADOC) instanceof com.qsr.customspd.items.scrolls.ScrollOfUpgrade;
+			log("premios dos povoados " + p);
+			//armas de recompensa: grau e nível certos para cada classe, e desmontar não devolve o nível de presente
+			com.qsr.customspd.actors.hero.HeroClass own = hero.heroClass;
+			Item inHand = hero.belongings.weapon;
+			int giftWas = inHand == null ? 0 : inHand.giftLevel;
+			StringBuilder arms = new StringBuilder();
+			for (com.qsr.customspd.actors.hero.HeroClass cls : com.qsr.customspd.actors.hero.HeroClass.values()) {
+				hero.heroClass = cls;
+				for (int grade = 1; grade <= 3; grade++) {
+					Item prize = com.qsr.customspd.james.Prize.forHero(hero, grade);
+					com.watabou.utils.Bundle saved = new com.watabou.utils.Bundle();
+					prize.storeInBundle(saved);
+					Item back = (Item) com.watabou.utils.Reflection.newInstance(prize.getClass());
+					back.restoreFromBundle(saved);
+					boolean fine = Rarity.gradable(prize) && prize.rarity == grade && prize.isIdentified() && !prize.cursed
+							&& prize.trueLevel() >= new int[]{0, 3, 6, 10}[grade] && (inHand == null || prize.trueLevel() >= inHand.trueLevel())
+							&& com.qsr.customspd.james.SalvageBench.value(prize) <= 4 && com.qsr.customspd.james.SalvageBench.value(back) <= 4;
+					ok &= fine;
+					arms.append(cls).append(' ').append(prize.title()).append(fine ? "; " : " ERRADO; ");
+				}
+			}
+			hero.heroClass = own;
+			if (inHand != null) inHand.giftLevel = giftWas;
+			log("armas de recompensa " + arms);
 			log.taken = taken;
 			log.done = done;
+			log.kills = kills;
 			Dungeon.gold = gold;
 			log((ok ? "OK" : "FALHA") + " missao do povoado (aceitar, contar, recompensa)");
 		} catch (Throwable e) {
@@ -2090,6 +2161,14 @@ public class AutoTest {
 			HammerQuest.reward(hero, 2);
 			log((HammerQuest.done(hero) && hero.belongings.getItem(HammerQuest.Hammer.class) == null
 					&& hero.belongings.getItem(com.qsr.customspd.items.wands.WandOfFrost.class) != null ? "OK" : "FALHA") + " missao do martelo");
+			//velas do templo: uma vez só, some com as três e dá um Ankh
+			int ankhs = hero.belongings.getAllItems(com.qsr.customspd.items.Ankh.class).size();
+			com.qsr.customspd.james.Candles.accept(hero);
+			new com.qsr.customspd.james.Candles.Candle().quantity(3).collect();
+			com.qsr.customspd.james.Candles.complete(hero);
+			log((com.qsr.customspd.james.Candles.done(hero) && hero.belongings.getItem(com.qsr.customspd.james.Candles.Candle.class) == null
+					&& hero.belongings.getAllItems(com.qsr.customspd.items.Ankh.class).size() == ankhs + 1
+					&& hero.belongings.getItem(SharpenRune.class) != null ? "OK" : "FALHA") + " missao das velas e runa do ferreiro");
 			//runista: 2 pedras rúnicas quaisquer viram a runa de teleporte
 			int runes = hero.belongings.getAllItems(TeleportRune.class).size();
 			new com.qsr.customspd.items.stones.StoneOfBlink().collect();
@@ -2099,10 +2178,89 @@ public class AutoTest {
 			Villager.complete(hero, s, 6);
 			log((!early && ready && hero.belongings.getAllItems(TeleportRune.class).size() == runes + 1
 					&& !Villager.ready(hero, s, 6) ? "OK" : "FALHA") + " missao do runista");
+			//a carga da runa volta no número certo de turnos
+			TeleportRune slow = hero.belongings.getItem(TeleportRune.class);
+			com.watabou.utils.Bundle empty = new com.watabou.utils.Bundle();
+			slow.storeInBundle(empty);
+			com.watabou.utils.Bundle was = new com.watabou.utils.Bundle();
+			slow.storeInBundle(was);
+			empty.put("charges", 0);
+			empty.put("partial", 0f);
+			slow.restoreFromBundle(empty);
+			TeleportRune.Recharge clock = new TeleportRune.Recharge();
+			clock.target = hero;
+			int turns = 0;
+			while (slow.charges() == 0 && turns < 2000) { clock.act(); turns++; }
+			slow.restoreFromBundle(was);
+			log((Math.abs(turns - TeleportRune.RECHARGE) <= 2 ? "OK" : "FALHA") + " runa: 1 carga a cada " + turns + " turnos");
 		} catch (Throwable e) {
 			log("FALHA missoes: " + e);
 		}
+		fila();
 		mestres();
+	}
+
+	/** fila de missões: uma por vez em cada vila, na ordem, e as três novas da vila inicial pagam */
+	private static void fila() {
+		Hero hero = Dungeon.hero;
+		Ending.State s = Ending.state(hero);
+		Towns.Log log = Towns.log(hero);
+		int taken = s.questsTaken, done = s.questsDone, rescued = s.rescued, logDone = log.done;
+		int[] kills = log.kills.clone();
+		try {
+			boolean ok = true;
+			StringBuilder order = new StringBuilder();
+			for (int town = 0; town < Towns.KEYS.length; town++) {
+				s.questsDone = log.done = 0;
+				int steps = 0;
+				for (int id; (id = QuestLine.current(hero, town)) >= 0 && steps < 20; steps++) {
+					//só a da vez está aberta
+					int open = 0;
+					for (int other = 0; other < 14; other++) if (QuestLine.open(hero, town, other) && !QuestLine.done(hero, town, other)) open++;
+					ok &= open == 1 && !QuestLine.giver(town, id).isEmpty();
+					order.append(QuestLine.giver(town, id)).append(" > ");
+					if (town == 0) s.questsDone |= 1 << id; else log.done |= 1 << id;
+				}
+				int quests = 0;
+				for (Towns.Folk f : Towns.FOLK) if (f.town == town && f.quest != null) quests++;
+				ok &= steps == (town == 0 ? (QuestLine.ALCHEMIST ? 12 : 9) : quests);
+				order.append("fim; ");
+			}
+			log("fila das missões: " + order);
+			//as novas: contam o inimigo certo, fecham no número e pagam
+			s.questsDone = 0;
+			s.questsTaken = 1 << QuestLine.FARMER | 1 << QuestLine.HUNTER;
+			log.kills = new int[32];
+			for (int i = 0; i < QuestLine.RATS; i++) {
+				ok &= !Villager.ready(hero, s, QuestLine.FARMER);
+				Towns.slain(new com.qsr.customspd.actors.mobs.Rat());
+			}
+			for (int i = 0; i < QuestLine.GNOLLS; i++) {
+				ok &= !Villager.ready(hero, s, QuestLine.HUNTER);
+				Towns.slain(new com.qsr.customspd.actors.mobs.Gnoll());
+			}
+			ok &= Villager.ready(hero, s, QuestLine.FARMER) && Villager.ready(hero, s, QuestLine.HUNTER);
+			s.rescued = 0;
+			ok &= !Villager.ready(hero, s, QuestLine.FISHER);
+			s.rescued = 1;
+			ok &= Villager.ready(hero, s, QuestLine.FISHER);
+			for (int q : new int[]{QuestLine.FARMER, QuestLine.FISHER, QuestLine.HUNTER}) {
+				Villager.complete(hero, s, q);
+				ok &= QuestLine.done(hero, 0, q);
+			}
+			int first = QuestLine.firstFloor(com.qsr.customspd.actors.mobs.Rat.class, 2, 27), second = QuestLine.firstFloor(com.qsr.customspd.actors.mobs.Gnoll.class, 2, 27);
+			ok &= first == 2 && second == 13;
+			Item gift = com.qsr.customspd.james.Prize.armor(hero, 1);
+			ok &= gift.rarity == 1 && gift.trueLevel() >= 1 && com.qsr.customspd.james.SalvageBench.value(gift) <= 4;
+			log((ok ? "OK" : "FALHA") + " fila de missões (ratos do " + first + ", gnolls do " + second + ", " + gift.title() + ")");
+		} catch (Throwable e) {
+			log("FALHA fila de missões: " + e);
+		}
+		s.questsTaken = taken;
+		s.questsDone = done;
+		s.rescued = rescued;
+		log.done = logDone;
+		log.kills = kills;
 	}
 
 	/** Pergaminho dos Três Mestres: 3 partes viram o pergaminho, e os 3 pontos passam do teto de 50 */

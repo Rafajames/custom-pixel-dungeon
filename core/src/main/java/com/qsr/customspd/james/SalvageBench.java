@@ -92,7 +92,7 @@ public class SalvageBench extends NPC {
 		else if (item instanceof Wand) base = 3;
 		else if (item instanceof Ring) base = 4;
 		//e metade dos fragmentos gastos na forja
-		return base + Fragments.PER_SCROLL / 2 * Math.max(0, item.trueLevel()) + Forja.spent(item) / 2;
+		return base + Fragments.PER_SCROLL / 2 * Math.max(0, item.trueLevel() - item.giftLevel) + Forja.spent(item) / 2;
 	}
 
 	@Override

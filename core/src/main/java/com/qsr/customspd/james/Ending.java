@@ -54,6 +54,8 @@ public class Ending {
 		public int rescued = 0;
 		/** amuleto falso (FakeAmulet): etapa e marcas */
 		public int fake = 0, fakeFlags = 0;
+		/** velas do templo já postas nos andares (Candles) */
+		public int candles = 0;
 
 		@Override public boolean act() { spend(TICK); return true; }
 
@@ -73,6 +75,7 @@ public class Ending {
 			if (deepestName != null) b.put("deepestName", deepestName);
 			b.put("fake", fake);
 			b.put("fakeFlags", fakeFlags);
+			b.put("candles", candles);
 			Story.store(this, b);
 		}
 
@@ -92,6 +95,7 @@ public class Ending {
 			deepestName = b.contains("deepestName") ? b.getString("deepestName") : null;
 			fake = b.getInt("fake");
 			fakeFlags = b.getInt("fakeFlags");
+			candles = b.getInt("candles");
 			Story.restore(this, b);
 		}
 	}

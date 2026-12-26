@@ -23,6 +23,7 @@ package com.qsr.customspd.windows;
 
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.Statistics;
+import com.qsr.customspd.actors.hero.Hero;
 import com.qsr.customspd.items.Ankh;
 import com.qsr.customspd.items.Item;
 import com.qsr.customspd.items.bags.Bag;
@@ -108,6 +109,8 @@ public class WndResurrect extends Window {
 					btnItem2.item.keptThoughLostInvent = true;
 				}
 				
+				keepSpares(Dungeon.hero);
+				
 				InterlevelScene.mode = InterlevelScene.Mode.RESURRECT;
 				Game.switchScene( InterlevelScene.class );
 			}
@@ -116,6 +119,11 @@ public class WndResurrect extends Window {
 		add( btnContinue );
 
 		resize( WIDTH, (int)btnContinue.bottom() );
+	}
+
+	/** os Ankhs de reserva continuam valendo enquanto a mochila está caída (antes, morrer de novo acabava a partida) */
+	public static void keepSpares( Hero hero ) {
+		for (Ankh spare : hero.belongings.getAllItems(Ankh.class)) spare.keptThoughLostInvent = true;
 	}
 
 	protected WndBag.ItemSelector itemSelector = new WndBag.ItemSelector() {

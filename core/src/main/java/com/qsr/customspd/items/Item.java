@@ -91,6 +91,8 @@ public class Item implements Bundlable {
 	public boolean unique = false;
 	/** grau do item: 0 comum, 1 raro, 2 épico, 3 lendário (ver james.Rarity e james.Forja) */
 	public int rarity = 0;
+	/** nível e grau que vieram de presente numa missão: não rendem fragmentos na Bancada (ver james.Prize) */
+	public int giftLevel = 0, giftRarity = 0;
 
 	// These items are preserved even if the hero's inventory is lost via unblessed ankh
 	public boolean keptThoughLostInvent = false;
@@ -558,6 +560,8 @@ public class Item implements Bundlable {
 		bundle.put( QUANTITY, quantity );
 		bundle.put( LEVEL, level );
 		bundle.put( "james_rarity", rarity );
+		bundle.put( "james_gift_level", giftLevel );
+		bundle.put( "james_gift_rarity", giftRarity );
 		bundle.put( LEVEL_KNOWN, levelKnown );
 		bundle.put( CURSED, cursed );
 		bundle.put( CURSED_KNOWN, cursedKnown );
@@ -571,6 +575,8 @@ public class Item implements Bundlable {
 	public void restoreFromBundle( Bundle bundle ) {
 		quantity	= bundle.getInt( QUANTITY );
 		rarity		= bundle.getInt( "james_rarity" );
+		giftLevel	= bundle.getInt( "james_gift_level" );
+		giftRarity	= bundle.getInt( "james_gift_rarity" );
 		levelKnown	= bundle.getBoolean( LEVEL_KNOWN );
 		cursedKnown	= bundle.getBoolean( CURSED_KNOWN );
 		

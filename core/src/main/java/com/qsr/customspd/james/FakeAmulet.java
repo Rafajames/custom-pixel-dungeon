@@ -114,7 +114,9 @@ public class FakeAmulet extends Item {
 				Fx.burst(priestess.pos, 0xFFFFFF, 16);
 				Fx.ring(priestess.pos, 0xFFE9A0, 2f);
 				Sample.INSTANCE.play(Assets.Sounds.READ);
-				GameScene.show(new WndMessage(Tr.t("You read the Scroll of Liberation. The words burn the shadow, which dissolves into smoke.\n\nBrígida: \"Thank you... That amulet was bait. The real one is much deeper, at the end of the dungeon. When you find it, bring it to me.\"")));
+				GameScene.show(new WndMessage(Tr.t("You read the Scroll of Liberation. The words burn the shadow, which dissolves into smoke.\n\nBrígida: \"Thank you... That amulet was bait. The real one is much deeper, at the end of the dungeon. When you find it, bring it to me.\"") + "\n\n"
+						+ Tr.t("She takes a blessed ankh from the altar: \"You saved me. Let this save you.\"")));
+				Candles.giveAnkh(hero, true);
 				GLog.p(Tr.t("The Priestess is free!"));
 				return true;
 			}
