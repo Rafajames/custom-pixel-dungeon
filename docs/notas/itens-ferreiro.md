@@ -38,3 +38,5 @@
 ## Falta (ROADMAP)
 - Armas de arremesso em conjuntos (SPD 3.2), depois cristal no estilo 4.0.
 - Mais testes da Forja (custos por grupo).
+- **Avaliador (26/12, sem publicar):** `Appraiser`, na vila, ao lado da loja de madeira (`Villager.ensure`). 1ª avaliação 50 de ouro (tipo e nível), 2ª 150 (grau). Alarme falso em 1 de 4 itens comuns, com brinde.
+  Tudo o que mostra grau pergunta a `Rarity.known`: ficha, brilho, cargas da varinha, Forja e Bancada. Hoje só varinha achada no chão nasce com grau; arma e armadura comuns nascem sempre Comum, então nelas a 2ª avaliação só dá brinde.

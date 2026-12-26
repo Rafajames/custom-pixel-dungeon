@@ -691,6 +691,10 @@ public class AutoTest {
 			PortalShow.frame(DIR);
 			return;
 		}
+		if (BenchShow.busy()) {
+			BenchShow.frame(DIR);
+			return;
+		}
 		if (TownShow.busy()) {
 			TownShow.frame(DIR);
 			return;

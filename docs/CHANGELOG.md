@@ -1,5 +1,13 @@
 # Changelog
 
+## Avaliador na vila
+
+- Um avaliador novo na vila identifica seus itens por ouro. A primeira avaliação mostra o tipo e o nível. Se ele vir uma opção oculta, a segunda, mais cara, procura o grau.
+- Item raro ou acima sempre é revelado na segunda avaliação. Num item comum às vezes não há nada, e ele dá um brinde.
+- Ele também compra e vende equipamentos, com preços próprios.
+- O grau de um item só aparece depois de revelado pelo uso, por um Pergaminho de Identificação ou pelo avaliador. Até lá, a Forja recusa o item, e a Bancada recusa a armadura.
+- A varinha nova se identifica com 10 disparos, sem precisar subir de nível.
+
 ## Fragmentos por tipo
 
 - Desmontar um item agora rende o fragmento do tipo dele: arma, armadura, varinha ou anel. Cada fragmento só serve em itens do mesmo tipo.

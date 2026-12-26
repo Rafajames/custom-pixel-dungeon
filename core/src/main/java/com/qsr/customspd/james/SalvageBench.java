@@ -154,9 +154,8 @@ public class SalvageBench extends NPC {
 	}
 
 	private static void confirm( final Hero hero, final Item item ) {
-		final int value = value(item), kind = Fragments.kindOf(item);
 		GameScene.show(new WndOptions(Tr.t("Dismantle ") + item.name() + "?",
-				Tr.t("The item will be destroyed and you receive ") + shown(item) + " " + Fragments.nameOf(kind) + ".",
+				Tr.t("The item will be destroyed and you receive ") + shown(item) + " " + Fragments.nameOf(Fragments.kindOf(item)) + ".",
 				Tr.t("Dismantle"), Tr.t("Cancel")) {
 			@Override
 			protected void onSelect( int index ) {
@@ -165,13 +164,19 @@ public class SalvageBench extends NPC {
 					openSelector(hero);
 					return;
 				}
-				item.detachAll(hero.belongings.backpack);
-				Sample.INSTANCE.play(Assets.Sounds.EVOKE);
-				hero.sprite.operate(hero.pos);
-				Fragments.give(hero, kind, value);
+				dismantle(hero, item);
 				hero.spendAndNext(1f);
 				openSelector(hero);
 			}
 		});
+	}
+
+	/** destrói o item e entrega os fragmentos do tipo dele */
+	public static void dismantle( Hero hero, Item item ) {
+		int value = value(item), kind = Fragments.kindOf(item);
+		item.detachAll(hero.belongings.backpack);
+		Sample.INSTANCE.play(Assets.Sounds.EVOKE);
+		hero.sprite.operate(hero.pos);
+		Fragments.give(hero, kind, value);
 	}
 }
