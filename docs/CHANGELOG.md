@@ -1,8 +1,13 @@
 # Changelog
 
+## Jogo mais desafiador
+
+- Do andar 28 ao 78 os inimigos têm mais vida e batem mais forte, e isso cresce aos poucos.
+- Entre um chefe e outro agora há um andar puxado, com inimigos mais fortes e em maior número. O jogo avisa quando você entra nele. O primeiro é o 10.
+
 ## Final do jogo sem muro
 
-- Os inimigos ficaram mais leves do andar 79 ao 95 e do 106 até o final, onde o jogo virava um muro. O 54 também começa um pouco mais suave.
+- Os inimigos ficaram mais leves do andar 79 ao 95 e do 106 até o final, onde o jogo virava um muro.
 - A luta com o Yog volta a ter as fases do jogo original: a fase final, a mais furiosa, só começa quando ele está quase caindo.
 - A Besta Tóxica e o Caranguejo Couraçado só aparecem do 3º andar da masmorra em diante.
 - Rei dos Anões: as etapas da luta acompanham a vida dele. Antes, no andar 105, a segunda leva de súditos não vinha e a luta nunca acabava.

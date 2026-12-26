@@ -4,6 +4,7 @@ import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Char;
 import com.qsr.customspd.actors.hero.Hero;
 import com.qsr.customspd.actors.mobs.Mob;
+import com.qsr.customspd.james.boss.Bosses;
 import com.watabou.utils.Random;
 
 /**
@@ -40,10 +41,13 @@ public class Scaling {
 	 * Antes do primeiro ponto vale 1; depois do último vale o último. Vale para golpe, magia e chefes.
 	 */
 	private static final float[][] EASE = {
-		{53, 1.0f, 1.0f},
-		{54, 0.96f, 0.9f},
-		{60, 1.0f, 1.0f},
-		{78, 1.0f, 1.0f},
+		{27, 1.0f, 1.0f},
+		{30, 1.15f, 1.45f},
+		{52, 1.2f, 1.6f},
+		{54, 1.15f, 1.5f},
+		{60, 1.2f, 1.6f},
+		{78, 1.25f, 1.85f},
+		{79, 0.97f, 0.95f},
 		{81, 0.92f, 0.84f},
 		{90, 0.92f, 0.84f},
 		{96, 1.0f, 1.0f},
@@ -83,6 +87,18 @@ public class Scaling {
 
 	/** ajuste fino do andar atual: o que = 1 vida, 2 dano */
 	private static float ease(int what) {
+		float e = table(what);
+		return e <= 1f ? e : 1f + (e - 1f) * bossPart();
+	}
+
+	/** o que passa de 1 vale pela metade no andar de chefe e de mini chefe; no do Lich, que já é o mais mortal do trecho, não vale */
+	private static float bossPart() {
+		String name = Dungeon.levelName;
+		if ("lich".equals(Bosses.themeKind(name))) return 0f;
+		return Bosses.arenaFloor(name) || Floors.number(name) > 0 && !Floors.common(name) ? 0.5f : 1f;
+	}
+
+	private static float table(int what) {
 		int n = floor();
 		if (n <= EASE[0][0]) return 1f;
 		for (int i = 1; i < EASE.length; i++) {

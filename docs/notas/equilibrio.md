@@ -320,3 +320,17 @@
   lutava de mãos vazias até o fim. Medidas dela de antes disso, em qualquer trecho, exageram as mortes.
 - Quedas consertadas: `DwarfKing.KingDamager` percorria a lista de inimigos enquanto ela mudava (1 partida em 66); `Flail.accuracyFactor` sem alvo (1 vez).
   Nenhuma das duas foi repetida de propósito: a pilha do erro mostra a causa.
+
+## Mais difícil do 28 ao 78 e um andar puxado a cada 5 (26/12, sem publicar, esperando o ok do James)
+- Pedido do James: não quer o jogo muito fácil, quem joga desatento deve morrer, e a cada 4 ou 5 andares um deve ser mais difícil.
+  **Vence os textos acima sobre alívio e sobre não passar do jogo publicado.**
+- **Andar puxado** (`HardFloors`): um andar comum no meio do caminho entre dois chefes ou mini chefes, do 10 em diante. Força toda do 28 em
+  diante: vida +12%, dano +25%, inimigos +25%; no 10, metade. Aviso na entrada. A posição muda um pouco com a partida, como a dos mini chefes.
+- **Tabela EASE**: {27, 1, 1}, {30, 1.15, 1.45}, {52, 1.2, 1.6}, {54, 1.15, 1.5}, {60, 1.2, 1.6}, {78, 1.25, 1.85}, {79, .97, .95}. Em andar de
+  chefe e de mini chefe só vale metade do que passa de 1, e no do Lich (37) nada, porque ele já era o pico.
+- Mortes do robô por andar comum: 28 ao 51 de 0,65 (22 partidas) para 1,95 (33, mapas novos); 53 ao 77 de 1,1 para 3,0. Puxados: 2,8 contra 1,7
+  dos outros no primeiro trecho e 4,2 contra 2,6 no segundo. Passagem do 78 para o 79 sem salto (77: 4,5; 79: 2,4; 80: 3,7; 22 partidas).
+- Justiça: em 68 mil golpes diretos, nenhum tirou a vida inteira de uma vez; 1 em cada 100 tira 25% (28 ao 52) ou 46% (53 ao 78).
+  Um nível acima (dano 2,1 no 78) já dava golpe de vida cheia e foi recusado. Magia e gás não entraram nessa conta.
+- Destoam no 53 ao 77: Besteiro 4,9 e Druida 4,5 acima; Invocador 1,1, Espectral 1,1 e Lutador 2,2 abaixo.
+- Falta: medir o jogo inteiro com os puxados, principalmente do 79 em diante, onde o robô já morria de 4 a 5 vezes por andar.
