@@ -1,7 +1,7 @@
 # Druida (personagem novo: é mulher; tomou a vaga do Elemental)
 
 ## Pronto
-- **Amiga do mato** (James 26/12, no branch `claude/project-thread-oitfsk`, espera o ok dele): em qualquer forma ela enxerga
+- **Amiga do mato** (James 26/12, publicado com o ok dele, cartão "Publicar agora"): em qualquer forma ela enxerga
   através do mato alto, e raiz ou planta nenhuma a prende, cega ou aleija (`Druid.plantFriend`): varinha de regeneração,
   plantas na água, nuvem de regeneração, ceguerva e punho de Yog. Teia, armadilha e gelo continuam prendendo; fogo, gelo e
   veneno das sementes continuam com o talento Amiga das Plantas. Vitrine `mato`; prévia /mnt/project-files/druida/mato/.
