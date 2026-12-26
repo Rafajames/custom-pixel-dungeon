@@ -75,6 +75,9 @@ public class MovieClip extends Image {
 							return;
 						}
 					}
+					//a slow frame can cover several animation frames: a finished animation must report its end only once
+					//(twice made the hero hit again, with whoever was the last target, and could crash the game)
+					if (finished && !curAnim.looped) break;
 					
 				} else {
 					curFrame++;
