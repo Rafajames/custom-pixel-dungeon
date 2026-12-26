@@ -59,7 +59,7 @@ public class Towns {
 	// ---------------- moradores ----------------
 
 	public static final int KILL = 0, ITEM = 1, GOLD = 2, DEEP = 3;
-	static final int R_UPGRADE = 0, R_RING = 1, R_WAND = 2, R_ARTIFACT = 3, R_STRENGTH = 4, R_HEALING = 5, R_UPGRADE2 = 6;
+	static final int R_UPGRADE = 0, R_RING = 1, R_WAND3 = 2, R_ARTIFACT = 3, R_STRENGTH = 4, R_HEALING = 5, R_UPGRADE4 = 6, R_RING4 = 7;
 
 	public static class Quest {
 		public final int id, kind, amount, reward;
@@ -135,15 +135,15 @@ public class Towns {
 			// ---- Caer Rhew: forte do gelo, forja e lago congelado (Cavernas e gelo)
 			new Folk(2, '1', Tr.n("Eithne, the Smith"), VillagerSprite.Smith.class, 0,
 					Tr.n("The smith of Caer Rhew. Says the best steel is tempered in snow."),
-					new Quest(2, ITEM, 15, Fragments.class, R_UPGRADE,
-							Tr.n("The cold cracks any metal that comes from outside. Bring me 15 fragments and I'll pay you with a Scroll of Upgrade."),
-							Tr.n("Excellent fragments. Take the scroll and don't let your blade freeze.")),
+					new Quest(2, ITEM, 15, Fragments.class, R_STRENGTH,
+							Tr.n("The cold cracks any metal that comes from outside. Bring me 15 fragments and I'll pay you with a Potion of Strength."),
+							Tr.n("Excellent fragments. Take the potion and don't let your blade freeze.")),
 					Tr.n("The forge is the only warm place in this town."),
 					Tr.n("The DM-300 was made of a steel I'd give an arm to study.")),
 			new Folk(2, '2', Tr.n("Lorcan, the Hunter"), VillagerSprite.Man.class, 1,
 					Tr.n("A fur hunter from Caer Rhew. Knows the caves by their smell."),
-					new Quest(3, KILL, 40, null, R_WAND,
-							Tr.n("The gnolls and kobolds are coming out of their burrows and stealing our game. Defeat 40 enemies in the dungeon and I'll give you a wand I took from a gnoll shaman."),
+					new Quest(3, KILL, 40, null, R_WAND3,
+							Tr.n("The gnolls and kobolds are coming out of their burrows and stealing our game. Defeat 40 enemies in the dungeon and I'll give you a +3 wand I took from a gnoll shaman."),
 							Tr.n("The burrows have gone quiet. The wand is yours.")),
 					Tr.n("A gnoll's footprint in the ice lasts three days."),
 					Tr.n("Down in Lava and Dragon, not even snow survives.")),
@@ -186,8 +186,8 @@ public class Towns {
 					Tr.n("The Towers down below used to be libraries too. Now they are just towers.")),
 			new Folk(3, '3', Tr.n("Lady Fionnuala"), VillagerSprite.Baker.class, 0,
 					Tr.n("A noblewoman of Camulodun. Rich, bored and very interested in heroes."),
-					new Quest(7, GOLD, 600, null, R_STRENGTH,
-							Tr.n("I'm raising gold to rebuild the clock tower. Donate 600 gold and I'll give you a Potion of Strength my grandfather brought from the Castles."),
+					new Quest(7, GOLD, 1500, null, R_STRENGTH,
+							Tr.n("I'm raising gold to rebuild the clock tower. Donate 1500 gold and I'll give you a Potion of Strength my grandfather brought from the Castles."),
 							Tr.n("How generous! Take the potion, and come back for tea.")),
 					Tr.n("A hero! Sit down, tell me everything."),
 					Tr.n("My grandfather used to say the Castles down below were prettier than ours.")),
@@ -210,8 +210,8 @@ public class Towns {
 			// ---- Emain Ard: a capital alta (Salões, abismo e espaço)
 			new Folk(4, '1', Tr.n("King Conaire"), VillagerSprite.Elder.class, 0,
 					Tr.n("King of Emain Ard, the high capital. Rules a kingdom that ends at the edge of the abyss."),
-					new Quest(8, DEEP, 130, null, R_UPGRADE2,
-							Tr.n("The Abyss and the Void swallow my scouts. Reach floor 130 and come back to tell me what you saw. I'll pay with two Scrolls of Upgrade."),
+					new Quest(8, DEEP, 130, null, R_UPGRADE4,
+							Tr.n("The Abyss and the Void swallow my scouts. Reach floor 130 and come back to tell me what you saw. I'll pay with four Scrolls of Upgrade."),
 							Tr.n("So it's true... Here, and may the kingdom remember you.")),
 					Tr.n("Emain Ard was built on the highest point in the world. And still the abyss comes close."),
 					Tr.n("A knight of mine, Aldric, went down long ago. If you find him, don't trust what he has become.")),
@@ -224,8 +224,8 @@ public class Towns {
 					Tr.n("From the Laboratory down below comes a light that belongs to neither sun nor moon.")),
 			new Folk(4, '3', Tr.n("Scáthach, the Weapon Master"), VillagerSprite.Woman.class, 1,
 					Tr.n("Trains the king's guards in the courtyard. They say she has never lost a duel."),
-					new Quest(10, KILL, 60, null, R_RING,
-							Tr.n("You want to train with me? Prove yourself first. Defeat 60 enemies in the dungeon and I'll give you the ring I won at my first tournament."),
+					new Quest(10, KILL, 60, null, R_RING4,
+							Tr.n("You want to train with me? Prove yourself first. Defeat 60 enemies in the dungeon and I'll give you the +4 ring I won at my first tournament."),
 							Tr.n("Not bad. The ring is yours, and the courtyard is open.")),
 					Tr.n("Firm feet, high guard."),
 					Tr.n("The demons of the Halls hit hard, but they defend poorly.")),
@@ -422,25 +422,26 @@ public class Towns {
 		log.done |= 1 << q.id;
 		if (q.kind == ITEM) take(hero, q.item, q.amount);
 		if (q.kind == GOLD) Dungeon.gold -= q.amount;
+		for (Item item : reward(q)) give(item);
+	}
+
+	/** o que a missão paga; a varinha de Lorcan e o anel de Scáthach já vêm melhorados, porque chegam tarde no jogo */
+	public static Item[] reward(Quest q) {
 		switch (q.reward) {
-			case R_UPGRADE2:
-				give(new ScrollOfUpgrade().identify(false));
-				give(new ScrollOfUpgrade().identify(false));
-				break;
-			case R_UPGRADE: give(new ScrollOfUpgrade().identify(false)); break;
-			case R_STRENGTH: give(new PotionOfStrength().identify(false)); break;
-			case R_HEALING:
-				give(new PotionOfHealing().identify(false));
-				give(new PotionOfHealing().identify(false));
-				break;
+			case R_UPGRADE4: return new Item[]{new ScrollOfUpgrade().quantity(4).identify(false)};
+			case R_UPGRADE: return new Item[]{new ScrollOfUpgrade().identify(false)};
+			case R_STRENGTH: return new Item[]{new PotionOfStrength().identify(false)};
+			case R_HEALING: return new Item[]{new PotionOfHealing().quantity(2).identify(false)};
 			default: {
-				Generator.Category c = q.reward == R_RING ? Generator.Category.RING
-						: q.reward == R_WAND ? Generator.Category.WAND : Generator.Category.ARTIFACT;
+				Generator.Category c = q.reward == R_RING || q.reward == R_RING4 ? Generator.Category.RING
+						: q.reward == R_WAND3 ? Generator.Category.WAND : Generator.Category.ARTIFACT;
 				Item item = Generator.randomUsingDefaults(c);
 				if (item == null) item = Generator.randomUsingDefaults(Generator.Category.RING);
+				int level = q.reward == R_WAND3 ? 3 : q.reward == R_RING4 ? 4 : 0;
+				if (item.level() < level) item.upgrade(level - item.level());
 				item.cursed = false;
 				item.identify(false);
-				give(item);
+				return new Item[]{item};
 			}
 		}
 	}

@@ -13,7 +13,6 @@ import com.qsr.customspd.assets.GeneralAsset;
 import com.qsr.customspd.effects.particles.ShadowParticle;
 import com.qsr.customspd.items.Item;
 import com.qsr.customspd.items.potions.PotionOfHealing;
-import com.qsr.customspd.items.scrolls.ScrollOfRemoveCurse;
 import com.qsr.customspd.items.scrolls.ScrollOfUpgrade;
 import com.qsr.customspd.levels.Level;
 import com.qsr.customspd.levels.Sanctum;
@@ -246,7 +245,7 @@ public class Story {
 	public static Item reward(int who) {
 		switch (who) {
 			case EILA: return new PotionOfHealing().quantity(2);
-			case CADOC: return new ScrollOfRemoveCurse();
+			case CADOC: return new ScrollOfUpgrade();
 			case RONAN: return new Fragments().quantity(15);
 			case YSOLDE: return new ScrollOfUpgrade();
 			default: return null;

@@ -2043,6 +2043,14 @@ public class AutoTest {
 			int after = 0;
 			for (Item i : hero.belongings.backpack) after += i.quantity();
 			boolean ok = ready && (log.done & (1 << q.id)) != 0 && after > items;
+			StringBuilder paid = new StringBuilder();
+			for (Towns.Folk f : Towns.FOLK) if (f.quest != null) {
+				for (Item i : Towns.reward(f.quest)) paid.append(f.quest.id).append(':').append(i.getClass().getSuperclass().getSimpleName()).append(i.level()).append('x').append(i.quantity()).append(i.cursed ? "!" : "").append(' ');
+			}
+			String p = paid.toString();
+			ok &= p.contains("2:Potion0x1 ") && p.contains("Wand3x1 ") && p.contains("Scroll0x4 ") && p.contains("10:Ring4x1 ") && !p.contains("!")
+					&& Story.reward(Story.CADOC) instanceof com.qsr.customspd.items.scrolls.ScrollOfUpgrade;
+			log("premios dos povoados " + p);
 			log.taken = taken;
 			log.done = done;
 			Dungeon.gold = gold;
