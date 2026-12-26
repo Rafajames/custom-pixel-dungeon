@@ -102,7 +102,7 @@ public class Towns {
 	}
 
 	public static final Folk[] FOLK = {
-			// ---- Vila inicial: alquimista (prévia)
+			// ---- Vila inicial: alquimista
 			new Folk(0, '8', Tr.n("Alchemist"), VillagerSprite.Alchemist.class, 0,
 					Tr.n("Brews potions in the back room of the village. Her shelves are full of colored bottles and cups."), null,
 					Tr.n("Milkshakes are for travelers. Potions are for when you need them."),
@@ -252,13 +252,10 @@ public class Towns {
 					Tr.n("My father is one of the king's guards.")),
 	};
 
-	/** prévia (vitrine alquimista): põe um morador da tabela FOLK no chão, na célula dada */
-	public static TownFolk spawnPreview(int index, int cell) {
+	/** a alquimista: a única da tabela que mora na vila inicial (Villager.ensure escolhe o lugar) */
+	static TownFolk alchemist() {
 		TownFolk f = new TownFolk();
-		f.who(index);
-		f.pos = cell;
-		Dungeon.level.mobs.add(f);
-		GameScene.add(f);
+		f.who(0);
 		return f;
 	}
 

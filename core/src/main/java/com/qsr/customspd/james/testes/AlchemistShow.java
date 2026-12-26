@@ -65,12 +65,8 @@ public class AlchemistShow {
 				for (Mob m : Dungeon.level.mobs) if (m.sprite != null) m.sprite.visible = true;
 				PixelScene.uiCamera.visible = false;
 				int w = Dungeon.level.width();
-				int hero = Dungeon.hero.pos, alch = -1;
-				for (int d = 3; d < 12 && alch < 0; d++) {
-					int c = hero + d * w + d;
-					if (c >= 0 && c < Dungeon.level.length() && Dungeon.level.passable[c] && Dungeon.level.passable[c + 1] && Dungeon.level.passable[c + 2] && Dungeon.level.passable[c - 1] && Dungeon.level.passable[c - w] && Dungeon.level.passable[c + w]) alch = c;
-				}
-				Towns.spawnPreview(0, alch);
+				int alch = alchemistCell();
+				if (alch < 0) throw new IllegalStateException("the alchemist is not in the village");
 				Dungeon.level.drop(new Bebidas.Milkshake(), alch - w);
 				Dungeon.level.drop(new Bebidas.Coffee(), alch + 1);
 				Dungeon.level.drop(new Bebidas.Tea(), alch + 2);

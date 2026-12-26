@@ -1,5 +1,10 @@
 # Changelog
 
+## Alquimista na vila
+
+- Uma alquimista nova mora na vila, com três missões na fila: levar 3 frutas, levar 3 poções diferentes e pagar 800 de ouro por uma receita rara. Ela paga com bebidas, páginas do guia de alquimia e poções exóticas.
+- Ela vende bebidas: chá, vitamina, café e milkshake. Todas matam a fome e dão um efeito curto, um por vez.
+
 ## Avaliador na vila
 
 - Um avaliador novo na vila identifica seus itens por ouro. A primeira avaliação mostra o tipo e o nível. Se ele vir uma opção oculta, a segunda, mais cara, procura o grau.

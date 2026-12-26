@@ -130,6 +130,17 @@ public class BenchShow {
 				Mob a = appraiser();
 				check("appraiser in the village", a != null && a.sprite != null);
 				if (a == null) step = 40;
+				//cada morador com missão ou loja tem de ser alcançável a pé
+				Mob brewer = null;
+				for (Mob m : Dungeon.level.mobs) if (m instanceof com.qsr.customspd.james.Towns.TownFolk) brewer = m;
+				check("alchemist in the village", brewer != null);
+				com.watabou.utils.PathFinder.buildDistanceMap(Dungeon.hero.pos, Dungeon.level.passable);
+				for (Mob m : Dungeon.level.mobs) {
+					if (!(m instanceof com.qsr.customspd.actors.mobs.npcs.NPC)) continue;
+					int near = Integer.MAX_VALUE;
+					for (int i : com.watabou.utils.PathFinder.NEIGHBOURS8) near = Math.min(near, com.watabou.utils.PathFinder.distance[m.pos + i]);
+					if (near == Integer.MAX_VALUE) check("reach " + m.name(), false);
+				}
 			}
 			if (step > 1 && step < 40) {
 				java.util.Arrays.fill(Dungeon.level.visited, true);
