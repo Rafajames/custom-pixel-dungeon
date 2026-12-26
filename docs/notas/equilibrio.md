@@ -418,3 +418,19 @@
 - Mais altos: 37 (Lich) 3,8; 40 (puxado) 2,8; 42 2,6; 47 2,3.
 - O robô ainda pula 88 de 1.000 andares do 28 ao 52, quase sempre por ficar parado no mesmo lugar.
 - 80 heróis novos (28 e 53) em `/mnt/project-files/jogador/herois_novos/`. Esta medida vence a da seção anterior.
+
+## 53 ao 105 com heróis reais: Besteiro, Druida, Lutador, Espectral e Invocador (26/12, só medição)
+- Mesmo jogo e robô da seção anterior, heróis novos do 53, sementes 61 a 68: 40 partidas, nenhuma parou.
+- Mortes por andar, com erro por partida (puxados; outros): **53 a 78 3,2 ± 0,3 (4,7; 2,8)**; **79 a 105 2,7 ± 0,4 (3,9; 2,5)**. Metas sugeridas: 3 e 4.
+  O segundo trecho sai mais leve que o primeiro.
+
+| Personagem | 53 a 78 (puxados) | 79 a 105 (puxados) |
+| --- | --- | --- |
+| Besteiro | 5,0 (7,2) | 5,7 (7,7) |
+| Druida | 5,5 (7,3) | 5,1 (7,4) |
+| Lutador | 2,0 (3,2) | 1,1 (1,4) |
+| Espectral | 1,9 (3,1) | 1,2 (1,8) |
+| Invocador | 1,3 (2,7) | 0,6 (1,3) |
+
+- O robô desistiu (12 mortes) em 136 de 2.120 andares, 52 deles puxados, e pulou 187 andares: as médias são um piso.
+- 80 heróis novos (79 e 106) em `/mnt/project-files/jogador/herois_novos/`.
