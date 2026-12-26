@@ -33,27 +33,31 @@
 | Sacerdotisa (nova) | 3 velas: andares 8, 11 e 14 | 1 Ankh | Sim | **Feito** |
 | Sacerdotisa (amuleto falso) | Libertá-la com o pergaminho do andar 30 | era nada | Não pagava | **Feito:** 1 Ankh abençoado |
 | **Carn Dubh (depois do 27)** | | | | |
-| Morag | Vencer 25 inimigos | 1 Pergaminho de Melhoria | Sim | Manter |
+| Morag | Vencer 20 esqueletos (do 28 em diante) | 1 Pergaminho de Melhoria | Uma arma no lugar do pergaminho (James, 26/12) | **Feito:** Arma rara |
 | Irmão Fergus | 1 Pergaminho de Remover Maldição | 1 anel | Sim | Manter |
 | **Caer Rhew (depois do 52)** | | | | |
 | Eithne, a ferreira | 15 fragmentos | 1 Pergaminho de Melhoria | Não: 10 fragmentos já dão um | **Feito:** Poção de Força |
-| Lorcan | Vencer 40 inimigos | 1 varinha, quase sempre +0 ou +1 | Fraca nesse ponto | **Feito:** Varinha +3 garantida |
+| Lorcan | Vencer 15 gnolls brutos (do 53 em diante) | 1 varinha, quase sempre +0 ou +1 | Fraca nesse ponto | **Feito:** Varinha +3 garantida |
 | Saoirse | 3 sementes | 2 Poções de Cura | Sim | Manter |
 | **Camulodun (depois do 78)** | | | | |
-| Capitão Cathal | Vencer 50 inimigos | 1 artefato | Sim | Manter |
+| Capitão Cathal | Vencer 20 monges anões (do 85 em diante) | 1 artefato | Sim | Manter |
 | Orla | 3 pergaminhos quaisquer | 1 Pergaminho de Melhoria | Sim | Manter |
 | Lady Fionnuala | 600 de ouro | 1 Poção de Força | Barata demais com o ouro novo | **Feito:** Pedir 1500 de ouro |
 | Dáire | 3 pedaços do pergaminho dos mestres (85, 91 e 96) | 3 pontos de talento | Sim, a melhor de todas | Manter |
 | Anciã do Bosque (só Druida) | Ritual das 3 sementes | Quarta fileira de talentos | Sim | Manter |
 | **Emain Ard (depois do 105)** | | | | |
-| Rei Conaire | Chegar ao andar 130 | 2 Pergaminhos de Melhoria | Pouco para um pedido tão longe | **Feito:** 4 Pergaminhos de Melhoria |
+| Rei Conaire | Chegar ao andar 130 | 2 Pergaminhos de Melhoria | Pouco para um pedido tão longe | **Feito:** Arma lendária |
 | Cathbad | 3 poções quaisquer | 1 artefato | Sim | Manter |
-| Scáthach | Vencer 60 inimigos | 1 anel, quase sempre +0 ou +1 | Fraca nesse ponto | **Feito:** Anel +4 garantido |
+| Scáthach | Vencer 25 súcubos (do 106 em diante) | 1 anel, quase sempre +0 ou +1 | Fraca nesse ponto | **Feito:** Anel +4 garantido |
 | **Resgates na masmorra** | | | | |
 | Eila (10) | Vencer as aranhas | 2 Poções de Cura | Sim | Manter |
 | Irmão Cadoc (30) | Tirar a chave do carcereiro | 1 Remover Maldição | Fraca | **Feito:** 1 Pergaminho de Melhoria |
 | Ronan (61) | Quebrar o gelo | 15 fragmentos | Sim | Manter |
-| Ysolde (87) | Quebrar 3 cristais | 1 Pergaminho de Melhoria | Sim | Manter |
+| Ysolde (87) | Quebrar 3 cristais | 1 Pergaminho de Melhoria | Uma arma no lugar do pergaminho (James, 26/12) | **Feito:** Arma épica |
 | Tam (119) | Vencer 4 sombras | Diário do Aldric | É história, sem prêmio | Manter |
 
 As quatro missões do Shattered original (Fantasma, Fabricante de Varinhas, Ferreiro das cavernas e Diabrete) já pagam bem e ficam iguais.
+
+As armas de recompensa (`Prize`) combinam com a classe (para o Mago, uma varinha), já vêm identificadas e chegam com o mesmo nível da melhor arma do herói (mínimo +3, +6 e +10). Esse nível de presente não rende fragmentos na Bancada, nem o da arma antiga. Cadoc e Orla continuam pagando 1 Pergaminho de Melhoria cada; os achados e comprados não mudaram.
+
+Missões de matar (James, 26/12: "mais específica, tipo um inimigo específico"): só conta o inimigo pedido, com as variantes dele, desde que a missão foi aceita. Cada morte aparece no registro do jogo. Se um mod tirar esse inimigo da região, vale qualquer um, para a missão nunca ficar impossível.

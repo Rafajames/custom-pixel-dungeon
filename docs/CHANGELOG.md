@@ -7,7 +7,9 @@
 - Missão nova da Sacerdotisa: três velas do templo foram roubadas e estão nos andares 8, 11 e 14. Quem as devolve ganha um Ankh.
 - Libertar a Sacerdotisa da sombra do amuleto falso agora dá um Ankh abençoado.
 - O Ferreiro da aldeia paga os 10 fragmentos com uma Runa de Afiar. Antes era um Pergaminho de Melhoria, o mesmo que a troca direta já dava.
-- Prêmios melhores em outras missões: Eithne paga uma Poção de Força, Lorcan uma varinha +3, Scáthach um anel +4, o Rei Conaire 4 Pergaminhos de Melhoria e o Irmão Cadoc 1 Pergaminho de Melhoria. Lady Fionnuala agora pede 1500 de ouro.
+- Prêmios melhores em outras missões: Eithne paga uma Poção de Força, Lorcan uma varinha +3, Scáthach um anel +4 e o Irmão Cadoc 1 Pergaminho de Melhoria. Lady Fionnuala agora pede 1500 de ouro.
+- Armas de recompensa: Morag paga uma arma rara, Ysolde uma épica e o Rei Conaire uma lendária, no lugar dos Pergaminhos de Melhoria. Elas combinam com o seu personagem e chegam com o mesmo nível da sua melhor arma.
+- As missões de matar dos povoados pedem um inimigo específico: 20 esqueletos (Morag), 15 gnolls brutos (Lorcan), 20 monges anões (Capitão Cathal) e 25 súcubos (Scáthach). O registro do jogo conta cada um.
 - Os Ankhs de reserva continuam valendo enquanto a sua mochila está caída. Antes, morrer de novo antes de pegá-la acabava a partida.
 
 ## Final do jogo sem muro

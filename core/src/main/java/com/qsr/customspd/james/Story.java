@@ -238,7 +238,7 @@ public class Story {
 			Tr.n("Eila: \"Thank you! I saw Sir Aldric come down here, years ago. He had a purple light in his chest... I'll go back to the village.\""),
 			Tr.n("Cadoc: \"The amulet chooses a guardian and slowly devours their soul. That is what the ancients wrote. May the gods protect Aldric.\" He hands you a scroll and vanishes in a flash of light."),
 			Tr.n("Ronan: \"I fought beside Aldric here in the ice. In the end he no longer recognized anyone, not even me.\" He gives you a forge stone and returns to the surface."),
-			Tr.n("Ysolde: \"Did you know the Priestess is Aldric's sister? She knows more than she told you. Be careful with the ritual.\" She gives you a scroll and teleports away."),
+			Tr.n("Ysolde: \"Did you know the Priestess is Aldric's sister? She knows more than she told you. Be careful with the ritual.\" She gives you a weapon covered in runes and teleports away."),
 			Tr.n("Tam coughs up blood: \"It's over for me... Take his journal. Aldric is still fighting inside that armor. Don't leave... his sister... alone.\" Tam closes his eyes and doesn't wake again."),
 	};
 
@@ -247,7 +247,7 @@ public class Story {
 			case EILA: return new PotionOfHealing().quantity(2);
 			case CADOC: return new ScrollOfUpgrade();
 			case RONAN: return new Fragments().quantity(15);
-			case YSOLDE: return new ScrollOfUpgrade();
+			case YSOLDE: return Prize.forHero(Dungeon.hero, Prize.EPIC);
 			default: return null;
 		}
 	}

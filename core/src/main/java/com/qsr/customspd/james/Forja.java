@@ -50,7 +50,7 @@ public class Forja {
 	public static int spent(Item item) {
 		int[] table = Rarity.magic(item) ? MAGIC_COST : GEAR_COST;
 		int sum = 0;
-		for (int r = 0; r < Math.min(Rarity.MAX, item.rarity); r++) sum += table[r];
+		for (int r = item.giftRarity; r < Math.min(Rarity.MAX, item.rarity); r++) sum += table[r];
 		return sum;
 	}
 

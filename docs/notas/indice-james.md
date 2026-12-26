@@ -164,6 +164,7 @@ Notas: [historia.md](historia.md), [povoados.md](povoados.md).
 | `Candles` | Missão das velas do templo: três velas valem um Ankh |
 | `RescueTasks` | A tarefa antes de cada resgate |
 | `Priestess` | A Sacerdotisa Brígida |
+| `Prize` | Arma rara, épica ou lendária que as missões pagam, conforme a classe |
 | `Towns` | Povoados 2 a 5: moradores, missões e portal |
 | `Villager` | Moradores da aldeia |
 | `VillagerSprite` | Desenho dos moradores |

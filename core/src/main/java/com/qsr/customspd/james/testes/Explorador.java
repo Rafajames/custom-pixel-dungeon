@@ -1255,7 +1255,6 @@ public class Explorador {
 		if (Dungeon.level.adjacent(hero.pos, best.pos)) {
 			if ((log.taken & bit) == 0) {
 				log.taken |= bit;
-				log.start[q.id] = Statistics.enemiesSlain;
 				questsTaken++;
 				talked.add(q.id * 2);
 				event("aceitou missão de " + best.folk().name + " (" + Towns.progress(hero, log, q) + ")");

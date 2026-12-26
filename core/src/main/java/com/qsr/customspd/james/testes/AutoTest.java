@@ -2031,28 +2031,70 @@ public class AutoTest {
 		try {
 			Hero hero = Dungeon.hero;
 			Towns.Log log = Towns.log(hero);
+			int[] kills = log.kills.clone();
 			int taken = log.taken, done = log.done, gold = Dungeon.gold;
 			Towns.Quest q = null;
 			for (Towns.Folk f : Towns.FOLK) if (f.quest != null && f.quest.kind == Towns.KILL) { q = f.quest; break; }
 			log.taken |= 1 << q.id;
-			log.start[q.id] = com.qsr.customspd.Statistics.enemiesSlain - q.amount;
+			//cada missão de caça: o inimigo pedido existe na região, só ele conta, e a missão fecha no número certo
+			boolean hunts = true;
+			StringBuilder prey = new StringBuilder();
+			for (Towns.Folk f : Towns.FOLK) if (f.quest != null && f.quest.kind == Towns.KILL) {
+				Towns.Quest h = f.quest;
+				log.taken |= 1 << h.id;
+				log.done &= ~(1 << h.id);
+				log.kills[h.id] = 0;
+				Towns.slain(new com.qsr.customspd.actors.mobs.Rat());
+				hunts &= Towns.firstFloor(h) > 0 && log.kills[h.id] == 0;
+				for (int i = 0; i < h.amount; i++) {
+					hunts &= !Towns.ready(hero, log, h);
+					Towns.slain((Mob) com.watabou.utils.Reflection.newInstance(h.item));
+				}
+				hunts &= Towns.ready(hero, log, h);
+				prey.append(h.amount).append(' ').append(h.item.getSimpleName()).append(" do ").append(Towns.firstFloor(h)).append("; ");
+			}
+			log("caças dos povoados: " + prey);
 			boolean ready = Towns.ready(hero, log, q);
 			int items = 0;
 			for (Item i : hero.belongings.backpack) items += i.quantity();
 			Towns.complete(hero, log, q);
 			int after = 0;
 			for (Item i : hero.belongings.backpack) after += i.quantity();
-			boolean ok = ready && (log.done & (1 << q.id)) != 0 && after > items;
+			boolean ok = hunts && ready && (log.done & (1 << q.id)) != 0 && after > items;
 			StringBuilder paid = new StringBuilder();
 			for (Towns.Folk f : Towns.FOLK) if (f.quest != null) {
 				for (Item i : Towns.reward(f.quest)) paid.append(f.quest.id).append(':').append(i.getClass().getSuperclass().getSimpleName()).append(i.level()).append('x').append(i.quantity()).append(i.cursed ? "!" : "").append(' ');
 			}
 			String p = paid.toString();
-			ok &= p.contains("2:Potion0x1 ") && p.contains("Wand3x1 ") && p.contains("Scroll0x4 ") && p.contains("10:Ring4x1 ") && !p.contains("!")
+			ok &= p.contains("2:Potion0x1 ") && p.matches(".* 3:\\w+3x1 .*") && !p.contains("0:InventoryScroll") && !p.contains("8:InventoryScroll") && p.contains("10:Ring4x1 ") && !p.contains("!")
 					&& Story.reward(Story.CADOC) instanceof com.qsr.customspd.items.scrolls.ScrollOfUpgrade;
 			log("premios dos povoados " + p);
+			//armas de recompensa: grau e nível certos para cada classe, e desmontar não devolve o nível de presente
+			com.qsr.customspd.actors.hero.HeroClass own = hero.heroClass;
+			Item inHand = hero.belongings.weapon;
+			int giftWas = inHand == null ? 0 : inHand.giftLevel;
+			StringBuilder arms = new StringBuilder();
+			for (com.qsr.customspd.actors.hero.HeroClass cls : com.qsr.customspd.actors.hero.HeroClass.values()) {
+				hero.heroClass = cls;
+				for (int grade = 1; grade <= 3; grade++) {
+					Item prize = com.qsr.customspd.james.Prize.forHero(hero, grade);
+					com.watabou.utils.Bundle saved = new com.watabou.utils.Bundle();
+					prize.storeInBundle(saved);
+					Item back = (Item) com.watabou.utils.Reflection.newInstance(prize.getClass());
+					back.restoreFromBundle(saved);
+					boolean fine = Rarity.gradable(prize) && prize.rarity == grade && prize.isIdentified() && !prize.cursed
+							&& prize.trueLevel() >= new int[]{0, 3, 6, 10}[grade] && (inHand == null || prize.trueLevel() >= inHand.trueLevel())
+							&& com.qsr.customspd.james.SalvageBench.value(prize) <= 4 && com.qsr.customspd.james.SalvageBench.value(back) <= 4;
+					ok &= fine;
+					arms.append(cls).append(' ').append(prize.title()).append(fine ? "; " : " ERRADO; ");
+				}
+			}
+			hero.heroClass = own;
+			if (inHand != null) inHand.giftLevel = giftWas;
+			log("armas de recompensa " + arms);
 			log.taken = taken;
 			log.done = done;
+			log.kills = kills;
 			Dungeon.gold = gold;
 			log((ok ? "OK" : "FALHA") + " missao do povoado (aceitar, contar, recompensa)");
 		} catch (Throwable e) {

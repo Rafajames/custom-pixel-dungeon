@@ -64,7 +64,7 @@ public class AmuletShow {
 		dir = d;
 		started = true;
 		Game.fixedStep = 1 / 30f;
-		if (step > 7) {
+		if (step > 8) {
 			Game.fixedStep = 0;
 			AutoTest.log("OK previa amuleto falso");
 			AutoTest.finish();
@@ -171,6 +171,24 @@ public class AmuletShow {
 						take(Candles.Candle.class);
 						next();
 					}
+					break;
+				case 8: //armas de recompensa das missões (Morag, Ysolde e o Rei)
+					int grade = frame / 30;
+					if (frame == 5) { //o pedido de Morag: 20 esqueletos
+						closeAll();
+						com.qsr.customspd.james.Towns.TownFolk morag = new com.qsr.customspd.james.Towns.TownFolk();
+						morag.who(0);
+						morag.talk(hero);
+					}
+					if (frame == 25) shot("caca_morag");
+					if (frame % 30 == 5 && grade >= 1 && grade <= 3) {
+						closeAll();
+						Item hand = hero.belongings.weapon;
+						if (hand != null) hand.level(new int[]{0, 4, 14, 20}[grade]);
+						GameScene.show(new com.qsr.customspd.windows.WndInfoItem(com.qsr.customspd.james.Prize.forHero(hero, grade)));
+					}
+					if (frame % 30 == 25 && grade >= 1 && grade <= 3) shot("premio_" + grade);
+					if (frame == 120) next();
 					break;
 				case 2:
 					if (frame == 20) {
