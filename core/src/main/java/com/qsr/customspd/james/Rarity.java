@@ -87,14 +87,21 @@ public class Rarity {
 		return COLORS[rarity];
 	}
 
+	/** grau que o jogador pode ver: só depois de identificar o item (o avaliador e o uso revelam) */
+	public static int shown(Item item) {
+		return item.isIdentified() ? item.rarity : 0;
+	}
+
 	public static String title(Item item, String name) {
-		if (item.rarity <= 0) return name;
-		if (item.rarity >= MAX && !magic(item)) return legend(item) + " (" + name + ")";
-		return name + " [" + Tr.t(NAMES[Math.min(MAX, item.rarity)]) + "]";
+		int r = shown(item);
+		if (r <= 0) return name;
+		if (r >= MAX && !magic(item)) return legend(item) + " (" + name + ")";
+		return name + " [" + Tr.t(NAMES[Math.min(MAX, r)]) + "]";
 	}
 
 	public static ItemSprite.Glowing glow(Item item) {
-		return item.rarity == 0 ? null : new ItemSprite.Glowing(COLORS[Math.min(MAX, item.rarity)]);
+		int r = shown(item);
+		return r == 0 ? null : new ItemSprite.Glowing(COLORS[Math.min(MAX, r)]);
 	}
 
 	/** o que o grau dá, em uma frase (ficha do item e Forja) */
@@ -115,8 +122,9 @@ public class Rarity {
 	}
 
 	public static String info(Item item) {
-		if (item.rarity <= 0 || !gradable(item)) return "";
-		return Tr.t("\n\nGrade ") + Tr.t(NAMES[Math.min(MAX, item.rarity)]) + ": " + perk(item, item.rarity) + ".";
+		int r = shown(item);
+		if (r <= 0 || !gradable(item)) return "";
+		return Tr.t("\n\nGrade ") + Tr.t(NAMES[Math.min(MAX, r)]) + ": " + perk(item, r) + ".";
 	}
 
 	/** mágicas épicas e lendárias: às vezes não gastam carga */
