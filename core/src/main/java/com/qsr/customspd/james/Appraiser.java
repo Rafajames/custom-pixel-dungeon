@@ -73,6 +73,7 @@ public class Appraiser extends NPC {
 		for (Generator.Category c : cats) {
 			Item item = Generator.randomUsingDefaults(c);
 			if (item == null) continue;
+			Rarity.plain(item);
 			item.identify();
 			a.stock.add(item);
 		}

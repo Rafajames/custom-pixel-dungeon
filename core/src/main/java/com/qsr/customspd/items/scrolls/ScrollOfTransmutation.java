@@ -211,6 +211,9 @@ public class ScrollOfTransmutation extends InventoryScroll {
 
 		n.level(0);
 		n.quantity(1);
+		//o grau acompanha a arma, como o nível: nem se perde nem é sorteado de novo
+		n.rarity = w.rarity;
+		n.giftRarity = w.giftRarity;
 		int level = w.trueLevel();
 		if (level > 0) {
 			n.upgrade( level );

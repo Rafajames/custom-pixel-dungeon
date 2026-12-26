@@ -371,6 +371,7 @@ abstract public class Weapon extends KindOfWeapon {
 			enchant();
 		}
 
+		com.qsr.customspd.james.Rarity.born(this);
 		return this;
 	}
 	

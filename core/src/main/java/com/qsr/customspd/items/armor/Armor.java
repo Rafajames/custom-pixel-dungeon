@@ -595,6 +595,7 @@ public class Armor extends EquipableItem {
 			inscribe();
 		}
 
+		com.qsr.customspd.james.Rarity.born(this);
 		return this;
 	}
 

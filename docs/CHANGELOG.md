@@ -1,5 +1,12 @@
 # Changelog
 
+## Armas e armaduras raras pelo caminho
+
+- Armas e armaduras achadas nos andares às vezes já nascem raras, épicas ou, bem de vez em quando, lendárias. A chance é pequena no começo e cresce até o andar 100.
+- O grau vem escondido, como nas varinhas: aparece com o uso, com um Pergaminho de Identificação ou com o avaliador.
+- Esse grau de nascença não rende fragmentos a mais na Bancada.
+- O Pergaminho de Transmutação agora mantém o grau da arma.
+
 ## Alquimista na vila
 
 - Uma alquimista nova mora na vila, com três missões na fila: levar 3 frutas, levar 3 poções diferentes e pagar 800 de ouro por uma receita rara. Ela paga com bebidas, páginas do guia de alquimia e poções exóticas.

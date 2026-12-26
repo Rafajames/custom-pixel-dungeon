@@ -127,6 +127,7 @@ public class Merchant extends NPC {
 		for (Generator.Category c : new Generator.Category[]{gear, magic}) {
 			Item item = Generator.randomUsingDefaults(c);
 			item.cursed = false;
+			Rarity.plain(item);
 			for (int i = 0; i < plus; i++) item.upgrade();
 			if (tier >= 2 && item instanceof Staves.Base) item.rarity = tier;
 			item.identify(false);

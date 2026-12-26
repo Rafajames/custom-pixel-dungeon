@@ -318,6 +318,7 @@ public class Ghost extends NPC {
 
 				//clear weapon's starting properties
 				weapon.level(0);
+				com.qsr.customspd.james.Rarity.plain(weapon);
 				weapon.enchant(null);
 				weapon.cursed = false;
 
