@@ -1,0 +1,467 @@
+
+Welcome to Gradle 8.14.3!
+
+Here are the highlights of this release:
+ - Java 24 support
+ - GraalVM Native Image toolchain selection
+ - Enhancements to test reporting
+ - Build Authoring improvements
+
+For more details see https://docs.gradle.org/8.14.3/release-notes.html
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :android
+Configuration 'natives' was resolved during configuration time.
+This is a build performance and scalability issue.
+See https://github.com/gradle/gradle/issues/2298
+Run with --info for a stacktrace.
+
+The Kotlin Gradle plugin was loaded multiple times in different subprojects, which is not supported and may break the build. 
+This might happen in subprojects that apply the Kotlin plugins with the Gradle 'plugins { ... }' DSL if they specify explicit versions, even if the versions are equal.
+Please add the Kotlin plugin to the common parent project or the root project, then remove the versions in the subprojects.
+If the parent project does not need the plugin, add 'apply false' to the plugin line.
+See: https://docs.gradle.org/current/userguide/plugins.html#sec:subprojects_plugins_dsl
+The Kotlin plugin was loaded in the following projects: ':android', ':core'
+
+> Task :core:processResources NO-SOURCE
+> Task :services:news:shatteredNews:processResources NO-SOURCE
+> Task :services:updates:githubUpdates:processResources NO-SOURCE
+> Task :services:compileJava
+> Task :services:processResources NO-SOURCE
+> Task :services:classes
+> Task :services:jar
+> Task :desktop:processResources
+
+> Task :SPD-classes:compileJava
+Note: /home/runner/work/custom-pixel-dungeon/custom-pixel-dungeon/SPD-classes/src/main/java/com/watabou/utils/DeviceCompat.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :SPD-classes:processResources NO-SOURCE
+> Task :SPD-classes:classes
+> Task :SPD-classes:jar
+> Task :services:news:shatteredNews:compileJava
+> Task :services:news:shatteredNews:classes
+> Task :services:updates:githubUpdates:compileJava
+> Task :services:updates:githubUpdates:classes
+> Task :services:news:shatteredNews:jar
+> Task :services:updates:githubUpdates:jar
+> Task :core:compileKotlin
+
+> Task :core:compileJava
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :core:classes
+> Task :core:jar
+> Task :core:inspectClassesForKotlinIC
+
+> Task :desktop:compileJava
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :desktop:classes
+
+> Task :desktop:debug
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ Você está na vila. A entrada da masmorra fica no alto do mapa, à direita.
+AUTOTESTE JOGADOR inicio DUELIST limite 60 min, runa: não tem
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] @@ Emblema desbloqueado: Aventureiro Novato (Alcance o nível 6).
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] @@ Emblema desbloqueado: Aventureiro Perito (Alcance o nível 12).
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] @@ Emblema desbloqueado: Aventureiro Especialista (Alcance o nível 18).
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+AUTOTESTE EVENTO andar 0 (null): subclasse CHAMPION
+AUTOTESTE EVENTO andar 0 (null): começa no andar 50 no nível 23
+[GAME] @@ Você retorna para o andar 50 da masmorra.
+[GAME] ** Você ouve água respingando ao seu redor.
+AUTOTESTE EVENTO andar 50 (9s): foi ao povoado Carn Dubh
+[GAME] @@ Você chegou a: Carn Dubh.
+AUTOTESTE JOGADOR andar=50 nome=9s nivel=23 vida=130 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=0
+AUTOTESTE EVENTO andar 0 (CarnDubh): aceitou missão de Brother Fergus (Você tem 0 de 1.)
+AUTOTESTE EVENTO andar 0 (CarnDubh): aceitou missão de Morag, the Gravedigger (Inimigos derrotados: 0 de 25.)
+AUTOTESTE EVENTO andar 0 (CarnDubh): voltou do povoado
+[GAME] @@ Você retorna para o andar 50 da masmorra.
+[GAME] ** Você ouve água respingando ao seu redor.
+AUTOTESTE JOGADOR andar=0 nome=CarnDubh nivel=23 vida=130 turnos=35 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=0
+AUTOTESTE EVENTO andar 50 (9s): voltou para um andar já visitado
+[GAME] ** Você escorregou no gelo!
+[GAME] ** O ladrão roubou ankh de você!
+AUTOTESTE EVENTO andar 50 (9s): MORREU (nível 23, perto de ladrão louco, fazendo luta com ladrão louco, Thief Log ComboStrikeTracker chão:29)
+AUTOTESTE EVENTO andar 50 (9s): usou a habilidade da arma pela primeira vez
+[GAME] Você derrotou ladrão louco.
+[GAME] Você pegou: ouro
+[GAME] Você pegou: ouro
+[GAME] Você pegou: agulha de arremesso
+[GAME] Você derrotou Cópia de Sombra do Tengu.
+[GAME] Você derrotou DM-100.
+[GAME] Uma armadilha de gás tóxico oculta ativa!
+[GAME] -- Carcereiro das Correntes: "Venha cá!" 
+[GAME] ** Você foi aleijado!
+[GAME] ++ Senhor dos Ossos deixou um item bom!
+[GAME] Você derrotou Senhor dos Ossos.
+[GAME] ++ Carcereiro das Correntes deixou um item bom!
+[GAME] Você derrotou Carcereiro das Correntes.
+[GAME] Você derrotou esqueleto.
+AUTOTESTE EVENTO andar 50 (9s): ABRIU porta trancada
+[GAME] Você pegou: ração
+[GAME] Você derrotou DM-101.
+[GAME] Você pegou: ouro
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 50 (9s): comeu ração
+[GAME] A comida estava deliciosa!
+[GAME] Você pegou: agulha de arremesso
+[GAME] Você pegou: poção prateada
+[GAME] Você derrotou DM-100.
+[GAME] ** O ladrão roubou poção da chama líquida de você!
+[GAME] ** Você está cegado!
+[GAME] ** Você foi envenenado!
+[GAME] ** Você foi aleijado!
+[GAME] -- O ladrão fugiu com seu item poção da chama líquida!
+[GAME] Você pegou: agulha de arremesso
+[GAME] Você bota a gota de orvalho em seu odre.
+[GAME] Você bota a gota de orvalho em seu odre.
+[GAME] ** Você escorregou no gelo!
+[GAME] Você derrotou guarda da prisão.
+[GAME] ** O ladrão roubou ração de você!
+[GAME] @@ Emblema desbloqueado: Caçador de Monstros Novato (Derrote 10 inimigos em um jogo).
+[GAME] Você derrotou ladrão louco.
+[GAME] Você derrotou Bandido Louco.
+[GAME] Você pegou: anel da sorte
+AUTOTESTE EVENTO andar 50 (9s): colocou anel da sorte
+[GAME] Você pegou: ração
+[GAME] @@ Emblema desbloqueado: Caçador de Tesouros Novato (Colete 250 de ouro em um jogo).
+[GAME] Você pegou: ouro
+[GAME] Você pegou: pergaminho de GYFU
+[GAME] Você pegou: pergaminho de identificação
+[GAME] Você pegou: pergaminho de YNGVI
+AUTOTESTE EVENTO andar 50 (9s): bebeu Poção de Cura com 37/130 contra Brigão
+[GAME] ++ Suas feridas começam a fechar.
+[GAME] Você derrotou Brigão.
+[GAME] Você derrotou Cópia de Sombra do Tengu.
+[GAME] Você pegou: pergaminho da imagem espelhada
+AUTOTESTE EVENTO andar 50 (9s): usou pergaminho da imagem espelhada contra guarda da prisão
+[GAME] O pergaminho forma imagens espelhadas de você.
+[GAME] ** Esse alvo não pode ser alcançado.
+[GAME] ** Você está cegado!
+[GAME] Você derrotou guarda da prisão.
+[GAME] ** Você está cegado!
+[GAME] Você derrotou Mestre.
+[GAME] Você derrotou espectro.
+[GAME] Você derrotou espectro.
+[GAME] Você derrotou espectro.
+AUTOTESTE EVENTO andar 50 (9s): bebeu Poção de Cura com 42/130 contra espectro
+[GAME] ++ Suas feridas começam a fechar.
+[GAME] Você derrotou espectro.
+[GAME] Você pegou: machado de batalha conservante
+[GAME] ** Você está cegado!
+[GAME] Você derrotou Mestre.
+[GAME] Você ouve algo morrer a distância.
+[GAME] ** O ladrão roubou pergaminho da fúria de você!
+[GAME] Você derrotou ladrão louco.
+[GAME] Você pegou: ouro
+[GAME] @@ Você desceu para o andar 51 da masmorra.
+[GAME] ** Este andar da masmorra parece incomumente largo.
+AUTOTESTE JOGADOR andar=50 nome=9s nivel=23 vida=130 turnos=523 mortos=21 dado=1157 tomado=370 mortes=1 itens=15 ouro=446 seg=15
+[GAME] ** O ladrão roubou ankh de você!
+AUTOTESTE EVENTO andar 51 (9z1): MORREU (nível 23, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Thief Log ComboStrikeTracker chão:14)
+AUTOTESTE EVENTO andar 51 (9z1): bebeu Poção de Cura com 41/130 contra piranha gigante
+[GAME] ++ Suas feridas começam a fechar.
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 51 (9z1): comeu ração
+[GAME] A comida estava deliciosa!
+[GAME] -- O ladrão fugiu com seu item ankh!
+AUTOTESTE EVENTO andar 51 (9z1): leu pergaminho do acalento contra piranha gigante
+[GAME] O pergaminho emite uma melodia suave. Você se sente muito sonolento.
+[GAME] ** A dor ajuda você a resistir a vontade de dormir.
+[GAME] Você derrotou piranha gigante.
+[GAME] ** O ladrão roubou pergaminho de identificação de você!
+[GAME] Você derrotou ladrão louco.
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] Você pegou: ouro
+[GAME] Você pegou: ouro
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] Você pegou: salgado
+[GAME] Você derrotou DM-100.
+AUTOTESTE EVENTO andar 51 (9z1): ABRIU porta trancada
+[GAME] Uma armadilha de combustão oculta ativa!
+[GAME] ** Você está pegando fogo!
+[GAME] ** O ladrão roubou ankh de você!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 51 (9z1): MORREU (nível 23, perto de ladrão louco, fazendo luta com ladrão louco, Thief Log Burning ComboStrikeTracker chão:19)
+[GAME] Você derrotou ladrão louco.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 51 (9z1): MORREU (nível 23, perto de Brigão, fazendo luta com Brigão, CustomMob Log Burning ComboStrikeTracker chão:1)
+[GAME] Você derrotou Brigão.
+[GAME] ** Você percebeu algo.
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] @@ Emblema desbloqueado: Aventureiro Mestre (Alcance o nível 24).
+[GAME] Você derrotou DM-100.
+AUTOTESTE EVENTO andar 51 (9z1): ABRIU porta trancada
+[GAME] Você pegou: ouro
+[GAME] ** Você está pegando fogo!
+[GAME] Você derrotou Carcereiro Incendiário.
+[GAME] Você pegou: pergaminho de MANNAZ
+AUTOTESTE EVENTO andar 51 (9z1): leu Teleporte para fugir de ladrão louco
+[GAME] Em um piscar de olhos, você foi teletransportado para outro lugar no andar.
+[GAME] Você derrotou ladrão louco.
+[GAME] -- Guarda da prisão: "Venha cá!" 
+[GAME] ** Você foi aleijado!
+[GAME] Você derrotou guarda da prisão.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 51 (9z1): MORREU (nível 24, perto de Mestre, fazendo luta com Mestre, CustomMob Log ComboStrikeTracker chão:14)
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 51 (9z1): comeu ração
+[GAME] A comida estava deliciosa!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 51 (9z1): MORREU (nível 24, perto de Mestre, fazendo luta com Mestre, CustomMob Log ComboStrikeTracker chão:14)
+[GAME] Você derrotou Mestre.
+[GAME] Você derrotou ladrão louco.
+[GAME] Você derrotou DM-100.
+[GAME] Você pegou: pergaminho da imagem espelhada
+[GAME] Você pegou: abacaxi
+[GAME] Você derrotou DM-101.
+[GAME] Você derrotou DM-101.
+[GAME] -- Guarda da prisão: "Venha cá!" 
+[GAME] ** Você foi aleijado!
+AUTOTESTE EVENTO andar 51 (9z1): usou pergaminho da imagem espelhada contra guarda da prisão
+[GAME] O pergaminho forma imagens espelhadas de você.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 51 (9z1): MORREU (nível 24, perto de guarda da prisão, fazendo luta com guarda da prisão, CustomMob Guard Log ComboStrikeTracker chão:14)
+[GAME] Você derrotou guarda da prisão.
+[GAME] Você derrotou Cópia de Sombra do Tengu.
+[GAME] Você pegou: pergaminho de NAUDIZ
+[GAME] Você pegou: poção escarlate
+AUTOTESTE EVENTO andar 51 (9z1): usou poção da pressa contra Mestre
+[GAME] ** Você se sente enérgico!
+[GAME] ** Você está pegando fogo!
+[GAME] Você derrotou Carcereiro Incendiário.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 51 (9z1): MORREU (nível 24, perto de Mestre, fazendo luta com Mestre, CustomMob Log Haste ComboStrikeTracker Chill chão:29)
+[GAME] Você derrotou Mestre.
+[GAME] ** Você percebeu algo.
+AUTOTESTE EVENTO andar 51 (9z1): ABRIU porta trancada
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 51 (9z1): comeu ração
+[GAME] A comida estava deliciosa!
+[GAME] ** Você está cegado!
+[GAME] Você derrotou Mestre.
+[GAME] ++ Senhor dos Ossos deixou um item bom!
+[GAME] Você derrotou Senhor dos Ossos.
+[GAME] Você derrotou esqueleto.
+[GAME] Você pegou: ouro
+[GAME] Você derrotou DM-101.
+[GAME] ** O ladrão roubou ankh de você!
+AUTOTESTE EVENTO andar 51 (9z1): MORREU (nível 24, perto de ladrão louco, fazendo luta com ladrão louco, Thief Log ComboStrikeTracker Barrier chão:14)
+[GAME] Você derrotou ladrão louco.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 51 (9z1): MORREU (nível 24, perto de Brigão, fazendo luta com Brigão, CustomMob Log ComboStrikeTracker chão:14)
+[GAME] Você derrotou Brigão.
+[GAME] Você derrotou Carcereiro Incendiário.
+[GAME] Você pegou: ouro
+[GAME] Você pegou: ouro
+[GAME] Você bota a gota de orvalho em seu odre.
+[GAME] Você bota a gota de orvalho em seu odre.
+[GAME] Você derrotou Cópia de Sombra do Tengu.
+[GAME] @@ Emblema desbloqueado: Ladino desbloqueado! (Desbloqueie o Ladino realizando 10 ataques surpresa em um jogo).
+[GAME] Você pegou: ração
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 51 (9z1): MORREU (nível 24, perto de ninguém, fazendo explorar, Sentry Log chão:14)
+[GAME] ** O ladrão roubou ankh de você!
+AUTOTESTE EVENTO andar 51 (9z1): MORREU (nível 24, perto de ladrão louco, fazendo luta com ladrão louco, Thief Log ComboStrikeTracker chão:14)
+[GAME] Você derrotou ladrão louco.
+[GAME] -- MORRA, INSETO!
+[GAME] -- IUPIIIIIIIIIIIIII!
+[GAME] Você derrotou DM-101.
+[GAME] ** Você está cegado!
+[GAME] @@ Emblema desbloqueado: Caçador de Monstros Perito (Derrote 50 inimigos em um jogo).
+[GAME] Você derrotou Mestre.
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 51 (9z1): MORREU (nível 24, perto de estátua animada, fazendo luta com estátua animada, Statue Log ComboStrikeTracker chão:2)
+AUTOTESTE EVENTO andar 51 (9z1): PULOU O ANDAR (morreu 12 vezes aqui (último: estátua animada)): vai para o próximo
+AUTOTESTE MAPA andar 51 (49x42) herói em 1447
+AUTOTESTE #################################################
+AUTOTESTE #################################################
+AUTOTESTE ###########....##################################
+AUTOTESTE ###########.....#################################
+AUTOTESTE ###########.....#################################
+AUTOTESTE ###########.....#################################
+AUTOTESTE #################################################
+AUTOTESTE ############.####################################
+AUTOTESTE ########.....####################################
+AUTOTESTE #####.#.....####################....#############
+AUTOTESTE #####.##....####################....#############
+AUTOTESTE #####.##....##.#............#.##....#############
+AUTOTESTE #####.##....##.#............#.##....#############
+AUTOTESTE ###...#####..#.#............#..#....#......######
+AUTOTESTE ###.############............####....#......######
+AUTOTESTE ###...##########............#########......######
+AUTOTESTE #####.#....#####............#########......######
+AUTOTESTE #######....#...#............#########...<..######
+AUTOTESTE #######.>..#.###............#########......######
+AUTOTESTE #######....#####............#####################
+AUTOTESTE #######....#####.....#########........#....#...##
+AUTOTESTE #######....####......#..######.########....#...##
+AUTOTESTE ###############......#..####...########....#...##
+AUTOTESTE ###############...#..#..####.#.########....#...##
+AUTOTESTE ###############..##.....####.##########....#...##
+AUTOTESTE ###############...#.....#....#.......##........##
+AUTOTESTE ###############...#..#..######.......##........##
+AUTOTESTE ###################..####...##.......############
+AUTOTESTE ###############...#.?...#...##.......############
+AUTOTESTE ###############.........#.@.##.......############
+AUTOTESTE ###############......#..######...################
+AUTOTESTE ###############...#..#..#........################
+AUTOTESTE ###############.######..#........################
+AUTOTESTE #####.....#..#..........#....#...################
+AUTOTESTE #####.....#..#???#..#..?#..####..################
+AUTOTESTE ###########..#####....#.#....#...################
+AUTOTESTE #####.....#..#####......#....#...################
+AUTOTESTE #####.....#..#####.#....#########################
+AUTOTESTE #####.....#..#####...#..#########################
+AUTOTESTE ##################......#########################
+AUTOTESTE #################################################
+AUTOTESTE #################################################
+[GAME] @@ Você retorna para o andar 52 da masmorra.
+AUTOTESTE JOGADOR andar=51 nome=9z1 nivel=24 vida=135 turnos=899 mortos=29 dado=1987 tomado=655 mortes=12 itens=7 ouro=842 seg=27
+AUTOTESTE EVENTO andar 52 (10): foi ao povoado Carn Dubh
+[GAME] @@ Você chegou a: Carn Dubh.
+AUTOTESTE JOGADOR andar=52 nome=10 nivel=24 vida=135 turnos=1 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=842 seg=0
+[GAME] ++ Você recebeu: anel da pressa
+AUTOTESTE EVENTO andar 0 (CarnDubh): CUMPRIU missão de Brother Fergus
+AUTOTESTE EVENTO andar 0 (CarnDubh): colocou anel da pressa
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 0 (CarnDubh): comeu ração
+[GAME] A comida estava deliciosa!
+[GAME] ++ Você recebeu: pergaminho do Aprimoramento
+AUTOTESTE EVENTO andar 0 (CarnDubh): CUMPRIU missão de Morag, the Gravedigger
+AUTOTESTE EVENTO andar 0 (CarnDubh): melhorou florete para +8
+AUTOTESTE EVENTO andar 0 (CarnDubh): voltou do povoado
+[GAME] @@ Você retorna para o andar 52 da masmorra.
+AUTOTESTE JOGADOR andar=0 nome=CarnDubh nivel=24 vida=135 turnos=35 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=842 seg=0
+AUTOTESTE EVENTO andar 52 (10): voltou para um andar já visitado
+[GAME] Você pegou: ouro
+[GAME] Você pegou: ouro
+[GAME] Você pegou: ouro
+[GAME] Você pegou: ouro
+[GAME] java.lang.NullPointerException: Cannot invoke "com.qsr.customspd.sprites.CharSprite.bloodBurstA(com.watabou.utils.PointF, int)" because "enemy.sprite" is null
+	at com.qsr.customspd.actors.Char.attack(Char.java:522)
+	at com.qsr.customspd.actors.Char.attack(Char.java:319)
+	at com.qsr.customspd.actors.hero.Hero.onAttackComplete(Hero.java:2255)
+	at com.qsr.customspd.sprites.CharSprite.onComplete(CharSprite.java:757)
+	at com.watabou.noosa.MovieClip.updateAnimation(MovieClip.java:72)
+	at com.watabou.noosa.MovieClip.update(MovieClip.java:49)
+	at com.qsr.customspd.sprites.CharSprite.update(CharSprite.java:529)
+	at com.qsr.customspd.sprites.HeroSprite.update(HeroSprite.java:309)
+	at com.watabou.noosa.Group.update(Group.java:69)
+	at com.watabou.noosa.Group.update(Group.java:69)
+	at com.watabou.noosa.Scene.update(Scene.java:63)
+	at com.qsr.customspd.scenes.PixelScene.update(PixelScene.java:201)
+	at com.qsr.customspd.scenes.GameScene.update(GameScene.java:734)
+	at com.watabou.noosa.Game.update(Game.java:284)
+	at com.watabou.noosa.Game.step(Game.java:248)
+	at com.watabou.noosa.Game.render(Game.java:178)
+	at com.qsr.customspd.ShatteredPixelDungeon.render(ShatteredPixelDungeon.java:102)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+	at com.qsr.customspd.desktop.DesktopLauncher.main(DesktopLauncher.java:203)
+
+java.lang.NullPointerException: Cannot invoke "com.qsr.customspd.sprites.CharSprite.bloodBurstA(com.watabou.utils.PointF, int)" because "enemy.sprite" is null
+	at com.qsr.customspd.actors.Char.attack(Char.java:522)
+	at com.qsr.customspd.actors.Char.attack(Char.java:319)
+	at com.qsr.customspd.actors.hero.Hero.onAttackComplete(Hero.java:2255)
+	at com.qsr.customspd.sprites.CharSprite.onComplete(CharSprite.java:757)
+	at com.watabou.noosa.MovieClip.updateAnimation(MovieClip.java:72)
+	at com.watabou.noosa.MovieClip.update(MovieClip.java:49)
+	at com.qsr.customspd.sprites.CharSprite.update(CharSprite.java:529)
+	at com.qsr.customspd.sprites.HeroSprite.update(HeroSprite.java:309)
+	at com.watabou.noosa.Group.update(Group.java:69)
+	at com.watabou.noosa.Group.update(Group.java:69)
+	at com.watabou.noosa.Scene.update(Scene.java:63)
+	at com.qsr.customspd.scenes.PixelScene.update(PixelScene.java:201)
+	at com.qsr.customspd.scenes.GameScene.update(GameScene.java:734)
+	at com.watabou.noosa.Game.update(Game.java:284)
+	at com.watabou.noosa.Game.step(Game.java:248)
+	at com.watabou.noosa.Game.render(Game.java:178)
+	at com.qsr.customspd.ShatteredPixelDungeon.render(ShatteredPixelDungeon.java:102)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+	at com.qsr.customspd.desktop.DesktopLauncher.main(DesktopLauncher.java:203)
+
+[Incubating] Problems report is available at: file:///home/runner/work/custom-pixel-dungeon/custom-pixel-dungeon/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 1m 51s
+15 actionable tasks: 15 executed
+SAIDA 0

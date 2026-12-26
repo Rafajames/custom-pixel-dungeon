@@ -1,0 +1,97 @@
+JOGADOR inicio DUELIST limite 60 min, runa: não tem
+EVENTO andar 0 (null): subclasse CHAMPION
+EVENTO andar 0 (null): começa no andar 50 no nível 23
+EVENTO andar 50 (9s): foi ao povoado Carn Dubh
+JOGADOR andar=50 nome=9s nivel=23 vida=130 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=0
+EVENTO andar 0 (CarnDubh): aceitou missão de Brother Fergus (Você tem 0 de 1.)
+EVENTO andar 0 (CarnDubh): aceitou missão de Morag, the Gravedigger (Inimigos derrotados: 0 de 25.)
+EVENTO andar 0 (CarnDubh): voltou do povoado
+JOGADOR andar=0 nome=CarnDubh nivel=23 vida=130 turnos=35 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=0
+EVENTO andar 50 (9s): voltou para um andar já visitado
+EVENTO andar 50 (9s): MORREU (nível 23, perto de ladrão louco, fazendo luta com ladrão louco, Thief Log ComboStrikeTracker chão:29)
+EVENTO andar 50 (9s): usou a habilidade da arma pela primeira vez
+EVENTO andar 50 (9s): ABRIU porta trancada
+EVENTO andar 50 (9s): comeu ração
+EVENTO andar 50 (9s): colocou anel da sorte
+EVENTO andar 50 (9s): bebeu Poção de Cura com 37/130 contra Brigão
+EVENTO andar 50 (9s): usou pergaminho da imagem espelhada contra guarda da prisão
+EVENTO andar 50 (9s): bebeu Poção de Cura com 42/130 contra espectro
+JOGADOR andar=50 nome=9s nivel=23 vida=130 turnos=523 mortos=21 dado=1157 tomado=370 mortes=1 itens=15 ouro=446 seg=15
+EVENTO andar 51 (9z1): MORREU (nível 23, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Thief Log ComboStrikeTracker chão:14)
+EVENTO andar 51 (9z1): bebeu Poção de Cura com 41/130 contra piranha gigante
+EVENTO andar 51 (9z1): comeu ração
+EVENTO andar 51 (9z1): leu pergaminho do acalento contra piranha gigante
+EVENTO andar 51 (9z1): ABRIU porta trancada
+EVENTO andar 51 (9z1): MORREU (nível 23, perto de ladrão louco, fazendo luta com ladrão louco, Thief Log Burning ComboStrikeTracker chão:19)
+EVENTO andar 51 (9z1): MORREU (nível 23, perto de Brigão, fazendo luta com Brigão, CustomMob Log Burning ComboStrikeTracker chão:1)
+EVENTO andar 51 (9z1): ABRIU porta trancada
+EVENTO andar 51 (9z1): leu Teleporte para fugir de ladrão louco
+EVENTO andar 51 (9z1): MORREU (nível 24, perto de Mestre, fazendo luta com Mestre, CustomMob Log ComboStrikeTracker chão:14)
+EVENTO andar 51 (9z1): comeu ração
+EVENTO andar 51 (9z1): MORREU (nível 24, perto de Mestre, fazendo luta com Mestre, CustomMob Log ComboStrikeTracker chão:14)
+EVENTO andar 51 (9z1): usou pergaminho da imagem espelhada contra guarda da prisão
+EVENTO andar 51 (9z1): MORREU (nível 24, perto de guarda da prisão, fazendo luta com guarda da prisão, CustomMob Guard Log ComboStrikeTracker chão:14)
+EVENTO andar 51 (9z1): usou poção da pressa contra Mestre
+EVENTO andar 51 (9z1): MORREU (nível 24, perto de Mestre, fazendo luta com Mestre, CustomMob Log Haste ComboStrikeTracker Chill chão:29)
+EVENTO andar 51 (9z1): ABRIU porta trancada
+EVENTO andar 51 (9z1): comeu ração
+EVENTO andar 51 (9z1): MORREU (nível 24, perto de ladrão louco, fazendo luta com ladrão louco, Thief Log ComboStrikeTracker Barrier chão:14)
+EVENTO andar 51 (9z1): MORREU (nível 24, perto de Brigão, fazendo luta com Brigão, CustomMob Log ComboStrikeTracker chão:14)
+EVENTO andar 51 (9z1): MORREU (nível 24, perto de ninguém, fazendo explorar, Sentry Log chão:14)
+EVENTO andar 51 (9z1): MORREU (nível 24, perto de ladrão louco, fazendo luta com ladrão louco, Thief Log ComboStrikeTracker chão:14)
+EVENTO andar 51 (9z1): MORREU (nível 24, perto de estátua animada, fazendo luta com estátua animada, Statue Log ComboStrikeTracker chão:2)
+EVENTO andar 51 (9z1): PULOU O ANDAR (morreu 12 vezes aqui (último: estátua animada)): vai para o próximo
+MAPA andar 51 (49x42) herói em 1447
+#################################################
+#################################################
+###########....##################################
+###########.....#################################
+###########.....#################################
+###########.....#################################
+#################################################
+############.####################################
+########.....####################################
+#####.#.....####################....#############
+#####.##....####################....#############
+#####.##....##.#............#.##....#############
+#####.##....##.#............#.##....#############
+###...#####..#.#............#..#....#......######
+###.############............####....#......######
+###...##########............#########......######
+#####.#....#####............#########......######
+#######....#...#............#########...<..######
+#######.>..#.###............#########......######
+#######....#####............#####################
+#######....#####.....#########........#....#...##
+#######....####......#..######.########....#...##
+###############......#..####...########....#...##
+###############...#..#..####.#.########....#...##
+###############..##.....####.##########....#...##
+###############...#.....#....#.......##........##
+###############...#..#..######.......##........##
+###################..####...##.......############
+###############...#.?...#...##.......############
+###############.........#.@.##.......############
+###############......#..######...################
+###############...#..#..#........################
+###############.######..#........################
+#####.....#..#..........#....#...################
+#####.....#..#???#..#..?#..####..################
+###########..#####....#.#....#...################
+#####.....#..#####......#....#...################
+#####.....#..#####.#....#########################
+#####.....#..#####...#..#########################
+##################......#########################
+#################################################
+#################################################
+JOGADOR andar=51 nome=9z1 nivel=24 vida=135 turnos=899 mortos=29 dado=1987 tomado=655 mortes=12 itens=7 ouro=842 seg=27
+EVENTO andar 52 (10): foi ao povoado Carn Dubh
+JOGADOR andar=52 nome=10 nivel=24 vida=135 turnos=1 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=842 seg=0
+EVENTO andar 0 (CarnDubh): CUMPRIU missão de Brother Fergus
+EVENTO andar 0 (CarnDubh): colocou anel da pressa
+EVENTO andar 0 (CarnDubh): comeu ração
+EVENTO andar 0 (CarnDubh): CUMPRIU missão de Morag, the Gravedigger
+EVENTO andar 0 (CarnDubh): melhorou florete para +8
+EVENTO andar 0 (CarnDubh): voltou do povoado
+JOGADOR andar=0 nome=CarnDubh nivel=24 vida=135 turnos=35 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=842 seg=0
+EVENTO andar 52 (10): voltou para um andar já visitado

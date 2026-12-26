@@ -1,0 +1,1412 @@
+
+Welcome to Gradle 8.14.3!
+
+Here are the highlights of this release:
+ - Java 24 support
+ - GraalVM Native Image toolchain selection
+ - Enhancements to test reporting
+ - Build Authoring improvements
+
+For more details see https://docs.gradle.org/8.14.3/release-notes.html
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :android
+Configuration 'natives' was resolved during configuration time.
+This is a build performance and scalability issue.
+See https://github.com/gradle/gradle/issues/2298
+Run with --info for a stacktrace.
+
+The Kotlin Gradle plugin was loaded multiple times in different subprojects, which is not supported and may break the build. 
+This might happen in subprojects that apply the Kotlin plugins with the Gradle 'plugins { ... }' DSL if they specify explicit versions, even if the versions are equal.
+Please add the Kotlin plugin to the common parent project or the root project, then remove the versions in the subprojects.
+If the parent project does not need the plugin, add 'apply false' to the plugin line.
+See: https://docs.gradle.org/current/userguide/plugins.html#sec:subprojects_plugins_dsl
+The Kotlin plugin was loaded in the following projects: ':android', ':core'
+
+> Task :core:processResources NO-SOURCE
+> Task :services:news:shatteredNews:processResources NO-SOURCE
+> Task :services:updates:githubUpdates:processResources NO-SOURCE
+> Task :desktop:processResources
+> Task :services:compileJava
+> Task :services:processResources NO-SOURCE
+> Task :services:classes
+> Task :services:jar
+
+> Task :SPD-classes:compileJava
+Note: /home/runner/work/custom-pixel-dungeon/custom-pixel-dungeon/SPD-classes/src/main/java/com/watabou/utils/DeviceCompat.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :SPD-classes:processResources NO-SOURCE
+> Task :SPD-classes:classes
+> Task :SPD-classes:jar
+> Task :services:updates:githubUpdates:compileJava
+> Task :services:news:shatteredNews:compileJava
+> Task :services:news:shatteredNews:classes
+> Task :services:updates:githubUpdates:classes
+> Task :services:news:shatteredNews:jar
+> Task :services:updates:githubUpdates:jar
+> Task :core:compileKotlin
+
+> Task :core:compileJava
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :core:classes
+> Task :core:jar
+> Task :core:inspectClassesForKotlinIC
+
+> Task :desktop:compileJava
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :desktop:classes
+
+> Task :desktop:debug
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+[Controllers] added manager for application, 1 managers active
+[GAME] @@ Você está na vila. A entrada da masmorra fica no alto do mapa, à direita.
+AUTOTESTE JOGADOR inicio SPECTRAL limite 60 min, runa: não tem
+[GAME] ++ Poder novo liberado: Passo Sombra. Toque em máscara espectral para usar.
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] @@ Emblema desbloqueado: Aventureiro Novato (Alcance o nível 6).
+[GAME] ++ Poder novo liberado: Lâmina Esmeralda. Toque em máscara espectral para usar.
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] @@ Emblema desbloqueado: Aventureiro Perito (Alcance o nível 12).
+[GAME] ++ Poder novo liberado: Toque do Além. Toque em máscara espectral para usar.
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] @@ Emblema desbloqueado: Aventureiro Especialista (Alcance o nível 18).
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Poder novo liberado: Duplo Espectral. Toque em máscara espectral para usar.
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+AUTOTESTE EVENTO andar 0 (null): subclasse REAPER
+AUTOTESTE EVENTO andar 0 (null): começa no andar 50 no nível 23
+[GAME] ** Você ouve algo atrás da parede...
+[GAME] @@ Você retorna para o andar 50 da masmorra.
+AUTOTESTE EVENTO andar 50 (9s): foi ao povoado Carn Dubh
+[GAME] @@ Você chegou a: Carn Dubh.
+AUTOTESTE JOGADOR andar=50 nome=9s nivel=23 vida=130 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=0
+AUTOTESTE EVENTO andar 0 (CarnDubh): aceitou missão de Brother Fergus (Você tem 0 de 1.)
+AUTOTESTE EVENTO andar 0 (CarnDubh): aceitou missão de Morag, the Gravedigger (Inimigos derrotados: 0 de 25.)
+AUTOTESTE EVENTO andar 0 (CarnDubh): voltou do povoado
+[GAME] ** Você ouve algo atrás da parede...
+[GAME] @@ Você retorna para o andar 50 da masmorra.
+AUTOTESTE JOGADOR andar=0 nome=CarnDubh nivel=23 vida=130 turnos=34 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=0
+AUTOTESTE EVENTO andar 50 (9s): voltou para um andar já visitado
+AUTOTESTE EVENTO andar 50 (9s): usou o poder Passo Sombra pela primeira vez
+[GAME] Você pegou: poção da cura
+[GAME] Você pegou: ração de suprimento
+[GAME] Você derrotou ladrão louco.
+[GAME] Você pegou: agulha de arremesso
+[GAME] Você pegou: agulha de arremesso
+[GAME] Você derrotou Carcereiro Incendiário.
+[GAME] ** Você escorregou no gelo!
+[GAME] ++ Investida Gélida pronto! Toque no botão de ação.
+[GAME] Você derrotou Carcereiro Incendiário.
+[GAME] Você pegou: agulha de arremesso
+AUTOTESTE EVENTO andar 50 (9s): ABRIU porta trancada
+[GAME] Você pegou: agulha de arremesso
+[GAME] Você pegou: pergaminho da imagem espelhada
+AUTOTESTE EVENTO andar 50 (9s): usou pergaminho da imagem espelhada contra Brigão
+[GAME] O pergaminho forma imagens espelhadas de você.
+[GAME] ** Você escorregou no gelo!
+[GAME] Você derrotou Brigão.
+[GAME] Você pegou: ouro
+[GAME] Você pegou: poção marrom
+[GAME] Você ouve algo morrer a distância.
+[GAME] ** Você percebeu algo.
+[GAME] -- Carcereiro das Correntes: "Venha cá!" 
+[GAME] ** Você foi aleijado!
+[GAME] -- EI, ESCUTA!
+[GAME] ++ Carcereiro das Correntes deixou um item bom!
+[GAME] Você derrotou Carcereiro das Correntes.
+[GAME] Você pegou: ração
+[GAME] @@ Emblema desbloqueado: Caçador de Monstros Novato (Derrote 10 inimigos em um jogo).
+[GAME] Você derrotou DM-100.
+[GAME] Você pegou: pergaminho de KAUNAN
+AUTOTESTE EVENTO andar 50 (9s): ABRIU porta trancada
+[GAME] ** Você escorregou no gelo!
+[GAME] Você pegou: pergaminho de RAIDO
+[GAME] ++ Você pegou: pergaminho do Aprimoramento
+AUTOTESTE EVENTO andar 50 (9s): melhorou katana de gelo para +8
+[GAME] Você pegou: armadura de escamas
+[GAME] Você pegou: duas bombas
+[GAME] Você pegou: kunai
+[GAME] Você derrotou ladrão louco.
+[GAME] Você pegou: kunai
+[GAME] Você pegou: kunai
+[GAME] ** Você escorregou no gelo!
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 50 (9s): comeu ração
+[GAME] A comida estava deliciosa!
+[GAME] ** Você escorregou no gelo!
+[GAME] @@ Você desceu para o andar 51 da masmorra.
+[GAME] ** Você consegue ouvir os inimigos se movendo na escuridão.
+AUTOTESTE JOGADOR andar=50 nome=9s nivel=23 vida=130 turnos=260 mortos=12 dado=713 tomado=6 mortes=0 itens=19 ouro=133 seg=4
+AUTOTESTE EVENTO andar 51 (9z1): foi ao povoado Carn Dubh
+[GAME] @@ Você chegou a: Carn Dubh.
+AUTOTESTE JOGADOR andar=51 nome=9z1 nivel=23 vida=130 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=133 seg=0
+[GAME] ++ Você recebeu: anel da sorte +1
+AUTOTESTE EVENTO andar 0 (CarnDubh): CUMPRIU missão de Brother Fergus
+AUTOTESTE EVENTO andar 0 (CarnDubh): colocou anel da sorte
+AUTOTESTE EVENTO andar 0 (CarnDubh): voltou do povoado
+[GAME] @@ Você retorna para o andar 51 da masmorra.
+[GAME] ** Você consegue ouvir os inimigos se movendo na escuridão.
+AUTOTESTE JOGADOR andar=0 nome=CarnDubh nivel=23 vida=130 turnos=18 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=133 seg=0
+AUTOTESTE EVENTO andar 51 (9z1): voltou para um andar já visitado
+[GAME] Você derrotou Carcereiro Incendiário.
+[GAME] Você derrotou Mestre.
+[GAME] Você derrotou DM-100.
+[GAME] -- Guarda da prisão: "Venha cá!" 
+[GAME] ** Você foi aleijado!
+[GAME] Você derrotou guarda da prisão.
+[GAME] Você pegou: kunai
+[GAME] @@ Emblema desbloqueado: Caçador de Tesouros Novato (Colete 250 de ouro em um jogo).
+[GAME] Você pegou: ouro
+[GAME] Você pegou: tocha
+[GAME] ** Você escorregou no gelo!
+[GAME] Você derrotou ladrão louco.
+[GAME] Você pegou: kunai
+[GAME] Você pegou: kunai
+[GAME] Você pegou: ouro
+[GAME] Você pegou: ração
+[GAME] ** Você percebeu algo.
+[GAME] ** Sua arma de arremesso está prestes a quebrar.
+[GAME] Você derrotou ladrão louco.
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] @@ Emblema desbloqueado: Aventureiro Mestre (Alcance o nível 24).
+[GAME] Você derrotou Brigão.
+[GAME] ** Você percebeu algo.
+[GAME] Você pegou: poção grafite
+[GAME] -- Guarda da prisão: "Venha cá!" 
+[GAME] ** Você foi aleijado!
+AUTOTESTE EVENTO andar 51 (9z1): usou poção da pressa contra guarda da prisão
+[GAME] ** Você se sente enérgico!
+[GAME] Você derrotou DM-101.
+[GAME] Você pegou: carne misteriosa
+[GAME] @@ Você desceu para o andar 52 da masmorra.
+AUTOTESTE JOGADOR andar=51 nome=9z1 nivel=24 vida=135 turnos=159 mortos=13 dado=887 tomado=6 mortes=0 itens=7 ouro=492 seg=3
+AUTOTESTE EVENTO andar 52 (10): foi ao povoado Carn Dubh
+[GAME] @@ Você chegou a: Carn Dubh.
+AUTOTESTE JOGADOR andar=52 nome=10 nivel=24 vida=135 turnos=1 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=492 seg=0
+[GAME] ++ Você recebeu: pergaminho do Aprimoramento
+AUTOTESTE EVENTO andar 0 (CarnDubh): CUMPRIU missão de Morag, the Gravedigger
+AUTOTESTE EVENTO andar 0 (CarnDubh): melhorou armadura de couro para +8
+AUTOTESTE EVENTO andar 0 (CarnDubh): voltou do povoado
+[GAME] @@ Você retorna para o andar 52 da masmorra.
+AUTOTESTE JOGADOR andar=0 nome=CarnDubh nivel=24 vida=135 turnos=19 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=492 seg=0
+AUTOTESTE EVENTO andar 52 (10): voltou para um andar já visitado
+AUTOTESTE EVENTO andar 52 (10): ABRIU porta trancada
+[GAME] -- Tengu: "Peguei você, Ceifeiro!" 
+12
+[GAME] Uma armadilha de dardo venenoso oculta ativa!
+3
+[GAME] ** Você foi envenenado!
+[GAME] Uma armadilha de dardo venenoso oculta ativa!
+99
+[GAME] Uma armadilha de dardo venenoso oculta ativa!
+[GAME] Uma armadilha de dardo venenoso oculta ativa!
+67
+[GAME] -- Tengu: "Vamos tornar isto mais interessante..." 
+[GAME] -- Tengu: "Não tem para onde fugir, Ceifeiro!" 
+[GAME] ** Você está pegando fogo!
+[GAME] ++ O chefe caiu! Um portal para Caer Rhew se abriu, e a Região 3 está liberada no mapa.
+[GAME] Você ouve algo morrer a distância.
+[GAME] @@ Emblema desbloqueado: Diretor da Prisão (Derrote o chefe no final da prisão).
+[GAME] -- Tengu: "Finalmente livre..." 
+[GAME] ** Carne misteriosa queimou!
+[GAME] Você pegou: armadura de gelo
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 52 (10): comeu ração
+[GAME] A comida estava deliciosa!
+[GAME] @@ Você desceu para o andar 53 da masmorra.
+[GAME] ** O cheiro de vegetação está bem forte no ar.
+AUTOTESTE JOGADOR andar=52 nome=10 nivel=24 vida=135 turnos=266 mortos=1 dado=300 tomado=72 mortes=0 itens=1 ouro=492 seg=5
+AUTOTESTE EVENTO andar 53 (11): foi ao povoado Caer Rhew
+[GAME] @@ Você chegou a: Caer Rhew.
+AUTOTESTE JOGADOR andar=53 nome=11 nivel=24 vida=135 turnos=1 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=492 seg=0
+AUTOTESTE EVENTO andar 0 (CaerRhew): aceitou missão de Eithne, the Smith (Você tem 0 de 15.)
+AUTOTESTE EVENTO andar 0 (CaerRhew): aceitou missão de Saoirse, the Healer (Você tem 0 de 3.)
+AUTOTESTE EVENTO andar 0 (CaerRhew): aceitou missão de Lorcan, the Hunter (Inimigos derrotados: 0 de 40.)
+AUTOTESTE EVENTO andar 0 (CaerRhew): voltou do povoado
+[GAME] @@ Você retorna para o andar 53 da masmorra.
+[GAME] ** O cheiro de vegetação está bem forte no ar.
+AUTOTESTE JOGADOR andar=0 nome=CaerRhew nivel=24 vida=135 turnos=66 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=492 seg=0
+AUTOTESTE EVENTO andar 53 (11): voltou para um andar já visitado
+[GAME] Você pegou: semente de muda-de-gelo
+[GAME] Você pegou: maçã verde
+[GAME] Você derrotou espectro.
+[GAME] Você derrotou espectro.
+[GAME] Você derrotou espectro.
+[GAME] ** Você percebeu algo.
+AUTOTESTE EVENTO andar 53 (11): ABRIU porta trancada
+[GAME] Você pegou: poção de invisibilidade
+[GAME] Você bota a gota de orvalho em seu odre.
+[GAME] Você pegou: maçã verde
+[GAME] Você derrotou Gnoll Bruto.
+[GAME] Você derrotou gnoll xamã.
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 53 (11): comeu ração
+[GAME] A comida estava deliciosa!
+[GAME] ++ +8 fragmentos.
+[GAME] ++ +3 fragmentos.
+AUTOTESTE EVENTO andar 53 (11): desmontou itens: +11 fragmentos (tem 11)
+[GAME] Você pegou: poção escarlate
+[GAME] Você pegou: cristal de energia
+[GAME] Você pegou: pergaminho de ISAZ
+[GAME] Você pegou: poção da cura
+[GAME] Você pegou: salgado
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] Você pegou: caneta arcana
+[GAME] ++ Você pegou: pergaminho do Aprimoramento
+AUTOTESTE EVENTO andar 53 (11): melhorou katana de gelo para +9
+[GAME] Você pegou: ouro
+[GAME] Você bota a gota de orvalho em seu odre.
+[GAME] Você pegou: ração
+[GAME] Você derrotou Morcego Vampiro.
+[GAME] Você derrotou piranha gigante.
+[GAME] Você derrotou Morcego Vampiro.
+[GAME] ** Você escorregou no gelo!
+[GAME] Você pegou: carne misteriosa
+[GAME] Você pegou: armadura de placa
+[GAME] Você pegou: carne misteriosa
+[GAME] ** Você escorregou no gelo!
+[GAME] ** Você escorregou no gelo!
+[GAME] Você pegou: carne misteriosa
+[GAME] ** Você escorregou no gelo!
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 53 (11): comeu ração
+[GAME] A comida estava deliciosa!
+[GAME] Você derrotou Morcego Vampiro.
+[GAME] Você pegou: ouro
+AUTOTESTE EVENTO andar 53 (11): vendeu armadura de placa por 100
+[GAME] ** Você percebeu algo.
+[GAME] ** Você foi paralisado!
+[GAME] Você derrotou Quebra-Rochas.
+[GAME] @@ Emblema desbloqueado: Caçador de Tesouros Perito (Colete 1000 de ouro em um jogo).
+[GAME] Você pegou: ouro
+[GAME] @@ Você desceu para o andar 54 da masmorra.
+AUTOTESTE JOGADOR andar=53 nome=11 nivel=24 vida=135 turnos=497 mortos=19 dado=1478 tomado=189 mortes=0 itens=15 ouro=1124 seg=9
+AUTOTESTE EVENTO andar 54 (12): bebeu Poção de Cura com 34/135 contra DM-200
+[GAME] ++ Suas feridas começam a fechar.
+[GAME] Você derrotou Garimpeiro.
+[GAME] Você derrotou DM-200.
+[GAME] ++ Você pegou: pergaminho do Aprimoramento
+AUTOTESTE EVENTO andar 54 (12): melhorou armadura de couro para +9
+[GAME] Você pegou: ração
+[GAME] ** Você escorregou no gelo!
+[GAME] Você pegou: correntes etéreas
+[GAME] Você derrotou Goblin.
+[GAME] Você pegou: semente de ceguerva
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] Você derrotou Torreta Mágica.
+[GAME] @@ Emblema desbloqueado: Caçador de Monstros Perito (Derrote 50 inimigos em um jogo).
+[GAME] ** Você percebeu algo.
+[GAME] Você derrotou Gnoll Bruto.
+[GAME] Você pegou: ouro
+[GAME] Você pegou: semente de cardo-ligeiro
+[GAME] ++ Você pegou: poção da força
+AUTOTESTE EVENTO andar 54 (12): bebeu poção da força
+[GAME] ++ Uma força revigorante percorre seu corpo.
+[GAME] @@ Emblema desbloqueado: Fisiculturista Especialista (Alcance 16 pontos de força base).
+[GAME] @@ Emblema desbloqueado: Duelista Desbloqueada! (Desbloqueie a Duelista equipando uma arma de tier 2 ou maior sem penalidade de força).
+[GAME] ** Você foi paralisado!
+[GAME] Você derrotou Torreta Mágica.
+[GAME] Você pegou: armadura de escamas
+[GAME] ** Você se sente frágil!
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 54 (12): comeu ração
+[GAME] A comida estava deliciosa!
+AUTOTESTE EVENTO andar 54 (12): bebeu Poção de Cura com 40/140 contra Xamã da Tempestade
+[GAME] ++ Suas feridas começam a fechar.
+[GAME] ++ Xamã da Tempestade deixou um item bom!
+[GAME] Você derrotou Xamã da Tempestade.
+[GAME] Você derrotou Morcego Vampiro.
+[GAME] Você pegou: poção roxa
+[GAME] Você pegou: banana
+[GAME] ++ Matriarca das Teias deixou um item bom!
+AUTOTESTE EVENTO andar 54 (12): jogou poção gélida em DM-200
+[GAME] Você derrotou DM-200.
+[GAME] Você derrotou Morcego Vampiro.
+[GAME] Você pegou: armadura de escamas da multiplicidade
+[GAME] ++ Um mercador viajante está neste andar.
+[GAME] @@ Você desceu para o andar 55 da masmorra.
+AUTOTESTE JOGADOR andar=54 nome=12 nivel=25 vida=140 turnos=322 mortos=13 dado=1441 tomado=210 mortes=0 itens=10 ouro=1412 seg=7
+AUTOTESTE EVENTO andar 55 (13): foi ao povoado Caer Rhew
+[GAME] @@ Você chegou a: Caer Rhew.
+AUTOTESTE JOGADOR andar=55 nome=13 nivel=25 vida=140 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1412 seg=0
+[GAME] ++ Você recebeu: poção da cura
+[GAME] ++ Você recebeu: poção da cura
+AUTOTESTE EVENTO andar 0 (CaerRhew): CUMPRIU missão de Saoirse, the Healer
+AUTOTESTE EVENTO andar 0 (CaerRhew): voltou do povoado
+[GAME] @@ Você retorna para o andar 55 da masmorra.
+AUTOTESTE JOGADOR andar=0 nome=CaerRhew nivel=25 vida=140 turnos=23 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1412 seg=0
+AUTOTESTE EVENTO andar 55 (13): voltou para um andar já visitado
+AUTOTESTE EVENTO andar 55 (13): comprou pergaminho do Aprimoramento por 900
+AUTOTESTE EVENTO andar 55 (13): melhorou katana de gelo para +10
+[GAME] ** Você percebeu algo.
+[GAME] Uma armadilha de combustão oculta ativa!
+[GAME] ** Você está pegando fogo!
+[GAME] Você derrotou Torreta Mágica.
+[GAME] ** Você percebeu algo.
+[GAME] ** Pergaminho da fúria queimou!
+AUTOTESTE EVENTO andar 55 (13): desistiu de Garimpeiro: não consegue alcançar
+AUTOTESTE EVENTO andar 55 (13): PULOU O ANDAR (parado no mesmo lugar, alvo 755): vai para o próximo
+AUTOTESTE MAPA andar 55 (33x37) herói em 354
+AUTOTESTE #################################
+AUTOTESTE #################################
+AUTOTESTE ###############...###############
+AUTOTESTE ##############.....##############
+AUTOTESTE ##############..?<.#...##########
+AUTOTESTE ##############.....#.?.##########
+AUTOTESTE ########.....#.....#??.##########
+AUTOTESTE ########.#.####...##??.#?.#######
+AUTOTESTE #####......#########???#?..######
+AUTOTESTE #####.##################...######
+AUTOTESTE #####.####.......#######@..######
+AUTOTESTE #####.####.......#######???######
+AUTOTESTE #####.####.......#..#####..######
+AUTOTESTE #################################
+AUTOTESTE #####.........#####.######.######
+AUTOTESTE #####...###...####..######.######
+AUTOTESTE #####...#####.####..######...####
+AUTOTESTE #####...#####..###..########.####
+AUTOTESTE #####...#####..##..#########.####
+AUTOTESTE #####..#####......###############
+AUTOTESTE #############....###########..###
+AUTOTESTE ##############...##########....##
+AUTOTESTE ########..####...##########..>.##
+AUTOTESTE #######...####......##.........##
+AUTOTESTE #######...###......##..........##
+AUTOTESTE #######.............#..........##
+AUTOTESTE ##############......#..........##
+AUTOTESTE ##.......#####......#.........###
+AUTOTESTE ##.......#####......#############
+AUTOTESTE ##############...???#############
+AUTOTESTE ##...#...#####??.???#############
+AUTOTESTE ##...#...#####??....#############
+AUTOTESTE ##...#...#####......#############
+AUTOTESTE ##...#...#####......#############
+AUTOTESTE ###############....##############
+AUTOTESTE #################################
+AUTOTESTE #################################
+[GAME] @@ Você retorna para o andar 56 da masmorra.
+AUTOTESTE JOGADOR andar=55 nome=13 nivel=25 vida=140 turnos=97 mortos=1 dado=70 tomado=16 mortes=0 itens=0 ouro=512 seg=6
+[GAME] Você derrotou Gnoll Bruto.
+[GAME] Você derrotou Torreta Mágica.
+[GAME] Você pegou: pergaminho de MANNAZ
+[GAME] Você pegou: ouro
+[GAME] Você pegou: ração
+[GAME] Você derrotou Torreta Mágica.
+[GAME] Você derrotou Garimpeiro.
+[GAME] ** Você foi paralisado!
+[GAME] Você derrotou Quebra-Rochas.
+[GAME] Você pegou: ouro
+[GAME] ++ Você pegou: poção da força
+AUTOTESTE EVENTO andar 56 (14): bebeu poção da força
+[GAME] ++ Uma força revigorante percorre seu corpo.
+[GAME] ++ Você pegou: pergaminho do Aprimoramento
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 56 (14): comeu ração
+[GAME] A comida estava deliciosa!
+AUTOTESTE EVENTO andar 56 (14): melhorou armadura de couro para +10
+[GAME] Você pegou: semente de ceguerva
+[GAME] ** Você percebeu algo.
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ** Você percebeu algo.
+[GAME] Uma armadilha de combustão oculta ativa!
+[GAME] ** Você está pegando fogo!
+[GAME] ** Você percebeu algo.
+[GAME] Uma armadilha de combustão oculta ativa!
+[GAME] ** Pergaminho do acalento queimou!
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] ** Carne misteriosa queimou!
+[GAME] Você derrotou DM-200.
+[GAME] Uma armadilha de combustão oculta ativa!
+[GAME] ** Você está pegando fogo!
+[GAME] ** Pergaminho do terror queimou!
+[GAME] ** Carne misteriosa queimou!
+[GAME] ** Carne misteriosa queimou!
+[GAME] Você derrotou Morcego Vampiro.
+AUTOTESTE EVENTO andar 56 (14): bebeu Poção de Cura com 41/145 contra DM-200
+[GAME] ++ Suas feridas começam a fechar.
+[GAME] Você derrotou DM-200.
+[GAME] Uma armadilha de combustão oculta ativa!
+[GAME] ** Você está pegando fogo!
+[GAME] Uma armadilha de combustão oculta ativa!
+[GAME] ** Você percebeu algo.
+[GAME] ** Você percebeu algo.
+[GAME] ** Você está pegando fogo!
+[GAME] ** Você escorregou no gelo!
+[GAME] ** Você escorregou no gelo!
+AUTOTESTE EVENTO andar 56 (14): bebeu Poção de Cura com 41/145 contra DM-200
+[GAME] ++ Suas feridas começam a fechar.
+[GAME] Você derrotou DM-200.
+[GAME] @@ Você desceu para o andar 57 da masmorra.
+AUTOTESTE JOGADOR andar=56 nome=14 nivel=26 vida=145 turnos=259 mortos=13 dado=1398 tomado=254 mortes=0 itens=5 ouro=1029 seg=5
+[GAME] Você derrotou Morcego Vampiro.
+AUTOTESTE EVENTO andar 57 (14a): foi ao povoado Caer Rhew
+[GAME] @@ Você chegou a: Caer Rhew.
+AUTOTESTE JOGADOR andar=57 nome=14a nivel=26 vida=145 turnos=11 mortos=2 dado=259 tomado=0 mortes=0 itens=0 ouro=1029 seg=0
+[GAME] ++ Você recebeu: varinha vampírica
+AUTOTESTE EVENTO andar 0 (CaerRhew): CUMPRIU missão de Lorcan, the Hunter
+AUTOTESTE EVENTO andar 0 (CaerRhew): voltou do povoado
+[GAME] @@ Você retorna para o andar 57 da masmorra.
+AUTOTESTE JOGADOR andar=0 nome=CaerRhew nivel=26 vida=145 turnos=16 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1029 seg=0
+AUTOTESTE EVENTO andar 57 (14a): voltou para um andar já visitado
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] ** Você foi paralisado!
+[GAME] Você derrotou Quebra-Rochas.
+[GAME] Você pegou: ouro
+[GAME] Você derrotou Goblin.
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] ** Você foi paralisado!
+[GAME] Você derrotou Quebra-Rochas.
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] -- A porta se fecha atrás de você! Golem de Rocha Negra!
+[GAME] ** Leve o Golem para baixo do teto rachado: as pedras quebram a casca dele. O teto racha em outros lugares a cada fase.
+[GAME] ** O teto racha em novos lugares!
+AUTOTESTE EVENTO andar 57 (14a): bebeu Poção de Cura com 44/145 contra Golem de Rocha Negra
+[GAME] ++ Suas feridas começam a fechar.
+[GAME] ** A mina treme: pedras caem perto de você!
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 57 (14a): comeu ração
+[GAME] A comida estava deliciosa!
+[GAME] ++ O chefe deixou um item raro!
+[GAME] ++ Missão cumprida! Golem de Rocha Negra foi derrotado. Volte pela escada.
+[GAME] Você derrotou Golem de Rocha Negra.
+[GAME] @@ Você desceu para o andar 58 da masmorra.
+[GAME] ** O chão parece especialmente traiçoeiro aqui.
+AUTOTESTE JOGADOR andar=57 nome=14a nivel=26 vida=145 turnos=194 mortos=4 dado=705 tomado=180 mortes=0 itens=0 ouro=1241 seg=3
+[GAME] Uma armadilha de combustão oculta ativa!
+[GAME] ** Você está pegando fogo!
+[GAME] ** Você escorregou no gelo!
+[GAME] ** Você escorregou no gelo!
+[GAME] Você bota a gota de orvalho em seu odre.
+[GAME] ** Você escorregou no gelo!
+[GAME] ** Você escorregou no gelo!
+[GAME] Você derrotou Morcego Vampiro.
+[GAME] Você pegou: pergaminho de remover maldição
+[GAME] Você derrotou DM-200.
+AUTOTESTE EVENTO andar 58 (14b): ABRIU porta trancada
+[GAME] Você pegou: banana
+[GAME] ** Você escorregou no gelo!
+[GAME] ** Você escorregou no gelo!
+[GAME] Você bota a gota de orvalho em seu odre.
+[GAME] Você pegou: ração
+[GAME] Você bota a gota de orvalho em seu odre.
+[GAME] Você bota a gota de orvalho em seu odre.
+[GAME] ** Você escorregou no gelo!
+[GAME] Você bota a gota de orvalho em seu odre.
+[GAME] Você derrotou DM-200.
+[GAME] ++ Você pegou: pergaminho do Aprimoramento
+AUTOTESTE EVENTO andar 58 (14b): melhorou katana de gelo para +11
+[GAME] Você pegou: pergaminho de BERKANAN
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] Você derrotou Garimpeiro.
+[GAME] ** Você percebeu algo.
+[GAME] Você pegou: ração
+[GAME] ++ +3 fragmentos.
+[GAME] ++ +8 fragmentos.
+AUTOTESTE EVENTO andar 58 (14b): desmontou itens: +11 fragmentos (tem 22)
+[GAME] ++ O Ferreiro forjou: katana de gelo [Raro] +11 agora é Raro!
+AUTOTESTE EVENTO andar 58 (14b): FORJOU katana de gelo para Raro
+[GAME] ++ Você pegou: poção da força
+AUTOTESTE EVENTO andar 58 (14b): bebeu poção da força
+[GAME] ++ Uma força revigorante percorre seu corpo.
+[GAME] @@ Emblema desbloqueado: Fisiculturista Mestre (Alcance 18 pontos de força base).
+[GAME] ** Você escorregou no gelo!
+[GAME] ** Você escorregou no gelo!
+[GAME] ** Você escorregou no gelo!
+[GAME] ** Você escorregou no gelo!
+[GAME] Você derrotou Torreta Mágica.
+[GAME] Você derrotou DM-200.
+[GAME] Você pegou: mangual
+[GAME] ** Você escorregou no gelo!
+[GAME] ** Você escorregou no gelo!
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 58 (14b): comeu ração
+[GAME] A comida estava deliciosa!
+AUTOTESTE EVENTO andar 58 (14b): ABRIU porta trancada
+[GAME] Você derrotou espectro.
+[GAME] Você derrotou espectro.
+[GAME] Você pegou: armadura de placa do potencial
+[GAME] Você derrotou Torreta Mágica.
+[GAME] Você pegou: pergaminho do terror
+[GAME] Você pegou: ouro
+[GAME] ** Você escorregou no gelo!
+[GAME] ** Você escorregou no gelo!
+[GAME] ** Você escorregou no gelo!
+[GAME] Você derrotou Garimpeiro.
+[GAME] ** Você escorregou no gelo!
+[GAME] ** Você escorregou no gelo!
+[GAME] Você bota a gota de orvalho em seu odre.
+[GAME] ** Você escorregou no gelo!
+[GAME] ** Você escorregou no gelo!
+[GAME] ++ Xamã da Tempestade deixou um item bom!
+[GAME] Você derrotou Xamã da Tempestade.
+[GAME] Você pegou: armadura de malha metabolizante
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 58 (14b): comeu ração
+[GAME] A comida estava deliciosa!
+[GAME] Você derrotou Quebra-Rochas.
+[GAME] ** Você escorregou no gelo!
+[GAME] Você derrotou Morcego Vampiro.
+[GAME] ** Você escorregou no gelo!
+[GAME] ** Você escorregou no gelo!
+[GAME] ** Você está cegado!
+[GAME] ** Você foi aleijado!
+[GAME] @@ Você desceu para o andar 59 da masmorra.
+[GAME] ** O cheiro de vegetação está bem forte no ar.
+AUTOTESTE JOGADOR andar=58 nome=14b nivel=27 vida=150 turnos=580 mortos=20 dado=1786 tomado=197 mortes=0 itens=11 ouro=1536 seg=11
+[GAME] Você derrotou Quebra-Rochas.
+[GAME] @@ Emblema desbloqueado: Caçador de Tesouros Especialista (Colete 2500 de ouro em um jogo).
+[GAME] Você pegou: ouro
+[GAME] ** Você percebeu algo.
+[GAME] @@ Emblema desbloqueado: Caçador de Monstros Especialista (Derrote 100 inimigos em um jogo).
+[GAME] Você derrotou Homem-Morcego.
+[GAME] Uma armadilha de gás corrosivo oculta ativa!
+[GAME] ** Você está derretendo!
+[GAME] ** Você está derretendo!
+[GAME] ** Você está derretendo!
+[GAME] ** Você está derretendo!
+[GAME] Você pegou: mangual
+[GAME] Você derrotou aranha da caverna.
+[GAME] Você pegou: carne misteriosa
+[GAME] -- MORRA, INSETO!
+[GAME] Você derrotou Homem-Morcego.
+AUTOTESTE EVENTO andar 59 (14c): ABRIU porta trancada
+[GAME] Você bota a gota de orvalho em seu odre.
+[GAME] Você derrotou Gnoll Bruto.
+[GAME] Você bota a gota de orvalho em seu odre.
+[GAME] Você bota a gota de orvalho em seu odre.
+[GAME] Você pegou: ouro
+[GAME] Você derrotou Vampiro.
+[GAME] Você bota a gota de orvalho em seu odre.
+[GAME] Você bota a gota de orvalho em seu odre.
+[GAME] Você derrotou Morcego Vampiro.
+[GAME] Você derrotou Morcego Vampiro.
+[GAME] Você derrotou Homem-Morcego.
+[GAME] Você pegou: anel de rubi
+AUTOTESTE EVENTO andar 59 (14c): colocou anel da pressa
+[GAME] ** Você foi envenenado!
+[GAME] ** Você não consegue se mover!
+[GAME] ++ Matriarca das Teias deixou um item bom!
+[GAME] Você derrotou Matriarca das Teias.
+[GAME] Você pegou: armadura de escamas
+[GAME] Você bota a gota de orvalho em seu odre.
+[GAME] Você pegou: maçã verde
+[GAME] Você pegou: melancia
+[GAME] Você pegou: poção verde
+[GAME] Você pegou: ouro
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 59 (14c): comeu ração
+[GAME] A comida estava deliciosa!
+[GAME] @@ Emblema desbloqueado: Novato Gourmet (Coma comida 10 vezes em um jogo).
+[GAME] Você pegou: ração
+[GAME] Você bota a gota de orvalho em seu odre.
+[GAME] Você bota a gota de orvalho em seu odre.
+[GAME] Você derrotou Quebra-Rochas.
+[GAME] Você pegou: ouro
+[GAME] Você pegou: salgado
+[GAME] Você pegou: poção de pureza
+[GAME] Você derrotou Gnoll Bruto.
+[GAME] Você bota a gota de orvalho em seu odre.
+[GAME] Você bota a gota de orvalho em seu odre.
+[GAME] Você derrotou Homem-Morcego.
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 59 (14c): comeu ração
+[GAME] A comida estava deliciosa!
+[GAME] Você derrotou Morcego Vampiro.
+[GAME] Você pegou: poção da cura
+[GAME] Você pegou: semente de ceguerva
+[GAME] Você derrotou Morcego Vampiro.
+AUTOTESTE EVENTO andar 59 (14c): bebeu Poção de Cura com 34/150 contra Homem-Morcego
+[GAME] ++ Suas feridas começam a fechar.
+[GAME] Você derrotou Homem-Morcego.
+[GAME] ** Você foi envenenado!
+[GAME] Você derrotou Gnoll Bruto.
+[GAME] Você bota a gota de orvalho em seu odre.
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 59 (14c): comeu ração
+[GAME] A comida estava deliciosa!
+AUTOTESTE EVENTO andar 59 (14c): situação: explorar, alvo 1334, herói em 1213, vida 10/155
+AUTOTESTE EVENTO andar 59 (14c): bebeu Poção de Cura com 5/155 contra Quebra-Rochas
+[GAME] ++ Suas feridas começam a fechar.
+AUTOTESTE EVENTO andar 59 (14c): bebeu Poção de Cura com 40/155 contra Quebra-Rochas
+[GAME] ++ Suas feridas começam a fechar.
+[GAME] Você derrotou Homem-Morcego.
+[GAME] Você pegou: pergaminho da fúria
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 59 (14c): MORREU (nível 28, perto de ninguém, fazendo explorar, gás:ToxicGas Log ClassSpecial Haste chão:2)
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 59 (14c): comeu ração de suprimento
+[GAME] A comida estava deliciosa!
+AUTOTESTE EVENTO andar 59 (14c): bebeu Invisibilidade para fugir de Quebra-Rochas
+[GAME] Você vê as suas mãos ficarem invisíveis!
+AUTOTESTE EVENTO andar 59 (14c): bebeu Invisibilidade para fugir de Quebra-Rochas
+[GAME] Você vê as suas mãos ficarem invisíveis!
+AUTOTESTE EVENTO andar 59 (14c): leu pergaminho do terror contra Quebra-Rochas
+[GAME] O pergaminho emite uma brilhante luz vermelha.
+[GAME] Você pegou: ouro
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 59 (14c): MORREU (nível 28, perto de ninguém, fazendo pegar item, gás:ToxicGas Log ClassSpecial Haste chão:6)
+[GAME] ** Você não consegue se mover!
+[GAME] ** Você foi envenenado!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 59 (14c): MORREU (nível 28, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm Spinner Log ClassSpecial Haste Roots chão:2)
+[GAME] Você derrotou Quebra-Rochas.
+[GAME] Você pegou: ouro
+[GAME] ++ Xamã da Tempestade deixou um item bom!
+[GAME] Você derrotou Xamã da Tempestade.
+[GAME] Você derrotou Morcego Vampiro.
+[GAME] ** Você foi paralisado!
+[GAME] Você derrotou Quebra-Rochas.
+[GAME] Você derrotou Vampiro.
+[GAME] Você derrotou Morcego Vampiro.
+[GAME] Você derrotou Homem-Morcego.
+[GAME] Você pegou: pergaminho da fúria
+[GAME] Você pegou: varinha do vazio
+[GAME] Você bota a gota de orvalho em seu odre.
+[GAME] ++ Seu odre está cheio!
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 59 (14c): comeu carne grelhada
+[GAME] A comida estava deliciosa!
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 59 (14c): comeu carne grelhada
+[GAME] A comida estava deliciosa!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 59 (14c): MORREU (nível 28, perto de ninguém, fazendo explorar, gás:ToxicGas Log ClassSpecial Haste chão:2)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 59 (14c): MORREU (nível 28, perto de ninguém, fazendo explorar, gás:ToxicGas Log ClassSpecial Haste chão:6)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 59 (14c): MORREU (nível 28, perto de ninguém, fazendo explorar, gás:ToxicGas Log ClassSpecial Haste chão:2)
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 59 (14c): comeu carne grelhada
+[GAME] A comida estava deliciosa!
+[GAME] Você pegou: armadura de couro
+[GAME] Você pegou: semente de folha-fantasma
+[GAME] @@ Você desceu para o andar 60 da masmorra.
+[GAME] ** Você ouve água respingando ao seu redor.
+AUTOTESTE JOGADOR andar=59 nome=14c nivel=28 vida=155 turnos=1676 mortos=37 dado=3802 tomado=1013 mortes=6 itens=17 ouro=2970 seg=36
+[GAME] Uma armadilha de guardião oculta ativa!
+[GAME] ** A armadilha emitiu um som perfurante que ecoa pela Masmorra!
+[GAME] Você derrotou Homem-Morcego.
+[GAME] Você derrotou Homem-Morcego.
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você não consegue mirar em si mesmo!
+[GAME] Você derrotou Homem-Lagarto.
+[GAME] Você pegou: poção da cura
+[GAME] Você derrotou Gnoll Bruto.
+[GAME] ** Você foi envenenado!
+[GAME] Você derrotou aranha da caverna.
+[GAME] Você derrotou Morcego Vampiro.
+[GAME] Você derrotou Morcego Vampiro.
+[GAME] Você pegou: varinha de terra viva
+[GAME] Você pegou: ração de suprimento
+[GAME] Você derrotou guardião invocado.
+[GAME] Você derrotou Morcego Vampiro.
+[GAME] Você pegou: pergaminho de remover maldição
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] Você pegou: poção da pressa
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 60 (14d): comeu carne grelhada
+[GAME] A comida estava deliciosa!
+[GAME] Você pegou: ração
+[GAME] ** Você percebeu algo.
+[GAME] Uma armadilha de invocação oculta ativa!
+[GAME] ** Você foi paralisado!
+[GAME] ++ Xamã da Tempestade deixou um item bom!
+[GAME] Você derrotou Xamã da Tempestade.
+[GAME] Você derrotou Vampiro.
+[GAME] ** Você percebeu algo.
+[GAME] Você pegou: ouro
+[GAME] @@ Você desceu para o andar 61 da masmorra.
+AUTOTESTE JOGADOR andar=60 nome=14d nivel=28 vida=155 turnos=228 mortos=14 dado=1484 tomado=70 mortes=0 itens=6 ouro=3276 seg=4
+[GAME] Você derrotou Homem-Morcego.
+[GAME] ** Você foi envenenado!
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 61 (14e): comeu maçã verde
+[GAME] A comida estava deliciosa!
+[GAME] Você derrotou Morcego Vampiro.
+[GAME] -- IUPIIIIIIIIIIIIII!
+[GAME] Você derrotou Homem-Morcego.
+[GAME] ** Você percebeu algo.
+[GAME] Você derrotou Vampiro.
+[GAME] Você derrotou Homem-Lagarto.
+[GAME] Você derrotou aranha da caverna.
+[GAME] ** Você foi paralisado!
+[GAME] Você derrotou Quebra-Rochas.
+[GAME] Você pegou: ouro
+[GAME] Você pegou: poção de visão mental
+[GAME] Você pegou: poção da cura
+[GAME] Você derrotou Homem-Morcego.
+[GAME] Você pegou: poção da cura
+[GAME] Você pegou: poção âmbar
+[GAME] ** Você percebeu algo.
+[GAME] ** Você percebeu algo.
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 61 (14e): comeu maçã verde
+[GAME] A comida estava deliciosa!
+[GAME] Você pegou: lança de arremesso
+[GAME] Você pegou: ração
+[GAME] Você pegou: pedra do rebanho
+[GAME] Você pegou: poção da cura
+[GAME] Você derrotou Gnoll Bruto.
+[GAME] Você pegou: lança de arremesso
+[GAME] Você pegou: lança de arremesso
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 61 (14e): comeu maçã verde
+[GAME] A comida estava deliciosa!
+[GAME] @@ Emblema desbloqueado: Perito Gourmet (Coma comida 20 vezes em um jogo).
+[GAME] @@ Você desceu para o andar 62 da masmorra.
+AUTOTESTE JOGADOR andar=61 nome=14e nivel=28 vida=155 turnos=261 mortos=13 dado=1310 tomado=28 mortes=0 itens=13 ouro=3567 seg=5
+[GAME] Você derrotou Vampiro.
+[GAME] Você derrotou Gnoll Bruto.
+[GAME] Você pegou: ouro
+[GAME] Você derrotou Homem-Lagarto.
+AUTOTESTE EVENTO andar 62 (14f): ABRIU porta trancada
+[GAME] Você pegou: armadura de couro
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] -- A porta se fecha atrás de você! Rei de Diamante!
+[GAME] ** Fique atrás de um cristal: quando o Rei investir e bater nele, a armadura racha. Cada cristal quebrado nasce de novo do outro lado do salão.
+[GAME] Você derrotou Pilar de cristal.
+[GAME] @@ Emblema desbloqueado: Ladino desbloqueado! (Desbloqueie o Ladino realizando 10 ataques surpresa em um jogo).
+[GAME] Você derrotou Pilar de cristal.
+AUTOTESTE EVENTO andar 62 (14f): usou poção da pressa contra Rei de Diamante
+[GAME] ** Você se sente enérgico!
+[GAME] @@ Emblema desbloqueado: Caçadora desbloqueada! (Desbloqueie a Caçadora acertando inimigos com armas de arremesso 10 vezes em um jogo).
+[GAME] ** O Rei de Diamante vai investir!
+AUTOTESTE EVENTO andar 62 (14f): desviou de um golpe marcado pela primeira vez
+[GAME] ** Você foi paralisado!
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] Você derrotou Pilar de cristal.
+[GAME] Você derrotou Pilar de cristal.
+[GAME] Você derrotou Pilar de cristal.
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** Você foi paralisado!
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 62 (14f): comeu salgado
+[GAME] A comida estava deliciosa!
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** O Rei de Diamante investe mais rápido!
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** Você foi paralisado!
+AUTOTESTE EVENTO andar 62 (14f): bebeu Poção de Cura com 41/160 contra Rei de Diamante
+[GAME] ++ Suas feridas começam a fechar.
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] Você pegou: lança de arremesso
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** Você foi paralisado!
+[GAME] ** O Rei não para mais quando erra a investida!
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] Você pegou: lança de arremesso
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ** Você foi paralisado!
+AUTOTESTE EVENTO andar 62 (14f): bebeu Poção de Cura com 55/160 contra Rei de Diamante
+[GAME] ++ Suas feridas começam a fechar.
+[GAME] ** O Rei de Diamante vai investir!
+[GAME] ++ O chefe deixou um item raro!
+[GAME] ++ Rei de Diamante foi derrotado! A escada para baixo apareceu.
+[GAME] Você derrotou Rei de Diamante.
+[GAME] Você pegou: fragmentos
+[GAME] @@ Você desceu para o andar 63 da masmorra.
+AUTOTESTE JOGADOR andar=62 nome=14f nivel=29 vida=160 turnos=194 mortos=12 dado=1383 tomado=269 mortes=0 itens=10 ouro=3839 seg=4
+[GAME] Você derrotou Morcego Vampiro.
+[GAME] Você pegou: ouro
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] Você pegou: poção da cura
+[GAME] Você pegou: ouro
+AUTOTESTE EVENTO andar 63 (14g): ABRIU porta trancada
+AUTOTESTE EVENTO andar 63 (14g): ABRIU porta trancada
+[GAME] Você pegou: ouro
+[GAME] Você pegou: poção de levitação
+[GAME] Você derrotou Vampiro.
+[GAME] Você derrotou Homem-Lagarto.
+[GAME] Você pegou: armadura de couro
+[GAME] Você derrotou Homem-Morcego.
+[GAME] Você derrotou Homem-Morcego.
+[GAME] Você pegou: salgado
+[GAME] ** Você não consegue se mover!
+AUTOTESTE EVENTO andar 63 (14g): ABRIU porta trancada
+[GAME] Você pegou: pergaminho da imagem espelhada
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 63 (14g): comeu salgado
+[GAME] A comida estava deliciosa!
+[GAME] Você derrotou Homem-Lagarto.
+[GAME] Você pegou: armadura de couro
+[GAME] Você pegou: carne misteriosa
+[GAME] Você pegou: bumerangue pesado
+[GAME] ** Você foi envenenado!
+[GAME] Você derrotou aranha da caverna.
+[GAME] Uma armadilha de combustão oculta ativa!
+[GAME] ** Você está pegando fogo!
+[GAME] ** Pergaminho da imagem espelhada queimou!
+[GAME] Você derrotou Morcego Vampiro.
+[GAME] Você derrotou guardião de terra.
+[GAME] Você derrotou Gnoll Bruto.
+[GAME] Você pegou: bumerangue pesado
+AUTOTESTE EVENTO andar 63 (14g): ABRIU porta trancada
+[GAME] Você derrotou Vampiro.
+[GAME] Você pegou: bumerangue pesado
+[GAME] Você pegou: ração
+AUTOTESTE EVENTO andar 63 (14g): ABRIU porta trancada
+[GAME] Você pegou: pedra de alteração
+[GAME] Você derrotou guardião de terra.
+[GAME] Você derrotou Homem-Morcego.
+[GAME] Você pegou: pergaminho da fúria
+[GAME] ++ +3 fragmentos.
+[GAME] ++ +3 fragmentos.
+[GAME] ++ +18 fragmentos.
+[GAME] ++ +7 fragmentos.
+[GAME] ++ +8 fragmentos.
+[GAME] ++ +2 fragmentos.
+[GAME] ++ +2 fragmentos.
+[GAME] ++ +2 fragmentos.
+[GAME] ++ +2 fragmentos.
+AUTOTESTE EVENTO andar 63 (14g): desmontou itens: +47 fragmentos (tem 61)
+[GAME] ++ O Ferreiro forjou: armadura de couro [Raro] +10 agora é Raro!
+AUTOTESTE EVENTO andar 63 (14g): FORJOU armadura de couro para Raro
+[GAME] ++ O Ferreiro forjou: katana de gelo [Épico] +11 agora é Épico!
+AUTOTESTE EVENTO andar 63 (14g): FORJOU katana de gelo para Épico
+[GAME] Você pegou: pedra do sono profundo
+[GAME] Você pegou: cristal de energia
+[GAME] Você derrotou Morcego Vampiro.
+[GAME] @@ Você desceu para o andar 64 da masmorra.
+[GAME] ** Este andar da masmorra parece incomumente largo.
+AUTOTESTE JOGADOR andar=63 nome=14g nivel=29 vida=160 turnos=430 mortos=15 dado=1512 tomado=36 mortes=0 itens=19 ouro=4490 seg=9
+AUTOTESTE EVENTO andar 64 (14h): foi ao povoado Caer Rhew
+[GAME] @@ Você chegou a: Caer Rhew.
+AUTOTESTE JOGADOR andar=64 nome=14h nivel=29 vida=160 turnos=1 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=4490 seg=0
+[GAME] ++ Você recebeu: pergaminho do Aprimoramento
+AUTOTESTE EVENTO andar 0 (CaerRhew): CUMPRIU missão de Eithne, the Smith
+AUTOTESTE EVENTO andar 0 (CaerRhew): melhorou armadura de couro para +11
+AUTOTESTE EVENTO andar 0 (CaerRhew): voltou do povoado
+[GAME] @@ Você retorna para o andar 64 da masmorra.
+[GAME] ** Este andar da masmorra parece incomumente largo.
+AUTOTESTE JOGADOR andar=0 nome=CaerRhew nivel=29 vida=160 turnos=14 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=4490 seg=0
+AUTOTESTE EVENTO andar 64 (14h): voltou para um andar já visitado
+[GAME] ** Você percebeu algo.
+[GAME] Você derrotou Goblin.
+[GAME] Você derrotou gnoll xamã.
+[GAME] Você derrotou Goblin.
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 64 (14h): comeu salgado
+[GAME] A comida estava deliciosa!
+[GAME] Você pegou: poção de invisibilidade
+[GAME] Você pegou: poção de levitação
+[GAME] Você pegou: ouro
+[GAME] Você pegou: poção da pressa
+[GAME] Uma armadilha de combustão oculta ativa!
+[GAME] ** Você está pegando fogo!
+[GAME] ** Pergaminho de remover maldição queimou!
+[GAME] ++ Matriarca das Teias deixou um item bom!
+[GAME] Você derrotou Matriarca das Teias.
+[GAME] Você derrotou guardião de terra.
+[GAME] Você pegou: armadura de escamas de pedra
+[GAME] Você pegou: bumerangue pesado
+[GAME] ** Você não consegue se mover!
+[GAME] Você derrotou Quebra-Rochas.
+[GAME] Você pegou: ouro
+[GAME] Você pegou: poção gélida
+[GAME] Você pegou: ração
+[GAME] Você derrotou piranha gigante.
+[GAME] @@ Emblema desbloqueado: Pescador não convencional (Mate 6 piranhas em um jogo).
+[GAME] Você derrotou piranha gigante.
+AUTOTESTE EVENTO andar 64 (14h): bebeu Poção de Cura com 54/160 contra piranha gigante
+[GAME] ++ Suas feridas começam a fechar.
+[GAME] Você pegou: carne misteriosa
+[GAME] Você pegou: carne misteriosa
+[GAME] Você pegou: carne misteriosa
+[GAME] Você pegou: ração
+[GAME] ** Você se sente enfraquecido!
+[GAME] Você derrotou Gnoll Bruto.
+[GAME] Você derrotou gnoll xamã.
+[GAME] Você pegou: bumerangue pesado
+[GAME] Você pegou: ouro
+[GAME] Você derrotou Gnoll Bruto.
+[GAME] Você pegou: bumerangue pesado
+[GAME] Você pegou: ouro
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] @@ Emblema desbloqueado: Aventureiro Grão-Mestre (Alcance o nível 30).
+[GAME] Você derrotou Gnoll Caçador.
+[GAME] Você pegou: bumerangue pesado
+[GAME] Você derrotou Quebra-Rochas.
+[GAME] Você pegou: pergaminho da imagem espelhada
+[GAME] Você pegou: armadura de escamas
+[GAME] Você pegou: ração de suprimento
+[GAME] ** Você foi paralisado!
+[GAME] Você pegou: ouro
+[GAME] Você derrotou gnoll xamã.
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 64 (14h): comeu banana
+[GAME] A comida estava deliciosa!
+[GAME] Você pegou: besta
+AUTOTESTE EVENTO andar 64 (14h): ABRIU porta trancada
+[GAME] Você pegou: kunai
+[GAME] Você pegou: armadura de malha
+[GAME] Você já está com a vida cheia.
+[GAME] Você já está com a vida cheia.
+[GAME] ** Você foi paralisado!
+[GAME] Você derrotou Quebra-Rochas.
+[GAME] Você derrotou Goblin.
+[GAME] Você derrotou Gnoll Bruto.
+[GAME] Você derrotou Gnoll Bruto.
+[GAME] ++ Um mercador viajante está neste andar.
+[GAME] @@ Você desceu para o andar 65 da masmorra.
+AUTOTESTE JOGADOR andar=64 nome=14h nivel=30 vida=165 turnos=433 mortos=22 dado=2596 tomado=209 mortes=0 itens=23 ouro=5898 seg=8
+AUTOTESTE EVENTO andar 65 (14i): comprou elixir de poder por 1350
+AUTOTESTE EVENTO andar 65 (14i): comprou fragmentos por 525
+[GAME] Você derrotou Quebra-Rochas.
+[GAME] Você pegou: ouro
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 65 (14i): comeu banana
+[GAME] A comida estava deliciosa!
+[GAME] ** Você foi paralisado!
+AUTOTESTE EVENTO andar 65 (14i): ABRIU porta trancada
+[GAME] Você pegou: pergaminho de LAGUZ
+[GAME] Você pegou: ouro
+[GAME] Você já está com a vida cheia.
+[GAME] Você derrotou Goblin.
+[GAME] ** Você se sente frágil!
+[GAME] ** Sua arma de arremesso está prestes a quebrar.
+[GAME] Você derrotou Quebra-Rochas.
+[GAME] Você pegou: bumerangue pesado
+[GAME] Você pegou: salgado
+[GAME] Você pegou: ração
+[GAME] Você derrotou Goblin.
+[GAME] Você derrotou Gnoll Caçador.
+[GAME] Você pegou: pedra do sono profundo
+AUTOTESTE EVENTO andar 65 (14i): ABRIU porta trancada
+[GAME] ** Você percebeu algo.
+AUTOTESTE EVENTO andar 65 (14i): usou poção da pressa contra estátua animada
+[GAME] ** Você se sente enérgico!
+AUTOTESTE EVENTO andar 65 (14i): usou pergaminho da imagem espelhada contra estátua animada
+[GAME] O pergaminho forma imagens espelhadas de você.
+[GAME] Você pegou: espada longa de elasticidade
+[GAME] Você derrotou gnoll xamã.
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 65 (14i): comeu carne misteriosa
+[GAME] ** Você não sente suas pernas!
+[GAME] ** Você não consegue se mover!
+[GAME] A comida estava com um gosto... esquisito.
+[GAME] Você pegou: bumerangue pesado
+[GAME] Você pegou: kunai
+[GAME] Você pegou: bumerangue pesado
+[GAME] Você pegou: bumerangue pesado
+[GAME] Você pegou: pergaminho de identificação
+[GAME] Você ouve algo morrer a distância.
+[GAME] Você pegou: kunai
+[GAME] @@ Você desceu para o andar 66 da masmorra.
+AUTOTESTE JOGADOR andar=65 nome=14i nivel=30 vida=165 turnos=274 mortos=14 dado=1518 tomado=39 mortes=0 itens=12 ouro=4617 seg=6
+[GAME] ** Sua arma de arremesso está prestes a quebrar.
+[GAME] ** Você foi paralisado!
+[GAME] Você derrotou Gnoll Caçador.
+[GAME] Você derrotou Goblin.
+[GAME] Você pegou: bumerangue pesado
+[GAME] Você pegou: kunai
+[GAME] @@ Emblema desbloqueado: Caçador de Tesouros Mestre (Colete 7500 de ouro em um jogo).
+[GAME] Você pegou: ouro
+[GAME] Você pegou: poção gélida
+[GAME] Você derrotou Quebra-Rochas.
+[GAME] Você pegou: kunai
+[GAME] ** Você está com fome.
+[GAME] Você pegou: bumerangue pesado
+AUTOTESTE EVENTO andar 66 (14j): comeu carne misteriosa
+[GAME] ** Ah! Está quente!
+[GAME] ** Você está pegando fogo!
+[GAME] A comida estava com um gosto... esquisito.
+[GAME] ** Pergaminho da recarga queimou!
+[GAME] Você pegou: bumerangue pesado
+[GAME] ** Você percebeu algo.
+[GAME] Você pegou: armadura de malha
+[GAME] Você derrotou bruto encouraçado.
+AUTOTESTE EVENTO andar 66 (14j): ABRIU porta trancada
+[GAME] Você pegou: ouro
+[GAME] Você derrotou Goblin.
+[GAME] Você pegou: armadura de escamas de rapidez
+[GAME] Você derrotou Gnoll Bruto.
+[GAME] Você pegou: ouro
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 66 (14j): comeu carne misteriosa
+[GAME] ** Você não sente suas pernas!
+[GAME] ** Você não consegue se mover!
+[GAME] A comida estava com um gosto... esquisito.
+[GAME] ** Você se sente frágil!
+[GAME] Você pegou: pergaminho de identificação
+[GAME] ** Você percebeu algo.
+[GAME] ** Você se sente enfraquecido!
+[GAME] Você derrotou gnoll xamã.
+[GAME] Você pegou: kunai
+[GAME] Você pegou: bumerangue pesado
+[GAME] ++ Matriarca das Teias deixou um item bom!
+[GAME] Você derrotou guardião de terra.
+[GAME] ** Sua arma de arremesso está prestes a quebrar.
+[GAME] ** Você foi paralisado!
+[GAME] ** Você não consegue se mover!
+[GAME] Você derrotou Gnoll Caçador.
+[GAME] Você pegou: kunai
+[GAME] Você pegou: bumerangue pesado
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 66 (14j): comeu carne misteriosa
+[GAME] ** Ah! Está quente!
+[GAME] ** Você está pegando fogo!
+[GAME] A comida estava com um gosto... esquisito.
+[GAME] ** Você está pegando fogo!
+AUTOTESTE EVENTO andar 66 (14j): ABRIU porta trancada
+[GAME] Você pegou: pergaminho de identificação
+[GAME] Você pegou: poção de pureza
+[GAME] Você pegou: pergaminho de identificação
+[GAME] Você pegou: poção da cura
+[GAME] Você derrotou Gnoll Bruto.
+[GAME] Você pegou: ouro
+[GAME] ** Você se sente frágil!
+[GAME] Você derrotou guardião de terra.
+[GAME] @@ Você desceu para o andar 67 da masmorra.
+AUTOTESTE JOGADOR andar=66 nome=14j nivel=30 vida=165 turnos=457 mortos=16 dado=1711 tomado=189 mortes=0 itens=22 ouro=5643 seg=8
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 67 (14k): comeu carne misteriosa
+[GAME] ** Você está estufado.
+[GAME] A comida estava com um gosto... esquisito.
+[GAME] @@ Emblema desbloqueado: Especialista Gourmet (Coma comida 30 vezes em um jogo).
+[GAME] ++ Capataz deixou cair uma chave!
+[GAME] Você derrotou Capataz.
+[GAME] Você pegou: armadura de malha
+[GAME] ** Você foi paralisado!
+[GAME] ** Você foi paralisado!
+AUTOTESTE EVENTO andar 67 (14k): bebeu Poção de Cura com 35/165 contra Gnoll Bruto
+[GAME] ++ Suas feridas começam a fechar.
+AUTOTESTE EVENTO andar 67 (14k): bebeu Poção de Cura com 54/165 contra Gnoll Bruto
+[GAME] ++ Suas feridas começam a fechar.
+[GAME] Você derrotou Gnoll Bruto.
+[GAME] Você derrotou Quebra-Rochas.
+[GAME] ** Você foi enfeitiçado!
+[GAME] Você derrotou gnoll xamã.
+AUTOTESTE EVENTO andar 67 (14k): ABRIU porta trancada
+[GAME] Você pegou: ouro
+[GAME] -- A porta se fecha atrás de você! General Anão!
+[GAME] ** Derrube o estandarte atrás da linha de soldados: eles fogem e o General fica exposto.
+AUTOTESTE EVENTO andar 67 (14k): jogou poção gélida em Anão Blindado
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] Você derrotou Anão Blindado.
+[GAME] ** O General ergue um estandarte novo do outro lado do pátio!
+[GAME] ** O General ergue o último estandarte e chama reforços!
+[GAME] @@ Emblema desbloqueado: Caçador de Monstros Mestre (Derrote 250 inimigos em um jogo).
+[GAME] Você ouve algo morrer a distância.
+[GAME] Você ouve algo morrer a distância.
+[GAME] ++ O chefe deixou um item raro!
+[GAME] ++ Missão cumprida! General Anão foi derrotado. Volte pela escada.
+[GAME] Você derrotou General Anão.
+AUTOTESTE EVENTO andar 67 (14k): jogou poção gélida em Estandarte de guerra
+[GAME] Você derrotou guardião de terra.
+[GAME] ++ O estandarte caiu! Os soldados perdem a coragem.
+[GAME] Você derrotou Estandarte de guerra.
+[GAME] Você pegou: kunai
+[GAME] Você pegou: martelo de guerra
+[GAME] Você pegou: manopla de pedra
+AUTOTESTE EVENTO andar 67 (14k): mochila cheia: largou kunai
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 67 (14k): comeu melancia
+[GAME] A comida estava deliciosa!
+[GAME] @@ Você desceu para o andar 68 da masmorra.
+AUTOTESTE JOGADOR andar=67 nome=14k nivel=31 vida=170 turnos=219 mortos=15 dado=2534 tomado=166 mortes=0 itens=4 ouro=6201 seg=4
+[GAME] Você derrotou Gnoll Bruto.
+[GAME] Você pegou: ouro
+[GAME] Você pegou: poção magenta
+[GAME] ** Sua arma de arremesso está prestes a quebrar.
+[GAME] Você pegou: poção azul
+AUTOTESTE EVENTO andar 68 (14l): mochila cheia: largou bumerangue pesado
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] ** Você foi paralisado!
+[GAME] Você pegou: bumerangue pesado
+AUTOTESTE EVENTO andar 68 (14l): mochila cheia: largou bumerangue pesado
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] Você derrotou Goblin.
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] ** Você foi paralisado!
+[GAME] Você derrotou Gnoll Bruto.
+[GAME] ** Você foi paralisado!
+[GAME] ** Você foi paralisado!
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] Você derrotou Gnoll Caçador.
+[GAME] Você pegou: pergaminho de YNGVI
+AUTOTESTE EVENTO andar 68 (14l): mochila cheia: largou armadura de malha de super crescimento
+[GAME] Você pegou: ouro
+[GAME] ** Você percebeu algo.
+AUTOTESTE EVENTO andar 68 (14l): ABRIU porta trancada
+[GAME] Você derrotou espectro.
+[GAME] Você pegou: armadura de malha volumosa
+AUTOTESTE EVENTO andar 68 (14l): mochila cheia: largou armadura de malha volumosa
+[GAME] Você derrotou gnoll xamã.
+[GAME] ** Você percebeu algo.
+[GAME] Você derrotou Goblin.
+[GAME] Você derrotou Gnoll Caçador.
+[GAME] Você pegou: tomahawk
+AUTOTESTE EVENTO andar 68 (14l): mochila cheia: largou tomahawk
+[GAME] Você pegou: ouro
+[GAME] Você pegou: semente de sofrimusgo
+[GAME] ** Você foi enfeitiçado!
+[GAME] Você derrotou gnoll xamã.
+[GAME] Você pegou: pergaminho de teletransportação
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] Você derrotou Goblin.
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] ** Você percebeu algo.
+[GAME] @@ Você desceu para o andar 69 da masmorra.
+[GAME] ** Este andar da masmorra parece incomumente largo.
+AUTOTESTE JOGADOR andar=68 nome=14l nivel=31 vida=170 turnos=211 mortos=13 dado=1000 tomado=64 mortes=0 itens=8 ouro=6871 seg=4
+AUTOTESTE EVENTO andar 69 (14m): leu Mapeamento
+[GAME] Você agora sabe o formato deste andar.
+[GAME] Você derrotou Homem-Lagarto.
+[GAME] Você derrotou Morcego Vampiro.
+[GAME] Você pegou: armadura de couro
+[GAME] Você pegou: ração
+[GAME] Você pegou: poção da chama líquida
+AUTOTESTE EVENTO andar 69 (14m): ABRIU porta trancada
+[GAME] Você pegou: ouro
+[GAME] Você pegou: ouro
+[GAME] Você pegou: ouro
+[GAME] Você pegou: ouro
+[GAME] Você pegou: ouro
+[GAME] Você pegou: ouro
+[GAME] Você pegou: anel da tenacidade
+AUTOTESTE EVENTO andar 69 (14m): mochila cheia: largou besta inconstante
+[GAME] Você derrotou Homem-Lagarto.
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 69 (14m): comeu ração de suprimento
+[GAME] A comida estava deliciosa!
+[GAME] Você pegou: pergaminho de identificação
+[GAME] Você pegou: maçã verde
+AUTOTESTE EVENTO andar 69 (14m): mochila cheia: largou armadura de couro
+[GAME] Você derrotou Morcego Vampiro.
+[GAME] Você pegou: ouro
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] Você derrotou Homem-Lagarto.
+[GAME] ++ Você pegou: pergaminho do Aprimoramento
+AUTOTESTE EVENTO andar 69 (14m): mochila cheia: largou armadura de malha
+AUTOTESTE EVENTO andar 69 (14m): melhorou katana de gelo para +12
+[GAME] Você derrotou Gnoll Bruto.
+[GAME] Você pegou: ouro
+[GAME] ** Você se sente enfraquecido!
+[GAME] Você derrotou Homem-Morcego.
+[GAME] Você pegou: salgado
+[GAME] Você pegou: poção de pureza
+[GAME] Você pegou: ração
+[GAME] ** Você se sente frágil!
+[GAME] ++ Xamã da Tempestade deixou um item bom!
+[GAME] Você derrotou Xamã da Tempestade.
+[GAME] Você pegou: anel da fortuna
+[GAME] ** Você foi paralisado!
+[GAME] ++ Subiu de nível! +Precisão, +Evasão, +5 PV!
+[GAME] ++ +1 Ponto de Talento!
+[GAME] Você derrotou Homem-Lagarto.
+AUTOTESTE EVENTO andar 69 (14m): ABRIU porta trancada
+[GAME] Você pegou: chifre da fartura
+AUTOTESTE EVENTO andar 69 (14m): mochila cheia: largou armadura de malha
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] ** Este baú está trancado e você não tem uma chave correspondente.
+[GAME] Você derrotou Homem-Lagarto.
+[GAME] Você pegou: armadura de couro
+AUTOTESTE EVENTO andar 69 (14m): mochila cheia: largou armadura de couro
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 69 (14m): comeu ração de suprimento
+[GAME] A comida estava deliciosa!
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 69 (14m): MORREU (nível 32, perto de ninguém, fazendo pegar item, gás:ToxicGas Log ClassSpecial Haste chão:20)
+[GAME] ** O ankh explode com energia vital!
+AUTOTESTE EVENTO andar 69 (14m): MORREU (nível 32, perto de ninguém, fazendo pegar item, gás:ToxicGas Log ClassSpecial Haste chão:20)
+AUTOTESTE EVENTO andar 69 (14m): bebeu Poção de Cura com 11/175 contra Morcego Vampiro
+[GAME] ++ Suas feridas começam a fechar.
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 69 (14m): comeu ração
+[GAME] A comida estava deliciosa!
+[GAME] Você derrotou Gnoll Bruto.
+[GAME] Você já está com a vida cheia.
+[GAME] Você pegou: semente de muda-de-gelo
+[GAME] Você derrotou Homem-Lagarto.
+[GAME] ** Você ouve algo atrás da parede...
+[GAME] @@ Você desceu para o andar 70 da masmorra.
+AUTOTESTE JOGADOR andar=69 nome=14m nivel=32 vida=175 turnos=517 mortos=17 dado=1559 tomado=285 mortes=2 itens=14 ouro=7826 seg=11
+[GAME] ** Você percebeu algo.
+[GAME] Você derrotou Quebra-Rochas.
+[GAME] Você pegou: ração
+[GAME] Você pegou: pergaminho da recarga
+[GAME] Você pegou: espada longa
+[GAME] Você já está com a vida cheia.
+[GAME] Você derrotou Homem-Lagarto.
+[GAME] Você pegou: ouro
+[GAME] Você pegou: armadura de couro
+AUTOTESTE EVENTO andar 70 (14n): mochila cheia: largou espada longa de deslocamento
+[GAME] Você derrotou gnoll xamã.
+[GAME] Você derrotou Homem-Lagarto.
+[GAME] Você derrotou Homem-Lagarto.
+[GAME] Você pegou: ração
+[GAME] Você pegou: armadura de couro
+AUTOTESTE EVENTO andar 70 (14n): mochila cheia: largou armadura de couro
+[GAME] Você pegou: poção da pressa
+AUTOTESTE EVENTO andar 70 (14n): mochila cheia: largou armadura de couro
+[GAME] Você derrotou Morcego Vampiro.
+[GAME] Você derrotou Goblin.
+AUTOTESTE EVENTO andar 70 (14n): ABRIU porta trancada
+[GAME] Você pegou: armadura de couro
+AUTOTESTE EVENTO andar 70 (14n): mochila cheia: largou armadura de couro
+[GAME] Você pegou: pergaminho de identificação
+[GAME] Você derrotou Quebra-Rochas.
+[GAME] Uma armadilha de geada oculta ativa!
+[GAME] ** Você percebeu algo.
+[GAME] ** Você escorregou no gelo!
+[GAME] ** Poção da pressa congelou!
+[GAME] O frasco se despedaçou, e o líquido respinga inofensivamente.
+[GAME] Você derrotou Goblin.
+[GAME] ** Você percebeu algo.
+[GAME] ** Você está com fome.
+AUTOTESTE EVENTO andar 70 (14n): comeu ração
+[GAME] A comida estava deliciosa!
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] ** Você foi paralisado!
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] ** Você foi paralisado!
+[GAME] ** O teto está rachando! Afaste-se!
+[GAME] Você derrotou Homem-Lagarto.
+[GAME] Você derrotou Homem-Morcego.
+AUTOTESTE EVENTO andar 70 (14n): ABRIU porta trancada
+AUTOTESTE EVENTO andar 70 (14n): ABRIU porta trancada
+[GAME] Você pegou: poção da chama líquida
+AUTOTESTE EVENTO andar 70 (14n): ABRIU porta trancada
+[GAME] Você pegou: pergaminho de mapeamento mágico
+[GAME] Você pegou: semente de fruta-estrela
+[GAME] Você pegou: ouro
+[GAME] Você derrotou Goblin.
+AUTOTESTE EVENTO andar 70 (14n): jogou poção de gás paralítico em Matriarca das Teias
+[GAME] ** Você não consegue se mover!
+[GAME] ** Você foi paralisado!
+[GAME] ++ Matriarca das Teias deixou um item bom!
+[GAME] Você derrotou Matriarca das Teias.
+[GAME] Você pegou: armadura de malha
+[GAME] ** Você está com fome.
+[GAME] @@ Você desceu para o andar 71 da masmorra.
+[GAME] ** O cheiro de vegetação está bem forte no ar.
+AUTOTESTE JOGADOR andar=70 nome=14n nivel=32 vida=175 turnos=566 mortos=18 dado=1823 tomado=116 mortes=0 itens=13 ouro=8365 seg=10
+AUTOTESTE JOGADOR resultado=concluida (fim do trecho)
+AUTOTESTE JOGADOR andar=71 nome=14o nivel=32 vida=175 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=8365 seg=0
+AUTOTESTE JOGADOR fim (fim do trecho) SPECTRAL andar=71 nivel=32 mortes=8 primeira_morte_andar=59 faltou_comida=0 missoes=5/5 gastou=2775 vendeu=100 tiros=0 habilidades=0 runa=0 desmontou=13 forjou=3 poderes={Passo Sombra=245} alquimia={} sem_tempo={ir ao caldeirão=27; luta com aranha da caverna=3; luta com Homem-Lagarto=1; pegar item=7; explorar=6; luta com Gnoll Caçador=2; pisar no capim (sementes)=2; fugir do gás/fogo=1; luta com Matriarca das Teias=1; descer=30; luta com Xamã da Tempestade=29; luta com Garimpeiro=56} portas=26 sementes=6 erros_do_robo=0 minutos=2 build=katana de gelo +12 | armadura de couro +11
+AUTOTESTE AVISO erros registrados no teste: 0
+AUTOTESTE FIM
+
+[Incubating] Problems report is available at: file:///home/runner/work/custom-pixel-dungeon/custom-pixel-dungeon/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 3m 45s
+15 actionable tasks: 15 executed
+SAIDA 0
