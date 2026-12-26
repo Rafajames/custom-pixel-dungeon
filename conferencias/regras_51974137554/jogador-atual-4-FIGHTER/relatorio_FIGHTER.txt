@@ -1,0 +1,612 @@
+JOGADOR inicio FIGHTER limite 60 min, runa: não tem
+EVENTO andar 0 (null): subclasse PUGILIST
+EVENTO andar 0 (null): começa no andar 71 no nível 30
+EVENTO andar 71 (14o): foi ao povoado Carn Dubh
+JOGADOR andar=71 nome=14o nivel=30 vida=165 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=0
+EVENTO andar 0 (CarnDubh): aceitou missão de Brother Fergus (Você tem 0 de 1.)
+EVENTO andar 0 (CarnDubh): aceitou missão de Morag, the Gravedigger (Inimigos derrotados: 0 de 25.)
+EVENTO andar 0 (CarnDubh): voltou do povoado
+JOGADOR andar=0 nome=CarnDubh nivel=30 vida=165 turnos=34 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=1
+EVENTO andar 71 (14o): voltou para um andar já visitado
+EVENTO andar 71 (14o): foi ao povoado Caer Rhew
+JOGADOR andar=71 nome=14o nivel=30 vida=165 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=0
+EVENTO andar 0 (CaerRhew): aceitou missão de Eithne, the Smith (Você tem 0 de 15.)
+EVENTO andar 0 (CaerRhew): aceitou missão de Saoirse, the Healer (Você tem 0 de 3.)
+EVENTO andar 0 (CaerRhew): aceitou missão de Lorcan, the Hunter (Inimigos derrotados: 0 de 40.)
+EVENTO andar 0 (CaerRhew): voltou do povoado
+JOGADOR andar=0 nome=CaerRhew nivel=30 vida=165 turnos=66 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=0 seg=2
+EVENTO andar 71 (14o): voltou para um andar já visitado
+EVENTO andar 71 (14o): usou o poder Contra-Ataque pela primeira vez
+EVENTO andar 71 (14o): usou o poder Punho de Fogo pela primeira vez
+EVENTO andar 71 (14o): comeu ração
+EVENTO andar 71 (14o): bebeu Poção de Cura com 54/165 contra Homem-Morcego
+EVENTO andar 71 (14o): comeu ração
+EVENTO andar 71 (14o): MORREU (nível 30, perto de ninguém, fazendo pegar item, gás:ToxicGas Log ClassSpecial Feast chão:29)
+EVENTO andar 71 (14o): bebeu Poção de Cura com 17/165 contra Homem-Lagarto
+EVENTO andar 71 (14o): bebeu Poção de Cura com 54/165 contra Homem-Lagarto
+EVENTO andar 71 (14o): jogou poção gélida em Matriarca das Teias
+EVENTO andar 71 (14o): comeu ração
+EVENTO andar 71 (14o): ABRIU porta trancada
+EVENTO andar 71 (14o): colocou anel da pressa
+EVENTO andar 71 (14o): ABRIU porta trancada
+EVENTO andar 71 (14o): ABRIU porta trancada
+JOGADOR andar=71 nome=14o nivel=30 vida=165 turnos=914 mortos=22 dado=2390 tomado=379 mortes=1 itens=14 ouro=803 seg=35
+EVENTO andar 72 (14p): usou poção da pressa contra Dragão Vermelho
+EVENTO andar 72 (14p): bebeu Poção de Cura com 54/165 contra Dragão Vermelho
+EVENTO andar 72 (14p): comeu ração
+JOGADOR andar=72 nome=14p nivel=31 vida=170 turnos=285 mortos=6 dado=1020 tomado=266 mortes=0 itens=3 ouro=803 seg=7
+EVENTO andar 73 (14q): foi ao povoado Carn Dubh
+JOGADOR andar=73 nome=14q nivel=31 vida=170 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=803 seg=0
+EVENTO andar 0 (CarnDubh): CUMPRIU missão de Morag, the Gravedigger
+EVENTO andar 0 (CarnDubh): melhorou luvas de combate para +11
+EVENTO andar 0 (CarnDubh): voltou do povoado
+JOGADOR andar=0 nome=CarnDubh nivel=31 vida=170 turnos=14 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=803 seg=0
+EVENTO andar 73 (14q): voltou para um andar já visitado
+EVENTO andar 73 (14q): ABRIU porta trancada
+EVENTO andar 73 (14q): comeu ração
+EVENTO andar 73 (14q): desmontou itens: +8 fragmentos (tem 8)
+EVENTO andar 73 (14q): PULOU O ANDAR (parado no mesmo lugar, alvo 745): vai para o próximo
+MAPA andar 73 (39x38) herói em 837
+#######################################
+#######################################
+####################.......############
+###################........############
+###################........############
+########################..#############
+########################..#############
+########################..#############
+#########################..############
+#########..##############..############
+#####???#...###.#######....############
+#####??.#...##...###......#############
+#####??.#.###.....#......##############
+#####??.#...#....######################
+#####??.######....#.....###############
+#####...#############.#################
+##########.....######.....#############
+###.....##.....##########.#############
+##.......#######???#??###.##.......####
+##..>....#..#..#??...?###.##..<....####
+##.......#..#..#?#...####..#.......####
+##.......#..#..#??@..?######.......####
+##.......#..#..#???#.?######......#####
+##.......##############################
+###......#######...#...??....#.......##
+###############....#...??....#.......##
+########.######....#...??....#.......##
+########..#####....#.........#.......##
+#########.##########...???...#.......##
+#########.##???????#...???...##########
+#########........??#...????..##########
+############??.#.??#...??.?..##########
+############??.....#........?##########
+####################..??....?##########
+####################..??.....##########
+#####################??.....###########
+#######################################
+#######################################
+JOGADOR andar=73 nome=14q nivel=31 vida=170 turnos=245 mortos=3 dado=288 tomado=28 mortes=0 itens=2 ouro=803 seg=12
+EVENTO andar 74 (14r): MORREU (nível 31, perto de ninguém, fazendo explorar, Log ClassSpecial Haste Burning chão:1)
+EVENTO andar 74 (14r): MORREU (nível 31, perto de ninguém, fazendo explorar, Log ClassSpecial Haste chão:9)
+EVENTO andar 74 (14r): MORREU (nível 31, perto de Tarântula, fazendo luta com gnoll xamã, Log ClassSpecial Haste chão:29)
+EVENTO andar 74 (14r): jogou poção da chama líquida em Tarântula
+EVENTO andar 74 (14r): ABRIU porta trancada
+EVENTO andar 74 (14r): bebeu Poção de Cura com 56/170 contra Quebra-Rochas
+JOGADOR andar=74 nome=14r nivel=32 vida=175 turnos=333 mortos=15 dado=2049 tomado=163 mortes=3 itens=16 ouro=1062 seg=12
+EVENTO andar 75 (14s): foi ao povoado Carn Dubh
+JOGADOR andar=75 nome=14s nivel=32 vida=175 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1062 seg=0
+EVENTO andar 0 (CarnDubh): CUMPRIU missão de Brother Fergus
+EVENTO andar 0 (CarnDubh): colocou anel arcano
+EVENTO andar 0 (CarnDubh): voltou do povoado
+JOGADOR andar=0 nome=CarnDubh nivel=32 vida=175 turnos=14 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1062 seg=0
+EVENTO andar 75 (14s): voltou para um andar já visitado
+EVENTO andar 75 (14s): foi ao povoado Caer Rhew
+JOGADOR andar=75 nome=14s nivel=32 vida=175 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1062 seg=0
+EVENTO andar 0 (CaerRhew): CUMPRIU missão de Lorcan, the Hunter
+EVENTO andar 0 (CaerRhew): voltou do povoado
+JOGADOR andar=0 nome=CaerRhew nivel=32 vida=175 turnos=17 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1062 seg=0
+EVENTO andar 75 (14s): voltou para um andar já visitado
+EVENTO andar 75 (14s): melhorou armadura de couro para +11
+EVENTO andar 75 (14s): FALTOU COMIDA (ganhou uma ração)
+EVENTO andar 75 (14s): mochila (13/41): Javelin WandOfRegrowth RingOfEvasion PotionOfPurity PotionOfLevitation ScrollOfRemoveCurse Ankh Ankh Ankh Ankh Fragments Waterskin VelvetPouch(1) fome=450
+EVENTO andar 75 (14s): comeu ração
+EVENTO andar 75 (14s): comprou ração por 450
+EVENTO andar 75 (14s): comprou ração por 450
+EVENTO andar 75 (14s): comeu ração
+EVENTO andar 75 (14s): bebeu Poção de Cura com 14/175 contra Quebra-Rochas
+EVENTO andar 75 (14s): ABRIU porta trancada
+JOGADOR andar=75 nome=14s nivel=32 vida=175 turnos=261 mortos=11 dado=1490 tomado=195 mortes=0 itens=9 ouro=162 seg=10
+EVENTO andar 76 (14t): jogou poção gélida em piranha gigante
+EVENTO andar 76 (14t): bebeu Invisibilidade para fugir de piranha gigante
+EVENTO andar 76 (14t): comeu ração
+EVENTO andar 76 (14t): MORREU (nível 32, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm gás:Vines Log ClassSpecial Haste Arcana chão:29)
+EVENTO andar 76 (14t): MORREU (nível 32, perto de Morcego Vampiro, fazendo fugir do gás/fogo, Log ClassSpecial Haste Arcana Burning chão:14)
+EVENTO andar 76 (14t): MORREU (nível 32, perto de gnoll xamã, fazendo esperar, Log ClassSpecial Haste Arcana Hex chão:29)
+EVENTO andar 76 (14t): MORREU (nível 32, perto de gnoll xamã, fazendo esperar, Log ClassSpecial Haste Arcana Hex chão:29)
+EVENTO andar 76 (14t): MORREU (nível 32, perto de gnoll xamã, fazendo esperar, Log ClassSpecial Haste Arcana Hex chão:29)
+EVENTO andar 76 (14t): MORREU (nível 32, perto de gnoll xamã, fazendo esperar, Log ClassSpecial Haste Arcana Hex chão:29)
+EVENTO andar 76 (14t): MORREU (nível 32, perto de gnoll xamã, fazendo esperar, Log ClassSpecial Haste Arcana Hex chão:29)
+EVENTO andar 76 (14t): MORREU (nível 32, perto de gnoll xamã, fazendo esperar, Log ClassSpecial Haste Arcana Hex chão:29)
+EVENTO andar 76 (14t): MORREU (nível 32, perto de Quebra-Rochas, fazendo luta com Quebra-Rochas, RockWorm Log ClassSpecial Haste Arcana Hex chão:29)
+EVENTO andar 76 (14t): situação: esperar, alvo 328, herói em 578, vida 43/175
+EVENTO andar 76 (14t): MORREU (nível 32, perto de gnoll xamã, fazendo luta com gnoll xamã, Log ClassSpecial Haste Arcana Hex chão:29)
+EVENTO andar 76 (14t): MORREU (nível 32, perto de gnoll xamã, fazendo esperar, Log ClassSpecial Haste Arcana Hex chão:29)
+EVENTO andar 76 (14t): MORREU (nível 32, perto de gnoll xamã, fazendo esperar, Log ClassSpecial Haste Arcana Hex chão:29)
+EVENTO andar 76 (14t): PULOU O ANDAR (morreu 12 vezes aqui (último: gnoll xamã)): vai para o próximo
+MAPA andar 76 (35x40) herói em 578
+###################################
+###################################
+######??????#....##################
+######??????#.....#################
+##..##??????#.....#################
+##.<.#.????.#.....#################
+##?..#......#.....#################
+###..########.....#################
+#############..####################
+####.#####.....##.....#############
+####.#####.....######.#############
+####...######??####################
+######.######.........#############
+######.######.........#############
+######......#.........#############
+##########?.#.........#############
+##########?.#.....@...#############
+##########?...........#####.#######
+##########?.#.........#####..######
+#############.........####...######
+######...................##..######
+#####........................######
+#####.......................#######
+#####.......###############.#######
+#####.......#......#.######.....###
+#####.......#......#..#####......##
+#############?.....##.##.##......##
+#############?..??.##.#.....>....##
+#############??????####..........##
+#############??????####..........##
+###################################
+####################????#......####
+####################????#......####
+####################????#......####
+####################????#####..####
+#########################......####
+#########################......####
+#########################......####
+###################################
+###################################
+JOGADOR andar=76 nome=14t nivel=32 vida=175 turnos=455 mortos=16 dado=2289 tomado=650 mortes=12 itens=4 ouro=914 seg=28
+EVENTO andar 77 (14u): melhorou luvas de combate para +12
+EVENTO andar 77 (14u): comeu carne grelhada
+EVENTO andar 77 (14u): ABRIU porta trancada
+EVENTO andar 77 (14u): comeu carne grelhada
+EVENTO andar 77 (14u): bebeu Poção de Cura com 29/180 contra Morcego Vampiro
+EVENTO andar 77 (14u): comeu carne grelhada
+JOGADOR andar=77 nome=14u nivel=33 vida=180 turnos=413 mortos=18 dado=2175 tomado=123 mortes=0 itens=7 ouro=1136 seg=14
+EVENTO andar 78 (15): jogou poção da chama líquida em Dragão das Profundezas
+EVENTO andar 78 (15): MORREU (nível 33, perto de Dragão das Profundezas, fazendo luta com Dragão das Profundezas, Log ClassSpecial Haste Arcana Burning chão:1)
+EVENTO andar 78 (15): PULOU O ANDAR (não achou a escada para 16): vai para o próximo
+MAPA andar 78 (32x32) herói em 553
+################################
+################################
+################################
+################################
+################################
+#####.....................######
+####.......................#####
+###.........................####
+###........#.......#........####
+###....#...............#....####
+###.........................####
+###.........................####
+###.........................####
+###.......#.........#.......####
+###...#.................#...####
+###............#............####
+###.........................####
+###......@..................####
+###.........#.....#.........####
+###.....#.............#.....####
+###.........................####
+###.........................####
+###..........#...#..........####
+###.........................####
+####.......................#####
+#####.....................######
+################################
+################################
+################################
+################################
+################################
+################################
+JOGADOR andar=78 nome=15 nivel=33 vida=180 turnos=129 mortos=5 dado=594 tomado=132 mortes=1 itens=0 ouro=1403 seg=4
+EVENTO andar 79 (16): foi ao povoado Camulodun
+JOGADOR andar=79 nome=16 nivel=33 vida=180 turnos=1 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1403 seg=0
+EVENTO andar 0 (Camulodun): aceitou missão de Captain Cathal (Inimigos derrotados: 0 de 50.)
+EVENTO andar 0 (Camulodun): aceitou missão de Lady Fionnuala (Você tem 1403 de ouro.)
+EVENTO andar 0 (Camulodun): bebeu poção da força
+EVENTO andar 0 (Camulodun): comprou ração por 150
+EVENTO andar 0 (Camulodun): comprou ração por 150
+EVENTO andar 0 (Camulodun): comprou bolo azul por 150
+EVENTO andar 0 (Camulodun): comprou bengala doce por 150
+EVENTO andar 0 (Camulodun): comprou fragmentos por 175
+EVENTO andar 0 (Camulodun): comeu ração
+EVENTO andar 0 (Camulodun): aceitou missão de Orla, the Librarian (Você tem 0 de 3.)
+EVENTO andar 0 (Camulodun): voltou do povoado
+JOGADOR andar=0 nome=Camulodun nivel=33 vida=180 turnos=61 mortos=0 dado=0 tomado=0 mortes=0 itens=1 ouro=28 seg=1
+EVENTO andar 79 (16): voltou para um andar já visitado
+EVENTO andar 79 (16): foi ao povoado Caer Rhew
+JOGADOR andar=79 nome=16 nivel=33 vida=180 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=28 seg=0
+EVENTO andar 0 (CaerRhew): CUMPRIU missão de Eithne, the Smith
+EVENTO andar 0 (CaerRhew): melhorou armadura de couro para +12
+EVENTO andar 0 (CaerRhew): voltou do povoado
+JOGADOR andar=0 nome=CaerRhew nivel=33 vida=180 turnos=12 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=28 seg=0
+EVENTO andar 79 (16): voltou para um andar já visitado
+EVENTO andar 79 (16): bebeu poção da força
+EVENTO andar 79 (16): vendeu armadura de escamas por 80
+EVENTO andar 79 (16): vendeu anel da evasão por 37
+EVENTO andar 79 (16): comprou poção da cura por 600
+EVENTO andar 79 (16): bebeu Poção de Cura com 60/180 contra anão bruxo
+EVENTO andar 79 (16): ABRIU porta trancada
+EVENTO andar 79 (16): comeu ração
+EVENTO andar 79 (16): MORREU (nível 33, perto de Arquibruxo Sombrio, fazendo luta com Arquibruxo Sombrio, DarkArchwarlock Log ClassSpecial Haste Arcana Degrade chão:29)
+EVENTO andar 79 (16): MORREU (nível 33, perto de ninguém, fazendo explorar, gás:Fire Log ClassSpecial Haste Arcana Burning chão:2)
+EVENTO andar 79 (16): MORREU (nível 33, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Log ClassSpecial Haste Arcana Chill chão:29)
+EVENTO andar 79 (16): bebeu Poção de Cura com 43/180 contra ghoul anão
+EVENTO andar 79 (16): comeu ração
+JOGADOR andar=79 nome=16 nivel=34 vida=185 turnos=510 mortos=19 dado=2920 tomado=459 mortes=3 itens=9 ouro=1289 seg=17
+EVENTO andar 80 (17): jogou poção da chama líquida em Guarda de Pukhraj
+EVENTO andar 80 (17): jogou poção de gás tóxico em Guarda de Pukhraj
+EVENTO andar 80 (17): MORREU (nível 34, perto de Anão Ancião, fazendo luta com Guarda de Pukhraj, CustomMob gás:Fire Log ClassSpecial Haste Arcana Burning chão:6)
+EVENTO andar 80 (17): ABRIU porta trancada
+EVENTO andar 80 (17): comeu ração
+EVENTO andar 80 (17): ABRIU porta trancada
+EVENTO andar 80 (17): comeu bolo azul
+EVENTO andar 80 (17): MORREU (nível 34, perto de golem, fazendo explorar, Golem Log ClassSpecial Haste Arcana Feast chão:2)
+EVENTO andar 80 (17): MORREU (nível 34, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Log ClassSpecial Haste Arcana chão:14)
+EVENTO andar 80 (17): MORREU (nível 34, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Piranha Log ClassSpecial Haste Arcana chão:14)
+EVENTO andar 80 (17): MORREU (nível 34, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Piranha Log ClassSpecial Haste Arcana chão:14)
+EVENTO andar 80 (17): MORREU (nível 34, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Piranha Piranha Log ClassSpecial Haste Arcana chão:14)
+EVENTO andar 80 (17): MORREU (nível 34, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Log ClassSpecial Haste Arcana chão:14)
+EVENTO andar 80 (17): MORREU (nível 34, perto de piranha gigante, fazendo luta com piranha gigante, Piranha Log ClassSpecial Haste Arcana chão:14)
+EVENTO andar 80 (17): MORREU (nível 34, perto de Anão Ancião, fazendo luta com Anão Ancião, CustomMob Ghoul Log ClassSpecial Haste Arcana chão:6)
+EVENTO andar 80 (17): MORREU (nível 34, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul CustomMob Ghoul Log ClassSpecial Haste Arcana chão:1)
+EVENTO andar 80 (17): melhorou luvas de combate para +13
+EVENTO andar 80 (17): bebeu Invisibilidade para fugir de estátua animada
+EVENTO andar 80 (17): MORREU (nível 34, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Log ClassSpecial Haste Arcana Chill chão:6)
+EVENTO andar 80 (17): ABRIU porta trancada
+EVENTO andar 80 (17): comeu bengala doce
+EVENTO andar 80 (17): situação: descanso, alvo 235, herói em 235, vida 58/185
+EVENTO andar 80 (17): ABRIU porta trancada
+EVENTO andar 80 (17): comeu ração
+JOGADOR andar=80 nome=17 nivel=34 vida=185 turnos=1201 mortos=32 dado=6718 tomado=625 mortes=11 itens=19 ouro=2076 seg=45
+EVENTO andar 81 (18): foi ao povoado Caer Rhew
+JOGADOR andar=81 nome=18 nivel=34 vida=185 turnos=1 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=2076 seg=0
+EVENTO andar 0 (CaerRhew): CUMPRIU missão de Saoirse, the Healer
+EVENTO andar 0 (CaerRhew): voltou do povoado
+JOGADOR andar=0 nome=CaerRhew nivel=34 vida=185 turnos=51 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=2076 seg=1
+EVENTO andar 81 (18): voltou para um andar já visitado
+EVENTO andar 81 (18): foi ao povoado Camulodun
+JOGADOR andar=81 nome=18 nivel=34 vida=185 turnos=1 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=2076 seg=0
+EVENTO andar 0 (Camulodun): comprou ração de suprimento por 150
+EVENTO andar 0 (Camulodun): comprou pergaminho do Aprimoramento por 300
+EVENTO andar 0 (Camulodun): comprou elixir de poder por 450
+EVENTO andar 0 (Camulodun): melhorou armadura de couro para +13
+EVENTO andar 0 (Camulodun): CUMPRIU missão de Captain Cathal
+EVENTO andar 0 (Camulodun): voltou do povoado
+JOGADOR andar=0 nome=Camulodun nivel=34 vida=185 turnos=28 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1176 seg=0
+EVENTO andar 81 (18): voltou para um andar já visitado
+EVENTO andar 81 (18): bebeu Poção de Cura com 51/185 contra Monge Gélido
+EVENTO andar 81 (18): bebeu Poção de Cura com 63/190 contra Monge Gélido
+EVENTO andar 81 (18): melhorou luvas de combate para +14
+EVENTO andar 81 (18): ABRIU porta trancada
+EVENTO andar 81 (18): ABRIU porta trancada
+EVENTO andar 81 (18): ABRIU porta trancada
+EVENTO andar 81 (18): usou pergaminho da retribuição contra Guarda de Pukhraj
+EVENTO andar 81 (18): comeu carne grelhada
+EVENTO andar 81 (18): ABRIU porta trancada
+EVENTO andar 81 (18): comeu carne grelhada
+EVENTO andar 81 (18): comeu salgado
+EVENTO andar 81 (18): bebeu Poção de Cura com 61/190 contra ghoul anão
+JOGADOR andar=81 nome=18 nivel=35 vida=190 turnos=643 mortos=28 dado=5542 tomado=389 mortes=0 itens=14 ouro=3223 seg=24
+EVENTO andar 82 (19): jogou poção de gás paralítico em Anão Blindado
+EVENTO andar 82 (19): bebeu Poção de Cura com 66/190 contra golem
+EVENTO andar 82 (19): ABRIU porta trancada
+EVENTO andar 82 (19): melhorou armadura de couro para +14
+EVENTO andar 82 (19): comeu ração de suprimento
+EVENTO andar 82 (19): bebeu poção da força
+EVENTO andar 82 (19): ABRIU porta trancada
+JOGADOR andar=82 nome=19 nivel=35 vida=190 turnos=270 mortos=18 dado=3042 tomado=61 mortes=0 itens=14 ouro=3747 seg=9
+EVENTO andar 83 (19a): foi ao povoado Camulodun
+JOGADOR andar=83 nome=19a nivel=35 vida=190 turnos=1 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=3747 seg=0
+EVENTO andar 0 (Camulodun): comprou varinha de terra viva por 1875
+EVENTO andar 0 (Camulodun): CUMPRIU missão de Orla, the Librarian
+EVENTO andar 0 (Camulodun): melhorou luvas de combate para +15
+EVENTO andar 0 (Camulodun): voltou do povoado
+JOGADOR andar=0 nome=Camulodun nivel=35 vida=190 turnos=22 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=1872 seg=0
+EVENTO andar 83 (19a): voltou para um andar já visitado
+EVENTO andar 83 (19a): melhorou armadura de couro para +15
+EVENTO andar 83 (19a): comeu ração de suprimento
+EVENTO andar 83 (19a): ABRIU porta trancada
+EVENTO andar 83 (19a): desmontou itens: +111 fragmentos (tem 114)
+EVENTO andar 83 (19a): FORJOU luvas de combate para Raro
+EVENTO andar 83 (19a): FORJOU armadura de couro para Raro
+EVENTO andar 83 (19a): FORJOU luvas de combate para Épico
+EVENTO andar 83 (19a): FORJOU armadura de couro para Épico
+EVENTO andar 83 (19a): comeu ração
+JOGADOR andar=83 nome=19a nivel=36 vida=195 turnos=273 mortos=14 dado=2641 tomado=67 mortes=0 itens=10 ouro=2573 seg=10
+EVENTO andar 84 (19b): leu Mapeamento
+EVENTO andar 84 (19b): jogou poção de gás paralítico em Guarda de Pukhraj
+EVENTO andar 84 (19b): ABRIU porta trancada
+JOGADOR andar=84 nome=19b nivel=36 vida=195 turnos=241 mortos=9 dado=1816 tomado=16 mortes=0 itens=14 ouro=2573 seg=7
+EVENTO andar 85 (19c): comprou ração por 600
+EVENTO andar 85 (19c): comprou ração por 600
+EVENTO andar 85 (19c): comprou bolo verde por 600
+EVENTO andar 85 (19c): comprou fragmentos por 700
+EVENTO andar 85 (19c): comeu ração
+EVENTO andar 85 (19c): comeu ração
+EVENTO andar 85 (19c): MORREU (nível 37, perto de anão bruxo, fazendo explorar, Log ClassSpecial Haste Arcana Feast Degrade chão:1)
+EVENTO andar 85 (19c): MORREU (nível 37, perto de ninguém, fazendo luta com Mestre Bruxo, Log ClassSpecial Haste Arcana Degrade chão:1)
+EVENTO andar 85 (19c): MORREU (nível 37, perto de anão bruxo, fazendo fugir do gás/fogo, Warlock Log ClassSpecial Haste Arcana Burning Degrade chão:9)
+EVENTO andar 85 (19c): MORREU (nível 37, perto de anão bruxo, fazendo luta com anão bruxo, Warlock Log ClassSpecial Haste Arcana Degrade MagicCharge chão:14)
+JOGADOR andar=85 nome=19c nivel=37 vida=200 turnos=497 mortos=24 dado=3537 tomado=365 mortes=4 itens=7 ouro=722 seg=19
+EVENTO andar 86 (19d): MORREU (nível 37, perto de anão bruxo, fazendo luta com anão bruxo, Log ClassSpecial Haste Arcana chão:6)
+EVENTO andar 86 (19d): MORREU (nível 37, perto de anão bruxo, fazendo fugir do gás/fogo, Log ClassSpecial Haste Arcana Burning Degrade chão:9)
+EVENTO andar 86 (19d): PULOU O ANDAR (parado no mesmo lugar, alvo 210): vai para o próximo
+MAPA andar 86 (50x41) herói em 1644
+##################################################
+##################################################
+#########.....####################################
+#########.....#..#################################
+#######.#.>...##....#....#########################
+#####...#.....##....#....#########################
+#####.##########....###.##########################
+#####.##########.........#########################
+#####.#.......####.####.##########################
+#####.#.......#.....#....#########################
+#####.#.......##....#.....#.######################
+#####.#.......##....#....##..?####################
+#####.###########.#########.#.########.....#######
+###...#......##############....#######.#.#.#######
+#######..#...#....?###################.....#######
+##....#......#?.#.?#........#.....####.....#######
+##....########?...?#........#..#..####.....#######
+##....#......#???.?#........#.....####.....#######
+##....#......#???.?#........##########.#.#.#######
+##....#......#???.?#........#??.???..#.....#######
+##....#......#???..#........#.??....?#############
+#######......#######........#?...??......##?????##
+####################........##########.#.##?...?##
+######################################...##?...?##
+#######################..#.......#######.##??.??##
+########################.#.......#######.#########
+########################.#.............#.......###
+########################.#.......#.....#######.###
+##########################.......#.<...#######.###
+##########################.......#.....#######.###
+##################################.....#######.###
+##################################.....###########
+##################################.....#....@..###
+########################################.......###
+########################################.......###
+########################################...?...###
+########################################.......###
+########################################.......###
+########################################.......###
+##################################################
+##################################################
+JOGADOR andar=86 nome=19d nivel=37 vida=200 turnos=112 mortos=2 dado=412 tomado=118 mortes=2 itens=3 ouro=994 seg=6
+EVENTO andar 87 (19e): jogou poção da chama líquida em Colosso de Bronze
+EVENTO andar 87 (19e): MORREU (nível 37, perto de Colosso de Bronze, fazendo luta com Colosso de Bronze, BronzeColossus Log ClassSpecial Haste Arcana Burning chão:1)
+EVENTO andar 87 (19e): MORREU (nível 37, perto de Colosso de Bronze, fazendo luta com Colosso de Bronze, BronzeColossus Log ClassSpecial Haste Arcana chão:14)
+EVENTO andar 87 (19e): comeu ração
+EVENTO andar 87 (19e): leu pergaminho do terror contra elemental de fogo
+EVENTO andar 87 (19e): MORREU (nível 37, perto de ninguém, fazendo pegar item, Log ClassSpecial Haste Arcana Burning chão:20)
+EVENTO andar 87 (19e): MORREU (nível 37, perto de anão bruxo, fazendo luta com anão bruxo, Log ClassSpecial Haste Arcana RockArmor Burning MagicCharge chão:9)
+JOGADOR andar=87 nome=19e nivel=37 vida=200 turnos=344 mortos=17 dado=3616 tomado=229 mortes=4 itens=4 ouro=1711 seg=11
+EVENTO andar 88 (19f): comeu ração
+EVENTO andar 88 (19f): MORREU (nível 37, perto de anão bruxo, fazendo luta com anão bruxo, Mimic Log ClassSpecial Haste Arcana RockArmor Degrade Feast chão:6)
+EVENTO andar 88 (19f): MORREU (nível 37, perto de anão bruxo, fazendo luta com anão bruxo, Mimic Warlock Log ClassSpecial Haste Arcana Degrade Feast chão:14)
+EVENTO andar 88 (19f): bebeu Poção de Cura com 61/200 contra Multielemental
+EVENTO andar 88 (19f): jogou poção gélida em Arquibruxo Sombrio
+EVENTO andar 88 (19f): jogou poção gélida em Arquibruxo Sombrio
+EVENTO andar 88 (19f): MORREU (nível 37, perto de Arquibruxo Sombrio, fazendo luta com Arquibruxo Sombrio, Log ClassSpecial Haste Arcana Counter chão:14)
+EVENTO andar 88 (19f): MORREU (nível 37, perto de Arquibruxo Sombrio, fazendo luta com Arquibruxo Sombrio, DarkArchwarlock Log ClassSpecial Haste Arcana Counter Chill Degrade chão:14)
+EVENTO andar 88 (19f): MORREU (nível 37, perto de Arquibruxo Sombrio, fazendo luta com Arquibruxo Sombrio, Log ClassSpecial Haste Arcana Chill Degrade RockArmor MagicCharge chão:2)
+EVENTO andar 88 (19f): MORREU (nível 37, perto de ninguém, fazendo explorar, Log ClassSpecial Haste Arcana Degrade chão:14)
+EVENTO andar 88 (19f): MORREU (nível 37, perto de monge anão, fazendo luta com monge anão, Monk Log ClassSpecial Haste Arcana Degrade chão:20)
+EVENTO andar 88 (19f): ABRIU porta trancada
+EVENTO andar 88 (19f): comeu bolo verde
+EVENTO andar 88 (19f): MORREU (nível 37, perto de anão bruxo, fazendo luta com anão bruxo, Log ClassSpecial Haste Arcana Counter Degrade chão:6)
+EVENTO andar 88 (19f): desmontou itens: +23 fragmentos (tem 65)
+EVENTO andar 88 (19f): FORJOU luvas de combate para Lendário
+EVENTO andar 88 (19f): bebeu Poção de Cura com 11/205 contra Colosso de Bronze
+EVENTO andar 88 (19f): usou poção da pressa contra Colosso de Bronze
+JOGADOR andar=88 nome=19f nivel=38 vida=205 turnos=504 mortos=18 dado=4171 tomado=671 mortes=8 itens=9 ouro=2231 seg=17
+JOGADOR andar=89 nome=19g nivel=38 vida=205 turnos=96 mortos=6 dado=1603 tomado=56 mortes=0 itens=2 ouro=2231 seg=3
+EVENTO andar 90 (19h): comeu salgado
+EVENTO andar 90 (19h): bebeu Poção de Cura com 44/205 contra anão bruxo
+EVENTO andar 90 (19h): jogou poção gélida em Bruxa do Fogo
+EVENTO andar 90 (19h): jogou poção da chama líquida em Bruxa do Fogo
+EVENTO andar 90 (19h): MORREU (nível 38, perto de Bruxa do Fogo, fazendo luta com Bruxa do Fogo, gás:Fire Log ClassSpecial Haste Arcana chão:1)
+JOGADOR andar=90 nome=19h nivel=38 vida=205 turnos=118 mortos=7 dado=1803 tomado=236 mortes=1 itens=9 ouro=2231 seg=4
+EVENTO andar 91 (19i): MORREU (nível 38, perto de monge anão, fazendo luta com Colosso de Bronze, Monk Log ClassSpecial Haste Arcana chão:6)
+EVENTO andar 91 (19i): bebeu poção de experiência
+EVENTO andar 91 (19i): melhorou luvas de combate para +16
+EVENTO andar 91 (19i): comeu ração
+EVENTO andar 91 (19i): MORREU (nível 40, perto de guardião invocado, fazendo luta com guardião invocado, Log ClassSpecial Haste Arcana Feast Burning chão:1)
+JOGADOR andar=91 nome=19i nivel=40 vida=215 turnos=273 mortos=14 dado=4474 tomado=106 mortes=2 itens=9 ouro=2826 seg=10
+EVENTO andar 92 (19j): bebeu poção da força
+EVENTO andar 92 (19j): leu pergaminho do acalento contra Guarda de Pukhraj
+EVENTO andar 92 (19j): comeu salgado
+EVENTO andar 92 (19j): usou poção da pressa contra golem
+EVENTO andar 92 (19j): MORREU (nível 40, perto de ninguém, fazendo pegar item, gás:ToxicGasSeed gás:ToxicGas Log ClassSpecial Haste Arcana chão:19)
+EVENTO andar 92 (19j): MORREU (nível 40, perto de ninguém, fazendo fugir do gás/fogo, gás:ToxicGas Log ClassSpecial Haste Arcana chão:1)
+EVENTO andar 92 (19j): MORREU (nível 40, perto de ninguém, fazendo fugir do gás/fogo, gás:ToxicGas Log ClassSpecial Haste Arcana chão:1)
+EVENTO andar 92 (19j): MORREU (nível 40, perto de ninguém, fazendo pegar item, gás:ToxicGas Log ClassSpecial Haste Arcana chão:1)
+EVENTO andar 92 (19j): MORREU (nível 40, perto de ninguém, fazendo pegar item, gás:ToxicGas Log ClassSpecial Haste Arcana chão:1)
+EVENTO andar 92 (19j): MORREU (nível 40, perto de elemental de fogo, fazendo luta com elemental de fogo, FireElemental Log ClassSpecial Haste Arcana Burning chão:1)
+EVENTO andar 92 (19j): comeu carne misteriosa
+EVENTO andar 92 (19j): MORREU (nível 40, perto de ninguém, fazendo explorar, gás:ToxicGas Log ClassSpecial Haste Arcana chão:1)
+EVENTO andar 92 (19j): MORREU (nível 40, perto de ninguém, fazendo explorar, gás:ToxicGas Log ClassSpecial Haste Arcana chão:1)
+EVENTO andar 92 (19j): MORREU (nível 40, perto de ninguém, fazendo explorar, gás:ToxicGas Log ClassSpecial Haste Arcana chão:6)
+EVENTO andar 92 (19j): comeu carne misteriosa
+EVENTO andar 92 (19j): MORREU (nível 40, perto de ninguém, fazendo explorar, gás:ToxicGas Log ClassSpecial Haste Arcana Feast chão:6)
+EVENTO andar 92 (19j): MORREU (nível 40, perto de ninguém, fazendo explorar, gás:ToxicGas Log ClassSpecial Haste Arcana Feast chão:6)
+EVENTO andar 92 (19j): MORREU (nível 40, perto de ninguém, fazendo fugir do gás/fogo, gás:ToxicGas Log ClassSpecial Haste Arcana Feast chão:1)
+EVENTO andar 92 (19j): PULOU O ANDAR (morreu 12 vezes aqui (último: algo que não via)): vai para o próximo
+MAPA andar 92 (31x55) herói em 1445
+###############################
+###############################
+###########........############
+###########........############
+###########........############
+##........#........############
+##........#........############
+##........#.....<..############
+##........#........############
+##........#####################
+##........#...##...############
+##........#...##.##############
+##........#.#.##...############
+###########...##.##############
+#######..##...#..#....#########
+########.######??#....#########
+########.#####...#....#########
+##############.#.#....#...#??##
+########.....#...######??...?##
+########.......??######?#...###
+########.....#???######??...?##
+########..#..#???######???#??##
+########.....##################
+########.....##################
+########.....##################
+###############################
+###......###.##################
+###......###.##################
+###......###.##################
+###......###.##################
+###......###.##################
+####...?.###.##################
+####.......#.....##############
+####.......#####.##############
+####.......###...##############
+####...>...###.################
+####..?....###.################
+####.......###..###############
+###############################
+#########.....#....############
+#############.#....############
+#############.#.#..############
+#############.#....############
+#############.#....############
+###############....############
+###############################
+##################.@....#######
+##################?.....#######
+##################......#######
+##################...#..#######
+##################......#######
+##################......#######
+##################......#######
+###############################
+###############################
+JOGADOR andar=92 nome=19j nivel=40 vida=215 turnos=749 mortos=26 dado=6263 tomado=701 mortes=12 itens=13 ouro=4934 seg=33
+EVENTO andar 93 (19k): MORREU (nível 40, perto de ninguém, fazendo explorar, Log ClassSpecial Haste Arcana Burning chão:14)
+EVENTO andar 93 (19k): comeu ração
+EVENTO andar 93 (19k): MORREU (nível 40, perto de monge anão, fazendo luta com monge anão, MirrorImage(invisível) CustomMob Monk Monk CustomMob Log ClassSpecial Haste Arcana Feast chão:6)
+EVENTO andar 93 (19k): ABRIU porta trancada
+EVENTO andar 93 (19k): desmontou itens: +43 fragmentos (tem 56)
+EVENTO andar 93 (19k): comeu ração
+JOGADOR andar=93 nome=19k nivel=40 vida=215 turnos=470 mortos=16 dado=3682 tomado=115 mortes=2 itens=7 ouro=5932 seg=20
+EVENTO andar 94 (19l): bebeu Invisibilidade para fugir de Monge Gélido
+EVENTO andar 94 (19l): MORREU (nível 40, perto de Monge Gélido, fazendo luta com Monge Gélido, Plate FrostMonk Monk Log ClassSpecial Haste Arcana Chill chão:1)
+EVENTO andar 94 (19l): PULOU O ANDAR (não achou a escada para 19m): vai para o próximo
+MAPA andar 94 (32x32) herói em 695
+################################
+################################
+################################
+################################
+################################
+################################
+####.......................#####
+####.......................#####
+####.......................#####
+####...........#...........#####
+####......#.........#......#####
+####.......................#####
+####.......................#####
+####.......................#####
+####.......................#####
+####....#.............#....#####
+####.......................#####
+####.......................#####
+####.......................#####
+####.......................#####
+####......#.........#......#####
+####...........#.......@...#####
+####.......................#####
+####.......................#####
+####.......................#####
+################################
+################################
+################################
+################################
+################################
+################################
+################################
+JOGADOR andar=94 nome=19l nivel=40 vida=215 turnos=98 mortos=6 dado=1363 tomado=97 mortes=1 itens=0 ouro=5932 seg=4
+EVENTO andar 95 (19m): comprou ração por 600
+EVENTO andar 95 (19m): comprou fragmentos por 700
+EVENTO andar 95 (19m): comeu ração
+EVENTO andar 95 (19m): melhorou armadura de couro para +16
+JOGADOR andar=95 nome=19m nivel=41 vida=220 turnos=114 mortos=7 dado=1659 tomado=68 mortes=0 itens=7 ouro=5383 seg=3
+EVENTO andar 96 (19n): usou o poder Aura Suprema pela primeira vez
+EVENTO andar 96 (19n): MORREU (nível 41, perto de Anão Ancião, fazendo luta com Anão Ancião, CustomMob Log ClassSpecial Haste Arcana chão:2)
+EVENTO andar 96 (19n): bebeu poção da força
+EVENTO andar 96 (19n): ABRIU porta trancada
+EVENTO andar 96 (19n): comeu ração
+EVENTO andar 96 (19n): MORREU (nível 41, perto de Monge Gélido, fazendo luta com Monge Gélido, FrostMonk Log ClassSpecial Haste Arcana Chill Degrade chão:6)
+EVENTO andar 96 (19n): MORREU (nível 41, perto de anão bruxo, fazendo luta com anão bruxo, Log ClassSpecial Haste Arcana Degrade chão:6)
+EVENTO andar 96 (19n): MORREU (nível 41, perto de ninguém, fazendo descer, gás:Fire Log ClassSpecial Haste Arcana RockArmor chão:6)
+JOGADOR andar=96 nome=19n nivel=41 vida=220 turnos=487 mortos=29 dado=3720 tomado=262 mortes=4 itens=16 ouro=6682 seg=16
+EVENTO andar 97 (19o): comeu ração
+EVENTO andar 97 (19o): bebeu Poção de Cura com 71/220 contra Monge Gélido
+EVENTO andar 97 (19o): MORREU (nível 41, perto de ninguém, fazendo luta com anão bruxo, Log ClassSpecial Haste Arcana Degrade chão:14)
+JOGADOR andar=97 nome=19o nivel=41 vida=220 turnos=283 mortos=17 dado=3506 tomado=231 mortes=1 itens=8 ouro=7087 seg=11
+EVENTO andar 98 (19p): MORREU (nível 41, perto de anão bruxo, fazendo luta com anão bruxo, Warlock Log ClassSpecial Haste Arcana Counter Degrade chão:6)
+EVENTO andar 98 (19p): comeu ração
+EVENTO andar 98 (19p): MORREU (nível 41, perto de Anão Blindado, fazendo luta com Anão Blindado, CustomMob FrostMonk Log ClassSpecial Haste Arcana Feast Burning chão:9)
+EVENTO andar 98 (19p): MORREU (nível 41, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul Log ClassSpecial Haste Arcana Degrade RockArmor chão:9)
+EVENTO andar 98 (19p): jogou poção da chama líquida em Colosso de Bronze
+EVENTO andar 98 (19p): jogou poção da chama líquida em Colosso de Bronze
+EVENTO andar 98 (19p): MORREU (nível 41, perto de ghoul anão, fazendo luta com ghoul anão, Ghoul Ghoul BronzeColossus Log ClassSpecial Haste Arcana chão:14)
+EVENTO andar 98 (19p): ABRIU porta trancada
+EVENTO andar 98 (19p): comeu ração
+EVENTO andar 98 (19p): desmontou itens: +33 fragmentos (tem 99)
+EVENTO andar 98 (19p): FORJOU armadura de couro para Lendário
+EVENTO andar 98 (19p): MORREU (nível 42, perto de anão bruxo, fazendo luta com anão bruxo, Warlock Log ClassSpecial Haste Arcana Degrade Counter MagicCharge chão:14)
+JOGADOR andar=98 nome=19p nivel=42 vida=225 turnos=560 mortos=30 dado=5626 tomado=344 mortes=5 itens=11 ouro=8752 seg=21
+EVENTO andar 99 (19q): MORREU (nível 42, perto de ghoul anão, fazendo luta com Monge Gélido, Warlock Ghoul FrostMonk Ghoul Log ClassSpecial Haste Arcana Degrade chão:14)
+EVENTO andar 99 (19q): MORREU (nível 42, perto de Monge Gélido, fazendo luta com Monge Gélido, Ghoul FrostMonk Ghoul Log ClassSpecial Haste Arcana Degrade Chill chão:14)
+EVENTO andar 99 (19q): ABRIU porta trancada
+EVENTO andar 99 (19q): comeu ração
+EVENTO andar 99 (19q): jogou poção de gás tóxico em Colosso de Bronze
+EVENTO andar 99 (19q): jogou poção gélida em Colosso de Bronze
+EVENTO andar 99 (19q): ABRIU porta trancada
+EVENTO andar 99 (19q): comeu ração
+EVENTO andar 99 (19q): leu Teleporte para fugir de anão bruxo
+JOGADOR andar=99 nome=19q nivel=42 vida=225 turnos=747 mortos=36 dado=6574 tomado=197 mortes=2 itens=9 ouro=11587 seg=28
+EVENTO andar 100 (19r): comeu maçã verde
+EVENTO andar 100 (19r): MORREU (nível 42, perto de anão bruxo, fazendo luta com anão bruxo, Log ClassSpecial Haste Arcana Feast Degrade chão:1)
+EVENTO andar 100 (19r): leu pergaminho do acalento contra ghoul anão
+EVENTO andar 100 (19r): comeu maçã verde
+EVENTO andar 100 (19r): comeu salgado
+EVENTO andar 100 (19r): ABRIU porta trancada
+EVENTO andar 100 (19r): jogou poção de gás paralítico em Mímico Sombrio
+EVENTO andar 100 (19r): jogou poção gélida em Mímico Sombrio
+JOGADOR andar=100 nome=19r nivel=43 vida=230 turnos=467 mortos=10 dado=2699 tomado=126 mortes=1 itens=12 ouro=13146 seg=12
+JOGADOR resultado=concluida (fim do trecho)
+JOGADOR andar=101 nome=19s nivel=43 vida=230 turnos=0 mortos=0 dado=0 tomado=0 mortes=0 itens=0 ouro=13146 seg=0
+JOGADOR fim (fim do trecho) FIGHTER andar=101 nivel=43 mortes=80 primeira_morte_andar=71 faltou_comida=1 missoes=7/8 gastou=8850 vendeu=117 runa=0 desmontou=33 forjou=6 poderes={Contra-Ataque=129; Punho de Fogo=528; Aura Suprema=2} alquimia={} sem_tempo={luta com Vampiro=2; luta com aranha da caverna=6; pegar item=2; luta com Multielemental=5; explorar=1; luta com gnoll xamã=131; luta com ghoul anão=5; fugir do gás/fogo=1; luta com Anão Ancião=3; luta com anão bruxo=1; luta com Quebra-Rochas=1; luta com Tauro=3; luta com Guarda de Pukhraj=2; ir ao caldeirão=27; pisar no capim (sementes)=2; descer=64; luta com Cristal de runa=1; luta com monge anão=2; luta com Anão Blindado=18} portas=27 sementes=5 erros_do_robo=0 minutos=8 build=luvas de combate +16 | armadura de couro +16
+AVISO erros registrados no teste: 0
+FIM
