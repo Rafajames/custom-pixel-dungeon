@@ -102,6 +102,12 @@ public class Towns {
 	}
 
 	public static final Folk[] FOLK = {
+			// ---- Vila inicial: alquimista (prévia)
+			new Folk(0, '8', Tr.n("Alchemist"), VillagerSprite.Alchemist.class, 0,
+					Tr.n("Brews potions in the back room of the village. Her shelves are full of colored bottles and cups."), null,
+					Tr.n("Milkshakes are for travelers. Potions are for when you need them."),
+					Tr.n("Sit down, drink something, and tell me where you have been.")),
+
 			// ---- Carn Dubh: vilarejo entre ruínas e o cemitério (Prisão e terror)
 			new Folk(1, '1', Tr.n("Morag, the Gravedigger"), VillagerSprite.Woman.class, 1,
 					Tr.n("Tends the cemetery of Carn Dubh. She has dirt up to her elbows and the dark circles of someone who doesn't sleep."),
@@ -246,6 +252,16 @@ public class Towns {
 					Tr.n("My father is one of the king's guards.")),
 	};
 
+	/** prévia (vitrine alquimista): põe um morador da tabela FOLK no chão, na célula dada */
+	public static TownFolk spawnPreview(int index, int cell) {
+		TownFolk f = new TownFolk();
+		f.who(index);
+		f.pos = cell;
+		Dungeon.level.mobs.add(f);
+		GameScene.add(f);
+		return f;
+	}
+
 	/** povoa o povoado da região (moradores, mercador e portal) */
 	public static void populate(PovoadoLevel level, int region) {
 		for (int i = 0; i < FOLK.length; i++) {
@@ -318,6 +334,8 @@ public class Towns {
 		public void talk(final Hero hero) {
 			//o Taverneiro de Camulodun guarda a missão do Pergaminho dos Três Mestres
 			if (folk().town == 3 && folk().slot == '4' && Masters.talk(hero, label())) return;
+			//a alquimista da vila inicial tem a própria fila de missões (Alquimista.java)
+			if (folk().town == 0 && folk().slot == '8' && Alquimista.talk(hero, label(), this)) return;
 			final Quest q = folk().quest;
 			final Log log = Towns.log(hero);
 			if (q == null || (log.done & (1 << q.id)) != 0) {
