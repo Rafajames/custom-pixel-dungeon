@@ -62,14 +62,18 @@ public class AppraiserShow {
 			if (step == 40) capture(dir + "/avaliador_5_depois_da_primeira.png");
 			if (step == 42) {
 				closeAll();
-				Longsword revealed = null;
-				for (int tries = 0; tries < 40 && revealed == null; tries++) {
-					Longsword s = rareSword(hero);
-					Appraiser.firstAppraisal(s);
-					if (Appraiser.deepAppraisal(s, hero)) revealed = s;
-				}
-				AutoTest.log("AVALIADOR revelado=" + (revealed != null));
-				if (revealed != null) GameScene.show(new WndInfoItem(revealed));
+				Longsword rare = rareSword(hero);
+				Appraiser.firstAppraisal(rare);
+				boolean rareOk = Appraiser.deepAppraisal(rare, hero);
+				AutoTest.log("AVALIADOR raro revelado=" + rareOk + " grau=" + rare.rarity);
+				Longsword common = new Longsword();
+				common.collect();
+				Appraiser.firstAppraisal(common);
+				common.hint = 1; //alarme falso: a 2ª avaliação não acha nada e dá brinde
+				int before = hero.belongings.backpack.items.size();
+				boolean commonOk = Appraiser.deepAppraisal(common, hero);
+				AutoTest.log("AVALIADOR comum revelado=" + commonOk + " brinde=" + (hero.belongings.backpack.items.size() > before));
+				GameScene.show(new WndInfoItem(rare));
 			}
 			if (step == 60) capture(dir + "/avaliador_6_depois_da_segunda.png");
 			if (step == 62) {

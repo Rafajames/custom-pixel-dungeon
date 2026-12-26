@@ -31,7 +31,7 @@ import java.util.ArrayList;
  * Compra por 1,25 vez o valor e vende por 3 vezes (com o aumento da região).
  * Avaliação em duas etapas:
  * - 1ª (50 ouro): mostra o item e o nível, nunca o grau. Se houver uma opção oculta, avisa.
- * - 2ª (150 ouro): descobre o grau dos raros ou acima (80%). Às vezes não acha nada: aí dá um brinde.
+ * - 2ª (150 ouro): descobre o grau dos raros ou acima. Item comum às vezes não tem nada: aí dá um brinde.
  * O aviso é igual para item raro e comum (comum às vezes dá alarme falso), para não entregar a resposta.
  */
 public class Appraiser extends NPC {
@@ -89,9 +89,10 @@ public class Appraiser extends NPC {
 		return item.hint == 1;
 	}
 
-	/** 2ª avaliação: revela o grau só dos raros ou acima (80%); senão, um brinde. Devolve true se revelou. */
+	/** 2ª avaliação: revela o grau dos raros ou acima; no comum sem nada, um brinde. Devolve true se revelou. */
 	public static boolean deepAppraisal(Item item, Hero hero) {
-		boolean revealed = item.rarity >= 1 && Random.Int(5) != 0;
+		//raro ou acima sempre revela (para não jogar fora uma arma boa); o erro fica só no item comum
+		boolean revealed = item.rarity >= 1;
 		item.hint = 2;
 		if (revealed) item.gradeKnown = true;
 		else reward(hero);
