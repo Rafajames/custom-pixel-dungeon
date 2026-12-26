@@ -904,14 +904,15 @@ public class AutoTest {
 			log((found ? "OK" : "FALHA") + " perigo " + hazard.getSimpleName() + " " + name);
 		}
 		if ("Town".equals(name)) {
-			int people = 0;
-			boolean temple = false, portal = false;
+			int people = 0; //14 moradores e a alquimista
+			boolean temple = false, portal = false, appraiser = false;
 			for (Mob m : Dungeon.level.mobs) {
 				if (m instanceof Portal) portal = true;
+				if (m instanceof com.qsr.customspd.james.Appraiser) appraiser = true;
 				if (m instanceof Villager) people++;
 				if (m instanceof Priestess) temple = m.pos == 12 + 27 * Dungeon.level.width();
 			}
-			log((people == 14 && temple ? "OK" : "FALHA") + " aldeia moradores=" + people + " templo=" + temple);
+			log((people == 15 && temple && appraiser ? "OK" : "FALHA") + " aldeia moradores=" + people + " templo=" + temple + " avaliador=" + appraiser);
 			log((portal ? "OK" : "FALHA") + " portal da aldeia");
 		}
 		if (Towns.index(name) > 0) {
