@@ -54,8 +54,12 @@ public final class ShadowCaster {
 
 		BArray.setFalse(fieldOfView);
 
+		//quem olha está fora do mapa (posição de um andar que acabou de trocar): não vê nada neste turno, em vez de fechar o jogo
+		int source = y * Dungeon.level.width() + x;
+		if (x < 0 || y < 0 || source >= fieldOfView.length || fieldOfView.length != blocking.length) return;
+
 		//set source cell to true
-		fieldOfView[y * Dungeon.level.width() + x] = true;
+		fieldOfView[source] = true;
 		
 		//scans octants, clockwise
 		try {
