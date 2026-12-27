@@ -56,7 +56,10 @@ public final class ShadowCaster {
 
 		//quem olha está fora do mapa (posição de um andar que acabou de trocar): não vê nada neste turno, em vez de fechar o jogo
 		int source = y * Dungeon.level.width() + x;
-		if (x < 0 || y < 0 || source >= fieldOfView.length || fieldOfView.length != blocking.length) return;
+		if (x < 0 || y < 0 || source >= fieldOfView.length || fieldOfView.length != blocking.length) {
+			outside(source, fieldOfView.length, blocking.length);
+			return;
+		}
 
 		//set source cell to true
 		fieldOfView[source] = true;
@@ -78,6 +81,18 @@ public final class ShadowCaster {
 
 	}
 	
+	private static int outsideReports = 0;
+
+	/** a causa nunca foi achada (docs/notas/equilibrio.md): o erros.txt guarda quem pediu a visão, no máximo 3 vezes por sessão */
+	private static void outside( int source, int fov, int blocking ) {
+		if (outsideReports >= 3) return;
+		outsideReports++;
+		ShatteredPixelDungeon.reportException( new RuntimeException( "viewer outside of the map: cell " + source + " fov " + fov + " blocking " + blocking
+				+ " level " + Dungeon.levelName + " " + Dungeon.level.width() + "x" + Dungeon.level.height()
+				+ " hero " + (Dungeon.hero == null ? "none" : Dungeon.hero.heroClass + " at " + Dungeon.hero.pos)
+				+ " thread " + Thread.currentThread().getName() ) );
+	}
+
 	//scans a single 45 degree octant of the FOV.
 	//This can add up to a whole FOV by mirroring in X(mX), Y(mY), and X=Y(mXY)
 	private static void scanOctant(int distance, boolean[] fov, boolean[] blocking, int row,

@@ -19,6 +19,11 @@ dizem "sem publicar", "em branch" ou "esperando o ok" foram escritas antes disso
 - **Herói preso: nenhum caso.** Andar sem escada é arena de mini chefe (a escada abre com ele morto). Quando o robô desiste, o log diz
   `CAMINHO até a saída`: em 220 mapas, livre ou atrás de porta secreta.
 - O erro de visão do teste do 1 ao 52 (`ShadowCaster`) ganhou um limite: quem está fora do mapa não vê nada naquele turno. A causa segue desconhecida.
+  - Investigado de novo em 27/12 (branch `claude/project-thread-u1drmm`): a causa **não** foi achada. A posição era 1503 num mapa de 1344 casas, por um
+    instante só, dentro de uma ação do robô. Mais 491 partidas da Druida do 28 ao 31 (439 delas na versão do erro, 199b207) não o repetiram.
+  - Não foi reproduzido com a Runa de Teleporte (mais de mil saltos forçados por andar) nem alargando o instante, na chegada ao andar, em que o mapa já trocou e a posição não.
+  - O limite segura: 10 posições inválidas forçadas passaram com ele e deram erro sem ele. Agora ele também grava no `erros.txt` quem pediu a visão
+    ("viewer outside of the map"), e o robô escreve `CAMINHO DO ERRO`. Se voltar, comece por essas linhas, não por repetir partidas.
 
 ## Teste final do 1 ao 52 (27/12)
 
