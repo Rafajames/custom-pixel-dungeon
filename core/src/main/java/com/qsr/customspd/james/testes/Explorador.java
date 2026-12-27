@@ -162,8 +162,12 @@ public class Explorador {
 		int slot = com.qsr.customspd.GamesInProgress.curSlot;
 		com.badlogic.gdx.files.FileHandle to = com.watabou.utils.FileUtils.getFileHandle(com.qsr.customspd.GamesInProgress.gameFolder(slot));
 		to.deleteDirectory();
-		new com.badlogic.gdx.files.FileHandle(HERO_FILE).copyTo(to);
+		to.mkdirs();
+		for (com.badlogic.gdx.files.FileHandle f : new com.badlogic.gdx.files.FileHandle(HERO_FILE).list()) f.copyTo(to.child(f.name()));
 		Dungeon.loadGame(slot);
+		StringBuilder bag = new StringBuilder();
+		for (com.qsr.customspd.items.Item i : Dungeon.hero.belongings) bag.append(i.title()).append(" x").append(i.quantity()).append(", ");
+		event("bolsa da partida: " + bag);
 		int fine = 0;
 		for (String level : Dungeon.visited) {
 			String file = com.qsr.customspd.GamesInProgress.levelFile(slot, level);
