@@ -1646,4 +1646,8 @@ enum class GeneralAsset(override val path: String) : Asset {
     CRYSTAL_WISP("sprites/chars/crystal_wisp.png"),
     CRYSTAL_GUARDIAN("sprites/chars/crystal_guardian.png"),
     CRYSTAL_SPIRE("sprites/chars/crystal_spire.png"),
+    GNOLL_GEOMANCER("sprites/chars/gnoll_geomancer.png"),
+    GNOLL_GUARD("sprites/chars/gnoll_guard.png"),
+    GNOLL_SAPPER("sprites/chars/gnoll_sapper.png"),
+    GEO_BOULDER("sprites/items/geo_boulder.png"),
 }

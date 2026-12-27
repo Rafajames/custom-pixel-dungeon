@@ -22,6 +22,7 @@
 package com.qsr.customspd.tiles;
 
 import com.qsr.customspd.Dungeon;
+import com.qsr.customspd.levels.GnollMiningLevel;
 import com.qsr.customspd.levels.Terrain;
 import com.watabou.noosa.Image;
 import com.watabou.utils.PathFinder;
@@ -42,6 +43,11 @@ public class DungeonTerrainTilemap extends DungeonTilemap {
 	protected int getTileVisual(int pos, int tile, boolean flat) {
 		int flora = com.qsr.customspd.james.Flora.visual(pos, tile, flat);
 		if (flora >= 0) return flora;
+		if (tile == Terrain.EMPTY_DECO && Dungeon.level instanceof GnollMiningLevel) {
+			for (int i : PathFinder.NEIGHBOURS4) {
+				if (map[pos + i] == Terrain.MINE_BOULDER) return DungeonTileSheet.heavyRubble(pos);
+			}
+		}
 		int visual = DungeonTileSheet.directVisuals.get(tile, -1);
 		if (visual != -1) return DungeonTileSheet.getVisualWithAlts(visual, pos);
 
@@ -59,6 +65,8 @@ public class DungeonTerrainTilemap extends DungeonTilemap {
 
 		if (tile == Terrain.MINE_CRYSTAL) {
 			return flat ? DungeonTileSheet.flatCrystal(pos) : DungeonTileSheet.raisedCrystal(pos);
+		} else if (tile == Terrain.MINE_BOULDER) {
+			return flat ? DungeonTileSheet.flatBoulder(pos) : DungeonTileSheet.raisedBoulder(pos);
 		}
 
 		if (!flat) {

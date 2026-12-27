@@ -45,7 +45,7 @@ public class WndFloors extends Window {
 	private static ArrayList<String> floors(int region) {
 		ArrayList<String> floors = new ArrayList<>();
 		for (String name : Dungeon.layout.getDungeon().keySet()) {
-			if (name.startsWith("missao") || name.equals(com.qsr.customspd.levels.Sanctum.NAME) || name.equals(Grove.LEVEL) || name.equals(Mines.LEVEL) || Towns.index(name) > 0) continue;
+			if (name.startsWith("missao") || name.equals(com.qsr.customspd.levels.Sanctum.NAME) || name.equals(Grove.LEVEL) || Mines.kind(name) != null || Towns.index(name) > 0) continue;
 			int depth = Dungeon.layout.getDungeon().get(name).getDepth();
 			if (Math.min(4, (depth - 1) / 5) == region) floors.add(name);
 		}

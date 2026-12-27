@@ -61,6 +61,7 @@ public class Terrain {
 
 	//minas do Ferreiro (como no Shattered)
 	public static final int MINE_CRYSTAL    = 35;
+	public static final int MINE_BOULDER    = 36;
 	public static final int ENTRANCE_SP     = 37;
 	
 	public static final int PASSABLE		= 0x01;
@@ -110,6 +111,7 @@ public class Terrain {
 		flags[ALCHEMY]		= SOLID;
 
 		flags[MINE_CRYSTAL]	= SOLID;
+		flags[MINE_BOULDER]	= SOLID;
 		flags[ENTRANCE_SP]	= flags[ENTRANCE];
 
 	}

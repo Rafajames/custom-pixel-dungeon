@@ -123,6 +123,7 @@ public class MiningLevelPainter extends CavesPainter {
 
 		float hiddenDoorChance = 0.90f;
 
+		//wall doors will still be wall
 		//hidden doors become wall tiles a bit later in painting
 		//everything else usually becomes empty, but can be wall sometimes
 		for (Room r : rooms) {
@@ -131,7 +132,7 @@ public class MiningLevelPainter extends CavesPainter {
 				Room.Door d = r.connected.get(n);
 				int door = d.x + d.y * l.width();
 
-				if (d.type == Room.Door.Type.HIDDEN){
+				if (d.type == Room.Door.Type.WALL || d.type == Room.Door.Type.HIDDEN){
 					l.map[door] = Terrain.WALL;
 				} else {
 					//some of these are randomly hidden, using the same rules as regular levels

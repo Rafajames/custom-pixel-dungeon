@@ -52,7 +52,10 @@ import com.watabou.utils.Random;
 import java.util.ArrayList;
 import java.util.Arrays;
 
-/** a mina do Ferreiro, como a do Shattered: rocha que se cava, ouro escuro nas paredes e cristais (missão em james/Mines) */
+/**
+ * a mina do Ferreiro, como a do Shattered: rocha que se cava, ouro escuro nas paredes e cristais (missão em james/Mines).
+ * A mina dos gnolls é a GnollMiningLevel.
+ */
 public class MiningLevel extends CavesLevel {
 
 	@Override
@@ -151,7 +154,7 @@ public class MiningLevel extends CavesLevel {
 	@Override
 	protected void createItems() {
 		//a comida e o que mais o andar já tinha separado
-		addItemToSpawn(Generator.randomUsingDefaults(Generator.Category.FOOD));
+		for (int i = 0; i < rations(); i++) addItemToSpawn(Generator.randomUsingDefaults(Generator.Category.FOOD));
 		for (Item item : itemsToSpawn) {
 			int cell = randomDropCell();
 			if (cell < 0) continue;
@@ -163,9 +166,13 @@ public class MiningLevel extends CavesLevel {
 		}
 	}
 
+	protected int rations() {
+		return 1;
+	}
+
 	@Override
 	protected int randomDropCell() {
-		//longe dos guardiões e do cristal gigante
+		//longe dos guardiões e do chefe da mina
 		return randomDropCell(MineSmallRoom.class);
 	}
 

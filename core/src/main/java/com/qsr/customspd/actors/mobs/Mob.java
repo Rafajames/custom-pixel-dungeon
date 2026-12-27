@@ -1035,6 +1035,11 @@ public abstract class Mob extends Char {
 	}
 
 	//how many mobs this one should count as when determining spawning totals
+	/** tocar nele é interagir, e não atacar */
+	public boolean heroShouldInteract(){
+		return alignment != Alignment.ENEMY && buff(Amok.class) == null;
+	}
+
 	public float spawningWeight(){
 		return 1;
 	}
@@ -1091,6 +1096,7 @@ public abstract class Mob extends Char {
 			for (Buff b : buffs()){
 				if (b.type == Buff.buffType.NEGATIVE){
 					awaken(enemyInFOV);
+					if (state == SLEEPING) spend( TICK ); //não acordou (os da mina): sem gastar o turno, o jogo travaria
 					return true;
 				}
 			}
@@ -1107,6 +1113,7 @@ public abstract class Mob extends Char {
 
 				if (Random.Float( distance( enemy ) + enemyStealth ) < 1) {
 					awaken(enemyInFOV);
+					if (state == SLEEPING) spend( TICK ); //não acordou (os da mina): sem gastar o turno, o jogo travaria
 					return true;
 				}
 
@@ -1127,7 +1134,7 @@ public abstract class Mob extends Char {
 			} else {
 				notice();
 				state = WANDERING;
-				target = Dungeon.level.randomDestination( Mob.this );
+				target = wanderTo();
 			}
 
 			if (alignment == Alignment.ENEMY && Dungeon.isChallenged(Challenges.SWARM_INTELLIGENCE)) {
@@ -1143,9 +1150,18 @@ public abstract class Mob extends Char {
 		}
 	}
 
+	/** para onde ele vai quando anda à toa: alguns gnolls da mina têm um lugar certo */
+	private int wanderTo(){
+		return WANDERING instanceof Wandering ? ((Wandering) WANDERING).randomDestination() : Dungeon.level.randomDestination( this );
+	}
+
 	protected class Wandering implements AiState {
 
 		public static final String TAG	= "WANDERING";
+
+		protected int randomDestination(){
+			return Dungeon.level.randomDestination( Mob.this );
+		}
 
 		@Override
 		public boolean act( boolean enemyInFOV, boolean justAlerted ) {
@@ -1189,7 +1205,7 @@ public abstract class Mob extends Char {
 				spend( 1 / speed() );
 				return moveSprite( oldPos, pos );
 			} else {
-				target = Dungeon.level.randomDestination( Mob.this );
+				target = wanderTo();
 				spend( TICK );
 			}
 			
@@ -1220,7 +1236,7 @@ public abstract class Mob extends Char {
 				} else if (enemy == null) {
 					sprite.showLost();
 					state = WANDERING;
-					target = Dungeon.level.randomDestination( Mob.this );
+					target = wanderTo();
 					spend( TICK );
 					return true;
 				}
@@ -1251,7 +1267,7 @@ public abstract class Mob extends Char {
 					if (!enemyInFOV) {
 						sprite.showLost();
 						state = WANDERING;
-						target = Dungeon.level.randomDestination( Mob.this );
+						target = wanderTo();
 					}
 					return true;
 				}

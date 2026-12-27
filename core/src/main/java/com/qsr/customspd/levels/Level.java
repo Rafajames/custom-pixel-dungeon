@@ -1094,7 +1094,7 @@ public abstract class Level implements Bundlable {
 		}
 		trap.set( pos );
 		traps.put( pos, trap );
-		GameScene.updateMap( pos );
+		if (this == Dungeon.level) GameScene.updateMap( pos );
 		return trap;
 	}
 

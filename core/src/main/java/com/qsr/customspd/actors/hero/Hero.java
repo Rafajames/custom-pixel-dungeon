@@ -1843,7 +1843,7 @@ public class Hero extends Char {
 			
 		} else if (fieldOfView[cell] && ch instanceof Mob) {
 
-			if (ch.alignment != Alignment.ENEMY && ch.buff(Amok.class) == null) {
+			if (((Mob) ch).heroShouldInteract()) {
 				curAction = new HeroAction.Interact( ch );
 			} else if (belongings.weapon instanceof SpiritBow) {
 				//arco na mão como arma principal: tocar no inimigo atira (perto ou longe)

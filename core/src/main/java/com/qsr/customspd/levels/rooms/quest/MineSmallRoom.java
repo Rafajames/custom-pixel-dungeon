@@ -21,6 +21,7 @@
 
 package com.qsr.customspd.levels.rooms.quest;
 
+import com.qsr.customspd.levels.GnollMiningLevel;
 import com.qsr.customspd.levels.Level;
 import com.qsr.customspd.levels.Terrain;
 import com.qsr.customspd.levels.painters.Painter;
@@ -48,6 +49,11 @@ public class MineSmallRoom extends CaveRoom {
 	@Override
 	public void paint(Level level) {
 		super.paint(level);
+
+		if (level instanceof GnollMiningLevel) {
+			GnollMiningLevel.boulders(level, this, 0f, 5f, 2, -1);
+			return;
+		}
 
 		for (int i = 0; i < width()*height()/3; i ++){
 			Point r = random(1);

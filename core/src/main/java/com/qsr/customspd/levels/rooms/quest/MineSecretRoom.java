@@ -21,6 +21,9 @@
 
 package com.qsr.customspd.levels.rooms.quest;
 
+import com.qsr.customspd.items.Heap;
+import com.qsr.customspd.items.quest.DarkGold;
+import com.qsr.customspd.levels.GnollMiningLevel;
 import com.qsr.customspd.levels.Level;
 import com.qsr.customspd.levels.Terrain;
 import com.qsr.customspd.levels.painters.Painter;
@@ -40,6 +43,13 @@ public class MineSecretRoom extends SecretRoom {
 		Painter.fill( level, this, Terrain.WALL );
 
 		entrance().set( Door.Type.HIDDEN );
+
+		if (level instanceof GnollMiningLevel) {
+			//o ouro já vem minerado, dentro de um baú
+			Painter.fill(level, this, 1, Terrain.EMPTY_SP);
+			level.drop(new DarkGold().quantity(Random.NormalIntRange(4, 5)), level.pointToCell(center())).type = Heap.Type.CHEST;
+			return;
+		}
 
 		Painter.fill(level, this, 1, Terrain.MINE_CRYSTAL);
 

@@ -24,14 +24,16 @@ public class WndMineRewards extends Window {
 	private static final int SLOT = 27;
 
 	private final Hero hero;
+	private final Mines.Kind mine;
 	private float pos;
 
-	public WndMineRewards(final Hero hero) {
+	public WndMineRewards(final Hero hero, final Mines.Kind mine) {
 		super();
 		this.hero = hero;
-		final Mines.State s = Mines.state(hero);
+		this.mine = mine;
+		final Mines.State s = Mines.state(hero, mine);
 
-		IconTitle title = new IconTitle(new VillagerSprite.Smith(), Tr.t("Blacksmith"));
+		IconTitle title = new IconTitle(new VillagerSprite.Smith(), Tr.t(mine.giver));
 		title.setRect(0, 0, WIDTH, 0);
 		add(title);
 		pos = title.bottom() + 2 * GAP;
@@ -67,7 +69,7 @@ public class WndMineRewards extends Window {
 			button(Tr.t("_Pickaxe_ (%s): keep the pickaxe. It is a weapon and improves like any other.", price == 0 ? Tr.t("free") : cost(price)),
 					s.favor >= price, new Runnable() {
 						@Override public void run() {
-							Mines.buyPickaxe(hero);
+							Mines.buyPickaxe(hero, mine);
 							reopen();
 						}
 					});
@@ -80,17 +82,17 @@ public class WndMineRewards extends Window {
 			button(Tr.t("_Rare piece_ (%s): I forge two weapons, a wand and an armor of Rare grade, and you take one.", cost(Mines.RARE_COST)),
 					s.favor >= Mines.RARE_COST, new Runnable() {
 						@Override public void run() {
-							Mines.buyRare(hero);
+							Mines.buyRare(hero, mine);
 							reopen();
 						}
 					});
 		}
 		button(Tr.t("_Gold_ (all your credit): %d gold coins, and we're even.", s.favor), true, new Runnable() {
 			@Override public void run() {
-				GameScene.show(new WndOptions(new VillagerSprite.Smith(), Tr.t("Blacksmith"),
+				GameScene.show(new WndOptions(new VillagerSprite.Smith(), Tr.t(mine.giver),
 						Tr.t("Trade all your credit for %d gold coins?", s.favor), Tr.t("Yes"), Tr.t("No")) {
 					@Override protected void onSelect(int index) {
-						if (index == 0) Mines.cashOut(hero);
+						if (index == 0) Mines.cashOut(hero, mine);
 						else reopen();
 					}
 				});
@@ -128,18 +130,18 @@ public class WndMineRewards extends Window {
 	}
 
 	private void reopen() {
-		GameScene.show(new WndMineRewards(hero));
+		GameScene.show(new WndMineRewards(hero, mine));
 	}
 
 	private void kinds() {
 		String[] names = new String[Fragments.KINDS];
 		for (int i = 0; i < names.length; i++) names[i] = Messages.titleCase(Fragments.nameOf(i));
-		GameScene.show(new WndOptions(new VillagerSprite.Smith(), Tr.t("Blacksmith"),
+		GameScene.show(new WndOptions(new VillagerSprite.Smith(), Tr.t(mine.giver),
 				Tr.t("Which kind of fragments do you want?"), names) {
 			@Override protected boolean hasIcon(int index) { return true; }
 			@Override protected Image getIcon(int index) { return new ItemSprite(Fragments.imageOf(index)); }
 			@Override protected void onSelect(int index) {
-				if (index >= 0) Mines.buyFragments(hero, index);
+				if (index >= 0) Mines.buyFragments(hero, mine, index);
 				reopen();
 			}
 			@Override public void onBackPressed() {
@@ -155,8 +157,8 @@ public class WndMineRewards extends Window {
 			@Override protected void onSelect(int index) {
 				if (index != 0) return;
 				WndMineRewards.this.hide();
-				Mines.pick(hero, item);
-				if (Mines.open(hero)) reopen();
+				Mines.pick(hero, mine, item);
+				if (Mines.open(hero, mine)) reopen();
 			}
 		});
 	}

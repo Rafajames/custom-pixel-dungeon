@@ -140,6 +140,12 @@ public class Towns {
 					Tr.n("When I grow up I'm going to be a jailer. Or a gravedigger. Or a hero.")),
 			new Folk(1, '6', Tr.n("Black dog"), VillagerSprite.Dog.class, 5, Tr.n("Barks at the cemetery every night."), null,
 					Tr.n("Woof!"), Tr.n("*growls at the graves*")),
+			//a missão dele é a mina dos gnolls (Mines), fora da fila de missões da vila
+			new Folk(1, '7', Tr.n("Goban, the Smith"), VillagerSprite.Smith.class, 0,
+					Tr.n("The smith of Carn Dubh. His family dug dark gold for generations, until the gnolls came."),
+					null,
+					Tr.n("Good dark gold rings like a bell. Bad gold just cracks."),
+					Tr.n("My grandfather opened that mine. I mean to close it properly.")),
 
 			// ---- Caer Rhew: forte do gelo, forja e lago congelado (Cavernas e gelo)
 			new Folk(2, '1', Tr.n("Eithne, the Smith"), VillagerSprite.Smith.class, 0,
@@ -333,6 +339,11 @@ public class Towns {
 			if (folk().town == 3 && folk().slot == '4' && Masters.talk(hero, label())) return;
 			//a alquimista da vila inicial tem a própria fila de missões (Alquimista.java)
 			if (folk().town == 0 && folk().slot == '8' && Alquimista.talk(hero, label(), this)) return;
+			//o ferreiro de Carn Dubh tem a mina dos gnolls
+			if (folk().town == 1 && folk().slot == '7' && Mines.open(hero, Mines.Kind.GNOLL)) {
+				Mines.talk(hero, Mines.Kind.GNOLL);
+				return;
+			}
 			final Quest q = folk().quest;
 			final Log log = Towns.log(hero);
 			if (q == null || (log.done & (1 << q.id)) != 0) {
