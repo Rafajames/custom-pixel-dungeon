@@ -668,7 +668,7 @@ public class AutoTest {
 			for (int i = 0; i < Cheats.KEYS.length; i++) Cheats.set(i, i == 0 || i == 1);
 			if (index < 0) {
 				SPDSettings.intro(false);
-				GamesInProgress.selectedClass = Explorador.ON ? Explorador.heroClass() : SpecialShow.ON ? SpecialShow.heroClass() : ExclusiveShow.ON ? ExclusiveShow.heroClass() : CrownShow.ON ? CrownShow.heroClass() : ArmsShow.ON ? HeroClass.DUELIST : StaffShow.ON || HeroShow.ON ? HeroClass.MAGE : SniperShow.ON ? HeroClass.HUNTRESS : SpikeShow.ON || MetaShow.ON || WindShow.ON || GrassShow.ON ? HeroClass.DRUID : CopyShow.ON || CopyGearCheck.ON || KnightShow.ON ? HeroClass.SUMMONER : FistShow.ON || DanoShow.ON || MasterShow.ON ? HeroClass.FIGHTER : DruidShow.ON || GroveShow.ON ? HeroClass.DRUID : HeroClass.ARCHER;
+				GamesInProgress.selectedClass = Explorador.ON ? Explorador.heroClass() : SpecialShow.ON ? SpecialShow.heroClass() : ExclusiveShow.ON ? ExclusiveShow.heroClass() : CrownShow.ON ? CrownShow.heroClass() : ArmsShow.ON ? HeroClass.DUELIST : TierPowerShow.ON ? TierPowerShow.heroClass() : StaffShow.ON || HeroShow.ON ? HeroClass.MAGE : SniperShow.ON ? HeroClass.HUNTRESS : SpikeShow.ON || MetaShow.ON || WindShow.ON || GrassShow.ON ? HeroClass.DRUID : CopyShow.ON || CopyGearCheck.ON || KnightShow.ON ? HeroClass.SUMMONER : FistShow.ON || DanoShow.ON || MasterShow.ON ? HeroClass.FIGHTER : DruidShow.ON || GroveShow.ON ? HeroClass.DRUID : HeroClass.ARCHER;
 				GamesInProgress.curSlot = 1;
 				Dungeon.hero = null;
 				Dungeon.daily = Dungeon.dailyReplay = false;
@@ -775,6 +775,7 @@ public class AutoTest {
 				else if (ExclusiveShow.ON) ExclusiveShow.frame(DIR);
 				else if (CrownShow.ON) CrownShow.frame(DIR);
 				else if (ArmsShow.ON) ArmsShow.frame(DIR);
+				else if (TierPowerShow.ON) TierPowerShow.frame(DIR);
 				else if (SnareShow.ON) SnareShow.frame(DIR);
 				else if (GrassShow.ON) GrassShow.frame(DIR);
 				else if (HeroShow.ON) HeroShow.frame(DIR);

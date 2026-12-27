@@ -1622,4 +1622,9 @@ enum class GeneralAsset(override val path: String) : Asset {
     TALENT_ICON_JAMES_WR_LAST_STAND("interfaces/talent_icons/james_wr_last_stand.png"),
     JAMES_ICE_BLOCK("effects/james_ice_block.png"),
     JAMES_ICE_CRACK("effects/james_ice_crack.png"),
+    JAMES_POWER_58("sprites/items/james_power_58.png"),
+    JAMES_POWER_59("sprites/items/james_power_59.png"),
+    JAMES_POWER_60("sprites/items/james_power_60.png"),
+    JAMES_POWER_61("sprites/items/james_power_61.png"),
+    JAMES_SPECTRAL_BLADE("effects/james_spectral_blade.png"),
 }

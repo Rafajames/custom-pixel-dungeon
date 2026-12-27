@@ -6,6 +6,14 @@
 - **Cortar:** lâmina trovejante e lâmina de Aldric. **Estocada:** katana de gelo. **Golpe pesado:** martelo sísmico e porrete.
 - **Ceifar:** foice vampírica e foice pequena. **Furtivo:** adaga de caça. **Combinação de ataques:** luvas de combate.
 
+## Quatro poderes novos: Espectral e Invocador
+
+- **Espectral, Névoa Gélida** (nível 31): névoa em volta de você por 8 turnos; os inimigos dentro ficam lentos e, com 3 turnos nela, congelam.
+- **Espectral, Queda Espectral** (nível 41): uma katana enorme cai num inimigo e corta quem está ao lado; congelado leva 50% a mais.
+- **Invocador, Corrente do Pacto** (nível 13): o aliado mais perto puxa um inimigo de longe e o segura por 4 turnos. Chefes são presos, mas não puxados.
+- **Invocador, Ataque Conjunto** (nível 31): os aliados à vista surgem ao lado de um inimigo e batem na hora, sem errar.
+- O Necromante, que já tem nove poderes, não recebe os dois do Invocador.
+
 ## Versão 1.1: coroa, talentos e nomes de inimigos
 
 - As habilidades da coroa do Lutador, do Besteiro, do Espectral e do Invocador agora batem com a sua arma: arma melhor, coroa mais forte.
