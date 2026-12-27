@@ -7,7 +7,7 @@
   publicar.py reparar RELEASE                       repõe o arquivo se uma troca parou no meio
   publicar.py --teste                               ensaia todas as falhas de envio numa cópia de mentira
 
-O release `latest`, os nomes dos arquivos e as notas "build=NÚMERO" são lidos pelo botão de atualizar do app.
+O release `latest`, os nomes dos arquivos e as notas "build=NÚMERO versao=1.0" são lidos pelo botão de atualizar do app.
 """
 import glob
 import hashlib
@@ -205,6 +205,20 @@ def trocar(rel, nome):
     sumir(rel, ANTERIOR + nome)
 
 
+def versao():
+    """o número que o jogador vê, escrito em james/Version.java"""
+    arquivo = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "core/src/main/java/com/qsr/customspd/james/Version.java")
+    with open(arquivo, encoding="utf-8") as f:
+        m = re.search(r'NAME = "(\d+\.\d+)"', f.read())
+    if not m:
+        raise Barrado("Version.java está sem o número da versão (ex.: 1.1)")
+    return m.group(1)
+
+
+def notas_de(build):
+    return "build=%d versao=%s" % (build, versao())
+
+
 def numero(notas):
     m = re.search(r"build=(\d+)", notas)
     return int(m.group(1)) if m else 0
@@ -235,7 +249,7 @@ def publicar(rel, apk, zip_, ler=ler_apk):
         trocar(rel, ZIP)
         trocar(rel, APK)
         # o número por último: o app só oferece a versão quando o arquivo já está lá
-        insistir(rel, lambda: rel.anotar("build=%d" % novo["build"]))
+        insistir(rel, lambda: rel.anotar(notas_de(novo["build"])))
         for nome, arquivo in ((APK, apk), (ZIP, zip_)):
             baixado = os.path.join(pasta, "confere-" + nome)
 
@@ -401,7 +415,7 @@ def teste():
         f.write(b"zip6")
     limpo = DeMentira()
     publicar(limpo, apk, zip_, ler)
-    if sorted(map(tuple, limpo.itens.values())) != [(ZIP, b"zip6"), (APK, b"apk6")] or limpo.texto != "build=6":
+    if sorted(map(tuple, limpo.itens.values())) != [(ZIP, b"zip6"), (APK, b"apk6")] or limpo.texto != notas_de(6):
         erros.append("publicação normal")
     # quebra cada chamada do caminho: 1 vez, 5 vezes seguidas, 6 vezes, e de vez até o fim da execução
     for por in (1, 5, 6, 10 ** 6):
@@ -421,14 +435,14 @@ def teste():
                     erros.append(onde + ": release sem arquivo")
                 if len(rel.itens) != 2:
                     erros.append(onde + ": sobrou arquivo")
-                if rel.texto == "build=6" and rel.tem(APK) != b"apk6":
+                if rel.texto == notas_de(6) and rel.tem(APK) != b"apk6":
                     erros.append(onde + ": número novo com APK antigo")
                 if por == 1 and not saiu:
                     erros.append(onde + ": uma falha só não devia barrar")
-                if saiu and (rel.tem(APK), rel.tem(ZIP), rel.texto) != (b"apk6", b"zip6", "build=6"):
+                if saiu and (rel.tem(APK), rel.tem(ZIP), rel.texto) != (b"apk6", b"zip6", notas_de(6)):
                     erros.append(onde + ": disse que publicou sem publicar")
                 publicar(rel, apk, zip_, ler)  # rodar de novo termina o serviço
-                if (rel.tem(APK), rel.tem(ZIP), rel.texto) != (b"apk6", b"zip6", "build=6"):
+                if (rel.tem(APK), rel.tem(ZIP), rel.texto) != (b"apk6", b"zip6", notas_de(6)):
                     erros.append(onde + ": rodar de novo não terminou")
     shutil.rmtree(pasta)
     return casos, erros

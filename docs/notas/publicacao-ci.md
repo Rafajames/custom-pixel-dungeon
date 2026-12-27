@@ -7,6 +7,9 @@
   do mesmo commit; depois confere pacote, assinatura e número. Quem decide é `tools/publicar.py`, no job `publicar`.
   O arquivo antigo só é apagado depois que o novo está no lugar.
 - **Avançar o `main` não quer dizer que a versão saiu.** `tools/ciclo.sh` espera e diz "PUBLICADO (build=N)" ou "NAO SAIU".
+- **Número que o James vê** (27/12): 1.0, 1.1, 1.2...; mudança comum sobe para 1.1, mudança grande vira 2.0. Está em
+  `james/Version.java`, e `tools/ciclo.sh ... publicar` recusa se ele não subiu. O `build=N` continua por dentro: é ele que o
+  Android e a atualização automática comparam, não pode voltar. Nas notas do release: `build=N versao=1.0`.
 - **Não saiu?** Abrir a execução do APK no `main`. Teste dos andares vermelho por azar: rodar de novo o
   `teste.yml` daquela execução e depois o job `publicar`. Defeito de verdade: consertar e enviar outro commit.
 - **Exceção:** Actions → APK → Run workflow, no `main`, com o `motivo` escrito. Pula só o teste dos andares, e o motivo fica
