@@ -412,7 +412,10 @@ public class Fists extends Item {
 		Fists f = of(hero);
 		if (f == null) return;
 		//como animal a barra só desce (James 25/12)
-		if (!MetaForm.active(hero)) f.energy = Math.min(100, f.energy + Math.round(12 * share(hero)));
+		if (!MetaForm.active(hero)) {
+			float gain = 12 * share(hero) * (hero.heroClass == HeroClass.SUMMONER ? ClassEdge.SUMMONER_HIT_ENERGY : 1f);
+			f.energy = Math.min(100, f.energy + Math.round(gain));
+		}
 		if (hero.heroClass == HeroClass.FIGHTER && hero.belongings.weapon() == null) Fx.burst(enemy.pos, hero.buff(Aura.class) != null ? 0xFFDD33 : 0x66CCFF, 6);
 		updateQuickslot();
 	}
@@ -587,7 +590,9 @@ public class Fists extends Item {
 	}
 	static int cost(int power){
 		if (MetaForm.formOfPower(power) >= 0) return 100; //a barra inteira, gasta aos poucos (MetaForm.drain)
-		return com.qsr.customspd.items.rings.RingOfSorcery.energy(Dungeon.hero, Besteiro.cost(Dungeon.hero, COSTS[power]));
+		int base = Besteiro.cost(Dungeon.hero, COSTS[power]);
+		if (power == 9 || power == 27) base = Math.round(base * ClassEdge.SUMMON_COST);
+		return com.qsr.customspd.items.rings.RingOfSorcery.energy(Dungeon.hero, base);
 	}
 	public static String title(int power){ return Tr.t(NAMES[power]); }
 
