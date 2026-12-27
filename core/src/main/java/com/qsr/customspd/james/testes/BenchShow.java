@@ -106,6 +106,64 @@ public class BenchShow {
 		check("appraised potion is identified", !Appraiser.firstAppraisal(potion) && potion.isIdentified());
 	}
 
+	/** armas e armaduras achadas: grau de nascença igual na mesma semente, escondido, sem render fragmentos */
+	private static void born() {
+		String level = Dungeon.levelName;
+		int[] low = new int[4], high = new int[4];
+		boolean same = true, gift = true, bench = true, hidden = true;
+		try {
+			for (String name : com.qsr.customspd.james.Floors.path()) {
+				Dungeon.levelName = name;
+				for (int n = 0; n < 40; n++) {
+					Item item = n % 2 == 0 ? com.qsr.customspd.items.Generator.randomWeapon(n % 5) : com.qsr.customspd.items.Generator.randomArmor(n % 5);
+					int grade = item.rarity;
+					(com.qsr.customspd.james.Scaling.floor() <= 10 ? low : high)[grade]++;
+					Rarity.born(item);
+					same &= item.rarity == grade;
+					gift &= item.giftRarity == grade;
+					hidden &= Rarity.shown(item) == 0;
+					int value = SalvageBench.value(item);
+					Rarity.plain(item);
+					bench &= SalvageBench.value(item) == value;
+				}
+			}
+		} finally {
+			Dungeon.levelName = level;
+		}
+		check("born grades, floors up to 10 " + java.util.Arrays.toString(low) + ", deeper " + java.util.Arrays.toString(high),
+				low[0] > 340 && low[1] > 0 && high[1] > 400 && high[2] > 120 && high[3] > 10);
+		check("born grade: same seed " + same + ", gift " + gift + ", hidden " + hidden + ", no extra fragments " + bench, same && gift && hidden && bench);
+		boolean wands = true;
+		int graded = 0;
+		for (int i = 0; i < 200; i++) {
+			Item wand = new WandOfFireblast().random();
+			if (wand.rarity > 0) graded++;
+			wand.level(0);
+			wands &= SalvageBench.value(wand) == SalvageBench.value(new WandOfFireblast());
+			if (wand.rarity == 0 && Forja.spent(wand) != 0) wands = false;
+			if (wand.rarity == 1) { //só o que for pago na Forja volta
+				wand.rarity = 2;
+				wands &= Forja.spent(wand) == 80;
+			}
+		}
+		check("found wands give no fragments for the grade (" + graded + " of 200 graded)", wands && graded > 40);
+		//a espada rara e a comum têm de parecer iguais até revelar
+		Longsword rare = add(new Longsword()), common = add(new Longsword());
+		rare.rarity = rare.giftRarity = 2;
+		boolean equal = true;
+		for (int i = 0; i < 2; i++) {
+			equal &= rare.title().equals(common.title()) && rare.info().equals(common.info()) && rare.value() == common.value()
+					&& SalvageBench.shown(rare).equals(SalvageBench.shown(common)) && (rare.emitter() == null) == (common.emitter() == null)
+					&& Forja.blocked(Dungeon.hero, rare).equals(Forja.blocked(Dungeon.hero, common));
+			Appraiser.firstAppraisal(rare);
+			Appraiser.firstAppraisal(common);
+			common.hint = 1;
+		}
+		check("found rare sword looks like a common one", equal);
+		rare.identify();
+		check("identified sword shows the grade and costs the next one", Rarity.shown(rare) == 2 && Forja.cost(rare) == 60);
+	}
+
 	private static Mob appraiser() {
 		for (Mob m : Dungeon.level.mobs) if (m instanceof Appraiser) return m;
 		return null;
@@ -117,6 +175,7 @@ public class BenchShow {
 			if (step == 0) {
 				step = 1;
 				rules();
+				born();
 				WndRegion.go("Town");
 				return;
 			}

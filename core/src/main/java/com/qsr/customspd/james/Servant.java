@@ -34,7 +34,7 @@ public class Servant extends DirectableAlly {
 
 	protected void grow(int power, int baseHp) {
 		this.power = power;
-		HP = HT = baseHp + 5 * power;
+		HP = HT = Math.max(1, Math.round((baseHp + 5 * power) * ClassEdge.SERVANT_HP));
 		defenseSkill = 5 + power;
 	}
 

@@ -52,3 +52,4 @@
 - Sino dos Pactos (James, 23/12): o gnoll **fica** como invocação básica (vale mais que o plano de 18/12). Desenho sombrio
   no `main` desde 23/12: chifres no Invocador e no Doppelgänger, crânio no Necromante (`tools/make_dark_bell.py`).
 - Os Espinhos de Lava da Druida ficaram com o número 54: os números 52 e 53 são daqui.
+- **Ajuste de 26/12 (sem publicar):** esqueleto, Cavaleiro e companheiro do Sino com metade da vida, Invocar Aliado e Erguer Mortos 1,5 vez mais caros, metade da energia por golpe (`ClassEdge`). A cópia não mudou de vida. Do 28 ao 52: 0,07 antes, 0,15 a 0,22 depois; ainda o mais fácil.

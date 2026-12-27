@@ -144,6 +144,7 @@ public class Explorador {
 
 	/** troca a partida pela do herói guardado, com os mapas da JAMES_SEMENTE */
 	private static void loadHero() throws Exception {
+		if (new java.io.File(HERO_FILE).isDirectory()) { loadGame(); return; }
 		String slot = com.qsr.customspd.GamesInProgress.gameFile(com.qsr.customspd.GamesInProgress.curSlot);
 		com.badlogic.gdx.files.FileHandle to = com.watabou.utils.FileUtils.getFileHandle(slot);
 		to.writeBytes(java.nio.file.Files.readAllBytes(new java.io.File(HERO_FILE).toPath()), false);
@@ -152,6 +153,33 @@ public class Explorador {
 		b.put("seed", 1000L * (seed == null || seed.isEmpty() ? 1 : Long.parseLong(seed)) + Dungeon.hero.heroClass.ordinal());
 		com.watabou.utils.FileUtils.bundleToFile(slot, b);
 		event("começa com o herói guardado " + new java.io.File(HERO_FILE).getName());
+		InterlevelScene.mode = InterlevelScene.Mode.CONTINUE;
+		Game.switchScene(InterlevelScene.class);
+	}
+
+	/** JAMES_HEROI=pasta: continua uma partida inteira (de outra versão, por exemplo) e confere se todos os andares visitados abrem */
+	private static void loadGame() throws Exception {
+		int slot = com.qsr.customspd.GamesInProgress.curSlot;
+		com.badlogic.gdx.files.FileHandle to = com.watabou.utils.FileUtils.getFileHandle(com.qsr.customspd.GamesInProgress.gameFolder(slot));
+		to.deleteDirectory();
+		to.mkdirs();
+		for (com.badlogic.gdx.files.FileHandle f : new com.badlogic.gdx.files.FileHandle(HERO_FILE).list()) f.copyTo(to.child(f.name()));
+		Dungeon.loadGame(slot);
+		StringBuilder bag = new StringBuilder();
+		for (com.qsr.customspd.items.Item i : Dungeon.hero.belongings) bag.append(i.title()).append(" x").append(i.quantity()).append(", ");
+		event("bolsa da partida: " + bag);
+		int fine = 0;
+		for (String level : Dungeon.visited) {
+			String file = com.qsr.customspd.GamesInProgress.levelFile(slot, level);
+			if (!com.watabou.utils.FileUtils.fileExists(file)) continue;
+			Dungeon.levelName = level;
+			try {
+				if (Dungeon.loadLevel(slot) != null) fine++;
+			} catch (Exception e) {
+				event("ERRO: não abriu o andar " + level + ": " + e);
+			}
+		}
+		event("continua uma partida guardada; andares que abriram: " + fine);
 		InterlevelScene.mode = InterlevelScene.Mode.CONTINUE;
 		Game.switchScene(InterlevelScene.class);
 	}

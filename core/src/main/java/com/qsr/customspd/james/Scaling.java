@@ -42,22 +42,28 @@ public class Scaling {
 	 */
 	private static final float[][] EASE = {
 		{10, 1.0f, 1.0f},
-		{13, 1.2f, 1.9f},
-		{26, 1.35f, 2.7f},
+		{13, 1.4f, 2.2f},
+		{26, 1.65f, 3.0f},
 		{27, 1.2f, 1.8f},
-		{30, 1.15f, 1.45f},
-		{52, 1.2f, 1.6f},
+		{30, 1.25f, 1.85f},
+		{51, 1.35f, 2.2f},
+		{53, 1.17f, 1.55f},
 		{54, 1.15f, 1.5f},
 		{60, 1.2f, 1.6f},
 		{78, 1.25f, 1.85f},
-		{79, 0.97f, 0.95f},
-		{81, 0.9f, 0.8f},
-		{90, 0.9f, 0.8f},
-		{96, 0.98f, 0.95f},
+		{79, 1.2f, 0.95f},
+		{80, 1.3f, 0.87f},
+		{84, 1.3f, 0.8f},
+		{87, 0.9f, 0.8f},
+		{90, 1.1f, 0.8f},
+		{96, 1.15f, 0.95f},
+		{101, 1.15f, 0.95f},
+		{103, 1.0f, 0.95f},
 		{105, 0.98f, 0.95f},
-		{106, 0.68f, 0.5f},
-		{113, 0.68f, 0.5f},
-		{118, 0.82f, 0.66f},
+		{106, 0.95f, 0.58f},
+		{118, 0.95f, 0.72f},
+		{125, 0.92f, 0.7f},
+		{128, 0.855f, 0.7f},
 		{137, 0.88f, 0.73f},
 	};
 
@@ -91,14 +97,19 @@ public class Scaling {
 	/** ajuste fino do andar atual: o que = 1 vida, 2 dano */
 	private static float ease(int what) {
 		float e = table(what);
-		return e <= 1f ? e : 1f + (e - 1f) * bossPart();
+		if (e <= 1f) return e;
+		String name = Dungeon.levelName;
+		if ("lich".equals(Bosses.themeKind(name))) return LICH;
+		boolean boss = Bosses.arenaFloor(name) || Floors.number(name) > 0 && !Floors.common(name);
+		return boss ? 1f + (e - 1f) * bossPart(floor()) : e;
 	}
 
-	/** o que passa de 1 vale pela metade no andar de chefe e de mini chefe; no do Lich, que já é o mais mortal do trecho, não vale */
-	private static float bossPart() {
-		String name = Dungeon.levelName;
-		if ("lich".equals(Bosses.themeKind(name))) return 0f;
-		return Bosses.arenaFloor(name) || Floors.number(name) > 0 && !Floors.common(name) ? 0.5f : 1f;
+	/** o Lich é o mini chefe mais mortal do trecho dele: fica um pouco abaixo da força normal */
+	private static final float LICH = 0.9f;
+
+	/** quanto do que passa de 1 vale no andar de chefe e de mini chefe: metade; do 28 ao 52, onde eles já eram a parte difícil, um quarto */
+	private static float bossPart(int n) {
+		return n >= 28 && n <= 52 ? 0.25f : 0.5f;
 	}
 
 	private static float table(int what) {
@@ -110,6 +121,19 @@ public class Scaling {
 		}
 		return EASE[EASE.length - 1][what];
 	}
+
+	/** do 79 ao 104 os andares comuns têm mais inimigos, em vez de golpes mais fortes; os puxados e os de chefe já são os mais duros */
+	private static final int CROWD_FROM = 79, CROWD_TO = 104;
+	private static final float CROWD = 1.2f;
+
+	/** quanto a quantidade de inimigos do andar atual cresce */
+	public static float mobs() {
+		if (HardFloors.here()) return HardFloors.mobs();
+		String name = Dungeon.levelName;
+		int n = Floors.number(name);
+		return n >= CROWD_FROM && n <= CROWD_TO && Floors.common(name) && !Bosses.arenaFloor(name) ? CROWD : 1f;
+	}
+
 	public static float easeHp()     { return ease(1) * HardFloors.hp(); }
 	public static float easeDamage() { return ease(2) * HardFloors.damage(); }
 
@@ -146,9 +170,9 @@ public class Scaling {
 	/** vida, dano e acerto/esquiva de um inimigo agora (andar e modo de dificuldade) */
 	public static float hp(Char ch)    { return enemy(ch) ? growth(HP) * easeHp() * Cheats.challengeFactor() : 1f; }
 	public static float damage(Char ch){ return enemy(ch) ? growth(DMG) * easeDamage(ch) * Cheats.challengeFactor() : 1f; }
-	/** a estátua animada bate com uma arma de verdade, já forte: fica com o alívio da tabela, mas não com o aumento (matava de um golpe no 23) */
+	/** a estátua animada bate com uma arma de verdade, já forte, e o golpe da abelha sai da vida dela, que já cresceu: ficam com o alívio da tabela, mas não com o aumento */
 	private static float easeDamage(Char ch) {
-		return ch instanceof com.qsr.customspd.actors.mobs.Statue ? Math.min(1f, easeDamage()) : easeDamage();
+		return ch instanceof com.qsr.customspd.actors.mobs.Statue || ch instanceof com.qsr.customspd.actors.mobs.Bee ? Math.min(1f, easeDamage()) : easeDamage();
 	}
 	public static float skill(Char ch) { return enemy(ch) ? growth(SKILL) : 1f; }
 	/** magia e explosão: não cresce por andar (ela já ignora a armadura do herói), mas acompanha o Difícil e o Pesadelo */

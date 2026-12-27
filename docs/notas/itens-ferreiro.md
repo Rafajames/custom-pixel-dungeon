@@ -39,4 +39,7 @@
 - Armas de arremesso em conjuntos (SPD 3.2), depois cristal no estilo 4.0.
 - Mais testes da Forja (custos por grupo).
 - **Avaliador (26/12, sem publicar):** `Appraiser`, na vila, ao lado da loja de madeira (`Villager.ensure`). 1ª avaliação 50 de ouro (tipo e nível), 2ª 150 (grau). Alarme falso em 1 de 4 itens comuns, com brinde.
-  Tudo o que mostra grau pergunta a `Rarity.known`: ficha, brilho, cargas da varinha, Forja e Bancada. Hoje só varinha achada no chão nasce com grau; arma e armadura comuns nascem sempre Comum, então nelas a 2ª avaliação só dá brinde.
+  Tudo o que mostra grau pergunta a `Rarity.known`: ficha, brilho, cargas da varinha, Forja e Bancada.
+- **Arma e armadura achadas nascem com grau (26/12, sem publicar):** `Rarity.born`, chamado no `random()` de `Weapon` e `Armor`. Chance de Raro, Épico, Lendário: andar 1: 4%, 0, 0; andar 10: 5%, 0,6%, 0,1%; andar 50: 9,5%, 3%, 0,5%; do 100 em diante: 15%, 6%, 1% (varinha: 25%, 11%, 4% em todo andar).
+  O grau nasce escondido e conta como presente (`giftRarity`): não rende fragmentos na Bancada (a varinha segue a mesma regra, inclusive o grau que ela herda do cajado); subir dali em diante custa o preço normal. O sorteio vem da semente, do andar e do item, com gerador à parte, para não mudar os mapas. Loja, mercador, avaliador e Fantasma dão sempre Comum (`Rarity.plain`). A transmutação mantém o grau da arma.
+  Medido (robô do d1f1a88, 33 partidas com e 33 sem, mesmos mapas, 1 ao 55): 1,16 contra 1,15 mortes por andar (erro 0,13). Do 56 em diante não foi medido.

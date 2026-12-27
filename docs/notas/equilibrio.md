@@ -304,8 +304,9 @@
 - Vindo a pé do 48 (33 partidas, sem alívio): 48 a 53 perto de 0,7; 54 a 57 perto de 2,1; 60 em 0,7. O salto está no 54, onde as cavernas
   começam de verdade (o 53 é 0,5). Com a entrada suave o 54 ao 57 deu 2,4 em outros mapas: o efeito não aparece no meio da sorte.
 - Destoam: Duelista 3,3; Invocador 0,3; Lutador 0,9; Espectral 0,9. Os outros, de 1,6 a 2,5.
-- **Trava rara, sem causa achada**: o jogo parou 2 vezes na mesma partida do Besteiro (61 contra o Gnoll Bruto, 68 contra o Capataz), com o turno
-  do herói sem terminar. Não voltou em 24 partidas dele. O robô agora anota o que ficou no ar (`flying()`), para a próxima vez.
+- **Trava rara do Besteiro, consertada (26/12)**: o tiro especial empurrava um inimigo que tinha morrido ou sumido no mesmo tiro (`ArcaneBow.afterShot`
+  chama `Fists.push`), e o `effects/Pushing` esperava para sempre a animação de quem já não tinha figura. Agora ele passa a vez. Vale para os 24 lugares que
+  empurram. Com a maldição "prodigiosa" forçada na besta, 8 partidas do 53 ao 90 pararam 45 vezes antes e nenhuma depois.
 
 ## 79 ao 105 de novo, com o robô corrigido (26/12, branch claude/project-thread-4u8iwn, esperando o ok do James para publicar)
 - O alívio escolhido com o robô antigo ficou forte demais: 1,7 morte por andar (44 partidas), contra a meta sugerida de 4.
@@ -400,6 +401,7 @@
 - Do 1 ao 27 nesta versão: 2 a 10 com 0,8; 11 a 26 com 0,65; puxados com 1,0 e os outros com 0,5.
 
 ## Andares 28 a 52 vindo do primeiro andar, e o herói guardado (26/12, junção 0f5f172, só medição)
+- **Números vencidos**: o robô parava de descansar e pulava andares. Vale a medida com o robô consertado, no fim deste arquivo. A conclusão sobre o herói guardado continua.
 - Seis personagens aqui (24 partidas, sementes 23 a 26) e cinco na conversa do 28 ao 52 (40 partidas, sementes 23 a 30, nota na branch ycsm8i). Nenhuma travou.
 - **As 11 classes, com o mesmo peso: 1,1 morte por andar** (meta sugerida: 2). Puxados 1,6, chefes e mini chefes 1,2, outros 0,9.
 - **O mesmo trecho medido de três jeitos**, com os seis personagens (erro entre parênteses):
@@ -417,6 +419,7 @@
   Se a dificuldade antes do 28 mudar muito, é preciso guardar heróis novos.
 - Sorte entre mapas é grande: a Caçadora deu 1,1 numa rodada e 2,7 na outra. Não comparar personagens com menos de 8 partidas de cada.
 
+<<<<<<< HEAD
 ## Andares 53 a 105 com o herói guardado (26/12, junção 0f5f172, robô com defeito: vale a medição seguinte)
 - Guerreiro, Mago, Ladino, Duelista e Clérigo, 40 partidas (sementes 51 a 58, 4 heróis guardados de cada, 2 mapas por herói). Nenhuma travou. Os
   outros personagens estão na nota da branch 4u8iwn. Mortes por andar, erro entre parênteses:
@@ -449,3 +452,81 @@
   Mais dano ali passa do limite; se um dia precisar, subir a vida.
 - Os mais leves do segundo trecho são o 80 e o 82 ao 84 (perto de 1,5); os mais duros, o 87, o 103 e o Rei dos Anões no 105 (4 a 4,5).
 - Limite: em 11% dos andares o robô ainda fica parado, ou não acha o caminho, e pula para o próximo.
+=======
+## 53 ao 105 com heróis de partidas de verdade e o robô consertado (26/12, junção 0f5f172 e robô d1f1a88, só medição)
+- **Erros do robô, consertados**: o contador de descansos e o de saída bloqueada só zeravam ao abrir porta trancada (depois de 150 descansos ele não recuperava
+  mais a vida; depois de 40 saídas bloqueadas pulava os andares seguintes sem jogar); Besteiro e Caçadora punham as melhorias na arma de reserva; uma arma
+  amaldiçoada prendia o herói até o fim (uma melhoria solta). Medidas de Besteiro e Caçadora anteriores não valem.
+- 48 partidas, 8 de cada personagem. Druida, Lutador, Espectral e Invocador começam do herói guardado no 53; Besteiro e Caçadora jogam desde o 1º andar.
+
+| Mortes por andar (puxados / outros) | 53 ao 78 | 79 ao 105 |
+| --- | --- | --- |
+| Besteiro | 5,0 (7,8 / 4,4) | 6,0 (8,7 / 5,5) |
+| Caçadora | 3,2 (5,2 / 2,7) | 3,7 (5,6 / 3,3) |
+| Druida | 3,8 (5,1 / 3,5) | 1,6 (3,0 / 1,3) |
+| Lutador | 1,8 (2,3 / 1,7) | 1,0 (1,4 / 0,9) |
+| Espectral | 1,6 (2,6 / 1,4) | 1,1 (2,1 / 0,9) |
+| Invocador | 1,1 (1,7 / 1,0) | 0,4 (0,9 / 0,3) |
+
+- Os 3,6 do 79 ao 105 (herói montado) exageravam: sem o Besteiro e a Caçadora dá 1,0, abaixo da meta sugerida de 4.
+- Falta saber se o Besteiro é fraco ou se o robô joga mal com ele. Uma das 8 partidas da Caçadora deu 11,6 do 79 ao 105 porque ela ficou sem arma.
+
+## 106 ao 125 mais difícil (27/12, 74nl7o, sem publicar)
+- Com heróis de verdade (`herois_juncao/`) e o robô consertado, 18 partidas de antes e 18 de depois, nove personagens, sementes 71 e 72 (sem Besteiro e Caçadora, que já dão mais de 6): andares comuns do 106 ao 135 de 2,8 para 3,7 mortes; 106 ao 115 de 1,5 para 3,7; 116 ao 125 de 2,4 para 3,2; puxados de 6,0 para 5,8; Yog de 8,4 para 7,7.
+- `EASE`: 106 em 0,95 de vida e 0,58 de dano; 118 em 0,95 e 0,72; 125 em 0,92 e 0,70; do 128 em diante, igual. Quase tudo em vida. Nos puxados do 106 em diante, a força a mais cai pela metade (`HardFloors.LATE`). Nenhum andar comum bate mais forte do que um puxado de antes.
+- Uma opção mais forte (1,05 e 0,63 no 106) deu 5,0 nos comuns e 6,8 nos puxados: descartada.
+- **Trava do 121 (Olho do Vazio):** `sprite.attack` sem retorno próprio dá um golpe comum fora da vez. Se ele mata um aliado que está atacando, o turno do aliado nunca acaba. Em gesto de chefe, passar sempre um `Callback`.
+
+## Do 1 ao 52 com o robô consertado e o jogo completo (26/12, junção 8d37440 + robô d1f1a88, só medição)
+- As onze classes, 88 partidas desde o 1º andar (sementes 61 a 68, metade em cada conversa), nenhuma travou. Mortes por andar, com o mesmo peso por classe (erro entre parênteses):
+
+| Andares | Total | Puxados | Chefes e mini chefes | Outros | Total com o robô antigo |
+| --- | --- | --- | --- | --- | --- |
+| 2 a 10 | 0,7 (0,1) | 0,5 | 0,0 | 0,8 | 0,7 |
+| 11 a 27 | 0,6 (0,1) | 0,9 | 0,2 | 0,6 | 0,6 |
+| 28 a 52 | 1,4 (0,1) | 1,8 | 2,2 | 1,0 | 1,1 |
+
+- **Picos**: mini chefes do 37 (4,1), 42 (2,8) e 47 (2,8), e o puxado do 30 (2,4). Os andares comuns do 28 ao 52 ficam em 1,0: é aí que falta dificuldade.
+- Do 28 ao 52 por classe: Besteiro 2,9, Caçadora 2,9, Druida 2,3, Clérigo 1,9, Ladino 1,4, Mago 0,8, Duelista 0,8, Guerreiro 0,7, Lutador 0,6, Espectral 0,6, Invocador 0,2.
+- **O herói chega quase igual ao antigo**: nível 17 no 28 e 27 no 52, mesma vida e armadura, meia melhoria a mais na arma. A diferença é o ouro, 7.800 contra 3.200 no 28, que o robô não gasta. A Caçadora agora chega com o arco melhorado.
+- O robô ainda pula 7% dos andares do 28 ao 52, quase sempre por ficar parado no mapa. Sem eles a média vai de 1,4 para 1,5.
+- No 27 ele também aparece como parado, mas quase sempre depois de vencer o chefe (a saída certa ali é o portal da vila).
+- Heróis novos do 28 e do 53 (88 de cada): `/mnt/project-files/jogador/herois_novos/`. A pasta `herois` antiga não vale mais.
+- Uma estátua animada do 2º andar tirou 85% da vida da Caçadora num golpe; do 11 ao 52 o pior golpe foi 60% (só nas seis classes desta conversa).
+
+## 11 ao 52 mais difícil, sem aumentar os mini chefes (26/12, sem publicar)
+- Pedido: o jogo não pode ficar fácil. Metas sugeridas: perto de 1 morte por andar do 11 ao 27 e de 2 do 28 ao 52. O 2 ao 10 ficou como estava.
+- **Tabela nova** (`Scaling.EASE`, vida e dano): 13 com 1,4 e 2,2; 26 com 1,65 e 3,0; 30 com 1,25 e 1,85; 51 com 1,35 e 2,2; 53 com 1,17 e 1,55 (como já era, para o trecho seguinte não mudar).
+- **Mini chefes**: em todo o jogo só vale metade do que a tabela aumenta nos andares de chefe e mini chefe; do 28 ao 52 agora vale um quarto. O Lich (37) fica com 90% da força normal.
+- **Abelha**: o golpe dela sai da própria vida, que já cresce, e contava o aumento duas vezes (94% da vida num golpe). Agora não recebe o aumento de dano, como a estátua.
+- **Conferido em sementes novas** (75 a 78, onze classes, 44 partidas em cada trecho, nenhuma travou), mortes por andar, erro entre parênteses:
+
+| Andares | Antes | Agora | Puxados | Chefes e mini chefes | Outros |
+| --- | --- | --- | --- | --- | --- |
+| 11 a 27 (desde o 1º andar) | 0,6 (0,1) | 0,8 (0,1) | 1,5 | 0,3 | 0,8 |
+| 28 a 52 (herói guardado) | 1,4 (0,1) | 2,0 (0,2) | 3,1 | 1,9 | 1,7 |
+
+- Pior golpe direto: 71% da vida do 11 ao 27 e 78% do 28 ao 52, quase sempre piranha ou Mímico Dourado. Nenhum tira a vida inteira.
+- Uma opção mais forte (51 com 1,45 e 2,5) dava 2,3 e golpes de até 95%: descartada. Do 11 ao 27, subir só o dano (3,3) dava o mesmo 0,8, com golpes de 83%; por isso a vida subiu mais que o dano.
+- **Quem sofre mais** do 28 ao 52: Caçadora 5,3, Druida 4,1, Besteiro 3,1, Clérigo 2,5. Quem sofre menos: Invocador 0,5, Espectral 0,7, Guerreiro 0,9. São só 4 partidas de cada.
+- O robô não gasta o ouro nem compra itens de reviver: quem compra joga mais fácil do que isto.
+
+## 79 ao 105 um pouco mais difícil, com mais vida e mais inimigos (27/12, sem publicar)
+- No jogo completo com o robô consertado o trecho dava 2,7 mortes por andar (medida das outras conversas), abaixo da meta sugerida de 4. Alvo: de 3 a 3,5.
+- **O que mudou**: `Scaling.mobs()` põe 20% mais inimigos nos andares comuns do 79 ao 104 (os puxados já têm 25%; os de chefe não mudam). Na `EASE`, só a vida
+  subiu: 80 a 84 em 1,3; 87 em 0,9 (já era dos mais duros); 90 em 1,1; 96 a 101 em 1,15; 103 em 1. O dano ficou como estava.
+- **Medido** com heróis do jogo completo (`herois_novos`), onze classes, 44 partidas por linha, nenhuma travou:
+
+| Opção | Sementes | Total | Puxados | Outros |
+| --- | --- | --- | --- | --- |
+| Como estava | 71 a 74 | 2,5 | 4,2 | 2,1 |
+| +20% de inimigos, 80 a 84 com 1,1 de vida | 71 a 74 | 2,9 | 4,2 | 2,6 |
+| +40% de inimigos, mesma vida | 71 a 74 | 3,3 | 4,4 | 3,0 |
+| **Escolhida** | 71 a 74 | 3,2 | 4,9 | 2,8 |
+| **Escolhida** | 81 a 84 | 3,2 | 4,4 | 2,9 |
+| **Escolhida, já com o Invocador novo** | 91 a 94 | 3,5 | 4,9 | 3,2 |
+
+- A de +40% foi descartada: os andares comuns ficavam com mais gente que os puxados, e o aviso do puxado diz o contrário.
+- Golpe direto de inimigo: nenhum tirou metade da vida nas 88 partidas das sementes 71 a 74 e 81 a 84. Só cair no abismo tirou mais, até 65%, e isso não mudou.
+- **Quem sofre mais** (sementes 91 a 94): Druida 7,5, Besteiro 5,5, Mago 4,8, Caçadora 4,4. Quem sofre menos: Invocador e Espectral 1,6, Lutador 1,6, Guerreiro 1,8.
+>>>>>>> 199b207

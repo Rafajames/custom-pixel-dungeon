@@ -15,6 +15,12 @@ public class ClassEdge {
 	public static final float FIGHTER_POWER = 0.5f;
 	/** golpe e varinha do Invocador: quem luta por ele são os aliados (James, 24/12) */
 	public static final float SUMMONER_BLOW = 0.75f;
+	/** Invocador: cada golpe devolve metade da energia dos poderes (James, 26/12: invocações demais) */
+	public static final float SUMMONER_HIT_ENERGY = 0.5f;
+	/** aliados invocados (esqueleto, Cavaleiro, companheiro do Sino): metade da vida de antes */
+	public static final float SERVANT_HP = 0.5f;
+	/** Invocar Aliado e Erguer Mortos custam 1,5 vez mais */
+	public static final float SUMMON_COST = 1.5f;
 	/** Cavaleiro de Osso: 30% do que batia */
 	public static final float KNIGHT = 0.3f;
 

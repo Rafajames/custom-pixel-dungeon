@@ -45,8 +45,12 @@ public class HardFloors {
 		return Math.min(1f, 0.5f + 0.5f * (Floors.number(Dungeon.levelName) - FROM) / (FULL - FROM));
 	}
 
-	public static float hp()     { return 1f + HP * part(); }
-	public static float damage() { return 1f + DMG * part(); }
+	/** do 106 em diante todo andar já pede mais: o puxado soma metade da força, e o número de inimigos igual */
+	private static final int LATE = 106;
+	private static float late() { return part() * (Floors.number(Dungeon.levelName) >= LATE ? 0.5f : 1f); }
+
+	public static float hp()     { return 1f + HP * late(); }
+	public static float damage() { return 1f + DMG * late(); }
 	public static float mobs()   { return 1f + MOBS * part(); }
 
 	public static String warning() {

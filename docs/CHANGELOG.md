@@ -1,5 +1,12 @@
 # Changelog
 
+## Armas e armaduras raras pelo caminho
+
+- Armas e armaduras achadas nos andares às vezes já nascem raras, épicas ou, bem de vez em quando, lendárias. A chance é pequena no começo e cresce até o andar 100.
+- O grau vem escondido, como nas varinhas: aparece com o uso, com um Pergaminho de Identificação ou com o avaliador.
+- Esse grau de nascença não rende fragmentos a mais na Bancada. **Isso muda também as varinhas:** até agora, uma varinha achada já rara ou acima rendia fragmentos pelo grau. Agora só volta metade do que você pagou na Forja.
+- O Pergaminho de Transmutação agora mantém o grau da arma.
+
 ## Alquimista na vila
 
 - Uma alquimista nova mora na vila, com três missões na fila: levar 3 frutas, levar 3 poções diferentes e pagar 800 de ouro por uma receita rara. Ela paga com bebidas, páginas do guia de alquimia e poções exóticas.
@@ -25,6 +32,12 @@
 - Do andar 11 ao 78 os inimigos têm mais vida e batem mais forte, e isso cresce aos poucos.
 - Entre um chefe e outro agora há um andar puxado, com inimigos mais fortes e em maior número. O jogo avisa quando você entra nele. O primeiro é o 10.
 
+## Invocador
+
+- Esqueletos, Cavaleiro de Osso e companheiro do Sino têm metade da vida.
+- Invocar Aliado custa 60 de energia (era 40) e Erguer Mortos, 1,5 vez mais. A ficha já mostra o custo novo.
+- Cada golpe do Invocador devolve metade da energia de antes.
+
 ## Ankhs, ouro e missões
 
 - Mais ouro no jogo todo, principalmente no início: até o andar 10 cada monte vale o triplo, e o dobro do 27 ao 52 e do 106 em diante. No meio, onde já sobrava, sobe pouco.
@@ -42,14 +55,20 @@
 
 ## Final do jogo sem muro
 
-- Os inimigos ficaram mais leves do andar 79 até o final, onde o jogo virava um muro.
+- Os inimigos batem mais leve do andar 79 até o final, onde o jogo virava um muro.
+- Em troca, do 79 ao 104 eles vêm em maior número e quase sempre têm mais vida.
 - A luta com o Yog volta a ter as fases do jogo original: a fase final, a mais furiosa, só começa quando ele está quase caindo.
 - A Besta Tóxica e o Caranguejo Couraçado só aparecem do 3º andar da masmorra em diante.
 - Rei dos Anões: as etapas da luta acompanham a vida dele. Antes, no andar 105, a segunda leva de súditos não vinha e a luta nunca acabava.
 - Duelista: cada nível dá +3% de dano no golpe comum. A habilidade da arma continua igual.
 - O golpe giratório do mangual e a luta com o Rei dos Anões não fecham mais o jogo em casos raros.
+- Olho do Vazio: o jogo não para mais quando o raio dele termina enquanto um aliado seu ataca. O raio também não dá mais um golpe extra, fora da vez dele.
 - A sala do Tengu não fecha mais o jogo quando as armadilhas se apagam.
 - Golpe em quadro lento não conta mais duas vezes, o que podia fechar o jogo com a habilidade da Duelista.
+
+## Besteiro: o jogo não para mais no meio do turno
+
+- O jogo podia congelar quando o tiro especial do Besteiro empurrava um inimigo que morria ou sumia naquele mesmo tiro. O conserto vale para todo empurrão do jogo.
 
 ## Voltar para um mini chefe
 

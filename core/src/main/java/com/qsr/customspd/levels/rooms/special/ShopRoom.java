@@ -191,6 +191,7 @@ public class ShopRoom extends SpecialRoom {
 		w.enchant(null);
 		w.cursed = false;
 		w.level(0);
+		com.qsr.customspd.james.Rarity.plain(w);
 		w.identify(false);
 		itemsToSpawn.add(w);
 		

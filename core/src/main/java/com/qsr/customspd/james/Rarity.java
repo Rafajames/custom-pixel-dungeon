@@ -41,6 +41,39 @@ public class Rarity {
 		return n < 60 ? 0 : n < 85 ? 1 : n < 96 ? 2 : 3;
 	}
 
+	/** chance, em mil, de arma ou armadura achada nascer com cada grau: cresce até o andar 100 (varinha: 250, 110, 40) */
+	static int gearChance(int grade, int floor) {
+		int f = Math.max(0, Math.min(100, floor));
+		return grade == 1 ? 40 + 110 * f / 100 : grade == 2 ? 60 * f / 100 : grade == 3 ? f / 10 : 0;
+	}
+
+	static int gearGrade(int roll, int floor) {
+		for (int g = MAX; g > 0; g--) {
+			roll -= gearChance(g, floor);
+			if (roll < 0) return g;
+		}
+		return 0;
+	}
+
+	/**
+	 * Grau de nascença da arma ou armadura achada (26/12), escondido como o da varinha. Conta como presente: não rende
+	 * fragmentos na Bancada. O sorteio sai do próprio item e do andar, com gerador à parte: assim o resto do mapa da
+	 * mesma semente continua igual.
+	 */
+	public static void born(Item item) {
+		int floor = Scaling.floor();
+		if (floor == 0 || !gradable(item) || magic(item)) return;
+		Random.pushGenerator(Dungeon.seedCurDepth() + 1000003L * item.getClass().getName().hashCode()
+				+ 31L * item.trueLevel() + (item.cursed ? 7 : 0));
+		item.rarity = item.giftRarity = gearGrade(Random.Int(1000), floor);
+		Random.popGenerator();
+	}
+
+	/** arma e armadura de loja são sempre comuns: o preço não conta o grau */
+	public static void plain(Item item) {
+		if (!magic(item)) item.rarity = item.giftRarity = 0;
+	}
+
 	/** varinhas, cajados, o arco espiritual, o estilingue da Druida e o livro de poderes */
 	public static boolean magic(Item item) {
 		return item instanceof Wand || item instanceof MagesStaff || item instanceof SpiritBow || item instanceof Fists

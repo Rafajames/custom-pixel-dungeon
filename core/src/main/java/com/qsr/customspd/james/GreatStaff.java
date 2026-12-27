@@ -33,7 +33,8 @@ public class GreatStaff extends MagesStaff {
 		sharpenWand();
 		if (wand != null) {
 			int curCharges = wand.curCharges;
-			wand.rarity = Math.max(wand.rarity, rarity);
+			//o grau que a varinha ganha do cajado foi pago no cajado: fora dele, não rende fragmentos
+			if (rarity > wand.rarity) wand.rarity = wand.giftRarity = rarity;
 			wand.level(level() + 1);
 			wand.maxCharges = Math.min(wand.maxCharges + 1, 10);
 			wand.curCharges = Math.min(curCharges + (levelled ? 1 : 0), wand.maxCharges);

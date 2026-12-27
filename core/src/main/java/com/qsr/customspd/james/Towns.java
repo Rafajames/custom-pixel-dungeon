@@ -396,7 +396,8 @@ public class Towns {
 			super.restoreFromBundle(b);
 			taken = b.getInt("taken");
 			done = b.getInt("done");
-			kills = b.getIntArray("kills");
+			//partida da versão publicada até 26/12 não tem a contagem: começa do zero, em vez de fechar o jogo ao abrir
+			if (b.contains("kills")) kills = b.getIntArray("kills");
 		}
 	}
 

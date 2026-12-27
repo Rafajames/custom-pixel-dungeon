@@ -20,6 +20,17 @@ class RarityTest {
         assertTrue("lendário ${counts[3]}", counts[3] in 550..1050)
     }
 
+    // arma e armadura achadas: chance em mil, pequena no começo e nunca maior que a da varinha
+    @Test
+    fun foundGearGradeGrowsWithTheFloor() {
+        fun spread(floor: Int) = IntArray(4).also { c -> repeat(1000) { c[Rarity.gearGrade(it, floor)]++ } }.toList()
+        assertEquals(listOf(959, 41, 0, 0), spread(1))
+        assertEquals(listOf(942, 51, 6, 1), spread(10))
+        assertEquals(listOf(870, 95, 30, 5), spread(50))
+        assertEquals(listOf(780, 150, 60, 10), spread(100))
+        assertEquals(spread(100), spread(137))
+    }
+
     // armas e armaduras (grau único da Forja): +15%, +30%, +50%; as mágicas usam +35/+75/+150% (teste automático)
     @Test
     fun gearBonusPerTier() {
