@@ -299,6 +299,7 @@ public class ExclusiveShow {
 			points(hero, Talent.WR_LAST_STAND, p);
 			Dungeon.levelName = "teste" + p;
 			clear(hero);
+			hero.HP = hero.HT / 2; //com a vida cheia o teto de um golpe já segura
 			hero.damage(hero.HT * 10, a);
 			check(hero.isAlive() && hero.HP == 1 && hero.shielding() == Math.round(hero.HT * 0.1f * p), "sobreviveu com 1 de vida e escudo " + hero.shielding() + "/" + hero.HT);
 		}
@@ -325,9 +326,11 @@ public class ExclusiveShow {
 		Berserk rage = Buff.affect(hero, Berserk.class);
 		clear(hero);
 		for (int i = 0; i < 60; i++) rage.damage(hero.HT);
+		hero.HP = hero.HT / 2; //com a vida cheia o teto de um golpe já segura
 		hero.damage(hero.HT * 10, a);
 		check(hero.isAlive() && hero.HP == 1 && !rage.raging(), "vem antes da Furia Imortal");
 		hero.buff(com.qsr.customspd.actors.buffs.Barrier.class).detach();
+		hero.HP = hero.HT / 2; //com a vida cheia o teto de um golpe já segura
 		hero.damage(hero.HT * 10, a);
 		check(hero.isAlive() && hero.HP == 0 && rage.raging(), "no golpe seguinte entra a Furia Imortal");
 		rage.detach();

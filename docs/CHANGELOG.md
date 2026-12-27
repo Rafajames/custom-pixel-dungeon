@@ -1,5 +1,10 @@
 # Changelog
 
+## Um golpe só não mata mais de vida cheia
+
+- Nenhum golpe tira mais de 80% da sua vida máxima. Com 80% da vida ou menos, um golpe forte ainda pode matar.
+- Se a visão do mapa falhar por um instante, o jogo segue e anota de onde veio o erro, no registro da tela Sobre.
+
 ## Talentos só do Espectral e do Guerreiro
 
 - Os dois ganharam um talento só deles na faixa 5 e outro na faixa 6, no lugar da Sorte Lendária e do Passo do Vento.
