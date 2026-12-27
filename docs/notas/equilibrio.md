@@ -495,3 +495,60 @@
 - A de +40% foi descartada: os andares comuns ficavam com mais gente que os puxados, e o aviso do puxado diz o contrário.
 - Golpe direto de inimigo: nenhum tirou metade da vida nas 88 partidas das sementes 71 a 74 e 81 a 84. Só cair no abismo tirou mais, até 65%, e isso não mudou.
 - **Quem sofre mais** (sementes 91 a 94): Druida 7,5, Besteiro 5,5, Mago 4,8, Caçadora 4,4. Quem sofre menos: Invocador e Espectral 1,6, Lutador 1,6, Guerreiro 1,8.
+## 28 ao 52 com partidas desde o primeiro andar: Besteiro, Druida, Lutador, Espectral e Invocador (26/12, só medição)
+- Junção 0f5f172 com o robô que guarda o herói (e54d9b4), do 1 ao 53, sementes 23 a 30: 40 partidas, nenhuma travou nem fechou.
+- Mortes por andar do 28 ao 52: **1,2** (erro 0,2). Puxados (30, 35, 40, 45 e 50) 1,5; chefes e mini chefes 1,1; os outros 1,0. Meta sugerida: 2.
+  28 a 35 0,8; 36 a 43 1,4; 44 a 52 1,2. O Lich (37) deu 1,6 e deixou de ser pico.
+- **A média esconde dois grupos** (todos os andares; puxados): Besteiro 2,8 e 3,8; Druida 1,8 e 2,7; Lutador 0,8 e 0,6; Espectral 0,2 e 0,4;
+  Invocador 0,1 e 0,3. Endurecer o trecho para chegar a 2 pesaria mais em quem já está na meta ou acima dela.
+- As outras seis classes estão com a conversa do 1 ao 27; a média das onze só sai com as duas metades.
+- 80 heróis guardados (28 e 53) em `/mnt/project-files/jogador/herois/`.
+- **Ressalva (26/12, depois)**: o robô desta medição tinha erros. Melhorava a adaga do Besteiro, e não a besta, parava de descansar depois de
+  150 descansos e pulava andares com saída bloqueada. O número do Besteiro não vale, e os outros precisam ser medidos de novo com o robô consertado.
+
+## 1 ao 52 com o robô consertado e o jogo completo: Besteiro, Druida, Lutador, Espectral e Invocador (26/12, só medição)
+- Junção 8d37440 (ouro, itens de reviver, missões, lojas) com o commit do robô d1f1a88, sementes 61 a 68: 40 partidas, nenhuma parou.
+- Mortes por andar (puxados): 2 a 10 0,4 (0,3); 11 a 27 0,4 (0,7); **28 a 52 1,3, erro 0,2 (1,7)**; ali os chefes e mini chefes dão 2,0 e os outros 1,0.
+- 28 ao 52 por personagem (puxados): Besteiro 2,9 (4,0), Druida 2,3 (2,8), Lutador 0,6 (0,9), Espectral 0,6 (0,6), Invocador 0,2 (0,3).
+  O Besteiro agora chega ao 52 com a besta em +9 a +11 e continua o que mais morre: não era só o robô.
+- Mais altos: 37 (Lich) 3,8; 40 (puxado) 2,8; 42 2,6; 47 2,3.
+- O robô ainda pula 88 de 1.000 andares do 28 ao 52, quase sempre por ficar parado no mesmo lugar.
+- 80 heróis novos (28 e 53) em `/mnt/project-files/jogador/herois_novos/`. Esta medida vence a da seção anterior.
+
+## 53 ao 105 com heróis reais: Besteiro, Druida, Lutador, Espectral e Invocador (26/12, só medição)
+- Mesmo jogo e robô da seção anterior, heróis novos do 53, sementes 61 a 68: 40 partidas, nenhuma parou.
+- Mortes por andar, com erro por partida (puxados; outros): **53 a 78 3,2 ± 0,3 (4,7; 2,8)**; **79 a 105 2,7 ± 0,4 (3,9; 2,5)**. Metas sugeridas: 3 e 4.
+  O segundo trecho sai mais leve que o primeiro.
+
+| Personagem | 53 a 78 (puxados) | 79 a 105 (puxados) |
+| --- | --- | --- |
+| Besteiro | 5,0 (7,2) | 5,7 (7,7) |
+| Druida | 5,5 (7,3) | 5,1 (7,4) |
+| Lutador | 2,0 (3,2) | 1,1 (1,4) |
+| Espectral | 1,9 (3,1) | 1,2 (1,8) |
+| Invocador | 1,3 (2,7) | 0,6 (1,3) |
+
+- O robô desistiu (12 mortes) em 136 de 2.120 andares, 52 deles puxados, e pulou 187 andares: as médias são um piso.
+- 80 heróis novos (79 e 106) em `/mnt/project-files/jogador/herois_novos/`.
+
+## Besteiro e Druida: era o robô (27/12, junção d45dbf156, sementes 61 a 76, nada mudado no jogo)
+- **Besteiro, só o robô errava.** A Sentinela percebe inimigos, lojas e bancadas atrás da parede: o robô ia atrás, não chegava, passava a ignorar e
+  depois andava na frente da torreta sem revidar. Também trocava de arma sem parar (nota que oscila com encantamento instável), não ia buscar a besta que a
+  armadilha de desarmar joga longe (do 80 em diante) e não usava armadilha de urso, Vigília, gelo, salto nem o especial. Tudo ensinado no `Explorador.java`.
+- **Druida, quase tudo o robô.** Ele desmontava o estilingue na primeira bancada (todos os heróis dela guardados até 26/12 vieram sem ele) e não usava
+  animal, sementes nem abelhas. Sem virar urso ela morre quase o dobro. Virar urso contra qualquer inimigo foi um pouco pior do que guardar para os fortes.
+- Mortes por andar, oito partidas de cada (primeiro número: robô errado, 8d37440; segundo, ou único: robô consertado):
+
+| Trecho | Besteiro | Druida | Caçadora | Lutador | Espectral |
+|---|---|---|---|---|---|
+| 28 ao 52 | 2,7, 1,1 | 2,1, 0,9 | | | |
+| 53 ao 78 | 4,5, 2,0 | 4,9, 3,0 | 3,1 | 1,8 | 1,5 |
+| 79 ao 105 | 5,3, 2,0 | 4,9, 2,5 | 1,8 | 1,2 | 1,3 |
+| 106 ao 135 | 2,6 | 4,5 | 4,2 | 3,3 | 4,3 |
+
+- Druida: melhorias na foice e na armadura rendem um pouco mais do que divididas com o estilingue (dentro do erro em parte dos trechos). O 53 ao 105 dela usa 16 partidas.
+- **PROPOSTA, SEM APLICAR:** 1% de dano por nível para a Druida (`ClassEdge.percentPerLevel`; o Guerreiro tem 2%): 53 ao 78 de 3,0 para 2,4; 79 ao 105 de 2,5 para 1,7;
+  106 ao 135 de 4,5 para 4,1 (este dentro do erro). Com 2%: 2,2, 1,5 e 3,9. Tomar menos dano (120% para 110% ou 100%) ajudou menos.
+- A Caçadora não tem o problema da parede. O que ela divide com o Besteiro é perder o arco na armadilha de desarmar; atirar em quem encosta não mudou nada.
+- O robô ainda não usa o especial (`ClassSpecial`) do Lutador e do Espectral.
+- Medidas depois disso usaram a tabela d45dbf156; os andares 11 a 52 e 79 a 105 ficaram mais difíceis na junção seguinte e não foram medidos aqui.
