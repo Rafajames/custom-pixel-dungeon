@@ -58,7 +58,10 @@ public class WndRuneTown extends Window {
 	/** vilas abertas, menos aquela em que o herói está; nenhuma durante a luta com um chefe ou fora do caminho normal */
 	public static ArrayList<Integer> towns() {
 		ArrayList<Integer> open = new ArrayList<>();
-		if (Dungeon.level == null || Dungeon.level.locked || !Regions.fits()) return open;
+		if (Dungeon.level == null || !Regions.fits()) return open;
+		//a vila inicial é sempre "trancada" no mapa: ali a viagem vale, menos na luta com Sir Aldric
+		if (Dungeon.level.locked && !Towns.isTown(Dungeon.levelName)) return open;
+		for (com.qsr.customspd.actors.mobs.Mob m : Dungeon.level.mobs) if (m instanceof Guardian) return open;
 		if (Floors.number(Dungeon.levelName) == 0 && !Towns.isTown(Dungeon.levelName)) return open;
 		for (int i = 0; i < Towns.KEYS.length; i++) if (Towns.open(i) && !Towns.KEYS[i].equals(Dungeon.levelName)) open.add(i);
 		return open;
