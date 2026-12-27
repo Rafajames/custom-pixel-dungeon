@@ -177,6 +177,11 @@ public class Berserk extends Buff implements ActionIndicator.Action {
 		return dmg * Math.min(1.5f, 1f + (power / 2f));
 	}
 
+	/** enfurecido agora, sem começar a fúria */
+	public boolean raging(){
+		return state == State.BERSERK && target.shielding() > 0;
+	}
+
 	public boolean berserking(){
 		if (target.HP == 0
 				&& state == State.NORMAL

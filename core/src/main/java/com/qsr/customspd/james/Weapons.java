@@ -157,7 +157,7 @@ public class Weapons {
 				damage *= 2;
 				Sample.INSTANCE.play(Assets.Sounds.SHATTER);
 			} else if (Random.Int(4) == 0){
-				Buff.affect(defender, Frost.class, 4f);
+				Buff.affect(defender, Frost.class, ExclusiveTalents.iceTurns(attacker, 4f));
 			} else {
 				Buff.affect(defender, Chill.class, 3f);
 			}

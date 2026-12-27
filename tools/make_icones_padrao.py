@@ -440,6 +440,60 @@ yyyyyyyyyyy.''', {'y': 'ffff00', 'g': G})
     return out
 
 
+# ---------------------------------------------------------------- talentos das faixas 5 e 6 de um personagem só
+
+SHIELD = '''
+aaaaaaaaaaa
+abbbbbbbbba
+abbbbbbbbba
+abbbbbbbbba
+abbbbbbbbba
+abbbbbbbbba
+abbbbbbbbba
+.abbbbbbba.
+..abbbbba..
+...abbba...
+....aba....
+.....a.....'''
+
+
+def exclusive():
+    """27/12: gelo no fundo do Espectral, escudo no fundo branco do Guerreiro (como a Determinação de Ferro)"""
+    teal = '145064'
+    #o floco do Shattered: o quarto de cima do ícone de gelo, espelhado (o de baixo tem a marca do canto)
+    src, flake = Image.open(TAL / 'james_deep_winter.png').convert('RGBA'), Image.new('RGBA', (16, 16))
+    for y in range(8):
+        for x in range(8):
+            p = src.getpixel((x, y))
+            if p[3] and p != src.getpixel((2, 0)) and p[:3] != (0, 0, 0):
+                for at in ((x, y), (15 - x, y), (x, 15 - y), (15 - x, 15 - y)):
+                    flake.putpixel(at, p)
+    out = {'sp_eternal_ice': marked(put(base(teal), flake, (0, 0)), 'clock')}
+    a, b = Image.new('RGBA', (16, 16)), Image.new('RGBA', (16, 16))
+    for y in range(16):
+        for x in range(16):
+            if x + y < 14:
+                a.putpixel((x, y), flake.getpixel((x, y)))
+            elif x + y > 16:
+                b.putpixel((x, y), flake.getpixel((x, y)))
+    im = put(put(base(teal), a, (-1, -1)), b, (1, 1))
+    for at in ((13, 1), (12, 3), (10, 4), (4, 10), (3, 12), (1, 13), (14, 4), (5, 14)):
+        im.putpixel(at, rgb('99ffff'))
+    out['sp_shatter'] = im
+    wall = draw(SHIELD, {'a': '7f7f7f', 'b': 'c9c9c9'})
+    for y in range(1, 11):
+        for x in range(1, 10):
+            row = (y - 1) // 3
+            if wall.getpixel((x, y)) == rgb('c9c9c9') and ((y - 1) % 3 == 2 or (x + row % 2 * 2) % 4 == 0):
+                wall.putpixel((x, y), rgb('616161'))
+    out['wr_bulwark'] = put(base('ffffff'), wall, (3, 2))
+    split = draw(SHIELD, {'a': '7f7f7f', 'b': 'e5e5e5'})
+    for at in ((6, 0), (5, 1), (6, 2), (5, 3), (4, 4), (5, 5), (6, 6), (5, 7)):
+        split.putpixel(at, K)
+    out['wr_last_stand'] = marked(put(base('ffffff'), split, (2, 1)), 'heart')
+    return out
+
+
 # ---------------------------------------------------------------- poderes da Elemental (sem fundo, como todo poder)
 
 def powers():
@@ -480,8 +534,8 @@ if __name__ == '__main__':
     for n, (b, *marks) in TALENTS.items():
         for end, m in zip('123' if n.startswith('sc_') else 'abc', marks):
             marked(done[b], m).save(tal / ('james_%s_%s.png' % (n, end)))
-    for n, im in shared().items():
+    for n, im in list(shared().items()) + list(exclusive().items()):
         im.save(tal / ('james_%s.png' % n))
     for n, im in powers().items():
         im.save(item / (n + '.png'))
-    print('ícones:', len(ICONS), 'talentos:', len(TALENTS) * 3 + len(shared()), 'poderes:', len(powers()))
+    print('ícones:', len(ICONS), 'talentos:', len(TALENTS) * 3 + len(shared()) + len(exclusive()), 'poderes:', len(powers()))

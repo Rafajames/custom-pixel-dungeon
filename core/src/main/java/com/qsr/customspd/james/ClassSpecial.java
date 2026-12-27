@@ -361,7 +361,7 @@ public class ClassSpecial extends Buff implements ActionIndicator.Action {
 			@Override
 			public void call() {
 				strike(hero, enemy, HEAVY);
-				if (enemy.isAlive()) Buff.affect(enemy, Frost.class, FREEZE);
+				if (enemy.isAlive()) Buff.affect(enemy, Frost.class, ExclusiveTalents.iceTurns(hero, FREEZE));
 			}
 		}, new Callback() {
 			@Override

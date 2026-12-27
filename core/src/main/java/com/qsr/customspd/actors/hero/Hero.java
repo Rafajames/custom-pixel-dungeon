@@ -1398,6 +1398,7 @@ public class Hero extends Char {
 		damage = super.attackProc( enemy, damage );
 		if (buff(com.qsr.customspd.james.Fists.HolyWeapon.class) != null) damage += 2 + lvl/3;
 		com.qsr.customspd.james.ClassSpecial.onHit(this, enemy);
+		com.qsr.customspd.james.ExclusiveTalents.onHit(this);
 		damage = com.qsr.customspd.james.ClassTalents.onHit(this, enemy, damage);
 		damage = com.qsr.customspd.james.FighterTalents.onHit(this, enemy, damage);
 		com.qsr.customspd.james.Rarity.onHit(this, enemy, damage);
@@ -1558,6 +1559,7 @@ public class Hero extends Char {
 		dmg = (int)Math.ceil(dmg * RingOfTenacity.damageMultiplier( this ));
 		//quem luta de longe ou com invocação aguenta menos; a fome é igual para todos
 		if (!(src instanceof Hunger)) dmg = com.qsr.customspd.james.ClassEdge.taken(this, dmg);
+		dmg = com.qsr.customspd.james.ExclusiveTalents.taken(this, src, dmg);
 		//Placas de Bronze do Artífice
 		dmg = com.qsr.customspd.james.Besteiro.armor(this, src, dmg);
 
