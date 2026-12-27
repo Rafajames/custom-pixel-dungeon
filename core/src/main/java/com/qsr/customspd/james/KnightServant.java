@@ -20,7 +20,7 @@ public class KnightServant extends Servant {
 	@Override public int damageRoll() { return Random.NormalIntRange(lo(power), hi(power)); }
 
 	//força: nível do herói e da arma, como nos outros servos
-	static int health(Hero hero) { return 30 + 5 * strength(); }
+	static int health(Hero hero) { return Math.round((30 + 5 * strength()) * ClassEdge.SERVANT_HP); }
 	static int lo(Hero hero) { return lo(strength()); }
 	private static int lo(int power) { return Math.round((2 + power / 2) * ClassEdge.KNIGHT); }
 	static int hi(Hero hero) { return hi(strength()); }
