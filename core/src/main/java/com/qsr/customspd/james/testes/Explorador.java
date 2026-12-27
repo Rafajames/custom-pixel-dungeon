@@ -521,6 +521,7 @@ public class Explorador {
 			return;
 		}
 		decisions++;
+		watchWeapon(hero);
 		Mob enemy = nearestEnemy(hero);
 		if (hero.pos == lastPos && enemy == null && !"descanso".equals(lastDoing)) samePos++; else samePos = 0;
 		lastPos = hero.pos;
@@ -641,6 +642,7 @@ public class Explorador {
 			}
 			target = exit;
 			lastDoing = "descer";
+			fetchWeapon(hero);
 			// andar de chefe: a escada só abre com o chefe morto; vai atrás dele
 			Mob boss = boss();
 			if (boss != null) {
@@ -961,11 +963,22 @@ public class Explorador {
 	private static int shopTries;
 	private static long spent, earned;
 
+	/** já conhece um caminho até encostar nessa casa? A Sentinela percebe gente atrás da parede antes de achar a porta */
+	private static boolean wayTo(Hero hero, int cell) {
+		if (Dungeon.level.adjacent(hero.pos, cell)) return true;
+		PathFinder.buildDistanceMap(hero.pos, known());
+		for (int o : PathFinder.NEIGHBOURS8) {
+			int c = cell + o;
+			if (c >= 0 && c < PathFinder.distance.length && PathFinder.distance[c] < Integer.MAX_VALUE) return true;
+		}
+		return false;
+	}
+
 	private static Mob shopTarget(Hero hero) {
 		Mob best = null;
 		for (Mob m : new java.util.ArrayList<>(Dungeon.level.mobs)) { // cópia: a thread dos atores mexe na lista ao mesmo tempo
 			if (!(m instanceof com.qsr.customspd.actors.mobs.npcs.Shopkeeper || m instanceof Merchant)) continue;
-			if (shopsDone.contains(m.id()) || !(Dungeon.level.visited[m.pos] || Dungeon.level.mapped[m.pos])) continue;
+			if (shopsDone.contains(m.id()) || !(Dungeon.level.visited[m.pos] || Dungeon.level.mapped[m.pos]) || !wayTo(hero, m.pos)) continue;
 			if (best == null || Dungeon.level.distance(hero.pos, m.pos) < Dungeon.level.distance(hero.pos, best.pos)) best = m;
 		}
 		if (best == null) return null;
@@ -1041,6 +1054,8 @@ public class Explorador {
 		}
 		if (it instanceof Ring) return hero.belongings.ring == null || hero.belongings.misc == null ? 4 : 99;
 		if (it instanceof Fragments) return 5;
+		// virotes: cada poder da besta gasta um
+		if (it instanceof com.qsr.customspd.james.Arrows) return hero.heroClass == HeroClass.ARCHER && countOf(hero, com.qsr.customspd.james.Arrows.class) < 20 ? 3 : 99;
 		if (it instanceof com.qsr.customspd.items.wands.DamageWand) return countOf(hero, com.qsr.customspd.items.wands.DamageWand.class) < 3 ? 5 : 99;
 		return 99;
 	}
@@ -1054,7 +1069,7 @@ public class Explorador {
 	private static boolean benchTask(Hero hero) {
 		Mob bench = null;
 		for (Mob m : new java.util.ArrayList<>(Dungeon.level.mobs)) { // cópia: a thread dos atores mexe na lista ao mesmo tempo
-			if (m instanceof SalvageBench && !benchDone.contains(m.id()) && (Dungeon.level.visited[m.pos] || Dungeon.level.mapped[m.pos])) bench = m;
+			if (m instanceof SalvageBench && !benchDone.contains(m.id()) && (Dungeon.level.visited[m.pos] || Dungeon.level.mapped[m.pos]) && wayTo(hero, m.pos)) bench = m;
 		}
 		if (bench == null) return false;
 		if (!Dungeon.level.adjacent(hero.pos, bench.pos)) {
@@ -1074,6 +1089,8 @@ public class Explorador {
 			if (it instanceof Ring && (hero.belongings.ring == null || hero.belongings.misc == null)) continue;
 			if (it instanceof com.qsr.customspd.items.wands.DamageWand) continue;
 			if (!SalvageBench.canSalvage(it) || it instanceof MissileWeapon) continue;
+			// o estilingue atira da mochila e nunca fica na mão: é a arma principal da Druida
+			if (it instanceof com.qsr.customspd.james.Slingshot && hero.heroClass == HeroClass.DRUID) continue;
 			int v = SalvageBench.value(it);
 			it.detachAll(hero.belongings.backpack);
 			Fragments.give(hero, Fragments.kindOf(it), v);
@@ -1643,8 +1660,33 @@ public class Explorador {
 		}
 	}
 
+	private static KindOfWeapon lastWeapon, lost;
+
+	/** guarda qual arma a armadilha de desarmar jogou longe */
+	private static void watchWeapon(Hero hero) {
+		KindOfWeapon now = hero.belongings.weapon;
+		if (now == null && lastWeapon != null && !hero.belongings.contains((Item) lastWeapon)) lost = lastWeapon;
+		lastWeapon = now;
+	}
+
+	/** antes de deixar o andar: pega de volta a arma que a armadilha jogou longe, como um jogador iria buscar */
+	private static void fetchWeapon(Hero hero) {
+		if (lost == null) return;
+		Item w = (Item) lost;
+		lost = null;
+		for (Heap h : new ArrayList<>(Dungeon.level.heaps.valueList())) {
+			if (!h.items.contains(w)) continue;
+			h.items.remove(w);
+			if (h.items.isEmpty()) h.destroy();
+			if (!w.collect()) Dungeon.level.drop(w, hero.pos);
+			event("buscou a arma que a armadilha tirou: " + w.name());
+			return;
+		}
+	}
+
 	private static void stuck(String why) {
 		stuckEvents++;
+		if (Dungeon.hero.isAlive()) fetchWeapon(Dungeon.hero);
 		event("PULOU O ANDAR (" + why + "): vai para o próximo");
 		dumpMap();
 		Hero hero = Dungeon.hero;
@@ -1690,6 +1732,8 @@ public class Explorador {
 	private static final java.util.Set<Item> refused = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<Item, Boolean>());
 	private static Item pending;
 	private static int pendingQty;
+	/** arma ou armadura trocada por outra melhor, com o nível que tinha */
+	private static final java.util.IdentityHashMap<Item, Integer> swapped = new java.util.IdentityHashMap<>();
 
 	/** usa um item; se no quadro seguinte ele continuar igual na mochila, o jogo recusou: não tenta mais */
 	private static boolean use(Hero hero, Item it, String action, String what) {
@@ -1788,8 +1832,7 @@ public class Explorador {
 				if (bow != null) w = bow;
 				Item target = a == null || (w != null && w.trueLevel() <= a.trueLevel()) ? w : a;
 				if (target == null) target = a;
-				Item sling = hero.belongings.getItem(com.qsr.customspd.james.Slingshot.class);
-				if (sling != null && target != null && sling.level() < target.level()) target = sling;
+				// Druida: só a foice e a armadura; com o estilingue na divisão ela morria mais (docs/notas/equilibrio.md)
 				// arma ou armadura amaldiçoada não sai do corpo: uma melhoria solta, e vem antes das outras
 				Item held = hero.belongings.weapon instanceof Item ? (Item) hero.belongings.weapon : null;
 				if (held != null && held.cursed) target = held;
@@ -1804,15 +1847,22 @@ public class Explorador {
 		// equipamento melhor
 		for (Item it : bag) {
 			if (it.cursed || refused.contains(it)) continue;
+			// já saiu do corpo e continua igual: não volta (a nota varia um pouco e ele trocava sem parar, no meio da luta)
+			Integer left = swapped.get(it);
+			if (left != null && it.trueLevel() <= left && (it instanceof Armor ? hero.belongings.armor != null : hero.belongings.weapon != null)) continue;
 			if (it instanceof MeleeWeapon || it instanceof SpiritBow) {
 				KindOfWeapon now = hero.belongings.weapon;
+				// a besta na mão atira até em quem encosta: o Besteiro não a larga
+				if (now instanceof SpiritBow && hero.heroClass == HeroClass.ARCHER) continue;
 				if (now != null && ((Item) now).cursed) continue; //amaldiçoada: o jogo não deixa trocar
 				if (now == null || judge.weaponScore((KindOfWeapon) it) > judge.weaponScore(now) * 1.1f) {
+					if (now != null) swapped.put((Item) now, ((Item) now).trueLevel());
 					if (use(hero, it, EquipableItem.AC_EQUIP, "trocou de arma: " + (now == null ? "nada" : ((Item) now).name()) + " -> " + it.name() + " +" + it.level())) return true;
 				}
 			} else if (it instanceof Armor) {
 				Armor now = hero.belongings.armor;
 				if (now == null || judge.armorScore((Armor) it) > judge.armorScore(now) + 0.5f) {
+					if (now != null) swapped.put(now, now.trueLevel());
 					if (use(hero, it, EquipableItem.AC_EQUIP, "trocou de armadura: " + (now == null ? "nada" : now.name()) + " -> " + it.name() + " +" + it.level())) return true;
 				}
 			} else if (it instanceof com.qsr.customspd.items.artifacts.Artifact && hero.belongings.artifact == null) {
@@ -1835,12 +1885,29 @@ public class Explorador {
 			if (m.alignment != Char.Alignment.ENEMY || !m.isAlive() || m.invisible > 0) continue;
 			// no trono ele não sente dano: a luta é com os súditos
 			if (m instanceof com.qsr.customspd.actors.mobs.DwarfKing && m.isInvulnerable(hero.getClass())) continue;
-			if (badMobs.contains(m.id()) && Dungeon.level.distance(hero.pos, m.pos) > 1) continue;
 			if (hero.fieldOfView == null || m.pos < 0 || m.pos >= hero.fieldOfView.length || !hero.fieldOfView[m.pos]) continue;
 			int d = Dungeon.level.distance(hero.pos, m.pos);
+			boolean aim = d == 1 || inShot(hero, m, d);
+			// quem ele não alcança a pé volta a valer quando entra na mira do arco, da besta ou do estilingue
+			if (badMobs.contains(m.id()) && !aim) continue;
+			// a Sentinela percebe inimigos atrás da parede: não vai atrás deles, segue o caminho até eles aparecerem
+			if (!aim && com.qsr.customspd.james.Besteiro.sentinela(hero) && !open(hero.pos, m.pos)) continue;
 			if (d < bestD) { bestD = d; best = m; }
 		}
 		return best;
+	}
+
+	/** nada de sólido no meio do caminho */
+	private static boolean open(int from, int to) {
+		return new com.qsr.customspd.mechanics.Ballistica(from, to, com.qsr.customspd.mechanics.Ballistica.STOP_TARGET | com.qsr.customspd.mechanics.Ballistica.STOP_SOLID).collisionPos == to;
+	}
+
+	/** dá para acertar daqui com o arco, a besta ou o estilingue */
+	private static boolean inShot(Hero hero, Mob m, int d) {
+		if (com.qsr.customspd.james.MetaForm.current(hero) >= 0) return false;
+		if (hero.belongings.getItem(SpiritBow.class) == null
+				&& (hero.belongings.getItem(com.qsr.customspd.james.Slingshot.class) == null || d > com.qsr.customspd.james.Slingshot.range(hero))) return false;
+		return new com.qsr.customspd.mechanics.Ballistica(hero.pos, m.pos, com.qsr.customspd.mechanics.Ballistica.PROJECTILE).collisionPos == m.pos;
 	}
 
 	private static void fight(Hero hero, Mob enemy) {
@@ -1865,7 +1932,7 @@ public class Explorador {
 		}
 		// poderes (energia do livro): usa quando tem
 		if (bell(hero)) return;
-		if (power(hero, enemy)) return;
+		if (hero.heroClass == HeroClass.ARCHER ? archer(hero, enemy, d, strong) : hero.heroClass == HeroClass.DRUID ? druid(hero, enemy, d, strong) : power(hero, enemy)) return;
 		// inimigo forte: poções de arremesso e pergaminhos de luta
 		if (strong) {
 			for (Item it : bag) {
@@ -1906,6 +1973,8 @@ public class Explorador {
 				}
 			}
 		}
+		// Druida: encostado, a pedrinha acerta metade das vezes; ainda assim vale se bater mais que a arma da mão
+		if (hero.heroClass == HeroClass.DRUID && d == 1 && pebble(hero) * 0.5f > judge.weaponScore(hero.belongings.weapon) && shoot(hero, enemy, d)) return;
 		// com o arco na mão, tocar no inimigo encostado também atira
 		if (hero.belongings.weapon instanceof SpiritBow && shoot(hero, enemy, d)) return;
 		go(hero, enemy.pos);
@@ -1981,6 +2050,111 @@ public class Explorador {
 		}
 		if (++spirits == 1) event("usou o Tiro Espiritual pela primeira vez");
 		return true;
+	}
+
+	/** o turno do herói andou, ou o golpe já começou */
+	private static boolean acted(Hero hero, float before) {
+		return !(hero.ready && clock() == before && Actor.isActing(hero));
+	}
+
+	/** conta o que o herói usou (sai na linha final, em poderes) */
+	private static boolean used(String what) {
+		Integer c = powersUsed.get(what);
+		powersUsed.put(what, c == null ? 1 : c + 1);
+		if (c == null) event("usou " + what + " pela primeira vez");
+		return true;
+	}
+
+	/** o especial da classe, no botão de ação (cinco acertos carregam) */
+	private static boolean special(Hero hero) {
+		com.qsr.customspd.james.ClassSpecial s = hero.buff(com.qsr.customspd.james.ClassSpecial.class);
+		if (s == null || !s.ready()) return false;
+		float before = clock();
+		s.doAction();
+		return acted(hero, before) && used("especial");
+	}
+
+	/** um poder escolhido, com o alvo já dado */
+	private static boolean cast(Hero hero, int p, int cell) {
+		Fists book = Fists.of(hero);
+		if (book == null || !Fists.unlocked(p) || !book.canPay(p)) return false;
+		float before = clock();
+		book.choose(hero, p);
+		if (GameScene.isCellSelecting()) GameScene.handleCell(cell);
+		if (GameScene.isCellSelecting()) GameScene.cancelCellSelector();
+		return acted(hero, before) && used(Fists.title(p));
+	}
+
+	private static int enemiesNear(int cell, int reach) {
+		int n = 0;
+		for (Mob m : new ArrayList<>(Dungeon.level.mobs)) {
+			if (m.alignment == Char.Alignment.ENEMY && m.isAlive() && Dungeon.level.heroFOV[m.pos] && Dungeon.level.distance(cell, m.pos) <= reach) n++;
+		}
+		return n;
+	}
+
+	/** Besteiro: armadilha ou salto em quem encosta, Vigília e gelo contra os fortes, chuva nos grupos e o especial */
+	private static boolean archer(Hero hero, Mob enemy, int d, boolean strong) {
+		boolean vigil = hero.buff(com.qsr.customspd.james.Besteiro.Vigil.class) != null;
+		if (d == 1) {
+			// a Vigília acaba quando ele se mexe: só foge se estiver apanhando muito
+			if (!vigil || hero.HP < hero.HT * 0.5f) {
+				com.qsr.customspd.james.BearTrap trap = hero.buff(com.qsr.customspd.james.BearTrap.class);
+				float before = clock();
+				if (trap != null) {
+					trap.doAction();
+					if (acted(hero, before)) return used("armadilha");
+				}
+				if (cast(hero, 44, enemy.pos)) return true;
+			}
+			return special(hero);
+		}
+		boolean clear = new com.qsr.customspd.mechanics.Ballistica(hero.pos, enemy.pos, com.qsr.customspd.mechanics.Ballistica.PROJECTILE).collisionPos == enemy.pos;
+		if (!clear) return false;
+		if (special(hero)) return true;
+		if (strong && !vigil && cast(hero, com.qsr.customspd.james.Besteiro.VIGILIA, hero.pos)) return true;
+		if (enemiesNear(enemy.pos, 2) >= 3 && cast(hero, 36, enemy.pos)) return true;
+		if (strong && d <= 4 && enemy.buff(com.qsr.customspd.actors.buffs.Frost.class) == null && enemy.buff(com.qsr.customspd.actors.buffs.Slow.class) == null
+				&& cast(hero, 35, enemy.pos)) return true;
+		return false;
+	}
+
+	/** dano médio de uma pedrinha do estilingue */
+	private static float pebble(Hero hero) {
+		com.qsr.customspd.james.Slingshot sling = hero.belongings.getItem(com.qsr.customspd.james.Slingshot.class);
+		if (sling == null) return 0;
+		float sum = 0;
+		for (int i = 0; i < 20; i++) sum += sling.damageRoll(hero);
+		return sum / 20f;
+	}
+
+	/** Druida: vira animal quando encostam nela, solta as abelhas e atira as sementes de ataque nos fortes */
+	private static boolean druid(Hero hero, Mob enemy, int d, boolean strong) {
+		Fists book = Fists.of(hero);
+		int form = com.qsr.customspd.james.MetaForm.current(hero);
+		int[] animals = com.qsr.customspd.james.MetaForm.POWERS;
+		if (form >= 0) {
+			// o especial do animal gasta metade da barra: usa no fim da forma ou no aperto
+			boolean now = book != null && book.energy() >= com.qsr.customspd.james.MetaForm.SPECIAL && (book.energy() <= 70 || hero.HP < hero.HT * 0.5f);
+			return now && d <= 2 && form != com.qsr.customspd.james.MetaForm.PASSARO && cast(hero, animals[form], enemy.pos);
+		}
+		if (d == 1 && (strong || hero.HP < hero.HT * 0.6f || enemiesNear(hero.pos, 1) > 1)) {
+			if (cast(hero, animals[com.qsr.customspd.james.MetaForm.URSO], enemy.pos) || cast(hero, animals[com.qsr.customspd.james.MetaForm.LOBO], enemy.pos)) return true;
+		}
+		if (special(hero)) return true;
+		com.qsr.customspd.james.Slingshot sling = hero.belongings.getItem(com.qsr.customspd.james.Slingshot.class);
+		if (!strong || d < 2 || sling == null || d > com.qsr.customspd.james.Slingshot.range(hero)
+				|| new com.qsr.customspd.mechanics.Ballistica(hero.pos, enemy.pos, com.qsr.customspd.mechanics.Ballistica.PROJECTILE).collisionPos != enemy.pos) return false;
+		for (Item it : items(hero)) {
+			// sementes que machucam ou prendem quem está longe
+			if (!(it instanceof com.qsr.customspd.plants.Firebloom.Seed || it instanceof com.qsr.customspd.plants.Icecap.Seed || it instanceof com.qsr.customspd.plants.Sorrowmoss.Seed
+					|| it instanceof com.qsr.customspd.plants.Stormvine.Seed || it instanceof com.qsr.customspd.plants.Blindweed.Seed)) continue;
+			if (d < 3 && it instanceof com.qsr.customspd.plants.Firebloom.Seed) continue; // o fogo chega nela
+			Item.curUser = hero;
+			sling.shootAmmo(hero, it, enemy.pos);
+			return used("semente no estilingue");
+		}
+		return false;
 	}
 
 	private static int abilityLast = -10;
