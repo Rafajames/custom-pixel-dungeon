@@ -1,6 +1,6 @@
 # Alquimista (`ALCHEMIST`, 12º personagem)
 
-**Estado (27/12): primeira etapa pronta no branch, não publicada.** Proposta aprovada pelo James:
+**Estado (27/12): classe, talentos próprios e misturas prontos no branch, não publicada.** Proposta aprovada pelo James:
 https://claude.ai/artifact/CnmBEy3iKK4DXX4vJ51a8J
 
 ## O que o James decidiu
@@ -15,7 +15,11 @@ https://claude.ai/artifact/CnmBEy3iKK4DXX4vJ51a8J
   +15%; 15 turnos e +30%, o máximo ("50% é muito roubado", 27/12). Pares (escolha do Claude): fogo, gelo, corrosão, terra
   viva, relâmpago com Pressa, vento com Levitação. O visual do elemento girando ele aprovou ("gostei").
 - **Experiência** (27/12): sobe de nível e ganha mais experiência por uns turnos (+50% por 15 turnos, número do Claude).
-- Pela mesma regra o Claude baixou a Força (de dobro para +30%) e o golpe da Invisibilidade (de triplo para dobro).
+- **Não imitar outros personagens** (27/12): ficar invisível e bater forte é só do Ladino; as poções têm uso de
+  alquimista. Usos escolhidos pelo Claude: Invisibilidade = preparar escondido gasta metade da essência (sem bônus de dano,
+  atacar encerra); Pressa = prepara, bebe e joga na metade do tempo; Levitação = joga 3 casas mais longe;
+  Visão Mental = o frasco ácido não erra; Força = +30%, sem empurrão.
+- **Os 14 talentos** foram aprovados (27/12, "gostei desses talentos aí"): https://claude.ai/artifact/GyPJc3yCuy4RuXDkdj7oym
   Sem o talento, fogo, gelo, tóxico e paralisante só servem para jogar; Pressa e Levitação dão o efeito normal.
   Força, Cura, Invisibilidade, Visão, Pureza e Experiência não são elemento e fortalecem sem talento, por 15 turnos.
 
@@ -25,11 +29,16 @@ https://claude.ai/artifact/CnmBEy3iKK4DXX4vJ51a8J
 - As 12 poções bebidas (`Tonic`) e as 5 de atacar (`Alchemist.burst`), também as achadas no chão.
 - Só prepara poção já identificada. Experiência não se prepara; a Força preparada não dá +1 para sempre.
 - Subclasses com um efeito simples: Mestre dos Elixires (dura 50% mais; o elemento não passa de 15 turnos) e Mestre das Misturas (uma casa a mais).
+- Talentos (`Alchemist.OWN` e `Talent.AL_*`), com ícone próprio (`tools/make_alquimista_icons.py`). Faixa 1: Refeição de Ervas,
+  Olfato Apurado, Ácido Grudento, Gole de Emergência. Faixa 2: Manifestar Elemento, Colheita de Essência, Mão Firme, Pele
+  Curtida. Faixa 3: Alambique Maior; Elixires: Gole Duplo, Bom Trago, Elemento Vivo; Misturas: Mistura Instável, Frasco
+  Reforçado, Nada se Perde. As faixas 1 e 2 não têm mais os talentos do Mago.
+- As 6 misturas (`Mixtures`), duas por ponto em Mistura Instável: Nuvem Explosiva, Vapor Fervente e Estilhaços de Gelo se jogam;
+  Casca Viva, Passo de Sombra e Sangue de Gigante se bebem.
 - Prévia e conferência: vitrine `pocoes` (`testes/PotionShow.java`).
 
 ## Falta
-- O resto dos talentos próprios (só o Manifestar Elemento é dele; os outros são do Mago) e ícones próprios das subclasses.
-- As 6 misturas, os dois efeitos juntos do Mestre dos Elixires e os dois frascos do Mestre das Misturas.
+- Ícones próprios das subclasses e os dois frascos de uma vez do Mestre das Misturas.
 - Limite das armas pesadas (derreter em essência), habilidades da coroa, especial, armadura da coroa e medalha próprias.
 - Ensinar o robô a jogar com ele e medir o equilíbrio. Todos os números são do Claude.
 

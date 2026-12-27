@@ -314,4 +314,5 @@ def main():
     print('ok', len(ICONS))
 
 
-main()
+if __name__ == '__main__':
+    main()

@@ -44,7 +44,7 @@ public class WndAlembic extends Window {
 		add(title);
 		top = title.bottom() + 3;
 
-		label(Tr.t("Flasks: _%1$d/%2$d_. Tap to use.", alembic.count(), Alembic.CAPACITY));
+		label(Tr.t("Flasks: _%1$d/%2$d_. Tap to use.", alembic.count(), Alembic.capacity(hero)));
 		ArrayList<Slot> row = new ArrayList<>();
 		row.add(new Slot(alembic.new Acid(), "") {
 			@Override
@@ -71,16 +71,36 @@ public class WndAlembic extends Window {
 		for (int k = 0; k < Alchemist.KINDS; k++) {
 			if (!Alembic.brewable(k)) continue;
 			final int kind = k;
-			Slot s = new Slot(Alchemist.potion(k), Integer.toString(Alembic.cost(k))) {
+			Slot s = new Slot(Alchemist.potion(k), Integer.toString(Alembic.cost(hero, k))) {
 				@Override
 				protected void onClick() {
 					if (alembic.brew(hero, kind)) WndAlembic.this.hide();
 				}
 			};
-			if (alembic.essence < Alembic.cost(k)) s.dim();
+			if (alembic.essence < Alembic.cost(hero, k)) s.dim();
 			row.add(s);
 		}
 		rows(row);
+
+		//Mistura Instável: as liberadas; as que não têm os dois frascos ficam apagadas
+		row = new ArrayList<>();
+		for (int m = 0; m < Mixtures.COUNT; m++) {
+			if (!Mixtures.unlocked(hero, m)) continue;
+			final int mix = m;
+			Slot s = new Slot(new Mixtures.Flask(m), "") {
+				@Override
+				protected void onClick() {
+					WndAlembic.this.hide();
+					mixture(mix);
+				}
+			};
+			if (!Mixtures.ready(alembic, m)) s.dim();
+			row.add(s);
+		}
+		if (!row.isEmpty()) {
+			label(Tr.t("Mixtures: two flasks become one."));
+			rows(row);
+		}
 
 		ArrayList<Plant.Seed> pairs = Alembic.pairs(hero);
 		if (!pairs.isEmpty()) {
@@ -112,6 +132,17 @@ public class WndAlembic extends Window {
 			protected void onSelect(int index) {
 				if (index == 0) alembic.drink(hero, kind);
 				else if (index == 1) alembic.aim(hero, kind);
+			}
+		});
+	}
+
+	public void mixture(final int mix) {
+		boolean ready = Mixtures.ready(alembic, mix);
+		String[] options = ready ? new String[]{Mixtures.thrown(mix) ? Tr.t("Throw") : Tr.t("Drink")} : new String[]{Tr.t("The flasks are missing")};
+		GameScene.show(new WndOptions(new ItemSprite(new Mixtures.Flask(mix)), Messages.titleCase(Mixtures.name(mix)), Mixtures.about(mix), options) {
+			@Override
+			protected void onSelect(int index) {
+				Mixtures.use(alembic, hero, mix);
 			}
 		});
 	}

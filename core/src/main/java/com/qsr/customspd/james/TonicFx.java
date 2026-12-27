@@ -28,7 +28,9 @@ public class TonicFx extends Gizmo {
 	private final Emitter[] back = new Emitter[POINTS], front = new Emitter[POINTS];
 	private float angle = 0;
 
-	public TonicFx(CharSprite sprite, int kind) {
+	/** turn: quantos outros já giram, para não ficarem um em cima do outro */
+	public TonicFx(CharSprite sprite, int kind, int turn) {
+		angle = turn * (float) Math.PI / POINTS;
 		this.sprite = sprite;
 		for (int i = 0; i < POINTS; i++) {
 			back[i] = new Emitter();

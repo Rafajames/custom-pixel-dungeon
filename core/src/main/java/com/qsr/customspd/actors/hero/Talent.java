@@ -281,7 +281,21 @@ public enum Talent {
 	MT_THIRST(GeneralAsset.TALENT_ICON_JAMES_MT_THIRST, 3), MT_SWIFT(GeneralAsset.TALENT_ICON_JAMES_MT_SWIFT, 3),
 
 	//Alquimista
+	AL_HERB_MEAL(GeneralAsset.TALENT_ICON_JAMES_AL_HERB_MEAL, 2),
+	AL_NOSE(GeneralAsset.TALENT_ICON_JAMES_AL_NOSE, 2),
+	AL_STICKY_ACID(GeneralAsset.TALENT_ICON_JAMES_AL_STICKY_ACID, 2),
+	AL_EMERGENCY(GeneralAsset.TALENT_ICON_JAMES_AL_EMERGENCY, 2),
 	AL_MANIFEST(GeneralAsset.TALENT_ICON_JAMES_AL_MANIFEST, 2),
+	AL_HARVEST(GeneralAsset.TALENT_ICON_JAMES_AL_HARVEST, 2),
+	AL_STEADY_HAND(GeneralAsset.TALENT_ICON_JAMES_AL_STEADY_HAND, 2),
+	AL_TANNED(GeneralAsset.TALENT_ICON_JAMES_AL_TANNED, 2),
+	AL_BIG_ALEMBIC(GeneralAsset.TALENT_ICON_JAMES_AL_BIG_ALEMBIC, 3),
+	AL_DOUBLE_SIP(GeneralAsset.TALENT_ICON_JAMES_AL_DOUBLE_SIP, 3),
+	AL_GOOD_DRAUGHT(GeneralAsset.TALENT_ICON_JAMES_AL_GOOD_DRAUGHT, 3),
+	AL_LIVING_ELEMENT(GeneralAsset.TALENT_ICON_JAMES_AL_LIVING_ELEMENT, 3),
+	AL_UNSTABLE(GeneralAsset.TALENT_ICON_JAMES_AL_UNSTABLE, 3),
+	AL_REINFORCED(GeneralAsset.TALENT_ICON_JAMES_AL_REINFORCED, 3),
+	AL_NO_WASTE(GeneralAsset.TALENT_ICON_JAMES_AL_NO_WASTE, 3),
 
 	//poderes dos personagens novos (antes ficavam no livro): um ponto libera
 	PW_0(GeneralAsset.JAMES_POWER_0, 1, 0), PW_1(GeneralAsset.JAMES_POWER_1, 1, 1), PW_3(GeneralAsset.JAMES_POWER_3, 1, 3), PW_6(GeneralAsset.JAMES_POWER_6, 1, 6), PW_8(GeneralAsset.JAMES_POWER_8, 1, 8), PW_31(GeneralAsset.JAMES_POWER_31, 1, 31), PW_35(GeneralAsset.JAMES_POWER_35, 1, 35), PW_36(GeneralAsset.JAMES_POWER_36, 1, 36), PW_37(GeneralAsset.JAMES_POWER_37, 1, 37), PW_5(GeneralAsset.JAMES_POWER_5, 1, 5), PW_7(GeneralAsset.JAMES_POWER_7, 1, 7), PW_39(GeneralAsset.JAMES_POWER_39, 1, 39), PW_40(GeneralAsset.JAMES_POWER_40, 1, 40), PW_9(GeneralAsset.JAMES_POWER_9, 1, 9), PW_4(GeneralAsset.JAMES_POWER_4, 1, 4), PW_10(GeneralAsset.JAMES_POWER_10, 1, 10), PW_33(GeneralAsset.JAMES_POWER_33, 1, 33), PW_27(GeneralAsset.JAMES_POWER_27, 1, 27), PW_28(GeneralAsset.JAMES_POWER_28, 1, 28), PW_30(GeneralAsset.JAMES_POWER_30, 1, 30), PW_29(GeneralAsset.JAMES_POWER_29, 1, 29), PW_34(GeneralAsset.JAMES_POWER_34, 1, 34), PW_38(GeneralAsset.JAMES_POWER_38, 1, 38), PW_2(GeneralAsset.JAMES_POWER_2, 1, 2), PW_11(GeneralAsset.JAMES_POWER_11, 1, 11), PW_14(GeneralAsset.JAMES_POWER_14, 1, 14), PW_41(GeneralAsset.JAMES_POWER_41, 1, 41), PW_12(GeneralAsset.JAMES_POWER_12, 1, 12), PW_25(GeneralAsset.JAMES_POWER_25, 1, 25), PW_13(GeneralAsset.JAMES_POWER_13, 1, 13), PW_54(GeneralAsset.JAMES_POWER_54, 1, 54), PW_55(GeneralAsset.JAMES_POWER_11, 1, 55), PW_56(GeneralAsset.JAMES_POWER_56, 1, 56), PW_57(GeneralAsset.JAMES_POWER_57, 1, 57),
@@ -606,6 +620,7 @@ public enum Talent {
 	public static void onFoodEaten( Hero hero, float foodVal, Item foodSource ){
 		com.qsr.customspd.james.ClassTalents.onFood(hero);
 		com.qsr.customspd.james.DruidTalents.onFood(hero); //Druida: Chá de Ervas
+		com.qsr.customspd.james.Alchemist.onFood(hero); //Alquimista: Refeição de Ervas
 		//Clérigo (Shattered 3.0)
 		if (hero.hasTalent(SATIATED_SPELLS)){
 			if (hero.heroClass == HeroClass.CLERIC) {
@@ -1004,12 +1019,7 @@ public enum Talent {
 			}
 			talents.get(0).put(talent, 0);
 		}
-		//Alquimista: a Barreira Reserva precisa do cajado
-		if (cls == HeroClass.ALCHEMIST) talents.get(0).remove(BACKUP_BARRIER);
 		tierTalents.clear();
-
-		//Alquimista: o talento próprio entra no lugar do que precisa do cajado
-		if (cls == HeroClass.ALCHEMIST) tierTalents.add(AL_MANIFEST);
 
 		//tier 2
 		if (cleric) Collections.addAll(tierTalents, ENLIGHTENING_MEAL, RECALL_INSCRIPTION, SUNRAY, DIVINE_SENSE, BLESS);
@@ -1037,12 +1047,12 @@ public enum Talent {
 			}
 			talents.get(1).put(talent, 0);
 		}
-		if (cls == HeroClass.ALCHEMIST) talents.get(1).remove(WAND_PRESERVATION);
 		tierTalents.clear();
 
 		//tier 3: os personagens novos ficam só com o poder e os 3 da subclasse
 		boolean ownPowers = com.qsr.customspd.james.Fists.powersOf(cls) != null;
 		if (cleric) Collections.addAll(tierTalents, CLEANSE, LIGHT_READING);
+		else if (cls == HeroClass.ALCHEMIST) tierTalents.add(AL_BIG_ALEMBIC);
 		else if (ownPowers) { /* nada */ }
 		else switch (cls.base()){
 			case WARRIOR: default:
@@ -1168,7 +1178,12 @@ public enum Talent {
 			case BERSERKER: default:
 				Collections.addAll(tierTalents, ENDLESS_RAGE, DEATHLESS_FURY, ENRAGED_CATALYST);
 				break;
-			case ELIXIRIST: case MIXER: break; //talentos próprios na próxima etapa
+			case ELIXIRIST:
+				Collections.addAll(tierTalents, AL_DOUBLE_SIP, AL_GOOD_DRAUGHT, AL_LIVING_ELEMENT);
+				break;
+			case MIXER:
+				Collections.addAll(tierTalents, AL_UNSTABLE, AL_REINFORCED, AL_NO_WASTE);
+				break;
 			case PRIEST:
 				Collections.addAll(tierTalents, HOLY_LANCE, HALLOWED_GROUND, MNEMONIC_PRAYER);
 				break;

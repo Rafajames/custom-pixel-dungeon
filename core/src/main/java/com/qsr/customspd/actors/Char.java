@@ -524,10 +524,7 @@ public abstract class Char extends Actor {
 			if (this == Dungeon.hero && visibleFight) com.qsr.customspd.james.Fx.impact(enemy, effectiveDamage);
 			if (this == Dungeon.hero) com.qsr.customspd.james.Fists.onHit(Dungeon.hero, enemy);
 			else if (alignment == Alignment.ALLY) com.qsr.customspd.james.ClassSpecial.onAlly(this, enemy);
-			if (this == Dungeon.hero) {
-				com.qsr.customspd.james.Snare.onBlow(Dungeon.hero, enemy);
-				com.qsr.customspd.james.Tonic.afterHit(Dungeon.hero, enemy);
-			}
+			if (this == Dungeon.hero) com.qsr.customspd.james.Snare.onBlow(Dungeon.hero, enemy);
 
 			if (!enemy.isAlive() && visibleFight) {
 				if (enemy == Dungeon.hero) {

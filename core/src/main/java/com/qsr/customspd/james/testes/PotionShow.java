@@ -21,6 +21,7 @@ import com.qsr.customspd.items.wands.Wand;
 import com.qsr.customspd.items.wands.WandOfFireblast;
 import com.qsr.customspd.james.Alchemist;
 import com.qsr.customspd.james.Alembic;
+import com.qsr.customspd.james.Mixtures;
 import com.qsr.customspd.james.Tonic;
 import com.qsr.customspd.james.WndAlembic;
 import com.qsr.customspd.levels.Level;
@@ -37,6 +38,7 @@ import com.watabou.noosa.Game;
 import com.watabou.noosa.Gizmo;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.Callback;
+import com.watabou.utils.Random;
 import com.watabou.utils.Reflection;
 
 import java.util.ArrayList;
@@ -84,6 +86,8 @@ public class PotionShow {
 			else if (kind < 2 * Alchemist.KINDS) shatters(dir, h, l, frame - start);
 			else if (kind == 2 * Alchemist.KINDS) wands(dir, h, l, frame - start);
 			else if (kind == 2 * Alchemist.KINDS + 1) talent(dir, h, frame - start);
+			else if (kind == 2 * Alchemist.KINDS + 2) rules(h, l);
+			else if (kind <= 2 * Alchemist.KINDS + 2 + Mixtures.COUNT) mixture(dir, h, l, frame - start);
 			else {
 				Game.fixedStep = 0;
 				AutoTest.log((failed == 0 ? "OK" : "FALHA") + " vitrine pocoes, falhas: " + failed);
@@ -170,7 +174,7 @@ public class PotionShow {
 		if (frame == 1) {
 			h.talents.get(1).put(Talent.AL_MANIFEST, 0);
 			Tonic.start(h, Alchemist.FIRE);
-			check(Tonic.current(h) < 0 && Tonic.wand(h, new WandOfFireblast(), 10) == 10, "sem o talento o elemento não gira");
+			check(h.buff(Tonic.class) == null && Tonic.wand(h, new WandOfFireblast(), 10) == 10, "sem o talento o elemento não gira");
 			a.drink(h, Alchemist.FIRE);
 			check(a.count(Alchemist.FIRE) == 1, "sem o talento o frasco de fogo não é gasto à toa");
 			h.talents.get(1).put(Talent.AL_MANIFEST, 1);
@@ -187,7 +191,7 @@ public class PotionShow {
 			check(foes.get(0).HP < 5000, "frasco ácido machuca: " + (5000 - foes.get(0).HP));
 			a.drink(h, Alchemist.FIRE);
 			check(a.count(Alchemist.FIRE) == 0, "beber gasta o frasco");
-			check(Tonic.current(h) == Alchemist.FIRE, "bebeu fogo e ficou fortalecido");
+			check(Tonic.has(h, Alchemist.FIRE), "bebeu fogo e ficou fortalecido");
 		}
 		if (frame == 95 && h.pos == cell(1) && ++wait < 300) {
 			if (h.ready && h.handle(cell(5))) h.next();
@@ -232,7 +236,7 @@ public class PotionShow {
 			h.HP = h.HT / 2;
 			Alchemist.potion(kind).identify();
 			com.qsr.customspd.items.potions.Potion p = Alchemist.potion(kind);
-			check(Alchemist.drink(h, p) && Tonic.current(h) == kind, "beber " + p.name());
+			check(Alchemist.drink(h, p) && Tonic.has(h, kind), "beber " + p.name());
 			int d = Tonic.damage(h, 10), t = Tonic.taken(h, 10);
 			AutoTest.log("  dano 10 vira " + d + ", recebe " + t + ", velocidade " + h.speed() + ", espera do golpe " + h.attackDelay());
 		}
@@ -323,7 +327,179 @@ public class PotionShow {
 		if (f == 18) shot(dir, "arvore");
 		if (f == 19) {
 			hide();
+			start = frame + 1;
 			kind++;
+		}
+	}
+
+	private static void points(Hero h, Talent t, int points) {
+		for (java.util.LinkedHashMap<Talent, Integer> tier : h.talents) if (tier.containsKey(t)) tier.put(t, points);
+		if (h.pointsInTalent(t) != points) h.talents.get(2).put(t, points);
+	}
+
+	/** os 14 talentos (James, 27/12), um por um, pela conta */
+	private static void rules(Hero h, Level l) {
+		clear(l);
+		stand(h, l, 1);
+		Alembic a = Alchemist.alembic(h);
+		for (int k = 0; k < Alchemist.KINDS; k++) while (a.take(k)) ;
+		for (Talent t : Alchemist.OWN) check(h.talents.get(0).containsKey(t) || h.talents.get(1).containsKey(t), "na árvore: " + t.title());
+
+		a.essence = 0;
+		points(h, Talent.AL_HERB_MEAL, 2);
+		Talent.onFoodEaten(h, 0, null);
+		check(a.essence == 20, "Refeição de Ervas: " + a.essence);
+
+		points(h, Talent.AL_NOSE, 2);
+		int known = 0;
+		for (int i = 0; i < 400; i++) if (Random.Int(100) < 25 * h.pointsInTalent(Talent.AL_NOSE)) known++;
+		check(known > 150 && known < 250, "Olfato Apurado: " + known + " de 400");
+		com.qsr.customspd.items.potions.Potion p = new com.qsr.customspd.items.potions.PotionOfPurity();
+		check(p.doPickUp(h, h.pos), "poção apanhada");
+		h.ready = true;
+		p.detachAll(h.belongings.backpack);
+
+		h.HP = h.HT / 5;
+		int before = h.HP;
+		points(h, Talent.AL_EMERGENCY, 2);
+		points(h, Talent.AL_GOOD_DRAUGHT, 3);
+		Mixtures.drink(h, Mixtures.SHELL);
+		check(h.shielding() == 8, "Gole de Emergência: escudo " + h.shielding());
+		check(h.HP - before == Math.round(h.HT * 0.09f), "Bom Trago: curou " + (h.HP - before) + " de " + h.HT);
+		check(Tonic.has(h, Alchemist.HEALING) && Tonic.has(h, Alchemist.PARALYTIC) && Tonic.taken(h, 10) == 5, "Casca Viva: os dois efeitos");
+
+		points(h, Talent.AL_DOUBLE_SIP, 0);
+		Tonic.start(h, Alchemist.STRENGTH);
+		check(h.buffs(Tonic.class).size() == 1, "sem Gole Duplo, um efeito só");
+		points(h, Talent.AL_DOUBLE_SIP, 3);
+		Tonic.start(h, Alchemist.MIND);
+		check(h.buffs(Tonic.class).size() == 2 && Tonic.has(h, Alchemist.STRENGTH), "Gole Duplo: dois efeitos");
+		for (Tonic t : h.buffs(Tonic.class)) if (t.kind == Alchemist.STRENGTH) check(t.left == 7, "a sobra dura 7 turnos: " + t.left);
+		Tonic.start(h, Alchemist.PURITY);
+		check(h.buffs(Tonic.class).size() == 2 && !Tonic.has(h, Alchemist.STRENGTH), "nunca passa de dois");
+		points(h, Talent.AL_DOUBLE_SIP, 0);
+
+		Tonic.start(h, Alchemist.INVISIBILITY);
+		check(Alembic.cost(h, Alchemist.FROST) == 10 && Tonic.damage(h, 10) == 10, "escondido: preparar custa metade e o golpe é normal");
+		Tonic.reveal(h);
+		check(Alembic.cost(h, Alchemist.FROST) == 20, "atacar acaba com a oficina escondida");
+
+		points(h, Talent.AL_BIG_ALEMBIC, 3);
+		int put = 0;
+		while (a.fill(Alchemist.FIRE)) put++;
+		check(put == 9, "Alambique Maior: " + put);
+		points(h, Talent.AL_STEADY_HAND, 2);
+		int kept = 0;
+		for (int i = 0; i < 1000; i++) if (Random.Int(100) < 10 * h.pointsInTalent(Talent.AL_STEADY_HAND)) kept++;
+		check(kept > 150 && kept < 250, "Mão Firme: " + kept + " de 1000");
+		points(h, Talent.AL_STEADY_HAND, 0);
+
+		float weak = 0, strong = 0;
+		for (int i = 0; i < 4000; i++) weak += a.acidRoll(h) / 4000f;
+		points(h, Talent.AL_REINFORCED, 3);
+		for (int i = 0; i < 4000; i++) strong += a.acidRoll(h) / 4000f;
+		check(strong / weak > 1.08f && strong / weak < 1.22f, "Frasco Reforçado: " + weak + " vira " + strong);
+
+		points(h, Talent.AL_HARVEST, 2);
+		points(h, Talent.AL_NO_WASTE, 3);
+		Mob dead = foe(l, new Gnoll(), cell(5));
+		a.essence = 0;
+		dead.die(null);
+		check(a.essence == 14, "Colheita de Essência: " + a.essence);
+		dead = foe(l, new Gnoll(), cell(5));
+		dead.HP = 1;
+		a.essence = 0;
+		Alchemist.hurt(h, dead, 5);
+		check(!dead.isAlive() && a.essence == 29, "Nada se Perde: " + a.essence);
+
+		points(h, Talent.AL_TANNED, 2);
+		Alchemist.fumes(h);
+		check(h.isImmune(com.qsr.customspd.actors.buffs.Burning.class) && h.isImmune(com.qsr.customspd.actors.blobs.ToxicGas.class), "Pele Curtida: imune com 2 pontos");
+		points(h, Talent.AL_TANNED, 1);
+		check(!h.isImmune(com.qsr.customspd.actors.buffs.Burning.class) && h.resist(com.qsr.customspd.actors.buffs.Burning.class) < 0.6f, "Pele Curtida: metade com 1 ponto");
+		Buff.detach(h, Alchemist.Fumes.class);
+
+		points(h, Talent.AL_LIVING_ELEMENT, 3);
+		Mob foe = foe(l, new Gnoll(), cell(2));
+		Tonic.start(h, Alchemist.TOXIC);
+		int touched = 0;
+		for (int i = 0; i < 400; i++) {
+			Tonic.onDefend(h, foe);
+			if (foe.buff(com.qsr.customspd.actors.buffs.Poison.class) != null) touched++;
+			Buff.detach(foe, com.qsr.customspd.actors.buffs.Poison.class);
+		}
+		check(touched > 80 && touched < 160, "Elemento Vivo: " + touched + " de 400");
+		points(h, Talent.AL_LIVING_ELEMENT, 0);
+
+		points(h, Talent.AL_STICKY_ACID, 2);
+		points(h, Talent.AL_UNSTABLE, 1);
+		check(Mixtures.unlocked(h, Mixtures.STEAM) && !Mixtures.unlocked(h, Mixtures.SHARDS), "1 ponto: 2 misturas");
+		points(h, Talent.AL_UNSTABLE, 3);
+		check(Mixtures.unlocked(h, Mixtures.GIANT), "3 pontos: 6 misturas");
+		while (a.take(Alchemist.FIRE)) ;
+		a.fill(Alchemist.FIRE);
+		a.fill(Alchemist.TOXIC);
+		a.fill(Alchemist.FROST);
+		a.fill(Alchemist.STRENGTH);
+		a.fill(Alchemist.HEALING);
+		a.fill(Alchemist.PARALYTIC);
+		kind++;
+		start = frame + 1;
+	}
+
+	/** cada mistura filmada; a primeira começa pelo menu e por um frasco ácido */
+	private static void mixture(String dir, Hero h, Level l, int f) {
+		int mix = kind - 2 * Alchemist.KINDS - 3;
+		Alembic a = Alchemist.alembic(h);
+		if (f == 0) {
+			clear(l);
+			stand(h, l, mix == Mixtures.GIANT ? 4 : 1);
+			h.sprite.scale.set(1);
+			for (com.qsr.customspd.actors.buffs.ShieldBuff b : h.buffs(com.qsr.customspd.actors.buffs.ShieldBuff.class)) b.detach();
+			foe(l, new Gnoll(), cell(mix == Mixtures.GIANT ? 5 : 6));
+			if (Mixtures.thrown(mix)) {
+				foe(l, new Gnoll(), cell(6) - l.width());
+				foe(l, new Gnoll(), cell(7));
+				if (mix == 0) GameScene.show(new WndAlembic(a, h));
+			}
+		}
+		if (mix == 0 && f == 8) {
+			shot(dir, "menu_misturas");
+			hide();
+			new WndAlembic(a, h).mixture(0);
+		}
+		if (mix == 0 && f == 14) {
+			shot(dir, "menu_nuvem");
+			hide();
+		}
+		if (f == 20) {
+			if (Mixtures.thrown(mix)) new Mixtures.Flask(mix).cast(h, cell(6));
+			else Mixtures.drink(h, mix);
+		}
+		if (mix == Mixtures.GIANT && (f == 50 || f == 62 || f == 74) && h.ready && h.handle(foes.get(0).pos)) h.next();
+		if (f >= 16 && f < 90 && f % 2 == 0) shot(dir, String.format("mistura_%d_%02d", mix, f));
+		if (f == 100) {
+			if (Mixtures.thrown(mix)) {
+				StringBuilder what = new StringBuilder();
+				int hurt = 0;
+				for (Mob m : foes) {
+					hurt += 5000 - m.HP;
+					for (Buff b : m.buffs()) what.append(" ").append(b.getClass().getSimpleName());
+				}
+				check(hurt > 0 && foes.get(0).HP < 5000 && foes.get(2).HP < 5000, Mixtures.name(mix) + ": dano " + hurt + "," + what);
+			} else {
+				check(h.buffs(Tonic.class).size() == 2, Mixtures.name(mix) + ": dois efeitos juntos");
+				if (mix == Mixtures.GIANT) {
+					check(h.sprite.scale.x > 1.2f, "Sangue de Gigante: cresceu");
+					Bundle b = new Bundle();
+					b.put("t", h.buff(Tonic.class));
+					check(((Tonic) b.get("t")).kind == h.buff(Tonic.class).kind, "mistura salva igual");
+					for (Tonic t : h.buffs(Tonic.class)) t.detach();
+					check(h.sprite.scale.x == 1f, "Sangue de Gigante: voltou ao tamanho");
+				}
+			}
+			kind++;
+			start = frame + 1;
 		}
 	}
 

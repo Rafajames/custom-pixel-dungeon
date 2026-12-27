@@ -533,7 +533,7 @@ public class Hero extends Char {
 	
 	@Override
 	public int attackSkill( Char target ) {
-		if (com.qsr.customspd.james.Tonic.sure(this)) return INFINITE_ACCURACY; //Alquimista: Visão Mental
+		if (com.qsr.customspd.james.Tonic.sure(this)) return INFINITE_ACCURACY; //Alquimista: frasco ácido com a Visão Mental
 		KindOfWeapon wep = belongings.attackingWeapon();
 		
 		float accuracy = 1;
@@ -592,7 +592,6 @@ public class Hero extends Char {
 			evasion /= 2;
 		}
 
-		evasion = com.qsr.customspd.james.Tonic.evasion(this, evasion); //Alquimista: Levitação
 		evasion = com.qsr.customspd.james.MetaForm.evasion(this, evasion); //Metamorfa: pássaro desvia mais
 		evasion = com.qsr.customspd.james.DruidTalents.evasion(this, evasion); //Druida: Jardim Vivo +3
 		evasion = com.qsr.customspd.james.ClassTalents.evasion(evasion); //Andarilho do Véu: Corpo Ausente
@@ -699,7 +698,7 @@ public class Hero extends Char {
 
 		dmg = com.qsr.customspd.james.ClassEdge.damage(this, dmg); //bônus por nível de quem ficava para trás
 
-		dmg = com.qsr.customspd.james.Tonic.damage(this, dmg); //Alquimista: Força e Invisibilidade
+		dmg = com.qsr.customspd.james.Tonic.damage(this, dmg); //Alquimista: Força
 		dmg = com.qsr.customspd.james.MetaForm.damage(this, dmg); //Metamorfa: urso bate mais, pássaro menos
 
 		if (dmg < 0) dmg = 0;
@@ -772,7 +771,7 @@ public class Hero extends Char {
 	
 	public float attackDelay() {
 		//Metamorfa: o lobo ataca mais rápido com pontos extras
-		return com.qsr.customspd.james.Tonic.delay(this, com.qsr.customspd.james.MetaForm.delay(this, baseAttackDelay()));
+		return com.qsr.customspd.james.MetaForm.delay(this, baseAttackDelay());
 	}
 
 	private float baseAttackDelay() {

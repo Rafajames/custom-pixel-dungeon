@@ -4,7 +4,10 @@ import com.qsr.customspd.Assets;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Actor;
 import com.qsr.customspd.actors.Char;
+import com.qsr.customspd.actors.buffs.Buff;
+import com.qsr.customspd.actors.buffs.Ooze;
 import com.qsr.customspd.actors.hero.Hero;
+import com.qsr.customspd.actors.hero.Talent;
 import com.qsr.customspd.assets.Asset;
 import com.qsr.customspd.assets.GeneralAsset;
 import com.qsr.customspd.effects.Splash;
@@ -71,7 +74,7 @@ public class Alembic extends Item {
 	public String desc() {
 		String d = Tr.t("A small copper still that brews potions anywhere. Each slain enemy fills it with essence, and essence becomes a flask of a potion you already know. Two equal seeds also become the potion of that seed.\n\nDrink a flask to empower yourself, or throw fire, frost, toxic, paralytic and levitation flasks to attack. The acid flask is your regular attack and never runs out. Upgrading the alembic makes every flask stronger.");
 		if (Dungeon.hero != null) d += "\n\n" + Tr.t("Acid flask: _%1$d to %2$d_ damage.", acidMin(Dungeon.hero), acidMax(Dungeon.hero));
-		return d + "\n" + Tr.t("Essence: _%1$d/%2$d_. Flasks: _%3$d/%4$d_.", essence, MAX, count(), CAPACITY);
+		return d + "\n" + Tr.t("Essence: _%1$d/%2$d_. Flasks: _%3$d/%4$d_.", essence, MAX, count(), capacity(Dungeon.hero));
 	}
 
 	@Override
@@ -116,6 +119,23 @@ public class Alembic extends Item {
 		updateQuickslot();
 	}
 
+	/** Alambique Maior: uma vaga por ponto */
+	public static int capacity(Hero hero) {
+		return CAPACITY + (hero == null ? 0 : hero.pointsInTalent(Talent.AL_BIG_ALEMBIC));
+	}
+
+	/** Mão Firme: o frasco jogado não foi gasto? */
+	boolean steady(Hero hero) {
+		if (Random.Int(100) >= 10 * hero.pointsInTalent(Talent.AL_STEADY_HAND)) return false;
+		GLog.p(Tr.t("Steady hand: the flask was not spent."));
+		return true;
+	}
+
+	/** o que gasta agora: escondido (Invisibilidade), metade */
+	public static int cost(Hero hero, int kind) {
+		return Tonic.has(hero, Alchemist.INVISIBILITY) ? cost(kind) / 2 : cost(kind);
+	}
+
 	/** a Cura gasta o triplo */
 	public static int cost(int kind) {
 		return kind == Alchemist.HEALING ? 3 * COST : COST;
@@ -127,7 +147,7 @@ public class Alembic extends Item {
 	}
 
 	public boolean fill(int kind) {
-		if (count() >= CAPACITY) return false;
+		if (count() >= capacity(Dungeon.hero)) return false;
 		flasks[kind]++;
 		updateQuickslot();
 		return true;
@@ -136,20 +156,20 @@ public class Alembic extends Item {
 	/** gasta um turno e a essência; diz se preparou */
 	public boolean brew(Hero hero, int kind) {
 		if (!hero.ready || !brewable(kind)) return false;
-		if (count() >= CAPACITY) {
-			GLog.w(Tr.t("The alembic only holds %d flasks.", CAPACITY));
+		if (count() >= capacity(Dungeon.hero)) {
+			GLog.w(Tr.t("The alembic only holds %d flasks.", capacity(hero)));
 			return false;
 		}
-		if (essence < cost(kind)) {
+		if (essence < cost(hero, kind)) {
 			GLog.w(Tr.t("Not enough essence: defeat enemies to fill the alembic."));
 			return false;
 		}
-		essence -= cost(kind);
+		essence -= cost(hero, kind);
 		fill(kind);
 		Sample.INSTANCE.play(Assets.Sounds.PUFF);
 		hero.sprite.operate(hero.pos);
 		hero.busy();
-		hero.spend(1f);
+		hero.spend(Tonic.time(hero));
 		return true;
 	}
 
@@ -178,10 +198,10 @@ public class Alembic extends Item {
 		Sample.INSTANCE.play(Assets.Sounds.PUFF);
 		hero.sprite.operate(hero.pos);
 		hero.busy();
-		hero.spend(1f);
+		hero.spend(Tonic.time(hero));
 	}
 
-	private boolean take(int kind) {
+	public boolean take(int kind) {
 		if (flasks[kind] <= 0) return false;
 		flasks[kind]--;
 		updateQuickslot();
@@ -195,7 +215,7 @@ public class Alembic extends Item {
 		}
 		if (!hero.ready || !take(kind)) return;
 		hero.busy();
-		hero.spend(1f);
+		hero.spend(Tonic.time(hero));
 		Alchemist.drinkFlask(hero, kind);
 		Sample.INSTANCE.play(Assets.Sounds.DRINK);
 		hero.sprite.operate(hero.pos);
@@ -206,7 +226,9 @@ public class Alembic extends Item {
 		GameScene.selectCell(new CellSelector.Listener() {
 			@Override
 			public void onSelect(Integer target) {
-				if (target != null && hero.ready && take(kind)) new Flask(kind).cast(hero, target);
+				if (target == null || !hero.ready || count(kind) == 0) return;
+				if (!steady(hero)) take(kind);
+				new Flask(kind).cast(hero, target);
 			}
 			@Override
 			public String prompt() {
@@ -227,7 +249,8 @@ public class Alembic extends Item {
 	}
 
 	public int acidRoll(Hero hero) {
-		return Random.NormalIntRange(acidMin(hero), acidMax(hero));
+		//Frasco Reforçado
+		return Math.round(Random.NormalIntRange(acidMin(hero), acidMax(hero)) * (1 + 0.05f * hero.pointsInTalent(Talent.AL_REINFORCED)));
 	}
 
 	public void throwAcid(final Hero hero) {
@@ -245,11 +268,12 @@ public class Alembic extends Item {
 	}
 
 	/** corta o arremesso no alcance dele */
-	private static int reach(Hero user, int full) {
-		if (Dungeon.level.distance(user.pos, full) <= RANGE) return full;
+	static int reach(Hero user, int full) {
+		int range = RANGE + Tonic.reach(user);
+		if (Dungeon.level.distance(user.pos, full) <= range) return full;
 		int last = user.pos;
 		for (int cell : new Ballistica(user.pos, full, Ballistica.STOP_TARGET).path) {
-			if (Dungeon.level.distance(user.pos, cell) > RANGE) break;
+			if (Dungeon.level.distance(user.pos, cell) > range) break;
 			last = cell;
 			if (cell == full) break;
 		}
@@ -300,6 +324,11 @@ public class Alembic extends Item {
 		}
 
 		@Override
+		public float castDelay(Char user, int dst) {
+			return super.castDelay(user, dst) * Tonic.time(user);
+		}
+
+		@Override
 		public void onThrow(int cell) {
 			parent = null;
 			if (Dungeon.level.heroFOV[cell]) Splash.at(cell, 0x9BDB3C, 6);
@@ -308,7 +337,14 @@ public class Alembic extends Item {
 				Sample.INSTANCE.play(Assets.Sounds.SHATTER, 0.6f, 1.2f);
 				Dungeon.level.pressCell(cell);
 			} else {
-				curUser.shoot(enemy, this);
+				Alchemist.flaskHit = true;
+				try {
+					//Ácido Grudento
+					if (curUser.shoot(enemy, this) && enemy.isAlive() && curUser.hasTalent(Talent.AL_STICKY_ACID))
+						Buff.affect(enemy, Ooze.class).set(1 + curUser.pointsInTalent(Talent.AL_STICKY_ACID));
+				} finally {
+					Alchemist.flaskHit = false;
+				}
 			}
 		}
 	}
@@ -337,6 +373,11 @@ public class Alembic extends Item {
 		@Override
 		public int throwPos(Hero user, int dst) {
 			return reach(user, super.throwPos(user, dst));
+		}
+
+		@Override
+		public float castDelay(Char user, int dst) {
+			return super.castDelay(user, dst) * Tonic.time(user);
 		}
 
 		@Override

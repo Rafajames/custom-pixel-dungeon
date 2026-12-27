@@ -30,7 +30,6 @@ import com.qsr.customspd.assets.Asset;
 import com.qsr.customspd.assets.GeneralAsset;
 import com.qsr.customspd.effects.Speck;
 import com.qsr.customspd.items.potions.PotionOfHealing;
-import com.qsr.customspd.items.weapon.missiles.MissileWeapon;
 import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.scenes.GameScene;
 import com.qsr.customspd.ui.BuffIndicator;
@@ -48,7 +47,8 @@ import kotlin.Pair;
 
 /**
  * O Alquimista fortalecido pela poção que bebeu. Ele não se transforma: o elemento gira em volta dele (TonicFx).
- * Um efeito por vez; beber outra troca.
+ * Beber outra troca o efeito, menos com o Gole Duplo e nas misturas (Mixtures). Nada aqui imita outro personagem
+ * (James, 27/12: invisível e golpe forte é só do Ladino): fora os elementos, as poções ajudam a alquimia.
  */
 public class Tonic extends Buff implements SceneFx.Drawn {
 
@@ -56,26 +56,30 @@ public class Tonic extends Buff implements SceneFx.Drawn {
 	public static final int TURNS = 15;
 
 	public static final String[] TITLES = {Tr.n("Giant's Strength"), Tr.n("Endless Vigor"), Tr.n("Blood of Fire"), Tr.n("Skin of Ice"),
-			Tr.n("Venom Veins"), Tr.n("Skin of Stone"), Tr.n("Lightning Hands"), Tr.n("Shadow Strike"), Tr.n("Feather Body"),
+			Tr.n("Venom Veins"), Tr.n("Skin of Stone"), Tr.n("Lightning Hands"), Tr.n("Hidden Workshop"), Tr.n("Feather Body"),
 			Tr.n("Hawk's Eye"), Tr.n("Pure Body"), Tr.n("Bright Mind")};
 
 	private static final String[] ABOUT = {
-			Tr.n("Blows and flasks deal 30% more damage, and blows push the enemy back."),
+			Tr.n("Blows and flasks deal 30% more damage."),
 			Tr.n("Recovers 2% of maximum health each turn."),
 			Tr.n("Does not burn, and every hit sets the enemy on fire."),
 			Tr.n("Takes 40% less damage, does not freeze, and chills whoever strikes him up close."),
 			Tr.n("Immune to poison and toxic gas, and leaves a trail of toxic gas."),
 			Tr.n("Takes half the damage, and is immune to paralysis."),
-			Tr.n("Runs, and attacks twice as fast."),
-			Tr.n("The first hit deals twice the damage."),
-			Tr.n("Floats, and dodges twice as much."),
-			Tr.n("Sees enemies through walls and never misses."),
+			Tr.n("Runs, and brews, drinks and throws flasks in half the time."),
+			Tr.n("While unseen, brewing a flask costs half the essence. Attacking ends the effect."),
+			Tr.n("Floats, and throws flasks 3 tiles farther."),
+			Tr.n("Sees enemies through walls, and the acid flask never misses."),
 			Tr.n("Nothing bad sticks to him: poison, fire, gas, blindness, weakness."),
 			Tr.n("Gains 50% more experience.")};
 
 	public int kind = -1;
 	public int left = 0;
 	private int total = TURNS;
+	/** Gole Duplo: já é a sobra da poção anterior */
+	private boolean fading = false;
+	/** Sangue de Gigante: ele cresce */
+	private boolean giant = false;
 
 	private TonicFx fx;
 
@@ -89,14 +93,39 @@ public class Tonic extends Buff implements SceneFx.Drawn {
 		return wandOf(kind) == null || hero.pointsInTalent(Talent.AL_MANIFEST) > 0;
 	}
 
+	/** beber outra apaga a anterior; com o Gole Duplo a anterior ainda fica 3, 5 ou 7 turnos */
 	public static void start(Hero hero, int kind) {
 		if (!ready(hero, kind)) return;
-		Tonic t = hero.buff(Tonic.class);
-		if (t != null) t.detach();
-		t = new Tonic();
+		fade(hero, kind);
+		add(hero, kind, turns(hero, kind), false);
+	}
+
+	/** mistura: os dois efeitos entram juntos */
+	static void mix(Hero hero, int first, int second, boolean giant) {
+		fade(hero, first);
+		for (Tonic t : hero.buffs(Tonic.class)) if (t.kind == second) t.detach();
+		int turns = hero.subClass == HeroSubClass.ELIXIRIST ? TURNS * 3 / 2 : TURNS;
+		add(hero, first, turns, giant);
+		add(hero, second, turns, false);
+	}
+
+	private static void fade(Hero hero, int kind) {
+		int points = hero.pointsInTalent(Talent.AL_DOUBLE_SIP);
+		for (Tonic t : hero.buffs(Tonic.class)) {
+			if (points == 0 || t.fading || t.kind == kind) t.detach();
+			else {
+				t.fading = true;
+				t.left = Math.min(t.left, 1 + 2 * points);
+			}
+		}
+	}
+
+	private static void add(Hero hero, int kind, int turns, boolean giant) {
+		Tonic t = new Tonic();
 		//antes de entrar: o desenho e as proteções dependem do tipo
 		t.kind = kind;
-		t.total = t.left = turns(hero, kind);
+		t.total = t.left = turns;
+		t.giant = giant;
 		t.setImmunities();
 		t.attachTo(hero);
 		if (kind == Alchemist.PURITY) {
@@ -113,10 +142,10 @@ public class Tonic extends Buff implements SceneFx.Drawn {
 		}
 	}
 
-	/** o efeito atual, ou -1 */
-	public static int current(Char ch) {
-		Tonic t = ch == null ? null : ch.buff(Tonic.class);
-		return t == null ? -1 : t.kind;
+	/** este efeito está valendo? (o Gole Duplo e as misturas deixam mais de um) */
+	public static boolean has(Char ch, int kind) {
+		if (ch != null) for (Tonic t : ch.buffs(Tonic.class)) if (t.kind == kind) return true;
+		return false;
 	}
 
 	private void setImmunities() {
@@ -143,16 +172,22 @@ public class Tonic extends Buff implements SceneFx.Drawn {
 
 	/** golpes e frascos do herói */
 	public static int damage(Hero hero, int dmg) {
-		switch (current(hero)) {
-			case Alchemist.STRENGTH: return Math.round(dmg * 1.3f);
-			case Alchemist.INVISIBILITY: return dmg * 2;
-			default: return dmg;
-		}
+		return has(hero, Alchemist.STRENGTH) ? Math.round(dmg * 1.3f) : dmg;
+	}
+
+	/** quanto demora preparar, beber ou jogar um frasco */
+	static float time(Char ch) {
+		return has(ch, Alchemist.HASTE) ? 0.5f : 1f;
+	}
+
+	/** casas a mais para jogar frascos */
+	static int reach(Char ch) {
+		return has(ch, Alchemist.LEVITATION) ? 3 : 0;
 	}
 
 	/** Experiência (James, 27/12): além do nível, metade a mais de experiência por uns turnos */
 	public static int exp(Hero hero, int exp) {
-		return current(hero) == Alchemist.EXPERIENCE ? Math.round(exp * 1.5f) : exp;
+		return has(hero, Alchemist.EXPERIENCE) ? Math.round(exp * 1.5f) : exp;
 	}
 
 	/** James (27/12): a varinha do mesmo elemento da poção que gira nele bate mais forte */
@@ -175,64 +210,60 @@ public class Tonic extends Buff implements SceneFx.Drawn {
 	}
 
 	public static int wand(Hero hero, Wand wand, int dmg) {
-		if (dmg <= 0 || wand.getClass() != wandOf(current(hero))) return dmg;
-		//o que sobra da conta vira chance de +1: com dano baixo o bônus também aparece
-		return (int) (dmg * wandBonus(hero) + Random.Float());
+		if (dmg <= 0 || hero == null || hero.pointsInTalent(Talent.AL_MANIFEST) == 0) return dmg;
+		for (Tonic t : hero.buffs(Tonic.class))
+			//o que sobra da conta vira chance de +1: com dano baixo o bônus também aparece
+			if (wand.getClass() == wandOf(t.kind)) return (int) (dmg * wandBonus(hero) + Random.Float());
+		return dmg;
 	}
 
 	public static int taken(Hero hero, int dmg) {
 		if (dmg <= 0) return dmg;
-		switch (current(hero)) {
-			case Alchemist.FROST: return Math.max(1, Math.round(dmg * 0.6f));
-			case Alchemist.PARALYTIC: return Math.max(1, Math.round(dmg * 0.5f));
-			default: return dmg;
-		}
-	}
-
-	public static float evasion(Hero hero, float evasion) {
-		return current(hero) == Alchemist.LEVITATION ? evasion * 2 : evasion;
+		//as duas peles juntas não somam: vale a mais forte
+		if (has(hero, Alchemist.PARALYTIC)) return Math.max(1, Math.round(dmg * 0.5f));
+		return has(hero, Alchemist.FROST) ? Math.max(1, Math.round(dmg * 0.6f)) : dmg;
 	}
 
 	public static boolean sure(Hero hero) {
-		return current(hero) == Alchemist.MIND;
-	}
-
-	public static float delay(Hero hero, float delay) {
-		return current(hero) == Alchemist.HASTE ? delay / 2 : delay;
+		return has(hero, Alchemist.MIND) && hero.belongings.attackingWeapon() instanceof Alembic.Acid;
 	}
 
 	public static void onHit(Hero hero, Char enemy) {
-		Tonic t = hero.buff(Tonic.class);
-		if (t == null) return;
-		if (t.kind == Alchemist.FIRE) Buff.affect(enemy, Burning.class).reignite(enemy);
-		else if (t.kind == Alchemist.INVISIBILITY) t.detach(); //o golpe da sombra é um só
-		else if (t.kind == Alchemist.STRENGTH && !(hero.belongings.attackingWeapon() instanceof MissileWeapon)) t.push = enemy.id();
+		if (has(hero, Alchemist.FIRE)) Buff.affect(enemy, Burning.class).reignite(enemy);
+		reveal(hero);
 	}
 
-	static void spendShadow(Hero hero) {
-		Tonic t = hero.buff(Tonic.class);
-		if (t != null && t.kind == Alchemist.INVISIBILITY) t.detach();
-	}
-
-	private int push = 0;
-
-	/** depois do golpe, com a vida já descontada */
-	public static void afterHit(Hero hero, Char enemy) {
-		Tonic t = hero.buff(Tonic.class);
-		if (t == null || t.push != enemy.id()) return;
-		t.push = 0;
-		if (enemy.isAlive()) Alchemist.nudge(hero, enemy);
+	/** atacar acaba com a oficina escondida */
+	public static void reveal(Hero hero) {
+		for (Tonic t : hero.buffs(Tonic.class)) if (t.kind == Alchemist.INVISIBILITY) t.detach();
 	}
 
 	public static void onDefend(Hero hero, Char enemy) {
-		if (current(hero) == Alchemist.FROST && Dungeon.level.adjacent(hero.pos, enemy.pos)) {
+		if (!Dungeon.level.adjacent(hero.pos, enemy.pos)) return;
+		if (has(hero, Alchemist.FROST)) {
 			if (Random.Int(3) == 0) Buff.affect(enemy, Frost.class, 3f);
 			else Buff.prolong(enemy, Chill.class, 5f);
+		}
+		//Elemento Vivo: quem bate de perto pode sofrer o elemento que gira
+		int chance = 10 * hero.pointsInTalent(Talent.AL_LIVING_ELEMENT);
+		if (chance == 0) return;
+		for (Tonic t : hero.buffs(Tonic.class)) if (wandOf(t.kind) != null && Random.Int(100) < chance) t.touch(enemy);
+	}
+
+	private void touch(Char enemy) {
+		switch (kind) {
+			case Alchemist.FIRE: Buff.affect(enemy, Burning.class).reignite(enemy); break;
+			case Alchemist.FROST: Buff.affect(enemy, Frost.class, 3f); break;
+			case Alchemist.TOXIC: Buff.affect(enemy, Poison.class).set(3 + Dungeon.scalingDepth() / 3); break;
+			case Alchemist.PARALYTIC: Buff.prolong(enemy, Cripple.class, 5f); break;
+			case Alchemist.HASTE: Buff.prolong(enemy, Paralysis.class, 2f); break;
+			case Alchemist.LEVITATION: Buff.prolong(enemy, Vertigo.class, 3f); break;
+			default:
 		}
 	}
 
 	public static void trail(Hero hero, int cell) {
-		if (current(hero) == Alchemist.TOXIC && !Dungeon.level.solid[cell])
+		if (has(hero, Alchemist.TOXIC) && !Dungeon.level.solid[cell])
 			GameScene.add(Blob.seed(cell, 30, ToxicGas.class));
 	}
 
@@ -252,7 +283,16 @@ public class Tonic extends Buff implements SceneFx.Drawn {
 	@Override
 	public void fx(boolean on) {
 		if (fx != null) fx.stop();
-		fx = on && target != null && target.sprite != null && target.sprite.parent != null ? new TonicFx(target.sprite, kind) : null;
+		fx = null;
+		if (target == null || target.sprite == null) return;
+		if (giant) {
+			target.sprite.scale.set(on ? 1.25f : 1f);
+			target.sprite.place(target.pos);
+		}
+		if (!on || target.sprite.parent == null) return;
+		int turn = 0;
+		for (Tonic t : target.buffs(Tonic.class)) if (t != this) turn++;
+		fx = new TonicFx(target.sprite, kind, turn);
 	}
 
 	@Override
@@ -309,7 +349,7 @@ public class Tonic extends Buff implements SceneFx.Drawn {
 		return kind < 0 ? "" : about(kind) + "\n\n" + Tr.t("Turns remaining: ") + left + ".";
 	}
 
-	private static final String KIND = "kind", LEFT = "left", TOTAL = "total";
+	private static final String KIND = "kind", LEFT = "left", TOTAL = "total", FADING = "fading", GIANT = "giant";
 
 	@Override
 	public void storeInBundle(Bundle bundle) {
@@ -317,6 +357,8 @@ public class Tonic extends Buff implements SceneFx.Drawn {
 		bundle.put(KIND, kind);
 		bundle.put(LEFT, left);
 		bundle.put(TOTAL, total);
+		bundle.put(FADING, fading);
+		bundle.put(GIANT, giant);
 	}
 
 	@Override
@@ -325,6 +367,8 @@ public class Tonic extends Buff implements SceneFx.Drawn {
 		kind = bundle.getInt(KIND);
 		left = bundle.getInt(LEFT);
 		total = Math.max(1, bundle.getInt(TOTAL));
+		fading = bundle.getBoolean(FADING);
+		giant = bundle.getBoolean(GIANT);
 		setImmunities();
 	}
 }

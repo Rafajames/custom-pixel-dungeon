@@ -127,6 +127,7 @@ public class ClassTalents {
 			case CLERIC: return null;
 			//Druida: faixa 1 e faixa 2 com 4 cada (os poderes liberam pelo nível)
 			case DRUID: return DruidTalents.OWN;
+			case ALCHEMIST: return Alchemist.OWN;
 			default: return null;
 		}
 	}

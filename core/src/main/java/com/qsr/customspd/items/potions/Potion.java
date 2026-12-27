@@ -392,6 +392,31 @@ public class Potion extends Item {
 		return com.qsr.customspd.james.Alchemist.is(Dungeon.hero) && com.qsr.customspd.james.Alchemist.kindOf(this) >= 0;
 	}
 
+	/** Alquimista, Olfato Apurado: cada poção só é cheirada uma vez */
+	private boolean sniffed = false;
+	private static final String SNIFFED = "sniffed";
+
+	@Override
+	public boolean doPickUp(Hero hero, int pos) {
+		if (!sniffed && !isKnown() && hero.hasTalent(com.qsr.customspd.actors.hero.Talent.AL_NOSE)) {
+			sniffed = true;
+			com.qsr.customspd.james.Alchemist.sniff(this);
+		}
+		return super.doPickUp(hero, pos);
+	}
+
+	@Override
+	public void storeInBundle(com.watabou.utils.Bundle bundle) {
+		super.storeInBundle(bundle);
+		if (sniffed) bundle.put(SNIFFED, true);
+	}
+
+	@Override
+	public void restoreFromBundle(com.watabou.utils.Bundle bundle) {
+		super.restoreFromBundle(bundle);
+		sniffed = bundle.getBoolean(SNIFFED);
+	}
+
 	/** as que ele usa só nele se quebram como no jogo normal */
 	private boolean alchemistThrows() {
 		return forAlchemist() && com.qsr.customspd.james.Alchemist.throwable(com.qsr.customspd.james.Alchemist.kindOf(this));

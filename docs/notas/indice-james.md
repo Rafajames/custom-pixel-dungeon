@@ -57,6 +57,7 @@ Notas: [poderes-talentos.md](poderes-talentos.md), [personagens/](personagens/).
 | `Alchemist` | Alquimista: kit, beber e jogar cada poção |
 | `Alembic` | Alambique de bolso do Alquimista: essência, frascos e frasco ácido |
 | `WndAlembic` | Menu do alambique |
+| `Mixtures` | As 6 misturas do Mestre das Misturas (dois frascos viram um) |
 | `Tonic` | Alquimista fortalecido pela poção que bebeu |
 | `TonicFx` | O elemento girando em volta do Alquimista |
 | `FormFx` | Druida Elemental: efeito da transformação |
