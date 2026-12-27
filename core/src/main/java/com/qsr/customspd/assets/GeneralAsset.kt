@@ -1616,4 +1616,10 @@ enum class GeneralAsset(override val path: String) : Asset {
     JAMES_DRINK_COFFEE("sprites/items/james_drink_coffee.png"),
     JAMES_DRINK_TEA("sprites/items/james_drink_tea.png"),
     JAMES_DRINK_VITAMIN("sprites/items/james_drink_vitamin.png"),
+    TALENT_ICON_JAMES_SP_ETERNAL_ICE("interfaces/talent_icons/james_sp_eternal_ice.png"),
+    TALENT_ICON_JAMES_SP_SHATTER("interfaces/talent_icons/james_sp_shatter.png"),
+    TALENT_ICON_JAMES_WR_BULWARK("interfaces/talent_icons/james_wr_bulwark.png"),
+    TALENT_ICON_JAMES_WR_LAST_STAND("interfaces/talent_icons/james_wr_last_stand.png"),
+    JAMES_ICE_BLOCK("effects/james_ice_block.png"),
+    JAMES_ICE_CRACK("effects/james_ice_crack.png"),
 }

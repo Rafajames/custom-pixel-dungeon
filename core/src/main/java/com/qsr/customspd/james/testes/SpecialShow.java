@@ -125,7 +125,13 @@ public class SpecialShow {
 			for (Mob m : foes) for (Buff buff : m.buffs().toArray(new Buff[0])) if (buff.type == Buff.buffType.NEGATIVE) buff.detach();
 		}
 		if (frame == USE) {
-			if (cls == HeroClass.SPECTRAL) enemy.HP = enemy.HT;
+			if (cls == HeroClass.SPECTRAL) {
+				enemy.HP = enemy.HT;
+				//Gelo Eterno: a investida também põe o bloco de gelo
+				for (java.util.LinkedHashMap<com.qsr.customspd.actors.hero.Talent, Integer> tier : hero.talents) {
+					if (tier.containsKey(com.qsr.customspd.actors.hero.Talent.SP_ETERNAL_ICE)) tier.put(com.qsr.customspd.actors.hero.Talent.SP_ETERNAL_ICE, 3);
+				}
+			}
 			hp = enemy.HP;
 			others = 0;
 			for (Mob m : foes) if (m != enemy) others += m.HP;
@@ -165,7 +171,18 @@ public class SpecialShow {
 			if (cls == HeroClass.DRUID) check(hero.buff(BeeSwarm.class) == null, "abelhas foram embora");
 			if (cls == HeroClass.SUMMONER) check(hero.buff(SoulLink.class) == null, "elo acabou");
 		}
-		if (cls == HeroClass.SPECTRAL && frame == USE + 28) check(enemy.buff(Frost.class) != null, "congelou");
+		if (cls == HeroClass.SPECTRAL && frame == USE + 28) {
+			Frost ice = enemy.buff(Frost.class);
+			check(ice != null, "congelou");
+			com.qsr.customspd.james.EternalIce block = com.qsr.customspd.james.EternalIce.of(enemy);
+			check(block != null, "bloco do Gelo Eterno em volta");
+			//ao reabrir o jogo o inimigo ganha o desenho de novo por aqui
+			if (ice != null && block != null) {
+				block.killAndErase();
+				ice.fx(true);
+				check(com.qsr.customspd.james.EternalIce.of(enemy) != null, "o bloco volta ao reabrir o jogo");
+			}
+		}
 		Vitrine.camera();
 		if (frame >= SHOW) Vitrine.capture(dir, String.format("especial_%s_%03d", cls, frame - SHOW));
 		if (++frame > length(cls)) {

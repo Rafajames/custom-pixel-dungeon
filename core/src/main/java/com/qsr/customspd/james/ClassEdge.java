@@ -1,5 +1,6 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.actors.Char;
 import com.qsr.customspd.actors.hero.Hero;
 import com.qsr.customspd.actors.hero.HeroClass;
 import com.qsr.customspd.actors.hero.HeroSubClass;
@@ -99,6 +100,14 @@ public class ClassEdge {
 		if (hero.heroClass == null || dmg <= 0) return dmg;
 		if (hero.subClass == HeroSubClass.BATTLEMAGE || MetaForm.current(hero) >= 0) return dmg;
 		return Math.max(1, Math.round(dmg * takenPercent(hero.heroClass) / 100f));
+	}
+
+	/** um golpe só tira do herói no máximo esta parte da vida máxima (James, 27/12) */
+	public static final int BLOW_CAP = 80;
+
+	/** dano de um golpe já com o teto; vale só para o herói, e com 80% da vida ou menos ele continua podendo morrer */
+	public static int blow(Char target, int dmg) {
+		return target instanceof Hero ? Math.min(dmg, Math.max(1, target.HT * BLOW_CAP / 100)) : dmg;
 	}
 
 	/** linha do dano recebido na descrição da classe */

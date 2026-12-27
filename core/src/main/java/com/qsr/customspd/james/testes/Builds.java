@@ -58,10 +58,10 @@ class Builds {
 
 	private static ArrayList<Talent> order(HeroClass cls) {
 		ArrayList<Talent> hit = new ArrayList<>(), hold = new ArrayList<>(), out = new ArrayList<>();
-		java.util.Collections.addAll(hit, LG_FORCE, MT_CRIT);
+		java.util.Collections.addAll(hit, LG_FORCE, MT_CRIT, SP_SHATTER, SP_ETERNAL_ICE);
 		java.util.Collections.addAll(hit, attack(cls));
 		java.util.Collections.addAll(hit, LG_CHARGE, MT_SWIFT);
-		java.util.Collections.addAll(hold, LG_LIFE, MT_SKIN);
+		java.util.Collections.addAll(hold, LG_LIFE, MT_SKIN, WR_BULWARK, WR_LAST_STAND);
 		java.util.Collections.addAll(hold, defense(cls));
 		java.util.Collections.addAll(hold, MT_THIRST, LG_LUCK);
 		if (NAME.equals("ataque")) {

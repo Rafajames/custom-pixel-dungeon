@@ -41,6 +41,23 @@ class TalentTierTest {
         }
     }
 
+    /** os talentos de um personagem só (faixas 5 e 6) não aparecem em mais ninguém, e a faixa continua com 4 */
+    @Test
+    fun exclusiveTalentsBelongToOneHero() {
+        val own = mapOf(
+            HeroClass.SPECTRAL to listOf(Talent.SP_ETERNAL_ICE, Talent.SP_SHATTER),
+            HeroClass.WARRIOR to listOf(Talent.WR_BULWARK, Talent.WR_LAST_STAND)
+        )
+        for (cls in HeroClass.values()) {
+            val tiers = hero(cls, HeroSubClass.NONE).talents
+            for ((i, common) in listOf(4 to Talent.LG_LUCK, 5 to Talent.MT_SWIFT)) {
+                assertEquals("faixa ${i + 1} de $cls", 4, tiers[i].size)
+                assertEquals("$cls", own[cls]?.get(i - 4) ?: common, tiers[i].keys.last())
+                assertEquals("$cls", if (cls in own) 1 else 0, tiers[i].keys.count { ExclusiveTalents.`is`(it) })
+            }
+        }
+    }
+
     @Test
     fun theTwoHiddenTalentsWorkAndAreSaved() {
         for ((cls, talent) in listOf(HeroClass.SPECTRAL to Talent.SP_VENGEFUL, HeroClass.SUMMONER to Talent.SU_MASTERY)) {

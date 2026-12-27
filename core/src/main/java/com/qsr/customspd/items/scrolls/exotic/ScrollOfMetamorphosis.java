@@ -213,7 +213,7 @@ public class ScrollOfMetamorphosis extends ExoticScroll {
 						replacingIsInSet = true;
 						break;
 					} else {
-						if (curTalentsAtTier.contains(talent)){
+						if (curTalentsAtTier.contains(talent) || com.qsr.customspd.james.ExclusiveTalents.is(talent)){
 							clsTalentsAtTier.remove(talent);
 						}
 					}

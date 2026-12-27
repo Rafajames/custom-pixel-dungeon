@@ -259,6 +259,10 @@ public class Explorador {
 			StackTraceElement top = null;
 			for (StackTraceElement el : e.getStackTrace()) if (el.getClassName().startsWith("com.qsr")) { top = el; break; }
 			event("erro do jogador: " + e + " em " + top);
+			// o caminho inteiro, numa linha só: a primeira função sozinha não diz quem errou
+			StringBuilder path = new StringBuilder("CAMINHO DO ERRO");
+			for (StackTraceElement el : e.getStackTrace()) if (el.getClassName().startsWith("com.")) path.append(" < ").append(el.getClassName().replaceAll(".*\\.", "")).append('.').append(el.getMethodName()).append(':').append(el.getLineNumber());
+			AutoTest.log(path.toString());
 			if (++robotErrors >= MAX_ERRORS) finish("o robô errou " + robotErrors + " vezes, a última: " + e + " em " + top, ROBOT);
 		} finally {
 			Actor.releaseTurns();

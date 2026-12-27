@@ -104,6 +104,28 @@ public class TextShow {
 			}};
 			return true;
 		}
+		//faixas 5 e 6 de quem tem talento próprio, e a ficha de cada um
+		for (HeroClass cls : new HeroClass[]{HeroClass.SPECTRAL, HeroClass.WARRIOR}) {
+			if (n >= 3) { n -= 3; continue; }
+			become(cls, HeroSubClass.NONE);
+			if (n > 0) {
+				Talent talent = n == 1 ? com.qsr.customspd.james.ExclusiveTalents.legendary(cls) : com.qsr.customspd.james.ExclusiveTalents.mythic(cls);
+				name = "talento_" + talent;
+				wnd = new com.qsr.customspd.windows.WndInfoTalent(talent, 0, null);
+				return true;
+			}
+			name = "faixas_" + cls;
+			final TalentsPane.TalentTierPane five = new TalentsPane.TalentTierPane(Dungeon.hero.talents.get(4), 5, TalentButton.Mode.INFO);
+			final TalentsPane.TalentTierPane six = new TalentsPane.TalentTierPane(Dungeon.hero.talents.get(5), 6, TalentButton.Mode.INFO);
+			wnd = new Window() {{
+				add(five);
+				add(six);
+				five.setRect(0, 2, 120, 0);
+				six.setRect(0, five.bottom() + 4, 120, 0);
+				resize(120, (int) six.bottom() + 2);
+			}};
+			return true;
+		}
 		if (n == 0) {
 			WndSettings.last_index = 3;
 			name = "ajustes";

@@ -668,7 +668,7 @@ public class AutoTest {
 			for (int i = 0; i < Cheats.KEYS.length; i++) Cheats.set(i, i == 0 || i == 1);
 			if (index < 0) {
 				SPDSettings.intro(false);
-				GamesInProgress.selectedClass = Explorador.ON ? Explorador.heroClass() : SpecialShow.ON ? SpecialShow.heroClass() : StaffShow.ON || HeroShow.ON ? HeroClass.MAGE : SniperShow.ON ? HeroClass.HUNTRESS : SpikeShow.ON || MetaShow.ON || WindShow.ON || GrassShow.ON ? HeroClass.DRUID : CopyShow.ON || CopyGearCheck.ON || KnightShow.ON ? HeroClass.SUMMONER : FistShow.ON || DanoShow.ON || MasterShow.ON ? HeroClass.FIGHTER : DruidShow.ON || GroveShow.ON ? HeroClass.DRUID : HeroClass.ARCHER;
+				GamesInProgress.selectedClass = Explorador.ON ? Explorador.heroClass() : SpecialShow.ON ? SpecialShow.heroClass() : ExclusiveShow.ON ? ExclusiveShow.heroClass() : StaffShow.ON || HeroShow.ON ? HeroClass.MAGE : SniperShow.ON ? HeroClass.HUNTRESS : SpikeShow.ON || MetaShow.ON || WindShow.ON || GrassShow.ON ? HeroClass.DRUID : CopyShow.ON || CopyGearCheck.ON || KnightShow.ON ? HeroClass.SUMMONER : FistShow.ON || DanoShow.ON || MasterShow.ON ? HeroClass.FIGHTER : DruidShow.ON || GroveShow.ON ? HeroClass.DRUID : HeroClass.ARCHER;
 				GamesInProgress.curSlot = 1;
 				Dungeon.hero = null;
 				Dungeon.daily = Dungeon.dailyReplay = false;
@@ -772,6 +772,7 @@ public class AutoTest {
 		if (Vitrine.ON) {
 			if (frames >= 20) {
 				if (SpecialShow.ON) SpecialShow.frame(DIR);
+				else if (ExclusiveShow.ON) ExclusiveShow.frame(DIR);
 				else if (SnareShow.ON) SnareShow.frame(DIR);
 				else if (GrassShow.ON) GrassShow.frame(DIR);
 				else if (HeroShow.ON) HeroShow.frame(DIR);
@@ -1300,6 +1301,39 @@ public class AutoTest {
 		}
 		log((elem ? "OK" : "FALHA") + " druida elemental: semente certa, rastro de fogo e de espinhos, sem sofrer com eles");
 		metaCheck(hero);
+		blowCheck(hero);
+	}
+
+	/** teto de um golpe: de vida cheia o herói sempre sobra vivo; com pouca vida, o mesmo golpe ainda mata */
+	private static void blowCheck(Hero hero) {
+		boolean god = Cheats.god();
+		Cheats.set(0, false);
+		int hp = hero.HP, cap = hero.HT * 80 / 100;
+		com.qsr.customspd.actors.mobs.Brute brute = new com.qsr.customspd.actors.mobs.Brute();
+		brute.pos = hero.pos;
+		brute.sprite = brute.sprite();
+		com.qsr.customspd.actors.buffs.Buff.affect(hero, com.qsr.customspd.actors.buffs.Vulnerable.class, 5f);
+		hero.HP = hero.HT;
+		boolean hit = brute.attack(hero, 100f, 0, com.qsr.customspd.actors.Char.INFINITE_ACCURACY);
+		int blow = hero.HT - hero.HP;
+		//escudo não conta no teto: gasta inteiro e o golpe ainda tira até 80% da vida
+		hero.HP = hero.HT;
+		com.qsr.customspd.actors.buffs.Buff.affect(hero, com.qsr.customspd.actors.buffs.Barrier.class).setShield(5);
+		hero.damage(hero.HT * 10, brute);
+		int shielded = hero.HT - hero.HP;
+		//golpe comum não muda
+		hero.HP = hero.HT;
+		hero.damage(1, new com.qsr.customspd.levels.features.Chasm());
+		int small = hero.HT - hero.HP;
+		//com 80% da vida ou menos o golpe grande cobre toda a vida que resta; inimigo não tem teto
+		boolean deadly = com.qsr.customspd.james.ClassEdge.blow(hero, hero.HT * 10) >= cap
+				&& com.qsr.customspd.james.ClassEdge.blow(brute, 9999) == 9999;
+		com.qsr.customspd.actors.buffs.Buff.detach(hero, com.qsr.customspd.actors.buffs.Vulnerable.class);
+		com.qsr.customspd.actors.buffs.Buff.detach(hero, com.qsr.customspd.actors.buffs.Barrier.class);
+		hero.HP = hp;
+		Cheats.set(0, god);
+		log((hit && blow == cap && shielded == cap && small >= 1 && small <= 2 && deadly ? "OK" : "FALHA") + " teto de um golpe: vida " + hero.HT
+				+ ", Bruto tirou " + blow + ", com escudo " + shielded + ", golpe fraco " + small + ", com pouca vida mata=" + deadly);
 	}
 
 	/** Colheita da Foice: matar com qualquer foice solta semente; com espada, nunca */

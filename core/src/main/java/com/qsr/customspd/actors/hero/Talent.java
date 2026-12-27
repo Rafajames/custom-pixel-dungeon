@@ -272,7 +272,11 @@ public enum Talent {
 	LG_FORCE(GeneralAsset.TALENT_ICON_JAMES_LG_FORCE, 3), LG_LIFE(GeneralAsset.TALENT_ICON_JAMES_LG_LIFE, 3),
 	LG_CHARGE(GeneralAsset.TALENT_ICON_JAMES_LG_CHARGE, 3), LG_LUCK(GeneralAsset.TALENT_ICON_JAMES_LG_LUCK, 3),
 
-	//faixa 6, Mítica (nível 40): igual para todos
+	//faixas 5 e 6: só um personagem tem (ExclusiveTalents.java)
+	SP_ETERNAL_ICE(GeneralAsset.TALENT_ICON_JAMES_SP_ETERNAL_ICE, 3), SP_SHATTER(GeneralAsset.TALENT_ICON_JAMES_SP_SHATTER, 3),
+	WR_BULWARK(GeneralAsset.TALENT_ICON_JAMES_WR_BULWARK, 3), WR_LAST_STAND(GeneralAsset.TALENT_ICON_JAMES_WR_LAST_STAND, 3),
+
+	//faixa 6, Mítica (nível 40)
 	MT_SKIN(GeneralAsset.TALENT_ICON_JAMES_MT_SKIN, 3), MT_CRIT(GeneralAsset.TALENT_ICON_JAMES_MT_CRIT, 3),
 	MT_THIRST(GeneralAsset.TALENT_ICON_JAMES_MT_THIRST, 3), MT_SWIFT(GeneralAsset.TALENT_ICON_JAMES_MT_SWIFT, 3),
 
@@ -1077,12 +1081,12 @@ public enum Talent {
 			talents.get(3).put(AR_LAST_ARROW, 0);
 		}
 
-		//faixa 5, Lendária: igual para todos
-		for (Talent talent : new Talent[]{LG_FORCE, LG_LIFE, LG_CHARGE, LG_LUCK}){
+		//faixa 5, Lendária: três iguais para todos e o próprio de quem tem (ExclusiveTalents)
+		for (Talent talent : new Talent[]{LG_FORCE, LG_LIFE, LG_CHARGE, com.qsr.customspd.james.ExclusiveTalents.legendary(cls)}){
 			talents.get(4).put(talent, 0);
 		}
-		//faixa 6, Mítica: igual para todos
-		for (Talent talent : new Talent[]{MT_SKIN, MT_CRIT, MT_THIRST, MT_SWIFT}){
+		//faixa 6, Mítica: o mesmo
+		for (Talent talent : new Talent[]{MT_SKIN, MT_CRIT, MT_THIRST, com.qsr.customspd.james.ExclusiveTalents.mythic(cls)}){
 			talents.get(5).put(talent, 0);
 		}
 		if (ownPowers) for (int i : new int[]{0, 1, 4, 5}) limitTier(talents.get(i));

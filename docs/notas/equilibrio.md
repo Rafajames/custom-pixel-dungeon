@@ -4,6 +4,14 @@
 aprovação do James (26/12: "Faça conforme você achar melhor, você tem minha aprovação. Depois eu vou conferir tudo"). As seções abaixo que
 dizem "sem publicar", "em branch" ou "esperando o ok" foram escritas antes disso: valem pelos números, não pelo estado.
 
+## Teto de um golpe (27/12, em branch, espera a próxima versão única)
+
+- Um golpe só tira do herói no máximo **80% da vida máxima** (`ClassEdge.blow`, chamado em `Char.damage`). De vida cheia ele sempre sobra vivo.
+- Quem está com 80% da vida ou menos continua podendo morrer num golpe. Dois golpes seguidos também matam. Inimigos e aliados não têm teto.
+- O que o escudo segura não conta: ele gasta primeiro, e o teto vale para a vida que sobra. O efeito Sinistro entra na mesma conta.
+- Vale em todos os modos, Difícil e Pesadelo também. Motivo: o Gnoll Bruto do andar 65 (semente 205) que tirou 170 de 170.
+- Teste: `AutoTest.blowCheck`. Sem o teto, o Bruto tira a vida inteira e o teste falha.
+
 ## Teste final do 106 ao 137 (27/12)
 
 - **Passou.** 77 partidas com as onze classes, sem fechar nem travar. Quatro partidas salvas na versão 919 abriram e seguiram por mais de 30 andares.
@@ -11,6 +19,11 @@ dizem "sem publicar", "em branch" ou "esperando o ok" foram escritas antes disso
 - **Herói preso: nenhum caso.** Andar sem escada é arena de mini chefe (a escada abre com ele morto). Quando o robô desiste, o log diz
   `CAMINHO até a saída`: em 220 mapas, livre ou atrás de porta secreta.
 - O erro de visão do teste do 1 ao 52 (`ShadowCaster`) ganhou um limite: quem está fora do mapa não vê nada naquele turno. A causa segue desconhecida.
+  - Investigado de novo em 27/12 (branch `claude/project-thread-u1drmm`): a causa **não** foi achada. A posição era 1503 num mapa de 1344 casas, por um
+    instante só, dentro de uma ação do robô. Mais 491 partidas da Druida do 28 ao 31 (439 delas na versão do erro, 199b207) não o repetiram.
+  - Não foi reproduzido com a Runa de Teleporte (mais de mil saltos forçados por andar) nem alargando o instante, na chegada ao andar, em que o mapa já trocou e a posição não.
+  - O limite segura: 10 posições inválidas forçadas passaram com ele e deram erro sem ele. Agora ele também grava no `erros.txt` quem pediu a visão
+    ("viewer outside of the map"), e o robô escreve `CAMINHO DO ERRO`. Se voltar, comece por essas linhas, não por repetir partidas.
 
 ## Teste final do 1 ao 52 (27/12)
 
@@ -113,7 +126,9 @@ dizem "sem publicar", "em branch" ou "esperando o ok" foram escritas antes disso
 
 ## Falta
 - Andares 11 a 52 ficaram mais fáceis que o Shattered (1% a 4% da vida por inimigo, contra 4% a 6%): decidir com o James.
-- Talentos das faixas 5 e 6 iguais para os 11 personagens: proposta na crítica de 25/12.
+- Talentos das faixas 5 e 6: o Espectral e o Guerreiro têm um próprio em cada (27/12, piloto); os outros 9 ainda são iguais.
+  Duelo no nível 50, com 3 pontos em cada (40 lutas por jeito): Espectral na build de ataque foi de 84 para 110 de dano por turno (+32%); Guerreiro
+  equilibrado ficou igual (74). A Muralha e o Último de Pé ajudam a aguentar, e o duelo não mede o Último de Pé, porque lá ninguém morre.
 
 ## Comida e jogador de testes completo (18/12)
 - Por que faltava comida: o herói gasta ~600 de fome por andar (mediana 375) e cada andar dava 1 comida (300);
@@ -173,7 +188,7 @@ dizem "sem publicar", "em branch" ou "esperando o ok" foram escritas antes disso
 | 106 a 137 | 14% e 9% | 9,7 e 8,3 | 1,1 e 2,3 |
 
 - O robô não sabe vencer a Fera Ratazana (andar 7, só sente dano comendo a isca): morre 12 vezes e pula o andar.
-- Falta o James decidir: andares 11 a 52 mais fáceis que o Shattered; talentos exclusivos nas faixas 5 e 6 (proposta na crítica).
+- Falta o James decidir: andares 11 a 52 mais fáceis que o Shattered.
 
 ## Trecho 50 a 80 na versão 919 (26/12, robô, 32 pares de partidas com o mesmo herói e a mesma semente)
 - Pedido do James: "um teste só com esses andares, dos 50 ao 80, para ver se deu certo". Regra da 899 e regra da 919 no mesmo jogo.

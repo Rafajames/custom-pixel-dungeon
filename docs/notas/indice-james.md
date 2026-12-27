@@ -20,6 +20,8 @@ Notas: [poderes-talentos.md](poderes-talentos.md), [personagens/](personagens/).
 | `Powers` | Habilidades de armadura (coroa) dos personagens novos |
 | `ClassEdge` | Números que deixam os personagens parelhos: parte dos poderes, bônus por nível, limite de esqueletos |
 | `ClassTalents` | Talentos próprios dos personagens novos |
+| `EternalIce` | Bloco de gelo do Gelo Eterno em volta do congelado (Espectral). Arte: `tools/make_gelo_eterno.py` |
+| `ExclusiveTalents` | Talentos das faixas 5 e 6 que só um personagem tem: Espectral e Guerreiro |
 | `Treasure` | Tesouro próprio de cada personagem (Faixa, Máscara, Sino e outros) |
 | `StartKit` | Itens do começo da partida |
 | `Strength` | Arma inicial cresce com a força |
@@ -259,7 +261,8 @@ Não mudam a partida. Nota: [publicacao-ci.md](publicacao-ci.md). As prévias ro
 | `testes/SpikeShow` | Prévia dos Espinhos de Lava. Vitrines `espinhos`, `elementos` (os 4 tipos) e `animais` (especiais da Metamorfa) |
 | `testes/MetaShow` | Prévia da energia da Metamorfa (100% vira, desce a cada turno, 0% volta). Vitrine `energia` |
 | `testes/StaffShow` | Prévia dos disparos do cajado. Vitrines `cajado` e `meteoro` |
-| `testes/TextShow` | Fotos dos textos dos poderes, dos Ajustes e das árvores de talentos. Vitrine `textos` |
+| `testes/ExclusiveShow` | Prévia e conferência dos talentos de um personagem só. Vitrines `exclusivo_SPECTRAL` e `exclusivo_WARRIOR` |
+| `testes/TextShow` | Fotos dos textos dos poderes, dos Ajustes, das árvores de talentos e das fichas dos talentos de um personagem só. Vitrine `textos` |
 | `testes/PortalShow` | Prévia dos portais: entra em cada um e confere onde sai. Vitrine `portais` |
 | `testes/TownShow` | Prévia dos povoados. Vitrine `povoados` |
 | `testes/WindShow` | Prévia do vento da Druida. Vitrine `vento` |
