@@ -4,6 +4,14 @@
 aprovação do James (26/12: "Faça conforme você achar melhor, você tem minha aprovação. Depois eu vou conferir tudo"). As seções abaixo que
 dizem "sem publicar", "em branch" ou "esperando o ok" foram escritas antes disso: valem pelos números, não pelo estado.
 
+## Teto de um golpe (27/12, em branch, espera a próxima versão única)
+
+- Um golpe só tira do herói no máximo **80% da vida máxima** (`ClassEdge.blow`, chamado em `Char.damage`). De vida cheia ele sempre sobra vivo.
+- Quem está com 80% da vida ou menos continua podendo morrer num golpe. Dois golpes seguidos também matam. Inimigos e aliados não têm teto.
+- O que o escudo segura não conta: ele gasta primeiro, e o teto vale para a vida que sobra. O efeito Sinistro entra na mesma conta.
+- Vale em todos os modos, Difícil e Pesadelo também. Motivo: o Gnoll Bruto do andar 65 (semente 205) que tirou 170 de 170.
+- Teste: `AutoTest.blowCheck`. Sem o teto, o Bruto tira a vida inteira e o teste falha.
+
 ## Teste final do 106 ao 137 (27/12)
 
 - **Passou.** 77 partidas com as onze classes, sem fechar nem travar. Quatro partidas salvas na versão 919 abriram e seguiram por mais de 30 andares.
