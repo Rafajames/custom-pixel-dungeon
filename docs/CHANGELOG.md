@@ -1,5 +1,12 @@
 # Changelog
 
+## Versão 1.2: dificuldade
+
+- Do andar 28 ao 52 e do 79 ao 105 os inimigos têm um pouco mais de vida e batem um pouco mais forte. A dificuldade agora sobe a cada trecho, sem cair no 79.
+- A foice vampírica cura um décimo do golpe (era um terço): com ela, qualquer personagem quase não morria.
+
+A versão 1.2 traz também as três partes abaixo.
+
 ## Duelista: habilidade nas armas novas
 
 - As nove armas criadas para este jogo agora têm a habilidade especial da Duelista. A ficha de cada arma explica a dela.
