@@ -2191,6 +2191,11 @@ public class Explorador {
 	private static final HashMap<String, Integer> powersUsed = new HashMap<>();
 	private static final HashMap<Integer, Integer> powerLast = new HashMap<>();
 
+	private static boolean besideAlly(Mob enemy) {
+		for (Mob m : Dungeon.level.mobs) if (m.alignment == Char.Alignment.ALLY && Dungeon.level.adjacent(m.pos, enemy.pos)) return true;
+		return false;
+	}
+
 	/** usa um poder do livro, mirando no inimigo, como o jogador tocando no atalho */
 	private static boolean power(Hero hero, Mob enemy) {
 		Fists book = Fists.of(hero);
@@ -2200,6 +2205,7 @@ public class Explorador {
 		for (int p : own) {
 			if (p == 18 || p == Fists.SWAP || !Fists.unlocked(p) || !book.canPay(p)) continue;
 			if (Fists.melee(p) && !adjacent) continue;
+			if (p == Fists.CHAIN && (adjacent || besideAlly(enemy))) continue; //já está preso na luta: não gasta a corrente
 			if (!Fists.aims(p) && !adjacent && Dungeon.level.distance(hero.pos, enemy.pos) > 3) continue;
 			// poderes sem alvo (invocar, escudo, aura): no máximo um a cada 25 decisões
 			Integer last = powerLast.get(p);

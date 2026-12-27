@@ -80,6 +80,10 @@ class PowerTableTest {
         55 100 Ice Cone
         56 100 Whirlwind
         57 100 Thicket
+        58 40 Frost Mist
+        59 60 Spectral Fall
+        60 30 Pact Chain
+        61 45 Joint Assault
     """.trimIndent().lines().map { it.trim().split(Regex(" +"), 3) }
 
     /** as primeiras palavras da descrição de cada poder, na ordem dos números: descrição trocada de poder aparece aqui */
@@ -98,7 +102,8 @@ class PowerTableTest {
         Jump 3 tiles away | Stand on guard for | Grabs an adjacent enemy | While you don't move: |
         Sets up a crossbow | Become a wolf: move | Become a bear, standing | Become a bird: fly |
         The Necromancer's special: souls | Trade places with one | Lava spikes rise from | A jet of frost |
-        Wind waves roll in | Vines burst from the ground around a spot
+        Wind waves roll in | Vines burst from the ground around a spot |
+        A freezing mist spreads | A huge spectral katana | Your nearest ally hooks | Every ally you can
     """.trimIndent().replace("\n", " ").split("|").map { it.trim() }
 
     /** poderes que existem na tabela mas nenhum personagem usa hoje */
@@ -107,10 +112,10 @@ class PowerTableTest {
     private val owners = listOf(
         Triple(HeroClass.FIGHTER, HeroSubClass.NONE, "0/1/3/45/46/8"),
         Triple(HeroClass.ARCHER, HeroSubClass.NONE, "31/35/36/37/43/44"),
-        Triple(HeroClass.SPECTRAL, HeroSubClass.NONE, "5/7/39/40//"),
-        Triple(HeroClass.SUMMONER, HeroSubClass.NONE, "9/4//33//"),
+        Triple(HeroClass.SPECTRAL, HeroSubClass.NONE, "5/7/39/40/58/59"),
+        Triple(HeroClass.SUMMONER, HeroSubClass.NONE, "9/4/60/33/61/"),
         Triple(HeroClass.SUMMONER, HeroSubClass.NECROMANCER, "9,27,52/4,28/30/33,29/34/"),
-        Triple(HeroClass.SUMMONER, HeroSubClass.DOPPELGANGER, "9,53/4,10//33//"),
+        Triple(HeroClass.SUMMONER, HeroSubClass.DOPPELGANGER, "9,53/4,10/60/33/61/"),
         Triple(HeroClass.DRUID, ElementalForm.SUBCLASS, "38/14/41/25/12/54,55,56,57"),
     )
 
@@ -132,7 +137,7 @@ class PowerTableTest {
 
     @Test
     fun numberNameAndCost() {
-        assertEquals(58, table.size)
+        assertEquals(62, table.size)
         assertEquals(table.size, Fists.NAMES.size)
         assertEquals(table.size, Fists.COSTS.size)
         table.forEachIndexed { i, (number, cost, name) ->
@@ -183,7 +188,7 @@ class PowerTableTest {
         used += listOf(Besteiro.VIGILIA, Besteiro.TORRE) + MetaForm.POWERS.toList()
         assertEquals("os três do fim: Sentinela, Artífice e Metamorfa", setOf(47, 48, 49, 50, 51), used.filter { it in 47..51 }.toSet())
         assertEquals("poder sem uso entregue a alguém", emptySet<Int>(), used intersect unused)
-        assertEquals("poder que ninguém mais usa", (0..57).toSet() - unused, used)
+        assertEquals("poder que ninguém mais usa", (0..61).toSet() - unused, used)
         // os personagens do Shattered não têm poderes
         for (cls in listOf(HeroClass.WARRIOR, HeroClass.MAGE, HeroClass.ROGUE, HeroClass.HUNTRESS)) assertNull("$cls", Fists.powersOf(cls))
     }

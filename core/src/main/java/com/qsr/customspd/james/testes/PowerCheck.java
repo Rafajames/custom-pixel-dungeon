@@ -12,6 +12,7 @@ import com.qsr.customspd.actors.buffs.Adrenaline;
 import com.qsr.customspd.actors.buffs.Barrier;
 import com.qsr.customspd.actors.buffs.Blindness;
 import com.qsr.customspd.actors.buffs.Buff;
+import com.qsr.customspd.actors.buffs.Chill;
 import com.qsr.customspd.actors.buffs.Burning;
 import com.qsr.customspd.actors.buffs.Corrosion;
 import com.qsr.customspd.actors.buffs.Cripple;
@@ -86,7 +87,7 @@ import java.util.LinkedHashMap;
 class PowerCheck {
 
 	/** quantas medições têm de sair no relatório: 41 poderes e 18 especiais com 3 e com 4 cargas */
-	static final int TOTAL = 41 + 18 * 2;
+	static final int TOTAL = 45 + 18 * 2;
 
 	private static final int W = 16, H = 7, HX = 4, HY = 3, LEVEL = 50, HT = 500;
 	/** soco no nível 50 com força 10, sem luvas; besta comum no nível 50 (11 a 26, mais 0 a 4 da força que sobra) */
@@ -237,7 +238,19 @@ class PowerCheck {
 		add(39, s, none, 30).at(1, 0).safe(1, 1).punch(1.5f * SP).buff(Terror.class, 8);
 		add(40, s, none, 40).also(h -> allies(SpectralDouble.class, 1, 15 + 3 * LEVEL));
 
+		//um turno na névoa: lento; quem está fora não sente. O congelamento está na vitrine poderes_SPECTRAL
+		add(Fists.MIST, s, none, 40).at(1, 0, 2, 2, 3, 0).also(h -> (dummies.get(0).buff(Chill.class) == null || dummies.get(1).buff(Chill.class) == null ? " semLentidao" : "")
+				+ (dummies.get(2).buff(Chill.class) != null ? " longeDemais" : "") + (h.buff(Chill.class) != null ? " heroiLento" : ""));
+		add(Fists.FALL, s, none, 60).at(4, 0).safe(6, 0).aim(4).punch(3 * SP);
+
 		//Invocador e as duas subclasses
+		add(Fists.CHAIN, m, none, 30).at(7, 0).aim(7).before(h -> PactCopy.create(h, 1)).buff(Roots.class, 4)
+				.also(h -> Dungeon.level.distance(first(PactCopy.class).pos, dummies.get(0).pos) <= 1 ? "" : " naoPuxou");
+		add(Fists.ASSAULT, m, HeroSubClass.DOPPELGANGER, 45).at(5, 0).aim(5).before(h -> PactCopy.create(h, 2)).also(h -> {
+			int near = 0;
+			for (Mob mob : Dungeon.level.mobs) if (mob instanceof PactCopy && Dungeon.level.adjacent(mob.pos, dummies.get(0).pos)) near++;
+			return (near == 2 ? "" : " copiasAoLado=" + near) + (dummies.get(0).HP < dummies.get(0).HT ? "" : " semDano");
+		});
 		add(9, m, none, 60).also(h -> allies(PactCopy.class, 1, HT / 2));
 		add(4, m, none, 40).at(1, 0, 2, 1).safe(3, 0).punch(1.5f * SU).also(h -> moved(1, 2));
 		add(33, m, none, 40).before(h -> {

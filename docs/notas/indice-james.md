@@ -36,6 +36,7 @@ Notas: [poderes-talentos.md](poderes-talentos.md), [personagens/](personagens/).
 | `Arrows` | Besteiro: munição dos poderes |
 | `StuckArrow` | Desenho da flecha cravada no inimigo |
 | `SpectralPowers` | Espectral: efeitos dos poderes |
+| `FrostMist` | Espectral: a nuvem da Névoa Gélida |
 | `SpectralDouble` | Espectral: o Duplo Espectral |
 | `Phasing` | Espectral: forma de espectro da Máscara |
 | `SummonerPowers` | Invocador: efeitos dos poderes, Necromante e Doppelgänger |
@@ -234,6 +235,7 @@ Não mudam a partida. Nota: [publicacao-ci.md](publicacao-ci.md). As prévias ro
 | `testes/Duelo` | Compara a força dos 11 personagens em lutas de verdade. Vitrine `equilibrio` (`duelo.csv`) |
 | `testes/ShotCheck` | Tiro comum da Caçadora e do Besteiro contra armadura: nenhum acerto pode dar 0. Vitrine `tiro` |
 | `testes/CrownShow` | Habilidades da coroa: dano com o soco x com a arma, efeitos novos e talentos trocados. Vitrines `coroa_FIGHTER`, `coroa_ARCHER`, `coroa_SPECTRAL`, `coroa_SUMMONER` |
+| `testes/TierPowerShow` | Névoa Gélida, Queda Espectral, Corrente do Pacto e Ataque Conjunto: prévia e conferência. Vitrines `poderes_SPECTRAL` e `poderes_SUMMONER` |
 | `testes/ReachShow` | Caçadora e Besteiro: golpe com a arma da mão até onde ela alcança, tiro mais longe. Vitrine `alcance` |
 | `testes/GloveCheck` | Dano por turno do Lutador com cada luva e manopla. Vitrine `luvas` |
 | `testes/Explorador` | Robô que joga de verdade (`jogador.yml`). Vitrine `jogador:CLASSE` |
