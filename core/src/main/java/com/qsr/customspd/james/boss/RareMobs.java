@@ -66,13 +66,13 @@ public class RareMobs {
 		item.upgrade();
 		item.identify(false);
 		Dungeon.level.drop(item, m.pos).sprite.drop();
-		GLog.p(m.name() + Tr.t(" dropped a good item!"));
+		GLog.p(com.qsr.customspd.messages.Messages.capitalize(m.name()) + Tr.t(" dropped a good item!"));
 	}
 
 	public static class RatQueen extends Rat {
 		{ spriteClass = RatQueenSprite.class; }
 		private boolean called = false;
-		@Override public String name() { return Tr.t("Rat Queen"); }
+		@Override public String name() { return Tr.t("rat queen"); }
 		@Override public String description() { return Tr.t("The queen of the rats. When wounded, she calls her brood."); }
 		@Override public void damage(int dmg, Object src) {
 			super.damage(dmg, src);
@@ -94,7 +94,7 @@ public class RareMobs {
 
 	public static class ArmoredCrab extends Crab {
 		{ spriteClass = TintCrab.class; }
-		@Override public String name() { return Tr.t("Armored Crab"); }
+		@Override public String name() { return Tr.t("armored crab"); }
 		@Override public String description() { return Tr.t("Its thick shell absorbs a good part of each blow."); }
 		@Override public int drRoll() { return super.drRoll() + Random.NormalIntRange(1, 5); }
 		@Override public void die(Object cause) { reward(this); super.die(cause); }
@@ -102,7 +102,7 @@ public class RareMobs {
 
 	public static class ChainWarden extends Guard {
 		{ spriteClass = TintGuard.class; }
-		@Override public String name() { return Tr.t("Chain Jailer"); }
+		@Override public String name() { return Tr.t("chain jailer"); }
 		@Override public String description() { return Tr.t("Pulls its prey with heavy chains."); }
 		@Override public void die(Object cause) { reward(this); super.die(cause); }
 	}
@@ -110,7 +110,7 @@ public class RareMobs {
 	public static class BoneLord extends Skeleton {
 		{ spriteClass = TintSkeleton.class; }
 		private boolean raised = false;
-		@Override public String name() { return Tr.t("Lord of Bones"); }
+		@Override public String name() { return Tr.t("lord of bones"); }
 		@Override public String description() { return Tr.t("Raises a skeleton to fight by his side."); }
 		@Override public void damage(int dmg, Object src) {
 			super.damage(dmg, src);
@@ -130,21 +130,21 @@ public class RareMobs {
 
 	public static class WebMatriarch extends Spinner {
 		{ spriteClass = TintSpinner.class; }
-		@Override public String name() { return Tr.t("Matriarch of Webs"); }
+		@Override public String name() { return Tr.t("matriarch of webs"); }
 		@Override public String description() { return Tr.t("Thicker webs and stronger venom."); }
 		@Override public void die(Object cause) { reward(this); super.die(cause); }
 	}
 
 	public static class StormShaman extends Shaman.BlueShaman {
 		{ spriteClass = TintShaman.class; }
-		@Override public String name() { return Tr.t("Storm Shaman"); }
+		@Override public String name() { return Tr.t("storm shaman"); }
 		@Override public String description() { return Tr.t("Stronger lightning falls from his hands."); }
 		@Override public void die(Object cause) { reward(this); super.die(cause); }
 	}
 
 	public static class BronzeColossus extends Golem {
 		{ spriteClass = TintGolem.class; }
-		@Override public String name() { return Tr.t("Bronze Colossus"); }
+		@Override public String name() { return Tr.t("bronze colossus"); }
 		@Override public String description() { return Tr.t("Blows that can knock anyone down."); }
 		@Override public int attackProc(Char enemy, int damage) {
 			if (Random.Int(4) == 0) Buff.prolong(enemy, Paralysis.class, 1f);
@@ -155,7 +155,7 @@ public class RareMobs {
 
 	public static class DarkArchwarlock extends Warlock {
 		{ spriteClass = TintWarlock.class; }
-		@Override public String name() { return Tr.t("Dark Archwarlock"); }
+		@Override public String name() { return Tr.t("dark archwarlock"); }
 		@Override public String description() { return Tr.t("An ancient warlock with heavier magic."); }
 		@Override public int damageRoll() { return Math.round(super.damageRoll() * 1.2f); }
 		@Override public void die(Object cause) { reward(this); super.die(cause); }
@@ -163,14 +163,14 @@ public class RareMobs {
 
 	public static class AbyssEye extends Eye {
 		{ spriteClass = TintEye.class; }
-		@Override public String name() { return Tr.t("Eye of the Abyss"); }
+		@Override public String name() { return Tr.t("eye of the abyss"); }
 		@Override public String description() { return Tr.t("Charges a ray that pierces everything."); }
 		@Override public void die(Object cause) { reward(this); super.die(cause); }
 	}
 
 	public static class HellScorpion extends Scorpio {
 		{ spriteClass = TintScorpio.class; }
-		@Override public String name() { return Tr.t("Infernal Scorpio"); }
+		@Override public String name() { return Tr.t("infernal scorpio"); }
 		@Override public String description() { return Tr.t("Leaves a trail of fire wherever it goes."); }
 		@Override public void move(int step, boolean travelling) {
 			int from = pos;
@@ -249,9 +249,9 @@ public class RareMobs {
 		}
 		@Override public String name() {
 			switch (kind) {
-				case "trevas": return Tr.t("Wandering Lord of Darkness");
-				case "maquina": return Tr.t("Damaged War Machine");
-				default: return Tr.t("Wandering Demon Lord");
+				case "trevas": return Tr.t("wandering lord of darkness");
+				case "maquina": return Tr.t("damaged war machine");
+				default: return Tr.t("wandering demon lord");
 			}
 		}
 		@Override public String description() { return Tr.t("A boss that roams the floors, away from its room. Strong, but it drops a good item."); }

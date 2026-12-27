@@ -238,7 +238,7 @@ for cls, n, badge, name in [
     ('su', 1, None, 'su_shared_meal'),
     ('su', 2, None, 'su_rune_ward'),
     ('su', 3, None, 'su_mark'),
-    ('su', 0, 'cross', 'su_pack'),
+    ('su', 0, 'bolt', 'su_pack'),
     ('su', 1, 'cross', 'su_tribute'),
     ('su', 2, 'bolt', 'su_channel'),
     ('su', 3, 'shield', 'su_circle'),

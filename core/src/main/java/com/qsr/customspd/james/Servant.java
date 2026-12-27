@@ -38,16 +38,26 @@ public class Servant extends DirectableAlly {
 		defenseSkill = 5 + power;
 	}
 
-	@Override public String name() { return Tr.t("Skeleton Servant"); }
+	@Override public String name() { return Tr.t("skeleton servant"); }
 	@Override public String description() { return Tr.t("A dead one raised to fight for you."); }
 	@Override public int attackSkill(Char target) { return 10 + 2 * power; }
-	@Override public int damageRoll() { return Random.NormalIntRange(1 + power / 8, 3 + power / 4); }
+	@Override public int damageRoll() { return ClassTalents.allyDamage(roll()); }
+	protected int roll() { return Random.NormalIntRange(1 + power / 8, 3 + power / 4); }
+
+	/** Ossada: só quando alguém o derruba; ao dar lugar ao Cavaleiro (sem causa) não vale */
+	@Override
+	public void die(Object cause) {
+		if (cause != null && !(this instanceof Companion)) ClassTalents.onBones(pos);
+		super.die(cause);
+	}
 	@Override public int drRoll() { return super.drRoll() + Random.NormalIntRange(0, power / 2); }
 
 	/** companheiro permanente do Sino dos Pactos */
 	public static class Companion extends Servant {
 		{ spriteClass = GnollSprite.class; }
-		@Override public String name() { return Tr.t("Pact Companion"); }
+		//os talentos do Necromante são dos mortos-vivos, não dele
+		@Override public int damageRoll() { return roll(); }
+		@Override public String name() { return Tr.t("pact companion"); }
 		@Override public String description() { return Tr.t("Your faithful ally. Grows stronger along with you."); }
 	}
 

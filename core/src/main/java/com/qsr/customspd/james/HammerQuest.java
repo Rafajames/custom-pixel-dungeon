@@ -97,7 +97,7 @@ public class HammerQuest {
 			defenseSkill = 5;
 			EXP = 4;
 		}
-		@Override public String name() { return Tr.t("Gnoll Thief"); }
+		@Override public String name() { return Tr.t("gnoll thief"); }
 		@Override public String description() { return Tr.t("It is clutching the Blacksmith's hammer."); }
 		@Override public int damageRoll() { return Random.NormalIntRange(2, 6); }
 		@Override public float spawningWeight() { return 0; }

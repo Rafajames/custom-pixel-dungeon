@@ -482,7 +482,7 @@ class PowerCheck {
 
 	// ---------- o campo ----------
 
-	private static int x0 = -1, y0;
+	static int x0 = -1, y0;
 	private static float castAt;
 	private static final ArrayList<Dummy> dummies = new ArrayList<>();
 	private static int swapTo;

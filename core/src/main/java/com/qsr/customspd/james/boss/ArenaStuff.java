@@ -64,7 +64,7 @@ public class ArenaStuff {
 
 	/** quem guarda a chave do andar (capataz ou oficial) */
 	public static class KeyKeeper extends Guard {
-		@Override public String name() { return Dungeon.depth > 15 ? Tr.t("Dwarf Officer") : Tr.t("Foreman"); }
+		@Override public String name() { return Dungeon.depth > 15 ? Tr.t("dwarf officer") : Tr.t("foreman"); }
 		@Override public String description() { return Tr.t("Carries the key to the boss room on their belt."); }
 		@Override
 		public void die(Object cause) {

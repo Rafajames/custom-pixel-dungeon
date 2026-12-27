@@ -14,10 +14,10 @@ public class KnightServant extends Servant {
 
 	{ spriteClass = BoneKnightSprite.class; }
 
-	@Override public String name() { return Tr.t("Bone Knight"); }
+	@Override public String name() { return Tr.t("bone knight"); }
 	@Override public String description() { return Tr.t("A knight of bone, raised from the ground to fight for you."); }
 	@Override public int attackSkill(Char target) { return 12 + 3 * power; }
-	@Override public int damageRoll() { return Random.NormalIntRange(lo(power), hi(power)); }
+	@Override protected int roll() { return Random.NormalIntRange(lo(power), hi(power)); }
 
 	//força: nível do herói e da arma, como nos outros servos
 	static int health(Hero hero) { return Math.round((30 + 5 * strength()) * ClassEdge.SERVANT_HP); }

@@ -195,7 +195,7 @@ public class CharSprite extends MovieClip implements Tweener.Listener, MovieClip
 	}
 	
 	public void showStatus( int color, String text, Object... args ) {
-		if (com.qsr.customspd.james.testes.Vitrine.ON && !com.qsr.customspd.james.testes.SpecialShow.ON && !com.qsr.customspd.james.testes.ExclusiveShow.ON) return; //vitrine: sem textos por cima do efeito
+		if (com.qsr.customspd.james.testes.Vitrine.ON && !com.qsr.customspd.james.testes.SpecialShow.ON && !com.qsr.customspd.james.testes.ExclusiveShow.ON && !com.qsr.customspd.james.testes.CrownShow.ON) return; //vitrine: sem textos por cima do efeito
 		if (visible) {
 			if (args.length > 0) {
 				text = Messages.format( text, args );

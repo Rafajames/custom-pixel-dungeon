@@ -53,7 +53,7 @@ public class StoneWall extends NPC {
 	@Override public void damage(int dmg, Object src) {}
 	@Override public boolean add(Buff buff) { return false; }
 	@Override public boolean interact(Char c) { return true; }
-	@Override public String name() { return Tr.t("Stone Wall"); }
+	@Override public String name() { return Tr.t("stone wall"); }
 	@Override public String description() { return Tr.t("Stones raised from the ground. They block the way for a short time."); }
 
 	@Override

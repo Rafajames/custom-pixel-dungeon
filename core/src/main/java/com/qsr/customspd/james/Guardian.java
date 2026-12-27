@@ -298,7 +298,7 @@ public class Guardian extends Mob {
 			EXP = 0;
 			state = PASSIVE;
 		}
-		@Override public String name() { return Tr.t("Dark Crystal"); }
+		@Override public String name() { return Tr.t("dark crystal"); }
 		@Override public String description() { return Tr.t("Heals the Guardian as long as it exists."); }
 		@Override public boolean act() { spend(TICK); return true; }
 		@Override public void beckon(int cell) {}
@@ -311,7 +311,7 @@ public class Guardian extends Mob {
 			EXP = 0;
 			state = HUNTING;
 		}
-		@Override public String name() { return Tr.t("Dark Soldier"); }
+		@Override public String name() { return Tr.t("dark soldier"); }
 		@Override public String description() { return Tr.t("A shadow in the Guardian's service."); }
 		@Override public int attackSkill(Char target) { return 15 + power; }
 		@Override public int damageRoll() { return Random.NormalIntRange(power / 3 + 2, power / 2 + 8); }

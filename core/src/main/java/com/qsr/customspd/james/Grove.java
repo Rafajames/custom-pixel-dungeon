@@ -481,7 +481,7 @@ public class Grove {
 		}
 
 		@Override public boolean interact(Char c) { return true; }
-		@Override public String name() { return Tr.t("Sprout"); }
+		@Override public String name() { return Tr.t("sprout"); }
 		@Override public String description() { return Tr.t("A sprout of the ritual. The roots of the circle hold it, so bites only do half damage. If it dies, the circle goes dark."); }
 		@Override protected Char chooseEnemy() { return null; }
 

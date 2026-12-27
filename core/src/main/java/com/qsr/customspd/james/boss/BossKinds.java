@@ -120,7 +120,7 @@ public class BossKinds {
 		{ spriteClass = BossSprites.DarkMimic.class; }
 		public boolean hidden = false;
 		private int hideTurns = 0;
-		@Override public String name() { return hidden ? Tr.t("Chest") : Tr.t("Shadow Mimic"); }
+		@Override public String name() { return hidden ? Tr.t("chest") : Tr.t("Shadow Mimic"); }
 		@Override public String description() { return hidden ? Tr.t("An ordinary chest... or is it? Watch whether it breathes.") : Tr.t("Hides among the chests in the cells and spits coins."); }
 		@Override public String hint() { return Tr.t("The Shadow Mimic hides among the chests in the cells. Notice which chest lets out steam and tap it."); }
 		@Override public String hint2() { return Tr.t("It hides faster and its coins now scatter!"); }
@@ -666,7 +666,7 @@ public class BossKinds {
 		public boolean shard = false;
 		private boolean split = false;
 		private int mergeIn = 0;
-		@Override public String name() { return shard ? Tr.t("Fire Fragment") : Tr.t("Fire Elemental"); }
+		@Override public String name() { return shard ? Tr.t("fire fragment") : Tr.t("Fire Elemental"); }
 		@Override public String description() { return Tr.t("Splits into four. If any of them survives, they join together again."); }
 		@Override public String hint() { return Tr.t("It splits into 4 and the fragments try to join again. While you stand in the middle circle, they can't."); }
 		@Override public String hint2() { return Tr.t("The Elemental has split! Stay in the middle circle and kill the fragments."); }
@@ -1012,7 +1012,7 @@ public class BossKinds {
 			h.defenseSkill = 4 + tier * 4;
 			return h;
 		}
-		@Override public String name() { return Tr.t("Spiderling"); }
+		@Override public String name() { return Tr.t("spiderling"); }
 		@Override public int damageRoll() { return Random.NormalIntRange(1 + tier * 3, 4 + tier * 6); }
 		@Override public int attackSkill(Char target) { return 10 + tier * 6; }
 		@Override public int drRoll() { return Random.NormalIntRange(0, 1 + tier * 2); }

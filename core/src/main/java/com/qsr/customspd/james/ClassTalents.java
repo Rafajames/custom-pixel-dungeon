@@ -1,6 +1,7 @@
 package com.qsr.customspd.james;
 
 import com.qsr.customspd.Dungeon;
+import com.qsr.customspd.actors.Actor;
 import com.qsr.customspd.actors.Char;
 import com.qsr.customspd.actors.buffs.Barrier;
 import com.qsr.customspd.actors.buffs.Bleeding;
@@ -9,11 +10,15 @@ import com.qsr.customspd.actors.buffs.Buff;
 import com.qsr.customspd.actors.buffs.Cripple;
 import com.qsr.customspd.actors.buffs.Daze;
 import com.qsr.customspd.actors.buffs.Haste;
+import com.qsr.customspd.actors.buffs.Invisibility;
 import com.qsr.customspd.actors.buffs.Poison;
+import com.qsr.customspd.actors.buffs.Roots;
 import com.qsr.customspd.actors.buffs.Weakness;
 import com.qsr.customspd.actors.hero.Hero;
 import com.qsr.customspd.actors.hero.HeroClass;
 import com.qsr.customspd.actors.hero.Talent;
+import com.qsr.customspd.actors.mobs.Mob;
+import com.watabou.utils.PathFinder;
 import com.watabou.utils.Random;
 
 import java.util.LinkedHashMap;
@@ -22,7 +27,7 @@ import java.util.Map;
 /** Talentos próprios dos personagens novos: cada um é um efeito com um valor por ponto. */
 public class ClassTalents {
 
-	private enum E { ALLY, CAST_HASTE, CAST_HEAL, CAST_SHIELD, DEF_BLIND, DEF_DAZE, DEF_REDUCE, DEF_REFLECT, DEF_SHIELD, FURY, HIT_BLEED, HIT_BLIND, HIT_BONUS, HIT_BURN, HIT_ENERGY, HIT_LEECH, HIT_POISON, HIT_SLOW, HIT_WEAK, KILL_ENERGY, KILL_HEAL, KILL_SHIELD, MEAL_ENERGY, MEAL_HEAL, MEAL_POWER, POWER }
+	private enum E { ALLY, ALLY_BONES, ALLY_DAMAGE, ALLY_GUARD, ALLY_PACK, CAST_HASTE, CAST_HEAL, CAST_SHIELD, DEF_BLIND, DEF_DAZE, DEF_EVADE, DEF_HIDE, DEF_REDUCE, DEF_REFLECT, DEF_SHIELD, FURY, HIT_BLEED, HIT_BLIND, HIT_BONUS, HIT_BURN, HIT_ENERGY, HIT_LEECH, HIT_LOW, HIT_POISON, HIT_SLOW, HIT_SURPRISE, HIT_WEAK, KILL_ENERGY, KILL_HASTE, KILL_HEAL, KILL_SHIELD, MEAL_ENERGY, MEAL_HEAL, MEAL_POWER, POWER }
 
 	private static final Map<Talent, E> EFFECT = new LinkedHashMap<>();
 	private static final Map<Talent, Integer> VALUE = new LinkedHashMap<>();
@@ -50,29 +55,29 @@ public class ClassTalents {
 	static {
 		//Pugilista e Mestre Marcial: só a Postura de Ferro é efeito simples; o resto está em FighterTalents
 		add(Talent.SC_MARTIAL_1, E.DEF_REDUCE, 1);
-		add(Talent.SC_REAPER_1, E.HIT_BONUS, 10);
+		add(Talent.SC_REAPER_1, E.HIT_LOW, 15);
 		add(Talent.SC_REAPER_2, E.KILL_HEAL, 3);
-		add(Talent.SC_REAPER_3, E.FURY, 15);
-		add(Talent.SC_VEILWALKER_1, E.DEF_DAZE, 8);
-		add(Talent.SC_VEILWALKER_2, E.CAST_HASTE, 1);
-		add(Talent.SC_VEILWALKER_3, E.DEF_REDUCE, 1);
+		add(Talent.SC_REAPER_3, E.KILL_ENERGY, 5);
+		add(Talent.SC_VEILWALKER_1, E.DEF_HIDE, 5);
+		add(Talent.SC_VEILWALKER_2, E.HIT_SURPRISE, 15);
+		add(Talent.SC_VEILWALKER_3, E.DEF_EVADE, 6);
 		//Sentinela e Artífice (Besteiro): efeitos próprios em Besteiro.java
-		add(Talent.SC_DOPPELGANGER_1, E.ALLY, 10);
-		add(Talent.SC_DOPPELGANGER_2, E.HIT_BONUS, 10);
+		add(Talent.SC_DOPPELGANGER_1, E.ALLY_GUARD, 8);
+		add(Talent.SC_DOPPELGANGER_2, E.ALLY_DAMAGE, 10);
 		add(Talent.SC_DOPPELGANGER_3, E.KILL_ENERGY, 3);
-		add(Talent.SC_NECROMANCER_1, E.POWER, 10);
+		add(Talent.SC_NECROMANCER_1, E.ALLY_DAMAGE, 10);
 		add(Talent.SC_NECROMANCER_3, E.KILL_SHIELD, 2);
-		add(Talent.SC_NECROMANCER_2, E.ALLY, 10);
+		add(Talent.SC_NECROMANCER_2, E.ALLY_BONES, 1);
 		add(Talent.FT_QUICK_HANDS, E.HIT_ENERGY, 4);
 
 		add(Talent.FT_PROTEIN, E.MEAL_POWER, 30);
 		add(Talent.FT_BREATH, E.CAST_SHIELD, 3);
 		add(Talent.FT_HEAVY_FIST, E.HIT_BONUS, 12);
 
-		add(Talent.FT_KNOCKOUT, E.KILL_ENERGY, 8);
+		add(Talent.FT_KNOCKOUT, E.KILL_HASTE, 2);
 
 		add(Talent.FT_LAST_ROUND, E.FURY, 25);
-		add(Talent.AR_BARBED, E.HIT_BLEED, 15);
+		add(Talent.AR_BARBED, E.HIT_SLOW, 15);
 		add(Talent.AR_HUNTER_MEAL, E.MEAL_HEAL, 4);
 		add(Talent.AR_FOCUS, E.HIT_ENERGY, 4);
 		add(Talent.AR_LEAF_CLOAK, E.DEF_SHIELD, 15);
@@ -94,7 +99,7 @@ public class ClassTalents {
 		add(Talent.SU_SHARED_MEAL, E.MEAL_ENERGY, 25);
 		add(Talent.SU_RUNE_WARD, E.CAST_SHIELD, 2);
 		add(Talent.SU_MARK, E.HIT_WEAK, 15);
-		add(Talent.SU_PACK, E.ALLY, 10);
+		add(Talent.SU_PACK, E.ALLY_PACK, 10);
 		add(Talent.SU_TRIBUTE, E.KILL_HEAL, 3);
 		add(Talent.SU_CHANNEL, E.HIT_ENERGY, 3);
 		add(Talent.SU_CIRCLE, E.DEF_SHIELD, 20);
@@ -162,7 +167,11 @@ public class ClassTalents {
 
 	/** golpe comum do herói; devolve o dano já com o bônus */
 	public static int onHit(Hero hero, Char enemy, int damage) {
-		damage += Math.round(damage * get(E.HIT_BONUS) / 100f);
+		int bonus = get(E.HIT_BONUS);
+		if (enemy.HP * 2 < enemy.HT) bonus += get(E.HIT_LOW);
+		if (get(E.HIT_SURPRISE) > 0 && enemy instanceof Mob && ((Mob) enemy).surprisedBy(hero)) bonus += get(E.HIT_SURPRISE);
+		if (get(E.ALLY_PACK) > 0 && allyBeside(enemy)) bonus += get(E.ALLY_PACK);
+		damage += Math.round(damage * bonus / 100f);
 		energy(hero, get(E.HIT_ENERGY));
 		if (roll(E.HIT_BURN)) Buff.affect(enemy, com.qsr.customspd.actors.buffs.Burning.class).reignite(enemy);
 		if (roll(E.HIT_BLEED)) Buff.affect(enemy, Bleeding.class).set(2 + hero.lvl / 4f);
@@ -178,6 +187,7 @@ public class ClassTalents {
 	public static int onDefend(Hero hero, Char enemy, int damage) {
 		boolean near = Dungeon.level.adjacent(hero.pos, enemy.pos);
 		if (roll(E.DEF_SHIELD)) shield(hero, hero.heroClass == HeroClass.SUMMONER ? 2 + hero.lvl / 4 : 3 + hero.lvl / 2);
+		if (damage > 0 && roll(E.DEF_HIDE)) Buff.prolong(hero, Invisibility.class, 2f);
 		if (near && roll(E.DEF_DAZE)) Buff.prolong(enemy, Daze.class, 4f);
 		if (near && roll(E.DEF_BLIND)) Buff.prolong(enemy, Blindness.class, 3f);
 		if (near && get(E.DEF_REFLECT) > 0) enemy.damage(get(E.DEF_REFLECT), hero);
@@ -202,6 +212,7 @@ public class ClassTalents {
 		heal(hero, get(E.KILL_HEAL));
 		if (get(E.KILL_SHIELD) > 0) shield(hero, get(E.KILL_SHIELD));
 		energy(hero, get(E.KILL_ENERGY));
+		if (get(E.KILL_HASTE) > 0) Buff.prolong(hero, Haste.class, get(E.KILL_HASTE));
 	}
 
 	/** multiplicador extra de dano dos poderes */
@@ -210,6 +221,39 @@ public class ClassTalents {
 		if (feast) f += get(E.MEAL_POWER) / 100f;
 		if (hero.HP < hero.HT * 0.4f) f += get(E.FURY) / 100f;
 		return f;
+	}
+
+	/** Corpo Ausente: desvia mais */
+	public static float evasion(float evasion) {
+		return evasion * (1f + get(E.DEF_EVADE) / 100f);
+	}
+
+	/** Ordem de Ataque (cópias) e Magia Morta (esqueletos e Cavaleiro): dano a mais dos aliados */
+	static int allyDamage(int damage) {
+		return Math.round(damage * (1f + get(E.ALLY_DAMAGE) / 100f));
+	}
+
+	/** Estandarte: a cópia recebe menos dano */
+	static int allyGuard(int damage) {
+		return Math.round(damage * (1f - get(E.ALLY_GUARD) / 100f));
+	}
+
+	/** Ossada: os ossos do morto-vivo que caiu prendem os inimigos em volta */
+	static void onBones(int pos) {
+		int turns = get(E.ALLY_BONES);
+		if (turns == 0) return;
+		for (int step : PathFinder.NEIGHBOURS8) {
+			Char ch = Actor.findChar(pos + step);
+			if (ch != null && ch.alignment == Char.Alignment.ENEMY) Buff.prolong(ch, Roots.class, turns);
+		}
+	}
+
+	private static boolean allyBeside(Char enemy) {
+		for (int step : PathFinder.NEIGHBOURS8) {
+			Char ch = Actor.findChar(enemy.pos + step);
+			if (ch != null && ch != Dungeon.hero && ch.alignment == Char.Alignment.ALLY) return true;
+		}
+		return false;
 	}
 
 	static void onAlly(Char ally) {

@@ -10,11 +10,13 @@ import com.qsr.customspd.actors.buffs.Bleeding;
 import com.qsr.customspd.actors.buffs.Buff;
 import com.qsr.customspd.actors.buffs.Burning;
 import com.qsr.customspd.actors.buffs.Chill;
+import com.qsr.customspd.actors.buffs.Cripple;
 import com.qsr.customspd.actors.buffs.Haste;
 import com.qsr.customspd.actors.buffs.Invisibility;
 import com.qsr.customspd.actors.buffs.Paralysis;
 import com.qsr.customspd.actors.buffs.Poison;
 import com.qsr.customspd.actors.buffs.Roots;
+import com.qsr.customspd.actors.buffs.Terror;
 import com.qsr.customspd.actors.hero.Hero;
 import com.qsr.customspd.actors.hero.HeroSubClass;
 import com.qsr.customspd.actors.hero.Talent;
@@ -24,6 +26,7 @@ import com.qsr.customspd.assets.GeneralAsset;
 import com.qsr.customspd.items.Item;
 import com.qsr.customspd.items.armor.ClassArmor;
 import com.qsr.customspd.items.scrolls.ScrollOfTeleportation;
+import com.qsr.customspd.items.wands.WandOfBlastWave;
 import com.qsr.customspd.mechanics.Ballistica;
 import com.qsr.customspd.ui.HeroIcon;
 import com.qsr.customspd.utils.GLog;
@@ -57,8 +60,20 @@ public class Powers {
 
 		@Override public String name() { return label; }
 		@Override public String shortDesc() { return "_" + label + ":_ " + text; }
-		@Override public String desc() { return text + Tr.t("\n\nCosts ##custa") + (int) baseChargeUse + Tr.t("% of the armor's charge."); }
+		@Override public String desc() { return text + weaponShare() + Tr.t("\n\nCosts ##custa") + (int) baseChargeUse + Tr.t("% of the armor's charge."); }
 		@Override public Asset icon() { return image; }
+
+		/** quanto do golpe da arma a habilidade causa em cada inimigo */
+		private String weaponShare() {
+			if (mult <= 0 || Dungeon.hero == null || Dungeon.hero.heroClass == null) return "";
+			int percent = Math.round(mult * 100 * ClassEdge.crown(Dungeon.hero.heroClass));
+			String share = Tr.t("\n\nDamage: _") + percent + "%_";
+			switch (Dungeon.hero.heroClass) {
+				case FIGHTER: return share + Tr.t(" of your punch (or of the weapon you hold).");
+				case ARCHER: return share + Tr.t(" of a bolt from your crossbow.");
+				default: return share + Tr.t(" of a hit with your weapon.");
+			}
+		}
 		@Override public Talent[] talents() { return new Talent[]{power, reach, heal, Talent.HEROIC_ENERGY}; }
 
 		@Override
@@ -105,6 +120,7 @@ public class Powers {
 			if (kind != Kind.FOCUS && kind != Kind.RALLY) Camera.main.shake(2f, 0.3f);
 
 			ArrayList<Char> hits = new ArrayList<>();
+			Ballistica line = null;
 			switch (kind) {
 				case NOVA:
 					Fx.nova(hero.pos, radius + extra, status.name());
@@ -117,21 +133,18 @@ public class Powers {
 					for (Char ch : Dungeon.level.mobs.toArray(new Char[0])) {
 						if (ch.alignment == Char.Alignment.ENEMY && Dungeon.level.heroFOV[ch.pos]) hits.add(ch);
 					}
-					strength *= 1f + 0.05f * second;
 					break;
 				case LINE:
-					Ballistica line = new Ballistica(hero.pos, target, Ballistica.STOP_SOLID);
+					line = new Ballistica(hero.pos, target, Ballistica.STOP_SOLID);
 					for (int c : line.subPath(1, line.dist)) {
 						Fx.burst(c, 0xFFFFFF, 4);
 						Char ch = Actor.findChar(c);
 						if (ch != null && ch.alignment == Char.Alignment.ENEMY) hits.add(ch);
 					}
-					strength *= 1f + 0.05f * second;
 					break;
 				case STRIKE:
 					hits.add(aimed);
 					if (aimed.HP * 2 < aimed.HT && status == Status.BLEED) strength *= 2f;
-					strength *= 1f + 0.05f * second;
 					break;
 				case FOCUS:
 					Fx.focus(hero, status.name());
@@ -168,7 +181,7 @@ public class Powers {
 
 			int total = 0;
 			for (Char ch : hits) {
-				int dmg = Fists.boost(Math.round(Fists.punch(hero) * mult * strength));
+				int dmg = Fists.boost(Math.round(ClassEdge.crownBlow(hero) * mult * strength));
 				Fx.powerHit(hero, ch, kind.name(), status.name());
 				total += Math.min(dmg, ch.HP);
 				ch.damage(dmg, this);
@@ -183,11 +196,22 @@ public class Powers {
 					default: break;
 				}
 			}
+			if (second > 0) after(hero, hits, line, second);
 			if (status == Status.LEECH) cure(hero, total / 4);
 			cure(hero, hero.HT * 5 * hero.pointsInTalent(heal) / 100);
 			ClassTalents.onCast(hero);
 			if (status != Status.INVIS) Invisibility.dispel();
 			hero.spendAndNext(1f);
+		}
+
+		/** o 2º talento das seis habilidades de golpe (James, 27/12): um efeito próprio, no lugar de mais dano */
+		protected void after(Hero hero, ArrayList<Char> hits, Ballistica line, int points) { }
+
+		/** joga o inimigo para longe do ponto; na parede ele se machuca e fica atordoado */
+		void hurl(Char ch, int next, int tiles) {
+			if (!ch.isAlive() || !Dungeon.level.insideMap(next)) return;
+			WandOfBlastWave.throwChar(ch, new Ballistica(ch.pos, next, Ballistica.MAGIC_BOLT), tiles, false, true, this);
+			FighterTalents.onPush(ch);
 		}
 
 		/** cada poder com o som do que ele faz; antes todos usavam o da explosão */
@@ -239,6 +263,16 @@ public class Powers {
 	public static class Meteor extends Power {
 		public Meteor() { super(Tr.t("Meteor Punch"), Tr.t("A devastating punch on a visible enemy, leaping to it."), Kind.STRIKE, 0, 5.0f, Status.PARA, GeneralAsset.HERO_ICON_JAMES_METEOR,
 				Talent.AB_METEOR_A, Talent.AB_METEOR_B, Talent.AB_METEOR_C); }
+
+		/** Onda do impacto: quem está em volta do alvo voa 1 a 4 casas; o alvo fica */
+		@Override
+		protected void after(Hero hero, ArrayList<Char> hits, Ballistica line, int points) {
+			int at = hits.get(0).pos;
+			for (int step : PathFinder.NEIGHBOURS8) {
+				Char ch = Actor.findChar(at + step);
+				if (ch != null && ch.alignment == Char.Alignment.ENEMY) hurl(ch, at + 2 * step, points);
+			}
+		}
 	}
 
 	public static class Adrenaline extends Power {
@@ -264,11 +298,28 @@ public class Powers {
 	public static class Blades extends Power {
 		public Blades() { super(Tr.t("Dance of Blades"), Tr.t("Ghostly slashes wound every visible enemy and make them bleed."), Kind.VOLLEY, 0, 1.6f, Status.BLEED, GeneralAsset.HERO_ICON_JAMES_BLADES,
 				Talent.AB_BLADES_A, Talent.AB_BLADES_B, Talent.AB_BLADES_C); }
+
+		/** Cortes nas pernas: lento por 2 turnos por ponto */
+		@Override
+		protected void after(Hero hero, ArrayList<Char> hits, Ballistica line, int points) {
+			for (Char ch : hits) if (ch.isAlive()) Buff.prolong(ch, Cripple.class, 2f * points);
+		}
 	}
 
 	public static class Execution extends Power {
 		public Execution() { super(Tr.t("Execution"), Tr.t("Appear next to the target; double damage if it is below half health."), Kind.STRIKE, 0, 4.0f, Status.BLEED, GeneralAsset.HERO_ICON_JAMES_EXECUTION,
 				Talent.AB_EXECUTION_A, Talent.AB_EXECUTION_B, Talent.AB_EXECUTION_C); }
+
+		/** Sangue frio: se o alvo cai, os outros à vista fogem */
+		@Override
+		protected void after(Hero hero, ArrayList<Char> hits, Ballistica line, int points) {
+			if (hits.get(0).isAlive()) return;
+			for (Char ch : Dungeon.level.mobs.toArray(new Char[0])) {
+				if (ch.alignment == Char.Alignment.ENEMY && ch.isAlive() && Dungeon.level.heroFOV[ch.pos]) {
+					Buff.affect(ch, Terror.class, 1f + 2 * points).object = hero.id();
+				}
+			}
+		}
 	}
 
 	public static class Veil extends Power {
@@ -279,11 +330,26 @@ public class Powers {
 	public static class Rain extends Power {
 		public Rain() { super(Tr.t("Bolt Storm"), Tr.t("Bolts fall on every visible enemy."), Kind.VOLLEY, 0, 2.0f, Status.NONE, GeneralAsset.HERO_ICON_JAMES_BOLT_STORM,
 				Talent.AB_RAIN_A, Talent.AB_RAIN_B, Talent.AB_RAIN_C); }
+
+		/** Pregados no chão: presos por 1 turno por ponto */
+		@Override
+		protected void after(Hero hero, ArrayList<Char> hits, Ballistica line, int points) {
+			for (Char ch : hits) if (ch.isAlive()) Buff.prolong(ch, Roots.class, points);
+		}
 	}
 
 	public static class Piercer extends Power {
 		public Piercer() { super(Tr.t("Siege Bolt"), Tr.t("A huge bolt pierces every enemy in a line and makes them bleed."), Kind.LINE, 0, 4.0f, Status.BLEED, GeneralAsset.HERO_ICON_JAMES_SIEGE_BOLT,
 				Talent.AB_PIERCER_A, Talent.AB_PIERCER_B, Talent.AB_PIERCER_C); }
+
+		/** Corda esticada: empurra na direção do tiro, do mais longe para o mais perto */
+		@Override
+		protected void after(Hero hero, ArrayList<Char> hits, Ballistica line, int points) {
+			for (int i = hits.size() - 1; i >= 0; i--) {
+				int at = line.path.indexOf(hits.get(i).pos);
+				if (at >= 0 && at + 1 < line.path.size()) hurl(hits.get(i), line.path.get(at + 1), points);
+			}
+		}
 	}
 
 	public static class Thorns extends Power {
@@ -309,6 +375,12 @@ public class Powers {
 	public static class Harvest extends Power {
 		public Harvest() { super(Tr.t("Soul Harvest"), Tr.t("Wounds everyone in sight and heals you for part of the damage."), Kind.VOLLEY, 0, 1.5f, Status.LEECH, GeneralAsset.HERO_ICON_JAMES_HARVEST,
 				Talent.AB_HARVEST_A, Talent.AB_HARVEST_B, Talent.AB_HARVEST_C); }
+
+		/** Almas dilaceradas: sangram */
+		@Override
+		protected void after(Hero hero, ArrayList<Char> hits, Ballistica line, int points) {
+			for (Char ch : hits) if (ch.isAlive()) Buff.affect(ch, Bleeding.class).set(points * (1f + hero.lvl / 20f));
+		}
 	}
 
 	public static class Undead extends Power {

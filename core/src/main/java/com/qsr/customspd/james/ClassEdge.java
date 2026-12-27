@@ -1,5 +1,8 @@
 package com.qsr.customspd.james;
 
+import com.qsr.customspd.items.KindOfWeapon;
+import com.qsr.customspd.items.rings.RingOfForce;
+import com.qsr.customspd.items.weapon.SpiritBow;
 import com.qsr.customspd.actors.Char;
 import com.qsr.customspd.actors.hero.Hero;
 import com.qsr.customspd.actors.hero.HeroClass;
@@ -75,6 +78,35 @@ public class ClassEdge {
 	/** base do dano dos poderes que usam o soco: só o Lutador bate menos neles do que no soco comum */
 	static int strike(Hero hero) {
 		return power(hero, Fists.punch(hero));
+	}
+
+	/**
+	 * Quanto do golpe da arma vale a habilidade da coroa (James, 27/12): acerta a média com o que elas batiam quando usavam
+	 * o soco, com a arma que o robô costuma ter (vitrine "coroa"). O Lutador já bate com o soco e as luvas dele.
+	 */
+	static float crown(HeroClass cls) {
+		switch (cls) {
+			case ARCHER: return 1.35f;
+			case SPECTRAL: return 0.6f;
+			case SUMMONER: return 1.1f;
+			default: return 1f;
+		}
+	}
+
+	/** base do dano da coroa: um golpe da arma equipada; no Besteiro, um virote da besta */
+	public static int crownBlow(Hero hero) {
+		KindOfWeapon weapon = hero.belongings.weapon();
+		if (hero.heroClass == HeroClass.FIGHTER && (weapon == null || Fists.isGlove(weapon))) return Fists.punch(hero);
+		if (hero.heroClass == HeroClass.ARCHER) {
+			SpiritBow bow = hero.belongings.getItem(SpiritBow.class);
+			if (bow != null) weapon = bow;
+		}
+		int dmg = weapon == null ? RingOfForce.damageRoll(hero) : weapon.damageRoll(hero);
+		if (weapon != null) {
+			if (!(weapon instanceof SpiritBow)) dmg += RingOfForce.armedDamageBonus(hero);
+			dmg = Rarity.applyGear(weapon, dmg);
+		}
+		return Math.max(1, Math.round(damage(hero, dmg) * crown(hero.heroClass)));
 	}
 
 	static int power(Hero hero, int punch) {

@@ -99,7 +99,7 @@ final class PactWand {
 		//a de fogo soma dano pelas cargas que gasta de uma vez; a cópia gasta sempre uma
 		int dmg = wand instanceof WandOfFireblast ? Random.NormalIntRange(1 + lvl, 2 + 2 * lvl)
 				: Random.NormalIntRange(wand.min(lvl), wand.max(lvl));
-		return Math.max(1, Math.round(ClassEdge.wand(Dungeon.hero, dmg) * ClassEdge.COPY));
+		return Math.max(1, ClassTalents.allyDamage(Math.round(ClassEdge.wand(Dungeon.hero, dmg) * ClassEdge.COPY)));
 	}
 
 	/** dano e efeito do tiro */

@@ -380,12 +380,12 @@ kkkkkkk.''', {'k': '000000', 'y': 'ffff00', 'd': '999900'}, 8),  # Refeição En
 }
 
 TALENTS = {
-    'sc_reaper': ('reaper', 'up', 'heart', 'skull'),
-    'sc_veilwalker': ('veilwalker', 'bolt', 'run', 'shield'),
-    'sc_necromancer': ('necromante', 'up', 'shield', 'skull'),
+    'sc_reaper': ('reaper', 'up', 'heart', 'charge'),
+    'sc_veilwalker': ('veilwalker', 'clock', 'up', 'shield'),
+    'sc_necromancer': ('necromante', 'up', 'bolt', 'skull'),
     'sc_doppelganger': ('doppelganger', 'shield', 'up', 'charge'),
     'ab_blades': ('blades', 'up', 'bolt', 'heart'),
-    'ab_execution': ('execution', 'up', 'bolt', 'heart'),
+    'ab_execution': ('execution', 'up', 'run', 'heart'),
     'ab_veil': ('veil', 'shield', 'clock', 'heart'),
     'ab_rain': ('bolt_storm', 'up', 'bolt', 'heart'),
     'ab_piercer': ('siege_bolt', 'up', 'bolt', 'heart'),

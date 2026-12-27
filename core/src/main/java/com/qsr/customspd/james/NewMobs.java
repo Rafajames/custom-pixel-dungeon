@@ -47,7 +47,7 @@ public class NewMobs {
 
 	public static class ToxicFrog extends Crab {
 		{ spriteClass = FrogSprite.class; }
-		@Override public String name() { return Tr.t("Toxic Beast"); }
+		@Override public String name() { return Tr.t("toxic beast"); }
 		@Override public String description() { return Tr.t("When it dies, it bursts into a cloud of toxic gas."); }
 		@Override public void die(Object cause) {
 			GameScene.add(Blob.seed(pos, 60, ToxicGas.class));
@@ -57,7 +57,7 @@ public class NewMobs {
 
 	public static class Jailer extends Skeleton {
 		{ spriteClass = JailerSprite.class; }
-		@Override public String name() { return Tr.t("Burning Jailer"); }
+		@Override public String name() { return Tr.t("burning jailer"); }
 		@Override public String description() { return Tr.t("His bones burn. His hits can set you on fire."); }
 		@Override public int attackProc(Char enemy, int damage) {
 			if (Random.Int(3) == 0) Buff.affect(enemy, Burning.class).reignite(enemy);
@@ -67,7 +67,7 @@ public class NewMobs {
 
 	public static class RockWorm extends Brute {
 		{ spriteClass = WormSprite.class; }
-		@Override public String name() { return Tr.t("Rockbreaker"); }
+		@Override public String name() { return Tr.t("rockbreaker"); }
 		@Override public String description() { return Tr.t("Hits so hard that it can stun."); }
 		@Override public int attackProc(Char enemy, int damage) {
 			if (Random.Int(5) == 0) Buff.prolong(enemy, Paralysis.class, 1f);
@@ -77,7 +77,7 @@ public class NewMobs {
 
 	public static class FrostMonk extends Monk {
 		{ spriteClass = FrostSprite.class; }
-		@Override public String name() { return Tr.t("Frost Monk"); }
+		@Override public String name() { return Tr.t("frost monk"); }
 		@Override public String description() { return Tr.t("His touch freezes the muscles."); }
 		@Override public int attackProc(Char enemy, int damage) {
 			if (Random.Int(3) == 0) Buff.prolong(enemy, Chill.class, 3f);
@@ -87,7 +87,7 @@ public class NewMobs {
 
 	public static class Devourer extends Scorpio {
 		{ spriteClass = DevourerSprite.class; }
-		@Override public String name() { return Tr.t("Devourer"); }
+		@Override public String name() { return Tr.t("devourer"); }
 		@Override public String description() { return Tr.t("Recovers health from what it tears off you."); }
 		@Override public int attackProc(Char enemy, int damage) {
 			HP = Math.min(HT, HP + damage / 2);

@@ -155,7 +155,7 @@ public class PactCopy extends DirectableAlly {
 		return gear().armor != null ? gear().armor.tier : hero().tier();
 	}
 
-	@Override public String name() { return Tr.t("Pact Copy"); }
+	@Override public String name() { return Tr.t("pact copy"); }
 	@Override public String description() {
 		String d = Tr.t("A copy of you made by the pact. It explores the floor on its own, fights, picks up what it finds and changes floors along with you. Choose its weapon or wand, its armor and its posture in the Bell of Pacts. It keeps potions of healing and haste; it opens chests and doors with the keys it finds; it carries everything else and hands it over when you tap it. It leaves quest items for you.");
 		d += Tr.t("\n\nStrength: ") + str;
@@ -179,7 +179,7 @@ public class PactCopy extends DirectableAlly {
 				: h.belongings.weapon() != null ? h.belongings.weapon().damageRoll(this) : h.damageRoll();
 		//o golpe dela segue o ajuste do golpe do herói; o soco dele (damageRoll) já vem ajustado
 		if (g.weapon != null || h.belongings.weapon() != null) dmg = ClassEdge.damage(h, dmg);
-		return Math.max(1, Math.round(dmg * ClassEdge.COPY));
+		return Math.max(1, ClassTalents.allyDamage(Math.round(dmg * ClassEdge.COPY)));
 	}
 
 	@Override
@@ -225,7 +225,7 @@ public class PactCopy extends DirectableAlly {
 		if (a != null && a.hasGlyph(AntiMagic.class, this) && AntiMagic.RESISTS.contains(src.getClass())) {
 			dmg -= AntiMagic.drRoll(this, a.buffedLvl());
 		}
-		super.damage(dmg, src);
+		super.damage(ClassTalents.allyGuard(dmg), src);
 	}
 
 	@Override

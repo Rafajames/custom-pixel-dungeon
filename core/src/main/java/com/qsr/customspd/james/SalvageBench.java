@@ -32,7 +32,7 @@ public class SalvageBench extends NPC {
 		properties.add(Property.IMMOVABLE);
 	}
 
-	@Override public String name() { return Tr.t("Dismantling Bench"); }
+	@Override public String name() { return Tr.t("dismantling bench"); }
 	@Override public String description() {
 		return Tr.t("Tap to dismantle items you don't use, or to open the forge. Each type of item gives its own fragments, which only work on items of the same type.");
 	}

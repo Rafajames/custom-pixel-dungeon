@@ -96,7 +96,7 @@ public class Props {
 	public static class Lever extends Prop {
 		public int timer = 0;
 		@Override int frame() { return on ? 1 : 0; }
-		@Override public String name() { return Tr.t("Sluice lever"); }
+		@Override public String name() { return Tr.t("sluice lever"); }
 		@Override public String description() { return on ? Tr.t("Pulled: the lake in this corner is dry. It resets by itself in ") + timer + Tr.t(" turns.") : Tr.t("Tap it to open the sluice and drain the lake in this corner."); }
 		@Override protected boolean act() {
 			if (on && --timer <= 0) {
@@ -136,7 +136,7 @@ public class Props {
 		{ spriteClass = SocketSprite.class; }
 		private int spin = 0;
 		@Override int frame() { return 0; }
-		@Override public String name() { return on ? Tr.t("Lit steam outlet") : Tr.t("Steam outlet"); }
+		@Override public String name() { return on ? Tr.t("lit steam outlet") : Tr.t("steam outlet"); }
 		@Override public String description() { return on ? Tr.t("Powers and armors the War Machine. Shocks everything around it. Tap it to shut it off.") : Tr.t("Shut off, for now."); }
 		@Override protected boolean act() {
 			if (on && Dungeon.hero != null && Dungeon.hero.isAlive()) {
@@ -212,7 +212,7 @@ public class Props {
 	public static class Valve extends Prop {
 		private int spin = 0;
 		@Override int frame() { return on ? 3 : 2; }
-		@Override public String name() { return Tr.t("Valve"); }
+		@Override public String name() { return Tr.t("valve"); }
 		@Override public String description() { return Tr.t("A water valve. Tap it to put out the furnace on the other side of the foundry."); }
 		@Override protected boolean act() {
 			if (on && --spin <= 0) { on = false; refresh(); }
@@ -236,7 +236,7 @@ public class Props {
 		/** turnos até apagar sozinho */
 		public int fuel = 0;
 		@Override int frame() { return on ? 5 : 4; }
-		@Override public String name() { return on ? Tr.t("Lit brazier") : Tr.t("Unlit brazier"); }
+		@Override public String name() { return on ? Tr.t("lit brazier") : Tr.t("unlit brazier"); }
 		@Override public String description() { return on ? Tr.t("Lights up the hall. Near it, darkness doesn't protect the boss. Goes out in ") + fuel + Tr.t(" turns.") : Tr.t("Tap it to light it."); }
 		@Override protected boolean act() {
 			if (on && --fuel <= 0) douse();
@@ -266,7 +266,7 @@ public class Props {
 
 	public static class Portal extends Prop {
 		@Override int frame() { return 6; }
-		@Override public String name() { return Tr.t("Demonic portal"); }
+		@Override public String name() { return Tr.t("demonic portal"); }
 		@Override public String description() { return Tr.t("Protects the Demon Lord and releases imps. Tap it to close it."); }
 		@Override void use() {
 			CellEmitter.get(pos).burst(ShadowParticle.UP, 12);
@@ -278,7 +278,7 @@ public class Props {
 
 	public static class Circle extends Prop {
 		@Override int frame() { return 7; }
-		@Override public String name() { return Tr.t("Magic circle"); }
+		@Override public String name() { return Tr.t("magic circle"); }
 		@Override public String description() { return Tr.t("The Witch jumps between these circles. Tap it to erase it."); }
 		@Override void use() {
 			CellEmitter.get(pos).burst(Speck.factory(Speck.STEAM), 8);
@@ -289,7 +289,7 @@ public class Props {
 
 	public static class Crystal extends Breakable {
 		@Override int frame() { return 8; }
-		@Override public String name() { return Tr.t("Crystal pillar"); }
+		@Override public String name() { return Tr.t("crystal pillar"); }
 		@Override public String description() { return Tr.t("Make the Diamond King charge into it to crack his armor."); }
 		@Override public void die(Object cause) {
 			CellEmitter.get(pos).burst(Speck.factory(Speck.ROCK), 12);
@@ -302,7 +302,7 @@ public class Props {
 		{ on = true; }
 		private int cold = 0;
 		@Override int frame() { return on ? 9 : 10; }
-		@Override public String name() { return on ? Tr.t("Lit furnace") : Tr.t("Unlit furnace"); }
+		@Override public String name() { return on ? Tr.t("lit furnace") : Tr.t("unlit furnace"); }
 		@Override public String description() { return on ? Tr.t("Feeds the demon. The valve on the other side of the foundry puts out this furnace.") : Tr.t("Out. It relights in ") + (20 - cold) + Tr.t(" turns."); }
 		@Override protected boolean act() {
 			if (!on && ++cold >= 20) {
@@ -328,7 +328,7 @@ public class Props {
 
 	public static class Urn extends Breakable {
 		@Override int frame() { return 11; }
-		@Override public String name() { return Tr.t("Soul urn"); }
+		@Override public String name() { return Tr.t("soul urn"); }
 		@Override public String description() { return Tr.t("As long as it exists, the Lich returns from death. Break it!"); }
 		@Override public void die(Object cause) {
 			CellEmitter.get(pos).burst(ShadowParticle.UP, 15);
@@ -340,7 +340,7 @@ public class Props {
 
 	public static class Banner extends Breakable {
 		@Override int frame() { return 12; }
-		@Override public String name() { return Tr.t("War banner"); }
+		@Override public String name() { return Tr.t("war banner"); }
 		@Override public String description() { return Tr.t("The soldiers fight for it. Take it down and they flee."); }
 		@Override public void die(Object cause) {
 			Sample.INSTANCE.play(Assets.Sounds.ROCKS);
@@ -352,7 +352,7 @@ public class Props {
 
 	public static class Plate extends Prop {
 		@Override int frame() { return on ? 14 : 13; }
-		@Override public String name() { return Tr.t("Rune plate"); }
+		@Override public String name() { return Tr.t("rune plate"); }
 		@Override public String description() { return on ? Tr.t("Activated.") : Tr.t("Tap it to activate it. There are three."); }
 		@Override void use() {
 			if (on) return;
@@ -381,7 +381,7 @@ public class Props {
 		public int tier = 0, age = 0;
 		static final int HATCH = 14;
 		@Override int frame() { return 0; }
-		@Override public String name() { return Tr.t("Cocoon"); }
+		@Override public String name() { return Tr.t("cocoon"); }
 		@Override public String description() { return Tr.t("While there are cocoons, the Spider Queen heals and takes half damage. Hatches in ") + Math.max(1, HATCH - age) + Tr.t(" turns."); }
 		@Override protected boolean act() {
 			if (++age >= HATCH) {

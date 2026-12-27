@@ -593,6 +593,7 @@ public class Hero extends Char {
 
 		evasion = com.qsr.customspd.james.MetaForm.evasion(this, evasion); //Metamorfa: pássaro desvia mais
 		evasion = com.qsr.customspd.james.DruidTalents.evasion(this, evasion); //Druida: Jardim Vivo +3
+		evasion = com.qsr.customspd.james.ClassTalents.evasion(evasion); //Andarilho do Véu: Corpo Ausente
 
 		if (belongings.armor() != null) {
 			evasion = belongings.armor().evasionFactor(this, evasion);
