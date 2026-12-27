@@ -2044,8 +2044,10 @@ public class Explorador {
 		if (hero.heroClass != HeroClass.DUELIST || !(hero.belongings.weapon instanceof MeleeWeapon)) return false;
 		MeleeWeapon w = (MeleeWeapon) hero.belongings.weapon;
 		MeleeWeapon.Charger charger = hero.buff(MeleeWeapon.Charger.class);
-		// o florete avança em quem está a 2 casas; as outras armas pedem o inimigo encostado
-		if (d != (w instanceof com.qsr.customspd.items.weapon.melee.Rapier ? 2 : 1)) return false;
+		// o florete e as katanas avançam em quem está a 2 casas; as outras armas pedem o inimigo encostado
+		boolean lunge = w instanceof com.qsr.customspd.items.weapon.melee.Rapier || w instanceof com.qsr.customspd.items.weapon.melee.Katana
+				|| w instanceof com.qsr.customspd.james.Weapons.IceKatana;
+		if (d != (lunge ? 2 : 1)) return false;
 		if (charger == null || charger.charges < w.abilityChargeUse(hero, enemy) || decisions - abilityLast < 3) return false;
 		abilityLast = decisions;
 		w.execute(hero, MeleeWeapon.AC_ABILITY);

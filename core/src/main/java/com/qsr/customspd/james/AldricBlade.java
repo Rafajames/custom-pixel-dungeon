@@ -37,6 +37,7 @@ public class AldricBlade extends Weapons.Base {
 		return t;
 	}
 	@Override int color() { return 0x9A50E0; }
+	@Override Weapons.Skill skill() { return Weapons.Skill.CLEAVE; }
 
 	@Override boolean grows() { return false; }
 	@Override public int STRReq(int lvl) { return 16; }

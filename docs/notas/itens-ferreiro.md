@@ -22,6 +22,10 @@
 - **Armas elementais** (Katana de Gelo, Lâmina Trovejante, Martelo Sísmico, Foice Vampírica): ficam,
   exclusivas; desenhos recoloridos do Shattered.
 - Bugigangas do Shattered 4.0 portadas. Encantamentos do SPD 4.0 ajustados.
+- **Habilidade da Duelista nas 9 armas novas (27/12, em branch, sai na 1.2):** `Weapons.Skill`, cada uma com a da arma original mais parecida.
+  Cortar: trovejante e Aldric; estocada: katana de gelo; golpe pesado: martelo sísmico e porrete; ceifar: as duas foices; furtivo
+  (8 turnos): adaga de caça; combinação: luvas. A força segue o tier de agora, com os números das armas originais. Só a Duelista usa:
+  o Espectral continua com a habilidade apenas nas armas comuns, porque começa com a katana de gelo e já é forte. Vitrine `duelista`.
 - Item novo: `tools/novo-item.py arma|cajado|uso`; receita em `docs/RECEITAS.md`.
 
 - **Comidas (20/12, publicado):** `james/Comidas.java` + `james/Festas.java` (datas do Shattered). Bolos e torta de

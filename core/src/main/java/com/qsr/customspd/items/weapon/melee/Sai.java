@@ -30,6 +30,8 @@ import com.qsr.customspd.actors.buffs.FlavourBuff;
 import com.qsr.customspd.actors.buffs.Invisibility;
 import com.qsr.customspd.actors.hero.Hero;
 import com.qsr.customspd.assets.Asset;
+import com.qsr.customspd.items.KindOfWeapon;
+import com.qsr.customspd.james.Weapons;
 import com.qsr.customspd.messages.Messages;
 import com.qsr.customspd.assets.GeneralAsset;
 import com.qsr.customspd.ui.AttackIndicator;
@@ -130,16 +132,15 @@ public class Sai extends MeleeWeapon {
 			//pre-v2.1 saves
 			if (totalHits() == 0) return BuffIndicator.NONE;
 
-			if (Dungeon.hero.belongings.weapon() instanceof Gloves
-					|| Dungeon.hero.belongings.weapon() instanceof Sai
-					|| Dungeon.hero.belongings.weapon() instanceof Gauntlet
-					|| Dungeon.hero.belongings.secondWep() instanceof Gloves
-					|| Dungeon.hero.belongings.secondWep() instanceof Sai
-					|| Dungeon.hero.belongings.secondWep() instanceof Gauntlet) {
+			if (comboWeapon(Dungeon.hero.belongings.weapon()) || comboWeapon(Dungeon.hero.belongings.secondWep())) {
 				return BuffIndicator.DUEL_COMBO;
 			} else {
 				return BuffIndicator.NONE;
 			}
+		}
+
+		private static boolean comboWeapon(KindOfWeapon w) {
+			return w instanceof Gloves || w instanceof Sai || w instanceof Gauntlet || w instanceof Weapons.CombatGloves;
 		}
 
 		@Override

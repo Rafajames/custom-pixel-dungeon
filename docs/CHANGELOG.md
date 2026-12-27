@@ -1,5 +1,11 @@
 # Changelog
 
+## Duelista: habilidade nas armas novas
+
+- As nove armas criadas para este jogo agora têm a habilidade especial da Duelista. A ficha de cada arma explica a dela.
+- **Cortar:** lâmina trovejante e lâmina de Aldric. **Estocada:** katana de gelo. **Golpe pesado:** martelo sísmico e porrete.
+- **Ceifar:** foice vampírica e foice pequena. **Furtivo:** adaga de caça. **Combinação de ataques:** luvas de combate.
+
 ## Versão 1.1: coroa, talentos e nomes de inimigos
 
 - As habilidades da coroa do Lutador, do Besteiro, do Espectral e do Invocador agora batem com a sua arma: arma melhor, coroa mais forte.
