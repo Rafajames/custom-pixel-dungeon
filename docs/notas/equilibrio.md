@@ -4,7 +4,7 @@
 aprovação do James (26/12: "Faça conforme você achar melhor, você tem minha aprovação. Depois eu vou conferir tudo"). As seções abaixo que
 dizem "sem publicar", "em branch" ou "esperando o ok" foram escritas antes disso: valem pelos números, não pelo estado.
 
-## Versão 1.2: medição e ajustes (27/12, em branch, espera o ok do James)
+## Versão 1.2: medição e ajustes (27/12, no `main`, com o ok do James)
 
 - Mortes do robô por andar, onze personagens com o mesmo peso, heróis guardados. "1.1": sementes 321 a 323. "1.2": tudo junto (poderes novos, armas da
   Duelista, ajustes abaixo), mapas novos, sementes 331 a 333, commit 6aadb45. 292 partidas nas duas medições, nenhuma fechou nem travou.
@@ -66,7 +66,7 @@ dizem "sem publicar", "em branch" ou "esperando o ok" foram escritas antes disso
 
 - A diferença está dentro do acaso das partidas. Do 79 em diante não foi medido de novo.
 
-## Quatro poderes novos (27/12, em branch, espera a 1.2)
+## Quatro poderes novos (27/12, versão 1.2)
 
 - Mortes do robô por andar, versão 1.1 e a mesma com os poderes novos, heróis guardados, sementes 321 a 326 (do 28 ao 52, 321 a 332):
 
@@ -80,7 +80,7 @@ dizem "sem publicar", "em branch" ou "esperando o ok" foram escritas antes disso
 - **Pouco provado no Espectral:** o robô usou a Névoa Gélida em 1 das 12 partidas e a Queda Espectral em nenhuma (até o 78 o herói fica no
   nível 34 a 36, e ela abre no 41). A força delas foi conferida só na vitrine. Do Invocador, a Corrente saiu em quase todas até o 78 e o Ataque Conjunto em 5 de 6 do 53 ao 78.
 
-## Teto de um golpe (27/12, em branch, espera a próxima versão única)
+## Teto de um golpe (27/12, no `main` desde a versão 1058)
 
 - Um golpe só tira do herói no máximo **80% da vida máxima** (`ClassEdge.blow`, chamado em `Char.damage`). De vida cheia ele sempre sobra vivo.
 - Quem está com 80% da vida ou menos continua podendo morrer num golpe. Dois golpes seguidos também matam. Inimigos e aliados não têm teto.

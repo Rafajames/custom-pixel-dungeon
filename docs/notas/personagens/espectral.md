@@ -4,7 +4,7 @@
 - **Especial: Investida Gélida** (24/12, `ClassSpecial`): o inimigo pode estar a até 2 casas; ele atravessa, corta, congela e para na
   casa atrás dele, com um caminho curto de gelo. James recusou a corrida longa ("no máximo 2 casas").
 - Poderes saíram da árvore e ficam no menu da **Máscara Espectral**.
-- Poderes hoje: Passo Sombra (1), Lâmina Esmeralda (2), Toque do Além (3), Duplo Espectral (4). Em branch, visual aprovado pelo James (27/12), espera a 1.2: **Névoa Gélida**
+- Poderes hoje: Passo Sombra (1), Lâmina Esmeralda (2), Toque do Além (3), Duplo Espectral (4). Na versão 1.2 (27/12), visual aprovado pelo James: **Névoa Gélida**
   (5, `FrostMist`) e **Queda Espectral** (6, `SpectralPowers.fall`). Ícones e katana: `tools/make_poderes_faixas.py`; vitrine `poderes_SPECTRAL`.
 - **Máscara e poderes** (aprovado em 18/12, feito em 25/12): como espectro, só os poderes de ataque ficam parados; o Passo Sombra
   aparece ao lado do inimigo sem golpear e o Duplo Espectral funciona (`Fists.choose`).

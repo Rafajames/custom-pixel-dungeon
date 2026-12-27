@@ -18,7 +18,7 @@
 - Especiais com `SoulFx`: o gesto do herói leva retorno próprio (`operate(pos, ...)`). Sem ele o fim do gesto solta o herói
   antes de cobrar a energia. O `PowerCheck` acusa em qualquer poder ("heróiLivreAntesDeCobrar").
 
-## Corrente do Pacto e Ataque Conjunto (27/12, em branch, visual aprovado pelo James, espera a 1.2)
+## Corrente do Pacto e Ataque Conjunto (27/12, versão 1.2, visual aprovado pelo James)
 - Faixas 3 e 5, no Invocador e no Doppelgänger. O **Necromante não recebe** (já tem 9): quem vira Necromante depois do nível 13 perde a Corrente.
 - Pedem um aliado à vista, não curam nem dão escudo e não chamam mais aliados, para não deixar o personagem fácil de novo.
 - Código em `SummonerPowers` (`chain`, `assault`); vitrine `poderes_SUMMONER`.
