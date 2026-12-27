@@ -2194,7 +2194,7 @@ public class Explorador {
 		if (book == null || own == null) return false;
 		boolean adjacent = Dungeon.level.adjacent(hero.pos, enemy.pos);
 		for (int p : own) {
-			if (p == 18 || !Fists.unlocked(p) || !book.canPay(p)) continue;
+			if (p == 18 || p == Fists.SWAP || !Fists.unlocked(p) || !book.canPay(p)) continue;
 			if (Fists.melee(p) && !adjacent) continue;
 			if (!Fists.aims(p) && !adjacent && Dungeon.level.distance(hero.pos, enemy.pos) > 3) continue;
 			// poderes sem alvo (invocar, escudo, aura): no máximo um a cada 25 decisões
@@ -2210,6 +2210,7 @@ public class Explorador {
 				event("poder " + Fists.title(p) + " falhou: " + e);
 				continue;
 			}
+			if (hero.ready && clock() == before && Actor.isActing(hero)) continue; // não saiu (alvo fora da vista, sem lugar): tenta outra coisa
 			String n = Fists.title(p);
 			Integer c = powersUsed.get(n);
 			powersUsed.put(n, c == null ? 1 : c + 1);
@@ -2293,11 +2294,29 @@ public class Explorador {
 	private static long watchMs;
 	private static float lastDuration = -1;
 
+	/** JAMES_SUBCLASSE=1: joga com a segunda subclasse (Doppelgänger, por exemplo); sem ela, com a primeira */
+	private static final int SUBCLASS = "1".equals(System.getenv("JAMES_SUBCLASSE")) ? 1 : 0;
+
+	/** o herói guardado já vem com a primeira subclasse: troca pela pedida e devolve os pontos dela e os da habilidade da armadura */
+	private static void otherSubclass(Hero hero) {
+		if (SUBCLASS == 0 || HERO_FILE == null || hero.subClass == com.qsr.customspd.actors.hero.HeroSubClass.NONE) return;
+		com.qsr.customspd.actors.hero.HeroSubClass to = hero.heroClass.subClasses()[SUBCLASS];
+		if (hero.subClass == to) return;
+		String old = "SC_" + hero.subClass.name();
+		hero.talents.get(2).keySet().removeIf(t -> t.name().startsWith(old));
+		hero.subClass = to;
+		com.qsr.customspd.actors.hero.Talent.initSubclassTalents(hero);
+		hero.armorAbility = null;
+		if (hero.talents.size() > 3) hero.talents.get(3).clear();
+		event("trocou a subclasse para " + to);
+	}
+
 	/** pontos de talento gastos na ordem (como um jogador apressado); subclasse no 12 e habilidade da armadura no 18 */
 	private static void growUp(Hero hero) {
 		try {
+			otherSubclass(hero);
 			if (hero.lvl >= 12 && hero.subClass == com.qsr.customspd.actors.hero.HeroSubClass.NONE && hero.heroClass.subClasses().length > 0) {
-				hero.subClass = hero.heroClass.subClasses()[0];
+				hero.subClass = hero.heroClass.subClasses()[SUBCLASS];
 				com.qsr.customspd.actors.hero.Talent.initSubclassTalents(hero);
 				event("subclasse " + hero.subClass);
 			}

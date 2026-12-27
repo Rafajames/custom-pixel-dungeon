@@ -7,6 +7,7 @@
 # MINUTOS=limite por partida (120). JUNTAS=partidas ao mesmo tempo (uma por processador).
 # HEROIS=pasta: o trecho começa com um herói guardado (heroi_ANDAR_CLASSE_SEMENTE.dat), e não com o montado. A partida longa guarda
 #   os heróis ao chegar no 28, 53, 79 e 106 (a que começa com um guardado também, menos no primeiro andar), na pasta de cada partida. Com menos heróis que sementes, eles se repetem em mapas novos.
+# JAMES_SUBCLASSE=1: joga com a segunda subclasse (no Invocador, o Doppelgänger); sem ela, com a primeira.
 # Resultado: SAIDA/jogador-<regra>-<semente>-<CLASSE>/ (csv, relatorio, log e situacao).
 set -u
 raiz=$(cd "$(dirname "$0")/.." && pwd)
@@ -37,7 +38,7 @@ if [ "${1:-}" = --uma ]; then # uma partida: --uma MONTAGEM PASTA CLASSE TRECHO 
 	[ $fim = 0 ]; exit
 fi
 
-[ $# -ge 4 ] || { sed -n 2,11p "$0"; exit 1; }
+[ $# -ge 4 ] || { sed -n 2,12p "$0"; exit 1; }
 mkdir -p "$1"; saida=$(cd "$1" && pwd); trecho=$2; classes=$3; sementes=$4; shift 4
 [ "$classes" = todas ] && classes="FIGHTER ARCHER SPECTRAL SUMMONER DRUID WARRIOR MAGE ROGUE HUNTRESS DUELIST CLERIC"
 [ $# = 0 ] && set -- "atual="

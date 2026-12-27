@@ -41,8 +41,8 @@ public class ClassTalents {
 			//Metamorfa e Elemental (Druida): efeitos próprios em MetaForm.java e ElementalForm.java
 			case REAPER: return new Object[][]{{E.FURY, 35}, {E.KILL_SHIELD, 6}};
 			case VEILWALKER: return new Object[][]{{E.DEF_DAZE, 25}, {E.CAST_HASTE, 2}};
-			case DOPPELGANGER: return new Object[][]{{E.ALLY, 25}, {E.KILL_ENERGY, 6}};
-			case NECROMANCER: return new Object[][]{{E.POWER, 25}, {E.KILL_ENERGY, 10}};
+			case DOPPELGANGER: return new Object[][]{{E.ALLY, 25}, {E.KILL_ENERGY, 3}};
+			case NECROMANCER: return new Object[][]{{E.POWER, 25}, {E.KILL_ENERGY, 5}};
 			default: return new Object[0][];
 		}
 	}
@@ -59,9 +59,9 @@ public class ClassTalents {
 		//Sentinela e Artífice (Besteiro): efeitos próprios em Besteiro.java
 		add(Talent.SC_DOPPELGANGER_1, E.ALLY, 10);
 		add(Talent.SC_DOPPELGANGER_2, E.HIT_BONUS, 10);
-		add(Talent.SC_DOPPELGANGER_3, E.KILL_ENERGY, 6);
+		add(Talent.SC_DOPPELGANGER_3, E.KILL_ENERGY, 3);
 		add(Talent.SC_NECROMANCER_1, E.POWER, 10);
-		add(Talent.SC_NECROMANCER_3, E.KILL_SHIELD, 4);
+		add(Talent.SC_NECROMANCER_3, E.KILL_SHIELD, 2);
 		add(Talent.SC_NECROMANCER_2, E.ALLY, 10);
 		add(Talent.FT_QUICK_HANDS, E.HIT_ENERGY, 4);
 
@@ -92,11 +92,11 @@ public class ClassTalents {
 		add(Talent.SP_VENGEFUL, E.FURY, 25);
 		add(Talent.SU_BOND, E.ALLY, 8);
 		add(Talent.SU_SHARED_MEAL, E.MEAL_ENERGY, 25);
-		add(Talent.SU_RUNE_WARD, E.CAST_SHIELD, 3);
+		add(Talent.SU_RUNE_WARD, E.CAST_SHIELD, 2);
 		add(Talent.SU_MARK, E.HIT_WEAK, 15);
 		add(Talent.SU_PACK, E.ALLY, 10);
 		add(Talent.SU_TRIBUTE, E.KILL_HEAL, 3);
-		add(Talent.SU_CHANNEL, E.HIT_ENERGY, 5);
+		add(Talent.SU_CHANNEL, E.HIT_ENERGY, 3);
 		add(Talent.SU_CIRCLE, E.DEF_SHIELD, 20);
 		add(Talent.SU_MASTERY, E.POWER, 15);
 		add(Talent.CL_FAITH, E.HIT_ENERGY, 4);
@@ -177,7 +177,7 @@ public class ClassTalents {
 	/** herói atingido; devolve o dano já reduzido */
 	public static int onDefend(Hero hero, Char enemy, int damage) {
 		boolean near = Dungeon.level.adjacent(hero.pos, enemy.pos);
-		if (roll(E.DEF_SHIELD)) shield(hero, 3 + hero.lvl / 2);
+		if (roll(E.DEF_SHIELD)) shield(hero, hero.heroClass == HeroClass.SUMMONER ? 2 + hero.lvl / 4 : 3 + hero.lvl / 2);
 		if (near && roll(E.DEF_DAZE)) Buff.prolong(enemy, Daze.class, 4f);
 		if (near && roll(E.DEF_BLIND)) Buff.prolong(enemy, Blindness.class, 3f);
 		if (near && get(E.DEF_REFLECT) > 0) enemy.damage(get(E.DEF_REFLECT), hero);
@@ -191,7 +191,7 @@ public class ClassTalents {
 	}
 
 	static void onCast(Hero hero) {
-		if (get(E.CAST_SHIELD) > 0) shield(hero, get(E.CAST_SHIELD) + hero.lvl / 2);
+		if (get(E.CAST_SHIELD) > 0) shield(hero, get(E.CAST_SHIELD) + hero.lvl / (hero.heroClass == HeroClass.SUMMONER ? 4 : 2));
 		if (get(E.CAST_HEAL) > 0) heal(hero, get(E.CAST_HEAL) + hero.lvl / 5);
 		if (get(E.CAST_HASTE) > 0) Buff.prolong(hero, Haste.class, get(E.CAST_HASTE));
 	}

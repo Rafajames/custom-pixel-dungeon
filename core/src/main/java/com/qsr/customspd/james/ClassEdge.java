@@ -86,7 +86,7 @@ public class ClassEdge {
 	 */
 	public static int takenPercent(HeroClass cls) {
 		switch (cls) {
-			case SUMMONER: return 130;
+			case SUMMONER: return 150;
 			case MAGE: case HUNTRESS: case ARCHER: case DRUID: return 120;
 			case DUELIST: case ROGUE: return 90;
 			case WARRIOR: return 80;
