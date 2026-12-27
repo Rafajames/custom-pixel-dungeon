@@ -1,5 +1,19 @@
 # Equilíbrio, dano e modos
 
+## Teste final do 1 ao 52 (27/12, sem publicar)
+
+- **Passou.** 184 partidas do 1 ao 53 com as onze classes, em mapas novos (sementes 81 a 91 e, só com a Druida, 101 a 140):
+  nenhuma fechou nem travou. 44 no candidato 199b207 e 140 no 194a554 (o mesmo com os dois consertos abaixo).
+- Nenhum golpe direto tirou a vida inteira. O pior tirou 83% (Piranha, andar 50, Besteiro, semente 81).
+- Mortes do robô por andar, onze classes (sementes 81 a 91): 2 a 10 com 0,6 a 0,7; 11 a 27 com 0,7 a 0,85; 28 a 52 com 1,9 (puxados 2,9).
+- **Herói preso: nenhum caso de verdade.** O robô ainda pula uns 3 andares por partida. Nas 44 partidas com o mapa detalhado, a saída
+  estava atrás de porta secreta só em andares que avisam ter segredos (52 de 52), ou o caminho passava por armadilha ou buraco à
+  vista, que o robô não pisa. No 52, ele desiste do Mímico Sombrio quando o chefe se esconde de baú.
+- Missões da vila inicial, avaliador, alquimista, fragmentos e runa com 10 cargas jogados pelas janelas do jogo. Dois defeitos
+  consertados (194a554): a receita da alquimista ia para a mochila e a runa cheia não abria o menu na vila inicial.
+- **Em aberto:** um erro interno apareceu uma vez (visão do herói fora do mapa, `ShadowCaster`, semente 82, Druida, andar 30). A
+  partida continuou. Não voltou nas outras 183 partidas, e a causa não foi achada; no celular poderia fechar o jogo.
+
 ## Pronto (main)
 - Jogo linear: herói e inimigos crescem juntos (`Scaling.java`). Por andar além da profundidade:
   vida +3,5%, dano +2%, acerto/esquiva +1,2%; do 51º andar extra em diante (perto do 65), um terço disso.
