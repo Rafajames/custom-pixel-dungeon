@@ -433,6 +433,39 @@
   Se a dificuldade antes do 28 mudar muito, é preciso guardar heróis novos.
 - Sorte entre mapas é grande: a Caçadora deu 1,1 numa rodada e 2,7 na outra. Não comparar personagens com menos de 8 partidas de cada.
 
+## Andares 53 a 105 com o herói guardado (26/12, junção 0f5f172, robô com defeito: vale a medição seguinte)
+- Guerreiro, Mago, Ladino, Duelista e Clérigo, 40 partidas (sementes 51 a 58, 4 heróis guardados de cada, 2 mapas por herói). Nenhuma travou. Os
+  outros personagens estão na nota da branch 4u8iwn. Mortes por andar, erro entre parênteses:
+
+| Trecho | Total | Puxados | Chefes | Outros |
+| --- | --- | --- | --- | --- |
+| 53 ao 78 | 2,2 (0,1) | 3,6 (0,2) | 1,6 (0,2) | 1,9 (0,1) |
+| 79 ao 105 | 1,6 (0,2) | 2,8 (0,4) | 1,2 (0,2) | 1,3 (0,2) |
+
+- **O 79 ao 105 está mais fácil que o 53 ao 78**: a dificuldade cai onde devia subir. Os mais leves são o 79 ao 84 e o 91 ao 95 (perto de 1).
+- Total por personagem (53 ao 78, 79 ao 105): Clérigo 2,7 e 2,1; Ladino 2,7 e 1,5; Guerreiro 2,0 e 1,4; Mago 1,8 e 1,2; Duelista 1,7 e 1,6.
+  A Caçadora deu 3,0 e 2,6, mas não vale: o robô não melhorava o arco dela. Fica fora da tabela e será refeita pela conversa do 79 ao 105.
+- **A partida curta não serve**: começando no 53 com o herói montado (sementes 51 a 54, os mesmos cinco), deu 7,0 e 3,8 contra 2,0 e 1,7. O 53 ao 78
+  tinha sido acertado com partidas desde o 28, em que o herói já juntava coisas por 25 andares: exagera menos, perto de um terço nos andares sem chefe (3,1 contra 2,3).
+- Limite: em 11% dos andares o robô ficou parado ou não achou o caminho e pulou para o próximo, o que esconde algumas mortes.
+
+## Andares 53 a 105 com o robô consertado (26/12, junção 8d37440 com o robô d1f1a88, só medição) — esta vale
+- As onze classes, 88 partidas com heróis guardados (`herois_novos`): seis aqui (sementes 71 a 78) e cinco na conversa do 28 ao 52 (61 a 68). Nenhuma
+  travou. **53 ao 78 com 3,0 mortes por andar** (erro 0,2; meta sugerida 3; puxados 4,6) e **79 ao 105 com 2,7** (erro 0,3; meta sugerida 4; puxados 4,0).
+- As seis daqui, por tipo de andar:
+
+| Trecho | Total | Puxados | Mini chefes | Chefe | Comuns |
+| --- | --- | --- | --- | --- | --- |
+| 53 ao 78 | 2,8 (0,2) | 4,5 | 2,6 | 1,9 | 2,4 |
+| 79 ao 105 | 2,7 (0,3) | 4,0 | 1,9 | 4,1 | 2,5 |
+
+- Por personagem (53 ao 78, 79 ao 105): Ladino 3,4 e 2,7; Clérigo 3,4 e 3,2; Caçadora 3,2 e 3,5; Mago 3,0 e 3,2; Duelista 2,6 e 1,8; Guerreiro 1,6 e 1,9;
+  Druida 5,5 e 5,1; Besteiro 5,0 e 5,7; Lutador 2,0 e 1,1; Espectral 1,9 e 1,2; Invocador 1,3 e 0,6.
+- **O 53 ao 78 não precisa endurecer mais.** Nenhum golpe direto tirou a vida inteira (pior: 93%, Gnoll Bruto no 66, contra a Caçadora; 1 em 100 tira 36%).
+  Mais dano ali passa do limite; se um dia precisar, subir a vida.
+- Os mais leves do segundo trecho são o 80 e o 82 ao 84 (perto de 1,5); os mais duros, o 87, o 103 e o Rei dos Anões no 105 (4 a 4,5).
+- Limite: em 11% dos andares o robô ainda fica parado, ou não acha o caminho, e pula para o próximo.
+
 ## 53 ao 105 com heróis de partidas de verdade e o robô consertado (26/12, junção 0f5f172 e robô d1f1a88, só medição)
 - **Erros do robô, consertados**: o contador de descansos e o de saída bloqueada só zeravam ao abrir porta trancada (depois de 150 descansos ele não recuperava
   mais a vida; depois de 40 saídas bloqueadas pulava os andares seguintes sem jogar); Besteiro e Caçadora punham as melhorias na arma de reserva; uma arma
@@ -509,3 +542,13 @@
 - A de +40% foi descartada: os andares comuns ficavam com mais gente que os puxados, e o aviso do puxado diz o contrário.
 - Golpe direto de inimigo: nenhum tirou metade da vida nas 88 partidas das sementes 71 a 74 e 81 a 84. Só cair no abismo tirou mais, até 65%, e isso não mudou.
 - **Quem sofre mais** (sementes 91 a 94): Druida 7,5, Besteiro 5,5, Mago 4,8, Caçadora 4,4. Quem sofre menos: Invocador e Espectral 1,6, Lutador 1,6, Guerreiro 1,8.
+
+## Teste final do 53 ao 80 no candidato 199b207 (26/12, só teste, nenhum número mudado)
+- 99 partidas, as onze classes, heróis guardados, mapas novos (sementes 201 a 209): **nenhuma fechou, nenhuma travou**, todas até o fim.
+- **1 golpe tirou a vida inteira**, em 147 mil: Gnoll Bruto enfurecido, 170 de 170, no Lutador, andar 65 (puxado), semente 205. O herói tinha ficado
+  frágil (+33% de dano) por causa dos xamãs. Outros 7 golpes diretos tiraram de 91% a 97%, do Bruto e do Quebra-Rochas.
+- Passagem do 78 para o 79 sem salto: 77 com 3,5; 78 (chefe) 1,5; 79 com 3,7; 80 com 2,8. O 53 ao 78 deu 3,1 mortes por andar.
+- Vilas: em Caer Rhew as três missões na ordem certa, aceitas em todas as partidas e pagas; em Camulodun as da Orla, da Lady Fionnuala (1500 de
+  ouro) e do Capitão, com compras no mercador. A do Capitão só foi aceita, porque os monges dele vivem do 85 em diante.
+- Herói preso: não achei. O robô ficou parado em cerca de 1 andar em cada 8. Nas 33 partidas em que anotei o motivo havia caminho, às vezes por porta
+  secreta, menos no 78: ali ele fica parado na sala trancada com o DM-300 vivo e alcançável. Falta ensinar o robô a ir atrás do chefe.
