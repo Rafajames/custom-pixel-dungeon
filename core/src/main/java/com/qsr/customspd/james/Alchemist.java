@@ -26,6 +26,7 @@ import com.qsr.customspd.effects.CellEmitter;
 import com.qsr.customspd.effects.Flare;
 import com.qsr.customspd.effects.Speck;
 import com.qsr.customspd.effects.particles.BlastParticle;
+import com.qsr.customspd.effects.particles.SparkParticle;
 import com.qsr.customspd.effects.particles.WindParticle;
 import com.qsr.customspd.items.Item;
 import com.qsr.customspd.items.armor.ClothArmor;
@@ -211,15 +212,22 @@ public final class Alchemist {
 					}
 					break;
 				case FIRE: hurt(hero, ch, BURST); break;
-				case HASTE: Buff.prolong(ch, Slow.class, 10f); break;
+				case HASTE:
+					CellEmitter.center(ch.pos).burst(SparkParticle.FACTORY, 12);
+					Buff.prolong(ch, Slow.class, 10f);
+					break;
 				case INVISIBILITY: Buff.prolong(ch, Blindness.class, 10f); break;
 				case LEVITATION:
 					CellEmitter.get(ch.pos).burst(WindParticle.FACTORY, 8);
 					hurt(hero, ch, BURST);
 					if (ch.isAlive()) Buff.prolong(ch, Vertigo.class, 6f);
 					break;
-				case MIND: Buff.prolong(ch, Vulnerable.class, 20f); break;
+				case MIND:
+					CellEmitter.get(ch.pos).start(Speck.factory(Speck.LIGHT), 0.1f, 6);
+					Buff.prolong(ch, Vulnerable.class, 20f);
+					break;
 				case PURITY:
+					CellEmitter.get(ch.pos).start(Speck.factory(Speck.BUBBLE), 0.08f, 8);
 					for (ShieldBuff s : ch.buffs(ShieldBuff.class)) s.detach();
 					Buff.detach(ch, Barrier.class);
 					Buff.detach(ch, Haste.class);

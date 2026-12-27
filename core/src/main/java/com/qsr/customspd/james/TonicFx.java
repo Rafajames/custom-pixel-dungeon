@@ -1,6 +1,7 @@
 package com.qsr.customspd.james;
 
 import com.qsr.customspd.effects.Speck;
+import com.qsr.customspd.effects.particles.EarthParticle;
 import com.qsr.customspd.effects.particles.EnergyParticle;
 import com.qsr.customspd.effects.particles.FlameParticle;
 import com.qsr.customspd.effects.particles.PoisonParticle;
@@ -49,7 +50,7 @@ public class TonicFx extends Gizmo {
 		switch (kind) {
 			case Alchemist.FIRE: return 0.03f;
 			case Alchemist.FROST: case Alchemist.TOXIC: case Alchemist.INVISIBILITY: case Alchemist.LEVITATION: return 0.05f;
-			case Alchemist.PARALYTIC: return 0.12f;
+			case Alchemist.PARALYTIC: return 0.05f;
 			case Alchemist.HEALING: return 0.55f;
 			case Alchemist.PURITY: return 0.3f;
 			case Alchemist.HASTE: return 0.06f;
@@ -64,7 +65,7 @@ public class TonicFx extends Gizmo {
 			case Alchemist.FIRE: return FLAME;
 			case Alchemist.FROST: return SnowParticle.FACTORY;
 			case Alchemist.TOXIC: return PoisonParticle.SPLASH;
-			case Alchemist.PARALYTIC: return Speck.factory(Speck.ROCK);
+			case Alchemist.PARALYTIC: return STONE;
 			case Alchemist.HASTE: return SparkParticle.STATIC;
 			case Alchemist.INVISIBILITY: return ShadowParticle.UP;
 			case Alchemist.LEVITATION: return WindParticle.FACTORY;
@@ -124,6 +125,22 @@ public class TonicFx extends Gizmo {
 		@Override
 		public boolean lightMode() {
 			return true;
+		}
+	};
+
+	/** a terra do jogo em pedrinhas menores, para não tapar o rosto dele */
+	public static class Stone extends EarthParticle {
+		@Override
+		public void update() {
+			super.update();
+			size(1 + 2 * left / lifespan);
+		}
+	}
+
+	private static final Emitter.Factory STONE = new Emitter.Factory() {
+		@Override
+		public void emit(Emitter emitter, int index, float x, float y) {
+			((Stone) emitter.recycle(Stone.class)).reset(x, y);
 		}
 	};
 }

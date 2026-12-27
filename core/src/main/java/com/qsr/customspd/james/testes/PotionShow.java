@@ -43,7 +43,7 @@ import java.util.Arrays;
 public class PotionShow {
 
 	public static final boolean ON = "pocoes".equals(System.getenv("JAMES_VITRINE"));
-	private static final int VIDEO = 210, DRINK = 44, THROW = 80;
+	private static final int VIDEO = 210, DRINK = 44, THROW = 110;
 
 	private static int frame = -170, kind = 0, wait = 0, failed = 0;
 	private static final ArrayList<Mob> foes = new ArrayList<>();
@@ -71,6 +71,7 @@ public class PotionShow {
 				return;
 			}
 			h.HP = h.HT;
+			h.exp = 0;
 			for (Gizmo g : Game.scene().snapshot()) if (g instanceof com.qsr.customspd.effects.BadgeBanner) g.killAndErase();
 			if (frame < VIDEO) video(dir, h, l);
 			else if (kind < Alchemist.KINDS) drinks(dir, h, l, (frame - VIDEO) % DRINK);
@@ -121,6 +122,7 @@ public class PotionShow {
 
 	private static Mob foe(Level l, Mob m, int at) {
 		m.HP = m.HT = 5000;
+		m.EXP = 0;
 		m.pos = at;
 		m.state = m.PASSIVE;
 		GameScene.add(m);
