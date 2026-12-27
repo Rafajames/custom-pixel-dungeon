@@ -32,6 +32,12 @@
 - Do andar 11 ao 78 os inimigos têm mais vida e batem mais forte, e isso cresce aos poucos.
 - Entre um chefe e outro agora há um andar puxado, com inimigos mais fortes e em maior número. O jogo avisa quando você entra nele. O primeiro é o 10.
 
+## Invocador
+
+- Esqueletos, Cavaleiro de Osso e companheiro do Sino têm metade da vida.
+- Invocar Aliado custa 60 de energia (era 40) e Erguer Mortos, 1,5 vez mais. A ficha já mostra o custo novo.
+- Cada golpe do Invocador devolve metade da energia de antes.
+
 ## Ankhs, ouro e missões
 
 - Mais ouro no jogo todo, principalmente no início: até o andar 10 cada monte vale o triplo, e o dobro do 27 ao 52 e do 106 em diante. No meio, onde já sobrava, sobe pouco.
