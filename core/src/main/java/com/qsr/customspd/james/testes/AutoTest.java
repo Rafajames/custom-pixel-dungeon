@@ -691,6 +691,10 @@ public class AutoTest {
 			PortalShow.frame(DIR);
 			return;
 		}
+		if (CrystalRoomCheck.busy()) {
+			CrystalRoomCheck.frame(DIR);
+			return;
+		}
 		if (BenchShow.busy()) {
 			BenchShow.frame(DIR);
 			return;
@@ -803,6 +807,7 @@ public class AutoTest {
 				else if (WandIdShow.ON) WandIdShow.frame(DIR);
 				else if (BenchShow.ON) BenchShow.frame(DIR);
 				else if (AppraiserShow.ON) AppraiserShow.frame(DIR);
+				else if (CrystalRoomCheck.ON) CrystalRoomCheck.frame(DIR);
 				else if (MedalShow.ON) MedalShow.frame(DIR);
 				else if (ForjaShow.ON) ForjaShow.frame(DIR);
 				else if (PortalShow.ON) PortalShow.frame(DIR);
@@ -972,6 +977,11 @@ public class AutoTest {
 			missoes();
 			varinhas();
 			efeitos();
+			try {
+				CrystalRoomCheck.check();
+			} catch (Throwable e) {
+				log("FALHA salas de cristal: " + e);
+			}
 			elementos();
 			especialCajado();
 			chefes();

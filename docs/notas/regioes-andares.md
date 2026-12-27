@@ -10,6 +10,10 @@
 - **Trava**: a região só abre depois do chefe da anterior; dentro dela, só até a mini região mais funda alcançada.
 - Mod que mescla mapa não encurta mais o caminho (bug do fim no andar 27, corrigido 14/12).
 
+- **Salas das portas de cristal** (27/12, versão 1.4): a de escolha do Shattered atual (`CrystalAislesRoom`: 3 poções,
+  3 pergaminhos, 3 chaves) e a antiga (`CrystalPathRoom`, abre tudo). O James quer as duas, mas nunca na mesma fase: elas dividem o mesmo
+  lugar no sorteio (`SpecialRoom.createRoom`), metade das vezes cada uma. Por isso a nova já aparece em partida começada.
+
 ## Preferências do James
 - O jogo tem **mais de 100 andares**: não tratar o 27 como fim.
 - Celular em retrato; fonte e janelas do próprio jogo.
