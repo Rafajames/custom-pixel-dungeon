@@ -24,10 +24,16 @@ package com.qsr.customspd.tiles;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.levels.Terrain;
 
+import java.util.HashSet;
+
 public class DungeonWallsTilemap extends DungeonTilemap {
+
+	/** casas cobertas por um desenho alto (o cristal gigante): a ponta de parede ou de cristal não aparece por cima dele */
+	public static final HashSet<Integer> skipCells = new HashSet<>();
 
 	public DungeonWallsTilemap(){
 		super(Dungeon.level.tilesTex());
+		skipCells.clear();
 		map( Dungeon.level.map, Dungeon.level.width() );
 	}
 
@@ -63,6 +69,8 @@ public class DungeonWallsTilemap extends DungeonTilemap {
 		}
 
 
+		if (skipCells.contains(pos)) return -1;
+
 		if (map[pos] == Terrain.LOCKED_EXIT || map[pos] == Terrain.UNLOCKED_EXIT){
 			return DungeonTileSheet.EXIT_UNDERHANG;
 		} else if (pos + mapWidth < size && DungeonTileSheet.wallStitcheable(map[pos+mapWidth])) {
@@ -86,6 +94,8 @@ public class DungeonWallsTilemap extends DungeonTilemap {
 			return DungeonTileSheet.ALCHEMY_POT_OVERHANG;
 		} else if (pos + mapWidth < size && map[pos+mapWidth] == Terrain.BARRICADE){
 			return DungeonTileSheet.BARRICADE_OVERHANG;
+		} else if (pos + mapWidth < size && map[pos+mapWidth] == Terrain.MINE_CRYSTAL){
+			return DungeonTileSheet.overhangCrystal(pos + mapWidth);
 		} else if (pos + mapWidth < size && map[pos+mapWidth] == Terrain.HIGH_GRASS){
 			return DungeonTileSheet.getVisualWithAlts(DungeonTileSheet.HIGH_GRASS_OVERHANG, pos + mapWidth);
 		} else if (pos + mapWidth < size && map[pos+mapWidth] == Terrain.FURROWED_GRASS){

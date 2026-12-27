@@ -17,6 +17,7 @@ Atualize o arquivo do assunto quando algo mudar (curto, sem histórico).
 | Chefes, mini chefes e chefe final | [chefes.md](chefes.md) |
 | História (Sacerdotisa, amuleto falso, resgates) | [historia.md](historia.md) |
 | Povoados e missões | [povoados.md](povoados.md) |
+| Minas do Ferreiro (fase extra por região) | [minas.md](minas.md) |
 | Regiões, andares e menu dos andares | [regioes-andares.md](regioes-andares.md) |
 | Varinhas | [varinhas.md](varinhas.md) |
 | Itens, ferreiro e armas | [itens-ferreiro.md](itens-ferreiro.md) |

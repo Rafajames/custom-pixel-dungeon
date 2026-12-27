@@ -24,6 +24,7 @@ package com.qsr.customspd.tiles;
 import com.qsr.customspd.Assets;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.levels.HallsBossLevel;
+import com.qsr.customspd.levels.MiningLevel;
 import com.qsr.customspd.levels.Terrain;
 import com.watabou.noosa.TextureFilm;
 import com.watabou.noosa.Tilemap;
@@ -109,7 +110,7 @@ public class WallBlockingTilemap extends Tilemap {
 				//if all 3 above are wall we can shortcut and just clear the cell
 				//unless one or more is a shelf, then we have to just block none
 				if (wall(cell - 1 - mapWidth) && wall(cell - mapWidth) && wall(cell + 1 - mapWidth)){
-					if (shelf(cell - 1 - mapWidth) || shelf(cell - mapWidth) || shelf(cell + 1 - mapWidth)){
+					if (Dungeon.level instanceof MiningLevel || shelf(cell - 1 - mapWidth) || shelf(cell - mapWidth) || shelf(cell + 1 - mapWidth)){
 						curr = BLOCK_NONE;
 					} else {
 						curr = CLEARED;

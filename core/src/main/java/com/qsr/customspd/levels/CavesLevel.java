@@ -42,6 +42,7 @@ import com.qsr.customspd.levels.traps.StormTrap;
 import com.qsr.customspd.levels.traps.SummoningTrap;
 import com.qsr.customspd.levels.traps.WarpingTrap;
 import com.qsr.customspd.messages.Messages;
+import com.qsr.customspd.tiles.DungeonTileSheet;
 import com.qsr.customspd.tiles.DungeonTilemap;
 import com.watabou.noosa.Game;
 import com.watabou.noosa.Group;
@@ -153,9 +154,14 @@ public class CavesLevel extends RegularLevel {
 	}
 	
 	public static void addCavesVisuals( Level level, Group group ) {
+		addCavesVisuals( level, group, false );
+	}
+	
+	/** overHang: o brilho também sai na ponta de cima da parede com ouro (minas) */
+	public static void addCavesVisuals( Level level, Group group, boolean overHang ) {
 		for (int i=0; i < level.length(); i++) {
 			if (level.map[i] == Terrain.WALL_DECO) {
-				group.add( new Vein( i ) );
+				group.add( new Vein( i, overHang ) );
 			}
 		}
 	}
@@ -164,12 +170,15 @@ public class CavesLevel extends RegularLevel {
 		
 		private int pos;
 		
+		private boolean overHang;
+		
 		private float delay;
 		
-		public Vein( int pos ) {
+		public Vein( int pos, boolean overHang ) {
 			super();
 			
 			this.pos = pos;
+			this.overHang = overHang;
 			
 			delay = Random.Float( 2 );
 		}
@@ -192,9 +201,16 @@ public class CavesLevel extends RegularLevel {
 					delay = Random.Float();
 					
 					PointF p = DungeonTilemap.tileToWorld( pos );
+					float height = DungeonTilemap.SIZE;
+					if (overHang && !DungeonTileSheet.wallStitcheable( Dungeon.level.map[pos - Dungeon.level.width()] )){
+						//a ponta ocupa metade da casa de cima: brilha na mesma proporção
+						delay *= 0.67f;
+						p.y -= DungeonTilemap.SIZE / 2f;
+						height *= 1.5f;
+					}
 					((Sparkle)recycle( Sparkle.class )).reset(
 						p.x + Random.Float( DungeonTilemap.SIZE ),
-						p.y + Random.Float( DungeonTilemap.SIZE ) );
+						p.y + Random.Float( height ) );
 				}
 			}
 		}

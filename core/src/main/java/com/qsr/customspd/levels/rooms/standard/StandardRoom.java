@@ -107,6 +107,11 @@ public abstract class StandardRoom extends Room {
 		return (Terrain.flags[l.map[cell]] & Terrain.SOLID) == 0;
 	}
 
+	/** peso da sala no sorteio de onde os inimigos nascem */
+	public int mobSpawnWeight() {
+		return sizeCat.roomValue;
+	}
+
 	//FIXME this is a very messy way of handing variable standard rooms
 	private static ArrayList<Class<?extends StandardRoom>> rooms = new ArrayList<>();
 	static {

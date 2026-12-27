@@ -69,6 +69,7 @@ public class Assets {
 		public static final String CAVES_1      = "music/caves_1.ogg";
 		public static final String CAVES_2      = "music/caves_2.ogg";
 		public static final String CAVES_BOSS   = "music/caves_boss.ogg";
+		public static final String CAVES_TENSE  = "music/caves_tense.ogg";
 
 		public static final String CITY_1       = "music/city_1.ogg";
 		public static final String CITY_2       = "music/city_2.ogg";
@@ -149,6 +150,7 @@ public class Assets {
 		public static final String CHAINS   = "sounds/chains.mp3";
 		public static final String SCAN     = "sounds/scan.mp3";
 		public static final String SHEEP    = "sounds/sheep.mp3";
+		public static final String MINE     = "sounds/mine.mp3";
 
 		public static final String[] all = new String[]{
 				CLICK, BADGE, GOLD,
@@ -161,7 +163,7 @@ public class Assets {
 				DESCEND, EAT, READ, LULLABY, DRINK, SHATTER, ZAP, LIGHTNING, LEVELUP, DEATH,
 				CHALLENGE, CURSED, TRAP, EVOKE, TOMB, ALERT, MELD, BOSS, BLAST, PLANT, RAY, BEACON,
 				TELEPORT, CHARMS, MASTERY, PUFF, ROCKS, BURNING, FALLING, GHOST, SECRET, BONES,
-				BEE, DEGRADE, MIMIC, DEBUFF, CHARGEUP, GAS, CHAINS, SCAN, SHEEP
+				BEE, DEGRADE, MIMIC, DEBUFF, CHARGEUP, GAS, CHAINS, SCAN, SHEEP, MINE
 		};
 	}
 }

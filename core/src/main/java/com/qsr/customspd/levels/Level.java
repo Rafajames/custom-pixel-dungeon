@@ -696,6 +696,11 @@ public abstract class Level implements Bundlable {
 		return visuals;
 	}
 	
+	/** efeitos desenhados por cima das paredes; null = nenhum */
+	public Group addWallVisuals() {
+		return null;
+	}
+	
 	public int mobLimit() {
 		return 0;
 	}
@@ -1154,6 +1159,7 @@ public abstract class Level implements Bundlable {
 	public void occupyCell( Char ch ){
 		com.qsr.customspd.james.boss.Bosses.onStep(this, ch);
 		com.qsr.customspd.james.Grove.onStep(this, ch);
+		com.qsr.customspd.james.Mines.onStep(this, ch);
 		com.qsr.customspd.james.BearTrap.onStep(this, ch);
 		//espectro não aciona armadilhas nem plantas
 		if (com.qsr.customspd.james.Phasing.on(ch) && !pit[ch.pos]) return;

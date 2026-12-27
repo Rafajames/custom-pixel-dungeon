@@ -21,6 +21,8 @@
 
 package com.qsr.customspd.tiles;
 
+import com.qsr.customspd.Dungeon;
+import com.qsr.customspd.levels.MiningLevel;
 import com.qsr.customspd.levels.Terrain;
 import com.watabou.utils.Random;
 import com.watabou.utils.SparseArray;
@@ -66,6 +68,7 @@ public class DungeonTileSheet {
 	public static final int WELL            = GROUND +18;
 	public static final int EMPTY_WELL      = GROUND +19;
 	public static final int PEDESTAL        = GROUND +20;
+	public static final int ENTRANCE_SP     = GROUND +22;
 
 
 
@@ -82,7 +85,7 @@ public class DungeonTileSheet {
 			Terrain.ENTRANCE, Terrain.EXIT, Terrain.EMBERS,
 			Terrain.BARRICADE, Terrain.HIGH_GRASS, Terrain.FURROWED_GRASS, Terrain.SECRET_TRAP,
 			Terrain.TRAP, Terrain.INACTIVE_TRAP, Terrain.EMPTY_DECO,
-			Terrain.SIGN, Terrain.WELL, Terrain.STATUE, Terrain.ALCHEMY,
+			Terrain.SIGN, Terrain.WELL, Terrain.STATUE, Terrain.ALCHEMY, Terrain.MINE_CRYSTAL,
 			Terrain.DOOR, Terrain.OPEN_DOOR, Terrain.LOCKED_DOOR, Terrain.CRYSTAL_DOOR
 	));
 
@@ -134,6 +137,8 @@ public class DungeonTileSheet {
 		chasmStitcheable.put( Terrain.BOOKSHELF,    CHASM_FLOOR );
 		chasmStitcheable.put( Terrain.BARRICADE,    CHASM_FLOOR );
 		chasmStitcheable.put( Terrain.PEDESTAL,     CHASM_FLOOR );
+
+		chasmStitcheable.put( Terrain.MINE_CRYSTAL, CHASM_FLOOR );
 
 		//special floor
 		chasmStitcheable.put( Terrain.EMPTY_SP,     CHASM_FLOOR_SP );
@@ -295,12 +300,14 @@ public class DungeonTileSheet {
 
 		if (tile == Terrain.BOOKSHELF || below == Terrain.BOOKSHELF)  result = WALL_INTERNAL_WOODEN;
 		else                            result = WALL_INTERNAL;
+		boolean gold = mine() && tile == Terrain.WALL_DECO;
+		if (gold)                       result = 0;
 
 		if (!wallStitcheable(right))        result += 1;
 		if (!wallStitcheable(rightBelow))   result += 2;
 		if (!wallStitcheable(leftBelow))    result += 4;
 		if (!wallStitcheable(left))         result += 8;
-		return result;
+		return gold ? MINE_GOLD_INTERNAL[result] : result;
 	}
 
 	//+1 for open to the down-right, +2 for open to the down-left
@@ -319,6 +326,7 @@ public class DungeonTileSheet {
 		else if (tile == Terrain.LOCKED_DOOR)                       visual = DOOR_SIDEWAYS_OVERHANG_LOCKED;
 		else if (tile == Terrain.CRYSTAL_DOOR)                      visual = DOOR_SIDEWAYS_OVERHANG_CRYSTAL;
 		else if (below == Terrain.BOOKSHELF)                        visual = WALL_OVERHANG_WOODEN;
+		else if (below == Terrain.WALL_DECO && mine())              visual = MINE_GOLD_OVERHANG;
 		else                                                        visual = WALL_OVERHANG;
 
 		if (!wallStitcheable(rightBelow))  visual += 1;
@@ -348,6 +356,29 @@ public class DungeonTileSheet {
 	public static final int EXIT_UNDERHANG              = WALL_OVERHANG+41;
 
 	/**********************************************************************
+	 * Minas do Ferreiro: só existem na folha da mina (tools/make_mina.py), em lugares livres nas outras
+	 **********************************************************************/
+
+	private static final int FLAT_MINE_CRYSTAL      = FLAT_OTHER+12;    //3 cores
+	private static final int RAISED_MINE_CRYSTAL    = RAISED_DOORS+5;   //2 formatos de cada uma das 3 cores
+	private static final int MINE_CRYSTAL_OVERHANG  = WALL_OVERHANG+42; //3 cores
+	private static final int MINE_GOLD_OVERHANG     = FLAT_DOORS+6;
+	private static final int[] MINE_GOLD_INTERNAL   = {53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 71, 72, 73, 74, 75};
+
+	private static boolean mine(){
+		return Dungeon.level instanceof MiningLevel;
+	}
+
+	/** qual dos 6 cristais está nesta casa: 0 e 1 azuis, 2 e 3 verdes, 4 e 5 laranja */
+	private static int crystal(int pos){
+		return Math.min(5, tileVariance[pos] * 6 / 100);
+	}
+
+	public static int flatCrystal(int pos)      { return FLAT_MINE_CRYSTAL + crystal(pos) / 2; }
+	public static int raisedCrystal(int pos)    { return RAISED_MINE_CRYSTAL + crystal(pos); }
+	public static int overhangCrystal(int pos)  { return MINE_CRYSTAL_OVERHANG + crystal(pos) / 2; }
+
+	/**********************************************************************
 	 * Logic for the selection of tile visuals
 	 **********************************************************************/
 
@@ -371,6 +402,7 @@ public class DungeonTileSheet {
 		directVisuals.put(Terrain.LOCKED_EXIT,      LOCKED_EXIT);
 		directVisuals.put(Terrain.UNLOCKED_EXIT,    UNLOCKED_EXIT);
 		directVisuals.put(Terrain.WELL,             WELL);
+		directVisuals.put(Terrain.ENTRANCE_SP,      ENTRANCE_SP);
 
 	}
 

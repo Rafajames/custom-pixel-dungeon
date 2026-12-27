@@ -1,11 +1,17 @@
 package com.qsr.customspd.james;
 
 import com.qsr.customspd.actors.hero.Hero;
+import com.qsr.customspd.items.Generator;
 import com.qsr.customspd.items.Item;
+import com.qsr.customspd.items.armor.Armor;
+import com.qsr.customspd.items.wands.Wand;
 import com.qsr.customspd.items.wands.WandOfFireblast;
 import com.qsr.customspd.items.wands.WandOfLightning;
 import com.qsr.customspd.items.weapon.Weapon;
 import com.qsr.customspd.items.weapon.melee.*;
+import com.watabou.utils.Reflection;
+
+import java.util.ArrayList;
 
 /**
  * Arma de recompensa das missões (James, 26/12: menos Pergaminhos de Melhoria e, no lugar, "uma arma rara,
@@ -53,6 +59,40 @@ public class Prize {
 		int level = 1;
 		if (worn != null && worn.trueLevel() >= level) level = worn.giftLevel = worn.trueLevel();
 		return finish(prize, level, grade);
+	}
+
+	/** a peça do herói que se compara com o prêmio: a melhor arma, a armadura vestida ou a melhor varinha */
+	private static Item rival(Hero hero, Item prize) {
+		if (prize instanceof Armor) return hero.belongings.armor;
+		Item best = null;
+		for (Item i : hero.belongings) {
+			boolean same = prize instanceof Wand ? i instanceof Wand || i instanceof MagesStaff : i == hero.belongings.weapon;
+			if (same && (best == null || i.trueLevel() > best.trueLevel())) best = i;
+		}
+		return best;
+	}
+
+	/** peças para o herói escolher uma (Ferreiro, WndMineRewards): duas armas, uma varinha e uma armadura do mesmo grau */
+	public static ArrayList<Item> workshop(Hero hero, int grade) {
+		Item first = Generator.randomWeapon(2, true), second;
+		do {
+			second = Generator.randomWeapon(2, true);
+		} while (second.getClass() == first.getClass());
+		Item[] models = {first, second, Generator.randomUsingDefaults(Generator.Category.WAND), Generator.randomArmor(2)};
+		ArrayList<Item> out = new ArrayList<>();
+		for (Item model : models) {
+			//uma peça nova: a sorteada pode vir com nível, maldição ou encantamento
+			Item prize = Reflection.newInstance(model.getClass());
+			Item mine = rival(hero, prize);
+			out.add(finish(prize, Math.max(LEAST[grade], mine == null ? 0 : mine.trueLevel()), grade));
+		}
+		return out;
+	}
+
+	/** o herói ficou com a peça: o nível da antiga, repetido na nova, deixa de render fragmentos */
+	public static void claim(Hero hero, Item prize) {
+		Item mine = rival(hero, prize);
+		if (mine != null && mine.trueLevel() >= prize.trueLevel()) mine.giftLevel = mine.trueLevel();
 	}
 
 	private static Item pick(Hero hero, int grade) {

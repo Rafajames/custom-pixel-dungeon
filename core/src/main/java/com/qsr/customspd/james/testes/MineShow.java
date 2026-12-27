@@ -1,0 +1,596 @@
+package com.qsr.customspd.james.testes;
+
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.graphics.Pixmap;
+import com.badlogic.gdx.graphics.PixmapIO;
+import com.qsr.customspd.Dungeon;
+import com.qsr.customspd.actors.Actor;
+import com.qsr.customspd.actors.hero.Hero;
+import com.qsr.customspd.actors.mobs.CrystalGuardian;
+import com.qsr.customspd.actors.mobs.CrystalSpire;
+import com.qsr.customspd.actors.mobs.CrystalWisp;
+import com.qsr.customspd.actors.mobs.Mob;
+import com.qsr.customspd.items.Item;
+import com.qsr.customspd.items.quest.DarkGold;
+import com.qsr.customspd.items.quest.Pickaxe;
+import com.qsr.customspd.james.Mines;
+import com.qsr.customspd.james.Villager;
+import com.qsr.customspd.james.WndMineRewards;
+import com.qsr.customspd.levels.Level;
+import com.qsr.customspd.levels.Terrain;
+import com.qsr.customspd.scenes.GameScene;
+import com.qsr.customspd.scenes.InterlevelScene;
+import com.qsr.customspd.sprites.HeroSprite;
+import com.qsr.customspd.ui.Window;
+import com.watabou.noosa.Camera;
+import com.watabou.noosa.Game;
+import com.watabou.noosa.Gizmo;
+import com.watabou.utils.PathFinder;
+
+/**
+ * Prévia da mina dos cristais (teste automático com JAMES_VITRINE=mina): a conversa com o Ferreiro, o alçapão na
+ * floresta, a mina (cavar rocha, tirar ouro, quebrar cristais, guardião, cristal gigante), a saída e a entrega com
+ * as recompensas. Tudo pelos caminhos do jogo (tocar na casa); o herói só é levado de uma cena à outra.
+ * Câmera parada em cada cena, um quadro a cada 3.
+ */
+public class MineShow {
+
+	public static final boolean ON = "mina".equals(System.getenv("JAMES_VITRINE"));
+
+	private static int phase = 0, here = 0, total = 0, shots = 0, step = 0, target = -1, dir = 0, since = 0;
+	private static boolean started = false;
+	private static String out;
+	private static Mob foe;
+
+	public static boolean busy() {
+		return ON && started;
+	}
+
+	public static void frame(String d) {
+		out = d;
+		started = true;
+		Game.fixedStep = 1 / 30f;
+		if (++total > 20000) {
+			fail("tempo esgotado na etapa " + phase);
+			return;
+		}
+		if (!(Game.scene() instanceof GameScene) || Dungeon.level == null || Dungeon.hero == null) return;
+		Hero hero = Dungeon.hero;
+		hero.HP = hero.HT;
+		here++;
+		since++;
+		try {
+			switch (phase) {
+				case 0: smith(hero); break;
+				case 1: hatch(hero); break;
+				case 2: rock(hero); break;
+				case 3: gold(hero); break;
+				case 4: crystals(hero); break;
+				case 5: wisp(hero); break;
+				case 6: guardian(hero); break;
+				case 7: spire(hero); break;
+				case 8: leave(hero); break;
+				case 9: back(hero); break;
+				case 10: deliver(hero); break;
+				default:
+					Game.fixedStep = 0;
+					HeroSprite.followCamera = true;
+					AutoTest.log("OK previa mina (" + shots + " quadros)");
+					AutoTest.finish();
+			}
+		} catch (Throwable e) {
+			AutoTest.log("FALHA previa mina etapa " + phase + ": " + e);
+			for (int i = 0; i < Math.min(8, e.getStackTrace().length); i++) AutoTest.log("  " + e.getStackTrace()[i]);
+			phase = 99;
+		}
+		if (Mines.here() || (phase == 1 && step > 0)) hideUi();
+		if (phase < 11 && total % 3 == 0) capture(String.format("mina_v_%04d", shots++));
+	}
+
+	private static void fail(String why) {
+		AutoTest.log("FALHA previa mina: " + why);
+		phase = 99;
+	}
+
+	private static void next(String caption) {
+		phase++;
+		here = step = since = 0;
+		target = -1;
+		foe = null;
+		if (caption != null) caption(caption);
+	}
+
+	private static void go(String level) {
+		closeAll();
+		InterlevelScene.mode = InterlevelScene.Mode.RETURN;
+		InterlevelScene.returnLevel = level;
+		InterlevelScene.returnPos = -1;
+		Game.switchScene(InterlevelScene.class);
+	}
+
+	// ---------------- cenas ----------------
+
+	private static void smith(Hero hero) {
+		if (step == 0) {
+			if (!"Town".equals(Dungeon.levelName)) {
+				if (here == 2) go("Town");
+				return;
+			}
+			step = 1;
+			here = 0;
+		}
+		if (here == 20) {
+			for (Mob m : Dungeon.level.mobs) if (m instanceof Villager.Smith) foe = m;
+			if (foe == null) {
+				fail("Ferreiro nao esta na vila");
+				return;
+			}
+			place(hero, free(foe.pos));
+			caption("ferreiro");
+		}
+		if (here == 40) foe.interact(hero);
+		if (here == 100) {
+			shot("mina_0_opcoes");
+			closeAll();
+			Mines.talk(hero);
+		}
+		if (here == 105) caption("pedido");
+		if (here == 260) {
+			shot("mina_1_pedido");
+			press(0);
+		}
+		if (here == 290) {
+			if (Pickaxe.of(hero, Pickaxe.LOANED) == null || !Mines.state(hero).taken) {
+				fail("a picareta nao foi emprestada");
+				return;
+			}
+			AutoTest.log("OK previa mina: missao aceita, alcapao no andar " + Mines.floorNumber());
+			go(com.qsr.customspd.james.Floors.path().get(Mines.floorNumber() - 1));
+			next(null);
+		}
+	}
+
+	private static void hatch(Hero hero) {
+		Mines.State s = Mines.state(hero);
+		if (step == 0 && Mines.floorNumber() == com.qsr.customspd.james.Floors.number(Dungeon.levelName)) {
+			if (s.door < 0) {
+				fail("o alcapao nao apareceu em " + Dungeon.levelName);
+				return;
+			}
+			step = 1;
+			here = 0;
+			calm();
+			int spot = s.door;
+			for (int i : PathFinder.NEIGHBOURS4) {
+				int far = s.door + 2 * i;
+				if (Dungeon.level.insideMap(far) && Dungeon.level.passable[far] && Actor.findChar(far) == null) spot = far;
+			}
+			place(hero, spot);
+			caption("alcapao");
+		}
+		if (step == 1 && here > 60) {
+			walk(hero, s.door);
+			if (hero.pos == s.door && windowUp()) {
+				step = 2;
+				here = 0;
+			} else if (here > 500) fail("nao pisou no alcapao");
+		}
+		if (step == 2 && here == 80) {
+			shot("mina_2_alcapao");
+			press(0);
+			step = 3;
+		}
+		if (step == 3 && Mines.here()) {
+			AutoTest.log("OK previa mina: entrou na mina");
+			next("rocha");
+		}
+	}
+
+	/** um túnel de quatro casas na rocha lisa */
+	private static void rock(Hero hero) {
+		Level level = Dungeon.level;
+		if (here == 60) shot("mina_3_entrada");
+		if (here == 90) {
+			calm();
+			for (int c = 0; c < level.length() && target < 0; c++) {
+				if (!stand(c)) continue;
+				for (int d : new int[]{1, -1}) {
+					boolean solid = true;
+					for (int k = 1; k <= 4; k++) solid &= level.insideMap(c + d * k) && level.map[c + d * k] == Terrain.WALL
+							&& level.map[c + d * k + level.width()] != Terrain.MINE_CRYSTAL;
+					if (solid) {
+						target = c;
+						dir = d;
+					}
+				}
+			}
+			if (target < 0) {
+				AutoTest.log("sem parede comprida para o tunel");
+				next("ouro");
+				return;
+			}
+			place(hero, target);
+		}
+		if (here < 120) return;
+		if (step < 4 && idle(hero)) {
+			int cell = target + dir * (step + 1);
+			if (level.map[cell] == Terrain.WALL) tap(hero, cell);
+			else step++;
+		}
+		if (step == 4) {
+			AutoTest.log("OK previa mina: cavou a rocha");
+			next("ouro");
+		}
+	}
+
+	private static void gold(Hero hero) {
+		Level level = Dungeon.level;
+		if (here == 20 || (step == 1 && target < 0)) {
+			step = 1;
+			int most = 0, from = -1;
+			for (int c = 0; c < level.length(); c++) {
+				if (!stand(c)) continue;
+				int n = 0;
+				for (int i : PathFinder.NEIGHBOURS8) if (level.insideMap(c + i) && level.map[c + i] == Terrain.WALL_DECO) n++;
+				if (n > most) {
+					most = n;
+					from = c;
+				}
+			}
+			if (from < 0) {
+				fail("nenhum ouro ao alcance");
+				return;
+			}
+			target = from;
+			place(hero, from);
+			here = 21;
+		}
+		if (here > 60 && idle(hero)) {
+			for (int i : PathFinder.NEIGHBOURS8) {
+				if (level.insideMap(hero.pos + i) && level.map[hero.pos + i] == Terrain.WALL_DECO) {
+					tap(hero, hero.pos + i);
+					return;
+				}
+			}
+			DarkGold g = hero.belongings.getItem(DarkGold.class);
+			AutoTest.log((g != null ? "OK" : "FALHA") + " previa mina: ouro na mochila " + (g == null ? 0 : g.quantity()));
+			next("cristais");
+		}
+	}
+
+	private static void crystals(Hero hero) {
+		Level level = Dungeon.level;
+		if (here == 20) {
+			int most = 0, from = -1;
+			for (int c = 0; c < level.length(); c++) {
+				if (level.map[c] != Terrain.MINE_CRYSTAL || !level.insideMap(c)) continue;
+				int n = 0;
+				for (int i : PathFinder.NEIGHBOURS8) if (level.map[c + i] == Terrain.MINE_CRYSTAL) n++;
+				if (n <= most || near(c, 6)) continue;
+				for (int i : PathFinder.NEIGHBOURS8) {
+					if (!stand(c + i)) continue;
+					most = n;
+					target = c;
+					from = c + i;
+				}
+			}
+			if (from < 0) {
+				fail("nenhum cristal ao alcance");
+				return;
+			}
+			place(hero, from);
+		}
+		if (here == 70) shot("mina_4_cristais");
+		if (here > 70 && step == 0 && idle(hero)) {
+			tap(hero, target);
+			step = 1;
+			since = 0;
+		}
+		if (step == 1 && since > 60) {
+			boolean clear = level.map[target] != Terrain.MINE_CRYSTAL;
+			for (int i : PathFinder.NEIGHBOURS8) clear &= level.map[target + i] != Terrain.MINE_CRYSTAL;
+			AutoTest.log((clear ? "OK" : "FALHA") + " previa mina: cristais em volta quebraram juntos");
+			next("fragmento");
+		}
+	}
+
+	/** o fragmento atira a luz de longe; depois o herói chega perto e o derruba */
+	private static void wisp(Hero hero) {
+		Level level = Dungeon.level;
+		if (here == 20) {
+			int from = -1;
+			for (int c = 0; c < level.length() && target < 0; c++) {
+				if (!stand(c) || near(c, 8)) continue;
+				for (int d : new int[]{1, -1}) {
+					boolean open = true;
+					for (int k = 1; k <= 4; k++) open &= level.insideMap(c + d * k) && stand(c + d * k);
+					if (open) {
+						from = c;
+						target = c + d * 4;
+					}
+				}
+			}
+			if (from < 0) {
+				fail("sem corredor livre para o fragmento");
+				return;
+			}
+			place(hero, from);
+			foe = new CrystalWisp();
+			foe.pos = target;
+			foe.HP = 6;
+			foe.state = foe.HUNTING;
+			GameScene.add(foe);
+		}
+		if (here < 70) return;
+		if (!foe.isAlive()) {
+			if (step >= 0) {
+				step = -1;
+				since = 0;
+				AutoTest.log("OK previa mina: fragmento de cristal derrotado");
+			}
+			if (since > 30) next("guardiao");
+			return;
+		}
+		if (idle(hero) && since > 25) {
+			since = 0;
+			if (step++ < 3) hero.rest(false);
+			else approach(hero, foe.pos);
+			if (step == 2) shot("mina_5_fragmento");
+		}
+		if (here > 2500) fail("o fragmento nao caiu");
+	}
+
+	private static void hideUi() {
+		for (Gizmo g : Game.scene().snapshot()) {
+			if (g != null && !(g instanceof Window) && g.camera == com.qsr.customspd.scenes.PixelScene.uiCamera) g.visible = false;
+		}
+	}
+
+	/** o guardião dorme no ninho: abrir, lutar até ele cair e vê-lo se levantar */
+	private static void guardian(Hero hero) {
+		Level level = Dungeon.level;
+		if (here == 20) {
+			for (Mob m : level.mobs) if (m instanceof CrystalGuardian) foe = m;
+			int best = -1;
+			for (int c = 0; c < level.length(); c++) {
+				if (stand(c) && (best < 0 || level.trueDistance(c, foe.pos) < level.trueDistance(best, foe.pos))) best = c;
+			}
+			place(hero, best);
+		}
+		if (here == 90) shot("mina_5_guardiao");
+		if (here < 120) return;
+		CrystalGuardian g = (CrystalGuardian) foe;
+		if (g.recovering()) {
+			if (step == 0) {
+				step = 1;
+				since = 0;
+				AutoTest.log("OK previa mina: guardiao caiu e vai se levantar");
+			}
+			if (since == 60) shot("mina_6_guardiao_caido");
+			if (since > 60 && since % 4 == 0 && idle(hero)) hero.rest(false);
+			return;
+		}
+		if (step == 1) {
+			AutoTest.log("OK previa mina: guardiao se levantou");
+			next("gigante");
+			return;
+		}
+		if (g.HP > 20) g.HP = 20; //cai em poucos golpes, para caber no vídeo
+		if (idle(hero)) approach(hero, g.pos);
+		if (here > 2500) fail("o guardiao nao caiu");
+	}
+
+	private static void spire(Hero hero) {
+		Level level = Dungeon.level;
+		if (here == 20) {
+			for (Mob m : level.mobs) if (m instanceof CrystalSpire) foe = m;
+			int best = -1;
+			for (int c = 0; c < level.length(); c++) {
+				if (stand(c) && c > foe.pos && (best < 0 || level.trueDistance(c, foe.pos) < level.trueDistance(best, foe.pos))) best = c;
+			}
+			place(hero, best);
+		}
+		if (here == 90) shot("mina_7_gigante");
+		if (here < 120) return;
+		if (!foe.isAlive()) {
+			if (step == 0) {
+				step = 1;
+				since = 0;
+				AutoTest.log((Mines.state(hero).boss ? "OK" : "FALHA") + " previa mina: cristal gigante destruido");
+			}
+			if (since > 90) {
+				shot("mina_9_gigante_caiu");
+				next("saida");
+			}
+			return;
+		}
+		if (idle(hero)) {
+			//o vídeo tira parte da vida a cada golpe: seriam uns 33 golpes
+			if (foe.HP < last) foe.HP = Math.max(1, foe.HP - 14);
+			last = foe.HP;
+			approach(hero, foe.pos);
+		}
+		if (here % 100 == 0 && here < 1500) shot("mina_8_luta_" + here);
+		if (here > 5000) fail("o gigante nao caiu (vida " + foe.HP + ")");
+	}
+
+	private static int last = 300;
+
+	private static void leave(Hero hero) {
+		int stairs = Dungeon.level.entrance();
+		if (here == 20) {
+			calm();
+			place(hero, free(stairs));
+		}
+		if (here > 60 && step == 0) {
+			if (windowUp()) {
+				step = 1;
+				since = 0;
+			} else if (idle(hero)) tap(hero, stairs);
+		}
+		if (step == 1 && since == 80) {
+			shot("mina_10_saida");
+			press(0);
+			step = 2;
+		}
+		if (step == 2 && !Mines.here()) next(null);
+		if (here > 1500) fail("nao saiu da mina");
+	}
+
+	private static void back(Hero hero) {
+		if (here == 30) {
+			Mines.State s = Mines.state(hero);
+			AutoTest.log((Dungeon.levelName.equals(s.origin) && Dungeon.level.distance(hero.pos, s.door) <= 1 ? "OK" : "FALHA")
+					+ " previa mina: voltou ao alcapao (" + Dungeon.levelName + ", " + hero.pos + ", porta " + s.door + ")");
+			go("Town");
+			step = 1;
+		}
+		if (step == 1 && "Town".equals(Dungeon.levelName)) next("entrega");
+	}
+
+	private static void deliver(Hero hero) {
+		Mines.State s = Mines.state(hero);
+		if (here == 20) {
+			for (Mob m : Dungeon.level.mobs) if (m instanceof Villager.Smith) foe = m;
+			place(hero, free(foe.pos));
+			DarkGold g = hero.belongings.getItem(DarkGold.class);
+			DarkGold more = new DarkGold();
+			more.quantity(Mines.GOLD_MAX - (g == null ? 0 : g.quantity()));
+			more.collect();
+			Mines.talk(hero);
+		}
+		if (here == 120) {
+			shot("mina_11_entrega");
+			press(0);
+		}
+		if (here == 130) caption("recompensas");
+		if (here == 280) {
+			shot("mina_12_recompensas");
+			closeAll();
+			boolean gone = Pickaxe.of(hero, Pickaxe.LOANED) == null && hero.belongings.getItem(DarkGold.class) == null;
+			AutoTest.log((gone && s.favor == 3000 ? "OK" : "FALHA") + " previa mina: credito " + s.favor);
+			Mines.buyRare(hero);
+			GameScene.show(new WndMineRewards(hero));
+			caption("rara");
+		}
+		if (here == 400) {
+			shot("mina_13_peca_rara");
+			closeAll();
+			Item take = s.choices.get(0);
+			Mines.pick(hero, take);
+			GameScene.show(new WndMineRewards(hero));
+		}
+		if (here == 480) {
+			shot("mina_14_resto");
+			closeAll();
+			next(null);
+		}
+	}
+
+	// ---------------- ajudas ----------------
+
+	private static boolean idle(Hero hero) {
+		return hero.ready && hero.curAction == null && !windowUp();
+	}
+
+	private static void tap(Hero hero, int cell) {
+		hero.handle(cell);
+		hero.next();
+	}
+
+	private static void walk(Hero hero, int cell) {
+		if (idle(hero) && hero.pos != cell) tap(hero, cell);
+	}
+
+	/** encosta no alvo e bate; cristal no caminho se quebra */
+	private static void approach(Hero hero, int cell) {
+		Level level = Dungeon.level;
+		if (level.adjacent(hero.pos, cell)) {
+			tap(hero, cell);
+			return;
+		}
+		int best = -1;
+		for (int i : PathFinder.NEIGHBOURS8) {
+			int c = hero.pos + i;
+			boolean way = level.map[c] == Terrain.MINE_CRYSTAL || (level.passable[c] && Actor.findChar(c) == null)
+					|| (level.insideMap(c) && level.map[c] == Terrain.WALL);
+			if (way && (best < 0 || level.trueDistance(c, cell) < level.trueDistance(best, cell))) best = c;
+		}
+		if (best >= 0) tap(hero, best);
+	}
+
+	private static boolean stand(int c) {
+		Level level = Dungeon.level;
+		return level.insideMap(c) && level.passable[c] && !level.avoid[c] && Actor.findChar(c) == null
+				&& level.heaps.get(c) == null && level.map[c] != Terrain.ENTRANCE_SP;
+	}
+
+	private static boolean near(int c, int r) {
+		for (Mob m : Dungeon.level.mobs) if (!(m instanceof CrystalWisp) && Dungeon.level.distance(m.pos, c) < r) return true;
+		return false;
+	}
+
+	/** os bichos soltos não atrapalham a cena; o guardião e o gigante ficam */
+	private static void calm() {
+		for (Mob m : Dungeon.level.mobs.toArray(new Mob[0])) {
+			if (m instanceof CrystalSpire || m instanceof CrystalGuardian || m.alignment != com.qsr.customspd.actors.Char.Alignment.ENEMY) continue;
+			m.destroy();
+			if (m.sprite != null) m.sprite.killAndErase();
+		}
+	}
+
+	private static void place(Hero hero, int spot) {
+		hero.interrupt();
+		hero.curAction = null;
+		hero.pos = spot;
+		hero.sprite.place(spot);
+		if (Mines.here()) for (int i = 0; i < Dungeon.level.length(); i++) if (Dungeon.level.discoverable[i]) Dungeon.level.mapped[i] = true;
+		Dungeon.observe();
+		GameScene.updateFog();
+		HeroSprite.followCamera = false;
+		Camera.main.snapTo(hero.sprite.center());
+	}
+
+	private static int free(int near) {
+		for (int n : new int[]{Dungeon.level.width(), 1, -1, -Dungeon.level.width()}) if (stand(near + n)) return near + n;
+		for (int n : PathFinder.NEIGHBOURS8) if (stand(near + n)) return near + n;
+		return near;
+	}
+
+	private static boolean windowUp() {
+		for (Gizmo g : Game.scene().snapshot()) if (g instanceof Window && g.visible) return true;
+		return false;
+	}
+
+	/** escolhe a opção da janela aberta, como o toque faria */
+	private static void press(int option) {
+		for (Gizmo g : Game.scene().snapshot()) {
+			if (g instanceof com.qsr.customspd.windows.WndOptions && g.visible) {
+				((Window) g).hide();
+				((com.qsr.customspd.windows.WndOptions) g).choose(option);
+				return;
+			}
+		}
+		fail("nenhuma janela de escolha aberta");
+	}
+
+	private static void caption(String text) {
+		AutoTest.log("LEGENDA " + shots + " " + text);
+	}
+
+	private static void closeAll() {
+		for (Gizmo g : Game.scene().snapshot()) if (g instanceof Window) ((Window) g).hide();
+	}
+
+	private static void shot(String name) {
+		capture(name);
+		AutoTest.log("foto " + name);
+	}
+
+	private static void capture(String name) {
+		int bw = Gdx.graphics.getBackBufferWidth(), bh = Gdx.graphics.getBackBufferHeight();
+		Pixmap pixmap = Pixmap.createFromFrameBuffer(0, 0, bw, bh);
+		PixmapIO.writePNG(Gdx.files.absolute(out + "/" + name + ".png"), pixmap, 6, true);
+		pixmap.dispose();
+	}
+}

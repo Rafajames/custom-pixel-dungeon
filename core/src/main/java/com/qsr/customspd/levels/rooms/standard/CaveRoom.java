@@ -32,6 +32,14 @@ public class CaveRoom extends PatchRoom {
 		return new float[]{4, 2, 1};
 	}
 	
+	//fill scales from ~30% at 4x4, to ~60% at 18x18
+	// normal   ~30% to ~40%
+	// large    ~40% to ~50%
+	// giant    ~50% to ~60%
+	protected float fill() {
+		return 0.30f + (width()*height())/1024f;
+	}
+	
 	@Override
 	public void paint(Level level) {
 		Painter.fill( level, this, Terrain.WALL );
@@ -40,13 +48,7 @@ public class CaveRoom extends PatchRoom {
 			door.set( Door.Type.REGULAR );
 		}
 		
-		//fill scales from ~30% at 4x4, to ~60% at 18x18
-		// normal   ~30% to ~40%
-		// large    ~40% to ~50%
-		// giant    ~50% to ~60%
-		float fill = 0.30f + (width()*height())/1024f;
-		
-		setupPatch(level, fill, 3, true);
+		setupPatch(level, fill(), 3, true);
 		cleanDiagonalEdges();
 		
 		for (int i = top + 1; i < bottom; i++) {

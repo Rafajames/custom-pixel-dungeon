@@ -63,6 +63,7 @@ import com.qsr.customspd.levels.builders.FigureEightBuilder;
 import com.qsr.customspd.levels.builders.LoopBuilder;
 import com.qsr.customspd.levels.painters.Painter;
 import com.qsr.customspd.levels.rooms.Room;
+import com.qsr.customspd.levels.rooms.quest.MineEntrance;
 import com.qsr.customspd.levels.rooms.secret.SecretRoom;
 import com.qsr.customspd.levels.rooms.special.MagicalFireRoom;
 import com.qsr.customspd.levels.rooms.special.PitRoom;
@@ -242,7 +243,7 @@ public abstract class RegularLevel extends Level {
 		ArrayList<Room> stdRooms = new ArrayList<>();
 		for (Room room : rooms) {
 			if (room instanceof StandardRoom && room != roomEntrance) {
-				for (int i = 0; i < ((StandardRoom) room).sizeCat.roomValue; i++) {
+				for (int i = 0; i < ((StandardRoom) room).mobSpawnWeight(); i++) {
 					stdRooms.add(room);
 				}
 			}
@@ -904,7 +905,7 @@ public abstract class RegularLevel extends Level {
 		rooms = new ArrayList<>( (Collection<Room>) ((Collection<?>) bundle.getCollection( "rooms" )) );
 		for (Room r : rooms) {
 			r.onLevelLoad( this );
-			if (r instanceof EntranceRoom ){
+			if (r instanceof EntranceRoom || r instanceof MineEntrance){
 				roomEntrance = r;
 			} else if (r instanceof ExitRoom ){
 				roomExit = r;

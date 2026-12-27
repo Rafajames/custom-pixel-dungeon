@@ -39,12 +39,15 @@ import com.qsr.customspd.actors.mobs.Swarm;
 import com.qsr.customspd.assets.GeneralAsset;
 import com.qsr.customspd.effects.CellEmitter;
 import com.qsr.customspd.effects.Speck;
+import com.qsr.customspd.items.Item;
 import com.qsr.customspd.items.weapon.melee.MeleeWeapon;
 import com.qsr.customspd.levels.CavesBossLevel;
 import com.qsr.customspd.levels.CavesLevel;
 import com.qsr.customspd.levels.Level;
+import com.qsr.customspd.levels.MiningLevel;
 import com.qsr.customspd.levels.Terrain;
 import com.qsr.customspd.messages.Messages;
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.scenes.GameScene;
 import com.qsr.customspd.sprites.ItemSprite.Glowing;
 import com.qsr.customspd.assets.GeneralAsset;
@@ -78,6 +81,19 @@ public class Pickaxe extends MeleeWeapon {
 	
 	public boolean bloodStained = false;
 
+	/** de quem é: do troll das cavernas, emprestada pelo Ferreiro da vila para a mina, ou do herói (recompensa da mina) */
+	public static final int TROLL = 0, LOANED = 1, OWN = 2;
+	public int owner = TROLL;
+
+	/** a picareta que é deste dono, ou null */
+	public static Pickaxe of( Hero hero, int owner ) {
+		for (Item i : hero.belongings) {
+			if (i instanceof Pickaxe && ((Pickaxe) i).owner == owner) return (Pickaxe) i;
+		}
+		return null;
+	}
+
+
 	@Override
 	public int STRReq(int lvl) {
 		return super.STRReq(lvl) + 2; //tier 3 strength requirement with tier 2 damage stats
@@ -96,6 +112,11 @@ public class Pickaxe extends MeleeWeapon {
 		super.execute( hero, action );
 		
 		if (action.equals(AC_MINE)) {
+			
+			if (Dungeon.level instanceof MiningLevel) {
+				GLog.i( Tr.t("Tap the rock, the gold or the crystal you want to dig.") );
+				return;
+			}
 			
 			if (!(Dungeon.level instanceof CavesLevel || Dungeon.level instanceof CavesBossLevel)) {
 				GLog.w( Messages.get(this, "no_vein") );
@@ -229,12 +250,14 @@ public class Pickaxe extends MeleeWeapon {
 	}
 
 	private static final String BLOODSTAINED = "bloodStained";
+	private static final String OWNER = "owner";
 	
 	@Override
 	public void storeInBundle( Bundle bundle ) {
 		super.storeInBundle( bundle );
 		
 		bundle.put( BLOODSTAINED, bloodStained );
+		bundle.put( OWNER, owner );
 	}
 	
 	@Override
@@ -242,6 +265,7 @@ public class Pickaxe extends MeleeWeapon {
 		super.restoreFromBundle( bundle );
 		
 		bloodStained = bundle.getBoolean( BLOODSTAINED );
+		owner = bundle.getInt( OWNER );
 	}
 	
 	@Override

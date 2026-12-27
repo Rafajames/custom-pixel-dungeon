@@ -57,6 +57,10 @@ public class DungeonTerrainTilemap extends DungeonTilemap {
 			return DungeonTileSheet.stitchChasmTile( pos > mapWidth ? map[pos - mapWidth] : -1);
 		}
 
+		if (tile == Terrain.MINE_CRYSTAL) {
+			return flat ? DungeonTileSheet.flatCrystal(pos) : DungeonTileSheet.raisedCrystal(pos);
+		}
+
 		if (!flat) {
 			if ((DungeonTileSheet.doorTile(tile))) {
 				return DungeonTileSheet.getRaisedDoorTile(tile, map[pos - mapWidth]);
