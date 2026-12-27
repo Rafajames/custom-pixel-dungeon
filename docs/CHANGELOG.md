@@ -1,5 +1,11 @@
 # Changelog
 
+## Sala de escolha com chaves de cristal
+
+- Sala nova, trazida do Shattered atual: três poções de um lado, três pergaminhos do outro e só três chaves. Você escolhe o que levar.
+- O item mais raro de cada lado fica no fundo, atrás de outra porta.
+- A sala antiga, em que as três chaves abrem tudo, continua no jogo. As duas nunca aparecem no mesmo andar.
+
 ## Versão 1.3: armaduras da coroa e medalhas próprias
 
 - **Armadura da coroa:** Lutador, Besteiro, Espectral, Invocador e Druida agora têm a sua, com desenho e nome próprios. Antes usavam a dos personagens originais.

@@ -183,6 +183,11 @@ public abstract class SpecialRoom extends Room {
 			}
 			
 			useType( r.getClass() );
+
+			//the old and the new crystal door rooms take turns in the same place of the queue, so a floor never has both
+			if (r instanceof CrystalPathRoom && Random.Int(2) == 0){
+				r = new CrystalAislesRoom();
+			}
 			return (SpecialRoom)r;
 		
 		}
