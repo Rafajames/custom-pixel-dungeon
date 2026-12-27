@@ -59,9 +59,14 @@ public class ExclusiveTalents {
 
 	// ---------- Espectral
 
-	/** Gelo Eterno: turnos do gelo que o herói põe com um golpe */
-	public static float iceTurns(Char ch, float turns) {
-		return ch instanceof Hero ? turns + ((Hero) ch).pointsInTalent(Talent.SP_ETERNAL_ICE) : turns;
+	/** congela com um golpe; com o Gelo Eterno dura mais e vira um bloco em volta do alvo */
+	public static void freeze(Char ch, Char target, float turns) {
+		int points = ch instanceof Hero ? ((Hero) ch).pointsInTalent(Talent.SP_ETERNAL_ICE) : 0;
+		Frost ice = Buff.affect(target, Frost.class, turns + points);
+		//imune ao gelo: o efeito não pega
+		if (points == 0 || target.buff(Frost.class) != ice) return;
+		ice.eternal = true;
+		EternalIce.show(target);
 	}
 
 	/** golpe em quem está congelado: quebra o gelo (ou não) e devolve o dano */
@@ -71,7 +76,7 @@ public class ExclusiveTalents {
 		int shatter = own ? hero.pointsInTalent(Talent.SP_SHATTER) : 0;
 		dmg = Math.round(dmg * (1f + 0.2f * shatter));
 		if (own && Random.Float() < 0.1f * hero.pointsInTalent(Talent.SP_ETERNAL_ICE)) {
-			if (target.sprite != null && target.sprite.visible) Fx.burst(target.pos, 0xCCF4FF, 8);
+			EternalIce.hold(target);
 			return dmg;
 		}
 		Buff.detach(target, Frost.class);

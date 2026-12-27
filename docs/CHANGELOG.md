@@ -3,7 +3,7 @@
 ## Talentos só do Espectral e do Guerreiro
 
 - Os dois ganharam um talento só deles na faixa 5 e outro na faixa 6, no lugar da Sorte Lendária e do Passo do Vento.
-- **Espectral, Gelo Eterno:** o gelo dos seus golpes dura 1, 2 ou 3 turnos a mais, e há 10, 20 ou 30% de chance de ele não quebrar quando você bate.
+- **Espectral, Gelo Eterno:** o gelo dos seus golpes dura 1, 2 ou 3 turnos a mais, e há 10, 20 ou 30% de chance de ele não quebrar quando você bate. O inimigo fica preso num bloco de gelo, que racha e se fecha quando aguenta o golpe.
 - **Espectral, Estilhaço:** seus golpes e poderes causam 20, 40 ou 60% a mais em congelados. Ao quebrar, os cacos deixam lentos os inimigos em volta.
 - **Guerreiro, Muralha:** cada golpe que acerta devolve 1, 2 ou 3 do escudo do selo. Com ele de pé, você recebe 5, 10 ou 15% menos dano.
 - **Guerreiro, Último de Pé:** uma vez por andar, o golpe que ia matar deixa você com 1 de vida e um escudo de 10, 20 ou 30% da vida máxima.

@@ -21,7 +21,7 @@
 
 ## Talentos de um personagem só, faixas 5 e 6 (27/12, aprovados pelo James)
 - Entram no lugar da Sorte Lendária e do Passo do Vento. Código: `ExclusiveTalents`; vitrines `exclusivo_SPECTRAL` e `exclusivo_WARRIOR`.
-- **Espectral:** Gelo Eterno (katana e Investida Gélida; não vale para a varinha, a poção nem a bomba) e Estilhaço (golpes e poderes).
+- **Espectral:** Gelo Eterno (katana e Investida Gélida; não vale para a varinha, a poção nem a bomba; visual de bloco de gelo escolhido pelo James em 27/12) e Estilhaço (golpes e poderes).
 - **Guerreiro:** Muralha (só o escudo do selo) e Último de Pé (não salva da fome; vem antes da Fúria Imortal; voltar ao andar não o devolve).
 - O Pergaminho de Metamorfose não troca nem oferece estes quatro.
 - Se o piloto agradar, os outros oito têm ideias na crítica de 25/12. O Clérigo fica como está.

@@ -47,18 +47,23 @@ public class Frost extends FlavourBuff {
 
 	/** congelado pela varinha de gelo: duração fixa */
 	public boolean fromWand;
+	/** gelo do talento Gelo Eterno: aparece como um bloco em volta do alvo */
+	public boolean eternal;
+	private static final String ETERNAL = "eternal";
 	private static final String FROM_WAND = "from_wand";
 
 	@Override
 	public void storeInBundle( com.watabou.utils.Bundle bundle ) {
 		super.storeInBundle( bundle );
 		bundle.put( FROM_WAND, fromWand );
+		bundle.put( ETERNAL, eternal );
 	}
 
 	@Override
 	public void restoreFromBundle( com.watabou.utils.Bundle bundle ) {
 		super.restoreFromBundle( bundle );
 		fromWand = bundle.getBoolean( FROM_WAND );
+		eternal = bundle.getBoolean( ETERNAL );
 	}
 
 	{
@@ -149,6 +154,7 @@ public class Frost extends FlavourBuff {
 		if (on) {
 			target.sprite.add(CharSprite.State.FROZEN);
 			target.sprite.add(CharSprite.State.PARALYSED);
+			if (eternal) com.qsr.customspd.james.EternalIce.show(target);
 		} else {
 			target.sprite.remove(CharSprite.State.FROZEN);
 			if (target.paralysed <= 1) target.sprite.remove(CharSprite.State.PARALYSED);

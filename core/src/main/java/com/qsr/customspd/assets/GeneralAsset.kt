@@ -1620,4 +1620,6 @@ enum class GeneralAsset(override val path: String) : Asset {
     TALENT_ICON_JAMES_SP_SHATTER("interfaces/talent_icons/james_sp_shatter.png"),
     TALENT_ICON_JAMES_WR_BULWARK("interfaces/talent_icons/james_wr_bulwark.png"),
     TALENT_ICON_JAMES_WR_LAST_STAND("interfaces/talent_icons/james_wr_last_stand.png"),
+    JAMES_ICE_BLOCK("effects/james_ice_block.png"),
+    JAMES_ICE_CRACK("effects/james_ice_crack.png"),
 }

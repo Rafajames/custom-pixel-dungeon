@@ -17,6 +17,7 @@ import com.qsr.customspd.items.BrokenSeal;
 import com.qsr.customspd.items.armor.Armor;
 import com.qsr.customspd.items.armor.LeatherArmor;
 import com.qsr.customspd.james.Cheats;
+import com.qsr.customspd.james.EternalIce;
 import com.qsr.customspd.james.ExclusiveTalents;
 import com.qsr.customspd.james.Weapons;
 import com.qsr.customspd.levels.Level;
@@ -128,15 +129,26 @@ public class ExclusiveShow {
 	}
 
 	private static int length(String name) {
-		return name.startsWith("gelo") ? 150 : name.startsWith("estilhaco") ? 80 : name.startsWith("muralha") ? 210 : 130;
+		return name.startsWith("gelo") ? 170 : name.startsWith("estilhaco") ? 80 : name.startsWith("muralha") ? 210 : 130;
 	}
 
 	private static void play(final Hero hero, String name, int points) {
 		final Mob enemy = foes.get(0);
 		if (name.startsWith("gelo")) {
 			if (frame == 0) points(hero, Talent.SP_ETERNAL_ICE, points);
-			if (frame == START) Buff.affect(enemy, Frost.class, ExclusiveTalents.iceTurns(hero, 4f));
-			if (frame > START && (frame - START) % 15 == 0 && hero.ready) hero.rest(false);
+			if (frame == START) ExclusiveTalents.freeze(hero, enemy, 4f);
+			if (frame == START + 5) check((EternalIce.of(enemy) != null) == points > 0, "bloco de gelo em volta: " + (points > 0));
+			if (frame == START + 40 && points > 0) {
+				//semente em que a sorte dos 30% deixa o gelo de pé
+				long seed = 1;
+				while (!lucky(seed)) seed++;
+				Random.pushGenerator(seed);
+				enemy.damage(25, hero);
+				Random.popGenerator();
+				check(enemy.buff(Frost.class) != null && EternalIce.of(enemy) != null, "o bloco aguentou o golpe");
+			}
+			if (frame > START && (frame - START) % 15 == 0 && hero.ready) hero.spendAndNext(1f);
+			if (frame == length(name)) check(enemy.buff(Frost.class) == null && EternalIce.of(enemy) == null, "o gelo e o bloco acabaram");
 		} else if (name.startsWith("estilhaco")) {
 			if (frame == 0) {
 				points(hero, Talent.SP_SHATTER, points);
@@ -163,6 +175,13 @@ public class ExclusiveShow {
 			}
 			if (frame == START || frame == START + 30) hurt(hero, enemy, hero.HT / 2);
 		}
+	}
+
+	private static boolean lucky(long seed) {
+		Random.pushGenerator(seed);
+		boolean good = Random.Float() < 0.05f;
+		Random.popGenerator();
+		return good;
 	}
 
 	/** golpe com o gesto; a sorte é sempre a mesma, para comparar as duas cenas */
@@ -211,6 +230,14 @@ public class ExclusiveShow {
 				ice = a.buff(Frost.class);
 			}
 			check(ice != null && Math.round(ice.cooldown()) == 4 + p, "katana congela " + (4 + p) + " turnos com " + p + " pontos");
+			check(ice != null && ice.eternal == p > 0, "bloco com " + p + " pontos: " + (p > 0));
+			if (ice != null) {
+				Bundle saved = new Bundle();
+				ice.storeInBundle(saved);
+				Frost back = new Frost();
+				back.restoreFromBundle(saved);
+				check(back.eternal == p > 0, "o jogo salvo guarda o bloco");
+			}
 			Buff.detach(a, Frost.class);
 			int kept = 0, total = 4000;
 			for (int i = 0; i < total; i++) {
@@ -340,6 +367,7 @@ public class ExclusiveShow {
 		for (int dy = -1; dy <= Vitrine.H; dy++) for (int dx = -1; dx < Vitrine.W + 2; dx++) {
 			int c = Vitrine.cell(Vitrine.x0 + dx, Vitrine.y0 + dy);
 			if (l.traps.get(c) != null) l.traps.remove(c);
+			if (l.plants.get(c) != null) l.uproot(c);
 			if (l.map[c] != Terrain.EMPTY) {
 				Level.set(c, Terrain.EMPTY);
 				GameScene.updateMap(c);
