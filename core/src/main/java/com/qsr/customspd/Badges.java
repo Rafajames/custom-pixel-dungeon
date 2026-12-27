@@ -157,11 +157,16 @@ public class Badges {
 		ALL_ARMOR_IDENTIFIED        ( GeneralAsset.ALL_ARMOR_IDENTIFIED ),
 		ALL_WANDS_IDENTIFIED        ( GeneralAsset.ALL_WANDS_IDENTIFIED ),
 		ALL_ITEMS_IDENTIFIED        ( GeneralAsset.ALL_ITEMS_IDENTIFIED, true ),
-		VICTORY_WARRIOR,
-		VICTORY_MAGE,
-		VICTORY_ROGUE,
-		VICTORY_HUNTRESS,
-		VICTORY_DUELIST,
+		VICTORY_WARRIOR             ( GeneralAsset.VICTORY_WARRIOR ),
+		VICTORY_MAGE                ( GeneralAsset.VICTORY_MAGE ),
+		VICTORY_ROGUE               ( GeneralAsset.VICTORY_ROGUE ),
+		VICTORY_HUNTRESS            ( GeneralAsset.VICTORY_HUNTRESS ),
+		VICTORY_DUELIST             ( GeneralAsset.VICTORY_DUELIST ),
+		VICTORY_FIGHTER             ( GeneralAsset.VICTORY_FIGHTER ),
+		VICTORY_ARCHER              ( GeneralAsset.VICTORY_ARCHER ),
+		VICTORY_SPECTRAL            ( GeneralAsset.VICTORY_SPECTRAL ),
+		VICTORY_SUMMONER            ( GeneralAsset.VICTORY_SUMMONER ),
+		VICTORY_DRUID               ( GeneralAsset.VICTORY_DRUID ),
 		VICTORY_ALL_CLASSES         ( GeneralAsset.VICTORY_ALL_CLASSES, true ),
 		DEATH_FROM_ALL              ( GeneralAsset.DEATH_FROM_ALL, true ),
 		BOSS_SLAIN_3_GLADIATOR,
@@ -725,6 +730,12 @@ public class Badges {
 		victoryClassBadges.put(HeroClass.ROGUE, Badge.VICTORY_ROGUE);
 		victoryClassBadges.put(HeroClass.HUNTRESS, Badge.VICTORY_HUNTRESS);
 		victoryClassBadges.put(HeroClass.DUELIST, Badge.VICTORY_DUELIST);
+		//James, 27/12: cada personagem novo tem a sua medalha (o Clérigo fica sem)
+		victoryClassBadges.put(HeroClass.FIGHTER, Badge.VICTORY_FIGHTER);
+		victoryClassBadges.put(HeroClass.ARCHER, Badge.VICTORY_ARCHER);
+		victoryClassBadges.put(HeroClass.SPECTRAL, Badge.VICTORY_SPECTRAL);
+		victoryClassBadges.put(HeroClass.SUMMONER, Badge.VICTORY_SUMMONER);
+		victoryClassBadges.put(HeroClass.DRUID, Badge.VICTORY_DRUID);
 	}
 
 	private static LinkedHashMap<HeroSubClass, Badge> thirdBossSubclassBadges = new LinkedHashMap<>();
@@ -898,10 +909,10 @@ public class Badges {
 		local.add( badge );
 		displayBadge( badge );
 
-		badge = victoryClassBadges.get(Dungeon.hero.heroClass.base());
+		badge = victoryClassBadges.get(Dungeon.hero.heroClass);
 		if (badge == null) return;
 		local.add( badge );
-		unlock(badge);
+		displayBadge( badge );
 
 		boolean allUnlocked = true;
 		for (Badge b : victoryClassBadges.values()){
@@ -1217,7 +1228,7 @@ public class Badges {
 		} else if (badge == Badge.VICTORY_ALL_CLASSES) {
 
 			for (HeroClass cls : HeroClass.values()){
-				if (cls != cls.base()) continue;
+				if (!victoryClassBadges.containsKey(cls)) continue;
 				result += "\n";
 				if (isUnlocked(victoryClassBadges.get(cls)))    result += "_" + Messages.titleCase(cls.title()) + "_";
 				else                                            result += Messages.titleCase(cls.title());

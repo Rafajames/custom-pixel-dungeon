@@ -798,6 +798,7 @@ public class AutoTest {
 				else if (WandIdShow.ON) WandIdShow.frame(DIR);
 				else if (BenchShow.ON) BenchShow.frame(DIR);
 				else if (AppraiserShow.ON) AppraiserShow.frame(DIR);
+				else if (MedalShow.ON) MedalShow.frame(DIR);
 				else if (ForjaShow.ON) ForjaShow.frame(DIR);
 				else if (PortalShow.ON) PortalShow.frame(DIR);
 				else if (TownShow.ON) TownShow.frame(DIR);
@@ -983,6 +984,11 @@ public class AutoTest {
 				ItemCheck.run(new ItemCheck.Log() { @Override public void line(String l) { log(l); } });
 			} catch (Throwable e) {
 				log("FALHA conferência de itens: " + e);
+			}
+			try {
+				MedalShow.check(false);
+			} catch (Throwable e) {
+				log("FALHA medalhas: " + e);
 			}
 		}
 		next();

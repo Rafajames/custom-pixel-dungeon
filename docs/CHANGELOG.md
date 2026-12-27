@@ -1,5 +1,11 @@
 # Changelog
 
+## Versão 1.3: armaduras da coroa e medalhas próprias
+
+- **Armadura da coroa:** Lutador, Besteiro, Espectral, Invocador e Druida agora têm a sua, com desenho e nome próprios. Antes usavam a dos personagens originais.
+- **Medalha de vitória:** cada personagem tem a sua, com o rosto dele, e ela aparece ao vencer. A vitória de um personagem novo não conta mais para o original.
+- A medalha de vencer com todos agora pede os dez personagens. O Clérigo continua só com a medalha comum de vitória.
+
 ## Versão 1.2: dificuldade
 
 - Do andar 28 ao 52 e do 79 ao 105 os inimigos têm um pouco mais de vida e batem um pouco mais forte. A dificuldade agora sobe a cada trecho, sem cair no 79.
