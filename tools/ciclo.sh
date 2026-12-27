@@ -6,6 +6,12 @@ set -u
 MODE=${1:-rapido}; PUB=${2:-}
 REPO=Rafajames/custom-pixel-dungeon
 BR=$(git rev-parse --abbrev-ref HEAD); SHA=$(git rev-parse HEAD)
+V=core/src/main/java/com/qsr/customspd/james/Version.java
+if [ "$PUB" = publicar ]; then
+  # o número que o James vê (1.0, 1.1...) sobe a cada publicação
+  git fetch -q origin main
+  if git diff --quiet origin/main HEAD -- "$V"; then echo "NAO PUBLICADO: suba o número em $V (mudança comum 1.1, grande 2.0)"; exit 1; fi
+fi
 git push -q origin "$BR" 2>/dev/null || git push -qu origin "$BR"
 if [ "$MODE" = rapido ]; then gh workflow run teste.yml --ref "$BR" -f rapido=1; else gh workflow run teste.yml --ref "$BR"; fi
 # acha a execução deste commit

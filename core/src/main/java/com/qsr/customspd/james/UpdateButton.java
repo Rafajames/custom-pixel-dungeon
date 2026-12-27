@@ -31,6 +31,8 @@ public class UpdateButton extends RedButton {
 
 	private volatile int state = CHECKING;
 	private volatile int remote = 0;
+	//número que a pessoa vê (Version.NAME da versão nova)
+	private volatile String remoteName = "";
 	private String shown = "";
 	//a pessoa tocou no botão: se der errado, um aviso explica (a busca sozinha, ao abrir o jogo, falha calada)
 	private boolean asked = false;
@@ -49,8 +51,11 @@ public class UpdateButton extends RedButton {
 		Gdx.net.sendHttpRequest(request, new Net.HttpResponseListener() {
 			@Override
 			public void handleHttpResponse(Net.HttpResponse response) {
-				Matcher m = Pattern.compile("build=(\\d+)").matcher(response.getResultAsString());
+				String notes = response.getResultAsString();
+				Matcher m = Pattern.compile("build=(\\d+)").matcher(notes);
 				if (m.find()) {
+					Matcher name = Pattern.compile("versao=(\\d+\\.\\d+)").matcher(notes);
+					remoteName = name.find() ? name.group(1) : "#" + m.group(1);
 					remote = Integer.parseInt(m.group(1));
 					state = remote > ShatteredPixelDungeon.platform.buildNumber() ? AVAILABLE : CURRENT;
 					if (state == AVAILABLE && started == remote && ShatteredPixelDungeon.platform.updateProgress() >= 0) {
@@ -85,7 +90,7 @@ public class UpdateButton extends RedButton {
 		} else if (state == CURRENT) {
 			label = Tr.t("Game up to date");
 		} else if (state == AVAILABLE) {
-			label = Tr.t("UPDATE #") + remote;
+			label = Tr.t("UPDATE ") + remoteName;
 		} else if (state == ERROR) {
 			label = Tr.t("Check for update");
 			if (asked) {

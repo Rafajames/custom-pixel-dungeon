@@ -229,7 +229,7 @@ public class TitleScene extends PixelScene {
 		btnUpdate.setRect(4, h - 20, 76, 16);
 		add( btnUpdate );
 
-		BitmapText version = new BitmapText( "v" + Game.version + " #" + ShatteredPixelDungeon.platform.buildNumber(), pixelFont);
+		BitmapText version = new BitmapText( "v" + com.qsr.customspd.james.Version.NAME, pixelFont);
 		version.measure();
 		version.hardlight( 0x888888 );
 		version.x = w - version.width() - 4;

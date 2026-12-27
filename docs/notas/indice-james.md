@@ -21,6 +21,7 @@ Notas: [poderes-talentos.md](poderes-talentos.md), [personagens/](personagens/).
 | `ClassEdge` | Números que deixam os personagens parelhos: parte dos poderes, bônus por nível, limite de esqueletos |
 | `ClassTalents` | Talentos próprios dos personagens novos |
 | `EternalIce` | Bloco de gelo do Gelo Eterno em volta do congelado (Espectral). Arte: `tools/make_gelo_eterno.py` |
+| `Version` | Número da versão que o jogador vê (1.0, 1.1...); subir a cada publicação |
 | `ExclusiveTalents` | Talentos das faixas 5 e 6 que só um personagem tem: Espectral e Guerreiro |
 | `Treasure` | Tesouro próprio de cada personagem (Faixa, Máscara, Sino e outros) |
 | `StartKit` | Itens do começo da partida |

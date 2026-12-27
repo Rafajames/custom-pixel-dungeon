@@ -279,7 +279,7 @@ public class AboutScene extends PixelScene {
 		freesound.setRect(transifex.left()-10, transifex.bottom() + 8, colWidth+20, 0);
 		content.add(freesound);
 
-		BitmapText internalVersion = new BitmapText(String.valueOf(Game.versionCode), pixelFont);
+		BitmapText internalVersion = new BitmapText(com.qsr.customspd.james.Version.NAME + " (" + com.qsr.customspd.ShatteredPixelDungeon.platform.buildNumber() + ")", pixelFont);
 		internalVersion.measure();
 		internalVersion.hardlight( 0x888888 );
 		internalVersion.x = w / 2f - internalVersion.width() / 2f;

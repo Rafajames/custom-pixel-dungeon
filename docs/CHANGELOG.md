@@ -1,5 +1,10 @@
 # Changelog
 
+## Versão 1.0: a contagem recomeça
+
+- O número da versão agora é curto: esta é a 1.0. As próximas serão 1.1, 1.2 e assim por diante; mudança grande vira 2.0.
+- A sua partida e a atualização automática continuam iguais.
+
 ## Um golpe só não mata mais de vida cheia
 
 - Nenhum golpe tira mais de 80% da sua vida máxima. Com 80% da vida ou menos, um golpe forte ainda pode matar.
