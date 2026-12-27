@@ -476,3 +476,22 @@
 - Uma opção mais forte (51 com 1,45 e 2,5) dava 2,3 e golpes de até 95%: descartada. Do 11 ao 27, subir só o dano (3,3) dava o mesmo 0,8, com golpes de 83%; por isso a vida subiu mais que o dano.
 - **Quem sofre mais** do 28 ao 52: Caçadora 5,3, Druida 4,1, Besteiro 3,1, Clérigo 2,5. Quem sofre menos: Invocador 0,5, Espectral 0,7, Guerreiro 0,9. São só 4 partidas de cada.
 - O robô não gasta o ouro nem compra itens de reviver: quem compra joga mais fácil do que isto.
+
+## 79 ao 105 um pouco mais difícil, com mais vida e mais inimigos (27/12, sem publicar)
+- No jogo completo com o robô consertado o trecho dava 2,7 mortes por andar (medida das outras conversas), abaixo da meta sugerida de 4. Alvo: de 3 a 3,5.
+- **O que mudou**: `Scaling.mobs()` põe 20% mais inimigos nos andares comuns do 79 ao 104 (os puxados já têm 25%; os de chefe não mudam). Na `EASE`, só a vida
+  subiu: 80 a 84 em 1,3; 87 em 0,9 (já era dos mais duros); 90 em 1,1; 96 a 101 em 1,15; 103 em 1. O dano ficou como estava.
+- **Medido** com heróis do jogo completo (`herois_novos`), onze classes, 44 partidas por linha, nenhuma travou:
+
+| Opção | Sementes | Total | Puxados | Outros |
+| --- | --- | --- | --- | --- |
+| Como estava | 71 a 74 | 2,5 | 4,2 | 2,1 |
+| +20% de inimigos, 80 a 84 com 1,1 de vida | 71 a 74 | 2,9 | 4,2 | 2,6 |
+| +40% de inimigos, mesma vida | 71 a 74 | 3,3 | 4,4 | 3,0 |
+| **Escolhida** | 71 a 74 | 3,2 | 4,9 | 2,8 |
+| **Escolhida** | 81 a 84 | 3,2 | 4,4 | 2,9 |
+| **Escolhida, já com o Invocador novo** | 91 a 94 | 3,5 | 4,9 | 3,2 |
+
+- A de +40% foi descartada: os andares comuns ficavam com mais gente que os puxados, e o aviso do puxado diz o contrário.
+- Golpe direto de inimigo: nenhum tirou metade da vida nas 88 partidas das sementes 71 a 74 e 81 a 84. Só cair no abismo tirou mais, até 65%, e isso não mudou.
+- **Quem sofre mais** (sementes 91 a 94): Druida 7,5, Besteiro 5,5, Mago 4,8, Caçadora 4,4. Quem sofre menos: Invocador e Espectral 1,6, Lutador 1,6, Guerreiro 1,8.

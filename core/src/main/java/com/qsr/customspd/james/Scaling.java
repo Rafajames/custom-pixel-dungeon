@@ -51,10 +51,14 @@ public class Scaling {
 		{54, 1.15f, 1.5f},
 		{60, 1.2f, 1.6f},
 		{78, 1.25f, 1.85f},
-		{79, 0.97f, 0.95f},
-		{81, 0.9f, 0.8f},
-		{90, 0.9f, 0.8f},
-		{96, 0.98f, 0.95f},
+		{79, 1.2f, 0.95f},
+		{80, 1.3f, 0.87f},
+		{84, 1.3f, 0.8f},
+		{87, 0.9f, 0.8f},
+		{90, 1.1f, 0.8f},
+		{96, 1.15f, 0.95f},
+		{101, 1.15f, 0.95f},
+		{103, 1.0f, 0.95f},
 		{105, 0.98f, 0.95f},
 		{106, 0.95f, 0.58f},
 		{118, 0.95f, 0.72f},
@@ -117,6 +121,19 @@ public class Scaling {
 		}
 		return EASE[EASE.length - 1][what];
 	}
+
+	/** do 79 ao 104 os andares comuns têm mais inimigos, em vez de golpes mais fortes; os puxados e os de chefe já são os mais duros */
+	private static final int CROWD_FROM = 79, CROWD_TO = 104;
+	private static final float CROWD = 1.2f;
+
+	/** quanto a quantidade de inimigos do andar atual cresce */
+	public static float mobs() {
+		if (HardFloors.here()) return HardFloors.mobs();
+		String name = Dungeon.levelName;
+		int n = Floors.number(name);
+		return n >= CROWD_FROM && n <= CROWD_TO && Floors.common(name) && !Bosses.arenaFloor(name) ? CROWD : 1f;
+	}
+
 	public static float easeHp()     { return ease(1) * HardFloors.hp(); }
 	public static float easeDamage() { return ease(2) * HardFloors.damage(); }
 
