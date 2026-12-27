@@ -89,6 +89,7 @@ public class ScrollOfTransmutation extends InventoryScroll {
 				result.giftLevel = item.giftLevel;
 				result.gradeKnown = item.gradeKnown;
 				result.hint = item.hint;
+				result.studied = item.studied;
 				int slot = Dungeon.quickslot.getSlot(item);
 				if (item.isEquipped(Dungeon.hero)) {
 					item.cursed = false; //to allow it to be unequipped

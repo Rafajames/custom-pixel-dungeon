@@ -130,6 +130,7 @@ abstract public class ClassArmor extends Armor {
 		classArmor.curseInfusionBonus = armor.curseInfusionBonus;
 		classArmor.masteryPotionBonus = armor.masteryPotionBonus;
 		classArmor.identify();
+		classArmor.studied = armor.studied;
 
 		classArmor.charge = 50;
 		

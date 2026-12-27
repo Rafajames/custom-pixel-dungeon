@@ -243,7 +243,7 @@ Não mudam a partida. Nota: [publicacao-ci.md](publicacao-ci.md). As prévias ro
 | `testes/Partida` | Simulação dos 137 andares. Vitrine `partida` |
 | `testes/Jogador` | Escolhas do jogador na simulação |
 | `testes/Vitrine` | Base das cenas e prévia das varinhas. Vitrines `vazio`, `escolha`, `carga`, `carga_fogo` e `extra`; outro nome mostra o vento |
-| `testes/AppraiserShow` | Prévia do Avaliador: aviso da opção oculta, ficha antes e depois da 2ª avaliação. Vitrine `avaliador` |
+| `testes/AppraiserShow` | Prévia do Avaliador: aviso da opção oculta, ficha antes e depois da 2ª avaliação, e a ficha pelo uso e pelo pergaminho. Vitrine `avaliador` |
 | `testes/WandIdShow` | Quando uma varinha nova se identifica com o uso, antes e depois de ganhar experiência. Vitrine `varinhaid` |
 | `testes/BenchShow` | Bancada, Forja e Avaliador juntos: o que aceitam, quanto rende o desmonte, grau oculto e o Avaliador na vila. Vitrine `bancada` |
 | `testes/AmuletShow` | Prévia do amuleto falso. Vitrine `amuleto` |

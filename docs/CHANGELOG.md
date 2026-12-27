@@ -14,6 +14,12 @@
 - **Invocador, Ataque Conjunto** (nível 31): os aliados à vista surgem ao lado de um inimigo e batem na hora, sem errar.
 - O Necromante, que já tem nove poderes, não recebe os dois do Invocador.
 
+## Detalhes do dano só para quem estuda o item
+
+- "De onde vem o dano" e quanto o item rende ao desmontar só aparecem depois de um Pergaminho de Identificação ou do avaliador. O mesmo vale para a janela da Forja.
+- Quando o herói se acostuma com a arma pelo uso, a ficha mostra só o texto do jogo original.
+- O pergaminho e o avaliador agora aceitam também arma, armadura e varinha já conhecidas pelo uso, para liberar os detalhes.
+
 ## Versão 1.1: coroa, talentos e nomes de inimigos
 
 - As habilidades da coroa do Lutador, do Besteiro, do Espectral e do Invocador agora batem com a sua arma: arma melhor, coroa mais forte.
