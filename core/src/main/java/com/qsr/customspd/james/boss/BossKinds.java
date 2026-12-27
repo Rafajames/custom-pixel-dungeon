@@ -957,7 +957,11 @@ public class BossKinds {
 		}
 		@Override
 		protected void resolve(int type, ArrayList<Integer> cells) {
-			if (sprite != null) sprite.attack(cells.get(cells.size() - 1));
+			//só o gesto: sem o retorno próprio, o fim da animação dava um golpe comum fora da vez dele, e se ele matasse um
+			//aliado que estava atacando, o turno do aliado nunca acabava e o jogo parava
+			if (sprite != null) sprite.attack(cells.get(cells.size() - 1), new com.watabou.utils.Callback() {
+				@Override public void call() { if (sprite != null) sprite.idle(); }
+			});
 			hit(cells, 2f, false);
 			Sample.INSTANCE.play(Assets.Sounds.RAY);
 			if (phase >= 3 && !again && tired == 0) { again = true; tired = 0; }

@@ -61,6 +61,7 @@
 - Rei dos Anões: as etapas da luta acompanham a vida dele. Antes, no andar 105, a segunda leva de súditos não vinha e a luta nunca acabava.
 - Duelista: cada nível dá +3% de dano no golpe comum. A habilidade da arma continua igual.
 - O golpe giratório do mangual e a luta com o Rei dos Anões não fecham mais o jogo em casos raros.
+- Olho do Vazio: o jogo não para mais quando o raio dele termina enquanto um aliado seu ataca. O raio também não dá mais um golpe extra, fora da vez dele.
 - A sala do Tengu não fecha mais o jogo quando as armadilhas se apagam.
 - Golpe em quadro lento não conta mais duas vezes, o que podia fechar o jogo com a habilidade da Duelista.
 
