@@ -1622,6 +1622,31 @@ public class Explorador {
 				for (Mob m : lv.mobs.toArray(new Mob[0])) d.append(' ').append(m.pos).append(m.getClass().getSimpleName()).append(m.isAlive() ? "" : "(morto)");
 				AutoTest.log(d.toString());
 			}
+			// existe caminho de verdade até a saída (sem contar o que o robô viu)? separa robô perdido de jogador preso
+			int out = exitCell();
+			if (out >= 0) {
+				boolean[] open = lv.passable.clone(), secret = new boolean[lv.length()], any = new boolean[lv.length()];
+				for (int c = 0; c < lv.length(); c++) {
+					int t = lv.map[c];
+					if (lv.avoid[c] && !lv.solid[c]) open[c] = true;
+					secret[c] = open[c] || t == com.qsr.customspd.levels.Terrain.SECRET_DOOR;
+					any[c] = secret[c] || t == com.qsr.customspd.levels.Terrain.LOCKED_DOOR
+							|| t == com.qsr.customspd.levels.Terrain.CRYSTAL_DOOR || t == com.qsr.customspd.levels.Terrain.BARRICADE;
+				}
+				PathFinder.buildDistanceMap(out, open);
+				boolean free = PathFinder.distance[Dungeon.hero.pos] != Integer.MAX_VALUE;
+				PathFinder.buildDistanceMap(out, secret);
+				boolean search = PathFinder.distance[Dungeon.hero.pos] != Integer.MAX_VALUE;
+				PathFinder.buildDistanceMap(out, any);
+				boolean behind = PathFinder.distance[Dungeon.hero.pos] != Integer.MAX_VALUE;
+				StringBuilder d = new StringBuilder("CAMINHO até a saída " + out + ": " + (free ? "livre" : search ? "atrás de porta secreta" : behind ? "ATRÁS DE PORTA TRANCADA" : "NÃO EXISTE")
+						+ ", herói em " + Dungeon.hero.pos + " raiz=" + Dungeon.hero.rooted + ", em volta:");
+				for (int o : PathFinder.NEIGHBOURS8) {
+					Char ch = Actor.findChar(Dungeon.hero.pos + o);
+					if (ch != null) d.append(' ').append(ch.getClass().getSimpleName()).append('/').append(ch.alignment);
+				}
+				AutoTest.log(d.toString());
+			}
 			for (int y = 0; y < h; y++) {
 				StringBuilder sb = new StringBuilder();
 				for (int x = 0; x < w; x++) {
