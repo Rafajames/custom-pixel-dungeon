@@ -1,10 +1,10 @@
 # Changelog
 
-## Coroa, talentos e nomes de inimigos
+## Versão 1.1: coroa, talentos e nomes de inimigos
 
 - As habilidades da coroa do Lutador, do Besteiro, do Espectral e do Invocador agora batem com a sua arma: arma melhor, coroa mais forte.
 - Em seis habilidades da coroa o segundo talento ganhou um efeito: jogar longe, deixar lento, assustar, prender, empurrar ou sangrar.
-- Doze talentos parecidos demais foram trocados por outros ligados ao jeito de jogar de cada personagem.
+- Outros onze talentos parecidos demais foram trocados por outros ligados ao jeito de jogar de cada personagem.
 - A Ordem de Ataque do Doppelgänger agora fortalece as cópias, não você.
 - Os nomes dos inimigos seguem uma regra só de maiúsculas.
 

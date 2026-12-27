@@ -10,7 +10,7 @@
 - **Nome de item em minúscula** nos dois idiomas ("besta do trovão"), como no Shattered: a janela põe a maiúscula
   com `Messages.titleCase`. Nome próprio (Yendor, Tengu) fica com maiúscula.
 - **Nome de inimigo também em minúscula** ("homem-lagarto"), nos nossos e nos de mod, como no Shattered. Só chefe único e nome próprio
-  ficam com maiúscula. (27/12, em branch, espera o ok do James)
+  ficam com maiúscula. (27/12, versão 1.1, com o ok do James)
 - **Personagem novo precisa das falas dele** no mercador (`talk_prison_<classe>`) e no fabricante de varinhas
   (`intro_<classe>`), senão o texto sai como chave crua.
 - **Nenhuma regra do jogo pode depender do nome mostrado** (ele muda com o idioma).

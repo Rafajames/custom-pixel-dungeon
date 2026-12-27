@@ -26,7 +26,7 @@
 - O Pergaminho de Metamorfose não troca nem oferece estes quatro.
 - Se o piloto agradar, os outros oito têm ideias na crítica de 25/12. O Clérigo fica como está.
 
-## Coroa e talentos repetidos (27/12, em branch, espera o ok do James para publicar)
+## Coroa e talentos repetidos (27/12, versão 1.1, com o ok do James)
 - O James escolheu cinco dos nove pontos da padronização ("Só os que sugeriu"): 1, 2, 3, 4 e 9. Os pontos 5 a 8 ficam para depois.
 - **Coroa:** as habilidades batem com a arma equipada (`ClassEdge.crownBlow`), com um fator por personagem (`crown`) para a média ficar como era.
 - **Segundo talento da coroa** com efeito, não só dano (`Powers.after`): Soco Meteoro joga longe, Dança das Lâminas deixa lento, Execução assusta,
