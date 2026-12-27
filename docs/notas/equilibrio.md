@@ -1,6 +1,18 @@
 # Equilíbrio, dano e modos
 
-## Teste final do 1 ao 52 (27/12, sem publicar)
+**Versão única (27/12), no `main`:** toda a dificuldade nova (1 ao 137), os andares puxados e as outras frentes saíram juntas, com a
+aprovação do James (26/12: "Faça conforme você achar melhor, você tem minha aprovação. Depois eu vou conferir tudo"). As seções abaixo que
+dizem "sem publicar", "em branch" ou "esperando o ok" foram escritas antes disso: valem pelos números, não pelo estado.
+
+## Teste final do 106 ao 137 (27/12)
+
+- **Passou.** 77 partidas com as onze classes, sem fechar nem travar. Quatro partidas salvas na versão 919 abriram e seguiram por mais de 30 andares.
+- Olho do Vazio (121) atirava sem parar na última fase: agora cansa depois de dois raios.
+- **Herói preso: nenhum caso.** Andar sem escada é arena de mini chefe (a escada abre com ele morto). Quando o robô desiste, o log diz
+  `CAMINHO até a saída`: em 220 mapas, livre ou atrás de porta secreta.
+- O erro de visão do teste do 1 ao 52 (`ShadowCaster`) ganhou um limite: quem está fora do mapa não vê nada naquele turno. A causa segue desconhecida.
+
+## Teste final do 1 ao 52 (27/12)
 
 - **Passou.** 184 partidas do 1 ao 53 com as onze classes, em mapas novos (sementes 81 a 91 e, só com a Druida, 101 a 140):
   nenhuma fechou nem travou. 44 no candidato 199b207 e 140 no 194a554 (o mesmo com os dois consertos abaixo).

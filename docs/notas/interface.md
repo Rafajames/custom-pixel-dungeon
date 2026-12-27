@@ -9,7 +9,7 @@
 - **Atualização automática** ao abrir (Android): baixa sozinho e abre a tela de instalar.
 - Versão de PC (Windows) no release `latest` (`pixel-james-windows.zip`), sem atualização automática.
 
-## Consertos da crítica de 25/12 (branch claude/project-thread-s3jjnz, esperando a publicação única)
+## Consertos da crítica de 25/12 (publicados na versão 919)
 - Ficha do herói (WndHeroInfo): um ícone por parágrafo e rolagem; o teste rápido abre as 11 fichas.
 - Nomes na escolha de herói; Modo James em grupos (CheatsTab); Mudanças em lista com nomes; Sobre em português.
 - Poder travado abre a explicação; WndFloors e partidas salvas usam o número de andar que o jogador vê.

@@ -5,13 +5,13 @@
   (`Rarity.java` tabelas e poderes, `Forja.java` regras e "de onde vem o dano", `WndForja.java`). Abre no Ferreiro da
   aldeia e na Bancada. Armas/armaduras +15/30/50% (15/30/60 frag., andar 5/25/50); mágicas +35/75/150% (40/80/150,
   andar 30/60/100). Evolução com peças iguais e `Forge.java` foram removidos. Cajado volta com 30% do nível.
-- **Fragmentos por tipo (26/12, branch claude/project-thread-839q25, sem publicar):** arma, armadura, varinha e anel
+- **Fragmentos por tipo (26/12, no `main` desde a versão única de 27/12):** arma, armadura, varinha e anel
   têm fragmentos próprios que só servem no mesmo tipo. 10 fragmentos dão +1 num item do tipo (MELHORAR ITEM). A troca
   antiga por Pergaminho de Melhoria saiu. Tabela em `FragmentTable` (aba do diário). Prévia: `fragmentos/previa_tabela_fragmentos_legivel.png`.
 - **Runa de Afiar:** só dos chefes de região (`Bosses.reward`) e rara no mercador (1 em 5, 400 ouro). Desde 24/12 também afia arco, besta e o Cajado do Mago (pancada e magia da varinha guardada, `DamageWand.low`).
 - **Preço no mercador** (`Merchant.base`, vezes a região): 10 fragmentos 175, Pergaminho de Melhoria 300 (era 600 até 25/12, e 10
   fragmentos valem um pergaminho), Runa de Afiar 400, Elixir de Poder 450.
-- **Ankh (26/12, em branch, esperando a publicação única):** James pediu no máximo 10 à venda e 1 ou 2 da Sacerdotisa. Lojas fixas (aldeia, 28, 53,
+- **Ankh (26/12, no `main` desde a versão única de 27/12):** James pediu no máximo 10 à venda e 1 ou 2 da Sacerdotisa. Lojas fixas (aldeia, 28, 53,
   79 e 106; 250 a 1250 de ouro) e mercador viajante só no 15, 45, 65, 95 e 125 (`Merchant.ANKHS`; 500 a 2500). Povoados não vendem.
   De missão: as velas (`Candles`) e o fim do amuleto falso, esse abençoado. Ankh de reserva vale com a mochila caída (`WndResurrect.keepSpares`).
 - **Ouro (26/12, em branch):** `Gold.PLENTY` multiplica os montes: 3 até o andar 10, 2 do 27 ao 52, 1,25 do 60 ao 105, 2 do 106 em diante.
@@ -38,8 +38,8 @@
 ## Falta (ROADMAP)
 - Armas de arremesso em conjuntos (SPD 3.2), depois cristal no estilo 4.0.
 - Mais testes da Forja (custos por grupo).
-- **Avaliador (26/12, sem publicar):** `Appraiser`, na vila, ao lado da loja de madeira (`Villager.ensure`). 1ª avaliação 50 de ouro (tipo e nível), 2ª 150 (grau). Alarme falso em 1 de 4 itens comuns, com brinde.
+- **Avaliador (26/12, no `main` desde a versão única de 27/12):** `Appraiser`, na vila, ao lado da loja de madeira (`Villager.ensure`). 1ª avaliação 50 de ouro (tipo e nível), 2ª 150 (grau). Alarme falso em 1 de 4 itens comuns, com brinde.
   Tudo o que mostra grau pergunta a `Rarity.known`: ficha, brilho, cargas da varinha, Forja e Bancada.
-- **Arma e armadura achadas nascem com grau (26/12, sem publicar):** `Rarity.born`, chamado no `random()` de `Weapon` e `Armor`. Chance de Raro, Épico, Lendário: andar 1: 4%, 0, 0; andar 10: 5%, 0,6%, 0,1%; andar 50: 9,5%, 3%, 0,5%; do 100 em diante: 15%, 6%, 1% (varinha: 25%, 11%, 4% em todo andar).
+- **Arma e armadura achadas nascem com grau (26/12, no `main` desde a versão única de 27/12):** `Rarity.born`, chamado no `random()` de `Weapon` e `Armor`. Chance de Raro, Épico, Lendário: andar 1: 4%, 0, 0; andar 10: 5%, 0,6%, 0,1%; andar 50: 9,5%, 3%, 0,5%; do 100 em diante: 15%, 6%, 1% (varinha: 25%, 11%, 4% em todo andar).
   O grau nasce escondido e conta como presente (`giftRarity`): não rende fragmentos na Bancada (a varinha segue a mesma regra, inclusive o grau que ela herda do cajado); subir dali em diante custa o preço normal. O sorteio vem da semente, do andar e do item, com gerador à parte, para não mudar os mapas. Loja, mercador, avaliador e Fantasma dão sempre Comum (`Rarity.plain`). A transmutação mantém o grau da arma.
   Medido (robô do d1f1a88, 33 partidas com e 33 sem, mesmos mapas, 1 ao 55): 1,16 contra 1,15 mortes por andar (erro 0,13). Do 56 em diante não foi medido.
