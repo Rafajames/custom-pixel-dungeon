@@ -113,7 +113,7 @@ public class Blacksmith extends NPC {
 		} else if (!Quest.completed) {
 			if (Quest.alternative) {
 				
-				Pickaxe pick = Dungeon.hero.belongings.getItem( Pickaxe.class );
+				Pickaxe pick = Pickaxe.of( Dungeon.hero, Pickaxe.TROLL );
 				if (pick == null) {
 					tell( Messages.get(this, "lost_pick") );
 				} else if (!pick.bloodStained) {
@@ -133,7 +133,7 @@ public class Blacksmith extends NPC {
 				
 			} else {
 				
-				Pickaxe pick = Dungeon.hero.belongings.getItem( Pickaxe.class );
+				Pickaxe pick = Pickaxe.of( Dungeon.hero, Pickaxe.TROLL );
 				DarkGold gold = Dungeon.hero.belongings.getItem( DarkGold.class );
 				if (pick == null) {
 					tell( Messages.get(this, "lost_pick") );

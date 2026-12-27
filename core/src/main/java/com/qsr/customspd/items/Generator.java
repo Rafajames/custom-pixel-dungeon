@@ -571,6 +571,16 @@ public class Generator {
 		if (cat.defaultProbs != null) cat.probs = cat.defaultProbs.clone();
 	}
 	
+	/** puts back in the deck a drop that was rolled but not used */
+	public static void undoDrop(Class<?> itemCls){
+		for (Category cat : Category.values()){
+			if (cat.defaultProbs == null) continue;
+			for (int i = 0; i < cat.classes.length; i++){
+				if (cat.classes[i] == itemCls) cat.probs[i]++;
+			}
+		}
+	}
+
 	public static Item random() {
 		Category cat = Random.chances( categoryProbs );
 		if (cat == null){

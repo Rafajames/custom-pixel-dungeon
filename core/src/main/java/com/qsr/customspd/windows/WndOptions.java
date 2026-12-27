@@ -123,6 +123,11 @@ public class WndOptions extends Window {
 	
 	protected void onSelect( int index ) {}
 
+	/** o toque numa opção, para os testes automáticos */
+	public void choose( int index ) {
+		onSelect( index );
+	}
+
 	protected boolean hasInfo( int index ) {
 		return false;
 	}

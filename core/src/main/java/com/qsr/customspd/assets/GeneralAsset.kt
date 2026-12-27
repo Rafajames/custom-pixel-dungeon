@@ -1642,4 +1642,8 @@ enum class GeneralAsset(override val path: String) : Asset {
     VICTORY_SPECTRAL("interfaces/badges/victory_spectral.png"),
     VICTORY_SUMMONER("interfaces/badges/victory_summoner.png"),
     VICTORY_DRUID("interfaces/badges/victory_druid.png"),
+    CAVES_QUEST("environment/custom_tiles/caves_quest.png"),
+    CRYSTAL_WISP("sprites/chars/crystal_wisp.png"),
+    CRYSTAL_GUARDIAN("sprites/chars/crystal_guardian.png"),
+    CRYSTAL_SPIRE("sprites/chars/crystal_spire.png"),
 }

@@ -26,6 +26,7 @@ import com.qsr.customspd.levels.rooms.connection.ConnectionRoom;
 import com.qsr.customspd.levels.rooms.connection.MazeConnectionRoom;
 import com.qsr.customspd.levels.rooms.secret.SecretRoom;
 import com.qsr.customspd.levels.rooms.special.ShopRoom;
+import com.qsr.customspd.levels.rooms.quest.MineEntrance;
 import com.qsr.customspd.levels.rooms.standard.EntranceRoom;
 import com.qsr.customspd.levels.rooms.standard.ExitRoom;
 import com.qsr.customspd.levels.rooms.standard.StandardRoom;
@@ -98,7 +99,7 @@ public abstract class RegularBuilder extends Builder {
 		singleConnections.clear();
 		multiConnections.clear();
 		for (Room r : rooms){
-			if (r instanceof EntranceRoom){
+			if (r instanceof EntranceRoom || r instanceof MineEntrance){
 				entrance = r;
 			} else if (r instanceof ExitRoom) {
 				exit = r;
@@ -144,10 +145,11 @@ public abstract class RegularBuilder extends Builder {
 	
 	//places the rooms in roomsToBranch into branches from rooms in branchable.
 	//note that the three arrays should be separate, they may contain the same rooms however
-	protected void createBranches(ArrayList<Room> rooms, ArrayList<Room> branchable,
+	/** false = depois de 100 tentativas não coube tudo: quem chamou recomeça o mapa */
+	protected boolean createBranches(ArrayList<Room> rooms, ArrayList<Room> branchable,
 	                                     ArrayList<Room> roomsToBranch, float[] connChances){
 		
-		int i = 0;
+		int i = 0, failed = 0;
 		float angle;
 		int tries;
 		Room curr;
@@ -155,6 +157,7 @@ public abstract class RegularBuilder extends Builder {
 		
 		float[] connectionChances = connChances.clone();
 		while (i < roomsToBranch.size()){
+			if (failed > 100) return false;
 			
 			Room r = roomsToBranch.get(i);
 			
@@ -197,6 +200,7 @@ public abstract class RegularBuilder extends Builder {
 			}
 			
 			if (connectingRoomsThisBranch.size() != connectingRooms){
+				failed++;
 				continue;
 			}
 			
@@ -214,6 +218,7 @@ public abstract class RegularBuilder extends Builder {
 					rooms.remove(t);
 				}
 				connectingRoomsThisBranch.clear();
+				failed++;
 				continue;
 			}
 			
@@ -232,6 +237,7 @@ public abstract class RegularBuilder extends Builder {
 			
 			i++;
 		}
+		return true;
 	}
 	
 	protected float randomBranchAngle( Room r ){

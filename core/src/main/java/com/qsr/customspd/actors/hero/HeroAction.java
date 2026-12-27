@@ -70,6 +70,13 @@ public class HeroAction {
 		}
 	}
 	
+	/** cavar com a picareta numa mina */
+	public static class Mine extends HeroAction {
+		public Mine( int wall ) {
+			this.dst = wall;
+		}
+	}
+	
 	public static class Alchemy extends HeroAction {
 		public Alchemy( int pot ) {
 			this.dst = pot;

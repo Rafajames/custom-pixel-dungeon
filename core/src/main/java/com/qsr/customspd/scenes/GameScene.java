@@ -314,6 +314,9 @@ public class GameScene extends PixelScene {
 			addCustomWall(visual);
 		}
 
+		Group wallVisuals = Dungeon.level.addWallVisuals();
+		if (wallVisuals != null) add( wallVisuals );
+
 		wallBlocking = new WallBlockingTilemap();
 		add (wallBlocking);
 

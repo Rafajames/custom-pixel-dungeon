@@ -1,5 +1,15 @@
 # Changelog
 
+## Versão 1.4: a mina dos cristais e a sala das três chaves
+
+- O Ferreiro da primeira vila tem uma missão nova: a Mina dos Cristais. Ele empresta a picareta e diz em que andar da floresta fica o alçapão.
+- Na mina, toque na rocha, no ouro ou no cristal para cavar. Quebrar um cristal quebra os que estão em volta.
+- Cuidado com os guardiões de cristal, que caem e se levantam, e com o cristal gigante, que só a picareta quebra.
+- O ouro escuro e o cristal gigante viram crédito com o Ferreiro: picareta, fragmentos, uma peça Rara à sua escolha ou ouro.
+- **Sala de escolha com chaves de cristal:** trazida do Shattered atual: três poções de um lado, três pergaminhos do outro e só três chaves. Você escolhe o que levar.
+- O item mais raro de cada lado fica no fundo, atrás de outra porta.
+- A sala antiga, em que as três chaves abrem tudo, continua no jogo. As duas nunca aparecem no mesmo andar.
+
 ## Versão 1.3: armaduras da coroa e medalhas próprias
 
 - **Armadura da coroa:** Lutador, Besteiro, Espectral, Invocador e Druida agora têm a sua, com desenho e nome próprios. Antes usavam a dos personagens originais.

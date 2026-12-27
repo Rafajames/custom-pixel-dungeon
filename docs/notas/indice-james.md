@@ -69,6 +69,7 @@ Notas: [poderes-talentos.md](poderes-talentos.md), [personagens/](personagens/).
 | `MetaForm` | Druida Metamorfa: lobo, urso e pássaro |
 | `AnimalPowers` | Druida Metamorfa: especial de cada animal |
 | `Grove` | Druida: missão do Bosque Escondido, que abre a faixa 4 |
+| `Mines` | Minas do Ferreiro: missão, alçapão, cavar com a picareta e recompensas. Por enquanto a dos cristais, na 1ª região |
 | `SpiritFocus` | Caçadora: Tiro Espiritual, a regra |
 | `ClassSpecial` | Especial de quem não tinha (Lutador, Besteiro, Espectral, Druida; Invocador, Guerreiro e Ladino sem subclasse): carga, botão e golpe |
 | `SoulLink` | Invocador: Elo de Almas, os aliados recebem o dano |
@@ -103,6 +104,7 @@ Notas: [itens-ferreiro.md](itens-ferreiro.md), [equilibrio.md](equilibrio.md).
 | `Rarity` | Grau do item: Comum, Raro, Épico, Lendário |
 | `Forja` | Regras da forja e "de onde vem o dano" |
 | `WndForja` | Janela da forja |
+| `WndMineRewards` | Janela do Ferreiro que troca o crédito da mina por picareta, fragmentos, peça rara ou ouro |
 | `FragmentTable` | Tabela de quanto cada item rende em fragmentos (aba do diário) |
 | `WndFragments` | Abre a tabela de fragmentos direto na aba do diário |
 | `SalvageBench` | Bancada que desmonta itens |
@@ -249,6 +251,7 @@ Não mudam a partida. Nota: [publicacao-ci.md](publicacao-ci.md). As prévias ro
 | `testes/Jogador` | Escolhas do jogador na simulação |
 | `testes/Vitrine` | Base das cenas e prévia das varinhas. Vitrines `vazio`, `escolha`, `carga`, `carga_fogo` e `extra`; outro nome mostra o vento |
 | `testes/AppraiserShow` | Prévia do Avaliador: aviso da opção oculta, ficha antes e depois da 2ª avaliação, e a ficha pelo uso e pelo pergaminho. Vitrine `avaliador` |
+| `testes/CrystalRoomCheck` | Salas das portas de cristal: desenho em todos os tamanhos e sorteio sem duas no mesmo andar, em todo teste. Vitrine `cristal` monta andares de verdade |
 | `testes/MedalShow` | Armaduras da coroa e medalhas de vitória próprias: conferência em todo teste e vitrine `medalhas` |
 | `testes/WandIdShow` | Quando uma varinha nova se identifica com o uso, antes e depois de ganhar experiência. Vitrine `varinhaid` |
 | `testes/BenchShow` | Bancada, Forja e Avaliador juntos: o que aceitam, quanto rende o desmonte, grau oculto e o Avaliador na vila. Vitrine `bancada` |
@@ -261,6 +264,8 @@ Não mudam a partida. Nota: [publicacao-ci.md](publicacao-ci.md). As prévias ro
 | `testes/FistShow` | Prévia do Lutador. Vitrine `lutador` |
 | `testes/ForjaShow` | Prévia da forja. Vitrine `forja` |
 | `testes/GroveShow` | Prévia do Bosque Escondido. Vitrine `bosque` |
+| `testes/MineCheck` | Teste rápido da mina: 12 mapas, gravar e reabrir, entrega e recompensas |
+| `testes/MineShow` | Prévia da mina dos cristais, da conversa às recompensas. Vitrine `mina` |
 | `testes/MasterShow` | Prévia do Pergaminho dos Três Mestres. Vitrine `mestres` |
 | `testes/HeroShow` | Prévia dos heróis redesenhados. Vitrine `herois` |
 | `testes/KnightShow` | Prévia do Necromante e do Doppelgänger. Vitrine `cavaleiro` |
@@ -283,7 +288,7 @@ Não mudam a partida. Nota: [publicacao-ci.md](publicacao-ci.md). As prévias ro
 
 | Onde | O que é |
 |---|---|
-| `levels/` | Cenários próprios (arquivos `*Level`). Especiais: `BossFloor` (arenas), `PovoadoLevel` (povoados), `Sanctum` (chefe final), `Bosque` (missão da Druida) |
+| `levels/` | Cenários próprios (arquivos `*Level`). Especiais: `BossFloor` (arenas), `PovoadoLevel` (povoados), `Sanctum` (chefe final), `Bosque` (missão da Druida), `MiningLevel` (mina do Ferreiro) |
 | `actors/hero/HeroClass.java`, `HeroSubClass.java`, `Talent.java` | Listas de personagens, subclasses e talentos |
 | `actors/hero/spells/`, `actors/hero/abilities/cleric/`, `items/artifacts/HolyTome.java` | Clérigo do Shattered: não mexer |
 | `items/trinkets/` | Bugigangas do Shattered 4.0 |

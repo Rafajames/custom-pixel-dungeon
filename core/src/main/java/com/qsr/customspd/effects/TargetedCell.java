@@ -21,6 +21,7 @@
 
 package com.qsr.customspd.effects;
 
+import com.qsr.customspd.actors.Actor;
 import com.qsr.customspd.assets.Asset;
 import com.qsr.customspd.assets.GeneralAsset;
 import com.qsr.customspd.tiles.DungeonTilemap;
@@ -30,6 +31,8 @@ import com.watabou.noosa.Image;
 public class TargetedCell extends Image {
 
 	private float alpha;
+	/** instante do jogo até quando a marca fica no chão, mesmo que o jogador pense à vontade; 0 = só o piscar */
+	private float until;
 
 	public TargetedCell( int pos, int color ) {
 		super(new Image(Asset.getAssetFilePath(GeneralAsset.ICON_TARGET)));
@@ -42,8 +45,14 @@ public class TargetedCell extends Image {
 		alpha = 1f;
 	}
 
+	public TargetedCell( int pos, int color, float until ) {
+		this( pos, color );
+		this.until = until;
+	}
+
 	@Override
 	public void update() {
+		if (until >= Actor.now() && alpha <= 0.8f) return;
 		if ((alpha -= Game.elapsed/2f) > 0) {
 			alpha( alpha );
 			scale.set( alpha );

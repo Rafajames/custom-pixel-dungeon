@@ -113,6 +113,14 @@ public class CavesPainter extends RegularPainter {
 			}
 		}
 		
+		paintGold(level, rooms);
+	}
+
+	protected void paintGold(Level level, ArrayList<Room> rooms) {
+		int w = level.width();
+		int l = level.length();
+		int[] map = level.map;
+
 		for (int i=0; i < l - w; i++) {
 			if (map[i] == Terrain.WALL &&
 					DungeonTileSheet.floorTile(map[i + w])

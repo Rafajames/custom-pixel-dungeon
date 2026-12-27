@@ -1126,6 +1126,11 @@ public abstract class Char extends Actor {
 	}
 
 	//travelling may be false when a character is moving instantaneously, such as via teleportation
+	/** criaturas que passam por terreno que barra as outras (os cristais da mina) abrem o caminho aqui */
+	public boolean[] modifyPassable( boolean[] passable ){
+		return passable;
+	}
+
 	public void move( int step, boolean travelling ) {
 
 		if (travelling && Dungeon.level.adjacent( step, pos ) && buff( Vertigo.class ) != null) {

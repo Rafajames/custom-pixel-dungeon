@@ -920,6 +920,9 @@ public class Hero extends Char {
 			} else if (curAction instanceof HeroAction.Alchemy) {
 				actResult = actAlchemy( (HeroAction.Alchemy)curAction );
 				
+			} else if (curAction instanceof HeroAction.Mine) {
+				actResult = actMine( (HeroAction.Mine)curAction );
+				
 			} else {
 				actResult = false;
 			}
@@ -1335,6 +1338,20 @@ public class Hero extends Char {
 
 			return true;
 
+		} else {
+			ready();
+			return false;
+		}
+	}
+	
+	/** cavar a rocha, o ouro ou o cristal com a picareta (james/Mines) */
+	private boolean actMine( HeroAction.Mine action ) {
+		if (Dungeon.level.adjacent( pos, action.dst )) {
+			path = null;
+			if (!com.qsr.customspd.james.Mines.dig( this, action.dst )) ready();
+			return false;
+		} else if (getCloser( action.dst )) {
+			return true;
 		} else {
 			ready();
 			return false;
@@ -1846,6 +1863,10 @@ public class Hero extends Char {
 			} else {
 				curAction = new HeroAction.Attack( ch );
 			}
+
+		} else if (com.qsr.customspd.james.Mines.canDig( this, cell )) {
+
+			curAction = new HeroAction.Mine( cell );
 
 		} else if (heap != null
 				//moving to an item doesn't auto-pickup when enemies are near...

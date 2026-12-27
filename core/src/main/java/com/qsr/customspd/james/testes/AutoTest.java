@@ -668,7 +668,7 @@ public class AutoTest {
 			for (int i = 0; i < Cheats.KEYS.length; i++) Cheats.set(i, i == 0 || i == 1);
 			if (index < 0) {
 				SPDSettings.intro(false);
-				GamesInProgress.selectedClass = Explorador.ON ? Explorador.heroClass() : PotionShow.ON ? HeroClass.ALCHEMIST : SpecialShow.ON ? SpecialShow.heroClass() : ExclusiveShow.ON ? ExclusiveShow.heroClass() : CrownShow.ON ? CrownShow.heroClass() : ArmsShow.ON ? HeroClass.DUELIST : TierPowerShow.ON ? TierPowerShow.heroClass() : StaffShow.ON || HeroShow.ON ? HeroClass.MAGE : SniperShow.ON ? HeroClass.HUNTRESS : SpikeShow.ON || MetaShow.ON || WindShow.ON || GrassShow.ON ? HeroClass.DRUID : CopyShow.ON || CopyGearCheck.ON || KnightShow.ON ? HeroClass.SUMMONER : FistShow.ON || DanoShow.ON || MasterShow.ON ? HeroClass.FIGHTER : DruidShow.ON || GroveShow.ON ? HeroClass.DRUID : HeroClass.ARCHER;
+				GamesInProgress.selectedClass = Explorador.ON ? Explorador.heroClass() : PotionShow.ON ? HeroClass.ALCHEMIST : SpecialShow.ON ? SpecialShow.heroClass() : ExclusiveShow.ON ? ExclusiveShow.heroClass() : CrownShow.ON ? CrownShow.heroClass() : ArmsShow.ON ? HeroClass.DUELIST : TierPowerShow.ON ? TierPowerShow.heroClass() : StaffShow.ON || HeroShow.ON ? HeroClass.MAGE : SniperShow.ON ? HeroClass.HUNTRESS : SpikeShow.ON || MetaShow.ON || WindShow.ON || GrassShow.ON ? HeroClass.DRUID : CopyShow.ON || CopyGearCheck.ON || KnightShow.ON ? HeroClass.SUMMONER : FistShow.ON || DanoShow.ON || MasterShow.ON ? HeroClass.FIGHTER : DruidShow.ON || GroveShow.ON ? HeroClass.DRUID : MineShow.ON ? HeroClass.WARRIOR : HeroClass.ARCHER;
 				GamesInProgress.curSlot = 1;
 				Dungeon.hero = null;
 				Dungeon.daily = Dungeon.dailyReplay = false;
@@ -691,6 +691,10 @@ public class AutoTest {
 			PortalShow.frame(DIR);
 			return;
 		}
+		if (CrystalRoomCheck.busy()) {
+			CrystalRoomCheck.frame(DIR);
+			return;
+		}
 		if (BenchShow.busy()) {
 			BenchShow.frame(DIR);
 			return;
@@ -701,6 +705,10 @@ public class AutoTest {
 		}
 		if (AlchemistShow.busy()) {
 			AlchemistShow.frame(DIR);
+			return;
+		}
+		if (MineShow.busy()) {
+			MineShow.frame(DIR);
 			return;
 		}
 		if (GroveShow.busy()) {
@@ -792,6 +800,7 @@ public class AutoTest {
 				else if (BowShow.ON) BowShow.frame(DIR);
 				else if (DruidShow.ON) DruidShow.frame(DIR);
 				else if (GroveShow.ON) GroveShow.frame(DIR);
+				else if (MineShow.ON) MineShow.frame(DIR);
 				else if (MasterShow.ON) MasterShow.frame(DIR);
 				else if (FistShow.ON) FistShow.frame(DIR);
 				else if (DanoShow.ON) DanoShow.frame(DIR);
@@ -799,6 +808,7 @@ public class AutoTest {
 				else if (WandIdShow.ON) WandIdShow.frame(DIR);
 				else if (BenchShow.ON) BenchShow.frame(DIR);
 				else if (AppraiserShow.ON) AppraiserShow.frame(DIR);
+				else if (CrystalRoomCheck.ON) CrystalRoomCheck.frame(DIR);
 				else if (MedalShow.ON) MedalShow.frame(DIR);
 				else if (ForjaShow.ON) ForjaShow.frame(DIR);
 				else if (PortalShow.ON) PortalShow.frame(DIR);
@@ -950,6 +960,7 @@ public class AutoTest {
 			ankhs();
 			spectre();
 			falls();
+			MineCheck.run();
 			talents();
 			poderes();
 			masterKey();
@@ -967,6 +978,11 @@ public class AutoTest {
 			missoes();
 			varinhas();
 			efeitos();
+			try {
+				CrystalRoomCheck.check();
+			} catch (Throwable e) {
+				log("FALHA salas de cristal: " + e);
+			}
 			elementos();
 			especialCajado();
 			chefes();

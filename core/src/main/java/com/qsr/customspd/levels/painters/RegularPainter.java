@@ -82,7 +82,7 @@ public abstract class RegularPainter extends Painter {
 		//painter can be used without rooms
 		if (rooms != null) {
 			
-			int padding = level.feeling == Level.Feeling.CHASM ? 2 : 1;
+			int padding = padding(level);
 			
 			int leftMost = Integer.MAX_VALUE, topMost = Integer.MAX_VALUE;
 			
@@ -143,6 +143,11 @@ public abstract class RegularPainter extends Painter {
 		decorate( level, rooms );
 		
 		return true;
+	}
+	
+	/** faixa de parede em volta das salas */
+	protected int padding(Level level) {
+		return level.feeling == Level.Feeling.CHASM ? 2 : 1;
 	}
 	
 	protected abstract void decorate(Level level, ArrayList<Room> rooms);

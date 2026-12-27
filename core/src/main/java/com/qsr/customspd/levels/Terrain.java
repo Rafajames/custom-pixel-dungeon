@@ -58,6 +58,10 @@ public class Terrain {
 	public static final int ALCHEMY			= 28;
 
 	public static final int WATER		    = 29;
+
+	//minas do Ferreiro (como no Shattered)
+	public static final int MINE_CRYSTAL    = 35;
+	public static final int ENTRANCE_SP     = 37;
 	
 	public static final int PASSABLE		= 0x01;
 	public static final int LOS_BLOCKING	= 0x02;
@@ -104,6 +108,9 @@ public class Terrain {
 		flags[STATUE_SP]	= flags[STATUE];
 		flags[BOOKSHELF]	= flags[BARRICADE];
 		flags[ALCHEMY]		= SOLID;
+
+		flags[MINE_CRYSTAL]	= SOLID;
+		flags[ENTRANCE_SP]	= flags[ENTRANCE];
 
 	}
 

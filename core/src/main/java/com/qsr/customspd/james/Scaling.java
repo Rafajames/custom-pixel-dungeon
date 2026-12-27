@@ -84,6 +84,7 @@ public class Scaling {
 
 	/** andares além da profundidade do andar atual */
 	public static int extra() {
+		if (Mines.here()) return 0; //a mina usa a força original dela, igual para quem chega cedo ou tarde
 		int n = floor() - 1; //a cidade é o 1
 		return n <= 0 ? 0 : Math.max(0, n - Dungeon.depth);
 	}
@@ -96,6 +97,7 @@ public class Scaling {
 
 	/** ajuste fino do andar atual: o que = 1 vida, 2 dano */
 	private static float ease(int what) {
+		if (Mines.here()) return 1f;
 		float e = table(what);
 		if (e <= 1f) return e;
 		String name = Dungeon.levelName;
