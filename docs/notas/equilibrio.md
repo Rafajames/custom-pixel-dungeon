@@ -434,3 +434,20 @@
 - No 27 ele também aparece como parado, mas quase sempre depois de vencer o chefe (a saída certa ali é o portal da vila).
 - Heróis novos do 28 e do 53 (88 de cada): `/mnt/project-files/jogador/herois_novos/`. A pasta `herois` antiga não vale mais.
 - Uma estátua animada do 2º andar tirou 85% da vida da Caçadora num golpe; do 11 ao 52 o pior golpe foi 60% (só nas seis classes desta conversa).
+
+## 11 ao 52 mais difícil, sem aumentar os mini chefes (26/12, sem publicar)
+- Pedido: o jogo não pode ficar fácil. Metas sugeridas: perto de 1 morte por andar do 11 ao 27 e de 2 do 28 ao 52. O 2 ao 10 ficou como estava.
+- **Tabela nova** (`Scaling.EASE`, vida e dano): 13 com 1,4 e 2,2; 26 com 1,65 e 3,0; 30 com 1,25 e 1,85; 51 com 1,35 e 2,2; 53 com 1,17 e 1,55 (como já era, para o trecho seguinte não mudar).
+- **Mini chefes**: em todo o jogo só vale metade do que a tabela aumenta nos andares de chefe e mini chefe; do 28 ao 52 agora vale um quarto. O Lich (37) fica com 90% da força normal.
+- **Abelha**: o golpe dela sai da própria vida, que já cresce, e contava o aumento duas vezes (94% da vida num golpe). Agora não recebe o aumento de dano, como a estátua.
+- **Conferido em sementes novas** (75 a 78, onze classes, 44 partidas em cada trecho, nenhuma travou), mortes por andar, erro entre parênteses:
+
+| Andares | Antes | Agora | Puxados | Chefes e mini chefes | Outros |
+| --- | --- | --- | --- | --- | --- |
+| 11 a 27 (desde o 1º andar) | 0,6 (0,1) | 0,8 (0,1) | 1,5 | 0,3 | 0,8 |
+| 28 a 52 (herói guardado) | 1,4 (0,1) | 2,0 (0,2) | 3,1 | 1,9 | 1,7 |
+
+- Pior golpe direto: 71% da vida do 11 ao 27 e 78% do 28 ao 52, quase sempre piranha ou Mímico Dourado. Nenhum tira a vida inteira.
+- Uma opção mais forte (51 com 1,45 e 2,5) dava 2,3 e golpes de até 95%: descartada. Do 11 ao 27, subir só o dano (3,3) dava o mesmo 0,8, com golpes de 83%; por isso a vida subiu mais que o dano.
+- **Quem sofre mais** do 28 ao 52: Caçadora 5,3, Druida 4,1, Besteiro 3,1, Clérigo 2,5. Quem sofre menos: Invocador 0,5, Espectral 0,7, Guerreiro 0,9. São só 4 partidas de cada.
+- O robô não gasta o ouro nem compra itens de reviver: quem compra joga mais fácil do que isto.
