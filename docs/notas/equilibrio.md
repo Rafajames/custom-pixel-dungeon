@@ -417,7 +417,7 @@
   Se a dificuldade antes do 28 mudar muito, é preciso guardar heróis novos.
 - Sorte entre mapas é grande: a Caçadora deu 1,1 numa rodada e 2,7 na outra. Não comparar personagens com menos de 8 partidas de cada.
 
-## Andares 53 a 105 com o herói guardado (26/12, junção 0f5f172, só medição, nada mudado)
+## Andares 53 a 105 com o herói guardado (26/12, junção 0f5f172, robô com defeito: vale a medição seguinte)
 - Guerreiro, Mago, Ladino, Duelista e Clérigo, 40 partidas (sementes 51 a 58, 4 heróis guardados de cada, 2 mapas por herói). Nenhuma travou. Os
   outros personagens estão na nota da branch 4u8iwn. Mortes por andar, erro entre parênteses:
 
@@ -432,3 +432,20 @@
 - **A partida curta não serve**: começando no 53 com o herói montado (sementes 51 a 54, os mesmos cinco), deu 7,0 e 3,8 contra 2,0 e 1,7. O 53 ao 78
   tinha sido acertado com partidas desde o 28, em que o herói já juntava coisas por 25 andares: exagera menos, perto de um terço nos andares sem chefe (3,1 contra 2,3).
 - Limite: em 11% dos andares o robô ficou parado ou não achou o caminho e pulou para o próximo, o que esconde algumas mortes.
+
+## Andares 53 a 105 com o robô consertado (26/12, junção 8d37440 com o robô d1f1a88, só medição) — esta vale
+- As onze classes, 88 partidas com heróis guardados (`herois_novos`): seis aqui (sementes 71 a 78) e cinco na conversa do 28 ao 52 (61 a 68). Nenhuma
+  travou. **53 ao 78 com 3,0 mortes por andar** (erro 0,2; meta sugerida 3; puxados 4,6) e **79 ao 105 com 2,7** (erro 0,3; meta sugerida 4; puxados 4,0).
+- As seis daqui, por tipo de andar:
+
+| Trecho | Total | Puxados | Mini chefes | Chefe | Comuns |
+| --- | --- | --- | --- | --- | --- |
+| 53 ao 78 | 2,8 (0,2) | 4,5 | 2,6 | 1,9 | 2,4 |
+| 79 ao 105 | 2,7 (0,3) | 4,0 | 1,9 | 4,1 | 2,5 |
+
+- Por personagem (53 ao 78, 79 ao 105): Ladino 3,4 e 2,7; Clérigo 3,4 e 3,2; Caçadora 3,2 e 3,5; Mago 3,0 e 3,2; Duelista 2,6 e 1,8; Guerreiro 1,6 e 1,9;
+  Druida 5,5 e 5,1; Besteiro 5,0 e 5,7; Lutador 2,0 e 1,1; Espectral 1,9 e 1,2; Invocador 1,3 e 0,6.
+- **O 53 ao 78 não precisa endurecer mais.** Nenhum golpe direto tirou a vida inteira (pior: 93%, Gnoll Bruto no 66, contra a Caçadora; 1 em 100 tira 36%).
+  Mais dano ali passa do limite; se um dia precisar, subir a vida.
+- Os mais leves do segundo trecho são o 80 e o 82 ao 84 (perto de 1,5); os mais duros, o 87, o 103 e o Rei dos Anões no 105 (4 a 4,5).
+- Limite: em 11% dos andares o robô ainda fica parado, ou não acha o caminho, e pula para o próximo.
