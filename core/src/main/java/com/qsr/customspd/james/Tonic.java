@@ -25,6 +25,7 @@ import com.qsr.customspd.actors.buffs.Vulnerable;
 import com.qsr.customspd.actors.buffs.Weakness;
 import com.qsr.customspd.actors.hero.Hero;
 import com.qsr.customspd.actors.hero.HeroSubClass;
+import com.qsr.customspd.actors.hero.Talent;
 import com.qsr.customspd.assets.Asset;
 import com.qsr.customspd.assets.GeneralAsset;
 import com.qsr.customspd.effects.Speck;
@@ -33,6 +34,13 @@ import com.qsr.customspd.items.weapon.missiles.MissileWeapon;
 import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.scenes.GameScene;
 import com.qsr.customspd.ui.BuffIndicator;
+import com.qsr.customspd.items.wands.Wand;
+import com.qsr.customspd.items.wands.WandOfCorrosion;
+import com.qsr.customspd.items.wands.WandOfFireblast;
+import com.qsr.customspd.items.wands.WandOfFrost;
+import com.qsr.customspd.items.wands.WandOfLightning;
+import com.qsr.customspd.items.wands.WandOfLivingEarth;
+import com.watabou.utils.Reflection;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.Random;
 
@@ -44,9 +52,8 @@ import kotlin.Pair;
  */
 public class Tonic extends Buff implements SceneFx.Drawn {
 
-	public static final int TURNS = 20;
-	/** Experiência: os frascos ficam mais fortes por bem mais tempo */
-	public static final int LONG = 100;
+	/** James (27/12): "um período curto, não pode ser longo, tipo 15 turnos" */
+	public static final int TURNS = 15;
 
 	public static final String[] TITLES = {Tr.n("Giant's Strength"), Tr.n("Endless Vigor"), Tr.n("Blood of Fire"), Tr.n("Skin of Ice"),
 			Tr.n("Venom Veins"), Tr.n("Skin of Stone"), Tr.n("Lightning Hands"), Tr.n("Shadow Strike"), Tr.n("Feather Body"),
@@ -77,7 +84,13 @@ public class Tonic extends Buff implements SceneFx.Drawn {
 		announced = true;
 	}
 
+	/** as poções de elemento só o fazem girar com o talento Manifestar Elemento (James, 27/12) */
+	public static boolean ready(Hero hero, int kind) {
+		return wandOf(kind) == null || hero.pointsInTalent(Talent.AL_MANIFEST) > 0;
+	}
+
 	public static void start(Hero hero, int kind) {
+		if (!ready(hero, kind)) return;
 		Tonic t = hero.buff(Tonic.class);
 		if (t != null) t.detach();
 		t = new Tonic();
@@ -140,6 +153,29 @@ public class Tonic extends Buff implements SceneFx.Drawn {
 	/** só os frascos */
 	static float flask(Hero hero) {
 		return current(hero) == Alchemist.EXPERIENCE ? 1.5f : 1f;
+	}
+
+	/** James (27/12): a varinha do mesmo elemento da poção que gira nele bate mais forte */
+	private static float wandBonus(Hero hero) {
+		return hero.pointsInTalent(Talent.AL_MANIFEST) > 1 ? 1.5f : 1.25f;
+	}
+
+	/** a varinha que combina com a poção, ou null */
+	public static Class<? extends Wand> wandOf(int kind) {
+		switch (kind) {
+			case Alchemist.FIRE: return WandOfFireblast.class;
+			case Alchemist.FROST: return WandOfFrost.class;
+			case Alchemist.TOXIC: return WandOfCorrosion.class;
+			case Alchemist.PARALYTIC: return WandOfLivingEarth.class;
+			case Alchemist.HASTE: return WandOfLightning.class;
+			case Alchemist.LEVITATION: return WindWand.class;
+			default: return null;
+		}
+	}
+
+	public static int wand(Hero hero, Wand wand, int dmg) {
+		if (dmg <= 0 || wand.getClass() != wandOf(current(hero))) return dmg;
+		return Math.max(dmg + 1, Math.round(dmg * wandBonus(hero)));
 	}
 
 	public static int taken(Hero hero, int dmg) {
@@ -235,10 +271,10 @@ public class Tonic extends Buff implements SceneFx.Drawn {
 		}
 	}
 
-	/** Mestre dos Elixires: metade a mais */
+	/** Mestre dos Elixires: metade a mais, menos no elemento, que nunca passa de 15 turnos */
 	public static int turns(Hero hero, int kind) {
-		int t = kind == Alchemist.EXPERIENCE ? LONG : TURNS;
-		return hero != null && hero.subClass == HeroSubClass.ELIXIRIST ? t * 3 / 2 : t;
+		if (wandOf(kind) != null) return hero.pointsInTalent(Talent.AL_MANIFEST) > 1 || hero.subClass == HeroSubClass.ELIXIRIST ? TURNS : 10;
+		return hero.subClass == HeroSubClass.ELIXIRIST ? TURNS * 3 / 2 : TURNS;
 	}
 
 	@Override
@@ -256,7 +292,9 @@ public class Tonic extends Buff implements SceneFx.Drawn {
 	}
 
 	public static String about(int kind) {
-		return Tr.t(ABOUT[kind]);
+		String text = Tr.t(ABOUT[kind]);
+		Class<? extends Wand> wand = wandOf(kind);
+		return wand == null ? text : text + " " + Tr.t("The %1$s deals %2$d%% more damage.", Reflection.newInstance(wand).name(), Math.round((wandBonus(Dungeon.hero) - 1) * 100));
 	}
 
 	@Override

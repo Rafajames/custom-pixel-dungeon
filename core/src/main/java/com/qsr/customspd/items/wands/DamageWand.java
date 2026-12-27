@@ -58,6 +58,7 @@ public abstract class DamageWand extends Wand{
 	public int damageRoll(int lvl){
 		int dmg = com.qsr.customspd.james.Rarity.apply(this, Random.NormalIntRange(low(lvl), max(lvl)));
 		dmg = com.qsr.customspd.james.ClassEdge.wand(Dungeon.hero, dmg);
+		dmg = com.qsr.customspd.james.Tonic.wand(Dungeon.hero, this, dmg);
 		WandEmpower emp = Dungeon.hero.buff(WandEmpower.class);
 		if (emp != null){
 			dmg += emp.dmgBoost;

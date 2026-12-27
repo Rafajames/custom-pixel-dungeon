@@ -69,7 +69,7 @@ public class Alembic extends Item {
 
 	@Override
 	public String desc() {
-		String d = Tr.t("A small copper still that brews potions anywhere. Each slain enemy fills it with essence, and essence becomes a flask of a potion you already know. Two equal seeds also become the potion of that seed.\n\nDrink a flask to empower yourself, or throw it to attack. The acid flask is your regular attack and never runs out. Upgrading the alembic makes every flask stronger.");
+		String d = Tr.t("A small copper still that brews potions anywhere. Each slain enemy fills it with essence, and essence becomes a flask of a potion you already know. Two equal seeds also become the potion of that seed.\n\nDrink a flask to empower yourself, or throw fire, frost, toxic, paralytic and levitation flasks to attack. The acid flask is your regular attack and never runs out. Upgrading the alembic makes every flask stronger.");
 		if (Dungeon.hero != null) d += "\n\n" + Tr.t("Acid flask: _%1$d to %2$d_ damage.", acidMin(Dungeon.hero), acidMax(Dungeon.hero));
 		return d + "\n" + Tr.t("Essence: _%1$d/%2$d_. Flasks: _%3$d/%4$d_.", essence, MAX, count(), CAPACITY);
 	}
@@ -189,6 +189,10 @@ public class Alembic extends Item {
 	}
 
 	public void drink(Hero hero, int kind) {
+		if (Alchemist.pointless(hero, kind)) {
+			GLog.w(Tr.t("Needs the talent Manifest Element."));
+			return;
+		}
 		if (!hero.ready || !take(kind)) return;
 		hero.busy();
 		hero.spend(1f);
@@ -198,7 +202,7 @@ public class Alembic extends Item {
 	}
 
 	public void aim(final Hero hero, final int kind) {
-		if (flasks[kind] <= 0) return;
+		if (flasks[kind] <= 0 || !Alchemist.throwable(kind)) return;
 		GameScene.selectCell(new CellSelector.Listener() {
 			@Override
 			public void onSelect(Integer target) {

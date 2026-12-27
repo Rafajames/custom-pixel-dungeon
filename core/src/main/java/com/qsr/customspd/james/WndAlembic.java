@@ -24,7 +24,7 @@ import java.util.ArrayList;
 
 /**
  * Menu do alambique, no molde do menu do estilingue: em cima os frascos prontos (e o ácido, que não acaba), no meio o
- * que dá para preparar com essência, embaixo os pares de sementes. Tocar num frasco pergunta: beber ou jogar.
+ * que dá para preparar com essência, embaixo os pares de sementes. Tocar num frasco abre o que ele faz.
  */
 public class WndAlembic extends Window {
 
@@ -44,7 +44,7 @@ public class WndAlembic extends Window {
 		add(title);
 		top = title.bottom() + 3;
 
-		label(Tr.t("Flasks: _%1$d/%2$d_. Tap to drink or throw.", alembic.count(), Alembic.CAPACITY));
+		label(Tr.t("Flasks: _%1$d/%2$d_. Tap to use.", alembic.count(), Alembic.CAPACITY));
 		ArrayList<Slot> row = new ArrayList<>();
 		row.add(new Slot(alembic.new Acid(), "") {
 			@Override
@@ -100,12 +100,14 @@ public class WndAlembic extends Window {
 		if (SPDSettings.interfaceSize() != 2) offset(0, (int) (GameScene.uiCamera.height / 2 - 30 - height / 2));
 	}
 
-	/** beber ou jogar o frasco pronto, com o que cada escolha faz */
-	private void choose(final int kind) {
+	/** diz o que o frasco faz; só as poções de ataque têm a opção de jogar */
+	public void choose(final int kind) {
 		Potion p = Alchemist.potion(kind);
-		GameScene.show(new WndOptions(new ItemSprite(p), Messages.titleCase(p.name()),
-				"_" + Tr.t("Drink: ") + "_" + Tonic.about(kind) + "\n\n_" + Tr.t("Throw: ") + "_" + aboutThrow(kind),
-				Tr.t("Drink"), Tr.t("Throw")) {
+		boolean both = Alchemist.throwable(kind);
+		String text = "_" + Tr.t("Drink: ") + "_" + (Tonic.ready(hero, kind) ? Tonic.about(kind) : Tr.t("Needs the talent Manifest Element."));
+		if (both) text += "\n\n_" + Tr.t("Throw: ") + "_" + aboutThrow(kind);
+		String[] options = both ? new String[]{Tr.t("Drink"), Tr.t("Throw")} : new String[]{Tr.t("Drink")};
+		GameScene.show(new WndOptions(new ItemSprite(p), Messages.titleCase(p.name()), text, options) {
 			@Override
 			protected void onSelect(int index) {
 				if (index == 0) alembic.drink(hero, kind);
@@ -114,22 +116,14 @@ public class WndAlembic extends Window {
 		});
 	}
 
-	private static final String[] THROW = {
-			Tr.n("A shockwave hurts the group and throws it back."),
-			Tr.n("Heals allies and burns the undead."),
-			Tr.n("An explosion that leaves the ground in flames."),
-			Tr.n("Freezes the whole group."),
-			Tr.n("A bigger, stronger toxic cloud."),
-			Tr.n("Paralyzes everyone in the cloud."),
-			Tr.n("Enemies become slow."),
-			Tr.n("Smoke that blinds enemies."),
-			Tr.n("Lifts and drops enemies: it hurts and leaves them dizzy."),
-			Tr.n("Marks enemies, who then take more damage."),
-			Tr.n("Strips shields and boosts from enemies, and weakens them."),
-			Tr.n("A flash that hurts; whoever dies in it is worth twice the experience.")};
-
-	public static String aboutThrow(int kind) {
-		return Tr.t(THROW[kind]);
+	private static String aboutThrow(int kind) {
+		switch (kind) {
+			case Alchemist.FIRE: return Tr.t("An explosion that leaves the ground in flames.");
+			case Alchemist.FROST: return Tr.t("Freezes the whole group.");
+			case Alchemist.TOXIC: return Tr.t("A bigger, stronger toxic cloud.");
+			case Alchemist.PARALYTIC: return Tr.t("Paralyzes everyone in the cloud.");
+			default: return Tr.t("Lifts and drops enemies: it hurts and leaves them dizzy.");
+		}
 	}
 
 	private void label(String text) {

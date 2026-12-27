@@ -47,6 +47,7 @@ import com.qsr.customspd.items.potions.exotic.PotionOfStormClouds;
 import com.qsr.customspd.journal.Catalog;
 import com.qsr.customspd.levels.Terrain;
 import com.qsr.customspd.messages.Messages;
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.plants.Blindweed;
 import com.qsr.customspd.plants.Mageroyal;
 import com.qsr.customspd.plants.Earthroot;
@@ -197,7 +198,7 @@ public class Potion extends Item {
 
 	@Override
 	public String defaultAction() {
-		if (forAlchemist()) return isKnown() ? AC_CHOOSE : AC_DRINK;
+		if (forAlchemist()) return isKnown() && alchemistThrows() ? AC_CHOOSE : AC_DRINK;
 		if (isKnown() && mustThrowPots.contains(this.getClass())) {
 			return AC_THROW;
 		} else if (isKnown() &&canThrowPots.contains(this.getClass())){
@@ -223,6 +224,11 @@ public class Potion extends Item {
 			
 			GameScene.show(new WndUseItem(null, this) );
 			
+		} else if (action.equals( AC_DRINK ) && isKnown() && forAlchemist()
+				&& com.qsr.customspd.james.Alchemist.pointless(hero, com.qsr.customspd.james.Alchemist.kindOf(this))) {
+
+			GLog.w(Tr.t("Needs the talent Manifest Element."));
+
 		} else if (action.equals( AC_DRINK )) {
 			
 			if (isKnown() && mustThrowPots.contains(getClass()) && !forAlchemist()) {
@@ -254,7 +260,7 @@ public class Potion extends Item {
 	@Override
 	public void doThrow( final Hero hero ) {
 
-		if (isKnown() && !forAlchemist()
+		if (isKnown() && !alchemistThrows()
 				&& !mustThrowPots.contains(this.getClass())
 				&& !canThrowPots.contains(this.getClass())) {
 		
@@ -299,7 +305,7 @@ public class Potion extends Item {
 		} else  {
 
 			Dungeon.level.pressCell( cell );
-			if (forAlchemist()) com.qsr.customspd.james.Alchemist.burst( Dungeon.hero, com.qsr.customspd.james.Alchemist.kindOf(this), cell );
+			if (alchemistThrows()) com.qsr.customspd.james.Alchemist.burst( Dungeon.hero, com.qsr.customspd.james.Alchemist.kindOf(this), cell );
 			else shatter( cell );
 			
 		}
@@ -381,9 +387,14 @@ public class Potion extends Item {
 		return handler.known().size() == Generator.Category.POTION.classes.length;
 	}
 	
-	/** nas mãos do Alquimista a poção comum fortalece quem bebe e vira ataque ao ser jogada */
+	/** nas mãos do Alquimista a poção comum fortalece quem bebe */
 	private boolean forAlchemist() {
 		return com.qsr.customspd.james.Alchemist.is(Dungeon.hero) && com.qsr.customspd.james.Alchemist.kindOf(this) >= 0;
+	}
+
+	/** as que ele usa só nele se quebram como no jogo normal */
+	private boolean alchemistThrows() {
+		return forAlchemist() && com.qsr.customspd.james.Alchemist.throwable(com.qsr.customspd.james.Alchemist.kindOf(this));
 	}
 
 	/** só o respingo, sem o efeito */

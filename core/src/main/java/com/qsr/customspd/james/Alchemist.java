@@ -5,28 +5,15 @@ import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Actor;
 import com.qsr.customspd.actors.Char;
 import com.qsr.customspd.actors.blobs.Blob;
-import com.qsr.customspd.actors.blobs.SmokeScreen;
 import com.qsr.customspd.actors.blobs.ToxicGas;
-import com.qsr.customspd.actors.buffs.Adrenaline;
-import com.qsr.customspd.actors.buffs.Barrier;
-import com.qsr.customspd.actors.buffs.Bless;
-import com.qsr.customspd.actors.buffs.Blindness;
 import com.qsr.customspd.actors.buffs.Buff;
-import com.qsr.customspd.actors.buffs.Haste;
-import com.qsr.customspd.actors.buffs.ShieldBuff;
-import com.qsr.customspd.actors.buffs.Slow;
 import com.qsr.customspd.actors.buffs.Vertigo;
-import com.qsr.customspd.actors.buffs.Vulnerable;
-import com.qsr.customspd.actors.buffs.Weakness;
 import com.qsr.customspd.actors.hero.Hero;
 import com.qsr.customspd.actors.hero.HeroClass;
 import com.qsr.customspd.actors.hero.HeroSubClass;
 import com.qsr.customspd.actors.mobs.Mob;
 import com.qsr.customspd.effects.CellEmitter;
-import com.qsr.customspd.effects.Flare;
-import com.qsr.customspd.effects.Speck;
 import com.qsr.customspd.effects.particles.BlastParticle;
-import com.qsr.customspd.effects.particles.SparkParticle;
 import com.qsr.customspd.effects.particles.WindParticle;
 import com.qsr.customspd.items.Item;
 import com.qsr.customspd.items.armor.ClothArmor;
@@ -51,8 +38,6 @@ import com.qsr.customspd.plants.Firebloom;
 import com.qsr.customspd.plants.Sungrass;
 import com.qsr.customspd.scenes.GameScene;
 import com.watabou.noosa.audio.Sample;
-import com.watabou.utils.PathFinder;
-import com.watabou.utils.Random;
 import com.watabou.utils.Reflection;
 
 import java.util.ArrayList;
@@ -146,6 +131,11 @@ public final class Alchemist {
 		return true;
 	}
 
+	/** beber esta poção não faria nada: falta o talento do elemento */
+	public static boolean pointless(Hero hero, int kind) {
+		return (kind == FIRE || kind == FROST || kind == TOXIC || kind == PARALYTIC) && !Tonic.ready(hero, kind);
+	}
+
 	/** o frasco preparado: o efeito da poção sem o ganho para sempre da Força */
 	static void drinkFlask(Hero hero, int kind) {
 		if (kind == STRENGTH) Tonic.start(hero, kind);
@@ -160,7 +150,12 @@ public final class Alchemist {
 		return dmg;
 	}
 
-	/** o frasco que quebra: cada poção vira um ataque em volta de onde caiu */
+	/** James (27/12): só estas servem para jogar; as outras ele usa só nele. Levitação já deixava tonto ao quebrar. */
+	public static boolean throwable(int kind) {
+		return kind == FIRE || kind == FROST || kind == TOXIC || kind == PARALYTIC || kind == LEVITATION;
+	}
+
+	/** o frasco que quebra: vira um ataque em volta de onde caiu */
 	public static void burst(Hero hero, int kind, int cell) {
 		Potion potion = potion(kind);
 		potion.identify();
@@ -170,94 +165,25 @@ public final class Alchemist {
 		for (Char ch : Actor.chars().toArray(new Char[0]))
 			if (Dungeon.level.distance(cell, ch.pos) <= radius && (ch.pos == cell || !Dungeon.level.solid[ch.pos])) near.add(ch);
 
-		//as que já tinham efeito ao quebrar mantêm o delas; as outras só quebram
-		switch (kind) {
-			case FIRE: case FROST: case PARALYTIC: case PURITY: potion.shatter(cell); break;
-			case TOXIC: potion.shatter(cell); GameScene.add(Blob.seed(cell, 500, ToxicGas.class)); break;
-			default:
-				Sample.INSTANCE.play(Assets.Sounds.SHATTER);
-				potion.splashAt(cell);
-		}
-		if (kind == STRENGTH) {
-			WandOfBlastWave.BlastWave.blast(cell);
-			Sample.INSTANCE.play(Assets.Sounds.BLAST);
-		} else if (kind == FIRE) {
+		if (kind == LEVITATION) {
+			Sample.INSTANCE.play(Assets.Sounds.SHATTER);
+			potion.splashAt(cell);
+		} else potion.shatter(cell);
+		if (kind == TOXIC) GameScene.add(Blob.seed(cell, 500, ToxicGas.class));
+		if (kind == FIRE) {
 			CellEmitter.get(cell).burst(BlastParticle.FACTORY, 20);
 			Sample.INSTANCE.play(Assets.Sounds.BLAST);
-		} else if (kind == INVISIBILITY) {
-			GameScene.add(Blob.seed(cell, 60, SmokeScreen.class));
-		} else if (kind == EXPERIENCE) {
-			GameScene.flash(0x60FFFF66);
 		}
+		if (kind != FIRE && kind != LEVITATION) return;
 
 		for (Char ch : near) {
-			if (!ch.isAlive()) continue;
-			if (ch.alignment == Char.Alignment.ALLY) {
-				if (kind == HEALING && ch != hero) {
-					ch.HP = Math.min(ch.HT, ch.HP + ch.HT / 2);
-					if (ch.sprite != null) ch.sprite.emitter().burst(Speck.factory(Speck.HEALING), 6);
-				}
-				continue;
-			}
-			if (ch.alignment != Char.Alignment.ENEMY) continue;
-			switch (kind) {
-				case STRENGTH:
-					hurt(hero, ch, BURST);
-					if (ch.isAlive()) push(hero, ch, cell);
-					break;
-				case HEALING:
-					if (Char.hasProp(ch, Char.Property.UNDEAD)) {
-						if (ch.sprite != null) ch.sprite.emitter().burst(Speck.factory(Speck.HEALING), 6);
-						hurt(hero, ch, 2 * BURST);
-					}
-					break;
-				case FIRE: hurt(hero, ch, BURST); break;
-				case HASTE:
-					CellEmitter.center(ch.pos).burst(SparkParticle.FACTORY, 12);
-					Buff.prolong(ch, Slow.class, 10f);
-					break;
-				case INVISIBILITY: Buff.prolong(ch, Blindness.class, 10f); break;
-				case LEVITATION:
-					CellEmitter.get(ch.pos).burst(WindParticle.FACTORY, 8);
-					hurt(hero, ch, BURST);
-					if (ch.isAlive()) Buff.prolong(ch, Vertigo.class, 6f);
-					break;
-				case MIND:
-					CellEmitter.get(ch.pos).start(Speck.factory(Speck.LIGHT), 0.1f, 6);
-					Buff.prolong(ch, Vulnerable.class, 20f);
-					break;
-				case PURITY:
-					CellEmitter.get(ch.pos).start(Speck.factory(Speck.BUBBLE), 0.08f, 8);
-					for (ShieldBuff s : ch.buffs(ShieldBuff.class)) s.detach();
-					Buff.detach(ch, Barrier.class);
-					Buff.detach(ch, Haste.class);
-					Buff.detach(ch, Adrenaline.class);
-					Buff.detach(ch, Bless.class);
-					Buff.prolong(ch, Weakness.class, 10f);
-					break;
-				case EXPERIENCE:
-					if (ch.sprite != null) new Flare(6, 24).color(0xFFFF00, true).show(ch.sprite, 1f);
-					hurt(hero, ch, 2 * BURST);
-					//quem morre no clarão vale o dobro de experiência
-					if (!ch.isAlive() && ch instanceof Mob && hero.lvl <= ((Mob) ch).maxLvl)
-						hero.earnExp(((Mob) ch).EXP, Alchemist.class);
-					break;
-				default:
-			}
+			if (!ch.isAlive() || ch.alignment != Char.Alignment.ENEMY) continue;
+			if (kind == LEVITATION) CellEmitter.get(ch.pos).burst(WindParticle.FACTORY, 8);
+			hurt(hero, ch, BURST);
+			if (kind == LEVITATION && ch.isAlive()) Buff.prolong(ch, Vertigo.class, 6f);
 		}
 		//o golpe da sombra é um só: vale para o frasco inteiro
-		if (kind == STRENGTH || kind == FIRE || kind == LEVITATION || kind == EXPERIENCE) Tonic.spendShadow(hero);
-	}
-
-	/** para longe do centro; quem está no próprio centro vai para longe do herói */
-	private static void push(Hero hero, Char ch, int from) {
-		if (ch.pos == from) from = hero.pos;
-		if (ch.pos == from) return;
-		int w = Dungeon.level.width();
-		int dx = Integer.signum(ch.pos % w - from % w), dy = Integer.signum(ch.pos / w - from / w);
-		int to = ch.pos + dx + dy * w;
-		if (!Dungeon.level.insideMap(to)) return;
-		WandOfBlastWave.throwChar(ch, new Ballistica(ch.pos, to, Ballistica.MAGIC_BOLT), 3, false, true, hero);
+		Tonic.spendShadow(hero);
 	}
 
 	/** golpe do herói fortalecido pela Força empurra uma casa */
