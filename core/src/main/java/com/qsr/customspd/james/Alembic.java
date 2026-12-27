@@ -219,11 +219,11 @@ public class Alembic extends Item {
 
 	/** cresce com o nível do herói e com as melhorias do alambique, no passo do estilingue da Druida */
 	public int acidMin(Hero hero) {
-		return Math.round((4 + hero.lvl / 3 + 2 * level()) * Tonic.flask(hero));
+		return 4 + hero.lvl / 3 + 2 * level();
 	}
 
 	public int acidMax(Hero hero) {
-		return Math.round((10 + 2 * hero.lvl / 3 + 4 * level()) * Tonic.flask(hero));
+		return 10 + 2 * hero.lvl / 3 + 4 * level();
 	}
 
 	public int acidRoll(Hero hero) {

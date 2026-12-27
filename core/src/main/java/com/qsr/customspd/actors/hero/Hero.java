@@ -1917,6 +1917,7 @@ public class Hero extends Char {
 	public void earnExp( int exp, Class source ) {
 		if (com.qsr.customspd.james.Cheats.tripleXp() && source != AscensionChallenge.class) exp *= 3;
 		exp = Math.round(exp * com.qsr.customspd.james.Ending.wisdom(this));
+		if (source != AscensionChallenge.class) exp = com.qsr.customspd.james.Tonic.exp(this, exp); //Alquimista: Experiência
 
 		//xp granted by ascension challenge is only for on-exp gain effects
 		if (source != AscensionChallenge.class) {

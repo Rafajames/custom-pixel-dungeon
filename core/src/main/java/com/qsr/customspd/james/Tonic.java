@@ -60,18 +60,18 @@ public class Tonic extends Buff implements SceneFx.Drawn {
 			Tr.n("Hawk's Eye"), Tr.n("Pure Body"), Tr.n("Bright Mind")};
 
 	private static final String[] ABOUT = {
-			Tr.n("Blows and flasks deal twice the damage, and blows push the enemy back."),
+			Tr.n("Blows and flasks deal 30% more damage, and blows push the enemy back."),
 			Tr.n("Recovers 2% of maximum health each turn."),
 			Tr.n("Does not burn, and every hit sets the enemy on fire."),
 			Tr.n("Takes 40% less damage, does not freeze, and chills whoever strikes him up close."),
 			Tr.n("Immune to poison and toxic gas, and leaves a trail of toxic gas."),
 			Tr.n("Takes half the damage, and is immune to paralysis."),
 			Tr.n("Runs, and attacks twice as fast."),
-			Tr.n("The first hit deals triple damage."),
+			Tr.n("The first hit deals twice the damage."),
 			Tr.n("Floats, and dodges twice as much."),
 			Tr.n("Sees enemies through walls and never misses."),
 			Tr.n("Nothing bad sticks to him: poison, fire, gas, blindness, weakness."),
-			Tr.n("Flasks deal 50% more damage.")};
+			Tr.n("Gains 50% more experience.")};
 
 	public int kind = -1;
 	public int left = 0;
@@ -144,20 +144,21 @@ public class Tonic extends Buff implements SceneFx.Drawn {
 	/** golpes e frascos do herói */
 	public static int damage(Hero hero, int dmg) {
 		switch (current(hero)) {
-			case Alchemist.STRENGTH: return dmg * 2;
-			case Alchemist.INVISIBILITY: return dmg * 3;
+			case Alchemist.STRENGTH: return Math.round(dmg * 1.3f);
+			case Alchemist.INVISIBILITY: return dmg * 2;
 			default: return dmg;
 		}
 	}
 
-	/** só os frascos */
-	static float flask(Hero hero) {
-		return current(hero) == Alchemist.EXPERIENCE ? 1.5f : 1f;
+	/** Experiência (James, 27/12): além do nível, metade a mais de experiência por uns turnos */
+	public static int exp(Hero hero, int exp) {
+		return current(hero) == Alchemist.EXPERIENCE ? Math.round(exp * 1.5f) : exp;
 	}
 
 	/** James (27/12): a varinha do mesmo elemento da poção que gira nele bate mais forte */
+	/** James (27/12): 50% "é muito roubado"; 15% e no máximo 30% */
 	private static float wandBonus(Hero hero) {
-		return hero.pointsInTalent(Talent.AL_MANIFEST) > 1 ? 1.5f : 1.25f;
+		return hero.pointsInTalent(Talent.AL_MANIFEST) > 1 ? 1.3f : 1.15f;
 	}
 
 	/** a varinha que combina com a poção, ou null */
@@ -175,7 +176,8 @@ public class Tonic extends Buff implements SceneFx.Drawn {
 
 	public static int wand(Hero hero, Wand wand, int dmg) {
 		if (dmg <= 0 || wand.getClass() != wandOf(current(hero))) return dmg;
-		return Math.max(dmg + 1, Math.round(dmg * wandBonus(hero)));
+		//o que sobra da conta vira chance de +1: com dano baixo o bônus também aparece
+		return (int) (dmg * wandBonus(hero) + Random.Float());
 	}
 
 	public static int taken(Hero hero, int dmg) {

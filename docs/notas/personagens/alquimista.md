@@ -11,8 +11,11 @@ https://claude.ai/artifact/CnmBEy3iKK4DXX4vJ51a8J
   Visão Mental, Pureza e Experiência; dele e de atacar = Fogo, Gelo, Gás Tóxico, Gás Paralisante e Levitação.
   A divisão exata é do Claude (`Alchemist.throwable`).
 - **Manifestar o elemento é um talento** (27/12, "não deve ser usou e funcionou"; "um período curto, tipo 15 turnos"):
-  com o elemento girando, a varinha do mesmo elemento bate mais forte. Escolhas do Claude: faixa 1, 2 pontos (10 turnos e
-  +25%; 15 turnos e +50%) e os seis pares (fogo, gelo, corrosão, terra viva, relâmpago com Pressa, vento com Levitação).
+  com o elemento girando, a varinha do mesmo elemento bate mais forte. Faixa 2, 2 pontos: 10 turnos e
+  +15%; 15 turnos e +30%, o máximo ("50% é muito roubado", 27/12). Pares (escolha do Claude): fogo, gelo, corrosão, terra
+  viva, relâmpago com Pressa, vento com Levitação. O visual do elemento girando ele aprovou ("gostei").
+- **Experiência** (27/12): sobe de nível e ganha mais experiência por uns turnos (+50% por 15 turnos, número do Claude).
+- Pela mesma regra o Claude baixou a Força (de dobro para +30%) e o golpe da Invisibilidade (de triplo para dobro).
   Sem o talento, fogo, gelo, tóxico e paralisante só servem para jogar; Pressa e Levitação dão o efeito normal.
   Força, Cura, Invisibilidade, Visão, Pureza e Experiência não são elemento e fortalecem sem talento, por 15 turnos.
 

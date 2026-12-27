@@ -978,9 +978,6 @@ public enum Talent {
 		//o Clérigo usa os talentos do Shattered
 		boolean cleric = cls == HeroClass.CLERIC;
 
-		//Alquimista: o talento próprio entra no lugar da Barreira Reserva, que precisa do cajado
-		if (cls == HeroClass.ALCHEMIST) tierTalents.add(AL_MANIFEST);
-
 		//tier 1
 		if (cleric) Collections.addAll(tierTalents, SATIATED_SPELLS, HOLY_INTUITION, SEARING_LIGHT, SHIELD_OF_LIGHT);
 		else if (own != null) for (int i = 0; i < 4; i++) tierTalents.add(own[i]);
@@ -1007,8 +1004,12 @@ public enum Talent {
 			}
 			talents.get(0).put(talent, 0);
 		}
+		//Alquimista: a Barreira Reserva precisa do cajado
 		if (cls == HeroClass.ALCHEMIST) talents.get(0).remove(BACKUP_BARRIER);
 		tierTalents.clear();
+
+		//Alquimista: o talento próprio entra no lugar do que precisa do cajado
+		if (cls == HeroClass.ALCHEMIST) tierTalents.add(AL_MANIFEST);
 
 		//tier 2
 		if (cleric) Collections.addAll(tierTalents, ENLIGHTENING_MEAL, RECALL_INSCRIPTION, SUNRAY, DIVINE_SENSE, BLESS);
@@ -1036,6 +1037,7 @@ public enum Talent {
 			}
 			talents.get(1).put(talent, 0);
 		}
+		if (cls == HeroClass.ALCHEMIST) talents.get(1).remove(WAND_PRESERVATION);
 		tierTalents.clear();
 
 		//tier 3: os personagens novos ficam só com o poder e os 3 da subclasse

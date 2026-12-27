@@ -168,16 +168,16 @@ public class PotionShow {
 			AutoTest.log("alquimista zoom " + PixelScene.defaultZoom + "/" + PixelScene.maxDefaultZoom);
 		}
 		if (frame == 1) {
-			h.talents.get(0).put(Talent.AL_MANIFEST, 0);
+			h.talents.get(1).put(Talent.AL_MANIFEST, 0);
 			Tonic.start(h, Alchemist.FIRE);
 			check(Tonic.current(h) < 0 && Tonic.wand(h, new WandOfFireblast(), 10) == 10, "sem o talento o elemento não gira");
 			a.drink(h, Alchemist.FIRE);
 			check(a.count(Alchemist.FIRE) == 1, "sem o talento o frasco de fogo não é gasto à toa");
-			h.talents.get(0).put(Talent.AL_MANIFEST, 1);
+			h.talents.get(1).put(Talent.AL_MANIFEST, 1);
 			check(Tonic.turns(h, Alchemist.FIRE) == 10, "um ponto: 10 turnos");
-			h.talents.get(0).put(Talent.AL_MANIFEST, 2);
+			h.talents.get(1).put(Talent.AL_MANIFEST, 2);
 			check(Tonic.turns(h, Alchemist.FIRE) == 15, "dois pontos: 15 turnos");
-			h.lvl = Math.max(h.lvl, 6);
+			h.lvl = Math.max(h.lvl, 12);
 		}
 		if (frame == 2) GameScene.show(new WndAlembic(a, h));
 		if (frame == 10) shot(dir, "menu");
@@ -236,6 +236,11 @@ public class PotionShow {
 			int d = Tonic.damage(h, 10), t = Tonic.taken(h, 10);
 			AutoTest.log("  dano 10 vira " + d + ", recebe " + t + ", velocidade " + h.speed() + ", espera do golpe " + h.attackDelay());
 		}
+		if (f == 1 && kind == Alchemist.EXPERIENCE) {
+			h.exp = 0;
+			h.earnExp(4, PotionShow.class);
+			check(h.exp >= 6, "Experiência bebida: 4 de experiência viram " + h.exp);
+		}
 		if (f == 30) shot(dir, String.format("bebe_%02d", kind));
 		if (f == DRINK - 1) kind++;
 	}
@@ -284,9 +289,9 @@ public class PotionShow {
 				for (int with = 0; with < 2; with++) {
 					if (with == 1) Tonic.start(h, k);
 					if (w instanceof DamageWand) for (int i = 0; i < 4000; i++) sum[with] += ((DamageWand) w).damageRoll(3) / 4000f;
-					else sum[with] = Tonic.wand(h, w, 6);
+					else for (int i = 0; i < 4000; i++) sum[with] += Tonic.wand(h, w, 6) / 4000f;
 				}
-				check(sum[1] / sum[0] > 1.35f && sum[1] / sum[0] < 1.65f, w.name() + ": " + sum[0] + " vira " + sum[1]);
+				check(sum[1] / sum[0] > 1.2f && sum[1] / sum[0] < 1.4f, w.name() + ": " + sum[0] + " vira " + sum[1]);
 				Tonic.start(h, Alchemist.PURITY);
 				check(Tonic.wand(h, w, 10) == 10, "outra poção não reforça " + w.name());
 				for (Tonic t : h.buffs(Tonic.class)) t.detach();
