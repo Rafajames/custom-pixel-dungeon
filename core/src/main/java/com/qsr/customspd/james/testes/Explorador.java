@@ -1454,6 +1454,7 @@ public class Explorador {
 
 	private static void writeFloor() {
 		Hero h = Dungeon.hero;
+		if (h.heroClass == HeroClass.SPECTRAL || h.heroClass == HeroClass.SUMMONER) event("poderes até aqui: " + powersUsed);
 		int kills = Statistics.enemiesSlain - kills0;
 		int xp = totalXp(h) - xp0;
 		int turns = Math.round(clock() - turns0);
@@ -1988,7 +1989,7 @@ public class Explorador {
 		}
 		// poderes (energia do livro): usa quando tem
 		if (bell(hero)) return;
-		if (hero.heroClass == HeroClass.ARCHER ? archer(hero, enemy, d, strong) : hero.heroClass == HeroClass.DRUID ? druid(hero, enemy, d, strong) : power(hero, enemy)) return;
+		if (hero.heroClass == HeroClass.ARCHER ? archer(hero, enemy, d, strong) : hero.heroClass == HeroClass.DRUID ? druid(hero, enemy, d, strong) : power(hero, enemy, strong)) return;
 		// inimigo forte: poções de arremesso e pergaminhos de luta
 		if (strong) {
 			for (Item it : bag) {
@@ -2228,15 +2229,29 @@ public class Explorador {
 		return false;
 	}
 
+	/** Espectral: a névoa contra grupo ou inimigo forte; a katana nos fortes, e guarda energia para ela em vez de gastar nos poderes baratos */
+	private static boolean spectral(Hero hero, Mob enemy, int p, boolean strong, Fists book) {
+		if (p == Fists.FALL) return strong || enemiesNear(enemy.pos, 1) > 1;
+		boolean mist = com.qsr.customspd.actors.blobs.Blob.volumeAt(hero.pos, com.qsr.customspd.james.FrostMist.class) > 0;
+		if (p == Fists.MIST) return !mist && enemy.buff(com.qsr.customspd.actors.buffs.Frost.class) == null && Dungeon.level.distance(hero.pos, enemy.pos) <= 2 && (strong || enemiesNear(hero.pos, 2) > 1);
+		int saving = Fists.unlocked(Fists.FALL) ? Fists.FALL : Fists.unlocked(Fists.MIST) ? Fists.MIST : -1;
+		return saving < 0 || hero.HP < hero.HT * 0.4f || book.energy() >= 90;
+	}
+
 	/** usa um poder do livro, mirando no inimigo, como o jogador tocando no atalho */
-	private static boolean power(Hero hero, Mob enemy) {
+	private static boolean power(Hero hero, Mob enemy, boolean strong) {
 		Fists book = Fists.of(hero);
 		int[] own = Fists.powersOf(hero.heroClass);
 		if (book == null || own == null) return false;
+		if (hero.heroClass == HeroClass.SPECTRAL) { //os da ponta da lista são os mais fortes
+			own = own.clone();
+			for (int i = 0, j = own.length - 1; i < j; i++, j--) { int t = own[i]; own[i] = own[j]; own[j] = t; }
+		}
 		boolean adjacent = Dungeon.level.adjacent(hero.pos, enemy.pos);
 		for (int p : own) {
 			if (p == 18 || p == Fists.SWAP || !Fists.unlocked(p) || !book.canPay(p)) continue;
 			if (Fists.melee(p) && !adjacent) continue;
+			if (hero.heroClass == HeroClass.SPECTRAL && !spectral(hero, enemy, p, strong, book)) continue;
 			if (p == Fists.CHAIN && (adjacent || besideAlly(enemy))) continue; //já está preso na luta: não gasta a corrente
 			if (!Fists.aims(p) && !adjacent && Dungeon.level.distance(hero.pos, enemy.pos) > 3) continue;
 			// poderes sem alvo (invocar, escudo, aura): no máximo um a cada 25 decisões
