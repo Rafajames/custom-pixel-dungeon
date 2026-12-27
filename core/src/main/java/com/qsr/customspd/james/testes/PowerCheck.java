@@ -238,7 +238,7 @@ class PowerCheck {
 		add(40, s, none, 40).also(h -> allies(SpectralDouble.class, 1, 15 + 3 * LEVEL));
 
 		//Invocador e as duas subclasses
-		add(9, m, none, 40).also(h -> allies(PactCopy.class, 1, HT / 2));
+		add(9, m, none, 60).also(h -> allies(PactCopy.class, 1, HT / 2));
 		add(4, m, none, 40).at(1, 0, 2, 1).safe(3, 0).punch(1.5f * SU).also(h -> moved(1, 2));
 		add(33, m, none, 40).before(h -> {
 			Servant hurt = new Servant();
@@ -249,11 +249,11 @@ class PowerCheck {
 			return healed(h, 10 + 2 * LEVEL) + lasts(h, Fists.HolyWeapon.class, 30)
 					+ (ally == null ? " semAliado" : (ally.HP < ally.HT ? " aliado=" + ally.HP : "") + lasts(ally, Adrenaline.class, 20));
 		});
-		add(27, m, HeroSubClass.NECROMANCER, 35).also(h -> allies(Servant.class, 1, 12 + 5 * LEVEL));
+		add(27, m, HeroSubClass.NECROMANCER, 53).also(h -> allies(Servant.class, 1, (12 + 5 * LEVEL) / 2));
 		add(Fists.KNIGHT, m, HeroSubClass.NECROMANCER, 100).before(h -> {
 			//com 3 esqueletos, o Cavaleiro toma o lugar de um
 			for (int i = 0; i < 3; i++) Servant.raise(new Servant(), 0);
-		}).also(h -> allies(KnightServant.class, 1, 30 + 5 * LEVEL)
+		}).also(h -> allies(KnightServant.class, 1, (30 + 5 * LEVEL) / 2)
 				+ (Servant.count(Servant.class) == 2 && Servant.full() ? "" : " esqueletos=" + Servant.count(Servant.class)));
 		add(28, m, HeroSubClass.NECROMANCER, 25).at(3, 0).safe(3, 1).aim(3).dmg((3 + LEVEL / 2) * SU * NECRO, (8 + LEVEL) * SU * NECRO, 1)
 				.also(h -> healed(h, Math.round(total() / NECRO / 2)));

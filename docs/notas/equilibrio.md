@@ -401,6 +401,7 @@
 - Do 1 ao 27 nesta versão: 2 a 10 com 0,8; 11 a 26 com 0,65; puxados com 1,0 e os outros com 0,5.
 
 ## Andares 28 a 52 vindo do primeiro andar, e o herói guardado (26/12, junção 0f5f172, só medição)
+- **Números vencidos**: o robô parava de descansar e pulava andares. Vale a medida com o robô consertado, no fim deste arquivo. A conclusão sobre o herói guardado continua.
 - Seis personagens aqui (24 partidas, sementes 23 a 26) e cinco na conversa do 28 ao 52 (40 partidas, sementes 23 a 30, nota na branch ycsm8i). Nenhuma travou.
 - **As 11 classes, com o mesmo peso: 1,1 morte por andar** (meta sugerida: 2). Puxados 1,6, chefes e mini chefes 1,2, outros 0,9.
 - **O mesmo trecho medido de três jeitos**, com os seis personagens (erro entre parênteses):
@@ -441,3 +442,37 @@
 - `EASE`: 106 em 0,95 de vida e 0,58 de dano; 118 em 0,95 e 0,72; 125 em 0,92 e 0,70; do 128 em diante, igual. Quase tudo em vida. Nos puxados do 106 em diante, a força a mais cai pela metade (`HardFloors.LATE`). Nenhum andar comum bate mais forte do que um puxado de antes.
 - Uma opção mais forte (1,05 e 0,63 no 106) deu 5,0 nos comuns e 6,8 nos puxados: descartada.
 - **Trava do 121 (Olho do Vazio):** `sprite.attack` sem retorno próprio dá um golpe comum fora da vez. Se ele mata um aliado que está atacando, o turno do aliado nunca acaba. Em gesto de chefe, passar sempre um `Callback`.
+
+## Do 1 ao 52 com o robô consertado e o jogo completo (26/12, junção 8d37440 + robô d1f1a88, só medição)
+- As onze classes, 88 partidas desde o 1º andar (sementes 61 a 68, metade em cada conversa), nenhuma travou. Mortes por andar, com o mesmo peso por classe (erro entre parênteses):
+
+| Andares | Total | Puxados | Chefes e mini chefes | Outros | Total com o robô antigo |
+| --- | --- | --- | --- | --- | --- |
+| 2 a 10 | 0,7 (0,1) | 0,5 | 0,0 | 0,8 | 0,7 |
+| 11 a 27 | 0,6 (0,1) | 0,9 | 0,2 | 0,6 | 0,6 |
+| 28 a 52 | 1,4 (0,1) | 1,8 | 2,2 | 1,0 | 1,1 |
+
+- **Picos**: mini chefes do 37 (4,1), 42 (2,8) e 47 (2,8), e o puxado do 30 (2,4). Os andares comuns do 28 ao 52 ficam em 1,0: é aí que falta dificuldade.
+- Do 28 ao 52 por classe: Besteiro 2,9, Caçadora 2,9, Druida 2,3, Clérigo 1,9, Ladino 1,4, Mago 0,8, Duelista 0,8, Guerreiro 0,7, Lutador 0,6, Espectral 0,6, Invocador 0,2.
+- **O herói chega quase igual ao antigo**: nível 17 no 28 e 27 no 52, mesma vida e armadura, meia melhoria a mais na arma. A diferença é o ouro, 7.800 contra 3.200 no 28, que o robô não gasta. A Caçadora agora chega com o arco melhorado.
+- O robô ainda pula 7% dos andares do 28 ao 52, quase sempre por ficar parado no mapa. Sem eles a média vai de 1,4 para 1,5.
+- No 27 ele também aparece como parado, mas quase sempre depois de vencer o chefe (a saída certa ali é o portal da vila).
+- Heróis novos do 28 e do 53 (88 de cada): `/mnt/project-files/jogador/herois_novos/`. A pasta `herois` antiga não vale mais.
+- Uma estátua animada do 2º andar tirou 85% da vida da Caçadora num golpe; do 11 ao 52 o pior golpe foi 60% (só nas seis classes desta conversa).
+
+## 11 ao 52 mais difícil, sem aumentar os mini chefes (26/12, sem publicar)
+- Pedido: o jogo não pode ficar fácil. Metas sugeridas: perto de 1 morte por andar do 11 ao 27 e de 2 do 28 ao 52. O 2 ao 10 ficou como estava.
+- **Tabela nova** (`Scaling.EASE`, vida e dano): 13 com 1,4 e 2,2; 26 com 1,65 e 3,0; 30 com 1,25 e 1,85; 51 com 1,35 e 2,2; 53 com 1,17 e 1,55 (como já era, para o trecho seguinte não mudar).
+- **Mini chefes**: em todo o jogo só vale metade do que a tabela aumenta nos andares de chefe e mini chefe; do 28 ao 52 agora vale um quarto. O Lich (37) fica com 90% da força normal.
+- **Abelha**: o golpe dela sai da própria vida, que já cresce, e contava o aumento duas vezes (94% da vida num golpe). Agora não recebe o aumento de dano, como a estátua.
+- **Conferido em sementes novas** (75 a 78, onze classes, 44 partidas em cada trecho, nenhuma travou), mortes por andar, erro entre parênteses:
+
+| Andares | Antes | Agora | Puxados | Chefes e mini chefes | Outros |
+| --- | --- | --- | --- | --- | --- |
+| 11 a 27 (desde o 1º andar) | 0,6 (0,1) | 0,8 (0,1) | 1,5 | 0,3 | 0,8 |
+| 28 a 52 (herói guardado) | 1,4 (0,1) | 2,0 (0,2) | 3,1 | 1,9 | 1,7 |
+
+- Pior golpe direto: 71% da vida do 11 ao 27 e 78% do 28 ao 52, quase sempre piranha ou Mímico Dourado. Nenhum tira a vida inteira.
+- Uma opção mais forte (51 com 1,45 e 2,5) dava 2,3 e golpes de até 95%: descartada. Do 11 ao 27, subir só o dano (3,3) dava o mesmo 0,8, com golpes de 83%; por isso a vida subiu mais que o dano.
+- **Quem sofre mais** do 28 ao 52: Caçadora 5,3, Druida 4,1, Besteiro 3,1, Clérigo 2,5. Quem sofre menos: Invocador 0,5, Espectral 0,7, Guerreiro 0,9. São só 4 partidas de cada.
+- O robô não gasta o ouro nem compra itens de reviver: quem compra joga mais fácil do que isto.

@@ -147,7 +147,9 @@ class PowerTableTest {
     @Test
     fun everyPowerSpendsAtLeastOne() {
         play(HeroClass.FIGHTER, HeroSubClass.NONE)
-        table.forEachIndexed { i, (_, cost, name) -> assertEquals(name, if (i in MetaForm.POWERS) 100 else maxOf(1, cost.toInt()), Fists.cost(i)) }
+        // Invocar Aliado e Erguer Mortos custam 1,5 vez a tabela (James, 26/12: invocações demais)
+        val summons = mapOf(9 to 60, 27 to 53)
+        table.forEachIndexed { i, (_, cost, name) -> assertEquals(name, if (i in MetaForm.POWERS) 100 else summons[i] ?: maxOf(1, cost.toInt()), Fists.cost(i)) }
         // o Artífice paga 20% menos, nunca menos de 1
         play(HeroClass.ARCHER, HeroSubClass.HUNTER)
         assertEquals(40, Fists.cost(Besteiro.TORRE))
