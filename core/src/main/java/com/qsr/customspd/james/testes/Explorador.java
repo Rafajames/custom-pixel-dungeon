@@ -666,8 +666,19 @@ public class Explorador {
 			for (com.qsr.customspd.james.boss.Props.Prop p : f.props(com.qsr.customspd.james.boss.Props.Plate.class)) if (!p.on) return p.pos;
 			// chave ou engrenagem que ele largou porque alguém estava no caminho: sem ela a porta não abre
 			for (com.qsr.customspd.items.Heap h : f.heaps.valueList()) {
-				if (h.peek() instanceof com.qsr.customspd.james.boss.ArenaStuff.Gear || h.peek() instanceof com.qsr.customspd.items.keys.IronKey) return h.pos;
+				for (com.qsr.customspd.items.Item i : h.items) {
+					if (!(i instanceof com.qsr.customspd.james.boss.ArenaStuff.Gear || i instanceof com.qsr.customspd.items.keys.IronKey)) continue;
+					// a chave ficou debaixo de outros itens e a mochila está cheia: o jogador abriria espaço, o robô puxa a chave para cima
+					if (h.pos == hero.pos && h.peek() != i) {
+						h.items.remove(i);
+						h.items.addFirst(i);
+					}
+					return h.pos;
+				}
 			}
+			// quem carrega a chave ainda está vivo: vai atrás dele
+			for (Mob m : f.mobs.toArray(new Mob[0])) if (m instanceof com.qsr.customspd.james.boss.ArenaStuff.KeyKeeper && m.isAlive()) return m.pos;
+
 			if (com.qsr.customspd.journal.Notes.keyCount(new com.qsr.customspd.items.keys.IronKey(Dungeon.levelName)) > 0) return door;
 			return -1;
 		}
@@ -1601,6 +1612,16 @@ public class Explorador {
 			com.qsr.customspd.levels.Level lv = Dungeon.level;
 			int w = lv.width(), h = lv.height();
 			AutoTest.log("MAPA andar " + floorNumber + " (" + w + "x" + h + ") herói em " + Dungeon.hero.pos);
+			if (lv instanceof com.qsr.customspd.levels.BossFloor) {
+				com.qsr.customspd.levels.BossFloor f = (com.qsr.customspd.levels.BossFloor) lv;
+				StringBuilder d = new StringBuilder("andar de chefe " + f.kind + " estado=" + f.state + " porta=" + f.door() + (f.door() >= 0 ? " terreno=" + lv.map[f.door()] : "")
+						+ " chaves=" + com.qsr.customspd.journal.Notes.keyCount(new com.qsr.customspd.items.keys.IronKey(Dungeon.levelName)) + " montes:");
+				for (com.qsr.customspd.items.Heap p : lv.heaps.valueList()) d.append(' ').append(p.pos).append(p.type);
+				for (com.qsr.customspd.items.Heap p : lv.heaps.valueList()) for (com.qsr.customspd.items.Item i : p.items) d.append(' ').append(p.pos).append(i.getClass().getSimpleName());
+				d.append(" bichos:");
+				for (Mob m : lv.mobs.toArray(new Mob[0])) d.append(' ').append(m.pos).append(m.getClass().getSimpleName()).append(m.isAlive() ? "" : "(morto)");
+				AutoTest.log(d.toString());
+			}
 			for (int y = 0; y < h; y++) {
 				StringBuilder sb = new StringBuilder();
 				for (int x = 0; x < w; x++) {
