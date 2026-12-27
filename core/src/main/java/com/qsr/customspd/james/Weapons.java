@@ -191,7 +191,8 @@ public class Weapons {
 
 		@Override
 		public int proc(Char attacker, Char defender, int damage) {
-			int heal = Math.min(Math.max(1, damage / 3), attacker.HT - attacker.HP);
+			//um décimo (27/12): com um terço, qualquer personagem quase não morria do 28 em diante (docs/notas/equilibrio.md)
+			int heal = Math.min(Math.max(1, damage / 10), attacker.HT - attacker.HP);
 			if (heal > 0){
 				attacker.HP += heal;
 				attacker.sprite.showStatus(CharSprite.POSITIVE, Integer.toString(heal));
