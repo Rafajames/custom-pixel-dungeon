@@ -5,6 +5,12 @@
 - O número da versão agora é curto: esta é a 1.0. As próximas serão 1.1, 1.2 e assim por diante; mudança grande vira 2.0.
 - A sua partida e a atualização automática continuam iguais.
 
+## Invocador mais arriscado
+
+- O Invocador recebe 50% a mais de dano (era 30%).
+- Os talentos e as subclasses dele devolvem metade da energia, e os escudos dele valem metade. O Dreno e as invocações saem menos vezes seguidas.
+- As cópias, os esqueletos e o companheiro do Sino não mudaram.
+
 ## Um golpe só não mata mais de vida cheia
 
 - Nenhum golpe tira mais de 80% da sua vida máxima. Com 80% da vida ou menos, um golpe forte ainda pode matar.

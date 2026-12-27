@@ -53,3 +53,4 @@
   no `main` desde 23/12: chifres no Invocador e no Doppelgänger, crânio no Necromante (`tools/make_dark_bell.py`).
 - Os Espinhos de Lava da Druida ficaram com o número 54: os números 52 e 53 são daqui.
 - **Ajuste de 26/12 (no `main` desde 27/12):** esqueleto, Cavaleiro e companheiro do Sino com metade da vida, Invocar Aliado e Erguer Mortos 1,5 vez mais caros, metade da energia por golpe (`ClassEdge`). A cópia não mudou de vida. Do 28 ao 52: 0,07 antes, 0,15 a 0,22 depois; ainda o mais fácil.
+- **Ajuste de 27/12 (versão 1.0):** metade da energia e do escudo dos talentos e subclasses, e 50% a mais de dano recebido (era 30%). Motivo: o Dreno saía umas 15 vezes por andar, curando e dando escudo. Agora morre perto da média do 53 em diante; do 28 ao 52 ainda um pouco menos. Números em `docs/notas/equilibrio.md`.

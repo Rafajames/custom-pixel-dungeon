@@ -4,6 +4,26 @@
 aprovação do James (26/12: "Faça conforme você achar melhor, você tem minha aprovação. Depois eu vou conferir tudo"). As seções abaixo que
 dizem "sem publicar", "em branch" ou "esperando o ok" foram escritas antes disso: valem pelos números, não pelo estado.
 
+## Invocador e Druida (27/12, com o ok do James para publicar na 1.0)
+
+- **Causa do Invocador fácil:** o Dreno saía umas 15 vezes por andar (28 ao 78). Cada vez curava e, pela Runa Protetora, dava um escudo novo. A energia
+  vinha dos talentos e das mortes, que o corte de 26/12 (`SUMMONER_HIT_ENERGY`) não alcançava.
+- **O que mudou** (só ele): Canalizar 5 -> 3 de energia por ponto; energia por morte pela metade (Necromante 10 -> 5, Doppelgänger 6 -> 3, Reforço 6 -> 3);
+  Runa Protetora, Círculo Arcano e Filactéria com metade do escudo; dano recebido 130% -> 150%. Diminuir a vida dos aliados não mudou as mortes: ficou como estava.
+- Mortes do robô por andar, heróis guardados (`herois_novos`). "Antes" na 1051; "depois" com o main da 1058, sementes 321 a 328 (Doppelgänger e Druida até 326):
+
+| Trecho | Necromante antes | Necromante depois | Doppelgänger antes | Doppelgänger depois | Druida (sem mudar) | Média dos outros nove |
+|---|---|---|---|---|---|---|
+| 28 ao 52 | 0,3 | 0,7 | 0,8 | 0,5 | 1,8 | 1,4 |
+| 53 ao 78 | 1,5 | 2,7 | 1,3 | 2,2 | 2,5 | 2,2 |
+| 79 ao 105 | 0,8 | 2,5 | 0,8 | 2,3 | 1,9 | 2,4 |
+| 106 ao 135 | 1,8 | 4,2 | 1,2 | 3,4 | 5,0 | 4,9 |
+
+- "Antes" do Necromante e a Druida da 1051: 8 partidas; Doppelgänger 4; os outros nove, 3 de cada (na 1051, sem o teto de 80%).
+- **Do 28 ao 52 o Invocador ainda morre menos que a média**, como o Espectral (0,6) e o Guerreiro (0,9). A diferença entre 0,8 e 0,5 no Doppelgänger é acaso das partidas.
+- **Druida: nada mudado.** Na 1051 ela deu 1,8, 2,5, 2,3 e 4,0, perto da média: o que a fazia morrer mais era o robô. A proposta de +1% por nível fica descartada.
+- Robô: poder que não sai não gasta mais a vez, e `JAMES_SUBCLASSE=1` joga com a segunda subclasse (Doppelgänger).
+
 ## Teto de um golpe (27/12, em branch, espera a próxima versão única)
 
 - Um golpe só tira do herói no máximo **80% da vida máxima** (`ClassEdge.blow`, chamado em `Char.damage`). De vida cheia ele sempre sobra vivo.
