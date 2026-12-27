@@ -9,6 +9,8 @@
   aparece ao lado do inimigo sem golpear e o Duplo Espectral funciona (`Fists.choose`).
 - Talento **Espírito Vingativo** na faixa 3 desde 24/12 (antes não aparecia): até +50% de dano dos poderes com menos de 40% da vida.
 
+- **Gelo Eterno** (faixa 5) e **Estilhaço** (faixa 6), talentos só dele, desde 27/12: ver [poderes-talentos](../poderes-talentos.md).
+
 ## Decisões do James (15/12)
 - **A Katana de Gelo fica como está.**
 - Tema = espectro: o gelo vem de encostar a lâmina; a forma de espectro (Máscara) deve aparecer nos poderes.

@@ -19,6 +19,13 @@
 - Faixas 5 (Lendária, nível 30) e 6 (Mítica, nível 40). Talentos próprios por personagem
   (ex.: `FighterTalents.java`).
 
+## Talentos de um personagem só, faixas 5 e 6 (27/12, aprovados pelo James)
+- Entram no lugar da Sorte Lendária e do Passo do Vento. Código: `ExclusiveTalents`; vitrines `exclusivo_SPECTRAL` e `exclusivo_WARRIOR`.
+- **Espectral:** Gelo Eterno (katana e Investida Gélida; não vale para a varinha, a poção nem a bomba) e Estilhaço (golpes e poderes).
+- **Guerreiro:** Muralha (só o escudo do selo) e Último de Pé (não salva da fome; vem antes da Fúria Imortal; voltar ao andar não o devolve).
+- O Pergaminho de Metamorfose não troca nem oferece estes quatro.
+- Se o piloto agradar, os outros oito têm ideias na crítica de 25/12. O Clérigo fica como está.
+
 ## Prender quem chega perto (24/12, aprovado pelo James)
 - Só para quem luta de longe; no mínimo 3 turnos, também nos chefes. Não vem do arco, do cajado, da besta nem do estilingue.
 - Caçadora: veneno na arma de perto, chance por golpe. Druida: vinhas, chance por golpe, só na forma normal. Mago: o escudo

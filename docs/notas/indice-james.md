@@ -261,7 +261,7 @@ Não mudam a partida. Nota: [publicacao-ci.md](publicacao-ci.md). As prévias ro
 | `testes/MetaShow` | Prévia da energia da Metamorfa (100% vira, desce a cada turno, 0% volta). Vitrine `energia` |
 | `testes/StaffShow` | Prévia dos disparos do cajado. Vitrines `cajado` e `meteoro` |
 | `testes/ExclusiveShow` | Prévia e conferência dos talentos de um personagem só. Vitrines `exclusivo_SPECTRAL` e `exclusivo_WARRIOR` |
-| `testes/TextShow` | Fotos dos textos dos poderes, dos Ajustes e das árvores de talentos. Vitrine `textos` |
+| `testes/TextShow` | Fotos dos textos dos poderes, dos Ajustes, das árvores de talentos e das fichas dos talentos de um personagem só. Vitrine `textos` |
 | `testes/PortalShow` | Prévia dos portais: entra em cada um e confere onde sai. Vitrine `portais` |
 | `testes/TownShow` | Prévia dos povoados. Vitrine `povoados` |
 | `testes/WindShow` | Prévia do vento da Druida. Vitrine `vento` |

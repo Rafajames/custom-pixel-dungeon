@@ -359,6 +359,7 @@ public class ExclusiveShow {
 			hero.belongings.armor = armor;
 			armor.activate(hero);
 		}
+		if (hero.buff(BrokenSeal.WarriorShield.class) != null) clear(hero);
 		for (Talent t : new Talent[]{Talent.SP_ETERNAL_ICE, Talent.SP_SHATTER, Talent.WR_BULWARK, Talent.WR_LAST_STAND}) points(hero, t, 0);
 		hero.pos = Vitrine.cell(Vitrine.x0 + 4, y());
 		hero.sprite.place(hero.pos);

@@ -113,7 +113,9 @@ dizem "sem publicar", "em branch" ou "esperando o ok" foram escritas antes disso
 
 ## Falta
 - Andares 11 a 52 ficaram mais fáceis que o Shattered (1% a 4% da vida por inimigo, contra 4% a 6%): decidir com o James.
-- Talentos das faixas 5 e 6 iguais para os 11 personagens: proposta na crítica de 25/12.
+- Talentos das faixas 5 e 6: o Espectral e o Guerreiro têm um próprio em cada (27/12, piloto); os outros 9 ainda são iguais.
+  Duelo no nível 50, com 3 pontos em cada (40 lutas por jeito): Espectral na build de ataque foi de 84 para 110 de dano por turno (+32%); Guerreiro
+  equilibrado ficou igual (74). A Muralha e o Último de Pé ajudam a aguentar, e o duelo não mede o Último de Pé, porque lá ninguém morre.
 
 ## Comida e jogador de testes completo (18/12)
 - Por que faltava comida: o herói gasta ~600 de fome por andar (mediana 375) e cada andar dava 1 comida (300);
@@ -173,7 +175,7 @@ dizem "sem publicar", "em branch" ou "esperando o ok" foram escritas antes disso
 | 106 a 137 | 14% e 9% | 9,7 e 8,3 | 1,1 e 2,3 |
 
 - O robô não sabe vencer a Fera Ratazana (andar 7, só sente dano comendo a isca): morre 12 vezes e pula o andar.
-- Falta o James decidir: andares 11 a 52 mais fáceis que o Shattered; talentos exclusivos nas faixas 5 e 6 (proposta na crítica).
+- Falta o James decidir: andares 11 a 52 mais fáceis que o Shattered.
 
 ## Trecho 50 a 80 na versão 919 (26/12, robô, 32 pares de partidas com o mesmo herói e a mesma semente)
 - Pedido do James: "um teste só com esses andares, dos 50 ao 80, para ver se deu certo". Regra da 899 e regra da 919 no mesmo jogo.
