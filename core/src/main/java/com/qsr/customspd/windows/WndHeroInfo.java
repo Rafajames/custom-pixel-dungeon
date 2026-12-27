@@ -187,6 +187,9 @@ public class WndHeroInfo extends WndTabbed {
 			case DRUID:
 				return new Image[]{ new ItemSprite(GeneralAsset.JAMES_SLINGSHOT), new ItemSprite(GeneralAsset.POUCH),
 						new ItemSprite(GeneralAsset.SICKLE), new ItemSprite(GeneralAsset.SCROLL_ISAZ)};
+			case ALCHEMIST:
+				return new Image[]{ new ItemSprite(GeneralAsset.POTION_CRIMSON), new ItemSprite(GeneralAsset.ARTIFACT_TOOLKIT),
+						new ItemSprite(GeneralAsset.DAGGER), new ItemSprite(GeneralAsset.SCROLL_ISAZ)};
 			case CLERIC:
 				return new Image[]{ new ItemSprite(GeneralAsset.HOLY_TOME), image(GeneralAsset.HERO_ICON_SPD_GUIDING_LIGHT),
 						new ItemSprite(GeneralAsset.JAMES_CUDGEL), new ItemSprite(GeneralAsset.SCROLL_ISAZ)};

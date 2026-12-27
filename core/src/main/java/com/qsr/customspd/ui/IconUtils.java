@@ -43,6 +43,8 @@ public class IconUtils {
 				return new Image(Asset.getAssetFilePath(GeneralAsset.JAMES_BELL));
 			case DRUID:
 				return new Image(Asset.getAssetFilePath(GeneralAsset.JAMES_SLINGSHOT));
+			case ALCHEMIST:
+				return new Image(Asset.getAssetFilePath(GeneralAsset.ARTIFACT_TOOLKIT));
 			case CLERIC:
 				return new Image(Asset.getAssetFilePath(GeneralAsset.HOLY_TOME));
 			case WARRIOR:

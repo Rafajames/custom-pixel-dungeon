@@ -533,6 +533,7 @@ public class Hero extends Char {
 	
 	@Override
 	public int attackSkill( Char target ) {
+		if (com.qsr.customspd.james.Tonic.sure(this)) return INFINITE_ACCURACY; //Alquimista: Visão Mental
 		KindOfWeapon wep = belongings.attackingWeapon();
 		
 		float accuracy = 1;
@@ -591,6 +592,7 @@ public class Hero extends Char {
 			evasion /= 2;
 		}
 
+		evasion = com.qsr.customspd.james.Tonic.evasion(this, evasion); //Alquimista: Levitação
 		evasion = com.qsr.customspd.james.MetaForm.evasion(this, evasion); //Metamorfa: pássaro desvia mais
 		evasion = com.qsr.customspd.james.DruidTalents.evasion(this, evasion); //Druida: Jardim Vivo +3
 		evasion = com.qsr.customspd.james.ClassTalents.evasion(evasion); //Andarilho do Véu: Corpo Ausente
@@ -697,6 +699,7 @@ public class Hero extends Char {
 
 		dmg = com.qsr.customspd.james.ClassEdge.damage(this, dmg); //bônus por nível de quem ficava para trás
 
+		dmg = com.qsr.customspd.james.Tonic.damage(this, dmg); //Alquimista: Força e Invisibilidade
 		dmg = com.qsr.customspd.james.MetaForm.damage(this, dmg); //Metamorfa: urso bate mais, pássaro menos
 
 		if (dmg < 0) dmg = 0;
@@ -769,7 +772,7 @@ public class Hero extends Char {
 	
 	public float attackDelay() {
 		//Metamorfa: o lobo ataca mais rápido com pontos extras
-		return com.qsr.customspd.james.MetaForm.delay(this, baseAttackDelay());
+		return com.qsr.customspd.james.Tonic.delay(this, com.qsr.customspd.james.MetaForm.delay(this, baseAttackDelay()));
 	}
 
 	private float baseAttackDelay() {
@@ -1399,6 +1402,7 @@ public class Hero extends Char {
 		damage = super.attackProc( enemy, damage );
 		if (buff(com.qsr.customspd.james.Fists.HolyWeapon.class) != null) damage += 2 + lvl/3;
 		com.qsr.customspd.james.ClassSpecial.onHit(this, enemy);
+		com.qsr.customspd.james.Tonic.onHit(this, enemy);
 		com.qsr.customspd.james.ExclusiveTalents.onHit(this);
 		damage = com.qsr.customspd.james.ClassTalents.onHit(this, enemy, damage);
 		damage = com.qsr.customspd.james.FighterTalents.onHit(this, enemy, damage);
@@ -1469,6 +1473,7 @@ public class Hero extends Char {
 	public int defenseProc( Char enemy, int damage ) {
 		com.qsr.customspd.james.Rarity.onDefend(this);
 		com.qsr.customspd.james.ClassSpecial.onDefend(this, enemy);
+		com.qsr.customspd.james.Tonic.onDefend(this, enemy);
 		damage = com.qsr.customspd.james.ClassTalents.onDefend(this, enemy, damage);
 		damage = com.qsr.customspd.james.FighterTalents.onDefend(this, enemy, damage);
 		com.qsr.customspd.james.DruidTalents.onFormDefend(this, enemy);
@@ -1559,7 +1564,7 @@ public class Hero extends Char {
 
 		dmg = (int)Math.ceil(dmg * RingOfTenacity.damageMultiplier( this ));
 		//quem luta de longe ou com invocação aguenta menos; a fome é igual para todos
-		if (!(src instanceof Hunger)) dmg = com.qsr.customspd.james.ClassEdge.taken(this, dmg);
+		if (!(src instanceof Hunger)) dmg = com.qsr.customspd.james.Tonic.taken(this, com.qsr.customspd.james.ClassEdge.taken(this, dmg));
 		dmg = com.qsr.customspd.james.ExclusiveTalents.taken(this, src, dmg);
 		//Placas de Bronze do Artífice
 		dmg = com.qsr.customspd.james.Besteiro.armor(this, src, dmg);
@@ -2219,7 +2224,10 @@ public class Hero extends Char {
 
 		super.move( step, travelling);
 		//Druida Elemental: rastro do elemento na casa que ela deixou
-		if (from != pos) com.qsr.customspd.james.ElementalForm.trail(this, from);
+		if (from != pos) {
+			com.qsr.customspd.james.ElementalForm.trail(this, from);
+			com.qsr.customspd.james.Tonic.trail(this, from);
+		}
 		//Druida: Faro de Armadilha
 		if (from != pos) com.qsr.customspd.james.DruidTalents.onMove(this);
 		

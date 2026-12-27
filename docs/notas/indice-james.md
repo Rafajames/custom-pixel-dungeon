@@ -54,6 +54,11 @@ Notas: [poderes-talentos.md](poderes-talentos.md), [personagens/](personagens/).
 | `WndSlingshot` | Druida: menu de munição do estilingue |
 | `SlingQuick` | Druida: munição deixada no botão de ação |
 | `ElementalForm` | Druida Elemental: a transformação |
+| `Alchemist` | Alquimista: kit, beber e jogar cada poção |
+| `Alembic` | Alambique de bolso do Alquimista: essência, frascos e frasco ácido |
+| `WndAlembic` | Menu do alambique |
+| `Tonic` | Alquimista fortalecido pela poção que bebeu |
+| `TonicFx` | O elemento girando em volta do Alquimista |
 | `FormFx` | Druida Elemental: efeito da transformação |
 | `GrassFx` | Druida em forma de grama: galhos do rastro e vinhas do Espinheiro |
 | `Thorns` | Rastro da Druida em forma de grama: prende e arranha quem pisa |
@@ -263,6 +268,7 @@ Não mudam a partida. Nota: [publicacao-ci.md](publicacao-ci.md). As prévias ro
 | `testes/GrassShow` | A Druida enxerga através do mato e as plantas não a prendem. Vitrine `mato` |
 | `testes/SnareShow` | Prévia e conferência de quem prende o inimigo que encosta. Vitrine `prender` |
 | `testes/SniperShow` | Prévia e conferência do Tiro Espiritual. Vitrine `atiradora` |
+| `testes/PotionShow` | Prévia e conferência do Alquimista: beber e jogar as 12 poções. Vitrine `pocoes` |
 | `testes/SpecialShow` | Prévia e conferência dos especiais. Vitrines `especial_FIGHTER`, `_ARCHER`, `_SPECTRAL`, `_SUMMONER`, `_WARRIOR`, `_ROGUE` e `_DRUID` |
 | `testes/SpikeShow` | Prévia dos Espinhos de Lava. Vitrines `espinhos`, `elementos` (os 4 tipos) e `animais` (especiais da Metamorfa) |
 | `testes/MetaShow` | Prévia da energia da Metamorfa (100% vira, desce a cada turno, 0% volta). Vitrine `energia` |

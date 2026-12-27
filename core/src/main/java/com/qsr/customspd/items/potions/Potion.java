@@ -197,6 +197,7 @@ public class Potion extends Item {
 
 	@Override
 	public String defaultAction() {
+		if (forAlchemist()) return isKnown() ? AC_CHOOSE : AC_DRINK;
 		if (isKnown() && mustThrowPots.contains(this.getClass())) {
 			return AC_THROW;
 		} else if (isKnown() &&canThrowPots.contains(this.getClass())){
@@ -224,7 +225,7 @@ public class Potion extends Item {
 			
 		} else if (action.equals( AC_DRINK )) {
 			
-			if (isKnown() && mustThrowPots.contains(getClass())) {
+			if (isKnown() && mustThrowPots.contains(getClass()) && !forAlchemist()) {
 				
 					GameScene.show(
 						new WndOptions(new ItemSprite(this),
@@ -253,7 +254,7 @@ public class Potion extends Item {
 	@Override
 	public void doThrow( final Hero hero ) {
 
-		if (isKnown()
+		if (isKnown() && !forAlchemist()
 				&& !mustThrowPots.contains(this.getClass())
 				&& !canThrowPots.contains(this.getClass())) {
 		
@@ -282,7 +283,7 @@ public class Potion extends Item {
 		
 		hero.spend( TIME_TO_DRINK );
 		hero.busy();
-		apply( hero );
+		if (!com.qsr.customspd.james.Alchemist.drink(hero, this)) apply( hero );
 		
 		Sample.INSTANCE.play( Assets.Sounds.DRINK );
 		
@@ -298,7 +299,8 @@ public class Potion extends Item {
 		} else  {
 
 			Dungeon.level.pressCell( cell );
-			shatter( cell );
+			if (forAlchemist()) com.qsr.customspd.james.Alchemist.burst( Dungeon.hero, com.qsr.customspd.james.Alchemist.kindOf(this), cell );
+			else shatter( cell );
 			
 		}
 	}
@@ -379,6 +381,16 @@ public class Potion extends Item {
 		return handler.known().size() == Generator.Category.POTION.classes.length;
 	}
 	
+	/** nas mãos do Alquimista a poção comum fortalece quem bebe e vira ataque ao ser jogada */
+	private boolean forAlchemist() {
+		return com.qsr.customspd.james.Alchemist.is(Dungeon.hero) && com.qsr.customspd.james.Alchemist.kindOf(this) >= 0;
+	}
+
+	/** só o respingo, sem o efeito */
+	public void splashAt( int cell ) {
+		if (Dungeon.level.heroFOV[cell]) splash( cell );
+	}
+
 	protected int splashColor(){
 		return anonymous ? 0x00AAFF : ItemSprite.pick( image, 5, 9 );
 	}
