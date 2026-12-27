@@ -883,6 +883,8 @@ public abstract class Char extends Actor {
 			}
 		}
 		shielded -= dmg;
+		//um golpe só nunca mata o herói de vida cheia (o que o escudo segurou não conta)
+		dmg = com.qsr.customspd.james.ClassEdge.blow(this, dmg);
 		HP -= dmg;
 
 		if (HP > 0 && buff(Grim.GrimTracker.class) != null){
@@ -892,6 +894,7 @@ public abstract class Char extends Actor {
 
 			if (Random.Float() < finalChance) {
 				int extraDmg = Math.round(HP*resist(Grim.class));
+				extraDmg = com.qsr.customspd.james.ClassEdge.blow(this, dmg + extraDmg) - dmg;
 				dmg += extraDmg;
 				HP -= extraDmg;
 
