@@ -1,5 +1,9 @@
 # Changelog
 
+## Runa de Teleporte: a vila é só uma opção
+
+- Runa de Teleporte com 10 cargas: o menu deixa claro que ir a uma vila é só uma opção. O uso comum vem primeiro, e dá para fechar sem gastar nada.
+
 ## Versão grande: mais desafio, mais ajuda
 
 - A partida que você já tem continua. Seus fragmentos viram de arma, e as missões de matar recomeçam a contagem.

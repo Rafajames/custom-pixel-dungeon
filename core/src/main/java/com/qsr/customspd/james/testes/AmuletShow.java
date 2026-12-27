@@ -196,6 +196,12 @@ public class AmuletShow {
 						closed = com.qsr.customspd.james.WndRuneTown.towns().isEmpty();
 						Dungeon.level.locked = false;
 						AutoTest.log((closed ? "OK" : "FALHA") + " runa: sem vilas durante a luta com o chefe");
+						//a vila é só uma opção: fechar o menu não gasta, e o uso comum gasta 1 e fica no andar
+						boolean kept = fullRune.charges() == 10;
+						String before = Dungeon.levelName;
+						fullRune.teleport(hero, free(hero.pos, 2));
+						AutoTest.log((kept && fullRune.charges() == 9 && before.equals(Dungeon.levelName) ? "OK" : "FALHA") + " runa: fechar o menu não gasta, uso comum gasta 1");
+						fullRune.cheatRefill();
 						fullRune.toTown(hero, 0);
 						step = 10;
 						frame = wait = 0;

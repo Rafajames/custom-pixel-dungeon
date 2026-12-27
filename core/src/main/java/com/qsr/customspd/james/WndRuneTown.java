@@ -25,11 +25,22 @@ public class WndRuneTown extends Window {
 		IconTitle title = new IconTitle(new ItemSprite(rune), Tr.t("Full rune"));
 		title.setRect(0, 0, WIDTH, 0);
 		add(title);
-		RenderedTextBlock text = PixelScene.renderTextBlock(Tr.t("Going to a town spends all 10 charges, and the rune won't bring you back."), 6);
+		RenderedTextBlock text = PixelScene.renderTextBlock(Tr.t("Use it as always, for 1 charge. If you want, it can also take you to a town: that spends all 10 charges, one way."), 6);
 		text.maxWidth(WIDTH);
 		text.setPos(0, title.bottom() + 2);
 		add(text);
 		float y = text.bottom() + 3;
+		//a ida à vila é só uma opção (James, 27/12): o uso comum vem primeiro, e fechar não gasta nada
+		RedButton here = new RedButton(Tr.t("Teleport on this floor"), 7) {
+			@Override
+			protected void onClick() {
+				hide();
+				rune.choosePlace(hero);
+			}
+		};
+		here.setRect(0, y, WIDTH, ROW);
+		add(here);
+		y += ROW + 1;
 		for (final int town : towns()) {
 			RedButton go = new RedButton(Tr.t(Towns.NAMES[town]), 7) {
 				@Override
@@ -43,16 +54,13 @@ public class WndRuneTown extends Window {
 			add(go);
 			y += ROW + 1;
 		}
-		RedButton here = new RedButton(Tr.t("Teleport on this floor"), 7) {
+		RedButton close = new RedButton(Tr.t("Not now"), 7) {
 			@Override
-			protected void onClick() {
-				hide();
-				rune.choosePlace(hero);
-			}
+			protected void onClick() { hide(); }
 		};
-		here.setRect(0, y, WIDTH, ROW);
-		add(here);
-		resize(WIDTH, (int) here.bottom());
+		close.setRect(0, y, WIDTH, ROW);
+		add(close);
+		resize(WIDTH, (int) close.bottom());
 	}
 
 	/** vilas abertas, menos aquela em que o herói está; nenhuma durante a luta com um chefe ou fora do caminho normal */

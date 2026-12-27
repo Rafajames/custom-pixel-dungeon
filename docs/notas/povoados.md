@@ -69,5 +69,6 @@ Missões de matar (James, 26/12: "mais específica, tipo um inimigo específico"
 - **Missões em cadeia:** uma por vez em cada vila, cada uma indica a próxima pessoa, todas opcionais, e mais delas na vila inicial.
   Programado em 26/12, em branch (`QuestLine`, desenho em `/mnt/project-files/reviver/cadeia_de_missoes.md`). As 3 da alquimista entram
   quando `QuestLine.ALCHEMIST` virar true, na junção com a branch dela.
-- **Runa de Teleporte** (em branch): 300 turnos por carga (eram 60). Só com as 10 cargas ela abre o menu das vilas (`WndRuneTown`):
-  ida sem volta, gasta as 10, não abre durante a luta com um chefe. Gastar todas foi escolha do Claude. Continua vindo do Mestre Teobaldo.
+- **Runa de Teleporte** (publicada em 27/12): 300 turnos por carga (eram 60). Só com as 10 cargas ela abre o menu das vilas (`WndRuneTown`):
+  ida sem volta, gasta as 10, não abre durante a luta com um chefe. Gastar todas foi escolha do Claude.
+  James, 27/12: ir à vila é só uma opção. No menu, o uso comum vem primeiro e há um "Agora não"; fechar não gasta nada. Continua vindo do Mestre Teobaldo.
