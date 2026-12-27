@@ -37,6 +37,20 @@ dizem "sem publicar", "em branch" ou "esperando o ok" foram escritas antes disso
 
 - A diferença está dentro do acaso das partidas. Do 79 em diante não foi medido de novo.
 
+## Quatro poderes novos (27/12, em branch, espera a 1.2)
+
+- Mortes do robô por andar, versão 1.1 e a mesma com os poderes novos, heróis guardados, sementes 321 a 326 (do 28 ao 52, 321 a 332):
+
+| Trecho | Espectral antes | Espectral depois | Doppelgänger antes | Doppelgänger depois |
+|---|---|---|---|---|
+| 28 ao 52 | não medido | não medido | 0,6 | 0,7 |
+| 53 ao 78 | 1,4 | 1,3 | 2,3 | 2,1 |
+| 106 ao 135 | 3,1 | 3,5 | 3,3 | 3,6 |
+
+- Todas as diferenças estão dentro do acaso das partidas. Ninguém ficou mais fácil nem mais difícil de forma visível.
+- **Pouco provado no Espectral:** o robô usou a Névoa Gélida em 1 das 12 partidas e a Queda Espectral em nenhuma (até o 78 o herói fica no
+  nível 34 a 36, e ela abre no 41). A força delas foi conferida só na vitrine. Do Invocador, a Corrente saiu em quase todas até o 78 e o Ataque Conjunto em 5 de 6 do 53 ao 78.
+
 ## Teto de um golpe (27/12, em branch, espera a próxima versão única)
 
 - Um golpe só tira do herói no máximo **80% da vida máxima** (`ClassEdge.blow`, chamado em `Char.damage`). De vida cheia ele sempre sobra vivo.
