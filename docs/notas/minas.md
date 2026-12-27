@@ -6,7 +6,7 @@
   parte seria criação nossa. A 5ª região está sem decisão (o cofre dos anões foi só uma sugestão).
 - Uma mina de cada vez, com prévia aprovada antes da seguinte.
 
-## Mina dos cristais: pronta no branch, esperando o ok do James
+## Mina dos cristais: aprovada pelo James e publicada na versão 1.4 (27/12)
 - O Ferreiro da vila inicial tem a opção "Mina dos Cristais", fora da fila de missões. Ele empresta a picareta e diz o
   andar. Um alçapão aparece lá (um andar comum da floresta, do 18 ao 22).
 - Na mina, tocar na rocha, no ouro ou no cristal já cava. Quebrar um cristal quebra os vizinhos. Cavar rocha dá fome.
@@ -25,4 +25,4 @@
   `actors/mobs/Crystal*`. O cenário sai de `tools/make_mina.py PASTA_DO_SHATTERED`.
 - `Terrain.MINE_CRYSTAL` e `ENTRANCE_SP` usam os números do Shattered. Muro que pode mudar durante o jogo redesenha
   também a fileira de cima (`Mines.refresh`).
-- Vitrine `mina`; teste rápido em `MineCheck`. Ao publicar, falta a linha no `docs/CHANGELOG.md`.
+- Vitrine `mina`; teste rápido em `MineCheck`.
