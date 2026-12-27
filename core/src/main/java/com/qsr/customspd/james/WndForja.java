@@ -84,7 +84,8 @@ public class WndForja extends Window {
 
 		//de onde vem o dano
 		pos = header(item instanceof Armor ? Tr.t("Where the blocking comes from") : Tr.t("Where the damage comes from"), pos);
-		for (Forja.Line l : Forja.explain(hero, item)) {
+		if (!item.studied) pos = text(Tr.t("Read a Scroll of Identify or pay for an appraisal to see the details."), pos, 6, GREY);
+		else for (Forja.Line l : Forja.explain(hero, item)) {
 			//texto comprido (o poder do grau) vai numa linha inteira
 			if (l.value.length() > 16) pos = text(l.label + ": " + l.value + ".", pos, 6, 0xFFFFFF);
 			else pos = row(l.label, l.value, pos, l.total);

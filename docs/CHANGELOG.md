@@ -1,5 +1,38 @@
 # Changelog
 
+## Versão 1.3: armaduras da coroa e medalhas próprias
+
+- **Armadura da coroa:** Lutador, Besteiro, Espectral, Invocador e Druida agora têm a sua, com desenho e nome próprios. Antes usavam a dos personagens originais.
+- **Medalha de vitória:** cada personagem tem a sua, com o rosto dele, e ela aparece ao vencer. A vitória de um personagem novo não conta mais para o original.
+- A medalha de vencer com todos agora pede os dez personagens. O Clérigo continua só com a medalha comum de vitória.
+
+## Versão 1.2: dificuldade
+
+- Do andar 28 ao 52 e do 79 ao 105 os inimigos têm um pouco mais de vida e batem um pouco mais forte. A dificuldade agora sobe a cada trecho, sem cair no 79.
+- A foice vampírica cura um décimo do golpe (era um terço): com ela, qualquer personagem quase não morria.
+
+A versão 1.2 traz também as três partes abaixo.
+
+## Duelista: habilidade nas armas novas
+
+- As nove armas criadas para este jogo agora têm a habilidade especial da Duelista. A ficha de cada arma explica a dela.
+- **Cortar:** lâmina trovejante e lâmina de Aldric. **Estocada:** katana de gelo. **Golpe pesado:** martelo sísmico e porrete.
+- **Ceifar:** foice vampírica e foice pequena. **Furtivo:** adaga de caça. **Combinação de ataques:** luvas de combate.
+
+## Quatro poderes novos: Espectral e Invocador
+
+- **Espectral, Névoa Gélida** (nível 31): névoa em volta de você por 8 turnos; os inimigos dentro ficam lentos e, com 3 turnos nela, congelam.
+- **Espectral, Queda Espectral** (nível 41): uma katana enorme cai num inimigo e corta quem está ao lado; congelado leva 50% a mais.
+- **Invocador, Corrente do Pacto** (nível 13): o aliado mais perto puxa um inimigo de longe e o segura por 4 turnos. Chefes são presos, mas não puxados.
+- **Invocador, Ataque Conjunto** (nível 31): os aliados à vista surgem ao lado de um inimigo e batem na hora, sem errar.
+- O Necromante, que já tem nove poderes, não recebe os dois do Invocador.
+
+## Detalhes do dano só para quem estuda o item
+
+- "De onde vem o dano" e quanto o item rende ao desmontar só aparecem depois de um Pergaminho de Identificação ou do avaliador. O mesmo vale para a janela da Forja.
+- Quando o herói se acostuma com a arma pelo uso, a ficha mostra só o texto do jogo original.
+- O pergaminho e o avaliador agora aceitam também arma, armadura e varinha já conhecidas pelo uso, para liberar os detalhes.
+
 ## Versão 1.1: coroa, talentos e nomes de inimigos
 
 - As habilidades da coroa do Lutador, do Besteiro, do Espectral e do Invocador agora batem com a sua arma: arma melhor, coroa mais forte.

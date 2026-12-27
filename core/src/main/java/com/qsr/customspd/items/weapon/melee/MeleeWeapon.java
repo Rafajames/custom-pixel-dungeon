@@ -88,7 +88,7 @@ public class MeleeWeapon extends Weapon {
 	@Override
 	public String actionName(String action, Hero hero) {
 		if (action.equals(AC_ABILITY)){
-			return Messages.upperCase(Messages.get(this, "ability_name"));
+			return Messages.upperCase(abilityName());
 		} else {
 			return super.actionName(action, hero);
 		}
@@ -174,6 +174,15 @@ public class MeleeWeapon extends Weapon {
 			return true;
 		}
 		return false;
+	}
+
+	protected String abilityName(){
+		return Messages.get(this, "ability_name");
+	}
+
+	//leave null for no ability text
+	protected String abilityDesc(){
+		return Messages.get(this, "ability_desc");
 	}
 
 	//leave null for no targeting
@@ -400,7 +409,8 @@ public class MeleeWeapon extends Weapon {
 
 		//the mage's staff has no ability as it can only be gained by the mage
 		if (Dungeon.hero.heroClass.base() == HeroClass.DUELIST && !(this instanceof MagesStaff)){
-			info += "\n\n" + Messages.get(this, "ability_desc");
+			String ability = abilityDesc();
+			if (ability != null) info += "\n\n" + ability;
 		}
 		
 		return info;

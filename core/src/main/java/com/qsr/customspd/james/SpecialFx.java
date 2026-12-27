@@ -2,12 +2,15 @@ package com.qsr.customspd.james;
 
 import com.qsr.customspd.Assets;
 import com.qsr.customspd.actors.Char;
+import com.qsr.customspd.assets.Asset;
+import com.qsr.customspd.assets.GeneralAsset;
 import com.qsr.customspd.actors.hero.Hero;
 import com.qsr.customspd.items.Item;
 import com.qsr.customspd.items.wands.WandOfBlastWave;
 import com.qsr.customspd.sprites.CharSprite;
 import com.qsr.customspd.sprites.HeroSprite;
 import com.qsr.customspd.sprites.MissileSprite;
+import com.watabou.noosa.Camera;
 import com.watabou.noosa.Game;
 import com.watabou.noosa.Gizmo;
 import com.watabou.noosa.Group;
@@ -205,6 +208,58 @@ class SpecialFx {
 		});
 	}
 
+	private static final float HANG = 0.3f, DROP = 0.13f, STUCK = 0.35f, FADE = 0.3f;
+
+	/** a katana gigante aparece no alto, despenca, crava no chão e some; "hit" é a batida */
+	static void fall(final CharSprite hero, final Char target, final Callback hit, final Callback done) {
+		final Image blade = new Image(Asset.getAssetFilePath(GeneralAsset.JAMES_SPECTRAL_BLADE));
+		final PointF c = target.sprite.center();
+		//a ponta entra no chão, aos pés do alvo
+		final float ground = target.sprite.y + target.sprite.height() - blade.height() + 1;
+		blade.x = Math.round(c.x - blade.width() / 2);
+		blade.alpha(0);
+		hero.parent.addToFront(blade);
+		hero.parent.add(new Play() {
+			private boolean landed = false, ended = false;
+
+			@Override
+			void step() {
+				float t = time;
+				if (t < HANG) {
+					blade.alpha(0.9f * t / HANG);
+					blade.y = ground - 34 - 4 * t / HANG;
+					return;
+				}
+				if (t < HANG + DROP) {
+					float p = (t - HANG) / DROP;
+					blade.alpha(0.95f);
+					blade.y = ground - 38 * (1 - p * p);
+					Fx.frostTrail(new PointF(blade.center().x, blade.y));
+					return;
+				}
+				blade.y = ground;
+				if (!landed) {
+					landed = true;
+					Camera.main.shake(3, 0.25f);
+					Sample.INSTANCE.play(Assets.Sounds.HIT_SLASH, 1, 0.7f);
+					Sample.INSTANCE.play(Assets.Sounds.SHATTER);
+					Fx.iceShatter(target.pos);
+					Fx.ring(target.pos, 0x9FDCFF, 1.4f);
+					hit.call();
+				}
+				float left = HANG + DROP + STUCK + FADE - t;
+				if (left < FADE && !ended) {
+					ended = true;
+					done.call();
+				}
+				if (left <= 0) {
+					blade.killAndErase();
+					killAndErase();
+				} else blade.alpha(0.95f * Math.min(1, left / FADE));
+			}
+		});
+	}
+
 	// ---------- Guerreiro
 
 	private static final float WIND = 0.32f, PUNCH = 0.35f;
@@ -318,6 +373,37 @@ class SpecialFx {
 		}
 		Fx.ring(hero.pos, SOUL[2], 0.6f);
 		Fx.burst(ally.pos, SOUL[1], 10);
+	}
+
+	private static final float ARRIVE = 0.4f, BLOW = 0.22f;
+
+	interface Blow { void by(Char ally); }
+
+	/** cada aliado faz o gesto do golpe na sua vez; o golpe vale no meio do gesto */
+	static void assault(CharSprite hero, final ArrayList<Char> allies, final Char target, final Blow blow, final Callback done) {
+		hero.parent.add(new Play() {
+			private int raised = 0, struck = 0;
+
+			@Override
+			void step() {
+				if (raised < allies.size() && time >= ARRIVE + raised * BLOW) {
+					final CharSprite s = allies.get(raised++).sprite;
+					if (s != null) s.attack(target.pos, new Callback() {
+						@Override
+						public void call() {
+							s.idle();
+						}
+					});
+				}
+				if (struck < allies.size() && time >= ARRIVE + 0.12f + struck * BLOW) {
+					Char ally = allies.get(struck++);
+					if (target.isAlive()) Fx.slash(target.pos, struck % 2 == 1 ? 0xFFFFFF : SOUL[2]);
+					Sample.INSTANCE.play(Assets.Sounds.HIT_SLASH);
+					blow.by(ally);
+				}
+				if (time >= ARRIVE + allies.size() * BLOW + 0.25f) over(done);
+			}
+		});
 	}
 
 	// ---------- Druida

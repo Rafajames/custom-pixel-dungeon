@@ -5,6 +5,9 @@
   (`Rarity.java` tabelas e poderes, `Forja.java` regras e "de onde vem o dano", `WndForja.java`). Abre no Ferreiro da
   aldeia e na Bancada. Armas/armaduras +15/30/50% (15/30/60 frag., andar 5/25/50); mágicas +35/75/150% (40/80/150,
   andar 30/60/100). Evolução com peças iguais e `Forge.java` foram removidos. Cajado volta com 30% do nível.
+- **Detalhes do dano só com estudo (27/12, pedido do James; versão 1.2):** `Item.studied`, ligado só pelo Pergaminho de Identificação e
+  pelo avaliador. Sem ele a ficha é a do jogo original (sem "de onde vem o dano", sem a frase do grau e sem "Desmontar rende") e a Forja
+  esconde a conta. Identificar pelo uso, talento ou poço não liga. O grau continua no nome e no brilho. Vitrine `avaliador`.
 - **Fragmentos por tipo (26/12, no `main` desde a versão única de 27/12):** arma, armadura, varinha e anel
   têm fragmentos próprios que só servem no mesmo tipo. 10 fragmentos dão +1 num item do tipo (MELHORAR ITEM). A troca
   antiga por Pergaminho de Melhoria saiu. Tabela em `FragmentTable` (aba do diário). Prévia: `fragmentos/previa_tabela_fragmentos_legivel.png`.
@@ -22,6 +25,10 @@
 - **Armas elementais** (Katana de Gelo, Lâmina Trovejante, Martelo Sísmico, Foice Vampírica): ficam,
   exclusivas; desenhos recoloridos do Shattered.
 - Bugigangas do Shattered 4.0 portadas. Encantamentos do SPD 4.0 ajustados.
+- **Habilidade da Duelista nas 9 armas novas (27/12, versão 1.2):** `Weapons.Skill`, cada uma com a da arma original mais parecida.
+  Cortar: trovejante e Aldric; estocada: katana de gelo; golpe pesado: martelo sísmico e porrete; ceifar: as duas foices; furtivo
+  (8 turnos): adaga de caça; combinação: luvas. A força segue o tier de agora, com os números das armas originais. Só a Duelista usa:
+  o Espectral continua com a habilidade apenas nas armas comuns, porque começa com a katana de gelo e já é forte. Vitrine `duelista`.
 - Item novo: `tools/novo-item.py arma|cajado|uso`; receita em `docs/RECEITAS.md`.
 
 - **Comidas (20/12, publicado):** `james/Comidas.java` + `james/Festas.java` (datas do Shattered). Bolos e torta de

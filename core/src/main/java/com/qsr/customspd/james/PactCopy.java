@@ -293,6 +293,14 @@ public class PactCopy extends DirectableAlly {
 		return false;
 	}
 
+	/** golpe certeiro do Ataque Conjunto; com a varinha carregada é um tiro dela, sem aumento */
+	void strike(Char enemy, float power) {
+		if (gear().canZap()) {
+			gear().spendCharge();
+			PactWand.hit(this, gear().wand, enemy);
+		} else attack(enemy, power, 0f, Char.INFINITE_ACCURACY);
+	}
+
 	/** na Defesa ela só luta com quem chega perto do herói ou dela, a não ser que ele mande atacar */
 	private boolean engages(Char enemy) {
 		return gear().posture != PactGear.Posture.DEFENSE || enemy == ordered

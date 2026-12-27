@@ -32,6 +32,7 @@ import java.util.ArrayList;
  * Avaliação em duas etapas:
  * - 1ª (50 ouro): mostra o item e o nível, nunca o grau. Se houver uma opção oculta, avisa.
  * - 2ª (150 ouro): descobre o grau dos raros ou acima. Item comum às vezes não tem nada: aí dá um brinde.
+ * Item já conhecido pelo uso também pode passar pela 1ª: ela libera a explicação do dano na ficha.
  * O aviso é igual para item raro e comum (comum às vezes dá alarme falso), para não entregar a resposta.
  */
 public class Appraiser extends NPC {
@@ -75,6 +76,7 @@ public class Appraiser extends NPC {
 			if (item == null) continue;
 			Rarity.plain(item);
 			item.identify();
+			item.studied = true;
 			a.stock.add(item);
 		}
 		return a;
@@ -82,6 +84,9 @@ public class Appraiser extends NPC {
 
 	/** 1ª avaliação: mostra o tipo e o nível, nunca o grau. Devolve true se há opção oculta (avisa). */
 	public static boolean firstAppraisal(Item item) {
+		item.studied = true;
+		//já conhecido pelo uso: só faltava a explicação do dano
+		if (item.isIdentified() && Rarity.known(item)) return false;
 		//poção, pergaminho, anel e arremesso não têm grau: a 1ª já identifica tudo
 		if (!Rarity.gradable(item)) {
 			item.identify();
@@ -171,11 +176,11 @@ public class Appraiser extends NPC {
 		GameScene.selectItem(new WndBag.ItemSelector() {
 			@Override public String textPrompt() { return Tr.t("Appraise what?") + " (" + cost + Tr.t(" gold") + ")"; }
 			@Override public boolean itemSelectable(Item item) {
-				return !item.isIdentified() || Rarity.hidden(item);
+				return !item.isIdentified() || Rarity.hidden(item) || Forja.canStudy(item);
 			}
 			@Override public void onSelect(Item item) {
 				if (item == null) return;
-				if (item.isIdentified()) { //já passou pela 1ª: vai à 2ª
+				if (item.studied && Rarity.hidden(item)) { //já passou pela 1ª: vai à 2ª
 					askDeep(item);
 					return;
 				}
@@ -184,9 +189,10 @@ public class Appraiser extends NPC {
 					return;
 				}
 				Dungeon.gold -= cost;
+				boolean known = item.isIdentified();
 				boolean hint = firstAppraisal(item);
 				Item.updateQuickslot();
-				GLog.p(Tr.t("The appraiser identified: ") + item.title());
+				GLog.p((known ? Tr.t("The appraiser explained: ") : Tr.t("The appraiser identified: ")) + item.title());
 				if (hint) askDeep(item);
 			}
 		});

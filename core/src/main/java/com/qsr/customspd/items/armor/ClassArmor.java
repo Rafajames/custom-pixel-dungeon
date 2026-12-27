@@ -30,6 +30,7 @@ import com.qsr.customspd.actors.buffs.Buff;
 import com.qsr.customspd.actors.buffs.LockedFloor;
 import com.qsr.customspd.actors.hero.Hero;
 import com.qsr.customspd.actors.hero.abilities.ArmorAbility;
+import com.qsr.customspd.assets.Asset;
 import com.qsr.customspd.assets.GeneralAsset;
 import com.qsr.customspd.effects.Speck;
 import com.qsr.customspd.items.BrokenSeal;
@@ -130,6 +131,7 @@ abstract public class ClassArmor extends Armor {
 		classArmor.curseInfusionBonus = armor.curseInfusionBonus;
 		classArmor.masteryPotionBonus = armor.masteryPotionBonus;
 		classArmor.identify();
+		classArmor.studied = armor.studied;
 
 		classArmor.charge = 50;
 		
@@ -259,6 +261,37 @@ abstract public class ClassArmor extends Armor {
 			});
 
 		}
+	}
+
+	//desenho e nome próprios dos personagens novos; a classe da peça continua a da base, que é a gravada na partida
+	@Override
+	public Asset image() {
+		if (Dungeon.hero != null) switch (Dungeon.hero.heroClass) {
+			case FIGHTER:  return GeneralAsset.JAMES_ARMOR_FIGHTER;
+			case ARCHER:   return GeneralAsset.JAMES_ARMOR_ARCHER;
+			case SPECTRAL: return GeneralAsset.JAMES_ARMOR_SPECTRAL;
+			case SUMMONER: return GeneralAsset.JAMES_ARMOR_SUMMONER;
+			case DRUID:    return GeneralAsset.JAMES_ARMOR_DRUID;
+			default: break;
+		}
+		return super.image();
+	}
+
+	private String ownName() {
+		if (Dungeon.hero != null) switch (Dungeon.hero.heroClass) {
+			case FIGHTER:  return Tr.t("hero's gi");
+			case ARCHER:   return Tr.t("hero's jerkin");
+			case SPECTRAL: return Tr.t("hero's kimono");
+			case SUMMONER: return Tr.t("hero's hooded robe");
+			case DRUID:    return Tr.t("hero's leaf tunic");
+			default: break;
+		}
+		return trueName();
+	}
+
+	@Override
+	public String name() {
+		return glyph != null && (cursedKnown || !glyph.curse()) ? glyph.name( ownName() ) : ownName();
 	}
 
 	@Override

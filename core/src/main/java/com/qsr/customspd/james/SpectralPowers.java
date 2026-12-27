@@ -81,7 +81,28 @@ final class SpectralPowers {
 		}
 	}
 
+	/** Queda Espectral: a katana cai no alvo e corta também quem está ao lado; congelado leva 50% a mais */
+	static void fall(final Fists core, final Hero hero, final Char target){
+		hero.busy();
+		hero.sprite.operate(hero.pos, () -> hero.sprite.idle());
+		SpecialFx.fall(hero.sprite, target, () -> {
+			int cell = target.pos;
+			ArrayList<Char> near = Hit.enemiesNear(cell, 1);
+			int dmg = ClassEdge.strike(hero) * 3;
+			if (target.buff(Frost.class) != null) dmg = dmg * 3 / 2;
+			target.damage(dmg, core);
+			for (Char ch : near) if (ch != target) ch.damage(ClassEdge.strike(hero), core);
+		}, () -> core.finish(hero, FALL, 1f));
+	}
+
 	static boolean choose(Fists core, Hero hero, int power){
+		if (power == MIST){
+			FrostMist.create(hero);
+			hero.sprite.operate(hero.pos, () -> hero.sprite.idle());
+			Sample.INSTANCE.play(Assets.Sounds.GAS);
+			core.finish(hero, power, 1f);
+			return true;
+		}
 		if (power == 32){
 			Buff.prolong(hero, com.qsr.customspd.actors.buffs.Invisibility.class, 10f);
 			Buff.affect(hero, Barrier.class).setShield(10 + hero.lvl * 2);

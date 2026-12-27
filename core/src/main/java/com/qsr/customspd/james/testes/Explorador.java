@@ -1454,11 +1454,13 @@ public class Explorador {
 
 	private static void writeFloor() {
 		Hero h = Dungeon.hero;
+		if (h.heroClass == HeroClass.SPECTRAL || h.heroClass == HeroClass.SUMMONER) event("poderes até aqui: " + powersUsed);
 		int kills = Statistics.enemiesSlain - kills0;
 		int xp = totalXp(h) - xp0;
 		int turns = Math.round(clock() - turns0);
 		long secs = (System.currentTimeMillis() - floorStartMs) / 1000;
 		String build = judge == null ? "" : judge.build();
+		if (h.heroClass == HeroClass.DUELIST) event("habilidades da arma até aqui: " + abilities);
 		csv.append(h.heroClass).append(',').append(floorNumber).append(',').append(floor).append(',').append(Dungeon.depth).append(',')
 				.append(h.lvl).append(',').append(h.HT).append(',').append(h.STR).append(',').append(turns).append(',').append(kills).append(',')
 				.append(dealt).append(',').append(taken).append(',').append(deathsFloor).append(',').append(noFoodFloor).append(',').append(items).append(',')
@@ -1689,10 +1691,35 @@ public class Explorador {
 		}
 	}
 
+	/** JAMES_ARMA=Weapons$IceKatana: joga o trecho com esta arma do jogo, na melhoria da que o herói guardado tinha, e não a troca por outra */
+	private static final String ARM = System.getenv("JAMES_ARMA") == null || System.getenv("JAMES_ARMA").isEmpty() ? null : System.getenv("JAMES_ARMA");
+	private static boolean armed = ARM == null;
+
+	private static boolean chosenArm(Object weapon) {
+		return ARM != null && weapon != null && weapon.getClass().getName().endsWith("." + ARM);
+	}
+
+	private static void arm(Hero hero) {
+		if (armed) return;
+		armed = true;
+		try {
+			MeleeWeapon w = (MeleeWeapon) Class.forName("com.qsr.customspd.james." + ARM).getDeclaredConstructor().newInstance();
+			w.identify();
+			Item old = (Item) hero.belongings.weapon;
+			w.upgrade(old == null ? 0 : old.trueLevel());
+			hero.belongings.weapon = w;
+			w.activate(hero);
+			event("começa com a arma escolhida " + w.name() + " +" + w.trueLevel());
+		} catch (Exception e) {
+			event("ERRO na arma escolhida: " + e);
+		}
+	}
+
 	private static KindOfWeapon lastWeapon, lost;
 
 	/** guarda qual arma a armadilha de desarmar jogou longe */
 	private static void watchWeapon(Hero hero) {
+		arm(hero);
 		KindOfWeapon now = hero.belongings.weapon;
 		if (now == null && lastWeapon != null && !hero.belongings.contains((Item) lastWeapon)) lost = lastWeapon;
 		lastWeapon = now;
@@ -1794,7 +1821,7 @@ public class Explorador {
 		if (hero.belongings.backpack.items.size() >= hero.belongings.backpack.capacity() - 1) {
 			Item worst = null;
 			for (Item it : bag) {
-				if (it.isEquipped(hero) || it.unique) continue;
+				if (it.isEquipped(hero) || it.unique || chosenArm(it)) continue;
 				//a armadilha de desarmar tirou a arma da mão: ele não larga nenhuma até pegar uma de volta
 				if (hero.belongings.weapon == null && it instanceof MeleeWeapon) continue;
 				if (it instanceof MeleeWeapon || it instanceof Armor || (it instanceof MissileWeapon && it != judge.missile)) {
@@ -1883,6 +1910,7 @@ public class Explorador {
 				KindOfWeapon now = hero.belongings.weapon;
 				// a besta na mão atira até em quem encosta: o Besteiro não a larga
 				if (now instanceof SpiritBow && hero.heroClass == HeroClass.ARCHER) continue;
+				if (ARM != null && now != null && (chosenArm(now) || !chosenArm(it))) continue;
 				if (now != null && ((Item) now).cursed) continue; //amaldiçoada: o jogo não deixa trocar
 				if (now == null || judge.weaponScore((KindOfWeapon) it) > judge.weaponScore(now) * 1.1f) {
 					if (now != null) swapped.put((Item) now, ((Item) now).trueLevel());
@@ -1961,7 +1989,7 @@ public class Explorador {
 		}
 		// poderes (energia do livro): usa quando tem
 		if (bell(hero)) return;
-		if (hero.heroClass == HeroClass.ARCHER ? archer(hero, enemy, d, strong) : hero.heroClass == HeroClass.DRUID ? druid(hero, enemy, d, strong) : power(hero, enemy)) return;
+		if (hero.heroClass == HeroClass.ARCHER ? archer(hero, enemy, d, strong) : hero.heroClass == HeroClass.DRUID ? druid(hero, enemy, d, strong) : power(hero, enemy, strong)) return;
 		// inimigo forte: poções de arremesso e pergaminhos de luta
 		if (strong) {
 			for (Item it : bag) {
@@ -2044,12 +2072,17 @@ public class Explorador {
 		if (hero.heroClass != HeroClass.DUELIST || !(hero.belongings.weapon instanceof MeleeWeapon)) return false;
 		MeleeWeapon w = (MeleeWeapon) hero.belongings.weapon;
 		MeleeWeapon.Charger charger = hero.buff(MeleeWeapon.Charger.class);
-		// o florete avança em quem está a 2 casas; as outras armas pedem o inimigo encostado
-		if (d != (w instanceof com.qsr.customspd.items.weapon.melee.Rapier ? 2 : 1)) return false;
+		// o florete e as katanas avançam em quem está a 2 casas; as outras armas pedem o inimigo encostado
+		boolean lunge = w instanceof com.qsr.customspd.items.weapon.melee.Rapier || w instanceof com.qsr.customspd.items.weapon.melee.Katana
+				|| w instanceof com.qsr.customspd.james.Weapons.IceKatana;
+		if (d != (lunge ? 2 : 1)) return false;
 		if (charger == null || charger.charges < w.abilityChargeUse(hero, enemy) || decisions - abilityLast < 3) return false;
 		abilityLast = decisions;
 		w.execute(hero, MeleeWeapon.AC_ABILITY);
-		if (!GameScene.isCellSelecting()) return false;
+		if (!GameScene.isCellSelecting()) {
+			if (!hero.ready) abilities++; //o furtivo das adagas não pede alvo e já gasta o turno
+			return !hero.ready;
+		}
 		GameScene.handleCell(enemy.pos);
 		if (GameScene.isCellSelecting()) GameScene.cancelCellSelector();
 		if (++abilities == 1) event("usou a habilidade da arma pela primeira vez");
@@ -2191,15 +2224,35 @@ public class Explorador {
 	private static final HashMap<String, Integer> powersUsed = new HashMap<>();
 	private static final HashMap<Integer, Integer> powerLast = new HashMap<>();
 
+	private static boolean besideAlly(Mob enemy) {
+		for (Mob m : Dungeon.level.mobs) if (m.alignment == Char.Alignment.ALLY && Dungeon.level.adjacent(m.pos, enemy.pos)) return true;
+		return false;
+	}
+
+	/** Espectral: a névoa contra grupo ou inimigo forte; a katana nos fortes, e guarda energia para ela em vez de gastar nos poderes baratos */
+	private static boolean spectral(Hero hero, Mob enemy, int p, boolean strong, Fists book) {
+		if (p == Fists.FALL) return strong || enemiesNear(enemy.pos, 1) > 1;
+		boolean mist = com.qsr.customspd.actors.blobs.Blob.volumeAt(hero.pos, com.qsr.customspd.james.FrostMist.class) > 0;
+		if (p == Fists.MIST) return !mist && enemy.buff(com.qsr.customspd.actors.buffs.Frost.class) == null && Dungeon.level.distance(hero.pos, enemy.pos) <= 2 && (strong || enemiesNear(hero.pos, 2) > 1);
+		int saving = Fists.unlocked(Fists.FALL) ? Fists.FALL : Fists.unlocked(Fists.MIST) ? Fists.MIST : -1;
+		return saving < 0 || hero.HP < hero.HT * 0.4f || book.energy() >= 90;
+	}
+
 	/** usa um poder do livro, mirando no inimigo, como o jogador tocando no atalho */
-	private static boolean power(Hero hero, Mob enemy) {
+	private static boolean power(Hero hero, Mob enemy, boolean strong) {
 		Fists book = Fists.of(hero);
 		int[] own = Fists.powersOf(hero.heroClass);
 		if (book == null || own == null) return false;
+		if (hero.heroClass == HeroClass.SPECTRAL) { //os da ponta da lista são os mais fortes
+			own = own.clone();
+			for (int i = 0, j = own.length - 1; i < j; i++, j--) { int t = own[i]; own[i] = own[j]; own[j] = t; }
+		}
 		boolean adjacent = Dungeon.level.adjacent(hero.pos, enemy.pos);
 		for (int p : own) {
 			if (p == 18 || p == Fists.SWAP || !Fists.unlocked(p) || !book.canPay(p)) continue;
 			if (Fists.melee(p) && !adjacent) continue;
+			if (hero.heroClass == HeroClass.SPECTRAL && !spectral(hero, enemy, p, strong, book)) continue;
+			if (p == Fists.CHAIN && (adjacent || besideAlly(enemy))) continue; //já está preso na luta: não gasta a corrente
 			if (!Fists.aims(p) && !adjacent && Dungeon.level.distance(hero.pos, enemy.pos) > 3) continue;
 			// poderes sem alvo (invocar, escudo, aura): no máximo um a cada 25 decisões
 			Integer last = powerLast.get(p);

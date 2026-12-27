@@ -668,7 +668,7 @@ public class AutoTest {
 			for (int i = 0; i < Cheats.KEYS.length; i++) Cheats.set(i, i == 0 || i == 1);
 			if (index < 0) {
 				SPDSettings.intro(false);
-				GamesInProgress.selectedClass = Explorador.ON ? Explorador.heroClass() : SpecialShow.ON ? SpecialShow.heroClass() : ExclusiveShow.ON ? ExclusiveShow.heroClass() : CrownShow.ON ? CrownShow.heroClass() : StaffShow.ON || HeroShow.ON ? HeroClass.MAGE : SniperShow.ON ? HeroClass.HUNTRESS : SpikeShow.ON || MetaShow.ON || WindShow.ON || GrassShow.ON ? HeroClass.DRUID : CopyShow.ON || CopyGearCheck.ON || KnightShow.ON ? HeroClass.SUMMONER : FistShow.ON || DanoShow.ON || MasterShow.ON ? HeroClass.FIGHTER : DruidShow.ON || GroveShow.ON ? HeroClass.DRUID : MineShow.ON ? HeroClass.WARRIOR : HeroClass.ARCHER;
+				GamesInProgress.selectedClass = Explorador.ON ? Explorador.heroClass() : SpecialShow.ON ? SpecialShow.heroClass() : ExclusiveShow.ON ? ExclusiveShow.heroClass() : CrownShow.ON ? CrownShow.heroClass() : ArmsShow.ON ? HeroClass.DUELIST : TierPowerShow.ON ? TierPowerShow.heroClass() : StaffShow.ON || HeroShow.ON ? HeroClass.MAGE : SniperShow.ON ? HeroClass.HUNTRESS : SpikeShow.ON || MetaShow.ON || WindShow.ON || GrassShow.ON ? HeroClass.DRUID : CopyShow.ON || CopyGearCheck.ON || KnightShow.ON ? HeroClass.SUMMONER : FistShow.ON || DanoShow.ON || MasterShow.ON ? HeroClass.FIGHTER : DruidShow.ON || GroveShow.ON ? HeroClass.DRUID : MineShow.ON ? HeroClass.WARRIOR : HeroClass.ARCHER;
 				GamesInProgress.curSlot = 1;
 				Dungeon.hero = null;
 				Dungeon.daily = Dungeon.dailyReplay = false;
@@ -778,6 +778,8 @@ public class AutoTest {
 				if (SpecialShow.ON) SpecialShow.frame(DIR);
 				else if (ExclusiveShow.ON) ExclusiveShow.frame(DIR);
 				else if (CrownShow.ON) CrownShow.frame(DIR);
+				else if (ArmsShow.ON) ArmsShow.frame(DIR);
+				else if (TierPowerShow.ON) TierPowerShow.frame(DIR);
 				else if (SnareShow.ON) SnareShow.frame(DIR);
 				else if (GrassShow.ON) GrassShow.frame(DIR);
 				else if (HeroShow.ON) HeroShow.frame(DIR);
@@ -801,6 +803,7 @@ public class AutoTest {
 				else if (WandIdShow.ON) WandIdShow.frame(DIR);
 				else if (BenchShow.ON) BenchShow.frame(DIR);
 				else if (AppraiserShow.ON) AppraiserShow.frame(DIR);
+				else if (MedalShow.ON) MedalShow.frame(DIR);
 				else if (ForjaShow.ON) ForjaShow.frame(DIR);
 				else if (PortalShow.ON) PortalShow.frame(DIR);
 				else if (TownShow.ON) TownShow.frame(DIR);
@@ -987,6 +990,11 @@ public class AutoTest {
 				ItemCheck.run(new ItemCheck.Log() { @Override public void line(String l) { log(l); } });
 			} catch (Throwable e) {
 				log("FALHA conferência de itens: " + e);
+			}
+			try {
+				MedalShow.check(false);
+			} catch (Throwable e) {
+				log("FALHA medalhas: " + e);
 			}
 		}
 		next();

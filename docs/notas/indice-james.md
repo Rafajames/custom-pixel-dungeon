@@ -36,6 +36,7 @@ Notas: [poderes-talentos.md](poderes-talentos.md), [personagens/](personagens/).
 | `Arrows` | Besteiro: munição dos poderes |
 | `StuckArrow` | Desenho da flecha cravada no inimigo |
 | `SpectralPowers` | Espectral: efeitos dos poderes |
+| `FrostMist` | Espectral: a nuvem da Névoa Gélida |
 | `SpectralDouble` | Espectral: o Duplo Espectral |
 | `Phasing` | Espectral: forma de espectro da Máscara |
 | `SummonerPowers` | Invocador: efeitos dos poderes, Necromante e Doppelgänger |
@@ -86,7 +87,7 @@ Notas: [itens-ferreiro.md](itens-ferreiro.md), [equilibrio.md](equilibrio.md).
 
 | Arquivo | O que é |
 |---|---|
-| `Weapons` | Armas novas e as elementais; molde `Weapons.Base` |
+| `Weapons` | Armas novas e as elementais; molde `Weapons.Base` e a habilidade da Duelista de cada uma (`Skill`) |
 | `AldricBlade` | Lâmina de Aldric, prêmio do chefe final |
 | `Enchants` | Encantamentos e maldições do Shattered 4.0 |
 | `SharpenRune` | Runa de Afiar |
@@ -236,13 +237,16 @@ Não mudam a partida. Nota: [publicacao-ci.md](publicacao-ci.md). As prévias ro
 | `testes/Duelo` | Compara a força dos 11 personagens em lutas de verdade. Vitrine `equilibrio` (`duelo.csv`) |
 | `testes/ShotCheck` | Tiro comum da Caçadora e do Besteiro contra armadura: nenhum acerto pode dar 0. Vitrine `tiro` |
 | `testes/CrownShow` | Habilidades da coroa: dano com o soco x com a arma, efeitos novos e talentos trocados. Vitrines `coroa_FIGHTER`, `coroa_ARCHER`, `coroa_SPECTRAL`, `coroa_SUMMONER` |
+| `testes/ArmsShow` | Habilidade da Duelista em cada arma criada para o jogo: efeito, carga e ficha. Vitrine `duelista` |
+| `testes/TierPowerShow` | Névoa Gélida, Queda Espectral, Corrente do Pacto e Ataque Conjunto: prévia e conferência. Vitrines `poderes_SPECTRAL` e `poderes_SUMMONER` |
 | `testes/ReachShow` | Caçadora e Besteiro: golpe com a arma da mão até onde ela alcança, tiro mais longe. Vitrine `alcance` |
 | `testes/GloveCheck` | Dano por turno do Lutador com cada luva e manopla. Vitrine `luvas` |
 | `testes/Explorador` | Robô que joga de verdade (`jogador.yml`). Vitrine `jogador:CLASSE` |
 | `testes/Partida` | Simulação dos 137 andares. Vitrine `partida` |
 | `testes/Jogador` | Escolhas do jogador na simulação |
 | `testes/Vitrine` | Base das cenas e prévia das varinhas. Vitrines `vazio`, `escolha`, `carga`, `carga_fogo` e `extra`; outro nome mostra o vento |
-| `testes/AppraiserShow` | Prévia do Avaliador: aviso da opção oculta, ficha antes e depois da 2ª avaliação. Vitrine `avaliador` |
+| `testes/AppraiserShow` | Prévia do Avaliador: aviso da opção oculta, ficha antes e depois da 2ª avaliação, e a ficha pelo uso e pelo pergaminho. Vitrine `avaliador` |
+| `testes/MedalShow` | Armaduras da coroa e medalhas de vitória próprias: conferência em todo teste e vitrine `medalhas` |
 | `testes/WandIdShow` | Quando uma varinha nova se identifica com o uso, antes e depois de ganhar experiência. Vitrine `varinhaid` |
 | `testes/BenchShow` | Bancada, Forja e Avaliador juntos: o que aceitam, quanto rende o desmonte, grau oculto e o Avaliador na vila. Vitrine `bancada` |
 | `testes/AmuletShow` | Prévia do amuleto falso. Vitrine `amuleto` |

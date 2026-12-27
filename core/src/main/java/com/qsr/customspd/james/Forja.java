@@ -240,8 +240,14 @@ public class Forja {
 		return out;
 	}
 
-	/** a explicação em texto corrido, para a ficha do item */
+	/** ainda dá para pedir a explicação do dano deste item (pergaminho de identificação ou avaliador) */
+	public static boolean canStudy(Item item) {
+		return Rarity.gradable(item) && !item.studied;
+	}
+
+	/** a explicação em texto corrido, para a ficha do item; sem estudo (James, 27/12) a ficha é a do jogo original */
 	public static String info(Item item) {
+		if (!item.studied) return "";
 		if (!Rarity.gradable(item) || Dungeon.hero == null || !item.isIdentified() || !Rarity.known(item)) return Rarity.info(item);
 		StringBuilder sb = new StringBuilder(Rarity.info(item));
 		sb.append(Tr.t("\n\nWhere it comes from: ")).append(item instanceof Armor ? Tr.t("blocking") : Tr.t("damage##forja")).append(":");

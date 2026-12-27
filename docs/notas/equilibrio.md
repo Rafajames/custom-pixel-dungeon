@@ -4,6 +4,35 @@
 aprovação do James (26/12: "Faça conforme você achar melhor, você tem minha aprovação. Depois eu vou conferir tudo"). As seções abaixo que
 dizem "sem publicar", "em branch" ou "esperando o ok" foram escritas antes disso: valem pelos números, não pelo estado.
 
+## Versão 1.2: medição e ajustes (27/12, no `main`, com o ok do James)
+
+- Mortes do robô por andar, onze personagens com o mesmo peso, heróis guardados. "1.1": sementes 321 a 323. "1.2": tudo junto (poderes novos, armas da
+  Duelista, ajustes abaixo), mapas novos, sementes 331 a 333, commit 6aadb45. 292 partidas nas duas medições, nenhuma fechou nem travou.
+
+| Andares | 1.1 | 1.2 | Meta sugerida (do Claude) |
+|---|---|---|---|
+| 2 a 27 | não medido | 0,6 (1 partida de cada) | 1 |
+| 28 a 52 | 1,4 | 2,2 | 2 |
+| 53 a 78 | 2,8 | 2,4 (nada mudado: acaso das partidas) | 3 |
+| 79 a 105 | 2,3 | 3,1 | 4 |
+| 106 a 137 | 4,8 | 4,2 (nada mudado) | 5 |
+
+- **O que mudou** (`Scaling.EASE`): pontos 30 e 51 com +6% de vida e +11% de dano; pontos 79 a 105 com +10% de vida e +12% de dano. Motivo: o 79 ao 105 estava
+  mais fácil que o 53 ao 78.
+- **A coroa com a arma não mudou a dificuldade** (1.0 e 1.1 dão o mesmo).
+- **Invocador, 28 ao 52:** o 0,4 de 3 partidas era acaso. Com 8 partidas, Necromante 0,9 e Doppelgänger 0,7 na 1.1; na 1.2, 1,1 (8) e 0,7 (3). Continua mais fácil
+  que a média, como o Espectral (0,6) e o Lutador (0,7). Testado e descartado, porque quase não mudava: aliados batendo 30% menos, Dreno curando 60% menos,
+  dano recebido 175%. Do 79 em diante ele já morre mais que a média (4,9 e 5,9): não enfraquecer mais.
+- **Quem mais sofre no 28 ao 52:** Clérigo 4,8, Ladino 4,6 e Caçadora 3,3. Três partidas de cada: o acaso ainda pesa (o Ladino deu 0,8 e 2,2 nas medições anteriores).
+- **Espectral com os poderes novos:** o robô aprendeu a guardar energia e usa a Névoa e a Queda dezenas de vezes por partida. 79 ao 105 1,1 com e sem eles;
+  106 ao 137 3,2 com e 2,9 sem (6 partidas de cada). Não ficou mais fácil.
+- **Armas da Duelista** (2 partidas por arma e trecho; 28 ao 52, 53 ao 78, 79 ao 105): luvas 1,9, 3,9, 3,6; foice pequena 2,2, 2,3, 2,6; adaga 1,3, 2,2, 2,1;
+  porrete 1,1, 1,7, 1,9; katana de gelo 0,9, 2,1, 1,8; trovejante 0,6, 1,5, 1,7; martelo 0,6, 1,1, 1,5; foice vampírica 0,3, 0,4, 0,6. Sem arma escolhida, 0,8, 4,9, 2,4.
+  A Lâmina de Aldric não foi medida (só cai no último andar).
+- **Foice vampírica:** não é a habilidade (sem ela, 0,4, 0,6, 0,7), é a cura de um terço do golpe, em qualquer personagem (Ladino 0,4 e Guerreiro 0,6 no 53 ao 78).
+  Com um sexto, 0,3, 0,6, 1,9; com um décimo, 0,4, 1,0, 0,8 (Duelista e Ladino). Ficou um décimo: segue entre as melhores.
+- Robô: `JAMES_ARMA='Weapons$IceKatana'` joga o trecho com a arma escolhida. Números: `/mnt/project-files/jogador/versao-1.2_27-12/partidas.csv`.
+
 ## Invocador e Druida (27/12, com o ok do James para publicar na 1.0)
 
 - **Causa do Invocador fácil:** o Dreno saía umas 15 vezes por andar (28 ao 78). Cada vez curava e, pela Runa Protetora, dava um escudo novo. A energia
@@ -37,7 +66,21 @@ dizem "sem publicar", "em branch" ou "esperando o ok" foram escritas antes disso
 
 - A diferença está dentro do acaso das partidas. Do 79 em diante não foi medido de novo.
 
-## Teto de um golpe (27/12, em branch, espera a próxima versão única)
+## Quatro poderes novos (27/12, versão 1.2)
+
+- Mortes do robô por andar, versão 1.1 e a mesma com os poderes novos, heróis guardados, sementes 321 a 326 (do 28 ao 52, 321 a 332):
+
+| Trecho | Espectral antes | Espectral depois | Doppelgänger antes | Doppelgänger depois |
+|---|---|---|---|---|
+| 28 ao 52 | não medido | não medido | 0,6 | 0,7 |
+| 53 ao 78 | 1,4 | 1,3 | 2,3 | 2,1 |
+| 106 ao 135 | 3,1 | 3,5 | 3,3 | 3,6 |
+
+- Todas as diferenças estão dentro do acaso das partidas. Ninguém ficou mais fácil nem mais difícil de forma visível.
+- **Pouco provado no Espectral:** o robô usou a Névoa Gélida em 1 das 12 partidas e a Queda Espectral em nenhuma (até o 78 o herói fica no
+  nível 34 a 36, e ela abre no 41). A força delas foi conferida só na vitrine. Do Invocador, a Corrente saiu em quase todas até o 78 e o Ataque Conjunto em 5 de 6 do 53 ao 78.
+
+## Teto de um golpe (27/12, no `main` desde a versão 1058)
 
 - Um golpe só tira do herói no máximo **80% da vida máxima** (`ClassEdge.blow`, chamado em `Char.damage`). De vida cheia ele sempre sobra vivo.
 - Quem está com 80% da vida ou menos continua podendo morrer num golpe. Dois golpes seguidos também matam. Inimigos e aliados não têm teto.
