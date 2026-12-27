@@ -63,13 +63,18 @@ public class Pushing extends Actor {
 	
 	@Override
 	protected boolean act() {
-		if (sprite != null) {
-			if (Dungeon.level.heroFOV[from] || Dungeon.level.heroFOV[to]){
-				sprite.visible = true;
-			}
-			if (effect == null) {
-				new Effect();
-			}
+		//quem foi empurrado já não tem figura na tela (morreu ou sumiu no mesmo golpe): não há animação para esperar,
+		//e sem isto o turno nunca acaba e o jogo para
+		if (sprite == null || sprite.parent == null) {
+			Actor.remove( Pushing.this );
+			if (callback != null) callback.call();
+			return true;
+		}
+		if (Dungeon.level.heroFOV[from] || Dungeon.level.heroFOV[to]){
+			sprite.visible = true;
+		}
+		if (effect == null) {
+			new Effect();
 		}
 
 		Actor.remove( Pushing.this );

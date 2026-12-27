@@ -304,8 +304,9 @@
 - Vindo a pé do 48 (33 partidas, sem alívio): 48 a 53 perto de 0,7; 54 a 57 perto de 2,1; 60 em 0,7. O salto está no 54, onde as cavernas
   começam de verdade (o 53 é 0,5). Com a entrada suave o 54 ao 57 deu 2,4 em outros mapas: o efeito não aparece no meio da sorte.
 - Destoam: Duelista 3,3; Invocador 0,3; Lutador 0,9; Espectral 0,9. Os outros, de 1,6 a 2,5.
-- **Trava rara, sem causa achada**: o jogo parou 2 vezes na mesma partida do Besteiro (61 contra o Gnoll Bruto, 68 contra o Capataz), com o turno
-  do herói sem terminar. Não voltou em 24 partidas dele. O robô agora anota o que ficou no ar (`flying()`), para a próxima vez.
+- **Trava rara do Besteiro, consertada (26/12)**: o tiro especial empurrava um inimigo que tinha morrido ou sumido no mesmo tiro (`ArcaneBow.afterShot`
+  chama `Fists.push`), e o `effects/Pushing` esperava para sempre a animação de quem já não tinha figura. Agora ele passa a vez. Vale para os 24 lugares que
+  empurram. Com a maldição "prodigiosa" forçada na besta, 8 partidas do 53 ao 90 pararam 45 vezes antes e nenhuma depois.
 
 ## 79 ao 105 de novo, com o robô corrigido (26/12, branch claude/project-thread-4u8iwn, esperando o ok do James para publicar)
 - O alívio escolhido com o robô antigo ficou forte demais: 1,7 morte por andar (44 partidas), contra a meta sugerida de 4.

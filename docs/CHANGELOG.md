@@ -58,6 +58,10 @@
 - A sala do Tengu não fecha mais o jogo quando as armadilhas se apagam.
 - Golpe em quadro lento não conta mais duas vezes, o que podia fechar o jogo com a habilidade da Duelista.
 
+## Besteiro: o jogo não para mais no meio do turno
+
+- O jogo podia congelar quando o tiro especial do Besteiro empurrava um inimigo que morria ou sumia naquele mesmo tiro. O conserto vale para todo empurrão do jogo.
+
 ## Voltar para um mini chefe
 
 - Sair da luta de um mini chefe sem vencer e voltar depois não fecha mais o jogo: o herói aparece onde a luta começou e ela continua.
