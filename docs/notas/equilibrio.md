@@ -417,3 +417,21 @@
   A pasta tem os do 28 e do 53 (11 classes). O herói volta com tudo o que juntou; o andar é gerado de novo, com a semente da partida.
   Se a dificuldade antes do 28 mudar muito, é preciso guardar heróis novos.
 - Sorte entre mapas é grande: a Caçadora deu 1,1 numa rodada e 2,7 na outra. Não comparar personagens com menos de 8 partidas de cada.
+
+## 53 ao 105 com heróis de partidas de verdade e o robô consertado (26/12, junção 0f5f172 e robô d1f1a88, só medição)
+- **Erros do robô, consertados**: o contador de descansos e o de saída bloqueada só zeravam ao abrir porta trancada (depois de 150 descansos ele não recuperava
+  mais a vida; depois de 40 saídas bloqueadas pulava os andares seguintes sem jogar); Besteiro e Caçadora punham as melhorias na arma de reserva; uma arma
+  amaldiçoada prendia o herói até o fim (uma melhoria solta). Medidas de Besteiro e Caçadora anteriores não valem.
+- 48 partidas, 8 de cada personagem. Druida, Lutador, Espectral e Invocador começam do herói guardado no 53; Besteiro e Caçadora jogam desde o 1º andar.
+
+| Mortes por andar (puxados / outros) | 53 ao 78 | 79 ao 105 |
+| --- | --- | --- |
+| Besteiro | 5,0 (7,8 / 4,4) | 6,0 (8,7 / 5,5) |
+| Caçadora | 3,2 (5,2 / 2,7) | 3,7 (5,6 / 3,3) |
+| Druida | 3,8 (5,1 / 3,5) | 1,6 (3,0 / 1,3) |
+| Lutador | 1,8 (2,3 / 1,7) | 1,0 (1,4 / 0,9) |
+| Espectral | 1,6 (2,6 / 1,4) | 1,1 (2,1 / 0,9) |
+| Invocador | 1,1 (1,7 / 1,0) | 0,4 (0,9 / 0,3) |
+
+- Os 3,6 do 79 ao 105 (herói montado) exageravam: sem o Besteiro e a Caçadora dá 1,0, abaixo da meta sugerida de 4.
+- Falta saber se o Besteiro é fraco ou se o robô joga mal com ele. Uma das 8 partidas da Caçadora deu 11,6 do 79 ao 105 porque ela ficou sem arma.
