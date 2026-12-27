@@ -435,3 +435,9 @@
 
 - Os 3,6 do 79 ao 105 (herói montado) exageravam: sem o Besteiro e a Caçadora dá 1,0, abaixo da meta sugerida de 4.
 - Falta saber se o Besteiro é fraco ou se o robô joga mal com ele. Uma das 8 partidas da Caçadora deu 11,6 do 79 ao 105 porque ela ficou sem arma.
+
+## 106 ao 125 mais difícil (27/12, 74nl7o, sem publicar)
+- Com heróis de verdade (`herois_juncao/`) e o robô consertado, 18 partidas de antes e 18 de depois, nove personagens, sementes 71 e 72 (sem Besteiro e Caçadora, que já dão mais de 6): andares comuns do 106 ao 135 de 2,8 para 3,7 mortes; 106 ao 115 de 1,5 para 3,7; 116 ao 125 de 2,4 para 3,2; puxados de 6,0 para 5,8; Yog de 8,4 para 7,7.
+- `EASE`: 106 em 0,95 de vida e 0,58 de dano; 118 em 0,95 e 0,72; 125 em 0,92 e 0,70; do 128 em diante, igual. Quase tudo em vida. Nos puxados do 106 em diante, a força a mais cai pela metade (`HardFloors.LATE`). Nenhum andar comum bate mais forte do que um puxado de antes.
+- Uma opção mais forte (1,05 e 0,63 no 106) deu 5,0 nos comuns e 6,8 nos puxados: descartada.
+- **Trava do 121 (Olho do Vazio):** `sprite.attack` sem retorno próprio dá um golpe comum fora da vez. Se ele mata um aliado que está atacando, o turno do aliado nunca acaba. Em gesto de chefe, passar sempre um `Callback`.
