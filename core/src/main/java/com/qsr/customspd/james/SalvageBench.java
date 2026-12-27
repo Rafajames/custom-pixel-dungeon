@@ -94,9 +94,9 @@ public class SalvageBench extends NPC {
 		return Tr.t("%d or more", base(item) + (item.levelKnown ? levels(item) : 0) + (grade ? Forja.spent(item) / 2 : 0));
 	}
 
-	/** a linha da ficha do item: quanto ele rende na bancada */
+	/** a linha da ficha do item estudado: quanto ele rende na bancada */
 	public static String info( Item item ) {
-		if (Dungeon.hero == null || !canSalvage(item)) return "";
+		if (Dungeon.hero == null || !item.studied || !canSalvage(item)) return "";
 		return "\n\n" + Tr.t("Dismantling gives: %s %s.", shown(item), Fragments.nameOf(Fragments.kindOf(item)));
 	}
 

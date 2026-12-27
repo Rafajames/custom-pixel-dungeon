@@ -38,7 +38,7 @@ public class ScrollOfIdentify extends InventoryScroll {
 
 	@Override
 	protected boolean usableOnItem(Item item) {
-		return !item.isIdentified() || com.qsr.customspd.james.Rarity.hidden(item);
+		return !item.isIdentified() || com.qsr.customspd.james.Rarity.hidden(item) || com.qsr.customspd.james.Forja.canStudy(item);
 	}
 
 	@Override
@@ -47,6 +47,7 @@ public class ScrollOfIdentify extends InventoryScroll {
 		curUser.sprite.parent.add( new Identification( curUser.sprite.center().offset( 0, -16 ) ) );
 		
 		item.identify();
+		item.studied = true;
 		GLog.i( Messages.get(this, "it_is", item.title()) );
 		
 		Badges.validateItemLevelAquired( item );

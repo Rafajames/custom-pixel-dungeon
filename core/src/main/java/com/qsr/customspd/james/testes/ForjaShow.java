@@ -70,6 +70,7 @@ public class ForjaShow {
 
 	private static <T extends Item> T give(T item, int level) {
 		item.identify();
+		item.studied = true;
 		if (level > 0) item.level(level);
 		item.collect();
 		return item;

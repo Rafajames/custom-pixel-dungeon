@@ -93,6 +93,8 @@ public class Item implements Bundlable {
 	public int rarity = 0;
 	/** o grau foi revelado (pelo uso, pergaminho ou segunda avaliação); a 1ª avaliação não revela */
 	public boolean gradeKnown = false;
+	/** estudado por pergaminho de identificação ou avaliador: só assim a ficha explica o dano (o uso não conta) */
+	public boolean studied = false;
 	/** opção oculta do avaliador: -1 ainda não sorteada, 0 não, 1 sim, 2 já pesquisada */
 	public int hint = -1;
 	/** nível e grau que vieram de presente numa missão: não rendem fragmentos na Bancada (ver james.Prize) */
@@ -567,6 +569,7 @@ public class Item implements Bundlable {
 		bundle.put( "james_rarity", rarity );
 		bundle.put( "james_grade_known", gradeKnown );
 		bundle.put( "james_hint", hint );
+		bundle.put( "james_studied", studied );
 		bundle.put( "james_gift_level", giftLevel );
 		bundle.put( "james_gift_rarity", giftRarity );
 		bundle.put( LEVEL_KNOWN, levelKnown );
@@ -584,6 +587,7 @@ public class Item implements Bundlable {
 		rarity		= bundle.getInt( "james_rarity" );
 		gradeKnown	= bundle.getBoolean( "james_grade_known" );
 		hint		= bundle.getInt( "james_hint" );
+		studied		= bundle.getBoolean( "james_studied" );
 		giftLevel	= bundle.getInt( "james_gift_level" );
 		giftRarity	= bundle.getInt( "james_gift_rarity" );
 		levelKnown	= bundle.getBoolean( LEVEL_KNOWN );
