@@ -80,8 +80,9 @@ public class Alquimista {
 			return;
 		}
 		if (have(hero, id) >= amount(id)) {
+			String thanks = thanks(id); //antes de pagar: depende das páginas que o herói ainda não tem
 			complete(hero, id);
-			GameScene.show(new WndMessage(label + ": " + thanks(id) + QuestLine.next(hero, QuestLine.VILLAGE, id)));
+			GameScene.show(new WndMessage(label + ": " + thanks + QuestLine.next(hero, QuestLine.VILLAGE, id)));
 		} else {
 			GameScene.show(new WndMessage(label + ": " + Tr.t("Not yet. ") + progress(hero, id) + "\n\n" + ask(id)));
 		}
@@ -137,6 +138,7 @@ public class Alquimista {
 
 	static String thanks(int id) {
 		if (id == FRUITS) return Tr.t("Thank you! Take this drink, it will do you good.");
+		if (page(id == POTIONS ? BASIC_PAGES : ADVANCED_PAGES) == null) return Tr.t("Thank you! But you already know every recipe I could teach you. Take this instead.");
 		if (id == POTIONS) return Tr.t("Excellent. Now you know more than most. Here is a page of my guide.");
 		return Tr.t("The gold is well spent. Here is the rare recipe.");
 	}
@@ -197,6 +199,12 @@ public class Alquimista {
 
 	static void give(Item item) {
 		GLog.p(Tr.t("You received: ") + item.title());
+		//a página vai direto para o guia de alquimia: na mochila ela não serve para nada
+		if (item instanceof AlchemyPage) {
+			Document.ALCHEMY_GUIDE.findPage(((AlchemyPage) item).page());
+			GameScene.flashForDocument(Document.ALCHEMY_GUIDE, ((AlchemyPage) item).page());
+			return;
+		}
 		if (!item.collect()) Dungeon.level.drop(item, Dungeon.hero.pos).sprite.drop();
 	}
 
@@ -231,6 +239,7 @@ public class Alquimista {
 		if (Dungeon.gold != 0) return "FAIL alchemist gold: gold not taken";
 		if ((s.questsDone & (1 << GOLD)) == 0) return "FAIL alchemist gold: quest not marked done";
 		int now = hero.belongings.backpack.items.size();
+		if (!allPagesFound && hero.belongings.getItem(AlchemyPage.class) != null) return "FAIL alchemist gold: page left in the bag";
 		return (now > before ? "OK" : "FAIL") + " alchemist gold (all pages found=" + allPagesFound + "): items given=" + (now - before);
 	}
 }
