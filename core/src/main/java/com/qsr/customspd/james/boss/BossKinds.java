@@ -937,7 +937,8 @@ public class BossKinds {
 		@Override public String hint3() { return Tr.t("The Eye fires two rays in a row!"); }
 		@Override protected boolean threePhases() { return true; }
 		@Override protected float takenMul(Object src) { return tired > 0 ? 1.7f : 0.6f; }
-		private boolean again = false;
+		/** again: falta o segundo raio da dupla; second: o próximo raio é o segundo, e depois dele o olho cansa */
+		private boolean again = false, second = false;
 		@Override
 		protected boolean special() {
 			if (tired > 0) {
@@ -964,11 +965,12 @@ public class BossKinds {
 			});
 			hit(cells, 2f, false);
 			Sample.INSTANCE.play(Assets.Sounds.RAY);
-			if (phase >= 3 && !again && tired == 0) { again = true; tired = 0; }
-			else tired = 2;
+			//na última fase são dois raios seguidos e só então ele cansa (antes atirava sem parar e nunca abria a guarda)
+			if (phase >= 3 && !second) again = second = true;
+			else { second = false; tired = 2; }
 		}
-		@Override public void storeInBundle(Bundle b) { super.storeInBundle(b); b.put("tired", tired); b.put("again", again); }
-		@Override public void restoreFromBundle(Bundle b) { super.restoreFromBundle(b); tired = b.getInt("tired"); again = b.getBoolean("again"); }
+		@Override public void storeInBundle(Bundle b) { super.storeInBundle(b); b.put("tired", tired); b.put("again", again); b.put("second", second); }
+		@Override public void restoreFromBundle(Bundle b) { super.restoreFromBundle(b); tired = b.getInt("tired"); again = b.getBoolean("again"); second = b.getBoolean("second"); }
 	}
 
 	/** Lab. espacial: solta gás tóxico em volta; depois do gás, as aberturas ficam expostas */
