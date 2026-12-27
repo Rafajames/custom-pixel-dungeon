@@ -24,6 +24,19 @@ dizem "sem publicar", "em branch" ou "esperando o ok" foram escritas antes disso
 - **Druida: nada mudado.** Na 1051 ela deu 1,8, 2,5, 2,3 e 4,0, perto da média: o que a fazia morrer mais era o robô. A proposta de +1% por nível fica descartada.
 - Robô: poder que não sai não gasta mais a vez, e `JAMES_SUBCLASSE=1` joga com a segunda subclasse (Doppelgänger).
 
+## Coroa com a arma e bônus nas cópias (27/12, em branch, espera o ok do James)
+
+- Dano médio da coroa, soco antes e arma agora (nível 30 com arma +9; nível 50 com +12), antes do fator `ClassEdge.crown`: Besteiro 55 e 41; 88 e 63 (fator 1,35).
+  Espectral 24,7 e 43,5; 39,6 e 60 (0,6). Invocador 30,3 e 29; 48,4 e 40,4 (1,1). Lutador igual, porque o soco dele já conta as luvas.
+- O ajuste do Invocador da 1.0 continua valendo. Mortes do robô por andar, sementes 321 a 326, heróis guardados:
+
+| Trecho | Necromante na 1.0 | Necromante agora | Doppelgänger na 1.0 | Doppelgänger agora |
+|---|---|---|---|---|
+| 28 ao 52 | 0,7 | 0,5 | 0,5 | 0,6 |
+| 53 ao 78 | 2,7 | 2,5 | 2,2 | 2,2 |
+
+- A diferença está dentro do acaso das partidas. Do 79 em diante não foi medido de novo.
+
 ## Teto de um golpe (27/12, em branch, espera a próxima versão única)
 
 - Um golpe só tira do herói no máximo **80% da vida máxima** (`ClassEdge.blow`, chamado em `Char.damage`). De vida cheia ele sempre sobra vivo.

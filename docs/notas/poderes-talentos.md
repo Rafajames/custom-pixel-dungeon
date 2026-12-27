@@ -26,6 +26,17 @@
 - O Pergaminho de Metamorfose não troca nem oferece estes quatro.
 - Se o piloto agradar, os outros oito têm ideias na crítica de 25/12. O Clérigo fica como está.
 
+## Coroa e talentos repetidos (27/12, em branch, espera o ok do James para publicar)
+- O James escolheu cinco dos nove pontos da padronização ("Só os que sugeriu"): 1, 2, 3, 4 e 9. Os pontos 5 a 8 ficam para depois.
+- **Coroa:** as habilidades batem com a arma equipada (`ClassEdge.crownBlow`), com um fator por personagem (`crown`) para a média ficar como era.
+- **Segundo talento da coroa** com efeito, não só dano (`Powers.after`): Soco Meteoro joga longe, Dança das Lâminas deixa lento, Execução assusta,
+  Tempestade de Virotes prende, Virote de Cerco empurra, Colheita de Almas sangra.
+- **Trocados** (`ClassTalents`): gosto da vitória (pressa por morte), pontas farpadas (lento), matilha (seu golpe com aliado ao lado do inimigo),
+  Estandarte (cópias recebem menos dano), Ordem de ataque (as **cópias** batem mais), Magia morta (esqueletos e Cavaleiro batem mais), Ossada (ossos
+  prendem), Fio da morte (inimigo com menos da metade da vida), Último suspiro (energia por morte), Névoa (invisível ao apanhar), Passo do véu
+  (surpresa), Corpo ausente (desvia mais). Os nomes no código não mudaram.
+- O companheiro do Sino não recebe os bônus de aliado. Vitrines `coroa_*` (`CrownShow`).
+
 ## Prender quem chega perto (24/12, aprovado pelo James)
 - Só para quem luta de longe; no mínimo 3 turnos, também nos chefes. Não vem do arco, do cajado, da besta nem do estilingue.
 - Caçadora: veneno na arma de perto, chance por golpe. Druida: vinhas, chance por golpe, só na forma normal. Mago: o escudo
