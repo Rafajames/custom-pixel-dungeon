@@ -1,5 +1,23 @@
 # Changelog
 
+## Versão grande: mais desafio, mais ajuda
+
+- A partida que você já tem continua. Seus fragmentos viram de arma, e as missões de matar recomeçam a contagem.
+- Mais difícil do andar 11 ao 78 e sem o muro do final. Entre um chefe e outro há um andar puxado, e o jogo avisa ao entrar.
+- São 10 Ankhs à venda ao longo do jogo, e há mais ouro, principalmente no começo.
+- Missões em fila nas vilas: quem você ajuda indica a próxima pessoa. Algumas pagam arma rara, épica ou lendária.
+- Dois moradores novos na vila: o avaliador, que identifica itens, e a alquimista, que vende bebidas e dá missões.
+- Armas e armaduras achadas às vezes nascem raras ou melhores. O grau vem escondido até ser revelado.
+- Fragmentos agora têm tipo (arma, armadura, varinha e anel). Com 10 do mesmo tipo, o item ganha +1.
+- A Runa de Teleporte recarrega mais devagar. Com 10 cargas, leva direto a uma vila já aberta.
+- Vários casos em que o jogo parava ou fechava foram consertados.
+
+## Se você já tem uma partida
+
+- A sua partida continua: o herói, a bolsa, a runa e os andares visitados abrem normalmente.
+- Os fragmentos que você já tem viram fragmentos de arma, porque antes eles não tinham tipo.
+- As missões de matar em andamento recomeçam a contagem do zero.
+
 ## Armas e armaduras raras pelo caminho
 
 - Armas e armaduras achadas nos andares às vezes já nascem raras, épicas ou, bem de vez em quando, lendárias. A chance é pequena no começo e cresce até o andar 100.
