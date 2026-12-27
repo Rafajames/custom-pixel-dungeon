@@ -419,7 +419,6 @@
   Se a dificuldade antes do 28 mudar muito, é preciso guardar heróis novos.
 - Sorte entre mapas é grande: a Caçadora deu 1,1 numa rodada e 2,7 na outra. Não comparar personagens com menos de 8 partidas de cada.
 
-<<<<<<< HEAD
 ## Andares 53 a 105 com o herói guardado (26/12, junção 0f5f172, robô com defeito: vale a medição seguinte)
 - Guerreiro, Mago, Ladino, Duelista e Clérigo, 40 partidas (sementes 51 a 58, 4 heróis guardados de cada, 2 mapas por herói). Nenhuma travou. Os
   outros personagens estão na nota da branch 4u8iwn. Mortes por andar, erro entre parênteses:
@@ -452,7 +451,7 @@
   Mais dano ali passa do limite; se um dia precisar, subir a vida.
 - Os mais leves do segundo trecho são o 80 e o 82 ao 84 (perto de 1,5); os mais duros, o 87, o 103 e o Rei dos Anões no 105 (4 a 4,5).
 - Limite: em 11% dos andares o robô ainda fica parado, ou não acha o caminho, e pula para o próximo.
-=======
+
 ## 53 ao 105 com heróis de partidas de verdade e o robô consertado (26/12, junção 0f5f172 e robô d1f1a88, só medição)
 - **Erros do robô, consertados**: o contador de descansos e o de saída bloqueada só zeravam ao abrir porta trancada (depois de 150 descansos ele não recuperava
   mais a vida; depois de 40 saídas bloqueadas pulava os andares seguintes sem jogar); Besteiro e Caçadora punham as melhorias na arma de reserva; uma arma
@@ -529,4 +528,13 @@
 - A de +40% foi descartada: os andares comuns ficavam com mais gente que os puxados, e o aviso do puxado diz o contrário.
 - Golpe direto de inimigo: nenhum tirou metade da vida nas 88 partidas das sementes 71 a 74 e 81 a 84. Só cair no abismo tirou mais, até 65%, e isso não mudou.
 - **Quem sofre mais** (sementes 91 a 94): Druida 7,5, Besteiro 5,5, Mago 4,8, Caçadora 4,4. Quem sofre menos: Invocador e Espectral 1,6, Lutador 1,6, Guerreiro 1,8.
->>>>>>> 199b207
+
+## Teste final do 53 ao 80 no candidato 199b207 (26/12, só teste, nenhum número mudado)
+- 99 partidas, as onze classes, heróis guardados, mapas novos (sementes 201 a 209): **nenhuma fechou, nenhuma travou**, todas até o fim.
+- **1 golpe tirou a vida inteira**, em 147 mil: Gnoll Bruto enfurecido, 170 de 170, no Lutador, andar 65 (puxado), semente 205. O herói tinha ficado
+  frágil (+33% de dano) por causa dos xamãs. Outros 7 golpes diretos tiraram de 91% a 97%, do Bruto e do Quebra-Rochas.
+- Passagem do 78 para o 79 sem salto: 77 com 3,5; 78 (chefe) 1,5; 79 com 3,7; 80 com 2,8. O 53 ao 78 deu 3,1 mortes por andar.
+- Vilas: em Caer Rhew as três missões na ordem certa, aceitas em todas as partidas e pagas; em Camulodun as da Orla, da Lady Fionnuala (1500 de
+  ouro) e do Capitão, com compras no mercador. A do Capitão só foi aceita, porque os monges dele vivem do 85 em diante.
+- Herói preso: não achei. O robô ficou parado em cerca de 1 andar em cada 8. Nas 33 partidas em que anotei o motivo havia caminho, às vezes por porta
+  secreta, menos no 78: ali ele fica parado na sala trancada com o DM-300 vivo e alcançável. Falta ensinar o robô a ir atrás do chefe.
