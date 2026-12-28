@@ -37,7 +37,7 @@ public class Alembic extends Item {
 	public static final String AC_OPEN = "OPEN";
 	public static final String AC_ACID = "ACID";
 
-	public static final int MAX = 120, PER_KILL = 10, COST = 20, CAPACITY = 6, RANGE = 7;
+	public static final int MAX = 120, PER_KILL = 12, COST = 20, CAPACITY = 6, RANGE = 7;
 
 	/** James (28/12): o frasco surpresa não é infinito; recria-se com essência */
 	public static final int MAX_WILD = 6, WILD_COST = 5, START_WILD = 5;
@@ -141,7 +141,9 @@ public class Alembic extends Item {
 
 	/** a Cura gasta o triplo */
 	public static int cost(int kind) {
-		return kind == Alchemist.HEALING ? 3 * COST : COST;
+		//James (28/12): o frasco surpresa ficou mais fraco, então o elemento preparado custa menos
+		if (kind == Alchemist.HEALING) return 3 * COST;
+		return Alchemist.throwable(kind) ? COST * 3 / 4 : COST;
 	}
 
 	/** Experiência ele não prepara: subiria de nível sem parar */
