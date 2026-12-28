@@ -28,7 +28,7 @@
 - Conserto que veio junto: inimigo que dorme e não pode acordar (guardião de cristal fora de alcance, com medo ou
   veneno) não gastava o turno e travava o jogo. Vale também para a mina já publicada na 1.4.
 
-## Mina dos fungos: pronta no branch, esperando o ok do James (28/12)
+## Mina dos fungos: aprovada pelo James e publicada na versão 1.6 (28/12)
 - Quem dá a missão é Eithne, que já era a ferreira de Caer Rhew (vila da 3ª região). O alçapão fica num andar comum perto do 57.
 - Veio do Shattered: o mapa, as sentinelas de veneno, as aranhas e o mato de cogumelos. Lá ela nunca entrou no jogo.
 - É criação nossa (o original só promete na fala do ferreiro): os seis nós nas paredes e a luta do cogumelo gigante. Com

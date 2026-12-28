@@ -1,6 +1,6 @@
 # Changelog
 
-## Próxima versão: a mina dos fungos
+## Versão 1.6: a mina dos fungos
 
 - Eithne, a ferreira de Caer Rhew, também empresta uma picareta: a mina dela fica embaixo das cavernas.
 - Um fungo tomou conta da mina. Sentinelas envenenam quem elas veem, e os cogumelos altos escondem você. Aranhas cospem
