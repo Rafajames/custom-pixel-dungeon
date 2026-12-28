@@ -241,6 +241,7 @@ Não mudam a partida. Nota: [publicacao-ci.md](publicacao-ci.md). As prévias ro
 | `testes/CopyGearCheck` | Equipar a cópia: menu, 12 varinhas, posturas e queda. Vitrine `equipar` tira as fotos |
 | `testes/Balance` | Tabela de equilíbrio |
 | `testes/Bancada` | Mede cada arma, armadura e varinha |
+| `testes/BotAlquimista` | Como o robô joga com o Alquimista: curas, frascos, misturas e ácido |
 | `testes/Builds` | Talentos de cada build usada pelo Duelo |
 | `testes/Duelo` | Compara a força dos 11 personagens em lutas de verdade. Vitrine `equilibrio` (`duelo.csv`) |
 | `testes/ShotCheck` | Tiro comum da Caçadora e do Besteiro contra armadura: nenhum acerto pode dar 0. Vitrine `tiro` |

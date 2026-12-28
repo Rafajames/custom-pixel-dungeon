@@ -135,6 +135,10 @@ public class Duelo {
 			add("dragao", HeroClass.ARCHER, HeroSubClass.HUNTER, 37, 31);
 			add("dragao", HeroClass.ARCHER, HeroSubClass.MARKSMAN, 37, 31);
 			add("estilingue", HeroClass.DRUID, ElementalForm.SUBCLASS);
+			add("acido", HeroClass.ALCHEMIST, HeroSubClass.ELIXIRIST);
+			add("acido", HeroClass.ALCHEMIST, HeroSubClass.MIXER);
+			add("frascos", HeroClass.ALCHEMIST, HeroSubClass.ELIXIRIST);
+			add("frascos", HeroClass.ALCHEMIST, HeroSubClass.MIXER);
 			for (Style s : STYLES.toArray(new Style[0])) if (s.sub == HeroSubClass.NONE) STYLES.remove(s);
 		}
 		String only = System.getenv("JAMES_CLASSE");
@@ -195,6 +199,8 @@ public class Duelo {
 		STYLES.add(new Style("3 esqueletos", HeroClass.SUMMONER, HeroSubClass.NECROMANCER, 34, 28).servants(3));
 		STYLES.add(new Style("todos os esqueletos", HeroClass.SUMMONER, HeroSubClass.NECROMANCER, 34, 28).servants(-1));
 		add("estilingue", HeroClass.DRUID, none);
+		add("acido", HeroClass.ALCHEMIST, none);
+		add("frascos", HeroClass.ALCHEMIST, none);
 		add("furia", HeroClass.WARRIOR, HeroSubClass.BERSERKER);
 		add("bruxo", HeroClass.MAGE, HeroSubClass.WARLOCK);
 		add("guardia", HeroClass.HUNTRESS, HeroSubClass.WARDEN);
@@ -374,6 +380,7 @@ public class Duelo {
 			AutoTest.log("BUILD " + Builds.NAME + " " + s.cls + " " + s.sub + " nivel=" + stage[0] + ": " + build);
 			hero.HT = hero.HP = Math.round((20 + 5 * (stage[0] - 1)) * (1f + 0.05f * hero.pointsInTalent(Talent.LG_LIFE)));
 		}
+		if (s.cls == HeroClass.ALCHEMIST) BotAlquimista.stock(hero, stage[2]);
 		if (DEFENSE) dress(hero, s, stage);
 		lost = 0;
 		targets.clear();
@@ -437,7 +444,7 @@ public class Duelo {
 	}
 
 	private static boolean ranged(HeroClass cls) {
-		return cls == HeroClass.ARCHER || cls == HeroClass.HUNTRESS || cls == HeroClass.DRUID || cls == HeroClass.MAGE;
+		return cls == HeroClass.ARCHER || cls == HeroClass.HUNTRESS || cls == HeroClass.DRUID || cls == HeroClass.MAGE || cls == HeroClass.ALCHEMIST;
 	}
 
 	private static void arm(Hero hero, Style s, int[] stage) {
@@ -451,6 +458,7 @@ public class Duelo {
 			case DRUID: w = new Weapons.DruidSickle(); break;
 			case MAGE: case SUMMONER: w = new MagesStaff(new WandOfMagicMissile()); break;
 			case HUNTRESS: w = new Shortsword(); break;
+			case ALCHEMIST: w = new com.qsr.customspd.items.weapon.melee.Dagger(); break;
 			default:
 				w = common(stage);
 		}
@@ -619,6 +627,9 @@ public class Duelo {
 				return;
 			case DRUID:
 				hero.belongings.getItem(Slingshot.class).new Pebble().cast(hero, near.pos);
+				return;
+			case ALCHEMIST:
+				if (BotAlquimista.fight(hero, near, targets.size(), true, s.name.equals("frascos")) == null) BotAlquimista.throwAcid(hero, near);
 				return;
 			case MAGE:
 			case SUMMONER:
