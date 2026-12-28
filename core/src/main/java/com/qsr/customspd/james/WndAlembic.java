@@ -5,6 +5,7 @@ import com.qsr.customspd.SPDSettings;
 import com.qsr.customspd.actors.hero.Hero;
 import com.qsr.customspd.items.Item;
 import com.qsr.customspd.items.potions.Potion;
+import com.qsr.customspd.items.weapon.melee.MeleeWeapon;
 import com.qsr.customspd.messages.Messages;
 import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.plants.Plant;
@@ -111,6 +112,20 @@ public class WndAlembic extends Window {
 				protected void onClick() {
 					WndAlembic.this.hide();
 					Alembic.distill(hero, seed);
+				}
+			});
+			rows(row);
+		}
+
+		ArrayList<MeleeWeapon> heavy = Melting.inBag(hero);
+		if (!heavy.isEmpty()) {
+			label(Tr.t("Heavy weapons melt into essence."));
+			row = new ArrayList<>();
+			for (final MeleeWeapon w : heavy) row.add(new Slot(w, "+" + Melting.shown(w)) {
+				@Override
+				protected void onClick() {
+					WndAlembic.this.hide();
+					Melting.ask(hero, w);
 				}
 			});
 			rows(row);

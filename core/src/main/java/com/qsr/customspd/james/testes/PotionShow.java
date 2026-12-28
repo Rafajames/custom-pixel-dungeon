@@ -21,6 +21,7 @@ import com.qsr.customspd.items.wands.Wand;
 import com.qsr.customspd.items.wands.WandOfFireblast;
 import com.qsr.customspd.james.Alchemist;
 import com.qsr.customspd.james.Alembic;
+import com.qsr.customspd.james.Melting;
 import com.qsr.customspd.james.Mixtures;
 import com.qsr.customspd.james.Tonic;
 import com.qsr.customspd.james.WndAlembic;
@@ -88,6 +89,7 @@ public class PotionShow {
 			else if (kind == 2 * Alchemist.KINDS + 1) talent(dir, h, frame - start);
 			else if (kind == 2 * Alchemist.KINDS + 2) rules(h, l);
 			else if (kind <= 2 * Alchemist.KINDS + 2 + Mixtures.COUNT) mixture(dir, h, l, frame - start);
+			else if (kind == 2 * Alchemist.KINDS + 3 + Mixtures.COUNT) melting(dir, h, l, frame - start);
 			else {
 				Game.fixedStep = 0;
 				AutoTest.log((failed == 0 ? "OK" : "FALHA") + " vitrine pocoes, falhas: " + failed);
@@ -445,6 +447,61 @@ public class PotionShow {
 		a.fill(Alchemist.PARALYTIC);
 		kind++;
 		start = frame + 1;
+	}
+
+	/** armas: a leve se equipa, a pesada só derrete */
+	private static void melting(String dir, Hero h, Level l, int f) {
+		Alembic a = Alchemist.alembic(h);
+		if (f == 0) {
+			clear(l);
+			stand(h, l, 1);
+			h.sprite.scale.set(1);
+			for (Class<?> c : com.qsr.customspd.items.Generator.Category.WEP_T1.classes) melee(h, c);
+			for (Class<?> c : com.qsr.customspd.items.Generator.Category.WEP_T2.classes) melee(h, c);
+			for (Class<?> c : com.qsr.customspd.items.Generator.Category.WEP_T3.classes) melee(h, c);
+			for (Class<?> c : com.qsr.customspd.items.Generator.Category.WEP_T4.classes) melee(h, c);
+			for (Class<?> c : com.qsr.customspd.items.Generator.Category.WEP_T5.classes) melee(h, c);
+			com.qsr.customspd.items.weapon.melee.MeleeWeapon axe = new com.qsr.customspd.items.weapon.melee.Greataxe();
+			axe.identify();
+			axe.collect(h.belongings.backpack);
+			com.qsr.customspd.items.weapon.melee.MeleeWeapon sword = new com.qsr.customspd.items.weapon.melee.Sword();
+			sword.upgrade();
+			sword.identify();
+			sword.collect(h.belongings.backpack);
+			check(Melting.inBag(h).size() == 2 && Melting.worth(axe) == 50 && Melting.worth(sword) == 35, "duas pesadas na mochila: 50 e 35");
+			a.essence = 10;
+			GameScene.show(new com.qsr.customspd.windows.WndUseItem(null, axe));
+		}
+		if (f == 8) {
+			shot(dir, "arma_pesada");
+			hide();
+			GameScene.show(new WndAlembic(a, h));
+		}
+		if (f == 16) {
+			shot(dir, "menu_derreter");
+			hide();
+			Melting.ask(h, Melting.inBag(h).get(0));
+		}
+		if (f == 24) {
+			shot(dir, "derreter_pergunta");
+			hide();
+		}
+		if (f == 30) check(Melting.melt(h, Melting.inBag(h).get(0)) && a.essence > 10 && Melting.inBag(h).size() == 1, "derreteu: essência " + a.essence);
+		if (f >= 28 && f < 80 && f % 2 == 0) shot(dir, String.format("derrete_%02d", f));
+		if (f == 80) {
+			a.essence = Alembic.MAX;
+			check(!Melting.melt(h, Melting.inBag(h).get(0)) && Melting.inBag(h).size() == 1, "cheio: não gasta a arma");
+			kind++;
+			start = frame + 1;
+		}
+	}
+
+	private static void melee(Hero h, Class<?> c) {
+		com.qsr.customspd.items.weapon.melee.MeleeWeapon w = (com.qsr.customspd.items.weapon.melee.MeleeWeapon) Reflection.newInstance(c);
+		if (w instanceof com.qsr.customspd.items.weapon.melee.MagesStaff) return;
+		boolean heavy = Melting.heavy(h, w);
+		java.util.ArrayList<String> actions = w.actions(h);
+		check(heavy != actions.contains("EQUIP") && heavy == actions.contains(Melting.AC_MELT), (heavy ? "pesada: " : "leve: ") + w.name() + " (" + w.tier + ")");
 	}
 
 	/** cada mistura filmada; a primeira começa pelo menu e por um frasco ácido */

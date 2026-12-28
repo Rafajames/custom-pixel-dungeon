@@ -35,11 +35,15 @@ https://claude.ai/artifact/CnmBEy3iKK4DXX4vJ51a8J
   Reforçado, Nada se Perde. As faixas 1 e 2 não têm mais os talentos do Mago.
 - As 6 misturas (`Mixtures`), duas por ponto em Mistura Instável: Nuvem Explosiva, Vapor Fervente e Estilhaços de Gelo se jogam;
   Casca Viva, Passo de Sombra e Sangue de Gigante se bebem.
+- Menos armas (`Melting`): ele só equipa as leves (adaga, punhal, lâmina assassina, espadas curtas, florete, sai, luvas, foice,
+  chicote). As outras têm Derreter no lugar de Equipar, também pelo alambique: 10 de essência por tier + 5 por melhoria,
+  pergunta antes, e não deixa derreter com o alambique cheio. Arma única (Lâmina de Aldric) e picareta ficam fora da regra.
+  A lista e os números são do Claude.
 - Prévia e conferência: vitrine `pocoes` (`testes/PotionShow.java`).
 
 ## Falta
 - Ícones próprios das subclasses e os dois frascos de uma vez do Mestre das Misturas.
-- Limite das armas pesadas (derreter em essência), habilidades da coroa, especial, armadura da coroa e medalha próprias.
+- Habilidades da coroa, especial, armadura da coroa e medalha próprias.
 - Ensinar o robô a jogar com ele e medir o equilíbrio. Todos os números são do Claude.
 
 ## Arte

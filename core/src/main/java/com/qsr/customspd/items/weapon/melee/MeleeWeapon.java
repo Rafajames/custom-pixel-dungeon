@@ -82,6 +82,11 @@ public class MeleeWeapon extends Weapon {
 		if (isEquipped(hero) && hero.heroClass.base() == HeroClass.DUELIST){
 			actions.add(AC_ABILITY);
 		}
+		//Alquimista: arma pesada não se equipa, derrete
+		if (com.qsr.customspd.james.Melting.heavy(hero, this)){
+			actions.remove(AC_EQUIP);
+			actions.add(com.qsr.customspd.james.Melting.AC_MELT);
+		}
 		return actions;
 	}
 
@@ -89,6 +94,8 @@ public class MeleeWeapon extends Weapon {
 	public String actionName(String action, Hero hero) {
 		if (action.equals(AC_ABILITY)){
 			return Messages.upperCase(abilityName());
+		} else if (action.equals(com.qsr.customspd.james.Melting.AC_MELT)){
+			return Messages.upperCase(com.qsr.customspd.messages.Tr.t("Melt"));
 		} else {
 			return super.actionName(action, hero);
 		}
@@ -97,6 +104,8 @@ public class MeleeWeapon extends Weapon {
 	@Override
 	public void execute(Hero hero, String action) {
 		super.execute(hero, action);
+
+		if (action.equals(com.qsr.customspd.james.Melting.AC_MELT)) com.qsr.customspd.james.Melting.ask(hero, this);
 
 		if (action.equals(AC_ABILITY)){
 			if (!isEquipped(hero)) {
@@ -362,6 +371,7 @@ public class MeleeWeapon extends Weapon {
 	public String info() {
 
 		String info = desc();
+		if (com.qsr.customspd.james.Melting.heavy(Dungeon.hero, this)) info += "\n\n" + com.qsr.customspd.james.Melting.about(this);
 
 		if (levelKnown) {
 			info += "\n\n" + Messages.get(MeleeWeapon.class, "stats_known", tier, augment.damageFactor(min()), augment.damageFactor(max()), STRReq());
