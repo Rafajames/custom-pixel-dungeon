@@ -1,5 +1,15 @@
 # Changelog
 
+## Versão 1.9: o frasco do Alquimista
+
+- **Frasco surpresa com efeito sorteado a cada arremesso:** Corrosivo, Grudento, Fumaça, Enjoo ou Instável. Os efeitos são mais fracos que os das poções preparadas.
+- O frasco surpresa é limitado: o alambique guarda até seis, e você prepara mais com essência.
+- **Frasco menor e mais fino**, em tubo, com a cor do efeito.
+- **Segure o frasco** no alambique para pôr ele no botão de ação, como as sementes da Druida.
+- **Lista de poções:** o que cada uma faz ao beber e ao jogar, sem depender da cor.
+- Armas pesadas podem ser equipadas, ou derretidas no alambique para virar essência.
+- Poções preparadas de fogo, gelo, gás tóxico e paralisia custam menos essência.
+
 ## Versão 1.8: a Varinha do Vazio
 
 - **A Varinha do Vazio suga os venenos.** Os gases da tela (tóxico, corrosivo, paralisante, de confusão e fedor) são
