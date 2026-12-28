@@ -621,7 +621,7 @@ public class AutoTest {
 					if (!Gdx.files.internal(c.splashArt()).exists() || (c.isNew() && !c.splashArt().contains("james_"))) missing += " " + c.name();
 				log((missing.isEmpty() ? "OK" : "FALHA") + " arte da tela de escolha" + (missing.isEmpty() ? "" : " falta:" + missing));
 				heroSheets();
-				GamesInProgress.selectedClass = HeroClass.DRUID;
+				GamesInProgress.selectedClass = PotionShow.ON ? HeroClass.ALCHEMIST : HeroClass.DRUID;
 				Game.switchScene(com.qsr.customspd.scenes.HeroSelectScene.class);
 			}
 			if (titleFrames == 560) shot("tela_escolha_druida");
@@ -668,7 +668,7 @@ public class AutoTest {
 			for (int i = 0; i < Cheats.KEYS.length; i++) Cheats.set(i, i == 0 || i == 1);
 			if (index < 0) {
 				SPDSettings.intro(false);
-				GamesInProgress.selectedClass = Explorador.ON ? Explorador.heroClass() : SpecialShow.ON ? SpecialShow.heroClass() : ExclusiveShow.ON ? ExclusiveShow.heroClass() : CrownShow.ON ? CrownShow.heroClass() : ArmsShow.ON ? HeroClass.DUELIST : TierPowerShow.ON ? TierPowerShow.heroClass() : StaffShow.ON || HeroShow.ON ? HeroClass.MAGE : SniperShow.ON ? HeroClass.HUNTRESS : SpikeShow.ON || MetaShow.ON || WindShow.ON || GrassShow.ON ? HeroClass.DRUID : CopyShow.ON || CopyGearCheck.ON || KnightShow.ON ? HeroClass.SUMMONER : FistShow.ON || DanoShow.ON || MasterShow.ON ? HeroClass.FIGHTER : DruidShow.ON || GroveShow.ON ? HeroClass.DRUID : MineShow.ON ? HeroClass.WARRIOR : HeroClass.ARCHER;
+				GamesInProgress.selectedClass = Explorador.ON ? Explorador.heroClass() : PotionShow.ON ? HeroClass.ALCHEMIST : SpecialShow.ON ? SpecialShow.heroClass() : ExclusiveShow.ON ? ExclusiveShow.heroClass() : CrownShow.ON ? CrownShow.heroClass() : ArmsShow.ON ? HeroClass.DUELIST : TierPowerShow.ON ? TierPowerShow.heroClass() : StaffShow.ON || HeroShow.ON ? HeroClass.MAGE : SniperShow.ON ? HeroClass.HUNTRESS : SpikeShow.ON || MetaShow.ON || WindShow.ON || GrassShow.ON ? HeroClass.DRUID : CopyShow.ON || CopyGearCheck.ON || KnightShow.ON ? HeroClass.SUMMONER : FistShow.ON || DanoShow.ON || MasterShow.ON ? HeroClass.FIGHTER : DruidShow.ON || GroveShow.ON ? HeroClass.DRUID : MineShow.ON ? HeroClass.WARRIOR : HeroClass.ARCHER;
 				GamesInProgress.curSlot = 1;
 				Dungeon.hero = null;
 				Dungeon.daily = Dungeon.dailyReplay = false;
@@ -779,7 +779,8 @@ public class AutoTest {
 
 		if (Vitrine.ON) {
 			if (frames >= 20) {
-				if (SpecialShow.ON) SpecialShow.frame(DIR);
+				if (PotionShow.ON) PotionShow.frame(DIR);
+				else if (SpecialShow.ON) SpecialShow.frame(DIR);
 				else if (ExclusiveShow.ON) ExclusiveShow.frame(DIR);
 				else if (CrownShow.ON) CrownShow.frame(DIR);
 				else if (ArmsShow.ON) ArmsShow.frame(DIR);

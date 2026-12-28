@@ -33,7 +33,7 @@ class TalentTierTest {
 
     @Test
     fun everyOwnTalentShowsOnce() {
-        for (cls in listOf(HeroClass.FIGHTER, HeroClass.ARCHER, HeroClass.SPECTRAL, HeroClass.SUMMONER, HeroClass.DRUID)) {
+        for (cls in listOf(HeroClass.FIGHTER, HeroClass.ARCHER, HeroClass.SPECTRAL, HeroClass.SUMMONER, HeroClass.DRUID, HeroClass.ALCHEMIST)) {
             for (sub in listOf(HeroSubClass.NONE) + cls.subClasses()) {
                 val shown = hero(cls, sub).talents.flatMap { it.keys }
                 for (t in ClassTalents.of(cls)) assertEquals("$t em $cls $sub", 1, shown.count { it == t })

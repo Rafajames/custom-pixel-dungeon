@@ -167,6 +167,7 @@ public class Badges {
 		VICTORY_SPECTRAL            ( GeneralAsset.VICTORY_SPECTRAL ),
 		VICTORY_SUMMONER            ( GeneralAsset.VICTORY_SUMMONER ),
 		VICTORY_DRUID               ( GeneralAsset.VICTORY_DRUID ),
+		VICTORY_ALCHEMIST           ( GeneralAsset.VICTORY_ALCHEMIST ),
 		VICTORY_ALL_CLASSES         ( GeneralAsset.VICTORY_ALL_CLASSES, true ),
 		DEATH_FROM_ALL              ( GeneralAsset.DEATH_FROM_ALL, true ),
 		BOSS_SLAIN_3_GLADIATOR,
@@ -736,6 +737,7 @@ public class Badges {
 		victoryClassBadges.put(HeroClass.SPECTRAL, Badge.VICTORY_SPECTRAL);
 		victoryClassBadges.put(HeroClass.SUMMONER, Badge.VICTORY_SUMMONER);
 		victoryClassBadges.put(HeroClass.DRUID, Badge.VICTORY_DRUID);
+		victoryClassBadges.put(HeroClass.ALCHEMIST, Badge.VICTORY_ALCHEMIST);
 	}
 
 	private static LinkedHashMap<HeroSubClass, Badge> thirdBossSubclassBadges = new LinkedHashMap<>();

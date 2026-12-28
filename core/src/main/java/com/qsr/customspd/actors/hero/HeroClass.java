@@ -80,14 +80,16 @@ public enum HeroClass {
 	SPECTRAL( HeroSubClass.REAPER, HeroSubClass.VEILWALKER ),
 	SUMMONER( HeroSubClass.NECROMANCER, HeroSubClass.DOPPELGANGER ),
 	DRUID( HeroSubClass.FLAMELORD, HeroSubClass.FROSTLORD ),
-	CLERIC( HeroSubClass.PRIEST, HeroSubClass.PALADIN );
+	CLERIC( HeroSubClass.PRIEST, HeroSubClass.PALADIN ),
+	//as poções são a arma dele (James, 27/12)
+	ALCHEMIST( HeroSubClass.ELIXIRIST, HeroSubClass.MIXER );
 
 	public HeroClass base(){
 		switch (this) {
 			case FIGHTER: case DRUID: case CLERIC: return WARRIOR;
 			case ARCHER: return HUNTRESS;
 			case SPECTRAL: return DUELIST;
-			case SUMMONER: return MAGE;
+			case SUMMONER: case ALCHEMIST: return MAGE;
 			default: return this;
 		}
 	}
@@ -108,6 +110,8 @@ public enum HeroClass {
 					Tr.t("Fights with allies of their own summoning."), Tr.t("The Summoner starts with the _Bell of Pacts_, which opens the powers menu: Summon Ally, Shockwave and Blood Pact. The Necromancer subclass raises the dead and the Doppelganger multiplies.\n\nThe Summoner also starts with a _mage's staff_ holding a _wand of magic missile_, cloth armor, a waterskin and a velvet pouch.\n\nThe Summoner automatically identifies:\n_-_ Scrolls of Identify\n_-_ Potions of Liquid Flame\n_-_ Scrolls of Upgrade")};
 			case DRUID: return new String[]{Tr.t("druid"),
 					Tr.t("Shoots pebbles, seeds and runestones with the slingshot; the effect triggers right where they land."), Tr.t("The Druid starts with a _unique slingshot_: tap it to choose a pebble, a seed or a runestone. The pebbles never run out. She _sees through high grass_, and roots and plants never hold or blind her.\n\nThe Druid also starts with a _small sickle_, _three seeds_ (firebloom, icecap and sungrass), _three throwing stones_, cloth armor, a waterskin and a velvet pouch.\n\nThe Druid automatically identifies:\n_-_ Scrolls of Identify\n_-_ Potions of Healing\n_-_ Scrolls of Rage")};
+			case ALCHEMIST: return new String[]{Tr.t("alchemist"),
+					Tr.t("Potions are his weapon: he drinks them to grow stronger or throws them to attack."), Tr.t("The Alchemist starts with the _pocket alembic_, which brews potions anywhere with the essence of slain enemies. Two equal seeds also become a potion. He uses _few weapons_: his regular attack is an _acid flask_ that never runs out.\n\nThe Alchemist also starts with a _dagger_, two ready flasks (fire and frost), three seeds, cloth armor, a waterskin and a velvet pouch.\n\nThe Alchemist automatically identifies:\n_-_ Scrolls of Identify\n_-_ Potions of Healing\n_-_ Potions of Liquid Flame\n_-_ Potions of Frost")};
 			case CLERIC: return new String[]{Tr.t("cleric"),
 					Tr.t("A servant of the light who casts spells with the Holy Tome, as in Shattered."), Tr.t("The Cleric starts with a _unique Holy Tome_, which casts the spells.\n\nThe Cleric also starts with a _cudgel_, cloth armor, a waterskin and a velvet pouch.\n\nThe Cleric automatically identifies:\n_-_ Scrolls of Identify\n_-_ Potions of Purity\n_-_ Scrolls of Remove Curse")};
 			default: return null;
@@ -120,7 +124,7 @@ public enum HeroClass {
 			//como no Shattered: sem as pedras do Guerreiro, e conhece outra poção e outro pergaminho
 			new com.qsr.customspd.items.potions.PotionOfPurity().identify();
 			new com.qsr.customspd.items.scrolls.ScrollOfRemoveCurse().identify();
-		} else {
+		} else if (this != ALCHEMIST) {
 			String base = base().name().toLowerCase(java.util.Locale.ENGLISH);
 			setUp(JsonConfigRetriever.INSTANCE.retrieveHeroConfig(base), hero);
 		}
@@ -139,6 +143,7 @@ public enum HeroClass {
 		if (this == ARCHER) {
 			equipWeapon(hero, new com.qsr.customspd.james.Weapons.HunterDagger());
 		}
+		if (this == ALCHEMIST) Dungeon.quickslot.setSlot(curQuickslot++, com.qsr.customspd.james.Alchemist.setUp(hero));
 		if (this == DRUID) Dungeon.quickslot.setSlot(curQuickslot++, com.qsr.customspd.james.Druid.setUp(hero));
 
 		com.qsr.customspd.items.artifacts.Artifact treasure = null;
@@ -384,6 +389,7 @@ public enum HeroClass {
 			//Druida: a faixa 4 é passiva e vem do Bosque Escondido (James 22/12), sem habilidade de coroa
 			case DRUID: return new ArmorAbility[0];
 			case SPECTRAL: return new ArmorAbility[]{new com.qsr.customspd.james.Powers.Blades(), new com.qsr.customspd.james.Powers.Execution(), new com.qsr.customspd.james.Powers.Veil()};
+			case ALCHEMIST: return new ArmorAbility[]{new com.qsr.customspd.james.Powers.Cauldron(), new com.qsr.customspd.james.Powers.FlaskRain(), new com.qsr.customspd.james.Powers.Distillation()};
 			case ARCHER: return new ArmorAbility[]{new com.qsr.customspd.james.Powers.Rain(), new com.qsr.customspd.james.Powers.Piercer(), new com.qsr.customspd.james.Powers.Thorns()};
 			case SUMMONER:
 				//o Necromante traz as habilidades que tinha como personagem

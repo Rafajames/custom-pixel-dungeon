@@ -64,7 +64,10 @@ public enum HeroSubClass {
 	HUNTER(GeneralAsset.HERO_ICON_JAMES_ARTIFICE),
 	//Invocador (James 23/12): o Necromante, que era personagem, e o Doppelgänger
 	NECROMANCER(GeneralAsset.HERO_ICON_JAMES_NECROMANTE),
-	DOPPELGANGER(GeneralAsset.HERO_ICON_JAMES_DOPPELGANGER);
+	DOPPELGANGER(GeneralAsset.HERO_ICON_JAMES_DOPPELGANGER),
+	//Alquimista (27/12): quem bebe e quem joga
+	ELIXIRIST(GeneralAsset.HERO_ICON_JAMES_ELIXIRIST),
+	MIXER(GeneralAsset.HERO_ICON_JAMES_MIXER);
 
 	final Asset icon;
 

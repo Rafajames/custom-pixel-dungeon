@@ -106,6 +106,7 @@ public class Prize {
 			case CLERIC:    return of(grade, new Flail(), new WarHammer(), new Weapons.SeismicHammer());
 			case DRUID:     return of(grade, new Sickle(), new WarScythe(), new Weapons.VampireScythe());
 			case SUMMONER:  return of(grade, new AssassinsBlade(), new WarScythe(), new Weapons.VampireScythe());
+			case ALCHEMIST: return of(grade, new Sai(), new AssassinsBlade(), new AssassinsBlade()); //só arma leve (Melting)
 			case FIGHTER:   return of(grade, new Sai(), new Gauntlet(), new Gauntlet());
 			default:        return of(grade, new Longsword(), new Greatsword(), new Weapons.ThunderBlade());
 		}

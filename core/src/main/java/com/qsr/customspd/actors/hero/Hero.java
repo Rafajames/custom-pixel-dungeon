@@ -533,6 +533,7 @@ public class Hero extends Char {
 	
 	@Override
 	public int attackSkill( Char target ) {
+		if (com.qsr.customspd.james.Tonic.sure(this)) return INFINITE_ACCURACY; //Alquimista: frasco ácido com a Visão Mental
 		KindOfWeapon wep = belongings.attackingWeapon();
 		
 		float accuracy = 1;
@@ -697,6 +698,7 @@ public class Hero extends Char {
 
 		dmg = com.qsr.customspd.james.ClassEdge.damage(this, dmg); //bônus por nível de quem ficava para trás
 
+		dmg = com.qsr.customspd.james.Tonic.damage(this, dmg); //Alquimista: Força
 		dmg = com.qsr.customspd.james.MetaForm.damage(this, dmg); //Metamorfa: urso bate mais, pássaro menos
 
 		if (dmg < 0) dmg = 0;
@@ -1416,6 +1418,7 @@ public class Hero extends Char {
 		damage = super.attackProc( enemy, damage );
 		if (buff(com.qsr.customspd.james.Fists.HolyWeapon.class) != null) damage += 2 + lvl/3;
 		com.qsr.customspd.james.ClassSpecial.onHit(this, enemy);
+		com.qsr.customspd.james.Tonic.onHit(this, enemy);
 		com.qsr.customspd.james.ExclusiveTalents.onHit(this);
 		damage = com.qsr.customspd.james.ClassTalents.onHit(this, enemy, damage);
 		damage = com.qsr.customspd.james.FighterTalents.onHit(this, enemy, damage);
@@ -1486,6 +1489,7 @@ public class Hero extends Char {
 	public int defenseProc( Char enemy, int damage ) {
 		com.qsr.customspd.james.Rarity.onDefend(this);
 		com.qsr.customspd.james.ClassSpecial.onDefend(this, enemy);
+		com.qsr.customspd.james.Tonic.onDefend(this, enemy);
 		damage = com.qsr.customspd.james.ClassTalents.onDefend(this, enemy, damage);
 		damage = com.qsr.customspd.james.FighterTalents.onDefend(this, enemy, damage);
 		com.qsr.customspd.james.DruidTalents.onFormDefend(this, enemy);
@@ -1576,7 +1580,7 @@ public class Hero extends Char {
 
 		dmg = (int)Math.ceil(dmg * RingOfTenacity.damageMultiplier( this ));
 		//quem luta de longe ou com invocação aguenta menos; a fome é igual para todos
-		if (!(src instanceof Hunger)) dmg = com.qsr.customspd.james.ClassEdge.taken(this, dmg);
+		if (!(src instanceof Hunger)) dmg = com.qsr.customspd.james.Tonic.taken(this, com.qsr.customspd.james.ClassEdge.taken(this, dmg));
 		dmg = com.qsr.customspd.james.ExclusiveTalents.taken(this, src, dmg);
 		//Placas de Bronze do Artífice
 		dmg = com.qsr.customspd.james.Besteiro.armor(this, src, dmg);
@@ -1912,6 +1916,7 @@ public class Hero extends Char {
 	public void earnExp( int exp, Class source ) {
 		if (com.qsr.customspd.james.Cheats.tripleXp() && source != AscensionChallenge.class) exp *= 3;
 		exp = Math.round(exp * com.qsr.customspd.james.Ending.wisdom(this));
+		if (source != AscensionChallenge.class) exp = com.qsr.customspd.james.Tonic.exp(this, exp); //Alquimista: Experiência
 
 		//xp granted by ascension challenge is only for on-exp gain effects
 		if (source != AscensionChallenge.class) {
@@ -2240,7 +2245,10 @@ public class Hero extends Char {
 
 		super.move( step, travelling);
 		//Druida Elemental: rastro do elemento na casa que ela deixou
-		if (from != pos) com.qsr.customspd.james.ElementalForm.trail(this, from);
+		if (from != pos) {
+			com.qsr.customspd.james.ElementalForm.trail(this, from);
+			com.qsr.customspd.james.Tonic.trail(this, from);
+		}
 		//Druida: Faro de Armadilha
 		if (from != pos) com.qsr.customspd.james.DruidTalents.onMove(this);
 		

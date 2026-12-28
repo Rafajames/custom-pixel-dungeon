@@ -38,7 +38,7 @@ import kotlin.Pair;
 
 /**
  * Especial de quem não tinha (James, 24/12): carrega jogando, acende o botão de ação e não gasta energia, como o Tiro
- * Espiritual da Caçadora (SpiritFocus). Lutador, Besteiro, Espectral e Druida têm sempre; Invocador, Guerreiro e Ladino
+ * Espiritual da Caçadora (SpiritFocus). Lutador, Besteiro, Espectral, Druida e Alquimista têm sempre; Invocador, Guerreiro e Ladino
  * só antes da subclasse, que já traz o botão dela. Os desenhos ficam em SpecialFx.
  */
 public class ClassSpecial extends Buff implements ActionIndicator.Action {
@@ -49,6 +49,9 @@ public class ClassSpecial extends Buff implements ActionIndicator.Action {
 	public static final float JAB = 0.7f, BOLT = 0.7f, HEAVY = 2f;
 	/** alcance da investida, casas que o soco empurra e alcance das adagas e das abelhas */
 	private static final int DASH = 2, PUSH = 2, REACH = 8;
+	/** Reação em Cadeia: dano no primeiro, quantos pega e até onde pula */
+	private static final float SPLASH = 1.5f;
+	private static final int CHAIN = 4, LEAP = 3;
 	private static final int DAGGERS = 3, FREEZE = 3, TRAIL = 6;
 
 	private static final String COUNT = "count";
@@ -71,7 +74,7 @@ public class ClassSpecial extends Buff implements ActionIndicator.Action {
 	public static boolean can(Hero hero) {
 		if (hero == null || hero.heroClass == null) return false;
 		switch (hero.heroClass) {
-			case FIGHTER: case ARCHER: case SPECTRAL: case DRUID: return true;
+			case FIGHTER: case ARCHER: case SPECTRAL: case DRUID: case ALCHEMIST: return true;
 			case SUMMONER: case WARRIOR: case ROGUE: return hero.subClass == HeroSubClass.NONE;
 			default: return false;
 		}
@@ -118,6 +121,11 @@ public class ClassSpecial extends Buff implements ActionIndicator.Action {
 	/** pedrinha, semente ou pedra rúnica do estilingue que acertou */
 	public static void onSling(Hero hero, Char enemy) {
 		if (hero.heroClass == HeroClass.DRUID && enemy.alignment == Char.Alignment.ENEMY) charge(hero);
+	}
+
+	/** frasco do Alquimista que acertou alguém; um arremesso conta uma vez */
+	public static void onFlask(Hero hero) {
+		if (hero.heroClass == HeroClass.ALCHEMIST) charge(hero);
 	}
 
 	public static void charge(Hero hero) {
@@ -220,6 +228,7 @@ public class ClassSpecial extends Buff implements ActionIndicator.Action {
 			case SPECTRAL: dash(hero, enemy); break;
 			case WARRIOR: punch(hero, enemy); break;
 			case DRUID: swarm(hero, enemy); break;
+			case ALCHEMIST: chain(hero, enemy); break;
 			default:
 		}
 	}
@@ -425,6 +434,36 @@ public class ClassSpecial extends Buff implements ActionIndicator.Action {
 		});
 	}
 
+	/** Alquimista: o frasco ácido quebra no inimigo e pula para os que estão perto dele */
+	private void chain(final Hero hero, final Char enemy) {
+		Alembic alembic = Alchemist.alembic(hero);
+		if (alembic == null) return;
+		start(hero);
+		Tonic.reveal(hero);
+		hero.sprite.zap(enemy.pos);
+		Sample.INSTANCE.play(Assets.Sounds.MISS, 1, 1.2f);
+		hop(hero, alembic, hero.sprite, enemy, new ArrayList<Char>());
+	}
+
+	private static void hop(final Hero hero, final Alembic alembic, com.qsr.customspd.sprites.CharSprite from, final Char enemy, final ArrayList<Char> done) {
+		SpecialFx.flask(hero.sprite, from, enemy, alembic.new Acid(), new Callback() {
+			@Override
+			public void call() {
+				Alchemist.hurt(hero, enemy, done.isEmpty() ? SPLASH : 1f);
+				if (enemy.isAlive()) Buff.affect(enemy, com.qsr.customspd.actors.buffs.Ooze.class).set(3f);
+				done.add(enemy);
+				Char next = null;
+				if (done.size() < CHAIN) for (Char c : Alchemist.enemiesNear(enemy.pos, LEAP)) {
+					if (done.contains(c) || !Dungeon.level.heroFOV[c.pos]
+							|| new Ballistica(enemy.pos, c.pos, Ballistica.STOP_SOLID | Ballistica.STOP_TARGET).collisionPos != c.pos) continue;
+					if (next == null || Dungeon.level.distance(enemy.pos, c.pos) < Dungeon.level.distance(enemy.pos, next.pos)) next = c;
+				}
+				if (next == null) end(hero);
+				else hop(hero, alembic, enemy.sprite, next, done);
+			}
+		});
+	}
+
 	// ---------- textos e desenhos
 
 	@Override
@@ -440,6 +479,7 @@ public class ClassSpecial extends Buff implements ActionIndicator.Action {
 			case SUMMONER: return Tr.t("Soul Bond");
 			case WARRIOR: return Tr.t("Mighty Punch");
 			case ROGUE: return Tr.t("Fan of Daggers");
+			case ALCHEMIST: return Tr.t("Chain Reaction");
 			default: return Tr.t("Swarm");
 		}
 	}
@@ -451,6 +491,7 @@ public class ClassSpecial extends Buff implements ActionIndicator.Action {
 			case SPECTRAL: return Tr.t("Rush through one enemy up to 2 tiles away and stop behind it: twice the damage, and it freezes. Ice covers the short path. Every 5 hits charge it.");
 			case SUMMONER: return Tr.t("For 5 turns, the allies you can see take the damage in your place. Every 5 hits from your allies charge it.");
 			case WARRIOR: return Tr.t("Punch an adjacent enemy: more than twice the damage, and it is thrown 2 tiles back. Every 5 hits, given or taken, charge it.");
+			case ALCHEMIST: return Tr.t("The acid flask breaks on an enemy and leaps to the others near it, up to 4 in all, and they keep corroding. Every 5 flasks that hit charge it.");
 			case ROGUE: return Tr.t("Throw a dagger at each enemy in sight, up to 3. Every 3 surprise attacks charge it.");
 			default: return Tr.t("Tiny bees chase the enemy and sting it for 5 turns. If it dies, they move on to the next one. Every 5 slingshot hits charge it.");
 		}
@@ -459,7 +500,7 @@ public class ClassSpecial extends Buff implements ActionIndicator.Action {
 	/** parágrafo da ficha da classe; vazio em quem já tinha o seu */
 	public static String sheet(HeroClass cls) {
 		switch (cls) {
-			case FIGHTER: case ARCHER: case SPECTRAL: case DRUID:
+			case FIGHTER: case ARCHER: case SPECTRAL: case DRUID: case ALCHEMIST:
 				return "\n\n" + Tr.t("Special: ") + "_" + name(cls) + "_. " + about(cls);
 			case SUMMONER: case WARRIOR: case ROGUE:
 				return "\n\n" + Tr.t("Special: ") + "_" + name(cls) + "_. " + about(cls) + Tr.t(" It is replaced when you choose a subclass.");
@@ -491,6 +532,7 @@ public class ClassSpecial extends Buff implements ActionIndicator.Action {
 			case SPECTRAL: return new Pair<>(GeneralAsset.BUFF_JAMES_SPECIAL_CHARGE, GeneralAsset.LARGE_BUFF_JAMES_SPECIAL_CHARGE);
 			case SUMMONER: return new Pair<>(GeneralAsset.BUFF_JAMES_SPECIAL_BOND, GeneralAsset.LARGE_BUFF_JAMES_SPECIAL_BOND);
 			case WARRIOR: return new Pair<>(GeneralAsset.BUFF_JAMES_SPECIAL_PUNCH, GeneralAsset.LARGE_BUFF_JAMES_SPECIAL_PUNCH);
+			case ALCHEMIST: return new Pair<>(GeneralAsset.BUFF_JAMES_SPECIAL_CHAIN, GeneralAsset.LARGE_BUFF_JAMES_SPECIAL_CHAIN);
 			case ROGUE: return new Pair<>(GeneralAsset.BUFF_JAMES_SPECIAL_DAGGERS, GeneralAsset.LARGE_BUFF_JAMES_SPECIAL_DAGGERS);
 			default: return new Pair<>(GeneralAsset.BUFF_JAMES_SPECIAL_SWARM, GeneralAsset.LARGE_BUFF_JAMES_SPECIAL_SWARM);
 		}

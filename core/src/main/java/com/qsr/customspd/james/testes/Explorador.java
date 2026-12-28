@@ -102,7 +102,8 @@ public class Explorador {
 		com.qsr.customspd.james.Slingshot sling = hero.belongings.getItem(com.qsr.customspd.james.Slingshot.class);
 		if (bow != null) bow.identify().upgrade(plus);
 		else if (sling != null) sling.identify().upgrade(plus / 2);
-		if (hero.belongings.weapon instanceof Item && bow == null) ((Item) hero.belongings.weapon).identify().upgrade(sling == null ? plus : plus - plus / 2);
+		if (BotAlquimista.is(hero)) com.qsr.customspd.james.Alchemist.alembic(hero).upgrade(plus);
+		if (hero.belongings.weapon instanceof Item && bow == null && !BotAlquimista.is(hero)) ((Item) hero.belongings.weapon).identify().upgrade(sling == null ? plus : plus - plus / 2);
 		Armor armor = new com.qsr.customspd.items.armor.LeatherArmor();
 		armor.identify();
 		armor.upgrade(plus);
@@ -1048,6 +1049,7 @@ public class Explorador {
 		if (it instanceof Food) return countOf(hero, Food.class) < 4 ? 0 : 99;
 		if (it instanceof PotionOfHealing) return countOf(hero, PotionOfHealing.class) < 3 ? 1 : 99;
 		if (it instanceof ScrollOfUpgrade || it instanceof PotionOfStrength || it instanceof com.qsr.customspd.items.potions.elixirs.ElixirOfMight) return 2;
+		if (BotAlquimista.heavy(hero, it)) return 99;
 		if (it instanceof MeleeWeapon) {
 			KindOfWeapon now = hero.belongings.weapon;
 			return now == null || judge.weaponScore((KindOfWeapon) it) > judge.weaponScore(now) * 1.15f ? 3 : 99;
@@ -1877,6 +1879,11 @@ public class Explorador {
 		for (Item it : bag) {
 			if ((it instanceof PotionOfStrength || it instanceof PotionOfExperience) && use(hero, it, Potion.AC_DRINK, "bebeu " + it.name())) return true;
 		}
+		// Alquimista: sem inimigo por perto, cuida do alambique
+		if (BotAlquimista.is(hero) && nearestEnemy(hero) == null) {
+			String did = BotAlquimista.tend(hero);
+			if (did != null) return used(did);
+		}
 		// melhorias: arma ou armadura, a que estiver mais atrás
 		for (Item it : bag) {
 			if (it instanceof ScrollOfUpgrade) {
@@ -1886,6 +1893,7 @@ public class Explorador {
 				// quem luta de longe melhora o arco ou a besta, e não a arma de reserva
 				SpiritBow bow = hero.belongings.getItem(SpiritBow.class);
 				if (bow != null) w = bow;
+				if (BotAlquimista.is(hero)) w = com.qsr.customspd.james.Alchemist.alembic(hero); // o alambique é a arma dele
 				Item target = a == null || (w != null && w.trueLevel() <= a.trueLevel()) ? w : a;
 				if (target == null) target = a;
 				// Druida: só a foice e a armadura; com o estilingue na divisão ela morria mais (docs/notas/equilibrio.md)
@@ -1902,7 +1910,7 @@ public class Explorador {
 		}
 		// equipamento melhor
 		for (Item it : bag) {
-			if (it.cursed || refused.contains(it)) continue;
+			if (it.cursed || refused.contains(it) || BotAlquimista.heavy(hero, it)) continue;
 			// já saiu do corpo e continua igual: não volta (a nota varia um pouco e ele trocava sem parar, no meio da luta)
 			Integer left = swapped.get(it);
 			if (left != null && it.trueLevel() <= left && (it instanceof Armor ? hero.belongings.armor != null : hero.belongings.weapon != null)) continue;
@@ -1962,6 +1970,7 @@ public class Explorador {
 	/** dá para acertar daqui com o arco, a besta ou o estilingue */
 	private static boolean inShot(Hero hero, Mob m, int d) {
 		if (com.qsr.customspd.james.MetaForm.current(hero) >= 0) return false;
+		if (BotAlquimista.is(hero)) return BotAlquimista.reach(hero, m);
 		if (hero.belongings.getItem(SpiritBow.class) == null
 				&& (hero.belongings.getItem(com.qsr.customspd.james.Slingshot.class) == null || d > com.qsr.customspd.james.Slingshot.range(hero))) return false;
 		return new com.qsr.customspd.mechanics.Ballistica(hero.pos, m.pos, com.qsr.customspd.mechanics.Ballistica.PROJECTILE).collisionPos == m.pos;
@@ -1974,10 +1983,12 @@ public class Explorador {
 				if (it instanceof PotionOfHealing && use(hero, it, Potion.AC_DRINK, "bebeu Poção de Cura com " + hero.HP + "/" + hero.HT + " contra " + enemy.name())) return;
 			}
 		}
+		boolean alchemist = BotAlquimista.is(hero);
+		if (alchemist && hero.HP < hero.HT * 0.35f && BotAlquimista.heal(hero) && used("beber cura do alambique")) return;
 		int d = Dungeon.level.distance(hero.pos, enemy.pos);
 		ArrayList<Item> bag = items(hero);
 		boolean strong = enemy.properties().contains(Char.Property.BOSS) || enemy.properties().contains(Char.Property.MINIBOSS)
-				|| enemy.HP > 4 * Math.max(1, hero.damageRoll());
+				|| enemy.HP > 4 * Math.max(1, alchemist ? BotAlquimista.acid(hero) : hero.damageRoll());
 		// apuro: vida baixa e sem cura
 		if (hero.HP < hero.HT * 0.3f) {
 			for (Item it : bag) {
@@ -1989,6 +2000,10 @@ public class Explorador {
 		}
 		// poderes (energia do livro): usa quando tem
 		if (bell(hero)) return;
+		if (alchemist) {
+			String did = BotAlquimista.fight(hero, enemy, enemiesNear(enemy.pos, 2), strong, true);
+			if (did != null && used(did)) return;
+		}
 		if (hero.heroClass == HeroClass.ARCHER ? archer(hero, enemy, d, strong) : hero.heroClass == HeroClass.DRUID ? druid(hero, enemy, d, strong) : power(hero, enemy, strong)) return;
 		// inimigo forte: poções de arremesso e pergaminhos de luta
 		if (strong) {
@@ -2032,6 +2047,11 @@ public class Explorador {
 		}
 		// Druida: encostado, a pedrinha acerta metade das vezes; ainda assim vale se bater mais que a arma da mão
 		if (hero.heroClass == HeroClass.DRUID && d == 1 && pebble(hero) * 0.5f > judge.weaponScore(hero.belongings.weapon) && shoot(hero, enemy, d)) return;
+		// Alquimista: o frasco ácido, de longe ou encostado
+		if (alchemist && (d > 1 || BotAlquimista.acid(hero) > judge.weaponScore(hero.belongings.weapon)) && BotAlquimista.throwAcid(hero, enemy)) {
+			used("frasco ácido");
+			return;
+		}
 		// com o arco na mão, tocar no inimigo encostado também atira
 		if (hero.belongings.weapon instanceof SpiritBow && shoot(hero, enemy, d)) return;
 		go(hero, enemy.pos);
@@ -2351,16 +2371,16 @@ public class Explorador {
 	private static long watchMs;
 	private static float lastDuration = -1;
 
-	/** JAMES_SUBCLASSE=1: joga com a segunda subclasse (Doppelgänger, por exemplo); sem ela, com a primeira */
+	/** JAMES_SUBCLASSE=1: joga com a segunda subclasse (Doppelgänger, por exemplo); 0 ou sem ela, com a primeira (0 também troca a do herói guardado) */
 	private static final int SUBCLASS = "1".equals(System.getenv("JAMES_SUBCLASSE")) ? 1 : 0;
 
 	/** o herói guardado já vem com a primeira subclasse: troca pela pedida e devolve os pontos dela e os da habilidade da armadura */
 	private static void otherSubclass(Hero hero) {
-		if (SUBCLASS == 0 || HERO_FILE == null || hero.subClass == com.qsr.customspd.actors.hero.HeroSubClass.NONE) return;
+		if (System.getenv("JAMES_SUBCLASSE") == null || HERO_FILE == null || hero.subClass == com.qsr.customspd.actors.hero.HeroSubClass.NONE) return;
 		com.qsr.customspd.actors.hero.HeroSubClass to = hero.heroClass.subClasses()[SUBCLASS];
 		if (hero.subClass == to) return;
 		String old = "SC_" + hero.subClass.name();
-		hero.talents.get(2).keySet().removeIf(t -> t.name().startsWith(old));
+		hero.talents.get(2).keySet().removeIf(t -> t.name().startsWith(old) || t.name().startsWith("AL_") && t != com.qsr.customspd.actors.hero.Talent.AL_BIG_ALEMBIC);
 		hero.subClass = to;
 		com.qsr.customspd.actors.hero.Talent.initSubclassTalents(hero);
 		hero.armorAbility = null;

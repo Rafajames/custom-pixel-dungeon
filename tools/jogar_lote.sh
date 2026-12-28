@@ -40,7 +40,7 @@ fi
 
 [ $# -ge 4 ] || { sed -n 2,12p "$0"; exit 1; }
 mkdir -p "$1"; saida=$(cd "$1" && pwd); trecho=$2; classes=$3; sementes=$4; shift 4
-[ "$classes" = todas ] && classes="FIGHTER ARCHER SPECTRAL SUMMONER DRUID WARRIOR MAGE ROGUE HUNTRESS DUELIST CLERIC"
+[ "$classes" = todas ] && classes="FIGHTER ARCHER SPECTRAL SUMMONER DRUID WARRIOR MAGE ROGUE HUNTRESS DUELIST CLERIC ALCHEMIST"
 [ $# = 0 ] && set -- "atual="
 montagens=$(mktemp -d); trap 'rm -rf "$montagens"' EXIT
 # a primeira montagem é uma cópia do código como está; as outras partem dela e só refazem o que a regra muda

@@ -1,5 +1,17 @@
 # Changelog
 
+## Versão 1.7: o Alquimista
+
+- **Personagem novo:** o Alquimista, um velho barbudo que luta com poções. O frasco ácido é o ataque comum dele e nunca acaba.
+- **Alambique de bolso:** cada inimigo morto dá essência, e a essência vira frasco de poção em qualquer lugar. Duas sementes iguais também viram uma poção.
+- **Beber deixa forte por um tempo**, com o elemento girando em volta dele. **Jogar vira ataque.** Algumas poções servem só para ele.
+- **Só usa armas leves.** As pesadas derretem no alambique e viram essência.
+- Quinze talentos próprios. Um deles junta dois frascos em seis misturas só dele, como a nuvem explosiva.
+- **Mestre dos Elixires** bebe sem gastar a vez e fica mais forte enquanto a poção vale. **Mestre das Misturas** joga dois frascos de uma vez.
+- Botão especial: Reação em Cadeia, um ácido que pula em até quatro inimigos.
+- Coroa: Caldeirão Fervente, Chuva de Frascos ou Grande Destilação. Armadura e medalha de vitória próprias.
+- A medalha de vencer com todos agora pede também o Alquimista.
+
 ## Versão 1.6: a mina dos fungos
 
 - Eithne, a ferreira de Caer Rhew, também empresta uma picareta: a mina dela fica embaixo das cavernas.
