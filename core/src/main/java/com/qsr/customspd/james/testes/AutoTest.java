@@ -2648,9 +2648,41 @@ public class AutoTest {
 			if (ice == null) log("FALHA varinha de gelo: NAO RODOU, nenhum lugar livre em " + Dungeon.levelName);
 			else log((ice.isEmpty() ? "OK" : "FALHA") + " varinha de gelo congela" + ice);
 			log((gas(hero) ? "OK" : "FALHA") + " gas explode");
+			log((voidGas(hero) ? "OK" : "FALHA") + " vazio suga os venenos");
 		} catch (Throwable e) {
 			log("FALHA efeitos: " + e);
 		}
+	}
+
+	/** varinha do vazio (a de verdade, pelo onZap): some todo gás venenoso à vista, e a fumaça comum fica */
+	@SuppressWarnings("unchecked")
+	private static boolean voidGas(Hero hero) {
+		Class<?>[] gases = {com.qsr.customspd.actors.blobs.ToxicGas.class, com.qsr.customspd.actors.blobs.CorrosiveGas.class,
+				com.qsr.customspd.actors.blobs.ParalyticGas.class, com.qsr.customspd.actors.blobs.ConfusionGas.class,
+				com.qsr.customspd.actors.blobs.StenchGas.class};
+		int far = hero.pos;
+		for (int c = 0; c < Dungeon.level.length(); c++) {
+			if (Dungeon.level.heroFOV[c] && Dungeon.level.passable[c]
+					&& Dungeon.level.distance(hero.pos, c) > Dungeon.level.distance(hero.pos, far)) far = c;
+		}
+		int near = hero.pos;
+		for (int n : com.watabou.utils.PathFinder.NEIGHBOURS8) {
+			if (Dungeon.level.passable[hero.pos + n] && com.qsr.customspd.actors.Actor.findChar(hero.pos + n) == null) near = hero.pos + n;
+		}
+		Class<com.qsr.customspd.actors.blobs.SmokeScreen> smoke = com.qsr.customspd.actors.blobs.SmokeScreen.class;
+		for (Class<?> g : gases) com.qsr.customspd.scenes.GameScene.add(com.qsr.customspd.actors.blobs.Blob.seed(far, 20, (Class<? extends com.qsr.customspd.actors.blobs.Blob>) g));
+		com.qsr.customspd.scenes.GameScene.add(com.qsr.customspd.actors.blobs.Blob.seed(far, 20, smoke));
+		new Staves.Void().onZap(new com.qsr.customspd.mechanics.Ballistica(hero.pos, near, com.qsr.customspd.mechanics.Ballistica.STOP_TARGET));
+		String left = "";
+		for (Class<?> g : gases) {
+			if (com.qsr.customspd.actors.blobs.Blob.volumeAt(far, (Class<? extends com.qsr.customspd.actors.blobs.Blob>) g) > 0) left += " " + g.getSimpleName();
+		}
+		boolean kept = com.qsr.customspd.actors.blobs.Blob.volumeAt(far, smoke) > 0;
+		Dungeon.level.blobs.get(smoke).clear(far);
+		com.qsr.customspd.actors.blobs.Blob hole = Dungeon.level.blobs.get(com.qsr.customspd.james.VoidHole.class);
+		if (hole != null) hole.fullyClear();
+		if (!left.isEmpty() || !kept) log("vazio: distancia=" + Dungeon.level.distance(hero.pos, far) + " sobrou=" + left + " fumaca ficou=" + kept);
+		return left.isEmpty() && kept;
 	}
 
 	/** fogo no gás: a nuvem some e quem está nela leva dano */

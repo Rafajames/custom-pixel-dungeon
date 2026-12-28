@@ -7,6 +7,10 @@ import com.qsr.customspd.actors.Actor;
 import com.qsr.customspd.assets.Asset;
 import com.qsr.customspd.actors.Char;
 import com.qsr.customspd.actors.blobs.Blob;
+import com.qsr.customspd.actors.blobs.ConfusionGas;
+import com.qsr.customspd.actors.blobs.CorrosiveGas;
+import com.qsr.customspd.actors.blobs.ParalyticGas;
+import com.qsr.customspd.actors.blobs.StenchGas;
 import com.qsr.customspd.actors.buffs.Adrenaline;
 import com.qsr.customspd.actors.buffs.ArcaneArmor;
 import com.qsr.customspd.actors.buffs.Barrier;
@@ -145,6 +149,7 @@ public class VoidHole extends CountdownBlob {
 		int radius = in == null ? 1 : in[0];
 		ArrayList<Char> near = Hit.enemiesNear(cell, radius);
 		pull(near, cell, 1);
+		swallowGas(cell, radius);
 		int left = value - 1;
 		if (left <= 0) {
 			if (in != null && in[1] > 0) implode(cell, radius, in[1]);
@@ -205,6 +210,44 @@ public class VoidHole extends CountdownBlob {
 			com.qsr.customspd.utils.GLog.i(Tr.t("The void swallows the lock."));
 		}
 		return door;
+	}
+
+	/** engole os gases venenosos à vista (tóxico, corrosivo, paralisante, de confusão e fedor): a nuvem corre para o buraco */
+	public static int swallowGas(int center, int radius) {
+		ArrayList<Integer> cloud = GasBlast.cloudInSight(center, radius);
+		if (cloud.isEmpty()) return 0;
+		//as fumacinhas são sorteadas antes de o gás sumir, para terem a cor dele
+		final ArrayList<int[]> puffs = new ArrayList<>();
+		int each = Math.max(1, Math.min(3, 110 / cloud.size()));
+		for (int cell : cloud) {
+			if (!Dungeon.level.heroFOV[cell]) continue;
+			int color = gasColor(cell);
+			for (int i = 0; i < each; i++) puffs.add(new int[]{cell, color});
+		}
+		GasBlast.clearPuffs();
+		GasBlast.remove(cloud);
+		if (puffs.isEmpty()) return cloud.size();
+		Collections.shuffle(puffs);
+		final PointF c = DungeonTilemap.tileCenterToWorld(center);
+		CellEmitter.center(center).burst(new Emitter.Factory() {
+			@Override
+			public void emit(Emitter e, int index, float x, float y) {
+				int[] p = puffs.get(index % puffs.size());
+				PointF from = DungeonTilemap.tileCenterToWorld(p[0]);
+				((GasPuff) e.recycle(GasPuff.class)).reset(from.x + Random.Float(-8, 8), from.y + Random.Float(-8, 8), c.x, c.y, p[1]);
+			}
+		}, Math.min(150, puffs.size()));
+		Sample.INSTANCE.play(Assets.Sounds.GAS);
+		return cloud.size();
+	}
+
+	/** as mesmas cores das nuvens do jogo (Speck) */
+	private static int gasColor(int cell) {
+		if (Blob.volumeAt(cell, CorrosiveGas.class) > 0) return 0xD59A55;
+		if (Blob.volumeAt(cell, ParalyticGas.class) > 0) return 0xFFFF66;
+		if (Blob.volumeAt(cell, ConfusionGas.class) > 0) return Random.Int(0x1000000) | 0x000080;
+		if (Blob.volumeAt(cell, StenchGas.class) > 0) return 0x003300;
+		return 0x50FF60;
 	}
 
 	/** puxa para o centro, os de perto primeiro; devolve quem se mexeu */
@@ -360,6 +403,49 @@ public class VoidHole extends CountdownBlob {
 				else ((Swirl) e.recycle(Swirl.class)).reset(c.x, c.y, radius * DungeonTilemap.SIZE);
 			}
 		}, amount);
+	}
+
+	/** fumacinha do gás (a mesma textura das nuvens) que corre em curva para o buraco e some lá dentro */
+	public static class GasPuff extends com.watabou.noosa.Image {
+		private float cx, cy, ang, start, turn, left, life;
+
+		public GasPuff() {
+			super(com.qsr.customspd.assets.Asset.getAssetFilePath(com.qsr.customspd.assets.GeneralAsset.STEAM));
+			origin.set(width / 2f, height / 2f);
+		}
+
+		public void reset(float fromX, float fromY, float cx, float cy, int color) {
+			revive();
+			this.cx = cx;
+			this.cy = cy;
+			float dx = fromX - cx, dy = fromY - cy;
+			start = (float) Math.sqrt(dx * dx + dy * dy);
+			ang = (float) Math.atan2(dy, dx);
+			turn = Random.Float(0.5f, 1.1f);
+			//quem está longe chega depois
+			left = life = Random.Float(0.45f, 0.65f) + Math.min(0.6f, start / 200f);
+			hardlight(color);
+			angle = Random.Float(360);
+			angularSpeed = Random.Float(120, 300);
+			place(0);
+		}
+
+		private void place(float p) {
+			//começa devagar e acelera, como sugado
+			float dist = start * (1 - p * p), a = ang + turn * p * p;
+			x = cx + (float) Math.cos(a) * dist - origin.x;
+			y = cy + (float) Math.sin(a) * dist - origin.y;
+			scale.set(1.7f - 1.2f * p * p);
+			am = 0.6f * Math.min(1f, (1 - p) * 6f);
+		}
+
+		@Override
+		public void update() {
+			super.update();
+			left -= com.watabou.noosa.Game.elapsed;
+			if (left <= 0) kill();
+			else place(1 - left / life);
+		}
 	}
 
 	/** partícula de sombra do Shattered que gira e cai no centro: roxa por fora, quase preta no meio */

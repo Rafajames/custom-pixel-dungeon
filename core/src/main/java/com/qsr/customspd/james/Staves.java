@@ -115,7 +115,7 @@ public class Staves {
 	public static class Void extends Base {
 		{ image = GeneralAsset.JAMES_STAFF_VOID; }
 		String label() { return Tr.t("wand of the void"); }
-		String text()  { return Tr.t("Opens a void on the target: pulls in nearby enemies, which collide at its center (more damage the more enemies there are), and erases their beneficial magic. At +10, with a full wand, it can spend 10 charges to swallow a locked door or a locked chest, leaving only the passage and the items. The hole stays open for 2 turns, pulling in anyone who gets close."); }
+		String text()  { return Tr.t("Opens a void on the target: pulls in nearby enemies, which collide at its center (more damage the more enemies there are), and erases their beneficial magic. It also sucks in every poisonous gas in sight. At +10, with a full wand, it can spend 10 charges to swallow a locked door or a locked chest, leaving only the passage and the items. The hole stays open for 2 turns, pulling in anyone who gets close."); }
 
 		//mais forte que os outros cajados novos (pedido do James)
 		@Override public int min(int lvl) { return 4 + lvl; }
@@ -135,6 +135,7 @@ public class Staves {
 			//engolir cadeados só do +10 em diante
 			boolean door = StaffSpecial.extraShot && VoidHole.breakLocks(center);
 			VoidHole.suck(center, 2.5f, 45);
+			VoidHole.swallowGas(center, 2);
 			Sample.INSTANCE.play(Assets.Sounds.DEGRADE);
 			java.util.ArrayList<Char> near = Hit.enemiesNear(center, 2);
 			java.util.ArrayList<Char> moved = VoidHole.pull(new java.util.ArrayList<>(near), center, 2);
