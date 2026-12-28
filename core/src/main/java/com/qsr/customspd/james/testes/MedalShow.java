@@ -28,7 +28,7 @@ import java.util.HashSet;
 public class MedalShow {
 
 	public static final boolean ON = "medalhas".equals(System.getenv("JAMES_VITRINE"));
-	private static final HeroClass[] NEW = {HeroClass.FIGHTER, HeroClass.ARCHER, HeroClass.SPECTRAL, HeroClass.SUMMONER, HeroClass.DRUID};
+	private static final HeroClass[] NEW = {HeroClass.FIGHTER, HeroClass.ARCHER, HeroClass.SPECTRAL, HeroClass.SUMMONER, HeroClass.DRUID, HeroClass.ALCHEMIST};
 
 	private static int step = 0;
 
@@ -68,7 +68,7 @@ public class MedalShow {
 			}
 			log(images.size() == armors, "armors with their own art " + images.size() + "/" + armors);
 			log(names.size() == armors, "armors with their own name " + names);
-			log(Badges.isUnlocked(Badges.Badge.VICTORY_DRUID), "last medal granted");
+			log(Badges.isUnlocked(Badges.Badge.VICTORY_ALCHEMIST), "last medal granted");
 		} finally {
 			hero.heroClass = before;
 			if (!keep) for (Badges.Badge x : Badges.allUnlocked()) if (!had.contains(x)) Badges.disown(x);
@@ -103,9 +103,9 @@ public class MedalShow {
 				}
 				if (at == 15) capture(dir + "/armadura_" + NEW[i] + ".png");
 			}
-			if (step == 110) { closeAll(); grid(); }
-			if (step == 125) capture(dir + "/medalhas_apagadas.png");
-			if (step == 130) { closeAll(); check(true); }
+			if (step == 130) { closeAll(); grid(); }
+			if (step == 145) capture(dir + "/medalhas_apagadas.png");
+			if (step == 150) { closeAll(); check(true); }
 			if (step == 400) grid();
 			if (step == 415) {
 				capture(dir + "/medalhas_ganhas.png");

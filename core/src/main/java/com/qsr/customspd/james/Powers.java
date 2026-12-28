@@ -13,10 +13,12 @@ import com.qsr.customspd.actors.buffs.Chill;
 import com.qsr.customspd.actors.buffs.Cripple;
 import com.qsr.customspd.actors.buffs.Haste;
 import com.qsr.customspd.actors.buffs.Invisibility;
+import com.qsr.customspd.actors.buffs.Ooze;
 import com.qsr.customspd.actors.buffs.Paralysis;
 import com.qsr.customspd.actors.buffs.Poison;
 import com.qsr.customspd.actors.buffs.Roots;
 import com.qsr.customspd.actors.buffs.Terror;
+import com.qsr.customspd.actors.buffs.Vertigo;
 import com.qsr.customspd.actors.hero.Hero;
 import com.qsr.customspd.actors.hero.HeroSubClass;
 import com.qsr.customspd.actors.hero.Talent;
@@ -40,7 +42,7 @@ import java.util.ArrayList;
 public class Powers {
 
 	enum Kind { NOVA, STRIKE, VOLLEY, LINE, FOCUS, SUMMON, RALLY }
-	enum Status { NONE, PARA, BURN, FROST, BLEED, ROOT, POISON, LEECH, HASTE, INVIS }
+	enum Status { NONE, PARA, BURN, FROST, BLEED, ROOT, POISON, LEECH, HASTE, INVIS, ACID, FLASKS, DISTILL }
 
 	public static abstract class Power extends ArmorAbility {
 		private final String label, text;
@@ -71,6 +73,7 @@ public class Powers {
 			switch (Dungeon.hero.heroClass) {
 				case FIGHTER: return share + Tr.t(" of your punch (or of the weapon you hold).");
 				case ARCHER: return share + Tr.t(" of a bolt from your crossbow.");
+				case ALCHEMIST: return share + Tr.t(" of an acid flask.");
 				default: return share + Tr.t(" of a hit with your weapon.");
 			}
 		}
@@ -152,6 +155,7 @@ public class Powers {
 					cure(hero, Math.round(hero.HT * 0.15f * strength));
 					if (status == Status.HASTE) Buff.prolong(hero, Haste.class, 5f + second);
 					if (status == Status.INVIS) Buff.prolong(hero, Invisibility.class, 6f + second);
+					if (status == Status.DISTILL) Alchemist.distillAll(hero, second);
 					break;
 				case SUMMON:
 					Fx.summon(hero);
@@ -183,6 +187,8 @@ public class Powers {
 			for (Char ch : hits) {
 				int dmg = Fists.boost(Math.round(ClassEdge.crownBlow(hero) * mult * strength));
 				Fx.powerHit(hero, ch, kind.name(), status.name());
+				//Chuva de Frascos: cada inimigo recebe um elemento
+				int brew = status == Status.FLASKS ? Alchemist.rainFlask(ch) : -1;
 				total += Math.min(dmg, ch.HP);
 				ch.damage(dmg, this);
 				if (!ch.isAlive()) continue;
@@ -193,6 +199,12 @@ public class Powers {
 					case BLEED: Buff.affect(ch, Bleeding.class).set(3 + hero.lvl / 3f); break;
 					case ROOT: Buff.prolong(ch, Roots.class, 5f); break;
 					case POISON: Buff.affect(ch, Poison.class).set(6 + hero.lvl / 2); break;
+					case ACID: Buff.affect(ch, Ooze.class).set(5f); break;
+					case FLASKS:
+						if (brew == Alchemist.FIRE) Buff.affect(ch, Burning.class).reignite(ch);
+						else if (brew == Alchemist.FROST) Buff.prolong(ch, Chill.class, 8f);
+						else Buff.affect(ch, Poison.class).set(6 + hero.lvl / 2);
+						break;
 					default: break;
 				}
 			}
@@ -219,16 +231,18 @@ public class Powers {
 			switch (kind) {
 				case VOLLEY:
 					if (status == Status.LEECH) return Assets.Sounds.CURSED;
+					if (status == Status.FLASKS) return Assets.Sounds.MISS;
 					if (status == Status.PARA) return Assets.Sounds.LIGHTNING;
 					return status == Status.BLEED ? Assets.Sounds.HIT_SLASH : Assets.Sounds.ATK_CROSSBOW;
 				case LINE: return Assets.Sounds.ATK_CROSSBOW;
-				case FOCUS: return status == Status.INVIS ? Assets.Sounds.MELD : Assets.Sounds.CHARGEUP;
+				case FOCUS: return status == Status.DISTILL ? Assets.Sounds.PUFF : status == Status.INVIS ? Assets.Sounds.MELD : Assets.Sounds.CHARGEUP;
 				case SUMMON: return Assets.Sounds.BONES;
 				case RALLY: return Assets.Sounds.CHALLENGE;
 				case STRIKE: return status == Status.BLEED ? Assets.Sounds.HIT_SLASH : Assets.Sounds.BLAST;
 				default:
 					if (status == Status.ROOT) return Assets.Sounds.PLANT;
 					if (status == Status.POISON) return Assets.Sounds.GAS;
+					if (status == Status.ACID) return Assets.Sounds.SHATTER;
 					return status == Status.FROST ? Assets.Sounds.SHATTER : Assets.Sounds.BLAST;
 			}
 		}
@@ -278,6 +292,28 @@ public class Powers {
 	public static class Adrenaline extends Power {
 		public Adrenaline() { super(Tr.t("Adrenaline"), Tr.t("Haste, shield and healing."), Kind.FOCUS, 0, 0f, Status.HASTE, GeneralAsset.HERO_ICON_JAMES_ADRENALINE,
 				Talent.AB_ADRENALINE_A, Talent.AB_ADRENALINE_B, Talent.AB_ADRENALINE_C); }
+	}
+
+	//Alquimista (James, 27/12: poder dele é de alquimia, nada de outro personagem)
+	public static class Cauldron extends Power {
+		public Cauldron() { super(Tr.t("Boiling Cauldron"), Tr.t("Spills a wave of boiling acid that burns every enemy within 3 tiles and keeps corroding them."), Kind.NOVA, 3, 1.4f, Status.ACID, GeneralAsset.HERO_ICON_JAMES_CAULDRON,
+				Talent.AB_CAULDRON_A, Talent.AB_CAULDRON_B, Talent.AB_CAULDRON_C); }
+	}
+
+	public static class FlaskRain extends Power {
+		public FlaskRain() { super(Tr.t("Rain of Flasks"), Tr.t("A flask of fire, frost or poison falls on each visible enemy."), Kind.VOLLEY, 0, 1.4f, Status.FLASKS, GeneralAsset.HERO_ICON_JAMES_FLASKS,
+				Talent.AB_FLASKS_A, Talent.AB_FLASKS_B, Talent.AB_FLASKS_C); }
+
+		/** Vapores: tontos por 1 turno por ponto */
+		@Override
+		protected void after(Hero hero, ArrayList<Char> hits, Ballistica line, int points) {
+			for (Char ch : hits) if (ch.isAlive()) Buff.prolong(ch, Vertigo.class, points);
+		}
+	}
+
+	public static class Distillation extends Power {
+		public Distillation() { super(Tr.t("Grand Distillation"), Tr.t("Fills the alembic with essence, and the vapors shield and heal you."), Kind.FOCUS, 0, 0f, Status.DISTILL, GeneralAsset.HERO_ICON_JAMES_DISTILL,
+				Talent.AB_DISTILL_A, Talent.AB_DISTILL_B, Talent.AB_DISTILL_C); }
 	}
 
 	public static class Supernova extends Power {

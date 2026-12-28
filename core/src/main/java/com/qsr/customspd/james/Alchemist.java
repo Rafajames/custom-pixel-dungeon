@@ -1,6 +1,10 @@
 package com.qsr.customspd.james;
 
 import com.qsr.customspd.Assets;
+import com.qsr.customspd.effects.Splash;
+import com.watabou.utils.Callback;
+import com.watabou.utils.PointF;
+import com.qsr.customspd.sprites.MissileSprite;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Actor;
 import com.qsr.customspd.actors.Char;
@@ -252,6 +256,7 @@ public final class Alchemist {
 		//Mestre das Misturas: pega uma casa a mais em volta
 		int radius = hero.subClass == HeroSubClass.MIXER ? 2 : 1;
 		ArrayList<Char> near = enemiesNear(cell, radius);
+		if (!near.isEmpty()) ClassSpecial.onFlask(hero);
 		fumes(hero);
 		Tonic.reveal(hero);
 
@@ -271,5 +276,33 @@ public final class Alchemist {
 			hurt(hero, ch, BURST);
 			if (kind == LEVITATION && ch.isAlive()) Buff.prolong(ch, Vertigo.class, 6f);
 		}
+	}
+
+	/** Chuva de Frascos: um frasco cai no inimigo; devolve o elemento dele */
+	static int rainFlask(final Char ch) {
+		final int kind = Random.oneOf(FIRE, FROST, TOXIC);
+		final int cell = ch.pos;
+		if (ch.sprite == null || ch.sprite.parent == null) return kind;
+		PointF to = ch.sprite.center();
+		MissileSprite m = (MissileSprite) ch.sprite.parent.recycle(MissileSprite.class);
+		m.reset(new PointF(to.x, to.y - 70), to, new Alembic.Flask(kind), new Callback() {
+			@Override
+			public void call() {
+				Sample.INSTANCE.play(Assets.Sounds.SHATTER, 0.6f, 1.2f);
+				Splash.at(cell, kind == FIRE ? 0xFF9A28 : kind == FROST ? 0x8ADCFF : 0x7FBF3F, 10);
+				if (kind == FIRE) CellEmitter.get(cell).burst(BlastParticle.FACTORY, 8);
+			}
+		});
+		return kind;
+	}
+
+	/** Grande Destilação: alambique cheio de essência e, com o talento, frascos prontos das poções de atacar que ele conhece */
+	static void distillAll(Hero hero, int ready) {
+		Alembic a = alembic(hero);
+		if (a == null) return;
+		a.gain(Alembic.MAX);
+		ArrayList<Integer> known = new ArrayList<>();
+		for (int k = 0; k < KINDS; k++) if (throwable(k) && Alembic.brewable(k)) known.add(k);
+		for (int i = 0; i < ready && !known.isEmpty(); i++) if (!a.fill(Random.element(known))) break;
 	}
 }

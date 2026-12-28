@@ -389,6 +389,7 @@ public enum HeroClass {
 			//Druida: a faixa 4 é passiva e vem do Bosque Escondido (James 22/12), sem habilidade de coroa
 			case DRUID: return new ArmorAbility[0];
 			case SPECTRAL: return new ArmorAbility[]{new com.qsr.customspd.james.Powers.Blades(), new com.qsr.customspd.james.Powers.Execution(), new com.qsr.customspd.james.Powers.Veil()};
+			case ALCHEMIST: return new ArmorAbility[]{new com.qsr.customspd.james.Powers.Cauldron(), new com.qsr.customspd.james.Powers.FlaskRain(), new com.qsr.customspd.james.Powers.Distillation()};
 			case ARCHER: return new ArmorAbility[]{new com.qsr.customspd.james.Powers.Rain(), new com.qsr.customspd.james.Powers.Piercer(), new com.qsr.customspd.james.Powers.Thorns()};
 			case SUMMONER:
 				//o Necromante traz as habilidades que tinha como personagem

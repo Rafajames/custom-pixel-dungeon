@@ -256,7 +256,7 @@ public class Fx {
 			case "ROOT":
 				ring(cell, 0x4CAF50, radius);
 				break;
-			case "POISON":
+			case "ACID": case "POISON":
 				ring(cell, 0x7FBF3F, radius);
 				for (int i = 0; i < 30; i++){
 					float a = Random.Float(6.283f), r = Random.Float(0.3f, radius) * DungeonTilemap.SIZE;
@@ -286,6 +286,7 @@ public class Fx {
 			burst(cell, 0xE6D6A0, 6);
 			return;
 		}
+		if (status.equals("FLASKS")) return; //o frasco que cai já traz o desenho (Alchemist.rainFlask)
 		if (status.equals("LEECH")) {
 			PointF h = hero.sprite.center();
 			for (int i = 0; i < 12; i++){
@@ -305,7 +306,7 @@ public class Fx {
 			case "FROST": iceSpikes(cell, 0.05f); break;
 			case "ROOT": thornSpikes(cell, 0.05f); break;
 			case "BURN": burst(cell, 0xFFB02E, 10); break;
-			case "POISON": cloud(cell, 0x7FBF3F, 8, 4); break;
+			case "ACID": case "POISON": cloud(cell, 0x7FBF3F, 8, 4); break;
 			case "PARA":
 				if (kind.equals("STRIKE")) { meteor(cell); fireBlast(cell, 3); }
 				else burst(cell, 0x9A7340, 12);
@@ -322,6 +323,10 @@ public class Fx {
 				float a = i * 0.42f, r = 4 + i * 0.3f;
 				dot(c.x + (float)Math.cos(a)*r, c.y + 6 - i*0.6f, 0, -30, i % 2 == 0 ? 0xFFE94D : 0xFFFFFF, 2, 0.5f);
 			}
+		} else if (status.equals("DISTILL")) {
+			vortex(hero.pos, 0x9BDB3C, 1.2f);
+			ring(hero.pos, 0xFFD95A, 1.2f);
+			hero.sprite.emitter().burst(com.qsr.customspd.effects.Speck.factory(com.qsr.customspd.effects.Speck.STEAM), 10);
 		} else if (status.equals("INVIS")) {
 			vortex(hero.pos, 0x6A3AA0, 1.2f);
 			cloud(hero.pos, 0x3A2A55, 12, 6);

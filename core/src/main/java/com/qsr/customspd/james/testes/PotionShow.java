@@ -51,13 +51,13 @@ import java.util.Arrays;
  */
 public class PotionShow {
 
-	public static final boolean ON = "pocoes".equals(System.getenv("JAMES_VITRINE"));
+	public static final boolean ON = "pocoes".equals(System.getenv("JAMES_VITRINE")) || AlchemyShow.ON;
 	private static final int VIDEO = 210, DRINK = 44, THROW = 110;
 
 	private static int frame = -170, start = VIDEO + Alchemist.KINDS * DRINK, kind = 0, wait = 0, failed = 0;
-	private static final ArrayList<Mob> foes = new ArrayList<>();
+	static final ArrayList<Mob> foes = new ArrayList<>();
 
-	private static void check(boolean ok, String what) {
+	static void check(boolean ok, String what) {
 		if (!ok) failed++;
 		AutoTest.log((ok ? "OK" : "FALHA") + " alquimista: " + what);
 	}
@@ -82,7 +82,14 @@ public class PotionShow {
 			h.HP = h.HT;
 			h.exp = 0;
 			for (Gizmo g : Game.scene().snapshot()) if (g instanceof com.qsr.customspd.effects.BadgeBanner) g.killAndErase();
-			if (frame < VIDEO) video(dir, h, l);
+			if (AlchemyShow.ON) {
+				if (AlchemyShow.frame(dir, h, l, frame)) {
+					Game.fixedStep = 0;
+					AutoTest.log((failed == 0 ? "OK" : "FALHA") + " vitrine alquimia, falhas: " + failed);
+					AutoTest.finish();
+					return;
+				}
+			} else if (frame < VIDEO) video(dir, h, l);
 			else if (kind < Alchemist.KINDS) drinks(dir, h, l, (frame - VIDEO) % DRINK);
 			else if (kind < 2 * Alchemist.KINDS) shatters(dir, h, l, frame - start);
 			else if (kind == 2 * Alchemist.KINDS) wands(dir, h, l, frame - start);
@@ -109,11 +116,11 @@ public class PotionShow {
 		return Vitrine.y0 + Vitrine.H / 2;
 	}
 
-	private static int cell(int x) {
+	static int cell(int x) {
 		return Vitrine.cell(Vitrine.x0 + x, row());
 	}
 
-	private static void clear(Level l) {
+	static void clear(Level l) {
 		for (Mob m : l.mobs.toArray(new Mob[0])) {
 			m.destroy();
 			if (m.sprite != null) m.sprite.killAndErase();
@@ -134,7 +141,7 @@ public class PotionShow {
 		}
 	}
 
-	private static Mob foe(Level l, Mob m, int at) {
+	static Mob foe(Level l, Mob m, int at) {
 		m.HP = m.HT = 5000;
 		m.EXP = 0;
 		m.pos = at;
@@ -145,7 +152,7 @@ public class PotionShow {
 		return m;
 	}
 
-	private static void stand(Hero h, Level l, int x) {
+	static void stand(Hero h, Level l, int x) {
 		for (Tonic t : h.buffs(Tonic.class)) t.detach();
 		for (Class c : new Class[]{Haste.class, Invisibility.class, Levitation.class, MindVision.class,
 				com.qsr.customspd.actors.buffs.Healing.class}) Buff.detach(h, c);
@@ -159,7 +166,7 @@ public class PotionShow {
 		GameScene.updateFog();
 	}
 
-	private static void hide() {
+	static void hide() {
 		for (Gizmo g : Game.scene().snapshot()) if (g instanceof Window) ((Window) g).hide();
 	}
 
@@ -334,7 +341,7 @@ public class PotionShow {
 		}
 	}
 
-	private static void points(Hero h, Talent t, int points) {
+	static void points(Hero h, Talent t, int points) {
 		for (java.util.LinkedHashMap<Talent, Integer> tier : h.talents) if (tier.containsKey(t)) tier.put(t, points);
 		if (h.pointsInTalent(t) != points) h.talents.get(2).put(t, points);
 	}
@@ -573,7 +580,7 @@ public class PotionShow {
 		});
 	}
 
-	private static void shot(String dir, String name) {
+	static void shot(String dir, String name) {
 		Pixmap p = Pixmap.createFromFrameBuffer(0, 0, Gdx.graphics.getBackBufferWidth(), Gdx.graphics.getBackBufferHeight());
 		PixmapIO.writePNG(Gdx.files.absolute(dir + "/alq_" + name + ".png"), p, 1, true);
 		p.dispose();

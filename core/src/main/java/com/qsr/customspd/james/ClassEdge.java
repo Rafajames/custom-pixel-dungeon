@@ -93,10 +93,12 @@ public class ClassEdge {
 		}
 	}
 
-	/** base do dano da coroa: um golpe da arma equipada; no Besteiro, um virote da besta */
+	/** base do dano da coroa: um golpe da arma equipada; no Besteiro, um virote da besta; no Alquimista, um frasco ácido */
 	public static int crownBlow(Hero hero) {
 		KindOfWeapon weapon = hero.belongings.weapon();
 		if (hero.heroClass == HeroClass.FIGHTER && (weapon == null || Fists.isGlove(weapon))) return Fists.punch(hero);
+		Alembic alembic = hero.heroClass == HeroClass.ALCHEMIST ? Alchemist.alembic(hero) : null;
+		if (alembic != null) return Math.max(1, Tonic.damage(hero, alembic.acidRoll(hero)));
 		if (hero.heroClass == HeroClass.ARCHER) {
 			SpiritBow bow = hero.belongings.getItem(SpiritBow.class);
 			if (bow != null) weapon = bow;

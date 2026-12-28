@@ -237,6 +237,32 @@ public class Alembic extends Item {
 		});
 	}
 
+	/** Mestre das Misturas: com que frasco este pode ir junto */
+	public ArrayList<Integer> partners(int kind) {
+		ArrayList<Integer> list = new ArrayList<>();
+		for (int k = 0; k < Alchemist.KINDS; k++)
+			if (Alchemist.throwable(k) && flasks[k] >= (k == kind ? 2 : 1)) list.add(k);
+		return list;
+	}
+
+	/** Mestre das Misturas: dois frascos num arremesso só */
+	public void aimTwo(final Hero hero, final int one, final int two) {
+		if (hero.subClass != com.qsr.customspd.actors.hero.HeroSubClass.MIXER || flasks[one] == 0 || !partners(one).contains(two)) return;
+		GameScene.selectCell(new CellSelector.Listener() {
+			@Override
+			public void onSelect(Integer target) {
+				if (target == null || !hero.ready || count(one) == 0 || !partners(one).contains(two)) return;
+				if (!steady(hero)) take(one);
+				if (!steady(hero)) take(two);
+				new Flask(one, two).cast(hero, target);
+			}
+			@Override
+			public String prompt() {
+				return Tr.t("Choose where to throw");
+			}
+		});
+	}
+
 	// ---------- o frasco ácido
 
 	/** cresce com o nível do herói e com as melhorias do alambique, no passo do estilingue da Druida */
@@ -340,8 +366,11 @@ public class Alembic extends Item {
 				Alchemist.flaskHit = true;
 				try {
 					//Ácido Grudento
-					if (curUser.shoot(enemy, this) && enemy.isAlive() && curUser.hasTalent(Talent.AL_STICKY_ACID))
-						Buff.affect(enemy, Ooze.class).set(1 + curUser.pointsInTalent(Talent.AL_STICKY_ACID));
+					if (curUser.shoot(enemy, this)) {
+						if (enemy.alignment == Char.Alignment.ENEMY) ClassSpecial.onFlask(curUser);
+						if (enemy.isAlive() && curUser.hasTalent(Talent.AL_STICKY_ACID))
+							Buff.affect(enemy, Ooze.class).set(1 + curUser.pointsInTalent(Talent.AL_STICKY_ACID));
+					}
 				} finally {
 					Alchemist.flaskHit = false;
 				}
@@ -352,12 +381,27 @@ public class Alembic extends Item {
 	/** frasco preparado em voo */
 	public static class Flask extends Item {
 
-		private int kind = 0;
+		private int kind = 0, second = -1;
 
 		public Flask() {}
 
 		public Flask(int kind) {
 			this.kind = kind;
+		}
+
+		/** dois juntos; o segundo voa atrás, um pouco ao lado */
+		public Flask(int kind, int second) {
+			this.kind = kind;
+			this.second = second;
+		}
+
+		@Override
+		public void cast(Hero user, int dst) {
+			super.cast(user, dst);
+			if (second < 0 || user.sprite == null || user.sprite.parent == null) return;
+			com.watabou.utils.PointF a = user.sprite.center(), b = com.qsr.customspd.tiles.DungeonTilemap.tileCenterToWorld(throwPos(user, dst));
+			((com.qsr.customspd.sprites.MissileSprite) user.sprite.parent.recycle(com.qsr.customspd.sprites.MissileSprite.class))
+					.reset(new com.watabou.utils.PointF(a.x, a.y - 7), new com.watabou.utils.PointF(b.x, b.y - 7), new Flask(second), null);
 		}
 
 		@Override
@@ -384,6 +428,7 @@ public class Alembic extends Item {
 		public void onThrow(int cell) {
 			Dungeon.level.pressCell(cell);
 			Alchemist.burst(curUser, kind, cell);
+			if (second >= 0) Alchemist.burst(curUser, second, cell);
 		}
 	}
 

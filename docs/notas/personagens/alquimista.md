@@ -39,11 +39,18 @@ https://claude.ai/artifact/CnmBEy3iKK4DXX4vJ51a8J
   chicote). As outras têm Derreter no lugar de Equipar, também pelo alambique: 10 de essência por tier + 5 por melhoria,
   pergunta antes, e não deixa derreter com o alambique cheio. Arma única (Lâmina de Aldric) e picareta ficam fora da regra.
   A lista e os números são do Claude.
+- Especial (botão, `ClassSpecial.chain`): Reação em Cadeia. 5 frascos que acertam carregam; o ácido quebra num inimigo (x1,5) e pula
+  para até 3 vizinhos a 3 casas, com corrosão.
+- Coroa (`Powers`): Caldeirão Fervente (onda de ácido, 3 casas), Chuva de Frascos (fogo, gelo ou veneno em cada inimigo à
+  vista) e Grande Destilação (enche a essência, escudo e cura), cada uma com 3 talentos. O dano parte do frasco ácido.
+  Antes ele usava as habilidades do Mago. Armadura "avental do herói" e medalha próprias.
+- Mestre das Misturas joga dois frascos no mesmo turno (`Alembic.aimTwo`). Ícones próprios dos dois mestres.
+  Desenhos: `tools/make_alquimista_final.py`; prévia e conferência: vitrine `alquimia` (`testes/AlchemyShow.java`).
+- Tudo isto (especial, coroa, desenhos e números) é escolha do Claude, esperando o James ver a prévia (27/12, 22:35 em diante).
+- O James aprovou as armas leves e o derreter (27/12, "Perfeito").
 - Prévia e conferência: vitrine `pocoes` (`testes/PotionShow.java`).
 
 ## Falta
-- Ícones próprios das subclasses e os dois frascos de uma vez do Mestre das Misturas.
-- Habilidades da coroa, especial, armadura da coroa e medalha próprias.
 - Ensinar o robô a jogar com ele e medir o equilíbrio. Todos os números são do Claude.
 
 ## Arte

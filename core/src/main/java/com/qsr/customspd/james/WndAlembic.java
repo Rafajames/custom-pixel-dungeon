@@ -141,12 +141,28 @@ public class WndAlembic extends Window {
 		boolean both = Alchemist.throwable(kind);
 		String text = "_" + Tr.t("Drink: ") + "_" + (Tonic.ready(hero, kind) ? Tonic.about(kind) : Tr.t("Needs the talent Manifest Element."));
 		if (both) text += "\n\n_" + Tr.t("Throw: ") + "_" + aboutThrow(kind);
-		String[] options = both ? new String[]{Tr.t("Drink"), Tr.t("Throw")} : new String[]{Tr.t("Drink")};
+		final ArrayList<Integer> partners = both && hero.subClass == com.qsr.customspd.actors.hero.HeroSubClass.MIXER ? alembic.partners(kind) : new ArrayList<Integer>();
+		String[] options = !both ? new String[]{Tr.t("Drink")} : partners.isEmpty() ? new String[]{Tr.t("Drink"), Tr.t("Throw")}
+				: new String[]{Tr.t("Drink"), Tr.t("Throw"), Tr.t("Throw two at once")};
 		GameScene.show(new WndOptions(new ItemSprite(p), Messages.titleCase(p.name()), text, options) {
 			@Override
 			protected void onSelect(int index) {
 				if (index == 0) alembic.drink(hero, kind);
 				else if (index == 1) alembic.aim(hero, kind);
+				else if (index == 2) chooseSecond(kind, partners);
+			}
+		});
+	}
+
+	/** Mestre das Misturas: o frasco que vai junto */
+	public void chooseSecond(final int kind, final ArrayList<Integer> partners) {
+		Potion p = Alchemist.potion(kind);
+		String[] options = new String[partners.size()];
+		for (int i = 0; i < options.length; i++) options[i] = Messages.titleCase(Alchemist.potion(partners.get(i)).name());
+		GameScene.show(new WndOptions(new ItemSprite(p), Messages.titleCase(p.name()), Tr.t("Throw it together with:"), options) {
+			@Override
+			protected void onSelect(int index) {
+				alembic.aimTwo(hero, kind, partners.get(index));
 			}
 		});
 	}

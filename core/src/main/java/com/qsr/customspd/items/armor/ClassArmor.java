@@ -272,6 +272,7 @@ abstract public class ClassArmor extends Armor {
 			case SPECTRAL: return GeneralAsset.JAMES_ARMOR_SPECTRAL;
 			case SUMMONER: return GeneralAsset.JAMES_ARMOR_SUMMONER;
 			case DRUID:    return GeneralAsset.JAMES_ARMOR_DRUID;
+			case ALCHEMIST: return GeneralAsset.JAMES_ARMOR_ALCHEMIST;
 			default: break;
 		}
 		return super.image();
@@ -284,6 +285,7 @@ abstract public class ClassArmor extends Armor {
 			case SPECTRAL: return Tr.t("hero's kimono");
 			case SUMMONER: return Tr.t("hero's hooded robe");
 			case DRUID:    return Tr.t("hero's leaf tunic");
+			case ALCHEMIST: return Tr.t("hero's apron");
 			default: break;
 		}
 		return trueName();

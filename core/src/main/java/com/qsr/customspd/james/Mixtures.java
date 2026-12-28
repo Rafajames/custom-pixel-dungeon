@@ -117,6 +117,7 @@ public final class Mixtures {
 		Sample.INSTANCE.play(Assets.Sounds.SHATTER);
 		int radius = mix == STEAM ? 3 : 2;
 		ArrayList<Char> near = Alchemist.enemiesNear(cell, radius);
+		if (!near.isEmpty()) ClassSpecial.onFlask(hero);
 		if (mix == SHARDS) {
 			shards(hero, cell, near);
 			return;
