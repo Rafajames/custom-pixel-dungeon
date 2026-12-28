@@ -40,6 +40,19 @@ public class TrialShow {
 		return HeroClass.valueOf(ARG.substring(6));
 	}
 
+	/**
+	 * JAMES_MEDIR=arquivo do herói guardado (andar 79): joga a fase com ele, sem encher a vida, bebendo poção de
+	 * cura abaixo de 40%, e escreve uma linha MEDIDA com o que aconteceu. Sem os talentos da coroa, que ele não
+	 * teria antes da fase. Não grava quadros.
+	 */
+	private static final String MEDIR = System.getenv("JAMES_MEDIR");
+	private static boolean loaded = false;
+	private static int lowest = 100, drinks = 0, falls = 0, start = 0;
+	private static float lastWave = 0;
+
+	private static int still = 0;
+	private static float lastTime = -1;
+
 	private static final int ZOOM = 2;
 	private static int phase = 0, frame = 0, here = 0, total = 0, shots = 0, enteredAt = -1, wonAt = -1;
 	private static boolean started = false, gateLost = false;
@@ -59,8 +72,15 @@ public class TrialShow {
 		}
 		if (!(Game.scene() instanceof GameScene) || Dungeon.level == null || Dungeon.hero == null) return;
 		Hero hero = Dungeon.hero;
-		hero.HP = hero.HT;
 		frame++;
+		if (MEDIR == null) hero.HP = hero.HT;
+		else if (!loaded) {
+			load();
+			return;
+		} else if (!hero.isAlive()) {
+			report(hero, "morreu");
+			return;
+		}
 		try {
 			Trials.Trial trial = Trials.of(hero.heroClass);
 			name = "prova_" + hero.heroClass.name().toLowerCase(java.util.Locale.ROOT);
@@ -79,6 +99,38 @@ public class TrialShow {
 			for (int i = 0; i < Math.min(8, e.getStackTrace().length); i++) AutoTest.log("  " + e.getStackTrace()[i]);
 			phase = 9;
 		}
+	}
+
+	private static void load() {
+		loaded = true;
+		frame = 0;
+		try {
+			String slot = com.qsr.customspd.GamesInProgress.gameFile(com.qsr.customspd.GamesInProgress.curSlot);
+			com.watabou.utils.FileUtils.getFileHandle(slot).writeBytes(java.nio.file.Files.readAllBytes(new java.io.File(MEDIR).toPath()), false);
+			InterlevelScene.mode = InterlevelScene.Mode.CONTINUE;
+			Game.switchScene(InterlevelScene.class);
+		} catch (Exception e) {
+			fail("nao abriu o heroi: " + e);
+		}
+	}
+
+	private static void report(Hero hero, String end) {
+		showUi();
+		if (end.startsWith("nao") && Dungeon.level instanceof TrialLevel) {
+			Trials.Fight f = hero.buff(Trials.Fight.class);
+			StringBuilder sb = new StringBuilder("MEDIDA-detalhe onda=" + (f == null ? -1 : f.wave) + " heroi=" + hero.pos % Dungeon.level.width() + "," + hero.pos / Dungeon.level.width());
+			for (Mob m : Dungeon.level.mobs) if (m instanceof TrialMobs.Foe) sb.append(" | ").append(m.getClass().getSimpleName()).append(' ').append(m.pos % Dungeon.level.width()).append(',').append(m.pos / Dungeon.level.width()).append(' ').append(m.HP).append('/').append(m.HT).append(' ').append(m.state.getClass().getSimpleName()).append(Dungeon.level.heroFOV[m.pos] ? " visto" : " oculto").append(m.invisible > 0 ? " invisivel" : "");
+			sb.append(" || turno=").append(com.qsr.customspd.actors.Actor.now()).append(" pronto=").append(hero.ready).append(" acao=").append(hero.curAction).append(" vivo=").append(hero.isAlive()).append(" paralisado=").append(hero.paralysed);
+			for (Gizmo g : Game.scene().snapshot()) if (g instanceof Window && g.visible) sb.append(" janela=").append(g.getClass().getName());
+			for (com.qsr.customspd.actors.buffs.Buff bf : hero.buffs()) sb.append(" ").append(bf.getClass().getSimpleName());
+			AutoTest.log(sb.toString());
+		}
+		com.qsr.customspd.items.potions.PotionOfHealing p = hero.belongings.getItem(com.qsr.customspd.items.potions.PotionOfHealing.class);
+		AutoTest.log("MEDIDA " + hero.heroClass + " " + new java.io.File(MEDIR).getName() + " " + end + " nivel=" + hero.lvl + " vida=" + hero.HT
+				+ " menor_vida=" + lowest + "% pocoes_bebidas=" + drinks + " sobraram=" + (p == null ? 0 : p.quantity()) + " portao_caiu=" + falls);
+		Game.fixedStep = 0;
+		AutoTest.finish();
+		phase = 9;
 	}
 
 	private static void fail(String why) {
@@ -105,6 +157,19 @@ public class TrialShow {
 
 	/** o herói como quem chega no andar 82 */
 	private static void start(Hero hero) {
+		if (MEDIR != null) {
+			if (frame == 5) {
+				hero.armorAbility = null;
+				if (hero.talents.size() > 3) {
+					for (com.qsr.customspd.actors.hero.Talent t : new java.util.ArrayList<>(hero.talents.get(3).keySet())) {
+						if (t.power() < 0) hero.talents.get(3).remove(t);
+					}
+				}
+				Trials.state(hero).done = false;
+			}
+			if (frame == 20) go("Camulodun");
+			return;
+		}
 		if (frame == 1) {
 			while (hero.lvl < 33) hero.earnExp(hero.maxExp() - hero.exp, TrialShow.class);
 			RingOfAccuracy ring = new RingOfAccuracy();
@@ -133,7 +198,7 @@ public class TrialShow {
 			place(hero, free(giver.pos, -1));
 			((Trials.Giver) giver).interact(hero);
 		}
-		if (h == 70) shot(name + "_1_missao");
+		if (h == 70 && MEDIR == null) shot(name + "_1_missao");
 		if (h == 72) {
 			closeAll();
 			Trials.state(hero).taken = true;
@@ -159,7 +224,7 @@ public class TrialShow {
 		}
 		if (enteredAt < 0 && hero.pos == s.door && windowUp()) enteredAt = h;
 		if (enteredAt > 0 && h == enteredAt + 20) {
-			shot(name + "_2_passagem");
+			if (MEDIR == null) shot(name + "_2_passagem");
 			closeAll();
 			go(Trials.of(hero.heroClass).level);
 		}
@@ -180,8 +245,41 @@ public class TrialShow {
 		}
 		if (h < 20) return;
 		hideUi();
-		if (hero.ready && hero.curAction == null && !windowUp()) act(hero, level, trial, h);
-		if (h % 4 == 0) capture(level, String.format("%s_v_%05d", name, shots++));
+		if (MEDIR != null) {
+			if (start == 0) start = h;
+			lowest = Math.min(lowest, hero.HP * 100 / hero.HT);
+			Trials.Fight fight = hero.buff(Trials.Fight.class);
+			if (fight != null) {
+				if (fight.wave < lastWave) falls++;
+				lastWave = fight.wave;
+			}
+			if (hero.HP * 100 < hero.HT * 40 && hero.ready && hero.curAction == null) {
+				com.qsr.customspd.items.potions.PotionOfHealing p = hero.belongings.getItem(com.qsr.customspd.items.potions.PotionOfHealing.class);
+				if (p != null && hero.buff(com.qsr.customspd.actors.buffs.Healing.class) == null) {
+					drinks++;
+					p.execute(hero, "DRINK");
+					return;
+				}
+			}
+			if (falls >= 3) {
+				report(hero, "portao_caiu_3_vezes");
+				return;
+			}
+			if (Trials.done(hero)) {
+				report(hero, "venceu");
+				return;
+			}
+		}
+		//um encanto ou algo parecido pode barrar o golpe sem gastar turno: parado há muito tempo, espera um turno
+		if (com.qsr.customspd.actors.Actor.now() != lastTime) {
+			lastTime = com.qsr.customspd.actors.Actor.now();
+			still = h;
+		}
+		if (h - still > 60 && hero.ready && !windowUp()) {
+			hero.rest(false);
+			still = h;
+		} else if (hero.ready && hero.curAction == null && !windowUp()) act(hero, level, trial, h);
+		if (MEDIR == null && h % 4 == 0) capture(level, String.format("%s_v_%05d", name, shots++));
 		if (Trials.done(hero) && wonAt < 0) wonAt = h;
 		if (wonAt > 0 && h >= wonAt + 40) {
 			showUi();
@@ -189,6 +287,10 @@ public class TrialShow {
 			phase++;
 		}
 		if (h > 9000) {
+			if (MEDIR != null) {
+				report(hero, "nao_terminou");
+				return;
+			}
 			showUi();
 			fail("a fase nao terminou");
 		}

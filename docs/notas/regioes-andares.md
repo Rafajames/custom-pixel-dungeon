@@ -28,3 +28,7 @@
   `levels/TrialLevel.java`; vitrine `prova:WARRIOR` / `ARCHER` / `SPECTRAL`. Faixas 5 e 6 continuam pedindo a coroa (escolha do Claude).
 - Faltam: os talentos novos e as fases dos outros (lista de que o James gostou: Mago, Ladino nos telhados, Caçadora, Duelista,
   Lutador, Invocador, Clérigo) e uma para o Alquimista, que ainda não tem ideia.
+- James (28/12): todo aumento de dano novo vai até +30% no máximo (Torcida: 10/20/30%).
+- Medido em 28/12 (8 heróis reais do 79 por classe, sem vida cheia; robô sem poderes, heróis sem poção de cura): 24 de 24 vitórias.
+  Menor vida, no meio: Guerreiro 56%, Besteiro 41%, Espectral 42%; pior caso 12%, 24% e 18%. O portão não caiu nenhuma vez.
+  Repetir: `JAMES_MEDIR=<herói do 79> JAMES_VITRINE=prova:CLASSE`.
