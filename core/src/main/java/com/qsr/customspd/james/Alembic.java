@@ -215,7 +215,7 @@ public class Alembic extends Item {
 		}
 		if (!hero.ready || !take(kind)) return;
 		hero.busy();
-		hero.spend(Tonic.time(hero));
+		hero.spend(Tonic.sip(hero));
 		Alchemist.drinkFlask(hero, kind);
 		Sample.INSTANCE.play(Assets.Sounds.DRINK);
 		hero.sprite.operate(hero.pos);
@@ -312,6 +312,12 @@ public class Alembic extends Item {
 			image = GeneralAsset.BREW_CAUSTIC;
 			hitSound = Assets.Sounds.SHATTER;
 			tier = 1;
+		}
+
+		/** de perto ele não perde a pontaria: é o ataque comum dele, e só leva arma leve */
+		@Override
+		protected float adjacentAccFactor(Char owner, Char target) {
+			return Math.max(1f, super.adjacentAccFactor(owner, target));
 		}
 
 		@Override

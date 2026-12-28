@@ -28,7 +28,7 @@ https://claude.ai/artifact/CnmBEy3iKK4DXX4vJ51a8J
 - Alambique de bolso (`Alembic`): essência por inimigo morto, até 6 frascos, 2 sementes iguais = 1 poção, frasco ácido sem fim.
 - As 12 poções bebidas (`Tonic`) e as 5 de atacar (`Alchemist.burst`), também as achadas no chão.
 - Só prepara poção já identificada. Experiência não se prepara; a Força preparada não dá +1 para sempre.
-- Subclasses com um efeito simples: Mestre dos Elixires (dura 50% mais; o elemento não passa de 15 turnos) e Mestre das Misturas (uma casa a mais).
+- Subclasses com um efeito simples: Mestre dos Elixires (dura 50% mais, sem passar de 15 turnos no elemento; bebe sem gastar a vez; +15% de dano com poção valendo) e Mestre das Misturas (uma casa a mais).
 - Talentos (`Alchemist.OWN` e `Talent.AL_*`), com ícone próprio (`tools/make_alquimista_icons.py`). Faixa 1: Refeição de Ervas,
   Olfato Apurado, Ácido Grudento, Gole de Emergência. Faixa 2: Manifestar Elemento, Colheita de Essência, Mão Firme, Pele
   Curtida. Faixa 3: Alambique Maior; Elixires: Gole Duplo, Bom Trago, Elemento Vivo; Misturas: Mistura Instável, Frasco
@@ -46,12 +46,14 @@ https://claude.ai/artifact/CnmBEy3iKK4DXX4vJ51a8J
   Antes ele usava as habilidades do Mago. Armadura "avental do herói" e medalha próprias.
 - Mestre das Misturas joga dois frascos no mesmo turno (`Alembic.aimTwo`). Ícones próprios dos dois mestres.
   Desenhos: `tools/make_alquimista_final.py`; prévia e conferência: vitrine `alquimia` (`testes/AlchemyShow.java`).
-- Tudo isto (especial, coroa, desenhos e números) é escolha do Claude, esperando o James ver a prévia (27/12, 22:35 em diante).
+- O James aprovou o especial, a coroa, os dois frascos e os desenhos (27/12, 23:14, "Perfeito").
+- Medido com o robô (28/12, `docs/notas/equilibrio.md`): na média dos outros. Ajustes do Claude: ácido não perde pontaria de perto; Mestre dos
+  Elixires bebe sem gastar a vez e causa +15% de dano com uma poção valendo.
 - O James aprovou as armas leves e o derreter (27/12, "Perfeito").
 - Prévia e conferência: vitrine `pocoes` (`testes/PotionShow.java`).
 
 ## Falta
-- Ensinar o robô a jogar com ele e medir o equilíbrio. Todos os números são do Claude.
+- Lista de novidades (CHANGELOG) e o ok do James para publicar.
 
 ## Arte
 Geradores em `/mnt/project-files/alquimista-personagem/folhas/` (`recortar.py`, `misturar.py`, `armaduras_final.py`).

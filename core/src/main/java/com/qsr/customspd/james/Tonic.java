@@ -54,6 +54,7 @@ public class Tonic extends Buff implements SceneFx.Drawn {
 
 	/** James (27/12): "um período curto, não pode ser longo, tipo 15 turnos" */
 	public static final int TURNS = 15;
+	private static final float ELIXIRIST = 0.15f;
 
 	public static final String[] TITLES = {Tr.n("Giant's Strength"), Tr.n("Endless Vigor"), Tr.n("Blood of Fire"), Tr.n("Skin of Ice"),
 			Tr.n("Venom Veins"), Tr.n("Skin of Stone"), Tr.n("Lightning Hands"), Tr.n("Hidden Workshop"), Tr.n("Feather Body"),
@@ -172,12 +173,20 @@ public class Tonic extends Buff implements SceneFx.Drawn {
 
 	/** golpes e frascos do herói */
 	public static int damage(Hero hero, int dmg) {
-		return has(hero, Alchemist.STRENGTH) ? Math.round(dmg * 1.3f) : dmg;
+		float times = has(hero, Alchemist.STRENGTH) ? 1.3f : 1f;
+		//Mestre dos Elixires: qualquer poção valendo já deixa ele um pouco mais forte
+		if (hero.subClass == HeroSubClass.ELIXIRIST && hero.buff(Tonic.class) != null) times += ELIXIRIST;
+		return Math.round(dmg * times);
 	}
 
 	/** quanto demora preparar, beber ou jogar um frasco */
 	static float time(Char ch) {
 		return has(ch, Alchemist.HASTE) ? 0.5f : 1f;
+	}
+
+	/** quanto demora beber: o Mestre dos Elixires bebe sem gastar a vez */
+	static float sip(Hero hero) {
+		return hero.subClass == HeroSubClass.ELIXIRIST ? 0f : time(hero);
 	}
 
 	/** casas a mais para jogar frascos */

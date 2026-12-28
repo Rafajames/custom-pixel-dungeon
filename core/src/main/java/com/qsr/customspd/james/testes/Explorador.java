@@ -2047,8 +2047,8 @@ public class Explorador {
 		}
 		// Druida: encostado, a pedrinha acerta metade das vezes; ainda assim vale se bater mais que a arma da mão
 		if (hero.heroClass == HeroClass.DRUID && d == 1 && pebble(hero) * 0.5f > judge.weaponScore(hero.belongings.weapon) && shoot(hero, enemy, d)) return;
-		// Alquimista: encostado, o frasco ácido também acerta metade das vezes
-		if (alchemist && (d > 1 || BotAlquimista.acid(hero) * 0.5f > judge.weaponScore(hero.belongings.weapon)) && BotAlquimista.throwAcid(hero, enemy)) {
+		// Alquimista: o frasco ácido, de longe ou encostado
+		if (alchemist && (d > 1 || BotAlquimista.acid(hero) > judge.weaponScore(hero.belongings.weapon)) && BotAlquimista.throwAcid(hero, enemy)) {
 			used("frasco ácido");
 			return;
 		}
@@ -2371,16 +2371,16 @@ public class Explorador {
 	private static long watchMs;
 	private static float lastDuration = -1;
 
-	/** JAMES_SUBCLASSE=1: joga com a segunda subclasse (Doppelgänger, por exemplo); sem ela, com a primeira */
+	/** JAMES_SUBCLASSE=1: joga com a segunda subclasse (Doppelgänger, por exemplo); 0 ou sem ela, com a primeira (0 também troca a do herói guardado) */
 	private static final int SUBCLASS = "1".equals(System.getenv("JAMES_SUBCLASSE")) ? 1 : 0;
 
 	/** o herói guardado já vem com a primeira subclasse: troca pela pedida e devolve os pontos dela e os da habilidade da armadura */
 	private static void otherSubclass(Hero hero) {
-		if (SUBCLASS == 0 || HERO_FILE == null || hero.subClass == com.qsr.customspd.actors.hero.HeroSubClass.NONE) return;
+		if (System.getenv("JAMES_SUBCLASSE") == null || HERO_FILE == null || hero.subClass == com.qsr.customspd.actors.hero.HeroSubClass.NONE) return;
 		com.qsr.customspd.actors.hero.HeroSubClass to = hero.heroClass.subClasses()[SUBCLASS];
 		if (hero.subClass == to) return;
 		String old = "SC_" + hero.subClass.name();
-		hero.talents.get(2).keySet().removeIf(t -> t.name().startsWith(old));
+		hero.talents.get(2).keySet().removeIf(t -> t.name().startsWith(old) || t.name().startsWith("AL_") && t != com.qsr.customspd.actors.hero.Talent.AL_BIG_ALEMBIC);
 		hero.subClass = to;
 		com.qsr.customspd.actors.hero.Talent.initSubclassTalents(hero);
 		hero.armorAbility = null;

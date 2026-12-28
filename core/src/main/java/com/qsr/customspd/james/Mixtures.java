@@ -89,7 +89,7 @@ public final class Mixtures {
 		} else if (hero.ready) {
 			spend(alembic, mix);
 			hero.busy();
-			hero.spend(Tonic.time(hero));
+			hero.spend(Tonic.sip(hero));
 			drink(hero, mix);
 			Sample.INSTANCE.play(Assets.Sounds.DRINK);
 			hero.sprite.operate(hero.pos);

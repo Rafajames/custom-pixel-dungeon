@@ -4,6 +4,28 @@
 aprovação do James (26/12: "Faça conforme você achar melhor, você tem minha aprovação. Depois eu vou conferir tudo"). As seções abaixo que
 dizem "sem publicar", "em branch" ou "esperando o ok" foram escritas antes disso: valem pelos números, não pelo estado.
 
+## Alquimista: medição e ajustes (28/12, em branch, sem publicar)
+
+- Robô: `testes/BotAlquimista.java`. Mortes por andar, mesmas regras para todos, em cinco trechos, heróis guardados. Alquimista: 16 partidas por
+  mestre e trecho (sementes 401 a 408, em dois grupos de heróis guardados); os outros onze: 3 de cada (2 no 2 ao 27). Nenhuma das 394 partidas fechou.
+
+| Andares | Outros onze (menor e maior) | Mestre das Misturas | Mestre dos Elixires | Elixires sem o ajuste só dele |
+|---|---|---|---|---|
+| 2 a 27 | 0,6 (0,2 a 1,3) | 0,5 (8, antes do ajuste) | 0,5 (8, antes do ajuste) | 0,5 |
+| 28 a 52 | 2,2 (0,7 a 4,8) | 1,2 | 1,0 | 1,3 |
+| 53 a 78 | 2,4 (1,2 a 4,3) | 2,3 | 2,2 | 3,1 |
+| 79 a 105 | 2,9 (1,5 a 4,3) | 2,6 | 3,6 | 4,0 |
+| 106 a 135 | 4,5 (2,2 a 6,8) | 3,0 | 3,9 | 4,3 |
+
+- **O que mudou:** o frasco ácido encostado não perde mais a pontaria (era metade; antes disso ele dava 3,7 e 5,0 no 53 ao 78 e no 79 ao 105).
+  Mestre dos Elixires: beber não gasta a vez e, com uma poção valendo, +15% de dano (`Tonic.ELIXIRIST`). Escolha do Claude.
+- **Armadilha:** o herói guardado pesa muito (com um grupo os Elixires dão 4,5 no 79 ao 105; com o outro, 2,6). Comparar os dois mestres só com os mesmos
+  heróis: `JAMES_SUBCLASSE=0` ou `1` troca a subclasse do herói guardado.
+- O robô bebe umas 3 curas do alambique por andar (6 mortes de inimigo pagam uma). Não usa a coroa, nem Pressa, Levitação e Visão.
+- **Ponto de atenção** (Duelo, nível 30, build de ataque, 14 turnos, 1 inimigo): só com o ácido os dois batem 33 a 36 por turno; com o alambique cheio, Elixires 45 a 48
+  e Misturas 96 a 99, contra 41 a 53 dos outros em 24/12. É uma arrancada: acaba com os frascos. Não mexido, porque nas partidas ele fica na média.
+- Números e heróis: `/mnt/project-files/jogador/alquimista_28-12/`.
+
 ## Versão 1.2: medição e ajustes (27/12, no `main`, com o ok do James)
 
 - Mortes do robô por andar, onze personagens com o mesmo peso, heróis guardados. "1.1": sementes 321 a 323. "1.2": tudo junto (poderes novos, armas da
