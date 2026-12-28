@@ -2655,7 +2655,7 @@ public class AutoTest {
 		}
 	}
 
-	/** o mesmo tiro com e sem gás: com a nuvem cheia (25 casas) o dano médio sobe perto de 50% */
+	/** o mesmo tiro com e sem gás: com a nuvem cheia (25 casas) o dano médio sobe perto de 30% */
 	private static boolean voidPower(Hero hero, int cell) {
 		com.qsr.customspd.actors.mobs.Rat rat = new com.qsr.customspd.actors.mobs.Rat();
 		rat.pos = cell;

@@ -242,9 +242,9 @@ public class VoidHole extends CountdownBlob {
 		return cloud.size();
 	}
 
-	/** dano a mais pelo gás sugado: 2% por casa de gás, até +50% (25 casas, uma nuvem comum) */
+	/** dano a mais pelo gás sugado: 2% por casa de gás, até +30% (15 casas; limite escolhido pelo James) */
 	public static float gasPower(int cells) {
-		return 1f + Math.min(0.5f, 0.02f * cells);
+		return 1f + Math.min(0.3f, 0.02f * cells);
 	}
 
 	/** suga o gás e devolve por quanto multiplicar o dano do ataque; mostra o aumento em cima do buraco */
