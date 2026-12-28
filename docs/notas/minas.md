@@ -15,14 +15,27 @@
 - Crédito: 50 por pedaço de ouro (até 40) e 1000 pelo gigante. Picareta 250 (grátis com 2500 ou mais), 10 fragmentos
   por 1000 (sobe 1000 a cada compra), peça Rara à escolha entre quatro por 2000, ou tudo em ouro.
 
+## Mina dos gnolls: aprovada pelo James e publicada na versão 1.5 (28/12)
+- Quem dá a missão é Goban, um ferreiro novo em Carn Dubh (vila da 2ª região). O alçapão fica no andar 34.
+- As passagens entre as salas estão desmoronadas: pedra solta mostra onde cavar.
+- Sapadores atiram e derrubam pedras (a marca vermelha avisa antes) e protegem os guardas de lança. Barricada segura o
+  teto. As armadilhas e as pedras machucam os gnolls também.
+- O Geomante dorme numa casca de pedra. Três golpes de picareta o acordam; ele foge abrindo túneis e só apanha depois
+  de perder a casca e o sapador que estiver com ele.
+- Mesmas recompensas e o mesmo crédito da mina dos cristais, contados à parte, com outra picareta emprestada.
+- Força (escolha do Claude): vida e dano cerca de metade a mais que no Shattered, porque aqui ela vem mais tarde no jogo
+  (`Mines.Kind.extra` e `damage`). Não foi medida com um herói de verdade.
+- Conserto que veio junto: inimigo que dorme e não pode acordar (guardião de cristal fora de alcance, com medo ou
+  veneno) não gastava o turno e travava o jogo. Vale também para a mina já publicada na 1.4.
+
 ## Escolhas do Claude, a confirmar com o James
 - Dá para sair e voltar à mina até entregar o ouro (no original é uma vez só).
 - O Ferreiro não reforja nem endurece itens aqui: isso já é da nossa Forja.
 - A picareta do troll das cavernas e a do Ferreiro são separadas: uma missão não gasta a da outra.
 
 ## Para quem for mexer
-- `james/Mines` (missão, alçapão, cavar), `james/WndMineRewards`, `levels/MiningLevel`, `levels/rooms/quest/`,
-  `actors/mobs/Crystal*`. O cenário sai de `tools/make_mina.py PASTA_DO_SHATTERED`.
+- `james/Mines` (missão, alçapão, cavar; cada mina é um `Kind`), `james/WndMineRewards`, `levels/MiningLevel`,
+  `levels/GnollMiningLevel`, `levels/rooms/quest/`, `actors/mobs/Crystal*` e `Gnoll{Guard,Sapper,Geomancer}`. O cenário sai de `tools/make_mina.py PASTA_DO_SHATTERED`.
 - `Terrain.MINE_CRYSTAL` e `ENTRANCE_SP` usam os números do Shattered. Muro que pode mudar durante o jogo redesenha
   também a fileira de cima (`Mines.refresh`).
-- Vitrine `mina`; teste rápido em `MineCheck`.
+- Vitrines `mina` e `mina_gnoll`; teste rápido em `MineCheck`.

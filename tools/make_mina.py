@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Arte da mina dos cristais: traz as folhas do Shattered (4.0) para o jogo.
+"""Arte das minas do Ferreiro (cristais e gnolls): traz as folhas do Shattered (4.0) para o jogo.
 
 A folha de peças do Shattered novo tem outra ordem; aqui cada peça vai para o lugar que ela tem no
 nosso DungeonTileSheet. As gramas ficam as nossas (pisada, seca), que o original não tem.
@@ -30,7 +30,7 @@ MOVES = [
     (192, 4, 208), (196, 4, 86), (200, 4, 228),   # beirada da parede, da parede com ouro, da estante
     (208, 4, 216), (212, 4, 212), (216, 4, 220), (220, 4, 224),  # portas de lado
     (224, 6, 233), (230, 1, 249),
-    (232, 2, 241), (240, 1, 240), (244, 3, 250),  # pontas: caldeirão, barricada, estátua, cristais
+    (232, 2, 241), (240, 1, 240), (244, 3, 250),  # pontas: caldeirão, barricada, estátua, cristais ou pedras
 ]
 
 
@@ -53,11 +53,20 @@ def tiles(source, target):
 
 
 tiles("environment/tiles_caves_crystal.png", "environment/worlds/tiles_crystal_mine.png")
+tiles("environment/tiles_caves_gnoll.png", "environment/worlds/tiles_gnoll_mine.png")
+# a pedra que o Geomante atira: item 10 da segunda fileira da folha de itens
+items = Image.open(os.path.join(SPD, "sprites/items.png")).convert("RGBA")
+boulder = 16 + 2 + 10
+items.crop((boulder % 16 * 16, boulder // 16 * 16, boulder % 16 * 16 + 16, boulder // 16 * 16 + 15)).save(
+    os.path.join(ASSETS, "sprites/items/geo_boulder.png"), optimize=True)
 for src, dst in [
     ("environment/custom_tiles/caves_quest.png", "environment/custom_tiles/caves_quest.png"),
     ("sprites/crystal_wisp.png", "sprites/chars/crystal_wisp.png"),
     ("sprites/crystal_guardian.png", "sprites/chars/crystal_guardian.png"),
     ("sprites/crystal_spire.png", "sprites/chars/crystal_spire.png"),
+    ("sprites/gnoll_geomancer.png", "sprites/chars/gnoll_geomancer.png"),
+    ("sprites/gnoll_guard.png", "sprites/chars/gnoll_guard.png"),
+    ("sprites/gnoll_sapper.png", "sprites/chars/gnoll_sapper.png"),
     ("music/caves_tense.ogg", "music/caves_tense.ogg"),
     ("sounds/mine.mp3", "sounds/mine.mp3"),
 ]:

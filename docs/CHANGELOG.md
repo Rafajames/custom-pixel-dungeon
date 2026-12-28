@@ -1,5 +1,13 @@
 # Changelog
 
+## Versão 1.5: a mina dos gnolls
+
+- Goban, o ferreiro de Carn Dubh, tem uma missão nova: a Mina dos Gnolls. O alçapão fica num andar da segunda região.
+- Os túneis desmoronaram: pedras soltas mostram onde cavar.
+- Sapadores atiram e derrubam pedras. A marca vermelha no chão avisa antes, e as pedras machucam os gnolls também.
+- O Geomante dorme numa casca de pedra que só a picareta quebra. Derrotá-lo vale crédito extra.
+- Conserto: em casos raros, o jogo travava quando um guardião de cristal dormindo ficava com medo ou envenenado sem poder chegar até você.
+
 ## Versão 1.4: a mina dos cristais e a sala das três chaves
 
 - O Ferreiro da primeira vila tem uma missão nova: a Mina dos Cristais. Ele empresta a picareta e diz em que andar da floresta fica o alçapão.

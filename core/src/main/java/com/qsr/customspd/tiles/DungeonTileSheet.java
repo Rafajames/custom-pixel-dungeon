@@ -85,7 +85,7 @@ public class DungeonTileSheet {
 			Terrain.ENTRANCE, Terrain.EXIT, Terrain.EMBERS,
 			Terrain.BARRICADE, Terrain.HIGH_GRASS, Terrain.FURROWED_GRASS, Terrain.SECRET_TRAP,
 			Terrain.TRAP, Terrain.INACTIVE_TRAP, Terrain.EMPTY_DECO,
-			Terrain.SIGN, Terrain.WELL, Terrain.STATUE, Terrain.ALCHEMY, Terrain.MINE_CRYSTAL,
+			Terrain.SIGN, Terrain.WELL, Terrain.STATUE, Terrain.ALCHEMY, Terrain.MINE_CRYSTAL, Terrain.MINE_BOULDER,
 			Terrain.DOOR, Terrain.OPEN_DOOR, Terrain.LOCKED_DOOR, Terrain.CRYSTAL_DOOR
 	));
 
@@ -139,6 +139,7 @@ public class DungeonTileSheet {
 		chasmStitcheable.put( Terrain.PEDESTAL,     CHASM_FLOOR );
 
 		chasmStitcheable.put( Terrain.MINE_CRYSTAL, CHASM_FLOOR );
+		chasmStitcheable.put( Terrain.MINE_BOULDER, CHASM_FLOOR );
 
 		//special floor
 		chasmStitcheable.put( Terrain.EMPTY_SP,     CHASM_FLOOR_SP );
@@ -377,6 +378,17 @@ public class DungeonTileSheet {
 	public static int flatCrystal(int pos)      { return FLAT_MINE_CRYSTAL + crystal(pos) / 2; }
 	public static int raisedCrystal(int pos)    { return RAISED_MINE_CRYSTAL + crystal(pos); }
 	public static int overhangCrystal(int pos)  { return MINE_CRYSTAL_OVERHANG + crystal(pos) / 2; }
+
+	//as pedras ficam nos mesmos lugares dos cristais, na folha da mina dos gnolls: 3 formatos de cada
+	private static int boulder(int pos){
+		return Math.min(2, tileVariance[pos] * 3 / 100);
+	}
+
+	public static int flatBoulder(int pos)      { return FLAT_MINE_CRYSTAL + boulder(pos); }
+	public static int raisedBoulder(int pos)    { return RAISED_MINE_CRYSTAL + boulder(pos); }
+	public static int overhangBoulder(int pos)  { return MINE_CRYSTAL_OVERHANG + boulder(pos); }
+	/** chão com muito cascalho, ao lado de uma pedra */
+	public static int heavyRubble(int pos)      { return GROUND + (tileVariance[pos] >= 50 ? 11 : 5); }
 
 	/**********************************************************************
 	 * Logic for the selection of tile visuals

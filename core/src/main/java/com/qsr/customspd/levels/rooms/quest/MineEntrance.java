@@ -24,6 +24,7 @@ package com.qsr.customspd.levels.rooms.quest;
 import com.qsr.customspd.assets.Asset;
 import com.qsr.customspd.assets.GeneralAsset;
 import com.qsr.customspd.Dungeon;
+import com.qsr.customspd.levels.GnollMiningLevel;
 import com.qsr.customspd.levels.Level;
 import com.qsr.customspd.levels.Terrain;
 import com.qsr.customspd.levels.features.LevelTransition;
@@ -86,6 +87,11 @@ public class MineEntrance extends CaveRoom {
 				entrance,
 				LevelTransition.Type.REGULAR_ENTRANCE,
 				0));
+
+		if (level instanceof GnollMiningLevel) {
+			GnollMiningLevel.boulders(level, this, 0.5f, 5f, 3, entrance);
+			return;
+		}
 
 		for (int i = 0; i < width()*height()/2; i ++){
 			Point r = random(1);

@@ -21,6 +21,7 @@
 
 package com.qsr.customspd.sprites;
 
+import com.qsr.customspd.actors.mobs.GnollGeomancer;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.assets.GeneralAsset;
 import com.qsr.customspd.items.Item;
@@ -103,6 +104,7 @@ public class MissileSprite extends ItemSprite implements Tweener.Listener {
 		
 		ANGULAR_SPEEDS.put(SpiritBow.SpiritArrow.class,       0);
 		ANGULAR_SPEEDS.put(ScorpioSprite.ScorpioShot.class,   0);
+		ANGULAR_SPEEDS.put(GnollGeomancer.Boulder.class,      90);
 		
 		//720 is default
 		
@@ -154,6 +156,12 @@ public class MissileSprite extends ItemSprite implements Tweener.Listener {
 			angularSpeed = -angularSpeed;
 			angle += 90;
 			flipHorizontal = true;
+			updateFrame();
+		}
+
+		if (item instanceof GnollGeomancer.Boulder){
+			angle = 0;
+			flipHorizontal = false;
 			updateFrame();
 		}
 		

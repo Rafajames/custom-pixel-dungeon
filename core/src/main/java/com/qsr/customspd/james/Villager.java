@@ -85,7 +85,7 @@ public abstract class Villager extends NPC {
 			final ArrayList<String> options = new ArrayList<>();
 			if (!HammerQuest.done(hero)) options.add(Tr.t("Stolen hammer"));
 			options.add(Tr.t("Quest"));
-			if (Mines.open(hero)) options.add(Tr.t("Crystal Mine"));
+			if (Mines.open(hero, Mines.Kind.CRYSTAL)) options.add(Tr.t("Crystal Mine"));
 			options.add(Tr.t("Forge"));
 			options.add(Tr.t("Nothing"));
 			if (options.size() > 2) {
@@ -95,7 +95,7 @@ public abstract class Villager extends NPC {
 						String o = options.get(index);
 						if (o.equals(Tr.t("Stolen hammer"))) HammerQuest.talk(hero);
 						else if (o.equals(Tr.t("Quest"))) questTalk(hero);
-						else if (o.equals(Tr.t("Crystal Mine"))) Mines.talk(hero);
+						else if (o.equals(Tr.t("Crystal Mine"))) Mines.talk(hero, Mines.Kind.CRYSTAL);
 						else if (o.equals(Tr.t("Forge"))) Forja.open(hero);
 					}
 				});

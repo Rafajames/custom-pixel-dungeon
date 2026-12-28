@@ -71,7 +71,7 @@ Notas: [poderes-talentos.md](poderes-talentos.md), [personagens/](personagens/).
 | `MetaForm` | Druida Metamorfa: lobo, urso e pássaro |
 | `AnimalPowers` | Druida Metamorfa: especial de cada animal |
 | `Grove` | Druida: missão do Bosque Escondido, que abre a faixa 4 |
-| `Mines` | Minas do Ferreiro: missão, alçapão, cavar com a picareta e recompensas. Por enquanto a dos cristais, na 1ª região |
+| `Mines` | Minas do Ferreiro: missão, alçapão, cavar com a picareta e recompensas. Dos cristais (1ª região) e dos gnolls (2ª) |
 | `SpiritFocus` | Caçadora: Tiro Espiritual, a regra |
 | `ClassSpecial` | Especial de quem não tinha (Lutador, Besteiro, Espectral, Druida; Invocador, Guerreiro e Ladino sem subclasse): carga, botão e golpe |
 | `SoulLink` | Invocador: Elo de Almas, os aliados recebem o dano |
@@ -266,8 +266,8 @@ Não mudam a partida. Nota: [publicacao-ci.md](publicacao-ci.md). As prévias ro
 | `testes/FistShow` | Prévia do Lutador. Vitrine `lutador` |
 | `testes/ForjaShow` | Prévia da forja. Vitrine `forja` |
 | `testes/GroveShow` | Prévia do Bosque Escondido. Vitrine `bosque` |
-| `testes/MineCheck` | Teste rápido da mina: 12 mapas, gravar e reabrir, entrega e recompensas |
-| `testes/MineShow` | Prévia da mina dos cristais, da conversa às recompensas. Vitrine `mina` |
+| `testes/MineCheck` | Teste rápido das minas: 12 mapas de cada, gravar e reabrir, entrega e recompensas |
+| `testes/MineShow` | Prévia das minas, da conversa às recompensas. Vitrines `mina` (cristais) e `mina_gnoll` |
 | `testes/MasterShow` | Prévia do Pergaminho dos Três Mestres. Vitrine `mestres` |
 | `testes/HeroShow` | Prévia dos heróis redesenhados. Vitrine `herois` |
 | `testes/KnightShow` | Prévia do Necromante e do Doppelgänger. Vitrine `cavaleiro` |
@@ -290,7 +290,7 @@ Não mudam a partida. Nota: [publicacao-ci.md](publicacao-ci.md). As prévias ro
 
 | Onde | O que é |
 |---|---|
-| `levels/` | Cenários próprios (arquivos `*Level`). Especiais: `BossFloor` (arenas), `PovoadoLevel` (povoados), `Sanctum` (chefe final), `Bosque` (missão da Druida), `MiningLevel` (mina do Ferreiro) |
+| `levels/` | Cenários próprios (arquivos `*Level`). Especiais: `BossFloor` (arenas), `PovoadoLevel` (povoados), `Sanctum` (chefe final), `Bosque` (missão da Druida), `MiningLevel` e `GnollMiningLevel` (minas do Ferreiro) |
 | `actors/hero/HeroClass.java`, `HeroSubClass.java`, `Talent.java` | Listas de personagens, subclasses e talentos |
 | `actors/hero/spells/`, `actors/hero/abilities/cleric/`, `items/artifacts/HolyTome.java` | Clérigo do Shattered: não mexer |
 | `items/trinkets/` | Bugigangas do Shattered 4.0 |

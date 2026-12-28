@@ -21,7 +21,12 @@
 
 package com.qsr.customspd.levels.rooms.quest;
 
+import com.qsr.customspd.actors.mobs.GnollGuard;
+import com.qsr.customspd.actors.mobs.GnollSapper;
+import com.qsr.customspd.levels.traps.GnollRockfallTrap;
+import com.watabou.utils.Random;
 import com.qsr.customspd.actors.mobs.CrystalGuardian;
+import com.qsr.customspd.levels.GnollMiningLevel;
 import com.qsr.customspd.levels.Level;
 import com.qsr.customspd.levels.Terrain;
 import com.qsr.customspd.levels.painters.Painter;
@@ -64,6 +69,11 @@ public class MineLargeRoom extends CaveRoom {
 	public void paint(Level level) {
 		super.paint(level);
 
+		if (level instanceof GnollMiningLevel) {
+			paintGnoll(level);
+			return;
+		}
+
 		Painter.fillEllipse(level, this, 3, Terrain.MINE_CRYSTAL);
 		Painter.fillEllipse(level, this, 4, Terrain.EMPTY);
 
@@ -103,4 +113,47 @@ public class MineLargeRoom extends CaveRoom {
 		}
 	}
 
+	/** um sapador e o guarda dele, com barricadas que seguram o teto e armadilhas de desmoronamento */
+	private void paintGnoll(Level level) {
+		Painter.fillEllipse(level, this, 3, Terrain.EMPTY);
+
+		int sapperPos = level.pointToCell(random(5));
+		GnollSapper s = new GnollSapper();
+		s.pos = sapperPos;
+		s.spawnPos = s.pos;
+		level.mobs.add(s);
+
+		int guardPos;
+		do {
+			guardPos = sapperPos+PathFinder.NEIGHBOURS8[Random.Int(8)];
+		} while (level.map[guardPos] != Terrain.EMPTY);
+		GnollGuard g = new GnollGuard();
+		g.pos = guardPos;
+		level.mobs.add(g);
+		s.linkPartner(g);
+
+		int barricades = Random.Int(2) == 0 ? 2 : 1;
+		for (int i = 0; i < barricades; i ++){
+			int barricadePos = sapperPos+PathFinder.NEIGHBOURS8[Random.Int(8)];
+			if (level.map[barricadePos] == Terrain.EMPTY && barricadePos != guardPos){
+				Painter.set(level, barricadePos, Terrain.BARRICADE);
+			} else {
+				i--;
+			}
+		}
+
+		int traps = square() > 150 ? 3 : 2;
+		for (int i = 0; i < traps; i ++){
+			Point r;
+			do {
+				r = random(2);
+			} while (level.map[level.pointToCell(r)] != Terrain.EMPTY
+					|| level.pointToCell(r) == sapperPos
+					|| level.pointToCell(r) == guardPos);
+			Painter.set(level, r, Terrain.TRAP);
+			level.setTrap(new GnollRockfallTrap().reveal(), level.pointToCell(r));
+		}
+
+		GnollMiningLevel.boulders(level, this, 0.5f, 4f, 3, -1, sapperPos, guardPos);
+	}
 }

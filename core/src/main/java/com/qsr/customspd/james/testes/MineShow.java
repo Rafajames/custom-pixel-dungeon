@@ -1,5 +1,9 @@
 package com.qsr.customspd.james.testes;
 
+import com.qsr.customspd.actors.mobs.GnollGeomancer;
+import com.qsr.customspd.actors.mobs.GnollGuard;
+import com.qsr.customspd.actors.mobs.GnollSapper;
+import com.qsr.customspd.james.Towns;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.PixmapIO;
@@ -28,14 +32,17 @@ import com.watabou.noosa.Gizmo;
 import com.watabou.utils.PathFinder;
 
 /**
- * Prévia da mina dos cristais (teste automático com JAMES_VITRINE=mina): a conversa com o Ferreiro, o alçapão na
+ * Prévia das minas (teste automático com JAMES_VITRINE=mina, a dos cristais, ou mina_gnoll): a conversa com o Ferreiro, o alçapão na
  * floresta, a mina (cavar rocha, tirar ouro, quebrar cristais, guardião, cristal gigante), a saída e a entrega com
  * as recompensas. Tudo pelos caminhos do jogo (tocar na casa); o herói só é levado de uma cena à outra.
  * Câmera parada em cada cena, um quadro a cada 3.
  */
 public class MineShow {
 
-	public static final boolean ON = "mina".equals(System.getenv("JAMES_VITRINE"));
+	private static final boolean GNOLL = "mina_gnoll".equals(System.getenv("JAMES_VITRINE"));
+	public static final boolean ON = GNOLL || "mina".equals(System.getenv("JAMES_VITRINE"));
+	private static final Mines.Kind MINE = GNOLL ? Mines.Kind.GNOLL : Mines.Kind.CRYSTAL;
+	private static final String TOWN = GNOLL ? "CarnDubh" : "Town";
 
 	private static int phase = 0, here = 0, total = 0, shots = 0, step = 0, target = -1, dir = 0, since = 0;
 	private static boolean started = false;
@@ -63,12 +70,12 @@ public class MineShow {
 			switch (phase) {
 				case 0: smith(hero); break;
 				case 1: hatch(hero); break;
-				case 2: rock(hero); break;
+				case 2: if (GNOLL) cavedIn(hero); else rock(hero); break;
 				case 3: gold(hero); break;
-				case 4: crystals(hero); break;
-				case 5: wisp(hero); break;
-				case 6: guardian(hero); break;
-				case 7: spire(hero); break;
+				case 4: if (GNOLL) trap(hero); else crystals(hero); break;
+				case 5: if (GNOLL) sapper(hero); else wisp(hero); break;
+				case 6: if (GNOLL) next(null); else guardian(hero); break;
+				case 7: if (GNOLL) geomancer(hero); else spire(hero); break;
 				case 8: leave(hero); break;
 				case 9: back(hero); break;
 				case 10: deliver(hero); break;
@@ -110,17 +117,21 @@ public class MineShow {
 
 	// ---------------- cenas ----------------
 
+	private static boolean smith(Mob m) {
+		return GNOLL ? m instanceof Towns.TownFolk && ((Towns.TownFolk) m).folk().name.startsWith("Goban") : m instanceof Villager.Smith;
+	}
+
 	private static void smith(Hero hero) {
 		if (step == 0) {
-			if (!"Town".equals(Dungeon.levelName)) {
-				if (here == 2) go("Town");
+			if (!TOWN.equals(Dungeon.levelName)) {
+				if (here == 2) go(TOWN);
 				return;
 			}
 			step = 1;
 			here = 0;
 		}
 		if (here == 20) {
-			for (Mob m : Dungeon.level.mobs) if (m instanceof Villager.Smith) foe = m;
+			for (Mob m : Dungeon.level.mobs) if (smith(m)) foe = m;
 			if (foe == null) {
 				fail("Ferreiro nao esta na vila");
 				return;
@@ -132,7 +143,7 @@ public class MineShow {
 		if (here == 100) {
 			shot("mina_0_opcoes");
 			closeAll();
-			Mines.talk(hero);
+			Mines.talk(hero, MINE);
 		}
 		if (here == 105) caption("pedido");
 		if (here == 260) {
@@ -140,19 +151,19 @@ public class MineShow {
 			press(0);
 		}
 		if (here == 290) {
-			if (Pickaxe.of(hero, Pickaxe.LOANED) == null || !Mines.state(hero).taken) {
+			if (Pickaxe.of(hero, MINE.loan) == null || !Mines.state(hero, MINE).taken) {
 				fail("a picareta nao foi emprestada");
 				return;
 			}
-			AutoTest.log("OK previa mina: missao aceita, alcapao no andar " + Mines.floorNumber());
-			go(com.qsr.customspd.james.Floors.path().get(Mines.floorNumber() - 1));
+			AutoTest.log("OK previa mina: missao aceita, alcapao no andar " + MINE.floorNumber());
+			go(com.qsr.customspd.james.Floors.path().get(MINE.floorNumber() - 1));
 			next(null);
 		}
 	}
 
 	private static void hatch(Hero hero) {
-		Mines.State s = Mines.state(hero);
-		if (step == 0 && Mines.floorNumber() == com.qsr.customspd.james.Floors.number(Dungeon.levelName)) {
+		Mines.State s = Mines.state(hero, MINE);
+		if (step == 0 && MINE.floorNumber() == com.qsr.customspd.james.Floors.number(Dungeon.levelName)) {
 			if (s.door < 0) {
 				fail("o alcapao nao apareceu em " + Dungeon.levelName);
 				return;
@@ -182,7 +193,7 @@ public class MineShow {
 		}
 		if (step == 3 && Mines.here()) {
 			AutoTest.log("OK previa mina: entrou na mina");
-			next("rocha");
+			next(GNOLL ? "pedras" : "rocha");
 		}
 	}
 
@@ -254,7 +265,7 @@ public class MineShow {
 			}
 			DarkGold g = hero.belongings.getItem(DarkGold.class);
 			AutoTest.log((g != null ? "OK" : "FALHA") + " previa mina: ouro na mochila " + (g == null ? 0 : g.quantity()));
-			next("cristais");
+			next(GNOLL ? "armadilha" : "cristais");
 		}
 	}
 
@@ -396,7 +407,7 @@ public class MineShow {
 			if (step == 0) {
 				step = 1;
 				since = 0;
-				AutoTest.log((Mines.state(hero).boss ? "OK" : "FALHA") + " previa mina: cristal gigante destruido");
+				AutoTest.log((Mines.state(hero, MINE).boss ? "OK" : "FALHA") + " previa mina: cristal gigante destruido");
 			}
 			if (since > 90) {
 				shot("mina_9_gigante_caiu");
@@ -415,6 +426,193 @@ public class MineShow {
 	}
 
 	private static int last = 300;
+
+	// ---------------- mina dos gnolls ----------------
+
+	/** uma passagem desmoronada: pedra solta, parede e pedra solta do outro lado */
+	private static void cavedIn(Hero hero) {
+		Level level = Dungeon.level;
+		if (here == 60) shot("mina_3_entrada");
+		if (here == 90) {
+			calm();
+			int best = 99;
+			for (int c = 0; c < level.length(); c++) {
+				if (!stand(c) || near(c, 7)) continue;
+				for (int d : new int[]{1, -1, level.width(), -level.width()}) {
+					int k = c + d, rocks = 0, walls = 0, after = 0;
+					while (level.insideMap(k) && level.map[k] == Terrain.MINE_BOULDER) { k += d; rocks++; }
+					while (level.insideMap(k) && level.map[k] == Terrain.WALL) { k += d; walls++; }
+					while (level.insideMap(k) && level.map[k] == Terrain.MINE_BOULDER) { k += d; after++; }
+					int all = rocks + walls + after;
+					if (rocks > 0 && walls == 1 && after > 0 && level.insideMap(k) && stand(k) && all < best) {
+						best = all;
+						target = c;
+						dir = d;
+						length = all;
+					}
+				}
+			}
+			if (target < 0) {
+				fail("nenhuma passagem desmoronada");
+				return;
+			}
+			place(hero, target);
+		}
+		if (here < 140) return;
+		if (step < length && idle(hero)) {
+			int cell = target + dir * (step + 1);
+			if (level.solid[cell]) tap(hero, cell);
+			else step++;
+			since = 0;
+		}
+		if (step == length) {
+			if (idle(hero) && hero.pos != target + dir * (length + 1) && since < 200) walk(hero, target + dir * (length + 1));
+			else if (since > 60) {
+				AutoTest.log("OK previa mina: abriu a passagem desmoronada (" + length + " casas)");
+				next("ouro");
+			}
+		}
+	}
+
+	private static int length;
+
+	/** pisar na armadilha dos gnolls: as pedras caem e fecham o caminho */
+	private static void trap(Hero hero) {
+		Level level = Dungeon.level;
+		if (here == 20) {
+			calm();
+			for (com.qsr.customspd.levels.traps.Trap t : level.traps.valueList()) {
+				if (!(t instanceof com.qsr.customspd.levels.traps.GnollRockfallTrap)) continue;
+				for (int i : PathFinder.NEIGHBOURS4) if (target < 0 && stand(t.pos + i) && stand(t.pos + 2 * i)) {
+					target = t.pos;
+					dir = i;
+				}
+			}
+			if (target < 0) {
+				AutoTest.log("sem armadilha com espaco em volta");
+				next("sapador");
+				return;
+			}
+			place(hero, target + 2 * dir);
+			for (Mob m : level.mobs) if (m instanceof GnollSapper || m instanceof GnollGuard) m.state = m.SLEEPING;
+		}
+		if (here == 70) {
+			before = count(Terrain.MINE_BOULDER);
+			tap(hero, target + dir);
+		}
+		if (here > 80 && step == 0 && idle(hero)) {
+			//entrar de propósito na armadilha
+			hero.pos = target;
+			hero.sprite.move(target + dir, target);
+			level.occupyCell(hero);
+			hero.spendAndNext(1f);
+			step = 1;
+			since = 0;
+		}
+		if (step == 1 && since == 40) shot("mina_4_armadilha");
+		if (step == 1 && since > 110) {
+			AutoTest.log((count(Terrain.MINE_BOULDER) > before ? "OK" : "FALHA") + " previa mina: a armadilha derrubou pedras");
+			next("sapador");
+		}
+	}
+
+	private static int before;
+
+	private static int count(int terrain) {
+		int n = 0;
+		for (int t : Dungeon.level.map) if (t == terrain) n++;
+		return n;
+	}
+
+	/** o sapador atira e derruba pedras enquanto o guarda, protegido por ele, ataca com a lança */
+	private static void sapper(Hero hero) {
+		Level level = Dungeon.level;
+		if (here == 20) {
+			int best = -1;
+			for (Mob m : level.mobs.toArray(new Mob[0])) {
+				if (!(m instanceof GnollSapper) || !(((GnollSapper) m).getPartner() instanceof GnollGuard)) continue;
+				for (int c = 0; c < level.length(); c++) {
+					int d = level.distance(c, m.pos);
+					if (!stand(c) || d < 4 || d > 6) continue;
+					if (new com.qsr.customspd.mechanics.Ballistica(c, m.pos, com.qsr.customspd.mechanics.Ballistica.PROJECTILE).collisionPos != m.pos) continue;
+					best = c;
+					foe = m;
+				}
+				if (best >= 0) break;
+			}
+			if (best < 0) {
+				fail("sapador sem linha de visao");
+				return;
+			}
+			place(hero, best);
+			for (Mob m : new Mob[]{foe, (Mob) ((GnollSapper) foe).getPartner()}) {
+				m.aggro(hero);
+				m.state = m.HUNTING;
+			}
+		}
+		if (here < 60) return;
+		if (here % 90 == 0 && here < 900) shot("mina_5_sapador_" + here);
+		if (!foe.isAlive()) {
+			if (step >= 0) {
+				step = -1;
+				since = 0;
+				AutoTest.log("OK previa mina: sapador derrotado");
+			}
+			if (since > 50) next("geomante");
+			return;
+		}
+		if (idle(hero) && since > 6) {
+			since = 0;
+			//primeiro as pedras; depois a luta, curta para caber no vídeo
+			if (step++ < 9) hero.rest(false);
+			else {
+				if (foe.HP > 14) foe.HP = 14;
+				approach(hero, foe.pos);
+			}
+		}
+		if (here > 4000) fail("o sapador nao caiu: vida " + foe.HP + " em " + foe.pos + ", heroi em " + hero.pos + " pronto " + hero.ready + " acao " + hero.curAction + " paralisado " + hero.paralysed);
+	}
+
+	/** quebrar a casca, ele acorda e foge abrindo um túnel; a luta vai atrás dele */
+	private static void geomancer(Hero hero) {
+		Level level = Dungeon.level;
+		if (here == 20) {
+			for (Mob m : level.mobs) if (m instanceof GnollGeomancer) foe = m;
+			int best = -1;
+			for (int c = 0; c < level.length(); c++) {
+				if (stand(c) && (best < 0 || level.trueDistance(c, foe.pos) < level.trueDistance(best, foe.pos))) best = c;
+			}
+			place(hero, best);
+		}
+		if (here == 90) shot("mina_7_geomante");
+		if (here < 120) return;
+		GnollGeomancer g = (GnollGeomancer) foe;
+		if (!g.isAlive()) {
+			if (step >= 0) {
+				step = -1;
+				since = 0;
+				AutoTest.log((Mines.state(hero, MINE).boss ? "OK" : "FALHA") + " previa mina: Geomante derrotado");
+			}
+			if (since > 90) {
+				shot("mina_9_geomante_caiu");
+				next("saida");
+			}
+			return;
+		}
+		if (!HeroSprite.followCamera && g.state == g.HUNTING) HeroSprite.followCamera = true;
+		if (idle(hero) && since > 4) {
+			since = 0;
+			Mob next = g;
+			if (g.hasSapper()) for (Mob m : level.mobs) if (m instanceof GnollSapper && ((GnollSapper) m).getPartner() == g) next = m;
+			if (next != g && next.HP > 10) next.HP = 10;
+			//o vídeo tira parte da vida a cada golpe que entra
+			if (g.HP < last && g.HP > 12) g.HP = Math.max(1, g.HP - 10);
+			last = g.HP;
+			approach(hero, next.pos);
+		}
+		if (here % 150 == 0 && here < 3000) shot("mina_8_luta_" + here);
+		if (here > 5000) fail("o Geomante nao caiu (vida " + g.HP + ", posicao " + g.pos + ", heroi " + hero.pos + ")");
+	}
 
 	private static void leave(Hero hero) {
 		int stairs = Dungeon.level.entrance();
@@ -439,25 +637,25 @@ public class MineShow {
 
 	private static void back(Hero hero) {
 		if (here == 30) {
-			Mines.State s = Mines.state(hero);
+			Mines.State s = Mines.state(hero, MINE);
 			AutoTest.log((Dungeon.levelName.equals(s.origin) && Dungeon.level.distance(hero.pos, s.door) <= 1 ? "OK" : "FALHA")
 					+ " previa mina: voltou ao alcapao (" + Dungeon.levelName + ", " + hero.pos + ", porta " + s.door + ")");
-			go("Town");
+			go(TOWN);
 			step = 1;
 		}
-		if (step == 1 && "Town".equals(Dungeon.levelName)) next("entrega");
+		if (step == 1 && TOWN.equals(Dungeon.levelName)) next("entrega");
 	}
 
 	private static void deliver(Hero hero) {
-		Mines.State s = Mines.state(hero);
+		Mines.State s = Mines.state(hero, MINE);
 		if (here == 20) {
-			for (Mob m : Dungeon.level.mobs) if (m instanceof Villager.Smith) foe = m;
+			for (Mob m : Dungeon.level.mobs) if (smith(m)) foe = m;
 			place(hero, free(foe.pos));
 			DarkGold g = hero.belongings.getItem(DarkGold.class);
 			DarkGold more = new DarkGold();
 			more.quantity(Mines.GOLD_MAX - (g == null ? 0 : g.quantity()));
 			more.collect();
-			Mines.talk(hero);
+			Mines.talk(hero, MINE);
 		}
 		if (here == 120) {
 			shot("mina_11_entrega");
@@ -467,18 +665,18 @@ public class MineShow {
 		if (here == 280) {
 			shot("mina_12_recompensas");
 			closeAll();
-			boolean gone = Pickaxe.of(hero, Pickaxe.LOANED) == null && hero.belongings.getItem(DarkGold.class) == null;
+			boolean gone = Pickaxe.of(hero, MINE.loan) == null && hero.belongings.getItem(DarkGold.class) == null;
 			AutoTest.log((gone && s.favor == 3000 ? "OK" : "FALHA") + " previa mina: credito " + s.favor);
-			Mines.buyRare(hero);
-			GameScene.show(new WndMineRewards(hero));
+			Mines.buyRare(hero, MINE);
+			GameScene.show(new WndMineRewards(hero, MINE));
 			caption("rara");
 		}
 		if (here == 400) {
 			shot("mina_13_peca_rara");
 			closeAll();
 			Item take = s.choices.get(0);
-			Mines.pick(hero, take);
-			GameScene.show(new WndMineRewards(hero));
+			Mines.pick(hero, MINE, take);
+			GameScene.show(new WndMineRewards(hero, MINE));
 		}
 		if (here == 480) {
 			shot("mina_14_resto");
@@ -512,9 +710,18 @@ public class MineShow {
 		int best = -1;
 		for (int i : PathFinder.NEIGHBOURS8) {
 			int c = hero.pos + i;
-			boolean way = level.map[c] == Terrain.MINE_CRYSTAL || (level.passable[c] && Actor.findChar(c) == null)
+			boolean way = level.map[c] == Terrain.MINE_CRYSTAL || level.map[c] == Terrain.MINE_BOULDER || (level.passable[c] && Actor.findChar(c) == null)
 					|| (level.insideMap(c) && level.map[c] == Terrain.WALL);
 			if (way && (best < 0 || level.trueDistance(c, cell) < level.trueDistance(best, cell))) best = c;
+		}
+		//um guarda no meio do caminho: bate nele
+		if (best < 0 || level.trueDistance(best, cell) >= level.trueDistance(hero.pos, cell)) {
+			for (Mob m : level.mobs) {
+				if (!(m instanceof GnollGuard) || !level.adjacent(m.pos, hero.pos)) continue;
+				if (m.HP > 4) m.HP = 4;
+				tap(hero, m.pos);
+				return;
+			}
 		}
 		if (best >= 0) tap(hero, best);
 	}
@@ -533,7 +740,8 @@ public class MineShow {
 	/** os bichos soltos não atrapalham a cena; o guardião e o gigante ficam */
 	private static void calm() {
 		for (Mob m : Dungeon.level.mobs.toArray(new Mob[0])) {
-			if (m instanceof CrystalSpire || m instanceof CrystalGuardian || m.alignment != com.qsr.customspd.actors.Char.Alignment.ENEMY) continue;
+			if (m instanceof CrystalSpire || m instanceof CrystalGuardian || m instanceof GnollSapper || m instanceof GnollGeomancer
+					|| m instanceof GnollGuard && ((GnollGuard) m).hasSapper() || m.alignment != com.qsr.customspd.actors.Char.Alignment.ENEMY) continue;
 			m.destroy();
 			if (m.sprite != null) m.sprite.killAndErase();
 		}

@@ -21,7 +21,11 @@
 
 package com.qsr.customspd.levels.rooms.quest;
 
+import com.qsr.customspd.actors.buffs.Buff;
+import com.qsr.customspd.actors.mobs.GnollGeomancer;
+import com.watabou.utils.Rect;
 import com.qsr.customspd.actors.mobs.CrystalSpire;
+import com.qsr.customspd.levels.GnollMiningLevel;
 import com.qsr.customspd.levels.Level;
 import com.qsr.customspd.levels.Terrain;
 import com.qsr.customspd.levels.painters.Painter;
@@ -51,6 +55,11 @@ public class MineGiantRoom extends CaveRoom {
 	public void paint(Level level) {
 		super.paint(level);
 
+		if (level instanceof GnollMiningLevel) {
+			paintGnoll(level);
+			return;
+		}
+
 		Painter.fillEllipse(level, this, 3, Terrain.EMPTY);
 
 		for (int i = 0; i < width()*height()/2; i ++){
@@ -67,4 +76,19 @@ public class MineGiantRoom extends CaveRoom {
 		Painter.set(level, p, Terrain.EMPTY);
 	}
 
+	/** o Geomante dorme no meio, cercado de pedras */
+	private void paintGnoll(Level level) {
+		Painter.fillEllipse(level, this, 3, Terrain.EMPTY);
+		GnollMiningLevel.boulders(level, this, 0.5f, 3.1f, 3, -1);
+
+		Point center = center();
+		Rect centerArea = new Rect(center.x-2, center.y-2, center.x+3, center.y+3);
+		Painter.fillEllipse(level, centerArea, 0, Terrain.MINE_BOULDER);
+		Painter.fill(level, centerArea, 2, Terrain.EMPTY_DECO);
+
+		GnollGeomancer g = new GnollGeomancer();
+		g.pos = level.pointToCell(center);
+		Buff.affect(g, GnollGeomancer.RockArmor.class).setShield(50);
+		level.mobs.add(g);
+	}
 }

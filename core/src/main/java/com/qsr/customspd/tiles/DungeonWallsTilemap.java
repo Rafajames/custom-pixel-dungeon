@@ -96,6 +96,8 @@ public class DungeonWallsTilemap extends DungeonTilemap {
 			return DungeonTileSheet.BARRICADE_OVERHANG;
 		} else if (pos + mapWidth < size && map[pos+mapWidth] == Terrain.MINE_CRYSTAL){
 			return DungeonTileSheet.overhangCrystal(pos + mapWidth);
+		} else if (pos + mapWidth < size && map[pos+mapWidth] == Terrain.MINE_BOULDER){
+			return DungeonTileSheet.overhangBoulder(pos + mapWidth);
 		} else if (pos + mapWidth < size && map[pos+mapWidth] == Terrain.HIGH_GRASS){
 			return DungeonTileSheet.getVisualWithAlts(DungeonTileSheet.HIGH_GRASS_OVERHANG, pos + mapWidth);
 		} else if (pos + mapWidth < size && map[pos+mapWidth] == Terrain.FURROWED_GRASS){
