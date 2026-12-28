@@ -2649,9 +2649,67 @@ public class AutoTest {
 			if (ice == null) log("FALHA varinha de gelo: NAO RODOU, nenhum lugar livre em " + Dungeon.levelName);
 			else log((ice.isEmpty() ? "OK" : "FALHA") + " varinha de gelo congela" + ice);
 			log((gas(hero) ? "OK" : "FALHA") + " gas explode");
+			log((voidGas(hero) ? "OK" : "FALHA") + " vazio suga os venenos");
 		} catch (Throwable e) {
 			log("FALHA efeitos: " + e);
 		}
+	}
+
+	/** o mesmo tiro com e sem gás: com a nuvem cheia (25 casas) o dano médio sobe perto de 30% */
+	private static boolean voidPower(Hero hero, int cell) {
+		com.qsr.customspd.actors.mobs.Rat rat = new com.qsr.customspd.actors.mobs.Rat();
+		rat.pos = cell;
+		com.qsr.customspd.scenes.GameScene.add(rat);
+		java.util.ArrayList<Integer> floor = new java.util.ArrayList<>();
+		for (int c = 0; c < Dungeon.level.length() && floor.size() < 25; c++) if (Dungeon.level.heroFOV[c] && !Dungeon.level.solid[c]) floor.add(c);
+		Staves.Void wand = new Staves.Void();
+		wand.level(10);
+		float[] sum = new float[2];
+		for (int i = 0; i < 400; i++) {
+			rat.HP = rat.HT = 100000;
+			if (i % 2 == 1) for (int c : floor) com.qsr.customspd.actors.blobs.Blob.seed(c, 5, com.qsr.customspd.actors.blobs.ToxicGas.class);
+			wand.onZap(new com.qsr.customspd.mechanics.Ballistica(hero.pos, cell, com.qsr.customspd.mechanics.Ballistica.STOP_TARGET));
+			sum[i % 2] += 100000 - rat.HP;
+		}
+		rat.destroy();
+		rat.sprite.killAndErase();
+		com.qsr.customspd.actors.blobs.Blob hole = Dungeon.level.blobs.get(com.qsr.customspd.james.VoidHole.class);
+		if (hole != null) hole.fullyClear();
+		float want = com.qsr.customspd.james.VoidHole.gasPower(floor.size()), got = sum[1] / sum[0];
+		log("vazio: dano medio sem gas=" + sum[0] / 200 + " com gas=" + sum[1] / 200 + " casas=" + floor.size() + " vezes=" + got + " esperado=" + want);
+		return want > 1f && Math.abs(got - want) < 0.12f;
+	}
+
+	/** varinha do vazio (a de verdade, pelo onZap): some todo gás venenoso à vista, e a fumaça comum fica */
+	@SuppressWarnings("unchecked")
+	private static boolean voidGas(Hero hero) {
+		Class<?>[] gases = {com.qsr.customspd.actors.blobs.ToxicGas.class, com.qsr.customspd.actors.blobs.CorrosiveGas.class,
+				com.qsr.customspd.actors.blobs.ParalyticGas.class, com.qsr.customspd.actors.blobs.ConfusionGas.class,
+				com.qsr.customspd.actors.blobs.StenchGas.class};
+		int far = hero.pos;
+		for (int c = 0; c < Dungeon.level.length(); c++) {
+			if (Dungeon.level.heroFOV[c] && Dungeon.level.passable[c]
+					&& Dungeon.level.distance(hero.pos, c) > Dungeon.level.distance(hero.pos, far)) far = c;
+		}
+		int near = hero.pos;
+		for (int n : com.watabou.utils.PathFinder.NEIGHBOURS8) {
+			if (Dungeon.level.passable[hero.pos + n] && com.qsr.customspd.actors.Actor.findChar(hero.pos + n) == null) near = hero.pos + n;
+		}
+		Class<com.qsr.customspd.actors.blobs.SmokeScreen> smoke = com.qsr.customspd.actors.blobs.SmokeScreen.class;
+		for (Class<?> g : gases) com.qsr.customspd.scenes.GameScene.add(com.qsr.customspd.actors.blobs.Blob.seed(far, 20, (Class<? extends com.qsr.customspd.actors.blobs.Blob>) g));
+		com.qsr.customspd.scenes.GameScene.add(com.qsr.customspd.actors.blobs.Blob.seed(far, 20, smoke));
+		new Staves.Void().onZap(new com.qsr.customspd.mechanics.Ballistica(hero.pos, near, com.qsr.customspd.mechanics.Ballistica.STOP_TARGET));
+		String left = "";
+		for (Class<?> g : gases) {
+			if (com.qsr.customspd.actors.blobs.Blob.volumeAt(far, (Class<? extends com.qsr.customspd.actors.blobs.Blob>) g) > 0) left += " " + g.getSimpleName();
+		}
+		boolean kept = com.qsr.customspd.actors.blobs.Blob.volumeAt(far, smoke) > 0;
+		Dungeon.level.blobs.get(smoke).clear(far);
+		com.qsr.customspd.actors.blobs.Blob hole = Dungeon.level.blobs.get(com.qsr.customspd.james.VoidHole.class);
+		if (hole != null) hole.fullyClear();
+		if (!voidPower(hero, near)) return false;
+		if (!left.isEmpty() || !kept) log("vazio: distancia=" + Dungeon.level.distance(hero.pos, far) + " sobrou=" + left + " fumaca ficou=" + kept);
+		return left.isEmpty() && kept;
 	}
 
 	/** fogo no gás: a nuvem some e quem está nela leva dano */

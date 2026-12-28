@@ -39,7 +39,9 @@ public class Vitrine {
 	public static final boolean ON = System.getenv("JAMES_VITRINE") != null && !System.getenv("JAMES_VITRINE").isEmpty() && !"dano".equals(System.getenv("JAMES_VITRINE"));
 
 	/** JAMES_VITRINE=vazio grava a Varinha do Vazio; qualquer outro valor, a do vento */
-	private static final boolean VOID = ON && System.getenv("JAMES_VITRINE").trim().equals("vazio");
+	private static final boolean VOID = ON && System.getenv("JAMES_VITRINE").trim().startsWith("vazio");
+	/** JAMES_VITRINE=vazio_gas: só as cenas da varinha sugando os gases venenosos */
+	private static final boolean GAS = VOID && System.getenv("JAMES_VITRINE").trim().equals("vazio_gas");
 	/** JAMES_VITRINE=escolha grava a janelinha de escolha do disparo (tiro normal / especial) */
 	private static final boolean CHOICE = ON && System.getenv("JAMES_VITRINE").trim().equals("escolha");
 	/** JAMES_VITRINE=carga: só o especial de uma varinha, com a carga longa */
@@ -48,7 +50,7 @@ public class Vitrine {
 	private static final boolean TEN = ON && System.getenv("JAMES_VITRINE").trim().equals("extra");
 	/** JAMES_VITRINE=carga_fogo: a mesma carga, com a varinha de fogo */
 	private static final boolean FOGO = ON && System.getenv("JAMES_VITRINE").trim().equals("carga_fogo");
-	private static final String[] SCENES = TEN ? new String[]{"vazio_porta"} : CARGA ? new String[]{"carga"} : CHOICE ? new String[]{"escolha"} : VOID ? new String[]{"vazio_porta", "vazio_bau", "vazio", "vazio_especial"}
+	private static final String[] SCENES = TEN ? new String[]{"vazio_porta"} : CARGA ? new String[]{"carga"} : CHOICE ? new String[]{"escolha"} : GAS ? new String[]{"vazio_gas", "vazio_gases", "vazio_especial_gas"} : VOID ? new String[]{"vazio_porta", "vazio_bau", "vazio", "vazio_especial"}
 			: new String[]{"rajada", "especial_neblina"}; //rajada: a varinha solta; especial_*: as opções do especial do cajado
 	static final int W = 9, H = 5, ZOOM = 3, EXTRA = 2, TRIGGER = 20, SEED = 8, LENGTH = TRIGGER + 120;
 
@@ -199,6 +201,12 @@ public class Vitrine {
 			case "escolha":
 				rat(cell(left + 5, row));
 				break;
+			case "vazio_gas":
+			case "vazio_gases":
+			case "vazio_especial_gas":
+				rat(cell(left + 6, row));
+				rat(cell(left + 7, row - 1));
+				break;
 			case "vazio_porta":
 				for (int dy = -2; dy <= 2; dy++) {
 					int c = cell(left + 7, row + dy);
@@ -245,6 +253,19 @@ public class Vitrine {
 			case "gas":
 				for (int dx = 2; dx <= 3; dx++) for (int dy = -1; dy <= 1; dy++)
 					GameScene.add(Blob.seed(cell(left + dx, row + dy), 60, ToxicGas.class));
+				break;
+			case "vazio_gas":
+			case "vazio_especial_gas":
+				for (int dx = 0; dx < W; dx++) for (int dy = 0; dy < H; dy++)
+					GameScene.add(Blob.seed(cell(x0 + dx, y0 + dy), 30, ToxicGas.class));
+				break;
+			case "vazio_gases":
+				for (int dx = 0; dx < W; dx++) for (int dy = 0; dy < H; dy++) {
+					int c = cell(x0 + dx, y0 + dy);
+					if (dx < 3) GameScene.add(Blob.seed(c, 30, com.qsr.customspd.actors.blobs.CorrosiveGas.class));
+					else if (dx < 6) GameScene.add(Blob.seed(c, 30, com.qsr.customspd.actors.blobs.ParalyticGas.class));
+					else GameScene.add(Blob.seed(c, 30, com.qsr.customspd.actors.blobs.ConfusionGas.class));
+				}
 				break;
 			case "fogo":
 				GameScene.add(Blob.seed(cell(left + 2, row), 4, Fire.class));
@@ -297,7 +318,7 @@ public class Vitrine {
 		if (SCENES[s].equals("vazio_porta")) target(hero, loose, cell(left + 7, row));
 		else if (SCENES[s].equals("vazio_bau")) target(hero, loose, cell(left + 6, row));
 		if (SCENES[s].equals("vazio_porta") || SCENES[s].equals("vazio_bau")) return;
-		int target = special ? cell(left + 5, row) : cell(left + (SCENES[s].equals("rajada") || SCENES[s].equals("vazio") ? 6 : SCENES[s].equals("gas") ? 6 : 7), row);
+		int target = special ? cell(left + 5, row) : cell(left + (SCENES[s].equals("rajada") || SCENES[s].startsWith("vazio") ? 6 : SCENES[s].equals("gas") ? 6 : 7), row);
 		Wand.zapFor(hero, w, target);
 	}
 

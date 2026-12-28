@@ -74,6 +74,14 @@ public class CorrosiveGas extends Blob {
 		return this;
 	}
 
+	/** nuvem tirada de uma vez (explosão, vazio): a próxima não herda a força desta */
+	public void forget(){
+		if (volume == 0){
+			strength = 0;
+			source = null;
+		}
+	}
+
 	private static final String STRENGTH = "strength";
 	private static final String SOURCE	= "source";
 

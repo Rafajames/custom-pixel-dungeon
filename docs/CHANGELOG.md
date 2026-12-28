@@ -1,5 +1,11 @@
 # Changelog
 
+## Versão 1.8: a Varinha do Vazio
+
+- **A Varinha do Vazio suga os venenos.** Os gases da tela (tóxico, corrosivo, paralisante, de confusão e fedor) são
+  engolidos pelo buraco quando você atira, no ataque comum e no especial. Fumaça e vapor comuns ficam.
+- Quanto mais gás ela engole, mais forte é o golpe.
+
 ## Versão 1.7: o Alquimista
 
 - **Personagem novo:** o Alquimista, um velho barbudo que luta com poções. O frasco ácido é o ataque comum dele e nunca acaba.

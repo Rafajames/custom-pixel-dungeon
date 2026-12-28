@@ -79,15 +79,46 @@ public class GasBlast {
 		}
 	}
 
+	/** toda nuvem de gás que o herói vê (inteira, mesmo a ponta escondida) e a que está a até `radius` casas de `center` */
+	static ArrayList<Integer> cloudInSight(int center, int radius){
+		boolean[] seen = new boolean[Dungeon.level.length()];
+		ArrayList<Integer> cloud = new ArrayList<>();
+		for (int cell = 0; cell < seen.length; cell++) {
+			if ((Dungeon.level.heroFOV[cell] || Dungeon.level.distance(center, cell) <= radius) && gasAt(cell)) {
+				seen[cell] = true;
+				cloud.add(cell);
+			}
+		}
+		grow(cloud, seen);
+		return cloud;
+	}
+
+	/** tira da tela as fumacinhas paradas dos gases: sem isto elas ainda ficam uns 3 segundos depois que o gás sumiu */
 	@SuppressWarnings("unchecked")
-	private static void explode(ArrayList<Integer> cloud, boolean electric){
+	static void clearPuffs(){
+		for (Class<?> g : GASES) {
+			Blob gas = Dungeon.level.blobs.get((Class<? extends Blob>)g);
+			if (gas == null || gas.emitter == null) continue;
+			for (com.watabou.noosa.Gizmo puff : gas.emitter.snapshot()) if (puff != null && puff.alive) puff.kill();
+		}
+	}
+
+	/** some com o gás dessas casas e cala por um tempo as fontes dele (sala do gás, rachaduras) */
+	@SuppressWarnings("unchecked")
+	static void remove(ArrayList<Integer> cloud){
 		for (int cell : cloud) {
 			for (Class<?> g : GASES) {
 				Blob gas = Dungeon.level.blobs.get((Class<? extends Blob>)g);
 				if (gas != null && gas.volume > 0) gas.clear(cell);
 			}
 		}
+		CorrosiveGas acid = (CorrosiveGas) Dungeon.level.blobs.get(CorrosiveGas.class);
+		if (acid != null) acid.forget();
 		pauseSources(cloud);
+	}
+
+	private static void explode(ArrayList<Integer> cloud, boolean electric){
+		remove(cloud);
 
 		Sample.INSTANCE.play(Assets.Sounds.BLAST);
 		boolean seen = false;
