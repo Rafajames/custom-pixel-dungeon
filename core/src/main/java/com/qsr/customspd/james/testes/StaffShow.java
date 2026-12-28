@@ -131,6 +131,8 @@ public class StaffShow {
 		}
 		Dungeon.observe();
 		Arrays.fill(l.visited, true);
+		//o que era miolo de parede e virou piso na cena não fica preto
+		Arrays.fill(l.discoverable, true);
 		GameScene.updateFog();
 	}
 }

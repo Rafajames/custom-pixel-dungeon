@@ -186,7 +186,7 @@ public class StaffSpecial {
 		//Chuva de Meteoros: o movimento do vídeo do James (28/12); o MeteorStorm diz até quando o Mago fica apontando
 		final boolean storm = wand instanceof WandOfFireblast && MageCast.can(wand, hero);
 		final float charge = storm ? MAGE : CHARGE;
-		if (storm) caster = MageCast.ritual(hero, target, MageCast.PURPLE, charge, charge + 1f);
+		if (storm) caster = MageCast.ritual(hero, staffOf(wand), target, color(wand), charge, charge + 1f, true);
 		else showStaff(wand, hero, target, charge, true);
 		Sample.INSTANCE.play(Assets.Sounds.CHARGEUP);
 		parent.add(new Tweener(parent, charge) {
@@ -211,7 +211,7 @@ public class StaffSpecial {
 		final int center = c;
 
 		final Group parent = hero.sprite.parent;
-		if (MageCast.can(wand, hero)) MageCast.ritual(hero, center, color(wand), SHORT, SHORT + 0.5f);
+		if (MageCast.can(wand, hero)) MageCast.ritual(hero, staffOf(wand), center, shotColor(wand), SHORT, SHORT + 0.5f, false);
 		else showStaff(wand, hero, center, SHORT, false);
 		Sample.INSTANCE.play(Assets.Sounds.CHARGEUP);
 		parent.add(new Tweener(parent, SHORT) {
@@ -737,7 +737,7 @@ public class StaffSpecial {
 
 	/** tiro comum do Cajado do Mago: gira o cajado junto com o disparo */
 	public static void swing(Wand wand, Hero hero, int target) {
-		if (MageCast.can(wand, hero)) MageCast.quick(hero, target, color(wand));
+		if (MageCast.can(wand, hero)) MageCast.quick(hero, staffOf(wand), target, shotColor(wand));
 	}
 
 	private static final float CHARGE = 1.6f, SHORT = 0.6f, RELEASE = 0.35f, BACK = 0.15f;
@@ -775,6 +775,11 @@ public class StaffSpecial {
 
 	/** tamanho da varinha na mão (o ícone tem 16 px; o herói, 12x15) */
 	private static final float WAND_SCALE = 0.5f;
+
+	/** cor do tiro do cajado: a da varinha, menos no fogo azul */
+	private static int shotColor(Wand w) {
+		return w instanceof WandOfFireblast && Elements.blue(w.buffedLvl()) ? 0x3A7BFF : color(w);
+	}
 
 	private static int color(Wand w) {
 		if (w instanceof WandOfFireblast || w instanceof Staves.Meteor) return 0xFF8822;
