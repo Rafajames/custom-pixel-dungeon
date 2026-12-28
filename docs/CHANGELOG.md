@@ -1,6 +1,6 @@
 # Changelog
 
-## Próxima versão: a mina dos gnolls
+## Versão 1.5: a mina dos gnolls
 
 - Goban, o ferreiro de Carn Dubh, tem uma missão nova: a Mina dos Gnolls. O alçapão fica num andar da segunda região.
 - Os túneis desmoronaram: pedras soltas mostram onde cavar.

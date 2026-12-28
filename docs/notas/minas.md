@@ -15,7 +15,7 @@
 - Crédito: 50 por pedaço de ouro (até 40) e 1000 pelo gigante. Picareta 250 (grátis com 2500 ou mais), 10 fragmentos
   por 1000 (sobe 1000 a cada compra), peça Rara à escolha entre quatro por 2000, ou tudo em ouro.
 
-## Mina dos gnolls: pronta no branch `claude/project-thread-bq9b3s`, sem publicar, esperando o ok do James
+## Mina dos gnolls: aprovada pelo James e publicada na versão 1.5 (28/12)
 - Quem dá a missão é Goban, um ferreiro novo em Carn Dubh (vila da 2ª região). O alçapão fica no andar 34.
 - As passagens entre as salas estão desmoronadas: pedra solta mostra onde cavar.
 - Sapadores atiram e derrubam pedras (a marca vermelha avisa antes) e protegem os guardas de lança. Barricada segura o
