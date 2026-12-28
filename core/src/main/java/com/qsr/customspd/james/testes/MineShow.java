@@ -624,7 +624,26 @@ public class MineShow {
 	// ---------------- mina dos fungos ----------------
 
 	private static void grove(Hero hero) {
-		if (here == 60) shot("mina_3_entrada");
+		Level level = Dungeon.level;
+		if (here == 30) {
+			//a sala de sentinela com mais mato à vista
+			calm();
+			int most = -1;
+			for (Mob m : level.mobs) if (m instanceof FungalSentry) for (int c = 0; c < level.length(); c++) {
+				int d = level.distance(c, m.pos), n = 0;
+				if (d < 4 || d > 5 || !stand(c) || level.map[c] == Terrain.HIGH_GRASS) continue;
+				for (int y = -3; y <= 3; y++) for (int x = -3; x <= 3; x++) {
+					int k = c + x + y * level.width();
+					if (k >= 0 && k < level.length() && level.map[k] == Terrain.HIGH_GRASS) n++;
+				}
+				if (n > most) {
+					most = n;
+					target = c;
+				}
+			}
+			if (target >= 0) place(hero, target);
+		}
+		if (here == 60) shot("mina_3_mato");
 		if (here > 110) {
 			calm();
 			next("ouro");
@@ -716,7 +735,9 @@ public class MineShow {
 				fail("nenhum no ao alcance");
 				return;
 			}
-			place(hero, target + level.width());
+			//de lado, para o nó aparecer
+			int below = target + level.width();
+			place(hero, stand(below + 1) ? below + 1 : stand(below - 1) ? below - 1 : below);
 			since = 0;
 		}
 		if (step == 0 && since >= 45 && idle(hero)) {
