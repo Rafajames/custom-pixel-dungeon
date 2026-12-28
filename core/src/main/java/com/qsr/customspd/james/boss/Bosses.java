@@ -414,6 +414,7 @@ public class Bosses {
 	public static boolean blockTransition(LevelTransition t) {
 		if (com.qsr.customspd.james.FakeAmulet.blocks(t)) return true;
 		if (com.qsr.customspd.james.Grove.blockTransition(t)) return true;
+		if (com.qsr.customspd.james.Trials.blockTransition(t)) return true;
 		if (com.qsr.customspd.james.Mines.blockTransition(t)) return true;
 		if (Dungeon.level instanceof com.qsr.customspd.levels.Sanctum) {
 			GLog.w(Tr.t("There is no way out. The amulet's shadow has closed the way back."));

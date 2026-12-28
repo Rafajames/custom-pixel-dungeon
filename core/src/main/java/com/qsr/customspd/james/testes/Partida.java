@@ -546,6 +546,7 @@ public class Partida {
 			}
 			//Druida: a faixa 4 vem do Bosque Escondido
 			if (hero.lvl >= 18 && cls == HeroClass.DRUID) com.qsr.customspd.james.Grove.state(hero).opened = true;
+			if (hero.lvl >= 18 && com.qsr.customspd.james.Trials.of(cls) != null) com.qsr.customspd.james.Trials.state(hero).done = true;
 		} catch (Throwable e) {
 			error("subclasse " + cls, e);
 		}

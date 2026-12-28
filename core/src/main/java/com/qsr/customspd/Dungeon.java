@@ -183,6 +183,8 @@ public class Dungeon {
 		if (n > 0) return String.valueOf(n);
 		if (target != null && target.startsWith("missao")) return Tr.t("Quest");
 		if (com.qsr.customspd.james.Grove.LEVEL.equals(target)) return Tr.t("Hidden Grove");
+		com.qsr.customspd.james.Trials.Trial trial = com.qsr.customspd.james.Trials.at(target);
+		if (trial != null) return Tr.t(trial.title);
 		com.qsr.customspd.james.Mines.Kind mine = com.qsr.customspd.james.Mines.kind(target);
 		if (mine != null) return Tr.t(mine.name);
 		int town = com.qsr.customspd.james.Towns.index(target);
@@ -480,6 +482,7 @@ public class Dungeon {
 		com.qsr.customspd.james.Story.onArrive(level, pos);
 		com.qsr.customspd.james.boss.Bosses.onArrive(level);
 		com.qsr.customspd.james.Grove.onArrive(level);
+		com.qsr.customspd.james.Trials.onArrive(level);
 		com.qsr.customspd.james.Mines.onArrive(level);
 		com.qsr.customspd.james.Masters.onArrive(level, pos);
 		com.qsr.customspd.james.HammerQuest.onArrive();

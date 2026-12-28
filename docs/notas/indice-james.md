@@ -71,6 +71,8 @@ Notas: [poderes-talentos.md](poderes-talentos.md), [personagens/](personagens/).
 | `MetaForm` | Druida Metamorfa: lobo, urso e pássaro |
 | `AnimalPowers` | Druida Metamorfa: especial de cada animal |
 | `Grove` | Druida: missão do Bosque Escondido, que abre a faixa 4 |
+| `Trials` | Fases próprias da 4ª região (Guerreiro, Besteiro, Espectral): quem dá, passagem e andamento; quem vence abre a faixa 4. Mapas em `levels/TrialLevel` |
+| `TrialMobs` | Inimigos, portão, rei e torcida das fases próprias |
 | `Mines` | Minas do Ferreiro: missão, alçapão, cavar com a picareta e recompensas. Dos cristais (1ª região), dos gnolls (2ª) e dos fungos (3ª) |
 | `SpiritFocus` | Caçadora: Tiro Espiritual, a regra |
 | `ClassSpecial` | Especial de quem não tinha (Lutador, Besteiro, Espectral, Druida; Invocador, Guerreiro e Ladino sem subclasse): carga, botão e golpe |
@@ -268,6 +270,7 @@ Não mudam a partida. Nota: [publicacao-ci.md](publicacao-ci.md). As prévias ro
 | `testes/FistShow` | Prévia do Lutador. Vitrine `lutador` |
 | `testes/ForjaShow` | Prévia da forja. Vitrine `forja` |
 | `testes/GroveShow` | Prévia do Bosque Escondido. Vitrine `bosque` |
+| `testes/TrialShow` | Prévia das fases próprias. Vitrine `prova:WARRIOR`, `prova:ARCHER`, `prova:SPECTRAL` |
 | `testes/MineCheck` | Teste rápido das minas: 12 mapas de cada, gravar e reabrir, entrega e recompensas |
 | `testes/MineShow` | Prévia das minas, da conversa às recompensas. Vitrines `mina` (cristais), `mina_gnoll` e `mina_fungo` |
 | `testes/MasterShow` | Prévia do Pergaminho dos Três Mestres. Vitrine `mestres` |

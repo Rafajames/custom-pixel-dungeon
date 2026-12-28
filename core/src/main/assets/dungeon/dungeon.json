@@ -1234,6 +1234,45 @@
       "bestiary": [],
       "level_feeling": "none"
     },
+    "ProvaArena": {
+      "depth": 19,
+      "type": "regular",
+      "layout": "TrialLevel$Arena",
+      "entrances": [
+        "Town"
+      ],
+      "exits": [],
+      "chasm": "Town",
+      "passage": "Town",
+      "bestiary": [],
+      "level_feeling": "none"
+    },
+    "ProvaFortaleza": {
+      "depth": 19,
+      "type": "regular",
+      "layout": "TrialLevel$Fortress",
+      "entrances": [
+        "Town"
+      ],
+      "exits": [],
+      "chasm": "Town",
+      "passage": "Town",
+      "bestiary": [],
+      "level_feeling": "none"
+    },
+    "ProvaNeve": {
+      "depth": 19,
+      "type": "regular",
+      "layout": "TrialLevel$Snow",
+      "entrances": [
+        "Town"
+      ],
+      "exits": [],
+      "chasm": "Town",
+      "passage": "Town",
+      "bestiary": [],
+      "level_feeling": "none"
+    },
     "Bosque": {
       "depth": 19,
       "type": "regular",

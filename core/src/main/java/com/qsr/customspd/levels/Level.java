@@ -1159,6 +1159,7 @@ public abstract class Level implements Bundlable {
 	public void occupyCell( Char ch ){
 		com.qsr.customspd.james.boss.Bosses.onStep(this, ch);
 		com.qsr.customspd.james.Grove.onStep(this, ch);
+		com.qsr.customspd.james.Trials.onStep(ch);
 		com.qsr.customspd.james.Mines.onStep(this, ch);
 		com.qsr.customspd.james.BearTrap.onStep(this, ch);
 		//espectro não aciona armadilhas nem plantas

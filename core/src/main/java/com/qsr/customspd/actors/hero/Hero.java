@@ -402,6 +402,8 @@ public class Hero extends Char {
 	/** faixa 4 aberta: pela habilidade da coroa ou, na Druida, pela missão do Bosque Escondido */
 	public boolean tier4Open(){
 		if (heroClass == HeroClass.DRUID) return com.qsr.customspd.james.Grove.opened(this);
+		//fases próprias (James 27/12): a faixa 4 é da fase, a coroa não abre
+		if (com.qsr.customspd.james.Trials.of(heroClass) != null) return com.qsr.customspd.james.Trials.done(this);
 		return armorAbility != null;
 	}
 
@@ -409,7 +411,9 @@ public class Hero extends Char {
 		return lvl < (Talent.tierLevelThresholds[tier] - 1)
 			|| (tier == 3 && subClass == HeroSubClass.NONE)
 			|| (tier >= 4 && !tier4Open())
-			|| (tier >= 5 && subClass == HeroSubClass.NONE);
+			|| (tier >= 5 && subClass == HeroSubClass.NONE)
+			//faixas 5 e 6 continuam pedindo a coroa
+			|| (tier >= 5 && heroClass != HeroClass.DRUID && armorAbility == null);
 	}
 
 	public int talentPointsAvailable(int tier){

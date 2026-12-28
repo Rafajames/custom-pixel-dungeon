@@ -234,7 +234,7 @@ public class Grove {
 	}
 
 	/** parede com uma casa de chão comum de um lado só, longe das escadas */
-	private static int pickDoor(Level level) {
+	static int pickDoor(Level level) {
 		java.util.Random rnd = new java.util.Random(Dungeon.seed + 7919L * LEVEL.hashCode());
 		int w = level.width();
 		ArrayList<Integer> cand = new ArrayList<>();

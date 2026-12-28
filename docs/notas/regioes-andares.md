@@ -20,3 +20,11 @@
 
 ## Falta
 - Etapa F do plano: entradas extras da dungeon mundial.
+
+## Fases próprias da 4ª região (28/12, branch claude/project-thread-gs5prw, sem publicar)
+- James: cada personagem com a sua, "como a Druida no bosque"; a faixa 4 é exclusiva da fase (quem pula fica sem), a coroa dá só
+  armadura e poder; **talentos novos** por personagem (cartão, 28/12), ainda a aprovar.
+- Feitas: Guerreiro (Arena do Rei), Besteiro (Fortaleza), Espectral (Vila na Neve). Código `james/Trials.java`, `TrialMobs.java`,
+  `levels/TrialLevel.java`; vitrine `prova:WARRIOR` / `ARCHER` / `SPECTRAL`. Faixas 5 e 6 continuam pedindo a coroa (escolha do Claude).
+- Faltam: os talentos novos e as fases dos outros (lista de que o James gostou: Mago, Ladino nos telhados, Caçadora, Duelista,
+  Lutador, Invocador, Clérigo) e uma para o Alquimista, que ainda não tem ideia.

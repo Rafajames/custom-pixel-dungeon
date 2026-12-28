@@ -2403,6 +2403,7 @@ public class Explorador {
 			}
 			//Druida: a faixa 4 vem do Bosque Escondido
 			if (hero.lvl >= 18 && hero.heroClass == HeroClass.DRUID) com.qsr.customspd.james.Grove.state(hero).opened = true;
+			if (hero.lvl >= 18 && com.qsr.customspd.james.Trials.of(hero.heroClass) != null) com.qsr.customspd.james.Trials.state(hero).done = true;
 		} catch (Throwable e) {
 			event("subclasse falhou: " + e);
 		}

@@ -54,6 +54,8 @@ public class Chasm implements Hero.Doom {
 	private static int heroPos;
 	
 	public static void heroJump( final Hero hero ) {
+		//da muralha da fortaleza não se pula no fosso
+		if (Dungeon.level instanceof com.qsr.customspd.levels.TrialLevel) return;
 		heroPos = hero.pos;
 		Game.runOnRenderThread(new Callback() {
 			@Override
