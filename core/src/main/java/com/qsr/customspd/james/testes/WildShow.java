@@ -81,7 +81,7 @@ class WildShow {
 			FlaskQuick.of(h).set(FlaskQuick.WILD);
 			PotionShow.check(ActionIndicator.action instanceof FlaskQuick, "segurar põe o frasco no botão de ação");
 		}
-		//três frascos surpresa no início: o quarto toque não faz nada (sem frasco, sem essência)
+		//quatro toques gastam quatro dos cinco frascos; depois o sobrado é tirado e o toque não faz nada
 		if (f >= 10 && f <= 100 && f % 30 == 10) {
 			int before = 0;
 			for (Mob m : PotionShow.foes) before += m.HP;
@@ -93,7 +93,9 @@ class WildShow {
 			ActionIndicator.action.doAction();
 			PotionShow.check(a.count(Alchemist.FIRE) == 0, "o botão joga o frasco de fogo preparado");
 		}
-		if (f == 101) PotionShow.check(a.wild() == 0 && FlaskQuick.of(h).holds(FlaskQuick.WILD), "sem frasco surpresa, o toque não gasta a vez");
+		if (f == 120) while (a.wild() > 0) a.takeWild();
+		if (f == 130) ActionIndicator.action.doAction();
+		if (f == 131) PotionShow.check(a.wild() == 0 && FlaskQuick.of(h).holds(FlaskQuick.WILD), "sem frasco surpresa, o toque não gasta a vez");
 		if (f == BUTTON - 1) PotionShow.check(a.wild() == 0 || a.count(Alchemist.FIRE) == 0, "botão com o surpresa");
 		if (f % 2 == 0) PotionShow.shot(dir, String.format("botao_%03d", f));
 		step(BUTTON);

@@ -232,7 +232,7 @@ public class Alembic extends Item {
 		return true;
 	}
 
-	boolean takeWild() {
+	public boolean takeWild() {
 		if (wild <= 0) return false;
 		wild--;
 		updateQuickslot();

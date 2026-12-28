@@ -32,7 +32,7 @@ public final class WildFlask {
 	public static final int CORRODE = 0, SLOW = 1, SMOKE = 2, WEAK = 3, UNSTABLE = 4, COUNT = 5;
 
 	/** o tubo fino, um pouco menor que o desenho anterior (James, 28/12: estava grande) */
-	public static final float SCALE = 0.8f;
+	public static final float SCALE = 0.5f;
 
 	private static final GeneralAsset[] IMAGE = {GeneralAsset.JAMES_TUBE_CORROSIVE, GeneralAsset.JAMES_TUBE_SLOW,
 			GeneralAsset.JAMES_TUBE_SMOKE, GeneralAsset.JAMES_TUBE_WEAK, GeneralAsset.JAMES_TUBE_UNSTABLE};
