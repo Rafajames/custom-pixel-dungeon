@@ -1,5 +1,12 @@
 # Changelog
 
+## Próxima versão: a mina dos fungos
+
+- Eithne, a ferreira de Caer Rhew, também empresta uma picareta: a mina dela fica embaixo das cavernas.
+- Um fungo tomou conta da mina. Sentinelas envenenam quem elas veem, e os cogumelos altos escondem você. Aranhas cospem
+  plantas que prendem.
+- Seis nós de micélio nas paredes alimentam o cogumelo gigante. Quebre pelo menos quatro com a picareta e ele poderá ser ferido.
+
 ## Versão 1.5: a mina dos gnolls
 
 - Goban, o ferreiro de Carn Dubh, tem uma missão nova: a Mina dos Gnolls. O alçapão fica num andar da segunda região.

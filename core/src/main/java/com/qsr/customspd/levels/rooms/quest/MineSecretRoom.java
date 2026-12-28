@@ -23,6 +23,7 @@ package com.qsr.customspd.levels.rooms.quest;
 
 import com.qsr.customspd.items.Heap;
 import com.qsr.customspd.items.quest.DarkGold;
+import com.qsr.customspd.levels.FungiMiningLevel;
 import com.qsr.customspd.levels.GnollMiningLevel;
 import com.qsr.customspd.levels.Level;
 import com.qsr.customspd.levels.Terrain;
@@ -51,7 +52,7 @@ public class MineSecretRoom extends SecretRoom {
 			return;
 		}
 
-		Painter.fill(level, this, 1, Terrain.MINE_CRYSTAL);
+		Painter.fill(level, this, 1, level instanceof FungiMiningLevel ? Terrain.HIGH_GRASS : Terrain.MINE_CRYSTAL);
 
 		int goldAmount = Random.NormalIntRange(4, 5);
 

@@ -1650,4 +1650,8 @@ enum class GeneralAsset(override val path: String) : Asset {
     GNOLL_GUARD("sprites/chars/gnoll_guard.png"),
     GNOLL_SAPPER("sprites/chars/gnoll_sapper.png"),
     GEO_BOULDER("sprites/items/geo_boulder.png"),
+    FUNGAL_SPINNER("sprites/chars/fungal_spinner.png"),
+    FUNGAL_SENTRY("sprites/chars/fungal_sentry.png"),
+    FUNGAL_CORE("sprites/chars/fungal_core.png"),
+    FUNGAL_NODE("environment/custom_tiles/fungal_node.png"),
 }

@@ -21,6 +21,8 @@
 
 package com.qsr.customspd.levels.rooms.quest;
 
+import com.qsr.customspd.actors.mobs.FungalSentry;
+import com.qsr.customspd.levels.FungiMiningLevel;
 import com.qsr.customspd.actors.mobs.GnollGuard;
 import com.qsr.customspd.actors.mobs.GnollSapper;
 import com.qsr.customspd.levels.traps.GnollRockfallTrap;
@@ -73,6 +75,10 @@ public class MineLargeRoom extends CaveRoom {
 			paintGnoll(level);
 			return;
 		}
+		if (level instanceof FungiMiningLevel) {
+			paintFungi(level);
+			return;
+		}
 
 		Painter.fillEllipse(level, this, 3, Terrain.MINE_CRYSTAL);
 		Painter.fillEllipse(level, this, 4, Terrain.EMPTY);
@@ -111,6 +117,28 @@ public class MineLargeRoom extends CaveRoom {
 				findInternalCells(level, cell+i, internalCells);
 			}
 		}
+	}
+
+	/** uma sentinela na clareira, com moitas altas em volta para passar escondido */
+	private void paintFungi(Level level) {
+		for (Point p : getPoints()){
+			int cell = level.pointToCell(p);
+			if (level.map[cell] == Terrain.EMPTY) level.map[cell] = Terrain.HIGH_GRASS;
+		}
+		Painter.fillEllipse(level, this, 3, Terrain.GRASS);
+		for (int i = 0; i < width() * height() / 6; i++) {
+			Point r = random(1);
+			if (level.map[level.pointToCell(r)] != Terrain.WALL) Painter.set(level, r, Terrain.HIGH_GRASS);
+		}
+
+		Point p = center();
+		FungalSentry m = new FungalSentry();
+		m.pos = level.pointToCell(p);
+		level.mobs.add(m);
+		Painter.set(level, p, Terrain.GRASS);
+		//no high grass directly above the sentry
+		p.y--;
+		Painter.set(level, p, Terrain.GRASS);
 	}
 
 	/** um sapador e o guarda dele, com barricadas que seguram o teto e armadilhas de desmoronamento */

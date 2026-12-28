@@ -22,6 +22,8 @@
 package com.qsr.customspd.levels.rooms.quest;
 
 import com.qsr.customspd.actors.buffs.Buff;
+import com.qsr.customspd.actors.mobs.FungalCore;
+import com.qsr.customspd.levels.FungiMiningLevel;
 import com.qsr.customspd.actors.mobs.GnollGeomancer;
 import com.watabou.utils.Rect;
 import com.qsr.customspd.actors.mobs.CrystalSpire;
@@ -59,6 +61,10 @@ public class MineGiantRoom extends CaveRoom {
 			paintGnoll(level);
 			return;
 		}
+		if (level instanceof FungiMiningLevel) {
+			paintFungi(level);
+			return;
+		}
 
 		Painter.fillEllipse(level, this, 3, Terrain.EMPTY);
 
@@ -74,6 +80,19 @@ public class MineGiantRoom extends CaveRoom {
 		m.pos = level.pointToCell(p);
 		level.mobs.add(m);
 		Painter.set(level, p, Terrain.EMPTY);
+	}
+
+	/** o cogumelo gigante no meio, em anéis de mato alto e baixo */
+	private void paintFungi(Level level) {
+		Painter.fillEllipse(level, this, 2, Terrain.HIGH_GRASS);
+		Painter.fillEllipse(level, this, 3, Terrain.GRASS);
+		Painter.fillEllipse(level, this, 4, Terrain.HIGH_GRASS);
+		Painter.fillEllipse(level, this, 5, Terrain.GRASS);
+
+		FungalCore m = new FungalCore();
+		m.pos = level.pointToCell(center());
+		level.mobs.add(m);
+		Painter.set(level, center(), Terrain.GRASS);
 	}
 
 	/** o Geomante dorme no meio, cercado de pedras */

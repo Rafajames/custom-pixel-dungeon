@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Arte das minas do Ferreiro (cristais e gnolls): traz as folhas do Shattered (4.0) para o jogo.
+"""Arte das minas do Ferreiro (cristais, gnolls e fungos; o resto da dos fungos sai de make_fungos.py): traz as folhas do Shattered (4.0) para o jogo.
 
 A folha de peças do Shattered novo tem outra ordem; aqui cada peça vai para o lugar que ela tem no
 nosso DungeonTileSheet. As gramas ficam as nossas (pisada, seca), que o original não tem.
@@ -33,18 +33,21 @@ MOVES = [
     (232, 2, 241), (240, 1, 240), (244, 3, 250),  # pontas: caldeirão, barricada, estátua, cristais ou pedras
 ]
 
+# na mina dos fungos o mato alto são os cogumelos das cavernas do Shattered (na nossa folha é capim)
+MUSHROOMS = [(66, 2, 101), (69, 2, 104), (122, 2, 165), (125, 2, 169), (234, 2, 243), (237, 2, 246)]
+
 
 def box(n):
     return n % 16 * 16, n // 16 * 16, n % 16 * 16 + 16, n // 16 * 16 + 16
 
 
-def tiles(source, target):
+def tiles(source, target, extra=()):
     out = Image.new("RGBA", (256, 256), (0, 0, 0, 0))
     kt = open(os.path.join(ROOT, "java/com/qsr/customspd/assets/tiles/CavesTile.kt"), encoding="utf-8").read()
     for path, pos in re.findall(r'\("([^"]+)",\s*(\d+)\)', kt):
         out.paste(Image.open(os.path.join(ASSETS, path)).convert("RGBA").crop((0, 0, 16, 16)), box(int(pos)))
     new = Image.open(os.path.join(SPD, source)).convert("RGBA")
-    for first, count, to in MOVES:
+    for first, count, to in MOVES + list(extra):
         for i in range(count):
             piece = new.crop(box(first + i))
             if piece.getbbox():
@@ -54,6 +57,7 @@ def tiles(source, target):
 
 tiles("environment/tiles_caves_crystal.png", "environment/worlds/tiles_crystal_mine.png")
 tiles("environment/tiles_caves_gnoll.png", "environment/worlds/tiles_gnoll_mine.png")
+tiles("environment/tiles_caves.png", "environment/worlds/tiles_fungi_mine.png", MUSHROOMS)
 # a pedra que o Geomante atira: item 10 da segunda fileira da folha de itens
 items = Image.open(os.path.join(SPD, "sprites/items.png")).convert("RGBA")
 boulder = 16 + 2 + 10
@@ -67,6 +71,7 @@ for src, dst in [
     ("sprites/gnoll_geomancer.png", "sprites/chars/gnoll_geomancer.png"),
     ("sprites/gnoll_guard.png", "sprites/chars/gnoll_guard.png"),
     ("sprites/gnoll_sapper.png", "sprites/chars/gnoll_sapper.png"),
+    ("sprites/fungal_spinner.png", "sprites/chars/fungal_spinner.png"),
     ("music/caves_tense.ogg", "music/caves_tense.ogg"),
     ("sounds/mine.mp3", "sounds/mine.mp3"),
 ]:

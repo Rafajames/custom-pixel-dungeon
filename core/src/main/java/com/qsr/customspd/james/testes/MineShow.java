@@ -1,5 +1,9 @@
 package com.qsr.customspd.james.testes;
 
+import com.qsr.customspd.actors.mobs.FungalCore;
+import com.qsr.customspd.actors.mobs.FungalSentry;
+import com.qsr.customspd.actors.mobs.FungalSpinner;
+import com.qsr.customspd.levels.FungiMiningLevel;
 import com.qsr.customspd.actors.mobs.GnollGeomancer;
 import com.qsr.customspd.actors.mobs.GnollGuard;
 import com.qsr.customspd.actors.mobs.GnollSapper;
@@ -32,7 +36,7 @@ import com.watabou.noosa.Gizmo;
 import com.watabou.utils.PathFinder;
 
 /**
- * Prévia das minas (teste automático com JAMES_VITRINE=mina, a dos cristais, ou mina_gnoll): a conversa com o Ferreiro, o alçapão na
+ * Prévia das minas (teste automático com JAMES_VITRINE=mina, a dos cristais, mina_gnoll ou mina_fungo): a conversa com o Ferreiro, o alçapão na
  * floresta, a mina (cavar rocha, tirar ouro, quebrar cristais, guardião, cristal gigante), a saída e a entrega com
  * as recompensas. Tudo pelos caminhos do jogo (tocar na casa); o herói só é levado de uma cena à outra.
  * Câmera parada em cada cena, um quadro a cada 3.
@@ -40,9 +44,10 @@ import com.watabou.utils.PathFinder;
 public class MineShow {
 
 	private static final boolean GNOLL = "mina_gnoll".equals(System.getenv("JAMES_VITRINE"));
-	public static final boolean ON = GNOLL || "mina".equals(System.getenv("JAMES_VITRINE"));
-	private static final Mines.Kind MINE = GNOLL ? Mines.Kind.GNOLL : Mines.Kind.CRYSTAL;
-	private static final String TOWN = GNOLL ? "CarnDubh" : "Town";
+	private static final boolean FUNGI = "mina_fungo".equals(System.getenv("JAMES_VITRINE"));
+	public static final boolean ON = GNOLL || FUNGI || "mina".equals(System.getenv("JAMES_VITRINE"));
+	private static final Mines.Kind MINE = GNOLL ? Mines.Kind.GNOLL : FUNGI ? Mines.Kind.FUNGI : Mines.Kind.CRYSTAL;
+	private static final String TOWN = GNOLL ? "CarnDubh" : FUNGI ? "CaerRhew" : "Town";
 
 	private static int phase = 0, here = 0, total = 0, shots = 0, step = 0, target = -1, dir = 0, since = 0;
 	private static boolean started = false;
@@ -70,12 +75,12 @@ public class MineShow {
 			switch (phase) {
 				case 0: smith(hero); break;
 				case 1: hatch(hero); break;
-				case 2: if (GNOLL) cavedIn(hero); else rock(hero); break;
+				case 2: if (FUNGI) grove(hero); else if (GNOLL) cavedIn(hero); else rock(hero); break;
 				case 3: gold(hero); break;
-				case 4: if (GNOLL) trap(hero); else crystals(hero); break;
+				case 4: if (FUNGI) sentry(hero); else if (GNOLL) trap(hero); else crystals(hero); break;
 				case 5: if (GNOLL) sapper(hero); else wisp(hero); break;
-				case 6: if (GNOLL) next(null); else guardian(hero); break;
-				case 7: if (GNOLL) geomancer(hero); else spire(hero); break;
+				case 6: if (FUNGI) nodes(hero); else if (GNOLL) next(null); else guardian(hero); break;
+				case 7: if (FUNGI) core(hero); else if (GNOLL) geomancer(hero); else spire(hero); break;
 				case 8: leave(hero); break;
 				case 9: back(hero); break;
 				case 10: deliver(hero); break;
@@ -118,7 +123,7 @@ public class MineShow {
 	// ---------------- cenas ----------------
 
 	private static boolean smith(Mob m) {
-		return GNOLL ? m instanceof Towns.TownFolk && ((Towns.TownFolk) m).folk().name.startsWith("Goban") : m instanceof Villager.Smith;
+		return GNOLL || FUNGI ? m instanceof Towns.TownFolk && ((Towns.TownFolk) m).folk().name.startsWith(GNOLL ? "Goban" : "Eithne") : m instanceof Villager.Smith;
 	}
 
 	private static void smith(Hero hero) {
@@ -131,6 +136,8 @@ public class MineShow {
 			here = 0;
 		}
 		if (here == 20) {
+			//o andar 57 pede um herói crescido
+			while (FUNGI && hero.lvl < 24) hero.earnExp(hero.maxExp() - hero.exp, MineShow.class);
 			for (Mob m : Dungeon.level.mobs) if (smith(m)) foe = m;
 			if (foe == null) {
 				fail("Ferreiro nao esta na vila");
@@ -193,7 +200,7 @@ public class MineShow {
 		}
 		if (step == 3 && Mines.here()) {
 			AutoTest.log("OK previa mina: entrou na mina");
-			next(GNOLL ? "pedras" : "rocha");
+			next(GNOLL ? "pedras" : FUNGI ? "mato" : "rocha");
 		}
 	}
 
@@ -265,7 +272,7 @@ public class MineShow {
 			}
 			DarkGold g = hero.belongings.getItem(DarkGold.class);
 			AutoTest.log((g != null ? "OK" : "FALHA") + " previa mina: ouro na mochila " + (g == null ? 0 : g.quantity()));
-			next(GNOLL ? "armadilha" : "cristais");
+			next(GNOLL ? "armadilha" : FUNGI ? "sentinela" : "cristais");
 		}
 	}
 
@@ -326,7 +333,7 @@ public class MineShow {
 				return;
 			}
 			place(hero, from);
-			foe = new CrystalWisp();
+			foe = FUNGI ? new FungalSpinner() : new CrystalWisp();
 			foe.pos = target;
 			foe.HP = 6;
 			foe.state = foe.HUNTING;
@@ -337,9 +344,9 @@ public class MineShow {
 			if (step >= 0) {
 				step = -1;
 				since = 0;
-				AutoTest.log("OK previa mina: fragmento de cristal derrotado");
+				AutoTest.log("OK previa mina: " + (FUNGI ? "aranha derrotada" : "fragmento de cristal derrotado"));
 			}
-			if (since > 30) next("guardiao");
+			if (since > 30) next(FUNGI ? "no" : "guardiao");
 			return;
 		}
 		if (idle(hero) && since > 25) {
@@ -614,6 +621,160 @@ public class MineShow {
 		if (here > 5000) fail("o Geomante nao caiu (vida " + g.HP + ", posicao " + g.pos + ", heroi " + hero.pos + ")");
 	}
 
+	// ---------------- mina dos fungos ----------------
+
+	private static void grove(Hero hero) {
+		if (here == 60) shot("mina_3_entrada");
+		if (here > 110) {
+			calm();
+			next("ouro");
+		}
+	}
+
+	/** a sentinela atira em quem vê; dois passos para trás das moitas e ela para */
+	private static void sentry(Hero hero) {
+		Level level = Dungeon.level;
+		if (here == 20) {
+			calm();
+			for (Mob m : level.mobs) {
+				if (!(m instanceof FungalSentry) || target >= 0) continue;
+				boolean[] fov = new boolean[level.length()];
+				level.updateFieldOfView(m, fov);
+				for (int c = 0; c < level.length() && target < 0; c++) {
+					int d = level.distance(c, m.pos);
+					if (!stand(c) || !fov[c] || d < 3 || d > 5 || level.map[c] == Terrain.HIGH_GRASS) continue;
+					for (int a : PathFinder.NEIGHBOURS4) for (int b : PathFinder.NEIGHBOURS4) {
+						int h = c + a + b;
+						if (stand(c + a) && stand(h) && !fov[h] && level.map[h] != Terrain.HIGH_GRASS && level.map[c + a] != Terrain.HIGH_GRASS) {
+							target = c;
+							dir = h;
+							foe = m;
+						}
+					}
+				}
+			}
+			if (target < 0) {
+				fail("sentinela sem esconderijo por perto");
+				return;
+			}
+			place(hero, target);
+		}
+		if (here == 60) shot("mina_4_sentinela");
+		if (here < 60 || !idle(hero)) return;
+		if (step < 5 && since > 14) {
+			since = 0;
+			step++;
+			hero.rest(false);
+		} else if (step == 5 && since > 14) {
+			AutoTest.log((hero.buff(com.qsr.customspd.actors.buffs.Poison.class) != null ? "OK" : "FALHA") + " previa mina: a sentinela envenenou");
+			shot("mina_4_veneno");
+			caption("esconder");
+			step = 6;
+		} else if (step == 6) {
+			if (hero.pos != dir) walk(hero, dir);
+			else {
+				step = 7;
+				since = 0;
+			}
+		} else if (step >= 7 && step < 12 && since > 12) {
+			since = 0;
+			step++;
+			hero.rest(false);
+		} else if (step == 12 && since > 12) {
+			AutoTest.log((!foe.fieldOfView[hero.pos] ? "OK" : "FALHA") + " previa mina: escondido da sentinela");
+			com.qsr.customspd.actors.buffs.Buff.detach(hero, com.qsr.customspd.actors.buffs.Poison.class);
+			next("aranha");
+		}
+	}
+
+	/** quatro nós nas paredes: com o quarto, o cogumelo gigante já pode ser ferido */
+	private static void nodes(Hero hero) {
+		FungiMiningLevel level = (FungiMiningLevel) Dungeon.level;
+		if (here < 20) return;
+		if (target < 0) {
+			if (level.nodes() <= 2) {
+				FungalCore core = null;
+				for (Mob m : level.mobs) if (m instanceof FungalCore) core = (FungalCore) m;
+				AutoTest.log((core != null && !core.isInvulnerable(Pickaxe.class) ? "OK" : "FALHA") + " previa mina: quatro nos quebrados, o cogumelo pode ser ferido");
+				next("cogumelo");
+				return;
+			}
+			calm();
+			//de preferência longe dos olhos das sentinelas
+			for (int c : level.nodeCells()) {
+				if (!stand(c + level.width())) continue;
+				boolean seen = false;
+				for (Mob m : level.mobs) {
+					if (!(m instanceof FungalSentry)) continue;
+					boolean[] fov = new boolean[level.length()];
+					level.updateFieldOfView(m, fov);
+					seen |= fov[c + level.width()];
+				}
+				if (target < 0 || !seen) target = c;
+			}
+			if (target < 0) {
+				fail("nenhum no ao alcance");
+				return;
+			}
+			place(hero, target + level.width());
+			since = 0;
+		}
+		if (step == 0 && since >= 45 && idle(hero)) {
+			shot("mina_6_no_" + level.nodes());
+			tap(hero, target);
+			step = 1;
+			since = 0;
+		}
+		if (step == 1 && since > 45 && idle(hero)) {
+			step = 0;
+			//o veneno pode interromper o golpe: tenta de novo
+			if (level.map[target] == Terrain.WALL) {
+				if (here > 1500) fail("o no nao quebrou: heroi " + hero.pos + ", no " + target);
+				return;
+			}
+			target = -1;
+		}
+	}
+
+	private static void core(Hero hero) {
+		Level level = Dungeon.level;
+		if (here == 20) {
+			calm();
+			for (Mob m : level.mobs) if (m instanceof FungalCore) foe = m;
+			int best = -1;
+			for (int c = 0; c < level.length(); c++) {
+				if (stand(c) && c > foe.pos && level.distance(c, foe.pos) == 3 && (best < 0 || Math.abs(c % level.width() - foe.pos % level.width()) < Math.abs(best % level.width() - foe.pos % level.width()))) best = c;
+			}
+			place(hero, best);
+			last = foe.HP;
+		}
+		if (here == 80) shot("mina_7_cogumelo");
+		if (here < 110) return;
+		if (!foe.isAlive()) {
+			if (step >= 0) {
+				step = -1;
+				since = 0;
+				AutoTest.log((Mines.state(hero, MINE).boss ? "OK" : "FALHA") + " previa mina: cogumelo gigante morto");
+			}
+			if (since > 90) {
+				shot("mina_9_cogumelo_caiu");
+				next("saida");
+			}
+			return;
+		}
+		if (idle(hero) && since > 5) {
+			since = 0;
+			//o vídeo tira parte da vida a cada golpe que entra
+			if (foe.HP < last) foe.HP = Math.max(1, foe.HP - foe.HT / 16);
+			last = foe.HP;
+			//preso nas raízes ele espera; solto, avança e bate
+			if (step++ < 6 || hero.rooted && !level.adjacent(hero.pos, foe.pos)) hero.rest(false);
+			else approach(hero, foe.pos);
+		}
+		if (here % 100 == 0 && here < 1500) shot("mina_8_luta_" + here);
+		if (here > 5000) fail("o cogumelo nao caiu (vida " + foe.HP + ", heroi " + hero.pos + ", pronto " + hero.ready + ", preso " + hero.rooted + ")");
+	}
+
 	private static void leave(Hero hero) {
 		int stairs = Dungeon.level.entrance();
 		if (here == 20) {
@@ -624,7 +785,10 @@ public class MineShow {
 			if (windowUp()) {
 				step = 1;
 				since = 0;
-			} else if (idle(hero)) tap(hero, stairs);
+			} else if (idle(hero)) {
+				if (hero.rooted) hero.rest(false); //ainda preso nas raízes do cogumelo
+				else tap(hero, stairs);
+			}
 		}
 		if (step == 1 && since == 80) {
 			shot("mina_10_saida");
@@ -717,7 +881,7 @@ public class MineShow {
 		//um guarda no meio do caminho: bate nele
 		if (best < 0 || level.trueDistance(best, cell) >= level.trueDistance(hero.pos, cell)) {
 			for (Mob m : level.mobs) {
-				if (!(m instanceof GnollGuard) || !level.adjacent(m.pos, hero.pos)) continue;
+				if (!(m instanceof GnollGuard || m instanceof FungalSpinner) || !level.adjacent(m.pos, hero.pos)) continue;
 				if (m.HP > 4) m.HP = 4;
 				tap(hero, m.pos);
 				return;
@@ -740,7 +904,7 @@ public class MineShow {
 	/** os bichos soltos não atrapalham a cena; o guardião e o gigante ficam */
 	private static void calm() {
 		for (Mob m : Dungeon.level.mobs.toArray(new Mob[0])) {
-			if (m instanceof CrystalSpire || m instanceof CrystalGuardian || m instanceof GnollSapper || m instanceof GnollGeomancer
+			if (m instanceof FungalSentry || m instanceof FungalCore || m instanceof CrystalSpire || m instanceof CrystalGuardian || m instanceof GnollSapper || m instanceof GnollGeomancer
 					|| m instanceof GnollGuard && ((GnollGuard) m).hasSapper() || m.alignment != com.qsr.customspd.actors.Char.Alignment.ENEMY) continue;
 			m.destroy();
 			if (m.sprite != null) m.sprite.killAndErase();

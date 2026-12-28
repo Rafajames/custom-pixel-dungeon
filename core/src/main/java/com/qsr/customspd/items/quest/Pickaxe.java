@@ -83,7 +83,7 @@ public class Pickaxe extends MeleeWeapon {
 	public boolean bloodStained = false;
 
 	/** de quem é: do troll das cavernas, emprestada por um ferreiro para a mina dele, ou do herói (recompensa da mina) */
-	public static final int TROLL = 0, LOANED = 1, OWN = 2, LOANED_GNOLL = 3;
+	public static final int TROLL = 0, LOANED = 1, OWN = 2, LOANED_GNOLL = 3, LOANED_FUNGI = 4;
 	public int owner = TROLL;
 
 	/** a picareta que é deste dono, ou null */
@@ -115,7 +115,8 @@ public class Pickaxe extends MeleeWeapon {
 		if (action.equals(AC_MINE)) {
 			
 			if (Dungeon.level instanceof MiningLevel) {
-				GLog.i( Dungeon.level instanceof GnollMiningLevel ? Tr.t("Tap the rock, the gold or the boulder you want to dig.") : Tr.t("Tap the rock, the gold or the crystal you want to dig.") );
+				if (Dungeon.level instanceof com.qsr.customspd.levels.FungiMiningLevel) GLog.i( Tr.t("Tap the rock, the gold or the node you want to dig.") );
+				else GLog.i( Dungeon.level instanceof GnollMiningLevel ? Tr.t("Tap the rock, the gold or the boulder you want to dig.") : Tr.t("Tap the rock, the gold or the crystal you want to dig.") );
 				return;
 			}
 			
