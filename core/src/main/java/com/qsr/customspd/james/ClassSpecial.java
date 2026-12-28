@@ -151,7 +151,7 @@ public class ClassSpecial extends Buff implements ActionIndicator.Action {
 	/** pronto, fica no lugar do poder ou da munição que o jogador deixou no botão; o das subclasses tem a vez */
 	private void offer() {
 		ActionIndicator.Action now = ActionIndicator.action;
-		if (ready() && now != this && (now == null || now instanceof PowerCore || now instanceof SlingQuick)) ActionIndicator.setAction(this);
+		if (ready() && now != this && (now == null || now instanceof PowerCore || now instanceof SlingQuick || now instanceof FlaskQuick)) ActionIndicator.setAction(this);
 	}
 
 	@Override
@@ -170,7 +170,9 @@ public class ClassSpecial extends Buff implements ActionIndicator.Action {
 		ActionIndicator.clearAction(this);
 		PowerCore core = hero.buff(PowerCore.class);
 		SlingQuick sling = hero.buff(SlingQuick.class);
+		FlaskQuick flask = hero.buff(FlaskQuick.class);
 		if (sling != null && sling.hasAmmo()) ActionIndicator.setAction(sling);
+		else if (flask != null && flask.active()) ActionIndicator.setAction(flask);
 		else if (core != null && core.quick >= 0) ActionIndicator.setAction(core);
 		ActionIndicator.refresh();
 	}
@@ -434,7 +436,7 @@ public class ClassSpecial extends Buff implements ActionIndicator.Action {
 		});
 	}
 
-	/** Alquimista: o frasco ácido quebra no inimigo e pula para os que estão perto dele */
+	/** Alquimista: o frasco surpresa quebra no inimigo e pula para os que estão perto dele */
 	private void chain(final Hero hero, final Char enemy) {
 		Alembic alembic = Alchemist.alembic(hero);
 		if (alembic == null) return;
@@ -446,11 +448,13 @@ public class ClassSpecial extends Buff implements ActionIndicator.Action {
 	}
 
 	private static void hop(final Hero hero, final Alembic alembic, com.qsr.customspd.sprites.CharSprite from, final Char enemy, final ArrayList<Char> done) {
-		SpecialFx.flask(hero.sprite, from, enemy, alembic.new Acid(), new Callback() {
+		final int effect = WildFlask.roll(enemy);
+		SpecialFx.flask(hero.sprite, from, enemy, alembic.new Acid(effect), WildFlask.color(effect), new Callback() {
 			@Override
 			public void call() {
 				Alchemist.hurt(hero, enemy, done.isEmpty() ? SPLASH : 1f);
-				if (enemy.isAlive()) Buff.affect(enemy, com.qsr.customspd.actors.buffs.Ooze.class).set(3f);
+				WildFlask.shatter(enemy.pos, effect);
+				WildFlask.apply(hero, enemy, effect);
 				done.add(enemy);
 				Char next = null;
 				if (done.size() < CHAIN) for (Char c : Alchemist.enemiesNear(enemy.pos, LEAP)) {
@@ -491,7 +495,7 @@ public class ClassSpecial extends Buff implements ActionIndicator.Action {
 			case SPECTRAL: return Tr.t("Rush through one enemy up to 2 tiles away and stop behind it: twice the damage, and it freezes. Ice covers the short path. Every 5 hits charge it.");
 			case SUMMONER: return Tr.t("For 5 turns, the allies you can see take the damage in your place. Every 5 hits from your allies charge it.");
 			case WARRIOR: return Tr.t("Punch an adjacent enemy: more than twice the damage, and it is thrown 2 tiles back. Every 5 hits, given or taken, charge it.");
-			case ALCHEMIST: return Tr.t("The acid flask breaks on an enemy and leaps to the others near it, up to 4 in all, and they keep corroding. Every 5 flasks that hit charge it.");
+			case ALCHEMIST: return Tr.t("The surprise flask breaks on an enemy and leaps to the others near it, up to 4 in all, each with a random effect. Every 5 flasks that hit charge it.");
 			case ROGUE: return Tr.t("Throw a dagger at each enemy in sight, up to 3. Every 3 surprise attacks charge it.");
 			default: return Tr.t("Tiny bees chase the enemy and sting it for 5 turns. If it dies, they move on to the next one. Every 5 slingshot hits charge it.");
 		}

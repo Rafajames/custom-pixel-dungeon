@@ -31,13 +31,14 @@ import java.util.LinkedHashMap;
 /** Vitrine "alquimia": o especial, as três habilidades da coroa e os dois frascos do Mestre das Misturas. A cena é a de PotionShow. */
 class AlchemyShow {
 
-	static final boolean ON = "alquimia".equals(System.getenv("JAMES_VITRINE"));
+	static final boolean ON = "alquimia".equals(System.getenv("JAMES_VITRINE")) || WildShow.ON;
 	private static final int LONG = 100;
 
 	private static ClassArmor armor;
 
 	/** diz se acabou */
 	static boolean frame(String dir, Hero h, Level l, int frame) {
+		if (WildShow.ON) return WildShow.frame(dir, h, l);
 		int scene = frame / LONG, f = frame % LONG;
 		if (scene < 5) {
 			if (f == 0) set(h, l, scene);

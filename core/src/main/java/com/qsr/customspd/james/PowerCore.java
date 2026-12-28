@@ -45,6 +45,8 @@ public class PowerCore extends Buff implements ActionIndicator.Action {
 			//a munição do estilingue que estava no botão antes volta para ele
 			SlingQuick sq = target == null ? null : target.buff(SlingQuick.class);
 			if (sq != null && sq.hasAmmo()) ActionIndicator.setAction(sq);
+			FlaskQuick fq = target == null ? null : target.buff(FlaskQuick.class);
+			if (fq != null && fq.active()) ActionIndicator.setAction(fq);
 			ActionIndicator.refresh();
 			GLog.i(Fists.title(power) + Tr.t(" was removed from the action button."));
 		} else {

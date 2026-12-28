@@ -79,6 +79,8 @@ public class MissileSprite extends ItemSprite implements Tweener.Listener {
 		revive();
 		//James (21/12): o que o estilingue atira voa menor (pedrinha, semente e pedra rúnica)
 		scale.set(com.qsr.customspd.james.Slingshot.small(item) ? com.qsr.customspd.james.Slingshot.SHOT_SCALE : 1f);
+		//James (28/12): o frasco surpresa voa menor, como a pedrinha do estilingue
+		if (item instanceof com.qsr.customspd.james.Alembic.Acid) scale.set(com.qsr.customspd.james.WildFlask.SCALE);
 
 		if (item == null)   view(GeneralAsset.SOMETHING, null);
 		else                view( item );

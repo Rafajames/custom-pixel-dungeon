@@ -55,8 +55,11 @@ Notas: [poderes-talentos.md](poderes-talentos.md), [personagens/](personagens/).
 | `SlingQuick` | Druida: munição deixada no botão de ação |
 | `ElementalForm` | Druida Elemental: a transformação |
 | `Alchemist` | Alquimista: kit, beber e jogar cada poção |
-| `Alembic` | Alambique de bolso do Alquimista: essência, frascos e frasco ácido |
+| `Alembic` | Alambique de bolso do Alquimista: essência, frascos e frasco surpresa |
+| `WildFlask` | Frasco surpresa do Alquimista: efeito sorteado (fogo, gelo, perturbado, paralisia, choque) e o visual |
+| `FlaskQuick` | Alquimista: frasco deixado no botão de ação |
 | `WndAlembic` | Menu do alambique |
+| `WndFlasks` | Lista do que cada poção do Alquimista faz |
 | `Melting` | Alquimista só usa arma leve; a pesada derrete e vira essência |
 | `Mixtures` | As 6 misturas do Mestre das Misturas (dois frascos viram um) |
 | `Tonic` | Alquimista fortalecido pela poção que bebeu |
@@ -231,6 +234,7 @@ Não mudam a partida. Nota: [publicacao-ci.md](publicacao-ci.md). As prévias ro
 |---|---|
 | `testes/AutoTest` | Teste dos andares; chama todos os outros |
 | `testes/AlchemyShow` | Prévia do especial, da coroa e dos dois frascos do Alquimista. Vitrine `alquimia` |
+| `testes/WildShow` | Prévia do frasco surpresa, do botão e da lista de poções. Vitrine `frasco` |
 | `testes/AlchemistShow` | Prévia da alquimista na vila (`JAMES_VITRINE=alquimista`) |
 | `testes/ItemCheck` | Confere todos os itens |
 | `testes/PowerCheck` | Mede dano e efeito dos poderes e dos especiais de cajado |

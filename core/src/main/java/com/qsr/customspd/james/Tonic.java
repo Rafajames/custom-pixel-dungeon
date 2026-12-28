@@ -70,7 +70,7 @@ public class Tonic extends Buff implements SceneFx.Drawn {
 			Tr.n("Runs, and brews, drinks and throws flasks in half the time."),
 			Tr.n("While unseen, brewing a flask costs half the essence. Attacking ends the effect."),
 			Tr.n("Floats, and throws flasks 3 tiles farther."),
-			Tr.n("Sees enemies through walls, and the acid flask never misses."),
+			Tr.n("Sees enemies through walls, and the surprise flask never misses."),
 			Tr.n("Nothing bad sticks to him: poison, fire, gas, blindness, weakness."),
 			Tr.n("Gains 50% more experience.")};
 

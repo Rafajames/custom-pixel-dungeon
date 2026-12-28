@@ -10,7 +10,6 @@ import com.qsr.customspd.actors.hero.Hero;
 import com.qsr.customspd.actors.hero.Talent;
 import com.qsr.customspd.assets.Asset;
 import com.qsr.customspd.assets.GeneralAsset;
-import com.qsr.customspd.effects.Splash;
 import com.qsr.customspd.items.Item;
 import com.qsr.customspd.items.potions.Potion;
 import com.qsr.customspd.items.potions.PotionOfHealing;
@@ -30,7 +29,7 @@ import java.util.ArrayList;
 
 /**
  * Alambique de bolso do Alquimista: faz poções em qualquer lugar. Cada inimigo morto dá essência; com ela sai um frasco
- * de uma poção que ele já conhece. Duas sementes iguais viram a poção delas. O frasco ácido é o ataque comum e não acaba.
+ * de uma poção que ele já conhece. Duas sementes iguais viram a poção delas. O frasco surpresa (Acid, WildFlask) é o ataque comum e não acaba.
  * Pergaminho de Melhoria no alambique fortalece todos os frascos.
  */
 public class Alembic extends Item {
@@ -72,8 +71,8 @@ public class Alembic extends Item {
 
 	@Override
 	public String desc() {
-		String d = Tr.t("A small copper still that brews potions anywhere. Each slain enemy fills it with essence, and essence becomes a flask of a potion you already know. Two equal seeds also become the potion of that seed.\n\nDrink a flask to empower yourself, or throw fire, frost, toxic, paralytic and levitation flasks to attack. The acid flask is your regular attack and never runs out. Upgrading the alembic makes every flask stronger.");
-		if (Dungeon.hero != null) d += "\n\n" + Tr.t("Acid flask: _%1$d to %2$d_ damage.", acidMin(Dungeon.hero), acidMax(Dungeon.hero));
+		String d = Tr.t("A small copper still that brews potions anywhere. Each slain enemy fills it with essence, and essence becomes a flask of a potion you already know. Two equal seeds also become the potion of that seed.\n\nDrink a flask to empower yourself, or throw fire, frost, toxic, paralytic and levitation flasks to attack. The surprise flask is your regular attack: it never runs out, and each throw has a random effect. Upgrading the alembic makes every flask stronger.");
+		if (Dungeon.hero != null) d += "\n\n" + Tr.t("Surprise flask: _%1$d to %2$d_ damage.", acidMin(Dungeon.hero), acidMax(Dungeon.hero));
 		return d + "\n" + Tr.t("Essence: _%1$d/%2$d_. Flasks: _%3$d/%4$d_.", essence, MAX, count(), capacity(Dungeon.hero));
 	}
 
@@ -92,7 +91,7 @@ public class Alembic extends Item {
 	@Override
 	public String actionName(String action, Hero hero) {
 		if (AC_OPEN.equals(action)) return Tr.t("OPEN");
-		return AC_ACID.equals(action) ? Tr.t("ACID FLASK") : super.actionName(action, hero);
+		return AC_ACID.equals(action) ? Tr.t("SURPRISE FLASK") : super.actionName(action, hero);
 	}
 
 	@Override
@@ -263,7 +262,7 @@ public class Alembic extends Item {
 		});
 	}
 
-	// ---------- o frasco ácido
+	// ---------- o frasco surpresa
 
 	/** cresce com o nível do herói e com as melhorias do alambique, no passo do estilingue da Druida */
 	public int acidMin(Hero hero) {
@@ -284,7 +283,7 @@ public class Alembic extends Item {
 		GameScene.selectCell(new CellSelector.Listener() {
 			@Override
 			public void onSelect(Integer target) {
-				if (target != null && hero.ready) new Acid().cast(hero, target);
+				if (target != null && hero.ready) new Acid(WildFlask.roll(Actor.findChar(target))).cast(hero, target);
 			}
 			@Override
 			public String prompt() {
@@ -306,10 +305,21 @@ public class Alembic extends Item {
 		return last;
 	}
 
+	/** o frasco comum; o nome da classe ficou de quando era só ácido. O efeito é sorteado no arremesso (WildFlask) */
 	public class Acid extends MissileWeapon {
 
+		private final int effect;
+
+		public Acid() {
+			this(WildFlask.roll(null));
+		}
+
+		public Acid(int effect) {
+			this.effect = effect;
+			image = WildFlask.image(effect);
+		}
+
 		{
-			image = GeneralAsset.BREW_CAUSTIC;
 			hitSound = Assets.Sounds.SHATTER;
 			tier = 1;
 		}
@@ -322,12 +332,12 @@ public class Alembic extends Item {
 
 		@Override
 		public String name() {
-			return Tr.t("acid flask");
+			return Tr.t("surprise flask");
 		}
 
 		@Override
 		public String desc() {
-			return Tr.t("A flask of acid that never runs out.");
+			return WildFlask.about();
 		}
 
 		@Override
@@ -361,9 +371,15 @@ public class Alembic extends Item {
 		}
 
 		@Override
+		public void cast(Hero user, int dst) {
+			super.cast(user, dst);
+			WildFlask.trail(user, throwPos(user, dst), effect);
+		}
+
+		@Override
 		public void onThrow(int cell) {
 			parent = null;
-			if (Dungeon.level.heroFOV[cell]) Splash.at(cell, 0x9BDB3C, 6);
+			WildFlask.shatter(cell, effect);
 			Char enemy = Actor.findChar(cell);
 			if (enemy == null || enemy == curUser) {
 				Sample.INSTANCE.play(Assets.Sounds.SHATTER, 0.6f, 1.2f);
@@ -374,6 +390,7 @@ public class Alembic extends Item {
 					//Ácido Grudento
 					if (curUser.shoot(enemy, this)) {
 						if (enemy.alignment == Char.Alignment.ENEMY) ClassSpecial.onFlask(curUser);
+						WildFlask.apply(curUser, enemy, effect);
 						if (enemy.isAlive() && curUser.hasTalent(Talent.AL_STICKY_ACID))
 							Buff.affect(enemy, Ooze.class).set(1 + curUser.pointsInTalent(Talent.AL_STICKY_ACID));
 					}

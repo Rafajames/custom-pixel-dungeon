@@ -1,6 +1,6 @@
 # Alquimista (`ALCHEMIST`, 12º personagem)
 
-**Estado (28/12): completo, publicado na versão 1.7 com o ok do James.** Proposta aprovada pelo James:
+**Estado (28/12): publicado na versão 1.7. Mudança nova do frasco (28/12, em branch, prévia pronta, espera o ok para publicar): ver "Frasco surpresa" abaixo.** Proposta aprovada pelo James:
 https://claude.ai/artifact/CnmBEy3iKK4DXX4vJ51a8J
 
 ## O que o James decidiu
@@ -35,8 +35,8 @@ https://claude.ai/artifact/CnmBEy3iKK4DXX4vJ51a8J
   Reforçado, Nada se Perde. As faixas 1 e 2 não têm mais os talentos do Mago.
 - As 6 misturas (`Mixtures`), duas por ponto em Mistura Instável: Nuvem Explosiva, Vapor Fervente e Estilhaços de Gelo se jogam;
   Casca Viva, Passo de Sombra e Sangue de Gigante se bebem.
-- Menos armas (`Melting`): ele só equipa as leves (adaga, punhal, lâmina assassina, espadas curtas, florete, sai, luvas, foice,
-  chicote). As outras têm Derreter no lugar de Equipar, também pelo alambique: 10 de essência por tier + 5 por melhoria,
+- Armas (`Melting`), mudança de 28/12 pedida pelo James ("Sim" à pergunta: pode equipar as pesadas também): ele equipa
+  qualquer arma. As pesadas ganham a opção Derreter, também pelo alambique (antes era só derreter): 10 de essência por tier + 5 por melhoria,
   pergunta antes, e não deixa derreter com o alambique cheio. Arma única (Lâmina de Aldric) e picareta ficam fora da regra.
   A lista e os números são do Claude.
 - Especial (botão, `ClassSpecial.chain`): Reação em Cadeia. 5 frascos que acertam carregam; o ácido quebra num inimigo (x1,5) e pula
@@ -52,8 +52,19 @@ https://claude.ai/artifact/CnmBEy3iKK4DXX4vJ51a8J
 - O James aprovou as armas leves e o derreter (27/12, "Perfeito").
 - Prévia e conferência: vitrine `pocoes` (`testes/PotionShow.java`).
 
+## Frasco surpresa (28/12, pedido do James)
+- James: o frasco comum "só parece que tá jogando uma pedra". Agora cada arremesso sorteia um efeito (`WildFlask`):
+  fogo, gelo, perturbado (Vertigo), paralisia (curta, 2 turnos; chefe 1) e choque (raio que pula para até 2 vizinhos).
+  O frasco já voa e quebra com a cor do efeito, com rastro e desenho próprio. Sem efeito que o alvo é imune.
+- Dano: só o choque soma 30% de um frasco a mais (teto de 30%, regra do James). Nenhum aviso de "%" na tela.
+- Segurar o frasco surpresa, ou um frasco preparado, no menu do alambique põe ele no botão de ação (`FlaskQuick`),
+  como as sementes da Druida. Um toque joga no alvo mais perto. Sem frascos, o botão volta para o surpresa.
+- Botão "i" no menu do alambique abre `WndFlasks`: o que cada poção faz, jogada e bebida, e o desenho do efeito.
+  Poção ainda não achada aparece com o frasco vazio, sem a cor.
+- Cor do frasco que quebra: `SpecialFx.flask` recebe a cor. Vitrine `frasco` (`testes/WildShow.java`).
+
 ## Falta
-- Nada pendente. Se ele reclamar de força: ver a medição em `docs/notas/equilibrio.md`.
+- Medir com o robô (ver `docs/notas/equilibrio.md`) e o ok do James para publicar. Se ele reclamar de força: ver a medição em `docs/notas/equilibrio.md`.
 
 ## Arte
 Geradores em `/mnt/project-files/alquimista-personagem/folhas/` (`recortar.py`, `misturar.py`, `armaduras_final.py`).
