@@ -21,6 +21,12 @@
 - **Chuva de Meteoros**: ataque de 10 cargas do Cajado do Mago com fogo +10 (`StaffSpecial.meteors`, `StaffFx.rain`): cai do céu,
   área do especial, dobro do dano. As varinhas do meteoro e da tempestade seguem fora do sorteio (repetiam fogo e raio).
 
+## Em branch, esperando o ok do James (28/12)
+- **Ataque do Mago como no vídeo dele** (`MageCast`, `StormArt`, `MeteorStorm`; branch `claude/project-thread-i2alja`): só o Cajado do Mago.
+  Tiro comum: gira o cajado e o tiro sai da ponta. Especial: também abre um círculo nos pés, na cor da magia. Chuva de Meteoros: círculo
+  roxo, miras no chão, um meteoro por inimigo e o maior por último. Dano igual. Ver com a vitrine `golpe`.
+  Comparação de hoje com o novo: `/mnt/project-files/ataque-mago/`.
+
 ## Preferências do James
 - Não gosta de brilho em raios, órbitas e muitas partículas. Cone de cargas como o fogo ficou estranho.
 

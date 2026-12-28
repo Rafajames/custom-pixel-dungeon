@@ -57,7 +57,13 @@ public class StaffFx extends Image {
 		float dx = to.x - c.x, dy = to.y - c.y, len = Math.max(1f, (float) Math.sqrt(dx * dx + dy * dy));
 		//sai da ponta do cajado: um pouco à frente do herói, na altura da mão
 		float out = Math.min(7f, len / 3);
-		beam(parent, style, power, new PointF(c.x + dx / len * out, c.y + dy / len * out - 1), to, hit);
+		PointF start = new PointF(c.x + dx / len * out, c.y + dy / len * out - 1);
+		//Mago com o cajado na mão: sai da ponta do cajado, na hora em que ele termina de girar
+		boolean staff = from == Dungeon.hero && MageCast.can(w, Dungeon.hero);
+		if (staff && len > 28) start = MageCast.tip(Dungeon.hero, to);
+		StaffFx f = new StaffFx(style, power, start, to, hit);
+		if (staff && !special) f.wait = 0.1f;
+		parent.addToFront(f);
 		return true;
 	}
 

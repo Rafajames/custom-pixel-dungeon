@@ -192,8 +192,8 @@ public class WandOfFireblast extends DamageWand {
 
 		if (com.qsr.customspd.james.StaffSpecial.extraShot) {
 			//ataque de 10 cargas do cajado: chuva de meteoros
-			com.qsr.customspd.james.StaffFx.rain(curUser.sprite.parent, impact, com.qsr.customspd.james.StaffSpecial.radius(buffedLvl()), 3,
-					impact % Dungeon.level.width() < curUser.pos % Dungeon.level.width(), callback);
+			com.qsr.customspd.james.StaffSpecial.storm(impact, com.qsr.customspd.james.StaffSpecial.radius(buffedLvl()),
+					impact % Dungeon.level.width() >= curUser.pos % Dungeon.level.width(), callback);
 			Sample.INSTANCE.play( Assets.Sounds.BURNING );
 			return;
 		}

@@ -679,6 +679,7 @@ public abstract class Wand extends Item {
 					}
 				});
 			} else {
+				com.qsr.customspd.james.StaffSpecial.swing(curWand, curUser, cell);
 				curWand.fx(shot, new Callback() {
 					public void call() {
 						curWand.onZap(shot);
