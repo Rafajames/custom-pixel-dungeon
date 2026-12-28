@@ -1683,4 +1683,8 @@ enum class GeneralAsset(override val path: String) : Asset {
     TALENT_ICON_JAMES_AB_DISTILL_A("interfaces/talent_icons/james_ab_distill_a.png"),
     TALENT_ICON_JAMES_AB_DISTILL_B("interfaces/talent_icons/james_ab_distill_b.png"),
     TALENT_ICON_JAMES_AB_DISTILL_C("interfaces/talent_icons/james_ab_distill_c.png"),
+    FUNGAL_SPINNER("sprites/chars/fungal_spinner.png"),
+    FUNGAL_SENTRY("sprites/chars/fungal_sentry.png"),
+    FUNGAL_CORE("sprites/chars/fungal_core.png"),
+    FUNGAL_NODE("environment/custom_tiles/fungal_node.png"),
 }

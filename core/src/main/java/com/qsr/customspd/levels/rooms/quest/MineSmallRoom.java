@@ -21,6 +21,7 @@
 
 package com.qsr.customspd.levels.rooms.quest;
 
+import com.qsr.customspd.levels.FungiMiningLevel;
 import com.qsr.customspd.levels.GnollMiningLevel;
 import com.qsr.customspd.levels.Level;
 import com.qsr.customspd.levels.Terrain;
@@ -54,6 +55,8 @@ public class MineSmallRoom extends CaveRoom {
 			GnollMiningLevel.boulders(level, this, 0f, 5f, 2, -1);
 			return;
 		}
+		//na dos fungos o mato já toma conta (FungiMiningLevel.painter)
+		if (level instanceof FungiMiningLevel) return;
 
 		for (int i = 0; i < width()*height()/3; i ++){
 			Point r = random(1);

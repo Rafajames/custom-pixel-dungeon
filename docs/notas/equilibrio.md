@@ -4,7 +4,7 @@
 aprovação do James (26/12: "Faça conforme você achar melhor, você tem minha aprovação. Depois eu vou conferir tudo"). As seções abaixo que
 dizem "sem publicar", "em branch" ou "esperando o ok" foram escritas antes disso: valem pelos números, não pelo estado.
 
-## Alquimista: medição e ajustes (28/12, em branch, sem publicar)
+## Alquimista: medição e ajustes (28/12, versão 1.7)
 
 - Robô: `testes/BotAlquimista.java`. Mortes por andar, mesmas regras para todos, em cinco trechos, heróis guardados. Alquimista: 16 partidas por
   mestre e trecho (sementes 401 a 408, em dois grupos de heróis guardados); os outros onze: 3 de cada (2 no 2 ao 27). Nenhuma das 394 partidas fechou.

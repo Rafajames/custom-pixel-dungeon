@@ -112,6 +112,9 @@ public class HighGrass {
 				}
 			}
 			
+			//grass gives 1/3 the normal amount of loot in fungi level
+			if (Dungeon.level instanceof com.qsr.customspd.levels.FungiMiningLevel && Random.Int(3) != 0) naturalismLevel = -1;
+			
 			if (naturalismLevel >= 0) {
 				// Seed, scales from 1/25 to 1/9
 				float lootChance = 1/(25f - naturalismLevel*4f);

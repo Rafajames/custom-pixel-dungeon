@@ -54,6 +54,8 @@ public class PotionShow {
 	public static final boolean ON = "pocoes".equals(System.getenv("JAMES_VITRINE")) || AlchemyShow.ON;
 	private static final int VIDEO = 210, DRINK = 44, THROW = 110;
 
+	private static boolean burned = false;
+	private static int waited = 0;
 	private static int frame = -170, start = VIDEO + Alchemist.KINDS * DRINK, kind = 0, wait = 0, failed = 0;
 	static final ArrayList<Mob> foes = new ArrayList<>();
 
@@ -79,6 +81,8 @@ public class PotionShow {
 				frame++;
 				return;
 			}
+			//cena nova só na vez do herói: preparar com os turnos andando mexe na lista de atores enquanto ela é lida
+			if (!AlchemyShow.ON && (frame == start || kind == 2 * Alchemist.KINDS + 2) && !(h.ready && com.qsr.customspd.actors.Actor.isActing(h)) && ++waited < 900) return;
 			h.HP = h.HT;
 			h.exp = 0;
 			for (Gizmo g : Game.scene().snapshot()) if (g instanceof com.qsr.customspd.effects.BadgeBanner) g.killAndErase();
@@ -206,8 +210,10 @@ public class PotionShow {
 			if (h.ready && h.handle(cell(5))) h.next();
 			return;
 		}
-		if ((frame >= 125 && frame < 160 && frame % 9 == 0) && h.ready && h.handle(foes.get(0).pos)) h.next();
-		if (frame == 170) check(foes.get(0).buff(com.qsr.customspd.actors.buffs.Burning.class) != null, "golpe com fogo queima o inimigo");
+		//o golpe pode errar e o fogo pode apagar antes do fim: vale ter queimado alguma vez
+		if (frame >= 125 && foes.get(0).buff(com.qsr.customspd.actors.buffs.Burning.class) != null) burned = true;
+		if (frame >= 125 && frame < 166 && (frame < 160 || !burned) && frame % 5 == 0 && h.ready && h.handle(foes.get(0).pos)) h.next();
+		if (frame == 170) check(burned, "golpe com fogo queima o inimigo");
 		if (frame == 175) {
 			int before = a.essence = 60;
 			check(a.brew(h, Alchemist.FROST) && a.essence == before - Alembic.COST && a.count(Alchemist.FROST) == 2, "essência vira frasco");

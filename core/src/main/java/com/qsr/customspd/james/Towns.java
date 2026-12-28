@@ -344,6 +344,24 @@ public class Towns {
 				Mines.talk(hero, Mines.Kind.GNOLL);
 				return;
 			}
+			//a ferreira de Caer Rhew tem a mina dos fungos, além da missão da vila
+			if (folk().town == 2 && folk().slot == '1' && Mines.open(hero, Mines.Kind.FUNGI)) {
+				if ((Towns.log(hero).done & (1 << folk().quest.id)) != 0) {
+					Mines.talk(hero, Mines.Kind.FUNGI);
+					return;
+				}
+				GameScene.show(new WndOptions(label(), Tr.t("What do you need?"), Tr.t("Quest"), Tr.t(Mines.Kind.FUNGI.name), Tr.t("Nothing")) {
+					@Override protected void onSelect(int index) {
+						if (index == 0) quest(hero);
+						else if (index == 1) Mines.talk(hero, Mines.Kind.FUNGI);
+					}
+				});
+				return;
+			}
+			quest(hero);
+		}
+
+		private void quest(final Hero hero) {
 			final Quest q = folk().quest;
 			final Log log = Towns.log(hero);
 			if (q == null || (log.done & (1 << q.id)) != 0) {

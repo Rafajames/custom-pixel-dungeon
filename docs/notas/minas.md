@@ -28,6 +28,17 @@
 - Conserto que veio junto: inimigo que dorme e não pode acordar (guardião de cristal fora de alcance, com medo ou
   veneno) não gastava o turno e travava o jogo. Vale também para a mina já publicada na 1.4.
 
+## Mina dos fungos: aprovada pelo James e publicada na versão 1.6 (28/12)
+- Quem dá a missão é Eithne, que já era a ferreira de Caer Rhew (vila da 3ª região). O alçapão fica num andar comum perto do 57.
+- Veio do Shattered: o mapa, as sentinelas de veneno, as aranhas e o mato de cogumelos. Lá ela nunca entrou no jogo.
+- É criação nossa (o original só promete na fala do ferreiro): os seis nós nas paredes e a luta do cogumelo gigante. Com
+  três nós vivos ou mais ele não apanha; cada nó que sobra tira um quinto do dano e o cura quando ele não vê o herói. Ele
+  ergue raízes nas casas marcadas de vermelho (dano e 3 turnos preso) e chama duas aranhas com 2/3 e com 1/3 da vida.
+- Quebrar um nó chama as aranhas da mina. A morte do gigante mata as sentinelas. A sentinela se cura fora da vista.
+- Desenhos nossos (`tools/make_fungos.py`): sentinela, gigante e nó. Os do original são um cogumelo do chão ampliado;
+  as cores são as mesmas dos cogumelos das cavernas.
+- Força (escolha do Claude): vida e dano entre 75% e 90% a mais que no Shattered. Não foi medida com um herói de verdade.
+
 ## Escolhas do Claude, a confirmar com o James
 - Dá para sair e voltar à mina até entregar o ouro (no original é uma vez só).
 - O Ferreiro não reforja nem endurece itens aqui: isso já é da nossa Forja.
@@ -35,7 +46,7 @@
 
 ## Para quem for mexer
 - `james/Mines` (missão, alçapão, cavar; cada mina é um `Kind`), `james/WndMineRewards`, `levels/MiningLevel`,
-  `levels/GnollMiningLevel`, `levels/rooms/quest/`, `actors/mobs/Crystal*` e `Gnoll{Guard,Sapper,Geomancer}`. O cenário sai de `tools/make_mina.py PASTA_DO_SHATTERED`.
+  `levels/GnollMiningLevel`, `levels/FungiMiningLevel` (nós), `actors/mobs/Fungal*`, `levels/rooms/quest/`, `actors/mobs/Crystal*` e `Gnoll{Guard,Sapper,Geomancer}`. O cenário sai de `tools/make_mina.py PASTA_DO_SHATTERED`.
 - `Terrain.MINE_CRYSTAL` e `ENTRANCE_SP` usam os números do Shattered. Muro que pode mudar durante o jogo redesenha
   também a fileira de cima (`Mines.refresh`).
-- Vitrines `mina` e `mina_gnoll`; teste rápido em `MineCheck`.
+- Vitrines `mina`, `mina_gnoll` e `mina_fungo`; teste rápido em `MineCheck`.

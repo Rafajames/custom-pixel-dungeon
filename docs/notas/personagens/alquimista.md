@@ -1,6 +1,6 @@
 # Alquimista (`ALCHEMIST`, 12º personagem)
 
-**Estado (27/12): classe, talentos próprios e misturas prontos no branch, não publicada.** Proposta aprovada pelo James:
+**Estado (28/12): completo, publicado na versão 1.7 com o ok do James.** Proposta aprovada pelo James:
 https://claude.ai/artifact/CnmBEy3iKK4DXX4vJ51a8J
 
 ## O que o James decidiu
@@ -53,7 +53,7 @@ https://claude.ai/artifact/CnmBEy3iKK4DXX4vJ51a8J
 - Prévia e conferência: vitrine `pocoes` (`testes/PotionShow.java`).
 
 ## Falta
-- Lista de novidades (CHANGELOG) e o ok do James para publicar.
+- Nada pendente. Se ele reclamar de força: ver a medição em `docs/notas/equilibrio.md`.
 
 ## Arte
 Geradores em `/mnt/project-files/alquimista-personagem/folhas/` (`recortar.py`, `misturar.py`, `armaduras_final.py`).

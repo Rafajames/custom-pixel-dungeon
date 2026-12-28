@@ -16,6 +16,7 @@ import com.qsr.customspd.items.Gold;
 import com.qsr.customspd.items.Item;
 import com.qsr.customspd.items.quest.DarkGold;
 import com.qsr.customspd.items.quest.Pickaxe;
+import com.qsr.customspd.levels.FungiMiningLevel;
 import com.qsr.customspd.levels.Level;
 import com.qsr.customspd.levels.MiningLevel;
 import com.qsr.customspd.levels.Terrain;
@@ -41,13 +42,14 @@ import java.util.Collection;
 import java.util.List;
 
 /**
- * As minas do Ferreiro (James 27/12: uma por região, como fase extra): a dos cristais na 1ª, a dos gnolls na 2ª.
+ * As minas do Ferreiro (James 27/12: uma por região, como fase extra): a dos cristais na 1ª, a dos gnolls na 2ª, a dos fungos na 3ª.
  *
  * O ferreiro do povoado empresta a picareta; um alçapão aparece num andar da região e leva à mina
  * (levels/MiningLevel), que é a do Shattered: a rocha se cava, o ouro escuro está nas paredes, quebrar perto de um
  * cristal quebra os cristais em volta, três guardiões que não morrem dormem em ninhos e o cristal gigante só se
  * quebra com a picareta. Na dos gnolls (levels/GnollMiningLevel) as passagens estão desmoronadas, sapadores e guardas
  * usam as pedras como arma, e o Geomante só sai da armadura de pedra com a picareta.
+ * A dos fungos (levels/FungiMiningLevel) ficou pela metade no original: os nós de micélio e a luta do cogumelo são nossos.
  * O ouro e o chefe da mina viram crédito com o ferreiro (WndMineRewards).
  *
  * Diferente do original: pode-se sair e voltar até entregar o ouro, e as recompensas usam a nossa Forja.
@@ -69,7 +71,14 @@ public class Mines {
 				Tr.n("Be careful: their digging made the tunnels cave in. Look for loose boulders, they show where to dig. A geomancer leads them. It sleeps inside a shell of rock that only the pickaxe breaks. I'll pay extra if you defeat it, but deal with the others first."),
 				Tr.n("The hatch is on floor %d. Bring me the dark gold from the walls, 40 pieces if you can, and defeat the gnoll geomancer if you dare."),
 				Tr.n("Gnoll geomancer: defeated."), Tr.n("Gnoll geomancer: still alive."),
-				Tr.n("The gnoll geomancer is defeated! Goban will pay extra for it."));
+				Tr.n("The gnoll geomancer is defeated! Goban will pay extra for it.")),
+		FUNGI("MinaFungo", Tr.n("Fungus Mine"), FungiState.class, Pickaxe.LOANED_FUNGI, new int[]{57, 56, 58, 59, 55, 60}, 26, 1.15f,
+				Tr.n("Eithne, the Smith"),
+				Tr.n("The old mine under the caves still has dark gold in its walls, but nobody goes down there anymore. I'll lend you a pickaxe: a hatch on floor %d leads down there. Bring me 40 pieces and I'll work for you."),
+				Tr.n("Be careful: a fungus took the mine. Its sentries poison whoever they see, but they can't walk, so stay hidden in the tall mushrooms. A giant mushroom rules it all, fed by mycelium nodes that stick out of the walls. Break most of them with the pickaxe and it can be hurt. I'll pay extra for it."),
+				Tr.n("The hatch is on floor %d. Bring me the dark gold from the walls, 40 pieces if you can, and kill the giant mushroom if you dare."),
+				Tr.n("Giant mushroom: dead."), Tr.n("Giant mushroom: still alive."),
+				Tr.n("The giant mushroom is dead! Eithne will pay extra for it."));
 
 		/** andar no dungeon.json */
 		public final String level;
@@ -190,6 +199,8 @@ public class Mines {
 	}
 
 	public static class GnollState extends State {}
+
+	public static class FungiState extends State {}
 
 	public static State state(Hero hero, Kind mine) {
 		State s = hero.buff(mine.state);
@@ -534,6 +545,7 @@ public class Mines {
 			CellEmitter.get(cell).burst(Speck.factory(Speck.ROCK), 2);
 			Sample.INSTANCE.play(Assets.Sounds.MINE);
 			Level.set(cell, Terrain.EMPTY_DECO);
+			if (level instanceof FungiMiningLevel) ((FungiMiningLevel) level).onDig(cell);
 		} else if (what == Terrain.MINE_BOULDER) {
 			Splash.at(cell, 0x555555, 5);
 			Sample.INSTANCE.play(Assets.Sounds.MINE, 0.6f);
