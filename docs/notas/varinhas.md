@@ -8,7 +8,7 @@
 - **Vazio**: buraco preto no chão que puxa (2 turnos), implosão no especial, apaga efeitos bons;
   no +10 o extra engole tranca (porta vira chão, baú vira itens).
   Suga todo gás venenoso à vista (`VoidHole.swallowGas`: tóxico, corrosivo, paralisante, confusão, fedor); fumaça e
-  vapor ficam. Dano +2% por casa de gás sugada, até +50% (`VoidHole.feed`), no comum e no especial. As fontes de gás do andar param uns turnos, como na explosão. **Em branch, esperando o ok da prévia.**
+  vapor ficam. Dano +2% por casa de gás sugada, até +50% (`VoidHole.feed`), no comum e no especial. As fontes de gás do andar param uns turnos, como na explosão. Aprovado pelo James (28/12) para a próxima versão.
 - **Especial de área** (3 ou 4 cargas) sai direto, com carga curta, em toda varinha e todo herói.
 - **Ataque extra** (10 cargas, varinha cheia): só para o que muda o ambiente; abre janelinha de
   escolha e tem carga longa (anel arco-íris). Desintegração +10: desintegrar parede (o tiro já
