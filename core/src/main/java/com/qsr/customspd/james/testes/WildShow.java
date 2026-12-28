@@ -1,10 +1,9 @@
 package com.qsr.customspd.james.testes;
 
 import com.qsr.customspd.actors.buffs.Buff;
-import com.qsr.customspd.actors.buffs.Burning;
-import com.qsr.customspd.actors.buffs.Frost;
-import com.qsr.customspd.actors.buffs.Paralysis;
-import com.qsr.customspd.actors.buffs.Vertigo;
+import com.qsr.customspd.actors.buffs.Slow;
+import com.qsr.customspd.actors.buffs.Weakness;
+import com.qsr.customspd.james.FlaskMarks;
 import com.qsr.customspd.actors.hero.Hero;
 import com.qsr.customspd.actors.mobs.Gnoll;
 import com.qsr.customspd.actors.mobs.Mob;
@@ -23,7 +22,7 @@ class WildShow {
 
 	static final boolean ON = "frasco".equals(System.getenv("JAMES_VITRINE"));
 	private static final int LONG = 80, BUTTON = 200;
-	private static final Class[] BUFF = {Burning.class, Frost.class, Vertigo.class, Paralysis.class};
+	private static final Class[] BUFF = {FlaskMarks.Corroded.class, Slow.class, FlaskMarks.Smoke.class, Weakness.class, FlaskMarks.Unstable.class};
 
 	private static int scene = 0, f = 0, tries = 0, seen = 0;
 
@@ -34,13 +33,12 @@ class WildShow {
 		if (scene < WildFlask.COUNT) {
 			if (f == 0) {
 				if (!h.ready) return false;
-				set(h, l, scene == WildFlask.SHOCK);
+				set(h, l, false);
 				seen = 0;
 			}
 			if (f == 10) a.new Acid(scene).cast(h, PotionShow.cell(6));
 			Mob m = f == 0 ? null : PotionShow.foes.get(0);
 			if (f > 10 && scene < BUFF.length && m.buff(BUFF[scene]) != null) seen = 1;
-			if (f > 10 && scene == WildFlask.SHOCK && PotionShow.foes.get(1).HP < 5000 && PotionShow.foes.get(2).HP < 5000) seen = 1;
 			if (f == 40 && m.HP == 5000 && ++tries < 8) { //errou o arremesso: de novo
 				f = 0;
 				return false;
@@ -77,24 +75,26 @@ class WildShow {
 	private static boolean button(String dir, Hero h, Level l, Alembic a) {
 		if (f == 0) {
 			if (!h.ready) return false;
-			set(h, l, true);
+			set(h, l, false);
 			while (a.take(Alchemist.FIRE)) ;
 			a.fill(Alchemist.FIRE);
 			FlaskQuick.of(h).set(FlaskQuick.WILD);
 			PotionShow.check(ActionIndicator.action instanceof FlaskQuick, "segurar põe o frasco no botão de ação");
 		}
-		if (f >= 10 && f <= 130 && f % 30 == 10) {
+		//três frascos surpresa no início: o quarto toque não faz nada (sem frasco, sem essência)
+		if (f >= 10 && f <= 100 && f % 30 == 10) {
 			int before = 0;
 			for (Mob m : PotionShow.foes) before += m.HP;
 			ActionIndicator.action.doAction();
-			PotionShow.check(!GameScene.isCellSelecting() && !h.ready, "um toque no botão joga sozinho no inimigo (" + before + ")");
+			if (f < 100) PotionShow.check(!GameScene.isCellSelecting() && !h.ready, "um toque no botão joga sozinho no inimigo (" + before + ")");
 		}
 		if (f == 165) {
 			FlaskQuick.of(h).set(Alchemist.FIRE);
 			ActionIndicator.action.doAction();
 			PotionShow.check(a.count(Alchemist.FIRE) == 0, "o botão joga o frasco de fogo preparado");
 		}
-		if (f == BUTTON - 1) PotionShow.check(FlaskQuick.of(h).holds(FlaskQuick.WILD), "sem mais frascos, o botão fica com o surpresa");
+		if (f == 101) PotionShow.check(a.wild() == 0 && FlaskQuick.of(h).holds(FlaskQuick.WILD), "sem frasco surpresa, o toque não gasta a vez");
+		if (f == BUTTON - 1) PotionShow.check(a.wild() == 0 || a.count(Alchemist.FIRE) == 0, "botão com o surpresa");
 		if (f % 2 == 0) PotionShow.shot(dir, String.format("botao_%03d", f));
 		step(BUTTON);
 		return false;
@@ -110,7 +110,7 @@ class WildShow {
 	private static void set(Hero h, Level l, boolean three) {
 		PotionShow.clear(l);
 		PotionShow.stand(h, l, 1);
-		Buff.detach(h, Burning.class);
+		Buff.detach(h, Slow.class);
 		PotionShow.foe(l, new Gnoll(), PotionShow.cell(6));
 		if (!three) return;
 		PotionShow.foe(l, new Gnoll(), PotionShow.cell(7) - l.width());

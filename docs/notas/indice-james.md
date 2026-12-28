@@ -57,6 +57,7 @@ Notas: [poderes-talentos.md](poderes-talentos.md), [personagens/](personagens/).
 | `Alchemist` | Alquimista: kit, beber e jogar cada poção |
 | `Alembic` | Alambique de bolso do Alquimista: essência, frascos e frasco surpresa |
 | `WildFlask` | Frasco surpresa do Alquimista: efeito sorteado (fogo, gelo, perturbado, paralisia, choque) e o visual |
+| `FlaskMarks` | Marcas do frasco surpresa: Corroído (armadura pela metade), Fumaça (erra mais), Instável (+30% na próxima poção) |
 | `FlaskQuick` | Alquimista: frasco deixado no botão de ação |
 | `WndAlembic` | Menu do alambique |
 | `WndFlasks` | Lista do que cada poção do Alquimista faz |

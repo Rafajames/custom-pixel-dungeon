@@ -60,7 +60,7 @@ public class WndAlembic extends Window {
 
 		label(Tr.t("Flasks: _%1$d/%2$d_. Tap to use. Hold to place it on the action button, in the right corner.", alembic.count(), Alembic.capacity(hero)));
 		ArrayList<Slot> row = new ArrayList<>();
-		row.add(new Slot(new WildFlask.Sprite(), Tr.t("surprise flask"), "", FlaskQuick.WILD) {
+		row.add(new Slot(new WildFlask.Sprite(), Tr.t("surprise flask"), Integer.toString(alembic.wild()), FlaskQuick.WILD) {
 			@Override
 			protected void onClick() {
 				WndAlembic.this.hide();
@@ -82,6 +82,15 @@ public class WndAlembic extends Window {
 
 		label(Tr.t("Essence: _%1$d/%2$d_. Tap to brew. Hold to see what it does.", alembic.essence, Alembic.MAX));
 		row = new ArrayList<>();
+		//James (28/12): o frasco surpresa também se prepara com essência, até 5 prontos
+		Slot wild = new Slot(new WildFlask.Sprite(), Tr.t("surprise flask"), Integer.toString(Alembic.WILD_COST), FlaskQuick.NONE) {
+			@Override
+			protected void onClick() {
+				if (alembic.brewWild(hero)) WndAlembic.this.hide();
+			}
+		};
+		if (alembic.essence < Alembic.WILD_COST || alembic.wild() >= Alembic.MAX_WILD) wild.dim();
+		row.add(wild);
 		for (int k = 0; k < Alchemist.KINDS; k++) {
 			if (!Alembic.brewable(k)) continue;
 			final int kind = k;

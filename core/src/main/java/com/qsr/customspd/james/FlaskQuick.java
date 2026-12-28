@@ -77,7 +77,7 @@ public class FlaskQuick extends Buff implements ActionIndicator.Action {
 	private int count() {
 		Alembic a = alembic();
 		if (a == null) return 0;
-		return held >= MIX ? Mixtures.count(a, held - MIX) : held == WILD ? 1 : a.count(held);
+		return held >= MIX ? Mixtures.count(a, held - MIX) : held == WILD ? a.wild() : a.count(held);
 	}
 
 	private Item item() {
@@ -104,9 +104,9 @@ public class FlaskQuick extends Buff implements ActionIndicator.Action {
 
 	/** o número no botão acompanha o alambique; vazio, fica o frasco surpresa */
 	private void sync() {
-		if (!active() || held == WILD) return;
+		if (!active()) return;
 		int n = count();
-		if (n == 0) put(WILD);
+		if (n == 0 && held != WILD) put(WILD);
 		if (n != shown && ActionIndicator.action == this) ActionIndicator.refresh();
 		shown = n;
 	}
@@ -123,7 +123,7 @@ public class FlaskQuick extends Buff implements ActionIndicator.Action {
 
 	@Override
 	public Visual secondaryVisual() {
-		if (!active() || held == WILD) return null;
+		if (!active()) return null;
 		BitmapText txt = new BitmapText(PixelScene.pixelFont);
 		txt.text(Integer.toString(count()));
 		txt.measure();
@@ -140,7 +140,7 @@ public class FlaskQuick extends Buff implements ActionIndicator.Action {
 		Hero hero = (Hero) target;
 		Alembic a = alembic();
 		if (a == null || !active() || !hero.ready) return;
-		if (count() == 0) put(WILD);
+		if (count() == 0 && held != WILD) put(WILD);
 		if (held == WILD) a.throwAcid(hero);
 		else if (held >= MIX) Mixtures.use(a, hero, held - MIX);
 		else if (Alchemist.throwable(held)) a.aim(hero, held);

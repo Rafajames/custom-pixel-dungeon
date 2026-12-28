@@ -39,7 +39,11 @@ public class Alembic extends Item {
 
 	public static final int MAX = 120, PER_KILL = 10, COST = 20, CAPACITY = 6, RANGE = 7;
 
+	/** James (28/12): o frasco surpresa não é infinito; recria-se com essência */
+	public static final int MAX_WILD = 6, WILD_COST = 5, START_WILD = 5;
+
 	public int essence = 40;
+	private int wild = START_WILD;
 	private final int[] flasks = new int[Alchemist.KINDS];
 
 	{
@@ -71,7 +75,7 @@ public class Alembic extends Item {
 
 	@Override
 	public String desc() {
-		String d = Tr.t("A small copper still that brews potions anywhere. Each slain enemy fills it with essence, and essence becomes a flask of a potion you already know. Two equal seeds also become the potion of that seed.\n\nDrink a flask to empower yourself, or throw fire, frost, toxic, paralytic and levitation flasks to attack. The surprise flask is your regular attack: it never runs out, and each throw has a random effect. Upgrading the alembic makes every flask stronger.");
+		String d = Tr.t("A small copper still that brews potions anywhere. Each slain enemy fills it with essence, and essence becomes a flask of a potion you already know. Two equal seeds also become the potion of that seed.\n\nDrink a flask to empower yourself, or throw fire, frost, toxic, paralytic and levitation flasks to attack. The surprise flask is your regular attack: each throw has a random effect. You carry a few, and brew more with essence. Upgrading the alembic makes every flask stronger.");
 		if (Dungeon.hero != null) d += "\n\n" + Tr.t("Surprise flask: _%1$d to %2$d_ damage.", acidMin(Dungeon.hero), acidMax(Dungeon.hero));
 		return d + "\n" + Tr.t("Essence: _%1$d/%2$d_. Flasks: _%3$d/%4$d_.", essence, MAX, count(), capacity(Dungeon.hero));
 	}
@@ -200,6 +204,39 @@ public class Alembic extends Item {
 		hero.spend(Tonic.time(hero));
 	}
 
+	/** James (28/12): frascos surpresa prontos; o ataque comum gasta um */
+	public int wild() {
+		return wild;
+	}
+
+	/** prepara um frasco surpresa com essência, como os outros */
+	public boolean brewWild(Hero hero) {
+		if (!hero.ready) return false;
+		if (wild >= MAX_WILD) {
+			GLog.w(Tr.t("The alembic holds at most %d surprise flasks.", MAX_WILD));
+			return false;
+		}
+		if (essence < WILD_COST) {
+			GLog.w(Tr.t("Not enough essence: defeat enemies to fill the alembic."));
+			return false;
+		}
+		essence -= WILD_COST;
+		wild++;
+		updateQuickslot();
+		Sample.INSTANCE.play(Assets.Sounds.PUFF);
+		hero.sprite.operate(hero.pos);
+		hero.busy();
+		hero.spend(Tonic.time(hero));
+		return true;
+	}
+
+	boolean takeWild() {
+		if (wild <= 0) return false;
+		wild--;
+		updateQuickslot();
+		return true;
+	}
+
 	public boolean take(int kind) {
 		if (flasks[kind] <= 0) return false;
 		flasks[kind]--;
@@ -280,10 +317,14 @@ public class Alembic extends Item {
 
 	public void throwAcid(final Hero hero) {
 		if (!Alchemist.is(hero)) return;
+		if (wild <= 0) {
+			GLog.w(Tr.t("No surprise flasks left: brew more with essence."));
+			return;
+		}
 		GameScene.selectCell(new CellSelector.Listener() {
 			@Override
 			public void onSelect(Integer target) {
-				if (target != null && hero.ready) new Acid(WildFlask.roll(Actor.findChar(target))).cast(hero, target);
+				if (target != null && hero.ready && takeWild()) new Acid(WildFlask.roll(Actor.findChar(target))).cast(hero, target);
 			}
 			@Override
 			public String prompt() {
@@ -455,19 +496,21 @@ public class Alembic extends Item {
 		}
 	}
 
-	private static final String ESSENCE = "essence", FLASKS = "flasks";
+	private static final String ESSENCE = "essence", FLASKS = "flasks", WILD = "wild";
 
 	@Override
 	public void storeInBundle(Bundle bundle) {
 		super.storeInBundle(bundle);
 		bundle.put(ESSENCE, essence);
 		bundle.put(FLASKS, flasks);
+		bundle.put(WILD, wild);
 	}
 
 	@Override
 	public void restoreFromBundle(Bundle bundle) {
 		super.restoreFromBundle(bundle);
 		essence = bundle.getInt(ESSENCE);
+		wild = bundle.getInt(WILD);
 		int[] saved = bundle.getIntArray(FLASKS);
 		if (saved != null) System.arraycopy(saved, 0, flasks, 0, Math.min(saved.length, flasks.length));
 	}
