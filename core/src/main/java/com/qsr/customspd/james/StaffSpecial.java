@@ -507,7 +507,7 @@ public class StaffSpecial {
 			int r = radius(lvl);
 			boolean door = false; //engolir tranca agora é só o ataque de 10 cargas
 			VoidHole.suck(center, r + 0.5f, 60 + 10 * r);
-			VoidHole.swallowGas(center, r);
+			strong *= VoidHole.feed(center, r);
 			Sample.INSTANCE.play(Assets.Sounds.DEGRADE);
 			Camera.main.shake(1f, 0.3f);
 			for (Char ch : targets) {

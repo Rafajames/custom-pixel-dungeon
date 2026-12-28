@@ -22,6 +22,7 @@ import com.qsr.customspd.actors.buffs.Invisibility;
 import com.qsr.customspd.actors.buffs.Levitation;
 import com.qsr.customspd.effects.BlobEmitter;
 import com.qsr.customspd.effects.CellEmitter;
+import com.qsr.customspd.effects.FloatingText;
 import com.qsr.customspd.effects.Pushing;
 import com.qsr.customspd.effects.particles.ShadowParticle;
 import com.qsr.customspd.scenes.GameScene;
@@ -239,6 +240,21 @@ public class VoidHole extends CountdownBlob {
 		}, Math.min(150, puffs.size()));
 		Sample.INSTANCE.play(Assets.Sounds.GAS);
 		return cloud.size();
+	}
+
+	/** dano a mais pelo gás sugado: 2% por casa de gás, até +50% (25 casas, uma nuvem comum) */
+	public static float gasPower(int cells) {
+		return 1f + Math.min(0.5f, 0.02f * cells);
+	}
+
+	/** suga o gás e devolve por quanto multiplicar o dano do ataque; mostra o aumento em cima do buraco */
+	public static float feed(int center, int radius) {
+		float power = gasPower(swallowGas(center, radius));
+		if (power > 1f && Dungeon.level.heroFOV[center]) {
+			PointF c = DungeonTilemap.tileCenterToWorld(center);
+			FloatingText.show(c.x, c.y - DungeonTilemap.SIZE * 1.5f, Tr.t("gas") + " +" + Math.round((power - 1f) * 100) + "%", 0x50FF60);
+		}
+		return power;
 	}
 
 	/** as mesmas cores das nuvens do jogo (Speck) */

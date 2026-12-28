@@ -2655,6 +2655,31 @@ public class AutoTest {
 		}
 	}
 
+	/** o mesmo tiro com e sem gás: com a nuvem cheia (25 casas) o dano médio sobe perto de 50% */
+	private static boolean voidPower(Hero hero, int cell) {
+		com.qsr.customspd.actors.mobs.Rat rat = new com.qsr.customspd.actors.mobs.Rat();
+		rat.pos = cell;
+		com.qsr.customspd.scenes.GameScene.add(rat);
+		java.util.ArrayList<Integer> floor = new java.util.ArrayList<>();
+		for (int c = 0; c < Dungeon.level.length() && floor.size() < 25; c++) if (Dungeon.level.heroFOV[c] && !Dungeon.level.solid[c]) floor.add(c);
+		Staves.Void wand = new Staves.Void();
+		wand.level(10);
+		float[] sum = new float[2];
+		for (int i = 0; i < 400; i++) {
+			rat.HP = rat.HT = 100000;
+			if (i % 2 == 1) for (int c : floor) com.qsr.customspd.actors.blobs.Blob.seed(c, 5, com.qsr.customspd.actors.blobs.ToxicGas.class);
+			wand.onZap(new com.qsr.customspd.mechanics.Ballistica(hero.pos, cell, com.qsr.customspd.mechanics.Ballistica.STOP_TARGET));
+			sum[i % 2] += 100000 - rat.HP;
+		}
+		rat.destroy();
+		rat.sprite.killAndErase();
+		com.qsr.customspd.actors.blobs.Blob hole = Dungeon.level.blobs.get(com.qsr.customspd.james.VoidHole.class);
+		if (hole != null) hole.fullyClear();
+		float want = com.qsr.customspd.james.VoidHole.gasPower(floor.size()), got = sum[1] / sum[0];
+		log("vazio: dano medio sem gas=" + sum[0] / 200 + " com gas=" + sum[1] / 200 + " casas=" + floor.size() + " vezes=" + got + " esperado=" + want);
+		return want > 1f && Math.abs(got - want) < 0.12f;
+	}
+
 	/** varinha do vazio (a de verdade, pelo onZap): some todo gás venenoso à vista, e a fumaça comum fica */
 	@SuppressWarnings("unchecked")
 	private static boolean voidGas(Hero hero) {
@@ -2682,6 +2707,7 @@ public class AutoTest {
 		Dungeon.level.blobs.get(smoke).clear(far);
 		com.qsr.customspd.actors.blobs.Blob hole = Dungeon.level.blobs.get(com.qsr.customspd.james.VoidHole.class);
 		if (hole != null) hole.fullyClear();
+		if (!voidPower(hero, near)) return false;
 		if (!left.isEmpty() || !kept) log("vazio: distancia=" + Dungeon.level.distance(hero.pos, far) + " sobrou=" + left + " fumaca ficou=" + kept);
 		return left.isEmpty() && kept;
 	}

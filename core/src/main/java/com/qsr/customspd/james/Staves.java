@@ -115,7 +115,7 @@ public class Staves {
 	public static class Void extends Base {
 		{ image = GeneralAsset.JAMES_STAFF_VOID; }
 		String label() { return Tr.t("wand of the void"); }
-		String text()  { return Tr.t("Opens a void on the target: pulls in nearby enemies, which collide at its center (more damage the more enemies there are), and erases their beneficial magic. It also sucks in every poisonous gas in sight. At +10, with a full wand, it can spend 10 charges to swallow a locked door or a locked chest, leaving only the passage and the items. The hole stays open for 2 turns, pulling in anyone who gets close."); }
+		String text()  { return Tr.t("Opens a void on the target: pulls in nearby enemies, which collide at its center (more damage the more enemies there are), and erases their beneficial magic. It also sucks in every poisonous gas in sight, and hits harder the more gas it swallows (up to +50% damage). At +10, with a full wand, it can spend 10 charges to swallow a locked door or a locked chest, leaving only the passage and the items. The hole stays open for 2 turns, pulling in anyone who gets close."); }
 
 		//mais forte que os outros cajados novos (pedido do James)
 		@Override public int min(int lvl) { return 4 + lvl; }
@@ -135,7 +135,7 @@ public class Staves {
 			//engolir cadeados só do +10 em diante
 			boolean door = StaffSpecial.extraShot && VoidHole.breakLocks(center);
 			VoidHole.suck(center, 2.5f, 45);
-			VoidHole.swallowGas(center, 2);
+			float gas = VoidHole.feed(center, 2);
 			Sample.INSTANCE.play(Assets.Sounds.DEGRADE);
 			java.util.ArrayList<Char> near = Hit.enemiesNear(center, 2);
 			java.util.ArrayList<Char> moved = VoidHole.pull(new java.util.ArrayList<>(near), center, 2);
@@ -144,7 +144,7 @@ public class Staves {
 			if (bonus > 0 && !moved.isEmpty()) Camera.main.shake(1f, 0.2f);
 			for (Char ch : near) {
 				wandProc(ch, chargesPerCast());
-				int dmg = damageRoll();
+				int dmg = Math.round(damageRoll() * gas);
 				if (moved.contains(ch) || ch.pos == center) dmg = Math.round(dmg * (1f + 0.25f * bonus));
 				ch.damage(dmg, this);
 				VoidHole.erase(ch, 3f);
