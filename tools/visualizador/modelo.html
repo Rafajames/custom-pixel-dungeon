@@ -150,8 +150,8 @@ function desenhaArmas() {
     const x = c.getContext('2d'); x.imageSmoothingEnabled = false; fundo(x, 60, 53, 26);
     const q = ataque(r, p || arm(), t), bate = q.k && q.k.acerta;
     x.save(); if (e.vira) { x.translate(60, 0); x.scale(-1, 1); }
-    x.translate(15, 22);
-    x.save(); x.translate(18 + (bate ? 2 : 0) + 16, 0); x.scale(-1, 1); if (bate) x.filter = 'brightness(2.6)'; x.drawImage(rato, 0, 0); x.restore();   // alvo
+    x.translate(15, 22 + (q.k && q.k.treme ? 1 : 0));
+    x.save(); x.translate(18 + (bate ? 2 : 0) - (q.k && q.k.puxao ? 4 : 0) + 16, 0); x.scale(-1, 1); if (bate) x.filter = 'brightness(2.6)'; x.drawImage(rato, 0, 0); x.restore();   // alvo
     if (q.k && q.k.oy < 0) { x.fillStyle = 'rgba(0,0,0,.35)'; x.fillRect(3 + (q.k.ox || 0), 14, 10, 1); }
     for (const l of [q.atras, q.corpo, q.frente]) pinta(x, l, 1); x.restore();
   }

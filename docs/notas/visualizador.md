@@ -14,9 +14,16 @@ Pedido do James (29/12): página com botões para ver todos os heróis no mesmo 
 - Prévia pronta na página, aba "Ataques por arma"; **ainda não está no jogo**, onde todas as armas usam o mesmo golpe. Espera o ok do James.
 - **O que ele pediu:** um ataque para cada arma, com os dois braços; o corpo tem de girar ("não viram o corpo pra atacar"), nada de todo mundo dar estocada
   com o braço da frente; besta deitada, de lado, nunca em pé como arco; combos de 3, 4 e 5 golpes para todos, não só para a Duelista.
-- `tools/visualizador/golpes.js`: 59 armas em 30 movimentos (`ESTILO`), de 5 a 9 quadros de 1/24 s (o golpe de hoje tem 7). `v` = giro do corpo (3 = de costas),
-  `m` = mão direita (a que leva a arma), `t` = mão esquerda, `pe` = pés. `d` na arma = segura com as duas mãos.
-- Combos: `LANCE` são os golpes curtos, `COMBO` diz os cinco de cada movimento; o último é sempre o mais forte. Combo de 5 inteiro: até 29 quadros (1,2 s).
+- James (15:50): "gostei de tudo", mas "tá repetindo muito"; martelo e marreta mais pesados, começando de cima, batendo no inimigo e no chão;
+  "pesquisar mais referências". Refeito: cada família tem golpes e final próprios (martelo, marreta, machados, picareta, clava, porrete, foice, bastão, arremessos...).
+- `tools/visualizador/golpes.js`: 59 armas, `ESTILO` = golpe simples (5 a 15 quadros de 1/24 s; o de hoje tem 7; o martelo é o mais lento, 0,6 s).
+  `v` = giro do corpo (3 = de costas), `m` = mão direita (a que leva a arma), `t` = mão esquerda, `pe` = pés. `d` na arma = segura com as duas mãos.
+- Combos: `LANCE` são os golpes curtos, `COMBO` diz os cinco de cada movimento; o último é sempre o mais forte. Combo de 5 inteiro: até 60 quadros (2,5 s, martelo),
+  por isso no jogo o melhor é um golpe por turno.
+- Referências: [peso e tempo dos golpes em pixel art](https://www.slynyrd.com/blog/2025/5/23/pixelblog-56-top-down-character-attack-animation) (martelo com o dobro do tempo da espada,
+  volta depois de bater no chão, tela treme), [golpes à mão](https://slynyrd.com/blog/2018/9/8/pixelblog-9-melee-attacks), [martelo do Monster Hunter](https://www.icy-veins.com/monster-hunter-wilds/hammer-guide)
+  (pancada de cima, golpe subindo, giro, pancada final), [cortes de espada longa](https://thearma.org/essays/mastercuts.html), [bastão](https://www.karatemart.com/blog/bo-staff-techniques-for-beginners).
+  Machado, foice, mangual, chicote e arremessos: sem página lida, feitos pelo uso comum da arma.
 - A arma é o desenho do próprio item girado na mão, só durante o golpe; parado, o herói continua de mão vazia (decisão de 23/12). Besta e estilingue são
   desenhados no código, nas cores do item, porque o ícone não serve de lado.
 - Já existe combo no jogo: contador do Gladiador, especial Combo Triplo do Lutador e o golpe de sequência da Duelista (sai e luvas). Só o do Lutador mostra vários golpes.

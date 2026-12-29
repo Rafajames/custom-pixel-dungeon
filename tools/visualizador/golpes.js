@@ -74,21 +74,21 @@ const ARMAS = [
   ['runic_blade', 'Lâmina rúnica', 'corte', '3fe0d8'], ['james_thunder_blade', 'Lâmina do trovão', 'largo', 'ffe14a', {d: 3, g: 4}], ['james_aldric_blade', 'Lâmina de Aldric', 'pesado', 'b98cff', {d: 3, g: 4}],
   ['katana', 'Katana', 'saque', 0, {d: 3, g: 4}], ['james_ice_katana', 'Katana de gelo', 'saque', '7ad8ff', {d: 3, g: 4}],
   ['rapier', 'Florete', 'estocada'], ['dagger', 'Adaga', 'punhalada'], ['dirk', 'Punhal', 'debaixo'], ['assassins_blade', 'Lâmina assassina', 'traicao', '8a76c8'],
-  ['james_hunter_dagger', 'Adaga de caça', 'duplo'], ['sai', 'Sai', 'duas', 0, {metade: 1}],
+  ['james_hunter_dagger', 'Adaga de caça', 'caca'], ['sai', 'Sai', 'duas', 0, {metade: 1}],
   ['spear', 'Lança', 'lanca', 0, {g: 3, d: -5}], ['glaive', 'Gládio', 'glaive', '9fd0dc', {g: 5, d: -4}],
-  ['hand_axe', 'Machadinha', 'machado', 0, {vira: 1}], ['battle_axe', 'Machado de batalha', 'machado', 0, {d: 4, g: 5}], ['greataxe', 'Machado grande', 'machadao', 0, {vira: 1, d: 4, g: 5}],
-  ['mace', 'Clava', 'porrada'], ['james_cudgel', 'Porrete', 'porrada'], ['war_hammer', 'Martelo de guerra', 'martelo', 'ffe27a', {d: 4, g: 5}], ['james_seismic_hammer', 'Martelo sísmico', 'martelo', 'ff9a3c', {d: 4, g: 5}],
-  ['pickaxe', 'Picareta', 'machado', 0, {esp: 1, d: 4, g: 5}],
+  ['hand_axe', 'Machadinha', 'machadinha', 0, {vira: 1}], ['battle_axe', 'Machado de batalha', 'machado', 0, {d: 4, g: 5}], ['greataxe', 'Machado grande', 'machadao', 0, {vira: 1, d: 4, g: 5}],
+  ['mace', 'Clava', 'porrada'], ['james_cudgel', 'Porrete', 'taco'], ['war_hammer', 'Martelo de guerra', 'martelo', 'ffe27a', {d: 4, g: 5}], ['james_seismic_hammer', 'Martelo sísmico', 'marreta', 'ff9a3c', {d: 4, g: 5}],
+  ['pickaxe', 'Picareta', 'picareta', 0, {esp: 1, d: 4, g: 5}],
   ['sickle', 'Foice', 'gancho'], ['war_scythe', 'Foice de guerra', 'ceifa', 0, {vira: 1, d: 4, g: 5}], ['james_vampire_scythe', 'Foice vampírica', 'ceifa', 'ff4a6a', {vira: 1, d: 4, g: 5}],
   ['quarterstaff', 'Bastão', 'giro', 'c9a86a', {g: 6, d: -5}], ['mages_staff', 'Cajado do mago', 'cajado', 'ffa62e', {g: 4}],
   ['flail', 'Mangual', 'mangual'], ['whip', 'Chicote', 'chicote'],
   ['gloves', 'Luvas cravejadas', 'socos'], ['james_gloves', 'Luvas de combate', 'sequencia'], ['gauntlets', 'Manopla de pedra', 'murro'],
-  ['round_shield', 'Escudo redondo', 'escudada'], ['greatshield', 'Escudo grande', 'escudada'],
+  ['round_shield', 'Escudo redondo', 'escudada'], ['greatshield', 'Escudo grande', 'muralha'],
   ['spirit_bow', 'Arco espiritual', 'arco', 0, {em: [12, 3]}], ['crossbow', 'Besta', 'besta', 0, {g: 3, d: -5}], ['james_crossbow', 'Besta do Besteiro', 'besta', 0, {g: 3, d: -5}], ['james_slingshot', 'Estilingue', 'estilingue', 0, {g: 3}],
-  ['throwing_stone', 'Pedra', 'arremesso', 0, {solto: 1}], ['throwing_knife', 'Faca de arremesso', 'arremesso'], ['throwing_spike', 'Cravo', 'arremesso'], ['dart', 'Dardo', 'arremesso', 0, {g: 5}],
-  ['shuriken', 'Shuriken', 'arremesso', 0, {gira: 1, solto: 1}], ['kunai', 'Kunai', 'arremesso'], ['throwing_club', 'Porrete de arremesso', 'arremesso', 0, {gira: 1}], ['throwing_hammer', 'Martelo de arremesso', 'arremesso', 0, {gira: 1}],
-  ['tomahawk', 'Tomahawk', 'arremesso', 0, {gira: 1}], ['boomerang', 'Bumerangue', 'arremesso', 0, {gira: 1, solto: 1}], ['bolas', 'Boleadeira', 'arremesso', 0, {gira: 1, solto: 1}], ['force_cube', 'Cubo de força', 'arremesso', 0, {solto: 1}],
-  ['fishing_spear', 'Arpão de pesca', 'arremesso', 0, {g: 3}], ['throwing_spear', 'Lança de arremesso', 'arremesso', 0, {g: 5}], ['javelin', 'Azagaia', 'arremesso', 0, {g: 7}], ['trident', 'Tridente', 'arremesso', 0, {g: 7}],
+  ['throwing_stone', 'Pedra', 'arremesso', 0, {solto: 1}], ['throwing_knife', 'Faca de arremesso', 'arremesso'], ['throwing_spike', 'Cravo', 'jogaPulso'], ['dart', 'Dardo', 'jogaLanca', 0, {g: 5}],
+  ['shuriken', 'Shuriken', 'jogaPulso', 0, {gira: 1, solto: 1}], ['kunai', 'Kunai', 'jogaPulso'], ['throwing_club', 'Porrete de arremesso', 'jogaPeso', 0, {gira: 1}], ['throwing_hammer', 'Martelo de arremesso', 'jogaPeso', 0, {gira: 1}],
+  ['tomahawk', 'Tomahawk', 'jogaPeso', 0, {gira: 1}], ['boomerang', 'Bumerangue', 'jogaPulso', 0, {gira: 1, solto: 1}], ['bolas', 'Boleadeira', 'jogaRoda', 'c9a86a', {gira: 1, solto: 1}], ['force_cube', 'Cubo de força', 'jogaPeso', 0, {solto: 1}],
+  ['fishing_spear', 'Arpão de pesca', 'jogaLanca', 0, {g: 3}], ['throwing_spear', 'Lança de arremesso', 'jogaLanca', 0, {g: 5}], ['javelin', 'Azagaia', 'jogaLanca', 0, {g: 7}], ['trident', 'Tridente', 'jogaLanca', 0, {g: 7}],
 ].map(([id, nome, estilo, cor, o]) => ({id, nome, estilo, cor: cor || 'dfe8ee', ...o}));
 
 /** prepara o desenho do item: {w, h, g: cores rrggbbaa} vira pontos em volta do lugar onde a mão segura, com a ponta para cima e para a frente */
@@ -128,7 +128,7 @@ const miudo = p => p.P.filter(([x, y]) => !(x & 1) && !(y & 1)).map(([x, y, c]) 
 const seno = a => [Math.cos(a * Math.PI / 180), -Math.sin(a * Math.PI / 180)];
 /** pontos da arma, do rastro, dos braços e dos efeitos. c = o que corpoGolpe devolveu */
 function golpe(p, k, c, passo) {
-  const est = p.estilo, cor = c.cor, dy = c.dy, r = [], atras = [], soco = ['socos', 'sequencia', 'murro'].includes(est), troca = ['arco', 'estilingue', 'escudada'].includes(est);
+  const est = {muralha: 'escudada'}[p.estilo] || (p.estilo.startsWith('joga') ? 'arremesso' : p.estilo), cor = c.cor, dy = c.dy, r = [], atras = [], soco = ['socos', 'sequencia', 'murro'].includes(est), troca = ['arco', 'estilingue', 'escudada'].includes(est);
   const dir = k.m, [ca, sa] = seno(k.a || 0), esq = p.d && !k.t ? [Math.round(dir[0] - ca * p.d), Math.round(dir[1] - sa * p.d)] : k.t || (k.v >= 1 ? [2, 10] : [13, 9]);
   const [hx, hy] = troca ? esq : dir, tras = troca ? dir : esq, X = hx, Y = hy;       // hx, hy = a mão que segura a arma
   const põe = (l, x, y) => { for (const [a, b, c] of l) r.push([a + x, b + y, c]); };
@@ -143,7 +143,7 @@ function golpe(p, k, c, passo) {
   braco(fundo, [oe + (k.v == 2 ? 0 : L), 9 + dy], esq, k.v >= 1 ? cor.sombra : cor.manga, cor.sombra, cor.pele2);
   if (soco) luva(fundo, ...esq);
   if (k.r && est != 'chicote') {                                                      // rastro em volta do corpo: meia-lua que afina para trás
-    const [de, ate] = k.r, cx = 7 + L, cy = 9 + dy, tx = X + ca * p.alc + (est == 'mangual' ? 5 : 0), ty = Y + sa * p.alc, R = Math.max(9, k.chato ? Math.abs(tx - cx) * (k.a % 90 ? 1.25 : 1) : Math.hypot(tx - cx, ty - cy)), f0 = k.chato ? .42 : 1, tot = Math.abs(ate - de), visto = new Set;
+    const [de, ate] = k.r, cx = 7 + L, cy = (k.alto ? -1 : k.chato && k.m[1] < 4 ? 1 : k.chato && k.m[1] > 10 ? 11 : 9) + dy, tx = X + ca * p.alc + (est == 'mangual' ? 5 : 0), ty = Y + sa * p.alc, R = Math.max(9, k.chato ? Math.abs(tx - cx) * (k.a % 90 ? 1.25 : 1) : Math.hypot(tx - cx, ty - cy)), f0 = k.chato ? .42 : 1, tot = Math.abs(ate - de), visto = new Set;
     for (let i = 0; i <= tot; i += 2) { const f = i / tot, g = de + (ate - de) * f, [co, z] = seno(g), esp = f < .35 ? 1 : f < .7 ? 2 : 3;
       for (let e = 0; e < esp; e++) { const x = Math.round(cx + co * (R - e)), y = Math.round(cy + z * (R - e) * f0 + (k.chato ? 1 : 0)), v = x + ',' + y; if (visto.has(v)) continue; visto.add(v);
         (k.chato && z < -.05 ? atras : r).push([x, y, (e == 0 && f > .5 ? 'ffffff' : p.cor) + (f < .35 ? '99' : 'ff')]); } }
@@ -158,8 +158,8 @@ function golpe(p, k, c, passo) {
     põe([[-1,-2,'b4b4b4ff'],[0,-2,'dcdcdcff'],[1,-2,'8a8a8aff'],[-2,-1,'dcdcdcff'],[-1,-1,'ffffffff'],[0,-1,'b4b4b4ff'],[1,-1,'8a8a8aff'],[2,-1,'6a6a6aff'],[-2,0,'b4b4b4ff'],[-1,0,'b4b4b4ff'],[0,0,'8a8a8aff'],[1,0,'6a6a6aff'],[2,0,'505050ff'],[-2,1,'8a8a8aff'],[-1,1,'8a8a8aff'],[0,1,'6a6a6aff'],[1,1,'505050ff'],[-1,2,'6a6a6aff'],[0,2,'505050ff']], bx, by);
   } else if (est == 'chicote') {
     p.corda = '8a5a20ff'; p.corda2 = '5c3a12ff'; const [x, y] = cabo(5);
-    linha({atras: [[x, y], [x - 5, y - 1], [x - 9, y + 4], [x - 8, y + 8]], alto: [[x, y], [x - 5, y - 4], [x - 11, y - 1]], reto: [[x, y], [x + 7, y - 1], [x + 15, y], [x + 19, y - 1]], cai: [[x, y], [x + 5, y + 1], [x + 9, y + 5], [x + 13, y + 5]], fim: [[x, y], [x + 2, y + 5], [x - 1, y + 8]]}[k.b || (k.acerta ? 'reto' : k.a >= 135 ? 'atras' : k.a == 90 ? 'alto' : k.a < 0 ? 'cai' : 'fim')]);
-    if (k.acerta) põe([[1,-1,'ffffffff'],[2,-2,'ffffffff'],[1,1,'ffffffff'],[2,2,'ffffffff'],[2,0,'ffe27aff']], x + 19, y - 1);
+    linha({atras: [[x, y], [x - 5, y - 1], [x - 9, y + 4], [x - 8, y + 8]], roda: [[x, y], [x + 6, y - 3], [x + 13, y], [x + 8, y + 2]], sobe: [[x, y], [x + 4, y - 2], [x + 9, y + 1], [x + 15, y - 5]], alto: [[x, y], [x - 5, y - 4], [x - 11, y - 1]], reto: [[x, y], [x + 7, y - 1], [x + 15, y], [x + 19, y - 1]], cai: [[x, y], [x + 5, y + 1], [x + 9, y + 5], [x + 13, y + 5]], fim: [[x, y], [x + 2, y + 5], [x - 1, y + 8]]}[k.b || (k.acerta ? 'reto' : k.a >= 135 ? 'atras' : k.a == 90 ? 'alto' : k.a < 0 ? 'cai' : 'fim')]);
+    if (k.acerta) põe([[1,-1,'ffffffff'],[2,-2,'ffffffff'],[1,1,'ffffffff'],[2,2,'ffffffff'],[2,0,'ffe27aff']], k.b == 'sobe' ? x + 15 : x + 19, k.b == 'sobe' ? y - 5 : y - 1);
   } else if (soco) { luva(r, hx, hy);
   } else if (est == 'escudada') {                                   // escudo menor, preso no braço
     const xs = p.cheio.map(q => q[0]), ys = p.cheio.map(q => q[1]), x0 = Math.min(...xs), y0 = Math.min(...ys), w = Math.max(...xs) - x0 + 1, h = Math.max(...ys) - y0 + 1, H = p.id == 'greatshield' ? 11 : 9, W1 = Math.max(4, Math.round(w * H / h * .7));
@@ -191,6 +191,9 @@ function golpe(p, k, c, passo) {
   // poeira no chão
   if (k.po) { const cx = hx + Math.round(p.alc * .7), cy = 14 - (k.oy || 0), c = p.id == 'james_seismic_hammer' ? 'ff9a3c' : 'b9ae98';
     for (const d of [-1, 1]) for (let i = 0; i < 3; i++) { r.push([cx + d * (k.po * 3 + i * 2 - 1), cy - (i + k.po) % 3, c + (k.po > 2 ? '88' : 'ff')]); } }
+  // chão rachado: riscos escuros que se abrem a partir da pancada
+  if (k.racha) { const cx = hx + Math.round(p.alc * .7), cy = 15 - (k.oy || 0), n = 2 + k.racha * 2;
+    for (const [dx, dy1] of [[-1, .34], [1, .34], [.7, .8], [-.6, .75]]) for (let i = 1; i <= n; i++) r.push([Math.round(cx + dx * i), Math.round(cy + dy1 * i + (i % 3 == 1 ? 1 : 0)), i % 4 == 3 && p.id == 'james_seismic_hammer' ? 'ff9a3cff' : '1c1a18dd']); }
   // as mãos por cima do cabo
   if (troca) { direito(); if (est != 'escudada') r.push([...esq, cor.pele2 + 'ff']); }
   else if (!soco && k.a !== null) { r.push([...dir, cor.pele + 'ff']); if (p.d && k.v != 3) r.push([...esq, cor.pele2 + 'ff']); }
@@ -227,27 +230,121 @@ const LANCE = {
   soco: [q(-1, 0, {m: [1, 9], t: [11, 9], pe: TRAS, ox: 3}), q(1, 0, {m: [17, 7], t: [8, 10], pe: AVANCO, ox: 4, risco: 3, acerta: 1, n: 2})],
   esmaga: [q(1, 0, {m: [5, 10], t: [9, 8], pe: TRAS, dy: 1, ox: 1, n: 2}), q(-1, 0, {m: [3, 7], t: [12, 3], pe: [[2, 2], [8, 1]], oy: -6, ox: 3}), q(-2, 0, {m: [0, 9], t: [14, 10], pe: AVANCO, dy: 1, L: 2, ox: 6, risco: -5, acerta: 1, n: 3, po: 1}), q(-2, 0, {m: [0, 9], t: [14, 10], pe: AVANCO, dy: 1, L: 2, ox: 6, po: 2})],
 };
+/* Golpes próprios de cada família, tirados de referências (docs/notas/visualizador.md): o martelo demora no alto, desce de uma vez,
+   bate no chão e volta um pouco; a foice ceifa baixo; o bastão roda na frente do corpo; o machado racha e desentala. */
+const G = (v, a, x, y, o = {}) => q(v, a, {m: [x, y], pe: v < 0 ? TRAS : v == 0 ? FIRME : v == 3 ? PASSO : AVANCO, ...o}), AR = [[2, 2], [8, 1]], BAIXO = [[-2, 0], [10, 0]], C = {chato: 1}, HIT = {acerta: 1};
+Object.assign(LANCE, {
+  // martelo e marreta
+  martelada: [G(-2, 180, 0, 11, {dy: 1, n: 2, ox: -1}), G(-2, 135, 1, 4), G(-1, 90, 6, -1, {pe: PASSO, oy: -1, ox: 1, n: 3}), G(2, 45, 12, 3, {ox: 3, r: [100, 45]}), G(2, 0, 15, 8, {dy: 1, ox: 3, r: [110, 0], ...HIT}), G(2, -45, 13, 12, {dy: 2, pe: BAIXO, ox: 3, r: [50, -45], po: 1, racha: 1, treme: 1, n: 2}), G(2, 0, 13, 11, {dy: 1, ox: 3, po: 2, racha: 1}), G(2, -45, 13, 12, {dy: 2, pe: BAIXO, ox: 3, po: 3, racha: 1, n: 3})],
+  malha: [G(-1, 90, 6, 0, {pe: PASSO, ox: 1, n: 2}), G(2, 0, 15, 9, {dy: 1, ox: 3, r: [100, 0], ...HIT, treme: 1}), G(2, 45, 13, 6, {ox: 3}), G(1, 90, 8, 1, {ox: 3, n: 2}), G(2, 0, 15, 9, {dy: 1, ox: 3, r: [100, 0], ...HIT}), G(2, -45, 13, 12, {dy: 2, pe: BAIXO, ox: 3, r: [40, -45], po: 1, racha: 1, treme: 1, n: 2})],
+  golfe: [G(-2, 180, -1, 12, {dy: 2, pe: BAIXO, ox: 1, n: 3}), G(-1, -135, 3, 13, {dy: 2, pe: BAIXO, ox: 2, po: 2}), G(1, -45, 10, 13, {dy: 1, ox: 3, r: [215, 315]}), G(2, 45, 14, 5, {ox: 4, oy: -1, r: [-90, 45], ...HIT, treme: 1, n: 2}), G(2, 90, 11, 0, {ox: 4, oy: -2, r: [-20, 90]}), G(-1, 135, 5, 0, {ox: 3, r: [50, 135]})],
+  arrasta: [G(-2, -135, 1, 13, {dy: 2, pe: BAIXO, ox: -3, n: 2}), G(-1, -135, 3, 12, {dy: 1, pe: PASSO, ox: 0, po: 2}), G(-2, 180, 1, 11, {dy: 1, ox: 2, po: 3}), G(1, 90, 8, 0, {ox: 3, r: [200, 90]}), G(2, 0, 15, 9, {dy: 1, ox: 4, r: [110, 0], ...HIT, treme: 1}), G(2, -45, 13, 12, {dy: 2, pe: BAIXO, ox: 4, r: [40, -45], po: 1, racha: 1, n: 2})],
+  piao: [G(-2, 180, 0, 10, {dy: 1, ox: 0, n: 2}), G(2, 0, 14, 9, {ox: 2, r: [180, 360], ...C, ...HIT}), G(3, 180, 2, 9, {ox: 3, r: [0, 180], ...C}), G(-2, 180, 0, 9, {ox: 3, r: [90, 190], ...C}), G(2, 0, 15, 9, {dy: 1, ox: 4, r: [180, 360], ...C, ...HIT, treme: 1, n: 2}), G(3, 45, 10, 8, {ox: 4, r: [270, 400], ...C})],
+  terremoto: [G(-2, 180, 0, 12, {dy: 2, pe: BAIXO, ox: 0, n: 4}), G(-2, 135, 2, 3, {pe: AR, oy: -4, ox: 2, r: [180, 135]}), G(-1, 90, 6, -1, {pe: AR, oy: -7, ox: 3, n: 3}), G(1, 45, 11, 3, {pe: AR, oy: -5, ox: 4, r: [100, 45]}), G(2, 0, 15, 8, {oy: -2, ox: 5, r: [120, 0]}), G(2, -45, 13, 12, {dy: 3, pe: BAIXO, ox: 5, r: [90, -45], ...HIT, po: 1, racha: 2, treme: 1, n: 3}), G(2, -45, 13, 12, {dy: 3, pe: BAIXO, ox: 5, po: 2, racha: 3, treme: 1}), G(2, -45, 13, 12, {dy: 3, pe: BAIXO, ox: 5, po: 3, racha: 3, n: 5})],
+  // clava e porrete
+  cabecada: [G(-1, 90, 3, 3, {n: 2}), G(2, 0, 15, 7, {ox: 3, r: [90, 0], ...HIT, n: 2}), G(2, 45, 14, 6, {ox: 3})],
+  reves: [G(3, 180, 7, 9, {ox: 2, n: 2}), G(1, 0, 14, 8, {pe: DIREITO, ox: 4, r: [150, 0], ...C, ...HIT, n: 2}), G(-1, 45, 11, 6, {pe: DIREITO, ox: 4})],
+  barriga: [G(-2, -135, 0, 12, {dy: 1, ox: 2}), G(2, 0, 15, 10, {ox: 5, r: [250, 360], ...HIT, n: 2}), G(2, 45, 14, 6, {ox: 5, oy: -1, r: [0, 45]})],
+  taco: [G(-2, 135, 1, 5, {t: [3, 6], ox: -1, n: 3}), G(-2, 180, 0, 8, {t: [2, 8], pe: AVANCO, ox: 1}), G(1, -45, 10, 10, {t: [9, 10], ox: 3, r: [180, 315], ...C}), G(2, 0, 15, 8, {t: [13, 9], ox: 3, r: [180, 360], ...C, ...HIT, treme: 1, n: 2}), G(3, 135, 6, 5, {t: [7, 6], ox: 3, r: [0, 135], ...C, n: 2})],
+  // machados
+  lenha: [G(-1, 90, 6, -1, {pe: PASSO, ox: 0, n: 2}), G(2, 45, 12, 4, {ox: 2, r: [90, 45]}), G(2, -45, 14, 11, {dy: 2, pe: BAIXO, ox: 3, r: [90, -45], ...HIT, n: 3}), G(1, 0, 9, 10, {dy: 1, ox: 2}), G(-1, 45, 6, 8, {ox: 1})],
+  tronco: [G(-2, 180, 0, 9, {ox: 1, n: 2}), G(2, 0, 14, 11, {dy: 2, pe: BAIXO, ox: 3, r: [180, 360], ...C, ...HIT, n: 2}), G(3, 0, 10, 10, {dy: 1, ox: 3}), G(3, 180, 5, 8, {ox: 3, r: [0, 150], ...C}), G(-1, 0, 13, 9, {pe: DIREITO, dy: 1, ox: 4, r: [170, 0], ...C, ...HIT, n: 2})],
+  oito: [G(-2, 135, 0, 5, {ox: 2}), G(2, -45, 14, 10, {dy: 1, ox: 3, r: [130, -45], ...HIT}), G(3, -135, 6, 11, {ox: 3, r: [-45, -135]}), G(3, 135, 4, 4, {ox: 3, r: [225, 135]}), G(-1, -45, 12, 10, {pe: DIREITO, dy: 1, ox: 4, r: [120, -45], ...HIT}), G(-2, 180, 1, 9, {pe: DIREITO, ox: 4, r: [-60, -170]})],
+  execucao: [G(-2, 180, -1, 8, {dy: 1, ox: 0, n: 3}), G(3, 135, 3, 3, {pe: PASSO, ox: 1, r: [180, 135]}), G(-1, 90, 6, -1, {pe: PASSO, oy: -1, ox: 3, n: 3}), G(2, 0, 15, 8, {ox: 5, r: [110, 0], ...HIT, treme: 1}), G(2, -45, 13, 12, {dy: 3, pe: BAIXO, ox: 5, r: [60, -45], po: 1, n: 5})],
+  talho: [G(-1, 90, 4, 3, {ox: 1}), G(2, 0, 15, 9, {ox: 3, r: [80, 0], ...HIT}), G(1, 90, 10, 3, {ox: 3}), G(2, -45, 14, 10, {dy: 1, ox: 4, r: [80, -45], ...HIT, n: 2})],
+  machadinhaR: [G(3, 135, 5, 5, {ox: 3, n: 2}), G(-1, 0, 14, 8, {pe: DIREITO, ox: 5, r: [150, 0], ...HIT, n: 2}), G(-1, -45, 12, 11, {pe: DIREITO, dy: 1, ox: 5, r: [30, -45]})],
+  bica: [G(-1, 90, 5, 1, {pe: PASSO, ox: 1, n: 2}), G(2, -45, 14, 10, {dy: 2, pe: BAIXO, ox: 3, r: [90, -45], ...HIT, po: 1, n: 2})],
+  alavanca: [G(2, -45, 14, 11, {dy: 2, pe: BAIXO, ox: 3, n: 2}), G(1, 0, 10, 10, {dy: 1, ox: 2, ...HIT, po: 1}), G(-2, 45, 6, 6, {ox: 1, oy: -1, r: [-30, 45], n: 2})],
+  // espadas
+  ira: [G(-2, 135, 0, 4, {n: 2, ox: -1}), G(2, 0, 14, 9, {ox: 3, r: [135, 0], ...HIT}), G(2, -45, 12, 12, {dy: 1, ox: 3, r: [50, -45], n: 2})],
+  helice: [G(-2, 180, 3, 1, {ox: 1, n: 2}), G(2, 0, 11, 1, {ox: 3, r: [180, 360], ...C, ...HIT}), G(3, 180, 5, 1, {ox: 3, r: [0, 180], ...C}), G(-1, 0, 11, 1, {pe: DIREITO, ox: 4, r: [180, 360], ...C, ...HIT, n: 2})],
+  arado: [G(-1, 0, 3, 11, {dy: 1, n: 2, ox: 0}), G(2, 45, 14, 9, {pe: DIREITO, dy: 1, ox: 5, risco: 5, ...HIT, n: 2})],
+  topo: [G(-1, 90, 6, 0, {pe: PASSO, ox: 1, n: 3}), G(2, 0, 15, 6, {ox: 4, r: [90, 0], ...HIT, n: 2}), G(2, -45, 13, 12, {dy: 2, pe: BAIXO, ox: 4, r: [30, -45], n: 4})],
+  ombrada: [G(-2, 135, 3, 7, {ox: 1, n: 2}), G(2, 135, 6, 7, {dy: 1, ox: 6, risco: 4, ...HIT, n: 2}), G(-1, 135, 3, 5, {ox: 3})],
+  tornado: [G(-2, 180, 0, 11, {dy: 2, pe: BAIXO, ox: 0, n: 3}), G(2, 0, 14, 10, {ox: 2, r: [180, 360], ...C, ...HIT}), G(3, 180, 2, 9, {pe: AR, oy: -2, ox: 3, r: [0, 180], ...C}), G(2, 0, 14, 8, {pe: AR, oy: -4, ox: 4, r: [180, 360], ...C, ...HIT}), G(3, 180, 3, 5, {pe: AR, oy: -5, ox: 4, r: [0, 180], ...C}), G(-1, 90, 6, 0, {pe: AR, oy: -5, ox: 5}), G(2, -45, 13, 12, {dy: 3, pe: BAIXO, ox: 5, r: [110, -45], ...HIT, po: 1, treme: 1, n: 5})],
+  moinho: [G(-1, 90, 9, 5, {ox: 1}), G(1, -45, 12, 8, {ox: 2, r: [90, -45], ...HIT}), G(1, -135, 11, 8, {ox: 2, r: [-45, -135]}), G(1, 90, 11, 6, {ox: 3, r: [225, 90]}), G(2, -45, 14, 8, {ox: 4, r: [90, -45], ...HIT}), G(2, -135, 12, 9, {ox: 4, r: [-45, -135]})],
+  danca: [G(3, 45, 9, 4, {ox: 2}), G(-1, -45, 13, 9, {pe: DIREITO, ox: 4, r: [70, -45], ...HIT}), G(3, 180, 4, 11, {dy: 1, ox: 4, r: [-45, -180]}), G(2, 0, 15, 8, {ox: 5, r: [180, 360], ...C, ...HIT, n: 2})],
+  kesa: [G(-1, 90, 6, 1, {pe: PASSO, n: 3, ox: 0}), G(2, -45, 13, 11, {pe: DIREITO, dy: 1, ox: 4, r: [100, -45], ...HIT, n: 3})],
+  kiriage: [G(3, -135, 6, 12, {dy: 1, ox: 4, n: 2}), G(1, 45, 13, 5, {pe: DIREITO, ox: 5, r: [-120, 45], ...HIT, n: 2}), G(1, 90, 10, 1, {pe: DIREITO, ox: 5, r: [30, 90]})],
+  embainha: [G(-2, 180, 7, 11, {t: [4, 11], dy: 2, pe: BAIXO, ox: -1, n: 5}), G(1, 0, 13, 9, {t: [2, 11], pe: [[10, 1], [0, 2]], ox: 6, r: [180, 360], ...C, ...HIT}), G(2, 0, 16, 9, {t: [1, 11], pe: DIREITO, dy: 2, ox: 9, risco: 9, ...HIT, n: 5}), G(1, -45, 12, 10, {t: [3, 11], pe: DIREITO, ox: 7, n: 2}), G(-1, 180, 8, 10, {t: [4, 11], ox: 4, n: 4})],
+  // lâminas curtas
+  picada: [G(-1, 0, 5, 8, {ox: 2}), G(2, 0, 15, 8, {ox: 4, risco: 2, ...HIT}), G(0, 0, 7, 8, {ox: 3}), G(2, 0, 15, 10, {dy: 1, ox: 4, risco: 2, ...HIT})],
+  gelo: [G(-1, -45, 4, 1, {ox: 2, n: 2}), G(2, -45, 13, 6, {ox: 4, r: [100, 10], ...HIT, n: 2}), G(2, -45, 12, 9, {dy: 1, ox: 4})],
+  costas: [G(3, 0, 8, 10, {dy: 1, ox: 5, n: 2}), G(3, 180, 0, 9, {pe: AR, oy: -4, ox: 12}), G(-1, 180, 1, 8, {ox: 17, dy: 1, ...HIT, n: 3}), G(-1, 180, 3, 8, {ox: 16})],
+  finta: [G(1, 45, 12, 6, {ox: 2}), G(-1, 0, 6, 11, {dy: 2, pe: BAIXO, ox: 2}), G(2, 45, 14, 10, {dy: 2, pe: BAIXO, ox: 5, risco: 4, ...HIT, n: 2})],
+  // lança e gládio
+  coice: [G(1, 45, 8, 6, {ox: 2}), G(3, 180, 12, 8, {ox: 4, r: [60, 0], ...C, ...HIT, n: 2}), G(3, 135, 8, 7, {ox: 3})],
+  pes: [G(-1, -45, 3, 9, {ox: 1}), G(2, -45, 11, 9, {ox: 3, risco: 4, ...HIT, n: 2})],
+  crava: [G(-2, 0, 0, 10, {dy: 2, pe: BAIXO, ox: 0, n: 3}), G(-1, 45, 5, 4, {pe: AR, oy: -5, ox: 2}), G(1, -45, 9, 1, {pe: AR, oy: -8, ox: 5, n: 2}), G(2, -45, 12, 8, {dy: 2, pe: BAIXO, ox: 6, ...HIT, po: 1, treme: 1, n: 5})],
+  meiaLua: [G(-2, 135, 1, 5, {ox: 0, n: 2}), G(-1, 90, 6, 2, {ox: 1, r: [135, 90]}), G(2, -45, 12, 10, {dy: 1, ox: 3, r: [120, -45], ...HIT, n: 2})],
+  // foice: baixa e larga, e a ponta que crava
+  sega: [G(-2, -135, 1, 11, {dy: 2, pe: BAIXO, ox: 0, n: 2}), G(1, -45, 9, 11, {dy: 2, pe: BAIXO, ox: 2, r: [190, 310], ...C}), G(2, 0, 13, 12, {dy: 2, pe: BAIXO, ox: 4, r: [180, 360], ...C, ...HIT, n: 2}), G(3, 45, 9, 9, {dy: 1, ox: 3, r: [300, 410], ...C})],
+  bicoFoice: [G(-1, 90, 5, 0, {pe: PASSO, ox: 1, n: 2}), G(2, 0, 13, 5, {ox: 3, r: [100, 0], ...HIT}), G(1, 0, 8, 8, {dy: 1, ox: 2, puxao: 1, n: 2}), G(-2, 0, 3, 10, {dy: 1, ox: 0, puxao: 1, n: 2})],
+  colheita: [G(-2, 180, 0, 11, {dy: 2, pe: BAIXO, ox: 0, n: 3}), G(3, 45, 7, 5, {pe: AR, oy: -4, ox: 2, r: [180, 400], ...C}), G(-2, 180, 1, 7, {pe: AR, oy: -6, ox: 3, r: [40, 180], ...C}), G(3, 45, 7, 6, {pe: AR, oy: -4, ox: 4, r: [180, 400], ...C, ...HIT}), G(2, 0, 13, 11, {dy: 3, pe: BAIXO, ox: 5, r: [180, 360], ...C, ...HIT, n: 5})],
+  // bastão e cajado
+  roda: [G(0, 90, 9, 7, {t: [10, 8], ox: 1}), G(0, 45, 10, 7, {t: [10, 8], ox: 1, r: [90, 45]}), G(0, 0, 10, 8, {t: [10, 8], ox: 2, r: [80, 0], ...HIT}), G(0, -45, 10, 8, {t: [10, 8], ox: 2, r: [30, -45]}), G(0, 90, 10, 7, {t: [10, 8], ox: 3, r: [180, 90]}), G(0, 0, 11, 8, {t: [10, 8], ox: 3, r: [90, 0], ...HIT})],
+  cutuca: [G(-2, 0, 0, 9, {ox: 0}), G(2, 0, 12, 9, {ox: 4, risco: 5, ...HIT, n: 2})],
+  rasteira: [G(-2, 180, 1, 12, {dy: 3, pe: BAIXO, ox: 1}), G(2, 0, 12, 13, {dy: 3, pe: BAIXO, ox: 3, r: [180, 360], ...C, ...HIT, n: 2}), G(3, 45, 8, 10, {dy: 1, ox: 3})],
+  vara: [G(1, -45, 10, 9, {ox: 0, n: 2}), G(1, -45, 9, 4, {pe: [[8, -1], [10, -2]], oy: -5, ox: 2, n: 2}), G(-1, 90, 6, 1, {pe: AR, oy: -7, ox: 5}), G(2, -45, 13, 11, {dy: 2, pe: BAIXO, ox: 5, r: [110, -45], ...HIT, po: 1, treme: 1, n: 5})],
+  brasa: [G(-1, 90, 9, 6, {ox: 0, n: 3}), G(2, 45, 14, 6, {ox: 2, r: [90, 45]}), G(2, 0, 16, 7, {ox: 3, risco: 5, ...HIT, n: 4})],
+  // mangual e chicote
+  zune: [G(-1, 90, 5, 2, {b: 180}), G(-1, 90, 5, 2, {b: 90, ox: 1}), G(-1, 90, 5, 2, {b: 0, ox: 1}), G(-1, 90, 6, 2, {b: 180, ox: 2}), G(2, 0, 14, 7, {b: -10, ox: 3, r: [140, 0], ...HIT, n: 2})],
+  bola: [G(-2, 180, 0, 11, {b: 200, dy: 1, ox: 1}), G(2, 0, 13, 11, {b: -5, dy: 1, ox: 3, r: [180, 360], ...C, ...HIT, n: 2}), G(3, 45, 9, 8, {b: 60, ox: 3})],
+  cometa: [G(-2, 135, 0, 5, {b: 180, dy: 1, n: 2}), G(-1, 90, 5, 1, {b: 180, pe: AR, oy: -4, ox: 2}), G(-1, 90, 6, 0, {b: 45, pe: AR, oy: -6, ox: 3, n: 2}), G(2, 0, 14, 7, {b: 20, oy: -2, ox: 4, r: [130, 10]}), G(2, -45, 12, 9, {b: -60, dy: 2, pe: BAIXO, ox: 4, r: [60, -50], ...HIT, po: 1, racha: 1, treme: 1, n: 5})],
+  estalo: [G(-1, 90, 5, 2, {ox: 1}), G(2, 0, 15, 8, {ox: 2, ...HIT}), G(1, 90, 9, 3, {ox: 2}), G(2, 0, 15, 8, {ox: 2, ...HIT, n: 2})],
+  lacada: [G(-1, 90, 6, 1, {b: 'alto', ox: 0}), G(-1, 90, 6, 1, {b: 'roda', ox: 0, n: 2}), G(-1, 90, 6, 1, {b: 'alto', ox: 1}), G(-1, 90, 6, 1, {b: 'roda', ox: 1}), G(2, 0, 15, 8, {b: 'reto', ox: 2, ...HIT, n: 2}), G(-2, 0, 6, 9, {b: 'reto', dy: 1, ox: 0, puxao: 1, n: 4})],
+  serpente: [G(-2, -45, 3, 12, {b: 'cai', dy: 1, n: 2}), G(2, 45, 14, 6, {b: 'sobe', ox: 2, ...HIT, n: 2})],
+  // manopla e escudo grande
+  bigorna: [G(-1, 0, 5, 1, {t: [11, 9], ox: 2, n: 2}), G(2, 0, 14, 10, {t: [4, 9], dy: 2, pe: BAIXO, ox: 4, r: [100, 0], ...HIT, po: 1, n: 2})],
+  chao: [G(-1, 45, 4, 2, {t: [11, 1], n: 3, ox: 0}), G(-1, 45, 5, -1, {t: [10, -1], pe: AR, oy: -6, ox: 3, n: 2}), G(1, 0, 14, 13, {t: [15, 11], dy: 3, pe: BAIXO, ox: 5, r: [100, -20], ...HIT, po: 1, racha: 2, treme: 1, n: 3}), G(1, 0, 14, 13, {t: [15, 11], dy: 3, pe: BAIXO, ox: 5, po: 2, racha: 2, n: 4})],
+  planta: [G(-1, 0, 3, 8, {t: [13, 5], ox: 1, n: 2}), G(-2, 0, 1, 10, {t: [14, 11], dy: 2, pe: BAIXO, ox: 3, ...HIT, po: 1, treme: 1, n: 3})],
+  avanca: [G(1, 0, 6, 10, {t: [10, 9], dy: 1, ox: -2, n: 3}), G(-1, 0, 3, 10, {t: [12, 9], pe: PASSO, dy: 1, ox: 2, po: 3}), G(-2, 0, 0, 9, {t: [14, 9], pe: AVANCO, dy: 1, L: 2, ox: 7, risco: -6, ...HIT, treme: 1, n: 5})],
+});
 // de longe: puxar, soltar, e o tiro final mais demorado. T(como fica o corpo) monta um tiro
 const T = (o, n = 2) => [q(o.v, 0, {...o, m: [o.m[0] + 3, o.m[1]], puxa: 1}), q(o.v, 0, {...o, puxa: 1, n}), q(o.v, 0, {...o, voa: 4}), q(o.v, 0, {...o, voa: 12, acerta: 1})];
 const deLado = {v: -2, t: [16, 8], m: [2, 8], pe: AVANCO}, abaixado = {v: -2, t: [16, 9], m: [2, 9], pe: [[-2, 0], [10, 0]], dy: 2}, pulando = {v: -2, t: [16, 8], m: [2, 8], pe: [[2, 2], [9, 1]], oy: -5};
 const ombro = {v: 1, m: [8, 8], t: [13, 9], pe: AVANCO}, joelho = {v: 1, m: [8, 9], t: [13, 10], pe: [[-2, 0], [9, 0]], dy: 2}, pulo = {v: 1, m: [8, 8], t: [13, 9], pe: [[2, 2], [9, 1]], oy: -5};
 const vira = [q(3, 0, {m: [5, 9], t: [9, 9], pe: PASSO})], joga = (o, a = {}) => [q(-2, 135, {m: [-1, 5], pe: TRAS, ox: 1, ...a}), q(-1, 90, {m: [4, 2], pe: PASSO, ox: 2, ...a}), q(2, null, {m: [15, 9], pe: AVANCO, dy: 1, ox: 3, voa: 1, ...a, ...o}), q(2, null, {m: [13, 11], pe: AVANCO, dy: 1, ox: 3, voa: 8, acerta: 1, ...a, ...o})];
+// quatro jeitos de arremessar: lança (corrida e braço esticado), pulso (de lado), peso (de cima, com o corpo) e o que roda sobre a cabeça
+const solta = (v, x, y, o = {}) => [G(v, null, x, y, {ox: 3, voa: 1, ...o}), G(v, null, x - 1, y + 2, {ox: 3, voa: 8, ...HIT, ...o})];
+Object.assign(LANCE, {
+  dardo: [G(-2, 0, -1, 4, {t: [15, 6], ox: -2, n: 2}), G(-2, 0, 0, 3, {t: [15, 7], pe: DIREITO, ox: 0}), ...solta(2, 15, 5, {t: [3, 11], ox: 4})],
+  dardoBaixo: [G(-2, 0, -1, 9, {t: [14, 8], dy: 1, ox: 0, n: 2}), ...solta(2, 15, 10, {dy: 1, ox: 4})],
+  dardoPulo: [G(-2, 0, -1, 9, {dy: 2, pe: BAIXO, n: 3}), G(-2, 0, -1, 2, {t: [15, 5], pe: AR, oy: -6, ox: 2, n: 2}), ...solta(2, 14, 7, {pe: AR, oy: -5, ox: 4})],
+  pulso: [G(3, 45, 9, 8, {ox: 1, n: 2}), ...solta(-1, 15, 8, {pe: DIREITO, r: [150, 0], ...C})],
+  pulsoVolta: [G(-2, 0, -1, 10, {dy: 1, ox: 1}), ...solta(2, 15, 9, {dy: 1, r: [180, 360], ...C})],
+  pulsoPulo: [G(-2, 45, 1, 9, {dy: 2, pe: BAIXO, n: 2}), G(3, 45, 8, 6, {pe: AR, oy: -5, ox: 2}), G(-2, 45, 1, 6, {pe: AR, oy: -6, ox: 3}), ...solta(2, 15, 7, {pe: AR, oy: -5, ox: 4, r: [180, 360], ...C})],
+  peso: [G(-2, 135, -1, 6, {dy: 1, ox: -1, n: 2}), G(-1, 90, 5, 0, {pe: PASSO, ox: 1, n: 2}), ...solta(2, 15, 7, {dy: 1, r: [110, 0]})],
+  pesoPulo: [G(-2, 135, -1, 7, {dy: 2, pe: BAIXO, n: 3}), G(-1, 90, 6, -1, {pe: AR, oy: -6, ox: 3, n: 2}), ...solta(2, 14, 8, {pe: AR, oy: -3, ox: 4, r: [120, -10]})],
+  rodaCabeca: [G(-1, 90, 6, 0, {ox: 0, r: [180, 360], ...C, alto: 1}), G(-1, 45, 7, 0, {ox: 0, r: [0, 180], ...C, alto: 1}), G(-1, 90, 6, 0, {ox: 1, r: [180, 360], ...C, alto: 1}), ...solta(2, 15, 6)],
+});
 /** os cinco golpes do combo de cada estilo, na ordem. Combo de 3 = os dois primeiros e o último; de 4 = os três primeiros e o último */
-const {cima, subida, lado, giro: gira, fura, fura2, salto, mergulho, lanca1, lanca2, lanca3, ponta, jab, direto, cruzado, gancho: sobe, murrao, juntas, empurra, levanta, revira, soco: comPunho, esmaga} = LANCE;
+const {cima, subida, lado, giro: gira, fura, fura2, salto, mergulho, lanca1, lanca2, lanca3, ponta, jab, direto, cruzado, gancho: sobe, murrao, juntas, empurra, levanta, revira, soco: comPunho, esmaga} = LANCE, M = LANCE;
+const simples = (nome, l, o) => [nome, [...l, q(0, 45, {m: [9, 10], pe: FIRME, ox: 1, ...o})]];
+Object.assign(ESTILO, {
+  martelo: simples('Do alto na cabeça e no chão', M.martelada), marreta: simples('Arrasta no chão, sobe e esmaga', M.arrasta), machado: simples('Racha de cima e desentala', M.lenha), machadinha: simples('Dois talhos rápidos', M.talho),
+  picareta: simples('Bicada e alavanca', [...M.bica, ...M.alavanca.slice(1)]), porrada: simples('Pancada na cabeça', M.cabecada), taco: simples('Tacada de lado, girando', M.taco), largo: simples('Corte alto em hélice', M.helice),
+  duplo: simples('Molinete de pulso', M.moinho), lanca: simples('Estocada longa', [G(-2, 0, 0, 9, {ox: -2, n: 3}), ...lanca1.slice(1), G(1, 0, 8, 9, {ox: 2})]), glaive: simples('Meia-lua de cima', M.meiaLua), ceifa: simples('Ceifada rente ao chão', M.sega),
+  gancho: simples('Crava a ponta e puxa', M.bicoFoice), giro: simples('Roda o bastão na frente do corpo', M.roda), caca: simples('Facada de cima, ponta para baixo', M.gelo), muralha: simples('Planta o escudo no chão', M.planta),
+  jogaLanca: simples('Corre e arremessa', M.dardo, {a: null}), jogaPulso: simples('Arremesso de lado, com o pulso', M.pulso, {a: null}), jogaPeso: simples('Arremesso pesado, de cima', M.peso, {a: null}), jogaRoda: simples('Roda sobre a cabeça e solta', M.rodaCabeca, {a: null}),
+});
 const COMBO = {
-  corte: [cima, subida, gira, fura, salto], largo: [lado, subida, cima, gira, salto], pesado: [cima, gira, subida, lado, salto], duplo: [cima, subida, cima, gira, salto], saque: [lado, subida, gira, cima, mergulho],
-  estocada: [fura, fura2, subida, fura2, mergulho], punhalada: [fura, subida, fura2, gira, mergulho], debaixo: [subida, fura, cima, fura2, salto], traicao: [fura, gira, subida, fura2, salto],
-  duas: [direto, cruzado, sobe, jab, juntas], lanca: [lanca1, lanca2, gira, lanca1, lanca3], glaive: [lado, lanca1, gira, lanca2, salto],
-  machado: [cima, lado, subida, gira, salto], machadao: [lado, gira, cima, subida, salto], porrada: [lado, subida, cima, gira, salto], martelo: [lado, subida, gira, cima, salto],
-  gancho: [cima, subida, lado, fura2, salto], ceifa: [lado, subida, gira, gira, salto], giro: [cima, ponta, gira, ponta, salto], cajado: [cima, ponta, lado, gira, salto],
-  mangual: [cima, lado, subida, gira, salto], chicote: [cima, subida, lado, gira, salto],
-  socos: [jab, direto, cruzado, sobe, murrao], sequencia: [jab, direto, jab, cruzado, sobe], murro: [direto, cruzado, direto, sobe, murrao], escudada: [empurra, comPunho, levanta, revira, esmaga],
+  corte: [cima, subida, fura, gira, salto], largo: [M.ira, M.helice, M.arado, subida, M.topo], pesado: [lado, M.ombrada, gira, M.ira, M.tornado], duplo: [M.moinho, subida, M.danca, cima, M.tornado], saque: [M.kesa, M.kiriage, lado, M.arado, M.embainha],
+  estocada: [fura, fura2, M.finta, subida, mergulho], punhalada: [M.picada, M.gelo, fura2, subida, mergulho], debaixo: [subida, M.gelo, M.finta, M.picada, salto], traicao: [M.finta, gira, M.picada, M.gelo, M.costas], caca: [M.gelo, M.talho, M.finta, subida, M.costas],
+  duas: [direto, cruzado, sobe, jab, juntas], lanca: [lanca1, M.pes, M.coice, lanca2, M.crava], glaive: [M.meiaLua, M.coice, lado, lanca1, M.tornado],
+  machadinha: [M.talho, M.machadinhaR, cima, subida, salto], machado: [M.lenha, M.tronco, M.oito, M.ombrada, M.execucao], machadao: [M.tronco, gira, M.oito, M.lenha, M.execucao], picareta: [M.bica, M.alavanca, M.bica, lado, M.execucao],
+  porrada: [M.cabecada, M.reves, M.barriga, M.cabecada, salto], taco: [M.taco, M.barriga, M.cabecada, M.reves, M.taco], martelo: [M.martelada, M.golfe, M.malha, M.piao, M.terremoto], marreta: [M.arrasta, M.golfe, M.martelada, M.piao, M.terremoto],
+  gancho: [cima, M.bicoFoice, M.machadinhaR, subida, salto], ceifa: [M.sega, M.bicoFoice, M.sega, gira, M.colheita], giro: [M.roda, M.cutuca, M.rasteira, ponta, M.vara], cajado: [ponta, M.cutuca, M.roda, M.rasteira, M.brasa],
+  mangual: [M.zune, M.bola, subida, M.zune, M.cometa], chicote: [M.estalo, M.serpente, cima, M.estalo, M.lacada],
+  socos: [jab, direto, cruzado, sobe, murrao], sequencia: [jab, direto, jab, cruzado, sobe], murro: [direto, M.bigorna, cruzado, sobe, M.chao], escudada: [empurra, comPunho, levanta, revira, esmaga], muralha: [empurra, M.planta, levanta, M.planta, M.avanca],
   arco: [T(deLado, 1), T(abaixado, 1), [...vira, ...T(deLado, 1)], T(pulando, 1), T(abaixado, 5)], besta: [T(ombro, 1), T(joelho, 1), [...vira, ...T(ombro, 1)], T(pulo, 1), T(joelho, 5)],
   estilingue: [T({...deLado, t: [14, 11], m: [5, 6]}, 1), T({...abaixado, t: [14, 12], m: [5, 7]}, 1), [...vira, ...T({...deLado, t: [14, 11], m: [5, 6]}, 1)], T({...pulando, t: [14, 11], m: [5, 6]}, 1), T({...abaixado, t: [14, 12], m: [4, 7]}, 5)],
   arremesso: [joga(), joga(), [q(3, 45, {m: [9, 8], pe: PASSO, ox: 2}), ...joga()], joga(), joga({}, {pe: [[2, 2], [8, 1]], oy: -5, dy: 0})],
+  jogaLanca: [M.dardo, M.dardo, M.dardoBaixo, M.dardo, M.dardoPulo], jogaPulso: [M.pulso, M.pulsoVolta, M.pulso, M.pulsoVolta, M.pulsoPulo], jogaPeso: [M.peso, M.pulsoVolta, M.peso, M.pulso, M.pesoPulo],
+  jogaRoda: [M.rodaCabeca, M.pulso, M.rodaCabeca, M.pulsoVolta, M.pesoPulo],
 };
 /** quadros do combo de n golpes; n = 0 é o golpe simples */
 const quadrosCombo = (p, n) => { if (!n) return quadrosGolpe(p); const l = COMBO[p.estilo], v = [...l.slice(0, n - 1), l[4]];
-  return [...v.flatMap((g, j) => g.map(k => ({...k, golpe: j + 1}))), p.estilo == 'arremesso' ? {...FIM, a: null} : FIM].flatMap((k, i) => Array(k.n).fill({...k, passo: i})); };
+  return [...v.flatMap((g, j) => g.map(k => ({...k, golpe: j + 1}))), /^(joga|arrem)/.test(p.estilo) ? {...FIM, a: null} : FIM].flatMap((k, i) => Array(k.n).fill({...k, passo: i})); };
 /** todos os quadros do golpe, já repetidos no tempo de 1/24 s */
 const quadrosGolpe = p => ESTILO[p.estilo][1].flatMap((k, i) => Array(k.n).fill({...k, passo: i}));
