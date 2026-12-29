@@ -52,7 +52,7 @@ textarea{width:100%;min-height:84px;background:var(--som);color:var(--ink);borde
 <section class="faixa pain" id="comando"><div class="cent">
  <div class="lin" id="abas" style="margin-bottom:12px"></div>
  <div class="lin" id="anims"></div>
- <div id="arsenal" hidden><div class="lin" id="vista"></div><p id="gnome" aria-live="polite"></p><div id="armario"></div></div>
+ <div id="arsenal" hidden><div class="lin" id="combo" style="margin-bottom:12px"></div><div class="lin" id="vista"></div><p id="gnome" aria-live="polite"></p><div id="armario"></div></div>
  <div class="lin" style="margin-top:12px"><button id="toca">Pausar</button><button id="ant" aria-label="Quadro anterior">◀ Quadro</button><button id="prox" aria-label="Próximo quadro">Quadro ▶</button>
  <button id="vira" aria-pressed="false">Virar</button><span id="info" class="obs"></span></div>
 </div></section>
@@ -89,7 +89,7 @@ textarea{width:100%;min-height:84px;background:var(--som);color:var(--ink);borde
 const $ = i => document.getElementById(i), NIVEIS = ['Sem armadura', 'Tecido', 'Couro', 'Malha', 'Escamas', 'Placas', 'Do herói', 'Dourada'];
 const PECAS = {cabeca: 'Cabeça', tronco: 'Tronco', braco: 'Braço da frente', mao: 'Mão da frente', maoT: 'Mão de trás', pernaP: 'Perna da frente', pernaL: 'Perna de trás', capa: 'Capa', aljava: 'Aljava', arma: 'Arma', papel: 'Pergaminho'};
 const AFASTA = {cabeca: [0, -5], tronco: [0, 0], braco: [5, -1], mao: [6, -1], arma: [9, -1], maoT: [-5, -1], pernaP: [-2, 4], pernaL: [3, 4], capa: [-6, 3], aljava: [-6, -3], papel: [0, 9]};
-let e = {anim: 'correr', modo: 'esqueleto', aba: 'armas', golpe: 'greatsword', vista: 'herois', nivel: 1, roupa: '', cena: 'Esgoto', vel: 100, zoom: innerWidth < 600 ? 3 : 4, fora: ['druid_fogo', 'druid_gelo', 'druid_ar', 'druid_grama'], sel: 'warrior', peca: 'cabeca', so: false, aj: {}, separa: false, juntas: false, armas: false, vira: false, toca: !matchMedia('(prefers-reduced-motion:reduce)').matches};
+let e = {anim: 'correr', modo: 'esqueleto', aba: 'armas', golpe: 'greatsword', vista: 'herois', combo: 0, nivel: 1, roupa: '', cena: 'Esgoto', vel: 100, zoom: innerWidth < 600 ? 3 : 4, fora: ['druid_fogo', 'druid_gelo', 'druid_ar', 'druid_grama'], sel: 'warrior', peca: 'cabeca', so: false, aj: {}, separa: false, juntas: false, armas: false, vira: false, toca: !matchMedia('(prefers-reduced-motion:reduce)').matches};
 try { e = {...e, ...JSON.parse(localStorage.visualizador || '{}')}; } catch (x) {}
 const salva = () => { try { localStorage.visualizador = JSON.stringify(e); } catch (x) {} };
 let t = 0, marca = [], lista = [...ROUPAS], por = Object.fromEntries(lista.map(r => [r.id, r]));
@@ -122,17 +122,18 @@ function quadro(r, a, i, o = {}) {
 }
 const pinta = (x, l, z) => { for (const [a, b, c] of l) { x.fillStyle = '#' + c; x.fillRect(a * z, b * z, z, z); } };
 const cels = new Map, itens = {}; let rato;
+const usaCombo = () => { for (const i of Object.values(itens)) i.Q = i.C(e.combo); };
 const comArma = () => e.aba == 'armas', arm = () => itens[e.golpe] || itens.sword;
 /** quadro do golpe de um herói: pontos do corpo e da arma, já no lugar */
 function ataque(r, p, tp) {
   const Q = p.Q, n = Q.length + 10, i = Math.min(Q.length, Math.floor(tp * 24) % n), k = Q[i];
   const o = {cabeca: r, roupa: veste(r), nivel: e.nivel, arma: false, ajuste: ajuste({id: 'arma'}, 0)};
   if (!k) return {k: null, corpo: lugar(grade(montar(POSES[0], o)), {}), atras: [], frente: [], i};
-  const pecas = montar(k.f == 22 || k.f == 17 || k.f == 18 ? {...POSES[k.f], corpo: 0, st: 'solto'} : POSES[k.f], {...o, semBracos: true});
-  return {k, i, corpo: lugar(grade(pecas), k), ...Object.fromEntries(Object.entries(golpe(p, k, pecas.cor, k.passo)).map(([n, l]) => [n, l.map(([x, y, c]) => [x + (k.ox || 0), y + (k.oy || 0), c])]))};
+  const c = corpoGolpe(k, o), mv = l => l.map(([x, y, c]) => [x + (k.ox || 0), y + (k.oy || 0), c]), g = golpe(p, k, c, k.passo);
+  return {k, i, atras: mv(g.atras), corpo: mv(c.corpo), frente: mv(g.frente)};
 }
 function palco() {
-  const A = comArma(), CW = A ? 56 : 32, CH = A ? 50 : 34, z = A ? Math.max(2, e.zoom - 1) : e.zoom;
+  const A = comArma(), CW = A ? 60 : 32, CH = A ? 53 : 34, z = A ? Math.max(2, e.zoom - 1) : e.zoom;
   const v = A && e.vista == 'armas' ? ARMAS.map(a => ({chave: a.id, nome: a.nome, r: por[e.sel], p: itens[a.id], on: a.id == e.golpe, f: () => { e.golpe = a.id; e.vista = 'herois'; t = 0; tudo(); }}))
     : lista.filter(r => !e.fora.includes(r.id) && !(A && r.soFolha)).map(r => ({chave: r.id, nome: r.nome, r, on: r.id == e.sel, f: () => { e.sel = r.id; marca = []; tudo(); }}));
   $('palco').style.gridTemplateColumns = `repeat(auto-fill,${CW * z}px)`; $('palco').replaceChildren(); cels.clear();
@@ -146,17 +147,17 @@ function palco() {
 const fundo = (x, w, h, chao) => { const im = cenas[e.cena]; for (let a = 0; a < w; a += 16) { for (let y = chao - 16; y > -16; y -= 16) x.drawImage(im, 16, 0, 16, 16, a, y, 16, 16); for (let y = chao; y < h; y += 16) x.drawImage(im, 0, 0, 16, 16, a, y, 16, 16); } };
 function desenhaArmas() {
   for (const {r, p, c} of cels.values()) {
-    const x = c.getContext('2d'); x.imageSmoothingEnabled = false; fundo(x, 56, 50, 24);
+    const x = c.getContext('2d'); x.imageSmoothingEnabled = false; fundo(x, 60, 53, 26);
     const q = ataque(r, p || arm(), t), bate = q.k && q.k.acerta;
-    x.save(); if (e.vira) { x.translate(56, 0); x.scale(-1, 1); }
-    x.translate(12, 20);
+    x.save(); if (e.vira) { x.translate(60, 0); x.scale(-1, 1); }
+    x.translate(15, 22);
     x.save(); x.translate(18 + (bate ? 2 : 0) + 16, 0); x.scale(-1, 1); if (bate) x.filter = 'brightness(2.6)'; x.drawImage(rato, 0, 0); x.restore();   // alvo
     if (q.k && q.k.oy < 0) { x.fillStyle = 'rgba(0,0,0,.35)'; x.fillRect(3 + (q.k.ox || 0), 14, 10, 1); }
     for (const l of [q.atras, q.corpo, q.frente]) pinta(x, l, 1); x.restore();
   }
   const p = arm(), L = $('lupa').getContext('2d'), q = ataque(por[e.sel].soFolha ? ROUPAS[0] : por[e.sel], p, t), Z = 9;
   L.clearRect(0, 0, 416, 368); L.save(); L.translate(12 * Z, 16 * Z); for (const l of [q.atras, q.corpo, q.frente]) pinta(L, l, Z); L.restore();
-  $('info').textContent = q.k ? `Quadro ${q.i + 1} de ${p.Q.length}` : 'Descansando';
+  $('info').textContent = q.k ? (q.k.golpe ? `Golpe ${q.k.golpe} de ${e.combo}, quadro ` : 'Quadro ') + `${q.i + 1} de ${p.Q.length}` : 'Descansando';
 }
 function desenha() {
   if (comArma()) return desenhaArmas();
@@ -197,8 +198,9 @@ function tudo() {
   $('modos').replaceChildren(...(A0 => A0 ? [] : [['esqueleto', 'Esqueleto'], ['jogo', 'Desenho do jogo'], ['diferenca', 'Diferença']])(comArma()).map(([k, n]) => bot(n, e.modo == k, () => { e.modo = k; tudo(); })));
   const A = comArma(); $('abas').replaceChildren(bot('Ataques por arma', A, () => { e.aba = 'armas'; e.modo = 'esqueleto'; t = 0; tudo(); }), bot('Movimentos do corpo', !A, () => { e.aba = 'corpo'; t = 0; tudo(); }));
   $('anims').hidden = A; $('anims').style.display = A ? 'none' : ''; $('arsenal').hidden = !A;
+  $('combo').replaceChildren(...[[0, 'Golpe simples'], [3, 'Combo de 3'], [4, 'Combo de 4'], [5, 'Combo de 5']].map(([n, l]) => bot(l, e.combo == n, () => { e.combo = n; usaCombo(); t = 0; tudo(); })));
   $('vista').replaceChildren(bot('Todos os heróis, esta arma', e.vista == 'herois', () => { e.vista = 'herois'; tudo(); }), bot('Este herói, todas as armas', e.vista == 'armas', () => { e.vista = 'armas'; tudo(); }));
-  $('gnome').textContent = arm().nome + ': ' + ESTILO[arm().estilo][0].toLowerCase() + (arm().d ? ', com as duas mãos' : '');
+  $('gnome').textContent = arm().nome + ': ' + (e.combo ? 'combo de ' + e.combo + ' golpes' : ESTILO[arm().estilo][0].toLowerCase()) + (arm().d ? ', com as duas mãos' : '');
   $('armario').replaceChildren(...ARMAS.map(a => { const b = bot('', a.id == e.golpe, () => { e.golpe = a.id; t = 0; tudo(); }), im = new Image; im.src = ITENS[a.id]; im.alt = ''; im.width = 36; b.title = a.nome; b.setAttribute('aria-label', a.nome); b.append(im); return b; }));
   const ab = a => { const b = bot(a.nome, a.id == e.anim, () => { e.anim = a.id; t = 0; marca = []; tudo(); }); b.disabled = e.modo != 'esqueleto' && !a.jogo; return b; };
   $('anims').replaceChildren(rot('Movimentos que o jogo já tem'), ...ANIM.filter(a => a.jogo).map(ab), rot('Movimentos de teste, só aqui (modo Esqueleto)'), ...ANIM.filter(a => !a.jogo).map(ab));
@@ -278,7 +280,7 @@ $('busca').onclick = confere; $('busca2').onclick = trocas;
   rato = await carrega(RATO);
   for (const a of ARMAS) { const im = await carrega(ITENS[a.id]), c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d'); x.drawImage(im, 0, 0);
     const d = x.getImageData(0, 0, im.width, im.height).data, g = []; for (let i = 0; i < d.length; i += 4) g.push(d[i + 3] ? [...d.slice(i, i + 4)].map(v => v.toString(16).padStart(2, '0')).join('') : null);
-    itens[a.id] = prepara(a, {w: im.width, h: im.height, g}); itens[a.id].Q = quadrosGolpe(a); }
+    itens[a.id] = prepara(a, {w: im.width, h: im.height, g}); itens[a.id].C = n => quadrosCombo(a, n); } usaCombo();
   if (!anim().jogo && e.modo != 'esqueleto') e.modo = 'esqueleto';
   tudo(); confere();
   let ult = 0, qa = -1;

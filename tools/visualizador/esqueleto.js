@@ -112,7 +112,7 @@ function montar(pose, o) {
     return Array.isArray(c) ? c[o.nivel] : c;
   };
   const peca = (nome, junta) => pecas.push(at = {nome, junta, pts: [], fora: 0});
-  const hex = (x, y, c) => { if (x >= 0 && x < W && y >= 0 && y < H) at.pts.push([x, y, c]); else at.fora++; };
+  const hex = (x, y, c) => { if (o.livre || x >= 0 && x < W && y >= 0 && y < H) at.pts.push([x, y, c]); else at.fora++; };
   const px = (x, y, c) => { if (c != '.') hex(x, y, cor(c)); };
   const m = c => R.manga && R.manga[c] || c;                                          // cor de manga, bota e sombra
   const art = (l, ox, oy) => l.forEach((s, j) => [...s].forEach((c, i) => px(ox + i, oy + j, c)));
