@@ -92,8 +92,8 @@ public class BenchShow {
 		lent.level(0);
 		com.watabou.utils.Bundle saved = new com.watabou.utils.Bundle();
 		saved.put("w", lent);
-		check("grade lent by the staff gives nothing", lent.rarity == 3 && SalvageBench.value(lent) == SalvageBench.WAND
-				&& SalvageBench.value((Item) saved.get("w")) == SalvageBench.WAND);
+		check("grade lent by the staff gives nothing", lent.rarity == 3 && SalvageBench.value(lent) == 3
+				&& SalvageBench.value((Item) saved.get("w")) == 3);
 		dismantle("armor +2", armor(0, true).upgrade(2), Fragments.ARMOR, 1 + new MailArmor().tier / 2 + 10);
 		Longsword sword = add(new Longsword());
 		sword.identify();
