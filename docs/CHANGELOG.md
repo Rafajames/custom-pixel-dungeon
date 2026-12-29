@@ -1,10 +1,12 @@
 # Changelog
 
-## Próxima versão (espera o ok do James)
+## Versão 1.12: sala de simulação e mais fragmentos
 
 - **Sala de simulação**, no Modo James da tela inicial: uma sala grande para testar qualquer herói, nível, talento, item,
   inimigo e chefe, com a força do andar que você escolher. Tem contador de dano, repetir a luta e opções próprias.
 - O nome do lugar, no canto da tela, não perde mais as letras com acento.
+- **Itens raros, épicos e lendários rendem mais fragmentos ao desmontar:** +5, +10 e +20, também os achados. A armadura lendária
+  agora pode ser desmontada.
 
 ## Versão 1.11: fases próprias do Guerreiro, Besteiro e Espectral
 

@@ -2,7 +2,7 @@
 
 Pedido do James (29/12): uma sala grande e única para testar personagens, inimigos e poderes novos, sem montar outra a cada vez.
 
-## Pronto (no branch, espera o ok do James para o `main`)
+## Pronto (publicado na 1.12)
 - Entrada: tela inicial, Ajustes, Modo James, "Sala de simulação". Fica guardada à parte (posição 100): não aparece nas partidas nem no ranking.
 - Botão "Sala" na tela: herói (classe, subclasse, nível, força, melhorias, talentos), itens, inimigos (quantidade, lutando ou
   parados), chefes na arena deles, andar que dá a força e o cenário, repetir, limpar, encher tudo, zerar o contador.

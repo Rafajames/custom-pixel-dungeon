@@ -59,11 +59,6 @@ public class Forja {
 		return sum;
 	}
 
-	/** o que a bancada devolve pelo grau: metade do que foi gasto */
-	static int refund(boolean magic, int rarity) {
-		return spent(magic, 0, rarity) / 2;
-	}
-
 	/** fragmentos que o herói tem do tipo que este item aceita */
 	public static int fragments(Hero hero, Item item) {
 		int kind = Fragments.kindOf(item);

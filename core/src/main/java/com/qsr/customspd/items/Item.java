@@ -97,8 +97,10 @@ public class Item implements Bundlable {
 	public boolean studied = false;
 	/** opção oculta do avaliador: -1 ainda não sorteada, 0 não, 1 sim, 2 já pesquisada */
 	public int hint = -1;
-	/** nível e grau que vieram de presente numa missão: não rendem fragmentos na Bancada (ver james.Prize) */
+	/** nível e grau que o jogador não pagou (achado ou missão): a Bancada não devolve custo por eles (ver james.Prize) */
 	public int giftLevel = 0, giftRarity = 0;
+	/** a varinha pegou o grau do cajado: fora dele, esse grau não rende fragmentos */
+	public boolean lentGrade = false;
 
 	// These items are preserved even if the hero's inventory is lost via unblessed ankh
 	public boolean keptThoughLostInvent = false;
@@ -572,6 +574,7 @@ public class Item implements Bundlable {
 		bundle.put( "james_studied", studied );
 		bundle.put( "james_gift_level", giftLevel );
 		bundle.put( "james_gift_rarity", giftRarity );
+		bundle.put( "james_lent_grade", lentGrade );
 		bundle.put( LEVEL_KNOWN, levelKnown );
 		bundle.put( CURSED, cursed );
 		bundle.put( CURSED_KNOWN, cursedKnown );
@@ -590,6 +593,7 @@ public class Item implements Bundlable {
 		studied		= bundle.getBoolean( "james_studied" );
 		giftLevel	= bundle.getInt( "james_gift_level" );
 		giftRarity	= bundle.getInt( "james_gift_rarity" );
+		lentGrade	= bundle.getBoolean( "james_lent_grade" );
 		levelKnown	= bundle.getBoolean( LEVEL_KNOWN );
 		cursedKnown	= bundle.getBoolean( CURSED_KNOWN );
 		

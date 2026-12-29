@@ -88,9 +88,14 @@ public class FragmentTable extends Component {
 		y0 = 3;
 		int have = Dungeon.hero == null ? 0 : Fragments.count(Dungeon.hero, last);
 		title(c, Messages.titleCase(Fragments.nameOf(last)) + ": " + have);
-		text(c, Fragments.useOf(last) + " " + Tr.t("%d of them give +1 to an item, anywhere.", Fragments.PER_UPGRADE) + " " + Tr.t("When dismantling, each +1 of the item adds %d.", SalvageBench.PER_LEVEL) + (last == Fragments.RING ? ""
-				: " " + Tr.t("Forged items add more: Rare +%d, Epic +%d, Legendary +%d.",
-						Forja.refund(last == Fragments.WAND, 1), Forja.refund(last == Fragments.WAND, 2), Forja.refund(last == Fragments.WAND, 3))));
+		text(c, Fragments.useOf(last) + " " + Tr.t("%d of them give +1 to an item, anywhere.", Fragments.PER_UPGRADE) + " " + Tr.t("When dismantling, each +1 of the item adds %d.", SalvageBench.PER_LEVEL));
+		if (last != Fragments.RING) {
+			title(c, Tr.t("Extra by grade"));
+			for (int g = 1; g <= Rarity.MAX; g++) row(c, new ItemSprite(Fragments.imageOf(last), new ItemSprite.Glowing(Rarity.color(g))), Rarity.nameOf(g), "+" + SalvageBench.GRADE[g], Rarity.color(g));
+			line(c, y0);
+			y0 += 4;
+			text(c, Tr.t("Items you forged also return half of the fragments spent."));
+		}
 
 		ArrayList<Item> mine = new ArrayList<>();
 		if (Dungeon.hero != null) for (Item i : Dungeon.hero.belongings.backpack) {

@@ -2189,7 +2189,7 @@ public class AutoTest {
 					back.restoreFromBundle(saved);
 					boolean fine = Rarity.gradable(prize) && prize.rarity == grade && prize.isIdentified() && !prize.cursed
 							&& prize.trueLevel() >= new int[]{0, 3, 6, 10}[grade] && (inHand == null || prize.trueLevel() >= inHand.trueLevel())
-							&& com.qsr.customspd.james.SalvageBench.value(prize) <= 4 && com.qsr.customspd.james.SalvageBench.value(back) <= 4;
+							&& com.qsr.customspd.james.SalvageBench.value(prize) <= 4 + new int[]{0, 5, 10, 20}[grade] && com.qsr.customspd.james.SalvageBench.value(back) == com.qsr.customspd.james.SalvageBench.value(prize);
 					ok &= fine;
 					arms.append(cls).append(' ').append(prize.title()).append(fine ? "; " : " ERRADO; ");
 				}
@@ -2373,7 +2373,7 @@ public class AutoTest {
 			int first = QuestLine.firstFloor(com.qsr.customspd.actors.mobs.Rat.class, 2, 27), second = QuestLine.firstFloor(com.qsr.customspd.actors.mobs.Gnoll.class, 2, 27);
 			ok &= first == 2 && second == 13;
 			Item gift = com.qsr.customspd.james.Prize.armor(hero, 1);
-			ok &= gift.rarity == 1 && gift.trueLevel() >= 1 && com.qsr.customspd.james.SalvageBench.value(gift) <= 4;
+			ok &= gift.rarity == 1 && gift.trueLevel() >= 1 && com.qsr.customspd.james.SalvageBench.value(gift) <= 9;
 			log((ok ? "OK" : "FALHA") + " fila de missões (ratos do " + first + ", gnolls do " + second + ", " + gift.title() + ")");
 		} catch (Throwable e) {
 			log("FALHA fila de missões: " + e);
