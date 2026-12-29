@@ -66,6 +66,102 @@ public class HeroSprite extends CharSprite {
 
 	private Animation posed;
 
+	// ---- ataque próprio de cada arma (james/Strike): desenhado no lugar do corpo, enquanto por baixo ele fica parado
+
+	private com.qsr.customspd.james.Strike strike;
+	private Callback launch;
+
+	@Override
+	public synchronized void attack( int cell, Callback callback ) {
+		com.qsr.customspd.james.Strike s = com.qsr.customspd.james.Strike.melee( (Hero) ch, cell );
+		if (s == null) super.attack( cell, callback );
+		else begin( s, cell, callback, null );
+	}
+
+	/** arremesso ou tiro: `launch` solta o projétil na hora certa do gesto (sem desenho para a arma, solta já) */
+	public synchronized void shoot( int cell, com.qsr.customspd.items.Item item, Callback launch ) {
+		com.qsr.customspd.james.Strike s = com.qsr.customspd.james.Strike.shot( (Hero) ch, item, cell );
+		if (s == null) {
+			zap( cell );
+			launch.call();
+		} else begin( s, cell, null, launch );
+	}
+
+	private void begin( com.qsr.customspd.james.Strike s, int cell, Callback callback, Callback launch ) {
+		endStrike( false );
+		turnTo( ch.pos, cell );
+		play( idle, true );
+		animCallback = callback;
+		this.launch = launch;
+		strike = s;
+	}
+
+	/** larga o golpe; se ele ainda não tinha acertado, o ataque conta mesmo assim, para o turno não ficar preso */
+	private void endStrike( boolean dead ) {
+		com.qsr.customspd.james.Strike s = strike;
+		if (s == null) return;
+		strike = null;
+		boolean landed = s.landed();
+		s.over = true;
+		if (!landed && !dead) land( s );
+		old = s;
+	}
+
+	/** golpe que acabou: a textura só pode ser apagada na linha da tela */
+	private com.qsr.customspd.james.Strike old;
+
+	private void land( com.qsr.customspd.james.Strike s ) {
+		if (s.ranged) {
+			Callback go = launch;
+			launch = null;
+			if (go != null) go.call();
+		} else if (animCallback != null) {
+			Callback go = animCallback;
+			animCallback = null;
+			go.call();
+		} else ch.onAttackComplete();
+	}
+
+	@Override
+	public synchronized void play( Animation anim, boolean force ) {
+		//ficar parado não corta o fim do golpe; andar, morrer, ler e o resto cortam
+		if (strike != null && anim != idle && anim != fly) endStrike( anim == die );
+		super.play( anim, force );
+	}
+
+	private synchronized void updateStrike() {
+		if (old != null) {
+			old.destroy();
+			old = null;
+		}
+		com.qsr.customspd.james.Strike s = strike;
+		if (s == null) return;
+		if (s.advance( paused ? 9 : Game.elapsed )) land( s );
+		if (s.over && strike == s) {
+			strike = null;
+			s.destroy();
+		}
+	}
+
+	public boolean striking() {
+		return strike != null;
+	}
+
+	@Override
+	protected void drawBody() {
+		com.qsr.customspd.james.Strike s = strike;
+		if (s != null && !s.over) s.draw( this );
+		else super.drawBody();
+	}
+
+	@Override
+	public void destroy() {
+		super.destroy();
+		if (strike != null) strike.destroy();
+		if (old != null) old.destroy();
+		strike = old = null;
+	}
+
 	public boolean casting() {
 		return curAnim != null && (curAnim == posed || curAnim == castUp || curAnim == castOut);
 	}
@@ -317,6 +413,7 @@ public class HeroSprite extends CharSprite {
 		sleeping = ch.isAlive() && ((Hero)ch).resting;
 		
 		super.update();
+		updateStrike();
 	}
 	
 	public void sprint( float speed ) {

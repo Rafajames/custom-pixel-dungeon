@@ -38,10 +38,10 @@ public class SimShow {
 	/** sala_tudo1 a 4: heróis, metade dos inimigos, outra metade, chefes; sem número, tudo */
 	private static final String PART = ALL ? WHAT.substring(9) : "";
 	private static boolean part(String p) { return PART.isEmpty() || PART.equals(p); }
-	public static final boolean ON = ALL || WHAT.equals("sala");
+	public static final boolean ON = ALL || WHAT.equals("sala") || StrikeShow.ON;
 
-	private interface Step { void run() throws Exception; }
-	private interface Until { boolean ok(); }
+	interface Step { void run() throws Exception; }
+	interface Until { boolean ok(); }
 
 	private static class Entry {
 		final String name; final Step step; final Until until; final int after;
@@ -50,16 +50,17 @@ public class SimShow {
 
 	private static ArrayList<Entry> steps;
 	private static int at = 0, wait = 0, rest = 0, shots = 0, ticks = 0, fails = 0, turnsLeft = 0;
-	private static boolean ran = false, film = false;
+	private static boolean ran = false;
+	static boolean film = false;
 	private static String dir;
 
-	private static void add(String name, Step step, Until until, int after) { steps.add(new Entry(name, step, until, after)); }
+	static void add(String name, Step step, Until until, int after) { steps.add(new Entry(name, step, until, after)); }
 
-	private static boolean inRoom() {
+	static boolean inRoom() {
 		return Game.scene() instanceof GameScene && Sim.on() && Dungeon.hero != null && Dungeon.hero.ready && Dungeon.level != null;
 	}
 
-	private static void windows() {
+	static void windows() {
 		for (Gizmo g : Game.scene().snapshot()) if (g instanceof Window) ((Window) g).hide();
 	}
 
@@ -69,7 +70,7 @@ public class SimShow {
 		return w;
 	}
 
-	private static void need(boolean ok, String what) {
+	static void need(boolean ok, String what) {
 		if (!ok) fails++;
 		AutoTest.log((ok ? "OK" : "FALHA") + " sala: " + what);
 	}
@@ -126,7 +127,7 @@ public class SimShow {
 		}, 5);
 	}
 
-	private static void say(String text) {
+	static void say(String text) {
 		Gdx.files.absolute(dir + "/legenda.txt").writeString(shots + "|" + text + "\n", true, "UTF-8");
 	}
 
@@ -254,14 +255,14 @@ public class SimShow {
 		if (steps == null) {
 			steps = new ArrayList<>();
 			SPDSettings.intro(false);
-			if (ALL) Game.fixedStep = 1 / 12f;
+			if (ALL || StrikeShow.ALL) Game.fixedStep = 1 / 12f;
 			else {
 				SPDSettings.interfaceSize(0);
 			}
 			for (int i = 0; i < Cheats.KEYS.length; i++) if (i < 7) Cheats.set(i, false);
-			if (ALL) everything(); else preview();
+			if (StrikeShow.ON) StrikeShow.script(); else if (ALL) everything(); else preview();
 		}
-		if (film && ++ticks % 2 == 0) photo(String.format("sala_v_%04d", shots++));
+		if (film && (++ticks % 2 == 0 || StrikeShow.ON)) photo(String.format("sala_v_%04d", shots++));
 		if (at >= steps.size()) {
 			need(fails == 0, "fim, " + fails + " falha(s)");
 			AutoTest.finish();

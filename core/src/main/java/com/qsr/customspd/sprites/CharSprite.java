@@ -717,8 +717,13 @@ public class CharSprite extends MovieClip implements Tweener.Listener, MovieClip
 			script.drawQuad(buffer);
 		}
 
-		super.draw();
+		drawBody();
 
+	}
+
+	/** o corpo, sem a sombra (o herói troca por um golpe desenhado: james/Strike) */
+	protected void drawBody() {
+		super.draw();
 	}
 
 	@Override

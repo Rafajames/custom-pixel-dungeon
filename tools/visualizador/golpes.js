@@ -91,12 +91,24 @@ const ARMAS = [
   ['fishing_spear', 'Arpão de pesca', 'jogaLanca', 0, {g: 3}], ['throwing_spear', 'Lança de arremesso', 'jogaLanca', 0, {g: 5}], ['javelin', 'Azagaia', 'jogaLanca', 0, {g: 7}], ['trident', 'Tridente', 'jogaLanca', 0, {g: 7}],
 ].map(([id, nome, estilo, cor, o]) => ({id, nome, estilo, cor: cor || 'dfe8ee', ...o}));
 
+/* Tamanho na mão (James, 29/12: "diminuir um pouco o tamanho das armas que fazem sentido"): quantos passos saem do comprimento.
+   Lâmina encurta no meio da lâmina; o resto encurta no cabo. A grossura não muda. O que não está aqui fica igual. */
+const LAMINA = {dagger: 3, dirk: 3, james_hunter_dagger: 3, sai: 2, assassins_blade: 3, worn_shortsword: 3, shortsword: 3, sword: 3, scimitar: 2, runic_blade: 3, rapier: 3, longsword: 2, katana: 2, james_ice_katana: 2,
+  james_thunder_blade: 2, greatsword: 1, james_aldric_blade: 2, throwing_knife: 2, throwing_spike: 3, kunai: 3};
+const CABO = {hand_axe: 3, battle_axe: 2, greataxe: 1, pickaxe: 2, mace: 3, james_cudgel: 2, war_hammer: 1, james_seismic_hammer: 1, war_scythe: 1, james_vampire_scythe: 1, sickle: 1, spear: 1, glaive: 1, quarterstaff: 2,
+  dart: 3, throwing_club: 3, throwing_hammer: 3, tomahawk: 3, fishing_spear: 3, throwing_spear: 3, javelin: 3, trident: 2};
+/** tira n passos da diagonal a partir de `de` (0 = ponta do cabo, 1 = ponta da arma) e junta as duas partes */
+function encurta(P, n, de) {
+  const t = P.map(([x, y]) => x - y), a = Math.min(...t), b = Math.max(...t), c = Math.round(a + (b - a) * de);
+  return P.filter((p, i) => t[i] < c || t[i] >= c + 2 * n).map(([x, y, k]) => x - y < c ? [x, y, k] : [x - n, y + n, k]);
+}
 /** prepara o desenho do item: {w, h, g: cores rrggbbaa} vira pontos em volta do lugar onde a mão segura, com a ponta para cima e para a frente */
 function prepara(ar, im) {
   let P = [];
   for (let y = 0; y < im.h; y++) for (let x = 0; x < im.w; x++) { const c = im.g[y * im.w + x]; if (c && parseInt(c.slice(6), 16) > 127) P.push([x, y, c.slice(0, 6) + 'ff']); }   // sem a sombra em volta do item
   if (ar.metade) { const cheio = P.filter(p => p[2].endsWith('ff') && p[0] + p[1] <= 14 && !(p[0] > 8 && p[1] > 7)); P = cheio; }
   if (ar.esp) P = P.map(([x, y, c]) => [im.w - 1 - x, y, c]);
+  if (!ar.cheia) { if (LAMINA[ar.id]) P = encurta(P, LAMINA[ar.id], .55); if (CABO[ar.id]) P = encurta(P, CABO[ar.id], .3); }
   const cheio = P.filter(p => p[2].endsWith('ff'));
   const fim = Math.min(...cheio.map(p => p[0] - p[1])), l = cheio.filter(p => p[0] - p[1] <= fim + 1);
   let gx = Math.round(l.reduce((s, p) => s + p[0], 0) / l.length), gy = Math.round(l.reduce((s, p) => s + p[1], 0) / l.length);
@@ -136,7 +148,7 @@ function golpe(p, k, c, passo) {
   const braco = (onde, de, ate, c1, c2, pele) => { const [a, b] = de, [x1, y1] = ate, n = Math.max(1, Math.abs(x1 - a), Math.abs(y1 - b));
     for (const [e, k1] of [[1, c2], [0, c1]]) for (let t = 0; t < n; t++) onde.push([Math.round(a + (x1 - a) * t / n), Math.round(b + (y1 - b) * t / n) + e, k1 + 'ff']);
     if (pele) onde.push([x1, y1, pele + 'ff']); };
-  const luva = (l, x0, y0) => { const C = p.cores, g = est == 'murro' ? 2 : 1, [a, b, c] = [C[C.length > 3 ? 1 : 0], C[C.length >> 1], C[C.length - 2] || C[C.length - 1]];
+  const luva = (l, x0, y0) => { if (p.nu) { l.push([x0, y0, cor.pele + 'ff'], [x0 - 1, y0, cor.pele + 'ff']); return; } const C = p.cores, g = est == 'murro' ? 2 : 1, [a, b, c] = [C[C.length > 3 ? 1 : 0], C[C.length >> 1], C[C.length - 2] || C[C.length - 1]];
     for (let y = -g; y <= g; y++) for (let x = -g; x <= g; x++) if (g < 2 || Math.abs(x) + Math.abs(y) < 4) l.push([x0 + x, y0 + y, y == -g ? a : y == g || x == -g ? c : b]); };
   // braço esquerdo: atrás do corpo quando o ombro direito passa para a frente
   const fundo = k.v >= 1 ? atras : r;
@@ -182,12 +194,12 @@ function golpe(p, k, c, passo) {
   if (k.risco) for (const d of [-2, 2]) for (let i = 0; i < Math.abs(k.risco); i++) r.push([(k.risco < 0 ? esq : dir)[0] - 5 + i - (d > 0 ? 1 : 0), (k.risco < 0 ? esq : dir)[1] + d + (d > 0 ? 1 : -1), 'ffffff' + (i < 2 ? '88' : 'dd')]);
   // projéteis
   const reta = {arco: 'e8c98a', besta: 'c8ccd4'}[est];
-  if (reta && (k.puxa !== undefined || k.voa)) { const o = k.voa ? (est == 'besta' ? 10 : 4) + k.voa : est == 'arco' ? tras[0] - hx + 4 : 5; for (let i = -4; i <= 4; i++) r.push([hx + o + i, hy - (est == 'besta' ? 1 : 0), i == 4 ? 'ffffffff' : i < -2 ? 'd83028ff' : reta + 'ff']); }
+  if (reta && !(p.semTiro && k.voa) && (k.puxa !== undefined || k.voa)) { const o = k.voa ? (est == 'besta' ? 10 : 4) + k.voa : est == 'arco' ? tras[0] - hx + 4 : 5; for (let i = -4; i <= 4; i++) r.push([hx + o + i, hy - (est == 'besta' ? 1 : 0), i == 4 ? 'ffffffff' : i < -2 ? 'd83028ff' : reta + 'ff']); }
   if (est == 'estilingue') { const [x, y] = tras, m = p.cores[p.cores.length >> 1], e = p.cores[p.cores.length - 3] || m;   // do tamanho da mão, nas cores do item
     if (k.puxa) { p.corda = p.corda2 = 'e0cfa8ff'; linha([[hx - 1, hy - 6], [x + 1, y]]); linha([[hx + 3, hy - 6], [x + 1, y]]); põe([[0, -1, 'c8c8c8ff'], [1, -1, '9a9a9aff'], [1, 0, '6a6a6aff']], x + 1, y); }
-    else if (k.voa) põe([[0, 0, 'c8c8c8ff'], [1, 0, '9a9a9aff'], [0, 1, '9a9a9aff'], [1, 1, '6a6a6aff']], hx + k.voa, hy - 5 + (k.voa >> 2));
+    else if (k.voa && !p.semTiro) põe([[0, 0, 'c8c8c8ff'], [1, 0, '9a9a9aff'], [0, 1, '9a9a9aff'], [1, 1, '6a6a6aff']], hx + k.voa, hy - 5 + (k.voa >> 2));
     põe([[0, 1, e], [1, 1, e], [0, 0, m], [1, 0, e], [0, -1, m], [1, -1, e], [0, -2, m], [1, -2, e], [-1, -3, m], [0, -3, e], [2, -3, e], [1, -3, e], [-2, -4, m], [-1, -4, e], [2, -4, m], [3, -4, e], [-2, -5, m], [3, -5, m], [-2, -6, m], [3, -6, m]], hx, hy); }
-  if (est == 'arremesso' && k.voa) põe(p.solto ? miudo(p) : girada(p, p.gira ? 45 - 90 * (passo % 4) : 0), hx + 3 + k.voa, hy);
+  if (est == 'arremesso' && k.voa && !p.semTiro) põe(p.solto ? miudo(p) : girada(p, p.gira ? 45 - 90 * (passo % 4) : 0), hx + 3 + k.voa, hy);
   // poeira no chão
   if (k.po) { const cx = hx + Math.round(p.alc * .7), cy = 14 - (k.oy || 0), c = p.id == 'james_seismic_hammer' ? 'ff9a3c' : 'b9ae98';
     for (const d of [-1, 1]) for (let i = 0; i < 3; i++) { r.push([cx + d * (k.po * 3 + i * 2 - 1), cy - (i + k.po) % 3, c + (k.po > 2 ? '88' : 'ff')]); } }

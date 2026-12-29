@@ -136,18 +136,28 @@ final class ArcherShots {
 	}
 
 	/** flecha voando do herói até a casa; o efeito acontece quando ela chega */
-	static void fly(Hero hero, int cell, int power, Callback onHit){
+	static void fly(final Hero hero, final int cell, final int power, final Callback onHit){
 		com.qsr.customspd.items.weapon.SpiritBow bow = hero.belongings.getItem(com.qsr.customspd.items.weapon.SpiritBow.class);
 		if (bow == null || hero.sprite == null || hero.sprite.parent == null){
 			onHit.call();
 			return;
 		}
 		hero.busy();
-		hero.sprite.zap(cell);
-		Sample.INSTANCE.play(Assets.Sounds.ATK_CROSSBOW);
-		MissileSprite ms = (MissileSprite) hero.sprite.parent.recycle(MissileSprite.class);
-		ms.reset(hero.sprite, cell, bow.knockArrow(), null);
-		ms.callback = element(hero, ms, power, onHit);
+		final com.qsr.customspd.items.weapon.SpiritBow.SpiritArrow arrow = bow.knockArrow();
+		Callback launch = new Callback() {
+			@Override
+			public void call() {
+				Sample.INSTANCE.play(Assets.Sounds.ATK_CROSSBOW);
+				MissileSprite ms = (MissileSprite) hero.sprite.parent.recycle(MissileSprite.class);
+				ms.reset(hero.sprite, cell, arrow, null);
+				ms.callback = element(hero, ms, power, onHit);
+			}
+		};
+		if (hero.sprite instanceof com.qsr.customspd.sprites.HeroSprite) ((com.qsr.customspd.sprites.HeroSprite) hero.sprite).shoot(cell, arrow, launch);
+		else {
+			hero.sprite.zap(cell);
+			launch.call();
+		}
 	}
 
 	/** uma flecha da Chuva caindo do céu na casa; ao chegar crava no inimigo (e fere) ou no chão.

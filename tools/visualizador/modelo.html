@@ -286,7 +286,7 @@ $('busca').onclick = confere; $('busca2').onclick = trocas;
   let ult = 0, qa = -1;
   const roda = h => { const d = Math.min(.1, (h - ult) / 1000); ult = h; if (e.toca) { t += d * e.vel / 100; const i = comArma() ? Math.floor(t * 24) + 1000 : indice(anim()); if (i != qa) { qa = i; desenha(); } } requestAnimationFrame(roda); };
   requestAnimationFrame(roda);
-  window.teste = {fundo: {cena: CENAS[e.cena], rato: RATO}, itens, ataque, por, ANIM, quadro, lista, trocas, confere, get e() { return e; }};
+  window.teste = {LAMINA, CABO, ITENS, ARMAS, prepara, golpe, corpoGolpe, montar, ESTILO, COMBO, quadrosCombo, ROUPAS, fundo: {cena: CENAS[e.cena], rato: RATO}, itens, ataque, por, ANIM, quadro, lista, trocas, confere, get e() { return e; }};
 })();
 }
 </script></body></html>

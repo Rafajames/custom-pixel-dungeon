@@ -565,57 +565,65 @@ public class SpiritBow extends Weapon {
 				
 				user.busy();
 				
-				throwSound();
-
-				user.sprite.zap(cell);
-				((MissileSprite) user.sprite.parent.recycle(MissileSprite.class)).
-						reset(user.sprite,
-								cell,
-								this,
-								new Callback() {
-									@Override
-									public void call() {
-										if (enemy.isAlive()) {
-											curUser = user;
-											onThrow(cell);
-										}
-
-										flurryCount--;
-										if (flurryCount > 0){
-											Actor.add(new Actor() {
-
-												{
-													actPriority = VFX_PRIO-1;
+				final Callback launch = new Callback() {
+					@Override
+					public void call() {
+						throwSound();
+						((MissileSprite) user.sprite.parent.recycle(MissileSprite.class)).
+								reset(user.sprite,
+										cell,
+										SpiritArrow.this,
+										new Callback() {
+											@Override
+											public void call() {
+												if (enemy.isAlive()) {
+													curUser = user;
+													onThrow(cell);
 												}
 
-												@Override
-												protected boolean act() {
-													flurryActor = this;
-													int target = QuickSlotButton.autoAim(enemy, SpiritArrow.this);
-													if (target == -1) target = cell;
-													cast(user, target);
-													Actor.remove(this);
-													return false;
+												flurryCount--;
+												if (flurryCount > 0){
+													Actor.add(new Actor() {
+
+														{
+															actPriority = VFX_PRIO-1;
+														}
+
+														@Override
+														protected boolean act() {
+															flurryActor = this;
+															int target = QuickSlotButton.autoAim(enemy, SpiritArrow.this);
+															if (target == -1) target = cell;
+															cast(user, target);
+															Actor.remove(this);
+															return false;
+														}
+													});
+													curUser.next();
+												} else {
+													if (user.buff(Talent.LethalMomentumTracker.class) != null){
+														user.buff(Talent.LethalMomentumTracker.class).detach();
+														user.next();
+													} else {
+														user.spendAndNext(castDelay(user, dst));
+													}
+													sniperSpecial = false;
+													flurryCount = -1;
 												}
-											});
-											curUser.next();
-										} else {
-											if (user.buff(Talent.LethalMomentumTracker.class) != null){
-												user.buff(Talent.LethalMomentumTracker.class).detach();
-												user.next();
-											} else {
-												user.spendAndNext(castDelay(user, dst));
+
+												if (flurryActor != null){
+													flurryActor.next();
+													flurryActor = null;
+												}
 											}
-											sniperSpecial = false;
-											flurryCount = -1;
-										}
-
-										if (flurryActor != null){
-											flurryActor.next();
-											flurryActor = null;
-										}
-									}
-								});
+										});
+					}
+				};
+				if (user.sprite instanceof HeroSprite) ((HeroSprite) user.sprite).shoot(cell, this, launch);
+				else {
+					user.sprite.zap(cell);
+					launch.call();
+				}
 				
 			} else {
 

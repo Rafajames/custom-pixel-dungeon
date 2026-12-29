@@ -632,12 +632,25 @@ public class Item implements Bundlable {
 		if (com.qsr.customspd.james.Phasing.blocks(user)) return;
 		
 		final int cell = throwPos( user, dst );
-		user.sprite.zap( cell );
 		user.busy();
+		//o herói tem um gesto próprio para cada arma de longe: o projétil sai no meio dele (james/Strike)
+		if (user.sprite instanceof com.qsr.customspd.sprites.HeroSprite) {
+			((com.qsr.customspd.sprites.HeroSprite) user.sprite).shoot( cell, this, new Callback() {
+				@Override
+				public void call() {
+					launch( user, dst, cell );
+				}
+			} );
+		} else {
+			user.sprite.zap( cell );
+			launch( user, dst, cell );
+		}
+	}
 
+	private void launch( final Hero user, final int dst, final int cell ) {
 		throwSound();
 
-		Char enemy = Actor.findChar( cell );
+		final Char enemy = Actor.findChar( cell );
 		QuickSlotButton.target(enemy);
 		
 		final float delay = castDelay(user, dst);
