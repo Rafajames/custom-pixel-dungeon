@@ -68,7 +68,32 @@ public class BenchShow {
 	private static void rules() {
 		Hero hero = Dungeon.hero;
 		check("unidentified armor refused", !SalvageBench.canSalvage(armor(0, false)) && !SalvageBench.canSalvage(armor(3, false)));
-		check("identified legendary armor refused", !SalvageBench.canSalvage(armor(3, true)));
+		int mail = 1 + new MailArmor().tier / 2;
+		for (int g = 1; g <= 3; g++) { //achada: só o bônus do grau
+			MailArmor found = armor(g, true);
+			found.giftRarity = g;
+			dismantle("found armor grade " + g, found, Fragments.ARMOR, mail + new int[]{0, 5, 10, 20}[g]);
+		}
+		dismantle("forged legendary armor", armor(3, true), Fragments.ARMOR, mail + 20 + 52);
+		boolean fair = true;
+		for (int g = 0; g < 3; g++) { //subir de grau e desmontar nunca devolve mais do que custou
+			for (Item i : new Item[]{new Longsword(), new WandOfFireblast()}) {
+				i.rarity = i.giftRarity = g;
+				int before = SalvageBench.value(i), cost = Forja.cost(i);
+				i.rarity++;
+				fair &= SalvageBench.value(i) - before < cost;
+			}
+		}
+		check("forging and dismantling never pays off", fair);
+		com.qsr.customspd.items.weapon.melee.MagesStaff staff = new com.qsr.customspd.items.weapon.melee.MagesStaff(new WandOfFireblast());
+		staff.rarity = 3;
+		staff.updateWand(false);
+		Wand lent = staff.heldWand();
+		lent.level(0);
+		com.watabou.utils.Bundle saved = new com.watabou.utils.Bundle();
+		saved.put("w", lent);
+		check("grade lent by the staff gives nothing", lent.rarity == 3 && SalvageBench.value(lent) == SalvageBench.WAND
+				&& SalvageBench.value((Item) saved.get("w")) == SalvageBench.WAND);
 		dismantle("armor +2", armor(0, true).upgrade(2), Fragments.ARMOR, 1 + new MailArmor().tier / 2 + 10);
 		Longsword sword = add(new Longsword());
 		sword.identify();
@@ -78,7 +103,7 @@ public class BenchShow {
 		gift.rarity = gift.giftRarity = 1;
 		gift.giftLevel = 3;
 		gift.identify();
-		dismantle("rare gift sword", gift, Fragments.WEAPON, 1 + gift.tier / 2);
+		dismantle("rare gift sword", gift, Fragments.WEAPON, 1 + gift.tier / 2 + 5);
 
 		//grau oculto: rara e comum com alarme falso têm de parecer iguais em tudo
 		Wand rare = add(new WandOfFireblast()), common = add(new WandOfFireblast());
@@ -106,7 +131,7 @@ public class BenchShow {
 		check("appraised potion is identified", !Appraiser.firstAppraisal(potion) && potion.isIdentified());
 	}
 
-	/** armas e armaduras achadas: grau de nascença igual na mesma semente, escondido, sem render fragmentos */
+	/** armas e armaduras achadas: grau de nascença igual na mesma semente, escondido, rendendo só o bônus do grau */
 	private static void born() {
 		String level = Dungeon.levelName;
 		int[] low = new int[4], high = new int[4];
@@ -124,7 +149,7 @@ public class BenchShow {
 					hidden &= Rarity.shown(item) == 0;
 					int value = SalvageBench.value(item);
 					Rarity.plain(item);
-					bench &= SalvageBench.value(item) == value;
+					bench &= value - SalvageBench.value(item) == new int[]{0, 5, 10, 20}[grade];
 				}
 			}
 		} finally {
@@ -132,21 +157,21 @@ public class BenchShow {
 		}
 		check("born grades, floors up to 10 " + java.util.Arrays.toString(low) + ", deeper " + java.util.Arrays.toString(high),
 				low[0] > 340 && low[1] > 0 && high[1] > 400 && high[2] > 120 && high[3] > 10);
-		check("born grade: same seed " + same + ", gift " + gift + ", hidden " + hidden + ", no extra fragments " + bench, same && gift && hidden && bench);
+		check("born grade: same seed " + same + ", gift " + gift + ", hidden " + hidden + ", grade bonus " + bench, same && gift && hidden && bench);
 		boolean wands = true;
 		int graded = 0;
 		for (int i = 0; i < 200; i++) {
 			Item wand = new WandOfFireblast().random();
 			if (wand.rarity > 0) graded++;
 			wand.level(0);
-			wands &= SalvageBench.value(wand) == SalvageBench.value(new WandOfFireblast());
+			wands &= SalvageBench.value(wand) == SalvageBench.value(new WandOfFireblast()) + new int[]{0, 5, 10, 20}[wand.rarity];
 			if (wand.rarity == 0 && Forja.spent(wand) != 0) wands = false;
 			if (wand.rarity == 1) { //só o que for pago na Forja volta
 				wand.rarity = 2;
 				wands &= Forja.spent(wand) == 80;
 			}
 		}
-		check("found wands give no fragments for the grade (" + graded + " of 200 graded)", wands && graded > 40);
+		check("found wands give the grade bonus (" + graded + " of 200 graded)", wands && graded > 40);
 		//a espada rara e a comum têm de parecer iguais até revelar
 		Longsword rare = add(new Longsword()), common = add(new Longsword());
 		rare.rarity = rare.giftRarity = 2;

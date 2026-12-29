@@ -10,7 +10,10 @@
   esconde a conta. Identificar pelo uso, talento ou poço não liga. O grau continua no nome e no brilho. Vitrine `avaliador`.
 - **Fragmentos por tipo (26/12, no `main` desde a versão única de 27/12):** arma, armadura, varinha e anel
   têm fragmentos próprios que só servem no mesmo tipo. 10 fragmentos dão +1 num item do tipo (MELHORAR ITEM). A troca
-  antiga por Pergaminho de Melhoria saiu. Tabela em `FragmentTable` (aba do diário). Prévia: `fragmentos/previa_tabela_fragmentos_legivel.png`.
+  antiga por Pergaminho de Melhoria saiu. **O grau rende a mais (29/12, pedido do James; em branch, falta publicar):** Raro +5, Épico +10,
+  Lendário +20 (`SalvageBench.GRADE`), vale para arma, armadura e varinha, achadas, ganhas ou forjadas; as forjadas ainda devolvem metade do
+  gasto. Subir na Forja e desmontar nunca dá lucro. Armadura lendária agora desmonta. Anel não tem grau. Grau emprestado pelo cajado
+  à varinha não rende (`Item.lentGrade`). Vitrines `bancada` (contas) e `forja` (telas). Tabela em `FragmentTable` (aba do diário). Prévia: `fragmentos/previa_tabela_fragmentos_legivel.png`.
 - **Runa de Afiar:** só dos chefes de região (`Bosses.reward`) e rara no mercador (1 em 5, 400 ouro). Desde 24/12 também afia arco, besta e o Cajado do Mago (pancada e magia da varinha guardada, `DamageWand.low`).
 - **Preço no mercador** (`Merchant.base`, vezes a região): 10 fragmentos 175, Pergaminho de Melhoria 300 (era 600 até 25/12, e 10
   fragmentos valem um pergaminho), Runa de Afiar 400, Elixir de Poder 450.
@@ -48,5 +51,5 @@
 - **Avaliador (26/12, no `main` desde a versão única de 27/12):** `Appraiser`, na vila, ao lado da loja de madeira (`Villager.ensure`). 1ª avaliação 50 de ouro (tipo e nível), 2ª 150 (grau). Alarme falso em 1 de 4 itens comuns, com brinde.
   Tudo o que mostra grau pergunta a `Rarity.known`: ficha, brilho, cargas da varinha, Forja e Bancada.
 - **Arma e armadura achadas nascem com grau (26/12, no `main` desde a versão única de 27/12):** `Rarity.born`, chamado no `random()` de `Weapon` e `Armor`. Chance de Raro, Épico, Lendário: andar 1: 4%, 0, 0; andar 10: 5%, 0,6%, 0,1%; andar 50: 9,5%, 3%, 0,5%; do 100 em diante: 15%, 6%, 1% (varinha: 25%, 11%, 4% em todo andar).
-  O grau nasce escondido e conta como presente (`giftRarity`): não rende fragmentos na Bancada (a varinha segue a mesma regra, inclusive o grau que ela herda do cajado); subir dali em diante custa o preço normal. O sorteio vem da semente, do andar e do item, com gerador à parte, para não mudar os mapas. Loja, mercador, avaliador e Fantasma dão sempre Comum (`Rarity.plain`). A transmutação mantém o grau da arma.
+  O grau nasce escondido e conta como presente (`giftRarity`): na Bancada rende só o a mais do grau, sem devolver custo de Forja (a varinha segue a mesma regra); subir dali em diante custa o preço normal. O sorteio vem da semente, do andar e do item, com gerador à parte, para não mudar os mapas. Loja, mercador, avaliador e Fantasma dão sempre Comum (`Rarity.plain`). A transmutação mantém o grau da arma.
   Medido (robô do d1f1a88, 33 partidas com e 33 sem, mesmos mapas, 1 ao 55): 1,16 contra 1,15 mortes por andar (erro 0,13). Do 56 em diante não foi medido.

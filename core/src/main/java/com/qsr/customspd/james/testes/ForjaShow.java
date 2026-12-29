@@ -92,7 +92,7 @@ public class ForjaShow {
 				deepest(12);
 				fragments(hero, 22);
 			}
-			int[] at = {5, 30, 55, 80, 105, 130, 155, 180, 205, 230, 255, 280, 305, 330, 355, 380, 405, 430, 455, 480};
+			int[] at = {5, 30, 55, 80, 105, 130, 155, 180, 205, 230, 255, 280, 305, 330, 355, 380, 405, 430, 455, 480, 505, 530, 555, 580, 605};
 			for (int k = 0; k < at.length; k++) {
 				if (step == at[k]) open(k, hero);
 				if (step == at[k] + 18) {
@@ -100,7 +100,7 @@ public class ForjaShow {
 					closeAll();
 				}
 			}
-			if (step > 515) {
+			if (step > 640) {
 				AutoTest.log("OK previa forja");
 				Game.fixedStep = 0;
 				AutoTest.finish();
@@ -209,6 +209,31 @@ public class ForjaShow {
 			case 19: //a mochila com os quatro tipos
 				GameScene.show(new com.qsr.customspd.windows.WndBag(hero.belongings.backpack));
 				break;
+			case 20: //a mesma espada achada em cada grau: tabela com a mochila à vista e fichas
+				for (Item i : new ArrayList<Item>(hero.belongings.backpack.items)) {
+					if (Fragments.kindOf(i) == Fragments.WEAPON && !i.unique) i.detachAll(hero.belongings.backpack);
+				}
+				for (int g = 0; g <= 3; g++) {
+					found[g] = new Longsword();
+					found[g].rarity = found[g].giftRarity = g;
+					give(found[g], 0);
+				}
+				GameScene.show(new WndFragments(Fragments.WEAPON));
+				scroll(Game.scene(), 95);
+				break;
+			case 21: case 22: case 23: case 24:
+				GameScene.show(new WndInfoItem(found[k - 21]));
+				break;
+		}
+	}
+
+	private static final Longsword[] found = new Longsword[4];
+
+	/** rola as listas abertas na tela */
+	private static void scroll(com.watabou.noosa.Group group, float y) {
+		for (Gizmo g : group.snapshot()) {
+			if (g instanceof com.qsr.customspd.ui.ScrollPane) ((com.qsr.customspd.ui.ScrollPane) g).scrollTo(0, y);
+			else if (g instanceof com.watabou.noosa.Group) scroll((com.watabou.noosa.Group) g, y);
 		}
 	}
 
