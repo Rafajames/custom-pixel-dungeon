@@ -23,7 +23,7 @@ import com.watabou.utils.Random;
 import java.util.ArrayList;
 
 /** Desenhos dos especiais de ClassSpecial, com as figuras e as partículas do próprio jogo. */
-class SpecialFx {
+public class SpecialFx {
 
 	/** cena curta: anda uma vez por quadro, mesmo que a lista do grupo mude no meio */
 	private abstract static class Play extends Gizmo {
@@ -71,26 +71,34 @@ class SpecialFx {
 
 	// ---------- Lutador
 
-	private static final float JAB = 0.17f;
+	private static final float JAB = 0.2f, FINISH = 0.5f;
 
 	/** três socos seguidos em alturas diferentes; o último é o mais forte. "hit" vem em cada um */
+	/** só o desenho, para a prévia */
+	public static void test(HeroSprite hero, Char enemy) {
+		combo(hero, enemy, () -> enemy.sprite.flash(), () -> {});
+	}
+
 	static void combo(final HeroSprite hero, final Char enemy, final Callback hit, final Callback done) {
 		hero.turnTo(hero.ch.pos, enemy.pos);
 		hero.parent.add(new Play() {
-			private int n = 0;
+			private int n = 0, hits = 0;
 
 			@Override
 			void step() {
+				//os dois primeiros golpes do combo dele e o golpe final
 				if (n < 3 && time >= n * JAB) {
-					boolean last = n == 2;
-					hero.jab(last ? 0.3f : JAB);
+					hero.show(enemy.pos, n == 2 ? 4 : n, n == 2 ? FINISH : JAB);
+					n++;
+				}
+				if (hits < 3 && time >= hits * JAB + (hits == 2 ? FINISH * 0.45f : JAB * 0.35f)) {
 					PointF c = enemy.sprite.center();
 					float side = hero.flipHorizontal ? 1 : -1;
-					punch(c.x + side * 3, c.y + (n == 0 ? -4 : n == 1 ? 2 : -1), last);
-					n++;
+					punch(c.x + side * 3, c.y + (hits == 0 ? -4 : hits == 1 ? 2 : -1), hits == 2);
+					hits++;
 					hit.call();
 				}
-				if (time >= 2 * JAB + 0.35f) {
+				if (time >= 2 * JAB + FINISH) {
 					hero.idle();
 					over(done);
 				}

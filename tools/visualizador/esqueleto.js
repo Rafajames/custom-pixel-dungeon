@@ -137,8 +137,14 @@ function montar(pose, o) {
   // pernas
   const [P1, P2, BT] = R.pernas;
   for (const perto of [false, true]) {
-    const [x, l] = perto ? p.perto : p.longe, fy = 14 - l, q = perto ? 4 : 7;
+    const [x, l, jx, jl] = perto ? p.perto : p.longe, fy = 14 - l, q = perto ? 4 : 7;
     peca(perto ? 'pernaP' : 'pernaL', [q + 1, 12]);
+    if (l > 2 || jx !== undefined) {                     // chute ou joelhada (só no golpe): coxa, joelho (jx, jl) e canela
+      const jy = jx === undefined ? null : 14 - jl, pts = [[q + 1, 12 + Math.min(1, dy)], ...(jy === null ? [] : [[jx, jy]]), [x, fy]];
+      for (let i = 0; i + 1 < pts.length; i++) { const [a, b] = pts[i], [c, d] = pts[i + 1], n = Math.max(1, Math.abs(c - a), Math.abs(d - b));
+        for (let t = 0; t <= n; t++) { const X = rint(a + (c - a) * t / n), Y = rint(b + (d - b) * t / n); px(X, Y, perto ? P1 : P2); px(X, Y + 1, P2); } }
+      px(x, fy, BT); px(x + 1, fy, BT); px(x, fy + 1, BT); px(x + 1, fy + 1, BT); if (l > 3 && jx === undefined) px(x + 1, fy - 1, BT); else px(x + 2, fy + 1, BT); continue;
+    }
     if (mago) { px(x, fy, perto ? 'd' : 'D'); px(x + 1, fy, perto ? 'm' : 'D'); px(x + 2, fy, 'x'); continue; }
     for (let y = 12; y < fy; y++) {
       const X = rint(q + (x - q) * (y - 11) / (Math.max(1, fy - 12) + 1));
@@ -151,7 +157,9 @@ function montar(pose, o) {
   const parado = p.perto == PE.perto && p.longe == PE.longe;
   let T = mago || R.manto || parado ? R.tronco : R.tronco.slice(0, 5);
   if (dy) T = T.filter((_, i) => i != (mago ? 3 : 4));
-  peca('tronco', [6, 11 + dy]); art(T, 1, 8 + dy);
+  peca('tronco', [6, 11 + dy]);
+  if (R.recorte) for (const [x, y, c] of R.recorte[o.nivel]) { if (!dy || y != 12) hex(x, y + dy, c); }      // Clérigo: recortado do desenho original
+  else art(T, 1, 8 + dy);
   // cabeça
   peca('cabeca', [6, 8 + dy]);
   C.cabeca.linhas.forEach((s, y) => [...s].forEach((c, x) => c != '.' && hex(x, y + Math.max(0, dy), C.cabeca.cores[c])));

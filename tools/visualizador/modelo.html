@@ -52,7 +52,7 @@ textarea{width:100%;min-height:84px;background:var(--som);color:var(--ink);borde
 <section class="faixa pain" id="comando"><div class="cent">
  <div class="lin" id="abas" style="margin-bottom:12px"></div>
  <div class="lin" id="anims"></div>
- <div id="arsenal" hidden><div class="lin" id="combo" style="margin-bottom:12px"></div><div class="lin" id="vista"></div><p id="gnome" aria-live="polite"></p><div id="armario"></div></div>
+ <div id="arsenal" hidden><div class="lin" id="combo" style="margin-bottom:12px"></div><div class="lin" id="escola" style="margin-bottom:12px"></div><div class="lin" id="vista"></div><p id="gnome" aria-live="polite"></p><div id="armario"></div></div>
  <div class="lin" style="margin-top:12px"><button id="toca">Pausar</button><button id="ant" aria-label="Quadro anterior">◀ Quadro</button><button id="prox" aria-label="Próximo quadro">Quadro ▶</button>
  <button id="vira" aria-pressed="false">Virar</button><span id="info" class="obs"></span></div>
 </div></section>
@@ -89,7 +89,7 @@ textarea{width:100%;min-height:84px;background:var(--som);color:var(--ink);borde
 const $ = i => document.getElementById(i), NIVEIS = ['Sem armadura', 'Tecido', 'Couro', 'Malha', 'Escamas', 'Placas', 'Do herói', 'Dourada'];
 const PECAS = {cabeca: 'Cabeça', tronco: 'Tronco', braco: 'Braço da frente', mao: 'Mão da frente', maoT: 'Mão de trás', pernaP: 'Perna da frente', pernaL: 'Perna de trás', capa: 'Capa', aljava: 'Aljava', arma: 'Arma', papel: 'Pergaminho'};
 const AFASTA = {cabeca: [0, -5], tronco: [0, 0], braco: [5, -1], mao: [6, -1], arma: [9, -1], maoT: [-5, -1], pernaP: [-2, 4], pernaL: [3, 4], capa: [-6, 3], aljava: [-6, -3], papel: [0, 9]};
-let e = {anim: 'correr', modo: 'esqueleto', aba: 'armas', golpe: 'greatsword', vista: 'herois', combo: 0, nivel: 1, roupa: '', cena: 'Esgoto', vel: 100, zoom: innerWidth < 600 ? 3 : 4, fora: ['druid_fogo', 'druid_gelo', 'druid_ar', 'druid_grama'], sel: 'warrior', peca: 'cabeca', so: false, aj: {}, separa: false, juntas: false, armas: false, vira: false, toca: !matchMedia('(prefers-reduced-motion:reduce)').matches};
+let e = {anim: 'correr', modo: 'esqueleto', aba: 'armas', golpe: 'james_gloves', escola: 'fighter', vista: 'herois', combo: 5, nivel: 1, roupa: '', cena: 'Esgoto', vel: 100, zoom: innerWidth < 600 ? 3 : 4, fora: ['druid_fogo', 'druid_gelo', 'druid_ar', 'druid_grama'], sel: 'fighter', peca: 'cabeca', so: false, aj: {}, separa: false, juntas: false, armas: false, vira: false, toca: !matchMedia('(prefers-reduced-motion:reduce)').matches};
 try { e = {...e, ...JSON.parse(localStorage.visualizador || '{}')}; } catch (x) {}
 const salva = () => { try { localStorage.visualizador = JSON.stringify(e); } catch (x) {} };
 let t = 0, marca = [], lista = [...ROUPAS], por = Object.fromEntries(lista.map(r => [r.id, r]));
@@ -122,10 +122,12 @@ function quadro(r, a, i, o = {}) {
 }
 const pinta = (x, l, z) => { for (const [a, b, c] of l) { x.fillStyle = '#' + c; x.fillRect(a * z, b * z, z, z); } };
 const cels = new Map, itens = {}; let rato;
+const escolas = {};                               // o Lutador com luvas luta do jeito da subclasse
 const usaCombo = () => { for (const i of Object.values(itens)) i.Q = i.C(e.combo); };
 const comArma = () => e.aba == 'armas', arm = () => itens[e.golpe] || itens.sword;
 /** quadro do golpe de um herói: pontos do corpo e da arma, já no lugar */
 function ataque(r, p, tp) {
+  if (r.id == 'fighter' && LUVAS.includes(p.id)) { const v = escolas[e.escola + p.id] ??= daEscola(p, e.escola); if (v.combo !== e.combo) { v.combo = e.combo; v.Q = quadrosCombo(v, e.combo); } p = v; }
   const Q = p.Q, n = Q.length + 10, i = Math.min(Q.length, Math.floor(tp * 24) % n), k = Q[i];
   const o = {cabeca: r, roupa: veste(r), nivel: e.nivel, arma: false, ajuste: ajuste({id: 'arma'}, 0)};
   if (!k) return {k: null, corpo: lugar(grade(montar(POSES[0], o)), {}), atras: [], frente: [], i};
@@ -199,6 +201,8 @@ function tudo() {
   const A = comArma(); $('abas').replaceChildren(bot('Ataques por arma', A, () => { e.aba = 'armas'; e.modo = 'esqueleto'; t = 0; tudo(); }), bot('Movimentos do corpo', !A, () => { e.aba = 'corpo'; t = 0; tudo(); }));
   $('anims').hidden = A; $('anims').style.display = A ? 'none' : ''; $('arsenal').hidden = !A;
   $('combo').replaceChildren(...[[0, 'Golpe simples'], [3, 'Combo de 3'], [4, 'Combo de 4'], [5, 'Combo de 5']].map(([n, l]) => bot(l, e.combo == n, () => { e.combo = n; usaCombo(); t = 0; tudo(); })));
+  $('escola').hidden = !LUVAS.includes(e.golpe); $('escola').style.display = LUVAS.includes(e.golpe) ? '' : 'none';
+  $('escola').replaceChildren(...Object.entries(ESCOLA).map(([k, [l]]) => bot(l, e.escola == k, () => { e.escola = k; e.sel = 'fighter'; t = 0; tudo(); })));
   $('vista').replaceChildren(bot('Todos os heróis, esta arma', e.vista == 'herois', () => { e.vista = 'herois'; tudo(); }), bot('Este herói, todas as armas', e.vista == 'armas', () => { e.vista = 'armas'; tudo(); }));
   $('gnome').textContent = arm().nome + ': ' + (e.combo ? 'combo de ' + e.combo + ' golpes' : ESTILO[arm().estilo][0].toLowerCase()) + (arm().d ? ', com as duas mãos' : '');
   $('armario').replaceChildren(...ARMAS.map(a => { const b = bot('', a.id == e.golpe, () => { e.golpe = a.id; t = 0; tudo(); }), im = new Image; im.src = ITENS[a.id]; im.alt = ''; im.width = 36; b.title = a.nome; b.setAttribute('aria-label', a.nome); b.append(im); return b; }));
@@ -286,7 +290,7 @@ $('busca').onclick = confere; $('busca2').onclick = trocas;
   let ult = 0, qa = -1;
   const roda = h => { const d = Math.min(.1, (h - ult) / 1000); ult = h; if (e.toca) { t += d * e.vel / 100; const i = comArma() ? Math.floor(t * 24) + 1000 : indice(anim()); if (i != qa) { qa = i; desenha(); } } requestAnimationFrame(roda); };
   requestAnimationFrame(roda);
-  window.teste = {LAMINA, CABO, ITENS, ARMAS, prepara, golpe, corpoGolpe, montar, ESTILO, COMBO, quadrosCombo, ROUPAS, fundo: {cena: CENAS[e.cena], rato: RATO}, itens, ataque, por, ANIM, quadro, lista, trocas, confere, get e() { return e; }};
+  window.teste = {ESCOLA, LUVAS, daEscola, LAMINA, CABO, ITENS, ARMAS, prepara, golpe, corpoGolpe, montar, ESTILO, COMBO, quadrosCombo, ROUPAS, fundo: {cena: CENAS[e.cena], rato: RATO}, itens, ataque, por, ANIM, quadro, lista, trocas, confere, get e() { return e; }};
 })();
 }
 </script></body></html>

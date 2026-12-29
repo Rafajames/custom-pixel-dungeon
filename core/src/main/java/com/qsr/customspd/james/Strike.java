@@ -5,6 +5,8 @@ import com.badlogic.gdx.graphics.Pixmap;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Actor;
 import com.qsr.customspd.actors.hero.Hero;
+import com.qsr.customspd.actors.hero.HeroSubClass;
+import com.qsr.customspd.actors.hero.HeroClass;
 import com.qsr.customspd.items.Item;
 import com.qsr.customspd.items.KindOfWeapon;
 import com.qsr.customspd.items.rings.RingOfForce;
@@ -69,7 +71,7 @@ public class Strike extends Image {
 	public final boolean ranged;
 	private final int contact;
 	private int at = -1;
-	private float left = 0;
+	private float left = 0, speed = 1;
 	private boolean landed = false, freed = false;
 	public boolean over = false;
 
@@ -82,14 +84,34 @@ public class Strike extends Image {
 	}
 
 	private static boolean drawable(Hero hero) {
-		return ON && hero.sprite instanceof HeroSprite && hero.sprite.parent != null && HeroArt.is(hero.heroClass) && !MetaForm.active(hero);
+		return ON && hero.sprite instanceof HeroSprite && hero.sprite.parent != null && (HeroArt.is(hero.heroClass) || hero.heroClass == HeroClass.CLERIC) && !MetaForm.active(hero);
 	}
 
 	/** golpe com a arma da mão, ou null se não houver desenho */
 	public static Strike melee(Hero hero, int cell) {
 		if (!drawable(hero)) return null;
 		KindOfWeapon w = hero.belongings.attackingWeapon();
-		return create(hero, RingOfForce.fightingUnarmed(hero) || w == null ? "punho" : name(w), cell, false);
+		return create(hero, hand(hero, RingOfForce.fightingUnarmed(hero) ? null : w), cell, false);
+	}
+
+	/** o Lutador de mãos vazias, com luva, sai ou manopla tem golpes próprios: briga, boxe (Pugilista) ou chutes (Mestre Marcial) */
+	private static String hand(Hero hero, KindOfWeapon w) {
+		String name = w == null ? "punho" : name(w);
+		if (hero.heroClass != HeroClass.FIGHTER || w != null && !Fists.isGlove(w)) return name;
+		return (hero.subClass == HeroSubClass.PUGILIST ? "pugilist_" : hero.subClass == HeroSubClass.MARTIAL ? "martial_" : "fighter_") + name;
+	}
+
+	/** só o desenho de um golpe do combo (0 a 4), no tempo pedido: quem chama cuida do dano (Combo Triplo do Lutador) */
+	public static Strike show(Hero hero, int cell, int part, float seconds) {
+		if (!drawable(hero)) return null;
+		Moves m = moves(hand(hero, hero.belongings.attackingWeapon()));
+		if (m == null) return null;
+		Strike s = new Strike(hero, m, m.parts[part], cell, false);
+		float all = 0;
+		for (Frame f : s.frames) all += f.time * FRAME;
+		s.speed = all / seconds;
+		s.landed = true;
+		return s;
 	}
 
 	/** arremesso, flecha ou virote; null se não houver desenho (a flecha carregada da Caçadora tem o arco dela) */
@@ -208,7 +230,7 @@ public class Strike extends Image {
 			landed = now = true;
 			landings++;
 		}
-		left -= seconds;
+		left -= seconds * speed;
 		while (left <= 0) {
 			at++;
 			if (at >= frames.length) {
@@ -286,7 +308,9 @@ public class Strike extends Image {
 			flipHorizontal = body.flipHorizontal;
 			updateFrame();
 		}
-		x = body.x + (flipHorizontal ? BODY - W + OX : -OX);
+		//o quadro do Clérigo (Shattered) tem 12 de largura e fica um ponto para dentro na folha dos golpes
+		boolean narrow = hero.heroClass == HeroClass.CLERIC;
+		x = body.x + (flipHorizontal ? (narrow ? 13 : BODY) - W + OX : narrow ? -OX - 1 : -OX);
 		y = body.y - OY;
 		rm = body.rm; gm = body.gm; bm = body.bm; am = body.am;
 		ra = body.ra; ga = body.ga; ba = body.ba; aa = body.aa;

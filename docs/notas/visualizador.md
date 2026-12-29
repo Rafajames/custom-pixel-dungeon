@@ -16,7 +16,7 @@ Pedido do James (29/12): página com botões para ver todos os heróis no mesmo 
   andar ou trocar de arma recomeça. O James não escolheu entre as opções; foi a recomendada pelo Claude.
 - **Como está feito:** `node tools/visualizador/exporta.js PAGINA.html` grava os golpes da página em `core/src/main/assets/strikes/` (uma folha por herói e um arquivo por arma);
   `james/Strike` lê e desenha no lugar do herói, e `HeroSprite` conta o dano na hora em que a arma encosta. Mudou um golpe ou a folha de um herói: rodar `monta.py` e `exporta.js` de novo.
-  Arma sem arquivo, Clérigo, Metamorfa em forma de bicho e tiro carregado da Caçadora usam o movimento antigo. `Strike.ON = false` desliga tudo.
+  Arma sem arquivo, Metamorfa em forma de bicho e tiro carregado da Caçadora usam o movimento antigo. `Strike.ON = false` desliga tudo.
 - **Tamanho das armas:** `LAMINA` e `CABO` em `golpes.js` dizem quantos pontos saem do comprimento (só na mão; o ícone não muda).
 - **Conferir:** vitrine `golpes` (filme) e `golpes_tudo1` a `3` (cada arma e cada herói). O puxão da corrente só existe na página.
 - **O que ele pediu:** um ataque para cada arma, com os dois braços; o corpo tem de girar ("não viram o corpo pra atacar"), nada de todo mundo dar estocada
@@ -34,6 +34,20 @@ Pedido do James (29/12): página com botões para ver todos os heróis no mesmo 
 - A arma é o desenho do próprio item girado na mão, só durante o golpe; parado, o herói continua de mão vazia (decisão de 23/12). Besta e estilingue são
   desenhados no código, nas cores do item, porque o ícone não serve de lado.
 - Já existe combo no jogo: contador do Gladiador, especial Combo Triplo do Lutador e o golpe de sequência da Duelista (sai e luvas). Só o do Lutador mostra vários golpes.
+
+## Lutador, Pugilista e Mestre Marcial (James, 29/12: "tem uns ataques que não tá fazendo tanto sentido"; ainda **sem publicar**, espera o ok do vídeo)
+- O que estava errado: o gancho e o cruzado tinham rastro de espada, longe da mão; guarda na cintura; as subclasses lutavam igual; o sai era segurado como espada.
+- `ESCOLA` em `golpes.js`: sem subclasse = briga (jab, direto, joelhada, cruzado, gancho); Pugilista = boxe (jab duplo, corpo, cruzado, por cima, nocaute pulando);
+  Mestre Marcial = palma, chute de frente, costas da mão girando, chute alto, voadora. Vale para mãos vazias, luvas, sai e manopla (`Strike.hand`). Na manopla, a briga bate com
+  os dois punhos e termina no chão. Os outros heróis com luvas continuam com os golpes antigos.
+- Campos novos do quadro: `tr` (rastro que sai da mão ou do pé), `cm`/`ct` (cotovelos), pé com altura e joelho (chute). O Combo Triplo mostra os golpes 1, 2 e 5 da subclasse (`Strike.show`).
+- Vídeo: `/mnt/project-files/visualizador/lutador_golpes.mp4`; vitrines `lutador_filme` e `golpes_lutador` (confere).
+- Referências: [os seis socos do boxe](https://blog.joinfightcamp.com/training/six-6-basic-boxing-punches/), [socos e chutes em pixel art](https://www.slynyrd.com/blog/2024/11/25/pixelblog-53-punches-and-kicks)
+  (carga curta, quadro do contato mais longo), [golpes do karatê](https://web.mit.edu/isshinryu/www/charts.html).
+
+## Clérigo (James, 29/12: "ele vai ter essas mesmas coisas, né?"; ainda **sem publicar**)
+- Golpes e combos iguais aos dos outros e presença no visualizador, com o desenho do Shattered: `monta.py` recorta as peças da folha original (12x15), armadura por armadura. Parado, andando
+  e no resto ele não mudou. Vídeo: `/mnt/project-files/visualizador/clerigo_golpes.mp4`; vitrine `clerigo_filme`.
 
 ## Herói ou roupa nova
 - Uma folha `james_hero_*.png` nova entra sozinha no modo "Desenho do jogo". Para o modo Esqueleto, precisa de uma entrada em `roupas.json`.

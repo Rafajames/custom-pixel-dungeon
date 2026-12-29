@@ -12,6 +12,7 @@ const SAIDA = path.join(__dirname, '../../core/src/main/assets/strikes');
     const T = teste, CW = 32, CH = 24, CX = 8, CY = 5, POR = 16;
     const COR = {manga: 'M00000', sombra: 'M00001', pele: 'M00002', pele2: 'M00003'}, poses = new Map, armas = {}, corta = new Set;
     const itens = {...T.itens}; itens.punho = {...T.itens.gloves, id: 'punho', nu: true};
+    for (const e in T.ESCOLA) for (const l of T.LUVAS) { const v = T.daEscola(itens[l], e); itens[v.id] = v; }     // o Lutador tem golpes próprios (Strike.java)
     const INC = {'-2': -1, '-1': 0, 0: 0, 1: 1, 2: 2, 3: 0};
     for (const it0 of Object.values(itens)) {
       const it = {...it0, semTiro: true}, tudo = T.quadrosCombo(it, 0), junta = l => { const o = []; for (const k of l) { const u = o[o.length - 1]; if (u && u.passo == k.passo) u.dura++; else o.push({...k, dura: 1}); } return o; };

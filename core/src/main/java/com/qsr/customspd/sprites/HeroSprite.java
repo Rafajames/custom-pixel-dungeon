@@ -87,6 +87,13 @@ public class HeroSprite extends CharSprite {
 		} else begin( s, cell, null, launch );
 	}
 
+	/** só o desenho de um golpe do combo, sem contar o ataque; sem desenho para a arma, o golpe antigo */
+	public synchronized void show( int cell, int part, float seconds ) {
+		com.qsr.customspd.james.Strike s = com.qsr.customspd.james.Strike.show( (Hero) ch, cell, part, seconds );
+		if (s == null) jab( seconds );
+		else begin( s, cell, null, null );
+	}
+
 	private void begin( com.qsr.customspd.james.Strike s, int cell, Callback callback, Callback launch ) {
 		endStrike( false );
 		turnTo( ch.pos, cell );

@@ -21,7 +21,7 @@ public class HeroArt {
 	public static final int[] READ = {29, 30, 31, 31, 31, 31, 31, 31, 30, 29};
 	public static final int CAST_UP = 19, CAST_OUT = 20;
 
-	/** o Clérigo fica igual ao do Shattered */
+	/** o desenho do Clérigo fica igual ao do Shattered (os golpes por arma ele tem: Strike) */
 	public static boolean is(HeroClass cl) {
 		return ON && cl != HeroClass.CLERIC;
 	}

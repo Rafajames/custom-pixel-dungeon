@@ -140,7 +140,7 @@ const miudo = p => p.P.filter(([x, y]) => !(x & 1) && !(y & 1)).map(([x, y, c]) 
 const seno = a => [Math.cos(a * Math.PI / 180), -Math.sin(a * Math.PI / 180)];
 /** pontos da arma, do rastro, dos braços e dos efeitos. c = o que corpoGolpe devolveu */
 function golpe(p, k, c, passo) {
-  const est = {muralha: 'escudada'}[p.estilo] || (p.estilo.startsWith('joga') ? 'arremesso' : p.estilo), cor = c.cor, dy = c.dy, r = [], atras = [], soco = ['socos', 'sequencia', 'murro'].includes(est), troca = ['arco', 'estilingue', 'escudada'].includes(est);
+  const est = {muralha: 'escudada'}[p.estilo] || (p.estilo.startsWith('joga') ? 'arremesso' : p.estilo), cor = c.cor, dy = c.dy, r = [], atras = [], soco = ['socos', 'sequencia', 'murro', 'fighter', 'pugilist', 'martial'].includes(est), troca = ['arco', 'estilingue', 'escudada'].includes(est);
   const dir = k.m, [ca, sa] = seno(k.a || 0), esq = p.d && !k.t ? [Math.round(dir[0] - ca * p.d), Math.round(dir[1] - sa * p.d)] : k.t || (k.v >= 1 ? [2, 10] : [13, 9]);
   const [hx, hy] = troca ? esq : dir, tras = troca ? dir : esq, X = hx, Y = hy;       // hx, hy = a mão que segura a arma
   const põe = (l, x, y) => { for (const [a, b, c] of l) r.push([a + x, b + y, c]); };
@@ -148,11 +148,13 @@ function golpe(p, k, c, passo) {
   const braco = (onde, de, ate, c1, c2, pele) => { const [a, b] = de, [x1, y1] = ate, n = Math.max(1, Math.abs(x1 - a), Math.abs(y1 - b));
     for (const [e, k1] of [[1, c2], [0, c1]]) for (let t = 0; t < n; t++) onde.push([Math.round(a + (x1 - a) * t / n), Math.round(b + (y1 - b) * t / n) + e, k1 + 'ff']);
     if (pele) onde.push([x1, y1, pele + 'ff']); };
-  const luva = (l, x0, y0) => { if (p.nu) { l.push([x0, y0, cor.pele + 'ff'], [x0 - 1, y0, cor.pele + 'ff']); return; } const C = p.cores, g = est == 'murro' ? 2 : 1, [a, b, c] = [C[C.length > 3 ? 1 : 0], C[C.length >> 1], C[C.length - 2] || C[C.length - 1]];
+  const luva = (l, x0, y0) => { if (p.base == 'sai') { for (const [a, b, c] of girada(p, k.sa ?? 180)) l.push([x0 + a, y0 + b, c]); l.push([x0, y0, cor.pele + 'ff'], [x0, y0 + 1, cor.pele2 + 'ff']); return; }
+    if (p.nu) { l.push([x0, y0, cor.pele + 'ff'], [x0 - 1, y0, cor.pele + 'ff']); return; } const C = p.cores, g = est == 'murro' || p.base == 'gauntlets' ? 2 : 1, [a, b, c] = [C[C.length > 3 ? 1 : 0], C[C.length >> 1], C[C.length - 2] || C[C.length - 1]];
     for (let y = -g; y <= g; y++) for (let x = -g; x <= g; x++) if (g < 2 || Math.abs(x) + Math.abs(y) < 4) l.push([x0 + x, y0 + y, y == -g ? a : y == g || x == -g ? c : b]); };
   // braço esquerdo: atrás do corpo quando o ombro direito passa para a frente
   const fundo = k.v >= 1 ? atras : r;
-  braco(fundo, [oe + (k.v == 2 ? 0 : L), 9 + dy], esq, k.v >= 1 ? cor.sombra : cor.manga, cor.sombra, cor.pele2);
+  const dobra = (onde, de, cot, ate, ...c) => { if (!cot) return braco(onde, de, ate, ...c); braco(onde, de, cot, c[0], c[1]); braco(onde, cot, ate, ...c); };
+  dobra(fundo, [oe + (k.v == 2 ? 0 : L), 9 + dy], k.ct, esq, k.v >= 1 ? cor.sombra : cor.manga, cor.sombra, cor.pele2);
   if (soco) luva(fundo, ...esq);
   if (k.r && est != 'chicote') {                                                      // rastro em volta do corpo: meia-lua que afina para trás
     const [de, ate] = k.r, cx = 7 + L, cy = (k.alto ? -1 : k.chato && k.m[1] < 4 ? 1 : k.chato && k.m[1] > 10 ? 11 : 9) + dy, tx = X + ca * p.alc + (est == 'mangual' ? 5 : 0), ty = Y + sa * p.alc, R = Math.max(9, k.chato ? Math.abs(tx - cx) * (k.a % 90 ? 1.25 : 1) : Math.hypot(tx - cx, ty - cy)), f0 = k.chato ? .42 : 1, tot = Math.abs(ate - de), visto = new Set;
@@ -160,9 +162,15 @@ function golpe(p, k, c, passo) {
       for (let e = 0; e < esp; e++) { const x = Math.round(cx + co * (R - e)), y = Math.round(cy + z * (R - e) * f0 + (k.chato ? 1 : 0)), v = x + ',' + y; if (visto.has(v)) continue; visto.add(v);
         (k.chato && z < -.05 ? atras : r).push([x, y, (e == 0 && f > .5 ? 'ffffff' : p.cor) + (f < .35 ? '99' : 'ff')]); } }
   }
+  if (k.tr) {                                                                         // rastro do punho ou do pé: do começo, pela curva, até a ponta
+    const [[x0, y0], [x1, y1], [x2, y2]] = k.tr, n = 26, visto = new Set, onde = [];
+    for (let i = 0; i <= n; i++) { const f = i / n, X1 = Math.round((1 - f) ** 2 * x0 + 2 * f * (1 - f) * x1 + f * f * x2), Y1 = Math.round((1 - f) ** 2 * y0 + 2 * f * (1 - f) * y1 + f * f * y2);
+      for (let e = 0; e < (f > .55 ? 2 : 1); e++) { const h = X1 + ',' + (Y1 + e); if (visto.has(h)) continue; visto.add(h); onde.push([X1, Y1 + e, 'ffffff' + (f < .35 ? '55' : f < .7 ? '99' : 'dd')]); } }
+    if (Array.isArray(k.pe[0]) && (k.pe[0][1] > 2)) atras.push(...onde); else r.unshift(...onde);                       // sempre por baixo do braço ou da perna que bate
+  }
   const linha = (pts) => { for (let i = 0; i + 1 < pts.length; i++) { const [a, b] = pts[i], [c, d] = pts[i + 1], n = Math.max(1, Math.abs(c - a), Math.abs(d - b)); for (let t = 0; t <= n; t++) { const x = Math.round(a + (c - a) * t / n), y = Math.round(b + (d - b) * t / n); r.push([x, y, (x + y) % 3 ? p.corda : p.corda2]); } } };
   const cabo = n => { for (let i = -2; i < n; i++) r.push([Math.round(hx + ca * i), Math.round(hy + sa * i), i % 3 ? 'a4732cff' : '7a5420ff']); return [Math.round(hx + ca * n), Math.round(hy + sa * n)]; };
-  const direito = () => braco(r, [od + (k.v == 2 ? 0 : L), 9 + dy], dir, cor.manga, cor.sombra, soco ? null : cor.pele);
+  const direito = () => dobra(r, [od + (k.v == 2 ? 0 : L), 9 + dy], k.cm, dir, cor.manga, cor.sombra, soco ? null : cor.pele);
   if (!troca) direito();
   if (est == 'mangual') {
     const [tx, ty] = cabo(8), [bc, bs] = seno(k.b ?? (k.a || 0) + (k.acerta ? 10 : k.r ? 40 : -70)), L = 6, bx = Math.round(tx + bc * L), by = Math.round(ty + bs * L);
@@ -355,8 +363,42 @@ const COMBO = {
   jogaLanca: [M.dardo, M.dardo, M.dardoBaixo, M.dardo, M.dardoPulo], jogaPulso: [M.pulso, M.pulsoVolta, M.pulso, M.pulsoVolta, M.pulsoPulo], jogaPeso: [M.peso, M.pulsoVolta, M.peso, M.pulso, M.pesoPulo],
   jogaRoda: [M.rodaCabeca, M.pulso, M.rodaCabeca, M.pulsoVolta, M.pesoPulo],
 };
+/* Lutador: três escolas (docs/notas/visualizador.md tem as referências). A guarda é no queixo e a mão que não bate volta para ela.
+   Lutador = briga (soco, joelho, cruzado, gancho); Pugilista = só punhos, com esquiva; Mestre Marcial = palma, chutes e giro.
+   cm/ct = cotovelo da mão direita/esquerda; tr = [começo, curva, ponta] do rastro do punho ou do pé; pé = [x, altura, joelho x, joelho altura]. */
+const B = (v, m, t, o = {}) => q(v, 0, {m, t, pe: FIRME, ...o}), GD = [6, 8], GE = [12, 7], LARGO = [[0, 0], [10, 0]], FUNDO = [[-1, 0], [10, 0]];
+const guarda = (o = {}) => B(0, GD, GE, {ox: 1, ...o});
+const SOCO = {
+  jab: [B(0, GD, [10, 8], {ox: 1}), B(-2, GD, [18, 7], {pe: LARGO, ox: 3, tr: [[9, 5], [13, 5], [16, 5]], sa: 0, ...HIT, n: 2}), B(-1, GD, [14, 7], {ox: 2})],
+  jab2: [B(0, GD, [10, 8], {ox: 1}), B(-2, GD, [18, 7], {pe: LARGO, ox: 3, tr: [[9, 5], [13, 5], [16, 5]], sa: 0, ...HIT}), B(-1, GD, [12, 8], {ox: 3}), B(-2, GD, [18, 5], {pe: LARGO, ox: 5, tr: [[10, 4], [13, 3], [16, 3]], sa: 0, ...HIT, n: 2}), B(-1, GD, [14, 7], {ox: 3})],
+  direto: [B(-1, [3, 8], GE, {ox: 1, n: 2}), B(2, [18, 8], [9, 7], {pe: FUNDO, ox: 4, tr: [[9, 6], [13, 6], [16, 6]], sa: 0, ...HIT, n: 3}), B(1, [12, 8], [11, 7], {pe: LARGO, ox: 3})],
+  corpo: [B(-1, [4, 9], GE, {dy: 2, L: -2, pe: LARGO, ox: 1, n: 2}), B(-2, [3, 11], [11, 9], {dy: 3, L: 0, pe: BAIXO, ox: 3}), B(2, [18, 11], [9, 8], {dy: 3, pe: BAIXO, ox: 5, tr: [[4, 13], [11, 14], [16, 11]], ...HIT, n: 3}), B(0, GD, GE, {dy: 1, pe: LARGO, ox: 3})],
+  joelho: [B(-1, [12, 5], [15, 5], {pe: LARGO, ox: 2, n: 2}), B(1, [11, 9], [14, 9], {pe: [[10, 3, 13, 6], [5, 0]], L: -1, oy: -1, ox: 6, tr: [[4, 12], [9, 13], [12, 9]], ...HIT, n: 3}), B(0, GD, GE, {ox: 3})],
+  cruzado: [B(1, GD, [9, 9], {dy: 1, pe: LARGO, ox: 2, n: 2}), B(-2, [4, 8], [16, 6], {ct: [15, 10], pe: DIREITO, ox: 4, tr: [[8, 13], [19, 14], [17, 7]], ...HIT, n: 3}), B(-1, GD, [12, 8], {ox: 3})],
+  gancho: [B(-1, [6, 13], GE, {cm: [2, 12], dy: 3, pe: BAIXO, ox: 2, n: 3}), B(1, [13, 9], [10, 8], {cm: [9, 12], dy: 1, pe: LARGO, ox: 4, tr: [[7, 14], [12, 14], [13, 10]]}), B(2, [14, 1], [8, 9], {cm: [14, 8], pe: [[1, 1], [9, 0]], oy: -3, ox: 5, tr: [[9, 13], [18, 11], [15, 2]], sa: -90, ...HIT, treme: 1, n: 4}), B(0, GD, GE, {ox: 3})],
+  porCima: [B(-2, [0, 5], GE, {pe: LARGO, L: -2, ox: 1, n: 2}), B(-1, [7, -1], GE, {pe: LARGO, ox: 3, tr: [[0, 4], [2, -1], [6, -1]]}), B(2, [17, 8], [9, 8], {cm: [14, 6], dy: 2, pe: FUNDO, ox: 5, tr: [[7, -1], [17, -2], [17, 6]], ...HIT, n: 3}), B(0, GD, GE, {dy: 1, pe: LARGO, ox: 3})],
+  nocaute: [B(0, GD, [11, 7], {dy: 2, L: -2, pe: BAIXO, ox: 1, n: 2}), B(0, GD, [11, 8], {dy: 3, L: 1, pe: BAIXO, ox: 3, n: 2}), B(-1, [5, 13], GE, {cm: [1, 11], dy: 3, pe: BAIXO, ox: 4, n: 3}), B(2, [14, 4], [8, 9], {cm: [13, 9], pe: AVANCO, ox: 5, tr: [[6, 14], [17, 14], [15, 5]], sa: -90, ...HIT, treme: 1}), B(2, [13, -2], [7, 10], {cm: [13, 5], pe: AR, oy: -6, ox: 6, tr: [[15, 9], [16, 4], [14, 0]], sa: -90, n: 5}), B(0, GD, GE, {dy: 2, pe: BAIXO, ox: 4, n: 2})],
+  bigorna: [B(-1, [5, -1], [10, -1], {pe: LARGO, ox: 1, n: 3}), B(1, [15, 8], [14, 6], {dy: 2, pe: BAIXO, ox: 4, tr: [[7, -2], [18, -2], [16, 6]], ...HIT, treme: 1, n: 3}), B(0, GD, GE, {dy: 1, ox: 3})],
+  chao: [B(-1, [4, 2], [11, 1], {pe: LARGO, n: 3}), B(-1, [5, -1], [10, -1], {pe: AR, oy: -6, ox: 3, n: 2}), B(1, [14, 13], [15, 11], {dy: 3, pe: BAIXO, ox: 5, tr: [[10, -1], [19, 1], [16, 10]], ...HIT, po: 1, racha: 2, treme: 1, n: 3}), B(1, [14, 13], [15, 11], {dy: 3, pe: BAIXO, ox: 5, po: 2, racha: 2, n: 4})],
+  // Mestre Marcial
+  palma: [B(-1, [3, 11], [14, 7], {dy: 1, pe: LARGO, ox: 1, n: 2}), B(2, [18, 7], [6, 11], {dy: 1, pe: FUNDO, ox: 5, tr: [[5, 11], [11, 10], [16, 7]], ...HIT, n: 3}), B(-1, [4, 11], [14, 8], {dy: 1, pe: LARGO, ox: 3})],
+  frontal: [B(1, GD, GE, {pe: [[10, 3, 11, 6], [5, 0]], L: -1, ox: 2, n: 2}), B(1, [4, 10], [11, 8], {pe: [[18, 6], [5, 0]], L: -2, ox: 4, tr: [[9, 13], [15, 13], [18, 9]], ...HIT, n: 3}), B(1, GD, GE, {pe: [[10, 3, 11, 6], [5, 0]], L: -1, ox: 3})],
+  costasMao: [B(3, [8, 8], [11, 9], {pe: PASSO, ox: 2, n: 2}), B(-1, [17, 6], [2, 9], {pe: DIREITO, ox: 5, tr: [[-2, 9], [9, 14], [16, 7]], ...HIT, n: 3}), B(0, GD, GE, {dy: 1, ox: 3})],
+  giratorio: [B(3, [7, 9], [10, 9], {dy: 1, pe: PASSO, ox: 2, n: 2}), B(-1, [2, 9], [11, 8], {pe: [[8, 4, 10, 7], [5, 0]], L: -1, ox: 3}), B(1, [1, 11], [9, 9], {pe: [[17, 10], [5, 0]], L: -3, ox: 5, tr: [[-1, 10], [9, 17], [18, 5]], ...HIT, treme: 1, n: 3}), B(1, [3, 10], [10, 8], {pe: [[11, 4, 12, 7], [5, 0]], L: -2, ox: 4}), B(0, GD, GE, {dy: 1, ox: 3})],
+  voadora: [B(-1, [3, 10], [11, 9], {dy: 3, pe: BAIXO, n: 3}), B(-1, [4, 7], [12, 5], {pe: [[4, 3, 8, 4], [9, 3, 11, 5]], oy: -6, ox: 2, n: 2}), B(1, [2, 8], [10, 6], {pe: [[18, 5], [5, 3, 9, 4]], L: -2, oy: -5, ox: 7, tr: [[1, 5], [8, 7], [15, 7]], ...HIT, treme: 1, n: 5}), B(0, [3, 11], [13, 8], {dy: 3, pe: BAIXO, ox: 5, po: 1, n: 2})],
+};
+const ESCOLA = {
+  fighter: ['Lutador: briga', SOCO.jab, SOCO.direto, SOCO.joelho, SOCO.cruzado, SOCO.gancho],
+  pugilist: ['Pugilista: boxe', SOCO.jab2, SOCO.corpo, SOCO.cruzado, SOCO.porCima, SOCO.nocaute],
+  martial: ['Mestre Marcial: palma e chutes', SOCO.palma, SOCO.frontal, SOCO.costasMao, SOCO.giratorio, SOCO.voadora],
+}, LUVAS = ['punho', 'gloves', 'james_gloves', 'gauntlets', 'sai'];
+/** a manopla de pedra pesa: na briga, bate com os dois punhos e termina no chão */
+const ESCOLA_MANOPLA = {fighter: ['Lutador: briga', SOCO.direto, SOCO.bigorna, SOCO.cruzado, SOCO.gancho, SOCO.chao]};
+for (const [e, [nome, ...l]] of Object.entries(ESCOLA)) { ESTILO[e] = [nome, [...l[0], guarda()]]; COMBO[e] = l; }
+/** a luva de um item na mão do Lutador: escola = fighter (sem subclasse), pugilist ou martial */
+const daEscola = (p, escola) => ({...p, id: escola + '_' + p.id, base: p.id, estilo: escola, golpes: p.id == 'gauntlets' && ESCOLA_MANOPLA[escola]?.slice(1)});
 /** quadros do combo de n golpes; n = 0 é o golpe simples */
-const quadrosCombo = (p, n) => { if (!n) return quadrosGolpe(p); const l = COMBO[p.estilo], v = [...l.slice(0, n - 1), l[4]];
-  return [...v.flatMap((g, j) => g.map(k => ({...k, golpe: j + 1}))), /^(joga|arrem)/.test(p.estilo) ? {...FIM, a: null} : FIM].flatMap((k, i) => Array(k.n).fill({...k, passo: i})); };
+const quadrosCombo = (p, n) => { if (!n) return quadrosGolpe(p); const l = p.golpes || COMBO[p.estilo], v = [...l.slice(0, n - 1), l[4]];
+  return [...v.flatMap((g, j) => g.map(k => ({...k, golpe: j + 1}))), /^(joga|arrem)/.test(p.estilo) ? {...FIM, a: null} : ESCOLA[p.estilo] ? guarda() : FIM].flatMap((k, i) => Array(k.n).fill({...k, passo: i})); };
 /** todos os quadros do golpe, já repetidos no tempo de 1/24 s */
-const quadrosGolpe = p => ESTILO[p.estilo][1].flatMap((k, i) => Array(k.n).fill({...k, passo: i}));
+const quadrosGolpe = p => (p.golpes ? [...p.golpes[0], guarda()] : ESTILO[p.estilo][1]).flatMap((k, i) => Array(k.n).fill({...k, passo: i}));

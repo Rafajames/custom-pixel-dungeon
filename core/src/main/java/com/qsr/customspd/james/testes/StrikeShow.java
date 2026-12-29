@@ -32,7 +32,7 @@ import java.util.ArrayList;
 public class StrikeShow {
 
 	private static final String WHAT = System.getenv("JAMES_VITRINE") == null ? "" : System.getenv("JAMES_VITRINE");
-	public static final boolean ALL = WHAT.startsWith("golpes_"), ON = ALL || WHAT.equals("golpes");
+	public static final boolean ALL = WHAT.startsWith("golpes_"), ON = ALL || WHAT.equals("golpes") || WHAT.equals("lutador_filme") || WHAT.equals("clerigo_filme");
 
 	private static Mob target;
 	private static int hits, best, blows;
@@ -107,7 +107,11 @@ public class StrikeShow {
 	}
 
 	private static void enter(HeroClass c) {
-		SimShow.add("entrar " + c, () -> Sim.enter(c, HeroSubClass.NONE, 20, 20), SimShow::inRoom, 10);
+		enter(c, HeroSubClass.NONE);
+	}
+
+	private static void enter(HeroClass c, HeroSubClass sub) {
+		SimShow.add("entrar " + c + " " + sub, () -> Sim.enter(c, sub, 20, 20), SimShow::inRoom, 10);
 		SimShow.add("pronto " + c, () -> { target = null; Cheats.set(Cheats.GOD, true); Sim.setStrength(30); }, () -> true, 2);
 	}
 
@@ -142,16 +146,15 @@ public class StrikeShow {
 	}
 
 	static void script() {
-		if (ALL) everything(); else film();
+		if (WHAT.equals("golpes_lutador")) fighterCheck(); else if (ALL) everything(); else if (WHAT.equals("lutador_filme")) fighter(); else if (WHAT.equals("clerigo_filme")) cleric(); else film();
 	}
 
 	private static void everything() {
 		if (WHAT.equals("golpes_andar")) { enter(HeroClass.WARRIOR); walk(); return; }
 		ArrayList<Item> melee = weapons(false), far = weapons(true);
 		HeroClass[] cls = HeroClass.values();
-		int n = 0, per = melee.size() / (cls.length - 1) + 1, perFar = far.size() / (cls.length - 1) + 1;
+		int n = 0, per = melee.size() / cls.length + 1, perFar = far.size() / cls.length + 1;
 		for (HeroClass c : cls) {
-			if (c == HeroClass.CLERIC) continue;
 			if (WHAT.length() == 12 && n % 3 != WHAT.charAt(11) - '1') { n++; continue; }
 			enter(c);
 			for (int i = n * per; i < Math.min(melee.size(), (n + 1) * per); i++) {
@@ -181,10 +184,6 @@ public class StrikeShow {
 			n++;
 		}
 		walk();
-		//o Clérigo fica como no Shattered
-		enter(HeroClass.CLERIC);
-		attacks("clérigo", 3, null, 0);
-		SimShow.add("clérigo", () -> SimShow.need(blows == 0 || Strike.melee(Dungeon.hero, target.pos) == null, "o Clérigo usa o ataque do Shattered e o dano chega: " + (target.HT - target.HP)), () -> true, 1);
 	}
 
 	private static void walk() {
@@ -205,8 +204,11 @@ public class StrikeShow {
 	}
 
 	private static void scene(HeroClass c, String text, Class<? extends Item> weapon, boolean ranged, int side) {
-		SimShow.film = false;
-		enter(c);
+		scene(c, HeroSubClass.NONE, text, weapon, ranged, side);
+	}
+
+	private static void scene(HeroClass c, HeroSubClass sub, String text, Class<? extends Item> weapon, boolean ranged, int side) {
+		enter(c, sub);
 		final Item[] far = new Item[1];
 		SimShow.add("arma", () -> {
 			if (weapon != null) {
@@ -225,8 +227,45 @@ public class StrikeShow {
 			Camera.main.snapTo(Dungeon.hero.sprite.center());
 		}, () -> true, 25);
 		SimShow.add("gravar", () -> { SimShow.film = true; Game.fixedStep = 1 / 30f; SimShow.say(text); }, () -> true, 6);
-		attacks(text, 5, ranged ? far : null, side);
+		attacks(text, text.contains("especial") ? 1 : 5, ranged ? far : null, side);
+		if (text.contains("especial")) SimShow.add("especial", () -> {
+			com.qsr.customspd.james.SpecialFx.test((HeroSprite) Dungeon.hero.sprite, target);
+		}, () -> true, 50);
 		SimShow.add("cortar", () -> { SimShow.film = false; Game.fixedStep = 0; }, () -> true, 1);
+	}
+
+	private static void fighter() {
+		HeroSubClass[] subs = {HeroSubClass.NONE, HeroSubClass.PUGILIST, HeroSubClass.MARTIAL};
+		String[] names = {"Lutador", "Pugilista", "Mestre Marcial"};
+		for (int i = 0; i < 3; i++) scene(HeroClass.FIGHTER, subs[i], names[i] + ": luvas", null, false, 0);
+		for (int i = 0; i < 3; i++) scene(HeroClass.FIGHTER, subs[i], names[i] + ": especial", null, false, 0);
+		for (int i = 0; i < 3; i++) scene(HeroClass.FIGHTER, subs[i], names[i] + ": manopla", com.qsr.customspd.items.weapon.melee.Gauntlet.class, false, 1);
+		for (int i = 0; i < 3; i++) scene(HeroClass.FIGHTER, subs[i], names[i] + ": sai", com.qsr.customspd.items.weapon.melee.Sai.class, false, 0);
+	}
+
+	/** o Lutador e as duas subclasses, com cada luva e de mãos vazias */
+	private static void fighterCheck() {
+		for (HeroSubClass sub : new HeroSubClass[]{HeroSubClass.NONE, HeroSubClass.PUGILIST, HeroSubClass.MARTIAL}) {
+			enter(HeroClass.FIGHTER, sub);
+			int i = 0;
+			for (Item w : new Item[]{null, new com.qsr.customspd.james.Weapons.CombatGloves(), new com.qsr.customspd.items.weapon.melee.Gloves(),
+					new com.qsr.customspd.items.weapon.melee.Sai(), new com.qsr.customspd.items.weapon.melee.Gauntlet()}) {
+				String name = sub + " com " + (w == null ? "nada" : w.getClass().getSimpleName());
+				SimShow.add("arma", () -> { if (w == null) Dungeon.hero.belongings.weapon = null; else hold(w); }, () -> true, 1);
+				attacks(name, 7, null, i++);
+				check(name, 7, true);
+			}
+		}
+	}
+
+	private static void cleric() {
+		scene(HeroClass.CLERIC, "Clérigo: maça", com.qsr.customspd.items.weapon.melee.Mace.class, false, 0);
+		scene(HeroClass.CLERIC, "Clérigo: porrete", com.qsr.customspd.james.Weapons.Cudgel.class, false, 1);
+		scene(HeroClass.CLERIC, "Clérigo: martelo de guerra", com.qsr.customspd.items.weapon.melee.WarHammer.class, false, 0);
+		scene(HeroClass.CLERIC, "Clérigo: espada longa", com.qsr.customspd.items.weapon.melee.Longsword.class, false, 1);
+		scene(HeroClass.CLERIC, "Clérigo: lança", com.qsr.customspd.items.weapon.melee.Spear.class, false, 0);
+		scene(HeroClass.CLERIC, "Clérigo: escudo grande", com.qsr.customspd.items.weapon.melee.Greatshield.class, false, 0);
+		scene(HeroClass.CLERIC, "Clérigo: azagaia", com.qsr.customspd.items.weapon.missiles.Javelin.class, true, 1);
 	}
 
 	private static void film() {
