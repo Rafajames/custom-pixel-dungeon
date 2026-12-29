@@ -668,7 +668,7 @@ public class AutoTest {
 			for (int i = 0; i < Cheats.KEYS.length; i++) Cheats.set(i, i == 0 || i == 1);
 			if (index < 0) {
 				SPDSettings.intro(false);
-				GamesInProgress.selectedClass = Explorador.ON ? Explorador.heroClass() : PotionShow.ON ? HeroClass.ALCHEMIST : SpecialShow.ON ? SpecialShow.heroClass() : ExclusiveShow.ON ? ExclusiveShow.heroClass() : CrownShow.ON ? CrownShow.heroClass() : ArmsShow.ON ? HeroClass.DUELIST : TierPowerShow.ON ? TierPowerShow.heroClass() : StaffShow.ON || HeroShow.ON ? HeroClass.MAGE : SniperShow.ON ? HeroClass.HUNTRESS : SpikeShow.ON || MetaShow.ON || WindShow.ON || GrassShow.ON ? HeroClass.DRUID : CopyShow.ON || CopyGearCheck.ON || KnightShow.ON ? HeroClass.SUMMONER : FistShow.ON || DanoShow.ON || MasterShow.ON ? HeroClass.FIGHTER : DruidShow.ON || GroveShow.ON ? HeroClass.DRUID : MineShow.ON ? HeroClass.WARRIOR : HeroClass.ARCHER;
+				GamesInProgress.selectedClass = Explorador.ON ? Explorador.heroClass() : PotionShow.ON ? HeroClass.ALCHEMIST : SpecialShow.ON ? SpecialShow.heroClass() : ExclusiveShow.ON ? ExclusiveShow.heroClass() : CrownShow.ON ? CrownShow.heroClass() : ArmsShow.ON ? HeroClass.DUELIST : TierPowerShow.ON ? TierPowerShow.heroClass() : StaffShow.ON || HeroShow.ON ? HeroClass.MAGE : SniperShow.ON ? HeroClass.HUNTRESS : SpikeShow.ON || MetaShow.ON || WindShow.ON || GrassShow.ON ? HeroClass.DRUID : CopyShow.ON || CopyGearCheck.ON || KnightShow.ON ? HeroClass.SUMMONER : FistShow.ON || DanoShow.ON || MasterShow.ON ? HeroClass.FIGHTER : DruidShow.ON || GroveShow.ON || GuardianShow.ON ? HeroClass.DRUID : MineShow.ON ? HeroClass.WARRIOR : HeroClass.ARCHER;
 				GamesInProgress.curSlot = 1;
 				Dungeon.hero = null;
 				Dungeon.daily = Dungeon.dailyReplay = false;
@@ -709,6 +709,10 @@ public class AutoTest {
 		}
 		if (MineShow.busy()) {
 			MineShow.frame(DIR);
+			return;
+		}
+		if (GuardianShow.busy()) {
+			GuardianShow.frame(DIR);
 			return;
 		}
 		if (GroveShow.busy()) {
@@ -800,6 +804,7 @@ public class AutoTest {
 				else if (BowShow.ON) BowShow.frame(DIR);
 				else if (DruidShow.ON) DruidShow.frame(DIR);
 				else if (GroveShow.ON) GroveShow.frame(DIR);
+				else if (GuardianShow.ON) GuardianShow.frame(DIR);
 				else if (MineShow.ON) MineShow.frame(DIR);
 				else if (MasterShow.ON) MasterShow.frame(DIR);
 				else if (FistShow.ON) FistShow.frame(DIR);
