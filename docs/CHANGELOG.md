@@ -1,5 +1,13 @@
 # Changelog
 
+## Versão 1.13: cada arma com o seu golpe
+
+- **Cada arma ataca do seu jeito**, com o corpo girando e os dois braços: o martelo desce de cima e bate no chão, a besta fica
+  deitada, o arco é puxado antes de soltar a flecha.
+- **Combo de cinco golpes para todos os heróis:** ao atacar em seguida, cada turno mostra o golpe seguinte. O dano é o mesmo.
+  Andar ou trocar de arma recomeça o combo. O Clérigo continua como no Shattered.
+- **Conserto:** o Alquimista mostrava uma mão a mais no ataque.
+
 ## Versão 1.12: sala de simulação e mais fragmentos
 
 - **Sala de simulação**, no Modo James da tela inicial: uma sala grande para testar qualquer herói, nível, talento, item,
