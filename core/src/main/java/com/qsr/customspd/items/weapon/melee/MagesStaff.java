@@ -527,6 +527,13 @@ public class MagesStaff extends MeleeWeapon {
 		}
 	};
 
+	/** as partículas da varinha guardada, para o cajado na mão do Mago (james/MageCast) */
+	public Emitter wandGlow() {
+		Emitter e = new Emitter();
+		if (wand != null) e.pour(StaffParticleFactory, 0.05f);
+		return e;
+	}
+
 	private final Emitter.Factory StaffParticleFactory = new Emitter.Factory() {
 		@Override
 		//reimplementing this is needed as instance creation of new staff particles must be within this class.

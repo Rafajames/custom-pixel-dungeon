@@ -145,6 +145,9 @@ Notas: [varinhas.md](varinhas.md), [cenario.md](cenario.md).
 | `StaffSpecial` | Especial de área e ataque de 10 cargas |
 | `StaffArt` | Desenho dos disparos do cajado, ponto a ponto |
 | `StaffFx` | Animação dos disparos do cajado |
+| `MageCast` | Movimento do Mago com o cajado e o círculo nos pés |
+| `StormArt` | Desenho da Chuva de Meteoros, ponto a ponto |
+| `MeteorStorm` | Chuva de Meteoros na tela: ordem dos impactos e o golpe |
 | `RockShot` | Desenho da pedra da varinha de terra |
 | `WindWand` | Varinha do Vento |
 | `VoidHole` | Buraco da Varinha do Vazio |

@@ -183,9 +183,13 @@ public class StaffSpecial {
 	public static void chargeExtra(final Wand wand, int target, final Callback then) {
 		Hero hero = Dungeon.hero;
 		final Group parent = hero.sprite.parent;
-		showStaff(wand, hero, target, CHARGE, true);
+		//Chuva de Meteoros: o movimento do vídeo do James (28/12); o MeteorStorm diz até quando o Mago fica apontando
+		final boolean storm = wand instanceof WandOfFireblast && MageCast.can(wand, hero);
+		final float charge = storm ? MAGE : CHARGE;
+		if (storm) caster = MageCast.ritual(hero, staffOf(wand), target, color(wand), charge, charge + 1f, true);
+		else showStaff(wand, hero, target, charge, true);
 		Sample.INSTANCE.play(Assets.Sounds.CHARGEUP);
-		parent.add(new Tweener(parent, CHARGE) {
+		parent.add(new Tweener(parent, charge) {
 			@Override
 			protected void updateValues(float progress) {}
 
@@ -207,7 +211,8 @@ public class StaffSpecial {
 		final int center = c;
 
 		final Group parent = hero.sprite.parent;
-		showStaff(wand, hero, center, SHORT, false);
+		if (MageCast.can(wand, hero)) MageCast.ritual(hero, staffOf(wand), center, shotColor(wand), SHORT, SHORT + 0.5f, false);
+		else showStaff(wand, hero, center, SHORT, false);
 		Sample.INSTANCE.play(Assets.Sounds.CHARGEUP);
 		parent.add(new Tweener(parent, SHORT) {
 			@Override
@@ -719,6 +724,22 @@ public class StaffSpecial {
 
 	/** tempo de carga antes do disparo */
 	//carga longa: o especial demora para sair, e o poder gira na ponta da varinha enquanto carrega (pedido do James)
+	/** quanto o Mago leva para girar o cajado antes da Chuva de Meteoros */
+	private static final float MAGE = 0.6f;
+	private static MageCast caster = null;
+
+	/** chuva de meteoros caindo; o Mago aponta até o último impacto */
+	public static void storm(int impact, int radius, boolean fromRight, Callback hit) {
+		float last = MeteorStorm.cast(impact, radius, fromRight, hit);
+		if (caster != null) caster.hold(last + 0.15f);
+		caster = null;
+	}
+
+	/** tiro comum do Cajado do Mago: gira o cajado junto com o disparo */
+	public static void swing(Wand wand, Hero hero, int target) {
+		if (MageCast.can(wand, hero)) MageCast.quick(hero, staffOf(wand), target, shotColor(wand));
+	}
+
 	private static final float CHARGE = 1.6f, SHORT = 0.6f, RELEASE = 0.35f, BACK = 0.15f;
 	/** cores da base do anel: a energia começa colorida e chega na varinha com a cor do poder */
 	private static final int[] RAINBOW = {0x55FFEE, 0x66FF88, 0xCC66FF, 0x5588FF, 0xFF77DD, 0xFFEE66};
@@ -754,6 +775,11 @@ public class StaffSpecial {
 
 	/** tamanho da varinha na mão (o ícone tem 16 px; o herói, 12x15) */
 	private static final float WAND_SCALE = 0.5f;
+
+	/** cor do tiro do cajado: a da varinha, menos no fogo azul */
+	private static int shotColor(Wand w) {
+		return w instanceof WandOfFireblast && Elements.blue(w.buffedLvl()) ? 0x3A7BFF : color(w);
+	}
 
 	private static int color(Wand w) {
 		if (w instanceof WandOfFireblast || w instanceof Staves.Meteor) return 0xFF8822;
