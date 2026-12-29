@@ -62,3 +62,5 @@ Pedido do James (29/12): página com botões para ver todos os heróis no mesmo 
 - `tools/visualizador/grande/`: `recorta.py` (limpa a folha), `lutador.png`, `grande.js` (golpes). Aba "Lutador detalhado" no visualizador.
 - No jogo: `james/BigArt.java`, `ON = false`; só a vitrine `grande_filme` liga. Falta para valer: corrida com a outra perna, cores por
   armadura, arma na mão, retratos e menus, e decidir se os outros heróis e os inimigos também mudam (hoje só ele destoa).
+- **James (29/12, 17:12):** gostou da animação, mas o detalhado fica "desconexo" do resto do jogo. Quer um meio-termo nos personagens: 30 pixels de
+  altura, 2 por ponto do jogo. Prompt e anexos em `/mnt/project-files/personagens-folhas/meio-termo/`; esperando a folha dos 12 parados.
