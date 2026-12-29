@@ -1,5 +1,16 @@
 # Changelog
 
+## Versão 1.10: o Guardião do Bosque
+
+- **Chefe novo na fase especial da Druida:** quando as mudas aguentam os 10 turnos, acorda o Guardião do Bosque, um golem de
+  pedra com uma árvore nas costas. A Semente Ancestral agora cai dele.
+- **A luta tem três fases.** Na primeira, ele esmaga o chão e faz o tremor do urso. Na segunda, presas de lava saem do chão, que
+  fica em brasa por 3 turnos. Na terceira, a lava sai em três direções.
+- O chão mostra onde ele vai bater, e as pedras do círculo protegem do tremor e da lava.
+- **O Mago gira o cajado para atacar**, e o ataque especial abre um círculo na cor da magia. A Chuva de Meteoros mira cada inimigo, e o maior
+  meteoro cai por último.
+- **Conserto:** o jogo podia fechar para quem usava a coroa, passava do nível 30 e bebia a Inspiração Divina.
+
 ## Versão 1.9: o frasco do Alquimista
 
 - **Frasco surpresa com efeito sorteado a cada arremesso:** Corrosivo, Grudento, Fumaça, Enjoo ou Instável. Os efeitos são mais fracos que os das poções preparadas.

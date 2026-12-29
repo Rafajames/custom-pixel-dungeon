@@ -196,7 +196,7 @@
 - Medida que decidiu (vitrine `equilibrio` com `JAMES_FORMAS=1 JAMES_DEFESA=1 JAMES_ESPECIAL=0`), nível 50, dano / vida perdida por
   turno: raio 116/55, grama 81/37, pedra 69/46, gelo 61/42, ar 55/68, fogo 41/108.
 
-## Guardião do Bosque (pedido do James em 28/12, aprovado por ele em 28/12 ("Perfeito"), em branch, para a próxima versão)
+## Guardião do Bosque (pedido do James em 28/12, aprovado por ele em 28/12 ("Perfeito"), publicado na 1.10)
 - James mandou o vídeo de um golem de pedra com uma árvore nas costas: "Quero fazer esse inimigo para a druida na fase
   especial de 4 tier" e "Use as mesmas animações do Golem que mandei".
 - 28/12, vendo a 1ª versão: "Coloque mais detalhes no personagem pode fazer igual e mude as cores, deixe mais sombrio".

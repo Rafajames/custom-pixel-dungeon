@@ -171,7 +171,8 @@ public class PotionOfDivineInspiration extends ExoticPotion {
 		}
 
 		public boolean isBoosted( int tier ){
-			return boostedTiers[tier];
+			//as faixas 5 e 6 não têm bônus desta poção (o índice passava do fim e o jogo fechava)
+			return tier < boostedTiers.length && boostedTiers[tier];
 		}
 
 	}
