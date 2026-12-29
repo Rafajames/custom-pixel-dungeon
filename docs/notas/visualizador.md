@@ -15,4 +15,4 @@ Pedido do James (29/12): página com botões para ver todos os heróis no mesmo 
 - Os ajustes de encaixe feitos na página ficam só no aparelho do James; ele copia o texto e manda na conversa.
 
 ## Falta
-- Alquimista: no quadro 19 da folha (ataque e conjurar) sobra um ponto de mão, em todas as armaduras. Ainda não corrigido.
+- Alquimista: a mão a mais do quadro 19 (ataque e conjurar) foi corrigida em 29/12 no branch, sem publicar; espera o ok do James.
