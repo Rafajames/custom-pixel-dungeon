@@ -78,6 +78,7 @@ public class Scaling {
 	/** número mostrado do andar atual; nas missões (fora do caminho) conta o andar mais fundo já visitado */
 	public static int floor() {
 		if (Dungeon.layout == null || Dungeon.levelName == null || Dungeon.depth <= 0) return 0;
+		if (Sim.on()) return Sim.floor();
 		int number = Floors.number(Dungeon.levelName);
 		return number == 0 ? Dungeon.deepestNumber() : number;
 	}
@@ -103,8 +104,8 @@ public class Scaling {
 		float e = table(what);
 		if (e <= 1f) return e;
 		String name = Dungeon.levelName;
-		if ("lich".equals(Bosses.themeKind(name))) return LICH;
-		boolean boss = Bosses.arenaFloor(name) || Floors.number(name) > 0 && !Floors.common(name);
+		if ("lich".equals(Sim.on() ? Sim.arena() : Bosses.themeKind(name))) return LICH;
+		boolean boss = Sim.on() ? Sim.bossFight() : Bosses.arenaFloor(name) || Floors.number(name) > 0 && !Floors.common(name);
 		return boss ? 1f + (e - 1f) * bossPart(floor()) : e;
 	}
 

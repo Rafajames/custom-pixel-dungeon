@@ -394,6 +394,8 @@ public class GameScene extends PixelScene {
 			bringToFront(status);
 		}
 
+		if (com.qsr.customspd.james.Sim.on()) add( new com.qsr.customspd.james.SimHud() );
+
 		toolbar = new Toolbar();
 		toolbar.camera = uiCamera;
 		add( toolbar );

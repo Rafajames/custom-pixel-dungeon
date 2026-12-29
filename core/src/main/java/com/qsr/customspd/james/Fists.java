@@ -619,6 +619,7 @@ public class Fists extends Item {
 	}
 
 	public int energy(){ return energy; }
+	void fill(){ energy = 100; }
 
 	/** dano do arco do Arqueiro (o tiro comum), base dos poderes do arco */
 	static int bowDamage(Hero hero, Char target){

@@ -891,6 +891,7 @@ public abstract class Char extends Actor {
 		//um golpe só nunca mata o herói de vida cheia (o que o escudo segurou não conta)
 		dmg = com.qsr.customspd.james.ClassEdge.blow(this, dmg);
 		HP -= dmg;
+		com.qsr.customspd.james.Sim.onDamage(this, dmg + shielded);
 
 		if (HP > 0 && buff(Grim.GrimTracker.class) != null){
 

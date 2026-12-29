@@ -74,6 +74,10 @@ Notas: [poderes-talentos.md](poderes-talentos.md), [personagens/](personagens/).
 | `WindWaves` | Druida Elemental: desenho do vento |
 | `MetaForm` | Druida Metamorfa: lobo, urso e pássaro |
 | `AnimalPowers` | Druida Metamorfa: especial de cada animal |
+| `Sim` | Sala de simulação: herói, inimigos, chefes, andar, medidor de dano. Nota: `sala-simulacao.md` |
+| `SimHud` | Sala de simulação: botão Sala e contador na tela |
+| `WndSim` | Sala de simulação: menu e páginas |
+| `WndSimList` | Lista rolável com desenho, nome e nota (usada pela sala) |
 | `Grove` | Druida: missão do Bosque Escondido, que abre a faixa 4 |
 | `Trials` | Fases próprias da 4ª região (Guerreiro, Besteiro, Espectral): quem dá, passagem e andamento; quem vence abre a faixa 4. Mapas em `levels/TrialLevel` |
 | `TrialTalents` | Os 3 talentos da faixa 4 de cada fase própria (Guerreiro, Besteiro, Espectral) |
@@ -283,6 +287,7 @@ Não mudam a partida. Nota: [publicacao-ci.md](publicacao-ci.md). As prévias ro
 | `testes/GroveShow` | Prévia do Bosque Escondido. Vitrine `bosque` |
 | `testes/TrialShow` | Prévia das fases próprias. Vitrine `prova:WARRIOR`, `prova:ARCHER`, `prova:SPECTRAL` |
 | `testes/GuardianShow` | Prévia do Guardião do Bosque. Vitrine `guardiao` |
+| `testes/SimShow` | Sala de simulação. Vitrine `sala` (filme dos menus) e `sala_tudo` (confere tudo; `sala_tudo1` a `4` em partes) |
 | `testes/MineCheck` | Teste rápido das minas: 12 mapas de cada, gravar e reabrir, entrega e recompensas |
 | `testes/MineShow` | Prévia das minas, da conversa às recompensas. Vitrines `mina` (cristais), `mina_gnoll` e `mina_fungo` |
 | `testes/MasterShow` | Prévia do Pergaminho dos Três Mestres. Vitrine `mestres` |

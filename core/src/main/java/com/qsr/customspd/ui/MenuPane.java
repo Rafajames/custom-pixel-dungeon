@@ -78,7 +78,8 @@ public class MenuPane extends Component {
 		depthIcon = IconUtils.get(Dungeon.level.feeling);
 		add(depthIcon);
 
-		depthText = new BitmapText( Dungeon.floorLabel(), PixelScene.pixelFont);
+		depthText = new BitmapText( java.text.Normalizer.normalize(Dungeon.floorLabel(), java.text.Normalizer.Form.NFD).replaceAll("\\p{M}", ""), //a fonte não tem acentos
+				 PixelScene.pixelFont);
 		depthText.hardlight( 0xCACFC2 );
 		depthText.measure();
 		add( depthText );

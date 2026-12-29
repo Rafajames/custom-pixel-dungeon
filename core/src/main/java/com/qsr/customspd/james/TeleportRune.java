@@ -142,7 +142,7 @@ public class TeleportRune extends Item {
 			GLog.w(Tr.t("The rune is out of charges."));
 			return;
 		}
-		if (full() && !WndRuneTown.towns().isEmpty()) GameScene.show(new WndRuneTown(this, hero));
+		if (full() && !Sim.on() && !WndRuneTown.towns().isEmpty()) GameScene.show(new WndRuneTown(this, hero));
 		else choosePlace(hero);
 	}
 

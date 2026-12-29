@@ -74,6 +74,8 @@ Ferramentas de teste e cenas de prévia ficam em `james/testes/`.
 - Prévia: `vitrine=arco` (`BowShow.java`).
 - Nota: `docs/notas/personagens/arqueiro.md`.
 
+- **Testar na sala de simulação** (`docs/notas/sala-simulacao.md`): o personagem novo entra sozinho na lista de heróis. Não montar outra sala.
+
 ## 7. Modelo: Lutador (`FIGHTER`)
 - Poderes por nível no menu da Faixa do Campeão, dano soma as Luvas de Combate.
 - Talentos próprios em `FighterTalents.java`; ícones próprios de subclasse e habilidade.

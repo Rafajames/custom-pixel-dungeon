@@ -34,20 +34,25 @@ public class HardFloors {
 		return after - before == 4 ? since == 2 : since % 5 == 3 && after - number >= 2;
 	}
 
+	/** o número do andar atual; na sala de simulação, o do andar simulado */
+	private static int number() {
+		return Sim.on() ? Sim.floor() : Floors.number(Dungeon.levelName);
+	}
+
 	/** o andar atual é puxado? Nas missões, fora do caminho, não */
 	public static boolean here() {
-		return Dungeon.layout != null && at(Floors.number(Dungeon.levelName));
+		return Dungeon.layout != null && at(number());
 	}
 
 	/** quanto da força o andar atual usa: 0 fora dos puxados, um pouco mais da metade no 10, 1 do 15 em diante */
 	private static float part() {
 		if (!here()) return 0f;
-		return Math.min(1f, 0.5f + 0.5f * (Floors.number(Dungeon.levelName) - FROM) / (FULL - FROM));
+		return Math.min(1f, 0.5f + 0.5f * (number() - FROM) / (FULL - FROM));
 	}
 
 	/** do 106 em diante todo andar já pede mais: o puxado soma metade da força, e o número de inimigos igual */
 	private static final int LATE = 106;
-	private static float late() { return part() * (Floors.number(Dungeon.levelName) >= LATE ? 0.5f : 1f); }
+	private static float late() { return part() * (number() >= LATE ? 0.5f : 1f); }
 
 	public static float hp()     { return 1f + HP * late(); }
 	public static float damage() { return 1f + DMG * late(); }

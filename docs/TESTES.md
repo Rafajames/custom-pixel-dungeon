@@ -23,6 +23,7 @@ Os testes que precisam do jogo aberto ficam em `james/testes/`: lista em [notas/
 ## Pelo botão ou pelo terminal
 - `bash scripts/check.sh`: checagem de segundos, sem rede.
 - `bash tools/ciclo.sh rapido` testa o branch no GitHub; `completo` joga os 137 andares (mudança em mapas).
+- Testar um personagem, inimigo, poder ou chefe: usar a sala de simulação (`docs/notas/sala-simulacao.md`), não montar outra.
 - Prévia: Actions → Teste dos andares → Run workflow, campo `vitrine` (nomes no índice). Quadros no branch `relatorio`.
 
 ## Montar e testar no computador do Claude

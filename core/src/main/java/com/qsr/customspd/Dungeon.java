@@ -182,6 +182,7 @@ public class Dungeon {
 		int n = com.qsr.customspd.james.Floors.number(target);
 		if (n > 0) return String.valueOf(n);
 		if (target != null && target.startsWith("missao")) return Tr.t("Quest");
+		if (com.qsr.customspd.james.Sim.LEVEL.equals(target)) return Tr.t("Simulation room");
 		if (com.qsr.customspd.james.Grove.LEVEL.equals(target)) return Tr.t("Hidden Grove");
 		com.qsr.customspd.james.Trials.Trial trial = com.qsr.customspd.james.Trials.at(target);
 		if (trial != null) return Tr.t(trial.title);
@@ -194,12 +195,14 @@ public class Dungeon {
 
 	/** número do andar atual; fora do caminho principal (povoado, missão), o do mais fundo já visitado */
 	public static int floorNumber(){
+		if (com.qsr.customspd.james.Sim.on()) return com.qsr.customspd.james.Sim.floor();
 		int n = com.qsr.customspd.james.Floors.number(levelName);
 		return n > 0 ? n : deepestNumber();
 	}
 
 	/** Andar mais fundo já visitado, na mesma contagem mostrada na tela (depth é só a região). */
 	public static int deepestNumber(){
+		if (com.qsr.customspd.james.Sim.on()) return com.qsr.customspd.james.Sim.floor();
 		int best = com.qsr.customspd.james.Floors.number(levelName);
 		if (visited != null) for (String name : visited) best = Math.max(best, com.qsr.customspd.james.Floors.number(name));
 		return best;
@@ -348,6 +351,7 @@ public class Dungeon {
 		GamesInProgress.selectedClass.initHero( hero );
 		com.qsr.customspd.james.StartKit.give();
 		com.qsr.customspd.james.Ending.applyCarry();
+		com.qsr.customspd.james.Sim.begin();
 	}
 
 	public static boolean isChallenged( int mask ) {
@@ -371,7 +375,8 @@ public class Dungeon {
 			}
 		}
 		
-		Level level = com.qsr.customspd.james.boss.Bosses.levelFor(levelName);
+		Level level = com.qsr.customspd.james.Sim.newLevel();
+		if (level == null) level = com.qsr.customspd.james.boss.Bosses.levelFor(levelName);
 		if (level != null) {
 			//andar de chefe (arena ou chefe de região sorteado)
 		} else if (layout.getDungeon().get(levelName).getType() == LevelType.REGULAR) {
@@ -787,6 +792,7 @@ public class Dungeon {
 			}
 
 		}
+		com.qsr.customspd.james.Sim.loaded();
 	}
 	
 	public static Level loadLevel( int save ) throws IOException {

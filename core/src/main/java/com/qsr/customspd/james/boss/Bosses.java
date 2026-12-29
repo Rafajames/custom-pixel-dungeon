@@ -412,6 +412,7 @@ public class Bosses {
 
 	/** escadas: true se o andar de chefe tratou a escada */
 	public static boolean blockTransition(LevelTransition t) {
+		if (com.qsr.customspd.james.Sim.blockTransition(t)) return true;
 		if (com.qsr.customspd.james.FakeAmulet.blocks(t)) return true;
 		if (com.qsr.customspd.james.Grove.blockTransition(t)) return true;
 		if (com.qsr.customspd.james.Trials.blockTransition(t)) return true;

@@ -72,6 +72,7 @@ public class TitleScene extends PixelScene {
 	public void create() {
 		
 		super.create();
+		com.qsr.customspd.james.Sim.leave();
 
 		Music.INSTANCE.playTracks(
 				new String[]{Assets.Music.THEME_1, Assets.Music.THEME_2},

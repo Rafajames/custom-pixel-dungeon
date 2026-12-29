@@ -121,6 +121,7 @@ public enum Catalog {
 	}
 	
 	public static void setSeen(Class<? extends Item> itemClass){
+		if (com.qsr.customspd.james.Sim.on()) return;
 		for (Catalog cat : values()) {
 			if (cat.seen.containsKey(itemClass) && !cat.seen.get(itemClass)) {
 				cat.seen.put(itemClass, true);

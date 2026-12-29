@@ -2018,6 +2018,14 @@ public class Hero extends Char {
 		}
 	}
 	
+	/** só na sala de simulação (james/Sim) */
+	public void loseLevels( int levels ) {
+		lvl -= levels;
+		exp = 0;
+		attackSkill -= levels;
+		defenseSkill -= levels;
+	}
+
 	public int maxExp() {
 		return maxExp( lvl );
 	}
@@ -2153,6 +2161,8 @@ public class Hero extends Char {
 			return;
 		}
 		
+		if (com.qsr.customspd.james.Sim.onDeath(this)) return;
+
 		Actor.fixTime();
 		super.die( cause );
 		reallyDie( cause );

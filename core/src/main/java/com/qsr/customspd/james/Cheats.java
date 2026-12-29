@@ -18,17 +18,24 @@ public class Cheats {
 			Tr.n("Full kit"), Tr.n("2nd row of shortcuts"), Tr.n("Hard Mode"), Tr.n("Nightmare Mode")};
 	//tudo que facilita vem desligado (quem recebe o jogo joga o normal); só os efeitos de impacto e a 2ª fileira de atalhos vêm ligados
 	private static final boolean[] DEFAULTS = {false, false, false, false, false, false, false, true, false, false, false, true, false, false};
-	public static final int HARD = 12, NIGHTMARE = 13, IMPACT = 7, LOOT = 9, ROW2 = 11;
+	public static final int HARD = 12, NIGHTMARE = 13, IMPACT = 7, LOOT = 9, ROW2 = 11, GOD = 0, HUNGER = 1, CHARGES = 2, XP = 4;
+	private static final String[] SIM_KEYS = new String[KEYS.length];
+	static { for (int i = 0; i < KEYS.length; i++) SIM_KEYS[i] = KEYS[i] + "_sala"; }
 
 	public static boolean get(int i){
-		return GameSettings.getBoolean(KEYS[i], DEFAULTS[i]);
+		return own(i) ? GameSettings.getBoolean(SIM_KEYS[i], i == HUNGER) : GameSettings.getBoolean(KEYS[i], DEFAULTS[i]);
+	}
+
+	/** na sala de simulação as trapaças e a dificuldade são só dela; fila de atalhos, efeitos e pegar sozinho são do jogador */
+	private static boolean own(int i){
+		return Sim.on() && i != IMPACT && i != LOOT && i != ROW2;
 	}
 
 	public static void set(int i, boolean value){
-		GameSettings.put(KEYS[i], value);
+		GameSettings.put(own(i) ? SIM_KEYS[i] : KEYS[i], value);
 	}
 
-	public static boolean god()     { return get(0); }
+	public static boolean god()     { return get(GOD) || Sim.over(); }
 	public static boolean noHunger(){ return get(1); }
 	public static boolean charges() { return get(2); }
 	public static boolean startKit(){ return get(3); }
@@ -52,6 +59,11 @@ public class Cheats {
 	 */
 	public static void refill(com.qsr.customspd.actors.hero.Hero hero){
 		if (!charges() || hero == null || hero.belongings == null) return;
+		fill(hero);
+	}
+
+	/** enche tudo uma vez, com a opção ligada ou não */
+	static void fill(com.qsr.customspd.actors.hero.Hero hero){
 		boolean changed = false;
 		for (com.qsr.customspd.items.artifacts.Artifact a : hero.belongings.getAllItems(com.qsr.customspd.items.artifacts.Artifact.class)) {
 			a.cheatRefill();

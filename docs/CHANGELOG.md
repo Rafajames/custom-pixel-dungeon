@@ -1,5 +1,11 @@
 # Changelog
 
+## Próxima versão (espera o ok do James)
+
+- **Sala de simulação**, no Modo James da tela inicial: uma sala grande para testar qualquer herói, nível, talento, item,
+  inimigo e chefe, com a força do andar que você escolher. Tem contador de dano, repetir a luta e opções próprias.
+- O nome do lugar, no canto da tela, não perde mais as letras com acento.
+
 ## Versão 1.11: fases próprias do Guerreiro, Besteiro e Espectral
 
 - **Cada um tem a sua fase na 4ª região:** a Arena do Rei (Guerreiro), a Fortaleza sitiada (Besteiro) e a Vila na Neve

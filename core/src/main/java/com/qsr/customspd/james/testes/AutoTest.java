@@ -636,6 +636,10 @@ public class AutoTest {
 	}
 
 	private static void step() {
+		if (SimShow.ON) {
+			SimShow.frame(DIR);
+			return;
+		}
 		if (titleFrames < TITLE_END && !Explorador.ON) {
 			titleShots();
 			return;

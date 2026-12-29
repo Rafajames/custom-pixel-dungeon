@@ -22,7 +22,7 @@ public class CheatsTab extends Component {
 	private RenderedTextBlock title;
 	private RenderedTextBlock[] heads;
 	private CheckBox[] boxes;
-	private RedButton travel;
+	private RedButton travel, room;
 
 	@Override
 	protected void createChildren() {
@@ -63,8 +63,18 @@ public class CheatsTab extends Component {
 				WndFloors.open();
 			}
 		};
-		travel.visible = travel.active = Dungeon.hero != null && Dungeon.level != null;
+		travel.visible = travel.active = Dungeon.hero != null && Dungeon.level != null && !Sim.on();
 		add(travel);
+
+		//a sala é outra partida: só se entra nela pela tela de título
+		room = new RedButton(Tr.t("Simulation room"), 8){
+			@Override
+			protected void onClick() {
+				Sim.enter();
+			}
+		};
+		room.visible = room.active = com.watabou.noosa.Game.scene() instanceof com.qsr.customspd.scenes.TitleScene;
+		add(room);
 	}
 
 	@Override
@@ -96,7 +106,10 @@ public class CheatsTab extends Component {
 			}
 		}
 		if (wide) top += ((n + cols - 1) / cols) * line;
-		if (travel.visible){
+		if (room.visible){
+			room.setRect(0, top + 2, width, 16);
+			top += 18;
+		} else if (travel.visible){
 			travel.setRect(0, top + 2, width, 16);
 			top += 18;
 		}

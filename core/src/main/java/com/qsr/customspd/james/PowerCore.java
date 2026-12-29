@@ -33,6 +33,9 @@ public class PowerCore extends Buff implements ActionIndicator.Action {
 	/** poder no botão de ação; -1 = nenhum */
 	int quick = -1;
 
+	/** energia cheia (sala de simulação) */
+	void fill(){ core.fill(); }
+
 	public static PowerCore of(Hero hero){
 		return hero == null ? null : hero.buff(PowerCore.class);
 	}
