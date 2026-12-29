@@ -1,0 +1,1697 @@
+[
+ {
+  "id": "warrior",
+  "nome": "Guerreiro",
+  "folha": "james_hero_warrior",
+  "corpo": "padrao",
+  "cabeca": {
+   "linhas": [
+    ".......AAAB.....",
+    "....BBACCCCB....",
+    "...DEFCCCCCFB...",
+    "....DFGHHHHIB...",
+    "...DEJJKJJKL....",
+    "...LEJGJGGJI....",
+    "....DEGBBBBI....",
+    "....DEDFFFFB...."
+   ],
+   "cores": {
+    "A": "be390c",
+    "B": "97310d",
+    "C": "dc7937",
+    "D": "752b0e",
+    "E": "ad693c",
+    "F": "c4703a",
+    "G": "dcb497",
+    "H": "ffdabf",
+    "I": "be7f59",
+    "J": "b89778",
+    "K": "000000",
+    "L": "855938"
+   }
+  },
+  "tronco": [
+   "..uUuuUuUu..",
+   ".RrmrRrrmdd.",
+   ".rmdmrRrmdd.",
+   ".dDbbbYbbTD.",
+   "..NrmmrmrN..",
+   "..Nmd..mdN.."
+  ],
+  "pernas": "mdb",
+  "capa": "Nn",
+  "manto": false,
+  "bracoNu": false,
+  "aljava": false,
+  "arma": "espada",
+  "pal": {
+   "s": "f6f2ea",
+   "S": "b9b6b4",
+   "b": "4a2816",
+   "B": "1c1a20",
+   "T": "86683f",
+   "u": "e0cfa8",
+   "U": "b09a70",
+   "1": "ffdabf",
+   "2": "dcb497",
+   "4": "be7f59",
+   "N": "24305c",
+   "n": "161c3a",
+   "R": [
+    "f2ece0",
+    "c4d6dc",
+    "b98552",
+    "b4c0cc",
+    "c9cc84",
+    "e6f4ec",
+    "8fb0d8",
+    "ffe27a"
+   ],
+   "r": [
+    "d8cfc0",
+    "8fa9b3",
+    "946238",
+    "8c9aa8",
+    "a2a65c",
+    "b4ccc2",
+    "4a6ea8",
+    "eeb02c"
+   ],
+   "m": [
+    "b3a898",
+    "5f7a86",
+    "744a28",
+    "6c7884",
+    "7c8044",
+    "88a298",
+    "2c4678",
+    "c47f1c"
+   ],
+   "d": [
+    "8a8074",
+    "3f5560",
+    "58361c",
+    "505a66",
+    "5a5e30",
+    "5c746e",
+    "1c2c54",
+    "94580f"
+   ],
+   "D": [
+    "655c52",
+    "26343e",
+    "3a2210",
+    "363e48",
+    "3c4020",
+    "3a4e4a",
+    "121a38",
+    "6a3c0a"
+   ],
+   "Y": [
+    "fff6e2",
+    "ffe27a",
+    "ffe27a",
+    "c9a2ff",
+    "ff7a5a",
+    "e8b8ff",
+    "ffd080",
+    "ff8a6a"
+   ]
+  }
+ },
+ {
+  "id": "mage",
+  "nome": "Mago",
+  "folha": "james_hero_mage",
+  "corpo": "mago",
+  "cabeca": {
+   "linhas": [
+    ".......AAAB.....",
+    ".....BACCCCB....",
+    "....DECFECCEB...",
+    "....DGFHHEEEB...",
+    "....IGGJGGJGD...",
+    "...IGGFGFFGK....",
+    "....IGFFFFFK....",
+    "....IGGFAAB....."
+   ],
+   "cores": {
+    "A": "e8e8e9",
+    "B": "a6abad",
+    "C": "f3f3f4",
+    "D": "6d7477",
+    "E": "ced1d2",
+    "F": "dcb497",
+    "G": "b89778",
+    "H": "ffdabf",
+    "I": "855938",
+    "J": "000000",
+    "K": "be7f59"
+   }
+  },
+  "tronco": [
+   "..ddYsSYdd..",
+   ".rmdyRsymdd.",
+   ".mdDyRrydDd.",
+   ".dDdbbYbtTD.",
+   "..DyRrmrtTD.",
+   "..dyRmdryyD."
+  ],
+  "pernas": "mxx",
+  "capa": "oD",
+  "manto": true,
+  "bracoNu": false,
+  "aljava": false,
+  "arma": "cajado",
+  "pal": {
+   "s": "f6f2ea",
+   "S": "b9b6b4",
+   "b": "4a2816",
+   "t": "b89a6c",
+   "T": "86683f",
+   "1": "ffdabf",
+   "B": "2a0504",
+   "R": [
+    "f2ece0",
+    "e8502c",
+    "b98552",
+    "b4c0cc",
+    "c9cc84",
+    "e6f4ec",
+    "ff5a30",
+    "ffe27a"
+   ],
+   "r": [
+    "d8cfc0",
+    "c42a14",
+    "946238",
+    "8c9aa8",
+    "a2a65c",
+    "b4ccc2",
+    "d8200e",
+    "eeb02c"
+   ],
+   "m": [
+    "b3a898",
+    "9a1c10",
+    "744a28",
+    "6c7884",
+    "7c8044",
+    "88a298",
+    "8c0c0a",
+    "c47f1c"
+   ],
+   "d": [
+    "8a8074",
+    "6e120c",
+    "58361c",
+    "505a66",
+    "5a5e30",
+    "5c746e",
+    "4a0a10",
+    "94580f"
+   ],
+   "D": [
+    "655c52",
+    "430907",
+    "3a2210",
+    "363e48",
+    "3c4020",
+    "3a4e4a",
+    "2a060c",
+    "6a3c0a"
+   ],
+   "x": [
+    "453e38",
+    "2a0504",
+    "241408",
+    "20262e",
+    "242812",
+    "22302e",
+    "160306",
+    "442404"
+   ],
+   "Y": [
+    "fff6e2",
+    "ffe27a",
+    "ffe27a",
+    "c9a2ff",
+    "ff7a5a",
+    "e8b8ff",
+    "fff3a0",
+    "ff8a6a"
+   ],
+   "y": [
+    "cfc2a8",
+    "eeb02c",
+    "d9a02c",
+    "8a56d0",
+    "e02c1c",
+    "b07ad8",
+    "ffa62e",
+    "e02c1c"
+   ],
+   "o": [
+    "9a8c74",
+    "a8661a",
+    "8a5a18",
+    "5a2f98",
+    "941410",
+    "744a9c",
+    "e8501a",
+    "941410"
+   ]
+  }
+ },
+ {
+  "id": "rogue",
+  "nome": "Ladino",
+  "folha": "james_hero_rogue",
+  "corpo": "padrao",
+  "cabeca": {
+   "linhas": [
+    "................",
+    ".....ABBBBA.....",
+    "....CDEEEEEA....",
+    "....CDFGGGGH....",
+    "....CIIJIIJK....",
+    "...KIIFLMMLH....",
+    "....NOMMMMMP....",
+    "....NOOPPPP....."
+   ],
+   "cores": {
+    "A": "85490c",
+    "B": "ab5e10",
+    "C": "623709",
+    "D": "b88837",
+    "E": "d19b3f",
+    "F": "dcb497",
+    "G": "ffdabf",
+    "H": "be7f59",
+    "I": "b89778",
+    "J": "000000",
+    "K": "855938",
+    "L": "99085c",
+    "M": "b30068",
+    "N": "340014",
+    "O": "730b48",
+    "P": "7e002a"
+   }
+  },
+  "tronco": [
+   "..DDdDDdDD..",
+   ".DdrRrRrdDD.",
+   ".DdmrmrmdDD.",
+   ".DDbbbYbbDD.",
+   "..DrRrmrmD..",
+   "..Dmm.mmdD.."
+  ],
+  "pernas": "dDB",
+  "capa": "Dx",
+  "manto": false,
+  "bracoNu": false,
+  "aljava": false,
+  "arma": "adaga",
+  "pal": {
+   "s": "f6f2ea",
+   "S": "b9b6b4",
+   "b": "4a2816",
+   "B": "1c1a20",
+   "T": "86683f",
+   "1": "ffdabf",
+   "2": "dcb497",
+   "4": "be7f59",
+   "R": [
+    "f2ece0",
+    "8a8a94",
+    "b98552",
+    "b4c0cc",
+    "c9cc84",
+    "e6f4ec",
+    "9a78b8",
+    "ffe27a"
+   ],
+   "r": [
+    "d8cfc0",
+    "686870",
+    "946238",
+    "8c9aa8",
+    "a2a65c",
+    "b4ccc2",
+    "6c4a8c",
+    "eeb02c"
+   ],
+   "m": [
+    "b3a898",
+    "4c4c56",
+    "744a28",
+    "6c7884",
+    "7c8044",
+    "88a298",
+    "4c3068",
+    "c47f1c"
+   ],
+   "d": [
+    "8a8074",
+    "363640",
+    "58361c",
+    "505a66",
+    "5a5e30",
+    "5c746e",
+    "342048",
+    "94580f"
+   ],
+   "D": [
+    "655c52",
+    "202028",
+    "3a2210",
+    "363e48",
+    "3c4020",
+    "3a4e4a",
+    "20122e",
+    "6a3c0a"
+   ],
+   "x": [
+    "453e38",
+    "101016",
+    "241408",
+    "20262e",
+    "242812",
+    "22302e",
+    "10081a",
+    "442404"
+   ],
+   "Y": [
+    "fff6e2",
+    "e4e4ec",
+    "ffe27a",
+    "c9a2ff",
+    "ff7a5a",
+    "e8b8ff",
+    "ffd0f0",
+    "ff8a6a"
+   ]
+  }
+ },
+ {
+  "id": "huntress",
+  "nome": "Caçadora",
+  "folha": "james_hero_huntress",
+  "corpo": "padrao",
+  "cabeca": {
+   "linhas": [
+    "....AAAAA.......",
+    "...ABBCCBAA.....",
+    "...ACCCBDDEA....",
+    "...ACBBDDDDFA...",
+    "..ACBGHIGGIJA...",
+    "..KCBGHGLLGFA...",
+    "..KCBGLLLLLFA...",
+    "...KKBGFFFFA...."
+   ],
+   "cores": {
+    "A": "014966",
+    "B": "1288a1",
+    "C": "106f93",
+    "D": "ffdabf",
+    "E": "f4ff80",
+    "F": "be7f59",
+    "G": "b89778",
+    "H": "e2da5f",
+    "I": "000000",
+    "J": "855938",
+    "K": "013055",
+    "L": "dcb497"
+   }
+  },
+  "tronco": [
+   "..mdY11Ydm..",
+   ".rmdsSssdmd.",
+   ".md2sSsS2dm.",
+   ".dDt1221bTD.",
+   "..DbTbbTbD..",
+   "..DtT.TtTD.."
+  ],
+  "pernas": "bbT",
+  "capa": "mD",
+  "manto": false,
+  "bracoNu": false,
+  "aljava": false,
+  "arma": "arco",
+  "pal": {
+   "s": "f6f2ea",
+   "S": "b9b6b4",
+   "b": "4a2816",
+   "B": "1c1a20",
+   "t": "b89a6c",
+   "T": "86683f",
+   "1": "ffdabf",
+   "2": "dcb497",
+   "4": "be7f59",
+   "r": [
+    "d8cfc0",
+    "1b86aa",
+    "946238",
+    "8c9aa8",
+    "a2a65c",
+    "b4ccc2",
+    "38bca8",
+    "eeb02c"
+   ],
+   "m": [
+    "b3a898",
+    "126688",
+    "744a28",
+    "6c7884",
+    "7c8044",
+    "88a298",
+    "1c9088",
+    "c47f1c"
+   ],
+   "d": [
+    "8a8074",
+    "0d4a68",
+    "58361c",
+    "505a66",
+    "5a5e30",
+    "5c746e",
+    "106868",
+    "94580f"
+   ],
+   "D": [
+    "655c52",
+    "08304a",
+    "3a2210",
+    "363e48",
+    "3c4020",
+    "3a4e4a",
+    "0a4450",
+    "6a3c0a"
+   ],
+   "Y": [
+    "fff6e2",
+    "ffe27a",
+    "ffe27a",
+    "c9a2ff",
+    "ff7a5a",
+    "e8b8ff",
+    "ffffff",
+    "ff8a6a"
+   ]
+  }
+ },
+ {
+  "id": "duelist",
+  "nome": "Duelista",
+  "folha": "james_hero_duelist",
+  "corpo": "padrao",
+  "cabeca": {
+   "linhas": [
+    "................",
+    ".....ABABAB.....",
+    "....ABACACAB....",
+    "....BACDDDDA....",
+    "....ACEFEEFG....",
+    "....CHIEIIEJ....",
+    "....HCIIIIIJ....",
+    "...HCHEJJJJ....."
+   ],
+   "cores": {
+    "A": "1f131a",
+    "B": "271a23",
+    "C": "190e14",
+    "D": "734e4d",
+    "E": "5f3a34",
+    "F": "000000",
+    "G": "2c1b13",
+    "H": "0f070b",
+    "I": "6c4540",
+    "J": "351c15"
+   }
+  },
+  "tronco": [
+   "..mtTaWaArm.",
+   ".dTtAaWaArm.",
+   ".dDtAaaAadm.",
+   ".DDbbbYbbDm.",
+   "..DiIiiIiD..",
+   "..DiI.IiID.."
+  ],
+  "pernas": "iIT",
+  "capa": "mD",
+  "manto": false,
+  "bracoNu": false,
+  "aljava": false,
+  "arma": "florete",
+  "pal": {
+   "s": "f6f2ea",
+   "S": "b9b6b4",
+   "b": "4a2816",
+   "B": "1c1a20",
+   "t": "b89a6c",
+   "T": "86683f",
+   "1": "8a5a50",
+   "2": "6e443c",
+   "4": "4a2c28",
+   "W": "ffffff",
+   "a": "ccd8e4",
+   "A": "8fa0b4",
+   "i": "2c4038",
+   "I": "1c2c28",
+   "r": [
+    "d8cfc0",
+    "8a48c0",
+    "946238",
+    "8c9aa8",
+    "a2a65c",
+    "b4ccc2",
+    "d83c80",
+    "eeb02c"
+   ],
+   "m": [
+    "b3a898",
+    "6a30a0",
+    "744a28",
+    "6c7884",
+    "7c8044",
+    "88a298",
+    "a42060",
+    "c47f1c"
+   ],
+   "d": [
+    "8a8074",
+    "4a2078",
+    "58361c",
+    "505a66",
+    "5a5e30",
+    "5c746e",
+    "741444",
+    "94580f"
+   ],
+   "D": [
+    "655c52",
+    "301450",
+    "3a2210",
+    "363e48",
+    "3c4020",
+    "3a4e4a",
+    "4a0a2c",
+    "6a3c0a"
+   ],
+   "Y": [
+    "fff6e2",
+    "ffe27a",
+    "ffe27a",
+    "c9a2ff",
+    "ff7a5a",
+    "e8b8ff",
+    "fff3a0",
+    "ff8a6a"
+   ]
+  }
+ },
+ {
+  "id": "fighter",
+  "nome": "Lutador",
+  "folha": "james_hero_fighter",
+  "corpo": "padrao",
+  "cabeca": {
+   "linhas": [
+    ".......A..A.....",
+    ".....AABAAAAA...",
+    "....CCCCCCCC....",
+    "...CDEFGGGGH....",
+    "..I.DJJKJJKL....",
+    "...LJJFJFFJH....",
+    "....LJFFFFFH....",
+    "....LJJHHHH....."
+   ],
+   "cores": {
+    "A": "14121c",
+    "B": "221f30",
+    "C": "d82a2a",
+    "D": "0c0b12",
+    "E": "2c2840",
+    "F": "dcb497",
+    "G": "ffdabf",
+    "H": "be7f59",
+    "I": "a01c1c",
+    "J": "b89778",
+    "K": "000000",
+    "L": "855938"
+   }
+  },
+  "tronco": [
+   "..2rR12Rrm..",
+   ".12rR12Rm24.",
+   ".24rrR1rm24.",
+   "..4BBBBBBd..",
+   "...rmBrmd...",
+   "...pP.pPq..."
+  ],
+  "pernas": "PqK",
+  "capa": null,
+  "manto": false,
+  "bracoNu": true,
+  "aljava": false,
+  "arma": "punhos",
+  "pal": {
+   "s": "f6f2ea",
+   "S": "b9b6b4",
+   "B": "1c1a20",
+   "T": "86683f",
+   "1": "ffdabf",
+   "2": "dcb497",
+   "4": "be7f59",
+   "p": "b4b8c0",
+   "P": "8c909a",
+   "q": "62666e",
+   "K": "3a2440",
+   "R": [
+    "f2ece0",
+    "ffa03c",
+    "b98552",
+    "b4c0cc",
+    "c9cc84",
+    "e6f4ec",
+    "ff5a48",
+    "ffe27a"
+   ],
+   "r": [
+    "d8cfc0",
+    "f07818",
+    "946238",
+    "8c9aa8",
+    "a2a65c",
+    "b4ccc2",
+    "d82820",
+    "eeb02c"
+   ],
+   "m": [
+    "b3a898",
+    "c85410",
+    "744a28",
+    "6c7884",
+    "7c8044",
+    "88a298",
+    "a01418",
+    "c47f1c"
+   ],
+   "d": [
+    "8a8074",
+    "96380c",
+    "58361c",
+    "505a66",
+    "5a5e30",
+    "5c746e",
+    "6c0c12",
+    "94580f"
+   ],
+   "D": [
+    "655c52",
+    "5c2008",
+    "3a2210",
+    "363e48",
+    "3c4020",
+    "3a4e4a",
+    "42060a",
+    "6a3c0a"
+   ]
+  }
+ },
+ {
+  "id": "archer",
+  "nome": "Besteiro",
+  "folha": "james_hero_archer",
+  "corpo": "padrao",
+  "cabeca": {
+   "linhas": [
+    "................",
+    ".....ABBBBA.....",
+    "....CBDDDDDA....",
+    "....CBEBAFBG....",
+    "....CHHIHHIJ....",
+    "...JHHEHEEHG....",
+    "....JHEEEEEG....",
+    "....JHHGGGG....."
+   ],
+   "cores": {
+    "A": "190e14",
+    "B": "1f131a",
+    "C": "0f070b",
+    "D": "271a23",
+    "E": "dcb497",
+    "F": "ffdabf",
+    "G": "be7f59",
+    "H": "b89778",
+    "I": "000000",
+    "J": "855938"
+   }
+  },
+  "tronco": [
+   "..dmrRrbrd..",
+   ".dmrRbRrmdd.",
+   ".DdmbrRrmdD.",
+   "..DbbbYbbD..",
+   "..dmrmrmmd..",
+   "...gG.Ggd..."
+  ],
+  "pernas": "gGb",
+  "capa": null,
+  "manto": false,
+  "bracoNu": false,
+  "aljava": true,
+  "arma": "besta",
+  "pal": {
+   "s": "f6f2ea",
+   "S": "b9b6b4",
+   "b": "4a2816",
+   "B": "1c1a20",
+   "t": "b89a6c",
+   "T": "86683f",
+   "1": "ffdabf",
+   "2": "dcb497",
+   "4": "be7f59",
+   "g": "4e6a44",
+   "G": "35502f",
+   "j": "22b04c",
+   "C": "5cc8ff",
+   "O": "d83028",
+   "R": [
+    "f2ece0",
+    "b98552",
+    "b98552",
+    "b4c0cc",
+    "c9cc84",
+    "e6f4ec",
+    "e8b050",
+    "ffe27a"
+   ],
+   "r": [
+    "d8cfc0",
+    "946238",
+    "946238",
+    "8c9aa8",
+    "a2a65c",
+    "b4ccc2",
+    "c08428",
+    "eeb02c"
+   ],
+   "m": [
+    "b3a898",
+    "744a28",
+    "744a28",
+    "6c7884",
+    "7c8044",
+    "88a298",
+    "946018",
+    "c47f1c"
+   ],
+   "d": [
+    "8a8074",
+    "58361c",
+    "58361c",
+    "505a66",
+    "5a5e30",
+    "5c746e",
+    "6a4210",
+    "94580f"
+   ],
+   "D": [
+    "655c52",
+    "3a2210",
+    "3a2210",
+    "363e48",
+    "3c4020",
+    "3a4e4a",
+    "442808",
+    "6a3c0a"
+   ],
+   "Y": [
+    "fff6e2",
+    "ffe27a",
+    "ffe27a",
+    "c9a2ff",
+    "ff7a5a",
+    "e8b8ff",
+    "ffffff",
+    "ff8a6a"
+   ]
+  }
+ },
+ {
+  "id": "spectral",
+  "nome": "Espectral",
+  "folha": "james_hero_spectral",
+  "corpo": "padrao",
+  "cabeca": {
+   "linhas": [
+    "....ABCCCCC.....",
+    "...ADEEEEEEE....",
+    "..FGGGGGGGGGGGF.",
+    "....BHDIIIIJ....",
+    "...KLLDMLLMK....",
+    "....KLDLHHLJ....",
+    "....KLHHHHHJ....",
+    ".....KLJJJJ....."
+   ],
+   "cores": {
+    "A": "c8d8e8",
+    "B": "a4b8d0",
+    "C": "fade8c",
+    "D": "e4f0fa",
+    "E": "aa2832",
+    "F": "b4883e",
+    "G": "e2be68",
+    "H": "c0d0e0",
+    "I": "dce8f0",
+    "J": "9cb0c4",
+    "K": "8496ac",
+    "L": "b4c4d8",
+    "M": "1ea8f0"
+   }
+  },
+  "tronco": [
+   "..CRRrRRrm..",
+   ".mdmrRrmdd..",
+   ".dmdmdmdmdD.",
+   ".DdyyYyyydD.",
+   "..DmdxdmdD..",
+   "..DdD.DdDx.."
+  ],
+  "pernas": "dDx",
+  "capa": "dx",
+  "manto": false,
+  "bracoNu": false,
+  "aljava": false,
+  "arma": "katana",
+  "pal": {
+   "s": "f6f2ea",
+   "S": "b9b6b4",
+   "B": "1c1a20",
+   "T": "86683f",
+   "1": "e4eefa",
+   "2": "c0d0e4",
+   "4": "8ea4c0",
+   "C": "5cc8ff",
+   "R": [
+    "f2ece0",
+    "6aa6f0",
+    "b98552",
+    "b4c0cc",
+    "c9cc84",
+    "e6f4ec",
+    "b0f0ff",
+    "ffe27a"
+   ],
+   "r": [
+    "d8cfc0",
+    "3a78d0",
+    "946238",
+    "8c9aa8",
+    "a2a65c",
+    "b4ccc2",
+    "62ccff",
+    "eeb02c"
+   ],
+   "m": [
+    "b3a898",
+    "28549e",
+    "744a28",
+    "6c7884",
+    "7c8044",
+    "88a298",
+    "2c9ae0",
+    "c47f1c"
+   ],
+   "d": [
+    "8a8074",
+    "1c3a78",
+    "58361c",
+    "505a66",
+    "5a5e30",
+    "5c746e",
+    "1c6cb4",
+    "94580f"
+   ],
+   "D": [
+    "655c52",
+    "122450",
+    "3a2210",
+    "363e48",
+    "3c4020",
+    "3a4e4a",
+    "124680",
+    "6a3c0a"
+   ],
+   "x": [
+    "453e38",
+    "0a1430",
+    "241408",
+    "20262e",
+    "242812",
+    "22302e",
+    "0a2850",
+    "442404"
+   ],
+   "Y": [
+    "fff6e2",
+    "c8f4ff",
+    "ffe27a",
+    "c9a2ff",
+    "ff7a5a",
+    "e8b8ff",
+    "ffffff",
+    "ff8a6a"
+   ],
+   "y": [
+    "cfc2a8",
+    "7ad8ff",
+    "d9a02c",
+    "8a56d0",
+    "e02c1c",
+    "b07ad8",
+    "e8fcff",
+    "e02c1c"
+   ]
+  }
+ },
+ {
+  "id": "summoner",
+  "nome": "Invocador",
+  "folha": "james_hero_summoner",
+  "corpo": "padrao",
+  "cabeca": {
+   "linhas": [
+    "..A..........A..",
+    "..AA.BCBCBC..A..",
+    "....DEEEEEEED...",
+    "....CBFGGGGB....",
+    "....BFHIHHIJ....",
+    "....FKGHGGHL....",
+    "....KFGMMMML....",
+    "...KFKHLNNL....."
+   ],
+   "cores": {
+    "A": "fae6be",
+    "B": "6a2a88",
+    "C": "8438a4",
+    "D": "c3a578",
+    "E": "e0b840",
+    "F": "521e6c",
+    "G": "ffdabf",
+    "H": "dcb497",
+    "I": "000000",
+    "J": "855938",
+    "K": "3c1450",
+    "L": "b89778",
+    "M": "2e8a3c",
+    "N": "1e6a2c"
+   }
+  },
+  "tronco": [
+   "..ydeEeEdy..",
+   ".mdyreErydd.",
+   ".dmdyrryddD.",
+   ".DdDyyYyydD.",
+   "..DdyrmydD..",
+   "..oyyrmyyo.."
+  ],
+  "pernas": "Dxx",
+  "capa": "dx",
+  "manto": true,
+  "bracoNu": false,
+  "aljava": false,
+  "arma": "alma",
+  "pal": {
+   "s": "f6f2ea",
+   "S": "b9b6b4",
+   "B": "1c1a20",
+   "T": "86683f",
+   "1": "ffdabf",
+   "2": "dcb497",
+   "4": "be7f59",
+   "e": "2a9a48",
+   "E": "1a6e34",
+   "r": [
+    "d8cfc0",
+    "8a48b8",
+    "946238",
+    "8c9aa8",
+    "a2a65c",
+    "b4ccc2",
+    "b850e8",
+    "eeb02c"
+   ],
+   "m": [
+    "b3a898",
+    "682e94",
+    "744a28",
+    "6c7884",
+    "7c8044",
+    "88a298",
+    "8a2cc0",
+    "c47f1c"
+   ],
+   "d": [
+    "8a8074",
+    "4a1e70",
+    "58361c",
+    "505a66",
+    "5a5e30",
+    "5c746e",
+    "601a90",
+    "94580f"
+   ],
+   "D": [
+    "655c52",
+    "301048",
+    "3a2210",
+    "363e48",
+    "3c4020",
+    "3a4e4a",
+    "3e0e62",
+    "6a3c0a"
+   ],
+   "x": [
+    "453e38",
+    "1c0828",
+    "241408",
+    "20262e",
+    "242812",
+    "22302e",
+    "240638",
+    "442404"
+   ],
+   "Y": [
+    "fff6e2",
+    "d8d8e4",
+    "ffe27a",
+    "c9a2ff",
+    "ff7a5a",
+    "e8b8ff",
+    "ffe27a",
+    "ff8a6a"
+   ],
+   "y": [
+    "cfc2a8",
+    "a0a0b0",
+    "d9a02c",
+    "8a56d0",
+    "e02c1c",
+    "b07ad8",
+    "eeb02c",
+    "e02c1c"
+   ],
+   "o": [
+    "9a8c74",
+    "6a6a7a",
+    "8a5a18",
+    "5a2f98",
+    "941410",
+    "744a9c",
+    "a8661a",
+    "941410"
+   ]
+  }
+ },
+ {
+  "id": "druid",
+  "nome": "Druida",
+  "folha": "james_hero_druid",
+  "corpo": "padrao",
+  "cabeca": {
+   "linhas": [
+    ".....AB.........",
+    ".....BCCCCC.....",
+    "...DCCCDCDCC....",
+    "...DCCDCCECC....",
+    "...DFDFGFFGH....",
+    "...DDIIFIIFJ....",
+    "...DDDIIIIIJ....",
+    "..DDDDFJJJJ.....",
+    "..D............."
+   ],
+   "cores": {
+    "A": "4f7a1e",
+    "B": "9cd04a",
+    "C": "5fa83f",
+    "D": "3f8a34",
+    "E": "ffdabf",
+    "F": "b89778",
+    "G": "1f7a2e",
+    "H": "855938",
+    "I": "dcb497",
+    "J": "be7f59"
+   }
+  },
+  "tronco": [
+   "..tTtTtTtT..",
+   ".mrRrRrrmd..",
+   ".2mrmRrmd24.",
+   "..mTbbYbtT..",
+   "..dmRrmrtT..",
+   "..mr.rm.rd.."
+  ],
+  "pernas": "24T",
+  "capa": null,
+  "manto": false,
+  "bracoNu": false,
+  "aljava": false,
+  "arma": "estilingue",
+  "pal": {
+   "s": "f6f2ea",
+   "S": "b9b6b4",
+   "b": "4a2816",
+   "B": "1c1a20",
+   "t": "b89a6c",
+   "T": "86683f",
+   "1": "ffdabf",
+   "2": "dcb497",
+   "4": "be7f59",
+   "R": [
+    "f2ece0",
+    "7cc24a",
+    "b98552",
+    "b4c0cc",
+    "c9cc84",
+    "e6f4ec",
+    "c0f078",
+    "ffe27a"
+   ],
+   "r": [
+    "d8cfc0",
+    "5a9a34",
+    "946238",
+    "8c9aa8",
+    "a2a65c",
+    "b4ccc2",
+    "8ed048",
+    "eeb02c"
+   ],
+   "m": [
+    "b3a898",
+    "427a28",
+    "744a28",
+    "6c7884",
+    "7c8044",
+    "88a298",
+    "62a430",
+    "c47f1c"
+   ],
+   "d": [
+    "8a8074",
+    "2e5a1e",
+    "58361c",
+    "505a66",
+    "5a5e30",
+    "5c746e",
+    "447c22",
+    "94580f"
+   ],
+   "D": [
+    "655c52",
+    "1c3c14",
+    "3a2210",
+    "363e48",
+    "3c4020",
+    "3a4e4a",
+    "2c5616",
+    "6a3c0a"
+   ],
+   "Y": [
+    "fff6e2",
+    "ffe27a",
+    "ffe27a",
+    "c9a2ff",
+    "ff7a5a",
+    "e8b8ff",
+    "ffffff",
+    "ff8a6a"
+   ]
+  }
+ },
+ {
+  "id": "alchemist",
+  "nome": "Alquimista",
+  "folha": "james_hero_alchemist",
+  "corpo": "padrao",
+  "cabeca": {
+   "linhas": [
+    ".....ABBBBB.....",
+    "....CDDDDEEC....",
+    "...FEEGHIJHG....",
+    "...FEKALMNMO....",
+    "...FOJJJPPEF....",
+    "...BEPQRQRPB....",
+    "...BEPSTSUSB....",
+    "....FVUTTTT.....",
+    "...CWXYTTZa.....",
+    ".....EXVZY......"
+   ],
+   "cores": {
+    "A": "813e1c",
+    "B": "773b1a",
+    "C": "7c3726",
+    "D": "9d5025",
+    "E": "944d25",
+    "F": "72361c",
+    "G": "3f8ea6",
+    "H": "b8ecf8",
+    "I": "6b3217",
+    "J": "d78e59",
+    "K": "471d10",
+    "L": "b3672d",
+    "M": "cb7839",
+    "N": "8e481e",
+    "O": "532410",
+    "P": "e0966a",
+    "Q": "eca07d",
+    "R": "2b2322",
+    "S": "cbc4c3",
+    "T": "f2f2f2",
+    "U": "eeedec",
+    "V": "bbb5ac",
+    "W": "825d25",
+    "X": "56551f",
+    "Y": "98928b",
+    "Z": "f6f4f6",
+    "a": "615c31"
+   }
+  },
+  "tronco": [
+   "..AAAAAAAA..",
+   ".BCDAAAAAEF.",
+   ".BCGCAFBBHF.",
+   ".BCGHEIJKLF.",
+   ".HFFAAGMLNH.",
+   ".EFACGOGAPE."
+  ],
+  "pernas": "()[",
+  "capa": ")[",
+  "manto": true,
+  "bracoNu": false,
+  "aljava": false,
+  "arma": "alma",
+  "manga": {
+   "m": "(",
+   "r": "(",
+   "D": ")",
+   "B": "["
+  },
+  "pal": {
+   "A": [
+    "f2ece0",
+    "9d5025",
+    "b98552",
+    "b4c0cc",
+    "c9cc84",
+    "e6f4ec",
+    "7ac86a",
+    "ffe27a"
+   ],
+   "B": [
+    "d8cfc0",
+    "813e1c",
+    "946238",
+    "8c9aa8",
+    "a2a65c",
+    "b4ccc2",
+    "4a9a48",
+    "eeb02c"
+   ],
+   "C": [
+    "f2ece0",
+    "944d25",
+    "b98552",
+    "b4c0cc",
+    "c9cc84",
+    "e6f4ec",
+    "7ac86a",
+    "ffe27a"
+   ],
+   "D": [
+    "b3a898",
+    "72361c",
+    "744a28",
+    "6c7884",
+    "7c8044",
+    "88a298",
+    "3b8540",
+    "c47f1c"
+   ],
+   "E": [
+    "8a8074",
+    "5c2915",
+    "58361c",
+    "505a66",
+    "5a5e30",
+    "5c746e",
+    "2e6e34",
+    "94580f"
+   ],
+   "F": [
+    "b3a898",
+    "773b1a",
+    "744a28",
+    "6c7884",
+    "7c8044",
+    "88a298",
+    "3b8540",
+    "c47f1c"
+   ],
+   "G": [
+    "453e38",
+    "471d10",
+    "241408",
+    "20262e",
+    "242812",
+    "22302e",
+    "0e2a14",
+    "442404"
+   ],
+   "H": [
+    "655c52",
+    "532410",
+    "3a2210",
+    "363e48",
+    "3c4020",
+    "3a4e4a",
+    "1c4a24",
+    "6a3c0a"
+   ],
+   "I": "d78e59",
+   "J": "b3672d",
+   "K": "c8ffb0",
+   "L": "3cc83c",
+   "M": [
+    "b3a898",
+    "6b3217",
+    "744a28",
+    "6c7884",
+    "7c8044",
+    "88a298",
+    "3b8540",
+    "c47f1c"
+   ],
+   "N": "228c2c",
+   "O": [
+    "453e38",
+    "351410",
+    "241408",
+    "20262e",
+    "242812",
+    "22302e",
+    "0e2a14",
+    "442404"
+   ],
+   "P": [
+    "b3a898",
+    "7c3726",
+    "744a28",
+    "6c7884",
+    "7c8044",
+    "88a298",
+    "3b8540",
+    "c47f1c"
+   ],
+   "1": "eca07d",
+   "2": "eca07d",
+   "4": "d78e59",
+   "(": [
+    "b3a898",
+    "773b1a",
+    "744a28",
+    "6c7884",
+    "7c8044",
+    "88a298",
+    "3b8540",
+    "c47f1c"
+   ],
+   ")": [
+    "655c52",
+    "532410",
+    "3a2210",
+    "363e48",
+    "3c4020",
+    "3a4e4a",
+    "1c4a24",
+    "6a3c0a"
+   ],
+   "[": [
+    "453e38",
+    "351410",
+    "241408",
+    "20262e",
+    "242812",
+    "22302e",
+    "0e2a14",
+    "442404"
+   ]
+  }
+ },
+ {
+  "id": "druid_fogo",
+  "nome": "Druida (fogo)",
+  "folha": "james_hero_druid_fogo",
+  "corpo": "padrao",
+  "cabeca": {
+   "linhas": [
+    ".....AB.........",
+    ".....BCCCCC.....",
+    "...DCCCDCDCC....",
+    "...DCCDCCECC....",
+    "...DFDFGFFGH....",
+    "...DDIIFIIFF....",
+    "...DDDIIIIIF....",
+    "..DDDDFFFFF.....",
+    "..D............."
+   ],
+   "cores": {
+    "A": "4f7a1e",
+    "B": "9cd04a",
+    "C": "5fa83f",
+    "D": "3f8a34",
+    "E": "ffff66",
+    "F": "ffbb33",
+    "G": "1f7a2e",
+    "H": "ff881a",
+    "I": "ffdd4c"
+   }
+  },
+  "tronco": [
+   "..tTtTtTtT..",
+   ".mrRrRrrmd..",
+   ".2mrmRrmd24.",
+   "..mTbbYbtT..",
+   "..dmRrmrtT..",
+   "..mr.rm.rd.."
+  ],
+  "pernas": "24T",
+  "capa": null,
+  "manto": false,
+  "bracoNu": false,
+  "aljava": false,
+  "arma": "estilingue",
+  "pal": {
+   "s": "f6f2ea",
+   "S": "b9b6b4",
+   "b": "9e0b0f",
+   "B": "9e0b0f",
+   "t": "ff5500",
+   "T": "ce3008",
+   "1": "ffdd4c",
+   "2": "ffbb33",
+   "4": "ff881a",
+   "R": "ff881a",
+   "r": "ff5500",
+   "m": "ce3008",
+   "d": "ce3008",
+   "D": "9e0b0f",
+   "Y": "ffdd4c"
+  }
+ },
+ {
+  "id": "druid_gelo",
+  "nome": "Druida (gelo)",
+  "folha": "james_hero_druid_gelo",
+  "corpo": "padrao",
+  "cabeca": {
+   "linhas": [
+    ".....AB.........",
+    ".....BCCCCC.....",
+    "...DCCCDCDCC....",
+    "...DCCDCCECC....",
+    "...DFDFGFFGH....",
+    "...DDIIFIIFF....",
+    "...DDDIIIIIF....",
+    "..DDDDFFFFF.....",
+    "..D............."
+   ],
+   "cores": {
+    "A": "4f7a1e",
+    "B": "9cd04a",
+    "C": "5fa83f",
+    "D": "3f8a34",
+    "E": "e4ffff",
+    "F": "8ee3ff",
+    "G": "1f7a2e",
+    "H": "61c9f6",
+    "I": "b9f1ff"
+   }
+  },
+  "tronco": [
+   "..tTtTtTtT..",
+   ".mrRrRrrmd..",
+   ".2mrmRrmd24.",
+   "..mTbbYbtT..",
+   "..dmRrmrtT..",
+   "..mr.rm.rd.."
+  ],
+  "pernas": "24T",
+  "capa": null,
+  "manto": false,
+  "bracoNu": false,
+  "aljava": false,
+  "arma": "estilingue",
+  "pal": {
+   "s": "f6f2ea",
+   "S": "b9b6b4",
+   "b": "1d5f8a",
+   "B": "1d5f8a",
+   "t": "34afed",
+   "T": "2887bc",
+   "1": "b9f1ff",
+   "2": "8ee3ff",
+   "4": "61c9f6",
+   "R": "61c9f6",
+   "r": "34afed",
+   "m": "2887bc",
+   "d": "2887bc",
+   "D": "1d5f8a",
+   "Y": "b9f1ff"
+  }
+ },
+ {
+  "id": "druid_ar",
+  "nome": "Druida (ar)",
+  "folha": "james_hero_druid_ar",
+  "corpo": "padrao",
+  "cabeca": {
+   "linhas": [
+    ".....AB.........",
+    ".....BCCCCC.....",
+    "...DCCCDCDCC....",
+    "...DCCDCCECC....",
+    "...DFDFGFFGH....",
+    "...DDIIFIIFF....",
+    "...DDDIIIIIF....",
+    "..DDDDFFFFF.....",
+    "..D............."
+   ],
+   "cores": {
+    "A": "4f7a1e",
+    "B": "9cd04a",
+    "C": "5fa83f",
+    "D": "3f8a34",
+    "E": "fefefe",
+    "F": "e3e3e3",
+    "G": "1f7a2e",
+    "H": "cccccc",
+    "I": "f0f0f0"
+   }
+  },
+  "tronco": [
+   "..tTtTtTtT..",
+   ".mrRrRrrmd..",
+   ".2mrmRrmd24.",
+   "..mTbbYbtT..",
+   "..dmRrmrtT..",
+   "..mr.rm.rd.."
+  ],
+  "pernas": "24T",
+  "capa": null,
+  "manto": false,
+  "bracoNu": false,
+  "aljava": false,
+  "arma": "estilingue",
+  "pal": {
+   "s": "f6f2ea",
+   "S": "b9b6b4",
+   "b": "515151",
+   "B": "515151",
+   "t": "b6b6b6",
+   "T": "848484",
+   "1": "f0f0f0",
+   "2": "e3e3e3",
+   "4": "cccccc",
+   "R": "cccccc",
+   "r": "b6b6b6",
+   "m": "848484",
+   "d": "848484",
+   "D": "515151",
+   "Y": "f0f0f0"
+  }
+ },
+ {
+  "id": "druid_grama",
+  "nome": "Druida (grama)",
+  "folha": "james_hero_druid_grama",
+  "corpo": "padrao",
+  "cabeca": {
+   "linhas": [
+    ".....AB.........",
+    ".....BCCCCC.....",
+    "...DCCCDCDCC....",
+    "...DCCDCCECC....",
+    "...DFDFGFFGH....",
+    "...DDIIFIIFF....",
+    "...DDDIIIIIF....",
+    "..DDDDFFFFF.....",
+    "..D............."
+   ],
+   "cores": {
+    "A": "4f7a1e",
+    "B": "9cd04a",
+    "C": "5fa83f",
+    "D": "3f8a34",
+    "E": "f2ffcf",
+    "F": "a8ee5c",
+    "G": "1f7a2e",
+    "H": "19b345",
+    "I": "cdf78a"
+   }
+  },
+  "tronco": [
+   "..tTtTtTtT..",
+   ".mrRrRrrmd..",
+   ".2mrmRrmd24.",
+   "..mTbbYbtT..",
+   "..dmRrmrtT..",
+   "..mr.rm.rd.."
+  ],
+  "pernas": "24T",
+  "capa": null,
+  "manto": false,
+  "bracoNu": false,
+  "aljava": false,
+  "arma": "estilingue",
+  "pal": {
+   "s": "f6f2ea",
+   "S": "b9b6b4",
+   "b": "0b4a22",
+   "B": "0b4a22",
+   "t": "0f8a35",
+   "T": "156628",
+   "1": "cdf78a",
+   "2": "a8ee5c",
+   "4": "19b345",
+   "R": "19b345",
+   "r": "0f8a35",
+   "m": "156628",
+   "d": "156628",
+   "D": "0b4a22",
+   "Y": "cdf78a"
+  }
+ }
+]

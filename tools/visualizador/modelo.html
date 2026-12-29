@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Visualizador dos heróis</title>
+<meta name="claude:search" content="Visualizador de animações dos heróis em pixel art de um jogo de masmorra (rig viewer). Vários heróis lado a lado fazem o mesmo movimento com um botão, trocam de roupa e de armadura, e a página procura erros de encaixe. Fundo escuro de pedra com botões de jogo.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+15&family=Nunito+Sans:wght@400;700&display=swap">
+<style>
+:root{--bg:#20251f;--pain:#2e352c;--bot:#434c3f;--luz:#66725f;--som:#181c17;--ink:#f1f0e4;--fraco:#b9bfae;--am:#ffe95c;--ver:#ff5fa8}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;color-scheme:dark;background:var(--bg);color:var(--ink);font:16px/1.5 'Nunito Sans',system-ui,sans-serif;overflow-x:clip;padding-bottom:40px}
+h1,h2,button,.nome{font-family:'Jersey 15','Nunito Sans',sans-serif}
+h1{font-size:42px;line-height:1;margin:0;font-weight:400}
+h2{font-size:28px;line-height:1.1;margin:0 0 10px;font-weight:400}
+p{margin:0 0 10px;max-width:68ch}small,.obs{font-size:14px;color:var(--fraco)}
+header,.faixa{padding:18px max(4vw,16px)}
+header{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
+button,select,.arq{min-height:44px;padding:6px 14px;border:0;border-radius:3px;background:var(--bot);color:var(--ink);font-size:20px;cursor:pointer;
+ box-shadow:inset 0 2px var(--luz),inset 0 -3px var(--som),inset 2px 0 var(--luz),inset -2px 0 var(--som)}
+select{font:16px 'Nunito Sans',sans-serif;width:100%;color-scheme:dark}
+button:hover{background:#505b4b}
+button[aria-pressed=true]{background:var(--am);color:#23240f;box-shadow:inset 0 2px #fffbd0,inset 0 -3px #b59a1c}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--am);outline-offset:2px}
+.lin{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rot{font-size:14px;color:var(--fraco);width:100%;margin:6px 0 -2px}
+#palco{display:grid;justify-content:center;background:#000;overflow:hidden}
+.cel{position:relative;padding:0;background:none;box-shadow:none;border-radius:0;display:block;min-height:0}
+.cel:hover{background:none}.cel canvas{display:block;image-rendering:pixelated}
+.cel .nome{position:absolute;left:0;right:0;bottom:3px;font-size:17px;line-height:1.1;text-align:center;text-shadow:0 1px #000,1px 0 #000,-1px 0 #000,0 -1px #000;color:#fff}
+.cel[aria-pressed=true]{box-shadow:none;background:none}.cel[aria-pressed=true] .nome{color:var(--am)}
+.cel[aria-pressed=true]::after{content:"";position:absolute;inset:2px;border:2px solid var(--am);pointer-events:none}
+.pain{background:var(--pain)}
+.duas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 36px;max-width:1240px;margin:auto}
+@media(max-width:760px){.duas{grid-template-columns:minmax(0,1fr)}h1{font-size:36px}}
+.cent{max-width:1240px;margin:auto}
+#lupa{display:block;width:100%;max-width:460px;height:auto;image-rendering:pixelated;background:#5b6070;border-radius:3px}
+label{display:block;font-size:14px;color:var(--fraco)}label>*{margin-top:3px}
+.campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:12px}
+input[type=range]{width:100%;height:44px;accent-color:var(--am);margin:0}
+.arq{display:inline-flex;align-items:center;font:20px 'Jersey 15',sans-serif;color:var(--ink)}.arq input{position:absolute;opacity:0;width:1px;height:1px}.arq:focus-within{outline:3px solid var(--am)}
+#erros{display:grid;gap:8px;margin-top:12px}
+#erros button{display:flex;gap:12px;align-items:center;text-align:left;width:100%;font:16px/1.35 'Nunito Sans',sans-serif;padding:8px 14px}
+#erros canvas{width:64px;height:60px;flex:none;image-rendering:pixelated;background:#5b6070}
+textarea{width:100%;min-height:84px;background:var(--som);color:var(--ink);border:2px solid var(--bot);border-radius:3px;font:16px/1.4 monospace;padding:8px}
+.cruz{display:grid;grid-template-columns:repeat(3,48px);gap:6px;width:max-content}
+@media(min-width:761px){#comando{position:sticky;top:0;z-index:2;box-shadow:0 4px 0 var(--som)}}
+</style></head><body>
+<header><h1>Visualizador dos heróis</h1><div class="lin" id="modos"></div></header>
+<div id="palco"></div>
+<section class="faixa pain" id="comando"><div class="cent">
+ <div class="lin" id="anims"></div>
+ <div class="lin" style="margin-top:12px"><button id="toca">Pausar</button><button id="ant" aria-label="Quadro anterior">◀ Quadro</button><button id="prox" aria-label="Próximo quadro">Quadro ▶</button>
+ <button id="vira" aria-pressed="false">Virar</button><span id="info" class="obs"></span></div>
+</div></section>
+<section class="faixa"><div class="duas">
+ <div><h2>Roupa e armadura</h2>
+  <div class="campos"><label>Roupa de todos<select id="roupa"></select></label><label>Cenário<select id="cena"></select></label></div>
+  <div class="lin" id="niveis"></div>
+  <div class="campos" style="margin-top:14px"><label>Velocidade: <span id="velt"></span><input type="range" id="vel" min="10" max="150" step="10"></label><label>Tamanho: <span id="zoomt"></span><input type="range" id="zoom" min="2" max="8" step="1"></label></div>
+ </div>
+ <div><h2>Quem aparece</h2><div class="lin" id="quem"></div>
+  <div class="lin" style="margin-top:12px"><button id="todos">Todos</button><button id="so1">Só o escolhido</button><label class="arq">Testar folha nova<input type="file" id="arq" accept="image/png"></label></div>
+  <p class="obs" id="arqm" style="margin-top:8px">A folha nova precisa ser um PNG de 512 por 128, igual às do jogo. Ela não sai do seu aparelho.</p></div>
+</div></section>
+<section class="faixa pain"><div class="duas">
+ <div><h2 id="lnome"></h2><canvas id="lupa" width="416" height="368"></canvas>
+  <div class="lin" style="margin-top:12px"><button id="separa" aria-pressed="false">Separar peças</button><button id="juntas" aria-pressed="false">Articulações</button><button id="armas" aria-pressed="false">Arma na mão</button></div>
+  <p class="obs" id="lobs" style="margin-top:8px"></p></div>
+ <div><h2>Ajustar o encaixe</h2>
+  <p class="obs">Escolha a peça e mova de ponto em ponto. O ajuste vale para o herói escolhido acima, aparece no modo Esqueleto e não muda o jogo.</p>
+  <div class="lin" id="pecas"></div>
+  <div class="lin" style="margin:14px 0;gap:20px"><div class="cruz"><span></span><button data-m="0,-1" aria-label="Subir">▲</button><span></span><button data-m="-1,0" aria-label="Para trás">◀</button><button id="zera" aria-label="Zerar esta peça">0</button><button data-m="1,0" aria-label="Para a frente">▶</button><span></span><button data-m="0,1" aria-label="Descer">▼</button><span></span></div>
+  <div class="lin" id="alcance" style="flex:1 1 180px"></div></div>
+  <label>Ajustes feitos (copie e mande na conversa para eu passar ao jogo)<textarea id="lista" readonly></textarea></label>
+  <div class="lin" style="margin-top:8px"><button id="copia">Copiar ajustes</button><button id="limpa">Apagar todos</button></div></div>
+</div></section>
+<section class="faixa"><div class="cent"><h2>Procurar erros</h2>
+ <p>Confere os heróis em todos os movimentos e armaduras. Toque num resultado para ver o quadro.</p>
+ <div class="lin"><button id="busca">Conferir o desenho do jogo</button><button id="busca2">Conferir trocas de roupa</button></div>
+ <p id="res" class="obs" style="margin-top:12px" aria-live="polite"></p><div id="erros"></div></div></section>
+<script>
+{
+/*DADOS*/
+/*ESQUELETO*/
+const $ = i => document.getElementById(i), NIVEIS = ['Sem armadura', 'Tecido', 'Couro', 'Malha', 'Escamas', 'Placas', 'Do herói', 'Dourada'];
+const PECAS = {cabeca: 'Cabeça', tronco: 'Tronco', braco: 'Braço da frente', mao: 'Mão da frente', maoT: 'Mão de trás', pernaP: 'Perna da frente', pernaL: 'Perna de trás', capa: 'Capa', aljava: 'Aljava', arma: 'Arma', papel: 'Pergaminho'};
+const AFASTA = {cabeca: [0, -5], tronco: [0, 0], braco: [5, -1], mao: [6, -1], arma: [9, -1], maoT: [-5, -1], pernaP: [-2, 4], pernaL: [3, 4], capa: [-6, 3], aljava: [-6, -3], papel: [0, 9]};
+let e = {anim: 'correr', modo: 'esqueleto', nivel: 1, roupa: '', cena: 'Esgoto', vel: 100, zoom: innerWidth < 600 ? 3 : 4, fora: ['druid_fogo', 'druid_gelo', 'druid_ar', 'druid_grama'], sel: 'warrior', peca: 'cabeca', so: false, aj: {}, separa: false, juntas: false, armas: false, vira: false, toca: !matchMedia('(prefers-reduced-motion:reduce)').matches};
+try { e = {...e, ...JSON.parse(localStorage.visualizador || '{}')}; } catch (x) {}
+const salva = () => { try { localStorage.visualizador = JSON.stringify(e); } catch (x) {} };
+let t = 0, marca = [], lista = [...ROUPAS], por = Object.fromEntries(lista.map(r => [r.id, r]));
+const px = {}, cenas = {};                       // folhas em pontos; fundos
+if (!por[e.sel]) e.sel = 'warrior';
+if (e.roupa && !por[e.roupa]) e.roupa = '';
+const carrega = async u => { const i = new Image; i.src = u; await i.decode(); return i; };
+function pontos(im) {
+  const c = document.createElement('canvas'); c.width = 512; c.height = 128;
+  const x = c.getContext('2d', {willReadFrequently: true}); x.drawImage(im, 0, 0);
+  const d = new Uint32Array(x.getImageData(0, 0, 512, 128).data.buffer), r = [];
+  for (let n = 0; n < 8; n++) for (let f = 0; f < 32; f++) { const g = []; for (let y = 0; y < 15; y++) for (let k = 0; k < 16; k++) { const v = d[(n * 15 + y) * 512 + f * 16 + k];
+    g.push(v >>> 24 ? [v & 255, v >> 8 & 255, v >> 16 & 255].map(b => b.toString(16).padStart(2, '0')).join('') : null); } r.push(g); }
+  return r;
+}
+const anim = () => ANIM.find(a => a.id == e.anim) || ANIM[0];
+const dur = a => a.q.length / a.fps + (a.pausa || 0);
+const indice = a => Math.min(a.q.length - 1, Math.floor((t % dur(a)) * a.fps + 1e-6));
+const folha = (r, pose, n) => pose.f === undefined ? null : px[r.id][n * 32 + pose.f];
+const veste = r => por[e.roupa] && !por[e.roupa].soFolha ? por[e.roupa] : r;
+const ajuste = (a, i) => (id, p) => { const g = e.aj[id + '|' + p + '|*'], q = e.aj[id + '|' + p + '|' + a.id + ':' + i]; return g || q ? [(g ? g[0] : 0) + (q ? q[0] : 0), (g ? g[1] : 0) + (q ? q[1] : 0)] : null; };
+/** quadro de um herói: grade, peças e pontos que diferem */
+function quadro(r, a, i, o = {}) {
+  const pose = a.q[i], n = o.nivel ?? e.nivel, modo = o.modo || e.modo, R = o.roupa || veste(r), jog = folha(r, pose, n);
+  const pecas = r.soFolha ? null : montar(pose, {cabeca: r, roupa: R, nivel: n, arma: o.arma ?? e.armas, ajuste: o.limpo ? null : ajuste(a, i)});
+  if (!pecas || modo == 'jogo') return {g: jog || Array(240).fill(null), pecas: null, falta: !jog, pose};
+  const g = grade(pecas);
+  if (modo == 'diferenca' && jog) return {g, pecas, pose, dif: g.map((c, k) => c !== jog[k])};
+  return {g, pecas, pose, falta: modo == 'diferenca'};
+}
+const pinta = (x, l, z) => { for (const [a, b, c] of l) { x.fillStyle = '#' + c; x.fillRect(a * z, b * z, z, z); } };
+const cels = new Map;
+function palco() {
+  const v = lista.filter(r => !e.fora.includes(r.id)), z = e.zoom;
+  $('palco').style.gridTemplateColumns = `repeat(auto-fill,${32 * z}px)`; $('palco').replaceChildren(); cels.clear();
+  for (const r of v) {
+    const b = document.createElement('button'); b.className = 'cel'; b.setAttribute('aria-pressed', r.id == e.sel);
+    const c = document.createElement('canvas'); c.width = 32; c.height = 34; c.style.width = 32 * z + 'px'; c.style.height = 34 * z + 'px';
+    const s = document.createElement('span'); s.className = 'nome'; s.textContent = r.nome; b.append(c, s);
+    b.onclick = () => { e.sel = r.id; marca = []; tudo(); }; $('palco').append(b); cels.set(r.id, c);
+  }
+}
+function desenha() {
+  const a = anim(), i = indice(a), im = cenas[e.cena];
+  for (const [id, c] of cels) {
+    const r = por[id], x = c.getContext('2d'), q = quadro(r, a, i); x.imageSmoothingEnabled = false;
+    for (const k of [0, 16]) { x.drawImage(im, 16, 0, 16, 16, k, 0, 16, 16); x.drawImage(im, 0, 0, 16, 16, k, 16, 16, 16); x.drawImage(im, 0, 0, 16, 16, k, 32, 16, 16); }
+    if (a.escada) { for (let y = 0; y < 27; y++) { x.fillStyle = '#5d4a3c'; x.fillRect(20, y, 1, 1); x.fillRect(25, y, 1, 1); if (y % 4 == 1) { x.fillStyle = '#8a7360'; x.fillRect(20, y, 6, 1); } } }
+    if (q.falta && !q.pecas) { x.fillStyle = 'rgba(0,0,0,.55)'; x.fillRect(0, 0, 32, 34); continue; }
+    if (q.pose.oy < 0 && !a.escada) { x.fillStyle = 'rgba(0,0,0,.35)'; x.fillRect(11, 26, 10, 1); }
+    x.save(); if (e.vira) { x.translate(32, 0); x.scale(-1, 1); }
+    x.translate(8, 12);
+    let g = q.g; if (q.dif) g = g.map((k, j) => q.dif[j] ? 'ff2f92' : k && '3c4452');
+    pinta(x, lugar(g, q.pose), 1);
+    if (q.pose.tiro) pinta(x, [[17, 9, 'ffffff'], [18, 9, 'ffe95c'], [19, 9, 'ffa62e']], 1);
+    x.restore();
+  }
+  lupa(a, i);
+  $('info').textContent = `Quadro ${i + 1} de ${a.q.length}` + (a.jogo ? '' : ', movimento de teste, ainda não existe no jogo');
+}
+function lupa(a, i) {
+  const r = por[e.sel], x = $('lupa').getContext('2d'), Z = 13, q = quadro(r, a, i), ox = 8, oy = 7;
+  x.clearRect(0, 0, 416, 368); x.save(); x.translate(ox * Z, oy * Z);
+  if (q.pecas && e.separa && !q.dif) for (const p of q.pecas) { const [dx, dy] = AFASTA[p.nome]; pinta(x, p.pts.map(([k, y, c]) => [k + dx, y + dy, c]), Z); if (e.juntas) junta(x, p, dx, dy, Z); }
+  else {
+    pinta(x, q.g.map((c, k) => q.dif ? (q.dif[k] ? 'ff2f92' : c && '3c4452') : c).map((c, k) => c && [k % 16, k / 16 | 0, c]).filter(Boolean), Z);
+    if (q.pecas && e.juntas) for (const p of q.pecas) junta(x, p, 0, 0, Z);
+    x.strokeStyle = '#ff2f92'; x.lineWidth = 3; for (const k of marca) x.strokeRect(k % 16 * Z - 3, (k / 16 | 0) * Z - 3, Z + 6, Z + 6);
+  }
+  x.restore();
+}
+function junta(x, p, dx, dy, Z) { const [a, b] = p.junta, X = (a + dx + .5) * Z, Y = (b + dy + .5) * Z; x.beginPath(); x.arc(X, Y, 6, 0, 7); x.fillStyle = p.nome == e.peca ? '#ff2f92' : '#ffe95c'; x.fill(); x.strokeStyle = '#000'; x.lineWidth = 2; x.stroke(); }
+const bot = (n, on, f) => { const b = document.createElement('button'); b.textContent = n; b.setAttribute('aria-pressed', on); b.onclick = f; return b; };
+const rot = s => { const d = document.createElement('div'); d.className = 'rot'; d.textContent = s; return d; };
+const op = (s, l, v) => { s.replaceChildren(...l.map(([a, b]) => new Option(b, a, false, a === v))); };
+function tudo() {
+  salva(); palco();
+  $('modos').replaceChildren(...[['esqueleto', 'Esqueleto'], ['jogo', 'Desenho do jogo'], ['diferenca', 'Diferença']].map(([k, n]) => bot(n, e.modo == k, () => { e.modo = k; tudo(); })));
+  const ab = a => { const b = bot(a.nome, a.id == e.anim, () => { e.anim = a.id; t = 0; marca = []; tudo(); }); b.disabled = e.modo != 'esqueleto' && !a.jogo; return b; };
+  $('anims').replaceChildren(rot('Movimentos que o jogo já tem'), ...ANIM.filter(a => a.jogo).map(ab), rot('Movimentos de teste, só aqui (modo Esqueleto)'), ...ANIM.filter(a => !a.jogo).map(ab));
+  $('niveis').replaceChildren(...NIVEIS.map((n, i) => bot(n, i == e.nivel, () => { e.nivel = i; marca = []; tudo(); })));
+  $('quem').replaceChildren(...lista.map(r => bot(r.nome, !e.fora.includes(r.id), () => { e.fora = e.fora.includes(r.id) ? e.fora.filter(k => k != r.id) : [...e.fora, r.id]; tudo(); })));
+  op($('roupa'), [['', 'Cada um com a sua'], ...lista.filter(r => !r.soFolha).map(r => [r.id, 'Roupa: ' + r.nome])], e.roupa);
+  $('roupa').disabled = e.modo == 'jogo'; op($('cena'), Object.keys(CENAS).map(k => [k, k]), e.cena);
+  $('vel').value = e.vel; $('velt').textContent = e.vel + '%'; $('zoom').value = e.zoom; $('zoomt').textContent = e.zoom + 'x';
+  for (const k of ['separa', 'juntas', 'armas', 'vira']) $(k).setAttribute('aria-pressed', e[k]);
+  for (const k of ['separa', 'juntas', 'armas']) $(k).disabled = e.modo == 'jogo';
+  $('toca').textContent = e.toca ? 'Pausar' : 'Tocar';
+  const r = por[e.sel], R = veste(r); $('lnome').textContent = r.nome + (R != r && e.modo != 'jogo' ? ' com a roupa: ' + R.nome : '');
+  $('lobs').textContent = r.soFolha ? 'Esta folha ainda não foi cortada em peças: só toca os movimentos do jogo.' : e.anim == 'morrer' ? 'Na morte o jogo troca o herói por uma caveira pronta, sem peças.' :
+    e.modo == 'diferenca' ? 'Rosa é o ponto em que o esqueleto e o desenho do jogo não batem.' : e.armas ? 'No jogo os heróis ficam de mão vazia. A arma aqui serve para testar o encaixe.' : r.id == 'alchemist' ? 'A folha do Alquimista veio pronta de fora, então as peças dele são aproximadas.' : '';
+  const ps = ['cabeca', 'tronco', 'braco', 'maoT', 'pernaP', 'pernaL', ...(r.soFolha || !R.capa ? [] : ['capa']), ...(R.aljava ? ['aljava'] : []), ...(e.armas && R.arma != 'punhos' ? ['arma'] : [])];
+  if (!ps.includes(e.peca)) e.peca = 'cabeca';
+  $('pecas').replaceChildren(...ps.map(p => bot(PECAS[p], p == e.peca, () => { e.peca = p; tudo(); })));
+  $('alcance').replaceChildren(bot('Em todos os movimentos', !e.so, () => { e.so = false; tudo(); }), bot('Só neste quadro', e.so, () => { e.so = true; e.toca = false; tudo(); }));
+  document.querySelectorAll('.cruz button').forEach(b => b.disabled = e.modo == 'jogo' || !!r.soFolha);
+  const nome = k => { const [id, p, q] = k.split('|'), [a, i] = q.split(':'), [dx, dy] = e.aj[k], s = [];
+    if (dx) s.push(Math.abs(dx) + (dx > 0 ? ' para a frente' : ' para trás')); if (dy) s.push(Math.abs(dy) + (dy > 0 ? ' para baixo' : ' para cima'));
+    return `${por[id]?.nome || id}, ${PECAS[p]}: ${s.join(' e ')} (${q == '*' ? 'todos os movimentos' : ANIM.find(k => k.id == a)?.nome + ', quadro ' + (+i + 1)})`; };
+  $('lista').value = Object.keys(e.aj).map(nome).join('\n') || 'Nenhum ajuste ainda.';
+  desenha();
+}
+const chave = () => { const a = anim(), id = e.peca == 'cabeca' ? e.sel : veste(por[e.sel]).id; return `${id}|${e.peca}|${e.so ? a.id + ':' + indice(a) : '*'}`; };
+document.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { const [x, y] = b.dataset.m.split(',').map(Number), k = chave(), v = e.aj[k] || [0, 0], n = [v[0] + x, v[1] + y]; if (n[0] || n[1]) e.aj[k] = n; else delete e.aj[k]; tudo(); });
+$('zera').onclick = () => { delete e.aj[chave()]; tudo(); };
+$('limpa').onclick = () => { e.aj = {}; tudo(); };
+$('copia').onclick = async () => { try { await navigator.clipboard.writeText($('lista').value); $('copia').textContent = 'Copiado'; } catch (x) { $('lista').select(); $('copia').textContent = 'Selecionado, copie'; } setTimeout(() => $('copia').textContent = 'Copiar ajustes', 1600); };
+const passo = d => { const a = anim(), n = a.q.length; e.toca = false; t = ((indice(a) + d + n) % n + .5) / a.fps; marca = []; tudo(); };
+$('toca').onclick = () => { e.toca = !e.toca; marca = []; tudo(); }; $('ant').onclick = () => passo(-1); $('prox').onclick = () => passo(1);
+for (const k of ['separa', 'juntas', 'armas', 'vira']) $(k).onclick = () => { e[k] = !e[k]; tudo(); };
+$('roupa').onchange = () => { e.roupa = $('roupa').value; if (e.modo == 'diferenca') e.modo = 'esqueleto'; tudo(); };
+$('cena').onchange = () => { e.cena = $('cena').value; tudo(); };
+$('vel').oninput = () => { e.vel = +$('vel').value; $('velt').textContent = e.vel + '%'; salva(); };
+$('zoom').oninput = () => { e.zoom = +$('zoom').value; $('zoomt').textContent = e.zoom + 'x'; palco(); desenha(); salva(); };
+$('todos').onclick = () => { e.fora = []; tudo(); }; $('so1').onclick = () => { e.fora = lista.map(r => r.id).filter(k => k != e.sel); tudo(); };
+$('arq').onchange = async () => {
+  const f = $('arq').files[0]; if (!f) return;
+  try {
+    const im = await carrega(URL.createObjectURL(f)); if (im.width != 512 || im.height < 120) throw `A imagem tem ${im.width} por ${im.height}. Precisa ser 512 por 128.`;
+    px.nova = pontos(im); if (!por.nova) { por.nova = {id: 'nova', nome: 'Folha nova', soFolha: true}; lista.unshift(por.nova); }
+    e.fora = e.fora.filter(k => k != 'nova'); e.sel = 'nova'; e.modo = 'jogo'; if (!anim().jogo) e.anim = 'correr'; $('arqm').textContent = 'Folha carregada. Ela aparece primeiro no palco.'; tudo();
+  } catch (x) { $('arqm').textContent = typeof x == 'string' ? x : 'Não consegui abrir essa imagem. Use um PNG.'; }
+};
+// ---------- busca de erros
+const TEXTO = {solto: 'pedaço solto do corpo', flutua: 'pé sem tocar o chão', forma: 'o contorno muda com a armadura', cortado: 'peça passa da borda do quadro e é cortada', mao: 'mão a mais, no lugar errado'};
+function mostra(ach, total, oque) {
+  $('res').textContent = ach.size ? `${ach.size} ${ach.size == 1 ? 'achado' : 'achados'} em ${total.toLocaleString('pt-BR')} quadros conferidos (${oque}).` : `Nenhum erro em ${total.toLocaleString('pt-BR')} quadros conferidos (${oque}).`;
+  $('erros').replaceChildren(...[...ach.values()].slice(0, 60).map(d => {
+    const b = document.createElement('button'), c = document.createElement('canvas'), s = document.createElement('span'); c.width = 64; c.height = 60; const x = c.getContext('2d');
+    pinta(x, d.g.map((k, j) => k && [j % 16, j / 16 | 0, k]).filter(Boolean), 4); x.strokeStyle = '#ff2f92'; x.lineWidth = 2; d.pts.forEach(k => x.strokeRect(k % 16 * 4 - 1, (k / 16 | 0) * 4 - 1, 6, 6));
+    s.textContent = `${d.nome}: ${TEXTO[d.tipo]}. ${d.a.nome}, quadro ${[...d.qs].map(k => k + 1).join(', ')}` + (d.ns.size == 8 ? ', em todas as armaduras' : ', armadura: ' + [...d.ns].map(n => NIVEIS[n]).join(', '));
+    b.append(c, s); b.onclick = () => { e.fora = e.fora.filter(k => k != d.r.id); e.sel = d.r.id; e.roupa = d.R == d.r ? '' : d.R.id; e.modo = d.modo; e.anim = d.a.id; e.nivel = d.n; e.toca = false; t = (d.i + .5) / d.a.fps; marca = d.pts; tudo(); $('lnome').scrollIntoView({block: 'start'}); };
+    return b; }));
+}
+const junta1 = (ach, k, d) => { const v = ach.get(k); if (v) { v.qs.add(d.i); v.ns.add(d.n); } else ach.set(k, {...d, qs: new Set([d.i]), ns: new Set([d.n])}); };
+function confere() {
+  const ach = new Map; let total = 0;
+  for (const r of lista) { const vi = new Set; for (const a of ANIM.filter(k => k.jogo)) a.q.forEach((pose, i) => { if (vi.has(pose.f)) return; vi.add(pose.f);
+    for (let n = 0; n < 8; n++) { total++; const g = folha(r, pose, n), pecas = r.soFolha ? null : montar(pose, {cabeca: r, roupa: r, nivel: n});
+      for (const d of defeitos(g, {folha: 1, noChao: !a.ar, forma: folha(r, pose, 1), pecas, pele: pecas && [r.pal['1'], r.pal['2']]})) junta1(ach, [r.id, d.tipo, a.id].join(), {...d, r, R: r, nome: r.nome, a, i, n, g, modo: 'jogo'}); } }); }
+  mostra(ach, total, 'desenho do jogo'); return ach;
+}
+function trocas() {
+  const ach = new Map; let total = 0; const L = lista.filter(r => !r.soFolha);
+  for (const r of L) for (const R of L) for (const a of ANIM) a.q.forEach((pose, i) => { if (pose.pronto) return; total++;
+    const pecas = montar(pose, {cabeca: r, roupa: R, nivel: 1, ajuste: ajuste(a, i)}), g = grade(pecas);
+    for (const d of defeitos(g, {pecas, noChao: !a.ar && !pose.chao})) junta1(ach, [r.id, R.id, d.tipo, a.id].join(), {...d, r, R, nome: r == R ? r.nome : `${r.nome} com a roupa: ${R.nome}`, a, i, n: 1, g, modo: 'esqueleto'}); });
+  mostra(ach, total, `${L.length} cabeças com ${L.length} roupas, com os seus ajustes`); return ach;
+}
+$('busca').onclick = confere; $('busca2').onclick = trocas;
+(async () => {
+  for (const [k, u] of Object.entries(CENAS)) cenas[k] = await carrega(u);
+  for (const r of lista) px[r.id] = pontos(await carrega(FOLHAS[r.id]));
+  if (!anim().jogo && e.modo != 'esqueleto') e.modo = 'esqueleto';
+  tudo(); confere();
+  let ult = 0, qa = -1;
+  const roda = h => { const d = Math.min(.1, (h - ult) / 1000); ult = h; if (e.toca) { t += d * e.vel / 100; const i = indice(anim()); if (i != qa) { qa = i; desenha(); } } requestAnimationFrame(roda); };
+  requestAnimationFrame(roda);
+  window.teste = {ANIM, quadro, lista, trocas, confere, get e() { return e; }};
+})();
+}
+</script></body></html>
