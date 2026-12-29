@@ -207,6 +207,7 @@ public class SpiritBow extends Weapon {
 		if (attacker instanceof Hero) damage = com.qsr.customspd.james.Besteiro.shot((Hero) attacker, defender, damage);
 		com.qsr.customspd.james.ArcaneBow.proc(attacker, defender, damage);
 		if (attacker instanceof Hero) com.qsr.customspd.james.Besteiro.repeat((Hero) attacker, defender, damage);
+		if (attacker instanceof Hero) com.qsr.customspd.james.TrialTalents.pierce((Hero) attacker, defender, damage);
 		com.qsr.customspd.james.StuckArrow.stick(attacker, defender, 0);
 		return super.proc(attacker, defender, damage);
 	}

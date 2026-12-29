@@ -77,4 +77,13 @@ class TalentTierTest {
             assertEquals(2, back.pointsInTalent(talent))
         }
     }
+
+    /** a Inspiração Divina guarda 4 faixas; perguntar pelas faixas 5 e 6 fechava o jogo */
+    @Test
+    fun divineInspirationSurvivesHighTiers() {
+        val potion = com.qsr.customspd.items.potions.exotic.PotionOfDivineInspiration.DivineInspirationTracker()
+        potion.setBoosted(4)
+        assertTrue(potion.isBoosted(4))
+        for (tier in 5..Talent.MAX_TALENT_TIERS) assertTrue(!potion.isBoosted(tier))
+    }
 }

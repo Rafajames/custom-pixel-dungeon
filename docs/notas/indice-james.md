@@ -55,8 +55,12 @@ Notas: [poderes-talentos.md](poderes-talentos.md), [personagens/](personagens/).
 | `SlingQuick` | Druida: munição deixada no botão de ação |
 | `ElementalForm` | Druida Elemental: a transformação |
 | `Alchemist` | Alquimista: kit, beber e jogar cada poção |
-| `Alembic` | Alambique de bolso do Alquimista: essência, frascos e frasco ácido |
+| `Alembic` | Alambique de bolso do Alquimista: essência, frascos e frasco surpresa |
+| `WildFlask` | Frasco surpresa do Alquimista: efeito sorteado (fogo, gelo, perturbado, paralisia, choque) e o visual |
+| `FlaskMarks` | Marcas do frasco surpresa: Corroído (armadura pela metade), Fumaça (erra mais), Instável (+30% na próxima poção) |
+| `FlaskQuick` | Alquimista: frasco deixado no botão de ação |
 | `WndAlembic` | Menu do alambique |
+| `WndFlasks` | Lista do que cada poção do Alquimista faz |
 | `Melting` | Alquimista só usa arma leve; a pesada derrete e vira essência |
 | `Mixtures` | As 6 misturas do Mestre das Misturas (dois frascos viram um) |
 | `Tonic` | Alquimista fortalecido pela poção que bebeu |
@@ -72,7 +76,10 @@ Notas: [poderes-talentos.md](poderes-talentos.md), [personagens/](personagens/).
 | `AnimalPowers` | Druida Metamorfa: especial de cada animal |
 | `Grove` | Druida: missão do Bosque Escondido, que abre a faixa 4 |
 | `Trials` | Fases próprias da 4ª região (Guerreiro, Besteiro, Espectral): quem dá, passagem e andamento; quem vence abre a faixa 4. Mapas em `levels/TrialLevel` |
+| `TrialTalents` | Os 3 talentos da faixa 4 de cada fase própria (Guerreiro, Besteiro, Espectral) |
 | `TrialMobs` | Inimigos, portão, rei e torcida das fases próprias |
+| `GroveGuardian` | Druida: o Guardião do Bosque (golem com a árvore nas costas). Arte: `tools/make_golem_bosque.py` |
+| `HotStone` | Chão em brasa que a lava do Guardião do Bosque deixa por 3 turnos |
 | `Mines` | Minas do Ferreiro: missão, alçapão, cavar com a picareta e recompensas. Dos cristais (1ª região), dos gnolls (2ª) e dos fungos (3ª) |
 | `SpiritFocus` | Caçadora: Tiro Espiritual, a regra |
 | `ClassSpecial` | Especial de quem não tinha (Lutador, Besteiro, Espectral, Druida; Invocador, Guerreiro e Ladino sem subclasse): carga, botão e golpe |
@@ -141,6 +148,9 @@ Notas: [varinhas.md](varinhas.md), [cenario.md](cenario.md).
 | `StaffSpecial` | Especial de área e ataque de 10 cargas |
 | `StaffArt` | Desenho dos disparos do cajado, ponto a ponto |
 | `StaffFx` | Animação dos disparos do cajado |
+| `MageCast` | Movimento do Mago com o cajado e o círculo nos pés |
+| `StormArt` | Desenho da Chuva de Meteoros, ponto a ponto |
+| `MeteorStorm` | Chuva de Meteoros na tela: ordem dos impactos e o golpe |
 | `RockShot` | Desenho da pedra da varinha de terra |
 | `WindWand` | Varinha do Vento |
 | `VoidHole` | Buraco da Varinha do Vazio |
@@ -233,6 +243,7 @@ Não mudam a partida. Nota: [publicacao-ci.md](publicacao-ci.md). As prévias ro
 |---|---|
 | `testes/AutoTest` | Teste dos andares; chama todos os outros |
 | `testes/AlchemyShow` | Prévia do especial, da coroa e dos dois frascos do Alquimista. Vitrine `alquimia` |
+| `testes/WildShow` | Prévia do frasco surpresa, do botão e da lista de poções. Vitrine `frasco` |
 | `testes/AlchemistShow` | Prévia da alquimista na vila (`JAMES_VITRINE=alquimista`) |
 | `testes/ItemCheck` | Confere todos os itens |
 | `testes/PowerCheck` | Mede dano e efeito dos poderes e dos especiais de cajado |
@@ -271,6 +282,7 @@ Não mudam a partida. Nota: [publicacao-ci.md](publicacao-ci.md). As prévias ro
 | `testes/ForjaShow` | Prévia da forja. Vitrine `forja` |
 | `testes/GroveShow` | Prévia do Bosque Escondido. Vitrine `bosque` |
 | `testes/TrialShow` | Prévia das fases próprias. Vitrine `prova:WARRIOR`, `prova:ARCHER`, `prova:SPECTRAL` |
+| `testes/GuardianShow` | Prévia do Guardião do Bosque. Vitrine `guardiao` |
 | `testes/MineCheck` | Teste rápido das minas: 12 mapas de cada, gravar e reabrir, entrega e recompensas |
 | `testes/MineShow` | Prévia das minas, da conversa às recompensas. Vitrines `mina` (cristais), `mina_gnoll` e `mina_fungo` |
 | `testes/MasterShow` | Prévia do Pergaminho dos Três Mestres. Vitrine `mestres` |

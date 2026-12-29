@@ -44,6 +44,8 @@ public abstract class BossMob extends Mob {
 	protected ArrayList<Integer> pending = new ArrayList<>();
 	protected int pendingType = 0;
 	private boolean announced = false;
+	/** o golpe só termina quando o desenho chega: quem liga isto em resolve() chama next() depois do dano */
+	protected boolean holdTurn = false;
 
 	/** força por região, igual aos chefes originais (Goo, Tengu, DM-300, Rei Anão, punhos do Yog) */
 	private static final int[] DEFENSE = {8, 15, 15, 22, 20};
@@ -137,9 +139,10 @@ public abstract class BossMob extends Mob {
 			ArrayList<Integer> cells = new ArrayList<>(pending);
 			int type = pendingType;
 			pending.clear();
-			resolve(type, cells);
+			holdTurn = false;
 			spend(TICK);
-			return true;
+			resolve(type, cells);
+			return !holdTurn;
 		}
 		if (Dungeon.hero != null && Dungeon.hero.isAlive() && special()) {
 			spend(TICK);

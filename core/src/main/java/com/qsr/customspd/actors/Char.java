@@ -602,6 +602,8 @@ public abstract class Char extends Actor {
 		if (attacker.buff(Bless.class) != null) acuRoll *= 1.25f;
 		if (attacker.buff(  Hex.class) != null) acuRoll *= 0.8f;
 		if (attacker.buff( Daze.class) != null) acuRoll *= 0.5f;
+		//frasco de fumaça: erra mais golpes
+		if (attacker.buff(com.qsr.customspd.james.FlaskMarks.Smoke.class) != null) acuRoll *= 0.5f;
 		for (ChampionEnemy buff : attacker.buffs(ChampionEnemy.class)){
 			acuRoll *= buff.evasionAndAccuracyFactor();
 		}
@@ -651,6 +653,9 @@ public abstract class Char extends Actor {
 
 		Barkskin bark = buff(Barkskin.class);
 		if (bark != null)   dr += Random.NormalIntRange( 0 , bark.level() );
+
+		//frasco corrosivo (James, 28/12): a armadura protege menos
+		if (buff(com.qsr.customspd.james.FlaskMarks.Corroded.class) != null) dr /= 2;
 
 		return dr;
 	}

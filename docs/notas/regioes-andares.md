@@ -32,3 +32,5 @@
 - Medido em 28/12 (8 heróis reais do 79 por classe, sem vida cheia; robô sem poderes, heróis sem poção de cura): 24 de 24 vitórias.
   Menor vida, no meio: Guerreiro 56%, Besteiro 41%, Espectral 42%; pior caso 12%, 24% e 18%. O portão não caiu nenhuma vez.
   Repetir: `JAMES_MEDIR=<herói do 79> JAMES_VITRINE=prova:CLASSE`.
+- PUBLICADO na 1.11 (James, 29/12: "Publique e encerre"): as três fases e 3 talentos novos por personagem na faixa 4
+  (`james/TrialTalents`; ícones do próprio Shattered). Com fase própria, a coroa não dá talentos.

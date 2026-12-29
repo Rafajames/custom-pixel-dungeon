@@ -30,7 +30,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-/** O Alquimista só empunha armas leves. As pesadas ele derrete no alambique, e viram essência. */
+/** James (28/12): o Alquimista pode empunhar qualquer arma. A pesada também pode ser derretida no alambique, e vira essência. */
 public class Melting {
 
 	public static final String AC_MELT = "MELT";
@@ -40,7 +40,7 @@ public class Melting {
 			WornShortsword.class, Shortsword.class, Rapier.class, Sai.class, Gloves.class, Sickle.class, Whip.class,
 			Weapons.CombatGloves.class, Weapons.HunterDagger.class, Weapons.DruidSickle.class);
 
-	/** arma que ele não empunha; ferramenta de missão e arma única ficam de fora da regra */
+	/** arma pesada: pode derreter (ferramenta de missão e arma única ficam de fora) */
 	public static boolean heavy(Hero hero, Item item) {
 		return Alchemist.is(hero) && item instanceof MeleeWeapon && !item.unique && !(item instanceof Pickaxe)
 				&& !LIGHT.contains(item.getClass()) && !item.isEquipped(hero);
@@ -63,7 +63,7 @@ public class Melting {
 	}
 
 	public static String about(MeleeWeapon w) {
-		return Tr.t("Too heavy for the Alchemist to wield. Melted in the alembic, it gives _%d_ essence.", shown(w));
+		return Tr.t("Heavy for the Alchemist. He can wield it, or melt it in the alembic for _%d_ essence.", shown(w));
 	}
 
 	/** pergunta antes: a arma não volta */

@@ -59,6 +59,8 @@ final class BotAlquimista {
 			Alembic.distill(hero, s);
 			return "destilar sementes";
 		}
+		//frasco surpresa: o ataque comum gasta um, então prepara antes de faltar
+		if (a.wild() < 2 && a.essence >= Alembic.WILD_COST && a.brewWild(hero)) return "preparar frasco surpresa";
 		if (a.count() >= Alembic.capacity(hero)) return null;
 		//uma cura guardada cedo, duas quando o alambique já enche mais
 		if (a.count(Alchemist.HEALING) < 2) {
@@ -153,7 +155,7 @@ final class BotAlquimista {
 
 	/** o frasco ácido */
 	static boolean throwAcid(Hero hero, Mob enemy) {
-		if (!reach(hero, enemy)) return false;
+		if (!reach(hero, enemy) || Alchemist.alembic(hero).wild() <= 0) return false;
 		Alchemist.alembic(hero).throwAcid(hero);
 		return aim(hero, enemy);
 	}

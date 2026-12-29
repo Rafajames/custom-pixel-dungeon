@@ -82,9 +82,8 @@ public class MeleeWeapon extends Weapon {
 		if (isEquipped(hero) && hero.heroClass.base() == HeroClass.DUELIST){
 			actions.add(AC_ABILITY);
 		}
-		//Alquimista: arma pesada não se equipa, derrete
+		//Alquimista (James, 28/12): a arma pesada pode ser equipada, ou derretida em essência
 		if (com.qsr.customspd.james.Melting.heavy(hero, this)){
-			actions.remove(AC_EQUIP);
 			actions.add(com.qsr.customspd.james.Melting.AC_MELT);
 		}
 		return actions;

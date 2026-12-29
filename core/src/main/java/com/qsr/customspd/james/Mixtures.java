@@ -62,6 +62,11 @@ public final class Mixtures {
 		return alembic.count(PAIR[mix][0]) > 0 && alembic.count(PAIR[mix][1]) > 0;
 	}
 
+	/** quantas dá para fazer com os frascos prontos */
+	static int count(Alembic alembic, int mix) {
+		return Math.min(alembic.count(PAIR[mix][0]), alembic.count(PAIR[mix][1]));
+	}
+
 	public static String name(int mix) {
 		return Tr.t(NAME[mix]);
 	}

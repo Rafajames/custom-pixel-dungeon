@@ -8,14 +8,17 @@ import java.util.Random;
 /**
  * Espinhos de lava da Druida (James, 23/12): a rachadura acende e corre até o alvo, seis grupos de pedra
  * brotam em sequência e o sétimo, o maior, sai por último em cima do alvo. Depois esfriam e afundam.
+ * A do Guardião do Bosque (golem = true, James 28/12: a mesma animação, com outras características) sai em duas fileiras de
+ * presas curvadas para dentro, mais altas, de pedra preta e lava vermelha.
  * Pintado ponto a ponto como o StaffArt; as pedras sobem sempre para o alto da tela, em qualquer direção.
  */
 public class LavaSpikes extends StaffArt {
 
 	/** pedra: contorno, sombra, meio, luz, quina clara */
-	private static final int[] ROCK = {0x1E1418, 0x3B2A30, 0x5A444A, 0x7D6468, 0xA58C8C};
+	private static final int[] DRUID_ROCK = {0x1E1418, 0x3B2A30, 0x5A444A, 0x7D6468, 0xA58C8C}, GOLEM_ROCK = {0x08070C, 0x191923, 0x2C2D3A, 0x474B5E, 0x757C94};
 	/** lava, da borda para o miolo (as cores do fogo do jogo) */
-	private static final int[] LAVA = {0x7A1D12, 0xB8321A, 0xE8501A, 0xFF8822, 0xFFB02E, 0xFFE070, 0xFFF3A0};
+	private static final int[] DRUID_LAVA = {0x7A1D12, 0xB8321A, 0xE8501A, 0xFF8822, 0xFFB02E, 0xFFE070, 0xFFF3A0},
+			GOLEM_LAVA = {0x4A0810, 0x8E1018, 0xC41C1C, 0xE83A1C, 0xFF6424, 0xFF9C40, 0xFFD890};
 	private static final int[] ASH = {0x2A2226, 0x40353A, 0x574A4E};
 
 	private static final int GROUPS = 7;
@@ -23,6 +26,8 @@ public class LavaSpikes extends StaffArt {
 	private static final float[] AT = {0.20f, 0.30f, 0.39f, 0.47f, 0.54f, 0.60f, 0.86f};
 	/** a rachadura acende um pouco antes da pedra */
 	private static final float AHEAD = 0.12f, RISE = 0.10f, SINK = 1.75f, SINK_TIME = 0.35f, END = 2.35f;
+
+	private final int[] ROCK, LAVA;
 
 	private static class Spike {
 		float x, y, height, width, lean, at, seed, sink;
@@ -45,7 +50,13 @@ public class LavaSpikes extends StaffArt {
 	private int out = 0;
 
 	public LavaSpikes(int w, int h, float sx, float sy, float ex, float ey) {
+		this(w, h, sx, sy, ex, ey, false);
+	}
+
+	public LavaSpikes(int w, int h, float sx, float sy, float ex, float ey, boolean golem) {
 		super(w, h, FIRE, sx, sy, ex, ey, 1);
+		ROCK = golem ? GOLEM_ROCK : DRUID_ROCK;
+		LAVA = golem ? GOLEM_LAVA : DRUID_LAVA;
 		this.sx = sx;
 		this.sy = sy;
 		this.ex = ex;
@@ -58,6 +69,12 @@ public class LavaSpikes extends StaffArt {
 			float side = g == GROUPS - 1 ? 0 : (g % 2 == 0 ? 2f : -2f);
 			gx[g] = sx + dx * a - dy * side;
 			gy[g] = sy + dy * a + dx * side;
+			if (golem) {
+				gx[g] = sx + dx * a;
+				gy[g] = sy + dy * a;
+				fangs(g, big, k);
+				continue;
+			}
 			//a principal e as laterais, menores, abrindo em volta
 			add(g, gx[g], gy[g], 40 * big, 5 + 8 * big, 0.42f, 0);
 			int n = g < 2 ? 2 : g < 6 ? 3 : 7;
@@ -68,6 +85,24 @@ public class LavaSpikes extends StaffArt {
 			}
 		}
 		Collections.sort(spikes, (a, b) -> Float.compare(a.y, b.y));
+	}
+
+	/** lava do golem: um par de presas por grupo, uma de cada lado, e no fim uma coroa fechada em volta do alvo */
+	private void fangs(int g, float big, float k) {
+		boolean last = g == GROUPS - 1;
+		int n = last ? 8 : 2;
+		for (int i = 0; i < n; i++) {
+			double o = Math.PI * 2 * i / n + Math.PI / 8;
+			float ox = last ? (float) Math.cos(o) * 13 : (i == 0 ? -dy : dy) * (6 + 3 * k), oy = last ? (float) Math.sin(o) * 9 : (i == 0 ? dx : -dx) * (5 + 2 * k);
+			float tall = last ? rand(34, 44) : 16 + 16 * k + rand(-2, 3), wide = last ? 8 : 6 + 2 * k;
+			curved(g, gx[g] + ox, gy[g] + oy, tall, wide, -ox * (last ? 1.1f : 0.8f), last ? rand(0, 0.05f) : i * 0.04f);
+			curved(g, gx[g] + ox * 1.5f, gy[g] + oy * 1.4f, tall * 0.4f, wide * 0.7f, ox * 0.4f, 0.05f);
+		}
+	}
+
+	private void curved(int g, float x, float y, float height, float width, float lean, float late) {
+		add(g, x, y, height, width, 0, late);
+		spikes.get(spikes.size() - 1).lean = lean;
 	}
 
 	private void add(int g, float x, float y, float height, float width, float lean, float late) {

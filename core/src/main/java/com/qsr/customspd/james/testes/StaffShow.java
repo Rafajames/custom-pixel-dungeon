@@ -21,13 +21,15 @@ import java.util.Arrays;
 /** Vitrine "cajado": o Mago dispara cada magia do cajado em inimigos, uma vez reto e uma na diagonal. */
 public class StaffShow {
 
-	public static final boolean ON = "meteoro".equals(System.getenv("JAMES_VITRINE")) || "cajado".equals(System.getenv("JAMES_VITRINE"));
+	/** JAMES_VITRINE=golpe: o movimento do Mago no tiro comum, no especial e na Chuva de Meteoros */
+	private static final boolean MOVE = "golpe".equals(System.getenv("JAMES_VITRINE"));
+	public static final boolean ON = MOVE || "meteoro".equals(System.getenv("JAMES_VITRINE")) || "cajado".equals(System.getenv("JAMES_VITRINE"));
 
 	private static final int SHOT1 = 12, SHOT2 = 72, LENGTH = 132;
 	private static final String[] NAMES = {"fogo", "fogo_esp", "gelo", "gelo_esp", "vento", "vento_esp",
 			"corrosao", "desintegracao", "meteoro", "corrupcao", "lightning", "lightning_sp", "meteoro_esp"};
 	/** ordem de gravação: o que suja o chão fica por último */
-	private static final int[] ORDER = "meteoro".equals(System.getenv("JAMES_VITRINE")) ? new int[]{12} : new int[]{12, 10, 11, 9, 8, 6, 4, 5, 2, 0, 7, 3, 1};
+	private static final int[] ORDER = MOVE ? new int[]{2, 0, 1, 12} : "meteoro".equals(System.getenv("JAMES_VITRINE")) ? new int[]{12} : new int[]{12, 10, 11, 9, 8, 6, 4, 5, 2, 0, 7, 3, 1};
 	private static int turn = 0, scene = ORDER[0], frame = 0, wait = 0;
 	private static MagesStaff staff;
 	private static Wand wand;
@@ -76,7 +78,7 @@ public class StaffShow {
 		}
 		Vitrine.camera();
 		Vitrine.capture(dir, String.format("cajado_%d_%03d", scene, frame));
-		if (++frame > LENGTH) {
+		if (++frame > (scene == 12 ? LENGTH + 40 : MOVE ? SHOT2 - 18 : LENGTH)) {
 			AutoTest.log("OK vitrine cajado cena " + NAMES[scene]);
 			if (++turn < ORDER.length) scene = ORDER[turn];
 			frame = 0;
@@ -129,6 +131,8 @@ public class StaffShow {
 		}
 		Dungeon.observe();
 		Arrays.fill(l.visited, true);
+		//o que era miolo de parede e virou piso na cena não fica preto
+		Arrays.fill(l.discoverable, true);
 		GameScene.updateFog();
 	}
 }

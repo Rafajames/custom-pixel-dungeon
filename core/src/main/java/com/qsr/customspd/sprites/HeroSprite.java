@@ -56,8 +56,18 @@ public class HeroSprite extends CharSprite {
 		play( quick, true );
 	}
 
+	/** um quadro parado qualquer da folha (movimento do Mago com o cajado) */
+	public void pose(int frame) {
+		posed = new Animation( 1, true );
+		posed.frames( film( Dungeon.hero.heroClass, Dungeon.hero.tier() ), frame );
+		animCallback = null;
+		play( posed, true );
+	}
+
+	private Animation posed;
+
 	public boolean casting() {
-		return curAnim != null && (curAnim == castUp || curAnim == castOut);
+		return curAnim != null && (curAnim == posed || curAnim == castUp || curAnim == castOut);
 	}
 	
 	private final int frameWidth;

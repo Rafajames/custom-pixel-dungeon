@@ -88,7 +88,7 @@ public class TrialMobs {
 		}
 	}
 
-	static void spawnAt(TrialLevel level, Mob m, int at, Hero hero) {
+	public static void spawnAt(TrialLevel level, Mob m, int at, Hero hero) {
 		int cell = Place.near(level, at, 0, 3, c -> level.passable[c] && Actor.findChar(c) == null);
 		if (cell < 0) return;
 		m.pos = cell;

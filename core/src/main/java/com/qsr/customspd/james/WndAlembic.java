@@ -3,6 +3,8 @@ package com.qsr.customspd.james;
 import com.qsr.customspd.Chrome;
 import com.qsr.customspd.SPDSettings;
 import com.qsr.customspd.actors.hero.Hero;
+import com.qsr.customspd.assets.Asset;
+import com.qsr.customspd.assets.GeneralAsset;
 import com.qsr.customspd.items.Item;
 import com.qsr.customspd.items.potions.Potion;
 import com.qsr.customspd.items.weapon.melee.MeleeWeapon;
@@ -18,14 +20,17 @@ import com.qsr.customspd.ui.Window;
 import com.qsr.customspd.windows.IconTitle;
 import com.qsr.customspd.windows.WndBag;
 import com.qsr.customspd.windows.WndOptions;
+import com.qsr.customspd.windows.WndTitledMessage;
 import com.watabou.noosa.BitmapText;
+import com.watabou.noosa.Image;
 import com.watabou.noosa.NinePatch;
 
 import java.util.ArrayList;
 
 /**
- * Menu do alambique, no molde do menu do estilingue: em cima os frascos prontos (e o ácido, que não acaba), no meio o
- * que dá para preparar com essência, embaixo os pares de sementes. Tocar num frasco abre o que ele faz.
+ * Menu do alambique, no molde do menu do estilingue: em cima os frascos prontos (e o surpresa, que não acaba), no meio o
+ * que dá para preparar com essência, embaixo os pares de sementes. Tocar num frasco abre o
+ * que ele faz; segurar põe no botão de ação (FlaskQuick). O "i" abre a lista de todas as poções (WndFlasks).
  */
 public class WndAlembic extends Window {
 
@@ -41,13 +46,21 @@ public class WndAlembic extends Window {
 		if (WndBag.INSTANCE != null) WndBag.INSTANCE.hide();
 
 		IconTitle title = new IconTitle(new ItemSprite(alembic), Messages.titleCase(alembic.name()));
-		title.setRect(0, 0, WIDTH, 0);
+		title.setRect(0, 0, WIDTH - 18, 0);
 		add(title);
+		IconButton info = new IconButton(new Image(Asset.getAssetFilePath(GeneralAsset.ICON_INFO))) {
+			@Override
+			protected void onClick() {
+				GameScene.show(new WndFlasks(hero));
+			}
+		};
+		info.setRect(WIDTH - 16, 0, 16, 16);
+		add(info);
 		top = title.bottom() + 3;
 
-		label(Tr.t("Flasks: _%1$d/%2$d_. Tap to use.", alembic.count(), Alembic.capacity(hero)));
+		label(Tr.t("Flasks: _%1$d/%2$d_. Tap to use. Hold to place it on the action button, in the right corner.", alembic.count(), Alembic.capacity(hero)));
 		ArrayList<Slot> row = new ArrayList<>();
-		row.add(new Slot(alembic.new Acid(), "") {
+		row.add(new Slot(new WildFlask.Sprite(), Tr.t("surprise flask"), Integer.toString(alembic.wild()), FlaskQuick.WILD) {
 			@Override
 			protected void onClick() {
 				WndAlembic.this.hide();
@@ -57,7 +70,7 @@ public class WndAlembic extends Window {
 		for (int k = 0; k < Alchemist.KINDS; k++) {
 			if (alembic.count(k) == 0) continue;
 			final int kind = k;
-			row.add(new Slot(Alchemist.potion(k), Integer.toString(alembic.count(k))) {
+			row.add(new Slot(Alchemist.potion(k), Integer.toString(alembic.count(k)), k) {
 				@Override
 				protected void onClick() {
 					WndAlembic.this.hide();
@@ -67,8 +80,17 @@ public class WndAlembic extends Window {
 		}
 		rows(row);
 
-		label(Tr.t("Essence: _%1$d/%2$d_. Tap to brew.", alembic.essence, Alembic.MAX));
+		label(Tr.t("Essence: _%1$d/%2$d_. Tap to brew. Hold to see what it does.", alembic.essence, Alembic.MAX));
 		row = new ArrayList<>();
+		//James (28/12): o frasco surpresa também se prepara com essência, até 5 prontos
+		Slot wild = new Slot(new WildFlask.Sprite(), Tr.t("surprise flask"), Integer.toString(Alembic.WILD_COST), FlaskQuick.NONE) {
+			@Override
+			protected void onClick() {
+				if (alembic.brewWild(hero)) WndAlembic.this.hide();
+			}
+		};
+		if (alembic.essence < Alembic.WILD_COST || alembic.wild() >= Alembic.MAX_WILD) wild.dim();
+		row.add(wild);
 		for (int k = 0; k < Alchemist.KINDS; k++) {
 			if (!Alembic.brewable(k)) continue;
 			final int kind = k;
@@ -76,6 +98,12 @@ public class WndAlembic extends Window {
 				@Override
 				protected void onClick() {
 					if (alembic.brew(hero, kind)) WndAlembic.this.hide();
+				}
+				@Override
+				protected boolean onLongClick() {
+					Potion p = Alchemist.potion(kind);
+					GameScene.show(new WndTitledMessage(new ItemSprite(p), Messages.titleCase(p.name()), about(hero, kind)));
+					return true;
 				}
 			};
 			if (alembic.essence < Alembic.cost(hero, k)) s.dim();
@@ -88,7 +116,7 @@ public class WndAlembic extends Window {
 		for (int m = 0; m < Mixtures.COUNT; m++) {
 			if (!Mixtures.unlocked(hero, m)) continue;
 			final int mix = m;
-			Slot s = new Slot(new Mixtures.Flask(m), "") {
+			Slot s = new Slot(new ItemSprite(new Mixtures.Flask(m)), Mixtures.name(m), "", Mixtures.ready(alembic, m) ? FlaskQuick.MIX + m : FlaskQuick.NONE) {
 				@Override
 				protected void onClick() {
 					WndAlembic.this.hide();
@@ -119,7 +147,7 @@ public class WndAlembic extends Window {
 
 		ArrayList<MeleeWeapon> heavy = Melting.inBag(hero);
 		if (!heavy.isEmpty()) {
-			label(Tr.t("Heavy weapons melt into essence."));
+			label(Tr.t("Heavy weapons can melt into essence."));
 			row = new ArrayList<>();
 			for (final MeleeWeapon w : heavy) row.add(new Slot(w, "+" + Melting.shown(w)) {
 				@Override
@@ -139,8 +167,7 @@ public class WndAlembic extends Window {
 	public void choose(final int kind) {
 		Potion p = Alchemist.potion(kind);
 		boolean both = Alchemist.throwable(kind);
-		String text = "_" + Tr.t("Drink: ") + "_" + (Tonic.ready(hero, kind) ? Tonic.about(kind) : Tr.t("Needs the talent Manifest Element."));
-		if (both) text += "\n\n_" + Tr.t("Throw: ") + "_" + aboutThrow(kind);
+		String text = about(hero, kind);
 		final ArrayList<Integer> partners = both && hero.subClass == com.qsr.customspd.actors.hero.HeroSubClass.MIXER ? alembic.partners(kind) : new ArrayList<Integer>();
 		String[] options = !both ? new String[]{Tr.t("Drink")} : partners.isEmpty() ? new String[]{Tr.t("Drink"), Tr.t("Throw")}
 				: new String[]{Tr.t("Drink"), Tr.t("Throw"), Tr.t("Throw two at once")};
@@ -178,6 +205,12 @@ public class WndAlembic extends Window {
 		});
 	}
 
+	/** o que a poção faz bebida e, se serve para atacar, jogada */
+	static String about(Hero hero, int kind) {
+		String drink = "_" + Tr.t("Drink: ") + "_" + (Tonic.ready(hero, kind) ? Tonic.about(kind) : Tr.t("Needs the talent Manifest Element."));
+		return Alchemist.throwable(kind) ? "_" + Tr.t("Throw: ") + "_" + aboutThrow(kind) + "\n" + drink : drink;
+	}
+
 	private static String aboutThrow(int kind) {
 		switch (kind) {
 			case Alchemist.FIRE: return Tr.t("An explosion that leaves the ground in flames.");
@@ -207,20 +240,51 @@ public class WndAlembic extends Window {
 		top += 1;
 	}
 
-	private abstract static class Slot extends IconButton {
+	private abstract class Slot extends IconButton {
 
 		private final NinePatch bg;
 		private final BitmapText count;
 		private final String label;
+		private final int quick;
+		private Image symbol;
 
 		Slot(Item item, String text) {
-			super(new ItemSprite(item));
-			label = item.name();
+			this(new ItemSprite(item), item.name(), text, FlaskQuick.NONE);
+			symbol(Alchemist.kindOf(item));
+		}
+
+		Slot(Potion potion, String text, int kind) {
+			this(new ItemSprite(potion), potion.name(), text, kind);
+			symbol(kind);
+		}
+
+		/** quick: o que vai para o botão de ação quando segura */
+		Slot(ItemSprite sprite, String name, String text, int quick) {
+			super(sprite);
+			label = name;
+			this.quick = quick;
 			bg = Chrome.get(Chrome.Type.TOAST);
 			addToBack(bg);
 			count = new BitmapText(text, PixelScene.pixelFont);
 			count.measure();
 			add(count);
+			FlaskQuick q = hero.buff(FlaskQuick.class);
+			if (q != null && quick != FlaskQuick.NONE && q.holds(quick)) bg.hardlight(1f, 0.85f, 0.35f);
+		}
+
+		/** o efeito num desenho pequeno, para não depender da cor da poção */
+		private void symbol(int kind) {
+			if (kind < 0) return;
+			symbol = WndFlasks.symbol(kind);
+			add(symbol);
+		}
+
+		@Override
+		protected boolean onLongClick() {
+			if (quick == FlaskQuick.NONE) return false;
+			WndAlembic.this.hide();
+			FlaskQuick.of(hero).set(quick);
+			return true;
 		}
 
 		void dim() {
@@ -237,6 +301,10 @@ public class WndAlembic extends Window {
 			count.x = x + width - count.width() - 1;
 			count.y = y + height - count.baseLine() - 1;
 			PixelScene.align(count);
+			if (symbol == null) return;
+			symbol.x = x + 1;
+			symbol.y = y + 1;
+			PixelScene.align(symbol);
 		}
 
 		@Override

@@ -10,7 +10,6 @@ import com.qsr.customspd.actors.hero.Hero;
 import com.qsr.customspd.actors.hero.Talent;
 import com.qsr.customspd.assets.Asset;
 import com.qsr.customspd.assets.GeneralAsset;
-import com.qsr.customspd.effects.Splash;
 import com.qsr.customspd.items.Item;
 import com.qsr.customspd.items.potions.Potion;
 import com.qsr.customspd.items.potions.PotionOfHealing;
@@ -30,7 +29,7 @@ import java.util.ArrayList;
 
 /**
  * Alambique de bolso do Alquimista: faz poções em qualquer lugar. Cada inimigo morto dá essência; com ela sai um frasco
- * de uma poção que ele já conhece. Duas sementes iguais viram a poção delas. O frasco ácido é o ataque comum e não acaba.
+ * de uma poção que ele já conhece. Duas sementes iguais viram a poção delas. O frasco surpresa (Acid, WildFlask) é o ataque comum e não acaba.
  * Pergaminho de Melhoria no alambique fortalece todos os frascos.
  */
 public class Alembic extends Item {
@@ -38,9 +37,13 @@ public class Alembic extends Item {
 	public static final String AC_OPEN = "OPEN";
 	public static final String AC_ACID = "ACID";
 
-	public static final int MAX = 120, PER_KILL = 10, COST = 20, CAPACITY = 6, RANGE = 7;
+	public static final int MAX = 120, PER_KILL = 12, COST = 20, CAPACITY = 6, RANGE = 7;
+
+	/** James (28/12): o frasco surpresa não é infinito; recria-se com essência */
+	public static final int MAX_WILD = 6, WILD_COST = 5, START_WILD = 5;
 
 	public int essence = 40;
+	private int wild = START_WILD;
 	private final int[] flasks = new int[Alchemist.KINDS];
 
 	{
@@ -72,8 +75,8 @@ public class Alembic extends Item {
 
 	@Override
 	public String desc() {
-		String d = Tr.t("A small copper still that brews potions anywhere. Each slain enemy fills it with essence, and essence becomes a flask of a potion you already know. Two equal seeds also become the potion of that seed.\n\nDrink a flask to empower yourself, or throw fire, frost, toxic, paralytic and levitation flasks to attack. The acid flask is your regular attack and never runs out. Upgrading the alembic makes every flask stronger.");
-		if (Dungeon.hero != null) d += "\n\n" + Tr.t("Acid flask: _%1$d to %2$d_ damage.", acidMin(Dungeon.hero), acidMax(Dungeon.hero));
+		String d = Tr.t("A small copper still that brews potions anywhere. Each slain enemy fills it with essence, and essence becomes a flask of a potion you already know. Two equal seeds also become the potion of that seed.\n\nDrink a flask to empower yourself, or throw fire, frost, toxic, paralytic and levitation flasks to attack. The surprise flask is your regular attack: each throw has a random effect. You carry a few, and brew more with essence. Upgrading the alembic makes every flask stronger.");
+		if (Dungeon.hero != null) d += "\n\n" + Tr.t("Surprise flask: _%1$d to %2$d_ damage.", acidMin(Dungeon.hero), acidMax(Dungeon.hero));
 		return d + "\n" + Tr.t("Essence: _%1$d/%2$d_. Flasks: _%3$d/%4$d_.", essence, MAX, count(), capacity(Dungeon.hero));
 	}
 
@@ -92,7 +95,7 @@ public class Alembic extends Item {
 	@Override
 	public String actionName(String action, Hero hero) {
 		if (AC_OPEN.equals(action)) return Tr.t("OPEN");
-		return AC_ACID.equals(action) ? Tr.t("ACID FLASK") : super.actionName(action, hero);
+		return AC_ACID.equals(action) ? Tr.t("SURPRISE FLASK") : super.actionName(action, hero);
 	}
 
 	@Override
@@ -138,7 +141,9 @@ public class Alembic extends Item {
 
 	/** a Cura gasta o triplo */
 	public static int cost(int kind) {
-		return kind == Alchemist.HEALING ? 3 * COST : COST;
+		//James (28/12): o frasco surpresa ficou mais fraco, então o elemento preparado custa menos
+		if (kind == Alchemist.HEALING) return 3 * COST;
+		return Alchemist.throwable(kind) ? COST * 3 / 4 : COST;
 	}
 
 	/** Experiência ele não prepara: subiria de nível sem parar */
@@ -199,6 +204,39 @@ public class Alembic extends Item {
 		hero.sprite.operate(hero.pos);
 		hero.busy();
 		hero.spend(Tonic.time(hero));
+	}
+
+	/** James (28/12): frascos surpresa prontos; o ataque comum gasta um */
+	public int wild() {
+		return wild;
+	}
+
+	/** prepara um frasco surpresa com essência, como os outros */
+	public boolean brewWild(Hero hero) {
+		if (!hero.ready) return false;
+		if (wild >= MAX_WILD) {
+			GLog.w(Tr.t("The alembic holds at most %d surprise flasks.", MAX_WILD));
+			return false;
+		}
+		if (essence < WILD_COST) {
+			GLog.w(Tr.t("Not enough essence: defeat enemies to fill the alembic."));
+			return false;
+		}
+		essence -= WILD_COST;
+		wild++;
+		updateQuickslot();
+		Sample.INSTANCE.play(Assets.Sounds.PUFF);
+		hero.sprite.operate(hero.pos);
+		hero.busy();
+		hero.spend(Tonic.time(hero));
+		return true;
+	}
+
+	public boolean takeWild() {
+		if (wild <= 0) return false;
+		wild--;
+		updateQuickslot();
+		return true;
 	}
 
 	public boolean take(int kind) {
@@ -263,7 +301,7 @@ public class Alembic extends Item {
 		});
 	}
 
-	// ---------- o frasco ácido
+	// ---------- o frasco surpresa
 
 	/** cresce com o nível do herói e com as melhorias do alambique, no passo do estilingue da Druida */
 	public int acidMin(Hero hero) {
@@ -281,10 +319,14 @@ public class Alembic extends Item {
 
 	public void throwAcid(final Hero hero) {
 		if (!Alchemist.is(hero)) return;
+		if (wild <= 0) {
+			GLog.w(Tr.t("No surprise flasks left: brew more with essence."));
+			return;
+		}
 		GameScene.selectCell(new CellSelector.Listener() {
 			@Override
 			public void onSelect(Integer target) {
-				if (target != null && hero.ready) new Acid().cast(hero, target);
+				if (target != null && hero.ready && takeWild()) new Acid(WildFlask.roll(Actor.findChar(target))).cast(hero, target);
 			}
 			@Override
 			public String prompt() {
@@ -306,10 +348,21 @@ public class Alembic extends Item {
 		return last;
 	}
 
+	/** o frasco comum; o nome da classe ficou de quando era só ácido. O efeito é sorteado no arremesso (WildFlask) */
 	public class Acid extends MissileWeapon {
 
+		private final int effect;
+
+		public Acid() {
+			this(WildFlask.roll(null));
+		}
+
+		public Acid(int effect) {
+			this.effect = effect;
+			image = WildFlask.image(effect);
+		}
+
 		{
-			image = GeneralAsset.BREW_CAUSTIC;
 			hitSound = Assets.Sounds.SHATTER;
 			tier = 1;
 		}
@@ -322,12 +375,12 @@ public class Alembic extends Item {
 
 		@Override
 		public String name() {
-			return Tr.t("acid flask");
+			return Tr.t("surprise flask");
 		}
 
 		@Override
 		public String desc() {
-			return Tr.t("A flask of acid that never runs out.");
+			return WildFlask.about();
 		}
 
 		@Override
@@ -361,9 +414,15 @@ public class Alembic extends Item {
 		}
 
 		@Override
+		public void cast(Hero user, int dst) {
+			super.cast(user, dst);
+			WildFlask.trail(user, throwPos(user, dst), effect);
+		}
+
+		@Override
 		public void onThrow(int cell) {
 			parent = null;
-			if (Dungeon.level.heroFOV[cell]) Splash.at(cell, 0x9BDB3C, 6);
+			WildFlask.shatter(cell, effect);
 			Char enemy = Actor.findChar(cell);
 			if (enemy == null || enemy == curUser) {
 				Sample.INSTANCE.play(Assets.Sounds.SHATTER, 0.6f, 1.2f);
@@ -374,6 +433,7 @@ public class Alembic extends Item {
 					//Ácido Grudento
 					if (curUser.shoot(enemy, this)) {
 						if (enemy.alignment == Char.Alignment.ENEMY) ClassSpecial.onFlask(curUser);
+						WildFlask.apply(curUser, enemy, effect);
 						if (enemy.isAlive() && curUser.hasTalent(Talent.AL_STICKY_ACID))
 							Buff.affect(enemy, Ooze.class).set(1 + curUser.pointsInTalent(Talent.AL_STICKY_ACID));
 					}
@@ -438,19 +498,21 @@ public class Alembic extends Item {
 		}
 	}
 
-	private static final String ESSENCE = "essence", FLASKS = "flasks";
+	private static final String ESSENCE = "essence", FLASKS = "flasks", WILD = "wild";
 
 	@Override
 	public void storeInBundle(Bundle bundle) {
 		super.storeInBundle(bundle);
 		bundle.put(ESSENCE, essence);
 		bundle.put(FLASKS, flasks);
+		bundle.put(WILD, wild);
 	}
 
 	@Override
 	public void restoreFromBundle(Bundle bundle) {
 		super.restoreFromBundle(bundle);
 		essence = bundle.getInt(ESSENCE);
+		wild = bundle.getInt(WILD);
 		int[] saved = bundle.getIntArray(FLASKS);
 		if (saved != null) System.arraycopy(saved, 0, flasks, 0, Math.min(saved.length, flasks.length));
 	}

@@ -57,7 +57,13 @@ public class StaffFx extends Image {
 		float dx = to.x - c.x, dy = to.y - c.y, len = Math.max(1f, (float) Math.sqrt(dx * dx + dy * dy));
 		//sai da ponta do cajado: um pouco à frente do herói, na altura da mão
 		float out = Math.min(7f, len / 3);
-		beam(parent, style, power, new PointF(c.x + dx / len * out, c.y + dy / len * out - 1), to, hit);
+		PointF start = new PointF(c.x + dx / len * out, c.y + dy / len * out - 1);
+		//Mago com o cajado na mão: sai da ponta do cajado, na hora em que ele termina de girar
+		boolean staff = from == Dungeon.hero && MageCast.can(w, Dungeon.hero);
+		if (staff && len > 28) start = MageCast.tip(Dungeon.hero, to);
+		StaffFx f = new StaffFx(style, power, start, to, hit);
+		if (staff && !special) f.wait = 0.1f;
+		parent.addToFront(f);
 		return true;
 	}
 
@@ -101,7 +107,7 @@ public class StaffFx extends Image {
 		spikes(parent, from, to, hit, 0);
 	}
 
-	/** kind: 0 lava, 1 gelo, 2 ar */
+	/** kind: 0 lava, 1 gelo, 2 ar, 3 lava do Guardião do Bosque */
 	public static void spikes(Group parent, int from, int to, Callback hit, int kind) {
 		PointF a = DungeonTilemap.tileCenterToWorld(from), b = DungeonTilemap.tileCenterToWorld(to);
 		a.y += 2;
@@ -172,6 +178,7 @@ public class StaffFx extends Image {
 		int x0 = (int) Math.floor(Math.min(from.x, to.x)) - SIDE, y0 = (int) Math.floor(Math.min(from.y, to.y)) - TOP;
 		int w = (int) Math.ceil(Math.max(from.x, to.x)) + SIDE - x0, h = (int) Math.ceil(Math.max(from.y, to.y)) + SIDE - y0;
 		art = style == SPIKES ? (power == 0 ? new LavaSpikes(w, h, from.x - x0, from.y - y0, to.x - x0, to.y - y0)
+				: power == 3 ? new LavaSpikes(w, h, from.x - x0, from.y - y0, to.x - x0, to.y - y0, true)
 				: new ElementArt(w, h, power, from.x - x0, from.y - y0, to.x - x0, to.y - y0))
 				: new StaffArt(w, h, style, from.x - x0, from.y - y0, to.x - x0, to.y - y0, power);
 		arrival = art.arrival();

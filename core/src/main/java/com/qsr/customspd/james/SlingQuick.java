@@ -157,7 +157,7 @@ public class SlingQuick extends Buff implements ActionIndicator.Action {
 		else Druid.aim(hero, item);
 		//como o Livro Sagrado: mira sozinho no último alvo ou no inimigo mais perto
 		if (GameScene.isCellSelecting()) {
-			Char enemy = bestTarget(hero);
+			Char enemy = bestTarget(hero, Slingshot.range(hero));
 			if (enemy != null) {
 				int cell = QuickSlotButton.autoAim(enemy, sling);
 				GameScene.handleCell(cell != -1 ? cell : enemy.pos);
@@ -167,11 +167,10 @@ public class SlingQuick extends Buff implements ActionIndicator.Action {
 		else ActionIndicator.refresh();
 	}
 
-	/** o último alvo se ainda servir; senão o inimigo visível mais perto, dentro do alcance do estilingue */
-	static Char bestTarget(Hero hero) {
+	/** o último alvo se ainda servir; senão o inimigo visível mais perto, dentro do alcance */
+	static Char bestTarget(Hero hero, int range) {
 		Char best = null;
 		int bestDistance = Integer.MAX_VALUE;
-		int range = Slingshot.range(hero);
 		for (Mob mob : Dungeon.level.mobs) {
 			if (mob.alignment != Char.Alignment.ENEMY || !mob.isAlive() || mob.invisible > 0
 					|| !Dungeon.level.heroFOV[mob.pos]) continue;

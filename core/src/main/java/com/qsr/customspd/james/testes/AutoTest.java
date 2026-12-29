@@ -668,7 +668,7 @@ public class AutoTest {
 			for (int i = 0; i < Cheats.KEYS.length; i++) Cheats.set(i, i == 0 || i == 1);
 			if (index < 0) {
 				SPDSettings.intro(false);
-				GamesInProgress.selectedClass = TrialShow.ON ? TrialShow.heroClass() : Explorador.ON ? Explorador.heroClass() : PotionShow.ON ? HeroClass.ALCHEMIST : SpecialShow.ON ? SpecialShow.heroClass() : ExclusiveShow.ON ? ExclusiveShow.heroClass() : CrownShow.ON ? CrownShow.heroClass() : ArmsShow.ON ? HeroClass.DUELIST : TierPowerShow.ON ? TierPowerShow.heroClass() : StaffShow.ON || HeroShow.ON ? HeroClass.MAGE : SniperShow.ON ? HeroClass.HUNTRESS : SpikeShow.ON || MetaShow.ON || WindShow.ON || GrassShow.ON ? HeroClass.DRUID : CopyShow.ON || CopyGearCheck.ON || KnightShow.ON ? HeroClass.SUMMONER : FistShow.ON || DanoShow.ON || MasterShow.ON ? HeroClass.FIGHTER : DruidShow.ON || GroveShow.ON ? HeroClass.DRUID : MineShow.ON ? HeroClass.WARRIOR : HeroClass.ARCHER;
+				GamesInProgress.selectedClass = TrialShow.ON ? TrialShow.heroClass() : Explorador.ON ? Explorador.heroClass() : PotionShow.ON ? HeroClass.ALCHEMIST : SpecialShow.ON ? SpecialShow.heroClass() : ExclusiveShow.ON ? ExclusiveShow.heroClass() : CrownShow.ON ? CrownShow.heroClass() : ArmsShow.ON ? HeroClass.DUELIST : TierPowerShow.ON ? TierPowerShow.heroClass() : StaffShow.ON || HeroShow.ON ? HeroClass.MAGE : SniperShow.ON ? HeroClass.HUNTRESS : SpikeShow.ON || MetaShow.ON || WindShow.ON || GrassShow.ON ? HeroClass.DRUID : CopyShow.ON || CopyGearCheck.ON || KnightShow.ON ? HeroClass.SUMMONER : FistShow.ON || DanoShow.ON || MasterShow.ON ? HeroClass.FIGHTER : DruidShow.ON || GroveShow.ON || GuardianShow.ON ? HeroClass.DRUID : MineShow.ON ? HeroClass.WARRIOR : HeroClass.ARCHER;
 				GamesInProgress.curSlot = 1;
 				Dungeon.hero = null;
 				Dungeon.daily = Dungeon.dailyReplay = false;
@@ -713,6 +713,10 @@ public class AutoTest {
 		}
 		if (TrialShow.busy()) {
 			TrialShow.frame(DIR);
+			return;
+		}
+		if (GuardianShow.busy()) {
+			GuardianShow.frame(DIR);
 			return;
 		}
 		if (GroveShow.busy()) {
@@ -805,6 +809,7 @@ public class AutoTest {
 				else if (DruidShow.ON) DruidShow.frame(DIR);
 				else if (GroveShow.ON) GroveShow.frame(DIR);
 				else if (TrialShow.ON) TrialShow.frame(DIR);
+				else if (GuardianShow.ON) GuardianShow.frame(DIR);
 				else if (MineShow.ON) MineShow.frame(DIR);
 				else if (MasterShow.ON) MasterShow.frame(DIR);
 				else if (FistShow.ON) FistShow.frame(DIR);
@@ -1553,7 +1558,7 @@ public class AutoTest {
 				java.util.ArrayList<java.util.LinkedHashMap<com.qsr.customspd.actors.hero.Talent, Integer>> t = new java.util.ArrayList<>();
 				com.qsr.customspd.actors.hero.Talent.initClassTalents(c, t);
 				com.qsr.customspd.actors.hero.Talent.initSubclassTalents(c.subClasses()[0], t);
-				if (c.armorAbilities().length > 0) com.qsr.customspd.actors.hero.Talent.initArmorTalents(c.armorAbilities()[0], t);
+				if (c.armorAbilities().length > 0 && com.qsr.customspd.james.TrialTalents.of(c).length == 0) com.qsr.customspd.actors.hero.Talent.initArmorTalents(c.armorAbilities()[0], t);
 				for (java.util.LinkedHashMap<com.qsr.customspd.actors.hero.Talent, Integer> tier : t) if (tier.size() > 4) throw new Exception("faixa com " + tier.size() + " talentos");
 				int capacity = 0, earned = base;
 				for (java.util.LinkedHashMap<com.qsr.customspd.actors.hero.Talent, Integer> tier : t) for (com.qsr.customspd.actors.hero.Talent x : tier.keySet()) capacity += x.maxPoints();

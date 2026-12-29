@@ -73,7 +73,7 @@ public class Powers {
 			switch (Dungeon.hero.heroClass) {
 				case FIGHTER: return share + Tr.t(" of your punch (or of the weapon you hold).");
 				case ARCHER: return share + Tr.t(" of a bolt from your crossbow.");
-				case ALCHEMIST: return share + Tr.t(" of an acid flask.");
+				case ALCHEMIST: return share + Tr.t(" of a surprise flask.");
 				default: return share + Tr.t(" of a hit with your weapon.");
 			}
 		}

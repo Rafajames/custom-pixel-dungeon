@@ -842,6 +842,7 @@ public abstract class Mob extends Char {
 		}
 		com.qsr.customspd.james.Alchemist.onKill(this); //Alquimista: essência
 		com.qsr.customspd.james.DruidTalents.onKill(this, cause); //Druida: Colheita da Foice
+		com.qsr.customspd.james.TrialTalents.onKill(this, cause);
 
 		if (alignment == Alignment.ENEMY){
 			rollToDropLoot();

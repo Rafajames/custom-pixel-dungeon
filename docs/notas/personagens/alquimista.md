@@ -1,6 +1,6 @@
 # Alquimista (`ALCHEMIST`, 12º personagem)
 
-**Estado (28/12): completo, publicado na versão 1.7 com o ok do James.** Proposta aprovada pelo James:
+**Estado (28/12): publicado na versão 1.7. Mudança nova do frasco e das armas pesadas (28/12, em branch, espera o ok para publicar): ver "Frasco surpresa" abaixo.** Proposta aprovada pelo James:
 https://claude.ai/artifact/CnmBEy3iKK4DXX4vJ51a8J
 
 ## O que o James decidiu
@@ -35,8 +35,8 @@ https://claude.ai/artifact/CnmBEy3iKK4DXX4vJ51a8J
   Reforçado, Nada se Perde. As faixas 1 e 2 não têm mais os talentos do Mago.
 - As 6 misturas (`Mixtures`), duas por ponto em Mistura Instável: Nuvem Explosiva, Vapor Fervente e Estilhaços de Gelo se jogam;
   Casca Viva, Passo de Sombra e Sangue de Gigante se bebem.
-- Menos armas (`Melting`): ele só equipa as leves (adaga, punhal, lâmina assassina, espadas curtas, florete, sai, luvas, foice,
-  chicote). As outras têm Derreter no lugar de Equipar, também pelo alambique: 10 de essência por tier + 5 por melhoria,
+- Armas (`Melting`), mudança de 28/12 pedida pelo James ("Sim" à pergunta: pode equipar as pesadas também): ele equipa
+  qualquer arma. As pesadas ganham a opção Derreter, também pelo alambique (antes era só derreter): 10 de essência por tier + 5 por melhoria,
   pergunta antes, e não deixa derreter com o alambique cheio. Arma única (Lâmina de Aldric) e picareta ficam fora da regra.
   A lista e os números são do Claude.
 - Especial (botão, `ClassSpecial.chain`): Reação em Cadeia. 5 frascos que acertam carregam; o ácido quebra num inimigo (x1,5) e pula
@@ -52,8 +52,21 @@ https://claude.ai/artifact/CnmBEy3iKK4DXX4vJ51a8J
 - O James aprovou as armas leves e o derreter (27/12, "Perfeito").
 - Prévia e conferência: vitrine `pocoes` (`testes/PotionShow.java`).
 
+## Frasco surpresa (28/12, pedidos do James)
+- Primeiro: sorteio de fogo, gelo, perturbado, paralisia e choque. Ele achou que as poções repetiam o efeito; trocou (28/12, "pode ser esses cinco"):
+  **Corrosivo** (armadura do inimigo protege a metade, 5 turnos), **Grudento** (Lentidão, 3 turnos; chefe 1), **Fumaça** (o inimigo acerta 60% do que acertaria, 4 turnos),
+  **Enjoo** (Fraqueza: bate 33% mais fraco, 4 turnos; chefe 2) e **Instável** (a próxima poção do alambique que acertar nele causa 30% a mais, some depois de 8 turnos).
+  Fogo, gelo e gases são das poções de jogar, então o frasco não repete nenhuma. O teto de dano é 30%, e nenhum efeito mostra "%" na tela.
+- Classes: `WildFlask` (sorteio, efeito, respingo), `FlaskMarks` (Corroído, Fumaça, Instável). Corrosivo e Fumaça mexem em `Char.drRoll` e `Char.canHit`.
+- **Limitado** (James: "não são infinitos, podem ser recriados com essência"): o alambique guarda 3 frascos surpresa no início, até 5.
+  Cada um custa 8 de essência, um turno. Sem frasco, o ataque comum não joga e o menu avisa. O especial (Reação em Cadeia) continua de graça.
+- Segurar no menu do alambique põe o frasco no botão de ação (`FlaskQuick`), como as sementes da Druida. Um toque joga no alvo mais perto.
+- Botão "i" abre `WndFlasks`: o que cada poção faz, jogada e bebida. Poção ainda não achada aparece com o frasco vazio, sem a cor.
+- Desenho: tubo fino do próprio jogo (`potion_catalyst`), pintado por efeito (`james_tube_*.png`, 5 cópias recoloridas). Frasco que voa com escala 0,8.
+- Vitrine `frasco` (`testes/WildShow.java`).
+
 ## Falta
-- Nada pendente. Se ele reclamar de força: ver a medição em `docs/notas/equilibrio.md`.
+- Medir com o robô (ver `docs/notas/equilibrio.md`) e o ok do James para publicar a prévia nova (etapa5). Se ele reclamar de força: ver a medição em `docs/notas/equilibrio.md`.
 
 ## Arte
 Geradores em `/mnt/project-files/alquimista-personagem/folhas/` (`recortar.py`, `misturar.py`, `armaduras_final.py`).

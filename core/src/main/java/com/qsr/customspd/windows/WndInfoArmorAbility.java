@@ -38,6 +38,9 @@ public class WndInfoArmorAbility extends WndTitledMessage {
 	public WndInfoArmorAbility(HeroClass cls, ArmorAbility ability){
 		super( new HeroIcon(ability), Messages.titleCase(ability.name()), ability.desc());
 
+		//quem tem fase própria não ganha talentos com a coroa (james/TrialTalents)
+		if (com.qsr.customspd.james.TrialTalents.of(cls).length > 0) return;
+
 		ArrayList<LinkedHashMap<Talent, Integer>> talentList = new ArrayList<>();
 		Talent.initArmorTalents(ability, talentList);
 

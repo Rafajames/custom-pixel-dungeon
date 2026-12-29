@@ -40,7 +40,7 @@ import com.watabou.utils.Point;
 /**
  * Prévia do Bosque Escondido (teste automático com JAMES_VITRINE=bosque): a coroa recusando a Druida,
  * a conversa com a Anciã em Camulodun, a passagem de raízes no 4º andar da Cidade, a clareira com o
- * ritual (3 sementes, as aranhas, os 10 turnos), a Semente Ancestral e a tela de talentos com a faixa 4
+ * ritual (3 sementes, as aranhas, os 10 turnos), o Guardião, a Semente Ancestral e a tela de talentos com a faixa 4
  * das duas subclasses. Na clareira a câmera fica parada e grava um quadro a cada 3.
  * Na vitrine a Druida mata com um golpe (truque "um golpe") para o ritual caber no vídeo.
  */
@@ -50,7 +50,7 @@ public class GroveShow {
 
 	private static final int ZOOM = 2;
 	private static int phase = 0, frame = 0, here = 0, total = 0, shots = 0, seeds = 0, absorbAt = -1, nextThrow = 0, enteredAt = -1;
-	private static boolean started = false, told = false, picking = false;
+	private static boolean started = false, told = false, woke = false, shown = false, picking = false;
 	private static String dir;
 	private static Window wnd;
 	private static TalentsPane pane;
@@ -244,6 +244,18 @@ public class GroveShow {
 		//a luta: espera a primeira muda levar uma mordida e então defende
 		//o tempo só anda quando ela age: sem alvo, ela espera um turno
 		boolean ritual = hero.buff(Grove.Ritual.class) != null;
+		boolean guardian = Grove.guardian() != null;
+		if (guardian && hero.ready && hero.curAction == null && h % 12 == 0) {
+			//o Guardião: espera ele mostrar o primeiro golpe e então ataca
+			if (Grove.guardian().marked() != 0) shown = true;
+			if (shown) Grove.guardian().HP = 1; //cabe no vídeo
+			if (shown) hero.handle(Grove.guardian().pos); else hero.rest(false);
+			hero.next();
+		}
+		if (guardian && !woke) {
+			woke = true;
+			caption("guardiao");
+		}
 		if (ritual && hero.ready && hero.curAction == null) {
 			//a aranha que chega perto de uma muda (a 2 casas) leva o golpe; sem alvo, espera um turno
 			Mob foe = foe();
@@ -259,7 +271,8 @@ public class GroveShow {
 			caption("aranhas");
 		}
 		//o círculo floresceu: pega a Semente Ancestral e absorve
-		Heap heap = Dungeon.level.heaps.get(Bosque.cell('o'));
+		Heap heap = null;
+		for (Heap x : Dungeon.level.heaps.valueList()) if (x.peek() instanceof Grove.AncestralSeed) heap = x;
 		if (s.done && absorbAt < 0 && hero.ready && hero.curAction == null) {
 			Grove.AncestralSeed seed = hero.belongings.getItem(Grove.AncestralSeed.class);
 			if (seed != null) {
@@ -270,7 +283,8 @@ public class GroveShow {
 				//em cima da semente, o mesmo toque apanha; longe, anda até ela
 				if (!picking) caption("floresceu");
 				picking = true;
-				hero.handle(heap.pos);
+				if (hero.rooted) hero.rest(false); //presa nas vinhas: o turno precisa passar
+				else hero.handle(heap.pos);
 				hero.next();
 			}
 		}
@@ -282,7 +296,7 @@ public class GroveShow {
 			phase++;
 			frame = 0;
 		}
-		if (seeds >= 3 && !s.done && !ritual && sprouts() == 0 && h > 200) {
+		if (seeds >= 3 && !s.done && !ritual && !guardian && sprouts() == 0 && h > 200) {
 			showUi();
 			fail("as mudas morreram e o circulo apagou");
 			return;

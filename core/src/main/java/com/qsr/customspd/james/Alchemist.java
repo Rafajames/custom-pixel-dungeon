@@ -227,6 +227,11 @@ public final class Alchemist {
 		Alembic a = alembic(hero);
 		int dmg = a == null ? 5 + hero.lvl : a.acidRoll(hero);
 		dmg = Math.round(Tonic.damage(hero, dmg) * times);
+		//frasco instável: a poção do alambique que acerta depois dele causa 30% a mais, uma vez
+		if (ch.buff(FlaskMarks.Unstable.class) != null) {
+			dmg = Math.round(dmg * 1.3f);
+			ch.buff(FlaskMarks.Unstable.class).detach();
+		}
 		flaskHit = true;
 		try {
 			ch.damage(Math.max(1, dmg - ch.drRoll()), hero);

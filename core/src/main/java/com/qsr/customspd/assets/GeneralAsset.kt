@@ -1687,4 +1687,9 @@ enum class GeneralAsset(override val path: String) : Asset {
     FUNGAL_SENTRY("sprites/chars/fungal_sentry.png"),
     FUNGAL_CORE("sprites/chars/fungal_core.png"),
     FUNGAL_NODE("environment/custom_tiles/fungal_node.png"),
+    JAMES_TUBE_CORROSIVE("sprites/items/james_tube_corrosive.png"),
+    JAMES_TUBE_SLOW("sprites/items/james_tube_slow.png"),
+    JAMES_TUBE_SMOKE("sprites/items/james_tube_smoke.png"),
+    JAMES_TUBE_WEAK("sprites/items/james_tube_weak.png"),
+    JAMES_TUBE_UNSTABLE("sprites/items/james_tube_unstable.png"),
 }

@@ -866,6 +866,7 @@ public class Hero extends Char {
 			com.qsr.customspd.james.AutoLoot.take(this);
 		}
 
+		com.qsr.customspd.james.TrialTalents.onTurn(this);
 		checkVisibleMobs();
 		BuffIndicator.refreshHero();
 		BuffIndicator.refreshBoss();
@@ -1461,6 +1462,7 @@ public class Hero extends Char {
 		}
 
 		damage = Talent.onAttackProc( this, enemy, damage );
+		damage = com.qsr.customspd.james.TrialTalents.onHit(this, enemy, damage);
 		
 		switch (subClass) {
 		case SNIPER:
@@ -1586,6 +1588,7 @@ public class Hero extends Char {
 		//quem luta de longe ou com invocação aguenta menos; a fome é igual para todos
 		if (!(src instanceof Hunger)) dmg = com.qsr.customspd.james.Tonic.taken(this, com.qsr.customspd.james.ClassEdge.taken(this, dmg));
 		dmg = com.qsr.customspd.james.ExclusiveTalents.taken(this, src, dmg);
+		if (src instanceof Char) dmg = com.qsr.customspd.james.TrialTalents.taken(this, dmg);
 		//Placas de Bronze do Artífice
 		dmg = com.qsr.customspd.james.Besteiro.armor(this, src, dmg);
 

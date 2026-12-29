@@ -136,7 +136,7 @@ class SpecialFx {
 	// ---------- Alquimista
 
 	/** o frasco vai de um ao outro e quebra em respingos de ácido */
-	static void flask(CharSprite hero, CharSprite from, final Char enemy, Item flask, final Callback hit) {
+	static void flask(CharSprite hero, CharSprite from, final Char enemy, Item flask, final int color, final Callback hit) {
 		MissileSprite m = (MissileSprite) hero.parent.recycle(MissileSprite.class);
 		final PointF to = enemy.sprite.center();
 		final int cell = enemy.pos;
@@ -144,10 +144,10 @@ class SpecialFx {
 			@Override
 			public void call() {
 				Sample.INSTANCE.play(Assets.Sounds.SHATTER, 0.8f, 1.1f);
-				com.qsr.customspd.effects.Splash.at(cell, 0x9BDB3C, 14);
+				com.qsr.customspd.effects.Splash.at(cell, color, 14);
 				for (int i = 0; i < 12; i++) {
 					float a = i * 6.283f / 12;
-					Fx.dot(to.x, to.y, (float) Math.cos(a) * 55, (float) Math.sin(a) * 40, i % 2 == 0 ? 0xD6FA8C : 0x9BDB3C, 2, 0.3f);
+					Fx.dot(to.x, to.y, (float) Math.cos(a) * 55, (float) Math.sin(a) * 40, i % 2 == 0 ? 0xFFFFFF : color, 2, 0.3f);
 				}
 				hit.call();
 			}

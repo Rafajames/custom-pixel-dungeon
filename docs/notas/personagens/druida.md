@@ -196,6 +196,32 @@
 - Medida que decidiu (vitrine `equilibrio` com `JAMES_FORMAS=1 JAMES_DEFESA=1 JAMES_ESPECIAL=0`), nível 50, dano / vida perdida por
   turno: raio 116/55, grama 81/37, pedra 69/46, gelo 61/42, ar 55/68, fogo 41/108.
 
+## Guardião do Bosque (pedido do James em 28/12, aprovado por ele em 28/12 ("Perfeito"), publicado na 1.10)
+- James mandou o vídeo de um golem de pedra com uma árvore nas costas: "Quero fazer esse inimigo para a druida na fase
+  especial de 4 tier" e "Use as mesmas animações do Golem que mandei".
+- 28/12, vendo a 1ª versão: "Coloque mais detalhes no personagem pode fazer igual e mude as cores, deixe mais sombrio".
+- 28/12, vendo a 2ª: os pés não se mexiam e "não tá literalmente copiando"; "já é um desenho que eu mandei a IA fazer (...) o desenho é
+  meu". Então a arte agora é o **recorte do vídeo dele, ponto por ponto**, todos os quadros dos cinco movimentos, a 20 por segundo;
+  só as cores mudam (`tools/make_golem_bosque.py`, folha `james_golem_bosque.png`, 188 quadros de 98x64). A queda é nossa.
+- 28/12: "eu não quero ataque de laser". Ele bate no chão e sobem **espinhos de lava** (os da Druida de fogo, `LavaSpikes`);
+  vinhas até uma área (saíram depois, veja abaixo); **3 fases diferentes**.
+- `james/GroveGuardian.java`. Quando as mudas aguentam os 10 turnos, as aranhas somem e ele acorda no círculo; a Semente
+  Ancestral agora cai dele.
+- 28/12, vendo a 3ª: não gostou das vinhas ("descartar"; tinha pensado numa onda em cone). No lugar delas, **o especial do urso** da
+  Metamorfa, "aumentasse um pouco mais a escala". Gostou muito dos espinhos de lava: a mesma animação, mas "muda um pouco mais as
+  características deles, para não ser literalmente o mesmo ataque".
+- Escolhas do Claude: fases aos 66% e 33% da vida. 1, pedra: esmaga em volta (1,3x) e o tremor do urso (`AnimalPowers.quake`, 1x, empurra
+  2 casas e atordoa 1 turno): perto, em volta até 3 casas (o do urso vai até 2; na última volta só empurra, com metade do dano); longe, em
+  cone até 6 casas. 2, lava: duas fileiras de presas curvadas, mais altas, pedra preta e lava vermelha (`LavaSpikes` com golem = true),
+  1,2x, e o chão fica em brasa por 3 turnos (`HotStone`). 3, fúria: lava em três direções, e também logo atrás do tremor, sem descanso.
+  O tremor avisa dois turnos antes, os outros golpes um; as pedras do círculo seguram tudo. O brilho do rosto virou a mudança de fase.
+- Força: 210 de vida e dano 15 a 25 na base (uns 790 de vida no andar 82); os golpes marcados crescem por andar (`Scaling.damage`),
+  porque a armadura desconta. Um passo leva 0,6 s, o ritmo do vídeo.
+- Medido com 8 Druidas guardadas do andar 79, vida cheia, só golpe comum e sem poção, 16 lutas: 15 vitórias. Menor vida no meio:
+  uns 27% desviando e uns 9% sem desviar; a única morte foi de quem não desviava.
+- Vitrine `guardiao` (`testes/GuardianShow`; `JAMES_MEDIR` mede com herói guardado). Vídeo e gerador do vídeo em
+  /mnt/project-files/druida/golem/.
+
 ## Falta
 - Bosque Escondido: ajustar ondas e vida das mudas se o James achar difícil ou fácil jogando de verdade.
 - Faixa da coroa (talentos próprios da coroa do 4º chefe) e faixas 5 e 6 virarem Lendária e Divina: James vê depois.

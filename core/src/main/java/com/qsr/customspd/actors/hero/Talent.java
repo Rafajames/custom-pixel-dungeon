@@ -179,6 +179,7 @@ public enum Talent {
 	//Druida (James 22/12): faixas 1 e 2, e o Jardim Vivo na faixa 3
 	DR_PEBBLE_STUN(GeneralAsset.TALENT_ICON_JAMES_DR_PEBBLE_STUN), DR_SICKLE_HARVEST(GeneralAsset.TALENT_ICON_JAMES_DR_SICKLE_HARVEST), DR_HERBAL_TEA(GeneralAsset.TALENT_ICON_JAMES_DR_HERBAL_TEA), DR_PLANT_FRIEND(GeneralAsset.TALENT_ICON_JAMES_DR_PLANT_FRIEND), DR_TWIN_SEED(GeneralAsset.TALENT_ICON_JAMES_DR_TWIN_SEED), DR_SAP(GeneralAsset.TALENT_ICON_JAMES_DR_SAP), DR_ROOTS(GeneralAsset.TALENT_ICON_JAMES_DR_ROOTS), DR_TRAP_SENSE(GeneralAsset.TALENT_ICON_JAMES_DR_TRAP_SENSE), DR_LIVING_GARDEN(GeneralAsset.TALENT_ICON_JAMES_DR_LIVING_GARDEN, 3),
 	//Druida, faixa 4 passiva por subclasse (James 22/12), aberta pelo Bosque Escondido
+	TR_GLADIATOR_BLOOD(GeneralAsset.TALENT_ICON_INVIGORATING_VICTORY, 3), TR_CHEER(GeneralAsset.TALENT_ICON_SHOCK_FORCE, 3), TR_STAND_FAST(GeneralAsset.TALENT_ICON_SHRUG_IT_OFF, 3), TR_PIERCING_BOLT(GeneralAsset.TALENT_ICON_POINT_BLANK, 3), TR_IRON_GATE(GeneralAsset.TALENT_ICON_BACKUP_BARRIER, 3), TR_SIEGE_AIM(GeneralAsset.TALENT_ICON_SHARED_UPGRADES, 3), TR_COLD_BLOOD(GeneralAsset.TALENT_ICON_SPIRIT_BLADES, 3), TR_SNOW_FADE(GeneralAsset.TALENT_ICON_SHADOW_STEP, 3), TR_HEADSMAN_SOUL(GeneralAsset.TALENT_ICON_SOUL_SIPHON, 3),
 	DR_HEART_FIRE(GeneralAsset.TALENT_ICON_JAMES_DR_HEART_FIRE, 4), DR_HEART_ICE(GeneralAsset.TALENT_ICON_JAMES_DR_HEART_ICE, 4), DR_HEART_WIND(GeneralAsset.TALENT_ICON_JAMES_DR_HEART_WIND, 4), DR_HEART_STORM(GeneralAsset.TALENT_ICON_JAMES_DR_HEART_STORM, 4), DR_SOUL_WOLF(GeneralAsset.TALENT_ICON_JAMES_DR_SOUL_WOLF, 4), DR_SOUL_BEAR(GeneralAsset.TALENT_ICON_JAMES_DR_SOUL_BEAR, 4), DR_SOUL_FALCON(GeneralAsset.TALENT_ICON_JAMES_DR_SOUL_FALCON, 4), DR_WILD_INSTINCT(GeneralAsset.TALENT_ICON_JAMES_DR_WILD_INSTINCT, 4),
 
 	//personagens novos: subclasses (T3) e poderes (T4)
@@ -1108,6 +1109,10 @@ public enum Talent {
 			talents.get(2).put(AR_RECOIL, 0);
 			talents.get(3).put(AR_LAST_ARROW, 0);
 		}
+		//fases próprias (James 29/12): a faixa 4 deles é a da fase
+		for (Talent talent : com.qsr.customspd.james.TrialTalents.of(cls)){
+			talents.get(3).put(talent, 0);
+		}
 
 		//faixa 5, Lendária: três iguais para todos e o próprio de quem tem (ExclusiveTalents)
 		for (Talent talent : new Talent[]{LG_FORCE, LG_LIFE, LG_CHARGE, com.qsr.customspd.james.ExclusiveTalents.legendary(cls)}){
@@ -1235,6 +1240,8 @@ public enum Talent {
 	}
 
 	public static void initArmorTalents( Hero hero ){
+		//com fase própria, a coroa dá a armadura e o poder, sem talentos (James 28/12)
+		if (com.qsr.customspd.james.Trials.of(hero.heroClass) != null) return;
 		initArmorTalents( hero.armorAbility, hero.talents);
 	}
 

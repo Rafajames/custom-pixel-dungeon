@@ -46,8 +46,9 @@ import java.util.List;
  * A Anciã do Bosque mora em Camulodun (só aparece para a Druida). Aceita a missão, abre uma passagem de
  * raízes numa parede do 4º andar da região da Cidade; ela leva a uma fase à parte (levels/Bosque.java),
  * como a área do Diabrete no Shattered 3.3. Lá a Druida joga 3 sementes DIFERENTES nas covas do círculo
- * de pedras: brotam mudas, e as aranhas da mata vêm comê-las. Se as 3 mudas aguentarem 10 turnos, o
- * círculo dá a Semente Ancestral, que abre a faixa 4. A escada da clareira volta para a passagem.
+ * de pedras: brotam mudas, e as aranhas da mata vêm comê-las. Se as 3 mudas aguentarem 10 turnos, acorda o
+ * Guardião do Bosque (james/GroveGuardian.java); vencido, ele deixa a Semente Ancestral, que abre a faixa 4.
+ * A escada da clareira volta para a passagem.
  *
  * A coroa do 4º chefe não serve para a Druida (vai virar uma faixa à parte, ainda sem desenho). Num
  * mapa de mod sem o bosque, a coroa abre a faixa 4 direto.
@@ -192,7 +193,7 @@ public class Grove {
 			} else if (s.done) {
 				say(Tr.t("The Ancestral Seed is yours. Use it, and the grove will grow inside you."));
 			} else if (!s.taken) {
-				GameScene.show(new WndOptions(label(), Tr.t("So the seeds chose you, child. Long ago we druids hid a grove under this city. Its roots still reach floor %d. Go there: a passage of roots will open in a wall. In the stone circle, throw three different seeds into the holes and keep the sprouts alive for 10 turns. The grove will give you the Ancestral Seed, and with it your deepest gifts.", floorNumber()),
+				GameScene.show(new WndOptions(label(), Tr.t("So the seeds chose you, child. Long ago we druids hid a grove under this city. Its roots still reach floor %d. Go there: a passage of roots will open in a wall. In the stone circle, throw three different seeds into the holes and keep the sprouts alive for 10 turns. Then the Guardian of the Grove will wake up. Defeat it, and the grove will give you the Ancestral Seed, and with it your deepest gifts.", floorNumber()),
 						Tr.t("Accept quest"), Tr.t("Not now")) {
 					@Override
 					protected void onSelect(int index) {
@@ -202,7 +203,7 @@ public class Grove {
 					}
 				});
 			} else {
-				say(Tr.t("Floor %d, child. Look for the roots in the wall. Three different seeds in the holes of the circle, and protect the sprouts for 10 turns.", floorNumber()));
+				say(Tr.t("Floor %d, child. Look for the roots in the wall. Three different seeds in the holes of the circle, and protect the sprouts for 10 turns. Then face the Guardian.", floorNumber()));
 			}
 		}
 	}
@@ -294,6 +295,10 @@ public class Grove {
 	private static void arriveAtGrove(Level level, Hero hero) {
 		State s = state(hero);
 		if (s.done) return;
+		if (guardian() != null) {
+			GLog.w(Tr.t("The Guardian is still waiting for you in the clearing."));
+			return;
+		}
 		//saiu no meio do ritual: as mudas que ficaram murcharam
 		if (hero.buff(Ritual.class) == null) {
 			boolean any = false;
@@ -318,7 +323,7 @@ public class Grove {
 		for (int c : Bosque.spots()) if (c == pos) spot = true;
 		if (!spot || Dungeon.hero == null) return false;
 		State s = state(Dungeon.hero);
-		if (s.done || Dungeon.hero.buff(Ritual.class) != null) return false;
+		if (s.done || guardian() != null || Dungeon.hero.buff(Ritual.class) != null) return false;
 		String kind = seed.getClass().getName();
 		for (Sprout sp : sprouts()) {
 			if (sp.pos == pos || sp.seed.equals(kind)) {
@@ -355,6 +360,42 @@ public class Grove {
 			GLog.p(Tr.t("The circle lights up! Protect the three sprouts for 10 turns."));
 		}
 		return true;
+	}
+
+	// ---------------- o Guardião ----------------
+
+	public static GroveGuardian guardian() {
+		if (Dungeon.level == null) return null;
+		for (Mob m : Dungeon.level.mobs) if (m instanceof GroveGuardian && m.isAlive()) return (GroveGuardian) m;
+		return null;
+	}
+
+	public static void wakeGuardian() {
+		int center = Bosque.cell('o');
+		//com a Druida no centro, ele se ergue a duas casas dela
+		int from = Actor.findChar(center) == null && Dungeon.level.distance(center, Dungeon.hero.pos) > 1 ? 0 : 2;
+		int cell = Place.near(Dungeon.level, center, from, 4, c -> Dungeon.level.passable[c] && Actor.findChar(c) == null
+				&& Dungeon.level.distance(c, Dungeon.hero.pos) > 1);
+		if (cell < 0) cell = Place.near(Dungeon.level, center, 0, 8, c -> Dungeon.level.passable[c] && Actor.findChar(c) == null);
+		GroveGuardian g = new GroveGuardian();
+		g.pos = cell;
+		GameScene.add(g, 2f);
+		if (g.sprite instanceof GroveGuardian.GuardianSprite) ((GroveGuardian.GuardianSprite) g.sprite).rise();
+		CellEmitter.get(cell).burst(LeafParticle.GENERAL, 20);
+		Sample.INSTANCE.play(Assets.Sounds.ROCKS);
+		com.watabou.noosa.Camera.main.shake(2, 0.8f);
+		GLog.w(g.hint());
+	}
+
+	/** vencido: o círculo floresce e a Semente Ancestral brota onde ele caiu */
+	static void guardianFell(int pos) {
+		if (!LEVEL.equals(Dungeon.levelName) || Dungeon.hero == null || state(Dungeon.hero).done) return;
+		CellEmitter.get(pos).burst(LeafParticle.GENERAL, 30);
+		CellEmitter.center(pos).burst(Speck.factory(Speck.STAR), 12);
+		Dungeon.level.drop(new AncestralSeed(), pos).sprite.drop();
+		Sample.INSTANCE.play(Assets.Sounds.MASTERY);
+		state(Dungeon.hero).done = true;
+		GLog.p(Tr.t("The Guardian rests, and the circle blooms! The Ancestral Seed sprouted among its stones."));
 	}
 
 	/** a contagem do ritual (fica na heroína) */
@@ -402,22 +443,16 @@ public class Grove {
 			detach();
 		}
 
+		/** as mudas voltam para a terra, as aranhas fogem e o Guardião acorda no meio do círculo */
 		void succeed() {
-			Hero hero = Dungeon.hero;
 			for (Sprout sp : sprouts()) sp.wither();
-			int center = Bosque.cell('o');
-			CellEmitter.get(center).burst(LeafParticle.GENERAL, 30);
-			CellEmitter.center(center).burst(Speck.factory(Speck.STAR), 12);
-			Dungeon.level.drop(new AncestralSeed(), center).sprite.drop();
-			Sample.INSTANCE.play(Assets.Sounds.MASTERY);
-			//as criaturas que sobraram fogem para a mata
 			for (Mob m : Dungeon.level.mobs.toArray(new Mob[0])) {
-				if (m.alignment == Char.Alignment.ENEMY && m.isAlive()) {
-					Buff.affect(m, com.qsr.customspd.actors.buffs.Terror.class, 20f).object = hero.id();
-				}
+				if (m.alignment != Char.Alignment.ENEMY || !m.isAlive()) continue;
+				CellEmitter.get(m.pos).burst(LeafParticle.GENERAL, 8);
+				m.destroy();
+				if (m.sprite != null) m.sprite.killAndErase();
 			}
-			state(hero).done = true;
-			GLog.p(Tr.t("The circle bloomed! The Ancestral Seed sprouted in the middle of the stones."));
+			wakeGuardian();
 			detach();
 		}
 

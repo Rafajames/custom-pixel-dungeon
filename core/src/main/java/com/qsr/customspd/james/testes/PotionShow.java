@@ -46,7 +46,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 
 /**
- * Vitrine "pocoes": o Alquimista. Primeiro a cena do vídeo (frasco ácido, beber fogo, bater), depois cada uma das 12
+ * Vitrine "pocoes": o Alquimista. Primeiro a cena do vídeo (frasco surpresa, beber fogo, bater), depois cada uma das 12
  * poções bebida e jogada, conferindo o efeito. Câmera parada, no zoom do celular.
  */
 public class PotionShow {
@@ -89,7 +89,7 @@ public class PotionShow {
 			if (AlchemyShow.ON) {
 				if (AlchemyShow.frame(dir, h, l, frame)) {
 					Game.fixedStep = 0;
-					AutoTest.log((failed == 0 ? "OK" : "FALHA") + " vitrine alquimia, falhas: " + failed);
+					AutoTest.log((failed == 0 ? "OK" : "FALHA") + " vitrine alquimia ou frasco, falhas: " + failed);
 					AutoTest.finish();
 					return;
 				}
@@ -514,7 +514,7 @@ public class PotionShow {
 		if (w instanceof com.qsr.customspd.items.weapon.melee.MagesStaff) return;
 		boolean heavy = Melting.heavy(h, w);
 		java.util.ArrayList<String> actions = w.actions(h);
-		check(heavy != actions.contains("EQUIP") && heavy == actions.contains(Melting.AC_MELT), (heavy ? "pesada: " : "leve: ") + w.name() + " (" + w.tier + ")");
+		check(actions.contains("EQUIP") && heavy == actions.contains(Melting.AC_MELT), (heavy ? "pesada, equipa e derrete: " : "leve, equipa: ") + w.name() + " (" + w.tier + ")");
 	}
 
 	/** cada mistura filmada; a primeira começa pelo menu e por um frasco ácido */

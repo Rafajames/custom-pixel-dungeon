@@ -1,5 +1,33 @@
 # Changelog
 
+## Versão 1.11: fases próprias do Guerreiro, Besteiro e Espectral
+
+- **Cada um tem a sua fase na 4ª região:** a Arena do Rei (Guerreiro), a Fortaleza sitiada (Besteiro) e a Vila na Neve
+  (Espectral). Um morador de Camulodun dá a missão e abre uma passagem numa parede do 4º andar da Cidade.
+- **Só quem vence a fase abre a faixa 4.** A coroa continua dando a armadura e o poder, sem talentos.
+- **Três talentos novos para cada um**, passivos, com 3 níveis.
+
+## Versão 1.10: o Guardião do Bosque
+
+- **Chefe novo na fase especial da Druida:** quando as mudas aguentam os 10 turnos, acorda o Guardião do Bosque, um golem de
+  pedra com uma árvore nas costas. A Semente Ancestral agora cai dele.
+- **A luta tem três fases.** Na primeira, ele esmaga o chão e faz o tremor do urso. Na segunda, presas de lava saem do chão, que
+  fica em brasa por 3 turnos. Na terceira, a lava sai em três direções.
+- O chão mostra onde ele vai bater, e as pedras do círculo protegem do tremor e da lava.
+- **O Mago gira o cajado para atacar**, e o ataque especial abre um círculo na cor da magia. A Chuva de Meteoros mira cada inimigo, e o maior
+  meteoro cai por último.
+- **Conserto:** o jogo podia fechar para quem usava a coroa, passava do nível 30 e bebia a Inspiração Divina.
+
+## Versão 1.9: o frasco do Alquimista
+
+- **Frasco surpresa com efeito sorteado a cada arremesso:** Corrosivo, Grudento, Fumaça, Enjoo ou Instável. Os efeitos são mais fracos que os das poções preparadas.
+- O frasco surpresa é limitado: o alambique guarda até seis, e você prepara mais com essência.
+- **Frasco menor e mais fino**, em tubo, com a cor do efeito.
+- **Segure o frasco** no alambique para pôr ele no botão de ação, como as sementes da Druida.
+- **Lista de poções:** o que cada uma faz ao beber e ao jogar, sem depender da cor.
+- Armas pesadas podem ser equipadas, ou derretidas no alambique para virar essência.
+- Poções preparadas de fogo, gelo, gás tóxico e paralisia custam menos essência.
+
 ## Versão 1.8: a Varinha do Vazio
 
 - **A Varinha do Vazio suga os venenos.** Os gases da tela (tóxico, corrosivo, paralisante, de confusão e fedor) são

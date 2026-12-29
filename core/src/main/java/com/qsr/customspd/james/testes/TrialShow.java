@@ -7,11 +7,13 @@ import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Char;
 import com.qsr.customspd.actors.hero.Hero;
 import com.qsr.customspd.actors.hero.HeroClass;
+import com.qsr.customspd.actors.hero.Talent;
 import com.qsr.customspd.actors.mobs.Mob;
 import com.qsr.customspd.items.rings.RingOfAccuracy;
 import com.qsr.customspd.items.weapon.melee.MeleeWeapon;
 import com.qsr.customspd.james.Grove;
 import com.qsr.customspd.james.TrialMobs;
+import com.qsr.customspd.james.TrialTalents;
 import com.qsr.customspd.james.Trials;
 import com.qsr.customspd.levels.TrialLevel;
 import com.qsr.customspd.scenes.GameScene;
@@ -89,6 +91,7 @@ public class TrialShow {
 				case 1: village(hero); break;
 				case 2: passage(hero); break;
 				case 3: fight(hero, trial); break;
+				case 4: talents(hero); break;
 				default:
 					Game.fixedStep = 0;
 					HeroSprite.followCamera = true;
@@ -294,6 +297,80 @@ public class TrialShow {
 			showUi();
 			fail("a fase nao terminou");
 		}
+	}
+
+	private static int talentFrame = 0;
+
+	/** depois de vencer: os três talentos sobem, fazem efeito, a coroa não soma outros, e a tela deles */
+	private static void talents(Hero hero) {
+		int t = ++talentFrame;
+		if (t == 5) {
+			//a tela só mostra a faixa 4 com subclasse escolhida
+			hero.subClass = hero.heroClass.subClasses()[0];
+			Talent.initSubclassTalents(hero);
+			Talent[] own = TrialTalents.of(hero.heroClass);
+			for (Talent talent : own) while (hero.pointsInTalent(talent) < 3) hero.upgradeTalent(talent);
+			int before = hero.talents.get(3).size();
+			hero.armorAbility = hero.heroClass.armorAbilities()[0];
+			Talent.initArmorTalents(hero);
+			check(hero.talents.get(3).size() == before && hero.talents.get(3).containsKey(own[0]), "a coroa nao soma talentos (" + before + ")");
+			effects(hero);
+		}
+		if (t == 40) {
+			showUi();
+			closeAll();
+			com.qsr.customspd.windows.WndHero.lastIdx = 1;
+			GameScene.show(new com.qsr.customspd.windows.WndHero());
+		}
+		if (t == 70) {
+			//rola a lista até a faixa 4
+			for (Gizmo g : Game.scene().snapshot()) if (g instanceof Window) scroll((com.watabou.noosa.Group) g);
+		}
+		if (t == 90) shot(name + "_3_talentos");
+		if (t == 92) {
+			closeAll();
+			phase++;
+		}
+	}
+
+	private static void scroll(com.watabou.noosa.Group group) {
+		for (Gizmo g : group.snapshot()) {
+			if (g instanceof com.qsr.customspd.ui.ScrollPane) ((com.qsr.customspd.ui.ScrollPane) g).scrollTo(0, 1000);
+			if (g instanceof com.watabou.noosa.Group) scroll((com.watabou.noosa.Group) g);
+		}
+	}
+
+	private static void effects(Hero hero) {
+		int cell = free(hero.pos, -1);
+		TrialMobs.Shade dummy = new TrialMobs.Shade();
+		TrialMobs.spawnAt((TrialLevel) Dungeon.level, dummy, cell, hero);
+		switch (hero.heroClass) {
+			case WARRIOR: {
+				int last = 0;
+				for (int i = 0; i < 6; i++) last = TrialTalents.onHit(hero, dummy, 100);
+				check(last == 130, "torcida no sexto golpe: " + last);
+				hero.HP = hero.HT / 2;
+				TrialTalents.onKill(dummy, hero);
+				check(hero.HP > hero.HT / 2, "sangue de gladiador cura");
+				break;
+			}
+			case ARCHER: {
+				TrialTalents.onTurn(hero);
+				check(hero.shielding() >= Math.round(hero.HT * 0.15f), "portao de ferro da escudo: " + hero.shielding());
+				break;
+			}
+			default: {
+				hero.HP = hero.HT / 5;
+				TrialTalents.onTurn(hero);
+				check(hero.invisible > 0, "sumir na neve");
+				hero.HP = hero.HT;
+			}
+		}
+		dummy.die(null);
+	}
+
+	private static void check(boolean ok, String what) {
+		AutoTest.log((ok ? "OK" : "FALHA") + " talentos da prova " + Dungeon.hero.heroClass + ": " + what);
 	}
 
 	private static void act(Hero hero, TrialLevel level, Trials.Trial trial, int h) {
