@@ -35,7 +35,7 @@ Pedido do James (29/12): página com botões para ver todos os heróis no mesmo 
   desenhados no código, nas cores do item, porque o ícone não serve de lado.
 - Já existe combo no jogo: contador do Gladiador, especial Combo Triplo do Lutador e o golpe de sequência da Duelista (sai e luvas). Só o do Lutador mostra vários golpes.
 
-## Lutador, Pugilista e Mestre Marcial (James, 29/12: "tem uns ataques que não tá fazendo tanto sentido"; ainda **sem publicar**, espera o ok do vídeo)
+## Lutador, Pugilista e Mestre Marcial (James, 29/12: "tem uns ataques que não tá fazendo tanto sentido"; publicado na 1.14)
 - O que estava errado: o gancho e o cruzado tinham rastro de espada, longe da mão; guarda na cintura; as subclasses lutavam igual; o sai era segurado como espada.
 - `ESCOLA` em `golpes.js`: sem subclasse = briga (jab, direto, joelhada, cruzado, gancho); Pugilista = boxe (jab duplo, corpo, cruzado, por cima, nocaute pulando);
   Mestre Marcial = palma, chute de frente, costas da mão girando, chute alto, voadora. Vale para mãos vazias, luvas, sai e manopla (`Strike.hand`). Na manopla, a briga bate com
@@ -45,7 +45,7 @@ Pedido do James (29/12): página com botões para ver todos os heróis no mesmo 
 - Referências: [os seis socos do boxe](https://blog.joinfightcamp.com/training/six-6-basic-boxing-punches/), [socos e chutes em pixel art](https://www.slynyrd.com/blog/2024/11/25/pixelblog-53-punches-and-kicks)
   (carga curta, quadro do contato mais longo), [golpes do karatê](https://web.mit.edu/isshinryu/www/charts.html).
 
-## Clérigo (James, 29/12: "ele vai ter essas mesmas coisas, né?"; ainda **sem publicar**)
+## Clérigo (James, 29/12: "ele vai ter essas mesmas coisas, né?"; publicado na 1.14)
 - Golpes e combos iguais aos dos outros e presença no visualizador, com o desenho do Shattered: `monta.py` recorta as peças da folha original (12x15), armadura por armadura. Parado, andando
   e no resto ele não mudou. Vídeo: `/mnt/project-files/visualizador/clerigo_golpes.mp4`; vitrine `clerigo_filme`.
 

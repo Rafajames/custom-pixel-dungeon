@@ -1,5 +1,11 @@
 # Changelog
 
+## Versão 1.14: a luta do Lutador
+
+- **O Lutador e as subclasses têm golpes próprios** com as mãos vazias, luvas, sai e manopla: briga (Lutador), boxe (Pugilista) e
+  palma, giro e chutes (Mestre Marcial). O Combo Triplo usa os golpes de cada um. O dano é o mesmo.
+- **O Clérigo também ataca do jeito de cada arma**, com o combo de cinco golpes. O desenho dele continua o do Shattered.
+
 ## Versão 1.13: cada arma com o seu golpe
 
 - **Cada arma ataca do seu jeito**, com o corpo girando e os dois braços: o martelo desce de cima e bate no chão, a besta fica
