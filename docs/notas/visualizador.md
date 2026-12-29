@@ -12,7 +12,7 @@ Pedido do James (29/12): página com botões para ver todos os heróis no mesmo 
 
 ## Ataques por arma (James, 29/12: "animações de ataques para cada arma", "vai usar os dois braços")
 - Prévia pronta na página, aba "Ataques por arma"; **ainda não está no jogo**, onde todas as armas usam o mesmo golpe. Espera o ok do James.
-- `tools/visualizador/golpes.js`: 59 armas em 29 movimentos (`ESTILO`), de 5 a 9 quadros de 1/24 s (o golpe de hoje tem 7). `d` = segura com as duas mãos.
+- `tools/visualizador/golpes.js`: 59 armas em 30 movimentos (`ESTILO`), de 5 a 9 quadros de 1/24 s (o golpe de hoje tem 7). `d` = segura com as duas mãos.
 - A arma é o desenho do próprio item girado na mão, só durante o golpe; parado, o herói continua de mão vazia (decisão de 23/12).
 - O corpo entra sem os braços e o golpe desenha os dois. Para o jogo: fazer uma folha sem braços de cada herói e levar os golpes para lá.
 - Escolhas do Claude, a confirmar: arma só aparece no golpe; o Cajado do Mago fica com o movimento da 1.10.
