@@ -201,7 +201,10 @@
   especial de 4 tier" e "Use as mesmas animações do Golem que mandei".
 - `james/GroveGuardian.java`. Quando as mudas aguentam os 10 turnos, as aranhas somem e ele acorda no círculo; a Semente
   Ancestral agora cai dele. Desenho próprio (`tools/make_golem_bosque.py`, folha `james_golem_bosque.png`, quadros de
-  60x52) com as poses e o ritmo do vídeo: parado, andando, levando dano, esmagando e raio; a queda é nossa.
+  78x66) com as poses e o ritmo do vídeo: parado, andando, levando dano, esmagando e raio; a queda é nossa.
+- 28/12, vendo a 1ª versão: "Coloque mais detalhes no personagem pode fazer igual e mude as cores, deixe mais sombrio". 2ª versão:
+  tamanho e detalhe do golem do vídeo, pedra escura lascada, folhas vermelhas, raízes vinho, olhos, frestas e raio em brasa,
+  caveira presa nas raízes. A 1ª ficou em gerar_golem_v1.py. Ele não respondeu sobre aumentar a dificuldade.
 - Escolhas do Claude: é o chefe da fase; 210 de vida e dano 15 a 25 na base (uns 790 de vida no andar 82); esmaga em volta
   (1,3x) e raio de até 8 casas (1,1x), os dois marcados um turno antes; as pedras do círculo seguram o raio; abaixo da
   metade descansa menos e o esmagão prende em raízes por 2 turnos. Passo de 0,35 s para dar para ver os punhos.

@@ -75,11 +75,11 @@ public class Beam extends Image {
 		}
 	}
 
-	/** o raio ciano do Guardião do Bosque */
+	/** o raio em brasa do Guardião do Bosque */
 	public static class GroveRay extends Beam{
 		public GroveRay(PointF s, PointF e){
 			super(s, e, new Image(Asset.getAssetFilePath(GeneralAsset.LIGHT_RAY)), 0.7f);
-			hardlight(0.2f, 1f, 0.82f);
+			hardlight(1f, 0.3f, 0.15f);
 		}
 	}
 

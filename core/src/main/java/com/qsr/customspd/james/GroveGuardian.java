@@ -134,7 +134,7 @@ public class GroveGuardian extends BossMob {
 	/** o golem: poses e ritmo do vídeo do James, desenho próprio (tools/make_golem_bosque.py) */
 	public static class GuardianSprite extends MobSprite {
 
-		private static final int W = 60, H = 52;
+		private static final int W = 78, H = 66;
 		/** segundos de um passo; o passo comum (0,1 s) não deixaria ver os punhos andando */
 		private static final float STEP = 0.35f;
 
@@ -196,7 +196,7 @@ public class GroveGuardian extends BossMob {
 			turnTo(ch.pos, to);
 			play(shine, true);
 			if (parent != null && (visible || Dungeon.level.heroFOV[to])) {
-				PointF eyes = new PointF(x + width / 2 + (flipHorizontal ? -5 : 5), y + height - 22);
+				PointF eyes = new PointF(x + width / 2 + (flipHorizontal ? -6 : 6), y + height - 27);
 				parent.add(new Beam.GroveRay(eyes, DungeonTilemap.raisedTileCenterToWorld(to)));
 			}
 		}
@@ -247,6 +247,6 @@ public class GroveGuardian extends BossMob {
 			super.play(anim, force);
 		}
 
-		@Override public int blood() { return 0xFF988A82; }
+		@Override public int blood() { return 0xFF5E6373; }
 	}
 }
