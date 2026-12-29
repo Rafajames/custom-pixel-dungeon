@@ -64,3 +64,5 @@ Pedido do James (29/12): página com botões para ver todos os heróis no mesmo 
   armadura, arma na mão, retratos e menus, e decidir se os outros heróis e os inimigos também mudam (hoje só ele destoa).
 - **James (29/12, 17:12):** gostou da animação, mas o detalhado fica "desconexo" do resto do jogo. Quer um meio-termo nos personagens: 30 pixels de
   altura, 2 por ponto do jogo. Prompt e anexos em `/mnt/project-files/personagens-folhas/meio-termo/`; esperando a folha dos 12 parados.
+- **James (29/12, 17:44):** aprovou o meio-termo, mas recusou o rosto com cabeça maior ("não tá condizente"). A cabeça fica no tamanho da folha
+  dele reduzida. Folha com as 24 poses e prompt para o Gemini detalhar o rosto: .
