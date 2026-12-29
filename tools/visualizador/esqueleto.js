@@ -155,6 +155,9 @@ function montar(pose, o) {
   // cabeça
   peca('cabeca', [6, 8 + dy]);
   C.cabeca.linhas.forEach((s, y) => [...s].forEach((c, x) => c != '.' && hex(x, y + Math.max(0, dy), C.cabeca.cores[c])));
+  // sem braços: quem desenha é o golpe da arma (golpes.js)
+  pecas.cor = {manga: cor(R.bracoNu ? '2' : m('m')), sombra: cor(R.bracoNu ? '4' : m('D')), pele: cor('1'), pele2: cor('2'), dy};
+  if (o.semBracos) return pecas;
   // braço da frente
   let [ax, ay] = p.md; const sl = R.bracoNu ? '4' : m('m');
   peca('braco', [11, 9 + dy]);

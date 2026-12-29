@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><title>Visualizador dos heróis</title>
-<meta name="claude:search" content="Visualizador de animações dos heróis em pixel art de um jogo de masmorra (rig viewer). Vários heróis lado a lado fazem o mesmo movimento com um botão, trocam de roupa e de armadura, e a página procura erros de encaixe. Fundo escuro de pedra com botões de jogo.">
+<meta name="claude:search" content="Visualizador de animações dos heróis em pixel art de um jogo de masmorra (rig viewer). Vários heróis lado a lado fazem o mesmo movimento ou o ataque de cada arma com um botão, trocam de roupa e de armadura, e a página procura erros de encaixe. Fundo escuro de pedra com botões de jogo.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+15&family=Nunito+Sans:wght@400;700&display=swap">
 <style>
@@ -38,6 +38,8 @@ label{display:block;font-size:14px;color:var(--fraco)}label>*{margin-top:3px}
 .campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:12px}
 input[type=range]{width:100%;height:44px;accent-color:var(--am);margin:0}
 .arq{display:inline-flex;align-items:center;font:20px 'Jersey 15',sans-serif;color:var(--ink)}.arq input{position:absolute;opacity:0;width:1px;height:1px}.arq:focus-within{outline:3px solid var(--am)}
+#gnome{margin:12px 0 8px;font:24px/1.2 'Jersey 15',sans-serif}#armario{display:grid;grid-template-columns:repeat(auto-fill,48px);gap:6px;max-height:216px;overflow-y:auto;padding:3px}
+#armario button{width:48px;height:48px;padding:0;display:grid;place-items:center}#armario img{image-rendering:pixelated;max-width:36px;max-height:36px;transform-origin:center}
 #erros{display:grid;gap:8px;margin-top:12px}
 #erros button{display:flex;gap:12px;align-items:center;text-align:left;width:100%;font:16px/1.35 'Nunito Sans',sans-serif;padding:8px 14px}
 #erros canvas{width:64px;height:60px;flex:none;image-rendering:pixelated;background:#5b6070}
@@ -48,7 +50,9 @@ textarea{width:100%;min-height:84px;background:var(--som);color:var(--ink);borde
 <header><h1>Visualizador dos heróis</h1><div class="lin" id="modos"></div></header>
 <div id="palco"></div>
 <section class="faixa pain" id="comando"><div class="cent">
+ <div class="lin" id="abas" style="margin-bottom:12px"></div>
  <div class="lin" id="anims"></div>
+ <div id="arsenal" hidden><div class="lin" id="vista"></div><p id="gnome" aria-live="polite"></p><div id="armario"></div></div>
  <div class="lin" style="margin-top:12px"><button id="toca">Pausar</button><button id="ant" aria-label="Quadro anterior">◀ Quadro</button><button id="prox" aria-label="Próximo quadro">Quadro ▶</button>
  <button id="vira" aria-pressed="false">Virar</button><span id="info" class="obs"></span></div>
 </div></section>
@@ -75,7 +79,7 @@ textarea{width:100%;min-height:84px;background:var(--som);color:var(--ink);borde
   <div class="lin" style="margin-top:8px"><button id="copia">Copiar ajustes</button><button id="limpa">Apagar todos</button></div></div>
 </div></section>
 <section class="faixa"><div class="cent"><h2>Procurar erros</h2>
- <p>Confere os heróis em todos os movimentos e armaduras. Toque num resultado para ver o quadro.</p>
+ <p>Confere os heróis em todos os movimentos do corpo e armaduras. Toque num resultado para ver o quadro.</p>
  <div class="lin"><button id="busca">Conferir o desenho do jogo</button><button id="busca2">Conferir trocas de roupa</button></div>
  <p id="res" class="obs" style="margin-top:12px" aria-live="polite"></p><div id="erros"></div></div></section>
 <script>
@@ -85,7 +89,7 @@ textarea{width:100%;min-height:84px;background:var(--som);color:var(--ink);borde
 const $ = i => document.getElementById(i), NIVEIS = ['Sem armadura', 'Tecido', 'Couro', 'Malha', 'Escamas', 'Placas', 'Do herói', 'Dourada'];
 const PECAS = {cabeca: 'Cabeça', tronco: 'Tronco', braco: 'Braço da frente', mao: 'Mão da frente', maoT: 'Mão de trás', pernaP: 'Perna da frente', pernaL: 'Perna de trás', capa: 'Capa', aljava: 'Aljava', arma: 'Arma', papel: 'Pergaminho'};
 const AFASTA = {cabeca: [0, -5], tronco: [0, 0], braco: [5, -1], mao: [6, -1], arma: [9, -1], maoT: [-5, -1], pernaP: [-2, 4], pernaL: [3, 4], capa: [-6, 3], aljava: [-6, -3], papel: [0, 9]};
-let e = {anim: 'correr', modo: 'esqueleto', nivel: 1, roupa: '', cena: 'Esgoto', vel: 100, zoom: innerWidth < 600 ? 3 : 4, fora: ['druid_fogo', 'druid_gelo', 'druid_ar', 'druid_grama'], sel: 'warrior', peca: 'cabeca', so: false, aj: {}, separa: false, juntas: false, armas: false, vira: false, toca: !matchMedia('(prefers-reduced-motion:reduce)').matches};
+let e = {anim: 'correr', modo: 'esqueleto', aba: 'armas', golpe: 'greatsword', vista: 'herois', nivel: 1, roupa: '', cena: 'Esgoto', vel: 100, zoom: innerWidth < 600 ? 3 : 4, fora: ['druid_fogo', 'druid_gelo', 'druid_ar', 'druid_grama'], sel: 'warrior', peca: 'cabeca', so: false, aj: {}, separa: false, juntas: false, armas: false, vira: false, toca: !matchMedia('(prefers-reduced-motion:reduce)').matches};
 try { e = {...e, ...JSON.parse(localStorage.visualizador || '{}')}; } catch (x) {}
 const salva = () => { try { localStorage.visualizador = JSON.stringify(e); } catch (x) {} };
 let t = 0, marca = [], lista = [...ROUPAS], por = Object.fromEntries(lista.map(r => [r.id, r]));
@@ -117,21 +121,48 @@ function quadro(r, a, i, o = {}) {
   return {g, pecas, pose, falta: modo == 'diferenca'};
 }
 const pinta = (x, l, z) => { for (const [a, b, c] of l) { x.fillStyle = '#' + c; x.fillRect(a * z, b * z, z, z); } };
-const cels = new Map;
+const cels = new Map, itens = {}; let rato;
+const comArma = () => e.aba == 'armas', arm = () => itens[e.golpe] || itens.sword;
+/** quadro do golpe de um herói: pontos do corpo e da arma, já no lugar */
+function ataque(r, p, tp) {
+  const Q = p.Q, n = Q.length + 10, i = Math.min(Q.length, Math.floor(tp * 24) % n), k = Q[i];
+  const o = {cabeca: r, roupa: veste(r), nivel: e.nivel, arma: false, ajuste: ajuste({id: 'arma'}, 0)};
+  if (!k) return {k: null, corpo: lugar(grade(montar(POSES[0], o)), {}), atras: [], frente: [], i};
+  const pecas = montar(k.f == 22 || k.f == 17 || k.f == 18 ? {...POSES[k.f], corpo: 0, st: 'solto'} : POSES[k.f], {...o, semBracos: true});
+  return {k, i, corpo: lugar(grade(pecas), k), ...Object.fromEntries(Object.entries(golpe(p, k, pecas.cor, k.passo)).map(([n, l]) => [n, l.map(([x, y, c]) => [x + (k.ox || 0), y + (k.oy || 0), c])]))};
+}
 function palco() {
-  const v = lista.filter(r => !e.fora.includes(r.id)), z = e.zoom;
-  $('palco').style.gridTemplateColumns = `repeat(auto-fill,${32 * z}px)`; $('palco').replaceChildren(); cels.clear();
-  for (const r of v) {
-    const b = document.createElement('button'); b.className = 'cel'; b.setAttribute('aria-pressed', r.id == e.sel);
-    const c = document.createElement('canvas'); c.width = 32; c.height = 34; c.style.width = 32 * z + 'px'; c.style.height = 34 * z + 'px';
-    const s = document.createElement('span'); s.className = 'nome'; s.textContent = r.nome; b.append(c, s);
-    b.onclick = () => { e.sel = r.id; marca = []; tudo(); }; $('palco').append(b); cels.set(r.id, c);
+  const A = comArma(), CW = A ? 56 : 32, CH = A ? 50 : 34, z = A ? Math.max(2, e.zoom - 1) : e.zoom;
+  const v = A && e.vista == 'armas' ? ARMAS.map(a => ({chave: a.id, nome: a.nome, r: por[e.sel], p: itens[a.id], on: a.id == e.golpe, f: () => { e.golpe = a.id; e.vista = 'herois'; t = 0; tudo(); }}))
+    : lista.filter(r => !e.fora.includes(r.id) && !(A && r.soFolha)).map(r => ({chave: r.id, nome: r.nome, r, on: r.id == e.sel, f: () => { e.sel = r.id; marca = []; tudo(); }}));
+  $('palco').style.gridTemplateColumns = `repeat(auto-fill,${CW * z}px)`; $('palco').replaceChildren(); cels.clear();
+  for (const d of v) {
+    const b = document.createElement('button'); b.className = 'cel'; b.setAttribute('aria-pressed', d.on);
+    const c = document.createElement('canvas'); c.width = CW; c.height = CH; c.style.width = CW * z + 'px'; c.style.height = CH * z + 'px';
+    const s = document.createElement('span'); s.className = 'nome'; s.textContent = d.nome; b.append(c, s);
+    b.onclick = d.f; $('palco').append(b); cels.set(d.chave, {...d, c});
   }
 }
+const fundo = (x, w, h, chao) => { const im = cenas[e.cena]; for (let a = 0; a < w; a += 16) { for (let y = chao - 16; y > -16; y -= 16) x.drawImage(im, 16, 0, 16, 16, a, y, 16, 16); for (let y = chao; y < h; y += 16) x.drawImage(im, 0, 0, 16, 16, a, y, 16, 16); } };
+function desenhaArmas() {
+  for (const {r, p, c} of cels.values()) {
+    const x = c.getContext('2d'); x.imageSmoothingEnabled = false; fundo(x, 56, 50, 24);
+    const q = ataque(r, p || arm(), t), bate = q.k && q.k.acerta;
+    x.save(); if (e.vira) { x.translate(56, 0); x.scale(-1, 1); }
+    x.translate(12, 20);
+    x.save(); x.translate(18 + (bate ? 2 : 0) + 16, 0); x.scale(-1, 1); if (bate) x.filter = 'brightness(2.6)'; x.drawImage(rato, 0, 0); x.restore();   // alvo
+    if (q.k && q.k.oy < 0) { x.fillStyle = 'rgba(0,0,0,.35)'; x.fillRect(3 + (q.k.ox || 0), 14, 10, 1); }
+    for (const l of [q.atras, q.corpo, q.frente]) pinta(x, l, 1); x.restore();
+  }
+  const p = arm(), L = $('lupa').getContext('2d'), q = ataque(por[e.sel].soFolha ? ROUPAS[0] : por[e.sel], p, t), Z = 9;
+  L.clearRect(0, 0, 416, 368); L.save(); L.translate(12 * Z, 16 * Z); for (const l of [q.atras, q.corpo, q.frente]) pinta(L, l, Z); L.restore();
+  $('info').textContent = q.k ? `Quadro ${q.i + 1} de ${p.Q.length}` : 'Descansando';
+}
 function desenha() {
+  if (comArma()) return desenhaArmas();
   const a = anim(), i = indice(a), im = cenas[e.cena];
-  for (const [id, c] of cels) {
-    const r = por[id], x = c.getContext('2d'), q = quadro(r, a, i); x.imageSmoothingEnabled = false;
+  for (const {r, c} of cels.values()) {
+    const x = c.getContext('2d'), q = quadro(r, a, i); x.imageSmoothingEnabled = false;
     for (const k of [0, 16]) { x.drawImage(im, 16, 0, 16, 16, k, 0, 16, 16); x.drawImage(im, 0, 0, 16, 16, k, 16, 16, 16); x.drawImage(im, 0, 0, 16, 16, k, 32, 16, 16); }
     if (a.escada) { for (let y = 0; y < 27; y++) { x.fillStyle = '#5d4a3c'; x.fillRect(20, y, 1, 1); x.fillRect(25, y, 1, 1); if (y % 4 == 1) { x.fillStyle = '#8a7360'; x.fillRect(20, y, 6, 1); } } }
     if (q.falta && !q.pecas) { x.fillStyle = 'rgba(0,0,0,.55)'; x.fillRect(0, 0, 32, 34); continue; }
@@ -163,7 +194,12 @@ const rot = s => { const d = document.createElement('div'); d.className = 'rot';
 const op = (s, l, v) => { s.replaceChildren(...l.map(([a, b]) => new Option(b, a, false, a === v))); };
 function tudo() {
   salva(); palco();
-  $('modos').replaceChildren(...[['esqueleto', 'Esqueleto'], ['jogo', 'Desenho do jogo'], ['diferenca', 'Diferença']].map(([k, n]) => bot(n, e.modo == k, () => { e.modo = k; tudo(); })));
+  $('modos').replaceChildren(...(A0 => A0 ? [] : [['esqueleto', 'Esqueleto'], ['jogo', 'Desenho do jogo'], ['diferenca', 'Diferença']])(comArma()).map(([k, n]) => bot(n, e.modo == k, () => { e.modo = k; tudo(); })));
+  const A = comArma(); $('abas').replaceChildren(bot('Ataques por arma', A, () => { e.aba = 'armas'; e.modo = 'esqueleto'; t = 0; tudo(); }), bot('Movimentos do corpo', !A, () => { e.aba = 'corpo'; t = 0; tudo(); }));
+  $('anims').hidden = A; $('anims').style.display = A ? 'none' : ''; $('arsenal').hidden = !A;
+  $('vista').replaceChildren(bot('Todos os heróis, esta arma', e.vista == 'herois', () => { e.vista = 'herois'; tudo(); }), bot('Este herói, todas as armas', e.vista == 'armas', () => { e.vista = 'armas'; tudo(); }));
+  $('gnome').textContent = arm().nome + ': ' + ESTILO[arm().estilo][0].toLowerCase() + (arm().d ? ', com as duas mãos' : '');
+  $('armario').replaceChildren(...ARMAS.map(a => { const b = bot('', a.id == e.golpe, () => { e.golpe = a.id; t = 0; tudo(); }), im = new Image; im.src = ITENS[a.id]; im.alt = ''; im.width = 36; b.title = a.nome; b.setAttribute('aria-label', a.nome); b.append(im); return b; }));
   const ab = a => { const b = bot(a.nome, a.id == e.anim, () => { e.anim = a.id; t = 0; marca = []; tudo(); }); b.disabled = e.modo != 'esqueleto' && !a.jogo; return b; };
   $('anims').replaceChildren(rot('Movimentos que o jogo já tem'), ...ANIM.filter(a => a.jogo).map(ab), rot('Movimentos de teste, só aqui (modo Esqueleto)'), ...ANIM.filter(a => !a.jogo).map(ab));
   $('niveis').replaceChildren(...NIVEIS.map((n, i) => bot(n, i == e.nivel, () => { e.nivel = i; marca = []; tudo(); })));
@@ -172,7 +208,7 @@ function tudo() {
   $('roupa').disabled = e.modo == 'jogo'; op($('cena'), Object.keys(CENAS).map(k => [k, k]), e.cena);
   $('vel').value = e.vel; $('velt').textContent = e.vel + '%'; $('zoom').value = e.zoom; $('zoomt').textContent = e.zoom + 'x';
   for (const k of ['separa', 'juntas', 'armas', 'vira']) $(k).setAttribute('aria-pressed', e[k]);
-  for (const k of ['separa', 'juntas', 'armas']) $(k).disabled = e.modo == 'jogo';
+  for (const k of ['separa', 'juntas', 'armas']) { $(k).disabled = e.modo == 'jogo'; $(k).hidden = A; }
   $('toca').textContent = e.toca ? 'Pausar' : 'Tocar';
   const r = por[e.sel], R = veste(r); $('lnome').textContent = r.nome + (R != r && e.modo != 'jogo' ? ' com a roupa: ' + R.nome : '');
   $('lobs').textContent = r.soFolha ? 'Esta folha ainda não foi cortada em peças: só toca os movimentos do jogo.' : e.anim == 'morrer' ? 'Na morte o jogo troca o herói por uma caveira pronta, sem peças.' :
@@ -193,7 +229,7 @@ document.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { const [x,
 $('zera').onclick = () => { delete e.aj[chave()]; tudo(); };
 $('limpa').onclick = () => { e.aj = {}; tudo(); };
 $('copia').onclick = async () => { try { await navigator.clipboard.writeText($('lista').value); $('copia').textContent = 'Copiado'; } catch (x) { $('lista').select(); $('copia').textContent = 'Selecionado, copie'; } setTimeout(() => $('copia').textContent = 'Copiar ajustes', 1600); };
-const passo = d => { const a = anim(), n = a.q.length; e.toca = false; t = ((indice(a) + d + n) % n + .5) / a.fps; marca = []; tudo(); };
+const passo = d => { if (comArma()) { const n = arm().Q.length; e.toca = false; t = ((Math.min(n - 1, Math.floor(t * 24) % (n + 10)) + d + n) % n + .5) / 24; return tudo(); } const a = anim(), n = a.q.length; e.toca = false; t = ((indice(a) + d + n) % n + .5) / a.fps; marca = []; tudo(); };
 $('toca').onclick = () => { e.toca = !e.toca; marca = []; tudo(); }; $('ant').onclick = () => passo(-1); $('prox').onclick = () => passo(1);
 for (const k of ['separa', 'juntas', 'armas', 'vira']) $(k).onclick = () => { e[k] = !e[k]; tudo(); };
 $('roupa').onchange = () => { e.roupa = $('roupa').value; if (e.modo == 'diferenca') e.modo = 'esqueleto'; tudo(); };
@@ -206,7 +242,7 @@ $('arq').onchange = async () => {
   try {
     const im = await carrega(URL.createObjectURL(f)); if (im.width != 512 || im.height < 120) throw `A imagem tem ${im.width} por ${im.height}. Precisa ser 512 por 128.`;
     px.nova = pontos(im); if (!por.nova) { por.nova = {id: 'nova', nome: 'Folha nova', soFolha: true}; lista.unshift(por.nova); }
-    e.fora = e.fora.filter(k => k != 'nova'); e.sel = 'nova'; e.modo = 'jogo'; if (!anim().jogo) e.anim = 'correr'; $('arqm').textContent = 'Folha carregada. Ela aparece primeiro no palco.'; tudo();
+    e.fora = e.fora.filter(k => k != 'nova'); e.sel = 'nova'; e.modo = 'jogo'; e.aba = 'corpo'; if (!anim().jogo) e.anim = 'correr'; $('arqm').textContent = 'Folha carregada. Ela aparece primeiro no palco.'; tudo();
   } catch (x) { $('arqm').textContent = typeof x == 'string' ? x : 'Não consegui abrir essa imagem. Use um PNG.'; }
 };
 // ---------- busca de erros
@@ -217,7 +253,7 @@ function mostra(ach, total, oque) {
     const b = document.createElement('button'), c = document.createElement('canvas'), s = document.createElement('span'); c.width = 64; c.height = 60; const x = c.getContext('2d');
     pinta(x, d.g.map((k, j) => k && [j % 16, j / 16 | 0, k]).filter(Boolean), 4); x.strokeStyle = '#ff2f92'; x.lineWidth = 2; d.pts.forEach(k => x.strokeRect(k % 16 * 4 - 1, (k / 16 | 0) * 4 - 1, 6, 6));
     s.textContent = `${d.nome}: ${TEXTO[d.tipo]}. ${d.a.nome}, quadro ${[...d.qs].map(k => k + 1).join(', ')}` + (d.ns.size == 8 ? ', em todas as armaduras' : ', armadura: ' + [...d.ns].map(n => NIVEIS[n]).join(', '));
-    b.append(c, s); b.onclick = () => { e.fora = e.fora.filter(k => k != d.r.id); e.sel = d.r.id; e.roupa = d.R == d.r ? '' : d.R.id; e.modo = d.modo; e.anim = d.a.id; e.nivel = d.n; e.toca = false; t = (d.i + .5) / d.a.fps; marca = d.pts; tudo(); $('lnome').scrollIntoView({block: 'start'}); };
+    b.append(c, s); b.onclick = () => { e.aba = 'corpo'; e.fora = e.fora.filter(k => k != d.r.id); e.sel = d.r.id; e.roupa = d.R == d.r ? '' : d.R.id; e.modo = d.modo; e.anim = d.a.id; e.nivel = d.n; e.toca = false; t = (d.i + .5) / d.a.fps; marca = d.pts; tudo(); $('lnome').scrollIntoView({block: 'start'}); };
     return b; }));
 }
 const junta1 = (ach, k, d) => { const v = ach.get(k); if (v) { v.qs.add(d.i); v.ns.add(d.n); } else ach.set(k, {...d, qs: new Set([d.i]), ns: new Set([d.n])}); };
@@ -239,12 +275,16 @@ $('busca').onclick = confere; $('busca2').onclick = trocas;
 (async () => {
   for (const [k, u] of Object.entries(CENAS)) cenas[k] = await carrega(u);
   for (const r of lista) px[r.id] = pontos(await carrega(FOLHAS[r.id]));
+  rato = await carrega(RATO);
+  for (const a of ARMAS) { const im = await carrega(ITENS[a.id]), c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d'); x.drawImage(im, 0, 0);
+    const d = x.getImageData(0, 0, im.width, im.height).data, g = []; for (let i = 0; i < d.length; i += 4) g.push(d[i + 3] ? [...d.slice(i, i + 4)].map(v => v.toString(16).padStart(2, '0')).join('') : null);
+    itens[a.id] = prepara(a, {w: im.width, h: im.height, g}); itens[a.id].Q = quadrosGolpe(a); }
   if (!anim().jogo && e.modo != 'esqueleto') e.modo = 'esqueleto';
   tudo(); confere();
   let ult = 0, qa = -1;
-  const roda = h => { const d = Math.min(.1, (h - ult) / 1000); ult = h; if (e.toca) { t += d * e.vel / 100; const i = indice(anim()); if (i != qa) { qa = i; desenha(); } } requestAnimationFrame(roda); };
+  const roda = h => { const d = Math.min(.1, (h - ult) / 1000); ult = h; if (e.toca) { t += d * e.vel / 100; const i = comArma() ? Math.floor(t * 24) + 1000 : indice(anim()); if (i != qa) { qa = i; desenha(); } } requestAnimationFrame(roda); };
   requestAnimationFrame(roda);
-  window.teste = {ANIM, quadro, lista, trocas, confere, get e() { return e; }};
+  window.teste = {fundo: {cena: CENAS[e.cena], rato: RATO}, itens, ataque, por, ANIM, quadro, lista, trocas, confere, get e() { return e; }};
 })();
 }
 </script></body></html>
