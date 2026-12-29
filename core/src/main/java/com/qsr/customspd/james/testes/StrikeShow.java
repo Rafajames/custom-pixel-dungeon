@@ -32,7 +32,7 @@ import java.util.ArrayList;
 public class StrikeShow {
 
 	private static final String WHAT = System.getenv("JAMES_VITRINE") == null ? "" : System.getenv("JAMES_VITRINE");
-	public static final boolean ALL = WHAT.startsWith("golpes_"), ON = ALL || WHAT.equals("golpes") || WHAT.equals("lutador_filme") || WHAT.equals("clerigo_filme");
+	public static final boolean ALL = WHAT.startsWith("golpes_"), ON = ALL || WHAT.equals("golpes") || WHAT.equals("lutador_filme") || WHAT.equals("clerigo_filme") || WHAT.equals("grande_filme");
 
 	private static Mob target;
 	private static int hits, best, blows;
@@ -146,7 +146,7 @@ public class StrikeShow {
 	}
 
 	static void script() {
-		if (WHAT.equals("golpes_lutador")) fighterCheck(); else if (ALL) everything(); else if (WHAT.equals("lutador_filme")) fighter(); else if (WHAT.equals("clerigo_filme")) cleric(); else film();
+		if (WHAT.equals("golpes_lutador")) fighterCheck(); else if (ALL) everything(); else if (WHAT.equals("lutador_filme")) fighter(); else if (WHAT.equals("clerigo_filme")) cleric(); else if (WHAT.equals("grande_filme")) big(); else film();
 	}
 
 	private static void everything() {
@@ -231,6 +231,26 @@ public class StrikeShow {
 		if (text.contains("especial")) SimShow.add("especial", () -> {
 			com.qsr.customspd.james.SpecialFx.test((HeroSprite) Dungeon.hero.sprite, target);
 		}, () -> true, 50);
+		SimShow.add("cortar", () -> { SimShow.film = false; Game.fixedStep = 0; }, () -> true, 1);
+	}
+
+	/** Lutador com o desenho detalhado (james/BigArt, teste): hoje, novo na mesma altura e novo um pouco maior, andando e batendo */
+	private static void big() {
+		HeroSubClass[] subs = {HeroSubClass.NONE, HeroSubClass.PUGILIST, HeroSubClass.MARTIAL};
+		String[] names = {"Lutador", "Pugilista", "Mestre Marcial"};
+		SimShow.add("hoje", () -> com.qsr.customspd.james.BigArt.ON = false, () -> true, 1);
+		scene(HeroClass.FIGHTER, "Como é hoje", null, false, 0);
+		for (int i = 0; i < 3; i++) {
+			final float size = 1;
+			SimShow.add("novo", () -> { com.qsr.customspd.james.BigArt.ON = true; com.qsr.customspd.james.BigArt.size = size; }, () -> true, 1);
+			scene(HeroClass.FIGHTER, subs[i], names[i] + " detalhado", null, false, i == 1 ? 1 : 0);
+		}
+		SimShow.add("maior", () -> com.qsr.customspd.james.BigArt.size = 1.25f, () -> true, 1);
+		scene(HeroClass.FIGHTER, HeroSubClass.MARTIAL, "Um pouco maior", null, false, 0);
+		for (int d : new int[]{3, -3}) {
+			final int go = d;
+			SimShow.add("andar", () -> { SimShow.film = true; Game.fixedStep = 1 / 30f; if (d > 0) SimShow.say("Andando"); com.qsr.customspd.james.BigArt.size = 1; target.destroy(); target.sprite.killAndErase(); if (Dungeon.hero.handle(Dungeon.hero.pos + Dungeon.level.width() + go)) Dungeon.hero.next(); }, () -> SimShow.inRoom() && Dungeon.hero.curAction == null && !Dungeon.hero.sprite.isMoving, 12);
+		}
 		SimShow.add("cortar", () -> { SimShow.film = false; Game.fixedStep = 0; }, () -> true, 1);
 	}
 

@@ -46,12 +46,18 @@ input[type=range]{width:100%;height:44px;accent-color:var(--am);margin:0}
 textarea{width:100%;min-height:84px;background:var(--som);color:var(--ink);border:2px solid var(--bot);border-radius:3px;font:16px/1.4 monospace;padding:8px}
 .cruz{display:grid;grid-template-columns:repeat(3,48px);gap:6px;width:max-content}
 @media(min-width:761px){#comando{position:sticky;top:0;z-index:2;box-shadow:0 4px 0 var(--som)}}
+#palcoG{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;background:#000}
+#palcoG figure{margin:0;position:relative;flex:0 1 384px}#palcoG canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
+#palcoG figcaption{position:absolute;left:0;right:0;bottom:4px;text-align:center;font:20px/1.1 'Jersey 15',sans-serif;color:#fff;text-shadow:0 1px #000,1px 0 #000,-1px 0 #000,0 -1px #000}
+[hidden]{display:none!important}
 </style></head><body>
 <header><h1>Visualizador dos heróis</h1><div class="lin" id="modos"></div></header>
 <div id="palco"></div>
+<div id="palcoG" hidden><figure><canvas id="gN" width="384" height="196"></canvas><figcaption>Novo, detalhado</figcaption></figure><figure><canvas id="gH" width="384" height="196"></canvas><figcaption>Hoje no jogo</figcaption></figure></div>
 <section class="faixa pain" id="comando"><div class="cent">
  <div class="lin" id="abas" style="margin-bottom:12px"></div>
  <div class="lin" id="anims"></div>
+ <div id="grande" hidden><div class="lin" id="gmov"></div><div class="lin" id="gesc" style="margin-top:12px"></div><div class="lin" id="gtam" style="margin-top:12px"></div><p id="gtxt" style="margin:12px 0 0" aria-live="polite"></p></div>
  <div id="arsenal" hidden><div class="lin" id="combo" style="margin-bottom:12px"></div><div class="lin" id="escola" style="margin-bottom:12px"></div><div class="lin" id="vista"></div><p id="gnome" aria-live="polite"></p><div id="armario"></div></div>
  <div class="lin" style="margin-top:12px"><button id="toca">Pausar</button><button id="ant" aria-label="Quadro anterior">◀ Quadro</button><button id="prox" aria-label="Próximo quadro">Quadro ▶</button>
  <button id="vira" aria-pressed="false">Virar</button><span id="info" class="obs"></span></div>
@@ -89,9 +95,9 @@ textarea{width:100%;min-height:84px;background:var(--som);color:var(--ink);borde
 const $ = i => document.getElementById(i), NIVEIS = ['Sem armadura', 'Tecido', 'Couro', 'Malha', 'Escamas', 'Placas', 'Do herói', 'Dourada'];
 const PECAS = {cabeca: 'Cabeça', tronco: 'Tronco', braco: 'Braço da frente', mao: 'Mão da frente', maoT: 'Mão de trás', pernaP: 'Perna da frente', pernaL: 'Perna de trás', capa: 'Capa', aljava: 'Aljava', arma: 'Arma', papel: 'Pergaminho'};
 const AFASTA = {cabeca: [0, -5], tronco: [0, 0], braco: [5, -1], mao: [6, -1], arma: [9, -1], maoT: [-5, -1], pernaP: [-2, 4], pernaL: [3, 4], capa: [-6, 3], aljava: [-6, -3], papel: [0, 9]};
-let e = {anim: 'correr', modo: 'esqueleto', aba: 'armas', golpe: 'james_gloves', escola: 'fighter', vista: 'herois', combo: 5, nivel: 1, roupa: '', cena: 'Esgoto', vel: 100, zoom: innerWidth < 600 ? 3 : 4, fora: ['druid_fogo', 'druid_gelo', 'druid_ar', 'druid_grama'], sel: 'fighter', peca: 'cabeca', so: false, aj: {}, separa: false, juntas: false, armas: false, vira: false, toca: !matchMedia('(prefers-reduced-motion:reduce)').matches};
-try { e = {...e, ...JSON.parse(localStorage.visualizador || '{}')}; } catch (x) {}
-const salva = () => { try { localStorage.visualizador = JSON.stringify(e); } catch (x) {} };
+let e = {anim: 'correr', modo: 'esqueleto', aba: 'grande', golpe: 'james_gloves', escola: 'fighter', vista: 'herois', combo: 5, gmov: 'combo', gtam: 1, nivel: 1, roupa: '', cena: 'Esgoto', vel: 100, zoom: innerWidth < 600 ? 3 : 4, fora: ['druid_fogo', 'druid_gelo', 'druid_ar', 'druid_grama'], sel: 'fighter', peca: 'cabeca', so: false, aj: {}, separa: false, juntas: false, armas: false, vira: false, toca: !matchMedia('(prefers-reduced-motion:reduce)').matches};
+try { e = {...e, ...JSON.parse(localStorage.visualizador2 || '{}')}; } catch (x) {}
+const salva = () => { try { localStorage.visualizador2 = JSON.stringify(e); } catch (x) {} };
 let t = 0, marca = [], lista = [...ROUPAS], por = Object.fromEntries(lista.map(r => [r.id, r]));
 const px = {}, cenas = {};                       // folhas em pontos; fundos
 if (!por[e.sel]) e.sel = 'warrior';
@@ -124,7 +130,7 @@ const pinta = (x, l, z) => { for (const [a, b, c] of l) { x.fillStyle = '#' + c;
 const cels = new Map, itens = {}; let rato;
 const escolas = {};                               // o Lutador com luvas luta do jeito da subclasse
 const usaCombo = () => { for (const i of Object.values(itens)) i.Q = i.C(e.combo); };
-const comArma = () => e.aba == 'armas', arm = () => itens[e.golpe] || itens.sword;
+const comG = () => e.aba == 'grande', comArma = () => e.aba == 'armas', arm = () => itens[e.golpe] || itens.sword;
 /** quadro do golpe de um herói: pontos do corpo e da arma, já no lugar */
 function ataque(r, p, tp) {
   if (r.id == 'fighter' && LUVAS.includes(p.id)) { const v = escolas[e.escola + p.id] ??= daEscola(p, e.escola); if (v.combo !== e.combo) { v.combo = e.combo; v.Q = quadrosCombo(v, e.combo); } p = v; }
@@ -162,6 +168,7 @@ function desenhaArmas() {
   $('info').textContent = q.k ? (q.k.golpe ? `Golpe ${q.k.golpe} de ${e.combo}, quadro ` : 'Quadro ') + `${q.i + 1} de ${p.Q.length}` : 'Descansando';
 }
 function desenha() {
+  if (comG()) return desenhaG();
   if (comArma()) return desenhaArmas();
   const a = anim(), i = indice(a), im = cenas[e.cena];
   for (const {r, c} of cels.values()) {
@@ -179,6 +186,35 @@ function desenha() {
   }
   lupa(a, i);
   $('info').textContent = `Quadro ${i + 1} de ${a.q.length}` + (a.jogo ? '' : ', movimento de teste, ainda não existe no jogo');
+}
+// ---------- Lutador grande, ao lado do de hoje, no mesmo cenário: 1 ponto do jogo = 6 pontos aqui
+let gfolha; const GMOV = [['combo', 'Combo de 5'], ['guarda', 'Em guarda'], ['correr', 'Correr'], ['bloquear', 'Bloquear'], ['cair', 'Cair'], ['vencer', 'Vitória'], ['poses', 'Ver as 24 poses']];
+const gcena = x => { x.setTransform(1, 0, 0, 1, 0, 0); x.imageSmoothingEnabled = false; x.save(); x.scale(6, 6); fundo(x, 64, 33, 18); x.restore(); if (e.vira) x.setTransform(-1, 0, 0, 1, 384, 0); };
+const GX = 126, GY = 166;                         // meio dos pés no palco
+function desenhaG() {
+  const poses = e.gmov == 'poses', Q = poses ? GPOSES.map((_, i) => [i, 14, 0, 0]) : gRoteiro(e.gmov, e.escola), tot = Q.reduce((s, q) => s + q[1], 0);
+  let k = Math.floor(t * 24 + 1e-6) % tot, i = 0; while (k >= Q[i][1]) k -= Q[i++][1];
+  const [p, , ox, oy, acerta, resp] = Q[i], z = e.gtam, x = $('gN').getContext('2d'); gcena(x);
+  const alvo = (x, on, bate) => { if (!on) return; x.save(); x.translate(GX + 148 + (bate ? 10 : 0), GY - 88); x.scale(-6, 6); if (bate) x.filter = 'brightness(2.6)'; x.drawImage(rato, 0, 0); x.restore(); };
+  const luta = e.gmov == 'combo'; alvo(x, luta, acerta);
+  const sx = p % 6 * GW, sy = (p / 6 | 0) * GH, dx = GX - GW / 2 * z + ox * z, dy = GY - GCHAO * z - oy * z;
+  if (oy > 0 || p == 16) { x.fillStyle = 'rgba(0,0,0,.3)'; x.fillRect(GX - 28 + ox, GY - 5, 56, 5); }
+  if (resp) { x.drawImage(gfolha, sx, sy + 58, GW, GH - 58, dx, dy + 58 * z, GW * z, (GH - 58) * z); x.drawImage(gfolha, sx, sy, GW, 58, dx, dy + z, GW * z, 58 * z); }   // o peito desce um ponto
+  else x.drawImage(gfolha, sx, sy, GW, GH, dx, dy, GW * z, GH * z);
+  // o de hoje faz o que tiver parecido
+  const y = $('gH').getContext('2d'), r = por.fighter; gcena(y); y.translate(GX - 48, GY - 90);
+  if (luta) {
+    const n = Q.length - 2, g = Math.min(4, i / 5 | 0), v = {...itens.james_gloves}, f = escolas['g' + e.escola] ??= (() => { const w = daEscola(v, e.escola); w.Q = quadrosCombo(w, 5); return w; })();
+    const l = f.Q.filter(q => q.golpe == g + 1), a = Q.slice(0, g * 5).reduce((s, q) => s + q[1], 0), em = Math.floor(t * 24 + 1e-6) % tot - a, q = i < n ? l[Math.min(l.length - 1, Math.floor(em / 12 * l.length))] : null;
+    y.save(); y.translate(-(GX - 48), -(GY - 90)); alvo(y, true, q && q.acerta); y.restore();
+    const o = {cabeca: r, roupa: r, nivel: 6, arma: false, ajuste: null};
+    if (!q) pinta(y, lugar(grade(montar(POSES[0], o)), {}), 6);
+    else { const c = corpoGolpe(q, o), h = golpe(f, q, c, q.passo); y.save(); y.translate((q.ox || 0) * 6, (q.oy || 0) * 6); for (const L of [h.atras, c.corpo, h.frente]) pinta(y, L, 6); y.restore(); }
+  } else {
+    const a = ANIM.find(a => a.id == (e.gmov == 'correr' ? 'correr' : e.gmov == 'cair' ? 'morrer' : 'parado')) || ANIM[0];
+    pinta(y, folha(r, a.q[indice(a)], 6).map((c, j) => c && [j % 16, j / 16 | 0, c]).filter(Boolean), 6);
+  }
+  $('info').textContent = GPOSES[p] + (poses ? ` (pose ${p + 1} de 24)` : '');
 }
 function lupa(a, i) {
   const r = por[e.sel], x = $('lupa').getContext('2d'), Z = 13, q = quadro(r, a, i), ox = 8, oy = 7;
@@ -198,8 +234,16 @@ const op = (s, l, v) => { s.replaceChildren(...l.map(([a, b]) => new Option(b, a
 function tudo() {
   salva(); palco();
   $('modos').replaceChildren(...(A0 => A0 ? [] : [['esqueleto', 'Esqueleto'], ['jogo', 'Desenho do jogo'], ['diferenca', 'Diferença']])(comArma()).map(([k, n]) => bot(n, e.modo == k, () => { e.modo = k; tudo(); })));
-  const A = comArma(); $('abas').replaceChildren(bot('Ataques por arma', A, () => { e.aba = 'armas'; e.modo = 'esqueleto'; t = 0; tudo(); }), bot('Movimentos do corpo', !A, () => { e.aba = 'corpo'; t = 0; tudo(); }));
-  $('anims').hidden = A; $('anims').style.display = A ? 'none' : ''; $('arsenal').hidden = !A;
+  const A = comArma(), G = comG(); $('palco').hidden = G; $('palcoG').hidden = !G; $('grande').hidden = !G; $('modos').hidden = G;
+  document.querySelectorAll('body>section:not(#comando)').forEach(s => s.hidden = G);
+  if (G) {
+    $('gmov').replaceChildren(...GMOV.map(([k, n]) => bot(n, e.gmov == k, () => { e.gmov = k; t = 0; tudo(); })));
+    $('gesc').hidden = e.gmov != 'combo'; $('gesc').replaceChildren(...Object.entries(ESCOLA).map(([k, [l]]) => bot(l, e.escola == k, () => { e.escola = k; t = 0; tudo(); })));
+    $('gtam').replaceChildren(...[[1, 'Altura de hoje'], [1.25, 'Um pouco maior']].map(([v, n]) => bot(n, e.gtam == v, () => { e.gtam = v; tudo(); })));
+    $('gtxt').textContent = e.gmov == 'combo' ? 'Golpes: ' + GGOLPES[e.escola].map(g => g[0]).join(', ') + '.' : e.gmov == 'correr' ? 'As duas poses de corrida da folha saíram iguais, por isso a corrida ainda manca. Falta a pose com a outra perna.' : '';
+  }
+  $('abas').replaceChildren(bot('Lutador detalhado', G, () => { e.aba = 'grande'; t = 0; tudo(); }), bot('Ataques por arma', A, () => { e.aba = 'armas'; e.modo = 'esqueleto'; t = 0; tudo(); }), bot('Movimentos do corpo', !A && !G, () => { e.aba = 'corpo'; t = 0; tudo(); }));
+  $('anims').hidden = A || G; $('anims').style.display = A || G ? 'none' : ''; $('arsenal').hidden = !A;
   $('combo').replaceChildren(...[[0, 'Golpe simples'], [3, 'Combo de 3'], [4, 'Combo de 4'], [5, 'Combo de 5']].map(([n, l]) => bot(l, e.combo == n, () => { e.combo = n; usaCombo(); t = 0; tudo(); })));
   $('escola').hidden = !LUVAS.includes(e.golpe); $('escola').style.display = LUVAS.includes(e.golpe) ? '' : 'none';
   $('escola').replaceChildren(...Object.entries(ESCOLA).map(([k, [l]]) => bot(l, e.escola == k, () => { e.escola = k; e.sel = 'fighter'; t = 0; tudo(); })));
@@ -235,7 +279,7 @@ document.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { const [x,
 $('zera').onclick = () => { delete e.aj[chave()]; tudo(); };
 $('limpa').onclick = () => { e.aj = {}; tudo(); };
 $('copia').onclick = async () => { try { await navigator.clipboard.writeText($('lista').value); $('copia').textContent = 'Copiado'; } catch (x) { $('lista').select(); $('copia').textContent = 'Selecionado, copie'; } setTimeout(() => $('copia').textContent = 'Copiar ajustes', 1600); };
-const passo = d => { if (comArma()) { const n = arm().Q.length; e.toca = false; t = ((Math.min(n - 1, Math.floor(t * 24) % (n + 10)) + d + n) % n + .5) / 24; return tudo(); } const a = anim(), n = a.q.length; e.toca = false; t = ((indice(a) + d + n) % n + .5) / a.fps; marca = []; tudo(); };
+const passo = d => { if (comG()) { e.toca = false; t = Math.max(0, t + d * (e.gmov == 'poses' ? 14 : 1) / 24); return tudo(); } if (comArma()) { const n = arm().Q.length; e.toca = false; t = ((Math.min(n - 1, Math.floor(t * 24) % (n + 10)) + d + n) % n + .5) / 24; return tudo(); } const a = anim(), n = a.q.length; e.toca = false; t = ((indice(a) + d + n) % n + .5) / a.fps; marca = []; tudo(); };
 $('toca').onclick = () => { e.toca = !e.toca; marca = []; tudo(); }; $('ant').onclick = () => passo(-1); $('prox').onclick = () => passo(1);
 for (const k of ['separa', 'juntas', 'armas', 'vira']) $(k).onclick = () => { e[k] = !e[k]; tudo(); };
 $('roupa').onchange = () => { e.roupa = $('roupa').value; if (e.modo == 'diferenca') e.modo = 'esqueleto'; tudo(); };
@@ -281,14 +325,14 @@ $('busca').onclick = confere; $('busca2').onclick = trocas;
 (async () => {
   for (const [k, u] of Object.entries(CENAS)) cenas[k] = await carrega(u);
   for (const r of lista) px[r.id] = pontos(await carrega(FOLHAS[r.id]));
-  rato = await carrega(RATO);
+  rato = await carrega(RATO); gfolha = await carrega(GRANDE);
   for (const a of ARMAS) { const im = await carrega(ITENS[a.id]), c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d'); x.drawImage(im, 0, 0);
     const d = x.getImageData(0, 0, im.width, im.height).data, g = []; for (let i = 0; i < d.length; i += 4) g.push(d[i + 3] ? [...d.slice(i, i + 4)].map(v => v.toString(16).padStart(2, '0')).join('') : null);
     itens[a.id] = prepara(a, {w: im.width, h: im.height, g}); itens[a.id].C = n => quadrosCombo(a, n); } usaCombo();
   if (!anim().jogo && e.modo != 'esqueleto') e.modo = 'esqueleto';
   tudo(); confere();
   let ult = 0, qa = -1;
-  const roda = h => { const d = Math.min(.1, (h - ult) / 1000); ult = h; if (e.toca) { t += d * e.vel / 100; const i = comArma() ? Math.floor(t * 24) + 1000 : indice(anim()); if (i != qa) { qa = i; desenha(); } } requestAnimationFrame(roda); };
+  const roda = h => { const d = Math.min(.1, (h - ult) / 1000); ult = h; if (e.toca) { t += d * e.vel / 100; const i = comArma() || comG() ? Math.floor(t * 24) + 1000 : indice(anim()); if (i != qa) { qa = i; desenha(); } } requestAnimationFrame(roda); };
   requestAnimationFrame(roda);
   window.teste = {ESCOLA, LUVAS, daEscola, LAMINA, CABO, ITENS, ARMAS, prepara, golpe, corpoGolpe, montar, ESTILO, COMBO, quadrosCombo, ROUPAS, fundo: {cena: CENAS[e.cena], rato: RATO}, itens, ataque, por, ANIM, quadro, lista, trocas, confere, get e() { return e; }};
 })();

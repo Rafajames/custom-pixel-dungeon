@@ -27,6 +27,7 @@ Notas: [poderes-talentos.md](poderes-talentos.md), [personagens/](personagens/).
 | `StartKit` | Itens do começo da partida |
 | `Strength` | Arma inicial cresce com a força |
 | `Strike` | Golpe próprio de cada arma, desenhado no lugar do herói; combo de cinco, um golpe por turno. `ON = false` volta ao ataque antigo. Nota: `visualizador.md` |
+| `BigArt.java` | TESTE, desligado: Lutador com desenho detalhado do Gemini, por cima do de hoje (vitrine `grande_filme`) |
 | `HeroArt` | Liga os heróis redesenhados (`ON = false` volta aos antigos) |
 | `HD` | Quadro de 16x15 dos personagens novos |
 | `FighterPowers` | Lutador: efeitos dos poderes |

@@ -70,6 +70,8 @@ public class Strike extends Image {
 	/** arremesso ou tiro: o que importa é a hora de soltar */
 	public final boolean ranged;
 	private final int contact;
+	/** qual golpe do combo (0 a 4) */
+	private int part = 0;
 	private int at = -1;
 	private float left = 0, speed = 1;
 	private boolean landed = false, freed = false;
@@ -107,6 +109,7 @@ public class Strike extends Image {
 		Moves m = moves(hand(hero, hero.belongings.attackingWeapon()));
 		if (m == null) return null;
 		Strike s = new Strike(hero, m, m.parts[part], cell, false);
+		s.part = part;
 		float all = 0;
 		for (Frame f : s.frames) all += f.time * FRAME;
 		s.speed = all / seconds;
@@ -144,7 +147,9 @@ public class Strike extends Image {
 		lastPos = hero.pos;
 		lastTime = now;
 		try {
-			return new Strike(hero, m, m.parts[count], cell, ranged);
+			Strike s = new Strike(hero, m, m.parts[count], cell, ranged);
+			s.part = count;
+			return s;
 		} catch (RuntimeException e) {
 			Game.reportException(e);
 			return null;
@@ -301,6 +306,13 @@ public class Strike extends Image {
 			at = 0;
 			left = frames[0].time * FRAME;
 			paint();
+		}
+		if (BigArt.is(hero) && !ranged) {
+			//contato: a pose cheia por uns quadros, depois a volta
+			int held = 0;
+			for (int i = contact; i < at; i++) held += frames[i].time;
+			BigArt.strike(body, hero, part, at < contact ? 0 : held < 5 ? 1 : 2, stepX, stepX == 0 ? stepY : stepY * 0.8f);
+			return;
 		}
 		parent = body.parent;
 		camera = body.camera();

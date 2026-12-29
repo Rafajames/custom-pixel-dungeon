@@ -55,3 +55,10 @@ Pedido do James (29/12): página com botões para ver todos os heróis no mesmo 
 
 ## Falta
 - Alquimista: a mão a mais do quadro 19 (ataque e conjurar) foi corrigida em 29/12 e vai junto na 1.13.
+
+## Lutador detalhado (teste, 29/12, fora do jogo)
+- O James quer ver os personagens com mais detalhes ("64 por 64") e gerou a folha no Gemini: 24 poses de luta. Na folha que voltou o
+  boneco tem uns 93 pontos de altura (6 por ponto do jogo).
+- `tools/visualizador/grande/`: `recorta.py` (limpa a folha), `lutador.png`, `grande.js` (golpes). Aba "Lutador detalhado" no visualizador.
+- No jogo: `james/BigArt.java`, `ON = false`; só a vitrine `grande_filme` liga. Falta para valer: corrida com a outra perna, cores por
+  armadura, arma na mão, retratos e menus, e decidir se os outros heróis e os inimigos também mudam (hoje só ele destoa).

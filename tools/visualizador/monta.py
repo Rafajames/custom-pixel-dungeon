@@ -82,10 +82,11 @@ def main(saida):
     ids = re.findall(r"\['(\w+)', '[^']+', '\w+'", ler('golpes.js').split('const ARMAS')[1].split('].map(')[0])
     itens = {i: url(Image.open(A + f'sprites/items/{i}.png').convert('RGBA')) for i in ids}
     rato = url(Image.open(A + 'sprites/chars/rat.png').convert('RGBA').crop((0, 0, 16, 15)))
-    dados = 'const ROUPAS = ' + json.dumps(roupas, ensure_ascii=False, separators=(',', ':')) + ';\nconst FOLHAS = ' + json.dumps(folhas) + \
+    grande = url(Image.open(os.path.join(AQUI, 'grande/lutador.png')))
+    dados = 'const GRANDE = ' + json.dumps(grande) + ';\nconst ROUPAS = ' + json.dumps(roupas, ensure_ascii=False, separators=(',', ':')) + ';\nconst FOLHAS = ' + json.dumps(folhas) + \
             ';\nconst CENAS = ' + json.dumps(cenas, ensure_ascii=False) + \
             ';\nconst ITENS = ' + json.dumps(itens) + ';\nconst RATO = ' + json.dumps(rato) + ';'
-    h = ler('modelo.html').replace('/*DADOS*/', dados).replace('/*ESQUELETO*/', ler('esqueleto.js') + ler('golpes.js'))
+    h = ler('modelo.html').replace('/*DADOS*/', dados).replace('/*ESQUELETO*/', ler('esqueleto.js') + ler('golpes.js') + ler('grande/grande.js'))
     with open(saida, 'w', encoding='utf-8') as f:
         f.write(h)
     print(saida, len(h) // 1024, 'KB,', len(roupas), 'heróis')

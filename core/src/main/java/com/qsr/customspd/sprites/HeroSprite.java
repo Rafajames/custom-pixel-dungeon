@@ -158,6 +158,7 @@ public class HeroSprite extends CharSprite {
 	protected void drawBody() {
 		com.qsr.customspd.james.Strike s = strike;
 		if (s != null && !s.over) s.draw( this );
+		else if (com.qsr.customspd.james.BigArt.is( (Hero) ch )) com.qsr.customspd.james.BigArt.body( this, curAnim == run, curAnim == die, curAnim == operate || curAnim == read );
 		else super.drawBody();
 	}
 
