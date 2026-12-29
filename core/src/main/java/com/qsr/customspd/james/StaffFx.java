@@ -101,7 +101,7 @@ public class StaffFx extends Image {
 		spikes(parent, from, to, hit, 0);
 	}
 
-	/** kind: 0 lava, 1 gelo, 2 ar */
+	/** kind: 0 lava, 1 gelo, 2 ar, 3 vinhas do Guardião do Bosque */
 	public static void spikes(Group parent, int from, int to, Callback hit, int kind) {
 		PointF a = DungeonTilemap.tileCenterToWorld(from), b = DungeonTilemap.tileCenterToWorld(to);
 		a.y += 2;
@@ -172,6 +172,7 @@ public class StaffFx extends Image {
 		int x0 = (int) Math.floor(Math.min(from.x, to.x)) - SIDE, y0 = (int) Math.floor(Math.min(from.y, to.y)) - TOP;
 		int w = (int) Math.ceil(Math.max(from.x, to.x)) + SIDE - x0, h = (int) Math.ceil(Math.max(from.y, to.y)) + SIDE - y0;
 		art = style == SPIKES ? (power == 0 ? new LavaSpikes(w, h, from.x - x0, from.y - y0, to.x - x0, to.y - y0)
+				: power == 3 ? new GroveVines(w, h, from.x - x0, from.y - y0, to.x - x0, to.y - y0)
 				: new ElementArt(w, h, power, from.x - x0, from.y - y0, to.x - x0, to.y - y0))
 				: new StaffArt(w, h, style, from.x - x0, from.y - y0, to.x - x0, to.y - y0, power);
 		arrival = art.arrival();

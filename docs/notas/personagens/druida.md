@@ -199,16 +199,22 @@
 ## Guardião do Bosque (pedido do James em 28/12, em branch, esperando o ok dele)
 - James mandou o vídeo de um golem de pedra com uma árvore nas costas: "Quero fazer esse inimigo para a druida na fase
   especial de 4 tier" e "Use as mesmas animações do Golem que mandei".
+- 28/12, vendo a 1ª versão: "Coloque mais detalhes no personagem pode fazer igual e mude as cores, deixe mais sombrio".
+- 28/12, vendo a 2ª: os pés não se mexiam e "não tá literalmente copiando"; "já é um desenho que eu mandei a IA fazer (...) o desenho é
+  meu". Então a arte agora é o **recorte do vídeo dele, ponto por ponto**, todos os quadros dos cinco movimentos, a 20 por segundo;
+  só as cores mudam (`tools/make_golem_bosque.py`, folha `james_golem_bosque.png`, 188 quadros de 98x64). A queda é nossa.
+- 28/12: "eu não quero ataque de laser". Ele bate no chão e sobem **espinhos de lava** (os da Druida de fogo, `LavaSpikes`);
+  **vinhas** saem de debaixo dele até uma área e só acertam quem estiver lá (`GroveVines`); **3 fases diferentes**.
 - `james/GroveGuardian.java`. Quando as mudas aguentam os 10 turnos, as aranhas somem e ele acorda no círculo; a Semente
-  Ancestral agora cai dele. Desenho próprio (`tools/make_golem_bosque.py`, folha `james_golem_bosque.png`, quadros de
-  78x66) com as poses e o ritmo do vídeo: parado, andando, levando dano, esmagando e raio; a queda é nossa.
-- 28/12, vendo a 1ª versão: "Coloque mais detalhes no personagem pode fazer igual e mude as cores, deixe mais sombrio". 2ª versão:
-  tamanho e detalhe do golem do vídeo, pedra escura lascada, folhas vermelhas, raízes vinho, olhos, frestas e raio em brasa,
-  caveira presa nas raízes. A 1ª ficou em gerar_golem_v1.py. Ele não respondeu sobre aumentar a dificuldade.
-- Escolhas do Claude: é o chefe da fase; 210 de vida e dano 15 a 25 na base (uns 790 de vida no andar 82); esmaga em volta
-  (1,3x) e raio de até 8 casas (1,1x), os dois marcados um turno antes; as pedras do círculo seguram o raio; abaixo da
-  metade descansa menos e o esmagão prende em raízes por 2 turnos. Passo de 0,35 s para dar para ver os punhos.
-- Medido com 8 Druidas guardadas do andar 79, vida cheia, só golpe comum, 16 lutas: 15 vitórias; menor vida no meio ~70%.
+  Ancestral agora cai dele.
+- Escolhas do Claude: fases aos 66% e 33% da vida. 1, raízes: de perto esmaga em volta (1,3x), de longe vinhas numa cruz de 5 casas
+  (0,9x e preso 2 turnos). 2, lava: fila de espinhos até a Druida (1,3x), que as pedras do círculo seguram, alternando com
+  vinhas e esmagão. 3, fúria: lava e vinhas em três direções de uma vez. Tudo marcado um turno antes; um passo na diagonal
+  escapa das vinhas e um passo de lado escapa da lava. O brilho do rosto no vídeo virou o gesto de chamar as vinhas.
+- Força: 210 de vida e dano 15 a 25 na base (uns 790 de vida no andar 82); os golpes marcados crescem por andar (`Scaling.damage`),
+  porque a armadura desconta. Um passo leva 0,6 s, o ritmo do vídeo.
+- Medido com 8 Druidas guardadas do andar 79, vida cheia, só golpe comum, 16 lutas: 15 vitórias. Quem não desvia termina,
+  no meio, com uns 26% de vida; quem desvia, com uns 55%, e a única morte foi de uma que desviava.
 - Vitrine `guardiao` (`testes/GuardianShow`; `JAMES_MEDIR` mede com herói guardado). Vídeo e gerador do vídeo em
   /mnt/project-files/druida/golem/.
 

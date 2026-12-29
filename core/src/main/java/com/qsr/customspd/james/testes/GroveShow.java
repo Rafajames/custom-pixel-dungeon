@@ -283,7 +283,8 @@ public class GroveShow {
 				//em cima da semente, o mesmo toque apanha; longe, anda até ela
 				if (!picking) caption("floresceu");
 				picking = true;
-				hero.handle(heap.pos);
+				if (hero.rooted) hero.rest(false); //presa nas vinhas: o turno precisa passar
+				else hero.handle(heap.pos);
 				hero.next();
 			}
 		}
