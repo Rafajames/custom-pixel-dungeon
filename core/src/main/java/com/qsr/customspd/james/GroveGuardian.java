@@ -21,6 +21,7 @@ import com.watabou.noosa.TextureFilm;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.noosa.tweeners.PosTweener;
 import com.watabou.utils.Bundle;
+import com.watabou.utils.Callback;
 import com.watabou.utils.PointF;
 
 import java.util.ArrayList;
@@ -139,6 +140,8 @@ public class GroveGuardian extends BossMob {
 
 		private final Animation left, right, hurt, raise, smash, gather, shine, rise;
 		private boolean odd = false;
+		/** movimento que espera o de levar dano acabar; sem isto o golpe dele, no mesmo instante, escondia a dor */
+		private Animation next = null;
 
 		public GuardianSprite() {
 			super();
@@ -148,7 +151,7 @@ public class GroveGuardian extends BossMob {
 			run = anim(f, 7, true, 4, 5, 6, 7, 8, 9, 10, 11);
 			right = anim(f, 12, true, 5, 6, 7, 8);
 			left = anim(f, 12, true, 9, 10, 11, 4);
-			hurt = anim(f, 12, false, 12, 13, 14, 14, 15);
+			hurt = anim(f, 14, false, 12, 13, 14, 14, 15);
 			raise = anim(f, 12, false, 16, 17, 18, 19, 20);
 			smash = anim(f, 14, false, 21, 22, 23, 24, 24, 25);
 			attack = anim(f, 16, false, 16, 17, 18, 21, 22, 23, 24);
@@ -169,9 +172,25 @@ public class GroveGuardian extends BossMob {
 		}
 
 		void rise() { play(rise, true); }
-		void raise() { play(raise, true); }
+		void raise() { afterHurt(raise); }
 		void smash() { play(smash, true); }
-		void gather() { play(gather, true); }
+		void gather() { afterHurt(gather); }
+
+		private synchronized void afterHurt(Animation a) {
+			if (curAnim == hurt) next = a;
+			else play(a, true);
+		}
+
+		@Override
+		public synchronized void attack(int cell, Callback callback) {
+			if (curAnim != hurt) {
+				super.attack(cell, callback);
+				return;
+			}
+			animCallback = callback;
+			turnTo(ch.pos, cell);
+			next = attack;
+		}
 
 		void shine(int to) {
 			turnTo(ch.pos, to);
@@ -207,18 +226,23 @@ public class GroveGuardian extends BossMob {
 		@Override
 		public void bloodBurstA(PointF from, int damage) {
 			super.bloodBurstA(from, damage);
-			if (ch != null && ch.isAlive() && (curAnim == idle || curAnim == hurt)) play(hurt, true);
+			if (ch != null && ch.isAlive() && (curAnim == idle || curAnim == hurt || curAnim == smash || curAnim == shine)) play(hurt, true);
 		}
 
-		//o clarão do golpe já está desenhado
 		@Override
-		public void onComplete(Animation anim) {
-			if (anim == hurt || anim == smash || anim == shine || anim == rise) idle();
+		public synchronized void onComplete(Animation anim) {
+			if (anim == hurt || anim == smash || anim == shine || anim == rise) {
+				if (curAnim != anim) return;
+				Animation after = anim == hurt && next != null ? next : idle;
+				next = null;
+				play(after, true);
+				return;
+			}
 			super.onComplete(anim);
 		}
 
 		@Override
-		public void play(Animation anim, boolean force) {
+		public synchronized void play(Animation anim, boolean force) {
 			if (curAnim != null && curAnim == die) return;
 			super.play(anim, force);
 		}
