@@ -28,7 +28,7 @@ import com.watabou.noosa.Gizmo;
 import com.watabou.utils.Point;
 
 /**
- * Prévia do Guardião do Bosque (teste automático com JAMES_VITRINE=guardiao): ele se ergue, manda as vinhas, anda até
+ * Prévia do Guardião do Bosque (teste automático com JAMES_VITRINE=guardiao): ele se ergue, manda o tremor em cone, anda até
  * a Druida, esmaga o chão, passa pelas três fases e cai, deixando a Semente Ancestral. Câmera parada, um quadro a cada 2.
  * A Druida não perde vida na vitrine e age sozinha: espera de longe, foge do golpe marcado e depois ataca.
  *
@@ -39,8 +39,8 @@ public class GuardianShow {
 
 	public static final boolean ON = "guardiao".equals(System.getenv("JAMES_VITRINE"));
 
-	private static final int ZOOM = 3, LEFT = 3, TOP = 3, WIDE = 15, TALL = 11;
-	private static int here = 0, total = 0, shots = 0, endAt = -1, hits = 0, slams = 0, lavas = 0, vines = 0, lastHP = 0;
+	private static final int ZOOM = 3, LEFT = 2, TOP = 2, WIDE = 17, TALL = 13;
+	private static int here = 0, total = 0, shots = 0, endAt = -1, hits = 0, slams = 0, lavas = 0, quakes = 0, rounds = 0, lastHP = 0;
 	private static int seen = 1, since = 0;
 	private static boolean fury = false;
 	private static boolean started = false, over = false, sawPending = false;
@@ -140,7 +140,7 @@ public class GuardianShow {
 			com.qsr.customspd.items.potions.PotionOfHealing p = hero.belongings.getItem(com.qsr.customspd.items.potions.PotionOfHealing.class);
 			if (p != null) { drinks++; p.execute(hero, "DRINK"); return; }
 		}
-		if (!CARELESS && g.threatens(hero.pos) && !hero.rooted) {
+		if (!CARELESS && g.threatens(hero.pos) && hero.paralysed == 0) {
 			int to = away(hero, g);
 			if (to >= 0 && hero.handle(to)) { hero.next(); return; }
 		}
@@ -159,6 +159,8 @@ public class GuardianShow {
 			Dungeon.observe();
 			GameScene.updateFog();
 		}
+		//o empurrão do tremor puxaria a câmera junto
+		Camera.main.snapTo((LEFT + WIDE / 2f) * DungeonTilemap.SIZE, (TOP + TALL / 2f) * DungeonTilemap.SIZE);
 		if (here < 30) return;
 		for (Gizmo g : Game.scene().snapshot()) {
 			if (g != null && !(g instanceof Window) && g.camera == PixelScene.uiCamera) g.visible = false;
@@ -176,20 +178,20 @@ public class GuardianShow {
 			if (pending && !sawPending) {
 				if (g.marked() == GroveGuardian.SLAM) { if (slams++ == 0) caption("esmagar"); }
 				else if (g.marked() == GroveGuardian.LAVA) { if (lavas++ == 0) caption("lava"); else if (g.phase == 3 && !fury) { fury = true; caption("lava3"); } }
-				else { if (vines++ == 0) caption("vinhas"); else if (g.phase == 3) caption("vinhas3"); }
+				else { boolean near = g.round(); quakes++; if (near) rounds++; if (g.phase == 3) caption("tremor3"); else if (near && rounds == 1) caption("tremor"); else if (!near && quakes - rounds == 1) caption("cone"); }
 			}
 			sawPending = pending;
-			if (g.phase != seen) { seen = g.phase; since = lavas + vines; caption("fase" + seen); }
+			if (g.phase != seen) { seen = g.phase; since = lavas + quakes; caption("fase" + seen); }
 			if (g.HP < lastHP) { hits++; lastHP = g.HP; }
 			//na vitrine a vida dele cai depressa, para mostrar as três fases sem alongar o vídeo
-			boolean enough = !pending && (g.phase == 1 ? slams >= 1 && vines >= 1 : lavas + vines - since >= 2);
+			boolean enough = !pending && (g.phase == 1 ? slams >= 1 && rounds >= 1 : lavas + quakes - since >= 2);
 			if (enough) g.HP = Math.min(g.HP, g.phase == 1 ? g.HT * 2 / 3 + 1 : g.phase == 2 ? g.HT / 3 + 1 : 1);
 			//um golpe de cada vez, com pausa para ver o movimento inteiro
 			if (hero.ready && hero.curAction == null && here % 30 == 0) {
-				int to = g.threatens(hero.pos) && !hero.rooted && vines + slams + lavas > 1 ? away(hero, g) : -1;
+				int to = g.threatens(hero.pos) && hero.paralysed == 0 && quakes + slams + lavas > 1 ? away(hero, g) : -1;
 				if (to >= 0) hero.handle(to);
-				else if (enough) hero.handle(g.pos);
-				else if (g.phase > 1 && !pending && !hero.rooted && lavas + vines == since && Dungeon.level.distance(hero.pos, g.pos) < 3 && back(hero, g) >= 0) hero.handle(back(hero, g));
+				else if (enough || g.phase == 1 && !pending && quakes > 0 && Dungeon.level.distance(hero.pos, g.pos) > 1) hero.handle(g.pos);
+				else if (g.phase > 1 && !pending && hero.paralysed == 0 && lavas + quakes == since && Dungeon.level.distance(hero.pos, g.pos) < 3 && back(hero, g) >= 0) hero.handle(back(hero, g));
 				else { hero.rest(false); return; }
 				hero.next();
 			}
@@ -198,8 +200,8 @@ public class GuardianShow {
 			if (here == endAt + 130) {
 				Heap found = null;
 				for (Heap h : Dungeon.level.heaps.valueList()) for (Item i : h.items) if (i instanceof Grove.AncestralSeed) found = h;
-				finish(found != null && Grove.state(hero).done && slams > 0 && lavas > 0 && vines > 0 && hits > 0,
-						"golpes no chao " + slams + ", lavas " + lavas + ", vinhas " + vines + ", golpes levados " + hits + ", semente " + (found != null));
+				finish(found != null && Grove.state(hero).done && slams > 0 && lavas > 0 && quakes > 0 && hits > 0,
+						"golpes no chao " + slams + ", lavas " + lavas + ", tremores " + quakes + ", golpes levados " + hits + ", semente " + (found != null));
 			}
 		}
 	}
@@ -215,12 +217,16 @@ public class GuardianShow {
 		return best;
 	}
 
+	/** foge do golpe marcado; sem casa livre dele por perto, vai para a mais longe do golem */
 	private static int away(Hero hero, GroveGuardian g) {
 		int best = -1, middle = Bosque.cell('o');
+		float mark = 0;
 		for (int n : com.watabou.utils.PathFinder.NEIGHBOURS8) {
 			int c = hero.pos + n;
-			if (Dungeon.level.passable[c] && Actor.findChar(c) == null && !g.threatens(c)
-					&& (best < 0 || Dungeon.level.trueDistance(c, middle) < Dungeon.level.trueDistance(best, middle))) best = c;
+			if (!Dungeon.level.passable[c] || Actor.findChar(c) != null) continue;
+			float m = g.threatens(c) ? 10 * Dungeon.level.trueDistance(c, g.pos) : 1000;
+			m -= Dungeon.level.trueDistance(c, middle);
+			if (best < 0 || m > mark) { best = c; mark = m; }
 		}
 		return best;
 	}

@@ -76,7 +76,7 @@ Notas: [poderes-talentos.md](poderes-talentos.md), [personagens/](personagens/).
 | `AnimalPowers` | Druida Metamorfa: especial de cada animal |
 | `Grove` | Druida: missão do Bosque Escondido, que abre a faixa 4 |
 | `GroveGuardian` | Druida: o Guardião do Bosque (golem com a árvore nas costas). Arte: `tools/make_golem_bosque.py` |
-| `GroveVines` | Desenho das vinhas do Guardião do Bosque: saem de debaixo dele e brotam na área marcada |
+| `HotStone` | Chão em brasa que a lava do Guardião do Bosque deixa por 3 turnos |
 | `Mines` | Minas do Ferreiro: missão, alçapão, cavar com a picareta e recompensas. Dos cristais (1ª região), dos gnolls (2ª) e dos fungos (3ª) |
 | `SpiritFocus` | Caçadora: Tiro Espiritual, a regra |
 | `ClassSpecial` | Especial de quem não tinha (Lutador, Besteiro, Espectral, Druida; Invocador, Guerreiro e Ladino sem subclasse): carga, botão e golpe |

@@ -19,9 +19,11 @@ import com.qsr.customspd.items.wands.WandOfBlastWave;
 import com.qsr.customspd.mechanics.Ballistica;
 import com.qsr.customspd.scenes.GameScene;
 import com.qsr.customspd.sprites.HeroSprite;
+import com.qsr.customspd.tiles.DungeonTilemap;
 import com.watabou.noosa.Camera;
 import com.watabou.noosa.Game;
 import com.watabou.noosa.Gizmo;
+import com.watabou.noosa.Group;
 import com.watabou.noosa.Image;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.Callback;
@@ -112,8 +114,8 @@ public class AnimalPowers {
 					Sample.INSTANCE.play(Assets.Sounds.ROCKS);
 					//o tremor do DM-300 (chefe do jogo original), que o James pediu em 23/12
 					Camera.main.shake(5f, 1f);
-					hero.sprite.parent.addToBack(new Ripple(hero.sprite.center(), 0));
-					hero.sprite.parent.addToBack(new Ripple(hero.sprite.center(), 0.12f));
+					hero.sprite.parent.addToBack(new Ripple(hero.sprite.center(), 0, SLAM_REACH));
+					hero.sprite.parent.addToBack(new Ripple(hero.sprite.center(), 0.12f, SLAM_REACH));
 					stones(hero.pos, 1);
 					strike(source, hero);
 					//o turno passa já na batida, para os inimigos serem jogados junto com a onda
@@ -130,6 +132,51 @@ public class AnimalPowers {
 			}
 		});
 	}
+
+	/**
+	 * o tremor do urso em escala maior, para o Guardião do Bosque (James 28/12): a mesma onda, o mesmo tremor e as pedras
+	 * saltando casa por casa, só nas casas do golpe. aim < 0 = em volta; senão, em cone na direção dessa casa.
+	 * `hit` vem na batida, `delay` segundos depois.
+	 */
+	static void quake(final Group parent, final int from, final int aim, final ArrayList<Integer> cells, final float delay, final Callback hit) {
+		int far = 1;
+		for (int c : cells) far = Math.max(far, Dungeon.level.distance(from, c));
+		final int reach = far;
+		parent.add(new Gizmo() {
+			private float time = 0;
+			private int ring = 0;
+
+			@Override
+			public void update() {
+				time += Game.elapsed;
+				if (ring == 0 && time >= delay) {
+					Sample.INSTANCE.play(Assets.Sounds.BLAST, 1f, 0.6f);
+					Sample.INSTANCE.play(Assets.Sounds.ROCKS);
+					Camera.main.shake(6f, 1.1f);
+					PointF c = DungeonTilemap.tileCenterToWorld(from);
+					if (aim < 0) for (int i = 0; i < 3; i++) parent.addToBack(new Ripple(c, i * 0.12f, reach + 0.5f));
+					else {
+						//em cone: uma onda por casa, cada vez mais larga
+						PointF t = DungeonTilemap.tileCenterToWorld(aim);
+						double a = Math.atan2(t.y - c.y, t.x - c.x);
+						for (int i = 1; i <= reach; i++) parent.addToBack(new Ripple(new PointF(c.x + (float) Math.cos(a) * i * 14, c.y + (float) Math.sin(a) * i * 14), (i - 1) * PACE, 0.6f + i * 0.35f));
+					}
+					hit.call();
+				}
+				while (ring < reach && time >= delay + ring * PACE) {
+					ring++;
+					for (int c : cells) if (Dungeon.level.distance(from, c) == ring && Dungeon.level.heroFOV[c]) {
+						int w = Dungeon.level.width();
+						if (ring > 1 && (c % w + c / w) % 2 != 0) CellEmitter.bottom(c).burst(com.qsr.customspd.effects.particles.EarthParticle.FACTORY, 3);
+						else CellEmitter.get(c).start(Speck.factory(Speck.ROCK), 0.09f, 5);
+					}
+				}
+				if (ring >= reach) killAndErase();
+			}
+		});
+	}
+
+	private static final float PACE = 0.09f;
 
 	private static void stones(int center, int ring) {
 		int w = Dungeon.level.width();
@@ -160,14 +207,16 @@ public class AnimalPowers {
 	/** a onda da Varinha de Onda de Choque, aberta até onde a pancada alcança */
 	private static class Ripple extends Image {
 		private static final float LIFE = 0.45f;
+		private final float reach;
 		private float time;
 
-		Ripple(PointF c, float delay) {
+		Ripple(PointF c, float delay, float reach) {
 			super(Asset.getAssetFilePath(GeneralAsset.RIPPLE));
 			origin.set(width / 2, height / 2);
 			x = c.x - width / 2;
 			y = c.y + 4 - height / 2;
 			time = -delay;
+			this.reach = reach;
 			visible = false;
 		}
 
@@ -183,7 +232,7 @@ public class AnimalPowers {
 			visible = true;
 			float p = time / LIFE;
 			alpha(1 - p * p);
-			scale.set(p * (2 * SLAM_REACH + 1) * 16 / width);
+			scale.set(p * (2 * reach + 1) * 16 / width);
 		}
 	}
 
