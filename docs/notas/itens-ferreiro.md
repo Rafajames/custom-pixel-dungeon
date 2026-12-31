@@ -5,6 +5,10 @@
   (`Rarity.java` tabelas e poderes, `Forja.java` regras e "de onde vem o dano", `WndForja.java`). Abre no Ferreiro da
   aldeia e na Bancada. Armas/armaduras +15/30/50% (15/30/60 frag., andar 5/25/50); mágicas +35/75/150% (40/80/150,
   andar 30/60/100). Evolução com peças iguais e `Forge.java` foram removidos. Cajado volta com 30% do nível.
+- **Juntar armas repetidas (30/12, pedido do James; pronto no branch `claude/project-thread-28wsg6`, sem prévia a pedido dele; falta o ok para publicar):** duas armas iguais viram uma, com o maior nível +1, o maior
+  grau e o encantamento da primeira escolhida (ou o da outra). `Merge.java` e `WndMerge.java`; opção "Juntar armas" no Ferreiro e atalho na janela da Forja.
+  De graça, sem andar mínimo; pede as duas identificadas e sem maldição. Se a arma gasta valia mais de 10 fragmentos na Bancada, a diferença
+  volta em fragmentos. Só armas de corpo a corpo comuns. O James disse "melhorada"; o +1 (e não subir o grau) foi escolha do Claude.
 - **Detalhes do dano só com estudo (27/12, pedido do James; versão 1.2):** `Item.studied`, ligado só pelo Pergaminho de Identificação e
   pelo avaliador. Sem ele a ficha é a do jogo original (sem "de onde vem o dano", sem a frase do grau e sem "Desmontar rende") e a Forja
   esconde a conta. Identificar pelo uso, talento ou poço não liga. O grau continua no nome e no brilho. Vitrine `avaliador`.

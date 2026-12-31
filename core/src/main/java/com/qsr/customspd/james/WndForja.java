@@ -146,7 +146,18 @@ public class WndForja extends Window {
 		boolean alone = !Fragments.improvable(item);
 		table.setRect(alone ? 0 : half + 2, pos, alone ? WIDTH : half, 16);
 		add(table);
-		return table.bottom();
+		final java.util.ArrayList<Item> mates = Merge.mates(hero, item);
+		if (mates.isEmpty()) return table.bottom();
+		//arma repetida: atalho para juntar as duas
+		RedButton merge = new RedButton(Tr.t("Merge with an equal weapon"), 6) {
+			@Override protected void onClick() {
+				hide();
+				GameScene.show(new WndMerge(hero, item, mates.get(0)));
+			}
+		};
+		merge.setRect(0, table.bottom() + 2, WIDTH, 16);
+		add(merge);
+		return merge.bottom();
 	}
 
 	private float header(String label, float pos) {

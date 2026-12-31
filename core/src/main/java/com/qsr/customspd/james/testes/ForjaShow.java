@@ -5,6 +5,7 @@ import com.qsr.customspd.james.Forja;
 import com.qsr.customspd.james.FragmentTable;
 import com.qsr.customspd.james.Fragments;
 import com.qsr.customspd.james.WndFragments;
+import com.qsr.customspd.james.Merge;
 import com.qsr.customspd.james.MerchantSprite;
 import com.qsr.customspd.james.SharpenRune;
 import com.qsr.customspd.james.WndForja;
@@ -34,11 +35,13 @@ import java.util.ArrayList;
 /**
  * Prévia da Forja única (teste automático com JAMES_VITRINE=forja, janela em pé como no celular):
  * fotografa a janela da forja com vários itens e graus, a ficha do item com "de onde vem o dano"
- * e os menus do Ferreiro e da Bancada.
+ * e os menus do Ferreiro e da Bancada. Com JAMES_VITRINE=juntar, as telas de juntar armas repetidas.
  */
 public class ForjaShow {
 
-	public static final boolean ON = "forja".equals(System.getenv("JAMES_VITRINE"));
+	public static final boolean ON = "forja".equals(System.getenv("JAMES_VITRINE")) || "juntar".equals(System.getenv("JAMES_VITRINE"));
+	/** só as telas de juntar armas repetidas (JAMES_VITRINE=juntar) */
+	private static final boolean MERGE = "juntar".equals(System.getenv("JAMES_VITRINE"));
 
 	private static int step = 0;
 	private static Longsword sword;
@@ -91,6 +94,11 @@ public class ForjaShow {
 				hero.STR = 16;
 				deepest(12);
 				fragments(hero, 22);
+				if (MERGE) mergeSetup(hero);
+			}
+			if (MERGE) {
+				mergeFrame(dir, hero);
+				return;
 			}
 			int[] at = {5, 30, 55, 80, 105, 130, 155, 180, 205, 230, 255, 280, 305, 330, 355, 380, 405, 430, 455, 480, 505, 530, 555, 580, 605};
 			for (int k = 0; k < at.length; k++) {
@@ -109,6 +117,86 @@ public class ForjaShow {
 			AutoTest.log("FALHA previa forja: " + e);
 			AutoTest.finish();
 		}
+	}
+
+	private static Longsword one, two;
+
+	private static void mergeSetup(Hero hero) {
+		spear.detachAll(hero.belongings.backpack);
+		give(new Spear(), 0);
+		sword.detachAll(hero.belongings.backpack);
+		one = give(new Longsword(), 2);
+		one.enchant(new com.qsr.customspd.items.weapon.enchantments.Blazing());
+		two = give(new Longsword(), 1);
+		two.rarity = two.giftRarity = 1;
+	}
+
+	private static void mergeFrame(String dir, Hero hero) {
+		int shot = step / 30, at = step % 30;
+		if (at == 5) {
+			if (shot == 0) GameScene.show(new WndOptions(Tr.t("Blacksmith"), Tr.t("What do you need?"), Tr.t("Stolen hammer"), Tr.t("Quest"), Tr.t("Forge"), Tr.t("Merge weapons"), Tr.t("Nothing")));
+			else if (shot == 1) Merge.open(hero);
+			else if (shot == 2) GameScene.show(new WndInfoItem(Merge.result(one, two)));
+			else if (shot == 3) GameScene.show(new WndForja(hero, one));
+			else if (shot == 4) {
+				Item kept = Merge.merge(hero, one, two);
+				AutoTest.log((kept == one && !hero.belongings.contains(two) ? "OK" : "FALHA") + " juntou: " + (kept == null ? "nada" : kept.title()));
+			} else if (shot == 5) GameScene.show(new WndForja(hero, one));
+			else if (shot == 6) { //a gasta valia mais do que o +1: sobra em fragmentos
+				give(new Longsword(), 5);
+				GameScene.show(new com.qsr.customspd.james.WndMerge(hero, one, Merge.mates(hero, one).get(0)));
+			} else if (shot == 7) { //falta identificar
+				Longsword raw = new Longsword();
+				raw.collect();
+				GameScene.show(new com.qsr.customspd.james.WndMerge(hero, one, raw));
+			} else if (shot == 8) { //sem repetidas
+				for (Item i : new ArrayList<Item>(hero.belongings.backpack.items)) if (Merge.accepts(i)) i.detachAll(hero.belongings.backpack);
+				Merge.open(hero);
+			}
+		}
+		if (at == 25) {
+			capture(dir + "/juntar_" + (shot + 1) + ".png");
+			closeAll();
+		}
+		if (shot > 8) {
+			AutoTest.log("OK previa juntar");
+			Game.fixedStep = 0;
+			AutoTest.finish();
+		}
+	}
+
+	/** regras de juntar armas repetidas (roda no teste rápido) */
+	static boolean mergeRules(Hero hero) {
+		int before = Fragments.count(hero, Fragments.WEAPON);
+		com.qsr.customspd.items.KindOfWeapon hand = hero.belongings.weapon, off = hero.belongings.secondWep;
+		boolean ok = true;
+		//maior nível +1, maior grau, encantamento da que tem; a fraca não deixa sobra
+		Longsword a = give(new Longsword(), 1), b = give(new Longsword(), 3);
+		a.rarity = a.giftRarity = 2;
+		b.enchant(new com.qsr.customspd.items.weapon.enchantments.Blazing());
+		ok &= Merge.mates(hero, a).contains(b) && Merge.leftover(a, b) == 0;
+		ok &= Merge.merge(hero, a, b) == a && a.trueLevel() == 4 && a.rarity == 2 && a.enchantment != null
+				&& hero.belongings.contains(a) && !hero.belongings.contains(b) && Fragments.count(hero, Fragments.WEAPON) == before;
+		//arma na mão continua na mão, mesmo escolhida em segundo; a sobra volta em fragmentos
+		Longsword c = give(new Longsword(), 6);
+		a.detachAll(hero.belongings.backpack);
+		hero.belongings.weapon = a;
+		int back = Merge.leftover(c, a);
+		ok &= back == 1 + a.tier / 2 + 5 * 4 - Fragments.PER_UPGRADE;
+		ok &= Merge.merge(hero, c, a) == a && hero.belongings.weapon == a && a.trueLevel() == 7 && a.rarity == 2
+				&& !hero.belongings.contains(c) && Fragments.count(hero, Fragments.WEAPON) == before + back;
+		//recusas: a mesma arma, tipos diferentes, sem identificar, amaldiçoada, cajado
+		Longsword raw = new Longsword(), bad = new Longsword();
+		bad.identify();
+		bad.cursed = true;
+		Spear other = new Spear();
+		other.identify();
+		ok &= Merge.merge(hero, a, a) == null && Merge.merge(hero, a, other) == null && Merge.merge(hero, a, raw) == null
+				&& Merge.merge(hero, a, bad) == null && !Merge.accepts(new MagesStaff()) && a.trueLevel() == 7;
+		hero.belongings.weapon = hand;
+		hero.belongings.secondWep = off;
+		Fragments.spend(hero, Fragments.WEAPON, back);
+		return ok;
 	}
 
 	private static void open(int k, Hero hero) {
