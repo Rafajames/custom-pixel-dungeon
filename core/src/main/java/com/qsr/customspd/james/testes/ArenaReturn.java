@@ -18,6 +18,7 @@ import com.watabou.noosa.Game;
 /**
  * Sai de uma luta de mini chefe sem vencer e volta, pelas trocas de andar de verdade: durante a luta a arena
  * não tem escadas, e voltar para ela fechava o jogo (andar 73, 26/12). Volta pelo mapa e subindo a escada de baixo.
+ * No fim vence o chefe e confere o portal de volta para a vila, na hora e quando o herói volta ao andar.
  */
 class ArenaReturn {
 
@@ -43,7 +44,7 @@ class ArenaReturn {
 			go(arena);
 			return false;
 		}
-		String want = step == 0 || step == 2 || step == 4 ? arena : step == 1 ? Dungeon.layout.getStart() : below;
+		String want = step == 0 || step == 2 || step == 4 || step == 5 || step == 7 ? arena : step == 1 || step == 6 ? Dungeon.layout.getStart() : below;
 		Hero hero = Dungeon.hero;
 		if (hero != null) hero.HP = hero.HT = 100000;
 		if (!(Game.scene() instanceof GameScene) || hero == null || Dungeon.level == null || !hero.ready || !want.equals(Dungeon.levelName)) {
@@ -78,8 +79,20 @@ class ArenaReturn {
 				InterlevelScene.mode = InterlevelScene.Mode.ASCEND;
 				Game.switchScene(InterlevelScene.class);
 				break;
+			case 4:
+				AutoTest.log((fighting(hero) ? "OK" : "FALHA") + " voltar para a arena " + arena + ": pelo mapa e pela escada de baixo");
+				for (Mob m : Dungeon.level.mobs.toArray(new Mob[0])) if (m instanceof BossMob) m.die(null);
+				break;
+			case 5:
+				if (!BossPortalShow.check("depois da luta")) return true;
+				go(Dungeon.layout.getStart());
+				break;
+			case 6:
+				go(arena);
+				break;
 			default:
-				return end((fighting(hero) ? "OK" : "FALHA") + " voltar para a arena " + arena + ": pelo mapa e pela escada de baixo");
+				BossPortalShow.check("na volta ao andar");
+				return true;
 		}
 		step++;
 		return false;

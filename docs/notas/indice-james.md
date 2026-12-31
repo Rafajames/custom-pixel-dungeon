@@ -179,7 +179,7 @@ Notas: [regioes-andares.md](regioes-andares.md), [cenario.md](cenario.md), [equi
 | `WndRegion` | Menu dos andares: mapa da região |
 | `MapWnd` | Base das duas janelas de mapa |
 | `WndFloors` | Atalho de teste para escolher andar |
-| `Portal` | Portal arcano da vila, dos povoados e do chefe: arco, redemoinho e o herói entrando (`travel`) |
+| `Portal` | Portal arcano da vila, dos povoados, do chefe e de volta para a vila depois do mini chefe (`WndHome`): arco, redemoinho e o herói entrando (`travel`) |
 | `HardFloors` | Andares puxados: um andar comum mais difícil entre dois chefes ou mini chefes |
 | `Scaling` | Força dos inimigos andar a andar |
 | `NewMobs` | Cinco inimigos novos, um por região |
@@ -279,6 +279,7 @@ Não mudam a partida. Nota: [publicacao-ci.md](publicacao-ci.md). As prévias ro
 | `testes/BenchShow` | Bancada, Forja e Avaliador juntos: o que aceitam, quanto rende o desmonte, grau oculto e o Avaliador na vila. Vitrine `bancada` |
 | `testes/AmuletShow` | Prévia do amuleto falso. Vitrine `amuleto` |
 | `testes/ArenaShow` | Prévia dos mini chefes. Vitrines `chefes` e `chefes2` (só os novos) |
+| `testes/BossPortalShow` | Portal de volta depois do mini chefe: confere as 21 arenas e o último chefe, e grava a ida à vila e a volta. Vitrine `portalchefe` |
 | `testes/BowShow` | Prévia do Besteiro. Vitrine `arco` |
 | `testes/CopyShow` | Prévia da Cópia do Pacto. Vitrine `copia` |
 | `testes/DanoShow` | Teste de dano com herói de nível 50. Vitrine `dano` |

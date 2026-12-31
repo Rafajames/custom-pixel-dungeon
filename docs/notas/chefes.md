@@ -17,6 +17,12 @@
   ou subindo do andar de baixo) fechava o jogo nos andares de mini chefe. Agora o herói volta para onde a luta
   começou e ela continua. `Level.arrivalCell`; conferido por `testes/ArenaReturn`.
 
+- **Portal de volta (31/12, em branch `claude/project-thread-kz7g83`, sem publicar):** ao vencer cada um dos 21 mini chefes e o
+  último chefe (136), abre perto do herói um portal para a vila da região. O menu dá também a vila inicial (onde fica a
+  Sacerdotisa) e o mapa. O portal fica aberto. Para voltar, o portal da vila leva ao andar mais fundo alcançado. Os chefes
+  dos andares 27, 52, 78 e 105 continuam com o portal que já tinham. As salas secretas de missão ficaram sem. Escolhas do Claude.
+  `Towns.openHome`, `Portal.WndHome`; conferido por `testes/ArenaReturn` e pela vitrine `portalchefe`. James dispensou a prévia.
+
 ## Preferências do James
 - Placa (20/12, publicada): não tapa mais a passagem; ao encostar nela, o texto abre sozinho (antes só pela lupa).
 - Andares que o robô de testes não consegue sair (7, 12, 17... 27): causa ainda não achada. O teste agora grava o mapa em texto quando trava (publicado junto com a placa).
