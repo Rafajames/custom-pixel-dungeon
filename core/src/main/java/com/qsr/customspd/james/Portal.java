@@ -3,6 +3,7 @@ package com.qsr.customspd.james;
 import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Assets;
 import com.qsr.customspd.Dungeon;
+import com.qsr.customspd.Statistics;
 import com.qsr.customspd.actors.Char;
 import com.qsr.customspd.actors.buffs.Buff;
 import com.qsr.customspd.actors.hero.Hero;
@@ -42,7 +43,7 @@ public class Portal extends NPC {
 	public int region = 0;
 	/** portal aberto no andar do chefe: leva ao povoado desta região (0 = não é portal de chefe) */
 	public int gate = 0;
-	/** portal de volta, aberto por um mini chefe ou pelo chefe da última região: região da vila (-1 = não é portal de volta) */
+	/** portal de volta, aberto por um mini chefe: região da vila (-1 = não é portal de volta) */
 	public int home = -1;
 
 	@Override
@@ -63,6 +64,7 @@ public class Portal extends NPC {
 
 	@Override public String name() { return home >= 0 ? Tr.t("Portal to ") + Tr.t(Towns.NAMES[home]) : gate > 0 ? Tr.t("Portal to ") + Tr.t(Towns.NAMES[gate]) : Tr.t("Arcane Portal"); }
 	@Override public String description() {
+		if (closed()) return Tr.t(CLOSED);
 		if (gate > 0) return Tr.t("It opened when the boss fell. Leads to the town of ") + Tr.t(Towns.NAMES[gate]) + Tr.t(", where the next region begins.");
 		if (home >= 0) return Tr.t("It opened when the boss fell and stays open. It takes you back to town; to come back down, use the portal in town.");
 		return Tr.t("A stone arch with a whirl of magic. Opens the world map: choose the region and the part of it you want to go to. Each region only opens after you defeat the previous one's boss.");
@@ -109,9 +111,25 @@ public class Portal extends NPC {
 		level.mobs.add(p);
 	}
 
+	private static final String CLOSED = Tr.n("The stone arch is dark and cold. Since the Amulet of Yendor was taken, no portal works: from here on, only the stairs.");
+
+	/** com o Amuleto de verdade nas mãos, e também depois do final, a volta e a nova descida são a pé (James, 31/12) */
+	public static boolean closed() {
+		return Statistics.amuletObtained;
+	}
+
 	@Override
 	public boolean interact(Char c) {
 		if (c != Dungeon.hero) return true;
+		if (closed()) {
+			Game.runOnRenderThread(new Callback() {
+				@Override
+				public void call() {
+					GameScene.show(new WndMessage(Tr.t(CLOSED)));
+				}
+			});
+			return true;
+		}
 		final Hero hero = Dungeon.hero;
 		used = this;
 		Game.runOnRenderThread(new Callback() {
@@ -323,6 +341,10 @@ public class Portal extends NPC {
 		public void link(Char ch) {
 			super.link(ch);
 			renderShadow = false; //a sombra já vem no desenho
+			if (closed()) {
+				brightness(0.35f);
+				idle.delay = Float.MAX_VALUE; //redemoinho parado
+			}
 			if (parent != null) parent.sendToBack(this); //o arco é largo: não cobre quem está ao lado
 		}
 

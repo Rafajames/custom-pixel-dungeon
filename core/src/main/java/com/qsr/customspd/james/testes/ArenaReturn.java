@@ -1,10 +1,13 @@
 package com.qsr.customspd.james.testes;
 
 import com.qsr.customspd.Dungeon;
+import com.qsr.customspd.Statistics;
 import com.qsr.customspd.actors.hero.Hero;
 import com.qsr.customspd.actors.hero.HeroSubClass;
 import com.qsr.customspd.actors.mobs.Mob;
 import com.qsr.customspd.james.Floors;
+import com.qsr.customspd.james.Portal;
+import com.qsr.customspd.james.WndRuneTown;
 import com.qsr.customspd.james.boss.BossMob;
 import com.qsr.customspd.james.boss.Bosses;
 import com.qsr.customspd.levels.BossFloor;
@@ -13,7 +16,9 @@ import com.qsr.customspd.levels.features.LevelTransition;
 import com.qsr.customspd.plants.Fadeleaf;
 import com.qsr.customspd.scenes.GameScene;
 import com.qsr.customspd.scenes.InterlevelScene;
+import com.qsr.customspd.windows.WndMessage;
 import com.watabou.noosa.Game;
+import com.watabou.noosa.Gizmo;
 
 /**
  * Sai de uma luta de mini chefe sem vencer e volta, pelas trocas de andar de verdade: durante a luta a arena
@@ -44,7 +49,7 @@ class ArenaReturn {
 			go(arena);
 			return false;
 		}
-		String want = step == 0 || step == 2 || step == 4 || step == 5 || step == 7 ? arena : step == 1 || step == 6 ? Dungeon.layout.getStart() : below;
+		String want = step == 0 || step == 2 || step == 4 || step == 5 || step >= 7 ? arena : step == 1 || step == 6 ? Dungeon.layout.getStart() : below;
 		Hero hero = Dungeon.hero;
 		if (hero != null) hero.HP = hero.HT = 100000;
 		if (!(Game.scene() instanceof GameScene) || hero == null || Dungeon.level == null || !hero.ready || !want.equals(Dungeon.levelName)) {
@@ -90,9 +95,22 @@ class ArenaReturn {
 			case 6:
 				go(arena);
 				break;
+			case 7:
+				if (!BossPortalShow.check("na volta ao andar")) return true;
+				boolean rune = !WndRuneTown.towns().isEmpty();
+				//depois do Amuleto nenhum portal funciona, nem a ida da runa a uma vila
+				Statistics.amuletObtained = true;
+				AutoTest.log((rune && WndRuneTown.towns().isEmpty() ? "OK" : "FALHA") + " runa não leva à vila depois do Amuleto");
+				for (Mob m : Dungeon.level.mobs) if (m instanceof Portal) m.interact(hero);
+				break;
 			default:
-				BossPortalShow.check("na volta ao andar");
-				return true;
+				boolean told = false, menu = false;
+				for (Gizmo g : Game.scene().snapshot()) {
+					if (g instanceof WndMessage) told = true;
+					if (g instanceof Portal.WndHome) menu = true;
+				}
+				Statistics.amuletObtained = false;
+				return end((told && !menu ? "OK" : "FALHA") + " portal apagado depois do Amuleto");
 		}
 		step++;
 		return false;

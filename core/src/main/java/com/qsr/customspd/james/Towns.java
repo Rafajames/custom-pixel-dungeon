@@ -545,14 +545,9 @@ public class Towns {
 		if (Dungeon.hero == null || Dungeon.level == null || !mob.properties().contains(Char.Property.BOSS)) return;
 		if (!Regions.fits()) return;
 		int r = bossRegion(Dungeon.levelName);
-		boolean last = Dungeon.levelName != null && Dungeon.levelName.equals(Regions.floor(Regions.BOSS[Regions.COUNT - 1]));
-		if (r < 0 && !last) return;
+		if (r < 0) return;
 		for (Mob m : Dungeon.level.mobs) {
 			if (m != mob && m.isAlive() && m.properties().contains(Char.Property.BOSS)) return;
-		}
-		if (last) {
-			openHome(Dungeon.level);
-			return;
 		}
 		Ending.State s = Ending.state(Dungeon.hero);
 		if ((s.bossDown & (1 << r)) != 0) return;
@@ -584,8 +579,9 @@ public class Towns {
 		return p;
 	}
 
-	/** o mini chefe (BossFloor.win) ou o chefe da última região caiu: abre o portal de volta para a vila */
+	/** o mini chefe caiu (BossFloor.win): abre o portal de volta para a vila */
 	public static void openHome(Level level) {
+		if (Portal.closed()) return;
 		Portal p = homeGate(level, Dungeon.hero.pos);
 		if (p == null) return;
 		GameScene.add(p);

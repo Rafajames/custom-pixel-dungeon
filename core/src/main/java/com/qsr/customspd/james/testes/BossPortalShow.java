@@ -6,7 +6,6 @@ import com.badlogic.gdx.graphics.PixmapIO;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.hero.Hero;
 import com.qsr.customspd.actors.mobs.Mob;
-import com.qsr.customspd.actors.mobs.YogDzewa;
 import com.qsr.customspd.james.Floors;
 import com.qsr.customspd.james.Portal;
 import com.qsr.customspd.james.Regions;
@@ -30,7 +29,7 @@ import java.util.ArrayList;
 
 /**
  * Portal de volta para a vila depois do mini chefe (JAMES_VITRINE=portalchefe): grava a luta acabando, o portal, a vila e
- * a volta ao mesmo andar; depois vence o chefe de cada arena e o da última região e confere o portal em todas.
+ * a volta ao mesmo andar; depois vence o chefe de cada arena e confere o portal em todas.
  */
 public class BossPortalShow {
 
@@ -51,7 +50,6 @@ public class BossPortalShow {
 		if (floors == null) {
 			floors = new ArrayList<>();
 			for (String f : Floors.path()) if (Bosses.arenaFloor(f)) floors.add(f);
-			floors.add(Regions.floor(Regions.BOSS[Regions.COUNT - 1]));
 			go(floors.get(0));
 			return;
 		}
@@ -142,11 +140,10 @@ public class BossPortalShow {
 			closeAll();
 			Level l = Dungeon.level;
 			if (l instanceof BossFloor) ((BossFloor) l).enterArena(false);
-			else l.seal();
 		}
 		//o Lich se levanta de novo enquanto a urna dele está inteira
 		if (frame == 15 && Dungeon.level instanceof BossFloor) for (Mob u : ((BossFloor) Dungeon.level).props(Props.Urn.class)) u.die(null);
-		if (frame == 20) for (Mob m : Dungeon.level.mobs.toArray(new Mob[0])) if (m instanceof BossMob || m instanceof YogDzewa) m.die(null);
+		if (frame == 20) for (Mob m : Dungeon.level.mobs.toArray(new Mob[0])) if (m instanceof BossMob) m.die(null);
 		if (frame < 40) return;
 		if (check("arena " + Floors.number(Dungeon.levelName))) good++;
 		closeAll();
@@ -154,7 +151,7 @@ public class BossPortalShow {
 			go(floors.get(at));
 			return;
 		}
-		AutoTest.log((good == floors.size() - 1 && good == 21 ? "OK " : "FALHA ") + "portal de volta em " + good + " de " + (floors.size() - 1));
+		AutoTest.log((good == floors.size() - 1 && good == 20 ? "OK " : "FALHA ") + "portal de volta em " + good + " de " + (floors.size() - 1));
 		Game.fixedStep = 0;
 		AutoTest.finish();
 	}
