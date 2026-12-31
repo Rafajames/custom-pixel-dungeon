@@ -66,3 +66,4 @@ Pedido do James (29/12): página com botões para ver todos os heróis no mesmo 
   altura, 2 por ponto do jogo. Prompt e anexos em `/mnt/project-files/personagens-folhas/meio-termo/`; esperando a folha dos 12 parados.
 - **James (29/12, 17:44):** aprovou o meio-termo, mas recusou o rosto com cabeça maior ("não tá condizente"). A cabeça fica no tamanho da folha
   dele reduzida. Folha com as 24 poses e prompt para o Gemini detalhar o rosto: .
+- **PAUSADO (31/12):** o James deixou o redesenho para depois. Os golpes da 1.14 ficam como estão. Folhas e prompts nas pastas acima e em `/mnt/project-files/lutador/armaduras/`.
