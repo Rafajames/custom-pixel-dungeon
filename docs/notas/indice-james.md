@@ -202,6 +202,7 @@ Notas: [historia.md](historia.md), [povoados.md](povoados.md).
 | `RescueTasks` | A tarefa antes de cada resgate |
 | `Priestess` | A Sacerdotisa Brígida |
 | `QuestLine` | Missões de cada vila, todas abertas juntas: quais são, quem dá e quem ainda tem pedido |
+| `WndQuestBoard` | Quadro de avisos da vila inicial: ver, aceitar e acompanhar as missões |
 | `Prize` | Arma rara, épica ou lendária que as missões pagam, conforme a classe |
 | `Towns` | Povoados 2 a 5: moradores, missões e portal |
 | `Villager` | Moradores da aldeia |
@@ -250,6 +251,7 @@ Não mudam a partida. Nota: [publicacao-ci.md](publicacao-ci.md). As prévias ro
 | `testes/AlchemyShow` | Prévia do especial, da coroa e dos dois frascos do Alquimista. Vitrine `alquimia` |
 | `testes/WildShow` | Prévia do frasco surpresa, do botão e da lista de poções. Vitrine `frasco` |
 | `testes/AlchemistShow` | Prévia da alquimista na vila (`JAMES_VITRINE=alquimista`) |
+| `testes/BoardShow` | Prévia do quadro de avisos da vila (`JAMES_VITRINE=quadro`) |
 | `testes/QuestShow` | Prévia das missões sem ordem na vila (`JAMES_VITRINE=missoes`) |
 | `testes/ItemCheck` | Confere todos os itens |
 | `testes/PowerCheck` | Mede dano e efeito dos poderes e dos especiais de cajado |

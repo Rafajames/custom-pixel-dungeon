@@ -1005,7 +1005,8 @@ public class Hero extends Char {
 				Game.runOnRenderThread(new Callback() {
 					@Override
 					public void call() {
-						GameScene.show(new WndInfoCell(signCell));
+						GameScene.show(com.qsr.customspd.james.WndQuestBoard.at(signCell)
+								? new com.qsr.customspd.james.WndQuestBoard(Hero.this) : new WndInfoCell(signCell));
 					}
 				});
 			}
