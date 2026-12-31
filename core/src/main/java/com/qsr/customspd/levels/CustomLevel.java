@@ -448,6 +448,17 @@ public class CustomLevel extends Level {
 
 	public static class CustomLevelTiles extends CustomTilemap {
 
+		//móveis das casas da vila: sólidos como a placa, que não tem neve por cima, mas não são placas
+		private static boolean furniture(int x, int y) {
+			return "Town".equals(Dungeon.levelName) && Dungeon.level.map[x + y * Dungeon.level.width()] == Terrain.SIGN;
+		}
+
+		@Override
+		public String name(int x, int y) { return furniture(x, y) ? com.qsr.customspd.messages.Tr.t("Furniture") : super.name(x, y); }
+
+		@Override
+		public String desc(int x, int y) { return furniture(x, y) ? com.qsr.customspd.messages.Tr.t("It belongs to whoever lives here. Better not touch anything.") : super.desc(x, y); }
+
 		public CustomLevelTiles() {}
 
 		public CustomLevelTiles(String name, int width, int height) {

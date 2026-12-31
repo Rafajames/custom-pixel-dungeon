@@ -293,11 +293,12 @@ public abstract class Villager extends NPC {
 	public static void ensure(Level level, int heroPos) {
 		if (!"Town".equals(Dungeon.levelName)) return;
 		for (Mob mob : level.mobs) if (mob instanceof Villager) return;
-		put(level, new Runist(), 23, 19, heroPos);
+		//cada um na sua casa: a da bola de cristal e a comprida de pedra (móveis em tools/make_casas_vila.py)
+		put(level, new Runist(), 6, 22, heroPos);
 		put(level, new Smith(), 13, 9, heroPos);
 		put(level, new Baker(), 17, 24, heroPos);
 		put(level, Appraiser.resident(), 17, 18, heroPos);
-		put(level, Towns.alchemist(), 27, 20, heroPos);
+		put(level, Towns.alchemist(), 9, 10, heroPos);
 		put(level, new Elder(), 14, 17, heroPos);
 		put(level, new Man(), 22, 14, heroPos);
 		put(level, new Woman(), 12, 18, heroPos);

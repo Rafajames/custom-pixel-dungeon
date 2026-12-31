@@ -508,6 +508,18 @@ public class AutoTest {
 
 	private static int stairs = 0;
 
+	/** o morador está na casa (x, y) da aldeia e o herói consegue chegar ao lado dele */
+	private static boolean atHome(Class<? extends Mob> who, int x, int y) {
+		int cell = x + y * Dungeon.level.width();
+		Mob found = Dungeon.level.findMob(cell);
+		if (!who.isInstance(found)) return false;
+		com.watabou.utils.PathFinder.buildDistanceMap(Dungeon.hero.pos, Dungeon.level.passable);
+		for (int step : com.watabou.utils.PathFinder.NEIGHBOURS8) {
+			if (com.watabou.utils.PathFinder.distance[cell + step] != Integer.MAX_VALUE) return true;
+		}
+		return false;
+	}
+
 	/** depois de voltar no tempo: desce pela escada da aldeia e sobe de volta pela escada do andar 2 */
 	private static void stairs() {
 		if (stairs == 4) {
@@ -949,6 +961,7 @@ public class AutoTest {
 			}
 			log((people == 15 && temple && appraiser ? "OK" : "FALHA") + " aldeia moradores=" + people + " templo=" + temple + " avaliador=" + appraiser);
 			log((portal ? "OK" : "FALHA") + " portal da aldeia");
+			log((atHome(Villager.Runist.class, 6, 22) && atHome(Towns.TownFolk.class, 9, 10) ? "OK" : "FALHA") + " runista e alquimista nas suas casas, com caminho até eles");
 		}
 		if (Towns.index(name) > 0) {
 			int folk = 0, expected = 0;
