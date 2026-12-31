@@ -3,6 +3,7 @@ package com.qsr.customspd.james;
 import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Assets;
 import com.qsr.customspd.Dungeon;
+import com.qsr.customspd.Statistics;
 import com.qsr.customspd.actors.Char;
 import com.qsr.customspd.actors.buffs.Buff;
 import com.qsr.customspd.actors.hero.Hero;
@@ -10,6 +11,8 @@ import com.qsr.customspd.actors.mobs.Mob;
 import com.qsr.customspd.actors.mobs.npcs.NPC;
 import com.qsr.customspd.assets.Asset;
 import com.qsr.customspd.assets.GeneralAsset;
+import com.qsr.customspd.james.boss.Bosses;
+import com.qsr.customspd.levels.BossFloor;
 import com.qsr.customspd.levels.Level;
 import com.qsr.customspd.scenes.GameScene;
 import com.qsr.customspd.sprites.CharSprite;
@@ -26,6 +29,8 @@ import com.watabou.utils.Callback;
 import com.watabou.utils.PointF;
 import com.watabou.utils.Random;
 
+import java.util.ArrayList;
+
 /** Portal arcano da aldeia: abre o menu dos andares (mapa); em mods com outro mapa, leva ao andar mais fundo alcançado. */
 public class Portal extends NPC {
 
@@ -38,12 +43,15 @@ public class Portal extends NPC {
 	public int region = 0;
 	/** portal aberto no andar do chefe: leva ao povoado desta região (0 = não é portal de chefe) */
 	public int gate = 0;
+	/** portal de volta, aberto por um mini chefe: região da vila (-1 = não é portal de volta) */
+	public int home = -1;
 
 	@Override
 	public void storeInBundle(Bundle b) {
 		super.storeInBundle(b);
 		b.put("region", region);
 		b.put("gate", gate);
+		b.put("home", home + 1);
 	}
 
 	@Override
@@ -51,11 +59,14 @@ public class Portal extends NPC {
 		super.restoreFromBundle(b);
 		region = b.getInt("region");
 		gate = b.getInt("gate");
+		home = b.getInt("home") - 1;
 	}
 
-	@Override public String name() { return gate > 0 ? Tr.t("Portal to ") + Tr.t(Towns.NAMES[gate]) : Tr.t("Arcane Portal"); }
+	@Override public String name() { return home >= 0 ? Tr.t("Portal to ") + Tr.t(Towns.NAMES[home]) : gate > 0 ? Tr.t("Portal to ") + Tr.t(Towns.NAMES[gate]) : Tr.t("Arcane Portal"); }
 	@Override public String description() {
+		if (closed()) return Tr.t(CLOSED);
 		if (gate > 0) return Tr.t("It opened when the boss fell. Leads to the town of ") + Tr.t(Towns.NAMES[gate]) + Tr.t(", where the next region begins.");
+		if (home >= 0) return Tr.t("It opened when the boss fell and stays open. It takes you back to town; to come back down, use the portal in town.");
 		return Tr.t("A stone arch with a whirl of magic. Opens the world map: choose the region and the part of it you want to go to. Each region only opens after you defeat the previous one's boss.");
 	}
 	@Override public int defenseSkill(Char enemy) { return INFINITE_EVASION; }
@@ -85,6 +96,12 @@ public class Portal extends NPC {
 			if (p != null) level.mobs.add(p);
 			return;
 		}
+		//arena de mini chefe já vencida: o portal de volta para a vila continua lá
+		if (level instanceof BossFloor && ((BossFloor) level).state == BossFloor.WON && Bosses.arenaFloor(Dungeon.levelName)) {
+			Portal p = Towns.homeGate(level, heroPos);
+			if (p != null) level.mobs.add(p);
+			return;
+		}
 		if (!"Town".equals(Dungeon.levelName)) return;
 		for (Mob mob : level.mobs) if (mob instanceof Portal) return;
 		int cell = Place.near(level, level.getTransition(null).cell(), 2, 9, c -> Place.roomy(level, c, heroPos));
@@ -94,14 +111,34 @@ public class Portal extends NPC {
 		level.mobs.add(p);
 	}
 
+	private static final String CLOSED = Tr.n("The stone arch is dark and cold. Since the Amulet of Yendor was taken, no portal works: from here on, only the stairs.");
+
+	/** com o Amuleto de verdade nas mãos, e também depois do final, a volta e a nova descida são a pé (James, 31/12) */
+	public static boolean closed() {
+		return Statistics.amuletObtained;
+	}
+
 	@Override
 	public boolean interact(Char c) {
 		if (c != Dungeon.hero) return true;
+		if (closed()) {
+			Game.runOnRenderThread(new Callback() {
+				@Override
+				public void call() {
+					GameScene.show(new WndMessage(Tr.t(CLOSED)));
+				}
+			});
+			return true;
+		}
 		final Hero hero = Dungeon.hero;
 		used = this;
 		Game.runOnRenderThread(new Callback() {
 			@Override
 			public void call() {
+				if (home >= 0) {
+					GameScene.show(new WndHome(home));
+					return;
+				}
 				//menu dos andares: mapa-múndi e mapa da região (o mapa do jogo; mods com outro mapa usam o portal antigo)
 				if (gate > 0) {
 					GameScene.show(new WndOptions(name(), Tr.t("The boss has fallen. This portal leads to ") + Tr.t(Towns.NAMES[gate])
@@ -138,6 +175,33 @@ public class Portal extends NPC {
 			}
 		});
 		return true;
+	}
+
+	/** escolha do portal de volta: a vila da região, a vila inicial (onde fica a Sacerdotisa) ou o mapa */
+	public static class WndHome extends WndOptions {
+		private final int home;
+
+		public WndHome(int home) {
+			super(Tr.t("Portal to ") + Tr.t(Towns.NAMES[home]),
+					Tr.t("The boss has fallen and a way back to town has opened. To come back down, use the portal in town."), options(home));
+			this.home = home;
+		}
+
+		private static String[] options(int home) {
+			ArrayList<String> o = new ArrayList<>();
+			o.add(Tr.t("Go to ") + Tr.t(Towns.NAMES[home]));
+			if (home > 0) o.add(Tr.t("Go to ") + Tr.t(Towns.NAMES[0]));
+			if (Regions.fits()) o.add(Tr.t("Open the map"));
+			o.add(Tr.t("Not now"));
+			return o.toArray(new String[0]);
+		}
+
+		@Override
+		protected void onSelect(int index) {
+			if (index == 0) travel(Towns.KEYS[home]);
+			else if (home > 0 && index == 1) travel(Towns.KEYS[0]);
+			else if (Regions.fits() && index == (home > 0 ? 2 : 1)) GameScene.show(new WndWorld(home));
+		}
 	}
 
 	/** portal que o herói tocou por último: é nele que a viagem escolhida no mapa entra */
@@ -277,6 +341,10 @@ public class Portal extends NPC {
 		public void link(Char ch) {
 			super.link(ch);
 			renderShadow = false; //a sombra já vem no desenho
+			if (closed()) {
+				brightness(0.35f);
+				idle.delay = Float.MAX_VALUE; //redemoinho parado
+			}
 			if (parent != null) parent.sendToBack(this); //o arco é largo: não cobre quem está ao lado
 		}
 
