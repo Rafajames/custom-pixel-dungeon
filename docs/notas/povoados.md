@@ -12,7 +12,7 @@
   e o herói sugado para dentro, como no vídeo que ele mandou. Desenho em `tools/make_portal.py`, prévia `vitrine=portais`.
   O portal demoníaco da arena do Lorde Demônio (`boss/Props`) é outra coisa e ficou como estava.
 
-## Casas na vila inicial (aprovadas pelo James em 31/12, em branch `g52h1l`, entram na próxima versão)
+## Casas na vila inicial (aprovadas pelo James em 31/12, versão 1.15)
 - James: a alquimista e o Mestre Teobaldo com casa própria, aproveitando as vagas.
 - Alquimista: casa comprida de piso de pedra, ao lado da forja. Teobaldo: casa da bola de cristal, ao lado do templo.
 - Móveis copiados da própria vila (`tools/make_casas_vila.py`). Móvel dentro de casa usa o terreno `SIGN` (sólido e sem neve em cima).
@@ -75,7 +75,7 @@ Missões de matar (James, 26/12: "mais específica, tipo um inimigo específico"
 - **Missões sem ordem** (James, 31/12: "têm que poder ser iniciadas, sem precisar ter finalizado outra antes"): todas as missões
   de todas as vilas ficam abertas desde o começo e podem andar juntas (`QuestLine`). Troca a fila de 26/12, uma por vez. Os três pedidos da
   alquimista também abrem juntos, e o Mago vê o Grande Cajado ao lado da outra missão do Ferreiro. Quem paga diz quem mais tem um
-  pedido. Em branch, sem prévia a pedido dele; teste em `vitrine=missoes`. Falta o ok para publicar.
+  pedido. Versão 1.15, sem prévia a pedido dele; teste em `vitrine=missoes`.
 - **Runa de Teleporte** (publicada em 27/12): 300 turnos por carga (eram 60). Só com as 10 cargas ela abre o menu das vilas (`WndRuneTown`):
   ida sem volta, gasta as 10, não abre durante a luta com um chefe. Gastar todas foi escolha do Claude.
   James, 27/12: ir à vila é só uma opção. No menu, o uso comum vem primeiro e há um "Agora não"; fechar não gasta nada. Continua vindo do Mestre Teobaldo.
