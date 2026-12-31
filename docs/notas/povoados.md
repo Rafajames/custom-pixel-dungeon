@@ -66,9 +66,10 @@ As armas de recompensa (`Prize`) combinam com a classe (para o Mago, uma varinha
 Missões de matar (James, 26/12: "mais específica, tipo um inimigo específico"): só conta o inimigo pedido, com as variantes dele, desde que a missão foi aceita. Cada morte aparece no registro do jogo. Se um mod tirar esse inimigo da região, vale qualquer um, para a missão nunca ficar impossível.
 
 ## Em andamento (26/12, James)
-- **Missões em cadeia:** uma por vez em cada vila, cada uma indica a próxima pessoa, todas opcionais, e mais delas na vila inicial.
-  Programado em 26/12, em branch (`QuestLine`, desenho em `/mnt/project-files/reviver/cadeia_de_missoes.md`). As 3 da alquimista entram
-  quando `QuestLine.ALCHEMIST` virar true, na junção com a branch dela.
+- **Missões sem ordem** (James, 31/12: "têm que poder ser iniciadas, sem precisar ter finalizado outra antes"): todas as missões
+  de todas as vilas ficam abertas desde o começo e podem andar juntas (`QuestLine`). Troca a fila de 26/12, uma por vez. Os três pedidos da
+  alquimista também abrem juntos, e o Mago vê o Grande Cajado ao lado da outra missão do Ferreiro. Quem paga diz quem mais tem um
+  pedido. Em branch, sem prévia a pedido dele; teste em `vitrine=missoes`. Falta o ok para publicar.
 - **Runa de Teleporte** (publicada em 27/12): 300 turnos por carga (eram 60). Só com as 10 cargas ela abre o menu das vilas (`WndRuneTown`):
   ida sem volta, gasta as 10, não abre durante a luta com um chefe. Gastar todas foi escolha do Claude.
   James, 27/12: ir à vila é só uma opção. No menu, o uso comum vem primeiro e há um "Agora não"; fechar não gasta nada. Continua vindo do Mestre Teobaldo.

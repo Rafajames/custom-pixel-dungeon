@@ -85,6 +85,7 @@ public abstract class Villager extends NPC {
 			final ArrayList<String> options = new ArrayList<>();
 			if (!HammerQuest.done(hero)) options.add(Tr.t("Stolen hammer"));
 			options.add(Tr.t("Quest"));
+			if (staffQuestOffered(hero)) options.add(Tr.t("Great Arcane Staff"));
 			if (Mines.open(hero, Mines.Kind.CRYSTAL)) options.add(Tr.t("Crystal Mine"));
 			options.add(Tr.t("Forge"));
 			options.add(Tr.t("Nothing"));
@@ -94,7 +95,8 @@ public abstract class Villager extends NPC {
 						if (index < 0) return;
 						String o = options.get(index);
 						if (o.equals(Tr.t("Stolen hammer"))) HammerQuest.talk(hero);
-						else if (o.equals(Tr.t("Quest"))) questTalk(hero);
+						else if (o.equals(Tr.t("Quest"))) questTalk(hero, quest());
+						else if (o.equals(Tr.t("Great Arcane Staff"))) questTalk(hero, 4);
 						else if (o.equals(Tr.t("Crystal Mine"))) Mines.talk(hero, Mines.Kind.CRYSTAL);
 						else if (o.equals(Tr.t("Forge"))) Forja.open(hero);
 					}
@@ -102,19 +104,13 @@ public abstract class Villager extends NPC {
 				return;
 			}
 		}
-		questTalk(hero);
+		questTalk(hero, quest());
 	}
 
-	private void questTalk(final Hero hero) {
-		final int q = quest();
+	private void questTalk(final Hero hero, final int q) {
 		final Ending.State state = Ending.state(hero);
 		if (q == 0 || (state.questsDone & (1 << q)) != 0) {
 			say(Random.element(lines()));
-			return;
-		}
-		//o Grande Cajado (4) é só do Mago e fica fora da fila
-		if ((state.questsTaken & (1 << q)) == 0 && q != 4 && !QuestLine.open(hero, QuestLine.VILLAGE, q)) {
-			say(Random.element(lines()) + "\n\n" + QuestLine.wait(hero, QuestLine.VILLAGE, q));
 			return;
 		}
 		if (q == 6) {
@@ -204,6 +200,12 @@ public abstract class Villager extends NPC {
 			}
 		}
 		return null;
+	}
+
+	/** Grande Cajado: só do Mago nível 15+, ao lado das outras missões do Ferreiro */
+	private static boolean staffQuestOffered(Hero hero) {
+		return staffQuestActive(hero) || ((Ending.state(hero).questsDone & (1 << 4)) == 0
+				&& hero.heroClass == com.qsr.customspd.actors.hero.HeroClass.MAGE && hero.lvl >= 15);
 	}
 
 	/** a missão do Grande Cajado está aceita e não concluída */
@@ -324,16 +326,7 @@ public abstract class Villager extends NPC {
 		@Override String label() { return Tr.t("Blacksmith"); }
 		@Override int range() { return 0; }
 		@Override public String[] lines() { return new String[]{Tr.t("Steel doesn't bend itself."), Tr.t("Fragments turn into fine things on my anvil.")}; }
-		@Override public int quest() {
-			//Grande Cajado: só Mago nível 15+, e sem a missão dos fragmentos em andamento
-			Hero h = Dungeon.hero;
-			Ending.State s = Ending.state(h);
-			boolean fragActive = (s.questsTaken & 2) != 0 && (s.questsDone & 2) == 0;
-			boolean staffDone = (s.questsDone & (1 << 4)) != 0;
-			if (staffQuestActive(h)) return 4;
-			if (!fragActive && !staffDone && h.heroClass == com.qsr.customspd.actors.hero.HeroClass.MAGE && h.lvl >= 15) return 4;
-			return 1;
-		}
+		@Override public int quest() { return QuestLine.FRAGMENTS; }
 	}
 
 	public static class Runist extends Villager {

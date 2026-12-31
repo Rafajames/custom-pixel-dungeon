@@ -132,7 +132,7 @@ Notas: [itens-ferreiro.md](itens-ferreiro.md), [equilibrio.md](equilibrio.md).
 | `WndRuneTown` | Runa cheia (10 cargas): menu das vilas abertas, só de ida |
 | `TransmutationRecipe` | Receita do Pergaminho da Transmutação |
 | `Comidas` | Comidas do Shattered e frutas |
-| `Alquimista` | A alquimista da vila inicial: 3 missões na fila (frutas, poções, ouro) e o teste automático dela |
+| `Alquimista` | A alquimista da vila inicial: 3 missões, abertas juntas (frutas, poções, ouro) e o teste automático dela |
 | `Bebidas` | Bebidas da alquimista (milkshake, vitamina, café, chá) e o efeito curto de cada uma |
 | `Festas` | Datas das festas |
 | `Appraiser` | Avaliador: 1ª avaliação (tipo e nível), 2ª avaliação (grau), compra e vende |
@@ -201,7 +201,7 @@ Notas: [historia.md](historia.md), [povoados.md](povoados.md).
 | `Candles` | Missão das velas do templo: três velas valem um Ankh |
 | `RescueTasks` | A tarefa antes de cada resgate |
 | `Priestess` | A Sacerdotisa Brígida |
-| `QuestLine` | Fila das missões de cada vila: ordem, quem está na vez e a próxima pessoa |
+| `QuestLine` | Missões de cada vila, todas abertas juntas: quais são, quem dá e quem ainda tem pedido |
 | `Prize` | Arma rara, épica ou lendária que as missões pagam, conforme a classe |
 | `Towns` | Povoados 2 a 5: moradores, missões e portal |
 | `Villager` | Moradores da aldeia |
@@ -250,6 +250,7 @@ Não mudam a partida. Nota: [publicacao-ci.md](publicacao-ci.md). As prévias ro
 | `testes/AlchemyShow` | Prévia do especial, da coroa e dos dois frascos do Alquimista. Vitrine `alquimia` |
 | `testes/WildShow` | Prévia do frasco surpresa, do botão e da lista de poções. Vitrine `frasco` |
 | `testes/AlchemistShow` | Prévia da alquimista na vila (`JAMES_VITRINE=alquimista`) |
+| `testes/QuestShow` | Prévia das missões sem ordem na vila (`JAMES_VITRINE=missoes`) |
 | `testes/ItemCheck` | Confere todos os itens |
 | `testes/PowerCheck` | Mede dano e efeito dos poderes e dos especiais de cajado |
 | `testes/SaveCheck` | Sair no meio do turno não estraga a gravação |

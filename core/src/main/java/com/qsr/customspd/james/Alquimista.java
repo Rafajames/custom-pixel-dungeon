@@ -23,7 +23,7 @@ import com.watabou.utils.Random;
 import java.util.ArrayList;
 
 /**
- * A alquimista da vila inicial: três missões em sequência, na fila de {@link QuestLine} (bits 9, 10 e 11 de
+ * A alquimista da vila inicial: três missões, abertas ao mesmo tempo, na lista de {@link QuestLine} (bits 9, 10 e 11 de
  * {@link Ending.State}), e a loja de bebidas. Recompensas: bebidas e páginas do guia de alquimia (receitas).
  */
 public class Alquimista {
@@ -38,16 +38,15 @@ public class Alquimista {
 	/** preços base das bebidas na loja (vezes a região, como as outras lojas) */
 	static final int PRICE_TEA = 30, PRICE_VITAMIN = 45, PRICE_COFFEE = 60, PRICE_MILKSHAKE = 60;
 
-	/** a missão que ela oferece agora: a primeira das três ainda não cumprida, ou -1 */
-	static int offered(Hero hero) {
-		Ending.State s = Ending.state(hero);
-		for (int id = FRUITS; id <= GOLD; id++) if ((s.questsDone & (1 << id)) == 0) return id;
-		return -1;
+	/** as missões dela ainda não cumpridas */
+	static ArrayList<Integer> offered(Hero hero) {
+		ArrayList<Integer> list = new ArrayList<>();
+		for (int id = FRUITS; id <= GOLD; id++) if (!QuestLine.done(hero, QuestLine.VILLAGE, id)) list.add(id);
+		return list;
 	}
 
 	/** o que acontece quando alguém fala com ela: missão ou loja */
 	public static boolean talk(final Hero hero, final String label, final Towns.TownFolk self) {
-		if (!QuestLine.ALCHEMIST) return false;
 		GameScene.show(new WndOptions(label, Tr.t("What can I do for you?"), Tr.t("Quest"), Tr.t("Buy drinks")) {
 			@Override protected void onSelect(int index) {
 				if (index == 0) quest(hero, label);
@@ -57,18 +56,33 @@ public class Alquimista {
 		return true;
 	}
 
-	/** conversa da missão (a fila de QuestLine decide quem é liberado) */
-	static void quest(final Hero hero, String label) {
-		final int id = offered(hero);
-		final Ending.State s = Ending.state(hero);
-		if (id < 0) {
+	/** com mais de um pedido aberto, o jogador escolhe sobre qual falar */
+	public static void quest(final Hero hero, final String label) {
+		final ArrayList<Integer> open = offered(hero);
+		if (open.isEmpty()) {
 			GameScene.show(new WndMessage(label + ": " + Tr.t("Milkshakes are for travelers. Potions are for when you need them.")));
 			return;
 		}
-		if (!QuestLine.open(hero, QuestLine.VILLAGE, id)) {
-			GameScene.show(new WndMessage(label + ": " + QuestLine.wait(hero, QuestLine.VILLAGE, id)));
+		if (open.size() == 1) {
+			quest(hero, label, open.get(0));
 			return;
 		}
+		String[] names = new String[open.size()];
+		for (int i = 0; i < names.length; i++) names[i] = title(open.get(i));
+		GameScene.show(new WndOptions(label, Tr.t("I have more than one request. Which one?"), names) {
+			@Override protected void onSelect(int index) {
+				if (index >= 0 && index < open.size()) quest(hero, label, open.get(index));
+			}
+		});
+	}
+
+	static String title(int id) {
+		return id == FRUITS ? Tr.t("3 fruits") : id == POTIONS ? Tr.t("3 different potions") : Tr.t("800 gold");
+	}
+
+	/** conversa de uma das missões */
+	private static void quest(final Hero hero, String label, final int id) {
+		final Ending.State s = Ending.state(hero);
 		if ((s.questsTaken & (1 << id)) == 0) {
 			GameScene.show(new WndOptions(label, ask(id), Tr.t("Accept quest"), Tr.t("Not now")) {
 				@Override protected void onSelect(int index) {
@@ -219,7 +233,7 @@ public class Alquimista {
 		complete(hero, FRUITS);
 		if ((s.questsDone & (1 << FRUITS)) == 0) return "FAIL alchemist: quest not marked done";
 		if (Towns.count(hero, Comidas.Fruit.class) != 0) return "FAIL alchemist: fruits not taken";
-		if (offered(hero) != POTIONS) return "FAIL alchemist: next quest is not the potions one";
+		if (offered(hero).size() != 2) return "FAIL alchemist: the other two quests are not open";
 		new Bebidas.Milkshake().execute(hero, Food.AC_EAT);
 		if (hero.buff(Bebidas.Ativa.class) == null) return "FAIL alchemist: drink effect not active";
 		new Bebidas.Coffee().execute(hero, Food.AC_EAT);

@@ -8,15 +8,17 @@ import com.qsr.customspd.actors.mobs.Rat;
 import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.utils.GLog;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Fila de missões de cada vila (James, 26/12: "eu pego uma missão, aí eu cumpro ela, eu volto e desbloqueio a outra
- * [...] todas elas linkadas, mas não obrigatórias"). Uma missão por vez; quem paga indica a próxima pessoa.
+ * Missões de cada vila. Todas ficam abertas desde o começo e podem andar juntas, em qualquer ordem (James, 31/12: "as
+ * missões têm que poder ser iniciadas, sem precisar ter finalizado outra antes"; antes era uma fila, uma por vez).
+ * Quem paga ainda diz os nomes de quem não foi ouvido.
  *
  * Vila inicial: os números são os bits de Ending.State.questsTaken e questsDone. Povoados: os números são os das
- * missões de {@link Towns}. Ficam fora da fila, sempre abertas: amuleto falso, resgates, Grande Cajado, Pergaminho dos
- * Três Mestres e o Bosque da Druida.
+ * missões de {@link Towns}. Ficam fora da lista: amuleto falso, resgates, Grande Cajado, Pergaminho dos
+ * Três Mestres, as minas e o Bosque da Druida.
  */
 public class QuestLine {
 
@@ -26,11 +28,8 @@ public class QuestLine {
 	public static final int FRAGMENTS = 1, BAKER = 2, ELDER = 3, HAMMER = 5, RUNIST = 6, CANDLES = 7, FARMER = 8,
 			ALCHEMIST_1 = 9, ALCHEMIST_2 = 10, ALCHEMIST_3 = 11, FISHER = 12, HUNTER = 13;
 
-	/** a alquimista já mora na vila? Sem ela, a fila pula as três missões dela */
-	public static final boolean ALCHEMIST = true;
-
-	/** ordem das missões em cada vila */
-	private static final int[][] ORDER = {
+	/** as missões de cada vila, na ordem em que os nomes são citados */
+	private static final int[][] QUESTS = {
 			{HAMMER, RUNIST, FARMER, BAKER, ELDER, ALCHEMIST_1, ALCHEMIST_2, ALCHEMIST_3, FISHER, CANDLES, FRAGMENTS, HUNTER},
 			{1, 0},
 			{4, 3, 2},
@@ -42,24 +41,19 @@ public class QuestLine {
 	/** onde ficam as contagens da vila inicial em Towns.Log.kills (os povoados usam os primeiros números) */
 	private static final int KILLS = 16;
 
-	private static boolean exists(int town, int id) {
-		return town != VILLAGE || ALCHEMIST || id < ALCHEMIST_1 || id > ALCHEMIST_3;
-	}
-
 	public static boolean done(Hero hero, int town, int id) {
 		int bits = town == VILLAGE ? Ending.state(hero).questsDone : Towns.log(hero).done;
 		return (bits & (1 << id)) != 0;
 	}
 
-	/** a primeira missão da vila ainda não cumprida, ou -1 se acabaram */
-	public static int current(Hero hero, int town) {
-		for (int id : ORDER[town]) if (exists(town, id) && !done(hero, town, id)) return id;
-		return -1;
+	public static boolean taken(Hero hero, int town, int id) {
+		int bits = town == VILLAGE ? Ending.state(hero).questsTaken : Towns.log(hero).taken;
+		return (bits & (1 << id)) != 0;
 	}
 
-	/** a missão está liberada: tudo o que vem antes dela na fila já foi cumprido */
-	public static boolean open(Hero hero, int town, int id) {
-		return done(hero, town, id) || current(hero, town) == id;
+	/** as missões da vila */
+	public static int[] all(int town) {
+		return QUESTS[town].clone();
 	}
 
 	/** nome de quem dá a missão, já traduzido */
@@ -81,18 +75,24 @@ public class QuestLine {
 		}
 	}
 
-	/** o que diz quem ainda não chegou na vez */
-	public static String wait(Hero hero, int town, int id) {
-		int now = current(hero, town);
-		return now < 0 ? "" : Tr.t("I'll need your help too, but first someone else does. Talk to: %s.", giver(town, now));
-	}
-
-	/** para juntar ao agradecimento, depois de marcar a missão como cumprida: indica a próxima pessoa */
+	/** para juntar ao agradecimento, depois de marcar a missão como cumprida: quem mais tem um pedido ainda não aceito */
 	public static String next(Hero hero, int town, int id) {
-		int now = current(hero, town);
-		if (now < 0) return "\n\n" + Tr.t("You have helped everyone around here. We won't forget it.");
-		if (giver(town, now).equals(giver(town, id))) return "\n\n" + Tr.t("And I have one more request, when you can.");
-		return "\n\n" + Tr.t("There is someone else who needs help. Talk to: %s.", giver(town, now));
+		boolean allDone = true, again = false;
+		ArrayList<String> others = new ArrayList<>();
+		for (int q : QUESTS[town]) {
+			if (done(hero, town, q)) continue;
+			allDone = false;
+			if (taken(hero, town, q)) continue;
+			String who = giver(town, q);
+			if (who.equals(giver(town, id))) again = true;
+			else if (!others.contains(who)) others.add(who);
+		}
+		if (allDone) return "\n\n" + Tr.t("You have helped everyone around here. We won't forget it.");
+		if (again) return "\n\n" + Tr.t("And I have one more request, when you can.");
+		if (others.isEmpty()) return "";
+		StringBuilder names = new StringBuilder();
+		for (String who : others) names.append(names.length() == 0 ? "" : "; ").append(who);
+		return "\n\n" + Tr.t("Others here need help too, in any order: %s.", names);
 	}
 
 	// ---------------- missões de matar da vila inicial ----------------

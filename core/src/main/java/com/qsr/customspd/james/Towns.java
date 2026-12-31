@@ -140,7 +140,7 @@ public class Towns {
 					Tr.n("When I grow up I'm going to be a jailer. Or a gravedigger. Or a hero.")),
 			new Folk(1, '6', Tr.n("Black dog"), VillagerSprite.Dog.class, 5, Tr.n("Barks at the cemetery every night."), null,
 					Tr.n("Woof!"), Tr.n("*growls at the graves*")),
-			//a missão dele é a mina dos gnolls (Mines), fora da fila de missões da vila
+			//a missão dele é a mina dos gnolls (Mines), fora da lista de missões da vila
 			new Folk(1, '7', Tr.n("Goban, the Smith"), VillagerSprite.Smith.class, 0,
 					Tr.n("The smith of Carn Dubh. His family dug dark gold for generations, until the gnolls came."),
 					null,
@@ -340,7 +340,7 @@ public class Towns {
 		public void talk(final Hero hero) {
 			//o Taverneiro de Camulodun guarda a missão do Pergaminho dos Três Mestres
 			if (folk().town == 3 && folk().slot == '4' && Masters.talk(hero, label())) return;
-			//a alquimista da vila inicial tem a própria fila de missões (Alquimista.java)
+			//a alquimista da vila inicial tem as próprias missões (Alquimista.java)
 			if (folk().town == 0 && folk().slot == '8' && Alquimista.talk(hero, label(), this)) return;
 			//o ferreiro de Carn Dubh tem a mina dos gnolls
 			if (folk().town == 1 && folk().slot == '7' && Mines.open(hero, Mines.Kind.GNOLL)) {
@@ -371,12 +371,7 @@ public class Towns {
 				say(Random.element(lines()));
 				return;
 			}
-			final int town = folk().town;
 			if ((log.taken & (1 << q.id)) == 0) {
-				if (!QuestLine.open(hero, town, q.id)) {
-					say(Random.element(lines()) + "\n\n" + QuestLine.wait(hero, town, q.id));
-					return;
-				}
 				GameScene.show(new WndOptions(label(), Tr.t(q.ask), Tr.t("Accept quest"), Tr.t("Not now")) {
 					@Override protected void onSelect(int index) {
 						if (index != 0) return;
