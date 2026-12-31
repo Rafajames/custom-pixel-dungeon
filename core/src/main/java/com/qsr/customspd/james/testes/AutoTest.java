@@ -703,6 +703,10 @@ public class AutoTest {
 			MapShow.frame(DIR);
 			return;
 		}
+		if (BossPortalShow.busy()) {
+			BossPortalShow.frame(DIR);
+			return;
+		}
 		if (PortalShow.busy()) {
 			PortalShow.frame(DIR);
 			return;
@@ -841,6 +845,7 @@ public class AutoTest {
 				else if (CrystalRoomCheck.ON) CrystalRoomCheck.frame(DIR);
 				else if (MedalShow.ON) MedalShow.frame(DIR);
 				else if (ForjaShow.ON) ForjaShow.frame(DIR);
+				else if (BossPortalShow.ON) BossPortalShow.frame(DIR);
 				else if (PortalShow.ON) PortalShow.frame(DIR);
 				else if (TownShow.ON) TownShow.frame(DIR);
 				else if (QuestShow.ON) QuestShow.frame(DIR);

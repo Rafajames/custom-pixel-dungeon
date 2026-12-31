@@ -18,6 +18,7 @@ import com.qsr.customspd.items.potions.PotionOfStrength;
 import com.qsr.customspd.items.scrolls.Scroll;
 import com.qsr.customspd.items.scrolls.ScrollOfRemoveCurse;
 import com.qsr.customspd.items.scrolls.ScrollOfUpgrade;
+import com.qsr.customspd.levels.BossFloor;
 import com.qsr.customspd.levels.Level;
 import com.qsr.customspd.levels.PovoadoLevel;
 import com.qsr.customspd.plants.Plant;
@@ -570,6 +571,37 @@ public class Towns {
 		Portal p = new Portal();
 		p.pos = cell;
 		p.gate = r + 1;
+		return p;
+	}
+
+	/** o mini chefe caiu (BossFloor.win): abre o portal de volta para a vila */
+	public static void openHome(Level level) {
+		if (Portal.closed()) return;
+		Portal p = homeGate(level, Dungeon.hero.pos);
+		if (p == null) return;
+		GameScene.add(p);
+		Fx.vortex(p.pos, 0x946BF2, 1.5f);
+		GLog.p(Tr.t("A portal back to town has opened: ") + Tr.t(NAMES[p.home]) + ".");
+	}
+
+	/** portal de volta para a vila da região deste andar, perto do herói e sem fechar passagem; null se já há um */
+	static Portal homeGate(final Level level, final int heroPos) {
+		for (Mob m : level.mobs) if (m instanceof Portal) return null;
+		int town = 0;
+		if (Regions.fits()) {
+			int n = Floors.number(Dungeon.levelName);
+			while (town + 1 < Regions.COUNT && n > Regions.BOSS[town]) town++;
+		}
+		if (!Dungeon.layout.getDungeon().containsKey(KEYS[town])) return null;
+		//nas arenas de lava a água do mapa queima
+		final boolean lava = level instanceof BossFloor && ((BossFloor) level).lava();
+		int cell = Place.near(level, heroPos, 2, 12, c -> Place.roomy(level, c, heroPos) && level.getTransition(c) == null && !(lava && level.water[c]));
+		if (cell < 0) cell = Place.near(level, heroPos, 1, 12, c -> level.passable[c] && !level.solid[c] && !(lava && level.water[c])
+				&& level.findMob(c) == null && level.heaps.get(c) == null && level.getTransition(c) == null);
+		if (cell < 0) return null;
+		Portal p = new Portal();
+		p.pos = cell;
+		p.home = town;
 		return p;
 	}
 }
