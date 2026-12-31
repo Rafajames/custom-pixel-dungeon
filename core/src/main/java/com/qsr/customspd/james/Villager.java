@@ -88,6 +88,7 @@ public abstract class Villager extends NPC {
 			if (staffQuestOffered(hero)) options.add(Tr.t("Great Arcane Staff"));
 			if (Mines.open(hero, Mines.Kind.CRYSTAL)) options.add(Tr.t("Crystal Mine"));
 			options.add(Tr.t("Forge"));
+			options.add(Tr.t("Merge items"));
 			options.add(Tr.t("Nothing"));
 			if (options.size() > 2) {
 				GameScene.show(new WndOptions(label(), Tr.t("What do you need?"), options.toArray(new String[0])) {
@@ -99,6 +100,7 @@ public abstract class Villager extends NPC {
 						else if (o.equals(Tr.t("Great Arcane Staff"))) questTalk(hero, 4);
 						else if (o.equals(Tr.t("Crystal Mine"))) Mines.talk(hero, Mines.Kind.CRYSTAL);
 						else if (o.equals(Tr.t("Forge"))) Forja.open(hero);
+						else if (o.equals(Tr.t("Merge items"))) Merge.open(hero);
 					}
 				});
 				return;

@@ -2491,6 +2491,7 @@ public class AutoTest {
 				sword.detachAll(hero.belongings.backpack);
 				Dungeon.visited = before;
 				log((fo ? "OK" : "FALHA") + " forja (grau unico)");
+				log((ForjaShow.mergeRules(hero) ? "OK" : "FALHA") + " juntar itens repetidos");
 			}
 			ok = Breach.walls(10) == 0
 					&& com.qsr.customspd.effects.Lightning.powerFor(2) == 0 && com.qsr.customspd.effects.Lightning.powerFor(7) == 2;

@@ -5,6 +5,8 @@
 - **Missões sem ordem obrigatória:** todas as missões das vilas ficam abertas juntas, e você começa a que quiser. Os três pedidos
   da alquimista também.
 - **Casa própria na vila inicial** para a alquimista (ao lado da forja) e para o Mestre Teobaldo, o Runista.
+- **O Ferreiro junta itens repetidos:** duas armas, anéis, varinhas ou cajados iguais viram um só, mais forte, por um preço em
+  ouro. Quanto mais forte o item entregue, mais níveis: +5 com +5 vira +8.
 
 ## Versão 1.14: a luta do Lutador
 
