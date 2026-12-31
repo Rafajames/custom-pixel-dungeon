@@ -148,8 +148,8 @@ public class WndForja extends Window {
 		add(table);
 		final java.util.ArrayList<Item> mates = Merge.mates(hero, item);
 		if (mates.isEmpty()) return table.bottom();
-		//arma repetida: atalho para juntar as duas
-		RedButton merge = new RedButton(Tr.t("Merge with an equal weapon"), 6) {
+		//item repetido: atalho para juntar os dois
+		RedButton merge = new RedButton(Tr.t("Merge with an equal item"), 6) {
 			@Override protected void onClick() {
 				hide();
 				GameScene.show(new WndMerge(hero, item, mates.get(0)));
