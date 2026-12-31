@@ -1,5 +1,11 @@
 # Changelog
 
+## Versão 1.15: vila, missões, forja e portais
+
+- **Missões sem ordem obrigatória:** todas as missões das vilas ficam abertas juntas, e você começa a que quiser. Os três pedidos
+  da alquimista também.
+- **Casa própria na vila inicial** para a alquimista (ao lado da forja) e para o Mestre Teobaldo, o Runista.
+
 ## Versão 1.14: a luta do Lutador
 
 - **O Lutador e as subclasses têm golpes próprios** com as mãos vazias, luvas, sai e manopla: briga (Lutador), boxe (Pugilista) e

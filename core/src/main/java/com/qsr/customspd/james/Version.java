@@ -6,5 +6,5 @@ package com.qsr.customspd.james;
  * e é só ele que decide se há atualização. Lido também por tools/publicar.py e tools/ciclo.sh.
  */
 public class Version {
-	public static final String NAME = "1.14";
+	public static final String NAME = "1.15";
 }
