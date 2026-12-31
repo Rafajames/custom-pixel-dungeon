@@ -12,6 +12,12 @@
   e o herói sugado para dentro, como no vídeo que ele mandou. Desenho em `tools/make_portal.py`, prévia `vitrine=portais`.
   O portal demoníaco da arena do Lorde Demônio (`boss/Props`) é outra coisa e ficou como estava.
 
+## Casas na vila inicial (31/12, em branch `g52h1l`, espera o ok do James)
+- James: a alquimista e o Mestre Teobaldo com casa própria, aproveitando as vagas.
+- Alquimista: casa comprida de piso de pedra, ao lado da forja. Teobaldo: casa da bola de cristal, ao lado do templo.
+- Móveis copiados da própria vila (`tools/make_casas_vila.py`). Móvel dentro de casa usa o terreno `SIGN` (sólido e sem neve em cima).
+- Continuam na rua: Padeira, Avaliador, Velho Anselmo e os outros. Não há mais casa vaga.
+
 ## Preferências do James
 - Nomes sem acento no mapa (a fonte mostra "?" no "ú").
 

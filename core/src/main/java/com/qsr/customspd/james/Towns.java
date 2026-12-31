@@ -104,7 +104,7 @@ public class Towns {
 	public static final Folk[] FOLK = {
 			// ---- Vila inicial: alquimista
 			new Folk(0, '8', Tr.n("Alchemist"), VillagerSprite.Alchemist.class, 0,
-					Tr.n("Brews potions in the back room of the village. Her shelves are full of colored bottles and cups."), null,
+					Tr.n("Brews potions in the long house with the stone floor. Her shelves are full of colored bottles and cups."), null,
 					Tr.n("Milkshakes are for travelers. Potions are for when you need them."),
 					Tr.n("Sit down, drink something, and tell me where you have been.")),
 
