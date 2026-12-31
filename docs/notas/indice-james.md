@@ -204,7 +204,7 @@ Notas: [historia.md](historia.md), [povoados.md](povoados.md).
 | `RescueTasks` | A tarefa antes de cada resgate |
 | `Priestess` | A Sacerdotisa Brígida |
 | `QuestLine` | Missões de cada vila, todas abertas juntas: quais são, quem dá e quem ainda tem pedido |
-| `WndQuestBoard` | Quadro de avisos da vila inicial: ver, aceitar e acompanhar as missões |
+| `WndQuestBoard` | Quadro de avisos das cinco vilas: ver, aceitar e acompanhar as missões |
 | `Prize` | Arma rara, épica ou lendária que as missões pagam, conforme a classe |
 | `Towns` | Povoados 2 a 5: moradores, missões e portal |
 | `Villager` | Moradores da aldeia |

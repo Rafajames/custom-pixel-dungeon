@@ -21,9 +21,10 @@
 ## Preferências do James
 - Nomes sem acento no mapa (a fonte mostra "?" no "ú").
 
-## Quadro de avisos (31/12, em branch `claude/project-thread-0hj4cu`, aprovado pelo James em 31/12, falta publicar)
-- Fica na praça da vila inicial, ao lado do portal (`WndQuestBoard`, arte em `tools/make_quadro_vila.py`). Lista as 12 missões de `QuestLine`: quem
-  pede, recompensa e andamento. Dá para aceitar ali; a entrega continua com o morador. Só na vila inicial. Prévia: `vitrine=quadro`.
+## Quadro de avisos (31/12, versão 1.16; James aprovou o da vila inicial e pediu nas outras sem prévia)
+- Um em cada vila, perto do portal (`WndQuestBoard`; arte em `tools/make_quadro_vila.py`; nos povoados é o `Q` do mapa em `PovoadoLevel`).
+  Lista as missões de `QuestLine`: quem pede, recompensa e andamento. Dá para aceitar ali; a entrega continua com o morador.
+- Não lista minas, Grande Cajado, Pergaminho dos Três Mestres, resgates nem o Bosque da Druida. Teste: `vitrine=quadro`.
 
 ## Falta
 - História de fundo mais rica de cada povoado (não pedida ainda).

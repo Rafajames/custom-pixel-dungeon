@@ -1,5 +1,10 @@
 # Changelog
 
+## Versão 1.16: quadro de avisos
+
+- **Quadro de avisos nas cinco vilas**, na praça. Ele mostra as missões da vila, quem pede, a recompensa e quanto falta, e você já
+  aceita ali. A entrega continua com quem pediu.
+
 ## Versão 1.15: vila, missões, forja e portais
 
 - **Missões sem ordem obrigatória:** todas as missões das vilas ficam abertas juntas, e você começa a que quiser. Os três pedidos

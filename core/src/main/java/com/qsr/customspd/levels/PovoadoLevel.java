@@ -6,6 +6,7 @@ import com.qsr.customspd.actors.Actor;
 import com.qsr.customspd.assets.Asset;
 import com.qsr.customspd.assets.GeneralAsset;
 import com.qsr.customspd.james.Towns;
+import com.qsr.customspd.james.WndQuestBoard;
 import com.qsr.customspd.levels.features.LevelTransition;
 import com.watabou.noosa.audio.Music;
 import com.watabou.utils.Bundle;
@@ -17,6 +18,7 @@ import com.watabou.utils.Bundle;
  *
  * # parede  . chão  , chão com detalhe  = chão especial  " grama  ^ grama alta  % plantação  ~ água
  * | estátua  T túmulo  B estante  o poço seco  p pedestal  * brasas  b barricada  + porta
+ * Q quadro de avisos (2x2, desenho em WndQuestBoard.Tiles)
  * E chegada (escada de cima)  X escada para a região  P portal  M mercador  1-7 moradores
  */
 public abstract class PovoadoLevel extends Level {
@@ -31,8 +33,8 @@ public abstract class PovoadoLevel extends Level {
 			"#,,,,,,,,,,,,,,,,\"T\"T\"T\"T\"T\",#",
 			"#,########,,,,,,,\"\"\"\"\"\"\"\"\"\"\",#",
 			"#,#BBBBBB#,,,,,,,\"T\"T\"T\"T\"T\",#",
-			"#,#======#,,,,,,,\"\"\"\"\"\"\"\"\"\"\",#",
-			"#,#==|=|=#,,,,,P,\"\"\"\"1\"\"\"\"\"\",#",
+			"#,#======#,,QQ,,,\"\"\"\"\"\"\"\"\"\"\",#",
+			"#,#==|=|=#,,QQ,P,\"\"\"\"1\"\"\"\"\"\",#",
 			"#,#===2==#,,,,,,,^^^^^^^^^^^,#",
 			"#,#======#,|======|,,,,,,,,,,#",
 			"#,####+###,==5=====,,,,,,,,,,#",
@@ -56,8 +58,8 @@ public abstract class PovoadoLevel extends Level {
 			"#................~~~~~~~~~~~.#",
 			"#.########......5~~~~~~~~~~~.#",
 			"#.#**,,,|#.......~~~~~~~~~~~.#",
-			"#.#,,,,,,#........~~~~~~~~~..#",
-			"#.#,,1,,,#...P...............#",
+			"#.#,,,,,,#.....QQ.~~~~~~~~~..#",
+			"#.#,,1,,,#...P.QQ............#",
 			"#.#,,,,,,#.,,,,,,,...........#",
 			"#.#,,,,,,#.,,,,,,,..########.#",
 			"#.####+###.,,,|,,,..#.b...b#.#",
@@ -85,8 +87,8 @@ public abstract class PovoadoLevel extends Level {
 			"#.#########........#########.#",
 			"#.#|=====|#........#BBBBBBB#.#",
 			"#.#===1===#........#.......#.#",
-			"#.#=======#........#B..2..B#.#",
-			"#.#=======#...P....#.......#.#",
+			"#.#=======#.....QQ.#B..2..B#.#",
+			"#.#=======#...P.QQ.#.......#.#",
 			"#.####+####........####+####.#",
 			"#..A.......|======|..........#",
 			"#..........========..........#",
@@ -111,8 +113,8 @@ public abstract class PovoadoLevel extends Level {
 			"#,,,,,,,#=|========|=#,,,,,,,#",
 			"#,,,,,,,#============#,,,,,,,#",
 			"#,,,,,,,######+#######,,,,,,,#",
-			"#,,,,,,,,,,,,,,,,,,,,,########",
-			"#\"\"\"\"\"\"\"\",,,,,,,,P,,,,#....b##",
+			"#,,,,,,,,,,,,,,,,,,QQ,########",
+			"#\"\"\"\"\"\"\"\",,,,,,,,P,QQ,#....b##",
 			"#\"^^^\"\"\"\",|========|,,#.....##",
 			"#\"^^^\"o\"\",==========,,+..3..##",
 			"#\"^^^\"\"\"\",====o=====,,#.....##",
@@ -161,8 +163,9 @@ public abstract class PovoadoLevel extends Level {
 				int t;
 				char ch = m[y].charAt(x);
 				//moradores, mercador e portal ficam no mesmo chão do lado
-				if (Character.isDigit(ch) || ch == 'M' || ch == 'P') {
+				if (Character.isDigit(ch) || ch == 'M' || ch == 'P' || ch == 'Q') {
 					char side = m[y].charAt(x - 1);
+					if (side == 'Q') side = m[y].charAt(x - 2);
 					if (side == ',' || side == '=' || side == '"' || side == '.') ch = side;
 					else ch = '.';
 				}
@@ -189,10 +192,25 @@ public abstract class PovoadoLevel extends Level {
 				map[x + y * w] = t;
 			}
 		}
+		int board = cellOf('Q');
+		WndQuestBoard.Tiles tiles = new WndQuestBoard.Tiles();
+		tiles.pos(board % w, board / w);
+		customTiles.add(tiles);
 		transitions.clear();
 		transitions.add(new LevelTransition(this, cellOf('E'), LevelTransition.Type.REGULAR_ENTRANCE, 0));
 		transitions.add(new LevelTransition(this, cellOf('X'), LevelTransition.Type.REGULAR_EXIT, 0));
 		return true;
+	}
+
+	/** o quadro de avisos é sólido, mas o chão continua aparecendo por baixo dele */
+	@Override
+	public void buildFlagMaps() {
+		super.buildFlagMaps();
+		int board = cellOf('Q');
+		for (int c : new int[]{board, board + 1, board + width(), board + width() + 1}) {
+			passable[c] = avoid[c] = false;
+			solid[c] = true;
+		}
 	}
 
 	@Override
