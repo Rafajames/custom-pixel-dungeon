@@ -7,7 +7,7 @@
 - **Casa própria na vila inicial** para a alquimista (ao lado da forja) e para o Mestre Teobaldo, o Runista.
 - **O Ferreiro junta itens repetidos:** duas armas, anéis, varinhas ou cajados iguais viram um só, mais forte, por um preço em
   ouro. Quanto mais forte o item entregue, mais níveis: +5 com +5 vira +8.
-- **Portal para a vila depois dos chefes:** os 21 mini chefes e o último chefe também abrem um portal, que continua aberto.
+- **Portal para a vila depois dos chefes:** os 21 mini chefes também abrem um portal, que continua aberto.
 - **A volta é a pé:** depois de pegar o Amuleto, no andar 137, nenhum portal funciona, nem a Runa de Teleporte leva às vilas.
 
 ## Versão 1.14: a luta do Lutador
