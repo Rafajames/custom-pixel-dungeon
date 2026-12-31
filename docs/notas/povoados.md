@@ -21,7 +21,7 @@
 ## Preferências do James
 - Nomes sem acento no mapa (a fonte mostra "?" no "ú").
 
-## Quadro de avisos (31/12, em branch `claude/project-thread-0hj4cu`, esperando o ok do James na prévia)
+## Quadro de avisos (31/12, em branch `claude/project-thread-0hj4cu`, aprovado pelo James em 31/12, falta publicar)
 - Fica na praça da vila inicial, ao lado do portal (`WndQuestBoard`, arte em `tools/make_quadro_vila.py`). Lista as 12 missões de `QuestLine`: quem
   pede, recompensa e andamento. Dá para aceitar ali; a entrega continua com o morador. Só na vila inicial. Prévia: `vitrine=quadro`.
 
