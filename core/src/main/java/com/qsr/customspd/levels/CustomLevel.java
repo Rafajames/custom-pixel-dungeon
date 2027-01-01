@@ -470,10 +470,10 @@ public class CustomLevel extends Level {
 		}
 
 		@Override
-		public String name(int x, int y) { return com.qsr.customspd.james.WndQuestBoard.at(x, y) ? com.qsr.customspd.messages.Tr.t("Notice board") : com.qsr.customspd.james.Vila.on(Dungeon.level) ? com.qsr.customspd.james.Vila.name(x, y) : furniture(x, y) ? com.qsr.customspd.messages.Tr.t("Furniture") : super.name(x, y); }
+		public String name(int x, int y) { return com.qsr.customspd.james.WndQuestBoard.at(x, y) ? com.qsr.customspd.messages.Tr.t("Notice board") : com.qsr.customspd.james.Vila.any(Dungeon.level) ? com.qsr.customspd.james.Vila.name(x, y) : furniture(x, y) ? com.qsr.customspd.messages.Tr.t("Furniture") : super.name(x, y); }
 
 		@Override
-		public String desc(int x, int y) { return com.qsr.customspd.james.WndQuestBoard.at(x, y) ? com.qsr.customspd.messages.Tr.t("The villagers pin their requests here. Walk up to it to read them.") : com.qsr.customspd.james.Vila.on(Dungeon.level) ? com.qsr.customspd.james.Vila.desc(x, y) : furniture(x, y) ? com.qsr.customspd.messages.Tr.t("It belongs to whoever lives here. Better not touch anything.") : super.desc(x, y); }
+		public String desc(int x, int y) { return com.qsr.customspd.james.WndQuestBoard.at(x, y) ? com.qsr.customspd.messages.Tr.t("The villagers pin their requests here. Walk up to it to read them.") : com.qsr.customspd.james.Vila.any(Dungeon.level) ? com.qsr.customspd.james.Vila.desc(x, y) : furniture(x, y) ? com.qsr.customspd.messages.Tr.t("It belongs to whoever lives here. Better not touch anything.") : super.desc(x, y); }
 
 		public CustomLevelTiles() {}
 

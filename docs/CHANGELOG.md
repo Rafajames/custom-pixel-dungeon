@@ -1,5 +1,14 @@
 # Changelog
 
+## Versão 1.18: as outras quatro vilas novas
+
+- **Carn Dubh, Caer Rhew, Camulodun e Emain Ard redesenhadas do zero**, cada uma com a sua cara: cemitério e igreja, lago congelado,
+  cidade de outono com muralhas e castelo nas nuvens.
+- **33 casas e prédios com interior.** O telhado some quando você entra, como na vila inicial. Tocar no telhado leva até a porta.
+- **Moradores com roupa própria** e o que cada um carrega.
+- **Portões e pontes** nas bordas das vilas. Por enquanto, dali ainda não se sai.
+- **Quem chega a uma vila por um portal sai pelo portal dela**, com um clarão, e corre para a frente do arco. Vale nas cinco vilas.
+
 ## Versão 1.17: a vila inicial cresceu
 
 - **Vila inicial com mais que o dobro do tamanho e dez construções.** Por fora você vê o telhado com neve; quando entra, o telhado some

@@ -160,6 +160,8 @@ public class Grove {
 			properties.add(Property.IMMOVABLE);
 		}
 
+		@Override public com.qsr.customspd.sprites.CharSprite sprite() { return new VillagerSprite.Town(21); }
+
 		@Override String label() { return Tr.t("Elder of the Grove"); }
 		@Override int range() { return 0; }
 		@Override public String description() { return Tr.t("An old druid with moss in her hair. She smells of rain and damp earth, and she looks at you as if she already knew you."); }

@@ -59,8 +59,8 @@ public class ShatteredCheck {
 		check("medalhas novas", new Part() { @Override public String run() { return badges(); } });
 		check("nome do heroi", new Part() { @Override public String run() { return heroName(); } });
 		check("diario de criaturas", new Part() { @Override public String run() { return creatures(); } });
-		check("encurralado luta", new Part() { @Override public String run() { return cornered(); } });
-		check("inimigos raros novos", new Part() { @Override public String run() { return rareEnemies(); } });
+		check("encurralado luta", new Part() { @Override public String run() throws Exception { return cornered(); } });
+		check("inimigos raros novos", new Part() { @Override public String run() throws Exception { return rareEnemies(); } });
 		check("bandoleira", new Part() {
 			@Override public String run() { return new PotionBandolier().canHold(new Waterskin()) ? "" : " nao guarda o cantil"; }
 		});

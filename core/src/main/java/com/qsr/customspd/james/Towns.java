@@ -34,7 +34,7 @@ import com.watabou.utils.Random;
 
 /**
  * Povoados das regiões 2 a 5 (plano docs/regioes/): quem mora em cada um, as missões e o portal que abre
- * no andar do chefe quando ele morre. O mapa de cada povoado está em levels/PovoadoLevel.java.
+ * no andar do chefe quando ele morre. O mapa de cada povoado vem de tools/vilas/jogo.py (levels/PovoadoLevel.java).
  */
 public class Towns {
 
@@ -310,6 +310,12 @@ public class Towns {
 
 		public Folk folk() {
 			return FOLK[Math.max(0, Math.min(FOLK.length - 1, who))];
+		}
+
+		/** linha do morador na folha dos povoados: a ordem da tabela, sem a alquimista; a Anciã do Bosque fica depois de Camulodun */
+		@Override
+		public CharSprite sprite() {
+			return folk().town == 0 ? super.sprite() : new VillagerSprite.Town(who - 1 + (folk().town == 4 ? 1 : 0));
 		}
 
 		@Override String label() { return Tr.t(folk().name); }

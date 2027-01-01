@@ -11,6 +11,8 @@
 - **Portais novos** (publicados em 26/12 com ok do James): arco de pedra com redemoinho roxo
   e o herói sugado para dentro, como no vídeo que ele mandou. Desenho em `tools/make_portal.py`, prévia `vitrine=portais`.
   O portal demoníaco da arena do Lorde Demônio (`boss/Props`) é outra coisa e ficou como estava.
+- **Sair pelo portal** (pedido do James em 01/01, aprovado no mesmo dia; versão 1.18): quem entra num portal e vai para uma vila sai pelo
+  portal de lá, com clarão, nas cinco vilas. A Runa de Teleporte não é portal: continua deixando no lugar de chegada (escolha do Claude).
 
 ## Casas na vila antiga (até a 1.16; aprovadas pelo James em 31/12, versão 1.15)
 - James: a alquimista e o Mestre Teobaldo com casa própria, aproveitando as vagas.
@@ -96,3 +98,14 @@ Missões de matar (James, 26/12: "mais específica, tipo um inimigo específico"
 - **Runa de Teleporte** (publicada em 27/12): 300 turnos por carga (eram 60). Só com as 10 cargas ela abre o menu das vilas (`WndRuneTown`):
   ida sem volta, gasta as 10, não abre durante a luta com um chefe. Gastar todas foi escolha do Claude.
   James, 27/12: ir à vila é só uma opção. No menu, o uso comum vem primeiro e há um "Agora não"; fechar não gasta nada. Continua vindo do Mestre Teobaldo.
+
+## As outras quatro vilas (versão 1.18; arte do Gemini pedida pelo James, prévia aprovada em 01/01: "Perfeito")
+- Carn Dubh, Caer Rhew, Camulodun e Emain Ard desenhadas do zero: 33 construções com interior, telhado que some, moradores com roupa própria.
+  **Sem nomes escritos nos lugares.** Quem mora em cada casa foi escolha do Claude.
+- `python3 -W ignore tools/vilas/jogo.py [PASTA_DE_PRÉVIA] [vila…]` faz tudo: `dungeon/<Vila>_tiles.png` (chão), `_walls.png` (por cima do herói),
+  `_telhados.png`, `_mapa.txt` (por onde se anda, casas e lugares) e `sprites/chars/james_v_povoados.png`. Ele avisa se alguém ou alguma
+  porta ficou sem caminho. Peças em `pecas.py`, interiores em `interiores.py`, um arquivo por vila. Prévia só por fora: `montar.py PASTA`.
+- No jogo: `james/Vila.java` lê o mapa e desenha os telhados; `levels/PovoadoLevel.java` monta o andar. Letras dos lugares: E chegada, X descida,
+  P portal, Q quadro, 1 a 7 moradores, M vendedor.
+- Portões, ponte e estrada: o herói vê só o aviso de que ainda não dá para sair (com ou sem o Amuleto).
+- Teste: `vitrine=vilas` (caminho até todo mundo, entra em cada casa, quadro, portão e descida).
