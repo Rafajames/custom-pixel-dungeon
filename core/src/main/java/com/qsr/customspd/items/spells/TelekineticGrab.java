@@ -42,6 +42,7 @@ import com.watabou.utils.Callback;
 public class TelekineticGrab extends TargetedSpell {
 
 	{
+		talentChance = 1f/6;
 		image = GeneralAsset.TELE_GRAB;
 	}
 
@@ -123,13 +124,13 @@ public class TelekineticGrab extends TargetedSpell {
 	public static class Recipe extends com.qsr.customspd.items.Recipe.SimpleRecipe {
 
 		{
-			inputs =  new Class[]{LiquidMetal.class, ArcaneCatalyst.class};
-			inQuantity = new int[]{10, 1};
+			inputs =  new Class[]{LiquidMetal.class};
+			inQuantity = new int[]{10};
 
-			cost = 2;
+			cost = 10;
 
 			output = TelekineticGrab.class;
-			outQuantity = 6;
+			outQuantity = 8;
 		}
 
 	}

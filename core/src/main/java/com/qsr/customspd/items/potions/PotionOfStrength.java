@@ -31,6 +31,7 @@ import com.qsr.customspd.utils.GLog;
 public class PotionOfStrength extends Potion {
 
 	{
+		talentFactor = 2f;
 		icon = GeneralAsset.ITEM_ICON_POTION_STRENGTH;
 
 		unique = true;

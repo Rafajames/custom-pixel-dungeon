@@ -30,6 +30,7 @@ import com.qsr.customspd.assets.GeneralAsset;
 public class Greatsword extends MeleeWeapon {
 
 	{
+		boostBase = 7; boostPerLvl = 1f; oldBoost = 0.20f;
 		image = GeneralAsset.GREATSWORD;
 		hitSound = Assets.Sounds.HIT_SLASH;
 		hitSoundPitch = 1f;
@@ -53,7 +54,7 @@ public class Greatsword extends MeleeWeapon {
 
 	@Override
 	protected void duelistAbility(Hero hero, Integer target) {
-		Sword.cleaveAbility(hero, target, 1.20f, this);
+		Sword.cleaveAbility(hero, target, 1.20f, abilityBoost(), this);
 	}
 
 }

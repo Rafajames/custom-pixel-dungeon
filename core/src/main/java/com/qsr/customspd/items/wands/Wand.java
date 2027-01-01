@@ -366,8 +366,14 @@ public abstract class Wand extends Item {
 				}
 			}
 
-			if (charger.target.buff(ScrollEmpower.class) != null){
-				lvl += 3;
+			ScrollEmpower empower = charger.target.buff(ScrollEmpower.class);
+			if (empower != null){
+				lvl += empower.levels();
+			}
+
+			//Mago, Poder Desesperado: a última carga sai mais forte
+			if (curCharges == 1 && charger.target instanceof Hero){
+				lvl += ((Hero) charger.target).pointsInTalent(Talent.DESPERATE_POWER);
 			}
 
 			WandOfMagicMissile.MagicCharge buff = charger.target.buff(WandOfMagicMissile.MagicCharge.class);

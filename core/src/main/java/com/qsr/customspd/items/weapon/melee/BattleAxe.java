@@ -31,6 +31,7 @@ import com.qsr.customspd.assets.GeneralAsset;
 public class BattleAxe extends MeleeWeapon {
 
 	{
+		boostBase = 5; boostPerLvl = 1.5f; oldBoost = 0.35f;
 		image = GeneralAsset.BATTLE_AXE;
 		hitSound = Assets.Sounds.HIT_SLASH;
 		hitSoundPitch = 0.9f;
@@ -61,7 +62,7 @@ public class BattleAxe extends MeleeWeapon {
 
 	@Override
 	protected void duelistAbility(Hero hero, Integer target) {
-		Mace.heavyBlowAbility(hero, target, 1.35f, this);
+		Mace.heavyBlowAbility(hero, target, 1.35f, abilityBoost(), this);
 	}
 
 }

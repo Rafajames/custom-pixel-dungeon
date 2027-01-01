@@ -29,6 +29,7 @@ import com.qsr.customspd.assets.GeneralAsset;
 public class Gloves extends MeleeWeapon {
 
 	{
+		boostBase = 3; boostPerLvl = 1f; oldBoost = 0.45f;
 		image = GeneralAsset.GLOVES;
 		hitSound = Assets.Sounds.HIT;
 		hitSoundPitch = 1.3f;
@@ -52,7 +53,7 @@ public class Gloves extends MeleeWeapon {
 
 	@Override
 	protected void duelistAbility(Hero hero, Integer target) {
-		Sai.comboStrikeAbility(hero, target, 0.45f, this);
+		Sai.comboStrikeAbility(hero, target, 0.45f, abilityBoost(), this);
 	}
 
 }

@@ -126,7 +126,7 @@ public class LastShopLevel extends RegularLevel {
 			do {
 				pos = pointToCell(roomEntrance.random());
 			} while (pos == entrance());
-			drop( item, pos ).setHauntedIfCursed().type = Heap.Type.REMAINS;
+			Bones.place( this, item, pos );
 		}
 	}
 	

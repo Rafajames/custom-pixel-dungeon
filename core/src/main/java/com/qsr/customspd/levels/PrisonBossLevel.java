@@ -567,7 +567,7 @@ public class PrisonBossLevel extends Level {
 	protected void createItems() {
 		Item item = Bones.get();
 		if (item != null) {
-			drop( item, randomRespawnCell( null ) ).setHauntedIfCursed().type = Heap.Type.REMAINS;
+			Bones.place( this, item, randomRespawnCell( null ) );
 		}
 		drop(new IronKey(Dungeon.levelName), randomPrisonCellPos());
 	}

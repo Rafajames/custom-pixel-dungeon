@@ -131,8 +131,13 @@ public class Weapons {
 		}
 
 		@Override
+		public boolean useTargeting() {
+			return skill() != Skill.SNEAK;
+		}
+
+		@Override
 		public String targetingPrompt() {
-			return skill() == Skill.SNEAK ? null : Messages.get(this, "prompt");
+			return Messages.get(this, skill() == Skill.SNEAK ? "prompt_spot" : "prompt");
 		}
 
 		@Override
@@ -141,7 +146,7 @@ public class Weapons {
 			switch (skill()) {
 				case CLEAVE: return hero.buff(Sword.CleaveTracker.class) != null ? 0 : use;
 				case HEAVY: return target == null || (target instanceof Mob && ((Mob) target).surprisedBy(hero)) ? use : 2 * use;
-				case HARVEST: case SNEAK: return 2 * use;
+				case HARVEST: return 2 * use;
 				default: return use;
 			}
 		}
@@ -150,12 +155,12 @@ public class Weapons {
 		protected void duelistAbility(Hero hero, Integer target) {
 			float power = power() / 100f;
 			switch (skill()) {
-				case CLEAVE: Sword.cleaveAbility(hero, target, 1 + power, this); break;
-				case HEAVY: Mace.heavyBlowAbility(hero, target, 1 + power, this); break;
+				case CLEAVE: Sword.cleaveAbility(hero, target, 1 + power, 0, this); break;
+				case HEAVY: Mace.heavyBlowAbility(hero, target, 1 + power, 0, this); break;
 				case LUNGE: Rapier.lungeAbility(hero, target, 1 + power, 0, this); break;
 				case HARVEST: Sickle.harvestAbility(hero, target, power, this); break;
-				case COMBO: Sai.comboStrikeAbility(hero, target, power, this); break;
-				case SNEAK: Dagger.sneakAbility(hero, power(), this); break;
+				case COMBO: Sai.comboStrikeAbility(hero, target, power, 0, this); break;
+				case SNEAK: Dagger.sneakAbility(hero, target, 3, power(), this); break;
 			}
 		}
 

@@ -27,7 +27,7 @@ import com.qsr.customspd.actors.Char;
 import com.qsr.customspd.actors.buffs.ArtifactRecharge;
 import com.qsr.customspd.actors.buffs.Barrier;
 import com.qsr.customspd.actors.buffs.Buff;
-import com.qsr.customspd.actors.buffs.Haste;
+import com.qsr.customspd.actors.buffs.GreaterHaste;
 import com.qsr.customspd.actors.buffs.LockedFloor;
 import com.qsr.customspd.actors.buffs.MonkEnergy;
 import com.qsr.customspd.actors.buffs.Recharging;
@@ -190,7 +190,31 @@ public class MeleeWeapon extends Weapon {
 
 	//leave null for no ability text
 	protected String abilityDesc(){
+		if (boostBase > 0) return Messages.get(this, "ability_desc", shownBoost());
 		return Messages.get(this, "ability_desc");
+	}
+
+	//dano a mais da habilidade da Duelista (Shattered 2.5: fixo + por nível). O % de antes continua valendo quando for maior
+	protected int boostBase = 0;
+	protected float boostPerLvl = 0;
+	protected float oldBoost = 0;
+
+	private int oldBonus(){
+		return Math.round(oldBoost * augment.damageFactor(min() + max()) / 2f);
+	}
+
+	private int newBonus( int lvl ){
+		return augment.damageFactor(boostBase + Math.round(boostPerLvl * lvl));
+	}
+
+	/** o que falta ao % antigo para chegar no dano novo */
+	protected int abilityBoost(){
+		return Math.max(0, newBonus(buffedLvl()) - oldBonus());
+	}
+
+	private int shownBoost(){
+		if (!levelKnown) return Math.max(newBonus(0), Math.round(oldBoost * (min(0) + max(0)) / 2f));
+		return Math.max(newBonus(buffedLvl()), oldBonus());
 	}
 
 	//leave null for no targeting
@@ -231,8 +255,8 @@ public class MeleeWeapon extends Weapon {
 
 		if (hero.heroClass.base() == HeroClass.DUELIST
 				&& hero.hasTalent(Talent.AGGRESSIVE_BARRIER)
-				&& (hero.HP / (float)hero.HT) < 0.20f*(1+hero.pointsInTalent(Talent.AGGRESSIVE_BARRIER))){
-			Buff.affect(hero, Barrier.class).setShield(3);
+				&& (hero.HP / (float)hero.HT) <= Math.max(0.5f, 0.20f*(1+hero.pointsInTalent(Talent.AGGRESSIVE_BARRIER)))){
+			Buff.affect(hero, Barrier.class).setShield(1 + 2*hero.pointsInTalent(Talent.AGGRESSIVE_BARRIER));
 		}
 
 		if (hero.buff(Talent.CombinedLethalityAbilityTracker.class) != null
@@ -248,6 +272,17 @@ public class MeleeWeapon extends Weapon {
 		hero.belongings.abilityWeapon = null;
 		if (hero.hasTalent(Talent.PRECISE_ASSAULT)){
 			Buff.prolong(hero, Talent.PreciseAssaultTracker.class, hero.cooldown()+4f);
+		}
+		if (hero.hasTalent(Talent.SECONDARY_CHARGE)){
+			//Campeã: usar a habilidade das duas armas devolve 0,17/0,33/0,5 de carga (Shattered 2.5)
+			Talent.VariedChargeTracker varied = hero.buff(Talent.VariedChargeTracker.class);
+			if (varied == null || varied.weapon == getClass() || varied.weapon == null){
+				Buff.affect(hero, Talent.VariedChargeTracker.class).weapon = getClass();
+			} else {
+				varied.detach();
+				Buff.affect(hero, Charger.class).gainCharge(hero.pointsInTalent(Talent.SECONDARY_CHARGE) / 6f);
+				updateQuickslot();
+			}
 		}
 		if (hero.hasTalent(Talent.COMBINED_LETHALITY)) {
 			Talent.CombinedLethalityAbilityTracker tracker = hero.buff(Talent.CombinedLethalityAbilityTracker.class);
@@ -274,8 +309,8 @@ public class MeleeWeapon extends Weapon {
 
 	public static void onAbilityKill( Hero hero, Char killed ){
 		if (killed.alignment == Char.Alignment.ENEMY && hero.hasTalent(Talent.LETHAL_HASTE)){
-			//effectively 2/3 turns of haste
-			Buff.prolong(hero, Haste.class, 1.67f+hero.pointsInTalent(Talent.LETHAL_HASTE));
+			//effectively 3/5 instant steps
+			Buff.affect(hero, GreaterHaste.class).set(2 + 2*hero.pointsInTalent(Talent.LETHAL_HASTE));
 		}
 	}
 
@@ -343,8 +378,12 @@ public class MeleeWeapon extends Weapon {
 			} else if (this instanceof Flail && owner.buff(Flail.SpinAbilityTracker.class) != null){
 				//do nothing, this is not a regular attack so don't consume preciase assault
 			} else if (owner.buff(Talent.PreciseAssaultTracker.class) != null) {
-				// 2x/4x/8x ACC for duelist if she just used a weapon ability
-				ACC *= Math.pow(2, ((Hero) owner).pointsInTalent(Talent.PRECISE_ASSAULT));
+				// 2x/5x/infinite ACC for duelist if she just used a weapon ability
+				switch (((Hero) owner).pointsInTalent(Talent.PRECISE_ASSAULT)){
+					case 1: ACC *= 2f; break;
+					case 2: ACC *= 5f; break;
+					default: ACC = Float.POSITIVE_INFINITY; break;
+				}
 				owner.buff(Talent.PreciseAssaultTracker.class).detach();
 			}
 		}
@@ -401,6 +440,7 @@ public class MeleeWeapon extends Weapon {
 
 		if (enchantment != null && (cursedKnown || !enchantment.curse())){
 			info += "\n\n" + Messages.capitalize(Messages.get(Weapon.class, "enchanted", enchantment.name()));
+			if (enchantHardened) info += " " + Messages.get(Weapon.class, "enchant_hardened");
 			info += " " + enchantment.desc();
 		}
 

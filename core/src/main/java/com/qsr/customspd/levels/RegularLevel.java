@@ -580,7 +580,7 @@ public abstract class RegularLevel extends Level {
 				map[cell] = Terrain.GRASS;
 				losBlocking[cell] = false;
 			}
-			drop( item, cell ).setHauntedIfCursed().type = Heap.Type.REMAINS;
+			Bones.place( this, item, cell );
 		}
 
 		DriedRose rose = Dungeon.hero.belongings.getItem( DriedRose.class );

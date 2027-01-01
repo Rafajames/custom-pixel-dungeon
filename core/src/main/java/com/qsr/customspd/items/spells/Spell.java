@@ -28,6 +28,9 @@ import com.qsr.customspd.items.Item;
 import com.qsr.customspd.messages.Messages;
 import com.qsr.customspd.utils.GLog;
 
+import com.qsr.customspd.actors.hero.Talent;
+import com.watabou.utils.Random;
+
 import java.util.ArrayList;
 
 public abstract class Spell extends Item {
@@ -74,5 +77,13 @@ public abstract class Spell extends Item {
 	}
 	
 	protected abstract void onCast(Hero hero );
+
+	//talentos de pergaminho também valem para feitiços; a receita que rende muitos tem chance menor
+	protected float talentFactor = 1;
+	protected float talentChance = 1;
+
+	protected void onUsed(){
+		if (Random.Float() < talentChance) Talent.onMagicUsed(curUser, talentFactor);
+	}
 	
 }

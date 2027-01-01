@@ -30,6 +30,7 @@ import com.qsr.customspd.assets.GeneralAsset;
 public class Longsword extends MeleeWeapon {
 	
 	{
+		boostBase = 6; boostPerLvl = 1f; oldBoost = 0.23f;
 		image = GeneralAsset.LONGSWORD;
 		hitSound = Assets.Sounds.HIT_SLASH;
 		hitSoundPitch = 1f;
@@ -53,7 +54,7 @@ public class Longsword extends MeleeWeapon {
 
 	@Override
 	protected void duelistAbility(Hero hero, Integer target) {
-		Sword.cleaveAbility(hero, target, 1.23f, this);
+		Sword.cleaveAbility(hero, target, 1.23f, abilityBoost(), this);
 	}
 
 }

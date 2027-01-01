@@ -25,7 +25,6 @@ import com.qsr.customspd.actors.buffs.Buff;
 import com.qsr.customspd.actors.buffs.FrostImbue;
 import com.qsr.customspd.actors.hero.Hero;
 import com.qsr.customspd.effects.particles.SnowParticle;
-import com.qsr.customspd.items.potions.AlchemicalCatalyst;
 import com.qsr.customspd.items.potions.exotic.PotionOfSnapFreeze;
 import com.qsr.customspd.assets.GeneralAsset;
 
@@ -55,8 +54,8 @@ public class ElixirOfIcyTouch extends Elixir {
 	public static class Recipe extends com.qsr.customspd.items.Recipe.SimpleRecipe {
 		
 		{
-			inputs =  new Class[]{PotionOfSnapFreeze.class, AlchemicalCatalyst.class};
-			inQuantity = new int[]{1, 1};
+			inputs =  new Class[]{PotionOfSnapFreeze.class};
+			inQuantity = new int[]{1};
 			
 			cost = 6;
 			

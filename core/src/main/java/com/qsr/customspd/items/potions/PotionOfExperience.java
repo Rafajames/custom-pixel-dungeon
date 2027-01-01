@@ -28,6 +28,7 @@ import com.qsr.customspd.effects.Flare;
 public class PotionOfExperience extends Potion {
 
 	{
+		talentFactor = 2f;
 		icon = GeneralAsset.ITEM_ICON_POTION_EXP;
 
 		bones = true;

@@ -29,6 +29,7 @@ import com.qsr.customspd.assets.GeneralAsset;
 public class Gauntlet extends MeleeWeapon {
 	
 	{
+		boostBase = 5; boostPerLvl = 1f; oldBoost = 0.35f;
 		image = GeneralAsset.GAUNTLETS;
 		hitSound = Assets.Sounds.HIT_CRUSH;
 		hitSoundPitch = 1.2f;
@@ -50,7 +51,7 @@ public class Gauntlet extends MeleeWeapon {
 
 	@Override
 	protected void duelistAbility(Hero hero, Integer target) {
-		Sai.comboStrikeAbility(hero, target, 0.35f, this);
+		Sai.comboStrikeAbility(hero, target, 0.35f, abilityBoost(), this);
 	}
 
 }

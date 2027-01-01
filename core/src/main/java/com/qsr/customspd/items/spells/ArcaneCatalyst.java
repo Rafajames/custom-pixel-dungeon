@@ -46,10 +46,11 @@ import com.watabou.utils.Reflection;
 import java.util.ArrayList;
 import java.util.HashMap;
 
+/** Feitiço Instável (Shattered 3.0): com inimigo à vista dá um pergaminho de luta; sem, um de exploração */
 public class ArcaneCatalyst extends Spell {
 	
 	{
-		image = GeneralAsset.SCROLL_CATALYST;
+		image = GeneralAsset.UNSTABLE_SPELL;
 	}
 	
 	private static HashMap<Class<? extends Scroll>, Float> scrollChances = new HashMap<>();
@@ -67,6 +68,11 @@ public class ArcaneCatalyst extends Spell {
 		scrollChances.put( ScrollOfTransmutation.class, 1f );
 	}
 	
+	private static final java.util.List<?> CALM = java.util.Arrays.asList(ScrollOfIdentify.class, ScrollOfRemoveCurse.class,
+			ScrollOfMagicMapping.class, ScrollOfRecharging.class, ScrollOfLullaby.class, ScrollOfTeleportation.class, ScrollOfTransmutation.class);
+	private static final java.util.List<?> COMBAT = java.util.Arrays.asList(ScrollOfMirrorImage.class, ScrollOfRecharging.class,
+			ScrollOfLullaby.class, ScrollOfRetribution.class, ScrollOfRage.class, ScrollOfTeleportation.class, ScrollOfTerror.class);
+
 	@Override
 	protected void onCast(Hero hero) {
 		
@@ -74,6 +80,8 @@ public class ArcaneCatalyst extends Spell {
 		updateQuickslot();
 		
 		Scroll s = Reflection.newInstance(Random.chances(scrollChances));
+		java.util.List<?> fit = hero.visibleEnemies() == 0 ? CALM : COMBAT;
+		while (!fit.contains(s.getClass())) s = Reflection.newInstance(Random.chances(scrollChances));
 		s.anonymize();
 		curItem = s;
 		s.doRead();

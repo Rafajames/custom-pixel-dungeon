@@ -35,10 +35,11 @@ import com.watabou.utils.Reflection;
 import java.util.ArrayList;
 import java.util.HashMap;
 
+/** Mistura Instável (Shattered 3.0): bebida dá uma poção boa de beber, jogada dá uma boa de jogar */
 public class AlchemicalCatalyst extends Potion {
 	
 	{
-		image = GeneralAsset.POTION_CATALYST;
+		image = GeneralAsset.BREW_UNSTABLE;
 		
 	}
 	
@@ -61,7 +62,7 @@ public class AlchemicalCatalyst extends Potion {
 	public void apply(Hero hero) {
 		Potion p = Reflection.newInstance(Random.chances(potionChances));
 		//Don't allow this to roll healing in pharma
-		while (Dungeon.isChallenged(Challenges.NO_HEALING) && p instanceof PotionOfHealing){
+		while (mustThrowPots.contains(p.getClass()) || Dungeon.isChallenged(Challenges.NO_HEALING) && p instanceof PotionOfHealing){
 			p = Reflection.newInstance(Random.chances(potionChances));
 		}
 		p.anonymize();
@@ -71,6 +72,10 @@ public class AlchemicalCatalyst extends Potion {
 	@Override
 	public void shatter(int cell) {
 		Potion p = Reflection.newInstance(Random.chances(potionChances));
+		//levitação também atrapalha o inimigo
+		while (!mustThrowPots.contains(p.getClass()) && !(p instanceof PotionOfLevitation)){
+			p = Reflection.newInstance(Random.chances(potionChances));
+		}
 		p.anonymize();
 		curItem = p;
 		p.shatter(cell);

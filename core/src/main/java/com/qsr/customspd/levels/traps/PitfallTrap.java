@@ -38,6 +38,8 @@ import com.qsr.customspd.utils.GLog;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.PathFinder;
 
+import java.util.ArrayList;
+
 public class PitfallTrap extends Trap {
 
 	{
@@ -55,13 +57,16 @@ public class PitfallTrap extends Trap {
 
 		DelayedPit p = Buff.append(Dungeon.hero, DelayedPit.class, 1);
 		p.level = Dungeon.levelName;
-		p.pos = pos;
+		ArrayList<Integer> positions = new ArrayList<>();
 
 		for (int i : PathFinder.NEIGHBOURS9){
 			if (!Dungeon.level.solid[pos+i] || Dungeon.level.passable[pos+i]){
 				CellEmitter.floor(pos+i).burst(PitfallParticle.FACTORY4, 8);
+				positions.add(pos+i);
 			}
 		}
+
+		p.setPositions(positions);
 
 		if (pos == Dungeon.hero.pos){
 			GLog.n(Messages.get(this, "triggered_hero"));
@@ -77,28 +82,28 @@ public class PitfallTrap extends Trap {
 			revivePersists = true;
 		}
 
-		int pos;
+		public int[] positions = new int[0];
+		public boolean ignoreAllies = false;
 		//several floors share one depth, so the name is what tells them apart
-		String level = "";
+		public String level = "";
 
 		@Override
 		public boolean act() {
 
 			boolean herofell = false;
 			if (level.equals(Dungeon.levelName)) {
-				for (int i : PathFinder.NEIGHBOURS9) {
+				for (int cell : positions) {
 
-					int cell = pos + i;
-
-					if (Dungeon.level.solid[pos+i] && !Dungeon.level.passable[pos+i]){
+					if (!Dungeon.level.insideMap(cell)
+							|| (Dungeon.level.solid[cell] && !Dungeon.level.passable[cell])){
 						continue;
 					}
 
-					CellEmitter.floor(pos+i).burst(PitfallParticle.FACTORY8, 12);
+					CellEmitter.floor(cell).burst(PitfallParticle.FACTORY8, 12);
 
 					Heap heap = Dungeon.level.heaps.get(cell);
 
-					if (heap != null && heap.type != Heap.Type.FOR_SALE
+					if (heap != null && !ignoreAllies && heap.type != Heap.Type.FOR_SALE
 							&& heap.type != Heap.Type.LOCKED_CHEST
 							&& heap.type != Heap.Type.CRYSTAL_CHEST) {
 						for (Item item : heap.items) {
@@ -114,9 +119,9 @@ public class PitfallTrap extends Trap {
 
 					//don't trigger on flying chars, or immovable neutral chars
 					if (ch != null && !ch.flying
-						&& !(ch.alignment == Char.Alignment.NEUTRAL && Char.hasProp(ch, Char.Property.IMMOVABLE))) {
+						&& !(ch.alignment == Char.Alignment.NEUTRAL && Char.hasProp(ch, Char.Property.IMMOVABLE))
+						&& !(ch.alignment == Char.Alignment.ALLY && ignoreAllies)) {
 						if (ch == Dungeon.hero) {
-							Chasm.heroFall(cell);
 							herofell = true;
 						} else {
 							Chasm.mobFall((Mob) ch);
@@ -126,24 +131,35 @@ public class PitfallTrap extends Trap {
 				}
 			}
 
+			//o herói cai por último
+			if (herofell) Chasm.heroFall(Dungeon.hero.pos);
+
 			detach();
 			return !herofell;
 		}
 
-		private static final String POS = "pos";
+		public void setPositions(ArrayList<Integer> positions){
+			this.positions = new int[positions.size()];
+			for (int i = 0; i < this.positions.length; i++) this.positions[i] = positions.get(i);
+		}
+
+		private static final String POSITIONS = "positions";
+		private static final String IGNORE_ALLIES = "ignore_allies";
 		private static final String LEVEL = "level";
 
 		@Override
 		public void storeInBundle(Bundle bundle) {
 			super.storeInBundle(bundle);
-			bundle.put(POS, pos);
+			bundle.put(POSITIONS, positions);
+			bundle.put(IGNORE_ALLIES, ignoreAllies);
 			bundle.put(LEVEL, level);
 		}
 
 		@Override
 		public void restoreFromBundle(Bundle bundle) {
 			super.restoreFromBundle(bundle);
-			pos = bundle.getInt(POS);
+			positions = bundle.getIntArray(POSITIONS);
+			ignoreAllies = bundle.getBoolean(IGNORE_ALLIES);
 			level = bundle.getString(LEVEL);
 		}
 

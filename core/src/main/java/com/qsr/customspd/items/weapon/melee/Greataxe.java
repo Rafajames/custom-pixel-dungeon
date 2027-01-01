@@ -37,6 +37,7 @@ import com.watabou.utils.Callback;
 public class Greataxe extends MeleeWeapon {
 
 	{
+		boostBase = 15; boostPerLvl = 2f; oldBoost = 0.50f;
 		image = GeneralAsset.GREATAXE;
 		hitSound = Assets.Sounds.HIT_SLASH;
 		hitSoundPitch = 1f;
@@ -90,7 +91,7 @@ public class Greataxe extends MeleeWeapon {
 			public void call() {
 				beforeAbilityUsed(hero, enemy);
 				AttackIndicator.target(enemy);
-				if (hero.attack(enemy, 1.50f, 0, Char.INFINITE_ACCURACY)){
+				if (hero.attack(enemy, 1.50f, abilityBoost(), Char.INFINITE_ACCURACY)){
 					Sample.INSTANCE.play(Assets.Sounds.HIT_STRONG);
 					if (!enemy.isAlive()){
 						onAbilityKill(hero, enemy);

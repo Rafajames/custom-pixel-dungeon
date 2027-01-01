@@ -50,6 +50,7 @@ import java.util.ArrayList;
 public class BeaconOfReturning extends Spell {
 	
 	{
+		talentChance = 1f/5;
 		image = GeneralAsset.RETURN_BEACON;
 	}
 	
@@ -156,6 +157,7 @@ public class BeaconOfReturning extends Spell {
 
 			Level.beforeTransition();
 			Invisibility.dispel();
+			onUsed();
 			InterlevelScene.mode = InterlevelScene.Mode.RETURN;
 			InterlevelScene.returnLevel = returnLevel;
 			InterlevelScene.returnPos = returnPos;
@@ -208,10 +210,10 @@ public class BeaconOfReturning extends Spell {
 	public static class Recipe extends com.qsr.customspd.items.Recipe.SimpleRecipe {
 		
 		{
-			inputs =  new Class[]{ScrollOfPassage.class, ArcaneCatalyst.class};
-			inQuantity = new int[]{1, 1};
+			inputs =  new Class[]{ScrollOfPassage.class};
+			inQuantity = new int[]{1};
 			
-			cost = 6;
+			cost = 12;
 			
 			output = BeaconOfReturning.class;
 			outQuantity = 5;

@@ -74,6 +74,7 @@ public class RunicBlade extends MeleeWeapon {
 
 		//we apply here because of projecting
 		RunicSlashTracker tracker = Buff.affect(hero, RunicSlashTracker.class);
+		tracker.boost = abilityPower();
 		hero.belongings.abilityWeapon = this;
 		if (!hero.canAttack(enemy)){
 			GLog.w(Messages.get(this, "ability_bad_position"));
@@ -102,6 +103,17 @@ public class RunicBlade extends MeleeWeapon {
 		});
 	}
 
-	public static class RunicSlashTracker extends FlavourBuff{};
+	public static class RunicSlashTracker extends FlavourBuff{
+		public float boost = 3f;
+	};
+
+	private float abilityPower(){
+		return 3f + 0.5f*Math.max(0, buffedLvl());
+	}
+
+	@Override
+	protected String abilityDesc() {
+		return Messages.get(this, "ability_desc", levelKnown ? Math.round(100*abilityPower()) : 300);
+	}
 
 }

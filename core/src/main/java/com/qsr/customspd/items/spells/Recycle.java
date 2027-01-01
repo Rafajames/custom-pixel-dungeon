@@ -46,6 +46,8 @@ import com.watabou.utils.Reflection;
 public class Recycle extends InventorySpell {
 	
 	{
+		talentFactor = 2f;
+		talentChance = 1f/12;
 		image = GeneralAsset.RECYCLE;
 	}
 
@@ -99,10 +101,10 @@ public class Recycle extends InventorySpell {
 	public static class Recipe extends com.qsr.customspd.items.Recipe.SimpleRecipe {
 		
 		{
-			inputs =  new Class[]{ScrollOfTransmutation.class, ArcaneCatalyst.class};
-			inQuantity = new int[]{1, 1};
+			inputs =  new Class[]{ScrollOfTransmutation.class};
+			inQuantity = new int[]{1};
 			
-			cost = 8;
+			cost = 12;
 			
 			output = Recycle.class;
 			outQuantity = 12;

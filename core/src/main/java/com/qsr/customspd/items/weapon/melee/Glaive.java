@@ -29,6 +29,7 @@ import com.qsr.customspd.assets.GeneralAsset;
 public class Glaive extends MeleeWeapon {
 
 	{
+		boostBase = 12; boostPerLvl = 2.5f; oldBoost = 0.30f;
 		image = GeneralAsset.GLAIVE;
 		hitSound = Assets.Sounds.HIT_SLASH;
 		hitSoundPitch = 0.8f;
@@ -51,7 +52,7 @@ public class Glaive extends MeleeWeapon {
 
 	@Override
 	protected void duelistAbility(Hero hero, Integer target) {
-		Spear.spikeAbility(hero, target, 1.30f, this);
+		Spear.spikeAbility(hero, target, 1.30f, abilityBoost(), this);
 	}
 
 }

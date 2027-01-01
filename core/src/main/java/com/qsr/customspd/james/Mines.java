@@ -159,7 +159,7 @@ public class Mines {
 	public static class State extends Buff {
 		{ revivePersists = true; }
 		public boolean taken, boss, delivered, rare, cashed;
-		public int door = -1, favor, fragments;
+		public int door = -1, favor, fragments, hardens;
 		public String origin;
 		/** peças que o Ferreiro forjou para o herói escolher uma */
 		public ArrayList<Item> choices = new ArrayList<>();
@@ -177,6 +177,7 @@ public class Mines {
 			b.put("door", door);
 			b.put("favor", favor);
 			b.put("fragments", fragments);
+			b.put("hardens", hardens);
 			b.put("choices", choices);
 			if (origin != null) b.put("origin", origin);
 		}
@@ -192,6 +193,7 @@ public class Mines {
 			door = b.getInt("door");
 			favor = b.getInt("favor");
 			fragments = b.getInt("fragments");
+			hardens = b.getInt("hardens");
 			choices.clear();
 			for (Object i : (Collection<?>) b.getCollection("choices")) if (i != null) choices.add((Item) i);
 			origin = b.contains("origin") ? b.getString("origin") : null;
@@ -336,6 +338,36 @@ public class Mines {
 		Item f = new Fragments(kind);
 		f.quantity(Fragments.PER_UPGRADE);
 		give(hero, f);
+		return true;
+	}
+
+	public static final int HARDEN_COST = 500;
+
+	public static int hardenCost(State s) {
+		return HARDEN_COST + 1000 * s.hardens;
+	}
+
+	/** arma ou armadura que ainda pode ser endurecida */
+	public static boolean canHarden(Item item) {
+		if (!item.isIdentified() || item.cursed || !item.isUpgradable()) return false;
+		if (item instanceof com.qsr.customspd.items.weapon.Weapon) return !((com.qsr.customspd.items.weapon.Weapon) item).enchantHardened;
+		return item instanceof com.qsr.customspd.items.armor.Armor && !((com.qsr.customspd.items.armor.Armor) item).glyphHardened;
+	}
+
+	/** o encantamento passa a resistir às melhorias até o +6, em vez do +4 */
+	public static void harden(Hero hero, Item item) {
+		if (item instanceof com.qsr.customspd.items.weapon.Weapon) ((com.qsr.customspd.items.weapon.Weapon) item).enchantHardened = true;
+		else ((com.qsr.customspd.items.armor.Armor) item).glyphHardened = true;
+		Sample.INSTANCE.play(Assets.Sounds.EVOKE);
+		Item.evoke(hero);
+		GLog.p(Tr.t("%s was hardened: its enchantment now endures more upgrades.", item.title()));
+	}
+
+	public static boolean buyHarden(Hero hero, Kind mine, Item item) {
+		State s = state(hero, mine);
+		if (!canHarden(item) || !pay(s, hardenCost(s))) return false;
+		s.hardens++;
+		harden(hero, item);
 		return true;
 	}
 

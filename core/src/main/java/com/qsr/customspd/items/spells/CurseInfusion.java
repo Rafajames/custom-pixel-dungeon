@@ -44,6 +44,7 @@ import com.watabou.noosa.audio.Sample;
 public class CurseInfusion extends InventorySpell {
 	
 	{
+		talentChance = 1f/4;
 		image = GeneralAsset.CURSE_INFUSE;
 	}
 

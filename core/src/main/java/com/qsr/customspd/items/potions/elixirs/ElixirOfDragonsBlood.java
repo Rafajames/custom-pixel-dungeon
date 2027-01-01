@@ -26,7 +26,6 @@ import com.qsr.customspd.actors.buffs.Buff;
 import com.qsr.customspd.actors.buffs.FireImbue;
 import com.qsr.customspd.actors.hero.Hero;
 import com.qsr.customspd.effects.particles.FlameParticle;
-import com.qsr.customspd.items.potions.AlchemicalCatalyst;
 import com.qsr.customspd.items.potions.exotic.PotionOfDragonsBreath;
 import com.qsr.customspd.assets.GeneralAsset;
 import com.watabou.noosa.audio.Sample;
@@ -58,10 +57,10 @@ public class ElixirOfDragonsBlood extends Elixir {
 	public static class Recipe extends com.qsr.customspd.items.Recipe.SimpleRecipe {
 		
 		{
-			inputs =  new Class[]{PotionOfDragonsBreath.class, AlchemicalCatalyst.class};
-			inQuantity = new int[]{1, 1};
+			inputs =  new Class[]{PotionOfDragonsBreath.class};
+			inQuantity = new int[]{1};
 			
-			cost = 6;
+			cost = 10;
 			
 			output = ElixirOfDragonsBlood.class;
 			outQuantity = 1;

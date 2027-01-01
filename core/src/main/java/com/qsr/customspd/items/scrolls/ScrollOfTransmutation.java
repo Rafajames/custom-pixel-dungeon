@@ -57,6 +57,7 @@ import com.watabou.utils.Reflection;
 public class ScrollOfTransmutation extends InventoryScroll {
 	
 	{
+		talentFactor = 2f;
 		icon = GeneralAsset.ITEM_ICON_SCROLL_TRANSMUTE;
 		
 		bones = true;

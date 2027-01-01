@@ -27,6 +27,8 @@ import com.qsr.customspd.items.Gold;
 import com.qsr.customspd.items.Item;
 import com.qsr.customspd.items.artifacts.Artifact;
 import com.qsr.customspd.items.weapon.missiles.MissileWeapon;
+import com.qsr.customspd.actors.hero.HeroClass;
+import com.qsr.customspd.items.Heap;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.FileUtils;
 import com.watabou.utils.Random;
@@ -42,9 +44,11 @@ public class Bones {
 	
 	private static final String LEVEL	= "level";
 	private static final String ITEM	= "item";
+	private static final String HERO	= "hero_class";
 
 	private static String level = "surface";
 	private static Item item;
+	private static HeroClass heroClass;
 	
 	public static void leave() {
 
@@ -61,6 +65,8 @@ public class Bones {
 		Bundle bundle = new Bundle();
 		bundle.put( LEVEL, level);
 		bundle.put( ITEM, item );
+		heroClass = Dungeon.hero.heroClass;
+		bundle.put( HERO, heroClass );
 
 		try {
 			FileUtils.bundleToFile( BONES_FILE, bundle );
@@ -129,6 +135,15 @@ public class Bones {
 		return item;
 	}
 
+	/** põe no andar o que o herói morto deixou, com uma lembrança da classe dele */
+	public static void place(com.qsr.customspd.levels.Level level, Item item, int cell) {
+		level.drop( item, cell ).setHauntedIfCursed().type = Heap.Type.REMAINS;
+		if (heroClass != null) {
+			level.drop( com.qsr.customspd.items.remains.RemainsItem.get(heroClass), cell );
+			heroClass = null;
+		}
+	}
+
 	public static Item get() {
 		if (level.equals("surface")) {
 
@@ -138,6 +153,7 @@ public class Bones {
 				level = bundle.getString( LEVEL );
 				if (!level.equals("surface") && !level.equals("0")) {
 					item = (Item) bundle.get(ITEM);
+					heroClass = bundle.contains(HERO) ? bundle.getEnum(HERO, HeroClass.class) : null;
 				}
 
 				return get();

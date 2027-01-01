@@ -22,6 +22,7 @@
 package com.qsr.customspd.actors.buffs;
 
 import com.qsr.customspd.Dungeon;
+import com.qsr.customspd.actors.Char;
 import com.qsr.customspd.actors.hero.Hero;
 import com.qsr.customspd.actors.hero.Talent;
 import com.qsr.customspd.assets.Asset;
@@ -53,10 +54,23 @@ public class HoldFast extends Buff {
 
 	public int armorBonus(){
 		if (pos == target.pos && target instanceof Hero){
-			return Random.NormalIntRange(0, 2* ((Hero) target).pointsInTalent(Talent.HOLD_FAST));
+			return Random.NormalIntRange(((Hero) target).pointsInTalent(Talent.HOLD_FAST), 2* ((Hero) target).pointsInTalent(Talent.HOLD_FAST));
 		} else {
 			detach();
 			return 0;
+		}
+	}
+
+	/** parado: combo e escudos gastam 50%/75%/100% mais devagar (Shattered 2.4) */
+	public static float buffDecayFactor(Char target){
+		HoldFast buff = target == null ? null : target.buff(HoldFast.class);
+		if (buff == null) return 1f;
+		if (target.pos != buff.pos || !(target instanceof Hero)) return 1f;
+		switch (((Hero) target).pointsInTalent(Talent.HOLD_FAST)){
+			case 1: return 0.5f;
+			case 2: return 0.25f;
+			case 3: return 0f;
+			default: return 1f;
 		}
 	}
 
@@ -72,7 +86,7 @@ public class HoldFast extends Buff {
 
 	@Override
 	public String desc() {
-		return Messages.get(this, "desc", 2*Dungeon.hero.pointsInTalent(Talent.HOLD_FAST));
+		return Messages.get(this, "desc", Dungeon.hero.pointsInTalent(Talent.HOLD_FAST), 2*Dungeon.hero.pointsInTalent(Talent.HOLD_FAST));
 	}
 
 	private static final String POS = "pos";

@@ -86,6 +86,7 @@ public abstract class InventorySpell extends Spell {
 				
 				Sample.INSTANCE.play( Assets.Sounds.READ );
 				Invisibility.dispel();
+				((InventorySpell)curItem).onUsed();
 				
 			} else {
 				curItem.collect( curUser.belongings.backpack );

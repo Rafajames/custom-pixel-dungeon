@@ -38,6 +38,7 @@ import com.qsr.customspd.utils.GLog;
 public class PhaseShift extends TargetedSpell {
 	
 	{
+		talentChance = 1f/8;
 		image = GeneralAsset.PHASE_SHIFT;
 
 		usesTargeting = true;
@@ -73,10 +74,10 @@ public class PhaseShift extends TargetedSpell {
 	public static class Recipe extends com.qsr.customspd.items.Recipe.SimpleRecipe {
 		
 		{
-			inputs =  new Class[]{ScrollOfTeleportation.class, ArcaneCatalyst.class};
-			inQuantity = new int[]{1, 1};
+			inputs =  new Class[]{ScrollOfTeleportation.class};
+			inQuantity = new int[]{1};
 			
-			cost = 4;
+			cost = 10;
 			
 			output = PhaseShift.class;
 			outQuantity = 8;

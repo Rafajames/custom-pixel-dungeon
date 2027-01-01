@@ -73,6 +73,7 @@ import com.watabou.utils.Bundle;
 import com.watabou.utils.Random;
 import com.watabou.utils.Reflection;
 
+import com.qsr.customspd.actors.hero.Talent;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -104,7 +105,7 @@ public class Potion extends Item {
 		}
 	};
 	
-	private static final HashSet<Class<?extends Potion>> mustThrowPots = new HashSet<>();
+	protected static final HashSet<Class<?extends Potion>> mustThrowPots = new HashSet<>();
 	static{
 		mustThrowPots.add(PotionOfToxicGas.class);
 		mustThrowPots.add(PotionOfLiquidFlame.class);
@@ -294,7 +295,12 @@ public class Potion extends Item {
 		Sample.INSTANCE.play( Assets.Sounds.DRINK );
 		
 		hero.sprite.operate( hero.pos );
+		if (!anonymous && Random.Float() < talentChance) Talent.onPotionUsed(hero, hero.pos, talentFactor);
 	}
+
+	//quanto os talentos de poção valem com esta, e a chance de valerem
+	protected float talentFactor = 1;
+	protected float talentChance = 1;
 	
 	@Override
 	protected void onThrow( int cell ) {
@@ -307,6 +313,7 @@ public class Potion extends Item {
 			Dungeon.level.pressCell( cell );
 			if (alchemistThrows()) com.qsr.customspd.james.Alchemist.burst( Dungeon.hero, com.qsr.customspd.james.Alchemist.kindOf(this), cell );
 			else shatter( cell );
+			if (!anonymous && Random.Float() < talentChance) Talent.onPotionUsed(Dungeon.hero, cell, talentFactor);
 			
 		}
 	}

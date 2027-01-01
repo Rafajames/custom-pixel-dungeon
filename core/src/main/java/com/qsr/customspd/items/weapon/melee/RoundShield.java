@@ -63,9 +63,18 @@ public class RoundShield extends MeleeWeapon {
 		}
 	}
 
+	private int abilityTurns(){
+		return Math.max(8, 5 + buffedLvl());
+	}
+
+	@Override
+	protected String abilityDesc() {
+		return Messages.get(this, "ability_desc", levelKnown ? abilityTurns() : 8);
+	}
+
 	@Override
 	protected void duelistAbility(Hero hero, Integer target) {
-		RoundShield.guardAbility(hero, 8, this);
+		RoundShield.guardAbility(hero, abilityTurns(), this);
 	}
 
 	public static void guardAbility(Hero hero, int duration, MeleeWeapon wep){

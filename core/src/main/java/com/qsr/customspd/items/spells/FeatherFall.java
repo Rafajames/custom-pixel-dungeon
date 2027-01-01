@@ -42,6 +42,7 @@ import kotlin.Pair;
 public class FeatherFall extends Spell {
 	
 	{
+		talentChance = 1f/2;
 		image = GeneralAsset.FEATHER_FALL;
 	}
 	
@@ -57,6 +58,7 @@ public class FeatherFall extends Spell {
 		detach( curUser.belongings.backpack );
 		updateQuickslot();
 		Invisibility.dispel();
+		onUsed();
 		hero.spendAndNext( 1f );
 	}
 	
@@ -93,10 +95,10 @@ public class FeatherFall extends Spell {
 	public static class Recipe extends com.qsr.customspd.items.Recipe.SimpleRecipe {
 		
 		{
-			inputs =  new Class[]{PotionOfLevitation.class, ArcaneCatalyst.class};
-			inQuantity = new int[]{1, 1};
+			inputs =  new Class[]{PotionOfLevitation.class};
+			inQuantity = new int[]{1};
 			
-			cost = 8;
+			cost = 10;
 			
 			output = FeatherFall.class;
 			outQuantity = 2;

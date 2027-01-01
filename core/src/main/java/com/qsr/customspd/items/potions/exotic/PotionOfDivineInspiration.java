@@ -41,6 +41,7 @@ import com.watabou.utils.Bundle;
 public class PotionOfDivineInspiration extends ExoticPotion {
 	
 	{
+		talentFactor = 2f;
 		icon = GeneralAsset.ITEM_ICON_POTION_DIVINE;
 	}
 

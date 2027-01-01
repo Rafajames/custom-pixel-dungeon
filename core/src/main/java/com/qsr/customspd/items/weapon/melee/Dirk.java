@@ -26,6 +26,7 @@ import com.qsr.customspd.actors.Char;
 import com.qsr.customspd.actors.hero.Hero;
 import com.qsr.customspd.actors.mobs.Mob;
 import com.qsr.customspd.assets.GeneralAsset;
+import com.qsr.customspd.messages.Messages;
 import com.watabou.utils.Random;
 
 public class Dirk extends MeleeWeapon {
@@ -65,14 +66,28 @@ public class Dirk extends MeleeWeapon {
 		return super.damageRoll(owner);
 	}
 
+	private int abilityTurns(){
+		return Math.max(8, 2 + buffedLvl());
+	}
+
 	@Override
-	public float abilityChargeUse(Hero hero, Char target) {
-		return 2*super.abilityChargeUse(hero, target);
+	protected String abilityDesc() {
+		return Messages.get(this, "ability_desc", levelKnown ? abilityTurns() : 8);
+	}
+
+	@Override
+	public String targetingPrompt() {
+		return Messages.get(this, "prompt_spot");
+	}
+
+	@Override
+	public boolean useTargeting() {
+		return false;
 	}
 
 	@Override
 	protected void duelistAbility(Hero hero, Integer target) {
-		Dagger.sneakAbility(hero, 8, this);
+		Dagger.sneakAbility(hero, target, 4, abilityTurns(), this);
 	}
 
 }

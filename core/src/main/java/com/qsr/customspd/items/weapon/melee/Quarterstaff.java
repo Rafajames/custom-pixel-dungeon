@@ -28,6 +28,7 @@ import com.qsr.customspd.actors.buffs.FlavourBuff;
 import com.qsr.customspd.actors.hero.Hero;
 import com.qsr.customspd.assets.Asset;
 import com.qsr.customspd.assets.GeneralAsset;
+import com.qsr.customspd.messages.Messages;
 import com.qsr.customspd.ui.BuffIndicator;
 
 import kotlin.Pair;
@@ -53,15 +54,19 @@ public class Quarterstaff extends MeleeWeapon {
 		return 2;	//2 extra defence
 	}
 
+	private int abilityTurns(){
+		return Math.max(5, 4 + buffedLvl());
+	}
+
 	@Override
-	public float abilityChargeUse(Hero hero, Char target) {
-		return 2*super.abilityChargeUse(hero, target);
+	protected String abilityDesc() {
+		return Messages.get(this, "ability_desc", levelKnown ? abilityTurns() : 5);
 	}
 
 	@Override
 	protected void duelistAbility(Hero hero, Integer target) {
 		beforeAbilityUsed(hero, null);
-		Buff.prolong(hero, DefensiveStance.class, 4f); //4 turns as using the ability is instant
+		Buff.prolong(hero, DefensiveStance.class, abilityTurns() - 1); //1 menos porque usar não gasta turno
 		hero.sprite.operate(hero.pos);
 		hero.next();
 		afterAbilityUsed(hero);

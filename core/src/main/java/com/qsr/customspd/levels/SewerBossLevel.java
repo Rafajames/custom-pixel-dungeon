@@ -148,7 +148,7 @@ public class SewerBossLevel extends SewerLevel {
 			do {
 				pos = pointToCell(roomEntrance.random());
 			} while (pos == entrance() || solid[pos]);
-			drop( item, pos ).setHauntedIfCursed().type = Heap.Type.REMAINS;
+			Bones.place( this, item, pos );
 		}
 	}
 

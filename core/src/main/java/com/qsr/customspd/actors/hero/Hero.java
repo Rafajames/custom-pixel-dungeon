@@ -554,6 +554,12 @@ public class Hero extends Char {
 		if (buff(Scimitar.SwordDance.class) != null){
 			accuracy *= 1.25f;
 		}
+
+		//Duelista, Agilidade restaurada: depois de uma poção, o próximo golpe de perto acerta mais
+		if (!(wep instanceof MissileWeapon) && buff(Talent.PotionAccuracyTracker.class) != null){
+			if (pointsInTalent(Talent.RESTORED_AGILITY) >= 2) return INFINITE_ACCURACY;
+			accuracy *= 3f;
+		}
 		
 		if (!RingOfForce.fightingUnarmed(this)) {
 			return (int)(attackSkill * accuracy * wep.accuracyFactor( this, target ));
@@ -1221,7 +1227,12 @@ public class Hero extends Char {
 			boolean hasKey = false;
 			int door = Dungeon.level.map[doorCell];
 			
-			if (door == Terrain.LOCKED_DOOR
+			if (door == Terrain.HERO_LKD_DR) {
+
+				//trancada pela Chave de Osso: o herói sempre abre
+				hasKey = true;
+
+			} else if (door == Terrain.LOCKED_DOOR
 					&& Notes.keyCount(new IronKey(Dungeon.levelName)) > 0) {
 				
 				hasKey = true;
@@ -1377,8 +1388,8 @@ public class Hero extends Char {
 			if (heroClass.base() != HeroClass.DUELIST
 					&& hasTalent(Talent.AGGRESSIVE_BARRIER)
 					&& buff(Talent.AggressiveBarrierCooldown.class) == null
-					&& (HP / (float)HT) < 0.20f*(1+pointsInTalent(Talent.AGGRESSIVE_BARRIER))){
-				Buff.affect(this, Barrier.class).setShield(3);
+					&& (HP / (float)HT) <= Math.max(0.5f, 0.20f*(1+pointsInTalent(Talent.AGGRESSIVE_BARRIER)))){
+				Buff.affect(this, Barrier.class).setShield(1 + 2*pointsInTalent(Talent.AGGRESSIVE_BARRIER));
 				Buff.affect(this, Talent.AggressiveBarrierCooldown.class, 50f);
 			}
 			sprite.attack( enemy.pos );
@@ -1809,6 +1820,12 @@ public class Hero extends Char {
 				light.detach();
 				delay = 0;
 			}
+			//Pressa Letal da Duelista: estes passos não gastam turno
+			com.qsr.customspd.actors.buffs.GreaterHaste greater = buff(com.qsr.customspd.actors.buffs.GreaterHaste.class);
+			if (greater != null && delay > 0){
+				greater.spendMove();
+				delay = 0;
+			}
 			spend( delay );
 			justMoved = true;
 			
@@ -1895,7 +1912,7 @@ public class Hero extends Char {
 				curAction = new HeroAction.OpenChest( cell );
 			}
 			
-		} else if (Dungeon.level.map[cell] == Terrain.LOCKED_DOOR || Dungeon.level.map[cell] == Terrain.CRYSTAL_DOOR || Dungeon.level.map[cell] == Terrain.LOCKED_EXIT) {
+		} else if (Dungeon.level.map[cell] == Terrain.LOCKED_DOOR || Dungeon.level.map[cell] == Terrain.HERO_LKD_DR || Dungeon.level.map[cell] == Terrain.CRYSTAL_DOOR || Dungeon.level.map[cell] == Terrain.LOCKED_EXIT) {
 			
 			curAction = new HeroAction.Unlock( cell );
 			
@@ -2307,6 +2324,7 @@ public class Hero extends Char {
 		
 		Invisibility.dispel();
 		spend( attackDelay() );
+		Talent.PotionAccuracyTracker.use(this);
 
 		if (hit && subClass == HeroSubClass.GLADIATOR && wasEnemy){
 			Buff.affect( this, Combo.class ).hit( enemy );
@@ -2348,7 +2366,9 @@ public class Hero extends Char {
 			
 			if (Dungeon.level.distance(pos, doorCell) <= 1) {
 				boolean hasKey = true;
-				if (door == Terrain.LOCKED_DOOR) {
+				if (door == Terrain.HERO_LKD_DR) {
+					Level.set(doorCell, Terrain.DOOR);
+				} else if (door == Terrain.LOCKED_DOOR) {
 					hasKey = Notes.remove(new IronKey(Dungeon.levelName)) || com.qsr.customspd.james.MasterKey.use(this);
 					if (hasKey) Level.set(doorCell, Terrain.DOOR);
 				} else if (door == Terrain.CRYSTAL_DOOR) {

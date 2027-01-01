@@ -39,6 +39,7 @@ import com.qsr.customspd.utils.GLog;
 public class MagicalInfusion extends InventorySpell {
 	
 	{
+		talentFactor = 2f;
 		image = GeneralAsset.MAGIC_INFUSE;
 
 		unique = true;
@@ -84,10 +85,10 @@ public class MagicalInfusion extends InventorySpell {
 	public static class Recipe extends com.qsr.customspd.items.Recipe.SimpleRecipe {
 		
 		{
-			inputs =  new Class[]{ScrollOfUpgrade.class, ArcaneCatalyst.class};
-			inQuantity = new int[]{1, 1};
+			inputs =  new Class[]{ScrollOfUpgrade.class};
+			inQuantity = new int[]{1};
 			
-			cost = 4;
+			cost = 12;
 			
 			output = MagicalInfusion.class;
 			outQuantity = 1;

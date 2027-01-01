@@ -31,6 +31,7 @@ import com.qsr.customspd.assets.GeneralAsset;
 public class WarHammer extends MeleeWeapon {
 
 	{
+		boostBase = 6; boostPerLvl = 1.5f; oldBoost = 0.30f;
 		image = GeneralAsset.WAR_HAMMER;
 		hitSound = Assets.Sounds.HIT_CRUSH;
 		hitSoundPitch = 1f;
@@ -61,7 +62,7 @@ public class WarHammer extends MeleeWeapon {
 
 	@Override
 	protected void duelistAbility(Hero hero, Integer target) {
-		Mace.heavyBlowAbility(hero, target, 1.30f, this);
+		Mace.heavyBlowAbility(hero, target, 1.30f, abilityBoost(), this);
 	}
 
 }

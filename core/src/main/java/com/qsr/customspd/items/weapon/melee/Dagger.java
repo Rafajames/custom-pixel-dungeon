@@ -33,6 +33,13 @@ import com.qsr.customspd.effects.CellEmitter;
 import com.qsr.customspd.effects.Speck;
 import com.qsr.customspd.assets.GeneralAsset;
 import com.watabou.noosa.audio.Sample;
+import com.qsr.customspd.messages.Messages;
+import com.qsr.customspd.levels.Terrain;
+import com.qsr.customspd.levels.features.Door;
+import com.qsr.customspd.scenes.GameScene;
+import com.qsr.customspd.utils.BArray;
+import com.qsr.customspd.utils.GLog;
+import com.watabou.utils.PathFinder;
 import com.watabou.utils.Random;
 
 public class Dagger extends MeleeWeapon {
@@ -74,22 +81,59 @@ public class Dagger extends MeleeWeapon {
 		return super.damageRoll(owner);
 	}
 
+	private int abilityTurns(){
+		return Math.max(10, 2 + buffedLvl());
+	}
+
 	@Override
-	public float abilityChargeUse(Hero hero, Char target) {
-		return 2*super.abilityChargeUse(hero, target);
+	protected String abilityDesc() {
+		return Messages.get(this, "ability_desc", levelKnown ? abilityTurns() : 10);
+	}
+
+	@Override
+	public String targetingPrompt() {
+		return Messages.get(this, "prompt_spot");
+	}
+
+	@Override
+	public boolean useTargeting() {
+		return false;
 	}
 
 	@Override
 	protected void duelistAbility(Hero hero, Integer target) {
-		sneakAbility(hero, 10, this);
+		sneakAbility(hero, target, 5, abilityTurns(), this);
 	}
 
-	public static void sneakAbility(Hero hero, int invisTurns, MeleeWeapon wep){
+	/** some num lugar perto e aparece invisível; escolher o próprio lugar só deixa invisível, como antes */
+	public static void sneakAbility(Hero hero, Integer target, int maxDist, int invisTurns, MeleeWeapon wep){
+		if (target == null) return;
+
+		if (target != hero.pos) {
+			PathFinder.buildDistanceMap(hero.pos, BArray.or(Dungeon.level.passable, Dungeon.level.avoid, null), maxDist);
+			if (PathFinder.distance[target] == Integer.MAX_VALUE || !Dungeon.level.heroFOV[target] || hero.rooted
+					|| Actor.findChar(target) != null) {
+				GLog.w(Messages.get(wep, "ability_bad_position"));
+				return;
+			}
+		}
+
 		wep.beforeAbilityUsed(hero, null);
 		Buff.affect(hero, Invisibility.class, invisTurns);
-		hero.spendAndNext(Actor.TICK);
-		CellEmitter.get( Dungeon.hero.pos ).burst( Speck.factory( Speck.WOOL ), 6 );
+		CellEmitter.get( hero.pos ).burst( Speck.factory( Speck.WOOL ), 6 );
+		if (target != hero.pos) {
+			hero.sprite.turnTo(hero.pos, target);
+			if (Dungeon.level.map[hero.pos] == Terrain.OPEN_DOOR) Door.leave(hero.pos);
+			hero.pos = target;
+			Dungeon.level.occupyCell(hero);
+			Dungeon.observe();
+			GameScene.updateFog();
+			hero.checkVisibleMobs();
+			hero.sprite.place(hero.pos);
+			CellEmitter.get( hero.pos ).burst( Speck.factory( Speck.WOOL ), 6 );
+		}
 		Sample.INSTANCE.play( Assets.Sounds.PUFF );
+		hero.next();
 		wep.afterAbilityUsed(hero);
 	}
 

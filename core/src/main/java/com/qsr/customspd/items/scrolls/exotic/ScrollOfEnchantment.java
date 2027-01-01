@@ -51,6 +51,7 @@ import com.watabou.noosa.audio.Sample;
 public class ScrollOfEnchantment extends ExoticScroll {
 	
 	{
+		talentFactor = 2f;
 		icon = GeneralAsset.ITEM_ICON_SCROLL_ENCHANT;
 
 		unique = true;

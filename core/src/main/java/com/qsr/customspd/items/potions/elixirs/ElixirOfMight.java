@@ -26,7 +26,6 @@ import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.buffs.Buff;
 import com.qsr.customspd.actors.hero.Hero;
 import com.qsr.customspd.assets.Asset;
-import com.qsr.customspd.items.potions.AlchemicalCatalyst;
 import com.qsr.customspd.items.potions.PotionOfStrength;
 import com.qsr.customspd.messages.Messages;
 import com.qsr.customspd.sprites.CharSprite;
@@ -41,6 +40,7 @@ import kotlin.Pair;
 public class ElixirOfMight extends Elixir {
 
 	{
+		talentFactor = 2f;
 		image = GeneralAsset.ELIXIR_MIGHT;
 
 		unique = true;
@@ -77,10 +77,10 @@ public class ElixirOfMight extends Elixir {
 	public static class Recipe extends com.qsr.customspd.items.Recipe.SimpleRecipe {
 		
 		{
-			inputs =  new Class[]{PotionOfStrength.class, AlchemicalCatalyst.class};
-			inQuantity = new int[]{1, 1};
+			inputs =  new Class[]{PotionOfStrength.class};
+			inQuantity = new int[]{1};
 			
-			cost = 6;
+			cost = 16;
 			
 			output = ElixirOfMight.class;
 			outQuantity = 1;

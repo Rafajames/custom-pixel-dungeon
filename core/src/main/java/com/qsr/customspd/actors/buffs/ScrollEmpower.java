@@ -38,7 +38,17 @@ public class ScrollEmpower extends Buff {
 		type = buffType.POSITIVE;
 	}
 
-	private int left;
+	private int left;	//talento da faixa 3: +3 níveis
+	private int inscribed;	//talento da faixa 2: +2 níveis
+
+	public int levels(){
+		return left > 0 ? 3 : 2;
+	}
+
+	public void inscribe( int zaps ){
+		inscribed = Math.max(inscribed, zaps);
+		Item.updateQuickslot();
+	}
 
 	public void reset(){
 		left = Dungeon.hero.pointsInTalent(Talent.EMPOWERING_SCROLLS);
@@ -46,8 +56,9 @@ public class ScrollEmpower extends Buff {
 	}
 
 	public void use(){
-		left--;
-		if (left <= 0){
+		if (left > 0) left--;
+		else inscribed--;
+		if (left <= 0 && inscribed <= 0){
 			detach();
 		}
 	}
@@ -70,30 +81,33 @@ public class ScrollEmpower extends Buff {
 
 	@Override
 	public float iconFadePercent() {
-		return Math.max(0, (3f - left) / 3f);
+		return Math.max(0, (3f - left - inscribed) / 3f);
 	}
 
 	@Override
 	public String iconTextDisplay() {
-		return Integer.toString(left);
+		return Integer.toString(left + inscribed);
 	}
 
 	@Override
 	public String desc() {
-		return Messages.get(this, "desc", 3, left);
+		return Messages.get(this, "desc", levels(), left > 0 ? left : inscribed);
 	}
 
 	private static final String LEFT = "left";
+	private static final String INSCRIBED = "inscribed";
 
 	@Override
 	public void storeInBundle(Bundle bundle) {
 		super.storeInBundle(bundle);
 		bundle.put(LEFT, left);
+		bundle.put(INSCRIBED, inscribed);
 	}
 
 	@Override
 	public void restoreFromBundle(Bundle bundle) {
 		super.restoreFromBundle(bundle);
 		left = bundle.getInt(LEFT);
+		inscribed = bundle.getInt(INSCRIBED);
 	}
 }

@@ -197,7 +197,7 @@ public class HallsBossLevel extends Level {
 			do {
 				pos = randomRespawnCell(null);
 			} while (pos == entrance());
-			drop( item, pos ).setHauntedIfCursed().type = Heap.Type.REMAINS;
+			Bones.place( this, item, pos );
 		}
 	}
 

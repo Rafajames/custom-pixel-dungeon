@@ -30,6 +30,7 @@ import com.qsr.customspd.messages.Messages;
 public class Katana extends MeleeWeapon {
 
 	{
+		boostBase = 8; boostPerLvl = 2f; oldBoost = 0.35f;
 		image = GeneralAsset.KATANA;
 		hitSound = Assets.Sounds.HIT_SLASH;
 		hitSoundPitch = 1.1f;
@@ -55,6 +56,6 @@ public class Katana extends MeleeWeapon {
 
 	@Override
 	protected void duelistAbility(Hero hero, Integer target) {
-		Rapier.lungeAbility(hero, target, 1.35f, 0, this);
+		Rapier.lungeAbility(hero, target, 1.35f, abilityBoost(), this);
 	}
 }

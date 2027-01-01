@@ -40,6 +40,7 @@ import com.watabou.utils.PathFinder;
 public class Rapier extends MeleeWeapon {
 
 	{
+		boostBase = 5; boostPerLvl = 1.5f; oldBoost = 0.00f;
 		image = GeneralAsset.RAPIER;
 		hitSound = Assets.Sounds.HIT_SLASH;
 		hitSoundPitch = 1.3f;
@@ -67,9 +68,7 @@ public class Rapier extends MeleeWeapon {
 
 	@Override
 	protected void duelistAbility(Hero hero, Integer target) {
-		//+(3+lvl) damage, equivalent to +67% damage, but more consistent
-		int dmgBoost = augment.damageFactor(3 + level());
-		lungeAbility(hero, target, 1, dmgBoost, this);
+		lungeAbility(hero, target, 1, abilityBoost(), this);
 	}
 
 	public static void lungeAbility(Hero hero, Integer target, float dmgMulti, int dmgBoost, MeleeWeapon wep){

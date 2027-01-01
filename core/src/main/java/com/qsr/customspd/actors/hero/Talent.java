@@ -108,7 +108,7 @@ public enum Talent {
 	//Mage T2
 	ENERGIZING_MEAL(GeneralAsset.TALENT_ICON_ENERGIZING_MEAL), ENERGIZING_UPGRADE(GeneralAsset.TALENT_ICON_ENERGIZING_UPGRADE), WAND_PRESERVATION(GeneralAsset.TALENT_ICON_WAND_PRESERVATION), ARCANE_VISION(GeneralAsset.TALENT_ICON_ARCANE_VISION), SHIELD_BATTERY(GeneralAsset.TALENT_ICON_SHIELD_BATTERY),
 	//Mage T3
-	EMPOWERING_SCROLLS(GeneralAsset.TALENT_ICON_EMPOWERING_SCROLLS, 3), ALLY_WARP(GeneralAsset.TALENT_ICON_ALLY_WARP, 3),
+	EMPOWERING_SCROLLS(GeneralAsset.TALENT_ICON_EMPOWERING_SCROLLS, 3), DESPERATE_POWER(GeneralAsset.TALENT_ICON_DESPERATE_POWER, 3), ALLY_WARP(GeneralAsset.TALENT_ICON_ALLY_WARP, 3),
 	//Battlemage T3
 	EMPOWERED_STRIKE(GeneralAsset.TALENT_ICON_EMPOWERED_STRIKE, 3), MYSTICAL_CHARGE(GeneralAsset.TALENT_ICON_MYSTICAL_CHARGE, 3), EXCESS_CHARGE(GeneralAsset.TALENT_ICON_EXCESS_CHARGE, 3),
 	//Warlock T3
@@ -408,6 +408,31 @@ public enum Talent {
 		public float iconFadePercent() { return Math.max(0, visualcooldown() / 50); }
 	};
 	public static class RestoredAgilityTracker extends FlavourBuff{};
+	/** depois de uma poção, os próximos golpes de perto acertam mais (Duelista) */
+	public static class PotionAccuracyTracker extends FlavourBuff{
+		public int uses = 1;
+		{ type = buffType.POSITIVE; }
+		public Pair<Asset, Asset> icon() { return BuffIndicator.INVERT_MARK; }
+		public void tintIcon(Image icon) { icon.hardlight(0.5f, 0f, 1f); }
+		public float iconFadePercent() { return GameMath.gate(0, 1f - (visualcooldown() / 5), 1); }
+
+		public static void use( Hero hero ){
+			PotionAccuracyTracker t = hero.buff(PotionAccuracyTracker.class);
+			if (t != null && --t.uses <= 0) t.detach();
+		}
+
+		private static final String USES = "uses";
+		@Override
+		public void storeInBundle(Bundle bundle) {
+			super.storeInBundle(bundle);
+			bundle.put(USES, uses);
+		}
+		@Override
+		public void restoreFromBundle(Bundle bundle) {
+			super.restoreFromBundle(bundle);
+			uses = bundle.getInt(USES);
+		}
+	};
 	public static class LethalHasteCooldown extends FlavourBuff{
 		public Pair<Asset, Asset> icon() { return BuffIndicator.TIME; }
 		public void tintIcon(Image icon) { icon.hardlight(0.35f, 0f, 0.7f); }
@@ -461,6 +486,20 @@ public enum Talent {
 		public Pair<Asset, Asset> icon() { return BuffIndicator.INVERT_MARK; }
 		public void tintIcon(Image icon) { icon.hardlight(1f, 1f, 0.0f); }
 		public float iconFadePercent() { return Math.max(0, 1f - (visualcooldown() / 5)); }
+	};
+	public static class VariedChargeTracker extends Buff{
+		public Class weapon;
+		private static final String WEAPON = "weapon";
+		@Override
+		public void storeInBundle(Bundle bundle) {
+			super.storeInBundle(bundle);
+			bundle.put(WEAPON, weapon);
+		}
+		@Override
+		public void restoreFromBundle(Bundle bundle) {
+			super.restoreFromBundle(bundle);
+			if (bundle.contains(WEAPON)) weapon = bundle.getClass(WEAPON);
+		}
 	};
 	public static class CombinedLethalityAbilityTracker extends FlavourBuff{
 		public MeleeWeapon weapon;
@@ -607,7 +646,7 @@ public enum Talent {
 			Dungeon.observe();
 		}
 
-		if (talent == SECONDARY_CHARGE || talent == TWIN_UPGRADES){
+		if (talent == SECONDARY_CHARGE || talent == TWIN_UPGRADES || talent == DESPERATE_POWER){
 			Item.updateQuickslot();
 		}
 
@@ -742,7 +781,11 @@ public enum Talent {
 		return factor;
 	}
 
+	//a cura já dá o efeito maior destes talentos: onPotionUsed não repete
+	private static boolean healingUsed = false;
+
 	public static void onHealingPotionUsed( Hero hero ){
+		healingUsed = true;
 		if (hero.hasTalent(RESTORED_WILLPOWER)){
 			if (hero.heroClass.base() == HeroClass.WARRIOR) {
 				BrokenSeal.WarriorShield shield = hero.buff(BrokenSeal.WarriorShield.class);
@@ -750,48 +793,90 @@ public enum Talent {
 					int shieldToGive = Math.round(shield.maxShield() * 0.33f * (1 + hero.pointsInTalent(RESTORED_WILLPOWER)));
 					shield.supercharge(shieldToGive);
 				}
+				potionShield(hero, 1f);
 			} else {
 				int shieldToGive = Math.round( hero.HT * (0.025f * (1+hero.pointsInTalent(RESTORED_WILLPOWER))));
 				Buff.affect(hero, Barrier.class).setShield(shieldToGive);
 			}
 		}
 		if (hero.hasTalent(RESTORED_NATURE)){
-			ArrayList<Integer> grassCells = new ArrayList<>();
-			for (int i : PathFinder.NEIGHBOURS8){
-				grassCells.add(hero.pos+i);
-			}
-			Random.shuffle(grassCells);
-			for (int cell : grassCells){
-				Char ch = Actor.findChar(cell);
-				if (ch != null && ch.alignment == Char.Alignment.ENEMY){
-					Buff.affect(ch, Roots.class, 1f + hero.pointsInTalent(RESTORED_NATURE));
-				}
-				if (Dungeon.level.map[cell] == Terrain.EMPTY ||
-						Dungeon.level.map[cell] == Terrain.EMBERS ||
-						Dungeon.level.map[cell] == Terrain.EMPTY_DECO){
-					Level.set(cell, Terrain.GRASS);
-					GameScene.updateMap(cell);
-				}
-				CellEmitter.get(cell).burst(LeafParticle.LEVEL_SPECIFIC, 4);
-			}
-			if (hero.pointsInTalent(RESTORED_NATURE) == 1){
-				grassCells.remove(0);
-				grassCells.remove(0);
-				grassCells.remove(0);
-			}
-			for (int cell : grassCells){
-				int t = Dungeon.level.map[cell];
-				if ((t == Terrain.EMPTY || t == Terrain.EMPTY_DECO || t == Terrain.EMBERS
-						|| t == Terrain.GRASS || t == Terrain.FURROWED_GRASS)
-						&& Dungeon.level.plants.get(cell) == null){
-					Level.set(cell, Terrain.HIGH_GRASS);
-					GameScene.updateMap(cell);
-				}
-			}
-			Dungeon.observe();
+			//5/8 cells, 2/3 turns
+			growGrass(hero, hero.pos, hero.pointsInTalent(RESTORED_NATURE) == 1 ? 5 : 8, 1f + hero.pointsInTalent(RESTORED_NATURE));
 		}
 		if (hero.hasTalent(RESTORED_AGILITY)){
-			Buff.prolong(hero, RestoredAgilityTracker.class, hero.cooldown());
+			potionAgility(hero, 1f);
+		}
+	}
+
+	/** qualquer poção bebida ou jogada (Shattered 2.5); factor 2 nas raras: Força, Experiência e as feitas delas */
+	public static void onPotionUsed( Hero hero, int cell, float factor ){
+		boolean heal = healingUsed;
+		healingUsed = false;
+		if (hero == null || heal) return;
+		if (hero.hasTalent(RESTORED_WILLPOWER)) potionShield(hero, factor);
+		if (hero.hasTalent(RESTORED_NATURE)){
+			//4/6 cells, 1/2 turns
+			int points = hero.pointsInTalent(RESTORED_NATURE);
+			growGrass(hero, cell, (int)(factor * (2 + 2*points)), factor * points);
+		}
+		if (hero.hasTalent(RESTORED_AGILITY)) potionAgility(hero, factor);
+	}
+
+	// 6.5/10% of max HP
+	private static void potionShield( Hero hero, float factor ){
+		int shield = Math.round( factor * hero.HT * (0.03f + 0.035f*hero.pointsInTalent(RESTORED_WILLPOWER)));
+		Buff.affect(hero, Barrier.class).setShield(shield);
+	}
+
+	private static void potionAgility( Hero hero, float factor ){
+		//bebendo, o turno já foi gasto; jogando, ele só é gasto depois daqui
+		Buff.prolong(hero, RestoredAgilityTracker.class, Math.max(1f, hero.cooldown()) + factor - 1f);
+		Buff.prolong(hero, PotionAccuracyTracker.class, 5f).uses = Math.round(factor);
+	}
+
+	private static void growGrass( Hero hero, int center, int amount, float roots ){
+		ArrayList<Integer> grassCells = new ArrayList<>();
+		for (int i : center == hero.pos ? PathFinder.NEIGHBOURS8 : PathFinder.NEIGHBOURS9){
+			if (Dungeon.level.insideMap(center+i)) grassCells.add(center+i);
+		}
+		Random.shuffle(grassCells);
+		for (int cell : grassCells){
+			Char ch = Actor.findChar(cell);
+			if (ch != null && ch.alignment == Char.Alignment.ENEMY){
+				Buff.affect(ch, Roots.class, roots);
+			}
+			if (Dungeon.level.map[cell] == Terrain.EMPTY ||
+					Dungeon.level.map[cell] == Terrain.EMBERS ||
+					Dungeon.level.map[cell] == Terrain.EMPTY_DECO){
+				Level.set(cell, Terrain.GRASS);
+				GameScene.updateMap(cell);
+			}
+			CellEmitter.get(cell).burst(LeafParticle.LEVEL_SPECIFIC, 4);
+		}
+		while (grassCells.size() > amount) grassCells.remove(0);
+		for (int cell : grassCells){
+			int t = Dungeon.level.map[cell];
+			if ((t == Terrain.EMPTY || t == Terrain.EMPTY_DECO || t == Terrain.EMBERS
+					|| t == Terrain.GRASS || t == Terrain.FURROWED_GRASS)
+					&& Dungeon.level.plants.get(cell) == null){
+				Level.set(cell, Terrain.HIGH_GRASS);
+				GameScene.updateMap(cell);
+			}
+		}
+		Dungeon.observe();
+	}
+
+	/** qualquer pergaminho lido ou feitiço usado (Shattered 2.5); factor 2 em Melhoria, Transmutação e os feitos deles */
+	public static void onMagicUsed( Hero hero, float factor ){
+		if (hero == null) return;
+		if (hero.hasTalent(ENERGIZING_UPGRADE)){
+			// 2/3 zaps with +2 levels
+			Buff.affect(hero, com.qsr.customspd.actors.buffs.ScrollEmpower.class).inscribe((int)(factor * (1 + hero.pointsInTalent(ENERGIZING_UPGRADE))));
+		}
+		if (hero.hasTalent(MYSTICAL_UPGRADE)){
+			// 3/5 turns
+			Buff.affect(hero, com.qsr.customspd.actors.buffs.Invisibility.class, factor * (1 + 2*hero.pointsInTalent(MYSTICAL_UPGRADE)));
+			Sample.INSTANCE.play( com.qsr.customspd.Assets.Sounds.MELD );
 		}
 	}
 
@@ -947,7 +1032,7 @@ public enum Talent {
 				}
 			} else if (hero.buff(DeadlyFollowupTracker.class) != null
 					&& hero.buff(DeadlyFollowupTracker.class).object == enemy.id()){
-				dmg = Math.round(dmg * (1.0f + .08f*hero.pointsInTalent(DEADLY_FOLLOWUP)));
+				dmg = Math.round(dmg * (1.0f + .1f*hero.pointsInTalent(DEADLY_FOLLOWUP)));
 			}
 		}
 
@@ -1069,7 +1154,7 @@ public enum Talent {
 				Collections.addAll(tierTalents, HOLD_FAST, STRONGMAN);
 				break;
 			case MAGE:
-				Collections.addAll(tierTalents, EMPOWERING_SCROLLS, ALLY_WARP);
+				Collections.addAll(tierTalents, EMPOWERING_SCROLLS, DESPERATE_POWER, ALLY_WARP);
 				break;
 			case ROGUE:
 				Collections.addAll(tierTalents, ENHANCED_RINGS, LIGHT_CLOAK);

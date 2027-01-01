@@ -39,6 +39,7 @@ import com.watabou.noosa.audio.Sample;
 public class PotionOfMastery extends ExoticPotion {
 	
 	{
+		talentFactor = 2f;
 		icon = GeneralAsset.ITEM_ICON_POTION_MASTERY;
 
 		unique = true;

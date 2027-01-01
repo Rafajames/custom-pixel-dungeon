@@ -31,6 +31,7 @@ import com.qsr.customspd.assets.GeneralAsset;
 public class HandAxe extends MeleeWeapon {
 
 	{
+		boostBase = 4; boostPerLvl = 1.5f; oldBoost = 0.45f;
 		image = GeneralAsset.HAND_AXE;
 		hitSound = Assets.Sounds.HIT_SLASH;
 		hitSoundPitch = 1f;
@@ -61,7 +62,7 @@ public class HandAxe extends MeleeWeapon {
 
 	@Override
 	protected void duelistAbility(Hero hero, Integer target) {
-		Mace.heavyBlowAbility(hero, target, 1.45f, this);
+		Mace.heavyBlowAbility(hero, target, 1.45f, abilityBoost(), this);
 	}
 
 }

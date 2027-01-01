@@ -30,6 +30,7 @@ import com.qsr.customspd.assets.GeneralAsset;
 public class WornShortsword extends MeleeWeapon {
 
 	{
+		boostBase = 3; boostPerLvl = 1f; oldBoost = 0.33f;
 		image = GeneralAsset.WORN_SHORTSWORD;
 		hitSound = Assets.Sounds.HIT_SLASH;
 		hitSoundPitch = 1.1f;
@@ -55,7 +56,7 @@ public class WornShortsword extends MeleeWeapon {
 
 	@Override
 	protected void duelistAbility(Hero hero, Integer target) {
-		Sword.cleaveAbility(hero, target, 1.33f, this);
+		Sword.cleaveAbility(hero, target, 1.33f, abilityBoost(), this);
 	}
 
 }

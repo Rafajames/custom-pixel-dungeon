@@ -41,6 +41,7 @@ import com.qsr.customspd.utils.GLog;
 public class ScrollOfUpgrade extends InventoryScroll {
 	
 	{
+		talentFactor = 2f;
 		icon = GeneralAsset.ITEM_ICON_SCROLL_UPGRADE;
 		preferredBag = Belongings.Backpack.class;
 

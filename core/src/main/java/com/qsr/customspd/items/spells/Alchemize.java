@@ -41,6 +41,7 @@ import com.watabou.noosa.audio.Sample;
 public class Alchemize extends Spell {
 	
 	{
+		talentChance = 1f/8;
 		image = GeneralAsset.ALCHEMIZE;
 	}
 
@@ -58,18 +59,41 @@ public class Alchemize extends Spell {
 	}
 
 	//TODO also allow alchemical catalyst? Or save that for an elixir/brew?
-	public static class Recipe extends com.qsr.customspd.items.Recipe.SimpleRecipe {
+	public static class Recipe extends com.qsr.customspd.items.Recipe {
 
-		{
-			inputs =  new Class[]{ArcaneCatalyst.class};
-			inQuantity = new int[]{1};
-			
-			cost = 2;
-			
-			output = Alchemize.class;
-			outQuantity = 8;
+		private static final int OUT_QUANTITY = 8;
+
+		@Override
+		public boolean testIngredients(java.util.ArrayList<Item> ingredients) {
+			if (ingredients.size() != 2) return false;
+
+			if (ingredients.get(0) instanceof com.qsr.customspd.plants.Plant.Seed && ingredients.get(1) instanceof com.qsr.customspd.items.stones.Runestone){
+				return true;
+			}
+
+			if (ingredients.get(0) instanceof com.qsr.customspd.items.stones.Runestone && ingredients.get(1) instanceof com.qsr.customspd.plants.Plant.Seed){
+				return true;
+			}
+
+			return false;
 		}
-		
+
+		@Override
+		public int cost(java.util.ArrayList<Item> ingredients) {
+			return 2;
+		}
+
+		@Override
+		public Item brew(java.util.ArrayList<Item> ingredients) {
+			ingredients.get(0).quantity(ingredients.get(0).quantity()-1);
+			ingredients.get(1).quantity(ingredients.get(1).quantity()-1);
+			return sampleOutput(null);
+		}
+
+		@Override
+		public Item sampleOutput(java.util.ArrayList<Item> ingredients) {
+			return new Alchemize().quantity(OUT_QUANTITY);
+		}
 	}
 
 	private static WndBag.ItemSelector itemSelector = new WndBag.ItemSelector() {

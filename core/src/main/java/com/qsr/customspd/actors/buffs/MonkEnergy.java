@@ -319,13 +319,13 @@ public class MonkEnergy extends Buff implements ActionIndicator.Action {
 			@Override
 			public int cooldown() {
 				//1 less turn as no time is spent flurrying
-				return Dungeon.hero.buff(JustHitTracker.class) != null ? 0 : 5;
+				return Dungeon.hero.buff(JustHitTracker.class) != null ? 0 : 1;
 			}
 
 			@Override
 			public String desc() {
 				//hero unarmed damage
-				return Messages.get(this, "desc", 1, Dungeon.hero.STR()-8);
+				return Messages.get(this, "desc", 2, Math.round(1.5f*(Dungeon.hero.STR()-8)));
 			}
 
 			@Override
@@ -360,13 +360,13 @@ public class MonkEnergy extends Buff implements ActionIndicator.Action {
 					@Override
 					public void call() {
 						AttackIndicator.target(enemy);
-						hero.attack(enemy, 1, 0, Char.INFINITE_ACCURACY);
+						hero.attack(enemy, 1.5f, 0, Char.INFINITE_ACCURACY);
 
 						if (enemy.isAlive()){
 							hero.sprite.attack(enemy.pos, new Callback() {
 								@Override
 								public void call() {
-									hero.attack(enemy, 1, 0, Char.INFINITE_ACCURACY);
+									hero.attack(enemy, 1.5f, 0, Char.INFINITE_ACCURACY);
 									Invisibility.dispel();
 									hero.next();
 									tracker.detach();
@@ -405,8 +405,7 @@ public class MonkEnergy extends Buff implements ActionIndicator.Action {
 
 			@Override
 			public int cooldown() {
-				//1 less if focus was instant
-				return Buff.affect(Dungeon.hero, MonkEnergy.class).abilitiesEmpowered(Dungeon.hero) ? 5 : 6;
+				return 0; //só a energia limita (Shattered 2.5)
 			}
 
 			@Override
@@ -465,7 +464,7 @@ public class MonkEnergy extends Buff implements ActionIndicator.Action {
 
 			@Override
 			public int cooldown() {
-				return 5; //1 less turn as no time is spent dashing
+				return 0;
 			}
 
 			@Override
@@ -479,9 +478,9 @@ public class MonkEnergy extends Buff implements ActionIndicator.Action {
 					return;
 				}
 
-				int range = 3;
+				int range = 4;
 				if (Buff.affect(hero, MonkEnergy.class).abilitiesEmpowered(hero)){
-					range += 3;
+					range += 4;
 				}
 
 				if (Dungeon.level.distance(hero.pos, target) > range){
@@ -526,13 +525,14 @@ public class MonkEnergy extends Buff implements ActionIndicator.Action {
 
 			@Override
 			public int cooldown() {
-				return 6;
+				return 0;
 			}
 
 			@Override
 			public String desc() {
-				//3x hero unarmed damage
-				return Messages.get(this, "desc", 3, 3*(Dungeon.hero.STR()-8));
+				//6x, or 9x if empowered
+				int mult = Buff.affect(Dungeon.hero, MonkEnergy.class).abilitiesEmpowered(Dungeon.hero) ? 9 : 6;
+				return Messages.get(this, "desc", mult, mult*(Dungeon.hero.STR()-8));
 			}
 
 			@Override
@@ -565,7 +565,7 @@ public class MonkEnergy extends Buff implements ActionIndicator.Action {
 						AttackIndicator.target(enemy);
 						boolean empowered = Buff.affect(hero, MonkEnergy.class).abilitiesEmpowered(hero);
 
-						if (hero.attack(enemy, empowered ? 4.5f : 3f, 0, Char.INFINITE_ACCURACY)){
+						if (hero.attack(enemy, empowered ? 9f : 6f, 0, Char.INFINITE_ACCURACY)){
 							Sample.INSTANCE.play(Assets.Sounds.HIT_STRONG);
 						}
 
@@ -617,9 +617,8 @@ public class MonkEnergy extends Buff implements ActionIndicator.Action {
 			}
 
 			@Override
-			//longer to account for turns spent meditating
 			public int cooldown() {
-				return 10;
+				return 0;
 			}
 
 			@Override

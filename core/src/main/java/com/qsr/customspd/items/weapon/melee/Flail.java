@@ -42,6 +42,7 @@ import kotlin.Pair;
 public class Flail extends MeleeWeapon {
 
 	{
+		boostBase = 8; boostPerLvl = 2f; oldBoost = 1/3f;
 		image = GeneralAsset.FLAIL;
 		hitSound = Assets.Sounds.HIT_CRUSH;
 		hitSoundPitch = 0.8f;
@@ -58,12 +59,14 @@ public class Flail extends MeleeWeapon {
 	}
 
 	private static float spinBonus = 1f;
+	private static int spinBoost = 0;
 
 	@Override
 	public int damageRoll(Char owner) {
-		int dmg = Math.round(super.damageRoll(owner) * spinBonus);
+		int dmg = Math.round(super.damageRoll(owner) * spinBonus) + spinBoost;
 		if (spinBonus > 1f) Sample.INSTANCE.play(Assets.Sounds.HIT_STRONG);
 		spinBonus = 1f;
+		spinBoost = 0;
 		return dmg;
 	}
 
@@ -85,9 +88,11 @@ public class Flail extends MeleeWeapon {
 			//we detach and calculate bonus here in case the attack misses (e.g. vs. monks)
 			spin.detach();
 			spinBonus = 1f + (spin.spins/3f);
+			spinBoost = spin.spins * abilityBoost();
 			return Float.POSITIVE_INFINITY;
 		} else {
 			spinBonus = 1f;
+			spinBoost = 0;
 			return super.accuracyFactor(owner, target);
 		}
 	}

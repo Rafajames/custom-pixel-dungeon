@@ -78,6 +78,12 @@ public class Blocking extends Weapon.Enchantment {
 
 		@Override
 		public boolean act() {
+			//Guerreiro parado (talento Foco): este escudo também demora mais a sumir
+			float factor = com.qsr.customspd.actors.buffs.HoldFast.buffDecayFactor(target);
+			if (factor < 1f && com.watabou.utils.Random.Float() >= factor) {
+				spend(TICK);
+				return true;
+			}
 			detach();
 			return true;
 		}

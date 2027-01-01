@@ -25,7 +25,6 @@ import com.qsr.customspd.Assets;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.blobs.Blizzard;
 import com.qsr.customspd.actors.blobs.Blob;
-import com.qsr.customspd.items.potions.AlchemicalCatalyst;
 import com.qsr.customspd.items.potions.PotionOfFrost;
 import com.qsr.customspd.scenes.GameScene;
 import com.qsr.customspd.assets.GeneralAsset;
@@ -67,10 +66,10 @@ public class BlizzardBrew extends Brew {
 	public static class Recipe extends com.qsr.customspd.items.Recipe.SimpleRecipe {
 		
 		{
-			inputs =  new Class[]{PotionOfFrost.class, AlchemicalCatalyst.class};
-			inQuantity = new int[]{1, 1};
+			inputs =  new Class[]{PotionOfFrost.class};
+			inQuantity = new int[]{1};
 			
-			cost = 3;
+			cost = 8;
 			
 			output = BlizzardBrew.class;
 			outQuantity = 1;

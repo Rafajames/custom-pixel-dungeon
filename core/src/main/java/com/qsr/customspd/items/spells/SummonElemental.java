@@ -62,6 +62,7 @@ public class SummonElemental extends Spell {
 	public static final String AC_IMBUE = "IMBUE";
 
 	{
+		talentChance = 1f/5;
 		image = GeneralAsset.SUMMON_ELE;
 	}
 
@@ -113,6 +114,7 @@ public class SummonElemental extends Spell {
 			elemental.HP = elemental.HT;
 			ScrollOfTeleportation.appear( elemental, Random.element(spawnPoints) );
 			Invisibility.dispel(curUser);
+			onUsed();
 			curUser.sprite.operate(curUser.pos);
 			curUser.spendAndNext(Actor.TICK);
 
@@ -226,13 +228,13 @@ public class SummonElemental extends Spell {
 	public static class Recipe extends com.qsr.customspd.items.Recipe.SimpleRecipe {
 
 		{
-			inputs =  new Class[]{Embers.class, ArcaneCatalyst.class};
-			inQuantity = new int[]{1, 1};
+			inputs =  new Class[]{Embers.class};
+			inQuantity = new int[]{1};
 
-			cost = 6;
+			cost = 10;
 
 			output = SummonElemental.class;
-			outQuantity = 5;
+			outQuantity = 6;
 		}
 
 	}

@@ -93,13 +93,16 @@ public class Combo extends Buff implements ActionIndicator.Action {
 	public void hit( Char enemy ) {
 
 		count++;
-		comboTime = 5f;
-
-		if (!enemy.isAlive() || (enemy.buff(Corruption.class) != null && enemy.HP == enemy.HT)){
-			comboTime = Math.max(comboTime, 15*((Hero)target).pointsInTalent(Talent.CLEAVE));
+		//matar não corta o tempo que já sobrava (Shattered 2.4)
+		if (comboTime <= 5f) {
+			comboTime = 5f;
+			initialComboTime = 5f;
 		}
 
-		initialComboTime = comboTime;
+		if (!enemy.isAlive() || (enemy.buff(Corruption.class) != null && enemy.HP == enemy.HT)){
+			comboTime = Math.max(comboTime, 15f + 15f*((Hero)target).pointsInTalent(Talent.CLEAVE));
+			initialComboTime = comboTime;
+		}
 
 		if ((getHighestMove() != null)) {
 
@@ -126,7 +129,7 @@ public class Combo extends Buff implements ActionIndicator.Action {
 
 	@Override
 	public boolean act() {
-		comboTime-=TICK;
+		comboTime -= TICK * HoldFast.buffDecayFactor(target);
 		spend(TICK);
 		if (comboTime <= 0) {
 			detach();

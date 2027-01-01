@@ -53,8 +53,17 @@ public class Greatshield extends MeleeWeapon {
 		}
 	}
 
+	private int abilityTurns(){
+		return Math.max(6, 3 + buffedLvl());
+	}
+
+	@Override
+	protected String abilityDesc() {
+		return Messages.get(this, "ability_desc", levelKnown ? abilityTurns() : 6);
+	}
+
 	@Override
 	protected void duelistAbility(Hero hero, Integer target) {
-		RoundShield.guardAbility(hero, 6, this);
+		RoundShield.guardAbility(hero, abilityTurns(), this);
 	}
 }

@@ -47,6 +47,15 @@ import com.qsr.customspd.windows.WndBlacksmith;
 import com.qsr.customspd.windows.WndQuest;
 import com.watabou.noosa.Game;
 import com.watabou.noosa.audio.Sample;
+import com.qsr.customspd.actors.hero.Hero;
+import com.qsr.customspd.items.Gold;
+import com.qsr.customspd.james.Mines;
+import com.qsr.customspd.james.Prize;
+import com.qsr.customspd.messages.Tr;
+import com.qsr.customspd.sprites.ItemSprite;
+import com.qsr.customspd.windows.WndBag;
+import com.qsr.customspd.windows.WndOptions;
+import com.watabou.noosa.Image;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.Callback;
 import com.watabou.utils.Random;
@@ -158,7 +167,7 @@ public class Blacksmith extends NPC {
 			Game.runOnRenderThread(new Callback() {
 				@Override
 				public void call() {
-					GameScene.show( new WndBlacksmith( Blacksmith.this, Dungeon.hero ) );
+					reward();
 				}
 			});
 			
@@ -171,6 +180,65 @@ public class Blacksmith extends NPC {
 		return true;
 	}
 	
+	/** um serviço, à escolha: reforjar como sempre, ou endurecer, forjar peça nova ou pagar em ouro */
+	private void reward() {
+		if (Quest.pieces != null) {
+			pieces();
+			return;
+		}
+		final Hero hero = Dungeon.hero;
+		GameScene.show( new WndOptions( sprite(), Messages.titleCase( name() ), Tr.t("Okay, a deal's a deal. I'll do one job for you, so choose well."),
+				Tr.t("Reforge two items of the same kind into a better one"), Tr.t("Harden a weapon or armor, so its enchantment endures more upgrades"),
+				Tr.t("Forge a new piece, you choose one out of four"), Tr.t("Give me %d gold", Quest.GOLD) ) {
+			@Override
+			protected void onSelect( int index ) {
+				if (index == 0) GameScene.show( new WndBlacksmith( Blacksmith.this, hero ) );
+				else if (index == 1) GameScene.selectItem( new WndBag.ItemSelector() {
+					@Override public String textPrompt() { return Tr.t("Harden an item"); }
+					@Override public boolean itemSelectable( Item item ) { return Mines.canHarden( item ); }
+					@Override public void onSelect( Item item ) {
+						if (item == null) return;
+						Mines.harden( hero, item );
+						Quest.finish();
+					}
+				} );
+				else if (index == 2) {
+					Quest.pieces = Prize.workshop( hero, Prize.RARE );
+					pieces();
+				} else if (index == 3) {
+					new Gold( Quest.GOLD ).doPickUp( hero );
+					Quest.finish();
+				}
+			}
+		} );
+	}
+
+	/** as quatro peças forjadas esperam a escolha, mesmo que o jogo seja fechado */
+	private void pieces() {
+		String[] names = new String[Quest.pieces.size()];
+		for (int i = 0; i < names.length; i++) names[i] = Messages.titleCase( Quest.pieces.get( i ).title() );
+		GameScene.show( new WndOptions( sprite(), Messages.titleCase( name() ), Tr.t("All four are ready. You can only take one."), names ) {
+			@Override protected boolean hasIcon( int index ) { return true; }
+			@Override protected Image getIcon( int index ) { return new ItemSprite( Quest.pieces.get( index ) ); }
+			@Override protected void onSelect( int index ) {
+				final Item item = Quest.pieces.get( index );
+				GameScene.show( new WndOptions( new ItemSprite( item ), Messages.titleCase( item.title() ), item.info(), Tr.t("Take this one"), Tr.t("Back") ) {
+					@Override protected void onSelect( int index ) {
+						if (index != 0) {
+							pieces();
+							return;
+						}
+						Prize.claim( Dungeon.hero, item );
+						if (!item.doPickUp( Dungeon.hero )) Dungeon.level.drop( item, Dungeon.hero.pos ).sprite.drop();
+						Sample.INSTANCE.play( Assets.Sounds.EVOKE );
+						Quest.pieces = null;
+						Quest.finish();
+					}
+				} );
+			}
+		} );
+	}
+
 	private void tell( String text ) {
 		Game.runOnRenderThread(new Callback() {
 			@Override
@@ -285,12 +353,20 @@ public class Blacksmith extends NPC {
 		private static boolean given;
 		private static boolean completed;
 		private static boolean reforged;
+		public static final int GOLD = 1000;
+		private static ArrayList<Item> pieces;
+
+		private static void finish() {
+			reforged = true;
+			Notes.remove( Notes.Landmark.TROLL );
+		}
 		
 		public static void reset() {
 			spawned		= false;
 			given		= false;
 			completed	= false;
 			reforged	= false;
+			pieces		= null;
 		}
 		
 		private static final String NODE	= "blacksmith";
@@ -312,6 +388,7 @@ public class Blacksmith extends NPC {
 				node.put( GIVEN, given );
 				node.put( COMPLETED, completed );
 				node.put( REFORGED, reforged );
+				if (pieces != null) node.put( "pieces", pieces );
 			}
 			
 			bundle.put( NODE, node );
@@ -326,6 +403,11 @@ public class Blacksmith extends NPC {
 				given = node.getBoolean( GIVEN );
 				completed = node.getBoolean( COMPLETED );
 				reforged = node.getBoolean( REFORGED );
+				pieces = null;
+				if (node.contains( "pieces" )) {
+					pieces = new ArrayList<>();
+					for (Object i : (java.util.Collection<?>) node.getCollection( "pieces" )) if (i != null) pieces.add( (Item) i );
+				}
 			} else {
 				reset();
 			}

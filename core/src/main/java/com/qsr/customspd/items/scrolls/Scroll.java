@@ -57,6 +57,7 @@ import com.qsr.customspd.sprites.HeroSprite;
 import com.qsr.customspd.assets.GeneralAsset;
 import com.qsr.customspd.utils.GLog;
 import com.watabou.utils.Bundle;
+import com.watabou.utils.Random;
 import com.watabou.utils.Reflection;
 
 import java.util.ArrayList;
@@ -197,7 +198,14 @@ public abstract class Scroll extends Item {
 			updateQuickslot();
 		}
 
+		//o livro de feitiços e as cópias anônimas não contam
+		if (!anonymous && Random.Float() < talentChance) Talent.onMagicUsed(curUser, talentFactor);
+
 	}
+
+	//quanto os talentos de pergaminho valem com este, e a chance de valerem
+	public float talentFactor = 1;
+	public float talentChance = 1;
 	
 	public boolean isKnown() {
 		return anonymous || (handler != null && handler.isKnown( this ));

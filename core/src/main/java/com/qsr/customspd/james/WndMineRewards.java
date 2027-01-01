@@ -78,6 +78,19 @@ public class WndMineRewards extends Window {
 				s.favor >= Mines.fragmentsCost(s), new Runnable() {
 					@Override public void run() { kinds(); }
 				});
+		button(Tr.t("_Harden_ (%s): I harden a weapon or armor, and its enchantment endures more upgrades.", cost(Mines.hardenCost(s))),
+				s.favor >= Mines.hardenCost(s), new Runnable() {
+					@Override public void run() {
+						GameScene.selectItem(new com.qsr.customspd.windows.WndBag.ItemSelector() {
+							@Override public String textPrompt() { return Tr.t("Harden an item"); }
+							@Override public boolean itemSelectable(Item item) { return Mines.canHarden(item); }
+							@Override public void onSelect(Item item) {
+								if (item != null) Mines.buyHarden(hero, mine, item);
+								reopen();
+							}
+						});
+					}
+				});
 		if (!s.rare) {
 			button(Tr.t("_Rare piece_ (%s): I forge two weapons, a wand and an armor of Rare grade, and you take one.", cost(Mines.RARE_COST)),
 					s.favor >= Mines.RARE_COST, new Runnable() {

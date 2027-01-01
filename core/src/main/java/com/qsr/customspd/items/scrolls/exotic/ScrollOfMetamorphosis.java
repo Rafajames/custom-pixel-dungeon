@@ -49,6 +49,7 @@ import java.util.Set;
 public class ScrollOfMetamorphosis extends ExoticScroll {
 	
 	{
+		talentFactor = 2f;
 		icon = GeneralAsset.ITEM_ICON_SCROLL_METAMORPH;
 	}
 

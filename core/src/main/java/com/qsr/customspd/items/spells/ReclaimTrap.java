@@ -43,6 +43,7 @@ import java.util.ArrayList;
 public class ReclaimTrap extends TargetedSpell {
 	
 	{
+		talentChance = 1f/4;
 		image = GeneralAsset.RECLAIM_TRAP;
 	}
 	
@@ -143,7 +144,7 @@ public class ReclaimTrap extends TargetedSpell {
 			cost = 6;
 			
 			output = ReclaimTrap.class;
-			outQuantity = 4;
+			outQuantity = 5;
 		}
 		
 	}
