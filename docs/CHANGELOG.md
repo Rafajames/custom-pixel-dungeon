@@ -1,6 +1,6 @@
 # Changelog
 
-## Próxima versão: as novidades do Shattered 4.0
+## Versão 1.19: as novidades do Shattered 4.0
 
 - **Itens mais fortes:** Rosa Seca, Sandálias, Talismã, Cálice, Bracelete e os anéis de Vigor, Energia, Força e Viscosidade.
 - **Itens novos:** bomba de fumaça, bomba de atordoar, Runa de Detectar Magia, Chave Esqueleto, Mistura e Feitiço Instáveis e lembranças
@@ -11,6 +11,7 @@
 - **Salas novas** em todas as regiões, com entradas e saídas próprias, tapetes, enfeites e sombra nas paredes.
 - **Pinturas e a história de cada região** na tela de carregamento, e música que muda com a situação.
 - **Inimigos:** Gnoll Exilado e Caranguejo Eremita. Inimigo encurralado agora luta, e necromantes e chefes ganharam os truques novos.
+- **Heróis com as mãos fechadas** junto do corpo, parados e andando.
 - **Equilíbrio medido** com 240 partidas: os itens mais fortes pagam o que os inimigos ganharam. Só o Besteiro precisou de mais defesa.
 
 ## Versão 1.18: as outras quatro vilas novas

@@ -4,7 +4,7 @@
 aprovação do James (26/12: "Faça conforme você achar melhor, você tem minha aprovação. Depois eu vou conferir tudo"). As seções abaixo que
 dizem "sem publicar", "em branch" ou "esperando o ok" foram escritas antes disso: valem pelos números, não pelo estado.
 
-## Novidades do Shattered 4.0: antes x depois (01/01/2027, no branch `claude/project-thread-i8yscq`)
+## Novidades do Shattered 4.0: antes x depois (01/01/2027, versão 1.19)
 
 - Robô, 12 personagens, 2 sementes, cinco trechos, mesmos heróis guardados: 240 partidas (main 1.18 x branch). Nenhuma fechou nem travou na medição que vale.
 

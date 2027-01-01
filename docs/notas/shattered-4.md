@@ -2,7 +2,7 @@
 
 Lista com a consequência de cada item: https://claude.ai/artifact/TKNecwDK9yGPf5nRRnDQa9. Pedido: "eu quero tudo" (01/01/2027).
 
-## O que está pronto (ESTADO: no branch `claude/project-thread-i8yscq`, esperando o ok da prévia)
+## O que está pronto (ESTADO: na versão 1.19, com o ok do James em 01/01/2027)
 
 - **Itens e poderes (1 a 33):** artefatos e anéis mais fortes, bombas de fumaça e de atordoar, arremesso em trio, melhorias do Guerreiro, Ladino,
   Caçadora e Duelista, Runa de Detectar Magia, lembranças, varinhas amaldiçoadas, Chave Esqueleto, receitas, bandoleira, Ferreiro.
