@@ -26,6 +26,7 @@ Atualize o arquivo do assunto quando algo mudar (curto, sem histórico).
 | Idiomas (inglês base, português traduzido) | [idiomas.md](idiomas.md) |
 | **Sala de simulação** (testar personagem, inimigo, poder, chefe) | [sala-simulacao.md](sala-simulacao.md) |
 | **Visualizador de animações** (heróis, roupas, erros de encaixe) | [visualizador.md](visualizador.md) |
+| **Novidades do Shattered 4.0** (o que veio, o que ficou de fora) | [shattered-4.md](shattered-4.md) |
 | Mods | [mods.md](mods.md) |
 | Correções da segunda auditoria (etapas A1 a E1) | [../IMPLEMENTACAO_AUDITORIA_2.md](../IMPLEMENTACAO_AUDITORIA_2.md) |
 | Publicação, CI e testes | [publicacao-ci.md](publicacao-ci.md) |

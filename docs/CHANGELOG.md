@@ -1,5 +1,18 @@
 # Changelog
 
+## Próxima versão: as novidades do Shattered 4.0
+
+- **Itens mais fortes:** Rosa Seca, Sandálias, Talismã, Cálice, Bracelete e os anéis de Vigor, Energia, Força e Viscosidade.
+- **Itens novos:** bomba de fumaça, bomba de atordoar, Runa de Detectar Magia, Chave Esqueleto, Mistura e Feitiço Instáveis e lembranças
+  de quem passou por ali. Armas de arremesso vêm em trio.
+- **Personagens:** melhorias no Guerreiro, Gladiador, Ladino, Corredor, Caçadora, Duelista, Campeã e Monge. Nenhuma piora.
+- **Telas:** o Pergaminho de Melhoria mostra antes o que muda, cada dano tem um ícone, a barra de vida mostra o dano que ainda vai cair, o
+  diário guarda inimigos, plantas, armadilhas e anotações, e você pode dar nome ao herói.
+- **Salas novas** em todas as regiões, com entradas e saídas próprias, tapetes, enfeites e sombra nas paredes.
+- **Pinturas e a história de cada região** na tela de carregamento, e música que muda com a situação.
+- **Inimigos:** Gnoll Exilado e Caranguejo Eremita. Inimigo encurralado agora luta, e necromantes e chefes ganharam os truques novos.
+- **Defesa dos heróis** ajustada na medida do que os inimigos passaram a bater.
+
 ## Versão 1.18: as outras quatro vilas novas
 
 - **Carn Dubh, Caer Rhew, Camulodun e Emain Ard redesenhadas do zero**, cada uma com a sua cara: cemitério e igreja, lago congelado,
