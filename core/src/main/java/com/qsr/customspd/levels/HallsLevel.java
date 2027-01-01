@@ -72,10 +72,7 @@ public class HallsLevel extends RegularLevel {
 
 	@Override
 	public void playLevelMusic() {
-		Music.INSTANCE.playTracks(
-				new String[]{Assets.Music.HALLS_1, Assets.Music.HALLS_2, Assets.Music.HALLS_2},
-				new float[]{1, 1, 0.5f},
-				false);
+		com.qsr.customspd.james.Soundtrack.region(4);
 	}
 
 	@Override
@@ -145,6 +142,9 @@ public class HallsLevel extends RegularLevel {
 	@Override
 	public String tileName( int tile ) {
 		switch (tile) {
+			case Terrain.REGION_DECO:
+			case Terrain.REGION_DECO_ALT:
+				return Messages.get(HallsLevel.class, "region_deco_name");
 			case Terrain.WATER:
 				return Messages.get(HallsLevel.class, "water_name");
 			case Terrain.GRASS:
@@ -162,6 +162,9 @@ public class HallsLevel extends RegularLevel {
 	@Override
 	public String tileDesc(int tile) {
 		switch (tile) {
+			case Terrain.REGION_DECO:
+			case Terrain.REGION_DECO_ALT:
+				return Messages.get(HallsLevel.class, "region_deco_desc");
 			case Terrain.WATER:
 				return Messages.get(HallsLevel.class, "water_desc");
 			case Terrain.STATUE:

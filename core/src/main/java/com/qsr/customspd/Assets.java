@@ -54,6 +54,14 @@ public class Assets {
 		public static final String WINDOWS  = "messages/windows/windows";
 	}
 
+	public static class Splashes {
+		public static final String SEWERS = "splashes/sewers.jpg";
+		public static final String PRISON = "splashes/prison.jpg";
+		public static final String CAVES = "splashes/caves.jpg";
+		public static final String CITY = "splashes/city.jpg";
+		public static final String HALLS = "splashes/halls.jpg";
+	}
+
 	public static class Music {
 		public static final String THEME_1      = "music/theme_1.ogg";
 		public static final String THEME_2      = "music/theme_2.ogg";
@@ -78,6 +86,20 @@ public class Assets {
 		public static final String HALLS_1      = "music/halls_1.ogg";
 		public static final String HALLS_2      = "music/halls_2.ogg";
 		public static final String HALLS_BOSS   = "music/halls_boss.ogg";
+
+		public static final String THEME_FINALE = "music/theme_finale.ogg";
+		public static final String SEWERS_3 = "music/sewers_3.ogg";
+		public static final String SEWERS_TENSE = "music/sewers_tense.ogg";
+		public static final String PRISON_3 = "music/prison_3.ogg";
+		public static final String PRISON_TENSE = "music/prison_tense.ogg";
+		public static final String CAVES_3 = "music/caves_3.ogg";
+		public static final String CAVES_BOSS_FINALE = "music/caves_boss_finale.ogg";
+		public static final String CITY_3 = "music/city_3.ogg";
+		public static final String CITY_TENSE = "music/city_tense.ogg";
+		public static final String CITY_BOSS_FINALE = "music/city_boss_finale.ogg";
+		public static final String HALLS_3 = "music/halls_3.ogg";
+		public static final String HALLS_TENSE = "music/halls_tense.ogg";
+		public static final String HALLS_BOSS_FINALE = "music/halls_boss_finale.ogg";
 	}
 
 	public static class Sounds {

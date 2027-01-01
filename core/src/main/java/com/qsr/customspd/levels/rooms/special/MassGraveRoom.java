@@ -3,7 +3,7 @@
  * Copyright (C) 2012-2015 Oleg Dolya
  *
  * Shattered Pixel Dungeon
- * Copyright (C) 2014-2023 Evan Debenham
+ * Copyright (C) 2014-2026 Evan Debenham
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -21,9 +21,9 @@
 
 package com.qsr.customspd.levels.rooms.special;
 
-import com.qsr.customspd.actors.mobs.Skeleton;
 import com.qsr.customspd.assets.Asset;
 import com.qsr.customspd.assets.GeneralAsset;
+import com.qsr.customspd.actors.mobs.Skeleton;
 import com.qsr.customspd.items.Generator;
 import com.qsr.customspd.items.Gold;
 import com.qsr.customspd.items.Heap;
@@ -33,22 +33,26 @@ import com.qsr.customspd.items.quest.CorpseDust;
 import com.qsr.customspd.levels.Level;
 import com.qsr.customspd.levels.Terrain;
 import com.qsr.customspd.levels.painters.Painter;
+import com.qsr.customspd.levels.rooms.Room;
+import com.qsr.customspd.levels.rooms.special.SpecialRoom;
 import com.qsr.customspd.messages.Messages;
 import com.qsr.customspd.tiles.CustomTilemap;
 import com.watabou.noosa.Image;
 import com.watabou.noosa.Tilemap;
+import com.watabou.utils.Point;
 import com.watabou.utils.Random;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 
 public class MassGraveRoom extends SpecialRoom {
-	
+
 	@Override
-	public int minWidth() { return 7; }
-	
-	@Override
-	public int minHeight() { return 7; }
-	
+	public int minWidth() { return 11; }
+	public int maxWidth() { return 11; }
+	public int minHeight() { return 10; }
+	public int maxHeight() { return 10; }
+
 	public void paint(Level level){
 
 		Door entrance = entrance();
@@ -56,21 +60,41 @@ public class MassGraveRoom extends SpecialRoom {
 		level.addItemToSpawn(new PotionOfLiquidFlame());
 
 		Painter.fill(level, this, Terrain.WALL);
-		Painter.fill(level, this, 1, Terrain.EMPTY_SP);
+		Painter.fill(level, this, 1, Terrain.CUSTOM_DECO_EMPTY);
 
-		Bones b = new Bones();
+		Painter.fill(level, left+1, top+1, 3, 1, Terrain.WALL);
+		Painter.fill(level, left+1, top+2, 2, 1, Terrain.WALL);
+		Painter.fill(level, right-3, top+1, 3, 1, Terrain.WALL);
+		Painter.fill(level, right-2, top+2, 2, 1, Terrain.WALL);
+		Painter.set(level, left+5, top, Terrain.WALL_DECO);
 
+		Painter.set(level, left+3, top+2, Terrain.STATUE);
+		Painter.set(level, right-3, top+2, Terrain.STATUE);
+
+		MassGraveDeco b = new MassGraveDeco();
 		b.setRect(left+1, top, width()-2, height()-1);
 		level.customTiles.add(b);
+
+		StatueRaised statue = new StatueRaised();
+		statue.setRect(left+3, top+2, 1, 1);
+		level.customTerrain.add(statue);
+
+		statue = new StatueRaised();
+		statue.setRect(right-3, top+2, 1, 1);
+		level.customTerrain.add(statue);
 
 		//50% 1 skeleton, 50% 2 skeletons
 		for (int i = 0; i <= Random.Int(2); i++){
 			Skeleton skele = new Skeleton();
 
 			int pos;
+			Point p;
 			do {
-				pos = level.pointToCell(random());
-			} while (level.map[pos] != Terrain.EMPTY_SP || level.findMob(pos) != null);
+				p = random(1);
+				//pull in range for top two rows
+				if (p.y <= top+2) p.x = Random.IntRange(left+4, right-4);
+				pos = level.pointToCell(p);
+			} while (p.y > top+3 || level.findMob(pos) != null);
 			skele.pos = pos;
 			level.mobs.add( skele );
 		}
@@ -87,19 +111,108 @@ public class MassGraveRoom extends SpecialRoom {
 
 		for (Item item : items){
 			int pos;
+			Point p;
 			do {
-				pos = level.pointToCell(random());
-			} while (level.map[pos] != Terrain.EMPTY_SP || level.heaps.get(pos) != null);
+				p = random(1);
+				//pull in range for top two rows
+				if (p.y <= top+2) p.x = Random.IntRange(left+4, right-4);
+				pos = level.pointToCell(p);
+			} while (p.y > top+5 || level.heaps.get(pos) != null);
 			Heap h = level.drop(item, pos);
 			h.setHauntedIfCursed();
 			h.type = Heap.Type.SKELETON;
 		}
 	}
 
-	public static class Bones extends CustomTilemap {
+	@Override
+	public boolean canConnect(int direction) {
+		return super.canConnect(direction) && direction == BOTTOM;
+	}
 
-		private static final int WALL_OVERLAP   = 3;
-		private static final int FLOOR          = 7;
+	@Override
+	public boolean canConnect(Point p) {
+		return Math.abs(p.x- center().x) <= 2;
+	}
+
+	@Override
+	public boolean canConnect(Room r) {
+		if (r.isEntrance()){
+			return false;
+		}
+
+		//must have at least 3 rooms between it and the entrance room
+		for (Room r1 : r.connected.keySet()) {
+			if (r1.isEntrance()){
+				return false;
+			}
+			for (Room r2 : r1.connected.keySet()) {
+				if (r2.isEntrance()){
+					return false;
+				}
+				for (Room r3 : r2.connected.keySet()) {
+					if (r3.isEntrance()){
+						return false;
+					}
+				}
+			}
+		}
+
+		return super.canConnect(r);
+	}
+
+	public static class MassGraveDeco extends CustomTilemap {
+
+		{
+			texture = Asset.getAssetFilePath(GeneralAsset.PRISON_QUEST);
+
+			tileW = 9;
+			tileH = 9;
+		}
+
+		private static byte[] render = new byte[]{
+				0, 0, 0, 1, 1, 1, 0, 0, 0,
+				0, 0, 1, 1, 1, 1, 1, 0, 0,
+				1, 1, 1, 1, 1, 1, 1, 1, 1,
+				1, 1, 1, 1, 1, 1, 1, 1, 1,
+				1, 1, 1, 1, 1, 1, 1, 1, 1,
+				1, 1, 1, 1, 1, 1, 1, 1, 1,
+				1, 1, 1, 1, 1, 1, 1, 1, 1,
+				1, 1, 1, 0, 0, 0, 1, 1, 1,
+				1, 1, 0, 0, 0, 0, 0, 1, 1
+		};
+
+		@Override
+		public Tilemap create() {
+			Tilemap v = super.create();
+			int[] data = mapSimpleImage( 5, 0, 256);
+			for (int i = 0; i < data.length; i++){
+				if (render[i] == 0) data[i] = -1;
+			}
+			v.map(data, tileW);
+			return v;
+		}
+
+		@Override
+		public String name(int tileX, int tileY) {
+			if (render[tileX + tileY*tileH] == 1) {
+				return Messages.get(this, "name");
+			} else {
+				return super.name(tileX, tileY);
+			}
+		}
+
+		@Override
+		public String desc(int tileX, int tileY) {
+			if (render[tileX + tileY*tileH] == 1) {
+				return Messages.get(this, "desc");
+			} else {
+				return super.desc(tileX, tileY);
+			}
+		}
+
+	}
+
+	public static class StatueRaised extends CustomTilemap {
 
 		{
 			texture = Asset.getAssetFilePath(GeneralAsset.PRISON_QUEST);
@@ -109,28 +222,9 @@ public class MassGraveRoom extends SpecialRoom {
 		public Tilemap create() {
 			Tilemap v = super.create();
 			int[] data = new int[tileW*tileH];
-			for (int i = 0; i < data.length; i++){
-				if (i < tileW)  data[i] = WALL_OVERLAP;
-				else            data[i] = FLOOR;
-			}
-			v.map( data, tileW );
+			Arrays.fill(data,4); //constant for statues in tilesheet
+			v.map(data, tileW);
 			return v;
-		}
-
-		@Override
-		public Image image(int tileX, int tileY) {
-			if (tileY == 0) return null;
-			else            return super.image(tileX, tileY);
-		}
-
-		@Override
-		public String name(int tileX, int tileY) {
-			return Messages.get(this, "name");
-		}
-
-		@Override
-		public String desc(int tileX, int tileY) {
-			return Messages.get(this, "desc");
 		}
 	}
 }

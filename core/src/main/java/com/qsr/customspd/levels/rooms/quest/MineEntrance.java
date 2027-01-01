@@ -146,4 +146,9 @@ public class MineEntrance extends CaveRoom {
 			return null;
 		}
 	}
+
+	@Override
+	public boolean isEntrance() {
+		return true;
+	}
 }

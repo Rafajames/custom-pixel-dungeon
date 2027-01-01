@@ -21,6 +21,12 @@
 
 package com.qsr.customspd.scenes;
 
+import com.watabou.utils.GameMath;
+import com.watabou.input.PointerEvent;
+import com.watabou.noosa.PointerArea;
+import com.qsr.customspd.effects.ShadowBox;
+import com.qsr.customspd.journal.Document;
+import com.qsr.customspd.Assets;
 import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Chrome;
 import com.qsr.customspd.Dungeon;
@@ -114,7 +120,6 @@ public class InterlevelScene extends PixelScene {
 			Dungeon.level.unseal();
 		}
 
-		String loadingAsset;
 		int loadingDepth;
 		final float scrollSpeed;
 		fadeTime = NORM_FADE;
@@ -183,19 +188,13 @@ public class InterlevelScene extends PixelScene {
 					region = -1;
 			}
 		}
+		if (region == -1) region = regionByDepth();
 
 		if (region != lastRegion) {
 			TextureCache.clear();
 			TitleBackground.reset();
 			lastRegion = region;
 		}
-
-		if      (lastRegion == 1)    loadingAsset = Asset.getAssetFilePath(GeneralAsset.LOADING_SEWERS);
-        else if (lastRegion == 2)    loadingAsset = Asset.getAssetFilePath(GeneralAsset.LOADING_PRISON);
-		else if (lastRegion == 3)    loadingAsset = Asset.getAssetFilePath(GeneralAsset.LOADING_CAVES);
-		else if (lastRegion == 4)    loadingAsset = Asset.getAssetFilePath(GeneralAsset.LOADING_CITY);
-		else if (lastRegion == 5)    loadingAsset = Asset.getAssetFilePath(GeneralAsset.LOADING_HALLS);
-		else                         loadingAsset = Asset.getAssetFilePath(GeneralAsset.SHADOW);
 
 		//slow down transition when displaying an install prompt
 		if (Updates.isInstallable()){
@@ -205,28 +204,32 @@ public class InterlevelScene extends PixelScene {
 			fadeTime = 0f;
 		}
 
-		SkinnedBlock bg = new SkinnedBlock(Camera.main.width, Camera.main.height, loadingAsset ){
-			@Override
-			protected NoosaScript script() {
-				return NoosaScriptNoLighting.get();
-			}
+		if (lastRegion >= 1 && lastRegion <= 5) {
+			painting();
+		} else {
+			SkinnedBlock bg = new SkinnedBlock(Camera.main.width, Camera.main.height, Asset.getAssetFilePath(GeneralAsset.SHADOW) ){
+				@Override
+				protected NoosaScript script() {
+					return NoosaScriptNoLighting.get();
+				}
 
-			@Override
-			public void draw() {
-				Blending.disable();
-				super.draw();
-				Blending.enable();
-			}
+				@Override
+				public void draw() {
+					Blending.disable();
+					super.draw();
+					Blending.enable();
+				}
 
-			@Override
-			public void update() {
-				super.update();
-				offset(0, Game.elapsed * scrollSpeed);
-			}
-		};
-		bg.scale(4, 4);
-		bg.autoAdjust = true;
-		add(bg);
+				@Override
+				public void update() {
+					super.update();
+					offset(0, Game.elapsed * scrollSpeed);
+				}
+			};
+			bg.scale(4, 4);
+			bg.autoAdjust = true;
+			add(bg);
+		}
 
 		Image im = new Image(TextureCache.createGradient(0xAA000000, 0xBB000000, 0xCC000000, 0xDD000000, 0xFF000000)){
 			@Override
@@ -246,10 +249,14 @@ public class InterlevelScene extends PixelScene {
 		String text = Messages.get(Mode.class, mode.name());
 
 		message = PixelScene.renderTextBlock( text, 9 );
-		message.setPos(
-			(Camera.main.width - message.width()) / 2,
-			(Camera.main.height - message.height()) / 2
-		);
+		if (background != null) {
+			message.setPos(Camera.main.width - message.width() - 12, Camera.main.height - message.height() - 6 - PixelScene.cutout.bottom / defaultZoom);
+		} else {
+			message.setPos(
+				(Camera.main.width - message.width()) / 2,
+				(Camera.main.height - message.height()) / 2
+			);
+		}
 		align(message);
 		add( message );
 
@@ -276,6 +283,8 @@ public class InterlevelScene extends PixelScene {
 			install.setPos((Camera.main.width - install.width())/2, (Camera.main.height - message.bottom())/3 + message.bottom());
 			add(install);
 		}
+
+		story();
 
 		phase = Phase.FADE_IN;
 		timeLeft = fadeTime;
@@ -322,7 +331,7 @@ public class InterlevelScene extends PixelScene {
 
 					}
 
-					if (phase == Phase.STATIC && error == null) {
+					if (phase == Phase.STATIC && error == null && toContinue == null) {
 						phase = Phase.FADE_OUT;
 						timeLeft = fadeTime;
 					}
@@ -351,7 +360,7 @@ public class InterlevelScene extends PixelScene {
 			case FADE_IN:
 				message.alpha( 1 - p );
 				if ((timeLeft -= Game.elapsed) <= 0) {
-					if (!thread.isAlive() && error == null) {
+					if (!thread.isAlive() && error == null && toContinue == null) {
 						phase = Phase.FADE_OUT;
 						timeLeft = fadeTime;
 					} else {
@@ -362,6 +371,7 @@ public class InterlevelScene extends PixelScene {
 
 			case FADE_OUT:
 				message.alpha( p );
+				if (toContinue != null) storyAlpha(Math.min(storyBox.am / 0.8f, p));
 
 				if ((timeLeft -= Game.elapsed) <= 0) {
 					Game.switchScene( GameScene.class );
@@ -371,6 +381,10 @@ public class InterlevelScene extends PixelScene {
 				break;
 
 			case STATIC:
+				if (toContinue != null && error == null && thread != null) {
+					waitForReader();
+					if (!thread.isAlive()) break;
+				}
 				if (error != null) {
 					//antes só os erros fatais ficavam registrados; agora todos vão para o erros.txt
 					Game.reportException(error);
@@ -410,6 +424,105 @@ public class InterlevelScene extends PixelScene {
 				}
 				break;
 		}
+	}
+
+	// ---- pintura da região e história, como no Shattered 4.0 ----
+
+	private Image background;
+	private ShadowBox storyBox;
+	private RenderedTextBlock storyText;
+	private StyledButton toContinue;
+	private boolean storyHidden;
+
+	//vilas, quedas e partida reaberta: a pintura vem da profundidade
+	private static int regionByDepth() {
+		int depth = Dungeon.depth;
+		if (mode == Mode.CONTINUE) {
+			GamesInProgress.Info info = GamesInProgress.check(GamesInProgress.curSlot);
+			if (info == null) return -1;
+			depth = info.depth;
+		} else if (mode == Mode.RETURN && returnLevel != null) {
+			depth = Dungeon.layout.getDungeon().get(returnLevel).getDepth();
+		} else if (curTransition != null && curTransition.destLevel != null) {
+			depth = Dungeon.layout.getDungeon().get(curTransition.destLevel).getDepth();
+		}
+		return depth < 1 || depth > 26 ? -1 : Math.min(5, (depth + 4) / 5);
+	}
+
+	private void painting() {
+		//no celular em pé cabe só um pedaço: cada partida sorteia qual
+		int[][] centers = {{180, 485}, {190, 402}, {340, 625}, {275, 485}, {145, 400}};
+		String[] files = {Assets.Splashes.SEWERS, Assets.Splashes.PRISON, Assets.Splashes.CAVES, Assets.Splashes.CITY, Assets.Splashes.HALLS};
+		int center = centers[lastRegion - 1][(int)(Math.abs(Dungeon.seed + lastRegion) % 2)];
+
+		background = new Image(files[lastRegion - 1]);
+		background.scale.set(Camera.main.height / background.height);
+		if (Camera.main.width >= background.width()) {
+			background.x = (Camera.main.width - background.width()) / 2f;
+		} else {
+			background.x = Camera.main.width / 2f - center * background.scale.x;
+			background.x = GameMath.gate(Camera.main.width - background.width(), background.x, 0);
+		}
+		align(background);
+		add(background);
+	}
+
+	private void story() {
+		if (background == null || mode != Mode.DESCEND || curTransition == null || (System.getenv("JAMES_AUTOTEST") != null && !com.qsr.customspd.james.testes.LoadShow.ON)) return;
+		final int depth = Dungeon.layout.getDungeon().get(curTransition.destLevel).getDepth();
+		if (depth % 5 != 1 || depth > 21 || depth <= Statistics.deepestFloor || (depth + 4) / 5 != lastRegion
+				|| Document.INTROS.isPageRead(lastRegion)) return;
+
+		PointerArea screen = new PointerArea(0, 0, Camera.main.width, Camera.main.height) {
+			@Override
+			protected void onClick(PointerEvent event) {
+				//tocar fora do botão esconde e mostra o texto, para ver a pintura
+				if (phase == Phase.STATIC) storyHidden = !storyHidden;
+			}
+		};
+		add(screen);
+
+		storyText = PixelScene.renderTextBlock(Document.INTROS.pageBody(lastRegion), 6);
+		storyText.maxWidth(PixelScene.landscape() ? 180 : 125);
+		storyText.setPos((Camera.main.width - storyText.width()) / 2f, (Camera.main.height - storyText.height()) / 2f - 10);
+		align(storyText);
+		storyBox = new ShadowBox();
+		storyBox.boxRect(storyText.left() - 10, storyText.top() - 10, storyText.width() + 20, storyText.height() + 20);
+		add(storyBox);
+		add(storyText);
+
+		toContinue = new StyledButton(Chrome.Type.TOAST_TR, Messages.get(InterlevelScene.class, "continue"), 9) {
+			@Override
+			protected void onClick() {
+				skipStory();
+			}
+		};
+		toContinue.setSize(toContinue.reqWidth() + 10, 22);
+		toContinue.setPos((Camera.main.width - toContinue.width()) / 2f, storyText.bottom() + 14);
+		align(toContinue);
+		add(toContinue);
+		storyAlpha(0);
+	}
+
+	/** o mesmo que tocar em Continuar */
+	public void skipStory() {
+		if (toContinue == null || phase != Phase.STATIC || thread == null || thread.isAlive() || error != null) return;
+		Document.INTROS.readPage(lastRegion);
+		phase = Phase.FADE_OUT;
+		timeLeft = fadeTime;
+		toContinue.enable(false);
+	}
+
+	private void storyAlpha(float a) {
+		storyBox.alpha(a * 0.8f);
+		storyText.alpha(a);
+		toContinue.alpha(a);
+	}
+
+	private void waitForReader() {
+		float now = storyBox.am / 0.8f;
+		storyAlpha(GameMath.gate(0, now + (storyHidden ? -2 : 1) * Game.elapsed, 1));
+		if (!thread.isAlive()) message.visible = false;
 	}
 
 	private void descend() throws IOException {

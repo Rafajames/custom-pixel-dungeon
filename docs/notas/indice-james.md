@@ -285,6 +285,9 @@ Não mudam a partida. Nota: [publicacao-ci.md](publicacao-ci.md). As prévias ro
 | `testes/AppraiserShow` | Prévia do Avaliador: aviso da opção oculta, ficha antes e depois da 2ª avaliação, e a ficha pelo uso e pelo pergaminho. Vitrine `avaliador` |
 | `testes/ShatteredCheck` | Conteúdo trazido do Shattered 4.0 (janeiro de 2027): efeitos da varinha amaldiçoada, lembranças, receitas, peça endurecida. Roda em todo teste |
 | `testes/CrystalRoomCheck` | Salas das portas de cristal: desenho em todos os tamanhos e sorteio sem duas no mesmo andar, em todo teste. Vitrine `cristal` monta andares de verdade |
+| `testes/RoomsShow` | Vitrine `salas`: monta centenas de andares com as salas novas do Shattered, confere o caminho até a saída e fotografa uma de cada |
+| `testes/LoadShow` | Vitrine `telas`: a pintura e a história de cada região na tela de carregamento |
+| `Soundtrack` | Músicas do Shattered 4.0: terceira música da região, versão tensa das missões e da subida, e final dos chefes |
 | `testes/MedalShow` | Armaduras da coroa e medalhas de vitória próprias: conferência em todo teste e vitrine `medalhas` |
 | `testes/WandIdShow` | Quando uma varinha nova se identifica com o uso, antes e depois de ganhar experiência. Vitrine `varinhaid` |
 | `testes/BenchShow` | Bancada, Forja e Avaliador juntos: o que aceitam, quanto rende o desmonte, grau oculto e o Avaliador na vila. Vitrine `bancada` |

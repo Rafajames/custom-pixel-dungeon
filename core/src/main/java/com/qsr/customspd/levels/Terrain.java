@@ -59,6 +59,12 @@ public class Terrain {
 
 	public static final int WATER		    = 29;
 
+	//enfeites do Shattered 4.0
+	public static final int CUSTOM_DECO		= SIGN; //sólido e sem desenho: o desenho vem de um ladrilho próprio
+	public static final int CUSTOM_DECO_EMPTY	= 32; //chão comum que nenhum pintor troca
+	public static final int REGION_DECO		= 33; //barril, gaiola, caixote, braseiro ou pedra, conforme a região
+	public static final int REGION_DECO_ALT	= 34; //o mesmo enfeite sobre o piso especial (na prisão, a gaiola pendurada no abismo)
+
 	//minas do Ferreiro (como no Shattered)
 	public static final int MINE_CRYSTAL    = 35;
 	public static final int MINE_BOULDER    = 36;
@@ -109,6 +115,9 @@ public class Terrain {
 		flags[WELL]			= AVOID;
 		flags[STATUE]		= SOLID;
 		flags[STATUE_SP]	= flags[STATUE];
+		flags[CUSTOM_DECO_EMPTY] = flags[EMPTY];
+		flags[REGION_DECO]	= flags[STATUE];
+		flags[REGION_DECO_ALT] = flags[STATUE_SP];
 		flags[BOOKSHELF]	= flags[BARRICADE];
 		flags[ALCHEMY]		= SOLID;
 

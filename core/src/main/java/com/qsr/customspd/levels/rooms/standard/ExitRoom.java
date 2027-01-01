@@ -21,6 +21,10 @@
 
 package com.qsr.customspd.levels.rooms.standard;
 
+import com.qsr.customspd.levels.rooms.standard.exit.*;
+import java.util.ArrayList;
+import com.watabou.utils.Reflection;
+import com.watabou.utils.Random;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.levels.Level;
 import com.qsr.customspd.levels.Terrain;
@@ -52,22 +56,74 @@ public class ExitRoom extends StandardRoom {
 		
 		int exit = level.pointToCell(random( 2 ));
 		Painter.set( level, exit, Terrain.EXIT );
-		if (Dungeon.layout.getDungeon().get(Dungeon.levelName).getExits().get(0).equals("surface")) {
-			level.transitions.add(new LevelTransition(level, exit, LevelTransition.Type.SURFACE, 0));
-		} else {
-			level.transitions.add(new LevelTransition(level, exit, LevelTransition.Type.REGULAR_EXIT, 0));
-		}
+		addTransition(level, exit);
 	}
-	
+
+	/** a escada leva ao andar de baixo, ou à superfície */
+	public static void addTransition(Level level, int cell) {
+		boolean surface = Dungeon.layout.getDungeon().get(Dungeon.levelName).getExits().get(0).equals("surface");
+		level.transitions.add(new LevelTransition(level, cell, surface ? LevelTransition.Type.SURFACE : LevelTransition.Type.REGULAR_EXIT, 0));
+	}
+
+	@Override
+	public boolean isExit() {
+		return true;
+	}
+
 	@Override
 	public boolean canPlaceCharacter(Point p, Level l) {
 		return super.canPlaceCharacter(p, l) && l.pointToCell(p) != l.exit();
 	}
 
-	@Override
-	public boolean connect(Room room) {
-		//cannot connect to entrance, otherwise works normally
-		if (room instanceof EntranceRoom)   return false;
-		else                            return super.connect(room);
+	private static ArrayList<Class<?extends StandardRoom>> rooms = new ArrayList<>();
+	static {
+		rooms.add(WaterBridgeExitRoom.class);
+		rooms.add(RegionDecoPatchExitRoom.class);
+		rooms.add(RingExitRoom.class);
+		rooms.add(CircleBasinExitRoom.class);
+
+		rooms.add(RegionDecoLineExitRoom.class);
+		rooms.add(ChasmBridgeExitRoom.class);
+		rooms.add(PillarsExitRoom.class);
+		rooms.add(CellBlockExitRoom.class);
+
+		rooms.add(CaveExitRoom.class);
+		rooms.add(RegionDecoBridgeExitRoom.class);
+		rooms.add(CavesFissureExitRoom.class);
+		rooms.add(CircleWallExitRoom.class);
+
+		rooms.add(HallwayExitRoom.class);
+		rooms.add(StatuesExitRoom.class);
+		rooms.add(LibraryHallExitRoom.class);
+		rooms.add(LibraryRingExitRoom.class);
+
+		rooms.add(RegionDecoPatchExitRoom.class);
+		rooms.add(RuinsExitRoom.class);
+		rooms.add(ChasmExitRoom.class);
+		rooms.add(RitualExitRoom.class);
+	}
+
+	private static float[][] chances = new float[27][];
+	static {
+		//floor 1 only uses simpler exit rooms
+		chances[1] =  new float[]{4,3,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0};
+		chances[2] =  new float[]{4,3,2,1, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0};
+		chances[5] =  chances[4] = chances[3] = chances[2];
+
+		chances[6] = new float[]{0,0,0,0,  4,3,2,1, 0,0,0,0, 0,0,0,0, 0,0,0,0};
+		chances[10] = chances[9] = chances[8] = chances[7] = chances[6];
+
+		chances[11] = new float[]{0,0,0,0, 0,0,0,0, 4,3,2,1, 0,0,0,0, 0,0,0,0};
+		chances[15] = chances[14] = chances[13] = chances[12] = chances[11];
+
+		chances[16] = new float[]{0,0,0,0, 0,0,0,0, 0,0,0,0, 4,3,2,1, 0,0,0,0};
+		chances[20] = chances[19] = chances[18] = chances[17] = chances[16];
+
+		chances[21] = new float[]{0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 4,3,2,1};
+		chances[26] = chances[25] = chances[24] = chances[23] = chances[22] = chances[21];
+	}
+
+	public static StandardRoom createExit(){
+		return Reflection.newInstance(rooms.get(Random.chances(chances[Dungeon.depth])));
 	}
 }

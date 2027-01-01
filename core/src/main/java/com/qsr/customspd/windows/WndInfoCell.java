@@ -34,6 +34,14 @@ import com.qsr.customspd.ui.Window;
 import com.watabou.noosa.Image;
 
 public class WndInfoCell extends Window {
+
+	/** chão desenhado e o que fica em cima dele */
+	private static java.util.ArrayList<CustomTilemap> tiles() {
+		java.util.ArrayList<CustomTilemap> all = new java.util.ArrayList<>(Dungeon.level.customTiles);
+		all.addAll(Dungeon.level.customTerrain);
+		return all;
+	}
+
 	
 	private static final float GAP	= 2;
 	
@@ -50,7 +58,7 @@ public class WndInfoCell extends Window {
 		Image customImage = null;
 		int x = cell % Dungeon.level.width();
 		int y = cell / Dungeon.level.width();
-		for (CustomTilemap i : Dungeon.level.customTiles){
+		for (CustomTilemap i : tiles()){
 			if ((x >= i.tileX && x < i.tileX+i.tileW) &&
 					(y >= i.tileY && y < i.tileY+i.tileH)){
 				if ((customImage = i.image(x - i.tileX, y - i.tileY)) != null) {
@@ -78,7 +86,7 @@ public class WndInfoCell extends Window {
 		CustomTilemap customTile = null;
 		int x = cell % Dungeon.level.width();
 		int y = cell / Dungeon.level.width();
-		for (CustomTilemap i : Dungeon.level.customTiles){
+		for (CustomTilemap i : tiles()){
 			if ((x >= i.tileX && x < i.tileX+i.tileW) &&
 					(y >= i.tileY && y < i.tileY+i.tileH)){
 				if (i.image(x - i.tileX, y - i.tileY) != null) {
@@ -104,7 +112,7 @@ public class WndInfoCell extends Window {
 		CustomTilemap customTile = null;
 		int x = cell % Dungeon.level.width();
 		int y = cell / Dungeon.level.width();
-		for (CustomTilemap i : Dungeon.level.customTiles){
+		for (CustomTilemap i : tiles()){
 			if ((x >= i.tileX && x < i.tileX+i.tileW) &&
 					(y >= i.tileY && y < i.tileY+i.tileH)){
 				if (i.image(x - i.tileX, y - i.tileY) != null) {

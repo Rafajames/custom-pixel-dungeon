@@ -21,6 +21,7 @@
 
 package com.qsr.customspd.levels;
 
+import com.qsr.customspd.effects.particles.WindParticle;
 import com.qsr.customspd.Assets;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.assets.Asset;
@@ -60,10 +61,7 @@ public class PrisonLevel extends RegularLevel {
 
 	@Override
 	public void playLevelMusic() {
-		Music.INSTANCE.playTracks(
-				new String[]{Assets.Music.PRISON_1, Assets.Music.PRISON_2, Assets.Music.PRISON_2},
-				new float[]{1, 1, 0.5f},
-				false);
+		com.qsr.customspd.james.Soundtrack.region(1);
 	}
 	
 	@Override
@@ -117,6 +115,10 @@ public class PrisonLevel extends RegularLevel {
 	@Override
 	public String tileName( int tile ) {
 		switch (tile) {
+			case Terrain.REGION_DECO:
+				return Messages.get(PrisonLevel.class, "region_deco_name");
+			case Terrain.REGION_DECO_ALT:
+				return Messages.get(PrisonLevel.class, "region_deco_alt_name");
 			case Terrain.WATER:
 				return Messages.get(PrisonLevel.class, "water_name");
 			default:
@@ -127,6 +129,10 @@ public class PrisonLevel extends RegularLevel {
 	@Override
 	public String tileDesc(int tile) {
 		switch (tile) {
+			case Terrain.REGION_DECO:
+				return Messages.get(PrisonLevel.class, "region_deco_desc");
+			case Terrain.REGION_DECO_ALT:
+				return Messages.get(PrisonLevel.class, "region_deco_alt_desc");
 			case Terrain.EMPTY_DECO:
 				return Messages.get(PrisonLevel.class, "empty_deco_desc");
 			case Terrain.BOOKSHELF:
@@ -147,6 +153,10 @@ public class PrisonLevel extends RegularLevel {
 		for (int i=0; i < level.length(); i++) {
 			if (level.map[i] == Terrain.WALL_DECO) {
 				group.add( new Torch( i ) );
+			}
+			//gaiola pendurada: o vento do abismo continua
+			if (level.map[i] == Terrain.REGION_DECO_ALT) {
+				group.add( new WindParticle.Wind( i ) );
 			}
 		}
 	}

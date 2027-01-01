@@ -1,6 +1,12 @@
 package com.qsr.customspd.assets.tiles
 
 enum class CavesTile(override val path: String, override val pos: Int) : TileAsset {
+    FLAT_REGION_DECO("environment/caves/flat_region_deco.png", 90),
+    FLAT_REGION_DECO_ALT("environment/caves/flat_region_deco_alt.png", 91),
+    RAISED_REGION_DECO("environment/caves/raised_region_deco.png", 92),
+    RAISED_REGION_DECO_ALT("environment/caves/raised_region_deco_alt.png", 93),
+    REGION_DECO_OVERHANG("environment/caves/region_deco_overhang.png", 94),
+    REGION_DECO_ALT_OVERHANG("environment/caves/region_deco_alt_overhang.png", 95),
     FLOOR("environment/caves/floor.png", 0),
     FLOOR_DECO("environment/caves/floor_deco.png", 1),
     GRASS("environment/caves/grass.png", 2),

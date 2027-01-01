@@ -711,6 +711,14 @@ public class AutoTest {
 			PortalShow.frame(DIR);
 			return;
 		}
+		if (LoadShow.busy()) {
+			LoadShow.frame(DIR);
+			return;
+		}
+		if (RoomsShow.busy()) {
+			RoomsShow.frame(DIR);
+			return;
+		}
 		if (CrystalRoomCheck.busy()) {
 			CrystalRoomCheck.frame(DIR);
 			return;
@@ -851,6 +859,8 @@ public class AutoTest {
 				else if (BenchShow.ON) BenchShow.frame(DIR);
 				else if (AppraiserShow.ON) AppraiserShow.frame(DIR);
 				else if (CrystalRoomCheck.ON) CrystalRoomCheck.frame(DIR);
+				else if (RoomsShow.ON) RoomsShow.frame(DIR);
+				else if (LoadShow.ON) LoadShow.frame(DIR);
 				else if (MedalShow.ON) MedalShow.frame(DIR);
 				else if (ForjaShow.ON) ForjaShow.frame(DIR);
 				else if (BossPortalShow.ON) BossPortalShow.frame(DIR);

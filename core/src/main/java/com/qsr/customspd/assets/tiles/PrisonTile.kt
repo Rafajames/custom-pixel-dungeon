@@ -1,6 +1,12 @@
 package com.qsr.customspd.assets.tiles
 
 enum class PrisonTile(override val path: String, override val pos: Int) : TileAsset {
+    FLAT_REGION_DECO("environment/prison/flat_region_deco.png", 90),
+    FLAT_REGION_DECO_ALT("environment/prison/flat_region_deco_alt.png", 91),
+    RAISED_REGION_DECO("environment/prison/raised_region_deco.png", 92),
+    RAISED_REGION_DECO_ALT("environment/prison/raised_region_deco_alt.png", 93),
+    REGION_DECO_OVERHANG("environment/prison/region_deco_overhang.png", 94),
+    REGION_DECO_ALT_OVERHANG("environment/prison/region_deco_alt_overhang.png", 95),
     FLOOR("environment/prison/floor.png", 0),
     FLOOR_DECO("environment/prison/floor_deco.png", 1),
     GRASS("environment/prison/grass.png", 2),

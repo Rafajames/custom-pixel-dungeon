@@ -21,6 +21,10 @@
 
 package com.qsr.customspd.levels.rooms.standard;
 
+import com.qsr.customspd.levels.rooms.standard.exit.CircleWallEntranceRoom;
+import com.qsr.customspd.levels.rooms.standard.entrance.*;
+import java.util.ArrayList;
+import com.watabou.utils.Reflection;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.SPDSettings;
 import com.qsr.customspd.items.journal.GuidePage;
@@ -47,8 +51,8 @@ public class EntranceRoom extends StandardRoom {
 	}
 
 	@Override
-	public boolean canMerge(Level l, Point p, int mergeTerrain) {
-		return false;
+	public boolean canMerge(Level l, Room other, Point p, int mergeTerrain) {
+		return Dungeon.depth > 2 && super.canMerge(l, other, p, mergeTerrain);
 	}
 
 	@Override
@@ -75,12 +79,19 @@ public class EntranceRoom extends StandardRoom {
 		} while (level.findMob(entrance) != null);
 		Painter.set( level, entrance, Terrain.ENTRANCE );
 
-		if (Dungeon.layout.getDungeon().get(Dungeon.levelName).getEntrances().get(0).equals("surface")) {
-			level.transitions.add(new LevelTransition(level, entrance, LevelTransition.Type.SURFACE, 0));
-		} else {
-			level.transitions.add(new LevelTransition(level, entrance, LevelTransition.Type.REGULAR_ENTRANCE, 0));
-		}
+		addTransition(level, entrance);
 
+		placeEarlyGuidePages(level, this);
+
+	}
+
+	/** a escada leva ao andar de cima, ou à superfície */
+	public static void addTransition(Level level, int cell) {
+		boolean surface = Dungeon.layout.getDungeon().get(Dungeon.levelName).getEntrances().get(0).equals("surface");
+		level.transitions.add(new LevelTransition(level, cell, surface ? LevelTransition.Type.SURFACE : LevelTransition.Type.REGULAR_ENTRANCE, 0));
+	}
+
+	public static void placeEarlyGuidePages(Level level, Room r){
 		//use a separate generator here so meta progression doesn't affect levelgen
 		Random.pushGenerator();
 
@@ -90,9 +101,9 @@ public class EntranceRoom extends StandardRoom {
 			int pos;
 			do {
 				//can't be on bottom row of tiles
-				pos = level.pointToCell(new Point( Random.IntRange( left + 1, right - 1 ),
-						Random.IntRange( top + 1, bottom - 2 )));
-			} while (pos == level.entrance() || level.findMob(level.entrance()) != null);
+				pos = level.pointToCell(new Point( Random.IntRange( r.left + 1, r.right - 1 ),
+						Random.IntRange( r.top + 1, r.bottom - 2 )));
+			} while (pos == level.entrance() || level.map[pos] == Terrain.REGION_DECO);
 			level.drop( new Guidebook(), pos );
 		}
 
@@ -101,9 +112,9 @@ public class EntranceRoom extends StandardRoom {
 			int pos;
 			do {
 				//can't be on bottom row of tiles
-				pos = level.pointToCell(new Point( Random.IntRange( left + 1, right - 1 ),
-						Random.IntRange( top + 1, bottom - 2 )));
-			} while (pos == level.entrance() || level.findMob(level.entrance()) != null);
+				pos = level.pointToCell(new Point( Random.IntRange( r.left + 1, r.right - 1 ),
+						Random.IntRange( r.top + 1, r.bottom - 2 )));
+			} while (pos == level.entrance() || level.map[pos] == Terrain.REGION_DECO);
 			GuidePage p = new GuidePage();
 			p.page(Document.GUIDE_SEARCHING);
 			level.drop( p, pos );
@@ -114,10 +125,61 @@ public class EntranceRoom extends StandardRoom {
 	}
 
 	@Override
-	public boolean connect(Room room) {
-		//cannot connect to exit, otherwise works normally
-		if (room instanceof ExitRoom)   return false;
-		else                            return super.connect(room);
+	public boolean isEntrance() {
+		return true;
 	}
-	
+
+	private static ArrayList<Class<?extends StandardRoom>> rooms = new ArrayList<>();
+	static {
+		rooms.add(WaterBridgeEntranceRoom.class);
+		rooms.add(RegionDecoPatchEntranceRoom.class);
+		rooms.add(RingEntranceRoom.class);
+		rooms.add(CircleBasinEntranceRoom.class);
+
+		rooms.add(RegionDecoLineEntranceRoom.class);
+		rooms.add(ChasmBridgeEntranceRoom.class);
+		rooms.add(PillarsEntranceRoom.class);
+		rooms.add(CellBlockEntranceRoom.class);
+
+		rooms.add(CaveEntranceRoom.class);
+		rooms.add(RegionDecoBridgeEntranceRoom.class);
+		rooms.add(CavesFissureEntranceRoom.class);
+		rooms.add(CircleWallEntranceRoom.class);
+
+		rooms.add(HallwayEntranceRoom.class);
+		rooms.add(StatuesEntranceRoom.class);
+		rooms.add(LibraryHallEntranceRoom.class);
+		rooms.add(LibraryRingEntranceRoom.class);
+
+		rooms.add(RegionDecoPatchEntranceRoom.class);
+		rooms.add(RuinsEntranceRoom.class);
+		rooms.add(ChasmEntranceRoom.class);
+		rooms.add(RitualEntranceRoom.class);
+	}
+
+	private static float[][] chances = new float[27][];
+	static {
+		//first 2 floors only use simpler entrance rooms
+		chances[1] =  new float[]{4,3,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0};
+		chances[2] =  chances[1];
+		chances[3] =  new float[]{4,3,2,1, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0};
+		chances[5] =  chances[4] = chances[3];
+
+		chances[6] = new float[]{0,0,0,0,  4,3,2,1, 0,0,0,0, 0,0,0,0, 0,0,0,0};
+		chances[10] = chances[9] = chances[8] = chances[7] = chances[6];
+
+		chances[11] = new float[]{0,0,0,0, 0,0,0,0, 4,3,2,1, 0,0,0,0, 0,0,0,0};
+		chances[15] = chances[14] = chances[13] = chances[12] = chances[11];
+
+		chances[16] = new float[]{0,0,0,0, 0,0,0,0, 0,0,0,0, 4,3,2,1, 0,0,0,0};
+		chances[20] = chances[19] = chances[18] = chances[17] = chances[16];
+
+		chances[21] = new float[]{0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 4,3,2,1};
+		chances[26] = chances[25] = chances[24] = chances[23] = chances[22] = chances[21];
+	}
+
+	public static StandardRoom createEntrance(){
+		return Reflection.newInstance(rooms.get(Random.chances(chances[Dungeon.depth])));
+	}
+
 }

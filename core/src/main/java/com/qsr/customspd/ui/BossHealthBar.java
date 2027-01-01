@@ -225,6 +225,10 @@ public class BossHealthBar extends Component {
 		return boss != null && boss.isAlive() && Dungeon.level.mobs.contains(boss);
 	}
 
+	public static boolean isBleeding(){
+		return bleeding;
+	}
+
 	public static void bleed(boolean value){
 		bleeding = value;
 	}

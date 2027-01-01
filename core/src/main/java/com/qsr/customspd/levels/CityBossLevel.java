@@ -90,15 +90,12 @@ public class CityBossLevel extends Level {
 	@Override
 	public void playLevelMusic() {
 		if (locked){
-			Music.INSTANCE.play(Assets.Music.CITY_BOSS, true);
+			com.qsr.customspd.james.Soundtrack.boss(3);
 		//if top door isn't unlocked
 		} else if (map[topDoor] == Terrain.LOCKED_DOOR){
 			Music.INSTANCE.end();
 		} else {
-			Music.INSTANCE.playTracks(
-					new String[]{Assets.Music.CITY_1, Assets.Music.CITY_2, Assets.Music.CITY_2},
-					new float[]{1, 1, 0.5f},
-					false);
+			com.qsr.customspd.james.Soundtrack.calm(3);
 		}
 	}
 
@@ -327,7 +324,7 @@ public class CityBossLevel extends Level {
 		Game.runOnRenderThread(new Callback() {
 			@Override
 			public void call() {
-				Music.INSTANCE.play(Assets.Music.CITY_BOSS, true);
+				com.qsr.customspd.james.Soundtrack.boss(3);
 			}
 		});
 	}
@@ -365,6 +362,9 @@ public class CityBossLevel extends Level {
 	@Override
 	public String tileName( int tile ) {
 		switch (tile) {
+			case Terrain.REGION_DECO:
+			case Terrain.REGION_DECO_ALT:
+				return Messages.get(CityLevel.class, "region_deco_name");
 			case Terrain.WATER:
 				return Messages.get(CityLevel.class, "water_name");
 			case Terrain.HIGH_GRASS:
@@ -377,6 +377,9 @@ public class CityBossLevel extends Level {
 	@Override
 	public String tileDesc(int tile) {
 		switch (tile) {
+			case Terrain.REGION_DECO:
+			case Terrain.REGION_DECO_ALT:
+				return Messages.get(CityLevel.class, "region_deco_desc");
 			case Terrain.ENTRANCE:
 				return Messages.get(CityLevel.class, "entrance_desc");
 			case Terrain.EXIT:

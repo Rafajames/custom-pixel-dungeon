@@ -61,7 +61,7 @@ public class SewerBossLevel extends SewerLevel {
 	@Override
 	public void playLevelMusic() {
 		if (locked){
-			Music.INSTANCE.play(Assets.Music.SEWERS_BOSS, true);
+			com.qsr.customspd.james.Soundtrack.boss(0);
 			return;
 		}
 
@@ -76,10 +76,7 @@ public class SewerBossLevel extends SewerLevel {
 		if (gooAlive){
 			Music.INSTANCE.end();
 		} else {
-			Music.INSTANCE.playTracks(
-					new String[]{Assets.Music.SEWERS_1, Assets.Music.SEWERS_2, Assets.Music.SEWERS_2},
-					new float[]{1, 1, 0.5f},
-					false);
+			com.qsr.customspd.james.Soundtrack.calm(0);
 		}
 
 	}
@@ -187,7 +184,7 @@ public class SewerBossLevel extends SewerLevel {
 			Game.runOnRenderThread(new Callback() {
 				@Override
 				public void call() {
-					Music.INSTANCE.play(Assets.Music.SEWERS_BOSS, true);
+					com.qsr.customspd.james.Soundtrack.boss(0);
 				}
 			});
 		}

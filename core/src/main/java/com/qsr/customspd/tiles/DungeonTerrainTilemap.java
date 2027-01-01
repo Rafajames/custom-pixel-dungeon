@@ -86,6 +86,10 @@ public class DungeonTerrainTilemap extends DungeonTilemap {
 				return DungeonTileSheet.RAISED_STATUE;
 			} else if (tile == Terrain.STATUE_SP) {
 				return DungeonTileSheet.RAISED_STATUE_SP;
+			} else if (tile == Terrain.REGION_DECO) {
+				return DungeonTileSheet.RAISED_REGION_DECO;
+			} else if (tile == Terrain.REGION_DECO_ALT) {
+				return DungeonTileSheet.RAISED_REGION_DECO + 1;
 			} else if (tile == Terrain.ALCHEMY) {
 				return DungeonTileSheet.RAISED_ALCHEMY_POT;
 			} else if (tile == Terrain.BARRICADE) {

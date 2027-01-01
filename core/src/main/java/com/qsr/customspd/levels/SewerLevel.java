@@ -21,6 +21,7 @@
 
 package com.qsr.customspd.levels;
 
+import com.qsr.customspd.effects.Splash;
 import com.qsr.customspd.Assets;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.assets.Asset;
@@ -59,10 +60,7 @@ public class SewerLevel extends RegularLevel {
 	}
 
 	public void playLevelMusic(){
-		Music.INSTANCE.playTracks(
-				new String[]{Assets.Music.SEWERS_1, Assets.Music.SEWERS_2, Assets.Music.SEWERS_2},
-				new float[]{1, 1, 0.5f},
-				false);
+		com.qsr.customspd.james.Soundtrack.region(0);
 	}
 	
 	@Override
@@ -124,6 +122,30 @@ public class SewerLevel extends RegularLevel {
 		return visuals;
 	}
 	
+	@Override
+	public void buildFlagMaps() {
+		super.buildFlagMaps();
+		for (int i=0; i < length(); i++) {
+			if (map[i] == Terrain.REGION_DECO || map[i] == Terrain.REGION_DECO_ALT){
+				flamable[i] = true;
+			}
+		}
+	}
+
+	@Override
+	public void destroy(int pos) {
+		//if we're burning  sewers barrels
+		int terr = map[pos];
+		if (terr == Terrain.REGION_DECO){
+			set(pos, Terrain.WATER);
+			Splash.at(pos, 0xFF507B5D, 10);
+		} else if (terr == Terrain.REGION_DECO_ALT){
+			set(pos, Terrain.EMPTY_SP);
+			Splash.at(pos, 0xFF507B5D, 10);
+		}
+		super.destroy(pos);
+	}
+
 	public static void addSewerVisuals( Level level, Group group ) {
 		for (int i=0; i < level.length(); i++) {
 			if (level.map[i] == Terrain.WALL_DECO) {
@@ -135,6 +157,9 @@ public class SewerLevel extends RegularLevel {
 	@Override
 	public String tileName( int tile ) {
 		switch (tile) {
+			case Terrain.REGION_DECO:
+			case Terrain.REGION_DECO_ALT:
+				return Messages.get(SewerLevel.class, "region_deco_name");
 			case Terrain.WATER:
 				return Messages.get(SewerLevel.class, "water_name");
 			default:
@@ -145,6 +170,9 @@ public class SewerLevel extends RegularLevel {
 	@Override
 	public String tileDesc(int tile) {
 		switch (tile) {
+			case Terrain.REGION_DECO:
+			case Terrain.REGION_DECO_ALT:
+				return Messages.get(SewerLevel.class, "region_deco_desc");
 			case Terrain.EMPTY_DECO:
 				return Messages.get(SewerLevel.class, "empty_deco_desc");
 			case Terrain.BOOKSHELF:

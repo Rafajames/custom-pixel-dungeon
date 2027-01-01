@@ -152,6 +152,9 @@ public class LastShopLevel extends RegularLevel {
 	@Override
 	public String tileName( int tile ) {
 		switch (tile) {
+			case Terrain.REGION_DECO:
+			case Terrain.REGION_DECO_ALT:
+				return Messages.get(CityLevel.class, "region_deco_name");
 			case Terrain.WATER:
 				return Messages.get(CityLevel.class, "water_name");
 			case Terrain.HIGH_GRASS:
@@ -164,6 +167,9 @@ public class LastShopLevel extends RegularLevel {
 	@Override
 	public String tileDesc(int tile) {
 		switch (tile) {
+			case Terrain.REGION_DECO:
+			case Terrain.REGION_DECO_ALT:
+				return Messages.get(CityLevel.class, "region_deco_desc");
 			case Terrain.ENTRANCE:
 				return Messages.get(CityLevel.class, "entrance_desc");
 			case Terrain.EXIT:

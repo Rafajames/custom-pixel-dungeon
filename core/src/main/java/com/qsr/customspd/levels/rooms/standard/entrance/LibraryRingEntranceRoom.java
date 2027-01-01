@@ -1,0 +1,85 @@
+/*
+ * Pixel Dungeon
+ * Copyright (C) 2012-2015 Oleg Dolya
+ *
+ * Shattered Pixel Dungeon
+ * Copyright (C) 2014-2026 Evan Debenham
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <http://www.gnu.org/licenses/>
+ */
+
+package com.qsr.customspd.levels.rooms.standard.entrance;
+
+import com.qsr.customspd.levels.rooms.standard.EntranceRoom;
+import com.qsr.customspd.levels.Level;
+import com.qsr.customspd.levels.Terrain;
+import com.qsr.customspd.levels.painters.Painter;
+import com.qsr.customspd.levels.rooms.standard.LibraryRingRoom;
+import com.qsr.customspd.tiles.custom.Carpet;
+import com.watabou.utils.Point;
+import com.watabou.utils.Random;
+
+public class LibraryRingEntranceRoom extends LibraryRingRoom {
+
+	@Override
+	public int minWidth() {
+		return Math.max(super.minWidth(), 13);
+	}
+
+	@Override
+	public int minHeight() {
+		return Math.max(super.minHeight(), 13);
+	}
+
+	@Override
+	public float[] sizeCatProbs() {
+		return new float[]{0, 1, 0};
+	}
+
+	@Override
+	public boolean isEntrance() {
+		return true;
+	}
+
+	@Override
+	public void paint(Level level) {
+		super.paint(level);
+
+		Painter.fill(level, this, 5, Terrain.EMPTY_SP);
+
+		Point p = center();
+		Painter.set(level, p, Terrain.ENTRANCE_SP);
+		EntranceRoom.addTransition(level, level.pointToCell(p));
+
+		Carpet carpet = new Carpet();
+		carpet.setRect(left+5, top+5, width()-10, height()-10);
+		carpet.overrideTile(level, p.x, p.y, Carpet.CITY_ENTRANCE);
+		level.customTiles.add(carpet);
+
+		int dirX = 0, dirY = 0;
+		if (Random.Int(2) == 0){
+			dirX = Random.Int(2) == 0 ? +1 : -1;
+		} else {
+			dirY = Random.Int(2) == 0 ? +1 : -1;
+		}
+
+		p.x += dirX;
+		p.y += dirY;
+		while (level.map[level.pointToCell(p)] != Terrain.EMPTY){
+			Painter.set(level, p, Terrain.EMPTY_SP);
+			p.x += dirX;
+			p.y += dirY;
+		}
+	}
+}

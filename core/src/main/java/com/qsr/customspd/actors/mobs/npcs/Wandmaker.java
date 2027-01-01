@@ -21,6 +21,11 @@
 
 package com.qsr.customspd.actors.mobs.npcs;
 
+import com.qsr.customspd.levels.RegularLevel;
+import com.qsr.customspd.items.Heap;
+import com.qsr.customspd.actors.mobs.Elemental;
+import com.qsr.customspd.actors.mobs.RotHeart;
+import com.qsr.customspd.actors.mobs.Mob;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.Statistics;
 import com.qsr.customspd.actors.Char;
@@ -34,6 +39,7 @@ import com.qsr.customspd.items.quest.Embers;
 import com.qsr.customspd.items.wands.Wand;
 import com.qsr.customspd.journal.Notes;
 import com.qsr.customspd.levels.Level;
+import com.qsr.customspd.levels.Terrain;
 import com.qsr.customspd.levels.rooms.Room;
 import com.qsr.customspd.levels.rooms.special.MassGraveRoom;
 import com.qsr.customspd.levels.rooms.special.RotGardenRoom;
@@ -48,6 +54,7 @@ import com.watabou.noosa.Game;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.Callback;
 import com.watabou.utils.Point;
+import com.watabou.utils.PathFinder;
 import com.watabou.utils.Random;
 
 import java.util.ArrayList;
@@ -276,21 +283,30 @@ public class Wandmaker extends NPC {
 				
 				Wandmaker npc = new Wandmaker();
 				boolean validPos;
-				//Do not spawn wandmaker on the entrance, a trap, or in front of a door.
+				//Do not spawn wandmaker on the entrance, in front of a door, or on bad terrain.
+				int tries = 0;
+				int dist = 2;
 				do {
 					validPos = true;
-					npc.pos = level.pointToCell(room.random());
-					if (npc.pos == level.entrance()){
+					if (tries > 30 && dist > 0){
+						tries = 0;
+						dist--;
+					}
+					npc.pos = level.pointToCell(room.random(dist));
+					if (npc.pos == level.entrance() || level.solid[npc.pos]){
 						validPos = false;
 					}
-					for (Point door : room.connected.values()){
-						if (level.trueDistance( npc.pos, level.pointToCell( door ) ) <= 1){
+					for (int i : PathFinder.NEIGHBOURS4){
+						if (level.map[npc.pos+i] == Terrain.DOOR){
 							validPos = false;
 						}
 					}
-					if (level.traps.get(npc.pos) != null){
+					if (level.traps.get(npc.pos) != null
+							|| !level.passable[npc.pos]
+							|| level.map[npc.pos] == Terrain.EMPTY_SP){
 						validPos = false;
 					}
+					tries++;
 				} while (!validPos);
 				level.mobs.add( npc );
 
@@ -330,6 +346,79 @@ public class Wandmaker extends NPC {
 			questRoomSpawned = true;
 
 			return rooms;
+		}
+		
+		//quest is active if:
+		public static boolean active(){
+			//it is not completed
+			if (wand1 == null || wand2 == null
+					|| !(Dungeon.level instanceof RegularLevel) || Dungeon.hero == null){
+				return false;
+			}
+
+			//and...
+			if (type == 1){
+				//hero is in the mass grave room
+				if (((RegularLevel) Dungeon.level).room(Dungeon.hero.pos) instanceof MassGraveRoom) {
+					return true;
+				}
+
+				//or if they are corpse dust cursed
+				for (Buff b : Dungeon.hero.buffs()) {
+					if (b instanceof CorpseDust.DustGhostSpawner) {
+						return true;
+					}
+				}
+
+				return false;
+			} else if (type == 2){
+				//hero has summoned the newborn elemental
+				for (Mob m : Dungeon.level.mobs) {
+					if (m instanceof Elemental.NewbornFireElemental) {
+						return true;
+					}
+				}
+
+				//or hero is in the ritual room and all 4 candles are with them
+				if (((RegularLevel) Dungeon.level).room(Dungeon.hero.pos) instanceof RitualSiteRoom) {
+					int candles = 0;
+					if (Dungeon.hero.belongings.getItem(CeremonialCandle.class) != null){
+						candles += Dungeon.hero.belongings.getItem(CeremonialCandle.class).quantity();
+					}
+
+					if (candles >= 4){
+						return true;
+					}
+
+					for (Heap h : Dungeon.level.heaps.valueList()){
+						if (((RegularLevel) Dungeon.level).room(h.pos) instanceof RitualSiteRoom){
+							for (Item i : h.items){
+								if (i instanceof CeremonialCandle){
+									candles += i.quantity();
+								}
+							}
+						}
+					}
+
+					if (candles >= 4){
+						return true;
+					}
+
+				}
+
+				return false;
+			} else {
+				//hero is in the rot garden room and the rot heart is alive
+				if (((RegularLevel) Dungeon.level).room(Dungeon.hero.pos) instanceof RotGardenRoom) {
+					for (Mob m : Dungeon.level.mobs) {
+						if (m instanceof RotHeart) {
+							return true;
+						}
+					}
+				}
+
+				return false;
+			}
 		}
 		
 		public static void complete() {

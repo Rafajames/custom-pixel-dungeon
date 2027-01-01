@@ -62,7 +62,7 @@ public class DemonSpawnerRoom extends SpecialRoom {
 	@Override
 	public boolean connect(Room room) {
 		//cannot connect to entrance, otherwise works normally
-		if (room instanceof EntranceRoom) return false;
+		if (room.isEntrance()) return false;
 		else                              return super.connect(room);
 	}
 

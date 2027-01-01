@@ -21,11 +21,13 @@
 
 package com.qsr.customspd.levels.painters;
 
+import com.qsr.customspd.levels.rooms.standard.FissureRoom;
+import com.qsr.customspd.levels.rooms.standard.ChasmBridgeRoom;
+import com.qsr.customspd.levels.rooms.special.SpecialRoom;
 import com.qsr.customspd.actors.mobs.npcs.Wandmaker;
 import com.qsr.customspd.levels.Level;
 import com.qsr.customspd.levels.Terrain;
 import com.qsr.customspd.levels.rooms.Room;
-import com.qsr.customspd.levels.rooms.standard.EntranceRoom;
 import com.watabou.utils.Random;
 
 import java.util.ArrayList;
@@ -36,7 +38,7 @@ public class PrisonPainter extends RegularPainter {
 	protected void decorate(Level level, ArrayList<Room> rooms) {
 		
 		for (Room r : rooms) {
-			if (r instanceof EntranceRoom) {
+			if (r.isEntrance()) {
 				Wandmaker.Quest.spawnWandmaker(level, r);
 				break;
 			}
@@ -65,6 +67,31 @@ public class PrisonPainter extends RegularPainter {
 				
 				if (Random.Float() < c) {
 					map[i] = Terrain.EMPTY_DECO;
+				}
+			}
+		}
+		
+		for (Room r : rooms){
+			if (r instanceof SpecialRoom){
+				continue;
+			}
+			int chance = 15; //1/15 by default, some rooms can be more common though
+			if (r instanceof FissureRoom){
+				chance = 3;
+			} else if (r instanceof ChasmBridgeRoom){
+				chance = 5;
+			}
+
+			int cell;
+			for (int y = r.bottom-1; y > r.top; y--){
+				cell = r.left+1 + level.width()*y;
+				for (int x = r.left+1; x < r.right; x++){
+					if (level.map[cell] == Terrain.CHASM && level.map[cell-level.width()] == Terrain.CHASM){
+						if (Random.Int(chance) == 0){
+							level.map[cell] = Terrain.REGION_DECO_ALT;
+						}
+					}
+					cell++;
 				}
 			}
 		}

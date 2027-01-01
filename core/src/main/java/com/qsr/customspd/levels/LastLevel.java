@@ -56,7 +56,8 @@ public class LastLevel extends Level {
 
 	@Override
 	public void playLevelMusic() {
-		Music.INSTANCE.end();
+		if (Statistics.amuletObtained) Music.INSTANCE.end();
+		else Music.INSTANCE.play(Assets.Music.THEME_FINALE, true);
 	}
 
 	@Override
@@ -189,6 +190,9 @@ public class LastLevel extends Level {
 	@Override
 	public String tileName( int tile ) {
 		switch (tile) {
+			case Terrain.REGION_DECO:
+			case Terrain.REGION_DECO_ALT:
+				return Messages.get(HallsLevel.class, "region_deco_name");
 			case Terrain.WATER:
 				return Messages.get(HallsLevel.class, "water_name");
 			case Terrain.GRASS:
@@ -206,6 +210,9 @@ public class LastLevel extends Level {
 	@Override
 	public String tileDesc(int tile) {
 		switch (tile) {
+			case Terrain.REGION_DECO:
+			case Terrain.REGION_DECO_ALT:
+				return Messages.get(HallsLevel.class, "region_deco_desc");
 			case Terrain.WATER:
 				return Messages.get(HallsLevel.class, "water_desc");
 			case Terrain.STATUE:

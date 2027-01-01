@@ -45,6 +45,10 @@ public enum Music {
 	private boolean enabled = true;
 	private float volume = 1f;
 
+	//a música abaixa em fadeTotal segundos e depois chama onFadeOut
+	private float fadeTime, fadeTotal = -1f;
+	private com.watabou.utils.Callback onFadeOut = null;
+
 	String[] trackList;
 	float[] trackChances;
 	private final ArrayList<String> trackQueue = new ArrayList<>();
@@ -182,6 +186,27 @@ public enum Music {
 		}
 	}
 	
+	public synchronized void fadeOut(float duration, com.watabou.utils.Callback onComplete) {
+		fadeTime = 0f;
+		fadeTotal = duration;
+		onFadeOut = onComplete;
+	}
+
+	public synchronized void update() {
+		if (fadeTotal <= 0f) return;
+		fadeTime += Game.elapsed;
+		if (fadeTime < fadeTotal) {
+			if (player != null) player.setVolume(volume * (1f - fadeTime / fadeTotal));
+			return;
+		}
+		fadeTotal = -1f;
+		com.watabou.utils.Callback done = onFadeOut;
+		onFadeOut = null;
+		if (done != null) done.call();
+		//mesma música de antes: volta ao volume normal
+		if (fadeTotal <= 0f && player != null) player.setVolume(volume);
+	}
+
 	public synchronized void end() {
 		lastPlayed = null;
 		trackList = null;

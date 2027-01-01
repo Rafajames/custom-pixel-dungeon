@@ -79,15 +79,12 @@ public class CavesBossLevel extends Level {
 	@Override
 	public void playLevelMusic() {
 		if (locked){
-			Music.INSTANCE.play(Assets.Music.CAVES_BOSS, true);
+			com.qsr.customspd.james.Soundtrack.boss(2);
 		//if wall isn't broken
 		} else if (map[14 + 13*width()] == Terrain.SIGN){
 			Music.INSTANCE.end();
 		} else {
-			Music.INSTANCE.playTracks(
-					new String[]{Assets.Music.CAVES_1, Assets.Music.CAVES_2, Assets.Music.CAVES_2},
-					new float[]{1, 1, 0.5f},
-					false);
+			com.qsr.customspd.james.Soundtrack.calm(2);
 		}
 	}
 
@@ -302,7 +299,7 @@ public class CavesBossLevel extends Level {
 		Game.runOnRenderThread(new Callback() {
 			@Override
 			public void call() {
-				Music.INSTANCE.play(Assets.Music.CAVES_BOSS, true);
+				com.qsr.customspd.james.Soundtrack.boss(2);
 			}
 		});
 
@@ -386,6 +383,9 @@ public class CavesBossLevel extends Level {
 	@Override
 	public String tileName( int tile ) {
 		switch (tile) {
+			case Terrain.REGION_DECO:
+			case Terrain.REGION_DECO_ALT:
+				return Messages.get(CavesLevel.class, "region_deco_name");
 			case Terrain.GRASS:
 				return Messages.get(CavesLevel.class, "grass_name");
 			case Terrain.HIGH_GRASS:
@@ -403,6 +403,9 @@ public class CavesBossLevel extends Level {
 	@Override
 	public String tileDesc( int tile ) {
 		switch (tile) {
+			case Terrain.REGION_DECO:
+			case Terrain.REGION_DECO_ALT:
+				return Messages.get(CavesLevel.class, "region_deco_desc");
 			case Terrain.WATER:
 				return super.tileDesc( tile ) + "\n\n" + Messages.get(CavesBossLevel.class, "water_desc");
 			case Terrain.ENTRANCE:

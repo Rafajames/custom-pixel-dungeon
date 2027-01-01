@@ -1,6 +1,12 @@
 package com.qsr.customspd.assets.tiles
 
 enum class SewersTile(override val path: String, override val pos: Int) : TileAsset {
+    FLAT_REGION_DECO("environment/sewers/flat_region_deco.png", 90),
+    FLAT_REGION_DECO_ALT("environment/sewers/flat_region_deco_alt.png", 91),
+    RAISED_REGION_DECO("environment/sewers/raised_region_deco.png", 92),
+    RAISED_REGION_DECO_ALT("environment/sewers/raised_region_deco_alt.png", 93),
+    REGION_DECO_OVERHANG("environment/sewers/region_deco_overhang.png", 94),
+    REGION_DECO_ALT_OVERHANG("environment/sewers/region_deco_alt_overhang.png", 95),
     FLOOR("environment/sewers/floor.png", 0),
     FLOOR_DECO("environment/sewers/floor_deco.png", 1),
     GRASS("environment/sewers/grass.png", 2),

@@ -1724,4 +1724,6 @@ enum class GeneralAsset(override val path: String) : Asset {
     PACIFIST_ASCENT("interfaces/badges/pacifist_ascent.png"),
     TAKING_THE_MICK("interfaces/badges/taking_the_mick.png"),
     RESEARCHER_5("interfaces/badges/researcher_5.png"),
+    CARPET("environment/custom_tiles/carpet.png"),
+    OCCLUSION_SHADOWS("environment/occlusion_shadows.png"),
 }

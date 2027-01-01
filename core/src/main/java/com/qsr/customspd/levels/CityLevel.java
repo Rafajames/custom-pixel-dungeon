@@ -21,6 +21,7 @@
 
 package com.qsr.customspd.levels;
 
+import com.qsr.customspd.effects.particles.ElmoParticle;
 import com.qsr.customspd.Assets;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.assets.Asset;
@@ -62,10 +63,7 @@ public class CityLevel extends RegularLevel {
 
 	@Override
 	public void playLevelMusic() {
-		Music.INSTANCE.playTracks(
-				new String[]{Assets.Music.CITY_1, Assets.Music.CITY_2, Assets.Music.CITY_2},
-				new float[]{1, 1, 0.5f},
-				false);
+		com.qsr.customspd.james.Soundtrack.region(3);
 	}
 
 	@Override
@@ -119,6 +117,9 @@ public class CityLevel extends RegularLevel {
 	@Override
 	public String tileName( int tile ) {
 		switch (tile) {
+			case Terrain.REGION_DECO:
+			case Terrain.REGION_DECO_ALT:
+				return Messages.get(CityLevel.class, "region_deco_name");
 			case Terrain.WATER:
 				return Messages.get(CityLevel.class, "water_name");
 			case Terrain.HIGH_GRASS:
@@ -131,6 +132,9 @@ public class CityLevel extends RegularLevel {
 	@Override
 	public String tileDesc(int tile) {
 		switch (tile) {
+			case Terrain.REGION_DECO:
+			case Terrain.REGION_DECO_ALT:
+				return Messages.get(CityLevel.class, "region_deco_desc");
 			case Terrain.ENTRANCE:
 				return Messages.get(CityLevel.class, "entrance_desc");
 			case Terrain.EXIT:
@@ -164,6 +168,68 @@ public class CityLevel extends RegularLevel {
 			}
 		}
 	}
+	
+	@Override
+	public Group addWallVisuals() {
+		Group wallVisuals = super.addWallVisuals();
+		if (wallVisuals == null) wallVisuals = new Group();
+		addCityWallVisuals( this, wallVisuals );
+		return wallVisuals;
+	}
+
+	public static void addCityWallVisuals( Level level, Group group ) {
+		for (int i=0; i < level.length(); i++) {
+			if (level.map[i] == Terrain.REGION_DECO || level.map[i] == Terrain.REGION_DECO_ALT) {
+				group.add( new GreenFlame( i ) );
+			}
+		}
+	}
+
+	public static class GreenFlame extends Emitter {
+
+		private int pos;
+
+		public static final Emitter.Factory factory = new Factory() {
+			@Override
+			public void emit( Emitter emitter, int index, float x, float y ) {
+				GreenFlameParticle p = (GreenFlameParticle)emitter.recycle( GreenFlameParticle.class );
+				p.reset( x, y );
+			}
+			@Override
+			public boolean lightMode() {
+				return true;
+			}
+		};
+
+		public GreenFlame( int pos ) {
+			super();
+
+			this.pos = pos;
+
+			PointF p = DungeonTilemap.raisedTileCenterToWorld( pos );
+			pos( p.x - 2, p.y - 5, 4, 4 );
+
+			pour( factory, 0.1f );
+		}
+
+		@Override
+		public void update() {
+			if (visible = (pos < Dungeon.level.heroFOV.length && Dungeon.level.heroFOV[pos])) {
+				super.update();
+			}
+		}
+
+	}
+
+	public static class GreenFlameParticle extends ElmoParticle {
+
+		public GreenFlameParticle(){
+			super();
+			acc.set( 0, -40 );
+		}
+
+	}
+
 	
 	public static class Smoke extends Emitter {
 		

@@ -21,6 +21,8 @@
 
 package com.qsr.customspd.tiles;
 
+import com.qsr.customspd.levels.PrisonLevel;
+import com.qsr.customspd.levels.HallsLevel;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.levels.MiningLevel;
 import com.qsr.customspd.levels.Terrain;
@@ -85,7 +87,7 @@ public class DungeonTileSheet {
 			Terrain.ENTRANCE, Terrain.EXIT, Terrain.EMBERS,
 			Terrain.BARRICADE, Terrain.HIGH_GRASS, Terrain.FURROWED_GRASS, Terrain.SECRET_TRAP,
 			Terrain.TRAP, Terrain.INACTIVE_TRAP, Terrain.EMPTY_DECO,
-			Terrain.SIGN, Terrain.WELL, Terrain.STATUE, Terrain.ALCHEMY, Terrain.MINE_CRYSTAL, Terrain.MINE_BOULDER,
+			Terrain.SIGN, Terrain.WELL, Terrain.STATUE, Terrain.REGION_DECO, Terrain.CUSTOM_DECO_EMPTY, Terrain.ALCHEMY, Terrain.MINE_CRYSTAL, Terrain.MINE_BOULDER,
 			Terrain.DOOR, Terrain.OPEN_DOOR, Terrain.LOCKED_DOOR, Terrain.HERO_LKD_DR, Terrain.CRYSTAL_DOOR
 	));
 
@@ -140,6 +142,8 @@ public class DungeonTileSheet {
 
 		chasmStitcheable.put( Terrain.MINE_CRYSTAL, CHASM_FLOOR );
 		chasmStitcheable.put( Terrain.MINE_BOULDER, CHASM_FLOOR );
+		chasmStitcheable.put( Terrain.REGION_DECO,  CHASM_FLOOR );
+		chasmStitcheable.put( Terrain.CUSTOM_DECO_EMPTY,CHASM_FLOOR );
 
 		//special floor
 		chasmStitcheable.put( Terrain.EMPTY_SP,     CHASM_FLOOR_SP );
@@ -159,6 +163,12 @@ public class DungeonTileSheet {
 	}
 
 	public static int stitchChasmTile(int above){
+		//o enfeite sobre piso especial muda por região: na prisão ele pende do próprio abismo
+		if (above == Terrain.REGION_DECO_ALT){
+			if (Dungeon.level instanceof PrisonLevel)   return CHASM;
+			if (Dungeon.level instanceof HallsLevel)    return CHASM_FLOOR;
+			return CHASM_FLOOR_SP;
+		}
 		return chasmStitcheable.get(above, CHASM);
 	}
 
@@ -376,6 +386,14 @@ public class DungeonTileSheet {
 		return Math.min(5, tileVariance[pos] * 6 / 100);
 	}
 
+	/**********************************************************************
+	 * Enfeite da região (Shattered 4.0), em seis lugares livres de todas as folhas
+	 **********************************************************************/
+
+	public static final int FLAT_REGION_DECO        = 90; //+1 = sobre o piso especial
+	public static final int RAISED_REGION_DECO      = 92;
+	public static final int REGION_DECO_OVERHANG    = 94;
+
 	public static int flatCrystal(int pos)      { return FLAT_MINE_CRYSTAL + crystal(pos) / 2; }
 	public static int raisedCrystal(int pos)    { return RAISED_MINE_CRYSTAL + crystal(pos); }
 	public static int overhangCrystal(int pos)  { return MINE_CRYSTAL_OVERHANG + crystal(pos) / 2; }
@@ -411,6 +429,8 @@ public class DungeonTileSheet {
 		directVisuals.put(Terrain.TRAP,             directVisuals.get(Terrain.EMPTY));
 		directVisuals.put(Terrain.INACTIVE_TRAP,    directVisuals.get(Terrain.EMPTY));
 
+		directVisuals.put(Terrain.CUSTOM_DECO_EMPTY,directVisuals.get(Terrain.EMPTY));
+
 		directVisuals.put(Terrain.EMPTY_DECO,       FLOOR_DECO);
 		directVisuals.put(Terrain.LOCKED_EXIT,      LOCKED_EXIT);
 		directVisuals.put(Terrain.UNLOCKED_EXIT,    UNLOCKED_EXIT);
@@ -433,6 +453,8 @@ public class DungeonTileSheet {
 		directFlatVisuals.put(Terrain.SIGN,             FLAT_SIGN);
 		directFlatVisuals.put(Terrain.STATUE,           FLAT_STATUE);
 		directFlatVisuals.put(Terrain.STATUE_SP,        FLAT_STATUE_SP);
+		directFlatVisuals.put(Terrain.REGION_DECO,      FLAT_REGION_DECO);
+		directFlatVisuals.put(Terrain.REGION_DECO_ALT,  FLAT_REGION_DECO+1);
 		directFlatVisuals.put(Terrain.ALCHEMY,          FLAT_ALCHEMY_POT);
 		directFlatVisuals.put(Terrain.BARRICADE,        FLAT_BARRICADE);
 		directFlatVisuals.put(Terrain.HIGH_GRASS,       FLAT_HIGH_GRASS);

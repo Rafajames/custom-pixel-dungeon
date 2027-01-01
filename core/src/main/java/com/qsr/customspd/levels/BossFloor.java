@@ -127,12 +127,12 @@ public class BossFloor extends Level {
 	}
 
 	private static final String[] CALM = {Assets.Music.SEWERS_1, Assets.Music.PRISON_1, Assets.Music.CAVES_1, Assets.Music.CITY_1, Assets.Music.HALLS_1};
-	private static final String[] FIGHTING = {Assets.Music.SEWERS_BOSS, Assets.Music.PRISON_BOSS, Assets.Music.CAVES_BOSS, Assets.Music.CITY_BOSS, Assets.Music.HALLS_BOSS};
 
 	@Override
 	public void playLevelMusic() {
 		int r = Math.max(0, Math.min(4, themeTiles != null ? tier : region));
-		Music.INSTANCE.play(state == FIGHT ? FIGHTING[r] : CALM[r], true);
+		if (state == FIGHT) com.qsr.customspd.james.Soundtrack.boss(r);
+		else Music.INSTANCE.play(CALM[r], true);
 	}
 
 	public boolean lava() {
@@ -403,6 +403,7 @@ public class BossFloor extends Level {
 		spots.clear();
 		//enfeites de chão/parede do mapa anterior (gelo, entulho) não valem na arena nova
 		if (customTiles != null) customTiles.clear();
+		if (customTerrain != null) customTerrain.clear();
 		if (customWalls != null) customWalls.clear();
 		Painter.fill(this, 0, 0, SIZE, SIZE, Terrain.WALL);
 		String[] rows = Maps.ARENA.get(kind);

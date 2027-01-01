@@ -73,15 +73,12 @@ public class HallsBossLevel extends Level {
 	@Override
 	public void playLevelMusic() {
 		if (locked){
-			Music.INSTANCE.play(Assets.Music.HALLS_BOSS, true);
+			com.qsr.customspd.james.Soundtrack.boss(4);
 		//if exit isn't unlocked
 		} else if (map[exit()] != Terrain.EXIT){
 			Music.INSTANCE.end();
 		} else {
-			Music.INSTANCE.playTracks(
-					new String[]{Assets.Music.HALLS_1, Assets.Music.HALLS_2, Assets.Music.HALLS_2},
-					new float[]{1, 1, 0.5f},
-					false);
+			com.qsr.customspd.james.Soundtrack.calm(4);
 		}
 	}
 
@@ -310,6 +307,9 @@ public class HallsBossLevel extends Level {
 	@Override
 	public String tileName( int tile ) {
 		switch (tile) {
+			case Terrain.REGION_DECO:
+			case Terrain.REGION_DECO_ALT:
+				return Messages.get(HallsLevel.class, "region_deco_name");
 			case Terrain.WATER:
 				return Messages.get(HallsLevel.class, "water_name");
 			case Terrain.GRASS:
@@ -327,6 +327,9 @@ public class HallsBossLevel extends Level {
 	@Override
 	public String tileDesc(int tile) {
 		switch (tile) {
+			case Terrain.REGION_DECO:
+			case Terrain.REGION_DECO_ALT:
+				return Messages.get(HallsLevel.class, "region_deco_desc");
 			case Terrain.WATER:
 				return Messages.get(HallsLevel.class, "water_desc");
 			case Terrain.STATUE:

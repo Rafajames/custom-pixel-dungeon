@@ -360,6 +360,10 @@ public class Ghost extends NPC {
 			Notes.remove( Notes.Landmark.GHOST );
 		}
 
+		public static boolean active(){
+			return spawned && given && !processed && level != null && level.equals(Dungeon.levelName);
+		}
+
 		public static boolean processed(){
 			return spawned && processed;
 		}

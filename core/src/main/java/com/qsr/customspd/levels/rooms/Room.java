@@ -216,6 +216,9 @@ public abstract class Room extends Rect implements Graph.Node, Bundlable {
 	
 	//considers both direction and point limits
 	public boolean canConnect( Room r ){
+		//entrada e saída do andar não encostam uma na outra
+		if (isExit() && r.isEntrance() || isEntrance() && r.isExit()) return false;
+
 		Rect i = intersect( r );
 		
 		boolean foundPoint = false;
@@ -239,7 +242,12 @@ public abstract class Room extends Rect implements Graph.Node, Bundlable {
 			return false;
 	}
 
-	public boolean canMerge(Level l, Point p, int mergeTerrain){
+	/** sala com a escada de entrada ou de saída do andar */
+	public boolean isEntrance(){ return false; }
+
+	public boolean isExit(){ return false; }
+
+	public boolean canMerge(Level l, Room other, Point p, int mergeTerrain){
 		return false;
 	}
 
@@ -264,7 +272,7 @@ public abstract class Room extends Rect implements Graph.Node, Bundlable {
 	
 	public boolean connect( Room room ) {
 		if ((neigbours.contains(room) || addNeigbour(room))
-				&& !connected.containsKey( room ) && canConnect(room)) {
+				&& !connected.containsKey( room ) && canConnect(room) && room.canConnect(this)) {
 			connected.put( room, null );
 			room.connected.put( this, null );
 			return true;

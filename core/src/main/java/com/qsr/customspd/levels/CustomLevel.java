@@ -179,8 +179,9 @@ public class CustomLevel extends Level {
 			blobs = new HashMap<>();
 			plants = new SparseArray<>();
 			traps = new SparseArray<>();
-			customTiles = new HashSet<>();
-			customWalls = new HashSet<>();
+			customTiles = new ArrayList<>();
+			customTerrain = new ArrayList<>();
+			customWalls = new ArrayList<>();
 
 		} while (!build());
 

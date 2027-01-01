@@ -82,6 +82,7 @@ import com.qsr.customspd.tiles.FogOfWar;
 import com.qsr.customspd.tiles.GridTileMap;
 import com.qsr.customspd.tiles.RaisedTerrainTilemap;
 import com.qsr.customspd.tiles.TerrainFeaturesTilemap;
+import com.qsr.customspd.tiles.WallOcclusionTilemap;
 import com.qsr.customspd.tiles.WallBlockingTilemap;
 import com.qsr.customspd.ui.ActionIndicator;
 import com.qsr.customspd.ui.AttackIndicator;
@@ -150,6 +151,7 @@ public class GameScene extends PixelScene {
 	private DungeonTerrainTilemap tiles;
 	private GridTileMap visualGrid;
 	private TerrainFeaturesTilemap terrainFeatures;
+	private WallOcclusionTilemap wallShadows;
 	private RaisedTerrainTilemap raisedTerrain;
 	private DungeonWallsTilemap walls;
 	private WallBlockingTilemap wallBlocking;
@@ -167,6 +169,7 @@ public class GameScene extends PixelScene {
 	
 	private Group terrain;
 	private Group customTiles;
+	private Group customTerrain;
 	private Group levelVisuals;
 	private Group customWalls;
 	private Group ripples;
@@ -266,8 +269,15 @@ public class GameScene extends PixelScene {
 		visualGrid = new GridTileMap();
 		terrain.add( visualGrid );
 
+		wallShadows = new WallOcclusionTilemap();
+		terrain.add( wallShadows );
+
 		terrainFeatures = new TerrainFeaturesTilemap(Dungeon.level.plants, Dungeon.level.traps);
 		terrain.add(terrainFeatures);
+
+		customTerrain = new Group();
+		terrain.add( customTerrain );
+		for (CustomTilemap visual : Dungeon.level.customTerrain) customTerrain.add( visual.create() );
 		
 		levelVisuals = Dungeon.level.addVisuals();
 		add(levelVisuals);
@@ -749,6 +759,7 @@ public class GameScene extends PixelScene {
 		}
 
 		super.update();
+		com.qsr.customspd.james.Soundtrack.update();
 
 		if (notifyDelay > 0) notifyDelay -= Game.elapsed;
 
@@ -1174,6 +1185,7 @@ public class GameScene extends PixelScene {
 			scene.tiles.map(Dungeon.level.map, Dungeon.level.width() );
 			scene.visualGrid.map(Dungeon.level.map, Dungeon.level.width() );
 			scene.terrainFeatures.map(Dungeon.level.map, Dungeon.level.width() );
+			scene.wallShadows.map(Dungeon.level.map, Dungeon.level.width() );
 			scene.raisedTerrain.map(Dungeon.level.map, Dungeon.level.width() );
 			scene.walls.map(Dungeon.level.map, Dungeon.level.width() );
 		}
@@ -1186,6 +1198,7 @@ public class GameScene extends PixelScene {
 			scene.tiles.updateMap();
 			scene.visualGrid.updateMap();
 			scene.terrainFeatures.updateMap();
+			scene.wallShadows.updateMap();
 			scene.raisedTerrain.updateMap();
 			scene.walls.updateMap();
 			updateFog();
@@ -1197,6 +1210,7 @@ public class GameScene extends PixelScene {
 			scene.tiles.updateMapCell( cell );
 			scene.visualGrid.updateMapCell( cell );
 			scene.terrainFeatures.updateMapCell( cell );
+			scene.wallShadows.updateMapCell( cell );
 			scene.raisedTerrain.updateMapCell( cell );
 			scene.walls.updateMapCell( cell );
 			//update adjacent cells too
