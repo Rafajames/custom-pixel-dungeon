@@ -7,6 +7,7 @@
 - **33 casas e prédios com interior.** O telhado some quando você entra, como na vila inicial. Tocar no telhado leva até a porta.
 - **Moradores com roupa própria** e o que cada um carrega.
 - **Portões e pontes** nas bordas das vilas. Por enquanto, dali ainda não se sai.
+- **Quem chega a uma vila por um portal sai pelo portal dela**, com um clarão, e corre para a frente do arco. Vale nas cinco vilas.
 
 ## Versão 1.17: a vila inicial cresceu
 

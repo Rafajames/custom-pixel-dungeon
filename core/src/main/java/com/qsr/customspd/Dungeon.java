@@ -468,6 +468,8 @@ public class Dungeon {
 		PathFinder.setMapSize(level.width(), level.height());
 		
 		Dungeon.level = level;
+		//quem chega a uma vila por portal sai pelo portal dela
+		pos = com.qsr.customspd.james.Portal.arrive(level, pos);
 		hero.pos = pos;
 
 		if (hero.buff(AscensionChallenge.class) != null){

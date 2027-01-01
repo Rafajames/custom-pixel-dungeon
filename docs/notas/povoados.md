@@ -11,6 +11,8 @@
 - **Portais novos** (publicados em 26/12 com ok do James): arco de pedra com redemoinho roxo
   e o herói sugado para dentro, como no vídeo que ele mandou. Desenho em `tools/make_portal.py`, prévia `vitrine=portais`.
   O portal demoníaco da arena do Lorde Demônio (`boss/Props`) é outra coisa e ficou como estava.
+- **Sair pelo portal** (pedido do James em 01/01, aprovado no mesmo dia; versão 1.18): quem entra num portal e vai para uma vila sai pelo
+  portal de lá, com clarão, nas cinco vilas. A Runa de Teleporte não é portal: continua deixando no lugar de chegada (escolha do Claude).
 
 ## Casas na vila antiga (até a 1.16; aprovadas pelo James em 31/12, versão 1.15)
 - James: a alquimista e o Mestre Teobaldo com casa própria, aproveitando as vagas.
