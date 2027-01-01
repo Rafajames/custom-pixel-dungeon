@@ -323,15 +323,18 @@ public abstract class Actor implements Bundlable {
 			if (!interrupted) {
 				float earliest = Float.MAX_VALUE;
 
-				for (Actor actor : all) {
+				//same lock as add() and remove(): the render thread can add actors in the meantime, which used to end this thread
+				synchronized (Actor.class) {
+					for (Actor actor : all) {
 					
-					//some actors will always go before others if time is equal.
-					if (actor.time < earliest ||
-							actor.time == earliest && (current == null || actor.actPriority > current.actPriority)) {
-						earliest = actor.time;
-						current = actor;
+						//some actors will always go before others if time is equal.
+						if (actor.time < earliest ||
+								actor.time == earliest && (current == null || actor.actPriority > current.actPriority)) {
+							earliest = actor.time;
+							current = actor;
+						}
+					
 					}
-					
 				}
 			}
 
