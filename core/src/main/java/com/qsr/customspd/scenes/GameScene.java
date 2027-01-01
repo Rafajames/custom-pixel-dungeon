@@ -331,9 +331,13 @@ public class GameScene extends PixelScene {
 			addBlobSprite( blob );
 		}
 
+		boolean village = com.qsr.customspd.james.Vila.on(Dungeon.level);
+		if (village) add( new com.qsr.customspd.james.Vila.Roofs() );
 
 		fog = new FogOfWar( Dungeon.level.width(), Dungeon.level.height() );
 		add( fog );
+		//na vila inicial tudo já é conhecido: sem névoa por cima das casas
+		if (village) ((Gizmo) fog).visible = false;
 
 		spells = new Group();
 		add( spells );

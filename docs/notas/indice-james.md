@@ -121,6 +121,8 @@ Notas: [itens-ferreiro.md](itens-ferreiro.md), [equilibrio.md](equilibrio.md).
 | `Rarity` | Grau do item: Comum, Raro, Épico, Lendário |
 | `Forja` | Regras da forja e "de onde vem o dano" |
 | `WndForja` | Janela da forja |
+| `Merge` | Juntar dois itens iguais (arma, anel, varinha, cajado) num melhorado: regras e preço |
+| `WndMerge` | Janela de juntar itens |
 | `WndMineRewards` | Janela do Ferreiro que troca o crédito da mina por picareta, fragmentos, peça rara ou ouro |
 | `FragmentTable` | Tabela de quanto cada item rende em fragmentos (aba do diário) |
 | `WndFragments` | Abre a tabela de fragmentos direto na aba do diário |
@@ -133,7 +135,8 @@ Notas: [itens-ferreiro.md](itens-ferreiro.md), [equilibrio.md](equilibrio.md).
 | `WndRuneTown` | Runa cheia (10 cargas): menu das vilas abertas, só de ida |
 | `TransmutationRecipe` | Receita do Pergaminho da Transmutação |
 | `Comidas` | Comidas do Shattered e frutas |
-| `Alquimista` | A alquimista da vila inicial: 3 missões na fila (frutas, poções, ouro) e o teste automático dela |
+| `Alquimista` | A alquimista da vila inicial: 3 missões, abertas juntas (frutas, poções, ouro) e o teste automático dela |
+| `Cozinha` | Comida e bebida à venda na vila inicial: Taverneiro e Padeira |
 | `Bebidas` | Bebidas da alquimista (milkshake, vitamina, café, chá) e o efeito curto de cada uma |
 | `Festas` | Datas das festas |
 | `Appraiser` | Avaliador: 1ª avaliação (tipo e nível), 2ª avaliação (grau), compra e vende |
@@ -180,7 +183,7 @@ Notas: [regioes-andares.md](regioes-andares.md), [cenario.md](cenario.md), [equi
 | `WndRegion` | Menu dos andares: mapa da região |
 | `MapWnd` | Base das duas janelas de mapa |
 | `WndFloors` | Atalho de teste para escolher andar |
-| `Portal` | Portal arcano da vila, dos povoados e do chefe: arco, redemoinho e o herói entrando (`travel`) |
+| `Portal` | Portal arcano da vila, dos povoados, do chefe e de volta para a vila depois do mini chefe (`WndHome`): arco, redemoinho e o herói entrando (`travel`) |
 | `HardFloors` | Andares puxados: um andar comum mais difícil entre dois chefes ou mini chefes |
 | `Scaling` | Força dos inimigos andar a andar |
 | `NewMobs` | Cinco inimigos novos, um por região |
@@ -202,9 +205,11 @@ Notas: [historia.md](historia.md), [povoados.md](povoados.md).
 | `Candles` | Missão das velas do templo: três velas valem um Ankh |
 | `RescueTasks` | A tarefa antes de cada resgate |
 | `Priestess` | A Sacerdotisa Brígida |
-| `QuestLine` | Fila das missões de cada vila: ordem, quem está na vez e a próxima pessoa |
+| `QuestLine` | Missões de cada vila, todas abertas juntas: quais são, quem dá e quem ainda tem pedido |
+| `WndQuestBoard` | Quadro de avisos das cinco vilas: ver, aceitar e acompanhar as missões |
 | `Prize` | Arma rara, épica ou lendária que as missões pagam, conforme a classe |
 | `Towns` | Povoados 2 a 5: moradores, missões e portal |
+| `Vila` | Vila inicial grande: telhados que somem ao entrar, nomes do que há nela e posições |
 | `Villager` | Moradores da aldeia |
 | `VillagerSprite` | Desenho dos moradores |
 | `HammerQuest` | Missão do martelo do Ferreiro |
@@ -251,6 +256,9 @@ Não mudam a partida. Nota: [publicacao-ci.md](publicacao-ci.md). As prévias ro
 | `testes/AlchemyShow` | Prévia do especial, da coroa e dos dois frascos do Alquimista. Vitrine `alquimia` |
 | `testes/WildShow` | Prévia do frasco surpresa, do botão e da lista de poções. Vitrine `frasco` |
 | `testes/AlchemistShow` | Prévia da alquimista na vila (`JAMES_VITRINE=alquimista`) |
+| `testes/VilaShow` | Passeio pela vila inicial grande: casas, lojas e saídas (`JAMES_VITRINE=vila`) |
+| `testes/BoardShow` | Prévia do quadro de avisos da vila (`JAMES_VITRINE=quadro`) |
+| `testes/QuestShow` | Prévia das missões sem ordem na vila (`JAMES_VITRINE=missoes`) |
 | `testes/ItemCheck` | Confere todos os itens |
 | `testes/PowerCheck` | Mede dano e efeito dos poderes e dos especiais de cajado |
 | `testes/SaveCheck` | Sair no meio do turno não estraga a gravação |
@@ -280,12 +288,13 @@ Não mudam a partida. Nota: [publicacao-ci.md](publicacao-ci.md). As prévias ro
 | `testes/BenchShow` | Bancada, Forja e Avaliador juntos: o que aceitam, quanto rende o desmonte, grau oculto e o Avaliador na vila. Vitrine `bancada` |
 | `testes/AmuletShow` | Prévia do amuleto falso. Vitrine `amuleto` |
 | `testes/ArenaShow` | Prévia dos mini chefes. Vitrines `chefes` e `chefes2` (só os novos) |
+| `testes/BossPortalShow` | Portal de volta depois do mini chefe: confere as 21 arenas, e grava a ida à vila e a volta. Vitrine `portalchefe` |
 | `testes/BowShow` | Prévia do Besteiro. Vitrine `arco` |
 | `testes/CopyShow` | Prévia da Cópia do Pacto. Vitrine `copia` |
 | `testes/DanoShow` | Teste de dano com herói de nível 50. Vitrine `dano` |
 | `testes/DruidShow` | Prévia da Druida. Vitrines `druida`, `estilingue`, `talentos` e `metamorfa` |
 | `testes/FistShow` | Prévia do Lutador. Vitrine `lutador` |
-| `testes/ForjaShow` | Prévia da forja. Vitrine `forja` |
+| `testes/ForjaShow` | Prévia da forja (vitrine `forja`) e de juntar itens (vitrine `juntar`) |
 | `testes/GroveShow` | Prévia do Bosque Escondido. Vitrine `bosque` |
 | `testes/TrialShow` | Prévia das fases próprias. Vitrine `prova:WARRIOR`, `prova:ARCHER`, `prova:SPECTRAL` |
 | `testes/GuardianShow` | Prévia do Guardião do Bosque. Vitrine `guardiao` |

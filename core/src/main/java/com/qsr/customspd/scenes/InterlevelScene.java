@@ -449,9 +449,8 @@ public class InterlevelScene extends PixelScene {
 	private static int arrivalCell(Level level, LevelTransition.Type type, String from) {
 		LevelTransition t = level.getTransition(type, from);
 		if (t == null) t = level.getTransition(type);
-		if (t == null) t = level.getTransition(null);
 		if (t != null) return t.cell();
-		//arena de mini chefe durante a luta: não tem escadas até ele cair
+		//a entrada do andar; na vila inicial, a praça. Arena de mini chefe durante a luta: não tem escadas até ele cair
 		return level.arrivalCell();
 	}
 

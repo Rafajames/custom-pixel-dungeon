@@ -518,6 +518,8 @@ public class BossFloor extends Level {
 			m.die(null);
 		}
 		if (reward) Bosses.reward(this, lootCell >= 0 ? lootCell : heroStart);
+		//mini chefe: portal de volta para a vila (James, 31/12); os chefes de região têm o deles (Towns.onDeath)
+		if (Bosses.arenaFloor(Dungeon.levelName)) com.qsr.customspd.james.Towns.openHome(this);
 		Dungeon.observe();
 		Game.runOnRenderThread(new Callback() {
 			@Override

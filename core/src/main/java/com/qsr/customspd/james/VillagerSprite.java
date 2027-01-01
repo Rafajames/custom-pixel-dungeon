@@ -41,6 +41,10 @@ public abstract class VillagerSprite extends MobSprite {
 		public Baker() { super(GeneralAsset.JAMES_V_BAKER); }
 	}
 
+	public static class Innkeeper extends VillagerSprite {
+		public Innkeeper() { super(GeneralAsset.JAMES_V_INNKEEPER); }
+	}
+
 	public static class Elder extends VillagerSprite {
 		public Elder() { super(GeneralAsset.JAMES_V_ELDER); }
 	}

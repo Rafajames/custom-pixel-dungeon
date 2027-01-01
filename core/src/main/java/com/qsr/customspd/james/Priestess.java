@@ -45,9 +45,9 @@ public class Priestess extends NPC {
 			if (mob instanceof Priestess) return;
 		}
 		//o templo da aldeia; se estiver ocupado, perto da entrada
-		int temple = 12 + 27 * level.width();
+		int temple = Vila.cell(22, 32);
 		int cell = temple < level.length() && temple != heroPos && open(level, temple) ? temple
-				: Place.near(level, level.getTransition(null).cell(), 3, 11, c -> Place.roomy(level, c, heroPos));
+				: Place.near(level, level.entrance(), 3, 11, c -> Place.roomy(level, c, heroPos));
 		if (cell < 0) return;
 		Priestess p = new Priestess();
 		p.pos = cell;

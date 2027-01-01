@@ -93,9 +93,7 @@ public class AlchemistShow {
 				PixelScene.uiCamera.visible = true;
 				for (Gizmo g : hidden) g.visible = true;
 				hidden.clear();
-				for (Mob m : Dungeon.level.mobs) if (m.sprite instanceof VillagerSprite.Alchemist && m instanceof Towns.TownFolk) {
-					com.qsr.customspd.james.Alquimista.openShop((Towns.TownFolk) m);
-				}
+				for (Mob m : Dungeon.level.mobs) if (m.sprite instanceof VillagerSprite.Alchemist) m.interact(Dungeon.hero);
 			}
 			if (frame == 34) capture(dir + "/alquimista_loja.png");
 			if (frame == 19) capture(dir + "/alquimista_cena.png");

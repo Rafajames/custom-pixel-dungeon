@@ -12,8 +12,31 @@
   e o herói sugado para dentro, como no vídeo que ele mandou. Desenho em `tools/make_portal.py`, prévia `vitrine=portais`.
   O portal demoníaco da arena do Lorde Demônio (`boss/Props`) é outra coisa e ficou como estava.
 
+## Casas na vila antiga (até a 1.16; aprovadas pelo James em 31/12, versão 1.15)
+- James: a alquimista e o Mestre Teobaldo com casa própria, aproveitando as vagas.
+- Alquimista: casa comprida de piso de pedra, ao lado da forja. Teobaldo: casa da bola de cristal, ao lado do templo.
+- Móveis copiados da própria vila (`tools/make_casas_vila.py`). Móvel dentro de casa usa o terreno `SIGN` (sólido e sem neve em cima).
+- Continuam na rua: Padeira, Avaliador, Velho Anselmo e os outros. Não há mais casa vaga.
+
+## Vila inicial grande (versão 1.17; prévia aprovada pelo James em 31/12)
+- Pedido dele: vila maior, mais casas, casa vista por fora e o interior só ao entrar; saídas da vila; comida na taverna e na padaria, e
+  a alquimista sem vender. **Sem nomes escritos nos lugares.** Os donos das casas ele deixou o Claude escolher.
+- `tools/make_vila_maior.py` faz tudo (mapa 54x49, `dungeon/Vila_*.png`, `Vila_mapa.txt` e a `Town` do `dungeon.json`). As posições de
+  moradores, portal e quadro estão repetidas em `Villager.ensure`, `Portal.ensure`, `Priestess.ensure` e `WndQuestBoard`.
+- `james/Vila.java`: telhados por cima de tudo, somem na casa em que o herói está. Sem névoa na vila; tudo já conhecido.
+- Chegada na praça (`CustomLevel.entrance`). O fim das estradas é a saída "superfície": avisa que não dá para sair ainda; com o Amuleto,
+  termina o jogo.
+- `james/Cozinha.java`: Taverneiro (ração, peixe e as bebidas) e Padeira (pastel e três tortas). Comida a preço de loja.
+- Lojistas dentro de casa; os outros moradores na rua. Os desenhos `Town_*.png` antigos são a fonte do gerador: não apagar.
+- Teste: `vitrine=vila`.
+
 ## Preferências do James
 - Nomes sem acento no mapa (a fonte mostra "?" no "ú").
+
+## Quadro de avisos (31/12, versão 1.16; James aprovou o da vila inicial e pediu nas outras sem prévia)
+- Um em cada vila, perto do portal (`WndQuestBoard`; arte em `tools/make_quadro_vila.py`; nos povoados é o `Q` do mapa em `PovoadoLevel`).
+  Lista as missões de `QuestLine`: quem pede, recompensa e andamento. Dá para aceitar ali; a entrega continua com o morador.
+- Não lista minas, Grande Cajado, Pergaminho dos Três Mestres, resgates nem o Bosque da Druida. Teste: `vitrine=quadro`.
 
 ## Falta
 - História de fundo mais rica de cada povoado (não pedida ainda).
@@ -66,9 +89,10 @@ As armas de recompensa (`Prize`) combinam com a classe (para o Mago, uma varinha
 Missões de matar (James, 26/12: "mais específica, tipo um inimigo específico"): só conta o inimigo pedido, com as variantes dele, desde que a missão foi aceita. Cada morte aparece no registro do jogo. Se um mod tirar esse inimigo da região, vale qualquer um, para a missão nunca ficar impossível.
 
 ## Em andamento (26/12, James)
-- **Missões em cadeia:** uma por vez em cada vila, cada uma indica a próxima pessoa, todas opcionais, e mais delas na vila inicial.
-  Programado em 26/12, em branch (`QuestLine`, desenho em `/mnt/project-files/reviver/cadeia_de_missoes.md`). As 3 da alquimista entram
-  quando `QuestLine.ALCHEMIST` virar true, na junção com a branch dela.
+- **Missões sem ordem** (James, 31/12: "têm que poder ser iniciadas, sem precisar ter finalizado outra antes"): todas as missões
+  de todas as vilas ficam abertas desde o começo e podem andar juntas (`QuestLine`). Troca a fila de 26/12, uma por vez. Os três pedidos da
+  alquimista também abrem juntos, e o Mago vê o Grande Cajado ao lado da outra missão do Ferreiro. Quem paga diz quem mais tem um
+  pedido. Versão 1.15, sem prévia a pedido dele; teste em `vitrine=missoes`.
 - **Runa de Teleporte** (publicada em 27/12): 300 turnos por carga (eram 60). Só com as 10 cargas ela abre o menu das vilas (`WndRuneTown`):
   ida sem volta, gasta as 10, não abre durante a luta com um chefe. Gastar todas foi escolha do Claude.
   James, 27/12: ir à vila é só uma opção. No menu, o uso comum vem primeiro e há um "Agora não"; fechar não gasta nada. Continua vindo do Mestre Teobaldo.

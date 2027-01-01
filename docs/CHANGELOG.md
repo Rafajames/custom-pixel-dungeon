@@ -1,5 +1,30 @@
 # Changelog
 
+## Versão 1.17: a vila inicial cresceu
+
+- **Vila inicial com mais que o dobro do tamanho e dez construções.** Por fora você vê o telhado com neve; quando entra, o telhado some
+  e aparece o interior. Tocar no telhado leva até a porta.
+- **Casas novas:** taverna, padaria, casa do Pescador, do Velho Anselmo e do Fazendeiro. O Avaliador ganhou uma banca, e há horta, lago
+  congelado e fogueira na praça.
+- **Saídas da vila:** um portão ao sul e outro ao leste, com estradas pelo bosque, além da entrada da masmorra.
+- **Comida na taverna e na padaria:** o Taverneiro vende comida e as bebidas; a Padeira vende tortas. A Alquimista não vende mais, só dá
+  missões.
+
+## Versão 1.16: quadro de avisos
+
+- **Quadro de avisos nas cinco vilas**, na praça. Ele mostra as missões da vila, quem pede, a recompensa e quanto falta, e você já
+  aceita ali. A entrega continua com quem pediu.
+
+## Versão 1.15: vila, missões, forja e portais
+
+- **Missões sem ordem obrigatória:** todas as missões das vilas ficam abertas juntas, e você começa a que quiser. Os três pedidos
+  da alquimista também.
+- **Casa própria na vila inicial** para a alquimista (ao lado da forja) e para o Mestre Teobaldo, o Runista.
+- **O Ferreiro junta itens repetidos:** duas armas, anéis, varinhas ou cajados iguais viram um só, mais forte, por um preço em
+  ouro. Quanto mais forte o item entregue, mais níveis: +5 com +5 vira +8.
+- **Portal para a vila depois dos chefes:** os 21 mini chefes também abrem um portal, que continua aberto.
+- **A volta é a pé:** depois de pegar o Amuleto, no andar 137, nenhum portal funciona, nem a Runa de Teleporte leva às vilas.
+
 ## Versão 1.14: a luta do Lutador
 
 - **O Lutador e as subclasses têm golpes próprios** com as mãos vazias, luvas, sai e manopla: briga (Lutador), boxe (Pugilista) e

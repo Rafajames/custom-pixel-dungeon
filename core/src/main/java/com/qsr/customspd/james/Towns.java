@@ -18,6 +18,7 @@ import com.qsr.customspd.items.potions.PotionOfStrength;
 import com.qsr.customspd.items.scrolls.Scroll;
 import com.qsr.customspd.items.scrolls.ScrollOfRemoveCurse;
 import com.qsr.customspd.items.scrolls.ScrollOfUpgrade;
+import com.qsr.customspd.levels.BossFloor;
 import com.qsr.customspd.levels.Level;
 import com.qsr.customspd.levels.PovoadoLevel;
 import com.qsr.customspd.plants.Plant;
@@ -104,9 +105,9 @@ public class Towns {
 	public static final Folk[] FOLK = {
 			// ---- Vila inicial: alquimista
 			new Folk(0, '8', Tr.n("Alchemist"), VillagerSprite.Alchemist.class, 0,
-					Tr.n("Brews potions in the back room of the village. Her shelves are full of colored bottles and cups."), null,
-					Tr.n("Milkshakes are for travelers. Potions are for when you need them."),
-					Tr.n("Sit down, drink something, and tell me where you have been.")),
+					Tr.n("Brews potions in the long house with the stone floor. Her shelves are full of colored bottles."), null,
+					Tr.n("The tavern sells the drinks now. Here there are only potions."),
+					Tr.n("Sit down and tell me where you have been.")),
 
 			// ---- Carn Dubh: vilarejo entre ruínas e o cemitério (Prisão e terror)
 			new Folk(1, '1', Tr.n("Morag, the Gravedigger"), VillagerSprite.Woman.class, 1,
@@ -140,7 +141,7 @@ public class Towns {
 					Tr.n("When I grow up I'm going to be a jailer. Or a gravedigger. Or a hero.")),
 			new Folk(1, '6', Tr.n("Black dog"), VillagerSprite.Dog.class, 5, Tr.n("Barks at the cemetery every night."), null,
 					Tr.n("Woof!"), Tr.n("*growls at the graves*")),
-			//a missão dele é a mina dos gnolls (Mines), fora da fila de missões da vila
+			//a missão dele é a mina dos gnolls (Mines), fora da lista de missões da vila
 			new Folk(1, '7', Tr.n("Goban, the Smith"), VillagerSprite.Smith.class, 0,
 					Tr.n("The smith of Carn Dubh. His family dug dark gold for generations, until the gnolls came."),
 					null,
@@ -340,8 +341,11 @@ public class Towns {
 		public void talk(final Hero hero) {
 			//o Taverneiro de Camulodun guarda a missão do Pergaminho dos Três Mestres
 			if (folk().town == 3 && folk().slot == '4' && Masters.talk(hero, label())) return;
-			//a alquimista da vila inicial tem a própria fila de missões (Alquimista.java)
-			if (folk().town == 0 && folk().slot == '8' && Alquimista.talk(hero, label(), this)) return;
+			//a alquimista da vila inicial tem as próprias missões (Alquimista.java)
+			if (folk().town == 0 && folk().slot == '8') {
+				Alquimista.quest(hero, label());
+				return;
+			}
 			//o ferreiro de Carn Dubh tem a mina dos gnolls
 			if (folk().town == 1 && folk().slot == '7' && Mines.open(hero, Mines.Kind.GNOLL)) {
 				Mines.talk(hero, Mines.Kind.GNOLL);
@@ -371,12 +375,7 @@ public class Towns {
 				say(Random.element(lines()));
 				return;
 			}
-			final int town = folk().town;
 			if ((log.taken & (1 << q.id)) == 0) {
-				if (!QuestLine.open(hero, town, q.id)) {
-					say(Random.element(lines()) + "\n\n" + QuestLine.wait(hero, town, q.id));
-					return;
-				}
 				GameScene.show(new WndOptions(label(), Tr.t(q.ask), Tr.t("Accept quest"), Tr.t("Not now")) {
 					@Override protected void onSelect(int index) {
 						if (index != 0) return;
@@ -575,6 +574,37 @@ public class Towns {
 		Portal p = new Portal();
 		p.pos = cell;
 		p.gate = r + 1;
+		return p;
+	}
+
+	/** o mini chefe caiu (BossFloor.win): abre o portal de volta para a vila */
+	public static void openHome(Level level) {
+		if (Portal.closed()) return;
+		Portal p = homeGate(level, Dungeon.hero.pos);
+		if (p == null) return;
+		GameScene.add(p);
+		Fx.vortex(p.pos, 0x946BF2, 1.5f);
+		GLog.p(Tr.t("A portal back to town has opened: ") + Tr.t(NAMES[p.home]) + ".");
+	}
+
+	/** portal de volta para a vila da região deste andar, perto do herói e sem fechar passagem; null se já há um */
+	static Portal homeGate(final Level level, final int heroPos) {
+		for (Mob m : level.mobs) if (m instanceof Portal) return null;
+		int town = 0;
+		if (Regions.fits()) {
+			int n = Floors.number(Dungeon.levelName);
+			while (town + 1 < Regions.COUNT && n > Regions.BOSS[town]) town++;
+		}
+		if (!Dungeon.layout.getDungeon().containsKey(KEYS[town])) return null;
+		//nas arenas de lava a água do mapa queima
+		final boolean lava = level instanceof BossFloor && ((BossFloor) level).lava();
+		int cell = Place.near(level, heroPos, 2, 12, c -> Place.roomy(level, c, heroPos) && level.getTransition(c) == null && !(lava && level.water[c]));
+		if (cell < 0) cell = Place.near(level, heroPos, 1, 12, c -> level.passable[c] && !level.solid[c] && !(lava && level.water[c])
+				&& level.findMob(c) == null && level.heaps.get(c) == null && level.getTransition(c) == null);
+		if (cell < 0) return null;
+		Portal p = new Portal();
+		p.pos = cell;
+		p.home = town;
 		return p;
 	}
 }

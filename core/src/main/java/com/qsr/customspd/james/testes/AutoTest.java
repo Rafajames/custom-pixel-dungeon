@@ -508,6 +508,18 @@ public class AutoTest {
 
 	private static int stairs = 0;
 
+	/** o morador está na casa (x, y) da aldeia e o herói consegue chegar ao lado dele */
+	private static boolean atHome(Class<? extends Mob> who, int x, int y) {
+		int cell = x + y * Dungeon.level.width();
+		Mob found = Dungeon.level.findMob(cell);
+		if (!who.isInstance(found)) return false;
+		com.watabou.utils.PathFinder.buildDistanceMap(Dungeon.hero.pos, Dungeon.level.passable);
+		for (int step : com.watabou.utils.PathFinder.NEIGHBOURS8) {
+			if (com.watabou.utils.PathFinder.distance[cell + step] != Integer.MAX_VALUE) return true;
+		}
+		return false;
+	}
+
 	/** depois de voltar no tempo: desce pela escada da aldeia e sobe de volta pela escada do andar 2 */
 	private static void stairs() {
 		if (stairs == 4) {
@@ -691,6 +703,10 @@ public class AutoTest {
 			MapShow.frame(DIR);
 			return;
 		}
+		if (BossPortalShow.busy()) {
+			BossPortalShow.frame(DIR);
+			return;
+		}
 		if (PortalShow.busy()) {
 			PortalShow.frame(DIR);
 			return;
@@ -705,6 +721,18 @@ public class AutoTest {
 		}
 		if (TownShow.busy()) {
 			TownShow.frame(DIR);
+			return;
+		}
+		if (BoardShow.busy()) {
+			BoardShow.frame(DIR);
+			return;
+		}
+		if (VilaShow.busy()) {
+			VilaShow.frame(DIR);
+			return;
+		}
+		if (QuestShow.busy()) {
+			QuestShow.frame(DIR);
 			return;
 		}
 		if (AlchemistShow.busy()) {
@@ -825,8 +853,12 @@ public class AutoTest {
 				else if (CrystalRoomCheck.ON) CrystalRoomCheck.frame(DIR);
 				else if (MedalShow.ON) MedalShow.frame(DIR);
 				else if (ForjaShow.ON) ForjaShow.frame(DIR);
+				else if (BossPortalShow.ON) BossPortalShow.frame(DIR);
 				else if (PortalShow.ON) PortalShow.frame(DIR);
 				else if (TownShow.ON) TownShow.frame(DIR);
+				else if (BoardShow.ON) BoardShow.frame(DIR);
+				else if (VilaShow.ON) VilaShow.frame(DIR);
+				else if (QuestShow.ON) QuestShow.frame(DIR);
 				else if (AlchemistShow.ON) AlchemistShow.frame(DIR);
 				else if (AmuletShow.ON) AmuletShow.frame(DIR);
 				else if (ArenaShow.ON) ArenaShow.frame(DIR);
@@ -934,16 +966,18 @@ public class AutoTest {
 			log((found ? "OK" : "FALHA") + " perigo " + hazard.getSimpleName() + " " + name);
 		}
 		if ("Town".equals(name)) {
-			int people = 0; //14 moradores e a alquimista
+			int people = 0; //15 moradores e a alquimista
 			boolean temple = false, portal = false, appraiser = false;
 			for (Mob m : Dungeon.level.mobs) {
 				if (m instanceof Portal) portal = true;
 				if (m instanceof com.qsr.customspd.james.Appraiser) appraiser = true;
 				if (m instanceof Villager) people++;
-				if (m instanceof Priestess) temple = m.pos == 12 + 27 * Dungeon.level.width();
+				if (m instanceof Priestess) temple = m.pos == com.qsr.customspd.james.Vila.cell(22, 32);
 			}
-			log((people == 15 && temple && appraiser ? "OK" : "FALHA") + " aldeia moradores=" + people + " templo=" + temple + " avaliador=" + appraiser);
+			log((people == 16 && temple && appraiser ? "OK" : "FALHA") + " aldeia moradores=" + people + " templo=" + temple + " avaliador=" + appraiser);
 			log((portal ? "OK" : "FALHA") + " portal da aldeia");
+			log((atHome(Villager.Runist.class, 9, 30) && atHome(Towns.TownFolk.class, 11, 9)
+					&& atHome(Villager.Innkeeper.class, 25, 6) && atHome(Villager.Baker.class, 42, 13) ? "OK" : "FALHA") + " runista, alquimista, taverneiro e padeira nas suas casas, com caminho até eles");
 		}
 		if (Towns.index(name) > 0) {
 			int folk = 0, expected = 0;
@@ -2318,37 +2352,40 @@ public class AutoTest {
 		} catch (Throwable e) {
 			log("FALHA missoes: " + e);
 		}
-		fila();
+		missoesJuntas();
 		mestres();
 	}
 
-	/** fila de missões: uma por vez em cada vila, na ordem, e as três novas da vila inicial pagam */
-	private static void fila() {
+	/** missões das vilas: todas abertas juntas, em qualquer ordem, e as três de matar e resgatar da vila inicial pagam */
+	private static void missoesJuntas() {
 		Hero hero = Dungeon.hero;
 		Ending.State s = Ending.state(hero);
 		Towns.Log log = Towns.log(hero);
-		int taken = s.questsTaken, done = s.questsDone, rescued = s.rescued, logDone = log.done;
+		int taken = s.questsTaken, done = s.questsDone, rescued = s.rescued, logTaken = log.taken, logDone = log.done;
 		int[] kills = log.kills.clone();
 		try {
 			boolean ok = true;
-			StringBuilder order = new StringBuilder();
+			//todas abertas ao mesmo tempo: aceitar todas de uma vez e cumprir na ordem contrária
+			int accepted = 0;
 			for (int town = 0; town < Towns.KEYS.length; town++) {
-				s.questsDone = log.done = 0;
-				int steps = 0;
-				for (int id; (id = QuestLine.current(hero, town)) >= 0 && steps < 20; steps++) {
-					//só a da vez está aberta
-					int open = 0;
-					for (int other = 0; other < 14; other++) if (QuestLine.open(hero, town, other) && !QuestLine.done(hero, town, other)) open++;
-					ok &= open == 1 && !QuestLine.giver(town, id).isEmpty();
-					order.append(QuestLine.giver(town, id)).append(" > ");
-					if (town == 0) s.questsDone |= 1 << id; else log.done |= 1 << id;
-				}
+				s.questsTaken = s.questsDone = log.taken = log.done = 0;
+				int[] all = QuestLine.all(town);
 				int quests = 0;
 				for (Towns.Folk f : Towns.FOLK) if (f.town == town && f.quest != null) quests++;
-				ok &= steps == (town == 0 ? (QuestLine.ALCHEMIST ? 12 : 9) : quests);
-				order.append("fim; ");
+				ok &= all.length == (town == 0 ? 12 : quests);
+				for (int id : all) {
+					ok &= !QuestLine.giver(town, id).isEmpty() && !QuestLine.taken(hero, town, id);
+					if (town == 0) s.questsTaken |= 1 << id; else log.taken |= 1 << id;
+					accepted++;
+				}
+				for (int i = all.length - 1; i >= 0; i--) {
+					ok &= !QuestLine.done(hero, town, all[i]);
+					if (town == 0) s.questsDone |= 1 << all[i]; else log.done |= 1 << all[i];
+					//todas já aceitas: ninguém mais para indicar, até a última agradecer por todas
+					ok &= QuestLine.next(hero, town, all[i]).isEmpty() == (i > 0);
+				}
 			}
-			log("fila das missões: " + order);
+			log("missões juntas: " + accepted + " aceitas");
 			//as novas: contam o inimigo certo, fecham no número e pagam
 			s.questsDone = 0;
 			s.questsTaken = 1 << QuestLine.FARMER | 1 << QuestLine.HUNTER;
@@ -2374,13 +2411,14 @@ public class AutoTest {
 			ok &= first == 2 && second == 13;
 			Item gift = com.qsr.customspd.james.Prize.armor(hero, 1);
 			ok &= gift.rarity == 1 && gift.trueLevel() >= 1 && com.qsr.customspd.james.SalvageBench.value(gift) <= 9;
-			log((ok ? "OK" : "FALHA") + " fila de missões (ratos do " + first + ", gnolls do " + second + ", " + gift.title() + ")");
+			log((ok ? "OK" : "FALHA") + " missões sem ordem (ratos do " + first + ", gnolls do " + second + ", " + gift.title() + ")");
 		} catch (Throwable e) {
-			log("FALHA fila de missões: " + e);
+			log("FALHA missões sem ordem: " + e);
 		}
 		s.questsTaken = taken;
 		s.questsDone = done;
 		s.rescued = rescued;
+		log.taken = logTaken;
 		log.done = logDone;
 		log.kills = kills;
 	}
@@ -2469,6 +2507,7 @@ public class AutoTest {
 				sword.detachAll(hero.belongings.backpack);
 				Dungeon.visited = before;
 				log((fo ? "OK" : "FALHA") + " forja (grau unico)");
+				log((ForjaShow.mergeRules(hero) ? "OK" : "FALHA") + " juntar itens repetidos");
 			}
 			ok = Breach.walls(10) == 0
 					&& com.qsr.customspd.effects.Lightning.powerFor(2) == 0 && com.qsr.customspd.effects.Lightning.powerFor(7) == 2;
