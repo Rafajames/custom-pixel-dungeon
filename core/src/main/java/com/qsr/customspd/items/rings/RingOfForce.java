@@ -29,6 +29,7 @@ import com.qsr.customspd.actors.hero.Hero;
 import com.qsr.customspd.actors.hero.HeroClass;
 import com.qsr.customspd.assets.Asset;
 import com.qsr.customspd.assets.GeneralAsset;
+import com.qsr.customspd.items.KindOfWeapon;
 import com.qsr.customspd.items.weapon.melee.MeleeWeapon;
 import com.qsr.customspd.messages.Messages;
 import com.qsr.customspd.ui.AttackIndicator;
@@ -52,8 +53,11 @@ public class RingOfForce extends Ring {
 		return new Force();
 	}
 	
-	public static int armedDamageBonus( Char ch ){
-		return getBuffedBonus( ch, Force.class);
+	/** com arma: de 1 por nível (tier 1) até 1 a 3 por nível (tier 5); nunca menos do que era antes */
+	public static int armedDamageBonus( Char ch, KindOfWeapon wep ){
+		int level = getBuffedBonus( ch, Force.class );
+		int max = wep instanceof MeleeWeapon ? Math.round(level * (((MeleeWeapon) wep).tier+1)/2f) : level;
+		return max > level && level > 0 ? Random.NormalIntRange(level, max) : level;
 	}
 
 	@Override
@@ -117,9 +121,9 @@ public class RingOfForce extends Ring {
 		float tier = tier(Dungeon.hero.STR());
 		if (isIdentified()) {
 			int level = soloBuffedBonus();
-			return Messages.get(this, "stats", min(level, tier), max(level, tier), level);
+			return Messages.get(this, "stats", min(level, tier), max(level, tier), level, Math.max(level, 3*level));
 		} else {
-			return Messages.get(this, "typical_stats", min(1, tier), max(1, tier), 1);
+			return Messages.get(this, "typical_stats", min(1, tier), max(1, tier), 1, 3);
 		}
 	}
 

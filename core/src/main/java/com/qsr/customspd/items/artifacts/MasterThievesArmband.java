@@ -32,6 +32,7 @@ import com.qsr.customspd.actors.buffs.CounterBuff;
 import com.qsr.customspd.actors.buffs.Cripple;
 import com.qsr.customspd.actors.buffs.Invisibility;
 import com.qsr.customspd.actors.buffs.MagicImmune;
+import com.qsr.customspd.actors.buffs.Weakness;
 import com.qsr.customspd.actors.hero.Hero;
 import com.qsr.customspd.actors.hero.Talent;
 import com.qsr.customspd.actors.mobs.Mob;
@@ -164,7 +165,7 @@ public class MasterThievesArmband extends Artifact {
 								} else {
 									if (loot.doPickUp(curUser)) {
 										//item collection happens instantly
-										curUser.spend(-TIME_TO_PICK_UP);
+										curUser.spend(-loot.pickupDelay());
 									} else {
 										Dungeon.level.drop(loot, curUser.pos).sprite.drop();
 									}
@@ -178,6 +179,7 @@ public class MasterThievesArmband extends Artifact {
 
 							Buff.prolong(ch, Blindness.class, debuffDuration);
 							Buff.prolong(ch, Cripple.class, debuffDuration);
+							if (surprised) Buff.prolong(ch, Weakness.class, debuffDuration);
 
 							charge--;
 							exp += 3;
@@ -266,7 +268,8 @@ public class MasterThievesArmband extends Artifact {
 			if (cursed || target.buff(MagicImmune.class) != null) return;
 
 			if (charge < chargeCap){
-				float chargeGain = 3f * levelPortion;
+				//3 cargas por nível do herói no +0, até 4,5 no +10
+				float chargeGain = (3f + 0.15f*level()) * levelPortion;
 				chargeGain *= RingOfEnergy.artifactChargeMultiplier(target);
 
 				partialCharge += chargeGain;

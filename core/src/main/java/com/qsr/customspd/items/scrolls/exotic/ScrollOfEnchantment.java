@@ -36,6 +36,8 @@ import com.qsr.customspd.items.stones.StoneOfEnchantment;
 import com.qsr.customspd.items.weapon.SpiritBow;
 import com.qsr.customspd.items.weapon.Weapon;
 import com.qsr.customspd.items.weapon.melee.MeleeWeapon;
+import com.qsr.customspd.items.weapon.missiles.MissileWeapon;
+import com.qsr.customspd.items.weapon.missiles.darts.Dart;
 import com.qsr.customspd.messages.Messages;
 import com.qsr.customspd.scenes.GameScene;
 import com.qsr.customspd.sprites.ItemSprite;
@@ -68,7 +70,8 @@ public class ScrollOfEnchantment extends ExoticScroll {
 	}
 
 	public static boolean enchantable( Item item ){
-		return (item instanceof MeleeWeapon || item instanceof SpiritBow || item instanceof Armor);
+		return (item instanceof MeleeWeapon || item instanceof SpiritBow || item instanceof Armor
+				|| (item instanceof MissileWeapon && !(item instanceof Dart)));
 	}
 
 	private void confirmCancelation() {

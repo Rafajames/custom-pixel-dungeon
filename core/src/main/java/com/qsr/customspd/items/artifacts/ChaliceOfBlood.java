@@ -24,6 +24,7 @@ package com.qsr.customspd.items.artifacts;
 import com.qsr.customspd.Assets;
 import com.qsr.customspd.Badges;
 import com.qsr.customspd.Dungeon;
+import com.qsr.customspd.actors.Actor;
 import com.qsr.customspd.actors.buffs.MagicImmune;
 import com.qsr.customspd.actors.hero.Hero;
 import com.qsr.customspd.assets.GeneralAsset;
@@ -71,32 +72,30 @@ public class ChaliceOfBlood extends Artifact {
 
 		if (action.equals(AC_PRICK)){
 
-			int damage = 5 + 3*(level()*level());
-
-			if (damage > hero.HP*0.75) {
-
-				GameScene.show(
-					new WndOptions(new ItemSprite(this),
-							Messages.titleCase(name()),
-							Messages.get(this, "prick_warn"),
-							Messages.get(this, "yes"),
-							Messages.get(this, "no")) {
-						@Override
-						protected void onSelect(int index) {
-							if (index == 0)
-								prick(Dungeon.hero);
-						}
+			//o dano é fixo: a janela diz o valor cheio e se ele mata, sem contar defesa nem escudo de pedra
+			int damage = prickDamage();
+			boolean deadly = damage >= hero.HP + hero.shielding();
+			GameScene.show(
+				new WndOptions(new ItemSprite(this),
+						Messages.titleCase(name()),
+						Messages.get(this, "prick_warn") + "\n\n" + Messages.get(this, deadly ? "prick_deadly" : "prick_safe", damage),
+						Messages.get(this, "yes"),
+						Messages.get(this, "no")) {
+					@Override
+					protected void onSelect(int index) {
+						if (index == 0) prick(Dungeon.hero);
 					}
-				);
-
-			} else {
-				prick(hero);
-			}
+				}
+			);
 		}
 	}
 
+	private int prickDamage(){
+		return 5 + 3*(level()*level());
+	}
+
 	private void prick(Hero hero){
-		int damage = 5 + 3*(level()*level());
+		int damage = prickDamage();
 
 		Earthroot.Armor armor = hero.buff(Earthroot.Armor.class);
 		if (armor != null) {
@@ -112,7 +111,7 @@ public class ChaliceOfBlood extends Artifact {
 
 		hero.sprite.operate( hero.pos );
 		hero.busy();
-		hero.spend(3f);
+		hero.spend(Actor.TICK);
 		GLog.w( Messages.get(this, "onprick") );
 		if (damage <= 0){
 			damage = 1;

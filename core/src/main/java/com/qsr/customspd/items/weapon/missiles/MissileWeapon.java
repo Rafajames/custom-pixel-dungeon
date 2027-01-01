@@ -100,40 +100,86 @@ abstract public class MissileWeapon extends Weapon {
 		return STRReq(tier, lvl) - 1; //1 less str than normal for their tier
 	}
 	
-	@Override
-	//FIXME some logic here assumes the items are in the player's inventory. Might need to adjust
-	public Item upgrade() {
-		if (!bundleRestoring) {
-			durability = MAX_DURABILITY;
-			if (quantity > 1) {
-				MissileWeapon upgraded = (MissileWeapon) split(1);
-				upgraded.parent = null;
-				
-				upgraded = (MissileWeapon) upgraded.upgrade();
-				
-				//try to put the upgraded into inventory, if it didn't already merge
-				if (upgraded.quantity() == 1 && !upgraded.collect()) {
-					Dungeon.level.drop(upgraded, Dungeon.hero.pos);
-				}
+	/** armas de arremesso andam em trio (Shattered 3.2): melhoria, encanto e equilíbrio valem para três de uma vez */
+	public static final int SET = 3;
+
+	/** pilha maior que o trio: separa três, já fora da mochila, para a mudança não valer para todas */
+	private MissileWeapon takeSet(){
+		MissileWeapon set = (MissileWeapon) split( SET );
+		set.parent = null;
+		set.durability = MAX_DURABILITY;
+		return set;
+	}
+
+	/** devolve o trio mudado para a mochila (junta com outro igual) ou para o chão, se não couber */
+	private void giveBack( MissileWeapon set ){
+		if (!set.collect()) Dungeon.level.drop(set, Dungeon.hero.pos);
+		updateQuickslot();
+	}
+
+	private boolean bigStack(){
+		return !bundleRestoring && quantity > SET && Dungeon.hero != null && Dungeon.hero.belongings != null
+				&& Dungeon.hero.belongings.contains(this);
+	}
+
+	/** depois de mudar a pilha inteira: junta com outra que ficou igual */
+	private Item joinSimilar(){
+		if (Dungeon.hero != null && Dungeon.hero.belongings != null && Dungeon.hero.belongings.contains(this)) {
+			Item similar = Dungeon.hero.belongings.getSimilar(this);
+			if (similar != null){
+				detachAll(Dungeon.hero.belongings.backpack);
+				Item result = similar.merge(this);
 				updateQuickslot();
-				return upgraded;
-			} else {
-				super.upgrade();
-				
-				Item similar = Dungeon.hero.belongings.getSimilar(this);
-				if (similar != null){
-					detach(Dungeon.hero.belongings.backpack);
-					Item result = similar.merge(this);
-					updateQuickslot();
-					return result;
-				}
-				updateQuickslot();
-				return this;
+				return result;
 			}
-			
-		} else {
-			return super.upgrade();
 		}
+		updateQuickslot();
+		return this;
+	}
+
+	@Override
+	public Item upgrade( boolean enchant ) {
+		if (bundleRestoring) return super.upgrade(enchant);
+		if (bigStack()) {
+			MissileWeapon set = takeSet();
+			set.upgrade(enchant);
+			giveBack(set);
+			return set;
+		}
+		durability = MAX_DURABILITY;
+		super.upgrade(enchant);
+		return joinSimilar();
+	}
+
+	@Override
+	public Weapon enchant( Enchantment ench ) {
+		if (bigStack()) {
+			MissileWeapon set = takeSet();
+			set.enchant(ench);
+			giveBack(set);
+			return set;
+		}
+		return super.enchant(ench);
+	}
+
+	/** Runa de equilíbrio: também vale para o trio, não para a pilha inteira */
+	public void augmentSet( Augment aug ) {
+		if (bigStack()) {
+			MissileWeapon set = takeSet();
+			set.augment = aug;
+			giveBack(set);
+		} else {
+			augment = aug;
+			joinSimilar();
+		}
+	}
+
+	@Override
+	public boolean isSimilar( Item item ) {
+		if (!super.isSimilar(item)) return false;
+		MissileWeapon other = (MissileWeapon) item;
+		return augment == other.augment
+				&& (enchantment == null ? null : enchantment.getClass()) == (other.enchantment == null ? null : other.enchantment.getClass());
 	}
 
 	@Override
@@ -177,7 +223,7 @@ abstract public class MissileWeapon extends Weapon {
 	public float accuracyFactor(Char owner, Char target) {
 		float accFactor = super.accuracyFactor(owner, target);
 		if (owner instanceof Hero && owner.buff(Momentum.class) != null && owner.buff(Momentum.class).freerunning()){
-			accFactor *= 1f + 0.2f*((Hero) owner).pointsInTalent(Talent.PROJECTILE_MOMENTUM);
+			accFactor *= 1f + 0.5f*((Hero) owner).pointsInTalent(Talent.PROJECTILE_MOMENTUM);
 		}
 
 		accFactor *= adjacentAccFactor(owner, target);
@@ -188,7 +234,7 @@ abstract public class MissileWeapon extends Weapon {
 	protected float adjacentAccFactor(Char owner, Char target){
 		if (Dungeon.level.adjacent( owner.pos, target.pos )) {
 			if (owner instanceof Hero){
-				return (0.5f + 0.2f*((Hero) owner).pointsInTalent(Talent.POINT_BLANK));
+				return (0.5f + 0.25f*((Hero) owner).pointsInTalent(Talent.POINT_BLANK));
 			} else {
 				return 0.5f;
 			}
@@ -254,16 +300,8 @@ abstract public class MissileWeapon extends Weapon {
 	public Item random() {
 		if (!stackable) return this;
 		
-		//2: 66.67% (2/3)
-		//3: 26.67% (4/15)
-		//4: 6.67%  (1/15)
-		quantity = 2;
-		if (Random.Int(3) == 0) {
-			quantity++;
-			if (Random.Int(5) == 0) {
-				quantity++;
-			}
-		}
+		//sempre o trio; 1 em 15 vem com uma a mais
+		quantity = Random.Int(15) == 0 ? SET + 1 : SET;
 		return this;
 	}
 

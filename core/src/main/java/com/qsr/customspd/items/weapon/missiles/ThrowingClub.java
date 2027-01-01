@@ -41,4 +41,9 @@ public class ThrowingClub extends MissileWeapon {
 		return  4 * tier +                  //8 base, down from 10
 				(tier) * lvl;               //scaling unchanged
 	}
+
+	@Override
+	public float pickupDelay() {
+		return 0; //recolhido sem gastar turno
+	}
 }

@@ -38,6 +38,8 @@ import com.qsr.customspd.items.potions.PotionOfFrost;
 import com.qsr.customspd.items.potions.PotionOfHealing;
 import com.qsr.customspd.items.potions.PotionOfInvisibility;
 import com.qsr.customspd.items.potions.PotionOfLiquidFlame;
+import com.qsr.customspd.items.potions.PotionOfParalyticGas;
+import com.qsr.customspd.items.potions.PotionOfToxicGas;
 import com.qsr.customspd.items.quest.GooBlob;
 import com.qsr.customspd.items.quest.MetalShard;
 import com.qsr.customspd.items.scrolls.ScrollOfMirrorImage;
@@ -53,6 +55,7 @@ import com.qsr.customspd.assets.GeneralAsset;
 import com.qsr.customspd.utils.GLog;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.Bundle;
+import com.qsr.customspd.utils.BArray;
 import com.watabou.utils.PathFinder;
 import com.watabou.utils.Random;
 import com.watabou.utils.Reflection;
@@ -86,6 +89,16 @@ public class Bomb extends Item {
 	
 	public boolean explodesDestructively(){
 		return true;
+	}
+
+	/** quantas casas a explosão alcança */
+	protected int explosionRange(){
+		return 1;
+	}
+
+	/** dano da explosão (Shattered 2.5): cresce mais com o andar e é igual em toda a área */
+	public static int damageRoll(){
+		return Random.NormalIntRange(5 + Dungeon.scalingDepth(), 12 + 3*Dungeon.scalingDepth());
 	}
 
 	@Override
@@ -132,6 +145,12 @@ public class Bomb extends Item {
 		return super.doPickUp(hero, pos);
 	}
 
+	/** o que a explosão tira do herói: a conta de antes, menor fora do centro */
+	private static int heroDamage(boolean center){
+		int dmg = Random.NormalIntRange(5 + Dungeon.scalingDepth(), 10 + Dungeon.scalingDepth()*2);
+		return center ? dmg : Math.round(dmg*0.67f);
+	}
+
 	public void explode(int cell){
 		//We're blowing up, so no need for a fuse anymore.
 		this.fuse = null;
@@ -147,31 +166,36 @@ public class Bomb extends Item {
 			}
 			
 			boolean terrainAffected = false;
-			for (int n : PathFinder.NEIGHBOURS9) {
-				int c = cell + n;
-				if (c >= 0 && c < Dungeon.level.length()) {
-					if (Dungeon.level.heroFOV[c]) {
-						CellEmitter.get(c).burst(SmokeParticle.FACTORY, 4);
-					}
-					
-					if (Dungeon.level.flamable[c]) {
-						Dungeon.level.destroy(c);
-						GameScene.updateMap(c);
-						terrainAffected = true;
-					}
-					
-					//destroys items / triggers bombs caught in the blast.
-					Heap heap = Dungeon.level.heaps.get(c);
-					if (heap != null)
-						heap.explode();
-					
-					Char ch = Actor.findChar(c);
-					if (ch != null) {
-						affected.add(ch);
-					}
+			boolean[] explodable = new boolean[Dungeon.level.length()];
+			BArray.not( Dungeon.level.solid, explodable );
+			BArray.or( Dungeon.level.flamable, explodable, explodable );
+			PathFinder.buildDistanceMap( cell, explodable, explosionRange() );
+			ArrayList<Integer> cells = new ArrayList<>();
+			for (int c = 0; c < PathFinder.distance.length; c++) {
+				if (PathFinder.distance[c] != Integer.MAX_VALUE) cells.add(c);
+			}
+			for (int c : cells) {
+				if (Dungeon.level.heroFOV[c]) {
+					CellEmitter.get(c).burst(SmokeParticle.FACTORY, 4);
+				}
+
+				if (Dungeon.level.flamable[c]) {
+					Dungeon.level.destroy(c);
+					GameScene.updateMap(c);
+					terrainAffected = true;
+				}
+
+				//destroys items / triggers bombs caught in the blast.
+				Heap heap = Dungeon.level.heaps.get(c);
+				if (heap != null)
+					heap.explode();
+
+				Char ch = Actor.findChar(c);
+				if (ch != null) {
+					affected.add(ch);
 				}
 			}
-			
+
 			for (Char ch : affected){
 
 				//if they have already been killed by another bomb
@@ -179,13 +203,9 @@ public class Bomb extends Item {
 					continue;
 				}
 
-				int dmg = Random.NormalIntRange(5 + Dungeon.scalingDepth(), 10 + Dungeon.scalingDepth()*2);
-
-				//those not at the center of the blast take less damage
-				if (ch.pos != cell){
-					dmg = Math.round(dmg*0.67f);
-				}
-
+				int dmg = damageRoll();
+				//o dano novo é para os inimigos: o herói leva o de antes (James, 01/01: nada de receber mais)
+				if (ch == Dungeon.hero) dmg = heroDamage(ch.pos == cell);
 				dmg -= ch.drRoll();
 
 				if (dmg > 0) {
@@ -350,6 +370,10 @@ public class Bomb extends Item {
 			validIngredients.put(PotionOfInvisibility.class,    Flashbang.class);
 			validIngredients.put(ScrollOfRecharging.class,      ShockBomb.class);
 			
+			//as duas novas do Shattered 2.5 usam gases, para a de luz e a elétrica continuarem
+			validIngredients.put(PotionOfToxicGas.class,        SmokeBomb.class);
+			validIngredients.put(PotionOfParalyticGas.class,    FlashBangBomb.class);
+
 			validIngredients.put(PotionOfHealing.class,         RegrowthBomb.class);
 			validIngredients.put(ScrollOfRemoveCurse.class,     HolyBomb.class);
 			
@@ -367,6 +391,9 @@ public class Bomb extends Item {
 			
 			bombCosts.put(Flashbang.class,      2);
 			bombCosts.put(ShockBomb.class,      2);
+
+			bombCosts.put(SmokeBomb.class,      2);
+			bombCosts.put(FlashBangBomb.class,  2);
 
 			bombCosts.put(RegrowthBomb.class,   3);
 			bombCosts.put(HolyBomb.class,       3);

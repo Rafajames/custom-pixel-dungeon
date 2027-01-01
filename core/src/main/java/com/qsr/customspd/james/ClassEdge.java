@@ -105,7 +105,7 @@ public class ClassEdge {
 		}
 		int dmg = weapon == null ? RingOfForce.damageRoll(hero) : weapon.damageRoll(hero);
 		if (weapon != null) {
-			if (!(weapon instanceof SpiritBow)) dmg += RingOfForce.armedDamageBonus(hero);
+			if (!(weapon instanceof SpiritBow)) dmg += RingOfForce.armedDamageBonus(hero, weapon);
 			dmg = Rarity.applyGear(weapon, dmg);
 		}
 		return Math.max(1, Math.round(damage(hero, dmg) * crown(hero.heroClass)));

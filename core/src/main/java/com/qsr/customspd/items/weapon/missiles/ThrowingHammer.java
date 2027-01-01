@@ -41,4 +41,9 @@ public class ThrowingHammer extends MissileWeapon {
 		return  4 * tier +                  //20 base, down from 25
 				(tier) * lvl;               //scaling unchanged
 	}
+
+	@Override
+	public float pickupDelay() {
+		return 0; //recolhido sem gastar turno
+	}
 }

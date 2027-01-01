@@ -250,8 +250,8 @@ public class SandalsOfNature extends Artifact {
 		public void charge(float amount) {
 			if (cursed || target.buff(MagicImmune.class) != null) return;
 			if (charge < chargeCap){
-				//0.5 charge per grass at +0, up to 1 at +10
-				float chargeGain = (3f + level())/6f;
+				//0.5 charge per grass at +0, up to 3.8 at +10 (1.5 at +3)
+				float chargeGain = (3f + 2*level())/6f;
 				chargeGain *= amount;
 				chargeGain *= RingOfEnergy.artifactChargeMultiplier(target);
 				partialCharge += Math.max(0, chargeGain);
@@ -293,7 +293,7 @@ public class SandalsOfNature extends Artifact {
 				Sample.INSTANCE.play( Assets.Sounds.PLANT );
 				hero.busy();
 				hero.spend( Actor.TICK );
-				if (seeds.size() >= 3+(level()*3)){
+				if (seeds.size() >= 3+(level()*2)){
 					seeds.clear();
 					upgrade();
 

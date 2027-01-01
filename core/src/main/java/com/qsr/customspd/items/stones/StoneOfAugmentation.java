@@ -27,6 +27,7 @@ import com.qsr.customspd.items.armor.Armor;
 import com.qsr.customspd.items.scrolls.ScrollOfUpgrade;
 import com.qsr.customspd.items.scrolls.exotic.ScrollOfEnchantment;
 import com.qsr.customspd.items.weapon.Weapon;
+import com.qsr.customspd.items.weapon.missiles.MissileWeapon;
 import com.qsr.customspd.messages.Messages;
 import com.qsr.customspd.scenes.GameScene;
 import com.qsr.customspd.scenes.PixelScene;
@@ -57,7 +58,8 @@ public class StoneOfAugmentation extends InventoryStone {
 	
 	public void apply( Weapon weapon, Weapon.Augment augment ) {
 		
-		weapon.augment = augment;
+		if (weapon instanceof MissileWeapon) ((MissileWeapon) weapon).augmentSet(augment);
+		else weapon.augment = augment;
 		useAnimation();
 		ScrollOfUpgrade.upgrade(curUser);
 		
