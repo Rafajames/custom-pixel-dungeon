@@ -6,6 +6,7 @@ import com.qsr.customspd.actors.hero.HeroClass;
  * Heróis redesenhados no estilo do Mago que o James escolheu (23/12): quadro 16x15, 32 quadros por armadura,
  * roupa e arma da arte grande. Publicado em 23/12, sem armas na mão. ON = false volta aos desenhos antigos.
  * Folhas james_hero_*.png: geradores em /mnt/project-files/herois/ e /mnt/project-files/mago/.
+ * Mãos fechadas junto do corpo (1/1/2027): /mnt/project-files/maos-herois/maos.py, parado, andando e mão de trás no ataque.
  * Quadros: parado 0-3, anda 4-11, morre 12-16, ataca 17-22, mexe 23-26, no ar 27-28, lê 29-31.
  */
 public class HeroArt {
