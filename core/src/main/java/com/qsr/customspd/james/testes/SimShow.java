@@ -38,7 +38,7 @@ public class SimShow {
 	/** sala_tudo1 a 4: heróis, metade dos inimigos, outra metade, chefes; sem número, tudo */
 	private static final String PART = ALL ? WHAT.substring(9) : "";
 	private static boolean part(String p) { return PART.isEmpty() || PART.equals(p); }
-	public static final boolean ON = ALL || WHAT.equals("sala") || StrikeShow.ON;
+	public static final boolean ON = ALL || WHAT.equals("sala") || StrikeShow.ON || NewsShow.ON;
 
 	interface Step { void run() throws Exception; }
 	interface Until { boolean ok(); }
@@ -260,7 +260,7 @@ public class SimShow {
 				SPDSettings.interfaceSize(0);
 			}
 			for (int i = 0; i < Cheats.KEYS.length; i++) if (i < 7) Cheats.set(i, false);
-			if (StrikeShow.ON) StrikeShow.script(); else if (ALL) everything(); else preview();
+			if (NewsShow.ON) NewsShow.script(); else if (StrikeShow.ON) StrikeShow.script(); else if (ALL) everything(); else preview();
 		}
 		if (film && (++ticks % 2 == 0 || StrikeShow.ON)) photo(String.format("sala_v_%04d", shots++));
 		if (at >= steps.size()) {

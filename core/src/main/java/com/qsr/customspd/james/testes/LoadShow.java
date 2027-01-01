@@ -27,6 +27,7 @@ public class LoadShow {
 		if (done) return;
 		step++;
 		if (Game.scene() instanceof GameScene) {
+			if (RoomsShow.TALL) Gdx.graphics.setWindowedMode(432, 768);
 			int depth = photo * 5 + 1;
 			Document.INTROS.deletePage(photo + 1);
 			Statistics.deepestFloor = depth - 1;

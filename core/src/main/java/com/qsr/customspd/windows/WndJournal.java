@@ -71,6 +71,11 @@ public class WndJournal extends WndTabbed {
 
 	public static int last_index = 0;
 
+	/** a próxima abertura do catálogo começa na lista de inimigos */
+	public static void showCreatures(){
+		CatalogTab.currentItemIdx = CatalogTab.MOB_IDX;
+	}
+
 	public WndJournal(){
 
 		int width = PixelScene.landscape() ? WIDTH_L : WIDTH_P;

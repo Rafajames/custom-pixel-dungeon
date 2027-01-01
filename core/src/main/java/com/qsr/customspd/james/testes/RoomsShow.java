@@ -40,6 +40,8 @@ public class RoomsShow {
 	private static final ArrayList<Level> ready = new ArrayList<>();
 	private static final ArrayList<Integer> depths = new ArrayList<>();
 	private static final ArrayList<Room> rooms = new ArrayList<>();
+	/** EM_PE=1: fotos na forma do celular */
+	static final boolean TALL = System.getenv("EM_PE") != null;
 	private static int step = 0, photo = 0;
 	private static boolean asked, done;
 
@@ -136,6 +138,7 @@ public class RoomsShow {
 		try {
 			if (done) return;
 			if (step == 0) {
+				if (TALL) Gdx.graphics.setWindowedMode(432, 768);
 				step = 1;
 				away();
 				return;
@@ -160,7 +163,7 @@ public class RoomsShow {
 			Arrays.fill(level.visited, true);
 			Arrays.fill(level.heroFOV, true);
 			GameScene.updateFog();
-			Camera.main.zoom(3);
+			Camera.main.zoom(TALL ? 2 : 3);
 			Camera.main.snapTo((room.left + room.right + 1) / 2f * DungeonTilemap.SIZE, (room.top + room.bottom + 1) / 2f * DungeonTilemap.SIZE);
 			if (step < 16) return;
 			Pixmap p = Pixmap.createFromFrameBuffer(0, 0, Gdx.graphics.getBackBufferWidth(), Gdx.graphics.getBackBufferHeight());

@@ -288,6 +288,7 @@ Não mudam a partida. Nota: [publicacao-ci.md](publicacao-ci.md). As prévias ro
 | `testes/CrystalRoomCheck` | Salas das portas de cristal: desenho em todos os tamanhos e sorteio sem duas no mesmo andar, em todo teste. Vitrine `cristal` monta andares de verdade |
 | `testes/RoomsShow` | Vitrine `salas`: monta centenas de andares com as salas novas do Shattered, confere o caminho até a saída e fotografa uma de cada |
 | `testes/LoadShow` | Vitrine `telas`: a pintura e a história de cada região na tela de carregamento |
+| `testes/NewsShow` | Vitrine `novidades`: filme com inimigos, bombas e telas que vieram do Shattered 4.0 |
 | `Soundtrack` | Músicas do Shattered 4.0: terceira música da região, versão tensa das missões e da subida, e final dos chefes |
 | `testes/MedalShow` | Armaduras da coroa e medalhas de vitória próprias: conferência em todo teste e vitrine `medalhas` |
 | `testes/WandIdShow` | Quando uma varinha nova se identifica com o uso, antes e depois de ganhar experiência. Vitrine `varinhaid` |
