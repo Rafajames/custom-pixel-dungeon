@@ -19,6 +19,8 @@ dizem "sem publicar", "em branch" ou "esperando o ok" foram escritas antes disso
 
 - **O dano novo dos inimigos já é pago pelos itens e poderes que ficaram mais fortes.** Por isso não há defesa extra para todos.
 - **Besteiro:** foi o único que piorou nas duas contas (+10% e +13%, ainda dentro do erro): dano recebido de 120% para 110% (`ClassEdge.takenPercent`).
+  Conferido em 10 partidas: dano por inimigo morto 13,9 antes, 15,7 com as novidades, 14,0 com o ajuste.
+- Duelo (força contra alvo parado): Alquimista +35%, Ladino +20%, Duelista +14%; os outros dentro do acaso do teste.
 - Quem mais ganhou: Ladino -26%, Invocador -22%, Duelista -15% de vida perdida por andar.
 - A Druida que pega o pó de cadáver e não entrega morre 12 vezes por andar: é o robô que não larga o item, não é o jogo.
 
