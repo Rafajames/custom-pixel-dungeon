@@ -549,7 +549,7 @@ public abstract class Char extends Actor {
 			
 		} else {
 
-			enemy.sprite.showStatus( CharSprite.NEUTRAL, enemy.defenseVerb() );
+			enemy.sprite.showStatusWithIcon( CharSprite.NEUTRAL, enemy.defenseVerb(), com.qsr.customspd.james.HitReason.take() );
 			if (visibleFight) {
 				//TODO enemy.defenseSound? currently miss plays for monks/crab even when they parry
 				Sample.INSTANCE.play(Assets.Sounds.MISS);
@@ -593,9 +593,9 @@ public abstract class Char extends Actor {
 		//if accuracy or evasion are large enough, treat them as infinite.
 		//note that infinite evasion beats infinite accuracy
 		if (defStat >= INFINITE_EVASION){
-			return false;
+			return com.qsr.customspd.james.HitReason.mark(false, attacker, acuStat, defender, INFINITE_EVASION);
 		} else if (acuStat >= INFINITE_ACCURACY){
-			return true;
+			return com.qsr.customspd.james.HitReason.mark(true, attacker, INFINITE_ACCURACY, defender, defStat);
 		}
 
 		float acuRoll = Random.Float( acuStat );
@@ -633,7 +633,8 @@ public abstract class Char extends Actor {
 		}
 		if (defender == Dungeon.hero) defRoll *= com.qsr.customspd.items.trinkets.FerretTuft.evasionMultiplier();
 		
-		return (acuRoll * accMulti) >= defRoll;
+		acuRoll *= accMulti;
+		return com.qsr.customspd.james.HitReason.mark(acuRoll >= defRoll, attacker, acuRoll, defender, defRoll);
 	}
 	
 	public int attackSkill( Char target ) {
@@ -752,6 +753,24 @@ public abstract class Char extends Actor {
 		return cachedShield;
 	}
 	
+	private int dotCache;
+	private float dotTime = -1;
+
+	/** dano que o veneno, o fogo, o sangramento e os outros efeitos ainda vão causar (a faixa escura na barra de vida) */
+	public int incomingDOT() {
+		float now = com.watabou.noosa.Game.timeTotal;
+		if (dotTime < 0 || now < dotTime || now - dotTime > 0.15f) {
+			dotTime = now;
+			float total = 0;
+			for (Buff b : buffs()) {
+				if (b instanceof Buff.DOTbuff) total += resist(b.getClass()) * ((Buff.DOTbuff) b).totalIncomingDMG();
+			}
+			for (ChampionEnemy c : buffs(ChampionEnemy.class)) total *= c.damageTakenFactor();
+			dotCache = (int) Math.ceil(total);
+		}
+		return dotCache;
+	}
+
 	public void damage( int dmg, Object src ) {
 		
 		if (!isAlive() || dmg < 0) {
@@ -924,10 +943,10 @@ public abstract class Char extends Actor {
 		}
 		
 		if (sprite != null) {
-			sprite.showStatus(HP > HT / 2 ?
+			sprite.showStatusWithIcon(HP > HT / 2 ?
 							CharSprite.WARNING :
 							CharSprite.NEGATIVE,
-					Integer.toString(dmg + shielded));
+					Integer.toString(dmg + shielded), com.qsr.customspd.james.HitReason.damageIcon(this, src));
 		}
 
 		if (HP < 0) HP = 0;

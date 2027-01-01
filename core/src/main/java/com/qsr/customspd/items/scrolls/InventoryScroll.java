@@ -81,6 +81,23 @@ public abstract class InventoryScroll extends Scroll {
 	}
 	
 	protected abstract void onItemSelected( Item item );
+
+	/** true = mostra a prévia da melhoria antes de gastar */
+	protected boolean confirms() { return false; }
+
+	private static int count(Item scroll) {
+		Item more = curUser.belongings.getItem(scroll.getClass());
+		return more == null || more == scroll ? 0 : more.quantity();
+	}
+
+	private static void use(InventoryScroll scroll, Item item) {
+		curItem = scroll;
+		scroll.onItemSelected( item );
+		scroll.readAnimation();
+		//sobrou outro igual? a escolha do item reabre sozinha
+		com.qsr.customspd.james.RepeatUse.mark(scroll, true);
+		Sample.INSTANCE.play( Assets.Sounds.READ );
+	}
 	
 	protected WndBag.ItemSelector itemSelector = new WndBag.ItemSelector() {
 
@@ -100,7 +117,7 @@ public abstract class InventoryScroll extends Scroll {
 		}
 
 		@Override
-		public void onSelect( Item item ) {
+		public void onSelect( final Item item ) {
 			
 			//FIXME this safety check shouldn't be necessary
 			//it would be better to eliminate the curItem static variable.
@@ -109,13 +126,23 @@ public abstract class InventoryScroll extends Scroll {
 			}
 			
 			if (item != null) {
-				
-				((InventoryScroll)curItem).onItemSelected( item );
-				((InventoryScroll)curItem).readAnimation();
-				//sobrou outro igual? a escolha do item reabre sozinha
-				com.qsr.customspd.james.RepeatUse.mark(curItem, true);
-				
-				Sample.INSTANCE.play( Assets.Sounds.READ );
+
+				final InventoryScroll scroll = (InventoryScroll) curItem;
+				if (scroll.confirms()) {
+					//mostra como o item fica antes de gastar o pergaminho; voltar reabre a escolha
+					GameScene.show(new com.qsr.customspd.windows.WndUpgrade(scroll, item, 1 + count(scroll),
+							new com.watabou.utils.Callback() {
+								@Override public void call() { use(scroll, item); }
+							},
+							new com.watabou.utils.Callback() {
+								@Override public void call() {
+									curItem = scroll;
+									GameScene.selectItem(itemSelector);
+								}
+							}));
+				} else {
+					use(scroll, item);
+				}
 				
 			} else if (identifiedByUse && !((Scroll)curItem).anonymous) {
 				

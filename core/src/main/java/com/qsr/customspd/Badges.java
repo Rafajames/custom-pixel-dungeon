@@ -21,6 +21,13 @@
 
 package com.qsr.customspd;
 
+import com.qsr.customspd.journal.Document;
+import com.qsr.customspd.journal.Creatures;
+import com.qsr.customspd.items.remains.RemainsItem;
+import com.qsr.customspd.items.quest.Pickaxe;
+import com.qsr.customspd.items.scrolls.Scroll;
+import com.qsr.customspd.items.potions.Potion;
+import com.qsr.customspd.actors.buffs.AscensionChallenge;
 import com.qsr.customspd.actors.hero.HeroClass;
 import com.qsr.customspd.actors.hero.HeroSubClass;
 import com.qsr.customspd.actors.mobs.DM300;
@@ -79,12 +86,14 @@ public class Badges {
 		STRENGTH_ATTAINED_1         ( GeneralAsset.STRENGTH_ATTAINED_1 ),
 		FOOD_EATEN_1                ( GeneralAsset.FOOD_EATEN_1 ),
 		ITEMS_CRAFTED_1             ( GeneralAsset.ITEMS_CRAFTED_1 ),
+		CATALOG_ONE_EQUIPMENT       ( GeneralAsset.CATALOG_ONE_EQUIPMENT, true ),
 		BOSS_SLAIN_1                ( GeneralAsset.BOSS_SLAIN_1 ),
 		DEATH_FROM_FIRE             ( GeneralAsset.DEATH_FROM_FIRE ),
 		DEATH_FROM_POISON           ( GeneralAsset.DEATH_FROM_POISON ),
 		DEATH_FROM_GAS              ( GeneralAsset.DEATH_FROM_GAS ),
 		DEATH_FROM_HUNGER           ( GeneralAsset.DEATH_FROM_HUNGER ),
 		DEATH_FROM_FALLING          ( GeneralAsset.DEATH_FROM_FALLING ),
+		RESEARCHER_1                ( GeneralAsset.RESEARCHER_1, true ),
 		GAMES_PLAYED_1              ( GeneralAsset.GAMES_PLAYED_1, true ),
 		HIGH_SCORE_1                ( GeneralAsset.HIGH_SCORE_1 ),
 
@@ -106,8 +115,10 @@ public class Badges {
 		ITEMS_CRAFTED_3             ( GeneralAsset.ITEMS_CRAFTED_3 ),
 		BOSS_SLAIN_2                ( GeneralAsset.BOSS_SLAIN_2 ),
 		BOSS_SLAIN_3                ( GeneralAsset.BOSS_SLAIN_3 ),
+		BOSS_SLAIN_REMAINS          ( GeneralAsset.BOSS_SLAIN_REMAINS ),
 		ALL_POTIONS_IDENTIFIED      ( GeneralAsset.ALL_POTIONS_IDENTIFIED ),
 		ALL_SCROLLS_IDENTIFIED      ( GeneralAsset.ALL_SCROLLS_IDENTIFIED ),
+		CATALOG_POTIONS_SCROLLS     ( GeneralAsset.CATALOG_POTIONS_SCROLLS ),
 		DEATH_FROM_ENEMY_MAGIC      ( GeneralAsset.DEATH_FROM_ENEMY_MAGIC ),
 		DEATH_FROM_FRIENDLY_MAGIC   ( GeneralAsset.DEATH_FROM_FRIENDLY_MAGIC ),
 		DEATH_FROM_SACRIFICE        ( GeneralAsset.DEATH_FROM_SACRIFICE ),
@@ -117,12 +128,14 @@ public class Badges {
 		BOSS_SLAIN_1_HUNTRESS,
 		BOSS_SLAIN_1_DUELIST,
 		BOSS_SLAIN_1_ALL_CLASSES    ( GeneralAsset.BOSS_SLAIN_1_ALL_CLASSES, true ),
+		RESEARCHER_2                ( GeneralAsset.RESEARCHER_2, true ),
 		GAMES_PLAYED_2              ( GeneralAsset.GAMES_PLAYED_2, true ),
 		HIGH_SCORE_2                ( GeneralAsset.HIGH_SCORE_2 ),
 
 		//gold
 		PIRANHAS                    ( GeneralAsset.PIRANHAS ),
 		GRIM_WEAPON                 ( GeneralAsset.GRIM_WEAPON ),
+		ENEMY_HAZARDS               ( GeneralAsset.ENEMY_HAZARDS ),
 		BAG_BOUGHT_VELVET_POUCH,
 		BAG_BOUGHT_SCROLL_HOLDER,
 		BAG_BOUGHT_POTION_BANDOLIER,
@@ -142,17 +155,22 @@ public class Badges {
 		BOSS_SLAIN_4                ( GeneralAsset.BOSS_SLAIN_4 ),
 		ALL_RINGS_IDENTIFIED        ( GeneralAsset.ALL_RINGS_IDENTIFIED ),
 		ALL_ARTIFACTS_IDENTIFIED    ( GeneralAsset.ALL_ARTIFACTS_IDENTIFIED ),
+		ALL_RARE_ENEMIES            ( GeneralAsset.ALL_RARE_ENEMIES, true ),
 		DEATH_FROM_GRIM_TRAP        ( GeneralAsset.DEATH_FROM_GRIM_TRAP ), //also disintegration traps
 		VICTORY                     ( GeneralAsset.VICTORY ),
 		BOSS_CHALLENGE_1            ( GeneralAsset.BOSS_CHALLENGE_1 ),
 		BOSS_CHALLENGE_2            ( GeneralAsset.BOSS_CHALLENGE_2 ),
+		RESEARCHER_3                ( GeneralAsset.RESEARCHER_3, true ),
 		GAMES_PLAYED_3              ( GeneralAsset.GAMES_PLAYED_3, true ),
 		HIGH_SCORE_3                ( GeneralAsset.HIGH_SCORE_3 ),
 
 		//platinum
 		ITEM_LEVEL_5                ( GeneralAsset.ITEM_LEVEL_5 ),
 		LEVEL_REACHED_5             ( GeneralAsset.LEVEL_REACHED_5 ),
+		MANY_BUFFS                  ( GeneralAsset.MANY_BUFFS ),
 		HAPPY_END                   ( GeneralAsset.HAPPY_END ),
+		HAPPY_END_REMAINS           ( GeneralAsset.HAPPY_END_REMAINS ),
+		RODNEY                      ( GeneralAsset.RODNEY, true ),
 		ALL_WEAPONS_IDENTIFIED      ( GeneralAsset.ALL_WEAPONS_IDENTIFIED ),
 		ALL_ARMOR_IDENTIFIED        ( GeneralAsset.ALL_ARMOR_IDENTIFIED ),
 		ALL_WANDS_IDENTIFIED        ( GeneralAsset.ALL_WANDS_IDENTIFIED ),
@@ -169,6 +187,7 @@ public class Badges {
 		VICTORY_DRUID               ( GeneralAsset.VICTORY_DRUID ),
 		VICTORY_ALCHEMIST           ( GeneralAsset.VICTORY_ALCHEMIST ),
 		VICTORY_ALL_CLASSES         ( GeneralAsset.VICTORY_ALL_CLASSES, true ),
+		VICTORY_RANDOM              ( GeneralAsset.VICTORY_RANDOM ),
 		DEATH_FROM_ALL              ( GeneralAsset.DEATH_FROM_ALL, true ),
 		BOSS_SLAIN_3_GLADIATOR,
 		BOSS_SLAIN_3_BERSERKER,
@@ -183,12 +202,16 @@ public class Badges {
 		BOSS_SLAIN_3_ALL_SUBCLASSES ( GeneralAsset.BOSS_SLAIN_3_ALL_SUBCLASSES, true ),
 		BOSS_CHALLENGE_3            ( GeneralAsset.BOSS_CHALLENGE_3 ),
 		BOSS_CHALLENGE_4            ( GeneralAsset.BOSS_CHALLENGE_4 ),
+		RESEARCHER_4                ( GeneralAsset.RESEARCHER_4, true ),
 		GAMES_PLAYED_4              ( GeneralAsset.GAMES_PLAYED_4, true ),
 		HIGH_SCORE_4                ( GeneralAsset.HIGH_SCORE_4 ),
 		CHAMPION_1                  ( GeneralAsset.CHAMPION_1 ),
 
 		//diamond
+		PACIFIST_ASCENT             ( GeneralAsset.PACIFIST_ASCENT ),
+		TAKING_THE_MICK             ( GeneralAsset.TAKING_THE_MICK ),
 		BOSS_CHALLENGE_5            ( GeneralAsset.BOSS_CHALLENGE_5 ),
+		RESEARCHER_5                ( GeneralAsset.RESEARCHER_5, true ),
 		GAMES_PLAYED_5              ( GeneralAsset.GAMES_PLAYED_5, true ),
 		HIGH_SCORE_5                ( GeneralAsset.HIGH_SCORE_5 ),
 		CHAMPION_2                  ( GeneralAsset.CHAMPION_2 ),
@@ -769,6 +792,11 @@ public class Badges {
 		if (badge != null) {
 			local.add( badge );
 			displayBadge( badge );
+
+			if (Statistics.qualifiedForBossRemainsBadge && Dungeon.hero.belongings.getItem(RemainsItem.class) != null){
+				local.add( Badge.BOSS_SLAIN_REMAINS );
+				displayBadge( Badge.BOSS_SLAIN_REMAINS );
+			}
 			
 			if (badge == Badge.BOSS_SLAIN_1) {
 				badge = firstBossClassBadges.get(Dungeon.hero.heroClass.base());
@@ -911,6 +939,13 @@ public class Badges {
 		local.add( badge );
 		displayBadge( badge );
 
+		if (Statistics.qualifiedForRandomVictoryBadge
+				&& Dungeon.hero.subClass != null && Dungeon.hero.subClass != HeroSubClass.NONE
+				&& Dungeon.hero.armorAbility != null){
+			local.add( Badge.VICTORY_RANDOM );
+			displayBadge( Badge.VICTORY_RANDOM );
+		}
+
 		badge = victoryClassBadges.get(Dungeon.hero.heroClass);
 		if (badge == null) return;
 		local.add( badge );
@@ -1009,6 +1044,90 @@ public class Badges {
 	
 	public static void validateHappyEnd() {
 		displayBadge( Badge.HAPPY_END );
+
+		if (Dungeon.hero.belongings.getItem(RemainsItem.class) != null){
+			local.add( Badge.HAPPY_END_REMAINS );
+			displayBadge( Badge.HAPPY_END_REMAINS );
+		}
+
+		if (AscensionChallenge.qualifiedForPacifist()) {
+			local.add( Badge.PACIFIST_ASCENT );
+			displayBadge( Badge.PACIFIST_ASCENT );
+		}
+	}
+
+	public static void validateHazardAssists() {
+		if (!local.contains( Badge.ENEMY_HAZARDS ) && Statistics.hazardAssistedKills >= 10) {
+			local.add( Badge.ENEMY_HAZARDS );
+			displayBadge( Badge.ENEMY_HAZARDS );
+		}
+	}
+
+	public static void validateManyBuffs(){
+		if (!local.contains( Badge.MANY_BUFFS )) {
+			local.add( Badge.MANY_BUFFS );
+			displayBadge( Badge.MANY_BUFFS );
+		}
+	}
+
+	public static void validateTakingTheMick(Object cause){
+		if (cause == Dungeon.hero
+				&& Dungeon.hero.belongings.attackingWeapon() instanceof Pickaxe
+				&& Dungeon.hero.belongings.attackingWeapon().level() >= 20){
+			local.add( Badge.TAKING_THE_MICK );
+			displayBadge( Badge.TAKING_THE_MICK );
+		}
+	}
+
+	/** medalhas do diário: soma o catálogo de itens, as criaturas e as páginas de guia */
+	public static void validateCatalogBadges(){
+		if (global == null || com.qsr.customspd.james.Sim.on()) return;
+
+		int seen = 0, total = 0;
+		boolean oneOfEach = true;
+		for (Catalog cat : Catalog.values()){
+			int found = 0;
+			for (Class<? extends Item> item : cat.items()) if (Catalog.isSeen(item)) found++;
+			seen += found;
+			total += cat.items().size();
+			if (found == 0 && cat != Catalog.POTIONS && cat != Catalog.SCROLLS) oneOfEach = false;
+		}
+		int rare = 0;
+		for (Creatures.Group group : Creatures.GROUPS){
+			for (Class<?> c : group.classes) {
+				total++;
+				if (Creatures.isSeen(c)) {
+					seen++;
+					if (group == Creatures.RARE) rare++;
+				}
+			}
+		}
+		for (Document doc : Document.values()){
+			if (doc.isLoreDoc()) continue;
+			for (String page : doc.pageNames()){
+				total++;
+				if (doc.isPageFound(page)) seen++;
+			}
+		}
+
+		Badge badge = null;
+		if (seen >= 40)  badge = Badge.RESEARCHER_1;
+		if (seen >= 80)  { unlock(badge); badge = Badge.RESEARCHER_2; }
+		if (seen >= 160) { unlock(badge); badge = Badge.RESEARCHER_3; }
+		if (seen >= 320) { unlock(badge); badge = Badge.RESEARCHER_4; }
+		if (seen == total) { unlock(badge); badge = Badge.RESEARCHER_5; }
+		displayBadge( badge );
+
+		if (oneOfEach) displayBadge( Badge.CATALOG_ONE_EQUIPMENT );
+		if (rare >= 10) displayBadge( Badge.ALL_RARE_ENEMIES );
+		if (Document.HALLS_KING.isPageRead("attrition")) displayBadge( Badge.RODNEY );
+
+		if (!local.contains(Badge.CATALOG_POTIONS_SCROLLS)
+				&& Dungeon.hero != null && Dungeon.hero.isAlive()
+				&& Potion.allKnown() && Scroll.allKnown()){
+			local.add( Badge.CATALOG_POTIONS_SCROLLS );
+			displayBadge( Badge.CATALOG_POTIONS_SCROLLS );
+		}
 	}
 
 	public static void validateChampion( int challenges ) {
@@ -1104,7 +1223,8 @@ public class Badges {
 			{Badge.BOSS_SLAIN_1, Badge.BOSS_SLAIN_2, Badge.BOSS_SLAIN_3, Badge.BOSS_SLAIN_4},
 			{Badge.HIGH_SCORE_1, Badge.HIGH_SCORE_2, Badge.HIGH_SCORE_3, Badge.HIGH_SCORE_4, Badge.HIGH_SCORE_5},
 			{Badge.GAMES_PLAYED_1, Badge.GAMES_PLAYED_2, Badge.GAMES_PLAYED_3, Badge.GAMES_PLAYED_4, Badge.GAMES_PLAYED_5},
-			{Badge.CHAMPION_1, Badge.CHAMPION_2, Badge.CHAMPION_3}
+			{Badge.CHAMPION_1, Badge.CHAMPION_2, Badge.CHAMPION_3},
+			{Badge.RESEARCHER_1, Badge.RESEARCHER_2, Badge.RESEARCHER_3, Badge.RESEARCHER_4, Badge.RESEARCHER_5}
 	};
 
 	//don't show the later badge if the earlier one isn't unlocked
@@ -1114,6 +1234,8 @@ public class Badges {
 			{Badge.BOSS_SLAIN_3, Badge.BOSS_CHALLENGE_3},
 			{Badge.BOSS_SLAIN_4, Badge.BOSS_CHALLENGE_4},
 			{Badge.VICTORY,      Badge.BOSS_CHALLENGE_5},
+			{Badge.HAPPY_END,    Badge.PACIFIST_ASCENT},
+			{Badge.VICTORY,      Badge.TAKING_THE_MICK},
 	};
 
 	//If the summary badge is unlocked, don't show the component badges

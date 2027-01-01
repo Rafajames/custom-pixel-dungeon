@@ -21,6 +21,7 @@
 
 package com.qsr.customspd.android;
 
+import com.watabou.utils.RectF;
 import android.annotation.SuppressLint;
 import android.app.DownloadManager;
 import android.content.Intent;
@@ -244,6 +245,24 @@ public class AndroidPlatformSupport extends PlatformSupport {
 		}
 	}
 	
+	@SuppressLint("NewApi")
+	@Override
+	public RectF cutoutInsets() {
+		RectF insets = new RectF();
+		if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P || !SPDSettings.fullscreen()
+				|| AndroidLauncher.instance.isInMultiWindowMode()) return insets;
+		android.view.WindowInsets root = AndroidLauncher.instance.getWindow().getDecorView().getRootWindowInsets();
+		android.view.DisplayCutout cutout = root == null ? null : root.getDisplayCutout();
+		if (cutout == null) return insets;
+		//the battery saver mode draws the game smaller than the screen
+		float k = Game.dispWidth > 0 ? Game.width / (float) Game.dispWidth : 1f;
+		insets.left = cutout.getSafeInsetLeft() * k;
+		insets.top = cutout.getSafeInsetTop() * k;
+		insets.right = cutout.getSafeInsetRight() * k;
+		insets.bottom = cutout.getSafeInsetBottom() * k;
+		return insets;
+	}
+
 	public void updateSystemUI() {
 		
 		AndroidLauncher.instance.runOnUiThread(new Runnable() {
@@ -261,6 +280,15 @@ public class AndroidPlatformSupport extends PlatformSupport {
 							WindowManager.LayoutParams.FLAG_FULLSCREEN | WindowManager.LayoutParams.FLAG_FORCE_NOT_FULLSCREEN);
 				}
 				
+				//full screen also uses the area beside the front camera
+				if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P){
+					WindowManager.LayoutParams params = AndroidLauncher.instance.getWindow().getAttributes();
+					params.layoutInDisplayCutoutMode = SPDSettings.fullscreen() ?
+							WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES :
+							WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_DEFAULT;
+					AndroidLauncher.instance.getWindow().setAttributes(params);
+				}
+
 				if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT){
 					if (SPDSettings.fullscreen()) {
 						AndroidLauncher.instance.getWindow().getDecorView().setSystemUiVisibility(

@@ -102,7 +102,7 @@ final class HolyPowers {
 		if (power == 24){
 			int heal = 10 + hero.lvl * 3;
 			hero.HP = Math.min(hero.HT, hero.HP + heal);
-			hero.sprite.showStatus(0x00FF00, "+" + heal);
+			hero.sprite.showStatusWithIcon(0x00FF00, Integer.toString(heal), com.qsr.customspd.effects.FloatingText.HEALING);
 			holyFx(hero);
 			core.finish(hero, power, 1f);
 			return true;

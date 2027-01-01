@@ -239,6 +239,8 @@ public class BuffIndicator extends Component {
 			lastIconLeft = icon.left();
 		}
 
+		if (this == heroInstance && buffButtons.size() >= 10) com.qsr.customspd.Badges.validateManyBuffs();
+
 		buffsHidden = false;
 		//squish buff icons together if there isn't enough room
 		float excessWidth = lastIconLeft - right();

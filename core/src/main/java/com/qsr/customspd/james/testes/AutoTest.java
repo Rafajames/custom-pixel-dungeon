@@ -1031,6 +1031,7 @@ public class AutoTest {
 			} catch (Throwable e) {
 				log("FALHA salas de cristal: " + e);
 			}
+			ShatteredCheck.run();
 			elementos();
 			especialCajado();
 			chefes();
@@ -1617,13 +1618,13 @@ public class AutoTest {
 		key.identify();
 		hero.belongings.misc = key;
 		boolean readyOk = MasterKey.ready(hero) == key;
-		boolean used = MasterKey.use(hero) && MasterKey.use(hero);
+		boolean used = MasterKey.use(hero) && MasterKey.use(hero) && MasterKey.use(hero);
 		boolean empty = MasterKey.ready(hero) == null;
 		key.charge(hero, 4f);
 		boolean recharged = MasterKey.ready(hero) != null;
 		hero.belongings.misc = old;
 		boolean ok = readyOk && used && empty && recharged;
-		log((ok ? "OK" : "FALHA") + " chave pronta=" + readyOk + " usou2=" + used + " vazia=" + empty + " recarregou=" + recharged);
+		log((ok ? "OK" : "FALHA") + " chave pronta=" + readyOk + " usou3=" + used + " vazia=" + empty + " recarregou=" + recharged);
 	}
 
 	/** inimigos crescem andar a andar; Difícil e Pesadelo por cima; faixas 5 e 6 de talentos */

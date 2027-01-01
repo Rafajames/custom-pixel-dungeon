@@ -168,6 +168,7 @@ public class ChaliceOfBlood extends Artifact {
 		}
 		if (heal >= 1f) {
 			target.HP = Math.min(target.HT, target.HP + (int)heal);
+			if (target.sprite != null) target.sprite.showStatusWithIcon(com.qsr.customspd.sprites.CharSprite.POSITIVE, Integer.toString((int)heal), com.qsr.customspd.effects.FloatingText.HEALING);
 		}
 	}
 	

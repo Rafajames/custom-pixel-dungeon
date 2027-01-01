@@ -99,15 +99,15 @@ public class Window extends Group implements Signal.Listener<KeyEvent> {
 			(int)chrome.width,
 			(int)chrome.height,
 			PixelScene.defaultZoom );
-		camera.x = (int)(Game.width - camera.width * camera.zoom) / 2;
-		camera.y = (int)(Game.height - camera.height * camera.zoom) / 2;
+		camera.x = (int)(Game.width - camera.width * camera.zoom + PixelScene.cutout.left - PixelScene.cutout.right) / 2;
+		camera.y = (int)(Game.height - camera.height * camera.zoom + PixelScene.cutout.top - PixelScene.cutout.bottom) / 2;
 		camera.y -= yOffset * camera.zoom;
 		camera.scroll.set( chrome.x, chrome.y );
 		Camera.add( camera );
 
 		shadow.boxRect(
-				camera.x / camera.zoom,
-				camera.y / camera.zoom,
+				(camera.x - shadow.camera().x) / camera.zoom,
+				(camera.y - shadow.camera().y) / camera.zoom,
 				chrome.width(), chrome.height );
 
 		KeyEvent.addKeyListener( this );
@@ -123,13 +123,13 @@ public class Window extends Group implements Signal.Listener<KeyEvent> {
 		
 		camera.resize( (int)chrome.width, (int)chrome.height );
 
-		camera.x = (int)(Game.width - camera.screenWidth()) / 2;
+		camera.x = (int)(Game.width - camera.screenWidth() + PixelScene.cutout.left - PixelScene.cutout.right) / 2;
 		camera.x += xOffset * camera.zoom;
 
-		camera.y = (int)(Game.height - camera.screenHeight()) / 2;
+		camera.y = (int)(Game.height - camera.screenHeight() + PixelScene.cutout.top - PixelScene.cutout.bottom) / 2;
 		camera.y += yOffset * camera.zoom;
 
-		shadow.boxRect( camera.x / camera.zoom, camera.y / camera.zoom, chrome.width(), chrome.height );
+		shadow.boxRect( (camera.x - shadow.camera().x) / camera.zoom, (camera.y - shadow.camera().y) / camera.zoom, chrome.width(), chrome.height );
 	}
 
 	public Point getOffset(){
@@ -150,7 +150,7 @@ public class Window extends Group implements Signal.Listener<KeyEvent> {
 		this.yOffset = yOffset;
 		camera.y += yOffset * camera.zoom;
 
-		shadow.boxRect( camera.x / camera.zoom, camera.y / camera.zoom, chrome.width(), chrome.height );
+		shadow.boxRect( (camera.x - shadow.camera().x) / camera.zoom, (camera.y - shadow.camera().y) / camera.zoom, chrome.width(), chrome.height );
 	}
 
 	//ensures the window, with offset, does not go beyond a given margin
@@ -208,4 +208,6 @@ public class Window extends Group implements Signal.Listener<KeyEvent> {
 		hide();
 	}
 
+
+	public int chromeHeight() { return height; }
 }

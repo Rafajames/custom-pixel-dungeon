@@ -164,6 +164,7 @@ public class AscensionChallenge extends Buff {
 			chal.stacks -= 1;
 		}
 		chal.stacks = Math.max(0, chal.stacks);
+		chal.stacksLowered = true;
 		if (chal.stacks < 8f && (int)(chal.stacks/2) != (int)(oldStacks/2f)){
 			GLog.p(Messages.get(AscensionChallenge.class, "weaken"));
 		}
@@ -349,12 +350,21 @@ public class AscensionChallenge extends Buff {
 
 	public static final String STACKS = "enemy_stacks";
 	public static final String DAMAGE = "damage_inc";
+	private static final String STACKS_LOWERED = "stacks_lowered";
+
+	private boolean stacksLowered = false;
+
+	public static boolean qualifiedForPacifist(){
+		AscensionChallenge chal = Dungeon.hero.buff(AscensionChallenge.class);
+		return chal != null && !chal.stacksLowered;
+	}
 
 	@Override
 	public void storeInBundle(Bundle bundle) {
 		super.storeInBundle(bundle);
 		bundle.put(STACKS, stacks);
 		bundle.put(DAMAGE, damageInc);
+		bundle.put(STACKS_LOWERED, stacksLowered);
 	}
 
 	@Override
@@ -362,6 +372,7 @@ public class AscensionChallenge extends Buff {
 		super.restoreFromBundle(bundle);
 		stacks = bundle.getFloat(STACKS);
 		damageInc = bundle.getFloat(DAMAGE);
+		stacksLowered = bundle.getBoolean(STACKS_LOWERED);
 	}
 
 	//chars with this buff are not boosted by the ascension challenge

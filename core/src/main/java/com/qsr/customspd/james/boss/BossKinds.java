@@ -869,7 +869,7 @@ public class BossKinds {
 			int n = cocoons();
 			if (n > 0 && HP < HT) {
 				HP = Math.min(HT, HP + regen() * n);
-				if (sprite != null && Dungeon.level.heroFOV[pos]) sprite.showStatus(CharSprite.POSITIVE, "+" + regen() * n);
+				if (sprite != null && Dungeon.level.heroFOV[pos]) sprite.showStatusWithIcon(CharSprite.POSITIVE, "+" + regen() * n, com.qsr.customspd.effects.FloatingText.HEALING);
 			}
 			if (turn % (phase >= 3 ? 5 : 8) == 0) lay();
 			if (phase2 && turn % 4 == 0 && heroInReach(6)) {

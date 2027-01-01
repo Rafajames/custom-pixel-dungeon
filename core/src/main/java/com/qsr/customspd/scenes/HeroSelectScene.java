@@ -21,6 +21,11 @@
 
 package com.qsr.customspd.scenes;
 
+import com.qsr.customspd.ui.RedButton;
+import com.qsr.customspd.ui.OptionSlider;
+import com.qsr.customspd.ui.CheckBox;
+import com.qsr.customspd.Challenges;
+import com.watabou.utils.Random;
 import com.qsr.customspd.sprites.HeroSprite;
 import com.qsr.customspd.Badges;
 import com.qsr.customspd.Chrome;
@@ -369,8 +374,96 @@ public class HeroSelectScene extends PixelScene {
 		}
 	}
 
+	private static boolean heroWasRandomized = false;
+	private static boolean chalWasRandomized = false;
+
+	private void randomHero(){
+		HeroClass cls;
+		do {
+			cls = Random.oneOf(HeroClass.values());
+		} while (!cls.isUnlocked());
+		setSelectedHero(cls);
+		GamesInProgress.randomizedClass = true;
+	}
+
+	/** sorteio de herói e de desafios, aberto depois da primeira vitória */
+	private class WndRandomize extends Window {
+
+		WndRandomize(){
+			super();
+
+			final CheckBox chkHero = new CheckBox(Messages.get(HeroSelectScene.class, "randomize_hero")){
+				@Override
+				public void checked(boolean value) {
+					super.checked(value);
+					heroWasRandomized = value;
+				}
+			};
+			chkHero.setRect(0, 0, 120, 16);
+			chkHero.checked(heroWasRandomized);
+			add(chkHero);
+
+			final CheckBox chkChals = new CheckBox(Messages.get(HeroSelectScene.class, "randomize_chals")){
+				@Override
+				public void checked(boolean value) {
+					super.checked(value);
+					chalWasRandomized = value;
+				}
+			};
+			chkChals.setRect(0, 20, 120, 16);
+			chkChals.checked(chalWasRandomized);
+			add(chkChals);
+
+			final OptionSlider optChals = new OptionSlider(Messages.get(HeroSelectScene.class, "randomize_chals_title"),
+					"0", Integer.toString(Challenges.MAX_CHALS), 0, Challenges.MAX_CHALS) {
+				@Override
+				protected void onChange() {
+					//mexer no número já liga o sorteio de desafios
+					chkChals.checked(true);
+				}
+			};
+			optChals.setSelectedValue(Challenges.activeChallenges(SPDSettings.challenges()));
+			optChals.setRect(0, 38, 120, 22);
+			add(optChals);
+
+			RedButton btnConfirm = new RedButton(Messages.get(HeroSelectScene.class, "randomize_confirm")){
+				@Override
+				protected void onClick() {
+					super.onClick();
+					hide();
+					if (chkChals.checked()){
+						ArrayList<Integer> masks = new ArrayList<>();
+						for (int i = 0; i < Challenges.MAX_CHALS; i++) masks.add(1 << i);
+						Random.shuffle(masks);
+						int mask = 0;
+						for (int i = 0; i < optChals.getSelectedValue(); i++) mask += masks.get(i);
+						SPDSettings.challenges(mask);
+						optionsPane.refreshChallenges();
+						ShatteredPixelDungeon.scene().addToFront(new WndChallenges(mask, false));
+					}
+					if (chkHero.checked()) randomHero();
+				}
+			};
+			btnConfirm.setRect(0, 64, 60, 16);
+			add(btnConfirm);
+
+			RedButton btnCancel = new RedButton(Messages.get(HeroSelectScene.class, "randomize_cancel")){
+				@Override
+				protected void onClick() {
+					super.onClick();
+					hide();
+				}
+			};
+			btnCancel.setRect(61, 64, 60, 16);
+			add(btnCancel);
+
+			resize(120, (int)btnConfirm.bottom());
+		}
+	}
+
 	private void setSelectedHero(HeroClass cl){
 		GamesInProgress.selectedClass = cl;
+		GamesInProgress.randomizedClass = false;
 
 		background.texture( cl.splashArt() );
 		background.visible = true;
@@ -738,7 +831,7 @@ public class HeroSelectScene extends PixelScene {
 				add(dailyButton);
 				buttons.add(dailyButton);
 
-				StyledButton challengeButton = new StyledButton(Chrome.Type.BLANK, Messages.get(WndChallenges.class, "title"), 6){
+				challengeButton = new StyledButton(Chrome.Type.BLANK, Messages.get(WndChallenges.class, "title"), 6){
 					@Override
 					protected void onClick() {
 						ShatteredPixelDungeon.scene().addToFront(new WndChallenges(SPDSettings.challenges(), true) {
@@ -754,6 +847,25 @@ public class HeroSelectScene extends PixelScene {
 				challengeButton.icon(SPDSettings.challenges() > 0 ? new Image(Asset.getAssetFilePath(GeneralAsset.ICON_CHALLENGE_ON)) : new Image(Asset.getAssetFilePath(GeneralAsset.ICON_CHALLENGE_OFF)));
 				add(challengeButton);
 				buttons.add(challengeButton);
+			}
+
+			int unlocked = 0;
+			for (HeroClass cls : HeroClass.values()) if (cls.isUnlocked()) unlocked++;
+			if (unlocked >= 2) {
+				StyledButton randomButton = new StyledButton(Chrome.Type.BLANK, Messages.get(HeroSelectScene.class, "randomize"), 6) {
+					@Override
+					protected void onClick() {
+						if (Badges.isUnlocked(Badges.Badge.VICTORY) || DeviceCompat.isDebug()){
+							ShatteredPixelDungeon.scene().addToFront(new WndRandomize());
+						} else {
+							randomHero();
+						}
+					}
+				};
+				randomButton.leftJustify = true;
+				randomButton.icon(new Image(Asset.getAssetFilePath(GeneralAsset.ICON_SHUFFLE)));
+				buttons.add(randomButton);
+				add(randomButton);
 			}
 
 			for (int i = 1; i < buttons.size(); i++){
@@ -793,6 +905,15 @@ public class HeroSelectScene extends PixelScene {
 			this.height = top+bg.marginBottom()-y-1;
 			bg.size(this.width, this.height);
 
+		}
+
+		private StyledButton challengeButton;
+
+		void refreshChallenges(){
+			if (challengeButton != null) {
+				challengeButton.icon(new Image(Asset.getAssetFilePath(SPDSettings.challenges() > 0 ? GeneralAsset.ICON_CHALLENGE_ON : GeneralAsset.ICON_CHALLENGE_OFF)));
+			}
+			updateOptionsColor();
 		}
 
 		private void alpha( float value ){

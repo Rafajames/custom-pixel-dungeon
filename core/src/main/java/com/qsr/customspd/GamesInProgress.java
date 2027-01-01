@@ -42,6 +42,8 @@ public class GamesInProgress {
 	public static int curSlot;
 	
 	public static HeroClass selectedClass;
+	/** o herói desta partida saiu no sorteio */
+	public static boolean randomizedClass = false;
 	
 	private static final String GAME_FOLDER = "game%d";
 	private static final String GAME_FILE	= "game.dat";
@@ -145,6 +147,7 @@ public class GamesInProgress {
 		info.shld = Dungeon.hero.shielding();
 		info.heroClass = Dungeon.hero.heroClass;
 		info.subClass = Dungeon.hero.subClass;
+		info.customName = Dungeon.hero.customName;
 		info.armorTier = Dungeon.hero.tier();
 		
 		info.goldCollected = Statistics.goldCollected;
@@ -188,6 +191,13 @@ public class GamesInProgress {
 		public int shld;
 		public HeroClass heroClass;
 		public HeroSubClass subClass;
+		/** nome dado pelo jogador, vazio = o da classe */
+		public String customName = "";
+
+		public String heroName(){
+			if (customName != null && !customName.isEmpty()) return customName;
+			return subClass == null || subClass == HeroSubClass.NONE ? heroClass.title() : subClass.title();
+		}
 		public int armorTier;
 		
 		public int goldCollected;

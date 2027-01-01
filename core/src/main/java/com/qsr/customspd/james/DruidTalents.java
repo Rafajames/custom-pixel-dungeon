@@ -174,7 +174,7 @@ public final class DruidTalents {
 		int heal = Math.min(hero.HT - hero.HP, 3 * p);
 		if (heal > 0) {
 			hero.HP += heal;
-			hero.sprite.showStatus(CharSprite.POSITIVE, "+" + heal);
+			hero.sprite.showStatusWithIcon(CharSprite.POSITIVE, Integer.toString(heal), com.qsr.customspd.effects.FloatingText.HEALING);
 		}
 		java.util.ArrayList<Integer> grown = new java.util.ArrayList<>();
 		for (int n : PathFinder.NEIGHBOURS8) if (grow(hero.pos + n)) grown.add(hero.pos + n);
@@ -248,7 +248,7 @@ public final class DruidTalents {
 				int heal = Math.min(hero.HT - hero.HP, Math.round(damage * 0.05f * points(Talent.DR_HEART_STORM)));
 				if (heal > 0) {
 					hero.HP += heal;
-					if (hero.sprite != null) hero.sprite.showStatus(CharSprite.POSITIVE, "+" + heal);
+					if (hero.sprite != null) hero.sprite.showStatusWithIcon(CharSprite.POSITIVE, Integer.toString(heal), com.qsr.customspd.effects.FloatingText.HEALING);
 				}
 				break;
 			}
@@ -263,7 +263,7 @@ public final class DruidTalents {
 				int heal = Math.min(hero.HT - hero.HP, Math.round(damage * 0.1f * points(Talent.DR_SOUL_BEAR)));
 				if (heal > 0) {
 					hero.HP += heal;
-					if (hero.sprite != null) hero.sprite.showStatus(CharSprite.POSITIVE, "+" + heal);
+					if (hero.sprite != null) hero.sprite.showStatusWithIcon(CharSprite.POSITIVE, Integer.toString(heal), com.qsr.customspd.effects.FloatingText.HEALING);
 				}
 				break;
 			}

@@ -21,6 +21,8 @@
 
 package com.qsr.customspd.windows;
 
+import com.qsr.customspd.Statistics;
+import com.watabou.utils.Random;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.hero.Hero;
 import com.qsr.customspd.actors.hero.HeroSubClass;
@@ -50,8 +52,38 @@ public class WndChooseSubclass extends Window {
 		IconTitle titlebar = new IconTitle();
 		titlebar.icon( new ItemSprite( tome.image(), null ) );
 		titlebar.label( Messages.titleCase(tome.name()) );
-		titlebar.setRect( 0, 0, WIDTH, 0 );
+		titlebar.setRect( 0, 0, WIDTH-16, 0 );
 		add( titlebar );
+
+		IconButton random = new IconButton(new Image(Asset.getAssetFilePath(GeneralAsset.ICON_SHUFFLE))){
+			@Override
+			protected void onClick() {
+				super.onClick();
+				GameScene.show(new WndOptions(new Image(Asset.getAssetFilePath(GeneralAsset.ICON_SHUFFLE)),
+						Messages.get(WndChooseSubclass.class, "random_title"),
+						Messages.get(WndChooseSubclass.class, "random_sure"),
+						Messages.get(WndChooseSubclass.class, "yes"),
+						Messages.get(WndChooseSubclass.class, "no")){
+					@Override
+					protected void onSelect(int index) {
+						super.onSelect(index);
+						if (index == 0 && WndChooseSubclass.this.parent != null){
+							WndChooseSubclass.this.hide();
+							HeroSubClass cls = Random.oneOf(hero.heroClass.subClasses());
+							tome.choose(cls);
+							GameScene.show(new WndInfoSubclass(hero.heroClass, cls));
+						}
+					}
+				});
+			}
+
+			@Override
+			protected String hoverText() {
+				return Messages.get(WndChooseSubclass.class, "random_title");
+			}
+		};
+		random.setRect(WIDTH-16, 0, 16, 16);
+		add(random);
 
 		RenderedTextBlock message = PixelScene.renderTextBlock( 6 );
 		message.text( Messages.get(this, "message"), WIDTH );
@@ -75,6 +107,7 @@ public class WndChooseSubclass extends Window {
 							if (index == 0 && WndChooseSubclass.this.parent != null){
 								WndChooseSubclass.this.hide();
 								tome.choose( subCls );
+								Statistics.qualifiedForRandomVictoryBadge = false;
 							}
 						}
 					});

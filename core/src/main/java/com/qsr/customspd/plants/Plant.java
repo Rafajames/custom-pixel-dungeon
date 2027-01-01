@@ -71,7 +71,9 @@ public abstract class Plant implements Bundlable {
 			Buff.affect(Dungeon.hero, Barkskin.class).set(2, 1 + 2*(Dungeon.hero.pointsInTalent(Talent.NATURES_AID)));
 		}
 
+		if (Dungeon.level.heroFOV[pos]) com.qsr.customspd.journal.Creatures.count(getClass());
 		wither();
+		com.qsr.customspd.levels.traps.Trap.hazardAround(pos);
 		activate( ch );
 	}
 	

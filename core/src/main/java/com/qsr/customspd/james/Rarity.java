@@ -263,7 +263,7 @@ public class Rarity {
 					break;
 				}
 				int heal = Math.min(hero.HT - hero.HP, Math.max(1, damage / 4));
-				if (heal > 0) { hero.HP += heal; hero.sprite.showStatus(0x00FF00, "+" + heal); }
+				if (heal > 0) { hero.HP += heal; hero.sprite.showStatusWithIcon(0x00FF00, Integer.toString(heal), com.qsr.customspd.effects.FloatingText.HEALING); }
 				break;
 			}
 			default:

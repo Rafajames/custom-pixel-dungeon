@@ -196,4 +196,9 @@ public class Buff extends Actor {
 			b.detach();
 		}
 	}
+
+	/** efeito que machuca aos poucos: quanto ainda vai tirar */
+	public interface DOTbuff {
+		int totalIncomingDMG();
+	}
 }

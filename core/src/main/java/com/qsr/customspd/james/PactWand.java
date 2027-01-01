@@ -136,7 +136,7 @@ final class PactWand {
 			int heal = Math.min(from.HT - from.HP, Math.max(1, dmg / 3));
 			if (heal > 0) {
 				from.HP += heal;
-				if (from.sprite != null) from.sprite.showStatus(0x00FF00, "+" + heal);
+				if (from.sprite != null) from.sprite.showStatusWithIcon(0x00FF00, Integer.toString(heal), com.qsr.customspd.effects.FloatingText.HEALING);
 			}
 		} else if (wand instanceof WandOfLivingEarth) {
 			//no herói ela junta pedras para um guardião; na cópia, as pedras viram escudo dela

@@ -147,7 +147,7 @@ public class Comidas {
 	/** bolos de aniversário: 10% da experiência do nível (mínimo 2) */
 	static void cakeExp(Hero hero) {
 		int exp = Math.max(2, hero.maxExp() / 10);
-		hero.sprite.showStatus(CharSprite.POSITIVE, "+" + exp + " XP");
+		hero.sprite.showStatusWithIcon(CharSprite.POSITIVE, Integer.toString(exp), com.qsr.customspd.effects.FloatingText.EXPERIENCE);
 		hero.earnExp(exp, PotionOfExperience.class);
 	}
 
@@ -175,7 +175,7 @@ public class Comidas {
 			int heal = Math.max(3, hero.HT / 20);
 			hero.HP = Math.min(hero.HP + heal, hero.HT);
 			hero.sprite.emitter().burst(Speck.factory(Speck.HEALING), 1);
-			hero.sprite.showStatus(CharSprite.POSITIVE, Integer.toString(heal));
+			hero.sprite.showStatusWithIcon(CharSprite.POSITIVE, Integer.toString(heal), com.qsr.customspd.effects.FloatingText.HEALING);
 		}
 	}
 
@@ -200,7 +200,7 @@ public class Comidas {
 			super.satisfy(hero);
 			int shield = Math.max(5, hero.HT / 10);
 			Buff.affect(hero, Barrier.class).setShield(shield);
-			hero.sprite.showStatus(CharSprite.POSITIVE, Integer.toString(shield));
+			hero.sprite.showStatusWithIcon(CharSprite.POSITIVE, Integer.toString(shield), com.qsr.customspd.effects.FloatingText.SHIELDING);
 		}
 	}
 
@@ -217,7 +217,7 @@ public class Comidas {
 		protected void satisfy(Hero hero) {
 			super.satisfy(hero);
 			hero.HP = Math.min(hero.HP + 5, hero.HT);
-			hero.sprite.showStatus(CharSprite.POSITIVE, "5");
+			hero.sprite.showStatusWithIcon(CharSprite.POSITIVE, "5", com.qsr.customspd.effects.FloatingText.HEALING);
 		}
 		@Override public int value() { return 10 * quantity; }
 		@Override public boolean isIdentified() { return true; }

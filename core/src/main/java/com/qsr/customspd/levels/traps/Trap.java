@@ -21,6 +21,10 @@
 
 package com.qsr.customspd.levels.traps;
 
+import com.qsr.customspd.actors.mobs.Mob;
+import com.qsr.customspd.actors.buffs.FlavourBuff;
+import com.qsr.customspd.actors.buffs.Buff;
+import com.qsr.customspd.actors.Char;
 import com.qsr.customspd.Assets;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.messages.Messages;
@@ -90,14 +94,32 @@ public abstract class Trap implements Bundlable {
 		if (active) {
 			if (Dungeon.level.heroFOV[pos]) {
 				Sample.INSTANCE.play(Assets.Sounds.TRAP);
+				com.qsr.customspd.journal.Creatures.count(getClass());
 			}
 			if (disarmedByActivation) disarm();
 			Dungeon.level.discover(pos);
+			hazardAround(pos);
 			activate();
 		}
 	}
 
 	public abstract void activate();
+
+	/** marca quem foi pego por armadilha, planta ou abismo: conta para a medalha dos perigos */
+	public static class HazardAssistTracker extends FlavourBuff {
+		public static final float DURATION = 50f;
+	}
+
+	public static void hazard( Char ch ){
+		if (ch instanceof Mob) Buff.prolong(ch, HazardAssistTracker.class, HazardAssistTracker.DURATION);
+	}
+
+	/** quem está na casa ou encostado nela */
+	public static void hazardAround( int cell ){
+		for (Mob mob : Dungeon.level.mobs){
+			if (Dungeon.level.distance(mob.pos, cell) <= 1) hazard(mob);
+		}
+	}
 
 	public void disarm(){
 		active = false;

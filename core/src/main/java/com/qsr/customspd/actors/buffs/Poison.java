@@ -36,7 +36,7 @@ import com.watabou.utils.Bundle;
 
 import kotlin.Pair;
 
-public class Poison extends Buff implements Hero.Doom {
+public class Poison extends Buff implements Hero.Doom, Buff.DOTbuff {
 	
 	protected float left;
 	
@@ -122,5 +122,12 @@ public class Poison extends Buff implements Hero.Doom {
 		
 		Dungeon.fail( this );
 		GLog.n( Messages.get(this, "ondeath") );
+	}
+
+	@Override
+	public int totalIncomingDMG() {
+		int total = 0;
+		for (int i = (int) Math.ceil(left); i > 0; i--) total += i/3 + 1;
+		return total;
 	}
 }

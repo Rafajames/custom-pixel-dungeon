@@ -17,7 +17,7 @@ public class RingOfSorcery extends Ring {
 	@Override public void reset() { super.reset(); image = GeneralAsset.JAMES_RING_SORCERY; }
 	@Override public boolean isKnown() { return true; }
 
-	private static float freeChance(int lvl){ return Math.max(0f, Math.min(0.5f, 0.05f * lvl)); }
+	public static float freeChance(int lvl){ return Math.max(0f, Math.min(0.5f, 0.05f * lvl)); }
 
 	public String statsInfo() {
 		int lvl = isIdentified() ? soloBuffedBonus() : 1;

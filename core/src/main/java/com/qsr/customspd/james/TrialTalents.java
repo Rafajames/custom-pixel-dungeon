@@ -167,7 +167,7 @@ public final class TrialTalents {
 		int heal = Math.min(hero.HT - hero.HP, Math.round(hero.HT * 0.03f * blood));
 		if (heal > 0 && hero.isAlive()) {
 			hero.HP += heal;
-			if (hero.sprite != null) hero.sprite.showStatus(CharSprite.POSITIVE, "+" + heal);
+			if (hero.sprite != null) hero.sprite.showStatusWithIcon(CharSprite.POSITIVE, Integer.toString(heal), com.qsr.customspd.effects.FloatingText.HEALING);
 		}
 		int soul = hero.pointsInTalent(Talent.TR_HEADSMAN_SOUL);
 		Fists energy = Fists.of(hero);

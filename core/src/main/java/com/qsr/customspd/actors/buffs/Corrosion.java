@@ -34,7 +34,7 @@ import com.watabou.utils.Bundle;
 
 import kotlin.Pair;
 
-public class Corrosion extends Buff implements Hero.Doom {
+public class Corrosion extends Buff implements Hero.Doom, Buff.DOTbuff {
 
 	private float damage = 1;
 	protected float left;
@@ -128,4 +128,15 @@ public class Corrosion extends Buff implements Hero.Doom {
 		GLog.n(Messages.get(this, "ondeath"));
 	}
 
+
+	@Override
+	public int totalIncomingDMG() {
+		int total = 0;
+		float next = damage;
+		for (int i = (int) Math.ceil(left); i > 0; i--) {
+			total += (int) next;
+			next += next < (Dungeon.scalingDepth()/2)+2 ? 1f : 0.5f;
+		}
+		return total;
+	}
 }

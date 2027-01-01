@@ -37,7 +37,7 @@ public class TornPage extends RemainsItem {
 	protected void doEffect(Hero hero) {
 		int toHeal = Math.round(hero.HT/10f);
 		hero.HP = Math.min(hero.HP + toHeal, hero.HT);
-		hero.sprite.showStatus( CharSprite.POSITIVE, Integer.toString(toHeal) );
+		hero.sprite.showStatusWithIcon(CharSprite.POSITIVE, Integer.toString(toHeal), com.qsr.customspd.effects.FloatingText.HEALING);
 		Sample.INSTANCE.play( Assets.Sounds.READ );
 	}
 

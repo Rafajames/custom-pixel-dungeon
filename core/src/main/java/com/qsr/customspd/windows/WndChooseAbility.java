@@ -21,6 +21,8 @@
 
 package com.qsr.customspd.windows;
 
+import com.qsr.customspd.Statistics;
+import com.watabou.utils.Random;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.hero.Hero;
 import com.qsr.customspd.actors.hero.abilities.ArmorAbility;
@@ -52,8 +54,38 @@ public class WndChooseAbility extends Window {
 		IconTitle titlebar = new IconTitle();
 		titlebar.icon( new ItemSprite( crown == null ? armor.image() : crown.image(), null ) );
 		titlebar.label( Messages.titleCase(crown == null ? armor.name() : crown.name()) );
-		titlebar.setRect( 0, 0, WIDTH, 0 );
+		titlebar.setRect( 0, 0, WIDTH-16, 0 );
 		add( titlebar );
+
+		IconButton random = new IconButton(new Image(Asset.getAssetFilePath(GeneralAsset.ICON_SHUFFLE))){
+			@Override
+			protected void onClick() {
+				super.onClick();
+				GameScene.show(new WndOptions(new Image(Asset.getAssetFilePath(GeneralAsset.ICON_SHUFFLE)),
+						Messages.get(WndChooseAbility.class, "random_title"),
+						Messages.get(WndChooseAbility.class, "random_sure"),
+						Messages.get(WndChooseAbility.class, "yes"),
+						Messages.get(WndChooseAbility.class, "no")){
+					@Override
+					protected void onSelect(int index) {
+						super.onSelect(index);
+						if (index == 0 && WndChooseAbility.this.parent != null){
+							WndChooseAbility.this.hide();
+							ArmorAbility ability = Random.oneOf(hero.heroClass.armorAbilities());
+							crown.upgradeArmor(hero, armor, ability);
+							GameScene.show(new WndInfoArmorAbility(hero.heroClass, ability));
+						}
+					}
+				});
+			}
+
+			@Override
+			protected String hoverText() {
+				return Messages.get(WndChooseAbility.class, "random_title");
+			}
+		};
+		random.setRect(WIDTH-16, 0, 16, 16);
+		if (crown != null) add(random);
 
 		RenderedTextBlock body = PixelScene.renderTextBlock( 6 );
 		if (crown != null) {
@@ -81,6 +113,7 @@ public class WndChooseAbility extends Window {
 							hide();
 							if (index == 0 && WndChooseAbility.this.parent != null){
 								WndChooseAbility.this.hide();
+								Statistics.qualifiedForRandomVictoryBadge = false;
 								if (crown != null) {
 									crown.upgradeArmor(hero, armor, ability);
 								} else {

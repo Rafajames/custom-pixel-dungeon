@@ -42,7 +42,7 @@ public class PotionOfStrength extends Potion {
 		identify();
 		
 		hero.STR++;
-		hero.sprite.showStatus( CharSprite.POSITIVE, Messages.get(this, "msg_1") );
+		hero.sprite.showStatusWithIcon( CharSprite.POSITIVE, "1", com.qsr.customspd.effects.FloatingText.STRENGTH );
 		GLog.p( Messages.get(this, "msg_2") );
 		
 		Badges.validateStrengthAttained();

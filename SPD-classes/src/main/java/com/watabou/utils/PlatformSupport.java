@@ -36,6 +36,11 @@ public abstract class PlatformSupport {
 	
 	public abstract void updateSystemUI();
 
+	//screen edges covered by the camera hole, in game pixels; only when the game draws under it
+	public RectF cutoutInsets(){
+		return new RectF();
+	}
+
 	public abstract boolean connectedToUnmeteredNetwork();
 
 	public void vibrate( int millis ){

@@ -50,6 +50,20 @@ public abstract class InventorySpell extends Spell {
 	}
 	
 	protected abstract void onItemSelected( Item item );
+
+	/** true = mostra a prévia da melhoria antes de gastar */
+	protected boolean confirms() { return false; }
+
+	private static void use(InventorySpell spell, Item item) {
+		curItem = spell;
+		spell.onItemSelected( item );
+		curUser.spend( 1f );
+		curUser.busy();
+		curUser.sprite.operate( curUser.pos );
+		Sample.INSTANCE.play( Assets.Sounds.READ );
+		Invisibility.dispel();
+		spell.onUsed();
+	}
 	
 	protected WndBag.ItemSelector itemSelector = new WndBag.ItemSelector() {
 
@@ -69,7 +83,7 @@ public abstract class InventorySpell extends Spell {
 		}
 
 		@Override
-		public void onSelect( Item item ) {
+		public void onSelect( final Item item ) {
 			
 			//FIXME this safety check shouldn't be necessary
 			//it would be better to eliminate the curItem static variable.
@@ -79,14 +93,22 @@ public abstract class InventorySpell extends Spell {
 			
 			if (item != null) {
 				
-				((InventorySpell)curItem).onItemSelected( item );
-				curUser.spend( 1f );
-				curUser.busy();
-				(curUser.sprite).operate( curUser.pos );
-				
-				Sample.INSTANCE.play( Assets.Sounds.READ );
-				Invisibility.dispel();
-				((InventorySpell)curItem).onUsed();
+				final InventorySpell spell = (InventorySpell) curItem;
+				if (spell.confirms()) {
+					Item more = curUser.belongings.getItem(spell.getClass());
+					GameScene.show(new com.qsr.customspd.windows.WndUpgrade(spell, item, 1 + (more == null ? 0 : more.quantity()),
+							new com.watabou.utils.Callback() {
+								@Override public void call() { use(spell, item); }
+							},
+							new com.watabou.utils.Callback() {
+								@Override public void call() {
+									curItem = spell;
+									GameScene.selectItem(itemSelector);
+								}
+							}));
+				} else {
+					use(spell, item);
+				}
 				
 			} else {
 				curItem.collect( curUser.belongings.backpack );

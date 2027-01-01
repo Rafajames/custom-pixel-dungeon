@@ -65,7 +65,7 @@ public abstract class AllyBuff extends Buff{
 
 			int exp = com.qsr.customspd.james.Scaling.exp(enemy);
 			if (exp > 0) {
-				hero.sprite.showStatus(CharSprite.POSITIVE, Messages.get(enemy, "exp", exp));
+				hero.sprite.showStatusWithIcon(CharSprite.POSITIVE, Integer.toString(exp), com.qsr.customspd.effects.FloatingText.EXPERIENCE);
 			}
 			hero.earnExp(exp, enemy.getClass());
 

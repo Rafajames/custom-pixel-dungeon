@@ -173,11 +173,8 @@ public class StartScene extends PixelScene {
 				}
 			} else {
 				
-				if (info.subClass != HeroSubClass.NONE){
-					name.text(Messages.titleCase(info.subClass.title()));
-				} else {
-					name.text(Messages.titleCase(info.heroClass.title()));
-				}
+				if (info.customName.isEmpty())  name.text(Messages.titleCase(info.heroName()));
+				else                            name.text(info.customName);
 				
 				if (hero == null){
 					hero = (com.qsr.customspd.james.HD.is(info.heroClass)

@@ -52,7 +52,7 @@ import java.util.ArrayList;
 
 import kotlin.Pair;
 
-public class Burning extends Buff implements Hero.Doom {
+public class Burning extends Buff implements Hero.Doom, Buff.DOTbuff {
 	
 	private static final float DURATION = 8f;
 	
@@ -244,5 +244,10 @@ public class Burning extends Buff implements Hero.Doom {
 		
 		Dungeon.fail( this );
 		GLog.n( Messages.get(this, "ondeath") );
+	}
+
+	@Override
+	public int totalIncomingDMG() {
+		return Math.round((float) Math.ceil(left) * (2 + Dungeon.scalingDepth()/8f));
 	}
 }

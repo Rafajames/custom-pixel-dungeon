@@ -356,7 +356,7 @@ public class Fists extends Item {
 		int heal = Math.min(hero.HT - hero.HP, 3 * points(Talent.ABSORPTION) + hero.lvl / 4);
 		if (heal <= 0) return;
 		hero.HP += heal;
-		hero.sprite.showStatus(0x00FF00, "+" + heal);
+		hero.sprite.showStatusWithIcon(0x00FF00, Integer.toString(heal), com.qsr.customspd.effects.FloatingText.HEALING);
 	}
 
 	public void gain(int amount){
@@ -935,7 +935,7 @@ public class Fists extends Item {
 			int dmg = Random.NormalIntRange(drainLo(hero), drainHi(hero));
 			target.damage(dmg, this);
 			hero.HP = Math.min(hero.HT, hero.HP + dmg / 2);
-			hero.sprite.showStatus(0x00FF00, "+" + dmg / 2);
+			hero.sprite.showStatusWithIcon(0x00FF00, "+" + dmg / 2, com.qsr.customspd.effects.FloatingText.HEALING);
 			finish(hero, power, 1f);
 			return;
 		}

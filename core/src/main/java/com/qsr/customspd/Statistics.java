@@ -60,6 +60,9 @@ public class Statistics {
 	public static float duration;
 	
 	public static boolean qualifiedForNoKilling = false;
+	public static int hazardAssistedKills;
+	public static boolean qualifiedForBossRemainsBadge = false;
+	public static boolean qualifiedForRandomVictoryBadge = false;
 	public static boolean completedWithNoKilling = false;
 	public static boolean qualifiedForBossChallengeBadge = false;
 	
@@ -100,6 +103,9 @@ public class Statistics {
 		duration	    = 0;
 		
 		qualifiedForNoKilling = false;
+		hazardAssistedKills = 0;
+		qualifiedForBossRemainsBadge = false;
+		qualifiedForRandomVictoryBadge = GamesInProgress.randomizedClass;
 		qualifiedForBossChallengeBadge = false;
 		
 		amuletObtained = false;
@@ -139,6 +145,9 @@ public class Statistics {
 	private static final String DURATION	= "duration";
 
 	private static final String NO_KILLING_QUALIFIED	= "qualifiedForNoKilling";
+	private static final String HAZARD_ASSISTS		= "hazard_assists";
+	private static final String BOSS_REMAINS_QUALIFIED	= "qualifiedForBossRemainsBadge";
+	private static final String RANDOM_VICTORY_QUALIFIED	= "qualifiedForRandomVictory";
 	private static final String BOSS_CHALLENGE_QUALIFIED= "qualifiedForBossChallengeBadge";
 	
 	private static final String AMULET          = "amuletObtained";
@@ -181,6 +190,9 @@ public class Statistics {
 		bundle.put( DURATION,	duration );
 
 		bundle.put(NO_KILLING_QUALIFIED, qualifiedForNoKilling);
+		bundle.put(HAZARD_ASSISTS, hazardAssistedKills);
+		bundle.put(BOSS_REMAINS_QUALIFIED, qualifiedForBossRemainsBadge);
+		bundle.put(RANDOM_VICTORY_QUALIFIED, qualifiedForRandomVictoryBadge);
 		bundle.put(BOSS_CHALLENGE_QUALIFIED, qualifiedForBossChallengeBadge);
 		
 		bundle.put( AMULET,		amuletObtained );
@@ -227,6 +239,9 @@ public class Statistics {
 		duration		= bundle.getFloat( DURATION );
 
 		qualifiedForNoKilling = bundle.getBoolean( NO_KILLING_QUALIFIED );
+		hazardAssistedKills = bundle.getInt( HAZARD_ASSISTS );
+		qualifiedForBossRemainsBadge = bundle.getBoolean( BOSS_REMAINS_QUALIFIED );
+		qualifiedForRandomVictoryBadge = bundle.getBoolean( RANDOM_VICTORY_QUALIFIED );
 
 		qualifiedForBossChallengeBadge = bundle.getBoolean( BOSS_CHALLENGE_QUALIFIED );
 		

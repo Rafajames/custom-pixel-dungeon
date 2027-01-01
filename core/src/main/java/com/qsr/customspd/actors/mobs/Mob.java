@@ -795,6 +795,7 @@ public abstract class Mob extends Char {
 			
 			if (alignment == Alignment.ENEMY) {
 				Statistics.enemiesSlain++;
+				com.qsr.customspd.journal.Creatures.count(getClass());
 				com.qsr.customspd.james.Towns.slain(this);
 				Badges.validateMonstersSlain();
 				Statistics.qualifiedForNoKilling = false;
@@ -812,7 +813,7 @@ public abstract class Mob extends Char {
 				}
 
 				if (exp > 0) {
-					Dungeon.hero.sprite.showStatus(CharSprite.POSITIVE, Messages.get(this, "exp", exp));
+					Dungeon.hero.sprite.showStatusWithIcon(CharSprite.POSITIVE, Integer.toString(exp), com.qsr.customspd.effects.FloatingText.EXPERIENCE);
 				}
 				Dungeon.hero.earnExp(exp, getClass());
 
@@ -827,6 +828,11 @@ public abstract class Mob extends Char {
 	public void die( Object cause ) {
 
 		com.qsr.customspd.james.Towns.onDeath(this);
+
+		if (alignment == Alignment.ENEMY && buff(com.qsr.customspd.levels.traps.Trap.HazardAssistTracker.class) != null){
+			Statistics.hazardAssistedKills++;
+			Badges.validateHazardAssists();
+		}
 
 		if (cause == Chasm.class){
 			//50% chance to round up, 50% to round down

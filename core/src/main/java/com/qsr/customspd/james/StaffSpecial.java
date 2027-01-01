@@ -504,7 +504,7 @@ public class StaffSpecial {
 			if (heal > 0) {
 				hero.HP += heal;
 				hero.sprite.emitter().burst(Speck.factory(Speck.HEALING), 4);
-				hero.sprite.showStatus(0x00FF00, "+" + heal);
+				hero.sprite.showStatusWithIcon(0x00FF00, Integer.toString(heal), com.qsr.customspd.effects.FloatingText.HEALING);
 			}
 
 		} else if (wand instanceof Staves.Void) {

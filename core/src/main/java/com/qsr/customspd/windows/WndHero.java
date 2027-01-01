@@ -21,6 +21,7 @@
 
 package com.qsr.customspd.windows;
 
+import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.ShatteredPixelDungeon;
 import com.qsr.customspd.Statistics;
@@ -149,8 +150,33 @@ public class WndHero extends WndTabbed {
 			else
 				title.label((hero.name() + "\n" + Messages.get(this, "title", hero.lvl, hero.className())).toUpperCase(Locale.ENGLISH));
 			title.color(Window.TITLE_COLOR);
-			title.setRect( 0, 0, WIDTH-16, 0 );
+			title.setRect( 0, 0, WIDTH-32, 0 );
 			add(title);
+
+			if (hero.isAlive() && ShatteredPixelDungeon.scene() instanceof GameScene) {
+				IconButton rename = new IconButton(new Image(Asset.getAssetFilePath(GeneralAsset.ICON_RENAME_ON))){
+					@Override
+					protected void onClick() {
+						super.onClick();
+						GameScene.show(new WndTextInput(Tr.t("Rename Hero"), Tr.t("Leave it empty to use the class name."),
+								hero.customName, 20, false, Tr.t("Rename"), Tr.t("Cancel")){
+							@Override
+							public void onSelect(boolean positive, String text) {
+								if (!positive) return;
+								hero.customName = text == null ? "" : text.trim();
+								initialize();
+							}
+						});
+					}
+
+					@Override
+					protected String hoverText() {
+						return Tr.t("Rename Hero");
+					}
+				};
+				rename.setRect(title.right(), 0, 16, 16);
+				add(rename);
+			}
 
 			IconButton infoButton = new IconButton(new Image(Asset.getAssetFilePath(GeneralAsset.ICON_INFO))){
 				@Override
@@ -169,7 +195,7 @@ public class WndHero extends WndTabbed {
 				}
 
 			};
-			infoButton.setRect(title.right(), 0, 16, 16);
+			infoButton.setRect(WIDTH-16, 0, 16, 16);
 			add(infoButton);
 
 			pos = title.bottom() + 2*GAP;

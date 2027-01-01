@@ -28,7 +28,7 @@ public class VampireArmor extends Armor {
 		if (damage > 0 && defender.HP < defender.HT && Random.Int(100) < 30) {
 			int heal = Math.min(defender.HT - defender.HP, Math.max(1, damage / 2));
 			defender.HP += heal;
-			defender.sprite.showStatus(0x00FF00, "+" + heal);
+			defender.sprite.showStatusWithIcon(0x00FF00, Integer.toString(heal), com.qsr.customspd.effects.FloatingText.HEALING);
 			Fx.vortex(defender.pos, 0xCC2233, 1f);
 		}
 		return damage;

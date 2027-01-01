@@ -21,6 +21,11 @@
 
 package com.qsr.customspd.ui;
 
+import com.qsr.customspd.assets.GeneralAsset;
+import com.qsr.customspd.assets.Asset;
+import com.qsr.customspd.windows.WndOptions;
+import com.qsr.customspd.scenes.GameScene;
+import com.watabou.utils.Random;
 import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.Badges;
 import com.qsr.customspd.Dungeon;
@@ -211,6 +216,7 @@ public class TalentsPane extends ScrollPane {
 
 		ArrayList<Image> stars = new ArrayList<>();
 		private Runnable onSpend;
+		private IconButton random;
 
 		public TalentTierPane(LinkedHashMap<Talent, Integer> talents, int tier, TalentButton.Mode mode){
 			super();
@@ -221,7 +227,28 @@ public class TalentsPane extends ScrollPane {
 			title.hardlight(Window.TITLE_COLOR);
 			add(title);
 
-			if (mode == TalentButton.Mode.UPGRADE) setupStars();
+			if (mode == TalentButton.Mode.UPGRADE) {
+				random = new IconButton(new Image(Asset.getAssetFilePath(GeneralAsset.ICON_SHUFFLE))){
+					@Override
+					protected void onClick() {
+						super.onClick();
+						GameScene.show(new WndOptions(new Image(Asset.getAssetFilePath(GeneralAsset.ICON_SHUFFLE)),
+								Messages.get(TalentsPane.class, "random_title"),
+								Messages.get(TalentsPane.class, "random_sure"),
+								Messages.get(TalentsPane.class, "random_yes"),
+								Messages.get(TalentsPane.class, "random_one"),
+								Messages.get(TalentsPane.class, "random_no")) {
+							@Override
+							protected void onSelect(int index) {
+								super.onSelect(index);
+								if (index == 0 || index == 1) spendRandomly(index == 1);
+							}
+						});
+					}
+				};
+				add(random);
+				setupStars();
+			}
 
 			buttons = new ArrayList<>();
 			for (Talent talent : talents.keySet()){
@@ -239,6 +266,18 @@ public class TalentsPane extends ScrollPane {
 				add(btn);
 			}
 
+		}
+
+		private void spendRandomly(boolean justOne){
+			while (parent != null && Dungeon.hero.talentPointsAvailable(tier) > 0){
+				ArrayList<TalentButton> open = new ArrayList<>();
+				for (TalentButton b : buttons){
+					if (Dungeon.hero.pointsInTalent(b.talent) < b.talent.maxPoints()) open.add(b);
+				}
+				if (open.isEmpty()) return;
+				Random.element(open).spendRandomPoint();
+				if (justOne) return;
+			}
 		}
 
 		private void refresh(){
@@ -260,6 +299,7 @@ public class TalentsPane extends ScrollPane {
 			int usedStars = Dungeon.hero.talentPointsSpent(tier);
 			int openStars = Math.max(0, Math.min(capacity - usedStars, Dungeon.hero.talentPointsAvailable(tier)));
 			int totStars = capacity;
+			if (random != null) random.visible = random.active = openStars > 0;
 			for (int i = 0; i < totStars; i++){
 				Image im = new Speck().image(Speck.STAR);
 				stars.add(im);
@@ -300,6 +340,8 @@ public class TalentsPane extends ScrollPane {
 					regStars = perRow;
 				}
 			}
+
+			if (random != null) random.setRect(x + width - 16, y-2, 16, 14);
 
 			//faixas com muitos talentos (poderes dos personagens novos) quebram em duas linhas
 			int perLine = buttons.size();

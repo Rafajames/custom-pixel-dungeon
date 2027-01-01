@@ -91,7 +91,7 @@ public class Staves {
 			int heal = Math.min(curUser.HT - curUser.HP, Math.max(1, dmg / 3));
 			if (heal > 0) {
 				curUser.HP += heal;
-				curUser.sprite.showStatus(0x00FF00, "+" + heal);
+				curUser.sprite.showStatusWithIcon(0x00FF00, Integer.toString(heal), com.qsr.customspd.effects.FloatingText.HEALING);
 			}
 		}
 	}

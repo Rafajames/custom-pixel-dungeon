@@ -141,6 +141,7 @@ public class Bones {
 		if (heroClass != null) {
 			level.drop( com.qsr.customspd.items.remains.RemainsItem.get(heroClass), cell );
 			heroClass = null;
+			if (Dungeon.bossLevel()) Statistics.qualifiedForBossRemainsBadge = true;
 		}
 	}
 

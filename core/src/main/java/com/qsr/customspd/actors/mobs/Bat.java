@@ -70,6 +70,7 @@ public class Bat extends Mob {
 		if (reg > 0) {
 			HP += reg;
 			sprite.emitter().burst( Speck.factory( Speck.HEALING ), 1 );
+			sprite.showStatusWithIcon(com.qsr.customspd.sprites.CharSprite.POSITIVE, Integer.toString(reg), com.qsr.customspd.effects.FloatingText.HEALING);
 		}
 		
 		return damage;

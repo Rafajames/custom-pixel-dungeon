@@ -53,6 +53,8 @@ public class ScrollOfUpgrade extends InventoryScroll {
 		return item.isUpgradable();
 	}
 
+	@Override protected boolean confirms() { return true; }
+
 	@Override
 	protected void onItemSelected( Item item ) {
 

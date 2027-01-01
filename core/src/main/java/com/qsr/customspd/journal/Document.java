@@ -59,6 +59,7 @@ public enum Document {
 		if (pagesStates.containsKey(page) && pagesStates.get(page) == NOT_FOUND){
 			pagesStates.put(page, FOUND);
 			Journal.saveNeeded = true;
+			com.qsr.customspd.Badges.validateCatalogBadges();
 			return true;
 		}
 		return false;

@@ -430,6 +430,32 @@ public class WndJournal extends WndTabbed {
 		}
 
 		private void updateList(){
+			list.clear();
+
+			//anotações do jogador
+			final Runnable refresh = new Runnable() { @Override public void run() { updateList(); } };
+			list.addTitle(com.qsr.customspd.messages.Tr.t("Your notes"));
+			for (final Notes.TextRecord note : Notes.getRecords(Notes.TextRecord.class)) {
+				String text = note.desc().replace('\n', ' ');
+				list.addItem(new ScrollingListPane.ListItem(new ItemSprite(GeneralAsset.GUIDE_PAGE, null), null,
+						text.length() > 45 ? text.substring(0, 44) + "..." : text) {
+					@Override
+					public boolean onClick(float x, float y) {
+						if (!inside(x, y)) return false;
+						com.qsr.customspd.james.CreatureList.note(note, refresh);
+						return true;
+					}
+				});
+			}
+			list.addItem(new ScrollingListPane.ListItem(new Image(Asset.getAssetFilePath(GeneralAsset.ICON_PLUS)), null, com.qsr.customspd.messages.Tr.t("Write a note")) {
+				@Override
+				public boolean onClick(float x, float y) {
+					if (!inside(x, y)) return false;
+					com.qsr.customspd.james.CreatureList.note(null, refresh);
+					return true;
+				}
+			});
+
 			//Keys
 			ArrayList<Notes.KeyRecord> keys = Notes.getRecords(Notes.KeyRecord.class);
 			if (!keys.isEmpty()){
@@ -468,7 +494,7 @@ public class WndJournal extends WndTabbed {
 	private static class CatalogTab extends Component{
 
 		private RedButton[] itemButtons;
-		private static final int NUM_BUTTONS = 7;
+		private static final int NUM_BUTTONS = 10;
 
 		private static int currentItemIdx   = 0;
 
@@ -480,6 +506,9 @@ public class WndJournal extends WndTabbed {
 		private static final int ARTIF_IDX  = 4;
 		private static final int POTION_IDX = 5;
 		private static final int SCROLL_IDX = 6;
+		private static final int MOB_IDX    = 7;
+		private static final int PLANT_IDX  = 8;
+		private static final int TRAP_IDX   = 9;
 
 		private static final Asset spriteIndexes[] = {
             GeneralAsset.WEAPON_HOLDER,
@@ -489,6 +518,9 @@ public class WndJournal extends WndTabbed {
             GeneralAsset.ARTIFACT_HOLDER,
             GeneralAsset.POTION_HOLDER,
             GeneralAsset.SCROLL_HOLDER,
+            GeneralAsset.MOB_HOLDER,
+            GeneralAsset.SEED_HOLDER,
+            GeneralAsset.BOMB_HOLDER,
         };
 
 		private ScrollingListPane list;
@@ -517,7 +549,7 @@ public class WndJournal extends WndTabbed {
 		protected void layout() {
 			super.layout();
 
-			int perRow = NUM_BUTTONS;
+			int perRow = PixelScene.landscape() ? NUM_BUTTONS : NUM_BUTTONS/2;
 			float buttonWidth = width()/perRow;
 
 			for (int i = 0; i < NUM_BUTTONS; i++) {
@@ -543,6 +575,13 @@ public class WndJournal extends WndTabbed {
 			}
 
 			list.scrollTo( 0, 0 );
+
+			if (currentItemIdx >= MOB_IDX) {
+				com.qsr.customspd.james.CreatureList.fill(list, currentItemIdx - MOB_IDX);
+				list.setRect(x, itemButtons[NUM_BUTTONS-1].bottom() + 1, width,
+						height - itemButtons[NUM_BUTTONS-1].bottom() - 1);
+				return;
+			}
 
 			ArrayList<Class<? extends Item>> itemClasses;
 			final HashMap<Class<?  extends Item>, Boolean> known = new HashMap<>();

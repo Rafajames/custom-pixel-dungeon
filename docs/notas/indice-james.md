@@ -21,6 +21,8 @@ Notas: [poderes-talentos.md](poderes-talentos.md), [personagens/](personagens/).
 | `ClassEdge` | Números que deixam os personagens parelhos: parte dos poderes, bônus por nível, limite de esqueletos |
 | `ClassTalents` | Talentos próprios dos personagens novos |
 | `EternalIce` | Bloco de gelo do Gelo Eterno em volta do congelado (Espectral). Arte: `tools/make_gelo_eterno.py` |
+| `HitReason` | Por que o golpe acertou, errou ou doeu: escolhe o desenho ao lado do número |
+| `CreatureList` | Páginas de inimigos, plantas e armadilhas do diário, com anotações do jogador |
 | `Version` | Número da versão que o jogador vê (1.0, 1.1...); subir a cada publicação |
 | `ExclusiveTalents` | Talentos das faixas 5 e 6 que só um personagem tem: Espectral e Guerreiro |
 | `Treasure` | Tesouro próprio de cada personagem (Faixa, Máscara, Sino e outros) |
@@ -281,6 +283,7 @@ Não mudam a partida. Nota: [publicacao-ci.md](publicacao-ci.md). As prévias ro
 | `testes/Jogador` | Escolhas do jogador na simulação |
 | `testes/Vitrine` | Base das cenas e prévia das varinhas. Vitrines `vazio`, `vazio_gas`, `escolha`, `carga`, `carga_fogo` e `extra`; outro nome mostra o vento |
 | `testes/AppraiserShow` | Prévia do Avaliador: aviso da opção oculta, ficha antes e depois da 2ª avaliação, e a ficha pelo uso e pelo pergaminho. Vitrine `avaliador` |
+| `testes/ShatteredCheck` | Conteúdo trazido do Shattered 4.0 (janeiro de 2027): efeitos da varinha amaldiçoada, lembranças, receitas, peça endurecida. Roda em todo teste |
 | `testes/CrystalRoomCheck` | Salas das portas de cristal: desenho em todos os tamanhos e sorteio sem duas no mesmo andar, em todo teste. Vitrine `cristal` monta andares de verdade |
 | `testes/MedalShow` | Armaduras da coroa e medalhas de vitória próprias: conferência em todo teste e vitrine `medalhas` |
 | `testes/WandIdShow` | Quando uma varinha nova se identifica com o uso, antes e depois de ganhar experiência. Vitrine `varinhaid` |

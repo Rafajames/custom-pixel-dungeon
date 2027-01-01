@@ -21,6 +21,7 @@
 
 package com.qsr.customspd.ui;
 
+import com.qsr.customspd.Statistics;
 import com.qsr.customspd.Assets;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.ShatteredPixelDungeon;
@@ -143,6 +144,7 @@ public class TalentButton extends Button {
 
 				@Override
 				public void call() {
+					Statistics.qualifiedForRandomVictoryBadge = false;
 					upgradeTalent();
 				}
 			});
@@ -260,6 +262,13 @@ public class TalentButton extends Button {
 		active = value;
 		icon.alpha( value ? 1.0f : 0.3f );
 		bg.alpha( value ? 1.0f : 0.3f );
+	}
+
+	/** ponto gasto pelo sorteio: não tira a medalha de partida sorteada */
+	public void spendRandomPoint() {
+		boolean keep = Statistics.qualifiedForRandomVictoryBadge;
+		upgradeTalent();
+		Statistics.qualifiedForRandomVictoryBadge = keep;
 	}
 
 	public void upgradeTalent(){

@@ -148,7 +148,12 @@ public class Fragments extends Item {
 			@Override public String textPrompt() { return Tr.t("Improve what? (%d fragments)", PER_UPGRADE); }
 			@Override public Class<? extends Bag> preferredBag() { return Belongings.Backpack.class; }
 			@Override public boolean itemSelectable(Item item) { return improvable(item) && kindOf(item) == kind; }
-			@Override public void onSelect(Item item) { if (item != null) improve(hero, item); }
+			@Override public void onSelect(final Item item) {
+				if (item == null) return;
+				GameScene.show(new com.qsr.customspd.windows.WndUpgrade(Fragments.this, item, 1,
+						new com.watabou.utils.Callback() { @Override public void call() { improve(hero, item); } },
+						new com.watabou.utils.Callback() { @Override public void call() { } }));
+			}
 		});
 	}
 

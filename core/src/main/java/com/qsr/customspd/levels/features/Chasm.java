@@ -157,7 +157,10 @@ public class Chasm implements Hero.Doom {
 	}
 
 	public static void mobFall( Mob mob ) {
-		if (mob.isAlive()) mob.die( Chasm.class );
+		if (mob.isAlive()) {
+			com.qsr.customspd.levels.traps.Trap.hazard(mob);
+			mob.die( Chasm.class );
+		}
 		
 		if (mob.sprite != null) ((MobSprite)mob.sprite).fall();
 	}

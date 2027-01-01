@@ -49,6 +49,8 @@ public class Statue extends Mob {
 	
 	protected Weapon weapon;
 
+	public Weapon weapon() { return weapon; }
+
 	public boolean levelGenStatue = true;
 	
 	public Statue() {

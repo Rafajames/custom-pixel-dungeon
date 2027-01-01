@@ -137,7 +137,7 @@ public class Ending {
 			int heal = Math.round(Math.min(dmg, target.HP) * 0.02f * thirst);
 			if (heal > 0 && Dungeon.hero.HP < Dungeon.hero.HT) {
 				Dungeon.hero.HP = Math.min(Dungeon.hero.HT, Dungeon.hero.HP + heal);
-				if (Dungeon.hero.sprite != null) Dungeon.hero.sprite.showStatus(com.qsr.customspd.sprites.CharSprite.POSITIVE, Integer.toString(heal));
+				if (Dungeon.hero.sprite != null) Dungeon.hero.sprite.showStatusWithIcon(com.qsr.customspd.sprites.CharSprite.POSITIVE, Integer.toString(heal), com.qsr.customspd.effects.FloatingText.HEALING);
 			}
 		}
 		//faixa Mítica: pele de pedra (menos dano dos inimigos)

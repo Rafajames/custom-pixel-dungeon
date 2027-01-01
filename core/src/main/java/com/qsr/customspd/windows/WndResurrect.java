@@ -96,29 +96,46 @@ public class WndResurrect extends Window {
 		btnContinue = new RedButton( Messages.get(this, "confirm") ) {
 			@Override
 			protected void onClick() {
-				hide();
-				
-				Statistics.ankhsUsed++;
-
-				ankh.detach(Dungeon.hero.belongings.backpack);
-
-				if (btnItem1.item != null){
-					btnItem1.item.keptThoughLostInvent = true;
+				if (btnItem1.item != null && btnItem2.item != null) {
+					resurrect( ankh );
+					return;
 				}
-				if (btnItem2.item != null){
-					btnItem2.item.keptThoughLostInvent = true;
-				}
-				
-				keepSpares(Dungeon.hero);
-				
-				InterlevelScene.mode = InterlevelScene.Mode.RESURRECT;
-				Game.switchScene( InterlevelScene.class );
+				GameScene.show(new WndOptions(new ItemSprite( ankh.image(), null ),
+						Messages.get(WndResurrect.class, "warn_title"),
+						Messages.get(WndResurrect.class, "warn_body"),
+						Messages.get(WndResurrect.class, "warn_yes"),
+						Messages.get(WndResurrect.class, "warn_no")) {
+					@Override
+					protected void onSelect(int index) {
+						if (index == 0) resurrect( ankh );
+					}
+				});
 			}
 		};
 		btnContinue.setRect( 0, btnItem1.bottom() + BTN_GAP, WIDTH, BTN_HEIGHT );
 		add( btnContinue );
 
 		resize( WIDTH, (int)btnContinue.bottom() );
+	}
+
+	private void resurrect( Ankh ankh ) {
+		hide();
+		
+		Statistics.ankhsUsed++;
+
+		ankh.detach(Dungeon.hero.belongings.backpack);
+
+		if (btnItem1.item != null){
+			btnItem1.item.keptThoughLostInvent = true;
+		}
+		if (btnItem2.item != null){
+			btnItem2.item.keptThoughLostInvent = true;
+		}
+		
+		keepSpares(Dungeon.hero);
+		
+		InterlevelScene.mode = InterlevelScene.Mode.RESURRECT;
+		Game.switchScene( InterlevelScene.class );
 	}
 
 	/** os Ankhs de reserva continuam valendo enquanto a mochila está caída (antes, morrer de novo acabava a partida) */

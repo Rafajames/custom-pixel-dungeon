@@ -129,6 +129,7 @@ public enum Catalog {
 			}
 		}
 		Badges.validateItemsIdentified();
+		Badges.validateCatalogBadges();
 	}
 	
 	private static final String CATALOG_ITEMS = "catalog_items";

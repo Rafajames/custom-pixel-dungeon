@@ -39,7 +39,7 @@ import static com.watabou.utils.Random.NormalFloat;
 
 import kotlin.Pair;
 
-public class Bleeding extends Buff {
+public class Bleeding extends Buff implements Buff.DOTbuff {
 
 	{
 		type = buffType.NEGATIVE;
@@ -139,5 +139,10 @@ public class Bleeding extends Buff {
 	@Override
 	public String desc() {
 		return Messages.get(this, "desc", Math.round(level));
+	}
+
+	@Override
+	public int totalIncomingDMG() {
+		return Math.round(level * 3f); //média dos sorteios até parar
 	}
 }

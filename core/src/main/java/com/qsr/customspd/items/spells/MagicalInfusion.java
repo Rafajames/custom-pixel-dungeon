@@ -50,6 +50,8 @@ public class MagicalInfusion extends InventorySpell {
 		return item.isUpgradable();
 	}
 
+	@Override protected boolean confirms() { return true; }
+
 	@Override
 	protected void onItemSelected( Item item ) {
 

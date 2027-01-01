@@ -87,12 +87,11 @@ public class Dewdrop extends Item {
 			hero.HP += effect;
 			if (shield > 0) Buff.affect(hero, Barrier.class).incShield(shield);
 			hero.sprite.emitter().burst( Speck.factory( Speck.HEALING ), 1 );
-			if (effect > 0 && shield > 0){
-				hero.sprite.showStatus( CharSprite.POSITIVE, Messages.get(Dewdrop.class, "both", effect, shield) );
-			} else if (effect > 0){
-				hero.sprite.showStatus( CharSprite.POSITIVE, Messages.get(Dewdrop.class, "heal", effect) );
-			} else {
-				hero.sprite.showStatus( CharSprite.POSITIVE, Messages.get(Dewdrop.class, "shield", shield) );
+			if (effect > 0) {
+				hero.sprite.showStatusWithIcon( CharSprite.POSITIVE, Integer.toString(effect), com.qsr.customspd.effects.FloatingText.HEALING );
+			}
+			if (shield > 0) {
+				hero.sprite.showStatusWithIcon( CharSprite.POSITIVE, Integer.toString(shield), com.qsr.customspd.effects.FloatingText.SHIELDING );
 			}
 
 		} else if (!force) {

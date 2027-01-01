@@ -305,6 +305,7 @@ public class Hero extends Char {
 		bundle.put( STRENGTH, STR );
 		
 		bundle.put( LEVEL, lvl );
+		bundle.put( CUSTOM_NAME, customName );
 		bundle.put( EXPERIENCE, exp );
 		
 		bundle.put( HTBOOST, HTBoost );
@@ -316,6 +317,7 @@ public class Hero extends Char {
 	public void restoreFromBundle( Bundle bundle ) {
 
 		lvl = bundle.getInt( LEVEL );
+		if (bundle.contains( CUSTOM_NAME )) customName = bundle.getString( CUSTOM_NAME );
 		exp = bundle.getInt( EXPERIENCE );
 
 		HTBoost = bundle.getInt(HTBOOST);
@@ -337,6 +339,7 @@ public class Hero extends Char {
 	
 	public static void preview( GamesInProgress.Info info, Bundle bundle ) {
 		info.level = bundle.getInt( LEVEL );
+		if (bundle.contains( CUSTOM_NAME )) info.customName = bundle.getString( CUSTOM_NAME );
 		info.str = bundle.getInt( STRENGTH );
 		info.exp = bundle.getInt( EXPERIENCE );
 		info.hp = bundle.getInt( Char.TAG_HP );
@@ -460,13 +463,17 @@ public class Hero extends Char {
 		}
 	}
 	
+	/** nome dado pelo jogador; vazio = o da classe */
+	public String customName = "";
+	private static final String CUSTOM_NAME = "custom_name";
+
 	public String className() {
 		return subClass == null || subClass == HeroSubClass.NONE ? heroClass.title() : subClass.title();
 	}
 
 	@Override
 	public String name(){
-		return className();
+		return customName.isEmpty() ? className() : customName;
 	}
 
 	@Override

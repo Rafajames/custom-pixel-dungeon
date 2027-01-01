@@ -153,7 +153,7 @@ public class ClassTalents {
 		int heal = Math.min(hero.HT - hero.HP, amount);
 		if (heal <= 0) return;
 		hero.HP += heal;
-		hero.sprite.showStatus(0x00FF00, "+" + heal);
+		hero.sprite.showStatusWithIcon(0x00FF00, Integer.toString(heal), com.qsr.customspd.effects.FloatingText.HEALING);
 	}
 
 	private static void shield(Char ch, int amount) {

@@ -41,6 +41,7 @@ public class BossHealthBar extends Component {
 	private Image rawShielding;
 	private Image shieldedHP;
 	private Image hp;
+	private Image Dot;
 	private BitmapText hpText;
 
 	private Button bossInfo;
@@ -84,6 +85,12 @@ public class BossHealthBar extends Component {
 
 		hp = new Image(Asset.getAssetFilePath(GeneralAsset.BOSS_HP));
 		add(hp);
+
+		//escurece a ponta da barra: o que os efeitos ainda vão tirar
+		Dot = new Image(Asset.getAssetFilePath(GeneralAsset.BOSS_HP));
+		Dot.hardlight(0, 0, 0);
+		Dot.alpha(0.35f);
+		add(Dot);
 
 		hpText = new BitmapText(PixelScene.pixelFont);
 		hpText.alpha(0.6f);
@@ -170,6 +177,9 @@ public class BossHealthBar extends Component {
 
 				hp.scale.x = Math.max( 0, (health-shield)/(float)max);
 				shieldedHP.scale.x = health/(float)max;
+				Dot.scale.x = Math.min(boss.incomingDOT()/(float)max, shieldedHP.scale.x);
+				Dot.x = hp.x + shieldedHP.width() - Dot.width();
+				Dot.y = hp.y;
 				rawShielding.scale.x = shield/(float)max;
 
 				if (hp.scale.x < 0.25f) bleed( true );

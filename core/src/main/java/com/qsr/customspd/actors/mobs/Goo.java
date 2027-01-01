@@ -118,6 +118,7 @@ public class Goo extends Mob {
 
 			if (Dungeon.level.heroFOV[pos] ){
 				sprite.emitter().burst( Speck.factory( Speck.HEALING ), healInc );
+				sprite.showStatusWithIcon(com.qsr.customspd.sprites.CharSprite.POSITIVE, Integer.toString(healInc), com.qsr.customspd.effects.FloatingText.HEALING);
 			}
 			if (Dungeon.isChallenged(Challenges.STRONGER_BOSSES) && healInc < 3) {
 				healInc++;

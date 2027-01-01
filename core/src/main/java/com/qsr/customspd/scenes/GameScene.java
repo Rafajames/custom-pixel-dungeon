@@ -848,7 +848,8 @@ public class GameScene extends PixelScene {
 
 		//primarily for phones displays with notches
 		//TODO Android never draws into notch atm, perhaps allow it for center notches?
-		RectF insets = DeviceCompat.getSafeInsets();
+		//com tela cheia a uiCamera já desvia da câmera do celular
+		RectF insets = PixelScene.cutout.left + PixelScene.cutout.right > 0 ? new RectF() : DeviceCompat.getSafeInsets();
 		insets = insets.scale(1f / uiCamera.zoom);
 
 		boolean tagsOnLeft = SPDSettings.flipTags();
@@ -1542,6 +1543,7 @@ public class GameScene extends PixelScene {
 		if (o == Dungeon.hero){
 			GameScene.show( new WndHero() );
 		} else if ( o instanceof Mob ){
+			if (((Mob) o).alignment == com.qsr.customspd.actors.Char.Alignment.ENEMY) com.qsr.customspd.journal.Creatures.seen(o.getClass());
 			GameScene.show(new WndInfoMob((Mob) o));
 			if (o instanceof Snake && !Document.ADVENTURERS_GUIDE.isPageRead(Document.GUIDE_SURPRISE_ATKS)){
 				GLog.p(Messages.get(Guidebook.class, "hint"));
@@ -1550,8 +1552,10 @@ public class GameScene extends PixelScene {
 		} else if ( o instanceof Heap ){
 			GameScene.show(new WndInfoItem((Heap)o));
 		} else if ( o instanceof Plant ){
+			com.qsr.customspd.journal.Creatures.seen(o.getClass());
 			GameScene.show( new WndInfoPlant((Plant) o) );
 		} else if ( o instanceof Trap ){
+			com.qsr.customspd.journal.Creatures.seen(o.getClass());
 			GameScene.show( new WndInfoTrap((Trap) o));
 		} else {
 			GameScene.show( new WndMessage( Messages.get(GameScene.class, "dont_know") ) ) ;

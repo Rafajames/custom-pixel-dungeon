@@ -140,15 +140,15 @@ public class HallowedGround extends TargetedClericSpell {
 			if (ch == Dungeon.hero || ch.HP == ch.HT){
 				int barrierToGive = Math.min(15, 30 - ch.shielding());
 				Buff.affect(ch, Barrier.class).incShield(barrierToGive);
-				ch.sprite.showStatus(CharSprite.POSITIVE, Integer.toString(barrierToGive));
+				ch.sprite.showStatusWithIcon(CharSprite.POSITIVE, Integer.toString(barrierToGive), com.qsr.customspd.effects.FloatingText.SHIELDING);
 			} else {
 				int barrier = 15 - (ch.HT - ch.HP);
 				barrier = Math.max(barrier, 0);
 				ch.HP += 15 - barrier;
-				ch.sprite.showStatus(CharSprite.POSITIVE, Integer.toString(15-barrier));
+				ch.sprite.showStatusWithIcon(CharSprite.POSITIVE, Integer.toString(15-barrier), com.qsr.customspd.effects.FloatingText.HEALING);
 				if (barrier > 0){
 					Buff.affect(ch, Barrier.class).incShield(barrier);
-					ch.sprite.showStatus(CharSprite.POSITIVE, Integer.toString(barrier));
+					ch.sprite.showStatusWithIcon(CharSprite.POSITIVE, Integer.toString(barrier), com.qsr.customspd.effects.FloatingText.SHIELDING);
 				}
 			}
 		} else if (!ch.flying) {
@@ -242,10 +242,10 @@ public class HallowedGround extends TargetedClericSpell {
 			if (ch.alignment == Char.Alignment.ALLY){
 				if (ch == Dungeon.hero || ch.HP == ch.HT){
 					Buff.affect(ch, Barrier.class).incShield(1);
-					ch.sprite.showStatus(CharSprite.POSITIVE, "1");
+					ch.sprite.showStatusWithIcon(CharSprite.POSITIVE, "1", com.qsr.customspd.effects.FloatingText.SHIELDING);
 				} else {
 					ch.HP++;
-					ch.sprite.showStatus(CharSprite.POSITIVE, "1");
+					ch.sprite.showStatusWithIcon(CharSprite.POSITIVE, "1", com.qsr.customspd.effects.FloatingText.HEALING);
 				}
 			} else if (!ch.flying && ch.buff(Roots.class) == null){
 				Buff.prolong(ch, Cripple.class, 1f);

@@ -92,7 +92,7 @@ public class WandOfTransfusion extends Wand {
 				ch.HP += healing;
 				
 				ch.sprite.emitter().burst(Speck.factory(Speck.HEALING), 2 + buffedLvl() / 2);
-				ch.sprite.showStatus(CharSprite.POSITIVE, "+%dHP", healing + shielding);
+				ch.sprite.showStatusWithIcon(CharSprite.POSITIVE, "%d", com.qsr.customspd.effects.FloatingText.HEALING, healing + shielding);
 				
 				if (!freeCharge) {
 					damageHero(selfDmg);

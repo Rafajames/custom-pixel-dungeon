@@ -51,6 +51,7 @@ public class Healing extends Buff {
 
 		if (target.HP < target.HT) {
 			target.HP = Math.min(target.HT, target.HP + healingThisTick());
+			target.sprite.showStatusWithIcon(com.qsr.customspd.sprites.CharSprite.POSITIVE, Integer.toString(healingThisTick()), com.qsr.customspd.effects.FloatingText.HEALING);
 
 			if (target.HP == target.HT && target instanceof Hero) {
 				((Hero) target).resting = false;

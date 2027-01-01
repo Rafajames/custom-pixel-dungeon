@@ -89,6 +89,7 @@ public class PoisonDartTrap extends Trap {
 				}
 
 				if (target != null) {
+					hazard(target);
 					final Char finalTarget = target;
 					if (Dungeon.level.heroFOV[pos] || Dungeon.level.heroFOV[target.pos]) {
 						((MissileSprite) ShatteredPixelDungeon.scene().recycle(MissileSprite.class)).

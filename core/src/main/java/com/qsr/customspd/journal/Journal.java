@@ -48,6 +48,7 @@ public class Journal {
 		
 		Catalog.restore( bundle );
 		Document.restore( bundle );
+		Creatures.restore( bundle );
 		
 		loaded = true;
 	}
@@ -68,6 +69,7 @@ public class Journal {
 		
 		Catalog.store(bundle);
 		Document.store(bundle);
+		Creatures.store(bundle);
 		
 		try {
 			FileUtils.bundleToFile( JOURNAL_FILE, bundle );

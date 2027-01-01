@@ -170,6 +170,39 @@ public class Notes {
 		}
 	}
 	
+	/** anotação escrita pelo jogador */
+	public static class TextRecord extends Record {
+
+		private String text = "";
+
+		public TextRecord() {}
+
+		public TextRecord(String text) {
+			this.text = text;
+			levelName = Dungeon.levelName;
+		}
+
+		public void text(String text) { this.text = text; }
+
+		@Override public String desc() { return text; }
+
+		@Override public boolean equals(Object obj) { return this == obj; }
+
+		private static final String TEXT = "text";
+
+		@Override
+		public void restoreFromBundle(Bundle bundle) {
+			super.restoreFromBundle(bundle);
+			text = bundle.getString(TEXT);
+		}
+
+		@Override
+		public void storeInBundle(Bundle bundle) {
+			super.storeInBundle(bundle);
+			bundle.put(TEXT, text);
+		}
+	}
+
 	private static ArrayList<Record> records;
 	
 	public static void reset() {
@@ -203,6 +236,8 @@ public class Notes {
 		return records.remove( new LandmarkRecord(landmark, Dungeon.levelName) );
 	}
 	
+	public static void add( TextRecord note ) { records.add(note); }
+
 	public static boolean add( Key key ){
 		KeyRecord k = new KeyRecord(key);
 		if (!records.contains(k)){

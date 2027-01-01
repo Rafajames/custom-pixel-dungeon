@@ -210,13 +210,17 @@ public class WandOfRegrowth extends Wand {
 	}
 	
 	private int chargeLimit( int heroLvl ){
-		if (level() >= 10){
+		return chargeLimit(heroLvl, level());
+	}
+
+	public int chargeLimit( int heroLvl, int level ){
+		if (level >= 10){
 			return Integer.MAX_VALUE;
 		} else {
 			//20 charges at base, plus:
 			//2/3.1/4.2/5.5/6.8/8.4/10.4/13.2/18.0/30.8/inf. charges per hero level, at wand level:
 			//0/1  /2  /3  /4  /5  /6   /7   /8   /9   /10
-			float lvl = level();
+			float lvl = level;
 			return Math.round(20 + heroLvl * (2+lvl) * (1f + (lvl/(50 - 5*lvl))));
 		}
 	}

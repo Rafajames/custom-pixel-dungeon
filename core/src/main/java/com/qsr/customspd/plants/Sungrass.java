@@ -95,6 +95,7 @@ public class Sungrass extends Plant {
 			
 			if (partialHeal > 1){
 				target.HP += (int)partialHeal;
+				target.sprite.showStatusWithIcon(com.qsr.customspd.sprites.CharSprite.POSITIVE, Integer.toString((int)partialHeal), com.qsr.customspd.effects.FloatingText.HEALING);
 				level -= (int)partialHeal;
 				partialHeal -= (int)partialHeal;
 				target.sprite.emitter().burst(Speck.factory(Speck.HEALING), 1);

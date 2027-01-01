@@ -21,6 +21,7 @@
 
 package com.qsr.customspd.scenes;
 
+import com.watabou.utils.RectF;
 import com.badlogic.gdx.Input;
 import com.qsr.customspd.Assets;
 import com.qsr.customspd.Badges;
@@ -87,6 +88,17 @@ public class PixelScene extends Scene {
 
 	protected boolean inGameScene = false;
 
+	/** bordas cobertas pela câmera do celular, em pixels do jogo; tudo zero sem tela cheia */
+	public static RectF cutout = new RectF();
+
+	private static void avoidCutout( Camera c ){
+		if (cutout.left + cutout.top + cutout.right + cutout.bottom <= 0) return;
+		float w = Game.width - cutout.left - cutout.right, h = Game.height - cutout.top - cutout.bottom;
+		c.resize( (int)Math.ceil(w / c.zoom), (int)Math.ceil(h / c.zoom) );
+		c.x = (int)(cutout.left + (w - c.width * c.zoom) / 2);
+		c.y = (int)(cutout.top + (h - c.height * c.zoom) / 2);
+	}
+
 	private Signal.Listener<KeyEvent> fullscreenListener;
 
 	@Override
@@ -118,7 +130,8 @@ public class PixelScene extends Scene {
 			scaleFactor = 2.5f;
 		}
 
-		maxDefaultZoom = (int)Math.min(Game.width/minWidth, Game.height/minHeight);
+		cutout = Game.platform.cutoutInsets();
+		maxDefaultZoom = (int)Math.min((Game.width - cutout.left - cutout.right)/minWidth, (Game.height - cutout.top - cutout.bottom)/minHeight);
 		maxScreenZoom = (int)Math.min(Game.dispWidth/minWidth, Game.dispHeight/minHeight);
 		defaultZoom = SPDSettings.scale();
 
@@ -134,9 +147,12 @@ public class PixelScene extends Scene {
 		maxZoom = defaultZoom * 2;
 
 		Camera.reset( new PixelCamera( defaultZoom ) );
+		//in the dungeon the map uses the whole screen; menus stay clear of the front camera
+		if (!inGameScene) avoidCutout( Camera.main );
 
 		float uiZoom = defaultZoom;
 		uiCamera = Camera.createFullscreen( uiZoom );
+		avoidCutout( uiCamera );
 		Camera.add( uiCamera );
 
 		// 3x5 (6)
@@ -398,7 +414,9 @@ public class PixelScene extends Scene {
 		private static Fader INSTANCE;
 		
 		public Fader( int color, boolean light ) {
-			super( uiCamera.width, uiCamera.height, color );
+			super( Game.width / uiCamera.zoom + 2, Game.height / uiCamera.zoom + 2, color );
+			x = -uiCamera.x / uiCamera.zoom - 1;
+			y = -uiCamera.y / uiCamera.zoom - 1;
 			
 			this.light = light;
 			

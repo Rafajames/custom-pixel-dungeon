@@ -21,6 +21,7 @@
 
 package com.qsr.customspd.windows;
 
+import com.qsr.customspd.scenes.GameScene;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Actor;
 import com.qsr.customspd.actors.Char;
@@ -147,6 +148,23 @@ public class WndTradeItem extends WndInfoItem {
 			RedButton btnSteal = new RedButton(Messages.get(this, "steal", Math.min(100, (int) (chance * 100)), chargesToUse), 6) {
 				@Override
 				protected void onClick() {
+					if (chance >= 1) {
+						tryToSteal();
+						return;
+					}
+					GameScene.show(new WndOptions(new ItemSprite(GeneralAsset.ARTIFACT_ARMBAND),
+							Messages.titleCase(Messages.get(MasterThievesArmband.class, "name")),
+							Messages.get(WndTradeItem.class, "steal_warn"),
+							Messages.get(WndTradeItem.class, "steal_warn_yes"),
+							Messages.get(WndTradeItem.class, "steal_warn_no")) {
+						@Override
+						protected void onSelect(int index) {
+							if (index == 0) tryToSteal();
+						}
+					});
+				}
+
+				private void tryToSteal() {
 					if (thievery.steal(item)) {
 						Hero hero = Dungeon.hero;
 						Item item = heap.pickUp();

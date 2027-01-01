@@ -57,7 +57,7 @@ public class ElixirOfMight extends Elixir {
 		boost.reset();
 		
 		hero.updateHT( true );
-		hero.sprite.showStatus( CharSprite.POSITIVE, Messages.get(this, "msg_1", boost.boost() ));
+		hero.sprite.showStatusWithIcon( CharSprite.POSITIVE, Messages.get(this, "msg_1", boost.boost() ), com.qsr.customspd.effects.FloatingText.STRENGTH );
 		GLog.p( Messages.get(this, "msg_2") );
 
 		Badges.validateStrengthAttained();

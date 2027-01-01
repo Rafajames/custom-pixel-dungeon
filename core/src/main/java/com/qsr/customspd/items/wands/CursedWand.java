@@ -198,6 +198,15 @@ public class CursedWand {
 		}
 	}
 
+	/** todos os efeitos, para o teste automático */
+	public static ArrayList<CursedEffect> all(){
+		ArrayList<CursedEffect> all = new ArrayList<>(COMMON_EFFECTS);
+		all.addAll(UNCOMMON_EFFECTS);
+		all.addAll(RARE_EFFECTS);
+		all.addAll(VERY_RARE_EFFECTS);
+		return all;
+	}
+
 	//**********************
 	//*** Common Effects ***
 	//**********************
@@ -496,7 +505,7 @@ public class CursedWand {
 				}
 				toHeal.HP = Math.min(toHeal.HT, toHeal.HP + damage/2);
 				toHeal.sprite.emitter().burst(Speck.factory(Speck.HEALING), 3);
-				toHeal.sprite.showStatus( CharSprite.POSITIVE, Integer.toString(damage/2) );
+				toHeal.sprite.showStatusWithIcon(CharSprite.POSITIVE, Integer.toString(damage/2), com.qsr.customspd.effects.FloatingText.HEALING);
 
 				toDamage.damage(damage, new CursedWand());
 				toDamage.sprite.emitter().start(ShadowParticle.UP, 0.05f, 10);

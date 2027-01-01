@@ -102,7 +102,7 @@ public class BlessSpell extends TargetedClericSpell {
 		if (ch == hero){
 			Buff.prolong(ch, Bless.class, 2f + 4*hero.pointsInTalent(Talent.BLESS));
 			Buff.affect(ch, Barrier.class).setShield(5 + 5*hero.pointsInTalent(Talent.BLESS));
-			ch.sprite.showStatus(CharSprite.POSITIVE, Integer.toString(5 + 5*hero.pointsInTalent(Talent.BLESS)));
+			ch.sprite.showStatusWithIcon(CharSprite.POSITIVE, Integer.toString(5 + 5*hero.pointsInTalent(Talent.BLESS)), com.qsr.customspd.effects.FloatingText.SHIELDING);
 		} else {
 			Buff.prolong(ch, Bless.class, 5f + 5*hero.pointsInTalent(Talent.BLESS));
 			int totalHeal = 5 + 5*hero.pointsInTalent(Talent.BLESS);
@@ -111,15 +111,15 @@ public class BlessSpell extends TargetedClericSpell {
 				barrier = Math.max(barrier, 0);
 				if (ch.HP != ch.HT) {
 					ch.HP = ch.HT;
-					ch.sprite.showStatus(CharSprite.POSITIVE, Integer.toString(totalHeal - barrier));
+					ch.sprite.showStatusWithIcon(CharSprite.POSITIVE, Integer.toString(totalHeal - barrier), com.qsr.customspd.effects.FloatingText.HEALING);
 				}
 				if (barrier > 0) {
 					Buff.affect(ch, Barrier.class).setShield(barrier);
-					ch.sprite.showStatus(CharSprite.POSITIVE, Integer.toString(barrier));
+					ch.sprite.showStatusWithIcon(CharSprite.POSITIVE, Integer.toString(barrier), com.qsr.customspd.effects.FloatingText.SHIELDING);
 				}
 			} else {
 				ch.HP = ch.HP + totalHeal;
-				ch.sprite.showStatus(CharSprite.POSITIVE, Integer.toString(totalHeal));
+				ch.sprite.showStatusWithIcon(CharSprite.POSITIVE, Integer.toString(totalHeal), com.qsr.customspd.effects.FloatingText.HEALING);
 			}
 		}
 

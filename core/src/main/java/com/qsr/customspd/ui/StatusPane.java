@@ -61,6 +61,7 @@ public class StatusPane extends Component {
 	private Image rawShielding;
 	private Image shieldedHP;
 	private Image hp;
+	private Image Dot;
 	private BitmapText hpText;
 	private Button heroInfoOnBar;
 
@@ -127,6 +128,12 @@ public class StatusPane extends Component {
 		if (large)  hp = new Image(Asset.getAssetFilePath(GeneralAsset.HP_LARGE));
 		else        hp = new Image(Asset.getAssetFilePath(GeneralAsset.HP));
 		add( hp );
+
+		//escurece a ponta da barra: o que os efeitos ainda vão tirar
+		Dot = new Image(Asset.getAssetFilePath(large ? GeneralAsset.HP_LARGE : GeneralAsset.HP));
+		Dot.hardlight(0, 0, 0);
+		Dot.alpha(0.35f);
+		add(Dot);
 
 		hpText = new BitmapText(PixelScene.pixelFont);
 		hpText.alpha(0.6f);
@@ -257,6 +264,9 @@ public class StatusPane extends Component {
 
 		hp.scale.x = Math.max( 0, (health-shield)/(float)max);
 		shieldedHP.scale.x = health/(float)max;
+		Dot.scale.x = Math.min(Dungeon.hero.incomingDOT()/(float)max, shieldedHP.scale.x);
+		Dot.x = hp.x + shieldedHP.width() - Dot.width();
+		Dot.y = hp.y;
 
 		if (shield > health) {
 			rawShielding.scale.x = Math.min(1, shield / (float) max);
@@ -321,6 +331,7 @@ public class StatusPane extends Component {
 		avatar.alpha(value);
 		rawShielding.alpha(0.5f*value);
 		shieldedHP.alpha(value);
+		Dot.alpha(0.35f*value);
 		hp.alpha(value);
 		hpText.alpha(0.6f*value);
 		exp.alpha(value);

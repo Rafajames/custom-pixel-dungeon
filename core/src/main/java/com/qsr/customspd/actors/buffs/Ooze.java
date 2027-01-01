@@ -31,7 +31,7 @@ import com.watabou.utils.Random;
 
 import kotlin.Pair;
 
-public class Ooze extends Buff {
+public class Ooze extends Buff implements Buff.DOTbuff {
 
 	public static final float DURATION = 20f;
 
@@ -106,5 +106,11 @@ public class Ooze extends Buff {
 			detach();
 		}
 		return true;
+	}
+
+	@Override
+	public int totalIncomingDMG() {
+		int depth = Dungeon.scalingDepth();
+		return (int) (Math.ceil(left) * (depth > 5 ? 1 + depth/5 : depth == 5 ? 1f : 0.5f));
 	}
 }

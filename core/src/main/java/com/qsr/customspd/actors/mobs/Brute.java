@@ -99,6 +99,7 @@ public class Brute extends Mob {
 		Buff.affect(this, BruteRage.class).setShield(HT/2 + 4);
 		if (Dungeon.level.heroFOV[pos]) {
 			SpellSprite.show( this, GeneralAsset.BERSERK);
+			sprite.showStatusWithIcon(com.qsr.customspd.sprites.CharSprite.POSITIVE, Integer.toString(HT/2 + 4), com.qsr.customspd.effects.FloatingText.SHIELDING);
 		}
 		spend( TICK );
 		hasRaged = true;

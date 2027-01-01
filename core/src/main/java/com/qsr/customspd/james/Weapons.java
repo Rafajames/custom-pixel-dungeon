@@ -200,7 +200,7 @@ public class Weapons {
 			int heal = Math.min(Math.max(1, damage / 10), attacker.HT - attacker.HP);
 			if (heal > 0){
 				attacker.HP += heal;
-				attacker.sprite.showStatus(CharSprite.POSITIVE, Integer.toString(heal));
+				attacker.sprite.showStatusWithIcon(CharSprite.POSITIVE, Integer.toString(heal), com.qsr.customspd.effects.FloatingText.HEALING);
 			}
 			Fx.vortex(attacker.pos, 0xDD1144, 1f);
 			return super.proc(attacker, defender, damage);

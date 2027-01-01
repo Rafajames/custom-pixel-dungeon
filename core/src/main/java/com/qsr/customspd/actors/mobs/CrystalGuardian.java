@@ -73,7 +73,7 @@ public class CrystalGuardian extends Mob{
 			throwItems();
 			HP = Math.min(HT, HP+5);
 			if (Dungeon.level.heroFOV[pos]) {
-				sprite.showStatus(CharSprite.POSITIVE, "5");
+				sprite.showStatusWithIcon(CharSprite.POSITIVE, "5", com.qsr.customspd.effects.FloatingText.HEALING);
 			}
 			if (HP == HT){
 				recovering = false;

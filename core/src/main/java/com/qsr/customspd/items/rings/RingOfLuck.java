@@ -18,7 +18,7 @@ public class RingOfLuck extends Ring {
 	@Override public boolean isKnown() { return true; }
 
 	/** chance (0..0.95) de esquivar/acertar com certeza; negativo = maldição */
-	private static float chance(int lvl){ return Math.max(-0.95f, Math.min(0.95f, 0.09f * lvl)); }
+	public static float chance(int lvl){ return Math.max(-0.95f, Math.min(0.95f, 0.09f * lvl)); }
 
 	public String statsInfo() {
 		int lvl = isIdentified() ? soloBuffedBonus() : 1;
@@ -27,7 +27,7 @@ public class RingOfLuck extends Ring {
 				Messages.decimalFormat("#.##", enchantMulti(lvl)));
 	}
 
-	private static float enchantMulti(int lvl){
+	public static float enchantMulti(int lvl){
 		return lvl >= 0 ? 1f + 0.4f * lvl : Math.max(0.2f, 1f + 0.1f * lvl);
 	}
 

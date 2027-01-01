@@ -56,7 +56,7 @@ public class Metabolism extends Glyph {
 					
 					defender.HP += healing;
 					defender.sprite.emitter().burst( Speck.factory( Speck.HEALING ), 1 );
-					defender.sprite.showStatus( CharSprite.POSITIVE, Integer.toString( healing ) );
+					defender.sprite.showStatusWithIcon(CharSprite.POSITIVE, Integer.toString( healing ), com.qsr.customspd.effects.FloatingText.HEALING);
 				}
 			}
 

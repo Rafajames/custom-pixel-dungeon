@@ -47,7 +47,7 @@ public class HolyGround extends Buff {
 			int heal = Math.min(target.HT - target.HP, 2 + hero.lvl / 5);
 			if (heal > 0) {
 				target.HP += heal;
-				target.sprite.showStatus(0x00FF00, "+" + heal);
+				target.sprite.showStatusWithIcon(0x00FF00, Integer.toString(heal), com.qsr.customspd.effects.FloatingText.HEALING);
 			}
 		}
 		for (Char ch : Hit.enemiesNear(center, 1)) {
