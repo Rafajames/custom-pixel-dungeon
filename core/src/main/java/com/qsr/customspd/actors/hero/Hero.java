@@ -1281,7 +1281,7 @@ public class Hero extends Char {
 				ready();
 
 			} else if (transition.type == LevelTransition.Type.SURFACE){
-				if (belongings.getItem( Amulet.class ) == null) {
+				if (belongings.getItem( Amulet.class ) == null || Dungeon.level instanceof com.qsr.customspd.levels.PovoadoLevel) {
 					Game.runOnRenderThread(new Callback() {
 						@Override
 						public void call() {

@@ -92,27 +92,27 @@ def bigsled():
     im=new(54,40); im.alpha_composite(sled.resize((54,24),0),(0,16)); [im.alpha_composite(crate().resize((15,14),0),(x,y)) for x,y in ((3,14),(17,14),(31,14),(10,3),(24,3))]; return im
 V.at(bigsled(),34.6,43.8)
 # mina e caverna de lava
-V.put(crag(14*T,104,41),51.4*T,45.6*T,dz=-30); V.put(crag(int(9.5*T),96,43),53.4*T,49.8*T,dz=-10)
+V.put(crag(14*T,104,41),51.4*T,45.6*T,dz=-30); V.put(crag(int(9*T),96,43),53.5*T,47.1*T,dz=-10)
 def cave():
     im=new(84,62); d=ImageDraw.Draw(im); q=random.Random(5)
     for k,c in ((0,(40,42,54)),(5,(70,34,30)),(10,(132,50,26)),(16,(206,90,32)),(23,(250,160,60))): d.pieslice([k,k,83-k,120-k],180,360,fill=c)
     im.alpha_composite(stairs(50,4,[(120,70,56)]*4,up=False,dark=.0,rail=False),(17,38)); return im
-V.at(cave(),53.4,49.7,dz=10); V.light(53.4,48,6.5,(255,120,40),.6)
+V.at(cave(),53.5,47.05,dz=10); V.light(53.5,45.6,6.5,(255,120,40),.6)
 def mine(): return cutout(54,50,lambda d:(d.rectangle([7,10,46,49],fill=(18,16,22)),d.rectangle([2,6,9,49],fill=(128,86,46),outline=(44,28,16)),d.rectangle([44,6,51,49],fill=(128,86,46),outline=(44,28,16)),d.rectangle([0,0,53,9],fill=(150,102,56),outline=(44,28,16)),d.line([1,2,52,2],fill=(184,134,80)),d.ellipse([22,12,31,21],fill=(255,206,96))))
-V.at(mine(),48.2,45.5,dz=10); V.light(48.2,44.4,3.4,k=.5)
+V.at(mine(),47,45.5,dz=10); V.light(47,44.4,3.4,k=.5)
 def rails(x0,y0,x1,y1,n=14):
     d=ImageDraw.Draw(V.g)
     for i in range(n): t=i/n; x,y=(x0+(x1-x0)*t)*T,(y0+(y1-y0)*t)*T; d.rectangle([x-3,y-6,x,y+6],fill=(104,70,40))
     for o in (-4,3): d.line([x0*T,y0*T+o+1,x1*T,y1*T+o+1],fill=(50,54,66),width=2); d.line([x0*T,y0*T+o,x1*T,y1*T+o],fill=(164,172,186))
-rails(41.5,46.6,48.2,45.2,16); V.at(cart([(90,200,240),(232,90,120),(130,220,120),(246,206,96),(190,130,240)]),44.4,46.4)
-pick=cutout(20,20,lambda d:(d.line([4,18,15,5],fill=(140,98,56),width=2),d.arc([4,0,19,16],215,350,fill=(168,176,190),width=3))); V.at(pick,51,45.9,dz=20)
+rails(40.8,46.6,47,45.2,15); V.at(cart([(90,200,240),(232,90,120),(130,220,120),(246,206,96),(190,130,240)]),44.4,46.4)
+pick=cutout(20,20,lambda d:(d.line([4,18,15,5],fill=(140,98,56),width=2),d.arc([4,0,19,16],215,350,fill=(168,176,190),width=3))); V.at(pick,49.6,45.9,dz=20)
 # píer, cabana do pescador e barco
 V.at(cutout(76,26,lambda d:([d.rectangle([x,12,x+3,25],fill=(92,60,34),outline=(40,26,16)) for x in (2,26,50,70)],d.rectangle([0,0,75,13],fill=(140,96,54),outline=(50,32,18)),[d.line([x,1,x,12],fill=(96,62,34)) for x in range(6,75,7)],d.rectangle([0,0,75,2],fill=SNOW[0]))),49,16.6)
 V.at(house(6,5,'h','tabua',pal=WOODR,mat='tabua',chim=.3,snow=.8,seed=33,fh=26),54,15.4); V.light(54,15,3.4)
 V.at(cutout(36,24,lambda d:(d.line([2,0,2,23],fill=(112,76,42),width=2),d.line([33,0,33,23],fill=(112,76,42),width=2),d.line([0,3,35,3],fill=(150,106,62)),[d.ellipse([x-2,4,x+2,15],fill=(150,176,196),outline=(70,92,112)) for x in (8,15,22,28)])),55.3,18.2)
 V.at(cutout(58,22,lambda d:(d.polygon([(0,2),(57,0),(48,18),(10,19)],fill=(122,80,44),outline=(46,28,16)),d.polygon([(5,4),(52,3),(46,8),(11,9)],fill=(66,42,26)),d.line([8,13,50,12],fill=(160,110,64)),d.rectangle([22,3,26,9],fill=(150,104,60)),d.rectangle([36,3,40,9],fill=(150,104,60)),d.polygon([(4,18),(54,17),(58,21),(0,21)],fill=(206,234,246)))),41.5,13.8)
 # praça
-V.at(portal().crop((0,0,32,34)),PX,21.6); V.light(PX,20.8,6,(170,90,255),.5); V.at(board(True),33.2,22.8)
+V.at(portal(),PX,21.6); V.light(PX,20.8,6,(170,90,255),.5); V.at(board(True),33.2,22.8)
 V.at(campfire(),26.6,28.6); V.light(26.6,27.6,7,(255,150,60),.6)
 def bigking():
     s=statue('rei',[(146,164,186),(132,150,172),(160,178,198),(140,158,180)]).resize((36,57),0); blotch(s,SNOW,.08,3,5); o=new(48,76); d=ImageDraw.Draw(o); d.rectangle([2,54,45,75],fill=(112,120,138),outline=INK); d.rectangle([0,50,47,57],fill=(138,148,166),outline=INK); d.rectangle([0,49,47,51],fill=SNOW[0]); o.alpha_composite(s,(6,0)); icicles(o,3,57); return o
@@ -127,5 +127,5 @@ V.at(person('james_v_man',None,lambda d:(d.line([20,8,20,24],fill=(150,106,60)),
 V.at(person('james_v_woman',None,lambda d:(d.rectangle([17,18,22,22],fill=(160,112,62)),d.rectangle([17,16,21,18],fill=(96,176,84)))),10,44.2)
 V.at(person('james_v_farmer',[(lambda r,g,b:(r>190)&(g>190)&(b<140),(255,214,110))],lambda d:(d.line([18,20,22,11],fill=(140,98,56)),d.arc([16,7,25,15],200,340,fill=(176,184,198),width=2))),42,45)
 V.at(person('james_v_fisher',None,lambda d:(d.line([18,17,23,9],fill=(150,106,60)),d.line([23,9,25,20],fill=(230,240,246)))),46.6,19.6)
-V.at(person('james_v_girl'),27,35.7); V.at(_sheet('james_merchant_2').crop((0,0,16,16)),42.6,41)
+V.at(person('james_v_girl'),27,35.7); V.at(merchant(2),42.6,41)
 V.at(person('james_v_dog',[(lambda r,g,b:r>g+12,(190,140,92))]),33.2,37.4); V.at(person('james_v_dog',[(lambda r,g,b:r>g+12,(196,200,210))]),5.3,35)

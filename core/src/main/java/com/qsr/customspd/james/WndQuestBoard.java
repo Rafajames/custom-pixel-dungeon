@@ -8,7 +8,6 @@ import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.scenes.GameScene;
 import com.qsr.customspd.scenes.PixelScene;
 import com.qsr.customspd.sprites.ItemSprite;
-import com.qsr.customspd.tiles.CustomTilemap;
 import com.qsr.customspd.ui.RenderedTextBlock;
 import com.qsr.customspd.ui.ScrollPane;
 import com.qsr.customspd.ui.Window;
@@ -16,7 +15,6 @@ import com.qsr.customspd.utils.GLog;
 import com.qsr.customspd.windows.WndOptions;
 import com.watabou.noosa.ColorBlock;
 import com.watabou.noosa.Image;
-import com.watabou.noosa.Tilemap;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.noosa.ui.Component;
 
@@ -28,7 +26,7 @@ import java.util.ArrayList;
  */
 public class WndQuestBoard extends Window {
 
-	/** onde o quadro está no mapa da vila inicial (tools/make_quadro_vila.py); nos povoados é o Q do mapa (PovoadoLevel) */
+	/** onde o quadro está no mapa da vila inicial (tools/make_quadro_vila.py); nos povoados é o lugar Q do mapa (PovoadoLevel) */
 	private static final int X = 29, Y = 16, SIZE = 2;
 
 	private static final int READY = 0, TAKEN = 1, OPEN = 2, DONE = 3;
@@ -66,22 +64,6 @@ public class WndQuestBoard extends Window {
 	private static Towns.Folk folk(int town, int id) {
 		for (Towns.Folk f : Towns.FOLK) if (f.town == town && f.quest != null && f.quest.id == id) return f;
 		throw new IllegalArgumentException("no quest " + id + " in town " + town);
-	}
-
-	/** o desenho do quadro nos povoados (na vila inicial ele já vem no mapa) */
-	public static class Tiles extends CustomTilemap {
-		{ tileW = tileH = WndQuestBoard.SIZE; }
-
-		@Override
-		public Tilemap create() {
-			texture = "environment/custom_tiles/james_quadro" + (Dungeon.level instanceof PovoadoLevel.CaerRhew ? "_neve" : "") + ".png";
-			Tilemap v = super.create();
-			v.map(mapSimpleImage(0, 0, tileW * 16), tileW);
-			return v;
-		}
-
-		@Override public String name(int x, int y) { return Tr.t("Notice board"); }
-		@Override public String desc(int x, int y) { return Tr.t("The villagers pin their requests here. Walk up to it to read them."); }
 	}
 
 	public WndQuestBoard(final Hero hero) {

@@ -97,8 +97,13 @@ Missões de matar (James, 26/12: "mais específica, tipo um inimigo específico"
   ida sem volta, gasta as 10, não abre durante a luta com um chefe. Gastar todas foi escolha do Claude.
   James, 27/12: ir à vila é só uma opção. No menu, o uso comum vem primeiro e há um "Agora não"; fechar não gasta nada. Continua vindo do Mestre Teobaldo.
 
-## As outras quatro vilas refeitas (01/01, em branch; prévia enviada, esperando o ok do James)
-- James, 01/01: "Essas vilas não tem esforço nenhum". Ele gerou uma arte no Gemini para cada uma; a prévia segue essas artes.
-- `tools/vilas/`: `pecas.py` (casas, telhados, torres, muralhas, árvores, moradores) e um arquivo por vila. Prévia: `python3 -W ignore tools/vilas/montar.py PASTA`.
-- Nada disso está no jogo ainda. Falta: casas ocupadas no mapa, interiores, telhado que some, saídas, moradores com desenho próprio andando
-  (hoje só o quadro parado), trocar os mapas de texto de `PovoadoLevel`, quadro de avisos, portal e testes.
+## As outras quatro vilas (versão 1.18; arte do Gemini pedida pelo James, prévia aprovada em 01/01: "Perfeito")
+- Carn Dubh, Caer Rhew, Camulodun e Emain Ard desenhadas do zero: 33 construções com interior, telhado que some, moradores com roupa própria.
+  **Sem nomes escritos nos lugares.** Quem mora em cada casa foi escolha do Claude.
+- `python3 -W ignore tools/vilas/jogo.py [PASTA_DE_PRÉVIA] [vila…]` faz tudo: `dungeon/<Vila>_tiles.png` (chão), `_walls.png` (por cima do herói),
+  `_telhados.png`, `_mapa.txt` (por onde se anda, casas e lugares) e `sprites/chars/james_v_povoados.png`. Ele avisa se alguém ou alguma
+  porta ficou sem caminho. Peças em `pecas.py`, interiores em `interiores.py`, um arquivo por vila. Prévia só por fora: `montar.py PASTA`.
+- No jogo: `james/Vila.java` lê o mapa e desenha os telhados; `levels/PovoadoLevel.java` monta o andar. Letras dos lugares: E chegada, X descida,
+  P portal, Q quadro, 1 a 7 moradores, M vendedor.
+- Portões, ponte e estrada: o herói vê só o aviso de que ainda não dá para sair (com ou sem o Amuleto).
+- Teste: `vitrine=vilas` (caminho até todo mundo, entra em cada casa, quadro, portão e descida).

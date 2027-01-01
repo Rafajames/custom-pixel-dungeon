@@ -208,7 +208,7 @@ Notas: [historia.md](historia.md), [povoados.md](povoados.md).
 | `WndQuestBoard` | Quadro de avisos das cinco vilas: ver, aceitar e acompanhar as missões |
 | `Prize` | Arma rara, épica ou lendária que as missões pagam, conforme a classe |
 | `Towns` | Povoados 2 a 5: moradores, missões e portal |
-| `Vila` | Vila inicial grande: telhados que somem ao entrar, nomes do que há nela e posições |
+| `Vila` | As cinco vilas: mapa em texto, telhados que somem ao entrar, nomes do que há nelas e posições |
 | `Villager` | Moradores da aldeia |
 | `VillagerSprite` | Desenho dos moradores |
 | `HammerQuest` | Missão do martelo do Ferreiro |
@@ -256,6 +256,7 @@ Não mudam a partida. Nota: [publicacao-ci.md](publicacao-ci.md). As prévias ro
 | `testes/WildShow` | Prévia do frasco surpresa, do botão e da lista de poções. Vitrine `frasco` |
 | `testes/AlchemistShow` | Prévia da alquimista na vila (`JAMES_VITRINE=alquimista`) |
 | `testes/VilaShow` | Passeio pela vila inicial grande: casas, lojas e saídas (`JAMES_VITRINE=vila`) |
+| `testes/VilasShow` | Conferência das outras quatro vilas: casas, moradores, quadro e saídas (`JAMES_VITRINE=vilas`) |
 | `testes/BoardShow` | Prévia do quadro de avisos da vila (`JAMES_VITRINE=quadro`) |
 | `testes/QuestShow` | Prévia das missões sem ordem na vila (`JAMES_VITRINE=missoes`) |
 | `testes/ItemCheck` | Confere todos os itens |

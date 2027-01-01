@@ -250,10 +250,13 @@ def stairs(w,n,pal,up=True,rail=True,dark=.0,side=5):
         for x in range((i*7)%19,w,19): d.line([x,y,x,y+3],fill=sh(c,.85)[:3])
     if rail:
         for x in (0,w-side): d.rectangle([x,0,x+side-1,im.height],fill=pal[1][:3],outline=sh(pal[0],.5)[:3]); d.line([x+1,0,x+1,im.height],fill=sh(pal[2],1.2)[:3])
-    return im
+    return tag(im,'chao')
 # --------------------------------------------------------------- objetos
 def cutout(w,h,f):
     im=new(w,h); f(ImageDraw.Draw(im)); return im
+def tag(im,t):
+    """etiqueta para tools/vilas/jogo.py: chao (pisável), solto (pisável, com altura), ar (só por cima), fora (o jogo desenha), gente"""
+    im.etiqueta=t; return im
 def lantern(pole=True,h=26):
     def f(d):
         if pole: d.rectangle([5,8,6,h-1],fill=(70,56,48),outline=None); d.line([5,8,5,h],fill=(104,84,70)); d.rectangle([3,h-2,8,h-1],fill=(52,42,38)); 
@@ -288,7 +291,7 @@ def candle(n=3,seed=1):
     r=random.Random(seed)
     def f(d):
         for i in range(n): x=1+i*4; h=r.randint(3,7); d.rectangle([x,14-h,x+1,14],fill=(236,222,190)); d.point((x+1,14),fill=(176,156,128)); d.rectangle([x,11-h,x+1,13-h],fill=(255,206,96)); d.point((x,10-h),fill=(255,150,50))
-    return cutout(n*4+2,15,f)
+    return tag(cutout(n*4+2,15,f),'solto')
 def deadtree(seed=1,h=62,c=(62,50,46),snow=False):
     r=random.Random(seed); im=new(64,h+6); d=ImageDraw.Draw(im); L=sh(c,1.35)[:3]; D=sh(c,.6)[:3]
     def br(x,y,a,l,w):
@@ -433,9 +436,9 @@ def cart(fill=((90,80,70),(214,166,60)),wheels=True):
         for x in range(2,22,4): c=q.choice(fill); d.ellipse([x,2+q.randint(0,2),x+5,8],fill=c,outline=sh(c,.55)[:3]); d.point((x+1,4),fill=sh(c,1.5)[:3])
         for x in (3,17): d.ellipse([x,15,x+7,22],fill=(92,62,34),outline=(40,26,16)); d.point((x+3,18),fill=(190,190,200))
     return cutout(26,23,f)
-def board(snow=False): return load('environment/custom_tiles/james_quadro%s.png'%('_neve' if snow else ''))
-def portal():
-    im=load('sprites/chars/james_portal.png'); return im
+def board(snow=False): return tag(load('environment/custom_tiles/james_quadro%s.png'%('_neve' if snow else '')),'quadro')
+def portal(): return tag(load('sprites/chars/james_portal.png').crop((0,0,32,34)),'fora')
+def merchant(n): return tag(_sheet('james_merchant_%d'%n).crop((0,0,16,16)),'fora')
 def campfire():
     im=new(44,34); d=ImageDraw.Draw(im); x,y=22,24
     for a in range(0,360,30): px,py=x+17*math.cos(math.radians(a)),y+8*math.sin(math.radians(a)); d.rectangle([px-3,py-3,px+3,py+1],fill=(118,120,128),outline=(58,60,68))
@@ -443,21 +446,25 @@ def campfire():
     d.polygon([(x-9,y+2),(x-8,y-10),(x-3,y-5),(x,y-22),(x+5,y-8),(x+8,y-13),(x+9,y+2)],fill=(232,96,28)); d.polygon([(x-5,y+2),(x-3,y-6),(x+1,y-14),(x+5,y+2)],fill=(252,190,60)); d.polygon([(x-2,y+2),(x,y-5),(x+2,y+2)],fill=(255,244,190)); return im
 # --------------------------------------------------------------- gente
 def _sheet(n): return load('sprites/chars/%s.png'%n)
+GENTE=[]  # cada morador desenhado, na ordem em que o arquivo da vila chama
 def person(base,cols=None,extra=None,f=0):
-    """quadro parado de um morador; cols = {cor antiga aproximada: cor nova}; extra = função(desenho) por cima, numa folha 24x24 com o boneco em (6,8)"""
-    w={'james_v_runist':(14,16)}.get(base,(12,15)); im=_sheet(base).crop((f*w[0],0,f*w[0]+w[0],w[1])); a=np.array(im).astype(float)
+    """quadro parado de um morador; cols = {cor antiga aproximada: cor nova}; extra = função(desenho) por cima, numa folha 26x26 com o boneco em (7,10)"""
+    if f==0: GENTE.append((base,cols,extra))
+    w={'james_v_runist':(12,16)}.get(base,(12,15)); S=_sheet(base); im=S.crop((f*w[0],0,f*w[0]+w[0],w[1])); a=np.array(im).astype(float)
     if cols:
         L=a[...,:3].sum(2)/3; src=a.copy()
         for (test,new_) in cols:
             m=test(src[...,0],src[...,1],src[...,2])&(a[...,3]>0); k=(L/ max(1,L[m].max() if m.any() else 1))[...,None]; a[m,:3]=(np.array(new_[:3])*np.clip(k+.08,0,1))[m]
     o=new(26,26); o.alpha_composite(Image.fromarray(np.clip(a,0,255).astype(np.uint8),'RGBA'),(7,25-w[1]))
-    if extra: extra(ImageDraw.Draw(o))
-    return o
+    if extra:
+        # o que ele carrega acompanha o sobe e desce do corpo
+        e=new(26,26); extra(ImageDraw.Draw(e)); dy=(im.getbbox()[1]-S.crop((0,0,w[0],w[1])).getbbox()[1]) if f and im.getbbox() else 0; t=new(26,26); t.paste(e,(0,dy)); o.alpha_composite(t)
+    return tag(o,'gente')
 green=lambda r,g,b:(g>r+8)&(g>b+8); blue=lambda r,g,b:(b>r+15)&(b>60); pink=lambda r,g,b:(r>g+35)&(b>g+15); olive=lambda r,g,b:(g>r)&(g>b+30)
 white=lambda r,g,b:(r>195)&(g>185)&(b>160); hairy=lambda r,g,b:(r>150)&(g>120)&(b<110); leather=lambda r,g,b:(r>g+25)&(r<190)&(b<80)
 # --------------------------------------------------------------- mapa
 class Vila:
-    def __init__(s,nome,W,H,ramp): s.nome,s.W,s.H=nome,W,H; s.g=ground(W,H,ramp,7); s.obj=[]; s.glow=[]; s.n1=noise(W*T,H*T,9,1); s.n2=noise(W*T,H*T,26,2)
+    def __init__(s,nome,W,H,ramp): s.nome,s.W,s.H=nome,W,H; GENTE.clear(); s.g=ground(W,H,ramp,7); s.obj=[]; s.glow=[]; s.n1=noise(W*T,H*T,9,1); s.n2=noise(W*T,H*T,26,2)
     def mask(s,f,rough=.35,blur=9):
         m=Image.new('L',s.g.size,0); f(ImageDraw.Draw(m)); m=m.filter(ImageFilter.GaussianBlur(blur)); return np.array(m)+(s.n1-128)*rough+(s.n2-128)*rough>120
     def lay(s,m,tex,edge=None,lip=None,lipn=3):

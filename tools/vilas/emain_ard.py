@@ -93,7 +93,7 @@ for k in range(9):
 # casa do bardo, redonda
 def bard():
     w=118; h=128; im=new(w,h); t=tower(46,38,WHITE,WJ,cone=NAVY,seed=4,slit=False); a=t; hh=a.height; top_=a.crop((0,0,a.width,106)).resize((a.width,62),0); im.alpha_composite(a.crop((0,106,a.width,hh)),(w//2-a.width//2,h-(hh-106))); im.alpha_composite(top_,(w//2-a.width//2,h-(hh-106)-62)); d=ImageDraw.Draw(im); c=w//2; doorway(d,c,h-4,10,24,(126,78,40),True); window(d,c-34,h-34,9,11); window(d,c+25,h-34,9,11); return im
-V.at(cutout(150,62,lambda d:(d.ellipse([0,6,149,61],fill=WHITE[0][:3],outline=INK),d.ellipse([0,0,149,54],fill=WHITE[2][:3],outline=(140,136,156)))),18.8,25.6,dz=-60); V.at(bard(),18.6,24)
+V.at(tag(cutout(150,62,lambda d:(d.ellipse([0,6,149,61],fill=WHITE[0][:3],outline=INK),d.ellipse([0,0,149,54],fill=WHITE[2][:3],outline=(140,136,156)))),'chao'),18.8,25.6,dz=-60); V.at(bard(),18.6,24)
 V.at(cutout(22,32,lambda d:(d.line([3,30,16,30],fill=(206,154,58),width=3),d.arc([2,0,24,30],120,250,fill=(226,180,78),width=3),d.line([4,4,18,8],fill=(226,180,78),width=3),d.line([18,8,16,30],fill=(206,154,58),width=2),[d.line([x,6+x//4,x,28],fill=(250,244,226)) for x in (7,10,13)])),22.6,25.3)
 # observatório e pátio de treino
 def obs():
@@ -104,11 +104,11 @@ def shed():
     im=house(6,3,'h','pedra',WHITE,NAVY,fh=34,chim=0,door=False,wins=False,seed=4); d=ImageDraw.Draw(im); H=im.height; d.rectangle([8,H-30,im.width-9,H],fill=(70,58,58)); [d.rectangle([x,H-31,x+4,H-1],fill=(150,106,60),outline=INK) for x in (4,im.width//2-2,im.width-9)]
     for i,x in enumerate((20,32,62,76)): d.polygon([(x,H-22),(x+9,H-22),(x+9,H-14),(x+4,H-8),(x,H-14)],fill=((60,96,170),(180,54,60),(206,154,58),(80,130,90))[i],outline=INK)
     return im
-V.at(shed(),45.2,24.7); V.at(wall_h(60,WHITE,WJ,fh=14,walk=4,seed=3),50.4,24.3); V.at(wall_h(70,WHITE,WJ,fh=14,walk=4,seed=4),50,30.5); V.at(wall_h(22,WHITE,WJ,fh=14,walk=4,seed=5),43,30.5)
+V.at(shed(),45.2,24.7); V.at(wall_h(40,WHITE,WJ,fh=14,walk=4,seed=3),51.4,24.3); V.at(wall_h(70,WHITE,WJ,fh=14,walk=4,seed=4),50,30.5); V.at(wall_h(22,WHITE,WJ,fh=14,walk=4,seed=5),43,30.5)
 tgt=cutout(18,26,lambda d:(d.line([3,25,8,12],fill=(112,76,42),width=2),d.line([15,25,10,12],fill=(112,76,42),width=2),d.ellipse([0,0,17,17],fill=(240,236,226),outline=INK),d.ellipse([3,3,14,14],fill=(196,48,50)),d.ellipse([6,6,11,11],fill=(240,236,226)),d.point((8,8),fill=(196,48,50)))); V.at(tgt,50.6,26); V.at(tgt,51.9,26.6)
 rk=cutout(34,24,lambda d:([d.line([x,3,x,23],fill=(150,106,60),width=2) for x in (5,12,26)],[d.polygon([(x-2,4),(x,0),(x+2,4)],fill=(200,206,220)) for x in (5,12,26)],d.line([19,2,19,16],fill=(206,212,224),width=2),d.line([16,15,22,15],fill=(206,154,58)),d.rectangle([0,13,33,16],fill=(112,74,40),outline=(50,32,18)))); V.at(rk,44.2,28.2); V.at(rk,41.6,31.4)
 # portal, quadro, poço, estátuas
-V.at(portal().crop((0,0,32,34)),39.6,24); V.light(39.6,23.2,5,(170,90,255),.35); V.at(board(),41.9,26.2); V.at(well(WHITE,21),PX,31.9)
+V.at(portal(),39.6,24); V.light(39.6,23.2,5,(170,90,255),.35); V.at(board(),41.9,26.2); V.at(well(WHITE,21),PX,31.9)
 for x,y in ((25.2,27.4),(34.8,27.4),(25.2,35.4),(34.8,35.4)): V.at(statue('cavaleiro',GREYSTONE),x,y)
 # casas do sul
 def vines(im,s):
@@ -135,7 +135,7 @@ def bridge(w,h=46,cutr=True,s=1):
     im=new(w,h+70); im.paste(cobble(w,h,MAR,MJ,11,s),(0,10)); im.paste(bricks(w,58,WHITE,WJ,12,7,s),(0,h+10)); d=ImageDraw.Draw(im); a=np.array(im); xx,yy=np.meshgrid(np.arange(w),np.arange(im.height)); hole=(((xx%58)-29)**2/21**2+(yy-(h+62))**2/38**2<1)&(yy>h+14); a[hole]=0; a[h+10:,:,:3]=(a[h+10:,:,:3]*np.array([.8,.72,.92])).astype(np.uint8); rs=np.repeat(np.random.RandomState(s).randint(0,22,im.height//7+2),7)[:im.height]
     if cutr: a[xx>=(w-rs)[:,None]]=0
     else: a[xx<rs[:,None]]=0
-    im=Image.fromarray(a,'RGBA'); b=balus(w-24); im.alpha_composite(b,(0 if cutr else 24,0)); im.alpha_composite(b,(0 if cutr else 24,h-8)); return im
+    im=tag(Image.fromarray(a,'RGBA'),'chao'); b=balus(w-24); im.alpha_composite(b,(0 if cutr else 24,0)); im.alpha_composite(b,(0 if cutr else 24,h-8)); return im
 V.put(bridge(92),55.6*T,38.2*T,dz=-150,shadow=False); V.put(bridge(56,cutr=False,s=3),62.4*T,39.4*T,dz=-150,shadow=False)
 def floatrock(w,s):
     h=int(w*.9); i,ed=_cells(*[z.astype(float) for z in np.meshgrid(np.arange(w),np.arange(h))],12,s); a=np.array(_paint(i,ed,[(150,140,164),(136,126,152),(162,152,174),(142,132,158)],s,(84,72,108))); xx,yy=np.meshgrid(np.arange(w),np.arange(h)); lim=(w/2)*(1-np.clip(yy/h-.22,0,1)**1.1*1.22)+np.repeat(np.random.RandomState(s).randint(-3,3,h//4+2),4)[:h][:,None]; t=np.hypot((xx-w/2)/(w/2),(yy-h*.22)/(h*.22)); ok=np.where(yy<h*.22,t<1,abs(xx-w/2)<lim); a[~ok]=0; im=Image.fromarray(a,'RGBA'); d=ImageDraw.Draw(im); d.ellipse([1,1,w-2,h*.42],fill=(206,200,216),outline=(110,100,134)); d.line([w*.3,h*.1,w*.45,h*.32],fill=(150,142,166)); d.line([w*.6,h*.08,w*.72,h*.3],fill=(150,142,166)); return im
@@ -152,6 +152,6 @@ V.at(person('james_v_elder',[(blue,(70,104,190))],lambda d:(d.polygon([(9,10),(9
 V.at(person('james_v_runist',None,lambda d:(d.line([21,7,21,24],fill=(122,84,48)),d.ellipse([19,3,23,8],fill=(96,160,74)))),10.4,36)
 V.at(person('james_v_woman',[(pink,(132,44,66))],lambda d:(d.rectangle([10,17,15,19],fill=(176,182,198)),d.line([20,4,20,24],fill=(150,106,60)),d.polygon([(18,6),(20,0),(22,6)],fill=(214,220,232)))),47.2,27.4)
 V.at(person('james_v_man',[(green,(58,142,88))],lambda d:(d.ellipse([16,17,21,22],fill=(190,130,66),outline=(84,52,26)),d.line([20,17,24,12],fill=(112,74,40)),d.polygon([(8,10),(18,10),(13,6)],fill=(44,104,66)),d.line([16,8,19,3],fill=(232,80,70)))),27.2,31.6)
-V.at(person('james_v_farmer'),11,49.9); V.at(person('james_v_girl'),35.6,31.6); V.at(_sheet('james_merchant_3').crop((0,0,16,16)),38,51.7)
-dove=cutout(9,8,lambda d:(d.polygon([(0,5),(4,3),(7,1),(8,3),(6,6),(3,6)],fill=(250,250,252),outline=(160,160,178)),d.point((8,2),fill=(230,150,60)))); fly=cutout(11,9,lambda d:(d.polygon([(0,1),(5,5),(10,0),(8,6),(3,7)],fill=(252,252,254),outline=(160,160,178))))
+V.at(person('james_v_farmer'),11,49.9); V.at(person('james_v_girl'),35.6,31.6); V.at(merchant(3),38,51.7)
+dove=tag(cutout(9,8,lambda d:(d.polygon([(0,5),(4,3),(7,1),(8,3),(6,6),(3,6)],fill=(250,250,252),outline=(160,160,178)),d.point((8,2),fill=(230,150,60)))),'solto'); fly=tag(cutout(11,9,lambda d:(d.polygon([(0,1),(5,5),(10,0),(8,6),(3,7)],fill=(252,252,254),outline=(160,160,178)))),'ar')
 for i,(x,y) in enumerate(((37.2,31),(37.9,32),(38.6,30.9),(37.3,32.8),(39.2,32.2),(25.4,10),(19.4,8.8),(26,7),(20,12.6),(25.2,12.6),(24.6,4.6),(18.6,5.6))): V.at(dove if i<5 else fly,x,y,dz=0 if i<5 else 400,shadow=i<5)

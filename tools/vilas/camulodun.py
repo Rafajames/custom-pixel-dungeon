@@ -25,7 +25,7 @@ def bridge(w=4):
     for x in (0,W-9):
         im.paste(bricks(9,h+6,GREYSTONE,GJ,8,6),(x,0)); d.rectangle([x,0,x+8,h+5],outline=INK); d.line([x+2,1,x+2,h+4],fill=(170,172,180)); [d.rectangle([x-0,y,x+8,y+8],fill=(150,152,162),outline=INK) for y in (0,h-3)]
     return im
-for x in (20,40): V.put(bridge(),x*T,C1*T+12,dz=-60)
+for x in (20,40): V.put(tag(bridge(),'chao'),x*T,C1*T+12,dz=-60)
 V.at(cutout(56,20,lambda d:(d.polygon([(0,3),(55,1),(47,18),(10,19)],fill=(138,88,46),outline=(52,30,16)),d.polygon([(5,5),(50,4),(45,10),(11,11)],fill=(72,44,26)),d.line([9,14,48,13],fill=(176,118,68)),d.rectangle([21,4,25,11],fill=(160,110,62)),d.rectangle([35,4,39,11],fill=(160,110,62)))),31,37.9,dz=-60)
 # muralha
 def wl(x0,x1,y,s,fh=40): V.put(wall_h(int((x1-x0)*T),PINK,PJ,fh=fh,walk=12,seed=s),(x0+x1)/2*T,y*T)
@@ -34,8 +34,8 @@ for x in (X0,X1):
     a,b=(Y0-1)*T,Y1*T; V.put(wall_v(int(b-a),PINK,PJ,18),x*T,b,dz=-900);
     pass
 flag=(176,44,46)
-def banner(): return cutout(13,30,lambda d:(d.polygon([(0,2),(12,2),(12,29),(6,23),(0,29)],fill=flag,outline=(96,22,28)),d.rectangle([0,0,12,2],fill=(222,178,64)),d.polygon([(6,8),(9,13),(6,18),(3,13)],fill=(236,196,84))))
-def torch(): return cutout(7,16,lambda d:(d.rectangle([2,7,4,15],fill=(84,56,36)),d.polygon([(0,7),(1,2),(3,4),(4,0),(6,7)],fill=(240,120,36)),d.polygon([(2,7),(3,3),(5,7)],fill=(255,220,120))))
+def banner(): return tag(cutout(13,30,lambda d:(d.polygon([(0,2),(12,2),(12,29),(6,23),(0,29)],fill=flag,outline=(96,22,28)),d.rectangle([0,0,12,2],fill=(222,178,64)),d.polygon([(6,8),(9,13),(6,18),(3,13)],fill=(236,196,84)))),'ar')
+def torch(): return tag(cutout(7,16,lambda d:(d.rectangle([2,7,4,15],fill=(84,56,36)),d.polygon([(0,7),(1,2),(3,4),(4,0),(6,7)],fill=(240,120,36)),d.polygon([(2,7),(3,3),(5,7)],fill=(255,220,120)))),'ar')
 TW=[(X0,Y0),(X1,Y0),(X0,Y1+.8),(X1,Y1+.8),(X0,21),(X1,21),(X0,C1+8),(X1,C1+8)]
 for i,(x,y) in enumerate(TW): V.at(tower(21,60,PINK,PJ,seed=i+1),x,y+.6)
 for y,g in ((Y0,0),(Y1+1,1)):
@@ -44,7 +44,7 @@ for y,g in ((Y0,0),(Y1+1,1)):
         w,h=78,70; im=new(w,h); im.paste(bricks(w,h,PINK,PJ,10,7,8),(0,0)); d=ImageDraw.Draw(im); c=w//2; a=np.array(im); m=Image.new('L',im.size,0); md=ImageDraw.Draw(m); md.pieslice([c-22,16,c+21,60],180,360,fill=255); md.rectangle([c-22,38,c+21,h],fill=255); a[np.array(m)>0]=0; im=Image.fromarray(a,'RGBA'); d=ImageDraw.Draw(im); d.arc([c-24,14,c+23,62],180,360,fill=GREYSTONE[2][:3],width=3); [d.line([x,18,x,34],fill=(62,60,72),width=2) for x in range(c-16,c+18,7)]; d.line([c-20,28,c+19,28],fill=(62,60,72)); im.alpha_composite(battlement(w,PINK,8,8,6),(0,0)); return im
     V.at(gate(),30,y+.1,dz=-4)
 V.put(stairs(70,7,SAND),30*T,4.6*T,dz=-90)
-V.at(cutout(56,34,lambda d:(d.rectangle([0,0,55,33],fill=(136,92,50),outline=(52,32,18)),[d.line([1,y,54,y],fill=(92,60,32)) for y in range(5,33,6)],d.line([2,0,2,33],fill=(190,190,200)),d.line([53,0,53,33],fill=(190,190,200)))),30,57.3,dz=-40)
+V.at(tag(cutout(56,34,lambda d:(d.rectangle([0,0,55,33],fill=(136,92,50),outline=(52,32,18)),[d.line([1,y,54,y],fill=(92,60,32)) for y in range(5,33,6)],d.line([2,0,2,33],fill=(190,190,200)),d.line([53,0,53,33],fill=(190,190,200)))),'chao'),30,57.3,dz=-40)
 V.lay(V.mask(lambda d:(d.rectangle([2*T,55.4*T,28*T,56.3*T],fill=255),d.rectangle([32*T,55.4*T,58*T,56.3*T],fill=255)),.1,3),V.tex([(58,122,140),(70,136,152),(82,150,164)]),(96,84,48))
 # quartel
 def barracks():
@@ -80,7 +80,7 @@ def deep():
     im=new(96,110); im.alpha_composite(tower(30,78,PINK,PJ,seed=3,slit=False),(15,0)); d=ImageDraw.Draw(im); c=48; y=im.height-6; d.pieslice([c-17,y-48,c+16,y-14],180,360,fill=(20,18,26),outline=GREYSTONE[2][:3],width=3); d.rectangle([c-15,y-31,c+14,y],fill=(20,18,26)); im.alpha_composite(stairs(34,5,SAND,up=False,dark=.0),(c-17,y-26)); return im
 V.at(deep(),52.6,14.4)
 # portal, fonte, quadro
-V.at(portal().crop((0,0,32,34)),PX,18.7); V.light(PX,18,5,(170,90,255),.35); V.at(board(),33.8,19.6); V.at(fountain(40),PX,27.4)
+V.at(portal(),PX,18.7); V.light(PX,18,5,(170,90,255),.35); V.at(board(),33.8,19.6); V.at(fountain(40),PX,27.4)
 for x,y in ((24.2,23.4),(35.8,23.4),(24.2,29.2),(35.8,29.2)): V.at(statue('rei',WHITE),x,y)
 # casas
 def flowers(im,y,n=3):
@@ -126,7 +126,7 @@ def shop():
     for i,x in enumerate(range(20,78,9)): c=((220,60,70),(90,200,230),(240,200,80),(120,210,110))[i%4]; d.ellipse([x,H-17,x+6,H-10],fill=c,outline=INK); d.rectangle([x+2,H-20,x+4,H-17],fill=(226,232,240))
     return im
 V.at(shop(),51.5,48.6); V.light(51.5,47.6,4.4,(200,170,255),.25); V.at(crystal(18,((110,60,170),(170,120,230),(230,206,255))),55.1,49.6); V.at(barrel(),47,48.7)
-V.at(lantern(),27.2,33.6) ; [V.at(lantern(),x,y) for x,y in ((24.4,41.4),(35.6,41.4),(24.4,47.6),(35.2,45.6))]
+V.at(lantern(),27.2,33.6) ; [V.at(lantern(),x,y) for x,y in ((24.5,41.4),(33.5,41.4),(24.5,47.6),(33.5,47.6))]
 # árvores de fora e de dentro
 for i,(x,y,w,c) in enumerate(((2,3,60,ORANGE),(7.5,1.9,46,YEL),(13.4,4.2,58,REDL),(20,3.4,44,YEL),(24.5,2.2,0,YEL),(37.5,3.4,50,ORANGE),(44,2.6,56,YEL),(49.6,4,48,REDL),(55,3.2,58,ORANGE),(.9,14,46,YEL),(.8,27,44,REDL),(59.2,15,46,ORANGE),(59.2,28,44,YEL),(.9,44,48,ORANGE),(59.2,44,46,REDL),(2,57.7,46,YEL),(8,58,40,REDL),(15,57.9,46,ORANGE),(22.6,58,38,YEL),(37.5,58,42,REDL),(44,57.8,46,YEL),(51,58,42,ORANGE),(57.6,57.7,46,REDL),(33.9,13.4,40,ORANGE),(25.9,12.4,38,YEL),(48.8,20.4,44,REDL),(55,20.6,40,YEL),(5,39.9,0,GRN))): 
     if w: V.at(leafball(w,int(w*.84),c,i+2,th=14),x,y)
@@ -137,4 +137,4 @@ V.at(person('james_v_baker',[(lambda r,g,b:(r>180)&(g<90),(190,40,52))],lambda d
 V.at(person('james_v_farmer',None,lambda d:(d.rectangle([10,19,15,23],fill=(222,210,184)),[d.rectangle([x,17,x+2,20],fill=(226,182,86),outline=(110,76,30)) for x in (4,19)])),33.8,50.2)
 V.at(person('james_v_man',None,lambda d:(d.rectangle([10,18,15,21],fill=(168,176,192)),d.line([20,6,20,24],fill=(150,106,60)),d.polygon([(19,7),(20,2),(21,7)],fill=(206,212,224)))),26.6,22.4)
 V.at(person('james_v_elder',[(blue,(104,130,92)),(white,(206,214,196))],lambda d:(d.line([20,8,20,24],fill=(112,80,48)),d.line([20,8,22,6],fill=(112,80,48)),d.point([(10,11),(13,10),(9,13)],fill=(92,140,64)))),10.6,18)
-V.at(person('james_v_boy',None,lambda d:d.line([17,19,22,14],fill=(190,146,90),width=2)),25.6,31.6); V.at(person('james_v_girl',None,lambda d:d.point((20,14),fill=(120,120,130))),34.4,27); V.at(_sheet('james_merchant_2').crop((0,0,16,16)),51,50.4)
+V.at(person('james_v_boy',None,lambda d:d.line([17,19,22,14],fill=(190,146,90),width=2)),25.6,31.6); V.at(person('james_v_girl',None,lambda d:d.point((20,14),fill=(120,120,130))),34.4,27); V.at(merchant(2),51,50.4)

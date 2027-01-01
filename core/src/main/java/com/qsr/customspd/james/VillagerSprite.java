@@ -9,19 +9,28 @@ import com.watabou.noosa.TextureFilm;
 public abstract class VillagerSprite extends MobSprite {
 
 	VillagerSprite(GeneralAsset asset) {
+		this(asset, 12, 15, 0);
+	}
+
+	VillagerSprite(GeneralAsset asset, int width, int height, int first) {
 		super();
 		texture(Asset.getAssetFilePath(asset));
-		TextureFilm frames = new TextureFilm(texture, 12, 15);
+		TextureFilm frames = new TextureFilm(texture, width, height);
 		idle = new Animation(1, true);
-		idle.frames(frames, 0, 0, 0, 1, 0, 0, 1, 1);
+		idle.frames(frames, first, first, first, first + 1, first, first, first + 1, first + 1);
 		run = new Animation(15, true);
-		run.frames(frames, 2, 3, 4, 5, 6, 7);
+		run.frames(frames, first + 2, first + 3, first + 4, first + 5, first + 6, first + 7);
 		attack = new Animation(8, false);
-		attack.frames(frames, 0, 0);
+		attack.frames(frames, first, first);
 		zap = attack.clone();
 		die = new Animation(4, false);
-		die.frames(frames, 0, 0);
+		die.frames(frames, first, first);
 		play(idle);
+	}
+
+	/** morador dos povoados, com a roupa e o que ele carrega: uma linha da folha por morador (tools/vilas/jogo.py) */
+	public static class Town extends VillagerSprite {
+		public Town(int row) { super(GeneralAsset.JAMES_V_POVOADOS, 26, 25, row * 8); }
 	}
 
 	/** runista: o Fabricante de Varinhas do Shattered com manto azul */
