@@ -53,5 +53,11 @@ Pedido do James (29/12): página com botões para ver todos os heróis no mesmo 
 - Uma folha `james_hero_*.png` nova entra sozinha no modo "Desenho do jogo". Para o modo Esqueleto, precisa de uma entrada em `roupas.json`.
 - Os ajustes de encaixe feitos na página ficam só no aparelho do James; ele copia o texto e manda na conversa.
 
+## Mãos dos heróis (James, 1/1/2027: "parece que eles ficam com a mão por fora")
+- Ele escolheu a mão pequena, fechada, junto do cinto, nos 11 heróis (o Clérigo não muda). Parado, andando e a mão de trás no ataque. Falta publicar.
+- Gerador: `/mnt/project-files/maos-herois/maos.py`, modo 1 (a folha anterior está em `base/`). No esqueleto é o campo `junto` das poses.
+- Os golpes por arma não mudam: lá os braços são desenhados pela arma. `exporta.js` deu os mesmos arquivos.
+- O redesenho maior do Lutador (meio-termo) foi recusado por ele no mesmo dia.
+
 ## Falta
 - Alquimista: a mão a mais do quadro 19 (ataque e conjurar) foi corrigida em 29/12 e vai junto na 1.13.

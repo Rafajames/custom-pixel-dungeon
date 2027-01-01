@@ -34,6 +34,11 @@ POSES[27] = base({capa: 3, perto: [2, 2], longe: [7, 1], me: [0, 9], g: 1});
 POSES[28] = base({capa: 2, perto: [2, 2], longe: [6, 1], me: [0, 8], g: 2});
 [0, 1, 3].forEach((n, k) => POSES[29 + k] = base({me: [3, 10], papel: n}));
 
+// mãos fechadas junto do corpo (1/1/2027): junto = [passo da mão de trás, passo da mão da frente (null = a do golpe)]
+[0, 1, 2, 3, 22].forEach(f => POSES[f].junto = [0, 0]);
+for (let i = 0; i < 8; i++) POSES[4 + i].junto = [[1,1,1,0,0,0,1,1][i], [0,0,0,-1,-1,-1,0,0][i]];
+for (let f = 17; f < 22; f++) POSES[f].junto = [0, null];
+
 const jogo = l => l.map(f => ({...POSES[f], f}));
 const arco = (n, alt) => Array.from({length: n}, (_, i) => -Math.round(alt * Math.sin(Math.PI * (i + .5) / n)));
 const ANIM = [
@@ -169,7 +174,9 @@ function montar(pose, o) {
   // braço da frente
   let [ax, ay] = p.md; const sl = R.bracoNu ? '4' : m('m');
   peca('braco', [11, 9 + dy]);
-  if (st == 'guarda') { px(11, 9 + dy, sl); px(12, 9 + dy, sl); px(12, 8 + dy, R.bracoNu ? '2' : m('r')); ax = 12; ay = 7 + dy; px(ax, ay, soco ? 's' : '1'); if (soco) px(ax + 1, ay, 'S'); }
+  const punho = (x, n) => { px(x, 11 + dy, soco ? 's' : '1'); if (n > 1) px(x + 1, 11 + dy, soco ? 'S' : '2'); };
+  if (p.junto && p.junto[1] !== null && !o.arma) { at.junta = [11, 11 + dy]; if (R.id == 'alchemist') punho(11, 1); else punho(10 + p.junto[1], 2); }
+  else if (st == 'guarda') { px(11, 9 + dy, sl); px(12, 9 + dy, sl); px(12, 8 + dy, R.bracoNu ? '2' : m('r')); ax = 12; ay = 7 + dy; px(ax, ay, soco ? 's' : '1'); if (soco) px(ax + 1, ay, 'S'); }
   else if (mago) {
     if (!p.livre) [ax, ay] = st == 'erguido' ? [11, 6] : st == 'golpe' ? [13, 9 + dy] : st == 'fim' ? [12, 10 + dy] : [ax, ay];
     for (let x = 11; x < ax; x++) { px(x, ay, 'm'); px(x, ay + 1, 'D'); }
@@ -190,7 +197,8 @@ function montar(pose, o) {
   }
   // mão de trás
   const [ex, ey] = p.me; peca('maoT', [ex + 1, ey]);
-  if (soco) { px(ex + 1, ey, 'S'); px(ex, ey, 's'); } else { px(ex + 1, ey, mago ? 'y' : m('m')); px(ex, ey, mago ? '1' : '2'); }
+  if (p.junto) { at.junta = [3 + p.junto[0], 11 + dy]; punho(2 + p.junto[0], 2); }
+  else if (soco) { px(ex + 1, ey, 'S'); px(ex, ey, 's'); } else { px(ex + 1, ey, mago ? 'y' : m('m')); px(ex, ey, mago ? '1' : '2'); }
   if (p.papel !== undefined) {
     peca('papel', [7, 10]);
     const pap = mago ? {l: '988b63', L: 'c5bc9f', s: 'e6dfc6'} : {l: BASE.l, L: BASE.L, s: BASE.s};
