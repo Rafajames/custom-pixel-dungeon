@@ -57,7 +57,7 @@ textarea{width:100%;min-height:84px;background:var(--som);color:var(--ink);borde
 <section class="faixa pain" id="comando"><div class="cent">
  <div class="lin" id="abas" style="margin-bottom:12px"></div>
  <div class="lin" id="anims"></div>
- <div id="grande" hidden><div class="lin" id="gmov"></div><div class="lin" id="gesc" style="margin-top:12px"></div><p id="gtxt" style="margin:12px 0 0" aria-live="polite"></p></div>
+ <div id="grande" hidden><div class="lin" id="gmov"></div><div class="lin" id="garm" style="margin-top:12px"></div><div class="lin" id="gesc" style="margin-top:12px"></div><p id="gtxt" style="margin:12px 0 0" aria-live="polite"></p></div>
  <div id="arsenal" hidden><div class="lin" id="combo" style="margin-bottom:12px"></div><div class="lin" id="escola" style="margin-bottom:12px"></div><div class="lin" id="vista"></div><p id="gnome" aria-live="polite"></p><div id="armario"></div></div>
  <div class="lin" style="margin-top:12px"><button id="toca">Pausar</button><button id="ant" aria-label="Quadro anterior">◀ Quadro</button><button id="prox" aria-label="Próximo quadro">Quadro ▶</button>
  <button id="vira" aria-pressed="false">Virar</button><span id="info" class="obs"></span></div>
@@ -95,9 +95,9 @@ textarea{width:100%;min-height:84px;background:var(--som);color:var(--ink);borde
 const $ = i => document.getElementById(i), NIVEIS = ['Sem armadura', 'Tecido', 'Couro', 'Malha', 'Escamas', 'Placas', 'Do herói', 'Dourada'];
 const PECAS = {cabeca: 'Cabeça', tronco: 'Tronco', braco: 'Braço da frente', mao: 'Mão da frente', maoT: 'Mão de trás', pernaP: 'Perna da frente', pernaL: 'Perna de trás', capa: 'Capa', aljava: 'Aljava', arma: 'Arma', papel: 'Pergaminho'};
 const AFASTA = {cabeca: [0, -5], tronco: [0, 0], braco: [5, -1], mao: [6, -1], arma: [9, -1], maoT: [-5, -1], pernaP: [-2, 4], pernaL: [3, 4], capa: [-6, 3], aljava: [-6, -3], papel: [0, 9]};
-let e = {anim: 'correr', modo: 'esqueleto', aba: 'grande', golpe: 'james_gloves', escola: 'fighter', vista: 'herois', combo: 5, gmov: 'combo', nivel: 1, roupa: '', cena: 'Esgoto', vel: 100, zoom: innerWidth < 600 ? 3 : 4, fora: ['druid_fogo', 'druid_gelo', 'druid_ar', 'druid_grama'], sel: 'fighter', peca: 'cabeca', so: false, aj: {}, separa: false, juntas: false, armas: false, vira: false, toca: !matchMedia('(prefers-reduced-motion:reduce)').matches};
-try { e = {...e, ...JSON.parse(localStorage.visualizador3 || '{}')}; } catch (x) {}
-const salva = () => { try { localStorage.visualizador3 = JSON.stringify(e); } catch (x) {} };
+let e = {anim: 'correr', modo: 'esqueleto', aba: 'grande', golpe: 'james_gloves', escola: 'fighter', vista: 'herois', combo: 5, gmov: 'combo', garm: 1, nivel: 1, roupa: '', cena: 'Esgoto', vel: 100, zoom: innerWidth < 600 ? 3 : 4, fora: ['druid_fogo', 'druid_gelo', 'druid_ar', 'druid_grama'], sel: 'fighter', peca: 'cabeca', so: false, aj: {}, separa: false, juntas: false, armas: false, vira: false, toca: !matchMedia('(prefers-reduced-motion:reduce)').matches};
+try { e = {...e, ...JSON.parse(localStorage.visualizador4 || '{}')}; } catch (x) {}
+const salva = () => { try { localStorage.visualizador4 = JSON.stringify(e); } catch (x) {} };
 let t = 0, marca = [], lista = [...ROUPAS], por = Object.fromEntries(lista.map(r => [r.id, r]));
 const px = {}, cenas = {};                       // folhas em pontos; fundos
 if (!por[e.sel]) e.sel = 'warrior';
@@ -188,7 +188,7 @@ function desenha() {
   $('info').textContent = `Quadro ${i + 1} de ${a.q.length}` + (a.jogo ? '' : ', movimento de teste, ainda não existe no jogo');
 }
 // ---------- Lutador grande, ao lado do de hoje, no mesmo cenário: 1 ponto do jogo = 6 pontos aqui
-let gfolha; const GMOV = [['combo', 'Combo de 5'], ['guarda', 'Em guarda'], ['correr', 'Correr'], ['pular', 'Pular'], ['ler', 'Ler'], ['mexer', 'Mexer'], ['bloquear', 'Bloquear'], ['cair', 'Cair'], ['vencer', 'Vitória'], ['poses', 'Ver as 36 poses']];
+let gfolha; const GMOV = [['combo', 'Combo de 5'], ['guarda', 'Em guarda'], ['correr', 'Correr'], ['ler', 'Ler'], ['mexer', 'Pegar item'], ['bloquear', 'Bloquear'], ['cair', 'Morrer'], ['vencer', 'Vitória'], ['poses', 'Ver as 30 poses']];
 const gcena = x => { x.setTransform(1, 0, 0, 1, 0, 0); x.imageSmoothingEnabled = false; x.save(); x.scale(6, 6); fundo(x, 64, 33, 18); x.restore(); if (e.vira) x.setTransform(-1, 0, 0, 1, 384, 0); };
 const GX = 126, GY = 166;                         // meio dos pés no palco
 function desenhaG() {
@@ -197,8 +197,8 @@ function desenhaG() {
   const [p, , ox, oy, acerta] = Q[i], z = 3, x = $('gN').getContext('2d'); gcena(x);
   const alvo = (x, on, bate) => { if (!on) return; x.save(); x.translate(GX + 148 + (bate ? 10 : 0), GY - 88); x.scale(-6, 6); if (bate) x.filter = 'brightness(2.6)'; x.drawImage(rato, 0, 0); x.restore(); };
   const luta = e.gmov == 'combo'; alvo(x, luta, acerta);
-  const sx = p % 6 * GW, sy = (p / 6 | 0) * GH, dx = GX - GQUADRIL[p] * z + ox * z, dy = GY - GCHAO * z - oy * z;
-  if (oy > 0 || p == 16) { x.fillStyle = 'rgba(0,0,0,.3)'; x.fillRect(GX - 27 + ox * z, GY - 3, 54, 3); }
+  const sx = p % 6 * GW, sy = ((p / 6 | 0) + 5 * e.garm) * GH, dx = GX - GQUADRIL[p] * z + ox * z, dy = GY - GCHAO * z - oy * z;
+  if (oy > 0) { x.fillStyle = 'rgba(0,0,0,.3)'; x.fillRect(GX - 27 + ox * z, GY - 3, 54, 3); }
   x.drawImage(gfolha, sx, sy, GW, GH, dx, dy, GW * z, GH * z);
   // o de hoje faz o que tiver parecido
   const y = $('gH').getContext('2d'), r = por.fighter; gcena(y); y.translate(GX - 48, GY - 90);
@@ -213,7 +213,7 @@ function desenhaG() {
     const a = ANIM.find(a => a.id == (e.gmov == 'correr' ? 'correr' : e.gmov == 'cair' ? 'morrer' : e.gmov == 'ler' ? 'ler' : e.gmov == 'mexer' ? 'mexer' : 'parado')) || ANIM[0];
     pinta(y, folha(r, a.q[indice(a)], 6).map((c, j) => c && [j % 16, j / 16 | 0, c]).filter(Boolean), 6);
   }
-  $('info').textContent = GPOSES[p] + (poses ? ` (pose ${p + 1} de 36)` : '');
+  $('info').textContent = GPOSES[p] + (poses ? ` (pose ${p + 1} de 30)` : '');
 }
 function lupa(a, i) {
   const r = por[e.sel], x = $('lupa').getContext('2d'), Z = 13, q = quadro(r, a, i), ox = 8, oy = 7;
@@ -237,6 +237,7 @@ function tudo() {
   document.querySelectorAll('body>section:not(#comando)').forEach(s => s.hidden = G);
   if (G) {
     $('gmov').replaceChildren(...GMOV.map(([k, n]) => bot(n, e.gmov == k, () => { e.gmov = k; t = 0; tudo(); })));
+    $('garm').replaceChildren(...GARMADURAS.map((n, i) => bot(n, e.garm == i, () => { e.garm = i; tudo(); })));
     $('gesc').hidden = e.gmov != 'combo'; $('gesc').replaceChildren(...Object.entries(ESCOLA).map(([k, [l]]) => bot(l, e.escola == k, () => { e.escola = k; t = 0; tudo(); })));
     $('gtxt').textContent = e.gmov == 'combo' ? 'Golpes: ' + GGOLPES[e.escola].map(g => g[0]).join(', ') + '.' : '';
   }

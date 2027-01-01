@@ -12,8 +12,8 @@ import com.watabou.noosa.Image;
 
 /**
  * TESTE (James, 29/12 e 1/1): Lutador em meio-termo, com o dobro do detalhe de hoje. Desligado no jogo; só a vitrine liga.
- * 24 poses que ele trouxe do Gemini e 12 que completam os movimentos do jogo, em quadros de 40x40, dois pontos do desenho para
- * cada ponto do jogo. Folha: tools/visualizador/grande/meio.py e completa.py.
+ * 30 poses (as do Gemini com as pernas refeitas e as que faltavam) em quadros de 40x40, dois pontos do desenho para cada ponto do
+ * jogo, um bloco para cada armadura (Hero.tier). Folha: tools/visualizador/grande/meio.py, completa.py e armaduras.py.
  * Os golpes são os mesmos de tools/visualizador/grande/grande.js: ao mudar um, mudar o outro.
  */
 public class BigArt extends Image {
@@ -24,13 +24,13 @@ public class BigArt extends Image {
 
 	private static final int W = 40, H = 40, FLOOR = 37;
 	/** coluna do quadril em cada pose: fica sempre no meio da casa */
-	private static final int[] HIP = {20, 20, 20, 21, 20, 21, 20, 20, 20, 21, 19, 19, 19, 18, 19, 20, 18, 21, 20, 21, 21, 18, 20, 20, 20, 21, 20, 20, 20, 20, 18, 18, 18, 20, 20, 21};
+	private static final int[] HIP = {20, 20, 20, 21, 20, 21, 20, 20, 20, 21, 19, 19, 19, 18, 19, 20, 21, 20, 20, 21, 20, 21, 20, 20, 20, 20, 20, 20, 20, 20};
 	private static final float DOTS = 2f;
 
 	/** preparar, contato, voltar, avanço: cinco golpes de cada luta */
 	private static final int[][] BRAWL = {{4, 7, 0, 5}, {6, 8, 4, 5}, {3, 12, 0, 7}, {6, 9, 4, 5}, {11, 10, 0, 6}};
 	private static final int[][] BOXING = {{5, 7, 5, 5}, {5, 11, 5, 5}, {6, 9, 5, 5}, {5, 8, 5, 5}, {11, 10, 0, 6}};
-	private static final int[][] MARTIAL = {{4, 17, 0, 4}, {13, 14, 13, 2}, {3, 12, 13, 7}, {13, 15, 13, 3}, {13, 16, 17, 5}};
+	private static final int[][] MARTIAL = {{4, 16, 0, 4}, {13, 14, 13, 2}, {3, 12, 13, 7}, {5, 11, 0, 5}, {13, 15, 13, 3}};
 
 	private static BigArt one;
 
@@ -53,10 +53,10 @@ public class BigArt extends Image {
 	static void strike(HeroSprite body, Hero hero, int part, int phase, float stepX, float stepY) {
 		int[] m = (hero.subClass == HeroSubClass.PUGILIST ? BOXING : hero.subClass == HeroSubClass.MARTIAL ? MARTIAL : BRAWL)[part];
 		float go = phase == 0 ? 0 : phase == 1 ? m[3] : m[3] / 2f;
-		get().show(body, m[phase], go * stepX, go * stepY - (m[phase] == 16 ? 2 : 0));
+		get().show(body, m[phase], go * stepX, go * stepY);
 	}
 
-	private static final int[] IDLE = {0, 0, 29, 28, 28, 0}, RUN = {18, 24, 25, 19, 26, 27};
+	private static final int[] IDLE = {0, 0, 0, 23, 24, 24, 24, 23}, RUN = {17, 18, 19, 20};
 
 	/** os outros movimentos, no lugar dos de hoje */
 	public enum Move { IDLE, RUN, DIE, OPERATE, READ, FLY }
@@ -72,19 +72,24 @@ public class BigArt extends Image {
 		}
 		float t = now - since;
 		int pose;
+		float up = 0;
 		switch (move) {
-			case RUN: pose = RUN[(int) (t * 14) % RUN.length]; break;
-			case DIE: pose = t < 0.15f ? 20 : t < 0.3f ? 33 : 34; break;
-			case OPERATE: pose = t % 0.4f < 0.2f ? 21 : 32; break;
-			case READ: pose = t < 0.12f ? 30 : 31; break;
-			case FLY: pose = 35; break;
-			default: pose = IDLE[(int) (now * 5) % IDLE.length];
+			case RUN: pose = RUN[(int) (t * 10) % RUN.length]; break;
+			case DIE:
+				//leva o golpe e vira a caveirinha, que cai e quica uma vez, como no jogo
+				pose = t < 0.15f ? 21 : t < 0.4f ? 28 : 29;
+				up = t < 0.15f ? 0 : t < 0.35f ? 14 * (1 - (t - 0.15f) * (t - 0.15f) * 25) : t < 0.5f ? 3 : 0;
+				break;
+			case OPERATE: pose = t % 0.25f < 0.125f ? 1 : 27; break;
+			case READ: pose = t < 0.12f ? 25 : 26; break;
+			case FLY: pose = 0; break;
+			default: pose = IDLE[(int) (now * 8) % IDLE.length];
 		}
-		get().show(body, pose, 0, 0);
+		get().show(body, pose, 0, -up);
 	}
 
 	private void show(HeroSprite body, int pose, float ox, float oy) {
-		int left = pose % 6 * W, top = pose / 6 * H;
+		int left = pose % 6 * W, top = (pose / 6 + 5 * ((Hero) body.ch).tier()) * H;
 		frame(texture.uvRect(left, top, left + W, top + H));
 		flipHorizontal = body.flipHorizontal;
 		updateFrame();

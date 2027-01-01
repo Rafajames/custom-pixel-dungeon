@@ -186,6 +186,9 @@ public class StrikeShow {
 		walk();
 	}
 
+	/** armadura da próxima cena, só no filme do Lutador novo */
+	private static com.qsr.customspd.items.armor.Armor wear;
+
 	private static void walk() {
 		//andar no meio do golpe e recomeçar o combo
 		attacks("antes de andar", 3, null, 0);
@@ -216,6 +219,7 @@ public class StrikeShow {
 				w.identify();
 				if (ranged) { w.quantity(20); w.collect(); far[0] = w; } else hold(w);
 			} else if (ranged) far[0] = shooter();
+			if (wear != null) Dungeon.hero.belongings.armor = wear;
 			SimShow.windows();
 			//sai de perto da parede e aproxima a câmera
 			Dungeon.hero.pos -= Dungeon.level.width() * 5;
@@ -235,22 +239,39 @@ public class StrikeShow {
 	}
 
 	/** Lutador em meio-termo (james/BigArt, teste): hoje, as três lutas e os outros movimentos */
+	private static void walk(String text, int go) {
+		SimShow.add("andar", () -> {
+			if (text != null) cut(text);
+			if (Dungeon.hero.handle(Dungeon.hero.pos + go)) Dungeon.hero.next();
+		}, () -> SimShow.inRoom() && Dungeon.hero.curAction == null && !Dungeon.hero.sprite.isMoving, 6);
+	}
+
 	private static void big() {
 		HeroSubClass[] subs = {HeroSubClass.NONE, HeroSubClass.PUGILIST, HeroSubClass.MARTIAL};
 		String[] names = {"Lutador", "Pugilista", "Mestre Marcial"};
 		SimShow.add("hoje", () -> com.qsr.customspd.james.BigArt.ON = false, () -> true, 1);
 		scene(HeroClass.FIGHTER, "Como é hoje", null, false, 0);
 		SimShow.add("novo", () -> com.qsr.customspd.james.BigArt.ON = true, () -> true, 1);
-		for (int i = 0; i < 3; i++) scene(HeroClass.FIGHTER, subs[i], names[i] + " novo", null, false, i == 1 ? 1 : 0);
-		SimShow.add("sem alvo", () -> { target.destroy(); target.sprite.killAndErase(); }, () -> true, 5);
-		for (int go : new int[]{5, -5}) SimShow.add("andar", () -> {
-			if (go > 0) cut("Correndo");
-			if (Dungeon.hero.handle(Dungeon.hero.pos + Dungeon.level.width() * 2 + go)) Dungeon.hero.next();
-		}, () -> SimShow.inRoom() && Dungeon.hero.curAction == null && !Dungeon.hero.sprite.isMoving, 8);
+		com.qsr.customspd.items.armor.Armor[] first = {new com.qsr.customspd.items.armor.ClothArmor(), new com.qsr.customspd.items.armor.MailArmor(), new com.qsr.customspd.items.armor.PlateArmor()};
+		for (int i = 0; i < 3; i++) {
+			com.qsr.customspd.items.armor.Armor a = first[i];
+			SimShow.add("armadura", () -> wear = a, () -> true, 1);
+			scene(HeroClass.FIGHTER, subs[i], names[i] + " novo", null, false, i == 1 ? 1 : 0);
+		}
+		SimShow.add("sem alvo", () -> { target.destroy(); target.sprite.killAndErase(); cut("Parado, respirando"); }, () -> true, 75);
+		walk("Correndo", 5);
+		walk(null, -5);
 		SimShow.add("ler", () -> { cut("Lendo"); ((HeroSprite) Dungeon.hero.sprite).read(); }, () -> true, 25);
-		SimShow.add("mexer", () -> { cut("Mexendo no chão"); Dungeon.hero.sprite.operate(Dungeon.hero.pos, () -> { }); }, () -> true, 30);
-		SimShow.add("pular", () -> { cut("Pulando"); Dungeon.hero.sprite.idle(); int c = Dungeon.hero.pos; Dungeon.hero.sprite.jump(c, c + 3, () -> Dungeon.hero.sprite.place(c + 3)); }, () -> true, 20);
-		SimShow.add("cair", () -> { cut("Caindo"); Dungeon.hero.sprite.die(); }, () -> true, 40);
+		SimShow.add("mexer", () -> { cut("Pegando um item"); Dungeon.hero.sprite.operate(Dungeon.hero.pos, () -> { }); }, () -> true, 25);
+		String[] dress = {"Sem armadura", "Tecido", "Couro", "Malha", "Escamas", "Placas", "Do herói", "Dourada (ancestral)"};
+		com.qsr.customspd.items.armor.Armor[] armor = {null, new com.qsr.customspd.items.armor.ClothArmor(), new com.qsr.customspd.items.armor.LeatherArmor(), new com.qsr.customspd.items.armor.MailArmor(),
+				new com.qsr.customspd.items.armor.ScaleArmor(), new com.qsr.customspd.items.armor.PlateArmor(), new com.qsr.customspd.items.armor.WarriorArmor(), new com.qsr.customspd.james.AncestralArmor()};
+		for (int i = 0; i < 8; i++) {
+			int n = i;
+			SimShow.add("vestir", () -> { Dungeon.hero.belongings.armor = armor[n]; Dungeon.hero.sprite.idle(); cut(dress[n]); }, () -> true, 28);
+			walk(null, n % 2 == 0 ? 4 : -4);
+		}
+		SimShow.add("cair", () -> { cut("Morte: vira a caveirinha"); Dungeon.hero.sprite.die(); }, () -> true, 50);
 		SimShow.add("cortar", () -> { SimShow.film = false; Game.fixedStep = 0; com.qsr.customspd.james.BigArt.ON = false; }, () -> true, 1);
 	}
 
