@@ -22,22 +22,30 @@
 package com.qsr.customspd.actors.mobs;
 
 import com.qsr.customspd.Assets;
+import com.qsr.customspd.Badges;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.Statistics;
+import com.qsr.customspd.actors.Actor;
 import com.qsr.customspd.actors.Char;
+import com.qsr.customspd.actors.blobs.Blob;
+import com.qsr.customspd.actors.blobs.Fire;
 import com.qsr.customspd.actors.blobs.Freezing;
 import com.qsr.customspd.actors.buffs.Blindness;
 import com.qsr.customspd.actors.buffs.Buff;
 import com.qsr.customspd.actors.buffs.Burning;
 import com.qsr.customspd.actors.buffs.Chill;
 import com.qsr.customspd.actors.buffs.Invisibility;
+import com.qsr.customspd.effects.CellEmitter;
 import com.qsr.customspd.effects.Lightning;
 import com.qsr.customspd.effects.Splash;
+import com.qsr.customspd.effects.TargetedCell;
+import com.qsr.customspd.effects.particles.ElmoParticle;
 import com.qsr.customspd.items.potions.PotionOfFrost;
 import com.qsr.customspd.items.potions.PotionOfLiquidFlame;
 import com.qsr.customspd.items.quest.Embers;
 import com.qsr.customspd.items.scrolls.ScrollOfRecharging;
 import com.qsr.customspd.items.scrolls.ScrollOfTransmutation;
+import com.qsr.customspd.items.trinkets.RatSkull;
 import com.qsr.customspd.items.wands.CursedWand;
 import com.qsr.customspd.items.weapon.enchantments.Shocking;
 import com.qsr.customspd.mechanics.Ballistica;
@@ -46,8 +54,13 @@ import com.qsr.customspd.scenes.GameScene;
 import com.qsr.customspd.sprites.CharSprite;
 import com.qsr.customspd.sprites.ElementalSprite;
 import com.qsr.customspd.utils.GLog;
+import com.watabou.noosa.Game;
+import com.watabou.noosa.audio.Music;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.Bundle;
+import com.watabou.utils.Callback;
+import com.watabou.utils.GameMath;
+import com.watabou.utils.PathFinder;
 import com.watabou.utils.Random;
 
 import java.util.ArrayList;
@@ -64,7 +77,7 @@ public abstract class Elemental extends Mob {
 		flying = true;
 	}
 
-	private boolean summonedALly;
+	protected boolean summonedALly;
 	
 	@Override
 	public int damageRoll() {
@@ -109,6 +122,12 @@ public abstract class Elemental extends Mob {
 		
 		return super.act();
 	}
+
+	@Override
+	public void die(Object cause) {
+		flying = false;
+		super.die(cause);
+	}
 	
 	@Override
 	protected boolean canAttack( Char enemy ) {
@@ -147,7 +166,7 @@ public abstract class Elemental extends Mob {
 		return damage;
 	}
 	
-	private void zap() {
+	protected void zap() {
 		spend( 1f );
 
 		Invisibility.dispel(this);
@@ -210,7 +229,7 @@ public abstract class Elemental extends Mob {
 		{
 			spriteClass = ElementalSprite.Fire.class;
 			
-			loot = new PotionOfLiquidFlame();
+			loot = PotionOfLiquidFlame.class;
 			lootChance = 1/8f;
 			
 			properties.add( Property.FIERY );
@@ -236,23 +255,159 @@ public abstract class Elemental extends Mob {
 		}
 	}
 	
-	//used in wandmaker quest
+	//used in wandmaker quest, a fire elemental with lower ACC/EVA/DMG, no on-hit fire
+	// and a unique 'fireball' style ranged attack, which can be dodged
 	public static class NewbornFireElemental extends FireElemental {
 		
 		{
 			spriteClass = ElementalSprite.NewbornFire.class;
-			
-			HT = 60;
-			HP = HT/2; //30
-			
+
 			defenseSkill = 12;
 			
-			EXP = 7;
-			
 			properties.add(Property.MINIBOSS);
+		}
 
-			//newborn elementals do not have ranged attacks
-			rangedCooldown = Integer.MAX_VALUE;
+		private int targetingPos = -1;
+
+		@Override
+		protected boolean act() {
+			//fire a charged attack instead of any other action, as long as it is possible to do so
+			if (targetingPos != -1 && state == HUNTING){
+				//account for bolt hitting walls, in case position suddenly changed
+				targetingPos = new Ballistica( pos, targetingPos, Ballistica.STOP_SOLID | Ballistica.STOP_TARGET ).collisionPos;
+				if (sprite != null && (sprite.visible || Dungeon.level.heroFOV[targetingPos])) {
+					sprite.zap( targetingPos );
+					return false;
+				} else {
+					zap();
+					return true;
+				}
+			} else {
+
+				if (state != HUNTING){
+					targetingPos = -1;
+				}
+
+				return super.act();
+			}
+		}
+
+		@Override
+		protected boolean canAttack( Char enemy ) {
+			if (super.canAttack(enemy)){
+				return true;
+			} else {
+				return rangedCooldown < 0 && new Ballistica( pos, enemy.pos, Ballistica.STOP_SOLID | Ballistica.STOP_TARGET ).collisionPos == enemy.pos;
+			}
+		}
+
+		protected boolean doAttack( Char enemy ) {
+
+			if (rangedCooldown > 0) {
+
+				return super.doAttack( enemy );
+
+			} else if (new Ballistica( pos, enemy.pos, Ballistica.STOP_SOLID | Ballistica.STOP_TARGET ).collisionPos == enemy.pos) {
+
+				//set up an attack for next turn
+				ArrayList<Integer> candidates = new ArrayList<>();
+				for (int i : PathFinder.NEIGHBOURS8){
+					int target = enemy.pos + i;
+					if (target != pos && new Ballistica(pos, target, Ballistica.STOP_SOLID | Ballistica.STOP_TARGET).collisionPos == target){
+						candidates.add(target);
+					}
+				}
+
+				if (!candidates.isEmpty()){
+					targetingPos = Random.element(candidates);
+
+					float delay = GameMath.gate(attackDelay(), (int)Math.ceil(Dungeon.hero.cooldown()), 3*attackDelay());
+
+					for (int i : PathFinder.NEIGHBOURS9){
+						if (!Dungeon.level.solid[targetingPos + i]) {
+							GameScene.targetedCell(targetingPos + i, delay);
+						}
+					}
+
+					GLog.n(Messages.get(this, "charging"));
+					spend(delay);
+					Dungeon.hero.interrupt();
+					return true;
+				} else {
+					rangedCooldown = 1;
+					return super.doAttack(enemy);
+				}
+
+
+			} else {
+
+				if (sprite != null && (sprite.visible || Dungeon.level.heroFOV[targetingPos])) {
+					sprite.zap( targetingPos );
+					return false;
+				} else {
+					zap();
+					return true;
+				}
+
+			}
+		}
+
+		@Override
+		protected void zap() {
+			if (targetingPos != -1) {
+				spend(1f);
+
+				Invisibility.dispel(this);
+
+				for (int i : PathFinder.NEIGHBOURS9) {
+					if (!Dungeon.level.solid[targetingPos + i]) {
+						CellEmitter.get(targetingPos + i).burst(ElmoParticle.FACTORY, 5);
+						if (Dungeon.level.water[targetingPos + i]) {
+							GameScene.add(Blob.seed(targetingPos + i, 2, Fire.class));
+						} else {
+							GameScene.add(Blob.seed(targetingPos + i, 8, Fire.class));
+						}
+
+						Char target = Actor.findChar(targetingPos + i);
+						if (target != null && target != this) {
+							Buff.affect(target, Burning.class).reignite(target);
+							if (target == Dungeon.hero){
+								Statistics.questScores[1] -= 200;
+							}
+						}
+					}
+				}
+				Sample.INSTANCE.play(Assets.Sounds.BURNING);
+			}
+
+			targetingPos = -1;
+			rangedCooldown = Random.NormalIntRange( 3, 5 );
+		}
+
+		@Override
+		public int attackSkill(Char target) {
+			if (!summonedALly) {
+				return 15;
+			} else {
+				return super.attackSkill(target);
+			}
+		}
+
+		@Override
+		public int damageRoll() {
+			if (!summonedALly) {
+				return Random.NormalIntRange(10, 12);
+			} else {
+				return super.damageRoll();
+			}
+		}
+
+		@Override
+		protected void meleeProc(Char enemy, int damage) {
+			//no fiery on-hit unless it is an ally summon
+			if (summonedALly) {
+				super.meleeProc(enemy, damage);
+			}
 		}
 
 		@Override
@@ -260,28 +415,51 @@ public abstract class Elemental extends Mob {
 			super.die(cause);
 			if (alignment == Alignment.ENEMY) {
 				Dungeon.level.drop( new Embers(), pos ).sprite.drop();
-				Statistics.questScores[1] = 2000;
+				//assign score here as player may choose to keep the embers
+				Statistics.questScores[1] += 2000;
 			}
 		}
 
 		@Override
 		public boolean reset() {
-			return true;
-		}
-		
-	}
-
-	//not a miniboss, fully HP, otherwise a newborn elemental
-	public static class AllyNewBornElemental extends NewbornFireElemental {
-
-		{
-			HP = HT;
-			properties.remove(Property.MINIBOSS);
+			return !summonedALly;
 		}
 
 		@Override
-		public boolean reset() {
-			return false;
+		public String description() {
+			String desc = super.description();
+
+			if (summonedALly){
+				desc += " " + Messages.get(this, "desc_ally");
+			} else {
+				desc += " " + Messages.get(this, "desc_boss");
+			}
+
+			return desc;
+		}
+
+		private static final String TARGETING_POS = "targeting_pos";
+
+		@Override
+		public void storeInBundle(Bundle bundle) {
+			super.storeInBundle(bundle);
+			bundle.put(TARGETING_POS, targetingPos);
+		}
+
+		@Override
+		public void restoreFromBundle(Bundle bundle) {
+			super.restoreFromBundle(bundle);
+			targetingPos = bundle.getInt(TARGETING_POS);
+		}
+	}
+
+	//not a miniboss, no ranged attack, otherwise a newborn elemental
+	public static class AllyNewBornElemental extends NewbornFireElemental {
+
+		{
+			rangedCooldown = Integer.MAX_VALUE;
+
+			properties.remove(Property.MINIBOSS);
 		}
 
 	}
@@ -291,7 +469,7 @@ public abstract class Elemental extends Mob {
 		{
 			spriteClass = ElementalSprite.Frost.class;
 			
-			loot = new PotionOfFrost();
+			loot = PotionOfFrost.class;
 			lootChance = 1/8f;
 			
 			properties.add( Property.ICY );
@@ -319,7 +497,7 @@ public abstract class Elemental extends Mob {
 		{
 			spriteClass = ElementalSprite.Shock.class;
 			
-			loot = new ScrollOfRecharging();
+			loot = ScrollOfRecharging.class;
 			lootChance = 1/4f;
 			
 			properties.add( Property.ELECTRIC );
@@ -336,8 +514,9 @@ public abstract class Elemental extends Mob {
 			}
 			
 			for (Char ch : affected) {
-				ch.damage( Math.round( damage * 0.4f ), Shocking.class );
+				ch.damage( Math.round( damage * 0.4f ), new Shocking() );
 				if (ch == Dungeon.hero && !ch.isAlive()){
+					Badges.validateDeathFromEnemyMagic();
 					Dungeon.fail(this);
 					GLog.n( Messages.capitalize(Messages.get(Char.class, "kill", name())) );
 				}
@@ -368,18 +547,44 @@ public abstract class Elemental extends Mob {
 		{
 			spriteClass = ElementalSprite.Chaos.class;
 			
-			loot = new ScrollOfTransmutation();
+			loot = ScrollOfTransmutation.class;
 			lootChance = 1f;
 		}
 		
 		@Override
 		protected void meleeProc( Char enemy, int damage ) {
-			CursedWand.cursedEffect(null, this, enemy);
+			Ballistica aim = new Ballistica(pos, enemy.pos, Ballistica.STOP_TARGET);
+			//TODO shortcutting the fx seems fine for now but may cause problems with new cursed effects
+			//of course, not shortcutting it means actor ordering issues =S
+			CursedWand.randomValidEffect(null, this, aim, false).effect(null, this, aim, false);
 		}
-		
+
+		@Override
+		protected void zap() {
+			spend( 1f );
+
+			Invisibility.dispel(this);
+			Char enemy = this.enemy;
+			//skips accuracy check, always hits
+			rangedProc( enemy );
+
+			rangedCooldown = Random.NormalIntRange( 3, 5 );
+		}
+
+		@Override
+		public void onZapComplete() {
+			zap();
+			//next(); triggers after wand effect
+		}
+
 		@Override
 		protected void rangedProc( Char enemy ) {
-			CursedWand.cursedEffect(null, this, enemy);
+			CursedWand.cursedZap(null, this, new Ballistica(pos, enemy.pos, Ballistica.STOP_TARGET), new Callback() {
+				@Override
+				public void call() {
+					next();
+				}
+			});
 		}
 	}
 	

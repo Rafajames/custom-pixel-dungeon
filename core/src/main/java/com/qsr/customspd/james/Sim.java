@@ -448,7 +448,7 @@ public class Sim {
 
 	/** os que não nascem em andar nenhum: missões, variações raras e fases próprias. Inimigo novo desses entra aqui. */
 	private static final Class<?>[] EXTRA = {
-			com.qsr.customspd.actors.mobs.Albino.class, com.qsr.customspd.actors.mobs.FetidRat.class, com.qsr.customspd.actors.mobs.CausticSlime.class,
+			com.qsr.customspd.actors.mobs.Albino.class, com.qsr.customspd.actors.mobs.FetidRat.class, com.qsr.customspd.actors.mobs.CausticSlime.class, com.qsr.customspd.actors.mobs.GnollExile.class, com.qsr.customspd.actors.mobs.HermitCrab.class,
 			com.qsr.customspd.actors.mobs.GnollTrickster.class, com.qsr.customspd.actors.mobs.GreatCrab.class, com.qsr.customspd.actors.mobs.Piranha.class,
 			com.qsr.customspd.actors.mobs.Bandit.class, com.qsr.customspd.actors.mobs.SpectralNecromancer.class, com.qsr.customspd.actors.mobs.Wraith.class,
 			com.qsr.customspd.actors.mobs.Statue.class, com.qsr.customspd.actors.mobs.ArmoredBrute.class, com.qsr.customspd.actors.mobs.DM201.class,

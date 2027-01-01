@@ -22,12 +22,15 @@
 package com.qsr.customspd.actors.mobs;
 
 import com.qsr.customspd.Dungeon;
+import com.qsr.customspd.Statistics;
 import com.qsr.customspd.actors.Char;
 import com.qsr.customspd.actors.blobs.ToxicGas;
 import com.qsr.customspd.actors.buffs.Buff;
 import com.qsr.customspd.actors.buffs.Burning;
 import com.qsr.customspd.actors.buffs.Cripple;
+import com.qsr.customspd.effects.FloatingText;
 import com.qsr.customspd.items.Generator;
+import com.qsr.customspd.sprites.CharSprite;
 import com.qsr.customspd.sprites.RotLasherSprite;
 import com.watabou.utils.Random;
 
@@ -36,15 +39,16 @@ public class RotLasher extends Mob {
 	{
 		spriteClass = RotLasherSprite.class;
 
-		HP = HT = 40;
+		HP = HT = 80;
 		defenseSkill = 0;
 
 		EXP = 1;
 
 		loot = Generator.Category.SEED;
-		lootChance = 1f;
+		lootChance = 0.75f;
 
 		state = WANDERING = new Waiting();
+		viewDistance = 1;
 
 		properties.add(Property.IMMOVABLE);
 		properties.add(Property.MINIBOSS);
@@ -52,8 +56,9 @@ public class RotLasher extends Mob {
 
 	@Override
 	protected boolean act() {
-		if (enemy == null || !Dungeon.level.adjacent(pos, enemy.pos)) {
-			HP = Math.min(HT, HP + 3);
+		if (HP < HT && (enemy == null || !Dungeon.level.adjacent(pos, enemy.pos))) {
+			sprite.showStatusWithIcon(CharSprite.POSITIVE, Integer.toString(Math.min(5, HT - HP)), FloatingText.HEALING);
+			HP = Math.min(HT, HP + 5);
 		}
 		return super.act();
 	}
@@ -66,6 +71,14 @@ public class RotLasher extends Mob {
 		} else {
 			super.damage(dmg, src);
 		}
+	}
+
+	@Override
+	public boolean attack(Char enemy, float dmgMulti, float dmgBonus, float accMulti) {
+		if (enemy == Dungeon.hero){
+			Statistics.questScores[1] -= 100;
+		}
+		return super.attack(enemy, dmgMulti, dmgBonus, accMulti);
 	}
 
 	@Override
@@ -82,22 +95,22 @@ public class RotLasher extends Mob {
 
 	@Override
 	protected boolean getCloser(int target) {
-		return true;
+		return false;
 	}
 
 	@Override
 	protected boolean getFurther(int target) {
-		return true;
+		return false;
 	}
 
 	@Override
 	public int damageRoll() {
-		return Random.NormalIntRange(8, 15);
+		return Random.NormalIntRange(10, 20);
 	}
 
 	@Override
 	public int attackSkill( Char target ) {
-		return 15;
+		return 25;
 	}
 
 	@Override
@@ -109,5 +122,12 @@ public class RotLasher extends Mob {
 		immunities.add( ToxicGas.class );
 	}
 
-	private class Waiting extends Mob.Wandering{}
+	private class Waiting extends Mob.Wandering{
+
+		@Override
+		protected boolean noticeEnemy() {
+			spend(TICK);
+			return super.noticeEnemy();
+		}
+	}
 }

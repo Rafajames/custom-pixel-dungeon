@@ -27,6 +27,8 @@ import com.qsr.customspd.actors.Char;
 import com.qsr.customspd.actors.hero.Hero;
 import com.qsr.customspd.actors.mobs.Acidic;
 import com.qsr.customspd.actors.mobs.Albino;
+import com.qsr.customspd.actors.mobs.GnollExile;
+import com.qsr.customspd.actors.mobs.HermitCrab;
 import com.qsr.customspd.actors.mobs.ArmoredBrute;
 import com.qsr.customspd.actors.mobs.Bandit;
 import com.qsr.customspd.actors.mobs.Bestiary;
@@ -60,7 +62,7 @@ public class DistortionTrap extends Trap{
 	}
 
 	private static final ArrayList<Class<?extends Mob>> RARE = new ArrayList<>(Arrays.asList(
-			Albino.class, CausticSlime.class,
+			Albino.class, GnollExile.class, HermitCrab.class, CausticSlime.class,
 			Bandit.class,
 			ArmoredBrute.class, DM201.class,
 			Elemental.ChaosElemental.class, Senior.class,

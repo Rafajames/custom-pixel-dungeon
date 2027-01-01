@@ -35,7 +35,7 @@ public class Creatures {
 		}
 	}
 
-	public static final Group RARE = new Group(MOBS, Tr.n("Rare enemies"), Albino.class, CausticSlime.class, Bandit.class, SpectralNecromancer.class, ArmoredBrute.class,
+	public static final Group RARE = new Group(MOBS, Tr.n("Rare enemies"), Albino.class, GnollExile.class, HermitCrab.class, CausticSlime.class, Bandit.class, SpectralNecromancer.class, ArmoredBrute.class,
 					DM201.class, Elemental.ChaosElemental.class, Senior.class, Acidic.class, TormentedSpirit.class, PhantomPiranha.class,
 					CrystalMimic.class, ArmoredStatue.class, RareMobs.RatQueen.class, RareMobs.ArmoredCrab.class, RareMobs.ChainWarden.class,
 					RareMobs.BoneLord.class, RareMobs.WebMatriarch.class, RareMobs.StormShaman.class, RareMobs.BronzeColossus.class,

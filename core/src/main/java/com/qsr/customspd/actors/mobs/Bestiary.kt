@@ -108,6 +108,10 @@ object Bestiary {
                 var cl = rotation[i]
                 if (cl == Rat::class.java) {
                     cl = Albino::class.java
+                } else if (cl == Gnoll::class.java) {
+                    cl = GnollExile::class.java
+                } else if (cl == Crab::class.java) {
+                    cl = HermitCrab::class.java
                 } else if (cl == Slime::class.java) {
                     cl = CausticSlime::class.java
                 } else if (cl == Thief::class.java) {

@@ -59,6 +59,8 @@ public class ShatteredCheck {
 		check("medalhas novas", new Part() { @Override public String run() { return badges(); } });
 		check("nome do heroi", new Part() { @Override public String run() { return heroName(); } });
 		check("diario de criaturas", new Part() { @Override public String run() { return creatures(); } });
+		check("encurralado luta", new Part() { @Override public String run() { return cornered(); } });
+		check("inimigos raros novos", new Part() { @Override public String run() { return rareEnemies(); } });
 		check("bandoleira", new Part() {
 			@Override public String run() { return new PotionBandolier().canHold(new Waterskin()) ? "" : " nao guarda o cantil"; }
 		});
@@ -235,5 +237,48 @@ public class ShatteredCheck {
 		String shown = Dungeon.hero.name();
 		Dungeon.hero.customName = old;
 		return shown.equals("Teste") && info.heroName().equals("Teste") ? "" : " nome=" + shown + " guardado=" + info.customName;
+	}
+
+	/** um turno do inimigo, sem esperar a vez dele */
+	private static void turn(Mob mob) throws Exception {
+		java.lang.reflect.Method act = Mob.class.getDeclaredMethod("act");
+		act.setAccessible(true);
+		act.invoke(mob);
+	}
+
+	private static String cornered() throws Exception {
+		Hero hero = Dungeon.hero;
+		Rat rat = new Rat();
+		rat.pos = spot(hero.pos);
+		if (rat.pos < 0) return " sem espaco para o teste";
+		GameScene.add(rat);
+		int hp = hero.HP;
+		rat.state = rat.FLEEING;
+		rat.rooted = true;
+		for (int i = 0; i < 3 && rat.state == rat.FLEEING; i++) turn(rat);
+		String bad = rat.state == rat.HUNTING ? "" : " parado, sem lutar";
+		rat.destroy();
+		if (rat.sprite != null) rat.sprite.killAndErase();
+		hero.HP = hp;
+		return bad;
+	}
+
+	private static String rareEnemies() throws Exception {
+		Hero hero = Dungeon.hero;
+		com.qsr.customspd.actors.mobs.GnollExile exile = new com.qsr.customspd.actors.mobs.GnollExile();
+		exile.pos = spot(hero.pos);
+		if (exile.pos < 0) return " sem espaco para o teste";
+		String bad = exile.state == exile.PASSIVE ? "" : " exilado nasce bravo";
+		GameScene.add(exile);
+		int hp = hero.HP;
+		turn(exile);
+		if (exile.state != exile.PASSIVE || hero.HP != hp) bad += " exilado ataca sem motivo";
+		exile.damage(1, hero);
+		turn(exile);
+		if (exile.state != exile.HUNTING) bad += " exilado nao reage ao golpe";
+		exile.destroy();
+		if (exile.sprite != null) exile.sprite.killAndErase();
+		hero.HP = hp;
+		return bad;
 	}
 }

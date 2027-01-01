@@ -1080,6 +1080,11 @@ public class GameScene extends PixelScene {
 		scene.overFogEffects.add( effect );
 	}
 	
+	/** marca vermelha no chão: o golpe cai ali daqui a delay turnos */
+	public static void targetedCell( int pos, float delay ) {
+		effect( new com.qsr.customspd.effects.TargetedCell( pos, 0xFF4444, Actor.now() + delay ) );
+	}
+
 	public static Ripple ripple( int pos ) {
 		if (scene != null) {
 			Ripple ripple = (Ripple) scene.ripples.recycle(Ripple.class);

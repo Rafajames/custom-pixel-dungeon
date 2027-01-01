@@ -26,16 +26,11 @@ import com.qsr.customspd.Statistics;
 import com.qsr.customspd.actors.Char;
 import com.qsr.customspd.actors.blobs.Blob;
 import com.qsr.customspd.actors.blobs.ToxicGas;
-import com.qsr.customspd.actors.buffs.Amok;
 import com.qsr.customspd.actors.buffs.Burning;
-import com.qsr.customspd.actors.buffs.Dread;
-import com.qsr.customspd.actors.buffs.Paralysis;
-import com.qsr.customspd.actors.buffs.Sleep;
-import com.qsr.customspd.actors.buffs.Terror;
-import com.qsr.customspd.actors.buffs.Vertigo;
 import com.qsr.customspd.plants.Rotberry;
 import com.qsr.customspd.scenes.GameScene;
 import com.qsr.customspd.sprites.RotHeartSprite;
+import com.watabou.utils.PathFinder;
 import com.watabou.utils.Random;
 
 public class RotHeart extends Mob {
@@ -73,7 +68,15 @@ public class RotHeart extends Mob {
 
 	@Override
 	public int defenseProc(Char enemy, int damage) {
-		GameScene.add(Blob.seed(pos, 20, ToxicGas.class));
+		//rot heart spreads less gas in enclosed spaces
+		int openNearby = 0;
+		for (int i : PathFinder.NEIGHBOURS8){
+			if (!Dungeon.level.solid[pos+i]){
+				openNearby++;
+			}
+		}
+
+		GameScene.add(Blob.seed(pos, 5 + 3*openNearby, ToxicGas.class));
 
 		return super.defenseProc(enemy, damage);
 	}
@@ -102,7 +105,8 @@ public class RotHeart extends Mob {
 	public void die(Object cause) {
 		super.die(cause);
 		Dungeon.level.drop( new Rotberry.Seed(), pos ).sprite.drop();
-		Statistics.questScores[1] = 2000;
+		//assign score here as player may choose to keep the rotberry seed
+		Statistics.questScores[1] += 2000;
 	}
 
 	@Override
@@ -126,13 +130,13 @@ public class RotHeart extends Mob {
 	}
 	
 	{
-		immunities.add( Paralysis.class );
-		immunities.add( Amok.class );
-		immunities.add( Sleep.class );
+		immunities.add( com.qsr.customspd.actors.buffs.Paralysis.class );
+		immunities.add( com.qsr.customspd.actors.buffs.Amok.class );
+		immunities.add( com.qsr.customspd.actors.buffs.Sleep.class );
+		immunities.add( com.qsr.customspd.actors.buffs.Terror.class );
+		immunities.add( com.qsr.customspd.actors.buffs.Dread.class );
+		immunities.add( com.qsr.customspd.actors.buffs.Vertigo.class );
 		immunities.add( ToxicGas.class );
-		immunities.add( Terror.class );
-		immunities.add( Dread.class );
-		immunities.add( Vertigo.class );
 	}
 
 }
