@@ -135,6 +135,8 @@ public class ShatteredCheck {
 				Ballistica bolt = new Ballistica(home, rat.pos, Ballistica.MAGIC_BOLT);
 				try {
 					if (e.valid(wand, hero, bolt, good == 1)) {
+						//como no jogo: o tiro sorteia a varinha e mira o cone antes do efeito
+						if (name.equals("RandomWand")) e.FX(wand, hero, bolt, new Callback() { @Override public void call() { } });
 						e.effect(wand, hero, bolt, good == 1);
 						n++;
 					}
