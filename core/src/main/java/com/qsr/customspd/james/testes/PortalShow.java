@@ -16,6 +16,7 @@ import com.qsr.customspd.scenes.PixelScene;
 import com.qsr.customspd.tiles.DungeonTilemap;
 import com.qsr.customspd.ui.Window;
 import com.watabou.noosa.Camera;
+import com.watabou.noosa.ColorBlock;
 import com.watabou.noosa.Game;
 import com.watabou.noosa.Gizmo;
 import com.watabou.utils.PathFinder;
@@ -24,7 +25,8 @@ import java.util.Arrays;
 
 /**
  * Prévia dos portais (JAMES_VITRINE=portais): em cada povoado e no andar de um chefe, o herói anda até o portal, entra
- * nele e sai no lugar seguinte. Também confere que a viagem termina no andar certo e que o herói volta inteiro.
+ * nele e sai pelo portal da vila seguinte; no fim volta do chefe para a vila inicial. Confere que a viagem termina no andar
+ * certo e que o herói sai inteiro, na frente do portal.
  */
 public class PortalShow {
 
@@ -32,7 +34,9 @@ public class PortalShow {
 
 	private static final int WALK = 45, TOUCH = 110, ENTER = 116;
 	private static boolean started, asked;
-	private static int stop = 0, frame = 0, wait = 0, shot = 0;
+	/** quadros filmando o herói sair do portal da vila */
+	private static final int OUT = 65;
+	private static int stop = 0, frame = 0, wait = 0, shot = 0, out = 0;
 	private static Portal portal;
 
 	public static boolean busy() {
@@ -53,6 +57,10 @@ public class PortalShow {
 		}
 		arrived();
 		String key = place(stop);
+		if (stop > 0 && out < OUT && (key == null || Towns.isTown(key))) {
+			if (Game.scene() instanceof GameScene && Dungeon.level != null) comingOut(dir);
+			return;
+		}
 		if (key == null) {
 			Game.fixedStep = 0;
 			AutoTest.log("OK previa portais");
@@ -104,6 +112,18 @@ public class PortalShow {
 		Camera.main.zoom(5);
 		Camera.main.snapTo((portal.pos % l.width() + 0.5f) * DungeonTilemap.SIZE, (portal.pos / l.width() + 1) * DungeonTilemap.SIZE);
 		if (frame == WALK) GameScene.handleCell(portal.pos + l.width());
+		//no andar do chefe aparece inimigo no caminho: o herói já fica na frente do portal
+		if (frame == WALK + 20 && !Towns.isTown(key)) {
+			for (Mob m : l.mobs.toArray(new Mob[0])) if (m != portal) {
+				m.destroy();
+				if (m.sprite != null) m.sprite.killAndErase();
+			}
+			hero.interrupt();
+			hero.sprite.interruptMotion();
+			hero.pos = portal.pos + l.width();
+			hero.sprite.place(hero.pos);
+			hero.sprite.idle();
+		}
 		if (frame == TOUCH) {
 			AutoTest.log((l.adjacent(hero.pos, portal.pos) ? "OK " : "FALHA ") + "ao lado do portal em " + key);
 			portal.interact(hero);
@@ -113,11 +133,44 @@ public class PortalShow {
 			String next = place(stop + 1);
 			stop++;
 			wait = 0;
-			if (next == null) next = Towns.KEYS[2];
+			out = 0;
+			if (next == null) next = Towns.KEYS[0];
 			Portal.travel(next);
 			ending = next;
 		}
 		if (frame >= 20 && (frame < TOUCH || frame > TOUCH + 4)) grab(dir);
+	}
+
+	/** a chegada: sem mexer em nada, só filma o herói saindo, e confere no fim */
+	private static void comingOut(String dir) {
+		Hero hero = Dungeon.hero;
+		Level l = Dungeon.level;
+		if (++out == 1) {
+			portal = null;
+			for (Mob m : l.mobs) if (m instanceof Portal) portal = (Portal) m;
+			boolean leaving = false;
+			for (Gizmo g : Game.scene().snapshot()) if (g instanceof Portal.Leaving) leaving = true;
+			AutoTest.log((leaving && portal != null && Towns.isTown(Dungeon.levelName) ? "OK " : "FALHA ") + "portal de saida: " + Dungeon.levelName);
+		}
+		if (portal == null) return;
+		look(l);
+		grab(dir);
+		if (out < OUT) return;
+		boolean closed = true;
+		for (Gizmo g : Game.scene().snapshot()) if (g instanceof Portal.Leaving) closed = false;
+		int same = 0;
+		for (Mob m : l.mobs) if (m.pos == hero.pos) same++;
+		boolean whole = hero.sprite.visible && hero.sprite.scale.x == 1 && Math.abs(hero.sprite.x - hero.sprite.worldToCamera(hero.pos).x) < 1;
+		AutoTest.log((closed && whole && same == 0 && hero.ready && l.passable[hero.pos] && l.adjacent(hero.pos, portal.pos) ? "OK " : "FALHA ")
+				+ "na frente do portal de " + Dungeon.levelName + ": passo " + (hero.pos - portal.pos) + " largura " + l.width()
+				+ " inteiro=" + whole + " livre=" + hero.ready + " em cima de " + same);
+		frame = TOUCH - 8;
+	}
+
+	private static void look(Level l) {
+		for (Gizmo g : Game.scene().snapshot()) if (g != null && !(g instanceof Window) && g.camera == PixelScene.uiCamera && !(g instanceof ColorBlock)) g.visible = false;
+		Camera.main.zoom(5);
+		Camera.main.snapTo((portal.pos % l.width() + 0.5f) * DungeonTilemap.SIZE, (portal.pos / l.width() + 1) * DungeonTilemap.SIZE);
 	}
 
 	private static String ending;

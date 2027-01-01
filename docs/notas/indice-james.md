@@ -182,7 +182,7 @@ Notas: [regioes-andares.md](regioes-andares.md), [cenario.md](cenario.md), [equi
 | `WndRegion` | Menu dos andares: mapa da região |
 | `MapWnd` | Base das duas janelas de mapa |
 | `WndFloors` | Atalho de teste para escolher andar |
-| `Portal` | Portal arcano da vila, dos povoados, do chefe e de volta para a vila depois do mini chefe (`WndHome`): arco, redemoinho e o herói entrando (`travel`) |
+| `Portal` | Portal arcano da vila, dos povoados, do chefe e de volta para a vila depois do mini chefe (`WndHome`): arco, redemoinho, o herói entrando (`travel`) e saindo pelo portal da vila (`arrive`, `leave`) |
 | `HardFloors` | Andares puxados: um andar comum mais difícil entre dois chefes ou mini chefes |
 | `Scaling` | Força dos inimigos andar a andar |
 | `NewMobs` | Cinco inimigos novos, um por região |
@@ -315,7 +315,7 @@ Não mudam a partida. Nota: [publicacao-ci.md](publicacao-ci.md). As prévias ro
 | `testes/StaffShow` | Prévia dos disparos do cajado. Vitrines `cajado` e `meteoro` |
 | `testes/ExclusiveShow` | Prévia e conferência dos talentos de um personagem só. Vitrines `exclusivo_SPECTRAL` e `exclusivo_WARRIOR` |
 | `testes/TextShow` | Fotos dos textos dos poderes, dos Ajustes, das árvores de talentos e das fichas dos talentos de um personagem só. Vitrine `textos` |
-| `testes/PortalShow` | Prévia dos portais: entra em cada um e confere onde sai. Vitrine `portais` |
+| `testes/PortalShow` | Prévia dos portais: entra em cada um e confere que sai pelo portal da vila seguinte. Vitrine `portais` |
 | `testes/TownShow` | Prévia dos povoados. Vitrine `povoados` |
 | `testes/WindShow` | Prévia do vento da Druida. Vitrine `vento` |
 

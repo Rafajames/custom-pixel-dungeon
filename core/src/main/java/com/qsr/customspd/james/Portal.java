@@ -296,6 +296,7 @@ public class Portal extends NPC {
 			}
 			if (t >= END) {
 				gone = true;
+				arriving = Towns.isTown(floor);
 				WndRegion.go(floor);
 			}
 		}
@@ -319,6 +320,136 @@ public class Portal extends NPC {
 			super.destroy();
 			bar.killAndErase();
 			tip.killAndErase();
+		}
+	}
+
+	/** o herói entrou num portal que leva a uma vila: ele sai pelo portal de lá (James, 01/01) */
+	private static volatile boolean arriving;
+	/** portal da vila de onde o herói ainda vai sair, quando a tela abrir */
+	private static volatile Portal exit;
+
+	/** chamado a cada troca de andar: quem veio por portal aparece na frente do portal da vila; os outros, onde já iam */
+	public static int arrive(Level level, int pos) {
+		boolean by = arriving;
+		arriving = false;
+		exit = null;
+		if (!by || !Towns.isTown(Dungeon.levelName)) return pos;
+		ensure(level, pos);
+		for (Mob mob : level.mobs) {
+			if (!(mob instanceof Portal)) continue;
+			int w = level.width();
+			//de preferência embaixo do arco, que é a frente dele
+			for (int step : new int[]{w, w - 1, w + 1, -1, 1, -w, -w - 1, -w + 1}) {
+				int cell = mob.pos + step;
+				if (!level.insideMap(cell) || !level.passable[cell] || level.findMob(cell) != null || level.getTransition(cell) != null) continue;
+				exit = (Portal) mob;
+				return cell;
+			}
+		}
+		return pos;
+	}
+
+	/** a tela da vila abriu: se o herói veio por portal, mostra ele saindo; devolve false se não é o caso */
+	public static boolean leave() {
+		Portal p = exit;
+		exit = null;
+		if (p == null || p.sprite == null || Dungeon.hero.sprite == null || !Dungeon.hero.isAlive()
+				|| !Dungeon.level.mobs.contains(p) || !Dungeon.level.adjacent(p.pos, Dungeon.hero.pos)) return false;
+		GameScene.show(new Leaving(p));
+		return true;
+	}
+
+	/** o contrário de Entering: clarão no redemoinho, o herói cresce lá dentro e corre até a casa da frente */
+	public static class Leaving extends Window {
+		private static final float OPEN = 0.7f, TALL = 0.8f, WIDE = 0.9f, GROW = 1.2f, END = 1.6f;
+
+		private final CharSprite hero, arch;
+		private final PointF to, door, core;
+		private final ColorBlock bar;
+		private float t;
+		private boolean flashed, gone;
+
+		public Leaving(Portal portal) {
+			super();
+			chrome.visible = false;
+			shadow.visible = false;
+			hero = Dungeon.hero.sprite;
+			arch = portal.sprite;
+			hero.turnTo(portal.pos, Dungeon.hero.pos);
+			hero.parent.bringToFront(hero);
+			hero.origin.set(hero.width / 2, hero.height / 2);
+			hero.visible = false;
+			to = hero.center();
+			PointF c = arch.center();
+			door = new PointF(c.x, c.y + 9);
+			core = new PointF(c.x, c.y - 2);
+			bar = new ColorBlock(1, 1, Entering.WHITE_BAR);
+			bar.visible = false;
+			GameScene.effect(bar);
+		}
+
+		@Override public void onBackPressed() {}
+
+		@Override
+		public void update() {
+			super.update();
+			if (gone) return;
+			t += Math.min(Game.elapsed, 0.05f); //o primeiro quadro depois de carregar é longo
+			if (t < OPEN) return;
+			if (t >= END) {
+				gone = true;
+				hide();
+				return;
+			}
+			if (t < TALL) line(0, 3, 10);
+			else if (t < WIDE) line(0, 9, 2);
+			else {
+				bar.visible = false;
+				if (!flashed) {
+					flashed = true;
+					hero.visible = true;
+					hero.runInPlace();
+					Sample.INSTANCE.play(Assets.Sounds.TELEPORT);
+					for (int i = 0; i < 7; i++) {
+						float a = Random.Float(6.283f), v = Random.Float(18, 40);
+						Fx.dot(core.x, core.y, (float) Math.cos(a) * v, (float) Math.sin(a) * v, i % 3 == 0 ? Entering.LILAC : Entering.PINK, 2, Random.Float(0.35f, 0.6f));
+					}
+				}
+				if (t < GROW) {
+					float p = (t - WIDE) / (GROW - WIDE);
+					at(core, door, p, 0.2f + 0.8f * p);
+				} else at(door, to, (t - GROW) / (END - GROW), 1);
+			}
+			float glow = Math.max(0, 0.25f * (1 - Math.abs(t - WIDE) / 0.2f));
+			if (glow > 0) arch.tint(Entering.LILAC, glow);
+			else arch.resetColor();
+		}
+
+		private void at(PointF a, PointF b, float p, float scale) {
+			hero.scale.set(scale);
+			hero.x = a.x + (b.x - a.x) * p - hero.width / 2;
+			hero.y = a.y + (b.y - a.y) * p - hero.height / 2;
+		}
+
+		private void line(float dy, float w, float h) {
+			bar.visible = true;
+			bar.size(w, h);
+			bar.x = core.x - w / 2;
+			bar.y = core.y + dy - h / 2;
+		}
+
+		/** acabou, ou a janela foi fechada no meio: o herói fica inteiro na casa dele */
+		@Override
+		public void destroy() {
+			super.destroy();
+			bar.killAndErase();
+			if (arch.parent != null) arch.resetColor();
+			hero.visible = true;
+			hero.scale.set(1);
+			if (hero.parent != null && Dungeon.level != null && Dungeon.hero != null && Dungeon.hero.sprite == hero) {
+				hero.place(Dungeon.hero.pos);
+				hero.idle();
+			}
 		}
 	}
 
