@@ -317,7 +317,11 @@ public class CharSprite extends MovieClip implements Tweener.Listener, MovieClip
 
 	public void die() {
 		sleeping = false;
+		//quem morre no meio do próprio golpe (o virote do herói ainda voava) não termina a animação: sem isto a vez nunca passa
+		boolean midAct = ch != null && com.qsr.customspd.actors.Actor.isActing(ch)
+				&& curAnim != null && (curAnim == attack || curAnim == zap || curAnim == operate);
 		play( die );
+		if (midAct) ch.next();
 
 		hideEmo();
 		

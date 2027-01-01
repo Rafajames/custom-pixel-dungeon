@@ -712,14 +712,14 @@ public class Explorador {
 			if (pendingField == null) {
 				pendingField = com.qsr.customspd.james.boss.BossMob.class.getDeclaredField("pending");
 				pendingField.setAccessible(true);
-				rocksField = com.qsr.customspd.actors.mobs.DM300.FallingRockBuff.class.getDeclaredField("rockPositions");
+				rocksField = com.qsr.customspd.actors.mobs.DelayedRockFall.class.getDeclaredField("rockPositions");
 				rocksField.setAccessible(true);
 			}
 			for (Mob m : new ArrayList<>(Dungeon.level.mobs)) {
 				if (m.alignment != Char.Alignment.ENEMY) continue;
 				if (m instanceof com.qsr.customspd.james.boss.BossMob) out.addAll((ArrayList<Integer>) pendingField.get(m));
 				for (Buff b : m.buffs()) {
-					if (!(b instanceof com.qsr.customspd.actors.mobs.DM300.FallingRockBuff)) continue;
+					if (!(b instanceof com.qsr.customspd.actors.mobs.DelayedRockFall)) continue;
 					int[] rocks = (int[]) rocksField.get(b);
 					if (rocks != null) for (int c : rocks) out.add(c);
 				}
