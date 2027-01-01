@@ -96,3 +96,9 @@ Missões de matar (James, 26/12: "mais específica, tipo um inimigo específico"
 - **Runa de Teleporte** (publicada em 27/12): 300 turnos por carga (eram 60). Só com as 10 cargas ela abre o menu das vilas (`WndRuneTown`):
   ida sem volta, gasta as 10, não abre durante a luta com um chefe. Gastar todas foi escolha do Claude.
   James, 27/12: ir à vila é só uma opção. No menu, o uso comum vem primeiro e há um "Agora não"; fechar não gasta nada. Continua vindo do Mestre Teobaldo.
+
+## As outras quatro vilas refeitas (01/01, em branch; prévia enviada, esperando o ok do James)
+- James, 01/01: "Essas vilas não tem esforço nenhum". Ele gerou uma arte no Gemini para cada uma; a prévia segue essas artes.
+- `tools/vilas/`: `pecas.py` (casas, telhados, torres, muralhas, árvores, moradores) e um arquivo por vila. Prévia: `python3 -W ignore tools/vilas/montar.py PASTA`.
+- Nada disso está no jogo ainda. Falta: casas ocupadas no mapa, interiores, telhado que some, saídas, moradores com desenho próprio andando
+  (hoje só o quadro parado), trocar os mapas de texto de `PovoadoLevel`, quadro de avisos, portal e testes.
