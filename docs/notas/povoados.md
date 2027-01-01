@@ -12,11 +12,23 @@
   e o herói sugado para dentro, como no vídeo que ele mandou. Desenho em `tools/make_portal.py`, prévia `vitrine=portais`.
   O portal demoníaco da arena do Lorde Demônio (`boss/Props`) é outra coisa e ficou como estava.
 
-## Casas na vila inicial (aprovadas pelo James em 31/12, versão 1.15)
+## Casas na vila antiga (até a 1.16; aprovadas pelo James em 31/12, versão 1.15)
 - James: a alquimista e o Mestre Teobaldo com casa própria, aproveitando as vagas.
 - Alquimista: casa comprida de piso de pedra, ao lado da forja. Teobaldo: casa da bola de cristal, ao lado do templo.
 - Móveis copiados da própria vila (`tools/make_casas_vila.py`). Móvel dentro de casa usa o terreno `SIGN` (sólido e sem neve em cima).
 - Continuam na rua: Padeira, Avaliador, Velho Anselmo e os outros. Não há mais casa vaga.
+
+## Vila inicial grande (versão 1.17; prévia aprovada pelo James em 31/12)
+- Pedido dele: vila maior, mais casas, casa vista por fora e o interior só ao entrar; saídas da vila; comida na taverna e na padaria, e
+  a alquimista sem vender. **Sem nomes escritos nos lugares.** Os donos das casas ele deixou o Claude escolher.
+- `tools/make_vila_maior.py` faz tudo (mapa 54x49, `dungeon/Vila_*.png`, `Vila_mapa.txt` e a `Town` do `dungeon.json`). As posições de
+  moradores, portal e quadro estão repetidas em `Villager.ensure`, `Portal.ensure`, `Priestess.ensure` e `WndQuestBoard`.
+- `james/Vila.java`: telhados por cima de tudo, somem na casa em que o herói está. Sem névoa na vila; tudo já conhecido.
+- Chegada na praça (`CustomLevel.entrance`). O fim das estradas é a saída "superfície": avisa que não dá para sair ainda; com o Amuleto,
+  termina o jogo.
+- `james/Cozinha.java`: Taverneiro (ração, peixe e as bebidas) e Padeira (pastel e três tortas). Comida a preço de loja.
+- Lojistas dentro de casa; os outros moradores na rua. Os desenhos `Town_*.png` antigos são a fonte do gerador: não apagar.
+- Teste: `vitrine=vila`.
 
 ## Preferências do James
 - Nomes sem acento no mapa (a fonte mostra "?" no "ú").

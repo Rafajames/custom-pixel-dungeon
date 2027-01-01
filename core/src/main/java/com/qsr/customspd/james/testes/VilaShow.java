@@ -160,6 +160,8 @@ public class VilaShow {
 					place(hero, i == 0 ? 26 : 45, i == 0 ? 39 : 18);
 					tap(hero, Vila.cell(ROADS[i][0], ROADS[i][1]));
 				}
+				//o caminho guardado de antes do teletransporte do teste atrapalha o primeiro toque: toca de novo, como o jogador faria
+				if (frame == out + 5 + i * 150 && hero.pos == Vila.cell(i == 0 ? 26 : 45, i == 0 ? 39 : 18)) tap(hero, Vila.cell(ROADS[i][0], ROADS[i][1]));
 				if (frame == out + 20 + i * 150) capture(dir + "/vila_portao_" + i + ".png");
 				if (frame == out + 140 + i * 150) {
 					expect(WndMessage.class);

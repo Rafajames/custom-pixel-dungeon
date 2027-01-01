@@ -66,6 +66,10 @@ public class Vila {
 	/** tocar na parede ou no telhado de uma casa fechada leva até a porta dela */
 	public static int doorFor(int cell, int heroPos) {
 		if (!on(Dungeon.level) || cell < 0 || Dungeon.level.passable[cell]) return cell;
+		//a última casa da estrada é a borda do mapa, que não se pisa: vale a saída, logo antes dela
+		int x = cell % WIDTH, y = cell / WIDTH;
+		if (at(x, y) == '.' && y == HEIGHT - 1) return cell - WIDTH;
+		if (at(x, y) == '.' && x == WIDTH - 1) return cell - 1;
 		int h = house(cell);
 		return h < 0 || h == house(heroPos) ? cell : cell(HOUSES[h][0] + HOUSES[h][2] / 2, HOUSES[h][1] + HOUSES[h][3] - 1);
 	}

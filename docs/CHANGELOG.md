@@ -1,5 +1,15 @@
 # Changelog
 
+## Versão 1.17: a vila inicial cresceu
+
+- **Vila inicial com mais que o dobro do tamanho e dez construções.** Por fora você vê o telhado com neve; quando entra, o telhado some
+  e aparece o interior. Tocar no telhado leva até a porta.
+- **Casas novas:** taverna, padaria, casa do Pescador, do Velho Anselmo e do Fazendeiro. O Avaliador ganhou uma banca, e há horta, lago
+  congelado e fogueira na praça.
+- **Saídas da vila:** um portão ao sul e outro ao leste, com estradas pelo bosque, além da entrada da masmorra.
+- **Comida na taverna e na padaria:** o Taverneiro vende comida e as bebidas; a Padeira vende tortas. A Alquimista não vende mais, só dá
+  missões.
+
 ## Versão 1.16: quadro de avisos
 
 - **Quadro de avisos nas cinco vilas**, na praça. Ele mostra as missões da vila, quem pede, a recompensa e quanto falta, e você já

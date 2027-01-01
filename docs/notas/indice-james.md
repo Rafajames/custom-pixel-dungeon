@@ -135,6 +135,7 @@ Notas: [itens-ferreiro.md](itens-ferreiro.md), [equilibrio.md](equilibrio.md).
 | `TransmutationRecipe` | Receita do Pergaminho da Transmutação |
 | `Comidas` | Comidas do Shattered e frutas |
 | `Alquimista` | A alquimista da vila inicial: 3 missões, abertas juntas (frutas, poções, ouro) e o teste automático dela |
+| `Cozinha` | Comida e bebida à venda na vila inicial: Taverneiro e Padeira |
 | `Bebidas` | Bebidas da alquimista (milkshake, vitamina, café, chá) e o efeito curto de cada uma |
 | `Festas` | Datas das festas |
 | `Appraiser` | Avaliador: 1ª avaliação (tipo e nível), 2ª avaliação (grau), compra e vende |
@@ -207,6 +208,7 @@ Notas: [historia.md](historia.md), [povoados.md](povoados.md).
 | `WndQuestBoard` | Quadro de avisos das cinco vilas: ver, aceitar e acompanhar as missões |
 | `Prize` | Arma rara, épica ou lendária que as missões pagam, conforme a classe |
 | `Towns` | Povoados 2 a 5: moradores, missões e portal |
+| `Vila` | Vila inicial grande: telhados que somem ao entrar, nomes do que há nela e posições |
 | `Villager` | Moradores da aldeia |
 | `VillagerSprite` | Desenho dos moradores |
 | `HammerQuest` | Missão do martelo do Ferreiro |
@@ -253,6 +255,7 @@ Não mudam a partida. Nota: [publicacao-ci.md](publicacao-ci.md). As prévias ro
 | `testes/AlchemyShow` | Prévia do especial, da coroa e dos dois frascos do Alquimista. Vitrine `alquimia` |
 | `testes/WildShow` | Prévia do frasco surpresa, do botão e da lista de poções. Vitrine `frasco` |
 | `testes/AlchemistShow` | Prévia da alquimista na vila (`JAMES_VITRINE=alquimista`) |
+| `testes/VilaShow` | Passeio pela vila inicial grande: casas, lojas e saídas (`JAMES_VITRINE=vila`) |
 | `testes/BoardShow` | Prévia do quadro de avisos da vila (`JAMES_VITRINE=quadro`) |
 | `testes/QuestShow` | Prévia das missões sem ordem na vila (`JAMES_VITRINE=missoes`) |
 | `testes/ItemCheck` | Confere todos os itens |

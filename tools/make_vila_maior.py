@@ -556,7 +556,7 @@ for x,y,c in ((5,34,(255,150,60)),(13,34,(110,220,250)),(5,31,(110,220,250))):
 d=ImageDraw.Draw(hiimg); d.line([9*T+3,23*T+10,8*T+2,22*T+14],fill=(130,88,40)); d.line([8*T+2,22*T+14,8*T-2,24*T+2],fill=(230,240,246)); G[24][7]=G[24][8]='g'
 img=img.convert('RGB').convert('RGBA')
 # --- pessoas e saídas: tudo tem de ter caminho a partir da praça
-ARRIVE=(24,20); EXIT=(42,4); ROADS=((25,48),(26,48),(53,18),(53,19))
+ARRIVE=(24,20); EXIT=(42,4); ROADS=((25,47),(26,47),(52,18),(52,19))  # a borda do mapa nunca é pisável
 PEOPLE=dict(Portal=(20,17),Runist=(9,30),Smith=(18,11),Baker=(42,13),Innkeeper=(25,6),Appraiser=(32,23),alchemist=(11,9),Elder=(22,22),Man=(29,13),Woman=(32,37),Boy=(24,17),Girl=(19,23),Fisher=(9,23),Farmer=(40,33),Dog=(20,24),Chicken1=(33,15),Chicken2=(32,16),Chicken3=(34,14),Priestess=(22,32),Shopkeeper=(39,23),guard1=(35,11),guard2=(38,11))
 seen={ARRIVE}; todo=[ARRIVE]
 while todo:
@@ -582,7 +582,7 @@ c['width'],c['height'],c['view_distance']=W,H,20; c['map']=[1 if ch in '.d' else
 c['entrances']=[dict(x=x,y=y) for x,y in ROADS]; t['entrances']=['surface']*len(ROADS); c['exits']=[dict(x=EXIT[0],y=EXIT[1])]
 for it in c['items']: it['x'],it['y']=36+(it['x']-19)%4,24 if it['y']<22 else 22
 for m,p in zip(c['mobs'],('Shopkeeper','guard1','guard2')): m['x'],m['y']=PEOPLE[p]
-t['visibility']='ONLY_VISIBLE'
+t['visibility']='only_visible'
 new=json.dumps(full,indent=2,ensure_ascii=False)
 open(J,'w').write(new+('\n' if raw.endswith('\n') else ''))
 if len(sys.argv)>1:  # prévia
