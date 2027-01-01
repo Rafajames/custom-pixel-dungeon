@@ -122,7 +122,8 @@ public class ClassEdge {
 	public static int takenPercent(HeroClass cls) {
 		switch (cls) {
 			case SUMMONER: return 150;
-			case MAGE: case HUNTRESS: case ARCHER: case DRUID: case ALCHEMIST: return 120;
+			case MAGE: case HUNTRESS: case DRUID: case ALCHEMIST: return 120;
+			case ARCHER: return 110; //01/01/2027: os inimigos novos pesaram mais nele (docs/notas/shattered-4.md)
 			case DUELIST: case ROGUE: return 90;
 			case WARRIOR: return 80;
 			default: return 100;

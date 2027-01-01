@@ -11,7 +11,7 @@
 - **Salas novas** em todas as regiões, com entradas e saídas próprias, tapetes, enfeites e sombra nas paredes.
 - **Pinturas e a história de cada região** na tela de carregamento, e música que muda com a situação.
 - **Inimigos:** Gnoll Exilado e Caranguejo Eremita. Inimigo encurralado agora luta, e necromantes e chefes ganharam os truques novos.
-- **Defesa dos heróis** ajustada na medida do que os inimigos passaram a bater.
+- **Equilíbrio medido** com 240 partidas: os itens mais fortes pagam o que os inimigos ganharam. Só o Besteiro precisou de mais defesa.
 
 ## Versão 1.18: as outras quatro vilas novas
 

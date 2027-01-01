@@ -4,6 +4,24 @@
 aprovação do James (26/12: "Faça conforme você achar melhor, você tem minha aprovação. Depois eu vou conferir tudo"). As seções abaixo que
 dizem "sem publicar", "em branch" ou "esperando o ok" foram escritas antes disso: valem pelos números, não pelo estado.
 
+## Novidades do Shattered 4.0: antes x depois (01/01/2027, no branch `claude/project-thread-i8yscq`)
+
+- Robô, 12 personagens, 2 sementes, cinco trechos, mesmos heróis guardados: 240 partidas (main 1.18 x branch). Nenhuma fechou nem travou na medição que vale.
+
+| Andares | Vida perdida por andar | Dano levado por inimigo morto |
+|---|---|---|
+| 1 a 26 | -12% | -2% |
+| 28 a 52 | -6% | -6% |
+| 53 a 78 | -14% | -16% |
+| 79 a 105 | -6% | +4% |
+| 106 a 136 | -11% | -6% |
+| Todos | -10% (erro: -15 a -4) | -5% (erro: -11 a 0) |
+
+- **O dano novo dos inimigos já é pago pelos itens e poderes que ficaram mais fortes.** Por isso não há defesa extra para todos.
+- **Besteiro:** foi o único que piorou nas duas contas (+10% e +13%, ainda dentro do erro): dano recebido de 120% para 110% (`ClassEdge.takenPercent`).
+- Quem mais ganhou: Ladino -26%, Invocador -22%, Duelista -15% de vida perdida por andar.
+- A Druida que pega o pó de cadáver e não entrega morre 12 vezes por andar: é o robô que não larga o item, não é o jogo.
+
 ## Alquimista: medição e ajustes (28/12, versão 1.7)
 
 - Robô: `testes/BotAlquimista.java`. Mortes por andar, mesmas regras para todos, em cinco trechos, heróis guardados. Alquimista: 16 partidas por
