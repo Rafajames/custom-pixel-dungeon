@@ -57,6 +57,8 @@ Pedido do James (29/12): página com botões para ver todos os heróis no mesmo 
 - Alquimista: a mão a mais do quadro 19 (ataque e conjurar) foi corrigida em 29/12 e vai junto na 1.13.
 
 ## Lutador em meio-termo (teste, fora do jogo)
+- **RECUSADO pelo James (1/1/2027):** "até gostei do lutador assim, mas eu não vou querer". Os heróis ficam no desenho de hoje. Não retomar sem ele
+  pedir e não levar ao `main` (`BigArt`, `james_mid_fighter.png`, `tools/visualizador/grande/`).
 - O James quer os personagens com mais detalhes. O desenho bem detalhado (6 pontos por ponto do jogo) ficou "desconexo"; ele aprovou o
   **meio-termo: uns 30 pixels de altura, 2 por ponto do jogo**. Cabeça maior com mais rosto: recusada.
 - 1/1: a folha dele voltou do Gemini com 24 poses. Ele pediu: completar, **pernas melhores**, respirar subindo e descendo como no jogo,
@@ -64,4 +66,3 @@ Pedido do James (29/12): página com botões para ver todos os heróis no mesmo 
 - `tools/visualizador/grande/`: `meio.py` limpa a folha dele; `completa.py` monta as 30 poses, com as pernas redesenhadas; `armaduras.py`
   veste as 8 armaduras (peito e ombros marcados por pose) e gera `sprites/chars/james_mid_fighter.png`; `grande.js` toca os movimentos.
 - Aba "Lutador novo" no visualizador. No jogo: `james/BigArt.java`, `ON = false`; só a vitrine `grande_filme` liga. A armadura vem de `Hero.tier()`.
-- Falta para valer: ok do James, luva e arma na mão, retratos e menus, cópia e sombra do herói; e decidir os outros heróis.
