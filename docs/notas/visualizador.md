@@ -56,14 +56,11 @@ Pedido do James (29/12): página com botões para ver todos os heróis no mesmo 
 ## Falta
 - Alquimista: a mão a mais do quadro 19 (ataque e conjurar) foi corrigida em 29/12 e vai junto na 1.13.
 
-## Lutador detalhado (teste, 29/12, fora do jogo)
-- O James quer ver os personagens com mais detalhes ("64 por 64") e gerou a folha no Gemini: 24 poses de luta. Na folha que voltou o
-  boneco tem uns 93 pontos de altura (6 por ponto do jogo).
-- `tools/visualizador/grande/`: `recorta.py` (limpa a folha), `lutador.png`, `grande.js` (golpes). Aba "Lutador detalhado" no visualizador.
-- No jogo: `james/BigArt.java`, `ON = false`; só a vitrine `grande_filme` liga. Falta para valer: corrida com a outra perna, cores por
-  armadura, arma na mão, retratos e menus, e decidir se os outros heróis e os inimigos também mudam (hoje só ele destoa).
-- **James (29/12, 17:12):** gostou da animação, mas o detalhado fica "desconexo" do resto do jogo. Quer um meio-termo nos personagens: 30 pixels de
-  altura, 2 por ponto do jogo. Prompt e anexos em `/mnt/project-files/personagens-folhas/meio-termo/`; esperando a folha dos 12 parados.
-- **James (29/12, 17:44):** aprovou o meio-termo, mas recusou o rosto com cabeça maior ("não tá condizente"). A cabeça fica no tamanho da folha
-  dele reduzida. Folha com as 24 poses e prompt para o Gemini detalhar o rosto: .
-- **PAUSADO (31/12):** o James deixou o redesenho para depois. Os golpes da 1.14 ficam como estão. Folhas e prompts nas pastas acima e em `/mnt/project-files/lutador/armaduras/`.
+## Lutador em meio-termo (teste, fora do jogo)
+- O James quer os personagens com mais detalhes. O desenho bem detalhado (6 pontos por ponto do jogo) ficou "desconexo"; ele aprovou o
+  **meio-termo: uns 30 pixels de altura, 2 por ponto do jogo**. Cabeça maior com mais rosto: recusada.
+- 1/1: a folha dele voltou do Gemini com 24 poses e ele pediu para completar. `tools/visualizador/grande/`: `meio.py` limpa a folha dele,
+  `completa.py` desenha as 12 que faltavam (corrida com as duas pernas, respirar, ler, mexer, cair, pular), `grande.js` toca os movimentos.
+- Aba "Lutador novo" no visualizador. No jogo: `james/BigArt.java`, `ON = false`; só a vitrine `grande_filme` liga.
+- Falta para valer: ok do James, armaduras nas 36 poses (`/mnt/project-files/lutador/armaduras/`, sem resposta dele), luva e arma na mão, retratos
+  e menus, cópia e sombra do herói; e decidir os outros heróis.

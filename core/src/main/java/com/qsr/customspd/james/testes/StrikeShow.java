@@ -234,24 +234,30 @@ public class StrikeShow {
 		SimShow.add("cortar", () -> { SimShow.film = false; Game.fixedStep = 0; }, () -> true, 1);
 	}
 
-	/** Lutador com o desenho detalhado (james/BigArt, teste): hoje, novo na mesma altura e novo um pouco maior, andando e batendo */
+	/** Lutador em meio-termo (james/BigArt, teste): hoje, as três lutas e os outros movimentos */
 	private static void big() {
 		HeroSubClass[] subs = {HeroSubClass.NONE, HeroSubClass.PUGILIST, HeroSubClass.MARTIAL};
 		String[] names = {"Lutador", "Pugilista", "Mestre Marcial"};
 		SimShow.add("hoje", () -> com.qsr.customspd.james.BigArt.ON = false, () -> true, 1);
 		scene(HeroClass.FIGHTER, "Como é hoje", null, false, 0);
-		for (int i = 0; i < 3; i++) {
-			final float size = 1;
-			SimShow.add("novo", () -> { com.qsr.customspd.james.BigArt.ON = true; com.qsr.customspd.james.BigArt.size = size; }, () -> true, 1);
-			scene(HeroClass.FIGHTER, subs[i], names[i] + " detalhado", null, false, i == 1 ? 1 : 0);
-		}
-		SimShow.add("maior", () -> com.qsr.customspd.james.BigArt.size = 1.25f, () -> true, 1);
-		scene(HeroClass.FIGHTER, HeroSubClass.MARTIAL, "Um pouco maior", null, false, 0);
-		for (int d : new int[]{3, -3}) {
-			final int go = d;
-			SimShow.add("andar", () -> { SimShow.film = true; Game.fixedStep = 1 / 30f; if (d > 0) SimShow.say("Andando"); com.qsr.customspd.james.BigArt.size = 1; target.destroy(); target.sprite.killAndErase(); if (Dungeon.hero.handle(Dungeon.hero.pos + Dungeon.level.width() + go)) Dungeon.hero.next(); }, () -> SimShow.inRoom() && Dungeon.hero.curAction == null && !Dungeon.hero.sprite.isMoving, 12);
-		}
-		SimShow.add("cortar", () -> { SimShow.film = false; Game.fixedStep = 0; }, () -> true, 1);
+		SimShow.add("novo", () -> com.qsr.customspd.james.BigArt.ON = true, () -> true, 1);
+		for (int i = 0; i < 3; i++) scene(HeroClass.FIGHTER, subs[i], names[i] + " novo", null, false, i == 1 ? 1 : 0);
+		SimShow.add("sem alvo", () -> { target.destroy(); target.sprite.killAndErase(); }, () -> true, 5);
+		for (int go : new int[]{5, -5}) SimShow.add("andar", () -> {
+			if (go > 0) cut("Correndo");
+			if (Dungeon.hero.handle(Dungeon.hero.pos + Dungeon.level.width() * 2 + go)) Dungeon.hero.next();
+		}, () -> SimShow.inRoom() && Dungeon.hero.curAction == null && !Dungeon.hero.sprite.isMoving, 8);
+		SimShow.add("ler", () -> { cut("Lendo"); ((HeroSprite) Dungeon.hero.sprite).read(); }, () -> true, 25);
+		SimShow.add("mexer", () -> { cut("Mexendo no chão"); Dungeon.hero.sprite.operate(Dungeon.hero.pos, () -> { }); }, () -> true, 30);
+		SimShow.add("pular", () -> { cut("Pulando"); Dungeon.hero.sprite.idle(); int c = Dungeon.hero.pos; Dungeon.hero.sprite.jump(c, c + 3, () -> Dungeon.hero.sprite.place(c + 3)); }, () -> true, 20);
+		SimShow.add("cair", () -> { cut("Caindo"); Dungeon.hero.sprite.die(); }, () -> true, 40);
+		SimShow.add("cortar", () -> { SimShow.film = false; Game.fixedStep = 0; com.qsr.customspd.james.BigArt.ON = false; }, () -> true, 1);
+	}
+
+	private static void cut(String text) {
+		SimShow.film = true;
+		Game.fixedStep = 1 / 30f;
+		SimShow.say(text);
 	}
 
 	private static void fighter() {
