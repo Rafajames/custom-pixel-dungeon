@@ -105,9 +105,9 @@ public class Towns {
 	public static final Folk[] FOLK = {
 			// ---- Vila inicial: alquimista
 			new Folk(0, '8', Tr.n("Alchemist"), VillagerSprite.Alchemist.class, 0,
-					Tr.n("Brews potions in the long house with the stone floor. Her shelves are full of colored bottles and cups."), null,
-					Tr.n("Milkshakes are for travelers. Potions are for when you need them."),
-					Tr.n("Sit down, drink something, and tell me where you have been.")),
+					Tr.n("Brews potions in the long house with the stone floor. Her shelves are full of colored bottles."), null,
+					Tr.n("The tavern sells the drinks now. Here there are only potions."),
+					Tr.n("Sit down and tell me where you have been.")),
 
 			// ---- Carn Dubh: vilarejo entre ruínas e o cemitério (Prisão e terror)
 			new Folk(1, '1', Tr.n("Morag, the Gravedigger"), VillagerSprite.Woman.class, 1,
@@ -342,7 +342,10 @@ public class Towns {
 			//o Taverneiro de Camulodun guarda a missão do Pergaminho dos Três Mestres
 			if (folk().town == 3 && folk().slot == '4' && Masters.talk(hero, label())) return;
 			//a alquimista da vila inicial tem as próprias missões (Alquimista.java)
-			if (folk().town == 0 && folk().slot == '8' && Alquimista.talk(hero, label(), this)) return;
+			if (folk().town == 0 && folk().slot == '8') {
+				Alquimista.quest(hero, label());
+				return;
+			}
 			//o ferreiro de Carn Dubh tem a mina dos gnolls
 			if (folk().town == 1 && folk().slot == '7' && Mines.open(hero, Mines.Kind.GNOLL)) {
 				Mines.talk(hero, Mines.Kind.GNOLL);

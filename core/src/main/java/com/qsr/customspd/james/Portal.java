@@ -104,7 +104,8 @@ public class Portal extends NPC {
 		}
 		if (!"Town".equals(Dungeon.levelName)) return;
 		for (Mob mob : level.mobs) if (mob instanceof Portal) return;
-		int cell = Place.near(level, level.getTransition(null).cell(), 2, 9, c -> Place.roomy(level, c, heroPos));
+		int cell = Vila.on(level) ? Place.near(level, Vila.cell(20, 17), 0, 9, c -> Place.roomy(level, c, heroPos))
+				: Place.near(level, level.entrance(), 2, 9, c -> Place.roomy(level, c, heroPos));
 		if (cell < 0) return;
 		Portal p = new Portal();
 		p.pos = cell;

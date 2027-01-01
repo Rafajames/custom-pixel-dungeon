@@ -999,7 +999,7 @@ public class Hero extends Char {
 			return false;
 		} else {
 			//placa é sólida: ao encostar nela, abre o texto (antes só aparecia pela lupa)
-			if ((Dungeon.level.map[action.dst] == Terrain.SIGN || com.qsr.customspd.james.WndQuestBoard.at(action.dst)) && Dungeon.level.adjacent(pos, action.dst)) {
+			if (((Dungeon.level.map[action.dst] == Terrain.SIGN && com.qsr.customspd.james.Vila.readable(action.dst)) || com.qsr.customspd.james.WndQuestBoard.at(action.dst)) && Dungeon.level.adjacent(pos, action.dst)) {
 				final int signCell = action.dst;
 				//a janela mede o texto: precisa abrir na thread da interface, não na dos atores
 				Game.runOnRenderThread(new Callback() {
@@ -1840,6 +1840,7 @@ public class Hero extends Char {
 		if (cell == -1) {
 			return false;
 		}
+		cell = com.qsr.customspd.james.Vila.doorFor( cell, pos );
 
 		if (fieldOfView == null || fieldOfView.length != Dungeon.level.length()){
 			fieldOfView = new boolean[Dungeon.level.length()];

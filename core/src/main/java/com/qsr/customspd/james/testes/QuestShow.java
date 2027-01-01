@@ -94,7 +94,7 @@ public class QuestShow {
 				Camera.main.snapTo(who.sprite.center());
 				who.interact(hero);
 			}
-			if (f == 10 && WHO[step] == null) choose(0); //"Missão": a lista dos pedidos dela
+			if (f == 10 && WHO[step] == com.qsr.customspd.james.Villager.Baker.class) choose(0); //"Missão", e não a comida
 			if (f == 25) capture(dir + "/missoes_" + (step + 1) + ".png");
 			if (f == 27) {
 				if (WHO[step] == null) choose(1);

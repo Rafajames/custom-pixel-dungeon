@@ -29,7 +29,7 @@ import java.util.ArrayList;
 public class WndQuestBoard extends Window {
 
 	/** onde o quadro está no mapa da vila inicial (tools/make_quadro_vila.py); nos povoados é o Q do mapa (PovoadoLevel) */
-	private static final int X = 12, Y = 15, SIZE = 2;
+	private static final int X = 29, Y = 16, SIZE = 2;
 
 	private static final int READY = 0, TAKEN = 1, OPEN = 2, DONE = 3;
 	private static final int[] COLORS = {0x44FF44, 0xFFDD55, 0xCCCCCC, 0x888888};

@@ -17,14 +17,13 @@ import com.qsr.customspd.scenes.GameScene;
 import com.qsr.customspd.utils.GLog;
 import com.qsr.customspd.windows.WndMessage;
 import com.qsr.customspd.windows.WndOptions;
-import com.watabou.noosa.Image;
 import com.watabou.utils.Random;
 
 import java.util.ArrayList;
 
 /**
  * A alquimista da vila inicial: três missões, abertas ao mesmo tempo, na lista de {@link QuestLine} (bits 9, 10 e 11 de
- * {@link Ending.State}), e a loja de bebidas. Recompensas: bebidas e páginas do guia de alquimia (receitas).
+ * {@link Ending.State}). As bebidas são vendidas na taverna ({@link Cozinha}). Recompensas: bebidas e páginas do guia de alquimia (receitas).
  */
 public class Alquimista {
 
@@ -35,9 +34,6 @@ public class Alquimista {
 	static final String[] BASIC_PAGES = {"Potions", "Stones", "Energy_Food", "Bombs", "Weapons", "Catalysts"};
 	static final String[] ADVANCED_PAGES = {"Exotic_Potions", "Brews_Elixirs", "Spells", "Exotic_Scrolls"};
 
-	/** preços base das bebidas na loja (vezes a região, como as outras lojas) */
-	static final int PRICE_TEA = 30, PRICE_VITAMIN = 45, PRICE_COFFEE = 60, PRICE_MILKSHAKE = 60;
-
 	/** as missões dela ainda não cumpridas */
 	static ArrayList<Integer> offered(Hero hero) {
 		ArrayList<Integer> list = new ArrayList<>();
@@ -45,22 +41,11 @@ public class Alquimista {
 		return list;
 	}
 
-	/** o que acontece quando alguém fala com ela: missão ou loja */
-	public static boolean talk(final Hero hero, final String label, final Towns.TownFolk self) {
-		GameScene.show(new WndOptions(label, Tr.t("What can I do for you?"), Tr.t("Quest"), Tr.t("Buy drinks")) {
-			@Override protected void onSelect(int index) {
-				if (index == 0) quest(hero, label);
-				else if (index == 1) shop(self);
-			}
-		});
-		return true;
-	}
-
 	/** com mais de um pedido aberto, o jogador escolhe sobre qual falar */
 	public static void quest(final Hero hero, final String label) {
 		final ArrayList<Integer> open = offered(hero);
 		if (open.isEmpty()) {
-			GameScene.show(new WndMessage(label + ": " + Tr.t("Milkshakes are for travelers. Potions are for when you need them.")));
+			GameScene.show(new WndMessage(label + ": " + Tr.t("The tavern sells the drinks now. Here there are only potions.")));
 			return;
 		}
 		if (open.size() == 1) {
@@ -100,29 +85,6 @@ public class Alquimista {
 		} else {
 			GameScene.show(new WndMessage(label + ": " + Tr.t("Not yet. ") + progress(hero, id) + "\n\n" + ask(id)));
 		}
-	}
-
-	/** a loja de bebidas, na janela de loja que o jogo já usa; as bebidas são sempre as mesmas, uma por compra */
-	static void shop(final Towns.TownFolk self) {
-		GameScene.show(new WndShop(new WndShop.Shop() {
-			@Override public String title() { return Tr.t("Alchemist"); }
-			@Override public Image icon() { return self.sprite(); }
-			@Override public void sell() { com.qsr.customspd.actors.mobs.npcs.Shopkeeper.sell(); }
-			@Override public void caught() { }
-			@Override public ArrayList<WndShop.Entry> entries() {
-				ArrayList<WndShop.Entry> list = new ArrayList<>();
-				list.add(new WndShop.Entry(new Bebidas.Tea(), WndShop.scale(PRICE_TEA), false, () -> { }));
-				list.add(new WndShop.Entry(new Bebidas.Vitamin(), WndShop.scale(PRICE_VITAMIN), false, () -> { }));
-				list.add(new WndShop.Entry(new Bebidas.Coffee(), WndShop.scale(PRICE_COFFEE), false, () -> { }));
-				list.add(new WndShop.Entry(new Bebidas.Milkshake(), WndShop.scale(PRICE_MILKSHAKE), false, () -> { }));
-				return list;
-			}
-		}, 0, -1));
-	}
-
-	/** abre a loja de bebidas (também usado pela prévia) */
-	public static void openShop(Towns.TownFolk self) {
-		shop(self);
 	}
 
 	static int amount(int id) {

@@ -446,7 +446,7 @@ public class Story {
 				for (Mob m : level.mobs) if (m instanceof Rescued && ((Rescued) m).who() == who) here = true;
 				if (here) continue;
 				Rescued r = who == EILA ? new RescuedEila() : who == CADOC ? new RescuedCadoc() : who == RONAN ? new RescuedRonan() : new RescuedYsolde();
-				int cell = Place.near(level, level.getTransition(null).cell(), 3, 12, c -> Place.roomy(level, c, heroPos) && Actor.findChar(c) == null);
+				int cell = Place.near(level, level.entrance(), 3, 12, c -> Place.roomy(level, c, heroPos) && Actor.findChar(c) == null);
 				if (cell < 0) continue;
 				r.pos = cell;
 				level.mobs.add(r);

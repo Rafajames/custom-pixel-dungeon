@@ -727,6 +727,10 @@ public class AutoTest {
 			BoardShow.frame(DIR);
 			return;
 		}
+		if (VilaShow.busy()) {
+			VilaShow.frame(DIR);
+			return;
+		}
 		if (QuestShow.busy()) {
 			QuestShow.frame(DIR);
 			return;
@@ -853,6 +857,7 @@ public class AutoTest {
 				else if (PortalShow.ON) PortalShow.frame(DIR);
 				else if (TownShow.ON) TownShow.frame(DIR);
 				else if (BoardShow.ON) BoardShow.frame(DIR);
+				else if (VilaShow.ON) VilaShow.frame(DIR);
 				else if (QuestShow.ON) QuestShow.frame(DIR);
 				else if (AlchemistShow.ON) AlchemistShow.frame(DIR);
 				else if (AmuletShow.ON) AmuletShow.frame(DIR);
@@ -961,17 +966,18 @@ public class AutoTest {
 			log((found ? "OK" : "FALHA") + " perigo " + hazard.getSimpleName() + " " + name);
 		}
 		if ("Town".equals(name)) {
-			int people = 0; //14 moradores e a alquimista
+			int people = 0; //15 moradores e a alquimista
 			boolean temple = false, portal = false, appraiser = false;
 			for (Mob m : Dungeon.level.mobs) {
 				if (m instanceof Portal) portal = true;
 				if (m instanceof com.qsr.customspd.james.Appraiser) appraiser = true;
 				if (m instanceof Villager) people++;
-				if (m instanceof Priestess) temple = m.pos == 12 + 27 * Dungeon.level.width();
+				if (m instanceof Priestess) temple = m.pos == com.qsr.customspd.james.Vila.cell(22, 32);
 			}
-			log((people == 15 && temple && appraiser ? "OK" : "FALHA") + " aldeia moradores=" + people + " templo=" + temple + " avaliador=" + appraiser);
+			log((people == 16 && temple && appraiser ? "OK" : "FALHA") + " aldeia moradores=" + people + " templo=" + temple + " avaliador=" + appraiser);
 			log((portal ? "OK" : "FALHA") + " portal da aldeia");
-			log((atHome(Villager.Runist.class, 6, 22) && atHome(Towns.TownFolk.class, 9, 10) ? "OK" : "FALHA") + " runista e alquimista nas suas casas, com caminho até eles");
+			log((atHome(Villager.Runist.class, 9, 30) && atHome(Towns.TownFolk.class, 11, 9)
+					&& atHome(Villager.Innkeeper.class, 25, 6) && atHome(Villager.Baker.class, 42, 13) ? "OK" : "FALHA") + " runista, alquimista, taverneiro e padeira nas suas casas, com caminho até eles");
 		}
 		if (Towns.index(name) > 0) {
 			int folk = 0, expected = 0;

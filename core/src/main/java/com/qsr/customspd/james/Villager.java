@@ -52,7 +52,7 @@ public abstract class Villager extends NPC {
 		if (range() > 0 && Random.Int(3) == 0) {
 			int to = pos + PathFinder.NEIGHBOURS4[Random.Int(4)];
 			if (Dungeon.level.passable[to] && Dungeon.level.map[to] != Terrain.DOOR
-					&& Dungeon.level.map[to] != Terrain.OPEN_DOOR && Dungeon.level.getTransition(to) == null
+					&& Dungeon.level.map[to] != Terrain.OPEN_DOOR && Dungeon.level.getTransition(to) == null && !Vila.narrow(to)
 					&& Dungeon.level.heaps.get(to) == null && Actor.findChar(to) == null
 					&& Dungeon.level.distance(home, to) <= range()) {
 				if (sprite != null) sprite.move(pos, to);
@@ -106,7 +106,27 @@ public abstract class Villager extends NPC {
 				return;
 			}
 		}
+		if (this instanceof Innkeeper) {
+			GameScene.show(new WndOptions(label(), Random.element(lines()), Tr.t("Buy food and drinks"), Tr.t("Nothing")) {
+				@Override protected void onSelect(int index) { if (index == 0) Cozinha.tavern(Villager.this); }
+			});
+			return;
+		}
+		if (this instanceof Baker) {
+			GameScene.show(new WndOptions(label(), Tr.t("What can I do for you?"), Tr.t("Quest"), Tr.t("Buy food")) {
+				@Override protected void onSelect(int index) {
+					if (index == 0) questTalk(hero, quest());
+					else if (index == 1) Cozinha.bakery(Villager.this);
+				}
+			});
+			return;
+		}
 		questTalk(hero, quest());
+	}
+
+	/** quem vende atrás do balcão atende o herói do outro lado dele */
+	boolean overCounter(Char c) {
+		return Dungeon.level.distance(pos, c.pos) == 2 && c.pos / Dungeon.level.width() == pos / Dungeon.level.width() + 2;
 	}
 
 	private void questTalk(final Hero hero, final int q) {
@@ -295,23 +315,24 @@ public abstract class Villager extends NPC {
 	public static void ensure(Level level, int heroPos) {
 		if (!"Town".equals(Dungeon.levelName)) return;
 		for (Mob mob : level.mobs) if (mob instanceof Villager) return;
-		//cada um na sua casa: a da bola de cristal e a comprida de pedra (móveis em tools/make_casas_vila.py)
-		put(level, new Runist(), 6, 22, heroPos);
-		put(level, new Smith(), 13, 9, heroPos);
-		put(level, new Baker(), 17, 24, heroPos);
-		put(level, Appraiser.resident(), 17, 18, heroPos);
-		put(level, Towns.alchemist(), 9, 10, heroPos);
-		put(level, new Elder(), 14, 17, heroPos);
-		put(level, new Man(), 22, 14, heroPos);
-		put(level, new Woman(), 12, 18, heroPos);
-		put(level, new Boy(), 18, 15, heroPos);
-		put(level, new Girl(), 9, 17, heroPos);
-		put(level, new Fisher(), 3, 19, heroPos);
-		put(level, new Farmer(), 27, 25, heroPos);
-		put(level, new Dog(), 15, 20, heroPos);
-		put(level, new Chicken(), 26, 13, heroPos);
-		put(level, new Chicken(), 27, 14, heroPos);
-		put(level, new Chicken(), 25, 14, heroPos);
+		//lojistas dentro de casa, os outros na rua (as mesmas posições de tools/make_vila_maior.py)
+		put(level, new Runist(), 9, 30, heroPos);
+		put(level, new Smith(), 18, 11, heroPos);
+		put(level, new Baker(), 42, 13, heroPos);
+		put(level, new Innkeeper(), 25, 6, heroPos);
+		put(level, Appraiser.resident(), 32, 23, heroPos);
+		put(level, Towns.alchemist(), 11, 9, heroPos);
+		put(level, new Elder(), 22, 22, heroPos);
+		put(level, new Man(), 29, 13, heroPos);
+		put(level, new Woman(), 32, 37, heroPos);
+		put(level, new Boy(), 24, 17, heroPos);
+		put(level, new Girl(), 19, 23, heroPos);
+		put(level, new Fisher(), 9, 23, heroPos);
+		put(level, new Farmer(), 40, 33, heroPos);
+		put(level, new Dog(), 20, 24, heroPos);
+		put(level, new Chicken(), 33, 15, heroPos);
+		put(level, new Chicken(), 32, 16, heroPos);
+		put(level, new Chicken(), 34, 14, heroPos);
 	}
 
 	/** põe o morador na casa livre mais perto do ponto pedido */
@@ -349,8 +370,19 @@ public abstract class Villager extends NPC {
 		{ spriteClass = VillagerSprite.Baker.class; properties.add(Property.IMMOVABLE); }
 		@Override String label() { return Tr.t("Baker"); }
 		@Override int range() { return 0; }
+		@Override public boolean canInteract(Char c) { return super.canInteract(c) || overCounter(c); }
 		@Override public String[] lines() { return new String[]{Tr.t("Warm bread before going down does you good."), Tr.t("Please don't eat strange meat raw.")}; }
 		@Override public int quest() { return 2; }
+	}
+
+	/** o Taverneiro (James, 31/12): vende comida e as bebidas, que eram da alquimista */
+	public static class Innkeeper extends Villager {
+		{ spriteClass = VillagerSprite.Innkeeper.class; properties.add(Property.IMMOVABLE); }
+		@Override String label() { return Tr.t("Innkeeper"); }
+		@Override public String description() { return Tr.t("Owner of the village tavern. He knows everyone's favorite drink by heart."); }
+		@Override int range() { return 0; }
+		@Override public boolean canInteract(Char c) { return super.canInteract(c) || overCounter(c); }
+		@Override public String[] lines() { return new String[]{Tr.t("Sit by the fire and have something warm before you go down."), Tr.t("Those who come back always come back hungry.")}; }
 	}
 
 	public static class Elder extends Villager {

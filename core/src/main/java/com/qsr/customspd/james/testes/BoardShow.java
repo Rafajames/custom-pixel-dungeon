@@ -60,11 +60,11 @@ public class BoardShow {
 				town(dir, hero);
 				return;
 			}
-			int w = Dungeon.level.width(), board = 12 + 16 * w;
+			int w = Dungeon.level.width(), board = 29 + 17 * w;
 			frame++;
 			if (frame == 20) {
 				closeAll();
-				hero.pos = 14 + 18 * w;
+				hero.pos = 27 + 18 * w;
 				hero.sprite.place(hero.pos);
 				Dungeon.observe();
 				GameScene.updateFog();

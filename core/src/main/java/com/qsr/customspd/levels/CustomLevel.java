@@ -241,14 +241,16 @@ public class CustomLevel extends Level {
 			transitions.add(new LevelTransition(this, cell, type, i));
 		}
 
-		if (TextureCache.getBitmap(ModManager.INSTANCE.getModdedAssetFilePath("dungeon/" + Dungeon.levelName + "_tiles.png")) != null) {
-			CustomTilemap tiles = new CustomLevelTiles(Dungeon.levelName, width, height);
+		//a vila inicial grande tem os próprios desenhos
+		String art = com.qsr.customspd.james.Vila.on(this) ? "Vila" : Dungeon.levelName;
+		if (TextureCache.getBitmap(ModManager.INSTANCE.getModdedAssetFilePath("dungeon/" + art + "_tiles.png")) != null) {
+			CustomTilemap tiles = new CustomLevelTiles(art, width, height);
 			tiles.pos(0, 0);
 			customTiles.add(tiles);
 		}
 
-		if (TextureCache.getBitmap(ModManager.INSTANCE.getModdedAssetFilePath("dungeon/" + Dungeon.levelName + "_walls.png")) != null) {
-			CustomTilemap walls = new CustomLevelWalls(Dungeon.levelName, width, height);
+		if (TextureCache.getBitmap(ModManager.INSTANCE.getModdedAssetFilePath("dungeon/" + art + "_walls.png")) != null) {
+			CustomTilemap walls = new CustomLevelWalls(art, width, height);
 			walls.pos(0, 0);
 			customWalls.add(walls);
 		}
@@ -393,6 +395,12 @@ public class CustomLevel extends Level {
 		}
 	}
 
+	/** na vila grande a chegada é na praça; as saídas ficam no fim das estradas, fora dos portões */
+	@Override
+	public int entrance() {
+		return com.qsr.customspd.james.Vila.on(this) ? com.qsr.customspd.james.Vila.cell(com.qsr.customspd.james.Vila.ARRIVE_X, com.qsr.customspd.james.Vila.ARRIVE_Y) : super.entrance();
+	}
+
 	@Override
 	public int randomRespawnCell( Char ch ) {
 		ArrayList<Integer> candidates = new ArrayList<>();
@@ -432,6 +440,13 @@ public class CustomLevel extends Level {
 				HallsLevel.addHallsVisuals(this, visuals);
 				break;
 		}
+		if (com.qsr.customspd.james.Vila.on(this)) {
+			//a fogueira da praça
+			com.watabou.noosa.particles.Emitter fire = new com.watabou.noosa.particles.Emitter();
+			fire.pos(26 * 16 + 5, 19 * 16 + 4, 6, 3);
+			fire.pour(com.qsr.customspd.effects.particles.FlameParticle.FACTORY, 0.15f);
+			visuals.add(fire);
+		}
 		return visuals;
 	}
 
@@ -454,10 +469,10 @@ public class CustomLevel extends Level {
 		}
 
 		@Override
-		public String name(int x, int y) { return com.qsr.customspd.james.WndQuestBoard.at(x, y) ? com.qsr.customspd.messages.Tr.t("Notice board") : furniture(x, y) ? com.qsr.customspd.messages.Tr.t("Furniture") : super.name(x, y); }
+		public String name(int x, int y) { return com.qsr.customspd.james.WndQuestBoard.at(x, y) ? com.qsr.customspd.messages.Tr.t("Notice board") : com.qsr.customspd.james.Vila.on(Dungeon.level) ? com.qsr.customspd.james.Vila.name(x, y) : furniture(x, y) ? com.qsr.customspd.messages.Tr.t("Furniture") : super.name(x, y); }
 
 		@Override
-		public String desc(int x, int y) { return com.qsr.customspd.james.WndQuestBoard.at(x, y) ? com.qsr.customspd.messages.Tr.t("The villagers pin their requests here. Walk up to it to read them.") : furniture(x, y) ? com.qsr.customspd.messages.Tr.t("It belongs to whoever lives here. Better not touch anything.") : super.desc(x, y); }
+		public String desc(int x, int y) { return com.qsr.customspd.james.WndQuestBoard.at(x, y) ? com.qsr.customspd.messages.Tr.t("The villagers pin their requests here. Walk up to it to read them.") : com.qsr.customspd.james.Vila.on(Dungeon.level) ? com.qsr.customspd.james.Vila.desc(x, y) : furniture(x, y) ? com.qsr.customspd.messages.Tr.t("It belongs to whoever lives here. Better not touch anything.") : super.desc(x, y); }
 
 		public CustomLevelTiles() {}
 
