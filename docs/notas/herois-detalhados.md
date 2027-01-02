@@ -17,5 +17,7 @@
 ## O que o James prefere
 - Andar com o braço inteiro mexendo (ombro, cotovelo e tronco juntos), corpo em 3/4, cabeça menor.
 - Braços finos, arma com o desenho normal do jogo, capuz e roupa mudando com a armadura.
+- Olhos pequenos (2 pontos: escuro em cima, cor do olho embaixo, letras `k` e `0`), que combinem com o cabelo: Caçadora loira de olhos azuis (2/1, "Perfeito").
+  O Espectral fica com o olho azul maior, pedido dele.
 - Espectral careca, cinza claro, olhos azuis, chapéu cônico e cachecol mais escuro que o casaco.
 - Não quer variantes de enfeite (chifre, capa) nos heróis.

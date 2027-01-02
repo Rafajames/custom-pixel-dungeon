@@ -92,9 +92,10 @@ def quadros(nome, punho):
 def copia(punho):
     """cópia do Pacto: o Invocador de olhos vermelhos"""
     d = C.H['summoner']['pc']
-    antes, d['k'] = d['k'], 'ff3030'
+    antes = d['k'], d['0']
+    d['k'], d['0'] = 'c01818', 'ff3030'
     im = folha('summoner', punho)
-    d['k'] = antes
+    d['k'], d['0'] = antes
     return im
 
 

@@ -149,8 +149,8 @@ def cabeca(q, dx, dy, nuca=False, pisca=False, gx=0):
     c = {(x, y): v for x, y, v in q.d['cabeca']}
     if nuca:
         c = de_costas(q.h, c)
-    if pisca:                                  # olho fechado: pele em cima, risco embaixo
-        c = {(x, y): v if v != 'k' else '4' if c.get((x, y - 1)) == 'k' else '3' for (x, y), v in c.items()}
+    if pisca:                                  # olho (k em cima, 0 = cor do olho) fechado: pele em cima, risco embaixo
+        c = {p: {'k': '3', '0': '5'}.get(v, v) for p, v in c.items()}
     for (x, y), v in sorted(c.items()):
         z = q.d['capuz'].get(v, v)
         q.px(x + dx - 1, y + 1 + dy, z, None if z != v else q.pc)
