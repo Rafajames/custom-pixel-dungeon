@@ -1,5 +1,9 @@
 # Changelog
 
+## Versão 1.21: rajada do Míssil Mágico
+
+- **Míssil Mágico com rajada:** o especial solta um disparo depois do outro em cada inimigo da área, mais 2 disparos extras no alvo. O dano é o mesmo; muda só o visual.
+
 ## Versão 1.20: heróis com mais detalhes e forja mais simples
 
 - **Os 12 heróis redesenhados** com o dobro de detalhes, no mesmo tamanho: rosto com olhos de cor própria, roupa que muda com a armadura
