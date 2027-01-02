@@ -1,6 +1,6 @@
 # Heróis detalhados (os 12)
 
-## Pronto (no branch `claude/project-thread-jxzq6i`, espera o ok do James para publicar)
+## Pronto (na versão 1.20, 2/1/2027, com o ok do James)
 - Os 12 heróis e as 4 formas da Druida com o dobro de pontos (32x30) no mesmo tamanho do mundo (16x15), em 3/4, nas 8 armaduras.
   O Clérigo entrou junto: James viu os 12 no desenho novo e pediu "implementar já no jogo" (2/1/2027).
 - Golpes de todas as armas com o desenho normal do item, no mesmo tempo e combo de antes. Dano e regras não mudaram.

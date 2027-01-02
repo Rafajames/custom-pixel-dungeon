@@ -20,7 +20,7 @@ Projeto: Custom Pixel Dungeon, jogo Android do James (repo `Rafajames/custom-pix
 - **Texto do jogo: base em inglês + tradução em português**, sempre os dois. Como fazer: `docs/notas/idiomas.md`.
 - **Antes de mexer no código**, leia `docs/notas/regras-tecnicas.md` (o que quebra a partida, os mods ou a atualização) e
   ache o arquivo em `docs/notas/indice-james.md`. Arquivo novo em `james/` ganha uma linha nesse índice.
-- **O Clérigo não é do James:** desenho e regras ficam iguais aos do Shattered. Só os golpes por arma e o combo são os mesmos dos outros heróis (pedido dele, 29/12).
+- **O Clérigo não é do James:** as regras ficam iguais às do Shattered. O desenho, os golpes por arma e o combo são como os dos outros heróis (29/12 e 2/1/2027).
 - **Antes de encerrar, rode `bash scripts/check.sh`** (um hook também roda sozinho). É rápido e pega erro de
   script, JSON, link quebrado, idioma e arquivo fora do índice. Os testes do jogo rodam no GitHub a cada envio; também dá
   para montar e testar aqui (`docs/TESTES.md`).

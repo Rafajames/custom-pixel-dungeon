@@ -10,7 +10,7 @@
   seja tudo de graça"): 25 por nível do resultado mais 25 na arma, o dobro em anel, varinha e cajado (`Merge.price`). Os níveis e o grau da peça
   gasta valem o que renderiam na Bancada: cada 10 fragmentos dão mais +1 e o resto volta (+5 com +5 = +8 e 5 fragmentos). Pede os dois identificados e sem maldição. O Cajado do Mago fica de fora, porque é único. Os preços são
   escolha do Claude.
-- **Todos os ferreiros com a mesma função (02/01, pedido do James; em branch, espera o ok da prévia):** o da vila inicial, Goban (Carn Dubh), Eithne
+- **Todos os ferreiros com a mesma função (02/01, pedido do James; na versão 1.20):** o da vila inicial, Goban (Carn Dubh), Eithne
   (Caer Rhew) e o das cavernas abrem o mesmo menu (`Smithy.java`): missões próprias, Forja e Juntar itens. Na Forja a mochila abre primeiro; tocar no item mostra forjar, melhorar +1, desmontar e juntar
   (James recusou a opção separada de trocar por fragmentos no menu). Antes a
   troca só existia na Bancada, ao lado do caldeirão da masmorra. Mesmos valores da Bancada, que continua. Camulodun e Emain Ard não têm

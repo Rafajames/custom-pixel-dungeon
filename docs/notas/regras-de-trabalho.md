@@ -8,7 +8,7 @@
     `main` e melhorar depois (só ele joga por enquanto).
 - Se ele pediu a coisa ou disse "pode liberar"/"aprovo"/"perfeito", isso é a aprovação.
 - **Não existem saves antigos**: não escrever código de compatibilidade de save.
-- O Clérigo **não é dele**: fica igual ao do Shattered, não mexer.
+- O Clérigo **não é dele**: regras iguais às do Shattered, não mexer. O desenho segue os outros heróis desde a 1.20.
 - Mudar o pacote `com.qsr.customspd` (instalado como `com.qsr.customspd.indev`), a chave de assinatura ou o nome
   `pixel-james.apk` quebra a atualização: perguntar antes.
 - Código: ler [regras-tecnicas.md](regras-tecnicas.md) antes de mexer; achar o arquivo em [indice-james.md](indice-james.md).

@@ -1,5 +1,14 @@
 # Changelog
 
+## Versão 1.20: heróis com mais detalhes e forja mais simples
+
+- **Os 12 heróis redesenhados** com o dobro de detalhes, no mesmo tamanho: rosto com olhos de cor própria, roupa que muda com a armadura
+  e corpo virado de lado.
+- **Andar novo**, com o braço inteiro mexendo, e **golpes de todas as armas** refeitos com o desenho normal de cada arma.
+- **Caçadora nova:** olhos azuis, cabelo loiro dos dois lados do capuz, luvas de couro e bolsa no cinto.
+- **Os quatro ferreiros têm a mesma função.** Na Forja, toque no item para melhorar ou desmontar; a tabela de fragmentos fica nos
+  Registros do diário.
+
 ## Versão 1.19: as novidades do Shattered 4.0
 
 - **Itens mais fortes:** Rosa Seca, Sandálias, Talismã, Cálice, Bracelete e os anéis de Vigor, Energia, Força e Viscosidade.
