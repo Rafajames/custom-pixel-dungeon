@@ -6,12 +6,12 @@ import com.qsr.customspd.assets.GeneralAsset;
 import com.qsr.customspd.messages.Messages;
 import com.watabou.utils.Random;
 
-/** Anel da Magia (James): magias custam menos e ficam maiores. */
+/** Anel do Conjurador (James): magias custam menos e ficam maiores. */
 public class RingOfSorcery extends Ring {
 
 	{
 		image = GeneralAsset.JAMES_RING_SORCERY;
-		icon = GeneralAsset.ITEM_ICON_RING_ARCANA;
+		icon = GeneralAsset.ITEM_ICON_RING_SORCERY;
 	}
 
 	@Override public void reset() { super.reset(); image = GeneralAsset.JAMES_RING_SORCERY; }
@@ -21,6 +21,7 @@ public class RingOfSorcery extends Ring {
 
 	public String statsInfo() {
 		int lvl = isIdentified() ? soloBuffedBonus() : 1;
+		if (lvl <= 0) return Messages.get(this, lvl < 0 ? "cursed_stats" : "no_effect");
 		return Messages.get(this, isIdentified() ? "stats" : "typical_stats",
 				Messages.decimalFormat("#.##", 100f * freeChance(lvl)), Math.max(0, lvl / 2));
 	}

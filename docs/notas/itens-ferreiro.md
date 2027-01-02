@@ -63,3 +63,8 @@
 - **Arma e armadura achadas nascem com grau (26/12, no `main` desde a versão única de 27/12):** `Rarity.born`, chamado no `random()` de `Weapon` e `Armor`. Chance de Raro, Épico, Lendário: andar 1: 4%, 0, 0; andar 10: 5%, 0,6%, 0,1%; andar 50: 9,5%, 3%, 0,5%; do 100 em diante: 15%, 6%, 1% (varinha: 25%, 11%, 4% em todo andar).
   O grau nasce escondido e conta como presente (`giftRarity`): na Bancada rende só o a mais do grau, sem devolver custo de Forja (a varinha segue a mesma regra); subir dali em diante custa o preço normal. O sorteio vem da semente, do andar e do item, com gerador à parte, para não mudar os mapas. Loja, mercador, avaliador e Fantasma dão sempre Comum (`Rarity.plain`). A transmutação mantém o grau da arma.
   Medido (robô do d1f1a88, 33 partidas com e 33 sem, mesmos mapas, 1 ao 55): 1,16 contra 1,15 mortes por andar (erro 0,13). Do 56 em diante não foi medido.
+
+## Anéis próprios (02/01)
+- Anel do Destino (classe `RingOfLuck`) e Anel do Conjurador (`RingOfSorcery`): nomes novos porque os antigos pareciam com "fortuna" e "arcano";
+  gema e ícone do canto próprios (`tools/make_aneis.py`). No branch `claude/project-thread-nmoo4l`, esperando o ok da prévia
+  (`/mnt/project-files/aneis/previa_aneis.png`).

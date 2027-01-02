@@ -492,7 +492,7 @@ public class Generator {
 					RingOfWealth.class,
 					com.qsr.customspd.items.rings.RingOfLuck.class,
 					com.qsr.customspd.items.rings.RingOfSorcery.class};
-			//Anel da Sorte (penúltimo) aparece 3x mais que os outros
+			//Anel do Destino (penúltimo) aparece 3x mais que os outros
 			RING.defaultProbs = new float[]{ 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 9, 3 };
 			RING.probs = RING.defaultProbs.clone();
 			

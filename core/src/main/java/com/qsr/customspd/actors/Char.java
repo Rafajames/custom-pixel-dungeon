@@ -575,7 +575,7 @@ public abstract class Char extends Actor {
 			((Hero) defender).interrupt();
 		}
 
-		//modo James: Anel da Sorte
+		//modo James: Anel do Destino
 		Boolean luck = com.qsr.customspd.items.rings.RingOfLuck.forceHit(attacker, defender);
 		if (luck != null) return luck;
 

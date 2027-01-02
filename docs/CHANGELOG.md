@@ -1,5 +1,10 @@
 # Changelog
 
+## Próxima versão
+
+- **Anel do Destino** (antes Anel da Sorte) e **Anel do Conjurador** (antes Anel da Magia): nomes, gemas e ícones próprios, sem repetir os de outros anéis.
+- O Anel do Conjurador amaldiçoado agora descreve certo o que faz.
+
 ## Versão 1.20: heróis com mais detalhes e forja mais simples
 
 - **Os 12 heróis redesenhados** com o dobro de detalhes, no mesmo tamanho: rosto com olhos de cor própria, roupa que muda com a armadura

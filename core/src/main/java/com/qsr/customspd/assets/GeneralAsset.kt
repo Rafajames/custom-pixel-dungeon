@@ -1729,4 +1729,6 @@ enum class GeneralAsset(override val path: String) : Asset {
     OCCLUSION_SHADOWS("environment/occlusion_shadows.png"),
     GNOLL_EXILE("sprites/chars/gnoll_exile.png"),
     HERMIT_CRAB("sprites/chars/hermit_crab.png"),
+    ITEM_ICON_RING_LUCK("sprites/item_icons/ring_luck.png"),
+    ITEM_ICON_RING_SORCERY("sprites/item_icons/ring_sorcery.png"),
 }

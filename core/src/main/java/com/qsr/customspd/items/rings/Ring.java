@@ -79,7 +79,7 @@ public class Ring extends KindofMisc {
 		handler = new ItemStatusHandler<>( gemRings(), gems );
 	}
 	
-	//Anel da Sorte e Anel da Magia têm cor fixa: ficam fora do sorteio de gemas
+	//Anel do Destino e Anel do Conjurador têm cor fixa: ficam fora do sorteio de gemas
 	@SuppressWarnings("unchecked")
 	private static Class<? extends Ring>[] gemRings(){
 		ArrayList<Class<? extends Ring>> list = new ArrayList<>();
