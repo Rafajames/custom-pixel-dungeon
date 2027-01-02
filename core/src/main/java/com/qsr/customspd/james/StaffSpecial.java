@@ -583,13 +583,27 @@ public class StaffSpecial {
 
 		} else {
 			Sample.INSTANCE.play(Assets.Sounds.HIT_MAGIC);
+			//rajada do Míssil Mágico: um disparo depois do outro em cada inimigo da área, mais 2 extras no alvo (sem dano extra)
+			ArrayList<Integer> shots = new ArrayList<>();
+			for (Char ch : targets) if (ch != primary) shots.add(ch.pos);
+			if (primary != null) { shots.add(primary.pos); shots.add(primary.pos); }
+			volleyMissiles(hero, shots, 0);
 			for (Char ch : targets) {
-				if (ch != primary) MagicMissile.boltFromChar(hero.sprite.parent,
-						MagicMissile.MAGIC_MISSILE, hero.sprite, ch.pos, null);
 				ch.sprite.burst(0xFFFFFFFF, 6);
 				damage(wand, ch, ch == primary, strong, cost);
 			}
 		}
+	}
+
+	/** dispara um Míssil Mágico por casa da lista, cada um só depois que o anterior chega (visual) */
+	private static void volleyMissiles(final Hero hero, final ArrayList<Integer> cells, final int i) {
+		if (i >= cells.size()) return;
+		MagicMissile.boltFromChar(hero.sprite.parent, MagicMissile.MAGIC_MISSILE, hero.sprite, cells.get(i), new Callback() {
+			@Override
+			public void call() {
+				volleyMissiles(hero, cells, i + 1);
+			}
+		});
 	}
 
 	private static int roll(Wand wand, int lvl) {
