@@ -149,18 +149,18 @@ public class SalvageBench extends NPC {
 		return true;
 	}
 
-	/** escolher o que desmontar; os ferreiros também abrem por aqui ({@link Smithy}) */
-	static void openSelector( final Hero hero ) {
+	private static void openSelector( final Hero hero ) {
 		GameScene.selectItem(new WndBag.ItemSelector() {
 			@Override public String textPrompt() { return Tr.t("Dismantle what?"); }
 			@Override public boolean itemSelectable( Item item ) { return canSalvage(item); }
 			@Override public void onSelect( Item item ) {
-				if (item != null) confirm(hero, item);
+				if (item != null) confirm(hero, item, () -> openSelector(hero), () -> openSelector(hero));
 			}
 		});
 	}
 
-	private static void confirm( final Hero hero, final Item item ) {
+	/** pergunta antes de destruir; depois abre a tela pedida, tenha desmontado ou desistido (a Forja também usa) */
+	static void confirm( final Hero hero, final Item item, final Runnable done, final Runnable back ) {
 		GameScene.show(new WndOptions(Tr.t("Dismantle ") + item.name() + "?",
 				Tr.t("The item will be destroyed and you receive ") + shown(item) + " " + Fragments.nameOf(Fragments.kindOf(item)) + ".",
 				Tr.t("Dismantle"), Tr.t("Cancel")) {
@@ -168,12 +168,12 @@ public class SalvageBench extends NPC {
 			protected void onSelect( int index ) {
 				//a lista volta sozinha; só fecha quando o jogador tocar fora
 				if (index != 0) {
-					openSelector(hero);
+					back.run();
 					return;
 				}
 				dismantle(hero, item);
 				hero.spendAndNext(1f);
-				openSelector(hero);
+				done.run();
 			}
 		});
 	}

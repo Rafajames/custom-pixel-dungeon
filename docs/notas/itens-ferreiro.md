@@ -11,7 +11,8 @@
   gasta valem o que renderiam na Bancada: cada 10 fragmentos dão mais +1 e o resto volta (+5 com +5 = +8 e 5 fragmentos). Pede os dois identificados e sem maldição. O Cajado do Mago fica de fora, porque é único. Os preços são
   escolha do Claude.
 - **Todos os ferreiros com a mesma função (02/01, pedido do James; em branch, espera o ok da prévia):** o da vila inicial, Goban (Carn Dubh), Eithne
-  (Caer Rhew) e o das cavernas abrem o mesmo menu (`Smithy.java`): missões próprias e depois Trocar por fragmentos, Forja e Juntar itens. Antes a
+  (Caer Rhew) e o das cavernas abrem o mesmo menu (`Smithy.java`): missões próprias, Forja e Juntar itens. Na Forja a mochila abre primeiro; tocar no item mostra forjar, melhorar +1, desmontar e juntar
+  (James recusou a opção separada de trocar por fragmentos no menu). Antes a
   troca só existia na Bancada, ao lado do caldeirão da masmorra. Mesmos valores da Bancada, que continua. Camulodun e Emain Ard não têm
   ferreiro (o Capitão Cathal não é um). Teste: `vitrine=ferreiros`.
 - **Detalhes do dano só com estudo (27/12, pedido do James; versão 1.2):** `Item.studied`, ligado só pelo Pergaminho de Identificação e

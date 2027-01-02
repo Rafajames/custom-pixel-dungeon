@@ -10,7 +10,7 @@ import java.util.ArrayList;
 
 /**
  * O menu dos ferreiros, igual em todos (James, 02/01): primeiro os assuntos próprios de cada um (missões, mina) e depois os
- * mesmos serviços: trocar itens por fragmentos, forja e juntar itens. Ferreiro novo deve abrir este menu.
+ * mesmos serviços: forja (melhorar ou desmontar o item tocado) e juntar itens. Ferreiro novo deve abrir este menu.
  */
 public class Smithy {
 
@@ -26,7 +26,6 @@ public class Smithy {
 
 	/** abre o menu (na linha de desenho) */
 	public void open(final Hero hero, Image icon, String label, String text) {
-		add(Tr.t("Trade for fragments"), () -> SalvageBench.openSelector(hero));
 		add(Tr.t("Forge"), () -> Forja.open(hero));
 		add(Tr.t("Merge items"), () -> Merge.open(hero));
 		add(Tr.t("Nothing"), () -> { });

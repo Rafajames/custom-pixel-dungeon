@@ -173,8 +173,8 @@ public class ForjaShow {
 			if (at == 25) {
 				capture(dir + "/ferreiro_" + (n + 1) + ".png");
 				ArrayList<String> names = buttons(menu());
-				int k = names.indexOf(Tr.t("Trade for fragments"));
-				AutoTest.log((k >= 0 && names.subList(k, names.size()).equals(java.util.Arrays.asList(Tr.t("Trade for fragments"), Tr.t("Forge"), Tr.t("Merge items"), Tr.t("Nothing")))
+				int k = names.indexOf(Tr.t("Forge"));
+				AutoTest.log((k >= 0 && names.subList(k, names.size()).equals(java.util.Arrays.asList(Tr.t("Forge"), Tr.t("Merge items"), Tr.t("Nothing")))
 						? "OK" : "FALHA") + " menu do ferreiro " + (n + 1) + ": " + names);
 				WndOptions w = menu();
 				w.hide();
@@ -187,13 +187,24 @@ public class ForjaShow {
 			if (at == 55) closeAll();
 			return;
 		}
-		if (n < 8) { //a tabela só nos Registros do diário; a forja e o fragmento sem ela
+		if (n < 11) { //a tabela só nos Registros do diário; a forja e o fragmento sem ela
 			if (at == 5) {
 				if (n == 4) {
 					com.qsr.customspd.windows.WndJournal.last_index = 4;
 					GameScene.show(new com.qsr.customspd.windows.WndJournal());
 				} else if (n == 5) GameScene.show(new WndFragments());
 				else if (n == 6) GameScene.show(new WndForja(hero, sword));
+				else if (n == 7) { //a janela mais alta: épica, encantada, na mão e com outra igual
+					sword.rarity = 2;
+					sword.enchant(new com.qsr.customspd.items.weapon.enchantments.Blazing());
+					give(new Longsword(), 1);
+					GameScene.show(new WndForja(hero, sword));
+				} else if (n == 8) { //desmontar pela janela
+					for (Gizmo g : Game.scene().snapshot()) if (g instanceof Window) ((Window) g).hide();
+					com.qsr.customspd.james.WndForja w = new WndForja(hero, spear);
+					GameScene.show(w);
+					w.dismantle();
+				} else if (n == 9) GameScene.show(new WndForja(hero, hero.belongings.armor()));
 				else for (Item i : hero.belongings.backpack) if (i instanceof Fragments) {
 					GameScene.show(new com.qsr.customspd.windows.WndUseItem(null, i));
 					break;

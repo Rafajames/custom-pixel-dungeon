@@ -87,19 +87,16 @@ public class Forja {
 		return list;
 	}
 
-	/** os itens da janela: os que têm grau e os que só ganham +1 (anéis) */
+	/** os itens da janela: os que têm grau e os que só ganham +1 (anéis) ou só se desmontam */
 	static boolean accepts(Item item) {
-		return Rarity.gradable(item) || Fragments.improvable(item);
+		return Rarity.gradable(item) || Fragments.improvable(item) || SalvageBench.canSalvage(item);
 	}
 
-	/** abre a forja (pode ser chamada fora da linha de desenho) */
+	/** abre a forja pela mochila: tocar num item mostra o que dá para fazer com ele (pode ser chamada fora da linha de desenho) */
 	public static void open(final Hero hero) {
 		Game.runOnRenderThread(new Callback() {
 			@Override public void call() {
-				ArrayList<Item> list = candidates(hero);
-				Item first = list.isEmpty() ? null : list.get(0);
-				if (first == null) for (Item i : hero.belongings) if (accepts(i)) { first = i; break; }
-				GameScene.show(new WndForja(hero, first));
+				WndForja.choose(hero, null);
 			}
 		});
 	}

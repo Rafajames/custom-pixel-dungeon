@@ -128,7 +128,7 @@ Notas: [itens-ferreiro.md](itens-ferreiro.md), [equilibrio.md](equilibrio.md).
 | `FragmentTable` | Tabela de quanto cada item rende em fragmentos |
 | `WndFragments` | Janela da tabela de fragmentos, aberta pelos Registros do diário |
 | `SalvageBench` | Bancada que desmonta itens |
-| `Smithy` | Menu igual de todos os ferreiros: trocar por fragmentos, forja, juntar |
+| `Smithy` | Menu igual de todos os ferreiros: assuntos próprios, forja, juntar |
 | `BenchSprite` | Desenho da bancada |
 | `Fragments` | Fragmentos que pagam a forja |
 | `ArcaneCore` | Item da missão do Grande Cajado |

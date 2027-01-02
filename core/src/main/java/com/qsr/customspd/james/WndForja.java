@@ -42,7 +42,7 @@ public class WndForja extends Window {
 
 		//o item e o botão de trocar
 		WndBlacksmith.ItemButton slot = new WndBlacksmith.ItemButton() {
-			@Override protected void onClick() { choose(); }
+			@Override protected void onClick() { choose(hero, WndForja.this); }
 		};
 		slot.setRect(0, pos, SLOT, SLOT);
 		add(slot);
@@ -122,7 +122,7 @@ public class WndForja extends Window {
 		resize(WIDTH, (int) improvement(pos));
 	}
 
-	/** os botões de baixo: +1 com fragmentos e juntar com um igual */
+	/** os botões de baixo: melhorar com fragmentos, desmontar e juntar com um igual */
 	private float improvement(float pos) {
 		final int kind = Fragments.kindOf(item);
 		if (!Rarity.gradable(item)) {
@@ -130,7 +130,7 @@ public class WndForja extends Window {
 			pos = row(com.qsr.customspd.messages.Messages.titleCase(Fragments.nameOf(kind)), have + Tr.t(" (needs ") + Fragments.PER_UPGRADE + ")", pos, false, have >= Fragments.PER_UPGRADE ? GOOD : BAD) + 2;
 		}
 		if (Fragments.improvable(item)) {
-			RedButton plus = new RedButton(Tr.t("+1 (%d fragments)", Fragments.PER_UPGRADE), 6) {
+			RedButton plus = new RedButton(Tr.t("Improve: +1 for %d fragments", Fragments.PER_UPGRADE), 6) {
 				@Override protected void onClick() {
 					if (Fragments.improve(hero, item)) reopen(item);
 				}
@@ -139,6 +139,18 @@ public class WndForja extends Window {
 			plus.setRect(0, pos, WIDTH, 16);
 			add(plus);
 			pos = plus.bottom() + 2;
+		}
+		//o que impede de desmontar aparece no próprio botão; peça única não desmonta
+		boolean can = SalvageBench.canSalvage(item), worn = item.isEquipped(hero);
+		if (can || !item.unique || item instanceof Armor) {
+			RedButton dismantle = new RedButton(can ? Tr.t("Dismantle: gives %s fragments", SalvageBench.shown(item))
+					: worn ? Tr.t("Take it off to dismantle it") : Tr.t("Identify it to dismantle it"), 6) {
+				@Override protected void onClick() { dismantle(); }
+			};
+			dismantle.enable(can);
+			dismantle.setRect(0, pos, WIDTH, 16);
+			add(dismantle);
+			pos = dismantle.bottom() + 2;
 		}
 		final java.util.ArrayList<Item> mates = Merge.mates(hero, item);
 		if (mates.isEmpty()) return pos - 2;
@@ -152,6 +164,12 @@ public class WndForja extends Window {
 		merge.setRect(0, pos, WIDTH, 16);
 		add(merge);
 		return merge.bottom();
+	}
+
+	/** pergunta e desmonta; depois volta à mochila, ou a esta janela se o jogador desistir */
+	public void dismantle() {
+		hide();
+		SalvageBench.confirm(hero, item, () -> choose(hero, null), () -> GameScene.show(new WndForja(hero, item)));
 	}
 
 	private float header(String label, float pos) {
@@ -193,12 +211,17 @@ public class WndForja extends Window {
 		return t.bottom() + 3;
 	}
 
-	private void choose() {
+	/** a mochila para escolher o item; a janela aberta (se houver) só fecha quando ele é escolhido */
+	static void choose(final Hero hero, final WndForja open) {
 		GameScene.selectItem(new WndBag.ItemSelector() {
-			@Override public String textPrompt() { return Tr.t("Forge what?"); }
+			@Override public String textPrompt() { return Tr.t("Improve or dismantle what?"); }
 			@Override public Class<? extends Bag> preferredBag() { return Belongings.Backpack.class; }
 			@Override public boolean itemSelectable(Item i) { return Forja.accepts(i); }
-			@Override public void onSelect(Item i) { if (i != null) reopen(i); }
+			@Override public void onSelect(Item i) {
+				if (i == null) return;
+				if (open != null) open.hide();
+				GameScene.show(new WndForja(hero, i));
+			}
 		});
 	}
 
