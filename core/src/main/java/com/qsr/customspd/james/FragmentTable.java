@@ -30,7 +30,7 @@ import java.util.Comparator;
 
 /**
  * Tabela de quantos fragmentos cada item rende: um botão por tipo e, embaixo, o que o herói carrega
- * e todos os itens do tipo. Aparece no diário, na bancada, na forja e no próprio fragmento.
+ * e todos os itens do tipo. Aparece só nos Registros do diário ({@link WndFragments}).
  */
 public class FragmentTable extends Component {
 

@@ -125,9 +125,10 @@ Notas: [itens-ferreiro.md](itens-ferreiro.md), [equilibrio.md](equilibrio.md).
 | `Merge` | Juntar dois itens iguais (arma, anel, varinha, cajado) num melhorado: regras e preço |
 | `WndMerge` | Janela de juntar itens |
 | `WndMineRewards` | Janela do Ferreiro que troca o crédito da mina por picareta, fragmentos, peça rara ou ouro |
-| `FragmentTable` | Tabela de quanto cada item rende em fragmentos (aba do diário) |
-| `WndFragments` | Abre a tabela de fragmentos direto na aba do diário |
+| `FragmentTable` | Tabela de quanto cada item rende em fragmentos |
+| `WndFragments` | Janela da tabela de fragmentos, aberta pelos Registros do diário |
 | `SalvageBench` | Bancada que desmonta itens |
+| `Smithy` | Menu igual de todos os ferreiros: assuntos próprios, forja, juntar |
 | `BenchSprite` | Desenho da bancada |
 | `Fragments` | Fragmentos que pagam a forja |
 | `ArcaneCore` | Item da missão do Grande Cajado |
@@ -301,7 +302,7 @@ Não mudam a partida. Nota: [publicacao-ci.md](publicacao-ci.md). As prévias ro
 | `testes/DanoShow` | Teste de dano com herói de nível 50. Vitrine `dano` |
 | `testes/DruidShow` | Prévia da Druida. Vitrines `druida`, `estilingue`, `talentos` e `metamorfa` |
 | `testes/FistShow` | Prévia do Lutador. Vitrine `lutador` |
-| `testes/ForjaShow` | Prévia da forja (vitrine `forja`) e de juntar itens (vitrine `juntar`) |
+| `testes/ForjaShow` | Prévia da forja (vitrine `forja`) de juntar itens (vitrine `juntar`) e do menu dos quatro ferreiros (vitrine `ferreiros`) |
 | `testes/GroveShow` | Prévia do Bosque Escondido. Vitrine `bosque` |
 | `testes/TrialShow` | Prévia das fases próprias. Vitrine `prova:WARRIOR`, `prova:ARCHER`, `prova:SPECTRAL` |
 | `testes/GuardianShow` | Prévia do Guardião do Bosque. Vitrine `guardiao` |

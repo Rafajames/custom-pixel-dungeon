@@ -1,7 +1,6 @@
 package com.qsr.customspd.james;
 
 import com.qsr.customspd.messages.Tr;
-import java.util.ArrayList;
 import com.qsr.customspd.Dungeon;
 import com.qsr.customspd.actors.Actor;
 import com.qsr.customspd.actors.Char;
@@ -80,31 +79,15 @@ public abstract class Villager extends NPC {
 	}
 
 	private void talk(final Hero hero) {
-		//o Ferreiro tem a missão do martelo e a forja, além da missão comum
+		//o Ferreiro tem a missão do martelo e a mina, além da missão comum e dos serviços de todo ferreiro
 		if (this instanceof Smith) {
-			final ArrayList<String> options = new ArrayList<>();
-			if (!HammerQuest.done(hero)) options.add(Tr.t("Stolen hammer"));
-			options.add(Tr.t("Quest"));
-			if (staffQuestOffered(hero)) options.add(Tr.t("Great Arcane Staff"));
-			if (Mines.open(hero, Mines.Kind.CRYSTAL)) options.add(Tr.t("Crystal Mine"));
-			options.add(Tr.t("Forge"));
-			options.add(Tr.t("Merge items"));
-			options.add(Tr.t("Nothing"));
-			if (options.size() > 2) {
-				GameScene.show(new WndOptions(label(), Tr.t("What do you need?"), options.toArray(new String[0])) {
-					@Override protected void onSelect(int index) {
-						if (index < 0) return;
-						String o = options.get(index);
-						if (o.equals(Tr.t("Stolen hammer"))) HammerQuest.talk(hero);
-						else if (o.equals(Tr.t("Quest"))) questTalk(hero, quest());
-						else if (o.equals(Tr.t("Great Arcane Staff"))) questTalk(hero, 4);
-						else if (o.equals(Tr.t("Crystal Mine"))) Mines.talk(hero, Mines.Kind.CRYSTAL);
-						else if (o.equals(Tr.t("Forge"))) Forja.open(hero);
-						else if (o.equals(Tr.t("Merge items"))) Merge.open(hero);
-					}
-				});
-				return;
-			}
+			Smithy menu = new Smithy();
+			if (!HammerQuest.done(hero)) menu.add(Tr.t("Stolen hammer"), () -> HammerQuest.talk(hero));
+			if ((Ending.state(hero).questsDone & (1 << quest())) == 0) menu.add(Tr.t("Quest"), () -> questTalk(hero, quest()));
+			if (staffQuestOffered(hero)) menu.add(Tr.t("Great Arcane Staff"), () -> questTalk(hero, 4));
+			if (Mines.open(hero, Mines.Kind.CRYSTAL)) menu.add(Tr.t("Crystal Mine"), () -> Mines.talk(hero, Mines.Kind.CRYSTAL));
+			menu.open(hero, sprite(), label(), Tr.t("What do you need?"));
+			return;
 		}
 		if (this instanceof Innkeeper) {
 			GameScene.show(new WndOptions(label(), Random.element(lines()), Tr.t("Buy food and drinks"), Tr.t("Nothing")) {
