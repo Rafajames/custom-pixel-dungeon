@@ -1,9 +1,11 @@
 # Publicação, CI e testes
 
 ## Como funciona
-- `main` é o jogo pronto e o **único** que publica: `apk.yml` gera `pixel-james.apk` (e o zip de PC)
-  no release **`latest`**. O app procura atualização ali: **não mudar o nome do release nem do arquivo.**
-- **O `main` só publica com tudo verde** (24/12): checagens, testes de regra, APK, versão de PC e o teste dos andares
+- **PC (Windows) desligado** (James, 02/01/2027: "não quero mais atualizar para PC"). O job `pc` não roda
+  (`if: false && ...` em `apk.yml`); o zip `pixel-james-windows.zip` que já está no release é baixado de volta e sobe
+  igual, sem mudar. Só o celular é atualizado. Para religar: ver o comentário no job `pc`.
+- `main` é o jogo pronto e o **único** que publica: `apk.yml` gera `pixel-james.apk` no release **`latest`**. O app procura atualização ali: **não mudar o nome do release nem do arquivo.**
+- **O `main` só publica com tudo verde** (24/12): checagens, testes de regra, APK, teste dos andares
   do mesmo commit; depois confere pacote, assinatura e número. Quem decide é `tools/publicar.py`, no job `publicar`.
   O arquivo antigo só é apagado depois que o novo está no lugar.
 - **Avançar o `main` não quer dizer que a versão saiu.** `tools/ciclo.sh` espera e diz "PUBLICADO (build=N)" ou "NAO SAIU".

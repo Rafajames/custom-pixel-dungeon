@@ -1,8 +1,10 @@
 name: APK
 # Roda em todo push (qualquer branch): checagens, testes e APK de teste guardado no Actions.
 # Só o branch principal (main) publica no release `latest`, que é o link que o botão de atualizar do app usa.
-# A publicação (job "publicar") só acontece com tudo verde: checagens, testes de regra, APK, versão de PC,
+# A publicação (job "publicar") só acontece com tudo verde: checagens, testes de regra, APK,
 # teste dos andares do mesmo commit, pacote, assinatura e número da versão. Quem confere é tools/publicar.py.
+# Versão de PC (Windows): DESLIGADA (James, 02/01/2027). O job "pc" não roda; o zip que já está no release
+# `latest` é baixado de volta e sobe igualzinho, sem mudar. Para religar, veja o comentário no job "pc".
 # Não mude o nome do release, dos arquivos nem deste workflow (o número da versão é o contador dele).
 on:
   push:
@@ -59,10 +61,12 @@ jobs:
 
   # Versão de PC (Windows): pasta com o jogo + Java embutido, abre com dois cliques
   # em "Abyss Pixel Dungeon.exe" (Java completo embutido, sem cortar módulos,
-  # para não faltar nada que algum mod use). Roda no main e quando disparada à mão.
-  # Quem publica é o job "publicar".
+  # para não faltar nada que algum mod use).
+  # DESLIGADA (James, 02/01/2027: "não quero mais atualizar para PC"). O "if: false &&" abaixo faz o job
+  # não rodar. Para religar: tire o "false && ", e em "publicar" e "ensaio" troque needs: build por
+  # needs: [build, pc] e apague o passo "Pegar o zip de PC que já está no ar". O código do PC continua aqui.
   pc:
-    if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+    if: false && (github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch')
     runs-on: windows-latest
     defaults:
       run:
@@ -97,7 +101,7 @@ jobs:
   # Um job só envia os dois arquivos, então um não atrapalha o outro. É o único que pode escrever no repositório.
   publicar:
     if: github.ref == 'refs/heads/main' && !inputs.ensaio
-    needs: [build, pc]
+    needs: [build]
     runs-on: ubuntu-latest
     timeout-minutes: 90
     permissions:
@@ -112,6 +116,10 @@ jobs:
       - uses: actions/download-artifact@v5
         with:
           path: prontos
+      - name: Pegar o zip de PC que já está no ar (não muda)
+        run: |
+          mkdir -p prontos/pc-windows
+          gh release download latest -R "$GH_REPO" -p pixel-james-windows.zip -D prontos/pc-windows --clobber
       - name: Teste dos andares deste commit
         run: |
           if [ -n "${MOTIVO// /}" ]; then
@@ -129,19 +137,23 @@ jobs:
   # Ensaio pelo botão: prova que teste vermelho, pacote errado, assinatura errada e envio que falha são barrados.
   ensaio:
     if: inputs.ensaio
-    needs: [build, pc]
+    needs: [build]
     runs-on: ubuntu-latest
     timeout-minutes: 60
     permissions:
       contents: write
       actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/download-artifact@v5
         with:
           path: prontos
+      - name: Pegar o zip de PC que já está no ar (não muda)
+        run: |
+          mkdir -p prontos/pc-windows
+          gh release download latest -R "$GH_REPO" -p pixel-james-windows.zip -D prontos/pc-windows --clobber
       - name: Ensaiar
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
         run: bash tools/ensaio_publicacao.sh prontos/apk/pixel-james.apk prontos/pc-windows/pixel-james-windows.zip
