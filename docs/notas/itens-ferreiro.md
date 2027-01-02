@@ -66,5 +66,5 @@
 
 ## Anéis próprios (02/01)
 - Anel do Destino (classe `RingOfLuck`) e Anel do Conjurador (`RingOfSorcery`): nomes novos porque os antigos pareciam com "fortuna" e "arcano";
-  o desenho é o anel do jogo, só com outra cor de joia (turquesa e rosa; James não quer arte nova nos anéis), e ícone do canto próprio (dado e varinha) (`tools/make_aneis.py`). No branch `claude/project-thread-nmoo4l`, esperando o ok da prévia
-  (`/mnt/project-files/aneis/previa_aneis.png`).
+  a cor da joia é sorteada e o anel precisa ser identificado, como os outros (turquesa e rosa entraram no sorteio; James não quer arte nova nos anéis); ícone do canto simples, no nível dos outros (`tools/make_aneis.py`). No branch `claude/project-thread-nmoo4l`, esperando o ok da prévia
+  (`/mnt/project-files/aneis/previa_aneis_v3.png`).

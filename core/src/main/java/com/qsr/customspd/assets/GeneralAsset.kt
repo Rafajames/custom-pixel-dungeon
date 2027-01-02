@@ -978,8 +978,6 @@ enum class GeneralAsset(override val path: String) : Asset {
     JAMES_STAFF_VOID("sprites/items/james_staff_void.png"),
     JAMES_WAND_WIND("sprites/items/james_wand_wind.png"),
     JAMES_LUCK_RING("sprites/items/james_luck_ring.png"),
-    JAMES_RING_LUCK("sprites/items/james_ring_luck.png"),
-    JAMES_RING_SORCERY("sprites/items/james_ring_sorcery.png"),
     JAMES_BOOK_FIGHTER("sprites/items/james_book_fighter.png"),
     JAMES_BOOK_ARCHER("sprites/items/james_book_archer.png"),
     JAMES_BOOK_SPECTRAL("sprites/items/james_book_spectral.png"),
@@ -1729,6 +1727,8 @@ enum class GeneralAsset(override val path: String) : Asset {
     OCCLUSION_SHADOWS("environment/occlusion_shadows.png"),
     GNOLL_EXILE("sprites/chars/gnoll_exile.png"),
     HERMIT_CRAB("sprites/chars/hermit_crab.png"),
+    RING_TURQUOISE("sprites/items/ring_turquoise.png"),
+    RING_ROSE("sprites/items/ring_rose.png"),
     ITEM_ICON_RING_LUCK("sprites/item_icons/ring_luck.png"),
     ITEM_ICON_RING_SORCERY("sprites/item_icons/ring_sorcery.png"),
 }

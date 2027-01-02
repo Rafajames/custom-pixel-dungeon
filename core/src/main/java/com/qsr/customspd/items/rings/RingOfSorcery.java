@@ -10,12 +10,8 @@ import com.watabou.utils.Random;
 public class RingOfSorcery extends Ring {
 
 	{
-		image = GeneralAsset.JAMES_RING_SORCERY;
 		icon = GeneralAsset.ITEM_ICON_RING_SORCERY;
 	}
-
-	@Override public void reset() { super.reset(); image = GeneralAsset.JAMES_RING_SORCERY; }
-	@Override public boolean isKnown() { return true; }
 
 	public static float freeChance(int lvl){ return Math.max(0f, Math.min(0.5f, 0.05f * lvl)); }
 

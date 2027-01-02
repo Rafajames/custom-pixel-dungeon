@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Anel do Destino e Anel do Conjurador: o desenho é o anel do jogo (ring_sapphire.png), só com outra cor de joia
-(turquesa e rosa, que nenhum outro usa), e um ícone de canto próprio (dado e varinha).
+"""Anéis: duas cores de joia novas (turquesa e rosa), que entram no sorteio como as outras, feitas do anel de safira
+do jogo; e os ícones de canto simples do Anel do Destino (trevo) e do Anel do Conjurador (brilho).
 Uso: python3 tools/make_aneis.py"""
 import os
 from PIL import Image
@@ -13,25 +13,21 @@ def c(h):
 
 
 # cores da joia do anel de safira -> cores novas (brilho, cor, sombra)
-GEMS = {'luck': ('ffffff', '1fe6c3', '0b8f7a'), 'sorcery': ('ffffff', 'ff3fc0', 'a80f77')}
+GEMS = {'turquoise': ('ffffff', '1fe6c3', '0b8f7a'), 'rose': ('ffffff', 'ff3fc0', 'a80f77')}
 
 ICONS = {
-    # dado: a sorte e o destino
-    'luck': (['.wwwww.',
-              'wkwwwkw',
-              'wwwwwww',
-              'wwwkwww',
-              'wwwwwww',
-              'wkwwwkw',
-              '.wwwww.'], {'w': c('ffffff'), 'k': c('222222')}),
-    # varinha soltando magia: quem conjura
-    'sorcery': (['....p..',
-                 '...pwp.',
-                 '....p.p',
+    'luck': (['.aa.aa.',
+              '.aa.aa.',
+              '...b...',
+              '.aa.aa.',
+              '.aa.aa.'], {'a': c('ffffff'), 'b': c('999999')}),
+    'sorcery': (['...a...',
+                 '...a...',
+                 '..aaa..',
+                 'aaaaabb',
+                 '..abb..',
                  '...b...',
-                 '..b....',
-                 '.b.....',
-                 'b......'], {'w': c('ffffff'), 'p': c('ff3fc0'), 'b': c('c98a3d')}),
+                 '...b...'], {'a': c('ff3fc0'), 'b': c('a80f77')}),
 }
 
 
@@ -57,5 +53,6 @@ def draw(rows, pal):
 
 if __name__ == '__main__':
     for name, gem in GEMS.items():
-        ring(gem).save(A + 'items/james_ring_%s.png' % name)
-        draw(*ICONS[name]).save(A + 'item_icons/ring_%s.png' % name)
+        ring(gem).save(A + 'items/ring_%s.png' % name)
+    for name, icon in ICONS.items():
+        draw(*icon).save(A + 'item_icons/ring_%s.png' % name)

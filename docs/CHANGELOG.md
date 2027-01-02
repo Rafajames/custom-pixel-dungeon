@@ -2,7 +2,7 @@
 
 ## Próxima versão
 
-- **Anel do Destino** (antes Anel da Sorte) e **Anel do Conjurador** (antes Anel da Magia): nomes, cores de joia e ícones próprios, sem repetir os de outros anéis.
+- **Anel do Destino** (antes Anel da Sorte) e **Anel do Conjurador** (antes Anel da Magia): nomes novos e ícones simples próprios. A cor da joia é sorteada como nos outros anéis, e entraram duas cores: turquesa e rosa.
 - O Anel do Conjurador amaldiçoado agora descreve certo o que faz.
 
 ## Versão 1.21: rajada do Míssil Mágico

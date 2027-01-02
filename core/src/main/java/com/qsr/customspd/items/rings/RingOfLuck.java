@@ -6,16 +6,12 @@ import com.qsr.customspd.assets.GeneralAsset;
 import com.qsr.customspd.messages.Messages;
 import com.watabou.utils.Random;
 
-/** Anel do Destino (James): anel normal, dourado, que cresce com o nível. */
+/** Anel do Destino (James): anel que cresce com o nível. */
 public class RingOfLuck extends Ring {
 
 	{
-		image = GeneralAsset.JAMES_RING_LUCK;
 		icon = GeneralAsset.ITEM_ICON_RING_LUCK;
 	}
-
-	@Override public void reset() { super.reset(); image = GeneralAsset.JAMES_RING_LUCK; }
-	@Override public boolean isKnown() { return true; }
 
 	/** chance (0..0.95) de esquivar/acertar com certeza; negativo = maldição */
 	public static float chance(int lvl){ return Math.max(-0.95f, Math.min(0.95f, 0.09f * lvl)); }
