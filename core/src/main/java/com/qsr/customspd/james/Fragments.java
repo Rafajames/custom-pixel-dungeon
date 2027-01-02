@@ -45,7 +45,6 @@ public class Fragments extends Item {
 			GeneralAsset.JAMES_FRAGMENT_WAND, GeneralAsset.JAMES_FRAGMENT_RING};
 
 	private static final String AC_IMPROVE = "IMPROVE";
-	private static final String AC_TABLE = "TABLE";
 
 	private int kind;
 
@@ -123,28 +122,27 @@ public class Fragments extends Item {
 	@Override public String desc() {
 		return Tr.t("Remains of dismantled items.") + " " + useOf(kind) + "\n\n"
 				+ Tr.t("%d of them give +1 to an item, anywhere.", PER_UPGRADE)
-				+ (kind == RING ? "" : " " + Tr.t("They also pay for the Blacksmith's Forge, which raises the item's grade."));
+				+ (kind == RING ? "" : " " + Tr.t("They also pay for the Blacksmith's Forge, which raises the item's grade."))
+				+ "\n\n" + Tr.t("How much each item gives is in the journal, under Documents.");
 	}
 
 	@Override
 	public ArrayList<String> actions(Hero hero) {
 		ArrayList<String> actions = super.actions(hero);
 		if (count(hero, kind) >= PER_UPGRADE) actions.add(AC_IMPROVE);
-		actions.add(AC_TABLE);
 		return actions;
 	}
 
 	@Override
 	public String actionName(String action, Hero hero) {
 		if (AC_IMPROVE.equals(action)) return Tr.t("IMPROVE ITEM");
-		return AC_TABLE.equals(action) ? Tr.t("TABLE") : super.actionName(action, hero);
+		return super.actionName(action, hero);
 	}
 
 	@Override
 	public void execute(final Hero hero, String action) {
 		super.execute(hero, action);
-		if (AC_TABLE.equals(action)) GameScene.show(new WndFragments(kind));
-		else if (AC_IMPROVE.equals(action)) GameScene.selectItem(new WndBag.ItemSelector() {
+		if (AC_IMPROVE.equals(action)) GameScene.selectItem(new WndBag.ItemSelector() {
 			@Override public String textPrompt() { return Tr.t("Improve what? (%d fragments)", PER_UPGRADE); }
 			@Override public Class<? extends Bag> preferredBag() { return Belongings.Backpack.class; }
 			@Override public boolean itemSelectable(Item item) { return improvable(item) && kindOf(item) == kind; }

@@ -10,6 +10,10 @@
   seja tudo de graça"): 25 por nível do resultado mais 25 na arma, o dobro em anel, varinha e cajado (`Merge.price`). Os níveis e o grau da peça
   gasta valem o que renderiam na Bancada: cada 10 fragmentos dão mais +1 e o resto volta (+5 com +5 = +8 e 5 fragmentos). Pede os dois identificados e sem maldição. O Cajado do Mago fica de fora, porque é único. Os preços são
   escolha do Claude.
+- **Todos os ferreiros com a mesma função (02/01, pedido do James; em branch, espera o ok da prévia):** o da vila inicial, Goban (Carn Dubh), Eithne
+  (Caer Rhew) e o das cavernas abrem o mesmo menu (`Smithy.java`): missões próprias e depois Trocar por fragmentos, Forja e Juntar itens. Antes a
+  troca só existia na Bancada, ao lado do caldeirão da masmorra. Mesmos valores da Bancada, que continua. Camulodun e Emain Ard não têm
+  ferreiro (o Capitão Cathal não é um). Teste: `vitrine=ferreiros`.
 - **Detalhes do dano só com estudo (27/12, pedido do James; versão 1.2):** `Item.studied`, ligado só pelo Pergaminho de Identificação e
   pelo avaliador. Sem ele a ficha é a do jogo original (sem "de onde vem o dano", sem a frase do grau e sem "Desmontar rende") e a Forja
   esconde a conta. Identificar pelo uso, talento ou poço não liga. O grau continua no nome e no brilho. Vitrine `avaliador`.
@@ -18,7 +22,7 @@
   antiga por Pergaminho de Melhoria saiu. **O grau rende a mais (29/12, pedido do James; publicado na 1.12):** Raro +5, Épico +10,
   Lendário +20 (`SalvageBench.GRADE`), vale para arma, armadura e varinha, achadas, ganhas ou forjadas; as forjadas ainda devolvem metade do
   gasto. Subir na Forja e desmontar nunca dá lucro. Armadura lendária agora desmonta. Anel não tem grau. Grau emprestado pelo cajado
-  à varinha não rende (`Item.lentGrade`). Vitrines `bancada` (contas) e `forja` (telas). Tabela em `FragmentTable` (aba do diário). Prévia: `fragmentos/previa_tabela_fragmentos_legivel.png`.
+  à varinha não rende (`Item.lentGrade`). Vitrines `bancada` (contas) e `forja` (telas). Tabela em `FragmentTable`, só nos Registros do diário (James, 02/01: saiu da Bancada, da Forja, do fragmento e da aba própria; em branch). Prévia: `fragmentos/previa_tabela_fragmentos_legivel.png`.
 - **Runa de Afiar:** só dos chefes de região (`Bosses.reward`) e rara no mercador (1 em 5, 400 ouro). Desde 24/12 também afia arco, besta e o Cajado do Mago (pancada e magia da varinha guardada, `DamageWand.low`).
 - **Preço no mercador** (`Merchant.base`, vezes a região): 10 fragmentos 175, Pergaminho de Melhoria 300 (era 600 até 25/12, e 10
   fragmentos valem um pergaminho), Runa de Afiar 400, Elixir de Poder 450.

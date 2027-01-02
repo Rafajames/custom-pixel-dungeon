@@ -39,7 +39,10 @@ import java.util.ArrayList;
  */
 public class ForjaShow {
 
-	public static final boolean ON = "forja".equals(System.getenv("JAMES_VITRINE")) || "juntar".equals(System.getenv("JAMES_VITRINE"));
+	public static final boolean ON = "forja".equals(System.getenv("JAMES_VITRINE")) || "juntar".equals(System.getenv("JAMES_VITRINE"))
+			|| "ferreiros".equals(System.getenv("JAMES_VITRINE"));
+	/** o menu de cada ferreiro e a troca por fragmentos (JAMES_VITRINE=ferreiros) */
+	private static final boolean SMITHS = "ferreiros".equals(System.getenv("JAMES_VITRINE"));
 	/** só as telas de juntar itens repetidos (JAMES_VITRINE=juntar) */
 	private static final boolean MERGE = "juntar".equals(System.getenv("JAMES_VITRINE"));
 
@@ -96,6 +99,10 @@ public class ForjaShow {
 				fragments(hero, 22);
 				if (MERGE) mergeSetup(hero);
 			}
+			if (SMITHS) {
+				smithFrame(dir, hero);
+				return;
+			}
 			if (MERGE) {
 				mergeFrame(dir, hero);
 				return;
@@ -115,6 +122,93 @@ public class ForjaShow {
 			}
 		} catch (Throwable e) {
 			AutoTest.log("FALHA previa forja: " + e);
+			AutoTest.finish();
+		}
+	}
+
+	private static WndOptions menu() {
+		for (Gizmo g : Game.scene().snapshot()) if (g instanceof WndOptions) return (WndOptions) g;
+		return null;
+	}
+
+	private static boolean bag() {
+		for (Gizmo g : Game.scene().snapshot()) if (g instanceof com.qsr.customspd.windows.WndBag) return true;
+		return false;
+	}
+
+	/** o texto dos botões do menu aberto */
+	private static ArrayList<String> buttons(WndOptions w) {
+		ArrayList<String> out = new ArrayList<>();
+		for (Gizmo g : w.snapshot()) if (g instanceof com.qsr.customspd.ui.RedButton) out.add(((com.qsr.customspd.ui.RedButton) g).text());
+		return out;
+	}
+
+	private static com.qsr.customspd.actors.mobs.npcs.NPC smith(int n) {
+		if (n == 0) return new com.qsr.customspd.james.Villager.Smith();
+		if (n == 3) return new com.qsr.customspd.actors.mobs.npcs.Blacksmith();
+		for (int i = 0; i < com.qsr.customspd.james.Towns.FOLK.length; i++) {
+			com.qsr.customspd.james.Towns.TownFolk f = new com.qsr.customspd.james.Towns.TownFolk();
+			f.who(i);
+			if (f.smith() && f.folk().town == n) return f;
+		}
+		return null;
+	}
+
+	/** os quatro ferreiros: o mesmo menu, e a primeira função abre a mochila; no fim, uma troca de verdade */
+	private static void smithFrame(String dir, Hero hero) {
+		if (step == 2) { //a tela do celular, sem o painel da mochila do computador
+			com.qsr.customspd.SPDSettings.interfaceSize(0);
+			com.qsr.customspd.ShatteredPixelDungeon.seamlessResetScene();
+		}
+		if (step < 60) return;
+		int n = step / 60 - 1, at = step % 60;
+		if (n < 4) {
+			if (at == 5) {
+				com.qsr.customspd.actors.mobs.npcs.NPC npc = smith(n);
+				npc.pos = hero.pos + 1;
+				GameScene.add(npc);
+				npc.interact(hero);
+				Dungeon.level.mobs.remove(npc);
+			}
+			if (at == 25) {
+				capture(dir + "/ferreiro_" + (n + 1) + ".png");
+				ArrayList<String> names = buttons(menu());
+				int k = names.indexOf(Tr.t("Trade for fragments"));
+				AutoTest.log((k >= 0 && names.subList(k, names.size()).equals(java.util.Arrays.asList(Tr.t("Trade for fragments"), Tr.t("Forge"), Tr.t("Merge items"), Tr.t("Nothing")))
+						? "OK" : "FALHA") + " menu do ferreiro " + (n + 1) + ": " + names);
+				WndOptions w = menu();
+				w.hide();
+				w.choose(k);
+			}
+			if (at == 45) {
+				AutoTest.log((bag() ? "OK" : "FALHA") + " ferreiro " + (n + 1) + " abre a escolha do item");
+				if (n == 0) capture(dir + "/ferreiro_escolha.png");
+			}
+			if (at == 55) closeAll();
+			return;
+		}
+		if (n < 8) { //a tabela só nos Registros do diário; a forja e o fragmento sem ela
+			if (at == 5) {
+				if (n == 4) {
+					com.qsr.customspd.windows.WndJournal.last_index = 4;
+					GameScene.show(new com.qsr.customspd.windows.WndJournal());
+				} else if (n == 5) GameScene.show(new WndFragments());
+				else if (n == 6) GameScene.show(new WndForja(hero, sword));
+				else for (Item i : hero.belongings.backpack) if (i instanceof Fragments) {
+					GameScene.show(new com.qsr.customspd.windows.WndUseItem(null, i));
+					break;
+				}
+			}
+			if (at == 25) capture(dir + "/tabela_" + (n - 3) + ".png");
+			if (at == 30) closeAll();
+			return;
+		}
+		if (at == 5) {
+			int before = Fragments.count(hero, Fragments.WEAPON), worth = com.qsr.customspd.james.SalvageBench.value(sword);
+			com.qsr.customspd.james.SalvageBench.dismantle(hero, sword);
+			AutoTest.log((!hero.belongings.contains(sword) && Fragments.count(hero, Fragments.WEAPON) == before + worth ? "OK" : "FALHA") + " espada virou " + worth + " fragmentos");
+			AutoTest.log("OK previa ferreiros");
+			Game.fixedStep = 0;
 			AutoTest.finish();
 		}
 	}
@@ -277,7 +371,7 @@ public class ForjaShow {
 				GameScene.show(new WndForja(hero, wand));
 				break;
 			case 10: //bancada de desmonte
-				GameScene.show(new WndOptions(Tr.t("Bench"), Tr.t("What do you want to do?"), Tr.t("Dismantle"), Tr.t("Forge"), Tr.t("Fragment table")));
+				GameScene.show(new WndOptions(Tr.t("Bench"), Tr.t("What do you want to do?"), Tr.t("Dismantle"), Tr.t("Forge")));
 				break;
 			case 11: { //mercador com o Bracelete do Mestre Ladrão: botão de roubar a Runa de Afiar
 				com.qsr.customspd.items.artifacts.MasterThievesArmband band = new com.qsr.customspd.items.artifacts.MasterThievesArmband();
@@ -297,13 +391,13 @@ public class ForjaShow {
 				}, 0, 0));
 				break;
 			}
-			case 12: //diário, na aba da tabela de fragmentos
+			case 12: //diário, nos Registros, onde fica a tabela de fragmentos
 				give(new Longsword(), 2);
 				give(new com.qsr.customspd.items.rings.RingOfHaste(), 3);
 				give(new com.qsr.customspd.items.rings.RingOfMight(), 0);
 				new com.qsr.customspd.items.weapon.melee.Mace().collect();
 				FragmentTable.select(Fragments.WEAPON);
-				com.qsr.customspd.windows.WndJournal.last_index = 5;
+				com.qsr.customspd.windows.WndJournal.last_index = 4;
 				GameScene.show(new com.qsr.customspd.windows.WndJournal());
 				break;
 			case 13:

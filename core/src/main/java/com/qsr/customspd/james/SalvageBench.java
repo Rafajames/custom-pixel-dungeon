@@ -137,12 +137,11 @@ public class SalvageBench extends NPC {
 		com.watabou.noosa.Game.runOnRenderThread(new com.watabou.utils.Callback() {
 			@Override
 			public void call() {
-				GameScene.show(new WndOptions(Tr.t("Bench"), Tr.t("What do you want to do?"), Tr.t("Dismantle"), Tr.t("Forge"), Tr.t("Fragment table")) {
+				GameScene.show(new WndOptions(Tr.t("Bench"), Tr.t("What do you want to do?"), Tr.t("Dismantle"), Tr.t("Forge")) {
 					@Override
 					protected void onSelect( int index ) {
 						if (index == 0) openSelector(hero);
 						else if (index == 1) Forja.open(hero);
-						else if (index == 2) GameScene.show(new WndFragments(Fragments.WEAPON));
 					}
 				});
 			}
@@ -150,7 +149,8 @@ public class SalvageBench extends NPC {
 		return true;
 	}
 
-	private static void openSelector( final Hero hero ) {
+	/** escolher o que desmontar; os ferreiros também abrem por aqui ({@link Smithy}) */
+	static void openSelector( final Hero hero ) {
 		GameScene.selectItem(new WndBag.ItemSelector() {
 			@Override public String textPrompt() { return Tr.t("Dismantle what?"); }
 			@Override public boolean itemSelectable( Item item ) { return canSalvage(item); }

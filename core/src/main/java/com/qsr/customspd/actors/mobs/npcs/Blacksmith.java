@@ -51,6 +51,7 @@ import com.qsr.customspd.actors.hero.Hero;
 import com.qsr.customspd.items.Gold;
 import com.qsr.customspd.james.Mines;
 import com.qsr.customspd.james.Prize;
+import com.qsr.customspd.james.Smithy;
 import com.qsr.customspd.messages.Tr;
 import com.qsr.customspd.sprites.ItemSprite;
 import com.qsr.customspd.windows.WndBag;
@@ -90,7 +91,22 @@ public class Blacksmith extends NPC {
 		if (c != Dungeon.hero){
 			return true;
 		}
-		
+
+		//James: todo ferreiro tem o mesmo menu; a missão deste é a primeira opção, até ele pagar
+		Game.runOnRenderThread(new Callback() {
+			@Override
+			public void call() {
+				Smithy menu = new Smithy();
+				if (!Quest.given || !Quest.reforged) menu.add( Tr.t("Quest"), () -> quest() );
+				menu.open( Dungeon.hero, sprite(), Messages.titleCase( name() ), Tr.t("What do you need?") );
+			}
+		});
+
+		return true;
+	}
+
+	private void quest() {
+
 		if (!Quest.given) {
 			
 			Game.runOnRenderThread(new Callback() {
@@ -171,13 +187,7 @@ public class Blacksmith extends NPC {
 				}
 			});
 			
-		} else {
-			
-			tell( Messages.get(this, "get_lost") );
-			
 		}
-
-		return true;
 	}
 	
 	/** um serviço, à escolha: reforjar como sempre, ou endurecer, forjar peça nova ou pagar em ouro */

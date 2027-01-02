@@ -122,14 +122,13 @@ public class WndForja extends Window {
 		resize(WIDTH, (int) improvement(pos));
 	}
 
-	/** os dois botões de baixo: +1 com fragmentos e a tabela */
+	/** os botões de baixo: +1 com fragmentos e juntar com um igual */
 	private float improvement(float pos) {
 		final int kind = Fragments.kindOf(item);
 		if (!Rarity.gradable(item)) {
 			int have = Forja.fragments(hero, item);
 			pos = row(com.qsr.customspd.messages.Messages.titleCase(Fragments.nameOf(kind)), have + Tr.t(" (needs ") + Fragments.PER_UPGRADE + ")", pos, false, have >= Fragments.PER_UPGRADE ? GOOD : BAD) + 2;
 		}
-		float half = (WIDTH - 2) / 2f;
 		if (Fragments.improvable(item)) {
 			RedButton plus = new RedButton(Tr.t("+1 (%d fragments)", Fragments.PER_UPGRADE), 6) {
 				@Override protected void onClick() {
@@ -137,17 +136,12 @@ public class WndForja extends Window {
 				}
 			};
 			plus.enable(Forja.fragments(hero, item) >= Fragments.PER_UPGRADE);
-			plus.setRect(0, pos, half, 16);
+			plus.setRect(0, pos, WIDTH, 16);
 			add(plus);
+			pos = plus.bottom() + 2;
 		}
-		RedButton table = new RedButton(Tr.t("Fragment table"), 6) {
-			@Override protected void onClick() { GameScene.show(new WndFragments(kind)); }
-		};
-		boolean alone = !Fragments.improvable(item);
-		table.setRect(alone ? 0 : half + 2, pos, alone ? WIDTH : half, 16);
-		add(table);
 		final java.util.ArrayList<Item> mates = Merge.mates(hero, item);
-		if (mates.isEmpty()) return table.bottom();
+		if (mates.isEmpty()) return pos - 2;
 		//item repetido: atalho para juntar os dois
 		RedButton merge = new RedButton(Tr.t("Merge with an equal item"), 6) {
 			@Override protected void onClick() {
@@ -155,7 +149,7 @@ public class WndForja extends Window {
 				GameScene.show(new WndMerge(hero, item, mates.get(0)));
 			}
 		};
-		merge.setRect(0, table.bottom() + 2, WIDTH, 16);
+		merge.setRect(0, pos, WIDTH, 16);
 		add(merge);
 		return merge.bottom();
 	}

@@ -344,6 +344,11 @@ public class Towns {
 			say(Tr.t(q.thanks) + QuestLine.next(hero, folk().town, q.id));
 		}
 
+		/** ferreiro de verdade; o Capitão Cathal só usa a mesma figura */
+		public boolean smith() {
+			return folk().town == 1 && folk().slot == '7' || folk().town == 2 && folk().slot == '1';
+		}
+
 		public void talk(final Hero hero) {
 			//o Taverneiro de Camulodun guarda a missão do Pergaminho dos Três Mestres
 			if (folk().town == 3 && folk().slot == '4' && Masters.talk(hero, label())) return;
@@ -352,23 +357,14 @@ public class Towns {
 				Alquimista.quest(hero, label());
 				return;
 			}
-			//o ferreiro de Carn Dubh tem a mina dos gnolls
-			if (folk().town == 1 && folk().slot == '7' && Mines.open(hero, Mines.Kind.GNOLL)) {
-				Mines.talk(hero, Mines.Kind.GNOLL);
-				return;
-			}
-			//a ferreira de Caer Rhew tem a mina dos fungos, além da missão da vila
-			if (folk().town == 2 && folk().slot == '1' && Mines.open(hero, Mines.Kind.FUNGI)) {
-				if ((Towns.log(hero).done & (1 << folk().quest.id)) != 0) {
-					Mines.talk(hero, Mines.Kind.FUNGI);
-					return;
-				}
-				GameScene.show(new WndOptions(label(), Tr.t("What do you need?"), Tr.t("Quest"), Tr.t(Mines.Kind.FUNGI.name), Tr.t("Nothing")) {
-					@Override protected void onSelect(int index) {
-						if (index == 0) quest(hero);
-						else if (index == 1) Mines.talk(hero, Mines.Kind.FUNGI);
-					}
-				});
+			//os ferreiros: Goban (mina dos gnolls) e Eithne (mina dos fungos e a missão da vila)
+			if (smith()) {
+				Smithy menu = new Smithy();
+				Quest q = folk().quest;
+				if (q != null && (Towns.log(hero).done & (1 << q.id)) == 0) menu.add(Tr.t("Quest"), () -> quest(hero));
+				Mines.Kind mine = folk().town == 1 ? Mines.Kind.GNOLL : Mines.Kind.FUNGI;
+				if (Mines.open(hero, mine)) menu.add(Tr.t(mine.name), () -> Mines.talk(hero, mine));
+				menu.open(hero, sprite(), label(), Random.element(lines()));
 				return;
 			}
 			quest(hero);
