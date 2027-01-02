@@ -33,7 +33,7 @@ import java.util.Arrays;
 public class HeroShow {
 
 	public static final boolean ON = "herois".equals(System.getenv("JAMES_VITRINE"));
-	private static final HeroClass[] CLS = {HeroClass.WARRIOR, HeroClass.MAGE, HeroClass.ROGUE, HeroClass.HUNTRESS, HeroClass.DUELIST,
+	private static final HeroClass[] CLS = {HeroClass.WARRIOR, HeroClass.MAGE, HeroClass.ROGUE, HeroClass.HUNTRESS, HeroClass.DUELIST, HeroClass.CLERIC,
 			HeroClass.FIGHTER, HeroClass.ARCHER, HeroClass.SPECTRAL, HeroClass.SUMMONER, HeroClass.ALCHEMIST, HeroClass.DRUID};
 	private static final int WALK = 24, HIT = 60, HIT2 = 90, LENGTH = 120, ZOOM = 6, W = 6;
 	private static final int ARMOR = 121, MIRROR = 125, WND = 140, FORMS = 148;

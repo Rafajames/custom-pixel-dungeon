@@ -265,7 +265,7 @@ public class HeroSprite extends CharSprite {
 	private void heroArt( TextureFilm film ) {
 		runRate = 26;
 		idle = new Animation( 4, true );
-		idle.frames( film, box( com.qsr.customspd.james.HeroArt.IDLE ) );
+		idle.frames( film, box( com.qsr.customspd.james.HeroArt.idle() ) );
 		run = new Animation( (int) runRate, true );
 		run.frames( film, box( com.qsr.customspd.james.HeroArt.RUN ) );
 		die.frames( film, box( com.qsr.customspd.james.HeroArt.DIE ) );

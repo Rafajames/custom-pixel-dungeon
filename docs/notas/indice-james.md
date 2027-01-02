@@ -29,8 +29,8 @@ Notas: [poderes-talentos.md](poderes-talentos.md), [personagens/](personagens/).
 | `StartKit` | Itens do começo da partida |
 | `Strength` | Arma inicial cresce com a força |
 | `Strike` | Golpe próprio de cada arma, desenhado no lugar do herói; combo de cinco, um golpe por turno. `ON = false` volta ao ataque antigo. Nota: `visualizador.md` |
-| `HeroArt` | Liga os heróis redesenhados (`ON = false` volta aos antigos) |
-| `HD` | Quadro de 16x15 dos personagens novos |
+| `HeroArt` | Liga os heróis redesenhados. `FINE = false` tira os detalhados (`herois-detalhados.md`) e volta aos de 16x15; `ON = false` volta aos mais antigos |
+| `HD` | Quadro dos personagens novos: 16x15 no mundo, com 32x30 pontos nos detalhados |
 | `FighterPowers` | Lutador: efeitos dos poderes |
 | `FighterTalents` | Lutador: talentos próprios |
 | `ArcherShots` | Besteiro: efeitos dos poderes |

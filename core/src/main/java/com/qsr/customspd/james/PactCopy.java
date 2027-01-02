@@ -802,7 +802,7 @@ public class PactCopy extends DirectableAlly {
 		/** mesmo desenho do herói, com olhos vermelhos: é o que mostra que é cópia */
 		@Override
 		protected String sheet() {
-			return Dungeon.hero.heroClass == com.qsr.customspd.actors.hero.HeroClass.SUMMONER ? COPY_SHEET : super.sheet();
+			return Dungeon.hero.heroClass == com.qsr.customspd.actors.hero.HeroClass.SUMMONER ? HeroArt.fine() ? "sprites/chars/detalhe/summoner_olhos.png" : COPY_SHEET : super.sheet();
 		}
 	}
 }

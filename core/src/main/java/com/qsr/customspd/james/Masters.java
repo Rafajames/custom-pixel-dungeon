@@ -331,7 +331,7 @@ public class Masters {
 			boolean art = HeroArt.is(cl);
 			TextureFilm film = HD.film(cl, 5);
 			idle = new Animation(4, true);
-			idle.frames(film, HeroSprite.box(art ? HeroArt.IDLE : new int[]{0, 0, 0, 1}));
+			idle.frames(film, HeroSprite.box(art ? HeroArt.idle() : new int[]{0, 0, 0, 1}));
 			run = new Animation(20, true);
 			run.frames(film, HeroSprite.box(art ? HeroArt.RUN : new int[]{2, 3, 4, 5, 6, 7}));
 			attack = new Animation(24, false);
@@ -340,6 +340,14 @@ public class Masters {
 			die = new Animation(12, false);
 			die.frames(film, HeroSprite.box(art ? HeroArt.DIE : new int[]{8, 9, 10, 11}));
 			play(idle);
+		}
+
+		@Override
+		public void frame(com.watabou.utils.RectF frame) {
+			super.frame(frame);
+			width = HD.WIDTH;
+			height = HD.HEIGHT;
+			updateVertices();
 		}
 
 		@Override

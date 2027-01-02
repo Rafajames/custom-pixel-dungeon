@@ -120,7 +120,8 @@ public class MageCast extends Image {
 		boolean aiming = time >= wind * 0.85f && time < end;
 		if (circle) {
 			//encolhe para trás, ergue o cajado e aponta com o corpo para a frente
-			set(time < wind * 0.25f ? 17 : time < wind * 0.62f ? 2 : aiming ? HeroArt.CAST_OUT : time < end ? HeroArt.CAST_UP : 22);
+			if (HeroArt.fine()) set(aiming ? HeroArt.CAST_OUT : time < end ? HeroArt.CAST_UP : 22);
+			else set(time < wind * 0.25f ? 17 : time < wind * 0.62f ? 2 : aiming ? HeroArt.CAST_OUT : time < end ? HeroArt.CAST_UP : 22);
 			lean(time < wind * 0.25f ? 0 : time < wind * 0.62f ? -1 : aiming ? 1 : 0);
 		}
 		//o desenho acompanha o corpo, sempre no ponto certo da grade
@@ -234,7 +235,7 @@ public class MageCast extends Image {
 		//tiro comum: o cajado some assim que o braço volta
 		if (!circle && time > end) return;
 		float t = time, a = (float) Math.toRadians(tilt(t));
-		boolean down = circle && t > wind * 0.25f && t < wind * 0.62f;
+		boolean down = circle && !HeroArt.fine() && t > wind * 0.25f && t < wind * 0.62f;
 		float hx = CX + dir * (tilt(t) > 60 ? 6.5f - (down ? 1 : 0) : 7.5f), hy = FOOT - (down ? 4 : 5) - (tilt(t) < 60 ? 0.5f : 0);
 		float c = (float) Math.cos(a) * dir, s = -(float) Math.sin(a);
 		//brasas de fogo, ou na cor da magia do cajado

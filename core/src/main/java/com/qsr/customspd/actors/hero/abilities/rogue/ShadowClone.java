@@ -384,6 +384,15 @@ public class ShadowClone extends ArmorAbility {
 			attack = new Animation( 15, false );
 			attack.frames( film, 13, 14, 15, 0 );
 
+			if (com.qsr.customspd.james.HeroArt.is( Dungeon.hero.heroClass )) {
+				idle = new Animation( 4, true );
+				idle.frames( film, HeroSprite.box( com.qsr.customspd.james.HeroArt.idle() ) );
+				run = new Animation( 26, true );
+				run.frames( film, HeroSprite.box( com.qsr.customspd.james.HeroArt.RUN ) );
+				attack = new Animation( 24, false );
+				attack.frames( film, HeroSprite.box( com.qsr.customspd.james.HeroArt.ATTACK ) );
+			}
+
 			idle();
 			resetColor();
 		}

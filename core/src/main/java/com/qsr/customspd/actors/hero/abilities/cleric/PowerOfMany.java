@@ -53,11 +53,14 @@ import com.qsr.customspd.sprites.HeroSprite;
 import com.qsr.customspd.sprites.MobSprite;
 import com.qsr.customspd.ui.BuffIndicator;
 import com.qsr.customspd.ui.HeroIcon;
+import com.qsr.customspd.james.HD;
+import com.qsr.customspd.james.HeroArt;
 import com.qsr.customspd.utils.GLog;
 import com.watabou.noosa.TextureFilm;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.Random;
+import com.watabou.utils.RectF;
 
 public class PowerOfMany extends ArmorAbility {
 
@@ -354,6 +357,8 @@ public class PowerOfMany extends ArmorAbility {
 
 	public static class LightAllySprite extends MobSprite {
 
+		private boolean hd;
+
 		public LightAllySprite() {
 			super();
 
@@ -361,9 +366,10 @@ public class PowerOfMany extends ArmorAbility {
 		}
 
 		public void setup(HeroClass cls){
+			hd = HD.is(cls);
 			texture(cls.spritesheet());
 
-			TextureFilm film = new TextureFilm( HeroSprite.tiers(), 6, 12, 15 );
+			TextureFilm film = hd ? HD.film( cls, 6 ) : new TextureFilm( HeroSprite.tiers(), 6, 12, 15 );
 
 			idle = new Animation( 1, true );
 			idle.frames( film, 0, 0, 0, 1, 0, 0, 1, 1 );
@@ -377,8 +383,28 @@ public class PowerOfMany extends ArmorAbility {
 			attack = new Animation( 15, false );
 			attack.frames( film, 13, 14, 15, 0 );
 
+			if (HeroArt.is(cls)) {
+				idle = new Animation( 4, true );
+				idle.frames( film, HeroSprite.box( HeroArt.idle() ) );
+				run = new Animation( 26, true );
+				run.frames( film, HeroSprite.box( HeroArt.RUN ) );
+				attack = new Animation( 24, false );
+				attack.frames( film, HeroSprite.box( HeroArt.ATTACK ) );
+			}
+
 			play(idle, true);
 			resetColor();
+		}
+
+		@Override
+		public void frame( RectF frame ) {
+			super.frame( frame );
+			//o quadro dos heróis redesenhados é mais largo e pode ter o dobro de pontos
+			if (hd) {
+				width = HD.WIDTH;
+				height = HD.HEIGHT;
+				updateVertices();
+			}
 		}
 
 		@Override

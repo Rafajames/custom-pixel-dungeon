@@ -294,7 +294,7 @@ public abstract class MapWnd extends Window {
 			run.frames(film, 2, 3, 4, 5, 6, 7);
 			if (HeroArt.is(Dungeon.hero.heroClass)) run.frames(film, 4, 5, 6, 7, 8, 9, 10, 11);
 			play(idle);
-			scale.set(SIZE);
+			scale.set(HD.is(Dungeon.hero.heroClass) ? SIZE / HD.dots() : SIZE);
 		}
 
 		void run() {

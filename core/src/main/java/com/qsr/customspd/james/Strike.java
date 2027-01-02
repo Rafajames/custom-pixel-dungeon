@@ -30,6 +30,8 @@ import java.util.HashMap;
  * próximo golpe do combo, até o quinto. Só o desenho muda: dano e tempo do turno são os de sempre, e o dano sai no quadro
  * do contato; o fim do golpe toca enquanto o jogo já segue. Sem desenho para a arma, vale o ataque antigo.
  * Os quadros vêm de tools/visualizador (exporta.js), em assets/strikes: corpo sem braços por herói e o resto por arma.
+ * Nos heróis detalhados (HeroArt.FINE) vêm de tools/herois/gera.py, em strikes/detalhe, com o dobro de pontos: cinco
+ * camadas, na ordem: atrás do corpo, corpo, entre o corpo e a cabeça, cabeça e na frente de tudo.
  */
 public class Strike extends Image {
 
@@ -48,6 +50,10 @@ public class Strike extends Image {
 		boolean hit, shake, shot;
 		/** pontos em grupos de três: x, y, cor */
 		byte[] back, front;
+		/** só nos detalhados: as três camadas em faixas (x, y, quantos, cor), e a cabeça (de frente ou de nuca) */
+		byte[][] layers;
+		int hx, hy;
+		boolean nape;
 	}
 
 	private static class Moves {
@@ -55,7 +61,18 @@ public class Strike extends Image {
 		int[] colors;
 	}
 
+	/** corpo de um herói detalhado em todas as poses: cada desenho começa em at[pose]; os dois últimos são as cabeças */
+	private static class Body {
+		byte[] data;
+		int colors;
+		int[] at;
+	}
+
+	/** cores do braço do herói, que os golpes detalhados usam pelo número */
+	private static final int ARM = 36;
+
 	private static final HashMap<String, Moves> loaded = new HashMap<>();
+	private static final HashMap<String, Body> bodies = new HashMap<>();
 
 	private static String lastWeapon = null;
 	private static int lastPos = -1, count = 0;
@@ -63,7 +80,11 @@ public class Strike extends Image {
 
 	private final Hero hero;
 	private final Frame[] frames;
-	private final int[] colors, px = new int[W * H];
+	private final int[] colors, px;
+	/** pontos por ponto do mundo: 2 nos heróis detalhados; e o tamanho da tela em pontos */
+	private final int fine, cw, ch;
+	private final Body body;
+	private int[] palette;
 	private final Pixmap sheet, map;
 	private final int tier, poses, stepX;
 	private final float stepY;
@@ -153,9 +174,11 @@ public class Strike extends Image {
 
 	/** lê (uma vez) os quadros de uma arma */
 	private static synchronized Moves moves(String weapon) {
-		if (loaded.containsKey(weapon)) return loaded.get(weapon);
+		boolean fine = HeroArt.fine();
+		String path = (fine ? "strikes/detalhe/" : "strikes/") + weapon + ".bin";
+		if (loaded.containsKey(path)) return loaded.get(path);
 		Moves m = null;
-		com.badlogic.gdx.files.FileHandle file = Gdx.files.internal("strikes/" + weapon + ".bin");
+		com.badlogic.gdx.files.FileHandle file = Gdx.files.internal(path);
 		if (file.exists()) {
 			byte[] b = file.readBytes();
 			int[] p = {1};
@@ -173,17 +196,40 @@ public class Strike extends Image {
 					f.hit = (flags & 1) != 0;
 					f.shake = (flags & 2) != 0;
 					f.shot = (flags & 4) != 0;
-					f.back = dots(b, p);
-					f.front = dots(b, p);
+					if (fine) {
+						f.nape = (flags & 8) != 0;
+						f.hx = b[p[0]++];
+						f.hy = b[p[0]++];
+						f.layers = new byte[][]{dots(b, p, 4), dots(b, p, 4), dots(b, p, 4)};
+					} else {
+						f.back = dots(b, p, 3);
+						f.front = dots(b, p, 3);
+					}
 				}
 			}
-			//as quatro primeiras cores são do herói: manga, sombra da manga e as duas mãos
-			int n = b[p[0]++] & 0xFF;
-			m.colors = new int[n + 4];
-			for (int i = 4; i < n + 4; i++) m.colors[i] = word(b, p) << 16 | word(b, p);
+			//as primeiras cores são do herói: manga, sombra da manga e as duas mãos (nos detalhados, 36 do braço)
+			int n = b[p[0]++] & 0xFF, own = fine ? ARM : 4;
+			m.colors = new int[n + own];
+			for (int i = own; i < n + own; i++) m.colors[i] = word(b, p) << 16 | word(b, p);
 		}
-		loaded.put(weapon, m);
+		loaded.put(path, m);
 		return m;
+	}
+
+	private static synchronized Body body(String name) {
+		Body o = bodies.get(name);
+		if (o != null) return o;
+		o = new Body();
+		byte[] b = o.data = Gdx.files.internal("strikes/detalhe/heroi_" + name).readBytes();
+		o.colors = b[1] & 0xFF;
+		int[] p = {2 + 8 * (o.colors * 3 + ARM * 4)};
+		o.at = new int[word(b, p) + 2];
+		for (int i = 0; i < o.at.length; i++) {
+			o.at[i] = p[0];
+			p[0] += 4 + (b[p[0] + 2] & 0xFF) * (b[p[0] + 3] & 0xFF);
+		}
+		bodies.put(name, o);
+		return o;
 	}
 
 	private static int word(byte[] b, int[] p) {
@@ -192,8 +238,8 @@ public class Strike extends Image {
 		return v;
 	}
 
-	private static byte[] dots(byte[] b, int[] p) {
-		int n = word(b, p) * 3;
+	private static byte[] dots(byte[] b, int[] p, int size) {
+		int n = word(b, p) * size;
 		byte[] d = Arrays.copyOfRange(b, p[0], p[0] + n);
 		p[0] += n;
 		return d;
@@ -205,11 +251,29 @@ public class Strike extends Image {
 		this.frames = frames;
 		this.ranged = ranged;
 		String path = hero.heroClass.spritesheet();
-		sheet = TextureCache.get("strikes" + path.substring(path.lastIndexOf('/'))).bitmap;
+		String file = path.substring(path.lastIndexOf('/') + 1);
 		tier = Math.min(7, hero.tier());
-		poses = sheet.getPixel(32, sheet.getHeight() - 1) >>> 8;
 		colors = m.colors.clone();
-		for (int i = 0; i < 4; i++) colors[i] = sheet.getPixel(tier * 4 + i, sheet.getHeight() - 1);
+		fine = HeroArt.fine() ? 2 : 1;
+		cw = W * fine;
+		ch = H * fine;
+		px = new int[cw * ch];
+		if (fine > 1) {
+			sheet = null;
+			poses = 0;
+			body = body(file.replace(".png", ".bin"));
+			byte[] b = body.data;
+			palette = new int[body.colors + 1];
+			for (int i = 0, p = 2 + tier * body.colors * 3; i < body.colors; i++, p += 3)
+				palette[i + 1] = (b[p] & 0xFF) << 24 | (b[p + 1] & 0xFF) << 16 | (b[p + 2] & 0xFF) << 8 | 0xFF;
+			int[] p = {2 + 8 * body.colors * 3 + tier * ARM * 4};
+			for (int i = 0; i < ARM; i++) colors[i] = word(b, p) << 16 | word(b, p);
+		} else {
+			body = null;
+			sheet = TextureCache.get("strikes/" + file).bitmap;
+			poses = sheet.getPixel(32, sheet.getHeight() - 1) >>> 8;
+			for (int i = 0; i < 4; i++) colors[i] = sheet.getPixel(tier * 4 + i, sheet.getHeight() - 1);
+		}
 		int first = 0;
 		while (first < frames.length - 1 && !(ranged ? frames[first].shot : frames[first].hit)) first++;
 		contact = first;
@@ -217,8 +281,9 @@ public class Strike extends Image {
 		int w = Dungeon.level.width(), dx = cell % w - hero.pos % w, dy = cell / w - hero.pos / w;
 		stepX = dx == 0 && dy != 0 ? 0 : 1;
 		stepY = dy == 0 ? 0 : Math.signum(dy) * (dx == 0 ? 0.8f : 0.5f);
-		map = new Pixmap(W, H, Pixmap.Format.RGBA8888);
+		map = new Pixmap(cw, ch, Pixmap.Format.RGBA8888);
 		texture(new SmartTexture(map));
+		scale.set(1f / fine);
 	}
 
 	/** passa o tempo; devolve true uma vez só, na hora do contato (ou de soltar o projétil) */
@@ -263,7 +328,38 @@ public class Strike extends Image {
 		painted = at;
 		Frame f = frames[at];
 		Arrays.fill(px, 0);
-		int dx = OX + f.ox * stepX, dy = OY + f.oy + Math.round(f.ox * stepY);
+		int dx = OX * fine + f.ox * stepX, dy = OY * fine + f.oy + Math.round(f.ox * stepY);
+		if (fine > 1) {
+			runs(f.layers[0], dx, dy);
+			grid(body.at[f.pose], dx, dy);
+			runs(f.layers[1], dx, dy);
+			grid(body.at[body.at.length - (f.nape ? 1 : 2)], dx + f.hx, dy + f.hy);
+			runs(f.layers[2], dx, dy);
+		} else old(f, dx, dy);
+		map.getPixels().order(ByteOrder.BIG_ENDIAN).asIntBuffer().put(px);
+		texture.bitmap(map);
+	}
+
+	private void runs(byte[] d, int dx, int dy) {
+		for (int i = 0; i < d.length; i += 4) {
+			int c = colors[d[i + 3] & 0xFF], n = d[i + 2] & 0xFF;
+			if ((c & 0xFF) != 0) for (int j = 0; j < n; j++) dot(dx + d[i] + j, dy + d[i + 1], c);
+		}
+	}
+
+	private void grid(int p, int dx, int dy) {
+		byte[] b = body.data;
+		int w = b[p + 2] & 0xFF, h = b[p + 3] & 0xFF;
+		dx += b[p];
+		dy += b[p + 1];
+		p += 4;
+		for (int y = 0; y < h; y++) for (int x = 0; x < w; x++) {
+			int c = b[p++] & 0xFF;
+			if (c != 0) dot(dx + x, dy + y, palette[c]);
+		}
+	}
+
+	private void old(Frame f, int dx, int dy) {
 		dots(f.back, dx, dy);
 		int cell = tier * poses + f.pose;
 		int sx = cell % PER * CW, sy = cell / PER * CH;
@@ -274,8 +370,6 @@ public class Strike extends Image {
 			}
 		}
 		dots(f.front, dx, dy);
-		map.getPixels().order(ByteOrder.BIG_ENDIAN).asIntBuffer().put(px);
-		texture.bitmap(map);
 	}
 
 	private void dots(byte[] d, int dx, int dy) {
@@ -283,8 +377,8 @@ public class Strike extends Image {
 	}
 
 	private void dot(int x, int y, int c) {
-		if (x < 0 || y < 0 || x >= W || y >= H) return;
-		int i = x + y * W, a = c & 0xFF, under = px[i];
+		if (x < 0 || y < 0 || x >= cw || y >= ch) return;
+		int i = x + y * cw, a = c & 0xFF, under = px[i];
 		if (a < 255 && (under & 0xFF) != 0) {
 			int r = 0;
 			for (int s = 24; s > 0; s -= 8) r |= (((c >>> s & 0xFF) * a + (under >>> s & 0xFF) * (255 - a)) / 255) << s;
@@ -309,7 +403,7 @@ public class Strike extends Image {
 			updateFrame();
 		}
 		//o quadro do Clérigo (Shattered) tem 12 de largura e fica um ponto para dentro na folha dos golpes
-		boolean narrow = hero.heroClass == HeroClass.CLERIC;
+		boolean narrow = fine == 1 && hero.heroClass == HeroClass.CLERIC;
 		x = body.x + (flipHorizontal ? (narrow ? 13 : BODY) - W + OX : narrow ? -OX - 1 : -OX);
 		y = body.y - OY;
 		rm = body.rm; gm = body.gm; bm = body.bm; am = body.am;
