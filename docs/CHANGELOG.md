@@ -2,8 +2,12 @@
 
 ## Próxima versão
 
-- **Anel do Destino** (antes Anel da Sorte) e **Anel do Conjurador** (antes Anel da Magia): nomes, gemas e ícones próprios, sem repetir os de outros anéis.
+- **Anel do Destino** (antes Anel da Sorte) e **Anel do Conjurador** (antes Anel da Magia): nomes, cores de joia e ícones próprios, sem repetir os de outros anéis.
 - O Anel do Conjurador amaldiçoado agora descreve certo o que faz.
+
+## Versão 1.21: rajada do Míssil Mágico
+
+- **Míssil Mágico com rajada:** o especial solta um disparo depois do outro em cada inimigo da área, mais 2 disparos extras no alvo. O dano é o mesmo; muda só o visual.
 
 ## Versão 1.20: heróis com mais detalhes e forja mais simples
 

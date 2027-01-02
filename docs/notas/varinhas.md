@@ -38,3 +38,4 @@
   vento nuvem, raio tempestade, terra lama e pedras, corrosão pântano ácido etc. (lista na memória
   do projeto). James ainda não disse por qual começar. Prévias em GIF, em grupos.
 - Interação com água (borrifo apaga fogo, alvo molhado) sem resposta.
+- **Míssil Mágico** (2/1/2027, PR 17, versão 1.21): especial em rajada, um disparo depois do outro em cada inimigo da área, mais 2 extras no alvo. Dano igual; só o visual. James dispensou prévia.
